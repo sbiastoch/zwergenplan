@@ -104,7 +104,7 @@ function fromBase64(text: string): Uint8Array | undefined {
 
 /**
  * Prüft und dekodiert `wegzeit.json`. `undefined`, wenn Version oder Längen nicht passen oder ein Ort der
- * Seite keine Spalte hat (z. B. alte `wegzeit.json` aus dem HTTP-Cache zur neuen `site.json`, E8).
+ * Seite keine Spalte hat (z. B. alte `wegzeit.json` aus dem HTTP-Cache zur neuen `angebote.json`, E8).
  * Die Datei kommt ungeprüft aus dem Netz, daher die Typprüfung ohne Zod.
  */
 export function decodeTransitTable(file: TransitTableFile, placeKeys: ReadonlySet<string>): TransitTable | undefined {

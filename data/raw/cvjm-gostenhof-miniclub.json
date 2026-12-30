@@ -41,7 +41,7 @@
    "inputHash": "8a77d522114a510a6995251f74ac3a31aee82f6343296955fc3bb147170bd41c",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-29T09:57:20+01:00",
+   "checkedAt": "2026-12-30T09:35:57+01:00",
    "changedAt": "2026-11-27T11:02:31+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -167,7 +167,7 @@
    "inputHash": "8e55109537108766aecb553781a3825fb41e21514d76ab7e3e48384e833f93a2",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-29T09:57:20+01:00",
+   "checkedAt": "2026-12-30T09:35:57+01:00",
    "changedAt": "2026-12-28T10:23:17+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -198,7 +198,7 @@
      "registration": "ohne-anmeldung",
      "cost": "kostenlos",
      "url": "https://www.frankenkids.de/veranstaltungen/mini-club-kniereiter-bewegungslieder/",
-     "sourceUrl": "https://www.frankenkids.de/veranstaltungen/mini-club-kniereiter-bewegungslieder/",
+     "sourceUrl": "https://www.cvjm-nuernberg-gostenhof.de/",
      "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 18,
@@ -297,14 +297,14 @@
        }
       ]
      },
-     "via": "frankenkids"
+     "via": "evtermine"
     }
    ],
-   "inputHash": "8edc46c3a76a9d39bf020ae820bf8d4b1bc89b854ce29ff9eb0d13568371fee4",
+   "inputHash": "116a55ffc1e11ad4022d5ee3b110c8b576ac80f1f522a99a178b9c945330abf8",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-29T09:57:20+01:00",
-   "changedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "changedAt": "2026-12-30T09:35:57+01:00",
    "sources": [
     "evtermine",
     "frankenkids"
@@ -312,15 +312,15 @@
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
     "excerpt": "fa34aa1896cd7b69",
-    "lines": "Ic76TLwajLqAAyCifuYnV9kDGCAJtgyY0bJMqfL2iNs9Taeg1u-O4zUXxorb0IVmB-ZRLnKKOaDD_pitiTO6BMk5btJVhte0lOX4F4mjwmXAAtGocoPG8NYP3DdgcrU7a9I1eEXELFTcfBXp79Z7QSqnhDu3lOX4F4mjwmXAAtGocoPG8NYP3DdgcrU7a9I1eEXELFTcfBXp79Z7QSkUzj4ofS-iDU6kPG03cQ7nmOcJCznko8mW-mfYVPOn_KKWOP4-5z55FNWXEWECXDk3lz1VvoYnV9kDGCAJtgyY0bJMqfL2iNs9Taeg1u-O4zUXxorb0IVmB-ZRLnKKZOj6Od2pIS3LQP6eVLDGnep1pUK-rWB46V5B2TfNpq0B_C2FJ6NgvPIkO_gFBcZRXH",
+    "lines": "Ic76TLqnhDu3lOX4F4mjwmXAAtGocoPG8NYP3DdgcrU7a9I1eEXELFTcfBXp79Z7QSkUzj4ofS-iDU6kPG03cQ7nmOcJCznko8mW-mfYVPOn_KKWOP4-5z55FNWXEWECXDk3lz1VvoYnV9kDGCAJtgyY0bJMqfL2iNs9Taeg1u-O4zUXxorb0IVmB-ZRLnKKZOj6Od2pIS3LQP6eVLDGnep1pUK-rWB46V5B2TfNpq0B_C2FJ6NgvPIkO_gFBcZRXHwajLqAAyCifuYnV9kDGCAJtgyY0bJMqfL2iNs9Taeg1u-O4zUXxorb0IVmB-ZRLnKKOaDD_pitiTO6BMk5btJVhte0lOX4F4mjwmXAAtGocoPG8NYP3DdgcrU7a9I1eEXELFTcfBXp79Z7QS",
     "at": [
-     "2-12,47-67"
+     "23-54"
     ],
     "other": {
-     "ab-3": "13-46"
+     "ab-3": "2-22,55-67"
     }
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
   }
  }
 }

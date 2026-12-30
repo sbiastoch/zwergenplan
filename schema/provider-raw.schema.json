@@ -2742,7 +2742,8 @@
                 "enum": [
                   "ausfall",
                   "kein-treffer",
-                  "ausserhalb"
+                  "ausserhalb",
+                  "unklar"
                 ]
               },
               "lastTry": {
@@ -2759,11 +2760,15 @@
             "required": [
               "id",
               "name",
-              "address",
               "since"
             ],
             "additionalProperties": false
           }
+        },
+        "unclearIssued": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
         }
       },
       "required": [

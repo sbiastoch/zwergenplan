@@ -8,6 +8,7 @@ import { REGION_IDS, REGIONS, territoryStatus } from "../../../src/domain/region
 import type { Anbieter, Venue } from "../../../src/domain/schema.ts";
 import { daysBetween } from "../../../src/domain/time.ts";
 import { normalizeAddress, ROOM, sameStreetAddress } from "./address.ts";
+import { OUR_TOWNS } from "./our-area.ts";
 import { namesOf, plain, worded } from "./place-evidence.ts";
 import type { FoundPlace } from "./raw.ts";
 
@@ -23,8 +24,10 @@ export type Placement =
   | { kind: "ort"; venueId: string }
   /** Seine Lage ist noch offen */
   | { kind: "wartet"; venueId: string }
-  /** außerhalb des Gebiets; `isSure` nur mit voller Anschrift, ein gleichnamiges Haus gibt es auch anderswo */
-  | { kind: "draussen"; isSure: boolean };
+  /** Er lässt sich nicht zuordnen; `name` steht so auf der Seite und dient nur der Anzeige */
+  | { kind: "unklar"; name?: string }
+  /** sicher außerhalb des Gebiets: nur mit voller Anschrift, ein gleichnamiges Haus gibt es auch anderswo */
+  | { kind: "draussen" };
 
 /** Treffer des Geocoders (`GeoOutcome`), soweit er hier zählt */
 export type Lookup =
@@ -66,9 +69,7 @@ interface Parts {
   city?: string | undefined;
   name?: string | undefined;
 }
-const TOWNS = new Set(
-  Object.values(REGIONS).flatMap((r) => [r.name, ...r.territory.municipalities].map((town) => town.toLowerCase())),
-);
+const TOWNS = new Set([...Object.values(REGIONS).map((r) => r.name), ...OUR_TOWNS].map((town) => town.toLowerCase()));
 function partsOf(stated: StatedPlace): Parts {
   const parts = normalizeAddress(stated.address ?? "");
   const { street, streetCore, postcode } = parts;
@@ -126,6 +127,27 @@ export function evidencedPlace(stated: StatedPlace, source: string): StatedPlace
   return { ...(own.name ? { name: own.name } : {}), ...(address ? { address } : {}) };
 }
 
+/** Wie ein Ort ohne brauchbare Anschrift auf der Website heißt */
+export const shownName = (stated: StatedPlace): string | undefined => {
+  const { name, street } = partsOf(stated);
+  return name ?? street;
+};
+
+/**
+ * Steht die genannte Straße nicht da, wohl aber der Name, dient er nur der Anzeige (Plan 0086, E2), nie der Suche: Mit
+ * einer erfundenen Straße landete „Gemeindehaus, 90408 Nürnberg“ sonst am Gemeindehaus eines anderen Stadtteils.
+ */
+export const evidencedName = (stated: StatedPlace, source: string): string | undefined =>
+  has(source, partsOf(stated).name);
+
+const UNSTATED =
+  /^(?:[nk]\. ?a\.?|(?:(?:kurs|treff)?ort )?(?:folgt|(?:noch )?offen|unbekannt|nicht angegeben|noch nicht bekannt|wird noch bekannt ?gegeben|steht noch nicht fest))$/iu;
+/** Der Text sagt selbst, dass der Ort fehlt („n. A.“): Dann ist es auch nicht der Hauptort */
+export const isUnstated = ({ name = "", address = "" }: StatedPlace, source: string): boolean => {
+  const said = (name || address).trim();
+  return UNSTATED.test(said) && source.toLowerCase().includes(said.toLowerCase());
+};
+
 /** Widersprechen sich Straßenname, Postleitzahl oder, wo eine fehlt, der Ort? */
 const isElsewhere = (a: Parts, b: Parts) =>
   (a.road !== undefined && b.street !== undefined && !plain(b.street).startsWith(plain(a.road))) ||
@@ -161,7 +183,12 @@ export function judgeHit(
   stated: StatedPlace,
   { geo }: Extract<Lookup, { kind: "treffer" }>,
   { region, venues }: Pick<Anbieter, "region" | "venues">,
-): { kind: "ort" } | { kind: "unpassend" } | { kind: "bekannt"; venue: Venue } | { kind: "draussen"; isSure: boolean } {
+):
+  | { kind: "ort" }
+  | { kind: "unpassend" }
+  | { kind: "bekannt"; venue: Venue }
+  /** `isSure` nur mit voller Anschrift und nur, wenn es in keiner unserer Regionen liegt */
+  | { kind: "draussen"; isSure: boolean } {
   const parts = partsOf(stated);
   const address = addressOf(parts);
   // Der Geocoder kennt manche Hausnummer nicht und nennt dann nur die Straße, oder eine gleichnamige in anderer Stadt
@@ -169,8 +196,11 @@ export function judgeHit(
     return { kind: "unpassend" };
   const place = { municipality: geo.municipality, county: geo.county };
   const isOurs = REGION_IDS.some((id) => territoryStatus(REGIONS[id].territory, place) !== "draussen");
-  if (!isOurs || !inBounds(geo, REGIONS[region].bbox))
-    return { kind: "draussen", isSure: address !== undefined && parts.postcode !== undefined };
+  if (!isOurs || !inBounds(geo, REGIONS[region].bbox)) {
+    // Ein Fürther Anbieter in Nürnberg: Die Anschrift stimmt, nur zeigt die Karte seiner Region den Punkt nicht (ADR 0057)
+    if (isOurs && address) return { kind: "unpassend" };
+    return { kind: "draussen", isSure: !isOurs && address !== undefined && parts.postcode !== undefined };
+  }
   const near = address ? undefined : venues.find((v) => haversineMeters(v.geo, geo) <= SAME_SITE_METERS);
   return near ? { kind: "bekannt", venue: near } : { kind: "ort" };
 }
@@ -183,7 +213,7 @@ export function openPlace(
   providerId: string,
   stated: StatedPlace,
   o: { taken: ReadonlySet<string>; today: string },
-): FoundPlace | undefined {
+): (FoundPlace & { address: string }) | undefined {
   const parts = partsOf(stated);
   const name = parts.name ?? parts.street;
   const address = addressOf(parts) ?? [name, areaOf(parts)].filter(Boolean).join(", ");
@@ -210,7 +240,7 @@ export function locatedPlace(
   today: string,
 ): FoundPlace {
   const { street, postcode, city } = partsOf(place);
-  const isWhole = street && city && (postcode || !partsOf({ address: geo.display }).postcode);
+  const isWhole = place.address && street && city && (postcode || !partsOf({ address: geo.display }).postcode);
   const address = isWhole ? place.address : geo.display;
   const district = place.district ?? geo.district;
   return {

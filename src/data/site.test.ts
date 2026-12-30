@@ -3,7 +3,7 @@ import { fetchSite, lastSiteLoad, loadSiteData, onSiteLoad, type SiteEnv, SiteLo
 
 const DATA = { generatedAt: "2026-10-05T06:00:00+02:00", offers: [] };
 
-const URL = `${import.meta.env.BASE_URL}data/site.json`;
+const URL = `${import.meta.env.BASE_URL}data/angebote.json`;
 
 const ok = () => new Response(JSON.stringify(DATA), { status: 200 });
 const failed = () => Promise.reject(new TypeError("Failed to fetch"));
@@ -64,7 +64,7 @@ describe("frühe Anfrage aus index.html (Plan 0008, E4)", () => {
     expect(await loadSiteData("vgn")).toEqual(DATA);
     expect(fetch).toHaveBeenLastCalledWith(URL);
     await loadSiteData("vrr");
-    expect(fetch).toHaveBeenLastCalledWith(`${import.meta.env.BASE_URL}data/vrr/site.json`);
+    expect(fetch).toHaveBeenLastCalledWith(`${import.meta.env.BASE_URL}data/vrr/angebote.json`);
   });
 
   it("fetchSite lässt den Stand der Seite unberührt (fremde Angebote, Netzwechsel)", async () => {
@@ -117,6 +117,19 @@ describe("Fehlerarten (Plan 0008, E5)", () => {
     );
     expect(error.reason).toBe("server");
     expect(String(error.cause)).toContain("503");
+  });
+
+  it("packt die Termine aus (Plan 0089)", async () => {
+    const offers = [{ id: "a", slots: { gaps: [Date.UTC(2026, 10, 4, 8) / 60_000], minutes: 45 } }];
+    const packed = async () => new Response(JSON.stringify({ ...DATA, offers }), { status: 200 });
+    expect((await loadSiteData("vgn", env({ fetch: packed }))).offers).toEqual([
+      { id: "a", sessions: [{ start: "2026-11-04T09:00:00+01:00", end: "2026-11-04T09:45:00+01:00" }] },
+    ]);
+  });
+
+  it("server: Die Angebote haben nicht die erwartete Form", async () => {
+    const odd = async () => new Response(JSON.stringify({ generatedAt: DATA.generatedAt }), { status: 200 });
+    expect((await failure(loadSiteData("vgn", env({ fetch: odd })))).reason).toBe("server");
   });
 
   it("server: Antwort ist kein JSON", async () => {

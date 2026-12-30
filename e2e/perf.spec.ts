@@ -3,9 +3,9 @@
  * Nur Chromium: CDP-Drosselung und LCP-API gibt es nur dort. Der Schrift-Swap steht in font-swap.spec.ts.
  */
 import { expect, test } from "./fixtures.ts";
-import { clsFrom, observeVitals, readVitals, throttleMobile } from "./vitals.ts";
+import { clsFrom, LCP_BUDGET_MS, observeVitals, readVitals, throttleMobile } from "./vitals.ts";
 
-const BUDGET = { lcpMs: 2500, cls: 0.05 };
+const BUDGET = { lcpMs: LCP_BUDGET_MS, cls: 0.05 };
 
 /**
  * Messwert als Annotation und `[perf]`-Zeile ins Log, damit die Marge zum Budget in CI sichtbar ist (Plan 0013, E4).

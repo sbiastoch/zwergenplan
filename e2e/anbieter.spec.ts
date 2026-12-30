@@ -55,13 +55,13 @@ function collect(page: Page, filter: (url: string) => boolean = () => true): Req
 }
 const urls = (requests: Request[]) => requests.map((r) => new URL(r.url()).pathname);
 
-/** site.json zurückhalten, bis `release()` gerufen wird (auch den Frühstart aus index.html) */
+/** angebote.json zurückhalten, bis `release()` gerufen wird (auch den Frühstart aus index.html) */
 async function holdSite(page: Page) {
   let release: () => void = () => {};
   const held = new Promise<void>((resolve) => {
     release = resolve;
   });
-  await page.route("**/data/site.json", async (route) => {
+  await page.route("**/data/angebote.json", async (route) => {
     await held;
     await route.continue();
   });
@@ -174,7 +174,9 @@ test.describe("Lazy-Laden (E7, E9)", () => {
     expect(urls(requests.slice(before)), "erneutes Öffnen ohne Request").toEqual([]);
   });
 
-  test("Deep-Link ?anbieter=: Chunk und Katalog starten, bevor site.json beantwortet ist (E3)", async ({ page }) => {
+  test("Deep-Link ?anbieter=: Chunk und Katalog starten, bevor angebote.json beantwortet ist (E3)", async ({
+    page,
+  }) => {
     const release = await holdSite(page);
     const directory = page.waitForRequest((r) => isDirectory(r.url()));
     const chunk = page.waitForRequest((r) => isChunk(r.url()));
@@ -351,13 +353,13 @@ test.describe("Anbieter-Sheet und History (E3)", () => {
   });
 });
 
-test.describe("site.json scheitert (Arch-Review m3)", () => {
-  test.use({ allowedConsoleErrors: [/\/data\/site\.json\b/] });
+test.describe("angebote.json scheitert (Arch-Review m3)", () => {
+  test.use({ allowedConsoleErrors: [/\/data\/angebote\.json\b/] });
 
   test("Deep-Link ?anbieter=: kein Sheet über der Fehlerseite; „Nochmal versuchen“ öffnet es dann", async ({
     page,
   }) => {
-    await page.route("**/data/site.json", (route) => route.fulfill({ status: 503, body: "" }));
+    await page.route("**/data/angebote.json", (route) => route.fulfill({ status: 503, body: "" }));
     await page.goto("./?anbieter=fv3fpfp2");
     const alert = page.getByRole("alert");
     await expect(alert).toContainText("Die Angebote ließen sich gerade nicht laden.");
@@ -365,7 +367,7 @@ test.describe("site.json scheitert (Arch-Review m3)", () => {
     await expect(providerSheet(page)).toBeHidden();
     expect(new URL(page.url()).searchParams.get("anbieter")).toBe("fv3fpfp2");
 
-    await page.unroute("**/data/site.json");
+    await page.unroute("**/data/angebote.json");
     await alert.getByRole("button", { name: "Nochmal versuchen" }).click();
     await expect(providerSheet(page).getByRole("heading", { level: 2 })).toHaveText(/Kleines Theater/);
   });
@@ -433,7 +435,7 @@ test.describe("Datenstand (E6, M4)", () => {
   test("fehlt ein Anbieter in anbieter.json, steht er als Rückfall-Zeile da, im Sheet ohne Website-Knopf", async ({
     page,
   }) => {
-    // gleicher Datenstand, kein Reload: Der Theater-Eintrag fehlt einfach (z. B. Katalog älter als site.json, M4)
+    // gleicher Datenstand, kein Reload: Der Theater-Eintrag fehlt einfach (z. B. Katalog älter als angebote.json, M4)
     await page.route("**/data/anbieter.json", async (route) => {
       const response = await route.fetch();
       // Antwort des eigenen Fixture-Builds (beim Build per Zod geprüft); gelesen werden nur die IDs

@@ -28,6 +28,8 @@ export interface ExtractInput {
   candidates: number;
   /** Ortsbuch des Anbieters (Plan 0077, E2); fehlt es (Eval), gilt `venueId` */
   places?: PlaceBook | undefined;
+  /** Orte, die das Modell nie sieht, auch ohne Ortsbuch (ADR 0057) */
+  isUnclear?: (venueId: string) => boolean;
   /** YYYY-MM-DD in Berlin */
   today: string;
   /** Was die letzte Lesung dieser Einheit weiß; fehlt bei der ersten (auch Entdecken, Pflege und Eval) */

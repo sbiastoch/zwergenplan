@@ -1,6 +1,8 @@
 # ADR 0014 – Wochen-Nachricht per Web Push (Declarative Web Push, Zuschnitt auf dem Gerät)
 
 Status: **angenommen** (2026-10-06, mit Plan 0017, Schritt 7). Entwurf vom 2026-10-05, überarbeitet 2026-10-06.
+
+**Seit ADR 0058** (2026-12-30) heißt die Datei der Angebote `angebote.json`; „`site.json`“ meint hier dieselben Angebote.
 - **Teilweise ersetzt durch ADR 0042** (2026-10-31): Zuschnitt nur nach Anbieter-Abos und Alter, je Push nur `site.json`, kein Startpunkt und keine Such-Abos im Geräte-Speicher.
 - Baut auf ADR 0013 auf und ergänzt ADR 0002 (Hosting).
 - **Ändert** ADR 0013, Punkt 5 (`src/data/push.ts` liest die Registrierung selbst, Punkt 6 unten), und ADR 0011, Punkt 6 (neuer Anlass „beim Push“ für `wegzeit.json`, für alle gleich, Punkt 4 unten).

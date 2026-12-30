@@ -224,10 +224,17 @@ describe("Orte der Terminseiten gegen die Orte des Eintrags (Plan 0050, S3-Korre
   });
 
   it("Postleitzahlen aus dem Umland der Region (Plan 0084, E3)", () => {
-    const texts = ["Gemeindehaus, 26180 Rastede", "Halle, 40878 Ratingen", "Saal, 90547 Stein", "Saal, 80331 München"];
+    const texts = [
+      "Gemeindehaus, 26180 Rastede",
+      "Halle, 40878 Ratingen",
+      "Saal, 90547 Stein",
+      "Saal, 80331 München",
+      "Saal, 14542 Werder",
+    ];
     expect(missingTowns("oldenburg", texts, at("Schloßplatz 1, 26122 Oldenburg"))).toEqual(["Rastede"]);
     expect(missingTowns("duesseldorf", texts, at("Marktplatz 1, 40213 Düsseldorf"))).toEqual(["Ratingen"]);
     expect(missingTowns("fuerth", texts, at("Königstraße 86, 90762 Fürth"))).toEqual(["Stein"]);
+    expect(missingTowns("potsdam", texts, at("Am Alten Markt 1, 14467 Potsdam"))).toEqual(["Werder"]);
   });
 
   it("Stadtteil mit Bindestrich und Ort ohne PLZ zählen als vorhanden", () => {

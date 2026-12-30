@@ -88,12 +88,13 @@ Beispiel:
 Regeln:
 
 - **Werte werden nie geraten.** Fehlt eine Angabe, fehlt das Feld. Ausnahme sind die Pflichtfelder; für sie gelten die Regeln unten.
-- `venueId` ist eine `id` aus `venues` des Anbieters. Gibt es mehrere, entscheidet, welche Straße, welches Haus oder welcher Treffpunkt bei diesem Angebot steht. Steht dort nichts, ist es der Hauptort (der erste).
+- `venueId` ist eine `id` aus `venues` des Anbieters. Gibt es mehrere, entscheidet, welche Straße, welches Haus oder welcher Treffpunkt bei diesem Angebot steht. Steht dort nichts, ist es der Hauptort (der erste). Steht dort aber, dass der Ort fehlt („n. A.“, „Ort folgt“, „wird noch bekannt gegeben“), ist es nicht der Hauptort: Dann schreibst du genau das nach `place`, etwa `{"name": "n. A."}`.
 - `place` steht nur da, wenn dieses Angebot in einem Haus oder an einem Treffpunkt stattfindet, der **nicht** in `venues` steht. `name` ist die Einrichtung („Kita Lindenbaum“), `address` Straße, Hausnummer, Postleitzahl und Ort, soweit sie dastehen, beides abgeschrieben. Die Zeile, die ihn nennt, gehört zu `lines`; er darf auch auf der Detailseite des Angebots stehen. `venueId` ist dann der Hauptort und zählt nicht. Bei einem bekannten Angebot steht `place` neben `changes`. Kein `place` sind:
   - ein Raum oder Stockwerk in einem Haus aus `venues` („Kleiner Saal“, „Bewegungsraum“),
   - die Anschrift für Anmeldung, Büro, Bank oder Impressum und eine, die für die ganze Seite gilt,
   - ein Stadtteil oder eine Stadt ohne Haus,
   - der Name einer Person.
+- **Ein unbekannter oder unklarer Ort ist nie ein Grund, ein Angebot wegzulassen.** Nennt der Text nur den Namen eines Hauses oder eine Straße ohne Hausnummer, schreibst du genau das nach `place` und ergänzt nichts. Fehlt einem bekannten Angebot `venueId`, ist sein Ort noch unklar: Nennst du ihn, dann nur, wenn seine Zeilen ihn jetzt belegen, mit `venueId` in `changes` oder mit `place`. Sonst lässt du beides weg.
 - `title` macht das Angebot unterscheidbar, etwa durch Altersgruppe oder Wochentag, wenn es mehrere gleichnamige Gruppen gibt. Regelmäßige Angebote desselben Orts müssen sich in den ersten 60 Zeichen unterscheiden. Höchstens 140 Zeichen.
 - `summary` sind **eigene Worte**, nie kopierter Anbietertext: 1–2 Sätze, was passiert und was man wissen muss (etwa „Einstieg jederzeit möglich“). Termine, Preis und Platzzahl gehören nicht hinein, sie haben eigene Felder und ändern sich; auch nicht, bei wem man sich anmeldet. Höchstens 320 Zeichen.
 - `topics` stammen aus dem Vokabular des Schemas. Mindestens eines muss ein Inhalt sein; `vaeter`, `muetter` und `mehrsprachig` sind reine Merkmale und kommen nur zusätzlich dazu.
@@ -141,7 +142,7 @@ Jede Zeile mit einem Tag, einem Termin, einer Uhrzeit oder einem Satz zu den Fer
 | `ohne-kind` | Eltern ohne ihr Kind, oder die Kinder werden getrennt betreut; auch Rückbildung, Fitness, Yoga, Erste Hilfe oder Vortrag, wenn der Text das Kind nicht einlädt; Basare |
 | `vorbei` | kein Termin mehr im Horizont |
 | `abgesagt` | die Quelle sagt es ab |
-| `fremd` | ein anderer Veranstalter, der hier nur zu Gast ist, oder ein Ort außerhalb der Region |
+| `fremd` | ein anderer Veranstalter, der hier nur zu Gast ist, oder ein Ort außerhalb der Region. Das gilt nur, wenn der Text selbst eine andere Stadt oder ihre Postleitzahl nennt. Ein Ort, den du nicht kennst oder nicht zuordnen kannst, ist kein Grund |
 | `kein-kinderangebot` | nichts für Eltern mit kleinen Kindern, auch Öffnungs- und Bürozeiten |
 | `ohne-termin` | der Text nennt keinen Tag oder keine Uhrzeit dafür („alle 3 Monate“, „Termine auf Anfrage“) oder sagt, dass die Termine noch nicht feststehen oder das Angebot ruht („Start in Planung“, „Termine folgen“, „pausiert bis Oktober“); auch eine Interessentenliste. Sonst genügt ein Wochentag mit Uhrzeit |
 

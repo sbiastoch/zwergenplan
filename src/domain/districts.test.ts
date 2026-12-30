@@ -41,6 +41,12 @@ describe("DISTRICTS", () => {
     expect(districtById("oldenburg-kreyenbrueck")?.point).toEqual({ lat: 53.107, lon: 8.208 });
   });
 
+  it("Potsdamer IDs: Umlaute als ae/oe/ue, ß als ss, mit den eingemeindeten Dörfern (Plan 0088)", () => {
+    expect(districtById("potsdam-waldsiedlung")?.name).toBe("Waldsiedlung (Potsdam)");
+    expect(districtById("potsdam-gross-glienicke")?.point).toEqual({ lat: 52.467, lon: 13.105 });
+    expect(districtById("potsdam-babelsberg-sued")?.name).toBe("Babelsberg Süd");
+  });
+
   it("liegt in der bbox der eigenen Region (damit in der ihres Netzes), mit höchstens 3 Nachkommastellen", () => {
     for (const region of REGION_IDS)
       for (const { point } of DISTRICTS_BY_REGION[region]) {

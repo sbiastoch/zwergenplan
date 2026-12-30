@@ -174,6 +174,19 @@ describe("proveEntry: Orte, die der Eintrag nicht nennt (Plan 0077)", () => {
     const raw = readRaw(c.dir, entry.id);
     expect(raw && isV2(raw) && raw.places?.map((p) => p.name)).toEqual(["Kita Linde"]);
   });
+
+  it("ein Angebot am unklaren Ort zählt als Ertrag (Plan 0086, E3)", async () => {
+    const lost: Extractor = async (input, signal) => {
+      const r = await extractor(() => true)(input, signal);
+      if (r.outcome.kind !== "ok" || !input.places) throw new Error("Ortsbuch fehlt");
+      const venueId = input.places.unclear.add("Aula");
+      return { ...r, outcome: { ...r.outcome, events: r.outcome.events.map((e) => ({ ...e, venueId })) } };
+    };
+    const c = { ...ctx({ fetchInputs: fetchWith(), extractor: lost }), lookUp: () => async () => found };
+    expect(await proveEntry(entry, c)).toMatchObject({ kind: "ja" });
+    const raw = readRaw(c.dir, entry.id);
+    expect(raw && isV2(raw) && raw.places?.map((p) => [p.name, p.reason])).toEqual([["Aula", "unklar"]]);
+  });
 });
 
 describe("proveEntry: Ertrag je Seite und Gründe", () => {

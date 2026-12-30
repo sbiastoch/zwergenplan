@@ -2,62 +2,26 @@
  "version": 2,
  "units": {
   "kandidaten": {
-   "events": [
-    {
-     "providerId": "ev-st-jobst",
-     "venueId": "ev-st-jobst",
-     "title": "Miniclub Eltern-Kind-Gruppe (1–2 Jahre)",
-     "summary": "Spielen und Austausch für Kinder von 1 bis 2 Jahren mit ihren Eltern im Miniclubraum des Gemeindehauses St. Jobst. Die Treffen finden meist wöchentlich statt; im Eintrag ist nur der Termin 29.12.2026 genannt. Anmeldung und Kosten stehen nicht im Eintrag, bitte beim Veranstalter erfragen.",
-     "topics": [
-      "eltern-kind-gruppe",
-      "spielgruppe"
-     ],
-     "format": "regelmaessig",
-     "registration": "ohne-anmeldung",
-     "cost": "kostenlos",
-     "url": "https://www.evangelische-termine.de/detail-bt?ID=7984038",
-     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=7984038",
-     "category": "krabbel-spielgruppen",
-     "age": {
-      "minMonths": 12,
-      "maxMonths": 24
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Im Eintrag keine Platzangabe; Anmeldung und Kosten vorab beim Veranstalter (Ev.-Luth. St. Jobst) erfragen."
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-12-29T15:00",
-        "end": "2026-12-29T16:30"
-       }
-      ]
-     },
-     "via": "evtermine"
-    }
-   ],
-   "inputHash": "abbb5647d4d2d51e3ae841c7156549c2663c947903668c3c4dc0d08e258e350a",
+   "events": [],
+   "inputHash": "599dff8aedf592cfabc7480dee12978b1e30fc82463680ef95eca579d7196324",
    "model": "haiku",
-   "status": "ok",
-   "checkedAt": "2026-12-29T09:57:20+01:00",
-   "changedAt": "2026-12-23T08:51:15+01:00",
+   "status": "keine-termine",
+   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "changedAt": "2026-12-30T09:35:57+01:00",
+   "emptySince": "2026-12-30T09:35:57+01:00",
    "sources": [
     "evtermine"
    ],
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
     "excerpt": "5cee519fe03b09dc",
-    "lines": "miyykaA0JzlMJPCTOdsz0uBb-bLot_YhhRDmeYkL0mILgKi13ffitP_Z0Y33",
-    "at": [
-     "2-3"
-    ],
+    "lines": "amNtw7sz0uBb-bLot_YhhRDmeYkL0mILgKi13ffitP_Z0Y33",
+    "at": [],
     "other": {
-     "ohne-kind": "4-10"
+     "ohne-kind": "2-8"
     }
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
   }
  }
 }

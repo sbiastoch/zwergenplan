@@ -23,7 +23,7 @@ const SHELL: readonly RegExp[] = [
   /^src\/ui\/categories\.ts$/,
 ];
 
-/** `scripts/build-data.ts` schreibt site.json, anbieter.json, wegzeit.json, linien.json, ICS-Dateien und Vorschauseiten. */
+/** `scripts/build-data.ts` schreibt angebote.json, site.json, anbieter.json, wegzeit.json, linien.json, ICS-Dateien und Vorschauseiten. */
 const BUILD_DATA = /^scripts\/build-data\.ts$/;
 /** Vorschauseiten zum Teilen und 404.html (Plan 0026). */
 const SHARE_PAGES = /^scripts\/lib\/share-pages\.ts$/;
@@ -54,7 +54,7 @@ export const SPEC_COVERS: Readonly<Record<string, readonly RegExp[]>> = {
     BUILD_DATA,
   ],
   // Kern „Entdecken“: Liste nach Tagen, Schnellfilter und Sticker in der URL, Filter-Sheet, Altersfilter mit
-  // Geburtsdatum im Kind-Sheet, Kategorie-Etikett auf der Kachel, Lade- und Fehlerzustand von site.json.
+  // Geburtsdatum im Kind-Sheet, Kategorie-Etikett auf der Kachel, Lade- und Fehlerzustand von angebote.json.
   // App.tsx steht nur hier: Jede Änderung in src/ui/ erreicht App.tsx, app.spec läuft also immer mit (B3).
   "e2e/app.spec.ts": [
     /^src\/ui\/(App|ListView|OfferCard|Sheets|Chrome|KidSheet)\.tsx$/,
@@ -179,7 +179,7 @@ export const SPEC_COVERS: Readonly<Record<string, readonly RegExp[]>> = {
     /^src\/sw\/(sw|push-decision|push-tailor|resubscribe)\.ts$/,
     VITE_SW,
   ],
-  // Installierbare App und Service Worker: Manifest, Precache (vite-sw.ts), offline, Laufzeit-Cache von site.json
+  // Installierbare App und Service Worker: Manifest, Precache (vite-sw.ts), offline, Laufzeit-Cache von angebote.json
   // und wegzeit.json (build-data.ts), Vorschauseite mit aktivem Service Worker (share-pages.ts), „Alle Termine“
   // offline (ics-export).
   "e2e/pwa.spec.ts": [

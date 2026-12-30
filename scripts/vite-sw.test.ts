@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { type MiniBundle, precacheList, swVersion } from "./vite-sw.ts";
 
 const HTML = `<!doctype html><html><head>
-<script>window.__zpSite = fetch("/data/site.json");</script>
+<script>window.__zpSite = fetch("/data/angebote.json");</script>
 <script type="module" crossorigin src="/assets/index-AAA.js"></script>
 <link rel="modulepreload" crossorigin href="/assets/shared-BBB.js">
 <link rel="stylesheet" crossorigin href="/assets/index-CCC.css">
@@ -128,7 +128,7 @@ describe("swVersion (E3)", () => {
     expect(v).toMatch(/^[0-9a-f]{12}$/);
     expect(swVersion(list, HTML)).toBe(v);
     expect(swVersion([...list, "assets/x.css"], HTML)).not.toBe(v);
-    expect(swVersion(list, HTML.replace("site.json", "site2.json"))).not.toBe(v);
+    expect(swVersion(list, HTML.replace("angebote.json", "angebote2.json"))).not.toBe(v);
   });
 
   it("liest index.html auch als Bytes", () => {

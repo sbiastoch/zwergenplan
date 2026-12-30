@@ -123,6 +123,10 @@ export function detailsAt(placed: readonly PlacedDetail[], shown: Iterable<numbe
   return own.length > 0 ? [INTRO, ...own.map((d) => d.section.trimEnd())].join("\n\n") : "";
 }
 
+/** Text der Detailseiten, die sicher zu diesen Zeilen gehören; eine ohne Stelle beschreibt vielleicht einen anderen Kurs */
+export const detailsBeside = (placed: readonly PlacedDetail[], lines: readonly number[]): string =>
+  placed.flatMap(({ section, at }) => (lines.some((n) => at.has(n)) ? [section] : [])).join("\n");
+
 /**
  * Zeilen, die beim Aufteilen auch für ihre Detailseiten zählen: jede Seite dort, wo sie zum ersten Mal gezeigt wird. Bei
  * einer ohne Stelle weiß nur das Modell, wo ihr Kurs steht; sie zählt gleichmäßig überall

@@ -178,6 +178,33 @@ describe("renderStatus (E10)", () => {
     fetchReport: "# Abruf 2026-10-12\n\n- Anbieter: 4",
   });
 
+  it("Orte: Am unklaren hilft nur der Titel, das Angebot auf der Seite zu finden (Plan 0086, E6)", () => {
+    const event = RawEvent.parse({
+      providerId: "a",
+      venueId: "a-ort-unklar",
+      title: "Turnen | Mini",
+      summary: "Turnen mit Kind.",
+      topics: ["krabbelgruppe"],
+      format: "regelmaessig",
+      registration: "ohne-anmeldung",
+      cost: "kostenlos",
+      url: "https://example.org/a",
+      sourceUrl: "https://example.org/a",
+      availability: { status: "unbekannt" },
+      schedule: { kind: "weekly", weekdays: ["WE"], start: "10:00", from: "2026-10-07" },
+    });
+    const place = { id: "a-ort-unklar", name: "Aula", since: "2026-10-10", lastTry: "2026-10-10" };
+    const checked = { inputHash: "h", model: "haiku", status: "ok" as const };
+    const at = "2026-10-12T02:00:00+02:00";
+    const a = ProviderRaw.parse({
+      version: 2,
+      units: { "seite:https://example.org/a": { ...checked, events: [event], checkedAt: at, changedAt: at } },
+      places: [{ ...place, reason: "unklar" }],
+    });
+    const text = renderStatus({ report: r, verdict: assessRun(r, { live }), live, raws: { a }, stock: {} });
+    expect(text).toMatch(/\| a \| Aula \| – \| offen \(unklar\) \| 1: Turnen .{1,2} Mini \|/);
+  });
+
   it("Ampel und Gründe oben", () => {
     expect(md).toMatch(/^# Nachtlauf 2026-10-12 – Ampel: rot/);
     expect(md).toContain("- **rot:** 1 von 4 Anbietern mit Fehler (25 %, Grenze 20 %)");

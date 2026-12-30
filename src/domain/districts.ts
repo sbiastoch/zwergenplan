@@ -42,8 +42,17 @@
  *   node["place"="suburb"](area.a);
  *   out;
  *
+ * Potsdam (Plan 0088): `place=suburb`-Punkte und die `place=village`-Punkte der eingemeindeten Ortsteile (Golm, Fahrland,
+ * Groß Glienicke …) in der Stadtgrenze (OSM-Relation 62369), Stand 2026-12-30, auf 3 Nachkommastellen gerundet.
+ * „Waldsiedlung“ ist ein allgemeiner Name und trägt „(Potsdam)“.
+ *
+ *   [out:json][timeout:60];
+ *   area(3600062369)->.a;
+ *   node["place"~"^(suburb|village)$"](area.a);
+ *   out;
+ *
  * Die IDs sind fest: Sie stehen im localStorage (`zwergenplan.entfernung-ab`) und werden nie aus
- * dem Namen abgeleitet; Fürther mit Präfix `fuerth-`, Düsseldorfer mit `duesseldorf-`, Oldenburger mit `oldenburg-` (Umlaute als ae/oe/ue). Reihenfolge je Region: alphabetisch nach Name, deutsche
+ * dem Namen abgeleitet; Fürther mit Präfix `fuerth-`, Düsseldorfer mit `duesseldorf-`, Oldenburger mit `oldenburg-`, Potsdamer mit `potsdam-` (Umlaute als ae/oe/ue). Reihenfolge je Region: alphabetisch nach Name, deutsche
  * Sortierung. Die Gruppen für die Auswahl bildet `district-groups.ts`.
  */
 import { type GeoPoint, haversineMeters } from "./geo.ts";
@@ -201,12 +210,63 @@ const OLDENBURG: readonly District[] = [
   { id: "oldenburg-ziegelhof", name: "Ziegelhof", point: { lat: 53.152, lon: 8.21 } },
 ];
 
+const POTSDAM: readonly District[] = [
+  { id: "potsdam-auf-dem-kiewitt", name: "Auf dem Kiewitt", point: { lat: 52.395, lon: 13.041 } },
+  { id: "potsdam-babelsberg-nord", name: "Babelsberg Nord", point: { lat: 52.397, lon: 13.102 } },
+  { id: "potsdam-babelsberg-sued", name: "Babelsberg Süd", point: { lat: 52.387, lon: 13.103 } },
+  { id: "potsdam-berliner-vorstadt", name: "Berliner Vorstadt", point: { lat: 52.412, lon: 13.079 } },
+  { id: "potsdam-bornim", name: "Bornim", point: { lat: 52.424, lon: 13.007 } },
+  { id: "potsdam-bornstedt", name: "Bornstedt", point: { lat: 52.409, lon: 13.03 } },
+  { id: "potsdam-bornstedter-feld", name: "Bornstedter Feld", point: { lat: 52.421, lon: 13.041 } },
+  { id: "potsdam-brandenburger-vorstadt", name: "Brandenburger Vorstadt", point: { lat: 52.396, lon: 13.035 } },
+  { id: "potsdam-drewitz", name: "Drewitz", point: { lat: 52.364, lon: 13.127 } },
+  { id: "potsdam-eiche", name: "Eiche", point: { lat: 52.407, lon: 12.994 } },
+  { id: "potsdam-fahrland", name: "Fahrland", point: { lat: 52.468, lon: 13.012 } },
+  { id: "potsdam-golm", name: "Golm", point: { lat: 52.407, lon: 12.968 } },
+  { id: "potsdam-gross-glienicke", name: "Groß Glienicke", point: { lat: 52.467, lon: 13.105 } },
+  { id: "potsdam-grube", name: "Grube", point: { lat: 52.433, lon: 12.955 } },
+  {
+    id: "potsdam-hauptbahnhof-und-brauhausberg-nord",
+    name: "Hauptbahnhof und Brauhausberg Nord",
+    point: { lat: 52.39, lon: 13.065 },
+  },
+  { id: "potsdam-hermannswerder", name: "Hermannswerder", point: { lat: 52.385, lon: 13.037 } },
+  { id: "potsdam-historische-innenstadt", name: "Historische Innenstadt", point: { lat: 52.399, lon: 13.057 } },
+  { id: "potsdam-jaegervorstadt", name: "Jägervorstadt", point: { lat: 52.406, lon: 13.048 } },
+  { id: "potsdam-kartzow", name: "Kartzow", point: { lat: 52.492, lon: 12.978 } },
+  { id: "potsdam-kirchsteigfeld", name: "Kirchsteigfeld", point: { lat: 52.36, lon: 13.135 } },
+  { id: "potsdam-klein-glienicke", name: "Klein Glienicke", point: { lat: 52.409, lon: 13.103 } },
+  { id: "potsdam-krampnitz", name: "Krampnitz", point: { lat: 52.457, lon: 13.059 } },
+  { id: "potsdam-marquardt", name: "Marquardt", point: { lat: 52.458, lon: 12.967 } },
+  { id: "potsdam-nauener-vorstadt", name: "Nauener Vorstadt", point: { lat: 52.414, lon: 13.062 } },
+  { id: "potsdam-nedlitz", name: "Nedlitz", point: { lat: 52.438, lon: 13.036 } },
+  { id: "potsdam-neu-fahrland", name: "Neu Fahrland", point: { lat: 52.446, lon: 13.045 } },
+  { id: "potsdam-paaren", name: "Paaren", point: { lat: 52.486, lon: 12.935 } },
+  { id: "potsdam-potsdam-west", name: "Potsdam West", point: { lat: 52.387, lon: 13.024 } },
+  { id: "potsdam-sacrow", name: "Sacrow", point: { lat: 52.433, lon: 13.101 } },
+  { id: "potsdam-satzkorn", name: "Satzkorn", point: { lat: 52.477, lon: 12.988 } },
+  { id: "potsdam-schlaatz", name: "Schlaatz", point: { lat: 52.377, lon: 13.097 } },
+  { id: "potsdam-stern", name: "Stern", point: { lat: 52.377, lon: 13.135 } },
+  { id: "potsdam-teltower-vorstadt", name: "Teltower Vorstadt", point: { lat: 52.385, lon: 13.073 } },
+  { id: "potsdam-templiner-vorstadt", name: "Templiner Vorstadt", point: { lat: 52.384, lon: 13.048 } },
+  { id: "potsdam-uetz", name: "Uetz", point: { lat: 52.47, lon: 12.941 } },
+  { id: "potsdam-waldsiedlung", name: "Waldsiedlung (Potsdam)", point: { lat: 52.484, lon: 13.126 } },
+  {
+    id: "potsdam-waldstadt-i-und-industriegelaende",
+    name: "Waldstadt I und Industriegelände",
+    point: { lat: 52.365, lon: 13.105 },
+  },
+  { id: "potsdam-waldstadt-ii", name: "Waldstadt II", point: { lat: 52.364, lon: 13.091 } },
+  { id: "potsdam-zentrum-ost-und-nuthepark", name: "Zentrum Ost und Nuthepark", point: { lat: 52.394, lon: 13.075 } },
+];
+
 /** Stadtteile je Region; der `Record` verlangt für jede neue Region eine Liste (Plan 0036, E6) */
 export const DISTRICTS_BY_REGION: Readonly<Record<RegionId, readonly District[]>> = {
   fuerth: FUERTH,
   nuernberg: NUERNBERG,
   duesseldorf: DUESSELDORF,
   oldenburg: OLDENBURG,
+  potsdam: POTSDAM,
 };
 
 export const DISTRICTS: readonly District[] = REGION_IDS.flatMap((r) => DISTRICTS_BY_REGION[r]);

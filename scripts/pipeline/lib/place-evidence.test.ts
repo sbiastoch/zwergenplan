@@ -171,7 +171,7 @@ describe("statedPlace: Der Ort, den der Code selbst setzt", () => {
 });
 
 describe("unknownPlace: Das Angebot findet an einem Ort statt, den der Katalog nicht kennt", () => {
-  const unknown = (text: string, venues = VENUES) => unknownPlace(text, "haus", venues, PROVIDER);
+  const unknown = (text: string, venues = VENUES) => unknownPlace(text, "haus", venues, PROVIDER)?.code;
 
   it("die Anschrift steht dabei, und kein Ort des Anbieters", () => {
     expect(unknown("Herzla-Laden, Geleitsgasse 4, 90762 Fürth\nDienstag 10:30h")).toBe("90762");
@@ -201,6 +201,31 @@ describe("unknownPlace: Das Angebot findet an einem Ort statt, den der Katalog n
     expect(unknown("Gemeindesaal St. Rochus, 90513 Zirndorf")).toBeUndefined();
   });
 
+  it.each([
+    ["Haus am See, Seeweg 4, 91052 Erlangen", true],
+    ["Haus am See, Seeweg 4, 91126 Schwabach", true],
+    ["Haus am See, Seeweg 4, 97070 Würzburg", true],
+    ["Haus am See, Seeweg 4, 90513 Zirndorf", false],
+    ["Haus am See, Seeweg 4, 90613 Großhabersdorf", false],
+    ["Haus am See, Seeweg 4, 90408 Nürnberg", false],
+    ["Haus am See, Seeweg 4, 90408 Nürnberg-Nord", false],
+    ["Büro: Seeweg 4, 91052 Erlangen\nKurs: Lindenweg 4, 90408 Nürnberg", false],
+  ])("außerhalb nur, wenn hinter jeder Postleitzahl eine fremde Stadt steht: %s", (text, isOutside) => {
+    expect(unknownPlace(text, "haus", VENUES, PROVIDER)).toMatchObject({ isOutside });
+  });
+  it.each([
+    ["Rheinweg 1, 40221 Düsseldorf", "Markt 3, 40878 Ratingen", true],
+    ["Huntestr. 1, 26135 Oldenburg", "Schlossweg 3, 26180 Rastede", true],
+    ["Am Alten Markt 1, 14467 Potsdam", "Schlossweg 3, 14109 Berlin", true],
+    ["Am Alten Markt 1, 14467 Potsdam", "Dorfstraße 5, 14476 Groß Glienicke", false],
+    ["Rheinweg 1, 40221 Düsseldorf", "Markt 3, 40599 Düsseldorf", false],
+    ["Festweg 1, 90402 Nürnberg", "Hauptstr. 4, 90455 Kornburg", false],
+    ["Festweg 1, 90402 Nürnberg", "Schulweg 2, 90762 Fuerth", false],
+  ])("auch neben %s: %s", (address, text, isOutside) => {
+    const venues = [{ id: "haus", name: "Familienhaus", address }];
+    expect(unknownPlace(text, "haus", venues, PROVIDER)).toMatchObject({ isOutside });
+  });
+
   it("nennt der Text auch einen bekannten Ort, bleibt das Angebot", () => {
     expect(unknown("Winterstr. 22, 90425 Nürnberg")).toBeUndefined();
     expect(unknown("90427 Nürnberg, Anmeldung: Büro, 90762 Fürth")).toBeUndefined();
@@ -219,7 +244,7 @@ describe("unknownPlace: Das Angebot findet an einem Ort statt, den der Katalog n
       { id: "studio", name: "Studiobühne", address: "Seestraße 3, 90425 Nürnberg" },
     ];
     const at = (lines: string[], venueId = "central") =>
-      unknownPlace(lines.join("\n"), venueId, venues, "Stadttheater Musterstadt – Junge Bühne");
+      unknownPlace(lines.join("\n"), venueId, venues, "Stadttheater Musterstadt – Junge Bühne")?.code;
     const OWN = ["Stadttheater Musterstadt", "Marktplatz 1, 90402 Nürnberg"];
 
     it.each([
@@ -247,7 +272,7 @@ describe("unknownPlace: Das Angebot findet an einem Ort statt, den der Katalog n
     it("ein „Gemeindehaus“ gibt es überall, auch nach einem Umzug", () => {
       const hall = [{ id: "saal", name: "Gemeindehaus", address: "Winterstraße 22, 90431 Nürnberg" }];
       const text = ["Mo im Gemeindehaus", "St. Anna", "Hallstr. 5, 90402 Nürnberg"].join("\n");
-      expect(unknownPlace(text, "saal", hall, "St. Anna – Kirchengemeinde")).toBe("90402");
+      expect(unknownPlace(text, "saal", hall, "St. Anna – Kirchengemeinde")?.code).toBe("90402");
     });
 
     it.each([

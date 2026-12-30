@@ -210,21 +210,19 @@ export function judgeInputOf(o: {
 
 /**
  * Übernahme nach dem Urteil: Jedes `gleich` wird `keepIds` am Event (Beginn → alte ID).
- * `placed` nennt den Ort eines alten Angebots, wenn der des neuen noch offen ist (Plan 0077, E4): Dort bleibt es, bis
- * die Lage feststeht. Sonst verlöre ein bekanntes Angebot seinen Punkt auf der Karte
+ * `placed` nennt, wo ein altes Angebot bleibt, wenn der Ort des neuen noch offen ist (Plan 0077, E4): am alten Ort, bis
+ * die Lage feststeht, sonst verlöre es seinen Punkt auf der Karte. Ist der neue unklar, bleibt es ohne `movingTo`
  */
 export function withKeepIds(
   next: UnitState,
   keepIds: Decision["keepIds"],
-  placed: (id: string, venueId: string) => string | undefined = () => undefined,
+  placed: (id: string, venueId: string) => Pick<RawEvent, "venueId" | "movingTo"> | undefined = () => undefined,
 ): UnitState {
   if (keepIds.length === 0) return next;
   const events = next.events.map((e, i) => {
     const own = keepIds.filter((k) => k.index === i);
     if (own.length === 0) return e;
-    const old = own.flatMap((k) => placed(k.id, e.venueId) ?? [])[0];
-    // steht das alte schon an diesem offenen Ort, zieht nichts um
-    const at = old === undefined || old === e.venueId ? {} : { venueId: old, movingTo: e.venueId };
+    const at = own.flatMap((k) => placed(k.id, e.venueId) ?? [])[0];
     return { ...e, ...at, keepIds: { ...e.keepIds, ...Object.fromEntries(own.map((k) => [k.start, k.id])) } };
   });
   return { ...next, events };

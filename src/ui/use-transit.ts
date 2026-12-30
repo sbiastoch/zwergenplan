@@ -235,7 +235,7 @@ export interface TransitApi {
 
 /**
  * `origin` beim ersten Aufruf entscheidet über das Laden beim Start (gespeicherter Startpunkt, E9; ADR 0017). Danach geht der
- * Startpunkt nur noch in die Rechnung ein. `placeKeys`: Orte der Seite (`undefined`, solange `site.json` lädt).
+ * Startpunkt nur noch in die Rechnung ein. `placeKeys`: Orte der Seite (`undefined`, solange `angebote.json` lädt).
  */
 export function useTransit(origin: Origin | undefined, placeKeys: ReadonlySet<string> | undefined): TransitApi {
   const [state, dispatch] = useReducer(transitReducer, origin !== undefined, initialTransitState);

@@ -13,5 +13,5 @@ export function dataPath(network: NetworkId, name: "offers.json" | "ruhend.json"
 /** Datei der Website, unter `data/` */
 export const siteDataPath = (
   network: NetworkId,
-  name: "site.json" | "anbieter.json" | "wegzeit.json" | "linien.json",
+  name: "angebote.json" | "site.json" | "anbieter.json" | "wegzeit.json" | "linien.json",
 ): string => (network === "vgn" ? name : `${network}/${name}`);

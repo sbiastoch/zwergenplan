@@ -2,6 +2,8 @@
 
 Status: **angenommen** (2026-10-31, mit Plan 0054, Nachtrag A), Nutzerentscheid vom 2026-10-31.
 
+**Seit ADR 0058** (2026-12-30) heißt die Datei der Angebote `angebote.json`; „`site.json`“ meint hier dieselben Angebote.
+
 - **Ändert** ADR 0037, Punkte 2 und 7: Der Zuschnitt kennt nur Anbieter-Abos und Alter. Es gibt keine Such-Abos und keine Glocke an der Schnellfilter-Zeile mehr.
 - **Ändert** ADR 0027 (in der Fassung von ADR 0037): Der App-Chunk lädt vor, sobald eine Glocke sichtbar ist. Das sind nur noch der Tab „Anbieter“ und das Anbieter-Sheet.
 - **Ändert** ADR 0014: Der Service Worker lädt bei jedem Push nur `data/site.json`. Gespiegelt werden Geburtsdatum und Anbieter-Abos. Der Startpunkt liegt nicht mehr in der IndexedDB. Damit entfällt die Ergänzung von ADR 0014 zu ADR 0017, Punkte 1 und 3.

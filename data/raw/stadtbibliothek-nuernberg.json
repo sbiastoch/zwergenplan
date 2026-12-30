@@ -6,7 +6,7 @@
    "inputHash": "68a63dd302fd50c056c704c178c24ae456dede42d5e1b79cac152863df715e2f",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-29T09:57:20+01:00",
+   "checkedAt": "2026-12-30T09:35:57+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "emptySince": "2026-12-18T08:09:44+01:00",
    "read": {
@@ -92,7 +92,7 @@
    "inputHash": "f1c1efe56a4f10a7e7e967bb4c3d1cd754c78d679be6890c27af9e451d8599d5",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-29T09:57:20+01:00",
+   "checkedAt": "2026-12-30T09:35:57+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "sources": [
     "stadt-vk"

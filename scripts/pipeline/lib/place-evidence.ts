@@ -5,6 +5,7 @@
  */
 import { REGIONS } from "../../../src/domain/regions.ts";
 import type { Anbieter } from "../../../src/domain/schema.ts";
+import { isOurCode, OUR_TOWNS } from "./our-area.ts";
 
 export type Venue = Pick<Anbieter["venues"][number], "id" | "name" | "address">;
 
@@ -132,10 +133,11 @@ export function statedPlace(
 
 /** „90762 Fürth“ auf einer Zeile; ohne Ort dahinter kann eine Zahl alles sein, etwa eine Kursnummer („93869 Mini-Club“) */
 const NUMBERED = /(?<![\p{L}\d-])(\d{5}) +(?=\p{Lu}\p{L})/gu;
-const CITIES = Object.values(REGIONS).flatMap((r) => r.territory.municipalities.map((m) => m.toLowerCase()));
+const CITIES = Object.values(REGIONS).flatMap((r) => r.territory.municipalities);
+const startsWith = (after: string, towns: readonly string[]) =>
+  towns.some((town) => after.toLowerCase().startsWith(town.toLowerCase()) && !/^\p{L}/u.test(after.slice(town.length)));
 /** Steht eine Stadt der Regionen dahinter, ist es eine Anschrift */
-const isCity = (after: string) =>
-  CITIES.some((city) => after.toLowerCase().startsWith(city) && !/^\p{L}/u.test(after.slice(city.length)));
+const isCity = (after: string) => startsWith(after, CITIES);
 /**
  * In einem Ort des Umlands ist es eine, wenn eine Straße davor steht, vielleicht eine Zeile höher: mit Hausnummer, oder in
  * einem Wort und mit Komma („Festplatz,“). „1 freier Platz“ ist keine.
@@ -151,25 +153,26 @@ const STREET_CHARS = 60;
 /**
  * Postleitzahl eines Orts, den der Katalog nicht kennt: Der Text nennt eine Anschrift der Gegend, aber keinen Ort des
  * Anbieters. Am Hauptort stünde das Angebot unter einer falschen Adresse. (Gemessen an 1.191 Fundstellen: 21 Treffer,
- * alle an zwei Orten, die dem Katalog wirklich fehlten.)
+ * alle an zwei Orten, die dem Katalog wirklich fehlten.) `isOutside`: Weder Stadt noch Postleitzahl gehören zu
+ * unseren Regionen, dort findet es sicher nicht im Gebiet statt (Plan 0086, E1).
  */
 export function unknownPlace(
   source: string,
   venueId: string,
   venues: readonly Venue[],
   provider: string,
-): string | undefined {
+): { code: string; isOutside: boolean } | undefined {
   // Ein Name zählt nur, wo der Katalog keine Postleitzahl hat („Wöhrder See“): Ein „Gemeindehaus“ gibt es überall
   if (mentionsOf(source, venues, provider).some((v) => v.street || v.code || (v.name && !v.hasCode))) return undefined;
   const known = knownCodes(venues);
-  const code = [...source.matchAll(NUMBERED)].flatMap(({ 0: matched, 1: found = "", index }) => {
-    const isAddress =
-      isCity(source.slice(index + matched.length)) ||
-      STREET.test(source.slice(Math.max(0, index - STREET_CHARS), index));
-    return isAddress && isNear(found, known) ? [found] : [];
-  })[0];
-  if (code === undefined) return undefined;
-  return isAtOwnPlace(source, venueId, venues, provider) ? undefined : code;
+  const addresses = [...source.matchAll(NUMBERED)].flatMap(({ 0: matched, 1: code = "", index }) => {
+    const after = source.slice(index + matched.length);
+    const isAddress = isCity(after) || STREET.test(source.slice(Math.max(0, index - STREET_CHARS), index));
+    return isAddress && isNear(code, known) ? [{ code, isOurs: startsWith(after, OUR_TOWNS) || isOurCode(code) }] : [];
+  });
+  const address = addresses.find((a) => a.isOurs) ?? addresses[0];
+  if (!address || isAtOwnPlace(source, venueId, venues, provider)) return undefined;
+  return { code: address.code, isOutside: !address.isOurs };
 }
 
 /** Diese Namen trägt in jeder Stadt ein Haus, sie belegen nichts */

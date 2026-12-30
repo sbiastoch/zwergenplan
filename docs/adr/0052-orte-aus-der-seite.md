@@ -16,8 +16,8 @@ Bis Plan 0077 verlangte die Leseanleitung, ein Angebot an einem unbekannten Ort 
 1. **Das Modell sagt, dass ein Ort fehlt** (`place`: Name und Anschrift, wie sie dastehen). Es zählt nur, was die Zeilen des Angebots oder seine Detailseite belegen (`evidencedPlace`, `scripts/pipeline/lib/found-places.ts`).
 2. **Der Lauf schlägt ihn nach** (`createPlaceBook`, `scripts/pipeline/lib/place-book.ts`; Netz in `io/geocode.ts`): höchstens 60 Anfragen je Nacht, vier je Minute. Ein Treffer gilt nur mit passender Straße, Hausnummer und Postleitzahl und im Gebiet einer Region. Das Entdecken nutzt denselben Weg.
 3. **Ersetzt durch ADR 0057** (seit 2026-12-29 erscheint es ohne Lage). Bis dahin: **Kein Ort ist besser als ein falscher.** Ein neues Angebot, dessen Ort sich nicht finden lässt, ist gelesen und gespeichert, aber unsichtbar. Es erscheint ohne neue Lesung, sobald die Lage feststeht.
-4. **Ein bekanntes Angebot bleibt sichtbar** am alten Ort und trägt `movingTo`. Den Umzug sieht das ID-Gate wie jeden Ortswechsel.
-5. **Einmal vergebene Orts-IDs bleiben.** Gefundene Orte entfallen nie von selbst.
+4. **Ein bekanntes Angebot bleibt sichtbar** am alten Ort und trägt `movingTo`; von einem unklaren Ort zieht es sofort um (ADR 0057, Punkt 10). Den Umzug sieht das ID-Gate wie jeden Ortswechsel.
+5. **Einmal vergebene Orts-IDs bleiben.** Gefundene Orte entfallen nie von selbst, unklare schon (ADR 0057, Punkt 10).
 6. **Der Katalog gewinnt bei gleicher ID.** So berichtigt ein Mensch einen Ort. Dieselbe Adresse unter einer anderen ID ergibt nur eine Warnung.
 7. **Der Abruf kennt nur den Katalog.** Sonst zöge ein öffentliches Bad, in dem eine Schwimmschule zu Gast ist, fremde Termine aus den Sammelkalendern an.
 

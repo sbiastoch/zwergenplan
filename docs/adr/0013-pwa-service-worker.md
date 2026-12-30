@@ -2,6 +2,8 @@
 
 Status: angenommen (2026-10-05, mit Stufe 1 von Plan 0011, Schritt 5). Ergänzt ADR 0002 und die Bootstrap-Regel in `docs/architecture.md`. Details stehen in Plan 0011 (E2–E7), Abweichungen der Umsetzung dort unter „Umsetzung“.
 
+**Seit ADR 0058** (2026-12-30) heißt die Datei der Angebote `angebote.json`; „`site.json`“ meint hier dieselben Angebote.
+
 ## Kontext
 
 - Familie und Freunde öffnen den Zwergenplan fast nur auf dem Handy. Ohne Manifest gibt es kein eigenes Icon und keinen Vollbild-Start. Ohne Netz bricht die Seite mit „Keine Verbindung“ ab.

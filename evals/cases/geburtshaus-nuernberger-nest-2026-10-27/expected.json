@@ -113,6 +113,30 @@
       ]
     },
     {
+      "id": "h2pae3r4",
+      "title": "Rückbildung mit/ohne Baby – Mittagskurs ab 15.1.2027",
+      "venueId": "geburtshaus-nuernberger-nest-ort-unklar",
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenlos",
+      "category": "bewegung",
+      "topics": [
+        "rueckbildung"
+      ],
+      "availability": {
+        "status": "frei"
+      },
+      "starts": [
+        "2027-01-15T12:00:00+01:00",
+        "2027-01-22T12:00:00+01:00",
+        "2027-01-29T12:00:00+01:00",
+        "2027-02-05T12:00:00+01:00",
+        "2027-02-12T12:00:00+01:00",
+        "2027-02-19T12:00:00+01:00",
+        "2027-02-26T12:00:00+01:00"
+      ]
+    },
+    {
       "id": "kygey9fp",
       "title": "Stilltreff Milch-Café mit Stillberaterin Sonja Knittel",
       "venueId": "geburtshaus-nuernberger-nest",
@@ -144,18 +168,6 @@
         "2027-03-22T12:00:00+01:00",
         "2027-04-05T12:00:00+02:00",
         "2027-04-12T12:00:00+02:00"
-      ]
-    },
-    {
-      "title": "Rückbildung mit/ohne Baby – Mittagskurs ab 15.1.2027",
-      "starts": [
-        "2027-01-15T12:00:00+01:00",
-        "2027-01-22T12:00:00+01:00",
-        "2027-01-29T12:00:00+01:00",
-        "2027-02-05T12:00:00+01:00",
-        "2027-02-12T12:00:00+01:00",
-        "2027-02-19T12:00:00+01:00",
-        "2027-02-26T12:00:00+01:00"
       ]
     }
   ]

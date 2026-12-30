@@ -7,7 +7,7 @@ describe("Budgets der Daten je Netz (Plan 0078, E3)", () => {
   const limits = JSON.parse(readFileSync(new URL("../../.size-limit.json", import.meta.url), "utf8")) as SizeLimit[];
 
   it("jede Datendatei hat eine Grenze in .size-limit.json, eine unbekannte ist ein Fehler", () => {
-    for (const name of ["site.json", "anbieter.json", "wegzeit.json", "linien.json"])
+    for (const name of ["angebote.json", "site.json", "anbieter.json", "wegzeit.json", "linien.json"])
       expect(limitOf(limits, `dist/data/${name}`)).toBeGreaterThan(1000);
     expect(() => limitOf(limits, "dist/data/neu.json")).toThrow(/keine Grenze/);
   });

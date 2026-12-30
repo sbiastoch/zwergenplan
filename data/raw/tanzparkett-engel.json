@@ -40,21 +40,22 @@
    "inputHash": "f3df8cd05dc4c19d485582272d4522036fa9998cfefa245635a8cc457bad4dc8",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-29T09:57:20+01:00",
+   "checkedAt": "2026-12-30T09:35:57+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
-    "whole": "2026-12-28T09:08:48+01:00",
+    "whole": "2026-12-30T07:46:24+01:00",
     "excerpt": "9e0773a5509e6b0e",
     "lines": "7aunzkwB7KFT9k16MUAiP9SD0Mis72jvK-W5zbTuKuRrMLGr9tTtm2mMcAK2MlZ3Pvka66Mnk3D1c0QiG5uAtY_05UD1sBzCYW2YPyQiG5uAUd5XZiEx8JoMMlZ3Pv4dt_aE0OcNCJQiG5uA6CN30hcQseA4QiG5uAmEPVaGYIsGilFnqTEoQiG5uAzvEKwguA80UFnA58mmQiG5uA6fhZljQiG5uA60yeVqgRsMHEa5BUD4QiG5uAs82wbcWhOieAAhUzlkg4bR2CRFGh37sH4WYmfSp94m_WPCkuGXQzksJvbVQpyjTnPIRaxUyRfSp94myjTnPITgfmqaWcbmUcm5wfXh97IEFlMlZ3Pv9sVkbwgT_VsbB50RwVMlZ3PvoOXXimp8jfNRGbsBPjQiG5uAz4niefX1OA2eQiG5uA0XkG0FQiG5uAe5DMyVSi7y-7MlZ3PvAn6bG_PLniOyhqwXu11qhwCSQiG5uAEQVjO1eP4NXvQiG5uAh-bCBDQiG5uAelYaUG5UQWDUL9A4HwmeawkWeQQJLUk3IEbaLXlXxR0AslbW0OM8nfMlZ3Pv00TeJafTBvD9JzjBZf8oiOH7NYaEcebUyAGdy70rr7E7D0Ny3v1Q53APhskUf_GGk5qOGgoW",
     "at": [
-     "5,94-98"
+     "94-98"
     ],
     "other": {
-     "ab-3": "9-93,99-101",
+     "ab-3": "9-44,49-93,99-101",
+     "ohne-kind": "45-48",
      "fremd": "102-108"
     }
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
   }
  }
 }

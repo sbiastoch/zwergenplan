@@ -20,3 +20,6 @@ Bei der Pflege nicht erneut aufnehmen, außer die Lage hat sich geändert.
 | Innenstadtgemeinden St. Sebald, St. Lorenz, St. Egidien, St. Jakob, Frauenkirche, St. Anton, Herz Jesu | keine Eltern-Kind-Gruppen |
 | PEKiP e.V. Gruppensuche | nur per Browser; mit claude-in-chrome bei Gelegenheit auswerten |
 | Evang. Fachstelle Alleinerziehende – eckstein-Treff | Kinder werden separat betreut (4. Stock), kein Eltern-Kind-Angebot (Lauf 2026-10-04) |
+| Ev. Erlöserkirchengemeinde Potsdam (Krabbelgruppe) | einzige Quelle ein Beitrag von 2022 über eine selbst organisierte Gruppe (2026-12-30) |
+| hebammen-potsdam.de (PEKiP) | robots.txt sperrt die Seite (2026-12-30) |
+| hebammeinpotsdam.de | HTTP 403 (2026-12-30) |

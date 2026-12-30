@@ -113,6 +113,7 @@ export function createExtractor(opts: ExtractorOptions = {}): Extractor {
       details: input.attached,
       absent: input.absent,
       places: input.places,
+      isUnclear: input.isUnclear,
       // Datenhorizont heute + 12 Monate (E5)
       horizon: { from: input.today, to: addMonths(input.today, 12) },
       freeDays: await freeDaysFor(input.today, networkOf(input.provider.region)),

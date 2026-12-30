@@ -444,18 +444,24 @@ export type BeilageState = z.infer<typeof BeilageState>;
  * Ort, den eine Seite nennt und der Katalog nicht kennt (Plan 0077, E3). Mit `geo` ist er gefunden, ohne ist die Lage
  * offen, und das Angebot erscheint nur mit seinem Namen (ADR 0057): `ausfall` fragt die nächste Nacht wieder,
  * `kein-treffer` nach 30 Tagen. `ausserhalb` heißt sicher außerhalb des Gebiets; da erscheint nichts, und niemand fragt.
+ * `unklar` heißt, dass schon die Seite ihn nicht belegt: Er hat keine Anschrift, und niemand schlägt ihn nach. Je Gruppe
+ * gibt es einen eigenen (`lib/unclear-places.ts`), sonst verschmölzen zwei gleichnamige.
  */
 export const FoundPlace = Venue.omit({ geo: true, hint: true })
   .extend({
+    address: Venue.shape.address.optional(),
     geo: Venue.shape.geo.optional(),
     since: z.iso.date(),
-    reason: z.enum(["ausfall", "kein-treffer", "ausserhalb"]).optional(),
+    reason: z.enum(["ausfall", "kein-treffer", "ausserhalb", "unklar"]).optional(),
     lastTry: z.iso.date().optional(),
     /** Tag, an dem die Lage feststand, für den Bericht */
     foundOn: z.iso.date().optional(),
   })
   .refine((p) => (p.geo === undefined) === (p.reason !== undefined && p.lastTry !== undefined), {
     message: "reason und lastTry genau ohne geo",
+  })
+  .refine((p) => (p.address === undefined) === (p.reason === "unklar"), {
+    message: "ohne address genau bei unklar",
   });
 export type FoundPlace = z.infer<typeof FoundPlace>;
 
@@ -468,8 +474,10 @@ export const ProviderRawV2 = z
     version: z.literal(2),
     units: z.record(z.string().regex(/^(seite:.+|kandidaten)$/), UnitState),
     beilagen: z.record(z.string().regex(/^seite:.+$/), BeilageState).optional(),
-    /** gefundene und offene Orte; entfallen nie von selbst, sonst wechselte die ID eines Orts */
+    /** gefundene und offene Orte; entfallen nie von selbst, sonst wechselte die ID eines Orts; nur ein unklarer geht, wenn nichts mehr dort steht (seine Nummer bleibt vergeben, `unclearIssued`) */
     places: z.array(FoundPlace).min(1).optional(),
+    /** höchste je vergebene Nummer eines unklaren Orts: Keine kommt wieder (ADR 0057) */
+    unclearIssued: z.int().min(1).optional(),
   })
   .superRefine((r, ctx) => {
     for (const [id, u] of Object.entries(r.units))
@@ -532,7 +540,9 @@ export const venuesFrom = (raws: Readonly<Record<string, ProviderRaw>>): FoundVe
       id,
       placesOf(raw).flatMap(({ geo, since: _s, reason, lastTry: _l, foundOn: _f, address, ...place }) => {
         if (reason === "ausserhalb") return [];
-        return [{ ...place, ...(geo || address !== place.name ? { address } : {}), ...(geo ? { geo } : {}) }];
+        return [
+          { ...place, ...(address && (geo || address !== place.name) ? { address } : {}), ...(geo ? { geo } : {}) },
+        ];
       }),
     ]),
   );
@@ -588,7 +598,9 @@ export function foundPlaceWarnings(raw: ProviderRaw, provider: Extract<Provider,
   const ids = new Set(provider.venues.map((v) => v.id));
   const places = (isV2(raw) && raw.places) || [];
   const twins = places.flatMap((p) => {
-    const twin = ids.has(p.id) ? undefined : provider.venues.find((v) => sameStreetAddress(v.address, p.address));
+    const { address } = p;
+    const twin =
+      ids.has(p.id) || !address ? undefined : provider.venues.find((v) => sameStreetAddress(v.address, address));
     return twin
       ? [`${provider.id}: Ort ${twin.id} im Katalog ist der gefundene ${p.id}; diese ID gehört in den Katalog`]
       : [];
@@ -607,6 +619,8 @@ export interface RawContext {
   freeDays: ExpandWindow["freeDays"];
   /** So heißt ein Event in den Meldungen; Standard ist sein Platz in der Liste mit Titel */
   nameOf?: (index: number) => string;
+  /** Orte, die das Modell nicht kennt und keine Meldung nennt (ADR 0057) */
+  isHidden?: (venueId: string) => boolean;
 }
 
 export type RawValidation =
@@ -676,7 +690,7 @@ export function validateRaw(input: unknown, ctx: RawContext): RawValidation {
     else if (provider.role !== "anbieter") errors.push(`${w}: ${e.providerId} ist kein Anbieter (${provider.role})`);
     else if (!provider.venues.some((v) => v.id === e.venueId))
       errors.push(
-        `${w}: Ort ${e.venueId} gehört nicht zu ${e.providerId} (Orte: ${provider.venues.map((v) => v.id).join(", ")})`,
+        `${w}: Ort ${e.venueId} gehört nicht zu ${e.providerId} (Orte: ${provider.venues.flatMap((v) => (ctx.isHidden?.(v.id) ? [] : [v.id])).join(", ")})`,
       );
     const occurrences = expandSchedule(e.schedule, {
       to: expansionWindow(e, ctx.horizon.to),

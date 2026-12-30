@@ -193,7 +193,7 @@ const jumpFindings = (jumps: NightlyReport["build"]["jumps"]): WatchFinding[] =>
 
 /** So viele Nächte darf ein Ort offen sein, ehe der Wächter ihn nennt */
 const OPEN_PLACE_DAYS = 2;
-/** Orte ohne Lage, an denen ein Angebot wartet (Plan 0077, E4) */
+/** Orte ohne Lage, an denen ein Angebot steht oder auf die es wartet (Plan 0077, E4), auch unklare (Plan 0086, E6) */
 function placeFindings(providerId: string, raw: ProviderRawV2, today: string): WatchFinding[] {
   const used = placesIn(raw.units);
   const open = (raw.places ?? []).filter(
@@ -202,7 +202,7 @@ function placeFindings(providerId: string, raw: ProviderRawV2, today: string): W
   );
   const [first] = open.map((p) => p.since).sort();
   if (!first) return [];
-  const names = open.map((p) => `${p.name}, ${p.address} (${p.id}, ${p.reason})`).join("; ");
+  const names = open.map((p) => `${[p.name, p.address].filter(Boolean).join(", ")} (${p.id}, ${p.reason})`).join("; ");
   return [{ subject: providerId, kind: "ort", reason: `Lage offen: ${names}`, since: `${first}T00:00:00Z` }];
 }
 

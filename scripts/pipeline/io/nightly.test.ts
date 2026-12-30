@@ -1158,6 +1158,55 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
       expect(shown(dirsOf)).toMatchObject({ ids: Object.values(ids).sort(), venues: [HAUS] });
       expect(rawUnit(dirsOf)?.events.map((e) => [e.venueId, e.movingTo])).toEqual([1, 2, 3].map(() => [HAUS, KITA_ID]));
     });
+
+    it("Richter gleich, neuer Ort unklar: Es bleibt am alten Ort und zieht auch später nicht um (Plan 0086, E4)", async () => {
+      const { dirsOf, ids } = await baseline();
+      const lost: Extractor = async (input) => ({
+        outcome: okOutcome(renamed.map((e) => ({ ...e, venueId: input.places?.unclear.add("Saal") ?? "" }))),
+        calls: [call("extract", PROVIDER)],
+      });
+      const r = await runNightly({
+        ...options(dirsOf, lost),
+        only,
+        keyParts: NEW_PARTS,
+        reread: only,
+        judge: fakeJudge(sameByNumber).judge,
+        geocoder: geocoder(down),
+      });
+      expect(r.idGate?.map((e) => e.outcome)).toEqual(["uebernommen"]);
+      expect(shown(dirsOf)).toMatchObject({ ids: Object.values(ids).sort(), venues: [HAUS] });
+      expect(rawUnit(dirsOf)?.events.map((e) => [e.venueId, e.movingTo])).toEqual(
+        [1, 2, 3].map(() => [HAUS, undefined]),
+      );
+    });
+
+    it("hält das ID-Gate eine Einheit am unklaren Ort, bleibt dieser im Zustand (Plan 0086, E3)", async () => {
+      const dirsOf = tempData();
+      const lost: Extractor = async (input) => ({
+        outcome: okOutcome(treffs.map((e) => ({ ...e, venueId: input.places?.unclear.add("Saal") ?? "" }))),
+        calls: [call("extract", PROVIDER)],
+      });
+      const first = await runNightly({ ...options(dirsOf, lost), only, forceMigrate: only, geocoder: geocoder(down) });
+      expect(first.build.errors).toEqual([]);
+      const before = shown(dirsOf);
+      expect(before.venues.map((v) => v.includes("ort-unklar"))).toEqual([true, true, true]);
+      const { extractor } = unitExtractor(() => renamed);
+      const held = await runNightly({
+        ...options(dirsOf, extractor),
+        ...later,
+        only,
+        keyParts: NEW_PARTS,
+        reread: only,
+        judge: fakeJudge(all("unklar")).judge,
+        geocoder: geocoder(down),
+      });
+      expect(rawUnit(dirsOf)?.held).toBeDefined();
+      expect(held.build.errors).toEqual([]);
+      expect(shown(dirsOf)).toMatchObject({ ids: before.ids, venues: before.venues });
+      const state = readRaw(join(dirsOf.dataDir, "raw"), PROVIDER);
+      const kept = state && isV2(state) ? (state.places ?? []).map((p) => p.id).sort() : [];
+      expect(kept).toEqual([...before.venues].sort());
+    });
   });
 
   it("ohne Richter wie vor dem Gate: die Umformulierung kostet die IDs (Gegenprobe, dass der Fall trägt)", async () => {

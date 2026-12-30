@@ -85,7 +85,7 @@ describe("withCategory (Plan 0037, E13; Übergang bis Stufe C)", () => {
     expect(withCategory<Item>(loose)).toEqual({ id: "b", topics: ["konzert", "musik"], category: "musik" });
   });
 
-  it("faltet einen Altwert aus einem gecachten site.json (Nachtrag A, NA6)", () => {
+  it("faltet einen Altwert aus alten Daten (Nachtrag A, NA6)", () => {
     const cached = { id: "c", category: "kreativ" as const, topics: ["konzert", "musik"] as Item["topics"] };
     expect(withCategory<Item>(cached).category).toBe("buehne");
   });

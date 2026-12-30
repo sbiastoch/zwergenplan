@@ -172,16 +172,16 @@
    "inputHash": "d86ea82779345b69df520c7dc07c875aeafb6d3ef107e930be3619b5db71b454",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-29T11:04:01+01:00",
+   "checkedAt": "2026-12-30T09:35:57+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
-    "whole": "2026-12-28T09:08:48+01:00",
+    "whole": "2026-12-30T07:46:24+01:00",
     "excerpt": "6d90f2f9265ad6bc",
     "lines": "OnnuPbwB7KFTyWKlqzAiP9SDSKASwg7MOwvAiVxBmnj10xCc_iwRo73yeM3WGRaUCGdvDlSQU8Uc17tlVU92GETrJOUXjVcgeOVDy6mdqAATsxofO474UuZ6XH5rIfGMHqMyy8Q3UjjUwt_zrxAkIgOWb0lkz42223cDu3ddypQeohjaOvo4w9cfip6LGxc71_zQhgGMHqMyy8Q3UjtpIQ-QnKN7XDxn3f9AKYGXHVGMHqMyy8Q3UjBGqzw0EyJtKdovrtGipg822oDqCHa-ciLI7Yv9CJoBHry-KiG0rYzTQoWtm9urYqurbLbhk-6lYupG56wHhm-vUX_kGqaiW_56wHhmeBRG3bjc49XkRP-Bw777ywGI6cgcy83IrpK-2xIy7GpMQmeEg2v4Iy56wHhmy8Q3Uj4tE59yAA_iRiaAhphEz9c9m-ZPExzH56wHhmNHyTp0DOr2ePe_q1LUiH3Y6Zxpndz_7RRgwulV1nPOh-XxrAp2nU4KQK-AH9nc2XgOpJE8s8SPzMQJ3c1TUJXvzS4uvRgr2NrT2fiTu2o1_GXG5ter9dLuv59Z7lBhO2FstwnvSm407A4zUpqN3u6fQud0Kn70tQLv56wHhm6Q1LHGhWzJnYjz0bfUHAhSpERis-ZtBPIbrECTm6l-8HIJ7aPSkZ0a56wHhmy8Q3Ujadi8VZszsZvqbo-GNxWyjjSnZR2jTg5KZCEbP6ZPM1hcxXc6Y2DRgHV-2L4NFmFWpSLjX3mO7Fk25moSbvQE_dSH6n56wHhmIzvcVe0DUCxDOrD7hJxf2iAWKg_8-lsxZtSptlKynNGg0v5ueFZMWIhcxXc68Pf25nSrohLrsUUwIbj2gLaKtIIQDM6L5gF1fquhmYsZa2C4TOv7G8FexyTRbX3uyqWrK2iS_TH4gl-RlmYz7Fk25mBIOWNn6lYupG56wHhm-vUX_kGqaiW_56wHhmeBRG3biVxBmnj10xCc_iwRo73yeM3WGRaUCGGRaUCGVefTJIiuhBObpMhBCBKCwz5UC0iqhhpPHcBj_TH4gloUms37YGGza-b5Nr_ZHHyJVJv9CJoBcnEK-wrIR1jbG0rYzTOXNWusurYqurqQWKmNEkSQ0ZYGGza-OpJEZPQv6HPuYSYLPUvg6yvT6lYupG56wHhm-vUX_kGqaiW_56wHhmeBRG3bk7tMt1KOYl7HbEVmCMDf5AhVmghf-AFb5gUqhTnS612IA5gXIr3eJOUmOP1rg7ZKAyWx-BggdidVqOVmgYNxxE6eJXjkIuM0f1pQecgZkHa_ZOk5tJqcJ0t9-CXXSV70tQLv56wHhm6Q1LHGhWzJnYjz0bfU7rvaMYIbLADZP1ZN_s_rMzFynuy-qHD4xxgDqN3u6faHU1x24957K756wHhmy8Q3Ujadi8VZkjRN4G7sZb0Rlj-vXfNzagUjHbrvWgmmPsC6_TH4gltaSgm8qN3u6f86RAnlCmbahY56wHhm1kW9g5WAq54ZI-q4hAUpMVhmMW-vjIFbT0HeUqGU18chicVhCVkxreuF90TuIhIRY3aX5RL-cV8X82zgdqLxOIJAlkqN3u6fCm_hBk_TH4glllDJ3x6lYupG56wHhm-vUX_kGqaiW_56wHhmeBRG3bKTMSb1------8R_TM58R_TM5rw90EUDRbil3hTYg5MhTYg5MLAV4LhwMIPplwMIPpliq2-MOuZ3TTn9ZBM969ZBM96r8fX5wQYgPyba1iz1HbtM_pqGNMNl5xnwEdae-dc7XhTYg5MM3ly3GhTYg5M143jZn143jZn143jZn-sf3TTjJZN-Z4i0-8QuUIAJ7ydeLQPUTcSheenM2hQ1pEBn8HewMhL_AgwkRKwdcQtsxq0uEjbce0o",
     "at": [
      "199-224",
-     "169-175,182-184,193-198",
-     "169-175,182,185-186,193-198"
+     "170-175,182-184",
+     "170-175,182,185-186"
     ],
     "other": {
      "ohne-kind": "13-162,237-249",
@@ -190,7 +190,7 @@
      "ohne-termin": "225-236,250-273"
     }
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
   },
   "seite:https://bauersachs.hebamio.de/kursliste": {
    "events": [
@@ -346,6 +346,10 @@
        {
         "start": "2027-04-05T12:00",
         "end": "2027-04-05T13:40"
+       },
+       {
+        "start": "2027-04-12T12:00",
+        "end": "2027-04-12T13:40"
        }
       ]
      }
@@ -354,10 +358,10 @@
    "inputHash": "d4de541a03f4beea992f8ca73aaec1041f960d4c3f8a030fc340bbd60f9959a8",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-29T11:04:01+01:00",
-   "changedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "changedAt": "2026-12-30T07:46:24+01:00",
    "read": {
-    "whole": "2026-12-28T09:08:48+01:00",
+    "whole": "2026-12-30T07:46:24+01:00",
     "excerpt": "1652369e9e86aa0d",
     "lines": "WGXglWwB7KFTUsA_mCOAGjXFeQJpm-nuNY_8TgdAhWCuzJZXTgdAhWA06girqw8v1bqN3u6fX4KX_FfaJLQ3nuNY_8qw8v1bChrrFJqN3u6fWfsCb6X4KX_FMHWOAVPT17fOv79zBnU_Kyqk2x1GugQlotu5OuYOT64qfXyDL1kf7hDyJV4kJxPxdxmx493sBiYS0zgXe1sp6uP4WpDZQFgMc6P7UVLNFIVImAa6IoeKKy_z9pAnbyha0mH3LjUTu9gZXBHxZ1lXRakseyY81RsEU_EBLDW7sEdlnHgmQgP7EAPDiCERrLMmmtmbHAEAPDiCERrLMmp672NKEAPDiCERrLMm4sj63IEAPDiCERrLMmWl6u6eEAPDiCERrLMmZpaDBQEAPDiC4bVXm_oymjImTHFrkTCuzJZXqw8v1bFhbMMgqN3u6fWfsCb6X4KX_FnMKw6MpMhBCBKJDaSEOZ5o0KzWt19-N7ihaSjtMijp7bMhJltFlR3J2-hsFmzoFy3tOqPTrjg4P78JXUNFX5LWW1lUE8DcBtXD15YRlq8WHazbTuKuzDW_LlIR5igkwhk55OZ1lXRaSdA6if1RsEU_EBLDW7sEdlnHxUwlgMMdoTs4ahBWZXMdoTs4NQqGfHMdoTs4jkn_5MMdoTs4dHLC_yMdoTs4SwEWJtMdoTs4lHHs2eMdoTs47IIpfLZvgrrqicT_yLnuNY_8qw8v1bKxktLbqN3u6fWfsCb6X4KX_FMHWOAVEPoLjtdtv2jGrZ9zDczbTuKuwJHWTEtk6OnWzbTuKuG3ERF3IyE_4cknYs2SrLj6efFpf7eNY6Wq2Q08LW00RekcWDxaTvj9ENvxC1s6qVnW_ls6NbBT_0PYGE_1GF1XBYbTn0c-iW5MDpLBW8u7XGha0mH3LjUTu9ze11ZeZ1lXRaSdA6if1RsEU_EBLDW7sEdlnHxUwlgMU5TvBFFJtTALahBWZXU5TvBFFJtTALNQqGfHU5TvBFFJtTALjkn_5MU5TvBFFJtTALdHLC_yU5TvBFFJtTALSwEWJtU5TvBFFJtTAL4bVXm_oymjImbv99D1nuNY_8qw8v1bLw1M59qN3u6fWfsCb6X4KX_FnMKw6M0vMue0Stfnj447iSPye_sbeiKQvSdTuWul48avpKMtqJy6upjEI5BAMNjIszLjUTu9ze11ZeZ1lXRakseyY81RsEU_EBLDW7sEdlnHoOlHeGU5TvBFFJtTALfcI2JdU5TvBFFJtTALBl7EvXU5TvBFFJtTALw-u1O7U5TvBFFJtTALKD6kRbU5TvBFFJtTALfbeZEGU5TvBFFJtTALzYArvlZvgrrq8uQmFDCuzJZXqw8v1bkJZoQMqN3u6fWfsCb6X4KX_FnMKw6MpMhBCBKJDaSEOZ5o0KzWt19-N7ihaSjtMijp7bMhJltFlR3J2-hsFmzoFy3tOqPTrjg4P78JXUNFX5LWW1lUE8DcBtXD15YRlq8WHazbTuKuzDW_LlIR5igkwhk55OZ1lXRakseyY81RsEU_EBLDW7sEdlnHWCLYa3UPEQDz9LL6-EUPEQDzsUEfb1UPEQDzk-6sXHUPEQDzg1n2DhUPEQDzkkIeSLUPEQDznTWXqcUPEQDz7IIpfLZvgrrqsF6j-2qw8v1b-jpVFbqN3u6fcZvrolX4KX_FMHWOAVDUSQ6oIM6bR1peSRzmqcpx7qDkAAkTzaq0xCivWAdsVvMplT9OPDoBd37bpYu17pEqcbgADvUDUbc6vyswotdATx3docT4oo2UJJ4fvwiRLdg0VKtNnqyLZyMR4uvzZ1lXRak5PaV-1RsEU_EBLDW7sEdlnHN3wrdSf3rKfvHFyrqpthc37nCuzJZXqw8v1b2K-ygjqN3u6fWfsCb6X4KX_FUbGWexpGocVx-Pkc4xRLXAoT2GgwK_4elYNRzbTuKuTMN2itb6Jshx13vEQ5MSRgNa6Zvcd6UpvoIKdpE-gVWosIUpzbTuKuXlBOy4iNCnrqqexC0hMgq47dXzBFwuHIGOAI4cmSAMuxYuqRYxHccyVeW1jnOQ47-6sEdlnHljyMlcUPEQDzmuU5z2UPEQDz4mFyb-UPEQDzZ3bdSoUPEQDzHCUnERUPEQDzsVYOo6UPEQDzgIeCanHsjyqZUPEQDz6npsigoymjIm",
     "at": [
@@ -369,22 +373,22 @@
      "ohne-kind": "14-68,119-224,275-310"
     }
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
   },
   "seite:https://melville.hebamio.de/kursliste": {
    "events": [],
    "inputHash": "3e5e1693b84e1aa7d55bf207758470879566436f2bc7d15672ff4b5fe4019386",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-29T11:04:01+01:00",
+   "checkedAt": "2026-12-30T09:35:57+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
-    "whole": "2026-12-28T09:08:48+01:00",
+    "whole": "2026-12-30T07:46:24+01:00",
     "excerpt": "11bc96738a78f04d",
     "lines": "bGg90CwB7KFTUsA_mCA06girqw8v1bqN3u6fX4KX_Ffc4EkV",
     "at": []
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
   },
   "seite:https://kinder-hautnah.de/termine-aktuelles/": {
    "events": [
@@ -441,39 +445,39 @@
    "inputHash": "a08ebec8518efa21a5d9cc7f094bc013ec61277582729f2618d7c4b0b8c8b708",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-29T11:04:01+01:00",
+   "checkedAt": "2026-12-30T09:35:57+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
-    "whole": "2026-12-28T09:08:48+01:00",
+    "whole": "2026-12-30T07:46:24+01:00",
     "excerpt": "11bc96738a78f04d",
     "lines": "F367YGwB7KFTbv-NNIAiP9SD4avXQrkTWILTHfp4Um1XYcuzZ1lXRaODHV9s85F1TLbsBkYLcxM_S1ROlto9mZ5doOobfcKindNxLW5TVLmu7RRgwuSJOggPROlto9mZ5doOobfcKiuWI62profCyf7RRgwuSJOggPDaKo6lmZ5doOJW8mVgDvydwd85F1TLbsBkYLcxM_S1ROlto9mZ5doOobfcKicKa15R5TVLmu7RRgwuSJOggPROlto9mZ5doOobfcKiZBHIG585F1TLbsBkYLcxM_S1ROlto9mZ5doOobfcKiweu1-n85F1TLbsBkYLcxM_S1ROlto9mZ5doOobfcKiYpbA2-85F1TLbsBkYLcxM_S1ROlto9mZ5doOobfcKi0i6ZYv85F1TLbsBkYLcxM_S1ROlto9mZ5doOobfcKiN1hM6V7zTZPzjz0bfU_1ULPJuKYFGSoSNe-8J6pKNZZk5BgRuKYFGSiRFK-yD5Ob-cN1hM6V7zTZPzjz0bfU",
     "at": [
      "10-16,31-37,45-72"
     ],
     "other": {
-     "ohne-kind": "17-23,38-44",
-     "fremd": "24-30"
+     "ohne-kind": "17-30,38-44"
     }
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
   },
   "seite:https://deinkindernotfallkurs.de/": {
    "events": [],
    "inputHash": "1a35b2a480a722e777f51ebf61bf0e8b794fbb1a5e2d3c578eb8511b5b741d72",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-29T11:04:01+01:00",
+   "checkedAt": "2026-12-30T09:35:57+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
-    "whole": "2026-12-28T09:08:48+01:00",
+    "whole": "2026-12-30T07:46:24+01:00",
     "excerpt": "11bc96738a78f04d",
     "lines": "F7gZP4wB7KFT-dY9O8DX6fqg8rCWIndjxh3b9JOoY4XeKH3SV1tcxklibdHStrqdtRWYh-2voP5tZ3V0zyeXHh4cXpedJTWasfjUYuHz8rnRLxHaOgYExIv5iPnBcf-uwUz_gbtIm67rxrgGVu32FPvllLWGWcHHaXCWSPPCeTGyhpmNuZKpw6M8N1TJzg3pSO_LeimNuZKpyWFW3HTJzg3pFttTmOmNuZKp7ahWFaTJzg3pHGv2SfDj9I1Sqi2SDxTJzg3pZjFAAtmNuZKprtqRjXTJzg3pOra12sReT4wBNR2czaTJzg3pcRmiyCfwispcsFyQy-TJzg3pgDvUi2mNuZKp7NPZM5TJzg3p59_Ps1iJ6dPM7fcrwbTJzg3p",
     "at": [],
     "other": {
-     "ohne-kind": "29-64"
+     "ohne-kind": "29-60",
+     "ohne-termin": "61-64"
     }
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
   }
  }
 }

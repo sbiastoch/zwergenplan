@@ -2,7 +2,7 @@
  * Lader des Onboardings (Plan 0033, E3, E4), einziger Zugang zu `src/ui/onboarding/` (`onboarding-ui-entry-only`,
  * `lazy-loader-static`). Chunk in `assets/onboarding/` mit eigener CSS.
  * - `preloadOnboarding()` startet Onboarding-Chunk und App-Teil (`loadAppStep`, `assets/app/`) schon im
- *   `useState`-Initializer von `App`, parallel zu `site.json`, bei jedem Gate ≠ „nichts“ (E2, Review H1, 2 M-2).
+ *   `useState`-Initializer von `App`, parallel zu `angebote.json`, bei jedem Gate ≠ „nichts“ (E2, Review H1, 2 M-2).
  * - Der Cover-Div steht schon im ersten Frame, bevor `Dialog` im Effekt `showModal()` ruft: Die Liste blitzt nicht auf.
  * - Laden (Chunk, App-Teil oder Daten offen): leere Bühne mit „Überspringen“ (Start-CSS, Review H5), in der Farbe der
  *   ersten Bühne: im Safari-Tab des iPhones „App“ (Klasse `ios`, Plan 0035, E8), sonst Stadt.

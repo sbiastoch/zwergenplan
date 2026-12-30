@@ -1,6 +1,6 @@
 # Plan 0086 – Kein Angebot fällt weg, weil sein Ort unklar ist
 
-Status: in Umsetzung
+Status: abgeschlossen, live seit 7f034a1e (2026-12-30)
 Datum: 2026-12-29
 Bezug:
 - ADR 0052 und Plan 0077 (`docs/plans/archiv/`): Der Nachtlauf legt Orte an, die der Katalog nicht kennt
@@ -221,3 +221,36 @@ Nach jedem Schritt `pnpm verify`, nach 3 und 4 dazu `pnpm e2e:local --affected -
 - Sporthalle der KGS Buchenstraße (Düsseldorf-Reisholz) und Weberstraße 5 (Düsseldorf): im Gebiet, Anschrift nicht vollständig belegt; der FTV nennt für Tischtennis die Weberstraße 3 in Friedrichstadt. Beide erscheinen ohne genaue Lage.
 
 **Trockenlauf (`--build-only` auf einer Kopie, 2026-12-29):** Düsseldorf 760 → 762 (Weberstraße, KGS Buchenstraße), Oldenburg 111 → 113 (Sager Schweiz, entfällt mit dem `hint`), Nürnberg/Fürth unverändert 380. Keine ID verloren.
+
+**Etappe 1** ist live seit `d7e55dd3` (2026-12-29).
+
+**Abweichungen beim Umsetzen von Etappe 2 (2026-12-30):**
+
+- **Nummern je Einheit statt je Anbieter** (E3): `assignUnclearPlaces` läuft, sobald eine Einheit fertig gelesen ist, mit Blick auf alle anderen, und zwar vor `applyOutcome`. Sonst verglichen Einbruchschutz, behaltene Angebote und ID-Gate vorläufige IDs.
+- **Jedes Angebot hat seinen eigenen unklaren Ort** (Architektur-Review), nicht nur jede gleichnamige Gruppe: Der Build hält auch ähnliche Titel am selben Ort zur selben Zeit für ein Angebot („Turnen am Mittwoch“, „Singen am Mittwoch“). Zwei verschiedene Ortsnamen gelten nie als dasselbe Angebot. So kann der Ort später mit derselben ID in den Katalog.
+- **Auswärts entscheidet auch die Postleitzahl** (Architektur-Review): „90455 Kornburg“ und „90762 Fuerth“ liegen im Gebiet (`POSTCODES`). Beide Listen stehen in `scripts/pipeline/lib/our-area.ts` statt in `src/domain/regions.ts`, denn die App braucht sie nicht und lüde sie beim Start mit.
+- **Unbenutzte unklare Orte entfallen** nach einer Nacht aus `places`, anders als gefundene (ADR 0052, Punkt 5): An ihnen hängt keine Lage. Die eine Nacht braucht das ID-Gate, falls es die Lesung hält.
+- **Die Erkennung einer Anschrift bleibt, wie sie war**; die 14 Gemeinden des Landkreises Fürth entscheiden nur, ob sie im Gebiet liegt. Mit ihnen in der Erkennung hätten Fundstellen am eigenen Ort plötzlich als fremd gegolten.
+- **Eval** (Schritt 8): Beide Fälle der Falle `fremder-ort` nennen volle Anschriften, ihr Soll bleibt. Wieder erwartet wird der Mittagskurs in `geburtshaus-nuernberger-nest-2026-10-27`; die Seite nennt nur „Hebammenpraxis Katrina Bauersachs“. „Fehlverortet“ zählt nur noch Angebote an einem Katalogort, denn am unklaren steht keine falsche Adresse. Die Kurse der Falle, die in Fürth und Nürnberg liegen (Hintere Straße 112, 90768 Fürth; Karolinenstraße 1A, 90402 Nürnberg), sind in Wirklichkeit richtig; das Eval kennt nur den Katalogauszug und zählt sie als zu viel.
+
+**Trockenlauf mit `neu_lesen` (2026-12-30, alle 15 Anbieter mit gemerktem `fremd`):** keine ID verloren. Neu sichtbar und an der Seite geprüft:
+
+- Babykonzert am 14.02.2027 in der Villa Leon und das Eltern-Kind-Turnen der Sportgeister in der Florastraße, beide aus dem Befund, beide mit Lage.
+- Babyschwimmen freitags 13:45 bei der Schwimmschule Bär: Als Bad steht dort „n. A.“. Im ersten Lauf nahm das Modell den Hauptort, also eine falsche Adresse. Seitdem gilt: Sagt die Seite, dass der Ort fehlt, ist es nicht der Hauptort (`isUnstated`, Leseanleitung). In drei weiteren Läufen stand der Kurs jedes Mal am unklaren Ort.
+- „Yoga mit Baby“ und „Tanzen für Mama & Baby“ bei den Hebammen in Johannis, beide am Hauptort.
+
+**Zweites Architektur-Review (2026-12-30, nach der Zusammenführung mit Plan 0087):** kein Blocker, vier Major, alle behoben und getestet.
+
+- Eine volle Anschrift in unserem Gebiet, aber neben der Region des Anbieters, galt als sicher außerhalb: Ein Fürther Anbieter hätte seinen Kurs in Nürnberg verloren. Jetzt bleibt der Ort offen und die Anschrift steht da.
+- Frei gewordene Nummern wurden neu vergeben; ein ruhendes Angebot hätte so seine ID an ein fremdes weitergegeben. Jetzt kommt keine wieder (`unclearIssued`).
+- Dieselbe Reihe aus mehreren Teilen einer Seite blieb am unklaren Ort getrennt. Jetzt vergleicht `compose` dort nach Titel, Ortsname, Tag und Uhrzeit.
+- Nannte die Antwort als Link nur die Liste, zählte die Anschrift auf der Kursseite nicht als Beleg. Jetzt gilt die Kursseite, die zu seinen Zeilen gehört (`detailsBeside`).
+- Dazu drei Minor: Trägt jemand den Ort in den Katalog ein, gilt er nicht mehr als offen; einen Namen bekommt ein unklarer Ort erst, wenn die Antwort gilt; das Modell sieht unklare Orte auch ohne Geocoder nicht.
+
+**Eval, zwei volle Läufe (2026-12-30, Prompt `bdff3cf51e17`, vor den Korrekturen des zweiten Reviews):** Termine gefunden 99 % und 100 % (am 29.12.: 100 %), davon erwartet 94 % und 93 % (96 %). Zu viel sind auch die echten Kurse in Fürth und Nürnberg, die der Katalogauszug nicht kennt; `ev-langwasser-miniclubs` (79 und 53) schwankte schon vorher zwischen 53 und 87. Im ersten Lauf fehlte ein Kurs bei `schwimmschule-ohana-nuernberg`, danach in sechs Läufen keiner mehr; die Ursache ist offen.
+
+**Trockenlauf wiederholt nach dem zweiten Review (2026-12-30, dieselben 15 Anbieter):** wieder keine ID verloren, dieselben Angebote neu. Einziger Unterschied: Das Eltern-Kind-Turnen in der Florastraße steht diesmal am unklaren Ort, denn das Modell nannte eine Anschrift, die nicht auf der Seite steht. Beides ist richtig, nur verschieden genau; nennt eine spätere Lesung den belegten Ort, zieht es mit derselben ID um.
+
+**Noch offen:** Die „Waldentdeckertage“ in der Sager Schweiz (`w39iwhfp`, `yq6y0m2s`) sind trotz `hint` nach dem Oldenburger Nachtlauf vom 30.12. weiter sichtbar. Die Seite wurde in diesem Lauf neu gelesen, der `hint` stand im Katalogauszug, das Modell behielt beide trotzdem. Die Seite nennt nur den Namen, keine Anschrift, also erkennt auch der Code sie nicht als auswärts. `neu_lesen` allein hilft deshalb wohl nicht; der Weg ist offen. `hebammen-johannis` dagegen erst nach einer Prüfung: „Yoga mit Baby“ nennt nur vergangene Starttermine (16.04. und 11.06.2026).
+
+**Etappe 2** ist live seit `7f034a1e` (2026-12-30). `neu_lesen` für 14 Anbieter (Lauf 52696880741, ohne `hebammen-johannis`): keine ID verloren. Neu auf der Website: Babykonzert am 14.02.2027 in der Villa Leon mit Lage; ohne Lage das Babyschwimmen freitags 13:45 und das Eltern-Kind-Turnen in der Florastraße, dazu aus Etappe 1 Weberstraße und KGS Buchenstraße. Restpunkte stehen in `docs/ideas.md`.

@@ -421,7 +421,7 @@ test.describe("Eine Kategorie je Angebot (Plan 0037)", () => {
     await expect(offers(page).locator(".pill")).toHaveText("Bewegung & Draußen");
   });
 
-  test("c3) Altwert aus einem gecachten site.json wird gefaltet (Plan 0037, Nachtrag A, NA6)", async ({ page }) => {
+  test("c3) ein Altwert der Kategorie wird gefaltet (Plan 0037, Nachtrag A, NA6)", async ({ page }) => {
     await rewriteSite(page, (list) => {
       const treff = list.find((o) => o["title"] === "Offener Krabbeltreff");
       if (!treff) throw new Error("Krabbeltreff fehlt in den Fixture-Daten");
@@ -471,9 +471,7 @@ test.describe("Eine Kategorie je Angebot (Plan 0037)", () => {
     });
   }
 
-  test("site.json ohne category (alter Cache): Rückfall aus den Themen, ohne Fehler", { tag: OWN_START }, async ({
-    page,
-  }) => {
+  test("Angebote ohne category: Rückfall aus den Themen, ohne Fehler", { tag: OWN_START }, async ({ page }) => {
     // Übergang Plan 0037 (E13, Test 17): adoptSite füllt category; entfällt in Stufe C
     await rewriteSite(page, (list) => {
       for (const offer of list) delete offer["category"];
@@ -522,11 +520,11 @@ test("Leerzustand bei Filtern ohne Treffer, Zurücksetzen hilft", async ({ page 
   await expect(offers(page)).toHaveCount(8);
 });
 
-test("site.json wird genau einmal geladen (Plan 0008, E4)", { tag: OWN_START }, async ({ page }) => {
+test("angebote.json wird genau einmal geladen (Plan 0008, E4)", { tag: OWN_START }, async ({ page }) => {
   // Frühstart in index.html statt Preload: WebKit nutzte den Preload nicht und lud ein zweites Mal.
   const requests: string[] = [];
   page.on("request", (request) => {
-    if (new URL(request.url()).pathname.endsWith("/data/site.json")) requests.push(request.url());
+    if (new URL(request.url()).pathname.endsWith("/data/angebote.json")) requests.push(request.url());
   });
   await page.goto("./");
   await expect(offers(page).first()).toBeVisible();
@@ -536,10 +534,10 @@ test("site.json wird genau einmal geladen (Plan 0008, E4)", { tag: OWN_START }, 
 
 test.describe("Fehlerzustand (Plan 0008, E5)", () => {
   // Der abgebrochene bzw. fehlgeschlagene Request meldet sich in beiden Engines in der Konsole.
-  test.use({ allowedConsoleErrors: [/\/data\/site\.json\b/] });
+  test.use({ allowedConsoleErrors: [/\/data\/angebote\.json\b/] });
 
   test("eigener Text statt Browsertext, danach lädt „Nochmal versuchen“", { tag: OWN_START }, async ({ page }) => {
-    await page.route("**/data/site.json", (route) => route.abort());
+    await page.route("**/data/angebote.json", (route) => route.abort());
     await page.goto("./");
     const alert = page.getByRole("alert");
     await expect(alert).toContainText("Das hat nicht geklappt");
@@ -547,7 +545,7 @@ test.describe("Fehlerzustand (Plan 0008, E5)", () => {
     await expect(alert).not.toContainText(/fetch|load failed/i);
     await expectMobileUx(page);
 
-    await page.unroute("**/data/site.json");
+    await page.unroute("**/data/angebote.json");
     await alert.getByRole("button", { name: "Nochmal versuchen" }).click();
     // lädt neu, statt die gescheiterte frühe Anfrage noch einmal zu übernehmen
     await expect(offers(page)).toHaveCount(8);
@@ -555,7 +553,7 @@ test.describe("Fehlerzustand (Plan 0008, E5)", () => {
   });
 
   test("Serverfehler", { tag: OWN_START }, async ({ page }) => {
-    await page.route("**/data/site.json", (route) => route.fulfill({ status: 503, body: "" }));
+    await page.route("**/data/angebote.json", (route) => route.fulfill({ status: 503, body: "" }));
     await page.goto("./");
     await expect(page.getByRole("alert")).toContainText("Die Angebote ließen sich gerade nicht laden.");
     await expect(page.getByRole("alert")).not.toContainText("HTTP");

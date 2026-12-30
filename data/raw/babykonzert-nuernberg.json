@@ -2,24 +2,54 @@
  "version": 2,
  "units": {
   "seite:https://babykonzert.de/home/nuernberg/": {
-   "events": [],
-   "inputHash": "84ebc9729bc75379ea332141306292aa3cd7b7f2dbf8b4dd5d0e068ea4e459d6",
+   "events": [
+    {
+     "providerId": "babykonzert-nuernberg",
+     "venueId": "babykonzert-nuernberg-villa-leon",
+     "title": "Neujahrs-Babykonzert – Klassik auf der Krabbeldecke",
+     "summary": "Klassische Musik für Babys und Kleinkinder, die die Eltern miterleben. Das Neujahrskonzert gilt als besonders beliebt und ist oft schnell ausverkauft.",
+     "topics": [
+      "konzert"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "Babys und Kinder frei; Eintrittskarten für Erwachsene",
+     "url": "https://babykonzert.de/home/nuernberg/",
+     "sourceUrl": "https://babykonzert.de/home/nuernberg/",
+     "category": "buehne",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Karten bei Eventim Light; Verfügbarkeit steht dort, nicht auf dieser Seite"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-14T11:00"
+       }
+      ]
+     }
+    }
+   ],
+   "inputHash": "f9f7525ff18706ab7029098c5126157d6c980727f8b729c779ea930cd7dff3f2",
    "model": "haiku",
-   "status": "keine-termine",
-   "checkedAt": "2026-12-29T09:57:20+01:00",
-   "changedAt": "2026-12-28T09:08:48+01:00",
-   "emptySince": "2026-12-14T17:20:02+01:00",
+   "status": "ok",
+   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "changedAt": "2026-12-30T07:46:24+01:00",
    "read": {
-    "whole": "2026-12-28T09:08:48+01:00",
-    "excerpt": "1553b5da42774a63",
+    "whole": "2026-12-30T07:46:24+01:00",
+    "excerpt": "9bc2f51f1c780ef7",
     "lines": "pQwB7GwB7KFTVIcurbprWngXXkki_aOnhpU4OnhpU4Xkki_aqrK4heNmY5CBSi1A8RIThOix_NAoAmn0-i0cHzlpqygw22dtpwf6wUqokM_eUxFhaFFPCKEbqcGWdONupAfaBVCaqT_7rvB3pvZZmUQcE10gxsm8Rt0f2uiXC-KKxs",
-    "at": [],
-    "other": {
-     "fremd": "10-17,23-29"
-    },
-    "doubts": 1
+    "at": [
+     "4,10-17,23-29"
+    ]
    },
-   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
   }
  }
 }

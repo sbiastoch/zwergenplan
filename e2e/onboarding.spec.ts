@@ -23,7 +23,7 @@ import {
 } from "./mobile-ux.ts";
 import { ONBOARDING_FLAG } from "./onboarding-flag.ts";
 import { expectStep, goTo, intro, kicker, opened, primary, stepOrder, swipe, title } from "./onboarding-steps.ts";
-import { clsFrom, observeVitals, readVitals, throttleMobile } from "./vitals.ts";
+import { clsFrom, LCP_BUDGET_MS, observeVitals, readVitals, throttleMobile } from "./vitals.ts";
 
 test.use({ onboarding: "neu" });
 
@@ -878,7 +878,7 @@ test.describe("Test 14: Vitals beim Erstbesuch", () => {
         { type: "LCP (ms)", description: String(vitals.lcp) },
         { type: "CLS", description: String(cls) },
       );
-    expect(vitals.lcp, "LCP (ms)").toBeLessThan(2500);
+    expect(vitals.lcp, "LCP (ms)").toBeLessThan(LCP_BUDGET_MS);
     expect(cls, `CLS\n${detail}`).toBeLessThan(0.05);
   });
 });

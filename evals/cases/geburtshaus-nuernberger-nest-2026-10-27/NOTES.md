@@ -16,7 +16,7 @@ Jeder Kurs der Hebamio-Liste (Seite 2) mit Kurstyp, Kursort und Terminen gegen d
 - Der Entwurf aus `data/offers.json` vom 2026-10-26 (Stand beim Einfrieren am 2026-10-27) stimmt mit dem Text überein, bis auf einen Ort.
 - Postpartum Recovery Class ab 22.2.2027 (`aprc39ll`): Der Text nennt „location: Karolinenstraße 1A - 90402 Nürnberg“, der Bestand zeigte den Kurs am Geburtshaus (90489). Er steht seit 2026-12-27 unter `excluded`: Was an einem Ort stattfindet, den der Katalog nicht kennt, entfällt, statt am falschen zu stehen (Plan 0071, E7). Aufgefallen ist es, als die Pipeline den Kurs nach dieser Regel wegließ und das Eval ihn vermisste.
 
-- Mittagskurs ab 15.1.2027 (`h2pae3r4`): Bei ihm steht „Kursort: Hebammenpraxis“, bei den übrigen „Kursort: GH Nürnberger Nest“. Er steht seit 2026-12-28 unter `excluded`, denn ein Ort, den der Katalog nicht kennt, wartet auf seine Lage (Plan 0077). Aufgefallen ist es, als beide Eval-Läufe ihn wegließen.
+- Mittagskurs ab 15.1.2027 (`h2pae3r4`): Bei ihm steht „Kursort: Hebammenpraxis“, bei den übrigen „Kursort: GH Nürnberger Nest“. Er steht seit 2026-12-28 unter `excluded`, denn ein Ort, den der Katalog nicht kennt, wartet auf seine Lage (Plan 0077). Aufgefallen ist es, als beide Eval-Läufe ihn wegließen. Seit 2026-12-30 wird er wieder erwartet, am unklaren Ort (Plan 0086, E3): Der Text nennt nur den Namen „Hebammenpraxis Katrina Bauersachs“, und ein unklarer Ort nimmt kein Angebot mehr von der Website (ADR 0057).
 
 ## Grenzfälle
 

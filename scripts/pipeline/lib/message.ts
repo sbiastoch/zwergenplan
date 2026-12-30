@@ -50,10 +50,13 @@ export interface Question {
   part?: { index: number; count: number };
 }
 
-/** Was die letzte Lesung über ein Angebot weiß, ohne das, was Code setzt */
-const knownLine = (reading: Reading, index: number) =>
+/** Was die letzte Lesung über ein Angebot weiß, ohne das, was Code setzt; auch einen unklaren Ort (ADR 0057) setzt er */
+const knownLine = (reading: Reading, index: number, isUnclear: (venueId: string) => boolean) =>
   `${keyOf(index)} ${JSON.stringify(reading.events[index], (key, value) =>
-    ["providerId", "sourceUrl", "url", "via", "keepIds", "openEnd", "movingTo"].includes(key) ? undefined : value,
+    ["providerId", "sourceUrl", "url", "via", "keepIds", "openEnd", "movingTo"].includes(key) ||
+    (key === "venueId" && isUnclear(value))
+      ? undefined
+      : value,
   )}`;
 
 function partLine({ kind, reading, part }: Question): string[] {
@@ -75,11 +78,16 @@ const NEW_EXCERPT =
 
 export function readMessage(
   question: Question,
-  o: { excerpt: Provider; horizon: { from: string; to: string }; details?: string | undefined },
+  o: {
+    excerpt: Provider;
+    horizon: { from: string; to: string };
+    details?: string | undefined;
+    isUnclear?: (venueId: string) => boolean;
+  },
 ): string {
   const { kind, reading, rows } = question;
   const { from, to } = o.horizon;
-  const known = [...reading.asked].map((index) => knownLine(reading, index));
+  const known = [...reading.asked].map((index) => knownLine(reading, index, o.isUnclear ?? (() => false)));
   return [
     `Heute: ${from}\nHorizont: ${from} bis ${to}\nRegion: ${REGIONS[o.excerpt.region].name} und Umgebung\nLesung: ${kind}`,
     ...partLine(question),

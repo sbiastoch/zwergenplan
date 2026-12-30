@@ -18,7 +18,7 @@ import {
   setTextScaleRelayout,
 } from "./mobile-ux.ts";
 import { dataMeta } from "./real-data.ts";
-import { clsFrom, observeVitals, readVitals, throttleMobile } from "./vitals.ts";
+import { clsFrom, LCP_BUDGET_MS, observeVitals, readVitals, throttleMobile } from "./vitals.ts";
 
 async function openAtDataTime(page: Page): Promise<{ offers: number }> {
   const meta = await dataMeta(page);
@@ -44,7 +44,7 @@ test("Bestandsprofil ohne gewählte Stadt: alles wie vorher, nur die eine Datei 
 }) => {
   const requests: string[] = [];
   page.on("request", (r) => {
-    if (/\/data\/.*site\.json$/.test(new URL(r.url()).pathname)) requests.push(new URL(r.url()).pathname);
+    if (/\/data\/.*(angebote|site)\.json$/.test(new URL(r.url()).pathname)) requests.push(new URL(r.url()).pathname);
   });
   await page.addInitScript(() => {
     localStorage.setItem("zwergenplan.geburtsdatum", "2025-08-05");
@@ -58,7 +58,7 @@ test("Bestandsprofil ohne gewählte Stadt: alles wie vorher, nur die eine Datei 
     .first()
     .click();
   await expect(page.locator(".network-row")).toHaveCount(0);
-  expect(requests).toEqual(["/data/site.json"]);
+  expect(requests).toEqual(["/data/angebote.json"]);
   expect(new URL(page.url()).search).toBe("");
   const keys = await page.evaluate(() => Object.keys(localStorage).filter((k) => /stadt|netz/.test(k)));
   expect(keys).toEqual([]);
@@ -188,7 +188,8 @@ test("LCP und CLS bleiben mit echten Daten im Budget", { tag: "@vitals" }, async
   await expect(page.getByTestId("offer").first()).toBeVisible();
   await page.waitForTimeout(500);
   const vitals = await readVitals(page);
-  expect(vitals.lcp, "LCP (ms)").toBeLessThan(2500);
+  console.warn(`[perf] smoke | Start | LCP (ms) ${Math.round(vitals.lcp)}`);
+  expect(vitals.lcp, "LCP (ms)").toBeLessThan(LCP_BUDGET_MS);
   const { cls, detail } = clsFrom(vitals);
   expect(cls, `CLS\n${detail}`).toBeLessThan(0.05);
 });
@@ -237,7 +238,7 @@ test("LCP mit gespeichertem Stadtteil und ?wegzeit= bleibt mit echten Daten im B
   console.warn(
     `[perf] smoke | Wegzeit gespeichert | LCP (ms) ${vitals.lcp} | wegzeit.json fertig (ms) ${Math.round(tableEnd)}`,
   );
-  expect(vitals.lcp, "LCP (ms)").toBeLessThan(2500);
+  expect(vitals.lcp, "LCP (ms)").toBeLessThan(LCP_BUDGET_MS);
   const { cls, detail } = clsFrom(vitals);
   expect(cls, `CLS\n${detail}`).toBeLessThan(0.05);
 });
@@ -245,7 +246,8 @@ test("LCP mit gespeichertem Stadtteil und ?wegzeit= bleibt mit echten Daten im B
 /**
  * LCP und CLS mit Service Worker (Plan 0011, E6): erster Besuch (Registrierung nach `load`, Precache) und zweiter
  * Besuch (Navigation über den Service Worker, Schale und Assets aus dem Cache, Daten aus dem Netz). Ein Rot wird an der
- * Ursache behoben (spätere Registrierung, kleinere Precache-Liste), nie mit einer höheren Schwelle.
+ * Ursache behoben (spätere Registrierung, kleinere Precache-Liste). Die Grenze steht in vitals.ts; über sie
+ * entscheidet nur der Nutzer (zuletzt 2026-12-30).
  */
 test.describe("mit Service Worker (Plan 0011)", () => {
   test.use({ serviceWorkers: "allow" });
@@ -260,15 +262,16 @@ test.describe("mit Service Worker (Plan 0011)", () => {
     await observeVitals(page);
     await page.clock.setFixedTime(new Date(meta.generatedAt));
     for (const visit of ["erster", "zweiter"] as const) {
-      const site = page.waitForResponse((r) => new URL(r.url()).pathname.endsWith("/data/site.json"));
+      const site = page.waitForResponse((r) => new URL(r.url()).pathname.endsWith("/data/angebote.json"));
       await page.goto("./");
-      expect((await site).fromServiceWorker(), `${visit} Besuch: site.json über den Service Worker`).toBe(
+      expect((await site).fromServiceWorker(), `${visit} Besuch: angebote.json über den Service Worker`).toBe(
         visit === "zweiter",
       );
       await expect(page.getByTestId("offer").first()).toBeVisible();
       await page.waitForTimeout(500);
       const vitals = await readVitals(page);
-      expect(vitals.lcp, `LCP (ms), ${visit} Besuch`).toBeLessThan(2500);
+      console.warn(`[perf] smoke | Service Worker, ${visit} Besuch | LCP (ms) ${Math.round(vitals.lcp)}`);
+      expect(vitals.lcp, `LCP (ms), ${visit} Besuch`).toBeLessThan(LCP_BUDGET_MS);
       const { cls, detail } = clsFrom(vitals);
       expect(cls, `CLS, ${visit} Besuch\n${detail}`).toBeLessThan(0.05);
       // erst mit aktivem Service Worker zum zweiten Besuch
@@ -436,7 +439,7 @@ test.describe("Anbieter mit echten Daten (Plan 0010)", () => {
   });
 });
 
-/** Felder eines Eintrags aus site.json bzw. anbieter.json, geprüft statt per Cast angenommen (e2e/ importiert nichts aus src/) */
+/** Felder eines Eintrags aus angebote.json bzw. anbieter.json, geprüft statt per Cast angenommen (e2e/ importiert nichts aus src/) */
 function idTitle(entry: unknown, title: "title" | "name"): { id: string; text: string } {
   if (typeof entry === "object" && entry !== null && "id" in entry && typeof entry.id === "string" && title in entry) {
     const text: unknown = Reflect.get(entry, title);
@@ -457,7 +460,7 @@ const escapeHtml = (text: string) =>
 
 test.describe("Teilen mit echten Daten (Plan 0026, Tests 9; Nachtrag A; ADR 0022)", () => {
   test("Vorschauseiten und Kachelbilder für erstes und letztes Angebot, ein Anbieter, 404.html", async ({ page }) => {
-    const offers = await list(page, "./data/site.json", "offers");
+    const offers = await list(page, "./data/angebote.json", "offers");
     test.skip(offers.length === 0, "keine Daten");
     for (const offer of [offers[0], offers.at(-1)].map((o) => idTitle(o, "title"))) {
       const res = await page.request.get(`./a/${offer.id}/`);
@@ -504,7 +507,7 @@ test.describe("Teilen mit echten Daten (Plan 0026, Tests 9; Nachtrag A; ADR 0022
   test("ein Tipp auf den Link öffnet das Detail", async ({ page }) => {
     const meta = await dataMeta(page);
     await page.clock.setFixedTime(new Date(meta.generatedAt));
-    const [first] = await list(page, "./data/site.json", "offers");
+    const [first] = await list(page, "./data/angebote.json", "offers");
     test.skip(first === undefined, "keine Daten");
     const offer = idTitle(first, "title");
     await page.goto(`./a/${offer.id}/`);

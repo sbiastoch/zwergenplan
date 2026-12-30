@@ -25,7 +25,7 @@ Status: angenommen (2026-10-11), mit Plan 0033 (Onboarding beim ersten Öffnen).
 
 ## Konsequenzen
 
-- Beim ersten Start ohne Flag lädt der App-Chunk neben `site.json` und konkurriert um Bandbreite. Gegenmittel: Er ist klein (Budget `App-Extras JS (lazy)` 7,6 kB) und kommt nach dem Start-JS. Nachweis: Plan 0033, Test 14 (LCP < 2,5 s, CLS < 0,05 beim Erstbesuch mit Onboarding).
+- Beim ersten Start ohne Flag lädt der App-Chunk neben `site.json` und konkurriert um Bandbreite. Gegenmittel: Er ist klein (Budget `App-Extras JS (lazy)` 7,6 kB) und kommt nach dem Start-JS. Nachweis: Plan 0033, Test 14 (LCP < 2,5 s, CLS < 0,05 beim Erstbesuch mit Onboarding; seit 2026-12-30 gilt LCP < 3 s, ADR 0012, letzter Nachtrag).
 - Plan 0033, Test 10 zählt die Requests auf `assets/onboarding/` und `assets/app/` beim ersten Start mit und ohne gespeicherte Merkliste (gleich viele) und beim zweiten Start (keiner auf `assets/onboarding/`, nur der PWA-Kern nach `load`).
 - `beforeinstallprompt` wird beim Erststart früher gehört; der Installationsknopf im Onboarding kann also schon erscheinen, bevor `load` kommt.
 - Die Precache-Liste des Service Workers (`startChunks`) ändert sich nicht: Der PWA-Kern ist schon drin, `AppSection` und der Onboarding-Chunk landen beim Laden im Laufzeit-Cache.
