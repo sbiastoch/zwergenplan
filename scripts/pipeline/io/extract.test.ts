@@ -158,13 +158,15 @@ describe("createExtractor (Fake-CLI)", () => {
     expect(b.seen().stdin).not.toContain("Krabbeltreff");
   });
 
-  it("Detailseiten: Jeder Teil bekommt sie mit, geteilt wird nur die Liste (Plan 0070, E2)", async () => {
+  it("Detailseiten: Geteilt wird nur die Liste, und eine Seite ohne Stelle darauf bekommt jeder Teil (Plan 0070, E2)", async () => {
     const [a, b] = [control([newOffer("Krabbeltreff", "2")]), control([newOffer("Babymassage", "6")])];
     const attached = "## Seite 3: https://example.org/kurs?id=1 (html)\nVom 15.01.2027 bis zum 09.04.2027";
-    const r = await extractor(500)({ ...input(twoParts(a.line, b.line)), attached }, signal);
+    const r = await extractor(1_400)({ ...input(twoParts(a.line, b.line)), attached }, signal);
     expect(r.calls.map((c) => c.part)).toEqual(["1/2", "2/2"]);
     for (const c of [a, b])
-      expect(c.seen().stdin).toMatch(/x{300}\n\n## Seite 3: .*\nVom 15\.01\.2027 bis zum 09\.04\.2027/);
+      expect(c.seen().stdin).toMatch(
+        /x{300}\n\nDie folgenden .*\n\n## Seite 3: .*\nVom 15\.01\.2027 bis zum 09\.04\.2027/,
+      );
   });
 
   it("Ferien aus dem Netz des Anbieters, je Netz und Stichtag einmal geladen (ADR 0032, Punkt 6)", async () => {

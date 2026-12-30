@@ -5,14 +5,17 @@ import {
   detailLinks,
   detailNews,
   detailOf,
+  detailsAt,
   loadDetails,
-  MAX_DETAILS,
-  MAX_DETAILS_MS,
+  placeDetails,
+  withDetailSize,
   withDetails,
   withoutGone,
 } from "./details.ts";
 import type { FetchedProvider, PageOutcome } from "./fetch.ts";
-import { rawEvent, TEST_PAGE } from "./test-events.ts";
+import type { OfferState } from "./passages.ts";
+import type { SplitRow } from "./split.ts";
+import { firstReading, rawEvent, TEST_PAGE } from "./test-events.ts";
 
 const LIST = "https://example.org/kurse/";
 const ONE = "https://example.org/kurs?id=1";
@@ -36,7 +39,7 @@ const down = (url: string, klasse: keyof typeof REASON): PageOutcome => ({
   klasse,
 });
 const unit = { pages: [{ url: LIST, text: "Liste" }] };
-const live = new AbortController().signal;
+const goOn = () => true;
 
 /** `answers` beantwortet die Detailseiten */
 async function load(urls: string[], answers: (url: string) => PageOutcome) {
@@ -45,7 +48,7 @@ async function load(urls: string[], answers: (url: string) => PageOutcome) {
     fetched.push(url);
     return answers(url);
   };
-  const details = await loadDetails(unit, urls, fetchDetail, live);
+  const details = await loadDetails(unit, urls, fetchDetail, goOn);
   if (!details) throw new Error("Abbruch unerwartet");
   return { ...details, fetched };
 }
@@ -71,7 +74,7 @@ describe("loadDetails (Plan 0070, E2)", () => {
     expect(intro).toMatch(/^Die folgenden Seiten beschreiben Kurse der Liste genauer\. Erfasse jeden Kurs einmal\./);
     expect(sections).toEqual([`## Seite 2: ${ONE} (html)\nText ${ONE}`, `## Seite 3: ${TWO} (html)\nText ${TWO}`]);
     expect(r.pages).toEqual([ONE, TWO].map((url) => ({ url, text: `Text ${url}` })));
-    expect(r).toMatchObject({ missing: [], skipped: [], gone: [], notes: [], problems: [] });
+    expect(r).toMatchObject({ missing: [], gone: [], notes: [], problems: [] });
   });
 
   it("eine Seite, die es nicht mehr gibt, fehlt mit Hinweis", async () => {
@@ -97,44 +100,115 @@ describe("loadDetails (Plan 0070, E2)", () => {
     expect(await load([ONE, TWO], (u) => down(u, "voruebergehend"))).toMatchObject({ text: "", missing: [ONE, TWO] });
   });
 
-  it("über der Obergrenze: die ersten, mit Hinweis", async () => {
-    const urls = Array.from({ length: MAX_DETAILS + 2 }, (_, i) => `https://example.org/kurs?id=${i}`);
+  it("holt jede, auch bei einer langen Liste (Plan 0087, E1)", async () => {
+    const urls = Array.from({ length: 130 }, (_, i) => `https://example.org/kurs?id=${i}`);
     const r = await load(urls, page);
-    expect(r.fetched).toEqual(urls.slice(0, MAX_DETAILS));
-    expect(r).toMatchObject({
-      skipped: urls.slice(MAX_DETAILS),
-      missing: [],
-      notes: ["2 von 22 Detailseiten nicht gelesen (höchstens 20)"],
-      problems: [],
-    });
+    expect(r.fetched).toEqual(urls);
+    expect(r).toMatchObject({ missing: [], notes: [] });
   });
 
-  it("dauert es zu lange, holt sie keine weitere, und die übrigen fehlen nur heute", async () => {
-    const r = await load([ONE, TWO, THREE], (u) => page(u, { ms: MAX_DETAILS_MS / 2 }));
-    expect(r.fetched).toEqual([ONE, TWO]);
-    const reason = `Detailseite ${THREE} fehlt (nicht geholt, die Seiten davor brauchten zu lange)`;
-    expect(r).toMatchObject({ missing: [THREE], notes: [reason], problems: [reason] });
-    expect(r.text).toContain(`Text ${TWO}`);
+  it("hängt der Anbieter eine Minute, holt sie keine weitere, und die übrigen fehlen nur heute", async () => {
+    const urls = [0, 1, 2, 3, 4, 5].map((i) => `https://example.org/kurs?id=${i}`);
+    const failing = (ms: number, ...n: number[]) =>
+      load(urls, (u) => (n.some((i) => u === urls[i]) ? { ...down(u, "voruebergehend"), ms } : page(u)));
+    const r = await failing(30_000, 1, 2);
+    expect(r.fetched).toEqual(urls.slice(0, 3));
+    expect(r.missing).toEqual(urls.slice(1));
+    expect(r.notes.at(-1)).toBe(`Detailseite ${urls[5]} fehlt (nicht geholt, die Seiten davor antworteten nicht)`);
+    // Eine Seite dazwischen heißt: Er hängt nicht
+    expect((await failing(30_000, 0, 2, 4)).fetched).toEqual(urls);
+    // Schnelle Absagen halten nichts auf, sonst fehlten jede Nacht dieselben hinteren Kurse
+    expect((await failing(200, 0, 1, 2, 3)).fetched).toEqual(urls);
   });
 
-  it("abgebrochener Lauf: kein Abruf", async () => {
-    let fetched = 0;
+  it("muss der Lauf enden, holt sie keine weitere und liefert nichts Halbes", async () => {
+    const fetched: string[] = [];
     const fetchDetail = async (url: string) => {
-      fetched++;
+      fetched.push(url);
       return page(url);
     };
-    expect(await loadDetails(unit, [ONE], fetchDetail, AbortSignal.abort())).toBeUndefined();
-    expect(fetched).toBe(0);
+    expect(await loadDetails(unit, [ONE, TWO, THREE], fetchDetail, () => fetched.length < 2)).toBeUndefined();
+    expect(fetched).toEqual([ONE, TWO]);
+  });
+});
+
+describe("Detailseiten je Aufruf (Plan 0087, E2)", () => {
+  const section = (n: number, url: string, ...lines: string[]) => [`## Seite ${n}: ${url} (html)`, ...lines].join("\n");
+  const LINES = [
+    "## Seite 1: x (html)",
+    "Babymassage",
+    "Mi 10 Uhr",
+    "V1",
+    "Babymassage",
+    "Fr 10 Uhr",
+    "V2",
+    "Impressum",
+  ];
+  const FIRST = section(2, ONE, "Babymassage", "V1", "bis 5.5.", "Impressum");
+  const SECOND = section(3, TWO, "Babymassage", "V2", "bis 7.7.", "Impressum");
+  const list = (over = {}) => ({ ...firstReading(LINES), ...over });
+  const at = (details: string[], shown: number[], over = {}) =>
+    detailsAt(placeDetails(details.join("\n\n"), list(over)), shown);
+
+  it("dorthin, wo eine Zeile steht, die nur diese Seite hat; was alle haben, sagt nichts", () => {
+    expect(at([FIRST, SECOND], [2, 3, 4])).toMatch(
+      /^Die folgenden Seiten .*\n\n## Seite 2: .*\nBabymassage\nV1\n.*\nImpressum$/,
+    );
+    expect(at([FIRST, SECOND], [5, 6, 7])).toContain("bis 7.7.");
+    expect(at([FIRST, SECOND], [5, 6, 7])).not.toContain("bis 5.5.");
+    expect(at([FIRST, SECOND], [2, 8])).toBe("");
+    for (const text of [FIRST, SECOND]) expect(at([FIRST, SECOND], [4, 7])).toContain(text);
+  });
+
+  it("steht die Zeile mehrmals auf der Liste, an jede Stelle", () => {
+    for (const row of [2, 5]) expect(at([FIRST, section(3, TWO, "V2")], [row])).toContain("bis 5.5.");
+  });
+
+  it("teilt sie nichts Eigenes mit der Liste, geht sie überall mit", () => {
+    const other = section(3, TWO, "Rückbildung", "bis 7.7.");
+    for (const row of [1, 4, 6]) expect(at([FIRST, other], [row])).toContain("bis 7.7.");
+  });
+
+  it("und dorthin, wo ein bekanntes Angebot steht, das sie verlinkt; ist unklar wo, überallhin", () => {
+    const events = [rawEvent("Babymassage", { url: ONE })];
+    const since = (state: OfferState) => ({
+      events,
+      asked: new Set([0]),
+      since: {
+        comparison: { states: [state], fresh: new Set<number>(), remains: new Set<number>() },
+        reasons: new Map(),
+      },
+    });
+    expect(at([FIRST, SECOND], [6], since({ kind: "offen", lines: [6] }))).toContain("bis 5.5.");
+    expect(at([FIRST, SECOND], [8], since({ kind: "offen" }))).toContain("bis 5.5.");
+    expect(at([FIRST, SECOND], [8], since({ kind: "unveraendert", lines: [2, 3, 4] }))).toBe("");
+  });
+
+  it("nicht dorthin, wo nur derselbe Tag oder dieselbe Uhrzeit steht", () => {
+    const other = section(3, TWO, "Rückbildung", "Fr 10 Uhr", "bis 7.7.");
+    for (const row of [1, 4, 6]) expect(at([FIRST, other], [row])).toContain("bis 7.7.");
+  });
+
+  it("beim Aufteilen zählt jede einmal, bei ihrer ersten gezeigten Zeile; ohne Stelle überall ein wenig (E3)", () => {
+    const rows: Array<SplitRow & { n: number; isSummary?: true }> = LINES.map((text, i) => ({
+      n: i + 1,
+      text,
+      ...(i === 0 ? {} : { shown: text }),
+      ...(i === 1 ? { isSummary: true } : {}),
+    }));
+    const extras = (...details: string[]) =>
+      withDetailSize(rows, placeDetails(details.join("\n\n"), list())).map((r) => r.extra ?? 0);
+    expect(extras(FIRST, SECOND)).toEqual([0, 0, 0, 1_600, 0, 0, 1_600, 0]);
+    expect(extras(section(3, TWO, "Rückbildung")).map(Math.round)).toEqual([0, 0, 267, 267, 267, 267, 267, 267]);
   });
 });
 
 describe("Detailseiten seit der letzten Lesung (Plan 0071, E14)", () => {
   /** `texts`: Text je Adresse, `undefined` heißt nur heute nicht da */
-  const today = (texts: Record<string, string | undefined>, skipped: string[] = []): DetailPages => ({
+  const today = (texts: Record<string, string | undefined>): DetailPages => ({
     text: "…",
     pages: Object.entries(texts).flatMap(([url, text]) => (text === undefined ? [] : [{ url, text }])),
     missing: Object.entries(texts).flatMap(([url, text]) => (text === undefined ? [url] : [])),
-    skipped,
     gone: [],
     notes: [],
     problems: [],
@@ -146,13 +220,12 @@ describe("Detailseiten seit der letzten Lesung (Plan 0071, E14)", () => {
   const offers = [offered(LIST, "regelmaessig"), offered(ONE)];
   const first = detailKeys(today({ [ONE]: COURSE, [TWO]: ADULTS }), offers, undefined);
   const QUIET = { recheck: new Set(), unowned: false, added: undefined };
-  const news = (texts: Record<string, string | undefined>, skipped?: string[]) =>
-    detailNews(first, today(texts, skipped), offers);
+  const news = (texts: Record<string, string | undefined>) => detailNews(first, today(texts), offers);
 
   it("gleich oder nur heute nicht da: nichts Neues", () => {
     expect(news({ [ONE]: COURSE, [TWO]: ADULTS })).toEqual(QUIET);
     expect(news({ [ONE]: undefined, [TWO]: undefined })).toEqual(QUIET);
-    expect(news({ [ONE]: COURSE }, [TWO])).toEqual(QUIET);
+    expect(news({ [ONE]: COURSE, [TWO]: undefined })).toEqual(QUIET);
   });
 
   it("ändert sich die Seite eines Angebots, ist es zu prüfen, auch wenn sie nicht mehr verlinkt ist", () => {
@@ -249,7 +322,6 @@ describe("withoutGone", () => {
       text: "…",
       pages: [{ url: ONE, text: "Eins" }],
       missing: [TWO],
-      skipped: [],
       gone: [THREE],
       notes: [],
       problems: [],
@@ -279,11 +351,8 @@ describe("withDetails", () => {
     const other = { ...list, id: "seite:https://example.org/andere/" };
     const fetched = { units: [list, other] } as unknown as FetchedProvider;
     const pages = [{ url: ONE, text: "Eins" }];
-    const details = { text: "Details", pages, missing: [], skipped: [], gone: [], notes: [], problems: [] };
-    expect(withDetails(fetched, { [list.id]: details }).units).toEqual([
-      { ...list, text: "Liste\n\nDetails", pages: [...unit.pages, ...pages] },
-      other,
-    ]);
+    const details = { text: "Details", pages, missing: [], gone: [], notes: [], problems: [] };
+    expect(withDetails(fetched, { [list.id]: details }).units).toEqual([{ ...list, detailText: "Details" }, other]);
     expect(withDetails(fetched, { [list.id]: { ...details, text: "", pages: [] } }).units).toEqual([list, other]);
     expect(withDetails(fetched, undefined)).toBe(fetched);
   });

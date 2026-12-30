@@ -14,6 +14,8 @@ export interface Row {
   text: string;
   /** Zeile der Nachricht; fehlt, wenn sie in einer Zusammenfassung steht */
   shown?: string;
+  /** Die Zeile der Nachricht fasst bekannte Zeilen zusammen, von ihr selbst steht dort nichts */
+  isSummary?: true;
   /** Darum geht es: neu oder von einem offenen Angebot, bei einer ganzen Lesung alles */
   hot: boolean;
 }
@@ -52,7 +54,13 @@ export function viewOf(reading: Reading, context = NEARBY): Row[] {
     while (end < lines.length && !open.has(end + 1) && labelOf(end + 1) === label) end++;
     const known = (owners.get(n) ?? []).map((i) => `${keyOf(i)} „${events[i]?.title ?? ""}“`);
     const what = known.length > 0 ? known.join(", ") : "gehört nicht dazu";
-    rows.push({ n, text: textOf(n), shown: `${n}${end > n ? `-${end}` : ""}| [bekannt: ${what}]`, hot: false });
+    rows.push({
+      n,
+      text: textOf(n),
+      shown: `${n}${end > n ? `-${end}` : ""}| [bekannt: ${what}]`,
+      isSummary: true,
+      hot: false,
+    });
     for (let k = n + 1; k <= end; k++) rows.push({ n: k, text: textOf(k), hot: false });
     n = end;
   }

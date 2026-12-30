@@ -38,12 +38,14 @@ const MIN_REPEATS = 3;
 export interface SplitRow {
   text: string;
   shown?: string;
+  /** so viele Zeichen zählt sie mehr, wenn sie in der Nachricht steht: für die Detailseite ihres Kurses (Plan 0087, E3) */
+  extra?: number | undefined;
 }
 
 const size = (rows: readonly SplitRow[]) =>
   Math.max(
     0,
-    rows.reduce((n, { shown }) => (shown === undefined ? n : n + shown.length + 1), -1),
+    rows.reduce((n, { shown, extra = 0 }) => (shown === undefined ? n : n + shown.length + 1 + extra), -1),
   );
 
 /** Zeilen nach den Indizes in `after` trennen (Schnitt jeweils hinter der Zeile). */
@@ -387,6 +389,19 @@ export function completedBy<T extends Stated>(own: T, other: Stated): T {
 }
 
 /**
+ * Die Tage beider Fassungen, wenn beide sie einzeln nennen: Eine Reihe steht oft Tag für Tag auf der Seite, und jeder Teil
+ * kennt nur seine (Plan 0087, E8). Nennt eine den Rhythmus, gilt die, die bleibt
+ */
+function withDatesOf<T extends Pick<RawEvent, "schedule">>(own: T, other: Pick<RawEvent, "schedule">): T {
+  if (own.schedule.kind !== "dates" || other.schedule.kind !== "dates") return own;
+  const known = new Set(own.schedule.dates.map((d) => d.start));
+  const added = other.schedule.dates.filter((d) => !known.has(d.start));
+  if (added.length === 0) return own;
+  const dates = [...own.schedule.dates, ...added].sort((a, b) => a.start.localeCompare(b.start));
+  return { ...own, schedule: { ...own.schedule, dates } };
+}
+
+/**
  * Events aller Teile der Reihe nach vereinigen. Dasselbe Angebot auf mehreren Seiten (fbs-nuernberg.de: Kursliste,
  * Seite des Treffs, Suchseite) kommt aus mehreren Teilen, oft anders formuliert. Ein Event aus einem späteren Teil
  * gilt als schon erfasst, wenn ein früheres
@@ -394,7 +409,7 @@ export function completedBy<T extends Stated>(own: T, other: Stated): T {
  *   Fehler, ADR 0006),
  * - oder gleich gebaut ist (Ort, Format, Alter, Beginn und Ende des ersten Termins, Wochentage), einen ähnlichen Titel
  *   hat (`similarTitle`) und keine andere Anzahl nennt.
- * Im zweiten Fall entfällt es, wenn seine sicheren Termine im früheren enthalten sind; sonst bekommt es den Titel des
+ * Im ersten Fall entfällt es, seine einzeln genannten Tage kommen zum früheren (`withDatesOf`). Im zweiten entfällt es, wenn seine sicheren Termine im früheren enthalten sind; sonst bekommt es den Titel des
  * früheren, damit der Build die Termine vereinigt (gleicher `windowKey`). Das gilt für gleichrangige Events, deshalb
  * die strenge Gleichheit; zwei parallele Gruppen mit anderem Alter oder anderer Uhrzeit bleiben beide. Dubletten
  * gleicher Quelle, die hier stehen bleiben (anderes Alter, andere Schedule-Art, derselbe Teil), entfernt der Build in
@@ -422,7 +437,7 @@ export function mergeParts<T extends Mergeable>(
   const notes: string[] = [];
   const drop = (event: T, same: Kept) => {
     dropped.push({ event, into: same.index });
-    same.e = completedBy(inheritFrom(same.e, event), event);
+    same.e = withDatesOf(completedBy(inheritFrom(same.e, event), event), event);
     events[same.index] = same.e;
   };
   parts.forEach((part, p) => {

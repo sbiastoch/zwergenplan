@@ -100,7 +100,7 @@ const outcomes = (): PageOutcome[] =>
     return { url: p.url, art: p.kind, ok: true, text: list, ms: 0 };
   });
 
-const PINNED = { epoch: 3, text: "bfe349d0186b2aa9", lines: 50, keys: "05edd2a6289e30df" };
+const PINNED = { epoch: 4, text: "bfe349d0186b2aa9", lines: 50, keys: "05edd2a6289e30df" };
 
 describe("INPUT_EPOCH (Pin)", () => {
   it("Eingabetext und Prüfsummen einer eingefrorenen Einheit sind unverändert, sonst Epoche erhöhen", () => {

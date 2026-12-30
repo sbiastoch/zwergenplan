@@ -1290,11 +1290,12 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
       },
     });
     const [input] = j.seen;
-    expect(input?.text).toMatch(
+    expect(input?.details).toMatch(
       /\n\n## Seite 2: https:\/\/example\.org\/kurs\?id=1 \(html\)\nVom 15\.01\. bis zum 09\.04\.$/,
     );
-    // an den Kopfzeilen teilt er große Texte
-    expect(input?.layout?.pageUrls).toEqual([UNIT_A.replace("seite:", ""), DETAIL]);
+    // geteilt wird nur die Liste
+    expect(input?.text).not.toContain(DETAIL);
+    expect(input?.layout?.pageUrls).toEqual([UNIT_A.replace("seite:", "")]);
   });
 
   it.each(["fehlerhaft", "entfallen"] as const)("Richter %s: IDs fallen weg, Grund im Bericht", async (kind) => {

@@ -182,8 +182,11 @@ Bewusst zurückgestellt. Wer eine davon angeht, schreibt zuerst einen Plan (`doc
 
 Restpunkte archivierter Pläne (Plan 0027, Etappe 6, Nutzerentscheid 3). Die Einzelheiten stehen jeweils im genannten Abschnitt des Plans in `docs/plans/archiv/`. Die meisten Punkte sind Prüfungen am echten Gerät, die nur der Nutzer machen kann.
 
-- **Oldenburg: Anbieter, die noch fehlen** (Plan 0084): Hochschulsport der Universität (Kleinkinderschwimmen, Kinder Sporteln; robots.txt war nicht erreichbar), GVO (Eltern-Kind-Turnen; Bot-Schutz) und Nicole Rohlfs (Babymassage; robots.txt sperrt). Musik mit Wiebke hat erst mit dem nächsten Starttermin wieder Angebote. Der Trockenlauf des Entdeckens hält Klärfälle nicht fest, ein Lauf mit `modus=live` prüft sie erneut.
-- **Oldenburg: Kurse mit nur einem Termin** (Plan 0084): Die Ev. Familien-Bildungsstätte hat über 100 Kursseiten, der Nachtlauf liest je Liste höchstens 20 (`MAX_DETAILS`, ADR 0048). Von Kursen ab April steht deshalb nur der Beginn da. Abhilfe wäre, je Nacht weitere Kursseiten nachzulesen und die gelesenen zu behalten.
+- **Oldenburg: Anbieter, die noch fehlen** (Plan 0084, nachgesehen am 2026-12-29):
+  - Hochschulsport der Universität: erreichbar und erlaubt, hat aber gerade kein Angebot unter 3 Jahren. Das Kleinkinderschwimmen aus dem Trockenlauf steht nicht mehr im Programm, die Wassergewöhnung ist für 3 bis 4 Jahre. Vor dem Sommersemester wieder nachsehen. Dann ist auch der Abruf zu klären: `fetch-page` lässt auf diesen Seiten die Kurstabelle weg.
+  - GVO Oldenburg (Eltern-Kind-Turnen): `robots.txt` erlaubt die Seite, der Server antwortet dem Abruf aber mit einer Bot-Prüfung statt mit dem Programm. Umgangen wird sie nicht; es bliebe, den Verein zu fragen.
+  - Nicole Rohlfs (Babymassage): `robots.txt` sperrt die ganze Website für alle. Ob eine Ausnahme nach ADR 0054 in Frage kommt, ist nicht geprüft.
+  - Musik mit Wiebke hat erst mit dem nächsten Starttermin wieder Angebote.
 - **Testlücken und Doku-Drift aus der Nachprüfung** (Plan 0017, „Nachprüfung“): 15 von 128 Unit-Mutationen und eine von 7 E2E-Mutationen fing kein Test. Die Einzelliste stand nur in der damaligen Session.
 - **Startpunkt nach dem Stadtwechsel** (Plan 0039, Browser-Review, niedrig): Er verschwindet unter der Falz ohne Hinweis. An der heutigen App (Plan 0078) nachsehen.
 - **Kurs, dessen Quelle vergangene Termine nicht mehr nennt** (Plan 0053, „Offen“): Er gilt dann als noch nicht begonnen. Für schon bekannte Kurse hält der Bestand den Beginn seit Plan 0068 fest; neu gefundene trifft es weiter.

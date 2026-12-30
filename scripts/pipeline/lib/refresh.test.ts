@@ -644,7 +644,6 @@ describe("Detailseiten (Plan 0070, E2; Plan 0071, E14)", () => {
     text: Object.values(texts).join("\n"),
     pages: Object.entries(texts).flatMap(([url, text]) => (text === undefined ? [] : [{ url, text }])),
     missing: Object.keys(texts).filter((url) => texts[url] === undefined),
-    skipped: [],
     gone: [],
     notes: [],
     problems: Object.keys(texts).flatMap((url) =>

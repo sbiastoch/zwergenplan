@@ -169,6 +169,7 @@ export function judgeInputOf(o: {
   excerpt: MergedAnbieter;
   unit: string;
   text: string;
+  details?: string | undefined;
   layout: InputLayout;
   lost: readonly Offer[];
   events: readonly RawEvent[];
@@ -199,6 +200,7 @@ export function judgeInputOf(o: {
     providerId: o.excerpt.id,
     unit: o.unit,
     text: o.text,
+    ...(o.details ? { details: o.details } : {}),
     excerpt: o.excerpt,
     lost,
     fresh,

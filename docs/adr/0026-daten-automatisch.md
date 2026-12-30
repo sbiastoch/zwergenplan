@@ -60,7 +60,7 @@ Punkt 5 (Rechte) bleibt, wie er ist, und die übrigen Artefakte des Laufs ebenso
 
 ## Nachtrag (2026-12-26, Plan 0070, ADR 0048): Detailseiten
 
-**Zu Punkt 2 („Links werden nie verfolgt“):** Neben dem Entdecken gibt es jetzt eine zweite Ausnahme. Nennt eine Terminseite im Katalog `detail`, holt der Nachtlauf die passenden Links dieser Seite, höchstens 20, einen Schritt weit und nur, wenn er die Seite neu liest. Die Texte gehen in demselben Aufruf ans Modell. Auch diese Seiten liegen 90 Tage im verschlüsselten Archiv (Nachtrag zu Plan 0066).
+**Zu Punkt 2 („Links werden nie verfolgt“):** Neben dem Entdecken gibt es jetzt eine zweite Ausnahme. Nennt eine Terminseite im Katalog `detail`, holt der Nachtlauf die passenden Links dieser Seite (bis Plan 0087 höchstens 20), einen Schritt weit und nur, wenn er die Seite neu liest. Die Texte gehen in demselben Aufruf ans Modell. Auch diese Seiten liegen 90 Tage im verschlüsselten Archiv (Nachtrag zu Plan 0066).
 
 ## Nachtrag (2026-12-27, Plan 0071, ADR 0049): Gelesen wird, was neu ist
 

@@ -9,18 +9,26 @@ import { createHash } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
 import { type FetchedProvider, type FetchedUnit, type PageOutcome, pageSection } from "./fetch.ts";
 import { extractPage } from "./html-extract.ts";
+import { NOTHING } from "./lines.ts";
 import { linesOf } from "./passages.ts";
 import type { RawEvent } from "./raw.ts";
+import type { Reading } from "./reading.ts";
+import type { SplitRow } from "./split.ts";
 import { namesClock, namesDay } from "./text-dates.ts";
 import { samePage } from "./url.ts";
 
-/** Obergrenze je Terminseite; bei der Einführung hatte die längste Liste neun */
-export const MAX_DETAILS = 20;
 /**
- * Danach holt eine Terminseite keine weitere, die übrigen gelten als gestört: Bei einem hängenden Anbieter gehört die
- * Reserve des Jobs den laufenden Modellaufrufen (`nightly.yml`)
+ * So lange wartet der Lauf auf Detailseiten, von denen hintereinander keine kommt: Dann hängt der Anbieter, und die
+ * übrigen holt er heute nicht. Schnelle Absagen (leer, gesperrt, HTTP 500) zählen kaum, sonst blieben hinter ein paar
+ * kaputten Seiten jede Nacht dieselben Kurse ungelesen
  */
-export const MAX_DETAILS_MS = 120_000;
+const MAX_WAIT_MS = 60_000;
+
+/**
+ * So viel zählt eine Detailseite beim Aufteilen der Liste (`SplitRow.extra`): so viel wie ein Kurs der dichtesten
+ * gemessenen Liste (`PART_MAX_CHARS`), denn sie bringt der Antwort einen ganzen Kurs, egal wie lang sie ist
+ */
+const DETAIL_SIZE = 1_600;
 
 /** Steht vor den Detailseiten, damit aus Liste und Detailseite ein Angebot wird */
 const INTRO = [
@@ -41,8 +49,6 @@ export interface DetailPages {
   pages: FetchedUnit["pages"];
   /** nur heute nicht da: gestört, leer oder nicht mehr geholt */
   missing: readonly string[];
-  /** über der Obergrenze: Was mit ihnen ist, weiß dieser Lauf nicht */
-  skipped: readonly string[];
   /** verlinkt, aber auf Dauer nicht zu haben: Es gibt sie nicht mehr, oder robots.txt sperrt sie */
   gone: readonly string[];
   /** Hinweise für den Bericht */
@@ -58,10 +64,7 @@ export interface AbsentDetails {
   /** wie in `DetailPages` */
   gone: readonly string[];
 }
-export const absentOf = ({ missing, skipped, gone }: DetailPages): AbsentDetails => ({
-  unknown: [...missing, ...skipped],
-  gone,
-});
+export const absentOf = ({ missing, gone }: DetailPages): AbsentDetails => ({ unknown: missing, gone });
 
 const sectionsOf = (text: string) => text.split(/^(?=## Seite \d+: )/m);
 const addressOf = (section: string) => section.split(" ", 4)[3];
@@ -74,37 +77,97 @@ export const detailOf = (text: string, url: string): string | undefined =>
 export const detailsWhere = (text: string, isWanted: (section: string) => boolean): string[] =>
   sectionsOf(text).flatMap((section) => (isWanted(section) ? (addressOf(section) ?? []) : []));
 
-const tooLate = (url: string): PageOutcome => ({
+/** Eine Detailseite und die Zeilen der Liste (Nummer ab 1), zu denen sie gehört; ohne Zeile gehört sie zu allen */
+interface PlacedDetail {
+  section: string;
+  at: ReadonlySet<number>;
+}
+
+/**
+ * Wo auf der Liste der Kurs jeder Detailseite steht (Plan 0087, E2): überall, wo eine Zeile steht, die von allen
+ * Detailseiten nur sie hat, meist Kursnummer oder Titel; dazu bei jedem bekannten Angebot, das sie verlinkt.
+ */
+export function placeDetails(
+  details: string,
+  { lines, events, asked, since }: Pick<Reading, "lines" | "events" | "asked" | "since">,
+): PlacedDetail[] {
+  const onList = new Map<string, number[]>();
+  for (const [i, { key }] of lines.entries()) if (key !== NOTHING) onList.set(key, [...(onList.get(key) ?? []), i + 1]);
+  const sections = sectionsOf(details).filter(
+    (section) => addressOf(section) !== undefined && section.startsWith("## "),
+  );
+  const keys = sections.map((section) => new Set(linesOf(section).map((l) => l.key)));
+  const uses = new Map<string, number>();
+  // Ein Tag oder eine Uhrzeit steht zufällig auch bei einem anderen Kurs
+  const says = new Map(lines.map(({ key, text }) => [key, !namesDay(text) && !namesClock(text)]));
+  for (const key of keys.flatMap((own) => [...own])) uses.set(key, (uses.get(key) ?? 0) + 1);
+  return sections.map((section, i) => {
+    const own = [...(keys[i] ?? [])].filter((key) => uses.get(key) === 1 && says.get(key));
+    const links = events.flatMap((e, n) => (e.url === addressOf(section) ? [n] : []));
+    const states = links.map((n) => ({ n, state: since?.comparison.states[n] }));
+    // Von einem gefragten Angebot steht vielleicht keine Zeile mehr da: Dann weiß niemand, welcher Teil seinen Kurs hat
+    const isLost = states.some(({ n, state }) => state && asked.has(n) && !("lines" in state && state.lines?.length));
+    const known = states.flatMap(({ state }) => (state && "lines" in state ? (state.lines ?? []) : []));
+    return { section, at: new Set(isLost ? [] : [...own.flatMap((key) => onList.get(key) ?? []), ...known]) };
+  });
+}
+
+/** Zeilen, die ein Aufruf im Wortlaut zeigt */
+export const shownIn = (rows: ReadonlyArray<{ n: number; shown?: string; isSummary?: true }>): number[] =>
+  rows.flatMap((r) => (r.shown === undefined || r.isSummary ? [] : [r.n]));
+
+/** Text der Detailseiten zu diesen Zeilen der Liste; leer, wenn keine dazugehört */
+export function detailsAt(placed: readonly PlacedDetail[], shown: Iterable<number>): string {
+  const rows = [...shown];
+  const own = placed.filter(({ at }) => at.size === 0 || rows.some((n) => at.has(n)));
+  return own.length > 0 ? [INTRO, ...own.map((d) => d.section.trimEnd())].join("\n\n") : "";
+}
+
+/**
+ * Zeilen, die beim Aufteilen auch für ihre Detailseiten zählen: jede Seite dort, wo sie zum ersten Mal gezeigt wird. Bei
+ * einer ohne Stelle weiß nur das Modell, wo ihr Kurs steht; sie zählt gleichmäßig überall
+ */
+export function withDetailSize<T extends SplitRow & { n: number; isSummary?: true }>(
+  rows: readonly T[],
+  placed: readonly PlacedDetail[],
+): T[] {
+  const shown = shownIn(rows);
+  const share = (placed.filter(({ at }) => at.size === 0).length * DETAIL_SIZE) / Math.max(1, shown.length);
+  const extra = new Map(shown.map((n) => [n, share]));
+  for (const { at } of placed) {
+    const first = shown.find((n) => at.has(n));
+    if (first !== undefined) extra.set(first, (extra.get(first) ?? 0) + DETAIL_SIZE);
+  }
+  return rows.map((r) => (extra.get(r.n) ? { ...r, extra: extra.get(r.n) } : r));
+}
+
+const notAsked = (url: string): PageOutcome => ({
   url,
   art: "html",
   ok: false,
-  reason: "nicht geholt, die Seiten davor brauchten zu lange",
+  reason: "nicht geholt, die Seiten davor antworteten nicht",
   klasse: "voruebergehend",
   ms: 0,
 });
 
-/** Holt die Detailseiten; fehlt eine, gelten die übrigen. `undefined`, wenn der Lauf dabei abbricht */
+/** Holt alle Detailseiten; fehlt eine, gelten die übrigen. `undefined`, wenn der Lauf vorher enden muss */
 export async function loadDetails(
   unit: Pick<FetchedUnit, "pages">,
   urls: readonly string[],
   fetchDetail: (url: string) => Promise<PageOutcome>,
-  signal: AbortSignal,
+  mayContinue: () => boolean,
 ): Promise<DetailPages | undefined> {
   const sections: string[] = [];
   const pages: Array<{ url: string; text: string }> = [];
   const missing: string[] = [];
   const gone: string[] = [];
   const problems: string[] = [];
-  const skipped = urls.slice(MAX_DETAILS);
-  const notes =
-    skipped.length > 0
-      ? [`${skipped.length} von ${urls.length} Detailseiten nicht gelesen (höchstens ${MAX_DETAILS})`]
-      : [];
-  let spentMs = 0;
-  for (const url of urls.slice(0, MAX_DETAILS)) {
-    if (signal.aborted) return undefined;
-    const page = spentMs < MAX_DETAILS_MS ? await fetchDetail(url) : tooLate(url);
-    spentMs += page.ms;
+  const notes: string[] = [];
+  let waitedMs = 0;
+  for (const url of urls) {
+    if (!mayContinue()) return undefined;
+    const page = waitedMs < MAX_WAIT_MS ? await fetchDetail(url) : notAsked(url);
+    waitedMs = page.ok ? 0 : waitedMs + page.ms;
     if (page.ok) {
       sections.push(pageSection(unit.pages.length + 1 + sections.length, page));
       pages.push({ url: page.url, text: page.text });
@@ -117,7 +180,7 @@ export async function loadDetails(
     (klasse === "voruebergehend" ? missing : gone).push(url);
   }
   const text = sections.length > 0 ? [INTRO, ...sections].join("\n\n") : "";
-  return { text, pages, missing, skipped, gone, notes, problems };
+  return { text, pages, missing, gone, notes, problems };
 }
 
 /** Prüfsumme je Adresse; `MISSING`, wenn die Lesung ohne die Seite auskommen musste, `GONE`, wenn es sie nicht gab */
@@ -132,8 +195,8 @@ const settledOf = ({ url, format, title, venueId, schedule }: RawEvent) => ({ ur
 const isLinked = (events: readonly Linked[], url: string) => events.some((e) => e.url === url);
 
 /** Alle Detailseiten, die die Liste heute verlinkt und die es noch gibt */
-const linkedToday = ({ pages, missing, skipped }: DetailPages): ReadonlySet<string> =>
-  new Set([...pages.map((p) => p.url), ...missing, ...skipped]);
+const linkedToday = ({ pages, missing }: DetailPages): ReadonlySet<string> =>
+  new Set([...pages.map((p) => p.url), ...missing]);
 
 /** Ein Kurs, der keine dieser Seiten verlinkt: Eine, die kein Angebot verlinkt, könnte seine sein */
 const isPageless = (e: Offered, pages: ReadonlySet<string>) => e.format === "kurs" && !pages.has(e.url);
@@ -165,10 +228,7 @@ export function detailKeys(
   return Object.fromEntries([
     ...today.pages.map(({ url, text }) => [url, keyOf(text, isLinked(events, url))]),
     ...today.gone.map((url) => [url, GONE]),
-    ...[...today.missing, ...today.skipped].map((url) => [
-      url,
-      (concerned(url).some(isRead) ? undefined : before?.keys[url]) ?? MISSING,
-    ]),
+    ...today.missing.map((url) => [url, (concerned(url).some(isRead) ? undefined : before?.keys[url]) ?? MISSING]),
   ]);
 }
 
@@ -187,7 +247,7 @@ export interface DetailNews {
 /** Was sich auf den Detailseiten seit einer Lesung getan hat; fehlt heute eine, gilt sie als unverändert */
 export function detailNews(before: DetailKeys, today: DetailPages, events: readonly Offered[]): DetailNews {
   const texts = new Map(today.pages.map((p) => [p.url, p.text]));
-  const unknown = new Set([...today.missing, ...today.skipped]);
+  const unknown = new Set(today.missing);
   const recheck = new Set<number>();
   let unowned = false;
   for (const [url, key] of Object.entries(before)) {
@@ -218,7 +278,7 @@ export function withDetails(
   if (!details) return fetched;
   const units = fetched.units.map((u) => {
     const more = details[u.id];
-    return more?.text ? { ...u, text: `${u.text}\n\n${more.text}`, pages: [...u.pages, ...more.pages] } : u;
+    return more?.text ? { ...u, detailText: more.text } : u;
   });
   return { ...fetched, units };
 }

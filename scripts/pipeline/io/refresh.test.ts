@@ -4,9 +4,8 @@ import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import type { Anbieter } from "../../../src/domain/schema.ts";
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
-import { MAX_DETAILS } from "../lib/details.ts";
 import type { CallRecord, ExtractInput, ExtractOutcome, Extractor } from "../lib/extract.ts";
-import { type FetchedProvider, type FetchedUnit, MAX_INPUT_CHARS } from "../lib/fetch.ts";
+import type { FetchedProvider, FetchedUnit } from "../lib/fetch.ts";
 import { isV2, type ProviderRaw, RawEvent, type UnitState } from "../lib/raw.ts";
 import { readRaw, writeRaw } from "./files.ts";
 import { refreshProvider } from "./refresh.ts";
@@ -568,18 +567,15 @@ describe("refreshProvider: Detailseiten (Plan 0070, E2; Plan 0071, E14)", () => 
     expect(asked).toHaveLength(1);
   });
 
-  it("die Lesung erfährt, welche heute fehlen, auch über der Obergrenze, und welche es nicht mehr gibt", async () => {
+  it("die Lesung erfährt, welche heute fehlen und welche es nicht mehr gibt", async () => {
     const f = fake(ok(4, "haiku"), ok(4, "sonnet"));
-    const many = Array.from({ length: MAX_DETAILS + 1 }, (_, i) => `${DETAIL}${i}`);
     await run(f, { fetched: linked(), fetchDetail: fetching().fetchDetail });
     await run(f, { fetched: linked(), fetchDetail: fetching("dauerhaft").fetchDetail });
     await run(f, { fetched: linked(), fetchDetail: fetching("voruebergehend").fetchDetail });
-    await run(f, { fetched: linked({ details: many }), fetchDetail: fetching().fetchDetail });
     expect(f.seen.map((i) => i.absent)).toEqual([
       { unknown: [], gone: [] },
       { unknown: [], gone: [DETAIL] },
       { unknown: [DETAIL], gone: [] },
-      { unknown: many.slice(MAX_DETAILS), gone: [] },
     ]);
   });
 
@@ -607,13 +603,15 @@ describe("refreshProvider: Detailseiten (Plan 0070, E2; Plan 0071, E14)", () => 
     expect(f.seen).toHaveLength(2);
   });
 
-  it("passt alles zusammen nicht in eine Eingabe, scheitert die Lesung, statt zu kürzen", async () => {
+  it("ist dabei das Zeitbudget zu Ende, bleibt die Einheit offen und wie sie war (Plan 0087, E1)", async () => {
     const f = fake(ok(4, "haiku"), ok(4, "sonnet"));
-    const { fetchDetail } = fetching({ text: "x".repeat(MAX_INPUT_CHARS) });
-    const { r, u } = await run(f, { fetched: linked(), fetchDetail });
+    const { fetchDetail, asked } = fetching();
+    const fetched = linked({ details: [DETAIL, `${DETAIL}2`] });
+    const { r, u } = await run(f, { fetched, fetchDetail, mayContinue: () => asked.length < 1 });
+    expect(asked).toHaveLength(1);
     expect(f.seen).toEqual([]);
-    expect(r).toMatchObject({ kind: "done", result: "fehler", calls: [] });
-    expect(u()).toMatchObject({ reason: "Eingabe mit Detailseiten zu groß", events: [{}, {}, {}, {}] });
+    expect(r).toMatchObject({ kind: "done", units: { [unitId(0)]: "offen" } });
+    expect(u()).toEqual(state(4));
   });
 
   it("bricht der Lauf dabei ab, bleibt die Einheit, wie sie war", async () => {

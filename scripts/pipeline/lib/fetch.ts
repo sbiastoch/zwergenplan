@@ -159,6 +159,8 @@ export interface FetchedUnit {
   text: string;
   /** Adressen der verlinkten Detailseiten (Plan 0070, E1) */
   details?: readonly string[];
+  /** ihr Text, wie das Modell ihn sah (`withDetails`) */
+  detailText?: string;
   /** nur bei einer eigenen Seite, die eine Liste sein kann */
   ended?: ListEnd;
 }
