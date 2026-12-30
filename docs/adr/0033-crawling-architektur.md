@@ -34,7 +34,7 @@ Die Extraktion teilt große Anbieter schon heute an Seitengrenzen (`splitInput`)
 
 Nachtlauf, Ertragsbeweis, Seitenfinder und Entdecken holen Seiten über dieselben Funktionen nach denselben Regeln:
 - **Ein User-Agent, der uns nennt**, auch im Browser.
-- **robots.txt gilt für jeden Seitenabruf** (RFC 9309): Programm- und Folgeseiten, Seiten des Seitenfinders, Quellen des Entdeckens und Sammelkalender. Eine gesperrte Seite wird nicht abgerufen; der Wächter meldet sie, und ein Mensch setzt `blocked` im Katalog. Geändert durch ADR 0054: Der Katalog darf einzelne Adressen ausnehmen (`despiteRobots`).
+- **robots.txt gilt für jeden Seitenabruf** (RFC 9309): Programm- und Folgeseiten, Seiten des Seitenfinders, Quellen des Entdeckens und Sammelkalender. Eine gesperrte Seite wird nicht abgerufen; der Wächter meldet sie, und ein Mensch setzt `blocked` im Katalog. Geändert durch ADR 0054: Der Katalog darf einzelne Adressen ausnehmen (`despiteRobots`). Geändert durch ADR 0060: Ist die robots.txt nicht erreichbar, gilt die Seite als erlaubt.
 - **APIs mit eigenen Nutzungsregeln sind ausgenommen:** Nominatim, OpenHolidays und GTFS-Feeds werden nach ihren Regeln abgefragt. Nominatim etwa sperrt `/search` per robots.txt für alle Crawler und erlaubt die API trotzdem nach seiner Usage Policy.
 - **Je Host** begrenzte Parallelität wie heute.
 
@@ -200,7 +200,7 @@ Der Nutzer hat am 2026-12-12 nach der Empfehlung des Plans entschieden (N3 a).
 - Höchstens 30 Abrufe je Anbieter und Lauf.
 - Nicht mit zählen die Startseiten aus dem Katalog: `url` des Eintrags, die Wurzel ihrer Website und die abrufbaren Programmseiten, auch die mit `use: info`. Das gilt samt ihren Weiterleitungen und ihrem Browser-Abruf. Ihre Zahl begrenzt der Katalogeintrag. Die Seiten mit `termine` und `verfuegbarkeit` ruft der Nachtlauf ohnehin täglich ab; neu sind nur `url`, Wurzel und `info`-Seiten.
 - Alles Übrige zählt wie bisher, auch Kontaktseiten, Plattform-Sprünge, PDF, Browser und Weiterleitungen.
-- Ausgenommen sind Seiten, die robots.txt sperrt oder die wegen einer unerreichbaren robots.txt nicht abgerufen werden; sie zählen nicht (Punkt 1). Das gilt auch für das Entdecken (Plan 0049, Nachtrag 4, A).
+- Ausgenommen sind Seiten, die robots.txt sperrt oder für diesen Lauf aufhält (HTTP 429, toter Host; ADR 0060); sie zählen nicht (Punkt 1). Das gilt auch für das Entdecken (Plan 0049, Nachtrag 4, A).
 - Der Abruf, der das Budget erreicht, darf es um seine Weiterleitungen überziehen (höchstens 5, `MAX_REDIRECTS`), denn sie lassen sich nicht vorab ablehnen (Plan 0049, Nachtrag 4).
 - Ein zweiter Versuch des Ertragsbeweises (Plan 0049, Nachtrag 3, Schritt E) ist Teil desselben Beweises und zählt nicht als weiterer der 5.
 
@@ -219,7 +219,7 @@ Punkt 4 erlaubt der Pflege, Programmseiten mit Ertragsbeweis anzuhängen. Drei F
 Punkt 1 („robots.txt gilt für jeden Seitenabruf“) schließt `Crawl-delay` ein. Anlass: Fünf Hosts des Katalogs setzen ihn für alle Bots, drei davon 60 s (Messung in Plan 0063). Der Seitenfinder rief dort 30 Seiten in etwa einer Minute ab. Der Nutzer will, dass die Pipeline den Wert einhält.
 
 - **Welcher Wert:** aus derselben Gruppe wie die Regeln (`zwergenplan`, sonst `*`), in Sekunden, nur `/^\d+(\.\d+)?$/`, der größte bei mehreren. RFC 9309 kennt das Feld nicht; wir lesen es wie Bing und Yandex als Mindestabstand vom Ende einer Anfrage bis zum Beginn der nächsten.
-- **Für jede Anfrage** an den Host: Seite, Weiterleitung, Wiederholung, Browser-Dokument und die robots.txt selbst, je Host über den ganzen Lauf. Wo kein Wert steht, bleibt es bei den Grenzen von Punkt 1 und Nachtrag 2 (2 parallel je Host im Nachtlauf, 1 je Sekunde im Seitenfinder).
+- **Für jede Anfrage** an den Host: Seite, Weiterleitung, Wiederholung, Browser-Dokument und die robots.txt selbst, je Host über den ganzen Lauf. Wo kein Wert steht, bleibt es bei den Grenzen von Punkt 1 und Nachtrag 2 (2 parallel je Host im Nachtlauf, 1 je Sekunde im Seitenfinder). Ist die robots.txt nicht zu lesen, gelten 5 s (ADR 0060).
 - **Obergrenzen:** Über 120 s geht nach der robots.txt keine Anfrage mehr an den Host; die Seite ist `gesperrt`, der Wächter meldet sie, die Angebote bleiben. Mehr als 15 Minuten Wartezeit je Host und Lauf macht die Seite `voruebergehend` gescheitert. Das hängt am Lauf, nicht an der Seite.
 - **Seitenfinder** (Punkt 4): Hosts über 10 s erkundet er nicht, auch nicht als Ziel einer Weiterleitung. Sonst kostete ein Anbieter mit 60 s eine halbe Stunde der Pflege. Katalogseiten liest der Nachtlauf weiter mit Abstand.
 - **Zu Punkt 6:** Eine erschöpfte Wartezeit ist ein technischer Fehler. Sie macht im Entdecken einen Klärfall und verwirft keinen Kandidaten. Ein Abstand über der Grenze sagt dagegen etwas über die Website: Der Kandidat wird zum Klärfall (Seitenfinder) bzw. seine Seite fällt aus dem Eintrag (Ertragsbeweis), wie bei einer Sperre durch robots.txt.

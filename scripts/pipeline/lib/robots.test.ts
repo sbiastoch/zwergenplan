@@ -111,11 +111,10 @@ describe("robotsFromResponse (Plan 0048, E8)", () => {
     for (const status of [401, 403, 404, 410]) expect(robotsFromResponse(status, "").kind).toBe("alles");
   });
 
-  it("5xx und 429 sperren alles für diesen Lauf", () => {
-    for (const status of [429, 500, 503]) {
-      const r = robotsFromResponse(status, "");
-      expect(r).toEqual({ kind: "unerreichbar", reason: `robots.txt nicht erreichbar (HTTP ${status})` });
-    }
+  it("5xx: unerreichbar; 429: gebremst (ADR 0060)", () => {
+    const at = (kind: string, status: number) => ({ kind, reason: `robots.txt nicht erreichbar (HTTP ${status})` });
+    for (const status of [500, 503]) expect(robotsFromResponse(status, "")).toEqual(at("unerreichbar", status));
+    expect(robotsFromResponse(429, "")).toEqual(at("gebremst", 429));
   });
 });
 
@@ -215,5 +214,15 @@ describe("renderCrawlDelay (Plan 0063, E6)", () => {
     expect(md).toContain("| zoff-harmonie.de | 60 s | 9 | 8 Min. | 0 |");
     expect(md).toContain("| weit.example | 60200 s | 1 | 0 Min. | 1 |");
     expect(md).toContain("- https://weit.example/a: robots.txt: Crawl-delay 60200 s über der Obergrenze 120 s");
+    expect(md).not.toContain("Ohne lesbare robots.txt");
+  });
+
+  it("Host ohne lesbare robots.txt: eigener Abschnitt, nicht als Crawl-delay (ADR 0060)", () => {
+    const reason = "robots.txt nicht erreichbar (HTTP 503)";
+    const md = renderCrawlDelay([
+      { host: "still.example", delayS: 5, requests: 4, waitedMs: 15_000, refused: [], ohneRobots: reason },
+    ]);
+    expect(md).toContain("kein Host mit Crawl-delay");
+    expect(md).toContain(`## Ohne lesbare robots.txt abgerufen (ADR 0060)\n\n- still.example: 4 Anfragen, ${reason}\n`);
   });
 });

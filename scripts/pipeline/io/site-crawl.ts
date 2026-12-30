@@ -73,7 +73,7 @@ export interface CrawlDeps {
  * nicht für den Browser, fällt die Seite mit Grund weg (Arch-Review S1, M4). Weiterleitungen innerhalb eines Abrufs
  * lassen sich nicht vorab ablehnen; sie zählen danach. Startseiten aus dem Katalog bekommen `Infinity` (Plan 0049,
  * Nachtrag 3: sie zählen nicht). Vor dem Abruf prüft robots.txt die Adresse selbst (Nachtrag 4, A): gesperrt oder
- * robots.txt unerreichbar heißt `ohneAbruf`, Kosten 0. Nur das Laden der robots.txt geht durch die Warteschlange.
+ * aufgehalten (HTTP 429, toter Host; ADR 0060) heißt `ohneAbruf`, Kosten 0. Nur das Laden der robots.txt geht durch die Warteschlange.
  */
 export function crawlFetcher(
   scope: CrawlScope,

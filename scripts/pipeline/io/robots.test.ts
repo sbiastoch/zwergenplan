@@ -21,20 +21,40 @@ describe("robotsCache (Plan 0048, E8)", () => {
     expect(calls).toBe(2);
   });
 
-  it("Netzfehler beim Abruf: voruebergehend, für den ganzen Lauf", async () => {
+  it("Netzfehler: erlaubt mit 5 s Abstand und Grund, ein Laden je Lauf (ADR 0060)", async () => {
     const cache = robotsCache();
     let calls = 0;
     const fetchTxt = async () => {
       calls++;
       throw new Error("getaddrinfo ENOTFOUND a.example\nStack");
     };
+    const reason = "robots.txt nicht erreichbar (getaddrinfo ENOTFOUND a.example)";
     const r = await cache.check("https://a.example/kurse", fetchTxt);
-    expect(r).toEqual({
-      ok: false,
-      reason: "robots.txt nicht erreichbar (getaddrinfo ENOTFOUND a.example)",
-      klasse: "voruebergehend",
-    });
+    expect(r).toEqual({ ok: true, crawlDelayMs: 5000, unreachable: reason });
     await cache.check("https://a.example/termine", fetchTxt);
     expect(calls).toBe(1);
+    expect(cache.unreachable("https://a.example")).toBe(reason);
+  });
+
+  it("429: in diesem Lauf nicht", async () => {
+    const r = await robotsCache().check("https://a.example/kurse", async () => ({ status: 429, body: "" }));
+    expect(r).toEqual({ ok: false, reason: "robots.txt nicht erreichbar (HTTP 429)", klasse: "voruebergehend" });
+  });
+
+  it("scheitert auch die Seite, ist der Origin tot; bei lesbarer robots.txt ändert das nichts", async () => {
+    const cache = robotsCache();
+    const down = async () => ({ status: 503, body: "" });
+    const both = "robots.txt nicht erreichbar (HTTP 503), die Seite auch nicht (fetch failed)";
+    await cache.check("https://a.example/kurse", down);
+    expect(cache.pageFailed("https://a.example", "fetch failed")).toBe(both);
+    expect(await cache.check("https://a.example/termine", down)).toEqual({
+      ok: false,
+      reason: both,
+      klasse: "voruebergehend",
+    });
+    const fine = async () => ({ status: 200, body: "" });
+    await cache.check("https://b.example/kurse", fine);
+    expect(cache.pageFailed("https://b.example", "fetch failed")).toBeUndefined();
+    expect(await cache.check("https://b.example/kurse", fine)).toEqual({ ok: true });
   });
 });

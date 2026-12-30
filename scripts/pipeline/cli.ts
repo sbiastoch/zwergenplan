@@ -217,6 +217,7 @@ import {
   robotsBlockedKnown,
   robotsExceptionStats,
   setAbruf,
+  setKnownBans,
   setRobotsExceptions,
 } from "./io/http.ts";
 import { createJudge } from "./io/judge.ts";
@@ -678,6 +679,7 @@ async function geocodeCmd() {
 
 /** Entdecken (Plan 0032, E7). Exit 1 nur bei G2 oder Programmfehler; Abbruch und Bremse enden geordnet (Ampel rot). */
 async function discoverCmd() {
+  setKnownBans(readCatalog());
   const date = today();
   const dryRun = values["dry-run"];
   const isEval = values.eval;
@@ -1002,6 +1004,7 @@ async function pflegeCmd() {
     : regionsOf(networkOption());
   const network = networkOf(regions[0] ?? "nuernberg");
   const catalog = values.katalog ? readCatalog(resolve(values.katalog)) : readCatalog();
+  setKnownBans(catalog);
   const only = values.only?.split(",").filter(Boolean);
   for (const id of only ?? []) if (!catalog.some((p) => p.id === id)) fail(`--only: unbekannter Anbieter ${id}`);
   for (const id of only ?? []) {
@@ -1159,6 +1162,7 @@ async function pflegeStichprobeCmd() {
   const outDir = values.out ? resolve(values.out) : join(ROOT, "runs", date, `stichprobe-${seed}`);
   const catalogFile = join(ROOT, "data", "providers.yaml");
   const catalog = readCatalog(catalogFile);
+  setKnownBans(catalog);
   // M4: Ist eine Plattform-Seite von einer eigenen Startseite verlinkt? data/raw hat keinen Seitentext, also abrufen,
   // wie der Seitenfinder (robots.txt, Warteschlange je Host)
   const queue = hostQueue();

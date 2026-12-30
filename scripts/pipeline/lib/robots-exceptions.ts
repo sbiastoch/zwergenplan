@@ -15,7 +15,7 @@ export const exceptionsOf = (catalog: ReadonlyArray<Pick<Provider, "programme">>
   catalog.flatMap((p) => p.programme.flatMap((g) => (g.despiteRobots ? [g.despiteRobots] : [])));
 
 /** Ausnahmen, deren Adressanfang die URL deckt: gleicher Origin, und der Anfang endet an einer Grenze des Pfads */
-export function coveringExceptions(exceptions: readonly RobotsException[], url: string): RobotsException[] {
+export function coveringExceptions<T extends { prefix: string }>(exceptions: readonly T[], url: string): T[] {
   const u = new URL(url);
   const path = normalize(`${u.pathname}${u.search}`);
   return exceptions.filter((e) => {

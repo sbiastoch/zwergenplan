@@ -339,7 +339,7 @@ describe("Impressum und Datenschutz (Plan 0034, E1, E2, E7)", () => {
       "Prüfsumme (Hash)",
       // Abruf mit User-Agent und robots.txt (Plan 0048, E8, N1)
       "meldet sich bei den Websites als „zwergenplan“",
-      "beachtet deren robots.txt",
+      "beachtet deren robots.txt, sofern sie erreichbar ist,",
       `href="${BASE}"`,
       // „Zwergenplan in Zahlen“ (Plan 0090, E7)
       `href="${BASE}zahlen/"`,

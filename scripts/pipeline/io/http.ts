@@ -17,7 +17,7 @@ import {
   type RobotsException,
 } from "../lib/robots-exceptions.ts";
 import { type Clock, realClock } from "./clock.ts";
-import { type RobotsCache, robotsCache } from "./robots.ts";
+import { bothUnreachable, type RobotsCache, reasonOf, robotsCache } from "./robots.ts";
 
 /** Browser-UA des alten Abrufs; entfällt mit dem Schalter (Plan 0048, E8) */
 export const UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128 Safari/537.36";
@@ -54,8 +54,23 @@ export function setAbruf(a: Abruf, c: Clock = realClock): void {
  */
 export function setRobotsExceptions(catalog: Parameters<typeof exceptionsOf>[0]): void {
   exceptions = exceptionsOf(catalog);
+  setKnownBans(catalog);
 }
 let exceptions: readonly RobotsException[] = [];
+
+/**
+ * Adressen, von denen der Katalog weiß, dass sie gesperrt sind (`blocked`, `despiteRobots`): Ist die robots.txt nicht
+ * zu lesen, gibt es dort keinen Zweifel, und sie bleiben für den Lauf zu (ADR 0060, Punkt 5). Jeder Lauf setzt sie.
+ */
+export function setKnownBans(catalog: Parameters<typeof exceptionsOf>[0]): void {
+  knownBans = catalog.flatMap((p) =>
+    p.programme.flatMap((g) => [
+      ...(g.blocked ? [{ prefix: g.url }] : []),
+      ...(g.despiteRobots ? [{ prefix: g.despiteRobots.prefix }] : []),
+    ]),
+  );
+}
+let knownBans: ReadonlyArray<{ prefix: string }> = [];
 const llmsByOrigin = new Map<string, Promise<LlmsState>>();
 const exceptionStats = new Map<string, ExceptionStat>();
 /** Genutzte und nicht geltende Ausnahmen dieses Laufs, für den Bericht */
@@ -115,7 +130,7 @@ export const robotsActive = (): boolean => abruf === "neu";
 export const ROBOTS_EXEMPT_HOSTS: readonly string[] = ["nominatim.openstreetmap.org", "openholidaysapi.org"];
 
 /**
- * robots.txt verbietet den Abruf (`gesperrt`), ist nicht erreichbar (`voruebergehend`) oder ihr `Crawl-delay` lässt ihn
+ * robots.txt verbietet den Abruf (`gesperrt`), bremst ihn oder ist wie die Seite weg (`voruebergehend`), oder ihr `Crawl-delay` lässt ihn
  * nicht zu (`crawlDelayS`, Plan 0063, E3); keine Wiederholung
  */
 export class RobotsError extends Error {
@@ -228,7 +243,11 @@ function hostPacer(c: Clock) {
 }
 
 /** Statistik des Taktgebers dieses Laufs: Hosts mit `Crawl-delay` (Plan 0063, E6) */
-export const crawlDelayStats = (): CrawlDelayStat[] => pacer.stats();
+export const crawlDelayStats = (): CrawlDelayStat[] =>
+  pacer.stats().map((s) => {
+    const ohneRobots = robots.unreachable(`https://${s.host}`) ?? robots.unreachable(`http://${s.host}`);
+    return ohneRobots ? { ...s, ohneRobots } : s;
+  });
 
 /** robots.txt prüfen; liefert den Abstand des Origins (`Crawl-delay` in ms) oder `undefined` */
 async function checkRobots(url: string, opts: RequestOptions): Promise<number | undefined> {
@@ -238,8 +257,8 @@ async function checkRobots(url: string, opts: RequestOptions): Promise<number | 
     url,
     async (robotsUrl) => {
       try {
-        // ohne Wiederholung: „nicht erreichbar“ gilt ohnehin für den ganzen Lauf (RFC 9309, 2.3.1.4; Arch-Review S3, m3)
-        const page = await fetchPage(robotsUrl, robotsFileOpts(opts));
+        // eine Wiederholung, dafür kürzer: Danach gilt „im Zweifel erlaubt“ (ADR 0060, Punkt 1)
+        const page = await fetchPage(robotsUrl, { ...robotsFileOpts(opts), retries: 1, timeoutMs: 15_000 });
         return { status: page.status, body: page.body };
       } catch (e) {
         // zu viele Sprünge oder ein Sprung nach innen: „unavailable“ wie 4xx, also alles erlaubt (RFC 9309, 2.3.1.2;
@@ -251,6 +270,8 @@ async function checkRobots(url: string, opts: RequestOptions): Promise<number | 
     opts.signal,
   );
   if (!verdict.ok && verdict.klasse === "voruebergehend") throw new RobotsError(verdict.reason, verdict.klasse);
+  if (verdict.ok && verdict.unreachable && coveringExceptions(knownBans, url).length > 0)
+    throw new RobotsError(verdict.unreachable, "voruebergehend");
   const { origin } = new URL(url);
   // auch für erlaubte Adressen: So ist die llms.txt vor jedem Platz auf dem Host da. Käme sie erst, wenn ein Browser auf
   // der Ausnahme landet, wartete der auf einen Abruf, der auf seinen Platz wartet (Arch-Review, M2)
@@ -264,7 +285,7 @@ async function checkRobots(url: string, opts: RequestOptions): Promise<number | 
   return verdict.ok ? verdict.crawlDelayMs : applyException(url, verdict, llms, opts);
 }
 
-/** Abruf der robots.txt und der llms.txt: ohne robots-Prüfung, ohne Wiederholung */
+/** Abruf der robots.txt und der llms.txt: ohne robots-Prüfung, die llms.txt ohne Wiederholung */
 const robotsFileOpts = (opts: RequestOptions): RequestOptions => ({
   robots: false,
   retries: 0,
@@ -402,7 +423,11 @@ async function fetchFollowing(
     const delayMs = await admit(current, opts);
     const at = current;
     const sent = { headers, method, body };
+    const { origin } = new URL(at);
+    const lost = opts.robots === false ? undefined : robots.unreachable(origin);
     const step = await pacer.run(at, delayMs, opts.signal, async () => {
+      // im Platz erneut prüfen: Inzwischen kann eine andere Seite des Hosts gescheitert sein (ADR 0060, Punkt 3)
+      if (lost) await checkRobots(at, opts);
       const started = clock.now();
       const timeout = timeoutAfter(budgetMs - usedMs);
       const signal = opts.signal ? AbortSignal.any([timeout.signal, opts.signal]) : timeout.signal;
@@ -413,6 +438,11 @@ async function fetchFollowing(
           redirect: "manual",
           ...(sent.method === "POST" ? { method: sent.method, body: sent.body ?? "" } : {}),
         });
+        // ohne Body fragt nur der Browser nach dem Ziel, dort zählt der Status nicht (`resolvePageUrl`)
+        if (lost && readBody && res.status >= 500) {
+          await res.body?.cancel().catch(() => undefined);
+          throw new RobotsError(bothUnreachable(lost, `HTTP ${res.status}`), "voruebergehend");
+        }
         const hop = nextHop({
           url: at,
           status: res.status,
@@ -423,6 +453,9 @@ async function fetchFollowing(
         if (hop.kind === "fertig" && readBody) return { res, hop, bytes: await readBodyOf(res, signal) };
         await res.body?.cancel().catch(() => undefined);
         return { res, hop, bytes: new Uint8Array() };
+      } catch (e) {
+        if (!lost || e instanceof RobotsError || opts.signal?.aborted) throw e;
+        throw new RobotsError(robots.pageFailed(origin, reasonOf(e)) ?? lost, "voruebergehend");
       } finally {
         usedMs += clock.now() - started;
         timeout.clear();
