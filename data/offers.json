@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T07:49:50+01:00",
+  "generatedAt": "2026-12-30T09:40:26+01:00",
   "horizon": {
     "from": "2026-12-30",
     "to": "2027-12-30"
@@ -19,7 +19,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurse aktuell ausgebucht.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/individualsport/turnen-und-gymnastik/kinderturnen/",
       "sourceUrl": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/individualsport/turnen-und-gymnastik/kinderturnen/",
@@ -264,25 +264,25 @@
       "format": "einmalig",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "Babys und Kinder frei; Eintrittskarten für Erwachsene",
       "availability": {
         "status": "unbekannt",
         "note": "Karten bei Eventim Light; Verfügbarkeit steht dort, nicht auf dieser Seite",
-        "checkedAt": "2026-12-30T07:46:24+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://babykonzert.de/home/nuernberg/",
       "sourceUrl": "https://babykonzert.de/home/nuernberg/",
-      "age": {
-        "minMonths": 0,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-02-14T11:00:00+01:00",
           "end": "2027-02-14T12:00:00+01:00"
         }
       ],
-      "listedAt": "2026-12-30T07:49:50+01:00"
+      "listedAt": "2026-12-30T07:49:50+01:00",
+      "price": "Babys und Kinder frei; Eintrittskarten für Erwachsene",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 36
+      }
     },
     {
       "id": "pw9kgva2",
@@ -298,7 +298,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "keine Platzanzeige",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/auf-entdeckungsreise-mit-papa-1.html",
       "sourceUrl": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/auf-entdeckungsreise-mit-papa-1.html",
@@ -357,7 +357,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Kontakt auf der Website",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/auf-entdeckungsreise-mit-papa.html",
       "sourceUrl": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/auf-entdeckungsreise-mit-papa.html",
@@ -412,7 +412,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Kontakt auf der Website",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/auf-entdeckungsreise-mit-papa.html",
       "sourceUrl": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/auf-entdeckungsreise-mit-papa.html",
@@ -466,7 +466,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Platzstand nicht angegeben",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/prager-eltern-kind-programm-pekip.html",
       "sourceUrl": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/prager-eltern-kind-programm-pekip.html",
@@ -526,7 +526,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Platzstand nicht angegeben",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/prager-eltern-kind-programm-pekip.html",
       "sourceUrl": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/prager-eltern-kind-programm-pekip.html",
@@ -590,7 +590,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Platzstand nicht angegeben",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/prager-eltern-kind-programm-pekip.html",
       "sourceUrl": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/prager-eltern-kind-programm-pekip.html",
@@ -654,7 +654,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Kurs läuft bereits",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/prager-eltern-kind-programm-pekip.html",
       "sourceUrl": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/prager-eltern-kind-programm-pekip.html",
@@ -721,7 +721,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Platzstand nicht angegeben",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/prager-eltern-kind-programm-pekip.html",
       "sourceUrl": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/prager-eltern-kind-programm-pekip.html",
@@ -777,7 +777,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Kontakt auf der Website",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.frankenkids.de/veranstaltungen/pekip-7/",
       "sourceUrl": "https://www.frankenkids.de/veranstaltungen/pekip-7/",
@@ -808,7 +808,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Kontakt auf der Website",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.frankenkids.de/veranstaltungen/pekip-7/",
       "sourceUrl": "https://www.frankenkids.de/veranstaltungen/pekip-7/",
@@ -839,7 +839,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzangabe.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/experimente-fuer-gross-und-klein.html",
       "sourceUrl": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/experimente-fuer-gross-und-klein.html",
@@ -906,7 +906,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige. Bei Fragen zur Teilnahme direkt beim CVJM Gostenhof nachfragen.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.cvjm-nuernberg-gostenhof.de/website/de/v/gostenhof/gruppen/kinder/mini-club",
       "sourceUrl": "https://www.evangelische-termine.de/ical?vid=1496",
@@ -1012,7 +1012,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzangabe.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.cvjm-nuernberg-gostenhof.de/website/de/v/gostenhof/gruppen/kinder/mini-club",
       "sourceUrl": "https://www.cvjm-nuernberg-gostenhof.de/website/de/v/gostenhof/gruppen/kinder/mini-club",
@@ -1190,7 +1190,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Offenes Angebot ohne Anmeldung",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/programm/familien/bewegungsangebote",
       "sourceUrl": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/programm/familien/bewegungsangebote",
@@ -1364,7 +1364,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über Nimbuscloud-Login bzw. Kontakt; keine Platzanzeige",
-        "checkedAt": "2026-12-28T22:27:46+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.dance-maxx.de/kursplan/eltern-kind-tanz/",
       "sourceUrl": "https://www.dance-maxx.de/tanzschule-nuernberg/tanzkurse/",
@@ -1613,7 +1613,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über Nimbuscloud-Login bzw. Kontakt; keine Platzanzeige",
-        "checkedAt": "2026-12-28T22:27:46+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://dance-maxx.de/kursplan/fit-dank-baby-maxi/",
       "sourceUrl": "https://www.dance-maxx.de/tanzschule-nuernberg/tanzkurse/",
@@ -1862,7 +1862,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über Nimbuscloud-Login bzw. Kontakt; keine Platzanzeige",
-        "checkedAt": "2026-12-28T22:27:46+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.dance-maxx.de/kursplan/fit-dank-baby-mini/",
       "sourceUrl": "https://www.dance-maxx.de/tanzschule-nuernberg/tanzkurse/",
@@ -2111,7 +2111,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über Eversports, Platzangabe dort je Termin",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
       "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
@@ -2360,7 +2360,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über Eversports, Platzangabe dort je Termin",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
       "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
@@ -2608,7 +2608,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über Eversports, Platzangabe dort je Termin",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
       "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
@@ -2856,7 +2856,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über Eversports, Platzangabe dort je Termin",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
       "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
@@ -3110,7 +3110,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über Eversports, Platzangabe dort je Termin",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
       "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
@@ -3358,7 +3358,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über Eversports, Platzangabe dort je Termin",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
       "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
@@ -3606,7 +3606,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über Eversports, Platzangabe dort je Termin",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
       "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
@@ -3859,7 +3859,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über Eversports, Platzangabe dort je Termin",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
       "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
@@ -4113,7 +4113,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über Eversports, Platzangabe dort je Termin",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
       "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
@@ -4362,7 +4362,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über Eversports, Platzangabe dort je Termin",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
       "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
@@ -4610,7 +4610,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über Eversports, Platzangabe dort je Termin",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
       "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
@@ -4854,7 +4854,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über Eversports, Platzangabe dort je Termin",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
       "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
@@ -5102,7 +5102,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über Eversports, Platzangabe dort je Termin",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
       "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
@@ -5355,7 +5355,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über Eversports, Platzangabe dort je Termin",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
       "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
@@ -5604,7 +5604,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über Eversports, Platzangabe dort je Termin",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
       "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
@@ -5852,7 +5852,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über Eversports, Platzangabe dort je Termin",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
       "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
@@ -6101,7 +6101,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über Eversports, Platzangabe dort je Termin",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
       "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
@@ -6354,7 +6354,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über Eversports, Platzangabe dort je Termin",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
       "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
@@ -6607,7 +6607,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Nur über Warteliste buchbar",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
       "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
@@ -6857,7 +6857,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Nur über Warteliste buchbar",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
       "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
@@ -7107,7 +7107,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Nur über Warteliste buchbar",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
       "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
@@ -7357,7 +7357,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzangabe im Stundenplan",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
       "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
@@ -7601,7 +7601,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über Eversports, Platzangabe dort je Termin",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
       "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
@@ -7849,7 +7849,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über Eversports, Platzangabe dort je Termin",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
       "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
@@ -8097,7 +8097,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.djk-eibach.de/abteilungen/turnen/",
       "sourceUrl": "https://www.djk-eibach.de/abteilungen/turnen/",
@@ -8350,7 +8350,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.djk-eibach.de/abteilungen/turnen/",
       "sourceUrl": "https://www.djk-eibach.de/abteilungen/turnen/",
@@ -8604,7 +8604,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzangabe in der Quelle; Anfrage über die Gemeinde.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8107106.html",
       "sourceUrl": "https://www.evangelische-termine.de/ical?vid=569",
@@ -8633,7 +8633,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzangabe in der Quelle; Treffpunkt laut Beschreibung im Faberpark.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8333425.html",
       "sourceUrl": "https://www.evangelische-termine.de/ical?vid=569",
@@ -8683,7 +8683,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Angabe zur Anmeldung im Kalender; bei der Gemeinde erfragen",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "http://www.evangelisch-in-langwasser.de/passionskirche-gruppen.html",
       "sourceUrl": "https://www.evangelische-termine.de/ical?vid=555",
@@ -8870,7 +8870,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Kontakt auf der Website",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "http://www.evangelisch-in-langwasser.de/bonhoeffer-gruppen.html",
       "sourceUrl": "http://www.evangelisch-in-langwasser.de/bonhoeffer-gruppen.html",
@@ -9106,6 +9106,450 @@
       "readTitle": "Miniclub Dietrich-Bonhoeffer-Kirche (Mo 15–17 Uhr)"
     },
     {
+      "id": "xbvncygg",
+      "providerId": "ev-laufamholz-miniclub",
+      "venueId": "ev-laufamholz-miniclub",
+      "title": "Miniclub Donnerstag (Eltern-Kind-Gruppe)",
+      "summary": "Offene Eltern-Kind-Gruppe der Kirchengemeinde: Mütter und Väter tauschen sich über Erziehungsalltag aus, die Kinder lernen Lieder, Geschichten und erste Gruppenerfahrungen kennen.",
+      "category": "krabbel-spielgruppen",
+      "topics": ["eltern-kind-gruppe", "elterntreff"],
+      "format": "regelmaessig",
+      "registration": "ohne-anmeldung",
+      "cost": "kostenlos",
+      "availability": {
+        "status": "unbekannt",
+        "note": "keine Platzangabe im Eintrag",
+        "checkedAt": "2026-12-30T09:35:57+01:00"
+      },
+      "url": "https://www.evangelische-termine.de/detail-bt?ID=8383630",
+      "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8383630",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 36
+      },
+      "sessions": [
+        {
+          "start": "2027-01-14T15:00:00+01:00",
+          "end": "2027-01-14T16:30:00+01:00"
+        },
+        {
+          "start": "2027-01-21T15:00:00+01:00",
+          "end": "2027-01-21T16:30:00+01:00"
+        },
+        {
+          "start": "2027-01-28T15:00:00+01:00",
+          "end": "2027-01-28T16:30:00+01:00"
+        },
+        {
+          "start": "2027-02-04T15:00:00+01:00",
+          "end": "2027-02-04T16:30:00+01:00"
+        },
+        {
+          "start": "2027-02-11T15:00:00+01:00",
+          "end": "2027-02-11T16:30:00+01:00"
+        },
+        {
+          "start": "2027-02-18T15:00:00+01:00",
+          "end": "2027-02-18T16:30:00+01:00"
+        },
+        {
+          "start": "2027-02-25T15:00:00+01:00",
+          "end": "2027-02-25T16:30:00+01:00"
+        },
+        {
+          "start": "2027-03-04T15:00:00+01:00",
+          "end": "2027-03-04T16:30:00+01:00"
+        },
+        {
+          "start": "2027-03-11T15:00:00+01:00",
+          "end": "2027-03-11T16:30:00+01:00"
+        },
+        {
+          "start": "2027-03-18T15:00:00+01:00",
+          "end": "2027-03-18T16:30:00+01:00"
+        },
+        {
+          "start": "2027-03-25T15:00:00+01:00",
+          "end": "2027-03-25T16:30:00+01:00"
+        },
+        {
+          "start": "2027-04-01T15:00:00+02:00",
+          "end": "2027-04-01T16:30:00+02:00"
+        },
+        {
+          "start": "2027-04-08T15:00:00+02:00",
+          "end": "2027-04-08T16:30:00+02:00"
+        },
+        {
+          "start": "2027-04-15T15:00:00+02:00",
+          "end": "2027-04-15T16:30:00+02:00"
+        },
+        {
+          "start": "2027-04-22T15:00:00+02:00",
+          "end": "2027-04-22T16:30:00+02:00"
+        },
+        {
+          "start": "2027-04-29T15:00:00+02:00",
+          "end": "2027-04-29T16:30:00+02:00"
+        },
+        {
+          "start": "2027-05-06T15:00:00+02:00",
+          "end": "2027-05-06T16:30:00+02:00"
+        },
+        {
+          "start": "2027-05-13T15:00:00+02:00",
+          "end": "2027-05-13T16:30:00+02:00"
+        },
+        {
+          "start": "2027-05-20T15:00:00+02:00",
+          "end": "2027-05-20T16:30:00+02:00"
+        },
+        {
+          "start": "2027-05-27T15:00:00+02:00",
+          "end": "2027-05-27T16:30:00+02:00"
+        },
+        {
+          "start": "2027-06-03T15:00:00+02:00",
+          "end": "2027-06-03T16:30:00+02:00"
+        },
+        {
+          "start": "2027-06-10T15:00:00+02:00",
+          "end": "2027-06-10T16:30:00+02:00"
+        },
+        {
+          "start": "2027-06-17T15:00:00+02:00",
+          "end": "2027-06-17T16:30:00+02:00"
+        },
+        {
+          "start": "2027-06-24T15:00:00+02:00",
+          "end": "2027-06-24T16:30:00+02:00"
+        },
+        {
+          "start": "2027-07-01T15:00:00+02:00",
+          "end": "2027-07-01T16:30:00+02:00"
+        },
+        {
+          "start": "2027-07-08T15:00:00+02:00",
+          "end": "2027-07-08T16:30:00+02:00"
+        },
+        {
+          "start": "2027-07-15T15:00:00+02:00",
+          "end": "2027-07-15T16:30:00+02:00"
+        },
+        {
+          "start": "2027-07-22T15:00:00+02:00",
+          "end": "2027-07-22T16:30:00+02:00"
+        },
+        {
+          "start": "2027-07-29T15:00:00+02:00",
+          "end": "2027-07-29T16:30:00+02:00"
+        },
+        {
+          "start": "2027-08-05T15:00:00+02:00",
+          "end": "2027-08-05T16:30:00+02:00"
+        },
+        {
+          "start": "2027-08-12T15:00:00+02:00",
+          "end": "2027-08-12T16:30:00+02:00"
+        },
+        {
+          "start": "2027-08-19T15:00:00+02:00",
+          "end": "2027-08-19T16:30:00+02:00"
+        },
+        {
+          "start": "2027-08-26T15:00:00+02:00",
+          "end": "2027-08-26T16:30:00+02:00"
+        },
+        {
+          "start": "2027-09-02T15:00:00+02:00",
+          "end": "2027-09-02T16:30:00+02:00"
+        },
+        {
+          "start": "2027-09-09T15:00:00+02:00",
+          "end": "2027-09-09T16:30:00+02:00"
+        },
+        {
+          "start": "2027-09-16T15:00:00+02:00",
+          "end": "2027-09-16T16:30:00+02:00"
+        },
+        {
+          "start": "2027-09-23T15:00:00+02:00",
+          "end": "2027-09-23T16:30:00+02:00"
+        },
+        {
+          "start": "2027-09-30T15:00:00+02:00",
+          "end": "2027-09-30T16:30:00+02:00"
+        },
+        {
+          "start": "2027-10-07T15:00:00+02:00",
+          "end": "2027-10-07T16:30:00+02:00"
+        },
+        {
+          "start": "2027-10-14T15:00:00+02:00",
+          "end": "2027-10-14T16:30:00+02:00"
+        },
+        {
+          "start": "2027-10-21T15:00:00+02:00",
+          "end": "2027-10-21T16:30:00+02:00"
+        },
+        {
+          "start": "2027-10-28T15:00:00+02:00",
+          "end": "2027-10-28T16:30:00+02:00"
+        },
+        {
+          "start": "2027-11-04T15:00:00+01:00",
+          "end": "2027-11-04T16:30:00+01:00"
+        },
+        {
+          "start": "2027-11-11T15:00:00+01:00",
+          "end": "2027-11-11T16:30:00+01:00"
+        },
+        {
+          "start": "2027-11-18T15:00:00+01:00",
+          "end": "2027-11-18T16:30:00+01:00"
+        },
+        {
+          "start": "2027-11-25T15:00:00+01:00",
+          "end": "2027-11-25T16:30:00+01:00"
+        },
+        {
+          "start": "2027-12-02T15:00:00+01:00",
+          "end": "2027-12-02T16:30:00+01:00"
+        },
+        {
+          "start": "2027-12-09T15:00:00+01:00",
+          "end": "2027-12-09T16:30:00+01:00"
+        },
+        {
+          "start": "2027-12-16T15:00:00+01:00",
+          "end": "2027-12-16T16:30:00+01:00"
+        }
+      ],
+      "listedAt": "2026-12-30T09:40:26+01:00"
+    },
+    {
+      "id": "wm7pi0st",
+      "providerId": "ev-laufamholz-miniclub",
+      "venueId": "ev-laufamholz-miniclub",
+      "title": "Miniclub Freitag (Eltern-Kind-Gruppe)",
+      "summary": "Offene Eltern-Kind-Gruppe der Kirchengemeinde: Mütter und Väter tauschen sich über Erziehungsalltag aus, die Kinder lernen Lieder, Geschichten und erste Gruppenerfahrungen kennen.",
+      "category": "krabbel-spielgruppen",
+      "topics": ["eltern-kind-gruppe", "elterntreff"],
+      "format": "regelmaessig",
+      "registration": "ohne-anmeldung",
+      "cost": "kostenlos",
+      "availability": {
+        "status": "unbekannt",
+        "note": "keine Platzangabe im Eintrag",
+        "checkedAt": "2026-12-30T09:35:57+01:00"
+      },
+      "url": "https://www.evangelische-termine.de/detail-bt?ID=8383630",
+      "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8383630",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 36
+      },
+      "sessions": [
+        {
+          "start": "2027-01-15T09:00:00+01:00",
+          "end": "2027-01-15T10:30:00+01:00"
+        },
+        {
+          "start": "2027-01-22T09:00:00+01:00",
+          "end": "2027-01-22T10:30:00+01:00"
+        },
+        {
+          "start": "2027-01-29T09:00:00+01:00",
+          "end": "2027-01-29T10:30:00+01:00"
+        },
+        {
+          "start": "2027-02-05T09:00:00+01:00",
+          "end": "2027-02-05T10:30:00+01:00"
+        },
+        {
+          "start": "2027-02-12T09:00:00+01:00",
+          "end": "2027-02-12T10:30:00+01:00"
+        },
+        {
+          "start": "2027-02-19T09:00:00+01:00",
+          "end": "2027-02-19T10:30:00+01:00"
+        },
+        {
+          "start": "2027-02-26T09:00:00+01:00",
+          "end": "2027-02-26T10:30:00+01:00"
+        },
+        {
+          "start": "2027-03-05T09:00:00+01:00",
+          "end": "2027-03-05T10:30:00+01:00"
+        },
+        {
+          "start": "2027-03-12T09:00:00+01:00",
+          "end": "2027-03-12T10:30:00+01:00"
+        },
+        {
+          "start": "2027-03-19T09:00:00+01:00",
+          "end": "2027-03-19T10:30:00+01:00"
+        },
+        {
+          "start": "2027-03-26T09:00:00+01:00",
+          "end": "2027-03-26T10:30:00+01:00"
+        },
+        {
+          "start": "2027-04-02T09:00:00+02:00",
+          "end": "2027-04-02T10:30:00+02:00"
+        },
+        {
+          "start": "2027-04-09T09:00:00+02:00",
+          "end": "2027-04-09T10:30:00+02:00"
+        },
+        {
+          "start": "2027-04-16T09:00:00+02:00",
+          "end": "2027-04-16T10:30:00+02:00"
+        },
+        {
+          "start": "2027-04-23T09:00:00+02:00",
+          "end": "2027-04-23T10:30:00+02:00"
+        },
+        {
+          "start": "2027-04-30T09:00:00+02:00",
+          "end": "2027-04-30T10:30:00+02:00"
+        },
+        {
+          "start": "2027-05-07T09:00:00+02:00",
+          "end": "2027-05-07T10:30:00+02:00"
+        },
+        {
+          "start": "2027-05-14T09:00:00+02:00",
+          "end": "2027-05-14T10:30:00+02:00"
+        },
+        {
+          "start": "2027-05-21T09:00:00+02:00",
+          "end": "2027-05-21T10:30:00+02:00"
+        },
+        {
+          "start": "2027-05-28T09:00:00+02:00",
+          "end": "2027-05-28T10:30:00+02:00"
+        },
+        {
+          "start": "2027-06-04T09:00:00+02:00",
+          "end": "2027-06-04T10:30:00+02:00"
+        },
+        {
+          "start": "2027-06-11T09:00:00+02:00",
+          "end": "2027-06-11T10:30:00+02:00"
+        },
+        {
+          "start": "2027-06-18T09:00:00+02:00",
+          "end": "2027-06-18T10:30:00+02:00"
+        },
+        {
+          "start": "2027-06-25T09:00:00+02:00",
+          "end": "2027-06-25T10:30:00+02:00"
+        },
+        {
+          "start": "2027-07-02T09:00:00+02:00",
+          "end": "2027-07-02T10:30:00+02:00"
+        },
+        {
+          "start": "2027-07-09T09:00:00+02:00",
+          "end": "2027-07-09T10:30:00+02:00"
+        },
+        {
+          "start": "2027-07-16T09:00:00+02:00",
+          "end": "2027-07-16T10:30:00+02:00"
+        },
+        {
+          "start": "2027-07-23T09:00:00+02:00",
+          "end": "2027-07-23T10:30:00+02:00"
+        },
+        {
+          "start": "2027-07-30T09:00:00+02:00",
+          "end": "2027-07-30T10:30:00+02:00"
+        },
+        {
+          "start": "2027-08-06T09:00:00+02:00",
+          "end": "2027-08-06T10:30:00+02:00"
+        },
+        {
+          "start": "2027-08-13T09:00:00+02:00",
+          "end": "2027-08-13T10:30:00+02:00"
+        },
+        {
+          "start": "2027-08-20T09:00:00+02:00",
+          "end": "2027-08-20T10:30:00+02:00"
+        },
+        {
+          "start": "2027-08-27T09:00:00+02:00",
+          "end": "2027-08-27T10:30:00+02:00"
+        },
+        {
+          "start": "2027-09-03T09:00:00+02:00",
+          "end": "2027-09-03T10:30:00+02:00"
+        },
+        {
+          "start": "2027-09-10T09:00:00+02:00",
+          "end": "2027-09-10T10:30:00+02:00"
+        },
+        {
+          "start": "2027-09-17T09:00:00+02:00",
+          "end": "2027-09-17T10:30:00+02:00"
+        },
+        {
+          "start": "2027-09-24T09:00:00+02:00",
+          "end": "2027-09-24T10:30:00+02:00"
+        },
+        {
+          "start": "2027-10-01T09:00:00+02:00",
+          "end": "2027-10-01T10:30:00+02:00"
+        },
+        {
+          "start": "2027-10-08T09:00:00+02:00",
+          "end": "2027-10-08T10:30:00+02:00"
+        },
+        {
+          "start": "2027-10-15T09:00:00+02:00",
+          "end": "2027-10-15T10:30:00+02:00"
+        },
+        {
+          "start": "2027-10-22T09:00:00+02:00",
+          "end": "2027-10-22T10:30:00+02:00"
+        },
+        {
+          "start": "2027-10-29T09:00:00+02:00",
+          "end": "2027-10-29T10:30:00+02:00"
+        },
+        {
+          "start": "2027-11-05T09:00:00+01:00",
+          "end": "2027-11-05T10:30:00+01:00"
+        },
+        {
+          "start": "2027-11-12T09:00:00+01:00",
+          "end": "2027-11-12T10:30:00+01:00"
+        },
+        {
+          "start": "2027-11-19T09:00:00+01:00",
+          "end": "2027-11-19T10:30:00+01:00"
+        },
+        {
+          "start": "2027-11-26T09:00:00+01:00",
+          "end": "2027-11-26T10:30:00+01:00"
+        },
+        {
+          "start": "2027-12-03T09:00:00+01:00",
+          "end": "2027-12-03T10:30:00+01:00"
+        },
+        {
+          "start": "2027-12-10T09:00:00+01:00",
+          "end": "2027-12-10T10:30:00+01:00"
+        },
+        {
+          "start": "2027-12-17T09:00:00+01:00",
+          "end": "2027-12-17T10:30:00+01:00"
+        }
+      ],
+      "listedAt": "2026-12-30T09:40:26+01:00"
+    },
+    {
       "id": "urucmi7q",
       "providerId": "ev-melanchthon-ziegelstein",
       "venueId": "ev-melanchthon-ziegelstein",
@@ -9119,7 +9563,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Im Eintrag keine Angabe zu Plätzen oder Anmeldung; Nachfrage bei der Melanchthonkirche Ziegelstein (Gumbinner Str. 12).",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.evangelische-termine.de/detail-bt?ID=8300917",
       "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8300917",
@@ -9215,10 +9659,6 @@
         {
           "start": "2027-07-20T09:30:00+02:00",
           "end": "2027-07-20T11:00:00+02:00"
-        },
-        {
-          "start": "2027-07-27T09:30:00+02:00",
-          "end": "2027-07-27T11:00:00+02:00"
         }
       ],
       "listedAt": "2026-12-06T10:39:38+01:00",
@@ -9241,7 +9681,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzangabe im Kalender; Anmeldung bitte bei der Gemeinde erfragen.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8300917.html",
       "sourceUrl": "https://www.evangelische-termine.de/ical?vid=574",
@@ -9362,7 +9802,7 @@
       "cost": "kostenlos",
       "availability": {
         "status": "ohne-anmeldung",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.pfar-rer.de",
       "sourceUrl": "https://www.pfar-rer.de",
@@ -9396,7 +9836,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anfrage bei Diakonin Marion Hanek (Kontakt über Gemeinde Nikodemuskirche)",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.evangelische-termine.de/detail-bt?ID=8107488",
       "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8107488",
@@ -9426,7 +9866,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Warteliste. Anfrage über das Pfarrbüro.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.evangelische-termine.de/detail-bt?ID=8225014",
       "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8225014",
@@ -9563,7 +10003,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Warteliste. Anfrage über das Pfarrbüro.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.evangelische-termine.de/detail-bt?ID=8154895",
       "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8154895",
@@ -9692,7 +10132,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Kein Platzstand angegeben. Anfrage über das Pfarrbüro.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.evangelische-termine.de/detail-bt?ID=8361424",
       "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8361424",
@@ -9825,7 +10265,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Kein Platzstand angegeben. Anfrage über das Pfarrbüro.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.evangelische-termine.de/detail-bt?ID=8361462",
       "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8361462",
@@ -9963,7 +10403,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Warteliste. Anfrage über das Pfarrbüro.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.evangelische-termine.de/detail-bt?ID=8154393",
       "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8154393",
@@ -10100,7 +10540,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Kein Platzstand angegeben. Anfrage über das Pfarrbüro.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.evangelische-termine.de/detail-bt?ID=8245259",
       "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8245259",
@@ -10229,7 +10669,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzangabe im Kalender; Anfrage bei der Gemeinde",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8369085.html",
       "sourceUrl": "https://www.evangelische-termine.de/ical?vid=583",
@@ -10375,7 +10815,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Einfach vorbeikommen",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.st-johannis-nuernberg.de/gemeindeleben/fuer-kinder",
       "sourceUrl": "https://www.st-johannis-nuernberg.de/gemeindeleben/fuer-kinder",
@@ -10449,7 +10889,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Kontakt auf der Website",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.st-johannis-nuernberg.de/gemeindeleben/fuer-kinder",
       "sourceUrl": "https://www.st-johannis-nuernberg.de/gemeindeleben/fuer-kinder",
@@ -10696,7 +11136,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Kontakt auf der Website",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.st-johannis-nuernberg.de/gemeindeleben/fuer-kinder",
       "sourceUrl": "https://www.st-johannis-nuernberg.de/gemeindeleben/fuer-kinder",
@@ -10950,7 +11390,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Einfach vorbeikommen",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.st-johannis-nuernberg.de/gemeindeleben/fuer-kinder",
       "sourceUrl": "https://www.st-johannis-nuernberg.de/gemeindeleben/fuer-kinder",
@@ -11199,7 +11639,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Kontakt auf der Website",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.st-johannis-nuernberg.de/gemeindeleben/fuer-kinder",
       "sourceUrl": "https://www.st-johannis-nuernberg.de/gemeindeleben/fuer-kinder",
@@ -11447,7 +11887,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzangabe im Kalender; Anfrage bei der Gemeinde",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8369221.html",
       "sourceUrl": "https://www.evangelische-termine.de/ical?vid=583",
@@ -11589,7 +12029,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "Gruppe ist voll belegt; Infos über das Pfarramt",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.st-johannis-nuernberg.de/gemeindeleben/fuer-kinder",
       "sourceUrl": "https://www.st-johannis-nuernberg.de/gemeindeleben/fuer-kinder",
@@ -11842,7 +12282,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "offener Treff, keine Plätze",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8286341.html",
       "sourceUrl": "https://www.evangelische-termine.de/ical?vid=586",
@@ -12016,7 +12456,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "offener Treff, keine Plätze",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8286333.html",
       "sourceUrl": "https://www.evangelische-termine.de/ical?vid=586",
@@ -12050,7 +12490,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzangabe; Anmeldung nicht genannt, beim Veranstalter (Stephanuskirche Gebersdorf) nachfragen.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.evangelische-termine.de/detail-bt?ID=8149116",
       "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8149116",
@@ -12207,7 +12647,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Kontakt auf der Website",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.evangelischimsueden-nuernberg.de/krabbelgruppen",
       "sourceUrl": "https://www.evangelischimsueden-nuernberg.de/krabbelgruppen",
@@ -12454,7 +12894,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Kontakt auf der Website",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.evangelischimsueden-nuernberg.de/krabbelgruppen",
       "sourceUrl": "https://www.evangelischimsueden-nuernberg.de/krabbelgruppen",
@@ -12701,7 +13141,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzangabe im Kalender; Rückfragen über thomaskirche-nuernberg.de",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.evangelische-termine.de/detail-bt?ID=8335946",
       "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8335946",
@@ -12760,7 +13200,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Kein Anmeldehinweis und keine Platzangabe im Kalender; Rückfragen über thomaskirche-nuernberg.de",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.evangelische-termine.de/detail-bt?ID=8004143",
       "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8004143",
@@ -12930,7 +13370,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Keine Anmeldung nötig.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.bindungsorientierte-familienbegleitung.de/krabbelgruppe-gruene-zukunft",
       "sourceUrl": "https://www.bindungsorientierte-familienbegleitung.de/krabbelgruppe-gruene-zukunft",
@@ -13173,7 +13613,7 @@
       "cost": "kostenlos",
       "availability": {
         "status": "ohne-anmeldung",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.bindungsorientierte-familienbegleitung.de/eltern-kind-treff",
       "sourceUrl": "https://www.bindungsorientierte-familienbegleitung.de/eltern-kind-treff",
@@ -13422,7 +13862,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Einfach vorbeikommen, keine Anmeldung nötig",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.familieninfo-fuerth.de/familienstuetzpunkt/",
       "sourceUrl": "https://www.familieninfo-fuerth.de/familienstuetzpunkt/",
@@ -13666,7 +14106,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Einfach vorbeikommen, keine Anmeldung nötig",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.familieninfo-fuerth.de/familienstuetzpunkt/",
       "sourceUrl": "https://www.familieninfo-fuerth.de/familienstuetzpunkt/",
@@ -14812,7 +15252,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung über Kursbutton",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -14857,7 +15297,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs belegt – Anmeldung setzt auf die Warteliste",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -14912,7 +15352,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -14965,7 +15405,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Keine Anmeldung nötig; bei sehr hoher Nachfrage kann der Zugang zum Raum begrenzt werden.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/begegnung/bewegungsoase/",
       "sourceUrl": "https://www.fbs-nuernberg.de/begegnung/bewegungsoase/",
@@ -15149,7 +15589,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung über die Website, Plätze frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -15181,7 +15621,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung über die Website, Plätze frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -15213,7 +15653,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung über die Website, Plätze frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -15245,7 +15685,7 @@
       "availability": {
         "status": "wenige",
         "note": "Restplätze frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -15285,7 +15725,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -15338,7 +15778,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Ohne Anmeldung einfach vorbeikommen",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/begegnung/familienoase/",
       "sourceUrl": "https://www.fbs-nuernberg.de/begegnung/familienoase/",
@@ -15516,7 +15956,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -15548,7 +15988,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung über Kursbutton",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -15609,7 +16049,7 @@
       "availability": {
         "status": "wenige",
         "note": "Restplätze frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -15640,7 +16080,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung über die Website, Plätze frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -15672,7 +16112,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung über Kursbutton",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -15713,7 +16153,7 @@
       "availability": {
         "status": "wenige",
         "note": "Restplätze frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -15740,7 +16180,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -15788,7 +16228,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -15837,7 +16277,7 @@
       "availability": {
         "status": "wenige",
         "note": "Restplätze frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -15881,7 +16321,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -15930,7 +16370,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -15975,7 +16415,7 @@
       "availability": {
         "status": "wenige",
         "note": "Restplätze frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -16031,7 +16471,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -16080,7 +16520,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs belegt, Anmeldung auf Warteliste möglich",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -16125,7 +16565,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung über die Website, Plätze frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -16178,7 +16618,7 @@
       "availability": {
         "status": "wenige",
         "note": "Restplätze frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -16223,7 +16663,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung über die Website, Plätze frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -16272,7 +16712,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung über die Website, Plätze frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -16321,7 +16761,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung über die Website, Plätze frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -16370,7 +16810,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung über die Website, Plätze frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -16418,7 +16858,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -16467,7 +16907,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Keine Anmeldung erforderlich",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/begegnung/krabbelkaefer/",
       "sourceUrl": "https://www.fbs-nuernberg.de/begegnung/krabbelkaefer/",
@@ -16646,7 +17086,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung über Kursbutton",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -16694,7 +17134,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -16722,7 +17162,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Keine Anmeldung nötig",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -16786,7 +17226,7 @@
       "availability": {
         "status": "wenige",
         "note": "Restplätze frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -16838,7 +17278,7 @@
       "availability": {
         "status": "wenige",
         "note": "Restplätze frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -16889,7 +17329,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -16940,7 +17380,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -16992,7 +17432,7 @@
       "availability": {
         "status": "wenige",
         "note": "Restplätze frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -17043,7 +17483,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -17095,7 +17535,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -17147,7 +17587,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung über Kursbutton, Einstieg möglich",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -17199,7 +17639,7 @@
       "availability": {
         "status": "wenige",
         "note": "Restplätze frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -17252,7 +17692,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Ohne Anmeldung, einfach vorbeikommen",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -17303,7 +17743,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -17347,7 +17787,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung über die Website, Plätze frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -17379,7 +17819,7 @@
       "availability": {
         "status": "wenige",
         "note": "Restplätze frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -17444,7 +17884,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung über Kursbutton",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -17509,7 +17949,7 @@
       "availability": {
         "status": "wenige",
         "note": "Restplätze frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -17570,7 +18010,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs belegt – Anmeldung setzt auf die Warteliste",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -17634,7 +18074,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs belegt – Anmeldung setzt auf die Warteliste",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -17699,7 +18139,7 @@
       "availability": {
         "status": "wenige",
         "note": "Restplätze frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -17760,7 +18200,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -17800,7 +18240,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -17845,7 +18285,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -17910,7 +18350,7 @@
       "availability": {
         "status": "wenige",
         "note": "Restplätze frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -17975,7 +18415,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung über Kursbutton",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -18007,7 +18447,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung über Kursbutton",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
       "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
@@ -18055,7 +18495,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzangabe.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://feg-nuernberg.de/kinder-und-jugendliche/eltern-kind-kreis/",
       "sourceUrl": "https://feg-nuernberg.de/kinder-und-jugendliche/eltern-kind-kreis/",
@@ -18233,7 +18673,7 @@
       "availability": {
         "status": "wenige",
         "note": "Noch wenige Plätze",
-        "checkedAt": "2026-12-30T07:46:24+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://bauersachs.hebamio.de/kursliste",
       "sourceUrl": "https://bauersachs.hebamio.de/kursliste",
@@ -18285,7 +18725,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Warteliste offen",
-        "checkedAt": "2026-12-30T07:46:24+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://bauersachs.hebamio.de/kursliste",
       "sourceUrl": "https://nuernberger-nest.de/kursangebot/#nach-der-geburt",
@@ -18337,7 +18777,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Kontakt auf der Website",
-        "checkedAt": "2026-12-30T07:46:24+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://bauersachs.hebamio.de",
       "sourceUrl": "https://nuernberger-nest.de/kursangebot/#nach-der-geburt",
@@ -18384,7 +18824,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Warteliste offen",
-        "checkedAt": "2026-12-30T07:46:24+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://bauersachs.hebamio.de/kursliste",
       "sourceUrl": "https://bauersachs.hebamio.de/kursliste",
@@ -18436,7 +18876,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich (Buchung je Termin)",
-        "checkedAt": "2026-12-30T07:46:24+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://kinder-hautnah.de/termine-aktuelles/",
       "sourceUrl": "https://nuernberger-nest.de/kursangebot/#nach-der-geburt",
@@ -18499,7 +18939,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige; Anmeldung per E-Mail an die Kursleitung",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.happy-bellies.de/kopie-von-laufamholz",
       "sourceUrl": "https://www.happy-bellies.de/kopie-von-laufamholz",
@@ -18558,7 +18998,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige; Anmeldung per E-Mail an die Kursleitung",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.happy-bellies.de/kopie-von-laufamholz",
       "sourceUrl": "https://www.happy-bellies.de/kopie-von-laufamholz",
@@ -18621,7 +19061,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzangabe auf der Seite; Anfrage bzw. Anmeldung über die Kursseite der Hebamme.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.elena-paulus.de/kurse",
       "sourceUrl": "https://www.elena-paulus.de/kurse",
@@ -18669,7 +19109,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige auf der Website; Anmeldung/Verfügbarkeit über den miya-Buchungslink.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.hebammeeva.de/babymassage",
       "sourceUrl": "https://www.hebammeeva.de/babymassage",
@@ -18717,7 +19157,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige auf der Website; Anmeldung/Verfügbarkeit über den miya-Buchungslink.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.hebammeeva.de/babymassage",
       "sourceUrl": "https://www.hebammeeva.de/babymassage",
@@ -18765,7 +19205,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Platzangabe nicht auf der Seite; Verfügbarkeit über die Buchung bei miya (hebammeeva.mymiya.de) prüfen. Infos und Änderungen über die WhatsApp-Gruppe.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.hebammeeva.de/krabbelgruppe",
       "sourceUrl": "https://www.hebammeeva.de/krabbelgruppe",
@@ -19020,7 +19460,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Platzangabe nicht auf der Seite; Verfügbarkeit über die Buchung bei miya (hebammeeva.mymiya.de) prüfen. Infos und Änderungen über die WhatsApp-Gruppe.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.hebammeeva.de/krabbelgruppe",
       "sourceUrl": "https://www.hebammeeva.de/krabbelgruppe",
@@ -19268,7 +19708,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Platzangabe nicht auf der Seite; Verfügbarkeit über die Buchung bei miya (hebammeeva.mymiya.de) prüfen. Infos und Änderungen über die WhatsApp-Gruppe.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.hebammeeva.de/krabbelgruppe",
       "sourceUrl": "https://www.hebammeeva.de/krabbelgruppe",
@@ -19522,7 +19962,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Kontaktformular auf hebamme-nuernberg.de",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://hebamme-nuernberg.de/",
       "sourceUrl": "https://hebamme-nuernberg.de/",
@@ -19767,7 +20207,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Kontaktformular auf hebamme-nuernberg.de",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://hebamme-nuernberg.de/",
       "sourceUrl": "https://hebamme-nuernberg.de/",
@@ -20012,7 +20452,7 @@
       "availability": {
         "status": "wenige",
         "note": "Noch wenige Plätze",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://mainberger.hebamio.de/kursliste",
       "sourceUrl": "https://mainberger.hebamio.de/kursliste",
@@ -20039,7 +20479,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Warteliste offen",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://mainberger.hebamio.de/kursliste",
       "sourceUrl": "https://mainberger.hebamio.de/kursliste",
@@ -20095,7 +20535,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Warteliste offen",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://mainberger.hebamio.de/kursliste",
       "sourceUrl": "https://mainberger.hebamio.de/kursliste",
@@ -20151,7 +20591,7 @@
       "availability": {
         "status": "wenige",
         "note": "Noch wenige Plätze",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://mainberger.hebamio.de/kursliste",
       "sourceUrl": "https://mainberger.hebamio.de/kursliste",
@@ -20207,7 +20647,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung über die Seite; Platzzahl nicht angegeben",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.hebammen-wunderwerk.de/kurse",
       "sourceUrl": "https://www.hebammen-wunderwerk.de/kurse",
@@ -20251,7 +20691,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung über die Seite; Platzzahl nicht angegeben",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.hebammen-wunderwerk.de/kurse",
       "sourceUrl": "https://www.hebammen-wunderwerk.de/kurse",
@@ -20302,7 +20742,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung über die Seite; Platzzahl nicht angegeben",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.hebammen-wunderwerk.de/kurse",
       "sourceUrl": "https://www.hebammen-wunderwerk.de/kurse",
@@ -20353,7 +20793,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung über die Seite; Platzzahl nicht angegeben",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.hebammen-wunderwerk.de/kurse",
       "sourceUrl": "https://www.hebammen-wunderwerk.de/kurse",
@@ -20414,7 +20854,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung über die Seite; Platzzahl nicht angegeben",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.hebammen-wunderwerk.de/kurse",
       "sourceUrl": "https://www.hebammen-wunderwerk.de/kurse",
@@ -20475,7 +20915,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung über die Seite; Platzzahl nicht angegeben",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.hebammen-wunderwerk.de/kurse",
       "sourceUrl": "https://www.hebammen-wunderwerk.de/kurse",
@@ -20536,7 +20976,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung über die Seite; Platzzahl nicht angegeben",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.hebammen-wunderwerk.de/kurse",
       "sourceUrl": "https://www.hebammen-wunderwerk.de/kurse",
@@ -20596,7 +21036,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung über die Seite; Platzzahl nicht angegeben",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.hebammen-wunderwerk.de/kurse",
       "sourceUrl": "https://www.hebammen-wunderwerk.de/kurse",
@@ -20651,7 +21091,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung über die Seite; Platzzahl nicht angegeben",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.hebammen-wunderwerk.de/kurse",
       "sourceUrl": "https://www.hebammen-wunderwerk.de/kurse",
@@ -20706,7 +21146,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung über die Seite; Platzzahl nicht angegeben",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.hebammen-wunderwerk.de/kurse",
       "sourceUrl": "https://www.hebammen-wunderwerk.de/kurse",
@@ -20757,7 +21197,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "auf der Seite als ausgebucht markiert",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.hebammen-wunderwerk.de/kurse",
       "sourceUrl": "https://www.hebammen-wunderwerk.de/kurse",
@@ -21002,7 +21442,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "auf der Seite als ausgebucht markiert",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.hebammen-wunderwerk.de/kurse",
       "sourceUrl": "https://www.hebammen-wunderwerk.de/kurse",
@@ -21253,7 +21693,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmelden-Button auf der Seite; Platzzahl nicht angegeben",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.hebammen-wunderwerk.de/kurse",
       "sourceUrl": "https://www.hebammen-wunderwerk.de/kurse",
@@ -21498,7 +21938,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Kontakt auf der Website",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.gugelrund.de/home.html#kurse",
       "sourceUrl": "https://www.gugelrund.de/home.html#kurse",
@@ -21541,7 +21981,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnehmer 0 / 8 (0 von 8 Plätzen belegt), Anmeldung über die Seite",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.hebanne-schulz.de/bindung-durch-beruehrung/",
       "sourceUrl": "https://www.hebanne-schulz.de/bindung-durch-beruehrung/",
@@ -21592,7 +22032,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "Teilnehmer 11/10, Kurs ausgebucht",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.hebanne-schulz.de/rueckbildung/",
       "sourceUrl": "https://www.hebanne-schulz.de/rueckbildung/",
@@ -21658,7 +22098,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "Teilnehmer 10/10, Kurs ausgebucht",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.hebanne-schulz.de/rueckbildung/",
       "sourceUrl": "https://www.hebanne-schulz.de/rueckbildung/",
@@ -21723,7 +22163,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "Teilnehmer 10/10, Kurs ausgebucht",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.hebanne-schulz.de/rueckbildung/",
       "sourceUrl": "https://www.hebanne-schulz.de/rueckbildung/",
@@ -21784,7 +22224,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnehmer 2/10, 8 Plätze frei; Anmeldung über „Hier Anmelden“",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.hebanne-schulz.de/rueckbildung/",
       "sourceUrl": "https://www.hebanne-schulz.de/rueckbildung/",
@@ -21844,7 +22284,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "Teilnehmer 10/10, Kurs ausgebucht",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.hebanne-schulz.de/rueckbildung/",
       "sourceUrl": "https://www.hebanne-schulz.de/rueckbildung/",
@@ -21900,7 +22340,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über den Kursplan oder auf Anfrage beim Anbieter.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://institut-zukunftsmusik.de/kurse-buchen/",
       "sourceUrl": "https://institut-zukunftsmusik.de/kurse-buchen/",
@@ -22148,7 +22588,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über den Kursplan oder auf Anfrage beim Anbieter.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://institut-zukunftsmusik.de/kurse-buchen/",
       "sourceUrl": "https://institut-zukunftsmusik.de/kurse-buchen/",
@@ -22402,7 +22842,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über den Kursplan oder auf Anfrage beim Anbieter.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://institut-zukunftsmusik.de/kurse-buchen/",
       "sourceUrl": "https://institut-zukunftsmusik.de/kurse-buchen/",
@@ -22647,18 +23087,18 @@
       "providerId": "institut-zukunftsmusik-evi-reich",
       "venueId": "institut-zukunftsmusik-evi-reich",
       "title": "MUSIKSPIELEREI für Babys (4–8 Mon.), Montag 11:15",
-      "summary": "Gemeinsames Musikspiel für Eltern und Babys ab 4 Monaten, 45 Minuten, 10 Termine von Januar bis März 2027. Auf der Kursseite ist nur die Warteliste angeboten.",
+      "summary": "Gemeinsames Musikspiel für Eltern und Babys ab 4 Monaten, 45 Minuten mit Liedern, Versen und Bewegungsspielen. Buchung direkt über die Kursseite.",
       "category": "musik",
       "topics": ["musik"],
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "warteliste",
-        "note": "Button „Zur Warteliste“ auf der Kursseite, kein Buchungsbutton",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "status": "frei",
+        "note": "Button „Kurs buchen“ auf der Kursseite",
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
-      "url": "https://institut-zukunftsmusik.de/kurse-buchen/",
+      "url": "https://institut-zukunftsmusik.de/timetable/event/musikspielerei-babys-ag-4-8-monate-januar-27/",
       "sourceUrl": "https://institut-zukunftsmusik.de/kurse-buchen/",
       "sessions": [
         {
@@ -22723,7 +23163,7 @@
       "availability": {
         "status": "frei",
         "note": "Button „Kurs buchen“ auf der Kursseite",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://institut-zukunftsmusik.de/kurse-buchen/",
       "sourceUrl": "https://institut-zukunftsmusik.de/kurse-buchen/",
@@ -22791,7 +23231,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Button „Zur Warteliste“ auf der Kursseite, kein Buchungsbutton",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://institut-zukunftsmusik.de/kurse-buchen/",
       "sourceUrl": "https://institut-zukunftsmusik.de/kurse-buchen/",
@@ -22858,7 +23298,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzangabe auf der Seite.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://st-martin-nuernberg.de/aktuelles/termine",
       "sourceUrl": "https://st-martin-nuernberg.de/aktuelles/termine",
@@ -22888,7 +23328,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Kontakt auf der Website",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://kh-nuernberg.martha-maria.de/fachbereiche/kliniken/frauenklinik/geburtshilfe#c56608",
       "sourceUrl": "https://kh-nuernberg.martha-maria.de/fachbereiche/kliniken/frauenklinik/geburtshilfe#c56608",
@@ -22939,7 +23379,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Kontakt auf der Website",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://kh-nuernberg.martha-maria.de/fachbereiche/kliniken/frauenklinik/geburtshilfe#c56608",
       "sourceUrl": "https://kh-nuernberg.martha-maria.de/fachbereiche/kliniken/frauenklinik/geburtshilfe#c56608",
@@ -22987,7 +23427,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Kontakt auf der Website",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://kh-nuernberg.martha-maria.de/fachbereiche/kliniken/frauenklinik/geburtshilfe#c56608",
       "sourceUrl": "https://kh-nuernberg.martha-maria.de/fachbereiche/kliniken/frauenklinik/geburtshilfe#c56608",
@@ -23035,7 +23475,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Kontakt auf der Website",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://kh-nuernberg.martha-maria.de/fachbereiche/kliniken/frauenklinik/geburtshilfe#c56608",
       "sourceUrl": "https://kh-nuernberg.martha-maria.de/fachbereiche/kliniken/frauenklinik/geburtshilfe#c56608",
@@ -23083,7 +23523,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Keine Anmeldung nötig",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.muetterzentrum-fuerth.de/kurse-kopie.html",
       "sourceUrl": "https://www.muetterzentrum-fuerth.de/kurse-kopie.html",
@@ -23333,7 +23773,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Ohne Anmeldung, einfach vorbeikommen",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.muetterzentrum-fuerth.de/kurse-kopie.html",
       "sourceUrl": "https://www.muetterzentrum-fuerth.de/kurse-kopie.html",
@@ -24252,7 +24692,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Freie Plätze nicht angegeben; Anmeldung über den Button „Jetzt anmelden“ (MSVplus-Onlinebuchung)",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://musication.de/kinder-musik/musikgarten-englisch-singing-english/",
       "sourceUrl": "https://musication.de/kinder-musik/musikgarten-englisch-singing-english/",
@@ -24340,7 +24780,7 @@
       "availability": {
         "status": "frei",
         "note": "Onlinebuchung über MSVplus; keine Platzzahl angegeben",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://musication.de/kinder-musik/musikgarten/",
       "sourceUrl": "https://musication.de/kinder-musik/musikgarten/",
@@ -24432,7 +24872,7 @@
       "availability": {
         "status": "frei",
         "note": "Onlinebuchung über MSVplus; keine Platzzahl angegeben",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://musication.de/kinder-musik/musikgarten/",
       "sourceUrl": "https://musication.de/kinder-musik/musikgarten/",
@@ -24520,7 +24960,7 @@
       "availability": {
         "status": "frei",
         "note": "Onlinebuchung über MSVplus; keine Platzzahl angegeben",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://musication.de/kinder-musik/musikgarten/",
       "sourceUrl": "https://musication.de/kinder-musik/musikgarten/",
@@ -24608,7 +25048,7 @@
       "availability": {
         "status": "frei",
         "note": "Button „Jetzt anmelden“ aktiv; Anmeldung über die Onlinebuchung (MSVplus)",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://musication.de/kinder-musik/musikgarten-fuer-babys/",
       "sourceUrl": "https://musication.de/kinder-musik/musikgarten-fuer-babys/",
@@ -24700,7 +25140,7 @@
       "availability": {
         "status": "frei",
         "note": "Button „Jetzt anmelden“ aktiv; Anmeldung über die Onlinebuchung (MSVplus)",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://musication.de/kinder-musik/musikgarten-fuer-babys/",
       "sourceUrl": "https://musication.de/kinder-musik/musikgarten-fuer-babys/",
@@ -24788,7 +25228,7 @@
       "availability": {
         "status": "frei",
         "note": "Button „Jetzt anmelden“ aktiv; Anmeldung über die Onlinebuchung (MSVplus)",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://musication.de/kinder-musik/musikgarten-fuer-babys/",
       "sourceUrl": "https://musication.de/kinder-musik/musikgarten-fuer-babys/",
@@ -24876,7 +25316,7 @@
       "availability": {
         "status": "frei",
         "note": "Onlinebuchung über MSVplus; keine Platzzahl angegeben",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://musication.de/kinder-musik/musikgarten/",
       "sourceUrl": "https://musication.de/kinder-musik/musikgarten/",
@@ -24964,7 +25404,7 @@
       "availability": {
         "status": "frei",
         "note": "Onlinebuchung über MSVplus; keine Platzzahl angegeben",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://musication.de/kinder-musik/musikgarten/",
       "sourceUrl": "https://musication.de/kinder-musik/musikgarten/",
@@ -25052,7 +25492,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Online buchbar über „Kurs buchen“; freie Plätze nicht angegeben",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://musikfuechse.com/musikfuechse-babys/",
       "sourceUrl": "https://musikfuechse.com/musikfuechse-babys/",
@@ -25112,7 +25552,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Online buchbar über „Kurs buchen“; freie Plätze nicht angegeben",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://musikfuechse.com/musikfuechse-babys/",
       "sourceUrl": "https://musikfuechse.com/musikfuechse-babys/",
@@ -25172,7 +25612,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Online buchbar über „Kurs buchen“; freie Plätze nicht angegeben",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://musikfuechse.com/musikfuechse-babys/",
       "sourceUrl": "https://musikfuechse.com/musikfuechse-babys/",
@@ -25232,7 +25672,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Online buchbar über „Kurs buchen“; freie Plätze nicht angegeben",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://musikfuechse.com/musikfuechse-babys/",
       "sourceUrl": "https://musikfuechse.com/musikfuechse-babys/",
@@ -25292,7 +25732,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Online buchbar über „Kurs buchen“; freie Plätze nicht angegeben",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://musikfuechse.com/musikfuechse-babys/",
       "sourceUrl": "https://musikfuechse.com/musikfuechse-babys/",
@@ -25352,7 +25792,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Online buchbar über „Kurs buchen“; freie Plätze nicht angegeben",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://musikfuechse.com/musikfuechse-babys/",
       "sourceUrl": "https://musikfuechse.com/musikfuechse-babys/",
@@ -25412,7 +25852,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Online buchbar über „Kurs buchen“; freie Plätze nicht angegeben",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://musikfuechse.com/musikfuechse-babys/",
       "sourceUrl": "https://musikfuechse.com/musikfuechse-babys/",
@@ -25472,7 +25912,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Online buchbar über „Kurs buchen“; freie Plätze nicht angegeben",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://musikfuechse.com/musikfuechse-babys/",
       "sourceUrl": "https://musikfuechse.com/musikfuechse-babys/",
@@ -25532,7 +25972,7 @@
       "availability": {
         "status": "frei",
         "note": "Keine Ausgebucht-Markierung; Platzzahl nicht angegeben, Anmeldung über „Kurs buchen“",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
       "sourceUrl": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
@@ -25592,7 +26032,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "Kurs als AUSGEBUCHT markiert",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
       "sourceUrl": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
@@ -25652,7 +26092,7 @@
       "availability": {
         "status": "frei",
         "note": "Keine Ausgebucht-Markierung; Platzzahl nicht angegeben, Anmeldung über „Kurs buchen“",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
       "sourceUrl": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
@@ -25712,7 +26152,7 @@
       "availability": {
         "status": "frei",
         "note": "Keine Ausgebucht-Markierung; Anmeldung über „Kurs buchen“",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
       "sourceUrl": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
@@ -25772,7 +26212,7 @@
       "availability": {
         "status": "frei",
         "note": "Keine Ausgebucht-Markierung; Platzzahl nicht angegeben, Anmeldung über „Kurs buchen“",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
       "sourceUrl": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
@@ -25832,7 +26272,7 @@
       "availability": {
         "status": "frei",
         "note": "Keine Ausgebucht-Markierung; Anmeldung über „Kurs buchen“",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
       "sourceUrl": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
@@ -25892,7 +26332,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "Kurs ausgebucht",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://musikfuechse.com/musikfuechse-babys/",
       "sourceUrl": "https://musikfuechse.com/musikfuechse-babys/",
@@ -25951,7 +26391,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Online buchbar über „Kurs buchen“; freie Plätze nicht angegeben",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://musikfuechse.com/musikfuechse-babys/",
       "sourceUrl": "https://musikfuechse.com/musikfuechse-babys/",
@@ -26010,7 +26450,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Online buchbar über „Kurs buchen“; freie Plätze nicht angegeben",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://musikfuechse.com/musikfuechse-babys/",
       "sourceUrl": "https://musikfuechse.com/musikfuechse-babys/",
@@ -26069,7 +26509,7 @@
       "availability": {
         "status": "frei",
         "note": "Keine Ausgebucht-Markierung; Platzzahl nicht angegeben, Anmeldung über „Kurs buchen“",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
       "sourceUrl": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
@@ -26129,7 +26569,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "Kurs als AUSGEBUCHT markiert",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
       "sourceUrl": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
@@ -26188,7 +26628,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Website oder per Telefon/E-Mail; Platzstand nicht angegeben",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.musikschule-fuerth.de/unterricht/eltern-kind-kurse/",
       "sourceUrl": "https://www.musikschule-fuerth.de/unterricht/eltern-kind-kurse/",
@@ -26276,7 +26716,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Website oder per Telefon/E-Mail; Platzstand nicht angegeben",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.musikschule-fuerth.de/unterricht/eltern-kind-kurse/",
       "sourceUrl": "https://www.musikschule-fuerth.de/unterricht/eltern-kind-kurse/",
@@ -26364,7 +26804,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Website oder per Telefon/E-Mail; Platzstand nicht angegeben",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.musikschule-fuerth.de/unterricht/eltern-kind-kurse/",
       "sourceUrl": "https://www.musikschule-fuerth.de/unterricht/eltern-kind-kurse/",
@@ -26452,7 +26892,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Website oder per Telefon/E-Mail; Platzstand nicht angegeben",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.musikschule-fuerth.de/unterricht/eltern-kind-kurse/",
       "sourceUrl": "https://www.musikschule-fuerth.de/unterricht/eltern-kind-kurse/",
@@ -26540,7 +26980,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldeschluss 30.06.2026 vorbei; Platzstand nicht angegeben, bei der Musikschule nachfragen",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.musikschule-fuerth.de/unterricht/eltern-kind-kurse/",
       "sourceUrl": "https://www.musikschule-fuerth.de/unterricht/eltern-kind-kurse/",
@@ -26627,7 +27067,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldeschluss 30.06.2026 vorbei; Platzstand nicht angegeben, bei der Musikschule nachfragen",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.musikschule-fuerth.de/unterricht/eltern-kind-kurse/",
       "sourceUrl": "https://www.musikschule-fuerth.de/unterricht/eltern-kind-kurse/",
@@ -26714,7 +27154,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldeschluss 30.06.2026 vorbei; Platzstand nicht angegeben, bei der Musikschule nachfragen",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.musikschule-fuerth.de/unterricht/eltern-kind-kurse/",
       "sourceUrl": "https://www.musikschule-fuerth.de/unterricht/eltern-kind-kurse/",
@@ -26803,7 +27243,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldeschluss 30.06.2026 vorbei; Platzstand nicht angegeben, bei der Musikschule nachfragen",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.musikschule-fuerth.de/unterricht/eltern-kind-kurse/",
       "sourceUrl": "https://www.musikschule-fuerth.de/unterricht/eltern-kind-kurse/",
@@ -26892,7 +27332,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.nuernberg.de/internet/musikschule/elementarbereich.html",
       "sourceUrl": "https://www.nuernberg.de/internet/musikschule/elementarbereich.html",
@@ -27014,7 +27454,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.nuernberg.de/internet/musikschule/elementarbereich.html",
       "sourceUrl": "https://www.nuernberg.de/internet/musikschule/elementarbereich.html",
@@ -27135,7 +27575,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.nuernberg.de/internet/musikschule/elementarbereich.html",
       "sourceUrl": "https://www.nuernberg.de/internet/musikschule/elementarbereich.html",
@@ -27256,7 +27696,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.nuernberg.de/internet/musikschule/elementarbereich.html",
       "sourceUrl": "https://www.nuernberg.de/internet/musikschule/elementarbereich.html",
@@ -27382,7 +27822,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.nuernberg.de/internet/musikschule/elementarbereich.html",
       "sourceUrl": "https://www.nuernberg.de/internet/musikschule/elementarbereich.html",
@@ -27508,7 +27948,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Kontakt auf der Website",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://mutherstudio.com/mamababyyoga",
       "sourceUrl": "https://mutherstudio.com/mamababyyoga",
@@ -27564,7 +28004,7 @@
       "availability": {
         "status": "wenige",
         "note": "Laut Seite nur noch wenige Plätze; Buchung über „Termin wählen“",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://mutherstudio.com/body-mind-and-kids",
       "sourceUrl": "https://mutherstudio.com/body-mind-and-kids",
@@ -27616,7 +28056,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://mutherstudio.com/waldspielracker",
       "sourceUrl": "https://mutherstudio.com/waldspielracker",
@@ -27676,7 +28116,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Offener Treff, keine Plätze oder Buchung nötig",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.nuernberg.de/internet/nh_gostenhof/kurse.html",
       "sourceUrl": "https://www.nuernberg.de/internet/nh_gostenhof/kurse.html",
@@ -27854,7 +28294,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Offener Treff, keine Plätze oder Buchung nötig",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.nuernberg.de/internet/nh_gostenhof/kurse.html",
       "sourceUrl": "https://www.nuernberg.de/internet/nh_gostenhof/kurse.html",
@@ -28033,7 +28473,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Ticket je Termin über den Ticket-Button im go~mus-Shop (nmn-tickets.de); Restkarten dort prüfen.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.nmn.de/de/programm/veranstaltungen/fuehrungen/kinder-und-familien/baby-museum.htm",
       "sourceUrl": "https://www.nmn.de/de/programm/veranstaltungen/fuehrungen/kinder-und-familien/baby-museum.htm",
@@ -28065,7 +28505,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Ticket je Termin über den Ticket-Button im go~mus-Shop (nmn-tickets.de); Restkarten dort prüfen.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.nmn.de/de/programm/veranstaltungen/fuehrungen/kinder-und-familien/baby-museum.htm",
       "sourceUrl": "https://www.nmn.de/de/programm/veranstaltungen/fuehrungen/kinder-und-familien/baby-museum.htm",
@@ -28097,7 +28537,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Ticket je Termin über den Ticket-Button im go~mus-Shop (nmn-tickets.de); Restkarten dort prüfen.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.nmn.de/de/programm/veranstaltungen/fuehrungen/kinder-und-familien/baby-museum.htm",
       "sourceUrl": "https://www.nmn.de/de/programm/veranstaltungen/fuehrungen/kinder-und-familien/baby-museum.htm",
@@ -28129,7 +28569,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Ticket je Termin über den Ticket-Button im go~mus-Shop (nmn-tickets.de); Restkarten dort prüfen.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.nmn.de/de/programm/veranstaltungen/fuehrungen/kinder-und-familien/baby-museum.htm",
       "sourceUrl": "https://www.nmn.de/de/programm/veranstaltungen/fuehrungen/kinder-und-familien/baby-museum.htm",
@@ -28161,7 +28601,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Ticket je Termin über den Ticket-Button im go~mus-Shop (nmn-tickets.de); Restkarten dort prüfen.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.nmn.de/de/programm/veranstaltungen/fuehrungen/kinder-und-familien/baby-museum.htm",
       "sourceUrl": "https://www.nmn.de/de/programm/veranstaltungen/fuehrungen/kinder-und-familien/baby-museum.htm",
@@ -28193,7 +28633,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Ticket je Termin über den Ticket-Button im go~mus-Shop (nmn-tickets.de); Restkarten dort prüfen.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.nmn.de/de/programm/veranstaltungen/fuehrungen/kinder-und-familien/baby-museum.htm",
       "sourceUrl": "https://www.nmn.de/de/programm/veranstaltungen/fuehrungen/kinder-und-familien/baby-museum.htm",
@@ -28225,7 +28665,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Tickets über den Shop nmn-tickets.de; Kontingent dort einsehbar",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.nmn.de/de/programm/veranstaltungen/workshops/kinder-und-familien/lesestunde-fuer-klein-und-gross.htm",
       "sourceUrl": "https://www.nmn.de/de/programm/veranstaltungen/workshops/kinder-und-familien/lesestunde-fuer-klein-und-gross.htm",
@@ -28256,7 +28696,7 @@
       "availability": {
         "status": "warteliste",
         "note": "5 Personen auf der Warteliste",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.xn--nbad-flipper-dlb.de/kurskategorie/eltern-kind-schwimmkurse/",
       "sourceUrl": "https://api.kursorganizer.com/graphql",
@@ -28331,7 +28771,7 @@
       "availability": {
         "status": "warteliste",
         "note": "6 Personen auf der Warteliste",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.xn--nbad-flipper-dlb.de/kurskategorie/eltern-kind-schwimmkurse/",
       "sourceUrl": "https://api.kursorganizer.com/graphql",
@@ -28404,9 +28844,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "ausgebucht",
-        "note": "voll, keine Warteliste",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "status": "warteliste",
+        "note": "voll, 1 Person auf der Warteliste",
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.xn--nbad-flipper-dlb.de/kurskategorie/eltern-kind-schwimmkurse/",
       "sourceUrl": "https://api.kursorganizer.com/graphql",
@@ -28481,7 +28921,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "voll, keine Warteliste",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.xn--nbad-flipper-dlb.de/kurskategorie/eltern-kind-schwimmkurse/",
       "sourceUrl": "https://api.kursorganizer.com/graphql",
@@ -28555,8 +28995,8 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "wenige",
-        "note": "1 Platz frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "note": "2 Plätze frei",
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.xn--nbad-flipper-dlb.de/kurskategorie/eltern-kind-schwimmkurse/",
       "sourceUrl": "https://api.kursorganizer.com/graphql",
@@ -28631,7 +29071,7 @@
       "availability": {
         "status": "warteliste",
         "note": "1 Person auf der Warteliste",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.xn--nbad-flipper-dlb.de/kurskategorie/eltern-kind-schwimmkurse/",
       "sourceUrl": "https://api.kursorganizer.com/graphql",
@@ -28706,7 +29146,7 @@
       "availability": {
         "status": "frei",
         "note": "5 Plätze frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.xn--nbad-flipper-dlb.de/kurskategorie/eltern-kind-schwimmkurse/",
       "sourceUrl": "https://api.kursorganizer.com/graphql",
@@ -28781,7 +29221,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "voll, keine Warteliste",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.xn--nbad-flipper-dlb.de/kurskategorie/eltern-kind-schwimmkurse/",
       "sourceUrl": "https://api.kursorganizer.com/graphql",
@@ -28856,7 +29296,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "voll, keine Warteliste",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.xn--nbad-flipper-dlb.de/kurskategorie/eltern-kind-schwimmkurse/",
       "sourceUrl": "https://api.kursorganizer.com/graphql",
@@ -28931,7 +29371,7 @@
       "availability": {
         "status": "warteliste",
         "note": "2 Personen auf der Warteliste",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.xn--nbad-flipper-dlb.de/kurskategorie/eltern-kind-schwimmkurse/",
       "sourceUrl": "https://api.kursorganizer.com/graphql",
@@ -29006,7 +29446,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzangabe.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://post-sv.de/abteilungen/tanz/baby-dance/",
       "sourceUrl": "https://post-sv.de/abteilungen/tanz/baby-dance/",
@@ -29260,7 +29700,7 @@
       "availability": {
         "status": "frei",
         "note": "9 freie Plätze laut Detailseite",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://post-sv.de/detailansicht/?kursid=afda1c00-b579-48c2-838c-50ed9d6fc4ac",
       "sourceUrl": "https://post-sv.de/sport/schwimmen/kursangebot/babyschwimmen/",
@@ -29327,7 +29767,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "ausgebucht",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://post-sv.de/detailansicht/?kursid=d6f54e59-a9f9-465f-984c-3e5ea7b8c7d5",
       "sourceUrl": "https://post-sv.de/sport/schwimmen/kursangebot/babyschwimmen/",
@@ -29394,7 +29834,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Dauerangebot ohne Anmeldung; Probestunde für Nichtmitglieder ohne Anmeldung",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
       "sourceUrl": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
@@ -29643,7 +30083,7 @@
       "availability": {
         "status": "frei",
         "note": "Platz frei laut Kurstabelle",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://post-sv.de/detailansicht/?kursid=9284af51-abfc-4fb0-9916-924d4134e65a",
       "sourceUrl": "https://post-sv.de/sport/schwimmen/kursangebot/kleinkindschwimmen/",
@@ -29711,7 +30151,7 @@
       "availability": {
         "status": "frei",
         "note": "Platz frei laut Kurstabelle",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://post-sv.de/detailansicht/?kursid=ca3a2115-e0ae-4172-b1d4-442c4f8c5e12",
       "sourceUrl": "https://post-sv.de/sport/schwimmen/kursangebot/kleinkindschwimmen/",
@@ -29778,7 +30218,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Dauerangebot ohne Anmeldung; Probestunde für Nichtmitglieder ohne Anmeldung",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
       "sourceUrl": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
@@ -30032,7 +30472,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Dauerangebot ohne Anmeldung; Probestunde für Nichtmitglieder ohne Anmeldung",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
       "sourceUrl": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
@@ -30280,7 +30720,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Dauerangebot ohne Anmeldung; Probestunde für Nichtmitglieder ohne Anmeldung",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
       "sourceUrl": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
@@ -30528,7 +30968,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Dauerangebot ohne Anmeldung; Probestunde für Nichtmitglieder ohne Anmeldung",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
       "sourceUrl": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
@@ -30782,7 +31222,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Dauerangebot ohne Anmeldung; Probestunde für Nichtmitglieder ohne Anmeldung",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
       "sourceUrl": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
@@ -31031,7 +31471,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Dauerangebot ohne Anmeldung; Probestunde für Nichtmitglieder ohne Anmeldung",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
       "sourceUrl": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
@@ -31280,7 +31720,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Dauerangebot ohne Anmeldung; Probestunde für Nichtmitglieder ohne Anmeldung",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
       "sourceUrl": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
@@ -31528,14 +31968,10 @@
       "availability": {
         "status": "unbekannt",
         "note": "Nur Anfrage über das Kontaktformular, keine Platzanzeige",
-        "checkedAt": "2026-12-30T07:46:24+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.schwimmschule-baer.de/kurse/kurszeiten/kurssuche",
       "sourceUrl": "https://www.schwimmschule-baer.de/kurse/kurszeiten/kurssuche",
-      "age": {
-        "minMonths": 0,
-        "maxMonths": 24
-      },
       "sessions": [
         {
           "start": "2027-01-01T13:45:00+01:00",
@@ -31761,7 +32197,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2026-12-30T07:49:50+01:00"
+      "listedAt": "2026-12-30T07:49:50+01:00",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 24
+      }
     },
     {
       "id": "4hq4g0ho",
@@ -31777,7 +32217,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Nur Anfrage über das Kontaktformular, keine Platzanzeige",
-        "checkedAt": "2026-12-30T07:46:24+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.schwimmschule-baer.de/kurse/kurszeiten/kurssuche",
       "sourceUrl": "https://www.schwimmschule-baer.de/kurse/kurszeiten/kurssuche",
@@ -32018,7 +32458,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Kein Platzstand angezeigt. Anfrage über den Button „Anfragen“ (Kontaktformular mit vorbelegtem Termin); nur eine Anfrage stellen.",
-        "checkedAt": "2026-12-30T07:46:24+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.schwimmschule-baer.de/kurse/kurszeiten/kurssuche",
       "sourceUrl": "https://www.schwimmschule-baer.de/kurse/kurszeiten/kurssuche",
@@ -32268,7 +32708,7 @@
       "availability": {
         "status": "frei",
         "note": "Im Buchungssystem als verfügbar markiert",
-        "checkedAt": "2026-12-30T07:46:24+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20290",
       "sourceUrl": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20290",
@@ -32342,7 +32782,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "Im Buchungssystem als ausgebucht markiert",
-        "checkedAt": "2026-12-30T07:46:24+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20290",
       "sourceUrl": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20290",
@@ -32402,7 +32842,7 @@
       "availability": {
         "status": "frei",
         "note": "Im Buchungssystem als verfügbar markiert",
-        "checkedAt": "2026-12-30T07:46:24+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20290",
       "sourceUrl": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20290",
@@ -32473,7 +32913,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "Im Buchungssystem als ausgebucht markiert",
-        "checkedAt": "2026-12-30T07:46:24+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20290",
       "sourceUrl": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20290",
@@ -32533,7 +32973,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "Im Buchungssystem als ausgebucht markiert",
-        "checkedAt": "2026-12-30T07:46:24+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20290",
       "sourceUrl": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20290",
@@ -32593,7 +33033,7 @@
       "availability": {
         "status": "frei",
         "note": "Laut Buchungsseite Plätze frei (InStock), Anmeldung online",
-        "checkedAt": "2026-12-30T07:46:24+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20292",
       "sourceUrl": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20292",
@@ -32663,7 +33103,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "Laut Buchungsseite ausgebucht (SoldOut)",
-        "checkedAt": "2026-12-30T07:46:24+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20292",
       "sourceUrl": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20292",
@@ -32722,7 +33162,7 @@
       "availability": {
         "status": "frei",
         "note": "Laut Buchungsseite Plätze frei (InStock), Anmeldung online",
-        "checkedAt": "2026-12-30T07:46:24+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20292",
       "sourceUrl": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20292",
@@ -32796,7 +33236,7 @@
       "availability": {
         "status": "frei",
         "note": "Laut Buchungsseite Plätze frei (InStock), Anmeldung online",
-        "checkedAt": "2026-12-30T07:46:24+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20292",
       "sourceUrl": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20292",
@@ -32856,7 +33296,7 @@
       "availability": {
         "status": "frei",
         "note": "Online buchbar über Kursolino, laut Buchungsseite frei",
-        "checkedAt": "2026-12-30T07:46:24+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20291",
       "sourceUrl": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20291",
@@ -32930,7 +33370,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "laut Buchungsseite ausgebucht",
-        "checkedAt": "2026-12-30T07:46:24+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20291",
       "sourceUrl": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20291",
@@ -32990,7 +33430,7 @@
       "availability": {
         "status": "frei",
         "note": "Online buchbar (Kursolino), Plätze frei laut Buchungsseite",
-        "checkedAt": "2026-12-30T07:46:24+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20291",
       "sourceUrl": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20291",
@@ -33060,7 +33500,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "0 freie Plätze",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.schwimmschule-wassermaeuse.de/standorte/nuernberg-fuerth/",
       "sourceUrl": "https://api.kursorganizer.com/graphql",
@@ -33111,7 +33551,7 @@
       "availability": {
         "status": "frei",
         "note": "7 Plätze frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.schwimmschule-wassermaeuse.de/standorte/nuernberg-fuerth/",
       "sourceUrl": "https://api.kursorganizer.com/graphql",
@@ -33178,7 +33618,7 @@
       "availability": {
         "status": "warteliste",
         "note": "0 freie Plätze, 4 auf der Warteliste",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.schwimmschule-wassermaeuse.de/standorte/nuernberg-fuerth/",
       "sourceUrl": "https://api.kursorganizer.com/graphql",
@@ -33223,49 +33663,6 @@
       }
     },
     {
-      "id": "blnm42vl",
-      "providerId": "schwimmschule-wassermaeuse-nuernberg",
-      "venueId": "schwimmschule-wassermaeuse-nuernberg",
-      "title": "Babyschwimmen (3–12 Monate), Langwasser – Kurs ab 29.11.2026",
-      "summary": "Babyschwimmen für Babys von 3 bis 12 Monaten, Termine je 45 Minuten. Der Kurs ist voll, die Warteliste hat 3 Einträge. Bereits gelaufene Termine sind nicht aufgeführt.",
-      "category": "wasser",
-      "topics": ["babyschwimmen"],
-      "format": "kurs",
-      "registration": "mit-anmeldung",
-      "cost": "kostenpflichtig",
-      "availability": {
-        "status": "warteliste",
-        "note": "0 freie Plätze, 3 auf der Warteliste",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
-      },
-      "url": "https://www.schwimmschule-wassermaeuse.de/standorte/nuernberg-fuerth/",
-      "sourceUrl": "https://api.kursorganizer.com/graphql",
-      "sessions": [
-        {
-          "start": "2027-01-17T13:30:00+01:00",
-          "end": "2027-01-17T14:15:00+01:00"
-        },
-        {
-          "start": "2027-01-24T13:30:00+01:00",
-          "end": "2027-01-24T14:15:00+01:00"
-        },
-        {
-          "start": "2027-01-31T13:30:00+01:00",
-          "end": "2027-01-31T14:15:00+01:00"
-        },
-        {
-          "start": "2027-02-07T13:30:00+01:00",
-          "end": "2027-02-07T14:15:00+01:00"
-        }
-      ],
-      "endKnown": true,
-      "listedAt": "2026-12-27T08:54:46+01:00",
-      "age": {
-        "minMonths": 3,
-        "maxMonths": 12
-      }
-    },
-    {
       "id": "iw7fso5p",
       "providerId": "schwimmschule-wassermaeuse-nuernberg",
       "venueId": "schwimmschule-wassermaeuse-nuernberg-boxdorfer-werkstatt",
@@ -33279,7 +33676,7 @@
       "availability": {
         "status": "frei",
         "note": "6 Plätze frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.schwimmschule-wassermaeuse.de/standorte/nuernberg-fuerth/",
       "sourceUrl": "https://api.kursorganizer.com/graphql",
@@ -33349,7 +33746,7 @@
       "availability": {
         "status": "frei",
         "note": "5 Plätze frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.schwimmschule-wassermaeuse.de/standorte/nuernberg-fuerth/",
       "sourceUrl": "https://api.kursorganizer.com/graphql",
@@ -33404,7 +33801,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "0 freie Plätze",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.schwimmschule-wassermaeuse.de/standorte/nuernberg-fuerth/",
       "sourceUrl": "https://api.kursorganizer.com/graphql",
@@ -33471,7 +33868,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "0 freie Plätze",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.schwimmschule-wassermaeuse.de/standorte/nuernberg-fuerth/",
       "sourceUrl": "https://api.kursorganizer.com/graphql",
@@ -33516,49 +33913,6 @@
       }
     },
     {
-      "id": "it9mks4n",
-      "providerId": "schwimmschule-wassermaeuse-nuernberg",
-      "venueId": "schwimmschule-wassermaeuse-nuernberg",
-      "title": "Eltern-Kind-Schwimmen 1 (ab 2,5 J.), Langwasser – Kurs ab 29.11.2026",
-      "summary": "Eltern-Kind-Schwimmen für Kinder ab 2,5 Jahren, Termine je 45 Minuten. Der Kurs ist voll, die Warteliste hat 2 Einträge. Bereits gelaufene Termine sind nicht aufgeführt.",
-      "category": "wasser",
-      "topics": ["kleinkindschwimmen"],
-      "format": "kurs",
-      "registration": "mit-anmeldung",
-      "cost": "kostenpflichtig",
-      "availability": {
-        "status": "warteliste",
-        "note": "0 freie Plätze, 2 auf der Warteliste",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
-      },
-      "url": "https://www.schwimmschule-wassermaeuse.de/standorte/nuernberg-fuerth/",
-      "sourceUrl": "https://api.kursorganizer.com/graphql",
-      "sessions": [
-        {
-          "start": "2027-01-17T14:15:00+01:00",
-          "end": "2027-01-17T15:00:00+01:00"
-        },
-        {
-          "start": "2027-01-24T14:15:00+01:00",
-          "end": "2027-01-24T15:00:00+01:00"
-        },
-        {
-          "start": "2027-01-31T14:15:00+01:00",
-          "end": "2027-01-31T15:00:00+01:00"
-        },
-        {
-          "start": "2027-02-07T14:15:00+01:00",
-          "end": "2027-02-07T15:00:00+01:00"
-        }
-      ],
-      "endKnown": true,
-      "listedAt": "2026-12-27T08:54:46+01:00",
-      "age": {
-        "minMonths": 30,
-        "maxMonths": 36
-      }
-    },
-    {
       "id": "5upo80i6",
       "providerId": "schwimmschule-wassermaeuse-nuernberg",
       "venueId": "schwimmschule-wassermaeuse-nuernberg-boxdorfer-werkstatt",
@@ -33572,7 +33926,7 @@
       "availability": {
         "status": "frei",
         "note": "10 Plätze frei",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.schwimmschule-wassermaeuse.de/standorte/nuernberg-fuerth/",
       "sourceUrl": "https://api.kursorganizer.com/graphql",
@@ -33639,7 +33993,7 @@
       "availability": {
         "status": "warteliste",
         "note": "0 freie Plätze, 1 auf der Warteliste",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.schwimmschule-wassermaeuse.de/standorte/nuernberg-fuerth/",
       "sourceUrl": "https://api.kursorganizer.com/graphql",
@@ -33697,7 +34051,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Tickets im Eventim-Webshop (Ticket-Link je Termin)",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://staatstheater-nuernberg.de/spielplan-26-27",
       "sourceUrl": "https://staatstheater-nuernberg.de/spielplan-26-27",
@@ -33723,7 +34077,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Tickets im Eventim-Webshop (Ticket-Link je Termin)",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://staatstheater-nuernberg.de/spielplan-26-27",
       "sourceUrl": "https://staatstheater-nuernberg.de/spielplan-26-27",
@@ -33749,7 +34103,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Tickets im Eventim-Webshop (Ticket-Link je Termin)",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://staatstheater-nuernberg.de/spielplan-26-27",
       "sourceUrl": "https://staatstheater-nuernberg.de/spielplan-26-27",
@@ -33775,7 +34129,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.nuernberg.de/internet/stadtportal/veranstaltung.html?vid=438811",
       "sourceUrl": "https://www.nuernberg.de/internet/stadtportal/veranstaltung.html?vid=438811",
@@ -33829,7 +34183,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung im Stadtteilhaus FiSch erforderlich",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.nuernberg.de/imperia/md/fisch/dokumente/programmjanfeb24.pdf",
       "sourceUrl": "https://www.nuernberg.de/imperia/md/fisch/dokumente/programmjanfeb24.pdf",
@@ -34069,7 +34423,7 @@
       "cost": "kostenlos",
       "availability": {
         "status": "ohne-anmeldung",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.nuernberg.de/internet/asd_fisch/elterntreffs.html",
       "sourceUrl": "https://www.nuernberg.de/internet/asd_fisch/elterntreffs.html",
@@ -34308,7 +34662,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Freie Plätze im Stadtteilhaus FiSch erfragen",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.nuernberg.de/internet/asd_fisch/elterntreffs.html",
       "sourceUrl": "https://www.nuernberg.de/internet/asd_fisch/elterntreffs.html",
@@ -34548,7 +34902,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Freie Plätze im Stadtteilhaus FiSch erfragen",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.nuernberg.de/internet/asd_fisch/elterntreffs.html",
       "sourceUrl": "https://www.nuernberg.de/internet/asd_fisch/elterntreffs.html",
@@ -34788,7 +35142,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung im Stadtteilhaus FiSch",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.nuernberg.de/internet/asd_fisch/elterntreffs.html",
       "sourceUrl": "https://www.nuernberg.de/internet/asd_fisch/elterntreffs.html",
@@ -34827,7 +35181,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Offene Turnhalle, keine Anmeldung genannt",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.nuernberg.de/internet/asd_fisch/elterntreffs.html",
       "sourceUrl": "https://www.nuernberg.de/internet/asd_fisch/elterntreffs.html",
@@ -34861,7 +35215,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Offener Treff, keine Anmeldung nötig",
-        "checkedAt": "2026-12-30T07:46:24+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.nuernberg.de/internet/sozialamt_nbg/vor_ort_nordost.html",
       "sourceUrl": "https://www.nuernberg.de/internet/sozialamt_nbg/vor_ort_nordost.html",
@@ -35108,7 +35462,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über Kiss Nürnberg Fürth",
-        "checkedAt": "2026-12-30T07:46:24+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.nuernberg.de/internet/sozialamt_nbg/vor_ort_nordost.html",
       "sourceUrl": "https://www.nuernberg.de/internet/sozialamt_nbg/vor_ort_nordost.html",
@@ -35182,7 +35536,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Buchungsformular auf der Seite; keine Platzangabe sichtbar",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://studioherzschlag.de/angebot/babymassage/",
       "sourceUrl": "https://studioherzschlag.de/angebot/babymassage/",
@@ -35226,7 +35580,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über Eversports",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://studioherzschlag.de/kurse-ab-september/",
       "sourceUrl": "https://studioherzschlag.de/kurse-ab-september/",
@@ -35280,7 +35634,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über „Jetzt anmelden“ auf der Seite; keine Platzangabe",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://mamalea-familienbegleitung.de/babyzeichensprache-nuernberg/",
       "sourceUrl": "https://mamalea-familienbegleitung.de/babyzeichensprache-nuernberg/",
@@ -35344,7 +35698,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über Formular auf der Seite",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://studioherzschlag.de/kurse-ab-september/",
       "sourceUrl": "https://studioherzschlag.de/kurse-ab-september/",
@@ -35403,7 +35757,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige; Anmeldung über das Buchungsformular auf der Seite",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://studioherzschlag.de/angebot/bewegungsnest/",
       "sourceUrl": "https://studioherzschlag.de/angebot/bewegungsnest/",
@@ -35463,7 +35817,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "Im Kalender als ausgebucht markiert",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://studioherzschlag.de/angebot/bewegungsnest/",
       "sourceUrl": "https://studioherzschlag.de/angebot/bewegungsnest/",
@@ -35523,7 +35877,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige; Anmeldung über das Buchungsformular auf der Seite",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://studioherzschlag.de/angebot/bewegungsnest/",
       "sourceUrl": "https://studioherzschlag.de/angebot/bewegungsnest/",
@@ -35583,7 +35937,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über Formular auf der Seite",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://studioherzschlag.de/kurse-ab-september/",
       "sourceUrl": "https://studioherzschlag.de/kurse-ab-september/",
@@ -35642,7 +35996,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Buchungsseite des Kursanbieters; keine Platzanzeige auf der Seite",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://studioherzschlag.de/angebot/herzzeit/",
       "sourceUrl": "https://studioherzschlag.de/angebot/herzzeit/",
@@ -35709,7 +36063,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über Eversports",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://studioherzschlag.de/kurse-ab-september/",
       "sourceUrl": "https://studioherzschlag.de/kurse-ab-september/",
@@ -35763,7 +36117,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über Eversports",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://studioherzschlag.de/kurse-ab-september/",
       "sourceUrl": "https://studioherzschlag.de/kurse-ab-september/",
@@ -35817,7 +36171,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Plätze nicht angegeben; Anmeldung über die Detailseite",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.frankenkids.de/veranstaltungen/kleinkindturnen-und-tanz-fuer-16-30-monate/",
       "sourceUrl": "https://www.frankenkids.de/veranstaltungen/kleinkindturnen-und-tanz-fuer-16-30-monate/",
@@ -35874,7 +36228,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Vorab anmelden; Platzangabe fehlt",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.frankenkids.de/veranstaltungen/krabbel-cafe-fuer-eltern-mit-babys/2027-01-12/",
       "sourceUrl": "https://www.frankenkids.de/veranstaltungen/krabbel-cafe-fuer-eltern-mit-babys/2027-01-12/",
@@ -35909,7 +36263,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über „Jetzt anmelden“ auf der Seite; keine Platzangabe",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://mamalea-familienbegleitung.de/musikzauber/",
       "sourceUrl": "https://mamalea-familienbegleitung.de/musikzauber/",
@@ -35969,7 +36323,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über „Jetzt anmelden“ auf der Seite; keine Platzangabe",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://mamalea-familienbegleitung.de/musikzauber/",
       "sourceUrl": "https://mamalea-familienbegleitung.de/musikzauber/",
@@ -36029,7 +36383,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über „Jetzt anmelden“ auf der Seite; keine Platzangabe",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://mamalea-familienbegleitung.de/musikzauber/",
       "sourceUrl": "https://mamalea-familienbegleitung.de/musikzauber/",
@@ -36089,7 +36443,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über „Jetzt anmelden“ auf der Seite; keine Platzangabe",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://mamalea-familienbegleitung.de/musikzauber/",
       "sourceUrl": "https://mamalea-familienbegleitung.de/musikzauber/",
@@ -36149,7 +36503,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über Formular auf der Seite",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://studioherzschlag.de/kurse-ab-september/",
       "sourceUrl": "https://studioherzschlag.de/kurse-ab-september/",
@@ -36207,7 +36561,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über Formular auf der Seite",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://studioherzschlag.de/kurse-ab-september/",
       "sourceUrl": "https://studioherzschlag.de/kurse-ab-september/",
@@ -36265,7 +36619,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über Formular auf der Seite",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://studioherzschlag.de/kurse-ab-september/",
       "sourceUrl": "https://studioherzschlag.de/kurse-ab-september/",
@@ -36323,7 +36677,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über Formular auf der Seite",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://studioherzschlag.de/kurse-ab-september/",
       "sourceUrl": "https://studioherzschlag.de/kurse-ab-september/",
@@ -36381,7 +36735,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige. Termin über das Buchungsformular auf der Seite wählen; Warteliste und Fragen ebenfalls über das Formular.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://studioherzschlag.de/angebot/outdoor-fitness-mit-baby/",
       "sourceUrl": "https://studioherzschlag.de/angebot/outdoor-fitness-mit-baby/",
@@ -36625,7 +36979,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige. Termin über das Buchungsformular auf der Seite wählen; Warteliste und Fragen ebenfalls über das Formular.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://studioherzschlag.de/angebot/outdoor-fitness-mit-baby/",
       "sourceUrl": "https://studioherzschlag.de/angebot/outdoor-fitness-mit-baby/",
@@ -36869,7 +37223,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzangabe; Anmeldung über das Buchungsformular der Seite",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://studioherzschlag.de/angebot/pekip-prager-eltern-kind-programm/",
       "sourceUrl": "https://studioherzschlag.de/angebot/pekip-prager-eltern-kind-programm/",
@@ -36929,7 +37283,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzangabe; Anmeldung über das Buchungsformular der Seite",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://studioherzschlag.de/angebot/pekip-prager-eltern-kind-programm/",
       "sourceUrl": "https://studioherzschlag.de/angebot/pekip-prager-eltern-kind-programm/",
@@ -36989,7 +37343,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "Kurs ausgebucht",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://studioherzschlag.de/angebot/pekip-prager-eltern-kind-programm/",
       "sourceUrl": "https://studioherzschlag.de/angebot/pekip-prager-eltern-kind-programm/",
@@ -37049,7 +37403,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "Kurs ausgebucht",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://studioherzschlag.de/angebot/pekip-prager-eltern-kind-programm/",
       "sourceUrl": "https://studioherzschlag.de/angebot/pekip-prager-eltern-kind-programm/",
@@ -37109,7 +37463,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzangabe; Anmeldung über das Buchungsformular der Seite",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://studioherzschlag.de/angebot/pekip-prager-eltern-kind-programm/",
       "sourceUrl": "https://studioherzschlag.de/angebot/pekip-prager-eltern-kind-programm/",
@@ -37169,7 +37523,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über Eversports",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://studioherzschlag.de/kurse-ab-september/",
       "sourceUrl": "https://studioherzschlag.de/kurse-ab-september/",
@@ -37223,7 +37577,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Plätze nicht angegeben; Anmeldung über die Detailseite",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.frankenkids.de/veranstaltungen/pilates-und-fitness-mit-baby/",
       "sourceUrl": "https://www.frankenkids.de/veranstaltungen/pilates-und-fitness-mit-baby/",
@@ -37266,7 +37620,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Plätze nicht angegeben; Anmeldung über die Detailseite",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.frankenkids.de/veranstaltungen/pilates-und-fitness-mit-kleinkind/",
       "sourceUrl": "https://www.frankenkids.de/veranstaltungen/pilates-und-fitness-mit-kleinkind/",
@@ -37309,7 +37663,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Seite („Jetzt anmelden & vormerken“), keine Platzangabe",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://mamalea-familienbegleitung.de/sinneszauber/",
       "sourceUrl": "https://mamalea-familienbegleitung.de/sinneszauber/",
@@ -37361,7 +37715,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Seite („Jetzt anmelden & vormerken“), keine Platzangabe",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://mamalea-familienbegleitung.de/sinneszauber/",
       "sourceUrl": "https://mamalea-familienbegleitung.de/sinneszauber/",
@@ -37413,7 +37767,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Vorab anmelden; Platzangabe fehlt",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.frankenkids.de/veranstaltungen/spiel-cafe-fuer-familien-mit-kleinkindern/2027-01-11/",
       "sourceUrl": "https://www.frankenkids.de/veranstaltungen/spiel-cafe-fuer-familien-mit-kleinkindern/2027-01-11/",
@@ -37448,7 +37802,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über Eversports",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://studioherzschlag.de/kurse-ab-september/",
       "sourceUrl": "https://studioherzschlag.de/kurse-ab-september/",
@@ -37506,7 +37860,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Plätze nicht angegeben; Anmeldung über die Detailseite",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.frankenkids.de/veranstaltungen/yoga-mit-baby-und-einer-aerial-einheit/",
       "sourceUrl": "https://www.frankenkids.de/veranstaltungen/yoga-mit-baby-und-einer-aerial-einheit/",
@@ -37562,7 +37916,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Nur Online-Buchung im Kursshop ab 03.01.2027, 18:00 Uhr. Die Seite nennt 3 freie Plätze, die Anzeige ist aber nicht prüfbar. Anmeldung per Mail oder Telefon nicht möglich.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.sv-johannis07.de/eltern-kind-turnen",
       "sourceUrl": "https://www.sv-johannis07.de/eltern-kind-turnen",
@@ -37632,7 +37986,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung per E-Mail oder Telefon; kostenfreie Probestunde möglich",
-        "checkedAt": "2026-12-30T07:46:24+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://tanzparkett-engel.de/tp_wp/classes/",
       "sourceUrl": "https://tanzparkett-engel.de/tp_wp/classes/",
@@ -37876,7 +38230,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige; Anfrage über das Kontaktformular",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.tbj1888.de/abteilungen/turnen-und-gymnastik",
       "sourceUrl": "https://www.tbj1888.de/abteilungen/turnen-und-gymnastik",
@@ -38124,7 +38478,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige; Anfrage über das Kontaktformular",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.tbj1888.de/abteilungen/turnen-und-gymnastik",
       "sourceUrl": "https://www.tbj1888.de/abteilungen/turnen-und-gymnastik",
@@ -38373,7 +38727,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "Alle Termine laut Spielplan ausverkauft",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.theater-mummpitz.de/stuecke/jazz-fuer-kinder/",
       "sourceUrl": "https://www.theater-mummpitz.de/spielplan/",
@@ -38400,7 +38754,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "Alle Termine laut Spielplan ausverkauft",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.theater-mummpitz.de/stuecke/jazz-fuer-kinder/",
       "sourceUrl": "https://www.theater-mummpitz.de/spielplan/",
@@ -38427,7 +38781,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "Alle Termine laut Spielplan ausverkauft",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.theater-mummpitz.de/stuecke/jazz-fuer-kinder/",
       "sourceUrl": "https://www.theater-mummpitz.de/spielplan/",
@@ -38454,7 +38808,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "Alle Termine laut Spielplan ausverkauft",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.theater-mummpitz.de/stuecke/jazz-fuer-kinder/",
       "sourceUrl": "https://www.theater-mummpitz.de/spielplan/",
@@ -38481,7 +38835,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "Alle Termine laut Spielplan ausverkauft",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.theater-mummpitz.de/stuecke/jazz-fuer-kinder/",
       "sourceUrl": "https://www.theater-mummpitz.de/spielplan/",
@@ -38508,7 +38862,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "Laut Spielplan ausverkauft",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.theater-mummpitz.de/stuecke/klassik-fuer-kinder-o-a/",
       "sourceUrl": "https://www.theater-mummpitz.de/spielplan/",
@@ -38534,7 +38888,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "Laut Spielplan ausverkauft",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.theater-mummpitz.de/stuecke/klassik-fuer-kinder-o-a/",
       "sourceUrl": "https://www.theater-mummpitz.de/spielplan/",
@@ -38560,7 +38914,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "Laut Spielplan ausverkauft",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.theater-mummpitz.de/stuecke/klassik-fuer-kinder-o-a/",
       "sourceUrl": "https://www.theater-mummpitz.de/spielplan/",
@@ -38586,7 +38940,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "Laut Spielplan ausverkauft",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.theater-mummpitz.de/stuecke/klassik-fuer-kinder-o-a/",
       "sourceUrl": "https://www.theater-mummpitz.de/spielplan/",
@@ -38612,7 +38966,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzangabe. Anmeldung telefonisch unter 09 11 / 27 47 69-0 oder per E-Mail.",
-        "checkedAt": "2026-12-28T22:27:46+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.treffpunkt-nbg.de/mut/",
       "sourceUrl": "https://www.treffpunkt-nbg.de/mut/",
@@ -38861,7 +39215,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "Kurs komplett ausgebucht (Seite); Anfrage über den Verein",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.tsv1846nuernberg.de/turnen/",
       "sourceUrl": "https://www.tsv1846nuernberg.de/turnen/",
@@ -39109,7 +39463,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.tsv-buch.de/kinder-turnen/",
       "sourceUrl": "https://www.tsv-buch.de/kinder-turnen/",
@@ -39286,7 +39640,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Kein Aufnahmestopp vermerkt. Anfrage über die Kontaktseite des VfL Nürnberg.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://vfl-nuernberg.de/turnen/trainingszeiten/",
       "sourceUrl": "https://vfl-nuernberg.de/turnen/trainingszeiten/",
@@ -39534,7 +39888,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über „In den Warenkorb“ auf der Seite; Platzangabe fehlt",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.vhs-fuerth.de/kurs/gesellschaft-junge-vhs/junge-vhs/eltern-kind-turnen-alter-112-bis-212-jahre/262-16301",
       "sourceUrl": "https://www.vhs-fuerth.de/p/gesellschaft-junge-vhs/junge-vhs-477-CAT-KAT26",
@@ -39622,7 +39976,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über „In den Warenkorb“ auf der Seite; Platzangabe fehlt",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.vhs-fuerth.de/kurs/gesellschaft-junge-vhs/junge-vhs/eltern-kind-turnen-alter-2-bis-3-jahre/262-16303",
       "sourceUrl": "https://www.vhs-fuerth.de/p/gesellschaft-junge-vhs/junge-vhs-477-CAT-KAT26",
@@ -39710,7 +40064,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über „In den Warenkorb“; Platzangabe fehlt",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.vhs-fuerth.de/p/gesellschaft-junge-vhs/junge-vhs-477-CAT-KAT26",
       "sourceUrl": "https://www.vhs-fuerth.de/p/gesellschaft-junge-vhs/junge-vhs-477-CAT-KAT26",
@@ -39736,7 +40090,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über „hier buchen“ auf wolfpack.yoga; Platzangabe nicht sichtbar",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.wolfpack.yoga/yoga-mit-baby",
       "sourceUrl": "https://www.wolfpack.yoga/yoga-mit-baby",
@@ -39790,7 +40144,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über „hier buchen“ auf wolfpack.yoga; Platzangabe nicht sichtbar",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.wolfpack.yoga/yoga-mit-baby",
       "sourceUrl": "https://www.wolfpack.yoga/yoga-mit-baby",
@@ -39842,7 +40196,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über „hier buchen“ auf wolfpack.yoga; Platzangabe nicht sichtbar",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.wolfpack.yoga/yoga-mit-baby",
       "sourceUrl": "https://www.wolfpack.yoga/yoga-mit-baby",
@@ -39896,7 +40250,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über „hier buchen“ auf wolfpack.yoga; Platzangabe nicht sichtbar",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.wolfpack.yoga/yoga-mit-baby",
       "sourceUrl": "https://www.wolfpack.yoga/yoga-mit-baby",
@@ -39948,7 +40302,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Offenes Café, ohne Anmeldung",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.zentrum-koberger.de/koberger-minis-midis-maxis/",
       "sourceUrl": "https://www.zentrum-koberger.de/koberger-minis-midis-maxis/",
@@ -40126,7 +40480,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Offenes Café, ohne Anmeldung",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.zentrum-koberger.de/koberger-minis-midis-maxis/",
       "sourceUrl": "https://www.zentrum-koberger.de/koberger-minis-midis-maxis/",
@@ -40303,7 +40657,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Offener Treff, ohne Anmeldung",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://www.zentrum-koberger.de/koberger-minis-midis-maxis/",
       "sourceUrl": "https://www.zentrum-koberger.de/koberger-minis-midis-maxis/",
@@ -40481,7 +40835,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Detailseite",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
       "sourceUrl": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
@@ -40512,7 +40866,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Detailseite",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
       "sourceUrl": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
@@ -40543,7 +40897,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Platzangabe nicht in der Liste; Anmeldung über die Detailseite",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/musikalische-angebote",
       "sourceUrl": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
@@ -40603,7 +40957,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Website (Online-Anmeldeformular); Platzangabe im Text nicht enthalten, auf der Detailseite prüfen.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/musikalische-angebote",
       "sourceUrl": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/musikalische-angebote",
@@ -40633,7 +40987,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Website (Online-Anmeldeformular); Platzangabe im Text nicht enthalten, auf der Detailseite prüfen.",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/musikalische-angebote",
       "sourceUrl": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/musikalische-angebote",
@@ -40662,7 +41016,7 @@
       "cost": "kostenlos",
       "availability": {
         "status": "ohne-anmeldung",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
       "sourceUrl": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
@@ -40701,7 +41055,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Detailseite",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
       "sourceUrl": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
@@ -40732,7 +41086,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Detailseite",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
       "sourceUrl": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
@@ -40763,7 +41117,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Platzangabe nicht in der Liste; Anmeldung über die Detailseite",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/pekip",
       "sourceUrl": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
@@ -40827,7 +41181,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Platzangabe nicht in der Liste; Anmeldung über die Detailseite",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/pekip",
       "sourceUrl": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
@@ -40891,7 +41245,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Platzangabe nicht in der Liste; Anmeldung über die Detailseite",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/pekip",
       "sourceUrl": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
@@ -40955,7 +41309,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Detailseite",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
       "sourceUrl": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
@@ -41013,7 +41367,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Detailseite",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
       "sourceUrl": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
@@ -41071,7 +41425,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Detailseite",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-30T09:35:57+01:00"
       },
       "url": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
       "sourceUrl": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
