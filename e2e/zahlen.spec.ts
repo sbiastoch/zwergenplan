@@ -89,13 +89,16 @@ test("Tipp auf die Karte wählt den Stadtteil, auch auf seinem Namen, neben der 
   await expect(picked).toHaveText(name);
   await expect(map.locator("text").first()).toHaveText(name);
   // Der Name liegt neben seiner Fläche, also über einer anderen: Der Tipp gilt der Fläche darunter, nicht dem Text
-  const label = await map.locator("text").first().boundingBox();
-  if (!label) throw new Error("Name ohne Fläche");
-  const [x, y] = [label.x + label.width / 2, label.y + label.height / 2];
-  const under = await page.evaluate(
-    ([px, py]) => document.elementFromPoint(px, py)?.closest("[data-district]")?.getAttribute("data-district"),
-    [x, y] as const,
-  );
+  // (`boundingBox` meldet für SVG-Text in WebKit eine falsche Stelle)
+  const { x, y, under } = await map
+    .locator("text")
+    .first()
+    .evaluate((e) => {
+      const r = e.getBoundingClientRect();
+      const [px, py] = [r.x + r.width / 2, r.y + r.height / 2];
+      const area = document.elementFromPoint(px, py)?.closest("[data-district]");
+      return { x: px, y: py, under: area?.getAttribute("data-district") };
+    });
   expect(under).toBeTruthy();
   expect(under).not.toBe(name);
   await page.mouse.click(x, y);
