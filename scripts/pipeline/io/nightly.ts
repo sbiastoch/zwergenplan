@@ -55,9 +55,16 @@ import { runIdGate } from "./id-gate.ts";
 import { type RawPage, saveRawPages } from "./raw-pages.ts";
 import { refreshProvider } from "./refresh.ts";
 
-/** Zeitbudget des Laufs in Minuten (E6, `RUN_BUDGET_MIN`) */
-export const DEFAULT_BUDGET_MIN = 50;
-/** Anbieter gleichzeitig in Bearbeitung (Modellaufrufe; der Abruf hat eigene Grenzen) */
+/**
+ * Zeitbudget des Laufs in Minuten (E6, `RUN_BUDGET_MIN`): das Doppelte des längsten gemessenen Laufs, aufgerundet
+ * (Plan 0048, E9): 62 Minuten am 2026-12-28 (Lauf 52394557166, `vrr`). Mit 50 Minuten riss am 2026-12-29 eine normale
+ * Nacht von `vrr` das Budget. Der Job braucht 40 Minuten mehr (`timeout` in `nightly.yml`).
+ */
+export const DEFAULT_BUDGET_MIN = 130;
+/**
+ * Anbieter gleichzeitig in Bearbeitung (Modellaufrufe; der Abruf hat eigene Grenzen). Ein Tempo, keine Bremse, deshalb
+ * beim Setzen der Grenzen nicht verdoppelt: Mehr gleichzeitige Aufrufe belasten das Nutzungsfenster des Abos.
+ */
 const CONCURRENCY = 3;
 
 export interface NightlyOptions {

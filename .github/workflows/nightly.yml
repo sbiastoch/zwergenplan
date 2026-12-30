@@ -33,13 +33,13 @@ on:
         default: trocken
       max_calls:
         description: "Bremse MAX_CALLS (E8)"
-        default: "150"
+        default: "500"
       max_tokens:
         description: "Bremse MAX_TOKENS (E8)"
-        default: "3000000"
+        default: "3200000"
       budget_min:
         description: "Zeitbudget RUN_BUDGET_MIN in Minuten"
-        default: "50"
+        default: "130"
       netz:
         description: "nur dieses Netz (vgn, vrr, oldenburg, potsdam; leer = alle mit Anbietern; mit stand gilt leer als vgn; nicht bei messen)"
         default: ""
@@ -48,7 +48,7 @@ on:
         default: ""
       timeout:
         description: "timeout-minutes des Nachtlaufs (Plan 0048, E7; mindestens budget_min + 40)"
-        default: "90"
+        default: "170"
       neu_lesen:
         description: "Seiten dieser Anbieter ganz neu lesen, auch unveränderte (Plan 0071, E10; Komma-Liste oder alle)"
         default: ""

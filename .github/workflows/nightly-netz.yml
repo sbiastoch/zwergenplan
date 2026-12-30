@@ -42,8 +42,8 @@ jobs:
   nachtlauf:
     name: Nachtlauf (${{ inputs.modus }})
     runs-on: ubuntu-latest
-    # beim Zeitplan sind die Eingaben leer, dann gilt 90 (Plan 0048, E7)
-    timeout-minutes: ${{ fromJSON(inputs.timeout || '90') }}
+    # beim Zeitplan sind die Eingaben leer, dann gilt 170 (Plan 0048, E7)
+    timeout-minutes: ${{ fromJSON(inputs.timeout || '170') }}
     # auch nicht über den Aufrufer: Er reicht Schreibrechte für die anderen Jobs durch
     permissions:
       contents: read
@@ -94,16 +94,16 @@ jobs:
           RUN_BUDGET_MIN: ${{ inputs.budget_min }}
           ONLY: ${{ inputs.only }}
           NEU_LESEN: ${{ inputs.neu_lesen }}
-          TIMEOUT: ${{ inputs.timeout || '90' }}
+          TIMEOUT: ${{ inputs.timeout || '170' }}
           NETZ: ${{ inputs.netz }}
         run: |
           [[ "$ONLY" =~ ^[a-z0-9,-]*$ ]] || { echo "::error::only enthält unerlaubte Zeichen"; exit 1; }
           [[ "$NEU_LESEN" =~ ^[a-z0-9,-]*$ ]] || { echo "::error::neu_lesen enthält unerlaubte Zeichen"; exit 1; }
-          [[ "${RUN_BUDGET_MIN:-50}" =~ ^[0-9]+$ && "$TIMEOUT" =~ ^[0-9]+$ ]] || { echo "::error::budget_min und timeout müssen Zahlen sein"; exit 1; }
+          [[ "${RUN_BUDGET_MIN:-130}" =~ ^[0-9]+$ && "$TIMEOUT" =~ ^[0-9]+$ ]] || { echo "::error::budget_min und timeout müssen Zahlen sein"; exit 1; }
           # Zeitbudget mindestens 40 Minuten unter dem Job-Limit: laufende Einheiten (bis zu zwei Aufrufe à 15 Min.),
           # Build, Gates, Bericht und Upload brauchen ihre Zeit; ein Timeout verwirft den ganzen Lauf (E7, Review 4 M1)
-          if (( ${RUN_BUDGET_MIN:-50} + 40 > TIMEOUT )); then
-            echo "::error::budget_min (${RUN_BUDGET_MIN:-50}) + 40 > timeout ($TIMEOUT)"; exit 1
+          if (( ${RUN_BUDGET_MIN:-130} + 40 > TIMEOUT )); then
+            echo "::error::budget_min (${RUN_BUDGET_MIN:-130}) + 40 > timeout ($TIMEOUT)"; exit 1
           fi
           [[ "$NETZ" =~ ^[a-z]+$ ]] || { echo "::error::netz enthält unerlaubte Zeichen"; exit 1; }
           args=(--netz "$NETZ")

@@ -100,8 +100,12 @@ export interface Brakes {
   maxTokens: number;
 }
 
-/** Standard des Nachtlaufs (E8) */
-export const NIGHT_BRAKES: Brakes = { maxCalls: 150, maxTokens: 3_000_000 };
+/**
+ * Standard des Nachtlaufs, je Netz: das Doppelte des größten gemessenen Laufs, aufgerundet (Plan 0048, E9; ADR 0033,
+ * Punkt 7). Gemessen am 2026-12-28 (Lauf 52252355959, alle Seiten von `vgn` neu gelesen): 246 Aufrufe, 1,58 Mio. Tokens
+ * im Opus-Gegenwert ohne den Richter. Sie schützen vor Schleifen, nicht vor Kosten.
+ */
+export const NIGHT_BRAKES: Brakes = { maxCalls: 500, maxTokens: 3_200_000 };
 /**
  * Standard des Entdeckens (E8, je Lauf über alle Regionen). Plan 0050, E8: Qualität geht vor Kosten (Nutzervorgabe
  * 2026-10-25/26); die alten Werte (120 Aufrufe, 5 Mio.) beendeten Läufe vor dem Ende der Kandidaten. Die Grenze ist

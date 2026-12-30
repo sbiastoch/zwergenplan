@@ -31,8 +31,8 @@
  *                                               --netz (Standard vgn): nur dessen Anbieter, Bestand und Ruhe unter
  *                                               data/netze/<netz>/ (Plan 0078, E3).
  *                                               --dry-run schreibt raw/, offers.json und kosten.csv nach
- *                                               runs/<heute>/. Zeitbudget RUN_BUDGET_MIN (Standard 50), Bremsen
- *                                               MAX_CALLS (150) und MAX_TOKENS (3 Mio., Opus-Gegenwert) (E8). Rot nur, wenn der
+ *                                               runs/<heute>/. Zeitbudget RUN_BUDGET_MIN (Standard 130), Bremsen
+ *                                               MAX_CALLS (500) und MAX_TOKENS (3,2 Mio., Opus-Gegenwert) (E8). Rot nur, wenn der
  *                                               Build scheitert; die Ampel rechnet `status`. --neu-lesen liest die
  *                                               Seiten dieser Anbieter ganz neu, auch unveränderte (Plan 0071, E10).
  *   nightly --build-only [--netz <netz>]       Nur Neubau des Bestands (ohne --netz jedes Netzes) aus data/raw und Katalog (gleicher

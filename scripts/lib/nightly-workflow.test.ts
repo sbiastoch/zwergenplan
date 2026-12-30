@@ -50,16 +50,16 @@ const nachtlauf = netz.jobs["nachtlauf"];
 const step = nachtlauf?.steps.find((s) => s.name === "Nachtlauf");
 
 describe("nightly.yml (Plan 0048, E7)", () => {
-  it("timeout-minutes aus der Eingabe, beim Zeitplan (leere Eingabe) 90", () => {
-    expect(nachtlauf?.["timeout-minutes"]).toBe("${{ fromJSON(inputs.timeout || '90') }}");
-    expect(workflow.on.workflow_dispatch.inputs["timeout"]?.default).toBe("90");
+  it("timeout-minutes aus der Eingabe, beim Zeitplan (leere Eingabe) 170", () => {
+    expect(nachtlauf?.["timeout-minutes"]).toBe("${{ fromJSON(inputs.timeout || '170') }}");
+    expect(workflow.on.workflow_dispatch.inputs["timeout"]?.default).toBe("170");
   });
 
   it("budget_min bleibt 40 Minuten unter timeout", () => {
-    expect(step?.env).toMatchObject({ TIMEOUT: "${{ inputs.timeout || '90' }}" });
+    expect(step?.env).toMatchObject({ TIMEOUT: "${{ inputs.timeout || '170' }}" });
     expect(step?.run).toContain("+ 40 > TIMEOUT");
     // budget_min und timeout nur als Zahl in die Arithmetik (Arch-Review m4)
-    expect(step?.run).toContain('[[ "${RUN_BUDGET_MIN:-50}" =~ ^[0-9]+$ && "$TIMEOUT" =~ ^[0-9]+$ ]]');
+    expect(step?.run).toContain('[[ "${RUN_BUDGET_MIN:-130}" =~ ^[0-9]+$ && "$TIMEOUT" =~ ^[0-9]+$ ]]');
   });
 
   it("neu_lesen wird geprüft und weitergegeben (Plan 0071, E10)", () => {
