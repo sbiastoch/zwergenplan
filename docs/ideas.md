@@ -186,6 +186,7 @@ Bewusst zurückgestellt. Wer eine davon angeht, schreibt zuerst einen Plan (`doc
 
 Restpunkte archivierter Pläne (Plan 0027, Etappe 6, Nutzerentscheid 3). Die Einzelheiten stehen jeweils im genannten Abschnitt des Plans in `docs/plans/archiv/`. Die meisten Punkte sind Prüfungen am echten Gerät, die nur der Nutzer machen kann.
 
+- **efa Düsseldorf, zwei Kurse fälschlich „ohne Anmeldung“** (Lauf 52745373606 vom 2026-12-30, `7986rmro`, `1bveed5r`): Der Knopf sagt `nicht-buchbar`, das Modell schließt daraus, dass keine Anmeldung nötig ist. Der Platzstatus stimmt („unbekannt“). Denkbar: `availability.how` der efa berichtigen (die Liste hat keine Ampel, sondern Warenkorb-Knöpfe) und dort sagen, dass „nicht buchbar“ nichts über die Anmeldung aussagt.
 - **Zwei Fälle nach dem unklaren Ort** (Plan 0086, „Noch offen“):
   - Die „Waldentdeckertage“ in der Sager Schweiz (Großenkneten, `w39iwhfp`, `yq6y0m2s`) sind weiter sichtbar. Der `hint` an der Programmseite schließt sie aus, das Modell behielt sie trotzdem, und die Seite nennt keine Anschrift, an der der Code es erkennt. Denkbar wäre, dass der Katalog einen Ort als auswärts nennen kann.
   - `hebammen-johannis` hat noch keine neue Lesung: „Yoga mit Baby“ stünde sonst als laufender Kurs da, obwohl die Seite nur vergangene Starttermine nennt (16.04. und 11.06.2026).
