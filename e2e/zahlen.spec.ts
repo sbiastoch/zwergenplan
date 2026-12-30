@@ -12,6 +12,7 @@ import {
   expectTextFits,
   expectTouchTargets,
   setTextScale,
+  setTextScaleRelayout,
 } from "./mobile-ux.ts";
 import { clsFrom, observeVitals, readVitals } from "./vitals.ts";
 
@@ -47,7 +48,7 @@ test("öffnet direkt im zweiten Reiter", async ({ page }) => {
 
 test("Zählweise, Stadt, Umfang, Wegzeit, Stadtteil und Alter lassen sich wählen", async ({ page }) => {
   await page.goto("zahlen/");
-  await page.getByRole("button", { name: "Termine pro Woche" }).click();
+  await page.getByRole("button", { name: "Termine", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Termine pro Woche je 10.000 Einwohner" })).toBeVisible();
 
   await city(page, "Oldenburg").click();
@@ -69,7 +70,7 @@ test("Zählweise, Stadt, Umfang, Wegzeit, Stadtteil und Alter lassen sich wähle
 
   await page.getByRole("slider", { name: "Alter deines Kindes in Monaten" }).focus();
   await page.keyboard.press("ArrowRight");
-  await expect(page.getByText(/mit 11 Monaten/)).toBeVisible();
+  await expect(page.getByText(/mit 11\sMonaten/)).toBeVisible();
 });
 
 test("Tipp auf die Karte wählt den nächsten Stadtteil, weit daneben nichts", async ({ page }) => {
@@ -149,6 +150,42 @@ for (const [name, hash, stored] of [
     expect(cls, detail).toBeLessThan(0.05);
     expect(foreign).toEqual([]);
   });
+
+test("Telefonbreiten: Tabellen ganz zu sehen, Zahlen im Stadtteil-Kasten nie drei und eine (Plan 0091)", async ({
+  page,
+}) => {
+  const columns = () =>
+    page.locator(".pick .nums").evaluate((e) => getComputedStyle(e).gridTemplateColumns.split(" ").length);
+  await page.goto("zahlen/");
+  for (const width of [320, 360, 390]) {
+    await page.setViewportSize({ width, height: 800 });
+    expect([2, 4], `${width} px`).toContain(await columns());
+  }
+  await page.setViewportSize({ width: 320, height: 800 });
+  await setTextScaleRelayout(page, 2);
+  expect(await columns()).toBe(1);
+  await page.goto("zahlen/#daten");
+  await expect(quality(page)).toBeVisible();
+  await setTextScaleRelayout(page, 1);
+  for (const width of [320, 360, 390]) {
+    await page.setViewportSize({ width, height: 800 });
+    const cut = await page
+      .locator("#p-daten .scroll")
+      .evaluateAll((all) => all.map((e) => e.scrollWidth - e.clientWidth));
+    expect(cut, `${width} px`).toEqual([0, 0]);
+  }
+});
+
+test("schmal: die gespeicherte Stadt ist in der Reihe ganz zu sehen (Plan 0091, F8)", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.addInitScript(() => {
+    localStorage.setItem("zwergenplan.stadt", "oldenburg");
+    localStorage.setItem("zwergenplan.netz", "oldenburg");
+  });
+  await page.goto("zahlen/");
+  await city(page, "Oldenburg").evaluate((e) => window.scrollBy(0, e.getBoundingClientRect().top - 200));
+  await expect(city(page, "Oldenburg")).toBeInViewport({ ratio: 1 });
+});
 
 /** Aufgeklappt, damit die Gates auch die langen Listen darin messen */
 const openLists = (page: Page) =>

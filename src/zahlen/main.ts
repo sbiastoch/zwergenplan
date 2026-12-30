@@ -111,5 +111,6 @@ if (stored !== undefined) {
   if (z.cities.some((c) => c.id === own)) set("city", own);
   // Reihe breiter als das Gerät: die gewählte Stadt zeigen, ohne die Seite selbst zu bewegen
   const button = document.querySelector<HTMLElement>('.city [aria-pressed="true"]');
-  if (button?.parentElement) button.parentElement.scrollLeft = button.offsetLeft - button.parentElement.offsetLeft;
+  const row = button?.parentElement;
+  if (row) row.scrollLeft = button.offsetLeft - row.offsetLeft - Number.parseFloat(getComputedStyle(row).paddingLeft);
 }

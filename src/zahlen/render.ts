@@ -71,7 +71,7 @@ export function average(z: ZahlenFile, of: (c: CityStats) => number | undefined)
   return values.length > 1 ? values.reduce((a, b) => a + b, 0) / values.length : undefined;
 }
 const share = (part: number, of: number) => (of > 0 ? part / of : undefined);
-const averageText = (v: number | undefined) => (v === undefined ? "" : `, Schnitt ${Math.round(100 * v)}&nbsp;%`);
+const averageText = (v: number | undefined) => (v === undefined ? "" : `, Schnitt&nbsp;${Math.round(100 * v)}&nbsp;%`);
 
 /** „22 bis 53 % voll“; unter zehn Angeboten die Zahlen */
 export function placesText(p: Places): string {
@@ -134,9 +134,9 @@ function supply(z: ZahlenFile, o: Choice): string {
   return `<h3>${o.measure === "angebote" ? "Angebote" : "Termine pro Woche"} je 10.000 Einwohner</h3>
 ${bars(list.map((c) => bar(c.name, rate(c), max, oneDigit(rate(c)), mean)))}
 ${mean === undefined ? "" : averageKey(oneDigit(mean))}
-<p class="m">In absoluten Zahlen: ${list.map((c) => `${c.name} ${whole(amount(c, o))}`).join(", ")}.${
+<p class="m">In absoluten Zahlen: ${list.map((c) => `${c.name}&nbsp;${whole(amount(c, o))}`).join(", ")}.${
     least
-      ? ` Das sind Mindestwerte: Zu einigen Kursen nennt niemand das Ende (${open.map((c) => `${c.name} ${c.openEnded}`).join(", ")}).`
+      ? ` Das sind Mindestwerte: Zu einigen Kursen nennt niemand das Ende (${open.map((c) => `${c.name}&nbsp;${c.openEnded}`).join(", ")}).`
       : ""
   }</p>`;
 }
@@ -239,28 +239,44 @@ function districtMap(z: ZahlenFile, o: Choice): string {
   const { points, height } = mapPoints(c);
   const max = Math.max(...c.districts.map((d) => value(d) ?? 0));
   const order = ranked(c, o).flatMap((d) => points.filter((p) => p.district === d));
-  // Namen: zuerst der gewählte, dann die größten, solange Platz ist
+  type Point = (typeof points)[number];
+  /** mit Kontur (zahlen.css, `circle`) */
+  const radius = (p: Point) => (p.district === chosen ? MAP.dot + 5 : MAP.dot + 1);
+  const dotBox = (p: Point): Box => ({ x: p.x - radius(p), y: p.y - radius(p), w: 2 * radius(p), h: 2 * radius(p) });
+  // Namen: zuerst der gewählte, dann die größten, jeder nur, wo er nichts verdeckt
   const boxes: Box[] = [];
   const labels: string[] = [];
   for (const p of [...order.filter((q) => q.district === chosen), ...order.filter((q) => q.district !== chosen)]) {
     if (labels.length >= MAP.labels) break;
-    const isChosen = p.district === chosen;
-    if (!isChosen && !value(p.district)) continue;
+    if (p.district !== chosen && !value(p.district)) continue;
     const w = p.district.name.length * MAP.letter;
-    const sides = [p.x + 12, p.x - 12 - w].map((x): Box => ({ x, y: p.y - 9, w, h: 18 }));
-    const blocked = (b: Box) =>
-      boxes.filter((q) => overlap(b, q)).length * points.length +
-      points.filter((q) => q !== p && overlap(b, { x: q.x - 7, y: q.y - 7, w: 14, h: 14 })).length;
-    const [best] = sides.filter((b) => b.x >= 0 && b.x + b.w <= MAP.width).sort((a, b) => blocked(a) - blocked(b));
-    if (!best || (blocked(best) > 0 && !isChosen)) continue;
-    boxes.push(best);
-    const right = best.x > p.x;
+    const gap = radius(p) + 4;
+    const spots: [Box, string][] = [
+      [{ x: p.x + gap, y: p.y - 9, w, h: 18 }, "start"],
+      [{ x: p.x - gap - w, y: p.y - 9, w, h: 18 }, "end"],
+      [{ x: p.x - w / 2, y: p.y - gap - 15, w, h: 18 }, "middle"],
+      [{ x: p.x - w / 2, y: p.y + gap - 3, w, h: 18 }, "middle"],
+    ];
+    const free = ([b]: [Box, string]) =>
+      b.x >= 0 &&
+      b.x + w <= MAP.width &&
+      b.y >= 0 &&
+      b.y + b.h <= height &&
+      !boxes.some((q) => overlap(b, q)) &&
+      !points.some((q) => q !== p && overlap(b, dotBox(q)));
+    const spot = spots.find(free);
+    if (!spot) continue;
+    const [box, anchor] = spot;
+    boxes.push(box);
+    const x = { start: box.x, middle: p.x, end: box.x + w }[anchor] ?? box.x;
     labels.push(
-      `<text x="${(right ? p.x + 12 : p.x - 12).toFixed(1)}" y="${(p.y + 4.5).toFixed(1)}" text-anchor="${right ? "start" : "end"}">${esc(p.district.name)}</text>`,
+      `<text x="${x.toFixed(1)}" y="${(box.y + 13.5).toFixed(1)}" text-anchor="${anchor}">${esc(p.district.name)}</text>`,
     );
   }
+  // die größten zuletzt, ganz oben der gewählte: Sein Ring ist oft die einzige Markierung
   const dots = [...order]
     .reverse()
+    .sort((a, b) => Number(a.district === chosen) - Number(b.district === chosen))
     .map(({ district, x, y }) => {
       const v = value(district);
       const on = district === chosen;
@@ -283,7 +299,7 @@ function districtRank(z: ZahlenFile, o: Choice): string {
   const items = (of: readonly DistrictStats[]) =>
     bars(of.map((d) => bar(esc(d.name), value(d) ?? 0, max, valueText(value(d)))));
   const top = list.slice(0, 6).filter((d) => value(d));
-  return `<h3>${scopeOf(c, o) === "stadtteil" ? "Die meisten Angebote vor Ort" : `Die meisten Angebote in ${REACH_MINUTES[Number(o.minutes) as 0 | 1 | 2]} Minuten`}</h3>
+  return `<h3>${scopeOf(c, o) === "stadtteil" ? "Die meisten Angebote vor Ort" : `Die meisten Angebote in ${REACH_MINUTES[Number(o.minutes) as 0 | 1 | 2]}&nbsp;Minuten`}</h3>
 ${items(top)}<details><summary>Alle Stadtteile</summary>${items(list)}</details>`;
 }
 
@@ -331,22 +347,28 @@ function age(z: ZahlenFile, o: Choice): string {
   const max = Math.max(1, ...c.ages, ...c.ages.map((_, m) => (mean(m) ?? 0) * known));
   const now = c.ages[o.age] ?? 0;
   const columns = c.ages
-    .map((v, m) => {
-      const at = mean(m);
-      return `<span title="${m} Monate: ${offersText(v)}"><i class="${m === o.age ? "on" : ""}" style="height:${(100 * v) / max}%"></i>${
-        at === undefined ? "" : `<u style="bottom:${(100 * at * known) / max}%"></u>`
-      }</span>`;
-    })
+    .map(
+      (v, m) =>
+        `<span title="${m} Monate: ${offersText(v)}">${v > 0 ? `<i class="${m === o.age ? "on" : ""}" style="height:${(100 * v) / max}%"></i>` : ""}</span>`,
+    )
     .join("");
+  // Stufenlinie über den Säulen, zweimal gezeichnet: Der Saum trennt sie auch von der gewählten Säule
+  const steps = c.ages.flatMap((_, m) => {
+    const at = mean(m);
+    return at === undefined ? [] : [`${(100 - (100 * at * known) / max).toFixed(1)}H${m + 1}`];
+  });
+  const path = `<path d="M0 ${steps.join("V")}"/>`;
+  const line =
+    steps.length > 0 ? `<svg viewBox="0 0 ${MAX_AGE + 1} 100" preserveAspectRatio="none">${path}${path}</svg>` : "";
   const missing = of - known;
-  return `<p><b class="big">${whole(now)}</b> ${now === 1 ? "Angebot" : "Angebote"} in ${c.name} ${now === 1 ? "passt" : "passen"} mit ${o.age} ${o.age === 1 ? "Monat" : "Monaten"}${
+  return `<p><b class="big">${whole(now)}</b> ${now === 1 ? "Angebot" : "Angebote"} in ${c.name} ${now === 1 ? "passt" : "passen"} mit ${o.age}&nbsp;${o.age === 1 ? "Monat" : "Monaten"}${
     known >= MIN_SHARE
       ? `<br><span class="m">${percent(now, known)}&nbsp;% der Angebote mit Altersangabe${averageText(mean(o.age))}</span>`
       : ""
   }</p>
-<div class="ages" aria-hidden="true">${columns}</div>
+<div class="ages" aria-hidden="true">${columns}${line}</div>
 <div class="axis" aria-hidden="true">${[0, 6, 12, 18, 24, 30, 36].map((m) => `<span style="left:${(100 * (m + 0.5)) / (MAX_AGE + 1)}%">${m}</span>`).join("")}</div>
-${missing > 0 ? `<p class="m">${missing === 1 ? "Ein weiteres Angebot nennt" : `${whole(missing)} weitere Angebote nennen`} kein Alter.</p>` : ""}`;
+${line ? '<p class="key m" aria-hidden="true"><span><i class="dash"></i>Schnitt aller Städte</span></p>' : ""}${missing > 0 ? `<p class="m">${missing === 1 ? "Ein weiteres Angebot nennt" : `${whole(missing)} weitere Angebote nennen`} kein Alter.</p>` : ""}`;
 }
 
 function topics(z: ZahlenFile, o: Choice): string {
@@ -358,7 +380,7 @@ ${[...c.topics]
   .sort((a, b) => b.offers - a.offers)
   .map(
     (t) =>
-      `<div class="item"><p class="line"><b>${esc(t.label)}</b><b>${offersText(t.offers)}${t.places.n >= MIN_SHARE ? `, ${placesText(t.places)}` : ""}</b></p>${stack(t.places, t.offers - t.places.n, (100 * t.offers) / max)}<p class="m">${percent(t.offers, c.offers)}&nbsp;% aller Angebote${averageText(average(z, (x) => share(of(x, t.label), x.offers)))}</p></div>`,
+      `<div class="item"><p class="line"><b>${esc(t.label)}</b>${t.places.n >= MIN_SHARE ? `<b>${placesText(t.places)}</b>` : ""}</p>${stack(t.places, t.offers - t.places.n, (100 * t.offers) / max)}<p class="m">${offersText(t.offers)}, ${percent(t.offers, c.offers)}&nbsp;% aller${averageText(average(z, (x) => share(of(x, t.label), x.offers)))}</p></div>`,
   )
   .join("")}`;
 }
@@ -366,7 +388,7 @@ ${[...c.topics]
 function free(z: ZahlenFile, o: Choice): string {
   const c = cityOf(z, o.city);
   const item = (label: string, of: (x: CityStats) => number) =>
-    `<li><b>${whole(of(c))}</b> ${label}<br>${percent(of(c), c.offers)}&nbsp;%${averageText(average(z, (x) => share(of(x), x.offers)))}</li>`;
+    `<li><b>${whole(of(c))}</b> <span>${label}<br>${percent(of(c), c.offers)}&nbsp;%${averageText(average(z, (x) => share(of(x), x.offers)))}</span></li>`;
   return `<h2>Spontan und kostenlos in ${c.name}</h2><ul class="nums three">${item("kostenlos", (x) => x.free)}${item(
     "ohne Anmeldung",
     (x) => x.withoutRegistration,
@@ -391,7 +413,7 @@ function lever({ lever: l }: ZahlenFile): string {
 <p>In ${l.city} ist bei ${l.cityUnknown} Angeboten unbekannt, ob Plätze frei sind. ${l.unknown} davon gehören zu: ${name}.</p>
 <p>Wäre der Status dort bekannt, würde die Spanne für ganz ${l.city} von ${before} auf ${after} Prozentpunkte schrumpfen.</p></div><div>
 <div class="item"><p class="line"><b>Heute</b><b>${placesText(l.places)}</b></p>${stack(l.places)}</div>
-<div class="item"><p class="line"><b>Mit bekanntem Status</b><b>noch ${after}&nbsp;% unbekannt</b></p><div class="stack" aria-hidden="true">${parts
+<div class="item"><p class="line"><b>Dann</b><b>${after}&nbsp;% unbekannt</b></p><div class="stack" aria-hidden="true">${parts
     .filter(([, n]) => n > 0)
     .map(([t, n]) => `<i class="${t}" style="flex:${n} 0 0"></i>`)
     .join("")}</div></div>
@@ -399,42 +421,51 @@ function lever({ lever: l }: ZahlenFile): string {
 }
 
 const KNOWN: [string, keyof CityStats["known"]][] = [
-  ["Freie Plätze", "places"],
+  ["Plätze", "places"],
   ["Alter", "age"],
   ["Preis", "price"],
-  ["Kursende", "end"],
+  ["Ende", "end"],
   ["Lage", "location"],
 ];
-/** Tabelle je Stadt; auf schmalen Geräten scrollt sie in ihrem Rahmen */
-const cityTable = (z: ZahlenFile, label: string, rows: string, extra = "") =>
-  `<div class="scroll" role="region" aria-label="${label}" tabindex="0"><table class="cells"><thead><tr><td></td>${z.cities
-    .map((c) => `<th scope="col">${c.name}</th>`)
-    .join("")}${extra}</tr></thead><tbody>${rows}</tbody></table></div>`;
+/** Eine Zeile je Stadt: Neue Städte verlängern die Tabelle, breiter wird sie nicht (Plan 0091). Der Rahmen scrollt nur bei großer Schrift */
+const cityTable = (
+  z: ZahlenFile,
+  label: string,
+  heads: readonly string[],
+  cells: (c: CityStats) => string,
+  last = "",
+) =>
+  `<div class="scroll" role="region" aria-label="${label}" tabindex="0"><table class="cells"><thead><tr><td></td>${heads
+    .map((h) => `<th scope="col" style="width:${Math.round(78 / heads.length)}%">${h}</th>`)
+    .join(
+      "",
+    )}</tr></thead><tbody>${z.cities.map((c) => `<tr><th scope="row">${c.name}</th>${cells(c)}</tr>`).join("")}${last}</tbody></table></div>`;
 
 function known(z: ZahlenFile): string {
-  const several = z.cities.length > 1;
   const cell = (k: Known) => {
     if (k.of === 0) return "<td>–</td>";
     const p = knownPercent(k);
-    return `<td class="s${Math.max(1, Math.ceil(p / 20))}" title="${k.known} von ${k.of}">${p}&nbsp;%</td>`;
+    return `<td class="s${Math.max(1, Math.ceil(p / 20))}" title="${k.known} von ${k.of}">${p}</td>`;
   };
-  const rows = KNOWN.map(([label, key]) => {
+  const means = KNOWN.map(([, key]) => {
     const mean = average(z, (c) => share(c.known[key].known, c.known[key].of));
-    return `<tr><th scope="row">${label}</th>${z.cities.map((c) => cell(c.known[key])).join("")}${
-      several
-        ? `<td>${mean === undefined ? "–" : `${Math.min(Math.round(100 * mean), mean < 1 ? 99 : 100)}&nbsp;%`}</td>`
-        : ""
-    }</tr>`;
+    return `<td>${mean === undefined ? "–" : `${Math.min(Math.round(100 * mean), mean < 1 ? 99 : 100)}`}</td>`;
   }).join("");
-  return `<section><h2>Welche Angaben sind bekannt?</h2><p class="m">Anteil der Angebote, bei denen die Angabe vorliegt. Je stärker sich die Farbe vom Hintergrund abhebt, desto vollständiger.</p>
-${cityTable(z, "Bekannte Angaben je Stadt", rows, several ? '<th scope="col"><abbr title="Schnitt aller Städte">Ø</abbr></th>' : "")}
-<p class="m">Freie Plätze: nur Angebote mit Anmeldung. Preis: nur kostenpflichtige. Kursende: nur Kurse.${several ? " Ø: Schnitt aller Städte." : ""}</p></section>`;
+  return `<section><h2>Welche Angaben sind bekannt?</h2><p class="m">Bei wie viel Prozent der Angebote die Angabe vorliegt. Je stärker sich die Farbe vom Hintergrund abhebt, desto vollständiger.</p>
+${cityTable(
+  z,
+  "Bekannte Angaben je Stadt",
+  KNOWN.map(([head]) => head),
+  (c) => KNOWN.map(([, key]) => cell(c.known[key])).join(""),
+  z.cities.length > 1 ? `<tr><th scope="row">Schnitt</th>${means}</tr>` : "",
+)}
+<p class="m">Plätze: ob welche frei sind, nur Angebote mit Anmeldung. Preis: nur kostenpflichtige. Ende: Kursende, nur Kurse.</p></section>`;
 }
 
 const SHOWN: Record<Gap["shown"], string> = {
-  ja: "zeigt Plätze",
-  teilweise: "zeigt teilweise",
-  nein: "zeigt keine",
+  ja: "zeigt&nbsp;Plätze",
+  teilweise: "zeigt&nbsp;teilweise",
+  nein: "zeigt&nbsp;keine",
   unbekannt: "ungeprüft",
 };
 function gaps(z: ZahlenFile): string {
@@ -475,16 +506,10 @@ const REASONS: Record<EmptyReason, string> = {
   "nichts-gefunden": "derzeit nichts gefunden",
 };
 function catalog(z: ZahlenFile): string {
-  const row = (label: string, of: (c: CityStats) => number) =>
-    `<tr><th scope="row">${label}</th>${z.cities.map((c) => `<td>${whole(of(c))}</td>`).join("")}</tr>`;
   const empty = z.cities.filter((c) => c.empty.length > 0);
   return `<section><h2>Anbieter im Katalog</h2>
-${cityTable(
-  z,
-  "Anbieter je Stadt",
-  row("im Katalog", (c) => c.providers) +
-    row("mit Angeboten", (c) => c.activeProviders) +
-    row("Eintrag älter als 60 Tage", (c) => c.oldEntries),
+${cityTable(z, "Anbieter je Stadt", ["im Katalog", "mit Angeboten", "Eintrag älter als 60&nbsp;Tage"], (c) =>
+  [c.providers, c.activeProviders, c.oldEntries].map((n) => `<td>${whole(n)}</td>`).join(""),
 )}
 ${
   empty.length === 0
@@ -553,10 +578,10 @@ export function page(z: ZahlenFile, o: Choice, base: string): string {
 <div class="row tabs" role="tablist" aria-label="Bereich"><button type="button" role="tab" id="t-eltern" aria-controls="p-eltern" aria-selected="true">Für Eltern</button><button type="button" role="tab" id="t-daten" aria-controls="p-daten" aria-selected="false" tabindex="-1">Wie gut sind die Daten?</button></div></header>
 <main>
 <div id="p-eltern" role="tabpanel" aria-labelledby="t-eltern">
-<section><h2>Angebot und Nachfrage</h2><div class="two"><div>${buttons("Was zählen", "measure", o, [
+<section><h2>Angebot und Nachfrage</h2>${buttons("Was zählen", "measure", o, [
     ["angebote", "Angebote"],
-    ["termine", "Termine pro Woche"],
-  ])}${part("supply")}</div><div>${demand(z)}</div></div></section>
+    ["termine", "Termine"],
+  ])}${part("supply")}${demand(z)}</section>
 <div class="city">${buttons("Stadt", "city", o, cities)}</div>
 <section>${part("districtLead")}
 ${buttons(
@@ -578,9 +603,7 @@ ${buttons(
 )}
 <div class="two"><div class="map">${part("districtMap")}</div><div><p class="choice"><label for="district">Dein Stadtteil</label><br><select id="district" autocomplete="off" data-part="districtSelect">${districtSelect(z, o)}</select></p><div class="pick" aria-live="polite" data-part="districtPick">${districtPick(z, o)}</div>${part("districtRank")}</div></div>
 <p class="m" data-part="districtNote">${districtNote(z, o)}</p></section>
-<div class="two">${part("heat", "section")}<section><h2>Was passt zum Alter?</h2><div aria-live="polite" data-part="age">${age(z, o)}</div><p class="choice"><label for="age">Alter deines Kindes in Monaten</label><input type="range" id="age" autocomplete="off" min="0" max="${MAX_AGE}" value="${o.age}"></p>${
-    z.cities.length > 1 ? '<p class="key m"><span><i class="dash"></i>Schnitt aller Städte</span></p>' : ""
-  }</section></div>
+<div class="two">${part("heat", "section")}<section><h2>Was passt zum Alter?</h2><div aria-live="polite" data-part="age">${age(z, o)}</div><p class="choice"><label for="age">Alter deines Kindes in Monaten</label><input type="range" id="age" autocomplete="off" min="0" max="${MAX_AGE}" value="${o.age}"></p></section></div>
 ${part("topics", "section")}
 ${part("free", "section")}
 </div>

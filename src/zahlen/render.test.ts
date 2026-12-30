@@ -133,6 +133,88 @@ describe("Stadtteile", () => {
   });
 });
 
+describe("Karte: Namen verdecken nichts (Plan 0091, F2)", () => {
+  /** Kästen der Namen aus dem SVG, Breite wie in render.ts geschätzt */
+  const labelsOf = (svg: string) =>
+    [...svg.matchAll(/<text x="([\d.-]+)" y="([\d.-]+)" text-anchor="(\w+)">([^<]+)</g)].map(
+      ([, x, y, anchor, name]) => {
+        const w = (name ?? "").length * 7.4;
+        const left = Number(x) - (anchor === "start" ? 0 : anchor === "end" ? w : w / 2);
+        return { name, left, right: left + w, top: Number(y) - 13.5, bottom: Number(y) + 4.5 };
+      },
+    );
+  const dotsOf = (svg: string) =>
+    [...svg.matchAll(/<circle cx="([\d.]+)" cy="([\d.]+)" r="(\d+)"/g)].map((m) => ({
+      x: Number(m[1]),
+      y: Number(m[2]),
+      // mit halber Kontur (zahlen.css): gewählt 3,5, sonst 1,5
+      r: Number(m[3]) + (Number(m[3]) > 7 ? 1.75 : 0.75),
+    }));
+  const grid = (n: number, gap: number) =>
+    Array.from({ length: n * n }, (_, i) => ({
+      name: `Stadtteil ${i}`,
+      lat: 49.4 + gap * Math.floor(i / n),
+      lon: 11 + gap * (i % n),
+      here: i + 1,
+    }));
+  it.each([
+    ["locker", grid(3, 0.05), "Stadtteil 4"],
+    ["gewählt am oberen Rand", grid(3, 0.05), "Stadtteil 7"],
+    ["gewählt am unteren Rand", grid(3, 0.05), "Stadtteil 1"],
+    ["dicht", grid(9, 0.01), "Stadtteil 40"],
+  ])("%s", (_, districts, district) => {
+    const z = file([{ ...CITY, districts }]);
+    const svg = PARTS.districtMap(z, choose(z, { district }));
+    const height = Number(svg.match(/viewBox="0 0 300 (\d+)"/)?.[1]);
+    const labels = labelsOf(svg);
+    // im dichten Feld ist um den gewählten kein Platz
+    expect(labels.some((l) => l.name === district)).toBe(districts.length === 9);
+    expect(svg.match(/<circle[^>]*>/g)?.at(-1)).toContain(' on"');
+    for (const l of labels) {
+      expect(l.left).toBeGreaterThanOrEqual(-0.1);
+      expect(l.right).toBeLessThanOrEqual(300.1);
+      expect(l.top).toBeGreaterThanOrEqual(-0.1);
+      expect(l.bottom).toBeLessThanOrEqual(height + 0.1);
+      for (const d of dotsOf(svg)) {
+        const apart = l.right <= d.x - d.r || l.left >= d.x + d.r || l.bottom <= d.y - d.r || l.top >= d.y + d.r;
+        expect(apart, `${l.name} auf Punkt ${d.x}/${d.y}`).toBe(true);
+      }
+    }
+  });
+});
+
+describe("Altersdiagramm und Themen (Plan 0091)", () => {
+  const two = file([CITY, OTHER]);
+  const one = file([CITY]);
+  it("Schnitt als eine Stufenlinie mit Saum, erst ab zwei Städten (F5)", () => {
+    const html = PARTS.age(two, choose(two));
+    const paths = [...html.matchAll(/<path d="([^"]+)"/g)].map((m) => m[1] ?? "");
+    expect(paths).toHaveLength(2);
+    expect(paths[0]).toBe(paths[1]);
+    expect(paths[0]?.match(/H/g)).toHaveLength(37);
+    expect(paths[0]).toMatch(/H37$/);
+    expect(html).toContain("Schnitt aller Städte");
+    expect(PARTS.age(one, choose(one))).not.toMatch(/<svg|Schnitt/);
+  });
+  it("Zahl der Angebote unter dem Balken, Spanne erst ab zehn mit Anmeldung (F6)", () => {
+    const html = PARTS.topics(two, choose(two));
+    expect(html).toContain("20 Angebote, 100&nbsp;% aller");
+    expect(html).toContain("<b>20 bis 70&nbsp;% voll</b>");
+    const few = file([{ ...CITY, topics: [{ label: "Wasser", offers: 9, places: places(1, 2, 6) }] }]);
+    expect(PARTS.topics(few, choose(few))).toContain("9 Angebote, 45&nbsp;% aller");
+    expect(PARTS.topics(few, choose(few))).not.toContain("voll");
+  });
+});
+
+describe("Tabellen je Stadt (Plan 0091, F1)", () => {
+  it("eine Zeile je Stadt, der Schnitt erst ab zwei", () => {
+    const rows = (z: ZahlenFile) => [...page(z, choose(z), "/").matchAll(/<th scope="row">([^<]+)</g)].map((m) => m[1]);
+    const days = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+    expect(rows(file([CITY]))).toEqual([...days, "Nürnberg", "Nürnberg"]);
+    expect(rows(file([CITY, OTHER]))).toEqual([...days, "Nürnberg", "Fürth", "Schnitt", "Nürnberg", "Fürth"]);
+  });
+});
+
 describe("Datenqualität (E5)", () => {
   it("nennt den Hebel nur, wenn es einen gibt", () => {
     const lever = {
