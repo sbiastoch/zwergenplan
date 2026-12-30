@@ -14,10 +14,8 @@ import {
   isGated,
   isReread,
   mergeUnitStates,
-  migrate,
   NO_INPUT_MODEL,
   needsStrongRetry,
-  offerUnits,
   planRefresh,
   type RefreshContext,
   readingOf,
@@ -28,7 +26,7 @@ import { candidateSeries, icalSeries } from "./series.ts";
 import { rawEvent, TEST_PAGE } from "./test-events.ts";
 import { KANDIDATEN } from "./units.ts";
 
-const { providers, file } = loadFixtures();
+const { providers } = loadFixtures();
 const provider: Anbieter = (() => {
   const p = providers.find((x) => x.id === "familientreff-beispiel");
   if (p?.role !== "anbieter") throw new Error("Fixture familientreff-beispiel fehlt");
@@ -890,11 +888,6 @@ describe("ID-Gate: wann geprüft wird (ADR 0041; Plan 0071, E10)", () => {
     expect(isReread(raw(), next({ reread: true }))).toBe(true);
   });
 
-  it("eine andere Abrufart ist eine andere Fassung; ohne Angabe gilt die des Nachtlaufs (Arch-Review 2, M2)", () => {
-    expect(isGated(raw(), next({ fetched: changed, abruf: "neu" }))).toBe(false);
-    expect(isGated(raw(), next({ fetched: changed, abruf: "alt" }))).toBe(true);
-  });
-
   it("auch wenn Code entscheidet, trägt der neue Stand die Fassung dieses Laufs", () => {
     const shorter = nextOf(run(ctx({ fetched: page(["Treff 1", "Treff 2", "Treff 3"]), keyParts: NEW_PROMPT })));
     expect(isGated(raw(), shorter)).toBe(true);
@@ -995,11 +988,6 @@ describe("ID-Gate: halten und erneut vorlegen (Plan 0049, Nachtrag 2, B4)", () =
 });
 
 describe("Ergebnis je Anbieter", () => {
-  it("offerUnits zählt die Angebote eines Anbieters", () => {
-    expect(offerUnits(file.offers, "familientreff-beispiel")).toBe(4);
-    expect(offerUnits(file.offers, "gibt-es-nicht")).toBe(0);
-  });
-
   it("summarize: ein Anbieter scheitert nur ganz, einzelne Seiten sind teilausfall", () => {
     expect(summarize(["ausgefallen", "ausgefallen"])).toBe("ausgefallen");
     expect(summarize(["ausgefallen", "entfernt"])).toBe("fehler");
@@ -1011,23 +999,5 @@ describe("Ergebnis je Anbieter", () => {
     expect(summarize(["leer", "entfallen", "unveraendert"])).toBe("entfallen");
     expect(summarize(["unveraendert", "offen"])).toBe("offen");
     expect(summarize(["unveraendert"])).toBe("unveraendert");
-  });
-
-  it("migrate: nur, wenn alle Einheiten ein Ergebnis haben und kein Einbruch vorliegt (E7)", () => {
-    const u = (id: string, result: "extrahiert" | "leer" | "ausgefallen", n: number) => ({
-      id,
-      result,
-      events: events(names(n)),
-    });
-    const old = 6;
-    expect(migrate({ old, units: [u("a", "extrahiert", 3), u("b", "leer", 0)], today: TODAY })).toEqual({ ok: true });
-    expect(migrate({ old, units: [u("a", "extrahiert", 4), u("b", "ausgefallen", 0)], today: TODAY })).toEqual({
-      ok: false,
-      reason: "ohne gültiges Ergebnis: b (ausgefallen)",
-    });
-    expect(migrate({ old, units: [u("a", "extrahiert", 2)], today: TODAY })).toEqual({
-      ok: false,
-      reason: "Einbruch (6 → 2 Angebote)",
-    });
   });
 });

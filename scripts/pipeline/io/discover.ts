@@ -288,14 +288,6 @@ const reasonOf = (e: unknown) => (e instanceof Error ? e.message.split("\n")[0] 
 /** Geocoder gesperrt oder gedrosselt (Nominatim): Klärfall, nicht verwerfen; der Lauf fragt nicht weiter (E7.5) */
 const GEOCODER_BLOCKED = /HTTP (403|429)/;
 
-/**
- * Fehler in den Argumenten des Entdeckens vor jedem Abruf: Der Seitenfinder ruft nur mit robots.txt ab (ADR 0033,
- * Punkt 1); ohne diese Prüfung fiele `--abruf alt` erst je Kandidat auf (Arch-Review S3, Minor 5).
- */
-export function discoverArgsError(a: { abruf: string }): string | undefined {
-  return a.abruf === "neu" ? undefined : "discover ruft nur mit robots.txt ab (--abruf neu, ADR 0033, Punkt 1)";
-}
-
 export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
   const started = performance.now();
   const elapsedMin = () => (performance.now() - started) / 60_000;

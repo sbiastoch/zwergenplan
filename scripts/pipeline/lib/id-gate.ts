@@ -13,7 +13,7 @@ import type { MergedAnbieter } from "../../../src/domain/found-venues.ts";
 import type { Offer, OffersFile } from "../../../src/domain/schema.ts";
 import { berlinIsoDate, fromBerlinLocal } from "../../../src/domain/time.ts";
 import type { Decision, FreshEvent, JudgeInput, LostOffer } from "./judge.ts";
-import { expansionWindow, isV2, type ProviderRaw, type RawEvent, type UnitState } from "./raw.ts";
+import { expansionWindow, type ProviderRaw, type RawEvent, type UnitState } from "./raw.ts";
 import { isGated, isReread, mergeUnitStates } from "./refresh.ts";
 import { type ExpandWindow, expandSchedule } from "./schedule.ts";
 import { similarTitle } from "./similar.ts";
@@ -34,7 +34,7 @@ function unitsWhere(prev: Raws, next: Raws, test: typeof isGated): Map<string, S
   const out = new Map<string, Set<string>>();
   for (const [id, n] of Object.entries(next).sort(([a], [b]) => a.localeCompare(b))) {
     const p = prev[id];
-    if (!p || !isV2(p) || !isV2(n)) continue;
+    if (!p) continue;
     const units = Object.entries(n.units)
       .filter(([u, state]) => test(p.units[u], state))
       .map(([u]) => u);
@@ -53,7 +53,7 @@ export function heldBack(
   for (const [id, units] of gated) {
     const p = prev[id];
     const n = next[id];
-    if (p && n && isV2(p) && isV2(n)) out[id] = mergeUnitStates(p, n, units);
+    if (p && n) out[id] = mergeUnitStates(p, n, units);
   }
   return out;
 }

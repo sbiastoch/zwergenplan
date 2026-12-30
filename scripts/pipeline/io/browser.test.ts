@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { browserSession, checkLanding } from "./browser.ts";
-import { setAbruf, setKnownBans } from "./http.ts";
+import { resetHttp, setKnownBans } from "./http.ts";
 import { drive, manualClock } from "./manual-clock.ts";
 
 describe("checkLanding (Plan 0048, E8; Abweichung in S3)", () => {
@@ -21,13 +21,13 @@ describe("checkLanding (Plan 0048, E8; Abweichung in S3)", () => {
 
 describe("browserSession: Laden im Platz des Taktgebers (Plan 0063, E2, Test 21)", () => {
   afterEach(() => {
-    setAbruf("alt");
+    resetHttp();
     vi.unstubAllGlobals();
   });
 
   it("robots.txt nicht zu lesen und Seite 503: scheitert mit beiden Gründen (ADR 0060)", async () => {
     const m = manualClock();
-    setAbruf("neu", m.clock);
+    resetHttp(m.clock);
     setKnownBans([]);
     const url = "https://b.example/kurse";
     vi.stubGlobal("fetch", async (u: string) => new Response("", { status: u.endsWith("/robots.txt") ? 503 : 200 }));
@@ -52,7 +52,8 @@ describe("browserSession: Laden im Platz des Taktgebers (Plan 0063, E2, Test 21)
   });
 
   it("goto und content laufen innerhalb von slot, für das Ziel; der Kontext schließt danach", async () => {
-    setAbruf("alt");
+    // robots.txt gibt es nicht (404): alles erlaubt; die Vorab-Auflösung endet auf der Seite selbst
+    vi.stubGlobal("fetch", async (u: string) => new Response("", { status: u.endsWith("/robots.txt") ? 404 : 200 }));
     const events: string[] = [];
     const page = {
       goto: async (url: string) => {

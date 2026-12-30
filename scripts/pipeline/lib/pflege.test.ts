@@ -34,7 +34,7 @@ import {
   termineHints,
   withCandidate,
 } from "./pflege.ts";
-import { type ProviderRaw, type ProviderRawV2, RawEvent, type UnitState } from "./raw.ts";
+import { type ProviderRaw, RawEvent, type UnitState } from "./raw.ts";
 import { similarTitle } from "./similar.ts";
 
 const TODAY = "2026-10-06";
@@ -81,6 +81,7 @@ const event = (over: Partial<RawEvent> = {}): RawEvent =>
     venueId: VENUE,
     title: "Offener Krabbeltreff",
     summary: "Spielen und Austausch für Familien mit Babys.",
+    category: "krabbel-spielgruppen",
     topics: ["krabbelgruppe"],
     format: "regelmaessig",
     registration: "ohne-anmeldung",
@@ -102,6 +103,7 @@ const event = (over: Partial<RawEvent> = {}): RawEvent =>
 const babymassage = (sourceUrl = URL_C) =>
   event({
     title: "Babymassage am Freitag",
+    category: "babykurse",
     topics: ["babymassage"],
     registration: "mit-anmeldung",
     sourceUrl,
@@ -126,7 +128,7 @@ const unit = (events: RawEvent[], over: Partial<UnitState> = {}): UnitState => (
   changedAt: NOW,
   ...over,
 });
-const raw = (units: Record<string, UnitState>): ProviderRawV2 => ({ version: 2, units });
+const raw = (units: Record<string, UnitState>): ProviderRaw => ({ version: 2, units });
 /** Einheit, deren Seite seit `since` dauerhaft scheitert (Plan 0048, E8) */
 const failing = (events: RawEvent[], since: string): UnitState =>
   unit(events, {

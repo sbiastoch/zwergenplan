@@ -6,7 +6,7 @@ import { type TempRepo, tempRepo } from "../../lib/temp-repo.ts";
 import { type DiscoverState, emptyState } from "../lib/discover-state.ts";
 import { budgetStateMessage } from "../lib/katalog-budget.ts";
 import { berichtetAusCommits } from "../lib/pflege.ts";
-import type { ProviderRawV2, UnitState } from "../lib/raw.ts";
+import type { ProviderRaw, UnitState } from "../lib/raw.ts";
 import { type BudgetRunner, katalogBudget } from "./katalog-budget.ts";
 import { restateVerworfen } from "./pflege.ts";
 
@@ -34,7 +34,7 @@ const unit = (title: string): UnitState => ({
   checkedAt: NOW,
   changedAt: NOW,
 });
-const rawOf = (units: Record<string, UnitState>): ProviderRawV2 => ({ version: 2, units });
+const rawOf = (units: Record<string, UnitState>): ProviderRaw => ({ version: 2, units });
 const json = (v: unknown) => `${JSON.stringify(v, null, 1)}\n`;
 const seite = (ergebnis: "anhaengen" | "deckungsgleich") => ({
   url: NEW,

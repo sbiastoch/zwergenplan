@@ -19,7 +19,7 @@ import {
   simulateNight,
   withCandidate,
 } from "./pflege.ts";
-import { isV2, type ProviderRaw } from "./raw.ts";
+import type { ProviderRaw } from "./raw.ts";
 import {
   type CrawlFetch,
   crawlScope,
@@ -119,7 +119,7 @@ export function samplePool(o: {
   for (const p of o.catalog) {
     if (!eligible(p)) continue;
     const raw = o.raws[p.id];
-    const units = raw && isV2(raw) ? raw.units : {};
+    const units = raw ? raw.units : {};
     for (const [i, g] of p.programme.entries()) {
       if (!measurable(p, i, o.catalog)) continue;
       const einheit = unitIdOf(g);

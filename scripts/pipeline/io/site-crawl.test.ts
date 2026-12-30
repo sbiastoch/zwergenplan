@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { Provider } from "../../../src/domain/schema.ts";
 import { crawlScope, exploreSite } from "../lib/site-crawl.ts";
 import type { Clock } from "./clock.ts";
-import { crawlDelayStats, robotsCached, setAbruf, setKnownBans } from "./http.ts";
+import { crawlDelayStats, resetHttp, robotsCached, setKnownBans } from "./http.ts";
 import { drive, manualClock } from "./manual-clock.ts";
 import { crawlFetcher, HOST_GAP_MS, hostQueue } from "./site-crawl.ts";
 
@@ -44,7 +44,7 @@ const html = (body: string) => () =>
   new Response(`<html><body>${body}</body></html>`, { status: 200, headers: { "content-type": "text/html" } });
 
 beforeEach(() => setKnownBans([]));
-afterEach(() => setAbruf("alt"));
+afterEach(() => resetHttp());
 
 describe("hostQueue (Plan 0049, Ziel 4)", () => {
   it("höchstens ein Abruf je Sekunde und Host, über zwei Anbieter hinweg; andere Hosts warten nicht", async () => {
@@ -73,7 +73,7 @@ describe("crawlFetcher", () => {
   });
 
   it("robots.txt sperrt: gesperrt, die Seite wird nicht abgerufen", async () => {
-    setAbruf("neu");
+    resetHttp();
     const f = fakeFetch({
       "https://s.de/robots.txt": () => new Response("User-agent: *\nDisallow: /intern/\n", { status: 200 }),
       "https://s.de/": html('<a href="/intern/kurse">Kurse</a>'),
@@ -88,15 +88,8 @@ describe("crawlFetcher", () => {
     expect(f.log).not.toContain("https://s.de/intern/kurse");
   });
 
-  it("ohne robots.txt (setAbruf alt): Fehler", () => {
-    const p = provider("s", "https://s.de/");
-    expect(() => crawlFetcher(crawlScope(p, [p]), { queue: hostQueue(fakeClock()), browser: browser([]) })).toThrow(
-      /robots/,
-    );
-  });
-
   it("PDF über pdftotext, Bot-Schutz auf der eigenen Website ohne Browser, Browser nur mit Restbudget", async () => {
-    setAbruf("neu");
+    resetHttp();
     const f = fakeFetch({
       "https://s.de/robots.txt": () => new Response("", { status: 404 }),
       "https://s.de/p.pdf": () => new Response("%PDF", { status: 200, headers: { "content-type": "application/pdf" } }),
@@ -128,7 +121,7 @@ describe("crawlFetcher", () => {
   });
 
   it("403 auf einem Plattform-Widget: einmal Browser, zählt zu den Abrufen; Weiterleitung zählt mit", async () => {
-    setAbruf("neu");
+    resetHttp();
     const calls: string[] = [];
     const f = fakeFetch({
       "https://s.de/": html('<iframe src="https://www.eversports.de/w/s"></iframe><a href="/alt">Kurse</a>'),
@@ -154,7 +147,7 @@ describe("crawlFetcher", () => {
   });
 
   it("Browser: Kennung ist das Ziel der HTTP-Weiterleitungen, nicht die per Skript umgeschriebene Adresse", async () => {
-    setAbruf("neu");
+    resetHttp();
     const f = fakeFetch({
       "https://www.eversports.de/w/s?id=1": () =>
         new Response("nein", { status: 403, headers: { "content-type": "text/html" } }),
@@ -178,7 +171,7 @@ describe("crawlFetcher", () => {
   });
 
   it("Zeitgrenze, Wiederholungen und Abbruch als Option (Arch-Review S3, Minor 4)", async () => {
-    setAbruf("neu");
+    resetHttp();
     const signals: Array<AbortSignal | null | undefined> = [];
     const log: string[] = [];
     const impl = (async (input: string | URL | Request, init?: RequestInit) => {
@@ -217,7 +210,7 @@ describe("crawlFetcher: Vorprüfung mit robots.txt (Plan 0049, Nachtrag 4, A)", 
   const robots = (txt: string) => () => new Response(txt, { status: 200, headers: { "content-type": "text/plain" } });
 
   it("gesperrt vor dem ersten Abruf: kein Seitenabruf, Kosten 0; gesperrt am Weiterleitungsziel: Kosten der Weiterleitung (Nachtrag 4, A)", async () => {
-    setAbruf("neu");
+    resetHttp();
     const f = fakeFetch({
       "https://s.de/robots.txt": robots("User-agent: *\nDisallow: /intern/\n"),
       "https://s.de/alt": () => new Response(null, { status: 301, headers: { location: "https://s.de/intern/neu" } }),
@@ -240,7 +233,7 @@ describe("crawlFetcher: Vorprüfung mit robots.txt (Plan 0049, Nachtrag 4, A)", 
   });
 
   it("20 gesperrte Seiten eines Hosts warten nicht (Nachtrag 4, A, Fake-Uhr)", async () => {
-    setAbruf("neu");
+    resetHttp();
     const clock = fakeClock();
     const f = fakeFetch({ "https://z.de/robots.txt": robots("User-agent: *\nDisallow: /intern/\n") });
     const p = provider("z", "https://z.de/");
@@ -255,13 +248,13 @@ describe("crawlFetcher: Vorprüfung mit robots.txt (Plan 0049, Nachtrag 4, A)", 
     // nur die erste Vorprüfung (lädt die robots.txt) geht durch die Warteschlange; danach vergeht keine Zeit
     expect(queued).toEqual(["https://z.de/intern/0"]);
     expect(clock.t).toBe(0);
-    setAbruf("neu");
+    resetHttp();
     await one("https://z.de/intern/x");
     expect(queued).toEqual(["https://z.de/intern/0", "https://z.de/intern/x"]);
   });
 
   it("Abbruch während der Vorprüfung: abgebrochen statt robots.txt unerreichbar, der Ladefehler bleibt nicht im Cache (Arch-Review D1, Minor 1)", async () => {
-    setAbruf("neu");
+    resetHttp();
     const controller = new AbortController();
     const log: string[] = [];
     const impl = (async (input: string | URL | Request) => {
@@ -288,7 +281,7 @@ describe("crawlFetcher: Vorprüfung mit robots.txt (Plan 0049, Nachtrag 4, A)", 
   });
 
   it("robots.txt mit 429: Seite nicht abgerufen, Kosten 0, Grund aus der Vorprüfung, nicht in `gesperrt` (Nachtrag 4, A, Minor 4)", async () => {
-    setAbruf("neu");
+    resetHttp();
     const f = fakeFetch({
       "https://u.de/robots.txt": () => new Response("weg", { status: 429 }),
       "https://u.de/": html('<a href="/kurse">Kurse</a>'),
@@ -308,7 +301,7 @@ describe("crawlFetcher: Vorprüfung mit robots.txt (Plan 0049, Nachtrag 4, A)", 
 
   it("robots.txt unerreichbar: Seiten erkundet und gezählt (ADR 0060)", async () => {
     const m = manualClock();
-    setAbruf("neu", m.clock);
+    resetHttp(m.clock);
     const f = fakeFetch({
       "https://u.de/robots.txt": () => new Response("weg", { status: 503 }),
       "https://u.de/": html('<a href="/kurse">Kurse</a>'),
@@ -332,7 +325,7 @@ describe("crawlFetcher: Crawl-delay (Plan 0063, E4)", () => {
 
   it("Abstand über 10 s: nicht erkundet, Kosten 0, crawlDelayS; andere Hosts des Bereichs weiter (Test 15, 16)", async () => {
     const m = manualClock();
-    setAbruf("neu", m.clock);
+    resetHttp(m.clock);
     const f = fakeFetch({
       "https://langsam.de/robots.txt": robots("User-agent: *\nCrawl-Delay: 60"),
       "https://langsam.de/": html('<a href="/kurse">Kurse</a>'),
@@ -372,7 +365,7 @@ describe("crawlFetcher: Crawl-delay (Plan 0063, E4)", () => {
 
   it("Abstand 10 s: erkundet, im Abstand von 10 s", async () => {
     const m = manualClock();
-    setAbruf("neu", m.clock);
+    resetHttp(m.clock);
     const at: Record<string, number> = {};
     const f = fakeFetch({
       "https://zehn.de/robots.txt": robots("User-agent: *\nCrawl-delay: 10\n"),
@@ -401,7 +394,7 @@ describe("crawlFetcher: Crawl-delay (Plan 0063, E4)", () => {
 
   it("Weiterleitung auf einen Host mit 60 s: Fehlschlag mit crawlDelayS und Kosten, ohne Abruf des Ziels", async () => {
     const m = manualClock();
-    setAbruf("neu", m.clock);
+    resetHttp(m.clock);
     const f = fakeFetch({
       "https://s.de/robots.txt": robots(""),
       "https://s.de/alt": () => new Response(null, { status: 301, headers: { location: "https://langsam.de/neu" } }),

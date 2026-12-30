@@ -6,19 +6,16 @@ import { validateDataset } from "../../../src/domain/dataset.ts";
 import { type MergedProvider, usedVenues, withFoundVenues } from "../../../src/domain/found-venues.ts";
 import type { Offer, OffersFile, Provider, Session } from "../../../src/domain/schema.ts";
 import { addDays, addMonths, berlinDate, fromBerlinLocal } from "../../../src/domain/time.ts";
-import { fallbackCategory } from "../../../src/domain/topics.ts";
 import type { Source } from "./candidate.ts";
 import { birthCohort, cohortAge } from "./cohort.ts";
 import { passagesOf } from "./passages.ts";
 import {
   expansionWindow,
   isOpenCourse,
-  isV2,
   type JoinedEvent,
   outsidePlaces,
   type ProviderCheck,
   type ProviderRaw,
-  type ProviderRawV2,
   providerStatus,
   type RawBatch,
   type RawEvent,
@@ -114,7 +111,7 @@ export const HORIZON_MONTHS = 12;
 /**
  * `data/raw/<id>.json` → Rohdateien für `buildOffers` (Plan 0032, E5; Plan 0048, E6). Anbieter, die nicht (mehr) im
  * Katalog stehen, und Events mit einem Ort, den der Anbieter nicht (mehr) hat, entfallen mit Hinweis statt den Build zu
- * brechen. Im neuen Format (V2) gleicht `matchUnits` die Einheiten eines Anbieters ab (E12), dann vereinigt
+ * brechen. `matchUnits` gleicht die Einheiten eines Anbieters ab (E12), dann vereinigt
  * `mergeParts` sie wie die Teile einer großen Eingabe (zuerst Einheiten mit `ok`, dann im Fehler, je in
  * Katalogreihenfolge, `kandidaten` zuletzt); so legt sich dasselbe Angebot von zwei Seiten vor Schritt 3 zusammen. Jedes
  * übrige Event kommt in den Batch seiner Einheit (`<id>#<nn>`, Katalogindex) mit deren `checkedAt`.
@@ -151,14 +148,6 @@ export function batchesFromRaw(
     };
     const s = providerStatus(raw);
     const check: ProviderCheck = { status: s.status, ...(s.reason ? { reason: s.reason } : {}), checked: [] };
-    if (!isV2(raw)) {
-      batches.push({
-        name: id,
-        checkedAt: raw.checkedAt,
-        batch: { providers: { [id]: check }, events: raw.events.filter(own) },
-      });
-      continue;
-    }
     // Katalogindex je Kennung; verwaiste Einheiten (geänderte URL, E1) danach, `kandidaten` zuletzt
     const order = new Map(
       unitsOf(p, { candidates: true, hadKandidaten: true }).map((u, i) => [u.id, u.own ?? i] as const),
@@ -227,7 +216,7 @@ export function batchesFromRaw(
  * Stadtkalender kennt oft nur den Beginn, die Seite des Stücks die Dauer. Dieselbe Adresse allein genügt nicht, sie ist
  * oft eine Liste. Vor dem Abgleich, denn der vergleicht auch das Ende
  */
-function withSharedMinutes(units: ProviderRawV2["units"]): ProviderRawV2["units"] {
+function withSharedMinutes(units: ProviderRaw["units"]): ProviderRaw["units"] {
   const timed = Object.values(units).flatMap((u) =>
     u.events.flatMap(({ url, title, schedule }) => {
       const minutes = minutesOf(schedule);
@@ -349,8 +338,6 @@ export interface BuildReport {
   joined: Array<{ id: string; kept: Version; dropped: Version }>;
   /** Hinweise: geschätzte Enden, weggefallene Events, Zusammenführungen, Übernahmen */
   notes: string[];
-  /** Angebote, deren `category` aus den Themen abgeleitet ist (Übergang Plan 0037, E5; entfällt in Stufe C) */
-  derivedCategories: number;
 }
 
 /** Rangfolge bei Dubletten: Anbieterseite vor den Sammelkalendern (Plan 0002, E7). */
@@ -365,8 +352,6 @@ export interface Candidate {
   label: string;
   /** Name des Batches, aus dem der Kandidat stammt */
   batch: string;
-  /** `category` fehlte im Rohevent und kommt aus den Themen (Plan 0037, E5) */
-  derivedCategory: boolean;
   /** ID-Erbe aus `RawEvent.keepIds` (Plan 0049, Nachtrag 2, B3); `null`: zwei verschiedene trafen zusammen, keins gilt */
   keepId?: string | null;
   /** Herkunft eines Erbes aus der Dublettenregel (Plan 0061, E1.3); fehlt: Richter des ID-Gates */
@@ -530,8 +515,7 @@ function fromRaw(e: JoinedEvent, checkedAt: string, input: BuildInput, label: st
     venueId: e.venueId,
     title: e.title,
     summary: e.summary,
-    // Übergang Plan 0037 (E5): Rückfall für Stände ohne category; entfällt in Stufe C
-    category: e.category ?? fallbackCategory(e.topics),
+    category: e.category,
     topics: e.topics,
     format: e.format,
     registration: e.registration,
@@ -646,7 +630,7 @@ function listedTime(o: Offer): number {
  * einem Vorgänger im Vorstand, unter zwei Vorgängern die mit dem älteren `listedAt` (ein fehlendes gilt als älter),
  * dann die mit der kleineren Vorgänger-ID, beim selben Vorgänger die mit gleichem Fensterschlüssel, dann `order`; so
  * springt der Titel nicht mit der Reihenfolge des Modells.
- * Der Bleibende behält alles außer den Themen (vereinigt), auch `derivedCategory`. Seine Termine gelten im
+ * Der Bleibende behält alles außer den Themen (vereinigt). Seine Termine gelten im
  * gemeinsamen Fenster (meist herausgenommene Ferientage), die Termine der Dublette außerhalb davon kommen dazu.
  * Hat er einen Vorgänger, erbt er dessen ID (`keepVia: "dublette"`), außer ein Erbe steht schon fest oder ein
  * anderer Bleibender hat denselben Vorgänger (ADR 0041, Punkt 5: nur bei genau einem Anspruch).
@@ -825,14 +809,10 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
     drift: [],
     errors: [],
     notes: [],
-    derivedCategories: 0,
     origins: {},
     joined: [],
   };
   const { notes } = report;
-  /** Angebote mit abgeleiteter Kategorie je Anbieter (Plan 0037, E5) */
-  const derived = new Map<string, number>();
-  const countDerived = (providerId: string) => derived.set(providerId, (derived.get(providerId) ?? 0) + 1);
   const batches = [...input.batches].sort((a, b) => a.name.localeCompare(b.name));
   const status = new Map<string, ProviderCheck>();
   for (const { batch } of batches) for (const [id, check] of Object.entries(batch.providers)) status.set(id, check);
@@ -857,7 +837,6 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
           order: order++,
           label,
           batch: name,
-          derivedCategory: e.category === undefined,
           except: e.schedule.kind === "dates" ? undefined : e.schedule.except,
           ownTitle: e.ownTitle,
           versions: e.versions,
@@ -988,7 +967,6 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
     return keepWording(read, old, { ...wording, names: names.get(o.providerId) ?? new Set() }, fresh);
   });
   notes.push(...assigned.notes);
-  for (const c of deduped.kept) if (c.derivedCategory) countDerived(c.offer.providerId);
   // 6. braucht IDs, deshalb nach der Zuordnung
   notes.push(...crossProviderDuplicates(offers, input.providers));
 
@@ -1022,10 +1000,7 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
     const sessions =
       old.format === "kurs" ? old.sessions : old.sessions.filter((s) => berlinDay(s.start) >= input.horizon.from);
     if (sessions.length === 0 || Date.parse(sessions.at(-1)?.end ?? "") < cutoff) continue;
-    // Übergang Plan 0037 (E5): Rückfall für Stände ohne category; entfällt in Stufe C. Ab Stufe B nur noch im Speicher
-    // erreichbar, denn `readPreviousOffers` lehnt einen Bestand ohne category per Schema ab.
-    if (old.category === undefined) countDerived(old.providerId);
-    offers.push({ ...old, category: old.category ?? fallbackCategory(old.topics), sessions });
+    offers.push({ ...old, sessions });
     ids.add(old.id);
     notes.push(`${old.id}: aus dem Altbestand übernommen (${reason}, Stand ${old.availability.checkedAt})`);
   }
@@ -1043,13 +1018,6 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
     offers.push(...stay);
     if (stay.length > 0)
       notes.push(`Laufende Kurse bleiben, obwohl keine Seite sie mehr nennt: ${stay.map((o) => o.id).join(", ")}`);
-  }
-
-  for (const [providerId, n] of [...derived].sort(([a], [b]) => a.localeCompare(b))) {
-    report.derivedCategories += n;
-    notes.push(
-      `${providerId}: ${n} ${n === 1 ? "Angebot" : "Angebote"} ohne category – aus den Themen abgeleitet (Übergang Plan 0037)`,
-    );
   }
 
   // 8. Sortierung (Plan 0015 E13), Prüfung

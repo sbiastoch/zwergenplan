@@ -8,7 +8,7 @@
 import type { MergedProvider } from "../../../src/domain/found-venues.ts";
 import type { Offer } from "../../../src/domain/schema.ts";
 import { berlinIsoDate } from "../../../src/domain/time.ts";
-import { isV2, type ProviderRaw } from "./raw.ts";
+import type { ProviderRaw } from "./raw.ts";
 import { unitIdOf } from "./units.ts";
 import { samePage } from "./url.ts";
 
@@ -58,7 +58,6 @@ const pageRejected = (offer: Offer, rejected: readonly RejectedPage[]) =>
 /** Kommt das Angebot von einer Seite, die als entfernt gilt (ADR 0033, Punkt 3: 14 Tage dauerhaft weg)? */
 const pageRemoved = (offer: Offer, provider: MergedProvider, raw: ProviderRaw | undefined) =>
   raw !== undefined &&
-  isV2(raw) &&
   provider.programme.some((g) => raw.units[unitIdOf(g)]?.removedAt !== undefined && fills(g.url, offer.sourceUrl));
 
 /**

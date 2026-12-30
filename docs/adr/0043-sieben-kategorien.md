@@ -1,6 +1,6 @@
 # ADR 0043 – Sieben Kategorien, gefaltet im Datenvertrag
 
-Status: **angenommen** (2026-10-31, mit Plan 0037, Nachtrag A), Nutzerentscheid vom 2026-10-31. Geändert durch ADR 0049 (2026-12-27, Plan 0071): Auch das Modell wählt jetzt aus den sieben Kategorien (Punkt 3). Die zwölf liest nur noch `CategoryField`, damit alte Stände gültig bleiben.
+Status: **angenommen** (2026-10-31, mit Plan 0037, Nachtrag A), Nutzerentscheid vom 2026-10-31. Geändert durch ADR 0049 (2026-12-27, Plan 0071): Auch das Modell wählt jetzt aus den sieben Kategorien (Punkt 3). Die zwölf liest nur noch `CategoryField`, damit alte Stände gültig bleiben. **Nachtrag 2026-12-30** (unten): Die App faltet keine geladenen Daten mehr (Punkt 5).
 
 - **Ändert** ADR 0030, Punkt 1: `category` hat einen von **sieben** Werten, nicht zwölf. Das Modell wählt in der Extraktion weiter aus zwölf, der Datenvertrag faltet.
 - **Ändert** ADR 0003, Punkt „Themen und Kategorien“: `TOPIC_CATEGORIES` zeigt auf die sieben.
@@ -30,3 +30,9 @@ Status: **angenommen** (2026-10-31, mit Plan 0037, Nachtrag A), Nutzerentscheid 
 - Zwei Vokabulare: zwölf für das Modell, sieben für alles andere. `foldCategory` ist die einzige Brücke.
 - Die Eval-Trefferquote `category` wird gefaltet gezählt und kann ab 2026-10-31 bei gleichem Prompt-Hash steigen. Das ist eine Messänderung, kein Modellfortschritt.
 - Das Grün der Grundkarte war die Farbe von `natur`. Es ist jetzt das eigene Token `--map-green` mit gleichem Wert.
+
+## Nachtrag (2026-12-30, Plan 0037, Stufe C): Die App faltet keine geladenen Daten mehr
+
+Punkt 5 schützte Browser, die noch ein altes `site.json` im Cache hatten. Seit ADR 0058 lädt die App stattdessen `angebote.json`. Die Datei gibt es erst seit dem 2026-12-30, also nach dem Wechsel auf sieben Kategorien, und der Build schreibt sie nur mit geprüften Angeboten. Ein Altwert oder eine fehlende `category` kann darin nicht stehen.
+
+`withCategory` entfällt deshalb. `filterFromSearch` faltet weiter, denn alte Links mit `kat=` bleiben gültig.

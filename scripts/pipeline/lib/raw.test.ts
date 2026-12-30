@@ -29,6 +29,7 @@ const treff = {
   venueId: "familientreff-beispiel-haus",
   title: "Offener Krabbeltreff",
   summary: "Spielen und Austausch für Familien mit Babys, Kaffee steht bereit.",
+  category: "krabbel-spielgruppen",
   topics: ["krabbelgruppe", "elterncafe"],
   format: "regelmaessig",
   registration: "ohne-anmeldung",
@@ -104,9 +105,20 @@ describe("validateRaw", () => {
   });
 
   describe("Hauptkategorie category (Plan 0037, E2, E4)", () => {
-    it("ein Event ohne category ist gültig (alte Stände in data/raw)", () => {
-      const r = validateRaw(batch([treff]), ctx);
-      expect(r.ok).toBe(true);
+    it("ein Event ohne category ist ungültig, auch ein zurückgehaltenes (Plan 0037, Stufe C, Test 21)", () => {
+      const { category: _, ...ohne } = treff;
+      expect(errors(validateRaw(batch([ohne]), ctx)).join("\n")).toContain(
+        "events.0 („Offener Krabbeltreff“).category",
+      );
+      const now = "2026-10-10T04:00:00+02:00";
+      const state = { events: [], status: "ok", checkedAt: now, inputHash: "h", model: "haiku", changedAt: now };
+      const pending = { inputHash: "h2", model: "haiku" };
+      const raw = (events: unknown[]) => ({
+        version: 2,
+        units: { "seite:https://example.org/a": { ...state, pending: { ...pending, events } } },
+      });
+      expect(ProviderRaw.safeParse(raw([treff])).success).toBe(true);
+      expect(ProviderRaw.safeParse(raw([ohne])).success).toBe(false);
     });
 
     it("warnt, wenn category zu keinem Thema passt, ohne Fehler", () => {
@@ -328,12 +340,12 @@ describe("expansionWindow", () => {
   });
 });
 
-describe("ProviderRaw (Plan 0032, E5)", () => {
+describe("ProviderRaw: Stand einer Einheit (Plan 0032, E5)", () => {
   const T = "2026-10-12T03:00:00+02:00";
-  const base = { events: [], status: "keine-termine", checkedAt: T, sources: [] };
+  const base = { events: [], status: "keine-termine", checkedAt: T };
   const hashed = { inputHash: "a".repeat(64), model: "haiku", changedAt: T };
-  const issues = (raw: unknown) => {
-    const r = ProviderRaw.safeParse(raw);
+  const issues = (unit: unknown) => {
+    const r = ProviderRaw.safeParse({ version: 2, units: { "seite:https://a.de/1": unit } });
     return r.success ? [] : r.error.issues.map((i) => i.message);
   };
 
@@ -341,6 +353,10 @@ describe("ProviderRaw (Plan 0032, E5)", () => {
     expect(issues({ ...base, ...hashed })).toEqual([]);
     expect(issues({ ...base, ...hashed, status: "fehler", reason: "HTTP 503", failingSince: T })).toEqual([]);
     expect(issues({ ...base, status: "fehler", reason: "Bot-Schutz", failingSince: T })).toEqual([]);
+  });
+
+  it("kennt nur Version 2: ein Stand ohne Einheiten ist ungültig (Plan 0048, S5)", () => {
+    expect(ProviderRaw.safeParse({ ...base, ...hashed, sources: [] }).success).toBe(false);
   });
 
   it("lehnt Widersprüche ab", () => {
@@ -366,25 +382,25 @@ describe("providerRawIssues (data:validate, Plan 0032 E13)", () => {
     events: [],
     status: "keine-termine",
     checkedAt: T,
-    sources: [],
     inputHash: "a".repeat(64),
     model: "haiku",
     changedAt: T,
   };
   const anbieter = new Set(["familientreff-beispiel"]);
+  const of = (unit: object) => ({ version: 2, units: { "seite:https://a.de/1": unit } });
 
   it("gültig, Schemafehler, verwaist, fremde Events", () => {
-    expect(providerRawIssues("f.json", "familientreff-beispiel", ok, anbieter)).toEqual([]);
-    expect(providerRawIssues("f.json", "familientreff-beispiel", { ...ok, status: "?" }, anbieter)[0]).toMatch(
-      /^f\.json: status: /,
+    expect(providerRawIssues("f.json", "familientreff-beispiel", of(ok), anbieter)).toEqual([]);
+    expect(providerRawIssues("f.json", "familientreff-beispiel", of({ ...ok, status: "?" }), anbieter)[0]).toMatch(
+      /^f\.json: units\..*status: /,
     );
-    expect(providerRawIssues("f.json", "weg", ok, anbieter)[0]).toContain("weg ist kein Anbieter im Katalog");
+    expect(providerRawIssues("f.json", "weg", of(ok), anbieter)[0]).toContain("weg ist kein Anbieter im Katalog");
     const event = treff;
     expect(
       providerRawIssues(
         "f.json",
         "familientreff-beispiel",
-        { ...ok, status: "ok", events: [{ ...event, providerId: "x" }] },
+        of({ ...ok, status: "ok", events: [{ ...event, providerId: "x" }] }),
         anbieter,
       ),
     ).toEqual(["f.json: Event „Offener Krabbeltreff“ gehört zu x"]);
@@ -439,10 +455,6 @@ describe("ProviderRaw Version 2 (Plan 0048, E4)", () => {
     expect(withKeep({ montags: "ab12cd34" }).join("\n")).toMatch(/keepIds/);
   });
 
-  it("V1 bleibt gültig bis S5", () => {
-    expect(issues({ ...ok, sources: [] })).toEqual([]);
-  });
-
   it("providerStatus: fehler nur, wenn alle Einheiten fehler sind; sonst ok mit Zahl der Einheiten im Fehler", () => {
     const withEvents = { ...ok, status: "ok", events: [treff] };
     const parse = (raw: unknown) => ProviderRaw.parse(raw);
@@ -457,7 +469,6 @@ describe("ProviderRaw Version 2 (Plan 0048, E4)", () => {
       reason: "seite:a: HTTP 404",
     });
     expect(providerStatus(parse(v2({ "seite:a": ok })))).toEqual({ status: "keine-termine", failedUnits: 0 });
-    expect(providerStatus(parse({ ...ok, sources: [] }))).toEqual({ status: "keine-termine", failedUnits: 0 });
   });
 });
 

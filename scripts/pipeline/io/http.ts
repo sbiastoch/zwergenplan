@@ -1,5 +1,5 @@
 /**
- * HTTP für die Pipeline: User-Agent, robots.txt (Schalter `abruf`), Abstand je Host nach `Crawl-delay` (Plan 0063),
+ * HTTP für die Pipeline: User-Agent, robots.txt, Abstand je Host nach `Crawl-delay` (Plan 0063),
  * Timeout, Zeichensatz-Erkennung, 2 Wiederholungen bei Netz-/5xx-Fehlern.
  */
 import { AsyncLocalStorage } from "node:async_hooks";
@@ -21,27 +21,15 @@ import {
 import { type Clock, realClock } from "./clock.ts";
 import { bothUnreachable, type RobotsCache, robotsCache } from "./robots.ts";
 
-/** Browser-UA des alten Abrufs; entfällt mit dem Schalter (Plan 0048, E8) */
-export const UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128 Safari/537.36";
-/** User-Agent des neuen Abrufs: Token `zwergenplan` für robots.txt und Kontakt (Plan 0048, E8) */
+/** User-Agent jedes Abrufs: Token `zwergenplan` für robots.txt und Kontakt (Plan 0048, E8) */
 export const BOT_UA = "Mozilla/5.0 (compatible; zwergenplan/1.0; +https://zwergenplan.app/impressum/)";
 
-/**
- * Abruf (Plan 0048, E8): `neu` (Standard seit N1, 2026-10-30) mit `BOT_UA` und robots.txt vor jedem Sprung; `alt` mit
- * Browser-UA ohne robots.txt nur noch als Rückfall für eine Woche (`--abruf alt`), dann entfällt der Schalter (S5).
- * Zustand des Prozesses, also eines Laufs, wie der Cache der robots.txt.
- */
-export type Abruf = "alt" | "neu";
-let abruf: Abruf = "neu";
+// Zustand des Prozesses, also eines Laufs
 let robots: RobotsCache = robotsCache();
 let clock: Clock = realClock;
 let pacer = hostPacer(realClock);
-/**
- * Setzt Abrufart, Cache der robots.txt, Taktgeber und Uhr zurück. `clock` nur für Tests (Plan 0063, E2; Review, M2).
- * Bei `fetch --abruf beide` beginnt der Durchgang `neu` so mit frischem Taktgeber (Review, Minor 6).
- */
-export function setAbruf(a: Abruf, c: Clock = realClock): void {
-  abruf = a;
+/** Nur für Tests: Cache der robots.txt, Taktgeber und Statistik zurück auf Anfang, dazu die Uhr (Plan 0063, E2) */
+export function resetHttp(c: Clock = realClock): void {
   robots = robotsCache();
   clock = c;
   pacer = hostPacer(c);
@@ -51,7 +39,7 @@ export function setAbruf(a: Abruf, c: Clock = realClock): void {
 
 /**
  * Ausnahmen von robots.txt aus dem Katalog (ADR 0054, Plan 0083, E2). Nur `fetch`, `extract` und `nightly` setzen sie;
- * Entdecken und Pflege suchen Seiten und steuern nichts Gesperrtes an. Einstellung, kein Zustand: `setAbruf` lässt sie
+ * Entdecken und Pflege suchen Seiten und steuern nichts Gesperrtes an. Einstellung, kein Zustand: `resetHttp` lässt sie
  * stehen.
  */
 export function setRobotsExceptions(catalog: Parameters<typeof exceptionsOf>[0]): void {
@@ -117,8 +105,6 @@ function applyException(
   stat.admitted++;
   return delayMs;
 }
-export const userAgent = (): string => (abruf === "neu" ? BOT_UA : UA);
-export const robotsActive = (): boolean => abruf === "neu";
 
 /**
  * APIs mit eigenen Nutzungsregeln statt robots.txt (E8): Nominatim (Usage Policy: höchstens 1/s, eigener UA,
@@ -260,7 +246,7 @@ export const crawlDelayStats = (): CrawlDelayStat[] =>
 /** robots.txt prüfen; liefert den Abstand des Origins (`Crawl-delay` in ms) oder `undefined` */
 async function checkRobots(url: string, opts: RequestOptions): Promise<number | undefined> {
   if (opts.robots === false) return opts.ownDelayMs;
-  if (abruf !== "neu" || ROBOTS_EXEMPT_HOSTS.includes(new URL(url).hostname)) return undefined;
+  if (ROBOTS_EXEMPT_HOSTS.includes(new URL(url).hostname)) return undefined;
   const verdict = await robots.check(
     url,
     async (robotsUrl) => {
@@ -425,7 +411,7 @@ async function fetchFollowing(
   let current = start.href;
   let method: "GET" | "POST" = opts.post === undefined ? "GET" : "POST";
   let body = opts.post;
-  let headers: Record<string, string> = { "User-Agent": userAgent(), "Accept-Language": "de-DE,de", ...opts.headers };
+  let headers: Record<string, string> = { "User-Agent": BOT_UA, "Accept-Language": "de-DE,de", ...opts.headers };
   for (let hops = 0; ; hops++) {
     // jede Station einer Weiterleitung, auch die erste (E8)
     const delayMs = await admit(current, opts);
@@ -570,7 +556,7 @@ export const checkPageUrl = (
 /** Warum die robots.txt zu dieser Adresse in diesem Lauf nicht zu lesen war, sonst `undefined` (ADR 0060) */
 export const robotsUnreachable = (url: string): string | undefined => robots.unreachable(new URL(url).origin);
 
-/** Ist die robots.txt des Origins in diesem Lauf schon geladen (auch „unerreichbar“)? Nach `setAbruf` nicht mehr */
+/** Ist die robots.txt des Origins in diesem Lauf schon geladen (auch „unerreichbar“)? Nach `resetHttp` nicht mehr */
 export const robotsCached = (origin: string): boolean => robots.has(origin);
 
 /**
@@ -579,7 +565,6 @@ export const robotsCached = (origin: string): boolean => robots.has(origin);
  */
 export async function robotsBlockedKnown(urls: readonly string[]): Promise<Set<string>> {
   const out = new Set<string>();
-  if (abruf !== "neu") return out;
   for (const url of urls) {
     let origin: string;
     try {

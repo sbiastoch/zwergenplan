@@ -10,7 +10,7 @@ import { unexplained } from "./complaints.ts";
 import type { UnitTexts } from "./fetch.ts";
 import { NOTHING, numbersIn, packKeys, parseRanges, unpackKeys } from "./lines.ts";
 import { carryReasons, compare, type Line, linesOf, pastDateKeys } from "./passages.ts";
-import { expansionWindow, isV2, type OtherReason, type ProviderRaw, type RawEvent, type UnitState } from "./raw.ts";
+import { expansionWindow, type OtherReason, type ProviderRaw, type RawEvent, type UnitState } from "./raw.ts";
 import { hasFuture, reasonsFrom } from "./reading.ts";
 import { expandSchedule } from "./schedule.ts";
 import { ratio } from "./similar.ts";
@@ -79,7 +79,7 @@ export function standOf(run: QualityRun): Stand {
   const unchecked: Array<Stand["unchecked"][number]> = [];
   let units = 0;
   for (const [provider, raw] of Object.entries(run.raws).sort(([a], [b]) => a.localeCompare(b))) {
-    if (!isV2(raw) || !run.catalog.has(provider)) continue;
+    if (!run.catalog.has(provider)) continue;
     for (const [unit, state] of Object.entries(raw.units)) {
       // nie gelesen, entfernt oder ohne Eingabe: Hier steht nichts, was ein Leser übersehen konnte
       if (state.inputHash === undefined || isEmpty(state)) continue;
@@ -99,7 +99,7 @@ export function standOf(run: QualityRun): Stand {
   // Ein abgebrochener Lauf hat nicht zu jedem Anbieter einen Stand
   for (const provider of new Set(run.offers.map((o) => o.providerId))) {
     const raw = run.raws[provider];
-    if (raw && isV2(raw)) continue;
+    if (raw) continue;
     units++;
     unchecked.push({ provider, unit: "alle Seiten", reason: "kein Stand in raw/" });
   }
@@ -199,7 +199,7 @@ export function placeFinder(run: QualityRun, { views }: Stand): (offer: Offer) =
   };
   const eventsOf = (provider: string) => {
     const raw = run.raws[provider];
-    if (!raw || !isV2(raw)) return [];
+    if (!raw) return [];
     return Object.entries(raw.units).flatMap(([unit, { events, kept }]) => {
       const view = views.find((v) => v.provider === provider && v.unit === unit);
       return [

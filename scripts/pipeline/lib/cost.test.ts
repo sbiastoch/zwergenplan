@@ -106,14 +106,14 @@ describe("summarizeCosts (E8: Summen je Schritt und Modell, je Anbieter, Cache)"
 });
 
 describe("Bremsen (E8: MAX_CALLS, MAX_TOKENS)", () => {
-  it("Standard Nacht: 150 Aufrufe, 3 Mio. Tokens", () => {
-    expect(parseBrakes({})).toEqual({ ok: true, brakes: { maxCalls: 150, maxTokens: 3_000_000 } });
+  it("Standard Nacht: 500 Aufrufe, 3,2 Mio. Tokens", () => {
+    expect(parseBrakes({})).toEqual({ ok: true, brakes: { maxCalls: 500, maxTokens: 3_200_000 } });
   });
 
   it("liest die Umgebung; leere Werte gelten als nicht gesetzt", () => {
     expect(parseBrakes({ MAX_CALLS: "10", MAX_TOKENS: "" })).toEqual({
       ok: true,
-      brakes: { maxCalls: 10, maxTokens: 3_000_000 },
+      brakes: { maxCalls: 10, maxTokens: 3_200_000 },
     });
   });
 

@@ -55,7 +55,6 @@ import {
   type UnitView,
   viewAt,
 } from "../lib/quality-stand.ts";
-import { isV2 } from "../lib/raw.ts";
 import { NightlyReport } from "../lib/report.ts";
 import { samePage } from "../lib/url.ts";
 import type { fetchDetail } from "./fetch-inputs.ts";
@@ -246,7 +245,7 @@ function ownPages(run: QualityRun, views: readonly UnitView[], outDir: string, f
   /** Hatte der Leser die Seite? Dann ist ohne sie nichts zu entscheiden */
   const wasRead = (offer: Offer) => {
     const raw = run.raws[offer.providerId];
-    if (!raw || !isV2(raw)) return false;
+    if (!raw) return false;
     return Object.entries(raw.units).some(
       ([unit, { read }]) =>
         (read && samePage(unit.slice("seite:".length), offer.url)) ||

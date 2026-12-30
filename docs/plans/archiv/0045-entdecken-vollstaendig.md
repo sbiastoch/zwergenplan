@@ -3,7 +3,7 @@
 Status: ersetzt durch Plan 0050 (`docs/plans/0050-entdecken-schlank.md`), Neuschnitt nach ADR 0033 am 2026-10-26. Nie umgesetzt. Die Abschnitte „Ausgangslage“, „Quellen“ und „Fundorte der neun nicht gefundenen“ bleiben die Quelle für Plan 0050; Stufe A wird ein Skill-Ablauf, die breiten Inventare gehen in dessen Checkliste, S3b geht in Plan 0049 auf.
 Datum: 2026-10-25
 Bezug:
-- Plan 0032 (`docs/plans/0032-daten-automatisch.md`), E7 (Entdecken), E8 (Kosten und Grenzen), E9 (Entdecken-Eval).
+- Plan 0032 (`docs/plans/archiv/0032-daten-automatisch.md`), E7 (Entdecken), E8 (Kosten und Grenzen), E9 (Entdecken-Eval).
 - ADR 0026, Punkt 1 (Entdecken wöchentlich), Punkt 2 („Links werden nie verfolgt“, Ausnahme Kontaktseiten; Nachtrag „das Bewerten setzt `follow` nie“), Punkt 3 (Modell), Punkt 5 (Rechte, G2), Punkt 6 (Bremsen); ADR 0025 (Katalog); ADR 0022 (IDs); ADR 0032 (Netze, `municipality`).
 - Plan 0042 (`docs/plans/archiv/0042-duesseldorf-katalog-fuellen.md`), Hypothese 1 (Navigator-Schnittstelle), E5 (Navigator als Fundquelle, hier aufgenommen), E6 (Portale in `abgelehnt`), Nicht-Ziel „robots.txt projektweit“.
 - `evals/results.md`, Abschnitt „Entdecken“; Berichte `runs/2026-10-24/eval-discover/report.md` (Worktree `plan-0039`, gitignored) und Plan 0032, Stufe 5.
@@ -120,7 +120,7 @@ Erst wenn 1–4 je Region erreicht sind, geht `ENTDECKEN_MODUS` auf `live` (S6).
 
 ## Nicht-Ziele
 
-- **Stufen C und D** (E1): seltenere Extraktion neuer Kurse und nächtliche, deterministische Aktualisierung von Plätzen und Anmeldestand. Das ist der Nachtlauf, nicht das Entdecken: Stufe D baut Plan 0046 (`docs/plans/0046-verfuegbarkeit-per-rezept.md`), Stufe C seltener ein Folgeplan danach.
+- **Stufen C und D** (E1): seltenere Extraktion neuer Kurse und nächtliche, deterministische Aktualisierung von Plätzen und Anmeldestand. Das ist der Nachtlauf, nicht das Entdecken: Stufe D baut Plan 0046 (`docs/plans/archiv/0046-verfuegbarkeit-per-rezept.md`), Stufe C seltener ein Folgeplan danach.
 - **Eine neue Stadt anlegen.** `regions.ts`, Stadtteile, Netz und Fahrplan bleiben Skill, Abschnitt 6. Dieser Plan liefert die Erkundung der Anbieter und Quellen für eine angelegte Region. Eine Stadt in einem neuen Netz (Oldenburg: VBN) braucht weiterhin Netz-Eintrag, Feed und Budgets.
 - **Kosten senken.** Kosten werden wie heute je Aufruf erfasst und berichtet (Plan 0032, E8). Die Bremsen schützen vor Schleifen, nicht vor Ausgaben (E8). Der Trade-off kommt nach `docs/ideas.md`.
 - **Fürth als eigene Stichprobe.** Fürth hat 8 Anbieter, alle vom Entdecken. Fürth läuft mit, die Ziele gelten für Nürnberg und Düsseldorf.

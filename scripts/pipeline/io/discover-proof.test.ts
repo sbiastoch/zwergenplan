@@ -7,7 +7,7 @@ import type { Anbieter, Provider } from "../../../src/domain/schema.ts";
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
 import type { CallRecord, Extractor } from "../lib/extract.ts";
 import { assembleProvider, type PageOutcome } from "../lib/fetch.ts";
-import { isV2, RawEvent } from "../lib/raw.ts";
+import { RawEvent } from "../lib/raw.ts";
 import type { FetchPlan } from "../lib/select.ts";
 import { okOutcome } from "../lib/test-events.ts";
 import { type ProofContext, proveEntry, rebuildEntry } from "./discover-proof.ts";
@@ -114,6 +114,7 @@ function extractor(
             venueId: input.provider.role === "anbieter" ? input.provider.venues[0]?.id : "",
             title: ["Krabbelgruppe", "Babymassage", "Musikgarten"][i % 3],
             summary: "Spielen für Babys.",
+            category: "krabbel-spielgruppen",
             topics: ["krabbelgruppe"],
             format: "regelmaessig",
             registration: "ohne-anmeldung",
@@ -172,7 +173,7 @@ describe("proveEntry: Orte, die der Eintrag nicht nennt (Plan 0077)", () => {
     const c = { ...ctx({ fetchInputs: fetchWith(), extractor: inKita }), lookUp: () => async () => answer };
     expect(await proveEntry(entry, c)).toMatchObject({ kind: "ja" });
     const raw = readRaw(c.dir, entry.id);
-    expect(raw && isV2(raw) && raw.places?.map((p) => p.name)).toEqual(["Kita Linde"]);
+    expect(raw && raw.places?.map((p) => p.name)).toEqual(["Kita Linde"]);
   });
 
   it("ein Angebot am unklaren Ort zählt als Ertrag (Plan 0086, E3)", async () => {
@@ -185,7 +186,7 @@ describe("proveEntry: Orte, die der Eintrag nicht nennt (Plan 0077)", () => {
     const c = { ...ctx({ fetchInputs: fetchWith(), extractor: lost }), lookUp: () => async () => found };
     expect(await proveEntry(entry, c)).toMatchObject({ kind: "ja" });
     const raw = readRaw(c.dir, entry.id);
-    expect(raw && isV2(raw) && raw.places?.map((p) => [p.name, p.reason])).toEqual([["Aula", "unklar"]]);
+    expect(raw && raw.places?.map((p) => [p.name, p.reason])).toEqual([["Aula", "unklar"]]);
   });
 });
 
