@@ -113,6 +113,7 @@ describe("importsOf: Import-Formen (B2)", () => {
     const read = (p: string) => readFileSync(`${ROOT}/${p}`, "utf8");
     expect(importsOf("vite.config.ts", read("vite.config.ts")).sort()).toEqual([
       "scripts/vite-sw.ts",
+      "scripts/vite-zahlen.ts",
       "site.config.ts",
     ]);
     expect(importsOf("playwright.config.ts", read("playwright.config.ts")).sort()).toEqual([

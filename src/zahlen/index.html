@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#e8f1ff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e1620" media="(prefers-color-scheme: dark)" />
+    <title>Zwergenplan in Zahlen</title>
+    <meta name="description" content="Wie viele Angebote für Kinder unter 3 der Zwergenplan je Stadt kennt, wo Plätze frei sind und wie gut die Daten sind." />
+    <link rel="icon" href="%BASE_URL%icons/icon.svg" type="image/svg+xml" />
+    <script>
+      // Darstellung vor dem ersten Paint setzen (kein Aufblitzen). Schlüssel wie in src/data/preferences.ts.
+      try {
+        const choice = localStorage.getItem("zwergenplan.darstellung");
+        if (choice === "hell") document.documentElement.dataset.theme = "light";
+        if (choice === "dunkel") document.documentElement.dataset.theme = "dark";
+      } catch {
+        // kein Speicher (privater Modus): automatisch
+      }
+    </script>
+    <script>
+      // Reiter vor dem ersten Paint (Plan 0090, E6). Ohne JavaScript fehlt das Attribut, dann stehen beide Bereiche da.
+      document.documentElement.dataset.tab = location.hash === "#daten" ? "daten" : "eltern";
+    </script>
+  </head>
+  <body>
+    <!--zahlen-->
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

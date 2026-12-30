@@ -164,6 +164,37 @@ module.exports = {
       to: { pathNot: ["^src/(sw|domain)/", "^src/data/device-store\\.ts$", "^site\\.config\\.ts$"] },
     },
     {
+      name: "zahlen-isolated",
+      severity: "error",
+      comment:
+        "Die Seite zahlen/ (Plan 0090, E1; ADR 0059) hat einen eigenen Build und teilt nichts mit der App: Sie importiert nur sich selbst, reine Domänenhilfen, die Lesefunktionen aus src/data/preferences.ts, die Farben der App (tokens.css) und die Schrift. Kein React, keine UI. Tests ausgenommen.",
+      from: { path: "^src/zahlen/", pathNot: "\\.test\\.ts$" },
+      to: {
+        pathNot: [
+          "^src/(zahlen|domain)/",
+          "^src/data/preferences\\.ts$",
+          "^src/ui/styles/tokens\\.css$",
+          "node_modules/.*@fontsource-variable/bricolage-grotesque/",
+        ],
+      },
+    },
+    {
+      name: "no-zod-in-zahlen",
+      severity: "error",
+      comment:
+        "Zod gehört nicht in die Seite zahlen/ (Plan 0090, E2): schema/dataset nur als Typ, wie in no-zod-in-sw.",
+      from: { path: "^src/zahlen/", pathNot: "\\.test\\.ts$" },
+      to: { path: "^src/domain/(schema|dataset)\\.ts$", dependencyTypesNot: ["type-only"] },
+    },
+    {
+      name: "zahlen-not-imported",
+      severity: "error",
+      comment:
+        "Nur das Build-Plugin scripts/vite-zahlen.ts und der Rechner scripts/lib/stats.ts (Typen) nutzen src/zahlen/ (Plan 0090, E2): In der App läge die Seite sonst im Start-Bundle.",
+      from: { pathNot: ["^src/zahlen/", "^scripts/vite-zahlen\\.(test\\.)?ts$", "^scripts/lib/stats\\.ts$"] },
+      to: { path: "^src/zahlen/" },
+    },
+    {
       name: "sw-not-imported",
       severity: "error",
       comment:

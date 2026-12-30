@@ -2,6 +2,7 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
 import { serviceWorker } from "./scripts/vite-sw.ts";
+import { zahlenPage } from "./scripts/vite-zahlen.ts";
 import { BASE, OUT_DIR, SITE_URL } from "./site.config.ts";
 
 const E2E = process.env["ZWERGENPLAN_DATA"] === "fixture";
@@ -92,6 +93,8 @@ export default defineConfig({
       // AppSection: Glocken-Tipp offline ohne vergifteten import() (Plan 0054, E4; ADR 0037)
       startChunks: [/\/src\/data\/pwa\.ts$/, /\/src\/domain\/ics\.ts$/, /\/src\/ui\/app-extras\/AppSection\.tsx$/],
     }),
+    // eigene Seite zahlen/, getrennt vom App-Bundle (Plan 0090, E1; ADR 0059)
+    zahlenPage(),
   ],
   define: {
     // Test-Haken window.__zpMap nur im E2E-Build (Plan 0005, E13); im Deploy-Build entfernt Vite den Zweig.

@@ -13,6 +13,8 @@
     "scripts/**/*.test.ts",
     "src/sw/sw.ts",
     "src/sw/kill.ts",
+    // Seite zahlen/, geladen aus src/zahlen/index.html, gebaut von scripts/vite-zahlen.ts (Plan 0090)
+    "src/zahlen/main.ts",
     // Cloudflare Worker der Push-Abos, gebaut von wrangler (Plan 0017)
     "push-worker/src/index.ts",
     "push-worker/**/*.test.ts"

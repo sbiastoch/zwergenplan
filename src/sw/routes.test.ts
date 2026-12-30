@@ -64,6 +64,9 @@ describe("strategyFor: Tabelle aus Plan 0011, E4", () => {
     ["https://zwergenplan.app/404.html", true, "netz"],
     // Impressum: eigene statische Seite, offline nicht vorgehalten (Plan 0034, E5)
     ["https://zwergenplan.app/impressum/", true, "netz"],
+    // Zahlen: eigene Seite, ebenso (Plan 0090)
+    ["https://zwergenplan.app/zahlen/", true, "netz"],
+    ["https://zwergenplan.app/data/zahlen.json", false, "netz"],
     ["https://zwergenplan.app/", false, "netz"],
   ];
   for (const [url, navigate, expected] of rows) {

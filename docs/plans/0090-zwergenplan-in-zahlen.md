@@ -1,6 +1,6 @@
 # Plan 0090 – Zwergenplan in Zahlen: Statistikseite für Eltern und Datenpflege
 
-Status: Review eingearbeitet
+Status: in Umsetzung
 Datum: 2026-12-30
 Bezug:
 - ADR 0028 (statische Seite neben der App), ADR 0011 (Wegzeit), ADR 0032 (Netze), ADR 0045 (Datenweg), ADR 0051 (Freischaltung)
@@ -77,7 +77,7 @@ Neue Architekturregeln: `src/zahlen/` importiert nur sich selbst, reine Module a
 | **voll** | `availability.status` ist `ausgebucht` oder `warteliste` |
 | **Plätze frei** | `frei` oder `wenige` |
 | **unbekannt** | alles übrige unter den Angeboten mit Anmeldung (`registration: "mit-anmeldung"`, Status nicht `ohne-anmeldung`) |
-| **im Stadtteil** | Der nächste Punkt aus `DISTRICTS_BY_REGION` liegt höchstens 2,5 km entfernt. Was weiter weg liegt, nennt die Fußnote |
+| **im Stadtteil** | Der nächste Stadtteilpunkt des ganzen Netzes liegt höchstens 2,5 km entfernt. Es zählt die Lage, nicht die Stadt des Anbieters (Arch-Review M1). Was weiter weg liegt, nennt die Fußnote |
 | **erreichbar** | `transitReach` ab dem Punkt des Stadtteils, höchstens 20, 30 oder 45 Minuten, über alle Angebote des Netzes (Nürnberg und Fürth zusammen), Grenze über `withinLimit`. Ohne Halt in 800 m liefert `transitReach` nichts: Dann steht „keine Angabe“, nie 0 |
 | **Schnitt** | ungewichtetes Mittel der Stadtwerte. Gewichtet gäbe Düsseldorf mit 60 % aller Angebote den Ton an (8,7 statt 7,2 Angebote je 10.000). Ab zwei Städten, sonst ohne Strich |
 
@@ -117,10 +117,10 @@ Ein Konfidenzintervall setzt voraus, dass die Lücken zufällig verteilt sind. D
 6. Themen mit Anteil und Belegung. 7. Spontan und kostenlos.
 
 **Wie gut sind die Daten? (`#daten`)**
-1. **Der größte Hebel:** der Anbieter mit den meisten unbekannten Angeboten, und wie weit die Spanne seiner Stadt schrumpfte, wäre sein Status bekannt. Im Mockup stand hier die efa in Düsseldorf fest im Text; der Build bestimmt den Anbieter selbst. Schrumpfte die Spanne um weniger als fünf Prozentpunkte, entfällt der Abschnitt.
+1. **Der größte Hebel:** der Anbieter, dessen fehlende Angaben die Spanne seiner Stadt am weitesten öffnen, und wie weit sie schrumpfte, wäre sein Status bekannt. Städte mit weniger als zehn Angeboten mit Anmeldung zählen dabei nicht (Arch-Review M3). Im Mockup stand hier die efa in Düsseldorf fest im Text; der Build bestimmt den Anbieter selbst. Schrumpfte die Spanne um weniger als fünf Prozentpunkte, entfällt der Abschnitt.
 2. Bekannte Angaben je Stadt: freie Plätze, Alter, Preis, Kursende (`endKnown`), Lage. Unter 100 % steht nie „100 %“.
 3. Die zehn Anbieter mit den meisten unbekannten Angeboten, hervorgehoben, wenn ihre Website laut Katalog Plätze zeigt (`availability.shown: "ja"`).
-4. Abhängigkeit vom größten Anbieter. 5. Katalog: Anbieter, mit Angeboten, Eintrag älter als 60 Tage; Anbieter ohne Angebote mit Grund (`skipCrawl`, `coveredBy`, nichts gefunden).
+4. Abhängigkeit vom größten Anbieter. 5. Katalog: Anbieter, mit Angeboten, Eintrag älter als 60 Tage; Anbieter ohne Angebote mit Grund (nicht eingelesen, Sammelkalender, Kurse laufen schon, nichts gefunden), dort mit vollem Namen.
 6. Warum Spannen (E4).
 
 Oben steht, dass die Seite nur zählt, was der Zwergenplan kennt, dazu der Datenstand je Netz. Unten stehen die Quellen: Einwohner, Fahrpläne (Text aus `NETWORKS`), Stadtteile © OpenStreetMap-Mitwirkende.
@@ -200,3 +200,9 @@ Jeder Schritt endet mit `pnpm verify`. Ab Schritt 2 kommen `pnpm e2e:local --aff
 - **M1** Vorgewählte Stadt über `activeCity`, ohne Eintrag bleibt die gebaute. **M2** Reiter vor dem ersten Zeichnen, Skript in der Seite, CLS-Test. Ein Test mit blockiertem Skript entfällt, weil es keine eigene Datei mehr ist; der Test ohne JavaScript bleibt. **M3** Lesen über `preferences.ts`, Biome-Sperre, ADR 0059. **M4** „mindestens“ bei Kursen ohne Ende. **M5** Budget mit Platz für neue Städte. **M6** Karte als Anzeige, Tipp wählt den nächsten Stadtteil.
 - **m1 bis m8** „keine Angabe“ ohne Halt, Smoke-Erwartung aus den Daten, Wächter, Prüfungen je Schritt, `zahlen.json` ist öffentlich, Fußnote Fürth, Schrift-Token, `root` und `base`.
 - **m9 abgelehnt** (Wilson und Bootstrap durch festen Text ersetzen): Der Vergleich steht im freigegebenen Mockup. Fester Text widerspräche nach wenigen Tagen der Spanne, die daneben aus den Daten kommt.
+
+## Umsetzung (2026-12-30)
+
+- **Arch-Review:** kein Blocker, vier Major, alle behoben: Stadtteile zählen nach der Lage im ganzen Netz statt nach der Stadt des Anbieters (Nürnberg: 13 vermeintlich abgelegene Angebote, jetzt 0); neutrale Gründe und volle Namen bei Anbietern ohne Angebote; der größte Hebel nach Prozentpunkten; Farblegende ohne „hell“ und „dunkel“. Von den Minor alle übernommen.
+- **Abweichungen vom Plan:** Zwischen den Städten steht „Wie viele Angebote sind voll?“ statt „Kurse“, weil auch Treffs mit Anmeldung zählen. Die Skriptgrenze von 10 kB gilt gepackt (gemessen 6,7 kB). `root` des zweiten Builds ist `src/zahlen`, das Plugin legt die Dateien selbst ab.
+- **Abnahme:** getrennte Zählung aus `data/` gleich (Angebote, voll / frei / unbekannt, Alter je Stadt). Kennzahlen 0,1 s, zweiter Build unter 1 s. CSS der App: nur das Schrift-Token geändert. Seite 22 kB, CSS 4 kB gepackt.

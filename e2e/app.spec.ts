@@ -53,6 +53,7 @@ test("Impressum: dezent unter der Liste und im Kind-Sheet, öffnet die eigene Se
     "href",
     "/impressum/#so-entsteht",
   );
+  await expect(sheet.getByRole("link", { name: "Zahlen", exact: true })).toHaveAttribute("href", "/zahlen/");
   await sheet.getByRole("button", { name: "Fertig" }).click();
   await expect(sheet).toBeHidden();
 

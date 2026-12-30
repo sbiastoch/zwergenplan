@@ -32,6 +32,7 @@ import {
   providerAppSearch,
   providerSharePath,
   SHARE_DIRS,
+  STATS_PATH,
 } from "../../src/domain/share.ts";
 import type { SiteOffer, SiteProvider } from "../../src/domain/site-data.ts";
 import { berlinIsoDate, isoWeekday, parseIsoDate } from "../../src/domain/time.ts";
@@ -376,6 +377,7 @@ export function imprintPage(): string {
 <p><strong>Angebote.</strong> Jede Nacht ruft ein Programm die Veranstaltungs- und Kursseiten dieser Anbieter ab. Eine KI (Claude von Anthropic) liest daraus Termine, Ort, Alter, Kosten und Anmeldung aus und schreibt die kurzen Beschreibungen. Programme prüfen das Ergebnis auf Form und Plausibilität, ein Mensch liest es nicht gegen.</p>
 <p><strong>Abruf.</strong> Das Programm meldet sich bei den Websites als „zwergenplan“ mit einem Link auf diese Seite, beachtet deren robots.txt und ruft die Veranstaltungsseiten einmal pro Nacht ab. Wer nicht abgerufen werden möchte, sperrt „zwergenplan“ in der robots.txt oder schreibt an die Adresse oben.</p>
 <p><strong>Wegzeiten</strong> rechnet der Zwergenplan selbst, aus Fahrplänen oder aus der Luftlinie. Sie sind Richtwerte.</p>
+<p><strong>Zahlen.</strong> Wie viele Angebote es je Stadt gibt und welche Angaben uns fehlen, steht unter <a href="${BASE}${STATS_PATH}">Zwergenplan in Zahlen</a>.</p>
 </div>
 <h2>Hinweise</h2>
 <div class="text">

@@ -1,4 +1,4 @@
-/* Tokens: Fallback-Schriften, Farben hell/dunkel, Tailwind-Theme, Kategorie-Farben. */
+/* Tokens: Fallback-Schriften, Farben hell/dunkel, Kategorie-Farben. Ohne Tailwind: Auch zahlen/ lädt diese Datei (Plan 0090). */
 
 /*
  * Fallback-Schriften mit Bricolage-Maßen (Plan 0003, E6; Plan 0007, E11, B6): bis die Webfont da ist
@@ -271,6 +271,10 @@
   --scrim: rgba(19, 33, 46, 0.45);
   /* Text auf Kategorie-, Status- und Akzentfarben ist in beiden Themes dunkel */
   --on-color: #13212e;
+  /* Text; Tailwind bekommt ihn als --font-sans (@theme in styles.css), zahlen/ nutzt ihn direkt (Plan 0090, E1) */
+  --font-text:
+    "Bricolage Grotesque Variable", "Bricolage Fallback Arial", "Bricolage Fallback Roboto", "Bricolage Fallback Noto",
+    "Bricolage Fallback DejaVu", system-ui, sans-serif;
   /* Überschriften: eigene Fallback-Faces (Plan 0007, E11), sonst wie --font-sans */
   --font-display:
     "Bricolage Grotesque Variable", "Bricolage Fallback Arial Display", "Bricolage Fallback Roboto Display",
@@ -356,14 +360,6 @@
   --on-hint: #eef3f8;
   --heart-tentative: color-mix(in srgb, #ff7070 38%, #1b2733);
   color-scheme: dark;
-}
-
-@theme {
-  --font-sans:
-    "Bricolage Grotesque Variable", "Bricolage Fallback Arial", "Bricolage Fallback Roboto", "Bricolage Fallback Noto",
-    "Bricolage Fallback DejaVu", system-ui, sans-serif;
-  --color-muted: var(--muted);
-  --color-ink: var(--ink);
 }
 
 /*

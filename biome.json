@@ -113,7 +113,7 @@
       }
     },
     {
-      "includes": ["src/ui/**", "src/main.tsx", "!src/ui/**/*.test.ts"],
+      "includes": ["src/ui/**", "src/zahlen/**/*.ts", "src/main.tsx", "!src/ui/**/*.test.ts"],
       "linter": {
         "rules": {
           "style": {
