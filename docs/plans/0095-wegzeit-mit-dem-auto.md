@@ -1,8 +1,8 @@
 # Plan 0095 – Wegzeit mit dem Auto
 
-Status: Entwurf
+Status: Review eingearbeitet
 Datum: 2026-12-30
-Mockup: https://claude.ai/artifact/LBkh2b9XqZ6sxdaLPg2Qhj (Feedback vom 2026-12-30 eingearbeitet: drei Optionen; Umsetzung erst nach Freigabe des neuen Stands)
+Mockup: https://claude.ai/artifact/LBkh2b9XqZ6sxdaLPg2Qhj (drei Optionen, vom Nutzer am 2026-12-30 freigegeben)
 Bezug: ADR 0011 (Tabelle Halt→Ort), ADR 0015 (Linien), ADR 0045 und 0056 (Datenweg, Monatslauf), ADR 0010 (Schichten), Plan 0019 (Wege-Sheet). Braucht ein neues ADR.
 
 ## Anlass
@@ -33,57 +33,99 @@ Live-Verkehr, Parkplatzangebot und -kosten, Abbiegeverbote, Fahrrad, eigene Zeit
 
 Straßen von Overpass im Netz-Rechteck, zu Kreuzungen zusammengezogen, Einbahnstraßen beachtet. Ein Dijkstra-Lauf rückwärts je Ort.
 
-| | Nürnberg/Fürth | Düsseldorf |
-|---|---|---|
-| Knoten / gerichtete Kanten | 40 549 / 88 575 | 44 527 / 92 597 |
-| Straßenauszug fürs Repo (gzip) | 1,10 MB (364 kB) | 1,18 MB (393 kB) |
-| Zum Vergleich: Fahrplanauszug heute | 1,1 MB | 1,5 MB |
-| Rechenzeit | 0,8 s für 86 Orte | 1,1 s für 112 Orte |
-| Tabelle im Browser (gzip) | 41 kB | 44 kB |
-| Näherung über die 3 nächsten Halte statt exakt | p95 1,2 Min., max. 9,5 | p95 1,7 Min., max. 6,8 |
+| | Nürnberg/Fürth | Düsseldorf | Oldenburg | Potsdam |
+|---|---|---|---|---|
+| Knoten / gerichtete Kanten | 40 549 / 88 575 | 44 527 / 92 597 | 9 896 / 22 108 | 15 792 / 34 077 |
+| Straßenauszug fürs Repo (gzip) | 1,10 MB (364 kB) | 1,18 MB (393 kB) | 266 kB (91 kB) | 418 kB (141 kB) |
+| Rechenzeit (Orte) | 0,8 s (86) | 1,1 s (112) | 0,1 s (19) | 0,1 s (21) |
+| Tabelle im Browser (gzip) | 41 kB | 44 kB | 4 kB | 5 kB |
+| Näherung über die 3 nächsten Halte statt exakt | p95 1,2, max. 9,5 Min. | p95 1,7, max. 6,8 | p95 1,4, max. 9,4 | p95 1,8, max. 6,8 |
 
 **Tempo.** Ohne Verkehr sind die Zeiten in der Stadt deutlich zu gut:
 
-| Minuten je 10 km, Stadtteile → Orte | Nürnberg | Düsseldorf | Zusammenhang mit OSRM |
-|---|---|---|---|
-| Tempolimit pur | 11,2 | 10,4 | 0,99 |
-| OSRM | 15,5 | 14,8 | – |
-| **0,65 × Limit (Autobahn 0,75) + 15 s je Ampel** | **23,2** | **22,2** | 0,97 / 0,96 |
-| TomTom 2025, Jahresmittel | 25:32 | 22:54 | |
+| Minuten je 10 km, Stadtteile → Orte | Nürnberg | Düsseldorf | Oldenburg | Potsdam |
+|---|---|---|---|---|
+| Tempolimit pur | 11,2 | 10,4 | 11,9 | 11,9 |
+| OSRM | 15,5 | 14,8 | 15,3 | 16,1 |
+| **0,65 × Limit (Autobahn 0,75) + 15 s je Ampel** | **23,2** | **22,2** | **21,4** | **22,7** |
+| Zusammenhang des fetten Modells mit OSRM | 0,97 | 0,96 | 0,91 | 0,98 |
+| TomTom 2025, Jahresmittel | 25:32 | 22:54 | – | – |
 
-Das fette Modell trifft die Größenordnung in beiden Städten mit denselben Werten. Einschränkungen: TomTom sagt nicht klar, ob die Zahl für Innenstadt oder Großraum gilt, und die Düsseldorfer stammt aus einem Suchergebnis. OSRM prüft nur die Form des Netzes, nicht den Verkehr. Oldenburg und Potsdam sind nicht gemessen.
+Das fette Modell trifft die Größenordnung mit denselben Werten. Einschränkungen: TomTom sagt nicht klar, ob die Zahl für Innenstadt oder Großraum gilt, und die Düsseldorfer stammt aus einem Suchergebnis. OSRM prüft nur die Form des Netzes, nicht den Verkehr. Für Oldenburg und Potsdam gibt es keinen Verkehrswert.
 
 **Wirkung.** Ab Gostenhof zeigt „bis 20 Min.“ mit Bus & Bahn 106 von 230 Angeboten, mit dem Auto rund 172 (mit OSRM × 1,5 + 5 Min. geschätzt). Mitgezählt ist ein Angebot ohne genaue Lage, das die App bei jeder Grenze zeigt.
 
-**Auto gegen Bus & Bahn.** Über alle Paare Stadtteil → Ort, die man nicht besser läuft, ist Bus & Bahn nur in 3,5 % (Nürnberg, 2 939 Paare) bzw. 1,4 % (Düsseldorf, 5 489 Paare) schneller, gerechnet mit derselben Schätzung. „Beides“ als „die schnellere Zeit“ sähe also fast immer aus wie „Auto“. Daraus folgt E10.
+**Auto gegen Bus & Bahn.** Über alle Paare Stadtteil → Ort, die man nicht besser läuft, ist Bus & Bahn nur in 3,5 % (Nürnberg, 2 939 Paare) bzw. 1,4 % (Düsseldorf, 5 489 Paare) schneller, gerechnet mit derselben Schätzung. „Beides“ als „die schnellere Zeit“ sähe also fast immer aus wie „Auto“. Daraus folgt E11.
 
 ## Entscheidungen
 
-- **E1 – Auszug.** `pnpm pipeline strassen` schreibt je Netz einen Straßenauszug (`strassen.json` neben dem jeweiligen `fahrplan.json`): Koordinaten, Kanten, Sekunden. Schema in `src/domain/schema.ts`.
-- **E2 – Tabelle.** `scripts/transit/` bekommt ein reines Modul für Graph und Dijkstra. Der Build schreibt je Netz `auto.json`: Minuten je Zelle, dieselben Zeilen (Haltbereiche) und Spalten (Orte) wie `wegzeit.json`, an deren `id` gebunden. Koordinaten stehen nicht noch einmal darin.
-- **E3 – Rechnung im Browser.** Abstandsgewichtetes Mittel der 3 nächsten Zeilen + 5 Min. fürs Parken. Ist der direkte Fußweg schneller, gilt er („5 Min. zu Fuß“). Die 5 Min. gelten überall (Nutzerentscheidung), als Konstante in der Domäne, nicht gemessen.
-- **E4 – Laden.** `auto.json` lädt wie `linien.json` nach der Tabelle mit niedriger Priorität, für alle mit Startpunkt, egal welche Art gewählt ist. So verrät kein Request die Wahl, und das Umschalten wirkt sofort. Preis: rund 45 kB mehr. Budget 64 kB.
-- **E5 – Wahl.** Gespeichert nur auf dem Gerät, Standard Bus & Bahn, nie in der URL. `wegzeit=20` in einem geteilten Link gilt für die Art des Empfängers.
-- **E6 – Anzeige** wie im Mockup: Umschalter in Einstellungen, Filter und Einführung; Auto-Symbol vor den Minuten, bei „Bus & Bahn“ wie heute ohne Symbol; Google Maps öffnet mit der passenden Art (`driving` oder `transit`). Bei „Auto“ gibt es nur einen Weg, die Kachel „Wo“ führt deshalb direkt zu Google Maps, wie heute ohne andere Wege. Der Untertitel von „Nächstgelegen“ nennt die Art.
-- **E7 – Rückfall.** Fehlt `auto.json` oder passt es nicht, gilt bei „Auto“ die Luftlinie mit dem heutigen Hinweis „Wegzeit fehlt“. Bei „Beides“ bleibt die Zeit, die da ist. Bus & Bahn bleibt davon unberührt.
-- **E8 – Aktualität.** Straßen ändern sich langsam: ein Lauf im Quartal, eigener Workflow nach dem Muster von `fahrplan.yml`. Scheitert der Abruf, bleibt der alte Auszug. Overpass antwortete beim Prototyp mehrfach mit 429 und 504, deshalb mit Wartezeit wiederholen.
-- **E9 – Lizenz.** Auszug und Tabelle unter ODbL, „© OpenStreetMap-Mitwirkende“ im Quellenhinweis, im README und in den Dateien. Das ist die vorsichtige Lesart, keine Rechtsberatung.
-- **E10 – „Beides“.** Kachel und Detail zeigen beide Zeiten nebeneinander, mit Symbol für jede Art, nicht nur die schnellere (Messung oben). Im Filter reicht es, wenn eine der beiden Zeiten passt; ein kurzer Satz unter dem Umschalter sagt das. Sortiert wird nach der kürzeren. Ist es zu Fuß am schnellsten, steht nur „zu Fuß“. „Wege ab …“ hat je Art einen Abschnitt und je Art einen Knopf nach Google Maps.
+### Daten und Build
+
+- **E1 – Auszug.** `pnpm pipeline strassen [--netz <netz>]` schreibt je Netz `strassen.json` neben den jeweiligen `fahrplan.json` (`dataPath`). Er hält **Rohangaben, keine Sekunden**: Knoten (Grad × 1e5, als Differenzen), Ampel-Knoten, Kanten mit Länge in Metern, Ampeln unterwegs und Straßenart (Tempolimit, Autobahn, Einbahn) und die Quelle mit dem OSM-Stand (`timestamp_osm_base`). Eine Änderung am Tempo braucht so keinen neuen Abruf. Zod-Schema in `src/domain/schema.ts`, nicht im JSON-Schema-Export (wie der Fahrplan).
+- **E2 – Schutz vor halben Auszügen.** Overpass meldet einen Abbruch in `remark`; dann gilt der Abruf als gescheitert. Ebenso bei weniger als 70 % der bisherigen Kanten (ohne `--force`) und wenn die größte zusammenhängende Komponente unter 70 % der Knoten liegt. Es bleibt immer der alte Auszug, der Lauf endet rot. 429 und 5xx werden mit Wartezeit wiederholt.
+- **E3 – Tempomodell und Rechnung im Build.** Neues reines Modul `scripts/transit/streets.ts`: Sekunden je Kante aus 0,65 × Limit (Autobahn 0,75) plus 15 s je Ampel, dann ein Dijkstra rückwärts je Ort.
+- **E4 – Einrasten.** Orte und Haltbereiche hängen am nächsten Knoten der **größten stark zusammenhängenden Komponente**, nie an einem, den nur Autobahn berührt. Damit erreicht jede Zeile jeden Ort; ein neuer Ort aus dem Nachtlauf (ADR 0052) kann den Build nicht rot machen. Liegt ein Ort über 500 m vom nächsten Knoten, warnt der Build (`::warning::`), er bricht nicht ab. Zellen über 120 Min. sind „keine Angabe“ (255), die App zeigt dann „über 2 Std.“ wie bei Bus & Bahn.
+- **E5 – `auto.json`** je Netz: Version, `table` (= `id` der `wegzeit.json`), Quelle, Minuten je Zelle in deren Zeilen und Spalten. Fehlt `strassen.json` im echten Build, ist er rot wie beim Fahrplan; im Fixture-Build warnt er. Budget 80 kB (Platz für rund 165 Orte, wie ADR 0011 rechnet) und je Netz höchstens 0,82 Byte je Zelle (gemessen 0,63–0,65). `.size-limit.json` misst nur `vgn`; die übrigen Netze prüft `scripts/check-data-size.ts` und bekommt `auto.json` in seine Liste. `pnpm data:validate` prüft `strassen.json` per Zod wie den Fahrplan.
+
+### Browser
+
+- **E6 – Rechnung** (`driveReach` in `src/domain/transit.ts`, also im Lazy-Chunk `assets/oepnv/`): abstandsgewichtetes Mittel der 3 nächsten Zeilen (Gewicht 1 / (Meter + 50)) plus `PARKING_MINUTES = 5` (Nutzerentscheidung, überall gleich). Ist der direkte Fußweg höchstens so lang, gilt er. „Außerhalb“ gilt wie bei Bus & Bahn. Zeilen mit „keine Angabe“ zählen im Mittel nicht mit; sind es alle drei, ist die Zeit `Infinity` („über 2 Std.“).
+- **E7 – Arten.** `TravelMode = "oepnv" | "auto" | "beides"`. Union `Reach` bekommt `{ kind: "auto"; minutes; byFoot }` und `{ kind: "beides"; minutes; oepnv; auto }`, `minutes` ist dort das Kleinere. `compareReach`, `withinLimit` und die Bänder in `listing.ts` rechnen nur mit `minutes`. Damit genügt im Filter eine der beiden Zeiten, und sortiert wird nach der kürzeren.
+  `ReachMode` heißt statt `oepnv` künftig `{ kind: "wegzeit"; travel: TravelMode; driveMissing?: true }`. Der neue Name zwingt jede Vergleichsstelle in die Typprüfung (`App.tsx`, `limitActive`, `LimitAction`, `reachNote`).
+- **E8 – Laden.** `auto.json` lädt für **alle** nach der Tabelle, neben `linien.json`, ein Request je Laden der Tabelle, unabhängig von der Wahl. Kein Request verrät also die Wahl, und Umschalten lädt nichts.
+  - Der Zustand „bereit“ bekommt `drive`: fehlt = unterwegs, `null` = gescheitert oder passt nicht, sonst die geprüften Minuten. Geprüft wird bei der Zustellung gegen `id` und Größe der Tabelle, ein eigenes „veraltet“ gibt es nicht.
+  - **Unterwegs:** Bei „Auto“ und „Beides“ ist `ReachMode` „laedt“ (Platzhalter ohne Layoutsprung), höchstens bis zum Zeitlimit von 8 s. „Bus & Bahn“ wartet nie.
+  - **Auffrischen:** `deliverLoad` wartet beim Neuladen auf die Autozeit, meldet dann Tabelle und Autozeit zusammen und erst danach die Linien. Bis dahin gelten die alten Werte. Passt die alte Tabelle nicht mehr zu den Orten der Seite, kommt die neue sofort.
+  - **Fehler:** Bei „Auto“ gilt die Luftlinie mit „Wegzeit fehlt“, bei „Beides“ bleibt Bus & Bahn mit `driveMissing`, und die Statuszeile sagt „Autozeit fehlt“. In beiden Fällen steht „Nochmal laden“ dort, wo es heute bei fehlender Wegzeit steht (Statuszeile, Filter-Sheet).
+  - **Wiederholen:** `want()` geht aus „bereit“ mit `drive: null` in das Neuladen wie `refresh`; Tabelle und Linien bleiben. Kommt es vom Knopf, gilt `drive` bis zur Antwort als unterwegs. Scheitert der Versuch, ist `drive` wieder `null`. Geladen werden alle drei Dateien, sonst passte die neue Autozeit womöglich nicht zur alten Tabelle.
+- **E9 – Wahl.** Schlüssel `zwergenplan.unterwegs`, nur auf dem Gerät, Standard Bus & Bahn, nie in der URL. `wegzeit=20` in einem geteilten Link gilt für die Art des Empfängers.
+
+### Anzeige
+
+Verbindlich ist das Mockup, hier in Worten:
+
+- **E10 – Umschalter** „Unterwegs mit“: drei Knöpfe „Bus & Bahn“ (Tram-Symbol), „Auto“ (Auto-Symbol), „Beides“. Er steht im Kind-Sheet als eigener Abschnitt über „Wegzeit ab“, in beiden Filter-Sheets unter der Überschrift „Wegzeit ab <Startpunkt>“ (ohne Startpunkt „Wegzeit“) über den Grenzen, und im Onboarding-Schritt „Weg“ über Standort und Stadtteil. Bei „Beides“ steht im Filter darunter: „Es reicht, wenn eine der beiden Zeiten passt.“
+- **E11 – Kurze Form** (Kachel, Anbieterzeile): Bus & Bahn wie heute. Auto: Auto-Symbol und „25 Min.“. Beides: Tram-Symbol „40“ · Auto-Symbol „25 Min.“. Zu Fuß: „5 Min. zu Fuß“ ohne Symbol; bei „Beides“ nur einmal, wenn beide zu Fuß am schnellsten sind. Jede Zeit ist ein Segment, das nicht umbricht; zwischen beiden darf die Zeile brechen. Jedes Symbol hat Vorlesetext („mit Bus und Bahn“, „mit dem Auto“). Beide stehen da, weil die schnellere allein fast immer das Auto wäre (Messung).
+- **E12 – Lange Form** (Detail, Orts-Sheet): „ca. 20 Min. mit dem Auto ab Gostenhof“; Beides: „ab Gostenhof ca. 20 Min. mit U1, ca. 20 Min. mit dem Auto“.
+- **E13 – „Wege ab …“.** Bus & Bahn wie heute, ohne Auto. Bei „Auto“ gibt es nur einen Weg: Die Kachel „Wo“ führt direkt zu Google Maps. Bei „Beides“ öffnet „Wo“ das Sheet immer dann, wenn das Auto eine eigene Zeit hat (nicht zu Fuß): Abschnitt „Mit Bus & Bahn“ mit den Wegen wie heute (die Marke „Vorschlag“ nur bei mehreren), Abschnitt „Mit dem Auto“ mit „ca. 20 Min. · inkl. 5 Min. Parken“. Hinweis: „Bus & Bahn laut Fahrplan, Di vormittags. Auto geschätzt für einen Vormittag, ohne aktuelle Staus.“ Ohne Linien steht im ersten Abschnitt nur „ca. 40 Min.“ bzw. „über 2 Std.“. Im Fuß zwei Knöpfe („Bus & Bahn“, „Auto“) unter „In Google Maps navigieren“, darunter „Schließen“.
+- **E14 – Einzelne Routen-Links** (Orts-Sheet, Anbieter-Orte, „Wo“ ohne Sheet): Auto → `driving`, Bus & Bahn → `transit`. Beides → die schnellere Art, ohne bekannte Zeit `transit`. Zu Fuß bleibt die gewählte Art, wie heute. Die Wahl gilt auch ohne Startpunkt.
+- **E15 – Texte.** Untertitel von „Nächstgelegen“: „Wegzeit ab …“, „Autozeit ab …“, „Kürzere Wegzeit ab …“. Gruppenköpfe der Liste ebenso je Art: „mit Bus & Bahn ab …“, „mit dem Auto ab …“, „mit Bus & Bahn oder Auto ab …“. Quellenhinweis im Kind-Sheet je Art: Auto nennt Vormittag unter der Woche, 5 Min. Parken, keine Staus, „Straßen und Stadtteile: © OpenStreetMap-Mitwirkende“ mit Link; Beides nennt beides samt Fahrplanquelle. Onboarding: Titel „Nur, was ihr gut erreicht“, Lead und Bild (Tram oder Auto) je Art. „So entsteht der Zwergenplan“ und Datenschutz (`imprintPage`) nennen Straßen aus OpenStreetMap und die Wahl des Verkehrsmittels unter den Angaben, die nur der Browser speichert.
+- **E16 – Unverändert:** „Zwergenplan in Zahlen“ rechnet weiter mit Bus & Bahn.
+
+### Budgets
+
+- **E20 – Budgets.** Der Umschalter ist eine Komponente im Start-Bundle, die Onboarding, Filter und Kind-Sheet teilen; Texte je Art, die nur das Kind-Sheet braucht, liegen wie `TRANSIT_RULE` im Lazy-Chunk. Im Onboarding-Chunk (7,29 von 7,3 kB) kommen nur drei Leads und das zweite Bild dazu. Das Bild ist Teil des freigegebenen Mockups; reicht der Platz nicht, steigt `Onboarding JS (lazy)` um das Gemessene, mit Begründung im ADR 0061 und als Nachtrag in ADR 0012. Dasselbe gilt für `Wegzeit JS (lazy)` (3 kB). Das Startbudget bleibt. Schritte 4 und 5 enden mit `pnpm build && pnpm size` und den Messwerten im ADR.
+
+### Betrieb
+
+- **E17 – Datenweg.** `strassen.json` zählt als Datendatei: `DATA_PATHS` in `scripts/lib/change-class.ts` **und** `ERLAUBT` in `ci.yml` (den Gleichstand prüft `ci-workflow.test.ts`), dazu die Biome-Ausnahme. Der Service Worker behandelt `auto.json` wie `linien.json` (`TRANSIT_FILES`).
+- **E18 – Aktualität.** Straßen ändern sich langsam. Die ersten Auszüge entstehen von Hand; ein Quartals-Workflow nach dem Muster von `fahrplan.yml` kommt nach dem Livegang (`docs/ideas.md`).
+- **E19 – Lizenz.** Auszug unter ODbL 1.0, mit Quelle in der Datei und im README. `auto.json` nennt „© OpenStreetMap-Mitwirkende“ (ODbL). Sie enthält keine Fahrplandaten, nur die `id` der Wegzeit-Tabelle; ihre Zeilenfolge folgt deren Haltbereichen, was das ADR ausdrücklich nennt. Vorsichtige Lesart, keine Rechtsberatung.
 
 ## Schritte
 
-1. ADR schreiben, Schema `strassen.json`, `pipeline strassen` mit Fixture-Test, Auszüge für alle vier Netze. `strassen.json` in `isDataPath` aufnehmen.
-2. Graph, Dijkstra und Tempomodell test-first (Einbahnstraße, Kreisverkehr, nicht angebundene Insel, Ampel). `data:build` schreibt `auto.json`; Gate: Jeder Stadtteil erreicht jeden Ort.
-3. Domäne: Zweig `auto` in `Reach`, „Beides“ als Paar aus beiden Zeiten, `compareReach`, `withinLimit`, Rundung, Texte in `src/ui/format.ts`, `mapsDirectionsUrl` mit Art.
-4. Laden (`src/data/transit.ts`, `use-transit.ts`), Einstellung in `preferences.ts`, Route im Service Worker.
-5. UI nach freigegebenem Mockup, E2E für Umschalten, Filter, Wege-Sheet und Rückfall, Eintrag in `SPEC_COVERS`.
-6. Zehn Strecken je Stadt von Hand gegen Google Maps an einem Dienstag um 9 Uhr prüfen. Liegt die mittlere Abweichung über 5 Min., Tempo oder Ampelzuschlag anpassen, bevor es live geht.
+Test-first; nach jedem Schritt `pnpm verify` grün.
+
+1. **ADR 0061** „Wegzeit mit dem Auto aus eigener Straßentabelle“. Es ergänzt ADR 0011 (nicht mehr nur Bus & Bahn, Budget), 0015 (was nach der Tabelle lädt) und 0045 (Datenpfade). Schema, `pipeline strassen` (`scripts/pipeline/lib/streets.ts` rein, `io/streets.ts` Netz), Tests mit kleiner Overpass-Antwort: Einbahn, `oneway=-1`, Kreisverkehr, Tempolimit-Formen, Ampel am Knoten und unterwegs, `remark`, zu dünner Auszug. Dann die vier echten Auszüge.
+2. **Build**: `scripts/transit/streets.ts` mit von Hand nachgerechneten Zellen (Einbahn, Insel, Autobahn-Knoten, Ampel, über 120 Min.), `auto.json`, Gates. Fiktive `strassen.json` für jedes Fixture-Netz mit Fahrplan (`vgn`, `vrr`, `oldenburg`), sonst prüfte E2E nur den Rückfall.
+3. **Domäne**: `decodeDriveTable`, `driveReach`, `Reach`-Zweige, `mapsDirectionsUrl` mit Art, Texte in `format.ts`.
+4. **Laden und Wahl**: `loadTransit`, Reducer (Tests: unterwegs, Auffrischen mit Linien vor Auto, alte Tabelle passt nicht mehr, Fehler und Wiederholen, passt nicht), Einstellung, Service Worker.
+5. **UI** nach E10–E15. Neue Spec `e2e/auto.spec.ts` mit Eintrag in `SPEC_COVERS`:
+   - Umschalten in Kind-Sheet, Filter und Onboarding; Wahl übersteht das Neuladen und steht nie in der URL.
+   - **Privatsphäre:** `auto.json` lädt bei jeder Art genau einmal; nach dem Umschalten folgt kein Request auf Wegzeit-Daten. Die vorhandenen Muster `(wegzeit|linien)\.json` in den Specs nehmen `auto` auf.
+   - Bei „Auto“ steht nirgends „Bus & Bahn“ außer auf dem Umschalter; Wege-Sheet bei „Beides“ auch ohne `linien.json`.
+   - Kachel, Filterzahl, Sortierung, Detail und Links je Art; Rückfall ohne `auto.json` bei „Auto“ und „Beides“ mit „Nochmal laden“.
+   - `expectMobileUx` für Kachel, Filter, Kind-Sheet, Onboarding und Wege-Sheet bei „Auto“ und „Beides“ in `mobile-ux.spec.ts` (320 px bei 200 %, Querformat, hell und dunkel, wie dort üblich).
+   - Danach `pnpm e2e:local --affected` (mit `--smoke`, weil sich der Datenbuild ändert), `/arch-review` und `/browser-review`.
+6. **Doku**: `docs/architecture.md` (Datenfluss, Wegzeit, beide Privatsphäre-Listen), README, Skill `babyevents-nuernberg` (neue Region braucht `pipeline strassen`), Impressum.
+7. **Plausibilität vor dem Livegang**: je Netz zehn Strecken als Liste mit unseren Minuten. Der Nutzer vergleicht sie mit eigener Erfahrung oder von Hand mit einer Karten-App, an einem Dienstag um 9 Uhr **außerhalb der Ferien**. Liegt die mittlere **absolute** Abweichung über 5 Min., werden Tempo oder Ampelzuschlag angepasst. Google-Zeiten werden weder gespeichert noch in Daten oder Code übernommen.
 
 ## Entscheidungen des Nutzers (2026-12-30)
 
 1. Pauschal 5 Min. fürs Parken sind in Ordnung.
 2. Der Umschalter kommt auch in den Filter.
-3. Wählbar sind alle drei Fälle: Bus & Bahn, Auto, beides. Daraus abgeleitet: Wer „Bus & Bahn“ wählt, sieht auch unter „Wege ab …“ kein Auto. Das ersetzt den Vergleich aus dem ersten Mockup.
+3. Wählbar sind alle drei Fälle: Bus & Bahn, Auto, beides. Daraus abgeleitet: Wer „Bus & Bahn“ wählt, sieht auch unter „Wege ab …“ kein Auto.
+4. Mockup mit drei Optionen freigegeben („Passt, weiter“).
 
 ## Quellen
 
@@ -93,6 +135,19 @@ Das fette Modell trifft die Größenordnung in beiden Städten mit denselben Wer
 - TomTom: https://www.tomtom.com/traffic-index/city/nuremberg/ und https://www.tomtom.com/traffic-index/dusseldorf-traffic/
 - ODbL-Anwendungsfälle: https://wiki.openstreetmap.org/wiki/License/Use_Cases
 
-## Review
+## Review (2026-12-30) – Verdict: Überarbeiten
 
-Steht aus. `/plan-review` folgt, sobald das überarbeitete Mockup freigegeben ist.
+Alle Befunde übernommen:
+
+- **B1** (Gate kann Datenstände stoppen): E4, Einrasten auf die größte Komponente, nur Warnung.
+- **B2** (Laden wie Linien passt nicht): E8 mit Teilzustand, Auffrischen und Wiederholen; Tests in Schritt 4.
+- **M1** Privatsphäre-Tests: Schritt 5. **M2** Tempomodell nur im Build: E1, E3. **M3** halbe Auszüge: E2. **M4** Maps-Links: E13, E14. **M5** Mobile-Prüfung: E11, Schritt 5. **M6** Fixtures und Prüfkommandos: Schritte 2 und 5. **M7** ADR-Umfang und Datenschutztext: Schritte 1 und 6, E15.
+- **m1** Anzeige in Worten: E10–E15. **m2** Budgets: E5. **m3** Plausibilität: Schritt 7. **m4** zweite Pfadliste: E17. **m5** Lizenz: E19. **m6** Workflow später: E18.
+
+## Review Runde 2 (2026-12-30) – Verdict: Freigabe mit Änderungen
+
+Alle Befunde übernommen:
+
+- **Blocker** Onboarding-Budget: E20.
+- **M1** Linien gehen beim Auffrischen verloren, **M2** `want()` wirft die Tabelle weg: E8 (Auffrischen, Wiederholen). **M3** `ReachMode` offen: E7, E8. **M4** Gruppenköpfe: E15, Schritt 5.
+- **m1** Sheet ohne Linien: E13. **m2** Datenbudget weiterer Netze, **m4** `data:validate`: E5. **m3** Mittelwert mit 255: E6.
