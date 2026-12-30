@@ -76,6 +76,30 @@ Bleibt es beim Dropdown, braucht „Weitere Städte“ einen eigenen E2E-Test.
 4. **Messen:** `pnpm pipeline guete` bestanden (ADR 0051). Nach einem Durchfallen wird die Ursache behoben, dann muss die Messung zweimal hintereinander bestehen. **Mengenziele**, vor der ersten Messung gesetzt und nach Einwohnern aus denen für Düsseldorf (40 Anbieter, 300 Angebote bei 619 000) umgerechnet: mindestens 12 Anbieter mit Angeboten und 90 Angebote. Byte je Zelle ansehen (`pnpm data:build`).
 5. **Freischalten:** `isPublic: true`, `publicSince`, E4, Texte (`index.html`, `manifest.webmanifest`, README, `CLAUDE.md`), Fixtures (`tests/fixtures/netze/potsdam/offers.json`, ein Anbieter in `tests/fixtures/providers.yaml`). Betroffene Tests: `regions.test.ts`, `onboarding.test.ts`, `network-choice.test.ts`, `load-data.test.ts`, `nightly.test.ts`, `network.test.ts`, `e2e/netze.spec.ts`, `e2e/onboarding.spec.ts`. Prüfen mit `pnpm verify`, `pnpm e2e:local --affected --smoke`, `pnpm build && pnpm size` und `/browser-review`; nach dem Deploy `/browser-review live`.
 
+## Katalog (Schritt 2, 2026-12-30)
+
+Trockenlauf 52702155567: 13 Anbieter vorgeschlagen, 23 verworfen, 13 Klärfälle. In den Katalog kommen **16 Anbieter**.
+
+**Übernommen: 12 der 13**, mit Korrekturen: `treffpunkt-freizeit` eine Liste mit `detail` statt zehn überlappender Kalenderansichten, `geburtshaus-apfelbaum` zwei statt sieben Seiten, `potsdam-bewegt-e-v` und `buergerhaus-bornim` ohne die zweite Fassung derselben Seite, `evangelische-kirchengemeinde-babelsberg` die feste Seite statt des Gemeindebriefs vom Februar 2026, `bornimer-sc-e-v` echte Adressen statt Ortsteilmitten, fehlende Postleitzahlen.
+
+**Nicht übernommen:** Ev. Erlöserkirchengemeinde (Krabbelgruppe). Die einzige Quelle ist ein Beitrag von 2022 über eine selbst organisierte Gruppe, keine zweite Seite der Gemeinde nennt sie. Wieder prüfen, wenn sie dort auftaucht.
+
+**Klärfälle:**
+
+| Kandidat | Entscheidung |
+|---|---|
+| Bäder Potsdam, Kiezbad Am Stern und Mini-Kurs im blu | aufgenommen (`baeder-potsdam`), Termine im Kursshop |
+| Hebamme Potsdam, PEKiP | aufgenommen (`hebamme-potsdam`), Crawl-delay 20 s hält der Nachtlauf ein |
+| fabrik Potsdam | aufgenommen (`fabrik-potsdam`), ein Kurs ab 1,5 Jahren |
+| ROCHENKINDER | aufgenommen (`rochenkinder`), Kurs für 2- bis 3-Jährige in der Steinstraße |
+| Werner-Alfred-Bad | offen: Babyschwimmen ab 5 Monaten, aber Zeiten nur im eingebetteten Buchungssystem, im Abruf leer |
+| Städtische Musikschule, Klanggarten ab 6 Monaten | offen: Kurszeiten nur auf vv.potsdam.de, dort antwortet robots.txt mit HTTP 503 |
+| Babyzeit Potsdam, Hochschulsport (Babyschwimmen), Uni Potsdam FamFIT | offen: robots.txt nicht erreichbar (HTTP 503) |
+| hebammen-potsdam.de (PEKiP) | nicht: robots.txt sperrt die Seite |
+| hebammeinpotsdam.de | nicht: HTTP 403 |
+
+Die offenen prüft das nächste Entdecken von selbst wieder.
+
 ## Tests
 
 - `regions.test.ts`: Alter Markt und Stadtgrenze in der bbox, Umland und Berlin draußen, Netz-bboxen ohne Überlappung (vorhandener Test), `kreis`.
