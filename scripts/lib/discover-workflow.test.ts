@@ -4,8 +4,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import { parse } from "yaml";
-import { NETWORK_IDS } from "../../src/domain/regions.ts";
+import { NETWORK_IDS, regionsOf } from "../../src/domain/regions.ts";
 import { DISCOVER_BUDGET_MIN, PFLEGE_BUDGET_MIN } from "../pipeline/lib/cost.ts";
+import { FRESH_DAYS } from "../pipeline/lib/discover-month.ts";
 import { type TempRepo, tempRepo } from "./temp-repo.ts";
 
 interface Step {
@@ -56,6 +57,7 @@ interface Run {
   event: string;
   status: string;
   created_at: string;
+  display_title?: string;
 }
 const runs = (...list: Run[]) => JSON.stringify({ total_count: list.length, workflow_runs: list });
 /** Je Netz ein Tag (Plan 0101), Reihenfolge wie `NETWORK_IDS` */
@@ -66,7 +68,7 @@ const SELF = 4711;
 const nachtFertig: Run = { id: 900, event: "schedule", status: "completed", created_at: "2026-12-14T08:00:00Z" };
 const eigenerLauf: Run = { id: SELF, event: "workflow_dispatch", status: "in_progress", created_at: JETZT };
 
-/** `gh` im PATH von runModus: gibt je Workflow die Liste aus FAKE_NIGHTLY bzw. FAKE_DISCOVER aus */
+/** `gh` im PATH von runModus: gibt je Workflow die Liste aus FAKE_NIGHTLY bzw. FAKE_DISCOVER aus (ab der zweiten Frage FAKE_LATER) */
 const ghBin = join(tmp, "gh-bin");
 mkdirSync(ghBin, { recursive: true });
 writeFileSync(
@@ -75,7 +77,11 @@ writeFileSync(
 [ -n "$FAKE_GH_FAIL" ] && { echo "HTTP 502" >&2; exit 1; }
 case "$*" in
   *"repos/$REPO/actions/workflows/nightly.yml/runs"*) printf '%s' "$FAKE_NIGHTLY" ;;
-  *"repos/$REPO/actions/workflows/discover.yml/runs"*) printf '%s' "$FAKE_DISCOVER" ;;
+  *"repos/$REPO/actions/workflows/discover.yml/runs"*)
+    if [ -n "$FAKE_LATER" ] && [ -e "$GITHUB_OUTPUT.asked" ]; then printf '%s' "$FAKE_LATER"
+    else printf '%s' "$FAKE_DISCOVER"; touch "$GITHUB_OUTPUT.asked"; fi ;;
+  *"repos/$REPO/contents/data/discover/fuerth.json?ref=main"*) printf '%s' "$FAKE_FUERTH" ;;
+  *"repos/$REPO/contents/data/discover/nuernberg.json?ref=main"*) printf '%s' "$FAKE_NUERNBERG" ;;
   *) echo "unerwartet: $*" >&2; exit 2 ;;
 esac
 `,
@@ -432,7 +438,7 @@ describe("discover.yml: lauf=pflege (Plan 0049, Nachtrag 3, Schritt B; S2)", () 
     expect(workflow.permissions).toEqual({ contents: "read" });
     for (const [id, job] of Object.entries(workflow.jobs)) {
       if (id === "veroeffentlichen") expect(job.permissions?.["contents"]).toBe("write");
-      else if (id === "modus") expect(job.permissions).toEqual({ actions: "read" });
+      else if (id === "modus") expect(job.permissions).toEqual({ actions: "read", contents: "read" });
       else expect(job.permissions).toBeUndefined();
     }
   });
@@ -472,26 +478,27 @@ describe("discover.yml: Zeitplan und Budget der Pflege (Plan 0049, S2, Teil C)",
     }
   });
 
-  it("PFLEGE_MODUS gilt nur für die Pflege; ENTDECKEN_MODUS liest keiner mehr", () => {
+  it("PFLEGE_MODUS und ENTDECKEN_MODUS gelten nur im Zeitplan, von Hand bleibt es ohne Angabe trocken", () => {
     const env = modus?.env ?? {};
     expect(env["VAR_PFLEGE_MODUS"]).toBe("${{ vars.PFLEGE_MODUS }}");
-    expect(Object.values(env).join(" ")).not.toContain("ENTDECKEN_MODUS");
+    expect(env["VAR_ENTDECKEN_MODUS"]).toBe("${{ vars.ENTDECKEN_MODUS }}");
+    expect(outputOf({ INPUT_MODUS: "", VAR_ENTDECKEN_MODUS: "live" }, "modus")).toBe("trocken");
     expect(outputOf({ INPUT_LAUF: "entdecken", VAR_PFLEGE_MODUS: "live" }, "modus")).toBe("trocken");
     expect(outputOf({ INPUT_LAUF: "pflege", VAR_PFLEGE_MODUS: "live" }, "modus")).toBe("trocken");
   });
 
-  it("Budgetschritt vor der Übergabe, für die Pflege mit Seiten in beiden Modi, trocken nur messend (M2)", () => {
+  it("Budgetschritt vor der Übergabe, nur mit neuen Seiten oder Anbietern, trocken nur messend (M2)", () => {
     const at = (name: string) => steps.findIndex((s) => s.name === name);
     const budget = steps[at("Budget (katalog-budget)")];
     expect(at("Budget (katalog-budget)")).toBeGreaterThan(at("Pflege"));
     expect(at("Budget (katalog-budget)")).toBeLessThan(at("Commits sichern (live)"));
     expect(budget).toMatchObject({ id: "budget", "timeout-minutes": 30 });
     expect(budget?.if?.replace(/\s+/g, " ").trim()).toBe(
-      "needs.modus.outputs.lauf == 'pflege' && inputs.stichprobe == '' && " +
-        "steps.pflege.outputs.seiten != '' && steps.pflege.outputs.seiten != '0'",
+      "!inputs.eval && inputs.stichprobe == '' && " +
+        "!contains(fromJSON('[\"\", \"0\"]'), steps.pflege.outputs.seiten || steps.discover.outputs.neu || '')",
     );
     expect(budget?.env).toMatchObject({
-      RUN_DIR: "${{ steps.pflege.outputs.run_dir }}",
+      RUN_DIR: "${{ steps.discover.outputs.run_dir || steps.pflege.outputs.run_dir }}",
       MODUS: "${{ needs.modus.outputs.modus }}",
       BASIS: "${{ steps.stand.outputs.basis || github.sha }}",
       LEFTHOOK: "0",
@@ -648,7 +655,7 @@ describe("discover.yml: Sperre nach dem Zustand des Nachtlaufs (Plan 0062)", () 
     });
     // veroeffentlichen ohne Gruppe: eingereiht beim Ende von entdecken verdrängte es einen wartenden Nachtlauf
     for (const job of ["modus", "veroeffentlichen", "ampel"]) expect(workflow.jobs[job]?.concurrency).toBeUndefined();
-    expect(workflow.jobs["modus"]?.permissions).toEqual({ actions: "read" });
+    expect(workflow.jobs["modus"]?.permissions).toEqual({ actions: "read", contents: "read" });
     expect(modus?.env).toMatchObject({
       GH_TOKEN: "${{ github.token }}",
       REPO: "${{ github.repository }}",
@@ -811,5 +818,142 @@ describe("discover.yml: Sperre nach dem Zustand des Nachtlaufs (Plan 0062)", () 
   it("Eingabefehler vor dem Abruf: kein gh-Aufruf nötig", () => {
     const r = runModus({ INPUT_MODEL: "sonnet", FAKE_GH_FAIL: "1" });
     expect(r.stdout).toContain("model und effort nur mit eval");
+  });
+});
+
+describe("discover.yml: Monatslauf (Plan 0098, D4)", () => {
+  const state = (entdeckt?: string) => JSON.stringify({ region: "x", ...(entdeckt ? { entdeckt } : {}) });
+  /** Montag, 4. Januar, ohne Pflege: Der Nachtlauf ist durch, beide Regionen liefen zuletzt im Dezember vollständig */
+  const monthly = {
+    EVENT: "schedule",
+    SCHEDULE: "30 8 1-7 * *",
+    INPUT_LAUF: "",
+    INPUT_MODUS: "",
+    JETZT_UTC: "2027-01-04T12:00:00Z",
+    FAKE_FUERTH: state("2026-12-02"),
+    FAKE_NUERNBERG: state("2026-12-01"),
+  };
+  const waiting = { FAKE_NIGHTLY: runs({ ...nachtFertig, id: 901, status: "pending" }) };
+  const old = { FAKE_NUERNBERG: state("2026-10-25") };
+  const run = (id: number, over: Partial<Run> = {}): Run => ({ ...eigenerLauf, id, status: "in_progress", ...over });
+
+  it("Cron setzt entdecken und live; mit ENTDECKEN_MODUS=trocken startet nichts", () => {
+    const r = runModus(monthly);
+    expect(r.status).toBe(0);
+    for (const line of ["starten=true", "lauf=entdecken", "modus=live"]) expect(r.output).toContain(line);
+    const off = runModus({ ...monthly, VAR_ENTDECKEN_MODUS: "trocken" });
+    expect(off).toMatchObject({ status: 0, output: "starten=false\n" });
+    expect(runModus({ ...monthly, VAR_ENTDECKEN_MODUS: "laut" }).status).toBe(1);
+  });
+
+  it("fertiger Monat endet grün, noch vor den Sperren; eine offene Region genügt für einen Lauf", () => {
+    const done = { FAKE_FUERTH: state("2027-01-01"), FAKE_NUERNBERG: state("2027-01-01") };
+    expect(runModus({ ...monthly, ...done, ...waiting })).toMatchObject({ status: 0, output: "starten=false\n" });
+    expect(runModus({ ...monthly, ...done, FAKE_FUERTH: state("2026-12-02") }).output).toContain("starten=true");
+  });
+
+  it("abgewiesen: grün mit Hinweis bis 70 Tage nach dem letzten vollständigen Lauf, danach rot", () => {
+    const r = runModus({ ...monthly, ...waiting });
+    expect(r).toMatchObject({ status: 0, output: "starten=false\n" });
+    expect(r.stdout).toContain("::notice::Monatslauf abgewiesen");
+    // 26.10. ist 70 Tage her, 25.10. 71
+    expect(runModus({ ...monthly, ...waiting, FAKE_NUERNBERG: state("2026-10-26") }).status).toBe(0);
+    expect(runModus({ ...monthly, ...waiting, ...old })).toMatchObject({ status: 1, output: "" });
+    expect(modus?.run).toContain(`- ${FRESH_DAYS} days`);
+    // von Hand bleibt eine Abweisung rot
+    expect(runModus({ ...waiting }).status).toBe(1);
+  });
+
+  it("fehlt entdeckt oder ist der Zustand nicht lesbar, ist eine Abweisung rot; ohne Sperre läuft er", () => {
+    for (const broken of [state(), "", "{"]) {
+      expect(runModus({ ...monthly, ...waiting, FAKE_FUERTH: broken }).status).toBe(1);
+      expect(runModus({ ...monthly, FAKE_FUERTH: broken }).output).toContain("starten=true");
+    }
+  });
+
+  it("von zwei gleichzeitigen Läufen läuft genau einer: Der jüngere weicht, ein wiederholter jedem", () => {
+    expect(runModus({ ...monthly, FAKE_DISCOVER: runs(eigenerLauf, run(SELF - 1)) }).output).toBe("starten=false\n");
+    const hand = { FAKE_DISCOVER: runs(run(SELF + 1), eigenerLauf) };
+    expect(runModus(hand).output).toContain("starten=true");
+    // der Monatslauf weicht auch einem jüngeren; der wartet und weist sich erst ab, wenn er bleibt
+    expect(runModus({ ...monthly, ...hand }).output).toBe("starten=false\n");
+    const month = run(SELF - 1, { display_title: "Entdecken (Monatslauf)" });
+    const wait = { WARTEN_S: "0", FAKE_DISCOVER: runs(eigenerLauf, month) };
+    expect(runModus(wait)).toMatchObject({ status: 1, output: "" });
+    expect(runModus({ ...wait, FAKE_LATER: runs(eigenerLauf) }).output).toContain("starten=true");
+    const again = { ...hand, RUN_ATTEMPT: "2", FAKE_DISCOVER: runs(run(SELF + 1), eigenerLauf) };
+    expect(runModus(again).status).toBe(1);
+  });
+
+  it("an ihren vier Tagen hat die Pflege Vorrang, auch wenn sie erst in seine Laufzeit fiele", () => {
+    const wednesday = { ...monthly, JETZT_UTC: "2027-02-03T12:00:00Z", FAKE_NUERNBERG: state("2027-01-02") };
+    const due = "2027-02-03T07:00:00Z";
+    const pflege = run(4000, { event: "schedule", status: "completed", created_at: due });
+    expect(runModus({ ...wednesday, FAKE_DISCOVER: runs(eigenerLauf) }).output).toBe("starten=false\n");
+    expect(runModus({ ...wednesday, FAKE_DISCOVER: runs(eigenerLauf, pflege) }).output).toContain("starten=true");
+    // ein früherer Monatslauf desselben Tages ist keine Pflege
+    const other = { ...pflege, display_title: "Entdecken (Monatslauf)" };
+    expect(runModus({ ...wednesday, FAKE_DISCOVER: runs(eigenerLauf, other) }).output).toBe("starten=false\n");
+    const at = (JETZT_UTC: string) => runModus({ ...wednesday, JETZT_UTC }).output;
+    expect(at("2027-02-02T20:00:00Z")).toContain("starten=true");
+    expect(at("2027-02-02T23:30:00Z")).toBe("starten=false\n");
+    // Do bis Sa pflegt je ein weiteres Netz (Plan 0101), sonntags keines
+    for (const tag of ["04", "05", "06"]) expect(at(`2027-02-${tag}T12:00:00Z`)).toBe("starten=false\n");
+    expect(at("2027-02-07T12:00:00Z")).toContain("starten=true");
+    // Ist die Pflege des Tages durch, zählt der nächste Termin: mittwochs der am Donnerstag, samstags der am Mittwoch
+    const nach = (tag: string, zeit: string) => {
+      const kam = { ...pflege, created_at: `2027-02-${tag}T07:00:00Z` };
+      const JETZT_UTC = `2027-02-${tag}T${zeit}:00Z`;
+      return runModus({ ...wednesday, JETZT_UTC, FAKE_DISCOVER: runs(eigenerLauf, kam) }).output;
+    };
+    expect(nach("03", "23:30")).toBe("starten=false\n");
+    expect(nach("06", "23:30")).toContain("starten=true");
+  });
+
+  it("jeder Monat hat mindestens zwei Tage ohne Pflege im Fenster", () => {
+    const tage = /TAGE_PFLEGE="(\d+)"/.exec(modus?.run ?? "")?.[1] ?? "";
+    expect(tage).toBe(
+      Object.keys(PFLEGE_CRONS)
+        .map((c) => c.slice(-1))
+        .join(""),
+    );
+    const fenster = /"30 8 1-(\d) \* \*"/.exec(modus?.run ?? "");
+    const bis = Number(fenster?.[1]);
+    for (let erster = 0; erster < 7; erster++) {
+      const frei = Array.from({ length: bis }, (_, i) => ((erster + i) % 7) + 1).filter(
+        (t) => !tage.includes(String(t)),
+      );
+      expect(frei.length).toBeGreaterThanOrEqual(2);
+    }
+  });
+
+  it("Name des Laufs: Daran erkennt modus den Monatslauf", () => {
+    const name = readFileSync(new URL("../../.github/workflows/discover.yml", import.meta.url), "utf8");
+    expect(name).toContain("github.event.schedule == '30 8 1-7 * *' && 'Entdecken (Monatslauf)'");
+    expect(modus?.run).toContain('.display_title != "Entdecken (Monatslauf)"');
+  });
+
+  it("Regionen im Skript wie das Netz; starten=false überspringt Lauf und Ampel", () => {
+    const listed = /REGIONEN="([^"]+)"/.exec(modus?.run ?? "")?.[1]?.split(" ");
+    expect(listed?.sort()).toEqual([...regionsOf("vgn")].sort());
+    expect(entdecken?.if).toBe("needs.modus.outputs.starten == 'true'");
+    expect(workflow.jobs["ampel"]?.if).toBe(
+      "always() && needs.modus.result == 'success' && needs.modus.outputs.starten == 'true'",
+    );
+  });
+
+  it("der Lauf bekommt --monat nur im Zeitplan; veroeffentlichen kennt die Grenze aus den Eingaben", () => {
+    const step = steps.find((s) => s.name === "Entdecken");
+    expect(step?.env?.["MONAT"]).toBe("${{ github.event_name == 'schedule' }}");
+    const args = (MONAT: string) =>
+      runWithFakePnpm(step?.run ?? "exit 99", { MODUS: "live", MONAT, REGION: "", TERMS: "", MODEL: "", EFFORT: "" });
+    expect(args("true")).toBe("pipeline discover --monat");
+    expect(args("false")).toBe("pipeline discover");
+    const publish = workflow.jobs["veroeffentlichen"]?.steps.find((s) => s.id === "publish");
+    expect(publish?.env).toMatchObject({
+      BOOTSTRAP: "${{ inputs.bootstrap }}",
+      MAX_NEW: "${{ inputs.max_new }}",
+      REGION: "${{ inputs.region }}",
+    });
   });
 });

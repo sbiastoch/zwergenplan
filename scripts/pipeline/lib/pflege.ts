@@ -13,7 +13,7 @@ import type { DiscoverState, PflegeErgebnis, Seite } from "./discover-state.ts";
 import { mergeProofUnit } from "./katalog-budget.ts";
 import type { ProviderRaw, UnitState, Verdict } from "./raw.ts";
 import { eventUnits } from "./refresh.ts";
-import { unitIdOf, unitsOf } from "./units.ts";
+import { adoptedOn, unitIdOf, unitsOf } from "./units.ts";
 import { canonicalUrl, normalizeUrl } from "./url.ts";
 import { eventsIn, isAdmitted } from "./verdicts.ts";
 import { asRead } from "./wording.ts";
@@ -47,7 +47,7 @@ const IDLE_AUTO_DAYS = 56;
 /** Angehängte Seiten, die zählen: Eine tote oder leere nähme sonst für immer einer neuen den Platz */
 export const livingAutoPages = (p: Pick<Anbieter, "programme">, raw: ProviderRaw | undefined, today: string): number =>
   p.programme.filter((g) => {
-    if (g.auto === undefined) return false;
+    if (g.auto === undefined || g.auto === adoptedOn(p)) return false;
     const unit = raw?.units[unitIdOf(g)];
     return daysBetween(g.auto, today) < IDLE_AUTO_DAYS || eventUnits(eventsIn(unit).filter(isAdmitted), today) > 0;
   }).length;

@@ -1,9 +1,9 @@
-# Entdecken neuer Anbieter (Plan 0032, E7) je Region (leer = die des Netzes vgn), per workflow_dispatch: Die Wochen-Crons sind mit
-# Plan 0050, S1 entfallen; die Monats-Crons kommen mit S6. Der einzige Zeitplan ist die Pflege (unten). Zwei Modi:
+# Entdecken neuer Anbieter (Plan 0032, E7) je Region (leer = die des Netzes vgn), per workflow_dispatch. Der Monatslauf
+# (Plan 0098, D4: vom 1. bis 7., live, bis jede Region einmal vollständig lief) ist vorbereitet, sein Cron
+# „30 8 1-7 * *“ kommt nach der Freigabemessung (D5). Zwei Modi:
 #
 #   trocken  `pnpm pipeline discover --dry-run`: alle Schritte echt (Websuche, Bewerten, Ertragsbeweis), Bericht
-#            „würde aufnehmen“/„verworfen“ im Job-Summary, Artefakt runs/. Kein Commit, kein Issue. Stufe 4 läuft zwei
-#            Wochen so, bevor der Nutzer den Modus live freigibt.
+#            „würde aufnehmen“/„verworfen“ im Job-Summary, Artefakt runs/. Kein Commit, kein Issue.
 #   live     wie trocken, aber je neuem Anbieter ein Commit nach G1 (data:validate, check:fast) und G2 (nur neue
 #            Katalogeinträge), am Ende ein Commit mit data/discover und data/kosten.csv. Die Commits gehen als
 #            git-Bundle an den Job `veroeffentlichen`, der allein Schreibrecht hat: `pull --rebase`, Prüfung, Push nach
@@ -25,9 +25,13 @@
 #
 # Wie nightly.yml: Der Job mit dem Modell hat nur `contents: read`, das Token zum Pushen setzt nur der Push-Schritt
 # (persist-credentials: false). Rot: Abbruch (Auth, Limit), Bremse und Zeitbudget (Pflege: nur,
-# wenn ein Anbieter über 21 Tage nicht dran war), G1 rot, G2, Budget rot (auch nur
+# wenn ein Anbieter über 21 Tage nicht dran war; Entdecken: nur, wenn eine Region über 70 Tage nicht vollständig war), G1 rot, G2, Budget rot (auch nur
 # gemessen), main mit neuem Code seit dem Auslösen, Push gescheitert.
 name: Entdecken
+# `modus` unterscheidet daran den Monatslauf von der Pflege, die auch der Zeitplan startet (Plan 0098, D4)
+run-name: >-
+  ${{ github.event.schedule == '30 8 1-7 * *' && 'Entdecken (Monatslauf)' || github.event.schedule && 'Pflege (Zeitplan)'
+  || inputs.eval && 'Entdecken (Eval)' || inputs.lauf == 'pflege' && 'Pflege (von Hand)' || 'Entdecken (von Hand)' }}
 
 on:
   schedule:
@@ -106,12 +110,13 @@ permissions:
 env:
   # gepinnt wie nightly.yml; Update nur mit Eval-Lauf und llm.test.ts (R7)
   CLI_VERSION: "2.1.358"
-  # Modell beim Entdecken (Plan 0048, Nachtrag 4): Opus mit Effort high für Ertragsbeweis, Suche und Bewerten.
-  # Der Ertragsbeweis schreibt auch die Lesung mit; der Nachtlauf (haiku/high) liest danach nur, was auf den Seiten neu
+  # Modell beim Entdecken (Plan 0048, Nachtrag 4): Opus für alles. Der Ertragsbeweis
+  # liest seit Plan 0098, D5 mit low (evals/results.md, 2026-12-31), Suche und Bewerten mit high.
+  # Er schreibt auch die Lesung mit; der Nachtlauf (haiku/high) liest danach nur, was auf den Seiten neu
   # ist (ADR 0049).
   LLM_MODEL_EXTRACT: opus
   LLM_MODEL_FALLBACK: opus
-  LLM_EFFORT_EXTRACT: high
+  LLM_EFFORT_EXTRACT: low
   LLM_MODEL_DISCOVER: opus
   LLM_EFFORT_DISCOVER: high
 
@@ -119,21 +124,26 @@ jobs:
   modus:
     name: Modus
     runs-on: ubuntu-latest
-    timeout-minutes: 2
-    # liest nur die Läufe von nightly.yml und discover.yml (Plan 0062, E2)
+    # bis zu 3 Min. wartet `zustand` auf einen Monatslauf, der gleich weicht
+    timeout-minutes: 6
+    # liest die Läufe von nightly.yml und discover.yml (Plan 0062, E2) und den Zustand des Entdeckens (Plan 0098, D4)
     permissions:
       actions: read
+      contents: read
     outputs:
       modus: ${{ steps.m.outputs.modus }}
       lauf: ${{ steps.m.outputs.lauf }}
       timeout: ${{ steps.m.outputs.timeout }}
       netz: ${{ steps.m.outputs.netz }}
+      # `false`: im Zeitplan ist heute nichts zu tun, der Lauf endet grün
+      starten: ${{ steps.m.outputs.starten }}
     steps:
       - id: m
         env:
           EVENT: ${{ github.event_name }}
           SCHEDULE: ${{ github.event.schedule }}
           VAR_PFLEGE_MODUS: ${{ vars.PFLEGE_MODUS }}
+          VAR_ENTDECKEN_MODUS: ${{ vars.ENTDECKEN_MODUS }}
           INPUT_MODUS: ${{ inputs.modus }}
           INPUT_LAUF: ${{ inputs.lauf }}
           INPUT_ONLY: ${{ inputs.only }}
@@ -153,23 +163,46 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
           # Zeitbudgets in Minuten wie DISCOVER_BUDGET_MIN und PFLEGE_BUDGET_MIN (lib/cost.ts); der Job entdecken hat
           # 90 Min. mehr für Ertragsbeweis, Abschluss und Einrichtung (Test: discover-workflow.test.ts)
           BUDGET_ENTDECKEN: "240"
           BUDGET_PFLEGE: "240"
         run: |
           fehler() { echo "::error::$1"; exit 1; }
+          nichts_zu_tun() {
+            echo "::notice::$1"
+            echo "Heute kein Lauf: $1" >> "$GITHUB_STEP_SUMMARY"
+            echo "starten=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          }
+          # Der Monatslauf hat drei Tage ohne Pflege und zwei Monate Luft: Eine Abweisung ist erst rot, wenn eine Region zu lange
+          # nicht vollständig war (FRESH_DAYS, lib/discover-month.ts)
+          frisch=false
+          abweisen() {
+            [[ "$frisch" != true ]] || nichts_zu_tun "$1"
+            fehler "$1"
+          }
+          name=Entdecken
           if [[ "$EVENT" == schedule ]]; then
-            # je Cron ein Lauf; live ohne Zutun (ADR 0062), PFLEGE_MODUS=trocken hält die Pflege an
+            # je Cron ein Lauf; live ohne Zutun (ADR 0062), PFLEGE_MODUS=trocken hält die Pflege an,
+            # ENTDECKEN_MODUS=trocken den Monatslauf: Trocken merkt er sich nichts und liefe siebenmal im Monat
+            lauf=pflege
+            modus="${VAR_PFLEGE_MODUS:-live}"
             case "$SCHEDULE" in
+              "30 8 1-7 * *")
+                lauf=entdecken; modus=live; name=Monatslauf; netz=vgn
+                case "$VAR_ENTDECKEN_MODUS" in
+                  ""|live) ;;
+                  trocken) nichts_zu_tun "ENTDECKEN_MODUS=trocken hält den Monatslauf an" ;;
+                  *) fehler "unbekannter ENTDECKEN_MODUS: $VAR_ENTDECKEN_MODUS" ;;
+                esac ;;
               "10 5 * * 3") netz=vgn ;;
               "10 5 * * 4") netz=vrr ;;
               "10 5 * * 5") netz=oldenburg ;;
               "10 5 * * 6") netz=potsdam ;;
               *) fehler "unbekannter Zeitplan: $SCHEDULE" ;;
             esac
-            lauf=pflege
-            modus="${VAR_PFLEGE_MODUS:-live}"
           else
             modus="${INPUT_MODUS:-trocken}"
             lauf="${INPUT_LAUF:-entdecken}"
@@ -191,7 +224,12 @@ jobs:
           #   Daten-Lauf (Gruppe daten): abgewiesen, wenn ein Nachtlauf wartet (D1), denn entdecken verdrängte ihn,
           #     und wenn ein anderer Lauf von Entdecken aktiv ist (D2): Die Gruppe hält nur entdecken, ein zweiter
           #     Lauf begänne vor dem Push des ersten auf altem Stand. Läuft der Nachtlauf, wartet entdecken hinter
-          #     ihm; kommt er später, wartet er hinter entdecken. Beides verdrängt nichts.
+          #     ihm; kommt er später, wartet er hinter entdecken. Beides verdrängt nichts. Von zwei Läufen weicht nur
+          #     der jüngere (höhere ID), sonst wiesen sie einander ab; ein wiederholter Lauf hat seine alte ID und
+          #     weicht jedem.
+          #   Monatslauf (Plan 0098, D4): weicht jedem aktiven Lauf, denn er hat weitere Tage. Die anderen warten
+          #     bis zu 3 Min., ob er das tut, statt sich selbst abzuweisen. Er lässt vor: die Pflege (V4), auch wenn sie erst in seine Laufzeit
+          #     fiele, denn ihr nächster Termin ist eine Woche später.
           #   Eval (eigene Gruppe, läuft daneben und teilte das Kontingent, Plan 0050, E6): abgewiesen bei aktivem
           #     Nachtlauf (V1) oder anderem aktivem Lauf von Entdecken (V2) und solange der fällige Nachtlauf (V3)
           #     oder die fällige Pflege (V4, bis 24 Std. nach dem Termin) als Zeitplan-Lauf nicht kam.
@@ -199,59 +237,100 @@ jobs:
           TERMIN_NACHT="01:30"
           TERMIN_PFLEGE="05:10"
           TAGE_PFLEGE="3456" # Mittwoch bis Samstag, je Netz ein Tag
+          # V4; liest jetzt, heute und entd von `zustand`. Letzter Termin der Pflege, gleich welches Netz
+          pflege_kam() {
+            local p
+            p="$(date -u -d "$heute $TERMIN_PFLEGE" +%s)"
+            until (( p <= jetzt )) && [[ "$TAGE_PFLEGE" == *"$(date -u -d "@$p" +%u)"* ]]; do p=$((p - 86400)); done
+            n="$(seit "$entd" "$p")" || abweisen "Läufe von Entdecken nicht auswertbar, $1 abgewiesen"
+            if (( jetzt - p < 86400 )) && [[ "$n" == 0 ]]; then
+              grund="$1 abgewiesen: Die Pflege zum Termin $(date -u -d "@$p" '+%F %H:%M') UTC kam noch nicht"
+              abweisen "$grund und geht vor. Nach der Pflege neu starten."
+            fi
+          }
+          # Letzter vollständiger Lauf je Region (`entdeckt` im Zustand auf main). Fehlt er oder ist er nicht lesbar,
+          # gilt rot: Ein Monatslauf, der nie zustande kommt, fiele sonst niemandem auf
+          REGIONEN="fuerth nuernberg"
+          letzter_lauf() {
+            local heute grenze region stand tag fertig=true
+            heute="$(date -u -d "${JETZT_UTC:-now}" +%F)"
+            grenze="$(date -u -d "$heute - 70 days" +%F)"
+            frisch=true
+            for region in $REGIONEN; do
+              # getrennt gelesen: Ohne pipefail verschwände ein Fehler von gh hinter jq
+              { stand="$(gh api -H "Accept: application/vnd.github.raw+json" \
+                "repos/$REPO/contents/data/discover/$region.json?ref=main")" \
+                && tag="$(jq -er '.entdeckt // ""' <<<"$stand")"; } \
+                || { echo "::warning::Zustand von $region nicht lesbar"; tag=""; }
+              [[ -n "$tag" && ! "$tag" < "$grenze" ]] || frisch=false
+              [[ "${tag:0:7}" == "${heute:0:7}" ]] || fertig=false
+              echo "$region: zuletzt vollständig ${tag:-unbekannt}" >> "$GITHUB_STEP_SUMMARY"
+            done
+            [[ "$fertig" != true ]] || nichts_zu_tun "In diesem Monat ist jede Region schon vollständig"
+          }
           zustand() {
-            local nacht entd jetzt heute t p n l treffer grund zuletzt
+            local nacht entd jetzt heute t p n l treffer grund zuletzt jeder=false i
             nacht="$(gh api "repos/$REPO/actions/workflows/nightly.yml/runs?per_page=30")" \
-              || fehler "Zustand des Nachtlaufs nicht lesbar (gh api), $1 abgewiesen; später neu starten"
+              || abweisen "Zustand des Nachtlaufs nicht lesbar (gh api), $1 abgewiesen; später neu starten"
             entd="$(gh api "repos/$REPO/actions/workflows/discover.yml/runs?per_page=30")" \
-              || fehler "Läufe von Entdecken nicht lesbar (gh api), $1 abgewiesen; später neu starten"
+              || abweisen "Läufe von Entdecken nicht lesbar (gh api), $1 abgewiesen; später neu starten"
             for l in "$nacht" "$entd"; do
               jq -e '.workflow_runs | type == "array"' >/dev/null 2>&1 <<<"$l" \
-                || fehler "Antwort von gh api ohne workflow_runs, $1 abgewiesen; später neu starten"
+                || abweisen "Antwort von gh api ohne workflow_runs, $1 abgewiesen; später neu starten"
             done
             jetzt="$(date -u -d "${JETZT_UTC:-now}" +%s)"
             heute="$(date -u -d "@$jetzt" +%F)"
             # jq-Fehler (etwa ein Feld null) weisen mit Grund ab, nicht stumm über set -e (Arch-Review m1)
             zuletzt="$(jq -r '.workflow_runs[0] // empty | "\(.id) vom \(.created_at) (\(.status))"' <<<"$nacht")" \
-              || fehler "Läufe des Nachtlaufs nicht auswertbar, $1 abgewiesen"
+              || abweisen "Läufe des Nachtlaufs nicht auswertbar, $1 abgewiesen"
             if [[ "$1" != Eval ]]; then
               treffer="$(jq -r '[.workflow_runs[] | select(.status == "pending" or .status == "waiting"
                 or .status == "requested")][0] // empty | "\(.id) (\(.status))"' <<<"$nacht")" \
-                || fehler "Läufe des Nachtlaufs nicht auswertbar, $1 abgewiesen"
+                || abweisen "Läufe des Nachtlaufs nicht auswertbar, $1 abgewiesen"
               grund="$1 abgewiesen: Der Nachtlauf $treffer wartet auf die Gruppe daten, $1 würde ihn verdrängen"
-              [[ -z "$treffer" ]] || fehler "$grund (GitHub hält nur einen wartenden Lauf). Nach dem Nachtlauf neu starten."
+              [[ -z "$treffer" ]] || abweisen "$grund (GitHub hält nur einen wartenden Lauf). Nach dem Nachtlauf neu starten."
             else
               treffer="$(jq -r '[.workflow_runs[] | select(.status != "completed")][0] // empty
-                | "\(.id) (\(.status))"' <<<"$nacht")" || fehler "Läufe des Nachtlaufs nicht auswertbar, Eval abgewiesen"
-              [[ -z "$treffer" ]] || fehler "Eval abgewiesen: Nachtlauf $treffer ist aktiv; beide teilten das Kontingent."
+                | "\(.id) (\(.status))"' <<<"$nacht")" || abweisen "Läufe des Nachtlaufs nicht auswertbar, Eval abgewiesen"
+              [[ -z "$treffer" ]] || abweisen "Eval abgewiesen: Nachtlauf $treffer ist aktiv; beide teilten das Kontingent."
             fi
             # D2 und V2: höchstens ein Lauf von Entdecken zugleich, außer dem eigenen
-            treffer="$(jq -r --argjson self "$RUN_ID" '[.workflow_runs[] | select(.status != "completed"
-              and .id != $self)][0] // empty | "\(.id) (\(.status))"' <<<"$entd")" \
-              || fehler "Läufe von Entdecken nicht auswertbar, $1 abgewiesen"
+            [[ "$1" != Monatslauf && "${RUN_ATTEMPT:-1}" == 1 ]] || jeder=true
+            for i in 1 2 3 4 5 6 7; do
+              treffer="$(jq -r --argjson self "$RUN_ID" --argjson jeder "$jeder" '[.workflow_runs[]
+                | select(.status != "completed" and (.id < $self or ($jeder and .id != $self)))][0] // empty
+                | "\(.id) (\(.status))" + (if .display_title == "Entdecken (Monatslauf)" then ", Monatslauf" else "" end)' \
+                <<<"$entd")" || abweisen "Läufe von Entdecken nicht auswertbar, $1 abgewiesen"
+              [[ "$1" != Monatslauf && "$treffer" == *", Monatslauf" && "$i" != 7 ]] || break
+              sleep "${WARTEN_S:-30}"
+              entd="$(gh api "repos/$REPO/actions/workflows/discover.yml/runs?per_page=30")" \
+                || abweisen "Läufe von Entdecken nicht lesbar (gh api), $1 abgewiesen; später neu starten"
+            done
             grund="$1 abgewiesen: Lauf $treffer von Entdecken (Pflege, Entdecken oder Eval) ist aktiv"
-            [[ -z "$treffer" ]] || fehler "$grund; nach seinem Ende neu starten."
+            [[ -z "$treffer" ]] || abweisen "$grund; nach seinem Ende neu starten."
+            # Zeitplan-Läufe eines Workflows seit dem Termin $2 (Epoch-Sekunden), ohne den Monatslauf
+            seit() { jq --argjson t "$2" '[.workflow_runs[] | select(.event == "schedule"
+              and .display_title != "Entdecken (Monatslauf)"
+              and (.created_at | fromdateiso8601) >= $t)] | length' <<<"$1"; }
+            if [[ "$1" == Monatslauf ]]; then
+              pflege_kam "$1"
+              # nächster Termin
+              p="$(date -u -d "$heute $TERMIN_PFLEGE" +%s)"
+              until (( p > jetzt )) && [[ "$TAGE_PFLEGE" == *"$(date -u -d "@$p" +%u)"* ]]; do p=$((p + 86400)); done
+              (( p >= jetzt + (timeout + 20) * 60 )) \
+                || abweisen "Monatslauf abgewiesen: Die nächste Pflege fiele in seine Laufzeit"
+            fi
             if [[ "$1" != Eval ]]; then
               echo "Zustand: kein wartender Nachtlauf; zuletzt ${zuletzt:-keiner}" >> "$GITHUB_STEP_SUMMARY"
               return
             fi
-            # Zeitplan-Läufe eines Workflows seit dem Termin $2 (Epoch-Sekunden)
-            seit() { jq --argjson t "$2" '[.workflow_runs[] | select(.event == "schedule"
-              and (.created_at | fromdateiso8601) >= $t)] | length' <<<"$1"; }
             t="$(date -u -d "$heute $TERMIN_NACHT" +%s)"
             (( t <= jetzt )) || t=$((t - 86400))
             grund="Eval abgewiesen: Der Nachtlauf zum Termin $(date -u -d "@$t" '+%F %H:%M') UTC kam noch nicht"
             grund+=" (GitHub startet Zeitpläne Stunden zu spät) und liefe neben dem Eval. Nach dem Nachtlauf neu starten."
-            n="$(seit "$nacht" "$t")" || fehler "Läufe des Nachtlaufs nicht auswertbar, Eval abgewiesen"
-            [[ "$n" != 0 ]] || fehler "$grund"
-            # letzter Termin der Pflege, gleich welches Netz
-            p="$(date -u -d "$heute $TERMIN_PFLEGE" +%s)"
-            until (( p <= jetzt )) && [[ "$TAGE_PFLEGE" == *"$(date -u -d "@$p" +%u)"* ]]; do p=$((p - 86400)); done
-            n="$(seit "$entd" "$p")" || fehler "Läufe von Entdecken nicht auswertbar, Eval abgewiesen"
-            if (( jetzt - p < 86400 )) && [[ "$n" == 0 ]]; then
-              grund="Eval abgewiesen: Die Pflege zum Termin $(date -u -d "@$p" '+%F %H:%M') UTC kam noch nicht"
-              fehler "$grund und liefe neben dem Eval. Nach der Pflege neu starten."
-            fi
+            n="$(seit "$nacht" "$t")" || abweisen "Läufe des Nachtlaufs nicht auswertbar, Eval abgewiesen"
+            [[ "$n" != 0 ]] || abweisen "$grund"
+            pflege_kam "$1"
             echo "Zustand: kein aktiver Lauf; Nachtlauf zuletzt $zuletzt" >> "$GITHUB_STEP_SUMMARY"
             # keine Sperre (Plan 0062, R1): reicht das Eval über den nächsten Termin, nur warnen
             if (( jetzt + (timeout + 20) * 60 > t + 86400 )); then
@@ -288,17 +367,21 @@ jobs:
             elif [[ -n "$INPUT_MODEL$INPUT_EFFORT" ]]; then
               fehler "model und effort nur mit eval"
             else
-              zustand Entdecken
+              [[ "$name" != Monatslauf ]] || letzter_lauf
+              zustand "$name"
             fi
           fi
-          { echo "modus=$modus"; echo "lauf=$lauf"; echo "timeout=$timeout"; echo "netz=$netz"; } >> "$GITHUB_OUTPUT"
-          echo "Modus: **$modus**, Lauf: **$lauf**, Netz: **$netz** ($EVENT)" >> "$GITHUB_STEP_SUMMARY"
+          { echo "starten=true"; echo "modus=$modus"; echo "lauf=$lauf"; echo "timeout=$timeout"; echo "netz=$netz"; } >> "$GITHUB_OUTPUT"
+          wo="Netz: **$netz**"
+          [[ "$lauf" != entdecken || -z "$INPUT_REGION" ]] || wo="Region: **$INPUT_REGION**"
+          echo "Modus: **$modus**, Lauf: **$lauf**, $wo ($EVENT)" >> "$GITHUB_STEP_SUMMARY"
 
   # ── Lauf mit Modell, nur Leserecht ─────────────────────────────────────────────────────────────────────────────
   # Job-ID bleibt `entdecken`, auch für die Pflege: `veroeffentlichen` und `ampel` lesen seine Ausgaben
   entdecken:
     name: ${{ needs.modus.outputs.lauf == 'pflege' && 'Pflege' || 'Entdecken' }} (${{ needs.modus.outputs.modus }})
     needs: modus
+    if: needs.modus.outputs.starten == 'true'
     runs-on: ubuntu-latest
     # gemeinsam mit nightly.yml (Plan 0032, E6), am Job statt am Workflow (Plan 0062, E1); ein verdrängter wartender
     # Job ist hinnehmbar (ampel wird rot). Ein Eval schreibt nichts und hat eine eigene Gruppe. Dass nie zwei Läufe
@@ -383,6 +466,7 @@ jobs:
           EVAL: ${{ inputs.eval }}
           MODEL: ${{ inputs.model }}
           EFFORT: ${{ inputs.effort }}
+          MONAT: ${{ github.event_name == 'schedule' }}
           # Commits nur lokal im Runner (G4); gepusht wird im Job veroeffentlichen. Der pre-commit-Hook entfällt,
           # G1 (data:validate, check:fast) läuft vor jedem Commit im Lauf selbst.
           GIT_AUTHOR_NAME: github-actions[bot]
@@ -394,6 +478,7 @@ jobs:
           # Eingaben nur als Umgebung und gequotet; Region und Suchbegriffe prüft die CLI gegen ihre festen Listen
           args=()
           [[ "$MODUS" == trocken ]] && args+=(--dry-run)
+          [[ "$MONAT" == true ]] && args+=(--monat)
           [[ "$BOOTSTRAP" == true ]] && args+=(--bootstrap)
           [[ -n "$REGION" ]] && args+=(--region "$REGION")
           [[ -n "$TERMS" ]] && args+=(--terms "$TERMS")
@@ -460,15 +545,16 @@ jobs:
       # Größenbudget mit den Anhängen (Plan 0049, E3), vor der Übergabe: misst in eigenen Worktrees, verwirft live bei
       # Rot die Anhang-Commits und legt nur den Zustands-Commit neu an; im Trockenlauf misst es dieselben Seiten nur
       # (Arch-Review S2, M2), so läuft es vor dem ersten Live-Lauf echt. Endet grün mit budget=rot, ampel wird rot.
-      # Nicht mit stichprobe: Deren Seiten fehlen nur in der Katalogkopie.
+      # Nach dem Entdecken dasselbe mit den neuen Anbietern (Plan 0098, D4). Nicht mit stichprobe und eval: Deren Seiten
+      # und Anbieter fehlen nur in der Katalogkopie.
       - name: Budget (katalog-budget)
         id: budget
         if: >-
-          needs.modus.outputs.lauf == 'pflege' && inputs.stichprobe == ''
-          && steps.pflege.outputs.seiten != '' && steps.pflege.outputs.seiten != '0'
+          !inputs.eval && inputs.stichprobe == ''
+          && !contains(fromJSON('["", "0"]'), steps.pflege.outputs.seiten || steps.discover.outputs.neu || '')
         timeout-minutes: 30
         env:
-          RUN_DIR: ${{ steps.pflege.outputs.run_dir }}
+          RUN_DIR: ${{ steps.discover.outputs.run_dir || steps.pflege.outputs.run_dir }}
           MODUS: ${{ needs.modus.outputs.modus }}
           BASIS: ${{ steps.stand.outputs.basis || github.sha }}
           GIT_AUTHOR_NAME: github-actions[bot]
@@ -574,6 +660,10 @@ jobs:
         env:
           RUN_DIR: ${{ needs.entdecken.outputs.run_dir }}
           LAUF: ${{ needs.modus.outputs.lauf }}
+          # G3 des Entdeckens
+          BOOTSTRAP: ${{ inputs.bootstrap }}
+          MAX_NEW: ${{ inputs.max_new }}
+          REGION: ${{ inputs.region }}
           TOKEN: ${{ github.token }}
           GIT_AUTHOR_NAME: github-actions[bot]
           GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
@@ -605,7 +695,7 @@ jobs:
   ampel:
     name: Ampel
     needs: [modus, entdecken, veroeffentlichen]
-    if: always() && needs.modus.result == 'success'
+    if: always() && needs.modus.result == 'success' && needs.modus.outputs.starten == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:

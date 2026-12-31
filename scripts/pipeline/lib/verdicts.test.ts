@@ -8,6 +8,7 @@ import {
   checksOf,
   dueEvents,
   isAppendPaused,
+  recheckLimit,
   wasWithdrawn,
   withCarried,
   withdrawnIds,
@@ -162,13 +163,14 @@ describe("dueEvents", () => {
     }) as Offer;
   const due = (
     verdict: Verdict | undefined,
-    o: { offers?: Offer[]; present?: string[]; schedule?: RawEvent["schedule"] } = {},
+    o: { offers?: Offer[]; present?: string[]; schedule?: RawEvent["schedule"]; judgedOn?: string } = {},
   ) =>
     dueEvents({
       events: [event({ ...(verdict ? { verdict } : {}), ...(o.schedule ? { schedule: o.schedule } : {}) })],
       offers: o.offers ?? [],
       present: new Set(o.present ?? []),
       window,
+      judgedOn: () => o.judgedOn,
     })[0]?.why;
 
   it("ohne Urteil, aber nur mit künftigem Termin", () => {
@@ -185,6 +187,9 @@ describe("dueEvents", () => {
   });
   it("wenn es neben dem Angebot seitdem ein anderes zur selben Zeit gibt", () => {
     expect(due(neu, { offers: [offer({})] })).toBe("zwilling");
+    // erste Nacht eines aufgenommenen Anbieters: beide am selben Tag beurteilt
+    expect(due(neu, { offers: [offer({})], judgedOn: neu.on })).toBeUndefined();
+    expect(due(neu, { offers: [offer({})], judgedOn: "2026-11-05" })).toBe("zwilling");
     expect(due(neu, { offers: [offer({ listedAt: "2026-10-05T03:00:00+02:00" })] })).toBeUndefined();
     expect(
       due(neu, {
@@ -277,6 +282,16 @@ describe("isAppendPaused", () => {
     const prev = unit([], { auto: { checks: [good("2026-09-10"), good("2026-09-11")] } });
     expect(checksOf(prev, TODAY, [false])).toEqual([good("2026-09-11"), bad(TODAY)]);
   });
+});
+
+it("recheckLimit: jedes gezeigte Angebot in 30 Tagen, mindestens 20 je Nacht", () => {
+  const raws = (n: number, auto = true): Record<string, ProviderRaw> => {
+    const events = Array.from({ length: n }, () => event({ verdict: neu }));
+    return { a: { version: 2, units: { [UNIT]: unit(events, auto ? { auto: { checks: [] } } : {}) } } };
+  };
+  expect(recheckLimit(raws(300), TODAY)).toBe(20);
+  expect(recheckLimit(raws(900), TODAY)).toBe(35);
+  expect(recheckLimit(raws(900, false), TODAY)).toBe(20);
 });
 
 it("withdrawnIds nennt die zurückgenommenen", () => {

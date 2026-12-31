@@ -30,7 +30,7 @@ import { hasPager, nextPage } from "../lib/next-page.ts";
 import { fillPlaceholders, placeholderWindow } from "../lib/placeholders.ts";
 import type { FetchPlan, PageTask } from "../lib/select.ts";
 import { namesClock, namesDay, saysUnscheduled } from "../lib/text-dates.ts";
-import { KANDIDATEN, unitIdOf, unitsOf } from "../lib/units.ts";
+import { adoptedOn, KANDIDATEN, unitIdOf, unitsOf } from "../lib/units.ts";
 import { browserSession } from "./browser.ts";
 import { fetchBytes, fetchPage, RobotsError } from "./http.ts";
 import type { RawPage } from "./raw-pages.ts";
@@ -256,13 +256,16 @@ export async function fetchInputs(
   const { von, bis } = placeholderWindow(today);
   const adapters: Record<string, AdapterOutcome> = {};
   const byProvider = new Map<string, Candidate[]>();
+  // Kandidaten haben keine Seite, die `auto` trüge: Bei einem selbst aufgenommenen Anbieter erschienen sie ungeprüft, und
+  // ein Gast nähme dem Haus seine Termine (Plan 0098, D1)
+  const matchable = catalog.filter((p) => adoptedOn(p) === undefined);
   await Promise.all(
     plan.adapters.map(async ({ id, adapter }) => {
       try {
         const r = await fetchSource(adapter, von, bis, { vids: anbieterVids(catalog, id) });
         let matched = 0;
         for (const c of r.candidates) {
-          const m = matchCandidate(c, catalog);
+          const m = matchCandidate(c, matchable);
           if (m.kind !== "ok") continue;
           matched++;
           byProvider.set(m.providerId, [...(byProvider.get(m.providerId) ?? []), c]);

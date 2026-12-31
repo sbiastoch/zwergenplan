@@ -27,9 +27,9 @@ export const Ort = z.strictObject({
 export type Ort = z.infer<typeof Ort>;
 
 /**
- * Kandidat, den ein technischer Grund oder eine mögliche Dublette aufhält (Plan 0050, E5). Ohne Wiedervorlage:
- * jeder Lauf prüft ihn erneut, bis Aufnahme, Verwerfung oder ein Mensch ihn beendet. `anzahl` zählt nur Klärfälle,
- * die am Kandidaten liegen; ab drei in Folge setzt `aussetzenBis` einen Monatslauf aus.
+ * Kandidat, den ein technischer Grund oder ein unsicheres Urteil aufhält (Plan 0050, E5). Ohne Wiedervorlage: Jeder Lauf
+ * prüft ihn erneut. `anzahl` zählt nur Klärfälle, die am Kandidaten liegen, höchstens einen je Kalendermonat
+ * (`gezaehlt`); der dritte stellt ihn zurück (Plan 0098, D3). `aussetzenBis` schreibt niemand mehr
  */
 const Klaerfall = z.strictObject({
   url: z.url(),
@@ -38,6 +38,8 @@ const Klaerfall = z.strictObject({
   seit: IsoDate,
   zuletzt: IsoDate,
   anzahl: z.number().int().min(0),
+  /** Tag, an dem `anzahl` zuletzt stieg */
+  gezaehlt: IsoDate.optional(),
   aussetzenBis: IsoDate.optional(),
 });
 
@@ -113,6 +115,10 @@ export const DiscoverState = z.strictObject({
   klaerfaelle: z.array(Klaerfall).default([]),
   /** geprüfte Kandidatenseiten des Seitenfinders (Plan 0049, E4), Grundlage der Ruhezeit */
   seiten: z.array(Seite).default([]),
+  /** letzter vollständiger Lauf des Entdeckens (Plan 0098, D4) */
+  entdeckt: IsoDate.optional(),
+  /** Aufnahmen im laufenden Monat, gegen G3 */
+  aufgenommen: z.strictObject({ monat: z.string().regex(/^\d{4}-\d{2}$/), zahl: z.number().int().min(0) }).optional(),
   /** letzter Pflegelauf je Anbieter, auch ohne Kandidaten (Reihenfolge, E5) */
   gepflegt: z.array(z.strictObject({ anbieter: z.string().regex(KEBAB_ID_PATTERN), datum: IsoDate })).default([]),
 });

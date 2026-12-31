@@ -183,6 +183,8 @@ export function dueEvents(o: {
   /** IDs, die es in der Vornacht oder heute gibt */
   present: ReadonlySet<string>;
   window: VerdictWindow;
+  /** Tag des Urteils hinter einem Angebot aus `offers` */
+  judgedOn?: (x: Offer) => string | undefined;
   /** Seine eigene Seite fehlt heute: Ein Urteil behält es dann, und fällig ist es, sobald sie wieder da ist */
   isUnseen?: (e: RawEvent) => boolean;
 }): Due[] {
@@ -196,6 +198,8 @@ export function dueEvents(o: {
       const isTwin = (x: Offer) =>
         x.listedAt !== undefined &&
         berlinIsoDate(x.listedAt) > v.on &&
+        // Am selben Tag beurteilt heißt: Der Richter kannte beide, neu ist es nur in der App (Aufnahme eines Anbieters)
+        o.judgedOn?.(x) !== v.on &&
         x.sessions.some((s) => berlinIsoDate(s.start) >= today && slots.has(slotOf(s.start)));
       if (o.offers.some(isTwin)) return "zwilling";
       return days >= RECHECK_DAYS ? "nachpruefung" : undefined;
@@ -252,6 +256,16 @@ export function carries(e: RawEvent, offer: Offer, w: VerdictWindow): boolean {
 /** Hat die zweite Instanz hier schon einmal ein Angebot dieses Titels herausgenommen? */
 export const wasWithdrawn = (auto: UnitState["auto"], title: string): boolean =>
   auto?.withdrawn?.some((x) => sameCoreTitle(x.title, title)) ?? false;
+
+const RECHECK_MIN = 20;
+
+/** So viele Angebote prüft eine Nacht nach: Jedes gezeigte kommt alle 30 Tage dran, mit etwas Luft */
+export function recheckLimit(raws: Readonly<Record<string, ProviderRaw>>, today: string): number {
+  const judged = Object.values(raws)
+    .flatMap((raw) => Object.values(raw.units).flatMap((u) => (u.auto ? u.events : [])))
+    .filter((e) => isAdmitted(e) && e.verdict && e.verdict.on <= today).length;
+  return Math.max(RECHECK_MIN, Math.ceil(judged / 30) + 5);
+}
 
 /** Nahm die Nachprüfung zu viel zurück? Dann hängt die Pflege nichts an, bis die Fehler alt genug sind */
 export function isAppendPaused(raws: Readonly<Record<string, ProviderRaw>>, today: string): boolean {

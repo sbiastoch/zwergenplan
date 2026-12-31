@@ -10,7 +10,7 @@ import { needsAppeal, REMOVING } from "./ruling.ts";
 
 const Day = z.iso.date();
 const Clock = z.string().regex(/^\d{2}:\d{2}$/);
-const CaseOffer = z
+export const CaseOffer = z
   .strictObject({
     titel: z.string(),
     beschreibung: z.string(),
@@ -62,7 +62,7 @@ export const AdmissionCase = z.strictObject({
 });
 export type AdmissionCase = z.infer<typeof AdmissionCase>;
 
-function shownOf(o: CaseOffer): ShownOffer {
+export function shownOf(o: CaseOffer): ShownOffer {
   const days = [...(o.tage ?? [])];
   if (o.woechentlich) for (let d = o.woechentlich[0]; d <= o.woechentlich[1]; d = addDays(d, 7)) days.push(d);
   return {

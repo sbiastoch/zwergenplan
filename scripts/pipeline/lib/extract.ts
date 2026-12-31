@@ -55,6 +55,7 @@ export const CALL_STEPS = [
   "quality",
   "admission",
   "appeal",
+  "provider",
 ] as const;
 
 export interface CallRecord {

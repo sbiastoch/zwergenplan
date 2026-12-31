@@ -61,6 +61,43 @@ export function loadAdmissionCases(set: CaseDir): Array<{ name: string; data: Ad
 
 const CONCURRENCY = 8;
 
+/** Zeile für `evals/aufnahme.md` */
+export function measureRow(o: {
+  date: string;
+  set: string;
+  model: string;
+  effort: Effort;
+  started: number;
+  cli: string;
+  score: AdmissionScore;
+  calls: readonly CallRecord[];
+  /** Pfad der Anleitung */
+  prompt: string;
+  schema: readonly [object, number];
+}): string {
+  const { score } = o;
+  const usd = o.calls.reduce((n, c) => n + (c.costUsd ?? 0), 0);
+  const hash = promptHash({ prompt: readFileSync(o.prompt, "utf8"), schema: JSON.stringify(o.schema) });
+  const cells = [
+    o.date,
+    o.set,
+    `\`${hash}\``,
+    `${o.model} (${o.effort})`,
+    o.cli.trim().split(" ")[0],
+    `${score.wronglyAdmitted} von ${score.offers - score.fresh}`,
+    `${score.missed} von ${score.fresh}`,
+    score.failed,
+    passes(score) ? "bestanden" : "nicht bestanden",
+    `${usd.toFixed(2)} $`,
+    `${Math.round((performance.now() - o.started) / 1000)} s`,
+  ];
+  return `| ${cells.join(" | ")} |`;
+}
+
+/** Erst die Version der CLI sagt, welches Modell ein Alias wie `opus` meint */
+export const cliVersion = (llm?: LlmOptions): string =>
+  execFileSync(llm?.bin ?? process.env["CLAUDE_BIN"] ?? "claude", ["--version"], { encoding: "utf8" });
+
 export async function measureAdmission(o: {
   set: string;
   model: string;
@@ -74,8 +111,7 @@ export async function measureAdmission(o: {
   if (!measure) throw new Error(`unbekannter Satz ${o.set}`);
   const { appeal: mode } = measure;
   const started = performance.now();
-  // Erst die Version der CLI sagt, welches Modell ein Alias wie `opus` meint
-  const cli = execFileSync(o.llm?.bin ?? process.env["CLAUDE_BIN"] ?? "claude", ["--version"], { encoding: "utf8" });
+  const cli = cliVersion(o.llm);
   const cases = measure.dirs.flatMap(loadAdmissionCases).filter((c) => !o.only || o.only.includes(c.name));
   const options = { model: o.model, effort: o.effort, ...(o.llm ? { llm: o.llm } : {}) };
   const { signal } = new AbortController();
@@ -117,23 +153,14 @@ export async function measureAdmission(o: {
     });
     score = scoreCases(results);
   }
-  const usd = calls.reduce((n, c) => n + (c.costUsd ?? 0), 0);
-  const hash = promptHash({
-    prompt: readFileSync(mode ? APPEAL_PROMPT : ADMISSION_PROMPT, "utf8"),
-    schema: JSON.stringify([mode ? appealResponseSchema() : admissionResponseSchema(), ADMISSION_EPOCH]),
+  const row = measureRow({
+    ...o,
+    started,
+    cli,
+    score,
+    calls,
+    prompt: mode ? APPEAL_PROMPT : ADMISSION_PROMPT,
+    schema: [mode ? appealResponseSchema() : admissionResponseSchema(), ADMISSION_EPOCH],
   });
-  const cells = [
-    o.date,
-    o.set,
-    `\`${hash}\``,
-    `${o.model} (${o.effort})`,
-    cli.trim().split(" ")[0],
-    `${score.wronglyAdmitted} von ${score.offers - score.fresh}`,
-    `${score.missed} von ${score.fresh}`,
-    score.failed,
-    passes(score) ? "bestanden" : "nicht bestanden",
-    `${usd.toFixed(2)} $`,
-    `${Math.round((performance.now() - started) / 1000)} s`,
-  ];
-  return { score, row: `| ${cells.join(" | ")} |` };
+  return { score, row };
 }

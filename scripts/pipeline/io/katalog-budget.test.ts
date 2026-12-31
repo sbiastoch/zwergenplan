@@ -3,6 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { type TempRepo, tempRepo } from "../../lib/temp-repo.ts";
+import { withoutAdopted } from "../lib/discover-month.ts";
 import { type DiscoverState, emptyState } from "../lib/discover-state.ts";
 import { budgetStateMessage } from "../lib/katalog-budget.ts";
 import type { ProviderRaw, UnitState } from "../lib/raw.ts";
@@ -293,4 +294,94 @@ const budgetArgs = (
   restate: () => {},
   gate: () => {},
   stateMessage: () => "x",
+});
+
+describe("katalogBudget nach dem Entdecken (Plan 0098, D4)", () => {
+  const NEU = "zwerge-beispiel";
+  const adopted = [
+    {
+      id: NEU,
+      region: "nuernberg" as const,
+      find: { name: "Zwerge", url: "https://zwerge.example.net/", warum: "0–3", quelle: "suche:x" },
+    },
+  ];
+  const catalog = `- id: ${P}\n  programme:\n    - url: ${OLD}\n`;
+  /** Schreibt Katalog und Rohdatei des neuen Anbieters nach `dir` */
+  const adopt = (dir: string, prefix: string) => {
+    write(dir, `${prefix}providers.yaml`, `${catalog}- id: ${NEU}\n`);
+    write(dir, `${prefix}raw/${NEU}.json`, json(rawOf({ x: unit("neu") })));
+  };
+  const seen: boolean[] = [];
+  /** rot, sobald der neue Anbieter im Katalog und in den Rohdaten steht */
+  const run: BudgetRunner = (_cmd, args, cwd) => {
+    if (args[0] !== "size") return { ok: true, output: "" };
+    const isNew =
+      readFileSync(join(cwd, "data/providers.yaml"), "utf8").includes(NEU) &&
+      existsSync(join(cwd, `data/raw/${NEU}.json`));
+    seen.push(isNew);
+    return { ok: !isNew, output: "Daten (site.json): 251 kB > 250 kB\n" };
+  };
+
+  it("live rot: Der Anbieter verschwindet, wird Klärfall des Laufs und zählt nicht für den Monat", () => {
+    const { repo, runDir, base, git } = dryRunSetup();
+    const state: DiscoverState = { ...emptyState("nuernberg"), aufgenommen: { monat: "2026-10", zahl: 1 } };
+    adopt(repo.dir, "data/");
+    git(["add", "-A"]);
+    git(["commit", "-qm", "data: neuer Anbieter"]);
+    const file = join(repo.dir, "data/discover/nuernberg.json");
+    write(repo.dir, "data/discover/nuernberg.json", json(state));
+    write(repo.dir, "data/kosten.csv", "kopf\n");
+    git(["add", "-A"]);
+    git(["commit", "-qm", "data: Entdecken"]);
+    write(runDir, "aufgenommen.json", JSON.stringify(adopted));
+    const r = katalogBudget({
+      git,
+      root: repo.dir,
+      base,
+      runDir,
+      run,
+      restate: (v) => {
+        const old: DiscoverState = JSON.parse(readFileSync(file, "utf8"));
+        const finds = adopted.map((a) => a.find);
+        writeFileSync(file, json(withoutAdopted(old, finds, v.grund, "2026-10-06")));
+      },
+      gate: () => {},
+      stateMessage: (v) => budgetStateMessage("2026-10-06", v, "Entdecken"),
+    });
+    expect(r).toMatchObject({ ergebnis: "budget", verworfen: [{ anbieter: NEU }] });
+    expect(git(["log", "--format=%s"]).split("\n")).toEqual([
+      "data: Entdecken 2026-10-06 (Budget rot, 1 Anbieter verworfen)",
+      "start",
+    ]);
+    expect(existsSync(join(repo.dir, `data/raw/${NEU}.json`))).toBe(false);
+    expect(JSON.parse(readFileSync(file, "utf8"))).toMatchObject({
+      aufgenommen: { zahl: 0 },
+      klaerfaelle: [{ url: "https://zwerge.example.net/", anzahl: 0 }],
+    });
+  });
+
+  it("Trockenlauf: misst mit Katalog und Rohdaten aus dem Laufverzeichnis, verwirft nichts", () => {
+    const { repo, runDir, base, git } = dryRunSetup();
+    rmSync(join(runDir, "wuerde-anhaengen.json"));
+    adopt(runDir, "");
+    write(runDir, "aufgenommen.json", JSON.stringify(adopted));
+    seen.length = 0;
+    const nothing = () => {
+      throw new Error("schreibt im Trockenlauf");
+    };
+    const r = katalogBudget({
+      git,
+      root: repo.dir,
+      base,
+      runDir,
+      run,
+      restate: nothing,
+      gate: nothing,
+      stateMessage: () => "",
+      nurMessen: true,
+    });
+    expect(seen).toEqual([false, true]);
+    expect(r).toMatchObject({ ergebnis: "budget", verworfen: [] });
+    expect(git(["status", "--porcelain"])).toBe("");
+  });
 });

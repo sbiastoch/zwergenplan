@@ -67,6 +67,7 @@ export function effortOf(
     | "LLM_EFFORT_EXTRACT"
     | "LLM_EFFORT_DISCOVER"
     | "LLM_EFFORT_JUDGE"
+    | "LLM_EFFORT_PROVIDER"
     | "LLM_EFFORT_ADMISSION"
     | "LLM_EFFORT_APPEAL" = "LLM_EFFORT_EXTRACT",
 ): Effort | undefined {

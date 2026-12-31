@@ -51,7 +51,7 @@
  *                                               in den Bericht; nur mit nightly.json. --messung: letzte Messung der CI
  *                                               auf main (Plan 0067, E5), `gruen` oder die Nummer des roten Laufs;
  *                                               alles andere, auch leer oder ohne Option, meldet er als `ungemessen`.
- *   discover [--region <id>] [--bootstrap] [--dry-run] [--terms a,b] [--eval] [--run-dir <pfad>]
+ *   discover [--region <id>] [--bootstrap] [--monat] [--dry-run] [--terms a,b] [--eval] [--run-dir <pfad>]
  *            [--model <name>] [--effort <stufe>]
  *                                               Entdecken neuer Anbieter (Plan 0032, E7) je Region, ohne --region die des Netzes vgn:
  *                                               Sammelkalender, Verzeichnisse, Websuche → Vorfilter → Bewerten →
@@ -61,6 +61,8 @@
  *                                               Commit. G3: höchstens 10 neue je Region, mit --bootstrap MAX_NEW
  *                                               (Standard 30). Bremsen MAX_CALLS (1500), MAX_TOKENS (150 Mio.),
  *                                               Zeitbudget RUN_BUDGET_MIN (240). --terms: nur diese Suchbegriffe (Probe).
+ *                                               --monat (Zeitplan): ohne Regionen, die in diesem Monat schon
+ *                                               vollständig liefen (Plan 0098, D4).
  *                                               --eval (nur mit --dry-run, ohne --region): Entdecken-Eval (Plan 0050,
  *                                               E6) für Nürnberg und Fürth; die Stichprobe aus evals/discover.json
  *                                               gilt als unbekannt, ohne zurückgestellte, Klärfälle und G3; Bericht
@@ -167,7 +169,7 @@ import {
 } from "../../src/domain/regions.ts";
 import { berlinDate, berlinIsoDate, toBerlinIso } from "../../src/domain/time.ts";
 import { withoutGitEnv } from "../lib/git-env.ts";
-import { createAdmission, createAppeal } from "./io/admission.ts";
+import { ADMISSION_DEFAULT, APPEAL_DEFAULT, createAdmission, createAppeal } from "./io/admission.ts";
 import { ADMISSION_SETS, admissionDefault, measureAdmission } from "./io/admission-eval.ts";
 import { browserSession } from "./io/browser.ts";
 import { createDiscoverModel, DISCOVER_CONCURRENCY, fetchAggregatorCandidates, runDiscover } from "./io/discover.ts";
@@ -196,6 +198,7 @@ import {
   git,
   ROOT,
   readCatalog,
+  readDiscoverState,
   readDiscoverStates,
   readIdAcceptanceOrWarn,
   readJson,
@@ -222,6 +225,8 @@ import { liveStatus } from "./io/live.ts";
 import { EFFORTS, type Effort } from "./io/llm.ts";
 import { DEFAULT_BUDGET_MIN, MAX_GEO_REQUESTS, runBuildOnly, runNightly } from "./io/nightly.ts";
 import { pflegeArgsError, restateVerworfen, runPflege } from "./io/pflege.ts";
+import { measureProviders, PROVIDER_SETS } from "./io/provider-eval.ts";
+import { createProviderJudge, PROVIDER_DEFAULT } from "./io/provider-verdict.ts";
 import { publishNightly } from "./io/publish.ts";
 import { addQualityRow, calibrate, runQuality, type Selection, type Stop } from "./io/quality.ts";
 import { extractRawPages, type RawPage, saveRawPages } from "./io/raw-pages.ts";
@@ -238,13 +243,15 @@ import {
   parseBrakes,
   QUALITY_BRAKES,
 } from "./lib/cost.ts";
-import { abortOf, MAX_NEW_PER_RUN, newProvidersIssue, renderDiscoverReport } from "./lib/discover.ts";
+import { MAX_NEW_PER_RUN, newProvidersIssue, renderDiscoverReport } from "./lib/discover.ts";
+import { isDone, unfinishedRed, withDoneOf, withoutAdopted } from "./lib/discover-month.ts";
+import { DiscoverState } from "./lib/discover-state.ts";
 import { selectTerms } from "./lib/discover-terms.ts";
 import { DiscoverEvalSchema, evalRegions, freshRunDir, modelEnv, UrteileSchema } from "./lib/eval-discover.ts";
 import { promptHash } from "./lib/eval-score.ts";
 import { compareHashes, HashesFile, renderFetchMarkdown } from "./lib/fetch.ts";
 import { renderFetchReport } from "./lib/html-extract.ts";
-import { budgetStateMessage } from "./lib/katalog-budget.ts";
+import { AufgenommenFile, budgetStateMessage, type Verworfen } from "./lib/katalog-budget.ts";
 import { AnhaengenFile, PflegeLauf, pflegeAmpel, pflegeIssue, pflegeStateMessage } from "./lib/pflege.ts";
 import {
   drawSample,
@@ -297,6 +304,7 @@ const { positionals, values } = parseArgs({
     waechter: { type: "boolean", default: false },
     region: { type: "string" },
     bootstrap: { type: "boolean", default: false },
+    monat: { type: "boolean", default: false },
     terms: { type: "string" },
     eval: { type: "boolean", default: false },
     "run-dir": { type: "string" },
@@ -678,7 +686,12 @@ async function discoverCmd() {
     ? evalRegions("nuernberg")
     : values.region
       ? [REGION_IDS.find((r) => r === values.region) ?? fail(`unbekannte Region: ${values.region}`)]
-      : regionsOf("vgn");
+      : regionsOf("vgn").filter((x) => !(values.monat && isDone(readDiscoverState(join(ROOT, "data"), x), date)));
+  if (regions.length === 0) {
+    print("In diesem Monat ist jede Region schon vollständig");
+    actionsOutput("ampel", "gruen");
+    return;
+  }
   const network = networkOf(regions[0] ?? "nuernberg");
   const sample = isEval ? DiscoverEvalSchema.parse(readJson(DISCOVER_EVAL)).stichproben["nuernberg"] : undefined;
   if (isEval && !sample) fail(`${DISCOVER_EVAL}: Stichprobe nuernberg fehlt`);
@@ -705,9 +718,12 @@ async function discoverCmd() {
   // dasselbe Modell und derselbe Schlüssel wie der Nachtlauf: Der Zustand des Ertragsbeweises gilt dort weiter (E1)
   const { model, effort } = extractModelOf(process.env);
   const step = (m: string | undefined, e: string | undefined) => `${m}/${e || "Standard"}`;
+  const judge = (name: string, d: { model: string; effort: string }) =>
+    step(process.env[`LLM_MODEL_${name}`] ?? d.model, process.env[`LLM_EFFORT_${name}`] || d.effort);
   const modelle =
     `Suche/Bewerten ${step(process.env["LLM_MODEL_DISCOVER"] ?? "haiku", process.env["LLM_EFFORT_DISCOVER"])}, ` +
-    `Beweis ${step(model, effort)} (Fallback ${process.env["LLM_MODEL_FALLBACK"] ?? "sonnet"})`;
+    `Beweis ${step(model, effort)} (Fallback ${process.env["LLM_MODEL_FALLBACK"] ?? "sonnet"}), ` +
+    `Richter ${judge("ADMISSION", ADMISSION_DEFAULT)}, ${judge("APPEAL", APPEAL_DEFAULT)}, Anbieter ${judge("PROVIDER", PROVIDER_DEFAULT)}`;
   const concurrency = Number(process.env["DISCOVER_CONCURRENCY"] || DISCOVER_CONCURRENCY);
   if (!(Number.isInteger(concurrency) && concurrency > 0))
     fail(`DISCOVER_CONCURRENCY ungültig: ${process.env["DISCOVER_CONCURRENCY"]}`);
@@ -723,6 +739,7 @@ async function discoverCmd() {
     dryRun,
     maxNew,
     terms,
+    isPartial: Boolean(values.terms),
     modelle,
     ...(sample
       ? {
@@ -746,6 +763,9 @@ async function discoverCmd() {
       robotsUnreachable,
       geocoder: (init) => createGeocoder({ today: date, ...init }),
       extractor: createExtractor({ model }),
+      admit: createAdmission(),
+      appeal: createAppeal(),
+      judgeProvider: createProviderJudge(),
       // dieselbe Warteschlange je Host wie der Seitenfinder (ADR 0033, Punkt 1; Arch-Review S3, Minor 2)
       fetchInputs: (plan, catalog, day) => fetchInputs(plan, catalog, day, { queue, pagesPerList: 3 }),
       aggregatorCandidates: fetchAggregatorCandidates,
@@ -761,10 +781,12 @@ async function discoverCmd() {
   }).finally(() => browser.close().catch(() => undefined));
   const added = r.regions.reduce((n, x) => n + x.adopted.length, 0);
   const red: string[] = [];
-  if (abortOf(r)) red.push(`vorzeitig beendet (${abortOf(r)})`);
+  const states = regions.map((x) => readDiscoverState(join(ROOT, "data"), x));
+  const unfinished = unfinishedRed(r, { states, dryRun, today: date });
+  if (unfinished) red.push(`vorzeitig beendet (${unfinished})`);
   red.push(...(r.gateErrors ?? []));
   // G1 rot bei einem Kandidaten heißt meist: der Stand selbst ist rot (Arch-Review S4, m1)
-  const gateRejects = r.regions.flatMap((x) => x.rejected).filter((x) => x.grund.startsWith("G1 rot"));
+  const gateRejects = r.regions.flatMap((x) => x.klaerfaelle).filter((x) => x.grund.startsWith("G1 rot"));
   if (gateRejects.length > 0) red.push(`G1 rot bei ${gateRejects.length} Kandidaten`);
   if (!dryRun)
     try {
@@ -799,9 +821,14 @@ function discoverPublish(runDir: string, laufArg: string | undefined) {
         ? "pflege"
         : fail(`unbekannter Lauf: ${laufArg}`);
   try {
+    // G3 aus den Eingaben des Workflows, nicht aus dem Bundle: Es kommt aus dem Job mit dem Modell
+    const perRegion = process.env["BOOTSTRAP"] === "true" ? Number(process.env["MAX_NEW"] || 30) : MAX_NEW_PER_RUN;
+    const maxAdded = perRegion * (process.env["REGION"] ? 1 : regionsOf("vgn").length);
+    if (!(Number.isInteger(maxAdded) && maxAdded > 0)) fail(`MAX_NEW ungültig: ${process.env["MAX_NEW"]}`);
     const r = publishDiscover({
       git,
       lauf,
+      ...(lauf === "entdecken" ? { maxAdded } : {}),
       validate: () =>
         execFileSync("node", ["scripts/validate-data.ts"], { cwd: ROOT, stdio: "inherit", env: gateEnv() }),
     });
@@ -870,14 +897,12 @@ async function status() {
   // Wächter (Plan 0048, E10): `today` aus dem Bericht; ohne Bericht keine Datei, der Job `waechter` scheitert dann sichtbar
   if (values.waechter && report) {
     // ganzer Zustand, nicht nur die Anbieter des Laufs: ein Lauf mit `only` schlösse das Issue sonst falsch (M1);
-    // dazu die Klärfälle des Entdeckens (Plan 0050, S2b)
     // je Netz ein Issue, nur mit dessen Befunden (Plan 0078, E6)
     const network = report.network ?? "vgn";
     const catalog = readCatalog();
     const findings = watchFindings({
       raws: rawsOf(catalog, network, all),
       catalog: inNetwork(catalog, network),
-      discover: inNetwork(readDiscoverStates(join(ROOT, "data")), network),
       today: report.date,
       jumps: report.build.jumps,
       rawPages: report.rawPages,
@@ -1103,12 +1128,26 @@ async function pflegeCmd() {
   }
 }
 
+function restateAdopted(adopted: AufgenommenFile, v: Verworfen, base: string) {
+  const dataDir = join(ROOT, "data");
+  for (const region of new Set(adopted.map((a) => a.region))) {
+    const finds = adopted.filter((a) => a.region === region).map((a) => a.find);
+    const state = withoutAdopted(readDiscoverState(dataDir, region), finds, v.grund.slice(0, 300), today());
+    const path = `data/discover/${region}.json`;
+    const hadState = git(["ls-tree", "--name-only", base, path]) !== "";
+    const before = hadState ? DiscoverState.parse(JSON.parse(git(["show", `${base}:${path}`]))) : undefined;
+    writeJson(join(ROOT, path), v.ergebnis === "fehler" ? withDoneOf(state, before) : state);
+  }
+}
+
 /**
  * Größenbudget vor der Übergabe (Plan 0049, E3): misst in Worktrees, verwirft bei Rot die Commits seit --basis.
  * Exit 0 auch bei Rot (Ausgabe `budget=rot`, der Job `ampel` wird rot); Exit 1 nur bei Argument- oder Programmfehlern.
  */
 function katalogBudgetCmd() {
   const runDir = resolve(need(values.lauf, "--lauf"));
+  const adoptedFile = join(runDir, "aufgenommen.json");
+  const adopted = existsSync(adoptedFile) ? AufgenommenFile.parse(readJson(adoptedFile)) : undefined;
   const base = need(values.basis ?? process.env["GITHUB_SHA"], "--basis (oder GITHUB_SHA)");
   const r = katalogBudget({
     git,
@@ -1121,9 +1160,9 @@ function katalogBudgetCmd() {
       if (p.status !== 0) console.error(output);
       return { ok: p.status === 0, output };
     },
-    restate: (v) => restateVerworfen(join(ROOT, "data"), v),
+    restate: (v) => (adopted ? restateAdopted(adopted, v, base) : restateVerworfen(join(ROOT, "data"), v)),
     gate: discoverGates,
-    stateMessage: (v) => budgetStateMessage(today(), v),
+    stateMessage: (v) => budgetStateMessage(today(), v, adopted ? "Entdecken" : "Pflege"),
     nurMessen: values["nur-messen"],
     log: print,
   });
@@ -1261,13 +1300,15 @@ function pflegeZiel1Cmd() {
   if (schreibfehler) fail(`gemessen.json nicht geschrieben: ${schreibfehler}`);
 }
 
-/** Aufnahme-Richter oder zweite Instanz an ihren Fällen messen (Plan 0098, E6 und P4a) */
+/** Aufnahme-Richter, zweite Instanz oder Anbieter-Richter an ihren Fällen messen (Plan 0098, E6, P4a und D5) */
 async function aufnahmeCmd() {
-  const set = ADMISSION_SETS.find((s) => s === (args[0] ?? "uebung"));
-  const standard = admissionDefault(set ?? "");
+  const sets = [...ADMISSION_SETS, ...PROVIDER_SETS];
+  const set = sets.find((s) => s === (args[0] ?? "uebung"));
+  const isProvider = PROVIDER_SETS.includes(set ?? "");
+  const standard = isProvider ? PROVIDER_DEFAULT : admissionDefault(set ?? "");
   const effort = EFFORTS.find((e) => e === (values.effort ?? standard.effort));
-  if (!set || !effort) fail(`Aufruf: aufnahme [${ADMISSION_SETS.join("|")}] --model M --effort ${EFFORTS.join("|")}`);
-  const { score, row } = await measureAdmission({
+  if (!set || !effort) fail(`Aufruf: aufnahme [${sets.join("|")}] --model M --effort ${EFFORTS.join("|")}`);
+  const { score, row } = await (isProvider ? measureProviders : measureAdmission)({
     set,
     model: values.model ?? standard.model,
     effort,

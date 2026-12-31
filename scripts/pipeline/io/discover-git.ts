@@ -19,8 +19,11 @@ const PUBLISH_PATHS = {
   pflege: [CATALOG_PATH, ...STATE_PATHS],
 } as const;
 
-/** G1 rot: der Anbieter wird nicht aufgenommen, der Lauf geht weiter. Jeder andere Fehler bricht den Lauf ab. */
+/** G1 rot: der Anbieter wird nicht aufgenommen, der Lauf geht weiter. Andere Fehler als dieser und `CatalogError` brechen ab. */
 export class GateError extends Error {}
+
+/** G2 rot: Der Lauf endet geordnet, was er vorher aufnahm, gilt (Plan 0098, D1) */
+export class CatalogError extends Error {}
 
 const within = (path: string, roots: readonly string[]) => roots.some((r) => path === r || path.startsWith(`${r}/`));
 
@@ -46,32 +49,42 @@ function checkCatalog(
     { allowProgrammeAppend: appended !== undefined },
   );
   if (!d.ok)
-    throw new Error(`G2: Änderung an bestehenden Katalogeinträgen, Lauf abgebrochen:\n  ${d.errors.join("\n  ")}`);
+    throw new CatalogError(
+      `G2: Änderung an bestehenden Katalogeinträgen, Lauf abgebrochen:\n  ${d.errors.join("\n  ")}`,
+    );
   if (d.added.join(",") !== expected.join(","))
-    throw new Error(
+    throw new CatalogError(
       `G2: neue Katalogeinträge ${d.added.join(", ") || "keine"}, erwartet ${expected.join(", ") || "keine"}`,
     );
   const want = appended ? [`${appended.id}: ${appended.urls.join(" ")}`] : [];
   const got = d.appended.map((a) => `${a.id}: ${a.urls.join(" ")}`);
   if (got.join("\n") !== want.join("\n"))
-    throw new Error(`G2: angehängt ${got.join("; ") || "nichts"}, erwartet ${want.join("; ") || "nichts"}`);
+    throw new CatalogError(`G2: angehängt ${got.join("; ") || "nichts"}, erwartet ${want.join("; ") || "nichts"}`);
 }
 
 /**
- * G4: Commit eines neuen Anbieters (Katalog und `data/raw/<id>.json`). Scheitert G1, werden beide Änderungen
- * zurückgenommen und `GateError` geworfen; G2 und fremde Änderungen werfen einen gewöhnlichen Fehler (Abbruch).
+ * G4: Commit eines neuen Anbieters (Katalog und `data/raw/<id>.json`). Scheitert G1 (`GateError`) oder G2
+ * (`CatalogError`), nimmt es beide Änderungen zurück; fremde Änderungen werfen einen gewöhnlichen Fehler (Abbruch).
  */
 export function commitNewProvider(o: { git: Git; root: string; id: string; message: string; gate: () => void }): void {
   const raw = `data/raw/${o.id}.json`;
   // ein neuer Anbieter kommt immer mit dem Zustand seines Ertragsbeweises (E1: ein Extraktionsweg)
   if (!existsSync(join(o.root, raw))) throw new Error(`${raw} fehlt`);
   onlyPaths(o.git, [CATALOG_PATH, raw]);
-  checkCatalog(o.git, o.root, [o.id]);
+  const undo = () => {
+    o.git(["checkout", "-q", "HEAD", "--", CATALOG_PATH]);
+    rmSync(join(o.root, raw), { force: true });
+  };
+  try {
+    checkCatalog(o.git, o.root, [o.id]);
+  } catch (e) {
+    undo();
+    throw e;
+  }
   try {
     o.gate();
   } catch (e) {
-    o.git(["checkout", "-q", "HEAD", "--", CATALOG_PATH]);
-    rmSync(join(o.root, raw), { force: true });
+    undo();
     throw new GateError(`G1 rot: ${(e as Error).message.split("\n")[0]}`);
   }
   o.git(["add", "--", CATALOG_PATH, raw]);
@@ -128,7 +141,13 @@ export interface PushedCommit {
  * Rebase (für das Issue mit Commit-Links, E7.10); ohne eigene Commits kein Push. Vorher prüft es die Pfade je `lauf`
  * und G2 über alle Commits (Pflege: nur Anhänge an `programme`).
  */
-export function publishDiscover(o: { git: Git; validate: () => void; lauf?: "entdecken" | "pflege" }): {
+export function publishDiscover(o: {
+  git: Git;
+  validate: () => void;
+  lauf?: "entdecken" | "pflege";
+  /** G3 des Entdeckens über alle Regionen des Laufs; je Region ginge nicht, ein Eintrag kann in der Nachbarregion landen */
+  maxAdded?: number;
+}): {
   pushed: boolean;
   commits: PushedCommit[];
 } {
@@ -158,6 +177,8 @@ export function publishDiscover(o: { git: Git; validate: () => void; lauf?: "ent
   if (lauf === "pflege" && d.added.length > 0)
     throw new Error(`G2: Die Pflege nimmt keine Anbieter auf (${d.added.join(", ")}), nichts gepusht`);
   // G3 noch einmal, wie G2 oben mit dem Code dieses Jobs
+  if (o.maxAdded !== undefined && d.added.length > o.maxAdded)
+    throw new Error(`G3: ${d.added.length} neue Anbieter, erlaubt sind ${o.maxAdded}, nichts gepusht`);
   if (lauf === "pflege") {
     const total = d.appended.reduce((n, a) => n + a.urls.length, 0);
     const over = d.appended.filter((a) => a.urls.length > MAX_APPEND_PER_PROVIDER).map((a) => a.id);

@@ -2,7 +2,14 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { type TempRepo, tempRepo } from "../../lib/temp-repo.ts";
-import { commitNewProvider, commitProgrammePages, commitRunState, GateError, publishDiscover } from "./discover-git.ts";
+import {
+  CatalogError,
+  commitNewProvider,
+  commitProgrammePages,
+  commitRunState,
+  GateError,
+  publishDiscover,
+} from "./discover-git.ts";
 
 const repos: TempRepo[] = [];
 afterEach(() => {
@@ -59,14 +66,15 @@ describe("commitNewProvider (Plan 0032, E7 G1/G2/G4)", () => {
     ]);
   });
 
-  it("G2: Änderung an einem bestehenden Eintrag bricht ab, ohne Commit", () => {
+  it("G2: Änderung an einem bestehenden Eintrag: CatalogError, Arbeitsbaum wie vorher", () => {
     const { work, run } = setup();
     write(work.dir, "data/providers.yaml", WITH_NEW.replace("erste", "geändert"));
     write(work.dir, "data/raw/neu.json", "{}\n");
     expect(() => commitNewProvider({ git: run, root: work.dir, id: "neu", message: "x", gate: () => {} })).toThrow(
-      /G2/,
+      CatalogError,
     );
     expect(subjects(work)).toEqual(["start"]);
+    expect(work.git("status", "--porcelain")).toBe("");
   });
 
   it("G2: ein anderer neuer Eintrag als erwartet bricht ab", () => {
@@ -183,6 +191,15 @@ describe("commitRunState", () => {
 });
 
 describe("publishDiscover (E7.9)", () => {
+  it("G3 des Entdeckens: mehr neue Anbieter als erlaubt, nichts gepusht (Plan 0098, D4)", () => {
+    const { work, run } = setup();
+    write(work.dir, "data/providers.yaml", WITH_NEW);
+    write(work.dir, "data/raw/neu.json", "{}\n");
+    commitNewProvider({ git: run, root: work.dir, id: "neu", message: "data: neuer Anbieter neu", gate: () => {} });
+    expect(() => publishDiscover({ git: run, validate: () => {}, maxAdded: 0 })).toThrow(/^G3: 1 neue Anbieter/);
+    expect(publishDiscover({ git: run, validate: () => {}, maxAdded: 1 }).pushed).toBe(true);
+  });
+
   it("holt fremde Commits nach, pusht und liefert die Commits mit den SHAs auf main", () => {
     const { origin, work, run } = setup();
     origin.git("checkout", "-q", "main");

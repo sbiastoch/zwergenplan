@@ -13,11 +13,11 @@
  * Zustands-Commit neu (Revert-Commits verdoppelten die Commits im Bundle). Die verworfenen Seiten stehen in
  * `budget-verworfen.json`. `nurMessen` verwirft nichts. Getestet mit austauschbarem Runner und `tempRepo()`.
  */
-import { existsSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { appendProgramme } from "../lib/catalog-yaml.ts";
-import { AngehaengtFile, mergeProofUnit, type Verworfen } from "../lib/katalog-budget.ts";
+import { AngehaengtFile, AufgenommenFile, mergeProofUnit, type Verworfen } from "../lib/katalog-budget.ts";
 import { ProviderRaw } from "../lib/raw.ts";
 import { commitRunState } from "./discover-git.ts";
 import type { Git } from "./publish.ts";
@@ -68,6 +68,13 @@ function addProofUnit(worktree: string, runDir: string, a: AngehaengtFile[number
   writeFileSync(file, `${JSON.stringify(mergeProofUnit(old, a.einheit, unit, proof), null, 1)}\n`);
 }
 
+/** Trockenlauf des Entdeckens: sein Katalog und die Rohdateien der neuen Anbieter in den Worktree */
+function addAdopted(worktree: string, runDir: string, adopted: AufgenommenFile): void {
+  copyFileSync(join(runDir, "providers.yaml"), join(worktree, "data", "providers.yaml"));
+  for (const { id } of adopted)
+    copyFileSync(join(runDir, "raw", `${id}.json`), join(worktree, "data", "raw", `${id}.json`));
+}
+
 /** Trockenlauf: die Seiten je Anbieter an den Katalog des Worktrees */
 function appendToCatalog(worktree: string, pages: AngehaengtFile): void {
   const file = join(worktree, "data", "providers.yaml");
@@ -102,8 +109,12 @@ export function katalogBudget(o: {
   const log = o.log ?? (() => undefined);
   const file = join(o.runDir, o.nurMessen ? "wuerde-anhaengen.json" : "angehaengt.json");
   const appended = existsSync(file) ? AngehaengtFile.parse(JSON.parse(readFileSync(file, "utf8"))) : [];
+  // Entdecken: live stehen Katalog und Rohdaten in den Commits, im Trockenlauf im Laufverzeichnis
+  const adoptedFile = join(o.runDir, "aufgenommen.json");
+  const adopted = existsSync(adoptedFile) ? AufgenommenFile.parse(JSON.parse(readFileSync(adoptedFile, "utf8"))) : [];
+  const count = appended.length + adopted.length;
   const head = o.git(["rev-parse", "HEAD"]);
-  if (o.nurMessen && appended.length === 0) return { ergebnis: "gruen", grund: "keine Seiten", verworfen: [] };
+  if (o.nurMessen && count === 0) return { ergebnis: "gruen", grund: "keine Seiten", verworfen: [] };
   if (!o.nurMessen && head === o.git(["rev-parse", o.base]))
     return { ergebnis: "gruen", grund: "keine Commits", verworfen: [] };
 
@@ -123,9 +134,12 @@ export function katalogBudget(o: {
     if (before)
       result = { ergebnis: "vorher-rot", grund: `Budget vor dem Lauf rot (${before.step}): ${tail(before.output)}` };
     else {
-      log(`Stand mit ${appended.length} Anhängen (${head.slice(0, 7)})`);
+      log(`Stand mit ${count} Anhängen (${head.slice(0, 7)})`);
       const dir = worktree("nachher", head);
-      if (o.nurMessen) appendToCatalog(dir, appended);
+      if (o.nurMessen) {
+        if (adopted.length > 0) addAdopted(dir, o.runDir, adopted);
+        appendToCatalog(dir, appended);
+      }
       for (const a of appended) addProofUnit(dir, o.runDir, a);
       const after = firstRed(o.run, dir, BUILD);
       result = !after
@@ -151,7 +165,10 @@ export function katalogBudget(o: {
   o.git(["reset", "-q", "--hard", o.base]);
   const present = STATE_PATHS.filter((p) => o.git(["ls-tree", "--name-only", head, p]) !== "");
   if (present.length > 0) o.git(["checkout", "-q", head, "--", ...present]);
-  const verworfen = appended.map((a) => ({ anbieter: a.anbieter, url: a.url }));
+  const verworfen = [
+    ...appended.map((a) => ({ anbieter: a.anbieter, url: a.url })),
+    ...adopted.map((a) => ({ anbieter: a.id, url: a.find.url })),
+  ];
   const v: Verworfen = {
     ergebnis: result.ergebnis === "budget" ? "budget" : "fehler",
     grund: result.grund,
