@@ -8,6 +8,7 @@
      "venueId": "happy-kids-duesseldorf",
      "title": "Krabbelkurs für Babys 6–12 Monate, Mi 11:00–12:00",
      "summary": "Krabbelkurs für Babys im Alter von 6 bis 12 Monaten, die Eltern begleiten ihr Kind. Anmeldung über das Buchungssystem.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "krabbelgruppe"
      ],
@@ -17,7 +18,6 @@
      "price": "170.00 EUR",
      "url": "https://app1.edoobox.com/HappyK/Krabbelkurs?edref=happyk",
      "sourceUrl": "https://app1.edoobox.com/HappyK/Krabbelkurs?edref=happyk",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 6,
       "maxMonths": 12
@@ -42,6 +42,7 @@
      "venueId": "happy-kids-duesseldorf",
      "title": "Babygymnastik für Babys 3–6 Monate, Mi 12:15–13:15",
      "summary": "Babygymnastik für kleine Babys von 3 bis 6 Monaten, die Eltern begleiten ihr Kind. Anmeldung über das Buchungssystem.",
+     "category": "bewegung",
      "topics": [
       "bewegung"
      ],
@@ -51,7 +52,6 @@
      "price": "170.00 EUR",
      "url": "https://app1.edoobox.com/HappyK/Krabbelkurs?edref=happyk",
      "sourceUrl": "https://app1.edoobox.com/HappyK/Krabbelkurs?edref=happyk",
-     "category": "bewegung",
      "age": {
       "minMonths": 3,
       "maxMonths": 6
@@ -76,6 +76,7 @@
      "venueId": "happy-kids-duesseldorf",
      "title": "Krabbelkurs für Babys 6–12 Monate (NEU), Mi 13:30–14:30",
      "summary": "Neue Krabbelgruppe für Babys im Alter von 6 bis 12 Monaten, die Eltern begleiten ihr Kind. Anmeldung über das Buchungssystem.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "krabbelgruppe"
      ],
@@ -85,7 +86,6 @@
      "price": "170.00 EUR",
      "url": "https://app1.edoobox.com/HappyK/Krabbelkurs?edref=happyk",
      "sourceUrl": "https://app1.edoobox.com/HappyK/Krabbelkurs?edref=happyk",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 6,
       "maxMonths": 12
@@ -106,22 +106,26 @@
      }
     }
    ],
-   "inputHash": "056bb80055f4eb34e31e238d6bebf9c7447318df002335f6a7ffdb5aa5128432",
+   "inputHash": "05f1ef586e8a3c31ce3f408a521734967f42980aa57bf7b58702c01b7e6e3250",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:47:04+01:00",
+   "checkedAt": "2026-12-31T09:55:34+01:00",
    "changedAt": "2026-12-28T23:04:11+01:00",
    "read": {
     "whole": "2026-12-28T23:04:11+01:00",
+    "until": "2027-12-31",
     "excerpt": "1333dea824108fce",
-    "lines": "192Mg6wB7KFTFEXYbIpPMupRpPMupRkTWILTdPJJMfmIMpHm1XYcuzkg5BPHYmYGbyrTTzaIJ7RyheBAQ9MQX-zrZvRZid5J7a4K8pErvk2rMkyDSjrTTzaI-9yU7TBAQ9MQX-zrZvRZid5J7a4K8pErvk2roXU60rrTTzaIl6TIiKBAQ9MQ1HNeOiRZid5JUDGyNzpH3R9F",
+    "lines": "192Mg6wB7KFTFEXYbIpPMupRpPMupRkTWILTdPJJMfmIMpHm1XYcuzkg5BPHCUYRVxzHqge3J7RyheIDzF6oSkTcFTRZid5JUDGyNzOTs2upYmYGbyrTTzaIJ7RyheBAQ9MQX-zrZvRZid5J7a4K8pErvk2rMkyDSjrTTzaI-9yU7TBAQ9MQX-zrZvRZid5J7a4K8pErvk2roXU60rrTTzaIl6TIiKBAQ9MQ1HNeOiRZid5JUDGyNzpH3R9F",
     "at": [
-     "11-18",
      "19-26",
-     "27-34"
-    ]
+     "27-34",
+     "35-42"
+    ],
+    "other": {
+     "ab-3": "11-18"
+    }
    },
-   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   }
  }
 }

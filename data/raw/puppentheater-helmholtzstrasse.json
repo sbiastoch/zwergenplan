@@ -1,26 +1,904 @@
 {
  "version": 2,
  "units": {
-  "seite:https://puppentheater.de/": {
-   "events": [],
-   "inputHash": "bc2491767aac613d3077ba0c81cff5ab2272431a52e3eb473057b8efdea8c72c",
+  "seite:https://puppentheater.de/wp-sitemap-posts-ajde_events-1.xml": {
+   "events": [
+    {
+     "providerId": "puppentheater-helmholtzstrasse",
+     "venueId": "puppentheater-helmholtzstrasse",
+     "title": "Ratz, der Bär – Sa 09.01.2027, 15:00 Uhr",
+     "summary": "Puppentheater um den Bären Ratz, dem der ganze Honigvorrat gestohlen wird; die Kinder helfen, den Dieb zu überlisten. Dauer ca. 35 Minuten.",
+     "category": "buehne",
+     "topics": [
+      "theater"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://puppentheater.de/veranstaltungen/ratz-der-baer/",
+     "sourceUrl": "https://puppentheater.de/wp-sitemap-posts-ajde_events-1.xml",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Reservierung nur telefonisch"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-09T15:00",
+        "end": "2027-01-09T15:35"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "puppentheater-helmholtzstrasse",
+     "venueId": "puppentheater-helmholtzstrasse",
+     "title": "Ratz, der Bär – So 10.01.2027, 11:00 Uhr",
+     "summary": "Puppentheater um den Bären Ratz, dem der ganze Honigvorrat gestohlen wird; die Kinder helfen, den Dieb zu überlisten. Dauer ca. 35 Minuten.",
+     "category": "buehne",
+     "topics": [
+      "theater"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://puppentheater.de/veranstaltungen/ratz-der-baer-2/",
+     "sourceUrl": "https://puppentheater.de/wp-sitemap-posts-ajde_events-1.xml",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Reservierung nur telefonisch"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-10T11:00",
+        "end": "2027-01-10T11:35"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "puppentheater-helmholtzstrasse",
+     "venueId": "puppentheater-helmholtzstrasse",
+     "title": "Ratz, der Bär – So 10.01.2027, 15:00 Uhr",
+     "summary": "Puppentheater um den Bären Ratz, dem der ganze Honigvorrat gestohlen wird; die Kinder helfen, den Dieb zu überlisten. Dauer ca. 35 Minuten.",
+     "category": "buehne",
+     "topics": [
+      "theater"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://puppentheater.de/veranstaltungen/ratz-der-baer-3/",
+     "sourceUrl": "https://puppentheater.de/wp-sitemap-posts-ajde_events-1.xml",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Reservierung nur telefonisch"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-10T15:00",
+        "end": "2027-01-10T15:35"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "puppentheater-helmholtzstrasse",
+     "venueId": "puppentheater-helmholtzstrasse",
+     "title": "Ratz, der Bär – Sa 16.01.2027, 15:00 Uhr",
+     "summary": "Puppentheater um den Bären Ratz, dem der ganze Honigvorrat gestohlen wird; die Kinder helfen, den Dieb zu überlisten. Dauer ca. 35 Minuten.",
+     "category": "buehne",
+     "topics": [
+      "theater"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://puppentheater.de/veranstaltungen/ratz-der-baer-4/",
+     "sourceUrl": "https://puppentheater.de/wp-sitemap-posts-ajde_events-1.xml",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Reservierung nur telefonisch"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-16T15:00",
+        "end": "2027-01-16T15:35"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "puppentheater-helmholtzstrasse",
+     "venueId": "puppentheater-helmholtzstrasse",
+     "title": "Ratz, der Bär – So 17.01.2027, 11:00 Uhr",
+     "summary": "Puppentheater um den Bären Ratz, dem der ganze Honigvorrat gestohlen wird; die Kinder helfen, den Dieb zu überlisten. Dauer ca. 35 Minuten.",
+     "category": "buehne",
+     "topics": [
+      "theater"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://puppentheater.de/veranstaltungen/ratz-der-baer-5/",
+     "sourceUrl": "https://puppentheater.de/wp-sitemap-posts-ajde_events-1.xml",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Reservierung nur telefonisch"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-17T11:00",
+        "end": "2027-01-17T11:35"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "puppentheater-helmholtzstrasse",
+     "venueId": "puppentheater-helmholtzstrasse",
+     "title": "Ratz, der Bär – So 17.01.2027, 15:00 Uhr",
+     "summary": "Puppentheater um den Bären Ratz, dem der ganze Honigvorrat gestohlen wird; die Kinder helfen, den Dieb zu überlisten. Dauer ca. 35 Minuten.",
+     "category": "buehne",
+     "topics": [
+      "theater"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://puppentheater.de/veranstaltungen/ratz-der-baer-6/",
+     "sourceUrl": "https://puppentheater.de/wp-sitemap-posts-ajde_events-1.xml",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Reservierung nur telefonisch"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-17T15:00",
+        "end": "2027-01-17T15:35"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "puppentheater-helmholtzstrasse",
+     "venueId": "puppentheater-helmholtzstrasse",
+     "title": "Ratz, der Bär – Sa 06.02.2027, 11:00",
+     "summary": "Puppentheater für Kinder ab 2,5 Jahren: Der Bär Ratz sucht seinen gestohlenen Honig, und die Kinder helfen beim Überlisten des Diebs. Dauer ca. 35 Minuten.",
+     "category": "buehne",
+     "topics": [
+      "theater"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://puppentheater.de/veranstaltungen/ratz-der-baer-7/",
+     "sourceUrl": "https://puppentheater.de/wp-sitemap-posts-ajde_events-1.xml",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Reservierung nur telefonisch"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-06T11:00",
+        "end": "2027-02-06T11:35"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "puppentheater-helmholtzstrasse",
+     "venueId": "puppentheater-helmholtzstrasse",
+     "title": "Ratz, der Bär – Sa 13.02.2027, 15:00",
+     "summary": "Puppentheater für Kinder ab 2,5 Jahren: Der Bär Ratz sucht seinen gestohlenen Honig, und die Kinder helfen beim Überlisten des Diebs. Dauer ca. 35 Minuten.",
+     "category": "buehne",
+     "topics": [
+      "theater"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://puppentheater.de/veranstaltungen/ratz-der-baer-8/",
+     "sourceUrl": "https://puppentheater.de/wp-sitemap-posts-ajde_events-1.xml",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Reservierung nur telefonisch"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-13T15:00",
+        "end": "2027-02-13T15:35"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "puppentheater-helmholtzstrasse",
+     "venueId": "puppentheater-helmholtzstrasse",
+     "title": "Ratz, der Bär – So 14.02.2027, 15:00",
+     "summary": "Puppentheater für Kinder ab 2,5 Jahren: Der Bär Ratz sucht seinen gestohlenen Honig, und die Kinder helfen beim Überlisten des Diebs. Dauer ca. 35 Minuten.",
+     "category": "buehne",
+     "topics": [
+      "theater"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://puppentheater.de/veranstaltungen/ratz-der-baer-9/",
+     "sourceUrl": "https://puppentheater.de/wp-sitemap-posts-ajde_events-1.xml",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Reservierung nur telefonisch"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-14T15:00",
+        "end": "2027-02-14T15:35"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "puppentheater-helmholtzstrasse",
+     "venueId": "puppentheater-helmholtzstrasse",
+     "title": "Ratz, der Bär – So 14.02.2027, 11:00",
+     "summary": "Puppentheater für Kinder ab 2,5 Jahren: Der Bär Ratz sucht seinen gestohlenen Honig, und die Kinder helfen beim Überlisten des Diebs. Dauer ca. 35 Minuten.",
+     "category": "buehne",
+     "topics": [
+      "theater"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://puppentheater.de/veranstaltungen/ratz-der-baer-10/",
+     "sourceUrl": "https://puppentheater.de/wp-sitemap-posts-ajde_events-1.xml",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Reservierung nur telefonisch"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-14T11:00",
+        "end": "2027-02-14T11:35"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "puppentheater-helmholtzstrasse",
+     "venueId": "puppentheater-helmholtzstrasse",
+     "title": "Der kleine Hasenfratz (Familientag) – Fr 05.03.2027, 16:00",
+     "summary": "Familientag im Puppentheater: Dem Osterhasen fällt der Babysitter des kleinen Hasenfratz aus, und Ostern droht zu scheitern. Die Kinder können helfen. Dauer ca. 35 Minuten.",
+     "category": "buehne",
+     "topics": [
+      "theater"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://puppentheater.de/veranstaltungen/der-kleine-hasenfratz/",
+     "sourceUrl": "https://puppentheater.de/wp-sitemap-posts-ajde_events-1.xml",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Reservierung nur telefonisch"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-05T16:00",
+        "end": "2027-03-05T16:35"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "puppentheater-helmholtzstrasse",
+     "venueId": "puppentheater-helmholtzstrasse",
+     "title": "Der kleine Hasenfratz – Sa 06.03.2027, 15:00",
+     "summary": "Puppentheater für Kinder ab 2,5 Jahren: Der Osterhase braucht Hilfe, weil der Babysitter des kleinen Hasenfratz ausfällt und Ostern in Gefahr ist. Ca. 35 Minuten.",
+     "category": "buehne",
+     "topics": [
+      "theater"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://puppentheater.de/veranstaltungen/der-kleine-hasenfratz-2/",
+     "sourceUrl": "https://puppentheater.de/wp-sitemap-posts-ajde_events-1.xml",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Reservierung nur telefonisch"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-06T15:00",
+        "end": "2027-03-06T15:35"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "puppentheater-helmholtzstrasse",
+     "venueId": "puppentheater-helmholtzstrasse",
+     "title": "Der kleine Hasenfratz – So 07.03.2027, 15:00",
+     "summary": "Puppentheater für Kinder ab 2,5 Jahren: Der Osterhase braucht Hilfe, weil der Babysitter des kleinen Hasenfratz ausfällt und Ostern in Gefahr ist. Ca. 35 Minuten.",
+     "category": "buehne",
+     "topics": [
+      "theater"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://puppentheater.de/veranstaltungen/der-kleine-hasenfratz-3/",
+     "sourceUrl": "https://puppentheater.de/wp-sitemap-posts-ajde_events-1.xml",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Reservierung nur telefonisch"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-07T15:00",
+        "end": "2027-03-07T15:35"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "puppentheater-helmholtzstrasse",
+     "venueId": "puppentheater-helmholtzstrasse",
+     "title": "Der kleine Hasenfratz – So 07.03.2027, 11:00",
+     "summary": "Puppentheater für Kinder ab 2,5 Jahren: Der Osterhase braucht Hilfe, weil der Babysitter des kleinen Hasenfratz ausfällt und Ostern in Gefahr ist. Ca. 35 Minuten.",
+     "category": "buehne",
+     "topics": [
+      "theater"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://puppentheater.de/veranstaltungen/der-kleine-hasenfratz-4/",
+     "sourceUrl": "https://puppentheater.de/wp-sitemap-posts-ajde_events-1.xml",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Reservierung nur telefonisch"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-07T11:00",
+        "end": "2027-03-07T11:35"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "puppentheater-helmholtzstrasse",
+     "venueId": "puppentheater-helmholtzstrasse",
+     "title": "Der kleine Hasenfratz – Sa 13.03.2027, 15:00",
+     "summary": "Puppentheater für Kinder ab 2,5 Jahren: Der Osterhase braucht Hilfe, weil der Babysitter des kleinen Hasenfratz ausfällt und Ostern in Gefahr ist. Ca. 35 Minuten.",
+     "category": "buehne",
+     "topics": [
+      "theater"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://puppentheater.de/veranstaltungen/der-kleine-hasenfratz-5/",
+     "sourceUrl": "https://puppentheater.de/wp-sitemap-posts-ajde_events-1.xml",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Reservierung nur telefonisch"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-13T15:00",
+        "end": "2027-03-13T15:35"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "puppentheater-helmholtzstrasse",
+     "venueId": "puppentheater-helmholtzstrasse",
+     "title": "Der kleine Hasenfratz – So 14.03.2027, 15:00",
+     "summary": "Puppentheater für Kinder ab 2,5 Jahren: Der Osterhase braucht Hilfe, weil der Babysitter des kleinen Hasenfratz ausfällt und Ostern in Gefahr ist. Ca. 35 Minuten.",
+     "category": "buehne",
+     "topics": [
+      "theater"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://puppentheater.de/veranstaltungen/der-kleine-hasenfratz-6/",
+     "sourceUrl": "https://puppentheater.de/wp-sitemap-posts-ajde_events-1.xml",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Reservierung nur telefonisch"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-14T15:00",
+        "end": "2027-03-14T15:35"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "puppentheater-helmholtzstrasse",
+     "venueId": "puppentheater-helmholtzstrasse",
+     "title": "Der kleine Hasenfratz – So 14.03.2027, 11:00",
+     "summary": "Puppentheater für Kinder ab 2,5 Jahren: Der Osterhase braucht Hilfe, weil der Babysitter des kleinen Hasenfratz ausfällt und Ostern in Gefahr ist. Ca. 35 Minuten.",
+     "category": "buehne",
+     "topics": [
+      "theater"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://puppentheater.de/veranstaltungen/der-kleine-hasenfratz-7/",
+     "sourceUrl": "https://puppentheater.de/wp-sitemap-posts-ajde_events-1.xml",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Reservierung nur telefonisch"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-14T11:00",
+        "end": "2027-03-14T11:35"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "puppentheater-helmholtzstrasse",
+     "venueId": "puppentheater-helmholtzstrasse",
+     "title": "Der kleine Hasenfratz – Sa 20.03.2027, 15:00",
+     "summary": "Puppentheater für Kinder ab 2,5 Jahren: Der Osterhase braucht Hilfe, weil der Babysitter des kleinen Hasenfratz ausfällt und Ostern in Gefahr ist. Ca. 35 Minuten.",
+     "category": "buehne",
+     "topics": [
+      "theater"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://puppentheater.de/veranstaltungen/der-kleine-hasenfratz-8/",
+     "sourceUrl": "https://puppentheater.de/wp-sitemap-posts-ajde_events-1.xml",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Reservierung nur telefonisch"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-20T15:00",
+        "end": "2027-03-20T15:35"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "puppentheater-helmholtzstrasse",
+     "venueId": "puppentheater-helmholtzstrasse",
+     "title": "Der kleine Hasenfratz – So 21.03.2027, 15:00",
+     "summary": "Puppentheater für Kinder ab 2,5 Jahren: Der Osterhase braucht Hilfe, weil der Babysitter des kleinen Hasenfratz ausfällt und Ostern in Gefahr ist. Ca. 35 Minuten.",
+     "category": "buehne",
+     "topics": [
+      "theater"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://puppentheater.de/veranstaltungen/der-kleine-hasenfratz-9/",
+     "sourceUrl": "https://puppentheater.de/wp-sitemap-posts-ajde_events-1.xml",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Reservierung nur telefonisch"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-21T15:00",
+        "end": "2027-03-21T15:35"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "puppentheater-helmholtzstrasse",
+     "venueId": "puppentheater-helmholtzstrasse",
+     "title": "Der kleine Hasenfratz – So 21.03.2027, 11:00",
+     "summary": "Puppentheater für Kinder ab 2,5 Jahren: Der Osterhase braucht Hilfe, weil der Babysitter des kleinen Hasenfratz ausfällt und Ostern in Gefahr ist. Ca. 35 Minuten.",
+     "category": "buehne",
+     "topics": [
+      "theater"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://puppentheater.de/veranstaltungen/der-kleine-hasenfratz-10/",
+     "sourceUrl": "https://puppentheater.de/wp-sitemap-posts-ajde_events-1.xml",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Reservierung nur telefonisch"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-21T11:00",
+        "end": "2027-03-21T11:35"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "puppentheater-helmholtzstrasse",
+     "venueId": "puppentheater-helmholtzstrasse",
+     "title": "Der kleine Hasenfratz – Sa 27.03.2027, 11:00",
+     "summary": "Puppentheater für Kinder ab 2,5 Jahren: Der Osterhase braucht Hilfe, weil der Babysitter des kleinen Hasenfratz ausfällt und Ostern in Gefahr ist. Ca. 35 Minuten.",
+     "category": "buehne",
+     "topics": [
+      "theater"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://puppentheater.de/veranstaltungen/der-kleine-hasenfratz-11/",
+     "sourceUrl": "https://puppentheater.de/wp-sitemap-posts-ajde_events-1.xml",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Reservierung nur telefonisch"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-27T11:00",
+        "end": "2027-03-27T11:35"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "puppentheater-helmholtzstrasse",
+     "venueId": "puppentheater-helmholtzstrasse",
+     "title": "Omas größter Schatz (Sa 17.04.2027, 15:00)",
+     "summary": "Figurentheater ab 2,5 Jahren: Räuber Baldrian will am Geburtstag von Kaspers Oma Geschenke stehlen, doch Kasper ist ihm auf der Spur. Dauer etwa 35 Minuten.",
+     "category": "buehne",
+     "topics": [
+      "theater"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://puppentheater.de/veranstaltungen/omas-groesster-schatz/",
+     "sourceUrl": "https://puppentheater.de/wp-sitemap-posts-ajde_events-1.xml",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Reservierung nur telefonisch"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-17T15:00",
+        "end": "2027-04-17T15:35"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "puppentheater-helmholtzstrasse",
+     "venueId": "puppentheater-helmholtzstrasse",
+     "title": "Omas größter Schatz (So 18.04.2027, 11:00)",
+     "summary": "Figurentheater ab 2,5 Jahren: Räuber Baldrian will am Geburtstag von Kaspers Oma Geschenke stehlen, doch Kasper ist ihm auf der Spur. Dauer etwa 35 Minuten.",
+     "category": "buehne",
+     "topics": [
+      "theater"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://puppentheater.de/veranstaltungen/omas-groesster-schatz-2/",
+     "sourceUrl": "https://puppentheater.de/wp-sitemap-posts-ajde_events-1.xml",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Reservierung nur telefonisch"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-18T11:00",
+        "end": "2027-04-18T11:35"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "puppentheater-helmholtzstrasse",
+     "venueId": "puppentheater-helmholtzstrasse",
+     "title": "Omas größter Schatz (Sa 24.04.2027, 15:00)",
+     "summary": "Figurentheater ab 2,5 Jahren: Räuber Baldrian will am Geburtstag von Kaspers Oma Geschenke stehlen, doch Kasper ist ihm auf der Spur. Dauer etwa 35 Minuten.",
+     "category": "buehne",
+     "topics": [
+      "theater"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://puppentheater.de/veranstaltungen/omas-groesster-schatz-3/",
+     "sourceUrl": "https://puppentheater.de/wp-sitemap-posts-ajde_events-1.xml",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Reservierung nur telefonisch"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-24T15:00",
+        "end": "2027-04-24T15:35"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "puppentheater-helmholtzstrasse",
+     "venueId": "puppentheater-helmholtzstrasse",
+     "title": "Omas größter Schatz (So 25.04.2027, 11:00)",
+     "summary": "Figurentheater ab 2,5 Jahren: Räuber Baldrian will am Geburtstag von Kaspers Oma Geschenke stehlen, doch Kasper ist ihm auf der Spur. Dauer etwa 35 Minuten.",
+     "category": "buehne",
+     "topics": [
+      "theater"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://puppentheater.de/veranstaltungen/omas-groesster-schatz-4/",
+     "sourceUrl": "https://puppentheater.de/wp-sitemap-posts-ajde_events-1.xml",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Reservierung nur telefonisch"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-25T11:00",
+        "end": "2027-04-25T11:35"
+       }
+      ]
+     }
+    }
+   ],
+   "inputHash": "fe9493af47cfafa923ac9e1b53801d2f707af937d7f1ca5a8676d3cec841d7ff",
    "model": "haiku",
-   "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:47:04+01:00",
-   "changedAt": "2026-12-30T09:47:04+01:00",
-   "emptySince": "2026-12-30T09:47:04+01:00",
+   "status": "ok",
+   "checkedAt": "2026-12-31T09:55:34+01:00",
+   "changedAt": "2026-12-31T09:55:34+01:00",
    "read": {
-    "whole": "2026-12-28T23:04:11+01:00",
-    "excerpt": "d23bd14714b33fab",
-    "lines": "0JdkpNwB7KFTmrNRam8FvIQqsn8QkZpk46m8BIrzIb3owp8__yIysGHtFpO5mnU4Mic652g6a48eecNkE_57VqYh1VGziabTS9fdF14b7Ap56mEQ2D_yIysGy7GUB28GitXw9nFOPHuAsRa9p9gIEB9j8MF3deWV4rhvhWgzbG3Epz8GitXw9nFOPHuAsRa9p9gIEB9j8MF3HGD5OGsVxNqo1PhdNn-T5QIvnh1tUGyIpj2FkOEGLxFpA6mYWQ4eugdeWV4rhvhWgzbG3EpzHGD5OGsVxNqo1PhdNn-T5QIvnh1tUGyIpj2FNo9ABUvmTk2IVuCVSc0h32MzBukCyY6qGuv9QuD3J5zvgIZLQuD3J5dfnLgLyCYwnmJyLzpk98YkafZh5AhT9O2sCSyRi3ZjQecMp4I5jLqOb79Ox_u-C3UiqF4Y0U-O8arsVR_fyBjf4I8WurwbEPkKnuEUybXQmCC_NzNI1M5tYAAHz-mziIOo87Ml7s-d5zRvaskyh8ki1B9bSXutV-94Ml7s-dCUFYTgoqNxGfUbllnRDha7GaJxeJDGAHz-mzDgDknDrFMRZfQY9ACMHitWSDrma2e3B6VDsVzAujfmSBSuOj5q2VCD0kUpo06lZWGpInPc8QUs6ZakUl9CVR2syy4SS2irOE",
-    "days": "36,38,40,48,50,52",
-    "at": [],
+    "whole": "2026-12-31T09:55:34+01:00",
+    "until": "2027-12-31",
+    "excerpt": "51de248e500c8b85",
+    "lines": "6g6xlswB7KFTm9iBDaN9Wli7NX_ajTC4FVREHZk4hfYEgVz15PVHHhGndUYcB7hsmrSDx71HRameCwk2NdrPNQ4Xg2SxBy5Svv-ptLdWhqunOA_6_tjvq86W96CA1npnQ6KOsOP7xTaj8htzCn2hgleCF61hN_nx66rPJwJZdeiTYs_fBtKrIcZMXej0fOPgAkSjU3UCudynmxQjYA1TuTWj55cZW5n9RNrWhmU_LHofkdInqR3Fi26ZkhDl4ESShyST_S4YQl4srhzqe_2QUDhUldxjnJ_esiV7gM1S9xzVhpEqlsgkb1Qq",
+    "at": [
+     "9",
+     "7",
+     "8",
+     "10",
+     "11",
+     "12",
+     "20",
+     "21",
+     "22",
+     "23",
+     "30",
+     "31",
+     "32",
+     "33",
+     "34",
+     "35",
+     "36",
+     "37",
+     "38",
+     "39",
+     "40",
+     "49",
+     "50",
+     "51",
+     "52"
+    ],
     "other": {
-     "kein-kinderangebot": "27-29,35-43,47-54,105",
-     "ohne-termin": "18"
+     "ab-3": "3-4,6,13-19,24-29,41-48",
+     "vorbei": "5"
+    },
+    "details": {
+     "https://puppentheater.de/veranstaltungen/charlotte-und-die-weihnachtsgans-15/": "TDsAwBgN",
+     "https://puppentheater.de/veranstaltungen/charlotte-und-die-weihnachtsgans-16/": "EjTYn9Ax",
+     "https://puppentheater.de/veranstaltungen/kasper-und-der-weihnachtsmann-23/": "qZI0mHp3",
+     "https://puppentheater.de/veranstaltungen/dicker-kaefer-fridolin/": "l4aDmFOW",
+     "https://puppentheater.de/veranstaltungen/ratz-der-baer-2/": "joHCi5Fn",
+     "https://puppentheater.de/veranstaltungen/ratz-der-baer-3/": "wdpbeOaq",
+     "https://puppentheater.de/veranstaltungen/ratz-der-baer/": "BTBq4WB6",
+     "https://puppentheater.de/veranstaltungen/ratz-der-baer-4/": "eoaUImUh",
+     "https://puppentheater.de/veranstaltungen/ratz-der-baer-5/": "ZUl2P09h",
+     "https://puppentheater.de/veranstaltungen/ratz-der-baer-6/": "MBXbTbf9",
+     "https://puppentheater.de/veranstaltungen/dicker-kaefer-fridolin-3/": "S_-k6n1L",
+     "https://puppentheater.de/veranstaltungen/dicker-kaefer-fridolin-4/": "ZNAlrvLH",
+     "https://puppentheater.de/veranstaltungen/dicker-kaefer-fridolin-5/": "rlKMwvo6",
+     "https://puppentheater.de/veranstaltungen/dicker-kaefer-fridolin-6/": "3m2eNvcD",
+     "https://puppentheater.de/veranstaltungen/dicker-kaefer-fridolin-7/": "_Ut-WZm7",
+     "https://puppentheater.de/veranstaltungen/dicker-kaefer-fridolin-8/": "ZKzA9c7I",
+     "https://puppentheater.de/veranstaltungen/dicker-kaefer-fridolin-9/": "DfB-p-9X",
+     "https://puppentheater.de/veranstaltungen/ratz-der-baer-7/": "HrF_iSfY",
+     "https://puppentheater.de/veranstaltungen/ratz-der-baer-8/": "MOHWiqzN",
+     "https://puppentheater.de/veranstaltungen/ratz-der-baer-9/": "rzQotskt",
+     "https://puppentheater.de/veranstaltungen/ratz-der-baer-10/": "4SDKFSle",
+     "https://puppentheater.de/veranstaltungen/dicker-kaefer-fridolin-10/": "4DocdlTj",
+     "https://puppentheater.de/veranstaltungen/dicker-kaefer-fridolin-11/": "KCu9bTSE",
+     "https://puppentheater.de/veranstaltungen/dicker-kaefer-fridolin-12/": "AAOwn5MQ",
+     "https://puppentheater.de/veranstaltungen/dicker-kaefer-fridolin-13/": "JxWgefAO",
+     "https://puppentheater.de/veranstaltungen/dicker-kaefer-fridolin-14/": "9sF2BDxn",
+     "https://puppentheater.de/veranstaltungen/dicker-kaefer-fridolin-15/": "9b5TTS2_",
+     "https://puppentheater.de/veranstaltungen/der-kleine-hasenfratz/": "_aPgvuF4",
+     "https://puppentheater.de/veranstaltungen/der-kleine-hasenfratz-2/": "9Q7KYb0k",
+     "https://puppentheater.de/veranstaltungen/der-kleine-hasenfratz-3/": "L8dHvT3Q",
+     "https://puppentheater.de/veranstaltungen/der-kleine-hasenfratz-4/": "x6f75g6p",
+     "https://puppentheater.de/veranstaltungen/der-kleine-hasenfratz-5/": "Rg7pGb4F",
+     "https://puppentheater.de/veranstaltungen/der-kleine-hasenfratz-6/": "-PeceJmg",
+     "https://puppentheater.de/veranstaltungen/der-kleine-hasenfratz-7/": "JxQjcuw_",
+     "https://puppentheater.de/veranstaltungen/der-kleine-hasenfratz-8/": "1VxzWdj6",
+     "https://puppentheater.de/veranstaltungen/der-kleine-hasenfratz-9/": "34J-PRVC",
+     "https://puppentheater.de/veranstaltungen/der-kleine-hasenfratz-10/": "mFrccc7O",
+     "https://puppentheater.de/veranstaltungen/der-kleine-hasenfratz-11/": "go83rz9n",
+     "https://puppentheater.de/veranstaltungen/von-einem-der-auszog-osterhase-zu-werden/": "ELr5_g-i",
+     "https://puppentheater.de/veranstaltungen/von-einem-der-auszog-osterhase-zu-werden-2/": "ueojWLqp",
+     "https://puppentheater.de/veranstaltungen/von-einem-der-auszog-osterhase-zu-werden-3/": "j2Jwx_cT",
+     "https://puppentheater.de/veranstaltungen/von-einem-der-auszog-osterhase-zu-werden-4/": "SOjUMj8g",
+     "https://puppentheater.de/veranstaltungen/kasimir-sucht-eine-prinzessin/": "nCEyuVEI",
+     "https://puppentheater.de/veranstaltungen/kasimir-sucht-eine-prinzessin-2/": "7a_bZK20",
+     "https://puppentheater.de/veranstaltungen/kasimir-sucht-eine-prinzessin-3/": "VXNjuggn",
+     "https://puppentheater.de/veranstaltungen/kasimir-sucht-eine-prinzessin-4/": "Dhl7PF-Z",
+     "https://puppentheater.de/veranstaltungen/omas-groesster-schatz/": "3kkjEFDs",
+     "https://puppentheater.de/veranstaltungen/omas-groesster-schatz-2/": "pGwzUF-q",
+     "https://puppentheater.de/veranstaltungen/omas-groesster-schatz-3/": "3guB3G6W",
+     "https://puppentheater.de/veranstaltungen/omas-groesster-schatz-4/": "XsEbLABU"
     }
    },
-   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   }
  }
 }

@@ -8,6 +8,7 @@
      "venueId": "familieninstitut-vom-heede",
      "title": "Krabbelgruppe_10 (Mi 15:30, ab 1 Jahr)",
      "summary": "Spiel- und Bewegungsgruppe für Krabbelkinder ab etwa einem Jahr, die Eltern sind dabei.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "krabbelgruppe"
      ],
@@ -16,7 +17,6 @@
      "cost": "kostenpflichtig",
      "url": "https://app1.edoobox.com/de/HVH/?edref=hvh",
      "sourceUrl": "https://app1.edoobox.com/de/HVH/?edref=hvh",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 12,
       "maxMonths": 36
@@ -40,6 +40,7 @@
      "venueId": "familieninstitut-vom-heede",
      "title": "Krabbelgruppe_07 (Mi 09:30, ab 1 Jahr)",
      "summary": "Spiel- und Bewegungsgruppe für Krabbelkinder ab etwa einem Jahr, die Eltern sind dabei.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "krabbelgruppe"
      ],
@@ -48,7 +49,6 @@
      "cost": "kostenpflichtig",
      "url": "https://app1.edoobox.com/de/HVH/?edref=hvh",
      "sourceUrl": "https://app1.edoobox.com/de/HVH/?edref=hvh",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 12,
       "maxMonths": 36
@@ -72,6 +72,7 @@
      "venueId": "familieninstitut-vom-heede",
      "title": "Babymassage (Mi 11:00, Babys geb. Nov./Dez. 2026)",
      "summary": "Babymassage-Kurs, in dem Eltern die Massage für ihr Baby lernen. Für Babys, die im November oder Dezember 2026 geboren wurden.",
+     "category": "babykurse",
      "topics": [
       "babymassage"
      ],
@@ -80,7 +81,6 @@
      "cost": "kostenpflichtig",
      "url": "https://app1.edoobox.com/de/HVH/?edref=hvh",
      "sourceUrl": "https://app1.edoobox.com/de/HVH/?edref=hvh",
-     "category": "babykurse",
      "age": {
       "minMonths": 0,
       "maxMonths": 2
@@ -104,6 +104,7 @@
      "venueId": "familieninstitut-vom-heede",
      "title": "Babygymnastik_09 (Mi 11:00, Babys geb. März/Apr. 2026)",
      "summary": "Bewegungskurs für Babys mit Anleitung für die Eltern, Präsenz im Familieninstitut.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen"
      ],
@@ -112,7 +113,6 @@
      "cost": "kostenpflichtig",
      "url": "https://app1.edoobox.com/de/HVH/?edref=hvh",
      "sourceUrl": "https://app1.edoobox.com/de/HVH/?edref=hvh",
-     "category": "bewegung",
      "age": {
       "minMonths": 7,
       "maxMonths": 9
@@ -136,6 +136,7 @@
      "venueId": "familieninstitut-vom-heede",
      "title": "Babygymnastik_14 (Do 11:00, Babys geb. Apr./Mai 2026)",
      "summary": "Bewegungskurs für Babys mit Anleitung für die Eltern, Präsenz im Familieninstitut.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen"
      ],
@@ -144,7 +145,6 @@
      "cost": "kostenpflichtig",
      "url": "https://app1.edoobox.com/de/HVH/?edref=hvh",
      "sourceUrl": "https://app1.edoobox.com/de/HVH/?edref=hvh",
-     "category": "bewegung",
      "age": {
       "minMonths": 6,
       "maxMonths": 8
@@ -168,6 +168,7 @@
      "venueId": "familieninstitut-vom-heede",
      "title": "Babygymnastik_04 (Di 09:30, Babys geb. Apr.–Juli 2026)",
      "summary": "Bewegungskurs für Babys mit Anleitung für die Eltern, Präsenz im Familieninstitut.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen"
      ],
@@ -176,7 +177,6 @@
      "cost": "kostenpflichtig",
      "url": "https://app1.edoobox.com/de/HVH/?edref=hvh",
      "sourceUrl": "https://app1.edoobox.com/de/HVH/?edref=hvh",
-     "category": "bewegung",
      "age": {
       "minMonths": 4,
       "maxMonths": 8
@@ -200,6 +200,7 @@
      "venueId": "familieninstitut-vom-heede",
      "title": "Babygymnastik_05 (Di 11:00, Babys geb. Juni/Juli 2026)",
      "summary": "Bewegungskurs für Babys mit Anleitung für die Eltern, Präsenz im Familieninstitut.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen"
      ],
@@ -208,7 +209,6 @@
      "cost": "kostenpflichtig",
      "url": "https://app1.edoobox.com/de/HVH/?edref=hvh",
      "sourceUrl": "https://app1.edoobox.com/de/HVH/?edref=hvh",
-     "category": "bewegung",
      "age": {
       "minMonths": 4,
       "maxMonths": 6
@@ -232,6 +232,7 @@
      "venueId": "familieninstitut-vom-heede",
      "title": "Babygymnastik_01 (Mo 09:30, Babys geb. Juli/Aug. 2026)",
      "summary": "Bewegungskurs für Babys mit Anleitung für die Eltern, Präsenz im Familieninstitut.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen"
      ],
@@ -240,7 +241,6 @@
      "cost": "kostenpflichtig",
      "url": "https://app1.edoobox.com/de/HVH/?edref=hvh",
      "sourceUrl": "https://app1.edoobox.com/de/HVH/?edref=hvh",
-     "category": "bewegung",
      "age": {
       "minMonths": 4,
       "maxMonths": 6
@@ -264,6 +264,7 @@
      "venueId": "familieninstitut-vom-heede",
      "title": "Babygymnastik_12 (Do 09:30, Babys geb. Aug./Sep. 2026)",
      "summary": "Bewegungskurs für Babys mit Anleitung für die Eltern, Präsenz im Familieninstitut.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen"
      ],
@@ -272,7 +273,6 @@
      "cost": "kostenpflichtig",
      "url": "https://app1.edoobox.com/de/HVH/?edref=hvh",
      "sourceUrl": "https://app1.edoobox.com/de/HVH/?edref=hvh",
-     "category": "bewegung",
      "age": {
       "minMonths": 2,
       "maxMonths": 4
@@ -296,6 +296,7 @@
      "venueId": "familieninstitut-vom-heede",
      "title": "Babygymnastik_03 (Mo 12:30, Babys geb. Juli–Sep. 2026)",
      "summary": "Bewegungskurs für Babys mit Anleitung für die Eltern, Präsenz im Familieninstitut.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen"
      ],
@@ -304,7 +305,6 @@
      "cost": "kostenpflichtig",
      "url": "https://app1.edoobox.com/de/HVH/?edref=hvh",
      "sourceUrl": "https://app1.edoobox.com/de/HVH/?edref=hvh",
-     "category": "bewegung",
      "age": {
       "minMonths": 2,
       "maxMonths": 4
@@ -328,6 +328,7 @@
      "venueId": "familieninstitut-vom-heede",
      "title": "Babygymnastik_11 (Do 09:30, Babys geb. Sep./Okt. 2026)",
      "summary": "Bewegungskurs für Babys mit Anleitung für die Eltern, Präsenz im Familieninstitut.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen"
      ],
@@ -336,7 +337,6 @@
      "cost": "kostenpflichtig",
      "url": "https://app1.edoobox.com/de/HVH/?edref=hvh",
      "sourceUrl": "https://app1.edoobox.com/de/HVH/?edref=hvh",
-     "category": "bewegung",
      "age": {
       "minMonths": 1,
       "maxMonths": 3
@@ -360,6 +360,7 @@
      "venueId": "familieninstitut-vom-heede",
      "title": "Babygymnastik_13 (Do 11:00, Babys geb. Sep./Okt. 2026)",
      "summary": "Bewegungskurs für Babys mit Anleitung für die Eltern, Präsenz im Familieninstitut.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen"
      ],
@@ -368,7 +369,6 @@
      "cost": "kostenpflichtig",
      "url": "https://app1.edoobox.com/de/HVH/?edref=hvh",
      "sourceUrl": "https://app1.edoobox.com/de/HVH/?edref=hvh",
-     "category": "bewegung",
      "age": {
       "minMonths": 1,
       "maxMonths": 3
@@ -392,6 +392,7 @@
      "venueId": "familieninstitut-vom-heede",
      "title": "Babygymnastik_15 (Do 12:30, Start 26.11.2026, Babys geb. Sep./Okt. 2026)",
      "summary": "Bewegungskurs für Babys mit Anleitung für die Eltern, Präsenz im Familieninstitut.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen"
      ],
@@ -400,7 +401,6 @@
      "cost": "kostenpflichtig",
      "url": "https://app1.edoobox.com/de/HVH/?edref=hvh",
      "sourceUrl": "https://app1.edoobox.com/de/HVH/?edref=hvh",
-     "category": "bewegung",
      "age": {
       "minMonths": 0,
       "maxMonths": 2
@@ -424,6 +424,7 @@
      "venueId": "familieninstitut-vom-heede",
      "title": "Babygymnastik_15 (Do 12:30, Start 07.01.2027, Babys geb. Sep./Okt. 2026)",
      "summary": "Bewegungskurs für Babys mit Anleitung für die Eltern, Präsenz im Familieninstitut.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen"
      ],
@@ -432,7 +433,6 @@
      "cost": "kostenpflichtig",
      "url": "https://app1.edoobox.com/de/HVH/?edref=hvh",
      "sourceUrl": "https://app1.edoobox.com/de/HVH/?edref=hvh",
-     "category": "bewegung",
      "age": {
       "minMonths": 2,
       "maxMonths": 4
@@ -456,6 +456,7 @@
      "venueId": "familieninstitut-vom-heede",
      "title": "Babygymnastik_06 (Di 12:30, Babys geb. Okt./Nov. 2026)",
      "summary": "Bewegungskurs für Babys mit Anleitung für die Eltern, Präsenz im Familieninstitut.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen"
      ],
@@ -464,7 +465,6 @@
      "cost": "kostenpflichtig",
      "url": "https://app1.edoobox.com/de/HVH/?edref=hvh",
      "sourceUrl": "https://app1.edoobox.com/de/HVH/?edref=hvh",
-     "category": "bewegung",
      "age": {
       "minMonths": 1,
       "maxMonths": 3
@@ -488,6 +488,7 @@
      "venueId": "familieninstitut-vom-heede",
      "title": "Babygymnastik_02 (Mo 11:00, Babys geb. Nov./Dez. 2026)",
      "summary": "Bewegungskurs für Babys mit Anleitung für die Eltern, Präsenz im Familieninstitut.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen"
      ],
@@ -496,7 +497,6 @@
      "cost": "kostenpflichtig",
      "url": "https://app1.edoobox.com/de/HVH/?edref=hvh",
      "sourceUrl": "https://app1.edoobox.com/de/HVH/?edref=hvh",
-     "category": "bewegung",
      "age": {
       "minMonths": 0,
       "maxMonths": 2
@@ -520,6 +520,7 @@
      "venueId": "familieninstitut-vom-heede",
      "title": "Babygymnastik_08 (Mi 09:30, Babys geb. Nov./Dez. 2026)",
      "summary": "Bewegungskurs für Babys mit Anleitung für die Eltern, Präsenz im Familieninstitut.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen"
      ],
@@ -528,7 +529,6 @@
      "cost": "kostenpflichtig",
      "url": "https://app1.edoobox.com/de/HVH/?edref=hvh",
      "sourceUrl": "https://app1.edoobox.com/de/HVH/?edref=hvh",
-     "category": "bewegung",
      "age": {
       "minMonths": 0,
       "maxMonths": 2
@@ -551,7 +551,7 @@
    "inputHash": "5ee0ecd58b892560590098cef2613373f82b2535e85b8b707fae63375e82d247",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:47:04+01:00",
+   "checkedAt": "2026-12-31T09:55:34+01:00",
    "changedAt": "2026-12-28T23:04:11+01:00",
    "read": {
     "whole": "2026-12-30T07:53:51+01:00",

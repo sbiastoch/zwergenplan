@@ -8,6 +8,7 @@
      "venueId": "mama-macht",
      "title": "Eltern-Kind-Kurs 0–1 Jahr, Di 10:45 Uhr",
      "summary": "Eltern-Kind-Kurs für Familien mit den jüngsten Babys bis etwa ein Jahr.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "krabbelgruppe",
       "eltern-kind-gruppe"
@@ -18,7 +19,6 @@
      "price": "ab 0,00 €",
      "url": "https://kikudoo.com/public/de/providers/k03nNd/courses",
      "sourceUrl": "https://kikudoo.com/public/de/providers/k03nNd/courses",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 0,
       "maxMonths": 12
@@ -47,6 +47,7 @@
      "venueId": "mama-macht",
      "title": "Eltern-Kind-Kurs 0–1 Jahr, Di 12:00 Uhr",
      "summary": "Eltern-Kind-Kurs für Familien mit den jüngsten Babys bis etwa ein Jahr.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "krabbelgruppe",
       "eltern-kind-gruppe"
@@ -57,7 +58,6 @@
      "price": "ab 0,00 €",
      "url": "https://kikudoo.com/public/de/providers/k03nNd/courses",
      "sourceUrl": "https://kikudoo.com/public/de/providers/k03nNd/courses",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 0,
       "maxMonths": 12
@@ -86,6 +86,7 @@
      "venueId": "mama-macht",
      "title": "Kinderturnen Minis (10 Mon.–3 J.), Di 9:30 Uhr",
      "summary": "Eltern-Kind-Turnen für Kleinkinder von etwa 10 Monaten bis 3 Jahren.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -96,7 +97,6 @@
      "price": "ab 0,00 €",
      "url": "https://kikudoo.com/public/de/providers/k03nNd/courses",
      "sourceUrl": "https://kikudoo.com/public/de/providers/k03nNd/courses",
-     "category": "bewegung",
      "age": {
       "minMonths": 10,
       "maxMonths": 36
@@ -124,6 +124,7 @@
      "venueId": "mama-macht",
      "title": "Kinderturnen Minis (10 Mon.–3 J.), Fr 10:45 Uhr",
      "summary": "Eltern-Kind-Turnen für Kleinkinder von etwa 10 Monaten bis 3 Jahren.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -134,7 +135,6 @@
      "price": "ab 0,00 €",
      "url": "https://kikudoo.com/public/de/providers/k03nNd/courses",
      "sourceUrl": "https://kikudoo.com/public/de/providers/k03nNd/courses",
-     "category": "bewegung",
      "age": {
       "minMonths": 10,
       "maxMonths": 36
@@ -162,6 +162,7 @@
      "venueId": "mama-macht",
      "title": "Kinderturnen Minis (10 Mon.–3 J.), Do 9:15 Uhr",
      "summary": "Eltern-Kind-Turnen für Kleinkinder von etwa 10 Monaten bis 3 Jahren.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -172,7 +173,6 @@
      "price": "ab 0,00 €",
      "url": "https://kikudoo.com/public/de/providers/k03nNd/courses",
      "sourceUrl": "https://kikudoo.com/public/de/providers/k03nNd/courses",
-     "category": "bewegung",
      "age": {
       "minMonths": 10,
       "maxMonths": 36
@@ -203,6 +203,7 @@
      "venueId": "mama-macht",
      "title": "Kinderturnen Maxis (2–3 J.), Di 15:30 Uhr",
      "summary": "Eltern-Kind-Turnen für größere Kleinkinder von etwa 2 bis 3 Jahren.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -213,7 +214,6 @@
      "price": "ab 0,00 €",
      "url": "https://kikudoo.com/public/de/providers/k03nNd/courses",
      "sourceUrl": "https://kikudoo.com/public/de/providers/k03nNd/courses",
-     "category": "bewegung",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -242,6 +242,7 @@
      "venueId": "mama-macht",
      "title": "Kinderturnen Maxis (2–3 J.), Do 16:30 Uhr",
      "summary": "Eltern-Kind-Turnen für größere Kleinkinder von etwa 2 bis 3 Jahren.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -252,7 +253,6 @@
      "price": "ab 0,00 €",
      "url": "https://kikudoo.com/public/de/providers/k03nNd/courses",
      "sourceUrl": "https://kikudoo.com/public/de/providers/k03nNd/courses",
-     "category": "bewegung",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -280,6 +280,7 @@
      "venueId": "mama-macht",
      "title": "Kinderturnen Minis (10 Mon.–3 J.), Di 16:30 Uhr",
      "summary": "Eltern-Kind-Turnen für Kleinkinder von etwa 10 Monaten bis 3 Jahren.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -290,7 +291,6 @@
      "price": "119,00 €",
      "url": "https://kikudoo.com/public/de/providers/k03nNd/courses",
      "sourceUrl": "https://kikudoo.com/public/de/providers/k03nNd/courses",
-     "category": "bewegung",
      "age": {
       "minMonths": 10,
       "maxMonths": 36
@@ -318,6 +318,7 @@
      "venueId": "mama-macht",
      "title": "Kinderturnen Minis (10 Mon.–3 J.), Mi 15:30 Uhr",
      "summary": "Eltern-Kind-Turnen für Kleinkinder von etwa 10 Monaten bis 3 Jahren.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -328,7 +329,6 @@
      "price": "119,00 €",
      "url": "https://kikudoo.com/public/de/providers/k03nNd/courses",
      "sourceUrl": "https://kikudoo.com/public/de/providers/k03nNd/courses",
-     "category": "bewegung",
      "age": {
       "minMonths": 10,
       "maxMonths": 36
@@ -353,6 +353,7 @@
      "venueId": "mama-macht",
      "title": "Kinderturnen Minis (10 Mon.–3 J.), Do 15:30 Uhr",
      "summary": "Eltern-Kind-Turnen für Kleinkinder von etwa 10 Monaten bis 3 Jahren.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -363,7 +364,6 @@
      "price": "119,00 €",
      "url": "https://kikudoo.com/public/de/providers/k03nNd/courses",
      "sourceUrl": "https://kikudoo.com/public/de/providers/k03nNd/courses",
-     "category": "bewegung",
      "age": {
       "minMonths": 10,
       "maxMonths": 36
@@ -390,7 +390,7 @@
    "inputHash": "292624697b109ec7036e5010d9ebcf6f4b73ea7d74910550cb46b294add74f5f",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:47:04+01:00",
+   "checkedAt": "2026-12-31T09:55:34+01:00",
    "changedAt": "2026-12-29T00:27:45+01:00",
    "read": {
     "whole": "2026-12-29T00:27:45+01:00",

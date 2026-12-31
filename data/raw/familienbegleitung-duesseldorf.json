@@ -8,6 +8,7 @@
      "venueId": "familienbegleitung-duesseldorf-mama-macht",
      "title": "Elternseminar Beikost und Baby-Led Weaning (Babys willkommen)",
      "summary": "Seminar für Eltern zum Start der Beikost und zum Baby-Led Weaning. Babys dürfen mitgebracht werden.",
+     "category": "babykurse",
      "topics": [
       "beikost",
       "beratung"
@@ -18,7 +19,6 @@
      "price": "29 € pro Person, 50 € pro Paar",
      "url": "https://familienbegleitung-duesseldorf.de/termine/",
      "sourceUrl": "https://familienbegleitung-duesseldorf.de/termine/",
-     "category": "babykurse",
      "availability": {
       "status": "unbekannt",
       "note": "Anmeldung über die Terminseite"
@@ -38,6 +38,7 @@
      "venueId": "familienbegleitung-duesseldorf-mama-macht",
      "title": "Elternseminar Babyschlaf (Babys willkommen)",
      "summary": "Seminar für Eltern rund um den Babyschlaf. Babys dürfen mitgebracht werden.",
+     "category": "babykurse",
      "topics": [
       "beratung"
      ],
@@ -47,7 +48,6 @@
      "price": "29 € pro Person, 50 € pro Paar",
      "url": "https://familienbegleitung-duesseldorf.de/termine/",
      "sourceUrl": "https://familienbegleitung-duesseldorf.de/termine/",
-     "category": "babykurse",
      "availability": {
       "status": "frei",
       "note": "nur noch 4 Plätze frei"
@@ -67,6 +67,7 @@
      "venueId": "familienbegleitung-duesseldorf-familiencafe-evk",
      "title": "Offene Still- und Beikostsprechstunde (Familiencafé am EVK)",
      "summary": "Offene Sprechstunde zu Stillen und Beikost, ohne Anmeldung. Die Beratung findet im Familiencafé am EVK statt.",
+     "category": "babykurse",
      "topics": [
       "beratung",
       "beikost",
@@ -77,7 +78,6 @@
      "cost": "kostenlos",
      "url": "https://familienbegleitung-duesseldorf.de/termine/",
      "sourceUrl": "https://familienbegleitung-duesseldorf.de/termine/",
-     "category": "babykurse",
      "availability": {
       "status": "ohne-anmeldung",
       "note": "offen, ohne Anmeldung"
@@ -97,6 +97,7 @@
      "venueId": "familienbegleitung-duesseldorf",
      "title": "Trageworkshop (werdende Eltern und Eltern mit Babys im 1. Lebensjahr)",
      "summary": "Workshop rund ums Tragen für werdende Eltern und für Eltern mit Babys im ersten Lebensjahr. Findet im Geburtshaus statt.",
+     "category": "babykurse",
      "topics": [
       "beratung"
      ],
@@ -105,7 +106,6 @@
      "cost": "kostenpflichtig",
      "url": "https://familienbegleitung-duesseldorf.de/termine/",
      "sourceUrl": "https://familienbegleitung-duesseldorf.de/termine/",
-     "category": "babykurse",
      "availability": {
       "status": "unbekannt",
       "note": "Anmeldung über die Terminseite"
@@ -125,6 +125,7 @@
      "venueId": "familienbegleitung-duesseldorf-stadtteilladen-wersten",
      "title": "Offenes Stilltreffen Wersten (Mütter mit Stillkindern jeden Alters)",
      "summary": "Treffen für Stillende und Schwangere im Stadtteilladen Wersten. Auch Väter, Co-Mamas und Geschwister sind willkommen. Vorherige Anmeldung nötig.",
+     "category": "treffs-cafes",
      "topics": [
       "stillcafe"
      ],
@@ -134,7 +135,6 @@
      "price": "Unkostenbeitrag nach eigenem Ermessen, mindestens 5 € pro Familie",
      "url": "https://familienbegleitung-duesseldorf.de/termine/",
      "sourceUrl": "https://familienbegleitung-duesseldorf.de/termine/",
-     "category": "treffs-cafes",
      "availability": {
       "status": "unbekannt",
       "note": "Vorherige Anmeldung über das Formular auf der Terminseite"
@@ -166,6 +166,7 @@
      "venueId": "familienbegleitung-duesseldorf",
      "title": "Ü1-Stilltreffen Urdenbach (Stillkinder ab 1 Jahr)",
      "summary": "Treffen für Mütter mit gestillten Kindern ab einem Jahr in Urdenbach. Auch Väter, Co-Mamas und Geschwister sind willkommen. Vorherige Anmeldung nötig.",
+     "category": "treffs-cafes",
      "topics": [
       "stillcafe"
      ],
@@ -175,7 +176,6 @@
      "price": "Unkostenbeitrag nach eigenem Ermessen, mindestens 5 € pro Familie",
      "url": "https://familienbegleitung-duesseldorf.de/termine/",
      "sourceUrl": "https://familienbegleitung-duesseldorf.de/termine/",
-     "category": "treffs-cafes",
      "age": {
       "minMonths": 12,
       "maxMonths": 36
@@ -203,6 +203,7 @@
      "venueId": "familienbegleitung-duesseldorf-sana",
      "title": "Offene Still- und Beikostsprechstunde (Familiencafé am Sana Gerresheim)",
      "summary": "Offene Sprechstunde zu Stillen und Beikost, ohne Anmeldung. Findet im Familiencafé am Sana Krankenhaus Gerresheim statt.",
+     "category": "babykurse",
      "topics": [
       "beratung",
       "beikost",
@@ -213,7 +214,6 @@
      "cost": "kostenlos",
      "url": "https://familienbegleitung-duesseldorf.de/termine/",
      "sourceUrl": "https://familienbegleitung-duesseldorf.de/termine/",
-     "category": "babykurse",
      "availability": {
       "status": "ohne-anmeldung",
       "note": "offen, ohne Anmeldung"
@@ -233,6 +233,7 @@
      "venueId": "familienbegleitung-duesseldorf-haus-fuer-kinder",
      "title": "Offene Still- und Beikostsprechstunde (Familiencafé im Haus für Kinder, Lierenfeld)",
      "summary": "Offene Sprechstunde zu Stillen und Beikost, ohne Anmeldung. Findet im Familiencafé im Haus für Kinder in Lierenfeld statt.",
+     "category": "babykurse",
      "topics": [
       "beratung",
       "beikost",
@@ -243,7 +244,6 @@
      "cost": "kostenlos",
      "url": "https://familienbegleitung-duesseldorf.de/termine/",
      "sourceUrl": "https://familienbegleitung-duesseldorf.de/termine/",
-     "category": "babykurse",
      "availability": {
       "status": "ohne-anmeldung",
       "note": "offen, ohne Anmeldung"
@@ -262,7 +262,7 @@
    "inputHash": "426a67695b736096862403449b13a0518202731aa79292dd8faa9e7546855fbe",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:47:04+01:00",
+   "checkedAt": "2026-12-31T09:55:34+01:00",
    "changedAt": "2026-12-29T03:29:32+01:00",
    "read": {
     "whole": "2026-12-30T07:53:51+01:00",

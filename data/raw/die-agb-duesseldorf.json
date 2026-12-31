@@ -8,6 +8,7 @@
      "venueId": "die-agb-duesseldorf",
      "title": "griffbereitMINI Sprachbildung (Babys im 1. Lebensjahr)",
      "summary": "Impulse für Sprachbildung im Alltag und Mehrsprachigkeit für Familien mit Babys im ersten Lebensjahr. Der Übergang in eine Griffbereit-Gruppe wird begleitet.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "eltern-kind-gruppe",
       "mehrsprachig"
@@ -18,7 +19,6 @@
      "price": "Kostenfrei",
      "url": "https://www.die-agb.de/termine/",
      "sourceUrl": "https://www.die-agb.de/termine/",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 0,
       "maxMonths": 12
@@ -69,7 +69,7 @@
    "inputHash": "cab7a9b957378b6734223bef48ae7d9114b53934330a78a93ca8d438003b1322",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:47:04+01:00",
+   "checkedAt": "2026-12-31T09:55:34+01:00",
    "changedAt": "2026-12-28T23:04:11+01:00",
    "read": {
     "whole": "2026-12-29T03:29:32+01:00",
@@ -94,6 +94,7 @@
      "venueId": "die-agb-duesseldorf",
      "title": "Spielend Zusammen Wachsen – Kurs 1, Fr 09:30 (Start 04.12.2026)",
      "summary": "Erste von drei aufeinanderfolgenden Kurseinheiten für Babys ab ca. der 12. Lebenswoche mit ihren Eltern: Bewegung, Sinneserfahrungen und Austausch nach dem Konzept Spielend Zusammen Wachsen. Einstieg in laufende Kurse nach Absprache möglich.",
+     "category": "babykurse",
      "topics": [
       "eltern-kind-gruppe",
       "bewegung"
@@ -104,7 +105,6 @@
      "price": "Auf Anfrage (Sozialtarife auf Anfrage)",
      "url": "https://www.die-agb.de/spielend-zusammen-wachsen/",
      "sourceUrl": "https://www.die-agb.de/spielend-zusammen-wachsen/",
-     "category": "babykurse",
      "age": {
       "minMonths": 2,
       "maxMonths": 4
@@ -129,6 +129,7 @@
      "venueId": "die-agb-duesseldorf",
      "title": "Spielend Zusammen Wachsen – Kurs 3, Mo 11:15 (Start 07.12.2026)",
      "summary": "Dritte Kurseinheit der dreiteiligen Reihe Spielend Zusammen Wachsen für Babys im ersten Lebensjahr mit ihren Eltern; Bewegungs- und Spielanregungen, Austausch und Fragen. Einstieg in laufende Kurse nach Absprache möglich.",
+     "category": "babykurse",
      "topics": [
       "eltern-kind-gruppe",
       "bewegung"
@@ -139,7 +140,6 @@
      "price": "Auf Anfrage (Sozialtarife auf Anfrage)",
      "url": "https://www.die-agb.de/spielend-zusammen-wachsen/",
      "sourceUrl": "https://www.die-agb.de/spielend-zusammen-wachsen/",
-     "category": "babykurse",
      "age": {
       "minMonths": 8,
       "maxMonths": 10
@@ -164,6 +164,7 @@
      "venueId": "die-agb-duesseldorf",
      "title": "Spielend Zusammen Wachsen – Kurs 1, Mo 11:15 (Start 01.03.2027)",
      "summary": "Erste von drei aufeinanderfolgenden Kurseinheiten für Babys ab ca. der 12. Lebenswoche mit ihren Eltern: Bewegung, Sinneserfahrungen und Austausch nach dem Konzept Spielend Zusammen Wachsen. Einstieg in laufende Kurse nach Absprache möglich.",
+     "category": "babykurse",
      "topics": [
       "eltern-kind-gruppe",
       "bewegung"
@@ -174,7 +175,6 @@
      "price": "Auf Anfrage (Sozialtarife auf Anfrage)",
      "url": "https://www.die-agb.de/spielend-zusammen-wachsen/",
      "sourceUrl": "https://www.die-agb.de/spielend-zusammen-wachsen/",
-     "category": "babykurse",
      "age": {
       "minMonths": 3,
       "maxMonths": 5
@@ -199,6 +199,7 @@
      "venueId": "die-agb-duesseldorf",
      "title": "Spielend Zusammen Wachsen – Kurs 1, Do 11:15 (Start 08.04.2027)",
      "summary": "Erste von drei aufeinanderfolgenden Kurseinheiten für Babys ab ca. der 12. Lebenswoche mit ihren Eltern: Bewegung, Sinneserfahrungen und Austausch nach dem Konzept Spielend Zusammen Wachsen. Einstieg in laufende Kurse nach Absprache möglich.",
+     "category": "babykurse",
      "topics": [
       "eltern-kind-gruppe",
       "bewegung"
@@ -209,7 +210,6 @@
      "price": "Auf Anfrage (Sozialtarife auf Anfrage)",
      "url": "https://www.die-agb.de/spielend-zusammen-wachsen/",
      "sourceUrl": "https://www.die-agb.de/spielend-zusammen-wachsen/",
-     "category": "babykurse",
      "age": {
       "minMonths": 2,
       "maxMonths": 4
@@ -234,6 +234,7 @@
      "venueId": "die-agb-duesseldorf",
      "title": "Spielend Zusammen Wachsen – Kurs 1, Do 09:30 (Start 17.06.2027)",
      "summary": "Erste von drei aufeinanderfolgenden Kurseinheiten für Babys ab ca. der 12. Lebenswoche mit ihren Eltern: Bewegung, Sinneserfahrungen und Austausch nach dem Konzept Spielend Zusammen Wachsen. Einstieg in laufende Kurse nach Absprache möglich.",
+     "category": "babykurse",
      "topics": [
       "eltern-kind-gruppe",
       "bewegung"
@@ -244,7 +245,6 @@
      "price": "Auf Anfrage (Sozialtarife auf Anfrage)",
      "url": "https://www.die-agb.de/spielend-zusammen-wachsen/",
      "sourceUrl": "https://www.die-agb.de/spielend-zusammen-wachsen/",
-     "category": "babykurse",
      "age": {
       "minMonths": 3,
       "maxMonths": 5
@@ -269,6 +269,7 @@
      "venueId": "die-agb-duesseldorf",
      "title": "Spielend Zusammen Wachsen – Kurs 2, Do 09:30 (Start 21.01.2027)",
      "summary": "Zweite Kurseinheit der dreiteiligen Reihe Spielend Zusammen Wachsen für Babys im ersten Lebensjahr mit ihren Eltern; Bewegungs- und Spielanregungen, Austausch und Fragen. Einstieg in laufende Kurse nach Absprache möglich.",
+     "category": "babykurse",
      "topics": [
       "eltern-kind-gruppe",
       "bewegung"
@@ -279,7 +280,6 @@
      "price": "Auf Anfrage (Sozialtarife auf Anfrage)",
      "url": "https://www.die-agb.de/spielend-zusammen-wachsen/",
      "sourceUrl": "https://www.die-agb.de/spielend-zusammen-wachsen/",
-     "category": "babykurse",
      "age": {
       "minMonths": 5,
       "maxMonths": 7
@@ -304,6 +304,7 @@
      "venueId": "die-agb-duesseldorf",
      "title": "Spielend Zusammen Wachsen – Kurs 3, Do 11:15 (Start 21.01.2027)",
      "summary": "Dritte Kurseinheit der dreiteiligen Reihe Spielend Zusammen Wachsen für Babys im ersten Lebensjahr mit ihren Eltern; Bewegungs- und Spielanregungen, Austausch und Fragen. Einstieg in laufende Kurse nach Absprache möglich.",
+     "category": "babykurse",
      "topics": [
       "eltern-kind-gruppe",
       "bewegung"
@@ -314,7 +315,6 @@
      "price": "Auf Anfrage (Sozialtarife auf Anfrage)",
      "url": "https://www.die-agb.de/spielend-zusammen-wachsen/",
      "sourceUrl": "https://www.die-agb.de/spielend-zusammen-wachsen/",
-     "category": "babykurse",
      "age": {
       "minMonths": 7,
       "maxMonths": 9
@@ -339,6 +339,7 @@
      "venueId": "die-agb-duesseldorf",
      "title": "Spielend Zusammen Wachsen – Kurs 2, Mo 09:30 (Start 22.02.2027)",
      "summary": "Zweite Kurseinheit der dreiteiligen Reihe Spielend Zusammen Wachsen für Babys im ersten Lebensjahr mit ihren Eltern; Bewegungs- und Spielanregungen, Austausch und Fragen. Einstieg in laufende Kurse nach Absprache möglich.",
+     "category": "babykurse",
      "topics": [
       "eltern-kind-gruppe",
       "bewegung"
@@ -349,7 +350,6 @@
      "price": "Auf Anfrage (Sozialtarife auf Anfrage)",
      "url": "https://www.die-agb.de/spielend-zusammen-wachsen/",
      "sourceUrl": "https://www.die-agb.de/spielend-zusammen-wachsen/",
-     "category": "babykurse",
      "age": {
       "minMonths": 4,
       "maxMonths": 6
@@ -374,6 +374,7 @@
      "venueId": "die-agb-duesseldorf",
      "title": "Spielend Zusammen Wachsen – Kurs 3, Do 09:30 (Start 08.04.2027)",
      "summary": "Dritte Kurseinheit der dreiteiligen Reihe Spielend Zusammen Wachsen für Babys im ersten Lebensjahr mit ihren Eltern; Bewegungs- und Spielanregungen, Austausch und Fragen. Einstieg in laufende Kurse nach Absprache möglich.",
+     "category": "babykurse",
      "topics": [
       "eltern-kind-gruppe",
       "bewegung"
@@ -384,7 +385,6 @@
      "price": "Auf Anfrage (Sozialtarife auf Anfrage)",
      "url": "https://www.die-agb.de/spielend-zusammen-wachsen/",
      "sourceUrl": "https://www.die-agb.de/spielend-zusammen-wachsen/",
-     "category": "babykurse",
      "age": {
       "minMonths": 8,
       "maxMonths": 10
@@ -409,6 +409,7 @@
      "venueId": "die-agb-duesseldorf",
      "title": "Spielend Zusammen Wachsen – Kurs 3, Mo 09:30 (Start 03.05.2027)",
      "summary": "Dritte Kurseinheit der dreiteiligen Reihe Spielend Zusammen Wachsen für Babys im ersten Lebensjahr mit ihren Eltern; Bewegungs- und Spielanregungen, Austausch und Fragen. Einstieg in laufende Kurse nach Absprache möglich.",
+     "category": "babykurse",
      "topics": [
       "eltern-kind-gruppe",
       "bewegung"
@@ -419,7 +420,6 @@
      "price": "Auf Anfrage (Sozialtarife auf Anfrage)",
      "url": "https://www.die-agb.de/spielend-zusammen-wachsen/",
      "sourceUrl": "https://www.die-agb.de/spielend-zusammen-wachsen/",
-     "category": "babykurse",
      "age": {
       "minMonths": 7,
       "maxMonths": 9
@@ -444,6 +444,7 @@
      "venueId": "die-agb-duesseldorf",
      "title": "Spielend Zusammen Wachsen – Kurs 2, Mo 11:15 (Start 10.05.2027)",
      "summary": "Zweite Kurseinheit der dreiteiligen Reihe Spielend Zusammen Wachsen für Babys im ersten Lebensjahr mit ihren Eltern; Bewegungs- und Spielanregungen, Austausch und Fragen. Einstieg in laufende Kurse nach Absprache möglich.",
+     "category": "babykurse",
      "topics": [
       "eltern-kind-gruppe",
       "bewegung"
@@ -454,7 +455,6 @@
      "price": "Auf Anfrage (Sozialtarife auf Anfrage)",
      "url": "https://www.die-agb.de/spielend-zusammen-wachsen/",
      "sourceUrl": "https://www.die-agb.de/spielend-zusammen-wachsen/",
-     "category": "babykurse",
      "age": {
       "minMonths": 5,
       "maxMonths": 7
@@ -479,6 +479,7 @@
      "venueId": "die-agb-duesseldorf",
      "title": "Spielend Zusammen Wachsen – Kurs 2, Do 11:15 (Start 17.06.2027)",
      "summary": "Zweite Kurseinheit der dreiteiligen Reihe Spielend Zusammen Wachsen für Babys im ersten Lebensjahr mit ihren Eltern; Bewegungs- und Spielanregungen, Austausch und Fragen. Einstieg in laufende Kurse nach Absprache möglich.",
+     "category": "babykurse",
      "topics": [
       "eltern-kind-gruppe",
       "bewegung"
@@ -489,7 +490,6 @@
      "price": "Auf Anfrage (Sozialtarife auf Anfrage)",
      "url": "https://www.die-agb.de/spielend-zusammen-wachsen/",
      "sourceUrl": "https://www.die-agb.de/spielend-zusammen-wachsen/",
-     "category": "babykurse",
      "age": {
       "minMonths": 5,
       "maxMonths": 6
@@ -513,7 +513,7 @@
    "inputHash": "821ea645f29d91da3745d82b2619f4bdeec1763ddaacda7501c19c08ced97212",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:47:04+01:00",
+   "checkedAt": "2026-12-31T09:55:34+01:00",
    "changedAt": "2026-12-29T03:29:32+01:00",
    "read": {
     "whole": "2026-12-29T03:29:32+01:00",

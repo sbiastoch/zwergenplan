@@ -8,6 +8,7 @@
      "venueId": "ksv-kaiserswerth-eltern-kind",
      "title": "Eltern-Kind-Turnen (2–4 Jahre), Mittwoch 16–17 Uhr",
      "summary": "Kinder von 2 bis 4 Jahren turnen mit ihren Eltern an Stationen mit Bällen, Klettern und Springen; die Stunde beginnt und endet gemeinsam, mit Musik- und Spielritualen. Für das Kinderprogramm gelten Vereinsregeln, die man vor einer Mitgliedschaft lesen soll.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -17,7 +18,6 @@
      "cost": "kostenpflichtig",
      "url": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
      "sourceUrl": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
-     "category": "bewegung",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -41,6 +41,7 @@
      "venueId": "ksv-kaiserswerth-eltern-kind",
      "title": "Eltern-Kind-Turnen (2–4 Jahre), Mittwoch 17–18 Uhr",
      "summary": "Kinder von 2 bis 4 Jahren turnen mit ihren Eltern an Stationen mit Bällen, Klettern und Springen; die Stunde beginnt und endet gemeinsam, mit Musik- und Spielritualen. Für das Kinderprogramm gelten Vereinsregeln, die man vor einer Mitgliedschaft lesen soll.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -50,7 +51,6 @@
      "cost": "kostenpflichtig",
      "url": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
      "sourceUrl": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
-     "category": "bewegung",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -74,6 +74,7 @@
      "venueId": "ksv-kaiserswerth-eltern-kind-lohausen",
      "title": "Eltern-Kind-Turnen (2–4 Jahre), Mittwoch 16–17 Uhr, Lohausen",
      "summary": "Kinder von 2 bis 4 Jahren turnen mit ihren Eltern an Stationen mit Bällen, Klettern und Springen; die Stunde beginnt und endet gemeinsam, mit Musik- und Spielritualen. Für das Kinderprogramm gelten Vereinsregeln, die man vor einer Mitgliedschaft lesen soll.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -83,7 +84,6 @@
      "cost": "kostenpflichtig",
      "url": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
      "sourceUrl": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
-     "category": "bewegung",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -107,6 +107,7 @@
      "venueId": "ksv-kaiserswerth-eltern-kind-theodor-fliedner-gymnasium",
      "title": "Eltern-Kind-Turnen (2–4 Jahre), Freitag 15–16 Uhr",
      "summary": "Kinder von 2 bis 4 Jahren turnen mit ihren Eltern an Stationen mit Bällen, Klettern und Springen; die Stunde beginnt und endet gemeinsam, mit Musik- und Spielritualen. Für das Kinderprogramm gelten Vereinsregeln, die man vor einer Mitgliedschaft lesen soll.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -116,7 +117,6 @@
      "cost": "kostenpflichtig",
      "url": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
      "sourceUrl": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
-     "category": "bewegung",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -140,6 +140,7 @@
      "venueId": "ksv-kaiserswerth-eltern-kind-theodor-fliedner-gymnasium",
      "title": "Eltern-Kind-Turnen (2–4 Jahre), Freitag 16–17 Uhr, Fliedner-Gymnasium",
      "summary": "Kinder von 2 bis 4 Jahren turnen mit ihren Eltern an Stationen mit Bällen, Klettern und Springen; die Stunde beginnt und endet gemeinsam, mit Musik- und Spielritualen. Für das Kinderprogramm gelten Vereinsregeln, die man vor einer Mitgliedschaft lesen soll.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -149,7 +150,6 @@
      "cost": "kostenpflichtig",
      "url": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
      "sourceUrl": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
-     "category": "bewegung",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -173,6 +173,7 @@
      "venueId": "ksv-kaiserswerth-eltern-kind",
      "title": "Eltern-Kind-Turnen (2–4 Jahre), Freitag 16–17 Uhr",
      "summary": "Kinder von 2 bis 4 Jahren turnen mit ihren Eltern an Stationen mit Bällen, Klettern und Springen; die Stunde beginnt und endet gemeinsam, mit Musik- und Spielritualen. Für das Kinderprogramm gelten Vereinsregeln, die man vor einer Mitgliedschaft lesen soll.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -182,7 +183,6 @@
      "cost": "kostenpflichtig",
      "url": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
      "sourceUrl": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
-     "category": "bewegung",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -206,6 +206,7 @@
      "venueId": "ksv-kaiserswerth-eltern-kind",
      "title": "Eltern-Kind-Turnen (2–4 Jahre), Freitag 17–18 Uhr",
      "summary": "Kinder von 2 bis 4 Jahren turnen mit ihren Eltern an Stationen mit Bällen, Klettern und Springen; die Stunde beginnt und endet gemeinsam, mit Musik- und Spielritualen. Für das Kinderprogramm gelten Vereinsregeln, die man vor einer Mitgliedschaft lesen soll.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -215,7 +216,6 @@
      "cost": "kostenpflichtig",
      "url": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
      "sourceUrl": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
-     "category": "bewegung",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -239,6 +239,7 @@
      "venueId": "ksv-kaiserswerth-eltern-kind",
      "title": "Krabbel- und Lauflerngruppe (1–2 Jahre), Montag 16–17 Uhr",
      "summary": "Kinder von 1 bis 2 Jahren krabbeln und laufen im Bewegungsparcours und lernen behutsam den Umgang mit Gleichaltrigen. Vor einer Mitgliedschaft sind die Regeln des Kinderprogramms zu lesen.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "krabbelgruppe",
       "eltern-kind-gruppe"
@@ -248,7 +249,6 @@
      "cost": "kostenpflichtig",
      "url": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
      "sourceUrl": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 12,
       "maxMonths": 24
@@ -271,7 +271,7 @@
    "inputHash": "5df4c6b1a35408734934b5721fdc32bc769d3f929378c8102a847844ca4b8897",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:47:04+01:00",
+   "checkedAt": "2026-12-31T09:55:34+01:00",
    "changedAt": "2026-12-29T03:29:32+01:00",
    "read": {
     "whole": "2026-12-29T03:29:32+01:00",

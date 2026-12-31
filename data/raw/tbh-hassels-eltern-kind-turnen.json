@@ -8,6 +8,7 @@
      "venueId": "tbh-hassels-eltern-kind-turnen",
      "title": "Eltern-Kind-Turnen Mittwoch 16:30 (Hassels, Ute)",
      "summary": "Bewegungslandschaften, Spiele und Musik für Kinder, die schon sicher laufen, zusammen mit Mama, Papa oder einer anderen vertrauten Begleitperson. Anmeldung bei der Übungsleiterin.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -17,7 +18,6 @@
      "cost": "kostenpflichtig",
      "url": "https://tbh-sport.de/eltern-kind-turnen/",
      "sourceUrl": "https://tbh-sport.de/eltern-kind-turnen/",
-     "category": "bewegung",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -41,6 +41,7 @@
      "venueId": "tbh-hassels-eltern-kind-turnen-benrath",
      "title": "Eltern-Kind-Turnen Donnerstag 16:15 (Benrath, Ute)",
      "summary": "Bewegung, Spiel und gemeinsame Zeit für Kinder, die schon sicher laufen, mit einer vertrauten Begleitperson. Anmeldung bei der Übungsleiterin.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -50,7 +51,6 @@
      "cost": "kostenpflichtig",
      "url": "https://tbh-sport.de/eltern-kind-turnen/",
      "sourceUrl": "https://tbh-sport.de/eltern-kind-turnen/",
-     "category": "bewegung",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -74,6 +74,7 @@
      "venueId": "tbh-hassels-eltern-kind-turnen-benrath",
      "title": "Eltern-Kind-Turnen Donnerstag 17:15 (Benrath, Ute)",
      "summary": "Bewegung, Spiel und gemeinsame Zeit für Kinder, die schon sicher laufen, mit einer vertrauten Begleitperson. Anmeldung bei der Übungsleiterin.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -83,7 +84,6 @@
      "cost": "kostenpflichtig",
      "url": "https://tbh-sport.de/eltern-kind-turnen/",
      "sourceUrl": "https://tbh-sport.de/eltern-kind-turnen/",
-     "category": "bewegung",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -107,6 +107,7 @@
      "venueId": "tbh-hassels-eltern-kind-turnen-himmelgeist",
      "title": "Eltern-Kind-Turnen Freitag 16:00 (Himmelgeist, Ute)",
      "summary": "Bewegungslandschaften, Spiele und Musik für Kinder, die schon sicher laufen, zusammen mit einer vertrauten Begleitperson. Anmeldung bei der Übungsleiterin.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -116,7 +117,6 @@
      "cost": "kostenpflichtig",
      "url": "https://tbh-sport.de/eltern-kind-turnen/",
      "sourceUrl": "https://tbh-sport.de/eltern-kind-turnen/",
-     "category": "bewegung",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -140,6 +140,7 @@
      "venueId": "tbh-hassels-eltern-kind-turnen-benrath",
      "title": "Eltern-Kind-Turnen Freitag 15:30 (Benrath, Sarah)",
      "summary": "Bewegung, Spiel und gemeinsame Zeit für Kinder, die schon sicher laufen, mit einer vertrauten Begleitperson. Anmeldung bei der Übungsleiterin.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -149,7 +150,6 @@
      "cost": "kostenpflichtig",
      "url": "https://tbh-sport.de/eltern-kind-turnen/",
      "sourceUrl": "https://tbh-sport.de/eltern-kind-turnen/",
-     "category": "bewegung",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -173,6 +173,7 @@
      "venueId": "tbh-hassels-eltern-kind-turnen-sporthalle-der-kgs-buchenstrasse",
      "title": "Eltern-Kind-Turnen Freitag 16:00 (Reisholz, Alica, Geschwister willkommen)",
      "summary": "Offenes Konzept, bei dem auch Geschwister mitmachen können, zusammen mit einer vertrauten Begleitperson. Für Kinder, die schon laufen können. Anmeldung bei der Übungsleiterin.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -182,7 +183,6 @@
      "cost": "kostenpflichtig",
      "url": "https://tbh-sport.de/eltern-kind-turnen/",
      "sourceUrl": "https://tbh-sport.de/eltern-kind-turnen/",
-     "category": "bewegung",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -205,7 +205,7 @@
    "inputHash": "cc3a0974229e9844d3c1a00277cff64950aa8173e0c048f31a5fe01ce380e076",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:47:04+01:00",
+   "checkedAt": "2026-12-31T09:55:34+01:00",
    "changedAt": "2026-12-28T23:04:11+01:00",
    "read": {
     "whole": "2026-12-29T03:29:32+01:00",
