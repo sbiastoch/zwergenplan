@@ -467,6 +467,10 @@
       kind: json-api
       use: termine
       hint: "Nur die 2+-Stücke 'WiWaWaldtraum' und 'Schneeflocken, wippediwapp' (Familienprogramm 2026); alle übrigen sind ab 3 und entfallen. AUSVERKAUFT 1 = ausgebucht"
+    - url: https://www.nuernberg.de/internet/kuf_kultur/kinderkulturnacht.html
+      kind: html
+      use: termine
+      auto: 2026-12-31
   availability:
     shown: ja
     how: Veranstaltungskalender-API liefert je Termin AUSVERKAUFT (1 = ausverkauft); Tickets im Eventim-Inhouse-Webshop
