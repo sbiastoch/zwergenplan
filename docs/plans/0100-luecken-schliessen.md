@@ -132,7 +132,7 @@ Zwei Entscheidungen tragen den Plan:
 
 ## Etappe 1 – Messen
 
-- **M1 – Was eine Lücke ist.** `zahlen/` hat dafür schon eine Definition (`INFO` in `scripts/lib/stats.ts`). Sie zieht in ein reines Modul `src/domain/offer-info.ts` um (aus `scripts/lib/` dürfte `scripts/pipeline/lib/` nicht importieren, Regel `pipeline-lib-pure`), das `stats.ts` und die Pipeline benutzen: Preis bei `kostenpflichtig`, Alter immer, Plätze bei `mit-anmeldung`. Die Lage wird nur gezählt. Neu daneben ist `scripts/pipeline/lib/gaps.ts` mit `openInfos(offer)`, der Liste der offenen Angaben. Nur behaltene Kurse (`unlistedSince`) zählen nicht.
+- **M1 – Was eine Lücke ist.** `zahlen/` hat dafür schon eine Definition (`INFO` in `scripts/lib/stats.ts`). Sie zieht in ein reines Modul `src/domain/offer-info.ts` um (aus `scripts/lib/` dürfte `scripts/pipeline/lib/` nicht importieren, Regel `pipeline-lib-pure`), das `stats.ts` und die Pipeline benutzen: Preis bei `kostenpflichtig`, Alter immer, Plätze bei `mit-anmeldung`, außer der Stand ist `ohne-anmeldung`. Die Funktionen nehmen nur die Felder, die sie brauchen (`Pick<Offer, …>`), denn `stats.ts` rechnet auf `SiteOffer` und die Pipeline auf `Offer`. Ob eine Lage bekannt ist, bekommen sie übergeben; sie wird nur gezählt. Neu daneben ist `scripts/pipeline/lib/gaps.ts` mit `openInfos(offer)`, der Liste der offenen Angaben. Behaltene Kurse (`unlistedSince`) und strittige Angebote (Etappe 4) zählen nicht.
 - **M2 – Bericht der Nacht.** `nightly.json` bekommt `gaps`: je Angabe die Zahl und die Bezugsgröße, dazu je Anbieter. `renderStatus` zeigt eine Zeile je Angabe mit dem Unterschied zur Vornacht und die fünf Anbieter mit den meisten Lücken. Die Ampel ändert sich dadurch nicht.
 - **M3 – Befehl** `pipeline luecken [--netz <netz>] [--seit <commit>]`: dieselben Zahlen aus `offers.json`, mit `--seit` im Vergleich zum Stand eines Commits. So entsteht der Verlauf aus git, ohne neue Datei.
 - **M4 – Güteprüfung.** `rateOffer` zählt `fehlt` bei `preis`, `alter`, `plaetze` und `ort` in einem eigenen Ergebnis `gaps`. Zeile und Bericht nennen „Website nennt es, App nicht: x von 100 Angeboten“. Als Fehler zählt es nicht, sonst wären alle früheren Messungen nicht mehr vergleichbar.
@@ -153,7 +153,7 @@ Je Nacht und Netz höchstens **fünf Anbieter**, zuerst die mit den meisten Lüc
 ### S2 – Suchen
 
 1. Der Code holt die Startseiten: `url`, die Wurzel der Website und alle Seiten aus `programme`, auch `use: info`. Daraus sammelt er höchstens 400 Links mit Linktext und Fundort.
-2. Erlaubt sind nur Adressen im Bereich des Anbieters und nach robots.txt. Den Bereich bestimmen `crawlScope` und `inScope`. Sie stehen in `lib/site-crawl.ts`, das der Nachtlauf nicht erreichen darf (Regel `nightly-not-pflege` in `.dependency-cruiser.cjs`), und ziehen deshalb samt ihren Helfern in ein reines Modul `lib/site-scope.ts` um. Die Regel bleibt, wie sie ist. Fremde Hosts gehören nicht dazu, auch kein Buchungssystem, das sich mehrere Anbieter teilen (edoobox). Ausgeschlossen sind Login, Warenkorb, Impressum, Datenschutz, Feeds und Bilder. `neverVisit` ist dafür zu streng und die Rangfolge der Pflege ungeeignet: Beide kennen Preisseiten nicht als Ziel.
+2. Erlaubt sind nur Adressen im Bereich des Anbieters und nach robots.txt. Den Bereich bestimmen `crawlScope` und `inScope`. Sie stehen in `lib/site-crawl.ts`, das der Nachtlauf nicht erreichen darf (Regel `nightly-not-pflege` in `.dependency-cruiser.cjs`), und ziehen deshalb samt ihren Helfern in ein reines Modul `lib/site-scope.ts` um. Die Regel bleibt; ihr Kommentar und `docs/architecture.md` sagen dann, dass nur der Bereich geteilt ist. Abgerufen wird über `io/http.ts` und `io/browser.ts` aus einem neuen `io/fact-pages.ts`, nicht über `io/site-crawl.ts`. `Crawl-delay` gilt wie beim Seitenfinder: Hosts über 10 s werden nicht durchsucht (ADR 0033, Nachtrag 4). Fremde Hosts gehören nicht dazu, auch kein Buchungssystem, das sich mehrere Anbieter teilen (edoobox). Ausgeschlossen sind Login, Warenkorb, Impressum, Datenschutz, Feeds und Bilder. `neverVisit` ist dafür zu streng und die Rangfolge der Pflege ungeeignet: Beide kennen Preisseiten nicht als Ziel.
 3. **Opus (`low`)** bekommt die Lücken mit Titel und die Links und wählt bis zu sechs Adressen aus. Der Code nimmt nur, was in der Liste steht, und holt sie, auch PDF.
 4. Einmal darf es mit den Links dieser Seiten weitergehen, wieder bis zu sechs. Die Beitragsordnung des SC Potsdam liegt zwei Klicks tief.
 
@@ -178,7 +178,7 @@ Die Nachfrage aus Etappe 3 läuft über diese Seiten, mit derselben Prüfung dur
 - **Kursseiten,** von denen jede nur ein Angebot belegt, gehören als `detail` in den Katalog. Das bleibt außerhalb dieses Plans (`docs/ideas.md`: „Die Pflege könnte `detail` selbst setzen“). Bis dahin merkt sich der Lauf höchstens zehn davon einzeln.
 - **Der Nachtlauf holt sie jede Nacht** im Schritt „Lücken“ und gibt ihren Text nur der Nachfrage, nie dem Leser. Der Browser des Abrufs ist dann schon geschlossen; der Schritt öffnet bei `render: browser` einen eigenen und schließt ihn wieder.
 - **Räumt sich selbst auf:** 56 Tage ungenutzt oder 14 Tage mit 404/410: Die Seite fällt weg, und der Anbieter darf sofort wieder gesucht werden.
-- `einheiten.json` ist zu diesem Zeitpunkt schon geschrieben. Die Texte kommen deshalb in eine zweite Datei `luecken.json` daneben, und die Güteprüfung liest beide. Sonst hielte sie eine belegte Angabe für erfunden.
+- `einheiten.json` ist zu diesem Zeitpunkt schon geschrieben. Die Texte kommen deshalb in eine zweite Datei `luecken.json` daneben, und die Güteprüfung liest beide. Sonst hielte sie eine belegte Angabe für erfunden. Auch das Archiv der Rohseiten ist dann schon gepackt: Nach dem Schritt archiviert der Lauf noch einmal, damit jede abgerufene Seite 90 Tage nachzusehen ist (ADR 0026).
 
 ### S5 – Gedächtnis
 
@@ -187,7 +187,7 @@ Die Nachfrage aus Etappe 3 läuft über diese Seiten, mit derselben Prüfung dur
 | Ergebnis | nächster Versuch |
 |---|---|
 | `gefunden` oder `nirgends` | nach 56 Tagen |
-| `gesperrt` (robots.txt, 403) | nach 56 Tagen |
+| `gesperrt` (robots.txt, 403, `Crawl-delay` über 10 s) | nach 56 Tagen |
 | `fehler` (Technik, Bremse, Zeit) | nächste Nacht, nach drei Fehlern in 28 Tagen |
 
 ### Tests
@@ -204,9 +204,9 @@ Auswahl der Anbieter; eine Adresse, die nicht in der Liste stand; Bereich und ro
 
 ### N1 – Wer gefragt wird
 
-Die Lücken stehen erst nach der Vergabe der IDs fest. Der Schritt baut deshalb einmal vorläufig, mit genau den Argumenten des endgültigen Builds (`takenIds`, `rejected`, `keepRunning`; das ID-Gate lässt sie weg), und nimmt daraus Angebote, IDs und Herkunft (`report.origins`). Der endgültige Build danach vergibt dieselben IDs, weil Ergänzungen auf die Zuordnung nicht wirken (N4).
+Die Lücken stehen erst nach der Vergabe der IDs fest. Der Schritt baut deshalb einmal vorläufig, mit genau den Argumenten des endgültigen Builds, und nimmt daraus Angebote, IDs und Herkunft (`report.origins`). Eine gemeinsame Funktion ruft beide auf, damit `takenIds`, `rejected`, `keepRunning` und `newVersion` nie auseinanderlaufen (das ID-Gate lässt einige davon weg). Der endgültige Build danach vergibt dieselben IDs, weil Ergänzungen auf die Zuordnung nicht wirken (N4).
 
-Gefragt wird zu Angeboten mit einer Lücke, deren Seite heute gelesen werden konnte und deren Stand die Seite von heute beschreibt (dieselbe Bedingung wie beim Aufnahme-Richter: `isOfToday`). Nicht gefragt wird, solange das ID-Gate die Seite hält, das Angebot strittig ist (Etappe 4) oder seine eigene Detailseite heute fehlt; sonst entstehen Werte wie beim DRK. Jedes Angebot stellt eine eigene Frage, denn in einer Kurstabelle heißen oft alle gleich. Nur Einzeltermine mit gleichem Titel und gleicher Adresse fragen gemeinsam nach Preis und Alter.
+Gefragt wird zu Angeboten mit einer Lücke, deren Seite heute gelesen werden konnte und deren Stand die Seite von heute beschreibt (dieselbe Bedingung wie beim Aufnahme-Richter: `isOfToday`). Nicht gefragt wird, solange das ID-Gate die Seite hält, der Aufnahme-Richter sie auf die Vornacht zurückgesetzt hat (`isOfToday` merkt das nicht), das Angebot strittig ist (Etappe 4) oder seine eigene Detailseite heute fehlt; sonst entstehen Werte wie beim DRK. Jedes Angebot stellt eine eigene Frage, denn in einer Kurstabelle heißen oft alle gleich. Nur Einzeltermine mit gleichem Titel und gleicher Adresse fragen gemeinsam nach Preis und Alter.
 
 Je Angebot merkt sich der Code `asked: { on, text }`, mit `text` als Prüfsumme dessen, was das Modell sah. Wieder gefragt wird:
 
@@ -253,11 +253,13 @@ Alles andere bleibt leer.
 | `on`, `confirmedAt` | ergänzt am; `generatedAt` des Laufs, der den Beleg zuletzt bestätigt hat |
 | `gone` | zurückgenommen: `value` gilt nicht mehr |
 
+`value` und `before` nehmen ihre Form aus `OfferFields.shape` wie `lib/resting.ts`, damit es bei einem Datenvertrag bleibt. `providerRawIssues` (`lib/raw.ts`) prüft alle neuen Felder mit.
+
 Dazu `asked` aus N1. Einträge zu IDs, die weder im Stand noch in der Ruhe stehen, räumt der Schritt weg.
 
-**Im Build,** in dieser Reihenfolge:
+**Im Build,** in dieser Reihenfolge. `buildFromState` liest `added` und `disputed` selbst aus den Rohdaten und wendet sie in **allen** Builds an, auch in denen von ID-Gate und Aufnahme-Richter, sonst wären deren Vergleiche schief:
 
-1. **Vor der Zuordnung der IDs** verliert ein altes Angebot sein Alter, wenn es dem `value` oder `before` seines Eintrags gleicht. Das gilt für den Vorstand, für ruhende Angebote (`restingEntry` speichert das gezeigte Alter) und für behaltene Kurse. Sonst verglichen `sameOfferTwice` und die Zuordnung in der zweiten Nacht ein ergänztes Alter mit einem gelesenen, und ein Widerspruch kostete die ID (`compatibleAge`).
+1. **Vor `matchUnits` und der Zuordnung der IDs** verliert ein altes Angebot sein Alter, wenn es dem `value` oder `before` seines Eintrags gleicht. Das gilt für den Vorstand, für ruhende Angebote (`restingEntry` speichert das gezeigte Alter) und für behaltene Kurse. Sonst verglichen `sameOfferTwice` und die Zuordnung in der zweiten Nacht ein ergänztes Alter mit einem gelesenen, und ein Widerspruch kostete die ID (`compatibleAge`).
 2. **Nach der Zuordnung, vor `keepWording`,** setzt der Build `value` ein, wenn der Leser nichts nennt. So geht ein neuer Wert dem Vorstand vor, und Gelesenes wird nie überschrieben.
 3. **Bei `gone`** bekommt `keepWording` den Vorstand ohne diese Angabe, wenn sie `value` oder `before` gleicht. Sonst brächte der Vorstand sie zurück.
 4. **Plätze** zeigt er nur, wenn `confirmedAt` nicht vor `checkedAt` der Einheit liegt. Wird die Seite wieder gelesen, ohne dass der Schritt „Lücken“ den Beleg bestätigt (ausgefallen, `LUECKEN=aus`), verschwindet der Platzstand von selbst. Als `availability.checkedAt` gibt er das `checkedAt` der Einheit aus, nie `confirmedAt`; ein Zeitpunkt nach `generatedAt` ließe den Build scheitern.
@@ -295,9 +297,9 @@ Dazu `asked` aus N1. Einträge zu IDs, die weder im Stand noch in der Ruhe stehe
 - **Gleicher Block zweimal** auf der Seite: Plätze unbekannt.
 - **Ruhe:** Ein Angebot mit ergänztem Alter ruht und kehrt mit einem anderen gelesenen Alter zurück, mit derselben ID. Ebenso, wenn der Wert in derselben Nacht ersetzt wurde.
 - **Zwei gleich benannte Kurse** in einer Tabelle: Der Preis des einen landet nie beim anderen.
-- **Oberfläche:** Der längste erlaubte Preis steht als Fixture in Kachel und Detail bei 320 px Breite, geprüft mit `/browser-review`.
+- **Oberfläche:** Der längste erlaubte Preis steht als Fixture in Kachel und Detail. Eine E2E-Spec prüft ihn bei 320 px mit `expectMobileUx` und `expectTextFits`, dazu kommt `/browser-review`.
 - Eine gewöhnliche Folgelesung lässt `added` unberührt.
-- Nachtlauf mit Attrappe: Fehler, Bremse und Zeitende lassen den Bestand gleich; gehaltene Seite wird nicht gefragt.
+- Nachtlauf mit Attrappe: Fehler, Bremse und Zeitende lassen den Bestand gleich; eine gehaltene oder zurückgesetzte Seite wird nicht gefragt.
 
 ### Freigabe
 
@@ -317,11 +319,16 @@ Sagt der Richter zu einem alten Angebot `unklar`, hält das Gate nicht mehr die 
 |---|---|
 | `id`, `unit` | altes Angebot und die Einheit, aus der es stammt |
 | `since` | strittig seit (`generatedAt` des Laufs) |
-| `askedOn`, `tries` | zuletzt geurteilt am, wie oft danach noch `unklar` |
+| `askedOn` | zuletzt geurteilt am |
 
-**Der Build trägt das Angebot fertig weiter,** aus `offers.json` der Vornacht, wie heute laufende Kurse, die keine Seite mehr nennt (`runningCoursesToKeep` in `lib/running-courses.ts`, Schritt 7b in `lib/build-offers.ts`). Es wird nie wieder zum Event oder Kandidaten und kann deshalb nicht in einer Dublette aufgehen. Der Platzstand wird `unbekannt`, sonst stünde er wochenlang veraltet da.
+**Der Build trägt das Angebot fertig weiter,** aus `offers.json` der Vornacht, wie heute laufende Kurse, die keine Seite mehr nennt (`runningCoursesToKeep` in `lib/running-courses.ts`, Schritt 7b in `lib/build-offers.ts`). Es wird nie wieder zum Event oder Kandidaten und kann deshalb nicht in einer Dublette aufgehen. Der Platzstand wird `unbekannt`, sonst stünde er wochenlang veraltet da. Zwei Dinge sind anders als dort:
+
+- **Es gilt in jedem Build,** nicht nur mit `keepRunning`. Gate, `recheck` und Aufnahme-Richter bauen mit `keepRunning: false`; hinge es daran, hielte `recheck` das gerade strittig gestellte Angebot weiter für verloren.
+- **Es bekommt kein `unlistedSince`.** Der Satz „finden wir diesen Kurs nicht mehr auf der Website“ wäre falsch, denn genau das ist unklar. In der App sieht es aus wie jedes andere. Der Code erkennt es an `disputed`, auch in `listedOffers` und an dessen beiden Aufrufstellen in `lib/build-offers.ts`.
 
 **In der Zuordnung zählt es wie ein ruhendes Angebot.** Es kommt nicht in `listedOffers`, sondern in die Liste `resting`, wie behaltene Kurse auch. Bliebe es im gewöhnlichen Vorstand, stünden ab der zweiten Nacht zwei ähnliche Angebote zur Wahl: Ändert der Anbieter dann das neue, träfe die Zuordnung keins oder das falsche, und das neue verlöre seine ID. So findet das neue zuerst seine eigene, und die alte bleibt belegt.
+
+`restingEntry` taugt dafür nicht unverändert: Es lässt Beginne nach 112 Tagen weg und liefert ohne einen früheren gar keinen Eintrag. Ein strittiger Kurs, der in fünf Monaten beginnt, wäre dann nirgends bekannt. Für strittige Angebote gilt deshalb der ganze Horizont, und ihre IDs zählen immer als belegt.
 
 ### G2 – Wann das Gate noch hält
 
@@ -343,15 +350,22 @@ Der letzte Fall ist neu im Gate: Es arbeitet heute nur, wenn eine Einheit ein ne
 
 - `fehlerhaft`, `entfallen`: Das alte Angebot geht.
 - `gleich`: Beide IDs waren inzwischen veröffentlicht, eine muss gehen. **Die ältere gewinnt,** wie bei jeder Dublette im Build (`olderFirst`). Erlaubt ist das nur gegenüber einem Angebot, das erst seit dem Streit dasteht (`listedAt` nicht vor `since`); alle anderen gelten für den Richter weiter als vergeben (`taken`). Das neue Event erbt die alte ID (`keepIds`). `assignIds` sucht ein Erbe heute nur im Vorstand und verwirft es sonst; es muss auch strittige Angebote finden.
-- `unklar`: Es bleibt bis zum nächsten Versuch. **Beim dritten `unklar` in Folge, also nach rund neun Wochen, geht das alte Angebot.** Bis dahin hat keine Lesung und kein Urteil es bestätigt, und ohne Frist stünde eine laufende Reihe bis zu zwölf Monate doppelt da. Es zählt nur ein Urteil, kein ausgefallener Richter. Das folgt Plan 0098 („samt ID mit Frist“) und ADR 0050 (14 Nächte für Vermisstes).
+- `unklar`: Es bleibt, nächster Versuch nach 28 Tagen.
 
-An zwei Stellen gibt dieser Plan also eine veröffentlichte ID auf: die jüngere bei spätem `gleich` und die ältere nach Ablauf der Frist. Beide stehen so in ADR 0065 und im Bericht der Nacht.
+**Laufende Kurse:** Ein schon begonnener Kurs mit bekanntem Ende bleibt auch nach `fehlerhaft` oder `entfallen` bis zu seinem Ende stehen (ADR 0046, Punkt 2). Das macht Schritt 7b wie bisher, dann mit `unlistedSince`.
+
+**Keine Frist, solange der Nutzer sie nicht will.** Bleibt der Richter bei `unklar`, steht das alte Angebot bis zu seinem letzten bekannten Termin neben dem neuen, bei einer laufenden Reihe bis zu zwölf Monate. Das folgt der harten Regel aus ADR 0041: Eine ID fällt nur, wenn das Angebot eindeutig fehlerhaft ist.
+
+**Möglich ist eine Frist** wie in Plan 0098 vorgesehen: Nach drei weiteren `unklar` (Tage 7, 35 und 63, das erste Urteil zählt nicht) geht das alte Angebot. Entscheidet sich der Nutzer dafür, gilt zusätzlich:
+
+- Es zählen nur Urteile, in denen das Modell selbst `unklar` sagt. Auch eine ungültige oder fehlende Antwort wird heute zu `unklar` (`checkVerdict` in `lib/judge.ts`), ebenso ein `gleich` auf ein vergebenes Angebot. `Verdict` kennzeichnet solche Fälle dann mit `formal`.
+- ADR 0065 nennt die Entscheidung des Nutzers und ändert ADR 0041 und ADR 0062 an dieser Stelle.
 
 ### G4 – Was sich sonst ändert
 
 - **Schon gehaltene Einheiten** mit Grund `unklar` legt die erste Nacht wieder vor (`settled` in `lib/refresh.ts`). Niemand muss umstellen.
 - **`data/id-hinnehmen.yaml`** wird weiter gelesen, braucht aber keine neuen Einträge. Nach vier Wochen ohne neuen Eintrag wird sie entfernt (Restpunkt für `docs/ideas.md`).
-- **Der Wächter** meldet nur noch Einheiten, die länger als drei Nächte mit `grenze` gehalten sind. Strittige Angebote nennt der Bericht.
+- **Der Wächter** meldet nur noch Einheiten, die länger als drei Nächte mit `grenze` gehalten sind. Strittige Angebote nennt der Bericht. `IDS_HINT` in `lib/watch.ts` verlangt heute einen Eintrag von Hand; der Satz sagt künftig, dass der Lauf es selbst wieder versucht.
 - **`prompt/judge.md`:** Aus „hält nur die alte Auswertung dieser Seite fest, bis ein Mensch entscheidet“ wird „lässt das alte Angebot neben den neuen stehen, und es wird später noch einmal gefragt“. Dazu eine Regel: Nennt die Seite für das alte Angebot ausdrücklich ein Alter ab 3 Jahren, ist es `fehlerhaft`. Genau daran hingen die zehn Angebote der ASG.
 
 ### Tests
@@ -362,7 +376,9 @@ Jeweils über mindestens zwei Nächte:
 - ein strittiges unter vielen: alle anderen neu, die alte ID bleibt, auch nach einer gewöhnlichen Folgelesung und nach einer stillen Nacht;
 - ein strittiger Einzeltermin aus einem Event mit mehreren Terminen: Nur dieser steht doppelt;
 - strittig neben `gleich` und `entfallen`; Verlust über eine andere Einheit; Verlust erst in der Nachprüfung;
-- jedes Ende aus G3, darunter spätes `gleich` gegen ein Angebot von nach und von vor dem Streit, Ort aus dem Katalog gelöscht, drittes `unklar`;
+- jedes Ende aus G3, darunter spätes `gleich` gegen ein Angebot von nach und von vor dem Streit, Ort aus dem Katalog gelöscht, begonnener Kurs nach `entfallen`;
+- ein strittiger Kurs, der erst in fünf Monaten beginnt: ID bleibt belegt und kann zurückkehren;
+- `recheck` hält ein strittiges Angebot nicht für verloren;
 - gehaltener Stand von vor der Umstellung; Anbieter fällt aus, während etwas strittig ist (nicht doppelt);
 - `id-continuity.test.ts`.
 
@@ -384,7 +400,7 @@ Gegenwerte, keine Ausgaben; knapp ist das Nutzungsfenster.
 
 - **Falsch zugeordneter Preis.** Dagegen stehen Belegzeilen, Prüfung durch Code, bei fremden Seiten die Bestätigung durch Opus und die monatliche Güteprüfung.
 - **Veralteter Platzstand.** Ein ergänzter Stand gilt nur, solange `confirmedAt` zum Abruf der Seite passt (N4).
-- **Doppelt gezeigtes Angebot** durch `disputed`, höchstens rund neun Wochen. Dafür bekommen alle übrigen Angebote der Seite ihre neuen Angaben; heute wartet die ganze Seite.
+- **Doppelt gezeigtes Angebot** durch `disputed`, ohne Frist bis zu seinem letzten bekannten Termin (G3). Dafür bekommen alle übrigen Angebote der Seite ihre neuen Angaben; heute wartet die ganze Seite.
 - **Die Stichprobe ist klein und geklumpt.** Deshalb hat jede Etappe eine eigene Messung.
 
 ## Rückweg
@@ -393,9 +409,13 @@ Gegenwerte, keine Ausgaben; knapp ist das Nutzungsfenster.
 
 ## ADRs und Doku
 
-- **ADR 0064** (Etappen 2 und 3; 0063 ist für Plan 0098, Etappe 3 vergeben): Ergänzungen neben der Lesung, `factPages`. Ändert ADR 0049 („Ein Fehler der ersten Lesung bleibt“ gilt nicht mehr für fehlende Angaben) und ergänzt ADR 0026.
-- **ADR 0065** (Etappe 4): ändert ADR 0041, Punkte 4, 6 und 7, und hält die zwei Ausnahmen aus G3 fest.
-- `docs/architecture.md` („ID-Gate“, „Fundstellen“, neuer Punkt „Lücken“), CLAUDE.md (Absatz „Daten“: `data/id-hinnehmen.yaml`), Skill `babyevents-nuernberg`.
+- **ADR 0064** (Etappen 2 und 3; 0063 ist für Plan 0098, Etappe 3 vergeben): Ergänzungen neben der Lesung, `factPages`. Es ändert
+  - ADR 0049: „Ein Fehler der ersten Lesung bleibt“ gilt nicht mehr für fehlende Angaben;
+  - ADR 0026, Nachtrag zu Punkt 2: Der Nachtlauf folgt jetzt auch Links zu Preis- und Beitragsseiten;
+  - ADR 0033, Punkt 3: `data/raw/<id>.json` schreibt nicht mehr nur `refreshProvider`, sondern auch der Schritt „Lücken“; Punkt 4: ein zweiter Seitensucher mit eigenem Budget;
+  - ADR 0046, Punkt 5: Eine zurückgenommene Ergänzung (`gone`) kommt nicht aus dem Vorstand zurück.
+- **ADR 0065** (Etappe 4): ID-Gate je Angebot. Es ändert ADR 0041, Punkte 3 bis 7, ergänzt ADR 0044 und ADR 0046 (strittige Angebote zählen in der Zuordnung wie ruhende) und hält das späte `gleich` aus G3 fest.
+- `docs/architecture.md` („ID-Gate“, „Fundstellen“, Schichtentabelle, „Zustand je Anbieter“, „Stabile IDs“, „Fester Wortlaut“, „Laufende Kurse im Bestand“, „Nachtlauf“, neuer Punkt „Lücken“), CLAUDE.md (Absatz „Daten“: `data/id-hinnehmen.yaml`), Skill `babyevents-nuernberg`.
 - Plan 0098, Etappe 4, erste Zeile: Verweis auf diesen Plan. `docs/ideas.md`: „Halten je Angebot statt je Seite“ streichen.
 - `schema/` erzeugt `pnpm schema:export`, nie von Hand.
 
@@ -446,7 +466,7 @@ Aus der Stichprobe vom 30.12.2026. 16 Anbieter. Nicht dabei sind DRK, Kaiserswer
 
 ## Review (2026-12-31) – Verdict: nach zwei Durchgängen überarbeitet
 
-Zwei unabhängige Prüfer, beide „Überarbeiten“. Alle Blocker sind eingearbeitet. Die Fassung nach dem zweiten Durchgang hat kein dritter Prüfer gesehen (höchstens zwei je Plan).
+Zwei unabhängige Prüfer, beide „Überarbeiten“. Alle Blocker sind eingearbeitet. Die Fassung nach dem zweiten Durchgang prüfte noch ein Architektur-Review.
 
 **Erster Durchgang:** drei Blocker, acht Major, acht Minor.
 
@@ -460,4 +480,8 @@ Zwei unabhängige Prüfer, beide „Überarbeiten“. Alle Blocker sind eingearb
 - **Major:** Nachspielen über alle Nächte statt je Paar, weitere Enden eines Streits, Durchreichen aller Felder, Alter in der Ruhe, Geburtszeitraum bei regelmäßigen Gruppen, keine gemeinsame Frage bei gleichem Titel, Ablageort des gemeinsamen Moduls, Plätze bei Ausfall der Seite. Alle eingearbeitet.
 - **Minor:** Alle eingearbeitet. Der Adressanfang für Kursseiten ist gestrichen, Anhang B von vier zu leichten oder unpassenden Fällen befreit.
 
-**Aus der Abstimmung mit der Arbeit an Plan 0098:** die Frist von rund neun Wochen für strittige Angebote (G3).
+**Architektur-Review der überarbeiteten Fassung:** kein Blocker, sechs Major, neun Minor, alle eingearbeitet.
+
+- **Frist für strittige Angebote:** Sie stand nach einer Abstimmung mit der Arbeit an Plan 0098 als Vorgabe im Plan und widersprach der harten Regel aus ADR 0041. Sie ist jetzt eine Möglichkeit, über die der Nutzer entscheidet; formale `unklar` zählen dabei nicht mit.
+- **Strittige Angebote:** gelten in allen Builds, auch mit fernem Beginn; das Verhältnis zu laufenden Kursen ist geklärt.
+- **ADR-Liste** vervollständigt. Minor: Abruf und `Crawl-delay`, Archiv, gemeinsame Funktion für beide Builds, zurückgesetzte Seiten, Definition der Lücke, Wächtertext, Test der Preislänge, Datenvertrag.
