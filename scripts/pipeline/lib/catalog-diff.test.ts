@@ -15,16 +15,6 @@ describe("catalogDiff (Plan 0032, E7 G2)", () => {
     expect(catalogDiff([a, b], [a, b, c, d])).toEqual({ ok: true, added: ["c", "d"], appended: [] });
   });
 
-  it("neuer Eintrag: jede Terminseite braucht auto, sonst erschiene alles ungeprüft (Plan 0098, D4)", () => {
-    const page = { url: "https://example.org/kurse", kind: "html", use: "termine" };
-    const contact = { url: "https://example.org/kontakt", kind: "html", use: "kontakt" };
-    const good = { id: "c", programme: [{ ...page, auto: "2027-01-05" }, contact] };
-    expect(catalogDiff([a], [a, good])).toMatchObject({ ok: true, added: ["c"] });
-    const r = catalogDiff([a], [a, { id: "c", programme: [...good.programme, page] }]);
-    expect(r.ok).toBe(false);
-    if (!r.ok) expect(r.errors.join()).toMatch(/^c: Terminseite ohne auto/);
-  });
-
   it("Schlüsselreihenfolge zählt nicht, Werte schon", () => {
     expect(catalogDiff([a], [{ name: "A", venues: a.venues, id: "a" }])).toEqual({ ok: true, added: [], appended: [] });
   });

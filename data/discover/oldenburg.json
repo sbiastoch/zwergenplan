@@ -1,0 +1,496 @@
+{
+ "region": "oldenburg",
+ "abgelehnt": [],
+ "zurueckgestellt": [],
+ "orte": {},
+ "klaerfaelle": [],
+ "seiten": [
+  {
+   "url": "https://app.nappydancers.de/kursfinder",
+   "anbieter": "nappydancers-happydancers-mit-katharina-in",
+   "geprueft": "2026-12-31",
+   "ergebnis": "unklar",
+   "grund": "auch die zweite Instanz blieb unsicher",
+   "stand": "e15ab244f216852a"
+  },
+  {
+   "url": "https://www.diefamilienweggefaehrtin.de/kurse-and-workshops/geschwisterkurs/",
+   "anbieter": "die-familienweggefaehrtin-christin-losse",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "35c54e70ecd81252"
+  },
+  {
+   "url": "https://www.efb-oldenburg.de/",
+   "anbieter": "evangelische-familien-bildungsstaette-oldenburg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "833352a2e14653c1"
+  },
+  {
+   "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12?knr=V14016&browse=forward",
+   "anbieter": "evangelische-familien-bildungsstaette-oldenburg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "833352a2e14653c1"
+  },
+  {
+   "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12?orderby=kurzbez&orderbyasc=1",
+   "anbieter": "evangelische-familien-bildungsstaette-oldenburg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "833352a2e14653c1"
+  },
+  {
+   "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12?orderby=ort&orderbyasc=1",
+   "anbieter": "evangelische-familien-bildungsstaette-oldenburg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "833352a2e14653c1"
+  },
+  {
+   "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/2?knr=V13003&browse=forward",
+   "anbieter": "evangelische-familien-bildungsstaette-oldenburg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "833352a2e14653c1"
+  },
+  {
+   "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/2?knr=V14007&browse=forward",
+   "anbieter": "evangelische-familien-bildungsstaette-oldenburg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "833352a2e14653c1"
+  },
+  {
+   "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/2?knr=V14077&browse=forward",
+   "anbieter": "evangelische-familien-bildungsstaette-oldenburg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "833352a2e14653c1"
+  },
+  {
+   "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/2?knr=V16004&browse=forward",
+   "anbieter": "evangelische-familien-bildungsstaette-oldenburg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "833352a2e14653c1"
+  },
+  {
+   "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/2?clearallkatfilter=true",
+   "anbieter": "evangelische-familien-bildungsstaette-oldenburg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "833352a2e14653c1"
+  },
+  {
+   "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/2?orderby=kurzbez&orderbyasc=1",
+   "anbieter": "evangelische-familien-bildungsstaette-oldenburg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "833352a2e14653c1"
+  },
+  {
+   "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/2?orderby=ort&orderbyasc=1",
+   "anbieter": "evangelische-familien-bildungsstaette-oldenburg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "kein neues Angebot",
+   "stand": "833352a2e14653c1"
+  },
+  {
+   "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Babymassage-nach-Leboyer-fuer-Babys-von-2-6-Monaten/V14100",
+   "anbieter": "evangelische-familien-bildungsstaette-oldenburg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "833352a2e14653c1"
+  },
+  {
+   "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2026-geborene-Kinder-2Teil/V14004",
+   "anbieter": "evangelische-familien-bildungsstaette-oldenburg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "833352a2e14653c1"
+  },
+  {
+   "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2026-geborene-Kinder-2Teil/V14009",
+   "anbieter": "evangelische-familien-bildungsstaette-oldenburg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "833352a2e14653c1"
+  },
+  {
+   "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2026-geborene-Kinder-2Teil/V14010",
+   "anbieter": "evangelische-familien-bildungsstaette-oldenburg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "833352a2e14653c1"
+  },
+  {
+   "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Dezember-2026-geborene-Kinder-1Teil/V14026",
+   "anbieter": "evangelische-familien-bildungsstaette-oldenburg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "833352a2e14653c1"
+  },
+  {
+   "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Dezember-2026-geborene-Kinder-1Teil/V14027",
+   "anbieter": "evangelische-familien-bildungsstaette-oldenburg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "833352a2e14653c1"
+  },
+  {
+   "url": "https://www.efg-ol.de/",
+   "anbieter": "evangelische-freie-gemeinde-oldenburg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "5435f5bca745721a"
+  },
+  {
+   "url": "https://www.efg-ol.de/angebote",
+   "anbieter": "evangelische-freie-gemeinde-oldenburg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "5435f5bca745721a"
+  },
+  {
+   "url": "https://kikudoo.com/blog",
+   "anbieter": "nappydancers-happydancers-mit-katharina-in",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "e15ab244f216852a"
+  },
+  {
+   "url": "https://www.kikudoo.com/die-familienweggefahrtin",
+   "anbieter": "die-familienweggefaehrtin-christin-losse",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "35c54e70ecd81252"
+  },
+  {
+   "url": "https://www.kikudoo.com/die-familienweggefahrtin/courses",
+   "anbieter": "die-familienweggefaehrtin-christin-losse",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "35c54e70ecd81252"
+  },
+  {
+   "url": "https://www.kikudoo.com/nappydancers-happydancers-mit-katharina-in-oldenburg/courses/QwxXvW",
+   "anbieter": "nappydancers-happydancers-mit-katharina-in",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "e15ab244f216852a"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/?BookingSystem_Course_Search_488course-date-complete-table_page=3",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "207d60015a7a5529"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/?BookingSystem_Course_Search_488course-date-complete-table_page=9",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "207d60015a7a5529"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/course-details/?displayCourse=2013",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "207d60015a7a5529"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/course-details/?displayCourse=2014",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "207d60015a7a5529"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/course-details/?displayCourse=2015",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "207d60015a7a5529"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/course-details/?displayCourse=2016",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "207d60015a7a5529"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/course-details/?displayCourse=2017",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "207d60015a7a5529"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=274&date=181573",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "207d60015a7a5529"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=271&date=181648",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "207d60015a7a5529"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=266&date=181736",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "207d60015a7a5529"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=264&date=181798",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "207d60015a7a5529"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=256&date=181888",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "207d60015a7a5529"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=262&date=181914",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "207d60015a7a5529"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=253&date=181993",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "207d60015a7a5529"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=273&date=182121",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "207d60015a7a5529"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=254&date=182195",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "207d60015a7a5529"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=249&date=182382",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "kein neues Angebot",
+   "stand": "207d60015a7a5529"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=250&date=182409",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "207d60015a7a5529"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=778&date=187827",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "207d60015a7a5529"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=251&date=187891",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "207d60015a7a5529"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=777&date=187943",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "207d60015a7a5529"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=248&date=187956",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "kein neues Angebot",
+   "stand": "207d60015a7a5529"
+  },
+  {
+   "url": "https://olantis.com/",
+   "anbieter": "olantis-schwimmschule-olantis-huntebad-sportwelt",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "a8c6fd0c7b6e5289"
+  },
+  {
+   "url": "https://olantis.com/sportwelt/",
+   "anbieter": "olantis-schwimmschule-olantis-huntebad-sportwelt",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "a8c6fd0c7b6e5289"
+  },
+  {
+   "url": "https://olantis.com/sportwelt-reha-praevention/",
+   "anbieter": "olantis-schwimmschule-olantis-huntebad-sportwelt",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "a8c6fd0c7b6e5289"
+  },
+  {
+   "url": "https://www.oldenburg.de/startseite/kultur/veranstaltungen/was-ist-los-in-oldenburg/rss.xml",
+   "anbieter": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit",
+   "geprueft": "2026-12-31",
+   "ergebnis": "fehler",
+   "grund": "Build: providers.yaml 155.programme.3.detail: ein Seitenverzeichnis (.xml) nennt keine Termine, es braucht detail",
+   "stand": "344439b983b7b9ef"
+  },
+  {
+   "url": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/kindertagesbetreuung-kitas/tage-der-offenen-tuer.html",
+   "anbieter": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "344439b983b7b9ef"
+  },
+  {
+   "url": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/was-ist-los-in-oldenburg/rss.xml",
+   "anbieter": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit",
+   "geprueft": "2026-12-31",
+   "ergebnis": "fehler",
+   "grund": "Build: providers.yaml 155.programme.3.detail: ein Seitenverzeichnis (.xml) nennt keine Termine, es braucht detail",
+   "stand": "344439b983b7b9ef"
+  },
+  {
+   "url": "https://vfl-oldenburg.de/kalender",
+   "anbieter": "vfl-oldenburg-sportzwerge",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "afdb656396f4999c"
+  }
+ ],
+ "gepflegt": [
+  {
+   "anbieter": "btb-oldenburg",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "die-familienweggefaehrtin-christin-losse",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "donnerschweer-turnverein-von-1887-e-v",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "dsc-oldenburg-e-v",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "evangelische-familien-bildungsstaette-oldenburg",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "evangelische-freie-gemeinde-oldenburg",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "kreuzkirche-oldenburg",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "musik-mit-wiebke",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "nappydancers-happydancers-mit-katharina-in",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "olantis-schwimmschule-olantis-huntebad-sportwelt",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "stephanie-wordtmann-babyfit",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "vfl-oldenburg-sportzwerge",
+   "datum": "2026-12-31"
+  }
+ ],
+ "erkundung": []
+}

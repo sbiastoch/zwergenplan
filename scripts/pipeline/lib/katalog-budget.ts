@@ -6,7 +6,6 @@
  */
 import { z } from "zod";
 import { KEBAB_ID_PATTERN } from "../../../src/domain/ids.ts";
-import { REGION_IDS } from "../../../src/domain/regions.ts";
 import type { ProviderRaw, UnitState } from "./raw.ts";
 
 /** Relativer Pfad ohne `..`: `beweis` wird an das Laufverzeichnis gehängt */
@@ -39,16 +38,6 @@ export const AngehaengtFile = z.array(
 );
 export type AngehaengtFile = z.infer<typeof AngehaengtFile>;
 
-/** `aufgenommen.json` des Entdeckens: neue Anbieter mit der Region, in deren Lauf sie kamen (Plan 0098, D4) */
-export const AufgenommenFile = z.array(
-  z.strictObject({
-    id: z.string().regex(KEBAB_ID_PATTERN),
-    region: z.enum(REGION_IDS),
-    find: z.strictObject({ name: z.string(), url: z.url(), warum: z.string(), quelle: z.string() }),
-  }),
-);
-export type AufgenommenFile = z.infer<typeof AufgenommenFile>;
-
 /** Verworfene Seiten nach rotem Budget; `restate` vermerkt sie im Zustand */
 export interface Verworfen {
   /** `budget`: nur `size` mit den Anhängen rot (8 Wochen Ruhe); sonst `fehler` (nächster Lauf) */
@@ -80,12 +69,12 @@ export function mergeProofUnit(
   };
 }
 
-/** Text des Zustands-Commits nach dem Verwerfen (statt „n Seiten angehängt“ des verworfenen Commits) */
-export function budgetStateMessage(date: string, v: Verworfen, lauf: "Pflege" | "Entdecken" = "Pflege"): string {
+/**
+ * Text des Zustands-Commits nach dem Verwerfen (statt „n Seiten angehängt“ des verworfenen Commits). */
+export function budgetStateMessage(date: string, v: Verworfen): string {
   const n = v.seiten.length;
-  const what = lauf === "Entdecken" ? "Anbieter" : n === 1 ? "Seite" : "Seiten";
   return [
-    `data: ${lauf} ${date} (${v.ergebnis === "budget" ? "Budget" : "Build"} rot, ${n} ${what} verworfen)`,
+    `data: Pflege ${date} (${v.ergebnis === "budget" ? "Budget" : "Build"} rot, ${n} ${n === 1 ? "Seite" : "Seiten"} verworfen)`,
     "",
     `Grund: ${v.grund.replaceAll("\n", " ").slice(0, 300)}`,
     ...v.seiten.map((s) => `Verworfen: ${s.anbieter} ${s.url}`),

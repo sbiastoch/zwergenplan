@@ -73,15 +73,3 @@ Zeilen mit `497b5a597991` gehören zur ersten Fassung. Mit `363563f7396d` sieht 
 | 2026-12-30 | zweite-gezeigt | `ed9dfe96e180` | opus (high) | 2.1.358 | 0 von 71 | 0 von 83 | 0 | bestanden | 1.49 $ | 36 s |
 | 2026-12-31 | zweite | `ed9dfe96e180` | opus (high) | 2.1.358 | 0 von 22 | 0 von 24 | 0 | bestanden | 0.49 $ | 11 s |
 | 2026-12-31 | zweite | `ed9dfe96e180` | opus (high) | 2.1.358 | 0 von 22 | 0 von 24 | 0 | bestanden | 0.21 $ | 12 s |
-| 2026-12-31 | anbieter-uebung | `487449ec6ea8` | opus (low) | 2.1.358 | 0 von 9 | 0 von 5 | 0 | bestanden | 0.32 $ | 5 s |
-| 2026-12-31 | anbieter-uebung | `487449ec6ea8` | opus (medium) | 2.1.358 | 0 von 9 | 0 von 5 | 0 | bestanden | 0.10 $ | 5 s |
-| 2026-12-31 | anbieter-uebung | `487449ec6ea8` | opus (high) | 2.1.358 | 0 von 9 | 0 von 5 | 0 | bestanden | 0.10 $ | 6 s |
-| 2026-12-31 | anbieter-uebung | `487449ec6ea8` | sonnet (medium) | 2.1.358 | 0 von 9 | 0 von 5 | 0 | bestanden | 0.16 $ | 5 s |
-| 2026-12-31 | anbieter-pruefung | `487449ec6ea8` | opus (low) | 2.1.358 | 0 von 19 | 0 von 11 | 0 | bestanden | 0.53 $ | 10 s |
-| 2026-12-31 | anbieter-pruefung | `487449ec6ea8` | opus (low) | 2.1.358 | 0 von 19 | 0 von 11 | 0 | bestanden | 0.22 $ | 10 s |
-| 2026-12-31 | anbieter-pruefung | `487449ec6ea8` | opus (medium) | 2.1.358 | 0 von 19 | 0 von 11 | 0 | bestanden | 0.22 $ | 10 s |
-| 2026-12-31 | anbieter-pruefung | `487449ec6ea8` | opus (medium) | 2.1.358 | 0 von 19 | 0 von 11 | 0 | bestanden | 0.22 $ | 10 s |
-| 2026-12-31 | anbieter-pruefung | `487449ec6ea8` | opus (high) | 2.1.358 | 0 von 19 | 0 von 11 | 0 | bestanden | 0.23 $ | 11 s |
-| 2026-12-31 | anbieter-pruefung | `487449ec6ea8` | opus (high) | 2.1.358 | 0 von 19 | 0 von 11 | 0 | bestanden | 0.23 $ | 10 s |
-| 2026-12-31 | anbieter-pruefung | `487449ec6ea8` | sonnet (medium) | 2.1.358 | 0 von 19 | 0 von 11 | 0 | bestanden | 0.27 $ | 9 s |
-| 2026-12-31 | anbieter-pruefung | `487449ec6ea8` | sonnet (medium) | 2.1.358 | 0 von 19 | 0 von 11 | 0 | bestanden | 0.11 $ | 9 s |

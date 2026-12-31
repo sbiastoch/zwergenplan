@@ -106,7 +106,7 @@ export function normalizeStadtVk(veranstaltungen: readonly Veranstaltung[], from
       sourceId: id,
       title: plainText(v.TITEL),
       ...opt("subtitle", plainText(v.UNTERTITEL)),
-      description: plainText(v.BESCHREIBUNG).slice(0, 600),
+      description: plainText(v.BESCHREIBUNG),
       ...opt("organizer", v.VERANSTALTERNAME?.trim()),
       ...opt("location", (v.ORTSNAMEKOMPLETT ?? v.ORT)?.trim()),
       ...opt("address", street ? `${street}, ${v.ORTSPLZ ?? ""} ${v.ORTSORT ?? ""}`.trim() : undefined),

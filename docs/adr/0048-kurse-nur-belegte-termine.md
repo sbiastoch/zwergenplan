@@ -77,7 +77,7 @@ Manche Kursliste nennt je Kurs nur den ersten Tag („Do. 07.01.2027, 9.00 Uhr�
 
 Anlass ist ein Einwand des Nutzers: Die Zahl 20 war willkürlich. Sie traf sieben Listen, und immer blieben dieselben hinteren Kurse ohne Termine. Bei der Ev. Familien-Bildungsstätte Oldenburg waren es 109 von 129.
 
-- **Der Lauf holt jede verlinkte Kursseite,** ohne Höchstzahl und ohne Zeitgrenze je Liste. Er hört auf, wenn er eine Minute gewartet hat, ohne dass eine kam; dann gelten die übrigen als gestört (Punkt 2). Endet dabei das Zeitbudget des Laufs, bleibt die Terminseite unverändert, und die nächste Nacht holt sie nach.
+- **Der Lauf holt jede verlinkte Kursseite,** ohne Höchstzahl und ohne Zeitgrenze je Liste. Er hört auf, wenn zwei hintereinander in die Zeitüberschreitung laufen (bis Plan 0102: nach einer Minute Warten); dann gelten die übrigen als gestört (Punkt 2). Endet dabei das Zeitbudget des Laufs, bleibt die Terminseite unverändert, und die nächste Nacht holt sie nach.
 - **Jeder Aufruf bekommt nur die Kursseiten zu seinen Zeilen.** Wohin eine gehört, sagen die Zeilen, die unter allen Kursseiten nur sie hat und die auch auf der Liste stehen, meist Kursnummer oder Titel (ein Tag oder eine Uhrzeit allein zählt nicht), dazu die Zeilen der Angebote, die sie verlinken. Ohne solche Zeile geht sie mit jedem Aufruf mit. Das gilt ebenso für den Richter (ADR 0041).
 - **Kursseiten zählen beim Aufteilen einer Liste mit,** jede wie ein Kurs einer dichten Liste, denn die Antwort wächst mit der Zahl der Kurse.
 - **Neue Eingabe-Fassung** (`INPUT_EPOCH` 4, ADR 0041): Das ID-Gate prüft je Seite das erste Ergebnis.

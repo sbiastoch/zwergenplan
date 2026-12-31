@@ -6,7 +6,7 @@
  * Der Richter bekommt je gated Einheit mit Verlusten die verlorenen alten Angebote und die neu extrahierten Events
  * und sagt je altem Angebot genau eines: `gleich` (dasselbe Angebot, die ID wandert über `keepIds` mit),
  * `fehlerhaft` oder `entfallen` (die ID darf gehen) oder `unklar` (das alte Angebot bleibt neben den neuen stehen,
- * ADR 0065). Alles, was an der Antwort nicht stimmt, wird hier zu `unklar`: Ein falsches `gleich` ließe eine ID auf ein
+ * ADR 0067). Alles, was an der Antwort nicht stimmt, wird hier zu `unklar`: Ein falsches `gleich` ließe eine ID auf ein
  * anderes Angebot zeigen (ADR 0022: lieber neu als vertauscht), ein doppeltes stört nur eine Weile.
  */
 import { z } from "zod";
@@ -71,7 +71,7 @@ export type Verdict =
   | { id: string; kind: "gleich"; index: number; start: string }
   | { id: string; kind: "fehlerhaft"; reason: string }
   | { id: string; kind: "entfallen"; reason: string }
-  /** `formal`: Der Richter hat nichts Gültiges gesagt. Das zählt nicht zur Frist eines Streits (ADR 0065) */
+  /** `formal`: Der Richter hat nichts Gültiges gesagt. Das zählt nicht zur Frist eines Streits (ADR 0067) */
   | { id: string; kind: "unklar"; reason?: string; formal?: true };
 
 const VERDICT_KINDS = ["gleich", "fehlerhaft", "entfallen", "unklar"] as const;
@@ -244,6 +244,7 @@ export function splitJudgeInput(input: JudgeInput, maxChars: number): JudgeInput
   const rows = withDetailSize(
     lines.map(({ text }, i) => ({ n: i + 1, text, shown: text })),
     placed,
+    maxChars,
   );
   const { parts } = splitRows(rows, maxChars, input.layout ?? { pageUrls: [], candidates: 0 });
   if (parts.length <= 1) return [input];

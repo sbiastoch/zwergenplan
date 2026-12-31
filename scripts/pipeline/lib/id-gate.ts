@@ -7,7 +7,7 @@
  * dem alten Stand der gated Einheiten (b) aber vorkommt. Da sich (a) und (b) nur in den gated Einheiten unterscheiden,
  * verursacht immer eine von ihnen den Verlust. Gerichtet wird die Einheit, aus der das Angebot in (b) stammt; ist sie
  * nicht gated (über `mergeParts` vereinigt), gibt es dort heute nichts zu urteilen, und das Angebot wird strittig
- * (`crossUnit`, ADR 0065).
+ * (`crossUnit`, ADR 0067).
  */
 import type { MergedAnbieter } from "../../../src/domain/found-venues.ts";
 import type { Offer, OffersFile } from "../../../src/domain/schema.ts";
@@ -161,7 +161,7 @@ export function expiredOf(
  * Anbieter, ähnlicher Titel, gemeinsamer Beginn mit einem Angebot, dessen ID im Vorstand steht und nicht verloren ist);
  * es ist kein zulässiges Ziel für `gleich` (Review N2-2, M2).
  *
- * Mit `dispute` geht es um strittige Angebote (ADR 0065): Was erst seit dem Streit dasteht, darf seine ID an das ältere
+ * Mit `dispute` geht es um strittige Angebote (ADR 0067): Was erst seit dem Streit dasteht, darf seine ID an das ältere
  * verlieren. Vergeben ist nur, was es davor schon gab; bei Einzelterminen zählt das je Termin.
  */
 export function judgeInputOf(o: {
@@ -225,7 +225,7 @@ function carriesAt(offer: Offer, event: RawEvent, starts: readonly string[]): bo
 }
 
 /**
- * Angebote, die seit dem Streit an diesem Beginn des Events stehen: Sie weichen, wenn es das alte ist (ADR 0065).
+ * Angebote, die seit dem Streit an diesem Beginn des Events stehen: Sie weichen, wenn es das alte ist (ADR 0067).
  * Parallele Gruppen am selben Ort heißen oft ähnlich, deshalb zählt der gleiche Titel vor dem ähnlichen. Heißt keins
  * gleich (die Fassung einer anderen Seite trägt es), muss es das einzige sein. Sonst weicht keins, und das `gleich` gilt
  * nicht (`settleUnions`)

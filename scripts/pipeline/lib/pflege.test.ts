@@ -3,25 +3,27 @@ import { shortId } from "../../../src/domain/ids.ts";
 import type { Anbieter, Provider } from "../../../src/domain/schema.ts";
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
 import { neighborIds, termineHints } from "./admission-input.ts";
-import type { Seite } from "./discover-state.ts";
+import type { DiscoverState, Seite } from "./discover-state.ts";
 import {
   careOrder,
   comparisonRaws,
   durableUnitIds,
+  explorationAfter,
+  fitSummary,
   inRest,
   type Judged,
   listPages,
-  livingAutoPages,
   markVerworfen,
   nextState,
+  openExploration,
   outcomeOf,
-  PflegeLauf,
   pflegeAmpel,
   pflegeIssue,
   pflegeReport,
   pflegeStateMessage,
   programmeCommitMessage,
   rejectedUrls,
+  resumeOf,
   simulateNight,
   standOf,
   withCandidate,
@@ -275,35 +277,40 @@ describe("Stand, Nachbarn, Hinweise", () => {
 });
 
 describe("Reihenfolge und Ruhezeit (E4, E5)", () => {
-  it("dauerhaft vor gepflegt, nie gepflegt vorn, bei Gleichstand nach ID", () => {
+  it("dauerhaft vor gepflegt, nie gepflegt vorn, bei Gleichstand Angefangenes, dann nach ID", () => {
+    const provider = (id: string, over = {}) => ({ id, isUnfinished: false, durable: false, ...over });
     const order = careOrder(
       [
-        { id: "d", durable: false },
-        { id: "c", durable: false },
-        { id: "b", durable: true },
-        { id: "a", durable: false },
-        { id: "e", durable: false },
+        provider("d"),
+        provider("c"),
+        provider("b", { durable: true }),
+        provider("a"),
+        provider("e"),
+        provider("f", { isUnfinished: true }),
+        provider("g"),
       ],
       [
         { anbieter: "a", datum: "2026-10-01" },
         { anbieter: "b", datum: "2026-10-05" },
         { anbieter: "e", datum: "2026-09-01" },
+        { anbieter: "f", datum: "2026-10-01" },
+        { anbieter: "g", datum: "2026-09-30" },
       ],
     );
-    expect(order).toEqual(["b", "c", "d", "e", "a"]);
+    expect(order).toEqual(["b", "c", "d", "e", "g", "f", "a"]);
   });
 
   it("drei Läufe mit Budget für je zwei von sechs Anbietern: jeder ist einmal dran", () => {
     const ids = ["a", "b", "c", "d", "e", "f"];
-    let state: { seiten: Seite[]; gepflegt: Array<{ anbieter: string; datum: string }> } = { seiten: [], gepflegt: [] };
+    let state: Pick<DiscoverState, "seiten" | "gepflegt" | "erkundung"> = { seiten: [], gepflegt: [], erkundung: [] };
     const seen: string[] = [];
     ["2026-10-07", "2026-10-14", "2026-10-21"].forEach((day) => {
       const done = careOrder(
-        ids.map((id) => ({ id, durable: false })),
+        ids.map((id) => ({ id, isUnfinished: false, durable: false })),
         state.gepflegt,
       ).slice(0, 2);
       seen.push(...done);
-      state = nextState(state, { cared: done, checked: [], seen: new Map(), today: day });
+      state = nextState(state, { cared: done, unfinished: [], checked: [], seen: new Map(), today: day });
     });
     expect(seen.sort()).toEqual(ids);
   });
@@ -340,9 +347,10 @@ describe("Reihenfolge und Ruhezeit (E4, E5)", () => {
     ];
     const checked = [seite({ url: URL_C, geprueft: TODAY, ergebnis: "ohne-ertrag" })];
     const next = nextState(
-      { seiten: old, gepflegt: [{ anbieter: P, datum: "2026-07-01" }] },
+      { seiten: old, gepflegt: [{ anbieter: P, datum: "2026-07-01" }], erkundung: [] },
       {
         cared: [P],
+        unfinished: [],
         checked,
         seen: new Map([[P, new Set(["https://example.org/familientreff/gesehen"])]]),
         today: TODAY,
@@ -402,7 +410,8 @@ describe("pflegeReport (E5)", () => {
           fetches: 3,
           startAbrufe: 1,
           gesperrt: ["https://example.org/x"],
-          crawlDelay: ["https://langsam.example.org/ (60 s)"],
+          offen: 12,
+          beendet: ["langsam.example.org: HTTP 429"],
           kandidaten: [],
         },
       ],
@@ -416,28 +425,13 @@ describe("pflegeReport (E5)", () => {
     // fremder Text einzeilig und ohne Erwähnung
     expect(md).toContain("Babymassage (at)team am Freitag");
     expect(md).toContain("robots.txt gesperrt: https://example.org/x");
-    expect(md).toContain("- Crawl-delay, nicht abgerufen: https://langsam.example.org/ (60 s)");
-  });
-});
-
-describe("PflegeLauf: crawlDelay (Plan 0063, E6; Review, Minor 3)", () => {
-  const lauf = (anbieter: Record<string, unknown>) => ({
-    datum: "2026-12-16",
-    modell: "m",
-    dauerMin: 1,
-    kosten: { aufrufe: 0, usd: 0 },
-    anbieter: [{ id: "a", fetches: 0, startAbrufe: 0, gesperrt: [], kandidaten: [], seiten: [], ...anbieter }],
-  });
-  it("optional: alte Läufe ohne das Feld parsen, neue mit", () => {
-    expect(PflegeLauf.safeParse(lauf({})).success).toBe(true);
-    expect(PflegeLauf.parse(lauf({ crawlDelay: ["https://x.de/ (60 s)"] })).anbieter[0]?.crawlDelay).toEqual([
-      "https://x.de/ (60 s)",
-    ]);
+    expect(md).toContain("- keine weiteren Anfragen an langsam.example.org: HTTP 429");
+    expect(md).toContain("- noch 12 Adressen offen");
   });
 });
 
 describe("pflegeReport live (S2)", () => {
-  it("Überschrift „Angehängt“, Hinweise je Anbieter und je Lauf (G3)", () => {
+  it("Überschrift „Angehängt“, Hinweise zum Lauf", () => {
     const md = pflegeReport({
       date: TODAY,
       modus: "live",
@@ -445,13 +439,116 @@ describe("pflegeReport live (S2)", () => {
       dauerMin: 1,
       abort: undefined,
       kosten: "–",
-      hinweise: ["G3: höchstens 20 Seiten je Lauf erreicht, übrige Anbieter im nächsten Lauf"],
-      rows: [{ id: P, fetches: 1, startAbrufe: 1, gesperrt: [], kandidaten: [], hinweise: ["G3: höchstens 3 Seiten"] }],
+      hinweise: ["2 Websites noch nicht zu Ende erkundet"],
+      rows: [{ id: P, fetches: 1, startAbrufe: 1, gesperrt: [], kandidaten: [] }],
     });
     expect(md).toContain("# Pflege 2026-10-06 (live)");
     expect(md).toContain("## Angehängt (0)");
-    expect(md).toContain("- G3: höchstens 20 Seiten je Lauf erreicht");
-    expect(md).toContain("- G3: höchstens 3 Seiten");
+    expect(md).toContain("- 2 Websites noch nicht zu Ende erkundet");
+  });
+});
+
+describe("Angefangene Erkundung (Plan 0102, E3)", () => {
+  const leftOver = (over: Partial<Parameters<typeof explorationAfter>[0]> = {}) =>
+    explorationAfter({
+      before: undefined,
+      anbieter: P,
+      crawl: { open: [{ url: URL_B, score: 3 }], visited: ["https://example.org/a"], pages: [] },
+      overviews: ["https://example.org/kurse"],
+      unproven: [URL_C],
+      failed: [],
+      today: TODAY,
+      ...over,
+    });
+
+  it("merkt sich Kandidaten ohne Beweis vor dem übrigen Offenen und fügt Besuchtes dem Früheren hinzu", () => {
+    const first = leftOver();
+    expect(first).toMatchObject({
+      anbieter: P,
+      seit: TODAY,
+      offen: [
+        { url: URL_C, score: 99 },
+        { url: "https://example.org/kurse", score: 98 },
+        { url: URL_B, score: 3 },
+      ],
+    });
+    const second = leftOver({
+      before: first,
+      crawl: {
+        open: [{ url: URL_B, score: 3 }],
+        visited: ["https://example.org/a", "https://example.org/b"],
+        pages: [],
+      },
+      overviews: [],
+      unproven: [],
+      failed: [URL_A],
+      today: "2026-10-13",
+    });
+    expect(second?.seit).toBe(TODAY);
+    // die Übersicht holt jede Fortsetzung wieder, ein neuer Kurs stünde dort
+    expect(second?.offen.map((x) => x.url)).toEqual([URL_A, "https://example.org/kurse", URL_B]);
+    expect(second?.besucht).toHaveLength(16);
+    if (!second) throw new Error("fehlt");
+    const { isVisited, open } = resumeOf(second);
+    expect(open).toEqual(second.offen);
+    expect(["a", "b", "c"].map((x) => isVisited(`https://example.org/${x}`))).toEqual([true, true, false]);
+  });
+
+  it("ein Kandidat ohne Beweis, der heute nur vorübergehend nicht kam, wartet weiter", () => {
+    const before = leftOver();
+    const failed = (more: object) => [
+      { url: URL_C, depth: 1, result: { ok: false as const, url: URL_C, reason: "weg", cost: 1, ...more } },
+    ];
+    const rest = { before, unproven: [], overviews: [] };
+    const crawl = { open: [{ url: URL_B, score: 3 }], visited: [URL_C] };
+    const temporary = leftOver({ ...rest, crawl: { ...crawl, pages: failed({ isTemporary: true }) } });
+    expect(temporary?.offen[0]).toEqual({ url: URL_C, score: 99 });
+    expect(leftOver({ ...rest, crawl: { ...crawl, open: [], pages: failed({ isTemporary: true }) } })).toMatchObject({
+      offen: [{ url: URL_C, score: 99 }],
+      besucht: "",
+    });
+    const gone = leftOver({ ...rest, crawl: { ...crawl, pages: failed({}) } });
+    expect(gone?.offen.map((x) => x.url)).not.toContain(URL_C);
+  });
+
+  it("kam der Lauf überall hin, beginnt der nächste von vorn, auch wenn ein Beweis scheiterte", () => {
+    expect(leftOver({ crawl: { open: [], visited: [], pages: [] }, unproven: [], failed: [URL_C] })).toBeUndefined();
+  });
+
+  it("ist die Website zu Ende gelesen und fehlen nur Beweise, kommen sie zuerst, und sonst beginnt er von vorn", () => {
+    const e = leftOver({
+      before: leftOver(),
+      crawl: { open: [], visited: ["https://example.org/a"], pages: [] },
+      today: "2026-10-13",
+    });
+    // die acht Wochen zählen weiter, sonst liefe ein Kandidat, der nie mehr kommt, nicht ab
+    expect(e).toEqual({ anbieter: P, seit: TODAY, offen: [{ url: URL_C, score: 99 }], besucht: "" });
+  });
+
+  it("gilt acht Wochen; ein gepflegter Anbieter ohne neuen Eintrag verliert ihn", () => {
+    const e = leftOver();
+    if (!e) throw new Error("fehlt");
+    const state = { seiten: [], gepflegt: [], erkundung: [e] };
+    expect(openExploration(state, P, "2026-11-30")).toEqual(e);
+    expect(openExploration(state, P, "2026-12-01")).toBeUndefined();
+    expect(openExploration(state, "andere", TODAY)).toBeUndefined();
+    const next = (cared: string[], today: string) =>
+      nextState(state, { cared, unfinished: [], checked: [], seen: new Map(), today }).erkundung;
+    expect([next([], TODAY), next([], "2026-12-01"), next([P], TODAY)]).toEqual([[e], [], []]);
+    // nicht dran, weil der Host schon beendet war: ein Eintrag, der neue
+    const renewed = { ...e, offen: [{ url: URL_C, score: 99 }] };
+    const run = { cared: [], unfinished: [renewed], checked: [], seen: new Map(), today: TODAY };
+    expect(nextState(state, run).erkundung).toEqual([renewed]);
+  });
+});
+
+describe("fitSummary", () => {
+  it("kürzt nur, was GitHub verwürfe, am Zeilenende", () => {
+    expect(fitSummary("- kurz\n")).toBe("- kurz\n");
+    const line = "- robots.txt gesperrt: https://example.org/für/1\n";
+    const md = fitSummary(line.repeat(30_000));
+    expect(Buffer.byteLength(md)).toBeLessThan(1024 * 1024);
+    expect(md).toMatch(/\/für\/1\n\nHier gekürzt, der ganze Bericht steht im Artefakt des Laufs\.\n$/);
   });
 });
 
@@ -459,8 +556,8 @@ describe("pflegeAmpel (Plan 0098, P5)", () => {
   const ampel = (abort: string | undefined, datum = "2026-09-15") =>
     pflegeAmpel({ abort, participants: ["a", "neu"], gepflegt: [{ anbieter: "a", datum }], today: TODAY });
 
-  it("zu wenig Zeit ist in Ordnung, solange jeder in den letzten 21 Tagen dran war", () => {
-    for (const abort of ["zeit", "aufrufe", "tokens"]) {
+  it("zu wenig Zeit oder Kontingent ist in Ordnung, solange jeder in den letzten 21 Tagen dran war", () => {
+    for (const abort of ["zeit", "limit"]) {
       expect(ampel(abort)).toBe("gruen");
       expect(ampel(abort, "2026-09-14")).toBe("rot");
     }
@@ -472,7 +569,7 @@ describe("pflegeAmpel (Plan 0098, P5)", () => {
     expect(ampel(undefined, "2026-09-14")).toBe("rot");
   });
   it("jedes andere vorzeitige Ende ist rot", () => {
-    for (const abort of ["abgebrochen", "auth", "limit"]) expect(ampel(abort)).toBe("rot");
+    for (const abort of ["abgebrochen", "auth"]) expect(ampel(abort)).toBe("rot");
   });
 });
 
@@ -541,6 +638,26 @@ describe("Commit-Text und Issue „Pflege“ (E3, E5, G4)", () => {
     );
   });
 
+  it("200 Seiten passen in ein Issue: Was nicht mehr hineingeht, zählt es", () => {
+    const urteile = Array.from({ length: 5 }, () => ({
+      title: "Krabbelgruppe",
+      kind: "neu" as const,
+      reason: "x".repeat(150),
+    }));
+    const pages = Array.from({ length: 200 }, (_, i) => ({
+      page: page(`${URL_C}/${i}`),
+      neu: [],
+      hinweise: [],
+      urteile,
+    }));
+    const long = programmeCommitMessage({ id: P, pages, ersatz: [] });
+    const issue = pflegeIssue([{ sha: "abc", message: long }], { repoUrl: "https://github.com/o/r", date: TODAY });
+    expect(issue?.title).toContain("200 Seiten");
+    expect(issue?.body.length).toBeLessThan(65_536);
+    const listed = issue?.body.match(/^- \[/gm)?.length ?? 0;
+    expect(issue?.body).toContain(`- und ${200 - listed} weitere, siehe Commits`);
+  });
+
   it("Webtext im Issue: Zeilenumbruch und @ auch dann entschärft, wenn der Commit-Text sie trüge", () => {
     const forged = `data: Programmseite für ${P} (1)\n\nSeite: ${URL_C} (html)\nNeu: „x @boss“ ab 09.10.2026`;
     const body = pflegeIssue([{ sha: "a", message: forged }], { repoUrl: "r", date: TODAY })?.body ?? "";
@@ -558,26 +675,20 @@ describe("markVerworfen (katalog-budget, E3)", () => {
       ergebnis: "anhaengen",
       stand: "s",
     });
-    const state = { seiten: [seite(URL_C), seite(URL_B), seite(URL_C, "musikschule-beispiel")] };
+    const erkundung = [{ anbieter: P, seit: TODAY, offen: [{ url: URL_B, score: 1 }], besucht: "" }];
+    const state = { seiten: [seite(URL_C), seite(URL_B), seite(URL_C, "musikschule-beispiel")], erkundung };
+    const again = markVerworfen(state, { seiten: [{ anbieter: P, url: URL_C }], ergebnis: "fehler", grund: "Build" });
+    expect(again.erkundung[0]?.offen.map((x) => x.url)).toEqual([URL_C, URL_B]);
     const out = markVerworfen(state, {
       seiten: [{ anbieter: P, url: `${URL_C}?utm_source=x` }],
       ergebnis: "budget",
       grund: "Budget: Daten (site.json) über 250 kB",
     });
+    expect(out.erkundung).toEqual(erkundung);
     expect(out.seiten.map((x) => [x.url, x.anbieter, x.ergebnis, x.grund])).toEqual([
       [URL_C, P, "budget", "Budget: Daten (site.json) über 250 kB"],
       [URL_B, P, "anhaengen", undefined],
       [URL_C, "musikschule-beispiel", "anhaengen", undefined],
     ]);
   });
-});
-
-it("livingAutoPages zählt, was etwas zeigt oder noch neu ist: Tote Seiten nehmen keiner neuen den Platz", () => {
-  const auto = (url: string, on: string) => ({ url, kind: "html" as const, use: "termine" as const, auto: on });
-  const old = auto("https://example.org/alt", "2026-01-01");
-  const fresh = auto("https://example.org/neu", "2026-10-01");
-  expect(livingAutoPages({ programme: [{ ...old, auto: undefined }, old, fresh] }, undefined, "2026-10-14")).toBe(1);
-  // was mit einem selbst aufgenommenen Anbieter kam, hat niemand angehängt
-  const adopted = [auto("https://example.org/a", "2026-09-30"), auto("https://example.org/b", "2026-09-30"), fresh];
-  expect(livingAutoPages({ programme: adopted }, undefined, "2026-10-14")).toBe(1);
 });

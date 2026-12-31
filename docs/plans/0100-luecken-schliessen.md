@@ -131,7 +131,7 @@ Drei Entscheidungen tragen den Plan:
 - **Alle neuen Felder von `ProviderRaw` reicht der Code ausdrücklich durch:** `added`, `asked`, `factPages`, `pageSearch` und `disputed`. `refreshProvider` (`io/refresh.ts`) schreibt die Datei jede Nacht aus einer festen Liste von Feldern neu; `heldBack` und `revertAll` ebenso prüfen. Ein Test je Feld: Folgelesung, stille Nacht, gehaltene Einheit.
 - **Gefundene Seiten stehen in `data/raw`, nicht im Katalog.** Vorbild sind die gefundenen Orte (`places`, ADR 0052). Eine Seite im Katalog änderte den Auszug und läse alle Seiten des Anbieters neu. Außerdem pflegt der Zeitplan der Pflege nur `vgn`, der Nachtlauf dagegen läuft in allen Netzen.
 
-**Abgrenzung zu Plan 0098:** Hier werden Seiten gesucht, die Angaben zu bekannten Angeboten ergänzen. Terminseiten mit neuen Angeboten und Ersatz für tote Seiten bleiben dort. Das `verdict` am Event rührt dieser Plan nicht an. Umgesetzt wird seit dem 2026-12-31 auf dem Branch von Plan 0098, Etappe 3 (Entscheidung des Nutzers). Nach `main` geht dieser Plan erst nach ihr, denn beide ändern `io/nightly.ts`, `cli.ts`, `lib/cost.ts`, `lib/verdicts.ts` und `lib/watch.ts`.
+**Abgrenzung zu Plan 0098:** Hier werden Seiten gesucht, die Angaben zu bekannten Angeboten ergänzen. Terminseiten mit neuen Angeboten und Ersatz für tote Seiten bleiben dort. Das `verdict` am Event rührt dieser Plan nicht an. Gebaut wurde er auf dem Branch von Plan 0098, Etappe 3. Nach `main` geht er vor ihr und ohne sie (Entscheidung des Nutzers vom 2026-12-31). Etappe 3 mergt `main` danach ein; gemeinsam sind `io/nightly.ts`, `io/admission-step.ts`, `cli.ts`, `lib/cost.ts` und `lib/watch.ts`.
 
 **Reihenfolge der Umsetzung:** Etappe 1, dann 3, dann 2, denn die Suche benutzt die Nachfrage. Etappe 4 ist unabhängig und darf auch zuerst kommen. Jede Etappe geht einzeln live.
 
@@ -159,12 +159,12 @@ Je Nacht und Netz höchstens **fünf Anbieter**, zuerst die mit den meisten Lüc
 
 ### S2 – Suchen
 
-1. Der Code holt die Startseiten: `url`, die Wurzel der Website und alle Seiten aus `programme`, auch `use: info`. Daraus sammelt er höchstens 400 Links mit Linktext und Fundort.
-2. Erlaubt sind nur Adressen im Bereich des Anbieters und nach robots.txt. Den Bereich bestimmen `crawlScope` und `inScope`. Sie stehen in `lib/site-crawl.ts`, das der Nachtlauf nicht erreichen darf (Regel `nightly-not-pflege` in `.dependency-cruiser.cjs`), und ziehen deshalb samt ihren Helfern in ein reines Modul `lib/site-scope.ts` um. Die Regel bleibt; ihr Kommentar und `docs/architecture.md` sagen dann, dass nur der Bereich geteilt ist. Abgerufen wird über `io/http.ts` und `io/browser.ts` aus einem neuen `io/fact-pages.ts`, nicht über `io/site-crawl.ts`. `Crawl-delay` gilt wie beim Seitenfinder: Hosts über 10 s werden nicht durchsucht (ADR 0033, Nachtrag 4). Fremde Hosts gehören nicht dazu, auch kein Buchungssystem, das sich mehrere Anbieter teilen (edoobox). Ausgeschlossen sind Login, Warenkorb, Impressum, Datenschutz, Feeds und Bilder. `neverVisit` ist dafür zu streng und die Rangfolge der Pflege ungeeignet: Beide kennen Preisseiten nicht als Ziel.
-3. **Opus (`low`)** bekommt die Lücken mit Titel und die Links und wählt bis zu sechs Adressen aus. Der Code nimmt nur, was in der Liste steht, und holt sie, auch PDF.
+1. Der Code holt die Startseiten: `url`, die Wurzel der Website und alle Seiten aus `programme`, auch `use: info`. Daraus sammelt er alle Links mit Linktext und Fundort, die vielversprechendsten zuerst.
+2. Erlaubt sind nur Adressen im Bereich des Anbieters und nach robots.txt. Den Bereich bestimmen `crawlScope` und `inScope`. Sie stehen in `lib/site-crawl.ts`, das der Nachtlauf nicht erreichen darf (Regel `nightly-not-pflege` in `.dependency-cruiser.cjs`), und ziehen deshalb samt ihren Helfern in ein reines Modul `lib/site-scope.ts` um. Die Regel bleibt; ihr Kommentar und `docs/architecture.md` sagen dann, dass nur der Bereich geteilt ist. Abgerufen wird über `io/http.ts` und `io/browser.ts` aus einem neuen `io/fact-pages.ts`, nicht über `io/site-crawl.ts`. Einen `Crawl-delay` wartet die Suche ab, wie lang er auch ist, bis zur Frist des Laufs (ADR 0063, Punkt 5). Fremde Hosts gehören nicht dazu, auch kein Buchungssystem, das sich mehrere Anbieter teilen (edoobox). Ausgeschlossen sind Login, Warenkorb, Impressum, Datenschutz, Feeds und Bilder. `neverVisit` ist dafür zu streng und die Rangfolge der Pflege ungeeignet: Beide kennen Preisseiten nicht als Ziel.
+3. **Opus (`low`)** bekommt die Lücken mit Titel und die Links und wählt bis zu sechs Adressen aus; bei mehr als 400 Links in mehreren Fragen, bis nichts mehr fehlt. Der Code nimmt nur, was in der Liste steht, und holt sie, auch PDF.
 4. Einmal darf es mit den Links dieser Seiten weitergehen, wieder bis zu sechs. Die Beitragsordnung des SC Potsdam liegt zwei Klicks tief.
 
-Mehr als 12 Abrufe neben den Startseiten macht die Suche je Anbieter nicht.
+Feste Grenzen, die still etwas weglassen, hat die Suche nicht (ADR 0063); was bleibt und warum, steht in ADR 0065, Punkt 7.
 
 ### S3 – Belegen
 
@@ -194,7 +194,7 @@ Mitgliedsbeiträge, das häufigste Ziel der Suche, regelt N7.
 | Ergebnis | nächster Versuch |
 |---|---|
 | `gefunden` oder `nirgends` | nach 56 Tagen |
-| `gesperrt` (robots.txt, 403, `Crawl-delay` über 10 s) | nach 56 Tagen |
+| `gesperrt` (robots.txt, 403; einen `Crawl-delay` wartet der Lauf ab, ADR 0063) | nach 56 Tagen |
 | `fehler` (Technik, Bremse, Zeit) | nächste Nacht, nach drei Fehlern in 28 Tagen |
 
 ### Tests
@@ -211,11 +211,11 @@ Auswahl der Anbieter; eine Adresse, die nicht in der Liste stand; Bereich und ro
 
 - **Punkt 1:** Bei 15 von 16 Anbietern aus Anhang B fand die Suche die richtige Seite.
 - **Punkt 2:** Zwei Trockenläufe nacheinander, im zweiten durfte die Suche je Netz bis zu 50 Anbieter statt fünf nehmen (zusammen 96). Sie ergänzten 139 Angaben: 30 aus den schon bekannten Seiten, 109 mit der Suche. Ohne Preis sind danach in Nürnberg und Fürth 116 von 337 Angeboten, in Düsseldorf 84 statt 141 von 678, in Potsdam 0 statt 16 von 100, in Oldenburg 18 statt 23 von 125. 60 der 139 prüfte ein eigener Agent (Opus, `high`), der die Werte nicht kannte, höchstens zwei je Anbieter und Wert. 54 fand er auf den Websites, bei 6 sperrten sie ihn; deren Belege stehen im Text, den der eigene Abruf bekommt. **Keiner der 60 Werte ist eindeutig falsch, drei sind ungenau oder strittig:** ein Paketpreis ohne den Einzelpreis (dance maxX), ein Alter ab 0 statt ab der 6. Lebenswoche (DRK) und eins ab 3 Monaten, wo ein Wochenplan von 2024 ab 1 Jahr sagt (SOS Kinderdorf). Zählt man alle drei als falsch, sind es genau 5 %. Den Vergleich hat die umsetzende Session gemacht, nicht der Prüfer.
-- **Bremsen:** auf das Doppelte des Gemessenen gesetzt (`lib/cost.ts`).
+- **Bremsen:** weit über dem Gemessenen (`lib/cost.ts`), sie halten nur eine Schleife auf (ADR 0063).
 
 ## Etappe 3 – Gezielt nachfragen
 
-**Stand 2026-12-31:** N1 bis N5 und N7 sind umgesetzt (ADR 0064), die Freigabe ist bestanden (unten). N6 ist gestrichen. Abweichungen vom Plan: Eine Antwort nur mit Unter- oder Obergrenze gilt, die fehlende ist 0 oder 36. Einen Geburtszeitraum rechnet der Code selbst aus, statt die Antwort zu prüfen. Neben einem Preis für Mitglieder gilt nur der für Nichtmitglieder. Bei Plätzen genügt eine einzelne Zeile, die Kurs und Stand nennt. Kursnummern vergleicht der Code nicht, denn Angebote tragen keine; dafür lehnt er Zeilen mit dem Titel eines anderen Angebots ab. Die Bestätigung durch Opus `low` aus S3 gilt schon hier, für jede Angabe: Der Architektur-Review fand Fragen des Sinns, die Wortlisten nicht lösen (Probestunde, Nachbargruppe). Eine Belegseite, die 14 Tage fehlt, zählt wie ein verschwundener Beleg. `asked` steht je Angabe statt je Angebot. Eine Antwort ohne Beleg nimmt eine Ergänzung erst nach der dritten Nacht zurück. Die gültige Anleitung steht in `scripts/pipeline/prompt/gaps.md`, Anhang A ist ihr Ausgangsstand.
+**Stand 2026-12-31:** N1 bis N5 und N7 sind umgesetzt (ADR 0065), die Freigabe ist bestanden (unten). N6 ist gestrichen. Abweichungen vom Plan: Eine Antwort nur mit Unter- oder Obergrenze gilt, die fehlende ist 0 oder 36. Einen Geburtszeitraum rechnet der Code selbst aus, statt die Antwort zu prüfen. Neben einem Preis für Mitglieder gilt nur der für Nichtmitglieder. Bei Plätzen genügt eine einzelne Zeile, die Kurs und Stand nennt. Kursnummern vergleicht der Code nicht, denn Angebote tragen keine; dafür lehnt er Zeilen mit dem Titel eines anderen Angebots ab. Die Bestätigung durch Opus `low` aus S3 gilt schon hier, für jede Angabe: Der Architektur-Review fand Fragen des Sinns, die Wortlisten nicht lösen (Probestunde, Nachbargruppe). Eine Belegseite, die 14 Tage fehlt, zählt wie ein verschwundener Beleg. `asked` steht je Angabe statt je Angebot. Eine Antwort ohne Beleg nimmt eine Ergänzung erst nach der dritten Nacht zurück. Die gültige Anleitung steht in `scripts/pipeline/prompt/gaps.md`, Anhang A ist ihr Ausgangsstand.
 
 ### N1 – Wer gefragt wird
 
@@ -294,7 +294,7 @@ Dazu `asked` aus N1. Einträge zu IDs, die weder im Stand noch in der Ruhe stehe
 
 ### N5 – Grenzen und sichere Vorgabe
 
-- Eigene Bremsen in `lib/cost.ts`, nach dem ersten Trockenlauf auf das Doppelte des Gemessenen gesetzt. Neue Werte von `step` in `CallRecord`: `gaps` (Nachfrage), `pages` (Suche) und `pages-check` (Bestätigung). Alle drei stehen in `LIMITED` mit eigener Bremse, sonst zählten sie gegen `NIGHT_BRAKES`.
+- Eigene Bremsen in `lib/cost.ts`, weit über dem Gemessenen. Neue Werte von `step` in `CallRecord`: `gaps` (Nachfrage), `gaps-pages` (Suche) und `gaps-check` (Bestätigung). Alle drei stehen in `LIMITED` mit eigener Bremse, sonst zählten sie gegen `NIGHT_BRAKES`.
 - Der Schritt läuft nur bis zum Zeitbudget des Laufs. Reicht es nicht, bleibt alles wie gestern (ohne ungeprüfte Plätze), und die nächste Nacht macht weiter.
 - Ein Fehler im Schritt darf den Lauf nicht kippen: Dann baut der Lauf mit den alten Ergänzungen.
 - Die Umgebungsvariable `LUECKEN=aus` überspringt Suche und Nachfrage.
@@ -345,7 +345,7 @@ Entscheidung des Nutzers (2026-12-31): Verlangt die Teilnahme eine Mitgliedschaf
 
 ## Etappe 4 – ID-Gate je Angebot
 
-**Stand 2026-12-31:** umgesetzt (ADR 0065), beide Punkte der Freigabe sind bestanden.
+**Stand 2026-12-31:** umgesetzt (ADR 0067), beide Punkte der Freigabe sind bestanden.
 
 | Nachspielen, Richter immer `unklar` | Nächte | neu strittig | höchstens zugleich | letzte Nacht |
 |---|---|---|---|---|
@@ -413,7 +413,7 @@ Der letzte Fall ist neu im Gate: Es arbeitet heute nur, wenn eine Einheit ein ne
 
 **Frist** (Entscheidung des Nutzers, 2026-12-31): Sagt der Richter noch dreimal `unklar` (Tage 7, 35 und 63, das erste Urteil zählt nicht), geht das alte Angebot samt ID. Ohne Frist stünde eine laufende Reihe bis zu zwölf Monate doppelt da.
 
-- Das ist eine bewusste Ausnahme von der harten Regel aus ADR 0041 und von ADR 0062, Punkte 3 und 4. ADR 0065 nennt die Entscheidung und ändert beide an dieser Stelle.
+- Das ist eine bewusste Ausnahme von der harten Regel aus ADR 0041 und von ADR 0062, Punkte 3 und 4. ADR 0067 nennt die Entscheidung und ändert beide an dieser Stelle.
 - **Was zählt:** jede inhaltliche Antwort, die nichts entscheidet. Das ist ein vom Modell gesagtes `unklar`, aber auch ein `gleich` auf ein Ziel, das schon vergeben oder doppelt beansprucht ist; sonst hinge das Ende an der Wortwahl. Bei geteilten Seiten genügt ein Teil, der es sagt.
 - **Was nicht zählt:** eine fehlende oder ungültige Antwort und ein ausgefallener Richter. `Verdict` kennzeichnet das mit `formal`, heute wird beides zu `unklar` (`checkVerdict` in `lib/judge.ts`). Der nächste Versuch kommt dann in der nächsten Nacht.
 - Danach steht das Angebot wie jedes weggefallene noch in der Ruhe (`updateResting`) und bekommt seine ID zurück, wenn es wieder auftaucht. Auch hier gilt der ganze Horizont statt 112 Tagen (G1). Der Bericht der Nacht nennt jeden Ablauf.
@@ -451,7 +451,7 @@ Gegenwerte, keine Ausgaben; knapp ist das Nutzungsfenster.
 
 - **Nachfrage:** 59 Anbieter kosteten zusammen 0,24 $ mit Haiku. Für 99 Anbieter sind es einmalig rund 0,40 $, danach etwa ein Zehntel je Nacht.
 - **Suche:** höchstens fünf Anbieter je Netz und Nacht mit je ein bis zwei kurzen Aufrufen von Opus. Die fünf teuersten der Messung brauchten zusammen 10 Aufrufe und 317.000 Tokens.
-- **Abrufe:** höchstens zehn `factPages` je Anbieter. Wie viel Zeit das kostet, zeigt der Trockenlauf; über 15 Minuten je Netz wird nur jede zweite Nacht geholt, was allein Preis oder Alter belegt.
+- **Abrufe:** höchstens zehn `factPages` je Anbieter. Dafür gilt ein Viertel der Restzeit des Laufs (`FACTS_SHARE`), damit ein Host mit langen Pausen die Nachfrage nicht aufhält. Hosts mit großem Abstand laufen neben den übrigen.
 - **Gate:** weniger Aufrufe als heute, denn eine gehaltene Seite liest niemand mehr neu.
 
 ## Risiken
@@ -467,13 +467,13 @@ Gegenwerte, keine Ausgaben; knapp ist das Nutzungsfenster.
 
 ## ADRs und Doku
 
-- **ADR 0064** (Etappen 2 und 3; 0063 ist für Plan 0098, Etappe 3 vergeben): Ergänzungen neben der Lesung, `factPages`, das Feld `membershipFee`. Es ändert
+- **ADR 0065** (Etappen 2 und 3): Ergänzungen neben der Lesung, `factPages`, das Feld `membershipFee`. Es ändert
   - ADR 0049: „Ein Fehler der ersten Lesung bleibt“ gilt nicht mehr für fehlende Angaben;
   - ADR 0026, Nachtrag zu Punkt 2: Der Nachtlauf folgt jetzt auch Links zu Preis- und Beitragsseiten;
   - ADR 0033, Punkt 3: `data/raw/<id>.json` schreibt nicht mehr nur `refreshProvider`, sondern auch der Schritt „Lücken“; Punkt 4: ein zweiter Seitensucher mit eigenem Budget;
   - ADR 0046, Punkt 5: Eine zurückgenommene Ergänzung (`gone`) kommt nicht aus dem Vorstand zurück.
-- **ADR 0065** (Etappe 4): ID-Gate je Angebot. Es ändert ADR 0041, Punkte 3 bis 7, ergänzt ADR 0044 und ADR 0046 (strittige Angebote zählen in der Zuordnung wie ruhende) und hält das späte `gleich` und die Frist aus G3 fest. Wegen der Frist ändert es auch ADR 0062, Punkte 3 und 4.
-- `docs/architecture.md` („ID-Gate“, „Fundstellen“, Schichtentabelle, „Zustand je Anbieter“, „Stabile IDs“, „Fester Wortlaut“, „Laufende Kurse im Bestand“, „Nachtlauf“, „Ein Datenvertrag“, neuer Punkt „Lücken“), CLAUDE.md (Absatz „Daten“: `data/id-hinnehmen.yaml`; „Ziel“: die Frist als entschiedene Ausnahme von „Bestehendes samt ID behalten“, ADR 0065), Skill `babyevents-nuernberg`.
+- **ADR 0067** (Etappe 4): ID-Gate je Angebot. Es ändert ADR 0041, Punkte 3 bis 7, ergänzt ADR 0044 und ADR 0046 (strittige Angebote zählen in der Zuordnung wie ruhende) und hält das späte `gleich` und die Frist aus G3 fest. Wegen der Frist ändert es auch ADR 0062, Punkte 3 und 4.
+- `docs/architecture.md` („ID-Gate“, „Fundstellen“, Schichtentabelle, „Zustand je Anbieter“, „Stabile IDs“, „Fester Wortlaut“, „Laufende Kurse im Bestand“, „Nachtlauf“, „Ein Datenvertrag“, neuer Punkt „Lücken“), CLAUDE.md (Absatz „Daten“: `data/id-hinnehmen.yaml`; „Ziel“: die Frist als entschiedene Ausnahme von „Bestehendes samt ID behalten“, ADR 0067), Skill `babyevents-nuernberg`.
 - Plan 0098, Etappe 4, erste Zeile: Verweis auf diesen Plan. `docs/ideas.md`: „Halten je Angebot statt je Seite“ streichen.
 - `schema/` erzeugt `pnpm schema:export`, nie von Hand.
 
@@ -545,3 +545,5 @@ Zwei unabhängige Prüfer, beide „Überarbeiten“. Alle Blocker sind eingearb
 - **ADR-Liste** vervollständigt. Minor: Abruf und `Crawl-delay`, Archiv, gemeinsame Funktion für beide Builds, zurückgesetzte Seiten, Definition der Lücke, Wächtertext, Test der Preislänge, Datenvertrag.
 
 **Architektur-Review nach der Freigabe** (M4 und die beiden Entscheidungen des Nutzers): kein Blocker, drei Major, acht Minor, alle eingearbeitet. Der Code von M4 blieb, wie er war. Die Major betrafen den Mitgliedsbeitrag: Er steht jetzt in Etappe 3 statt 2, wird in beide Richtungen geprüft und ist auch in Kalender, Vorschau und Güteprüfung kenntlich.
+
+**Architektur-Review beim Übertragen auf `main`** (nach Plan 0102 und 0103): kein Blocker, zwei Major, acht Minor, alle eingearbeitet. Ein Host mit langem `Crawl-delay` hätte den ganzen Schritt aufgehalten; gemerkte Seiten haben jetzt eine eigene Frist, langsame Hosts eine eigene Gruppe. Die Suche ließ ab der elften Startseite, dem 401. Link, dem 41. Titel und auf sehr langen Seiten still etwas weg; das gibt es nicht mehr. Eine gestörte Startseite zählt nicht mehr als „nirgends“.

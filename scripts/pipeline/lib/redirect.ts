@@ -4,8 +4,8 @@
  * http(s) sein und darf weder ein IP-Literal noch `localhost` sein; höchstens `MAX_REDIRECTS` Sprünge. Rein.
  */
 
-/** wie `fetch` mit `redirect: "follow"` (dort 20); mehr braucht keine Programmseite */
-export const MAX_REDIRECTS = 5;
+/** wie im Browser (Fetch-Standard); eine Schleife endet schon, wenn sich eine Anfrage wiederholt (`isRepeat`) */
+export const MAX_REDIRECTS = 20;
 
 /** IP-Literale (v4 und v6) und `localhost`/`.local`: nie abrufen, auch nicht als Weiterleitungsziel */
 const INTERNAL_HOST = /^(localhost|[\d.]+|\[.*\])$|\.(local|localhost|internal|lan|home\.arpa)$/i;
@@ -47,6 +47,8 @@ export function nextHop(input: {
   location: string | null;
   method: "GET" | "POST";
   hops: number;
+  /** Ob diese Anfrage in der Kette schon einmal hinausging: Ohne Cookies kommt dann dieselbe Antwort wieder */
+  isRepeat?: (method: "GET" | "POST", url: string) => boolean;
 }): Hop {
   if (!REDIRECT.has(input.status)) return { kind: "fertig" };
   if (!input.location) return { kind: "fertig" };
@@ -61,5 +63,6 @@ export function nextHop(input: {
   if (blocked) return { kind: "fehler", reason: `Weiterleitung abgelehnt (${blocked})` };
   const keep = input.status === 307 || input.status === 308;
   const method = keep ? input.method : "GET";
+  if (input.isRepeat?.(method, target)) return { kind: "fehler", reason: `Weiterleitung im Kreis: ${target}` };
   return { kind: "weiter", url: target, method, body: keep && input.method === "POST" };
 }

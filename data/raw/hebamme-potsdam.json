@@ -8,6 +8,7 @@
      "venueId": "hebamme-potsdam",
      "title": "PEKiP-Gruppe Montag 9:20 Uhr (Babys im 1. Lebensjahr)",
      "summary": "Bewegungs- und Spielanregungen für Babys im ersten Lebensjahr sowie Austausch für Eltern. Ein Durchgang umfasst 8 Termine; die Altersgruppe je Kurszeit bitte vorab erfragen.",
+     "category": "babykurse",
      "topics": [
       "pekip"
      ],
@@ -17,7 +18,6 @@
      "price": "130 € pro Durchgang",
      "url": "https://www.hebamme-potsdam.de/kurs/pekip/",
      "sourceUrl": "https://www.hebamme-potsdam.de/kurs/pekip/",
-     "category": "babykurse",
      "age": {
       "minMonths": 0,
       "maxMonths": 12
@@ -41,6 +41,7 @@
      "venueId": "hebamme-potsdam",
      "title": "PEKiP-Gruppe Montag 10:45 Uhr (Babys im 1. Lebensjahr)",
      "summary": "Bewegungs- und Spielanregungen für Babys im ersten Lebensjahr sowie Austausch für Eltern. Ein Durchgang umfasst 8 Termine; die Altersgruppe je Kurszeit bitte vorab erfragen.",
+     "category": "babykurse",
      "topics": [
       "pekip"
      ],
@@ -50,7 +51,6 @@
      "price": "130 € pro Durchgang",
      "url": "https://www.hebamme-potsdam.de/kurs/pekip/",
      "sourceUrl": "https://www.hebamme-potsdam.de/kurs/pekip/",
-     "category": "babykurse",
      "age": {
       "minMonths": 0,
       "maxMonths": 12
@@ -74,6 +74,7 @@
      "venueId": "hebamme-potsdam",
      "title": "PEKiP-Gruppe Montag 12:15 Uhr (Babys im 1. Lebensjahr)",
      "summary": "Bewegungs- und Spielanregungen für Babys im ersten Lebensjahr sowie Austausch für Eltern. Ein Durchgang umfasst 8 Termine; die Altersgruppe je Kurszeit bitte vorab erfragen.",
+     "category": "babykurse",
      "topics": [
       "pekip"
      ],
@@ -83,7 +84,6 @@
      "price": "130 € pro Durchgang",
      "url": "https://www.hebamme-potsdam.de/kurs/pekip/",
      "sourceUrl": "https://www.hebamme-potsdam.de/kurs/pekip/",
-     "category": "babykurse",
      "age": {
       "minMonths": 0,
       "maxMonths": 12
@@ -107,6 +107,7 @@
      "venueId": "hebamme-potsdam",
      "title": "PEKiP-Gruppe Dienstag 9:30 Uhr (Babys im 1. Lebensjahr)",
      "summary": "Bewegungs- und Spielanregungen für Babys im ersten Lebensjahr sowie Austausch für Eltern. Ein Durchgang umfasst 8 Termine; die Altersgruppe je Kurszeit bitte vorab erfragen.",
+     "category": "babykurse",
      "topics": [
       "pekip"
      ],
@@ -116,7 +117,6 @@
      "price": "130 € pro Durchgang",
      "url": "https://www.hebamme-potsdam.de/kurs/pekip/",
      "sourceUrl": "https://www.hebamme-potsdam.de/kurs/pekip/",
-     "category": "babykurse",
      "age": {
       "minMonths": 0,
       "maxMonths": 12
@@ -140,6 +140,7 @@
      "venueId": "hebamme-potsdam",
      "title": "PEKiP-Gruppe Dienstag 11:00 Uhr (Babys im 1. Lebensjahr)",
      "summary": "Bewegungs- und Spielanregungen für Babys im ersten Lebensjahr sowie Austausch für Eltern. Ein Durchgang umfasst 8 Termine; die Altersgruppe je Kurszeit bitte vorab erfragen.",
+     "category": "babykurse",
      "topics": [
       "pekip"
      ],
@@ -149,7 +150,6 @@
      "price": "130 € pro Durchgang",
      "url": "https://www.hebamme-potsdam.de/kurs/pekip/",
      "sourceUrl": "https://www.hebamme-potsdam.de/kurs/pekip/",
-     "category": "babykurse",
      "age": {
       "minMonths": 0,
       "maxMonths": 12
@@ -173,6 +173,7 @@
      "venueId": "hebamme-potsdam",
      "title": "PEKiP-Gruppe Mittwoch 9:30 Uhr (Babys im 1. Lebensjahr)",
      "summary": "Bewegungs- und Spielanregungen für Babys im ersten Lebensjahr sowie Austausch für Eltern. Ein Durchgang umfasst 8 Termine; die Altersgruppe je Kurszeit bitte vorab erfragen.",
+     "category": "babykurse",
      "topics": [
       "pekip"
      ],
@@ -182,7 +183,6 @@
      "price": "130 € pro Durchgang",
      "url": "https://www.hebamme-potsdam.de/kurs/pekip/",
      "sourceUrl": "https://www.hebamme-potsdam.de/kurs/pekip/",
-     "category": "babykurse",
      "age": {
       "minMonths": 0,
       "maxMonths": 12
@@ -206,6 +206,7 @@
      "venueId": "hebamme-potsdam",
      "title": "PEKiP-Gruppe Mittwoch 11:00 Uhr (Babys im 1. Lebensjahr)",
      "summary": "Bewegungs- und Spielanregungen für Babys im ersten Lebensjahr sowie Austausch für Eltern. Ein Durchgang umfasst 8 Termine; die Altersgruppe je Kurszeit bitte vorab erfragen.",
+     "category": "babykurse",
      "topics": [
       "pekip"
      ],
@@ -215,7 +216,6 @@
      "price": "130 € pro Durchgang",
      "url": "https://www.hebamme-potsdam.de/kurs/pekip/",
      "sourceUrl": "https://www.hebamme-potsdam.de/kurs/pekip/",
-     "category": "babykurse",
      "age": {
       "minMonths": 0,
       "maxMonths": 12
@@ -239,6 +239,7 @@
      "venueId": "hebamme-potsdam",
      "title": "PEKiP-Gruppe Mittwoch 12:30 Uhr (Babys im 1. Lebensjahr)",
      "summary": "Bewegungs- und Spielanregungen für Babys im ersten Lebensjahr sowie Austausch für Eltern. Ein Durchgang umfasst 8 Termine; die Altersgruppe je Kurszeit bitte vorab erfragen.",
+     "category": "babykurse",
      "topics": [
       "pekip"
      ],
@@ -248,7 +249,6 @@
      "price": "130 € pro Durchgang",
      "url": "https://www.hebamme-potsdam.de/kurs/pekip/",
      "sourceUrl": "https://www.hebamme-potsdam.de/kurs/pekip/",
-     "category": "babykurse",
      "age": {
       "minMonths": 0,
       "maxMonths": 12
@@ -272,6 +272,7 @@
      "venueId": "hebamme-potsdam",
      "title": "PEKiP-Gruppe Donnerstag 9:30 Uhr (Babys im 1. Lebensjahr)",
      "summary": "Bewegungs- und Spielanregungen für Babys im ersten Lebensjahr sowie Austausch für Eltern. Ein Durchgang umfasst 8 Termine; die Altersgruppe je Kurszeit bitte vorab erfragen.",
+     "category": "babykurse",
      "topics": [
       "pekip"
      ],
@@ -281,7 +282,6 @@
      "price": "130 € pro Durchgang",
      "url": "https://www.hebamme-potsdam.de/kurs/pekip/",
      "sourceUrl": "https://www.hebamme-potsdam.de/kurs/pekip/",
-     "category": "babykurse",
      "age": {
       "minMonths": 0,
       "maxMonths": 12
@@ -304,7 +304,7 @@
    "inputHash": "0b5b4c1d7dd2bd8d68d52c376c0244bef74381d90bfdefeed96cc4fb07a5588b",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T12:05:18+01:00",
+   "checkedAt": "2026-12-31T11:15:42+01:00",
    "changedAt": "2026-12-30T12:05:18+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",

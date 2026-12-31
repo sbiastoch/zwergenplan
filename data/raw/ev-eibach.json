@@ -95,7 +95,7 @@
    "inputHash": "a781b6ea08bf1b88eb28dd6a4a73e3dab8bd929c8b3b0e1036a7f93bea7e759d",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T09:33:27+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-25T09:06:56+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -156,7 +156,7 @@
    "inputHash": "f508c5a65487958485406111271fad6c0b18d860d3140d72694f6784345e1274",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T09:33:27+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-31T09:33:27+01:00",
    "sources": [
     "evtermine"

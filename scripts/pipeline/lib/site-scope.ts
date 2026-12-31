@@ -88,6 +88,8 @@ export function crawlScope(
   provider: Pick<Provider, "id" | "url" | "programme">,
   catalog: Catalog,
   umbrellas = umbrellaHosts(catalog),
+  /** Kursseiten, die der Nachtlauf über `detail` schon liest: bekannt wie eine Katalogseite (Plan 0102, E2) */
+  readPages: Iterable<string> = [],
 ): CrawlScope {
   const fetchable = provider.programme.filter(
     (g) => !g.blocked && !g.despiteRobots && !g.request && !hasPlaceholder(g.url),
@@ -111,9 +113,10 @@ export function crawlScope(
   // die eigene `url` ist keine Programmseite: Nach einem Relaunch steht dort oft das Programm (S1, Messung Ziel 1);
   // `url` anderer Anbieter bleibt bekannt, deren Angebote gehören dorthin
   const known = new Set(
-    catalog.flatMap((p) =>
-      (p.id === provider.id ? p.programme.map((g) => g.url) : urlsOf(p)).flatMap((u) => normalizeUrl(u) ?? []),
-    ),
+    [
+      ...catalog.flatMap((p) => (p.id === provider.id ? p.programme.map((g) => g.url) : urlsOf(p))),
+      ...readPages,
+    ].flatMap((u) => normalizeUrl(u) ?? []),
   );
   const aggregatorPrefixes = catalog
     .filter((p) => p.role === "aggregator")
@@ -149,6 +152,3 @@ export const isPlatform = (url: string): boolean => {
   const h = hostOf(url);
   return h !== undefined && onPlatform(h) !== undefined;
 };
-
-/** Höchster `Crawl-delay`, bei dem ein Host noch erkundet wird (Plan 0063, E4, N1) */
-export const SEITENFINDER_MAX_DELAY_S = 10;

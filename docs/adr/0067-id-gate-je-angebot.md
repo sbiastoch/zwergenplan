@@ -1,4 +1,4 @@
-# ADR 0065 – ID-Gate je Angebot: Strittiges bleibt daneben, mit Frist
+# ADR 0067 – ID-Gate je Angebot: Strittiges bleibt daneben, mit Frist
 
 Status: **angenommen** (2026-12-31, mit Plan 0100, Etappe 4), Nutzerentscheid vom 2026-12-31 zur Frist.
 

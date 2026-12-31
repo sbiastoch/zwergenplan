@@ -72,13 +72,6 @@ export function unitsOf(
 }
 
 /**
- * Tag, an dem das Entdecken den Anbieter selbst aufnahm (Plan 0098, D1): `auto` seiner ersten Terminseite. Bei einem
- * Eintrag von Hand tragen es nur Seiten, die die Pflege später anhängte
- */
-export const adoptedOn = (p: Pick<Anbieter, "programme">): string | undefined =>
-  p.programme.find((g) => g.use === "termine")?.auto;
-
-/**
  * Katalogauszug einer Einheit für Nachricht und Vergleich (E3, Nachtrag 1): der Eintrag ohne `notes`; `programme` nennt
  * alle Seiten außer `use: info` und `blocked`, `hint` und `detail` aber nur bei den Seiten der Einheit (eigene Seite und
  * Beilagen), bei `kandidaten` bei keiner. So liest eine geänderte `hint` nur ihre Einheit neu; eine neue oder gestrichene
@@ -88,13 +81,12 @@ export const adoptedOn = (p: Pick<Anbieter, "programme">): string | undefined =>
 export function unitExcerpt<P extends MergedAnbieter>(p: P, unit: UnitDef): Omit<P, "notes"> {
   const own = new Set([...(unit.own === undefined ? [] : [unit.own]), ...unit.beilagen]);
   const { notes: _notes, ...rest } = p;
-  const adopted = adoptedOn(p);
   const programme = p.programme.flatMap((g, i) => {
     if (!active(g)) return [];
     const { auto, ...page } = g;
     if (own.has(i)) return [page];
-    // Sonst läse jede Seite, die die Pflege anhängt, alle übrigen des Anbieters neu. Was mit ihm kam, kennen sie
-    if (auto && auto !== adopted) return [];
+    // Sonst läse jede Seite, die die Pflege anhängt, alle übrigen des Anbieters neu
+    if (auto) return [];
     const { hint: _hint, detail: _detail, ...other } = page;
     return [other];
   });

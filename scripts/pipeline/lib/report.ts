@@ -78,7 +78,7 @@ const AdapterSummary = z.object({
 export const IdGateEntry = z.object({
   provider: z.string(),
   unit: z.string(),
-  /** `strittig`: ohne Urteil danebengestellt, oder ein strittiges Angebot war wieder dran (ADR 0065) */
+  /** `strittig`: ohne Urteil danebengestellt, oder ein strittiges Angebot war wieder dran (ADR 0067) */
   outcome: z.enum(["uebernommen", "hingenommen", "gehalten", "strittig"]),
   /** nur bei `gehalten`: Grund des Haltens */
   held: z.enum(["unklar", "grenze"]).optional(),
@@ -181,7 +181,7 @@ export const NightlyReport = z.object({
     jumps: z.array(z.object({ provider: z.string(), before: z.number(), after: z.number() })).optional(),
     /** sichtbare Angebote, deren Ort sicher außerhalb des Gebiets liegt; sie gehen in die Ruhe (ADR 0057) */
     outside: z.array(z.object({ id: z.string(), title: z.string(), place: z.string() })).optional(),
-    /** strittige Angebote, die danebenstehen, und welcher Streit mit diesem Build endete (ADR 0065) */
+    /** strittige Angebote, die danebenstehen, und welcher Streit mit diesem Build endete (ADR 0067) */
     disputes: Disputes.optional(),
   }),
   /** Vorstand `data/offers.json` vor dem Lauf; fehlt ohne Vorstand */
@@ -642,14 +642,14 @@ const DISPUTE_END: Record<string, string> = {
 
 const STAYS = "der Kurs läuft schon und bleibt bis zum letzten Termin";
 
-/** Abschnitt des Berichts: jedes strittige Angebot, solange es danebensteht, und jedes Ende (ADR 0065) */
+/** Abschnitt des Berichts: jedes strittige Angebot, solange es danebensteht, und jedes Ende (ADR 0067) */
 function disputeSection({ open, settled: all }: Disputes): string[] {
   const settled = all.filter((x) => !x.isFirst);
   if (open.length + settled.length === 0) return [];
   const row = (x: { provider: string; id: string; title: string }, state: string) =>
     `| ${cell(x.provider)} | ${x.id} | ${cell(x.title)} | ${cell(state)} |`;
   return [
-    "## Strittige Angebote (ADR 0065)",
+    "## Strittige Angebote (ADR 0067)",
     "",
     "| Anbieter | ID | Titel | Stand |",
     "|---|---|---|---|",
@@ -678,7 +678,7 @@ function idGateLines(entries: readonly IdGateEntry[], settled: Disputes["settled
     (x) => x.outcome === "hingenommen" || (x.outcome !== "gehalten" && isGone(x)),
   )} weggefallen, ${n((x) => x.outcome !== "gehalten" && isOpen(x))} strittig, ${n(
     (x) => x.outcome === "gehalten",
-  )} gehalten (ADR 0041, ADR 0065)`;
+  )} gehalten (ADR 0041, ADR 0067)`;
   const who = (e: IdGateEntry) => (e.unit === "" ? e.provider : `${e.provider} ${e.unit}`);
   const accepted = entries
     .filter((e) => e.outcome === "hingenommen")

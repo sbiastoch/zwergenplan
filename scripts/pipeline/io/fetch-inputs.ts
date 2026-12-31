@@ -1,10 +1,13 @@
 /**
  * Abruf aller Eingaben des Nachtlaufs nach Plan (Plan 0032, E3; Stufe 1 / S1.2 misst damit Hash-Rauschen und
  * Fehler). Erst die Sammelkalender (eigene Paginierung, `io/sources.ts`), dann alle Programmseiten mit höchstens
- * 4 Abrufen parallel und 2 je Host. Kein Modellaufruf, nichts nach `data/`.
+ * 4 Abrufen parallel und 2 je Host; Hosts mit großem Abstand warten daneben für sich (Plan 0102, E4). Kein
+ * Modellaufruf, nichts nach `data/`.
  */
 import { execFile } from "node:child_process";
 import type { Anbieter, Provider } from "../../../src/domain/schema.ts";
+import { addMonths } from "../../../src/domain/time.ts";
+import { HORIZON_MONTHS } from "../lib/build-offers.ts";
 import { type Candidate, isSource } from "../lib/candidate.ts";
 import { detailLinks, isDirectory } from "../lib/details.ts";
 import {
@@ -18,12 +21,12 @@ import {
   failureClassOf,
   type HashesFile,
   isFile,
-  MAX_INPUT_CHARS,
   NOT_A_PAGE,
   type PageOutcome,
   programmeText,
   reasonOf,
   runLimited,
+  statusReason,
 } from "../lib/fetch.ts";
 import { isAddressList } from "../lib/lines.ts";
 import { followList } from "../lib/list-pages.ts";
@@ -32,17 +35,16 @@ import { hasPager, nextPage } from "../lib/next-page.ts";
 import { fillPlaceholders, placeholderWindow } from "../lib/placeholders.ts";
 import type { FetchPlan, PageTask } from "../lib/select.ts";
 import { namesClock, namesDay, saysUnscheduled } from "../lib/text-dates.ts";
-import { adoptedOn, KANDIDATEN, unitIdOf, unitsOf } from "../lib/units.ts";
+import { KANDIDATEN, unitIdOf, unitsOf } from "../lib/units.ts";
 import { browserSession } from "./browser.ts";
-import { fetchBytes, fetchPage, RobotsError } from "./http.ts";
+import { ROBOTS_LIMITS, SLOW_HOST_MS, SLOW_LIMITS } from "./host-queue.ts";
+import { checkPageUrl, fetchBytes, fetchPage, RobotsError } from "./http.ts";
 import type { RawPage } from "./raw-pages.ts";
 import { fetchSource } from "./sources.ts";
 
 const LIMITS = { total: 4, perKey: 2 };
 /** Folgeseiten: je Host eine nach der anderen. Gewartet wird im belegten Platz, ein langsamer Host hat so nur einen */
 const LIST_LIMITS = { total: 4, perKey: 1 };
-/** Platz für Detailseiten, die erst beim Lesen dazukommen */
-const DETAILS_CHARS = 40_000;
 /**
  * Weniger Text hat keine Programmseite: Auf 236 Seiten zweier Städte stehen höchstens 40 oder mindestens 509 Zeichen
  * (gemessen 2026-12-27). Was darunter liegt, baut seinen Inhalt erst im Browser auf.
@@ -109,11 +111,11 @@ async function fetchPdf(url: string, keep: Keep): Promise<{ text: string; finalU
 }
 
 /** Bot-Schutz zählt als Fehler (vor dem HTTP-Status, damit der Grund lesbar ist). */
-function checked(status: number, text: string): string {
+function checked(status: number, text: string, answerMs?: number): string {
   const wall = botWall(text);
   // Bot-Schutz ist vorübergehend, auch mit 403 (E8)
   if (wall) throw new Error(status >= 400 ? `${wall}, HTTP ${status}` : wall);
-  if (status >= 400) throw new HttpError(status, `HTTP ${status}`);
+  if (status >= 400) throw new HttpError(status, statusReason(status, answerMs));
   return text;
 }
 
@@ -123,12 +125,14 @@ async function fetchTask(
   keep: Keep,
   /** die wievielte Seite einer Liste; die Adresse der ersten sagt, was sie auswählt */
   place: { number: number; first?: string } = { number: 1 },
-): Promise<Pick<Extract<PageOutcome, { ok: true }>, "text" | "details" | "list"> & { finalUrl: string }> {
+): Promise<
+  Pick<Extract<PageOutcome, { ok: true }>, "text" | "details" | "list" | "isRendered"> & { finalUrl: string }
+> {
   const { number, first } = place;
-  const linked = ({ body, finalUrl }: { body: string; finalUrl: string }, isBrowser = false) => {
-    // Im Browser verfolgt der Lauf keine Leiste, er sagt nur, dass es weitergeht
-    const next = isBrowser ? undefined : nextPage({ html: body, finalUrl, number, first: first ?? finalUrl });
-    const list = next ? { next } : hasPager({ html: body, number }) ? { more: true as const } : undefined;
+  const linked = ({ body, finalUrl }: { body: string; finalUrl: string }, isRendered = false) => {
+    const page = { html: body, finalUrl, number, first: first ?? finalUrl };
+    const next = nextPage(page);
+    const list = next ? { next } : hasPager({ ...page, isRendered }) ? { more: true as const } : undefined;
     return {
       ...(task.detail ? { details: detailLinks(body, finalUrl, task.detail) } : {}),
       ...(task.kind === "html" && list ? { list } : {}),
@@ -140,7 +144,7 @@ async function fetchTask(
     const text = checked(page.status, programmeText("html", page.body, page.finalUrl));
     // Eine leere Seite belegt nicht, dass nichts mehr läuft. Als Fehler bleibt der Bestand, und der Bericht nennt sie
     if (isBlank(text, task.url)) throw blankError(text, ", auch im Browser");
-    return { text, finalUrl: page.finalUrl, ...linked(page, true) };
+    return { text, finalUrl: page.finalUrl, isRendered: true as const, ...linked(page, true) };
   };
   if (task.render === "browser" && browser) return rendered(browser);
   if (task.kind === "pdf") return fetchPdf(task.url, keep);
@@ -156,7 +160,7 @@ async function fetchTask(
   const page = await fetchPage(task.url, { headers, ...post, ...task.limits });
   keep(page);
   if (task.kind === "html" && isFile(page.body)) throw new Error(NOT_A_PAGE);
-  const text = checked(page.status, programmeText(task.kind, page.body, page.finalUrl));
+  const text = checked(page.status, programmeText(task.kind, page.body, page.finalUrl), page.answerMs);
   // Hebamio lieferte bis Ende Oktober 2026 die Kursliste im HTML, seither nur „Hebamio v2“ und den Rest per Skript
   if (task.kind === "html" && isBlank(text, task.url)) {
     if (browser) return rendered(browser);
@@ -178,7 +182,7 @@ export async function fetchOutcome(
   const started = performance.now();
   const ms = () => Math.round(performance.now() - started);
   try {
-    const { text, finalUrl, details, list } = await fetchTask(task, browser, keep, place);
+    const { text, finalUrl, details, list, isRendered } = await fetchTask(task, browser, keep, place);
     return {
       url: task.url,
       art: artOf(task),
@@ -188,6 +192,7 @@ export async function fetchOutcome(
       ...(finalUrl && finalUrl !== task.url ? { finalUrl } : {}),
       ...(details ? { details } : {}),
       ...(list ? { list } : {}),
+      ...(isRendered ? { isRendered } : {}),
     };
   } catch (e) {
     const klasse = e instanceof RobotsError ? e.klasse : failureClassOf(e instanceof HttpError ? e.status : undefined);
@@ -244,10 +249,36 @@ export interface FetchInputsOptions {
   queue?: PerHost;
   /** bekommt jede Antwort einer Programmseite ungekürzt, für das Archiv der Rohseiten (Plan 0066, E1) */
   keep?: (page: RawPage) => void;
-  /** So viele Seiten einer Liste liest der Lauf (Plan 0073, E2); ohne Angabe alle, höchstens `MAX_LIST_PAGES` */
+  /** So viele Seiten einer Liste liest der Lauf, ohne Angabe alle: nur der Rückweg aus ADR 0050 (1 heißt aus) */
   pagesPerList?: number;
-  /** nur für Tests: statt `fetchOutcome` */
+  /** nur für Tests: statt `fetchOutcome`; ohne `delayOf` gilt dann kein Host als langsam */
   fetchOne?: typeof fetchOutcome;
+  /** nur für Tests: Abstand des Hosts in ms, statt aus seiner robots.txt */
+  delayOf?: (url: string) => Promise<number | undefined>;
+}
+
+/** Hosts, die einen großen Abstand verlangen. Was die robots.txt sperrt, scheitert danach beim Abruf mit Grund */
+async function slowHosts(urls: readonly string[], opts: FetchInputsOptions): Promise<Set<string>> {
+  const delayOf =
+    opts.delayOf ?? (opts.fetchOne ? async () => undefined : (url: string) => checkPageUrl(url, { isProbe: true }));
+  const slow = new Set<string>();
+  const byHost = new Map<string, string[]>();
+  for (const url of new Set(urls)) byHost.set(hostOf(url), [...(byHost.get(hostOf(url)) ?? []), url]);
+  await runLimited(
+    [...byHost],
+    ROBOTS_LIMITS,
+    ([host]) => host,
+    async ([host, pages]) => {
+      // Ist die erste Seite gesperrt, nennt erst die nächste den Abstand; die robots.txt holt nur die erste
+      for (const url of pages)
+        try {
+          const delay = await delayOf(url);
+          if (delay !== undefined && delay >= SLOW_HOST_MS) slow.add(host);
+          return;
+        } catch {}
+    },
+  );
+  return slow;
 }
 
 export async function fetchInputs(
@@ -259,16 +290,13 @@ export async function fetchInputs(
   const { von, bis } = placeholderWindow(today);
   const adapters: Record<string, AdapterOutcome> = {};
   const byProvider = new Map<string, Candidate[]>();
-  // Kandidaten haben keine Seite, die `auto` trüge: Bei einem selbst aufgenommenen Anbieter erschienen sie ungeprüft, und
-  // ein Gast nähme dem Haus seine Termine (Plan 0098, D1)
-  const matchable = catalog.filter((p) => adoptedOn(p) === undefined);
   await Promise.all(
     plan.adapters.map(async ({ id, adapter }) => {
       try {
         const r = await fetchSource(adapter, von, bis, { vids: anbieterVids(catalog, id) });
         let matched = 0;
         for (const c of r.candidates) {
-          const m = matchCandidate(c, matchable);
+          const m = matchCandidate(c, catalog);
           if (m.kind !== "ok") continue;
           matched++;
           byProvider.set(m.providerId, [...(byProvider.get(m.providerId) ?? []), c]);
@@ -282,11 +310,17 @@ export async function fetchInputs(
 
   const browser = browserSession();
   const tasks = plan.providers.flatMap((p) => p.pages.map((task) => ({ provider: p.id, task })));
-  let outcomes: PageOutcome[];
-  try {
-    outcomes = await runLimited(
-      tasks,
-      LIMITS,
+  const slow = await slowHosts(
+    tasks.map((t) => t.task.url),
+    opts,
+  );
+  // Je Anbieter ganz, denn seine Listen brauchen seine Beilagen
+  const waiting = new Set(tasks.flatMap((t) => (slow.has(hostOf(t.task.url)) ? [t.provider] : [])));
+  const fetchGroup = async (isSlow: boolean) => {
+    const group = tasks.filter((t) => waiting.has(t.provider) === isSlow);
+    const pages = await runLimited(
+      group,
+      isSlow ? SLOW_LIMITS : LIMITS,
       (t) => hostOf(t.task.url),
       ({ provider, task }) => {
         const { keep } = opts;
@@ -301,8 +335,15 @@ export async function fetchInputs(
         return opts.queue ? opts.queue(task.url, one) : one();
       },
     );
-    // Erst wenn alle Seiten des Katalogs da sind, damit die Wartezeit eines Hosts zuerst an sie geht
-    outcomes = await withFollowing({ tasks, outcomes, catalog, today, opts });
+    // Erst wenn alle Seiten der Gruppe da sind, damit die Zeit eines Hosts zuerst an sie geht
+    const limits = isSlow ? SLOW_LIMITS : LIST_LIMITS;
+    const read = await withFollowing({ tasks: group, outcomes: pages, browser, catalog, today, opts, limits });
+    return group.map((t, i) => [t, read[i]] as const);
+  };
+  let outcomes: Array<PageOutcome | undefined>;
+  try {
+    const read = new Map((await Promise.all([fetchGroup(false), fetchGroup(true)])).flat());
+    outcomes = tasks.map((t) => read.get(t));
   } finally {
     // ein gescheiterter Browserstart kostet nur die Browser-Seiten, nicht den Lauf (Arch-Review S1.2, Minor 4)
     await browser.close().catch(() => undefined);
@@ -321,7 +362,7 @@ export async function fetchInputs(
   }
   const byId = new Map(catalog.map((c) => [c.id, c] as const));
   for (const p of plan.providers) {
-    const pages = outcomes.filter((_, i) => tasks[i]?.provider === p.id);
+    const pages = outcomes.flatMap((x, i) => (x && tasks[i]?.provider === p.id ? [x] : []));
     const adapterFailure = adapterFailureFor(p.via, adapters);
     const candidates = byProvider.get(p.id) ?? [];
     const r = assembleProvider({ pages, candidates, ...(adapterFailure ? { adapterFailure } : {}) });
@@ -351,9 +392,11 @@ export async function fetchInputs(
 async function withFollowing(o: {
   tasks: ReadonlyArray<{ provider: string; task: FetchPlan["providers"][number]["pages"][number] }>;
   outcomes: readonly PageOutcome[];
+  browser: Pick<ReturnType<typeof browserSession>, "render">;
   catalog: readonly Provider[];
   today: string;
   opts: FetchInputsOptions;
+  limits: Parameters<typeof runLimited>[1];
 }): Promise<PageOutcome[]> {
   const { tasks, opts, today } = o;
   const fetchOne = opts.fetchOne ?? fetchOutcome;
@@ -365,36 +408,29 @@ async function withFollowing(o: {
   const indexed = o.outcomes.map((outcome, i) => ({ outcome, entry: tasks[i] }));
   return runLimited(
     indexed,
-    LIST_LIMITS,
+    o.limits,
     ({ entry }) => hostOf(entry?.task.url ?? ""),
     async ({ outcome, entry }): Promise<PageOutcome> => {
       if (!entry || !outcome.ok || entry.task.kind !== "html") return outcome;
       const { provider, task } = entry;
       const beilagen = extras(provider);
       if (beilagen.has(task.url)) return outcome;
-      const { list, ...first } = outcome;
-      const besides = indexed.reduce(
-        (n, x) =>
-          x.entry?.provider === provider && x.outcome.ok && beilagen.has(x.entry.task.url)
-            ? n + x.outcome.text.length
-            : n,
-        0,
-      );
+      const { list, isRendered, ...first } = outcome;
       const r = await followList({
         first: outcome,
         catalog: (pagesOf.get(provider) ?? []).flatMap((g) => (g.url === task.url ? [] : [g.url])),
         ...(opts.pagesPerList ? { maxPages: opts.pagesPerList } : {}),
-        reserved: besides + DETAILS_CHARS,
-        maxInput: MAX_INPUT_CHARS,
         today,
+        until: addMonths(today, HORIZON_MONTHS),
         fetchPage: (url, number, start) => {
-          const next: PageTask = { ...task, url };
+          // Brauchte die erste einen Browser, wären auch ihre Folgeseiten ohne ihn leer
+          const next: PageTask = { ...task, url, ...(isRendered ? { render: "browser" } : {}) };
           const { keep } = opts;
           const one = () =>
             fetchOne(
               next,
-              // Folgeseiten lädt der Lauf nie im Browser nach: Eine ohne Text gilt als gestört
-              undefined,
+              // Sonst lädt der Browser keine nach: Eine ohne Text gilt als gestört
+              isRendered ? o.browser : undefined,
               keep &&
                 (({ status, finalUrl, body }) =>
                   keep({ provider, unit: task.unit, url, art: artOf(next), status, finalUrl, body })),

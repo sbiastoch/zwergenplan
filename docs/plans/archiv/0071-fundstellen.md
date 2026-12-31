@@ -1,6 +1,6 @@
 # Plan 0071 – Fundstellen: Was auf der Seite gleich bleibt, bleibt auch im Bestand gleich
 
-Status: in Umsetzung (seit 2026-12-28 live, Commit `046d36c4`; offen sind nur die drei Nächte vom 29. bis 31.12., Abnahme 7 und 8)
+Status: abgeschlossen, live seit 046d36c4 (2026-12-28)
 Datum: 2026-12-27
 Bezug:
 - Plan 0065 (`docs/plans/0065-gedaechtnis-je-angebot.md`). Ersetzt dort Stufe 2, Punkt 1 (fester Leser), aus Stufe 3 die Zitate als Beleg, Stufe 4 (Abgleich mit dem Bestand) und aus Stufe 5 das monatliche Nachlesen leerer Seiten.
@@ -957,3 +957,13 @@ Die Gegenprobe der Tests zeigte noch einen Fall: Nannte der Text sein Ende und �
 - **Beide Korrekturen im Trockenlauf:** `gyibcwn1` hat alle sechs Samstage (Lauf `52754566389`), `8xslcpw5` alle neun Termine ab 07.12. (Lauf `52780211513`). Im ersten dieser Läufe meldete das Modell bei den Wassermäusen zusätzlich `rdurm2c2` als weg, obwohl der Kurs dasteht; das ID-Gate hielt die Seite. Der Hinweis war neu, und dann fragt der Lauf bei „weg“ nicht nach (`isExcerptNew`).
 - **Zwei Quellen, zwei Enden:** `urucmi7q` (Ziegelstein) verlor den 27.07.2027. Der Sammelkalender nennt ihn nicht mehr, der eigene Kalender der Gemeinde schon; gezeigt wird die kürzere Fassung.
 - **Nicht abrufbar:** Miniclub-Seite des BRK (404 seit 15.12.), Kunstpalast, Aqua-Gym.
+
+**31.12.2026** (Lauf `52930986322` nach Zeitplan, direkt nach einem vollen Lauf von Hand, `52930160877`):
+
+- **Nach Zeitplan:** sechs Aufrufe für alle vier Netze (Nürnberg und Fürth vier, Potsdam zwei, Düsseldorf und Oldenburg keiner). Kein Angebot kam dazu, fiel weg oder änderte sich: 416, 818, 129 und 118. Nicht abrufbar: eine Seite von Studio Herzschlag, Kunstpalast, Aqua-Gym.
+- **Der Lauf von Hand davor:** Nürnberg und Fürth 381 → 416 mit 91 Aufrufen, weil zwölf Anbieter ganz gelesen wurden, fast alle mit neuen Terminseiten oder Hinweisen aus Plan 0097; Düsseldorf 773 → 818 mit 27.
+- **IDs weg, alle erklärt:** `7fejfq5p` (Bär, falscher Ort: Der Kurs findet in Hersbruck statt), zehn ASG-Musikkurse ab 3 Jahren (`data/id-hinnehmen.yaml`). Am Abend davor fielen 22 weitere ASG-Kurse weg, an den Kursseiten geprüft in Plan 0097.
+- **Neues kommt an:** Verglichen ist der Text vom 30.12. mit dem vom 31.12. auf fünf Seiten, die sich geändert haben. Thomaskirche (ein Kurs), St. Andreas (zwei Reihen) und Fischbach (zwei Gruppen) stehen vollständig im Bestand; Bei der FBS Nürnberg nennt der Sammelkalender fünf Einträge neu; alle fünf standen schon von der eigenen Seite im Bestand und blieben dort einmal stehen. Der neue Kurs bei Happy Kids ist für 4 bis 6 Jahre und fehlt zu Recht.
+- **Aufgefallen:** St. Jobst und die Flitzefüchse der Emmauskirche stehen doppelt da, weil zwei Quellen dieselbe Gruppe nennen. Die Montagsgruppe in Fischbach ist laut Kalender für 3 bis 6 Jahre; bei uns steht sie ohne Alter. `urucmi7q` verlor zwei weitere Termine, weil der Sammelkalender die Reihe kürzer führt als der eigene Kalender. Alle drei stehen in `docs/ideas.md`.
+
+**Ergebnis:** Kein ID-Verlust blieb unerklärt. In den Läufen nach Zeitplan brauchten Nürnberg und Fürth 3, 11 und 4 Aufrufe, im Mittel 6. Die Grenze von 25 stammt aus der Zeit mit nur einem Netz; über alle Netze waren es 40, 62 und 6, im Mittel 36, in den ersten beiden Nächten vor allem für neue Kursseiten in Düsseldorf.

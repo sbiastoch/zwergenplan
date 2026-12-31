@@ -68,7 +68,7 @@ export function parseResting(value: unknown): { file: RestingFile } | { error: s
 /**
  * Ruht ein Angebot ab `today`: seine Beginne ab heute bis `horizonTo`; ohne einen keiner. Auch ein laufender Kurs, den
  * keine Seite mehr nennt, geht so in die Zuordnung ein (Plan 0068, E2), ebenso ein strittiges Angebot. Bei ihm gilt der
- * ganze Horizont (`capTo`, ADR 0065): Seine ID darf auch dann keine andere bekommen, wenn es erst in Monaten beginnt.
+ * ganze Horizont (`capTo`, ADR 0067): Seine ID darf auch dann keine andere bekommen, wenn es erst in Monaten beginnt.
  */
 export function restingEntry(
   published: Offer,
@@ -115,7 +115,7 @@ export function updateResting(o: {
   next: readonly Offer[];
   generatedAt: string;
   horizon: { from: string; to: string };
-  /** Angebote, die bis zu diesem Lauf strittig waren (ADR 0065) */
+  /** Angebote, die bis zu diesem Lauf strittig waren (ADR 0067) */
   disputed?: { has: (id: string) => boolean };
 }): RestingFile {
   const today = o.horizon.from;

@@ -160,6 +160,24 @@ describe("evangelische-termine (Snapshot „krabbel“)", () => {
 });
 
 describe("Randfälle der Quellen", () => {
+  it("lange Beschreibungen bleiben ganz: Hinten stehen oft Alter, Ausfall und Anmeldung (Plan 0102, E8)", () => {
+    const long = `Baby ${"und noch ein Satz. ".repeat(100)}Letzter Termin am 18.12.`;
+    const [vk] = StadtVkResponse.parse(snapshot("stadt-vk-baby.json")).VERANSTALTUNGEN ?? [];
+    const kids = FrankenkidsPage.parse(snapshot("frankenkids-seite1.json")).events.find(
+      (e) => normalizeFrankenkids([e]).length > 0,
+    );
+    const church = EvtermineResponse.parse(snapshot("evtermine-krabbel.json"))
+      .flatMap((x) => (x.Veranstaltung ? [x.Veranstaltung] : []))
+      .find((v) => normalizeEvtermine([v], FROM, TO).length > 0);
+    if (!vk || !kids || !church) throw new Error("Snapshot ohne passenden Eintrag");
+    const all = [
+      ...normalizeStadtVk([{ ...vk, BESCHREIBUNG: long }], FROM, TO),
+      ...normalizeFrankenkids([{ ...kids, description: long }]),
+      ...normalizeEvtermine([{ ...church, _event_LONG_DESCRIPTION: long }], FROM, TO),
+    ];
+    expect(all.map((c) => c.description?.includes("Letzter Termin am 18.12."))).toEqual([true, true, true]);
+  });
+
   it("frankenkids: Ort als leeres Array, ohne Veranstalter und Adresse", () => {
     const [c] = normalizeFrankenkids([
       {

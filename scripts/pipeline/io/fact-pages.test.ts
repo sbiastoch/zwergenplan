@@ -19,7 +19,7 @@ const HTML = '<body><p>Beitrag 9 €</p><a href="/ordnung.pdf">Ordnung</a></body
 const clock = { now: () => 0, sleep: async () => undefined };
 function fetcher(fetch: Fetch, more: Partial<Parameters<typeof factFetcher>[0]> = {}) {
   const kept: string[] = [];
-  const f = factFetcher({ fetch, clock, delayOf: async () => undefined, ...more });
+  const f = factFetcher({ fetch, clock, check: async () => undefined, ...more });
   return { f, kept, keep: ({ art }: { art: string }) => void kept.push(art) };
 }
 
@@ -101,17 +101,27 @@ describe("Abruf gefundener Seiten", () => {
     await Promise.all(["a", "b", "c"].map((p) => f.found(`https://verein.example/${p}`, keep)));
     expect(most).toBe(1);
   });
-  it("ruft nichts ab, was robots.txt sperrt oder nur selten erlaubt", async () => {
+  it("ruft nichts ab, was robots.txt sperrt", async () => {
     const never: Fetch = async () => {
       throw new Error("abgerufen");
     };
-    const slow = fetcher(never, { delayOf: async () => 11_000 });
-    expect(await slow.f.found(URL_, slow.keep)).toMatchObject({ ok: false, klasse: "gesperrt" });
     const blocked = fetcher(never, {
-      delayOf: async () => {
+      check: async () => {
         throw new RobotsError("robots.txt sperrt", "gesperrt");
       },
     });
     expect(await blocked.f.found(URL_, blocked.keep)).toMatchObject({ ok: false, klasse: "gesperrt" });
+  });
+  it("langsam ist ein Host ab fünf Sekunden Abstand; ist die robots.txt nicht lesbar, sagt es der Abruf", async () => {
+    const isSlow = (delayOf: () => Promise<number | undefined>) =>
+      fetcher(async ({ url }) => ok(url, "Text"), { delayOf }).f.isSlow(URL_);
+    expect(await isSlow(async () => undefined)).toBe(false);
+    expect(await isSlow(async () => 4000)).toBe(false);
+    expect(await isSlow(async () => 5000)).toBe(true);
+    expect(await isSlow(() => Promise.reject(new RobotsError("sperrt", "gesperrt")))).toBe(false);
+  });
+  it("ein langer `Crawl-delay` ist kein Hindernis: Der Abruf wartet ihn ab (ADR 0063)", async () => {
+    const { f, keep } = fetcher(async ({ url }) => ok(url, "Text"), { check: async () => 60_000 });
+    expect(await f.found(URL_, keep)).toMatchObject({ ok: true, text: "Text" });
   });
 });

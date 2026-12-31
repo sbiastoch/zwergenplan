@@ -14,7 +14,7 @@ import { seededRandom } from "./eval-discover.ts";
 import { type AnhaengenFile, comparisonRaws, type PflegeLauf, simulateNight, withCandidate } from "./pflege.ts";
 import type { ProviderRaw } from "./raw.ts";
 import { sameCoreTitle, similarTitle } from "./similar.ts";
-import { type CrawlFetch, iframeLinks, neverCandidate, PFLEGE_CRAWL, pagingOrForm, toddlerRef } from "./site-crawl.ts";
+import { type CrawlFetch, iframeLinks, neverCandidate, pagingOrForm, toddlerRef } from "./site-crawl.ts";
 import { crawlScope, inScope, isPlatform } from "./site-scope.ts";
 import { unitIdOf, unitsOf } from "./units.ts";
 import { normalizeUrl } from "./url.ts";
@@ -247,9 +247,7 @@ export function recognizable<T extends { url: string }>(
   return gezogen.map((g, i) => {
     const r = results[i];
     const paging = pagingOrForm(g.url) ?? (r?.ok ? pagingOrForm(r.finalUrl) : undefined);
-    // wegen Crawl-delay nicht abgerufen: Der Seitenfinder sieht die Seite nie (Plan 0063, Test 18)
-    const delayed = r?.ok === false && r.crawlDelayS !== undefined;
-    return { ...g, erkennbar: !paging && !delayed && (!r?.ok || toddlerRef(r.page)) };
+    return { ...g, erkennbar: !paging && (!r?.ok || toddlerRef(r.page)) };
   });
 }
 
@@ -385,8 +383,7 @@ function causeOf(url: string, row: PflegeLauf["anbieter"][number] | undefined): 
   if (seite?.kandidat) return "Beweis nicht gelaufen";
   // der Ausschluss aus Nachtrag 5 ist kein Signal (Arch-Review N5-1, Minor 3)
   if (seite) return EXCLUDED.test(seite.grund) ? seite.grund : `Signal: ${seite.grund}`;
-  // eine Weiterleitung oder der Browser kann das Budget zuletzt überziehen
-  return row.fetches >= PFLEGE_CRAWL.maxFetches ? "Budget" : "nicht erreicht";
+  return row.offen ? "Zeit reichte nicht" : "nicht erreicht";
 }
 
 /** Gründe aus `rankPages`, die kein Signal sind: Blätter-, Formularseite, gleicher Text (Nachtrag 5) */

@@ -55,7 +55,6 @@ export const CALL_STEPS = [
   "quality",
   "admission",
   "appeal",
-  "provider",
   "gaps",
   "gaps-check",
   "gaps-pages",

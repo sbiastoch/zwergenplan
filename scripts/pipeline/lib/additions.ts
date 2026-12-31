@@ -1,5 +1,5 @@
 /**
- * Ergänzte Angaben (Plan 0100, Etappe 3; ADR 0064), rein: Was der Leser zu Preis, Alter und Plätzen nicht nennt, die
+ * Ergänzte Angaben (Plan 0100, Etappe 3; ADR 0065), rein: Was der Leser zu Preis, Alter und Plätzen nicht nennt, die
  * Website aber doch, hängt am Angebot und nicht an seinem Event. Hier stehen die Form in `data/raw`, was der Build damit
  * macht und ob der Beleg heute noch dasteht. Auf die Zuordnung der IDs wirkt eine Ergänzung nie.
  */

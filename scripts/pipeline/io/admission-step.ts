@@ -25,7 +25,6 @@ import {
   dueEvents,
   eventsIn,
   isAdmitted,
-  recheckLimit,
   wasWithdrawn,
   withCarried,
 } from "../lib/verdicts.ts";
@@ -196,7 +195,6 @@ export interface AdmissionsResult {
 const CONCURRENCY = 3;
 
 const admittedIn = (unit: UnitState | undefined) => eventsIn(unit).some(isAdmitted);
-const keyOf = (provider: string, unit: string, index: number) => JSON.stringify([provider, unit, index]);
 
 export async function runAdmissions(o: AdmissionsOptions): Promise<AdmissionsResult> {
   const out: AdmissionsResult = { raws: {}, withdrawn: new Set(), prev: {}, entries: [], calls: [] };
@@ -246,28 +244,21 @@ export async function runAdmissions(o: AdmissionsOptions): Promise<AdmissionsRes
             present: new Set(),
             window,
             isUnseen: (e) => o.isUnseen(provider.id, unitId, e),
-          }).map((d) => ({
-            ...d,
-            key: keyOf(provider.id, unitId, d.index),
-            on: events[d.index]?.verdict?.on ?? "",
-            hasFailed: openOf(provider.id, unitId)?.failed ?? false,
-          }))
+          }).map((d) => ({ ...d, on: events[d.index]?.verdict?.on ?? "" }))
         : [],
     );
     return ids.length > 0 ? [{ provider, entry, raw: { ...raw, units: { ...raw.units, ...carried } }, ids, due }] : [];
   });
-  const rechecks = new Set(
-    work
-      .flatMap((w) => w.due.filter((d) => d.why === "nachpruefung"))
-      .sort((a, b) => Number(a.hasFailed) - Number(b.hasFailed) || a.on.localeCompare(b.on))
-      .slice(0, recheckLimit(o.next, o.today))
-      .map((d) => d.key),
-  );
   // Neues zuerst, bloße Nachprüfungen zuletzt: Reicht die Zeit nicht, wartet, was ohnehin gezeigt wird
   const rank = ({ due }: (typeof work)[number]) =>
     due.some((d) => d.why === "offen") ? 0 : due.some((d) => d.why !== "nachpruefung") ? 1 : 2;
-  /** Was wartet, kommt vor Neuem, je länger, desto eher; woran der Richter scheiterte, zuletzt */
-  const turn = ({ provider, ids }: (typeof work)[number]) => {
+  /**
+   * Was wartet, kommt vor Neuem, je länger, desto eher; woran der Richter scheiterte, zuletzt. Unter den Nachprüfungen
+   * kommt die mit dem ältesten Urteil zuerst
+   */
+  const turn = (w: (typeof work)[number]) => {
+    const { provider, ids, due } = w;
+    if (rank(w) === 2) return due.map((d) => d.on).sort()[0] ?? o.today;
     const opens = ids.flatMap((unitId) => openOf(provider.id, unitId) ?? []);
     const waiting = opens.filter((x) => !x.failed).map((x) => x.on);
     return waiting.sort()[0] ?? (opens.length > 0 ? `~${opens.map((x) => x.on).sort()[0]}` : o.today);
@@ -316,20 +307,15 @@ export async function runAdmissions(o: AdmissionsOptions): Promise<AdmissionsRes
         if (!state || !input || state.events.length === 0) return;
         const was = before?.units[unitId];
         const stock = build({ ...raw, units }, { [unitId]: emptied(state) });
-        // Ein strittiges altes Angebot ist kein Grund, das neue für schon vorhanden zu halten (ADR 0065)
+        // Ein strittiges altes Angebot ist kein Grund, das neue für schon vorhanden zu halten (ADR 0067)
         const offers = stock.offers.filter((x) => isFuture(x) && stock.report.origins[x.id] !== undefined);
-        const unitOfOffer = (x: Offer) => stock.unitOf[stock.report.origins[x.id] ?? ""];
-        const judgedOn = (x: Offer) =>
-          eventsIn(units[unitOfOffer(x) ?? ""]).find((e) => isAdmitted(e) && carries(e, x, window))?.verdict?.on;
-        let due = dueEvents({
+        const due = dueEvents({
           events: state.events,
           offers,
           present: new Set([...old.keys(), ...stock.ids]),
           window,
-          judgedOn,
           isUnseen: (e) => o.isUnseen(id, unitId, e),
         });
-        due = due.filter((d) => d.why !== "nachpruefung" || rechecks.has(keyOf(id, unitId, d.index)));
         if (due.length === 0) return;
 
         const shown = new Map<number, { ids: string[]; since: string }>();
@@ -392,6 +378,7 @@ export async function runAdmissions(o: AdmissionsOptions): Promise<AdmissionsRes
         const withoutOldMark = ({ rereadFor, ...unit }: UnitState): UnitState =>
           rereadFor && daysBetween(rereadFor.on, o.today) < REREAD_DAYS ? { ...unit, rereadFor } : unit;
         const near = neighborIds(entry, o.catalog);
+        const unitOfOffer = (x: Offer) => stock.unitOf[stock.report.origins[x.id] ?? ""];
         const decision = await decideUnit({
           due,
           unit: {

@@ -1,17 +1,19 @@
 /**
- * Klärfälle des Entdeckens (Plan 0050, E5; Plan 0098, D3), reine Logik auf `DiscoverState.klaerfaelle`: Ein Kandidat, den
- * ein technischer Grund oder ein unsicheres Urteil aufhält, wird weder verworfen noch zurückgestellt. Jeder Lauf prüft ihn
- * erneut (Quelle `klaerfall`). Er endet von selbst: durch Aufnahme, Verwerfung oder den dritten Klärfall am Kandidaten.
+ * Klärfälle des Entdeckens (Plan 0050, E5), reine Logik auf `DiscoverState.klaerfaelle`: Ein Kandidat, den ein
+ * technischer Grund oder eine mögliche Dublette aufhält, wird weder verworfen noch zurückgestellt. Jeder Lauf prüft
+ * ihn erneut (Quelle `klaerfall`), bis Aufnahme, Verwerfung oder ein Mensch ihn beendet.
  */
 import { addDays } from "../../../src/domain/time.ts";
-import { type Find, LONG_POSTPONE_DAYS, postpone } from "./discover.ts";
+import type { Find } from "./discover.ts";
 import type { DiscoverState } from "./discover-state.ts";
 import { normalizeUrl } from "./url.ts";
 
-const END_AFTER = 3;
+/** Ab drei Klärfällen am Kandidaten setzt er einen Monatslauf aus */
+export const SUSPEND_DAYS = 35;
+const SUSPEND_AFTER = 3;
 
 /**
- * `kandidat`: liegt am Kandidaten (Seite leer, Geocoder ohne Treffer, Urteil unklar, ungültige Antwort). `lauf`: liegt am
+ * `kandidat`: liegt am Kandidaten (Seite leer, Geocoder ohne Treffer, Dublette, ungültige Antwort). `lauf`: liegt am
  * Lauf (Zeitbudget, Limit, G3, Geocoder-Ausfall); aktualisiert `zuletzt`, zählt aber nicht für `anzahl`.
  */
 export type KlaerfallArt = "kandidat" | "lauf";
@@ -26,25 +28,23 @@ export function addKlaerfall(
   today: string,
 ): DiscoverState {
   const before = state.klaerfaelle.find((k) => sameUrl(k.url, find.url));
-  const last = before && before.anzahl > 0 ? (before.gezaehlt ?? before.zuletzt) : undefined;
-  // Mehrere Läufe im Monat sind ein Versuch: Sonst wäre eine Website, die drei Tage gestört ist, ein halbes Jahr weg
-  const counts = art === "kandidat" && last?.slice(0, 7) !== today.slice(0, 7);
-  const anzahl = (before?.anzahl ?? 0) + (counts ? 1 : 0);
-  if (counts && anzahl >= END_AFTER)
-    return endKlaerfall(
-      postpone(state, find, `${END_AFTER}-mal ungeklärt, zuletzt: ${grund}`, today, LONG_POSTPONE_DAYS),
-      find.url,
-    );
-  const gezaehlt = counts ? today : last;
+  const anzahl = (before?.anzahl ?? 0) + (art === "kandidat" ? 1 : 0);
+  const suspend = art === "kandidat" && anzahl >= SUSPEND_AFTER;
+  const { aussetzenBis: _, ...rest } = before ?? {};
   const next = {
+    ...rest,
     url: before?.url ?? find.url,
     name: find.name,
-    // ein Lauf-Grund überdeckt nicht den Grund am Kandidaten (Arch-Review S1, m3)
+    // ein Lauf-Grund überdeckt nicht den Grund am Kandidaten, den der Wächter meldet (Arch-Review S1, m3)
     grund: art === "lauf" && before && before.anzahl > 0 ? before.grund : grund,
     seit: before?.seit ?? today,
     zuletzt: today,
     anzahl,
-    ...(gezaehlt ? { gezaehlt } : {}),
+    ...(suspend
+      ? { aussetzenBis: addDays(today, SUSPEND_DAYS) }
+      : before?.aussetzenBis
+        ? { aussetzenBis: before.aussetzenBis }
+        : {}),
   };
   return {
     ...state,
@@ -56,37 +56,9 @@ export function endKlaerfall(state: DiscoverState, url: string): DiscoverState {
   return { ...state, klaerfaelle: state.klaerfaelle.filter((k) => !sameUrl(k.url, url)) };
 }
 
-/** Wer nur auf Platz oder Zeit wartet, verfällt nach einem halben Jahr: Die Suche findet ihn wieder */
-export const withoutExpired = (state: DiscoverState, today: string): DiscoverState => ({
-  ...state,
-  klaerfaelle: state.klaerfaelle.filter((k) => k.anzahl > 0 || k.seit > addDays(today, -LONG_POSTPONE_DAYS)),
-});
-
-/** Offene Klärfälle als Kandidaten (E2, Quelle `klaerfall`), der am längsten nicht geprüfte zuerst */
+/** Offene Klärfälle als Kandidaten (E2, Quelle `klaerfall`); ausgesetzte erst ab `aussetzenBis` */
 export function klaerfallFinds(state: DiscoverState, today: string): Find[] {
   return state.klaerfaelle
     .filter((k) => k.aussetzenBis === undefined || k.aussetzenBis <= today)
-    .sort((a, b) => a.zuletzt.localeCompare(b.zuletzt))
     .map((k) => ({ name: k.name, url: k.url, warum: `offener Klärfall: ${k.grund}`, quelle: "klaerfall" }));
-}
-
-const isOld = (f: Find) => f.quelle === "klaerfall";
-const MAX_OLD_FIRST = 20;
-
-/**
- * Reihenfolge der Prüfung, damit alte Klärfälle neue Funde nicht verdrängen: Sie belegen zuerst höchstens die Hälfte der
- * Plätze und `MAX_OLD_FIRST` Prüfungen, dann kommen neue Funde, dann der Rest
- */
-export function checkQueue(finds: readonly Find[], maxNew: number) {
-  const old = finds.filter(isOld);
-  const [first, fresh, rest] = [old.slice(0, MAX_OLD_FIRST), finds.filter((f) => !isOld(f)), old.slice(MAX_OLD_FIRST)];
-  const share = Math.max(1, Math.floor(maxNew / 2));
-  return {
-    /** Der nächste; `taken`: Aufnahmen aus Klärfällen samt denen, die gerade geprüft werden */
-    next(taken: number): Find | undefined {
-      if (first.length > 0 && taken >= share && fresh.length > 0) rest.unshift(...first.splice(0));
-      return first.shift() ?? fresh.shift() ?? rest.shift();
-    },
-    isEmpty: () => first.length + fresh.length + rest.length === 0,
-  };
 }

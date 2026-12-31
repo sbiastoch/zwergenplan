@@ -2,14 +2,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { type TempRepo, tempRepo } from "../../lib/temp-repo.ts";
-import {
-  CatalogError,
-  commitNewProvider,
-  commitProgrammePages,
-  commitRunState,
-  GateError,
-  publishDiscover,
-} from "./discover-git.ts";
+import { commitNewProvider, commitProgrammePages, commitRunState, GateError, publishDiscover } from "./discover-git.ts";
 
 const repos: TempRepo[] = [];
 afterEach(() => {
@@ -66,15 +59,14 @@ describe("commitNewProvider (Plan 0032, E7 G1/G2/G4)", () => {
     ]);
   });
 
-  it("G2: Änderung an einem bestehenden Eintrag: CatalogError, Arbeitsbaum wie vorher", () => {
+  it("G2: Änderung an einem bestehenden Eintrag bricht ab, ohne Commit", () => {
     const { work, run } = setup();
     write(work.dir, "data/providers.yaml", WITH_NEW.replace("erste", "geändert"));
     write(work.dir, "data/raw/neu.json", "{}\n");
     expect(() => commitNewProvider({ git: run, root: work.dir, id: "neu", message: "x", gate: () => {} })).toThrow(
-      CatalogError,
+      /G2/,
     );
     expect(subjects(work)).toEqual(["start"]);
-    expect(work.git("status", "--porcelain")).toBe("");
   });
 
   it("G2: ein anderer neuer Eintrag als erwartet bricht ab", () => {
@@ -121,15 +113,12 @@ describe("commitProgrammePages (Plan 0049, E3: G1, G2 mit Anhang, G4)", () => {
     s.work.git("commit", "-qam", "anbieter");
     return s;
   };
-  const commit = (s: ReturnType<typeof setup>, urls: string[], gate: () => void = () => {}) =>
-    commitProgrammePages({
-      git: s.run,
-      root: s.work.dir,
-      id: "alt",
-      urls,
-      message: "data: Programmseite für alt (1)",
-      gate,
-    });
+  const commit = (
+    s: ReturnType<typeof setup>,
+    urls: string[],
+    gate: () => void = () => {},
+    message = "data: Programmseite für alt (1)",
+  ) => commitProgrammePages({ git: s.run, root: s.work.dir, id: "alt", urls, message, gate });
 
   it("committet nur data/providers.yaml mit dem Text", () => {
     const s = pflegeSetup();
@@ -137,6 +126,15 @@ describe("commitProgrammePages (Plan 0049, E3: G1, G2 mit Anhang, G4)", () => {
     commit(s, ["https://example.org/b"]);
     expect(subjects(s.work)[0]).toBe("data: Programmseite für alt (1)");
     expect(s.work.git("show", "--name-only", "--format=", "HEAD").trim()).toBe("data/providers.yaml");
+  });
+
+  it("ein Text, der als Argument zu lang wäre (Linux: 128 KiB), steht ganz im Commit", () => {
+    const s = pflegeSetup();
+    write(s.work.dir, "data/providers.yaml", `${ANBIETER}${PAGE}`);
+    const long = `data: Programmseite für alt (1)\n\n${"# Neu: „Krabbelgruppe“ ab 09.10.2026\n".repeat(5000)}`.trim();
+    expect(Buffer.byteLength(long)).toBeGreaterThan(128 * 1024);
+    commit(s, ["https://example.org/b"], undefined, long);
+    expect(s.work.git("log", "-1", "--format=%B").trim()).toBe(long);
   });
 
   it("G2: andere Anhänge als erwartet, eine Änderung daneben oder ein neuer Eintrag brechen ab, ohne Commit", () => {
@@ -191,15 +189,6 @@ describe("commitRunState", () => {
 });
 
 describe("publishDiscover (E7.9)", () => {
-  it("G3 des Entdeckens: mehr neue Anbieter als erlaubt, nichts gepusht (Plan 0098, D4)", () => {
-    const { work, run } = setup();
-    write(work.dir, "data/providers.yaml", WITH_NEW);
-    write(work.dir, "data/raw/neu.json", "{}\n");
-    commitNewProvider({ git: run, root: work.dir, id: "neu", message: "data: neuer Anbieter neu", gate: () => {} });
-    expect(() => publishDiscover({ git: run, validate: () => {}, maxAdded: 0 })).toThrow(/^G3: 1 neue Anbieter/);
-    expect(publishDiscover({ git: run, validate: () => {}, maxAdded: 1 }).pushed).toBe(true);
-  });
-
   it("holt fremde Commits nach, pusht und liefert die Commits mit den SHAs auf main", () => {
     const { origin, work, run } = setup();
     origin.git("checkout", "-q", "main");
@@ -267,19 +256,12 @@ describe("publishDiscover (E7.9)", () => {
     expect(() => publishDiscover({ git: raw.run, validate: () => {}, lauf: "pflege" })).toThrow(/data\/raw\/alt\.json/);
   });
 
-  it("Pflege: mehr Seiten, als G3 erlaubt, werden nicht gepusht", () => {
-    const pages = (n: number) =>
-      Array.from({ length: n }, (_, i) => PAGE.replace("example.org/b", `example.org/b${i}`)).join("");
-    const push = (before: string, after: string) => {
-      const s = setup({ catalog: before });
-      write(s.work.dir, "data/providers.yaml", after);
-      s.work.git("commit", "-qam", "data: Programmseite für alt (1)");
-      return publishDiscover({ git: s.run, validate: () => {}, lauf: "pflege" }).pushed;
-    };
-    expect(push(ANBIETER, ANBIETER + pages(3))).toBe(true);
-    expect(() => push(ANBIETER, ANBIETER + pages(4))).toThrow(/G3.*alt/);
-    const many = Array.from({ length: 7 }, (_, i) => ANBIETER.replace("id: alt", `id: alt${i}`));
-    expect(() => push(many.join(""), many.map((a) => a + pages(3)).join(""))).toThrow(/G3: 21/);
+  it("Pflege: beliebig viele Seiten (Plan 0102, E5)", () => {
+    const pages = Array.from({ length: 60 }, (_, i) => PAGE.replace("example.org/b", `example.org/b${i}`)).join("");
+    const s = setup({ catalog: ANBIETER });
+    write(s.work.dir, "data/providers.yaml", ANBIETER + pages);
+    s.work.git("commit", "-qam", "data: Programmseite für alt (60)");
+    expect(publishDiscover({ git: s.run, validate: () => {}, lauf: "pflege" }).pushed).toBe(true);
   });
 
   it("kosten.csv: Zeilen beider Seiten bleiben beim Rebase, ohne Konflikt (.gitattributes, Arch-Review S2, M1)", () => {

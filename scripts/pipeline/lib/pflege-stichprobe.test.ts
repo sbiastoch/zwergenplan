@@ -371,7 +371,7 @@ describe("scoreZiel1: wiedergefunden oder Ursache", () => {
       row("robots", { gesperrt: ["https://robots.example/kurse"] }),
       row("wartet", { seiten: [seite("https://wartet.example/kurse", true, "3 künftige Daten")] }),
       row("signal", { seiten: [seite("https://signal.example/kurse", false, "kein Terminsignal")] }),
-      row("budget", { fetches: 30 }),
+      row("budget", { fetches: 30, offen: 12 }),
       row("offen", { fetches: 9 }),
     ],
   };
@@ -399,12 +399,12 @@ describe("scoreZiel1: wiedergefunden oder Ursache", () => {
     expect(by["robots"]?.ursache).toBe("robots.txt");
     expect(by["wartet"]?.ursache).toBe("Beweis nicht gelaufen");
     expect(by["signal"]?.ursache).toBe("Signal: kein Terminsignal");
-    expect(by["budget"]?.ursache).toBe("Budget");
+    expect(by["budget"]?.ursache).toBe("Zeit reichte nicht");
     expect(by["offen"]?.ursache).toBe("nicht erreicht");
     expect(by["fehlt"]?.ursache).toBe("nicht gelaufen");
   });
 
-  it("Weiterleitung, Abruffehler, Kandidat ohne Beweis, Budget überzogen, Fehler der Erkundung (Arch-Review A–C, Minor 2)", () => {
+  it("Weiterleitung, Abruffehler, Kandidat ohne Beweis, Fehler der Erkundung (Arch-Review A–C, Minor 2)", () => {
     const zu = "https://zu.example/kurse";
     const ziel = "https://zu.example/programm/kurse";
     const cases = {
@@ -414,7 +414,6 @@ describe("scoreZiel1: wiedergefunden oder Ursache", () => {
         gezogen("weiter-signal", "https://ws.example/kurse"),
         gezogen("abruf", "https://abruf.example/kurse"),
         gezogen("ohne-beweis", "https://ob.example/kurse"),
-        gezogen("ueberzogen", "https://ue.example/kurse"),
         gezogen("kaputt", "https://kaputt.example/kurse"),
       ],
     };
@@ -432,10 +431,8 @@ describe("scoreZiel1: wiedergefunden oder Ursache", () => {
             ],
           }),
           row("abruf", { seiten: [{ ...seite("https://abruf.example/kurse", false, "HTTP 404"), ok: false }] }),
-          // Kandidat, aber kein Beweis (Bremse oder Zeitbudget davor)
+          // Kandidat, aber kein Beweis (Zeitbudget davor)
           row("ohne-beweis", { seiten: [seite("https://ob.example/kurse", true, "3 künftige Daten")] }),
-          // eine Weiterleitung zuletzt überzieht das Budget
-          row("ueberzogen", { fetches: 31 }),
           row("kaputt", { fetches: 0, startAbrufe: 0, fehler: "DNS-Fehler" }),
         ],
       },
@@ -447,7 +444,6 @@ describe("scoreZiel1: wiedergefunden oder Ursache", () => {
       "weiter-signal": "Signal: kein Terminsignal",
       abruf: "Abruf: HTTP 404",
       "ohne-beweis": "Beweis nicht gelaufen",
-      ueberzogen: "Budget",
       kaputt: "Erkundung: DNS-Fehler",
     });
   });
@@ -512,23 +508,6 @@ describe("scoreZiel1: wiedergefunden oder Ursache", () => {
       [ok("Rü\nckbildung"), ok("Yoga für alle"), { ok: false, url: "c", reason: "HTTP 404", cost: 1 }],
     );
     expect(got.map((g) => g.erkennbar)).toEqual([true, false, true, true]);
-  });
-
-  it("recognizable: wegen Crawl-delay nicht abgerufen ist nicht erkennbar (Plan 0063, Test 18)", () => {
-    const got = recognizable(
-      [{ url: "a" }],
-      [
-        {
-          ok: false,
-          url: "a",
-          reason: "robots.txt: Crawl-delay 60 s über der Grenze 10 s",
-          cost: 0,
-          ohneAbruf: true,
-          crawlDelayS: 60,
-        },
-      ],
-    );
-    expect(got.map((g) => g.erkennbar)).toEqual([false]);
   });
 
   it("recognizable: gezogene Blätter- oder Formularseite ist nicht erkennbar, Ursache genannt (Nachtrag 5)", () => {

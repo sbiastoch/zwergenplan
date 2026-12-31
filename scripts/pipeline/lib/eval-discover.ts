@@ -166,17 +166,14 @@ export function termineOf(
     age?: { minMonths: number } | undefined;
   }>,
   providerId: string,
-  entry: {
-    venues: ReadonlyArray<{ id: string; address?: string | undefined; geo?: { lat: number; lon: number } | undefined }>;
-  },
+  entry: { venues: ReadonlyArray<{ id: string; address?: string; geo: { lat: number; lon: number } }> },
 ): Termin[] {
   return offers
     .filter((o) => o.providerId === providerId && forUnderThree(o))
     .flatMap((o) => {
       const v = entry.venues.find((x) => x.id === o.venueId);
       const adresse = v?.address === undefined ? {} : { adresse: v.address };
-      const geo = v?.geo;
-      return geo ? o.sessions.map((s) => ({ start: s.start, lat: geo.lat, lon: geo.lon, ...adresse })) : [];
+      return v ? o.sessions.map((s) => ({ start: s.start, lat: v.geo.lat, lon: v.geo.lon, ...adresse })) : [];
     });
 }
 
@@ -256,13 +253,13 @@ export function quellenZahlen(outcomes: readonly EvalOutcome[]): Record<string, 
   return out;
 }
 
-/** Ausgangswert des Evals (Plan 0050, E7): Suche, Bewerten und Ertragsbeweis wie `discover.yml` */
+/** Ausgangswert des Evals (Plan 0050, E7): Opus high für Suche, Bewerten und Ertragsbeweis wie `discover.yml` */
 const EVAL_MODEL_ENV = {
   LLM_MODEL_DISCOVER: "opus",
   LLM_EFFORT_DISCOVER: "high",
   LLM_MODEL_EXTRACT: "opus",
   LLM_MODEL_FALLBACK: "opus",
-  LLM_EFFORT_EXTRACT: "low",
+  LLM_EFFORT_EXTRACT: "high",
 } as const;
 
 /**

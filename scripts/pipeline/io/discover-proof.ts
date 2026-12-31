@@ -78,7 +78,7 @@ export type Proof =
 
 /**
  * Abruffehler einer Einheit technisch? 404/410 (`dauerhaft`) und robots.txt (`gesperrt`) sagen etwas über die Seite,
- * alles andere (Netz, 5xx, Bot-Schutz, „Eingabe zu groß“, ohne Klasse) ist technisch (Plan 0050, S3-Korrekturen, K1).
+ * alles andere (Netz, 5xx, Bot-Schutz, ohne Klasse) ist technisch (Plan 0050, S3-Korrekturen, K1).
  * Ohne Klasse entscheidet der Grund (`GONE`).
  */
 const technicalFetch = (unit: Pick<FetchedUnit, "klasse" | "reason">): boolean =>
@@ -90,11 +90,11 @@ const technicalFetch = (unit: Pick<FetchedUnit, "klasse" | "reason">): boolean =
  * PDF oder eine unerreichbare robots.txt sind zwar `voruebergehend`, blieben aber oft dauerhaft kaputt im Katalog und
  * fallen deshalb weg. Die Klasse kennt diese Unterscheidung nicht, und sie im Abruf einzuführen änderte den Nachtlauf;
  * daher entscheidet hier der Grund (`reasonOf` in `io/fetch-inputs.ts`, „HTTP 503 für …“, „fetch failed (ECONNRESET)“).
- * Eine erschöpfte Wartezeit je Host (`Crawl-delay`, `paceDecision` in `lib/robots.ts`) liegt am Lauf, nicht an der
- * Seite: Sie bleibt im Eintrag (Plan 0063, Arch-Review M-1). Ausgeschlossen sind nur Sperre und unerreichbare robots.txt.
+ * Reicht die Zeit des Laufs nicht (`paceDecision` in `lib/robots.ts`), liegt das nicht an der Seite: Sie bleibt im
+ * Eintrag (Plan 0063, Arch-Review M-1). Ausgeschlossen sind nur Sperre und unerreichbare robots.txt.
  */
 const RETRYABLE =
-  /\bHTTP (?:429|5\d\d)\b|Zeitüberschreitung|fetch failed|\b(?:ECONNRESET|ECONNREFUSED|ETIMEDOUT|EAI_AGAIN|EPIPE|UND_ERR_\w+)\b|Wartezeit je Host \([^)]*\) erschöpft/;
+  /\bHTTP (?:429|5\d\d)\b|Zeitüberschreitung|fetch failed|\b(?:ECONNRESET|ECONNREFUSED|ETIMEDOUT|EAI_AGAIN|EPIPE|UND_ERR_\w+)\b|Zeit des Laufs reicht nicht/;
 const retryable = (unit: Pick<FetchedUnit, "klasse" | "reason">): boolean =>
   technicalFetch(unit) &&
   !/robots\.txt (?:sperrt|nicht erreichbar)/.test(unit.reason ?? "") &&

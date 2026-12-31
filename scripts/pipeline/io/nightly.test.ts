@@ -18,6 +18,7 @@ import { inNetwork } from "../../../src/domain/regions.ts";
 import type { Provider } from "../../../src/domain/schema.ts";
 import { addDays } from "../../../src/domain/time.ts";
 import { importsOf } from "../../lib/import-graph.ts";
+import { appendProgramme } from "../lib/catalog-yaml.ts";
 import { JUDGE_BRAKES } from "../lib/cost.ts";
 import { emptyState } from "../lib/discover-state.ts";
 import type { CallRecord, ExtractOutcome, Extractor, ExtractResult } from "../lib/extract.ts";
@@ -358,6 +359,25 @@ describe("runNightly (Plan 0032, E5/E6)", () => {
     expect(r.build.written).toBeDefined();
   });
 
+  it("Anbieter mit einer gerade erst angehängten Seite kommen zuletzt: Reißt die Bremse, wartet sie (Plan 0102, E5)", async () => {
+    const order = async (catalog?: (text: string) => string) => {
+      const dirsOf = tempData();
+      const file = join(dirsOf.dataDir, "providers.yaml");
+      if (catalog) writeFileSync(file, catalog(readFileSync(file, "utf8")));
+      const { extractor, seen } = fakeExtractor();
+      await runNightly(options(dirsOf, extractor));
+      return [...new Set(seen)];
+    };
+    const usual = await order();
+    const first = usual[0] ?? "";
+    const withNew = await order((text) =>
+      appendProgramme(text, first, [
+        { url: "https://example.org/neu", kind: "html", use: "termine", auto: "2026-10-05" },
+      ]),
+    );
+    expect(withNew).toEqual([...usual.slice(1), first]);
+  });
+
   it("reißt der letzte Anbieter die Bremse, ist sie trotzdem erreicht", async () => {
     const dirsOf = tempData();
     const { extractor, seen } = fakeExtractor();
@@ -645,6 +665,7 @@ describe("runNightly: Seitenausfall kostet nur die Seite (Plan 0048, Ziel 1)", (
       watchFindings({
         raws: readRawDir(join(dirsOf.dataDir, "raw")),
         catalog: readCatalog(join(dirsOf.dataDir, "providers.yaml")),
+        discover: [],
         today,
         jumps: undefined,
         rawPages: undefined,
@@ -1127,7 +1148,7 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
       );
     });
 
-    it("ein strittiges Angebot am unklaren Ort behält ihn, auch in den Nächten danach (Plan 0086, E3; ADR 0065)", async () => {
+    it("ein strittiges Angebot am unklaren Ort behält ihn, auch in den Nächten danach (Plan 0086, E3; ADR 0067)", async () => {
       const dirsOf = tempData();
       const lost: Extractor = async (input) => ({
         outcome: okOutcome(treffs.map((e) => ({ ...e, venueId: input.places?.unclear.add("Saal") ?? "" }))),
@@ -1746,7 +1767,7 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
     });
   });
 
-  it("Bestand aus der Zeit vor ADR 0065 (gehalten, unklar): Die nächste Nacht legt ihn vor und übernimmt die Lesung", async () => {
+  it("Bestand aus der Zeit vor ADR 0067 (gehalten, unklar): Die nächste Nacht legt ihn vor und übernimmt die Lesung", async () => {
     const { dirsOf, ids } = await baseline();
     await gateNight(dirsOf, { judge: fakeJudge(BROKEN).judge });
     const rawFile = join(dirsOf.dataDir, "raw", `${PROVIDER}.json`);

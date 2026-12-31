@@ -93,13 +93,9 @@
    ],
    "inputHash": "007ab6fc815b60321296156138a57a89c50b4aa46c52b7d15b2edeee918f5a75",
    "model": "haiku",
-   "status": "fehler",
-   "reason": "https://www.dance-maxx.de/tanzschule-nuernberg/tanzkurse/: robots.txt nicht erreichbar (fetch failed (UND_ERR_SOCKET)), die Seite auch nicht (fetch failed (UND_ERR_SOCKET))",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "status": "ok",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-28T14:14:22+01:00",
-   "failingSince": "2026-12-31T09:33:27+01:00",
-   "klasse": "voruebergehend",
-   "klasseSince": "2026-12-31T09:33:27+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
     "excerpt": "40a5272a5fca80f2",
@@ -122,13 +118,9 @@
    "events": [],
    "inputHash": "3adf9dd5a19342289b63be586fc153e393bc408a6204f56f3ee49927d0d7b7f9",
    "model": "haiku",
-   "status": "fehler",
-   "reason": "https://www.dance-maxx.de/kursplan/fit-dank-baby-mini/: robots.txt nicht erreichbar (fetch failed (UND_ERR_SOCKET)), die Seite auch nicht (fetch failed (UND_ERR_SOCKET))",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "status": "keine-termine",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
-   "failingSince": "2026-12-31T09:33:27+01:00",
-   "klasse": "voruebergehend",
-   "klasseSince": "2026-12-31T09:33:27+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
     "excerpt": "40a5272a5fca80f2",
@@ -145,13 +137,9 @@
    "events": [],
    "inputHash": "d865e829bd810876683211d3172e85a7a1ae371a82bfc43b5931c9b2f084e83f",
    "model": "haiku",
-   "status": "fehler",
-   "reason": "https://www.dance-maxx.de/kursplan/eltern-kind-tanz/: robots.txt nicht erreichbar (fetch failed (UND_ERR_SOCKET)), die Seite auch nicht (fetch failed (UND_ERR_SOCKET))",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "status": "keine-termine",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
-   "failingSince": "2026-12-31T09:33:27+01:00",
-   "klasse": "voruebergehend",
-   "klasseSince": "2026-12-31T09:33:27+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
     "excerpt": "40a5272a5fca80f2",
@@ -168,13 +156,9 @@
    "events": [],
    "inputHash": "f23ec395827f206569bfbb92af267cf0bae28430d1edb037dd8bd2c6c9a5cf7c",
    "model": "haiku",
-   "status": "fehler",
-   "reason": "https://dance-maxx.de/kursplan/fit-dank-baby-maxi/: robots.txt nicht erreichbar (fetch failed (UND_ERR_SOCKET)), die Seite auch nicht (fetch failed (UND_ERR_SOCKET))",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "status": "keine-termine",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
-   "failingSince": "2026-12-31T09:33:27+01:00",
-   "klasse": "voruebergehend",
-   "klasseSince": "2026-12-31T09:33:27+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
     "excerpt": "40a5272a5fca80f2",
@@ -191,7 +175,7 @@
  "beilagen": {
   "seite:https://calendly.com/dance-maxx-info/kostenlose-probestunde-fitdankbaby-in-nurnberg": {
    "status": "ok",
-   "checkedAt": "2026-12-31T09:33:27+01:00"
+   "checkedAt": "2026-12-31T10:50:10+01:00"
   }
  }
 }

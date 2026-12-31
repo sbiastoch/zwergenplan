@@ -114,15 +114,9 @@ export const NIGHT_BRAKES: Brakes = { maxCalls: 500, maxTokens: 3_200_000 };
 export const DISCOVER_BRAKES: Brakes = { maxCalls: 1500, maxTokens: 150_000_000 };
 
 /**
- * Standard der Pflege (Plan 0049, E5), je Lauf: jeder Kandidat jedes Anbieters bekommt einen Ertragsbeweis (Plan 0097,
- * E2, E4). Hochgerechnet aus dem Lauf vom 2026-12-30 (137 Aufrufe für 44 von 67 Anbietern) und verdoppelt (ADR 0033,
- * Punkt 7). Die Aufrufe von Aufnahme-Richter und zweiter Instanz zählen mit, stecken aber nicht in der Hochrechnung;
- * greift die Bremse, kommt der Rest in der Woche darauf (ADR 0062).
- */
-export const PFLEGE_BRAKES: Brakes = { maxCalls: 600, maxTokens: 30_000_000 };
-/**
- * Zeitbudget der Pflege in Minuten (E5); der Job hat 90 Minuten mehr (`BUDGET_PFLEGE` in discover.yml). 120 reichten für
- * 44 bis 54 von 67 Anbietern, und zwar jede Woche dieselben (Plan 0097, E4).
+ * Zeitbudget der Pflege in Minuten (E5); der Job hat 90 Minuten mehr (`BUDGET_PFLEGE` in discover.yml), GitHub erlaubt
+ * sechs Stunden. Es ist die einzige Grenze des Laufs: Jeder Kandidat bekommt genau einen Beweis, und was offen bleibt,
+ * macht der nächste Lauf (ADR 0063).
  */
 export const PFLEGE_BUDGET_MIN = 240;
 /**
@@ -142,30 +136,26 @@ export const JUDGE_BRAKES: Brakes = { maxCalls: 60, maxTokens: 6_000_000 };
 
 /**
  * Grenzen des Aufnahme-Richters und der zweiten Instanz je Nacht (Plan 0098). Eine angehängte Seite braucht meist je einen
- * Aufruf; was nicht drankommt, wartet eine Nacht und erscheint so lange nicht
+ * Aufruf; was nicht drankommt, wartet eine Nacht und erscheint so lange nicht. Die Pflege hängt an, was sie findet, also
+ * liegen sie weit darüber und halten nur eine Schleife auf (ADR 0063).
  */
-export const ADMISSION_BRAKES: Brakes = { maxCalls: 60, maxTokens: 6_000_000 };
-const APPEAL_BRAKES: Brakes = { maxCalls: 40, maxTokens: 6_000_000 };
-/** Dieselbe Grenze je Aufruf, wenn eine Nacht mehr als die üblichen 20 Angebote nachprüft (`recheckLimit`) */
-export const appealBrakes = (rechecks: number): Brakes => {
-  const maxCalls = Math.max(APPEAL_BRAKES.maxCalls, rechecks * 2);
-  return { maxCalls, maxTokens: Math.round((APPEAL_BRAKES.maxTokens / APPEAL_BRAKES.maxCalls) * maxCalls) };
-};
+export const ADMISSION_BRAKES: Brakes = { maxCalls: 300, maxTokens: 30_000_000 };
+export const APPEAL_BRAKES: Brakes = { maxCalls: 200, maxTokens: 30_000_000 };
 
 /**
- * Grenze der Nachfrage zu Lücken je Nacht (Plan 0100, N5), Haiku: das Doppelte des größten gemessenen Laufs. Das war am
- * 2026-12-31 die jeweils erste Nacht mit allen offenen Lücken: 89 Aufrufe (`vgn`), 461 000 Tokens im Opus-Gegenwert
- * (`vrr`). Was nicht drankommt, wartet eine Nacht
+ * Grenze der Nachfrage zu Lücken je Nacht (Plan 0100, N5), Haiku. Der größte gemessene Lauf war am 2026-12-31 die jeweils
+ * erste Nacht mit allen offenen Lücken: 89 Aufrufe (`vgn`), 461 000 Tokens im Opus-Gegenwert (`vrr`). Diese Grenze und
+ * die beiden danach liegen weit darüber und halten nur eine Schleife auf (ADR 0063). Was nicht drankommt, wartet eine Nacht
  */
-export const GAPS_BRAKES: Brakes = { maxCalls: 180, maxTokens: 1_000_000 };
+export const GAPS_BRAKES: Brakes = { maxCalls: 900, maxTokens: 5_000_000 };
 /** Grenze ihrer Bestätigung je Nacht, Opus; gemessen 14 Aufrufe, 168 000 Tokens */
-export const GAPS_CHECK_BRAKES: Brakes = { maxCalls: 30, maxTokens: 350_000 };
+export const GAPS_CHECK_BRAKES: Brakes = { maxCalls: 150, maxTokens: 2_000_000 };
 
 /**
  * Grenze der Suche nach Seiten je Nacht, Opus: höchstens fünf Anbieter. Die fünf teuersten der Messung brauchten zusammen
  * 10 Aufrufe und 317 000 Tokens
  */
-export const GAPS_PAGES_BRAKES: Brakes = { maxCalls: 20, maxTokens: 650_000 };
+export const GAPS_PAGES_BRAKES: Brakes = { maxCalls: 100, maxTokens: 3_500_000 };
 
 /** Grenze einer Güteprüfung (Plan 0075, E1): eine Messung braucht bis zu 320 Aufrufe, Opus */
 export const QUALITY_BRAKES: Brakes = { maxCalls: 600, maxTokens: 15_000_000 };
@@ -238,9 +228,6 @@ export const stepBrakeHit = (step: Step, calls: readonly CallRecord[], brakes: B
   );
 export const judgeBrakeHit = (calls: readonly CallRecord[], brakes: Brakes = JUDGE_BRAKES): BrakeKind | undefined =>
   stepBrakeHit("judge", calls, brakes);
-
-/** Erreichte Bremse über alle Aufrufe, auch die der Richter (Pflege) */
-export const totalBrakeHit = hitOf;
 
 export const COST_CSV_HEADER =
   "datum,lauf,region,aufrufe,tokens_ein,tokens_aus,usd_schaetzung,abbruch,neue_anbieter,geaenderte_anbieter";

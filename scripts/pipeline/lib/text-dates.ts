@@ -140,6 +140,15 @@ export function printedDays(source: string): Set<string> {
   ]);
 }
 
+const MONTH_WORD = new RegExp(`(?<!\\p{L})(?:${MONTHS.map(([m]) => m).join("|")})(?!\\p{L})\\.?`, "giu");
+/** Eine Zeile ohne Tag, Monat und Zeitraum: Woran sich zwei Blätter eines Kalenders immer unterscheiden */
+export const withoutDays = (line: string): string =>
+  [LISTED, PAGE_CLOCK, SPAN_START, DATE, DATE_NAMED, SPACED, ISO_DAY, MONTH_WORD].reduce(
+    // „1. und 2. Gruppe“ sieht aus wie eine Aufzählung von Tagen, nennt aber keinen
+    (rest, pattern) => rest.replace(pattern, (m) => (pattern === LISTED && printedDays(m).size === 0 ? m : " ")),
+    line,
+  );
+
 /** Ein Tag in einem Zeitraum, auch ohne Monat („vom 11. bis 25. Januar“) */
 const SPAN_DAY = String.raw`\d{1,2}\.(?:\s?(?:\d{1,2}\.|[a-zä]{3,9}\.?))?(?:\s?(?:\d{4}|\d{2}))?(?!\d)`;
 /** „Kursende: 06.07.“, „letzter Termin: 24.03.“, aber nicht „Ende der Anmeldung“ */

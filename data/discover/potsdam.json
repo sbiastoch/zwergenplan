@@ -1,0 +1,60 @@
+{
+ "region": "potsdam",
+ "abgelehnt": [],
+ "zurueckgestellt": [],
+ "orte": {},
+ "klaerfaelle": [],
+ "seiten": [
+  {
+   "url": "https://www.treffpunktfreizeit.de/kurse/gesundheit-sport-entspannung/",
+   "anbieter": "treffpunkt-freizeit",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "kein neues Angebot",
+   "stand": "1c0b71fdfaa0e2c1"
+  },
+  {
+   "url": "https://www.treffpunktfreizeit.de/kurse/kinderbetreuung/",
+   "anbieter": "treffpunkt-freizeit",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "1c0b71fdfaa0e2c1"
+  },
+  {
+   "url": "https://xn--brgerhaus-bornim-jzb.de/",
+   "anbieter": "buergerhaus-bornim",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "0db2c562f132a16a"
+  },
+  {
+   "url": "https://xn--brgerhaus-bornim-jzb.de/mec-category/angebot-im-haus/",
+   "anbieter": "buergerhaus-bornim",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "0db2c562f132a16a"
+  },
+  {
+   "url": "https://xn--brgerhaus-bornim-jzb.de/veranstaltungskalender/",
+   "anbieter": "buergerhaus-bornim",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "kein neues Angebot",
+   "stand": "0db2c562f132a16a"
+  }
+ ],
+ "gepflegt": [
+  {
+   "anbieter": "buergerhaus-bornim",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "treffpunkt-freizeit",
+   "datum": "2026-12-31"
+  }
+ ],
+ "erkundung": []
+}

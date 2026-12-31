@@ -219,7 +219,7 @@ describe("readVerdicts", () => {
     expect(s[0]).toEqual({ id: "aaaaaaaa", kind: "gleich", index: 7, start: S2 });
   });
 
-  it("gleich auf einen vergebenen Beginn entscheidet nichts, ist aber eine Antwort: zählt zur Frist (ADR 0065)", () => {
+  it("gleich auf einen vergebenen Beginn entscheidet nichts, ist aber eine Antwort: zählt zur Frist (ADR 0067)", () => {
     const fresh: FreshEvent[] = [
       { index: 0, event: raw("Babykonzert", "einmalig"), starts: [S2], takenStarts: [S1], taken: false },
     ];
@@ -300,6 +300,11 @@ describe("Teilung und mergeVerdicts", () => {
       [true, false],
       [false, true],
     ]);
+    // Zwei Kursseiten, die nicht zusammen in eine Frage passen, kommen in verschiedene Teile (Plan 0102, E7)
+    const words = (n: number) => `\n${"Bitte eine Decke mitbringen.\n".repeat(n)}`;
+    const huge = `${details.replace("\n\n", `${words(10_000)}\n\n`)}${words(3_000)}`;
+    const apart = splitJudgeInput(input({ text, details: huge }), 25_000);
+    expect(apart.map((p) => p.details?.includes("kurs=1"))).toEqual([false, true]);
     for (const p of parts) {
       expect(p.lost).toEqual(input().lost);
       expect(p.fresh).toEqual(fresh);

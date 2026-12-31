@@ -1,7 +1,7 @@
 /**
  * Nächte mit ID-Gate nachspielen (Plan 0100, Freigabe der Etappe 4), als strenge Probe: Jede geänderte Einheit gilt als
  * neu ausgewertet, und der Richter sagt immer `unklar`. Bestand, Ruhe und strittige Angebote laufen über alle Nächte
- * fort. Verlangt ist: Kein Build scheitert, und keine ID mit künftigem Termin geht, die nicht nach ADR 0065 gehen darf.
+ * fort. Verlangt ist: Kein Build scheitert, und keine ID mit künftigem Termin geht, die nicht nach ADR 0067 gehen darf.
  */
 import type { Offer, OffersFile } from "../../../src/domain/schema.ts";
 import { berlinIsoDate } from "../../../src/domain/time.ts";

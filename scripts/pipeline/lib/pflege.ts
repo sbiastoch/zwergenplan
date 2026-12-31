@@ -9,13 +9,12 @@ import { z } from "zod";
 import { type Anbieter, Offer, type OffersFile, type Provider } from "../../../src/domain/schema.ts";
 import { addDays, berlinIsoDate, daysBetween, formatGermanDate } from "../../../src/domain/time.ts";
 import { buildFromState } from "./build-offers.ts";
-import type { DiscoverState, PflegeErgebnis, Seite } from "./discover-state.ts";
+import type { DiscoverState, Erkundung, PflegeErgebnis, Seite } from "./discover-state.ts";
 import { mergeProofUnit } from "./katalog-budget.ts";
 import type { ProviderRaw, UnitState, Verdict } from "./raw.ts";
-import { eventUnits } from "./refresh.ts";
-import { adoptedOn, unitIdOf, unitsOf } from "./units.ts";
+import type { CrawlResult, CrawlRules } from "./site-crawl.ts";
+import { unitsOf } from "./units.ts";
 import { canonicalUrl, normalizeUrl } from "./url.ts";
-import { eventsIn, isAdmitted } from "./verdicts.ts";
 import { asRead } from "./wording.ts";
 
 /** Eine Einheit fällt aus dem Vergleichsstand, wenn sie seit so vielen Kalendertagen `dauerhaft` scheitert (E2, Ziel 3) */
@@ -35,22 +34,6 @@ const REST: Readonly<Partial<Record<PflegeErgebnis, number>>> = {
 };
 
 type Programm = Anbieter["programme"][number];
-
-/** G3 (E3): höchstens so viele angehängte Seiten je Anbieter und je Lauf, nur live (Plan 0097, E3) */
-export const MAX_APPEND_PER_PROVIDER = 3;
-export const MAX_APPEND_PER_RUN = 20;
-/** So viele selbst angehängte Seiten trägt ein Anbieter zugleich (Plan 0098, P5) */
-export const MAX_AUTO_PAGES = 10;
-/** So lange zählt eine angehängte Seite, von der nichts gezeigt wird */
-const IDLE_AUTO_DAYS = 56;
-
-/** Angehängte Seiten, die zählen: Eine tote oder leere nähme sonst für immer einer neuen den Platz */
-export const livingAutoPages = (p: Pick<Anbieter, "programme">, raw: ProviderRaw | undefined, today: string): number =>
-  p.programme.filter((g) => {
-    if (g.auto === undefined || g.auto === adoptedOn(p)) return false;
-    const unit = raw?.units[unitIdOf(g)];
-    return daysBetween(g.auto, today) < IDLE_AUTO_DAYS || eventUnits(eventsIn(unit).filter(isAdmitted), today) > 0;
-  }).length;
 
 /** Scheitert seit mindestens `DURABLE_MIN_DAYS` Kalendertagen (Europe/Berlin) dauerhaft */
 const durableLong = (u: Pick<UnitState, "klasse" | "klasseSince">, today: string): boolean =>
@@ -208,10 +191,11 @@ export const listPages = (links: ReadonlyArray<{ label: string; url: string }>):
 
 /**
  * Reihenfolge des Pflegelaufs (E5): Anbieter mit einer Einheit `dauerhaft` seit zwei Kalendertagen zuerst, dann nach
- * dem letzten Pflegelauf (nie gepflegt ganz vorn), bei Gleichstand nach ID. So verhungert keiner.
+ * dem letzten Pflegelauf (nie gepflegt ganz vorn). So verhungert keiner. Bei Gleichstand die angefangenen Websites
+ * zuerst, denn sie sind groß und laufen dann neben den übrigen (Plan 0102, E3), sonst nach ID.
  */
 export function careOrder(
-  providers: ReadonlyArray<{ id: string; durable: boolean }>,
+  providers: ReadonlyArray<{ id: string; isUnfinished: boolean; durable: boolean }>,
   gepflegt: ReadonlyArray<{ anbieter: string; datum: string }>,
 ): string[] {
   const last = new Map(gepflegt.map((g) => [g.anbieter, g.datum] as const));
@@ -220,9 +204,85 @@ export function careOrder(
       (a, b) =>
         Number(b.durable) - Number(a.durable) ||
         (last.get(a.id) ?? "").localeCompare(last.get(b.id) ?? "") ||
+        Number(b.isUnfinished) - Number(a.isUnfinished) ||
         a.id.localeCompare(b.id),
     )
     .map((p) => p.id);
+}
+
+const HASH_LENGTH = 8;
+/** Prüfsumme einer besuchten Seite (normalisierte URL) in `erkundung` */
+const pageHash = (key: string) => createHash("sha256").update(key).digest("hex").slice(0, HASH_LENGTH);
+const hashesOf = (besucht: string) => besucht.match(/.{8}/g) ?? [];
+
+/**
+ * Wo der letzte Lauf bei diesem Anbieter aufhörte (Plan 0102, E3). Nach acht Wochen beginnt er von vorn, sonst sähe er auf
+ * einer Website, die nie zu Ende geht, neue Seiten vorn nicht mehr.
+ */
+export const openExploration = (
+  state: Pick<DiscoverState, "erkundung"> | undefined,
+  id: string,
+  today: string,
+): Erkundung | undefined => state?.erkundung.find((e) => e.anbieter === id && daysBetween(e.seit, today) < REST_DAYS);
+
+/** Fortsetzung für den Seitenfinder */
+export function resumeOf(e: Erkundung): NonNullable<CrawlRules["resume"]> {
+  const seen = new Set(hashesOf(e.besucht));
+  return { open: e.offen, isVisited: (key) => seen.has(pageHash(key)) };
+}
+
+/** Rang der Kandidaten in `offen`: vor jeder Seite, die noch niemand gelesen hat */
+const CANDIDATE_SCORE = 99;
+/** Rang der Übersichten in `offen`: gleich danach */
+const OVERVIEW_SCORE = 98;
+
+/**
+ * Was der nächste Lauf fortsetzt, oder nichts, wenn dieser überall hinkam: Dann beginnt er von vorn und findet auch einen
+ * Kandidaten wieder, dessen Beweis scheiterte (`fehler` ruht nicht). Übersichten, die zu Kandidaten führten, holt jede
+ * Fortsetzung wieder: Ein neuer Kurs erscheint meist dort, und der Rest einer großen Website braucht Wochen.
+ */
+export function explorationAfter(o: {
+  before: Erkundung | undefined;
+  anbieter: string;
+  crawl: Pick<CrawlResult, "open" | "visited" | "pages">;
+  /** Seiten, die zu einem Kandidaten führten */
+  overviews: readonly string[];
+  /** Kandidaten, zu deren Beweis der Lauf nicht kam */
+  unproven: readonly string[];
+  /** Kandidaten, deren Beweis oder Commit scheiterte */
+  failed: readonly string[];
+  today: string;
+}): Erkundung | undefined {
+  const { anbieter, before, crawl } = o;
+  // Kandidaten des letzten Laufs, die heute nur vorübergehend nicht kamen: Sonst gälten sie als gelesen
+  const waiting = new Set(before?.offen.filter((x) => x.score === CANDIDATE_SCORE).map((x) => x.url));
+  const missed = crawl.pages.flatMap(({ url, result: r }) =>
+    !r.ok && (r.isTemporary || r.endsHost) && waiting.has(url) ? [url] : [],
+  );
+  const unproven = [...o.unproven, ...missed];
+  // Die Website ist zu Ende gelesen, nur Beweise fehlen: Die kommen im nächsten Lauf zuerst, und er liest neu
+  if (crawl.open.length === 0)
+    return unproven.length === 0
+      ? undefined
+      : {
+          anbieter,
+          seit: before?.seit ?? o.today,
+          offen: unproven.map((url) => ({ url, score: CANDIDATE_SCORE })),
+          besucht: "",
+        };
+  const known = (before?.offen ?? []).filter((x) => x.score === OVERVIEW_SCORE);
+  const offen = new Map([
+    ...crawl.open.map((x) => [x.url, x.score] as const),
+    ...[...known.map((x) => x.url), ...o.overviews].map((url) => [url, OVERVIEW_SCORE] as const),
+    ...[...unproven, ...o.failed].map((url) => [url, CANDIDATE_SCORE] as const),
+  ]);
+  const visited = new Set([...hashesOf(before?.besucht ?? ""), ...crawl.visited.map(pageHash)]);
+  return {
+    anbieter,
+    seit: before?.seit ?? o.today,
+    offen: [...offen].map(([url, score]) => ({ url, score })).sort((a, b) => b.score - a.score),
+    besucht: [...visited].sort().join(""),
+  };
 }
 
 /**
@@ -251,13 +311,15 @@ export function rejectedUrls(states: ReadonlyArray<Pick<DiscoverState, "abgelehn
 
 /**
  * Nächster Zustand (E4): Geprüfte Seiten ersetzen ihre alten Einträge; Einträge mit abgelaufener Ruhezeit, die der
- * Lauf bei einem gepflegten Anbieter nicht mehr sah, entfallen. `gepflegt` bekommt das Datum für jeden gepflegten
- * Anbieter, auch ohne Kandidaten.
+ * Lauf bei einem gepflegten Anbieter nicht mehr sah, entfallen. `gepflegt` bekommt das Datum für jeden Anbieter, der
+ * dran war, auch ohne Kandidaten und unfertig (Plan 0102, E3).
  */
-export function nextState<S extends { seiten: Seite[]; gepflegt: Array<{ anbieter: string; datum: string }> }>(
+export function nextState<S extends Pick<DiscoverState, "seiten" | "gepflegt" | "erkundung">>(
   state: S,
   run: {
     cared: readonly string[];
+    /** Websites, mit denen der Lauf nicht fertig wurde */
+    unfinished: readonly Erkundung[];
     checked: readonly Seite[];
     /** je gepflegtem Anbieter die URLs der Kandidaten, die der Lauf sah (auch ruhende) */
     seen: ReadonlyMap<string, ReadonlySet<string>>;
@@ -277,10 +339,16 @@ export function nextState<S extends { seiten: Seite[]; gepflegt: Array<{ anbiete
     ...state.gepflegt.filter((g) => !cared.has(g.anbieter)),
     ...run.cared.map((anbieter) => ({ anbieter, datum: run.today })),
   ].sort((a, b) => a.anbieter.localeCompare(b.anbieter));
+  // auch wer nicht dran war, weil sein Host schon beendet war, hat nur einen Eintrag
+  const renewed = new Set([...run.cared, ...run.unfinished.map((e) => e.anbieter)]);
   return {
     ...state,
     seiten: [...kept, ...checked.values()].sort((a, b) => keyOf(a.url).localeCompare(keyOf(b.url))),
     gepflegt,
+    erkundung: [
+      ...state.erkundung.filter((e) => !renewed.has(e.anbieter) && daysBetween(e.seit, run.today) < REST_DAYS),
+      ...run.unfinished,
+    ].sort((a, b) => a.anbieter.localeCompare(b.anbieter)),
   };
 }
 
@@ -302,20 +370,20 @@ export interface ReportCandidate {
 
 export interface ReportRow {
   id: string;
-  /** gezählte Abrufe der Erkundung (höchstens 30, Nachtrag 3) */
+  /** Abrufe der Erkundung ohne die Startseiten */
   fetches: number;
-  /** Abrufe der Startseiten aus dem Katalog, die nicht zählen (Nachtrag 3, N3 a) */
+  /** Abrufe der Startseiten aus dem Katalog */
   startAbrufe: number;
   gesperrt: readonly string[];
-  /** wegen `Crawl-delay` nicht abgerufen, „<URL> (60 s)“ (Plan 0063, E6) */
-  crawlDelay?: readonly string[];
+  /** Adressen, zu denen der Lauf nicht kam; der nächste macht dort weiter (Plan 0102, E3) */
+  offen?: number;
+  /** Hosts, die in diesem Lauf keine Anfrage mehr bekamen, „<Host>: <Grund>“ */
+  beendet?: readonly string[];
   kandidaten: readonly ReportCandidate[];
   /** Seiten, die seit zwei Tagen dauerhaft scheitern (Ersatz gesucht) */
   ersatzFuer?: readonly string[];
   /** Fehler der Erkundung selbst */
   fehler?: string;
-  /** weitere Hinweise zum Anbieter (G3, G1 rot) */
-  hinweise?: readonly string[];
 }
 
 /** Fremder Text im Bericht: einzeilig, `@` entschärft (Webtext soll im Issue niemanden erwähnen), gekürzt */
@@ -327,7 +395,6 @@ function clean(s: string, max = 120): string {
 /** „falsch: „Titel“ – Grund“ */
 const judgedText = (u: Judged) => `${u.kind}: „${clean(u.title, 80)}“${u.reason ? ` – ${clean(u.reason, 200)}` : ""}`;
 
-/** „n Abrufe (+ m Startseiten)“: Startseiten aus dem Katalog zählen nicht zum Budget (Nachtrag 3) */
 const abrufe = (counted: number, starts: number) => `${counted} Abrufe (+ ${starts} Startseiten)`;
 
 /** Bericht des Pflegelaufs (E5): je Anbieter Seiten, Kandidaten und Ergebnis, Hinweise, die Liste „würde anhängen“, Summen */
@@ -339,19 +406,11 @@ export function pflegeReport(r: {
   abort: string | undefined;
   kosten: string;
   rows: readonly ReportRow[];
-  /** Hinweise zum ganzen Lauf (G3) */
+  /** Hinweise zum ganzen Lauf */
   hinweise?: readonly string[];
-  /**
-   * live: die wirklich angehängten Seiten. Bewiesene, aber nach einem Abbruch nicht committete stehen unter
-   * „Bewiesen, nicht angehängt“ (Arch-Review S2, Minor 2).
-   */
-  angehaengt?: ReadonlyArray<{ anbieter: string; url: string }>;
 }): string {
   const all = r.rows.flatMap((row) => row.kandidaten.map((k) => ({ row, k })));
-  const proven = all.filter(({ k }) => k.ergebnis === "anhaengen");
-  const done = r.angehaengt && new Set(r.angehaengt.map((a) => `${a.anbieter} ${a.url}`));
-  const append = done ? proven.filter(({ row, k }) => done.has(`${row.id} ${k.url}`)) : proven;
-  const notAppended = done ? proven.filter(({ row, k }) => !done.has(`${row.id} ${k.url}`)) : [];
+  const append = all.filter(({ k }) => k.ergebnis === "anhaengen");
   const count = (e: ReportErgebnis) => all.filter(({ k }) => k.ergebnis === e).length;
   const sum = (f: (row: ReportRow) => number) => r.rows.reduce((n, x) => n + f(x), 0);
   const ergebnisse: ReportErgebnis[] = [
@@ -385,14 +444,6 @@ export function pflegeReport(r: {
     ...(append.length === 0
       ? ["keine"]
       : append.map(({ row, k }) => `- ${row.id}: ${k.url} (${k.kind}${k.browser ? ", Browser" : ""})${first(k)}`)),
-    ...(notAppended.length > 0
-      ? [
-          "",
-          `## Bewiesen, nicht angehängt (${notAppended.length})`,
-          "",
-          ...notAppended.map(({ row, k }) => `- ${row.id}: ${k.url} (${k.kind}) – Lauf vorzeitig beendet${first(k)}`),
-        ]
-      : []),
     "",
     "## Je Anbieter",
     "",
@@ -402,8 +453,8 @@ export function pflegeReport(r: {
     if (row.fehler) lines.push(`- Fehler: ${clean(row.fehler)}`);
     for (const u of row.ersatzFuer ?? []) lines.push(`- Ersatz für ${u} gesucht (dauerhaft seit zwei Tagen)`);
     for (const u of row.gesperrt) lines.push(`- robots.txt gesperrt: ${u}`);
-    for (const u of row.crawlDelay ?? []) lines.push(`- Crawl-delay, nicht abgerufen: ${u}`);
-    for (const h of row.hinweise ?? []) lines.push(`- ${clean(h, 300)}`);
+    for (const h of row.beendet ?? []) lines.push(`- keine weiteren Anfragen an ${clean(h, 300)}`);
+    if (row.offen) lines.push(`- noch ${row.offen} Adressen offen, der nächste Lauf macht dort weiter`);
     for (const k of row.kandidaten) {
       const notes = [...(k.grund ? [clean(k.grund)] : []), ...k.hinweise].join("; ");
       lines.push(
@@ -420,7 +471,7 @@ export function pflegeReport(r: {
 const CARE_DAYS = 21;
 
 /**
- * Ampel des Pflegelaufs: Reicht Zeit oder Bremse nicht für alle, ist das in Ordnung, solange jeder Anbieter in den
+ * Ampel des Pflegelaufs: Reicht die Zeit oder das Kontingent des Modells nicht für alle, ist das in Ordnung, solange jeder Anbieter in den
  * letzten `CARE_DAYS` Tagen dran war (Plan 0098, P5). Das gilt auch für einen Lauf, der zu Ende kam: Scheitert die
  * Erkundung eines Anbieters jede Woche, fällt es so auf. Wer noch nie dran war, steht im nächsten Lauf vorn.
  */
@@ -431,7 +482,7 @@ export function pflegeAmpel(o: {
   gepflegt: ReadonlyArray<{ anbieter: string; datum: string }>;
   today: string;
 }): "rot" | "gruen" {
-  if (o.abort && !["zeit", "aufrufe", "tokens"].includes(o.abort)) return "rot";
+  if (o.abort && !["zeit", "limit"].includes(o.abort)) return "rot";
   const ids = new Set(o.participants);
   const isLate = o.gepflegt.some((g) => ids.has(g.anbieter) && daysBetween(g.datum, o.today) > CARE_DAYS);
   return isLate ? "rot" : "gruen";
@@ -467,8 +518,9 @@ export const PflegeLauf = z.object({
       fetches: z.number(),
       startAbrufe: z.number(),
       gesperrt: z.array(z.string()),
-      /** optional: `pflege-ziel1` liest auch Läufe von vor Plan 0063 (Review, Minor 3) */
-      crawlDelay: z.array(z.string()).optional(),
+      /** optional: `pflege-ziel1` liest auch ältere Läufe */
+      offen: z.number().int().optional(),
+      beendet: z.array(z.string()).optional(),
       fehler: z.string().optional(),
       kandidaten: z.array(
         z.object({
@@ -539,6 +591,9 @@ export function programmeCommitMessage(o: {
   ].join("\n");
 }
 
+/** GitHub nimmt höchstens 65.536 Zeichen; Rest für Einleitung und Fuß */
+const ISSUE_LIST_CHARS = 60_000;
+
 /**
  * Text des Issues „Pflege <datum>: n Seiten angehängt“ (E5) aus den gepushten Commits, wie `newProvidersIssue`: je
  * Seite Commit-Link, Anbieter, URL und darunter neue Angebote, Hinweise und Ersatz. Ohne Anhang `undefined`.
@@ -565,12 +620,20 @@ export function pflegeIssue(
   });
   if (pages === 0) return undefined;
   const what = pages === 1 ? "Programmseite" : "Programmseiten";
+  let size = 0;
+  const cut = lines.findIndex((l) => {
+    size += l.length + 1;
+    return size > ISSUE_LIST_CHARS;
+  });
+  const fitting = cut < 0 ? lines : lines.slice(0, cut);
+  const missing = lines.slice(fitting.length).filter((l) => l.startsWith("- ")).length;
   return {
     title: `Pflege ${o.date}: ${pages} ${pages === 1 ? "Seite" : "Seiten"} angehängt`,
     body: [
       `Die Pflege bekannter Anbieter hat ${pages} ${what} an den Katalog angehängt. Die nächste Nacht liest sie und zeigt, was der Richter aufnimmt; später prüft sie es von selbst nach (Plan 0098). Hier ist nichts zu tun.`,
       "",
-      ...lines,
+      ...fitting,
+      ...(missing > 0 ? [`- und ${missing} weitere, siehe Commits`] : []),
       "",
       "Soll eine Seite trotzdem weg: `git revert <sha>` des Commits und die Seite in `data/discover/<region>.json` unter " +
         '`abgelehnt` eintragen: `{ "url": "<Seite>", "anbieter": "<id>", "grund": "<warum>", "datum": "<heute>" }`. ' +
@@ -579,11 +642,22 @@ export function pflegeIssue(
   };
 }
 
+/** GitHub nimmt je Schritt höchstens 1 MiB ins Job-Summary und verwirft es sonst ganz */
+const SUMMARY_BYTES = 1_000_000;
+
+/** Bericht fürs Job-Summary, nur gekürzt, wenn GitHub ihn sonst verwürfe; ganz steht er im Artefakt */
+export function fitSummary(md: string): string {
+  if (Buffer.byteLength(md) <= SUMMARY_BYTES) return md;
+  const head = Buffer.from(md).subarray(0, SUMMARY_BYTES).toString("utf8");
+  return `${head.slice(0, head.lastIndexOf("\n"))}\n\nHier gekürzt, der ganze Bericht steht im Artefakt des Laufs.\n`;
+}
+
 /**
  * Nach `katalog-budget` verworfene Anhänge (E3) im Zustand: `budget` mit 8 Wochen Ruhe, `fehler` für den nächsten
- * Lauf (Budget schon vor dem Lauf rot oder Build-Fehler). Datum und `stand` bleiben.
+ * Lauf (Budget schon vor dem Lauf rot oder Build-Fehler). Datum und `stand` bleiben. Macht der nächste Lauf auf der
+ * Website nur weiter, gilt sie dort als besucht: Mit `fehler` kommt die Seite deshalb wieder unter `offen`.
  */
-export function markVerworfen<S extends { seiten: Seite[] }>(
+export function markVerworfen<S extends Pick<DiscoverState, "seiten" | "erkundung">>(
   state: S,
   o: {
     seiten: ReadonlyArray<{ anbieter: string; url: string }>;
@@ -597,5 +671,15 @@ export function markVerworfen<S extends { seiten: Seite[] }>(
     seiten: state.seiten.map((x) =>
       dropped.has(`${x.anbieter} ${keyOf(x.url)}`) ? { ...x, ergebnis: o.ergebnis, grund: o.grund.slice(0, 300) } : x,
     ),
+    erkundung: state.erkundung.map((e) => {
+      const again = o.ergebnis === "fehler" ? o.seiten.filter((x) => x.anbieter === e.anbieter).map((x) => x.url) : [];
+      return {
+        ...e,
+        offen: [
+          ...again.map((url) => ({ url, score: CANDIDATE_SCORE })),
+          ...e.offen.filter((x) => !again.includes(x.url)),
+        ],
+      };
+    }),
   };
 }

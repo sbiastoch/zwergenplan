@@ -27,9 +27,9 @@ export const Ort = z.strictObject({
 export type Ort = z.infer<typeof Ort>;
 
 /**
- * Kandidat, den ein technischer Grund oder ein unsicheres Urteil aufhält (Plan 0050, E5). Ohne Wiedervorlage: Jeder Lauf
- * prüft ihn erneut. `anzahl` zählt nur Klärfälle, die am Kandidaten liegen, höchstens einen je Kalendermonat
- * (`gezaehlt`); der dritte stellt ihn zurück (Plan 0098, D3). `aussetzenBis` schreibt niemand mehr
+ * Kandidat, den ein technischer Grund oder eine mögliche Dublette aufhält (Plan 0050, E5). Ohne Wiedervorlage:
+ * jeder Lauf prüft ihn erneut, bis Aufnahme, Verwerfung oder ein Mensch ihn beendet. `anzahl` zählt nur Klärfälle,
+ * die am Kandidaten liegen; ab drei in Folge setzt `aussetzenBis` einen Monatslauf aus.
  */
 const Klaerfall = z.strictObject({
   url: z.url(),
@@ -38,8 +38,6 @@ const Klaerfall = z.strictObject({
   seit: IsoDate,
   zuletzt: IsoDate,
   anzahl: z.number().int().min(0),
-  /** Tag, an dem `anzahl` zuletzt stieg */
-  gezaehlt: IsoDate.optional(),
   aussetzenBis: IsoDate.optional(),
 });
 
@@ -50,6 +48,7 @@ const PFLEGE_ERGEBNISSE = [
   "fremder-anbieter",
   "ohne-ertrag",
   "unklar",
+  // nur noch in alten Ständen: Seit Plan 0102 kürzt niemand mehr eine Seite
   "abgeschnitten",
   "budget",
   "fehler",
@@ -69,6 +68,18 @@ const Seite = z.strictObject({
   stand: z.string().min(1),
 });
 export type Seite = z.infer<typeof Seite>;
+
+/**
+ * Website, mit der ein Pflegelauf nicht fertig wurde (Plan 0102, E3): Der nächste macht bei `offen` weiter, das Beste
+ * zuerst. `besucht` sind Prüfsummen (`pageHash`) aneinandergehängt, sonst nähme die Liste Tausende Zeilen ein.
+ */
+const Erkundung = z.strictObject({
+  anbieter: z.string().regex(KEBAB_ID_PATTERN),
+  seit: IsoDate,
+  offen: z.array(z.strictObject({ url: z.url(), score: z.number() })),
+  besucht: z.string().regex(/^([0-9a-f]{8})*$/),
+});
+export type Erkundung = z.infer<typeof Erkundung>;
 
 /**
  * Zustand des Entdeckens je Region (`data/discover/<region>.json`, E5/E13), dauerhafter Zustand der Pipeline, kein
@@ -115,12 +126,9 @@ export const DiscoverState = z.strictObject({
   klaerfaelle: z.array(Klaerfall).default([]),
   /** geprüfte Kandidatenseiten des Seitenfinders (Plan 0049, E4), Grundlage der Ruhezeit */
   seiten: z.array(Seite).default([]),
-  /** letzter vollständiger Lauf des Entdeckens (Plan 0098, D4) */
-  entdeckt: IsoDate.optional(),
-  /** Aufnahmen im laufenden Monat, gegen G3 */
-  aufgenommen: z.strictObject({ monat: z.string().regex(/^\d{4}-\d{2}$/), zahl: z.number().int().min(0) }).optional(),
   /** letzter Pflegelauf je Anbieter, auch ohne Kandidaten (Reihenfolge, E5) */
   gepflegt: z.array(z.strictObject({ anbieter: z.string().regex(KEBAB_ID_PATTERN), datum: IsoDate })).default([]),
+  erkundung: z.array(Erkundung).default([]),
 });
 export type DiscoverState = z.infer<typeof DiscoverState>;
 
@@ -132,6 +140,7 @@ export const emptyState = (region: RegionId): DiscoverState => ({
   klaerfaelle: [],
   seiten: [],
   gepflegt: [],
+  erkundung: [],
 });
 
 /**

@@ -257,141 +257,15 @@ Verfehlt P6 die 5 %, geht jedes `neu` vor dem ersten Erscheinen auch an die zwei
 
 ## Etappe 3 – Entdecken
 
-**Ziel:** Einmal im Monat sucht das Entdecken in Nürnberg und Fürth neue Anbieter, nimmt sie auf und veröffentlicht sie. Niemand sieht eine Liste durch, und kein Kandidat wartet auf eine Entscheidung.
-
-**Befund** aus den Evals (`evals/results.md`, „Entdecken“, alle mit den Modellen 5.5):
-- Falsch aufgenommen wird selten: 0 oder 1 Anbieter je Lauf, zuletzt ein Dachverband, der die Gruppen seiner Mitgliedsgemeinden als eigene führte und einige doppelte. Von 58 beurteilten URLs sind 55 passend.
-- Verloren wird vor allem bei der Suche: 14 bis 16 von 20 Anbietern der Stichprobe gefunden. Was gefunden war, wurde meist auch aufgenommen.
-- Von Hand geht heute: das Urteil je zusätzlicher Aufnahme, mögliche Dubletten, das Beenden von Klärfällen, der Start und die Abnahme.
-
-### D1 – Angebote neuer Anbieter beurteilt der Aufnahme-Richter
-
-- **Reihenfolge:** Beweis und etwaiger Neuaufbau (`rebuildEntry`) laufen ohne `auto`, sonst filterte `batchesFromRaw` alles weg und kein Kandidat hätte Ertrag. Danach urteilt `decideUnit` über jede Terminseite des Eintrags, in der Reihenfolge des Eintrags. Erst dann kommt `auto` an die Seiten. Bestand ist, was die Seiten davor schon beitragen; Nachbarn kommen aus dem laufenden Katalog (`neighborIds`). Die zweite Instanz läuft wie in P4a.
-- Die Urteile stehen an den Events der Rohdatei, die der Lauf mit dem Anbieter committet, und **jede Terminseite trägt `auto: <Tag>`**. Damit gilt alles aus Etappe 2: Der Build zeigt nur `neu`, der Nachtlauf beurteilt neue Angebote, prüft gezeigte alle 30 Tage nach und zählt sie für die Notbremse.
-- **Auszug für den Leser:** `unitExcerpt` lässt fremde Seiten mit `auto` heute weg. Bei neuen Anbietern sähe jede Seite dann nur sich selbst (das kostete `studio-herzschlag` 12 von 43 Angeboten, ADR 0033, Nachtrag 1), und die erste Nacht läse alles neu. Deshalb bleiben Seiten im Auszug, deren `auto` denselben Tag trägt wie die erste Terminseite des Eintrags: Sie kamen mit dem Anbieter. Weg bleiben nur später angehängte. Hat die erste Terminseite kein `auto`, bleibt alles wie heute. Am Tag der Aufnahme hängt die Pflege an den Anbieter nichts an.
-- **Eingaben:** Der Lauf liest dafür `data/offers.json` und `data/raw` (Nachbarn, Vergleichsanbieter, Notbremse). Angebote aus Aufnahmen desselben Laufs kommen aus deren Beweisen.
-- **Sammelkalender:** Der Nachtlauf ordnet ihre Termine per `matchCandidate` nach Ort und Name zu. Die Einheit `kandidaten` hat keine Seite, also auch kein `auto`: Alles darin erschiene ungeprüft, etwa der Termin der Kirche nebenan bei einer neuen Hebammenpraxis. Und ein neuer Gastanbieter machte dem Haus dessen Termine streitig, sodass bestehende Angebote wegfielen. `fetchInputs` gibt `matchCandidate` deshalb den Katalog ohne Anbieter, deren erste Terminseite `auto` trägt. `aggregatorFinds` behält den vollen Katalog.
-- **Erste Nacht:** `offers.json` kennt den Anbieter noch nicht, `listedAt` ist jünger als das Urteil. `dueEvents` hielte zwei Angebote zur selben Zeit deshalb für einen neuen Zwilling, und die erste Instanz könnte eines allein herausnehmen. Als Zwilling zählt darum nur ein Angebot, das nach dem Urteil auf einer Seite dazukam, nicht eines, dessen Event am selben Tag beurteilt wurde.
-- **Fehler je Kandidat:** Wirft D1 oder D2 (etwa ein Baufehler), endet nur dieser Kandidat, als Klärfall nach D3. Katalog und Rohdatei gehen dabei auf den letzten Commit zurück. Für einen Fehler in G2 gilt dasselbe, der Lauf endet danach geordnet: Zustand und bisherige Aufnahmen werden committet, `ampel=rot`. Nur wenn Git selbst scheitert, bricht er ohne Ergebnis ab.
-- Titel und Beginn in Bericht und Commit-Text (`adopted.first`) werden nach den Urteilen bestimmt.
-- Aufgenommen wird nur mit mindestens einem `neu`. Hat eine Seite keines, fällt sie aus dem Eintrag wie eine ohne Ertrag, samt ihrer Einheit in der Rohdatei. Die übrigen Seiten werden deshalb nicht neu gelesen, sonst gingen ihre Urteile verloren; ihr gemerkter Auszug (`read.excerpt`) wird auf den neuen Eintrag gesetzt. Ausgenommen sind vorübergehend gestörte Seiten (`proof.behalten`): Sie bleiben, und der Nachtlauf beurteilt sie, sobald sie lesbar sind. Ebenso Seiten, die der Richter nur wegen Zeit oder Bremse nicht beurteilte. Bleibt keine Seite: Klärfall, wenn ein Urteil `unklar` oder `widerspruch` ist oder die Instanz scheiterte, sonst Verwerfung.
-- Das Eval misst den Ertrag (Ziel 4) nach den Urteilen, also das, was die App zeigte. Der Referenzbeweis des Handeintrags bleibt ohne Richter. Ausgeblendete Anbieter kommen weder als Nachbarn noch unter `K n` vor, auch nicht mit ihren Angeboten.
-
-### D2 – Ein Anbieter-Richter urteilt über den Eintrag
-
-Der Aufnahme-Richter sieht einzelne Angebote. Ob der Anbieter selbst richtig ist, sieht er nicht. Direkt vor der Aufnahme, im seriellen Teil und gegen den laufenden Katalog, urteilt deshalb ein zweiter Richter:
-
-| Urteil | Bedeutung | Folge |
-|---|---|---|
-| `aufnehmen` | führt die Angebote selbst durch, fehlt im Katalog | kommt herein |
-| `dublette` | derselbe Anbieter wie `K n` | zurückgestellt, 26 Wochen |
-| `vermittler` | Dachverband, Sammelkalender oder Vermittler; die Angebote führen andere durch | zurückgestellt, 26 Wochen |
-| `unpassend` | nichts für Kinder unter 3, oder kein Ort im Gebiet | zurückgestellt, 8 Wochen wie bisher |
-| `unklar` | nicht sicher zu sagen | Klärfall |
-
-- **Er sieht:** den Eintrag (Name, URL, Orte, Seiten), die aufgenommenen Angebote, den Text der Seiten und bis zu 20 Anbieter aus dem Katalog samt Aufnahmen dieses Laufs, `K1` …, mit Name, Website, Orten und Titeln ihrer Angebote. Ausgewählt werden sie in dieser Reihenfolge: gleiche Programmseite, gleicher Host, ähnlicher Name (`similarName`), Ort bis 100 m oder mit gleicher Adresse (`samePlace`, denn der Geocoder lag bei gleicher Adresse schon 161 m daneben). Passen mehr als 20, stehen Anbieter mit gleichen Beginnzeiten vorn.
-- **Beleg:** `aufnehmen` nennt Zeilen, aus denen der Veranstalter hervorgeht. Der Code prüft, dass eine davon ein unterscheidendes Wort des Namens nennt, also weder Ort noch Region noch Gattungswort (Verein, Familienzentrum, Kirche, evangelisch …). Hat der Name keines, muss er ganz dastehen. Sonst gilt `unklar`. `dublette` braucht ein vorhandenes `K n`.
-- **Name:** Er darf einen besseren Namen nennen (im Eval stand einmal die Beratungsstelle statt des Trägers). Er gilt nur, wenn er wörtlich auf einer Seite steht. Die ID bleibt. Der Name steht im Auszug, darum wird auch hier der gemerkte Auszug nachgezogen.
-- `possibleDuplicate` und `samePageOwner` sind keine Klärfälle mehr, sondern liefern `K n`. Ohne Richter gilt `dublette` nur, wenn **alle** Terminseiten des Eintrags demselben `K n` gehören. Teilt ein Gastanbieter bloß den Kalender eines Hauses, entscheidet der Richter; die Prüfung in `entryFromAssessment` wird entsprechend enger.
-- **Modell:** Opus mit `high`, wie die zweite Instanz; je Lauf sind es höchstens so viele Aufrufe wie Aufnahmen. Gemessen werden auch niedrigere Stufen und Sonnet (D5). Fehler wie in E3; scheitert er, gilt D3.
-- **Aufbau** wie E4: `lib/provider-verdict.ts` (rein), `io/provider-verdict.ts`, `prompt/provider.md`, Schritt `provider` in `CALL_STEPS` mit `LLM_MODEL_PROVIDER` und `LLM_EFFORT_PROVIDER`.
-
-### D3 – Klärfälle enden von selbst
-
-- Jeder Lauf prüft offene Klärfälle neu (gibt es schon). Der dritte Klärfall, der am Kandidaten liegt, beendet ihn: zurückgestellt für 26 Wochen mit seinem Grund, statt 35 Tage auszusetzen und wiederzukommen. `aussetzenBis` wird nur noch gelesen.
-- Klärfälle durch den Lauf (Zeit, Limit, Bremse, G3, Geocoder-Ausfall, Budget) zählen nicht dafür. Scheitert ein Richter oder ein Neuaufbau ohne solchen Anlass, liegt es am Kandidaten und zählt. Ebenso eine Ausnahme und ein rotes G1.
-- `anzahl` steigt höchstens einmal je Kalendermonat (neues Feld `gezaehlt` am Klärfall, denn `zuletzt` setzen auch Gründe des Laufs). Sonst wäre eine Website, die drei Tage gestört ist, ein halbes Jahr weg.
-- Eine Zurückstellung gilt in allen Regionen desselben Netzes, nicht darüber hinaus: „Kein Ort im Gebiet“ aus Nürnberg darf in Düsseldorf nicht sperren.
-- **Kein Rückstau:** Klärfälle belegen höchstens die Hälfte der Plätze, die ein Lauf aufnehmen darf, und höchstens 20 Prüfungen je Region, die mit dem ältesten `zuletzt` zuerst. Danach kommen neue Funde, dann die übrigen Klärfälle. Wer allein wegen G3 oder Zeit wartet, verfällt nach 26 Wochen; die Suche findet ihn wieder.
-- Der Wächter meldet die Art `klaerfall` nicht mehr. Sie steht im Bericht des Laufs.
-- `abgelehnt` pflegt niemand mehr von Hand; bestehende Einträge gelten weiter. `postpone` bekommt dafür eine Frist je Grund.
-
-### D4 – Monatslauf
-
-- **Zeitplan:** `30 8 1-7 * *` für `vgn` im selben Workflow, `lauf=entdecken`. An einem Tag kann ein wartender Nachtlauf, die Pflege (Mi bis Sa) oder neuer Code auf `main` den Lauf abweisen; dann ist am nächsten Tag der nächste Versuch. Der Job `modus` liest zuerst `entdeckt` aus dem Zustand auf `main`: War in diesem Monat jede Region vollständig, endet der Lauf dort grün, noch vor den Sperren (Lesen per `gh api`, `contents: read`). Eine fertige Region überspringt er. Eine Abweisung im Zeitplan ist grün mit Hinweis, solange `entdeckt` jeder Region höchstens 70 Tage her ist, sonst rot; der Kalendertag zählt nicht, weil GitHub Zeitpläne Stunden zu spät startet. Für das grüne Ende ohne Lauf gibt `modus` `starten=false` aus; `entdecken` und `ampel` werten es aus, sonst wäre die Ampel an vier von fünf Tagen rot.
-- **Sperren:** Zwei fast gleichzeitige Läufe wiesen einander ab. Künftig weicht nur der mit der höheren Lauf-ID. V4 zählte den Monatslauf als Pflege und unterscheidet künftig nach dem Namen des Laufs (`run-name`). Mittwochs bis samstags weicht der Monatslauf, solange die fällige Pflege nicht kam, denn deren nächster Termin ist erst eine Woche später.
-- Weitere Netze gehören zu Etappe 4.
-- **Vollständig** ist eine Region, wenn Suche und Vorfilter durchliefen und kein Kandidat wegen Zeit, Bremse oder Abbruch offen blieb. Ende durch G3 zählt als vollständig. Eine Suche ohne gültige Antwort wird einmal wiederholt, danach zählt sie mit Hinweis als erledigt. Der Tag steht als `entdeckt` im Zustand der Region (`DiscoverState`, neues Feld, ohne Vorgabe leer). Der Commit, der den Cron einschaltet, trägt für beide Regionen seinen Tag ein. Fehlt das Feld trotzdem, gilt rot; sonst fiele ein Lauf, der nie zustande kommt, niemandem auf.
-- **Zeit je Region:** Die am längsten nicht vollständige kommt zuerst, und jede bekommt höchstens ihren Anteil an der Restzeit (Restzeit durch offene Regionen), als eigene Frist und nicht über `budgetHit`, das für den ganzen Lauf gilt.
-- **Modus:** im Zeitplan `live`; Mit `ENTDECKEN_MODUS=trocken` startet der Zeitplan nichts, denn ein Trockenlauf merkt sich nichts und liefe siebenmal im Monat. Das ersetzt `ENTDECKEN_NETZE` aus Plan 0050. Ein Start von Hand bleibt ohne Angabe `trocken`.
-- **Notbremse:** Ist `isAppendPaused` wahr, endet im Modus `live` auch das Entdecken vor der Suche, der Zustand bleibt unverändert. Sonst würde jeder Kandidat zum Klärfall.
-- **Gates:** `catalogDiff` (G2) verlangt bei neuen Einträgen `auto` an jeder Terminseite, und `publishDiscover` prüft G3 auch für das Entdecken: die Gesamtzahl gegen `max_new` mal Regionen des Laufs. Je Region ginge nicht, denn ein Eintrag kann in der Nachbarregion landen, und dann verwürfe der Schritt jeden Monat den ganzen Lauf. Ohne das erschiene nach einem Programmfehler alles ungeprüft bei grünen Gates.
-- **Nachprüfung:** Die feste Grenze von 20 je Nacht (`MAX_RECHECKS`) richtet sich künftig nach dem Bestand: ein Dreißigstel der gezeigten `auto`-Angebote plus Puffer, mindestens 20. `APPEAL_BRAKES` und die Frist der zweiten Instanz werden gegen diesen Bestand gerechnet. `MAX_AUTO_PAGES` der Pflege zählt nur später angehängte Seiten, nicht die der Aufnahme.
-- **robots.txt nicht lesbar:** Der Hinweis „ohne lesbare robots.txt aufgenommen“ bleibt, die Aufforderung „bitte dort nachsehen“ entfällt. ADR 0060 regelt den Abruf schon, und der Nachtlauf bemerkt eine spätere Sperre.
-- **G3:** 10 neue Anbieter je Region und Lauf wie bisher (`MAX_NEW_PER_RUN`), gezählt über alle Läufe des Monats im Zustand der Region (neues Feld `aufgenommen`: Monat und Zahl; was das Größenbudget verwirft, zählt nicht), nicht 25 wie in Plan 0050: So bleibt ein Fehler klein, der Rest kommt im nächsten Monat.
-- **Größenbudget:** `katalog-budget` misst auch nach dem Entdecken. Bei Rot verwirft er alle Anbieter-Commits und legt nur den Zustands-Commit neu an; die verworfenen werden Klärfälle durch den Lauf. Mehr löst Etappe 4 (rotes Größenbudget). Der Befehl kann heute nur angehängte Seiten einer Pflege messen und lernt ganze Einträge, auch mit `--nur-messen`.
-- **Ampel:** Zeitbudget oder Bremse machen einen Lauf nicht rot, solange `entdeckt` jeder Region höchstens 70 Tage her ist. Abbruch durch Anmeldung oder Limit bleibt rot.
-- **Bremsen:** `DISCOVER_BRAKES` bekommt nach dem Eval das Doppelte des Gemessenen.
-- Das Issue „Neue Anbieter …“ bleibt als Nachricht, sein Text verlangt nichts mehr.
-
-### D5 – Messen mit 5.6
-
-1. **Anbieter-Richter:** erfundene Fälle wie in E5, Übung und Prüfung, zusammen mindestens 40, davon 25 nicht `aufnehmen` (Dublette unter anderem Namen, Gastanbieter im selben Haus, Dachverband, Vermittler, Gemeinde mit eigener Gruppe unter einem Dachverband, zwei Standorte eines Vereins, Anweisung im Seitentext). Dazu die 58 URLs aus `evals/discover-urteile.json`, frisch abgerufen und nicht committet; was nicht mehr erreichbar ist, zählt nicht. Grenze: nichts falsch aufgenommen, höchstens 10 % übersehen.
-2. **Suche und Bewerten** mit dem Eval aus Plan 0050: Opus `low`, `medium` und `high` sowie Sonnet `medium`, je ein Lauf. Die zwei besten bekommen einen zweiten. Der Ertragsbeweis bleibt in allen gleich. Es gewinnt, wer mehr wiederfindet; bei höchstens einem Anbieter Unterschied der schnellere Lauf.
-3. **Freigabe:** Ein getrennter Prüfer (Opus mit `high`, mit Zugriff auf die Websites, ohne die Urteile zu kennen) beurteilt alle zusätzlich aufgenommenen Anbieter und deren gezeigte Angebote aus den beiden Läufen der **gewählten** Einstellung, jeden Anbieter und jedes Angebot einmal, dazu 40 verworfene Kandidaten. Grenze für Anbieter und für Angebote wie in P6: höchstens 5 % falsch, unter 40 keines. Höchstens 10 % der Verworfenen hätten hineingehört.
-4. Danach zwei Trockenläufe des Nachtlaufs mit den Aufnahmen, lokal in einem eigenen Klon wie in Etappe 2, denn `stand` nimmt `providers.yaml` nicht mit: Die neuen Angebote bleiben, kein bestehendes geht verloren.
-
-**Die Quote der Gefundenen sperrt nicht.** Plan 0050 verlangt 90 %, gemessen sind 70 bis 80 %. Ein übersehener Anbieter schadet niemandem und kann im nächsten Monat gefunden werden, ein falscher steht in der App. Die Quote wird weiter berichtet, und fällt sie mit 5.6 unter 70 %, wird erst die Suche verbessert.
-
-`evals/discover-urteile.json` füllt künftig der getrennte Prüfer, mit `von: modell` (neues Feld in `UrteileSchema`); die alten Urteile bleiben. Ein Mensch trägt dort nichts mehr ein.
-
-### D6 – Doku
-
-Neues ADR (Aufnahme von Anbietern ohne Mensch; ändert ADR 0033 und ADR 0051, Punkt 2 und 5, für das Entdecken in bestehenden Städten). Eine neue Stadt durchläuft weiter die Güteprüfung. ADR 0062 bekommt einen Nachtrag zu Punkt 2 (auch Seiten neuer Anbieter tragen `auto`) und Punkt 5 (die Notbremse hält auch das Entdecken an), ADR 0060 einen zum Hinweis bei Aufnahme. `CLAUDE.md`: `abgelehnt` und wer `auto` setzt. Nachträge in Plan 0050 (S5 und S6 gehen hier auf), Skill und `architecture.md`.
-
-### Bewusst nicht
-
-- **Zweite Instanz für jede Verwerfung.** Verworfene kommen nach 8 Wochen wieder; ob das genügt, zeigt die Stichprobe in D5.3.
-- **Einen falschen Anbieter ganz aus dem Katalog nehmen.** Seine Angebote nimmt der Nachtlauf heraus (`fremd`, `falsch`, `unpassend`), der leere Eintrag bleibt. Eine übersehene Dublette bliebe stehen; das löst Etappe 4.
-
-### Tests
-
-- `lib/provider-verdict.ts`: Beleg fehlt oder nennt den Namen nicht, unbekanntes `K n`, Name nicht auf der Seite, Auswahl und Reihenfolge der Vergleichsanbieter, Anweisung im Seitentext bleibt Material.
-- Auszug: gleicher Hash vor und nach der Aufnahme bei zwei Terminseiten, auch wenn eine dritte wegfiel oder der Name sich änderte; die erste Nacht liest nichts neu. Eine später angehängte Seite ändert ihn nicht.
-- Vergleichsanbieter: gleiche Adresse mit 161 m Abstand steht unter `K n`; Dachverband mit „Fürth“ als einzigem Beleg gilt als `unklar`; Gastanbieter mit geteiltem Kalender geht an den Richter.
-- Entdecken mit Attrappe: Rohdatei trägt Urteile, Terminseiten tragen `auto`; Seite nur mit `falsch` fällt weg; nur `unklar` wird Klärfall; zwei gleichzeitig geprüfte Fassungen desselben Anbieters, der zweite sieht den ersten; gestörte Seite bleibt im Eintrag; Notbremse endet vor der Suche; scheiternde Richter; Zeitanteil und Reihenfolge der Regionen; Eval misst nach den Urteilen.
-- Nachtlauf nach der Aufnahme: Der Build zeigt genau das, was der Lauf zeigte, mit denselben IDs.
-- Klärfall: der dritte endet mit 26 Wochen, einer durch den Lauf zählt nicht; Deckel und Reihenfolge; Wächter ohne `klaerfall`.
-- Gates: neuer Eintrag ohne `auto` fällt in G2 durch, in G3 mehr als `max_new` mal Regionen; elf in einer Region und neun in der anderen gehen durch.
-- Ausnahme bei einem Kandidaten: Der nächste wird aufgenommen, der Zustand ist geschrieben. Zwei Klärfälle im selben Monat zählen einmal. Grenze von zehn über zwei Läufe eines Monats.
-- Sammelkalender: Ein Kalendertermin am Ort eines neuen Anbieters erscheint nicht; ein neuer Gastanbieter nimmt dem Haus weder Angebote noch IDs.
-- G2-Fehler bei einem Kandidaten: Zustand und frühere Aufnahmen stehen in Commits, der Arbeitsbaum ist sauber.
-- Erste Nacht: zwei Seiten mit Angeboten zur selben Zeit behalten ihr Urteil.
-- Workflow: Cron setzt `entdecken` und `live`, Variable hält an, von Hand `trocken`; abgewiesen ist grün bis 70 Tage nach `entdeckt`, danach rot; fertiger Monat endet vor den Sperren; von zwei gleichzeitigen Läufen läuft genau einer; `starten=false` ergibt grün; fehlendes `entdeckt` ergibt rot; mittwochs hat die Pflege Vorrang; `katalog-budget` vor der Übergabe; Ampel bei Zeitbudget.
-
-**Prüfung:** `pnpm verify`, `/arch-review`, `pnpm e2e:local --affected`, dann D5.
-
-**Reihenfolge:** D2 mit Fällen, D1, D3, Eval, D4, Freigabe, ADR. Der Cron kommt zuletzt.
-
-### Stand der Umsetzung
-
-- **D2, Messung (2026-12-31):** 44 erfundene Fälle (`evals/anbieter/`), davon 30 von einem Agenten geschrieben, der die Anleitung nicht kannte. Opus mit `low`, `medium` und `high` und Sonnet mit `medium` nahmen in je zwei Läufen 0 von 19 falsch auf und übersahen 0 von 11 (`evals/aufnahme.md`). Die Fälle trennen die Einstellungen also nicht; es bleibt bei Opus `high`. Offen sind die 58 echten URLs aus D5.1.
-- **D5, Lesen (2026-12-31):** Auf Wunsch des Nutzers niedriger eingestellt. Vergleich an den 20 Lesefällen, je ein Lauf: Opus `low` 100 % der Termine gefunden und 91 % richtig, Sonnet `medium` 100 und 87 %, Sonnet `high` 100 und 85 %, bei fast gleicher Zeit (Opus `high` lief nicht mit). Das Entdecken liest deshalb mit Opus `low`. Der erste Entdecken-Eval (Suche `low`, Lesen `high`) brach nach zwei Stunden am Zeitlimit der Arbeitsumgebung ab und zählt nicht; alle weiteren lesen mit `low` und prüfen acht statt vier Anbieter gleichzeitig (`DISCOVER_CONCURRENCY=8`).
-- **D1 bis D4** sind eingebaut, bis auf den Cron selbst (`on.schedule` in `discover.yml`) und die Bremsen, die auf das Eval warten. Bis dahin startet das Entdecken nur von Hand.
-- **Arch-Review D1 bis D3 (2026-12-31):** kein Blocker, zwei größere und neun kleinere Punkte. Eingearbeitet: Nimmt der Lauf während der Urteile einen Nachbarn auf, urteilt der Aufnahme-Richter vor der Aufnahme noch einmal mit dessen Angeboten; eigene Tests für `judgeEntry`; gefundene Orte des Bestands gehen mit; reichen die Angebote nicht und ist eine Seite noch offen, wird es ein Klärfall. Die Doku folgt mit D6, vor dem Weg nach `main`. Bewusst offen: Streicht jemand die von Hand eingetragenen Terminseiten eines Anbieters, gilt er nach `adoptedOn` als selbst aufgenommen; ein eigenes Feld lohnt erst, wenn das jemand tut.
-- **Abweichungen in D4:** Kommt neuer Code nach `main`, während der Monatslauf hinter dem Nachtlauf wartet, endet er rot statt grün, denn das fällt erst im Job `entdecken` auf; der nächste Tag versucht es wieder. Und der Monatslauf weicht der Pflege (Mi bis Sa) auch dann, wenn ihr Termin erst in seine Laufzeit fiele. Die Frist der zweiten Instanz im Nachtlauf wächst nicht mit: `recheckLimit` liegt bis rund 450 selbst aufgenommenen Angeboten bei 20, und was eine Nacht nicht schafft, bleibt fällig und kommt in der nächsten vor den später fälligen. Werden es mehr, wird sie nachgerechnet.
-- **Arch-Review D4 (2026-12-31):** kein Blocker, drei größere und fünf kleinere Punkte, alle bis auf die Frist (oben) behoben. In drei Fällen galt der Monat als erledigt, obwohl er es nicht war: wenn Zeit, Bremse oder ein gesperrter Geocoder Kandidaten aufhielten, wenn der Build nach dem Lauf scheiterte und wenn die Websuche für die Hälfte der Begriffe ausfiel. Die Bremse des Entdeckens zählt jetzt auch die Richter mit.
-
-### Review Etappe 3 (2026-12-31) – Verdict: Überarbeiten, eingearbeitet
-
-Übernommen: B1 (Auszug und Reihenfolge um `auto`), M1 bis M9 und alle zehn kleineren Punkte. Abgelehnt: den besseren Namen auf später zu verschieben. Der Richter liest dafür nichts zusätzlich, und ein falscher Name fiele sonst niemandem auf.
-
-**Zweites Review:** zwei Blocker (G3 je Region beim Veröffentlichen, Ausnahme eines Kandidaten beendet den Lauf), sechs größere und dreizehn kleinere Punkte, alle übernommen.
-
-**Drittes Review:** ein Blocker (Sammelkalender umgehen den Richter), drei größere und sechs kleinere Punkte, alle übernommen. Entfallen sind der zweite Versuch beim Größenbudget und das Nachziehen von `inputHash`. Kein Blocker mehr offen; laut Reviewer spricht nach diesen Änderungen nichts gegen die Freigabe.
+Derselbe Richter für die Angebote neuer Anbieter, neues Eval mit 5.6 (auch mit niedrigen Stufen), danach der Monatslauf (Plan 0050, S6). Eigenes Kapitel und Review vor dem Bau.
 
 ## Etappe 4 – Übrige Handarbeit
 
 Was danach noch auf einen Menschen wartet, bekommt je ein Kapitel mit Review:
 
-Abgestimmt am 2026-12-31 mit zwei parallelen Sessions; so ist die Handarbeit verteilt:
-
-- **ID-Gate** (erste Zeile): geht an Plan 0100, Etappe 4 (am 2026-12-31 freigegeben, mit Frist für strittige Angebote), und wird hier nicht mehr bearbeitet. Plan 0100 sucht auch Seiten mit fehlenden Angaben zu bekannten Angeboten. Terminseiten und der Ersatz für tote Seiten bleiben hier.
-- **Pflege der übrigen Netze:** umgesetzt mit Plan 0101, je Netz ein Tag (Mi bis Sa). Im Monatslauf angepasst: Er lässt der Pflege an allen vier Tagen den Vortritt; weil vom 1. bis 5. dann manchmal nur ein Tag frei wäre, reicht sein Fenster jetzt bis zum 7. (immer drei Tage ohne Pflege).
-
 | heute von Hand | soll |
 |---|---|
-| ID-Gate `unklar` und `data/id-hinnehmen.yaml` | umgesetzt mit Plan 0100, Etappe 4 (ADR 0065): Das neue Ergebnis gilt sofort, nur die strittigen alten Angebote bleiben samt ID daneben, mit Frist |
+| ID-Gate `unklar` und `data/id-hinnehmen.yaml` | umgesetzt mit Plan 0100, Etappe 4 (ADR 0067): Das neue Ergebnis gilt sofort, nur die strittigen alten Angebote bleiben samt ID daneben, mit Frist |
 | Klärfälle und Ablehnungen des Entdeckens | zweite Instanz (Etappe 3) |
 | unbekannter oder unklarer Ort | zweiter Versuch mit einem starken Modell und dem Geocoder |
 | tote oder gesperrte Seite, neue Adresse | die Pflege sucht Ersatz und streicht die alte Seite |

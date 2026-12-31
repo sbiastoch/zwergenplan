@@ -1,5 +1,5 @@
 /**
- * Gefundene Seiten (Plan 0100, Etappe 2; ADR 0064), rein: Seiten außerhalb des Katalogs, die Angaben zu bekannten Angeboten
+ * Gefundene Seiten (Plan 0100, Etappe 2; ADR 0065), rein: Seiten außerhalb des Katalogs, die Angaben zu bekannten Angeboten
  * nennen, etwa eine Beitragsordnung. Hier stehen ihre Form in `data/raw`, welcher Anbieter heute gesucht wird und wann
  * eine Seite wieder geht.
  */

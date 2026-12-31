@@ -51,7 +51,11 @@ export function pagesIn(sources: ReadonlyArray<readonly SourceLine[]>): Pages {
   const out = new Map<string, string[]>();
   for (const lines of sources) {
     const own = new Map<string, string[]>();
-    for (const { text, url } of lines) own.set(url, [...(own.get(url) ?? []), text]);
+    for (const { text, url } of lines) {
+      const rows = own.get(url);
+      if (rows) rows.push(text);
+      else own.set(url, [text]);
+    }
     for (const [url, rows] of own) if (!out.has(url)) out.set(url, rows);
   }
   return out;
@@ -345,10 +349,11 @@ const MAX_CHARS = 100_000;
 /** So viele Angebote gehen in einen Aufruf */
 const MAX_ASKS = 20;
 
-/** Die Zeilen der Nachricht in Teilen; Detailseiten stehen am Ende und bleiben ganz */
+/** Die Zeilen der Nachricht in Teilen; Detailseiten und gefundene Seiten stehen am Ende, geteilt nur, wo eine allein zu lang ist */
 export function gapParts(input: Pick<GapInput, "text" | "more" | "layout">, maxChars = MAX_CHARS): Row[][] {
   const rows = [...input.text, ...input.more].map((line, i) => ({ ...line, n: i + 1, shown: line.text }));
-  const { parts } = splitRows(rows.slice(0, input.text.length), maxChars, input.layout);
+  const own = rows.slice(0, input.text.length);
+  const parts = own.length > 0 ? splitRows(own, maxChars, input.layout).parts : [];
   const sizeOf = (part: readonly Row[]) => part.reduce((n, r) => n + r.text.length + 1, 0);
   const sections: Array<typeof rows> = [];
   for (const row of rows.slice(input.text.length)) {
@@ -356,7 +361,7 @@ export function gapParts(input: Pick<GapInput, "text" | "more" | "layout">, maxC
     if (last && last[0]?.url === row.url) last.push(row);
     else sections.push([row]);
   }
-  for (const section of sections) {
+  for (const section of sections.flatMap((s) => splitRows(s, maxChars, { pageUrls: [], candidates: 0 }).parts)) {
     const last = parts.at(-1);
     if (last && sizeOf(last) + sizeOf(section) <= maxChars) last.push(...section);
     else parts.push(section);

@@ -1062,7 +1062,7 @@ describe("ID-Gate: halten und erneut vorlegen (Plan 0049, Nachtrag 2, B4)", () =
   });
 
   it.each(["grenze", "unklar"] as const)(
-    "ohne Aufruf erneut vorgelegt, und das Gate prüft es wieder, auch ein „%s“ von vor ADR 0065",
+    "ohne Aufruf erneut vorgelegt, und das Gate prüft es wieder, auch ein „%s“ von vor ADR 0067",
     (reason) => {
       const { held, ...rest } = heldUnit();
       if (!held) throw new Error("nichts gehalten");

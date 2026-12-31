@@ -32,7 +32,7 @@ export const placeText = (v: { name: string; address?: string | undefined }) =>
   [v.name, v.address].filter(Boolean).join(", ");
 
 /** Künftiges eines Angebots, wie der Richter es sieht */
-export function shownOffer(o: Offer, today: string, places: ReadonlyMap<string, string>): ShownOffer {
+function shownOffer(o: Offer, today: string, places: ReadonlyMap<string, string>): ShownOffer {
   return {
     title: o.title,
     summary: o.summary,

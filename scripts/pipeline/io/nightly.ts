@@ -5,7 +5,6 @@
  * `runs/<datum>/kosten.jsonl`, eine Zeile je Lauf nach `data/kosten.csv` (im Trockenlauf `runs/<datum>/kosten.csv`).
  * Die Ampel rechnet `pipeline status` aus dem Bericht (lib/report.ts).
  */
-
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { dataPath } from "../../../src/domain/data-path.ts";
@@ -16,7 +15,7 @@ import { type BuildInput, buildFromState, nightlyWindow } from "../lib/build-off
 import { isSource } from "../lib/candidate.ts";
 import {
   ADMISSION_BRAKES,
-  appealBrakes,
+  APPEAL_BRAKES,
   appendCsvRow,
   type BrakeKind,
   type Brakes,
@@ -47,7 +46,6 @@ import { isOfToday } from "../lib/refresh.ts";
 import { changedProviders, type Disputes, type NightlyReport, type ProviderState } from "../lib/report.ts";
 import { planFetch } from "../lib/select.ts";
 import { unitIdOf } from "../lib/units.ts";
-import { recheckLimit } from "../lib/verdicts.ts";
 import type { Admit, Appeal } from "./admission.ts";
 import { runAdmissions } from "./admission-step.ts";
 import { type DetailFetch, detailFetcher } from "./detail-fetcher.ts";
@@ -71,7 +69,7 @@ import type { AskGaps, ChoosePages } from "./gaps.ts";
 import { runGaps } from "./gaps-step.ts";
 import { type Geocoder, type GeocoderOptions, knownPlaces, lookUpIn } from "./geocode.ts";
 import { type FreeDaysLoader, freeDaysIn } from "./holidays.ts";
-import { crawlDelayStats, robotsExceptionStats } from "./http.ts";
+import { crawlDelayStats, httpTimeIn, robotsExceptionStats, setHttpDeadline } from "./http.ts";
 import { runIdGate } from "./id-gate.ts";
 import { type RawPage, saveRawPages } from "./raw-pages.ts";
 import { refreshProvider } from "./refresh.ts";
@@ -138,8 +136,19 @@ export interface NightlyOptions {
   geocoder?: (init: Pick<GeocoderOptions, "known" | "orte" | "signal" | "mayRequest">) => Geocoder;
 }
 
-/** Anfragen an den Geocoder je Nacht bzw. Pflegelauf: 15 Minuten Wartezeit */
-export const MAX_GEO_REQUESTS = 60;
+/**
+ * Anteil des Zeitbudgets für Seiten und Listen, danach scheitern sie `voruebergehend` und ihr Bestand bleibt (Plan 0102,
+ * E4). Kursseiten, die erst das Lesen braucht, haben bis zu seinem Ende Zeit.
+ */
+const FETCH_SHARE = 0.5;
+/**
+ * Anteil der Restzeit für die Seiten, die der Schritt „Lücken“ sich gemerkt hat: Verlangt ein Host lange Pausen, bleibt
+ * danach noch Zeit zum Fragen. Was nicht hineinpasst, gilt als gestört, und das Ergänzte bleibt (ADR 0065, Punkt 7)
+ */
+const FACTS_SHARE = 0.25;
+/** Frist für das Abrufen der Seiten: ihr Anteil am Zeitbudget, auch für Läufe von Hand (Plan 0102, E4) */
+export const startFetchDeadline = (budgetMin = DEFAULT_BUDGET_MIN): void =>
+  setHttpDeadline(httpTimeIn(FETCH_SHARE * budgetMin * 60_000));
 
 export type { NightlyReport } from "../lib/report.ts";
 
@@ -165,7 +174,9 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
   const detailPages = detailFetcher();
   const fetchOne = o.fetchDetail ?? detailPages.fetch;
   const kept: RawPage[] = [];
+  startFetchDeadline(o.budgetMin);
   const fetched = await fetchAll(plan, catalog, o.today, o.rawPagesFile ? { keep: (page) => kept.push(page) } : {});
+  setHttpDeadline(httpTimeIn((o.budgetMin - elapsedMin()) * 60_000));
   const fetchedAt = o.now();
   // gleich nach dem Abruf: Das Archiv liegt so auch vor, wenn später das Modell oder der Build scheitert (Plan 0066, E3)
   const archive = () => (o.rawPagesFile ? saveRawPages(kept, { file: o.rawPagesFile, fetchedAt }) : undefined);
@@ -214,6 +225,10 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
     const input = fetched.inputs[p.id];
     return provider?.role === "anbieter" && input ? [{ provider, input }] : [];
   });
+  // Seiten, die die Pflege gerade erst fand, zuletzt: Reicht der Lauf nicht für alle, warten sie und nicht der Bestand
+  const hasNewPage = ({ provider }: (typeof work)[number]) =>
+    provider.programme.some((g) => g.auto !== undefined && !before[provider.id]?.units[unitIdOf(g)]);
+  work.sort((a, b) => Number(hasNewPage(a)) - Number(hasNewPage(b)));
   /** Zeitbudget und Bremse; geprüft vor jedem Anbieter und vor jeder Einheit (E9) */
   const mayGo = (own: readonly CallRecord[]) => {
     if (elapsedMin() >= o.budgetMin) {
@@ -229,7 +244,7 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
     orte: Object.fromEntries(states.map((s) => [s.region, s.orte])),
     signal: controller.signal,
     // Nach dem Zeitbudget gehört die Reserve des Jobs den laufenden Aufrufen und dem Build
-    mayRequest: (n) => n < MAX_GEO_REQUESTS && elapsedMin() < o.budgetMin,
+    mayRequest: () => elapsedMin() < o.budgetMin,
   });
   const concurrency = o.concurrency ?? CONCURRENCY;
   await runLimited(
@@ -341,11 +356,9 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
   if (o.admission) {
     const { signal, inTime } = untilMin(o.budgetMin + JUDGE_BUDGET_MIN - GATE_RESERVE_MIN);
     const isStopped = (own: readonly CallRecord[]) => own.some((c) => c.result === "abort");
-    const next = readNext();
-    const brakes = appealBrakes(recheckLimit(next, o.today));
     const r = await runAdmissions({
       prev: before,
-      next,
+      next: readNext(),
       catalog,
       previous,
       resting: resting.resting,
@@ -359,7 +372,7 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
       ...o.admission,
       signal,
       mayAdmit: (own) => inTime() && !isStopped(own) && !stepBrakeHit("admission", own, ADMISSION_BRAKES),
-      mayAppeal: (own) => inTime() && !isStopped(own) && !stepBrakeHit("appeal", own, brakes),
+      mayAppeal: (own) => inTime() && !isStopped(own) && !stepBrakeHit("appeal", own, APPEAL_BRAKES),
     });
     calls.push(...r.calls);
     for (const [id, raw] of Object.entries(r.raws)) writeRaw(outDir, id, raw);
@@ -403,6 +416,8 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
     const own: CallRecord[] = [];
     const facts = o.pageSearch && { choose: o.pageSearch.choose, fetcher: o.pageSearch.fetcher ?? factFetcher() };
     const archived = kept.length;
+    const deadlineAt = (share: number) => setHttpDeadline(httpTimeIn(share * (o.budgetMin - elapsedMin()) * 60_000));
+    if (facts) deadlineAt(FACTS_SHARE);
     try {
       const r = await runGaps({
         raws,
@@ -421,6 +436,7 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
               facts: {
                 ...facts,
                 all,
+                loaded: () => deadlineAt(1),
                 keep: (provider: string, page: Parameters<KeepFact>[0]) =>
                   kept.push({ provider, unit: SEARCH_UNIT, ...page }),
               },
@@ -449,6 +465,7 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
       return {};
     } finally {
       calls.push(...own);
+      if (facts) deadlineAt(1);
       await facts?.fetcher.close();
       if (kept.length > archived) rawPages = archive();
     }
