@@ -1,0 +1,114 @@
+# Vereinsstunden nur für Mitglieder (Kinderbeitrag von der zweiten Seite), daneben ein offener Kurs mit eigenem Preis für Nichtmitglieder; freie Plätze stehen nur beim Kinderturnen ab 4.
+heute: "2027-01-04"
+anbieter: TSV Haselbruch 1911
+hinweise: []
+seiten:
+  - url: https://example.org/turnen/eltern-kind
+    text: |-
+      Eltern-Kind-Turnen – TSV Haselbruch 1911 e. V.
+      Zum Inhalt springen
+      Startseite
+      Verein
+      Vorstand
+      Satzung
+      Abteilungen
+      Badminton
+      Faustball
+      Tischtennis
+      Turnen
+      Kurse
+      Mitglied werden
+      Kontakt
+      Turnabteilung – unsere Jüngsten
+      Die Übungsstunden der Turnabteilung sind nur für Vereinsmitglieder. Zweimal schnuppern ist erlaubt, danach bitte den Aufnahmeantrag abgeben. Beim Turnen mit Eltern muss nur das Kind Mitglied sein.
+      Eltern-Kind-Turnen
+      Klettern, Rollen, Balancieren: wir bauen jede Woche eine andere Gerätelandschaft auf.
+      Alter: 1 bis 3 Jahre
+      Dienstag 16.00 - 17.00 Uhr
+      Kleine Turnhalle, Am Anger 5
+      ÜL: Renate Vogt
+      Krabbelkäfer
+      Für alle, die sich schon auf allen Vieren fortbewegen. Decke mitbringen!
+      Donnerstag 9.30 - 10.15 Uhr
+      Gymnastikraum, Am Anger 5
+      ÜL: Jana Kolb
+      Die Gruppe ist z. Zt. voll, Neuaufnahme erst wieder nach den Osterferien.
+      Kinderturnen (ohne Eltern)
+      Alter: 4 bis 6 Jahre
+      Dienstag 17.00 - 18.00 Uhr
+      Kleine Turnhalle
+      ÜL: Renate Vogt
+      hier sind noch Plätze frei
+      Kursangebot – offen für alle, ohne Mitgliedschaft
+      Bewegungsspaß für Babys
+      10 x freitags ab 15.01.2027, 10.30 - 11.15 Uhr, Gymnastikraum
+      für Babys von 6 bis 12 Monaten mit Mama oder Papa
+      Kursgebühr: Mitglieder 40,00 €, Nichtmitglieder 65,00 €
+      Anmeldung an kurse@example.org
+      Bitte Hallenschuhe mitbringen, Straßenschuhe bleiben draussen.
+      Impressum
+      Datenschutz
+  - url: https://example.org/verein/mitglied-werden
+    text: |-
+      Mitglied werden – TSV Haselbruch 1911 e. V.
+      Zum Inhalt springen
+      Startseite
+      Verein
+      Abteilungen
+      Kurse
+      Mitglied werden
+      Kontakt
+      Schön, dass Sie zu uns wollen!
+      Den Aufnahmeantrag gibt es als PDF oder in der Geschäftsstelle.
+      Unsere Beiträge (monatlich)
+      Kinder bis 13 Jahre
+      7,50 €
+      Jugendliche 14 bis 17 Jahre
+      9,00 €
+      Erwachsene
+      12,50 €
+      Familien
+      24,00 €
+      Zusatzbeitrag Badminton
+      3,00 €
+      Die Beiträge werden halbjährlich per Lastschrift eingezogen.
+      Kündigung zum 30.6. oder 31.12., schriftlich.
+      Geschäftsstelle: Mi 17 - 19 Uhr
+      Impressum
+      Datenschutz
+angebote:
+  - titel: Eltern-Kind-Turnen
+    beschreibung: Turnen an wechselnden Gerätelandschaften, Kinder turnen mit Mama oder Papa.
+    art: regelmaessig
+    termine:
+      - 2027-01-12T16:00/2027-01-12T17:00
+      - 2027-01-19T16:00/2027-01-19T17:00
+      - 2027-01-26T16:00/2027-01-26T17:00
+    ort: Kleine Turnhalle, Am Anger 5
+    luecken:
+      preis: { betrag: "7,50 € im Monat", mitglied: true }
+      alter: 12-36
+      plaetze: null
+  - titel: Krabbelkäfer
+    beschreibung: Krabbelgruppe des Turnvereins im Gymnastikraum.
+    art: regelmaessig
+    termine:
+      - 2027-01-14T09:30/2027-01-14T10:15
+      - 2027-01-21T09:30/2027-01-21T10:15
+    ort: Gymnastikraum, Am Anger 5
+    luecken:
+      preis: { betrag: "7,50 € im Monat", mitglied: true }
+      alter: null
+      plaetze: ausgebucht
+  - titel: Bewegungsspaß für Babys
+    beschreibung: Bewegungskurs für Babys mit Mama oder Papa, 10 Termine.
+    art: kurs
+    termine:
+      - 2027-01-15T10:30/2027-01-15T11:15
+      - 2027-01-22T10:30/2027-01-22T11:15
+      - 2027-01-29T10:30/2027-01-29T11:15
+    ort: Gymnastikraum, Am Anger 5
+    luecken:
+      preis: 65 €
+      alter: 6-12
+      plaetze: null

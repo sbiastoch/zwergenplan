@@ -36,6 +36,8 @@ env:
   # nur für Einheiten mit ID-Verlust; Grenzen in JUDGE_BRAKES und JUDGE_BUDGET_MIN (lib/cost.ts).
   LLM_MODEL_JUDGE: opus
   LLM_EFFORT_JUDGE: high
+  # Nachfrage zu fehlenden Angaben (Plan 0100, ADR 0064); die Repo-Variable LUECKEN=aus schaltet sie ab
+  LUECKEN: ${{ vars.LUECKEN }}
 
 jobs:
   # ── trocken und live: Lauf mit Modell, nur Leserecht ───────────────────────────────────────────────────────────

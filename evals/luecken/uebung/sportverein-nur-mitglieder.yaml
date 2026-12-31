@@ -1,0 +1,78 @@
+# Fürs Eltern-Kind-Turnen reicht die Mitgliedschaft des Kindes, also gilt der Kinderbeitrag; der Kurs für alle hat einen eigenen Preis, der Laufradtag nennt keinen.
+heute: "2027-01-04"
+anbieter: SC Beispielfeld
+hinweise: []
+seiten:
+  - url: https://example.org/scbeispielfeld/familiensport
+    text: |-
+      SC Beispielfeld 1923 | Familiensport
+      News
+      Verein
+      Sportangebot
+      Badminton
+      Familiensport
+      Judo
+      Schwimmen
+      Volleyball
+      Hallenplan
+      Beiträge
+      Fanshop
+      Familiensport
+      Eltern-Kind-Turnen
+      Mittwochs 16.15 bis 17.15 Uhr, Halle B, nächster Termin 13.01.2027
+      Kinder von 1 bis 3 J. mit Mama, Papa, Oma oder Opa
+      Mitmachen kann jedes Kind, das Mitglied im Verein ist. Weitere Kosten entstehen nicht.
+      Zweimal schnuppern erlaubt :)
+      Krabbel-Fit (Kursangebot, auch ohne Mitgliedschaft)
+      Montags 9.30 bis 10.30 Uhr, 10 Termine ab 18.01.2027, Spiegelsaal
+      Teilnahmebeitrag 70 €
+      Der Kurs startet ab 6 Anmeldungen.
+      Laufradtag
+      Samstag, 27.02.2027, 10.00 bis 12.00 Uhr, Hof hinter Halle B, offen für alle
+      Parcours mit Rampe und Wippe. Helm ist Pflicht, Laufräder bitte selbst mitbringen.
+      Kindertanz ab 4 Jahre
+      Donnerstags 15.00 bis 15.45 Uhr, noch 2 Plätze
+      Zusatzbeitrag 5 € im Monat
+      Monatsbeiträge im Überblick
+      Kinder bis 13 Jahre 8,00 €
+      Jugendliche bis 17 Jahre 10,00 €
+      Erwachsene 14,50 €
+      Aufnahmeantrag (PDF)
+      Kontakt
+      Abteilungsleitung Familiensport
+      familiensport@example.org
+      Sportplatzweg 1
+      Impressum
+      Datenschutz
+angebote:
+  - titel: Eltern-Kind-Turnen
+    beschreibung: Bewegungslandschaft für Kleinkinder mit Begleitung.
+    art: regelmaessig
+    termine:
+      - 2027-01-13T16:15/2027-01-13T17:15
+      - 2027-01-20T16:15/2027-01-20T17:15
+    ort: SC Beispielfeld, Halle B, Sportplatzweg 1
+    luecken:
+      preis: { betrag: "8 € im Monat", mitglied: true }
+      alter: 12-36
+      plaetze: null
+  - titel: Krabbel-Fit
+    beschreibung: Fitness für Eltern, die Babys krabbeln mit.
+    art: kurs
+    termine:
+      - 2027-01-18T09:30/2027-01-18T10:30
+      - 2027-01-25T09:30/2027-01-25T10:30
+    ort: SC Beispielfeld, Spiegelsaal, Sportplatzweg 1
+    luecken:
+      preis: 70 €
+      alter: null
+      plaetze: null
+  - titel: Laufradtag
+    beschreibung: Parcours für kleine Laufradfahrer.
+    art: einmalig
+    termine:
+      - 2027-02-27T10:00/2027-02-27T12:00
+    ort: SC Beispielfeld, Hof hinter Halle B, Sportplatzweg 1
+    luecken:
+      preis: null
+      alter: null

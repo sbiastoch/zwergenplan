@@ -1,0 +1,120 @@
+# Geburtszeiträume zählen bei Kursen ab dem ersten Termin, bei der offenen Singstunde nicht; das alte Entgelt der Herbstkurse 2026 gilt nicht mehr.
+heute: "2027-01-18"
+anbieter: Musikschule Tannreut
+hinweise: []
+seiten:
+  - url: https://example.org/unterricht/eltern-kind
+    text: |-
+      Eltern-Kind-Kurse "Klangnest" - Musikschule Tannreut
+      Vorlesefunktion öffnen
+      Unterricht
+      Instrumente
+      Ensembles
+      Eltern-Kind-Kurse
+      Lehrkräfte
+      Veranstaltungen
+      Service
+      Anmeldung und Gebühren
+      Klangnest
+      Singen, Kniereiter, Tänze und erste Instrumente. Ein Erwachsener begleitet ein Kind.
+      Die Plätze vergeben wir in der Reihenfolge des Eingangs. Eine Bestätigung kommt per Post.
+      Dauer
+      Entgelt
+      14 Stunden à 45 Minuten
+      126,00 € (seit 1. Januar 2027)
+      Frühjahrskurse 2027
+      (Anmeldeschluss 19.02.2027)
+      Klangnest "Minis": Kinder geboren Oktober 2024 bis September 2025
+      Klangnest "Maxis": Kinder geboren Oktober 2023 bis September 2024
+      Termin
+      Kursbeginn
+      Minis
+      Dienstag, 09:30 Uhr
+      09.03.2027
+      belegt
+      Mittwoch, 16:00 Uhr
+      10.03.2027
+      Maxis
+      Donnerstag, 16:00 Uhr
+      11.03.2027
+      Herbstkurse 2026 (laufend, Einstieg nicht mehr möglich)
+      Entgelt 118,00 €
+      Minis Dienstag, 09:30 Uhr
+      22.09.2026
+      Maxis Donnerstag, 16:00 Uhr
+      24.09.2026
+      Liederwiese
+      Offene Singstunde im Foyer, jeden Freitag 10:00 bis 10:40 Uhr, ohne Anmeldung.
+      Willkommen sind Kinder der Jahrgänge 2025 und 2026 mit Begleitung.
+      3 € pro Familie, bitte passend in die Dose.
+      Aus dem Veranstaltungskalender
+      Sonntag, 14.03.2027, 11:00 Uhr
+      Matinee auf der Krabbeldecke
+      Lehrkräfte spielen Kammermusik zum Zuhören, Wippen und Kuscheln für die ganze Familie. Dauer ca. 40 Min.
+      Karten an der Tageskasse ab 10:30 Uhr
+      Saal der Musikschule, Turmstr. 20
+      Die Lehrkräfte
+      Agnes Reuter
+      Violine, Elementare Musikpädagogik
+      Weiterlesen
+      Timo Brandl
+      Schlagzeug, Elementare Musikpädagogik
+      Weiterlesen
+      Kontakt
+      Sekretariat Mo bis Do 13 - 16 Uhr
+      Impressum
+angebote:
+  - titel: Klangnest Minis
+    beschreibung: Eltern-Kind-Musikkurs am Dienstagvormittag.
+    art: kurs
+    termine:
+      - 2027-03-09T09:30/2027-03-09T10:15
+      - 2027-03-16T09:30/2027-03-16T10:15
+    ort: Musikschule Tannreut, Turmstr. 20
+    luecken:
+      preis: 126 €
+      alter: 17-29
+      plaetze: ausgebucht
+  - titel: Klangnest Minis
+    beschreibung: Eltern-Kind-Musikkurs am Mittwochnachmittag.
+    art: kurs
+    termine:
+      - 2027-03-10T16:00/2027-03-10T16:45
+      - 2027-03-17T16:00/2027-03-17T16:45
+    ort: Musikschule Tannreut, Turmstr. 20
+    luecken:
+      preis: 126 €
+      alter: 17-29
+      plaetze: null
+  - titel: Klangnest Maxis
+    beschreibung: Eltern-Kind-Musikkurs am Donnerstagnachmittag.
+    art: kurs
+    termine:
+      - 2027-03-11T16:00/2027-03-11T16:45
+      - 2027-03-18T16:00/2027-03-18T16:45
+    ort: Musikschule Tannreut, Turmstr. 20
+    luecken:
+      preis: 126 €
+      alter: 29-36
+      plaetze: null
+  - titel: Liederwiese
+    beschreibung: Offene Singstunde im Foyer.
+    art: regelmaessig
+    termine:
+      - 2027-01-22T10:00/2027-01-22T10:40
+      - 2027-01-29T10:00/2027-01-29T10:40
+      - 2027-02-05T10:00/2027-02-05T10:40
+    ort: Musikschule Tannreut, Turmstr. 20
+    luecken:
+      preis: 3 €
+      alter: null
+  - titel: Matinee auf der Krabbeldecke
+    beschreibung: Kammermusik für Familien.
+    art: einmalig
+    termine:
+      - 2027-03-14T11:00/2027-03-14T11:40
+    ort: Saal der Musikschule, Turmstr. 20
+    luecken:
+      preis: null
+      alter: null
+      plaetze: null

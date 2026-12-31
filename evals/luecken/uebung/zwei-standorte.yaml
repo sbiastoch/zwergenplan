@@ -1,0 +1,91 @@
+# Derselbe Kurs läuft an zwei Standorten: Preis und Plätze vom Standort Nord gelten nicht für Süd, wo beides ausdrücklich noch offen ist.
+heute: "2027-01-04"
+anbieter: Kinderturnwelt Purzel
+hinweise: []
+seiten:
+  - url: https://example.org/purzel/babyturnen
+    text: |-
+      Kinderturnwelt Purzel - Babyturnen
+      Standorte
+      Nord
+      Süd
+      Kursangebot
+      Babyturnen
+      Miniturnen
+      Parkour
+      Feriencamps
+      Franchise
+      Warenkorb
+      Babyturnen
+      Rollen, robben, krabbeln: Im Babyturnen erkunden Babys zwischen 5 und 12 Monaten an beiden Standorten unsere Landschaften aus weichen Matten.
+      Standort Nord
+      Nordring 200, Halle 2
+      Dienstag, 12.01.2027, 10:00 - 10:45 Uhr
+      10 Einheiten
+      139 €
+      noch 5 Plätze frei
+      Standort Süd (Neueröffnung!)
+      Südallee 8
+      Dienstag, 19.01.2027, 10:00 - 10:45 Uhr
+      10 Einheiten
+      Preis folgt, am Südstandort gelten eigene Tarife
+      Anmeldung ab sofort möglich
+      Eröffnungsfest Standort Süd
+      Samstag, 16.01.2027, 11:00 - 15:00 Uhr
+      Hüpfburg, Kletterturm, Waffeln, Kinderschminken
+      Miniturnen
+      nur Standort Nord
+      Freitag, 15.01.2027, 16:00 - 16:45 Uhr
+      10 Einheiten
+      149 €
+      1 Platz frei
+      Kinder ab 18 Monaten bis 3 Jahre, Turnkleidung und rutschfeste Socken
+      Deine Vorteile
+      Kleine Gruppen
+      Ausgebildete Trainer
+      Moderne Geräte
+      Newsletter: 5 % auf deine erste Buchung sichern
+      AGB
+      Impressum
+      Datenschutz
+angebote:
+  - titel: Babyturnen
+    beschreibung: Babyturnen am Standort Nord.
+    art: kurs
+    termine:
+      - 2027-01-12T10:00/2027-01-12T10:45
+      - 2027-01-19T10:00/2027-01-19T10:45
+    ort: Purzel Nord, Nordring 200
+    luecken:
+      preis: 139 €
+      plaetze: frei
+  - titel: Babyturnen
+    beschreibung: Babyturnen am Standort Süd.
+    art: kurs
+    termine:
+      - 2027-01-19T10:00/2027-01-19T10:45
+      - 2027-01-26T10:00/2027-01-26T10:45
+    ort: Purzel Süd, Südallee 8
+    luecken:
+      preis: null
+      alter: 5-12
+      plaetze: null
+  - titel: Eröffnungsfest Standort Süd
+    beschreibung: Fest zur Eröffnung mit Hüpfburg und Kletterturm.
+    art: einmalig
+    termine:
+      - 2027-01-16T11:00/2027-01-16T15:00
+    ort: Purzel Süd, Südallee 8
+    luecken:
+      preis: null
+      alter: null
+  - titel: Miniturnen
+    beschreibung: Turnen für Kleinkinder am Standort Nord.
+    art: kurs
+    termine:
+      - 2027-01-15T16:00/2027-01-15T16:45
+      - 2027-01-22T16:00/2027-01-22T16:45
+    ort: Purzel Nord, Nordring 200
+    luecken:
+      alter: 18-36
+      plaetze: wenige

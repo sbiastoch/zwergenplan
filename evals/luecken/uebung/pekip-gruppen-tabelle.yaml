@@ -1,0 +1,82 @@
+# Gleich benannte Gruppen unterscheiden sich in Geburtszeitraum, Preis und freien Plätzen; „frei: 0“ heißt ausgebucht, und die Zeile ohne Zahlen bleibt offen.
+heute: "2027-01-04"
+anbieter: Haus der Familie Talblick
+hinweise: []
+seiten:
+  - url: https://example.org/talblick/pekip
+    text: |-
+      PEKiP-Gruppen | Haus der Familie Talblick
+      Kursfinder
+      Schwangerschaft
+      Baby
+      Kleinkind
+      Gesundheit
+      Kochen
+      Ferien
+      Für Kursleitungen
+      PEKiP-Gruppen
+      Babys spielen ohne Kleidung im gut geheizten Raum, Eltern beobachten und machen mit.
+      Die Gruppen sind nach Geburtsmonaten zusammengesetzt. Bitte wählen Sie die passende Gruppe!
+      Gruppe | Geburtszeitraum | Beginn | Zeit | Umfang | Gebühr | Plätze
+      PEKiP | Okt. und Nov. 2026 | Mo 18.01.2027 | 9.00-10.30 | 10x | 128 € | frei: 3
+      PEKiP | Juni bis August 2026 | Mi 20.01.2027 | 9.00-10.30 | 10x | 128 € | frei: 0
+      PEKiP Fortsetzung | März bis Mai 2026 | Fr 22.01.2027 | 11.00-12.30 | 7x | 91 € | frei: 1
+      Spielraum im Anschluss
+      Wer noch bleiben mag: Offener Spielraum, mittwochs 10.45-12.00 Uhr, ab 20.01.2027.
+      Keine Anmeldung, einfach dazukommen.
+      Häufige Fragen
+      Muss ich alle Termine mitmachen?
+      Nein, eine Erstattung für einzelne Termine ist aber nicht möglich.
+      Was bringe ich mit?
+      Großes Handtuch, wasserdichte Unterlage, Windeln.
+      Gibt es Ermäßigung?
+      Mit Familienpass 25 % auf die Gebühr.
+      Haus der Familie Talblick
+      Talstr. 44
+      info@example.org
+      Bürozeiten Mo-Do 8.30-12.30
+      Impressum
+      Datenschutz
+      AGB
+angebote:
+  - titel: PEKiP
+    beschreibung: Spielen und Bewegen mit Babys, Montagsgruppe.
+    art: kurs
+    termine:
+      - 2027-01-18T09:00/2027-01-18T10:30
+      - 2027-01-25T09:00/2027-01-25T10:30
+    ort: Haus der Familie Talblick, Talstr. 44
+    luecken:
+      preis: 128 €
+      alter: 1-3
+      plaetze: frei
+  - titel: PEKiP
+    beschreibung: Spielen und Bewegen mit Babys, Mittwochsgruppe.
+    art: kurs
+    termine:
+      - 2027-01-20T09:00/2027-01-20T10:30
+      - 2027-01-27T09:00/2027-01-27T10:30
+    ort: Haus der Familie Talblick, Talstr. 44
+    luecken:
+      alter: 4-7
+      plaetze: ausgebucht
+  - titel: PEKiP Fortsetzung
+    beschreibung: Fortsetzungsgruppe am Freitag.
+    art: kurs
+    termine:
+      - 2027-01-22T11:00/2027-01-22T12:30
+      - 2027-01-29T11:00/2027-01-29T12:30
+    ort: Haus der Familie Talblick, Talstr. 44
+    luecken:
+      preis: 91 €
+  - titel: Offener Spielraum
+    beschreibung: Freies Spielen nach der Mittwochsgruppe.
+    art: regelmaessig
+    termine:
+      - 2027-01-20T10:45/2027-01-20T12:00
+      - 2027-01-27T10:45/2027-01-27T12:00
+    ort: Haus der Familie Talblick, Talstr. 44
+    luecken:
+      preis: null
+      alter: null
+      plaetze: null

@@ -416,11 +416,8 @@ const WEEKDAY_SPAN =
   /(?<!\p{L})((?:mo|di|mi|do|fr|sa|so)\p{L}*)\.?\s*(?:[-–—]|bis)\s*((?:mo|di|mi|do|fr|sa|so)\p{L}*)/giu;
 const DAILY = /(?<!\p{L})(?:täglich|werktags|wochentags|jeden tag)(?!\p{L})/iu;
 
-/**
- * Alle Wochentage, die der Text nennt (1 = Montag), ebenso großzügig: ausgeschrieben, als Kürzel, in „Mo–Fr“ und über
- * ein Datum. Steht dessen Jahr nicht dabei, zählen dieses und das nächste.
- */
-export function statedWeekdays(text: string, today: string): Set<number> {
+/** Wochentage, die mit Namen dastehen (1 = Montag): ausgeschrieben, als Kürzel, in „Mo–Fr“ */
+export function namedWeekdays(text: string): Set<number> {
   if (DAILY.test(text)) return new Set([1, 2, 3, 4, 5, 6, 7]);
   const numberOf = (name: string) => {
     const short = name.slice(0, 1).toUpperCase() + name.slice(1, 2).toLowerCase();
@@ -430,11 +427,18 @@ export function statedWeekdays(text: string, today: string): Set<number> {
     const from = numberOf(first);
     return Array.from({ length: Math.max(0, numberOf(last) - from + 1) }, (_, i) => from + i);
   });
-  const year = Number(today.slice(0, 4));
-  const days = [...statedDays(text)].flatMap((d) => (d.length === 10 ? [d] : [`${year}-${d}`, `${year + 1}-${d}`]));
   return new Set([
     ...WEEKDAY_NAMES.flatMap(({ short, long }, i) => (short.test(text) || long.test(text) ? [i + 1] : [])),
     ...spans,
-    ...days.filter(isIsoDate).map(isoWeekday),
   ]);
+}
+
+/**
+ * Alle Wochentage, die der Text nennt (1 = Montag), ebenso großzügig: mit Namen und über ein Datum. Steht dessen Jahr
+ * nicht dabei, zählen dieses und das nächste.
+ */
+export function statedWeekdays(text: string, today: string): Set<number> {
+  const year = Number(today.slice(0, 4));
+  const days = [...statedDays(text)].flatMap((d) => (d.length === 10 ? [d] : [`${year}-${d}`, `${year + 1}-${d}`]));
+  return new Set([...namedWeekdays(text), ...days.filter(isIsoDate).map(isoWeekday)]);
 }

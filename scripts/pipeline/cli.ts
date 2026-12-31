@@ -136,6 +136,9 @@
  *   guete --eichen [--model opus] [--effort medium]
  *                                               denselben Prüfer an den erfundenen Fällen in evals/guete/ messen; ohne
  *                                               bestandene Eichung entscheidet `guete` nichts.
+ *   luecken-messen [uebung|pruefung|bestaetigung] [--model haiku] [--effort high] [--only a,b]
+ *                                               misst die Nachfrage zu fehlenden Angaben an evals/luecken/ (Plan 0100);
+ *                                               ohne --only eine Zeile in evals/luecken.md.
  *   aufnahme [uebung|pruefung|zweite|zweite-unklar|zweite-gezeigt] [--model opus] [--effort low] [--only a,b]
  *                                               Aufnahme-Richter und zweite Instanz an erfundenen Seiten messen
  *                                               (Plan 0098); ohne --only eine Zeile in evals/aufnahme.md.
@@ -209,6 +212,8 @@ import {
   readRawDir,
   writeJson,
 } from "./io/files.ts";
+import { createGaps, GAPS_CHECK_DEFAULT, GAPS_DEFAULT } from "./io/gaps.ts";
+import { GAP_SETS, measureChecks, measureGaps } from "./io/gaps-eval.ts";
 import { checkFaelle, createGeocoder, GeocodeFaelle, knownPlaces, recordingKey } from "./io/geocode.ts";
 import { readCurrentTimetable, writeTimetable } from "./io/gtfs.ts";
 import { nightCommits, offersAt, readNights } from "./io/history.ts";
@@ -568,6 +573,8 @@ async function nightly() {
     // ID-Gate (ADR 0041): Richter mit LLM_MODEL_JUDGE (Standard opus), Hinnehmen aus data/id-hinnehmen.yaml
     judge: createJudge(),
     admission: { admit: createAdmission(), appeal: createAppeal() },
+    // Nachfrage zu fehlenden Angaben (Plan 0100); `LUECKEN=aus` überspringt sie
+    ...(process.env["LUECKEN"] === "aus" ? {} : { askGaps: createGaps() }),
     accepted: (providerId, heldSince) => acceptanceFor(acceptance, providerId, heldSince, date),
     ...(reread ? { reread } : {}),
     ...(values.rohseiten ? { rawPagesFile: resolve(values.rohseiten) } : {}),
@@ -1316,6 +1323,26 @@ function pflegeZiel1Cmd() {
   if (schreibfehler) fail(`gemessen.json nicht geschrieben: ${schreibfehler}`);
 }
 
+/** Nachfrage zu Lücken samt Bestätigung an erfundenen Seiten messen (Plan 0100, Etappe 3) */
+async function lueckenMessen() {
+  const isCheck = args[0] === "bestaetigung";
+  const set = GAP_SETS.find((s) => s === (args[0] ?? "uebung"));
+  const standard = isCheck ? GAPS_CHECK_DEFAULT : GAPS_DEFAULT;
+  const effort = EFFORTS.find((e) => e === (values.effort ?? standard.effort));
+  const sets = [...GAP_SETS, "bestaetigung"].join("|");
+  if (!(set || isCheck) || !effort) fail(`Aufruf: luecken-messen [${sets}] --model M --effort ${EFFORTS.join("|")}`);
+  const o = {
+    model: values.model ?? standard.model,
+    effort,
+    date: today(),
+    ...(values.only ? { only: values.only.split(",") } : {}),
+  };
+  const { score, row } = await (set ? measureGaps({ ...o, set }) : measureChecks(o));
+  for (const note of score.notes) print(`- ${note}`);
+  print(row);
+  if (!values.only) appendFileSync(join(ROOT, "evals/luecken.md"), `${row}\n`);
+}
+
 /** Aufnahme-Richter, zweite Instanz oder Anbieter-Richter an ihren Fällen messen (Plan 0098, E6, P4a und D5) */
 async function aufnahmeCmd() {
   const sets = [...ADMISSION_SETS, ...PROVIDER_SETS];
@@ -1431,6 +1458,9 @@ switch (command) {
     break;
   case "holidays":
     print(await freeDaysIn(networkOption())(need(args[0], "FROM"), need(args[1], "TO")));
+    break;
+  case "luecken-messen":
+    await lueckenMessen();
     break;
   case "aufnahme":
     await aufnahmeCmd();

@@ -27,6 +27,7 @@ import { planFetch } from "../lib/select.ts";
 import { okOutcome, unitOfInput } from "../lib/test-events.ts";
 import { watchFindings } from "../lib/watch.ts";
 import { readCatalog, readPreviousOffers, readRaw, readRawDir } from "./files.ts";
+import type { AskGaps } from "./gaps.ts";
 import type { GeoOutcome } from "./geocode.ts";
 import { type NightlyReport, runBuildOnly, runNightly } from "./nightly.ts";
 import { fakeFetch } from "./test-fetch.ts";
@@ -1380,6 +1381,23 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
     expect(second.r.idGate).toBeUndefined();
     expect(idsByTitle(dirsOf)).toEqual(ids);
     expect(rawUnit(dirsOf)?.held?.since).toBe(NOW());
+  });
+
+  it("eine gehaltene Seite wird nicht nach Lücken gefragt: Ihr Stand beschreibt den Text von gestern (Plan 0100, N1)", async () => {
+    const { dirsOf } = await baseline();
+    const units: string[] = [];
+    const askGaps: AskGaps = async (input) => {
+      units.push(input.unit);
+      return { answers: [], calls: [] };
+    };
+    const night = (judge: Judge) =>
+      gateNight(dirsOf, { judge, text: (url) => `Neues Programm ${url}`, extra: { ...later, askGaps } });
+    const { r } = await night(fakeJudge(all("unklar")).judge);
+    expect(r.units?.[PROVIDER]?.[UNIT_A]).toBe("gehalten");
+    expect(units).toEqual([]);
+    // Gegenprobe: Übernimmt das Gate die Lesung, wird gefragt
+    await night(fakeJudge(sameByNumber).judge);
+    expect(units).toContain(UNIT_A);
   });
 
   it("gehalten, am nächsten Tag ändert sich eine Zeile der Seite: neu extrahiert, wieder gerichtet, IDs bleiben (Review N2, B1)", async () => {

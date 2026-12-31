@@ -152,6 +152,14 @@ export const appealBrakes = (rechecks: number): Brakes => {
   return { maxCalls, maxTokens: Math.round((APPEAL_BRAKES.maxTokens / APPEAL_BRAKES.maxCalls) * maxCalls) };
 };
 
+/**
+ * Grenze der Nachfrage zu Lücken je Nacht (Plan 0100, N5), Haiku. Vorläufig, bis der Trockenlauf aller Netze gemessen
+ * ist; was nicht drankommt, wartet eine Nacht
+ */
+export const GAPS_BRAKES: Brakes = { maxCalls: 300, maxTokens: 3_000_000 };
+/** Grenze ihrer Bestätigung je Nacht, Opus; ebenso vorläufig */
+export const GAPS_CHECK_BRAKES: Brakes = { maxCalls: 150, maxTokens: 3_000_000 };
+
 /** Grenze einer Güteprüfung (Plan 0075, E1): eine Messung braucht bis zu 320 Aufrufe, Opus */
 export const QUALITY_BRAKES: Brakes = { maxCalls: 600, maxTokens: 15_000_000 };
 
@@ -205,9 +213,9 @@ function hitOf(calls: readonly CallRecord[], brakes: Brakes): BrakeKind | undefi
 
 type Step = CallRecord["step"];
 /** Schritte mit eigener Grenze */
-const LIMITED: ReadonlySet<Step> = new Set(["judge", "admission", "appeal"]);
+const LIMITED: ReadonlySet<Step> = new Set(["judge", "admission", "appeal", "gaps", "gaps-check"]);
 
-/** Erreichte Bremse nach den bisherigen Aufrufen, ohne die Richter. `MAX_TOKENS` zählt Opus-gleichwertige Tokens. */
+/** Erreichte Bremse nach den bisherigen Aufrufen, ohne die Schritte mit eigener Grenze. `MAX_TOKENS` zählt Opus-gleichwertige Tokens. */
 export function brakeHit(calls: readonly CallRecord[], brakes: Brakes): BrakeKind | undefined {
   return hitOf(
     calls.filter((c) => !LIMITED.has(c.step)),

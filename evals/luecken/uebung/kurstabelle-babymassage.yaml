@@ -1,0 +1,102 @@
+# Dreimal derselbe Kursname in einer Tabelle: Preis und Plätze gehören zur Zeile mit dem passenden Datum; „auf Anfrage“ ist kein Preis, „Babys“ kein Alter.
+heute: "2027-01-04"
+anbieter: Familienzentrum Lindenhof
+hinweise: []
+seiten:
+  - url: https://example.org/lindenhof/kurse
+    text: |-
+      Kurse & Gruppen | Familienzentrum Lindenhof
+      Zum Inhalt springen
+      Startseite
+      Über uns
+      Kurse & Gruppen
+      Offener Treff
+      Raumvermietung
+      Kontakt
+      Kurse rund ums Baby
+      In unseren Kursen lernt ihr andere Familien kennen. Alle Kurse finden im Bewegungsraum im 1. Stock statt, bitte Kinderwagen unten stehen lassen.
+      Babymassage: Wir zeigen sanfte Griffe für Babys und ihre Eltern. Mitbringen: Handtuch, Wickelunterlage.
+      Kurs
+      Beginn
+      Uhrzeit
+      Treffen
+      Gebühr
+      Plätze
+      Babymassage
+      Di, 12.01.2027
+      09:30 - 10:30
+      5x
+      72,00 €
+      ausgebucht
+      Babymassage
+      Do, 14.01.2027
+      10:00 - 11:00
+      5x
+      72,00 €
+      noch 2 Plätze
+      Babymassage
+      Sa, 16.01.2027
+      10:00 - 11:30
+      3x
+      48,00 €
+      6 Plätze frei
+      Trageworkshop
+      Fr, 22.01.2027
+      15:00 - 17:00
+      1x
+      auf Anfrage
+      -
+      Erste Hilfe am Kind
+      Sa, 30.01.2027
+      09:00 - 16:00
+      1x
+      55,00 €
+      noch 7 Plätze
+      Anmeldung per Mail an kurse@example.org oder im Büro (Mo - Do 9 - 12 Uhr).
+      Bei Rücktritt später als 7 Tage vor Kursbeginn wird die volle Gebühr fällig.
+      Familienzentrum Lindenhof
+      Musterweg 1
+      Impressum
+      Datenschutz
+angebote:
+  - titel: Babymassage
+    beschreibung: Sanfte Griffe für Babys und ihre Eltern, dienstags.
+    art: kurs
+    termine:
+      - 2027-01-12T09:30/2027-01-12T10:30
+      - 2027-01-19T09:30/2027-01-19T10:30
+      - 2027-01-26T09:30/2027-01-26T10:30
+    ort: Familienzentrum Lindenhof, Musterweg 1
+    luecken:
+      preis: 72 €
+      plaetze: ausgebucht
+      alter: null
+  - titel: Babymassage
+    beschreibung: Sanfte Griffe für Babys und ihre Eltern, donnerstags.
+    art: kurs
+    termine:
+      - 2027-01-14T10:00/2027-01-14T11:00
+      - 2027-01-21T10:00/2027-01-21T11:00
+    ort: Familienzentrum Lindenhof, Musterweg 1
+    luecken:
+      plaetze: wenige
+  - titel: Babymassage
+    beschreibung: Sanfte Griffe für Babys und ihre Eltern, am Samstag.
+    art: kurs
+    termine:
+      - 2027-01-16T10:00/2027-01-16T11:30
+      - 2027-01-23T10:00/2027-01-23T11:30
+    ort: Familienzentrum Lindenhof, Musterweg 1
+    luecken:
+      preis: 48 €
+      plaetze: frei
+      alter: null
+  - titel: Trageworkshop
+    beschreibung: Tragetuch und Tragehilfen ausprobieren, Babys kommen mit.
+    art: einmalig
+    termine:
+      - 2027-01-22T15:00/2027-01-22T17:00
+    ort: Familienzentrum Lindenhof, Musterweg 1
+    luecken:
+      preis: null
+      plaetze: null

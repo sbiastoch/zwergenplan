@@ -1,0 +1,98 @@
+# In der Liste steht unter jedem Kurs entweder „Buchen“ oder „Ausgebucht“, „Buchen“ heißt hier also frei; die nur telefonisch buchbare Beratungsrunde trägt keines von beiden.
+heute: "2027-01-11"
+anbieter: Familienwerkstatt Hafen
+hinweise: []
+seiten:
+  - url: https://example.org/hafen/kursportal
+    text: |-
+      Kursportal Familienwerkstatt Hafen
+      Alle Kurse
+      Nach Alter
+      Nach Wochentag
+      Gutscheincode einlösen
+      Anmelden
+      Registrieren
+      Filter: Eltern-Kind, Januar 2027
+      Filter zurücksetzen
+      Mo, 18.01.2027
+      10:00 - 11:00
+      Fingerspiele und Kniereiter
+      Werkraum 1
+      5 Termine, 47,50 €
+      Buchen
+      Mo, 18.01.2027
+      15:00 - 16:00
+      Fingerspiele und Kniereiter
+      Werkraum 1
+      5 Termine, 47,50 €
+      Ausgebucht
+      Mi, 20.01.2027
+      16:00 - 17:30
+      Holzwerkstatt für Große (ab 6 J.)
+      Werkraum 3
+      4 Termine, 72,00 €
+      Buchen
+      Do, 21.01.2027
+      09:30 - 11:00
+      Tonzwerge
+      Werkraum 2
+      3 Termine, 39,00 €, ab 20 Monaten
+      Ausgebucht
+      Fr, 22.01.2027
+      10:00 - 11:30
+      Offene Beratungsrunde Schlaf
+      Teeküche
+      Babys sind dabei. Nur telefonisch: 0000 / 31 31 31
+      Sa, 23.01.2027
+      10:00 - 12:00
+      Kleister und Papier
+      Werkraum 2
+      1 Termin, 14,00 €, Kinder zwischen 2 und 3 Jahren
+      Buchen
+      Ende der Liste
+      Bezahlung per Lastschrift oder bar vor Ort. Stornierung bis 10 Tage vorher ohne Kosten.
+      Familienwerkstatt Hafen, Kai 4
+      Hilfe
+      Impressum
+      Datenschutz
+angebote:
+  - titel: Fingerspiele und Kniereiter
+    beschreibung: Reime und Spiele am Montagvormittag.
+    art: kurs
+    termine:
+      - 2027-01-18T10:00/2027-01-18T11:00
+      - 2027-01-25T10:00/2027-01-25T11:00
+    ort: Familienwerkstatt Hafen, Kai 4
+    luecken:
+      preis: 47,50 €
+      alter: null
+      plaetze: frei
+  - titel: Fingerspiele und Kniereiter
+    beschreibung: Reime und Spiele am Montagnachmittag.
+    art: kurs
+    termine:
+      - 2027-01-18T15:00/2027-01-18T16:00
+      - 2027-01-25T15:00/2027-01-25T16:00
+    ort: Familienwerkstatt Hafen, Kai 4
+    luecken:
+      alter: null
+      plaetze: ausgebucht
+  - titel: Offene Beratungsrunde Schlaf
+    beschreibung: Gespräch rund um den Babyschlaf.
+    art: einmalig
+    termine:
+      - 2027-01-22T10:00/2027-01-22T11:30
+    ort: Familienwerkstatt Hafen, Kai 4
+    luecken:
+      preis: null
+      alter: null
+      plaetze: null
+  - titel: Kleister und Papier
+    beschreibung: Reißen, Kleben und Matschen.
+    art: einmalig
+    termine:
+      - 2027-01-23T10:00/2027-01-23T12:00
+    ort: Familienwerkstatt Hafen, Kai 4
+    luecken:
+      alter: 24-36
+      plaetze: frei

@@ -21,6 +21,24 @@ const COUNTED = /\d.*(?:platz|plätze)|(?:platz|plätze).*\d/i;
 const meaningOf = (words: string) =>
   COUNTED.test(words) ? undefined : MEANINGS.find(([pattern]) => pattern.test(words))?.[1];
 
+/** Platzstand, den diese Wörter nennen; eine Zahl zählt hier nicht (`countedPlaces`) */
+export const statusOfWords = meaningOf;
+const NO_PLACES = /(?<!\p{L})keine?n?\s+(?:freien?\s+)?pl(?:ätze|atz)(?:\s+(?:mehr|frei|verfügbar))+/iu;
+const FREE_PLACES = [
+  /(?<![\d.,/])(\d{1,3})\s*(?:freie[rn]?\s+(?:kurs)?pl(?:ätze|atz)|(?:kurs)?pl(?:ätze|atz)\s+(?:noch\s+)?(?:frei|verfügbar|übrig))/iu,
+  /(?:(?:freie|verfügbare)\s+pl(?:ätze|atz)|pl(?:ätze|atz)\s+(?:frei|verfügbar))\s*[:=]\s*(\d{1,3})(?![\d.,/])/iu,
+  /(?<!\p{L})noch\s+(?:genau\s+|etwa\s+|ca\.\s*)?(\d{1,3})\s+pl(?:ätze|atz)/iu,
+];
+/** Zahl der freien Plätze, die eine Zeile nennt; „max. 10 Plätze“ ist keine */
+export function countedPlaces(line: string): number | undefined {
+  if (NO_PLACES.test(line)) return 0;
+  for (const pattern of FREE_PLACES) {
+    const found = pattern.exec(line)?.[1];
+    if (found !== undefined) return Number(found);
+  }
+  return undefined;
+}
+
 const MARK = /^\[Status: (.*)\]$/;
 /** „Grünes Kreis Symbol …“ und ein einzelnes Wort aus dem Seitengerüst („hauptseite_status“) sagen nichts zu Plätzen */
 const NO_WORDS = /symbol|^\S+$/i;

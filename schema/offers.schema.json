@@ -145,6 +145,10 @@
           "price": {
             "type": "string"
           },
+          "membershipFee": {
+            "type": "boolean",
+            "const": true
+          },
           "age": {
             "type": "object",
             "properties": {

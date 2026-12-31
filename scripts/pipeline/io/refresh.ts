@@ -349,6 +349,8 @@ export async function refreshProvider(o: RefreshOptions): Promise<RefreshOutcome
       ...(beilagen ? { beilagen } : {}),
       ...(places.length > 0 ? { places } : {}),
       ...(unclearIssued > 0 ? { unclearIssued } : {}),
+      ...(last?.added ? { added: last.added } : {}),
+      ...(last?.asked ? { asked: last.asked } : {}),
     });
   };
   const unitList = units.map((u) => ({ id: u.id, result: results[u.id] ?? "offen", events: next[u.id]?.events ?? [] }));

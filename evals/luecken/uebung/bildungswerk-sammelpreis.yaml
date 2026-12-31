@@ -1,0 +1,85 @@
+# Ein Satz am Seitenanfang nennt den Preis für alle Kurse; der Kurs mit eigenem Betrag weicht ab, und der Ausflug ist ausdrücklich ausgenommen.
+heute: "2027-01-04"
+anbieter: Katholisches Bildungswerk Musterkreis
+hinweise: []
+seiten:
+  - url: https://example.org/bildungswerk/eltern-kind
+    text: |-
+      Kath. Bildungswerk Musterkreis
+      Direkt zum Inhalt
+      Themen
+      Glaube und Leben
+      Familie
+      Eltern-Kind-Programm
+      Reisen
+      Ehrenamt
+      Eltern-Kind-Programm, 1. Halbjahr 2027
+      Alle Eltern-Kind-Kurse umfassen 8 Treffen und kosten 52,00 EUR, wenn beim Kurs nichts anderes steht. Der Ausflug wird gesondert abgerechnet.
+      Liebe Familien, wir freuen uns auf euch!
+      Kurs 1: Mit allen Sinnen
+      Di. 19.01.2027, 9:15 - 10:45 Uhr, Pfarrheim St. Muster
+      Für Kinder ab dem 1. bis zum 2. Geburtstag
+      Leitung: B. Beispiel
+      Kurs 2: Mit allen Sinnen
+      Di. 19.01.2027, 11:00 - 12:30 Uhr, Pfarrheim St. Muster
+      Für Kinder ab dem 2. bis zum 3. Geburtstag
+      Leitung: B. Beispiel
+      Dieser Kurs ist bereits voll belegt.
+      Kurs 3: Kleine Köche
+      Do. 21.01.2027, 15:00 - 16:30 Uhr, Pfarrheim St. Muster, nur 4 Treffen
+      38,00 EUR inkl. Lebensmittel
+      Für Kleinkinder mit einem Eltern- oder Großelternteil
+      Leitung: N. N.
+      Ausflug zum Bauernhof
+      Sa. 27.02.2027, 10:00 - 13:00 Uhr
+      Wir füttern Hühner und besuchen die Kälbchen. Eigene Anreise.
+      Fragen?
+      Familienreferat, Tel. 0000 / 44 55 66
+      Bitte melden Sie sich schriftlich an, eine Anmeldebestätigung wird nicht verschickt.
+      Pfarrheim St. Muster, Klosterweg 11
+      Programmheft als PDF
+      Impressum
+      Datenschutz
+      Meldestelle
+angebote:
+  - titel: Mit allen Sinnen
+    beschreibung: Eltern-Kind-Kurs am frühen Vormittag (Kurs 1).
+    art: kurs
+    termine:
+      - 2027-01-19T09:15/2027-01-19T10:45
+      - 2027-01-26T09:15/2027-01-26T10:45
+    ort: Pfarrheim St. Muster, Klosterweg 11
+    luecken:
+      preis: 52 €
+      alter: 12-24
+      plaetze: null
+  - titel: Mit allen Sinnen
+    beschreibung: Eltern-Kind-Kurs am späten Vormittag (Kurs 2).
+    art: kurs
+    termine:
+      - 2027-01-19T11:00/2027-01-19T12:30
+      - 2027-01-26T11:00/2027-01-26T12:30
+    ort: Pfarrheim St. Muster, Klosterweg 11
+    luecken:
+      alter: 24-36
+      plaetze: ausgebucht
+  - titel: Kleine Köche
+    beschreibung: Gemeinsam schnippeln, rühren und essen.
+    art: kurs
+    termine:
+      - 2027-01-21T15:00/2027-01-21T16:30
+      - 2027-01-28T15:00/2027-01-28T16:30
+    ort: Pfarrheim St. Muster, Klosterweg 11
+    luecken:
+      preis: 38 €
+      alter: null
+      plaetze: null
+  - titel: Ausflug zum Bauernhof
+    beschreibung: Hühner füttern und Kälbchen besuchen.
+    art: einmalig
+    termine:
+      - 2027-02-27T10:00/2027-02-27T13:00
+    ort: Bauernhof bei Musterkreis
+    luecken:
+      preis: null
+      alter: null

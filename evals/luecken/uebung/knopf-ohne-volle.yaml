@@ -1,0 +1,82 @@
+# Alle Kurse tragen denselben Knopf „Jetzt buchen“ und keiner ist als voll markiert, der Knopf sagt deshalb nichts über Plätze.
+heute: "2027-01-04"
+anbieter: Kursraum Pusteblume
+hinweise: []
+seiten:
+  - url: https://example.org/pusteblume
+    text: |-
+      Kursraum Pusteblume
+      Navigation umschalten
+      Start
+      Kurse
+      Kindergeburtstag
+      Raum mieten
+      Über uns
+      Instagram
+      Aktuelle Kurse
+      Babyzeichen
+      Mit den Händen sprechen, bevor die ersten Worte kommen.
+      Alter: 6 - 18 Monate
+      Mo 11.01.27 / 10:00-10:45
+      6 Termine
+      84 €
+      Jetzt buchen
+      Mehr Infos
+      Tanzflöhe
+      Tanzen mit Mama oder Papa zu fröhlicher Musik.
+      Alter: ab 2 Jahren
+      Di 12.01.27 / 16:15-17:00
+      8 Termine
+      96 €
+      Jetzt buchen
+      Mehr Infos
+      Sinnesinsel
+      Fühlen, riechen, lauschen: wechselnde Stationen für Babys.
+      Do 14.01.27 / 9:30-10:30
+      4 Termine
+      Jetzt buchen
+      Mehr Infos
+      Kreativwerkstatt (ab 5 Jahren)
+      Fr 15.01.27 / 15:30-17:00
+      6 Termine
+      108 €
+      Jetzt buchen
+      Mehr Infos
+      Gruppengröße: höchstens 8 Kinder, so bleibt Zeit für jeden.
+      Du hast Fragen? Schreib uns: hallo@example.org
+      Kursraum Pusteblume, Hofgasse 3
+      Impressum
+      Datenschutz
+      AGB
+angebote:
+  - titel: Babyzeichen
+    beschreibung: Erste Gebärden für Babys und Eltern.
+    art: kurs
+    termine:
+      - 2027-01-11T10:00/2027-01-11T10:45
+      - 2027-01-18T10:00/2027-01-18T10:45
+    ort: Kursraum Pusteblume, Hofgasse 3
+    luecken:
+      preis: 84 €
+      plaetze: null
+  - titel: Tanzflöhe
+    beschreibung: Eltern-Kind-Tanz.
+    art: kurs
+    termine:
+      - 2027-01-12T16:15/2027-01-12T17:00
+      - 2027-01-19T16:15/2027-01-19T17:00
+    ort: Kursraum Pusteblume, Hofgasse 3
+    luecken:
+      alter: 24-36
+      plaetze: null
+  - titel: Sinnesinsel
+    beschreibung: Sinnesstationen für Babys.
+    art: kurs
+    termine:
+      - 2027-01-14T09:30/2027-01-14T10:30
+      - 2027-01-21T09:30/2027-01-21T10:30
+    ort: Kursraum Pusteblume, Hofgasse 3
+    luecken:
+      preis: null
+      alter: null
+      plaetze: null

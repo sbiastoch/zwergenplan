@@ -1,0 +1,88 @@
+# Das Alter steht teils nur in der Rubrik und gilt dann für den Kurs; nennt der Kurs selbst ein Alter, gilt dieses. In der Rubrik ohne Altersangabe bleibt es offen.
+heute: "2027-01-04"
+anbieter: Familienbildung Brückenhaus
+hinweise: []
+seiten:
+  - url: https://example.org/brueckenhaus/programm
+    text: |-
+      Brückenhaus Familienbildung
+      Home
+      Programm
+      Kurse 0–1 Jahr
+      Kurse 1–3 Jahre
+      Kurse für die ganze Familie
+      Elternabende
+      Anmeldung und AGB
+      Anfahrt
+      Programm Januar - März 2027
+      KURSE 0–1 JAHR
+      Babyzeit am Vormittag
+      Montag, 18.01.2027, 9.30-11.00 Uhr, 8 Treffen
+      Zeit zum Ankommen, Austauschen und Spielen auf der Matte.
+      Kursnr. B-01
+      Bewegte Babys nach Emmi-Prinzip
+      Mittwoch, 20.01.2027, 9.30-11.00 Uhr, 8 Treffen
+      Freie Bewegungsentwicklung in vorbereiteter Umgebung.
+      Für Kinder, die bei Kursbeginn 4 bis 7 Monate alt sind.
+      Kursnr. B-02
+      KURSE 1–3 JAHRE
+      Kleckern, Kleben, Kritzeln
+      Donnerstag, 21.01.2027, 15.30-16.30 Uhr, 6 Treffen
+      Mal-Kittel oder altes Hemd mitbringen.
+      Kursnr. K-01
+      KURSE FÜR DIE GANZE FAMILIE
+      Familiensingen
+      Samstag, 30.01.2027, 10.00-11.00 Uhr
+      Mit Gitarre und Rasseln. Große und kleine Leute willkommen.
+      Kursnr. F-01
+      Kinderyoga, 5 bis 8 Jahre
+      Samstag, 30.01.2027, 11.30-12.30 Uhr
+      Teilnahmebeitrag 12 €
+      Kursnr. F-02
+      ELTERNABENDE
+      Schlafen lernen? Vortrag mit Austausch
+      Dienstag, 26.01.2027, 19.30 Uhr, 8 € pro Person
+      Anmeldung
+      Bitte geben Sie die Kursnummer an. Sie erhalten eine Bestätigung per Post.
+      Brückenhaus, Am Steg 7
+      Impressum
+      Datenschutz
+angebote:
+  - titel: Babyzeit am Vormittag
+    beschreibung: Austausch und Spiel auf der Matte.
+    art: kurs
+    termine:
+      - 2027-01-18T09:30/2027-01-18T11:00
+      - 2027-01-25T09:30/2027-01-25T11:00
+    ort: Brückenhaus, Am Steg 7
+    luecken:
+      preis: null
+      alter: 0-12
+  - titel: Bewegte Babys nach Emmi-Prinzip
+    beschreibung: Freie Bewegungsentwicklung für Babys.
+    art: kurs
+    termine:
+      - 2027-01-20T09:30/2027-01-20T11:00
+      - 2027-01-27T09:30/2027-01-27T11:00
+    ort: Brückenhaus, Am Steg 7
+    luecken:
+      alter: 4-7
+      plaetze: null
+  - titel: Kleckern, Kleben, Kritzeln
+    beschreibung: Erstes Malen und Kleben.
+    art: kurs
+    termine:
+      - 2027-01-21T15:30/2027-01-21T16:30
+      - 2027-01-28T15:30/2027-01-28T16:30
+    ort: Brückenhaus, Am Steg 7
+    luecken:
+      alter: 12-36
+  - titel: Familiensingen
+    beschreibung: Singen mit Gitarre und Rasseln.
+    art: einmalig
+    termine:
+      - 2027-01-30T10:00/2027-01-30T11:00
+    ort: Brückenhaus, Am Steg 7
+    luecken:
+      preis: null
+      alter: null

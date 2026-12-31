@@ -254,6 +254,13 @@ describe("keepWording: Alter und Preis (Plan 0068, E3)", () => {
     expect(keep({ price: "80 €" }, { price: "85 €" }).price).toBe("85 €");
   });
 
+  it("das Kennzeichen „Mitgliedsbeitrag“ gehört zu seinem Betrag (Plan 0100, N7)", () => {
+    const { price: _, ...unnamed } = offer();
+    const fee = offer({ price: "9 €", membershipFee: true });
+    expect(keepWording(unnamed, fee, WINDOW)).toMatchObject({ price: "9 €", membershipFee: true });
+    expect(keepWording(offer({ price: "85 €" }), fee, WINDOW)).not.toHaveProperty("membershipFee");
+  });
+
   it("wechselt `cost`, gilt der Preis der neuen Lesung: kein alter Betrag neben „kostenlos“", () => {
     const { price: _, ...free } = offer({ cost: "kostenlos" });
     expect(keepWording(free, offer(), WINDOW)).not.toHaveProperty("price");

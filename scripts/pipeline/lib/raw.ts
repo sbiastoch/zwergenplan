@@ -12,6 +12,7 @@ import { type NetworkId, networkOf } from "../../../src/domain/regions.ts";
 import { OfferFields, type Provider, ProviderAge, Venue } from "../../../src/domain/schema.ts";
 import { berlinIsoDate, fromBerlinLocal } from "../../../src/domain/time.ts";
 import { categoriesOf } from "../../../src/domain/topics.ts";
+import { Added, Asked } from "./additions.ts";
 import { sameStreetAddress } from "./address.ts";
 import { LocalDateTime, SOURCES } from "./candidate.ts";
 import { PACKED_KEYS, parseRanges, unpackKeys } from "./lines.ts";
@@ -513,6 +514,10 @@ export const ProviderRaw = z
     places: z.array(FoundPlace).min(1).optional(),
     /** höchste je vergebene Nummer eines unklaren Orts: Keine kommt wieder (ADR 0057) */
     unclearIssued: z.int().min(1).optional(),
+    /** ergänzte Angaben je Angebots-ID (Plan 0100, N4; ADR 0064); setzt nur der Schritt „Lücken“ des Nachtlaufs */
+    added: z.record(OfferFields.shape.id, Added).optional(),
+    /** wann zuletzt nach den Lücken eines Angebots gefragt wurde (Plan 0100, N1) */
+    asked: z.record(OfferFields.shape.id, Asked).optional(),
   })
   .superRefine((r, ctx) => {
     for (const [id, u] of Object.entries(r.units))

@@ -209,6 +209,8 @@ Auswahl der Anbieter; eine Adresse, die nicht in der Liste stand; Bereich und ro
 
 ## Etappe 3 – Gezielt nachfragen
 
+**Stand 2026-12-31:** N1 bis N5 und N7 sind umgesetzt (ADR 0064), Punkt 1 der Freigabe ist bestanden (`evals/luecken.md`). Offen sind der Trockenlauf aller Netze, die zweite Nacht und N6. Abweichungen vom Plan: Eine Antwort nur mit Unter- oder Obergrenze gilt, die fehlende ist 0 oder 36. Einen Geburtszeitraum rechnet der Code selbst aus, statt die Antwort zu prüfen. Neben einem Preis für Mitglieder gilt nur der für Nichtmitglieder. Bei Plätzen genügt eine einzelne Zeile, die Kurs und Stand nennt. Kursnummern vergleicht der Code nicht, denn Angebote tragen keine; dafür lehnt er Zeilen mit dem Titel eines anderen Angebots ab. Die Bestätigung durch Opus `low` aus S3 gilt schon hier, für jede Angabe: Der Architektur-Review fand Fragen des Sinns, die Wortlisten nicht lösen (Probestunde, Nachbargruppe). Eine Belegseite, die 14 Tage fehlt, zählt wie ein verschwundener Beleg. `asked` steht je Angabe statt je Angebot. Eine Antwort ohne Beleg nimmt eine Ergänzung erst nach der dritten Nacht zurück. Die gültige Anleitung steht in `scripts/pipeline/prompt/gaps.md`, Anhang A ist ihr Ausgangsstand.
+
 ### N1 – Wer gefragt wird
 
 Die Lücken stehen erst nach der Vergabe der IDs fest. Der Schritt baut deshalb einmal vorläufig, mit genau den Argumenten des endgültigen Builds, und nimmt daraus Angebote, IDs und Herkunft (`report.origins`). Eine gemeinsame Funktion ruft beide auf, damit `takenIds`, `rejected`, `keepRunning` und `newVersion` nie auseinanderlaufen (das ID-Gate lässt einige davon weg). Der endgültige Build danach vergibt dieselben IDs, weil Ergänzungen auf die Zuordnung nicht wirken (N4).
@@ -237,7 +239,7 @@ Anleitung: Anhang A, als `scripts/pipeline/prompt/gaps.md`, mit drei Ergänzunge
 
 ### N3 – Der Code glaubt nur Belegtes
 
-Die Antwort gilt nur, wenn die genannten Zeilen es hergeben (`lib/gaps.ts`, mit den Helfern aus `lib/evidence.ts` und `lib/cohort.ts`):
+Die Antwort gilt nur, wenn die genannten Zeilen es hergeben (`lib/gap-lines.ts`, `gap-price.ts`, `gap-age.ts`, `gap-places.ts`):
 
 | Angabe | Bedingung |
 |---|---|

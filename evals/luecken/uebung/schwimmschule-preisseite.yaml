@@ -1,0 +1,109 @@
+# Die Kursseite nennt keine Preise, erst die zweite Seite; für die Schnupperstunde steht nirgends ein Betrag, und „Jetzt anmelden“ sagt nichts über Plätze.
+heute: "2027-01-04"
+anbieter: Schwimmschule Seestern
+hinweise:
+  - Preise stehen auf einer eigenen Seite.
+seiten:
+  - url: https://example.org/seestern/kurse
+    text: |-
+      Kurse - Schwimmschule Seestern
+      Menü
+      Home
+      Kurse
+      Preise
+      Team
+      Bäder
+      FAQ
+      Gutscheine
+      Kontakt
+      Unsere Kurse im neuen Jahr
+      Das Wasser ist 32 Grad warm. Bitte 15 min vorher da sein!
+      Babyschwimmen
+      Freitag 9:00 - 9:30 Uhr
+      Start: Fr. 15.01.2027, 10 Termine
+      Lehrschwimmbecken Musterbad
+      Jetzt anmelden
+      Kleinkindschwimmen
+      Samstag 10:15 - 10:45 Uhr
+      Start: Sa. 16.01.2027, 10 Termine
+      Lehrschwimmbecken Musterbad
+      Jetzt anmelden
+      Schnupperstunde Babyschwimmen
+      Sonntag 17.01.2027, 11:00 - 11:30 Uhr
+      Einmal reinhüpfen und ausprobieren.
+      Jetzt anmelden
+      Seepferdchen Kompakt
+      Montag bis Freitag in den Osterferien
+      Jetzt anmelden
+      Was muss mit? Schwimmwindel, Handtuch, Bademantel, etwas zu trinken.
+      Kranke Kinder bleiben bitte zuhause.
+      Folge uns
+      Newsletter
+      AGB
+      Impressum
+      Datenschutz
+  - url: https://example.org/seestern/preise
+    text: |-
+      Preise - Schwimmschule Seestern
+      Menü
+      Home
+      Kurse
+      Preise
+      Team
+      Bäder
+      FAQ
+      Gutscheine
+      Kontakt
+      Unsere Preise 2027
+      Alle Preise inkl. Eintritt ins Bad für ein Kind und eine Begleitperson.
+      Babyschwimmen
+      3 bis 12 Monate
+      10 x 30 min
+      155,00 EUR
+      Kleinkindschwimmen
+      1 bis 3 Jahre
+      10 x 30 min
+      165,00 EUR
+      Seepferdchen Kompakt
+      ab 5 Jahre
+      5 x 45 min
+      129,00 EUR
+      Schnupperstunden
+      Preis bitte telefonisch erfragen
+      Gutscheine gibt es ab 20 EUR.
+      Versäumte Stunden können leider nicht nachgeholt werden.
+      AGB
+      Impressum
+      Datenschutz
+angebote:
+  - titel: Babyschwimmen
+    beschreibung: Wassergewöhnung für Babys mit einem Elternteil.
+    art: kurs
+    termine:
+      - 2027-01-15T09:00/2027-01-15T09:30
+      - 2027-01-22T09:00/2027-01-22T09:30
+    ort: Musterbad, Badstraße 2
+    luecken:
+      preis: 155 €
+      alter: 3-12
+      plaetze: null
+  - titel: Kleinkindschwimmen
+    beschreibung: Spielerisches Planschen und Tauchen.
+    art: kurs
+    termine:
+      - 2027-01-16T10:15/2027-01-16T10:45
+      - 2027-01-23T10:15/2027-01-23T10:45
+    ort: Musterbad, Badstraße 2
+    luecken:
+      preis: 165 €
+      alter: 12-36
+      plaetze: null
+  - titel: Schnupperstunde Babyschwimmen
+    beschreibung: Eine Stunde zum Ausprobieren.
+    art: einmalig
+    termine:
+      - 2027-01-17T11:00/2027-01-17T11:30
+    ort: Musterbad, Badstraße 2
+    luecken:
+      preis: null
+      plaetze: null

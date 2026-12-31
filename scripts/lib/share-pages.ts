@@ -12,7 +12,7 @@ import {
   ageRangeLabel,
   availabilityLabel,
   clock,
-  costLabel,
+  costText,
   courseCount,
   monthShort,
   registrationLabel,
@@ -160,7 +160,7 @@ export function offerPreview(offer: SiteOffer, generatedAt: string): OfferPrevie
   const meta = sameName ? place : `${place} · ${offer.providerName}`;
   const facts: PreviewFact[] = [
     { text: age, kind: "plain" },
-    { text: shorten(costLabel(offer), MAX_FACT), kind: "plain" },
+    { text: costText(offer, (price, reserved) => shorten(price, MAX_FACT - reserved)), kind: "plain" },
     { text: registrationLabel(offer), kind: offer.registration === "mit-anmeldung" ? "reg" : "plain" },
     ...(availability ? [{ text: availability, kind: `avail-${offer.availability.status}` as const }] : []),
   ];
@@ -172,7 +172,7 @@ export function offerPreview(offer: SiteOffer, generatedAt: string): OfferPrevie
     facts,
     ogTitle: `${shorten(offer.title, MAX_TITLE - suffix.length)}${suffix}`,
     description: shorten(
-      `${place} · ${age} · ${costLabel(offer)} · ${registrationLabel(offer)}${sameName ? "" : ` – ${offer.providerName}`}`,
+      `${place} · ${age} · ${costText(offer)} · ${registrationLabel(offer)}${sameName ? "" : ` – ${offer.providerName}`}`,
       MAX_DESCRIPTION,
     ),
     imageVersion: fnv1a(JSON.stringify([category, when, offer.title, meta, facts])),

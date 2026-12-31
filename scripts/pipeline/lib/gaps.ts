@@ -62,6 +62,27 @@ export function gapsOf(file: Pick<OffersFile, "offers" | "venues">): Gaps {
   };
 }
 
+/** Was die Nachfrage der Nacht brachte: `gapStep` in `nightly.json` */
+export const GapStep = z.object({
+  /** beantwortete Lücken */
+  asked: z.number(),
+  /** ergänzt oder bestätigt, je Angabe */
+  filled: z.partialRecord(z.enum(ASKABLE), z.number()),
+  /** zurückgenommen, weil die Seite sie nicht mehr nennt */
+  gone: z.number(),
+  /** Antworten, deren Zeilen den Wert nicht hergeben; sie zählen nicht */
+  unproven: z.array(
+    z.object({ provider: z.string(), id: z.string(), title: z.string(), info: z.enum(ASKABLE), reason: z.string() }),
+  ),
+  /** nicht mehr drangekommen */
+  waiting: z.number(),
+  /** Woran der erste einzelne Aufruf scheiterte; die übrigen liefen weiter */
+  trouble: z.string().optional(),
+  /** Der Schritt ist gescheitert: Der Lauf baute mit den Ergänzungen der Vornacht */
+  error: z.string().optional(),
+});
+export type GapStep = z.infer<typeof GapStep>;
+
 const de = (n: number) => n.toLocaleString("de-DE");
 const signed = (n: number) => (n > 0 ? `+${de(n)}` : de(n));
 
@@ -87,5 +108,15 @@ export function gapsSection(now: Gaps, before?: Gaps, since = "Vornacht"): strin
     "|---|---|---|---|",
     ...rows,
     ...(most.length > 0 ? ["", `Am meisten fehlt bei: ${most.join("; ")}`] : []),
+  ];
+}
+
+/** Zeilen dazu im Bericht; Belegloses steht nur in `nightly.json` */
+export function gapStepLines({ asked, filled, gone, unproven, waiting, trouble, error }: GapStep): string[] {
+  const parts = ASKABLE.flatMap((info) => (filled[info] ? [`${LABELS[info]} ${de(filled[info])}`] : []));
+  return [
+    `Nachgefragt: ${de(asked)} Lücken, belegt ${parts.join(", ") || "keine"}, ohne Beleg verworfen ${de(unproven.length)}, zurückgenommen ${de(gone)}, nicht drangekommen ${de(waiting)}`,
+    ...(trouble ? [`Einzelne Aufrufe sind gescheitert, zuerst: ${trouble}`] : []),
+    ...(error ? [`Die Nachfrage ist gescheitert, es gilt der Stand der Vornacht: ${error}`] : []),
   ];
 }
