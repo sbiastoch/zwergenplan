@@ -1451,7 +1451,7 @@ describe("Tiefe: Seitenfinder, Ertrag je Seite, zweite Runde, Parallelität (Pla
             log.push(url);
             const n = paths.indexOf(url);
             if (n < 0) return page(url, linking(...paths));
-            const text = `<p>Krabbelgruppe 07.12.2026, 14.12.2026, 21.12.2026</p><p>${`Babys ${n}. `.repeat(20_000)}</p>`;
+            const text = `<p>Krabbelgruppe 07.12.2026, 14.12.2026, 21.12.2026</p><p>${`Babys ${n}. `.repeat(5_000)}</p>`;
             return page(`https://fremd.example.org/${n}`, text);
           }),
         },
