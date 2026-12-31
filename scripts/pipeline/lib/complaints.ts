@@ -5,9 +5,9 @@
 import { daysBetween } from "../../../src/domain/time.ts";
 import type { PlaceFinding, PlacesBefore } from "./answer.ts";
 import type { Placed } from "./compose.ts";
-import { detailOf, detailsAt, pageListed, placeDetails } from "./details.ts";
+import { detailOf, detailsAt, placeDetails } from "./details.ts";
 import { earlierDays, labelledPrice, otherEnd, slotsOf, unstated, unstatedInTitle } from "./evidence.ts";
-import { formatRanges, toRanges } from "./lines.ts";
+import { formatRanges, isAddressList, toRanges } from "./lines.ts";
 import { otherThanListed } from "./listed-sessions.ts";
 import { isSection, type Line } from "./passages.ts";
 import { otherPlaces, type Venue } from "./place-evidence.ts";
@@ -35,7 +35,7 @@ const quote = (text: string) => `„${text.length > 80 ? `${text.slice(0, 79)}�
 /** Nennt die Zeile kleine Kinder? „2027-10-31“ läse der Filter als „0–3“, und Rückbildung gibt es auch ohne Baby */
 const namesChildren = (text: string) => isRelevant(text.replace(/\d+-\d+-\d+|rückbildung/giu, " "));
 const whereOf = (rows: readonly Row[]) =>
-  `${rows.length > 1 ? "Zeilen" : "Zeile"} ${formatRanges(toRanges(rows.map((r) => r.n)))} (${quote(rows[0]?.text ?? "")})`;
+  `${rows.length > 1 ? "Zeilen" : "Zeile"} ${formatRanges(toRanges(rows.map((r) => r.n)))} (${quote(rows[0]?.text.split("\n")[0] ?? "")})`;
 
 /** Erster und letzter Tag eines Termins */
 const daysOf = ({ start, end = start }: { start: string; end?: string | undefined }): [string, string] => [
@@ -50,7 +50,6 @@ export function unexplained(
   rows: readonly Row[],
   explained: (n: number) => boolean,
   reasons: ReadonlyMap<number, unknown>,
-  counts: (text: string) => boolean = isTimed,
 ) {
   const out: Row[][] = [];
   let open: Row[] = [];
@@ -59,7 +58,7 @@ export function unexplained(
     if (isSeriesHead(row.text)) seriesHasReason = reasons.has(row.n);
     // Ein Grund am Kopf einer Reihe gilt für alle ihre Termine
     if (explained(row.n) || (seriesHasReason && parseDateLine(row.text))) open = [];
-    else if (row.hot && !isSection(row.text) && counts(row.text)) {
+    else if (row.hot && !isSection(row.text) && isTimed(row.text)) {
       if (open.length === 0) out.push(open);
       open.push(row);
     }
@@ -82,7 +81,12 @@ const ENTRY = 5;
  * allein ist oft der Ort („Führung im Opernhaus“). Nennt die Zeile selbst keinen Wochentag, zählt die nächste, die es tut;
  * in einer Liste gehört der übernächste schon zum Nachbarn. (Gemessen an 1.595 Angeboten: 80 % erkannt, 5 verwechselt.)
  */
-function stillAt(event: Pick<RawEvent, "schedule" | "title">, rows: readonly Row[], today: string): Row | undefined {
+function stillAt(
+  event: Pick<RawEvent, "schedule" | "title">,
+  rows: readonly Row[],
+  today: string,
+  reach: number,
+): Row | undefined {
   const core = coreWords(event.title);
   const names = [...new Set(core.length > 0 ? core : kindWords(event.title))];
   const slots = slotsOf(event);
@@ -90,7 +94,7 @@ function stillAt(event: Pick<RawEvent, "schedule" | "title">, rows: readonly Row
     const clocks = statedClocks(row.text);
     if (!slots.some((slot) => clocks.has(slot.clock))) return false;
     const distance = (r: Row) => Math.abs(r.n - row.n);
-    const near = rows.filter((r) => distance(r) <= ENTRY).sort((a, b) => distance(a) - distance(b));
+    const near = rows.filter((r) => distance(r) <= reach).sort((a, b) => distance(a) - distance(b));
     const weekdays = near.map((r) => statedWeekdays(r.text, today)).find((days) => days.size > 0);
     const text = near.map((r) => r.text.toLowerCase()).join("\n");
     return (
@@ -102,10 +106,10 @@ function stillAt(event: Pick<RawEvent, "schedule" | "title">, rows: readonly Row
 
 /** So nah steht „Termine folgen“ bei dem Angebot, das es meint; weiter weg geht es um den Nachbarn */
 const REMARK = 2;
-const unscheduledAt = (lines: readonly number[], page: Answered["page"]): Row | undefined =>
-  [...new Set(lines.flatMap((n) => Array.from({ length: 2 * REMARK + 1 }, (_, i) => n - REMARK + i)))]
+const unscheduledAt = (lines: readonly number[], page: Answered["page"], reach: number): Row | undefined =>
+  [...new Set(lines.flatMap((n) => Array.from({ length: 2 * reach + 1 }, (_, i) => n - reach + i)))]
     .map((n) => ({ n, text: page[n - 1]?.text ?? "", hot: true }))
-    .find((row) => saysUnscheduled(row.text));
+    .find((row) => row.text.split("\n").some(saysUnscheduled));
 
 export interface Answered {
   /** der Stand, den die Antwort ergibt */
@@ -124,8 +128,8 @@ export interface Answered {
   /** Hinweise des Katalogs zu seinen Terminseiten: Sie erklären Gruppennamen */
   hints?: readonly string[];
   venues: readonly Venue[];
-  /** YYYY-MM-DD in Berlin */
-  today: string;
+  /** YYYY-MM-DD in Berlin: heute, und bis wohin Termine zählen; was später kommt, ist noch „vorbei“ (Prompt) */
+  horizon: { from: string; to: string };
   freeDays: ExpandWindow["freeDays"];
   before?: PlacesBefore;
   /** Einwände zu Orten, die dem Katalog fehlen (`Composed`, `settlePlaces`) */
@@ -198,33 +202,31 @@ function againstPage({ label, event }: Placed, text: string, other: ReturnType<t
 }
 
 export function complaintsOf(answered: Answered): string[] {
-  const { offers, gone, reasons, rows, page, details, today, freeDays } = answered;
+  const { offers, gone, reasons, details, freeDays } = answered;
+  const { from: today, to: horizonEnd } = answered.horizon;
+  // Im Seitenverzeichnis steht in der Zeile nur die Adresse; geprüft wird sie mit dem Text ihrer Seite, und die Zeile
+  // daneben gehört zu einer anderen (Plan 0097)
+  const isListed = isAddressList(answered.page.map((l) => l.text));
+  const [entry, remarks] = isListed ? [0, 0] : [ENTRY, REMARK];
+  const withPage = <T extends { text: string }>(row: T): T => {
+    const shown = isListed ? detailOf(details, row.text) : undefined;
+    return shown === undefined ? row : { ...row, text: `${row.text}\n${shown}` };
+  };
+  const [rows, page] = [answered.rows.map(withPage), answered.page.map(withPage)];
   const owned = new Set(offers.flatMap((o) => o.lines));
   const isExplained = (n: number) => owned.has(n) || reasons.has(n);
   const out = unexplained(rows, isExplained, reasons).map(
     (open) => `${whereOf(open)}: Tag, Uhrzeit oder Ferien, aber weder in lines eines Angebots noch unter other`,
   );
-  // Im Seitenverzeichnis steht der Termin nicht in der Zeile, sondern auf der Seite, die sie nennt (Plan 0097)
-  const leadsToDate = (line: string) => {
-    const shown = pageListed(details, line);
-    return shown !== undefined && (namesDay(shown) || namesClock(shown));
-  };
-  for (const open of unexplained(rows, isExplained, reasons, leadsToDate))
-    out.push(
-      `${whereOf(open)}: Die Seite nennt Tag oder Uhrzeit, die Adresse steht aber weder in lines eines Angebots noch unter other`,
-    );
 
   out.push(...(answered.unplaced ?? []));
-  const placed = placeDetails(details, { lines: page, events: [], asked: new Set() });
+  const placed = placeDetails(details, { lines: answered.page, events: [], asked: new Set() });
   for (const offer of offers) {
     const { label, lines, event, answer, pause } = offer;
     const place = placeFinding(offer, answered);
     if (place?.kind === "einwand") out.push(place.text);
     if (!answer) continue;
-    // Im Seitenverzeichnis hat jede Vorstellung eines Stücks ihre eigene Seite
-    const directory = lines.flatMap((n) => pageListed(details, page[n - 1]?.text ?? "") ?? []).join("\n");
-    const shown = directory || (detailOf(details, event.url) ?? detailsAt(placed, lines));
-    const text = `${passageOf(lines, page)}\n${shown}`;
+    const text = `${passageOf(lines, page)}\n${detailOf(details, event.url) ?? detailsAt(placed, lines)}`;
     const read = offer.isEndDerived ? { ...event, schedule: withoutUntil(event.schedule) } : event;
     const missing = unstated(read, text, today);
     if (missing.length > 0) out.push(`${label}: seine Zeilen nennen ${missing.join(" und ")}`);
@@ -240,7 +242,7 @@ export function complaintsOf(answered: Answered): string[] {
       out.push(
         `${label}: seine Zeilen nennen kein Kind; nimmt eines teil, fehlt in lines die Zeile, die es sagt, sonst gehört es nicht dazu (ohne-kind)`,
       );
-    const remark = event.schedule.kind === "dates" ? undefined : unscheduledAt(lines, page);
+    const remark = event.schedule.kind === "dates" ? undefined : unscheduledAt(lines, page, remarks);
     if (remark)
       out.push(
         `${label}: ${whereOf([remark])} spricht gegen seine Termine; stimmt das, gehört es nicht dazu (ohne-termin)`,
@@ -248,13 +250,13 @@ export function complaintsOf(answered: Answered): string[] {
     const { schedule: s } = event;
     const own = ownText(offer, answered);
     const other = otherEnd(read, { page: detailOf(details, event.url) ?? "", lines: passageOf(lines, page) }, freeDays);
-    const detail = directory || (offer.hasOwnPage && detailOf(details, event.url)) || "";
+    const detail = (offer.hasOwnPage && detailOf(details, event.url)) || "";
     // Sagt die Liste einen Tag ab, den die Detailseite noch aufzählt, gilt die Liste
     const isOff = clausesOff(passageOf(lines, page)).some(namesDay);
-    const listed = isOff ? undefined : otherThanListed(event, detail, today, freeDays);
-    out.push(...againstPage(offer, detail, listed));
+    const stated = isOff ? undefined : otherThanListed(event, detail, today, freeDays);
+    out.push(...againstPage(offer, detail, stated));
     // Sagt schon die Aufzählung, welche Termine gelten, verwirrte das Ende nur
-    if (other && !listed)
+    if (other && !stated)
       out.push(
         `${label}: nach dieser Antwort endet es am ${other.last}, seine Zeilen nennen aber den ${other.end}; geht es bis dahin, gehört dieser Tag in until`,
       );
@@ -262,7 +264,7 @@ export function complaintsOf(answered: Answered): string[] {
       out.push(
         `${label}: seine Zeilen nennen eine Pause, aber nicht alle Ferien; dann bleibt skipHolidays weg, und in except stehen die Termine, die in die Pause fallen`,
       );
-    else if (pause === "unbelegt" && page.some((l) => namesBreak(l.text)))
+    else if (pause === "unbelegt" && !isListed && page.some((l) => namesBreak(l.text)))
       out.push(
         `${label}: seine Zeilen sagen nichts zu Ferien oder einer Pause; gilt ein Satz dazu auch für dieses Angebot, fehlt seine Zeile in lines, sonst bleiben skipHolidays und diese Tage in except weg`,
       );
@@ -281,8 +283,8 @@ export function complaintsOf(answered: Answered): string[] {
   // ein. Mit einem neuen Hinweis im Katalog nicht: Vielleicht schließt er es gerade aus, und über die ID urteilt das Gate
   const sorted = rows.filter((r) => r.hot && SORTING.has(reasons.get(r.n)));
   for (const { label, event } of answered.isExcerptNew ? [] : gone) {
-    const at = stillAt(event, sorted, today);
-    if (at && !unscheduledAt([at.n], page))
+    const at = stillAt(event, sorted, today, entry);
+    if (at && !unscheduledAt([at.n], page, remarks))
       out.push(`${label}: steht noch in ${whereOf([at])} und ist nicht weg; dass es dazugehört, ist schon entschieden`);
   }
 
@@ -290,7 +292,7 @@ export function complaintsOf(answered: Answered): string[] {
     const reason = row.hot ? reasons.get(row.n) : undefined;
     if (reason === "vorbei") {
       const slip = yearSlips(row.text).find((d) => d >= today && daysBetween(today, d) <= HALF_YEAR);
-      const future = [...printedDays(row.text)].find((d) => d.length === 10 && d >= today);
+      const future = [...printedDays(row.text)].find((d) => d.length === 10 && d >= today && d <= horizonEnd);
       if (slip)
         out.push(
           `${whereOf([row])}: ${reason}, aber der Wochentag passt nur zum ${slip}; ist das Jahr vertippt, kommt der Termin erst noch`,

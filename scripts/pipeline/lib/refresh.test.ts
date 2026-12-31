@@ -5,7 +5,7 @@ import type { Candidate } from "./candidate.ts";
 import type { DetailPages } from "./details.ts";
 import type { CallRecord, ExtractOutcome } from "./extract.ts";
 import type { FetchedProvider, FetchedUnit } from "./fetch.ts";
-import { type RawEvent, UnitState } from "./raw.ts";
+import { type RawEvent, type Read, UnitState } from "./raw.ts";
 import { hasFuture } from "./reading.ts";
 import {
   afterStrongRetry,
@@ -84,6 +84,7 @@ const ctx = ({ fetched: f = four, ...over }: Over = {}): RefreshContext => ({
 });
 
 type Ok = Extract<ExtractOutcome, { kind: "ok" }>;
+type Rule = Extract<RawEvent["schedule"], { kind: "weekly" }>;
 /** Antwort zur Seite `f`: Jedes Angebot steht unter seinem Titel und in der Zeile danach */
 const ok = (f: FetchedUnit, evs: readonly RawEvent[], over: Partial<Ok> = {}): Ok => {
   const lines = f.text.split("\n");
@@ -212,6 +213,123 @@ describe("planRefresh: was das Modell gefragt wird", () => {
     expect(prev.read?.other).toEqual({ "ohne-kind": "8" });
     const later = fetched(["Neu: freitags 9 Uhr", ...linesFor(names(2)), "Seniorenkreis montags 14 Uhr"]);
     expect([...(planOf(ctx({ prev, fetched: later })).known.since?.reasons ?? [])]).toEqual([[9, "ohne-kind"]]);
+  });
+
+  describe("Kurs hinter dem Horizont: Die Zeile bleibt gleich, gelesen wird sie, sobald ihr Tag hineinrückt", () => {
+    // Der Horizont reicht zwölf Monate weit: bei der letzten Lesung bis 11.10.2027, heute bis 12.10.2027
+    const page = (day: string) => fetched([...linesFor(names(2)), "Babymassage", `Start ${day}, 10 Uhr`]);
+    const readOf = (f: Fetched, evs = events(names(2))) => raw(f, evs).read ?? expect.fail("ohne Lesung");
+    const over = { until: "2027-10-11", other: { vorbei: "8-9" } };
+    const read = (f: Fetched, more: Partial<Read> = {}, evs = events(names(2))) =>
+      raw(f, evs, { read: { ...readOf(f, evs), ...over, ...more } });
+    const freshOf = (f: Fetched, prev: UnitState) => [
+      ...(planOf(ctx({ prev, fetched: f })).known.since?.comparison.fresh ?? []),
+    ];
+
+    it("heute: nur diese Zeile ist neu, die übrigen Angebote bleiben stehen", () => {
+      const f = page("12.10.2027");
+      const { known } = planOf(ctx({ prev: read(f), fetched: f }));
+      expect([...(known.since?.comparison.fresh ?? [])]).toEqual([9]);
+      expect([...(known.since?.reasons ?? [])]).toEqual([[8, "vorbei"]]);
+      expect(known.asked.size).toBe(0);
+    });
+
+    it.each(["11.10.2027", "13.10.2027", "12.10.2026", "12.10."])("%s: kein Aufruf", (day) => {
+      const f = page(day);
+      expect(run(ctx({ prev: read(f), fetched: f })).called).toBe(false);
+    });
+
+    it("nach Nächten ohne Lesung zählt jeder Tag seit der letzten; danach keiner noch einmal", () => {
+      const f = page("08.10.2027");
+      const plan = ctx({ prev: read(f, { until: "2027-10-07" }), fetched: f });
+      const next = nextOf(run(plan, ok(f, events(names(2)), { other: { vorbei: "8-9" } })));
+      expect(next.read?.until).toBe("2027-10-12");
+      expect(run(ctx({ prev: next, fetched: f, ...TOMORROW })).called).toBe(false);
+    });
+
+    it("eine Lesung von vor dieser Regel: Was sie als vorbei führt und noch kommt, zählt einmal", () => {
+      const { until: _u, ...old } = readOf(page("08.03.2027"));
+      const prev = (f: Fetched) => raw(f, events(names(2)), { read: { ...old, ...readOld(f) } });
+      const readOld = (f: Fetched) => ({ lines: readOf(f).lines, other: { vorbei: "8-9" } });
+      const [coming, past] = [page("08.03.2027"), page("08.10.2026")];
+      expect(freshOf(coming, prev(coming))).toEqual([9]);
+      const same = ok(coming, events(names(2)), { other: { vorbei: "8-9" } });
+      const next = nextOf(run(ctx({ prev: prev(coming), fetched: coming }), same));
+      expect(run(ctx({ prev: next, fetched: coming, ...TOMORROW })).called).toBe(false);
+      expect(run(ctx({ prev: prev(past), fetched: past })).called).toBe(false);
+    });
+
+    it("eine Zeile mit anderem Grund bleibt, wie sie ist", () => {
+      const f = page("12.10.2027");
+      expect(run(ctx({ prev: read(f, { other: { "ohne-kind": "8-9" } }), fetched: f })).called).toBe(false);
+    });
+
+    it("ein gehaltenes Ergebnis bleibt gehalten, bis jemand entscheidet; danach liest der Lauf den Tag", () => {
+      const f = page("12.10.2027");
+      const { events: evs, model = "haiku", inputHash = "alt" } = read(f);
+      const own = { events: evs, model, inputHash, read: { ...readOf(f), ...over } };
+      const prev = UnitState.parse({
+        ...read(f),
+        held: { ...own, since: LAST_WEEK, reason: "unklar", lost: ["abc12345"] },
+      });
+      expect(run(ctx({ prev, fetched: f }))).toMatchObject({ called: false, result: "gehalten" });
+      const taken = run(ctx({ prev, fetched: f, acceptHeld: true }));
+      expect(taken).toMatchObject({ called: false, result: "gehalten-uebernommen" });
+      expect([
+        ...(planOf(ctx({ prev: nextOf(taken), fetched: f, ...TOMORROW })).known.since?.comparison.fresh ?? []),
+      ]).toEqual([9]);
+    });
+
+    it.each<[string, Partial<Rule>, boolean]>([
+      ["endet es vorher, fragt der Lauf danach", { until: "2027-03-16" }, true],
+      ["sagt es nur, wie oft es stattfindet, ebenso", { count: 10 }, true],
+      ["reicht es bis dahin, bleibt es stehen", { until: "2027-11-30" }, false],
+      ["läuft es ohne Ende, ebenso", {}, false],
+    ])("ein Angebot mit fester Regel, in dessen Zeile ein zweiter Block steht: %s", (_name, over, isAsked) => {
+      const f = fetched(["Krabbelgruppe", "Di 10 Uhr, 12.01.–16.03.2027 und 12.10.2027–30.11.2027"]);
+      const schedule: Rule = { kind: "weekly", weekdays: ["TU"], start: "10:00", from: "2027-01-12", ...over };
+      const known = rawEvent("Krabbelgruppe", { format: "regelmaessig", schedule });
+      const prev = raw(f, [known], { read: { ...readOf(f, [known]), until: "2027-10-11" } });
+      expect(planRefresh(ctx({ prev, fetched: f })).kind).toBe(isAsked ? "extract" : "keep");
+    });
+
+    describe("Kalenderreihe", () => {
+      const head = '{"SUMMARY":"Krabbelgruppe"}';
+      const f = fetched([head, "Di 2027-09-14 10:00–11:30", "Di 2027-10-12 10:00–11:30", "Di 2027-11-09 10:00–11:30"]);
+      const known = rawEvent("Krabbelgruppe", {
+        format: "regelmaessig",
+        schedule: { kind: "dates", dates: [{ start: "2027-09-14T10:00", end: "2027-09-14T11:30" }] },
+      });
+      const prev = (evs: RawEvent[], at: string[], other: Read["other"]) =>
+        raw(f, evs, { read: { ...readOf(f, evs), until: "2027-10-11", at, ...(other ? { other } : {}) } });
+
+      it("steht der Grund am Kopf, geht die Reihe mit dem fälligen Termin ans Modell", () => {
+        expect(freshOf(f, prev([], [], { vorbei: "3" }))).toEqual([3, 5]);
+        expect(freshOf(f, prev([], [], { vorbei: "3-6" }))).toEqual([3, 5]);
+        expect(run(ctx({ prev: prev([], [], { fremd: "3" }), fetched: f })).called).toBe(false);
+      });
+
+      it.each<[string, string, Read["other"]]>([
+        ["unter „vorbei“", "3-4", { vorbei: "5-6" }],
+        ["ohne Grund", "3-4", undefined],
+        ["in seinen Zeilen, aber nicht in seinen Terminen", "3-6", undefined],
+      ])("steht der Termin neben einem bekannten Angebot %s, fragt der Lauf auch nach ihm", (_name, at, other) => {
+        const { known: k } = planOf(ctx({ prev: prev([known], [at], other), fetched: f }));
+        expect([...k.asked]).toEqual([0]);
+        expect(k.since?.comparison.states).toEqual([{ kind: "offen" }]);
+        expect(k.since?.comparison.fresh.has(5)).toBe(true);
+      });
+
+      it("kennt es ihn schon, bleibt es stehen", () => {
+        const dates = ["2027-09-14", "2027-10-12"].map((d) => ({ start: `${d}T10:00`, end: `${d}T11:30` }));
+        const all = { ...known, schedule: { kind: "dates" as const, dates } };
+        expect(run(ctx({ prev: prev([all], ["3-6"], undefined), fetched: f })).called).toBe(false);
+        // auch, wenn der Tag nur sein letzter ist
+        const long = { kind: "dates" as const, dates: [{ start: "2027-09-14T10:00", end: "2027-10-12T11:30" }] };
+        const trip = prev([{ ...known, schedule: long }], ["3-6"], undefined);
+        expect(run(ctx({ prev: trip, fetched: f })).called).toBe(false);
+      });
+    });
   });
 
   it("ganze Lesung: neuer Katalogauszug, `--neu-lesen`, Stand ohne Lesung; Bekanntes geht mit", () => {

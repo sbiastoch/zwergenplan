@@ -2,7 +2,7 @@
  * Fundstellen (Plan 0071, E4), rein: Welche Angebote stehen heute noch so auf der Seite wie bei der letzten Lesung? Was
  * unverändert dasteht, bleibt wörtlich im Bestand. Nur der Rest geht ans Modell.
  */
-import { lineKeys, NOTHING, numbersIn, parseRanges, type Range, toRanges, unpackKeys } from "./lines.ts";
+import { isAddressList, lineKeys, NOTHING, numbersIn, parseRanges, type Range, toRanges, unpackKeys } from "./lines.ts";
 import type { RawEvent, UnitState } from "./raw.ts";
 import { dateLine, isSeriesHead } from "./series.ts";
 import { isDayHeading, namesClock, namesDay } from "./text-dates.ts";
@@ -227,11 +227,13 @@ function cutAtGaps(own: readonly number[]): number[][] {
 }
 
 /** Angebote (Index), nach denen der Lauf fragt, auch wenn ihre Stelle dasteht wie zuvor */
-interface Asked {
+export interface Asked {
   /** Anderswo hat sich etwas geändert, das zu ihnen gehört: auf ihrer Detailseite */
   recheck?: ReadonlySet<number> | undefined;
   /** Ein neuer Satz gilt vielleicht auch für sie */
   concerned?: ReadonlySet<number>;
+  /** Zeilen (ab 1), die als neu gelten, obwohl sie schon dastanden: Ihr Tag ist in den Horizont gerückt */
+  due?: ReadonlySet<number>;
 }
 
 const ownLines = (old: readonly string[], at: readonly (readonly Range[])[]) =>
@@ -258,7 +260,7 @@ export function compare(
   { at, ...before }: Before & { at: readonly (readonly Range[])[] },
   lines: readonly Line[],
   past: ReadonlySet<string>,
-  { recheck, concerned }: Asked = {},
+  { recheck, concerned, due }: Asked = {},
 ): Comparison {
   const { old } = before;
   const own = ownLines(old, at);
@@ -274,10 +276,13 @@ export function compare(
     const others = tally(old.filter((_, i) => !owned.has(i)));
     return new Set(countable.filter((i) => !covered.has(i) && !take(others, lines[i]?.key ?? NOTHING)));
   };
+  const withDue = (rows: Set<number>) => new Set([...rows, ...[...(due ?? [])].map((n) => n - 1)]);
 
   const intact = all.filter((n) => found[n]);
-  const news = unexplained(intact, intact);
+  const news = withDue(unexplained(intact, intact));
   const textOf = (i: number) => lines[i]?.text ?? "";
+  /** In einem Seitenverzeichnis steht jede Zeile für sich; was auf ihrer Seite neu ist, sagt `recheck` (Plan 0097) */
+  const isDirectory = isAddressList(lines.map((l) => l.text));
   /** Steht etwas Neues darin oder direkt daran? Eine Reihe endet vor dem nächsten Kopf, da grenzt nichts an */
   const touched = (i: number) =>
     news.has(i) ||
@@ -290,12 +295,13 @@ export function compare(
   };
   const standing = intact.filter((n) => {
     const places = found[n] ?? [];
-    return !recheck?.has(n) && !places.some(touched) && !(news.size > 0 && loose(places));
+    if (recheck?.has(n)) return false;
+    return isDirectory || (!places.some(touched) && !(news.size > 0 && loose(places)));
   });
   const unchanged = standing.filter((n) => !concerned?.has(n));
 
-  const fresh = unexplained(unchanged, unchanged);
-  const timed = [...fresh].some((i) => namesDay(textOf(i)) || namesClock(textOf(i)));
+  const fresh = withDue(unexplained(unchanged, unchanged));
+  const timed = [...fresh].some((i) => isDirectory || namesDay(textOf(i)) || namesClock(textOf(i)));
   const left = [...unexplained(unchanged, all)];
   const leftKeys = new Set(left.map((i) => lines[i]?.key));
   const ownKeys = (n: number) => new Set((own[n] ?? []).map((i) => old[i]).filter((key) => leftKeys.has(key)));

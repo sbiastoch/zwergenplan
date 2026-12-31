@@ -380,6 +380,13 @@ describe("Seite ohne Text (Hebamio seit Oktober 2026)", () => {
     ]);
   });
 
+  it("ein kurzes Seitenverzeichnis ist nicht leer, eine Hülle mit einer Adresse schon", async () => {
+    const xml = '<?xml version="1.0"?><urlset><url><loc>https://a.example/baer/</loc></url></urlset>';
+    const short = await load(xml, SHELL, { url: "https://a.example/sitemap.xml" });
+    expect(short).toMatchObject({ page: { ok: true }, rendered: 0 });
+    expect(await load("<p>https://a.example/baer/</p>", COURSES)).toMatchObject({ page: { ok: true }, rendered: 1 });
+  });
+
   it("ist sie auch dort leer, scheitert der Abruf: Der Bestand bleibt, statt still zu verschwinden", async () => {
     for (const over of [{}, { render: "browser" }] as const) {
       const { page, rendered } = await load(SHELL, SHELL, over);
@@ -396,10 +403,6 @@ describe("Seite ohne Text (Hebamio seit Oktober 2026)", () => {
     ["wer sagt, dass nichts läuft", "<p>Zurzeit keine Kurse.</p>"],
     ["ebenso in einer Liste", "<p>Es wurden keine Einträge gefunden.</p>"],
     ["wer auf später vertröstet", "<p>Neue Termine folgen in Kürze</p>"],
-    [
-      "ein kurzes Seitenverzeichnis",
-      '<?xml version="1.0"?><urlset><url><loc>https://a.example/baer/</loc></url></urlset>',
-    ],
   ])("%s, braucht keinen Browser", async (_, html) => {
     expect(await load(html, SHELL)).toMatchObject({ page: { ok: true }, rendered: 0 });
   });

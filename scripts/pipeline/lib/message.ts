@@ -5,6 +5,7 @@
 import type { MergedProvider } from "../../../src/domain/found-venues.ts";
 import { REGIONS } from "../../../src/domain/regions.ts";
 import type { Provider } from "../../../src/domain/schema.ts";
+import { isAddressList } from "./lines.ts";
 import { keyOf, type Reading } from "./reading.ts";
 import type { Row } from "./view.ts";
 
@@ -91,6 +92,7 @@ export function readMessage(
   return [
     `Heute: ${from}\nHorizont: ${from} bis ${to}\nRegion: ${REGIONS[o.excerpt.region].name} und Umgebung\nLesung: ${kind}`,
     ...partLine(question),
+    ...(isAddressList(reading.lines.map((l) => l.text)) ? [LISTED] : []),
     `## Anbieter\n${JSON.stringify(messageExcerpt(o.excerpt), null, 1)}`,
     ...(known.length > 0
       ? [`## Bekannte Angebote\n${reading.isExcerptNew ? NEW_EXCERPT : ""}${known.join("\n")}`]
@@ -99,6 +101,10 @@ export function readMessage(
     ...(o.details ? [o.details] : []),
   ].join("\n\n");
 }
+
+/** Die Regel des Prompts, „ein Stück mit all seinen Vorstellungen“, gilt hier nicht (Plan 0097) */
+const LISTED =
+  "Seitenverzeichnis: Jede Zeile ist die Adresse einer Seite, und was dort steht, folgt unten. Jede Seite ist ein eigenes Angebot mit genau ihrer Zeile in `lines` und ihrer Adresse als `url`, auch beim selben Stück an einem anderen Tag. Ein bekanntes Angebot bleibt bei seiner Seite. Nur wenn deren Adresse fehlt, suchst du die Seite, die seinen Termin nennt, und gibst ihre Zeile und `url` an.";
 
 /** So viele Punkte nennt eine Nachbesserung; von den übrigen weiß das Modell nichts */
 export const MAX_FEEDBACK_LINES = 30;

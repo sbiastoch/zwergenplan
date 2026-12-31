@@ -355,6 +355,12 @@ describe("validateDataset", () => {
     );
   });
 
+  it("Katalog 0097: ein Seitenverzeichnis ohne detail → Fehler", () => {
+    const url = "https://example.org/sitemap-termine.xml";
+    expect(listed({ url })).toContain("programme.0.detail: ein Seitenverzeichnis (.xml) nennt keine Termine");
+    expect(listed({ url, detail: "https://example.org/termin/" })).not.toContain("programme.0.detail");
+  });
+
   it("Katalog 0070: Ist detail keine Adresse, nennt die Prüfung das, statt abzubrechen", () => {
     expect(listed({ detail: "kurs?id=" })).toMatch(/programme\.0\.detail: Invalid URL/);
     expect(listed({ detail: "https://example.org/kurs?id=", url: "kurse" })).toMatch(/programme\.0\.url: Invalid URL/);

@@ -222,6 +222,12 @@ export const Provider = z.discriminatedUnion("role", [
               "detail nur an einer Terminseite (use: termine) mit kind: html, auf derselben Website und mit Pfad",
             path: ["programme", i, "detail"],
           });
+        if (g.use === "termine" && !g.detail && URL.parse(g.url)?.pathname.endsWith(".xml"))
+          ctx.addIssue({
+            code: "custom",
+            message: "ein Seitenverzeichnis (.xml) nennt keine Termine, es braucht detail",
+            path: ["programme", i, "detail"],
+          });
       });
       p.programme.forEach((g, i) => {
         if (g.despiteRobots && (!crawled || g.blocked || g.use !== "termine"))

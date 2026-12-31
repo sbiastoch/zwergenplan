@@ -10,17 +10,27 @@
  */
 import { createHash } from "node:crypto";
 import type { Anbieter } from "../../../src/domain/schema.ts";
-import { addDays, berlinIsoDate } from "../../../src/domain/time.ts";
+import { addDays, addMonths, berlinIsoDate } from "../../../src/domain/time.ts";
+import { HORIZON_MONTHS } from "./build-offers.ts";
 import type { Candidate, Source } from "./candidate.ts";
 import { linksOf } from "./compose.ts";
-import { type DetailPages, detailKeys, detailNews, withoutGone } from "./details.ts";
+import {
+  changedPages,
+  type DetailPages,
+  detailKeys,
+  detailNews,
+  placeDetails,
+  vacantRows,
+  withoutGone,
+} from "./details.ts";
 import type { CallRecord, ExtractKeyParts, ExtractOutcome } from "./extract.ts";
 import type { FetchedProvider, FetchedUnit } from "./fetch.ts";
 import { isIncomplete, listToday, settleKept, shownEvents } from "./kept.ts";
-import { formatRanges, packKeys, parseRanges, toRanges, unpackKeys } from "./lines.ts";
+import { formatRanges, isAddressList, packKeys, parseRanges, toRanges, unpackKeys } from "./lines.ts";
 import { catalogExcerpt } from "./message.ts";
 import { partsHashOf } from "./normalize.ts";
 import {
+  type Asked,
   type Comparison,
   carryReasons,
   compare,
@@ -34,10 +44,12 @@ import {
 import type { FailureClass, ProviderRaw, RawEvent, Read, UnitState } from "./raw.ts";
 import { hasFuture, type Known, reasonsFrom, reasonsTo } from "./reading.ts";
 import type { ExpandWindow } from "./schedule.ts";
+import { isSeriesHead, parseDateLine } from "./series.ts";
 import { sameCoreTitle } from "./similar.ts";
 import { sourceFields } from "./source-fields.ts";
 import type { InputLayout } from "./split.ts";
 import { namesBreak } from "./text-breaks.ts";
+import { printedDays } from "./text-dates.ts";
 import { KANDIDATEN } from "./units.ts";
 
 export interface RefreshContext {
@@ -244,6 +256,9 @@ function withFailing(
 /** Ergebnis einer Lesung, wie es im Zustand, in `pending` und in `held` steht */
 type Result = NonNullable<UnitState["pending"]>;
 
+/** Ist die Terminseite ein Seitenverzeichnis, jede Zeile also die Adresse einer Detailseite (Plan 0097)? */
+const isListed = ({ lines }: Page) => isAddressList(lines.map((l) => l.text));
+
 /** Worauf eine Folgelesung aufbaut; fehlt bei einer ganzen Lesung */
 interface Base {
   read: Read;
@@ -252,7 +267,7 @@ interface Base {
 }
 
 function resultOf(
-  { now }: RefreshContext,
+  { now, today }: RefreshContext,
   page: Page,
   r: Pick<Result, "events" | "model"> & Pick<Read, "at" | "other" | "doubts">,
   base?: Base,
@@ -261,14 +276,18 @@ function resultOf(
   const lines = packKeys(page.lines.map((l) => l.key));
   const days = formatRanges(dayHeadings(page.lines));
   const seen = base && { keys: base.read.details ?? {}, stood: base.stood };
-  const details = page.details && detailKeys(page.details, r.events, seen);
+  const details = page.details && detailKeys(page.details, r.events, seen, isListed(page));
   const doubts = (base?.read.doubts ?? 0) + (r.doubts ?? 0);
+  // Fehlt heute eine Detailseite, steht vielleicht gerade dort der Tag, der in den Horizont rückt
+  const isPartial = (page.details?.missing.length ?? 0) > 0;
+  const until = base && isPartial ? base.read.until : addMonths(today, HORIZON_MONTHS);
   return {
     events: r.events,
     model: r.model,
     inputHash: digest(JSON.stringify([excerpt, details, lines]), 64),
     read: {
       whole: base?.read.whole ?? now,
+      ...(until ? { until } : {}),
       excerpt,
       ...(details && Object.keys(details).length > 0 ? { details } : {}),
       lines,
@@ -340,29 +359,145 @@ function keep(ctx: RefreshContext, next: UnitState, result: RefreshResult): Refr
 
 type Stand = Pick<UnitState, "events" | "read">;
 
+/** Findet das Angebot an diesem Tag statt, soweit es selbst sagt, von wann bis wann es geht? */
+function spans({ schedule: s }: RawEvent, day: string): boolean {
+  if (s.kind === "dates")
+    return s.dates.some((d) => day >= d.start.slice(0, 10) && day <= (d.end ?? d.start).slice(0, 10));
+  // „10 Termine ab …“ endet, nur sagt es nicht, wann
+  const last = s.until ?? (s.count === undefined ? day : s.from);
+  return day >= s.from && day <= last;
+}
+
+/**
+ * Zeilen, deren Tag seit einer Lesung in den Horizont gerückt ist: Sie führte sie unter „vorbei“ oder ließ den Tag bei
+ * ihrem Angebot weg. Auf der Seite ändert sich dabei nichts, also läse sie sonst nie wieder jemand.
+ */
+function dueRows({ events, read }: Stand & { read: Read }, page: Page, ctx: RefreshContext, plain: Comparison) {
+  const { until } = read;
+  const texts = page.lines.map((l) => l.text);
+  const before = { old: unpackKeys(read.lines), reasons: reasonsFrom(read.other) };
+  const reasons = carryReasons(before, page.lines, plain);
+  const owners = new Map<number, RawEvent[]>();
+  events.forEach((event, i) => {
+    const state = plain.states[i];
+    for (const n of state?.kind === "unveraendert" ? state.lines : []) owners.set(n, [...(owners.get(n) ?? []), event]);
+  });
+  /** Zeilen, in denen ein fälliger Tag zählt: ihr Text, ihre Angebote und der Kopf ihrer Reihe */
+  const rows = new Map<number, { text: string; own: readonly RawEvent[]; head?: number | undefined }>();
+  let head: number | undefined;
+  texts.forEach((text, i) => {
+    const n = i + 1;
+    if (isSeriesHead(text)) head = n;
+    else if (!parseDateLine(text)) head = undefined;
+    const own = owners.get(n);
+    // Lesungen von vorher kennen ihren Horizont nicht, da gilt nur, was sie ausdrücklich einordneten
+    if (own && until === undefined) return;
+    // Der Grund am Kopf einer Reihe gilt für alle ihre Termine; gehört der Kopf zu einem Angebot, fehlt ihm dieser
+    const reason = reasons.get(n) ?? (head === undefined ? undefined : reasons.get(head));
+    const isLeft = until !== undefined && reason === undefined && head !== undefined && owners.has(head);
+    if (own || reason === "vorbei" || isLeft) rows.set(n, { text, own: own ?? [], head });
+  });
+  if (rows.size === 0) return new Set<number>();
+  // Steht der Tag nur auf der Detailseite, zählt er für die Zeilen, zu denen sie gehört
+  const reading = { lines: page.lines, events: [], asked: new Set<number>() };
+  for (const { section, at } of placeDetails(page.details?.text ?? "", reading))
+    for (const n of at) {
+      const row = rows.get(n);
+      if (row) row.text += `\n${section}`;
+    }
+  const [after, last] = [until ?? addDays(ctx.today, -1), addMonths(ctx.today, HORIZON_MONTHS)];
+  const isDue = (day: string) => day.length === 10 && day > after && day <= last;
+  // Ohne den Kopf wüsste niemand, wessen Termin es ist
+  return new Set(
+    [...rows].flatMap(([n, r]) =>
+      [...printedDays(r.text)].some((d) => isDue(d) && !r.own.some((e) => spans(e, d))) ? [r.head ?? n, n] : [],
+    ),
+  );
+}
+
+/**
+ * Vergleich in einem Seitenverzeichnis: Dort ist jede Seite eine Zeile. Ist eine heute anders (`changedPages`) oder
+ * fällig, geht nur ihre Zeile noch einmal ans Modell, mit dem Angebot, das dort steht; ohne eines, oder ist es
+ * abgelaufen, wie eine neue. Was sich heute nicht abrufen lässt, kann auch niemand lesen
+ */
+function listedComparison(
+  compareWith: (asked?: Asked) => Comparison,
+  { events, read }: Stand & { read: Read },
+  page: Page & { details: DetailPages },
+  ctx: RefreshContext,
+  isDated: boolean,
+): Comparison {
+  const texts = page.lines.map((l) => l.text);
+  const isThere = new Set(page.details.pages.map((p) => p.url));
+  const isReadable = (n: number) => isThere.has(texts[n - 1] ?? "");
+  const isLiving = (i: number) => hasFuture(events.slice(i, i + 1), ctx.today, ctx.freeDays);
+  const plain = compareWith();
+  const changed = changedPages(read.details ?? {}, page.details);
+  const due = isDated ? dueRows({ events, read }, page, ctx, plain) : new Set<number>();
+  const rows = texts.flatMap((text, i) => (changed.has(text) || (due.has(i + 1) && isReadable(i + 1)) ? [i + 1] : []));
+  /** Angebote, die auf einer dieser Zeilen stehen */
+  const owners = plain.states.flatMap((state, i) => {
+    const at = "lines" in state ? rows.filter((n) => state.lines?.includes(n)) : [];
+    return at.length > 0 ? [{ i, at }] : [];
+  });
+  /** Ihre Adresse steht nicht mehr da: Jede neue Seite kann ihre sein */
+  const homeless = new Set(events.flatMap((e, i) => (!texts.includes(e.url) && isLiving(i) ? [i] : [])));
+  const hasNews = [...plain.fresh, ...rows].some(isReadable);
+  const recheck = new Set([...owners.map((o) => o.i), ...(hasNews ? homeless : [])]);
+  const comparison = compareWith({ recheck });
+  const asked = new Set(owners.flatMap(({ i, at }) => (isLiving(i) ? at : [])));
+  const [vacant] = vacantRows(texts, events, read.details ?? {}, page.details);
+  return {
+    ...comparison,
+    fresh: new Set([...comparison.fresh, ...rows.filter((n) => !asked.has(n))].filter(isReadable)),
+    states: comparison.states.map((state, i): OfferState => {
+      if (state.kind === "unveraendert") return state;
+      if (hasNews) return homeless.has(i) ? { kind: "offen" } : state;
+      // Es bleibt, bis jemand nachsehen kann
+      return homeless.has(i) && vacant ? { kind: "unveraendert", lines: [vacant] } : { kind: "weg" };
+    }),
+  };
+}
+
 /**
  * Die Seite von heute gegen eine frühere Lesung; `undefined`, wenn der Lauf die ganze Seite lesen muss: Der Stand ist von
  * vor Plan 0071, der Katalogauszug ist ein anderer, oder auf einer Detailseite steht etwas Neues, und niemand weiß, zu
  * welcher Stelle der Liste es gehört.
  */
-function comparisonWith({ events, read }: Stand, page: Page, ctx: RefreshContext): Comparison | undefined {
+function comparisonWith(
+  { events, read }: Stand,
+  page: Page,
+  ctx: RefreshContext,
+  /** Zählt auch, was seit der Lesung in den Horizont gerückt ist (`dueRows`)? */
+  isDated = true,
+): Comparison | undefined {
   if (!read || read.excerpt !== page.excerpt) return undefined;
-  const news = page.details && detailNews(read.details ?? {}, page.details, events);
-  const isOver = (i: number) => !hasFuture(events.slice(i, i + 1), ctx.today, ctx.freeDays);
-  // Bei einem abgelaufenen Kurs steht dort vielleicht der nächste
-  if (news && (news.unowned || [...news.recheck].some(isOver))) return undefined;
   const at = read.at.map((ranges) => parseRanges(ranges) ?? []);
   const days = parseRanges(read.days ?? "") ?? [];
   const past = pastDateKeys(events, ctx.today);
   const before = { old: unpackKeys(read.lines), days, at };
-  const comparison = compare(before, page.lines, past, { recheck: news?.recheck });
+  const compareWith = (asked?: Asked) => compare(before, page.lines, past, asked);
+  const { details } = page;
+  if (details && isListed(page))
+    return listedComparison(compareWith, { events, read }, { ...page, details }, ctx, isDated);
+  const news = details && detailNews(read.details ?? {}, details, events);
+  const isOver = (i: number) => !hasFuture(events.slice(i, i + 1), ctx.today, ctx.freeDays);
+  // Bei einem abgelaufenen Kurs steht dort vielleicht der nächste
+  if (news && (news.unowned || [...news.recheck].some(isOver))) return undefined;
+  const comparison = compareWith({ recheck: news?.recheck });
   // Eine neue Detailseite gehört zu dem, was auf der Liste neu ist, außer es steht noch ein Kurs ohne eigene da
   const stands = (i: number) => comparison.states[i]?.kind === "unveraendert";
   if (news?.added && (!isOpen(comparison) || [...news.added].some(stands))) return undefined;
+  const asked = {
+    recheck: news?.recheck,
+    due: isDated ? dueRows({ events, read }, page, ctx, comparison) : new Set<number>(),
+  };
+  const { fresh } = comparison;
   // Ein neuer Satz zu Ferien oder einer Pause gilt oft für alles, und dafür braucht das Modell jede Terminregel
-  if (![...comparison.fresh].some((n) => namesBreak(page.lines[n - 1]?.text ?? ""))) return comparison;
+  if (![...fresh].some((n) => namesBreak(page.lines[n - 1]?.text ?? "")))
+    return asked.due.size > 0 ? compareWith(asked) : comparison;
   const rules = events.flatMap((e, i) => (e.schedule.kind === "dates" ? [] : [i]));
-  return compare(before, page.lines, past, { recheck: news?.recheck, concerned: new Set(rules) });
+  return compareWith({ ...asked, concerned: new Set(rules) });
 }
 
 /** Was noch so dasteht, wörtlich; nur die Links einer Kalenderreihe rücken mit ihren Terminen weiter */
@@ -376,8 +511,8 @@ function standing(events: readonly RawEvent[], { states }: Comparison, page: Pag
 }
 
 /** Die Angebote einer früheren Lesung, wenn die Seite noch so dasteht wie damals */
-function sameAs(stand: Stand | undefined, page: Page, ctx: RefreshContext): RawEvent[] | undefined {
-  const comparison = stand && comparisonWith(stand, page, ctx);
+function sameAs(stand: Stand | undefined, page: Page, ctx: RefreshContext, isDated = true): RawEvent[] | undefined {
+  const comparison = stand && comparisonWith(stand, page, ctx, isDated);
   if (!comparison || comparison.fresh.size > 0) return undefined;
   const same = standing(stand.events, comparison, page);
   return same.length === stand.events.length ? same.map((s) => s.event) : undefined;
@@ -394,11 +529,14 @@ function knownOf(ctx: RefreshContext, page: Page, comparison?: Comparison): Know
   const isPartial = isIncomplete(ctx.unit.ended, ctx.prev);
   const missed = new Set(events.flatMap((_, i) => (isKept(i) && isPartial ? [i] : [])));
   const isExcerptNew = read !== undefined && read.excerpt !== page.excerpt;
+  const texts = page.lines.map((l) => l.text);
+  const vacant = page.details && isListed(page) ? vacantRows(texts, events, read?.details ?? {}, page.details) : [];
   const own = {
     events,
     ...(missed.size > 0 ? { missed } : {}),
     ...(isExcerptNew ? { isExcerptNew: true as const } : {}),
     ...(ctx.reread ? { isReread: true as const } : {}),
+    ...(vacant.length > 0 ? { vacant } : {}),
   };
   const isAsked = (event: RawEvent, i: number) =>
     (!comparison || isKept(i) || comparison.states[i]?.kind === "offen") && hasFuture([event], ctx.today, ctx.freeDays);
@@ -417,7 +555,8 @@ function baseOf({ prev }: RefreshContext, { events, since }: Known): Base | unde
 /** Steht das Ergebnis schon fest, weil die Seite so dasteht wie bei einer früheren Lesung? */
 function settled(ctx: RefreshContext, prev: UnitState, page: Page): RefreshPlan | undefined {
   const { held, pending } = prev;
-  const heldEvents = held && sameAs(held, page, ctx);
+  // Ein fälliger Tag verwirft nicht, worüber noch jemand entscheidet: Nach der Übernahme ist er es weiter
+  const heldEvents = held && sameAs(held, page, ctx, false);
   if (heldEvents) {
     // nach `unklar` kein neuer Aufruf; nach `grenze` oder beim Hinnehmen wieder vorlegen
     const { since: _s, reason, lost: _l, ...result } = held;

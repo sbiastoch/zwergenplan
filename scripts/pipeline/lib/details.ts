@@ -9,7 +9,7 @@ import { createHash } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
 import { type FetchedProvider, type FetchedUnit, type PageOutcome, pageSection } from "./fetch.ts";
 import { extractPage } from "./html-extract.ts";
-import { NOTHING } from "./lines.ts";
+import { isAddressList, NOTHING } from "./lines.ts";
 import { linesOf } from "./passages.ts";
 import type { RawEvent } from "./raw.ts";
 import type { Reading } from "./reading.ts";
@@ -73,10 +73,6 @@ const addressOf = (section: string) => section.split(" ", 4)[3];
 export const detailOf = (text: string, url: string): string | undefined =>
   sectionsOf(text).find((section) => addressOf(section) === url);
 
-/** Die Detailseite, deren Adresse diese Zeile ist: So steht sie in einem Seitenverzeichnis (Plan 0097) */
-export const pageListed = (text: string, line: string): string | undefined =>
-  /^https?:\/\/\S+$/.test(line) ? detailOf(text, line) : undefined;
-
 /** Adressen der Detailseiten, auf die das zutrifft */
 export const detailsWhere = (text: string, isWanted: (section: string) => boolean): string[] =>
   sectionsOf(text).flatMap((section) => (isWanted(section) ? (addressOf(section) ?? []) : []));
@@ -91,7 +87,8 @@ interface PlacedDetail {
 
 /**
  * Wo auf der Liste der Kurs jeder Detailseite steht (Plan 0087, E2): überall, wo eine Zeile steht, die von allen
- * Detailseiten nur sie hat, meist Kursnummer oder Titel; dazu bei jedem bekannten Angebot, das sie verlinkt.
+ * Detailseiten nur sie hat, meist Kursnummer oder Titel; dazu bei jedem bekannten Angebot, das sie verlinkt. In einem
+ * Seitenverzeichnis ist ihre Stelle die Zeile mit ihrer Adresse und sonst keine (Plan 0097).
  */
 export function placeDetails(
   details: string,
@@ -107,7 +104,12 @@ export function placeDetails(
   // Ein Tag oder eine Uhrzeit steht zufällig auch bei einem anderen Kurs
   const says = new Map(lines.map(({ key, text }) => [key, !namesDay(text) && !namesClock(text)]));
   for (const key of keys.flatMap((own) => [...own])) uses.set(key, (uses.get(key) ?? 0) + 1);
+  const rowsOf = new Map<string, number[]>();
+  if (isAddressList(lines.map((l) => l.text)))
+    for (const [i, { text }] of lines.entries()) rowsOf.set(text, [...(rowsOf.get(text) ?? []), i + 1]);
   return sections.map((section, i) => {
+    const listed = rowsOf.get(addressOf(section) ?? "");
+    if (listed) return { section, at: new Set(listed), sure: new Set(listed) };
     const own = [...(keys[i] ?? [])].filter((key) => uses.get(key) === 1 && says.get(key));
     const links = events.flatMap((e, n) => (e.url === addressOf(section) ? [n] : []));
     const states = links.map((n) => ({ n, state: since?.comparison.states[n] }));
@@ -243,6 +245,8 @@ export function detailKeys(
   today: DetailPages,
   events: readonly RawEvent[],
   before: { keys: DetailKeys; stood: readonly RawEvent[] } | undefined,
+  /** Im Seitenverzeichnis zählt jede Seite ganz: Steht dort heute „ab 2“ statt „ab 3“, passt sie auf einmal (Plan 0097) */
+  isListed = false,
 ): DetailKeys {
   const linked = linkedToday(today);
   const stood = (before?.stood ?? []).map(settledOf);
@@ -253,10 +257,34 @@ export function detailKeys(
     return events.filter((e) => (isOwned ? e.url === url : isPageless(e, linked)));
   };
   return Object.fromEntries([
-    ...today.pages.map(({ url, text }) => [url, keyOf(text, isLinked(events, url))]),
+    ...today.pages.map(({ url, text }) => [url, keyOf(text, isListed || isLinked(events, url))]),
     ...today.gone.map((url) => [url, GONE]),
     ...today.missing.map((url) => [url, (concerned(url).some(isRead) ? undefined : before?.keys[url]) ?? MISSING]),
   ]);
+}
+
+/**
+ * Seiten eines Seitenverzeichnisses, die heute anders sind als bei der Lesung: geändert, dazugekommen, wieder da oder
+ * nicht mehr zu haben. Fehlt eine nur heute, weiß es niemand, und sie gilt als unverändert
+ */
+export const changedPages = (before: DetailKeys, { pages, gone }: DetailPages): ReadonlySet<string> =>
+  new Set([
+    ...pages.flatMap(({ url, text }) => (keyOf(text, true) === before[url] ? [] : [url])),
+    ...gone.filter((url) => before[url] !== GONE),
+  ]);
+
+/**
+ * Zeilen eines Seitenverzeichnisses, deren Seite nur heute fehlt, die noch keine Lesung sah und die kein Angebot
+ * verlinkt: Verschwindet zugleich die Adresse eines bekannten, ist es vielleicht dorthin umgezogen
+ */
+export function vacantRows(
+  rows: readonly string[],
+  events: readonly Linked[],
+  before: DetailKeys,
+  { missing }: DetailPages,
+): number[] {
+  const unread = missing.filter((url) => (before[url] ?? MISSING) === MISSING && !isLinked(events, url));
+  return rows.flatMap((text, i) => (unread.includes(text) ? [i + 1] : []));
 }
 
 export interface DetailNews {
@@ -291,7 +319,7 @@ export function detailNews(before: DetailKeys, today: DetailPages, events: reado
 }
 
 /** Seitenverzeichnis für Suchmaschinen (`sitemap.xml`): Mit ihm fangen Eltern nichts an */
-const isDirectory = (url: string) => URL.parse(url)?.pathname.endsWith(".xml") ?? false;
+export const isDirectory = (url: string): boolean => URL.parse(url)?.pathname.endsWith(".xml") ?? false;
 
 /**
  * Ein Angebot, dessen Detailseite es nicht mehr oder noch nicht gibt, verlinkt die Terminseite, und ist die nur ein

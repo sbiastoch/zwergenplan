@@ -138,6 +138,19 @@ describe("extractPage: Seitenverzeichnis (sitemap.xml)", () => {
     expect(page.text).toBe("https://theater.example/stueck/baer/\nhttps://theater.example/stueck/hase?a=1&b=2/");
   });
 
+  it("die Adressen stehen so da, wie der Lauf sie abruft", () => {
+    const page = extractPage(`<urlset>${entry("Bär")}<url><loc>https://Theater.example/a#b</loc></url></urlset>`, url);
+    expect(page.text.split("\n")).toEqual(page.links.map((l) => l.url));
+    expect(page.text).toBe("https://theater.example/stueck/B%C3%A4r/\nhttps://theater.example/a");
+  });
+
+  it("ein Verzeichnis von Verzeichnissen nennt auch kein Datum", () => {
+    const more = "<sitemap><loc>https://theater.example/a.xml</loc><lastmod>2026-10-08</lastmod></sitemap>";
+    expect(extractPage(`<?xml version="1.0"?><sitemapindex>${more}</sitemapindex>`, url).text).toBe(
+      "https://theater.example/a.xml",
+    );
+  });
+
   it("viel Leerraum und viele Kommentare am Anfang halten nicht auf", () => {
     const page = extractPage(`${"\n ".repeat(5_000)}${"<!-- x -->".repeat(500)}<body><p>Kurs</p></body>`, url);
     expect(page.text).toContain("Kurs");

@@ -86,6 +86,14 @@ describe("runningCoursesToKeep (Plan 0068, E2)", () => {
     expect(link("https://example.org/anderes/")).toEqual([course().url]);
   });
 
+  it("stand er in einem Seitenverzeichnis, verlinkt er dann die Website (Plan 0097)", () => {
+    const sourceUrl = "https://example.org/sitemap-kurse.xml";
+    const [p] = withPages(sourceUrl);
+    if (!p) throw new Error("Fixture fehlt");
+    const providers = [{ ...p, programme: p.programme.map((g) => ({ ...g, detail: "https://example.org/kurs" })) }];
+    expect(keep({ sourceUrl }, { providers }).map((c) => c.url)).toEqual([p.url]);
+  });
+
   it.each<[string, string[], boolean]>([
     ["erster Termin heute", ["2026-11-10", "2026-11-17"], true],
     ["erster Termin morgen: noch nicht begonnen", ["2026-11-11", "2026-11-17"], false],

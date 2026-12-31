@@ -35,6 +35,8 @@ describe("isRelevant (Plan 0097, E8)", () => {
     "Tanzen 1.5–3 Jahre",
     "Für Kinder bis 3 Jahre mit Eltern",
     "Kinder unter 3 Jahren",
+    "Puppentheater, ab 2,5 Jahren",
+    "Tanzen ab 1,5 J.",
   ])("„%s“ kann ein Angebot unter 3 sein", (text) => expect(isRelevant(text)).toBe(true));
   it.each([
     "für Kindergartenkinder ab 4 -6 Jahren",
@@ -46,6 +48,9 @@ describe("isRelevant (Plan 0097, E8)", () => {
     "Kinder von 4 bis 6 Jahren",
     "Kinder unter 13 Jahren",
     "Feier zum 2. und 3. Jahrestag",
+    "Theater ab 3 Jahren",
+    "Lesung ab 12 Jahren",
+    "Ferien ab 2. Januar",
   ])("„%s“ nicht", (text) => expect(isRelevant(text)).toBe(false));
 });
 

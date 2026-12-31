@@ -5,8 +5,9 @@
  */
 import { slug } from "../../../src/domain/ids.ts";
 import { type SaidChanges as Changes, knownLabel, newLabel, type ReadAnswer } from "./answer.ts";
-import { type AbsentDetails, detailOf, detailsWhere, pageBeside, pageListed, placeDetails } from "./details.ts";
+import { type AbsentDetails, detailOf, detailsWhere, pageBeside, placeDetails } from "./details.ts";
 import { describesCourse, namesSlot, slotsOf } from "./evidence.ts";
+import { ADDRESS, isAddressList } from "./lines.ts";
 import { markOf, marksOfDates, ownAvailability } from "./list-status.ts";
 import { datesUntil } from "./passages.ts";
 import { statedPlace, unknownPlace, type Venue } from "./place-evidence.ts";
@@ -42,7 +43,7 @@ import {
   withStatedWeek,
 } from "./stated-start.ts";
 import { withoutPauses } from "./text-breaks.ts";
-import { namesDate, statedDays, statedMinutes, statedSchoolYear } from "./text-dates.ts";
+import { namesDate, statedClocks, statedDays, statedMinutes, statedSchoolYear } from "./text-dates.ts";
 
 /** Ein Angebot des neuen Stands */
 export interface Placed {
@@ -196,7 +197,41 @@ export function isSameOffer(
   return shared >= SHARED * Math.min(x.size, y.size) && 2 * Math.min(x.size, y.size) >= Math.max(x.size, y.size);
 }
 
-export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: ComposeContext): Composed {
+/**
+ * Steht die Adresse eines bekannten Angebots nicht mehr im Seitenverzeichnis, sucht jeder Teil einer langen Seite nach
+ * ihm, und mehrere finden dasselbe Stück an je einem anderen Tag. Es ist das mit seinem Termin, sonst das erste, und die
+ * übrigen sind neue Angebote. Nennt deren Seite den Termin der Antwort nicht, bleibt der Widerspruch stehen und fällt auf
+ */
+function oneRowEach(
+  answers: readonly ReadAnswer[],
+  { events, lines }: Reading,
+  pageOf: (rows: readonly number[]) => string,
+): readonly ReadAnswer[] {
+  const states = ({ schedule: s }: Pick<RawEvent, "schedule">, text: string) => {
+    const clocks = statedClocks(text);
+    const day = s.kind === "dates" ? s.dates[0]?.start.slice(0, 10) : s.from;
+    return namesDate(statedDays(text), day) && slotsOf({ schedule: s }).some((slot) => clocks.has(slot.clock));
+  };
+  const out = answers.map((a) => ({ ...a, known: new Map(a.known), events: [...a.events] }));
+  events.forEach((event, index) => {
+    if (lines.some((l) => l.text === event.url)) return;
+    const found = out.flatMap((part) => {
+      const reply = part.known.get(index);
+      return reply && reply.state !== "weg" ? [{ part, reply, text: pageOf(reply.lines) }] : [];
+    });
+    const own = found.find(({ text }) => states(event, text)) ?? found[0];
+    for (const { part, reply, text } of found) {
+      const { lines: rows, changes, state: _, ...at } = reply;
+      const fields = Object.assign({}, event, changes);
+      if (reply === own?.reply || rows.join() === own?.reply.lines.join() || !states(fields, text)) continue;
+      part.known.delete(index);
+      part.events.push({ ...at, fields, lines: rows });
+    }
+  });
+  return out;
+}
+
+export function compose(given: readonly ReadAnswer[], reading: Reading, ctx: ComposeContext): Composed {
   const { since } = reading;
   const text = [...reading.lines.map((l) => l.text), ctx.details].join("\n");
   const { from: today, to } = ctx.horizon;
@@ -204,14 +239,41 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
   const source = sourceFields(reading);
   const owners = ownersOf(reading);
   const titles = reading.events.map((e) => e.title);
-  const reasons = new Map([...(since?.reasons ?? []), ...answers.flatMap((a) => [...a.reasons])]);
   const isFresh = (n: number) => since?.comparison.fresh.has(n) ?? false;
+  const passageOf = (lines: readonly number[]) => lines.map((n) => reading.lines[n - 1]?.text ?? "").join("\n");
+  const texts = reading.lines.map((l) => l.text);
+  /**
+   * In einem Seitenverzeichnis ist jede Zeile die Adresse einer Seite und jede Seite ein eigenes Angebot (Plan 0097). Hinge
+   * eines an mehreren, ginge mit einer gestörten oder gestrichenen Seite still ein Termin verloren
+   */
+  const isListed = isAddressList(texts);
+  const addressesIn = (lines: readonly number[]) =>
+    isListed ? [...new Set(lines.map((n) => texts[n - 1] ?? "").filter((text) => ADDRESS.test(text)))] : [];
+  const rowsOf = (url: string) => (isListed ? texts.flatMap((text, i) => (text === url ? [i + 1] : [])) : []);
+  /** Was zu einem Angebot dasteht; über Termine und Ende entscheidet zuerst seine Detailseite (ADR 0048) */
+  const ownTexts = (lines: readonly number[], url: string) => [
+    detailOf(ctx.details, addressesIn(lines)[0] ?? url) ?? "",
+    passageOf(lines),
+  ];
+  /** Was die Terminseite selbst dazu sagt; im Seitenverzeichnis steht es auf der Seite hinter der Adresse */
+  const listedText = (lines: readonly number[]) => (isListed ? ownTexts(lines, "").join("\n") : passageOf(lines));
+  const answers = isListed && given.length > 1 ? oneRowEach(given, reading, listedText) : given;
+  const reasons = new Map([...(since?.reasons ?? []), ...answers.flatMap((a) => [...a.reasons])]);
   /** Die Zeilen, wegen denen sein Ort ans Modell zurückging */
   const placeAsked = (label: string) =>
     union(answers.flatMap((a) => (a.before ?? []).filter((b) => b.isAsked && b.label === label).map((b) => b.lines)));
-  const passageOf = (lines: readonly number[]) => lines.map((n) => reading.lines[n - 1]?.text ?? "").join("\n");
-  /** Was zu einem Angebot dasteht; über Termine und Ende entscheidet zuerst seine Detailseite (ADR 0048) */
-  const ownTexts = (lines: readonly number[], url: string) => [detailOf(ctx.details, url) ?? "", passageOf(lines)];
+  const isHidden = (n: number) => ctx.absent.unknown.includes(texts[n - 1] ?? "");
+  /**
+   * Zeile eines bekannten Angebots, dessen Seite nur heute fehlt. Das Modell sieht davon bloß die Adresse, und ihm fehlte
+   * jeder Beleg: Es bleibt, wie es war, was immer die Antwort sagt. Steht seine Adresse nicht mehr da und findet es sich
+   * auch auf keiner anderen Seite, ist es vielleicht auf eine umgezogen, die heute fehlt
+   */
+  const heldAt = (index: number, isFound: boolean): readonly number[] | undefined => {
+    const rows = rowsOf(reading.events[index]?.url ?? "");
+    if (rows.length > 0) return rows.every(isHidden) ? rows : undefined;
+    const stands = since?.comparison.states[index]?.kind === "unveraendert";
+    return stands || isFound ? undefined : reading.vacant?.slice(0, 1);
+  };
   /** Sagt eine neue Zeile etwas ab? Nur dann fällt ein Angebot weg, das selbst noch unverändert dasteht */
   const cancelled = [...reasons].some(([n, reason]) => reason === "abgesagt" && isFresh(n));
   /**
@@ -224,6 +286,11 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
     const state = since?.comparison.states[index];
     const replies = answers.flatMap((a) => a.known.get(index) ?? []);
     const told = replies.flatMap((r) => (r.state === "weg" ? [] : [r]));
+    const held = heldAt(
+      index,
+      told.some((r) => !r.lines.some(isHidden) && !isMixUp(r.lines)),
+    );
+    if (held) return { replies: [], told: [], isOff: false, standsAt: held };
     return {
       replies,
       told,
@@ -288,6 +355,16 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
   const unplaced: string[] = [];
   const notes: string[] = [];
 
+  for (const [index, reply] of answers.flatMap((a) => [...a.known])) {
+    const own = rowsOf(reading.events[index]?.url ?? "");
+    const other =
+      reply.state === "weg" ? [] : reply.lines.filter((n) => addressesIn([n]).length > 0 && !own.includes(n));
+    if (own.length > 0 && other.length > 0)
+      errors.push(
+        `${knownLabel(index, titles)}: seine Seite steht in Zeile ${own.join(", ")}, nicht in ${other.join(", ")}; jede andere Seite ist ein eigenes Angebot`,
+      );
+  }
+
   /**
    * Beschreibt der Text dieses Angebot? Läuft ein Kurs schon, nennt die Antwort manchmal nur den nächsten Termin; dann
    * zählt auch sein bekannter Zeitraum (`of`), aber mit seiner Uhrzeit von heute
@@ -331,14 +408,8 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
   };
   /** Angebote, deren Link nach `pageAt` feststeht */
   const sure = new Set<string>();
-  /** Detailseiten, deren Adresse selbst eine dieser Zeilen ist */
-  const pagesIn = (lines: readonly number[]): string[] =>
-    lines.flatMap((n) => {
-      const text = reading.lines[n - 1]?.text ?? "";
-      return pageListed(ctx.details, text) === undefined ? [] : [text];
-    });
   /**
-   * In einem Seitenverzeichnis verlinkt jedes Angebot eine Seite aus seinen Zeilen.
+   * In einem Seitenverzeichnis ist der Link die Adresse in seiner Zeile.
    *
    * Der Link eines Kurses ist seine Detailseite. Fehlt seine bekannte (`of`) nur heute, behält er sie. Sonst gilt, was die
    * Antwort nennt, außer die Seite beschreibt einen anderen Kurs und nicht diesen. Oft nennt sie bloß die Liste (gemessen
@@ -350,8 +421,11 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
   const ownPage = (label: string, offer: Timed, of: Fields, list: string, lines: readonly number[]): string => {
     const { format, url } = offer;
     const { unknown, gone } = ctx.absent;
-    const listed = pagesIn(lines);
-    if (listed[0] && !unknown.includes(url)) return listed.includes(url) ? url : listed[0];
+    const [listed] = addressesIn(lines);
+    if (listed) {
+      sure.add(label);
+      return listed;
+    }
     if (format !== "kurs") return url;
     if (unknown.includes(of.url)) return of.url;
     const others = named.filter((o, i) => o.of !== of && !(dropped.has(i) && isSettled(i)));
@@ -445,7 +519,6 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
   };
 
   /** Ampeln einer Kursliste, wo ihr Aufbau sie sicher zuordnet (Plan 0081) */
-  const texts = reading.lines.map((l) => l.text);
   const marks = marksOfDates(texts);
   const markLines = new Set([...marks.values()].map((m) => m.line));
 
@@ -464,6 +537,15 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
       return [];
     };
     if (isOutside) return leaveOut("fremd", "findet außerhalb des Gebiets statt");
+    const pages = addressesIn(lines);
+    if (isListed && pages.length !== 1) {
+      errors.push(
+        `${label}: seine Zeilen nennen ${pages.length} Seiten; jede Seite ist ein eigenes Angebot mit genau ihrer Zeile in lines`,
+      );
+      return [];
+    }
+    if (pages.some((page) => ctx.absent.gone.includes(page)))
+      return leaveOut("ohne-termin", "seine Seite gibt es nicht mehr, oder sie ist gesperrt");
     const link = changes.url ?? fields.url;
     const linked = { format: changes.format ?? fields.format, schedule: schedule ?? fields.schedule, url: link };
     const url = answer ? ownPage(label, linked, fields, source.origin(lines).sourceUrl, lines) : link;
@@ -530,7 +612,7 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
     if (!rule) return leaveOut("ohne-termin", "findet nicht jede Woche statt, und in welchen, steht nicht da");
     // Erst jetzt steht fest, ob es ein Kurs ist oder eine Gruppe
     const isGroup = answer !== undefined && evidenced.format === "regelmaessig";
-    const year = isGroup ? statedSchoolYear(passageOf(lines)) : undefined;
+    const year = isGroup ? statedSchoolYear(listedText(lines)) : undefined;
     const bounded = withinSchoolYear(rule, year, ctx.freeDays);
     const mark = markOf(lines, texts, marks);
     const answered = evidenced.availability;
@@ -543,7 +625,7 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
     const event = { ...evidenced, schedule: bounded, availability };
     if ((event.age?.minMonths ?? 0) >= TOO_OLD) return leaveOut("ab-3", "erst ab 3 Jahren");
     if (!hasFuture([event], today, ctx.freeDays)) return leaveOut("vorbei", "kein Termin mehr ab heute");
-    const address = answer && unknownPlace(passageOf(lines), event.venueId, ctx.venues, ctx.provider);
+    const address = answer && unknownPlace(listedText(lines), event.venueId, ctx.venues, ctx.provider);
     // Zu einem neuen am unklaren Ort hat die Antwort schon etwas gesagt
     const isSettled = answer === "neu" && ctx.unclear?.has(event.venueId) === true;
     if (address && !isSettled)
@@ -674,7 +756,9 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
    * Am unklaren Ort hat jedes Angebot seinen eigenen, also vergliche `mergeParts` nie zwei. Aus zwei Teilen einer Seite
    * ist es dasselbe, wenn Titel und Name übereinstimmen, bei einer Gruppe auch Tag und Uhrzeit
    */
-  const comparedAt = ({ venueId, title, format, schedule: s }: RawEvent): string => {
+  const comparedAt = ({ venueId, title, format, schedule: s, url }: RawEvent): string => {
+    // Dasselbe Stück an einem anderen Tag hat im Seitenverzeichnis seine eigene Seite
+    if (isListed) return JSON.stringify([venueId, url]);
     if (!ctx.unclear?.has(venueId)) return venueId;
     const clocks = [...new Set(slotsOf({ schedule: s }).map((slot) => slot.clock.slice(0, 5)))].sort();
     const slots = s.kind === "dates" ? clocks : slotsOf({ schedule: s });

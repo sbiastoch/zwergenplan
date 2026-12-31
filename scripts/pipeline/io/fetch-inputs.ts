@@ -6,7 +6,7 @@
 import { execFile } from "node:child_process";
 import type { Anbieter, Provider } from "../../../src/domain/schema.ts";
 import { type Candidate, isSource } from "../lib/candidate.ts";
-import { detailLinks } from "../lib/details.ts";
+import { detailLinks, isDirectory } from "../lib/details.ts";
 import {
   type AdapterOutcome,
   adapterFailureFor,
@@ -23,6 +23,7 @@ import {
   reasonOf,
   runLimited,
 } from "../lib/fetch.ts";
+import { isAddressList } from "../lib/lines.ts";
 import { followList } from "../lib/list-pages.ts";
 import { anbieterVids, matchCandidate } from "../lib/match.ts";
 import { hasPager, nextPage } from "../lib/next-page.ts";
@@ -47,12 +48,13 @@ const DETAILS_CHARS = 40_000;
 const MIN_TEXT_CHARS = 200;
 /** „Zurzeit keine Kurse“, „keine Einträge gefunden“; „Keine Verbindung zum Server“ sagt nichts über die Kurse */
 const NOTHING_ON = /\bkeine?n?\s[^.!?\n]*(?:kurs|termin|angebot|veranstalt|grupp|treff|eintr|ergebnis)/i;
-/** Eine Zeile aus einem Seitenverzeichnis; im Sommer nennt es manchmal nur eine (Plan 0097) */
-const LISTED = /^https?:\/\/\S+$/m;
-/** Kein Text, und die Seite nennt weder einen Termin noch eine Seite, noch, dass gerade nichts läuft */
-const isBlank = (text: string) =>
+/**
+ * Kein Text, und die Seite nennt weder einen Termin noch, dass gerade nichts läuft, und ist kein Seitenverzeichnis: Das
+ * nennt im Sommer manchmal nur eine Adresse (Plan 0097)
+ */
+const isBlank = (text: string, url: string) =>
   text.length < MIN_TEXT_CHARS &&
-  !LISTED.test(text) &&
+  !(isDirectory(url) && isAddressList(text.split("\n"))) &&
   !(namesDay(text) || namesClock(text) || saysUnscheduled(text) || NOTHING_ON.test(text));
 /** Mit dem, was dasteht: Daran erkennt man im Bericht, ob es eine leere Hülle war */
 function blankError(text: string, where = ""): Error {
@@ -135,7 +137,7 @@ async function fetchTask(
     keep({ ...page, art: "browser" });
     const text = checked(page.status, programmeText("html", page.body, page.finalUrl));
     // Eine leere Seite belegt nicht, dass nichts mehr läuft. Als Fehler bleibt der Bestand, und der Bericht nennt sie
-    if (isBlank(text)) throw blankError(text, ", auch im Browser");
+    if (isBlank(text, task.url)) throw blankError(text, ", auch im Browser");
     return { text, finalUrl: page.finalUrl, ...linked(page, true) };
   };
   if (task.render === "browser" && browser) return rendered(browser);
@@ -153,7 +155,7 @@ async function fetchTask(
   keep(page);
   const text = checked(page.status, programmeText(task.kind, page.body, page.finalUrl));
   // Hebamio lieferte bis Ende Oktober 2026 die Kursliste im HTML, seither nur „Hebamio v2“ und den Rest per Skript
-  if (task.kind === "html" && isBlank(text)) {
+  if (task.kind === "html" && isBlank(text, task.url)) {
     if (browser) return rendered(browser);
     throw blankError(text);
   }

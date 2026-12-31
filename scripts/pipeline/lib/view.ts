@@ -2,6 +2,7 @@
  * Was das Modell von einer Seite sieht (Plan 0071, E5), rein: bei einer ganzen Lesung alles, bei einer Folgelesung das
  * Neue mit seiner Umgebung. Vor jeder Zeile steht ihre Nummer; mit ihr antwortet das Modell.
  */
+import { isAddressList } from "./lines.ts";
 import { isSection, NEARBY } from "./passages.ts";
 import { keyOf, ownersOf, type Reading } from "./reading.ts";
 import { isSeriesHead, parseDateLine } from "./series.ts";
@@ -28,6 +29,8 @@ export function viewOf(reading: Reading, context = NEARBY): Row[] {
   const owners = ownersOf(reading);
   const textOf = (n: number) => lines[n - 1]?.text ?? "";
   const isHot = (n: number) => fresh.has(n) || remains.has(n);
+  // In einem Seitenverzeichnis sagt die Nachbarzeile nichts, und mit ihr ginge auch ihre Seite ans Modell (Plan 0097)
+  const near = isAddressList(lines.map((l) => l.text)) ? 0 : context;
 
   const open = new Set<number>();
   for (let n = 1; n <= lines.length; n++) {
@@ -36,7 +39,7 @@ export function viewOf(reading: Reading, context = NEARBY): Row[] {
     const isGeneral = isSection(text) || isDayHeading(text) || namesBreak(text);
     if (isGeneral || !(owners.has(n) || since.reasons.has(n))) open.add(n);
     if (!isHot(n)) continue;
-    for (let k = n - context; k <= n + context; k++) open.add(k);
+    for (let k = n - near; k <= n + near; k++) open.add(k);
     // Ein Termin sagt nur mit dem Kopf seiner Reihe etwas aus, und der kann weiter weg stehen
     if (parseDateLine(text)) open.add(lines.findLastIndex((l, i) => i < n && isSeriesHead(l.text)) + 1);
   }

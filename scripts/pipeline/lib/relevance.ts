@@ -6,15 +6,16 @@ const RELEVANT =
 
 /**
  * Alter unter 3 als Spanne oder Grenze (Plan 0097, E8): „1 - 3 Jahre“, „2,5 bis 6 Jahren“, „1- bis 3-Jährige“, „zwischen 1
- * und 3 Jahren“, „6-12 Monaten“, „bis 3 Jahre“; nicht „10-12 Jahre“, „4 bis 6 Jahre“ oder „1.-4. Klasse“.
+ * und 3 Jahren“, „6-12 Monaten“, „bis 3 Jahre“, „ab 2,5 Jahren“; nicht „10-12 Jahre“, „4 bis 6 Jahre“ oder „1.-4. Klasse“.
  */
 const UNDER_THREE = new RegExp(
   [
     String.raw`(?<![\d.,])[012](?:[.,]\d)?\s*(?:[-–]\s*bis|[-–]|bis|und)\s*(?:ca\.\s*)?\d+(?:[.,]\d+)?[\s-]*(?:jahr|jähr|j\.)`,
     String.raw`(?<![\d.,])[0-3]?\d\s*(?:[-–]\s*bis|[-–]|bis|und)\s*(?:ca\.\s*)?\d+[\s-]*monat`,
     String.raw`(?:bis|unter)\s*(?:zu\s*)?(?:ca\.\s*)?[1-3][\s-]*(?:jahr|jähr|j\.)`,
+    String.raw`(?<!\p{L})ab\s*(?:ca\.\s*)?[012](?:[.,]\d)?[\s-]*(?:jahr|jähr|j\.)`,
   ].join("|"),
-  "i",
+  "iu",
 );
 
 /**
@@ -39,9 +40,12 @@ const AGED_GROUP =
 export const namesAgedGroup = (hint: string, text: string): boolean =>
   [...hint.matchAll(AGED_GROUP)].some(([, name = ""]) => !NO_GROUP.test(name) && text.includes(name));
 
-/** „für Kinder unter 3 Jahren nicht geeignet“, „kein Einlass bis 3 Jahre“: Das Alter steht da, weil es ausgeschlossen ist */
+/**
+ * „für Kinder unter 3 Jahren nicht geeignet“, „kein Einlass bis 3 Jahre“, „unter 3 Jahren haben keinen Einlass“: Das
+ * Alter steht da, weil es ausgeschlossen ist. „Unter 3 Jahren keinen Eintritt“ heißt dagegen: Sie kommen umsonst hinein
+ */
 const NOT_UNDER_THREE =
-  /(?<!\p{L})(?:nicht|kein\p{L}*)\s[^.,;:]{0,30}(?:bis|unter)\s*(?:zu\s*)?[1-3]\s*jahr\p{L}*|(?:bis|unter)\s*(?:zu\s*)?[1-3]\s*jahr\p{L}*\s+(?:leider\s+|noch\s+)?nicht\s+(?:geeignet|empfohlen|zugelassen|erlaubt|möglich)/giu;
+  /(?<!\p{L})(?:nicht|kein\p{L}*)\s[^.,;:]{0,30}(?:bis|unter)\s*(?:zu\s*)?[1-3]\s*jahr\p{L}*|(?:bis|unter)\s*(?:zu\s*)?[1-3]\s*jahr\p{L}*(?:\s+(?:leider\s+|noch\s+)?nicht\s+(?:geeignet|empfohlen|zugelassen|erlaubt|möglich)|[^.,;:]{0,40}\skeinen\s+(?:einlass|zutritt))/giu;
 /** Nennt der Text ein Alter unter 3 als Spanne oder Grenze, ohne es auszuschließen? */
 export const namesUnderThree = (text: string): boolean => UNDER_THREE.test(text.replace(NOT_UNDER_THREE, " "));
 
