@@ -415,6 +415,12 @@ describe("die Liste bleibt kürzer", () => {
     expect(nights.at(-1)?.findings).toEqual([]);
   });
 
+  it("ist der Knopf heute nicht zu sehen, bleibt der Bestand dahinter 14 Nächte (Plan 0103, E3)", () => {
+    const { night } = list([[a, b], [c]]);
+    const nights = times(15, () => night({ pages: [[a, b]], end: "ohne-weg" }));
+    expect(nights.map((n) => n.shown.includes("Malen"))).toEqual([...times(14, () => true), false]);
+  });
+
   it("nach langem Ausfall genügt eine Nacht ohne Weg dafür nicht", () => {
     const { night } = list([[a, b], [c]]);
     times(16, () => night({ pages: [[a, b]], end: DOWN }));

@@ -152,7 +152,7 @@ export interface ListEnd {
   pages: number;
   /**
    * `gestoert`: Es geht weiter, aber die nächste Seite fehlt; `gesperrt`: dasselbe, weil der Anbieter sie sperrt;
-   * `ohne-weg`: Es gibt weitere Seiten, der Code findet sie nicht; `unklar`: Sie endete an einer Seite, die leer, ein
+   * `ohne-weg`: Es gibt weitere Seiten, der Lauf kommt nicht hin, auch nicht per Knopf; `unklar`: Sie endete an einer Seite, die leer, ein
    * Archiv oder schon gelesen war oder nichts Neues zeigte, oder an einem Kalender, der sein Jahr nicht nennt
    */
   end: "ende" | "gestoert" | "gesperrt" | "ohne-weg" | "unklar";

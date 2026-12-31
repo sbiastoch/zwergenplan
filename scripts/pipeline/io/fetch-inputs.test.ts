@@ -3,10 +3,19 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Anbieter } from "../../../src/domain/schema.ts";
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
 import { type PageOutcome, programmeText } from "../lib/fetch.ts";
+import type { FetchedPage } from "../lib/html-extract.ts";
 import { type PageTask, planFetch } from "../lib/select.ts";
 import { unitIdOf } from "../lib/units.ts";
-import { fetchDetail, fetchInputs, fetchOutcome, proofInput, unitInputs } from "./fetch-inputs.ts";
-import { httpTimeIn, resetHttp, setHttpDeadline } from "./http.ts";
+import type { Turned } from "./browser-turn.ts";
+import {
+  type FetchInputsOptions,
+  fetchDetail,
+  fetchInputs,
+  fetchOutcome,
+  proofInput,
+  unitInputs,
+} from "./fetch-inputs.ts";
+import { httpTimeIn, RobotsError, resetHttp, setHttpDeadline } from "./http.ts";
 import { drive, manualClock } from "./manual-clock.ts";
 import { openArchive, packPages, type RawPage, sealArchive, unpackPages } from "./raw-pages.ts";
 import { hostQueue } from "./site-crawl.ts";
@@ -557,6 +566,110 @@ describe("Folgeseiten einer Liste (Plan 0073, E2)", () => {
       [`${A}?page=2`, undefined, false],
       [`${A}?page=3`, undefined, false],
     ]);
+  });
+
+  describe("hinter einem Knopf (Plan 0103, E2)", () => {
+    const BUTTON = `<ul class="pagination"><li><button>›</button></li></ul>`;
+    const listed = { ...pages, [A]: () => html(PROSE + kurs("Turnen") + BUTTON) };
+    const shown = (...names: string[]) => ({
+      status: 200,
+      finalUrl: A,
+      contentType: "text/html",
+      body: `<html><body><main>${PROSE}${names.map(kurs).join("")}</main></body></html>`,
+    });
+    /** Ein Browser, der nacheinander `turns` antwortet */
+    const pressing = (turns: Array<Turned | Error>, first: () => FetchedPage = () => shown("Turnen")) => {
+      const log: string[] = [];
+      const open: NonNullable<FetchInputsOptions["session"]>["open"] = async (url, place) => {
+        log.push(`open ${url} ${place.number}`);
+        return {
+          page: first(),
+          turn: async () => {
+            log.push("turn");
+            const t = turns.shift() ?? { kind: "fertig" };
+            if (t instanceof Error) throw t;
+            return t;
+          },
+          close: async () => {
+            log.push("close");
+            throw new Error("Browser weg");
+          },
+        };
+      };
+      return { log, session: { open } };
+    };
+
+    it("öffnet die Seite einmal, liest jeden Stand, hebt ihn auf und schließt sie", async () => {
+      const { log, session } = pressing([
+        { kind: "seite", page: shown("Singen") },
+        { kind: "seite", page: shown("Malen") },
+      ]);
+      const kept: Array<[string, string]> = [];
+      const queued: string[] = [];
+      const queue = <T>(url: string, fn: () => Promise<T>) => {
+        queued.push(url);
+        return fn();
+      };
+      const { r, unit } = await run(listed, { session, queue, keep: (p) => kept.push([p.url, p.art]) });
+      expect(unit?.ended).toEqual({ pages: 3, end: "ende" });
+      expect(unit?.text).toMatch(/Turnen.*## Seite 2 der Liste.*Singen.*## Seite 3 der Liste.*Malen/s);
+      expect(log).toEqual([`open ${A} 1`, "turn", "turn", "turn", "close"]);
+      expect(kept.filter(([url]) => url === A)).toEqual([
+        [A, "html"],
+        [A, "browser"],
+        [A, "browser"],
+        [A, "browser"],
+      ]);
+      // Abruf, Öffnen und jeder Klick
+      expect(queued.filter((url) => url === A)).toHaveLength(5);
+      expect(r.providers[list.id]?.pages[0]?.more).toHaveLength(2);
+    });
+
+    it("jeder Stand wird geprüft wie eine abgerufene Seite", async () => {
+      const wall = { ...shown(), body: "<html><head><title>Just a moment...</title></head><body></body></html>" };
+      const next: Turned = { kind: "seite", page: shown("Singen") };
+      const second = (t: Turned | Error) => run(listed, { session: pressing([next, t]).session });
+      expect((await second({ kind: "seite", page: wall })).unit?.ended).toMatchObject({ pages: 2, end: "gestoert" });
+      expect((await second(new Error("Die Seite antwortet nicht mehr"))).unit?.ended).toMatchObject({
+        pages: 2,
+        end: "gestoert",
+      });
+      expect((await second(new RobotsError("robots.txt sperrt /b", "gesperrt"))).unit?.ended?.end).toBe("gesperrt");
+    });
+
+    it("scheitert schon das Öffnen, kostet das nur die Folgeseiten, und zu ist sie trotzdem", async () => {
+      const wall = { ...shown(), body: "<html><head><title>Just a moment...</title></head><body></body></html>" };
+      const empty = { ...shown(), body: "<html><body>Lädt</body></html>" };
+      for (const page of [wall, empty]) {
+        const { log, session } = pressing([], () => page);
+        const { unit } = await run(listed, { session });
+        expect([unit?.status, unit?.ended?.pages, unit?.ended?.end]).toEqual(["ok", 1, "ohne-weg"]);
+        expect(log.at(-1)).toBe("close");
+      }
+      const broken = { open: () => Promise.reject(new Error("Chromium fehlt")) };
+      const { unit, r } = await run(listed, { session: broken });
+      expect(unit?.ended).toEqual({ pages: 1, end: "ohne-weg", reason: "Chromium fehlt" });
+      expect(r.inputs[list.id]?.units[1]?.status).toBe("ok");
+    });
+
+    it("`turnsLists: false` und eine Beilage öffnen nichts", async () => {
+      const off = pressing([]);
+      const { unit } = await run(listed, { session: off.session, turnsLists: false });
+      expect([unit?.ended?.end, off.log]).toEqual(["ohne-weg", []]);
+      const extra = pressing([]);
+      const beilage = {
+        ...list,
+        programme: list.programme.map((g) => (g.url === A ? { ...g, use: "verfuegbarkeit" as const } : g)),
+      };
+      vi.stubGlobal("fetch", async () => html(PROSE + BUTTON));
+      const m = manualClock();
+      resetHttp(m.clock);
+      const only = planFetch([beilage], { today: "2027-01-04" });
+      const pagesOfB = only.providers.map((p) => ({ ...p, pages: p.pages.filter((t) => t.url === A) }));
+      expect(pagesOfB[0]?.pages).toHaveLength(1);
+      await drive(m, fetchInputs(only, [beilage], "2027-01-04", { session: extra.session }));
+      expect(extra.log.filter((l) => l.startsWith(`open ${A}`))).toEqual([]);
+    });
   });
 
   it("`pagesPerList` hält das Blättern an, ohne dass die Einheit als gestört gilt (Rückweg, ADR 0050)", async () => {

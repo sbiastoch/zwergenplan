@@ -15,6 +15,13 @@ export const withoutPager = (text: string): string[] => text.split("\n").filter(
 const PAGE_NOISE = /\b\d{1,2}:\d{2}:\d{2}\b|\b\d+(?:[.,]\d+)?\s*(?:ms|msec|sek|sec)\w*/gi;
 const YEAR = /\b20\d\d\b/g;
 
+/** Woran man erkennt, ob eine Seite etwas anderes zeigt: ohne ihre Leiste, Uhr und Rechenzeit */
+export const standOf = (text: string): string =>
+  withoutPager(text)
+    .map((l) => l.replace(PAGE_NOISE, " ").replace(/\s+/g, " ").trim())
+    .filter((l) => l !== "")
+    .join("\n");
+
 /**
  * Woran eine Seite etwas Neues zeigt: je fünf Zeilen hintereinander, so viele wie ein Kurs. Einzeln genügten sie nicht,
  * denn in einer Tabelle steht jeder Wert für sich, und ein neuer Kurs kann aus lauter bekannten bestehen. Zahlen zählen

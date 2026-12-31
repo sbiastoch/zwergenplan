@@ -11,19 +11,19 @@ import { parseUrl } from "./url.ts";
 /** Blätterleisten heißen in Klasse, `id` oder `aria-label` so; der Name steht am Link oder bis zu fünf Ebenen darüber */
 const PAGER = /pagin|pager|bl(?:ä|ae)tter|seitennavi|weitere seiten|page-?numbers|page-?link|page-?item|selectpage/i;
 const PAGER_LEVELS = 5;
-const NEXT = /^(?:zur )?n(?:ä|ae)chsten? seite\b|^next page\b|^eine seite weiter\b/i;
-const ARROW = /^(?:(?:n(?:ä|ae)chste|weiter|vor(?:w(?:ä|ae)rts)?|next)\s*[›»>→▶]*|[›»>→▶]+)$/i;
+export const NEXT = /^(?:zur )?n(?:ä|ae)chsten? seite\b|^next page\b|^eine seite weiter\b/i;
+export const ARROW = /^(?:(?:n(?:ä|ae)chste|weiter|vor(?:w(?:ä|ae)rts)?|next)\s*[›»>→▶]*|[›»>→▶]+)$/i;
 /** „2“, „Seite 2“, „Gehe zu Seite 2“ */
 const NUMBER = /^(?:(?:gehe zu |zur )?(?:seite|page) )?(\d{1,3})(?: öffnen)?$/i;
 /** „Mehr anzeigen“, „Weitere Termine laden“, „Weitere Veranstaltungen“ */
-const LOAD_MORE =
+export const LOAD_MORE =
   /^(?:mehr|weitere)\b.*\b(?:anzeigen|laden)$|^weitere (?:termine|veranstaltungen|kurse|events|eintr(?:ä|ae)ge|ergebnisse|inhalte)$/i;
 
 const tidy = (text: string | undefined) => (text ?? "").replace(/\s+/g, " ").trim();
-type Element = Parameters<CheerioAPI>[0];
+export type Element = Parameters<CheerioAPI>[0];
 
 /** Text, `aria-label` und `title`; ohne eigenen Text auch die Namen darin (ein Link um einen Knopf mit Pfeilbild) */
-const labelsOf = ($: CheerioAPI, el: Element): string[] => {
+export const labelsOf = ($: CheerioAPI, el: Element): string[] => {
   const named = (e: Element) => [$(e).attr("aria-label"), $(e).attr("title"), $(e).attr("alt")];
   const text = tidy($(el).text());
   const inside = text === "" ? $(el).find("[aria-label], [title], [alt]").toArray().flatMap(named) : [];
@@ -31,27 +31,24 @@ const labelsOf = ($: CheerioAPI, el: Element): string[] => {
 };
 const OFF = "[disabled], [aria-disabled=true], .disabled";
 /** abgeschaltet, selbst, der Knopf darin oder der Eintrag der Leiste */
-const isOff = ($: CheerioAPI, el: Element): boolean =>
+export const isOff = ($: CheerioAPI, el: Element): boolean =>
   $(el).is(OFF) || $(el).children(OFF).length > 0 || $(el).parent("li").is(OFF);
-const numbersIn = (labels: readonly string[]) =>
+export const numbersIn = (labels: readonly string[]) =>
   labels.flatMap((l) => (NUMBER.exec(l)?.[1] ? [Number(NUMBER.exec(l)?.[1])] : []));
 
-const isInPager = ($: CheerioAPI, el: Element): boolean =>
-  [
-    $(el),
-    ...$(el)
-      .parents()
-      .slice(0, PAGER_LEVELS)
-      .toArray()
-      .map((e) => $(e)),
-  ].some((e) => PAGER.test(`${e.attr("class") ?? ""} ${e.attr("id") ?? ""} ${e.attr("aria-label") ?? ""}`));
+const isPager = ($: CheerioAPI, el: Element): boolean =>
+  PAGER.test(`${$(el).attr("class") ?? ""} ${$(el).attr("id") ?? ""} ${$(el).attr("aria-label") ?? ""}`);
+
+/** Die Blätterleiste um ein Element: das äußerste, das so heißt, denn auch ihre Einträge heißen oft „page-item“ */
+export const pagerOf = ($: CheerioAPI, el: Element) =>
+  [el, ...$(el).parents().slice(0, PAGER_LEVELS).toArray()].findLast((e) => isPager($, e));
 
 /**
  * Seite derselben Liste: Alle Teile des kürzeren Pfads stehen in dieser Reihenfolge auch im längeren („/kurse“ und
  * „/kurse/page/2“, „/kategorie/Spielgruppen/1379“ und „/kategorie/1379“). Was die Adresse der Liste auswählt
  * (`?cat=familien`), muss in der nächsten genauso stehen; nur eine Zahl darf sich ändern (`?page=2`).
  */
-function isSameList(nextUrl: string | URL, listUrl: string | URL): boolean {
+export function isSameList(nextUrl: string | URL, listUrl: string | URL): boolean {
   const [next, list] = [new URL(nextUrl), new URL(listUrl)];
   if (next.origin !== list.origin) return false;
   // Unter der Startseite liegt jede Seite der Website
@@ -134,15 +131,15 @@ export function nextPage({ html, finalUrl, number, first }: ListPage): string | 
       url.hash = "";
       if (url.href === here.href || isOff($, el)) return [];
       const labels = labelsOf($, el);
-      const isPager = isInPager($, el);
+      const isBar = pagerOf($, el) !== undefined;
       if (isListPage(url, list, number + 1)) {
-        if (isPager && numbersIn(labels).includes(number + 1)) return [{ url: url.href, rank: 0 }];
+        if (isBar && numbersIn(labels).includes(number + 1)) return [{ url: url.href, rank: 0 }];
         if (labels.some((l) => NEXT.test(l))) return [{ url: url.href, rank: 1 }];
       }
       // Ein Pfeil oder `rel=next` allein kann auch zum nächsten Kurs führen („/kurse/1“ und „/kurse/2“)
       if (!isSameList(url, list) && !(isByPath && isListPage(url, list, number + 1))) return [];
       if ($(el).attr("rel") === "next") return [{ url: url.href, rank: 1 }];
-      if (isPager && labels.some((l) => ARROW.test(l))) return [{ url: url.href, rank: 2 }];
+      if (isBar && labels.some((l) => ARROW.test(l))) return [{ url: url.href, rank: 2 }];
       return labels.some((l) => LOAD_MORE.test(l)) && hasNewNumber(url, here)
         ? [{ url: url.href, rank: LOAD_MORE_RANK }]
         : [];
@@ -154,7 +151,7 @@ export function nextPage({ html, finalUrl, number, first }: ListPage): string | 
 }
 
 /** Führt der Link auf ein anderes Dokument? `#` und `javascript:` bleiben auf der Seite */
-const leavesPage = (href: string, finalUrl: string): boolean => {
+export const leavesPage = (href: string, finalUrl: string): boolean => {
   if (!URL.canParse(href, finalUrl)) return false;
   const [there, here] = [new URL(href, finalUrl), new URL(finalUrl)];
   there.hash = "";
@@ -178,11 +175,11 @@ export function hasPager(page: ListPage & { isRendered?: boolean | undefined }):
       // Ohne Browser hat das Skript einen Knopf vielleicht nur noch nicht eingeschaltet
       if (isOff($, el) && (page.isRendered || href !== undefined)) return false;
       const labels = labelsOf($, el);
-      const isPager = isInPager($, el);
-      if (isPager && numbersIn(labels).includes(number + 1)) return true;
+      const isBar = pagerOf($, el) !== undefined;
+      if (isBar && numbersIn(labels).includes(number + 1)) return true;
       const isNext = labels.some((l) => NEXT.test(l));
       const isMore = labels.some((l) => LOAD_MORE.test(l));
-      const isArrow = isPager && labels.some((l) => ARROW.test(l));
+      const isArrow = isBar && labels.some((l) => ARROW.test(l));
       if (href !== undefined && leavesPage(href, finalUrl)) {
         const isOnward = isArrow || isMore || $(el).attr("rel") === "next";
         return isNext || (isOnward && isListPage(new URL(href, finalUrl), first, number + 1));

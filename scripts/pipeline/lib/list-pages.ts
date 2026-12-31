@@ -1,11 +1,13 @@
 /**
- * Eine Liste bis zur letzten Seite verfolgen (Plan 0073, E2 und E3), ohne eigenes I/O: Der Abruf einer Seite kommt vom
- * Aufrufer. Die Texte stehen hintereinander in einer Einheit; wo und warum die Liste endet, sagt `ListEnd`.
+ * Eine Liste bis zur letzten Seite verfolgen (Plan 0073, E2 und E3), über Links und, wo es keine gibt, über Knöpfe (Plan
+ * 0103, E2), ohne eigenes I/O: Der Abruf einer Seite und die offene Seite im Browser kommen vom Aufrufer. Die Texte
+ * stehen hintereinander in einer Einheit; wo und warum die Liste endet, sagt `ListEnd`.
  */
 import { type Beyond, calendarReader, entriesOf, withoutPager } from "./calendar-end.ts";
 import type { FollowedPage, ListEnd, PageOutcome } from "./fetch.ts";
 import { lineKeys, NOTHING, packKeys } from "./lines.ts";
 import { type EndSign, endsList, isListPage } from "./next-page.ts";
+import { addedPart, isControl, namesMore } from "./turn-targets.ts";
 import { samePage } from "./url.ts";
 
 type Fetched = Extract<PageOutcome, { ok: true }>;
@@ -17,10 +19,41 @@ interface List {
   more: FollowedPage[];
 }
 
-/** Dieselben Zeilen gleich oft? */
+/** Was ein Klick ergab (Plan 0103, E2) */
+export type TurnOutcome =
+  | { kind: "seite"; page: Fetched }
+  /** Hier geht es nicht weiter, vielleicht in einer anderen Leiste der Seite */
+  | { kind: "leiste-zu-ende" }
+  /** `left`: Hier ginge es vielleicht weiter, aber der Klick bewirkte nichts */
+  | { kind: "fertig"; left?: string | undefined }
+  | { kind: "gesperrt"; reason: string }
+  | { kind: "gestoert"; reason: string };
+
+/** Eine Seite, die nur ein Knopf weiterführt, offen im Browser */
+export interface OpenList {
+  ok: true;
+  page: Fetched;
+  /** Drückt den nächsten Knopf; mit `nextBar` den einer anderen Leiste, denn hinter dieser kommt nichts mehr */
+  turn: (nextBar: boolean) => Promise<TurnOutcome>;
+}
+
+/** Eine gelesene Seite: `text` geht an das Modell, `own` ist, was sie den Seiten davor hinzufügt */
+interface Stand {
+  page: Fetched;
+  text: string;
+  own: string;
+}
+interface Stop {
+  end: ListEnd["end"];
+  reason?: string;
+  isOpenEnded?: boolean;
+  isRepeated?: boolean;
+}
+
+/** Dieselben Zeilen gleich oft? Zähler und Knöpfe („Weniger anzeigen“) machen keine andere Seite */
 const contentOf = (text: string) =>
   packKeys(
-    lineKeys(withoutPager(text))
+    lineKeys(withoutPager(text).filter((l) => !isControl(l.trim())))
       .filter((k) => k !== NOTHING)
       .sort(),
   );
@@ -30,6 +63,7 @@ const COUNTED: ReadonlySet<EndSign> = new Set(["zu spät", "nichts Neues"]);
 
 /** Ein Zitat der Seite bleibt im Bericht: Der Grund steht im Zustand, und der ist öffentlich */
 const withoutQuote = (reason: string) => reason.replace(/\s*\(„.*$/s, "");
+const nameOf = (number: number) => `Seite ${number} der Liste`;
 
 export async function followList(o: {
   first: Fetched;
@@ -41,79 +75,187 @@ export async function followList(o: {
   /** Letzter Tag, den der Lauf noch braucht; ein Kalender, der dahinter weiterblättert, ist zu Ende */
   until: string;
   fetchPage: (url: string, number: number, first: string) => Promise<PageOutcome>;
+  /** Öffnet die Seite im Browser, wenn nur ein Knopf weiterführt; ohne sie endet die Liste dort `ohne-weg` */
+  open?: (url: string, number: number, first: string) => Promise<OpenList | { ok: false; reason: string }>;
 }): Promise<List> {
   const { first, today, until } = o;
   const start = first.finalUrl ?? first.url;
-  const pages: Fetched[] = [first];
+  const standOf = (page: Fetched): Stand => ({ page, text: page.text, own: page.text });
+  const stands: Stand[] = [standOf(first)];
   /**
    * Seite, die nach dem Ende aussieht; vielleicht geht es dahinter doch weiter. Eine leere und ein Archiv zählen nur
-   * dann, eine andere steht schon in `pages`: Was der Lauf gelesen hat, verwirft er nicht
+   * dann, eine andere steht schon in `stands`: Was der Lauf gelesen hat, verwirft er nicht
    */
-  let doubtful: { page: Fetched; sign: EndSign; beyond?: Beyond | undefined } | undefined;
+  let doubtful: { stand: Stand; name: string; sign: EndSign; beyond?: Beyond | undefined } | undefined;
+  /** Verglichen wird mit der letzten Seite, die zählt */
+  let previous = standOf(first);
+  let calendar = calendarReader({ today, until });
+  calendar.read(first.text);
   const more: FollowedPage[] = [];
-  const seen = [first.url, start];
   /** Inhalt jeder Seite und wonach sie aussah */
   const contents = new Map<string, EndSign | undefined>([[contentOf(first.text), undefined]]);
   const known = new Set(entriesOf(first.text));
-  const calendar = calendarReader({ today, until });
-  calendar.read(first.text);
-  let current = first;
-  const finish = (end: ListEnd["end"], reason?: string, isOpenEnded = false): List => ({
-    text: pages.map((p, i) => (i === 0 ? p.text : `## Seite ${i + 1} der Liste\n${p.text}`)).join("\n\n"),
-    details: [...new Set(pages.flatMap((p) => p.details ?? []))],
-    ended: { pages: pages.length, end, ...(reason ? { reason } : {}), ...(isOpenEnded ? { isOpenEnded } : {}) },
+
+  const finish = ({ end, reason, isOpenEnded }: Stop, pages = stands.length): List => ({
+    text: stands.map((s, i) => (i === 0 ? s.text : `## ${nameOf(i + 1)}\n${s.text}`)).join("\n\n"),
+    details: [...new Set(stands.flatMap((s) => s.page.details ?? []))],
+    ended: { pages, end, ...(reason ? { reason } : {}), ...(isOpenEnded ? { isOpenEnded } : {}) },
     more,
   });
+  const isLeftOut = () => doubtful !== undefined && !COUNTED.has(doubtful.sign);
+  /** Es geht nicht weiter: War die letzte Seite leer oder ein Archiv, bleibt offen, ob es das war */
+  const atLast = (): Stop =>
+    doubtful && isLeftOut() ? { end: "unklar", reason: `${doubtful.name}: ${doubtful.sign}` } : { end: "ende" };
 
-  for (let number = 2; ; number++) {
-    const here = `Seite ${number} der Liste`;
-    const next = current.list?.next;
-    const isLeftOut = doubtful !== undefined && !COUNTED.has(doubtful.sign);
-    const stopAt = doubtful && `Seite ${number - 1} der Liste: ${doubtful.sign}`;
-    if (next === undefined) {
-      if (current.list?.more) return finish("ohne-weg", "Es gibt weitere Seiten, der Code findet sie nicht");
-      return isLeftOut ? finish("unklar", stopAt) : finish("ende");
-    }
-    if (o.catalog.some((url) => samePage(url, next))) return finish("ende");
-    if (seen.some((url) => samePage(url, next))) return finish("unklar", `${here}: schon gelesen`);
-    if (o.maxPages !== undefined && number > o.maxPages) return finish("ende");
-    seen.push(next);
-    const page = await o.fetchPage(next, number, start);
-    if (!page.ok) {
-      more.push({ url: next, ok: false, reason: page.reason });
-      return finish(page.klasse === "gesperrt" ? "gesperrt" : "gestoert", `${here}: ${withoutQuote(page.reason)}`);
-    }
-    if (page.finalUrl && !isListPage(page.finalUrl, start, number)) {
-      more.push({ url: next, ok: false, reason: "führt woanders hin" });
-      return finish("gestoert", `${here}: führt woanders hin`);
-    }
-    more.push({ url: next, ok: true, chars: page.text.length });
-    const content = contentOf(page.text);
+  /** Nimmt eine gelesene Seite auf und sagt, ob die Liste damit zu Ende ist */
+  const take = (stand: Stand, name: string): Stop | undefined => {
+    const content = contentOf(stand.page.text);
     const isRepeated = contents.has(content);
     // Verglichen wird mit der letzten Seite, die Tage nennt
-    const previous = doubtful?.sign === "archiv" ? doubtful.page : (pages.at(-1) ?? first);
-    const entries = entriesOf(page.text);
-    const beyond = calendar.read(page.text);
+    const before = doubtful?.sign === "archiv" ? doubtful.stand : previous;
+    const entries = entriesOf(stand.own);
+    const beyond = calendar.read(stand.own);
     const sign =
-      endsList({ first: first.text, previous: previous.text, page: page.text, today }) ??
+      endsList({ first: first.text, previous: before.own, page: stand.own, today }) ??
       (beyond ? "zu spät" : undefined) ??
       // Ein Kalender nur mit Wochentagen blättert ewig weiter und wiederholt sich dabei
       (entries.every((k) => known.has(k)) ? "nichts Neues" : undefined);
     for (const k of entries) known.add(k);
     // Zwei Wochen Ferien: lauter gleiche leere Blätter, und dann geht es weiter
     const isPause = sign === "leer" && calendar.isPause() && (!isRepeated || contents.get(content) === sign);
-    if (isRepeated && !isPause) return finish("unklar", `${here}: schon gelesen`);
+    if (isRepeated && !isPause) return { end: "unklar", reason: `${name}: schon gelesen`, isRepeated };
     contents.set(content, sign);
-    if (!sign && doubtful && isLeftOut) pages.push(doubtful.page);
-    if (!sign || COUNTED.has(sign)) pages.push(page);
+    if (!sign && doubtful && isLeftOut()) stands.push(doubtful.stand);
+    if (!sign || COUNTED.has(sign)) {
+      stands.push(stand);
+      previous = stand;
+    }
     if (sign && doubtful && !(isPause && doubtful.sign === sign)) {
       const signs = [doubtful.sign, sign];
       const isCalendar = signs.includes("zu spät") && !signs.includes("archiv");
       // Hinter allem, was der Lauf braucht: ein Ende, an dem nichts unklar ist, außer das Jahr ist nur erschlossen
-      if (isCalendar && ![doubtful.beyond, beyond].includes("erschlossen")) return finish("ende", undefined, true);
-      return finish("unklar", `${stopAt}, danach ${sign}`, isCalendar);
+      if (isCalendar && ![doubtful.beyond, beyond].includes("erschlossen")) return { end: "ende", isOpenEnded: true };
+      return {
+        end: "unklar",
+        reason: `${doubtful.name}: ${doubtful.sign}, danach ${sign}`,
+        ...(isCalendar ? { isOpenEnded: true } : {}),
+      };
     }
-    doubtful = sign && { page, sign, beyond };
+    doubtful = sign && { stand, name, sign, beyond };
+    return undefined;
+  };
+
+  /**
+   * Von Seite `number - 1` an drückt der Browser. Jede Leiste der Seite ist ein eigener Durchgang mit eigenem Ende; eine
+   * endlose Terminübersicht über der Kursliste nimmt dieser weder ihre Seiten noch ihren Schutz.
+   */
+  const press = async (at: Fetched, number: number): Promise<List> => {
+    const noWay = (reason: string): Stop => ({ end: "ohne-weg", reason });
+    const isFull = (page: number) => o.maxPages !== undefined && page > o.maxPages;
+    if (!o.open || isFull(number)) return finish(noWay("Es gibt weitere Seiten, der Code findet sie nicht"));
+    const url = at.finalUrl ?? at.url;
+    const list = await o.open(url, number - 1, start);
+    if (!list.ok) return finish(noWay(withoutQuote(list.reason)));
+    let shown = list.page;
+    const standNow = (page: Fetched): Stand => {
+      const part = addedPart(shown.text, page.text);
+      return part ? { page, ...part } : standOf(page);
+    };
+    if (
+      namesMore(
+        shown.text,
+        stands.map((s) => s.text),
+      )
+    ) {
+      stands.push({ page: shown, ...(addedPart(at.text, shown.text) ?? standOf(shown)) });
+      more.push({ url, ok: true, chars: shown.text.length });
+    }
+    contents.set(contentOf(shown.text), undefined);
+    for (const k of entriesOf(shown.text)) known.add(k);
+    const base = stands.length;
+
+    const bars: Array<Stop & { pages: number }> = [];
+    let atStart = base;
+    const startBar = () => {
+      doubtful = undefined;
+      previous = standOf(shown);
+      calendar = calendarReader({ today, until });
+      calendar.read(shown.text);
+      atStart = stands.length;
+    };
+    const endBar = (stop: Stop) => {
+      const pages = stands.length - atStart;
+      bars.push(stop.isRepeated ? { end: "ende", isRepeated: true, pages } : { ...stop, pages });
+      startBar();
+    };
+    /** Seiten der Leisten mit Ende; die Länge eines endlosen Kalenders schwankt und sagt nichts */
+    const settled = (left?: string): List => {
+      const closed = bars.filter((b) => !b.isOpenEnded && b.pages > 0);
+      const isOpenEnded = closed.length === 0 && bars.some((b) => b.isOpenEnded);
+      const pages = isOpenEnded ? stands.length : base + closed.reduce((sum, b) => sum + b.pages, 0);
+      // Klappte der Klick nur auf, was schon im Text stand, ist alles gelesen
+      const isDry = stands.length === base && !bars.some((b) => b.isRepeated);
+      const reason = left ?? (isDry ? "Kein Klick brachte neue Termine" : undefined);
+      const stop = reason ? noWay(reason) : (bars.find((b) => b.end === "unklar") ?? { end: "ende" as const });
+      return finish({ end: stop.end, ...(stop.reason ? { reason: stop.reason } : {}), isOpenEnded }, pages);
+    };
+
+    startBar();
+    let isNextBar = false;
+    let hasTurned = false;
+    for (let page = number; ; ) {
+      if (isFull(page)) return finish({ end: "ende" });
+      const r = await list.turn(isNextBar);
+      isNextBar = false;
+      if (r.kind === "gesperrt" || r.kind === "gestoert") {
+        const reason = withoutQuote(r.reason);
+        more.push({ url: shown.finalUrl ?? url, ok: false, reason: r.reason });
+        // Ging es noch nie weiter, war das nie anders: kein Fall für den Wächter, außer es waren gestern mehr Seiten
+        return finish(hasTurned ? { end: r.kind, reason: `${nameOf(page)}: ${reason}` } : noWay(reason));
+      }
+      if (r.kind === "fertig") {
+        endBar(atLast());
+        return settled(r.left);
+      }
+      if (r.kind === "leiste-zu-ende") {
+        endBar(atLast());
+        continue;
+      }
+      hasTurned = true;
+      more.push({ url: r.page.finalUrl ?? r.page.url, ok: true, chars: r.page.text.length });
+      const stop = take(standNow(r.page), nameOf(page));
+      shown = r.page;
+      page++;
+      if (stop) {
+        endBar(stop);
+        isNextBar = true;
+      }
+    }
+  };
+
+  const seen = [first.url, start];
+  let current = first;
+  for (let number = 2; ; number++) {
+    const name = nameOf(number);
+    const next = current.list?.next;
+    if (next === undefined) return current.list?.more ? press(current, number) : finish(atLast());
+    if (o.catalog.some((url) => samePage(url, next))) return finish({ end: "ende" });
+    if (seen.some((url) => samePage(url, next))) return finish({ end: "unklar", reason: `${name}: schon gelesen` });
+    if (o.maxPages !== undefined && number > o.maxPages) return finish({ end: "ende" });
+    seen.push(next);
+    const page = await o.fetchPage(next, number, start);
+    if (!page.ok) {
+      more.push({ url: next, ok: false, reason: page.reason });
+      const end = page.klasse === "gesperrt" ? "gesperrt" : "gestoert";
+      return finish({ end, reason: `${name}: ${withoutQuote(page.reason)}` });
+    }
+    if (page.finalUrl && !isListPage(page.finalUrl, start, number)) {
+      more.push({ url: next, ok: false, reason: "führt woanders hin" });
+      return finish({ end: "gestoert", reason: `${name}: führt woanders hin` });
+    }
+    more.push({ url: next, ok: true, chars: page.text.length });
+    const stop = take(standOf(page), name);
+    if (stop) return finish(stop);
     current = page;
   }
 }
