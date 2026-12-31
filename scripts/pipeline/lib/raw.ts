@@ -15,6 +15,7 @@ import { categoriesOf } from "../../../src/domain/topics.ts";
 import { Added, Asked } from "./additions.ts";
 import { sameStreetAddress } from "./address.ts";
 import { LocalDateTime, SOURCES } from "./candidate.ts";
+import { FactPages, PageSearch } from "./fact-pages.ts";
 import { PACKED_KEYS, parseRanges, unpackKeys } from "./lines.ts";
 import { type ExpandWindow, expandSchedule, Schedule } from "./schedule.ts";
 
@@ -518,6 +519,10 @@ export const ProviderRaw = z
     added: z.record(OfferFields.shape.id, Added).optional(),
     /** wann zuletzt nach den Lücken eines Angebots gefragt wurde (Plan 0100, N1) */
     asked: z.record(OfferFields.shape.id, Asked).optional(),
+    /** Seiten außerhalb des Katalogs, die fehlende Angaben nennen (Plan 0100, S4); holt der Schritt „Lücken“ jede Nacht */
+    factPages: FactPages.optional(),
+    /** letzte Suche nach solchen Seiten (Plan 0100, S5) */
+    pageSearch: PageSearch.optional(),
   })
   .superRefine((r, ctx) => {
     for (const [id, u] of Object.entries(r.units))

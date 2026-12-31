@@ -33,3 +33,12 @@ Der erste Prüfsatz (127 Lücken, `f14f010c4f79`, zweimal nicht bestanden) wurde
 | 2026-12-31 | pruefung | `f2f33192f621` | haiku (high) | 2.1.358 | 0 von 218 | 95 von 117 | 0 | bestanden | 1.08 $ | 201 s |
 | 2026-12-31 | bestaetigung | `cdf67bebb921` | opus (low) | 2.1.358 | 0 von 27 | 27 von 27 | 0 | bestanden | 0.74 $ | 18 s |
 | 2026-12-31 | bestaetigung | `cdf67bebb921` | opus (low) | 2.1.358 | 0 von 27 | 27 von 27 | 0 | bestanden | 0.73 $ | 19 s |
+| 2026-12-31 | uebung | `82d810b7b719` | haiku (high) | 2.1.358 | 0 von 244 | 115 von 117 | 0 | bestanden | 1.36 $ | 87 s |
+| 2026-12-31 | uebung | `82d810b7b719` | haiku (high) | 2.1.358 | 0 von 244 | 115 von 117 | 0 | bestanden | 1.10 $ | 81 s |
+| 2026-12-31 | uebung | `dd3d42020a69` | haiku (high) | 2.1.358 | 0 von 244 | 113 von 117 | 0 | bestanden | 1.08 $ | 77 s |
+| 2026-12-31 | bestaetigung | `59e556047f61` | opus (low) | 2.1.358 | 0 von 27 | 27 von 27 | 0 | bestanden | 0.75 $ | 19 s |
+| 2026-12-31 | uebung | `f04e68d39270` | haiku (high) | 2.1.358 | 0 von 244 | 114 von 117 | 0 | bestanden | 0.94 $ | 92 s |
+| 2026-12-31 | uebung | `b117ff3a5b65` | haiku (high) | 2.1.358 | 0 von 244 | 112 von 117 | 0 | bestanden | 0.95 $ | 77 s |
+| 2026-12-31 | pruefung | `b117ff3a5b65` | haiku (high) | 2.1.358 | 0 von 218 | 98 von 117 | 0 | bestanden | 1.17 $ | 74 s |
+| 2026-12-31 | pruefung | `b117ff3a5b65` | haiku (high) | 2.1.358 | 0 von 218 | 97 von 117 | 0 | bestanden | 1.02 $ | 72 s |
+| 2026-12-31 | bestaetigung | `59e556047f61` | opus (low) | 2.1.358 | 0 von 27 | 27 von 27 | 0 | bestanden | 0.39 $ | 21 s |

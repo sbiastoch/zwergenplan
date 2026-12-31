@@ -58,6 +58,7 @@ export const CALL_STEPS = [
   "provider",
   "gaps",
   "gaps-check",
+  "gaps-pages",
 ] as const;
 
 export interface CallRecord {

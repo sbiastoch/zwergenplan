@@ -351,6 +351,8 @@ export async function refreshProvider(o: RefreshOptions): Promise<RefreshOutcome
       ...(unclearIssued > 0 ? { unclearIssued } : {}),
       ...(last?.added ? { added: last.added } : {}),
       ...(last?.asked ? { asked: last.asked } : {}),
+      ...(last?.factPages ? { factPages: last.factPages } : {}),
+      ...(last?.pageSearch ? { pageSearch: last.pageSearch } : {}),
     });
   };
   const unitList = units.map((u) => ({ id: u.id, result: results[u.id] ?? "offen", events: next[u.id]?.events ?? [] }));

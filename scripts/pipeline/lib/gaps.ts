@@ -5,6 +5,7 @@
 import { z } from "zod";
 import { type Info, isOpenInfo, knownIn } from "../../../src/domain/offer-info.ts";
 import type { Offer, OffersFile } from "../../../src/domain/schema.ts";
+import { PageSearch } from "./fact-pages.ts";
 
 /** Angaben, die eine Website nennen kann und die der Lauf ergänzen darf */
 const ASKABLE = ["price", "age", "places"] as const satisfies readonly Info[];
@@ -76,6 +77,22 @@ export const GapStep = z.object({
   ),
   /** nicht mehr drangekommen */
   waiting: z.number(),
+  /** gemerkte Seiten außerhalb des Katalogs, und wie viele davon heute fehlten */
+  factPages: z.object({ count: z.number(), failed: z.number() }).optional(),
+  /** Suche nach neuen Seiten; ihre Funde zählen in `filled` mit */
+  search: z
+    .array(
+      z.object({
+        provider: z.string(),
+        result: PageSearch.shape.result,
+        read: z.array(z.string()),
+        /** Seiten, die etwas belegen */
+        used: z.array(z.string()),
+        filled: z.number(),
+        error: z.string().optional(),
+      }),
+    )
+    .optional(),
   /** Woran der erste einzelne Aufruf scheiterte; die übrigen liefen weiter */
   trouble: z.string().optional(),
   /** Der Schritt ist gescheitert: Der Lauf baute mit den Ergänzungen der Vornacht */
@@ -112,10 +129,21 @@ export function gapsSection(now: Gaps, before?: Gaps, since = "Vornacht"): strin
 }
 
 /** Zeilen dazu im Bericht; Belegloses steht nur in `nightly.json` */
-export function gapStepLines({ asked, filled, gone, unproven, waiting, trouble, error }: GapStep): string[] {
+export function gapStepLines(step: GapStep): string[] {
+  const { asked, filled, gone, unproven, waiting, factPages, search, trouble, error } = step;
   const parts = ASKABLE.flatMap((info) => (filled[info] ? [`${LABELS[info]} ${de(filled[info])}`] : []));
   return [
     `Nachgefragt: ${de(asked)} Lücken, belegt ${parts.join(", ") || "keine"}, ohne Beleg verworfen ${de(unproven.length)}, zurückgenommen ${de(gone)}, nicht drangekommen ${de(waiting)}`,
+    ...(factPages && factPages.count > 0
+      ? [`Gemerkte Seiten geholt: ${de(factPages.count - factPages.failed)} von ${de(factPages.count)}`]
+      : []),
+    ...(search && search.length > 0
+      ? [
+          `Seiten gesucht: ${search
+            .map(({ provider, result, filled: n }) => `${provider} (${result}${n > 0 ? `, ${de(n)} Angaben` : ""})`)
+            .join(", ")}`,
+        ]
+      : []),
     ...(trouble ? [`Einzelne Aufrufe sind gescheitert, zuerst: ${trouble}`] : []),
     ...(error ? [`Die Nachfrage ist gescheitert, es gilt der Stand der Vornacht: ${error}`] : []),
   ];

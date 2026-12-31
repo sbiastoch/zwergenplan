@@ -72,7 +72,8 @@ export function effortOf(
     | "LLM_EFFORT_ADMISSION"
     | "LLM_EFFORT_APPEAL"
     | "LLM_EFFORT_GAPS"
-    | "LLM_EFFORT_GAPS_CHECK" = "LLM_EFFORT_EXTRACT",
+    | "LLM_EFFORT_GAPS_CHECK"
+    | "LLM_EFFORT_GAPS_PAGES" = "LLM_EFFORT_EXTRACT",
 ): Effort | undefined {
   const raw = env[name];
   if (!raw) return undefined;

@@ -228,7 +228,7 @@ function findingOf(
       }
     reasons.push(whole.reason);
   }
-  return no(reasons[0] ?? "kein Beleg");
+  return no([...new Set(reasons)].join("; ") || "kein Beleg");
 }
 
 type Finder = (source: { url: string; keys: string[] }, at: readonly Range[]) => GapFinding;

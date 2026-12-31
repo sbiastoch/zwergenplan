@@ -212,7 +212,7 @@ import {
   readRawDir,
   writeJson,
 } from "./io/files.ts";
-import { createGaps, GAPS_CHECK_DEFAULT, GAPS_DEFAULT } from "./io/gaps.ts";
+import { createGaps, createPageChoice, GAPS_CHECK_DEFAULT, GAPS_DEFAULT } from "./io/gaps.ts";
 import { GAP_SETS, measureChecks, measureGaps } from "./io/gaps-eval.ts";
 import { checkFaelle, createGeocoder, GeocodeFaelle, knownPlaces, recordingKey } from "./io/geocode.ts";
 import { readCurrentTimetable, writeTimetable } from "./io/gtfs.ts";
@@ -293,7 +293,7 @@ import {
 } from "./lib/report.ts";
 import { renderCrawlDelay } from "./lib/robots.ts";
 import { planFetch } from "./lib/select.ts";
-import { crawlScope } from "./lib/site-crawl.ts";
+import { crawlScope } from "./lib/site-scope.ts";
 import { measurementOf, watchFindings, watchIssue } from "./lib/watch.ts";
 
 const { positionals, values } = parseArgs({
@@ -574,7 +574,7 @@ async function nightly() {
     judge: createJudge(),
     admission: { admit: createAdmission(), appeal: createAppeal() },
     // Nachfrage zu fehlenden Angaben (Plan 0100); `LUECKEN=aus` überspringt sie
-    ...(process.env["LUECKEN"] === "aus" ? {} : { askGaps: createGaps() }),
+    ...(process.env["LUECKEN"] === "aus" ? {} : { askGaps: createGaps(), pageSearch: { choose: createPageChoice() } }),
     accepted: (providerId, heldSince) => acceptanceFor(acceptance, providerId, heldSince, date),
     ...(reread ? { reread } : {}),
     ...(values.rohseiten ? { rawPagesFile: resolve(values.rohseiten) } : {}),

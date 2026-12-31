@@ -1,9 +1,9 @@
 # ADR 0064 – Fehlende Angaben gezielt nachfragen
 
-Status: **angenommen** (2026-12-31, mit Plan 0100, Etappe 3), Nutzerfreigabe vom 2026-12-31, auch zum Mitgliedsbeitrag.
+Status: **angenommen** (2026-12-31, mit Plan 0100, Etappen 2 und 3), Nutzerfreigabe vom 2026-12-31, auch zum Mitgliedsbeitrag.
 
 - **Ändert** ADR 0049: „Ein Fehler der ersten Lesung bleibt“ gilt nicht mehr für fehlenden Preis, fehlendes Alter und fehlende Plätze.
-- **Ändert** ADR 0033, Punkt 3: `data/raw/<id>.json` schreibt neben `refreshProvider` auch der Schritt „Lücken“ (`added`, `asked`).
+- **Ändert** ADR 0033, Punkt 3: `data/raw/<id>.json` schreibt neben `refreshProvider` auch der Schritt „Lücken“ (`added`, `asked`, `factPages`, `pageSearch`).
 - **Ändert** ADR 0046, Punkt 5: Eine zurückgenommene Ergänzung kommt nicht aus dem Vorstand zurück.
 
 ## Kontext
@@ -17,8 +17,9 @@ Bei vielen Angeboten fehlte eine Angabe, die auf der Seite stand. Der Leser erfa
 3. **Ergänztes steht neben der Lesung,** in `added` je Angebots-ID, mit Prüfsummen der Belegzeilen statt fremdem Text. Gelesenes geht immer vor. Der Build setzt Ergänztes erst nach der Vergabe der IDs ein, und ein ergänztes Alter zählt beim Zuordnen nicht mit. **Keine ID hängt daran:** Auch was der Schritt heute streicht, zählt beim Zuordnen noch als ergänzt, denn Vorstand und Ruhe tragen es (`matchAdded`).
 4. **Jede Nacht prüft Code, ob die Belegzeilen noch dastehen.** Fehlt eine oder seit 14 Tagen ihre ganze Seite, wird noch in derselben Nacht wieder gefragt. Nennt die Seite die Angabe nicht mehr, verschwindet sie. Lässt sich die neue Antwort nur nicht belegen, bleibt die alte und wird in der nächsten Nacht wieder geprüft; nach der dritten Nacht geht sie. Ein Platzstand gilt nur mit dem Beleg von heute; fällt die Seite des Angebots aus, bleibt er wie ein gelesener mit altem Prüfdatum stehen. Preis und Alter werden nach 56 Tagen von selbst neu bestätigt, mit `neu_lesen` sofort: Sonst bliebe eine falsche Angabe, solange ihre Zeile dasteht.
 5. **Ohne Antwort wird nach 28 Tagen wieder gefragt,** bei geändertem Text frühestens nach 7. Die Fristen laufen je Angabe.
-6. **Ein Mitgliedsbeitrag gilt als Preis, wenn es keinen eigenen gibt,** und ist gekennzeichnet (`membershipFee`): Sternchen auf der Kachel, Erklärung im Detail, ausgeschrieben in Kalender und Vorschau. Das Kennzeichen setzt nur die Nachfrage, nie der Leser.
-7. **Der Schritt darf den Lauf nicht kippen.** Bei einem Fehler, am Zeitende und an der eigenen Bremse gilt der Stand der Vornacht. `LUECKEN=aus` schaltet ihn ab: Preis und Alter bleiben, ergänzte Plätze werden wieder unbekannt.
+6. **Ein Mitgliedsbeitrag gilt als Preis, wenn es keinen eigenen gibt,** und ist gekennzeichnet (`membershipFee`): Sternchen auf der Kachel, Erklärung im Detail, ausgeschrieben in Kalender und Vorschau. Muss auch ein Elternteil beitreten, stehen beide Beträge da; der Kinderbeitrag allein wäre zu wenig. Das Kennzeichen setzt nur die Nachfrage, nie der Leser.
+7. **Fehlt danach noch etwas, sucht der Lauf nach Seiten, die es nennen,** je Nacht bei höchstens fünf Anbietern. Opus mit `low` wählt aus den Links der Website, zweimal bis zu sechs; der Code nimmt nur Adressen aus der Liste und aus dem Bereich des Anbieters. Dieselbe Nachfrage samt Bestätigung liest sie. Eine Seite, die etwas belegt, merkt sich der Zustand (`factPages`) und holt sie jede Nacht. Der Leser sieht sie nie, sonst entstünden aus Preislisten neue Angebote. In den Katalog kommen sie nicht: Dort stehen Seiten mit Terminen.
+8. **Der Schritt darf den Lauf nicht kippen.** Bei einem Fehler, am Zeitende und an der eigenen Bremse gilt der Stand der Vornacht. `LUECKEN=aus` schaltet ihn ab: Preis und Alter bleiben, ergänzte Plätze werden wieder unbekannt.
 
 ## Messung
 
@@ -35,4 +36,4 @@ Was fehlt, lehnt fast immer der Code ab, nicht das Modell: Die genannten Zeilen 
 ## Folgen
 
 - `data/raw` ist streng geprüft, alter Code lehnt die neuen Felder ab. Zurück geht es nur mit einem neuen Commit (Plan 0100, „Rückweg“).
-- Nachfrage und Bestätigung kosten eigenes Nutzungsfenster (`GAPS_BRAKES`, `GAPS_CHECK_BRAKES`), nach der ersten Nacht nur noch für Neues und Geändertes.
+- Nachfrage und Bestätigung kosten eigenes Nutzungsfenster (`GAPS_BRAKES`, `GAPS_CHECK_BRAKES`, `GAPS_PAGES_BRAKES`), nach der ersten Nacht nur noch für Neues und Geändertes.

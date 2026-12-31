@@ -72,6 +72,8 @@ export const PAID_BY_INSURANCE = "von der Krankenkasse bezahlt";
 /** „Keine Mitgliedschaft nötig“ */
 const NO_MEMBERSHIP = /(?<!\p{L})(?:kein|unabhängig\s+von)\p{L}*\s+(?:\p{L}+\s+)?(?:vereins)?mitgliedschaft\p{L}*/giu;
 const MEMBER = /mitglied|vereinsbeitr|beitragsordnung/iu;
+/** „Unsere Beiträge“ oder „Aufnahmeantrag“ über der Seite: Ob es die des Vereins sind, sagt die Seite als Ganzes */
+const FEE_PAGE = /(?<!\p{L})(?:beitr(?:ag|äge)|aufnahmeantrag|beitrittserklärung)/iu;
 /** Beiträge ohne Mitgliedschaft */
 const OWN_FEE = /(?:unkosten|kosten|kurs|teilnahme|teilnehmer|zusatz)(?:beitr|gebühr)/iu;
 /** „Eine eigene Kursgebühr fällt nicht an“ */
@@ -153,7 +155,7 @@ function membershipOf(
       return false;
     return forMembers.length > 0 || !clauses.some((c) => c.label === "mitglieder" && c.money.size > 0);
   }
-  return MEMBER.test(p.head) ? undefined : false;
+  return MEMBER.test(p.head) || FEE_PAGE.test(p.head) ? undefined : false;
 }
 
 /** „45,-“ und „12,50“ stehen auf Seiten ohne Eurozeichen; dass es ein Preis ist, müssen die Zeilen sagen */
@@ -162,12 +164,22 @@ const inEuro = (price: string): string => {
   return /^\d+(?:[.,]\d{2})?$/u.test(plain) ? `${plain} €` : plain;
 };
 
+/** „Unsere Beiträge ab 01.01.2027“, „gültig ab …“: Das Datum gilt der Liste, nicht einem Termin */
+const VALIDITY =
+  /gültig|(?<!\p{L})stand(?!\p{L})|(?<!\p{L})(?:beitr(?:ag|äge)|beitragsordnung|preis|gebühren|tarif)\p{L}*\s+(?:ab|seit)(?!\p{L})/iu;
+function withoutValidity(lines: readonly string[]): readonly string[] {
+  const isValidity = (l: string) =>
+    VALIDITY.test(l) && !/€|euro?(?!\p{L})|\d,[-–—]/iu.test(l) && !/\d{1,2}[:.]\d{2}\s*uhr/iu.test(l);
+  const rest = lines.filter((l) => !isValidity(l));
+  return rest.length > 0 ? rest : lines;
+}
+
 export function provePrice(
   offer: Offer,
   answer: { price: string; membershipFee: boolean },
   p: Proof,
 ): Proven<NonNullable<Added["price"]>["value"]> {
-  const other = foreignReason(offer, p);
+  const other = foreignReason(offer, { ...p, lines: withoutValidity(p.lines) });
   if (other) return no(other);
   const price = withoutContacts(inEuro(answer.price.replace(/\s+/gu, " ").trim()));
   if (price.length > MAX_PRICE) return no("Preis zu lang");

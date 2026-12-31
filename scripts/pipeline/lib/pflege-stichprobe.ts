@@ -14,17 +14,8 @@ import { seededRandom } from "./eval-discover.ts";
 import { type AnhaengenFile, comparisonRaws, type PflegeLauf, simulateNight, withCandidate } from "./pflege.ts";
 import type { ProviderRaw } from "./raw.ts";
 import { sameCoreTitle, similarTitle } from "./similar.ts";
-import {
-  type CrawlFetch,
-  crawlScope,
-  iframeLinks,
-  inScope,
-  isPlatform,
-  neverCandidate,
-  PFLEGE_CRAWL,
-  pagingOrForm,
-  toddlerRef,
-} from "./site-crawl.ts";
+import { type CrawlFetch, iframeLinks, neverCandidate, PFLEGE_CRAWL, pagingOrForm, toddlerRef } from "./site-crawl.ts";
+import { crawlScope, inScope, isPlatform } from "./site-scope.ts";
 import { unitIdOf, unitsOf } from "./units.ts";
 import { normalizeUrl } from "./url.ts";
 

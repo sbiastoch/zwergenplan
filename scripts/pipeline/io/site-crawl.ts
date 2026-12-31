@@ -5,7 +5,8 @@
  */
 import { botWall, reasonOf } from "../lib/fetch.ts";
 import { extractPage, type FetchedPage, type PageExtract } from "../lib/html-extract.ts";
-import { type CrawlFetch, type CrawlScope, kindOf, SEITENFINDER_MAX_DELAY_S, wantsBrowser } from "../lib/site-crawl.ts";
+import { type CrawlFetch, kindOf, wantsBrowser } from "../lib/site-crawl.ts";
+import { type CrawlScope, SEITENFINDER_MAX_DELAY_S } from "../lib/site-scope.ts";
 import { hostOf } from "../lib/url.ts";
 import type { BrowserSession } from "./browser.ts";
 import { type Clock, realClock } from "./clock.ts";

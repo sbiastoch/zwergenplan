@@ -24,6 +24,7 @@ import {
   costJsonl,
   GAPS_BRAKES,
   GAPS_CHECK_BRAKES,
+  GAPS_PAGES_BRAKES,
   GATE_RESERVE_MIN,
   JUDGE_BUDGET_MIN,
   judgeBrakeHit,
@@ -39,6 +40,7 @@ import { rereadUnits } from "../lib/id-gate.ts";
 import type { Judge } from "../lib/judge.ts";
 import { sessionJumps } from "../lib/jumps.ts";
 import { goneOutside } from "../lib/moves.ts";
+import { SEARCH_UNIT } from "../lib/page-search.ts";
 import { type ProviderRaw, rawsOf } from "../lib/raw.ts";
 import { isOfToday } from "../lib/refresh.ts";
 import { changedProviders, type NightlyReport, type ProviderState } from "../lib/report.ts";
@@ -48,6 +50,7 @@ import { recheckLimit } from "../lib/verdicts.ts";
 import type { Admit, Appeal } from "./admission.ts";
 import { runAdmissions } from "./admission-step.ts";
 import { type DetailFetch, detailFetcher } from "./detail-fetcher.ts";
+import { type FactFetcher, factFetcher, type KeepFact } from "./fact-pages.ts";
 import type { fetchInputs } from "./fetch-inputs.ts";
 import {
   readCatalog,
@@ -63,7 +66,7 @@ import {
   writeRaw,
   writeResting,
 } from "./files.ts";
-import type { AskGaps } from "./gaps.ts";
+import type { AskGaps, ChoosePages } from "./gaps.ts";
 import { runGaps } from "./gaps-step.ts";
 import { type Geocoder, type GeocoderOptions, knownPlaces, lookUpIn } from "./geocode.ts";
 import { type FreeDaysLoader, freeDaysIn } from "./holidays.ts";
@@ -120,6 +123,8 @@ export interface NightlyOptions {
   admission?: { admit: Admit; appeal: Appeal };
   /** Fragt nach, was Angeboten fehlt (Plan 0100, Etappe 3); ohne bleibt es bei dem, was schon ergänzt ist */
   askGaps?: AskGaps;
+  /** Suche nach Seiten mit fehlenden Angaben (Plan 0100, Etappe 2); nur zusammen mit `askGaps` */
+  pageSearch?: { choose: ChoosePages; fetcher?: FactFetcher };
   /** Eintrag in `data/id-hinnehmen.yaml` für Anbieter und Beginn des Haltens; ohne: nichts hingenommen */
   accepted?: (providerId: string, heldSince: string) => { grund: string } | undefined;
   /** Datei für das verschlüsselte Archiv der abgerufenen Seiten (Plan 0066, E3); ohne: nichts gesammelt */
@@ -396,6 +401,8 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
     if (!askGaps) return {};
     const { signal, inTime } = untilMin(o.budgetMin);
     const own: CallRecord[] = [];
+    const facts = o.pageSearch && { choose: o.pageSearch.choose, fetcher: o.pageSearch.fetcher ?? factFetcher() };
+    const archived = kept.length;
     try {
       const r = await runGaps({
         raws,
@@ -409,6 +416,16 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
         isCurrent: (id, unit) => isOfToday(read[id]?.[unit]) && units[id]?.[unit] !== "gehalten",
         isUnseen: (id, unit, event) => isUnseen(event, details[id]?.[unit]),
         reread,
+        ...(facts
+          ? {
+              facts: {
+                ...facts,
+                all,
+                keep: (provider: string, page: Parameters<KeepFact>[0]) =>
+                  kept.push({ provider, unit: SEARCH_UNIT, ...page }),
+              },
+            }
+          : {}),
         ask: async (input, options) => {
           const answer = await askGaps(input, options);
           own.push(...answer.calls);
@@ -416,8 +433,14 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
         },
         signal,
         mayAsk: (made) =>
-          inTime() && !stepBrakeHit("gaps", made, GAPS_BRAKES) && !stepBrakeHit("gaps-check", made, GAPS_CHECK_BRAKES),
+          inTime() &&
+          !stepBrakeHit("gaps", made, GAPS_BRAKES) &&
+          !stepBrakeHit("gaps-check", made, GAPS_CHECK_BRAKES) &&
+          !stepBrakeHit("gaps-pages", made, GAPS_PAGES_BRAKES),
       });
+      writeJson(join(inputDir, "luecken.json"), r.factTexts);
+      // Vollständig, auch mit der Wahl der Seiten; scheitert der Schritt, zählen die Nachfragen bis dahin
+      own.splice(0, own.length, ...r.calls);
       gapStep = r.report;
       for (const [id, raw] of Object.entries(r.raws)) writeRaw(outDir, id, raw);
       return r.raws;
@@ -426,6 +449,8 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
       return {};
     } finally {
       calls.push(...own);
+      await facts?.fetcher.close();
+      if (kept.length > archived) rawPages = archive();
     }
   };
   const { removed, build, gaps } = await buildFromRaw({

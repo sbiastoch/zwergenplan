@@ -1,7 +1,7 @@
 /**
  * Schritt „Lücken“ des Nachtlaufs (Plan 0100, Etappe 3; ADR 0064), nach dem ID-Gate und vor dem Build: Er prüft die
- * Belege der Ergänzungen an den Seiten von heute, fragt nach, was fehlt, und merkt sich, was belegt ist. Schreiben tut
- * der Nachtlauf. Angebote ändert der Schritt nie.
+ * Belege der Ergänzungen an den Seiten von heute, fragt nach, was fehlt, sucht nach Seiten, die es nennen
+ * (`page-search-step.ts`), und merkt sich, was belegt ist. Schreiben tut der Nachtlauf. Angebote ändert der Schritt nie.
  */
 import { type MergedAnbieter, withFoundVenues } from "../../../src/domain/found-venues.ts";
 import type { Offer, Provider } from "../../../src/domain/schema.ts";
@@ -18,8 +18,11 @@ import {
 import { placeText, termineHints } from "../lib/admission-input.ts";
 import { type buildFromState, nightlyWindow } from "../lib/build-offers.ts";
 import type { CallRecord } from "../lib/extract.ts";
-import { type FetchedProvider, type FetchedUnit, runLimited } from "../lib/fetch.ts";
+import { type FactPage, keptPages, MAX_PAGES, type PageSearch } from "../lib/fact-pages.ts";
+import { type FactTexts, type FetchedProvider, type FetchedUnit, runLimited } from "../lib/fetch.ts";
 import {
+  type GapAnswer,
+  type GapAsk,
   type GapFinding,
   type GapInput,
   type GapResult,
@@ -33,6 +36,7 @@ import { ProviderRaw, type RawEvent, venuesFrom } from "../lib/raw.ts";
 import { carries, type VerdictWindow } from "../lib/verdicts.ts";
 import { asRead } from "../lib/wording.ts";
 import type { AskGaps } from "./gaps.ts";
+import { type FactSource, factLines, loadFactPages, type SearchTarget, searchFactPages } from "./page-search-step.ts";
 
 type Built = ReturnType<typeof buildFromState>;
 
@@ -53,6 +57,8 @@ export interface GapsStepOptions {
   /** Fehlt heute gerade die eigene Seite dieses Angebots? */
   isUnseen: (provider: string, unit: string, event: RawEvent) => boolean;
   ask: AskGaps;
+  /** Seiten außerhalb des Katalogs (Plan 0100, Etappe 2); ohne sie fragt der Schritt nur zu den gelesenen */
+  facts?: FactSource;
   signal: AbortSignal;
   mayAsk: (calls: readonly CallRecord[]) => boolean;
 }
@@ -62,6 +68,8 @@ export interface GapsStepResult {
   raws: Record<string, ProviderRaw>;
   calls: CallRecord[];
   report: GapStep;
+  /** Text der Seiten außerhalb des Katalogs, auf denen heute etwas steht, für die Güteprüfung */
+  factTexts: FactTexts;
 }
 
 const CONCURRENCY = 3;
@@ -70,15 +78,24 @@ const MAX_TRIES = 3;
 
 const linesOfUnit = (u: FetchedUnit) => ({ text: sourceLines(u.text), more: sourceLines(u.detailText ?? "") });
 
-/** Ergänzungen und Fragen eines Anbieters; leere Verzeichnisse stehen nicht in der Datei */
-function withGaps(raw: ProviderRaw, added: Record<string, Added>, asked: Record<string, Asked>): ProviderRaw {
-  const { added: _a, asked: _q, ...rest } = raw;
+/** Was der Schritt an einem Anbieter ändert; Leeres steht nicht in der Datei */
+function withGaps(
+  raw: ProviderRaw,
+  added: Record<string, Added>,
+  asked: Record<string, Asked>,
+  { factPages, pageSearch }: { factPages: FactPage[]; pageSearch: PageSearch | undefined },
+): ProviderRaw {
+  const { added: _a, asked: _q, factPages: _f, pageSearch: _s, ...rest } = raw;
   return {
     ...rest,
     ...(Object.keys(added).length > 0 ? { added } : {}),
     ...(Object.keys(asked).length > 0 ? { asked } : {}),
+    ...(factPages.length > 0 ? { factPages } : {}),
+    ...(pageSearch ? { pageSearch } : {}),
   };
 }
+
+const withoutText = ({ text: _, ...page }: FactPage & { text?: string }): FactPage => page;
 
 /** Was eine Antwort an den Ergänzungen eines Angebots ändert */
 function applied(added: Added, info: AddedInfo, finding: GapFinding, o: { today: string; now: string }): Added {
@@ -113,11 +130,25 @@ export async function runGaps(o: GapsStepOptions): Promise<GapsStepResult> {
   const calls: CallRecord[] = [];
   const sources = new Map<string, Map<string, { text: SourceLine[]; more: SourceLine[]; unit: FetchedUnit }>>();
   const pages = new Map<string, Pages>();
+  const facts = o.facts
+    ? await loadFactPages({ raws: o.raws, inputs: o.inputs, source: o.facts, signal: o.signal })
+    : new Map<string, never>();
+  /** Zeilen der gemerkten Seiten: Die Nachfrage liest sie mit, der Leser nie */
+  const extra = new Map<string, SourceLine[]>();
+  for (const [id, list] of facts)
+    extra.set(
+      id,
+      list.flatMap(({ page, result }) => (result.ok ? factLines({ ...result, url: page.url }) : [])),
+    );
+  const known = [...facts.values()].flat();
+  if (known.length > 0)
+    report.factPages = { count: known.length, failed: known.filter(({ result }) => !result.ok).length };
   for (const [id, input] of Object.entries(o.inputs)) {
     const units = input.units.filter((u) => u.status === "ok");
     const own = new Map(units.map((unit) => [unit.id, { ...linesOfUnit(unit), unit }]));
     sources.set(id, own);
-    pages.set(id, pagesIn([...[...own.values()].map((s) => s.text), ...[...own.values()].map((s) => s.more)]));
+    const texts = [...own.values()];
+    pages.set(id, pagesIn([...texts.map((s) => s.text), ...texts.map((s) => s.more), extra.get(id) ?? []]));
   }
 
   // 1. Stehen die Belege noch da?
@@ -142,7 +173,7 @@ export async function runGaps(o: GapsStepOptions): Promise<GapsStepResult> {
   // 2. Vorläufiger Build: Erst er sagt, welche ID welches Angebot hat und was ihm fehlt
   const built = o.build(checked);
   const offers = built.file?.offers;
-  if (!offers) return { raws: {}, calls, report };
+  if (!offers) return { raws: {}, calls, report, factTexts: {} };
   const present = new Set([...offers.map((x) => x.id), ...(built.resting?.entries ?? []).map((e) => e.id)]);
   const merged = withFoundVenues(o.catalog, venuesFrom(checked));
   const places = new Map(
@@ -151,13 +182,17 @@ export async function runGaps(o: GapsStepOptions): Promise<GapsStepResult> {
   const window: VerdictWindow = { from: today, to: nightlyWindow(today).horizon.to, freeDays: o.freeDays };
 
   // 3. Fragen je Einheit
+  /** alle offenen Lücken je Anbieter, auch die, nach denen heute niemand fragt: Danach richtet sich die Suche */
+  const open = new Map<string, { hints: readonly string[]; asks: GapAsk[] }>();
   const questionFor = (provider: MergedAnbieter, unitId: string, list: readonly Offer[], raw: ProviderRaw) => {
     const source = sources.get(provider.id)?.get(unitId);
     const state = raw.units[unitId];
     if (!source || !state || !o.isCurrent(provider.id, unitId)) return undefined;
     const view = currentView(provider.id, unitId, state, source.unit.text, today);
     if (!view) return undefined;
-    const key = gapTextKey([...source.text, ...source.more].map((l) => l.text));
+    const more = [...source.more, ...(extra.get(provider.id) ?? [])];
+    const key = gapTextKey([...source.text, ...more].map((l) => l.text));
+    const missing: GapCandidate[] = [];
     const candidates = list.flatMap((offer): GapCandidate[] => {
       const shown = asRead(offer);
       const events = view.events.filter((e, i) => view.at[i] && carries(e, shown, window));
@@ -165,23 +200,28 @@ export async function runGaps(o: GapsStepOptions): Promise<GapsStepResult> {
       const own = (["price", "age"] as const).filter((info) => events.every((e) => e[info] !== undefined));
       read.set(offer.id, new Set(own));
       const forced = (again.get(offer.id) ?? []).filter((info) => info === "places" || !own.includes(info));
-      const open = openInfos(offer).filter((info) => isDue(raw.asked?.[offer.id]?.[info], key, today));
+      const allOpen = openInfos(offer);
+      if (allOpen.length > 0) missing.push({ offer: shown, infos: allOpen });
+      const open = allOpen.filter((info) => isDue(raw.asked?.[offer.id]?.[info], key, today));
       const infos = ADDED_INFOS.filter((info) => open.includes(info) || forced.includes(info));
       return infos.length > 0 ? [{ offer: shown, infos }] : [];
     });
-    if (candidates.length === 0) return undefined;
     const own = offers.filter((x) => x.providerId === provider.id).map(asRead);
     const { how } = provider.availability;
+    const hints = [...termineHints(provider), ...(how ? [`Plätze: ${how}`] : [])];
+    const asksFor = (list: readonly GapCandidate[]) => gapAsks({ candidates: list, offers: own, view, places, window });
+    open.set(provider.id, { hints, asks: [...(open.get(provider.id)?.asks ?? []), ...asksFor(missing)] });
+    if (candidates.length === 0) return undefined;
     const input: GapInput = {
       providerId: provider.id,
       unit: unitId,
       provider: provider.name,
       today,
-      hints: [...termineHints(provider), ...(how ? [`Plätze: ${how}`] : [])],
+      hints,
       text: source.text,
       layout: { pageUrls: source.unit.pages.map((p) => p.url), candidates: source.unit.candidates.length },
-      more: source.more,
-      asks: gapAsks({ candidates, offers: own, view, places, window }),
+      more,
+      asks: asksFor(candidates),
     };
     const isForced = candidates.some(({ offer }) => again.has(offer.id));
     const isNew = candidates.some(({ offer, infos }) => infos.some((info) => !raw.asked?.[offer.id]?.[info]));
@@ -212,6 +252,14 @@ export async function runGaps(o: GapsStepOptions): Promise<GapsStepResult> {
     ]),
   );
   let isStopped = false;
+  const stop = (reason: "auth" | "limit") => {
+    isStopped = true;
+    report.trouble ??= reason === "limit" ? "Nutzungslimit erreicht" : "Anmeldung ungültig";
+  };
+  const reject = (provider: string, { offerId: id, info }: Pick<GapAnswer, "offerId" | "info">, reason: string) => {
+    const title = offers?.find((x) => x.id === id)?.title ?? id;
+    report.unproven.push({ provider, id, title, info, reason });
+  };
   const mayCall = (own: readonly CallRecord[]) => !isStopped && !o.signal.aborted && o.mayAsk([...calls, ...own]);
   await runLimited(
     work,
@@ -228,10 +276,7 @@ export async function runGaps(o: GapsStepOptions): Promise<GapsStepResult> {
         .ask(input, { pages: pages.get(providerId) ?? new Map(), signal: o.signal, mayCall })
         .catch((e: Error): GapResult => ({ answers: [], calls: [], error: e.message }));
       calls.push(...r.calls);
-      if (r.abort) {
-        isStopped = true;
-        report.trouble ??= r.abort === "limit" ? "Nutzungslimit erreicht" : "Anmeldung ungültig";
-      }
+      if (r.abort) stop(r.abort);
       // Ein Aufruf, den das Zeitende abbricht, ist keine Störung
       if (r.error !== undefined && !o.signal.aborted) report.trouble ??= r.error;
       const answers = r.answers.filter((a) => wanted.has(`${a.offerId} ${a.info}`));
@@ -250,15 +295,54 @@ export async function runGaps(o: GapsStepOptions): Promise<GapsStepResult> {
         asked[providerId] = { ...asked[providerId], [offerId]: { ...own, [info]: once } };
         if (finding.kind === "belegt") report.filled[info] = (report.filled[info] ?? 0) + 1;
         else if (before[info] && !before[info].gone && !isKept) report.gone++;
-        if (finding.kind === "unbelegt") {
-          const title = offers.find((x) => x.id === offerId)?.title ?? offerId;
-          report.unproven.push({ provider: providerId, id: offerId, title, info, reason: finding.reason });
-        }
+        if (finding.kind === "unbelegt") reject(providerId, { offerId, info }, finding.reason);
       }
     },
   );
 
-  // 5. Was zu keinem Angebot mehr gehört, geht
+  // 5. Wo noch etwas fehlt, nach Seiten suchen, die es nennen
+  const newPages = new Map<string, Array<FactPage & { text: string }>>();
+  const pagesOf = (id: string) => [...(checked[id]?.factPages ?? []), ...(newPages.get(id) ?? [])];
+  let searched: ReadonlyMap<string, PageSearch> = new Map();
+  if (o.facts) {
+    const source = o.facts;
+    const targets = merged.flatMap((provider): SearchTarget[] => {
+      const own = open.get(provider.id);
+      if (provider.role !== "anbieter" || !own || provider.coveredBy || provider.skipCrawl) return [];
+      // Eine Störung heute verfälschte, was fehlt
+      if (o.inputs[provider.id]?.units.some((u) => u.status === "fehler")) return [];
+      const last = checked[provider.id]?.pageSearch;
+      return [{ provider, ...own, pages: pages.get(provider.id) ?? new Map(), last }];
+    });
+    const r = await searchFactPages({
+      targets,
+      today,
+      source,
+      signal: o.signal,
+      mayCall,
+      ask: (input, own, mayAsk) => o.ask(input, { pages: own, signal: o.signal, mayCall: mayAsk }),
+      addedTo: (id, offerId) => added[id]?.[offerId],
+      accept: (id, { offerId, info, finding }, page) => {
+        const list = pagesOf(id);
+        if (!list.some((p) => p.url === page.url)) {
+          if (list.length >= MAX_PAGES) return false;
+          const { url, kind, render, text } = page;
+          const fact = { url, kind, ...(render ? { render } : {}), since: today, used: today, text };
+          newPages.set(id, [...(newPages.get(id) ?? []), fact]);
+        }
+        added[id] = { ...added[id], [offerId]: applied(added[id]?.[offerId] ?? {}, info, finding, at) };
+        report.filled[info] = (report.filled[info] ?? 0) + 1;
+        return true;
+      },
+      reject,
+      stop,
+    });
+    calls.push(...r.calls);
+    searched = r.searched;
+    if (r.report.length > 0) report.search = r.report;
+  }
+
+  // 6. Was zu keinem Angebot mehr gehört, geht
   const isPresent = ([id]: [string, unknown]) => present.has(id);
   // Nennt der Leser die Angabe selbst, geht die Ergänzung: Ließe er sie später einmal weg, überschriebe die alte sonst
   // das Gelesene, und ein gelesenes Alter zählte beim Abgleich der IDs nicht (`withoutAddedAge`)
@@ -272,19 +356,38 @@ export async function runGaps(o: GapsStepOptions): Promise<GapsStepResult> {
     };
     return Object.keys(kept).length > 0 ? [[id, kept]] : [];
   };
+  const factTexts: FactTexts = {};
   const raws = Object.fromEntries(
     Object.entries(checked).flatMap(([id, raw]) => {
-      const next = withGaps(
-        raw,
-        Object.fromEntries(
-          Object.entries(added[id] ?? {})
-            .filter(isPresent)
-            .flatMap(withoutRead),
-        ),
-        Object.fromEntries(Object.entries(asked[id] ?? {}).filter(isPresent)),
+      const own = Object.fromEntries(
+        Object.entries(added[id] ?? {})
+          .filter(isPresent)
+          .flatMap(withoutRead),
       );
+      const list = pagesOf(id);
+      const loaded = facts.get(id) ?? [];
+      const failed = new Map(
+        loaded.flatMap(({ page, result }) =>
+          result.ok ? [] : [[page.url, { isGone: result.klasse !== "voruebergehend" }] as const],
+        ),
+      );
+      const live = Object.values(own).flatMap((entry) => ADDED_INFOS.flatMap((info) => entry[info] ?? []));
+      const used = new Set(live.flatMap((entry) => (entry.gone ? [] : [entry.url])));
+      // Ohne Abruf heute sagt der Lauf über die Seiten nichts
+      const factPages = o.facts && o.inputs[id] ? keptPages(list.map(withoutText), { failed, used, today }) : [...list];
+      // Fiel eine Seite weg, darf sofort wieder gesucht werden
+      const pageSearch = searched.get(id) ?? (factPages.length < list.length ? undefined : raw.pageSearch);
+      const texts = [
+        ...loaded.flatMap(({ page, result }) => (result.ok ? [{ url: page.url, text: result.text }] : [])),
+        ...(newPages.get(id) ?? []).map(({ url, text }) => ({ url, text })),
+      ];
+      if (texts.length > 0) factTexts[id] = texts;
+      const next = withGaps(raw, own, Object.fromEntries(Object.entries(asked[id] ?? {}).filter(isPresent)), {
+        factPages: factPages.map(withoutText),
+        pageSearch,
+      });
       return JSON.stringify(next) === JSON.stringify(o.raws[id]) ? [] : [[id, ProviderRaw.parse(next)] as const];
     }),
   );
-  return { raws, calls, report };
+  return { raws, calls, report, factTexts };
 }

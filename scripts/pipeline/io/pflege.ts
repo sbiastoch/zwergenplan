@@ -55,17 +55,15 @@ import {
   type Candidate,
   type CrawlFetch,
   type CrawlResult,
-  type CrawlScope,
   candidatesOf,
   classifyPages,
   costOf,
-  crawlScope,
   exploreSite,
   kindOf,
   PFLEGE_CRAWL,
   pageSignals,
-  umbrellaHosts,
 } from "../lib/site-crawl.ts";
+import { type CrawlScope, crawlScope, umbrellaHosts } from "../lib/site-scope.ts";
 import { PART_MAX_CHARS, splitInput } from "../lib/split.ts";
 import { adoptedOn, unitIdOf } from "../lib/units.ts";
 import { canonicalUrl } from "../lib/url.ts";

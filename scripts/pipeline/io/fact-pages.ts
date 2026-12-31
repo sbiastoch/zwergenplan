@@ -1,0 +1,87 @@
+/**
+ * Abruf der gefundenen Seiten und der Suche danach (Plan 0100, S2 und S4): wie jede Terminseite über `fetchOutcome`, damit
+ * der Text in jeder Nacht gleich entsteht und Belegzeilen wiederzufinden sind.
+ */
+import type { FactPage } from "../lib/fact-pages.ts";
+import { reasonOf } from "../lib/fetch.ts";
+import { extractPage } from "../lib/html-extract.ts";
+import type { FactFetch } from "../lib/page-search.ts";
+import type { PageTask } from "../lib/select.ts";
+import { SEITENFINDER_MAX_DELAY_S } from "../lib/site-scope.ts";
+import type { BrowserSession } from "./browser.ts";
+import { type Clock, realClock } from "./clock.ts";
+import type { fetchOutcome } from "./fetch-inputs.ts";
+import type { RawPage } from "./raw-pages.ts";
+
+/** Pause vor jedem Abruf der Suche: Sie holt mehrere Seiten eines Hosts nacheinander */
+const GAP_MS = 1000;
+const LIMITS = { timeoutMs: 20_000, retries: 1 };
+
+/** Bekommt jede Antwort für das Archiv der Rohseiten */
+export type KeepFact = (page: Omit<RawPage, "provider" | "unit">) => void;
+
+export interface FactFetcher {
+  /** eine gemerkte Seite */
+  known: (page: Pick<FactPage, "url" | "kind" | "render">, keep: KeepFact) => Promise<FactFetch>;
+  /** eine Adresse der Suche; ob sie ein PDF ist oder den Browser braucht, zeigt sich erst beim Abruf */
+  found: (url: string, keep: KeepFact) => Promise<FactFetch>;
+  close: () => Promise<void>;
+}
+
+interface Deps {
+  open: () => Promise<BrowserSession>;
+  fetch: typeof fetchOutcome;
+  /** Abstand des Hosts in ms; wirft, wenn robots.txt sperrt */
+  delayOf: (url: string) => Promise<number | undefined>;
+  clock: Clock;
+}
+
+export function factFetcher(deps: Partial<Deps> = {}): FactFetcher {
+  const open = deps.open ?? (async () => (await import("./browser.ts")).browserSession());
+  const clock = deps.clock ?? realClock;
+  let session: Promise<BrowserSession> | undefined;
+  // Der Browser startet erst mit der ersten Seite, die ohne ihn leer bleibt
+  const browser = {
+    render: async (...args: Parameters<BrowserSession["render"]>) => {
+      session ??= open();
+      return (await session).render(...args);
+    },
+  };
+  const load = async (task: Pick<PageTask, "url" | "kind" | "render">, keep: KeepFact): Promise<FactFetch> => {
+    const fetch = deps.fetch ?? (await import("./fetch-inputs.ts")).fetchOutcome;
+    let links: Extract<FactFetch, { ok: true }>["links"] = [];
+    let isRendered = task.render === "browser";
+    let isPdf = false;
+    const r = await fetch({ ...task, limits: LIMITS }, browser, ({ art, status, finalUrl, body }) => {
+      keep({ url: task.url, art: art ?? task.render ?? task.kind, status, finalUrl, body });
+      isRendered ||= art === "browser";
+      if (typeof body !== "string") return;
+      isPdf = body.startsWith("%PDF-");
+      if (!isPdf) links = extractPage(body, finalUrl).links;
+    });
+    // Ein PDF ohne `.pdf` in der Adresse
+    if (isPdf && task.kind === "html") return load({ url: task.url, kind: "pdf" }, keep);
+    if (!r.ok) return { ok: false, url: task.url, reason: r.reason, klasse: r.klasse };
+    const kind = task.kind === "pdf" ? "pdf" : "html";
+    const render = isRendered ? { render: "browser" as const } : {};
+    return { ok: true, url: r.finalUrl ?? task.url, kind, ...render, text: r.text, links };
+  };
+  return {
+    known: load,
+    async found(url, keep) {
+      await clock.sleep(GAP_MS);
+      try {
+        const delayMs = await (deps.delayOf ?? (await import("./http.ts")).checkPageUrl)(url);
+        if (delayMs !== undefined && delayMs > SEITENFINDER_MAX_DELAY_S * 1000)
+          return { ok: false, url, reason: `Crawl-delay ${delayMs / 1000} s`, klasse: "gesperrt" };
+      } catch (e) {
+        const { RobotsError } = await import("./http.ts");
+        return { ok: false, url, reason: reasonOf(e), klasse: e instanceof RobotsError ? e.klasse : "voruebergehend" };
+      }
+      return load({ url, kind: /\.pdf$/i.test(new URL(url).pathname) ? "pdf" : "html" }, keep);
+    },
+    close: async () => {
+      await session?.then((s) => s.close()).catch(() => undefined);
+    },
+  };
+}

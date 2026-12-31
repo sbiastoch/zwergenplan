@@ -1,0 +1,47 @@
+# In der Eltern-Kind-Gruppe zahlt nur das Elternteil; der Kinderbeitrag der Tabelle gilt hier nicht. Die Tabelle steht zerlegt da, das Eurozeichen nur im Kopf.
+heute: "2027-01-04"
+anbieter: SC Musterau 05
+hinweise: []
+seiten:
+  - url: https://example.org/scm/kinder
+    text: |-
+      Eltern und Kind | SC Musterau 05
+      Eltern und Kind 1,5–3 Jahre
+      Dienstag 15:30 – 16:30 Uhr
+      Turnhalle Lindenschule
+      Eintritt in den Verein nach der Probestunde
+      Judo ab 6 Jahre
+      Freitag 16:00 – 17:00 Uhr
+      Turnhalle Lindenschule
+  - url: https://example.org/scm/beitragsordnung
+    text: |-
+      Beitragsordnung des SC Musterau 05
+      gültig ab 1. Januar 2027
+      Mitglieder
+      Grundbeiträge in €
+      Alter
+      im Monat
+      im Jahr
+      Kinder und Jugendliche
+      0 - 18
+      7,50
+      90,00
+      Erwachsene
+      ab 19
+      11,00
+      132,00
+      Aufnahmegebühr:
+      Die einmalige Aufnahmegebühr beträgt € 10,00.
+      Eltern und Kind:
+      Das Elternteil zahlt den Erwachsenen-Grundbeitrag, Kinder bis 4 Jahre sind beitragsfrei.
+angebote:
+  - titel: Eltern und Kind 1,5–3 Jahre
+    beschreibung: Gemeinsames Turnen in einer Vereinsgruppe.
+    art: regelmaessig
+    termine:
+      - 2027-01-05T15:30/2027-01-05T16:30
+      - 2027-01-12T15:30/2027-01-12T16:30
+    ort: Turnhalle Lindenschule, Lindenweg 3
+    luecken:
+      preis: { betrag: "Elternteil 11 € im Monat", mitglied: true }
+      plaetze: null

@@ -6,13 +6,16 @@ import { afterEach, describe, expect, it } from "vitest";
 import type { Offer } from "../../../src/domain/schema.ts";
 import { addDays } from "../../../src/domain/time.ts";
 import type { Extractor, ModelReply } from "../lib/extract.ts";
+import { FactTexts } from "../lib/fetch.ts";
 import { runGapQuestion } from "../lib/gap-question.ts";
-import { type ProviderRaw, RawEvent } from "../lib/raw.ts";
+import type { FactFetch } from "../lib/page-search.ts";
+import { type FailureClass, type ProviderRaw, RawEvent } from "../lib/raw.ts";
 import { okOutcome } from "../lib/test-events.ts";
-import { verdictOnAll } from "../lib/test-reply.ts";
+import { reply, verdictOnAll } from "../lib/test-reply.ts";
+import type { FactFetcher } from "./fact-pages.ts";
 import { readPreviousOffers, readRaw, readResting } from "./files.ts";
-import type { AskGaps } from "./gaps.ts";
-import { runNightly } from "./nightly.ts";
+import type { AskGaps, ChoosePages } from "./gaps.ts";
+import { type NightlyOptions, runNightly } from "./nightly.ts";
 import { fakeFetch } from "./test-fetch.ts";
 
 const FIXTURES = new URL("../../../tests/fixtures/", import.meta.url);
@@ -76,12 +79,16 @@ const ANSWERS: Record<string, object> = {
 };
 
 /** Fragt wie echt, nur die Antwort des Modells ist gestellt; merkt sich, wonach gefragt wurde */
-function fakeGaps(answers: Record<string, object> = ANSWERS, more: Partial<ModelReply> = {}) {
+function fakeGaps(
+  answers: Record<string, object> = ANSWERS,
+  more: Partial<ModelReply> = {},
+  verdict: "gilt" | "gilt-nicht" = "gilt",
+) {
   const asked: string[] = [];
   const askGaps: AskGaps = (input, { pages, mayCall }) =>
     runGapQuestion({
       input,
-      confirm: verdictOnAll("gilt"),
+      confirm: verdictOnAll(verdict),
       pages,
       model: "haiku",
       mayCall,
@@ -120,6 +127,7 @@ async function night(
     events?: RawEvent[];
     reread?: boolean;
     only?: string;
+    pageSearch?: NightlyOptions["pageSearch"];
   } = {},
 ) {
   const today = addDays(DAY, n);
@@ -140,6 +148,7 @@ async function night(
     fetch: fakeFetch(o.down ? [PAGE] : [], text),
     freeDays: async () => ({}),
     ...(o.askGaps ? { askGaps: o.askGaps } : {}),
+    ...(o.pageSearch ? { pageSearch: o.pageSearch } : {}),
     ...(o.reread ? { reread: [PROVIDER] } : {}),
   });
 }
@@ -394,5 +403,132 @@ describe("Schritt „Lücken“", () => {
     await night(dirsOf, 200, { event: { title: "Singen", ...later }, text: ["Singen"], askGaps: fakeGaps({}).askGaps });
     await night(dirsOf, 600, { event: { title: "Turnen" }, text: ["Turnen"], askGaps: fakeGaps({}).askGaps });
     expect(Object.keys(raw(dirsOf)?.added ?? {})).not.toContain(id);
+  });
+});
+
+/** Die Terminseite nennt nur Titel und Zeit; alles andere steht auf einer Seite, die der Katalog nicht kennt */
+const SHORT = TEXT.slice(0, 2);
+const HOME = "https://example.org/familientreff";
+const PRICES = "https://example.org/familientreff/preise";
+
+/** Website aus zwei Seiten und ein Modell, das die Preisseite wählt */
+function fakeSite(o: { text?: readonly string[]; failed?: FailureClass; picks?: boolean } = {}) {
+  const found: string[] = [];
+  const known: string[] = [];
+  let chosen = 0;
+  const pageAt = (url: string): FactFetch => {
+    if (url === HOME)
+      return { ok: true, url, kind: "html", text: "Startseite", links: [{ label: "Preise", url: PRICES }] };
+    if (url !== PRICES || o.failed) return { ok: false, url, reason: "aus", klasse: o.failed ?? "dauerhaft" };
+    return { ok: true, url, kind: "html", text: (o.text ?? TEXT).join("\n"), links: [] };
+  };
+  const fetcher: FactFetcher = {
+    known: async ({ url }) => {
+      known.push(url);
+      return pageAt(url);
+    },
+    found: async (url) => {
+      found.push(url);
+      return pageAt(url);
+    },
+    close: async () => undefined,
+  };
+  const choose: ChoosePages = {
+    model: "opus",
+    call: async () => {
+      chosen++;
+      return reply({ output: { seiten: o.picks === false ? [] : [1] } });
+    },
+  };
+  return { pageSearch: { choose, fetcher }, found, known, chosen: () => chosen };
+}
+
+describe("Suche nach Seiten", () => {
+  const first = async (site = fakeSite()) => {
+    const dirsOf = tempData();
+    const r = await night(dirsOf, 0, { text: SHORT, askGaps: fakeGaps().askGaps, pageSearch: site.pageSearch });
+    return { dirsOf, r, site };
+  };
+
+  it("findet die Seite, ergänzt in derselben Nacht und merkt sie sich", async () => {
+    const { dirsOf, r } = await first();
+    expect(r.gapStep?.search).toEqual([
+      { provider: PROVIDER, result: "gefunden", read: [PRICES], used: [PRICES], filled: 3 },
+    ]);
+    expect(r.calls.map((c) => c.step).sort()).toEqual(["gaps", "gaps", "gaps-check", "gaps-pages"]);
+    expect(shown(dirsOf)).toMatchObject({
+      price: "12 €",
+      age: { minMonths: 2, maxMonths: 6 },
+      availability: { status: "frei" },
+    });
+    expect(raw(dirsOf)?.factPages).toEqual([{ url: PRICES, kind: "html", since: DAY, used: DAY }]);
+    expect(raw(dirsOf)?.pageSearch).toEqual({ on: DAY, result: "gefunden" });
+    // Die Güteprüfung sieht den Text, `data/raw` nicht
+    const texts = FactTexts.parse(JSON.parse(readFileSync(join(dirsOf.runs, DAY, "fetch", "luecken.json"), "utf8")));
+    expect(texts[PROVIDER]?.map((p) => p.url)).toEqual([PRICES]);
+    expect(JSON.stringify(raw(dirsOf))).not.toContain("Kosten");
+  });
+
+  it("die nächste Nacht holt nur die gemerkte Seite, fragt nichts und zeigt dasselbe", async () => {
+    const { dirsOf } = await first();
+    const { id } = shown(dirsOf);
+    const { asked, askGaps } = fakeGaps();
+    const site = fakeSite();
+    // Auch eine neue Lesung der Terminseite behält das Gedächtnis
+    const text = [...SHORT, "Bitte Decke mitbringen"];
+    await night(dirsOf, 1, { text, askGaps, pageSearch: site.pageSearch });
+    expect([site.known, site.found, site.chosen(), asked]).toEqual([[PRICES], [], 0, []]);
+    expect(shown(dirsOf)).toMatchObject({ id, price: "12 €", availability: { status: "frei" } });
+    expect(raw(dirsOf)?.factPages).toEqual([{ url: PRICES, kind: "html", since: DAY, used: addDays(DAY, 1) }]);
+  });
+
+  it("ist die Seite 14 Tage weg, geht sie, und der Anbieter wird wieder gesucht", async () => {
+    const { dirsOf } = await first();
+    const down = () => fakeSite({ failed: "dauerhaft" });
+    const go = (n: number, site = down()) =>
+      night(dirsOf, n, { text: SHORT, askGaps: fakeGaps({}).askGaps, pageSearch: site.pageSearch });
+    await go(1);
+    expect(shown(dirsOf).price).toBe("12 €");
+    await go(15);
+    expect(raw(dirsOf)).not.toHaveProperty("factPages");
+    expect(raw(dirsOf)).not.toHaveProperty("pageSearch");
+    expect(shown(dirsOf).price).toBeUndefined();
+    const site = fakeSite();
+    await go(16, site);
+    expect(site.chosen()).toBe(1);
+  });
+
+  it("nichts gefunden: 56 Tage Ruhe", async () => {
+    const { dirsOf } = await first(fakeSite({ picks: false }));
+    expect(raw(dirsOf)?.pageSearch).toEqual({ on: DAY, result: "nirgends" });
+    const site = fakeSite();
+    await night(dirsOf, 1, { text: SHORT, askGaps: fakeGaps().askGaps, pageSearch: site.pageSearch });
+    expect(site.found).toEqual([]);
+  });
+
+  it("was die Bestätigung ablehnt, gilt nicht, und die Seite wird nicht gemerkt", async () => {
+    const dirsOf = tempData();
+    const { askGaps } = fakeGaps(ANSWERS, {}, "gilt-nicht");
+    await night(dirsOf, 0, { text: SHORT, askGaps, pageSearch: fakeSite().pageSearch });
+    expect(shown(dirsOf).price).toBeUndefined();
+    expect(raw(dirsOf)).not.toHaveProperty("factPages");
+    expect(raw(dirsOf)?.pageSearch?.result).toBe("nirgends");
+  });
+
+  it("fehlt nichts oder fiel die Terminseite aus, sucht niemand", async () => {
+    const full = fakeSite();
+    await night(tempData(), 0, { askGaps: fakeGaps().askGaps, pageSearch: full.pageSearch });
+    const { dirsOf } = await first(fakeSite({ picks: false }));
+    const down = fakeSite();
+    await night(dirsOf, 60, { down: true, askGaps: fakeGaps().askGaps, pageSearch: down.pageSearch });
+    expect([full.found, down.found]).toEqual([[], []]);
+  });
+
+  it("ein Lauf ohne die Suche lässt das Gedächtnis stehen", async () => {
+    const { dirsOf } = await first();
+    const { factPages, pageSearch } = raw(dirsOf) ?? {};
+    await night(dirsOf, 1, { text: SHORT, askGaps: fakeGaps().askGaps });
+    await night(dirsOf, 2, { text: [...SHORT, "Neu"] });
+    expect(raw(dirsOf)).toMatchObject({ factPages, pageSearch });
   });
 });

@@ -7,13 +7,10 @@ import {
   candidatesOf,
   classifyPages,
   contactLinks,
-  crawlScope,
   exploreSite,
   findScope,
   futureDates,
   iframeLinks,
-  inScope,
-  isShared,
   kindOf,
   linkScore,
   neverCandidate,
@@ -22,9 +19,9 @@ import {
   pageSignals,
   pagingOrForm,
   toddlerRef,
-  umbrellaHosts,
   wantsBrowser,
 } from "./site-crawl.ts";
+import { crawlScope, inScope, isShared, umbrellaHosts } from "./site-scope.ts";
 
 const today = "2026-10-30";
 

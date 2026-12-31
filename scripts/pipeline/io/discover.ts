@@ -78,15 +78,8 @@ import {
 import { anbieterVids } from "../lib/match.ts";
 import { placeholderWindow } from "../lib/placeholders.ts";
 import { rawsOf, venuesFrom } from "../lib/raw.ts";
-import {
-  type CrawlFetch,
-  type CrawlScope,
-  exploreSite,
-  findPages,
-  findScope,
-  MAX_FIND_FETCHES,
-  umbrellaHosts,
-} from "../lib/site-crawl.ts";
+import { type CrawlFetch, exploreSite, findPages, findScope, MAX_FIND_FETCHES } from "../lib/site-crawl.ts";
+import { type CrawlScope, umbrellaHosts } from "../lib/site-scope.ts";
 import { hostOf, normalizeUrl } from "../lib/url.ts";
 import { isAppendPaused } from "../lib/verdicts.ts";
 import type { Admit, Appeal } from "./admission.ts";

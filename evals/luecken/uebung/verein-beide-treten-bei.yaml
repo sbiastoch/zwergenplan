@@ -1,0 +1,55 @@
+# Kind und Elternteil müssen Mitglied sein: Der Kinderbeitrag allein wäre zu wenig. Die Beträge stehen auf einer zweiten Seite.
+heute: "2027-01-04"
+anbieter: Turnverein Beispielhausen 1893
+hinweise: []
+seiten:
+  - url: https://example.org/tvb/eltern-kind-turnen
+    text: |-
+      Eltern-Kind-Turnen | Turnverein Beispielhausen 1893 e. V.
+      Startseite
+      Sportangebot
+      Mitgliedschaft
+      Eltern-Kind-Turnen
+      Klettern, balancieren, schaukeln: Mama, Papa, Oma oder Opa turnen mit.
+      Montag 16:00 – 17:00 Uhr, Halle Nordstraße, 1,5 bis 3 Jahre
+      Mittwoch 16:30 – 17:30 Uhr, Halle Nordstraße, 2 bis 4 Jahre, zurzeit Warteliste
+      Bitte beachten: Kind und begleitendes Elternteil müssen im Verein angemeldet sein.
+      Zweimal darf man kostenlos schnuppern.
+      Impressum
+  - url: https://example.org/tvb/beitraege
+    text: |-
+      Beiträge | Turnverein Beispielhausen 1893 e. V.
+      Unsere Beiträge ab 01.01.2027
+      Kinder und Jugendliche bis 18 Jahre
+      8,00 €
+      monatlich
+      Erwachsene
+      12,50 €
+      monatlich
+      Familien (ab 3 Personen)
+      24,00 €
+      monatlich
+      Aufnahmegebühr einmalig
+      15,00 €
+      Der Einzug erfolgt vierteljährlich.
+angebote:
+  - titel: Eltern-Kind-Turnen Montag
+    beschreibung: Turnen an Geräten mit einem Elternteil. Kind und Elternteil müssen Mitglied sein.
+    art: regelmaessig
+    termine:
+      - 2027-01-11T16:00/2027-01-11T17:00
+      - 2027-01-18T16:00/2027-01-18T17:00
+    ort: Halle Nordstraße, Nordstraße 8
+    luecken:
+      preis: { betrag: "Kind 8 €, Elternteil 12,50 € im Monat", mitglied: true }
+      plaetze: null
+  - titel: Eltern-Kind-Turnen Mittwoch
+    beschreibung: Turnen an Geräten mit einem Elternteil. Kind und Elternteil müssen Mitglied sein.
+    art: regelmaessig
+    termine:
+      - 2027-01-13T16:30/2027-01-13T17:30
+      - 2027-01-20T16:30/2027-01-20T17:30
+    ort: Halle Nordstraße, Nordstraße 8
+    luecken:
+      preis: { betrag: "Kind 8 €, Elternteil 12,50 € im Monat", mitglied: true }
+      plaetze: warteliste

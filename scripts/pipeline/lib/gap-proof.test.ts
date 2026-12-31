@@ -128,6 +128,19 @@ describe("Preis", () => {
     expect(price("80 €", both, true)).toBe("kein Mitgliedsbeitrag");
   });
 
+  it("Beiträge für Kind und Elternteil von der Beitragsseite; ihr Stand ist kein Termin", () => {
+    const head = { head: "Beiträge | TV Beispiel\nUnsere Beiträge ab 01.01.2027" };
+    const lines = ["Unsere Beiträge ab 01.01.2027", "Kinder", "8,00 €", "Erwachsene", "12,50 €"];
+    const both = "Kind 8 €, Elternteil 12,50 € im Monat";
+    expect(price(both, lines, true, head)).toEqual({ price: both, membershipFee: true });
+    expect(
+      price("Elternteil 10,50 € im Monat", ["Erwachsene", "10,50 Euro"], true, { head: "Aufnahmeantrag" }),
+    ).toEqual({ price: "Elternteil 10,50 € im Monat", membershipFee: true });
+    expect(price("90 €", ["Beitragsordnung gültig ab 1. Januar 2027", "Kosten 90 €"])).toEqual({ price: "90 €" });
+    // Mit Betrag oder Uhrzeit bleibt es ein Termin
+    expect(price("90 €", ["Preis ab 01.01.2027: 90 €"])).toBe("die Zeilen nennen einen anderen Termin");
+    expect(price("90 €", ["Gebühren ab 01.01.2027, 10:00 Uhr", "90 €"])).toBe("die Zeilen nennen einen anderen Termin");
+  });
   it("steht die Mitgliedschaft nur im Kopf der Seite, gilt das Kennzeichen des Modells", () => {
     const head = { head: "https://v.example/beitragsordnung.pdf\nBeitragsordnung" };
     expect(price("9 € im Monat", ["Kinder bis 6 Jahre: 9 €"], true, head)).toMatchObject({ membershipFee: true });
