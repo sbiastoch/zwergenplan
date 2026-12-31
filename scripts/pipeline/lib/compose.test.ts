@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import type { KnownReply, ReadAnswer } from "./answer.ts";
 import { complaintsOf } from "./complaints.ts";
 import { type ComposeContext, compose } from "./compose.ts";
-import { numbersIn, parseRanges } from "./lines.ts";
+import { formatRanges, numbersIn, parseRanges, toRanges } from "./lines.ts";
+import type { OfferState } from "./passages.ts";
 import type { OtherReason, RawEvent } from "./raw.ts";
 import type { Reading } from "./reading.ts";
 import { candidateSeries, icalSeries } from "./series.ts";
@@ -30,6 +31,7 @@ const answer = (a: {
   events: (a.events ?? []).map(({ lines, ...fields }) => ({ fields, lines: linesIn(lines) })),
   reasons: new Map(Object.entries(a.reasons ?? {}).map(([n, reason]) => [Number(n), reason])),
 });
+const gone: KnownReply = { state: "weg" };
 const same = (lines: string): KnownReply => ({ state: "gleich", lines: linesIn(lines), changes: {} });
 const changed = (lines: string, changes: Extract<KnownReply, { changes: unknown }>["changes"]): KnownReply => ({
   state: "geaendert",
@@ -1625,6 +1627,149 @@ describe("compose: Antworten aus mehreren Teilen", () => {
   });
 });
 
+describe("compose: Seitenverzeichnis, jede Zeile ist die Adresse einer Detailseite (Plan 0097)", () => {
+  const [ONE, TWO, THREE] = [1, 2, 3].map((n) => `https://beispiel.de/veranstaltungen/baer-${n}/`) as [
+    string,
+    string,
+    string,
+  ];
+  const at = (url: string, day: number, more = "") =>
+    `## Seite 2: ${url} (html)\nDer Bär, ab 2 Jahren, ${day}. Januar 2027, 10 Uhr${more}`;
+  const details = [at(ONE, 9), at(TWO, 10), at(THREE, 16)].join("\n\n");
+  const on = (...days: number[]): Partial<RawEvent> => ({
+    format: "einmalig",
+    schedule: { kind: "dates", dates: days.map((day) => ({ start: `2027-01-${String(day).padStart(2, "0")}T10:00` })) },
+  });
+  const listed = firstReading([...HEAD, ONE, TWO, THREE]);
+  const context = (absent: Partial<ComposeContext["absent"]> = {}, text = details): ComposeContext => ({
+    ...ctx,
+    details: text,
+    absent: { unknown: [], gone: [], ...absent },
+  });
+  const fresh = (lines: string, over: Partial<RawEvent> = {}) =>
+    answer({ events: [newOffer("Der Bär", lines, { ...on(9), ...over })] });
+  /** Bekannt ist „Der Bär“ am 9. mit dieser Adresse */
+  const knowing = (url: string) => ({
+    ...listed,
+    events: [rawEvent("Der Bär", { url, ...on(9) })],
+    asked: new Set([0]),
+  });
+  const shown = (r: ReturnType<typeof compose>) =>
+    r.offers.map((o) => [o.event.url, formatRanges(toRanges(o.lines)), o.event.schedule]);
+
+  it("ein Angebot verlinkt die Seite seiner Zeile, was immer die Antwort nennt, nie das Verzeichnis", () => {
+    for (const url of [ONE, TWO, TEST_PAGE])
+      expect(compose([fresh("3", { url })], listed, context()).offers[0]?.event.url, url).toBe(ONE);
+  });
+
+  it("gibt es seine Seite nicht mehr, entfällt es", () => {
+    expect(compose([fresh("3")], listed, context({ gone: [ONE] })).offers).toEqual([]);
+  });
+
+  it.each([
+    ["mehreren Seiten", "3-5", "seine Zeilen nennen 3 Seiten"],
+    ["keiner Seite", "1-2", "seine Zeilen nennen 0 Seiten"],
+  ])("ein neues Angebot mit %s ist ungültig", (_name, lines, message) => {
+    const r = compose([fresh(lines)], listed, context());
+    expect([r.offers, r.errors]).toEqual([[], [expect.stringContaining(message)]]);
+  });
+
+  it.each(["3-4", "4"])("ein bekanntes auf einer fremden Seite auch: Zeilen %s", (lines) => {
+    for (const reply of [same(lines), changed(lines, on(9, 10))])
+      expect(compose([answer({ known: { 0: reply } })], knowing(ONE), context()).errors[0]).toMatch(
+        /^K1 .*: seine Seite steht in Zeile 3, nicht in 4; jede andere Seite ist ein eigenes Angebot$/,
+      );
+    // „Weg“ nennt keine Zeilen
+    expect(compose([answer({ known: { 0: gone } })], knowing(ONE), context()).errors).toEqual([]);
+  });
+
+  it("fehlt seine Seite nur heute, bleibt es wörtlich, was immer die Antwort sagt", () => {
+    const text = [at(TWO, 10), at(THREE, 16)].join("\n\n");
+    for (const reply of [gone, same("3"), changed("3", on(10))]) {
+      const r = compose([answer({ known: { 0: reply } })], knowing(ONE), context({ unknown: [ONE] }, text));
+      expect(shown(r)).toEqual([[ONE, "3", on(9).schedule]]);
+      expect(r.missing).toEqual([]);
+    }
+  });
+
+  describe("steht seine Adresse nicht mehr da", () => {
+    const OLD = "https://beispiel.de/veranstaltungen/baer-alt/";
+    const text = [at(ONE, 10), at(TWO, 16)].join("\n\n");
+    const run = (reply: KnownReply, vacant?: readonly number[]) =>
+      compose(
+        [answer({ known: { 0: reply } })],
+        { ...knowing(OLD), ...(vacant ? { vacant } : {}) },
+        context({ unknown: [THREE] }, text),
+      );
+
+    it("und fehlt die Seite einer neuen, ist es vielleicht dort: Es bleibt", () => {
+      for (const reply of [gone, same("5"), changed("5", on(16))])
+        expect(shown(run(reply, [5]))).toEqual([[OLD, "5", on(9).schedule]]);
+    });
+
+    it("und findet es sich auf einer anderen Seite, zieht es dorthin", () => {
+      expect(shown(run(changed("3", on(10)), [5]))).toEqual([[ONE, "3", on(10).schedule]]);
+    });
+
+    it("und kann es auf keiner fehlenden stehen, ist es weg", () => {
+      expect(run(gone)).toMatchObject({ offers: [], missing: [0] });
+    });
+
+    it("und meint die Antwort die Zeile eines anderen, ist es nicht gefunden: Es bleibt", () => {
+      const events = [rawEvent("Der Bär", { url: OLD, ...on(9) }), rawEvent("Der Bär", { url: ONE, ...on(10) })];
+      const states: OfferState[] = [{ kind: "offen" }, { kind: "unveraendert", lines: [3] }];
+      const since = { comparison: { states, fresh: new Set([4]), remains: new Set<number>() }, reasons: new Map() };
+      const reading = { ...listed, events, asked: new Set([0]), vacant: [5], since };
+      const r = compose([answer({ known: { 0: same("3") } })], reading, context({ unknown: [THREE] }, text));
+      expect(shown(r)).toEqual([
+        [OLD, "5", on(9).schedule],
+        [ONE, "3", on(10).schedule],
+      ]);
+    });
+
+    it.each(["", "\n"])(
+      "und finden es zwei Teile auf je einer Seite, ist es die mit seinem Termin, die andere ein neues Angebot",
+      (gap) => {
+        const parts = [changed("3", on(10)), changed("4", on(9))].map((r) => answer({ known: { 0: r } }));
+        const r = compose(
+          parts,
+          knowing(OLD),
+          context({}, [at(ONE, 10), at(TWO, 9)].join("\n\n").replaceAll(", 10 Uhr", `,${gap} 10 Uhr`)),
+        );
+        expect(r.errors).toEqual([]);
+        expect(r.found).toEqual([0]);
+        expect(r.offers.map((o) => [o.answer, o.event.url, o.event.schedule])).toEqual([
+          ["bekannt", TWO, on(9).schedule],
+          ["neu", ONE, on(10).schedule],
+        ]);
+      },
+    );
+
+    it("… und sagt eine davon einen Tag, den ihre Seite nicht nennt, fällt der Widerspruch auf", () => {
+      const parts = [same("3"), same("4")].map((r) => answer({ known: { 0: r } }));
+      expect(compose(parts, knowing(OLD), context({}, text)).errors).toEqual([
+        expect.stringContaining("seine Zeilen nennen 2 Seiten"),
+      ]);
+    });
+  });
+
+  it("nennen zwei Teile dasselbe Stück an verschiedenen Tagen, bleiben es zwei Angebote", () => {
+    // Als `regelmaessig` gälte derselbe Titel am selben Ort sonst als dasselbe Angebot
+    const often = { format: "regelmaessig" } as const;
+    const r = compose([fresh("3", often), fresh("4", { ...on(10), ...often })], listed, context());
+    expect(shown(r)).toEqual([
+      [ONE, "3", on(9).schedule],
+      [TWO, "4", on(10).schedule],
+    ]);
+  });
+
+  it("die Anschrift auf seiner Seite zählt: Liegt sie außerhalb des Gebiets, entfällt es", () => {
+    const away = at(ONE, 9, "\nGastspiel: Hauptstraße 5, 91301 Forchheim");
+    expect(compose([fresh("3")], listed, context({}, away))).toMatchObject({ offers: [], errors: [] });
+    expect(compose([fresh("3")], listed, context()).offers).toHaveLength(1);
+  });
+});
+
 describe("compose: neue Angebote", () => {
   it("Anbieter und Seite setzt der Code", () => {
     const { offers } = run(firstReading(BEFORE), answer({ events: [newOffer("PEKiP", "3-4")] }));
@@ -1902,7 +2047,7 @@ describe("compose: Dauer und Schuljahr (Plan 0079)", () => {
           event: { format: "regelmaessig", schedule: { until: "2027-08-01" } },
           isEndDerived: true,
         });
-        const complaints = complaintsOf({ ...ctx, ...r, gone: [], rows: [], page: reading.lines, today: horizon.from });
+        const complaints = complaintsOf({ ...ctx, ...r, gone: [], rows: [], page: reading.lines });
         expect(complaints.filter((c) => c.includes("nennen nicht"))).toEqual([]);
       },
     );

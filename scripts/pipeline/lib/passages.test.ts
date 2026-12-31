@@ -258,6 +258,14 @@ describe("compare", () => {
     expect(check(old, old.slice(0, 5)).call).toBe(false);
   });
 
+  it("die Adresse in einem Seitenverzeichnis hängt an keiner anderen Stelle (Plan 0097)", () => {
+    const old = ["1| https://a.example/baer/", "https://a.example/kasper/", "2| https://a.example/hase/"];
+    const now = [...old, "https://a.example/schatz/", "https://a.example/schatz-2/"];
+    expect(check(old, now)).toMatchObject({ states: ["1", "3"], call: true });
+    // Verschwindet eine und kommt eine andere, ist es vielleicht dieselbe Vorstellung
+    expect(check(old, [...now.slice(0, 2), "https://a.example/hase-neu/"])).toMatchObject({ states: ["1", "offen"] });
+  });
+
   it("eine Zeile, die verschwindet und wiederkommt, löst nichts aus", () => {
     // Die letzte Lesung bleibt stehen, solange nichts Neues da ist: verglichen wird beide Male mit ihr
     expect(check(PAGE, PAGE.slice(1)).call).toBe(false);

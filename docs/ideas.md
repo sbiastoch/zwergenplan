@@ -219,10 +219,10 @@ Restpunkte archivierter Pläne (Plan 0027, Etappe 6, Nutzerentscheid 3). Die Ein
 - **Startpunkt nach dem Stadtwechsel** (Plan 0039, Browser-Review, niedrig): Er verschwindet unter der Falz ohne Hinweis. An der heutigen App (Plan 0078) nachsehen.
 - **Kurs, dessen Quelle vergangene Termine nicht mehr nennt** (Plan 0053, „Offen“): Er gilt dann als noch nicht begonnen. Für schon bekannte Kurse hält der Bestand den Beginn seit Plan 0068 fest; neu gefundene trifft es weiter.
 - **Kurse, die in der App noch fehlen** (Plan 0097, nachgesehen am 2026-12-30)
-  - Puppentheater Helmholtzstraße (Düsseldorf): Der Kalender zeigt nur den laufenden Monat, weitere lädt er nach. „Ratz, der Bär“ und „Der kleine Hasenfratz“ (ab 2,5 Jahren) stehen auf Einzelseiten, die nur die Sitemap nennt.
-  - Kunstpalast Düsseldorf: antwortet GitHub mit 403, von anderswo mit 200. Die drei Termine bis April sind ausverkauft.
-  - Aqua Gym Düsseldorf: Das alte Buchungssystem ist abgeschaltet, das neue (Eversports) zeigt keinen Plan. Beim Anbieter nachfragen.
-  - Miniclub Buchenbühl (Mi 15–16:30 Uhr): steht undatiert auf der Gemeindeseite, der gemeinsame Kalender ist leer. Ob es ihn noch gibt, ist offen.
+  - Kunstpalast Düsseldorf: weist den Server des Nachtlaufs ab (403 bei GitHub, von anderswo 200). Umgehen wir nicht. Die drei Termine bis April sind ausverkauft.
+  - Aqua Gym Düsseldorf: Das alte Buchungssystem ist abgeschaltet, das neue (Eversports) sperrt automatische Abrufe (403), und die eigene Website nennt keine Kurszeiten. Beim Anbieter nachfragen.
+- **Übergangene Zeilen in der nächsten Nacht noch einmal fragen** (Plan 0097): Sagt das Modell auch auf Nachfrage nichts zu einer Zeile mit Termin, steht das als Einwand im Bericht. In der nächsten Nacht gilt die Zeile aber als gelesen, und der Termin fehlt weiter. Der Lauf könnte sie so lange als neu behandeln, bis sie zu einem Angebot oder einem Grund gehört, höchstens einige Nächte. Vorher messen, wie viele Zeilen das im Bestand sind.
+- **Seitenverzeichnis wächst** (Plan 0097): Beim Puppentheater Helmholtzstraße nennt es 50 Vorstellungen, auch vergangene, und der Lauf holt jede Nacht alle. Wird es zu groß, vergangene Seiten nach ihrer ersten Lesung auslassen.
 - **Lesefehler, die beim Prüfen der Pflege auffielen** (Plan 0098, ADR 0062, „Messung“): Sie treffen alle Seiten, nicht nur selbst angehängte.
   - **Erfundene Endzeit:** Nennt die Seite nur Beginne (`aqua-gym-duesseldorf`), steht im Angebot trotzdem ein Ende eine Stunde später, auch wenn der nächste Kurs früher anfängt. Besser kein Ende.
   - **Angaben nur auf der Detailseite:** Alter, Preis und Belegung fehlen, wenn die Pflege eine Seite ohne `detail` anhängt (Baby-Spa der Bäder Düsseldorf, Ballschule des Post SV). Bei „Café Kinderwagen“ (`efa-duesseldorf`) nennt sie Beginn und Ende der Staffel, das Angebot läuft bei uns ohne Ende. Die Pflege könnte `detail` selbst setzen.

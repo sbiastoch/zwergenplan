@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  changedPages,
   type DetailPages,
   detailKeys,
   detailLinks,
@@ -8,6 +9,7 @@ import {
   detailsAt,
   loadDetails,
   placeDetails,
+  vacantRows,
   withDetailSize,
   withDetails,
   withoutGone,
@@ -17,6 +19,7 @@ import type { OfferState } from "./passages.ts";
 import type { SplitRow } from "./split.ts";
 import { firstReading, rawEvent, TEST_PAGE } from "./test-events.ts";
 
+const HOME = "https://example.org/";
 const LIST = "https://example.org/kurse/";
 const ONE = "https://example.org/kurs?id=1";
 const TWO = "https://example.org/kurs?id=2";
@@ -326,12 +329,16 @@ describe("withoutGone", () => {
       notes: [],
       problems: [],
     };
-    const linkOf = (url: string, before = {}) => withoutGone([rawEvent("Kurs", { url })], before, today)[0]?.url;
+    const linkOf = (url: string, before = {}) => withoutGone([rawEvent("Kurs", { url })], before, today, HOME)[0]?.url;
     const BOOKING = "https://buchung.example/42";
     for (const url of [ONE, TWO, BOOKING]) expect([linkOf(url), linkOf(url, { [ONE]: "a" })]).toEqual([url, url]);
     expect(linkOf(THREE)).toBe(TEST_PAGE);
     // Die Liste nennt sie nicht mehr
     expect(linkOf(BOOKING, { [BOOKING]: "a" })).toBe(TEST_PAGE);
+    // Ein Seitenverzeichnis hilft Eltern nicht, dann lieber die Website des Anbieters (Plan 0097)
+    const sitemap = "https://example.org/wp-sitemap-1.xml";
+    const listed = [THREE, sitemap, ONE].map((url) => ({ ...rawEvent("Kurs", { url }), sourceUrl: sitemap }));
+    expect(withoutGone(listed, {}, today, HOME).map((e) => e.url)).toEqual([HOME, HOME, ONE]);
   });
 });
 
@@ -355,5 +362,80 @@ describe("withDetails", () => {
     expect(withDetails(fetched, { [list.id]: details }).units).toEqual([{ ...list, detailText: "Details" }, other]);
     expect(withDetails(fetched, { [list.id]: { ...details, text: "", pages: [] } }).units).toEqual([list, other]);
     expect(withDetails(fetched, undefined)).toBe(fetched);
+  });
+});
+
+describe("placeDetails: Seitenverzeichnis (Plan 0097)", () => {
+  it("jede Seite gehört nur zu der Zeile mit ihrer Adresse, auch bei gleichem Text", () => {
+    const reading = firstReading(["## Seite 1", "## TEXT", ONE, LIST, TWO]);
+    const text = [ONE, TWO].map((url, i) => `## Seite ${i + 2}: ${url} (html)\nDer Bär\nSaal ${i}`).join("\n\n");
+    const placed = placeDetails(text, reading);
+    expect(placed.map(({ at, sure }) => [[...at], [...sure]])).toEqual([
+      [[3], [3]],
+      [[5], [5]],
+    ]);
+    // Ein Teil bekommt nur die Seiten zu seinen Zeilen
+    expect(detailsAt(placed, [5])).toContain(TWO);
+    expect(detailsAt(placed, [5])).not.toContain(ONE);
+  });
+
+  it("auf einer gewöhnlichen Liste sagt eine gedruckte Adresse nichts darüber, wo der Kurs steht", () => {
+    const reading = firstReading(["## Seite 1", "## TEXT", ONE, "Der Bär", "Saal 0"]);
+    const text = `## Seite 2: ${ONE} (html)\nDer Bär\nSaal 0`;
+    expect(placeDetails(text, reading).map(({ at }) => [...at])).toEqual([[4, 5]]);
+  });
+});
+
+describe("vacantRows: Wohin kann ein Angebot umgezogen sein, dessen Adresse nicht mehr dasteht (Plan 0097)?", () => {
+  it("auf eine Seite, die heute fehlt, die noch niemand sah und die kein Angebot hat", () => {
+    const rows = ["## Seite 1", ONE, TWO, THREE, LIST];
+    const today: DetailPages = {
+      text: "",
+      pages: [],
+      missing: [ONE, TWO, THREE],
+      gone: [LIST],
+      notes: [],
+      problems: [],
+    };
+    expect(vacantRows(rows, [], {}, today)).toEqual([2, 3, 4]);
+    expect(vacantRows(rows, [{ url: ONE }], {}, today)).toEqual([3, 4]);
+    // TWO las der Lauf schon, THREE fehlte auch da
+    const before = detailKeys({ ...today, pages: [{ url: TWO, text: "ab 3" }], missing: [THREE] }, [], undefined, true);
+    expect(vacantRows(rows, [{ url: ONE }], before, today)).toEqual([4]);
+  });
+});
+
+describe("changedPages: Was ist auf den Seiten eines Seitenverzeichnisses anders als bei der Lesung (Plan 0097)?", () => {
+  const today = (texts: Record<string, string>, over: Partial<DetailPages> = {}): DetailPages => ({
+    text: "",
+    pages: Object.entries(texts).map(([url, text]) => ({ url, text })),
+    missing: [],
+    gone: [],
+    notes: [],
+    problems: [],
+    ...over,
+  });
+  const before = detailKeys(
+    today({ [ONE]: "Der Bär\nAb 3 Jahren" }, { missing: [TWO], gone: [LIST] }),
+    [],
+    undefined,
+    true,
+  );
+  const changed = (pages: DetailPages) => [...changedPages(before, pages)];
+
+  it("jede geänderte Zeile zählt, auch auf einer Seite ohne Angebot und ohne Tag oder Uhrzeit", () => {
+    expect(changed(today({ [ONE]: "Der Bär\nAb 3 Jahren" }))).toEqual([]);
+    expect(changed(today({ [ONE]: "Der Bär\nAb 2 Jahren" }))).toEqual([ONE]);
+  });
+
+  it("eine Seite, die bei der Lesung fehlte, ist wieder da, oder eine kam dazu", () => {
+    expect(changed(today({ [TWO]: "Text" }))).toEqual([TWO]);
+    expect(changed(today({ [`${ONE}neu/`]: "Text" }))).toEqual([`${ONE}neu/`]);
+    expect(changed(today({ [LIST]: "Text" }))).toEqual([LIST]);
+  });
+
+  it("nicht mehr zu haben zählt einmal, nur heute gestört nie", () => {
+    expect(changed(today({}, { gone: [ONE, LIST] }))).toEqual([ONE]);
+    expect(changed(today({}, { missing: [ONE, TWO] }))).toEqual([]);
   });
 });

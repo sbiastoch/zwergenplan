@@ -7,6 +7,7 @@ import type { OtherReason, RawEvent } from "./raw.ts";
 import { firstReading, placeBefore, rawEvent, TEST_PAGE } from "./test-events.ts";
 import { viewOf } from "./view.ts";
 
+const HORIZON = { from: "2026-10-05", to: "2027-10-05" };
 const HEAD = [`## Seite 1: ${TEST_PAGE} (html)`, "## TEXT"];
 const offer = (
   title: string,
@@ -40,7 +41,7 @@ function complaints(
     details: "",
     provider: "",
     venues: [],
-    today: "2026-10-05",
+    horizon: HORIZON,
     freeDays: {},
     ...over,
   });
@@ -195,6 +196,13 @@ describe("complaintsOf: Gründe, die der Text widerlegt", () => {
     expect(complaints(["Fr 16.10. 10 Uhr"], [], { 3: "vorbei" })).toEqual([]);
   });
 
+  it("was erst nach dem Horizont beginnt, ist noch vorbei; am letzten Tag des Horizonts nicht mehr", () => {
+    const page = ["Di 05.10.2027 10 Uhr", "Mi 06.10.2027 10 Uhr"];
+    expect(complaints(page, [], { 3: "vorbei", 4: "vorbei" })).toEqual([
+      "Zeile 3 („Di 05.10.2027 10 Uhr“): vorbei, aber der 2027-10-05 kommt erst noch",
+    ]);
+  });
+
   it("vorbei, aber der Wochentag passt erst ins nächste Jahr (gemessen: „Freitag 15.01.2026“ für 2027)", () => {
     expect(complaints(["Freitag 15.01.2026", "Donnerstag 15.01.2026"], [], { 3: "vorbei", 4: "vorbei" })).toEqual([
       "Zeile 3 („Freitag 15.01.2026“): vorbei, aber der Wochentag passt nur zum 2027-01-15; ist das Jahr vertippt, kommt der Termin erst noch",
@@ -231,8 +239,11 @@ describe("complaintsOf: Gründe, die der Text widerlegt", () => {
       "Theater, für Kinder unter 3 Jahren nicht geeignet, So 15 Uhr",
       "Theater, nicht für Kinder unter 3 Jahren, So 15 Uhr",
       "Theater, kein Einlass bis 3 Jahre, So 15 Uhr",
+      "Theater, So 15 Uhr. Kinder unter 3 Jahren sowie Säuglinge haben noch keinen Einlass.",
     ])
       expect(complaints([line], [], { 3: "ab-3" }), line).toEqual([]);
+    // „Keinen Eintritt“ zahlen heißt: Sie dürfen hinein
+    expect(complaints(["So 15 Uhr, Kinder unter 3 Jahren zahlen keinen Eintritt"], [], { 3: "ab-3" })).toHaveLength(1);
     expect(complaints(["Spielkreis bis 3 Jahre, Mi 9 Uhr. Nicht in den Ferien"], [], { 3: "ohne-kind" })).toHaveLength(
       1,
     );
@@ -600,5 +611,63 @@ describe("complaintsOf: Widerspricht die Antwort der eigenen Detailseite? (Plan 
 
   it("steht nicht fest, dass es seine Seite ist, fragt niemand", () => {
     expect(found(yoga({ price: undefined }, false))).toEqual([]);
+  });
+});
+
+describe("complaintsOf: Seitenverzeichnis (Plan 0097)", () => {
+  const [ONE, TWO] = ["https://beispiel.de/baer-1/", "https://beispiel.de/baer-2/"];
+  const page = [ONE, TWO, "https://beispiel.de/impressum/"];
+  const details = [
+    `## Seite 2: ${ONE} (html)\nDer Bär\nSamstag, 9. Januar 2027, 10 Uhr`,
+    `## Seite 3: ${TWO} (html)\nDer Bär\nSonntag, 10. Januar 2027, 10 Uhr`,
+    "## Seite 4: https://beispiel.de/impressum/ (html)\nImpressum",
+  ].join("\n\n");
+
+  it("übergeht die Antwort eine Adresse, deren Seite einen Termin nennt, geht sie zurück", () => {
+    const over = { details };
+    const bear = offer("Der Bär", [3], { url: ONE, ...dates("2027-01-09") });
+    const said =
+      "Zeile 4 („https://beispiel.de/baer-2/“): Tag, Uhrzeit oder Ferien, aber weder in lines eines Angebots noch unter other";
+    expect(complaints(page, [bear], {}, over)).toEqual([said]);
+    expect(complaints(page, [bear], { 4: "ab-3" }, over)).toEqual([]);
+  });
+
+  it("ein Grund, dem ihre Seite widerspricht, geht zurück wie bei einer gewöhnlichen Zeile", () => {
+    const shown = (text: string) => ({ details: `## Seite 2: ${ONE} (html)\nDer Bär\n${text}` });
+    const said = (reason: OtherReason, text: string) => complaints([ONE], [], { 3: reason }, shown(text));
+    expect(said("vorbei", "Samstag, 9. Januar 2027, 10 Uhr")).toEqual([
+      "Zeile 3 („https://beispiel.de/baer-1/“): vorbei, aber der 2027-01-09 kommt erst noch",
+    ]);
+    expect(said("ab-3", "Ab 2,5 Jahren")).toEqual([expect.stringContaining("nennt ein Alter unter 3 Jahren")]);
+    expect(said("ab-3", "Ab 3 Jahren")).toEqual([]);
+  });
+
+  it("ein bekanntes Angebot, dessen Seite noch dasselbe sagt, ist nicht weg", () => {
+    const { event } = offer("Hasenfratz", [], { url: ONE, ...dates("2027-01-09") });
+    const over = { details: details.replace("Der Bär", "Hasenfratz"), gone: [{ event, label: "K1 („Hasenfratz“)" }] };
+    expect(complaints(page, [], { 3: "ohne-kind", 4: "ohne-kind" }, over)).toEqual([
+      expect.stringContaining("K1 („Hasenfratz“): steht noch in Zeile 3"),
+    ]);
+  });
+
+  it("ein Satz zu Ferien auf der Seite daneben gilt nicht für dieses Angebot", () => {
+    const schedule: RawEvent["schedule"] = { kind: "weekly", weekdays: ["SA"], start: "10:00", from: "2027-01-09" };
+    const group = { ...offer("Der Bär", [3], { url: ONE, schedule }), pause: "unbelegt" as const };
+    const holidays = details.replace("Sonntag, 10. Januar 2027, 10 Uhr", "In den Ferien geschlossen");
+    expect(complaints(page, [group], { 4: "ohne-termin" }, { details: holidays })).toEqual([]);
+  });
+
+  it("was auf der Seite daneben steht, gehört zu einer anderen Vorstellung", () => {
+    const { event } = offer("Hasenfratz", [], { url: ONE, ...dates("2027-01-09") });
+    const lost = [{ event, label: "K1 („Hasenfratz“)" }];
+    const sorted = { 3: "ohne-kind", 4: "ohne-kind" } as const;
+    // „demnächst“ steht nebenan und entschuldigt nicht, dass K1 fehlt
+    const soon = details.replace("Der Bär", "Hasenfratz").replace("Sonntag, 10. Januar 2027", "demnächst, Sonntag");
+    expect(complaints(page, [], sorted, { details: soon, gone: lost })).toEqual([
+      expect.stringContaining("K1 („Hasenfratz“): steht noch in Zeile 3"),
+    ]);
+    // Titel auf der einen, Tag und Uhrzeit auf der anderen Seite: Das ist nicht K1
+    const apart = details.replace("Der Bär\nSonntag", "Hasenfratz\nSonntag");
+    expect(complaints(page, [], sorted, { details: apart, gone: lost })).toEqual([]);
   });
 });

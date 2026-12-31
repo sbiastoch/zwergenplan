@@ -9,6 +9,7 @@
 import type { MergedProvider } from "../../../src/domain/found-venues.ts";
 import type { Offer } from "../../../src/domain/schema.ts";
 import { berlinIsoDate } from "../../../src/domain/time.ts";
+import { isDirectory } from "./details.ts";
 import type { ProviderRaw } from "./raw.ts";
 import { unitIdOf } from "./units.ts";
 import { samePage } from "./url.ts";
@@ -69,10 +70,14 @@ const pageRemoved = (offer: Offer, provider: MergedProvider, raw: ProviderRaw | 
 const linksOwnPage = (offer: Offer, provider: MergedProvider | undefined) =>
   provider?.programme.some((g) => g.detail !== undefined && offer.url.startsWith(g.detail)) === true;
 
+/** Die Liste, auf der es stand; ein Seitenverzeichnis hilft Eltern nicht, dann die Website (wie `withoutGone`) */
+const listOf = ({ sourceUrl }: Offer, provider: MergedProvider | undefined): string =>
+  provider && isDirectory(sourceUrl) ? provider.url : sourceUrl;
+
 /**
  * Laufende Kurse des Vorstands, die in `next` fehlen und bleiben, mit dem Lauf, seit dem sie fehlen. Es gehen: Anbieter
- * oder Ort nicht mehr im Katalog, Seite entfernt oder von einem Menschen abgelehnt, Angebot vom Richter zurückgenommen (Plan 0098). Wer seine eigene Seite verlinkt
- * (`linksOwnPage`), verlinkt ab dann die Liste.
+ * oder Ort nicht mehr im Katalog, Seite entfernt oder von einem Menschen abgelehnt, Angebot vom Richter
+ * zurückgenommen (Plan 0098). Wer seine eigene Seite verlinkt (`linksOwnPage`), verlinkt ab dann die Liste (`listOf`).
  */
 export function runningCoursesToKeep(o: {
   previous: readonly Offer[];
@@ -95,7 +100,7 @@ export function runningCoursesToKeep(o: {
     })
     .map((old) => ({
       ...old,
-      ...(linksOwnPage(old, byId.get(old.providerId)) ? { url: old.sourceUrl } : {}),
+      ...(linksOwnPage(old, byId.get(old.providerId)) ? { url: listOf(old, byId.get(old.providerId)) } : {}),
       unlistedSince: old.unlistedSince ?? o.generatedAt,
     }));
 }

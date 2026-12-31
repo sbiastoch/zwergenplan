@@ -209,6 +209,11 @@ export const Read = z
   .strictObject({
     /** letzte ganze Lesung; an ihrem Wechsel erkennt das ID-Gate, was es prüfen muss (ADR 0041) */
     whole: Instant,
+    /**
+     * Bis zu diesem Tag sind die Termine der Seite sicher gelesen; was später liegt, führt sie unter `vorbei`
+     * (`dueRows`). Fehlte einer Folgelesung eine Detailseite, bleibt der Tag der Lesung davor
+     */
+    until: z.iso.date().optional(),
     /** Prüfsumme des Katalogauszugs, den das Modell sah (`catalogExcerpt`) */
     excerpt: z.string().min(1),
     /** Prüfsummen aller Zeilen (`packKeys`) */

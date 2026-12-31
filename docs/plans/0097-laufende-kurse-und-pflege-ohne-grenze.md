@@ -73,7 +73,8 @@ Kosten des Laufs vom 30.12.: 137 Aufrufe, 37 von 121 Minuten im Modell, 0,40 $ A
 - Katalog: Gemeindeseiten für `ev-altenfurt-minigottesdienst` und `ev-emmaus-gartenstadt`, Gemeindebriefe für `ev-zerzabelshof-musikzwerge` und `ev-st-jobst`; alle vier ohne `coveredBy`. Neu: `ev-st-matthaeus-nordstadt`, `kunsthalle-nuernberg`. Die Gruppen der Kulturläden kommen zu `kindertheaterreihe-kuf`, das jetzt „Kulturläden Nürnberg (KUF)“ heißt: Zwei Anbieter an denselben Orten machten die Zuordnung aus dem Stadtkalender mehrdeutig. Düsseldorf: `ev-kg-linksrheinisch` (zwei Widgets, Ort Lörick), `tonhalle-duesseldorf` (`detail`, dazu Sterntaler für 2–4 Jahre). Postleitzahl des Zeltnerschlosses berichtigt.
 - `complaints.ts` (Nachtrag nach dem Trockenlauf): Sortiert das Modell eine Zeile als `ohne-kind` oder `ab-3` aus, obwohl sie ein Alter unter 3 als Spanne nennt, bekommt es das vorgehalten. Gemessen am Nachtlauf vom 30.12. (275 Einheiten in drei Netzen): zwei Treffer, beide zu Unrecht aussortiert, kein Fehlalarm. Die weite Fassung (jedes Wort wie „Baby“ oder „Kleinkind“) träfe 203 Zeilen mit `ohne-kind`, fast alle zu Recht aussortiert (Säuglingspflege, Erste Hilfe, Geburtsvorbereitung).
 - Hinweise im Katalog, alle mit „nur“ oder „weglassen“ durchgesehen: `sportgeister-duesseldorf` schloss jedes Familienturnen aus, auch das ab 2,5 Jahren. Neu benannt sind Gruppen, die das Modell wegließ: die „Flitzefüchse“ (Emmaus), die ungarische Mini-Kindergruppe (Loni-Übler-Haus) und „Tanzen für Mama & Baby“ (`hebammen-johannis`). Die letzten zwei leiten Gäste ohne eigenen Eintrag, deshalb hielt das Modell sie für `fremd`.
-- **Nicht hier** (`docs/ideas.md`): Puppentheater Helmholtzstraße, Kunstpalast, neue Ausgaben der Gemeindebriefe finden, offene Einträge der Sammelkalender melden.
+- Nachtrag 2026-12-31 (Nutzer: „Wieso bestehen noch die bekannten Lücken?“): `html-extract.ts` macht aus einem Seitenverzeichnis (`sitemap.xml`) die Liste seiner Adressen, ohne das Datum der letzten Änderung; `detail` holt die Seiten. Damit bekommt das Puppentheater Helmholtzstraße seine Vorstellungen ab Januar, die sonst nirgends verlinkt sind. Eine Einzelseite gehört dort zu der Zeile, die ihre Adresse ist (`placeDetails`); Belege, Link und Einwände nehmen die Seite aus der Zeile des Angebots (`addressesIn`, `compose.ts`), und jede Vorstellung ist ein eigenes Angebot. Andere Seiten bleiben, wie sie sind, `INPUT_EPOCH` also auch. `ev-buchenbuehl-miniclub` liest die Gemeindeseite („regelmäßig mittwochs, 15:00–16:30 Uhr“), ohne `coveredBy`.
+- **Nicht hier** (`docs/ideas.md`): Kunstpalast, Aqua Gym, neue Ausgaben der Gemeindebriefe finden, offene Einträge der Sammelkalender melden.
 
 **E6 – Doku.** `docs/architecture.md` (Invariante „Laufende Kurse“), ADR 0048 (Nachtrag: Detailseiten im Browser), ADR 0003 (Nachtrag: laufende Kurse auch im Anbieter-Sheet), ADR 0033 (Nachtrag 14: E2 bis E4 und E7, ersetzt „höchstens 5 Ertragsbeweise“), ADR 0046 (Nachtrag: Dubletten im Sheet), Plan 0065 (Stufe 5), Skill `babyevents-nuernberg`, Kommentare in `discover.yml` und `cost.ts`, `docs/ideas.md`.
 
@@ -88,7 +89,7 @@ Kosten des Laufs vom 30.12.: 137 Aufrufe, 37 von 121 Minuten im Modell, 0,40 $ A
 3. `io/pflege.test.ts`: Trockenlauf schlägt alle 32 anhängbaren Seiten vor; live bleibt es bei 3 je Anbieter und 20 je Lauf.
 4. `discover-workflow.test.ts`: Zeitlimit der Pflege 330, `BUDGET_PFLEGE` gleich `PFLEGE_BUDGET_MIN`; `netz` geprüft.
 5. E2E `anbieter-inhalt.spec.ts`: Am 20.10. steht PEKiP im Sheet unter „Laufende Kurse (1)“ und öffnet sein Detail; am 5.10. gibt es den Abschnitt nicht. Hat ein Anbieter nur laufende Kurse, sagen Zeile und Sheet dasselbe.
-6. E8: `sources.test.ts` (Ortsteil, Postleitzahl), `relevance.test.ts` (Spannen, Gegenbeispiele), `html-extract.test.ts` (Hülle, Kurstabelle, Kontaktformular), `input-epoch.test.ts`, `detail-fetcher.test.ts`, `complaints.test.ts` (aussortiert trotz Alter unter 3), `fetch-inputs.test.ts` und `nightly.test.ts` (Detailseite im Browser).
+6. E8: `sources.test.ts` (Ortsteil, Postleitzahl), `relevance.test.ts` (Spannen, Gegenbeispiele), `html-extract.test.ts` (Hülle, Kurstabelle, Kontaktformular, Seitenverzeichnis), `input-epoch.test.ts`, `detail-fetcher.test.ts`, `complaints.test.ts` (aussortiert trotz Alter unter 3), `fetch-inputs.test.ts` und `nightly.test.ts` (Detailseite im Browser). Das Seitenverzeichnis über mehrere Nächte (neue, weggefallene, gestörte und gelöschte Seite, zusammengelegtes Stück) prüft `scripts/pipeline/directory-nights.test.ts`.
 7. `mobile-ux.spec.ts`: Ansicht `anbieter-sheet-laufend`.
 
 ## Schritte
@@ -105,6 +106,7 @@ Kosten des Laufs vom 30.12.: 137 Aufrufe, 37 von 121 Minuten im Modell, 0,40 $ A
 - `/browser-review` am Fixture-Build (320×640, 390×844, 915×412, hell und dunkel): kein Überlauf, keine Konsolenfehler. Wann, was, Ort und Status stehen auf der Kachel wie bei kommenden Angeboten, die Überschrift trennt beide Abschnitte, „Teilen“ und „Schließen“ bleiben unten. Leerer Zustand: „Gerade beginnt nichts Neues.“, darunter die laufenden Kurse.
 - Trockenläufe mit Modell für E5 und E8, zugleich der Schattenlauf für Epoche 6 (lokal, ganze Lesung von 18 Anbietern in vier Netzen): Ampel überall grün, keine Angebots-ID verloren. Nürnberg bekommt 26 neue Angebote bei 12 Anbietern, darunter den Wintertraum (Mo 10–13 Uhr, ab 18.01.2027), Düsseldorf 30 bei drei Anbietern (davon 26 Konzerttermine der Tonhalle). Oldenburg und Potsdam: gleiche Angebote. Eine Einheit hielt das ID-Gate (`brk-familienzentrum`, Sammelkalender, ein PEKiP-Termin), ihr alter Stand bleibt.
 - Der Nachtlauf `vrr` vom 30.12. auf `main` nahm beim ASG-Bildungsforum 22 Angebote heraus. Nachgeprüft an den Kursseiten: alle für Kinder ab 3 oder älter, kein Verlust.
+- Nachtrag 2026-12-31, Trockenläufe: `ev-buchenbuehl-miniclub` 0 → 1 Angebot (mittwochs 15–16:30 Uhr, der 6. Januar mit Feiertagshinweis), `puppentheater-helmholtzstrasse` 0 → 25. Gegenprobe an allen 50 Einzelseiten des Verzeichnisses: genau 25 Vorstellungen ab 2,5 Jahren ab Januar, Tag und Uhrzeit stimmen, die übrigen sind ab 3 Jahren oder vorbei. In einem frühen Lauf fehlten still die vier Termine von „Omas größter Schatz“, denn im Verzeichnis steht das Datum nicht in der Zeile, und der Einwand „weder in lines noch unter other“ griff nicht. Jetzt fragt der Lauf nach, wenn die Seite hinter einer übergangenen Adresse Tag oder Uhrzeit nennt (`complaintsOf`). Zwischendurch verlangte der Hinweis ein Angebot je Stück; das hätte in späteren Nächten Termine verloren (zweites Review, unten). Stand jetzt, ein Angebot je Vorstellung: 25 von 25, jeder Link zeigt auf die Seite mit genau diesem Tag, kein Einwand offen. Fünf Nächte nacheinander mit den echten Seiten und dem endgültigen Code: erste Nacht vier Aufrufe; zweite ohne Änderung keiner; dritte mit einem Bestand, dem zwei Vorstellungen fehlen, einer; vierte ganz neu gelesen vier; fünfte mit lauter neuen Adressen vier. In jeder Nacht 25 von 25, Termine und IDs gleich, jeder Link auf der richtigen Seite, kein Einwand offen. In einem Durchgang davor bekam eine der beiden absichtlich entfernten Vorstellungen eine neue ID, weil das Modell ihren Titel anders schrieb („So 14.02.2027“ statt „So 14.02.“).
 - Offen: die volle Pflege (E4), gemessen am nächsten Wochenlauf.
 
 ## Review (2026-12-30, plan-reviewer): Freigabe mit Änderungen, kein Blocker
@@ -156,3 +158,78 @@ Wegzeit und Routen-Link gelten auch für laufende Kurse, die Schichten passen zu
 | E4 steht da wie gemessen | als Hochrechnung gekennzeichnet, gemessen wird am nächsten Wochenlauf |
 | Toter Verweis im Katalog, falsche Sätze zu Issue, Detailseiten und „Himmelblau“ | berichtigt |
 | Text von sechs Seiten ändert sich ohne `--neu-lesen alle` | begründet in E8 |
+| Major (Seitenverzeichnis): Fällt eine Einzelseite weg, könnte das Angebot auf die XML-Datei verlinken | behoben: Der Code nimmt die nächste Seite aus seinen Zeilen, sonst die Website des Anbieters; Tests in `compose.test.ts` und `details.test.ts`, Nachtrag in ADR 0048 |
+| Kurzes Seitenverzeichnis gälte als leere Seite | behoben (`isBlank`), Test |
+| Miniclub Buchenbühl hat nur eine undatierte Quelle | steht im Angebot, der Vorbehalt in den `notes` |
+
+## Architektur-Reviews des Seitenverzeichnisses (2026-12-31, arch-reviewer)
+
+Gemeinsame Ursache fast aller Befunde: Für den Code war die Zeile nur eine Adresse, ihr Inhalt steht aber auf der Seite dahinter. Jetzt gehört jede Seite zu der Zeile mit ihrer Adresse, jede Zeile steht für sich, und jede Vorstellung ist ein Angebot (ADR 0048, Nachtrag).
+
+**Zweites Review: 1 Blocker, 4 Major**
+
+| Befund | Ergebnis |
+|---|---|
+| Blocker: Nennen zwei Teile dasselbe Stück, zählt nur die verlinkte Seite, die übrigen Termine gehen still verloren | behoben: `ownTexts` nimmt alle Seiten aus den Zeilen, Test in `compose.test.ts` |
+| Major: Eine gestörte Einzelseite kann ihren Termin kosten | siehe Blocker des dritten Reviews |
+| Major: 404 auf einer Einzelseite fällt nicht auf; ein Link und ein Platzstatus für alle Vorstellungen | behoben: ein Angebot je Vorstellung (Hinweis im Katalog und Einwand) |
+| Major: Ein laufender Kurs kann auf die XML-Datei verlinken | behoben (`listOf`, `running-courses.ts`), Test |
+| Minor: Leer-Urteil zu locker, Adressen nicht normalisiert, `.xml` ohne `detail`, Verzeichnis von Verzeichnissen, jeder Teil bekam alle Seiten, Link wandert bei Störung | behoben, je ein Test |
+
+**Drittes Review: 1 Blocker, 1 Major**
+
+| Befund | Ergebnis |
+|---|---|
+| Blocker: Ist die Seite einer bekannten Vorstellung nur gestört und das Modell sagt „weg“, fällt sie still weg; der Test prüfte das nicht | behoben: Das Angebot bleibt wörtlich (`heldAt`), und im Verzeichnis fragt niemand nach unveränderten Nachbarn (`compare`). Test für „weg“, „gleich“ und „anderer Tag“, in der ganzen Lesung mit Rückfrage, in der Folgelesung, obwohl niemand danach fragt |
+| Major: Einwände gegen falsches Aussortieren lesen nur die Adresse | behoben: Sie lesen Zeile und Seite zusammen, zwei Tests |
+| „ab 2,5 Jahren“ galt nicht als Alter unter 3, auch nicht im Filter der Sammelkalender | behoben (`UNDER_THREE`), Test; Gegenprobe an 42 Seiten: keine zusätzliche Rückfrage, eine Zeile mehr gilt als passend |
+| Absage auf einer nicht verlinkten Seite eines zusammengelegten Angebots, ganze Lesung bei geänderter aussortierter Seite | zuerst nur begründet, mit dem vierten Review behoben |
+| Adresse als einziger Text einer gewöhnlichen Seite, robots-Sperre als „gibt es nicht mehr“, `.xml` als einziges Kennzeichen, zwei ungenaue Tests, Website-Knopf des Miniclubs | behoben bzw. im ADR festgehalten |
+
+**Viertes Review: 1 Blocker, 4 Major, 6 Minor**
+
+Der Blocker kam wieder vom Zusammenlegen: Hängt ein Angebot an mehreren Seiten, braucht jede Störung ihre eigene Regel. Statt einer weiteren Regel ist es jetzt verboten.
+
+| Befund | Ergebnis |
+|---|---|
+| Blocker: Ein zusammengelegtes Angebot verliert bei einer gestörten Seite still und dauerhaft Termine | behoben: Jedes Angebot steht auf genau einer Zeile, sonst ist die Antwort ungültig (`compose`), und das Modell erfährt die Regel in der Nachricht (`message.ts`). Der Einwand dazu entfällt |
+| Major: Adresse umbenannt und die neue zugleich gestört | behoben (`heldAt`), Test über vier Nächte |
+| Major: Berichtigung auf einer aussortierten Seite bleibt unbemerkt | behoben (`changedPages`): Dort zählt jede Zeile, und nur diese Seite geht ans Modell |
+| Major: Einwände lesen die Seiten nebenan mit | behoben, zwei Tests |
+| Major: Tests und Plan behaupten mehr, als geprüft wird | berichtigt. Fünf Schutzregeln einzeln ausgebaut: Jedes Mal wird ein Test rot |
+| Minor: eigene Seite, Anschrift und Schuljahr ungeprüft; vergangene Vorstellung löst eine ganze Lesung aus; gedruckte Adresse auf gewöhnlichen Listen; Regel im Prompt widerspricht | behoben, Tests in `compose`, `details` und `directory-nights` |
+| Minor: drei Merkmale für „Verzeichnis“ | im ADR festgehalten: Verzeichnisse stehen nur mit `.xml` im Katalog |
+
+**Nachprüfung des Umbaus: kein Blocker, 3 Major, 7 Minor**
+
+Erlaubt waren nach einem Blocker zwei neue Reviewer, beide sind verbraucht. Den Umbau prüfte deshalb der letzte von ihnen gegen seine eigenen Befunde nach.
+
+| Befund | Ergebnis |
+|---|---|
+| Major: Zwei Angebote ziehen um, oder die neue Adresse steht erst neben der alten: Eines fehlt, bis seine Seite wieder da ist | behoben (`vacantRows`, `listedComparison`): Wessen Adresse fehlt, nach dem fragt der Lauf bei jeder neuen Seite. Acht Abläufe in `directory-nights` |
+| Major: Zwei Teile finden dasselbe bekannte Angebot auf je einer Seite, das ganze Verzeichnis bleibt jede Nacht stehen | behoben (`oneRowEach`), dazu ein Satz in der Nachricht ans Modell |
+| Major: Ein fälliger Termin neben einer bekannten Kalenderreihe kann sie auf ihn kürzen | behoben: Fällige Zeilen gelten schon im Vergleich als neu (`compare`), der Lauf fragt also nach der Reihe |
+| Minor: Grund nur am Kopf einer Reihe, Gehaltenes jede Nacht neu gelesen, Tage von vor der Regel | behoben (`dueRows`, `read.until`), je ein Test |
+| Minor: Der Einwand zu Ferien las im Verzeichnis alle Seiten | behoben |
+| Minor: Das Ersatzmodell erfährt nicht, was an der ersten Antwort falsch war | bleibt: Das ist überall so, und im Nachtlauf ist es dasselbe Modell und wird nicht gefragt |
+| Minor: fehlende Tests, Doku passt nicht ganz | ergänzt und berichtigt. Neun Regeln einzeln ausgebaut: Jedes Mal wird ein Test rot |
+
+**Zweite Nachprüfung, nur der neue Teil: kein Blocker, 2 Major, 6 Minor**
+
+| Befund | Ergebnis |
+|---|---|
+| Major: Ist die Detailseite an dem Tag gestört, an dem sie fällig wird, und der Lauf liest etwas anderes, geht der Termin verloren | behoben: `read.until` rückt nicht weiter, solange eine Detailseite fehlt. Test in `directory-nights` |
+| Major: Ein fälliger Tag verwirft ein Ergebnis, das das ID-Gate hält | behoben: Gehaltenes wird ohne Fälligkeit verglichen (`isDated` in `comparisonWith`), Test bis zur Nacht nach der Übernahme |
+| Minor: Verwechslung zählt als gefunden; Tag und Uhrzeit in zwei Zeilen; spätere Termine einer Reihe ohne Grund; Endtage; gestörte Seite mit Tag in der Adresse; Tests und Doku | behoben, je ein Test |
+
+**Dritte Nachprüfung, nur diese Änderungen: kein Blocker, kein Major, 3 Minor**
+
+| Befund | Ergebnis |
+|---|---|
+| Minor: Die Regel zur gestörten Detailseite greift nicht bei Lesungen ohne `read.until` | behoben, derselbe Test läuft auch mit einem Bestand von vor der Regel |
+| Minor: Der zweite Block eines Angebots mit fester Regel („12.01.–16.03.2027 und 11.01.–14.03.2028“) wird nie fällig | behoben (`spans`), Test mit vier Fällen |
+| Minor: Ungenaues in Plan, ADR 0049 und `raw.ts` | berichtigt |
+
+## Kurse hinter dem Horizont (2026-12-31)
+
+Beim Nachsehen, warum bei der Familien-Bildungsstätte Oldenburg 20 Einwände offen sind, fand sich eine Lücke, die alle Anbieter betrifft: Kurse, die mehr als zwölf Monate voraus liegen, liest nach dem ersten Mal niemand mehr. Ursache, Regel und Messung stehen im Nachtrag von ADR 0049. Geprüft mit den echten Seiten für den 11. bis 28. Januar 2027: Am 12., 14. und 27. gelten je Seite nur die fälligen Einträge als neu, an den übrigen Tagen keiner. In 52 von 324 Einheiten, deren Text vorlag, liegt heute kein übergangener Tag im Zeitraum. Die Regel für bekannte Angebote griffe auf denselben Seiten bei keinem der 132 Angebote mit einzelnen Terminen.

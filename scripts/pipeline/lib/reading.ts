@@ -20,6 +20,8 @@ export interface Known {
   isExcerptNew?: true;
   /** Die Lesung ist verlangt (`--neu-lesen`), weil etwas falsch gelesen war */
   isReread?: true;
+  /** Zeilen eines Seitenverzeichnisses, deren Seite heute fehlt und noch nie gelesen ist (`vacantRows`) */
+  vacant?: readonly number[];
   since?: {
     comparison: Comparison;
     /** Zeilen von heute, zu denen die letzte Lesung einen Grund nennt */

@@ -73,3 +73,11 @@ export function toRanges(numbers: Iterable<number>): Range[] {
 /** Bereiche als einzelne Zeilennummern */
 export const numbersIn = (ranges: readonly Range[]): number[] =>
   ranges.flatMap(([from, to]) => Array.from({ length: to - from + 1 }, (_, i) => from + i));
+
+/** Eine Zeile, die nur aus einer Adresse besteht */
+export const ADDRESS = /^https?:\/\/\S+$/;
+/** Stehen auf der Seite nur Adressen, ist sie ein Seitenverzeichnis (Plan 0097); „## …“ sind Überschriften des Abrufs */
+export function isAddressList(rows: readonly string[]): boolean {
+  const own = rows.filter((row) => row !== "" && !row.startsWith("## "));
+  return own.length > 0 && own.every((row) => ADDRESS.test(row));
+}
