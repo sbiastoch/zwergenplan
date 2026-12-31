@@ -1,74 +1,35 @@
 /**
- * ID-Gate im Nachtlauf (ADR 0041; Plan 0049, Nachtrag 2, B2–B5): nach dem Bearbeiten aller Anbieter und vor dem Build.
- * Baut (a) und (b), bestimmt die Verluste je gated Einheit (`lib/id-gate.ts`) und entscheidet je Einheit:
- * hingenommen (`data/id-hinnehmen.yaml`), Urteil des Richters ohne `unklar` → Übernahme samt `keepIds`, sonst Halten
- * (`holdUnit`, Grund `unklar` oder `grenze`). Danach prüft ein dritter Build das Ergebnis aller Entscheidungen gegen
- * (b) (`recheck`). Gibt die geänderten Zustände zurück; schreiben tut der Nachtlauf.
+ * ID-Gate im Nachtlauf (ADR 0041, ADR 0065): nach dem Bearbeiten aller Anbieter und vor dem Build. Baut (a) und (b),
+ * bestimmt die Verluste je gated Einheit (`lib/id-gate.ts`) und lässt den Richter urteilen: `gleich` vererbt die ID
+ * (`keepIds`), `fehlerhaft` und `entfallen` lassen das alte Angebot gehen, `unklar` stellt es strittig, und es bleibt
+ * neben den neuen stehen. Lief der Richter nicht, hält das Gate die Einheit beim alten Stand (`holdUnit`, Grund
+ * `grenze`), und die nächste Nacht versucht es wieder. Danach prüft ein dritter Build das Ergebnis aller Entscheidungen
+ * gegen (b) (`recheck`). Zuletzt sind die strittigen Angebote früherer Nächte dran (`io/id-gate-disputes.ts`). Gibt die
+ * geänderten Zustände zurück; schreiben tut der Nachtlauf.
  */
-import { withFoundVenues } from "../../../src/domain/found-venues.ts";
-import type { OffersFile, Provider } from "../../../src/domain/schema.ts";
-import { type BuildInput, buildFromState, nightlyWindow } from "../lib/build-offers.ts";
+import type { OffersFile } from "../../../src/domain/schema.ts";
+import { disputedIn, isDue } from "../lib/disputed.ts";
 import type { CallRecord } from "../lib/extract.ts";
-import type { FetchedProvider } from "../lib/fetch.ts";
-import {
-  expiredOf,
-  gatedUnits,
-  heldBack,
-  judgeInputOf,
-  type UnitLoss,
-  unitLosses,
-  withKeepIds,
-} from "../lib/id-gate.ts";
-import { decide, type Judge, type Verdict } from "../lib/judge.ts";
-import { type ProviderRaw, type UnitState, venuesFrom } from "../lib/raw.ts";
+import { expiredOf, gatedUnits, heldBack, type UnitLoss, unitLosses } from "../lib/id-gate.ts";
+import { decide } from "../lib/judge.ts";
 import { holdUnit, isGated } from "../lib/refresh.ts";
 import type { IdGateEntry } from "../lib/report.ts";
-import type { RestingFile } from "../lib/resting.ts";
-import { type UnitDef, unitExcerpt, unitsOf } from "../lib/units.ts";
-import { admittedIndexes } from "../lib/verdicts.ts";
-
-export interface IdGateOptions {
-  /** Zustand vor dem Lauf (`data/raw`) */
-  prev: Readonly<Record<string, ProviderRaw>>;
-  /** Zustand nach dem Bearbeiten aller Anbieter */
-  next: Readonly<Record<string, ProviderRaw>>;
-  catalog: readonly Provider[];
-  previous: OffersFile | undefined;
-  /** ruhende Angebote, dieselben wie im Build danach (Plan 0061, E2): gleiche `origins`, Verluste und `listedAt` */
-  resting?: RestingFile;
-  today: string;
-  /** Abrufzeit des Laufs: `since` beim Halten */
-  now: string;
-  generatedAt: string;
-  freeDays: Readonly<Record<string, string>>;
-  sources: BuildInput["sources"];
-  /** Abruf je Anbieter: Eingabetext der Einheit für den Richter */
-  inputs: Readonly<Record<string, FetchedProvider>>;
-  judge: Judge;
-  signal: AbortSignal;
-  /** vor jedem Aufruf des Richters: eigene Bremse und Zeitbudget (`JUDGE_BRAKES`, `JUDGE_BUDGET_MIN`) */
-  mayJudge: (calls: readonly CallRecord[]) => boolean;
-  /** Eintrag in `data/id-hinnehmen.yaml` für Anbieter und Beginn des Haltens (`acceptanceFor`) */
-  accepted: (providerId: string, heldSince: string) => { grund: string } | undefined;
-  /** IDs, die der Aufnahme-Richter bestätigt zurücknahm (Plan 0098, P4a): Sie dürfen fehlen */
-  withdrawn?: ReadonlySet<string>;
-}
-
-export interface IdGateResult {
-  /** geänderte Zustände je Anbieter (nur die mit gerichteten Einheiten) */
-  raws: Record<string, ProviderRaw>;
-  entries: IdGateEntry[];
-  calls: CallRecord[];
-  /** Einheiten, die gehalten wurden (Ergebnis `gehalten` im Bericht) */
-  held: Record<string, string[]>;
-}
-
-const titled = (loss: UnitLoss, verdicts?: readonly Verdict[]) =>
-  loss.lost.map((offer) => {
-    const v = verdicts?.find((x) => x.id === offer.id);
-    const reason = v && "reason" in v ? v.reason : undefined;
-    return { id: offer.id, title: offer.title, ...(v ? { kind: v.kind } : {}), ...(reason ? { reason } : {}) };
-  });
+import {
+  carriedIn,
+  currentOf,
+  disinherit,
+  dispute,
+  type GateContext,
+  gateContext,
+  type IdGateOptions,
+  type IdGateResult,
+  inconsistent,
+  inherit,
+  setUnit,
+  titled,
+  unitOf,
+} from "./id-gate-context.ts";
+import { judgeDisputes } from "./id-gate-disputes.ts";
 
 /**
  * Fehler im Gate (Programmfehler, inkonsistenter Zustand) dürfen den Nachtlauf nicht kippen und keine ID kosten
@@ -76,14 +37,15 @@ const titled = (loss: UnitLoss, verdicts?: readonly Verdict[]) =>
  */
 export async function runIdGate(o: IdGateOptions): Promise<IdGateResult> {
   const calls: CallRecord[] = [];
+  const g = gateContext(o, { raws: {}, entries: [], calls, held: {} });
   try {
-    return await gate(o, calls);
+    await gate(g);
+    return g.out;
   } catch (e) {
     const why = `ID-Gate: ${e instanceof Error ? e.message : String(e)}`;
-    const out: IdGateResult = { raws: {}, entries: [], calls, held: {} };
     try {
-      holdAll(o, out, gatedUnits(o.prev, o.next), why);
-      return out;
+      holdAll(g, gatedUnits(o.prev, o.next), why);
+      return g.out;
     } catch {
       // auch das Halten scheitert (Arch-Review 2, m2): die gated Einheiten auf den Vorstand zurück, ohne `held`. Die
       // nächste Nacht beginnt wieder beim alten Stand; keine ID geht verloren
@@ -120,282 +82,163 @@ function revertAll(o: IdGateOptions, calls: CallRecord[], why: string): IdGateRe
   return out;
 }
 
-/** Alle noch nicht gehaltenen gated Einheiten mit `grenze` halten (Ergebnis wie Stand (b)). */
-function holdAll(o: IdGateOptions, out: IdGateResult, gated: ReturnType<typeof gatedUnits>, why: string): void {
-  for (const [providerId, units] of gated)
-    for (const unit of [...units].sort())
-      if (!out.held[providerId]?.includes(unit))
-        holdAfterCheck(o, out, { providerId, unit, lost: [] }, unit, "grenze", why);
+/** Alles zurück auf Stand (b): Jede gated Einheit wird gehalten, und keine Entscheidung dieser Nacht gilt. */
+function holdAll(g: GateContext, gated: ReturnType<typeof gatedUnits>, why: string): void {
+  g.out.raws = {};
+  g.out.held = {};
+  g.out.entries = [];
+  g.allowed = new Set(g.o.withdrawn);
+  for (const [providerId, units] of gated) for (const unit of [...units].sort()) hold(g, { providerId, unit }, [], why);
 }
 
-const unitsIn = (raw: ProviderRaw | undefined) => (raw ? raw.units : {});
-
-/** Inkonsistenter Zustand im Gate: nie still durchlassen (Arch-Review m1), sondern über `runIdGate` halten. */
-function inconsistent(what: string): never {
-  throw new Error(`inkonsistenter Zustand: ${what}`);
+/** Eine Einheit beim alten Stand halten; das neue Ergebnis (ohne Erbe) wartet auf die nächste Nacht */
+function hold(
+  g: GateContext,
+  { providerId, unit }: Pick<UnitLoss, "providerId" | "unit">,
+  lost: UnitLoss["lost"],
+  note: string,
+): void {
+  const prev = g.o.prev[providerId]?.units[unit];
+  const fresh = g.o.next[providerId]?.units[unit];
+  if (!prev || !fresh || fresh.inputHash === undefined || fresh.model === undefined)
+    inconsistent(`${providerId} ${unit} ohne alten oder neuen Stand`);
+  setUnit(g, providerId, unit, holdUnit(prev, fresh, { since: g.o.now, lost: lost.map((x) => x.id) }));
+  g.out.held[providerId] = [...(g.out.held[providerId] ?? []), unit];
+  g.out.entries.push({ provider: providerId, unit, outcome: "gehalten", held: "grenze", ids: titled(lost), note });
 }
 
-async function gate(o: IdGateOptions, calls: CallRecord[]): Promise<IdGateResult> {
-  const out: IdGateResult = { raws: {}, entries: [], calls, held: {} };
+const report = (g: GateContext, loss: UnitLoss, entry: Pick<IdGateEntry, "outcome" | "ids" | "note">) =>
+  g.out.entries.push({ provider: loss.providerId, unit: loss.unit, ...entry });
+
+async function gate(g: GateContext): Promise<void> {
+  const { o } = g;
   const gated = gatedUnits(o.prev, o.next);
-  if (gated.size === 0) return out;
-  const build = (raws: Readonly<Record<string, ProviderRaw>>) =>
-    buildFromState({
-      raws,
-      catalog: o.catalog,
-      previous: o.previous,
-      today: o.today,
-      freeDays: o.freeDays,
-      generatedAt: o.generatedAt,
-      sources: o.sources,
-      ...(o.resting ? { resting: o.resting } : {}),
-      // sonst sähe ein Verlust durch unsere Lesung wie das normale Ende eines Kurses aus (Plan 0068, E2)
-      keepRunning: false,
-    });
-  const b = build(heldBack(o.prev, o.next, gated));
+  if (gated.size > 0) await judgeLosses(g, gated);
+  if ([...disputedIn(g.now()).values()].some((d) => isDue(d, o.today))) await askAgain(g);
+}
+
+/** Ein Fehler beim zweiten Fragen verwirft nur diese Antworten; die Urteile der Nacht davor im Ablauf bleiben */
+async function askAgain(g: GateContext): Promise<void> {
+  const before = { raws: { ...g.out.raws }, entries: [...g.out.entries], allowed: new Set(g.allowed) };
+  try {
+    await judgeDisputes(g);
+  } catch (e) {
+    g.out.raws = before.raws;
+    g.out.entries = before.entries;
+    g.allowed = before.allowed;
+    const note = `Strittige Angebote: ${e instanceof Error ? e.message : String(e)}`;
+    for (const [provider, raw] of Object.entries(g.now())) {
+      const ids = (raw.disputed ?? []).filter((d) => isDue(d, g.o.today)).map((d) => d.id);
+      const lost = (g.o.previous?.offers ?? []).filter((x) => ids.includes(x.id));
+      if (lost.length > 0) g.out.entries.push({ provider, unit: "", outcome: "strittig", ids: titled(lost), note });
+    }
+  }
+}
+
+async function judgeLosses(g: GateContext, gated: ReturnType<typeof gatedUnits>): Promise<void> {
+  const { o, allowed, window } = g;
+  const b = g.build(heldBack(o.prev, o.next, gated));
   // Ohne gültigen Stand (b) gibt es keinen Vergleich: alle gated Einheiten halten (nächste Nacht erneut). Der Build
   // danach scheitert dann wie (b) und schreibt keine offers.json; die IDs bleiben so sicher (ADR 0041)
-  if (!b.file) {
-    holdAll(o, out, gated, `Vergleichsstand (b) gescheitert: ${b.report.errors.slice(0, 2).join("; ")}`);
-    return out;
+  if (!b.file) return holdAll(g, gated, `Vergleichsstand (b) gescheitert: ${b.report.errors.slice(0, 2).join("; ")}`);
+  const a = g.build(o.next);
+  // (a) scheitert nur an den neuen Ergebnissen: alle gated Einheiten halten, nächste Nacht erneut
+  if (!a.file) {
+    holdAll(g, gated, `Build mit den neuen Ergebnissen gescheitert: ${a.report.errors.slice(0, 2).join("; ")}`);
+    return;
   }
-  const a = build(o.next);
-  const losses: UnitLoss[] = a.file
-    ? unitLosses({
-        previous: o.previous,
-        a: a.file,
-        b: b.file,
-        origins: b.report.origins,
-        unitOf: b.unitOf,
-        gated,
-        today: o.today,
-      })
-    : // (a) scheitert nur an den neuen Ergebnissen: alle gated Einheiten halten, nächste Nacht erneut
-      [...gated].flatMap(([providerId, units]) => [...units].map((unit) => ({ providerId, unit, lost: [] })));
-  // Der Richter kennt auch die gefundenen Orte, sonst hielte er sie für falsch
-  const byId = new Map(withFoundVenues(o.catalog, venuesFrom(o.next)).map((p) => [p.id, p] as const));
-  const window = { from: o.today, to: nightlyWindow(o.today).horizon.to, freeDays: o.freeDays };
-  let stopped = false;
-  /** Verluste, die gehen dürfen: Urteil `fehlerhaft`/`entfallen`, hingenommen oder zurückgenommen */
-  const allowed = new Set<string>(o.withdrawn);
-
-  for (const { lost: all, ...rest } of losses) {
-    const state = unitsIn(o.next[rest.providerId])[rest.unit];
-    const expired = state ? expiredOf(all, state, window) : [];
-    for (const x of expired) allowed.add(x.id);
-    // Scheitert der Build (a), nennt der Verlust keine IDs, und die Einheit muss trotzdem warten
-    if (all.length > 0 && all.every((x) => allowed.has(x.id))) continue;
+  const compare = {
+    previous: o.previous,
+    b: b.file,
+    origins: b.report.origins,
+    unitOf: b.unitOf,
+    gated,
+    today: o.today,
+  };
+  for (const { lost: all, ...rest } of unitLosses({ ...compare, a: a.file })) {
+    const { providerId, unit } = rest;
+    const state = unitOf(currentOf(g, providerId), unit);
+    for (const x of expiredOf(all, state, window)) allowed.add(x.id);
     const loss: UnitLoss = { ...rest, lost: all.filter((x) => !allowed.has(x.id)) };
-    const raw = out.raws[loss.providerId] ?? o.next[loss.providerId];
-    const prevRaw = o.prev[loss.providerId];
-    const provider = byId.get(loss.providerId);
-    if (!raw || !prevRaw || provider?.role !== "anbieter")
-      inconsistent(`${loss.providerId} ohne Zustand oder nicht im Katalog`);
-    const prevUnit = prevRaw.units[loss.unit];
-    const nextUnit = raw.units[loss.unit];
-    if (!prevUnit || !nextUnit) inconsistent(`${loss.providerId} ${loss.unit} fehlt`);
-    const set = (state: UnitState) => {
-      out.raws[loss.providerId] = { ...raw, units: { ...raw.units, [loss.unit]: state } };
-    };
-    const hold = (reason: "unklar" | "grenze", verdicts?: readonly Verdict[], note?: string) => {
-      set(holdUnit(prevUnit, nextUnit, { since: o.now, reason, lost: loss.lost.map((x) => x.id) }));
-      out.held[loss.providerId] = [...(out.held[loss.providerId] ?? []), loss.unit];
-      out.entries.push({
-        provider: loss.providerId,
-        unit: loss.unit,
-        outcome: "gehalten",
-        held: reason,
-        ids: titled(loss, verdicts),
-        ...(note ? { note } : {}),
-      });
-    };
+    if (loss.lost.length === 0) continue;
     if (loss.crossUnit) {
-      hold("unklar", undefined, "Verlust über eine andere Einheit (vereinigt), kein Urteil möglich");
+      for (const x of loss.lost) dispute(g, loss, x);
+      const note = "Verlust über eine andere Einheit (vereinigt), heute kein Urteil möglich";
+      report(g, loss, { outcome: "strittig", ids: titled(loss.lost), note });
       continue;
     }
-    if (!a.file) {
-      hold(
-        "grenze",
-        undefined,
-        `Build mit den neuen Ergebnissen gescheitert: ${a.report.errors.slice(0, 2).join("; ")}`,
-      );
-      continue;
-    }
+    const provider = g.providerOf(providerId);
+    const held = o.prev[providerId]?.units[unit]?.held;
+    if (!provider) inconsistent(`${providerId} nicht im Katalog`);
     // Hinnehmen deckt nur die Verluste, die beim Halten feststanden: Kostet eine neue Extraktion (geänderte Seite)
     // weitere IDs, hat die niemand hingenommen, und der Richter urteilt
-    const covered = new Set(prevUnit.held?.lost ?? []);
     const acceptance =
-      prevUnit.held && loss.lost.every((x) => covered.has(x.id))
-        ? o.accepted(loss.providerId, prevUnit.held.since)
-        : undefined;
+      held && loss.lost.every((x) => held.lost.includes(x.id)) ? o.accepted(providerId, held.since) : undefined;
     if (acceptance) {
       for (const x of loss.lost) allowed.add(x.id);
-      out.raws[loss.providerId] = raw;
-      out.entries.push({
-        provider: loss.providerId,
-        unit: loss.unit,
-        outcome: "hingenommen",
-        ids: titled(loss),
-        note: acceptance.grund,
-      });
+      report(g, loss, { outcome: "hingenommen", ids: titled(loss.lost), note: acceptance.grund });
       continue;
     }
-    const unit = o.inputs[loss.providerId]?.units.find((u) => u.id === loss.unit);
-    if (stopped || !unit || unit.status === "fehler" || o.signal.aborted || !o.mayJudge(out.calls)) {
-      hold(
-        "grenze",
-        undefined,
-        unit && unit.status !== "fehler" ? "Richter nicht gelaufen (Bremse, Zeit oder Abbruch)" : "Eingabe fehlt",
-      );
+    const answer = await g.ask({ provider, unit, lost: loss.lost, carried: carriedIn(a) });
+    if (answer.kind === "fehlt") {
+      hold(g, loss, loss.lost, answer.reason);
       continue;
     }
-    const def = unitsOf(provider, { candidates: true, hadKandidaten: true }).find((d) => d.id === loss.unit);
-    // Eine alte ID auf einem ausgeschlossenen Event wäre verloren
-    const shownIndexes = admittedIndexes(provider, loss.unit, nextUnit);
-    const input = judgeInputOf({
-      excerpt: unitExcerpt(provider, def ?? ({ id: loss.unit, beilagen: [] } satisfies UnitDef)),
-      unit: loss.unit,
-      text: unit.text,
-      details: unit.detailText,
-      layout: { pageUrls: unit.pages.map((p) => p.url), candidates: unit.candidates.length },
-      lost: loss.lost,
-      events: shownIndexes.flatMap((i) => nextUnit.events[i] ?? []),
-      a: a.file,
-      previous: o.previous,
-      window,
-    });
-    let r: Awaited<ReturnType<Judge>>;
-    try {
-      r = await o.judge(input, o.signal);
-    } catch (e) {
-      // Ein Programmfehler oder Abbruch im Richter darf den Lauf nicht kippen: Halten wie bei jedem anderen Fehler
-      r = { outcome: { kind: "fehler", reason: `Richter: ${e instanceof Error ? e.message : String(e)}` }, calls: [] };
+    const decision = decide(answer.verdicts);
+    const offerOf = (id: string) =>
+      loss.lost.find((x) => x.id === id) ?? inconsistent(`Urteil über ${id} ohne Verlust`);
+    for (const v of decision.dropped) {
+      allowed.add(v.id);
+      if (v.kind === "fehlerhaft" || v.kind === "entfallen")
+        dispute(g, loss, offerOf(v.id), { askedOn: o.today, ended: v.kind });
     }
-    out.calls.push(...r.calls);
-    if (r.outcome.kind !== "ok") {
-      if (r.outcome.kind === "abort") stopped = true;
-      hold("grenze", undefined, r.outcome.kind === "abort" ? `Richter: ${r.outcome.abort}` : r.outcome.reason);
-      continue;
-    }
-    // je verlorener ID genau ein Urteil; fehlt eins (Richter ohne `readVerdicts`), ist es unklar
-    const given = r.outcome.verdicts;
-    const verdicts = loss.lost.map(
-      (x): Verdict => given.find((v) => v.id === x.id) ?? { id: x.id, kind: "unklar", reason: "kein Urteil" },
-    );
-    const decision = decide(verdicts);
-    if (!decision.adopt) {
-      hold("unklar", verdicts);
-      continue;
-    }
-    for (const v of decision.dropped) allowed.add(v.id);
-    // nur mit Lage: Sonst zöge ein „gleich“ ein bekanntes Angebot an den offenen Ort (Plan 0086, E4)
-    const known = new Set(provider.venues.flatMap((v) => (v.geo ? [v.id] : [])));
-    const unclear = new Set(raw.places?.flatMap((p) => (p.reason === "unklar" ? [p.id] : [])));
-    const placed = (id: string, venueId: string) => {
-      const old = o.previous?.offers.find((x) => x.id === id)?.venueId;
-      if (known.has(venueId) || old === undefined || old === venueId) return undefined;
-      // An den unklaren Ort zieht es auch später nicht; vom unklaren geht es sofort an den offenen
-      if (unclear.has(venueId)) return provider.venues.some((v) => v.id === old) ? { venueId: old } : undefined;
-      return known.has(old) ? { venueId: old, movingTo: venueId } : undefined;
-    };
-    const keepIds = decision.keepIds.map((k) => ({ ...k, index: shownIndexes[k.index] ?? k.index }));
-    set(withKeepIds(nextUnit, keepIds, placed));
-    out.entries.push({
-      provider: loss.providerId,
-      unit: loss.unit,
-      outcome: "uebernommen",
-      ids: titled(loss, verdicts),
-    });
+    inherit(g, provider, unit, decision.keepIds);
+    for (const v of decision.open) dispute(g, loss, offerOf(v.id), v.formal ? {} : { askedOn: o.today });
+    report(g, loss, { outcome: "uebernommen", ids: titled(loss.lost, answer.verdicts) });
   }
-  recheck({ o, out, b: b.file, origins: b.report.origins, unitOf: b.unitOf, gated, allowed, build });
-  return out;
+  recheck(g, gated, compare);
 }
 
 /**
- * Nachprüfung nach den Urteilen: Der Build mit allen Übernahmen darf keine ID verlieren, die (b) hat, außer der
- * Richter ließ sie gehen (`fehlerhaft`/`entfallen`) oder ein Mensch nahm sie hin (`allowed`). Die Verluste in (a)
- * gelten nur, solange alle gated Einheiten übernommen werden: Hält das Gate eine davon, kann eine andere eine ID
- * kosten, die in (a) die gehaltene trug; ein Erbe (`keepIds`) kann im Build an einer Dublette oder einem Konflikt
- * scheitern. Je solchem Verlust wird erst die Einheit gehalten, aus der das Angebot in (b) stammt, sonst jede
- * übernommene gated Einheit des Anbieters, bis nichts fehlt. Grund `grenze`: Eine so gehaltene Einheit hatte oft gar
- * kein eigenes Urteil (ihr Verlust zeigte sich erst nach dem Halten einer anderen); die nächste Nacht legt sie dem
- * Richter vor. Scheitert dagegen ein Erbe dauerhaft, kostet das einen Aufruf je Nacht, bis ein Mensch eingreift.
+ * Nachprüfung nach den Urteilen: Der Build mit allen Entscheidungen darf keine ID verlieren, die (b) hat, außer sie darf
+ * gehen (`allowed`). Die Verluste in (a) gelten nur, solange alle gated Einheiten übernommen werden: Hält das Gate eine
+ * davon, kann eine andere eine ID kosten, die in (a) die gehaltene trug; ein Erbe (`keepIds`) kann im Build an einer
+ * Dublette oder einem Konflikt scheitern. Ein solches Angebot wird strittig. Fehlt es dann immer noch, gibt es seinen Ort
+ * nicht mehr (`disputedToKeep`), und es geht.
  */
-function recheck(p: {
-  o: IdGateOptions;
-  out: IdGateResult;
-  b: OffersFile;
-  origins: Readonly<Record<string, string>>;
-  unitOf: Readonly<Record<string, string>>;
-  gated: ReturnType<typeof gatedUnits>;
-  allowed: ReadonlySet<string>;
-  build: (raws: Readonly<Record<string, ProviderRaw>>) => ReturnType<typeof buildFromState>;
-}): void {
-  const { o, out } = p;
-  const isHeld = (providerId: string, unit: string) => out.held[providerId]?.includes(unit) ?? false;
+function recheck(
+  g: GateContext,
+  gated: ReturnType<typeof gatedUnits>,
+  compare: Omit<Parameters<typeof unitLosses>[0], "a"> & { b: OffersFile },
+): void {
+  const { out, allowed } = g;
   for (;;) {
-    const c = p.build({ ...o.next, ...out.raws });
+    const c = g.build(g.now());
     // Scheitert die Mischung aus übernommenen und gehaltenen Einheiten (Arch-Review M3), alles halten: Das ist (b)
     if (!c.file) {
-      holdAll(o, out, p.gated, `Build nach den Urteilen gescheitert: ${c.report.errors.slice(0, 2).join("; ")}`);
+      holdAll(g, gated, `Build nach den Urteilen gescheitert: ${c.report.errors.slice(0, 2).join("; ")}`);
       return;
     }
-    const missing = unitLosses({
-      previous: o.previous,
-      a: c.file,
-      b: p.b,
-      origins: p.origins,
-      unitOf: p.unitOf,
-      gated: p.gated,
-      today: o.today,
-    })
-      .map((loss) => ({ ...loss, lost: loss.lost.filter((x) => !p.allowed.has(x.id)) }))
+    const missing = unitLosses({ ...compare, a: c.file })
+      .map((loss) => ({ ...loss, lost: loss.lost.filter((x) => !allowed.has(x.id)) }))
       .filter((loss) => loss.lost.length > 0);
-    let changed = false;
+    if (missing.length === 0) return;
     for (const loss of missing) {
-      const units = isHeld(loss.providerId, loss.unit)
-        ? [...(p.gated.get(loss.providerId) ?? [])].filter((u) => !isHeld(loss.providerId, u))
-        : [loss.unit];
-      for (const unit of units) changed = holdAfterCheck(o, out, loss, unit, "grenze") || changed;
+      const known = new Set(currentOf(g, loss.providerId).disputed?.map((d) => d.id));
+      for (const x of loss.lost)
+        if (known.has(x.id)) allowed.add(x.id);
+        else dispute(g, loss, x);
+      // Ein Erbe, das heute nicht trug, stünde auch jedem späteren `gleich` im Weg
+      disinherit(g, loss.providerId, new Set(loss.lost.map((x) => x.id)));
+      const fresh = loss.lost.filter((x) => !known.has(x.id));
+      const gone = loss.lost.filter((x) => known.has(x.id));
+      const seen = new Set(fresh.map((x) => x.id));
+      // Was der Richter dazu sagte, trug nicht: Es zählt nur noch dieser Eintrag
+      for (const e of out.entries) if (e.provider === loss.providerId) e.ids = e.ids.filter((id) => !seen.has(id.id));
+      if (fresh.length > 0)
+        report(g, loss, { outcome: "strittig", ids: titled(fresh), note: "Nachprüfung: Sonst fehlten sie im Build" });
+      if (gone.length > 0) report(g, loss, { outcome: "strittig", ids: titled(gone), note: "Ort fehlt, sie gehen" });
     }
-    if (!changed) return;
+    out.entries = out.entries.filter((e) => e.ids.length > 0 || e.outcome === "gehalten");
   }
-}
-
-/** Halten nach der Nachprüfung (oder ohne Vergleichsstand); ersetzt einen Eintrag der Einheit. */
-function holdAfterCheck(
-  o: IdGateOptions,
-  out: IdGateResult,
-  loss: UnitLoss,
-  unit: string,
-  reason: "unklar" | "grenze",
-  note?: string,
-): boolean {
-  const prevRaw = o.prev[loss.providerId];
-  const raw = out.raws[loss.providerId] ?? o.next[loss.providerId];
-  const fresh = o.next[loss.providerId];
-  if (!prevRaw || !raw || !fresh) inconsistent(`${loss.providerId} ohne Zustand`);
-  const prevUnit = prevRaw.units[unit];
-  // das neue Ergebnis ohne `keepIds`: Das Erbe gilt nur mit dem Urteil, das hier nicht trug
-  const nextUnit = fresh.units[unit];
-  if (!prevUnit || !nextUnit || nextUnit.inputHash === undefined || nextUnit.model === undefined)
-    inconsistent(`${loss.providerId} ${unit} ohne alten oder neuen Stand`);
-  const ids = loss.lost.map((x) => x.id);
-  out.raws[loss.providerId] = {
-    ...raw,
-    units: { ...raw.units, [unit]: holdUnit(prevUnit, nextUnit, { since: o.now, reason, lost: ids }) },
-  };
-  out.held[loss.providerId] = [...(out.held[loss.providerId] ?? []), unit];
-  const at = out.entries.findIndex((e) => e.provider === loss.providerId && e.unit === unit);
-  const entry: IdGateEntry = {
-    provider: loss.providerId,
-    unit,
-    outcome: "gehalten",
-    held: reason,
-    ids: loss.lost.map((x) => ({ id: x.id, title: x.title })),
-    note: note ?? `Nachprüfung: ohne Halten fehlten ${ids.join(", ")}`,
-  };
-  if (at >= 0) out.entries.splice(at, 1, entry);
-  else out.entries.push(entry);
-  return true;
 }

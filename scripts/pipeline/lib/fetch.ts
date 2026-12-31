@@ -53,6 +53,13 @@ export function botWall(text: string): string | undefined {
   return hit ? `Bot-Schutz (${hit.name})` : undefined;
 }
 
+/**
+ * PDF, Bild oder Archiv hinter einer Adresse, die nach einer Seite aussieht. Als HTML zerlegt, ergibt das keinen Text,
+ * und eine große Datei hält den ganzen Lauf auf
+ */
+export const isFile = (body: string): boolean => body.startsWith("%PDF-") || body.slice(0, 1000).includes("\0");
+export const NOT_A_PAGE = "eine Datei, keine Seite";
+
 /** Text einer abgerufenen Seite je Art. Links stehen nicht in der Eingabe. */
 export function programmeText(kind: PageTask["kind"], body: string, finalUrl: string): string {
   switch (kind) {

@@ -207,9 +207,15 @@ Auswahl der Anbieter; eine Adresse, die nicht in der Liste stand; Bereich und ro
 2. **Stimmen die Werte?** Ein getrennter Prüfer (Opus mit `high`, ohne die Antworten zu kennen) sucht zu 60 ergänzten Angaben den Wert auf der Website. Höchstens 5 % falsch, bei weniger als 40 Angaben keine.
 3. Verfehlt Punkt 1 das Ziel, geht die Etappe trotzdem live, sofern Punkt 2 besteht: Sie schadet nicht. Verfehlt sie Punkt 2, bleibt sie aus, bis eine neue Fassung besteht.
 
+**Ergebnis 2026-12-31:** beide Punkte bestanden.
+
+- **Punkt 1:** Bei 15 von 16 Anbietern aus Anhang B fand die Suche die richtige Seite.
+- **Punkt 2:** Zwei Trockenläufe nacheinander, im zweiten durfte die Suche je Netz bis zu 50 Anbieter statt fünf nehmen (zusammen 96). Sie ergänzten 139 Angaben: 30 aus den schon bekannten Seiten, 109 mit der Suche. Ohne Preis sind danach in Nürnberg und Fürth 116 von 337 Angeboten, in Düsseldorf 84 statt 141 von 678, in Potsdam 0 statt 16 von 100, in Oldenburg 18 statt 23 von 125. 60 der 139 prüfte ein eigener Agent (Opus, `high`), der die Werte nicht kannte, höchstens zwei je Anbieter und Wert. 54 fand er auf den Websites, bei 6 sperrten sie ihn; deren Belege stehen im Text, den der eigene Abruf bekommt. **Keiner der 60 Werte ist eindeutig falsch, drei sind ungenau oder strittig:** ein Paketpreis ohne den Einzelpreis (dance maxX), ein Alter ab 0 statt ab der 6. Lebenswoche (DRK) und eins ab 3 Monaten, wo ein Wochenplan von 2024 ab 1 Jahr sagt (SOS Kinderdorf). Zählt man alle drei als falsch, sind es genau 5 %. Den Vergleich hat die umsetzende Session gemacht, nicht der Prüfer.
+- **Bremsen:** auf das Doppelte des Gemessenen gesetzt (`lib/cost.ts`).
+
 ## Etappe 3 – Gezielt nachfragen
 
-**Stand 2026-12-31:** N1 bis N5 und N7 sind umgesetzt (ADR 0064), Punkt 1 der Freigabe ist bestanden (`evals/luecken.md`). Offen sind der Trockenlauf aller Netze, die zweite Nacht und N6. Abweichungen vom Plan: Eine Antwort nur mit Unter- oder Obergrenze gilt, die fehlende ist 0 oder 36. Einen Geburtszeitraum rechnet der Code selbst aus, statt die Antwort zu prüfen. Neben einem Preis für Mitglieder gilt nur der für Nichtmitglieder. Bei Plätzen genügt eine einzelne Zeile, die Kurs und Stand nennt. Kursnummern vergleicht der Code nicht, denn Angebote tragen keine; dafür lehnt er Zeilen mit dem Titel eines anderen Angebots ab. Die Bestätigung durch Opus `low` aus S3 gilt schon hier, für jede Angabe: Der Architektur-Review fand Fragen des Sinns, die Wortlisten nicht lösen (Probestunde, Nachbargruppe). Eine Belegseite, die 14 Tage fehlt, zählt wie ein verschwundener Beleg. `asked` steht je Angabe statt je Angebot. Eine Antwort ohne Beleg nimmt eine Ergänzung erst nach der dritten Nacht zurück. Die gültige Anleitung steht in `scripts/pipeline/prompt/gaps.md`, Anhang A ist ihr Ausgangsstand.
+**Stand 2026-12-31:** N1 bis N5 und N7 sind umgesetzt (ADR 0064), die Freigabe ist bestanden (unten). Offen ist N6. Abweichungen vom Plan: Eine Antwort nur mit Unter- oder Obergrenze gilt, die fehlende ist 0 oder 36. Einen Geburtszeitraum rechnet der Code selbst aus, statt die Antwort zu prüfen. Neben einem Preis für Mitglieder gilt nur der für Nichtmitglieder. Bei Plätzen genügt eine einzelne Zeile, die Kurs und Stand nennt. Kursnummern vergleicht der Code nicht, denn Angebote tragen keine; dafür lehnt er Zeilen mit dem Titel eines anderen Angebots ab. Die Bestätigung durch Opus `low` aus S3 gilt schon hier, für jede Angabe: Der Architektur-Review fand Fragen des Sinns, die Wortlisten nicht lösen (Probestunde, Nachbargruppe). Eine Belegseite, die 14 Tage fehlt, zählt wie ein verschwundener Beleg. `asked` steht je Angabe statt je Angebot. Eine Antwort ohne Beleg nimmt eine Ergänzung erst nach der dritten Nacht zurück. Die gültige Anleitung steht in `scripts/pipeline/prompt/gaps.md`, Anhang A ist ihr Ausgangsstand.
 
 ### N1 – Wer gefragt wird
 
@@ -329,7 +335,34 @@ Entscheidung des Nutzers (2026-12-31): Verlangt die Teilnahme eine Mitgliedschaf
 2. **Trockenlauf aller Netze.** Ein getrennter Prüfer (Opus mit `high`) vergleicht 60 Ergänzungen mit der Website. Höchstens 5 % falsch.
 3. **Zweite Nacht** auf diesem Stand: gleiche IDs, und nur neue oder geänderte Angebote werden gefragt.
 
+**Ergebnis 2026-12-31:** bestanden.
+
+- **Punkt 1:** Mit der endgültigen Fassung (`0eeaca637b87`) zweimal keine falsche von 218 Lücken, 98 und 99 der 117 belegten gefunden (`evals/luecken.md`).
+- **Punkt 2:** gemeinsam mit Etappe 2 gemessen, siehe dort.
+- **Punkt 3:** In der zweiten Nacht wurden zu den schon bekannten Seiten zwei Angebote gefragt, in der ersten 997. In drei Netzen blieben alle IDs gleich. In Düsseldorf bekamen drei Kurse des Geburtshauses neue IDs, die alten ruhen. Mit diesem Plan hat das nichts zu tun: Sechs von sieben Kurslisten der Website fielen in der Nacht aus, und unter den Fassungen desselben Kurses gewann eine andere (`docs/ideas.md`).
+
 ## Etappe 4 – ID-Gate je Angebot
+
+**Stand 2026-12-31:** umgesetzt (ADR 0065), beide Punkte der Freigabe sind bestanden.
+
+| Nachspielen, Richter immer `unklar` | Nächte | neu strittig | höchstens zugleich | letzte Nacht |
+|---|---|---|---|---|
+| `vgn` | 72 | 400 | 203 | 161 von 577 Angeboten |
+| `vrr` | 15 | 32 | 32 | 32 von 850 |
+| `oldenburg` | 7 | 3 | 3 | 3 von 132 |
+| `potsdam` | 2 | 0 | 0 | 0 von 118 |
+
+Kein Build scheiterte, und keine Seite wurde gehalten. Von den IDs mit künftigem Termin gingen in `vgn` 37, alle erklärt: 29 mit ihrem Eintrag im Katalog, 3 mit einer ersetzten Seitenadresse, und 5 hätte der heutige Code auch ohne neue Lesung verloren (sie gingen in denselben Nächten auch in Wirklichkeit). In `oldenburg` gingen 5 mit dem Katalog. So viele strittige Angebote erwarten wir im Betrieb nicht, denn dort entscheidet der Richter.
+
+**Richter:** An 142 Fällen auf 23 Seiten mit bekannter Lösung antworten alte und neue Anleitung gleich, alle richtig (103-mal `gleich`, 39-mal `unklar`, wo das neue Angebot fehlte). Das tritt an die Stelle eines Schattenlaufs über alle Seiten: Geändert ist nur ein Satz über die Folge von `unklar`. **ASG:** Mit den Kursseiten in der Eingabe erkennt der Richter alle zehn Angebote als `fehlerhaft`, mit beiden Anleitungen. Es lag an der Eingabe, und bei späteren Urteilen sind die Kursseiten dabei.
+
+Abweichungen vom Plan: Ein Eintrag in `disputed` merkt sich auch den Ort (`venueId`), sonst verlöre ein strittiges Angebot an einem selbst angelegten Ort diesen in der zweiten Nacht und damit seine ID. `ended` hält das Ende bis nach dem Build fest. `older` nennt, was der Anbieter vor dem Streit schon hatte.
+
+**Architektur-Review:** kein Blocker, fünf Major, sieben Minor, alle eingearbeitet und mit Tests belegt. Vier Wege hätten eine ID gekostet oder vertauscht: Eine gerade beurteilte ID ging an ein neues Angebot, weil ihr Rivale weggefallen war; ein gescheitertes Erbe blockierte jedes spätere `gleich`; die jüngere ID ging ohne Meldung; ein neuer Durchgang ließ ein altes Angebot jung aussehen. Das Nachspielen findet solche Fehler nicht, denn dort sagt der Richter immer `unklar`; es lief nach den Korrekturen noch einmal und bestand (Zahlen oben).
+
+**Zweiter Architektur-Review** über die Korrekturen: kein Blocker, drei Major, sechs Minor, wieder alle eingearbeitet, die Major zuerst als rote Tests. Nach einem späten `gleich` war die jüngere ID frei und ging an ein anderes neues Angebot. Ein ungültiges Urteil gab eine ID frei, ein inhaltliches nicht. Und eine parallele Gruppe zur selben Zeit galt als verdrängt. Jetzt bekommt nichts, was heute strittig wurde oder geht, im selben Build ein neues Angebot (`barredIn`), und verdrängt wird nur, was am selben Ort steht und gleich heißt (`rivalsOf`).
+
+**Nebenbei gefunden:** Die Suche folgte einem Download-Link ohne `.pdf` am Ende, und der Lauf zerlegte die Datei mit 17 MB als HTML. Das hielt ihn fast eine Stunde fest. Eine Datei hinter einer Seitenadresse erkennt der Abruf jetzt vorher (`isFile`), auch beim Entdecken.
 
 ### G1 – Neues gilt, Strittiges bleibt daneben
 
@@ -415,7 +448,7 @@ Jeweils über mindestens zwei Nächte:
 Gegenwerte, keine Ausgaben; knapp ist das Nutzungsfenster.
 
 - **Nachfrage:** 59 Anbieter kosteten zusammen 0,24 $ mit Haiku. Für 99 Anbieter sind es einmalig rund 0,40 $, danach etwa ein Zehntel je Nacht.
-- **Suche:** höchstens fünf Anbieter je Netz und Nacht mit je zwei bis vier kurzen Aufrufen von Opus. Gemessen ist das noch nicht; der erste Trockenlauf setzt die Bremse.
+- **Suche:** höchstens fünf Anbieter je Netz und Nacht mit je ein bis zwei kurzen Aufrufen von Opus. Die fünf teuersten der Messung brauchten zusammen 10 Aufrufe und 317.000 Tokens.
 - **Abrufe:** höchstens zehn `factPages` je Anbieter. Wie viel Zeit das kostet, zeigt der Trockenlauf; über 15 Minuten je Netz wird nur jede zweite Nacht geholt, was allein Preis oder Alter belegt.
 - **Gate:** weniger Aufrufe als heute, denn eine gehaltene Seite liest niemand mehr neu.
 

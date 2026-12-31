@@ -3,7 +3,7 @@
  * Lauf (Abstand max(1 s, `Crawl-delay`), auch über Anbieter hinweg; Plan 0063), Browser bei `jsRendered` oder Bot-Schutz
  * auf Plattformen, PDF über `pdftotext`. Die Auswahl steht in `lib/site-crawl.ts`.
  */
-import { botWall, reasonOf } from "../lib/fetch.ts";
+import { botWall, isFile, NOT_A_PAGE, reasonOf } from "../lib/fetch.ts";
 import { extractPage, type FetchedPage, type PageExtract } from "../lib/html-extract.ts";
 import { type CrawlFetch, kindOf, wantsBrowser } from "../lib/site-crawl.ts";
 import { type CrawlScope, SEITENFINDER_MAX_DELAY_S } from "../lib/site-scope.ts";
@@ -109,6 +109,7 @@ export function crawlFetcher(
         };
       }
       const body = decodeBody(res.bytes, res.contentType);
+      if (isFile(body)) return { ok: false, url, reason: NOT_A_PAGE, cost };
       const page = extractPage(body, res.finalUrl);
       const wall = botWall(page.text) !== undefined;
       if (wantsBrowser({ status: res.status, jsRendered: page.jsRendered, botWall: wall, url: res.finalUrl }, scope)) {

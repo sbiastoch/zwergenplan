@@ -93,6 +93,8 @@ interface Night {
   limit?: string;
   /** eigene Seite, die `auto` je Angebot verlinkt; `gestoert`: heute 503 */
   detail?: "da" | "gestoert";
+  /** der Richter des ID-Gates fällt aus; sonst sagt er immer `unklar` */
+  gateDown?: boolean;
   /** der Leser scheitert an dieser Seite */
   unread?: string;
 }
@@ -150,6 +152,7 @@ function world(...more: string[]) {
     };
     const judge: Judge = async (input) => {
       gate.push(input);
+      if (o.gateDown) return { outcome: { kind: "fehler", reason: "kaputt" }, calls: [] };
       return { outcome: { kind: "ok", verdicts: input.lost.map((l) => ({ id: l.id, kind: "unklar" })) }, calls: [] };
     };
     const report = await runNightly({
@@ -333,11 +336,14 @@ describe("Aufnahme im Nachtlauf (Plan 0098, P3)", () => {
       version: "2",
     };
     const second = { Klangwiese: { kind: "falsch", reason: "steht nicht da" } as const };
-    const two = await night({ day: 1, ...change, reread: true, first: { Klangwiese: "falsch" }, second });
+    const first = { Klangwiese: "falsch" } as const;
+    const two = await night({ day: 1, ...change, reread: true, first, second, gateDown: true });
     expect(two.units[UNIT_AUTO]?.held?.lost).toEqual([one.ids["Matschbande"]]);
     expect(two.titles).toEqual(["Matschbande", "Offener Krabbeltreff"]);
+    // Die Nacht darauf urteilt der Richter `unklar`: Das alte bleibt neben dem neuen, das zurückgenommene fehlt weiter
     const three = await night({ day: 2, ...change });
-    expect(three.titles).toEqual(["Matschbande", "Offener Krabbeltreff"]);
+    expect(three.titles).toEqual(["Matschbande", "Offener Krabbeltreff", "Töne und Schlamm"]);
+    expect(three.ids["Matschbande"]).toBe(one.ids["Matschbande"]);
     expect(three.gate.flatMap((g) => g.lost.map((l) => l.id))).not.toContain(one.ids["Klangwiese"]);
   });
 
@@ -392,7 +398,8 @@ describe("Aufnahme im Nachtlauf (Plan 0098, P3)", () => {
       const one = await night({ day: 0, auto: [...auto, matsch] });
       const other = event("Töne und Schlamm", "16:20", AUTO);
       const change = { version: "2", reread: true, auto: [on("MO", "14:15"), on("WE", "14:15"), other] };
-      const two = await night({ day: 1, ...change, first: { Klangwiese: "falsch" }, second: { Klangwiese: falsch } });
+      const verdicts = { first: { Klangwiese: "falsch" }, second: { Klangwiese: falsch } } as const;
+      const two = await night({ day: 1, ...change, ...verdicts, gateDown: true });
       expect(two.appealed[0]?.questions.map((q) => q.isShown)).toEqual([true, true]);
       expect(two.units[UNIT_AUTO]?.held?.lost).toEqual([one.ids["Matschbande"]]);
       expect(two.titles).toEqual(["Matschbande", "Offener Krabbeltreff"]);

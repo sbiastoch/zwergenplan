@@ -97,7 +97,7 @@ function at<T>(list: readonly T[], i: number): T {
   return item;
 }
 
-function groupBy<T, K>(items: readonly T[], key: (item: T) => K): Map<K, T[]> {
+export function groupBy<T, K>(items: readonly T[], key: (item: T) => K): Map<K, T[]> {
   const out = new Map<K, T[]>();
   for (const item of items) out.set(key(item), [...(out.get(key(item)) ?? []), item]);
   return out;
@@ -341,6 +341,8 @@ export function assignIds(input: {
   resting?: readonly RestingSide[];
   /** vergebene und ruhende IDs anderer Netze (Plan 0078, E3): Eine neue ID meidet sie */
   taken?: Iterable<string> | undefined;
+  /** IDs, die heute kein Entwurf bekommt (`barredIn`); als Rivalen und als vergeben zählen sie mit */
+  barred?: ReadonlySet<string> | undefined;
 }): IdAssignment {
   const { from } = input.horizon;
   const to =
@@ -754,6 +756,18 @@ export function assignIds(input: {
     if (ri >= 0 && !partnerOfRest.has(ri) && unique(draftKeys, key) && unique(restKeys, key))
       matchRest(ri, di, "Schlüssel");
   }
+
+  // Erst jetzt, damit sie in allen Stufen Rivalen waren: Wer eine gesperrte ID träfe, bekommt eine neue (ADR 0065)
+  for (const [pi, di] of [...partnerOfOld])
+    if (input.barred?.has(at(P, pi).id)) {
+      partnerOfOld.delete(pi);
+      partnerOfDraft.delete(di);
+    }
+  for (const [ri, di] of [...partnerOfRest])
+    if (input.barred?.has(at(R, ri).e.id)) {
+      partnerOfRest.delete(ri);
+      partnerOfDraftR.delete(di);
+    }
 
   // Vergabe: Treffer übernehmen die ID (samt Kursfortschreibung), alle anderen bekommen eine neue
   const occupied = new Set([

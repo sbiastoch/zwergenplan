@@ -42,3 +42,5 @@ Der erste Prüfsatz (127 Lücken, `f14f010c4f79`, zweimal nicht bestanden) wurde
 | 2026-12-31 | pruefung | `b117ff3a5b65` | haiku (high) | 2.1.358 | 0 von 218 | 98 von 117 | 0 | bestanden | 1.17 $ | 74 s |
 | 2026-12-31 | pruefung | `b117ff3a5b65` | haiku (high) | 2.1.358 | 0 von 218 | 97 von 117 | 0 | bestanden | 1.02 $ | 72 s |
 | 2026-12-31 | bestaetigung | `59e556047f61` | opus (low) | 2.1.358 | 0 von 27 | 27 von 27 | 0 | bestanden | 0.39 $ | 21 s |
+| 2026-12-31 | pruefung | `0eeaca637b87` | haiku (high) | 2.1.358 | 0 von 218 | 98 von 117 | 0 | bestanden | 1.17 $ | 70 s |
+| 2026-12-31 | pruefung | `0eeaca637b87` | haiku (high) | 2.1.358 | 0 von 218 | 99 von 117 | 0 | bestanden | 1.11 $ | 69 s |

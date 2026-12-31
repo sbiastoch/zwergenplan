@@ -15,6 +15,7 @@ import { categoriesOf } from "../../../src/domain/topics.ts";
 import { Added, Asked } from "./additions.ts";
 import { sameStreetAddress } from "./address.ts";
 import { LocalDateTime, SOURCES } from "./candidate.ts";
+import { Disputed } from "./disputed.ts";
 import { FactPages, PageSearch } from "./fact-pages.ts";
 import { PACKED_KEYS, parseRanges, unpackKeys } from "./lines.ts";
 import { type ExpandWindow, expandSchedule, Schedule } from "./schedule.ts";
@@ -260,14 +261,16 @@ const pendingFields = {
 const Pending = z.strictObject(pendingFields).superRefine(readRules);
 
 /**
- * Vom ID-Gate gehaltenes Ergebnis (Plan 0049, Nachtrag 2, B4): Es hätte IDs gekostet. `unklar`: Der Richter konnte nicht
- * zuordnen, die Einheit bleibt beim alten Stand, bis sich die Seite wieder ändert oder ein Mensch hinnimmt. `grenze`:
- * Richter nicht gelaufen (Bremse, Zeit, Fehler); die nächste Nacht richtet erneut.
+ * Vom ID-Gate gehaltenes Ergebnis (Plan 0049, Nachtrag 2, B4): Es hätte IDs gekostet, und der Richter lief nicht
+ * (`grenze`: Bremse, Zeit, Fehler). Die nächste Nacht richtet erneut. `unklar` schrieb der Lauf vor ADR 0065; heute wird
+ * dann nur das eine Angebot strittig (`disputed`).
  */
 const Held = z
   .strictObject({
     ...pendingFields,
     since: Instant,
+    /** erste Nacht des Haltens; anders als `since` bleibt sie, wenn weitere Verluste dazukommen */
+    first: Instant.optional(),
     reason: z.enum(["unklar", "grenze"]),
     /** IDs, die verloren gingen */
     lost: z.array(z.string().min(1)),
@@ -523,6 +526,8 @@ export const ProviderRaw = z
     factPages: FactPages.optional(),
     /** letzte Suche nach solchen Seiten (Plan 0100, S5) */
     pageSearch: PageSearch.optional(),
+    /** Angebote, zu denen der Richter noch nichts sagen konnte (Plan 0100, G1; ADR 0065); setzt nur das ID-Gate */
+    disputed: z.array(Disputed).min(1).optional(),
   })
   .superRefine((r, ctx) => {
     for (const [id, u] of Object.entries(r.units))

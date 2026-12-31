@@ -62,8 +62,6 @@ export interface RefreshOptions {
   rawDir?: string;
   /** Zustand schreiben (Standard wie `rawDir`; `--dry-run` schreibt nach runs/<datum>/raw) */
   outDir?: string;
-  /** ID-Gate (ADR 0041): Hat ein Mensch das seit `heldSince` gehaltene Ergebnis hingenommen (`data/id-hinnehmen.yaml`)? */
-  acceptHeld?: (heldSince: string) => boolean;
 }
 
 type UnitResult = RefreshResult | "offen";
@@ -281,7 +279,6 @@ export async function refreshProvider(o: RefreshOptions): Promise<RefreshOutcome
       today: o.today,
       now: o.now,
       freeDays: o.freeDays,
-      ...(prev?.held && o.acceptHeld?.(prev.held.since) ? { acceptHeld: true } : {}),
       ...(o.reread || prev?.rereadFor ? { reread: true } : {}),
     };
     const { fetchDetail } = o;
@@ -336,8 +333,9 @@ export async function refreshProvider(o: RefreshOptions): Promise<RefreshOutcome
   });
   Object.assign(next, versions.units);
   warnings.push(...moved, ...book.notes());
-  // Hält das ID-Gate eine Einheit im Vorstand, braucht sie auch dessen Orte noch
-  const used = new Set([...placesIn(lastUnits), ...placesIn(next)]);
+  // Hält das ID-Gate eine Einheit im Vorstand, braucht sie auch dessen Orte noch, ebenso jedes strittige Angebot
+  const disputedAt = (last?.disputed ?? []).map((d) => d.venueId);
+  const used = new Set([...placesIn(lastUnits), ...placesIn(next), ...disputedAt]);
   const places = book.entries(used);
   const unclearIssued = book.issued(used);
 
@@ -353,6 +351,7 @@ export async function refreshProvider(o: RefreshOptions): Promise<RefreshOutcome
       ...(last?.asked ? { asked: last.asked } : {}),
       ...(last?.factPages ? { factPages: last.factPages } : {}),
       ...(last?.pageSearch ? { pageSearch: last.pageSearch } : {}),
+      ...(last?.disputed ? { disputed: last.disputed } : {}),
     });
   };
   const unitList = units.map((u) => ({ id: u.id, result: results[u.id] ?? "offen", events: next[u.id]?.events ?? [] }));

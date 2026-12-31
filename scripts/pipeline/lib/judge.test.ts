@@ -161,8 +161,8 @@ describe("readVerdicts", () => {
       ),
     );
     expect(r).toEqual([
-      { id: "aaaaaaaa", kind: "unklar", reason: "2 Urteile" },
-      { id: "bbbbbbbb", kind: "unklar", reason: "kein Urteil" },
+      { id: "aaaaaaaa", kind: "unklar", reason: "2 Urteile", formal: true },
+      { id: "bbbbbbbb", kind: "unklar", reason: "kein Urteil", formal: true },
     ]);
   });
 
@@ -180,14 +180,19 @@ describe("readVerdicts", () => {
       ),
     );
     expect(r).toEqual([
-      { id: "aaaaaaaa", kind: "unklar", reason: "Urteil ungültig" },
-      { id: "bbbbbbbb", kind: "unklar", reason: "Urteil ungültig" },
+      { id: "aaaaaaaa", kind: "unklar", reason: "Urteil ungültig", formal: true },
+      { id: "bbbbbbbb", kind: "unklar", reason: "Urteil ungültig", formal: true },
     ]);
   });
 
   it("gleich: unbekannter oder vergebener Index, fehlender oder fremder Beginn → unklar", () => {
     const one = (v: object) => readVerdicts(input(), verdicts({ id: "aaaaaaaa", ...v }))[0];
-    expect(one({ kind: "gleich", start: S1 })).toEqual({ id: "aaaaaaaa", kind: "unklar", reason: "gleich ohne Index" });
+    expect(one({ kind: "gleich", start: S1 })).toEqual({
+      id: "aaaaaaaa",
+      kind: "unklar",
+      reason: "gleich ohne Index",
+      formal: true,
+    });
     expect(one({ kind: "gleich", index: 9, start: S1 })?.kind).toBe("unklar");
     expect(one({ kind: "gleich", index: 2, start: S1 })).toEqual({
       id: "aaaaaaaa",
@@ -198,6 +203,7 @@ describe("readVerdicts", () => {
       id: "aaaaaaaa",
       kind: "unklar",
       reason: "gleich: Event 0 ohne Beginn",
+      formal: true,
     });
     expect(one({ kind: "gleich", index: 0, start: "2026-12-24T10:00:00+01:00" })?.kind).toBe("unklar");
   });
@@ -213,14 +219,29 @@ describe("readVerdicts", () => {
     expect(s[0]).toEqual({ id: "aaaaaaaa", kind: "gleich", index: 7, start: S2 });
   });
 
+  it("gleich auf einen vergebenen Beginn entscheidet nichts, ist aber eine Antwort: zählt zur Frist (ADR 0065)", () => {
+    const fresh: FreshEvent[] = [
+      { index: 0, event: raw("Babykonzert", "einmalig"), starts: [S2], takenStarts: [S1], taken: false },
+    ];
+    const [v] = readVerdicts(input({ fresh }), verdicts({ id: "aaaaaaaa", kind: "gleich", index: 0, start: S1 }));
+    expect(v).toEqual({ id: "aaaaaaaa", kind: "unklar", reason: `gleich: ${S1} ist schon vergeben` });
+    // Ohne Beginn ist der eine freie nicht gemeint, nur weil die anderen vergeben sind
+    const [open] = readVerdicts(input({ fresh }), verdicts({ id: "aaaaaaaa", kind: "gleich", index: 0 }));
+    expect(open).toMatchObject({ kind: "unklar", formal: true });
+    const line = judgeUserMessage(input({ fresh }))
+      .split("\n")
+      .find((l) => l.startsWith('{"index":0'));
+    expect(JSON.parse(line ?? "{}")).toMatchObject({ starts: [S2], vergebeneBeginne: [S1] });
+  });
+
   it("fehlerhaft/entfallen ohne Grund → unklar", () => {
     const r = readVerdicts(
       input(),
       verdicts({ id: "aaaaaaaa", kind: "fehlerhaft" }, { id: "bbbbbbbb", kind: "entfallen", reason: "  " }),
     );
     expect(r).toEqual([
-      { id: "aaaaaaaa", kind: "unklar", reason: "fehlerhaft ohne Grund" },
-      { id: "bbbbbbbb", kind: "unklar", reason: "entfallen ohne Grund" },
+      { id: "aaaaaaaa", kind: "unklar", reason: "fehlerhaft ohne Grund", formal: true },
+      { id: "bbbbbbbb", kind: "unklar", reason: "entfallen ohne Grund", formal: true },
     ]);
   });
 
@@ -312,6 +333,15 @@ describe("Teilung und mergeVerdicts", () => {
     expect(mergeVerdicts([[f("a")], [u("a")]], fresh)).toEqual([u("a", "Teile uneins")]);
   });
 
+  it("formal nur, solange kein Teil selbst sagt, dass es offen ist (Plan 0100, G3)", () => {
+    const formal = { ...u("a", "kein Urteil"), formal: true } as const;
+    expect(mergeVerdicts([[f("a")], []], fresh)).toEqual([formal]);
+    expect(mergeVerdicts([[formal], [formal]], fresh)).toEqual([formal]);
+    expect(mergeVerdicts([[formal], [u("a", "zwei Kandidaten")]], fresh)).toEqual([
+      u("a", "kein Urteil; zwei Kandidaten"),
+    ]);
+  });
+
   it("Ziele bleiben über die Teile eindeutig", () => {
     const r = mergeVerdicts(
       [
@@ -325,19 +355,18 @@ describe("Teilung und mergeVerdicts", () => {
 });
 
 describe("decide", () => {
-  it("Übernahme genau ohne unklar; keepIds aus gleich, dropped aus fehlerhaft/entfallen", () => {
+  it("keepIds aus gleich, dropped aus fehlerhaft/entfallen, open aus unklar", () => {
     const v: Verdict[] = [
       { id: "a", kind: "gleich", index: 1, start: S2 },
       { id: "b", kind: "fehlerhaft", reason: "x" },
       { id: "c", kind: "entfallen", reason: "y" },
     ];
-    expect(decide(v)).toEqual({
-      adopt: true,
+    const open: Verdict = { id: "d", kind: "unklar" };
+    expect(decide([...v, open])).toEqual({
       keepIds: [{ index: 1, start: S2, id: "a" }],
       dropped: [v[1], v[2]],
+      open: [open],
     });
-    expect(decide([...v, { id: "d", kind: "unklar" }]).adopt).toBe(false);
-    expect(decide([])).toEqual({ adopt: true, keepIds: [], dropped: [] });
   });
 });
 

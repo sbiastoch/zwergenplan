@@ -92,7 +92,7 @@ describe("createJudge (Fake-CLI)", () => {
     );
     expect(r.outcome).toEqual({
       kind: "ok",
-      verdicts: [{ id: "aaaaaaaa", kind: "unklar", reason: "gleich: Event 5 gibt es nicht" }],
+      verdicts: [{ id: "aaaaaaaa", kind: "unklar", reason: "gleich: Event 5 gibt es nicht", formal: true }],
     });
   });
 

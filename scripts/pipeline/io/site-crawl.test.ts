@@ -122,6 +122,26 @@ describe("crawlFetcher", () => {
     expect(calls).toEqual([]);
   });
 
+  it("eine PDF ohne Endung und ohne richtigen Dateityp wird nicht als HTML zerlegt", async () => {
+    const calls: string[] = [];
+    const f = fakeFetch({
+      "https://s.de/robots.txt": () => new Response("", { status: 404 }),
+      "https://s.de/download?id=1": () =>
+        new Response("%PDF-1.4 <p>", { status: 200, headers: { "content-type": "application/octet-stream" } }),
+    });
+    const p = provider("s", "https://s.de/");
+    const fetchOne = crawlFetcher(crawlScope(p, [p]), {
+      queue: hostQueue(fakeClock()),
+      browser: browser(calls),
+      fetchImpl: f.impl,
+    });
+    expect(await fetchOne("https://s.de/download?id=1")).toMatchObject({
+      ok: false,
+      reason: "eine Datei, keine Seite",
+    });
+    expect(calls).toEqual([]);
+  });
+
   it("403 auf einem Plattform-Widget: einmal Browser, zählt zu den Abrufen; Weiterleitung zählt mit", async () => {
     resetHttp();
     const calls: string[] = [];

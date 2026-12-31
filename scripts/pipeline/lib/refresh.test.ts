@@ -264,16 +264,15 @@ describe("planRefresh: was das Modell gefragt wird", () => {
       expect(run(ctx({ prev: read(f, { other: { "ohne-kind": "8-9" } }), fetched: f })).called).toBe(false);
     });
 
-    it("ein gehaltenes Ergebnis bleibt gehalten, bis jemand entscheidet; danach liest der Lauf den Tag", () => {
+    it("ein gehaltenes Ergebnis kommt auch an einem fälligen Tag wieder vor den Richter; danach liest der Lauf den Tag", () => {
       const f = page("12.10.2027");
       const { events: evs, model = "haiku", inputHash = "alt" } = read(f);
       const own = { events: evs, model, inputHash, read: { ...readOf(f), ...over } };
       const prev = UnitState.parse({
         ...read(f),
-        held: { ...own, since: LAST_WEEK, reason: "unklar", lost: ["abc12345"] },
+        held: { ...own, since: LAST_WEEK, reason: "grenze", lost: ["abc12345"] },
       });
-      expect(run(ctx({ prev, fetched: f }))).toMatchObject({ called: false, result: "gehalten" });
-      const taken = run(ctx({ prev, fetched: f, acceptHeld: true }));
+      const taken = run(ctx({ prev, fetched: f }));
       expect(taken).toMatchObject({ called: false, result: "gehalten-uebernommen" });
       expect([
         ...(planOf(ctx({ prev: nextOf(taken), fetched: f, ...TOMORROW })).known.since?.comparison.fresh ?? []),
@@ -351,9 +350,9 @@ describe("planRefresh: was das Modell gefragt wird", () => {
   it("ein neuer Katalogauszug macht auch gehaltene und zurückgehaltene Ergebnisse hinfällig", () => {
     const excerpt = { ...provider, name: "Anderer Name" };
     const candidate = nextOf(run(ctx({ reread: true }), ok(four, [rawEvent("Treff 1")])));
-    const held = UnitState.parse(holdUnit(raw(), candidate, { since: NOW, reason: "unklar", lost: ["abc12345"] }));
+    const held = UnitState.parse(holdUnit(raw(), candidate, { since: NOW, lost: ["abc12345"] }));
     const pending = nextOf(run(ctx({ fetched: changed }), ok(changed, [])));
-    expect(run(ctx({ prev: held }))).toMatchObject({ called: false, result: "gehalten" });
+    expect(run(ctx({ prev: held }))).toMatchObject({ called: false, result: "gehalten-uebernommen" });
     expect(run(ctx({ prev: pending, fetched: changed }))).toMatchObject({ result: "pending-uebernommen" });
     for (const over of [{ prev: held }, { prev: pending, fetched: changed }]) {
       const { known } = planOf(ctx({ ...over, excerpt }));
@@ -876,21 +875,18 @@ describe("Detailseiten (Plan 0070, E2; Plan 0071, E14)", () => {
   it("gehalten: wieder vorgelegt mit denselben Seiten, neu gelesen mit anderen", () => {
     const renamed = linked.map((e) => ({ ...e, title: e.title.replace("Treff", "Neu") }));
     const candidate = nextOf(run(night(first, ALL, { reread: true }), ok(four, renamed)));
-    const hold = (why: "unklar" | "grenze") =>
-      UnitState.parse(holdUnit(first, candidate, { since: NOW, reason: why, lost: ["abc12345"] }));
-    expect(run(night(hold("unklar"), ALL))).toMatchObject({ called: false, result: "gehalten" });
-    expect(run(night(hold("grenze"), ALL))).toMatchObject({ called: false, result: "gehalten-uebernommen" });
-    expect(run(night(hold("unklar"), ALL, { acceptHeld: true }))).toMatchObject({ result: "gehalten-uebernommen" });
+    const held = UnitState.parse(holdUnit(first, candidate, { since: NOW, lost: ["abc12345"] }));
+    expect(run(night(held, ALL))).toMatchObject({ called: false, result: "gehalten-uebernommen" });
     const texts = { ...ALL, [X]: "Ausgebucht" };
     // Das Gehaltene ist hinfällig, gefragt wird zum alten Stand
-    expect([...planOf(night(hold("unklar"), texts)).known.asked]).toEqual([1]);
+    expect([...planOf(night(held, texts)).known.asked]).toEqual([1]);
     // der Wächter nennt die Ursache neben den gehaltenen IDs
     const half = nextOf(run(night(first, { ...ALL, [X]: undefined }, { reread: true }), ok(four, renamed)));
-    expect(holdUnit(first, half, { since: NOW, reason: "unklar", lost: [] }).detailsFailing).toEqual({
+    expect(holdUnit(first, half, { since: NOW, lost: [] }).detailsFailing).toEqual({
       reason,
       since: NOW,
     });
-    expect(holdUnit(half, candidate, { since: NOW, reason: "unklar", lost: [] })).not.toHaveProperty("detailsFailing");
+    expect(holdUnit(half, candidate, { since: NOW, lost: [] })).not.toHaveProperty("detailsFailing");
   });
 
   it("ein Einbruch zählt nicht, solange heute eine Seite fehlt", () => {
@@ -1036,60 +1032,60 @@ describe("ID-Gate: wann geprüft wird (ADR 0041; Plan 0071, E10)", () => {
 
 describe("ID-Gate: halten und erneut vorlegen (Plan 0049, Nachtrag 2, B4)", () => {
   const renamed = ["Treff 1", "Treff 2", "Treff 3", "Treff 4"].map((t) => rawEvent(t, { price: "5 €" }));
-  const heldAs = (reason: "unklar" | "grenze") => {
+  const heldUnit = () => {
     const candidate = nextOf(run(ctx({ reread: true }), ok(four, renamed)));
-    return UnitState.parse(holdUnit(raw(), candidate, { since: NOW, reason, lost: ["abc12345"] }));
+    return UnitState.parse(holdUnit(raw(), candidate, { since: NOW, lost: ["abc12345"] }));
   };
 
-  it("der alte Stand bleibt samt Lesung und Fassung, `held` trägt das Ergebnis; keine neue Lesung", () => {
-    const held = heldAs("unklar");
+  it("der alte Stand bleibt samt Lesung und Fassung, `held` trägt das Ergebnis", () => {
+    const held = heldUnit();
     expect(held).toMatchObject(raw());
-    expect(held.held).toMatchObject({ events: renamed, read: { whole: NOW }, lost: ["abc12345"] });
-    const again = run(ctx({ prev: held, ...TOMORROW }));
-    expect(again).toMatchObject({ called: false, result: "gehalten" });
-    expect(nextOf(again).events).toEqual(raw().events);
+    expect(held.held).toMatchObject({ reason: "grenze", events: renamed, read: { whole: NOW }, lost: ["abc12345"] });
   });
 
   it("der Beginn bleibt nur ohne neue verlorene ID (Arch-Review 2, B1)", () => {
-    const held = heldAs("unklar");
+    const held = heldUnit();
     const candidate = nextOf(run(ctx({ reread: true }), ok(four, renamed)));
     const later = "2026-10-18T03:00:00+02:00";
-    const again = (lost: string[]) => holdUnit(held, candidate, { since: later, reason: "unklar", lost }).held;
+    const again = (lost: string[]) => holdUnit(held, candidate, { since: later, lost }).held;
     // gleiche Verluste oder weniger: Beginn bleibt, `lost` ist die neue Liste
     expect(again(["abc12345"])).toMatchObject({ since: NOW, lost: ["abc12345"] });
     expect(again([])).toMatchObject({ since: NOW, lost: [] });
     // eine neue verlorene ID: Beginn neu, sonst deckte ein Hinnehmen ab NOW sie mit
     expect(again(["abc12345", "neu00001"])).toMatchObject({ since: later, lost: ["abc12345", "neu00001"] });
-    expect(again(["neu00001"])?.since).toBe(later);
+    expect(again(["neu00001"])).toMatchObject({ since: later, first: NOW });
     // `lost` wird kopiert, nicht geteilt
     const lost = ["abc12345"];
-    const out = holdUnit(held, candidate, { since: later, reason: "unklar", lost });
+    const out = holdUnit(held, candidate, { since: later, lost });
     lost.push("x");
     expect(out.held?.lost).toEqual(["abc12345"]);
   });
 
-  it("Grenze oder Hinnehmen: ohne Aufruf erneut vorgelegt, und das Gate prüft es wieder", () => {
-    const limit = heldAs("grenze");
-    const again = run(ctx({ prev: limit, ...TOMORROW }));
-    expect(again).toMatchObject({ called: false, result: "gehalten-uebernommen" });
-    expect(nextOf(again).events).toEqual(renamed);
-    expect(nextOf(again)).not.toHaveProperty("held");
-    expect(isGated(limit, nextOf(again))).toBe(true);
-    const accepted = run(ctx({ prev: heldAs("unklar"), acceptHeld: true }));
-    expect(accepted).toMatchObject({ called: false, result: "gehalten-uebernommen" });
-  });
+  it.each(["grenze", "unklar"] as const)(
+    "ohne Aufruf erneut vorgelegt, und das Gate prüft es wieder, auch ein „%s“ von vor ADR 0065",
+    (reason) => {
+      const { held, ...rest } = heldUnit();
+      if (!held) throw new Error("nichts gehalten");
+      const old = UnitState.parse({ ...rest, held: { ...held, reason } });
+      const again = run(ctx({ prev: old, ...TOMORROW }));
+      expect(again).toMatchObject({ called: false, result: "gehalten-uebernommen" });
+      expect(nextOf(again).events).toEqual(renamed);
+      expect(nextOf(again)).not.toHaveProperty("held");
+      expect(isGated(old, nextOf(again))).toBe(true);
+    },
+  );
 
   it("die Seite ändert sich: Das Gehaltene ist hinfällig, verglichen wird mit dem alten Stand", () => {
     const more = fetched([...linesFor(names(4)), "Neu: Babymassage, freitags 9 Uhr"]);
-    const plan = planOf(ctx({ prev: heldAs("unklar"), fetched: more }));
+    const plan = planOf(ctx({ prev: heldUnit(), fetched: more }));
     expect(plan.known.events).toEqual(raw().events);
     expect(plan.known.since).toBeDefined();
-    const next = nextOf(run(ctx({ prev: heldAs("unklar"), fetched: more }), ok(more, events(names(4)))));
+    const next = nextOf(run(ctx({ prev: heldUnit(), fetched: more }), ok(more, events(names(4)))));
     expect(next).not.toHaveProperty("held");
   });
 
   it("`--neu-lesen` liest auch eine gehaltene Einheit neu (Korrektur im Katalog)", () => {
-    expect(planRefresh(ctx({ prev: heldAs("unklar"), reread: true })).kind).toBe("extract");
+    expect(planRefresh(ctx({ prev: heldUnit(), reread: true })).kind).toBe("extract");
   });
 
   it("mergeUnitStates: gehaltene Einheiten aus dem Vorstand, die übrigen neu", () => {

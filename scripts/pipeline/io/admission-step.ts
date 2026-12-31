@@ -316,7 +316,8 @@ export async function runAdmissions(o: AdmissionsOptions): Promise<AdmissionsRes
         if (!state || !input || state.events.length === 0) return;
         const was = before?.units[unitId];
         const stock = build({ ...raw, units }, { [unitId]: emptied(state) });
-        const offers = stock.offers.filter(isFuture);
+        // Ein strittiges altes Angebot ist kein Grund, das neue für schon vorhanden zu halten (ADR 0065)
+        const offers = stock.offers.filter((x) => isFuture(x) && stock.report.origins[x.id] !== undefined);
         const unitOfOffer = (x: Offer) => stock.unitOf[stock.report.origins[x.id] ?? ""];
         const judgedOn = (x: Offer) =>
           eventsIn(units[unitOfOffer(x) ?? ""]).find((e) => isAdmitted(e) && carries(e, x, window))?.verdict?.on;

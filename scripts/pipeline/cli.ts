@@ -13,13 +13,15 @@
  *   rohseiten DATEI --schluessel PRIVAT.PEM --out DIR
  *                                               Archiv entschlüsseln und nach DIR auspacken (außerhalb des Repos, muss
  *                                               leer sein): je Seite eine Datei, dazu index.json (Plan 0066, E4).
- *   nachspielen [--seit Z] [--bis Z] [--out DIR]
+ *   nachspielen [--seit Z] [--bis Z] [--out DIR] [--gate]
  *                                               Nachtläufe aus der Git-Historie mit dem heutigen Build noch einmal bauen,
  *                                               jede Nacht auf dem Ergebnis der vorigen, und fünf Messgrößen gegen den
  *                                               committeten Bestand stellen (Plan 0066, E5). Zeiten in UTC, ein Anfang
  *                                               genügt (2026-12-01), beide einschließlich. Tabelle auf der Konsole,
  *                                               Einzelfälle in DIR/nachspielen.json (Standard runs/<heute>/nachspielen/).
  *                                               Kein Modell, kein Abruf außer den Ferien, nichts nach data/.
+ *                                               Mit --gate läuft stattdessen das ID-Gate mit, und der Richter sagt immer
+ *                                               `unklar`: welche IDs trotzdem gehen, in gate.json (Plan 0100, Etappe 4).
  *   luecken [--netz <netz>] [--seit <commit>]   Fehlende Angaben (Preis, Alter, Plätze, Lage) im Bestand eines Netzes, je
  *                                               Angabe und für die fünf Anbieter mit den meisten; --seit vergleicht mit
  *                                               dem Stand eines Commits (Plan 0100, M3). Kein Modell, kein Abruf.
@@ -239,6 +241,7 @@ import { createProviderJudge, PROVIDER_DEFAULT } from "./io/provider-verdict.ts"
 import { publishNightly } from "./io/publish.ts";
 import { addQualityRow, calibrate, runQuality, type Selection, type Stop } from "./io/quality.ts";
 import { extractRawPages, type RawPage, saveRawPages } from "./io/raw-pages.ts";
+import { renderGateReplay, replayWithGate } from "./io/replay-gate.ts";
 import { crawlFetcher } from "./io/site-crawl.ts";
 import { readCurrentStreets, refreshStreets, writeStreets } from "./io/streets.ts";
 import { refreshTimetables } from "./io/timetables.ts";
@@ -305,6 +308,7 @@ const { positionals, values } = parseArgs({
     links: { type: "boolean", default: false },
     "max-chars": { type: "string", default: "60000" },
     force: { type: "boolean", default: false },
+    gate: { type: "boolean", default: false },
     out: { type: "string" },
     compare: { type: "string" },
     "dry-run": { type: "boolean", default: false },
@@ -510,6 +514,14 @@ async function nachspielenCmd() {
     if (!first || !last || first === last) fail("weniger als zwei Nachtläufe im Zeitraum");
     const span = (at: string) => nightlyWindow(berlinIsoDate(at)).freeDaysSpan;
     const freeDays = await freeDaysIn(network)(span(first.at).from, span(last.at).to);
+    if (values.gate) {
+      const nights = await replayWithGate(readNights(commits, ROOT, network), freeDays);
+      const target = join(values.out ?? join(ROOT, "runs", today(), "nachspielen"), "gate.json");
+      writeJson(target, nights);
+      print(renderGateReplay(nights));
+      print(`✓ ${target}`);
+      return;
+    }
     const report = replayReport(replayNights(readNights(commits, ROOT, network), freeDays));
     const file = join(values.out ?? join(ROOT, "runs", today(), "nachspielen"), "nachspielen.json");
     writeJson(file, report);

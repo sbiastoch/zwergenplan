@@ -1,6 +1,6 @@
 # ADR 0062 – Ein Richter nimmt auf, kein Mensch
 
-Status: **angenommen** (2026-12-31, mit Plan 0098, Etappe 2), Nutzervorgabe vom 2026-12-30: Das Projekt läuft von selbst; was zu beurteilen ist, beurteilt ein ausreichend starkes Modell.
+Status: **angenommen** (2026-12-31, mit Plan 0098, Etappe 2), Nutzervorgabe vom 2026-12-30: Das Projekt läuft von selbst; was zu beurteilen ist, beurteilt ein ausreichend starkes Modell. Geändert durch ADR 0065 (2026-12-31, Plan 0100): Ein strittiges Angebot des ID-Gates geht nach dem dritten weiteren `unklar` samt ID (Ausnahme von den Punkten 3 und 4).
 
 - **Ersetzt** ADR 0046, Punkt 8: Die Pflege schlägt nicht mehr nur vor, sie hängt Seiten an.
 - **Ändert** ADR 0033, Punkt 4 samt Nachtrag 3 und 6 (dort Nachtrag 15): Über eine gefundene Seite entscheidet kein Mensch.

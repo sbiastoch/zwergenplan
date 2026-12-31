@@ -408,6 +408,7 @@ describe("nightlyCommitMessage (Commit des Nachtlaufs)", () => {
             { id: "fz-aaa", title: "PEKiP", kind: "gleich", reason: "derselbe Kurs" },
             { id: "fz-bbb", title: "Babymassage", kind: "entfallen", reason: "nicht mehr im Programm" },
             { id: "fz-ccc", title: "Krabbeln", kind: "fehlerhaft", reason: long },
+            { id: "fz-ddd", title: "Babycafé", kind: "unklar", reason: "zwei passen" },
           ],
         },
         {
@@ -424,18 +425,50 @@ describe("nightlyCommitMessage (Commit des Nachtlaufs)", () => {
           provider: "fbs",
           unit: "",
           outcome: "gehalten",
-          held: "unklar",
+          held: "grenze",
           ids: [{ id: "fbs-1", title: "Spielgruppe" }],
+        },
+        {
+          provider: "vhs",
+          unit: "",
+          outcome: "strittig",
+          ids: [
+            { id: "vhs-1", title: "Singen", kind: "frist", reason: "wieder nicht zu klären" },
+            { id: "vhs-2", title: "Tanzen" },
+          ],
         },
       ],
     });
     const body = nightlyCommitMessage(r, {}).split("\n");
-    expect(body).toContain("ID-Gate: 1 geerbt, 4 weggefallen, 1 gehalten (ADR 0041)");
+    expect(body).toContain("ID-Gate: 1 geerbt, 5 weggefallen, 2 strittig, 1 gehalten (ADR 0041, ADR 0065)");
     expect(body).toContain("Hingenommen kita kurse: kita-1, kita-2 (Seite neu aufgebaut)");
     expect(body).toContain("Weggefallen fz: fz-bbb „Babymassage“ (entfallen: nicht mehr im Programm)");
     expect(body).toContain(`Weggefallen fz: fz-ccc „Krabbeln“ (fehlerhaft: ${"x".repeat(80)})`);
-    expect(body.filter((l) => l.startsWith("Weggefallen"))).toHaveLength(2);
+    expect(body.filter((l) => l.startsWith("Weggefallen"))).toHaveLength(3);
+    expect(body).toContain("Weggefallen vhs: vhs-1 „Singen“ (frist: wieder nicht zu klären)");
     expect(body.join("\n")).not.toContain("fbs-1");
+  });
+
+  it("Commit-Text: Was ohne Urteil geht, steht da; ein begonnener Kurs, der bis zum Ende bleibt, nicht (ADR 0065)", () => {
+    const base = report({});
+    const settled = [
+      { provider: "vhs", id: "vhs-1", title: "Singen", how: "entfallen", isRunning: true as const },
+      { provider: "kita", id: "kita-1", title: "Tanzen", how: "weg" },
+      { provider: "kita", id: "kita-2", title: "Malen", how: "entfallen", isFirst: true as const },
+    ];
+    const build = { ...base.build, disputes: { open: [], settled } };
+    const ids = [{ id: "vhs-1", title: "Singen", kind: "entfallen" as const, reason: "steht nicht mehr da" }];
+    const lines = (r: NightlyReport) =>
+      nightlyCommitMessage(r, {})
+        .split("\n")
+        .filter((l) => l.startsWith("Weggefallen"));
+    const gone = [expect.stringMatching(/^Weggefallen kita: kita-1 „Tanzen“/)];
+    expect(lines({ ...base, build })).toEqual(gone);
+    const judged = { ...base, build, idGate: [{ provider: "vhs", unit: "", outcome: "strittig" as const, ids }] };
+    expect(lines(judged)).toEqual(gone);
+    const status = renderStatus({ report: judged, verdict: assessRun(judged, { live }), live, raws: {} });
+    expect(status).toMatch(/vhs-1 .*bleibt bis zum letzten Termin/);
+    expect(status).not.toContain("kita-2");
   });
 
   it("changedProviders zählt übernommene neue Stände", () => {

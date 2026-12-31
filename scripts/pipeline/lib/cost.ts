@@ -153,15 +153,19 @@ export const appealBrakes = (rechecks: number): Brakes => {
 };
 
 /**
- * Grenze der Nachfrage zu Lücken je Nacht (Plan 0100, N5), Haiku. Vorläufig, bis der Trockenlauf aller Netze gemessen
- * ist; was nicht drankommt, wartet eine Nacht
+ * Grenze der Nachfrage zu Lücken je Nacht (Plan 0100, N5), Haiku: das Doppelte des größten gemessenen Laufs. Das war am
+ * 2026-12-31 die jeweils erste Nacht mit allen offenen Lücken: 89 Aufrufe (`vgn`), 461 000 Tokens im Opus-Gegenwert
+ * (`vrr`). Was nicht drankommt, wartet eine Nacht
  */
-export const GAPS_BRAKES: Brakes = { maxCalls: 300, maxTokens: 3_000_000 };
-/** Grenze ihrer Bestätigung je Nacht, Opus; ebenso vorläufig */
-export const GAPS_CHECK_BRAKES: Brakes = { maxCalls: 150, maxTokens: 3_000_000 };
+export const GAPS_BRAKES: Brakes = { maxCalls: 180, maxTokens: 1_000_000 };
+/** Grenze ihrer Bestätigung je Nacht, Opus; gemessen 14 Aufrufe, 168 000 Tokens */
+export const GAPS_CHECK_BRAKES: Brakes = { maxCalls: 30, maxTokens: 350_000 };
 
-/** Grenze der Suche nach Seiten je Nacht, Opus: höchstens fünf Anbieter mit je zwei Runden und einer Wiederholung */
-export const GAPS_PAGES_BRAKES: Brakes = { maxCalls: 20, maxTokens: 2_000_000 };
+/**
+ * Grenze der Suche nach Seiten je Nacht, Opus: höchstens fünf Anbieter. Die fünf teuersten der Messung brauchten zusammen
+ * 10 Aufrufe und 317 000 Tokens
+ */
+export const GAPS_PAGES_BRAKES: Brakes = { maxCalls: 20, maxTokens: 650_000 };
 
 /** Grenze einer Güteprüfung (Plan 0075, E1): eine Messung braucht bis zu 320 Aufrufe, Opus */
 export const QUALITY_BRAKES: Brakes = { maxCalls: 600, maxTokens: 15_000_000 };

@@ -27,6 +27,10 @@ Bei vielen Angeboten fehlte eine Angabe, die auf der Seite stand. Der Leser erfa
 
 Auf dem Prüfsatz (`evals/luecken/pruefung`, 18 erfundene Anbieter, 218 Lücken, 117 davon auf der Seite beantwortet) trug Haiku mit `high` samt Bestätigung in zwei Läufen keine falsche Angabe ein und fand 95 und 98 der 117. Ohne Bestätigung musste der Code nach dem Architektur-Review strenger sein und kam auf 89 und 91. Die Bestätigung allein beurteilte 48 unabhängig geschriebene Fälle, je zur Hälfte richtig und plausibel falsch, und 6 mit langen Seiten zweimal ohne Fehler (`evals/luecken/bestaetigung.yaml`). Ein früherer Prüfsatz war durchgefallen (2 falsche von 127, 43 von 62 gefunden) und dient seither zum Üben. Alle Läufe stehen in `evals/luecken.md`.
 
+Mit der Fassung, die live geht, waren es wieder keine falsche und 98 und 99 der 117.
+
+An echten Seiten ergänzten zwei Trockenläufe über alle Netze 139 Angaben. 60 davon hat ein Agent, der die Werte nicht kannte, auf den Websites nachgeschlagen: keine eindeutig falsch, drei ungenau oder strittig (Plan 0100, Freigabe von Etappe 2).
+
 Was fehlt, lehnt fast immer der Code ab, nicht das Modell: Die genannten Zeilen nennen für ihn keine Plätze oder einen anderen Termin. Das ist gewollt, denn eine falsche Angabe schadet mehr als eine fehlende.
 
 ## Alternativen

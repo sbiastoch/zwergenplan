@@ -5,9 +5,9 @@
  *
  * Der Richter bekommt je gated Einheit mit Verlusten die verlorenen alten Angebote und die neu extrahierten Events
  * und sagt je altem Angebot genau eines: `gleich` (dasselbe Angebot, die ID wandert über `keepIds` mit),
- * `fehlerhaft` oder `entfallen` (die ID darf gehen) oder `unklar` (die Einheit wird gehalten, B4). Alles, was an der
- * Antwort nicht stimmt, wird hier zu `unklar`: Ein falsches `gleich` ließe eine ID auf ein anderes Angebot zeigen
- * (ADR 0022: lieber neu als vertauscht), ein Halten kostet nur Aktualität.
+ * `fehlerhaft` oder `entfallen` (die ID darf gehen) oder `unklar` (das alte Angebot bleibt neben den neuen stehen,
+ * ADR 0065). Alles, was an der Antwort nicht stimmt, wird hier zu `unklar`: Ein falsches `gleich` ließe eine ID auf ein
+ * anderes Angebot zeigen (ADR 0022: lieber neu als vertauscht), ein doppeltes stört nur eine Weile.
  */
 import { z } from "zod";
 import type { MergedAnbieter } from "../../../src/domain/found-venues.ts";
@@ -35,6 +35,8 @@ export interface FreshEvent {
   event: RawEvent;
   /** Beginne des Events im Horizont, ISO mit Offset; `gleich` muss einen davon wählen */
   starts: string[];
+  /** Beginne, die ein anderes Angebot trägt (nur Einzeltermine, wenn wieder gefragt wird) */
+  takenStarts?: string[];
   /** trägt im Build (a) schon eine alte ID: kein zulässiges Ziel (Review N2-2, M2) */
   taken: boolean;
 }
@@ -69,7 +71,8 @@ export type Verdict =
   | { id: string; kind: "gleich"; index: number; start: string }
   | { id: string; kind: "fehlerhaft"; reason: string }
   | { id: string; kind: "entfallen"; reason: string }
-  | { id: string; kind: "unklar"; reason?: string };
+  /** `formal`: Der Richter hat nichts Gültiges gesagt. Das zählt nicht zur Frist eines Streits (ADR 0065) */
+  | { id: string; kind: "unklar"; reason?: string; formal?: true };
 
 const VERDICT_KINDS = ["gleich", "fehlerhaft", "entfallen", "unklar"] as const;
 
@@ -125,6 +128,7 @@ export function judgeUserMessage(input: JudgeInput): string {
       index: f.index,
       ...(f.taken ? { vergeben: "schon vergeben, kein zulässiges Ziel" } : {}),
       starts: f.starts,
+      ...(f.takenStarts?.length ? { vergebeneBeginne: f.takenStarts } : {}),
       event: shownEvent(f.event),
     }),
   );
@@ -139,7 +143,9 @@ export function judgeUserMessage(input: JudgeInput): string {
   ].join("\n\n");
 }
 
-const unklar = (id: string, reason: string): Verdict => ({ id, kind: "unklar", reason });
+type Unclear = Extract<Verdict, { kind: "unklar" }>;
+const unklar = (id: string, reason: string): Unclear => ({ id, kind: "unklar", reason });
+export const noVerdict = (id: string, reason = "kein Urteil"): Unclear => ({ ...unklar(id, reason), formal: true });
 
 const sameInstant = (a: string, b: string): boolean => {
   const ta = Date.parse(a);
@@ -151,21 +157,24 @@ function checkVerdict(v: z.infer<typeof JudgeVerdict>, fresh: ReadonlyMap<number
   const reason = v.reason?.trim() ?? "";
   switch (v.kind) {
     case "gleich": {
-      if (v.index === undefined) return unklar(v.id, "gleich ohne Index");
+      if (v.index === undefined) return noVerdict(v.id, "gleich ohne Index");
       const f = fresh.get(v.index);
-      if (!f) return unklar(v.id, `gleich: Event ${v.index} gibt es nicht`);
+      if (!f) return noVerdict(v.id, `gleich: Event ${v.index} gibt es nicht`);
       if (f.taken) return unklar(v.id, `gleich: Event ${v.index} ist schon vergeben`);
-      // Ohne Beginn nur, wenn es genau einen gibt: dann ist nichts zu raten
-      const wanted = v.start ?? (f.starts.length === 1 ? f.starts[0] : undefined);
-      if (wanted === undefined) return unklar(v.id, `gleich: Event ${v.index} ohne Beginn`);
+      // Ohne Beginn nur, wenn es genau einen gibt, auch keinen vergebenen: dann ist nichts zu raten
+      const isOnly = f.starts.length === 1 && !f.takenStarts?.length;
+      const wanted = v.start ?? (isOnly ? f.starts[0] : undefined);
+      if (wanted === undefined) return noVerdict(v.id, `gleich: Event ${v.index} ohne Beginn`);
       // Gleicher Zeitpunkt in anderer Schreibweise zählt; weiter geht der Beginn der Eingabe
       const start = f.starts.find((s) => sameInstant(s, wanted));
-      if (start === undefined) return unklar(v.id, `gleich: Beginn ${wanted} steht nicht an Event ${v.index}`);
+      if (f.takenStarts?.some((s) => sameInstant(s, wanted)))
+        return unklar(v.id, `gleich: ${wanted} ist schon vergeben`);
+      if (start === undefined) return noVerdict(v.id, `gleich: Beginn ${wanted} steht nicht an Event ${v.index}`);
       return { id: v.id, kind: "gleich", index: v.index, start };
     }
     case "fehlerhaft":
     case "entfallen":
-      return reason === "" ? unklar(v.id, `${v.kind} ohne Grund`) : { id: v.id, kind: v.kind, reason };
+      return reason === "" ? noVerdict(v.id, `${v.kind} ohne Grund`) : { id: v.id, kind: v.kind, reason };
     case "unklar":
       return reason === "" ? { id: v.id, kind: "unklar" } : { id: v.id, kind: "unklar", reason };
   }
@@ -208,7 +217,7 @@ const idOf = (item: unknown): string | undefined =>
  */
 export function readVerdicts(input: Pick<JudgeInput, "lost" | "fresh">, response: unknown): Verdict[] {
   const outer = Outer.safeParse(response);
-  if (!outer.success) return input.lost.map((l) => unklar(l.id, "Antwort ohne verdicts"));
+  if (!outer.success) return input.lost.map((l) => noVerdict(l.id, "Antwort ohne verdicts"));
   const byId = new Map<string, unknown[]>();
   for (const item of outer.data.verdicts) {
     const id = idOf(item);
@@ -217,10 +226,10 @@ export function readVerdicts(input: Pick<JudgeInput, "lost" | "fresh">, response
   const fresh = new Map(input.fresh.map((f) => [f.index, f] as const));
   const verdicts = input.lost.map((l): Verdict => {
     const items = byId.get(l.id) ?? [];
-    if (items.length === 0) return unklar(l.id, "kein Urteil");
-    if (items.length > 1) return unklar(l.id, `${items.length} Urteile`);
+    if (items.length === 0) return noVerdict(l.id);
+    if (items.length > 1) return noVerdict(l.id, `${items.length} Urteile`);
     const parsed = JudgeVerdict.safeParse(items[0]);
-    return parsed.success ? checkVerdict(parsed.data, fresh) : unklar(l.id, "Urteil ungültig");
+    return parsed.success ? checkVerdict(parsed.data, fresh) : noVerdict(l.id, "Urteil ungültig");
   });
   return uniqueTargets(verdicts, input.fresh);
 }
@@ -270,7 +279,7 @@ export function mergeVerdicts(parts: readonly (readonly Verdict[])[], fresh: rea
   if (parts.length === 1) return [...first];
   const targetOf = targetKey(fresh);
   const merged = first.map(({ id }): Verdict => {
-    const all = parts.map((p) => p.find((v) => v.id === id) ?? unklar(id, "kein Urteil"));
+    const all = parts.map((p) => p.find((v) => v.id === id) ?? noVerdict(id));
     const same = all.filter((v): v is Same => v.kind === "gleich");
     const targets = [...new Set(same.map(targetOf))];
     const [hit] = same;
@@ -279,7 +288,10 @@ export function mergeVerdicts(parts: readonly (readonly Verdict[])[], fresh: rea
     const gone = all.filter((v) => v.kind === "fehlerhaft" || v.kind === "entfallen");
     if (gone.length < all.length) {
       const reasons = all.flatMap((v) => (v.kind === "unklar" && v.reason ? [v.reason] : []));
-      return reasons.length > 0 ? unklar(id, [...new Set(reasons)].join("; ")) : unklar(id, "Teile uneins");
+      const open = reasons.length > 0 ? unklar(id, [...new Set(reasons)].join("; ")) : unklar(id, "Teile uneins");
+      // Sagt auch nur ein Teil selbst, dass es offen ist, hat der Richter geurteilt
+      const isFormal = all.every((v) => v.kind !== "unklar" || v.formal);
+      return isFormal ? { ...open, formal: true } : open;
     }
     const reason = [...new Set(gone.map((v) => v.reason))].join("; ");
     return { id, kind: gone.some((v) => v.kind === "fehlerhaft") ? "fehlerhaft" : "entfallen", reason };
@@ -288,19 +300,19 @@ export function mergeVerdicts(parts: readonly (readonly Verdict[])[], fresh: rea
 }
 
 export interface Decision {
-  /** Übernahme der neuen Events genau dann, wenn kein Urteil `unklar` ist */
-  adopt: boolean;
   /** je `gleich`: alte ID für Event und Beginn (wird `keepIds` am Event) */
   keepIds: Array<{ index: number; start: string; id: string }>;
   /** `fehlerhaft` und `entfallen`: Diese IDs fallen weg, Grund und Art für den Bericht */
   dropped: Verdict[];
+  /** `unklar`: Diese Angebote bleiben neben den neuen stehen */
+  open: Unclear[];
 }
 
 export function decide(verdicts: readonly Verdict[]): Decision {
   return {
-    adopt: verdicts.every((v) => v.kind !== "unklar"),
     keepIds: verdicts.flatMap((v) => (v.kind === "gleich" ? [{ index: v.index, start: v.start, id: v.id }] : [])),
     dropped: verdicts.filter((v) => v.kind === "fehlerhaft" || v.kind === "entfallen"),
+    open: verdicts.filter((v) => v.kind === "unklar"),
   };
 }
 

@@ -34,7 +34,7 @@ Siehst du nur einen Teil des Seitentexts, urteilst du für jedes alte Angebot so
 
 ## Grundsätze
 
-- **Im Zweifel `unklar`.** Rate nie. Eine falsche `gleich`-Zuordnung ist schlimmer als `unklar`: Sie ließe eine gemerkte ID auf ein anderes Angebot zeigen. Ein `unklar` hält nur die alte Auswertung dieser Seite fest, bis ein Mensch entscheidet.
+- **Im Zweifel `unklar`.** Rate nie. Eine falsche `gleich`-Zuordnung ist schlimmer als `unklar`: Sie ließe eine gemerkte ID auf ein anderes Angebot zeigen. Ein `unklar` lässt das alte Angebot neben den neuen stehen, und es wird später noch einmal gefragt.
 - Ein ähnlicher Titel allein reicht nicht für `gleich`. Ort, Format, Alter und Termine müssen zusammenpassen. Zwei Gruppen desselben Anbieters mit anderem Alter oder anderer Uhrzeit sind verschiedene Angebote.
 - Ein falsches `fehlerhaft` oder `entfallen` kostet eine gemerkte ID. Sag es nur, wenn der Text oder der Katalogauszug es eindeutig belegt, und nenne den Beleg im Grund.
 - Ist der Seitenstand `unbekannt`, sind `fehlerhaft` und `entfallen` beide möglich; wähle nach dem, was der Text zeigt.

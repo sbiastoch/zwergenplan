@@ -363,7 +363,7 @@ describe("ein Ergebnis, das erst später übernommen wird, weiß noch, was es ve
     const before = state();
     const next = night({ pages: [[a, b]], end: DOWN, reread: true }).state;
     if (!before) throw new Error("Zustand fehlt");
-    set(holdUnit(before, next, { since: "2026-10-27T03:00:00+02:00", reason: "grenze", lost: ["abc12345"] }));
+    set(holdUnit(before, next, { since: "2026-10-27T03:00:00+02:00", lost: ["abc12345"] }));
     const again = night({ pages: [[a, b]], end: DOWN });
     expect([again.result, again.lost, again.kept]).toEqual(["gehalten-uebernommen", ["Malen"], []]);
   });
@@ -375,7 +375,7 @@ describe("ein Ergebnis, das erst später übernommen wird, weiß noch, was es ve
     const down: Night = { pages: [[moved]], end: DOWN, found: [0], reread: true };
     const next = night(down).state;
     if (!before) throw new Error("Zustand fehlt");
-    set(holdUnit(before, next, { since: "2026-10-13T03:00:00+02:00", reason: "grenze", lost: ["abc12345"] }));
+    set(holdUnit(before, next, { since: "2026-10-13T03:00:00+02:00", lost: ["abc12345"] }));
     const again = night({ ...down, reread: false });
     expect([again.result, again.shown]).toEqual(["gehalten-uebernommen", ["Babyschwimmen", "Malen"]]);
     expect(again.state.events.map(start)).toEqual(["2027-01-22"]);

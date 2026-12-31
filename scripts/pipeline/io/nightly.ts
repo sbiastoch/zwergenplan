@@ -10,7 +10,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from
 import { dirname, join } from "node:path";
 import { dataPath } from "../../../src/domain/data-path.ts";
 import { inNetwork, type NetworkId } from "../../../src/domain/regions.ts";
-import type { OffersFile, Provider } from "../../../src/domain/schema.ts";
+import type { Offer, OffersFile, Provider } from "../../../src/domain/schema.ts";
 import { addedIn } from "../lib/additions.ts";
 import { type BuildInput, buildFromState, nightlyWindow } from "../lib/build-offers.ts";
 import { isSource } from "../lib/candidate.ts";
@@ -33,6 +33,7 @@ import {
   summarizeCosts,
 } from "../lib/cost.ts";
 import { type DetailPages, isUnseen, withDetails } from "../lib/details.ts";
+import { settleDisputes } from "../lib/disputed.ts";
 import type { CallRecord, ExtractKeyParts, Extractor } from "../lib/extract.ts";
 import { renderFetchMarkdown, runLimited, unitTexts } from "../lib/fetch.ts";
 import { type Gaps, gapsOf } from "../lib/gaps.ts";
@@ -43,7 +44,7 @@ import { goneOutside } from "../lib/moves.ts";
 import { SEARCH_UNIT } from "../lib/page-search.ts";
 import { type ProviderRaw, rawsOf } from "../lib/raw.ts";
 import { isOfToday } from "../lib/refresh.ts";
-import { changedProviders, type NightlyReport, type ProviderState } from "../lib/report.ts";
+import { changedProviders, type Disputes, type NightlyReport, type ProviderState } from "../lib/report.ts";
 import { planFetch } from "../lib/select.ts";
 import { unitIdOf } from "../lib/units.ts";
 import { recheckLimit } from "../lib/verdicts.ts";
@@ -263,7 +264,6 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
           mayContinue: mayGo,
           ...(o.strongRetry ? { mayRetry: mayGo } : {}),
           reread: reread.has(provider.id),
-          ...(o.accepted ? { acceptHeld: (since: string) => o.accepted?.(provider.id, since) !== undefined } : {}),
           freeDays,
           today: o.today,
           now: fetchedAt,
@@ -570,6 +570,8 @@ async function buildFromRaw(o: {
   const buildWith = (from: Raws) => buildFromState({ ...args, raws: from });
   const filled = { ...raws, ...(await o.fillGaps?.(raws, buildWith)) };
   const { file, report, notes, resting } = buildWith(filled);
+  const disputes = file && settle(file.offers, report.origins, filled, o.previous);
+  for (const [id, raw] of Object.entries(disputes?.raws ?? {})) writeRaw(o.dryRun?.overlayDir ?? rawDir, id, raw);
   const outside = goneOutside({ previous: o.previous, next: file?.offers ?? [], raws, catalog });
   let written: string | undefined;
   if (file) {
@@ -595,8 +597,26 @@ async function buildFromRaw(o: {
       joined: report.joined,
       ...(file && o.previous ? { jumps: sessionJumps(o.previous.offers, file.offers, o.today) } : {}),
       ...(file && outside.length > 0 ? { outside } : {}),
+      ...(disputes?.report ? { disputes: disputes.report } : {}),
     },
   };
+}
+
+/** Erledigte strittige Angebote streichen, wenn der Build gelang (`settleDisputes`), samt Namen für den Bericht */
+function settle(
+  offers: readonly Offer[],
+  origins: Readonly<Record<string, string>>,
+  raws: Raws,
+  previous: OffersFile | undefined,
+): { raws: Raws; report?: Disputes } {
+  const { raws: changed, settled } = settleDisputes(raws, { offers, origins });
+  const titles = new Map([...(previous?.offers ?? []), ...offers].map((x) => [x.id, x.title] as const));
+  const titleOf = (id: string) => titles.get(id) ?? id;
+  const open = Object.entries({ ...raws, ...changed }).flatMap(([provider, raw]) =>
+    (raw.disputed ?? []).map(({ id, since, tries }) => ({ provider, id, title: titleOf(id), since, tries })),
+  );
+  if (open.length + settled.length === 0) return { raws: changed };
+  return { raws: changed, report: { open, settled: settled.map((s) => ({ ...s, title: titleOf(s.id) })) } };
 }
 
 /**
