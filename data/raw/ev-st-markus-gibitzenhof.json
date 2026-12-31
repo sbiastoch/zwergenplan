@@ -8,6 +8,7 @@
      "venueId": "ev-st-markus-gibitzenhof",
      "title": "Offene Tür für Groß und Klein (Mo, FreiRaum)",
      "summary": "Offener Vormittag für Große und Kleine im FreiRaum der Markuskirche. Man kommt ohne Anmeldung vorbei.",
+     "category": "treffs-cafes",
      "topics": [
       "eltern-kind-gruppe",
       "elterntreff"
@@ -17,7 +18,6 @@
      "cost": "kostenlos",
      "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8286333.html",
      "sourceUrl": "https://www.evangelische-termine.de/ical?vid=586",
-     "category": "treffs-cafes",
      "availability": {
       "status": "ohne-anmeldung",
       "note": "offener Treff, keine Plätze"
@@ -45,6 +45,7 @@
      "venueId": "ev-st-markus-gibitzenhof",
      "title": "Café für Alle (Di, Helmut-Herold-Platz)",
      "summary": "Offenes Café am Platz vor der Markuskirche, dienstags am Nachmittag. Zwischendurch gibt es Sonderprogramme wie Bilderbuchkino, Brettspiele oder ein Theater aus dem Kindergarten.",
+     "category": "treffs-cafes",
      "topics": [
       "elterncafe",
       "elterntreff"
@@ -54,7 +55,6 @@
      "cost": "kostenlos",
      "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8286341.html",
      "sourceUrl": "https://www.evangelische-termine.de/ical?vid=586",
-     "category": "treffs-cafes",
      "availability": {
       "status": "ohne-anmeldung",
       "note": "offener Treff, keine Plätze"
@@ -221,7 +221,7 @@
    "inputHash": "c8fe45354c53f09bc845c2693c49aa906f5e26c722d0e69661e362003c836450",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -248,6 +248,7 @@
      "venueId": "ev-st-markus-gibitzenhof",
      "title": "Café für Alle – dienstags im FreiRaum / Markuskirche",
      "summary": "Offener Treff für Familien mit Kindern jeden Alters und alle Interessierten, mit Kaffee und Kuchen gegen Spende. Bei schönem Wetter draußen vor der Kirche, sonst im FreiRaum. Die Zeiten auf der Seite widersprechen sich (15–18 bzw. 14–17 Uhr), bitte vorher nachfragen.",
+     "category": "treffs-cafes",
      "topics": [
       "elterncafe"
      ],
@@ -257,7 +258,6 @@
      "price": "Kaffee und Kuchen gegen Spende",
      "url": "https://www.sanktmarkus-nuernberg.de/familiencafe/",
      "sourceUrl": "https://www.sanktmarkus-nuernberg.de/familiencafe/",
-     "category": "treffs-cafes",
      "availability": {
       "status": "ohne-anmeldung",
       "note": "Einfach vorbeikommen, keine Anmeldung nötig."
@@ -276,7 +276,7 @@
    "inputHash": "4eb747b26eeb76672d4308bc0349b3edf9022ac559afcf69d6e2a823cdfab1cc",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -297,7 +297,7 @@
    "inputHash": "9b2a9d4be354059bcc84e5bee4713fb22e7da7514f5d5a050e3cca1702973151",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -320,6 +320,7 @@
      "venueId": "ev-st-markus-gibitzenhof",
      "title": "Offene Tür für Groß und Klein (Markuskirche)",
      "summary": "Offener Vormittagstreff zum Spielen mit dem Kleinkind, bei Kaffee und Gesellschaft. Einfach vorbeikommen, eine Anmeldung ist nicht nötig.",
+     "category": "treffs-cafes",
      "topics": [
       "elterntreff",
       "elterncafe"
@@ -329,7 +330,6 @@
      "cost": "kostenlos",
      "url": "https://www.evangelische-termine.de/detail-bt?ID=8286333",
      "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8286333",
-     "category": "treffs-cafes",
      "availability": {
       "status": "ohne-anmeldung",
       "note": "Offener Treff, einfach vorbeikommen"
@@ -357,7 +357,7 @@
    "inputHash": "f236bdc5feb0b4ffa63f7226ceb61952e90d491fd3dd4a04ffbb9187f565087b",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-12-22T08:58:50+01:00",
    "sources": [
     "evtermine"

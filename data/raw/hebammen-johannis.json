@@ -2,33 +2,65 @@
  "version": 2,
  "units": {
   "seite:https://www.hebammen-johannis.de/kurse": {
-   "events": [],
-   "inputHash": "76c26d7655cc20a15215ecdb2b2bab7e63b7ce825199e8a031a51c0ab8abee1d",
+   "events": [
+    {
+     "providerId": "hebammen-johannis",
+     "venueId": "hebammen-johannis",
+     "title": "Tanzen für Mama & Baby (dienstags)",
+     "summary": "Beckenbodenschonendes Tanzen, bei dem die Babys im Tragetuch oder in der Tragehilfe dabei sind und jederzeit gestillt oder gewickelt werden können. Keine Vorkenntnisse nötig. Voraussetzung: positiver gynäkologischer Check (frühestens 6 Wochen nach der Geburt) und eine passende Tragehilfe. Einstieg nach Absprache.",
+     "category": "bewegung",
+     "topics": [
+      "tanz",
+      "fitness-mit-baby"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "80 €",
+     "url": "https://www.hebammen-johannis.de/kurse",
+     "sourceUrl": "https://www.hebammen-johannis.de/kurse",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung und aktuelle Termine bei Sophie, per Telefon oder E-Mail"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "11:15",
+      "end": "12:30",
+      "from": "2027-01-05"
+     }
+    }
+   ],
+   "inputHash": "e397257a2d8775b4dcbfdbb5f300d47834bb63f6c88c890a8e8e778010fc8ab7",
    "model": "haiku",
-   "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
-   "changedAt": "2026-12-04T03:27:24+01:00",
-   "emptySince": "2026-12-04T03:27:24+01:00",
+   "status": "ok",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
+   "changedAt": "2026-12-31T09:33:27+01:00",
    "read": {
-    "whole": "2026-12-28T09:08:48+01:00",
-    "excerpt": "08aaaac7d67ee275",
+    "whole": "2026-12-31T09:33:27+01:00",
+    "until": "2027-12-31",
+    "excerpt": "9cc1e75d036d22f8",
     "lines": "_asu9LwB7KFTvTfbrAvO-odRnKknuyqKGud5KoxeGtKpDK3QdVgr4brmd39wc-opT7ubXwjI6BWLW4NGVUgSBlrrOyUxPlvxgY_V6XQ_-hNzF4HG2gi_jOBUh3ZK93ikblmPhAlHHpUyraxYa0E4aFh6gJ5zzbTuKuM2zKnhUxPlvxeBVluDR4O5eC-GCVOTrCj0_6GesSHNZ029JaQJiJMixhrt9W_7ezSyB6ikzzUxPlvx4y0ps3xiQ2TIB6ikzzhxLZcQxiQ2TIB6ikzznSUr03dcRsP_-XRqJEdU3L1w3dwd6V0dVOvc9ALGTbjdTdS9WfAFd0wjYDR6FxGP3LoQWxm1oroM3OmPUBwKaAlsMM1la67QPIsVLHCeV-GnjIEmSRplQ2iBQaQ-w6oShff_RS7yDbgmQgP72Dn7M_mtmbHABT87R7p672NK4sj63IPPr0EJmuU5z2Tmh4Hl4mFyb-YDgBmSZ3bdSoHCUnEREtZJJg25QGyaUmKlhIwuC4L1PafYPEn8mf1_Fm5Q0hDRwOEFIOpdHZlzuQ5gI9HQllZPLRFxLGslCgxp7wkNmP94WeUqbK-MBbDSIpCdItevus96gaO3AifGdCkhUjM2E3zLLSLrzRAQOHHdU121CtYzvVWOO26TKRrOgqyr9k0kpLBszCClpxc2tJL8xiR2M_ytIN83I0pcS4gBQY2Sew3qz8FjpeUlhJAPBCbplpiLGTPHiSu-T4BszCClpxc2tJL8xiR2M_ytIN83I0pcLg-7SHiJHEDxBCbplpvBoG2kuImnIrDYnjbS_e5D0sCSaOy34Zs5KI6fvPbmhrubbKsrTm-wPqf_rO1659HilErDEAOb_5vQOO9xm1R-7xF14fgfLNslAUzcG5vIGww7sjEg6nbMT_DEFB5owUjZzzkvxCIQZECBsecHL33XVTs7F8HL3AoPl7g8wr_nSDRD_TQjqUYKEag1N0oapKsXWRA3UiL3kQIopOf5OMGziNTFbP-Z1YUUN7PiN88W_Kp5WqkPey1o4WhkK-SGFRbewXQDdQWSfsrUF_4AB4wTSTc2jBVaXRDjz3K5O6r-CNhxu1ePCGwJQCYZ9dHxEwR59GkQgMSwXhxCPd0uUv08OrrQHfMjZWM9zKp7O-rY94SnK0KZO24yMT_szesU_xlgZ02nrKECMCZyiIC2Dti-oVFmmhNF1laiRwVoVT51dpzcyFtvYRC3ropMsEcHYEBaFTfNEg2irzhqXsTw1gjvYLU_RIn4Tmnq5TUVIWycf2XnufKv4yMT_sviDuJdOzcUuC6DMUiQdnsnII1laiRwVoVT51-vuJNoR1WjNtGaF92MozApcor0jrYtbCoI5dXNsJeYwX8BJEqSq-rix_0WCeqZO0osFyQ87SahUdYWtpa12_hKfR6Tw38AbW6DX6MCKaAL1LgryGhhqSq-rix_0WCeIAGqoAJlxeVQljxtMjnvvtNedwaf9HhKfR6TnQBtwNcKKljXy96I-eBzLIoiuY6zE7ldcwSaz2Dopd",
-    "at": [],
+    "at": [
+     "222-236"
+    ],
     "other": {
      "ohne-kind": "7-132,189-202,237-248",
-     "vorbei": "141-156",
-     "fremd": "203-236",
-     "ohne-termin": "133-139,157-188"
+     "vorbei": "141-156,203-221",
+     "ohne-termin": "133-140,157-188"
     }
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   },
   "seite:https://www.wolfpack.yoga": {
    "events": [],
    "inputHash": "dcd1893c159f7b4fcbd118b7a6d9a18a4a675b521f0c0d1e75361c1a5a61682c",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",

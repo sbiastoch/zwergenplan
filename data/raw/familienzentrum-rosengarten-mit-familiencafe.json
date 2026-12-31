@@ -8,6 +8,7 @@
      "venueId": "familienzentrum-rosengarten-mit-familiencafe",
      "title": "Café Kinderwagen (Eltern mit Baby, montags)",
      "summary": "Offener Treff für Eltern mit Baby im Familiencafé Rosengarten: Austausch, Fragen und Kaffee. Montags, meist 10:00–11:30 Uhr. Ohne Anmeldung einfach vorbeikommen.",
+     "category": "treffs-cafes",
      "topics": [
       "elterncafe",
       "elterntreff"
@@ -17,7 +18,6 @@
      "cost": "kostenlos",
      "url": "https://www.familieninfo-fuerth.de/familienstuetzpunkt/",
      "sourceUrl": "https://www.familieninfo-fuerth.de/familienstuetzpunkt/",
-     "category": "treffs-cafes",
      "availability": {
       "status": "ohne-anmeldung",
       "note": "Einfach vorbeikommen, keine Anmeldung nötig"
@@ -37,6 +37,7 @@
      "venueId": "familienzentrum-rosengarten-mit-familiencafe",
      "title": "Familiencafé Rosengarten – offener Treff für alle Generationen",
      "summary": "Offener Treff im Familiencafé für alle Generationen, ausdrücklich auch für Familien mit kleinen Kindern. Zum Austausch und Ratschen; kein Verzehrzwang, einfach vorbeikommen.",
+     "category": "treffs-cafes",
      "topics": [
       "elterntreff"
      ],
@@ -45,7 +46,6 @@
      "cost": "kostenlos",
      "url": "https://www.familieninfo-fuerth.de/familienstuetzpunkt/",
      "sourceUrl": "https://www.familieninfo-fuerth.de/familienstuetzpunkt/",
-     "category": "treffs-cafes",
      "availability": {
       "status": "ohne-anmeldung",
       "note": "Einfach vorbeikommen, keine Anmeldung nötig"
@@ -68,7 +68,7 @@
    "inputHash": "9248723a477ed32d679371eb95d140f3c1e523168759c614b467cd1191e66900",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",

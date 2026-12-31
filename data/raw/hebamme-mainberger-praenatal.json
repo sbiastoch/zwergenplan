@@ -8,6 +8,7 @@
      "venueId": "hebamme-mainberger-praenatal",
      "title": "Beikost-Seminar mit Baby (19.02.2027)",
      "summary": "Einmaliges Seminar für Eltern eines Babys zum Start mit Beikost: Zeitpunkt, Breifahrplan oder Baby-led Weaning, verträgliche Lebensmittel und Allergieprävention. Teilnahme vor Ort oder online; für die Online-Teilnahme bis 20 Uhr am Vortag melden.",
+     "category": "babykurse",
      "topics": [
       "beikost"
      ],
@@ -17,7 +18,6 @@
      "price": "40 € pro Familie",
      "url": "https://mainberger.hebamio.de/kursliste",
      "sourceUrl": "https://mainberger.hebamio.de/kursliste",
-     "category": "babykurse",
      "availability": {
       "status": "wenige",
       "note": "Noch wenige Plätze"
@@ -37,6 +37,7 @@
      "venueId": "hebamme-mainberger-praenatal",
      "title": "Rückbildung mit/ohne Baby, Di 8:45 (Feb–Apr 2027)",
      "summary": "Rückbildungskurs für Frauen nach der Geburt zur Kräftigung von Beckenboden, Bauch und Körpermitte. Babys sind willkommen, eine Betreuung wird aber empfohlen. Teilnahme vor Ort oder online; Kosten übernehmen gesetzliche Krankenkassen.",
+     "category": "bewegung",
      "topics": [
       "rueckbildung"
      ],
@@ -46,7 +47,6 @@
      "price": "wird von Krankenkassen bezahlt",
      "url": "https://mainberger.hebamio.de/kursliste",
      "sourceUrl": "https://mainberger.hebamio.de/kursliste",
-     "category": "bewegung",
      "availability": {
       "status": "warteliste",
       "note": "Kurs voll, Warteliste offen"
@@ -94,6 +94,7 @@
      "venueId": "hebamme-mainberger-praenatal",
      "title": "Rückbildung mit/ohne Baby, Di 10:30 (März–Mai 2027)",
      "summary": "Rückbildungskurs für Frauen nach der Geburt zur Kräftigung von Beckenboden, Bauch und Körpermitte. Babys sind willkommen, eine Betreuung wird aber empfohlen. Teilnahme vor Ort oder online; Kosten übernehmen gesetzliche Krankenkassen.",
+     "category": "bewegung",
      "topics": [
       "rueckbildung"
      ],
@@ -103,7 +104,6 @@
      "price": "wird von Krankenkassen bezahlt",
      "url": "https://mainberger.hebamio.de/kursliste",
      "sourceUrl": "https://mainberger.hebamio.de/kursliste",
-     "category": "bewegung",
      "availability": {
       "status": "warteliste",
       "note": "Kurs voll, Warteliste offen"
@@ -151,6 +151,7 @@
      "venueId": "hebamme-mainberger-praenatal",
      "title": "Rückbildung mit/ohne Baby, Di 8:45 (Mai–Juli 2027)",
      "summary": "Rückbildungskurs für Frauen nach der Geburt zur Kräftigung von Beckenboden, Bauch und Körpermitte. Babys sind willkommen, eine Betreuung wird aber empfohlen. Teilnahme vor Ort oder online; Kosten übernehmen gesetzliche Krankenkassen.",
+     "category": "bewegung",
      "topics": [
       "rueckbildung"
      ],
@@ -160,7 +161,6 @@
      "price": "wird von Krankenkassen bezahlt",
      "url": "https://mainberger.hebamio.de/kursliste",
      "sourceUrl": "https://mainberger.hebamio.de/kursliste",
-     "category": "bewegung",
      "availability": {
       "status": "wenige",
       "note": "Noch wenige Plätze"
@@ -207,7 +207,7 @@
    "inputHash": "6d408dee027a1faff785dffa2b28c44fba09ed1d9a1009767de2999551640bb1",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-12-28T22:27:46+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",

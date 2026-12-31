@@ -8,6 +8,7 @@
      "venueId": "hebamme-eva-kauper-wunderwerk",
      "title": "Wunder-Krabbler Minis (0–6 Monate), mittwochs",
      "summary": "Offene Krabbelgruppe für Babys bis etwa 6 Monate mit ihren Eltern: Austausch und Spielen im WunderWerk. Die Altersgruppen sind nur grobe Orientierung. Kaffee, Tee und Wasser sind vorhanden.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "krabbelgruppe",
       "eltern-kind-gruppe"
@@ -18,7 +19,6 @@
      "price": "5 € pro Person",
      "url": "https://www.hebammeeva.de/krabbelgruppe",
      "sourceUrl": "https://www.hebammeeva.de/krabbelgruppe",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 0,
       "maxMonths": 6
@@ -42,6 +42,7 @@
      "venueId": "hebamme-eva-kauper-wunderwerk",
      "title": "Wunder-Krabbler Midis (6–12 Monate), dienstags",
      "summary": "Offene Krabbelgruppe für Babys von etwa 6 bis 12 Monaten mit ihren Eltern: Austausch und Spielen im WunderWerk. Die Altersgruppen sind nur grobe Orientierung. Kaffee, Tee und Wasser sind vorhanden.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "krabbelgruppe",
       "eltern-kind-gruppe"
@@ -52,7 +53,6 @@
      "price": "5 € pro Person",
      "url": "https://www.hebammeeva.de/krabbelgruppe",
      "sourceUrl": "https://www.hebammeeva.de/krabbelgruppe",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 6,
       "maxMonths": 12
@@ -76,6 +76,7 @@
      "venueId": "hebamme-eva-kauper-wunderwerk",
      "title": "Wunder-Krabbler Maxis (über 12 Monate), donnerstags",
      "summary": "Offene Krabbelgruppe für Kinder ab etwa 12 Monaten mit ihren Eltern: Austausch und Spielen im WunderWerk. Die Altersgruppen sind nur grobe Orientierung, altersgemischte Krabbler sind willkommen, wenn Plätze frei sind.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "krabbelgruppe",
       "eltern-kind-gruppe"
@@ -86,7 +87,6 @@
      "price": "5 € pro Person",
      "url": "https://www.hebammeeva.de/krabbelgruppe",
      "sourceUrl": "https://www.hebammeeva.de/krabbelgruppe",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 13,
       "maxMonths": 36
@@ -109,7 +109,7 @@
    "inputHash": "587ae27fe4b6d8f645697c2f3f17a4f86c474f808a724028800426ea50d83e1a",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -131,6 +131,7 @@
      "venueId": "hebamme-eva-kauper-wunderwerk",
      "title": "Babymassage, Fr 10:00 Uhr – Kurs Jan./Feb. 2027",
      "summary": "Sanfte Massage für Babys von etwa 6 Wochen bis 6 Monaten, höchstens 7 Babys, 5 Termine à 45 Min., Öl und Handout inklusive. Stattfinden ab 4 Teilnehmenden; Absagen unter 14 Tagen vor Beginn werden voll berechnet.",
+     "category": "babykurse",
      "topics": [
       "babymassage"
      ],
@@ -140,7 +141,6 @@
      "price": "95 €",
      "url": "https://www.hebammeeva.de/babymassage",
      "sourceUrl": "https://www.hebammeeva.de/babymassage",
-     "category": "babykurse",
      "age": {
       "minMonths": 1,
       "maxMonths": 6
@@ -180,6 +180,7 @@
      "venueId": "hebamme-eva-kauper-wunderwerk",
      "title": "Babymassage, Fr 11:15 Uhr – Kurs Jan./Feb. 2027",
      "summary": "Sanfte Massage für Babys von etwa 6 Wochen bis 6 Monaten, höchstens 7 Babys, 5 Termine à 45 Min., Öl und Handout inklusive. Stattfinden ab 4 Teilnehmenden; Absagen unter 14 Tagen vor Beginn werden voll berechnet.",
+     "category": "babykurse",
      "topics": [
       "babymassage"
      ],
@@ -189,7 +190,6 @@
      "price": "95 €",
      "url": "https://www.hebammeeva.de/babymassage",
      "sourceUrl": "https://www.hebammeeva.de/babymassage",
-     "category": "babykurse",
      "age": {
       "minMonths": 1,
       "maxMonths": 6
@@ -228,7 +228,7 @@
    "inputHash": "435669972ce6e4d5535b99b0a0092ddcb12ae8a4a56322cabe3eef14d6594574",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",

@@ -8,6 +8,7 @@
      "venueId": "atv-1873-frankonia",
      "title": "Riesen & Zwerge – Eltern-Kind-Turnen für 2–3-Jährige (montags)",
      "summary": "Turnen an und mit Geräten für Kinder von 2 bis 3 Jahren, montags 10–11 Uhr im ATV-Kampfsportraum. Die Kurse sind ausgebucht; Anmeldung läuft über die Warteliste, dabei Wunschtag (Dienstag oder Donnerstag) nennen. Preis steht nicht auf der Seite.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -17,7 +18,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/individualsport/turnen-und-gymnastik/kinderturnen/",
      "sourceUrl": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/individualsport/turnen-und-gymnastik/kinderturnen/",
-     "category": "bewegung",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -40,7 +40,7 @@
    "inputHash": "9816a32cae99bf0ac9a61572b4ed2363a3ea9aaa8e4b789aedbb3ca7be2a25ff",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",

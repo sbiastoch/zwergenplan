@@ -8,6 +8,7 @@
      "venueId": "ev-eibach-waldkrabbelgruppe-bogen-an-der",
      "title": "Waldkrabbelgruppe, Donnerstag 10–11 Uhr (Faberpark)",
      "summary": "Eltern-Kind-Gruppe im Wald am Bogen an der Weiherbrücke im Faberpark. Donnerstags von 10 bis 11 Uhr, nicht in den Schulferien, bei fast jedem Wetter.",
+     "category": "bewegung",
      "topics": [
       "waldgruppe",
       "eltern-kind-gruppe",
@@ -18,7 +19,6 @@
      "cost": "kostenlos",
      "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8333425.html",
      "sourceUrl": "https://www.evangelische-termine.de/ical?vid=569",
-     "category": "bewegung",
      "availability": {
       "status": "unbekannt",
       "note": "Keine Platzangabe in der Quelle; Treffpunkt laut Beschreibung im Faberpark."
@@ -62,6 +62,7 @@
      "venueId": "ev-eibach",
      "title": "Rhythmik mit Eltern und Kindern (1–3 Jahre)",
      "summary": "Lieder, Reime und Spiele für Kleinkinder in Begleitung eines Elternteils im Kleinen Saal des Gemeindehauses Eibach.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen",
@@ -72,7 +73,6 @@
      "cost": "kostenlos",
      "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8107106.html",
      "sourceUrl": "https://www.evangelische-termine.de/ical?vid=569",
-     "category": "musik",
      "age": {
       "minMonths": 12,
       "maxMonths": 36
@@ -95,7 +95,7 @@
    "inputHash": "a781b6ea08bf1b88eb28dd6a4a73e3dab8bd929c8b3b0e1036a7f93bea7e759d",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-12-25T09:06:56+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -114,21 +114,63 @@
    "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "kandidaten": {
-   "events": [],
-   "inputHash": "3eec2835f8eaa09fc4386a8001615ebb5fd0dfbf342c9e17485181171a6ed9a9",
+   "events": [
+    {
+     "providerId": "ev-eibach",
+     "venueId": "ev-eibach",
+     "title": "Rhythmik mit Eltern und Kindern (1–3 Jahre)",
+     "summary": "Rhythmische Bewegungs- und Musikstunden, die Kinder gemeinsam mit einem Elternteil erleben. Die Leitung geht auf die Bedürfnisse der Kleinen ein.",
+     "category": "musik",
+     "topics": [
+      "musik",
+      "bewegung",
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "70 € (10 Einheiten)",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8107106",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8107106",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung über das Pfarramt"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-15T09:30",
+        "end": "2027-01-15T10:30"
+       }
+      ]
+     },
+     "via": "evtermine",
+     "openEnd": true
+    }
+   ],
+   "inputHash": "f508c5a65487958485406111271fad6c0b18d860d3140d72694f6784345e1274",
    "model": "haiku",
-   "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
-   "changedAt": "2026-12-28T09:08:48+01:00",
-   "emptySince": "2026-12-18T08:09:44+01:00",
-   "sources": [],
+   "status": "ok",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
+   "changedAt": "2026-12-31T09:33:27+01:00",
+   "sources": [
+    "evtermine"
+   ],
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
+    "until": "2027-12-31",
     "excerpt": "edf15d4459924a6c",
-    "lines": "------",
-    "at": []
+    "lines": "amNtw7WXde2nWyt7V6",
+    "at": [
+     "2-3"
+    ]
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   }
  }
 }

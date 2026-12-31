@@ -3,157 +3,901 @@
  "units": {
   "seite:https://www.nuernberg.de/internet/kuf_kultur/kindertheaterreihe_oktober.html": {
    "events": [],
-   "inputHash": "8bf2f99677488607cff7b346c120150107ced570e25cb0c1ec24d29c71d14d95",
+   "inputHash": "2bf2e3ba41825b625eeb7e6ee8b08411f4a2184fc96c55880ee5c65a383ebfab",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
-    "whole": "2026-12-28T09:08:48+01:00",
-    "excerpt": "d32ab80fbe588ccf",
+    "whole": "2026-12-31T09:33:27+01:00",
+    "until": "2027-12-31",
+    "excerpt": "d6d4b9640dfc720e",
     "lines": "6Urw4DwB7KFTUviPN_e0E1zUUviPN_1LI22oj2lZmLEWBBPGjZw4snBONpDMThjfq9oSPqGVzatMoq9HCK8PmxmJnLx3e9Ox6MIZcFKrW5NlqqZpAyncTSZd7kY2lCe-kbMSqZZeSrg1lxa6GEFiY78Vrq8Q7kY2lCwt-fhvU0lPxnFhSO0QDpmRHUNECBr27kY2lCDYQ_yRvdiskRu5g5PQc9h6-f6mAANKdXFpIBqZZeSrZ6e1ZxbKTQhvad_8Zt7kY2lCgYhPaoS_c5QtOytlQEO0-HjCv3A2k87kY2lCT38fnjU0lPxnOAl-tZQcE10gP-gOso7kY2lCU8f0MTewc8qHl2jif8n_jLdKOroasU1AJs7B7kY2lCP2b28M4_kDYAGR08ffNAshi1iWpBotF6fqAO7kY2lCv8E36Q2Brm6_MtK2QEWBNy5RktWdCXc9h6-fmxmJnLx3e9OxS_c5QtigKbc4IctyeDz8c76N7kY2lCc-FdUW1GKATGOaO1DL9HkQZ5Q8U23xdtgX237kY2lC1c39xObmduCADesJX3eOsbdgV6tbSI7kY2lCIVPXmp",
     "at": [],
     "other": {
-     "ab-3": "12-97"
+     "vorbei": "12-97"
     }
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   },
   "seite:https://www.nuernberg.de/imperia/md/kuf_kultur/bilder/kinderuni/aktuelles/flyer_kitheaterreihe_2026_27.pdf": {
    "events": [],
-   "inputHash": "935dc3027a4de506c29a07e82a5ede7ae15bc0a1c756ef20a408ad288bfe7507",
+   "inputHash": "fff24bc072dba66bf95d7cb53ae952da0ecb78f4ef2b57aab452e6ae26c4fabf",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
-    "whole": "2026-12-28T09:08:48+01:00",
-    "excerpt": "d32ab80fbe588ccf",
+    "whole": "2026-12-31T09:33:27+01:00",
+    "until": "2027-12-31",
+    "excerpt": "d6d4b9640dfc720e",
     "lines": "aiwLtOywbBzuSaHeNFhLEyV3qqZpAyGEFiY7IctyeDDpmRHUQ8U23xw6oJzmrHo9EhQgvLdLCho51EYXkmkkCho51EZ30K_sIr5TJXbKTQhvO0-HjCQcE10geOsbdgu39IXKL58_iFIr5TJXiWpBothCije4KXz9KaO1GrTEnjNYc4LlDRJ3pjJxS0qqZpAyigkq6wWBHNlwer15pdygJUFGRIrsFxgN9SavrHo9Eh02WWuJ4vHProygJUFGRIrsFxJWMo-GbKTQhvO0-HjCQcE10geOsbdgOroasUu39IXKL58_iF4vHProwuKWOSKXz9KaO1GrTE1SCTaMGEFiY7LKXwZfIctyeDo5T-URLlDRJ3IctyeDDpmRHUiWpBotgOIqbzv7ahg7qqZpAyLrLqyrkjE_IrDpmRHU0Bucqtl-9gj3Q8U23xh_a69MiTG7_xO0-HjCS2LXKATvOpRGOroasUWU79B48ryKPaQcE10gT1sTucGEFiY7eyUZoPxVGwBB3Qh8CVwuKWOSFm6Xu_sQ2Unl-30deMzvnyZRZFTGjwVyCsqQB0SVK5L_1BxVPd4lWuoebw6K4nQw0O-ozTwuQgvLdLCho51EYXkmkkCho51EZ30K_s0j4hK8ZRvRoATsz7PfGx_O1beOsbdgiszjnuGweoKIHza1Z1WRrbaGkgeXdUbKTQhvquHl3B35vGr7lP8XZpRUNJ5CP3m7e0GKw-c0Gxax31Bk4RxFLbJTutl9It_2H_oKy-1zm7sD2cT8_21mVHeXkh6So7SYyeAJL7dIzx40BpH97HhqixvOwURkJipn0-KRPGdx9ne9ejHYmp-kZ3c0DUHvNeRhB2DAhhVf6yv6WpJxkVhS2rohg1YAKw1vlcDDGgKIlFabE_M8_ab2OD-vRpyI71l2GP57faUPrdbZNUq1jX1eiJwU5cSPcV_ufB4srU6cEbQnaCMn6XIfYEftvQZkvpqqZpAyGEFiY7DpmRHUbG4fL0rHo9EhdPqIDM7EScqdBPW8PeCApANayXV1dFbKTQhvO0-HjCQcE10gOroasUiWpBot7mAsPIrHo9Eh7EScqdlRQ134nHH1n4IctyeDQ8U23xeOsbdgUGHnflqt929IL58_iFyILJK7czZWcqhEBwYZaD-JXSdOp0J83wRrJvtyWgJAFXjkFlYCggrpOZLLeUZFTGjwLu1zCqdPqIDMBPW8Pe-jVs2WqqZpAyGEFiY7O0-HjCIctyeDQcE10gQ8U23xZFTGjwdOp0J8DpmRHU3wRrJvbKTQhv2tR86v3PxgklfPh_AmhEBwYZdOp0J8iWpBoteOsbdgaWlZy2qn_cJTJKDW83LlDRJ3m2SlO-CVHaIfZFTGjw0TJi6JleuRpWgPjbgoUOK-Fp-ozTwuqqZpAyGEFiY7IctyeDQ8U23xQ8U23xDUxn6BrHo9EhleuRpWgPjbgoUOK-FpIRCilyd31-OtbKTQhvO0-HjCDpmRHUiWpBotOroasUuA6jD9-AFeU9KXz9KaO1GrTEUOK-FpIRCilyQcE10geOsbdg8RJDUQaWlZy2qn_cJTiydxiYmtF2ZtcDVqjPLa5Qhmev07YhqqZpAyO0-HjCDpmRHUbKTQhv-30deMwAgFIufPh_AmPtMCR1mtF2ZtcDVqjPLa5QhmkK1HptGEFiY7IctyeDQcE10gQ8U23xOroasUoN_voQrHo9EhPtMCR1eOsbdgkcQbccxBN0C9iWpBot",
     "days": "65",
     "at": [],
     "other": {
-     "ab-3": "2-68,70-118,228-291",
+     "ab-3": "4-57,92-106,227-291",
      "vorbei": "163-226",
-     "kein-kinderangebot": "69"
+     "kein-kinderangebot": "58-91"
     }
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   },
   "seite:https://www.nuernberg.de/internet/kuf_kultur/kindertheaterreihe_november.html": {
    "events": [],
-   "inputHash": "4a404d86bd00b17223a8128f730be9e9760399707d8a1152190216963b6c7213",
+   "inputHash": "ff4866e02d9922db461aa9397ed5f39c65d5013ef6a4420b3fdc9be66b4d43f0",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
-    "whole": "2026-12-28T09:08:48+01:00",
-    "excerpt": "d32ab80fbe588ccf",
+    "whole": "2026-12-31T09:33:27+01:00",
+    "until": "2027-12-31",
+    "excerpt": "d6d4b9640dfc720e",
     "lines": "qb0t8TwB7KFT2yqEnFe0E1zU2yqEnF1LI22oj2lZmLEWBBPGjZw4snBONpDMCnmwymalxFWOdlPQfOyULpaM9brKy31PeqvoPQwnPrMaG_yBKrW5NlqqZpAyerA-E77kY2lCe-kbMSY7WdUZg1lxa6GEFiY78Vrq8Q7kY2lCwt-fhvQDJB2R4RskgGO0-HjCv3A2k87kY2lCT38fnjn6jNzJigKbc4IctyeDz8c76N7kY2lCc-FdUW36bHnzOAl-tZQcE10gP-gOso7kY2lCU8f0MTAhz3Pp3q7LMd9HkQZ5Q8U23xdtgX237kY2lC1c39xOCnmwymaCMn6XSbM2Y7zpdH_u9HCK8PYVVQW0TE7Bih36bHnzfCQoj7DpmRHUNECBr27kY2lCDYQ_yRAhz3PpZ6e1ZxbKTQhvad_8Zt7kY2lCgYhPaojswJJTl2jif8n_jLdKOroasU1AJs7B7kY2lCzZn9cvCnmwym1Zb-pftCbufBUv67-10saPp1RvJBD0QDJB2RTJHZYKkeEc5HiWpBotH0m-Tb7kY2lCv8E36Q36bHnzDesJX3eOsbdgV6tbSI7kY2lCIVPXmpCnmwymzwdtWR2PC9kZwjkOt3tAT1yRhfJMpCcA53-zZeH-X_Q5MOFPLlDRJ3n-1O8j",
     "at": [],
     "other": {
-     "ab-3": "13-54,56-80,82-99,101-110"
+     "vorbei": "13-54,56-80,82-99,101-110"
     }
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   },
   "seite:https://www.nuernberg.de/internet/kuf_kultur/kindertheaterreihe_januar.html": {
    "events": [],
-   "inputHash": "f766ec1807051e841ed37eba400b8aa75a1af5b4d731ed3680980945555eb5c6",
+   "inputHash": "734946d0924259a0efdf18fc9851fe99de8a2a8add8b8014239ca2ec3b8f5370",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
-    "whole": "2026-12-28T09:08:48+01:00",
-    "excerpt": "d32ab80fbe588ccf",
+    "whole": "2026-12-31T09:33:27+01:00",
+    "until": "2027-12-31",
+    "excerpt": "d6d4b9640dfc720e",
     "lines": "rifj2swB7KFTy7C5qve0E1zUy7C5qv1LI22oj2lZmLEWBBPGjZw4snBONpDMCnmwymq6kEA7Kan3Bg9GH9O7MB3Oz8KsU5EbkGqN1dGitQSFWjRAtaKrW5NlqqZpAyerA-E77kY2lCe-kbMSi2R5gALweT23GEFiY78Vrq8Q7kY2lCwt-fhv1mlQVfigKbc4IctyeDucrLaF7kY2lCc-FdUWFyG4oi3q7LMdLIwQ9lQ8U23xdtgX237kY2lC1c39xO5I5g8n3q7LMdLIwQ9lQ8U23xdtgX237kY2lC1c39xOCnmwymk6Ia4kFIUdzj5mODhx8dISylMYmNhJlWodv0FlD73Hi2R5gAqglKD9bKTQhvad_8Zt7kY2lCgYhPao1mlQVfG7AtxnO0-HjCv3A2k87kY2lCT38fnjFyG4oiFhSO0QDpmRHU19ZKkY7kY2lCDYQ_yR7vsZy5lYD8pfkeEc5HiWpBotH0m-Tb7kY2lCv8E36Qt-aXFQ4DYT17QfkZtYOroasUip0xB-7kY2lCzZn9cvCnmwymBPJ8UZBVB9U0lJvsG-GAQqUmUeDTtrePnI8gFyG4oiC__wZrQcE10gP-gOso7kY2lCU8f0MT7vsZy5DesJX3eOsbdgV6tbSI",
     "at": [],
     "other": {
-     "ab-3": "13-107"
+     "ab-3": "12-107"
     }
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   },
   "seite:https://www.nuernberg.de/internet/kuf_kultur/kindertheaterreihe_februar.html": {
    "events": [],
-   "inputHash": "b8e808ec386ed9c513a0b45f95c23a2e440648b436f2677c55ee9f004603427d",
+   "inputHash": "7bf31b11d48db8e90174bd68642747b528bcfa52de5ea2169e972f71c84f5ece",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-12-28T10:23:17+01:00",
    "emptySince": "2026-12-28T10:23:17+01:00",
    "read": {
-    "whole": "2026-12-28T09:08:48+01:00",
-    "excerpt": "d32ab80fbe588ccf",
+    "whole": "2026-12-31T09:33:27+01:00",
+    "until": "2027-12-31",
+    "excerpt": "d6d4b9640dfc720e",
     "lines": "Thl-5pwB7KFTmLRCo3e0E1zUmLRCo31LI22oj2lZmLEWBBPGjZw4snBONpDMCnmwymzwdtWRbHiJQUwjkOt3oT5MnLcVTmLIcA53-zgFJqwHKrW5NlqqZpAyerA-E77kY2lCe-kbMS2-hxGMG7AtxnO0-HjCv3A2k87kY2lCT38fnjAM4eegyWQEvEDpmRHUNECBr27kY2lCDYQ_yRpfIjb7qglKD9bKTQhvad_8Zt7kY2lCgYhPaobeaPCt6fsMCzvAPNp9ndzslI7kY2lClilGcDCnmwymEHry-o6WrsYj3fTRDlDgtu3wvxDerwgLpzTC5VU4WBK_mlm9g1lxa6GEFiY7s5HUU67kY2lCwt-fhv2-hxGMigKbc4IctyeDz8c76N7kY2lCc-FdUW0sUtV3OAl-tZQcE10gP-gOso7kY2lCU8f0MTpfIjb73q7LMdLIwQ9lQ8U23xdtgX237kY2lC1c39xODlZO6jZYKV_Un_jLdKOroasUip0xB-7kY2lCP2b28MCnmwym0nQI9AA5xmQxIsTRTJPYeD-QMYmNhJBMFuFR7i4zuPK_mlm9DesJX3qvradIV6tbSI7kY2lCgYhPaobgqCU8VCqDQkwuKWOS85Z-Ol7kY2lCq9fFREUZA_HjGR08ffkeEc5HiWpBotH0m-Tb7kY2lChau-0z",
     "at": [],
     "other": {
-     "ab-3": "13-47,50-87,90-114"
+     "ab-3": "13-114"
     }
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   },
   "seite:https://www.nuernberg.de/internet/kuf_kultur/kindertheaterreihe_maerz.html": {
    "events": [],
-   "inputHash": "dd52db773ce44860ac87d4a1f626644ecead423adf89443d3ca462243072eaf7",
+   "inputHash": "e60fa19f4705b584ccc653b512c23f6ebb0b7d7ef59bef8bc24901b5ffa03c67",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
-    "whole": "2026-12-28T09:08:48+01:00",
-    "excerpt": "d32ab80fbe588ccf",
+    "whole": "2026-12-31T09:33:27+01:00",
+    "until": "2027-12-31",
+    "excerpt": "d6d4b9640dfc720e",
     "lines": "UAsbRYwB7KFTH-zka7e0E1zUH-zka71LI22oj2lZmLEWBBPGjZw4snBONpDMCnmwym6JOBAkLQ6AL7UjNv44tAT1yRv2LcuQu6e79XnM5ydPKrW5NlqqZpAy2FWmee7kY2lCe-kbMSRBsWxGUynGeaGEFiY78Vrq8Q7kY2lCwt-fhvigV4GpigKbc4IctyeDz8c76N7kY2lCc-FdUWAPKJ_8FhSO0QDpmRHUNECBr27kY2lCDYQ_yRlVT41-OaO1DL9HkQZ5Q8U23xdtgX237kY2lC1c39xOCnmwymwb3g9gJTgQs4OfSSmTMYmNhJM28s64stKBJYRBsWxGCdUoTabKTQhvad_8Zt7kY2lCgYhPaoigV4Gp4RskgGO0-HjCv3A2k87kY2lCT38fnjAPKJ_8C__wZrQcE10gP-gOso7kY2lCU8f0MTuBQBBQDesJX3qvradIV6tbSI7kY2lCIVPXmpCnmwymCO91ljtB4tFG8f_u2R0OPIfS9brKy3S1YLFv5DV_P_uBQBBQTJHZYKkeEc5HiWpBotH0m-Tb7kY2lCv8E36Qy0AmXT6fsMCzvAPNp9ndzslI7kY2lClilGcDCnmwymBPJ8UZBVB9U0Crrh60GAQqUmUeDTtrePnI8gvSJYEWQ5MOFPLlDRJ3n-1O8j",
     "at": [],
     "other": {
      "ab-3": "13-111"
     }
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   },
   "seite:https://www.nuernberg.de/internet/kuf_kultur/kindertheaterreihe_april.html": {
    "events": [],
-   "inputHash": "457fb8e45a5d284d62fbe09bd2c7b9cb69da8679703a388e322309e45d64de29",
+   "inputHash": "6d102e54e84f2cee6784da56cbffccf07adb6674f66f71f8bc92101671915744",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
-    "whole": "2026-12-28T09:08:48+01:00",
-    "excerpt": "d32ab80fbe588ccf",
+    "whole": "2026-12-31T09:33:27+01:00",
+    "until": "2027-12-31",
+    "excerpt": "d6d4b9640dfc720e",
     "lines": "VJ14T4wB7KFTh0tofQe0E1zUh0tofQ1LI22oj2lZmLEWBBPGjZw4snBONpDMCnmwymPZTq-V_UsFRchtTP_7gHOrXlE4lgWjKsU5EblhG53tbbweq2nf29B6KrW5NlqqZpAyerA-E77kY2lCe-kbMSCnmwymLGcW8LmQeSROdAAM6TGZHQ1SKsU5EbnfVe4c5EBfIhUhUDrSigKbc4IctyeDz8c76N7kY2lCc-FdUW0pmude8KmGy9DpmRHUNECBr27kY2lCDYQ_yRKeidhlCQVbOqkeEc5HiWpBotH0m-Tb7kY2lCv8E36QCnmwymgOIqbziuSu5Oky9jEoKqiSNpMYmNhJo6TI0H36R9thoQ1dAiZ6e1ZxbKTQhvad_8Zt7kY2lCgYhPaoVLxGDR4RskgGO0-HjCv3A2k87kY2lC0dt97U0pmudeOAl-tZQcE10gP-gOso7kY2lCU8f0MTKeidhlDesJX3eOsbdgV6tbSI7kY2lCIVPXmpIc_ASJ4DYT17QfkZtYOroasUip0xB-7kY2lCP2b28MCnmwymCO91ljtB4tFG8f_u2R0OPIfS9brKy3S1YLFv5DV_P_VLxGDRF_YukxwuKWOS85Z-OlCnmwymBPJ8UZBVB9U0Crrh60GAQqUmUeDTtrePnI8g0pmudeg1lxa6GEFiY78Vrq8Q",
     "days": "54,59",
     "at": [],
     "other": {
-     "ab-3": "11-114"
+     "ab-3": "13-22,28-52,54-91,94-102,106-114"
     }
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
+  },
+  "seite:https://www.nuernberg.de/cgi-bin/ajax_vk.pl?SUCHTEXT=Krabbel&AUSGABEFELDER=TITEL,UNTERTITEL,BESCHREIBUNG,DATUM,ORT&MAX_LIMIT=100&ALLETERMINE=1&ORDER=DATUM&START_DATUM={von}&USERNAME=KundF": {
+   "events": [
+    {
+     "providerId": "kindertheaterreihe-kuf",
+     "venueId": "kindertheaterreihe-kuf-kulturladen-zeltnerschloss",
+     "title": "Krabbeltreff Inselzwerge (Babys im ersten Lebensjahr)",
+     "summary": "Gemeinsames Spielen und Krabbeln für Babys im ersten Lebensjahr, dazu Zeit für Austausch und Vernetzung unter den Eltern.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "krabbelgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.nuernberg.de/internet/kuf_kultur/kinder_familie_kurse.html",
+     "sourceUrl": "https://www.nuernberg.de/cgi-bin/ajax_vk.pl?SUCHTEXT=Krabbel&AUSGABEFELDER=TITEL,UNTERTITEL,BESCHREIBUNG,DATUM,ORT&MAX_LIMIT=100&ALLETERMINE=1&ORDER=DATUM&START_DATUM=2026-12-01&USERNAME=KundF",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 11
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Reservierung telefonisch oder per Kontaktformular beim Kulturladen"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-13T09:30",
+        "end": "2027-01-13T11:30"
+       },
+       {
+        "start": "2027-01-20T09:30",
+        "end": "2027-01-20T11:30"
+       },
+       {
+        "start": "2027-01-27T09:30",
+        "end": "2027-01-27T11:30"
+       },
+       {
+        "start": "2027-02-03T09:30",
+        "end": "2027-02-03T11:30"
+       },
+       {
+        "start": "2027-02-10T09:30",
+        "end": "2027-02-10T11:30"
+       },
+       {
+        "start": "2027-02-17T09:30",
+        "end": "2027-02-17T11:30"
+       },
+       {
+        "start": "2027-02-24T09:30",
+        "end": "2027-02-24T11:30"
+       },
+       {
+        "start": "2027-03-03T09:30",
+        "end": "2027-03-03T11:30"
+       },
+       {
+        "start": "2027-03-10T09:30",
+        "end": "2027-03-10T11:30"
+       },
+       {
+        "start": "2027-03-17T09:30",
+        "end": "2027-03-17T11:30"
+       },
+       {
+        "start": "2027-03-24T09:30",
+        "end": "2027-03-24T11:30"
+       },
+       {
+        "start": "2027-03-31T09:30",
+        "end": "2027-03-31T11:30"
+       },
+       {
+        "start": "2027-04-07T09:30",
+        "end": "2027-04-07T11:30"
+       },
+       {
+        "start": "2027-04-14T09:30",
+        "end": "2027-04-14T11:30"
+       },
+       {
+        "start": "2027-04-21T09:30",
+        "end": "2027-04-21T11:30"
+       },
+       {
+        "start": "2027-04-28T09:30",
+        "end": "2027-04-28T11:30"
+       }
+      ]
+     }
+    }
+   ],
+   "inputHash": "0d9e11f2145c72a5eb99feded6609f44fa0684db845d5ccd1127ced4a681e428",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
+   "changedAt": "2026-12-31T09:33:27+01:00",
+   "read": {
+    "whole": "2026-12-31T09:33:27+01:00",
+    "until": "2027-12-31",
+    "excerpt": "543403ab4d48902c",
+    "lines": "mMms61Ah-1ltmVlJhURypmjEWZBn7uUCPvryGSrnaBAh-1ltjr8zuHnFHgxwFDyj48Yi1Fp2Ah-1ltaFbIxwulwZ5vTFFIH_0Qs2qn5SoYE8Ah-1ltDZWemIcs2-VOAvv75nlr4JNPbTKMVCea3yiC9O2MZXUKpeG3GjwWgVspImm-CSTVk-5SoYE8T1PNoYOdS1TgT-0AvY9Yy66xa1pM18wMJbjJ5SoYE8B2HQnRDyZiml45ruC65SoYE8xmvcBZmnBNuockz_e75SoYE8VHHiWuiHkGXeQtSqiF0Qs2qn5SoYE8rGxdkwTOBYwYS32yzHBXVKZlELASIwEgPSsHtLGnkVBEts9ErjbMIKvEyPcwAY_Mp3KlHBLmbYNdTOCYkfenBK04b0zprw9cKIO852tLG19tkZgR9BBY-cKqX18oxKlerMql0Qs2qn5SoYE8Ah-1ltyd3sTOnFHgxwFDyj48Yi1Fp2Ah-1lt0n0xB6jbvwish48x-s0Qs2qn5SoYE8Ah-1ltDZWemIcs2-VOAvv75nlr4JNPbTKMVCea3yiC9O2MZXUKpeG3GjwWgVspImm-Q1JwYe5SoYE8T1PNoYOdS1TgT-0AvY0n0xB6jbvwish48x-s5SoYE8dP4J2PnIu1jyY-qiOQ5SoYE8L8BSxdRkB1mdrh_Wmz5SoYE8--6IVaPeiOuwZlxrTu5SoYE86UVFP_dSCpbURO00WD5SoYE8liu-ibqEJ_BgS0EwWi5SoYE8DMwbAEY9eckTJeQDbm5SoYE8pNTI5RmmvCWv5k_xwe5SoYE8OnJhORcFCdTQCm_CSd5SoYE8T5E__O2t7mObAUeRYk5SoYE86Gh270k8EqlReqKloK5SoYE8NwBVAj-ggcisLuwS_J5SoYE85EFrbLUnscXSL-D5Sj5SoYE8e6tWuKDbo6ZHKRC9aW5SoYE8ISr1Q1cKv5xNyVt71v5SoYE8gc2J1TQnmqmlesbF6i0Qs2qn5SoYE8rGxdkwTOBYwYS32yzHBXVKZlELASIwEgPSsHtLGnkVBEts9ErjbMIKvEyPcwAY_Mp3KlHBLmbYNdTOCYkfenBK04b0zprw9cKIO852tLG19tkZgR9BBY-cKqX18oxKlerMql0Qs2qn0Qs2qnz64NQk0Qs2qn",
+    "at": [
+     "76-191"
+    ],
+    "other": {
+     "vorbei": "5-75"
+    },
+    "doubts": 1
+   },
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
+  },
+  "seite:https://www.nuernberg.de/cgi-bin/ajax_vk.pl?SUCHTEXT=Musikgarten&AUSGABEFELDER=TITEL,UNTERTITEL,BESCHREIBUNG,DATUM,ORT&MAX_LIMIT=100&ALLETERMINE=1&ORDER=DATUM&START_DATUM={von}&USERNAME=KundF": {
+   "events": [
+    {
+     "providerId": "kindertheaterreihe-kuf",
+     "venueId": "kindertheaterreihe-kuf-vischers-kulturladen",
+     "title": "Musikgarten (Mittwoch 16:00)",
+     "summary": "Gemeinsames Singen, Fingerspiele, Tanzen und Bewegung zur Musik, dazu Spielen mit einfachen Instrumenten wie Klanghölzern, Glöckchen und Rasseln.",
+     "category": "musik",
+     "topics": [
+      "musik",
+      "singen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.nuernberg.de/internet/kuf_kultur/kinder_familie_kurse.html",
+     "sourceUrl": "https://www.nuernberg.de/cgi-bin/ajax_vk.pl?SUCHTEXT=Musikgarten&AUSGABEFELDER=TITEL,UNTERTITEL,BESCHREIBUNG,DATUM,ORT&MAX_LIMIT=100&ALLETERMINE=1&ORDER=DATUM&START_DATUM=2026-12-01&USERNAME=KundF",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung telefonisch oder per Kontaktformular beim Kulturladen"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-13T16:00",
+        "end": "2027-01-13T16:45"
+       },
+       {
+        "start": "2027-01-20T16:00",
+        "end": "2027-01-20T16:45"
+       },
+       {
+        "start": "2027-01-27T16:00",
+        "end": "2027-01-27T16:45"
+       },
+       {
+        "start": "2027-02-03T16:00",
+        "end": "2027-02-03T16:45"
+       },
+       {
+        "start": "2027-02-10T16:00",
+        "end": "2027-02-10T16:45"
+       },
+       {
+        "start": "2027-02-17T16:00",
+        "end": "2027-02-17T16:45"
+       },
+       {
+        "start": "2027-02-24T16:00",
+        "end": "2027-02-24T16:45"
+       },
+       {
+        "start": "2027-03-03T16:00",
+        "end": "2027-03-03T16:45"
+       },
+       {
+        "start": "2027-03-10T16:00",
+        "end": "2027-03-10T16:45"
+       },
+       {
+        "start": "2027-03-17T16:00",
+        "end": "2027-03-17T16:45"
+       },
+       {
+        "start": "2027-04-14T16:00",
+        "end": "2027-04-14T16:45"
+       },
+       {
+        "start": "2027-04-21T16:00",
+        "end": "2027-04-21T16:45"
+       },
+       {
+        "start": "2027-04-28T16:00",
+        "end": "2027-04-28T16:45"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "kindertheaterreihe-kuf",
+     "venueId": "kindertheaterreihe-kuf-vischers-kulturladen",
+     "title": "Musikgarten (Donnerstag 15:00)",
+     "summary": "Gemeinsames Singen, Fingerspiele, Tanzen und Bewegung zur Musik, dazu Spielen mit einfachen Instrumenten wie Klanghölzern, Glöckchen und Rasseln.",
+     "category": "musik",
+     "topics": [
+      "musik",
+      "singen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.nuernberg.de/internet/kuf_kultur/kinder_familie_kurse.html",
+     "sourceUrl": "https://www.nuernberg.de/cgi-bin/ajax_vk.pl?SUCHTEXT=Musikgarten&AUSGABEFELDER=TITEL,UNTERTITEL,BESCHREIBUNG,DATUM,ORT&MAX_LIMIT=100&ALLETERMINE=1&ORDER=DATUM&START_DATUM=2026-12-01&USERNAME=KundF",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung telefonisch oder per Kontaktformular beim Kulturladen"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-14T15:00",
+        "end": "2027-01-14T15:45"
+       },
+       {
+        "start": "2027-01-21T15:00",
+        "end": "2027-01-21T15:45"
+       },
+       {
+        "start": "2027-01-28T15:00",
+        "end": "2027-01-28T15:45"
+       },
+       {
+        "start": "2027-02-04T15:00",
+        "end": "2027-02-04T15:45"
+       },
+       {
+        "start": "2027-02-11T15:00",
+        "end": "2027-02-11T15:45"
+       },
+       {
+        "start": "2027-02-18T15:00",
+        "end": "2027-02-18T15:45"
+       },
+       {
+        "start": "2027-02-25T15:00",
+        "end": "2027-02-25T15:45"
+       },
+       {
+        "start": "2027-03-04T15:00",
+        "end": "2027-03-04T15:45"
+       },
+       {
+        "start": "2027-03-11T15:00",
+        "end": "2027-03-11T15:45"
+       },
+       {
+        "start": "2027-03-18T15:00",
+        "end": "2027-03-18T15:45"
+       },
+       {
+        "start": "2027-04-15T15:00",
+        "end": "2027-04-15T15:45"
+       },
+       {
+        "start": "2027-04-22T15:00",
+        "end": "2027-04-22T15:45"
+       },
+       {
+        "start": "2027-04-29T15:00",
+        "end": "2027-04-29T15:45"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "kindertheaterreihe-kuf",
+     "venueId": "kindertheaterreihe-kuf-kulturladen-roethenbach",
+     "title": "Musikgarten für Babys und Kleinkinder (Freitag 9:00)",
+     "summary": "Musik hören, singen, tanzen und mit einfachen Instrumenten spielen, gemeinsam mit Babys und Kleinkindern. Kniereiter und Schaukeln gehören dazu.",
+     "category": "musik",
+     "topics": [
+      "musik",
+      "singen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.nuernberg.de/internet/kuf_kultur/kinder_familie_kurse.html",
+     "sourceUrl": "https://www.nuernberg.de/cgi-bin/ajax_vk.pl?SUCHTEXT=Musikgarten&AUSGABEFELDER=TITEL,UNTERTITEL,BESCHREIBUNG,DATUM,ORT&MAX_LIMIT=100&ALLETERMINE=1&ORDER=DATUM&START_DATUM=2026-12-01&USERNAME=KundF",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung telefonisch oder per Kontaktformular beim Kulturladen"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-15T09:00",
+        "end": "2027-01-15T11:30"
+       },
+       {
+        "start": "2027-01-22T09:00",
+        "end": "2027-01-22T11:30"
+       },
+       {
+        "start": "2027-01-29T09:00",
+        "end": "2027-01-29T11:30"
+       },
+       {
+        "start": "2027-02-05T09:00",
+        "end": "2027-02-05T11:30"
+       },
+       {
+        "start": "2027-02-19T09:00",
+        "end": "2027-02-19T11:30"
+       },
+       {
+        "start": "2027-02-26T09:00",
+        "end": "2027-02-26T11:30"
+       },
+       {
+        "start": "2027-03-05T09:00",
+        "end": "2027-03-05T11:30"
+       },
+       {
+        "start": "2027-03-12T09:00",
+        "end": "2027-03-12T11:30"
+       },
+       {
+        "start": "2027-03-19T09:00",
+        "end": "2027-03-19T11:30"
+       },
+       {
+        "start": "2027-04-09T09:00",
+        "end": "2027-04-09T11:30"
+       },
+       {
+        "start": "2027-04-16T09:00",
+        "end": "2027-04-16T11:30"
+       },
+       {
+        "start": "2027-04-23T09:00",
+        "end": "2027-04-23T11:30"
+       },
+       {
+        "start": "2027-04-30T09:00",
+        "end": "2027-04-30T11:30"
+       }
+      ]
+     }
+    }
+   ],
+   "inputHash": "afe6e6a5b22e080a0915428d782e99b9b64c8708c165d733295e4725ea9d8c68",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
+   "changedAt": "2026-12-31T09:33:27+01:00",
+   "read": {
+    "whole": "2026-12-31T09:33:27+01:00",
+    "until": "2027-12-31",
+    "excerpt": "f9667d2080b1ef86",
+    "lines": "0Bj7_AAh-1ltCRwYLs6GfVge2JyFFB-65-S_GSrnaBAh-1lt08NiURckB3kI6J9buvYi1Fp2Ah-1lt5-ZzlSgSGeF2fW9sGM5SoYE8sIt1TcSrSIL3izxO085SoYE8FolxTglmwUtsxs9fJJ5SoYE8wX2JWbKdlUmCMzkVt35SoYE86emgkIqxd98aSiP6MR5SoYE8CxWDbDT5b0S9yhlG4A5SoYE8n08Akk-ItRGa65p3oc5SoYE8Vux8GxPAgjGPFkmtgA5SoYE88HFhgClFj_kjbPbNeF5SoYE8hx1fGBvKmuDzGoY8dZ5SoYE80WAZVnQ1EiqQRKAXeP5SoYE8W57TR_L8lFUvUppgK95SoYE8DY9NVmOSwXefd12VZZ5SoYE8F0OLFeybqWXuFjU-Wi0Qs2qn5SoYE8jmt6p8T1PNoYOdS1TgT-0AvYW57TR_L8lFUvUppgK95SoYE8DY9NVmOSwXefd12VZZ5SoYE8F0OLFeybqWXuFjU-Wi0Qs2qn5SoYE83A1bShcIyUnwf4rTnwCQuz-BELASIwKE6Xnk9GgOHP5oeYALrjbMIKppO6q1YsXRbOadtfJ8fJmiihr5c83xWvsBU31WnbsG_xF7iFtLG19tEprA-F4Xu1hCDUl0Y8lerMql0Qs2qn5SoYE8Ah-1ltZYvqKickB3kIKJ91IdYi1Fp2Ah-1lthpItFb1BJQftj8q0gP5SoYE8N1UxL2jR5Ew4FRVldf5SoYE8GVm7sOvko3BlOKsqjE5SoYE8uzedHL4VofXOqu2Jsk5SoYE8D0gtmU1pPMP2A67ux25SoYE8hVAR24p6v3rD-WhD3J5SoYE8wKKL8pp0XeziDaz4CU5SoYE8Fn4ZZF_Bbpke7YSpKe5SoYE8Xmwb_3VFbiAfFKRQvy5SoYE8IdHo7S43W-x1CXYFWg5SoYE8SuR1Pnqehz3ziNlSbc5SoYE8XmbmUS75U91zcMWO-i5SoYE8uzKkmY9Zo8Xknzkxq65SoYE8gRo95pCuts45_OavOC5SoYE8Vs8hVMnX6hdmgG2JWr5SoYE85W2QlkeL3ditJsW3Kf5SoYE8x5bublLkQBgtolL2B35SoYE8LXI2hfw_D39tHlkXTt5SoYE8yP3QOUNM4N-KihfWXa5SoYE8zxL-tOsx2jCsRdme5X5SoYE8_eAfnx5zop2Kog1sJN5SoYE8K5MdZa1TuWskOj9KU45SoYE8zK68ZevL-G3L3KmsHq5SoYE8NP_-w5CxPyfktwFYn-5SoYE8FpiWkomf1n1e7gHV-u5SoYE8QHloO183hnlCuLiHEU0Qs2qn5SoYE8jmt6p8T1PNoYOdS1TgT-0AvYhpItFb1BJQftj8q0gP5SoYE8N1UxL2jR5Ew4FRVldf5SoYE8GVm7sOvko3BlOKsqjE5SoYE8uzedHL4VofXOqu2Jsk5SoYE8D0gtmU1pPMP2A67ux25SoYE8hVAR24p6v3rD-WhD3J5SoYE8wKKL8pp0XeziDaz4CU5SoYE8Fn4ZZF_Bbpke7YSpKe5SoYE8Xmwb_3VFbiAfFKRQvy5SoYE8IdHo7S43W-x1CXYFWg5SoYE8SuR1Pnqehz3ziNlSbc5SoYE8XmbmUS75U91zcMWO-i5SoYE8uzKkmY9Zo8Xknzkxq65SoYE8gRo95pCuts45_OavOC5SoYE8Vs8hVMnX6hdmgG2JWr5SoYE85W2QlkeL3ditJsW3Kf5SoYE8x5bublLkQBgtolL2B35SoYE8LXI2hfw_D39tHlkXTt5SoYE8yP3QOUNM4N-KihfWXa5SoYE8zxL-tOsx2jCsRdme5X5SoYE8_eAfnx5zop2Kog1sJN5SoYE8K5MdZa1TuWskOj9KU45SoYE8zK68ZevL-G3L3KmsHq5SoYE8NP_-w5CxPyfktwFYn-5SoYE8FpiWkomf1n1e7gHV-u5SoYE8QHloO183hnlCuLiHEU0Qs2qn5SoYE8f3Dle5sHDySrC-BlEfpSqsneELASIwOafV5shZX1JEO7FjV1rjbMIKw8lVMoSmMp4nA6dA9FcsiErVKbpFxSVzsYk3m-jo91KIO852tLG19tvHfKyYRRh_kHDUl0Y8lerMql0Qs2qn5SoYE8Ah-1ltkUgkoMckB3kI6J9buvYi1Fp2Ah-1lt58FyHhKDmjO1d_AP1s5SoYE8kt8ygiSJlQ2OSZtdHi5SoYE8pj8S5UH5uW2YJf_3o85SoYE8gC8E3G7JvHJVHsmq9a5SoYE8NwLumVSpiqxLoymaWe5SoYE8PuccaGCancwVEFjBZ45SoYE8QYpf4TIY5JzpCn32Gq5SoYE8bmEa8ezRF-yedqtJO95SoYE88T4zUSnh1z8ZU29fhP5SoYE8xlyFH0cu4AzRttG8cX5SoYE8b7o0lCxT6P-ledUim55SoYE8STg435VUu7JEG6ZDux5SoYE8GacTsvNhAGenxSbjYz0Qs2qn5SoYE8jmt6p8T1PNoYOdS1TgT-0AvY58FyHhKDmjO1d_AP1s5SoYE8kt8ygiSJlQ2OSZtdHi5SoYE8pj8S5UH5uW2YJf_3o85SoYE8gC8E3G7JvHJVHsmq9a5SoYE8NwLumVSpiqxLoymaWe5SoYE8PuccaGCancwVEFjBZ45SoYE8QYpf4TIY5JzpCn32Gq5SoYE8bmEa8ezRF-yedqtJO95SoYE88T4zUSnh1z8ZU29fhP5SoYE8xlyFH0cu4AzRttG8cX5SoYE8b7o0lCxT6P-ledUim55SoYE8STg435VUu7JEG6ZDux5SoYE8GacTsvNhAGenxSbjYz0Qs2qn5SoYE83A1bShVy8i5sf4rTnwCQuz-BELASIwKE6Xnk9GgOHP5oeYALrjbMIKppO6q1YsXRbOadtfJ8fJmiihr5c83xWvsBU31WnbsG_xF7iFtLG19tEprA-F4Xu1hCDUl0Y8lerMql0Qs2qn0Qs2qnz64NQk0Qs2qn",
+    "at": [
+     "112-355",
+     "112-355",
+     "356-495"
+    ],
+    "other": {
+     "vorbei": "5-111"
+    },
+    "doubts": 1
+   },
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
+  },
+  "seite:https://www.nuernberg.de/cgi-bin/ajax_vk.pl?SUCHTEXT=Kleinkinder&AUSGABEFELDER=TITEL,UNTERTITEL,BESCHREIBUNG,DATUM,ORT&MAX_LIMIT=100&ALLETERMINE=1&ORDER=DATUM&START_DATUM={von}&USERNAME=KundF": {
+   "events": [
+    {
+     "providerId": "kindertheaterreihe-kuf",
+     "venueId": "kindertheaterreihe-kuf-kulturladen-loni-uebler-haus",
+     "title": "Ungarische Mini-Kindergruppe (2–4 Jahre, mit Eltern, mittwochs)",
+     "summary": "Treffen für ungarisch sprechende Kleinkinder mit ihren Eltern im Kulturladen, zum Spielen und Knüpfen neuer Freundschaften. Nicht in jeder Woche steht ein Termin im Kalender.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "spielgruppe",
+      "eltern-kind-gruppe",
+      "mehrsprachig"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.nuernberg.de/internet/kuf_kultur/kinder_familie_kurse.html",
+     "sourceUrl": "https://www.nuernberg.de/cgi-bin/ajax_vk.pl?SUCHTEXT=Kleinkinder&AUSGABEFELDER=TITEL,UNTERTITEL,BESCHREIBUNG,DATUM,ORT&MAX_LIMIT=100&ALLETERMINE=1&ORDER=DATUM&START_DATUM=2026-12-01&USERNAME=KundF",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Keine Anmeldung angegeben; Infos per E-Mail beim Veranstalter"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-13T15:00",
+        "end": "2027-01-13T16:20"
+       },
+       {
+        "start": "2027-01-20T15:00",
+        "end": "2027-01-20T16:20"
+       },
+       {
+        "start": "2027-01-27T15:00",
+        "end": "2027-01-27T16:20"
+       },
+       {
+        "start": "2027-02-03T15:00",
+        "end": "2027-02-03T16:20"
+       },
+       {
+        "start": "2027-02-17T15:00",
+        "end": "2027-02-17T16:20"
+       },
+       {
+        "start": "2027-02-24T15:00",
+        "end": "2027-02-24T16:20"
+       },
+       {
+        "start": "2027-03-03T15:00",
+        "end": "2027-03-03T16:20"
+       },
+       {
+        "start": "2027-03-10T15:00",
+        "end": "2027-03-10T16:20"
+       },
+       {
+        "start": "2027-03-17T15:00",
+        "end": "2027-03-17T16:20"
+       },
+       {
+        "start": "2027-04-07T15:00",
+        "end": "2027-04-07T16:20"
+       },
+       {
+        "start": "2027-04-14T15:00",
+        "end": "2027-04-14T16:20"
+       },
+       {
+        "start": "2027-04-21T15:00",
+        "end": "2027-04-21T16:20"
+       },
+       {
+        "start": "2027-04-28T15:00",
+        "end": "2027-04-28T16:20"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "kindertheaterreihe-kuf",
+     "venueId": "kindertheaterreihe-kuf-kulturladen-roethenbach",
+     "title": "Musikgarten für Babys und Kleinkinder (freitags, Jan.–Apr. 2027)",
+     "summary": "Musikalische Mitmachstunde für Babys und Eltern: Musik hören, mit einfachen Instrumenten spielen, Kniereiter, gemeinsames Tanzen und Schaukeln.",
+     "category": "musik",
+     "topics": [
+      "musik"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.nuernberg.de/internet/kuf_kultur/kinder_familie_kurse.html",
+     "sourceUrl": "https://www.nuernberg.de/cgi-bin/ajax_vk.pl?SUCHTEXT=Kleinkinder&AUSGABEFELDER=TITEL,UNTERTITEL,BESCHREIBUNG,DATUM,ORT&MAX_LIMIT=100&ALLETERMINE=1&ORDER=DATUM&START_DATUM=2026-12-01&USERNAME=KundF",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung beim Kulturladen Röthenbach"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-15T09:00",
+        "end": "2027-01-15T11:30"
+       },
+       {
+        "start": "2027-01-22T09:00",
+        "end": "2027-01-22T11:30"
+       },
+       {
+        "start": "2027-01-29T09:00",
+        "end": "2027-01-29T11:30"
+       },
+       {
+        "start": "2027-02-05T09:00",
+        "end": "2027-02-05T11:30"
+       },
+       {
+        "start": "2027-02-19T09:00",
+        "end": "2027-02-19T11:30"
+       },
+       {
+        "start": "2027-02-26T09:00",
+        "end": "2027-02-26T11:30"
+       },
+       {
+        "start": "2027-03-05T09:00",
+        "end": "2027-03-05T11:30"
+       },
+       {
+        "start": "2027-03-12T09:00",
+        "end": "2027-03-12T11:30"
+       },
+       {
+        "start": "2027-03-19T09:00",
+        "end": "2027-03-19T11:30"
+       },
+       {
+        "start": "2027-04-09T09:00",
+        "end": "2027-04-09T11:30"
+       },
+       {
+        "start": "2027-04-16T09:00",
+        "end": "2027-04-16T11:30"
+       },
+       {
+        "start": "2027-04-23T09:00",
+        "end": "2027-04-23T11:30"
+       },
+       {
+        "start": "2027-04-30T09:00",
+        "end": "2027-04-30T11:30"
+       }
+      ]
+     }
+    }
+   ],
+   "inputHash": "541aae86c782e2b90d8c523756d4f2da2abcd4328afbd72306bbe62d4f3d2f73",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
+   "changedAt": "2026-12-31T09:33:27+01:00",
+   "read": {
+    "whole": "2026-12-31T09:33:27+01:00",
+    "until": "2027-12-31",
+    "excerpt": "d2099b10e4fe19c0",
+    "lines": "8O5r0JAh-1ltuEI5ZvJSqh0ww4etgg-65-S_GSrnaBAh-1lt467JFZcEbtk_zPJtRKYi1Fp2Ah-1ltGQEdOXs1bm2V5SoYE8sekRv9GI8xqo5SoYE8oHQTUoUdacTe5SoYE8dmlHDFONPD-Y5SoYE8fr25CEp2SYW55SoYE8Hr39A-ljsxyC5SoYE8zAsNLXBj8_yV5SoYE8CkGgFhGTpSBP5SoYE8eJcmb7mj28z55SoYE85GFKMHLkzgxq5SoYE8nttZylgUs4zv5SoYE8mEtlfhaVJJ2J5SoYE87tZSK6TXEGU30Qs2qn5SoYE8Ah-1ltpZtkYN5SoYE8T1PNoYOdS1TgT-0AvY5GFKMHLkzgxq5SoYE8nttZylgUs4zv5SoYE8mEtlfhaVJJ2J5SoYE87tZSK6TXEGU30Qs2qn5SoYE8ySkLZS1eu-GBeMH5RdksVjVaELASIw34IxVj-MZHF3IEK3ZOrjbMIKDTXICl91kzip61x-7pG_vcrNG4ti0hoWbK24gX0pCnEXEgMvtLG19thS60kGwdwAVXDUl0Y8znxywY0Qs2qn5SoYE8Ah-1lt08NiURckB3kI6J9buvYi1Fp2Ah-1lt5-ZzlSgSGeF2fW9sGM5SoYE8sIt1TcSrSIL3izxO085SoYE8FolxTglmwUtsxs9fJJ5SoYE8wX2JWbKdlUmCMzkVt35SoYE86emgkIqxd98aSiP6MR5SoYE8CxWDbDT5b0S9yhlG4A5SoYE8n08Akk-ItRGa65p3oc5SoYE8Vux8GxPAgjGPFkmtgA5SoYE88HFhgClFj_kjbPbNeF5SoYE8hx1fGBvKmuDzGoY8dZ5SoYE80WAZVnQ1EiqQRKAXeP5SoYE8W57TR_L8lFUvUppgK95SoYE8DY9NVmOSwXefd12VZZ5SoYE8F0OLFeybqWXuFjU-Wi0Qs2qn5SoYE8jmt6p8T1PNoYOdS1TgT-0AvYW57TR_L8lFUvUppgK95SoYE8DY9NVmOSwXefd12VZZ5SoYE8F0OLFeybqWXuFjU-Wi0Qs2qn5SoYE83A1bShcIyUnwf4rTnwCQuz-BELASIwKE6Xnk9GgOHP5oeYALrjbMIKppO6q1YsXRbOadtfJ8fJmiihr5c83xWvsBU31WnbsG_xF7iFtLG19tEprA-F4Xu1hCDUl0Y8lerMql0Qs2qn5SoYE8Ah-1ltbwwHhEyWRupoM9N9RpYi1Fp2Ah-1lttWjaU6Hky0mX5SoYE8Z5MO3k6pksY35SoYE876ADSmYPe__l5SoYE8lCr54ubCSKFn5SoYE8lRvReoG7GRfY5SoYE8OnovFJurwFsT5SoYE8aLQD9oRXGNPO5SoYE8lPCrLvuthHBN5SoYE87WDldFK_BfhZ5SoYE8mKiEIhzhvlSA5SoYE8ZPnFib2ReiR25SoYE8UvXMO-mPI82k5SoYE8qPauX0RokIhy0Qs2qn5SoYE8Ah-1ltpZtkYN5SoYE8T1PNoYOdS1TgT-0AvYtWjaU6Hky0mX5SoYE8Z5MO3k6pksY35SoYE876ADSmYPe__l5SoYE8lCr54ubCSKFn5SoYE8lRvReoG7GRfY5SoYE8OnovFJurwFsT5SoYE8aLQD9oRXGNPO5SoYE8lPCrLvuthHBN5SoYE87WDldFK_BfhZ5SoYE8mKiEIhzhvlSA5SoYE8ZPnFib2ReiR25SoYE8UvXMO-mPI82k5SoYE8qPauX0RokIhy0Qs2qn5SoYE8ySkLZSN3fHTWeMH5RdksVjVaELASIw34IxVj-MZHF3IEK3ZOrjbMIKDTXICl91kzip61x-7pG_vcrNG4ti0hoWbK24gX0pCnEXEgMvtLG19thS60kGwdwAVXDUl0Y8znxywY0Qs2qn5SoYE8Ah-1ltkUgkoMckB3kI6J9buvYi1Fp2Ah-1lt58FyHhKDmjO1d_AP1s5SoYE8kt8ygiSJlQ2OSZtdHi5SoYE8pj8S5UH5uW2YJf_3o85SoYE8gC8E3G7JvHJVHsmq9a5SoYE8NwLumVSpiqxLoymaWe5SoYE8PuccaGCancwVEFjBZ45SoYE8QYpf4TIY5JzpCn32Gq5SoYE8bmEa8ezRF-yedqtJO95SoYE88T4zUSnh1z8ZU29fhP5SoYE8xlyFH0cu4AzRttG8cX5SoYE8b7o0lCxT6P-ledUim55SoYE8STg435VUu7JEG6ZDux5SoYE8GacTsvNhAGenxSbjYz0Qs2qn5SoYE8jmt6p8T1PNoYOdS1TgT-0AvY58FyHhKDmjO1d_AP1s5SoYE8kt8ygiSJlQ2OSZtdHi5SoYE8pj8S5UH5uW2YJf_3o85SoYE8gC8E3G7JvHJVHsmq9a5SoYE8NwLumVSpiqxLoymaWe5SoYE8PuccaGCancwVEFjBZ45SoYE8QYpf4TIY5JzpCn32Gq5SoYE8bmEa8ezRF-yedqtJO95SoYE88T4zUSnh1z8ZU29fhP5SoYE8xlyFH0cu4AzRttG8cX5SoYE8b7o0lCxT6P-ledUim55SoYE8STg435VUu7JEG6ZDux5SoYE8GacTsvNhAGenxSbjYz0Qs2qn5SoYE83A1bShVy8i5sf4rTnwCQuz-BELASIwKE6Xnk9GgOHP5oeYALrjbMIKppO6q1YsXRbOadtfJ8fJmiihr5c83xWvsBU31WnbsG_xF7iFtLG19tEprA-F4Xu1hCDUl0Y8lerMql0Qs2qn0Qs2qnz64NQk0Qs2qn",
+    "at": [
+     "203-294",
+     "319-434"
+    ],
+    "other": {
+     "vorbei": "9-96,98-200",
+     "kein-kinderangebot": "5-6,309,449"
+    }
+   },
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
+  },
+  "seite:https://www.nuernberg.de/cgi-bin/ajax_vk.pl?SUCHTEXT=Baby&AUSGABEFELDER=TITEL,UNTERTITEL,BESCHREIBUNG,DATUM,ORT&MAX_LIMIT=100&ALLETERMINE=1&ORDER=DATUM&START_DATUM={von}&USERNAME=KundF": {
+   "events": [
+    {
+     "providerId": "kindertheaterreihe-kuf",
+     "venueId": "kindertheaterreihe-kuf-kulturladen-roethenbach",
+     "title": "Musikgarten für Babys und Kleinkinder",
+     "summary": "Gemeinsam Musik erleben mit einfachen Instrumenten, Kniereitern, Tanzen und Schaukeln. Die Eltern machen mit.",
+     "category": "musik",
+     "topics": [
+      "musik"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.nuernberg.de/internet/kuf_kultur/kinder_familie_kurse.html",
+     "sourceUrl": "https://www.nuernberg.de/cgi-bin/ajax_vk.pl?SUCHTEXT=Baby&AUSGABEFELDER=TITEL,UNTERTITEL,BESCHREIBUNG,DATUM,ORT&MAX_LIMIT=100&ALLETERMINE=1&ORDER=DATUM&START_DATUM=2026-12-01&USERNAME=KundF",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Reservierung per Telefon oder Kontaktformular beim Kulturladen Röthenbach"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-15T09:00",
+        "end": "2027-01-15T11:30"
+       },
+       {
+        "start": "2027-01-22T09:00",
+        "end": "2027-01-22T11:30"
+       },
+       {
+        "start": "2027-01-29T09:00",
+        "end": "2027-01-29T11:30"
+       },
+       {
+        "start": "2027-02-05T09:00",
+        "end": "2027-02-05T11:30"
+       },
+       {
+        "start": "2027-02-19T09:00",
+        "end": "2027-02-19T11:30"
+       },
+       {
+        "start": "2027-02-26T09:00",
+        "end": "2027-02-26T11:30"
+       },
+       {
+        "start": "2027-03-05T09:00",
+        "end": "2027-03-05T11:30"
+       },
+       {
+        "start": "2027-03-12T09:00",
+        "end": "2027-03-12T11:30"
+       },
+       {
+        "start": "2027-03-19T09:00",
+        "end": "2027-03-19T11:30"
+       },
+       {
+        "start": "2027-04-09T09:00",
+        "end": "2027-04-09T11:30"
+       },
+       {
+        "start": "2027-04-16T09:00",
+        "end": "2027-04-16T11:30"
+       },
+       {
+        "start": "2027-04-23T09:00",
+        "end": "2027-04-23T11:30"
+       },
+       {
+        "start": "2027-04-30T09:00",
+        "end": "2027-04-30T11:30"
+       }
+      ]
+     }
+    }
+   ],
+   "inputHash": "ab05c75de207c858391e79af113f06dd1699194c0411d7b02615a98c1bb3dc59",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
+   "changedAt": "2026-12-31T09:33:27+01:00",
+   "read": {
+    "whole": "2026-12-31T09:33:27+01:00",
+    "until": "2027-12-31",
+    "excerpt": "e3a23afdc68eceb2",
+    "lines": "gdq8PuAh-1ltDX3CkgvfjyxZk-HWO_gKAc7BGSrnaBAh-1ltmxGgYic1fKUXKJ91IdYi1Fp2Ah-1ltWVqiz6NuNDcXtDDr5X5SoYE8vNfzammyS0E3REpRsy5SoYE8SCOuq_zhy9nViV7nyv0Qs2qn5SoYE8jmt6p8T1PNoYOdS1TgT-0AvYvNfzammyS0E3REpRsy5SoYE8SCOuq_zhy9nViV7nyv0Qs2qn5SoYE83A1bShlfVeK2f4rTnwCQuz-BELASIwKE6Xnk9GgOHP5oeYALrjbMIKppO6q1YsXRbOadtfJ8fJmiihr5c83xWvsBU31WnbsG_xF7iFtLG19tEprA-F4Xu1hCDUl0Y8lerMql0Qs2qn5SoYE8Ah-1lt467JFZcEbtk_zPJtRKYi1Fp2Ah-1ltGQEdOXs1bm2V5SoYE8sekRv9GI8xqo5SoYE8oHQTUoUdacTe5SoYE8dmlHDFONPD-Y5SoYE8fr25CEp2SYW55SoYE8Hr39A-ljsxyC5SoYE8zAsNLXBj8_yV5SoYE8CkGgFhGTpSBP5SoYE8eJcmb7mj28z55SoYE85GFKMHLkzgxq5SoYE8nttZylgUs4zv5SoYE8mEtlfhaVJJ2J5SoYE87tZSK6TXEGU30Qs2qn5SoYE8Ah-1ltpZtkYN5SoYE8T1PNoYOdS1TgT-0AvY5GFKMHLkzgxq5SoYE8nttZylgUs4zv5SoYE8mEtlfhaVJJ2J5SoYE87tZSK6TXEGU30Qs2qn5SoYE8ySkLZS1eu-GBeMH5RdksVjVaELASIw34IxVj-MZHF3IEK3ZOrjbMIKDTXICl91kzip61x-7pG_vcrNG4ti0hoWbK24gX0pCnEXEgMvtLG19thS60kGwdwAVXDUl0Y8znxywY0Qs2qn5SoYE8Ah-1ltkqd71NnC6scbKJ91IdYi1Fp2Ah-1ltOW4AZAvP0HcOCWldmH5SoYE84QcSq5vgRIGqpluPE65SoYE8L5hQ6Bbv21HsYmIaCQ5SoYE8ihOjQGvYl57dlLStdT5SoYE8lv8bK7D8ZAnRfRVSg35SoYE82JLzC01of7pojG7iDy5SoYE8F4_hyeNWD5A4LLmzYq5SoYE8LvlgTPt6QPm1ZSbURY5SoYE8h6cXpu0p3PUL6YaM_O5SoYE8bDpmZbIOYAa5Vnny635SoYE8OfE3RK9PXBbpGNrllX5SoYE87WWVhfd-dzDWKzo7i05SoYE8gWMsvZTyZ2e_aVidsy5SoYE8MUBxO_AVxTwjGy5JAF5SoYE8ay5F6zzYc3St7TNx5h5SoYE87pfhNQQlc_C2Thooh_5SoYE8tr7KXcMz9WV1dmOuqD5SoYE85aQqphEKfeY_a8xexi5SoYE81uEmbT3JeByaqstFgr5SoYE8WEVc01c-beB7tIwpu90Qs2qn5SoYE8jmt6p8T1PNoYOdS1TgT-0AvY7pfhNQQlc_C2Thooh_5SoYE8tr7KXcMz9WV1dmOuqD5SoYE85aQqphEKfeY_a8xexi5SoYE81uEmbT3JeByaqstFgr5SoYE8WEVc01c-beB7tIwpu90Qs2qn5SoYE83A1bSh_proEgf4rTnwCQuz-BELASIwKE6Xnk9GgOHP5oeYALrjbMIKppO6q1YsXRbOadtfJ8fJmiihr5c83xWvsBU31WnbsG_xF7iFtLG19tEprA-F4Xu1hCDUl0Y8lerMql0Qs2qn5SoYE8Ah-1lt08NiURckB3kI6J9buvYi1Fp2Ah-1lt5-ZzlSgSGeF2fW9sGM5SoYE8sIt1TcSrSIL3izxO085SoYE8FolxTglmwUtsxs9fJJ5SoYE8wX2JWbKdlUmCMzkVt35SoYE86emgkIqxd98aSiP6MR5SoYE8CxWDbDT5b0S9yhlG4A5SoYE8n08Akk-ItRGa65p3oc5SoYE8Vux8GxPAgjGPFkmtgA5SoYE88HFhgClFj_kjbPbNeF5SoYE8hx1fGBvKmuDzGoY8dZ5SoYE80WAZVnQ1EiqQRKAXeP5SoYE8W57TR_L8lFUvUppgK95SoYE8DY9NVmOSwXefd12VZZ5SoYE8F0OLFeybqWXuFjU-Wi0Qs2qn5SoYE8jmt6p8T1PNoYOdS1TgT-0AvYW57TR_L8lFUvUppgK95SoYE8DY9NVmOSwXefd12VZZ5SoYE8F0OLFeybqWXuFjU-Wi0Qs2qn5SoYE83A1bShcIyUnwf4rTnwCQuz-BELASIwKE6Xnk9GgOHP5oeYALrjbMIKppO6q1YsXRbOadtfJ8fJmiihr5c83xWvsBU31WnbsG_xF7iFtLG19tEprA-F4Xu1hCDUl0Y8lerMql0Qs2qn5SoYE8Ah-1lt6tg2k9Rc1RYdzPJtRKYi1Fp2Ah-1ltHMGwfOLSVfgt5SoYE8ev0WLkm0X86X5SoYE8q2l6Z4qjwiZh5SoYE8YJNyh4d-NGFZ5SoYE8eJBUvV-JHPgm5SoYE8o_bQmoOA1J7Z5SoYE8yXcp0dCKqaaQ5SoYE8RHoaBtc7pPcF5SoYE8QWrP9h-6buaU5SoYE8mE3F_VqBihjc5SoYE8iIdF5-o_SAUM5SoYE8qrDlV_4ieGYH5SoYE87NejfHrAYq5Y0Qs2qn5SoYE8Ah-1ltpZtkYN5SoYE8T1PNoYOdS1TgT-0AvYHMGwfOLSVfgt5SoYE8ev0WLkm0X86X5SoYE8q2l6Z4qjwiZh5SoYE8YJNyh4d-NGFZ5SoYE8eJBUvV-JHPgm5SoYE8o_bQmoOA1J7Z5SoYE8yXcp0dCKqaaQ5SoYE8RHoaBtc7pPcF5SoYE8QWrP9h-6buaU5SoYE8mE3F_VqBihjc5SoYE8iIdF5-o_SAUM5SoYE8qrDlV_4ieGYH5SoYE87NejfHrAYq5Y0Qs2qn5SoYE8ySkLZS_7K9RBeMH5RdksVjVaELASIw34IxVj-MZHF3IEK3ZOrjbMIKDTXICl91kzip61x-7pG_vcrNG4ti0hoWbK24gX0pCnEXEgMvtLG19thS60kGwdwAVXDUl0Y8znxywY0Qs2qn5SoYE8Ah-1ltXjHg-wnC6scbKJ91IdYi1Fp2Ah-1lt1Lx_tg64c4nvBKbuQC5SoYE8C33OgzgckZh4IQK73o5SoYE8Ch_3Zr-t1EMfbb7Ei85SoYE8xe_K9cPVxEttB16v4u5SoYE8bLKBt-AFR3H2YPYzJ45SoYE838xQZ6WqIT8qy6PyAN5SoYE8XTx01oODI2iTz8BtUW5SoYE8OX_IiSSG8GClh6vOG55SoYE82kMY7YJy8CydVbKgRX5SoYE83SI9skDNK3VTx1esGy5SoYE8S_4lYYqWghuw7jJqvD5SoYE8uG7ibdxeDcq2DwvMV55SoYE8h30tWoGybS4lc9-Hhv5SoYE8Qjxk8IV477jqZDHdvb5SoYE8KCUr1akW9WVSNFqgG-5SoYE8Mejc_GUCOy086w5O1C0Qs2qn5SoYE8jmt6p8T1PNoYOdS1TgT-0AvY1Lx_tg64c4nvBKbuQC5SoYE8C33OgzgckZh4IQK73o5SoYE8Ch_3Zr-t1EMfbb7Ei85SoYE8xe_K9cPVxEttB16v4u5SoYE8bLKBt-AFR3H2YPYzJ45SoYE838xQZ6WqIT8qy6PyAN5SoYE8XTx01oODI2iTz8BtUW5SoYE8OX_IiSSG8GClh6vOG55SoYE82kMY7YJy8CydVbKgRX5SoYE83SI9skDNK3VTx1esGy5SoYE8S_4lYYqWghuw7jJqvD5SoYE8uG7ibdxeDcq2DwvMV55SoYE8h30tWoGybS4lc9-Hhv5SoYE8Qjxk8IV477jqZDHdvb5SoYE8KCUr1akW9WVSNFqgG-5SoYE8Mejc_GUCOy086w5O1C0Qs2qn5SoYE83A1bSh_proEgf4rTnwCQuz-BELASIwKE6Xnk9GgOHP5oeYALrjbMIKppO6q1YsXRbOadtfJ8fJmiihr5c83xWvsBU31WnbsG_xF7iFtLG19tEprA-F4Xu1hCDUl0Y8lerMql0Qs2qn5SoYE8Ah-1ltkUgkoMckB3kI6J9buvYi1Fp2Ah-1lt58FyHhKDmjO1d_AP1s5SoYE8kt8ygiSJlQ2OSZtdHi5SoYE8pj8S5UH5uW2YJf_3o85SoYE8gC8E3G7JvHJVHsmq9a5SoYE8NwLumVSpiqxLoymaWe5SoYE8PuccaGCancwVEFjBZ45SoYE8QYpf4TIY5JzpCn32Gq5SoYE8bmEa8ezRF-yedqtJO95SoYE88T4zUSnh1z8ZU29fhP5SoYE8xlyFH0cu4AzRttG8cX5SoYE8b7o0lCxT6P-ledUim55SoYE8STg435VUu7JEG6ZDux5SoYE8GacTsvNhAGenxSbjYz0Qs2qn5SoYE8jmt6p8T1PNoYOdS1TgT-0AvY58FyHhKDmjO1d_AP1s5SoYE8kt8ygiSJlQ2OSZtdHi5SoYE8pj8S5UH5uW2YJf_3o85SoYE8gC8E3G7JvHJVHsmq9a5SoYE8NwLumVSpiqxLoymaWe5SoYE8PuccaGCancwVEFjBZ45SoYE8QYpf4TIY5JzpCn32Gq5SoYE8bmEa8ezRF-yedqtJO95SoYE88T4zUSnh1z8ZU29fhP5SoYE8xlyFH0cu4AzRttG8cX5SoYE8b7o0lCxT6P-ledUim55SoYE8STg435VUu7JEG6ZDux5SoYE8GacTsvNhAGenxSbjYz0Qs2qn5SoYE83A1bShVy8i5sf4rTnwCQuz-BELASIwKE6Xnk9GgOHP5oeYALrjbMIKppO6q1YsXRbOadtfJ8fJmiihr5c83xWvsBU31WnbsG_xF7iFtLG19tEprA-F4Xu1hCDUl0Y8lerMql0Qs2qn5SoYE8Ah-1ltLYdyAoc1fKUXKJ91IdYi1Fp2Ah-1ltwzbmE5y7xKLoPOCXQ65SoYE8PGEUg6QTv8c4d2cPvG5SoYE8c_-VRsaylm73uXDQ8b0Qs2qn5SoYE8jmt6p8T1PNoYOdS1TgT-0AvYwzbmE5y7xKLoPOCXQ65SoYE8PGEUg6QTv8c4d2cPvG5SoYE8c_-VRsaylm73uXDQ8b0Qs2qn5SoYE83A1bShlfVeK2f4rTnwCQuz-BELASIwKE6Xnk9GgOHP5oeYALrjbMIKppO6q1YsXRbOadtfJ8fJmiihr5c83xWvsBU31WnbsG_xF7iFtLG19tEprA-F4Xu1hCDUl0Y8lerMql0Qs2qn5SoYE8Ah-1ltgab5kXEh5ZVLLhnHeQYi1Fp2Ah-1ltGBo9gSyOODliskQSDB0Qs2qn5SoYE8jmt6p8T1PNoYOdS1TgT-0AvYGBo9gSyOODliskQSDB0Qs2qn5SoYE8sHUIcu7sVyxC1PWTne0u0nPrtvUEIqdosZz7FPQnCZv_rkTErjbMIKOd4WIiGRf6klEnEDjfNJ-4Kit1xuHUVFeROezprw9cKIO852tLG19tYCdRG8Z6ec-8X18oxKlerMql0Qs2qn5SoYE8Ah-1lto1BPZpc1fKUXKJ91IdYi1Fp2Ah-1lt6W5tss7tw-UKGk0NLM5SoYE89ULKgH_CxWrGoj1TVl5SoYE8nY79hXlfZVqg31iKHp0Qs2qn5SoYE8jmt6p8T1PNoYOdS1TgT-0AvY6W5tss7tw-UKGk0NLM5SoYE89ULKgH_CxWrGoj1TVl5SoYE8nY79hXlfZVqg31iKHp0Qs2qn5SoYE83A1bShlfVeK2f4rTnwCQuz-BELASIwKE6Xnk9GgOHP5oeYALrjbMIKppO6q1YsXRbOadtfJ8fJmiihr5c83xWvsBU31WnbsG_xF7iFtLG19tEprA-F4Xu1hCDUl0Y8lerMql0Qs2qn0Qs2qnz64NQk0Qs2qn",
+    "at": [
+     "673-812"
+    ],
+    "other": {
+     "ab-3": "393-508",
+     "ohne-kind": "8-63,153-288,509-672,813-976",
+     "vorbei": "64-152,289-392",
+     "kein-kinderangebot": "5-6"
+    }
+   },
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   },
   "kandidaten": {
-   "events": [],
-   "inputHash": "4d2e4af9f6a288ecba03a488ca9f108907bb74e268f9a640b55ee0272440f0f9",
+   "events": [
+    {
+     "providerId": "kindertheaterreihe-kuf",
+     "venueId": "kindertheaterreihe-kuf-kulturladen-zeltnerschloss",
+     "title": "Krabbeltreff für Eltern mit Kindern im 1. Lebensjahr",
+     "summary": "Gemeinsames Spielen und Krabbeln in entspannter Atmosphäre, dazu Zeit für Eltern zum Austauschen und Vernetzen. Einstieg an den Terminen möglich, die Anmeldung läuft telefonisch.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "krabbelgruppe",
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.frankenkids.de/veranstaltungen/krabbeltreff-fuer-eltern-mit-kindern-im-1-lj/2026-12-02/",
+     "sourceUrl": "https://www.frankenkids.de/veranstaltungen/krabbeltreff-fuer-eltern-mit-kindern-im-1-lj/2026-12-02/",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 11
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung telefonisch"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-12-02T09:30",
+        "end": "2026-12-02T11:30"
+       },
+       {
+        "start": "2026-12-09T09:30",
+        "end": "2026-12-09T11:30"
+       },
+       {
+        "start": "2026-12-16T09:30",
+        "end": "2026-12-16T11:30"
+       },
+       {
+        "start": "2027-01-13T09:30",
+        "end": "2027-01-13T11:30"
+       },
+       {
+        "start": "2027-01-20T09:30",
+        "end": "2027-01-20T11:30"
+       },
+       {
+        "start": "2027-01-27T09:30",
+        "end": "2027-01-27T11:30"
+       },
+       {
+        "start": "2027-02-03T09:30",
+        "end": "2027-02-03T11:30"
+       },
+       {
+        "start": "2027-02-17T09:30",
+        "end": "2027-02-17T11:30"
+       },
+       {
+        "start": "2027-02-24T09:30",
+        "end": "2027-02-24T11:30"
+       },
+       {
+        "start": "2027-03-03T09:30",
+        "end": "2027-03-03T11:30"
+       },
+       {
+        "start": "2027-03-10T09:30",
+        "end": "2027-03-10T11:30"
+       },
+       {
+        "start": "2027-03-17T09:30",
+        "end": "2027-03-17T11:30"
+       }
+      ]
+     },
+     "via": "frankenkids"
+    }
+   ],
+   "inputHash": "ccefbf5f5155824125fba417e0ab7c7e92a6e2793916a11fbb4e1a2d6fff256e",
    "model": "haiku",
-   "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
-   "changedAt": "2026-10-27T09:00:54+01:00",
+   "status": "ok",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
+   "changedAt": "2026-12-31T09:33:27+01:00",
    "sources": [
     "frankenkids",
     "stadt-vk"
    ],
    "read": {
-    "whole": "2026-12-28T09:08:48+01:00",
-    "excerpt": "d32ab80fbe588ccf",
-    "lines": "oEhyuPn-d-mJpTE_dI2ift9V5Ly6xz2_AoYkFkv8xBafNtHXR7vPuQcpLCsqJyl97Q",
-    "at": [],
+    "whole": "2026-12-31T09:33:27+01:00",
+    "until": "2027-12-31",
+    "excerpt": "d6d4b9640dfc720e",
+    "lines": "R9crI6n-d-mJpTE_dI2ift9V5Ly6xz2_AoYkFkv8xBafNtHXR7vPuQ2vjPS-QukFenyPpMrvEXXCrLJ2nE2fX8Hkf6e47Ta-MkrmDGAxb7-EVzzl2HdiYm68G8wwTSmUN78JcpLCsqJyl97Q3iFWowtYuyvK",
+    "at": [
+     "10-22"
+    ],
     "other": {
-     "ab-3": "2-3,10-11",
+     "ab-3": "2-3,23-26",
      "ohne-kind": "4-9"
     }
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   }
  }
 }

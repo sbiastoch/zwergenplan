@@ -1,0 +1,113 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.kunstkulturquartier.de/kunsthalle/programm/veranstaltungen": {
+   "events": [
+    {
+     "providerId": "kunsthalle-nuernberg",
+     "venueId": "kunsthalle-nuernberg",
+     "title": "Baby an Bord: Führung durch die Ausstellung Paper Moon",
+     "summary": "Führung für Eltern mit ihren kleinen Kindern durch die Ausstellung Paper Moon. Gedacht für Babys bis etwa ein Jahr.",
+     "category": "buehne",
+     "topics": [
+      "museum"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.kunstkulturquartier.de/kunsthalle/programm/veranstaltungen",
+     "sourceUrl": "https://www.kunstkulturquartier.de/kunsthalle/programm/veranstaltungen",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "keine Platzanzeige auf der Seite"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-22T11:15"
+       }
+      ]
+     }
+    }
+   ],
+   "inputHash": "8d7f749c786417ed6b7c89abf77bc976e5670c8be374fb6417c425e5d1bc0229",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
+   "changedAt": "2026-12-31T09:33:27+01:00",
+   "read": {
+    "whole": "2026-12-31T09:33:27+01:00",
+    "until": "2027-12-31",
+    "excerpt": "9b56216e6aa2870c",
+    "lines": "-4_0YwwB7KFT-rU0ArOO3Z3O5cGqHOJqdRKnQiG5uAmqba6HJDsKVqJqdRKnQiG5uAXig6rUXig6rU1LkBmAQiG5uAmqba6HxSsCx21LkBmAQiG5uAXig6rUXig6rU0u9QELQiG5uAmqba6HJDsKVq0u9QELQiG5uAXig6rUXig6rUWpVM23QiG5uAmqba6HPClc9deX9a0TWpVM23QiG5uAXig6rUXig6rUW1R4T0QiG5uAmqba6HJDsKVqW1R4T0QiG5uAXig6rUXig6rUo63D-TQiG5uAmqba6He41FrewQLrIko63D-TQiG5uAXig6rUXig6rUA_87jRQiG5uAmqba6HtyJH_cF6FhOhA_87jRQiG5uAXig6rUXig6rUHSId3OQiG5uAmqba6HtLCgiPHSId3OQiG5uAXig6rUXig6rUSgs96z",
+    "at": [
+     "56-64"
+    ],
+    "other": {
+     "ab-3": "6-55",
+     "ohne-kind": "65-72"
+    }
+   },
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
+  },
+  "kandidaten": {
+   "events": [
+    {
+     "providerId": "kunsthalle-nuernberg",
+     "venueId": "kunsthalle-nuernberg",
+     "title": "Baby an Bord: Führung für Eltern mit Babys (0–1 Jahr)",
+     "summary": "Kleingruppenführung durch die aktuelle Ausstellung mit der Kuratorin, speziell für Eltern mit ihren Babys. Die Führung darf jederzeit unterbrochen werden; Wickelstation und Ruheraum zum Stillen sind vorhanden.",
+     "category": "buehne",
+     "topics": [
+      "museum"
+     ],
+     "format": "einmalig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.nuernberg.de/internet/stadtportal/veranstaltung.html?vid=467107",
+     "sourceUrl": "https://www.nuernberg.de/internet/stadtportal/veranstaltung.html?vid=467107",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Tickets über den Webshop der Kunsthalle"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-22T11:15"
+       }
+      ]
+     },
+     "via": "stadt-vk"
+    }
+   ],
+   "inputHash": "3d3346ce9a67fd208decb8926e4ba4095e4af5348034e76f66d045cb2b301189",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
+   "changedAt": "2026-12-31T09:33:27+01:00",
+   "sources": [
+    "stadt-vk"
+   ],
+   "read": {
+    "whole": "2026-12-31T09:33:27+01:00",
+    "until": "2027-12-31",
+    "excerpt": "df29aa87102189aa",
+    "lines": "amNtw7i1pPUMvtZjf-",
+    "at": [
+     "2-3"
+    ]
+   },
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
+  }
+ }
+}

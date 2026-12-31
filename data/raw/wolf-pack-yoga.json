@@ -8,6 +8,7 @@
      "venueId": "wolf-pack-yoga",
      "title": "Yoga mit Baby ab 10.12.2026 (Do 9:30)",
      "summary": "Kräftigende, fließende Übungen mit Atmung und Entspannung, das Baby ist dabei. Für Mamas am Ende der Rückbildung oder danach sowie Papas. Ergänzt die Rückbildung, ersetzt sie nicht. 6 Termine; 24.12. und 31.12. entfallen.",
+     "category": "bewegung",
      "topics": [
       "yoga-mit-baby"
      ],
@@ -17,7 +18,6 @@
      "price": "102,00 €",
      "url": "https://www.wolfpack.yoga/yoga-mit-baby",
      "sourceUrl": "https://www.wolfpack.yoga/yoga-mit-baby",
-     "category": "bewegung",
      "age": {
       "minMonths": 3,
       "maxMonths": 12
@@ -46,6 +46,7 @@
      "venueId": "wolf-pack-yoga",
      "title": "Yoga mit Baby ab 11.02.2027 (Do 9:30)",
      "summary": "Kräftigende, fließende Übungen mit Atmung und Entspannung, das Baby ist dabei. Für Mamas am Ende der Rückbildung oder danach sowie Papas. Ergänzt die Rückbildung, ersetzt sie nicht. 6 Termine.",
+     "category": "bewegung",
      "topics": [
       "yoga-mit-baby"
      ],
@@ -55,7 +56,6 @@
      "price": "102,00 €",
      "url": "https://www.wolfpack.yoga/yoga-mit-baby",
      "sourceUrl": "https://www.wolfpack.yoga/yoga-mit-baby",
-     "category": "bewegung",
      "age": {
       "minMonths": 3,
       "maxMonths": 12
@@ -80,6 +80,7 @@
      "venueId": "wolf-pack-yoga",
      "title": "Yoga mit Baby ab 01.04.2027 (Do 9:30)",
      "summary": "Kräftigende, fließende Übungen mit Atmung und Entspannung, das Baby ist dabei. Für Mamas am Ende der Rückbildung oder danach sowie Papas. Ergänzt die Rückbildung, ersetzt sie nicht. 6 Termine.",
+     "category": "bewegung",
      "topics": [
       "yoga-mit-baby"
      ],
@@ -89,7 +90,6 @@
      "price": "102,00 €",
      "url": "https://www.wolfpack.yoga/yoga-mit-baby",
      "sourceUrl": "https://www.wolfpack.yoga/yoga-mit-baby",
-     "category": "bewegung",
      "age": {
       "minMonths": 3,
       "maxMonths": 12
@@ -114,6 +114,7 @@
      "venueId": "wolf-pack-yoga",
      "title": "Yoga mit Baby ab 03.06.2027 (Do 9:30)",
      "summary": "Kräftigende, fließende Übungen mit Atmung und Entspannung, das Baby ist dabei. Für Mamas am Ende der Rückbildung oder danach sowie Papas. Ergänzt die Rückbildung, ersetzt sie nicht. 6 Termine.",
+     "category": "bewegung",
      "topics": [
       "yoga-mit-baby"
      ],
@@ -123,7 +124,6 @@
      "price": "102,00 €",
      "url": "https://www.wolfpack.yoga/yoga-mit-baby",
      "sourceUrl": "https://www.wolfpack.yoga/yoga-mit-baby",
-     "category": "bewegung",
      "age": {
       "minMonths": 3,
       "maxMonths": 12
@@ -147,7 +147,7 @@
    "inputHash": "0b547a9089db1f47371745f94cf62de014f3db638d6e915402e09c15b5f5af75",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -169,7 +169,7 @@
  "beilagen": {
   "seite:https://www.eversports.de/org/activity/f9e64e0f-0aa7-4b1d-bef9-54c89588bdbe": {
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00"
+   "checkedAt": "2026-12-31T09:33:27+01:00"
   }
  }
 }

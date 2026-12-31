@@ -6,7 +6,7 @@
    "inputHash": "ba60eccf90b9a97a299a9e1b0fcd4285c27859ef6fa049c705d4ebb81c465a86",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -23,6 +23,7 @@
      "venueId": "mutherstudio",
      "title": "Mama-Baby Yoga (mittwochs, ab 20.01.2027)",
      "summary": "Sanfte Yogaübungen für Mütter, das Baby ist dabei und profitiert von Berührung und Bewegungsimpulsen. Voraussetzung ist eine abgeschlossene Rückbildung. Acht Einheiten, zertifiziert für den Krankenkassen-Zuschuss.",
+     "category": "bewegung",
      "topics": [
       "yoga-mit-baby"
      ],
@@ -32,7 +33,6 @@
      "price": "129 € (8 Einheiten)",
      "url": "https://mutherstudio.com/mamababyyoga",
      "sourceUrl": "https://mutherstudio.com/mamababyyoga",
-     "category": "bewegung",
      "availability": {
       "status": "unbekannt",
       "note": "Kontakt auf der Website"
@@ -57,7 +57,7 @@
    "inputHash": "abceacd8c5a392b619e6cb7fde87ce78fc9132024eb7012c022bcc98398d3a9e",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -76,6 +76,7 @@
      "venueId": "mutherstudio",
      "title": "Mama, Mini & Mental Health (Babys ca. 0–18 Monate, mittwochs)",
      "summary": "Sechs Mittwochs à 60 Minuten: Mütter tauschen sich über Alltag, Grenzen und Mindset aus, dazu kurze Beweglichkeitsübungen. Die Kinder spielen parallel mit wechselnden Materialien. Keine Termine in Ferien und Feiertagen; kostenlose Stornierung bis 30 Tage vor Start.",
+     "category": "treffs-cafes",
      "topics": [
       "elterntreff",
       "eltern-kind-gruppe",
@@ -87,7 +88,6 @@
      "price": "90 € (6 Termine)",
      "url": "https://mutherstudio.com/body-mind-and-kids",
      "sourceUrl": "https://mutherstudio.com/body-mind-and-kids",
-     "category": "treffs-cafes",
      "age": {
       "minMonths": 0,
       "maxMonths": 18
@@ -116,7 +116,7 @@
    "inputHash": "559d8f7d9d030b276c1b002607fd5aca3f16a4d216d2cfa8d76a4ec4d1e51f8a",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -135,6 +135,7 @@
      "venueId": "mutherstudio-spielplatz-schiestlstrasse",
      "title": "Waldspielracker Winter 2026/27 (ca. 15 Monate–3 Jahre)",
      "summary": "Waldkurs im Freien für Kinder ab ca. 15 Monaten bis 3 Jahren mit Begleitperson, 8 Dienstage 10–11 Uhr, Start 01.12.2026. Keine Termine am 22.12., 29.12., 05.01., 12.01., 19.01. und 09.02. Keine Platzanzeige; die Anmeldung schließt, sobald die Plätze voll sind.",
+     "category": "bewegung",
      "topics": [
       "waldgruppe"
      ],
@@ -144,7 +145,6 @@
      "price": "120 € (8 Termine)",
      "url": "https://mutherstudio.com/waldspielracker",
      "sourceUrl": "https://mutherstudio.com/waldspielracker",
-     "category": "bewegung",
      "age": {
       "minMonths": 15,
       "maxMonths": 36
@@ -195,7 +195,7 @@
    "inputHash": "74631f4b487db1044a4fa541716baffcbaed45299ce9f591bcc715586cc94e91",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -215,7 +215,7 @@
    "inputHash": "418ed6759132e2e96b85e43b2e7664ad950d1b058cfec1d4c2431f39f8dbf258",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-10-31T08:26:00+01:00",
    "emptySince": "2026-10-31T08:26:00+01:00",
    "read": {
