@@ -3,7 +3,7 @@
 Status: abgeschlossen, live seit fc7337ff (2026-12-28)
 Datum: 2026-12-27
 Bezug:
-- Plan 0071 (`docs/plans/0071-fundstellen.md`) und ADR 0049: Fundstellen je Angebot. Dieser Plan baut darauf auf und kommt erst nach deren Umstellung nach `main`.
+- Plan 0071 (`docs/plans/archiv/0071-fundstellen.md`) und ADR 0049: Fundstellen je Angebot. Dieser Plan baut darauf auf und kommt erst nach deren Umstellung nach `main`.
 - Plan 0039 (`docs/plans/archiv/0039-region-duesseldorf.md`) und Plan 0042 (`docs/plans/archiv/0042-duesseldorf-katalog-fuellen.md`): Düsseldorf. Der Katalog dafür liegt auf dem Branch `plan-0039` (Commit `91859345`), nicht auf `main`.
 - Plan 0075 (`docs/plans/archiv/0075-guete-messen.md`): das Werkzeug für die Abnahme. **Kommt vorher.**
 - Plan 0074 (`docs/plans/archiv/0074-kursseiten.md`) liest danach die eigene Seite jedes Angebots.

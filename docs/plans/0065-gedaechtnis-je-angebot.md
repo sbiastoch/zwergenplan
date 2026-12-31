@@ -398,7 +398,7 @@ Drei geschlossene Fragen mit echten Daten dieses Projekts, einmal an Strands Dec
 
 ## Weg dorthin
 
-**Geändert am 2026-12-27** durch Plan 0071 (`docs/plans/0071-fundstellen.md`) und ADR 0049. Anlass ist der Einwand des Nutzers gegen den festen Leser: „Das skaliert nicht, wenn wir jetzt auf 20, 30 verschiedene Städte das Ganze ausrollen wollen.“ Was unten steht, bleibt als Vorgeschichte; es gilt diese Tabelle:
+**Geändert am 2026-12-27** durch Plan 0071 (`docs/plans/archiv/0071-fundstellen.md`) und ADR 0049. Anlass ist der Einwand des Nutzers gegen den festen Leser: „Das skaliert nicht, wenn wir jetzt auf 20, 30 verschiedene Städte das Ganze ausrollen wollen.“ Was unten steht, bleibt als Vorgeschichte; es gilt diese Tabelle:
 
 | Hier vorgesehen | Jetzt |
 |---|---|

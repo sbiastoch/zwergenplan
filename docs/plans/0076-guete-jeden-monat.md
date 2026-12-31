@@ -4,7 +4,7 @@ Status: Entwurf
 Datum: 2026-12-27
 Bezug:
 - Plan 0075 (`docs/plans/archiv/0075-guete-messen.md`): Werkzeug, Anleitungen und was als Fehler zählt. **Kommt vorher.**
-- Plan 0071 (`docs/plans/0071-fundstellen.md`), E11 und Schritt G „Kontrolllesung“, sowie Plan 0065, Stufe 5 „leere Seiten monatlich neu lesen“: Dieser Plan tritt an ihre Stelle (E5).
+- Plan 0071 (`docs/plans/archiv/0071-fundstellen.md`), E11 und Schritt G „Kontrolllesung“, sowie Plan 0065, Stufe 5 „leere Seiten monatlich neu lesen“: Dieser Plan tritt an ihre Stelle (E5).
 - ADR 0026, Punkte 1 und 6, und ADR 0033, Punkt 5: E1 und E3 weichen davon ab.
 
 **Wann:** nach der Aufnahme von Düsseldorf, spätestens Ende Februar 2027. Bis dahin misst Plan 0075 jede größere Änderung.
