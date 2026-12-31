@@ -62,6 +62,14 @@ Es gilt `pnpm verify`. E2E entfällt (Workflow, Pipeline, Doku), ebenso `/browse
 2. Pflege live von Hand für alle vier Netze: `gepflegt` in `data/discover/<region>.json` nennt die Anbieter des Netzes, `data/kosten.csv` hat eine Zeile `pflege` je Netz. Zahl der gepflegten Anbieter und Dauer kommen unter „Ergebnis“.
 3. Nach den Nachtläufen: keine Angebots-ID verloren, und ein Modell hat jede angehängte Seite gegen die Website des Anbieters geprüft (Tag, Uhrzeit, Alter unter 3). Das ist die einmalige Messung zum Start, kein Ablauf auf Dauer.
 
+## Ergebnis
+
+| Lauf | Netz | Geprüft | Angehängt | Dauer |
+|---|---|---|---|---|
+| 53000676573 (2026-12-31) | vgn | 14 von 74 Anbietern | 0 Seiten | 302 Min., Ende „zeit“ |
+
+Der Lauf brachte nichts. Eine Gemeinde verlinkt einen Download ohne Dateiendung (`?sdm_process_download=1`), dahinter liegt ein PDF mit 3,7 MB. Der Seitenfinder zerlegte es als HTML, und das hielt den ganzen Prozess an, über drei Stunden ohne eine Zeile im Log. Seit `a66a9745` erkennt er Dateien am Inhalt: Ein PDF wird gelesen, alles andere übergangen. Zur Kontrolle liefen die 13 Websites, die damals offen waren, noch einmal: gut 1.200 Seiten in 400 Sekunden, kein Stillstand.
+
 ## Review (2026-12-31) – Verdict: Freigabe mit Änderungen
 
 Keine Blocker.
