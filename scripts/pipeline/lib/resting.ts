@@ -36,6 +36,9 @@ export const RestingEntry = z.strictObject({
   horizonTo: z.iso.date(),
   /** Beginne ab dem Ruhebeginn bis `horizonTo`, mit Offset wie in `offers.json` (Arch-Review M2) */
   starts: z.array(Instant).min(1),
+  /** für die Kursnummer (Plan 0099); ältere Einträge haben sie nicht */
+  url: OfferFields.shape.url.optional(),
+  sourceUrl: OfferFields.shape.sourceUrl.optional(),
 });
 export type RestingEntry = z.infer<typeof RestingEntry>;
 
@@ -94,6 +97,8 @@ export function restingEntry(
     restingSince: generatedAt,
     horizonTo,
     starts,
+    url: offer.url,
+    sourceUrl: offer.sourceUrl,
   };
 }
 

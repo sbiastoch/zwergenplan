@@ -45,6 +45,41 @@ export function normalizeUrl(url: string): string | undefined {
 export const samePage = (a: string, b: string): boolean => (normalizeUrl(a) ?? a) === (normalizeUrl(b) ?? b);
 
 /**
+ * Kursnummer: `27-1053`, `271-P106`, `V14006`, `2702621230`. Mindestens fünf Ziffern, denn Rubriken (`kategorie/1381`)
+ * und Jahre haben höchstens vier. Ein Datum ist keine: Manche Kalender geben jedem Termin eine Adresse
+ */
+const COURSE_NUMBER = /^(?!20\d\d-\d\d(?:-\d\d)?$)(?=(?:.*\d){5})\p{L}{0,3}\d[\p{L}\d]*(?:[-.]\p{L}{0,3}\d+)*$/u;
+
+/** Was zeigt, zu welchem Kurs ein Angebot gehört */
+export interface Linked {
+  format: string;
+  url?: string | undefined;
+  sourceUrl?: string | undefined;
+}
+
+/** Website und Nummer, wenn die Adresse zur eigenen Seite des Angebots führt und nicht zur Liste, auf der es steht */
+function courseOf(o: Linked): { host: string | undefined; number: string } | undefined {
+  if (o.url === undefined || o.sourceUrl === undefined || samePage(o.url, o.sourceUrl)) return undefined;
+  const last = parseUrl(o.url)?.pathname.split("/").findLast(Boolean);
+  return last !== undefined && COURSE_NUMBER.test(last)
+    ? { host: hostOf(o.url), number: last.toLowerCase() }
+    : undefined;
+}
+
+/**
+ * Nennen beide auf derselben Website eine Kursnummer, sagt sie, ob es derselbe Kurs ist, sonst `undefined`. Derselbe
+ * Kurs steht oft unter mehreren Rubriken mit anderer Adresse, aber gleicher Nummer. Parameter sagen nichts: TYPO3 hängt
+ * je Rubrik einen anderen Prüfwert an (`cHash`). Eines muss ein Kurs sein; offene Treffs haben oft je Termin eine Nummer
+ */
+function compareCourses(a: Linked, b: Linked): boolean | undefined {
+  if (a.format !== "kurs" && b.format !== "kurs") return undefined;
+  const [x, y] = [courseOf(a), courseOf(b)];
+  return x && y && x.host === y.host ? x.number === y.number : undefined;
+}
+export const sameCourse = (a: Linked, b: Linked): boolean => compareCourses(a, b) === true;
+export const differentCourses = (a: Linked, b: Linked): boolean => compareCourses(a, b) === false;
+
+/**
  * Dieselbe Website: gleicher Host oder einer ist Subdomain des anderen (`www.`, `info.`). Strenger als „letzte zwei
  * Teile“, damit zwei Seiten beim selben Baukasten-Hoster (`*.jimdofree.com`) nicht als eine gelten (Arch-Review S4b,
  * m2). Interne Adressen: nie (`hostOf` liefert dann nichts).

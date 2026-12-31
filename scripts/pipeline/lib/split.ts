@@ -21,6 +21,7 @@ import { expansionWindow, inheritFrom, type JoinedEvent, type RawEvent, withPaus
 import { countsDiffer, type ExpandWindow, expandSchedule, type ScheduledDate } from "./schedule.ts";
 import { isSeriesHead } from "./series.ts";
 import { similarName } from "./similar.ts";
+import { differentCourses } from "./url.ts";
 
 /**
  * Schwelle in Zeichen je Teil. Gemessen mit Haiku an fbs-nuernberg.de (2026-10-11, dichteste Eingabe, ~1 600 Zeichen
@@ -429,7 +430,7 @@ export function mergeParts<T extends Mergeable>(
     part: string;
     index: number;
   }
-  const keys = new Map<string, Kept>();
+  const keys = new Map<string, Kept[]>();
   const earlier: Kept[] = [];
   const events: T[] = [];
   const from: number[] = [];
@@ -444,7 +445,7 @@ export function mergeParts<T extends Mergeable>(
     const added: Kept[] = [];
     for (const e of part) {
       const label = `${nameOf(p)}: „${e.title}“`;
-      const same = keys.get(sameOfferKey(e));
+      const same = keys.get(sameOfferKey(e))?.find((x) => !differentCourses(x.e, e));
       if (same) {
         notes.push(`${label} entfällt, gleich „${same.e.title}“ aus ${same.part}`);
         drop(e, same);
@@ -458,6 +459,7 @@ export function mergeParts<T extends Mergeable>(
           x.shape === own &&
           sameEnd(x.occ, occ) &&
           similarName(x.e.title, e.title) &&
+          !differentCourses(x.e, e) &&
           !countsDiffer(x.e.schedule, e.schedule),
       );
       if (twin && (e.format === "regelmaessig" || isCovered(e, twin.e, window))) {
@@ -471,7 +473,7 @@ export function mergeParts<T extends Mergeable>(
       from.push(p);
       added.push({ e: kept, shape: own, occ, part: nameOf(p), index: events.length - 1 });
     }
-    for (const a of added) keys.set(sameOfferKey(a.e), a);
+    for (const a of added) keys.set(sameOfferKey(a.e), [a, ...(keys.get(sameOfferKey(a.e)) ?? [])]);
     earlier.push(...added);
   });
   return { events, from, dropped, notes };

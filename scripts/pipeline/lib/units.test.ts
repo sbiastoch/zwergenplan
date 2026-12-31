@@ -266,6 +266,24 @@ describe("matchUnits (E12)", () => {
     ]);
   });
 
+  it("zwei Kurse mit eigener Kursnummer aus zwei Einheiten bleiben zwei (Plan 0099)", () => {
+    const course = (title: string, n: string, schedule: RawEvent["schedule"], format: RawEvent["format"] = "kurs") => ({
+      ...ev(title, format, schedule),
+      url: `https://example.org/kurs/${n}`,
+    });
+    const both = (n: string, format?: RawEvent["format"]) =>
+      titles(
+        run([
+          unit("seite:a", [course("Elternstart", "27-1053", weekly("2026-11-02", 7))]),
+          unit("seite:b", [course("Elternstart-Kurs", n, dates(MONDAYS), format)]),
+        ]),
+      ).flat();
+    expect(both("27-1005")).toHaveLength(2);
+    expect(both("27-1005", "regelmaessig")).toHaveLength(2);
+    expect(both("27-1053")).toHaveLength(1);
+    expect(both("27-1053", "regelmaessig")).toHaveLength(1);
+  });
+
   it("1:n wie theater-mummpitz: die einmalig-Fassung des Vorstands bleibt, auch aus der späteren Einheit", () => {
     const previous = MONDAYS.map((d, i) => offer("Babykonzert", "einmalig", [d], `aaaaaaa${i}`));
     const r = run(

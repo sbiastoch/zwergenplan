@@ -50,7 +50,7 @@ import {
   withPastSessions,
 } from "./stable-ids.ts";
 import { KANDIDATEN, type MatchWindow, matchUnits, unitsOf, unitUrlOf } from "./units.ts";
-import { samePage } from "./url.ts";
+import { differentCourses, samePage } from "./url.ts";
 import { admittedUnits } from "./verdicts.ts";
 import { asRead, keepWording, placeNames, type ReadOffer } from "./wording.ts";
 
@@ -866,7 +866,9 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
   // 3. Gleicher Fensterschlüssel (Plan 0015 E14, m3): Rang, dann Vereinigung (regelmäßig) bzw. Dublette (Kurs/Einzeltermin)
   const byKey = new Map<string, Candidate[]>();
   for (const c of candidates) {
-    const key = windowKey(c.offer, input.horizon.from);
+    let key = windowKey(c.offer, input.horizon.from);
+    // Zwei Kursnummern sind zwei Kurse, auch mit gleichem Titel und Beginn (Plan 0099)
+    while (byKey.get(key)?.some((x) => differentCourses(x.offer, c.offer))) key += "+";
     byKey.set(key, [...(byKey.get(key) ?? []), c]);
   }
   const merged: Candidate[] = [];
@@ -920,6 +922,7 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
         h.offer.providerId === low.offer.providerId &&
         h.offer.venueId === low.offer.venueId &&
         similarTitle(h.offer.title, low.offer.title) &&
+        !differentCourses(h.offer, low.offer) &&
         h.offer.sessions.some((s) => low.offer.sessions.some((l) => Date.parse(l.start) === Date.parse(s.start))),
     );
     if (!high) return true;

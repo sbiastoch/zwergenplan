@@ -1,4 +1,5 @@
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { randomBytes } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -21,8 +22,14 @@ const roots: string[] = [];
 afterEach(() => {
   for (const r of roots.splice(0)) rmSync(r, { recursive: true, force: true });
 });
+/**
+ * Der Pfad steht in der Steuerzeile der Seite. `mkdtemp` würfelt auch Ziffern, und aus „8Sa“ wurde ein Tag: Die Zeile
+ * galt als ausgelassene Stelle, und dem Bericht fehlte ein Urteil (zweimal rot in der CI). Mitlaute ergeben keinen
+ */
 const temp = () => {
-  const root = mkdtempSync(join(tmpdir(), "zp-guete-"));
+  const name = Array.from(randomBytes(12), (b) => "bcfghjkpqvwxz"[b % 13]).join("");
+  const root = join(tmpdir(), `zp-guete-${name}`);
+  mkdirSync(root);
   roots.push(root);
   return root;
 };

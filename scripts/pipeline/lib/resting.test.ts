@@ -61,6 +61,8 @@ describe("updateResting (Plan 0061, E2)", () => {
         horizonTo: "2027-02-24", // Ruhebeginn + 112 Tage
         // der Termin am 28.10. liegt vor dem Ruhebeginn
         starts: b.sessions.slice(1).map((s) => s.start),
+        url: b.url,
+        sourceUrl: b.sourceUrl,
       },
     ]);
   });
