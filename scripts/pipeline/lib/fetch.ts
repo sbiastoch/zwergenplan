@@ -137,6 +137,8 @@ export type PageOutcome =
       details?: string[];
       /** Führt die Seite weiter (Plan 0073, E1)? `more`: Es geht weiter, aber der Code findet den Weg nicht */
       list?: { next?: string; more?: true };
+      /** kam aus dem Browser, geplant oder weil sie ohne ihn leer war: Ihre Folgeseiten kommen auch von dort */
+      isRendered?: true;
       /** ist die Liste zu Ende verfolgt: wo sie endet, und ihre übrigen Seiten für den Bericht */
       ended?: ListEnd;
       followed?: FollowedPage[];

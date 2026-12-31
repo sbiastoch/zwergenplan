@@ -46,10 +46,10 @@ Zwei Stufen, jede für sich auslieferbar: **Stufe 1** folgt mehr Links (E1), **S
 **E1 – Zuerst Links, ohne Browser (Stufe 1).** `nextPage` erkennt mehr:
 
 - Beschriftungen von Elementen im Link zählen mit (`aria-label`, `title`, `alt`), wenn der Link selbst keinen Text hat. „Eine Seite weiter springen“ gilt wie „Nächste Seite“.
-- Steht in der Beschriftung `number + 1` (in einer Blätterleiste) oder „Nächste Seite“, darf sich im Pfad die Seitenzahl ändern. `isNextInList(url, first, number)`: Genau ein Abschnitt heißt auf der ersten Seite `k` und im Link `k + number`; setzt man ihn auf `k` zurück, muss `isSameList` gelten. Ein Sprachkürzel am Anfang (`/de/`) darf in einer der beiden Adressen fehlen. Ein Pfeil allein genügt dafür nicht.
+- Steht in der Beschriftung `number + 1` (in einer Blätterleiste) oder „Nächste Seite“, darf sich im Pfad die Seitenzahl ändern. `isListPage(url, first, page)`: Genau ein Abschnitt heißt auf der ersten Seite `k` und auf der Seite `page` `k + page - 1`; setzt man ihn auf `k` zurück, muss `isSameList` gelten. Ein Sprachkürzel am Anfang (`/de/`) darf in einer der beiden Adressen fehlen. Ein Pfeil allein genügt dafür nicht.
 - Dieselbe Funktion prüft in `followList`, ob eine Weiterleitung noch auf der Liste ist.
 - Ein Link, der selbst oder dessen Knopf darin `disabled` oder `aria-disabled="true"` ist, führt nirgends hin.
-- `nextPage` gilt auch für Seiten aus dem Browser. Ihre Folgeseiten lädt ebenfalls der Browser (`render`), auch wenn die erste erst ohne ihn leer war (`list.inBrowser`).
+- `nextPage` gilt auch für Seiten aus dem Browser. Ihre Folgeseiten lädt ebenfalls der Browser (`render`), auch wenn die erste erst ohne ihn leer war (`isRendered`).
 - `hasPager` zählt in der Leiste nur noch `number + 1` statt jeder größeren Zahl; das nimmt den falschen Alarm bei „20, 40, 60“ weg. „Nächste Seite“ und „Weitere Termine“ (Veranstaltungen, Kurse, Events, Einträge, Ergebnisse, Inhalte) ohne Zusatz zählen auch außerhalb einer Leiste, damit Kunsthalle nicht mehr still endet, aber nicht als gewöhnlicher Link auf ein anderes Dokument.
 
 Bleibt ein Blätterlink oder Knopf übrig, dem der Lauf nicht folgen kann, endet die Liste mit `ohne-weg`, nie mit `ende`.
@@ -83,7 +83,7 @@ Ist kein Knopf sichtbar, bleibt es bei `ohne-weg` mit dem Grund „Knopf nicht s
 - Kommt eine neue Zeile mit Tag oder Uhrzeit dazu: ein neuer Stand. Was nebenbei hängt, scheitert oder gesperrt ist, zählt nicht. Der Lauf merkt sich Host und Pfad (Ziffern gleichgesetzt) der beantworteten Anfragen als Quelle der Liste.
 - Kommt keine dazu und ist eine Anfrage vom Klick gesperrt: `gesperrt`; gescheitert (auch HTTP ab 400) oder noch offen: `gestoert`. So gilt weder „Fehler beim Laden“ noch „Lädt …“ als Seite. Kennt er die Quelle schon, zählen dafür nur Anfragen an sie, sonst machte eine Statistik im Hintergrund aus dem letzten Klick eine Störung.
 - Kommt keine dazu, aber anderer Text, und alles ist beantwortet: auch ein Stand; ob er etwas taugt, entscheiden die Prüfungen in `followList`.
-- Führt der Klick auf ein anderes Dokument: Ist es dieselbe Liste (`isNextInList`), zählt es als neuer Stand, sonst ist die Leiste zu Ende; der Lauf geht zurück (`goBack`), und gelingt das nicht, endet er mit dem Gelesenen und `ohne-weg`. Neue Fenster schließt er ungelesen.
+- Führt der Klick auf ein anderes Dokument: Ist es dieselbe Liste (`isListPage`), zählt es als neuer Stand, sonst ist die Leiste zu Ende; der Lauf geht zurück (`goBack`), und gelingt das nicht, endet er mit dem Gelesenen und `ohne-weg`. Neue Fenster schließt er ungelesen.
 
 **E5 – Regeln anderer gelten auch für den Klick (Stufe 2).** `open` und jeder Klick belegen den Platz des Hosts beim Taktgeber (`withHostSlot`); ein `Crawl-delay` wird damit abgewartet. Zwischen zwei Klicks liegen durch das Abwarten mindestens zwei Sekunden. Reicht die Zeit des Laufs nicht, wirft er `LateError`, die Liste gilt als `gestoert`. Der Kontext von `open` sperrt Service Worker (`serviceWorkers: "block"`), und nach dem Öffnen prüft `context.route` (auch für neue Fenster) jede `xhr`-, `fetch`- und Dokumentanfrage vorher gegen `robots.txt` ihres Hosts (`checkPageUrl`). Gesperrtes bricht er ab, ebenso jede Dokumentanfrage, die kein `GET` ist, denn so sendet ein Skript ein Formular ab. Das Ziel einer Weiterleitung sieht `route` nicht; wo das Dokument landet, prüft `checkLanding` wie bisher. Beim ersten Laden bleibt es wie bisher (Plan 0048, S3).
 
@@ -114,7 +114,7 @@ Ist kein Knopf sichtbar, bleibt es bei `ohne-weg` mit dem Grund „Knopf nicht s
 
 ## Dateien
 
-**Stufe 1:** `scripts/pipeline/lib/next-page.ts`, `scripts/pipeline/lib/list-pages.ts`, `scripts/pipeline/lib/fetch.ts` (`list.inBrowser`), `scripts/pipeline/io/fetch-inputs.ts`, Tests daneben, Doku.
+**Stufe 1:** `scripts/pipeline/lib/next-page.ts`, `scripts/pipeline/lib/list-pages.ts`, `scripts/pipeline/lib/fetch.ts` (`isRendered`), `scripts/pipeline/io/fetch-inputs.ts`, Tests daneben, Doku.
 
 **Stufe 2:** dieselben, dazu `scripts/pipeline/io/browser.ts`, neu `scripts/pipeline/io/browser-turn.ts` (offene Seite: markieren, drücken, abwarten, prüfen; die Seite beschreibt es mit einer eigenen schmalen Schnittstelle, Playwright importiert weiter nur `browser.ts`), `scripts/pipeline/lib/normalize.ts` (Epoche 8), `vitest.config.ts`, neu `vitest.browser.config.ts`, `package.json`, `.github/workflows/ci.yml`, `scripts/lib/e2e-map.ts` (`NO_E2E`), `CLAUDE.md`.
 

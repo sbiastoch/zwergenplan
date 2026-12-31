@@ -131,12 +131,13 @@ async function fetchTask(
   keep: Keep,
   /** die wievielte Seite einer Liste; die Adresse der ersten sagt, was sie auswählt */
   place: { number: number; first?: string } = { number: 1 },
-): Promise<Pick<Extract<PageOutcome, { ok: true }>, "text" | "details" | "list"> & { finalUrl: string }> {
+): Promise<
+  Pick<Extract<PageOutcome, { ok: true }>, "text" | "details" | "list" | "isRendered"> & { finalUrl: string }
+> {
   const { number, first } = place;
-  const linked = ({ body, finalUrl }: { body: string; finalUrl: string }, isBrowser = false) => {
-    // Im Browser verfolgt der Lauf keine Leiste, er sagt nur, dass es weitergeht
-    const next = isBrowser ? undefined : nextPage({ html: body, finalUrl, number, first: first ?? finalUrl });
-    const list = next ? { next } : hasPager({ html: body, number }) ? { more: true as const } : undefined;
+  const linked = ({ body, finalUrl }: { body: string; finalUrl: string }) => {
+    const next = nextPage({ html: body, finalUrl, number, first: first ?? finalUrl });
+    const list = next ? { next } : hasPager({ html: body, finalUrl, number }) ? { more: true as const } : undefined;
     return {
       ...(task.detail ? { details: detailLinks(body, finalUrl, task.detail) } : {}),
       ...(task.kind === "html" && list ? { list } : {}),
@@ -148,7 +149,7 @@ async function fetchTask(
     const text = checked(page.status, programmeText("html", page.body, page.finalUrl));
     // Eine leere Seite belegt nicht, dass nichts mehr läuft. Als Fehler bleibt der Bestand, und der Bericht nennt sie
     if (isBlank(text, task.url)) throw blankError(text, ", auch im Browser");
-    return { text, finalUrl: page.finalUrl, ...linked(page, true) };
+    return { text, finalUrl: page.finalUrl, isRendered: true as const, ...linked(page) };
   };
   if (task.render === "browser" && browser) return rendered(browser);
   if (task.kind === "pdf") return fetchPdf(task.url, keep);
@@ -185,7 +186,7 @@ export async function fetchOutcome(
   const started = performance.now();
   const ms = () => Math.round(performance.now() - started);
   try {
-    const { text, finalUrl, details, list } = await fetchTask(task, browser, keep, place);
+    const { text, finalUrl, details, list, isRendered } = await fetchTask(task, browser, keep, place);
     return {
       url: task.url,
       art: artOf(task),
@@ -195,6 +196,7 @@ export async function fetchOutcome(
       ...(finalUrl && finalUrl !== task.url ? { finalUrl } : {}),
       ...(details ? { details } : {}),
       ...(list ? { list } : {}),
+      ...(isRendered ? { isRendered } : {}),
     };
   } catch (e) {
     const klasse = e instanceof RobotsError ? e.klasse : failureClassOf(e instanceof HttpError ? e.status : undefined);
@@ -339,7 +341,7 @@ export async function fetchInputs(
     );
     // Erst wenn alle Seiten der Gruppe da sind, damit die Zeit eines Hosts zuerst an sie geht
     const limits = isSlow ? SLOW_LIMITS : LIST_LIMITS;
-    const read = await withFollowing({ tasks: group, outcomes: pages, catalog, today, opts, limits });
+    const read = await withFollowing({ tasks: group, outcomes: pages, browser, catalog, today, opts, limits });
     return group.map((t, i) => [t, read[i]] as const);
   };
   let outcomes: Array<PageOutcome | undefined>;
@@ -394,6 +396,7 @@ export async function fetchInputs(
 async function withFollowing(o: {
   tasks: ReadonlyArray<{ provider: string; task: FetchPlan["providers"][number]["pages"][number] }>;
   outcomes: readonly PageOutcome[];
+  browser: Pick<ReturnType<typeof browserSession>, "render">;
   catalog: readonly Provider[];
   today: string;
   opts: FetchInputsOptions;
@@ -416,7 +419,7 @@ async function withFollowing(o: {
       const { provider, task } = entry;
       const beilagen = extras(provider);
       if (beilagen.has(task.url)) return outcome;
-      const { list, ...first } = outcome;
+      const { list, isRendered, ...first } = outcome;
       const r = await followList({
         first: outcome,
         catalog: (pagesOf.get(provider) ?? []).flatMap((g) => (g.url === task.url ? [] : [g.url])),
@@ -424,13 +427,14 @@ async function withFollowing(o: {
         today,
         until: addMonths(today, HORIZON_MONTHS),
         fetchPage: (url, number, start) => {
-          const next: PageTask = { ...task, url };
+          // Brauchte die erste einen Browser, wären auch ihre Folgeseiten ohne ihn leer
+          const next: PageTask = { ...task, url, ...(isRendered ? { render: "browser" } : {}) };
           const { keep } = opts;
           const one = () =>
             fetchOne(
               next,
-              // Folgeseiten lädt der Lauf nie im Browser nach: Eine ohne Text gilt als gestört
-              undefined,
+              // Sonst lädt der Browser keine nach: Eine ohne Text gilt als gestört
+              isRendered ? o.browser : undefined,
               keep &&
                 (({ status, finalUrl, body }) =>
                   keep({ provider, unit: task.unit, url, art: artOf(next), status, finalUrl, body })),

@@ -3,6 +3,7 @@ import { endsList, hasPager, nextPage, ownPart } from "./next-page.ts";
 
 const LIST = "https://verein.example.org/kurse";
 const pager = (inner: string) => `<main><p>Kurse</p></main><ul class="pagination">${inner}</ul>`;
+const goesOn = (html: string, number = 1) => hasPager({ html, number, finalUrl: LIST });
 const next = (html: string, o: { url?: string; number?: number; first?: string } = {}) => {
   const { url = LIST, number = 1, first = url } = o;
   return nextPage({ html, finalUrl: url, number, first });
@@ -69,6 +70,50 @@ describe("nextPage (Plan 0073, E1)", () => {
     expect(next(html)).toBeUndefined();
   });
 
+  describe("die Seitenzahl steht im Pfad (Plan 0103, E1)", () => {
+    const first = "https://widget.example.org/de/w/2882/event/cqPr-1-j/1/1369738";
+    const at = (n: number) => `/w/2882/event/cqPr-1-j/${n}/1369738/-/-/or/list?frameId=&excludeId=`;
+    const abs = (n: number) => new URL(at(n), first).href;
+    const bar = (n: number, isLast = false) =>
+      `<form><a href="${at(n - 1)}"><button aria-label="Vorherige Seite"></button></a>
+        <a href="${at(n + 1)}"><button aria-label="Nächste Seite"${isLast ? " disabled" : ""}><svg></svg></button></a></form>`;
+
+    it("ein Link um einen Knopf ohne Text, das Sprachkürzel fehlt ab Seite 2", () => {
+      expect(next(bar(1), { url: first })).toBe(abs(2));
+      expect(next(bar(2), { url: abs(2), number: 2, first })).toBe(abs(3));
+      expect(next(bar(34), { url: abs(34), number: 34, first })).toBe(abs(35));
+    });
+
+    it("auf der letzten Seite ist der Knopf im Link abgeschaltet, oder der Link selbst", () => {
+      expect(next(bar(35, true), { url: abs(35), number: 35, first })).toBeUndefined();
+      expect(next(`<a href="${at(2)}" aria-disabled="true">Nächste Seite</a>`, { url: first })).toBeUndefined();
+      expect(next(pager(`<a href="?page=2" class="disabled">2</a>`))).toBeUndefined();
+    });
+
+    it("nur mit passender Beschriftung und nur um so viel, wie die Seite weiter ist", () => {
+      const url = "https://verein.example.org/kurse/1";
+      expect(next(pager(`<a href="/kurse/2">2</a>`), { url })).toBe("https://verein.example.org/kurse/2");
+      expect(next(`<a href="/kurse/2">Kurs 2</a>`, { url })).toBeUndefined();
+      expect(next(pager(`<a href="/kurse/2">›</a>`), { url })).toBeUndefined();
+      expect(next(`<a href="/kurse/7">Nächste Seite</a>`, { url })).toBeUndefined();
+      expect(next(`<a href="/termine/2">Nächste Seite</a>`, { url })).toBeUndefined();
+    });
+
+    it("fehlt nur das Sprachkürzel, gehört auch `/page/2` dazu", () => {
+      const url = "https://verein.example.org/de/kurse";
+      expect(next(pager(`<a href="/kurse/page/2">2</a>`), { url })).toBe(`${LIST}/page/2`);
+    });
+
+    it("zählt die Website ab 0, geht es mit 1 weiter", () => {
+      const url = "https://verein.example.org/kurse/0/alle";
+      expect(next(pager(`<a href="/kurse/1/alle">2</a>`), { url })).toBe("https://verein.example.org/kurse/1/alle");
+    });
+  });
+
+  it("„Eine Seite weiter springen“ heißt „Nächste Seite“", () => {
+    expect(next(`<a href="?page=2" title="Eine Seite weiter springen"><i></i></a>`)).toBe(`${LIST}?page=2`);
+  });
+
   it("nicht: eine andere Kategorie", () => {
     const url = `${LIST}?cat=familien`;
     expect(next(pager(`<a href="?cat=senioren&page=2">2</a> <a href="?page=2">›</a>`), { url })).toBeUndefined();
@@ -82,21 +127,46 @@ describe("hasPager: Es geht weiter, aber der Code findet den Weg nicht", () => {
     ["Pfeil", pager(`<button>›</button>`)],
     ["„Weitere Termine laden“", `<button>Weitere Termine laden</button>`],
     ["„Mehr anzeigen“ als Link", `<a href="#" role="button">Mehr anzeigen</a>`],
+    ["„Weitere Veranstaltungen“ ohne Zusatz", `<button>Weitere Veranstaltungen</button>`],
+    ["„Eine Seite weiter springen“ außerhalb einer Leiste", `<button title="Eine Seite weiter springen"></button>`],
+    ["„Nächste Seite“ ohne Adresse", `<a role="button">Nächste Seite</a>`],
   ])("erste Seite: %s", (_, html) => {
-    expect(hasPager({ html, number: 1 })).toBe(true);
+    expect(goesOn(html)).toBe(true);
   });
 
   it("nicht: ein Pfeil außerhalb einer Leiste, nur die eigene Zahl, ein gewöhnlicher Link", () => {
-    expect(hasPager({ html: `<div class="slider"><button>›</button></div>`, number: 1 })).toBe(false);
-    expect(hasPager({ html: pager(`<span>1</span><a href="?page=1">1</a>`), number: 1 })).toBe(false);
-    expect(hasPager({ html: `<a href="/ueber-uns">Mehr über uns</a>`, number: 1 })).toBe(false);
+    expect(goesOn(`<div class="slider"><button>›</button></div>`)).toBe(false);
+    expect(goesOn(pager(`<span>1</span><a href="?page=1">1</a>`))).toBe(false);
+    expect(goesOn(`<a href="/ueber-uns">Mehr über uns</a>`)).toBe(false);
+  });
+
+  it("nicht: ein Link auf ein anderes Dokument, der nur so klingt (Plan 0103, E1)", () => {
+    expect(goesOn(`<a href="/veranstaltungen">Weitere Veranstaltungen</a>`)).toBe(false);
+    expect(goesOn(`<a href="https://andere.example.org/">Mehr anzeigen</a>`)).toBe(false);
+  });
+
+  it("ein Link „Nächste Seite“, dem `nextPage` nicht folgt, auf jeder Seite; ein Knopf nur auf der ersten", () => {
+    const link = `<a href="/ganz/woanders">Nächste Seite</a>`;
+    expect([next(link), goesOn(link), goesOn(link, 2)]).toEqual([undefined, true, true]);
+    expect(goesOn(`<button>Nächste Seite</button>`, 2)).toBe(false);
+    expect(goesOn(`<a href="${LIST}#oben">Nächste Seite</a>`, 2)).toBe(false);
+  });
+
+  it("nicht: ein abgeschalteter Knopf", () => {
+    expect(goesOn(`<button disabled>Weitere Termine laden</button>`)).toBe(false);
+    expect(goesOn(pager(`<button aria-disabled="true">2</button>`))).toBe(false);
+  });
+
+  it("nicht: die Zahl der Einträge je Seite, denn auf Seite 1 folgt die 2", () => {
+    expect(goesOn(pager(`<a href="#">20</a><a href="#">40</a><a href="#">60</a>`))).toBe(false);
+    expect(goesOn(pager(`<button>4</button>`), 2)).toBe(false);
   });
 
   it("spätere Seiten: nur eine größere Zahl, denn einen Pfeil ohne Ziel zeigt auch die letzte", () => {
     const last = pager(`<a href="?page=1">1</a><button>2</button><button disabled>›</button>`);
-    expect(hasPager({ html: last, number: 2 })).toBe(false);
-    expect(hasPager({ html: pager(`<button>3</button>`), number: 2 })).toBe(true);
-    expect(hasPager({ html: `<button>Mehr anzeigen</button>`, number: 2 })).toBe(false);
+    expect(goesOn(last, 2)).toBe(false);
+    expect(goesOn(pager(`<button>3</button>`), 2)).toBe(true);
+    expect(goesOn(`<button>Mehr anzeigen</button>`, 2)).toBe(false);
   });
 });
 

@@ -65,6 +65,18 @@ describe("followList (Plan 0073, E2 und E3)", () => {
     expect([r.end, r.text, r.asked]).toEqual([[1, "ende", undefined], A.text, []]);
   });
 
+  it("die Seitenzahl steht im Pfad: eine Weiterleitung ohne Sprachkürzel gehört dazu, eine andere Liste nicht", async () => {
+    const first = { ...A, url: "https://verein.example.org/de/kurse/1/7", list: { next: at(2) } };
+    const landed = (finalUrl: string) => ({ ...B, finalUrl: `https://verein.example.org${finalUrl}` });
+    expect((await follow([first, landed("/kurse/2/7")])).end).toEqual([2, "ende", undefined]);
+    for (const other of ["/kurse/3/7", "/kurse/2/8", "/termine/2/7"])
+      expect((await follow([first, landed(other)])).end).toEqual([
+        1,
+        "gestoert",
+        "Seite 2 der Liste: führt woanders hin",
+      ]);
+  });
+
   it("die nächste steht selbst im Katalog: zu Ende, ohne sie zu holen", async () => {
     const r = await follow([A, B], { catalog: [at(2)] });
     expect([r.end, r.asked]).toEqual([[1, "ende", undefined], []]);

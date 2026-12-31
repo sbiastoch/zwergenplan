@@ -5,7 +5,7 @@
 import { type Beyond, calendarReader, entriesOf, withoutPager } from "./calendar-end.ts";
 import type { FollowedPage, ListEnd, PageOutcome } from "./fetch.ts";
 import { lineKeys, NOTHING, packKeys } from "./lines.ts";
-import { type EndSign, endsList, isSameList } from "./next-page.ts";
+import { type EndSign, endsList, isListPage } from "./next-page.ts";
 import { samePage } from "./url.ts";
 
 type Fetched = Extract<PageOutcome, { ok: true }>;
@@ -83,7 +83,7 @@ export async function followList(o: {
       more.push({ url: next, ok: false, reason: page.reason });
       return finish(page.klasse === "gesperrt" ? "gesperrt" : "gestoert", `${here}: ${withoutQuote(page.reason)}`);
     }
-    if (page.finalUrl && !isSameList(page.finalUrl, start)) {
+    if (page.finalUrl && !isListPage(page.finalUrl, start, number)) {
       more.push({ url: next, ok: false, reason: "führt woanders hin" });
       return finish("gestoert", `${here}: führt woanders hin`);
     }

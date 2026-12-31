@@ -363,6 +363,18 @@ describe("Detailseiten (Plan 0070, E1 und E2)", () => {
   });
 });
 
+describe("Blätterleiste im Browser (Plan 0103, E1)", () => {
+  it("dort führt derselbe Link weiter, und der Abruf sagt, dass die Seite aus dem Browser kam", async () => {
+    const body = `<main><p>Turnen, 14.01.2027, 10:00 Uhr</p>${PROSE}</main><ul class="pager"><a href="?page=2">2</a></ul>`;
+    const browser = { render: async () => ({ status: 200, finalUrl: A, body, contentType: "text/html" }) };
+    expect(await fetchOutcome({ url: A, kind: "html", render: "browser" }, browser)).toMatchObject({
+      ok: true,
+      isRendered: true,
+      list: { next: `${A}?page=2` },
+    });
+  });
+});
+
 describe("Seite ohne Text (Hebamio seit Oktober 2026)", () => {
   afterEach(() => {
     vi.unstubAllGlobals();
@@ -507,6 +519,41 @@ describe("Folgeseiten einer Liste (Plan 0073, E2)", () => {
     // erst die Seiten des Katalogs, dann die Folgeseiten der Reihe nach
     expect(asked.filter((u) => u.startsWith(A) || u === B)).toEqual([A, B, `${A}?page=2`, `${A}?page=3`]);
     expect(kept).toEqual([A, B, `${A}?page=2`, `${A}?page=3`]);
+  });
+
+  it("brauchte die erste Seite einen Browser, kommen auch die nächsten von dort (Plan 0103, E1)", async () => {
+    const calls: Array<[url: string, render: string | undefined, hasBrowser: boolean]> = [];
+    const three = (isRendered: boolean) =>
+      run(
+        {},
+        {
+          fetchOne: async (task, browser, _keep, place) => {
+            calls.push([task.url, task.render, browser !== undefined]);
+            const n = place?.number ?? 1;
+            return {
+              url: task.url,
+              art: "html",
+              ok: true,
+              ms: 1,
+              text: `Kurs ${n}, ${10 + n}.01.2027, ${8 + n}:00 Uhr`,
+              ...(task.url.startsWith(A) && n < 3 ? { list: { next: `${A}?page=${n + 1}` } } : {}),
+              ...(isRendered ? { isRendered } : {}),
+            };
+          },
+        },
+      );
+    const { unit } = await three(true);
+    expect(unit?.ended).toEqual({ pages: 3, end: "ende" });
+    const following = () => calls.splice(0).filter(([url]) => url.includes("?page="));
+    expect(following()).toEqual([
+      [`${A}?page=2`, "browser", true],
+      [`${A}?page=3`, "browser", true],
+    ]);
+    await three(false);
+    expect(following()).toEqual([
+      [`${A}?page=2`, undefined, false],
+      [`${A}?page=3`, undefined, false],
+    ]);
   });
 
   it("`pagesPerList` hält das Blättern an, ohne dass die Einheit als gestört gilt (Rückweg, ADR 0050)", async () => {
