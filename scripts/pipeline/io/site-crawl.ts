@@ -3,7 +3,7 @@
  * Lauf (Abstand max(1 s, `Crawl-delay`), auch über Anbieter hinweg; Plan 0063), Browser bei `jsRendered` oder Bot-Schutz
  * auf Plattformen, PDF über `pdftotext`. Die Auswahl steht in `lib/site-crawl.ts`.
  */
-import { botWall, reasonOf } from "../lib/fetch.ts";
+import { botWall, isFile, NOT_A_PAGE, reasonOf } from "../lib/fetch.ts";
 import { extractPage, type FetchedPage, type PageExtract } from "../lib/html-extract.ts";
 import { type CrawlFetch, type CrawlScope, kindOf, wantsBrowser } from "../lib/site-crawl.ts";
 import { hostOf } from "../lib/url.ts";
@@ -167,7 +167,10 @@ export function crawlFetcher(
     try {
       const res = await queued(url, () => fetchBytes(url, opts));
       cost = 1 + res.redirects;
-      const kind = kindOf(res.contentType, res.finalUrl);
+      // Mancher Download-Link verrät erst mit den ersten Bytes, dass er ein PDF ist, vielleicht ein Kursprogramm
+      const isPdf = decodeBody(res.bytes.subarray(0, 5), "") === "%PDF-";
+      const contentType = isPdf ? "application/pdf" : res.contentType;
+      const kind = kindOf(contentType, res.finalUrl);
       if (res.status >= 400 && kind !== "html") return http(url, res.finalUrl, res.status, cost);
       if (kind === "pdf" || kind === "ical") {
         const text = kind === "pdf" ? await pdfText(res.bytes) : decodeBody(res.bytes, res.contentType);
@@ -175,7 +178,7 @@ export function crawlFetcher(
           ok: true,
           url,
           finalUrl: res.finalUrl,
-          contentType: res.contentType,
+          contentType,
           browser: false,
           page: asPage(text),
           html: "",
@@ -183,6 +186,7 @@ export function crawlFetcher(
         };
       }
       const body = decodeBody(res.bytes, res.contentType);
+      if (isFile(body)) return { ok: false, url, reason: NOT_A_PAGE, cost };
       const page = extractPage(body, res.finalUrl);
       const wall = botWall(page.text) !== undefined;
       if (wantsBrowser({ status: res.status, jsRendered: page.jsRendered, botWall: wall, url: res.finalUrl }, scope)) {

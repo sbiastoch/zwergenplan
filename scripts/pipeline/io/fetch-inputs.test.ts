@@ -246,6 +246,14 @@ describe("fetchInputs mit keep (Plan 0066, E1)", () => {
     expect(r).toMatchObject({ ok: false, reason: "HTTP 404" });
   });
 
+  it("eine Datei, wo der Katalog eine Seite erwartet, ist ein Fehler und kein Text", async () => {
+    resetHttp();
+    vi.stubGlobal("fetch", async () => new Response("%PDF-1.7", { headers: { "content-type": "text/html" } }));
+    const noBrowser = { render: async () => Promise.reject(new Error("kein Browser")) };
+    const r = await fetchOutcome({ url: "https://example.org/programm", kind: "html" }, noBrowser);
+    expect(r).toMatchObject({ ok: false, reason: "eine Datei, keine Seite" });
+  });
+
   it("ganzer Weg: gepackt, verschlüsselt und zurückgeholt ergibt jede Seite wieder den Text des Abrufs", async () => {
     const kept: RawPage[] = [];
     const r = await run({ keep: (page) => kept.push(page) });
