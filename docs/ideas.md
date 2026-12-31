@@ -212,6 +212,7 @@ Restpunkte archivierter Pläne (Plan 0027, Etappe 6, Nutzerentscheid 3). Die Ein
 - **Gehaltene Listen in Düsseldorf** (Pläne 0087 und 0095, Stand 2026-12-30; der Nutzer entscheidet über einen Eintrag in `data/id-hinnehmen.yaml`):
   - DRK, Kategorie 130: `t0zzfowg` nennt nur noch einmal den ersten Termin eines Kurses, der im Bestand bleibt.
   - ASG, Eltern-Kind-Musik: zehn Angebote, deren Kursseiten alle „3 bis 6 Jahre“ nennen. Der Richter nannte zwei davon „unklar“, weil er je Aufruf nur einen Teil der Seite sieht.
+- **Wackelnder Test `scripts/pipeline/io/quality.test.ts`** („prüft Angebote und Stellen …“): einmal rot in der CI (Lauf 52866337495, 2026-12-31), weil dem Bericht ein Urteil des simulierten Modellaufrufs fehlte. Zehn Läufe lokal, sechs davon gleichzeitig, blieben grün. Tritt es wieder auf, zuerst nachsehen, woran der Aufruf von `tests/fixtures/fake-claude.mjs` scheiterte.
 - **Testlücken und Doku-Drift aus der Nachprüfung** (Plan 0017, „Nachprüfung“): 15 von 128 Unit-Mutationen und eine von 7 E2E-Mutationen fing kein Test. Die Einzelliste stand nur in der damaligen Session.
 - **Startpunkt nach dem Stadtwechsel** (Plan 0039, Browser-Review, niedrig): Er verschwindet unter der Falz ohne Hinweis. An der heutigen App (Plan 0078) nachsehen.
 - **Kurs, dessen Quelle vergangene Termine nicht mehr nennt** (Plan 0053, „Offen“): Er gilt dann als noch nicht begonnen. Für schon bekannte Kurse hält der Bestand den Beginn seit Plan 0068 fest; neu gefundene trifft es weiter.
