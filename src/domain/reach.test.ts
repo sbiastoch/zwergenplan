@@ -4,6 +4,7 @@ import {
   airlineReach,
   compareReach,
   distanceText,
+  fasterReach,
   LIMIT_MINUTES,
   type Origin,
   type Reach,
@@ -49,6 +50,21 @@ describe("Auto und Beides (Plan 0096, E7)", () => {
     expect(withinLimit(auto(20), { kind: "minuten", value: 20 })).toBe(true);
     expect(withinLimit(both(20), { kind: "minuten", value: 20 })).toBe(true);
     expect(withinLimit(both(45), { kind: "minuten", value: 20 })).toBe(false);
+  });
+
+  it("nennt bei „Beides“ den schnelleren Weg, bei Gleichstand Bus & Bahn", () => {
+    const faster = (transit: number, car: number) =>
+      fasterReach({
+        kind: "beides",
+        minutes: Math.min(transit, car),
+        oepnv: { kind: "oepnv", minutes: transit, byFoot: false },
+        auto: { kind: "auto", minutes: car, byFoot: false },
+      }).kind;
+    expect(faster(40, 20)).toBe("auto");
+    expect(faster(20, 40)).toBe("oepnv");
+    expect(faster(20, 20)).toBe("oepnv");
+    // ungerundet verglichen, wie im Routen-Link
+    expect(faster(20.4, 20.1)).toBe("auto");
   });
 });
 

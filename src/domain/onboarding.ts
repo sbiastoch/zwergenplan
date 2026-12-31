@@ -149,7 +149,7 @@ function appText(app: AppStepParts | undefined): StepText {
 const WAY_LEADS: Record<TravelMode, string> = {
   oepnv: "Ich zeige, wie lange ihr mit Bus und Bahn braucht, mit höchstens einem Umstieg.",
   auto: `Ich zeige, wie lange ihr mit dem Auto braucht, inklusive ${PARKING_MINUTES} Minuten fürs Parken.`,
-  beides: `Ich zeige beide Zeiten: mit Bus und Bahn und mit dem Auto, inklusive ${PARKING_MINUTES} Minuten fürs Parken.`,
+  beides: `Ich zeige den schnelleren Weg: mit Bus und Bahn oder mit dem Auto, inklusive ${PARKING_MINUTES} Minuten fürs Parken.`,
 };
 
 /**

@@ -21,6 +21,7 @@ import { courseCount, MONTHS, monthShort, plural, timeRange, WD_SHORT, weekdayNa
 import { type ListGroupHead, METER_BANDS, NEW_DAYS } from "../domain/listing.ts";
 import {
   distanceText,
+  fasterReach,
   type Origin,
   PARKING_MINUTES,
   type Reach,
@@ -481,29 +482,25 @@ interface ReachTime {
 
 /**
  * Kachel und Anbieterzeile, gerendert in `ReachShort.tsx`: „25 Min.“, „über 2 Std.“ bzw. „1,4 km“, gerundet von der
- * Domäne (E8). Mit dem Auto trägt die Zeit ein Symbol; bei „Beides“ stehen beide da, „40 · 25 Min.“ (Plan 0096, E11).
+ * Domäne (E8). Mit dem Auto trägt die Zeit ein Symbol. Bei „Beides“ steht nur die schnellere, mit Symbol.
  */
-export function reachTimes(reach: Reach): ReachTime[] {
+export function reachTime(reach: Reach): ReachTime {
   switch (reach.kind) {
     case "luftlinie":
-      return [{ text: distanceText(reach.meters) }];
+      return { text: distanceText(reach.meters) };
     case "oepnv":
-      return [{ text: minutesText(reach.minutes) }];
-    case "auto":
-      return [
-        reach.byFoot
-          ? { text: `${minutesText(reach.minutes)} zu Fuß` }
-          : { by: "car", text: minutesText(reach.minutes) },
-      ];
+      return { text: minutesText(reach.minutes) };
+    case "auto": {
+      const text = minutesText(reach.minutes);
+      return reach.byFoot ? { text: `${text} zu Fuß` } : { by: "car", text };
+    }
     case "beides": {
       const { oepnv, auto } = reach;
-      const byCar = reachTimes(auto);
-      // zu Fuß ist für beide derselbe Weg
-      if (oepnv.byFoot) return auto.byFoot ? byCar : [{ text: `${minutesText(oepnv.minutes)} zu Fuß` }, ...byCar];
-      // die Einheit steht einmal am Ende, wenn beide Zeiten sie haben
-      const shared = !auto.byFoot && !roundedMinutes(auto.minutes).over && !roundedMinutes(oepnv.minutes).over;
       const text = minutesText(oepnv.minutes);
-      return [{ by: "tram", text: shared ? text.replace(" Min.", "") : text }, ...byCar];
+      const walk = oepnv.byFoot || (auto.byFoot && minutesText(auto.minutes) === text);
+      if (fasterReach(reach).kind === "auto") return reachTime(auto);
+      // wer gleich schnell läuft, braucht keine Tram
+      return walk ? { text: `${text} zu Fuß` } : { by: "tram", text };
     }
   }
 }

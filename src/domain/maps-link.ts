@@ -3,7 +3,7 @@
  * `origin`: Maps nimmt den Standort des Geräts, der Startpunkt des Zwergenplans verlässt das Gerät nie. Nicht zu
  * verwechseln mit `route.ts` (URL-Route der App).
  */
-import type { Reach } from "./reach.ts";
+import { fasterReach, type Reach } from "./reach.ts";
 // Laufzeit-Import aus site-data.ts: Das Modul importiert kein Zod, der Rest fällt per Tree-Shaking weg (E2, Review N6).
 import { MIN_ADDRESS } from "./site-data.ts";
 import type { TravelMode } from "./transit-types.ts";
@@ -47,7 +47,7 @@ export type RouteMode = "oepnv" | "auto";
  */
 export function routeMode(travel: TravelMode, reach: Reach | undefined): RouteMode {
   if (travel !== "beides") return travel;
-  return reach?.kind === "beides" && reach.auto.minutes < reach.oepnv.minutes ? "auto" : "oepnv";
+  return reach?.kind === "beides" ? fasterReach(reach).kind : "oepnv";
 }
 
 /** `https://www.google.com/maps/dir/?api=1&destination=…&travelmode=transit` bzw. `driving` (E1; Plan 0096, E14) */

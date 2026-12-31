@@ -46,7 +46,7 @@ import {
   reachLimitLabel,
   reachLong,
   reachNote,
-  reachTimes,
+  reachTime,
   registrationNote,
   savedFilteredEmpty,
   savedFilterStatusParts,
@@ -469,27 +469,36 @@ describe("Entfernung und Wegzeit (Plan 0004, E6; Plan 0009, E1/E8/E11)", () => {
   const karte: Origin = { source: "karte", point: { lat: 49.452, lon: 11.077 }, label: "Kartenmitte" };
 
   /** Kurze Form als Text; Symbole in Klammern (`ReachShort`) */
-  const short = (reach: Reach) =>
-    reachTimes(reach)
-      .map(({ by, text }) => (by ? `[${by}] ${text}` : text))
-      .join(" · ");
+  const short = (reach: Reach) => {
+    const { by, text } = reachTime(reach);
+    return by ? `[${by}] ${text}` : text;
+  };
   const auto = (minutes: number, byFoot = false): Reach & { kind: "auto" } => ({ kind: "auto", minutes, byFoot });
   const both = (a: Reach, b: Reach & { kind: "auto" }): Reach => {
     if (a.kind !== "oepnv") throw new Error("nur Bus & Bahn");
     return { kind: "beides", minutes: Math.min(a.minutes, b.minutes), oepnv: a, auto: b };
   };
 
-  it("kurz für die Kachel: Auto und Beides (Plan 0096, E11)", () => {
+  it("kurz für die Kachel: Auto (Plan 0096, E11)", () => {
     expect(short(auto(23))).toBe("[car] 25 Min.");
     expect(short(auto(5, true))).toBe("5 Min. zu Fuß");
     expect(short(auto(Number.POSITIVE_INFINITY))).toBe("[car] über 2 Std.");
-    expect(short(both(oepnv(41), auto(23)))).toBe("[tram] 40 · [car] 25 Min.");
-    expect(short(both(oepnv(130), auto(46)))).toBe("[tram] über 2 Std. · [car] 45 Min.");
-    expect(short(both(oepnv(30), auto(130)))).toBe("[tram] 30 Min. · [car] über 2 Std.");
-    // zu Fuß steht nur einmal, wenn es für beide gilt
+  });
+
+  it("kurz für die Kachel: Bei „Beides“ steht nur die schnellere Zeit, mit Symbol", () => {
+    expect(short(both(oepnv(41), auto(23)))).toBe("[car] 25 Min.");
+    expect(short(both(oepnv(21), auto(33)))).toBe("[tram] 20 Min.");
+    expect(short(both(oepnv(130), auto(46)))).toBe("[car] 45 Min.");
+    expect(short(both(oepnv(130), auto(140)))).toBe("[tram] über 2 Std.");
+    // gerundet gleich: Es zählen die ungerundeten Minuten
+    expect(short(both(oepnv(21), auto(19)))).toBe("[car] 20 Min.");
+    // zu Fuß ohne Symbol
     expect(short(both(oepnv(5, true), auto(5, true)))).toBe("5 Min. zu Fuß");
-    expect(short(both(oepnv(16, true), auto(9)))).toBe("15 Min. zu Fuß · [car] 10 Min.");
-    expect(short(both(oepnv(9), auto(12, true)))).toBe("[tram] 10 Min. · 10 Min. zu Fuß");
+    expect(short(both(oepnv(9, true), auto(16)))).toBe("10 Min. zu Fuß");
+    expect(short(both(oepnv(16, true), auto(9)))).toBe("[car] 10 Min.");
+    // Wer gleich schnell läuft, braucht keine Tram
+    expect(short(both(oepnv(3.6), auto(3.9, true)))).toBe("5 Min. zu Fuß");
+    expect(short(both(oepnv(9), auto(14, true)))).toBe("[tram] 10 Min.");
   });
 
   it("kurz für die Kachel: Luftlinie gerundet mit deutschem Komma", () => {

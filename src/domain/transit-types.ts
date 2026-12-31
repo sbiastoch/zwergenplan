@@ -23,7 +23,7 @@ export interface TransitSource {
   rules?: Record<TravelMode, string>;
 }
 
-/** Womit man unterwegs ist (Plan 0096, E7); „beides“ zeigt beide Zeiten nebeneinander */
+/** Womit man unterwegs ist (Plan 0096, E7); „beides“ zeigt in der Liste die schnellere Zeit, im Detail beide */
 export type TravelMode = "oepnv" | "auto" | "beides";
 
 /**
