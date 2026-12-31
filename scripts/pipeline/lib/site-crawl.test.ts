@@ -602,6 +602,34 @@ describe("Zeit vorbei und Fortsetzung (Plan 0102, E3)", () => {
     expect(r.open).toEqual([open[0], open[1], { url: "https://s.de/", score: 0 }, open[2]]);
   });
 
+  it("endet der Host für alle, während eine Anfrage wartet, bleibt sie offen und zählt nicht als Seite", async () => {
+    const endedHosts = new Map<string, string>();
+    const r = await exploreSite(
+      scope,
+      async (url) => {
+        endedHosts.set("s.de", "HTTP 429");
+        return { ok: false, url, reason: "HTTP 429", cost: 0, ohneAbruf: true, endsHost: true };
+      },
+      { endedHosts },
+    );
+    expect(r).toMatchObject({ pages: [], open: [{ url: "https://s.de/" }], ended: ["s.de: HTTP 429"] });
+  });
+
+  it("endet der Host vor der Kontaktseite, behält ein Kandidat dort seinen Rang", async () => {
+    const endedHosts = new Map<string, string>();
+    const s = site(pages);
+    const r = await exploreSite(
+      scope,
+      async (url) => {
+        endedHosts.set("s.de", "HTTP 429");
+        return s.fetchOne(url);
+      },
+      { endedHosts, resume: { open: [{ url: "https://s.de/kontakt", score: 99 }], isVisited: () => false } },
+    );
+    expect(s.log).toEqual(["https://s.de/"]);
+    expect(r.open[0]).toEqual({ url: "https://s.de/kontakt", score: 99 });
+  });
+
   it("woran der letzte Lauf scheiterte, bleibt im nächsten hinten, auch wenn die Startseite es verlinkt", async () => {
     const s = site(pages);
     await exploreSite(scope, s.fetchOne, {

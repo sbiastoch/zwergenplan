@@ -446,11 +446,12 @@ export const RESOLVE_PREFIX = "Vorab-Auflösung: ";
 
 /**
  * Führt `fn` für alle Einträge aus, höchstens `total` gleichzeitig und `perKey` je Schlüssel (Host). Ergebnisse in
- * Eingabereihenfolge. Rein bis auf die Nebenläufigkeit; `fn` darf nicht werfen (Fehler als Ergebnis liefern).
+ * Eingabereihenfolge. Rein bis auf die Nebenläufigkeit; `fn` darf nicht werfen (Fehler als Ergebnis liefern). Mit
+ * `yields` gilt `perKey` nur, solange Einträge mit anderem Schlüssel warten.
  */
 export function runLimited<T, R>(
   items: readonly T[],
-  limits: { total: number; perKey: number },
+  limits: { total: number; perKey: number; yields?: true },
   keyOf: (item: T) => string,
   fn: (item: T) => Promise<R>,
 ): Promise<R[]> {
@@ -465,7 +466,8 @@ export function runLimited<T, R>(
         return;
       }
       while (running < limits.total) {
-        const at = waiting.findIndex((w) => (active.get(w.key) ?? 0) < limits.perKey);
+        const free = waiting.findIndex((w) => (active.get(w.key) ?? 0) < limits.perKey);
+        const at = free < 0 && limits.yields && waiting.length > 0 ? 0 : free;
         if (at < 0) return;
         const [next] = waiting.splice(at, 1);
         if (!next) return;

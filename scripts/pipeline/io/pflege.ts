@@ -79,8 +79,14 @@ import { type Geocoder, lookUpIn } from "./geocode.ts";
 import { refreshProvider } from "./refresh.ts";
 
 interface PflegeDeps {
-  /** Abruf der Erkundung je Anbieter (`crawlFetcher` mit gemeinsamer Warteschlange je Host) */
-  crawlFetch: (scope: CrawlScope) => (url: string, remaining: number) => Promise<CrawlFetch>;
+  /**
+   * Abruf der Erkundung je Anbieter (`crawlFetcher` mit gemeinsamer Warteschlange je Host); `endedHosts` bekommt im
+   * Lauf keine Anfrage mehr
+   */
+  crawlFetch: (
+    scope: CrawlScope,
+    endedHosts: ReadonlyMap<string, string>,
+  ) => (url: string, remaining: number) => Promise<CrawlFetch>;
   /** eine Beilage abrufen wie der Nachtlauf (`fetchOutcome` über die Warteschlange je Host, M5) */
   fetchTask: (task: PageTask) => Promise<PageOutcome>;
   extractor: Extractor;
@@ -136,7 +142,7 @@ export interface PflegeOptions {
  * übrigen nicht auf
  */
 const PARALLEL_SITES = 12;
-/** davon höchstens so viele, die ein früherer Lauf nicht schaffte: Sonst hielten sie zu zwölft alle anderen auf */
+/** davon höchstens so viele, die ein früherer Lauf nicht schaffte, solange andere warten: Zu zwölft hielten sie die auf */
 const PARALLEL_UNFINISHED = 6;
 /** Beweise zugleich, wie die Anbieter im Nachtlauf */
 const PARALLEL_PROOFS = 3;
@@ -274,7 +280,7 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
     const kept = new Set<CrawlFetch>();
     let crawl: CrawlResult;
     try {
-      crawl = await exploreSite(scope, o.deps.crawlFetch(scope), {
+      crawl = await exploreSite(scope, o.deps.crawlFetch(scope, endedHosts), {
         isOver: () => isPast(EXPLORE_SHARE),
         endedHosts,
         keepsHtml: (r) => {
@@ -432,7 +438,7 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
   if (!(isPaused && o.live))
     await runLimited(
       order,
-      { total: PARALLEL_SITES, perKey: PARALLEL_UNFINISHED },
+      { total: PARALLEL_SITES, perKey: PARALLEL_UNFINISHED, yields: true },
       (id) => (before.get(id) ? "angefangen" : id),
       async (id) => {
         const provider = byId.get(id);
@@ -465,7 +471,7 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
             c.cand.grund = grund;
           }
   };
-  /** Hängt Seiten eines Anbieters an und liefert, was drin ist. Scheitert G1 an einer, kommen die übrigen einzeln */
+  /** Hängt Seiten eines Anbieters an und liefert, was drin ist. Ist G1 rot, halbiert er, bis die falsche Seite allein ist */
   const appendTo = (live: NonNullable<PflegeOptions["live"]>, v: Visit, pages: Visit["mine"]): Visit["mine"] => {
     if (clock() - started > (o.budgetMin + COMMIT_MIN) * 60_000) {
       abort ??= "zeit";
@@ -478,7 +484,10 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
     } catch (e) {
       if (!(e instanceof GateError)) throw e;
       // zurückgenommen (commitProgrammePages)
-      if (pages.length > 1) return pages.flatMap((page) => appendTo(live, v, [page]));
+      if (pages.length > 1) {
+        const half = Math.ceil(pages.length / 2);
+        return [...appendTo(live, v, pages.slice(0, half)), ...appendTo(live, v, pages.slice(half))];
+      }
       gateErrors.push(`${v.id}: ${e.message}`);
       giveBack(v, pages, e.message);
       return [];
@@ -546,7 +555,8 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
     const here = [...visits.values()].filter((v) => v.region === regionId);
     const ids = here.map((v) => v.id);
     const next = nextState(s, {
-      cared: ids,
+      // wessen Host schon beendet war, bekam keine Anfrage: Er bleibt der Nächste, und die Ampel sieht ihn
+      cared: here.filter((v) => v.crawl.pages.length > 0).map((v) => v.id),
       unfinished: unfinished.filter((e) => ids.includes(e.anbieter)),
       checked: here.flatMap((v) => v.checked.map((c) => c.seite)),
       seen: new Map(here.map((v) => [v.id, new Set([...v.candidates.map((c) => c.url), ...v.resting])])),

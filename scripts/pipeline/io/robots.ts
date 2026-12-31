@@ -27,8 +27,11 @@ type RobotsVerdict =
    * Zweifel erlaubt, mit unserem Abstand (ADR 0060)
    */
   | { ok: true; crawlDelayMs?: number; unreachable?: string }
-  /** `gesperrt`: robots.txt verbietet den Pfad; `voruebergehend`: 429 oder der Host ist für diesen Lauf tot */
-  | { ok: false; reason: string; klasse: "voruebergehend" }
+  /**
+   * `gesperrt`: robots.txt verbietet den Pfad; `voruebergehend`: 429 (`isThrottled`, gilt für den ganzen Host) oder der
+   * Origin ist für diesen Lauf tot, eine andere Fassung der Adresse (`www.`, `http:`) antwortet vielleicht
+   */
+  | { ok: false; reason: string; klasse: "voruebergehend"; isThrottled?: true }
   /** `bannedName`: robots.txt meint uns oder KI-Dienste mit Namen, dann hilft keine Ausnahme (ADR 0054, Punkt 3) */
   | { ok: false; reason: string; klasse: "gesperrt"; crawlDelayMs?: number; bannedName?: string };
 
@@ -89,7 +92,7 @@ export function robotsCache(): RobotsCache {
       }
       const s = await state;
       if (s.kind === "alles") return { ok: true };
-      if (s.kind === "gebremst") return { ok: false, reason: s.reason, klasse: "voruebergehend" };
+      if (s.kind === "gebremst") return { ok: false, reason: s.reason, klasse: "voruebergehend", isThrottled: true };
       if (s.kind === "unerreichbar") {
         lost.set(u.origin, s.reason);
         const gone = dead.get(u.origin);

@@ -126,7 +126,10 @@ export interface NightlyOptions {
  * Anteil des Zeitbudgets für Seiten und Listen, danach scheitern sie `voruebergehend` und ihr Bestand bleibt (Plan 0102,
  * E4). Kursseiten, die erst das Lesen braucht, haben bis zu seinem Ende Zeit.
  */
-export const FETCH_SHARE = 0.5;
+const FETCH_SHARE = 0.5;
+/** Frist für das Abrufen der Seiten: ihr Anteil am Zeitbudget, auch für Läufe von Hand (Plan 0102, E4) */
+export const startFetchDeadline = (budgetMin = DEFAULT_BUDGET_MIN): void =>
+  setHttpDeadline(httpTimeIn(FETCH_SHARE * budgetMin * 60_000));
 
 export type { NightlyReport } from "../lib/report.ts";
 
@@ -152,7 +155,7 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
   const detailPages = detailFetcher();
   const fetchOne = o.fetchDetail ?? detailPages.fetch;
   const kept: RawPage[] = [];
-  setHttpDeadline(httpTimeIn(FETCH_SHARE * o.budgetMin * 60_000));
+  startFetchDeadline(o.budgetMin);
   const fetched = await fetchAll(plan, catalog, o.today, o.rawPagesFile ? { keep: (page) => kept.push(page) } : {});
   setHttpDeadline(httpTimeIn((o.budgetMin - elapsedMin()) * 60_000));
   const fetchedAt = o.now();

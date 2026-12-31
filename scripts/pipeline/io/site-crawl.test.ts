@@ -408,6 +408,83 @@ describe("crawlFetcher: Crawl-delay (Plan 0063, E4)", () => {
     expect(await one("https://s.de/www")).toEqual({ ...failed, url: "https://s.de/www", cost: 2, endsHost: true });
   });
 
+  it("HTTP 429 schon auf die robots.txt beendet den Host, am Ziel einer fremden Weiterleitung nur die Seite", async () => {
+    resetHttp();
+    const throttled = () => new Response("", { status: 429 });
+    const f = fakeFetch({
+      "https://s.de/robots.txt": throttled,
+      "https://t.de/robots.txt": robots(""),
+      "https://t.de/x": () => new Response(null, { status: 302, headers: { location: "https://s.de/x" } }),
+    });
+    const p = { ...provider("s", "https://s.de/"), programme: [{ url: "https://t.de/kurse" }] };
+    // Cast: Testfixtur wie `provider`
+    const scope = crawlScope(p as unknown as Provider, [p as unknown as Provider]);
+    const one = crawlFetcher(scope, { queue: hostQueue(fakeClock()), browser, fetchImpl: f.impl, retries: 0 });
+    expect(await one("https://s.de/x")).toMatchObject({ ok: false, cost: 0, ohneAbruf: true, endsHost: true });
+    const landed = await one("https://t.de/x");
+    expect(landed).toMatchObject({ ok: false, isTemporary: true });
+    expect(landed).not.toHaveProperty("endsHost");
+  });
+
+  it("viele Links auf eine tote Fassung der Adresse (www.) beenden die Website nicht", async () => {
+    const m = manualClock();
+    resetHttp(m.clock);
+    const down = () => {
+      throw new TypeError("fetch failed");
+    };
+    const dead = [1, 2, 3, 4, 5, 6, 7].map((n) => `https://www.s.de/kurse/${n}`);
+    const f = fakeFetch({
+      "https://s.de/robots.txt": robots(""),
+      "https://www.s.de/robots.txt": down,
+      ...Object.fromEntries(dead.map((u) => [u, down])),
+      "https://s.de/": html(
+        `${dead.map((u) => `<a href="${u}">Kurse</a>`).join("")}<a href="/a">a</a><a href="/b">b</a>`,
+      ),
+      "https://s.de/a": html("Babykurs"),
+      "https://s.de/b": html("Krabbelgruppe"),
+    });
+    const p = provider("s", "https://s.de/");
+    const scope = crawlScope(p, [p]);
+    const endedHosts = new Map<string, string>();
+    const deps = { queue: hostQueue(m.clock), browser, fetchImpl: f.impl, retries: 0, endedHosts };
+    const r = await drive(m, exploreSite(scope, crawlFetcher(scope, deps), { endedHosts }));
+    expect(r.pages.filter((x) => x.result.ok).map((x) => x.url)).toEqual([
+      "https://s.de/",
+      "https://s.de/a",
+      "https://s.de/b",
+    ]);
+    expect(r).toMatchObject({ ended: [], open: [] });
+    expect(endedHosts.size).toBe(0);
+    // nach der ersten Seite ist die Fassung tot, die übrigen kosten keinen Abruf
+    expect(f.log.filter((u) => dead.includes(u))).toHaveLength(1);
+  });
+
+  it("endet der Host, während Anfragen warten, geht keine von ihnen mehr hinaus", async () => {
+    resetHttp();
+    const f = fakeFetch({
+      "https://s.de/robots.txt": robots(""),
+      "https://s.de/1": html("1"),
+      "https://s.de/2": html("2"),
+    });
+    const p = provider("s", "https://s.de/");
+    const queue = hostQueue(fakeClock());
+    const endedHosts = new Map<string, string>();
+    const one = crawlFetcher(crawlScope(p, [p]), { queue, browser, fetchImpl: f.impl, endedHosts });
+    await one("https://s.de/1");
+    const before = queue("https://s.de/", async () => void endedHosts.set("s.de", "HTTP 429"));
+    const waiting = one("https://s.de/2");
+    await before;
+    expect(await waiting).toEqual({
+      ok: false,
+      url: "https://s.de/2",
+      reason: "HTTP 429",
+      cost: 0,
+      ohneAbruf: true,
+      endsHost: true,
+    });
+    expect(f.log).not.toContain("https://s.de/2");
+  });
+
   it("läge das Ziel der Weiterleitung hinter der Frist, scheitert nur diese Seite", async () => {
     const m = manualClock();
     resetHttp(m.clock);

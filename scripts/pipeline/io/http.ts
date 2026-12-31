@@ -102,13 +102,14 @@ function applyException(
   url: string,
   verdict: { reason: string; crawlDelayMs?: number; bannedName?: string },
   llms: LlmsState | undefined,
+  isProbe: boolean,
 ): number {
   const covering = coveringExceptions(exceptions, url);
   const [first] = covering;
   if (!first || !llms) throw new RobotsError(verdict.reason, "gesperrt");
   const delayMs = Math.max(EXCEPTION_DELAY_MS, verdict.crawlDelayMs ?? 0);
   const stat = exceptionStats.get(first.prefix) ?? { prefix: first.prefix, admitted: 0 };
-  exceptionStats.set(first.prefix, stat);
+  if (!isProbe) exceptionStats.set(first.prefix, stat);
   const refusal = verdict.bannedName
     ? { reason: `robots.txt schließt ${verdict.bannedName} namentlich aus`, klasse: "gesperrt" as const }
     : exceptionRefusal(covering, llms);
@@ -133,10 +134,17 @@ export class RobotsError extends Error {
   readonly klasse: "gesperrt" | "voruebergehend";
   /** Nur diese Adresse bleibt zu, der übrige Host nicht (bekannte Sperre bei nicht lesbarer robots.txt; ADR 0060) */
   readonly isKnownBan: boolean;
-  constructor(reason: string, klasse: "gesperrt" | "voruebergehend", isKnownBan = false) {
+  /** Dieser Host antwortete schon auf die robots.txt mit HTTP 429: Er will in diesem Lauf keine Anfrage mehr */
+  readonly throttledHost: string | undefined;
+  constructor(
+    reason: string,
+    klasse: "gesperrt" | "voruebergehend",
+    more: { isKnownBan?: boolean; throttledHost?: string | undefined } = {},
+  ) {
     super(reason);
     this.klasse = klasse;
-    this.isKnownBan = isKnownBan;
+    this.isKnownBan = more.isKnownBan ?? false;
+    this.throttledHost = more.throttledHost;
   }
 }
 
@@ -283,9 +291,12 @@ async function checkRobots(url: string, opts: RequestOptions): Promise<number | 
     },
     opts.signal,
   );
-  if (!verdict.ok && verdict.klasse === "voruebergehend") throw new RobotsError(verdict.reason, verdict.klasse);
+  if (!verdict.ok && verdict.klasse === "voruebergehend")
+    throw new RobotsError(verdict.reason, verdict.klasse, {
+      throttledHost: verdict.isThrottled ? hostKey(url) : undefined,
+    });
   if (verdict.ok && verdict.unreachable && (!knownBans || coveringExceptions(knownBans, url).length > 0))
-    throw new RobotsError(verdict.unreachable, "voruebergehend", knownBans !== undefined);
+    throw new RobotsError(verdict.unreachable, "voruebergehend", { isKnownBan: knownBans !== undefined });
   const { origin } = new URL(url);
   // auch für erlaubte Adressen: So ist die llms.txt vor jedem Platz auf dem Host da. Käme sie erst, wenn ein Browser auf
   // der Ausnahme landet, wartete der auf einen Abruf, der auf seinen Platz wartet (Arch-Review, M2)
@@ -293,7 +304,7 @@ async function checkRobots(url: string, opts: RequestOptions): Promise<number | 
   if (exceptions.some((e) => new URL(e.prefix).origin === origin))
     llms = await loadLlms(origin, verdict.crawlDelayMs, opts);
   opts.signal?.throwIfAborted();
-  return verdict.ok ? verdict.crawlDelayMs : applyException(url, verdict, llms);
+  return verdict.ok ? verdict.crawlDelayMs : applyException(url, verdict, llms, opts.isProbe === true);
 }
 
 /** Abruf der robots.txt und der llms.txt: ohne robots-Prüfung, die llms.txt ohne Wiederholung */
@@ -378,6 +389,8 @@ interface RequestOptions {
   signal?: AbortSignal;
   /** engere Frist als die des Laufs (`setHttpDeadline`), ein Wert von `httpTimeIn` */
   untilMs?: number;
+  /** nur den Abstand des Hosts erfragen: zählt nicht als genutzte Ausnahme (`robotsExceptionStats`) */
+  isProbe?: true;
 }
 
 const BODY_HEADERS = new Set(["content-type", "content-length", "content-encoding", "content-language"]);
@@ -553,7 +566,7 @@ export async function withHostSlot<T>(url: string, fn: () => Promise<T>, untilMs
  */
 export const checkPageUrl = (
   url: string,
-  opts: Pick<RequestOptions, "fetchImpl" | "signal" | "untilMs"> = {},
+  opts: Pick<RequestOptions, "fetchImpl" | "signal" | "untilMs" | "isProbe"> = {},
 ): Promise<number | undefined> => checkRobots(url, opts);
 
 /** Warum die robots.txt zu dieser Adresse in diesem Lauf nicht zu lesen war, sonst `undefined` (ADR 0060) */

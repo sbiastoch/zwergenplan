@@ -18,6 +18,7 @@ import { berlinIsoDate } from "../../src/domain/time.ts";
 import { type CaseRun, freezeCase, loadCases, runEval, writeEval } from "./io/eval.ts";
 import { createExtractor, EXTRACT_KEY_PARTS, effortOf } from "./io/extract.ts";
 import { ROOT } from "./io/files.ts";
+import { startFetchDeadline } from "./io/nightly.ts";
 import { CASE_KINDS, type EvalInput, promptHash, TRAPS, unusableRun } from "./lib/eval-score.ts";
 import { isUnclearId } from "./lib/unclear-places.ts";
 
@@ -52,6 +53,7 @@ const today = berlinIsoDate(new Date());
 async function freeze(id: string) {
   const kinds: EvalInput["kinds"] = list(values.kind, CASE_KINDS, "--kind");
   if (kinds.length === 0) fail(`--kind fehlt (${CASE_KINDS.join(", ")})`);
+  startFetchDeadline();
   const dir = await freezeCase({
     providerId: id,
     today,

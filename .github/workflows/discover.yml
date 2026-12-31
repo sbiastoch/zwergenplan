@@ -14,8 +14,8 @@
 # mit dem Modell des Nachtlaufs, je Netz an einem festen Tag um 05:10 UTC (Plan 0101), von Hand mit `netz`;
 # Modus aus der Repo-Variable PFLEGE_MODUS (leer = live, ADR 0062; ein Start von Hand bleibt ohne Angabe trocken).
 # Sie liest jede Website ohne Obergrenze und prüft jede Seite mit Terminsignal (Plan 0102, ADR 0063); was die Zeit nicht
-# hergibt, holt der nächste Lauf nach. Live hängt sie an, was der Aufnahme-Richter gutheißt (ein Commit je Anbieter
-# nach G1/G2); vor der Übergabe misst `katalog-budget` das Größenbudget und verwirft bei Rot die Anhänge, im Trockenlauf
+# hergibt, holt der nächste Lauf nach. Live hängt sie an, was der Aufnahme-Richter gutheißt (je Anbieter ein Commit
+# nach G1/G2, bei rotem G1 je Teil); vor der Übergabe misst `katalog-budget` das Größenbudget und verwirft bei Rot die Anhänge, im Trockenlauf
 # misst es nur (--nur-messen). Issue „Pflege <datum>: n Seiten angehängt“
 # (Nachtrag 6). `only` begrenzt die Anbieter, `stichprobe` misst Ziel 1 mit einem Seed (Nachtrag 3, Schritt C, nur
 # trocken).

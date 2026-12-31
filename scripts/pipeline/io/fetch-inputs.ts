@@ -261,7 +261,8 @@ export interface FetchInputsOptions {
 
 /** Hosts, die einen großen Abstand verlangen. Was die robots.txt sperrt, scheitert danach beim Abruf mit Grund */
 async function slowHosts(urls: readonly string[], opts: FetchInputsOptions): Promise<Set<string>> {
-  const delayOf = opts.delayOf ?? (opts.fetchOne ? async () => undefined : checkPageUrl);
+  const delayOf =
+    opts.delayOf ?? (opts.fetchOne ? async () => undefined : (url: string) => checkPageUrl(url, { isProbe: true }));
   const slow = new Set<string>();
   const byHost = new Map<string, string[]>();
   for (const url of new Set(urls)) byHost.set(hostOf(url), [...(byHost.get(hostOf(url)) ?? []), url]);

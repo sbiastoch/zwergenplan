@@ -21,7 +21,9 @@ import type { CrawlFetch } from "../lib/site-crawl.ts";
 import { okOutcome, unitOfInput } from "../lib/test-events.ts";
 import type { Admit, Appeal } from "./admission.ts";
 import { commitProgrammePages, GateError } from "./discover-git.ts";
+import { resetHttp } from "./http.ts";
 import { pflegeArgsError, runPflege } from "./pflege.ts";
+import { crawlFetcher, hostQueue } from "./site-crawl.ts";
 
 const scratch = mkdtempSync(join(tmpdir(), "zp-pflege-test-"));
 afterAll(() => rmSync(scratch, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }));
@@ -250,6 +252,7 @@ async function pflege(o: {
   onFetch?: () => void;
   judges?: ReturnType<typeof judges>;
   geocoder?: Partial<Parameters<typeof runPflege>[0]["deps"]["geocoder"]>;
+  crawlFetch?: Parameters<typeof runPflege>[0]["deps"]["crawlFetch"];
 }) {
   const s = site(o.pages, o.blocked, o.onFetch);
   const x = extractor();
@@ -275,7 +278,7 @@ async function pflege(o: {
     modell: "haiku/high",
     ...(o.live ? { live: o.live } : {}),
     deps: {
-      crawlFetch: s.crawlFetch,
+      crawlFetch: o.crawlFetch ?? s.crawlFetch,
       fetchTask: async (task) => {
         tasks.push(task.url);
         return (
@@ -852,6 +855,90 @@ describe("Viele Seiten und zweite Fassung im selben Lauf (Plan 0049, E3)", () =>
     expect(wet.run.abort).toBeUndefined();
     // ein Commit je Anbieter, in der Reihenfolge des Laufs
     expect(subjects().slice(0, -1).reverse()).toEqual(clones.map((c) => `data: Programmseite für ${c.id} (4)`));
+  });
+
+  it("G1 rot an einer von vier Seiten: Der Lauf halbiert, die drei übrigen kommen in zwei Commits", async () => {
+    const [one] = clones as [Anbieter];
+    const bad = `${one.url}/pekipgruppe`;
+    let runs = 0;
+    const { live, subjects, catalogNow } = liveRepo(
+      () => {
+        runs++;
+        if (readFileSync(live.catalogFile, "utf8").includes(bad)) throw new Error("Seite passt nicht");
+      },
+      stringify([...catalog, one]),
+    );
+    const { run } = await pflege({
+      pages: sitePages,
+      catalog: [...catalog, one],
+      participants: [one.id],
+      raws: {},
+      live,
+    });
+    expect(run.append).toHaveLength(3);
+    expect(programmeOf(catalogNow(), one.id)).not.toContain(bad);
+    expect(subjects().slice(0, -1).sort()).toEqual([1, 2].map((n) => `data: Programmseite für ${one.id} (${n})`));
+    // alle vier, zweimal die Hälfte, die rote noch einmal einzeln
+    expect(runs).toBe(5);
+    expect(run.gateErrors).toEqual([`${one.id}: G1 rot: Seite passt nicht`]);
+  });
+
+  it("wer wegen eines beendeten Hosts keine Anfrage bekam, gilt nicht als gepflegt und kommt als Nächster", async () => {
+    const two = clones.slice(0, 2);
+    const ids = two.map((c) => c.id);
+    const asked: string[] = [];
+    // Cast: das Fake deckt nur die genutzte Signatur ab
+    const fetchImpl = (async (input: string | URL | Request) => {
+      asked.push(String(input));
+      return new Response("", { status: String(input).endsWith("/robots.txt") ? 404 : 429 });
+    }) as typeof fetch;
+    resetHttp();
+    const clock = { now: () => 0, sleep: async () => undefined };
+    const queue = hostQueue(clock);
+    const browser = { render: async () => Promise.reject(new Error("kein Browser")) };
+    const old = { anbieter: "", seit: "2026-10-01", offen: [{ url: `${two[1]?.url}/neu`, score: 99 }], besucht: "" };
+    const state = {
+      ...emptyState("nuernberg"),
+      gepflegt: ids.map((anbieter) => ({ anbieter, datum: "2026-09-29" })),
+      erkundung: ids.map((anbieter) => ({ ...old, anbieter })),
+    };
+    const { run } = await pflege({
+      pages: {},
+      catalog: [...catalog, ...two],
+      participants: ids,
+      raws: {},
+      state,
+      crawlFetch: (scope, endedHosts) => crawlFetcher(scope, { queue, browser, fetchImpl, retries: 0, endedHosts }),
+    });
+    resetHttp();
+    expect(asked).toEqual(["https://example.org/robots.txt", two[0]?.url]);
+    expect(run.states.nuernberg?.gepflegt).toEqual([
+      { anbieter: ids[0], datum: TODAY },
+      { anbieter: ids[1], datum: "2026-09-29" },
+    ]);
+    expect(run.states.nuernberg?.erkundung.map((e) => e.anbieter)).toEqual(ids);
+    expect(run.states.nuernberg?.erkundung[1]).toMatchObject({
+      seit: "2026-10-01",
+      offen: [{ score: 99 }, { score: 0 }, { score: 0 }],
+    });
+    expect(run.rows.map((r) => r.beendet)).toEqual([["example.org: HTTP 429"], ["example.org: HTTP 429"]]);
+  });
+
+  it("Angefangene belegen höchstens sechs Plätze, solange andere warten", async () => {
+    const erkundung = clones.map((c) => ({ anbieter: c.id, seit: "2026-10-01", offen: [], besucht: "" }));
+    const { crawled } = await pflege({
+      pages: sitePages,
+      catalog: [...catalog, ...clones],
+      participants: [P, ...clones.map((c) => c.id)],
+      raws: {},
+      state: { ...emptyState("nuernberg"), erkundung },
+    });
+    const starts = [HOME, ...clones.map((c) => c.url)];
+    expect(crawled.filter((u) => starts.includes(u)).slice(0, 9)).toEqual([
+      ...clones.slice(0, 6).map((c) => c.url),
+      HOME,
+      ...clones.slice(6).map((c) => c.url),
+    ]);
   });
 
   it("scheitert G1 bei einem Anbieter, zählt auch nicht, was gegen seine Seiten verglichen wurde", async () => {

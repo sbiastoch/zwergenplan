@@ -24,7 +24,7 @@ Der volle Pflegelauf für Nürnberg und Fürth endete am 31.12. bei 62 von 74 An
 
 ## Messung
 
-23 Websites am 2026-12-31 ohne Grenze: 17 endeten von selbst nach 1 bis 900 Seiten, die übrigen gehören Stadtverwaltungen, Großvereinen und Volkshochschulen mit einigen Tausend. Beim CVJM Gostenhof lagen 34 von 40 Kandidaten hinter der alten Grenze. Die Tabelle steht in Plan 0102.
+23 Websites am 2026-12-31 ohne Grenze: 17 endeten in gut einer Stunde von selbst, nach 1 bis 1.066 Seiten. Die übrigen sechs gehören Bildungswerken, Großvereinen, einer Volkshochschule und einem Stadtteiltreff auf der Seite der Stadt, mit bis zu mehreren Tausend Seiten. Beim CVJM Gostenhof lagen 34 von 40 Kandidaten hinter der alten Grenze. Die Tabelle steht in Plan 0102.
 
 ## Alternativen
 

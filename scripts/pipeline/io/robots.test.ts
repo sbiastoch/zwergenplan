@@ -38,7 +38,12 @@ describe("robotsCache (Plan 0048, E8)", () => {
 
   it("429: in diesem Lauf nicht", async () => {
     const r = await robotsCache().check("https://a.example/kurse", async () => ({ status: 429, body: "" }));
-    expect(r).toEqual({ ok: false, reason: "robots.txt nicht erreichbar (HTTP 429)", klasse: "voruebergehend" });
+    expect(r).toEqual({
+      ok: false,
+      reason: "robots.txt nicht erreichbar (HTTP 429)",
+      klasse: "voruebergehend",
+      isThrottled: true,
+    });
   });
 
   it("scheitert auch die Seite, ist der Origin tot; bei lesbarer robots.txt ändert das nichts", async () => {

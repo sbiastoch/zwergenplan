@@ -222,7 +222,7 @@ import { createJudge } from "./io/judge.ts";
 import { katalogBudget } from "./io/katalog-budget.ts";
 import { liveStatus } from "./io/live.ts";
 import { EFFORTS, type Effort } from "./io/llm.ts";
-import { DEFAULT_BUDGET_MIN, FETCH_SHARE, runBuildOnly, runNightly } from "./io/nightly.ts";
+import { DEFAULT_BUDGET_MIN, runBuildOnly, runNightly, startFetchDeadline } from "./io/nightly.ts";
 import { EXPLORE_SHARE, pflegeArgsError, restateVerworfen, runPflege } from "./io/pflege.ts";
 import { publishNightly } from "./io/publish.ts";
 import { addQualityRow, calibrate, runQuality, type Selection, type Stop } from "./io/quality.ts";
@@ -240,7 +240,7 @@ import { promptHash } from "./lib/eval-score.ts";
 import { compareHashes, HashesFile, renderFetchMarkdown } from "./lib/fetch.ts";
 import { renderFetchReport } from "./lib/html-extract.ts";
 import { budgetStateMessage } from "./lib/katalog-budget.ts";
-import { AnhaengenFile, PflegeLauf, pflegeAmpel, pflegeIssue, pflegeStateMessage } from "./lib/pflege.ts";
+import { AnhaengenFile, fitSummary, PflegeLauf, pflegeAmpel, pflegeIssue, pflegeStateMessage } from "./lib/pflege.ts";
 import {
   drawSample,
   Gemessen,
@@ -375,7 +375,7 @@ async function fetchCmd() {
     `Abruf: ${plan.providers.length} Anbieter, ${plan.providers.reduce((s, p) => s + p.pages.length, 0)} Seiten, ` +
       `Sammelkalender ${plan.adapters.map((a) => a.adapter).join(", ") || "keine"}`,
   );
-  setHttpDeadline(httpTimeIn(FETCH_SHARE * DEFAULT_BUDGET_MIN * 60_000));
+  startFetchDeadline();
   const kept: RawPage[] = [];
   const result = await fetchInputs(plan, catalog, date, values.rohseiten ? { keep: (page) => kept.push(page) } : {});
   const rawPages = values.rohseiten
@@ -414,6 +414,7 @@ async function extractCmd(id: string) {
   let dir = values.from;
   if (!dir) {
     dir = join(outDir, "input");
+    startFetchDeadline();
     const fetched = await fetchInputs(planFetch(catalog, { today: date, only: [id] }), catalog, date);
     mkdirSync(dir, { recursive: true });
     for (const [pid, text] of Object.entries(fetched.texts)) writeFileSync(join(dir, `${pid}.txt`), `${text}\n`);
@@ -1055,7 +1056,7 @@ async function pflegeCmd() {
             },
           }),
       deps: {
-        crawlFetch: (scope) => crawlFetcher(scope, { queue, browser, untilMs: exploreUntil }),
+        crawlFetch: (scope, endedHosts) => crawlFetcher(scope, { queue, browser, untilMs: exploreUntil, endedHosts }),
         fetchTask: (task) => queue(task.url, () => fetchOutcome(task, browser)),
         extractor: createExtractor({ model }),
         geocoder,
@@ -1088,7 +1089,8 @@ async function pflegeCmd() {
     const crawlDelay = renderCrawlDelay(crawlDelayStats());
     appendFileSync(join(runDir, "report.md"), `\n${crawlDelay}`);
     print(crawlDelay);
-    if (summary) appendFileSync(summary, `${r.report}${extra.length > 0 ? `\n${extra.join("")}` : ""}\n${crawlDelay}`);
+    if (summary)
+      appendFileSync(summary, fitSummary(`${extra.join("")}${extra.length > 0 ? "\n" : ""}${r.report}\n${crawlDelay}`));
     const gepflegt = Object.values(r.states).flatMap((x) => x?.gepflegt ?? []);
     const ampel = pflegeAmpel({ abort: r.abort, participants, gepflegt, today: date });
     actionsOutput("ampel", red.length > 0 ? "rot" : ampel);
@@ -1151,6 +1153,7 @@ async function pflegeStichprobeCmd() {
   const catalogFile = join(ROOT, "data", "providers.yaml");
   const catalog = readCatalog(catalogFile);
   setKnownBans(catalog);
+  startFetchDeadline();
   // M4: Ist eine Plattform-Seite von einer eigenen Startseite verlinkt? data/raw hat keinen Seitentext, also abrufen,
   // wie der Seitenfinder (robots.txt, Warteschlange je Host)
   const queue = hostQueue();

@@ -264,7 +264,12 @@ export function explorationAfter(o: {
   if (crawl.open.length === 0)
     return unproven.length === 0
       ? undefined
-      : { anbieter, seit: o.today, offen: unproven.map((url) => ({ url, score: CANDIDATE_SCORE })), besucht: "" };
+      : {
+          anbieter,
+          seit: before?.seit ?? o.today,
+          offen: unproven.map((url) => ({ url, score: CANDIDATE_SCORE })),
+          besucht: "",
+        };
   const known = (before?.offen ?? []).filter((x) => x.score === OVERVIEW_SCORE);
   const offen = new Map([
     ...crawl.open.map((x) => [x.url, x.score] as const),
@@ -334,12 +339,14 @@ export function nextState<S extends Pick<DiscoverState, "seiten" | "gepflegt" | 
     ...state.gepflegt.filter((g) => !cared.has(g.anbieter)),
     ...run.cared.map((anbieter) => ({ anbieter, datum: run.today })),
   ].sort((a, b) => a.anbieter.localeCompare(b.anbieter));
+  // auch wer nicht dran war, weil sein Host schon beendet war, hat nur einen Eintrag
+  const renewed = new Set([...run.cared, ...run.unfinished.map((e) => e.anbieter)]);
   return {
     ...state,
     seiten: [...kept, ...checked.values()].sort((a, b) => keyOf(a.url).localeCompare(keyOf(b.url))),
     gepflegt,
     erkundung: [
-      ...state.erkundung.filter((e) => !cared.has(e.anbieter) && daysBetween(e.seit, run.today) < REST_DAYS),
+      ...state.erkundung.filter((e) => !renewed.has(e.anbieter) && daysBetween(e.seit, run.today) < REST_DAYS),
       ...run.unfinished,
     ].sort((a, b) => a.anbieter.localeCompare(b.anbieter)),
   };
@@ -633,6 +640,16 @@ export function pflegeIssue(
         "Lief seit dem Commit ein Nachtlauf, danach `pnpm pipeline nightly --build-only`.",
     ].join("\n"),
   };
+}
+
+/** GitHub nimmt je Schritt höchstens 1 MiB ins Job-Summary und verwirft es sonst ganz */
+const SUMMARY_BYTES = 1_000_000;
+
+/** Bericht fürs Job-Summary, nur gekürzt, wenn GitHub ihn sonst verwürfe; ganz steht er im Artefakt */
+export function fitSummary(md: string): string {
+  if (Buffer.byteLength(md) <= SUMMARY_BYTES) return md;
+  const head = Buffer.from(md).subarray(0, SUMMARY_BYTES).toString("utf8");
+  return `${head.slice(0, head.lastIndexOf("\n"))}\n\nHier gekürzt, der ganze Bericht steht im Artefakt des Laufs.\n`;
 }
 
 /**

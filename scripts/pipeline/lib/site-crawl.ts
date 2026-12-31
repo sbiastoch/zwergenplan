@@ -728,6 +728,14 @@ export async function exploreSite(
     const result = await fetchOne(q.url, isPflege ? Number.POSITIVE_INFINITY : maxFetches - fetches);
     if (isPflege && isStart) startFetches += costOf(result);
     else fetches += costOf(result);
+    const since = endedHosts.get(host);
+    if (!result.ok && result.endsHost && result.ohneAbruf && since !== undefined) {
+      // endete für alle, während die Anfrage wartete: offen wie jede andere Seite, nicht gescheitert
+      visited.delete(key);
+      ended.set(host, since);
+      left.push(q);
+      return;
+    }
     const page: CrawlPage = {
       url: q.url,
       depth: q.depth,
@@ -790,9 +798,8 @@ export async function exploreSite(
     const key = normalizeUrl(c.url) ?? c.url;
     if (!chosen.has(key) && chosen.size < MAX_CONTACT_PAGES) chosen.set(key, c);
   }
-  for (const [key, c] of chosen) {
+  for (const c of chosen.values()) {
     if (isOver() || fetches >= maxFetches) break;
-    queue.delete(key);
     await visit({ ...c, depth: 1, score: 0, leaf: false, isStale: false }, true);
   }
   while (queue.size > 0) {

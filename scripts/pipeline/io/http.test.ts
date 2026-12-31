@@ -888,6 +888,27 @@ describe("Ausnahmen von robots.txt (ADR 0054, Plan 0083)", () => {
     expect(await drive(m, Promise.all([browser, other]))).toEqual([10_000, "Kurse"]);
   });
 
+  it("reicht die Frist für die llms.txt nicht, fragt der Nächste sie noch einmal", async () => {
+    except(undefined);
+    const m = manualClock();
+    resetHttp(m.clock);
+    const f = fakeFetch({ ...base, [`${P}/robots.txt`]: text(`User-agent: *\nCrawl-delay: 60\nDisallow: /\n`) });
+    const late = fetchPage(URL_, { fetchImpl: f.impl, untilMs: 30_000 }).catch((e: unknown) => e);
+    expect(await drive(m, late)).toBeInstanceOf(LateError);
+    expect((await drive(m, fetchPage(URL_, { fetchImpl: f.impl }))).body).toBe("Kurse");
+  });
+
+  it("nur den Abstand zu erfragen zählt nicht als genutzte Ausnahme", async () => {
+    except(undefined);
+    const m = manualClock();
+    resetHttp(m.clock);
+    const f = fakeFetch(base);
+    expect(await drive(m, checkPageUrl(URL_, { fetchImpl: f.impl, isProbe: true }))).toBe(5000);
+    expect(robotsExceptionStats()).toEqual([]);
+    await drive(m, fetchPage(URL_, { fetchImpl: f.impl }));
+    expect(robotsExceptionStats()).toEqual([{ prefix: `${P}/kurse/`, admitted: 1 }]);
+  });
+
   it("robots.txt und llms.txt je Origin und Lauf einmal", async () => {
     except(undefined);
     const m = manualClock();

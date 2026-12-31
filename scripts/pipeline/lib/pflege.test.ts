@@ -9,6 +9,7 @@ import {
   comparisonRaws,
   durableUnitIds,
   explorationAfter,
+  fitSummary,
   inRest,
   type Judged,
   listPages,
@@ -520,7 +521,8 @@ describe("Angefangene Erkundung (Plan 0102, E3)", () => {
       crawl: { open: [], visited: ["https://example.org/a"], pages: [] },
       today: "2026-10-13",
     });
-    expect(e).toEqual({ anbieter: P, seit: "2026-10-13", offen: [{ url: URL_C, score: 99 }], besucht: "" });
+    // die acht Wochen zählen weiter, sonst liefe ein Kandidat, der nie mehr kommt, nicht ab
+    expect(e).toEqual({ anbieter: P, seit: TODAY, offen: [{ url: URL_C, score: 99 }], besucht: "" });
   });
 
   it("gilt acht Wochen; ein gepflegter Anbieter ohne neuen Eintrag verliert ihn", () => {
@@ -533,6 +535,20 @@ describe("Angefangene Erkundung (Plan 0102, E3)", () => {
     const next = (cared: string[], today: string) =>
       nextState(state, { cared, unfinished: [], checked: [], seen: new Map(), today }).erkundung;
     expect([next([], TODAY), next([], "2026-12-01"), next([P], TODAY)]).toEqual([[e], [], []]);
+    // nicht dran, weil der Host schon beendet war: ein Eintrag, der neue
+    const renewed = { ...e, offen: [{ url: URL_C, score: 99 }] };
+    const run = { cared: [], unfinished: [renewed], checked: [], seen: new Map(), today: TODAY };
+    expect(nextState(state, run).erkundung).toEqual([renewed]);
+  });
+});
+
+describe("fitSummary", () => {
+  it("kürzt nur, was GitHub verwürfe, am Zeilenende", () => {
+    expect(fitSummary("- kurz\n")).toBe("- kurz\n");
+    const line = "- robots.txt gesperrt: https://example.org/für/1\n";
+    const md = fitSummary(line.repeat(30_000));
+    expect(Buffer.byteLength(md)).toBeLessThan(1024 * 1024);
+    expect(md).toMatch(/\/für\/1\n\nHier gekürzt, der ganze Bericht steht im Artefakt des Laufs\.\n$/);
   });
 });
 

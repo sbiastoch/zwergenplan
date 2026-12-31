@@ -75,7 +75,7 @@ Kursseiten, die der Nachtlauf über `detail` gelesen hat (die Adressen in `read.
 
 **E3 – Reicht die Zeit nicht, geht es weiter statt von vorn.**
 
-- Der Lauf erkundet zwölf Websites gleichzeitig, jede für sich mit ihrem Abstand, und führt drei Beweise gleichzeitig wie der Nachtlauf. Heute kommt ein Anbieter nach dem anderen. Beweise von Anbietern an derselben Adresse (`neighborIds`) oder mit derselben Website laufen weiter nacheinander, und jeder sieht die bewiesenen Seiten davor. Sonst hingen zwei Anbieter auf derselben Website beide dieselbe Gruppe an.
+- Der Lauf erkundet zwölf Websites gleichzeitig, jede für sich mit ihrem Abstand, und führt drei Beweise gleichzeitig wie der Nachtlauf. Heute kommt ein Anbieter nach dem anderen. Beweise von Anbietern an derselben Adresse (`neighborIds`) oder mit derselben Website laufen weiter nacheinander, und jeder sieht die bewiesenen Seiten davor. Sonst hingen zwei Anbieter auf derselben Website beide dieselbe Gruppe an. Von den zwölf Plätzen bekommen angefangene Websites höchstens sechs, solange andere warten: Sie sind groß und hielten sonst alle auf.
 - Drei Viertel des Zeitbudgets darf erkundet werden, der Rest gehört den Beweisen.
 - Kam der Lauf bei einem Anbieter nicht überall hin, hält `data/discover/<region>.json` unter `erkundung` fest: `anbieter`, `seit`, `offen` (Adresse und Score) und `besucht` (Prüfsummen zu acht Zeichen, in einer Zeile). **`offen` sind die Adressen der Warteschlange und jeder Kandidat, der weder angehängt noch endgültig beurteilt ist**: ohne Beweis, mit Ergebnis `fehler` (rotes G1, Störung) oder bewiesen und nicht committet. Kandidaten stehen vorn. So geht nichts verloren, wenn der Lauf zwischen Fund, Beweis und Commit endet. Gleich danach stehen die Übersichten, die zu Kandidaten führten: Jede Fortsetzung holt sie wieder, denn dort erscheint ein neuer Kurs zuerst.
 - Ist die Website zu Ende gelesen und fehlen nur Beweise, stehen allein diese Kandidaten in `offen`, `besucht` ist leer, und der nächste Lauf liest von vorn. Scheiterte nur ein Beweis (`fehler`), braucht es keinen Eintrag: Solche Seiten ruhen nicht, und der nächste volle Lauf findet sie wieder.
@@ -83,7 +83,7 @@ Kursseiten, die der Nachtlauf über `detail` gelesen hat (die Adressen in `read.
 - Bewiesene Seiten hängt der Lauf immer an, auch bei einem Anbieter, dessen Erkundung noch nicht fertig ist. Sonst bekäme eine große Website nie etwas angehängt.
 - Die Reihenfolge bleibt fair: wer am längsten nicht dran war, zuerst, bei Gleichstand Angefangenes. Der nächste Lauf besucht die Startseiten und dann `offen` samt neuer Links, die nicht unter `besucht` stehen. Das Gedächtnis der Regeln 2 und 3 beginnt leer; das kostet höchstens Abrufe. Ist er fertig, entfällt der Eintrag, und die Woche darauf beginnt von vorn. Von vorn beginnt er auch, wenn `seit` acht Wochen her ist, sonst sähe er auf einer nie endenden Website neue Seiten vorn nicht mehr.
 - `gepflegt` bekommt das Datum, wer im Lauf dran war, auch wenn er nicht fertig wurde: Die Ampel soll zeigen, dass jemand vergessen wird, nicht dass eine Website groß ist. `--katalog` (Stichprobe) beachtet `erkundung` nicht, wie schon die Ruhezeiten.
-- **Wehrt sich der Server, hört der Lauf dort auf.** Nach HTTP 429 sofort. Scheitern fünf Abrufe eines Hosts hintereinander an 403, 5xx, Bot-Schutz, Zeitüberschreitung oder Verbindung, holt er eine Seite noch einmal, die vorher ging. Kommt sie, waren es nur kaputte Links (etwa zur Buchung), und er macht weiter. Kommt auch sie nicht, bekommt der Host in diesem Lauf keine Anfrage der Erkundung mehr. Sein Rest bleibt `offen`, die gescheiterten Seiten ganz hinten, damit der nächste Lauf nicht wieder an ihnen hängen bleibt. Heute hält ihn nur die Grenze von 30 Abrufen auf. Eine einzelne gescheiterte Seite gilt als besucht, bis die Suche von vorn beginnt.
+- **Wehrt sich der Server, hört der Lauf dort auf.** Nach HTTP 429 sofort. Scheitern fünf Abrufe eines Hosts hintereinander an 403, 5xx, Bot-Schutz, Zeitüberschreitung oder Verbindung, holt er eine Seite noch einmal, die vorher ging. Kommt sie, waren es nur kaputte Links (etwa zur Buchung), und er macht weiter. Kommt auch sie nicht, bekommt der Host in diesem Lauf keine Anfrage der Erkundung mehr. Sein Rest bleibt `offen`, die gescheiterten Seiten ganz hinten, damit der nächste Lauf nicht wieder an ihnen hängen bleibt. Heute hält ihn nur die Grenze von 30 Abrufen auf. Eine einzelne gescheiterte Seite gilt als besucht, bis die Suche von vorn beginnt. Die Sperre gilt im ganzen Lauf und für alle Anbieter auf diesem Host, auch für Anfragen, die schon warten. Wer deshalb keine einzige Anfrage bekam, gilt nicht als gepflegt und ist im nächsten Lauf zuerst dran. Eine tote zweite Fassung der Adresse (`www.`, `http:`) ist kein Grund, die Website zu beenden: Ihre Links zählen wie jeder gescheiterte Abruf.
 - Größe: 5.000 besuchte Seiten sind 40 kB, 1.000 offene 100 kB. Der Zustand geht nicht auf die Website. Die Adressen sind öffentliche Webseiten.
 - HTML und Links einer Seite werden nach dem Lesen verworfen, wenn sie weder Terminsignal hat noch im Katalog steht; sonst wächst der Speicher mit der Website.
 
@@ -96,7 +96,7 @@ Kursseiten, die der Nachtlauf über `detail` gelesen hat (die Adressen in `read.
 
 **E5 – Anhängen ohne Höchstzahl.** Die drei Zahlen aus G3 entfallen, auch in `discover-publish`, ebenso `MAX_COMMITS` und `PFLEGE_BRAKES`: Jeder Kandidat bekommt genau einen Beweis mit begrenzten Aufrufen, eine Schleife kann es nicht geben, und das Zeitbudget beendet den Lauf. Was bleibt: Der Aufnahme-Richter prüft jedes Angebot zweimal, im Beweis und in der ersten Nacht, beim Zweifel mit der zweiten Instanz; dazu Nachprüfung und Notbremse (ADR 0062), G1, G2 und die Pfadprüfung. Bis zum 31.12. war von 34 so aufgenommenen Angeboten keines falsch.
 
-- Angehängt und committet wird am Ende, ein Anbieter nach dem anderen: G1 läuft als eigener Prozess und hielte sonst alle Erkundungen an. Dafür sind nach dem Zeitbudget 45 Minuten vorgesehen (gemessen 7 bis 11 s je Anbieter); was nicht hineinpasst, bleibt `offen`, denn läuft der Job in sein Zeitlimit, ist der ganze Lauf weg. Scheitert G1 bei einem Anbieter, zählt auch nicht, was gegen seine Seiten als `deckungsgleich` beurteilt wurde. Auch wenn das Modell den Lauf abbricht, wird committet, was bewiesen ist.
+- Angehängt und committet wird am Ende, ein Anbieter nach dem anderen: G1 läuft als eigener Prozess und hielte sonst alle Erkundungen an. Dafür sind nach dem Zeitbudget 45 Minuten vorgesehen (gemessen 7 bis 11 s je Anbieter); was nicht hineinpasst, bleibt `offen`, denn läuft der Job in sein Zeitlimit, ist der ganze Lauf weg. Ist G1 bei mehreren Seiten eines Anbieters rot, halbiert der Lauf, bis die falsche Seite allein ist; die übrigen kommen hinein. Scheitert G1 bei einem Anbieter ganz, zählt auch nicht, was gegen seine Seiten als `deckungsgleich` beurteilt wurde. Auch wenn das Modell den Lauf abbricht, wird committet, was bewiesen ist.
 - Im Nachtlauf kommen Anbieter mit einer noch nie gelesenen `auto`-Seite zuletzt dran. Reißt eine Bremse, warten diese Anbieter und nicht alle übrigen.
 - Endet die Pflege am Nutzungsfenster des Modells (`limit`), ist die Ampel wie bei `zeit` grün, solange jeder in den letzten 21 Tagen dran war.
 - `ADMISSION_BRAKES` und `APPEAL_BRAKES` steigen auf 300 und 200 Aufrufe, ihre Tokengrenze auf je 30 Mio. (heute 6), `MAX_RECHECKS` entfällt. Das Zeitbudget und die Reihenfolge (Neues vor Nachprüfungen) begrenzen beide schon.
@@ -188,20 +188,20 @@ Je Stufe ein Commit oder mehrere, jeder mit grünem `pnpm verify`; je Stufe `/ar
 | famalie-fuerth-familienzentrum | 42 | 3 | 3 Min. |
 | institut-zukunftsmusik-evi-reich | 49 | 5 | 6 Min. |
 | geburtshaus-apfelbaum | 94 | 5 | 5 Min. |
-| post-sv-nuernberg | 115 | 14 | läuft nach 28 Min., 604 offen |
 | fbs-nuernberg | 116 | 10 | 4 Min. |
 | cvjm-gostenhof-miniclub | 128 | 40 | 7 Min. |
-| feg-nuernberg-eltern-kind-kreis | 186 | 1 | läuft nach 28 Min., 238 offen |
-| dsc-oldenburg-e-v | 212 | 0 | läuft nach 28 Min., 709 offen |
 | martha-maria-st-theresien | 235 | 13 | 5 Min. |
-| sternenhaus-kuf | 298 | 4 | läuft nach 28 Min., 176 offen |
 | dance-maxx-nuernberg | 325 | 18 | 13 Min. |
-| kinderschutzbund-duesseldorf | 390 | 217 | läuft nach 28 Min., 489 offen |
-| vhs-fuerth | 424 | 8 | läuft nach 28 Min., 354 offen |
-| baeder-potsdam | 737 | 20 | läuft nach 28 Min., 312 offen |
-| asg-bildungsforum | 773 | 219 | läuft nach 28 Min., 1914 offen |
-| efa-duesseldorf | 1114 | 230 | läuft nach 28 Min., 1978 offen |
-| stadtteiltreff-kreyenbrueck-gemeinwesenarbeit | 1149 | 23 | läuft nach 28 Min., 1486 offen |
+| feg-nuernberg-eltern-kind-kreis | 537 | 4 | 65 Min. |
+| sternenhaus-kuf | 729 | 14 | 73 Min. |
+| kinderschutzbund-duesseldorf | 898 | 303 | 39 Min. |
+| baeder-potsdam | 1.066 | 26 | 41 Min. |
+| post-sv-nuernberg | 303 | 16 | läuft nach 73 Min., 1.231 offen |
+| dsc-oldenburg-e-v | 955 | 1 | läuft nach 73 Min., 130 offen |
+| vhs-fuerth | 1.136 | 9 | läuft nach 73 Min., 392 offen |
+| stadtteiltreff-kreyenbrueck-gemeinwesenarbeit | 2.826 | 35 | läuft nach 73 Min., 1.453 offen |
+| asg-bildungsforum | 4.630 | 808 | läuft nach 73 Min., 2.154 offen |
+| efa-duesseldorf | 5.350 | 572 | läuft nach 73 Min., 472 offen |
 
 Fertig heißt, die Suche endete von selbst. „läuft“ sind Websites einer ganzen Stadt, eines Großvereins oder einer Volkshochschule; dafür gibt es E3.
 
