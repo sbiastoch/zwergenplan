@@ -640,10 +640,14 @@ describe("Folgeseiten einer Liste (Plan 0073, E2)", () => {
     it("scheitert schon das Öffnen, kostet das nur die Folgeseiten, und zu ist sie trotzdem", async () => {
       const wall = { ...shown(), body: "<html><head><title>Just a moment...</title></head><body></body></html>" };
       const empty = { ...shown(), body: "<html><body>Lädt</body></html>" };
-      for (const page of [wall, empty]) {
+      for (const [page, reason] of [
+        [wall, "Bot-Schutz"],
+        [empty, "Seite ohne Text im Browser"],
+      ] as const) {
         const { log, session } = pressing([], () => page);
         const { unit } = await run(listed, { session });
-        expect([unit?.status, unit?.ended?.pages, unit?.ended?.end]).toEqual(["ok", 1, "ohne-weg"]);
+        expect(unit).toMatchObject({ status: "ok", ended: { pages: 1, end: "ohne-weg" } });
+        expect(unit?.ended?.reason).toContain(reason);
         expect(log.at(-1)).toBe("close");
       }
       const broken = { open: () => Promise.reject(new Error("Chromium fehlt")) };

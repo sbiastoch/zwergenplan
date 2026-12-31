@@ -69,9 +69,9 @@ Bleibt ein Blätterlink oder Knopf übrig, dem der Lauf nicht folgen kann, endet
 2. `weiter`: „Nächste Seite“, „Eine Seite weiter springen“, oder in einer Blätterleiste ein Pfeil,
 3. `mehr`: die Beschriftungen zum Nachladen aus E1.
 
-- `bar` kennzeichnet die Leiste: bei `zahl` und `weiter` der äußerste Vorfahr (oder das Element selbst), der auf `PAGER` passt (auch ihre Einträge heißen oft „page-item“), als laufende Nummer unter allen solchen der Seite; zwei gleich gebaute Leisten haben so getrennte Zähler, und Zahl und Pfeil einer Leiste einen gemeinsamen. „Nächste Seite“ außerhalb einer Leiste ist eine eigene. Bei `mehr` ist es die Beschriftung.
+- `bar` kennzeichnet die Leiste: bei `zahl` und `weiter` der äußerste Vorfahr (oder das Element selbst), der auf `PAGER` passt (auch ihre Einträge heißen oft „page-item“). Zwei gleich gebaute Leisten haben getrennte Zähler, Zahl und Pfeil einer Leiste einen gemeinsamen. Der Browser gibt jedem Element um einen Knopf einen bleibenden Namen (`data-zp-key`): Verschwindet die obere Leiste, behält die untere so ihren Stand. Baut das Skript die Leiste neu, ist es die, die gerade verschwand, zuerst eine gleich gebaute (`id` und Klasse). Verschwinden mehr, als wiederkommen, endet die Liste `ohne-weg`. „Nächste Seite“ außerhalb einer Leiste ist eine eigene. Bei `mehr` ist es die Beschriftung.
 - **Gleich beschriftete Knöpfe** („Mehr anzeigen“ auf 40 Karten) bilden eine Gruppe und kommen der Reihe nach dran, einzelne Knöpfe vor Gruppen. Bewirkt einer nichts, ist der nächste dran. Bringen zwei Klicks hintereinander keine neue Zeile mit Tag oder Uhrzeit, ist dieser Knopf fertig, wie zwei Seiten ohne Neues eine Liste beenden. Steht er danach noch da, führte er eine von mehreren Listen weiter, und der nächste ist dran. Verschwand er, war es einer je Karte: Die Gruppe ist fertig, und der Bericht nennt, wie viele ungedrückt blieben (`ohne-weg`).
-- Ein `a` mit einem http(s)-Ziel, das ohne Fragment von der offenen Seite abweicht (`leavesPage`), kommt nur in Frage, wenn `nextPage` ihm folgen würde. `href="#"` und `href="javascript:…"` sind Knöpfe. Was es ablehnt, gehört nicht zur Liste (`musication-musikgarten`).
+- Ein `a` mit einem http(s)-Ziel, das ohne Fragment von der offenen Seite abweicht (`leavesPage`), kommt nur in Frage, wenn `nextPage` ihm folgen würde. `href="#"` und `href="javascript:…"` sind Knöpfe. Was es ablehnt, gehört nicht zur Liste (`musication-musikgarten`). Steht am Ende noch ein „Nächste Seite“ da, das hinausführt, heißt die Liste wie bisher `ohne-weg` (`leadsAway`).
 - Nicht in Frage kommt: Unsichtbares (ohne `data-zp`; damit auch das Cookie-Fenster); `disabled` in allen drei Formen (Attribut, `aria-disabled`, Klasse); ein Knopf, der ein Formular absendet (`type=submit` oder ein `button` ohne `type` in einem `form`), außer in einer Blätterleiste und mit `method=get`.
 - Gedrückt wird im DOM (`element.click()` auf `[data-zp="<ref>"]`), denn ein Cookie-Hinweis darüber finge einen Mausklick ab. Der Lauf stimmt nichts zu und lehnt nichts ab.
 
@@ -81,16 +81,19 @@ Vor jedem Markieren entfernt der Browser alte `data-zp`. Sichtbar ist, was `chec
 
 Ist kein Knopf sichtbar, bleibt es bei `ohne-weg` mit dem Grund „Knopf nicht sichtbar“: eine Zeile im Bericht wie heute, ohne Meldung an den Wächter. Hatte die Liste gestern mehr Seiten, schützt genau dieses Ende den Bestand 14 Nächte (`nightOf`, `lib/kept.ts`).
 
-**E4 – Wann ein Klick fertig ist und was ein Fehler ist (Stufe 2).** Fertig ist er, wenn die Anfragen vom Klick (`xhr`, `fetch`, Dokument; begonnen nach dem Klick) beantwortet sind und die Textlänge zwei Takte gleich bleibt (`SETTLE_TICK_MS`), spätestens nach `SETTLE_TIMEOUT_MS`. Verglichen wird der Text, den auch das Modell bekäme (`programmeText`).
+**E4 – Wann ein Klick fertig ist und was ein Fehler ist (Stufe 2, neu gefasst nach dem Architektur-Review).** Gedrückt wird der Knopf, wie er in diesem Augenblick dasteht: Beim Warten auf den Host baut sich manche Seite neu auf. Ist er weg, ist das eine Störung und kein Ende. Fertig ist der Klick, wenn die Anfragen vom Klick (`xhr`, `fetch`, Dokument; begonnen nach dem Klick) beantwortet sind und die Textlänge zwei Takte gleich bleibt (`SETTLE_TICK_MS`), spätestens nach `SETTLE_TIMEOUT_MS`. Verglichen wird der Text, den auch das Modell bekäme (`programmeText`).
 
-- Anderer Text, und mindestens eine Anfrage vom Klick ist beantwortet (HTTP unter 400) oder der Klick brauchte keine: ein neuer Stand; ob er etwas taugt, entscheiden die Prüfungen in `followList`. Was nebenbei hängt, scheitert oder gesperrt ist, zählt nicht. Der Lauf merkt sich Host und Pfad (Ziffern gleichgesetzt) der Stellen, die bei jedem erfolgreichen Klick antworteten, als Quelle der Liste, und was sonst dabei lief, als Nebengeräusch. Zeilen, in denen nur eine Rechenzeit oder Uhr läuft (`PAGE_NOISE`), sind kein anderer Text.
-- Derselbe Text, oder anderer ohne eine beantwortete Anfrage („Fehler beim Laden“, „Lädt …“): Ist eine Anfrage vom Klick gesperrt, heißt es `gesperrt`, ist eine gescheitert (auch HTTP ab 400) oder offen, `gestoert`, sonst ist die Leiste zu Ende. Nebengeräusche zählen dafür nicht, sonst machte eine Statistik im Hintergrund aus dem letzten Klick eine Störung; eine Anfrage an eine neue Stelle zählt, denn vielleicht wechselt die Liste ihre Quelle. Fragt eine Seite dauernd nach, ist immer etwas offen: Gestört ist nur, wenn von einer Stelle gar keine Antwort kam.
+- **Welche Anfrage die Liste ist, sagt keine Website.** Der Lauf beurteilt deshalb jede für sich (`requestLog` in `lib/turn-requests.ts`, rein). Zwei Anfragen gehen an dieselbe Stelle, wenn Methode, Host, Pfad und Namen der Felder gleich sind (Ziffern gleichgesetzt), dazu Worte wie `action=mehr_laden`: So sind „mehr laden“ und ein Zähler zwei Stellen, auch wenn beide `admin-ajax.php` heißen. Ohne Antwort ist eine, die gesperrt, gescheitert (auch HTTP ab 400), abgebrochen oder offen ist und der keine spätere Antwort derselben Stelle folgte.
+- **Brachte der Klick Neues** (eine Zeile mit Tag oder Uhrzeit oder fünf neue Zeilen, `bringsMore`), ist es ein neuer Stand. Gestört ist er nur, wenn eine Stelle scheiterte, die schon einmal lieferte. Was sonst fehlte, etwa eine gesperrte Statistik, ist ab jetzt Nebengeräusch, außer es lieferte schon einmal.
+- **Brachte er nichts Neues und blieb eine Stelle ohne Antwort, die kein Nebengeräusch ist,** heißt es `gesperrt` oder `gestoert`, auch wenn die Seite jetzt anders aussieht („Fehler beim Laden“) und ein Zähler antwortete. Sonst gilt anderer Text als neuer Stand und derselbe als Ende der Leiste. Zeilen, in denen nur eine Rechenzeit oder Uhr läuft (`PAGE_NOISE`), sind kein anderer Text.
+- **Dauerndes Nachfragen:** Fragt eine Seite zwischen zwei Klicks dreimal genau dasselbe, zählt diese Stelle nicht, sonst wäre immer etwas offen.
+- **Scheitert das Dokument, das ein Klick lädt,** ist das eine Störung, auch wenn die Fehlerseite selbst etwas nachlädt.
 - **Vor dem ersten erfolgreichen Klick heißt jeder Fehler `ohne-weg` mit Grund,** auch einer beim Öffnen. Waren es gestern mehr Seiten, macht `nightOf` daraus von selbst eine Störung mit 14 Nächten; war es nie anders, meldete `gestoert` sonst jede Nacht an den Wächter.
 - Führt der Klick auf ein anderes Dokument: Ist es dieselbe Liste (`isListPage`), zählt es als neuer Stand, sonst ist die Leiste zu Ende; der Lauf geht zurück (`goBack`), und gelingt das nicht, endet er mit dem Gelesenen und `ohne-weg`. Neue Fenster lässt er nicht laden.
 
 **E5 – Regeln anderer gelten auch für den Klick (Stufe 2).** `open` und jeder Klick belegen den Platz des Hosts beim Taktgeber (`withHostSlot`); ein `Crawl-delay` wird damit abgewartet. Zwischen zwei Klicks liegen durch das Abwarten mindestens zwei Sekunden. Reicht die Zeit des Laufs nicht, wirft er `LateError`, die Liste gilt als `gestoert`. Der Kontext von `open` sperrt Service Worker (`serviceWorkers: "block"`), und nach dem Öffnen prüft `context.route` jede `xhr`-, `fetch`- und Dokumentanfrage vorher gegen `robots.txt` ihres Hosts (`checkPageUrl`). Gesperrtes bricht er ab (`abort("aborted")`, sonst ersetzt Chromium die Seite durch eine Fehlerseite), ebenso jede Dokumentanfrage, die kein `GET` ist, denn so sendet ein Skript ein Formular ab. Das Ziel einer Weiterleitung sieht `route` nicht; wo das Dokument landet, prüft `checkLanding` wie bisher. Liegt die Quelle auf einem anderen Host mit `Crawl-delay`, belegt der nächste Klick auch dessen Platz. Beim ersten Laden bleibt es wie bisher (Plan 0048, S3).
 
-**E6 – Beim Anhängen kommt nur das Neue dazu (Stufe 2).** Der eine Knopf ersetzt die Seite, der andere hängt an; dann steht in jedem Stand alles davor noch einmal, und 34 Stände hintereinander wären der Text im Quadrat. `addedPart(before, after)` (`lib/turn-targets.ts`, rein) stellt das fest: Gemeinsamer Anfang und gemeinsames Ende, Zeile für Zeile und wörtlich, decken zusammen den ganzen vorigen Stand. Zeilen, die allein aus einem Zähler („20 von 48 Angeboten“), einer Beschriftung aus E3 („Weitere Termine laden“, „Weniger anzeigen“) oder einem Ladehinweis bestehen, zählen beim Vergleich nicht, denn der Knopf verschwindet am Ende. Dann ist der neue Stand das Stück dazwischen, plus `ENTRY` Zeilen davor und dahinter: Beginnt der neue Kurs wie der Abschnitt hinter der Liste, fehlte ihm sonst der Titel. In jedem anderen Fall gilt der ganze Stand.
+**E6 – Beim Anhängen kommt nur das Neue dazu (Stufe 2).** Der eine Knopf ersetzt die Seite, der andere hängt an; dann steht in jedem Stand alles davor noch einmal, und 34 Stände hintereinander wären der Text im Quadrat. `addedPart(before, after)` (`lib/turn-targets.ts`, rein) stellt das fest: Gemeinsamer Anfang und gemeinsames Ende, Zeile für Zeile und wörtlich, decken zusammen den ganzen vorigen Stand. Zeilen, die allein aus einem Zähler („20 von 48 Angeboten“, nicht aber „02/2027“ oder „3 von 8 Plätzen“), einer Beschriftung aus E3 („Weitere Termine laden“, „Weniger anzeigen“) oder einem Ladehinweis bestehen, zählen beim Vergleich nicht, denn der Knopf verschwindet am Ende. Dann ist der neue Stand das Stück dazwischen, plus `ENTRY` Zeilen davor und dahinter: Beginnt der neue Kurs wie der Abschnitt hinter der Liste, fehlte ihm sonst der Titel. In jedem anderen Fall gilt der ganze Stand.
 
 - `before` ist immer der vorige Stand **des Browsers**, beim ersten Klick der geöffnete.
 - Weggelassen wird also nur, was wörtlich in einem Stand steht, der schon im Text ist. Kein gelesener Stand wird verworfen (ADR 0063, Punkt 7), und die erste Seite steht wörtlich da wie bisher.
@@ -119,7 +122,7 @@ Ist kein Knopf sichtbar, bleibt es bei `ohne-weg` mit dem Grund „Knopf nicht s
 
 **Stufe 1:** `scripts/pipeline/lib/next-page.ts`, `scripts/pipeline/lib/list-pages.ts`, `scripts/pipeline/lib/fetch.ts` (`isRendered`), `scripts/pipeline/io/fetch-inputs.ts`, Tests daneben, Doku.
 
-**Stufe 2:** dieselben, dazu neu `scripts/pipeline/lib/turn-targets.ts` (welcher Knopf, was ist neu), `scripts/pipeline/io/browser.ts`, neu `scripts/pipeline/io/browser-turn.ts` (offene Seite: markieren, drücken, abwarten, prüfen; die Seite beschreibt es mit einer eigenen schmalen Schnittstelle, Playwright importiert weiter nur `browser.ts`), `scripts/pipeline/lib/normalize.ts` (Epoche 8), `vitest.config.ts`, neu `vitest.browser.config.ts`, `package.json`, `.github/workflows/ci.yml`, `scripts/lib/e2e-map.ts` (`NO_E2E`), `CLAUDE.md`.
+**Stufe 2:** dieselben, dazu neu `scripts/pipeline/lib/turn-targets.ts` (welcher Knopf, was ist neu) und `scripts/pipeline/lib/turn-requests.ts` (was die Seite nach einem Klick anfragt), `scripts/pipeline/io/browser.ts`, neu `scripts/pipeline/io/browser-turn.ts` (offene Seite: markieren, drücken, abwarten, prüfen; die Seite beschreibt es mit einer eigenen schmalen Schnittstelle, Playwright importiert weiter nur `browser.ts`), `scripts/pipeline/lib/normalize.ts` (Epoche 8), `vitest.config.ts`, neu `vitest.browser.config.ts`, `package.json`, `.github/workflows/ci.yml`, `scripts/lib/e2e-map.ts` (`NO_E2E`), `CLAUDE.md`.
 
 ## Tests
 
@@ -136,7 +139,8 @@ Ist kein Knopf sichtbar, bleibt es bei `ohne-weg` mit dem Grund „Knopf nicht s
 6. `list-pages.test.ts`: drei Seiten per Knopf; Anhängen über vier Stände: **der Text** enthält jeden Kurs genau einmal; die Miniclub-Reihe per Knopf: der Text enthält alle fünf; geöffneter Stand mit mehr Einträgen als der einfache Abruf, mit und ohne sichtbaren Knopf; oben ein endloser Kalender, darunter eine Liste: Beide werden gelesen; Störung und Sperre in der Mitte behalten das Gelesene; `maxPages` zählt Klicks; ohne `turn` wie bisher.
 7. `browser-turn.browser.test.ts` (E9): ersetzen, anhängen, zwei Leisten nacheinander, erster Knopf wirkungslos und zweiter richtig, Knopf unter einem Cookie-Hinweis, unsichtbarer Knopf, 40 Karten mit „Mehr anzeigen“, langsame Antwort, HTTP 500 mit Fehlermeldung im Text, Sperrseite nach dem Klick, gesperrte Adresse der Liste, gesperrte Statistik neben erfolgreicher Liste, dauerndes Nachfragen im Hintergrund, Leiste, die im Kreis läuft, Link, der erst nach dem Klick erscheint, Sprung auf ein fremdes Dokument, neues Fenster, Seite, die nie antwortet, Absende-Knopf wird nie gedrückt und `javascript:`-Absenden abgebrochen (der Server zählt POST).
 8. `fetch-inputs.test.ts` mit eingesetzter Sitzung (`opts.session`, nur für Tests): `more` öffnet genau einmal, die Seite, auf der es steht; schließt auch bei einem Fehler; ein gescheiterter Browserstart lässt die übrigen Anbieter unberührt; Sperrseite beim Öffnen ist `gestoert`; `turnsLists: false` und Beilagen öffnen nie; `queue` bekommt `open` und `turn`.
-9. `kept.test.ts`: gestern fünf Stände, heute „Knopf nicht sichtbar“: Der Bestand bleibt 14 Nächte.
+9. `turn-requests.test.ts` und `browser-turn.test.ts` (nachgebaute Seite): jede Verbindung von Antwort und Ausfall, etwa eine Liste, die neben einem antwortenden Zähler scheitert, eine, die erst beim zweiten Klick vom Server kommt, zwei Quellen an derselben Adresse, eine Fehlerseite, die etwas nachlädt, der Weg zurück, der Abstand eines zweiten Hosts, eine verschwundene Leiste.
+10. `kept.test.ts`: gestern fünf Stände, heute „Knopf nicht sichtbar“: Der Bestand bleibt 14 Nächte.
 
 Je Stufe jede Schutzregel einmal ausgebaut: Ein Test wird rot. E2E: Stufe 1 löst keine aus; Stufe 2 ändert `package.json` und `.github/`, also `pnpm e2e:local --affected`.
 
@@ -146,11 +150,35 @@ Je Stufe jede Schutzregel einmal ausgebaut: Ein Test wird rot. E2E: Stufe 1 lös
 - **Stufe 1:** ChurchDesk 35 Seiten bis 30.12.2027; Olantis ohne Zeile im Bericht. Schattenlauf Linksrheinisch: Die Eltern-Kind-Gruppen reichen bis Dezember, keine ID mit künftigem Termin geht verloren.
 - **Stufe 2:** Babyfit 48 Kurse; AGB bis 20.12.2027; Kunsthalle 4 Stände; Gostenhof bis 1.12.2027; EFG bis 18.3.2027; Oldenburg zweimal bis zum letzten Eintrag. Schattenlauf der betroffenen Anbieter: keine verlorene ID, Babyfit bekommt die fehlenden Kurse (ohne Wiefelstede, siehe `hint` im Katalog), „griffbereitMINI“ reicht bis Dezember. Dauer des Abrufs vorher und nachher; erwartet sind einige Minuten mehr, nebenläufig zu den übrigen Hosts.
 
+## Ergebnis (2026-12-31)
+
+**Stufe 1.** Auf 269 gespeicherten Seiten ändern sich nur die sechs erwarteten. Schattenlauf Linksrheinisch: 35 ChurchDesk-Seiten bis 28.12.2027, alle drei Angebote behalten ihre ID. Ihre Termine sind dieselben wie vorher, aber jetzt von der Seite belegt statt aus „wöchentlich“ erschlossen.
+
+**Stufe 2, Abruf ohne Modell** (neun Anbieter, 1 Min. 48 s):
+
+| Anbieter | Gelesen | Ende |
+|---|---|---|
+| Babyfit | 3 Stände | `ende` |
+| Die AGB | 5 Seiten bis 20.12.2027 | `ende` |
+| Kunsthalle Nürnberg | 3 Stände | `unklar`: Der vierte sagt „Keine Veranstaltungen gefunden“ |
+| Nachbarschaftshaus Gostenhof | 2 Seiten bis 1.12.2027 | `ende` |
+| EFG Oldenburg | 1 | `ende`: Der Knopf klappt nur auf, was schon im HTML steht |
+| Kreyenbrück (zwei Listen) | 1 | `ohne-weg`: Die robots.txt von oldenburg.de sperrt Adressen mit `cHash`, und das gilt |
+| Staatstheater, Kunstpalast, Miniclub Buchenbühl | 1 | `ohne-weg` wie bisher |
+
+**Schattenlauf mit Modell, Oldenburg:** Babyfit bekommt 26 Kurse dazu und verliert keinen. Zeile für Zeile gezählt: 48 Kurse auf der Seite, 6 davon in Wiefelstede (laut `hint` weggelassen), die übrigen 42 stehen mit dem richtigen ersten Tag in den Daten. EFG unverändert.
+
 ## Schritte
 
 1. Stufe 1 mit Tests 1 bis 3, Prüfung, `pnpm verify`, mit Plan 0102, Stufe 2, nach `main`.
 2. Stufe 2: E3 und E6 rein mit Tests 4, 5, 6 und 9, dann E2, E4, E5 mit Tests 7 und 8, E9.
 3. Prüfung, `pnpm verify`, `pnpm test:browser`, `pnpm e2e:local --affected`, `/arch-review`, Schattenlauf, nach `main`; nach dem nächsten Nachtlauf Babyfit, AGB und Linksrheinisch in der App prüfen.
+
+## Architektur-Review der Stufe 2 (2026-12-31) – 1 Blocker, 7 Major, 10 Minor, eingearbeitet
+
+- **B1, M1, M2** (eine gemeinsame Ursache: Der Lauf riet, welche Anfrage die Liste ist): E4 neu gefasst, `lib/turn-requests.ts`. Vorher galt eine Liste als ganz gelesen, wenn mitten darin eine Seite scheiterte und daneben ein Zähler antwortete.
+- **M3** (Klick ins Leere): Der Knopf wird unmittelbar vor dem Klick neu gesucht. **M4** (Seite hängt schon beim Laden): Jeder Aufruf hat ein Zeitlimit, auch bei `render: browser`. **M5** (Leisten rücken nach): bleibende Namen. **M6** (Fehlerseite nach einem Link): Störung. **M7:** `browser-turn.test.ts`.
+- **Minor:** alle zehn. „Nächste Seite“ mit der Zahl im Pfad; Monate, Altersangaben und Plätze sind keine Zähler; Anfragen vor dem Beobachten zählen nicht; eine unlesbare robots.txt ist keine Sperre; gezählt wird bei Störungen wie sonst; `button form="…"`; Zahlen in der Beschriftung; Kursseiten aller Stände; eigener Pfad im Test für den Platz; Doku.
 
 ## Risiken
 

@@ -8,16 +8,9 @@
 import { type Browser, type BrowserContext, chromium, type Page, type Request, type Route } from "@playwright/test";
 import { RESOLVE_PREFIX } from "../lib/fetch.ts";
 import type { FetchedPage } from "../lib/html-extract.ts";
-import { MARK } from "../lib/turn-targets.ts";
-import {
-  type LivePage,
-  SETTLE_TICK_MS,
-  SETTLE_TIMEOUT_MS,
-  type SeenRequest,
-  type Turned,
-  turner,
-  withoutMarks,
-} from "./browser-turn.ts";
+import type { SeenRequest } from "../lib/turn-requests.ts";
+import { KEY, MARK } from "../lib/turn-targets.ts";
+import { type LivePage, SETTLE_TICK_MS, SETTLE_TIMEOUT_MS, type Turned, turner, withoutMarks } from "./browser-turn.ts";
 import { BOT_UA, checkPageUrl, RobotsError, refuseServerError, resolvePageUrl, withHostSlot } from "./http.ts";
 import { LateError } from "./robots.ts";
 
@@ -77,14 +70,20 @@ interface BrowserDeps {
   check: (url: string) => Promise<unknown>;
 }
 
-/** Nummeriert, was man sieht und drücken kann; läuft in der Seite */
-function mark(name: string): void {
+/**
+ * Nummeriert, was man sieht und drücken kann, und gibt allem darum herum einen Namen, der bleibt; läuft in der Seite.
+ * `prefix` ist bei jedem Aufruf ein anderer: So trägt nach einem Wechsel des Dokuments nichts einen alten Namen.
+ */
+function mark({ name, key, prefix }: { name: string; key: string; prefix: number }): void {
   for (const el of document.querySelectorAll(`[${name}]`)) el.removeAttribute(name);
-  let n = 0;
+  let [n, keys] = [0, 0];
   for (const el of document.querySelectorAll("a, button, [role=button]")) {
     const { width, height } = el.getBoundingClientRect();
     const isSeen = width * height > 0 && el.checkVisibility({ visibilityProperty: true, opacityProperty: true });
-    if (isSeen) el.setAttribute(name, String(n++));
+    if (!isSeen) continue;
+    el.setAttribute(name, String(n++));
+    for (let at: Element | null = el; at && !at.hasAttribute(key); at = at.parentElement)
+      at.setAttribute(key, `${prefix}-${keys++}`);
   }
 }
 
@@ -113,36 +112,47 @@ async function watchRequests(
     const known = byRequest.get(r);
     if (known) return known;
     const isMove = r.isNavigationRequest() && r.frame() === page.mainFrame();
-    const entry: SeenRequest = { url: r.url(), isMove, state: "offen" };
+    const body = r.postData();
+    const entry: SeenRequest = { url: r.url(), method: r.method(), ...(body ? { body } : {}), isMove, state: "offen" };
     byRequest.set(r, entry);
     seen.push(entry);
     return entry;
   };
+  const end = (entry: SeenRequest, state: SeenRequest["state"], reason?: string) =>
+    Object.assign(entry, { state, endedAt: seen.length, ...(reason ? { reason } : {}) });
   context.on("request", entryOf);
+  // Was vor dem Beobachten begann, gehört zum Laden der Seite und zu keinem Klick
   context.on("requestfinished", async (r) => {
-    const entry = entryOf(r);
-    if (!entry) return;
     const status = (await r.response().catch(() => null))?.status() ?? 0;
-    Object.assign(entry, status < 400 ? { state: "beantwortet" } : { state: "gescheitert", reason: `HTTP ${status}` });
+    const entry = byRequest.get(r);
+    if (!entry) return;
+    if (status < 400) end(entry, "beantwortet");
+    else end(entry, "gescheitert", `HTTP ${status}`);
   });
   context.on("requestfailed", (r) => {
-    const entry = entryOf(r);
-    if (entry && entry.state === "offen")
-      Object.assign(entry, { state: "gescheitert", reason: r.failure()?.errorText ?? "Anfrage gescheitert" });
+    const entry = byRequest.get(r);
+    if (entry?.state !== "offen") return;
+    const reason = r.failure()?.errorText ?? "Anfrage gescheitert";
+    end(entry, reason === "net::ERR_ABORTED" ? "abgebrochen" : "gescheitert", reason);
   });
   context.on("page", (other) => void other.close().catch(() => undefined));
   const guard = async (route: Route) => {
     const r = route.request();
     if (!isOurs(r)) return route.abort("aborted").catch(() => undefined);
     const entry = entryOf(r);
-    try {
-      if (entry && r.resourceType() === "document" && r.method() !== "GET")
-        throw new Error("Der Knopf sendet ein Formular ab");
-      if (entry) await check(r.url());
-    } catch (e) {
-      if (entry) Object.assign(entry, { state: "gesperrt", reason: e instanceof Error ? e.message : String(e) });
+    const refuse = (state: "gesperrt" | "gescheitert", reason: string) => {
+      if (entry) end(entry, state, reason);
       // `aborted`, sonst zeigte Chromium statt der Seite einen Fehler
       return route.abort("aborted").catch(() => undefined);
+    };
+    if (entry && r.resourceType() === "document" && r.method() !== "GET")
+      return refuse("gesperrt", "Der Knopf sendet ein Formular ab");
+    try {
+      if (entry) await check(r.url());
+    } catch (e) {
+      // War nur die robots.txt gerade nicht zu lesen, ist nichts gesperrt
+      const isBanned = e instanceof RobotsError && e.klasse === "gesperrt";
+      return refuse(isBanned ? "gesperrt" : "gescheitert", e instanceof Error ? e.message : String(e));
     }
     return route.continue().catch(() => undefined);
   };
@@ -150,35 +160,52 @@ async function watchRequests(
   return seen;
 }
 
-function livePage(page: Page, context: BrowserContext, requests: readonly SeenRequest[]): LivePage {
-  const within = async <T>(call: Promise<T>): Promise<T> => {
-    let timer: NodeJS.Timeout | undefined;
-    const late = new Promise<never>((_, reject) => {
-      timer = setTimeout(() => {
-        // Erst schließen, sonst bliebe der Aufruf hängen und mit ihm der Platz des Hosts
-        void context.close().catch(() => undefined);
-        reject(new Error("Die Seite antwortet nicht mehr"));
-      }, PAGE_CALL_MS);
-    });
-    call.catch(() => undefined);
-    return Promise.race([call, late]).finally(() => clearTimeout(timer));
-  };
+/** Wartet auf die Seite, höchstens `PAGE_CALL_MS` */
+async function within<T>(page: Page, call: Promise<T>): Promise<T> {
+  let timer: NodeJS.Timeout | undefined;
+  const late = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => {
+      // Erst schließen, sonst bliebe der Aufruf hängen und mit ihm der Platz des Hosts
+      void page
+        .context()
+        .close()
+        .catch(() => undefined);
+      reject(new Error("Die Seite antwortet nicht mehr"));
+    }, PAGE_CALL_MS);
+  });
+  call.catch(() => undefined);
+  return Promise.race([call, late]).finally(() => clearTimeout(timer));
+}
+
+function livePage(page: Page, requests: readonly SeenRequest[]): LivePage {
+  let calls = 0;
   return {
     url: () => page.url(),
     async marked() {
-      await within(page.waitForLoadState("domcontentloaded"));
-      await within(page.evaluate(mark, MARK));
-      return within(page.content());
+      await within(page, page.waitForLoadState("domcontentloaded"));
+      await within(page, page.evaluate(mark, { name: MARK, key: KEY, prefix: calls++ }));
+      return within(page, page.content());
     },
     async press(ref) {
-      const click = (selector: string) => document.querySelector<HTMLElement>(selector)?.click();
+      const click = (selector: string) => {
+        const el = document.querySelector<HTMLElement>(selector);
+        el?.click();
+        return el !== null;
+      };
       // Lädt der Klick sofort ein anderes Dokument, scheitert der Aufruf, und genau das sollte er
-      await within(page.evaluate(click, `[${MARK}="${ref}"]`).catch(() => undefined));
+      return within(
+        page,
+        page.evaluate(click, `[${MARK}="${ref}"]`).catch(() => true),
+      );
     },
     // Wechselt gerade das Dokument, scheitert der Aufruf; der nächste Takt fragt wieder
-    visibleText: () => within(visibleText(page).catch(() => "")),
+    visibleText: () =>
+      within(
+        page,
+        visibleText(page).catch(() => ""),
+      ),
     back: async () => {
-      await within(page.goBack({ waitUntil: "domcontentloaded", timeout: PAGE_CALL_MS }));
+      await within(page, page.goBack({ waitUntil: "domcontentloaded", timeout: PAGE_CALL_MS }));
     },
     wait: (ms) => page.waitForTimeout(ms),
     requests,
@@ -229,7 +256,7 @@ export function browserSession(deps: Partial<BrowserDeps> = {}): BrowserSession 
           const page = await context.newPage();
           const loaded = await load(page, target, PAGE_LIMITS.timeoutMs);
           refuseServerError(target, loaded.status);
-          const live = livePage(page, context, await watchRequests(context, page, check));
+          const live = livePage(page, await watchRequests(context, page, check));
           const html = await live.marked();
           const turn = turner({ live, html, ...place, slot: (at, fn) => slot(at, fn, untilMs), check });
           return { page: { ...loaded, finalUrl: live.url(), body: withoutMarks(html) }, turn, close };
@@ -254,7 +281,7 @@ export function browserSession(deps: Partial<BrowserDeps> = {}): BrowserSession 
     let last = -1;
     for (let stable = 0; stable < 2 && Date.now() < deadline; ) {
       await page.waitForTimeout(SETTLE_TICK_MS);
-      const { length } = await visibleText(page);
+      const { length } = await within(page, visibleText(page));
       stable = length === last ? stable + 1 : 0;
       last = length;
     }
@@ -262,7 +289,7 @@ export function browserSession(deps: Partial<BrowserDeps> = {}): BrowserSession 
       status: res?.status() ?? 0,
       finalUrl: page.url(),
       contentType: (await res?.headerValue("content-type")) ?? "text/html",
-      body: await page.content(),
+      body: await within(page, page.content()),
     };
   };
   const retried = async <T>(retries: number, fn: () => Promise<T>): Promise<T> => {

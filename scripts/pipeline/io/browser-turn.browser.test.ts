@@ -60,6 +60,7 @@ const SITE: Record<string, string> = {
     replacing(2),
   ),
   "/unsichtbar": page(`${LIST}<div style="display:none">${PAGER}</div>`, replacing(2)),
+  "/ohne-flaeche": page(`${LIST}<button id="vor" style="all:unset;font-size:0">Nächste Seite</button>`, replacing(2)),
   "/durchsichtig": page(`${LIST}<div style="opacity:0">${PAGER}</div>`, replacing(2)),
   "/aufklappen": page(
     `<ul>${course(1)}</ul><ul id="liste" style="display:none">${course(2)}${course(3)}</ul>${MORE}`,
@@ -94,6 +95,36 @@ const SITE: Record<string, string> = {
     `$("#vor").onclick = async () => { get("/verboten/zaehler").catch(() => 0); get("/api/zaehler");
       if (at < 3) list.innerHTML = await get("/api/kurse?seite=" + ++at); };`,
   ),
+  // Seite 3 von 4 scheitert, der Zähler daneben antwortet, und Seite 4 käme wieder
+  "/luecke": page(
+    LIST + PAGER,
+    `$("#vor").onclick = () => { get("/api/zaehler"); at++;
+      get("/api/kurse?seite=" + (at === 3 ? 500 : at)).then(
+        (t) => (list.innerHTML = t), () => (list.innerHTML = "<li>Fehler beim Laden</li>")); };`,
+  ),
+  // Die obere Leiste verschwindet auf ihrer letzten Seite, die untere hat eine eigene Liste
+  "/obere-verschwindet": page(
+    `<ul id="a">${course(1)}</ul>${PAGER.replace("vor", "va")}<ul id="b">${course(4)}</ul>
+     <ul class="pagination"><li><button>1</button></li><li><button>2</button></li></ul>`,
+    `$("#va").onclick = async () => { $("#a").innerHTML = await get("/api/kurse?seite=" + ++at);
+       if (at === 3) $("#va").closest("ul").remove(); };
+     for (const b of document.querySelectorAll(".pagination:last-of-type button")) if (b.id !== "va") b.onclick = async () => {
+       $("#b").innerHTML = await get("/api/kurse?seite=" + (3 + Number(b.textContent))); };`,
+  ),
+  // Baut sich jede halbe Sekunde neu auf, während der Lauf auf den Host wartet
+  "/baut-neu": page(
+    `<div id="alles"></div>`,
+    `const build = (t) => { $("#alles").innerHTML = "<ul>" + t + '</ul><ul class="pagination"><li><button id="vor">›</button></li></ul>';
+       $("#vor").onclick = async () => { if (at < 3) build(await get("/api/kurse?seite=" + ++at)); }; };
+     build("${course(1)}"); setInterval(() => build($("#alles ul").innerHTML), 500);`,
+  ),
+  "/fehlerseite": page(
+    `${LIST}<div class="pagination">${MORE}</div>`,
+    `$("#mehr").onclick = async () => { list.innerHTML = await get("/api/kurse?seite=2");
+      $("#mehr").outerHTML = '<a href="/fehlerseite?page=3">Nächste Seite</a>'; };`,
+  ),
+  "/haengt-beim-laden": page(LIST + PAGER, "setTimeout(() => { for (;;); }, 50);"),
+  "/platz": page(LIST + PAGER, replacing(3)),
   "/nachfragen": page(LIST + PAGER, `const ask = () => get("/api/langsam?frage=1").then(ask); ask();${replacing(3)}`),
   "/kreis": page(
     LIST + PAGER,
@@ -110,6 +141,11 @@ const SITE: Record<string, string> = {
     `<button onclick="window.open('/neues-fenster')">Weitere Termine laden</button>${LIST}${PAGER}`,
     replacing(2),
   ),
+  "/dienst": page(
+    LIST + PAGER,
+    `navigator.serviceWorker?.register("/dienst.js");
+     $("#vor").onclick = async () => { list.innerHTML = await get("/verboten/dienst"); };`,
+  ),
   "/haengt": page(`${LIST}<button onclick="for (;;);">Weitere Termine laden</button>`),
   "/formular": page(
     `<form method="post" action="/senden">${LIST}<button>Weitere Termine laden</button></form>
@@ -120,19 +156,27 @@ const SITE: Record<string, string> = {
 
 let base = "";
 const seen: string[] = [];
-const answer = (req: IncomingMessage): { status?: number; body: string; delayMs?: number } => {
+const answer = (req: IncomingMessage): { status?: number; body: string; delayMs?: number; type?: string } => {
   const url = new URL(req.url ?? "/", "http://x");
   const n = Number(url.searchParams.get("seite") ?? 0);
   if (url.pathname === "/api/kurse") return n > NAMES.length ? { status: n, body: "kaputt" } : { body: course(n) };
+  if (url.pathname === "/dienst.js")
+    return {
+      type: "text/javascript",
+      body: `self.addEventListener("activate", (e) => e.waitUntil(clients.claim()));
+        self.addEventListener("fetch", (e) => e.respondWith(fetch(e.request)));`,
+    };
   if (url.pathname === "/api/langsam") return { body: course(n || 1), delayMs: n ? 4000 : 700 };
+  if (url.search === "?page=3" && url.pathname === "/fehlerseite")
+    return { status: 404, body: page("<p>Nicht gefunden</p>", `get("/api/zaehler");`) };
   const found = SITE[`${url.pathname}${url.search}`];
   return found ? { body: found } : { body: "gezählt" };
 };
 const server = createServer((req, res) => {
   seen.push(`${req.method} ${req.url}`);
-  const { status = 200, body, delayMs = 0 } = answer(req);
+  const { status = 200, body, delayMs = 0, type = "text/html" } = answer(req);
   setTimeout(() => {
-    res.writeHead(status, { "content-type": "text/html; charset=utf-8" });
+    res.writeHead(status, { "content-type": `${type}; charset=utf-8` });
     res.end(body);
   }, delayMs);
 });
@@ -172,7 +216,9 @@ const read = async (path: string) => {
     venues: [],
   };
   const text = programmeText("html", SITE[path] ?? "", url);
+  const kept: string[] = [];
   const r = await fetchInputs(planFetch([owner], { today: TODAY }), [owner], TODAY, {
+    keep: ({ art, body }) => void (art === "browser" && kept.push(String(body))),
     // Der einfache Abruf sieht die erste Seite und eine Leiste, die er nicht versteht
     fetchOne: async (task) => ({ url: task.url, art: "html", ok: true, ms: 1, text, list: { more: true } }),
     session,
@@ -180,6 +226,7 @@ const read = async (path: string) => {
   const unit = r.inputs["verein"]?.units[0];
   const { pages = 0, end, reason } = unit?.ended ?? {};
   return {
+    kept,
     // Beim Anhängen steht vor dem Neuen ein Stück des Alten (E6)
     courses: [...new Set([...(unit?.text ?? "").matchAll(/(\p{L}+), 1\d\.01\.2027/gu)].map((m) => m[1]))],
     ended: [pages, end, reason],
@@ -197,6 +244,8 @@ describe.concurrent("Listen hinter einem Knopf, mit Chromium (Plan 0103, E9)", (
     ["die Antwort braucht vier Sekunden", "/langsam", 2, 2],
     ["nebenher eine gesperrte Statistik", "/statistik", 3, 3],
     ["die Seite fragt ohne Pause nach", "/nachfragen", 3, 3],
+    // Der einfache Abruf sah hier noch keinen Kurs, deshalb zählt auch der erste Stand im Browser
+    ["die Seite baut sich laufend neu auf", "/baut-neu", 3, 4],
     ["die Leiste läuft im Kreis", "/kreis", 3, 3],
     ["der Link kommt erst nach dem Klick", "/link-danach", 3, 3],
     ["ein Knopf führt auf eine andere Seite", "/fremd", 2, 2],
@@ -206,13 +255,25 @@ describe.concurrent("Listen hinter einem Knopf, mit Chromium (Plan 0103, E9)", (
     expect(r.courses).toEqual(NAMES.slice(0, count));
   });
 
+  it("eine Lücke mitten in der Liste ist eine Störung, auch wenn daneben etwas antwortet", async () => {
+    const [gap, missing] = await Promise.all([read("/luecke"), read("/fehlerseite")]);
+    expect(gap).toMatchObject({ ended: [2, "gestoert", "Seite 3 der Liste: HTTP 500"], courses: NAMES.slice(0, 2) });
+    expect(missing.ended).toEqual([2, "gestoert", "Seite 3 der Liste: HTTP 404"]);
+  });
+
+  it("verschwindet eine von zwei Leisten, kommt die andere trotzdem ganz dran", async () => {
+    const r = await read("/obere-verschwindet");
+    expect(r.ended).toEqual([4, "ende", undefined]);
+    expect(r.courses.toSorted()).toEqual(NAMES.slice(0, 5).toSorted());
+  });
+
   it("zwei Leisten nacheinander", async () => {
     const r = await read("/zwei-leisten");
     expect(r.ended).toEqual([5, "ende", undefined]);
     expect(r.courses.toSorted()).toEqual(NAMES.toSorted());
   });
 
-  it.each([["/unsichtbar"], ["/durchsichtig"]])(
+  it.each([["/unsichtbar"], ["/durchsichtig"], ["/ohne-flaeche"]])(
     "ein Knopf, den man nicht sieht, wird nicht gedrückt: %s",
     async (path) => {
       expect((await read(path)).ended).toEqual([1, "ohne-weg", "Knopf nicht sichtbar"]);
@@ -232,14 +293,21 @@ describe.concurrent("Listen hinter einem Knopf, mit Chromium (Plan 0103, E9)", (
   });
 
   it("davor heißt jeder Fehler `ohne-weg`, auch bei einer Seite, die nicht mehr antwortet", async () => {
-    const [failed, stuck] = await Promise.all([read("/fehler-sofort"), read("/haengt")]);
-    expect(failed.ended).toEqual([1, "ohne-weg", "HTTP 500"]);
-    expect(stuck.ended).toEqual([1, "ohne-weg", "Die Seite antwortet nicht mehr"]);
+    const paths = ["/fehler-sofort", "/haengt", "/haengt-beim-laden"];
+    const [failed, stuck, loading] = await Promise.all(paths.map(read));
+    expect(failed?.ended).toEqual([1, "ohne-weg", "HTTP 500"]);
+    expect(stuck?.ended).toEqual([1, "ohne-weg", "Die Seite antwortet nicht mehr"]);
+    expect(loading?.ended).toEqual([1, "ohne-weg", "Die Seite antwortet nicht mehr"]);
   });
 
   it("ein neues Fenster lädt nicht einmal", async () => {
     expect((await read("/fenster")).ended).toEqual([2, "ende", undefined]);
     expect(seen.filter((r) => r.includes("neues-fenster"))).toEqual([]);
+  });
+
+  it("ein Service Worker umgeht die Sperre nicht", async () => {
+    expect((await read("/dienst")).ended).toEqual([1, "ohne-weg", "robots.txt sperrt /verboten"]);
+    expect(seen.filter((r) => r.includes("/verboten/dienst"))).toEqual([]);
   });
 
   it("nie wird ein Formular abgesendet, auch nicht per Skript", async () => {
@@ -248,10 +316,11 @@ describe.concurrent("Listen hinter einem Knopf, mit Chromium (Plan 0103, E9)", (
     expect(seen.filter((r) => r.startsWith("POST"))).toEqual([]);
   });
 
-  it("jeder Klick wartet auf den Platz des Hosts, Nummern stehen nicht im Text", async () => {
-    const before = slots.filter((p) => p === "/ersetzen").length;
-    const r = await read("/ersetzen");
-    expect(slots.filter((p) => p === "/ersetzen").length - before).toBeGreaterThanOrEqual(3);
-    expect(r.text).not.toContain("data-zp");
+  it("jeder Klick wartet auf den Platz des Hosts, Nummern stehen nicht im aufgehobenen HTML", async () => {
+    const r = await read("/platz");
+    // Öffnen, zwei Seiten und der Klick ohne Wirkung
+    expect(slots.filter((p) => p === "/platz")).toHaveLength(4);
+    expect(r.kept).toHaveLength(3);
+    expect(r.kept.join()).not.toContain("data-zp");
   });
 });

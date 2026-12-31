@@ -7,28 +7,20 @@ import { standOf } from "../lib/calendar-end.ts";
 import { programmeText } from "../lib/fetch.ts";
 import type { FetchedPage } from "../lib/html-extract.ts";
 import { isListPage } from "../lib/next-page.ts";
-import { MARK, namesMore, type TurnTarget, turnPlan, turnTargets } from "../lib/turn-targets.ts";
+import { requestLog, type SeenRequest } from "../lib/turn-requests.ts";
+import { bringsMore, KEY, leadsAway, MARK, namesMore, turnPlan, turnTargets } from "../lib/turn-targets.ts";
 
 /** Widgets laden nach: gewartet wird, bis die Textlänge zwei Takte gleich bleibt, höchstens so lange */
 export const SETTLE_TIMEOUT_MS = 15_000;
 export const SETTLE_TICK_MS = 1000;
 
-/** Anfrage der offenen Seite: `xhr`, `fetch` oder ein Dokument */
-export interface SeenRequest {
-  url: string;
-  /** lädt ein anderes Dokument in das Fenster */
-  isMove: boolean;
-  /** `gescheitert`: auch HTTP ab 400; `gesperrt`: gar nicht erst gesendet */
-  state: "offen" | "beantwortet" | "gescheitert" | "gesperrt";
-  reason?: string;
-}
-
 /** Eine offene Seite, so schmal wie hier gebraucht */
 export interface LivePage {
   url(): string;
-  /** Dokument, in dem alles nummeriert ist, was man sieht und drücken kann (`MARK`) */
+  /** Dokument, in dem alles nummeriert ist, was man sieht und drücken kann (`MARK`), und seine Umgebung benannt (`KEY`) */
   marked(): Promise<string>;
-  press(ref: string): Promise<void>;
+  /** `false`: Der Knopf steht nicht mehr da */
+  press(ref: string): Promise<boolean>;
   /** Was man sieht; während ein anderes Dokument lädt, leer */
   visibleText(): Promise<string>;
   back(): Promise<void>;
@@ -44,26 +36,14 @@ export type Turned =
   | { kind: "gesperrt"; reason: string }
   | { kind: "gestoert"; reason: string };
 
-const MARKS = new RegExp(` ${MARK}="\\d+"`, "g");
+const MARKS = new RegExp(` (?:${MARK}|${KEY})="[^"]*"`, "g");
 export const withoutMarks = (html: string): string => html.replace(MARKS, "");
 
-/** Host und Pfad, Ziffern gleichgesetzt: Seite 2 und Seite 3 kommen von derselben Stelle */
-const sourceOf = (url: string): string => {
-  const { host, pathname } = new URL(url);
-  return `${host}${pathname.replace(/\d+/g, "0")}`;
-};
-
-/** Anfragen, von deren Stelle gar keine Antwort kam: Wer regelmäßig nachfragt, hat immer eine offen */
-function unheard(requests: readonly SeenRequest[]): SeenRequest[] {
-  const heard = new Set(requests.flatMap((r) => (r.state === "beantwortet" ? [sourceOf(r.url)] : [])));
-  return requests.filter((r) => !heard.has(sourceOf(r.url)));
-}
-
 /** Wartet, bis die Seite ruht, und nennt, was man dann sieht. `isBusy`: Läuft noch etwas, auf das es ankommt? */
-async function settle(live: LivePage, isBusy: (seen: string) => boolean): Promise<string> {
+async function settle(live: LivePage, isBusy: () => boolean): Promise<string> {
   const deadline = Date.now() + SETTLE_TIMEOUT_MS;
   let last = await live.visibleText();
-  for (let stable = 0; Date.now() < deadline && (stable < 2 || isBusy(last)); ) {
+  for (let stable = 0; Date.now() < deadline && (stable < 2 || isBusy()); ) {
     await live.wait(SETTLE_TICK_MS);
     const seen = await live.visibleText();
     stable = seen.length === last.length ? stable + 1 : 0;
@@ -87,52 +67,50 @@ export function turner(o: {
   const { live, first, slot } = o;
   const plan = turnPlan(o.number);
   const read = (html: string) => ({ html, url: live.url(), text: programmeText("html", html, live.url()) });
+  /** Der letzte Stand, den der Lauf las */
   let shown = read(o.html);
   let hasPressed = false;
   let isLost = false;
-  /** Woher die Liste kommt: was bei jedem erfolgreichen Klick antwortete, mit einer Adresse */
-  let sources = new Map<string, string>();
-  /** Was dabei nebenher lief, etwa eine gesperrte Statistik. Beim letzten Klick wäre sie sonst eine Störung */
-  const noise = new Set<string>();
-  const learn = (since: number) => {
-    const all = live.requests.slice(since).map((r) => ({ ...r, key: sourceOf(r.url) }));
-    const now = new Map(all.flatMap((r) => (r.state === "beantwortet" ? [[r.key, r.url] as const] : [])));
-    if (now.size === 0) return;
-    const both = new Map([...now].filter(([key]) => sources.has(key)));
-    sources = both.size > 0 ? both : now;
-    for (const { key } of all) if (!sources.has(key)) noise.add(key);
-    for (const key of sources.keys()) noise.delete(key);
+  const log = requestLog(live.requests);
+  const targetsOf = ({ html, url }: { html: string; url: string }) => turnTargets({ html, finalUrl: url, first });
+  const failure = (r: SeenRequest): Turned => {
+    const reason = r.reason ?? "keine Antwort nach dem Klick";
+    return { kind: r.state === "gesperrt" ? "gesperrt" : "gestoert", reason };
   };
-  const targets = () => turnTargets({ html: shown.html, finalUrl: shown.url, first });
-  /** Anfragen, auf die es ankommt; auch die an eine neue Stelle, denn vielleicht wechselt die Liste ihre Quelle */
-  const relevant = (since: number) => live.requests.slice(since).filter((r) => !noise.has(sourceOf(r.url)));
 
-  const click = async (target: TurnTarget & { to: number }): Promise<Turned | "ohne Wirkung"> => {
-    const since = live.requests.length;
+  /** Drückt den Knopf, wie er jetzt dasteht: Beim Warten auf den Host baute das Skript die Seite vielleicht neu */
+  const pressNow = async (): Promise<boolean> => {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const target = plan.again(targetsOf(read(await live.marked())));
+      if (target && (await live.press(target.ref))) return true;
+      await live.wait(SETTLE_TICK_MS);
+    }
+    return false;
+  };
+
+  /** `to`: die wievielte Seite der Liste der Klick öffnen soll */
+  const click = async (to: number): Promise<Turned | "ohne Wirkung"> => {
+    log.begin();
     const before = await live.visibleText();
-    await live.press(target.ref);
-    // Steht schon etwas anderes da, hält eine Seite, die dauernd nachfragt, den Lauf nicht bis zum Zeitlimit auf
-    const after = await settle(live, (seen) => {
-      const asked = relevant(since);
-      return (seen.length === before.length ? asked : unheard(asked)).some((r) => r.state === "offen");
-    });
+    if (!(await pressNow())) return { kind: "gestoert", reason: "Der Knopf verschwand vor dem Klick" };
+    const after = await settle(live, log.isWaiting);
     const now = read(await live.marked());
-    const asked = relevant(since);
-    const isAnswered = asked.length === 0 || asked.some((r) => r.state === "beantwortet");
+    const move = log.move();
+    // Was eine Fehlerseite nachlädt, macht sie nicht zur nächsten Seite
+    if (move?.state === "gescheitert" || move?.state === "gesperrt") return failure(move);
     // Manche Seite schickt alles mit und klappt es nur auf: Das Dokument bleibt gleich, zu sehen ist mehr
-    const isChanged = standOf(now.text) !== standOf(shown.text) || namesMore(after, [before]);
-    if (!isAnswered || !isChanged) {
-      const silent = unheard(asked);
-      const banned = silent.find((r) => r.state === "gesperrt");
-      if (banned) return { kind: "gesperrt", reason: banned.reason ?? "gesperrt" };
-      const failed = silent.find((r) => r.state === "gescheitert") ?? silent.find((r) => r.state === "offen");
-      if (failed) return { kind: "gestoert", reason: failed.reason ?? "keine Antwort nach dem Klick" };
+    const isUnfolded = namesMore(after, [before]);
+    const isFresh = isUnfolded || bringsMore(now.text, shown.text);
+    const failed = log.failed(isFresh);
+    if (failed) return failure(failed);
+    if (!isUnfolded && standOf(now.text) === standOf(shown.text)) {
+      shown = now;
       return "ohne Wirkung";
     }
-    if (live.requests.slice(since).some((r) => r.isMove && r.state === "beantwortet")) {
+    if (move) {
       // Wo eine Weiterleitung landet, sieht die Vorprüfung der Anfragen nicht
       await o.check(now.url);
-      if (!isListPage(now.url, first, target.to)) {
+      if (!isListPage(now.url, first, to)) {
         await live.back();
         await settle(live, () => false);
         const back = read(await live.marked());
@@ -141,7 +119,7 @@ export function turner(o: {
         return "ohne Wirkung";
       }
     }
-    learn(since);
+    log.learn(isFresh);
     shown = now;
     return {
       kind: "seite",
@@ -150,17 +128,20 @@ export function turner(o: {
   };
 
   return async (nextBar) => {
-    if (nextBar) plan.nextBar(targets());
+    if (nextBar) plan.nextBar(targetsOf(shown));
     if (isLost) return { kind: "fertig", left: "Der Klick führte weg, und zurück geht es nicht" };
-    const target = plan.next(targets());
+    const target = plan.next(targetsOf(shown));
     if (target === "leiste-zu-ende") return { kind: target };
-    if (target === "fertig") return { kind: target, left: hasPressed ? plan.left() : "Knopf nicht sichtbar" };
+    if (target === "fertig") {
+      const isAway = leadsAway({ html: shown.html, finalUrl: shown.url, first });
+      const left = plan.left() ?? (isAway ? "„Nächste Seite“ führt aus der Liste" : undefined);
+      return { kind: target, left: hasPressed ? left : "Knopf nicht sichtbar" };
+    }
     hasPressed = true;
     // Lädt die Liste von einem anderen Host, gilt auch dessen Abstand
     const { host } = new URL(shown.url);
-    const others = new Map([...sources.values()].map((url) => [new URL(url).host, url] as const));
-    for (const [other, url] of others) if (other !== host) await slot(url, async () => undefined);
-    const r = await slot(shown.url, () => click(target));
+    for (const url of log.hosts()) if (new URL(url).host !== host) await slot(url, async () => undefined);
+    const r = await slot(shown.url, () => click(target.to));
     plan.pressed(r !== "ohne Wirkung" && r.kind === "seite");
     return r === "ohne Wirkung" ? { kind: "leiste-zu-ende" } : r;
   };

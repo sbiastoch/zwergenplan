@@ -440,6 +440,32 @@ describe("followList drückt Knöpfe (Plan 0103, E2)", () => {
     expect(r.more.map((m) => m.ok)).toEqual([true, true]);
   });
 
+  it("Kursseiten zählen von jedem Stand, auch von Karten ohne Termin", async () => {
+    const cards = { text: textOf("Miniclub", "Mehr erfahren"), details: [`${LIST}/miniclub`] };
+    const r = await pressing([{ ...B, details: [`${LIST}/singen`] }, cards]);
+    expect(r.details).toEqual([`${LIST}/singen`, `${LIST}/miniclub`]);
+  });
+
+  it("bricht eine Störung ab, zählen die Seiten eines endlosen Kalenders darüber nicht mit", async () => {
+    // Sonst hieße es in der nächsten Nacht, die Liste sei plötzlich kürzer
+    const week = (n: number) => ({
+      text: textOf(
+        "Offener Treff",
+        `${addDays("2027-01-04", 7 * n)
+          .split("-")
+          .reverse()
+          .join(".")}`,
+        "10:00 Uhr",
+      ),
+    });
+    const weeks = Array.from({ length: 54 }, (_, n) => week(n + 1));
+    const r = await pressing([...weeks, B, C, { fails: "HTTP 500" }], {
+      before: [{ ...week(0), list: { more: true } }],
+    });
+    expect(r.pressed.filter(Boolean)).toHaveLength(1);
+    expect(r.end.slice(0, 2)).toEqual([3, "gestoert"]);
+  });
+
   it("hängt der Knopf an, steht jeder Kurs genau einmal da", async () => {
     const rows = ["Turnen", "Tanzen", "Singen", "Malen"].map((n, i) =>
       [course(n, `1${i}.01.2027`), "Hauptstraße 1", "Mit Anmeldung", "Frau Beispiel", "12 Euro", "Ab 1 Jahr"].join(
@@ -491,6 +517,44 @@ describe("followList drückt Knöpfe (Plan 0103, E2)", () => {
     expect(names(r.text)).toEqual(["Singen", "Malen"]);
     const alone = await pressing(weeks, { before: [{ ...week(0), list: { more: true } }] });
     expect(alone.ended).toEqual({ pages: 4, end: "ende", isOpenEnded: true });
+  });
+
+  it("zwei Monatsblätter, die nur ihr Monat unterscheidet, sind zwei: Dahinter kann noch ein Kurs stehen", async () => {
+    const month = (name: string) => ({ text: textOf("Offener Treff", name, "montags", "10:00 Uhr") });
+    const r = await follow([month("02/2027"), month("03/2027"), { text: textOf(course("Malen", "13.04.2027")) }]);
+    expect(r.text).toContain("Malen");
+  });
+
+  it("zwei Kalender ohne Jahr: Der zweite zählt von vorn und nicht dort weiter, wo der erste aufhörte", async () => {
+    const week = (n: number, from = "2027-01-04") => {
+      const [, month, day] = addDays(from, 7 * n).split("-");
+      return `${Number(day)}.${Number(month)}.`;
+    };
+    // Beide stehen auf derselben Seite, jede Leiste blättert ihren
+    const at = [0, 0];
+    const page = () => ({
+      url: LIST,
+      art: "browser" as const,
+      ms: 1,
+      ok: true as const,
+      text: textOf(
+        ...["Offener Treff", week(at[0] ?? 0), "10:00 Uhr", "Saal Nord", "ohne Anmeldung", "kostenlos"],
+        ...["Offener Treff", week(at[1] ?? 0, "2027-01-20"), "15:00 Uhr", "Saal Süd", "ohne Anmeldung", "kostenlos"],
+        ...(at[1] === 4 ? ["Krabbelgruppe", "Donnerstag", "9:00 Uhr"] : []),
+      ),
+    });
+    let bar = 0;
+    const turn = async (nextBar: boolean): Promise<TurnOutcome> => {
+      if (nextBar) bar++;
+      if (bar > 1) return { kind: "fertig" };
+      at[bar] = (at[bar] ?? 0) + 1;
+      return { kind: "seite", page: page() };
+    };
+    const r = await follow([{ ...page(), list: { more: true } }], {
+      open: async () => ({ ok: true, page: page(), turn }),
+    });
+    expect(r.text).toContain("Krabbelgruppe");
+    expect(at.every((n) => n > 50 && n < 60)).toBe(true);
   });
 
   it("jede Leiste endet für sich, das schwerste Ende gilt", async () => {

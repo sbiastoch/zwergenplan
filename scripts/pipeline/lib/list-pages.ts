@@ -95,10 +95,12 @@ export async function followList(o: {
   /** Inhalt jeder Seite und wonach sie aussah */
   const contents = new Map<string, EndSign | undefined>([[contentOf(first.text), undefined]]);
   const known = new Set(entriesOf(first.text));
+  /** Kursseiten jedes Stands hinter einem Knopf, auch der Karten ohne Termin: Den nennt oft erst die Kursseite */
+  const turnedDetails: string[] = [];
 
   const finish = ({ end, reason, isOpenEnded }: Stop, pages = stands.length): List => ({
     text: stands.map((s, i) => (i === 0 ? s.text : `## ${nameOf(i + 1)}\n${s.text}`)).join("\n\n"),
-    details: [...new Set(stands.flatMap((s) => s.page.details ?? []))],
+    details: [...new Set([...stands.flatMap((s) => s.page.details ?? []), ...turnedDetails])],
     ended: { pages, end, ...(reason ? { reason } : {}), ...(isOpenEnded ? { isOpenEnded } : {}) },
     more,
   });
@@ -188,11 +190,12 @@ export async function followList(o: {
       bars.push(stop.isRepeated ? { end: "ende", isRepeated: true, pages } : { ...stop, pages });
       startBar();
     };
-    /** Seiten der Leisten mit Ende; die Länge eines endlosen Kalenders schwankt und sagt nichts */
+    /** Seiten ohne die eines endlosen Kalenders: Dessen Länge schwankt und sagt nichts */
+    const counted = () =>
+      base + bars.reduce((sum, b) => sum + (b.isOpenEnded ? 0 : b.pages), 0) + (stands.length - atStart);
     const settled = (left?: string): List => {
-      const closed = bars.filter((b) => !b.isOpenEnded && b.pages > 0);
-      const isOpenEnded = closed.length === 0 && bars.some((b) => b.isOpenEnded);
-      const pages = isOpenEnded ? stands.length : base + closed.reduce((sum, b) => sum + b.pages, 0);
+      const isOpenEnded = bars.some((b) => b.isOpenEnded) && !bars.some((b) => !b.isOpenEnded && b.pages > 0);
+      const pages = isOpenEnded ? stands.length : counted();
       // Klappte der Klick nur auf, was schon im Text stand, ist alles gelesen
       const isDry = stands.length === base && !bars.some((b) => b.isRepeated);
       const reason = left ?? (isDry ? "Kein Klick brachte neue Termine" : undefined);
@@ -204,14 +207,14 @@ export async function followList(o: {
     let isNextBar = false;
     let hasTurned = false;
     for (let page = number; ; ) {
-      if (isFull(page)) return finish({ end: "ende" });
+      if (isFull(page)) return finish({ end: "ende" }, counted());
       const r = await list.turn(isNextBar);
       isNextBar = false;
       if (r.kind === "gesperrt" || r.kind === "gestoert") {
         const reason = withoutQuote(r.reason);
         more.push({ url: shown.finalUrl ?? url, ok: false, reason: r.reason });
         // Ging es noch nie weiter, war das nie anders: kein Fall für den Wächter, außer es waren gestern mehr Seiten
-        return finish(hasTurned ? { end: r.kind, reason: `${nameOf(page)}: ${reason}` } : noWay(reason));
+        return finish(hasTurned ? { end: r.kind, reason: `${nameOf(page)}: ${reason}` } : noWay(reason), counted());
       }
       if (r.kind === "fertig") {
         endBar(atLast());
@@ -222,6 +225,7 @@ export async function followList(o: {
         continue;
       }
       hasTurned = true;
+      turnedDetails.push(...(r.page.details ?? []));
       more.push({ url: r.page.finalUrl ?? r.page.url, ok: true, chars: r.page.text.length });
       const stop = take(standNow(r.page), nameOf(page));
       shown = r.page;
