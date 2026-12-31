@@ -1155,6 +1155,64 @@ describe("Härte: Orte und Klärfälle (Plan 0050, E5)", () => {
     expect(stateOf(d).entdeckt).toBeUndefined();
   });
 
+  describe("nur die Fund-Seite kam vor der Frist", () => {
+    const reason = "Zeit des Laufs reicht nicht (Crawl-delay 600 s)";
+    const partly: DiscoverDeps["crawlFetch"] = (scope, signal) => {
+      const first = crawlVia(async (url) => page(url, HOME))(scope, signal);
+      return async (url, remaining) =>
+        url === KURSE ? { ok: false, url, reason, cost: 0, ohneAbruf: true, endsHost: true } : first(url, remaining);
+    };
+    const rejecting = { ...one(), assess: { [SITE]: { entscheidung: "verwerfen", grund: "kein Programm" } } };
+    const slow = { ...live, deps: { ...deps(rejecting), crawlFetch: partly } };
+
+    it("ein Nein zählt nicht, die Region ist nicht fertig", async () => {
+      const d = tempData();
+      const r = await run(d, {}, slow);
+      expect(r.regions[0]?.rejected).toEqual([]);
+      expect(stateOf(d).klaerfaelle[0]).toMatchObject({ anzahl: 0, grund: expect.stringContaining(reason) });
+      expect(stateOf(d).entdeckt).toBeUndefined();
+    });
+
+    it("„kein Ertrag“ zählt genauso wenig", async () => {
+      const d = tempData();
+      const f = one({ geocode: async () => GOSTENHOF, empty: ["krabbelzwerge-gostenhof"] });
+      const r = await run(d, f, { ...live, deps: { ...deps(f), crawlFetch: partly } });
+      expect(r.regions[0]?.rejected).toEqual([]);
+      expect(stateOf(d).klaerfaelle[0]).toMatchObject({ anzahl: 0, grund: expect.stringContaining(reason) });
+    });
+
+    it("wieder zu langsam: Die Region wird fertig, im dritten Monat ruht er", async () => {
+      const d = tempData();
+      await run(d, {}, slow);
+      await run(d, {}, slow);
+      expect(stateOf(d).klaerfaelle[0]).toMatchObject({ anzahl: 1, grund: expect.stringContaining("kein Programm") });
+      expect(stateOf(d).entdeckt).toBe(TODAY);
+      await run(d, {}, { ...slow, today: "2026-11-02" });
+      await run(d, {}, { ...slow, today: "2026-12-07" });
+      expect(stateOf(d).klaerfaelle).toEqual([]);
+      expect(stateOf(d).zurueckgestellt[0]).toMatchObject({ url: SITE, wiedervorlage: "2027-06-07" });
+    });
+  });
+
+  it("die Zeit endet mitten in der Prüfung: beim ersten Mal am Lauf, bei einem offenen Klärfall an ihm", async () => {
+    const d = tempData();
+    const base = deps(one());
+    const slow: DiscoverDeps["crawlFetch"] = (scope, signal) => {
+      const fetchPage = base.crawlFetch(scope, signal);
+      return async (url, remaining) => {
+        await new Promise((done) => setTimeout(done, 350));
+        return fetchPage(url, remaining);
+      };
+    };
+    const o = { ...live, budgetMin: 0.3 / 60, deps: { ...base, crawlFetch: slow } };
+    await run(d, {}, o);
+    expect(stateOf(d).klaerfaelle[0]).toMatchObject({ url: SITE, anzahl: 0 });
+    expect(stateOf(d).entdeckt).toBeUndefined();
+    await run(d, {}, o);
+    expect(stateOf(d).klaerfaelle[0]).toMatchObject({ url: SITE, anzahl: 1 });
+    expect(stateOf(d).entdeckt).toBe(TODAY);
+  });
+
   it("dasselbe im Ertragsbeweis: Klärfall am Lauf, Region nicht fertig", async () => {
     const d = tempData();
     const fetchInputs: DiscoverDeps["fetchInputs"] = async (plan, catalog) => {

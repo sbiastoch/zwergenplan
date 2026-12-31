@@ -446,6 +446,8 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
       hints: [],
     };
     regions.push(report);
+    /** Kandidaten, von deren Website ein Teil fehlt, weil die Zeit nicht reichte, mit dem Grund */
+    const partial = new Map<Find, string>();
     /** verworfen, mit Wiedervorlage nach 8 Wochen oder nach `days`; ein offener Klärfall endet */
     // `stufe`: die letzte bestandene, für die Kennzahlen des Evals (Plan 0050, E6)
     // `orte`: Lage der Orte, sobald der Eintrag gebaut war (Zuordnung im Eval, S3-Korrekturen, K6)
@@ -457,20 +459,30 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
       why: { days?: number; dublette?: true } = {},
     ) => {
       const { dublette, days = dublette && LONG_POSTPONE_DAYS } = why;
+      // Vielleicht stand es auf einer Seite, für die die Zeit nicht reichte; eine Dublette bleibt eine
+      const missing = partial.get(find);
+      if (missing !== undefined && !dublette) {
+        klaer(find, `${grund} (Website unvollständig: ${missing})`, "kandidat", stufe, orte);
+        return;
+      }
       report.rejected.push({ find, grund, stufe, ...(dublette ? { dublette } : {}), ...(orte ? { orte } : {}) });
       log(`  ✗ ${find.name} (${find.url}): ${grund}`);
       state = endKlaerfall(postpone(state, find, grund, o.today, days), find.url);
     };
     /** Klärfall (Plan 0050, E5): ohne Wiedervorlage; im Trockenlauf nur im Bericht */
     let isCut = false;
+    /**
+     * Die Zeit reichte nicht. Beim ersten Mal liegt das am Lauf. Ein offener Klärfall war früh dran und hatte die Zeit der
+     * Region: Dann ist seine Website zu langsam, und er darf die Region nicht jeden Monat offen halten
+     */
+    const timeCause = (find: Find): KlaerfallArt => (find.quelle === "klaerfall" ? "kandidat" : "lauf");
     const klaer = (find: Find, grund: string, ursache: KlaerfallArt, stufe: Stufe, orte?: Adopted["orte"]) => {
-      // Die Frist der Abrufe sagt nichts über den Kandidaten
       const late = isTooLate(grund);
-      const art = late ? "lauf" : ursache;
+      const art = late ? timeCause(find) : ursache;
       report.klaerfaelle.push({ find, grund, stufe, ...(orte ? { orte } : {}) });
       log(`  ? ${find.name} (${find.url}): ${grund}`);
       // Zeit, Bremse oder Geocoder-Sperre hielten ihn auf, nicht ein einzelner Ausfall: Die Region ist nicht fertig
-      if (late || (art === "lauf" && (geocoderBlocked || halted()))) isCut = true;
+      if (art === "lauf" && (late || geocoderBlocked || halted())) isCut = true;
       if (!o.dryRun) state = addKlaerfall(state, find, grund, art, o.today);
     };
 
@@ -616,6 +628,7 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
         return true;
       };
       if (known()) return;
+      reached.set(find, "vor dem Bewerten");
 
       // Seitenfinder im Modus `alle` (E4.1): Fund-URL und Startseite, auf geteilten Websites nur die Fund-URL
       const scope = findScope(find.url, catalog, umbrellaHosts(catalog));
@@ -630,6 +643,8 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
         else klaer(find, found.grund, "kandidat", "vorfilter");
         return;
       }
+      const late = crawl.pages.flatMap((p) => (!p.result.ok && isTooLate(p.result.reason) ? [p.result.reason] : []))[0];
+      if (late !== undefined) partial.set(find, late);
       // Links, die robots.txt sperrt, gar nicht erst anbieten (K1); nur bekannte robots.txt, ohne Abruf
       const blocked = await o.deps.robotsBlocked(allowedUrlsOfPages(find, found.pages));
       const pages = withoutLinks(found.pages, blocked);
@@ -971,12 +986,19 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
     // Quellen mit Fehlerserie meldet der Wächter des Nachtlaufs (Plan 0048, E10)
 
     // vorzeitig beendet (G3, Bremse, Zeit, Abbruch), mit der zuletzt erreichten Stufe: Klärfall, der nicht am Kandidaten liegt (Plan 0050, E5)
+    const isTimeUp = !abort && !broken && brake === undefined;
+    const tooSlow = new Set(unassessed.filter((f) => isTimeUp && reached.has(f) && timeCause(f) === "kandidat"));
     for (const f of unassessed)
-      if (!o.dryRun)
-        state = addKlaerfall(state, f, `Lauf ${reached.get(f) ?? "vor dem Bewerten"} beendet`, "lauf", o.today);
+      if (!o.dryRun) {
+        const grund = `Lauf ${reached.get(f) ?? "vor dem Bewerten"} beendet`;
+        state = addKlaerfall(state, f, grund, tooSlow.has(f) ? "kandidat" : "lauf", o.today);
+      }
 
     const isComplete =
-      isSearched && !abort && !broken && (report.adopted.length >= maxNew || (unassessed.length === 0 && !isCut));
+      isSearched &&
+      !abort &&
+      !broken &&
+      (report.adopted.length >= maxNew || (unassessed.length === tooSlow.size && !isCut));
     if (!o.eval && !o.isPartial && isComplete) state = { ...state, entdeckt: o.today };
     if (!isComplete) report.incomplete = true;
     state = withAdopted(state, report.adopted.length, o.today);
