@@ -821,6 +821,27 @@ describe("dropSameSourceDuplicates: Dubletten gleicher Quelle (Plan 0038, E1; AD
     expect(notes).toEqual([`${b.label}: Dublette von ${a.label} (gleiche Quelle, gleiche Termine) – entfällt`]);
   });
 
+  it("über buildOffers: zwei Kursnummern bleiben zwei Kurse, auch mit gleichem Titel und Beginn (Plan 0099)", () => {
+    const course = (title: string, n: string, count: number) =>
+      ev({
+        title,
+        format: "kurs",
+        registration: "mit-anmeldung",
+        url: `https://example.org/kurs/${n}`,
+        schedule: { kind: "weekly", weekdays: ["WE"], start: "09:00", end: "10:30", from: "2026-11-11", count },
+      });
+    const built = (title: string, n: string) => {
+      const events = [course("Elternstart – Kurs", "27-1053", 5), course(title, n, 9)];
+      const { file, report } = buildOffers(base({ batches: [batch("familientreff-beispiel", events)] }));
+      expect(report.errors).toEqual([]);
+      expect(new Set(file?.offers.map((o) => o.id)).size).toBe(file?.offers.length);
+      return file?.offers.map((o) => o.sessions.length).sort();
+    };
+    expect(built("Elternstart – Offener Treff", "27-1005")).toEqual([5, 9]);
+    expect(built("Elternstart – Kurs", "27-1005")).toEqual([5, 9]);
+    expect(built("Elternstart – Kurs", "27-1053")).toEqual([9]);
+  });
+
   it("5) über buildOffers: zwei Fassungen aus einer Rohdatei → ein Angebot mit Hinweis", () => {
     const pekip = (title: string, topics: string[]) =>
       ev({

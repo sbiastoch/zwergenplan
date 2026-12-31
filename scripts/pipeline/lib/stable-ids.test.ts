@@ -334,6 +334,38 @@ describe("assignIds – Teilung und neue IDs", () => {
   });
 });
 
+describe("assignIds – Kursnummer (Plan 0099)", () => {
+  const course = (title: string, n: string, days: string[]): Partial<Draft> => ({
+    title,
+    format: "kurs",
+    url: `https://example.org/kurs/${n}`,
+    sourceUrl: "https://example.org/kurse",
+    sessions: at(days),
+  });
+  const nine = weekly("2026-10-06", 9);
+
+  it("trennt sich ein Paar, bleibt die ID bei dem Kurs mit der Nummer, nicht bei dem mit den meisten Terminen", () => {
+    const mixed = old("aaaaaaaa", course("Elternstart, Di 9:30", "271-1100", nine));
+    const r = run(
+      [
+        draft(course("Elternstart – Offenes Café", "271-1115", nine)),
+        draft(course("Elternstart, Di 9:30", "271-1100", nine.slice(1, 6))),
+      ],
+      prev([mixed]),
+    );
+    expect(idOf(r, "Elternstart, Di 9:30")).toBe("aaaaaaaa");
+    expect(idOf(r, "Elternstart – Offenes Café")).not.toBe("aaaaaaaa");
+  });
+
+  it("eine neue Nummer nimmt niemandem die ID", () => {
+    const r = run(
+      [draft(course("Elternstart am Dienstag", "272-1100", nine))],
+      prev([old("aaaaaaaa", course("Elternstart, Di 9:30", "271-1100", nine))]),
+    );
+    expect(r.offers[0]?.id).toBe("aaaaaaaa");
+  });
+});
+
 describe("checkIdContinuity", () => {
   it("meldet eine ID, die den Anbieter wechselt", () => {
     const before = { generatedAt: "2026-10-05T06:00:00+02:00", horizon: HORIZON, offers: [old("aaaaaaaa")] };
@@ -374,6 +406,14 @@ describe("sameOfferTwice (Plan 0038, E1)", () => {
     ).toBe(false);
     expect(sameOfferTwice(draft(), twin({ title: "Musikgarten (Di 9:30)" }), from)).toBe(false);
     expect(sameOfferTwice(draft({ title: "PEKiP Gruppe A" }), twin({ title: "PEKiP Gruppe B" }), from)).toBe(false);
+  });
+
+  it("zwei Kurse mit eigener Kursnummer sind nie einer (Plan 0099)", () => {
+    const course = (n: string, over: Partial<Draft> = {}) =>
+      draft({ format: "kurs", url: `https://example.org/kurs/${n}`, sourceUrl: "https://example.org/kurse", ...over });
+    const [baby, treff] = [course("27-1053"), course("27-1005", { title: "PEKiP-Gruppe (Babys, dienstags)" })];
+    expect(sameOfferTwice(baby, treff, from)).toBe(false);
+    expect(sameOfferTwice(baby, { ...treff, url: "https://example.org/familie/27-1053" }, from)).toBe(true);
   });
 
   it("Schwelle: 80 % Überdeckung im gemeinsamen Fenster (Plan 0061, E1.1)", () => {
@@ -1074,6 +1114,16 @@ describe("assignIds – Durchgang 2 gegen die Ruhe (Plan 0061, E2)", () => {
   };
   const runR = (drafts: Draft[], resting: RestingSide[], previous: Previous = prev([])) =>
     assignIds({ drafts, previous, providers, horizon: HORIZON, resting });
+
+  it("ein Kurs mit eigener Nummer ruht weiter, wenn ein ähnlicher zur selben Zeit da ist (Plan 0099)", () => {
+    const page = (n: string) => ({ url: `https://example.org/kurs/${n}`, sourceUrl: "https://example.org/kurse" });
+    const treff = draft({ title: "PEKiP-Treff", format: "kurs", sessions: at(days), ...page("27-1005") });
+    const baby = draft({ title: "PEKiP für Babys", format: "kurs", sessions: at(days), ...page("27-1053") });
+    const resting = { ...rest("rrrrrrrr", baby), ...page("27-1053") };
+    const r = runR([treff, baby], [resting], prev([old("tttttttt", treff)]));
+    expect(idOf(r, treff.title)).toBe("tttttttt");
+    expect(idOf(r, baby.title)).toBe("rrrrrrrr");
+  });
 
   it("B2: umformuliert nach der Lücke – Stufe 1 trifft die ruhende ID, mit Notiz und Zählung", () => {
     const r = runR([draft({ title: "PEKiP am Dienstag", sessions: at(days) })], [rest("rrrrrrrr")]);

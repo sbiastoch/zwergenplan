@@ -18,11 +18,13 @@ import { offerKey, shortId } from "../../../src/domain/ids.ts";
 import type { Offer, OffersFile, Session } from "../../../src/domain/schema.ts";
 import { berlinDate, berlinKey } from "../../../src/domain/time.ts";
 import { compatibleAge, conflictingLabels, ratio, sameCoreTitle, similarTitle } from "./similar.ts";
+import { differentCourses, type Linked, sameCourse } from "./url.ts";
 import type { ReadOffer } from "./wording.ts";
 
 export type Draft = Omit<Offer, "id">;
 /** Was der Vergleich zweier Fassungen braucht: auch ein ruhender Eintrag hat das (Plan 0061, E2) */
-export type Comparable = Pick<Draft, "providerId" | "venueId" | "title" | "format" | "age" | "sessions" | "endKnown">;
+export type Comparable = Pick<Draft, "providerId" | "venueId" | "title" | "format" | "age" | "sessions" | "endKnown"> &
+  Linked;
 
 /**
  * Ruhendes Angebot für Durchgang 2 der Zuordnung (Plan 0061, E2). Strukturgleich mit `RestingEntry` aus
@@ -39,6 +41,8 @@ export interface RestingSide {
   restingSince: string;
   horizonTo: string;
   starts: readonly string[];
+  url?: string | undefined;
+  sourceUrl?: string | undefined;
 }
 
 export interface IdAssignment {
@@ -188,6 +192,7 @@ export function sameOfferTwice(a: Comparable, b: Comparable, from: string): bool
     a.format === b.format &&
     compatibleAge(a.age, b.age) &&
     sameCoreTitle(a.title, b.title) &&
+    !differentCourses(a, b) &&
     (sameBegin(a, b) || sameSessions(a, b, from))
   );
 }
@@ -271,6 +276,8 @@ function restingDraft(e: RestingSide): Comparable {
     venueId: e.venueId,
     title: e.title,
     format: e.format,
+    url: e.url,
+    sourceUrl: e.sourceUrl,
     ...(e.age ? { age: e.age } : {}),
     sessions: e.starts.map((start) => ({ start, end: start })),
   };
@@ -434,6 +441,21 @@ export function assignIds(input: {
   }
 
   const sameProvider = (pi: number, di: number) => P[pi]?.offer.providerId === D[di]?.offer.providerId;
+  // Gleiche Kursnummer (Plan 0099): Trennt sich ein Paar, das bisher ein Angebot war, bleibt die ID bei dem Kurs, dessen
+  // Titel und Link sie zeigt, nicht bei dem mit den meisten gleichen Terminen. Eine neue Nummer schließt nichts aus, sie
+  // wechselt mit dem Halbjahr.
+  const byNumber = (pi: number, di: number) => {
+    const [p, d] = [at(P, pi).offer, at(D, di).offer];
+    return (
+      p.providerId === d.providerId && p.venueId === d.venueId && sameCourse(p, d) && similarTitle(p.title, d.title)
+    );
+  };
+  const numbered = P.flatMap((_, pi) => D.flatMap((_d, di) => (byNumber(pi, di) ? [{ pi, di }] : [])));
+  for (const { pi, di } of numbered) {
+    const isOnly = numbered.filter((n) => n.pi === pi || n.di === di).length === 1;
+    if (isOnly && !partnerOfOld.has(pi) && !partnerOfDraft.has(di) && !consumed(pi)) match(pi, di, 2);
+  }
+
   const stage1 = (pi: number, di: number) => {
     const p = at(P, pi);
     const d = at(D, di);

@@ -21,6 +21,7 @@ import { expansionWindow, inheritFrom, type JoinedEvent, type RawEvent, withPaus
 import { countsDiffer, type ExpandWindow, expandSchedule, type ScheduledDate } from "./schedule.ts";
 import { isSeriesHead } from "./series.ts";
 import { similarName } from "./similar.ts";
+import { differentCourses } from "./url.ts";
 
 /**
  * Schwelle in Zeichen je Teil. Gemessen mit Haiku an fbs-nuernberg.de (2026-10-11, dichteste Eingabe, ~1 600 Zeichen
@@ -458,6 +459,7 @@ export function mergeParts<T extends Mergeable>(
           x.shape === own &&
           sameEnd(x.occ, occ) &&
           similarName(x.e.title, e.title) &&
+          !differentCourses(x.e, e) &&
           !countsDiffer(x.e.schedule, e.schedule),
       );
       if (twin && (e.format === "regelmaessig" || isCovered(e, twin.e, window))) {

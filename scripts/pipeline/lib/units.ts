@@ -12,6 +12,7 @@ import { fillPlaceholders } from "./placeholders.ts";
 import { expansionWindow, inheritFrom, type JoinedEvent, type RawEvent, withPauseOf } from "./raw.ts";
 import { countsDiffer, type ExpandWindow, expandSchedule } from "./schedule.ts";
 import { compatibleAge, conflictingLabels, sameCoreTitle, similarTitle } from "./similar.ts";
+import { differentCourses } from "./url.ts";
 import type { ReadOffer } from "./wording.ts";
 
 type Programme = Anbieter["programme"][number];
@@ -198,6 +199,7 @@ export function matchUnits(
       const twin = kept.find((x) => {
         if (dropped.has(x.e) || x.unit === ui || x.e.venueId !== e.venueId || sameShape(x.e, e)) return false;
         if (conflictingLabels(x.e.title, e.title) || !compatibleAge(x.e.age, e.age)) return false;
+        if (differentCourses(x.e, e)) return false;
         const alike = similarTitle(x.e.title, e.title) && samePassage(x.at, at);
         // Aus „5 Termine (10 UE)“ liest das Modell mal 5, mal 10; und der alte Stand einer Seite im Fehler zählt nicht
         if (!alike && !u.failed && !x.failed && countsDiffer(x.e.schedule, e.schedule)) return false;

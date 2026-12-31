@@ -294,6 +294,13 @@ describe("mergeParts", () => {
     expect(merge([[long], [short]])).toMatchObject({ events: [long, short], notes: [] });
   });
 
+  it("zwei Kurse mit eigener Kursnummer bleiben zwei, auch mit ähnlichem Namen (Plan 0099)", () => {
+    const course = (title: string, n: string) => ({ ...ev(title, "2027-01-27"), url: `https://example.org/kurs/${n}` });
+    const [baby, treff] = [course("Elternstart – Kurs", "27-1053"), course("Elternstart – Offener Treff", "27-1005")];
+    expect(merge([[baby], [treff]])).toMatchObject({ events: [baby, treff], notes: [] });
+    expect(merge([[baby], [{ ...treff, url: "https://example.org/familie/27-1053" }]]).events).toHaveLength(1);
+  });
+
   it("regelmäßig: gleiche ID (gekürzter Titel, Ort) aus einem späteren Teil ist dasselbe Angebot, beide Titel im Hinweis", () => {
     const head = "MilchZeit – Offener Treff für Schwangere und Eltern mit Baby";
     const r = merge([
