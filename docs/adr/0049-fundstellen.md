@@ -1,6 +1,6 @@
 # ADR 0049 – Fundstellen statt Sondercode je Website
 
-Status: **angenommen** (2026-12-27, mit Plan 0071). Anlass ist der Einwand des Nutzers vom selben Tag: Eigener Code für einen Anbieter trägt nicht, wenn 20 bis 30 Städte dazukommen. Nachträge am selben Tag: Punkt 9, verschiedene Anzahl; Punkte 5 und 6, falscher Ort. Nachträge vom 2026-12-28: Punkt 5, ein Schuljahr begrenzt; Punkte 5 bis 7, fehlende und umgezogene Detailseiten. Nachtrag vom 2026-12-30: Punkt 5, die Kursseite prüft die Antwort.
+Status: **angenommen** (2026-12-27, mit Plan 0071). Anlass ist der Einwand des Nutzers vom selben Tag: Eigener Code für einen Anbieter trägt nicht, wenn 20 bis 30 Städte dazukommen. Nachträge am selben Tag: Punkt 9, verschiedene Anzahl; Punkte 5 und 6, falscher Ort. Nachträge vom 2026-12-28: Punkt 5, ein Schuljahr begrenzt; Punkte 5 bis 7, fehlende und umgezogene Detailseiten. Nachtrag vom 2026-12-30: Punkt 5, die Kursseite prüft die Antwort. Ergänzt durch ADR 0062 (2026-12-31, Plan 0097): Ein bestätigtes Urteil nimmt ein Angebot heraus, dessen Zeilen unverändert dastehen; `rereadFor` liest eine Seite von selbst einmal ganz neu.
 
 - **Ersetzt** ADR 0047 (fester Leser und Schlüssel des Anbieters).
 - **Ändert** ADR 0026, Punkt 2 und Konsequenzen: Gelesen wird, wenn auf der Seite etwas Neues steht, nicht mehr bei jedem anderen Eingabe-Hash. Eine Änderung an Prompt, Schema oder Modell liest von selbst nichts neu.

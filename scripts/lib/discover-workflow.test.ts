@@ -423,9 +423,10 @@ describe("discover.yml: lauf=pflege (Plan 0049, Nachtrag 3, Schritt B; S2)", () 
 describe("discover.yml: Zeitplan und Budget der Pflege (Plan 0049, S2, Teil C)", () => {
   const weekly = { EVENT: "schedule", SCHEDULE: "10 5 * * 3", JETZT_UTC: "2026-12-16T15:10:00Z" };
 
-  it("Cron mittwochs 05:10 → lauf=pflege, Modus aus PFLEGE_MODUS (leer = trocken), live nur auf main", () => {
+  it("Cron mittwochs 05:10 → lauf=pflege, Modus aus PFLEGE_MODUS (leer = live, ADR 0062), live nur auf main", () => {
     expect(outputOf(weekly, "lauf")).toBe("pflege");
-    expect(outputOf(weekly, "modus")).toBe("trocken");
+    expect(outputOf(weekly, "modus")).toBe("live");
+    expect(outputOf({ ...weekly, VAR_PFLEGE_MODUS: "trocken" }, "modus")).toBe("trocken");
     expect(outputOf(weekly, "timeout")).toBe("210");
     expect(outputOf({ ...weekly, VAR_PFLEGE_MODUS: "live" }, "modus")).toBe("live");
     expect(runModus({ ...weekly, VAR_PFLEGE_MODUS: "live", REF: "refs/heads/x" }).status).toBe(1);

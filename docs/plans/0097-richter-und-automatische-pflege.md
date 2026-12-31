@@ -237,6 +237,8 @@ Nach `data/raw` schreibt die Pflege nichts. Ein Nachtlauf neben `veroeffentliche
 
 Verfehlt P6 die 5 %, geht jedes `neu` vor dem ersten Erscheinen auch an die zweite Instanz, und P6 beginnt neu.
 
+**Ergebnis (2026-12-31):** bestanden, 0 von 34 falsch, IDs in der zweiten Nacht unverändert. Zahlen, Streitfall und Schwächen stehen in ADR 0062, „Messung“. Abweichungen vom Ablauf oben: Weil Nürnberg und Fürth nur 6 Angebote brachten, liefen auch Düsseldorf, Oldenburg und Potsdam mit. Die Nachtläufe liefen lokal, nur mit den betroffenen Anbietern, statt in Actions mit `stand`. `live` gilt im Zeitplan, sobald der Stand auf `main` ist.
+
 ### Zurückgestellt
 
 - **Vier Anbieter gleichzeitig.** Mit gespeichertem Zustand reicht die Zeit.
@@ -268,6 +270,7 @@ Was danach noch auf einen Menschen wartet, bekommt je ein Kapitel mit Review:
 | unbekannter oder unklarer Ort | zweiter Versuch mit einem starken Modell und dem Geocoder |
 | tote oder gesperrte Seite, neue Adresse | die Pflege sucht Ersatz und streicht die alte Seite |
 | rotes Größenbudget | noch offen; bis dahin hängt die Pflege nichts an und versucht es später wieder |
+| Pflege nur für Nürnberg und Fürth | Zeitplan auch für die übrigen Netze; Düsseldorf allein braucht dafür zwei Läufe (155 Min. für 41 Anbieter) |
 | Wächter-Issue | nur noch Nachricht über Ausfälle, die kein Lauf beheben kann (Anmeldung, Technik) |
 
 ## Risiken

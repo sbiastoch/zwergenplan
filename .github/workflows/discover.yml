@@ -12,9 +12,9 @@
 #
 # Mit `lauf=pflege` (Plan 0049, E5) läuft statt des Entdeckens die Pflege bekannter Anbieter: `pnpm pipeline pflege
 # --netz vgn`, mit dem Modell des Nachtlaufs, mittwochs 05:10 UTC per Zeitplan, Modus aus der Repo-Variable
-# PFLEGE_MODUS (leer = trocken). Live hängt sie je Anbieter Programmseiten an (ein Commit je Anbieter nach G1/G2,
+# PFLEGE_MODUS (leer = live, ADR 0062; ein Start von Hand bleibt ohne Angabe trocken). Live hängt sie je Anbieter Programmseiten an (ein Commit je Anbieter nach G1/G2,
 # G3 3 je Anbieter, 20 je Lauf); vor der Übergabe misst `katalog-budget` das Größenbudget und verwirft bei Rot die
-# Anhänge, im Trockenlauf misst es nur (--nur-messen). Issue „Pflege <datum>: n Seiten angehängt[, m nur berichtet]“
+# Anhänge, im Trockenlauf misst es nur (--nur-messen). Issue „Pflege <datum>: n Seiten angehängt“
 # (Nachtrag 6). `only` begrenzt die Anbieter, `stichprobe` misst Ziel 1 mit einem Seed (Nachtrag 3, Schritt C, nur
 # trocken).
 #
@@ -146,9 +146,9 @@ jobs:
         run: |
           fehler() { echo "::error::$1"; exit 1; }
           if [[ "$EVENT" == schedule ]]; then
-            # je Cron ein Lauf; PFLEGE_MODUS gilt nur für die Pflege (Plan 0049, E5)
+            # je Cron ein Lauf; live ohne Zutun (ADR 0062), PFLEGE_MODUS=trocken hält die Pflege an
             case "$SCHEDULE" in
-              "10 5 * * 3") lauf=pflege; modus="${VAR_PFLEGE_MODUS:-trocken}" ;;
+              "10 5 * * 3") lauf=pflege; modus="${VAR_PFLEGE_MODUS:-live}" ;;
               *) fehler "unbekannter Zeitplan: $SCHEDULE" ;;
             esac
           else
