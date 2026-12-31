@@ -21,7 +21,7 @@ import { appendCsvRow, type BrakeKind, type Brakes, costJsonl, summarizeCosts, t
 import { DiscoverState, type PflegeErgebnis, type Seite } from "../lib/discover-state.ts";
 import type { CallRecord, ExtractKeyParts, Extractor } from "../lib/extract.ts";
 import { type PageOutcome, programmeText } from "../lib/fetch.ts";
-import type { AngehaengtFile, Verworfen } from "../lib/katalog-budget.ts";
+import { type AngehaengtFile, mergeProofUnit, type Verworfen } from "../lib/katalog-budget.ts";
 import {
   type AnhaengenFile,
   careOrder,
@@ -75,6 +75,7 @@ import { decideUnit, withVerdicts } from "./admission-step.ts";
 import { GateError } from "./discover-git.ts";
 import { proofInput } from "./fetch-inputs.ts";
 import { readRaw, writeJson, writeRaw } from "./files.ts";
+import { type Geocoder, lookUpIn } from "./geocode.ts";
 import { refreshProvider } from "./refresh.ts";
 
 interface PflegeDeps {
@@ -83,6 +84,8 @@ interface PflegeDeps {
   /** eine Beilage abrufen wie der Nachtlauf (`fetchOutcome` über die Warteschlange je Host, M5) */
   fetchTask: (task: PageTask) => Promise<PageOutcome>;
   extractor: Extractor;
+  /** Lage der Orte, die der Katalog nicht kennt, wie im Nachtlauf (ADR 0052, 0057; Plan 0101, E6) */
+  geocoder: Pick<Geocoder, "geocodeExact" | "geocodeName" | "newOrte">;
   admit: Admit;
   appeal: Appeal;
 }
@@ -365,10 +368,10 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
         ...(proof.urteile ? { urteile: proof.urteile } : {}),
       };
       kandidaten.push(reported);
-      if (proof.ergebnis === "anhaengen" && proof.unit) {
+      if (proof.ergebnis === "anhaengen" && proof.raw) {
         mine.push({ proof, cand: reported, seite });
         current = withCandidate(current, proof.page);
-        comp = { ...comp, [id]: withUnit(comp[id], unitIdOf(proof.page), proof.unit) };
+        comp = { ...comp, [id]: proof.raw };
       }
       o.log(`  ${id}: ${proof.ergebnis} ${url}${proof.grund ? ` (${proof.grund})` : ""}`);
     }
@@ -445,12 +448,14 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
     const s = o.states[regionId];
     if (!s) continue;
     const inRegion = (pid: string) => byId.get(pid)?.region === regionId;
-    states[regionId] = nextState(s, {
+    const next = nextState(s, {
       cared: cared.filter(inRegion),
       checked: checked.filter((c) => inRegion(c.anbieter)),
       seen: new Map([...seen].filter(([pid]) => inRegion(pid))),
       today: o.today,
     });
+    // Treffer für den Nachtlauf, der die angehängten Seiten liest: Er fragte sonst dieselben Anschriften noch einmal
+    states[regionId] = { ...next, orte: { ...next.orte, ...o.deps.geocoder.newOrte(regionId) } };
   }
   const costs = summarizeCosts(calls, { cached: 0 });
   const dauerMin = Math.round((clock() - started) / 60_000);
@@ -541,12 +546,6 @@ export function restateVerworfen(dataDir: string, v: Verworfen): void {
 /** `render` des Kandidaten, falls gesetzt (Katalogeintrag für `angehaengt.json`) */
 const pick = (page: Anbieter["programme"][number]) => (page.render ? { render: page.render } : {});
 
-/** Vergleichsstand des Anbieters mit der Einheit einer im Lauf angehängten Seite */
-function withUnit(raw: ProviderRaw | undefined, unitId: string, unit: UnitState): ProviderRaw {
-  const { places, units = {} } = raw ? raw : {};
-  return { version: 2, units: { ...units, [unitId]: unit }, ...(places ? { places } : {}) };
-}
-
 /** Beilagen (`use: verfuegbarkeit`) eines Anbieters: einmal je Anbieter abgerufen, von allen Kandidaten geteilt (M5) */
 function beilagenOf(o: PflegeOptions, provider: Anbieter): () => Promise<Map<number, PageOutcome>> {
   let loading: Promise<Map<number, PageOutcome>> | undefined;
@@ -570,8 +569,8 @@ interface Proof {
   hinweise: string[];
   calls: CallRecord[];
   abort?: Stop;
-  /** Zustand der Einheit bei `anhaengen` (Vergleich für weitere Kandidaten im Lauf) */
-  unit?: UnitState;
+  /** Stand des Anbieters mit dieser Einheit bei `anhaengen` (Vergleich für weitere Kandidaten im Lauf) */
+  raw?: ProviderRaw;
   /** Rohdatei des Beweises relativ zu `runDir` (`angehaengt.json`, katalog-budget) */
   beweis?: string;
   urteile?: Judged[];
@@ -647,15 +646,25 @@ async function prove(
   )
     hinweise.push(`Eingabe in Teilen (${unit.text.length} Zeichen)`);
 
-  // frisch je Kandidat: ein früherer Beweis darf nicht als Vorstand gelten (B1)
+  // frisch je Kandidat: ein früherer Beweis darf nicht als Vorstand gelten (B1). Nur die Orte des Anbieters kennt er,
+  // sonst schlüge er sie noch einmal nach und vergäbe ihre IDs neu
   const dir = join(o.runDir, "beweis", provider.id, String(c.n));
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
+  const known = c.comparison[provider.id];
+  if (known?.places || known?.unclearIssued)
+    writeRaw(dir, provider.id, {
+      version: 2,
+      units: {},
+      ...(known.places ? { places: known.places } : {}),
+      ...(known.unclearIssued ? { unclearIssued: known.unclearIssued } : {}),
+    });
   const now = o.now();
   const r = await refreshProvider({
     provider: entry,
     fetched: input,
     extractor: o.deps.extractor,
+    lookUp: lookUpIn(o.deps.geocoder, provider.region),
     signal: o.signal,
     keyParts: o.keyParts,
     freeDays: o.freeDays,
@@ -683,6 +692,7 @@ async function prove(
       entry: withCandidate(provider, candidate),
       unitId,
       unit: unitState,
+      found: raw,
       previous: o.previous,
       today: o.today,
       freeDays: o.freeDays,
@@ -702,7 +712,10 @@ async function prove(
     return done("ohne-ertrag", "kein Kleinkindbezug im Text", { calls: r.calls, hinweise });
 
   const isFuture = (x: Offer) => x.sessions.some((s) => berlinIsoDate(s.start) >= o.today);
-  const merged = withFoundVenues(c.catalog, venuesFrom(c.comparison));
+  const merged = withFoundVenues(
+    c.catalog,
+    venuesFrom({ ...c.comparison, [provider.id]: mergeProofUnit(known, unitId, state, raw) }),
+  );
   const self = merged.find((p) => p.id === provider.id);
   if (self?.role !== "anbieter") return done("fehler", "Anbieter fehlt im Katalog", { calls: r.calls, hinweise });
   const calls = [...r.calls];
@@ -756,7 +769,7 @@ async function prove(
     hinweise,
     urteile,
     neu: night.candidate,
-    unit: judged,
+    raw: mergeProofUnit(known, unitId, judged, raw),
     beweis: relative(o.runDir, join(dir, `${provider.id}.json`)),
   });
 }

@@ -165,6 +165,34 @@ describe("katalogBudget (Plan 0049, E3)", () => {
     expect(subjects(s)[0]).toBe("data: Pflege 2026-10-06 (1 Seite angehängt)");
   });
 
+  it("Orte des Beweises gehen mit in den Messbuild, sonst kennt er sie nicht (Plan 0101, E6)", () => {
+    const s = setup();
+    const file = join(s.runDir, `beweis/${P}/0/${P}.json`);
+    const places = [
+      {
+        id: `${P}-musterweg-7`,
+        name: "Turnhalle",
+        address: "Musterweg 7, 90402 Nürnberg",
+        since: "2026-10-06",
+        reason: "kein-treffer",
+        lastTry: "2026-10-06",
+      },
+    ];
+    writeFileSync(file, json({ ...JSON.parse(readFileSync(file, "utf8")), places, unclearIssued: 2 }));
+    const seen: unknown[] = [];
+    const { run } = runner({
+      onStep: (cwd) => {
+        const { places: p, unclearIssued } = JSON.parse(
+          readFileSync(join(cwd, "data/raw/familientreff-beispiel.json"), "utf8"),
+        );
+        seen.push({ p, unclearIssued });
+      },
+    });
+    expect(budget(s, run).ergebnis).toBe("gruen");
+    expect(seen.slice(0, 4)).toEqual(Array(4).fill({ p: undefined, unclearIssued: undefined }));
+    expect(seen.slice(4)).toEqual(Array(4).fill({ p: places, unclearIssued: 2 }));
+  });
+
   it("erst die Einheit der angehängten Seite reißt das Budget: Anhang verworfen, nur der Zustands-Commit bleibt", () => {
     const s = setup();
     const { run } = runner({ grossUnit: `seite:${NEW}` });

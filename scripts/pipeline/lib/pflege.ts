@@ -10,6 +10,7 @@ import { type Anbieter, Offer, type OffersFile, type Provider } from "../../../s
 import { addDays, berlinIsoDate, daysBetween, formatGermanDate } from "../../../src/domain/time.ts";
 import { buildFromState } from "./build-offers.ts";
 import type { DiscoverState, PflegeErgebnis, Seite } from "./discover-state.ts";
+import { mergeProofUnit } from "./katalog-budget.ts";
 import type { ProviderRaw, UnitState, Verdict } from "./raw.ts";
 import { eventUnits } from "./refresh.ts";
 import { adoptedOn, unitIdOf, unitsOf } from "./units.ts";
@@ -117,7 +118,8 @@ export function withCandidate(provider: Anbieter, page: Programm): Anbieter {
  * und einmal mit der Einheit des Kandidaten im Katalogeintrag `entry`. Angebote des Kandidaten sind die des zweiten
  * Builds mit Ursprung in seinem Batch; verglichen wird mit dem ersten. Ein Build reicht nicht: Beim Vereinigen gewinnt
  * die erste Einheit (Katalogreihenfolge, Einheiten im Fehler und `kandidaten` danach), ein Angebot, das der Kandidat
- * mit `kandidaten` teilt, hätte dort den Ursprung des Kandidaten und fehlte im Vergleich.
+ * mit `kandidaten` teilt, hätte dort den Ursprung des Kandidaten und fehlte im Vergleich. `found`: Orte, die erst die
+ * Seite des Kandidaten nennt; sie zählen nur im zweiten Build.
  */
 export function simulateNight(o: {
   comparison: Readonly<Record<string, ProviderRaw>>;
@@ -125,6 +127,7 @@ export function simulateNight(o: {
   entry: Anbieter;
   unitId: string;
   unit: UnitState;
+  found?: Pick<ProviderRaw, "places" | "unclearIssued">;
   previous: OffersFile | undefined;
   today: string;
   freeDays: Readonly<Record<string, string>>;
@@ -134,9 +137,8 @@ export function simulateNight(o: {
 }): { candidate: Offer[]; own: Offer[]; neighbors: Offer[]; errors: string[] } {
   const id = o.entry.id;
   const base = o.comparison[id];
-  const { units, places } = base ? base : { units: {} };
-  // Sonst fehlten hier die Angebote an gefundenen Orten, und jede Seite, die sie nennt, hätte Ertrag
-  const own = places ? { places } : {};
+  // samt Orten: Sonst fehlten hier die Angebote an gefundenen, und jede Seite, die sie nennt, hätte Ertrag
+  const own: ProviderRaw = { version: 2, units: base?.units ?? {}, ...(base?.places ? { places: base.places } : {}) };
   const others: Record<string, ProviderRaw> = {};
   for (const n of o.neighbors ?? []) {
     const r = o.comparison[n];
@@ -158,9 +160,9 @@ export function simulateNight(o: {
       // Ein Kurs, den keine Seite mehr nennt, gilt hier nicht als vorhanden: Eine Seite, die ihn noch nennt, hat Ertrag
       keepRunning: false,
     });
-  const before = build({ ...others, [id]: { version: 2, units, ...own } }, o.catalog);
+  const before = build({ ...others, [id]: own }, o.catalog);
   const after = build(
-    { ...others, [id]: { version: 2, units: { ...units, [o.unitId]: o.unit }, ...own } },
+    { ...others, [id]: mergeProofUnit(own, o.unitId, o.unit, o.found) },
     o.catalog.map((p) => (p.id === id ? o.entry : p)),
   );
   const isCandidate = (x: Offer) => {

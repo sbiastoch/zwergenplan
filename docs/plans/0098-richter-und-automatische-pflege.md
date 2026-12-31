@@ -386,7 +386,7 @@ Was danach noch auf einen Menschen wartet, bekommt je ein Kapitel mit Review:
 Abgestimmt am 2026-12-31 mit zwei parallelen Sessions; die Zeilen bleiben hier, bis der Nutzer den jeweiligen Plan freigibt:
 
 - **ID-Gate** (erste Zeile): übernimmt Plan 0100 (Lücken bei Preis, Alter und Plätzen; im Entwurf). Er sucht auch Seiten mit fehlenden Angaben zu bekannten Angeboten. Terminseiten und der Ersatz für tote Seiten bleiben hier.
-- **Pflege der übrigen Netze:** übernimmt Plan 0101 (nach Auskunft der anderen Session vom Nutzer am 2026-12-31 freigegeben), direkt von `main` aus. Beim Zusammenführen anzupassen: `pflege_kam` und die Laufzeit-Bedingung des Monatslaufs im Job `modus`, denn sie kennen nur den Mittwoch.
+- **Pflege der übrigen Netze:** umgesetzt mit Plan 0101, je Netz ein Tag (Mi bis Sa). Im Monatslauf angepasst: Er lässt der Pflege an allen vier Tagen den Vortritt; fünf Tage in Folge enthalten immer einen ohne Pflege.
 
 | heute von Hand | soll |
 |---|---|
@@ -395,7 +395,7 @@ Abgestimmt am 2026-12-31 mit zwei parallelen Sessions; die Zeilen bleiben hier, 
 | unbekannter oder unklarer Ort | zweiter Versuch mit einem starken Modell und dem Geocoder |
 | tote oder gesperrte Seite, neue Adresse | die Pflege sucht Ersatz und streicht die alte Seite |
 | rotes Größenbudget | noch offen; bis dahin hängt die Pflege nichts an und versucht es später wieder |
-| Pflege nur für Nürnberg und Fürth | Zeitplan auch für die übrigen Netze; Düsseldorf allein braucht dafür zwei Läufe (155 Min. für 41 Anbieter) |
+| Pflege nur für Nürnberg und Fürth | umgesetzt mit Plan 0101: je Netz ein Tag im Zeitplan |
 | Wächter-Issue | nur noch Nachricht über Ausfälle, die kein Lauf beheben kann (Anmeldung, Technik) |
 
 ## Risiken
