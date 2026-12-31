@@ -178,12 +178,15 @@ export async function followList(o: {
 
     const bars: Array<Stop & { pages: number }> = [];
     let atStart = base;
+    /** Seiten, die der Lauf in dieser Leiste las, auch leere */
+    let read = 0;
     const startBar = () => {
       doubtful = undefined;
       previous = standOf(shown);
       calendar = calendarReader({ today, until });
       calendar.read(shown.text);
       atStart = stands.length;
+      read = 0;
     };
     const endBar = (stop: Stop) => {
       const pages = stands.length - atStart;
@@ -194,11 +197,13 @@ export async function followList(o: {
     const counted = () =>
       base + bars.reduce((sum, b) => sum + (b.isOpenEnded ? 0 : b.pages), 0) + (stands.length - atStart);
     const settled = (left?: string): List => {
-      const isOpenEnded = bars.some((b) => b.isOpenEnded) && !bars.some((b) => !b.isOpenEnded && b.pages > 0);
-      const pages = isOpenEnded ? stands.length : counted();
       // Klappte der Klick nur auf, was schon im Text stand, ist alles gelesen
       const isDry = stands.length === base && !bars.some((b) => b.isRepeated);
       const reason = left ?? (isDry ? "Kein Klick brachte neue Termine" : undefined);
+      // Nur ein Kalender ohne Ende: Neben einer Liste, die heute nichts brachte, nähme er dieser den Schutz
+      const isOpenEnded =
+        !reason && bars.some((b) => b.isOpenEnded) && bars.every((b) => b.isOpenEnded || b.isRepeated);
+      const pages = isOpenEnded ? stands.length : counted();
       const stop = reason ? noWay(reason) : (bars.find((b) => b.end === "unklar") ?? { end: "ende" as const });
       return finish({ end: stop.end, ...(stop.reason ? { reason: stop.reason } : {}), isOpenEnded }, pages);
     };
@@ -217,7 +222,7 @@ export async function followList(o: {
         return finish(hasTurned ? { end: r.kind, reason: `${nameOf(page)}: ${reason}` } : noWay(reason), counted());
       }
       if (r.kind === "fertig") {
-        endBar(atLast());
+        if (read > 0) endBar(atLast());
         return settled(r.left);
       }
       if (r.kind === "leiste-zu-ende") {
@@ -225,6 +230,7 @@ export async function followList(o: {
         continue;
       }
       hasTurned = true;
+      read++;
       turnedDetails.push(...(r.page.details ?? []));
       more.push({ url: r.page.finalUrl ?? r.page.url, ok: true, chars: r.page.text.length });
       const stop = take(standNow(r.page), nameOf(page));
@@ -237,14 +243,22 @@ export async function followList(o: {
     }
   };
 
+  /** Alle Links sind gelesen. Steht daneben ein Knopf, führt er vielleicht eine zweite Liste weiter; bekannt ist keine */
+  const linksDone = (stop: Stop): List =>
+    finish(
+      first.list?.next && first.list.more
+        ? { ...stop, end: "ohne-weg", reason: "Neben der Blätterleiste steht ein Knopf zum Nachladen" }
+        : stop,
+    );
+
   const seen = [first.url, start];
   let current = first;
   for (let number = 2; ; number++) {
     const name = nameOf(number);
     const next = current.list?.next;
-    if (next === undefined) return current.list?.more ? press(current, number) : finish(atLast());
-    if (o.catalog.some((url) => samePage(url, next))) return finish({ end: "ende" });
-    if (seen.some((url) => samePage(url, next))) return finish({ end: "unklar", reason: `${name}: schon gelesen` });
+    if (next === undefined) return current.list?.more ? press(current, number) : linksDone(atLast());
+    if (o.catalog.some((url) => samePage(url, next))) return linksDone({ end: "ende" });
+    if (seen.some((url) => samePage(url, next))) return linksDone({ end: "unklar", reason: `${name}: schon gelesen` });
     if (o.maxPages !== undefined && number > o.maxPages) return finish({ end: "ende" });
     seen.push(next);
     const page = await o.fetchPage(next, number, start);
@@ -259,7 +273,7 @@ export async function followList(o: {
     }
     more.push({ url: next, ok: true, chars: page.text.length });
     const stop = take(standOf(page), name);
-    if (stop) return finish(stop);
+    if (stop) return linksDone(stop);
     current = page;
   }
 }

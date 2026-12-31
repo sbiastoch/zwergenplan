@@ -87,7 +87,9 @@ function mark({ name, key, prefix }: { name: string; key: string; prefix: number
   }
 }
 
-const WATCHED: ReadonlySet<string> = new Set(["xhr", "fetch", "document"]);
+const WATCHED: ReadonlySet<string> = new Set(["xhr", "fetch", "document", "script"]);
+/** Holt ein Skript Daten („?callback=“), gilt `robots.txt` wie für jede andere Anfrage; sonst gehört es zur Seite */
+const IS_SCRIPT_DATA = /[?&](?:\w*callback|jsonp\w*)=/i;
 
 /**
  * Hält fest, was die offene Seite anfragt, und lässt nur zu, was `robots.txt` erlaubt. Ein Dokument, das kein `GET` ist,
@@ -127,7 +129,7 @@ async function watchRequests(
     const entry = byRequest.get(r);
     if (!entry) return;
     if (status < 400) end(entry, "beantwortet");
-    else end(entry, "gescheitert", `HTTP ${status}`);
+    else Object.assign(end(entry, "gescheitert", `HTTP ${status}`), { status });
   });
   context.on("requestfailed", (r) => {
     const entry = byRequest.get(r);
@@ -147,8 +149,14 @@ async function watchRequests(
     };
     if (entry && r.resourceType() === "document" && r.method() !== "GET")
       return refuse("gesperrt", "Der Knopf sendet ein Formular ab");
+    const isData = r.resourceType() !== "script" || IS_SCRIPT_DATA.test(r.url());
     try {
-      if (entry) await check(r.url());
+      if (entry && isData) {
+        entry.isHeld = true;
+        await check(r.url()).finally(() => {
+          entry.isHeld = false;
+        });
+      }
     } catch (e) {
       // War nur die robots.txt gerade nicht zu lesen, ist nichts gesperrt
       const isBanned = e instanceof RobotsError && e.klasse === "gesperrt";

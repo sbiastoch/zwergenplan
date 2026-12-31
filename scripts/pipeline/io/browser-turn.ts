@@ -7,12 +7,14 @@ import { standOf } from "../lib/calendar-end.ts";
 import { programmeText } from "../lib/fetch.ts";
 import type { FetchedPage } from "../lib/html-extract.ts";
 import { isListPage } from "../lib/next-page.ts";
-import { requestLog, type SeenRequest } from "../lib/turn-requests.ts";
-import { bringsMore, KEY, leadsAway, MARK, namesMore, turnPlan, turnTargets } from "../lib/turn-targets.ts";
+import { reasonOf, requestLog, type SeenRequest } from "../lib/turn-requests.ts";
+import { KEY, leftOver, MARK, namesMore, newsIn, turnPlan, turnTargets } from "../lib/turn-targets.ts";
 
 /** Widgets laden nach: gewartet wird, bis die Textlänge zwei Takte gleich bleibt, höchstens so lange */
 export const SETTLE_TIMEOUT_MS = 15_000;
 export const SETTLE_TICK_MS = 1000;
+/** Fragt der Lauf dabei noch `robots.txt` eines anderen Hosts, zählt das nicht mit, aber mehr als das nie */
+const HELD_TIMEOUT_MS = 60_000;
 
 /** Eine offene Seite, so schmal wie hier gebraucht */
 export interface LivePage {
@@ -41,10 +43,12 @@ export const withoutMarks = (html: string): string => html.replace(MARKS, "");
 
 /** Wartet, bis die Seite ruht, und nennt, was man dann sieht. `isBusy`: Läuft noch etwas, auf das es ankommt? */
 async function settle(live: LivePage, isBusy: () => boolean): Promise<string> {
-  const deadline = Date.now() + SETTLE_TIMEOUT_MS;
+  const latest = Date.now() + HELD_TIMEOUT_MS;
+  let deadline = Date.now() + SETTLE_TIMEOUT_MS;
   let last = await live.visibleText();
   for (let stable = 0; Date.now() < deadline && (stable < 2 || isBusy()); ) {
     await live.wait(SETTLE_TICK_MS);
+    if (live.requests.some((r) => r.isHeld)) deadline = Math.min(latest, Date.now() + SETTLE_TIMEOUT_MS);
     const seen = await live.visibleText();
     stable = seen.length === last.length ? stable + 1 : 0;
     last = seen;
@@ -69,14 +73,19 @@ export function turner(o: {
   const read = (html: string) => ({ html, url: live.url(), text: programmeText("html", html, live.url()) });
   /** Der letzte Stand, den der Lauf las */
   let shown = read(o.html);
+  const start = { html: o.html, finalUrl: shown.url, first };
   let hasPressed = false;
   let isLost = false;
-  const log = requestLog(live.requests);
+  /** Von der Liste fehlt etwas; `isLast`: Vielleicht fehlt sie ganz, dann hülfe Weiterblättern nicht */
+  let gap: { failed: Turned; isLast: boolean } | undefined;
+  /** Die Website hat hinter der letzten Seite einen Fehler gemeldet */
+  let pastEnd: string | undefined;
+  const log = requestLog(live.requests, new URL(first).host);
   const targetsOf = ({ html, url }: { html: string; url: string }) => turnTargets({ html, finalUrl: url, first });
-  const failure = (r: SeenRequest): Turned => {
-    const reason = r.reason ?? "keine Antwort nach dem Klick";
-    return { kind: r.state === "gesperrt" ? "gesperrt" : "gestoert", reason };
-  };
+  const failure = (r: SeenRequest): Turned => ({
+    kind: r.state === "gesperrt" ? "gesperrt" : "gestoert",
+    reason: reasonOf(r),
+  });
 
   /** Drückt den Knopf, wie er jetzt dasteht: Beim Warten auf den Host baute das Skript die Seite vielleicht neu */
   const pressNow = async (): Promise<boolean> => {
@@ -100,9 +109,17 @@ export function turner(o: {
     if (move?.state === "gescheitert" || move?.state === "gesperrt") return failure(move);
     // Manche Seite schickt alles mit und klappt es nur auf: Das Dokument bleibt gleich, zu sehen ist mehr
     const isUnfolded = namesMore(after, [before]);
-    const isFresh = isUnfolded || bringsMore(now.text, shown.text);
-    const failed = log.failed(isFresh);
-    if (failed) return failure(failed);
+    const found = [newsIn(now.text, shown.text), isUnfolded ? newsIn(after, before) : "nichts"] as const;
+    const news = (["sicher", "vielleicht"] as const).find((n) => found.includes(n)) ?? "nichts";
+    const failed = log.failed(news);
+    if (failed && news !== "nichts") {
+      // Was dasteht, ist gelesen und bleibt; gestört ist die Liste trotzdem
+      gap = { failed: failure(failed), isLast: news === "vielleicht" };
+    } else if (failed && log.isPastEnd(failed)) {
+      pastEnd ??= `Hinter der letzten Seite: ${reasonOf(failed)}`;
+      shown = now;
+      return "ohne Wirkung";
+    } else if (failed) return failure(failed);
     if (!isUnfolded && standOf(now.text) === standOf(shown.text)) {
       shown = now;
       return "ohne Wirkung";
@@ -119,7 +136,7 @@ export function turner(o: {
         return "ohne Wirkung";
       }
     }
-    log.learn(isFresh);
+    log.learn(news);
     shown = now;
     return {
       kind: "seite",
@@ -127,16 +144,20 @@ export function turner(o: {
     };
   };
 
+  /** Warum die Liste vielleicht doch weitergeht */
+  const leftAtEnd = (): string | undefined => {
+    if (!hasPressed) return "Knopf nicht sichtbar";
+    const end = { html: shown.html, finalUrl: shown.url, first };
+    return plan.left() ?? log.doubt() ?? pastEnd ?? leftOver({ start, end, shown: plan.shown() });
+  };
+
   return async (nextBar) => {
+    if (gap?.isLast) return gap.failed;
     if (nextBar) plan.nextBar(targetsOf(shown));
     if (isLost) return { kind: "fertig", left: "Der Klick führte weg, und zurück geht es nicht" };
     const target = plan.next(targetsOf(shown));
     if (target === "leiste-zu-ende") return { kind: target };
-    if (target === "fertig") {
-      const isAway = leadsAway({ html: shown.html, finalUrl: shown.url, first });
-      const left = plan.left() ?? (isAway ? "„Nächste Seite“ führt aus der Liste" : undefined);
-      return { kind: target, left: hasPressed ? left : "Knopf nicht sichtbar" };
-    }
+    if (target === "fertig") return gap?.failed ?? { kind: target, left: leftAtEnd() };
     hasPressed = true;
     // Lädt die Liste von einem anderen Host, gilt auch dessen Abstand
     const { host } = new URL(shown.url);

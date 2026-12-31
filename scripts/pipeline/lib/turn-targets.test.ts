@@ -1,23 +1,31 @@
 import { load } from "cheerio";
 import { describe, expect, it } from "vitest";
 import { ENTRY } from "./next-page.ts";
-import { addedPart, bringsMore, isControl, leadsAway, type TurnTarget, turnPlan, turnTargets } from "./turn-targets.ts";
+import { addedPart, isControl, leftOver, newsIn, type TurnTarget, turnPlan, turnTargets } from "./turn-targets.ts";
 
 const LIST = "https://verein.example.org/kurse";
 /** Nummeriert wie der Browser; was `hidden` ist, bekommt keine Nummer */
 const marked = (html: string) => {
   const $ = load(html, null, false);
+  let keys = 0;
   $("a, button, [role=button]")
     .filter((_, el) => $(el).attr("hidden") === undefined)
     .each((i, el) => {
       $(el).attr("data-zp", String(i));
+      const unnamed = [el, ...$(el).parents().toArray()].filter((e) => $(e).attr("data-zp-key") === undefined);
+      for (const e of unnamed) $(e).attr("data-zp-key", `k${keys++}`);
     });
   return $.html();
 };
 const targets = (html: string, over: { finalUrl?: string; first?: string } = {}) =>
   turnTargets({ html: marked(html), finalUrl: LIST, first: LIST, ...over });
 const short = (list: readonly TurnTarget[]) =>
-  list.map((t) => [t.kind, t.page, t.bar].filter((x) => x !== undefined).join(" "));
+  list.map((t) =>
+    [t.kind, t.page, t.bar]
+      .filter((x) => x !== undefined)
+      .join(" ")
+      .replace(/ k\d+$/, ""),
+  );
 const pager = (inner: string) => `<ul class="pagination">${inner}</ul>`;
 
 describe("turnTargets: welche Knöpfe in Frage kommen (Plan 0103, E3)", () => {
@@ -26,17 +34,14 @@ describe("turnTargets: welche Knöpfe in Frage kommen (Plan 0103, E3)", () => {
       `<li class="page-item"><button class="page-link">1</button></li><li class="page-item"><button class="page-link">2</button></li>
        <li class="page-item"><button class="page-link" aria-label="Nächste Seite"></button></li><li><button>›</button></li>`,
     );
-    expect(short(targets(html))).toEqual(["zahl 1 leiste 0", "zahl 2 leiste 0", "weiter leiste 0", "weiter leiste 0"]);
+    expect(short(targets(html))).toEqual(["zahl 1 leiste", "zahl 2 leiste", "weiter leiste", "weiter leiste"]);
+    expect(new Set(targets(html).map((t) => t.bar)).size).toBe(1);
   });
 
   it("zwei gleich gebaute Leisten sind zwei", () => {
     const bar = pager(`<button>2</button><button>»</button>`);
-    expect(short(targets(`<p>Kalender</p>${bar}<p>Kurse</p>${bar}`))).toEqual([
-      "zahl 2 leiste 0",
-      "weiter leiste 0",
-      "zahl 2 leiste 1",
-      "weiter leiste 1",
-    ]);
+    const [a, b, c, d] = targets(`<p>Kalender</p>${bar}<p>Kurse</p>${bar}`).map((t) => t.bar);
+    expect([a === b, c === d, a === c]).toEqual([true, true, false]);
   });
 
   it("„Nächste Seite“ außerhalb einer Leiste ist eine eigene, ein Knopf zum Nachladen heißt nach seiner Beschriftung", () => {
@@ -67,7 +72,7 @@ describe("turnTargets: welche Knöpfe in Frage kommen (Plan 0103, E3)", () => {
 
   it("ein Link nur, wenn er in der Liste bleibt; `#` und `javascript:` sind Knöpfe", () => {
     expect(short(targets(pager(`<a href="?page=2">2</a><a href="/termine/2">3</a><a href="/blog/x">›</a>`)))).toEqual([
-      "zahl 2 leiste 0",
+      "zahl 2 leiste",
     ]);
     const links = targets(
       `<a href="#">Mehr anzeigen</a><a href="javascript:mehr()">Mehr anzeigen</a><a href="/a">Mehr anzeigen</a>`,
@@ -81,15 +86,18 @@ describe("turnTargets: welche Knöpfe in Frage kommen (Plan 0103, E3)", () => {
     expect(targets(pager(`<a href="/kurse/2">›</a>`), second)).toEqual([]);
   });
 
-  it("„Nächste Seite“ auch mit der Zahl im Pfad; führt sie woandershin, sagt es `leadsAway`", () => {
+  it("„Nächste Seite“ auch mit der Zahl im Pfad; führt sie woandershin, sagt es `leftOver`", () => {
     const first = "https://verein.example.org/event/1/77";
     const at = { first, finalUrl: "https://verein.example.org/event/2/77" };
     const next = (href: string) => `<a href="${href}">Nächste Seite</a>`;
     expect(short(targets(next("/event/3/77"), at))).toEqual(["weiter nächste seite"]);
     for (const href of ["/event/3/78", "/blog/2"]) expect(targets(next(href), at)).toEqual([]);
-    expect(leadsAway({ html: marked(next("/blog/2")), ...at })).toBe(true);
-    for (const html of [next("/event/3/77"), next("#"), `<a href="/blog">Blog</a>`])
-      expect(leadsAway({ html: marked(html), ...at })).toBe(false);
+    const left = (html: string) => {
+      const page = { html: marked(html), ...at };
+      return leftOver({ start: page, end: page, shown: new Map() });
+    };
+    expect(left(next("/blog/2"))).toBe("„Nächste Seite“ führt aus der Liste");
+    for (const html of [next("/event/3/77"), next("#"), `<a href="/blog">Blog</a>`]) expect(left(html)).toBeUndefined();
   });
 
   it("eine Zahl in der Beschriftung macht keinen anderen Knopf", () => {
@@ -119,7 +127,13 @@ describe("turnPlan: welcher Knopf als nächster (Plan 0103, E3)", () => {
     isLink: false,
   });
   const go = (bar = "leiste 0"): TurnTarget => ({ ref: "w", kind: "weiter", bar, isLink: false });
-  const more = (ref: string, bar = "mehr anzeigen"): TurnTarget => ({ ref, kind: "mehr", bar, isLink: false });
+  const more = (ref: string, bar = "mehr anzeigen"): TurnTarget => ({
+    ref,
+    own: ref,
+    kind: "mehr",
+    bar,
+    isLink: false,
+  });
   const ref = (p: ReturnType<ReturnType<typeof turnPlan>["next"]>) => (typeof p === "object" ? p.ref : p);
 
   it("in der Leiste die nächste Zahl, sonst der Pfeil", () => {
@@ -194,6 +208,48 @@ describe("turnPlan: welcher Knopf als nächster (Plan 0103, E3)", () => {
     expect([plan.next(both), plan.left()]).toEqual(["fertig", undefined]);
   });
 
+  it("schaltet das Skript den ersten ab, sobald seine Liste zu Ende ist, kommt der zweite dran", () => {
+    const plan = turnPlan(1);
+    plan.next([more("a"), more("b")]);
+    plan.pressed(true);
+    plan.next([more("a"), more("b")]);
+    plan.pressed(false);
+    expect(ref(plan.next([more("b")]))).toBe("b");
+    // Ebenso, wenn schon der Inhalt sagte, dass nichts mehr kommt
+    const other = turnPlan(1);
+    for (let i = 0; i < 2; i++) {
+      other.next([more("a"), more("b")]);
+      other.pressed(true);
+    }
+    other.nextBar([more("b")]);
+    expect(ref(other.next([more("b")]))).toBe("b");
+  });
+
+  it("baut das Skript die Knöpfe neu, bleibt der erledigte erledigt; fehlt einer, gilt der übrige als offen", () => {
+    const plan = turnPlan(1);
+    plan.next([more("a"), more("b")]);
+    plan.pressed(false);
+    expect(ref(plan.next([more("c"), more("d")]))).toBe("d");
+    plan.pressed(false);
+    expect(plan.next([more("e"), more("f")])).toBe("fertig");
+    const fewer = turnPlan(1);
+    fewer.next([more("a"), more("b")]);
+    fewer.pressed(false);
+    expect(ref(fewer.next([more("c")]))).toBe("c");
+  });
+
+  it("öffnete der Browser Seite 3 und zeigt die Leiste sie als Knopf, geht es nach Bekanntem dort weiter", () => {
+    const plan = turnPlan(3);
+    const bar = [n(1), n(2), n(3), n(4)];
+    expect(ref(plan.next(bar))).toBe("z2");
+    plan.pressed(true);
+    plan.nextBar(bar);
+    expect(ref(plan.next(bar))).toBe("z4");
+    plan.pressed(true);
+    plan.nextBar(bar);
+    expect(plan.next(bar)).toBe("fertig");
+  });
+
   it("verschwindet er nach dem Klick, ist es einer je Karte: Dann ist die Gruppe zu Ende, und der Bericht nennt den Rest", () => {
     const plan = turnPlan(1);
     plan.next([more("a"), more("b"), more("c")]);
@@ -250,22 +306,59 @@ describe("turnPlan: Leisten, die verschwinden oder neu entstehen (Plan 0103, E3)
   });
 });
 
+describe("leftOver: Endet die Liste, obwohl noch etwas weiterführt? (Plan 0103, E3)", () => {
+  const more = (attributes = "") => `<button ${attributes}>Weitere Termine laden</button>`;
+  const left = (html: string, shown: Record<string, string[]> = {}, before = "") => {
+    const page = (body: string) => ({ html: marked(body), finalUrl: LIST, first: LIST });
+    return leftOver({ start: page(before), end: page(html), shown: new Map(Object.entries(shown)) });
+  };
+  const HIDDEN = "Ein weiterer Knopf ist nicht sichtbar";
+
+  it("in einem Reiter, der zu ist, auch neben einem Knopf, den der Lauf drückte", () => {
+    expect(left(more("hidden"))).toBe(HIDDEN);
+    expect(left(`${more()}${more("hidden")}`)).toBe(HIDDEN);
+    expect(left(`<button hidden>Nächste Seite</button>`)).toBe(HIDDEN);
+    const bar = pager(`<button hidden>1</button><button hidden>2</button><button hidden>›</button>`);
+    expect(left(bar)).toBe(HIDDEN);
+  });
+
+  it("nicht, was man vorher sah und die Website auf der letzten Seite ausblendet, auch neu gebaut", () => {
+    expect(left(more(`hidden data-zp-key="k9"`))).toBeUndefined();
+    const label = "weitere termine laden";
+    expect(left(more("hidden"), { [label]: ["alt"] })).toBeUndefined();
+    expect(left(more("hidden") + more("hidden"), { [label]: ["alt"] })).toBe(HIDDEN);
+    // War es von Anfang an verborgen, ist es nicht der Knopf, der gerade verschwand
+    expect(left(more("hidden"), { [label]: ["alt"] }, more() + more("hidden"))).toBe(HIDDEN);
+    expect(left(pager(`<button>1</button><button hidden>›</button>`))).toBeUndefined();
+  });
+
+  it("sendet er ein Formular ab, steht das da; Abgeschaltetes und andere Links zählen nicht", () => {
+    expect(left(`<form method="post">${more()}</form>`)).toBe("Der Knopf sendet ein Formular ab");
+    expect(left(more("hidden disabled"))).toBeUndefined();
+    expect(left(`<a href="/blog" hidden>Weitere Veranstaltungen</a>`)).toBeUndefined();
+    expect(left(pager(`<button hidden>1</button>`))).toBeUndefined();
+  });
+});
+
 describe("Was sich mit jedem Klick ändert und was nicht (Plan 0103, E6)", () => {
-  it.each(["20 von 48 Angeboten", "1–20 von 434", "Seite 1 von 5", "3/12", "Weitere Termine laden", "Lädt …"])(
+  it.each(["20 von 48 Angeboten", "1–20 von 434", "Seite 1 von 5", "3/12", "10/48", "Weitere Termine laden", "Lädt …"])(
     "Zähler oder Knopf: %s",
     (line) => expect(isControl(line)).toBe(true),
   );
-  it.each(["02/2027", "6/12 Monate", "3 von 8 Plätzen", "0 von 12 Monaten", "02/27", "Kurs 1 von 5"])(
+  it.each(["02/2027", "6/12 Monate", "3 von 8 Plätzen", "0 von 12 Monaten", "02/27", "10/27", "12/28", "Kurs 1 von 5"])(
     "Inhalt: %s",
     (line) => expect(isControl(line)).toBe(false),
   );
 
-  it("ein Termin oder fünf neue Zeilen sind mehr, eine Fehlermeldung nicht", () => {
-    const before = "Turnen\n11.01.2027, 9:00 Uhr";
-    expect(bringsMore(`${before}\nSingen\n12.01.2027`, before)).toBe(true);
-    expect(bringsMore("Eins\nZwei\nDrei\nVier\nFünf", before)).toBe(true);
-    expect(bringsMore("Fehler beim Laden\nBitte später noch einmal\n3 von 5", before)).toBe(false);
-    expect(bringsMore("Lädt …\n".repeat(9), before)).toBe(false);
+  it("ein neuer Tag ist vielleicht nur der Kopf des Kalenders, fünf neue Namen sind sicher die nächste Seite", () => {
+    const before = "Turnen\n11.01.2027, 9:00 Uhr\nStand 08:47:33";
+    const week = ["Mo 18.01.", "Di 19.01.", "Mi 20.01.", "Do 21.01.", "Fr 22.01.", "Samstag, 23. Januar"].join("\n");
+    expect(newsIn(`${before}\nSingen\n12.01.2027`, before)).toBe("vielleicht");
+    expect(newsIn(`${week}\nFehler beim Laden`, before)).toBe("vielleicht");
+    expect(newsIn("Singen\nMalen\nTanzen\nKochen\nBasteln", before)).toBe("sicher");
+    expect(newsIn("Fehler beim Laden\nBitte später noch einmal\n3 von 5", before)).toBe("nichts");
+    expect(newsIn("Lädt …\n".repeat(9), before)).toBe("nichts");
+    expect(newsIn(before.replace("08:47:33", "08:47:36"), before)).toBe("nichts");
   });
 });
 

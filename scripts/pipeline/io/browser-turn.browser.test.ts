@@ -102,6 +102,45 @@ const SITE: Record<string, string> = {
       get("/api/kurse?seite=" + (at === 3 ? 500 : at)).then(
         (t) => (list.innerHTML = t), () => (list.innerHTML = "<li>Fehler beim Laden</li>")); };`,
   ),
+  // Zwei Listen mit gleich beschriftetem Knopf; der erste schaltet sich ab, sobald nichts mehr kommt
+  "/zwei-mehr": page(
+    `<ul id="a">${course(1)}</ul><button id="ma">Weitere Termine laden</button>
+     <ul id="b">${course(4)}</ul><button id="mb">Weitere Termine laden</button>`,
+    `const more = (button, ul, from, to) => { let n = from; $(button).onclick = async () => {
+       if (n === to) $(button).disabled = true;
+       else $(ul).insertAdjacentHTML("beforeend", await get("/api/kurse?seite=" + ++n)); }; };
+     more("#ma", "#a", 1, 3); more("#mb", "#b", 4, 6);`,
+  ),
+  "/zwei-weiter": page(
+    `<ul id="a">${course(1)}</ul><button id="va">Nächste Seite</button>
+     <ul id="b">${course(4)}</ul><button id="vb">Nächste Seite</button>`,
+    `$("#va").onclick = async () => { if (at < 3) $("#a").innerHTML = await get("/api/kurse?seite=" + ++at); };
+     let bt = 4;
+     $("#vb").onclick = async () => { if (bt < 6) $("#b").innerHTML = await get("/api/kurse?seite=" + ++bt); };`,
+  ),
+  "/reiter": page(
+    `${LIST}${MORE}<div style="display:none"><ul>${course(5)}</ul><button>Weitere Termine laden</button></div>`,
+    `$("#mehr").onclick = async () => { list.innerHTML += await get("/api/kurse?seite=" + ++at);
+       if (at === 3) $("#mehr").style.display = "none"; };`,
+  ),
+  // Der Kopf wechselt sofort; auf Seite 3 antwortet die Liste nie
+  "/kopf-ohne-liste": page(
+    `<p id="kopf">Woche vom 1. Februar 2027</p>${LIST}${PAGER}`,
+    `$("#vor").onclick = async () => { at++; $("#kopf").textContent = "Woche vom " + at + ". Februar 2027"; list.innerHTML = "";
+       list.innerHTML = await get("/api/kurse?seite=" + (at === 3 ? 99 : at)); };`,
+  ),
+  // Die Kurse kommen als Skript, nach drei Sekunden
+  "/skript": page(
+    LIST + PAGER,
+    `window.zeige = (t) => { list.innerHTML = t; };
+     $("#vor").onclick = () => { if (at === 3) return; const s = document.createElement("script");
+       s.src = "/api/skript?callback=zeige&seite=" + ++at; document.body.append(s); };`,
+  ),
+  "/skript-verboten": page(
+    LIST + PAGER,
+    `$("#vor").onclick = () => { const s = document.createElement("script");
+       s.src = "/verboten/skript?callback=zeige"; document.body.append(s); };`,
+  ),
   // Die obere Leiste verschwindet auf ihrer letzten Seite, die untere hat eine eigene Liste
   "/obere-verschwindet": page(
     `<ul id="a">${course(1)}</ul>${PAGER.replace("vor", "va")}<ul id="b">${course(4)}</ul>
@@ -159,6 +198,8 @@ const seen: string[] = [];
 const answer = (req: IncomingMessage): { status?: number; body: string; delayMs?: number; type?: string } => {
   const url = new URL(req.url ?? "/", "http://x");
   const n = Number(url.searchParams.get("seite") ?? 0);
+  // Seite 99 kommt nie, 500 ist ein Fehler des Servers
+  if (url.pathname === "/api/kurse" && n === 99) return { body: "", delayMs: 60_000 };
   if (url.pathname === "/api/kurse") return n > NAMES.length ? { status: n, body: "kaputt" } : { body: course(n) };
   if (url.pathname === "/dienst.js")
     return {
@@ -166,6 +207,8 @@ const answer = (req: IncomingMessage): { status?: number; body: string; delayMs?
       body: `self.addEventListener("activate", (e) => e.waitUntil(clients.claim()));
         self.addEventListener("fetch", (e) => e.respondWith(fetch(e.request)));`,
     };
+  if (url.pathname === "/api/skript")
+    return { type: "text/javascript", body: `zeige(${JSON.stringify(course(n))})`, delayMs: 3000 };
   if (url.pathname === "/api/langsam") return { body: course(n || 1), delayMs: n ? 4000 : 700 };
   if (url.search === "?page=3" && url.pathname === "/fehlerseite")
     return { status: 404, body: page("<p>Nicht gefunden</p>", `get("/api/zaehler");`) };
@@ -249,6 +292,7 @@ describe.concurrent("Listen hinter einem Knopf, mit Chromium (Plan 0103, E9)", (
     ["die Leiste läuft im Kreis", "/kreis", 3, 3],
     ["der Link kommt erst nach dem Klick", "/link-danach", 3, 3],
     ["ein Knopf führt auf eine andere Seite", "/fremd", 2, 2],
+    ["die Kurse kommen als Skript", "/skript", 3, 3],
   ])("%s", async (_, path, count, pages) => {
     const r = await read(path);
     expect(r.ended).toEqual([pages, "ende", undefined]);
@@ -267,10 +311,22 @@ describe.concurrent("Listen hinter einem Knopf, mit Chromium (Plan 0103, E9)", (
     expect(r.courses.toSorted()).toEqual(NAMES.slice(0, 5).toSorted());
   });
 
-  it("zwei Leisten nacheinander", async () => {
-    const r = await read("/zwei-leisten");
+  it.each([["/zwei-leisten"], ["/zwei-mehr"], ["/zwei-weiter"]])("zwei Listen nacheinander: %s", async (path) => {
+    const r = await read(path);
     expect(r.ended).toEqual([5, "ende", undefined]);
     expect(r.courses.toSorted()).toEqual(NAMES.toSorted());
+  });
+
+  it("ein Knopf in einem Reiter, der zu ist, steht im Bericht, auch wenn der andere fertig ist", async () => {
+    const r = await read("/reiter");
+    expect(r.ended).toEqual([3, "ohne-weg", "Ein weiterer Knopf ist nicht sichtbar"]);
+    expect(r.courses).toEqual(expect.arrayContaining(NAMES.slice(0, 3)));
+  });
+
+  it("wechselt nur der Kopf des Kalenders und die Kurse kommen nicht, ist die Liste gestört", async () => {
+    const r = await read("/kopf-ohne-liste");
+    expect(r.ended.slice(1)).toEqual(["gestoert", "Seite 4 der Liste: keine Antwort nach dem Klick"]);
+    expect(r.courses).toEqual(NAMES.slice(0, 2));
   });
 
   it.each([["/unsichtbar"], ["/durchsichtig"], ["/ohne-flaeche"]])(
@@ -308,6 +364,11 @@ describe.concurrent("Listen hinter einem Knopf, mit Chromium (Plan 0103, E9)", (
   it("ein Service Worker umgeht die Sperre nicht", async () => {
     expect((await read("/dienst")).ended).toEqual([1, "ohne-weg", "robots.txt sperrt /verboten"]);
     expect(seen.filter((r) => r.includes("/verboten/dienst"))).toEqual([]);
+  });
+
+  it("robots.txt gilt auch für Kurse, die als Skript kommen", async () => {
+    expect((await read("/skript-verboten")).ended).toEqual([1, "ohne-weg", "robots.txt sperrt /verboten"]);
+    expect(seen.filter((r) => r.includes("/verboten/skript"))).toEqual([]);
   });
 
   it("nie wird ein Formular abgesendet, auch nicht per Skript", async () => {

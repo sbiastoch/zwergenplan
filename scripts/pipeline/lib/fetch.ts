@@ -135,7 +135,7 @@ export type PageOutcome =
       ms: number;
       finalUrl?: string;
       details?: string[];
-      /** Führt die Seite weiter (Plan 0073, E1)? `more`: Es geht weiter, aber der Code findet den Weg nicht */
+      /** Führt die Seite weiter (Plan 0073, E1)? `more`: Nur ein Knopf führt weiter, mit `next` zusammen: auch noch einer */
       list?: { next?: string; more?: true };
       /** kam aus dem Browser, geplant oder weil sie ohne ihn leer war: Ihre Folgeseiten kommen auch von dort */
       isRendered?: true;

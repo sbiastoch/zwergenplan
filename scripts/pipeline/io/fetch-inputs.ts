@@ -30,7 +30,7 @@ import type { FetchedPage } from "../lib/html-extract.ts";
 import { isAddressList } from "../lib/lines.ts";
 import { followList, type OpenList } from "../lib/list-pages.ts";
 import { anbieterVids, matchCandidate } from "../lib/match.ts";
-import { hasPager, nextPage } from "../lib/next-page.ts";
+import { hasMoreButton, hasPager, nextPage } from "../lib/next-page.ts";
 import { fillPlaceholders, placeholderWindow } from "../lib/placeholders.ts";
 import type { FetchPlan, PageTask } from "../lib/select.ts";
 import { namesClock, namesDay, saysUnscheduled } from "../lib/text-dates.ts";
@@ -139,7 +139,12 @@ async function fetchTask(
   const linked = ({ body, finalUrl }: { body: string; finalUrl: string }, isRendered = false) => {
     const page = { html: body, finalUrl, number, first: first ?? finalUrl };
     const next = nextPage(page);
-    const list = next ? { next } : hasPager({ ...page, isRendered }) ? { more: true as const } : undefined;
+    const more = { more: true as const };
+    const list = next
+      ? { next, ...(number === 1 && hasMoreButton(page) ? more : {}) }
+      : hasPager({ ...page, isRendered })
+        ? more
+        : undefined;
     return {
       ...(task.detail ? { details: detailLinks(body, finalUrl, task.detail) } : {}),
       ...(task.kind === "html" && list ? { list } : {}),

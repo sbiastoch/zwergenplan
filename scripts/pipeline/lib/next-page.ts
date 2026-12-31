@@ -188,6 +188,19 @@ export function hasPager(page: ListPage & { isRendered?: boolean | undefined }):
     });
 }
 
+/** Steht neben der Blätterleiste noch ein eigener Knopf zum Nachladen? Vielleicht führt er eine zweite Liste weiter */
+export function hasMoreButton({ html, finalUrl }: Pick<ListPage, "html" | "finalUrl">): boolean {
+  const $ = load(html);
+  return $("a, button, [role=button]")
+    .toArray()
+    .some((el) => {
+      const isLink = [el, ...$(el).parents("a[href]").toArray()].some((a) =>
+        leavesPage($(a).attr("href") ?? "#", finalUrl),
+      );
+      return !isLink && !isOff($, el) && !pagerOf($, el) && labelsOf($, el).some((l) => LOAD_MORE.test(l));
+    });
+}
+
 export const linesOf = (text: string): string[] =>
   text
     .split("\n")

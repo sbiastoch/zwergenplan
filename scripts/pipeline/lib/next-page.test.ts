@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { endsList, hasPager, nextPage, ownPart } from "./next-page.ts";
+import { endsList, hasMoreButton, hasPager, nextPage, ownPart } from "./next-page.ts";
 
 const LIST = "https://verein.example.org/kurse";
 const pager = (inner: string) => `<main><p>Kurse</p></main><ul class="pagination">${inner}</ul>`;
@@ -158,6 +158,23 @@ describe("nextPage (Plan 0073, E1)", () => {
   it("nicht: eine andere Kategorie", () => {
     const url = `${LIST}?cat=familien`;
     expect(next(pager(`<a href="?cat=senioren&page=2">2</a> <a href="?page=2">›</a>`), { url })).toBeUndefined();
+  });
+});
+
+describe("hasMoreButton: neben der Blätterleiste noch ein Knopf (Plan 0103, Review der Stufe 2)", () => {
+  const has = (html: string) => hasMoreButton({ html, finalUrl: "https://verein.example.org/kurse" });
+
+  it("nur ein eigener, der nicht zur Leiste gehört, kein Link und nicht abgeschaltet ist", () => {
+    expect(has(`<button>Weitere Termine laden</button>`)).toBe(true);
+    expect(has(`<a href="#">Weitere Termine laden</a>`)).toBe(true);
+    for (const html of [
+      `<ul class="pagination"><button>Weitere Termine laden</button></ul>`,
+      `<a href="/kurse?page=2"><button>Weitere Termine laden</button></a>`,
+      `<a href="/blog">Weitere Veranstaltungen</a>`,
+      `<button disabled>Weitere Termine laden</button>`,
+      `<button>Nächste Seite</button>`,
+    ])
+      expect(has(html)).toBe(false);
   });
 });
 

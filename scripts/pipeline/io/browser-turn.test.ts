@@ -26,15 +26,28 @@ function site(onPress: (label: string, page: Site) => void, start = `<ul>${cours
     at: `${HOST}/kurse`,
     requests,
     pressed: [] as string[],
-    ask(path: string, state: Ends = "beantwortet", o: { ms?: number; done?: () => void; isMove?: boolean } = {}) {
+    ask(
+      path: string,
+      state: Ends = "beantwortet",
+      o: { ms?: number; done?: () => void; isMove?: boolean; status?: number; heldMs?: number } = {},
+    ) {
       const url = new URL(path, HOST).href;
-      const r: SeenRequest = { url, method: "GET", isMove: o.isMove ?? false, state: "offen" };
+      const r: SeenRequest = {
+        url,
+        method: "GET",
+        isMove: o.isMove ?? false,
+        state: "offen",
+        isHeld: Boolean(o.heldMs),
+      };
       requests.push(r);
+      const status = o.status ?? 500;
+      if (o.heldMs) setTimeout(() => Object.assign(r, { isHeld: false }), o.heldMs);
       setTimeout(() => {
         Object.assign(r, {
           state,
           endedAt: requests.length,
-          ...(state === "beantwortet" ? {} : { reason: "HTTP 500" }),
+          ...(state === "beantwortet" ? {} : { reason: `HTTP ${status}` }),
+          ...(state === "gescheitert" ? { status } : {}),
         });
         o.done?.();
       }, o.ms ?? 100);
@@ -42,12 +55,12 @@ function site(onPress: (label: string, page: Site) => void, start = `<ul>${cours
   };
   const number = () => {
     let n = 0;
-    // Der Name bleibt am Element, solange die Seite es nicht neu baut
+    // Der Name bleibt am Element, solange die Seite es nicht neu baut; Unsichtbares bekommt keinen
     page.body = page.body.replace(
-      /<ul class="pagination"(?! data)/g,
-      () => `<ul class="pagination" data-zp-key="k${keys++}"`,
+      /<(ul class="pagination"|button)(?! hidden| data)/g,
+      (tag) => `${tag} data-zp-key="k${keys++}"`,
     );
-    return page.body.replace(/<button/g, () => `<button data-zp="${n++}"`);
+    return page.body.replace(/<button(?! hidden)/g, () => `<button data-zp="${n++}"`);
   };
   let shown = "";
   const text = () => page.body.replace(/<[^>]+>/g, "\n");
@@ -162,6 +175,124 @@ describe("turner: Scheitert die Liste, sagt er das (Plan 0103, E4)", () => {
       if (at < 3) page.ask(`/api?seite=${++at}`, "beantwortet", { done: () => show(page, at) });
     });
     expect(await turns(s, 3)).toEqual(["Singen", "Malen", "leiste-zu-ende"]);
+  });
+});
+
+describe("turner: Es steht etwas Neues da, und doch fehlt die Liste (Plan 0103, E4)", () => {
+  /** Der Kopf der Woche wechselt sofort, die Kurse holt `ask` */
+  const weekly = (ask: (page: Site, n: number) => void, last = 9) => {
+    let at = 1;
+    return site(
+      (_, page) => {
+        if (at >= last) return;
+        at++;
+        page.body = page.body.replace(/<p>.*?<\/p>/, `<p>Woche vom ${at}. Februar 2027</p>`);
+        say(page, "");
+        ask(page, at);
+      },
+      `<p>Woche vom 1. Februar 2027</p><ul>${course(1)}</ul>${pager(NEXT)}`,
+    );
+  };
+  const list =
+    (state: (n: number) => Ends, ms: (n: number) => number = () => 100) =>
+    (page: Site, n: number) =>
+      page.ask(`/api?woche=${n}`, state(n), { ms: ms(n), done: () => state(n) === "beantwortet" && show(page, n) });
+
+  it("hängt sie mitten im Kalender, ist er gestört; was dasteht, bleibt", async () => {
+    const s = weekly(
+      list(
+        () => "beantwortet",
+        (n) => (n === 3 ? 60_000 : 100),
+      ),
+    );
+    expect(await turns(s, 3)).toEqual(["Singen", "ohne Kurs", "gestoert: keine Antwort nach dem Klick"]);
+    expect(s.page.pressed).toHaveLength(2);
+  });
+
+  it("scheitert sie vom ersten Klick an, steht am Ende da, was fehlte, auch neben einem Zähler", async () => {
+    const failing = weekly(
+      list(() => "gescheitert"),
+      3,
+    );
+    expect(await turns(failing, 4)).toEqual(["ohne Kurs", "ohne Kurs", "leiste-zu-ende", "fertig: HTTP 500"]);
+    const banned = weekly((page, n) => {
+      page.ask("/zaehler", "beantwortet");
+      list(() => "gesperrt")(page, n);
+    }, 3);
+    expect((await turns(banned, 4)).at(-1)).toBe("fertig: HTTP 500");
+  });
+
+  it("eine laufende Uhr ist nichts Neues", async () => {
+    let clock = 10;
+    const s = site(
+      (_, page) => {
+        page.body = page.body.replace(/14:05:\d\d/, `14:05:${clock++}`);
+      },
+      `<p>Stand 14:05:09</p><ul>${course(1)}</ul>${pager(NEXT)}`,
+    );
+    expect(await turns(s, 1)).toEqual(["leiste-zu-ende"]);
+  });
+
+  it("fällt neben neuen Kursen eine zweite Quelle aus, liest er zu Ende und meldet es dann", async () => {
+    let at = 1;
+    const words = (n: number) => ["Ort", "Raum", "Leitung", "Preis", "Alter"].map((w) => `<li>${w} ${NAMES[n]}</li>`);
+    const s = site((_, page) => {
+      if (at >= 4) return;
+      const n = ++at;
+      page.ask(`/treffs?s=${n}`, n === 3 ? "gescheitert" : "beantwortet", { ms: 50 });
+      page.ask(`/kurse?s=${n}`, "beantwortet", {
+        done: () => {
+          page.body = page.body.replace(/<ul>.*?<\/ul>/, `<ul>${course(n)}${words(n).join("")}</ul>`);
+        },
+      });
+    });
+    const r = await turns(s, 5);
+    expect(r.slice(3)).toEqual(["leiste-zu-ende", "gestoert: HTTP 500"]);
+    expect(s.page.pressed).toHaveLength(4);
+  });
+
+  it("antwortet die Liste hinter ihrer letzten Seite mit 404, ist sie zu Ende, und das steht im Bericht", async () => {
+    const past = (status: number) => {
+      let at = 1;
+      return site((_, page) => {
+        const n = ++at;
+        page.ask(`/api?seite=${n}`, n < 3 ? "beantwortet" : "gescheitert", {
+          status,
+          done: () => n < 3 && show(page, n),
+        });
+      });
+    };
+    expect(await turns(past(404), 3)).toEqual([
+      "Singen",
+      "leiste-zu-ende",
+      "fertig: Hinter der letzten Seite: HTTP 404",
+    ]);
+    expect(await turns(past(429), 2)).toEqual(["Singen", "gestoert: HTTP 429"]);
+  });
+
+  it("fragt der Lauf noch die robots.txt eines anderen Hosts, zählt das nicht zur Wartezeit", async () => {
+    let at = 1;
+    const s = site((_, page) => {
+      if (at === 1)
+        page.ask(`/api?seite=${++at}`, "beantwortet", { heldMs: 25_000, ms: 27_000, done: () => show(page, 2) });
+    });
+    expect(await turns(s, 2)).toEqual(["Singen", "leiste-zu-ende"]);
+  });
+
+  it("steht in einem anderen Reiter noch ein Knopf, endet die Liste nicht still", async () => {
+    let at = 1;
+    const more = "<button>Weitere Termine laden</button>";
+    const s = site(
+      (_, page) =>
+        page.ask(`/api?seite=${++at}`, "beantwortet", {
+          done: () => {
+            show(page, at);
+            if (at === 3) page.body = page.body.replace(/<button[^>]*>Weitere Termine laden<\/button>/, "");
+          },
+        }),
+      `<ul>${course(1)}</ul>${more}<ol>${more.replace("<button", "<button hidden")}</ol>`,
+    );
+    expect(await turns(s, 3)).toEqual(["Singen", "Malen", "fertig: Ein weiterer Knopf ist nicht sichtbar"]);
   });
 });
 

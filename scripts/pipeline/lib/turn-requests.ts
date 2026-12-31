@@ -4,7 +4,7 @@
  * und als Nebengeräusch gilt nur, was bei einem Klick mit neuen Terminen fehlte.
  */
 
-/** Anfrage der offenen Seite: `xhr`, `fetch` oder ein Dokument */
+/** Anfrage der offenen Seite: `xhr`, `fetch`, ein Skript oder ein Dokument */
 export interface SeenRequest {
   url: string;
   method: string;
@@ -14,11 +14,18 @@ export interface SeenRequest {
   /** `gescheitert`: auch HTTP ab 400; `gesperrt`: gar nicht erst gesendet; `abgebrochen`: von der Seite selbst */
   state: "offen" | "beantwortet" | "gescheitert" | "gesperrt" | "abgebrochen";
   reason?: string;
+  /** HTTP-Status der Antwort */
+  status?: number;
+  /** Der Lauf fragt noch `robots.txt`; das zählt nicht zur Wartezeit nach einem Klick */
+  isHeld?: boolean;
   /** So viele Anfragen hatten begonnen, als sie endete */
   endedAt?: number;
 }
 
-/** So oft fragt eine Seite zwischen zwei Klicks dasselbe noch einmal, wenn sie dauernd nachfragt */
+/** Warum eine Seite der Liste fehlt */
+export const reasonOf = (r: SeenRequest): string => r.reason ?? "keine Antwort nach dem Klick";
+
+/** So oft bekam eine Seite zwischen zwei Klicks auf dieselbe Frage schon Antwort, wenn sie dauernd nachfragt */
 const REPEATS = 2;
 
 /** `action=mehr_laden`, `LoadEvents`: Worte sagen, worum es geht; Zahlen, Daten und Kennungen wechseln mit jeder Seite */
@@ -52,69 +59,114 @@ export function sourceOf({ url, method, body }: Pick<SeenRequest, "url" | "metho
 /** Dieselbe Anfrage noch einmal, bis auf einen Zeitstempel */
 const exactOf = (r: SeenRequest) => `${r.method} ${r.url} ${r.body ?? ""}`.replace(/\d{10,}/g, "0");
 
-/** `requests` wächst, während der Browser läuft; `begin` heißt: Jetzt kommt der nächste Klick */
-export function requestLog(requests: readonly SeenRequest[]) {
-  /** Stellen, die bei einem erfolgreichen Klick antworteten, mit einer Adresse: Eine davon ist die Liste */
-  const sources = new Map<string, string>();
+/**
+ * Brachte der Klick die nächste Seite? „vielleicht“ ist ein neuer Tag oder ein paar neue Zeilen: Den Kopf „18.01. –
+ * 24.01.“ stellt manches Skript um, bevor die Liste da ist. „sicher“ sind so viele neue Worte, wie ein Kurs hat
+ */
+export type News = "nichts" | "vielleicht" | "sicher";
+
+/** So zeigt mancher Server, dass hinter der letzten Seite keine mehr kommt */
+const PAST_END: ReadonlySet<number | undefined> = new Set([400, 404, 410]);
+
+/**
+ * `requests` wächst, während der Browser läuft; `begin` heißt: Jetzt kommt der nächste Klick. `host` ist der der Seite
+ */
+export function requestLog(requests: readonly SeenRequest[], host: string) {
+  /** Stellen, die bei einem erfolgreichen Klick antworteten, mit allem, was sie gefragt wurden: Eine davon ist die Liste */
+  const sources = new Map<string, { url: string; asked: Set<string> }>();
   /** Stellen, die bei einem Klick mit neuen Terminen fehlten, etwa eine gesperrte Statistik */
   const noise = new Set<string>();
   /** Stellen, die von selbst immer wieder dasselbe fragen */
   const polls = new Set<string>();
+  /** Was bei einem Klick mit neuen Terminen fehlte: sicher eine Lücke auf der Website selbst, oder nur vielleicht */
+  const doubts: { firm?: string; weak?: string } = {};
   let since = 0;
 
   const findPolls = () => {
-    const rows = requests.slice(since).map((r, i) => ({ r, at: since + i, exact: exactOf(r) }));
-    for (const { r, at, exact } of rows) {
-      const before = rows.filter((b) => b.exact === exact && b.r.endedAt !== undefined && b.r.endedAt <= at);
-      // Ein Dokument fragt nie von selbst nach
-      if (!r.isMove && before.length >= REPEATS) polls.add(sourceOf(r));
+    const rows = requests.slice(since).map((r, i) => ({ r, at: since + i, exact: exactOf(r), key: sourceOf(r) }));
+    for (const { r, at, exact, key } of rows) {
+      // Nach einer Antwort: Wer nach einem Fehler noch einmal fragt, will die Liste. Ein Dokument fragt nie von selbst
+      const before = rows.filter((b) => b.exact === exact && b.r.state === "beantwortet" && (b.r.endedAt ?? at) <= at);
+      if (!r.isMove && !sources.has(key) && before.length >= REPEATS) polls.add(key);
     }
   };
   const sinceClick = () => {
     findPolls();
-    return requests.slice(since).map((r) => ({ r, key: sourceOf(r) }));
+    return requests
+      .slice(since)
+      .map((r) => ({ r, key: sourceOf(r) }))
+      .filter(({ key }) => !polls.has(key));
   };
   /** Ohne Antwort, auch nicht auf eine spätere Anfrage an dieselbe Stelle */
-  const unanswered = () => {
-    const all = sinceClick().filter(({ key }) => !polls.has(key));
+  const missing = () => {
+    const all = sinceClick();
     return all.filter(
       ({ r, key }, i) =>
-        r.state !== "beantwortet" && !all.slice(i + 1).some((o) => o.key === key && o.r.state === "beantwortet"),
+        r.state !== "beantwortet" &&
+        !(noise.has(key) && !sources.has(key)) &&
+        !all.slice(i + 1).some((o) => o.key === key && o.r.state === "beantwortet"),
     );
   };
-  const isSource = (key: string) => sources.has(key);
-  const isNoise = (key: string) => noise.has(key) && !isSource(key);
+  /** Dieselbe Frage wurde schon einmal beantwortet: ein Zähler, denn die Liste fragt jedes Mal nach einer anderen Seite */
+  const isRepeat = (r: SeenRequest): boolean => {
+    const exact = exactOf(r);
+    return requests.slice(0, requests.indexOf(r)).some((b) => b.state === "beantwortet" && exactOf(b) === exact);
+  };
+  const worstOf = (left: ReadonlyArray<{ r: SeenRequest }>): SeenRequest | undefined =>
+    (["gesperrt", "gescheitert", "abgebrochen", "offen"] as const).flatMap(
+      (state) => left.find(({ r }) => r.state === state)?.r ?? [],
+    )[0];
+  /** Lieferte in diesem Klick eine Stelle, die jedes Mal etwas anderes gefragt wird, fehlt höchstens ein Zähler */
+  const cameThrough = () =>
+    sinceClick().some(({ r, key }) => r.state === "beantwortet" && sources.has(key) && !isRepeat(r));
 
   return {
     begin(): void {
       since = requests.length;
     },
     /** Läuft noch etwas, auf das es ankommt? */
-    isWaiting: (): boolean => unanswered().some(({ r, key }) => r.state === "offen" && !isNoise(key)),
+    isWaiting: (): boolean => missing().some(({ r }) => r.state === "offen"),
     /** Das Dokument, das der Klick zuletzt laden wollte */
     move: (): SeenRequest | undefined => requests.slice(since).findLast((r) => r.isMove),
     /**
-     * Die Anfrage, deretwegen der Klick als gestört gilt. `isFresh`: Es stehen Termine da, die vorher fehlten. Dann
-     * zählt nur eine Stelle, die schon einmal lieferte: Von zwei Quellen einer Liste kann eine ausfallen
+     * Die Anfrage, deretwegen eine Seite fehlt. Brachte der Klick etwas Neues, zählt nur eine Stelle, die schon einmal
+     * lieferte: Von zwei Quellen einer Liste kann eine ausfallen
      */
-    failed(isFresh: boolean): SeenRequest | undefined {
-      const left = unanswered().filter(({ r, key }) =>
-        isFresh ? isSource(key) && (r.state === "gescheitert" || r.state === "gesperrt") : !isNoise(key),
-      );
-      const [worst] = (["gesperrt", "gescheitert", "abgebrochen", "offen"] as const).flatMap(
-        (state) => left.find(({ r }) => r.state === state) ?? [],
-      );
-      return worst?.r;
+    failed(news: News): SeenRequest | undefined {
+      const left = missing();
+      if (news === "nichts") return worstOf(cameThrough() ? left.filter(({ r }) => !isRepeat(r)) : left);
+      return worstOf(left.filter(({ r, key }) => sources.has(key) && r.state !== "abgebrochen" && !isRepeat(r)));
     },
+    /** Heißt der Fehler, dass die Seiten zu Ende sind? Nur bei einer Stelle, die schon einmal lieferte */
+    isPastEnd: (r: SeenRequest): boolean => PAST_END.has(r.status) && sources.has(sourceOf(r)),
     /** Der Klick gelang */
-    learn(isFresh: boolean): void {
-      for (const { r, key } of sinceClick())
-        if (r.state === "beantwortet" && !polls.has(key) && !sources.has(key)) sources.set(key, r.url);
-      if (isFresh) for (const { key } of unanswered()) noise.add(key);
+    learn(news: News): void {
+      const left = missing();
+      // Bisher kam die Liste von einer bekannten Stelle, diesmal schwieg sie
+      const isSilent = sources.size > 0 && !cameThrough();
+      for (const { r, key } of sinceClick()) {
+        if (r.state !== "beantwortet") continue;
+        const { url, asked } = sources.get(key) ?? { url: r.url, asked: new Set() };
+        sources.set(key, { url, asked: asked.add(exactOf(r)) });
+      }
+      if (news === "nichts") return;
+      for (const { r, key } of left) {
+        noise.add(key);
+        // Antwortet die Website selbst mit einem Fehler, fehlt vielleicht jedes Mal ein Teil der Liste
+        const isOwn = r.status !== undefined && new URL(r.url).host === host;
+        if (isOwn || (news === "vielleicht" && isSilent)) doubts.firm ??= reasonOf(r);
+        else if (news === "vielleicht") doubts.weak ??= reasonOf(r);
+      }
+    },
+    /**
+     * Fehlte bei jedem Klick etwas, das vielleicht die Liste war? Nicht, wenn eine andere Stelle nach mehreren Seiten
+     * gefragt wurde und jedes Mal antwortete: Dann war sie es, und es fehlte eine Statistik
+     */
+    doubt(): string | undefined {
+      const isProven = [...sources.values()].some(({ asked }) => asked.size > 1);
+      return doubts.firm ?? (isProven ? undefined : doubts.weak);
     },
     /** Je Host eine Adresse, von der die Liste kommen kann */
-    hosts: (): string[] => [
-      ...new Map([...sources].flatMap(([key, url]) => (polls.has(key) ? [] : [[new URL(url).host, url]]))).values(),
-    ],
+    hosts: (): string[] => [...new Map([...sources.values()].map(({ url }) => [new URL(url).host, url])).values()],
   };
 }

@@ -533,6 +533,16 @@ describe("Folgeseiten einer Liste (Plan 0073, E2)", () => {
     expect(kept).toEqual([A, B, `${A}?page=2`, `${A}?page=3`]);
   });
 
+  it("steht auf der ersten Seite daneben ein Knopf zum Nachladen, sagt es das Ende der Liste (Plan 0103)", async () => {
+    const button = "<button>Weitere Termine laden</button>";
+    const with1 = { ...pages, [A]: () => html(PROSE + kurs("Turnen") + pager(2) + button) };
+    const { unit } = await run(with1);
+    expect(unit?.ended).toMatchObject({ pages: 3, end: "ohne-weg" });
+    // Weiter hinten steht derselbe Knopf noch einmal
+    const with2 = { ...pages, [`${A}?page=2`]: () => html(PROSE + kurs("Singen") + pager(3) + button) };
+    expect((await run(with2)).unit?.ended).toEqual({ pages: 3, end: "ende" });
+  });
+
   it("brauchte die erste Seite einen Browser, kommen auch die nächsten von dort (Plan 0103, E1)", async () => {
     const calls: Array<[url: string, render: string | undefined, hasBrowser: boolean]> = [];
     const three = (isRendered: boolean) =>

@@ -402,6 +402,20 @@ describe("followList (Plan 0073, E2 und E3)", () => {
   });
 });
 
+describe("followList: Links, und daneben ein Knopf (Plan 0103, Review der Stufe 2)", () => {
+  const withButton = { ...A, list: { next: at(2), more: true as const } };
+
+  it("sind alle Links gelesen, steht im Bericht, dass vielleicht noch etwas fehlt", async () => {
+    const r = await follow([withButton, B]);
+    expect(r.end).toEqual([2, "ohne-weg", "Neben der Blätterleiste steht ein Knopf zum Nachladen"]);
+    expect((await follow([A, B])).end[1]).toBe("ende");
+  });
+
+  it("eine Störung bleibt eine", async () => {
+    expect((await follow([withButton, { fails: "HTTP 500" }])).end[1]).toBe("gestoert");
+  });
+});
+
 describe("followList drückt Knöpfe (Plan 0103, E2)", () => {
   type Turn = Page | "leiste-zu-ende" | "fertig" | { left: string };
   /** Eine Seite, die nur ein Knopf weiterführt; `turns` sind die Antworten der Reihe nach, danach ist Schluss */
@@ -444,6 +458,29 @@ describe("followList drückt Knöpfe (Plan 0103, E2)", () => {
     const cards = { text: textOf("Miniclub", "Mehr erfahren"), details: [`${LIST}/miniclub`] };
     const r = await pressing([{ ...B, details: [`${LIST}/singen`] }, cards]);
     expect(r.details).toEqual([`${LIST}/singen`, `${LIST}/miniclub`]);
+  });
+
+  it("ein endloser Kalender nimmt der Liste darunter nicht den Schutz, wenn sie heute nichts bringt", async () => {
+    const week = (n: number) => ({
+      text: textOf(
+        "Offener Treff",
+        `${addDays("2027-01-04", 7 * n)
+          .split("-")
+          .reverse()
+          .join(".")}`,
+        "10:00 Uhr",
+      ),
+    });
+    const weeks = Array.from({ length: 60 }, (_, n) => week(n + 1));
+    const before = [{ ...week(0), list: { more: true as const } }];
+    const only = await pressing(weeks, { before });
+    expect(only.ended).toMatchObject({ end: "ende", isOpenEnded: true });
+    const until = weeks.slice(0, only.pressed.length - 1);
+    // Der Knopf der Liste bewirkt nichts, einmal ohne und einmal mit Grund
+    for (const last of ["leiste-zu-ende", { left: "Seite 2 lässt sich nicht öffnen" }] as const) {
+      const r = await pressing([...until, last], { before });
+      expect([r.ended.pages, r.ended.isOpenEnded]).toEqual([1, undefined]);
+    }
   });
 
   it("bricht eine Störung ab, zählen die Seiten eines endlosen Kalenders darüber nicht mit", async () => {

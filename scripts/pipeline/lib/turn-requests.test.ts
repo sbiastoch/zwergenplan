@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { requestLog, type SeenRequest, sourceOf } from "./turn-requests.ts";
+import { type News, requestLog, type SeenRequest, sourceOf } from "./turn-requests.ts";
 
 const HOST = "https://verein.example.org";
 type State = SeenRequest["state"];
@@ -7,7 +7,7 @@ type State = SeenRequest["state"];
 /** Eine Seite, die nacheinander anfragt; `ask` gibt die Anfrage zurück, `end` beendet sie */
 function browser() {
   const requests: SeenRequest[] = [];
-  const log = requestLog(requests);
+  const log = requestLog(requests, new URL(HOST).host);
   const end = (r: SeenRequest, state: State) => void Object.assign(r, { state, endedAt: requests.length });
   const ask = (path: string, state: State = "beantwortet", over: Partial<SeenRequest> = {}) => {
     const r: SeenRequest = { url: `${HOST}${path}`, method: "GET", isMove: false, state: "offen", ...over };
@@ -19,7 +19,7 @@ function browser() {
     log.begin();
     return asked.map(([path, state]) => ask(path, state));
   };
-  return { log, ask, end, click, failed: (isFresh = false) => log.failed(isFresh)?.url.slice(HOST.length) };
+  return { log, ask, end, click, failed: (news: News = "nichts") => log.failed(news)?.url.slice(HOST.length) };
 }
 
 describe("sourceOf: welche Anfragen an dieselbe Stelle gehen (Plan 0103, E4)", () => {
@@ -54,7 +54,7 @@ describe("requestLog: Kam die Liste, oder fehlte etwas? (Plan 0103, E4)", () => 
   it("die Liste scheitert, ein Zähler antwortet: gestört, auch wenn die Seite jetzt anders aussieht", () => {
     const b = browser();
     b.click(["/liste?s=2"], ["/zaehler"]);
-    b.log.learn(true);
+    b.log.learn("sicher");
     for (const state of ["gescheitert", "gesperrt", "offen", "abgebrochen"] as const) {
       b.click(["/liste?s=3", state], ["/zaehler"]);
       expect(b.failed()).toBe("/liste?s=3");
@@ -70,16 +70,16 @@ describe("requestLog: Kam die Liste, oder fehlte etwas? (Plan 0103, E4)", () => 
   it("scheitert eine von zwei Quellen, zählt das auch neben neuen Terminen", () => {
     const b = browser();
     b.click(["/kurse?s=2"], ["/treffs?s=2"]);
-    b.log.learn(true);
+    b.log.learn("sicher");
     b.click(["/kurse?s=3"], ["/treffs?s=3", "gescheitert"]);
-    expect(b.failed(true)).toBe("/treffs?s=3");
+    expect(b.failed("sicher")).toBe("/treffs?s=3");
   });
 
   it("was bei neuen Terminen fehlte, stört auch beim letzten Klick nicht", () => {
     const b = browser();
     b.click(["/liste?s=2"], ["/statistik", "gesperrt"], ["/chat", "offen"]);
-    expect(b.failed(true)).toBeUndefined();
-    b.log.learn(true);
+    expect(b.failed("sicher")).toBeUndefined();
+    b.log.learn("sicher");
     b.click(["/statistik", "gesperrt"], ["/chat", "offen"]);
     expect([b.failed(), b.log.isWaiting()]).toEqual([undefined, false]);
   });
@@ -87,7 +87,7 @@ describe("requestLog: Kam die Liste, oder fehlte etwas? (Plan 0103, E4)", () => 
   it("nur bei neuen Terminen: Sonst war es vielleicht die Liste", () => {
     const b = browser();
     b.click(["/liste?s=2", "gescheitert"]);
-    b.log.learn(false);
+    b.log.learn("nichts");
     b.click(["/liste?s=3", "gescheitert"]);
     expect(b.failed()).toBe("/liste?s=3");
   });
@@ -95,11 +95,11 @@ describe("requestLog: Kam die Liste, oder fehlte etwas? (Plan 0103, E4)", () => 
   it("kommt die Liste erst beim zweiten Klick vom Server, wartet er auf sie", () => {
     const b = browser();
     b.click(["/zaehler"]);
-    b.log.learn(true);
+    b.log.learn("sicher");
     const [list] = b.click(["/liste?s=3", "offen"], ["/zaehler"]);
     expect(b.log.isWaiting()).toBe(true);
     if (list) b.end(list, "beantwortet");
-    b.log.learn(true);
+    b.log.learn("sicher");
     b.click(["/liste?s=4", "gescheitert"], ["/zaehler"]);
     expect(b.failed()).toBe("/liste?s=4");
   });
@@ -114,27 +114,101 @@ describe("requestLog: Kam die Liste, oder fehlte etwas? (Plan 0103, E4)", () => 
 
   it("wer dauernd dasselbe fragt, hält niemanden auf, auch mit Zeitstempel", () => {
     const b = browser();
-    b.click(["/neues?_=1767560000001"], ["/neues?_=1767560000002"]);
-    b.log.learn(true);
-    b.ask("/neues?_=1767560000003", "offen");
-    expect([b.failed(), b.log.isWaiting(), b.log.hosts()]).toEqual([undefined, false, []]);
+    b.click(["/neues?_=1767560000001"], ["/neues?_=1767560000002"], ["/neues?_=1767560000003", "offen"]);
+    expect([b.failed(), b.log.isWaiting()]).toEqual([undefined, false]);
+    b.log.learn("sicher");
+    expect(b.log.hosts()).toEqual([]);
+  });
+
+  it("wer nach einem Fehler noch einmal fragt, ist die Liste", () => {
+    const b = browser();
+    const retried = (n: number) => Array.from({ length: 4 }, (): [string, State] => [`/liste?s=${n}`, "gescheitert"]);
+    b.click(...retried(2));
+    expect(b.failed()).toBe("/liste?s=2");
+    b.click(["/liste?s=2"]);
+    b.log.learn("sicher");
+    b.click(...retried(3));
+    expect(b.failed()).toBe("/liste?s=3");
+    // Auch nicht, wenn sie dreimal Antwort bekam: Danach wartete der Lauf nie mehr auf sie
+    b.click(["/liste?s=4"], ["/liste?s=4"], ["/liste?s=4"]);
+    expect(b.log.isWaiting()).toBe(false);
+    b.click(["/liste?s=5", "offen"]);
+    expect(b.log.isWaiting()).toBe(true);
   });
 
   it("eine Liste, die bei jedem Klick dasselbe fragt, ist keine solche", () => {
     const b = browser();
     for (let n = 0; n < 4; n++) {
       b.click(["/weiter"]);
-      b.log.learn(true);
+      b.log.learn("sicher");
     }
     b.click(["/weiter", "gescheitert"]);
     expect(b.failed()).toBe("/weiter");
+  });
+
+  it("steht nur ein neuer Tag da, zählt auch, dass die Liste noch hängt", () => {
+    const b = browser();
+    b.click(["/liste?s=2"], ["/zaehler"]);
+    b.log.learn("vielleicht");
+    b.click(["/liste?s=3", "offen"], ["/zaehler"]);
+    expect([b.failed("vielleicht"), b.failed("sicher")]).toEqual(["/liste?s=3", "/liste?s=3"]);
+  });
+
+  it("fällt ein Zähler aus, stört das weder mitten in der Liste noch an ihrem Ende", () => {
+    const b = browser();
+    b.click(["/liste?s=2"], ["/zaehler"]);
+    b.log.learn("sicher");
+    b.click(["/liste?s=3"], ["/zaehler", "gescheitert"]);
+    expect([b.failed("vielleicht"), b.failed("sicher"), b.failed()]).toEqual([undefined, undefined, undefined]);
+  });
+
+  describe("doubt: Fehlte von Anfang an vielleicht die Liste?", () => {
+    const doubtOf = (clicks: Array<Array<[string, State?]>>, news: News, status?: number) => {
+      const b = browser();
+      for (const asked of clicks) {
+        for (const r of b.click(...asked)) if (r.state === "gescheitert" && status) r.status = status;
+        b.log.learn(news);
+      }
+      return b.log.doubt();
+    };
+    const twice = (...paths: Array<[string, State?]>) =>
+      [2, 3].map((n) => paths.map(([p, s]) => [p.replace("?", `?s=${n}`), s] as [string, State?]));
+
+    it("ja, wenn nur ein neuer Tag dasteht und nur ein Zähler antwortet", () => {
+      expect(doubtOf(twice(["/liste?", "gesperrt"], ["/zaehler"]), "vielleicht")).toBe("keine Antwort nach dem Klick");
+    });
+
+    it("nein, wenn daneben etwas nach jeder Seite gefragt wird und antwortet, oder wenn genug Neues dasteht", () => {
+      expect(doubtOf(twice(["/liste?"], ["/statistik", "gesperrt"]), "vielleicht")).toBeUndefined();
+      expect(doubtOf([[["/statistik", "gesperrt"]]], "sicher")).toBeUndefined();
+    });
+
+    it("ja, wenn die Liste diesmal schwieg und dafür eine neue Stelle fehlte", () => {
+      const pages = twice(["/liste?"]);
+      expect(doubtOf([...pages, [["/archiv", "offen"]], [["/liste?s=5"]]], "vielleicht")).toBeDefined();
+      expect(doubtOf([...pages, [["/liste?s=4"], ["/chat", "offen"]]], "vielleicht")).toBeUndefined();
+    });
+
+    it("immer, wenn die Website selbst mit einem Fehler antwortet", () => {
+      expect(doubtOf(twice(["/kurse?"], ["/treffs?", "gescheitert"]), "sicher", 500)).toBeDefined();
+    });
+  });
+
+  it("isPastEnd: 404 heißt nur bei der Liste, dass die Seiten zu Ende sind", () => {
+    const b = browser();
+    b.click(["/liste?s=2"]);
+    b.log.learn("sicher");
+    const [end, busy] = b.click(["/liste?s=3", "gescheitert"], ["/liste?s=3", "gescheitert"]);
+    const [other] = b.click(["/anderes", "gescheitert"]);
+    const past = (r: SeenRequest | undefined, status: number) => r && b.log.isPastEnd({ ...r, status });
+    expect([past(end, 404), past(end, 400), past(busy, 429), past(other, 404)]).toEqual([true, true, false, false]);
   });
 
   it("nennt je Host eine Adresse und das Dokument, das zuletzt laden sollte", () => {
     const b = browser();
     b.click(["/liste?s=2"], ["/liste?s=3"]);
     b.ask("", "beantwortet", { url: "https://kurse.example.net/api" });
-    b.log.learn(false);
+    b.log.learn("nichts");
     expect(b.log.hosts()).toEqual([`${HOST}/liste?s=2`, "https://kurse.example.net/api"]);
     expect(b.log.move()).toBeUndefined();
     b.ask("/a", "gescheitert", { isMove: true });
