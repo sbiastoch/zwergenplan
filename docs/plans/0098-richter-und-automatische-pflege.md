@@ -383,6 +383,11 @@ Neues ADR (Aufnahme von Anbietern ohne Mensch; ändert ADR 0033 und ADR 0051, Pu
 
 Was danach noch auf einen Menschen wartet, bekommt je ein Kapitel mit Review:
 
+Abgestimmt am 2026-12-31 mit zwei parallelen Sessions; die Zeilen bleiben hier, bis der Nutzer den jeweiligen Plan freigibt:
+
+- **ID-Gate** (erste Zeile): übernimmt Plan 0100 (Lücken bei Preis, Alter und Plätzen; im Entwurf). Er sucht auch Seiten mit fehlenden Angaben zu bekannten Angeboten. Terminseiten und der Ersatz für tote Seiten bleiben hier.
+- **Pflege der übrigen Netze:** eigener Plan ab Nummer 0101, sobald der Nutzer zustimmt. Er setzt auf dem Workflow aus Etappe 3 auf und geht erst nach der Auswertung des ersten Pflegelaufs vom 6.1.2027 live. `pflege_kam` und `seit` im Job `modus` nehmen heute eine Pflege pro Woche an.
+
 | heute von Hand | soll |
 |---|---|
 | ID-Gate `unklar` und `data/id-hinnehmen.yaml` | Der Richter ist schon Opus mit `high`, ein stärkeres Modell hilft nicht. Nach einigen Nächten gilt das neue Ergebnis, und nur die strittigen alten Angebote bleiben samt ID mit Frist (Vorbild `kept`, ADR 0050). So endet jedes Halten von selbst |
