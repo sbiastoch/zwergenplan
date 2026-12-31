@@ -22,7 +22,15 @@ import { decideUnit, type Instances, withVerdicts } from "./admission-step.ts";
 type Stock = readonly Offer[];
 
 export type EntryJudgement =
-  | { kind: "ja"; entry: Anbieter; raw: ProviderRaw; offers: Offer[]; notes: string[] }
+  | {
+      kind: "ja";
+      entry: Anbieter;
+      raw: ProviderRaw;
+      offers: Offer[];
+      notes: string[];
+      /** Seiten ohne Ergebnis blieben: So wäre der Klärfall einzuordnen, reichen die Angebote doch nicht */
+      open?: "kandidat" | "lauf";
+    }
   | {
       kind: "nein";
       grund: string;
@@ -60,6 +68,13 @@ const withAuto = (entry: Anbieter, urls: ReadonlySet<string>, today: string): An
   }),
 });
 
+/** Anbieter in der Nähe oder mit einer gemeinsamen Seite: Dort steht dasselbe Angebot vielleicht schon */
+export function relatedIds(entry: Anbieter, catalog: readonly Provider[]): Set<string> {
+  const pages = new Set(entry.programme.map((g) => normalizeUrl(g.url)));
+  const sharing = catalog.filter((p) => p.programme.some((g) => pages.has(normalizeUrl(g.url)))).map((p) => p.id);
+  return new Set([...neighborIds(entry, catalog), ...sharing]);
+}
+
 /**
  * Urteilt über jede Terminseite in der Reihenfolge des Eintrags; Bestand ist, was die Seiten davor beitragen. Eine Seite
  * ohne neues Angebot fällt weg, außer sie war heute gestört (`keep`) oder der Richter kam nicht dran
@@ -69,6 +84,8 @@ export async function judgeEntry(
     /** Eintrag und Rohdatei des Beweises, noch ohne `auto` */
     entry: Anbieter;
     raw: ProviderRaw;
+    /** Rohdaten des Bestands, für gefundene Orte */
+    raws: Readonly<Record<string, ProviderRaw>>;
     fetched: FetchedProvider;
     keep: ReadonlySet<string>;
     instances: Instances;
@@ -78,13 +95,10 @@ export async function judgeEntry(
   const { entry, today } = o;
   const window = { from: today, to: nightlyWindow(today).horizon.to, freeDays: o.freeDays };
   const isFuture = (x: Offer) => x.sessions.some((s) => berlinIsoDate(s.start) >= today);
-  const merged = withFoundVenues([...o.catalog, entry], venuesFrom({ [entry.id]: o.raw }));
+  const merged = withFoundVenues([...o.catalog, entry], venuesFrom({ ...o.raws, [entry.id]: o.raw }));
   const provider = merged.find((p) => p.id === entry.id);
   if (provider?.role !== "anbieter") throw new Error(`${entry.id} fehlt im Katalog des Laufs`);
-  const pages = new Set(entry.programme.map((g) => normalizeUrl(g.url)));
-  // Teilt er sich einen Kalender, stehen dieselben Angebote vielleicht schon beim anderen
-  const sharing = o.catalog.filter((p) => p.programme.some((g) => pages.has(normalizeUrl(g.url)))).map((p) => p.id);
-  const near = new Set([...neighborIds(entry, o.catalog), ...sharing]);
+  const near = relatedIds(entry, o.catalog);
   const inputOf = (unitId: string) => o.fetched.units.find((u) => u.id === unitId);
   const build = (urls: ReadonlySet<string>, units: ProviderRaw["units"]) => {
     const built = buildFromState({
@@ -175,11 +189,13 @@ export async function judgeEntry(
 
   const final = withAuto(entry, kept, today);
   const offers = kept.size > 0 ? build(kept, units).offers.filter(isFuture) : [];
-  if (offers.length > 0)
-    return { kind: "ja", entry: final, raw: withExcerpts(final, { ...o.raw, units }), offers, notes };
+  const open = isWaiting ? "lauf" : isOpen ? "kandidat" : undefined;
+  if (offers.length > 0) {
+    const raw = withExcerpts(final, { ...o.raw, units });
+    return { kind: "ja", entry: final, raw, offers, notes, ...(open ? { open } : {}) };
+  }
   const grund = `kein Angebot aufgenommen: ${reasons.slice(0, 5).join("; ") || "keine Seite beurteilt"}`;
-  if (isWaiting) return { kind: "nein", grund, klaer: "lauf" };
-  return { kind: "nein", grund, ...(isOpen ? { klaer: "kandidat" as const } : {}) };
+  return { kind: "nein", grund, ...(open ? { klaer: open } : {}) };
 }
 
 /** Was der Anbieter-Richter sieht; `pages`: die erkundeten Seiten, auch Kontakt und Impressum */

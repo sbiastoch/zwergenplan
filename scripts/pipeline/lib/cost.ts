@@ -145,7 +145,12 @@ export const JUDGE_BRAKES: Brakes = { maxCalls: 60, maxTokens: 6_000_000 };
  * Aufruf; was nicht drankommt, wartet eine Nacht und erscheint so lange nicht
  */
 export const ADMISSION_BRAKES: Brakes = { maxCalls: 60, maxTokens: 6_000_000 };
-export const APPEAL_BRAKES: Brakes = { maxCalls: 40, maxTokens: 6_000_000 };
+const APPEAL_BRAKES: Brakes = { maxCalls: 40, maxTokens: 6_000_000 };
+/** Dieselbe Grenze je Aufruf, wenn eine Nacht mehr als die üblichen 20 Angebote nachprüft (`recheckLimit`) */
+export const appealBrakes = (rechecks: number): Brakes => {
+  const maxCalls = Math.max(APPEAL_BRAKES.maxCalls, rechecks * 2);
+  return { maxCalls, maxTokens: Math.round((APPEAL_BRAKES.maxTokens / APPEAL_BRAKES.maxCalls) * maxCalls) };
+};
 
 /** Grenze einer Güteprüfung (Plan 0075, E1): eine Messung braucht bis zu 320 Aufrufe, Opus */
 export const QUALITY_BRAKES: Brakes = { maxCalls: 600, maxTokens: 15_000_000 };

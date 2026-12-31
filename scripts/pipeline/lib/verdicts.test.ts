@@ -8,6 +8,7 @@ import {
   checksOf,
   dueEvents,
   isAppendPaused,
+  recheckLimit,
   wasWithdrawn,
   withCarried,
   withdrawnIds,
@@ -281,6 +282,16 @@ describe("isAppendPaused", () => {
     const prev = unit([], { auto: { checks: [good("2026-09-10"), good("2026-09-11")] } });
     expect(checksOf(prev, TODAY, [false])).toEqual([good("2026-09-11"), bad(TODAY)]);
   });
+});
+
+it("recheckLimit: jedes gezeigte Angebot in 30 Tagen, mindestens 20 je Nacht", () => {
+  const raws = (n: number, auto = true): Record<string, ProviderRaw> => {
+    const events = Array.from({ length: n }, () => event({ verdict: neu }));
+    return { a: { version: 2, units: { [UNIT]: unit(events, auto ? { auto: { checks: [] } } : {}) } } };
+  };
+  expect(recheckLimit(raws(300), TODAY)).toBe(20);
+  expect(recheckLimit(raws(900), TODAY)).toBe(35);
+  expect(recheckLimit(raws(900, false), TODAY)).toBe(20);
 });
 
 it("withdrawnIds nennt die zurückgenommenen", () => {

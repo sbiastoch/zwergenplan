@@ -12,6 +12,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
 import { dataPath } from "../../../src/domain/data-path.ts";
+import { withFoundVenues } from "../../../src/domain/found-venues.ts";
 import { networkOf, REGIONS, type RegionId, regionsOf } from "../../../src/domain/regions.ts";
 import type { Anbieter, Offer, Provider } from "../../../src/domain/schema.ts";
 import { addMonths, toBerlinIso } from "../../../src/domain/time.ts";
@@ -46,6 +47,7 @@ import {
   searchMessage,
   searchResponseSchema,
 } from "../lib/discover.ts";
+import { byAge, quotaLeft, withAdopted } from "../lib/discover-month.ts";
 import {
   allowedUrlsOfPages,
   assessPagesMessage,
@@ -75,6 +77,7 @@ import {
 } from "../lib/klaerfall.ts";
 import { anbieterVids } from "../lib/match.ts";
 import { placeholderWindow } from "../lib/placeholders.ts";
+import { venuesFrom } from "../lib/raw.ts";
 import {
   type CrawlFetch,
   type CrawlScope,
@@ -85,10 +88,11 @@ import {
   umbrellaHosts,
 } from "../lib/site-crawl.ts";
 import { hostOf, normalizeUrl } from "../lib/url.ts";
+import { isAppendPaused } from "../lib/verdicts.ts";
 import type { Admit, Appeal } from "./admission.ts";
 import type { Instances } from "./admission-step.ts";
 import { CatalogError, GateError } from "./discover-git.ts";
-import { judgeEntry, providerInputOf, withExcerpts } from "./discover-judge.ts";
+import { judgeEntry, providerInputOf, relatedIds, withExcerpts } from "./discover-judge.ts";
 import { GONE, type Proof, type ProofContext, proveEntry, rebuildEntry } from "./discover-proof.ts";
 import type { PlatformResult } from "./discover-sources.ts";
 import { effortOf } from "./extract.ts";
@@ -99,6 +103,7 @@ import {
   readDiscoverStates,
   readPreviousOffers,
   readRaw,
+  readRawDir,
   writeJson,
   writeRaw,
 } from "./files.ts";
@@ -175,8 +180,10 @@ export interface DiscoverOptions {
   /** YYYY-MM-DD, Europe/Berlin */
   today: string;
   dryRun: boolean;
-  /** G3 je Region */
+  /** G3 je Region und Monat (`aufgenommen` im Zustand); ein Trockenlauf zählt nur sich selbst */
   maxNew: number;
+  /** nur ein Teil der Suchbegriffe: Der Lauf gilt nie als vollständig */
+  isPartial?: boolean;
   terms: readonly string[];
   brakes: Brakes;
   budgetMin: number;
@@ -191,7 +198,7 @@ export interface DiscoverOptions {
   log?: (line: string) => void;
   /**
    * Modus live (nicht im Trockenlauf): Commit eines neuen Anbieters nach G2 und G1. Wirft `GateError` (G1 rot: nicht
-   * aufgenommen, Lauf geht weiter) oder einen anderen Fehler (G2, fremde Änderungen: Lauf bricht ab).
+   * aufgenommen, Lauf geht weiter), `CatalogError` (G2: Lauf endet geordnet) oder einen anderen Fehler (bricht ab).
    */
   commit?: (id: string, message: string) => void;
   /**
@@ -323,12 +330,15 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
   let brake: BrakeKind | undefined;
   let budgetHit = false;
   let geocoderBlocked = false;
-  /** Bremse, Zeitbudget, Abbruch: vor jedem Modellschritt geprüft (E8) */
+  /** G2 rot: Der Lauf endet geordnet */
+  let broken: string | undefined;
+  /** Bremse, Zeitbudget, Anteil der Region, Abbruch: vor jedem Modellschritt geprüft (E8) */
+  let regionEnd = Number.POSITIVE_INFINITY;
   const halted = (): boolean => {
-    if (abort) return true;
+    if (abort || broken) return true;
     brake ??= brakeHit(calls, o.brakes);
     if (!brake && elapsedMin() >= o.budgetMin) budgetHit = true;
-    return brake !== undefined || budgetHit;
+    return brake !== undefined || budgetHit || elapsedMin() >= regionEnd;
   };
   const stop = (a: "auth" | "limit") => {
     abort ??= a;
@@ -350,8 +360,6 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
     const outside = hidden.filter((p) => !o.regions.includes(p.region)).map((p) => p.id);
     if (outside.length > 0) throw new Error(`--eval: nicht in den Regionen des Laufs: ${outside.join(", ")}`);
   }
-  // G3 darf im Eval keinen ausgeblendeten Anbieter verdrängen (Plan 0050, E6)
-  const maxNew = o.eval ? Number.POSITIVE_INFINITY : o.maxNew;
   /** Termine der Aufnahmen für den Ertrag gegen die Referenz (nur im Eval) */
   const adoptedTermine = new Map<string, Termin[]>();
   const originalCatalogText = catalogText;
@@ -383,8 +391,6 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
   });
   /** Der Commit selbst scheiterte (Git, fremde Änderungen): bricht den Lauf nach den laufenden ab */
   let fatal: { error: unknown } | undefined;
-  /** G2 rot: nichts mehr aufnehmen, geordnet enden (Plan 0098, D1) */
-  let broken: string | undefined;
   /** seriell (E4.7): Eintrag samt IDs und Aufnahme laufen nacheinander */
   let chain: Promise<unknown> = Promise.resolve();
   const serial = <T>(fn: () => Promise<T>): Promise<T> => {
@@ -397,6 +403,9 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
   const stock: Offer[] = (
     readPreviousOffers(join(o.dataDir, dataPath(networkOf(o.regions[0] ?? "nuernberg"), "offers.json")))?.offers ?? []
   ).filter((x) => !hiddenIds.has(x.providerId));
+  /** Rohdaten dazu, für die Orte, die der Nachtlauf fand (ADR 0052) */
+  const rawFiles = readRawDir(join(o.dataDir, "raw"));
+  const raws = Object.fromEntries(Object.entries(rawFiles).filter(([id]) => !hiddenIds.has(id)));
   const instances: Instances = {
     admit: o.deps.admit,
     appeal: o.deps.appeal,
@@ -409,13 +418,20 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
   const states: DiscoverState[] = [];
   const csvRows: Array<{ region: RegionId; calls: CallRecord[]; adopted: number }> = [];
 
-  for (const region of o.regions) {
+  // Notbremse der Pflege (ADR 0062, Punkt 5): Sonst würde jeder Kandidat zum Klärfall
+  const isPaused = !o.dryRun && isAppendPaused(rawFiles, o.today);
+  const order = o.eval ? o.regions : byAge(o.regions, allStates);
+  for (const [i, region] of (isPaused ? [] : order).entries()) {
+    // Jede Region bekommt ihren Anteil an der Restzeit, sonst käme die letzte nie dran
+    if (!o.eval) regionEnd = elapsedMin() + (o.budgetMin - elapsedMin()) / (order.length - i);
     const regionName = REGIONS[region].name;
     const callsBefore = calls.length;
     let state = readDiscoverState(o.dataDir, region);
     // Eval: jeder Kandidat wird neu geprüft, offene Klärfälle sind keine Quelle (Plan 0050, E6)
     if (o.eval) state = { ...state, zurueckgestellt: [], klaerfaelle: [] };
     state = withoutExpired(state, o.today);
+    // G3 darf im Eval keinen ausgeblendeten Anbieter verdrängen (Plan 0050, E6)
+    const maxNew = o.eval ? Number.POSITIVE_INFINITY : o.dryRun ? o.maxNew : quotaLeft(state, o.maxNew, o.today);
     /** Zurückstellungen der übrigen Regionen des Netzes, auch aus diesem Lauf */
     const elsewhere = o.eval
       ? []
@@ -503,15 +519,27 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
       }
 
     // 2. Websuche (Modell, nur WebSearch), ein Aufruf je Suchbegriff
-    for (const term of o.terms) {
-      if (halted()) break;
+    let isSearched = true;
+    const searchOnce = async (term: string) => {
       const r = await o.deps.search(term, region, controller.signal);
       calls.push(r.call);
-      if (r.abort) {
-        stop(r.abort);
+      if (r.abort) stop(r.abort);
+      return { r, found: r.call.result === "ok" ? findsFromSearch(r.output, term) : { ok: false as const } };
+    };
+    for (const term of o.terms) {
+      if (halted()) {
+        isSearched = false;
         break;
       }
-      const found = r.call.result === "ok" ? findsFromSearch(r.output, term) : { ok: false as const };
+      let { r, found } = await searchOnce(term);
+      if (!found.ok && !halted()) {
+        if (r.call.result === "ok") r.call.result = "invalid";
+        ({ r, found } = await searchOnce(term));
+      }
+      if (abort) {
+        isSearched = false;
+        break;
+      }
       if (found.ok) finds.push(...found.finds);
       else {
         if (r.call.result === "ok") r.call.result = "invalid";
@@ -536,7 +564,7 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
     );
 
     // 4.–8. je Kandidat (Plan 0050, E4.7): parallel Erkundung, Bewerten und Ertragsbeweis; seriell (`serial`)
-    // Eintrag samt reservierten IDs, Dublettenprüfung und Aufnahme. Der Geocoder hat seine eigene Warteschlange (15 s).
+    // Eintrag samt reservierten IDs und Aufnahme. Der Geocoder hat seine eigene Warteschlange (15 s).
     /** IDs der Kandidaten zwischen Eintrag und Aufnahme (E4.3): belegt für alle anderen, frei nach dem Ausgang */
     const pending = new Map<Find, Anbieter>();
     /** zuletzt erreichte Stufe je Kandidat, für den Klärfall eines vorzeitig beendeten Laufs (Arch-Review S3, Minor 7) */
@@ -766,47 +794,61 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
         const read = readRaw(rawDir, entry.id);
         if (!read) throw new Error(`Rohdatei des Beweises fehlt: ${entry.id}`);
         const now = o.now?.() ?? toBerlinIso(new Date());
-        const judged = await judgeEntry({
-          entry,
-          raw: read,
-          fetched,
-          keep: new Set(behalten.map((x) => x.url)),
-          catalog,
-          stock,
-          today: o.today,
-          now,
-          freeDays,
-          instances,
-          onCalls: (more) => calls.push(...more),
-        });
-        if (judged.kind === "abort") return stop(judged.abort);
-        if (controller.signal.aborted) return;
-        if (judged.kind === "nein") {
-          if (judged.klaer) klaer(find, judged.grund, judged.klaer, "beweis", orte);
-          else reject(find, judged.grund, "beweis", orte);
+        const proven = entry;
+        /** Urteile gegen den Katalog von jetzt; ohne Ergebnis ist der Kandidat schon erledigt */
+        const judgeNow = async () => {
+          const judged = await judgeEntry({
+            entry: proven,
+            raw: read,
+            fetched,
+            keep: new Set(behalten.map((x) => x.url)),
+            catalog,
+            stock,
+            raws,
+            today: o.today,
+            now,
+            freeDays,
+            instances,
+            onCalls: (more) => calls.push(...more),
+          });
+          if (judged.kind === "abort") return stop(judged.abort);
+          if (controller.signal.aborted) return;
+          if (judged.kind === "nein") {
+            if (judged.klaer) klaer(find, judged.grund, judged.klaer, "beweis", orte);
+            else reject(find, judged.grund, "beweis", orte);
+            return;
+          }
+          const shown = proveYield(judged.offers, proven.id, fetched.text, now);
+          if (shown.ok) return { ...judged, shown };
+          // Eine gestörte oder wartende Seite könnte den Ertrag noch bringen
+          if (judged.open) klaer(find, shown.grund, judged.open, "beweis", orte);
+          else reject(find, shown.grund, "beweis", orte);
           return;
-        }
-        notes.push(...judged.notes);
-        const { offers } = judged;
-        const shown = proveYield(offers, entry.id, fetched.text, now);
-        if (!shown.ok) {
-          reject(find, shown.grund, "beweis", orte);
-          return;
-        }
+        };
+        const before = new Set(catalog.map((p) => p.id));
+        const first = await judgeNow();
+        if (!first) return;
 
         // 9. seriell aufnehmen: Anbieter-Richter gegen den laufenden Katalog (D2), dann Katalog, Rohdaten und im Modus
         // live der Commit (G1, G2, G4). Vorher erneut Vorfilter und G3, parallel Geprüfte können inzwischen drin sein
         reached.set(find, "vor der Aufnahme");
         await serial(async () => {
-          if (fatal || broken || halted()) return;
+          if (fatal || halted()) return;
           if (known()) return;
           if (report.adopted.length >= maxNew) return;
-          entry = judged.entry;
-          let raw = judged.raw;
+          entry = first.entry;
           const duplicate = (id: string, why: string) =>
             reject(find, `Dublette von ${id} (${why})`, "beweis", orte, { dublette: true });
           const owner = pagesOwner(entry, catalog);
           if (owner) return duplicate(owner, "gleiche Programmseiten");
+          // Kam inzwischen ein Nachbar dazu, kannte der Aufnahme-Richter dessen Angebote nicht: noch einmal
+          const late = catalog.filter((p) => !before.has(p.id));
+          const judged = relatedIds(proven, late).size > 0 ? await judgeNow() : first;
+          if (!judged) return;
+          entry = judged.entry;
+          let { raw } = judged;
+          const { offers, shown } = judged;
+          notes.push(...judged.notes);
           const input = providerInputOf({ entry, raw, offers, fetched, pages, catalog, stock, today: o.today });
           const { outcome, calls: more } = await o.deps.judgeProvider(input, controller.signal);
           calls.push(...more);
@@ -869,9 +911,14 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
           catalogText = nextText;
           catalog = [...catalog, entry];
           stock.push(...offers);
+          raws[entry.id] = raw;
           state = endKlaerfall(state, find.url);
           report.adopted.push(adopted);
-          if (o.eval) adoptedTermine.set(entry.id, termineOf(offers, entry.id, entry));
+          if (o.eval) {
+            const merged = withFoundVenues([entry], venuesFrom({ [entry.id]: raw }));
+            const venues = merged.flatMap((p) => (p.role === "anbieter" ? p.venues : []));
+            adoptedTermine.set(entry.id, termineOf(offers, entry.id, { venues }));
+          }
           log(`  ✓ ${entry.id} (${find.url}): ${adopted.first.title}`);
         });
       } finally {
@@ -885,7 +932,7 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
     const queue = checkQueue(keep, maxNew);
     const fromOld = () =>
       [...running.values(), ...report.adopted.map((a) => a.find)].filter((f) => f.quelle === "klaerfall").length;
-    while (!queue.isEmpty() && !fatal && !broken && !halted() && report.adopted.length < maxNew) {
+    while (!queue.isEmpty() && !fatal && !halted() && report.adopted.length < maxNew) {
       if (running.size >= concurrency || report.adopted.length + running.size >= maxNew) {
         await Promise.race(running.keys());
         continue;
@@ -911,7 +958,7 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
       report.unassessed = unassessed;
       report.hints.push(
         report.adopted.length >= maxNew
-          ? `G3: höchstens ${maxNew} neue Anbieter je Lauf, ${unassessed.length} Kandidaten nicht bewertet`
+          ? `G3: höchstens ${maxNew} neue Anbieter in diesem Lauf, ${unassessed.length} Kandidaten nicht bewertet`
           : `${unassessed.length} Kandidaten nicht bewertet (Lauf vorzeitig beendet)`,
       );
     }
@@ -923,12 +970,18 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
       if (!o.dryRun)
         state = addKlaerfall(state, f, `Lauf ${reached.get(f) ?? "vor dem Bewerten"} beendet`, "lauf", o.today);
 
+    const isComplete = isSearched && !abort && !broken && (unassessed.length === 0 || report.adopted.length >= maxNew);
+    if (!o.eval && !o.isPartial && isComplete) state = { ...state, entdeckt: o.today };
+    if (!isComplete) report.incomplete = true;
+    state = withAdopted(state, report.adopted.length, o.today);
+
     // erst nach allen Regionen geschrieben: ein Commit der nächsten Region erlaubt nur Katalog und Rohdaten
     // (Arch-Review S4, M2)
     states.push({ ...state, orte: { ...state.orte, ...geocoder.newOrte(region) } });
     csvRows.push({ region, calls: calls.slice(callsBefore), adopted: report.adopted.length });
     if (abort || broken) break;
   }
+  regionEnd = Number.POSITIVE_INFINITY;
   brake ??= brakeHit(calls, o.brakes);
   for (const state of states)
     writeJson(join(o.dryRun ? o.runDir : join(o.dataDir, "discover"), `${state.region}.json`), state);
@@ -988,6 +1041,7 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
     ...(abort ? { abort } : {}),
     ...(brake ? { brake } : {}),
     budgetHit,
+    ...(isPaused ? { paused: true as const } : {}),
     geocoder: geocoder.stats(),
     ...(gateErrors.length > 0 ? { gateErrors } : {}),
     ...(o.modelle ? { modelle: o.modelle } : {}),
@@ -1013,6 +1067,11 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
     });
   }
   if (csv !== undefined) writeFileSync(csvFile, csv);
+  // für `katalog-budget`: Region des Laufs, denn dort zählt die Aufnahme und dort steht ihr Zustand
+  writeJson(
+    join(o.runDir, "aufgenommen.json"),
+    regions.flatMap((x) => x.adopted.map(({ id, find }) => ({ id, region: x.region, find }))),
+  );
   writeJson(join(o.runDir, "report.json"), report);
   writeFileSync(join(o.runDir, "report.md"), renderDiscoverReport(report));
   return report;

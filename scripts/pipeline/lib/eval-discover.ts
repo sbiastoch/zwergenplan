@@ -166,14 +166,17 @@ export function termineOf(
     age?: { minMonths: number } | undefined;
   }>,
   providerId: string,
-  entry: { venues: ReadonlyArray<{ id: string; address?: string; geo: { lat: number; lon: number } }> },
+  entry: {
+    venues: ReadonlyArray<{ id: string; address?: string | undefined; geo?: { lat: number; lon: number } | undefined }>;
+  },
 ): Termin[] {
   return offers
     .filter((o) => o.providerId === providerId && forUnderThree(o))
     .flatMap((o) => {
       const v = entry.venues.find((x) => x.id === o.venueId);
       const adresse = v?.address === undefined ? {} : { adresse: v.address };
-      return v ? o.sessions.map((s) => ({ start: s.start, lat: v.geo.lat, lon: v.geo.lon, ...adresse })) : [];
+      const geo = v?.geo;
+      return geo ? o.sessions.map((s) => ({ start: s.start, lat: geo.lat, lon: geo.lon, ...adresse })) : [];
     });
 }
 

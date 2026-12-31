@@ -19,7 +19,7 @@ const PUBLISH_PATHS = {
   pflege: [CATALOG_PATH, ...STATE_PATHS],
 } as const;
 
-/** G1 rot: der Anbieter wird nicht aufgenommen, der Lauf geht weiter. Jeder andere Fehler bricht den Lauf ab. */
+/** G1 rot: der Anbieter wird nicht aufgenommen, der Lauf geht weiter. Andere Fehler als dieser und `CatalogError` brechen ab. */
 export class GateError extends Error {}
 
 /** G2 rot: Der Lauf endet geordnet, was er vorher aufnahm, gilt (Plan 0098, D1) */
@@ -141,7 +141,13 @@ export interface PushedCommit {
  * Rebase (für das Issue mit Commit-Links, E7.10); ohne eigene Commits kein Push. Vorher prüft es die Pfade je `lauf`
  * und G2 über alle Commits (Pflege: nur Anhänge an `programme`).
  */
-export function publishDiscover(o: { git: Git; validate: () => void; lauf?: "entdecken" | "pflege" }): {
+export function publishDiscover(o: {
+  git: Git;
+  validate: () => void;
+  lauf?: "entdecken" | "pflege";
+  /** G3 des Entdeckens über alle Regionen des Laufs; je Region ginge nicht, ein Eintrag kann in der Nachbarregion landen */
+  maxAdded?: number;
+}): {
   pushed: boolean;
   commits: PushedCommit[];
 } {
@@ -171,6 +177,8 @@ export function publishDiscover(o: { git: Git; validate: () => void; lauf?: "ent
   if (lauf === "pflege" && d.added.length > 0)
     throw new Error(`G2: Die Pflege nimmt keine Anbieter auf (${d.added.join(", ")}), nichts gepusht`);
   // G3 noch einmal, wie G2 oben mit dem Code dieses Jobs
+  if (o.maxAdded !== undefined && d.added.length > o.maxAdded)
+    throw new Error(`G3: ${d.added.length} neue Anbieter, erlaubt sind ${o.maxAdded}, nichts gepusht`);
   if (lauf === "pflege") {
     const total = d.appended.reduce((n, a) => n + a.urls.length, 0);
     const over = d.appended.filter((a) => a.urls.length > MAX_APPEND_PER_PROVIDER).map((a) => a.id);

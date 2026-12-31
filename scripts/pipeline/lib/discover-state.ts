@@ -115,6 +115,10 @@ export const DiscoverState = z.strictObject({
   klaerfaelle: z.array(Klaerfall).default([]),
   /** geprüfte Kandidatenseiten des Seitenfinders (Plan 0049, E4), Grundlage der Ruhezeit */
   seiten: z.array(Seite).default([]),
+  /** letzter vollständiger Lauf des Entdeckens (Plan 0098, D4) */
+  entdeckt: IsoDate.optional(),
+  /** Aufnahmen im laufenden Monat, gegen G3 */
+  aufgenommen: z.strictObject({ monat: z.string().regex(/^\d{4}-\d{2}$/), zahl: z.number().int().min(0) }).optional(),
   /** letzter Pflegelauf je Anbieter, auch ohne Kandidaten (Reihenfolge, E5) */
   gepflegt: z.array(z.strictObject({ anbieter: z.string().regex(KEBAB_ID_PATTERN), datum: IsoDate })).default([]),
 });

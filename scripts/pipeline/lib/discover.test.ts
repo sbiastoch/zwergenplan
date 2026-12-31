@@ -258,7 +258,8 @@ describe("sameSite", () => {
 describe("dryRunCatalogIssues (G1/G2 im Trockenlauf)", () => {
   const first = catalog.find((p) => p.role === "anbieter");
   if (first?.role !== "anbieter") throw new Error("Fixture ohne Anbieter");
-  const entry = { ...first, id: "neu-anbieter", publicId: shortId("neu-anbieter", 0) };
+  const programme = first.programme.map((p) => (p.use === "termine" ? { ...p, auto: today } : p));
+  const entry = { ...first, id: "neu-anbieter", publicId: shortId("neu-anbieter", 0), programme };
   const neu = { ...entry, venues: [] };
   it("nur die aufgenommenen neu und ein gültiger Katalog: keine Befunde", () => {
     const venues = entry.venues.map((v) => ({ ...v, id: `neu-${v.id}` }));

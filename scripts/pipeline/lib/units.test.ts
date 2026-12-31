@@ -182,6 +182,8 @@ describe("unitExcerpt (E3, Nachtrag 1)", () => {
     expect(unitExcerpt(now, first).programme.map((g) => g.url)).toEqual([url("a"), url("b")]);
     expect(unitExcerpt(later, first)).toEqual(unitExcerpt(now, first));
     expect([now, anbieter([page(url("a")), ...adopted.slice(1)])].map(adoptedOn)).toEqual(["2027-01-04", undefined]);
+    // Bekannte Grenze: Streicht jemand die von Hand eingetragene Seite, zählt er als selbst aufgenommen
+    expect(adoptedOn(anbieter([page(url("d"), { auto: "2027-02-01" })]))).toBe("2027-02-01");
   });
 
   it("Detailseiten ändern nur den Auszug ihrer Terminseite (Plan 0070, E1)", () => {

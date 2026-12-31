@@ -57,6 +57,12 @@ function appendedPages(before: Record<string, unknown>, after: Record<string, un
   return urls;
 }
 
+/** Ein neuer Eintrag kommt vom Entdecken: Ohne `auto` zeigte der Build alles, was auf der Seite steht */
+const hasUnjudgedPage = (entry: unknown): boolean =>
+  isRecord(entry) &&
+  Array.isArray(entry["programme"]) &&
+  entry["programme"].some((g) => isRecord(g) && g["use"] === "termine" && g["auto"] === undefined);
+
 export function catalogDiff(before: unknown, after: unknown, o: { allowProgrammeAppend?: boolean } = {}): CatalogDiff {
   if (!Array.isArray(before) || !Array.isArray(after))
     return { ok: false, errors: ["Katalog ist keine Liste von Einträgen"] };
@@ -87,6 +93,7 @@ export function catalogDiff(before: unknown, after: unknown, o: { allowProgramme
     else {
       known.add(id);
       added.push(id);
+      if (hasUnjudgedPage(entry)) errors.push(`${id}: Terminseite ohne auto, alles darauf erschiene ungeprüft`);
     }
   }
   return errors.length > 0 ? { ok: false, errors } : { ok: true, added, appended };

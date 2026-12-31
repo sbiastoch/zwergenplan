@@ -604,7 +604,9 @@ describe("runDiscover (Plan 0032, E7)", () => {
       { maxNew: 1 },
     );
     expect(r.regions[0]?.adopted.map((a) => a.id)).toEqual(["krabbelzwerge-gostenhof"]);
-    expect(r.regions[0]?.hints.join()).toMatch(/G3: höchstens 1 neue Anbieter je Lauf, 1 Kandidaten nicht bewertet/);
+    expect(r.regions[0]?.hints.join()).toMatch(
+      /G3: höchstens 1 neue Anbieter in diesem Lauf, 1 Kandidaten nicht bewertet/,
+    );
   });
 
   it("G1 rot (GateError): Klärfall, Katalog und Rohdatei wie vorher, Lauf geht weiter", async () => {
@@ -756,6 +758,7 @@ describe("runDiscover (Plan 0032, E7)", () => {
       model: "haiku",
       status: "keine-termine",
       checkedAt: "2026-10-01T03:00:00+02:00",
+      changedAt: "2026-10-01T03:00:00+02:00",
     };
     writeFileSync(rawFile, JSON.stringify({ version: 2, units: { "seite:https://example.org/alt": oldUnit } }));
     const rawBefore = readFileSync(rawFile, "utf8");
@@ -859,6 +862,126 @@ describe("runDiscover (Plan 0032, E7)", () => {
     });
     expect(r.regions[0]?.klaerfaelle.map((k) => k.stufe)).toEqual(["aufnehmen"]);
     expect(r.regions[0]?.rejected.map((k) => k.stufe)).toEqual(["abgerufen"]);
+  });
+});
+
+describe("Monatslauf (Plan 0098, D4)", () => {
+  const MUSIK = "https://musikzwerge.example.net/";
+  const two = {
+    search: kandidaten({ name: "Krabbelzwerge Gostenhof", url: SITE }, { name: "Musikzwerge Süd", url: MUSIK }),
+    assess: {
+      [SITE]: assessOk("Krabbelzwerge Gostenhof"),
+      [MUSIK]: { ...assessOk("Musikzwerge Süd"), eintrag: { ...assessOk("Musikzwerge Süd").eintrag, url: MUSIK } },
+    },
+  };
+  const live = { dryRun: false, commit: () => {} };
+  const putState = (d: ReturnType<typeof tempData>, state: DiscoverState) => {
+    mkdirSync(join(d.dataDir, "discover"), { recursive: true });
+    writeFileSync(join(d.dataDir, "discover", `${state.region}.json`), JSON.stringify(state));
+  };
+  const stateIn = (d: ReturnType<typeof tempData>, region = "nuernberg") =>
+    DiscoverState.parse(JSON.parse(readFileSync(join(d.dataDir, "discover", `${region}.json`), "utf8")));
+
+  it("vollständig: Der Tag steht im Zustand, die Aufnahmen zählen für den Monat", async () => {
+    const d = tempData();
+    // die zweite nennt dieselbe Kursseite und ist damit bekannt
+    const r = await run(d, two, live);
+    expect(r.regions[0]?.incomplete).toBeUndefined();
+    expect(stateIn(d)).toMatchObject({ entdeckt: TODAY, aufgenommen: { monat: "2026-10", zahl: 1 } });
+    expect(JSON.parse(readFileSync(join(d.runDir, "aufgenommen.json"), "utf8"))).toEqual(
+      r.regions[0]?.adopted.map(({ id, find }) => ({ id, region: "nuernberg", find })),
+    );
+  });
+
+  it("G3 zählt über die Läufe des Monats; ein Ende durch G3 ist vollständig", async () => {
+    const d = tempData();
+    putState(d, { ...emptyState("nuernberg"), aufgenommen: { monat: "2026-10", zahl: 9 } });
+    const r = await run(d, two, live);
+    expect(r.regions[0]?.adopted).toHaveLength(1);
+    expect(stateIn(d)).toMatchObject({ entdeckt: TODAY, aufgenommen: { zahl: 10 } });
+  });
+
+  it("nicht vollständig: Bremse, nur ein Teil der Suchbegriffe", async () => {
+    const braked = tempData();
+    const r = await run(braked, two, { ...live, brakes: { maxCalls: 1, maxTokens: 1e9 } });
+    expect(r.regions[0]?.incomplete).toBe(true);
+    expect(stateIn(braked).entdeckt).toBeUndefined();
+    const partial = tempData();
+    await run(partial, two, { ...live, isPartial: true });
+    expect(stateIn(partial).entdeckt).toBeUndefined();
+  });
+
+  it("die am längsten nicht vollständige Region zuerst", async () => {
+    const d = tempData();
+    putState(d, { ...emptyState("fuerth"), entdeckt: "2026-10-01" });
+    putState(d, { ...emptyState("nuernberg"), entdeckt: "2026-09-01" });
+    const r = await run(d, {}, { regions: ["fuerth", "nuernberg"] });
+    expect(r.regions.map((x) => x.region)).toEqual(["nuernberg", "fuerth"]);
+  });
+
+  it("jede Region bekommt nur ihren Anteil der Zeit, die zweite kommt trotzdem dran", async () => {
+    const d = tempData();
+    const base = deps(two);
+    const searched: string[] = [];
+    // 300 ms Budget: Die erste Suche verbraucht den Anteil der ersten Region
+    const r = await run(d, two, {
+      regions: ["fuerth", "nuernberg"],
+      terms: ["Krabbelgruppe", "PEKiP"],
+      budgetMin: 0.3 / 60,
+      deps: {
+        ...base,
+        search: async (term, region, signal) => {
+          searched.push(`${region} ${term}`);
+          if (region === "fuerth") await new Promise((done) => setTimeout(done, 170));
+          return base.search(term, region, signal);
+        },
+      },
+    });
+    expect(r.regions[0]).toMatchObject({ region: "fuerth", incomplete: true });
+    expect(searched.slice(0, 2)).toEqual(["fuerth Krabbelgruppe", "nuernberg Krabbelgruppe"]);
+  });
+
+  it("eine Suche ohne gültige Antwort wird einmal wiederholt, danach zählt sie als erledigt", async () => {
+    const d = tempData();
+    const base = deps({});
+    let calls = 0;
+    const r = await run(
+      d,
+      {},
+      {
+        ...live,
+        deps: {
+          ...base,
+          search: async (term) => {
+            calls++;
+            return { output: "kaputt", call: call("search", `suche:${term}`), abort: null };
+          },
+        },
+      },
+    );
+    expect(calls).toBe(2);
+    expect(r.calls.map((c) => c.result)).toEqual(["invalid", "invalid"]);
+    expect(stateIn(d).entdeckt).toBe(TODAY);
+  });
+
+  it("Notbremse: live endet der Lauf vor der Suche, der Zustand bleibt", async () => {
+    const d = tempData();
+    const bad = { on: "2026-10-01", ok: false };
+    const unit = {
+      events: [],
+      status: "keine-termine",
+      checkedAt: NOW,
+      changedAt: NOW,
+      model: "haiku",
+      inputHash: "x",
+    };
+    const raw = { version: 2, units: { [`seite:${SITE}`]: { ...unit, auto: { checks: [bad, bad] } } } };
+    mkdirSync(join(d.dataDir, "raw"), { recursive: true });
+    writeFileSync(join(d.dataDir, "raw", "x.json"), JSON.stringify(raw));
+    const r = await run(d, two, live);
+    expect(r).toMatchObject({ paused: true, calls: [], regions: [] });
+    expect(existsSync(join(d.dataDir, "discover", "nuernberg.json"))).toBe(false);
+    expect((await run(d, two)).paused).toBeUndefined();
   });
 });
 
@@ -1029,6 +1152,44 @@ describe("Härte: Orte und Klärfälle (Plan 0050, E5)", () => {
     expect(r.regions[0]?.adopted).toEqual([]);
     expect(r.regions[0]?.rejected[0]?.grund).toMatch(/^kein Angebot aufgenommen: „Krabbelgruppe“ unpassend: ab 6/);
     expect(stateOf(no).zurueckgestellt).toHaveLength(1);
+  });
+
+  it("zwei Nachbarn gleichzeitig: Vor der Aufnahme sieht der Richter die Angebote des ersten", async () => {
+    const guest = "https://gast.example.net/";
+    const guestPage = `${guest}kurse`;
+    const f = one({
+      search: kandidaten({ name: "Krabbelzwerge Gostenhof", url: SITE }, { name: "Gast im Haus", url: guest }),
+      assess: {
+        [SITE]: assessOk("Krabbelzwerge Gostenhof"),
+        [guest]: {
+          ...assessOk("Gast im Haus"),
+          eintrag: {
+            ...assessOk("Gast im Haus").eintrag,
+            url: guest,
+            programme: [{ url: guestPage, kind: "html", use: "termine" }],
+          },
+        },
+      },
+      geocode: async () => GOSTENHOF,
+      // Erst wer das Angebot des Nachbarn vor sich hat, erkennt es wieder
+      admit: (_title, input) =>
+        input.neighbors.length > 0 ? { kind: "unpassend", reason: "steht beim Nachbarn" } : { kind: "neu", reason: "" },
+    });
+    const site = (home: string, link: string) => page(home, HOME.replace(KURSE, link));
+    const crawlFetch = crawlVia(async (url) => (url.startsWith(guest) ? site(url, guestPage) : page(url, HOME)));
+    const r = await run(tempData(), f, { concurrency: 2, deps: { ...deps(f), crawlFetch } });
+    expect(r.regions[0]?.adopted).toHaveLength(1);
+    expect(r.regions[0]?.rejected.map((x) => x.grund).join()).toContain("steht beim Nachbarn");
+  });
+
+  it("eine Zurückstellung gilt auch in den übrigen Regionen des Netzes", async () => {
+    const d = tempData();
+    mkdirSync(join(d.dataDir, "discover"));
+    const held = postpone(emptyState("fuerth"), find("Krabbelzwerge Gostenhof", SITE), "unpassend", TODAY);
+    writeFileSync(join(d.dataDir, "discover", "fuerth.json"), JSON.stringify(held));
+    const r = await run(d, one({ geocode: async () => GOSTENHOF }));
+    expect(r.regions[0]?.adopted).toEqual([]);
+    expect(r.regions[0]?.dropped[0]?.grund).toMatch(/zurückgestellt/);
   });
 
   it("Klärfälle gelangen im Trockenlauf nicht in den Zustand", async () => {
@@ -1580,7 +1741,9 @@ describe("Tiefe: Seitenfinder, Ertrag je Seite, zweite Runde, Parallelität (Pla
     });
     expect(r.regions[0]?.adopted).toHaveLength(2);
     expect(r.calls.filter((c) => c.step === "assess")).toHaveLength(2);
-    expect(r.regions[0]?.hints.join()).toMatch(/G3: höchstens 2 neue Anbieter je Lauf, 4 Kandidaten nicht bewertet/);
+    expect(r.regions[0]?.hints.join()).toMatch(
+      /G3: höchstens 2 neue Anbieter in diesem Lauf, 4 Kandidaten nicht bewertet/,
+    );
   });
 
   describe("Arch-Review S3", () => {

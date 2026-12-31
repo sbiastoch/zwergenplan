@@ -671,8 +671,10 @@ export interface RegionReport {
    * Eintrag gebaut war (Zuordnung im Eval, S3-Korrekturen, K6)
    */
   rejected: Array<{ find: Find; grund: string; stufe?: Stufe; dublette?: true; orte?: Adopted["orte"] }>;
-  /** aufgehalten aus technischem Grund oder als mögliche Dublette (Plan 0050, E5) */
+  /** aufgehalten aus technischem Grund oder ohne sicheres Urteil (Plan 0050, E5; Plan 0098, D3) */
   klaerfaelle: Array<{ find: Find; grund: string; stufe?: Stufe; orte?: Adopted["orte"] }>;
+  /** Zeit, Bremse oder Abbruch ließen Suche oder Kandidaten offen */
+  incomplete?: true;
   /** nach dem Vorfilter übrig, aber nicht bewertet (G3, Bremse, Zeitbudget, Abbruch) */
   unassessed?: Find[];
   hints: string[];
@@ -687,6 +689,8 @@ export interface DiscoverReport {
   abort?: "auth" | "limit";
   brake?: "aufrufe" | "tokens";
   budgetHit: boolean;
+  /** Notbremse: Die Nachprüfung nahm zuletzt zu viel zurück, der Lauf nimmt nichts auf (ADR 0062) */
+  paused?: true;
   /** Anfragen an Nominatim und Wartezeit nach der Rate (Plan 0050, E5) */
   geocoder?: { requests: number; waitMs: number };
   /** G2 im Trockenlauf verletzt (im Modus live bricht G2 den Lauf ab) */
@@ -916,9 +920,10 @@ const cell = (s: string) => s.replaceAll("|", "/").replaceAll("\n", " ").slice(0
 export function renderDiscoverReport(r: DiscoverReport): string {
   const stop = abortOf(r);
   const out = [
-    `# Entdecken ${r.date}${r.dryRun ? " (Trockenlauf)" : ""}${stop ? ` – rot: vorzeitig beendet (${stop})` : ""}`,
+    `# Entdecken ${r.date}${r.dryRun ? " (Trockenlauf)" : ""}${stop ? ` – vorzeitig beendet (${stop})` : ""}`,
     "",
     `- Dauer ${Math.round(r.durationMs / 60_000)} Min.`,
+    ...(r.paused ? ["- Notbremse: Die Nachprüfung nahm zuletzt zu viel zurück, heute wird nichts gesucht"] : []),
     ...(r.geocoder
       ? [
           `- Geocoder: ${r.geocoder.requests} Anfragen an Nominatim, ${Math.round(r.geocoder.waitMs / 60_000)} Min. Wartezeit`,
@@ -1106,10 +1111,8 @@ export function newProvidersIssue(
       "",
       ...lines,
       "",
-      "Falsch aufgenommen? Eintrag in `data/providers.yaml` und `data/raw/<id>.json` entfernen (vor dem ersten " +
-        "Nachtlauf geht auch ein Revert des Commits) und URL oder Host mit Grund in " +
-        "`data/discover/<region>.json` unter `abgelehnt` eintragen, mit `id` und `publicId` des Eintrags (sie werden nie " +
-        "neu vergeben), sonst findet ihn die nächste Woche wieder.",
+      "Nur zur Kenntnis: Über Anbieter und Angebote hat ein Richter geurteilt, der Nachtlauf prüft die Angebote alle " +
+        "30 Tage nach und nimmt falsche heraus (Plan 0098).",
     ].join("\n"),
   };
 }

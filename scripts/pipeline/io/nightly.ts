@@ -5,6 +5,7 @@
  * `runs/<datum>/kosten.jsonl`, eine Zeile je Lauf nach `data/kosten.csv` (im Trockenlauf `runs/<datum>/kosten.csv`).
  * Die Ampel rechnet `pipeline status` aus dem Bericht (lib/report.ts).
  */
+
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { dataPath } from "../../../src/domain/data-path.ts";
@@ -14,7 +15,7 @@ import { type BuildInput, buildFromState, nightlyWindow } from "../lib/build-off
 import { isSource } from "../lib/candidate.ts";
 import {
   ADMISSION_BRAKES,
-  APPEAL_BRAKES,
+  appealBrakes,
   appendCsvRow,
   type BrakeKind,
   type Brakes,
@@ -39,6 +40,7 @@ import { isOfToday } from "../lib/refresh.ts";
 import { changedProviders, type NightlyReport, type ProviderState } from "../lib/report.ts";
 import { planFetch } from "../lib/select.ts";
 import { unitIdOf } from "../lib/units.ts";
+import { recheckLimit } from "../lib/verdicts.ts";
 import type { Admit, Appeal } from "./admission.ts";
 import { runAdmissions } from "./admission-step.ts";
 import { type DetailFetch, detailFetcher } from "./detail-fetcher.ts";
@@ -326,9 +328,11 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
   if (o.admission) {
     const { signal, inTime } = untilMin(o.budgetMin + JUDGE_BUDGET_MIN - GATE_RESERVE_MIN);
     const isStopped = (own: readonly CallRecord[]) => own.some((c) => c.result === "abort");
+    const next = readNext();
+    const brakes = appealBrakes(recheckLimit(next, o.today));
     const r = await runAdmissions({
       prev: before,
-      next: readNext(),
+      next,
       catalog,
       previous,
       resting: resting.resting,
@@ -342,7 +346,7 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
       ...o.admission,
       signal,
       mayAdmit: (own) => inTime() && !isStopped(own) && !stepBrakeHit("admission", own, ADMISSION_BRAKES),
-      mayAppeal: (own) => inTime() && !isStopped(own) && !stepBrakeHit("appeal", own, APPEAL_BRAKES),
+      mayAppeal: (own) => inTime() && !isStopped(own) && !stepBrakeHit("appeal", own, brakes),
     });
     calls.push(...r.calls);
     for (const [id, raw] of Object.entries(r.raws)) writeRaw(outDir, id, raw);

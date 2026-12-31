@@ -25,6 +25,7 @@ import {
   dueEvents,
   eventsIn,
   isAdmitted,
+  recheckLimit,
   wasWithdrawn,
   withCarried,
 } from "../lib/verdicts.ts";
@@ -192,8 +193,6 @@ export interface AdmissionsResult {
   calls: CallRecord[];
 }
 
-/** So viele gezeigte Angebote prüft eine Nacht nach; bei 30 Tagen Abstand reicht das für 600 */
-const MAX_RECHECKS = 20;
 const CONCURRENCY = 3;
 
 const admittedIn = (unit: UnitState | undefined) => eventsIn(unit).some(isAdmitted);
@@ -261,7 +260,7 @@ export async function runAdmissions(o: AdmissionsOptions): Promise<AdmissionsRes
     work
       .flatMap((w) => w.due.filter((d) => d.why === "nachpruefung"))
       .sort((a, b) => Number(a.hasFailed) - Number(b.hasFailed) || a.on.localeCompare(b.on))
-      .slice(0, MAX_RECHECKS)
+      .slice(0, recheckLimit(o.next, o.today))
       .map((d) => d.key),
   );
   // Neues zuerst, bloße Nachprüfungen zuletzt: Reicht die Zeit nicht, wartet, was ohnehin gezeigt wird
