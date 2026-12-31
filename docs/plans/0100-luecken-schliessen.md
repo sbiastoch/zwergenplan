@@ -19,7 +19,7 @@ Der Nutzer am 2026-12-31: Es fehlten oft Orte, Preise und Plätze, vermutlich we
 
 **Freigabe:** Der Nutzer hat den Plan am 2026-12-31 freigegeben und dabei entschieden:
 
-- Ein Mitgliedsbeitrag darf als Preis erscheinen, aber mit Sternchen oder Hinweis, der ihn kenntlich macht (S3).
+- Ein Mitgliedsbeitrag darf als Preis erscheinen, aber mit Sternchen oder Hinweis, der ihn kenntlich macht (N7).
 - Ein strittiges altes Angebot darf nach rund neun Wochen samt ID gehen (G3).
 
 ## Befund
@@ -70,6 +70,8 @@ Elf Seiten von sechs Anbietern wurden am 31.12. mit der Nachricht des Nachtlaufs
 Ohne die bekannten Angebote zu lesen füllt Lücken, reißt aber andere auf (letzte Zeile) und gefährdet die IDs (Musikschule Fürth: in einem Lauf 22 statt 8 Angebote). `neu_lesen` ist also nicht das Werkzeug.
 
 ### Eine gezielte Frage hilft
+
+Von den 13 Fällen „klar im Text“ zählt einer oben beim ID-Gate, weil seine Seite zugleich gehalten war.
 
 Zu 145 der 150 Lücken bekam das Modell nur die Lücke und den geholten Text des Anbieters, mit der Anleitung aus Anhang A:
 
@@ -123,7 +125,7 @@ abrufen → lesen → Aufnahme-Richter → ID-Gate → Lücken → Build
                                                └ Seiten suchen (E2)
 ```
 
-Zwei Entscheidungen tragen den Plan:
+Drei Entscheidungen tragen den Plan:
 
 - **Ergänzungen und strittige Angebote hängen an der Angebots-ID,** nicht am Event. Sie stehen in `data/raw/<id>.json` auf der Ebene des Anbieters. So überstehen sie jede neue Lesung der Seite (`adopted` in `lib/refresh.ts` baut den Zustand einer Einheit neu und verlöre dort neue Felder), der Leser sieht sie nicht, und der Build setzt sie erst nach der Zuordnung der IDs ein.
 - **Alle neuen Felder von `ProviderRaw` reicht der Code ausdrücklich durch:** `added`, `asked`, `factPages`, `pageSearch` und `disputed`. `refreshProvider` (`io/refresh.ts`) schreibt die Datei jede Nacht aus einer festen Liste von Feldern neu; `heldBack` und `revertAll` ebenso prüfen. Ein Test je Feld: Folgelesung, stille Nacht, gehaltene Einheit.
@@ -168,13 +170,7 @@ Mehr als 12 Abrufe neben den Startseiten macht die Suche je Anbieter nicht.
 
 Die Nachfrage aus Etappe 3 läuft über diese Seiten, mit derselben Prüfung durch Code. Weil hier unsicherer ist, für welches Angebot eine Angabe gilt, bestätigt **Opus (`low`)** jeden neuen Wert: Es sieht Angebot, Wert, Belegzeilen und ihre Umgebung und sagt `gilt` oder `gilt-nicht`. Nur `gilt` zählt.
 
-**Mitgliedsbeiträge** (Entscheidung des Nutzers, 2026-12-31): Verlangt die Teilnahme eine Mitgliedschaft und nennt der Anbieter für die Gruppe keinen eigenen Preis, gilt der Beitrag für Kinder als Preis, und die App macht ihn kenntlich. Eine Kursgebühr geht vor.
-
-- **Daten:** `price` nennt nur den Betrag („9 € im Monat“). Daneben steht das neue, optionale Feld `membershipFee: true` in `src/domain/schema.ts`. Die Nachfrage antwortet mit `mitgliedsbeitrag: true`, und der Code verlangt, dass eine Belegzeile von Mitgliedschaft oder Beitrag spricht. In `added` hängt das Kennzeichen am Preis, und `keepWording` übernimmt beides nur zusammen.
-- **Kachel:** „9 € im Monat*“. Für Screenreader steht dahinter verborgen „Mitgliedsbeitrag“, damit das Sternchen nicht stumm bleibt.
-- **Detail:** derselbe Preis, darunter „* Mitgliedsbeitrag: Für die Teilnahme braucht ihr eine Mitgliedschaft.“
-- **Kalendereintrag** (`src/domain/ics.ts`): „Kostenpflichtig: 9 € im Monat (Mitgliedsbeitrag)“.
-- **Prüfung:** Unit-Tests für `costLabel`, `ics` und `keepWording`, eine Fixture mit E2E-Spec (Kachel und Detail bei 320 px, hell und dunkel) und `/browser-review`.
+Mitgliedsbeiträge, das häufigste Ziel der Suche, regelt N7.
 
 ### S4 – Merken und jede Nacht holen
 
@@ -231,10 +227,11 @@ Damit fragen Kalender, die sich jede Nacht ändern, nicht jede Nacht.
 
 Ein Aufruf je Einheit: die Lücken mit Titel, erstem Termin und Beschreibung, die Hinweise des Katalogs (`hint`, `availability.how`), der Text der Seite samt Beilagen und Detailseiten, dazu `factPages`, alles mit Zeilennummern. Lange Seiten teilt `splitInput`; widersprechen sich zwei Teile, gilt keiner.
 
-Anleitung: Anhang A, als `scripts/pipeline/prompt/gaps.md`, mit zwei Ergänzungen:
+Anleitung: Anhang A, als `scripts/pipeline/prompt/gaps.md`, mit drei Ergänzungen:
 
 - Was der Seitentext sagt, geht vor dem Hinweis im Katalog. Bei SV Johannis steht dort „Platzanzeige nicht prüfbar“, auf der Seite aber „3 freie Plätze“.
 - Nennen eine Rubrik und das Angebot selbst Verschiedenes, gilt das Angebot.
+- Ist der Betrag ein Mitgliedsbeitrag, sagt die Antwort `mitgliedsbeitrag: true` (N7). Nennt der Anbieter für die Gruppe einen eigenen Preis, gilt dieser.
 
 **Modell:** Haiku mit `high`. In der Messung traf es fast so viel wie Opus und erfand nichts. Besteht es die Freigabe nicht, wird Opus mit `low` gemessen.
 
@@ -298,6 +295,18 @@ Dazu `asked` aus N1. Einträge zu IDs, die weder im Stand noch in der Ruhe stehe
 
 `prompt/extract.md` bekommt höchstens zwei Sätze: die Regel zum Buchungsknopf aus Anhang A und den Vorrang des Seitentexts vor `availability.how`. In Probeläufen besserte das nur die Plätze (SV Johannis, Musication). Das ändert die Fassung und braucht zwei Eval-Läufe und einen Schattenlauf (ADR 0041, Punkt 9). Es kommt deshalb zuletzt und nur, wenn der Eval bei keinem Feld schlechter wird. Ein Schlusssatz „Was fehlt noch?“ brachte beim Alter nichts und entfällt.
 
+### N7 – Mitgliedsbeiträge
+
+Entscheidung des Nutzers (2026-12-31): Verlangt die Teilnahme eine Mitgliedschaft und nennt der Anbieter für die Gruppe keinen eigenen Preis, gilt der Beitrag für Kinder als Preis, und die App macht ihn kenntlich. Eine Kursgebühr geht vor. Das gehört zu dieser Etappe, denn schon eine heute geholte Seite kann einen Beitrag nennen.
+
+- **Daten:** `price` nennt nur den Betrag („9 € im Monat“). Daneben steht das neue, optionale Feld `membershipFee: true` in `src/domain/schema.ts`. Die Nachfrage antwortet mit `mitgliedsbeitrag: true`. In `added` gehört das Kennzeichen zum Preis, in `value`, `before` und beim Vergleich für `gone`.
+- **Prüfung durch Code, in beide Richtungen:** Kennzeichen und Belegzeilen müssen zusammenpassen, sonst wird nichts eingetragen. Für einen Mitgliedsbeitrag sprechen „Mitglied…“, „Vereinsbeitrag“ und „Beitragsordnung“, auch in der Überschrift des Belegs. Kein Mitgliedsbeitrag sind Unkosten-, Kurs-, Teilnahme- und Zusatzbeitrag und jede Zeile, die auch einen Preis für Nichtmitglieder nennt; dort gilt der gewöhnliche Preis.
+- **Der Leser** kennt das Feld nicht. Liest er später denselben Betrag, übernimmt `keepWording` das Kennzeichen aus dem Vorstand; bei einem anderen Betrag fällt es weg.
+- **Kachel:** „9 € im Monat*“. Für Screenreader steht dahinter verborgen „Mitgliedsbeitrag“, damit das Sternchen nicht stumm bleibt.
+- **Detail:** derselbe Preis, darunter „* Mitgliedsbeitrag des Vereins, kein eigener Kurspreis“.
+- **Wo keine Fußnote Platz hat,** steht es ausgeschrieben: „9 € im Monat (Mitgliedsbeitrag)“ im Kalendereintrag (`src/domain/ics.ts`), auf Vorschauseite und Kachelbild (`scripts/lib/share-pages.ts`) und in der Nachricht an den Prüfer (`shownOffer` in `lib/quality-message.ts`, sonst wertete er den Beitrag als falschen Kurspreis). Gekürzt wird der Betrag, nie das Kennzeichen (`MAX_FACT`, 40 Zeichen).
+- **Tests:** beide Richtungen der Prüfung, „Unkostenbeitrag“, „90 € (Nichtmitglieder), 80 € (Vereinsmitglieder)“, `keepWording` mit gleichem und anderem Betrag, `ics`, `share-pages`, `quality-message`. Dazu eine Fixture mit E2E-Spec (Kachel und Detail bei 320 px, hell und dunkel, `expectMobileUx`) und `/browser-review`.
+
 ### Tests
 
 - `gaps.ts`: jede Zeile der Tabelle in N3 mit einem Beispiel und einem Gegenbeispiel; Betrag aus einer fremden Zeile; Geburtszeitraum; Lebensjahr; 36 Monate.
@@ -314,7 +323,7 @@ Dazu `asked` aus N1. Einträge zu IDs, die weder im Stand noch in der Ruhe stehe
 
 ### Freigabe
 
-1. **Neue Fälle** in `evals/luecken/`, erfunden wie in `evals/guete/`, geschrieben von einem Agenten, der die Anleitung nicht kennt: mindestens 40 Lücken, die Hälfte ohne Antwort im Text, darunter Angaben des Nachbarkurses, einer anderen Altersgruppe und einer Rubrik. Zwei Läufe, je höchstens eine falsche Ergänzung, mindestens 75 % der belegten gefunden.
+1. **Neue Fälle** in `evals/luecken/`, erfunden wie in `evals/guete/`, geschrieben von einem Agenten, der die Anleitung nicht kennt: mindestens 40 Lücken, die Hälfte ohne Antwort im Text, darunter Angaben des Nachbarkurses, einer anderen Altersgruppe und einer Rubrik, dazu Mitglieds-, Unkosten- und Kursbeiträge nebeneinander. Zwei Läufe, je höchstens eine falsche Ergänzung, mindestens 75 % der belegten gefunden.
 2. **Trockenlauf aller Netze.** Ein getrennter Prüfer (Opus mit `high`) vergleicht 60 Ergänzungen mit der Website. Höchstens 5 % falsch.
 3. **Zweite Nacht** auf diesem Stand: gleiche IDs, und nur neue oder geänderte Angebote werden gefragt.
 
@@ -363,20 +372,21 @@ Der letzte Fall ist neu im Gate: Es arbeitet heute nur, wenn eine Einheit ein ne
 - `gleich`: Beide IDs waren inzwischen veröffentlicht, eine muss gehen. **Die ältere gewinnt,** wie bei jeder Dublette im Build (`olderFirst`). Erlaubt ist das nur gegenüber einem Angebot, das erst seit dem Streit dasteht (`listedAt` nicht vor `since`); alle anderen gelten für den Richter weiter als vergeben (`taken`). Das neue Event erbt die alte ID (`keepIds`). `assignIds` sucht ein Erbe heute nur im Vorstand und verwirft es sonst; es muss auch strittige Angebote finden.
 - `unklar`: Es bleibt bis zum nächsten Versuch, siehe Frist.
 
-**Laufende Kurse:** Ein schon begonnener Kurs mit bekanntem Ende bleibt auch nach `fehlerhaft` oder `entfallen` bis zu seinem Ende stehen (ADR 0046, Punkt 2). Das macht Schritt 7b wie bisher, dann mit `unlistedSince`.
+**Laufende Kurse:** Ein schon begonnener Kurs mit bekanntem Ende bleibt auch nach `fehlerhaft`, `entfallen` oder abgelaufener Frist bis zu seinem Ende stehen (ADR 0046, Punkt 2). Das macht Schritt 7b wie bisher, dann mit `unlistedSince`.
 
 **Frist** (Entscheidung des Nutzers, 2026-12-31): Sagt der Richter noch dreimal `unklar` (Tage 7, 35 und 63, das erste Urteil zählt nicht), geht das alte Angebot samt ID. Ohne Frist stünde eine laufende Reihe bis zu zwölf Monate doppelt da.
 
 - Das ist eine bewusste Ausnahme von der harten Regel aus ADR 0041 und von ADR 0062, Punkte 3 und 4. ADR 0065 nennt die Entscheidung und ändert beide an dieser Stelle.
-- Es zählen nur Urteile, in denen das Modell selbst `unklar` sagt. Auch eine ungültige oder fehlende Antwort wird heute zu `unklar` (`checkVerdict` in `lib/judge.ts`), ebenso ein `gleich` auf ein vergebenes Angebot. `Verdict` kennzeichnet solche Fälle mit `formal`; sie erhöhen `tries` nicht und werden nach 28 Tagen wiederholt.
-- Danach steht das Angebot wie jedes weggefallene noch in der Ruhe (`updateResting`) und bekommt seine ID zurück, wenn es wieder auftaucht. Der Bericht der Nacht nennt jeden Ablauf.
+- **Was zählt:** jede inhaltliche Antwort, die nichts entscheidet. Das ist ein vom Modell gesagtes `unklar`, aber auch ein `gleich` auf ein Ziel, das schon vergeben oder doppelt beansprucht ist; sonst hinge das Ende an der Wortwahl. Bei geteilten Seiten genügt ein Teil, der es sagt.
+- **Was nicht zählt:** eine fehlende oder ungültige Antwort und ein ausgefallener Richter. `Verdict` kennzeichnet das mit `formal`, heute wird beides zu `unklar` (`checkVerdict` in `lib/judge.ts`). Der nächste Versuch kommt dann in der nächsten Nacht.
+- Danach steht das Angebot wie jedes weggefallene noch in der Ruhe (`updateResting`) und bekommt seine ID zurück, wenn es wieder auftaucht. Auch hier gilt der ganze Horizont statt 112 Tagen (G1). Der Bericht der Nacht nennt jeden Ablauf.
 
 ### G4 – Was sich sonst ändert
 
 - **Schon gehaltene Einheiten** mit Grund `unklar` legt die erste Nacht wieder vor (`settled` in `lib/refresh.ts`). Niemand muss umstellen.
 - **`data/id-hinnehmen.yaml`** wird weiter gelesen, braucht aber keine neuen Einträge. Nach vier Wochen ohne neuen Eintrag wird sie entfernt (Restpunkt für `docs/ideas.md`).
 - **Der Wächter** meldet nur noch Einheiten, die länger als drei Nächte mit `grenze` gehalten sind. Strittige Angebote nennt der Bericht. `IDS_HINT` in `lib/watch.ts` verlangt heute einen Eintrag von Hand; der Satz sagt künftig, dass der Lauf es selbst wieder versucht.
-- **`prompt/judge.md`:** Aus „hält nur die alte Auswertung dieser Seite fest, bis ein Mensch entscheidet“ wird „lässt das alte Angebot neben den neuen stehen, und es wird später noch einmal gefragt“. Dazu eine Regel: Nennt die Seite für das alte Angebot ausdrücklich ein Alter ab 3 Jahren, ist es `fehlerhaft`. Genau daran hingen die zehn Angebote der ASG.
+- **`prompt/judge.md`:** Aus „hält nur die alte Auswertung dieser Seite fest, bis ein Mensch entscheidet“ wird „lässt das alte Angebot neben den neuen stehen, und es wird später noch einmal gefragt“. Dass ein Angebot erst ab 3 Jahren `fehlerhaft` ist, steht dort schon. Bei den zehn Angeboten der ASG hat es trotzdem nicht gegriffen. Vor der Änderung wird der Fall nachgespielt, vermutlich sah der Richter das Alter auf den Kursseiten nicht.
 
 ### Tests
 
@@ -386,7 +396,7 @@ Jeweils über mindestens zwei Nächte:
 - ein strittiges unter vielen: alle anderen neu, die alte ID bleibt, auch nach einer gewöhnlichen Folgelesung und nach einer stillen Nacht;
 - ein strittiger Einzeltermin aus einem Event mit mehreren Terminen: Nur dieser steht doppelt;
 - strittig neben `gleich` und `entfallen`; Verlust über eine andere Einheit; Verlust erst in der Nachprüfung;
-- jedes Ende aus G3, darunter spätes `gleich` gegen ein Angebot von nach und von vor dem Streit, Ort aus dem Katalog gelöscht, begonnener Kurs nach `entfallen`;
+- jedes Ende aus G3, darunter spätes `gleich` gegen ein Angebot von nach und von vor dem Streit, Ort aus dem Katalog gelöscht, begonnener Kurs nach `entfallen` und nach Fristablauf;
 - ein strittiger Kurs, der erst in fünf Monaten beginnt: ID bleibt belegt und kann zurückkehren;
 - drittes `unklar`: Das alte Angebot geht; drei formale `unklar`: Es bleibt;
 - `recheck` hält ein strittiges Angebot nicht für verloren;
@@ -411,22 +421,22 @@ Gegenwerte, keine Ausgaben; knapp ist das Nutzungsfenster.
 
 - **Falsch zugeordneter Preis.** Dagegen stehen Belegzeilen, Prüfung durch Code, bei fremden Seiten die Bestätigung durch Opus und die monatliche Güteprüfung.
 - **Veralteter Platzstand.** Ein ergänzter Stand gilt nur, solange `confirmedAt` zum Abruf der Seite passt (N4).
-- **Doppelt gezeigtes Angebot** durch `disputed`, höchstens rund neun Wochen, bei ausgefallenem Richter länger (G3). Dafür bekommen alle übrigen Angebote der Seite ihre neuen Angaben; heute wartet die ganze Seite.
+- **Doppelt gezeigtes Angebot** durch `disputed`, höchstens rund neun Wochen, bei ausgefallenem Richter oder begonnenem Kurs länger (G3). Dafür bekommen alle übrigen Angebote der Seite ihre neuen Angaben; heute wartet die ganze Seite.
 - **Die Stichprobe ist klein und geklumpt.** Deshalb hat jede Etappe eine eigene Messung.
 
 ## Rückweg
 
-`data/raw` ist streng geprüft: Alter Code lehnt die neuen Felder ab. Zurück geht es deshalb nur nach vorn. Suche und Nachfrage schaltet `LUECKEN=aus` ab: Ergänzte Preise und Altersangaben bleiben, ergänzte Plätze werden wieder `unbekannt`. Ein Commit, der `added` im Build ignoriert, nimmt alle Ergänzungen zurück, sobald auch `keepWording` sie wie `gone` behandelt. Für Etappe 4 genügt ein Commit, der bei `unklar` wieder hält; vorhandene Einträge laufen nach G3 aus.
+`data/raw` ist streng geprüft: Alter Code lehnt die neuen Felder ab. Zurück geht es deshalb nur nach vorn. Suche und Nachfrage schaltet `LUECKEN=aus` ab: Ergänzte Preise und Altersangaben bleiben, ergänzte Plätze werden wieder `unbekannt`. Ein Commit, der `added` im Build ignoriert, nimmt alle Ergänzungen zurück, sobald auch `keepWording` sie wie `gone` behandelt. `membershipFee` bleibt im Schema, denn auch `offers.json` ist streng geprüft. Für Etappe 4 genügt ein Commit, der bei `unklar` wieder hält; vorhandene Einträge laufen nach G3 aus.
 
 ## ADRs und Doku
 
-- **ADR 0064** (Etappen 2 und 3; 0063 ist für Plan 0098, Etappe 3 vergeben): Ergänzungen neben der Lesung, `factPages`. Es ändert
+- **ADR 0064** (Etappen 2 und 3; 0063 ist für Plan 0098, Etappe 3 vergeben): Ergänzungen neben der Lesung, `factPages`, das Feld `membershipFee`. Es ändert
   - ADR 0049: „Ein Fehler der ersten Lesung bleibt“ gilt nicht mehr für fehlende Angaben;
   - ADR 0026, Nachtrag zu Punkt 2: Der Nachtlauf folgt jetzt auch Links zu Preis- und Beitragsseiten;
   - ADR 0033, Punkt 3: `data/raw/<id>.json` schreibt nicht mehr nur `refreshProvider`, sondern auch der Schritt „Lücken“; Punkt 4: ein zweiter Seitensucher mit eigenem Budget;
   - ADR 0046, Punkt 5: Eine zurückgenommene Ergänzung (`gone`) kommt nicht aus dem Vorstand zurück.
 - **ADR 0065** (Etappe 4): ID-Gate je Angebot. Es ändert ADR 0041, Punkte 3 bis 7, ergänzt ADR 0044 und ADR 0046 (strittige Angebote zählen in der Zuordnung wie ruhende) und hält das späte `gleich` und die Frist aus G3 fest. Wegen der Frist ändert es auch ADR 0062, Punkte 3 und 4.
-- `docs/architecture.md` („ID-Gate“, „Fundstellen“, Schichtentabelle, „Zustand je Anbieter“, „Stabile IDs“, „Fester Wortlaut“, „Laufende Kurse im Bestand“, „Nachtlauf“, neuer Punkt „Lücken“), CLAUDE.md (Absatz „Daten“: `data/id-hinnehmen.yaml`), Skill `babyevents-nuernberg`.
+- `docs/architecture.md` („ID-Gate“, „Fundstellen“, Schichtentabelle, „Zustand je Anbieter“, „Stabile IDs“, „Fester Wortlaut“, „Laufende Kurse im Bestand“, „Nachtlauf“, „Ein Datenvertrag“, neuer Punkt „Lücken“), CLAUDE.md (Absatz „Daten“: `data/id-hinnehmen.yaml`; „Ziel“: die Frist als entschiedene Ausnahme von „Bestehendes samt ID behalten“, ADR 0065), Skill `babyevents-nuernberg`.
 - Plan 0098, Etappe 4, erste Zeile: Verweis auf diesen Plan. `docs/ideas.md`: „Halten je Angebot statt je Seite“ streichen.
 - `schema/` erzeugt `pnpm schema:export`, nie von Hand.
 
@@ -450,7 +460,7 @@ Gegenwerte, keine Ausgaben; knapp ist das Nutzungsfenster.
 >
 > Im Zweifel `nicht-genannt`. Eine falsche Angabe schadet mehr als eine fehlende.
 
-Antwortschema: `{"antworten": [{"nr", "antwort", "wert"?, "minMonate"?, "maxMonate"?, "lines"?}]}`.
+Antwortschema: `{"antworten": [{"nr", "antwort", "wert"?, "minMonate"?, "maxMonate"?, "lines"?}]}`. Neu dazu kommt `"mitgliedsbeitrag"?` (N7); damit ist die Anleitung nicht mehr die gemessene, und die Freigabe von Etappe 3 misst sie neu.
 
 ## Anhang B – Seiten, die die Suche finden soll
 
@@ -496,3 +506,5 @@ Zwei unabhängige Prüfer, beide „Überarbeiten“. Alle Blocker sind eingearb
 - **Frist für strittige Angebote:** Sie stand nach einer Abstimmung mit der Arbeit an Plan 0098 als Vorgabe im Plan und widersprach der harten Regel aus ADR 0041. Der Nutzer hat danach entschieden: Sie gilt. Formale `unklar` zählen nicht mit.
 - **Strittige Angebote:** gelten in allen Builds, auch mit fernem Beginn; das Verhältnis zu laufenden Kursen ist geklärt.
 - **ADR-Liste** vervollständigt. Minor: Abruf und `Crawl-delay`, Archiv, gemeinsame Funktion für beide Builds, zurückgesetzte Seiten, Definition der Lücke, Wächtertext, Test der Preislänge, Datenvertrag.
+
+**Architektur-Review nach der Freigabe** (M4 und die beiden Entscheidungen des Nutzers): kein Blocker, drei Major, acht Minor, alle eingearbeitet. Der Code von M4 blieb, wie er war. Die Major betrafen den Mitgliedsbeitrag: Er steht jetzt in Etappe 3 statt 2, wird in beide Richtungen geprüft und ist auch in Kalender, Vorschau und Güteprüfung kenntlich.
