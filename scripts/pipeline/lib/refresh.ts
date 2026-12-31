@@ -76,8 +76,6 @@ export interface RefreshContext {
   freeDays: ExpandWindow["freeDays"];
   /** Die ganze Seite neu lesen, auch wenn sich nichts geändert hat (`--neu-lesen`, Plan 0071, E10) */
   reread?: boolean;
-  /** ID-Gate (Plan 0049, Nachtrag 2, B5): ein gehaltenes Ergebnis übernehmen, `data/id-hinnehmen.yaml` */
-  acceptHeld?: boolean;
 }
 
 /** Was mit der Einheit geschah, für Bericht und Statistik. */
@@ -573,11 +571,8 @@ function settled(ctx: RefreshContext, prev: UnitState, page: Page): RefreshPlan 
   // Ein fälliger Tag verwirft nicht, worüber noch jemand entscheidet: Nach der Übernahme ist er es weiter
   const heldEvents = held && sameAs(held, page, ctx, false);
   if (heldEvents) {
-    // nach `unklar` kein neuer Aufruf; nach `grenze` oder beim Hinnehmen wieder vorlegen
-    const { since: _s, reason, lost: _l, ...result } = held;
-    if (ctx.acceptHeld || reason === "grenze")
-      return keep(ctx, adopted(ctx, { ...result, events: heldEvents }), "gehalten-uebernommen");
-    return keep(ctx, withList(ctx, withFailing(ctx, prev, heldEvents)), "gehalten");
+    const { since: _s, first: _f, reason: _r, lost: _l, ...result } = held;
+    return keep(ctx, adopted(ctx, { ...result, events: heldEvents }), "gehalten-uebernommen");
   }
   const events = sameAs(prev, page, ctx);
   if (events) {
@@ -835,12 +830,12 @@ function isGatedReading(prev: UnitState | undefined, next: UnitState): boolean {
 
 /**
  * Halten (B4): Die Einheit behält den alten Stand samt `partsHash`; das neue Ergebnis liegt in `held`, damit es die
- * nächste Nacht ohne Aufruf erneut vorlegen (`grenze`) oder ein Mensch übernehmen kann.
+ * nächste Nacht ohne Aufruf erneut vorlegt.
  */
 export function holdUnit(
   prev: UnitState,
   candidate: UnitState,
-  o: { since: string; reason: "unklar" | "grenze"; lost: readonly string[] },
+  o: { since: string; lost: readonly string[] },
 ): UnitState {
   if (candidate.inputHash === undefined || candidate.model === undefined)
     throw new Error("holdUnit: Kandidat ohne inputHash/model");
@@ -861,7 +856,8 @@ export function holdUnit(
       // Beginn des Haltens bleibt nur, solange keine neue verlorene ID dazukommt: Ein Hinnehmen-Eintrag ab diesem
       // Beginn deckt sonst einen Verlust, den kein Mensch gesehen hat (Arch-Review 2, B1)
       since: prev.held && o.lost.every((id) => prev.held?.lost.includes(id)) ? prev.held.since : o.since,
-      reason: o.reason,
+      first: prev.held?.first ?? prev.held?.since ?? o.since,
+      reason: "grenze",
       lost: [...o.lost],
     },
   };

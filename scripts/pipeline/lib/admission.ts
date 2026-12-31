@@ -94,7 +94,7 @@ type ShownSession = ShownOffer["sessions"][number];
 const hoursOf = (s: ShownSession) => clockOf(s.start) + (s.end ? `–${clockOf(s.end)}` : "");
 
 /** Bei mehreren Uhrzeiten steht jede bei ihrem Tag, sonst fiele nicht auf, wenn der Leser sie vertauscht hat */
-function timesOf(sessions: readonly ShownSession[]): { tage: string; uhrzeit: string } {
+export function timesOf(sessions: readonly ShownSession[]): { tage: string; uhrzeit: string } {
   const [first, last] = [sessions[0], sessions.at(-1)];
   if (!first || !last) return { tage: "keine", uhrzeit: "" };
   const isMixed = new Set(sessions.map(hoursOf)).size > 1;

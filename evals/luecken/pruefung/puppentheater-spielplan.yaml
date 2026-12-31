@@ -1,0 +1,109 @@
+# Spielplan mit „ausverkauft“, „Restkarten“ und „Karten kaufen“ an derselben Stelle; der Einheitspreis gilt nur für eigene Stücke, nicht für Gastspiel und Hausführung.
+heute: "2027-01-11"
+anbieter: Puppentheater Zipfelmond
+hinweise: []
+seiten:
+  - url: https://example.org/spielplan
+    text: |-
+      Spielplan | Puppentheater Zipfelmond
+      Spielplan
+      Stücke
+      Gastspiele
+      Haus
+      Freundeskreis
+      Karten
+      Januar / Februar 2027
+      Einlass 20 Minuten vor Beginn. Bitte kommen Sie pünktlich, Nacheinlass stört die Kleinen.
+      Eigene Stücke: Einheitspreis 7 € für Klein und Groß
+      So 24.01.2027
+      11:00
+      Der Mond im Eimer
+      ab 2 Jahren, 35 Minuten
+      ausverkauft
+      So 24.01.2027
+      15:00
+      Der Mond im Eimer
+      ab 2 Jahren, 35 Minuten
+      Restkarten
+      Sa 30.01.2027
+      16:00
+      Räuber Rumpelbart
+      ab 4 Jahren, 55 Minuten
+      ausverkauft
+      Sa 06.02.2027
+      10:00
+      Tropf, tropf, tropf
+      Ein Stück über Wasser, fast ohne Worte. Ab 18 Monaten, 25 Minuten
+      Karten kaufen
+      So 14.02.2027
+      15:00
+      Räuber Rumpelbart
+      ab 4 Jahren, 55 Minuten
+      Karten kaufen
+      Gastspiel in unserem Saal
+      Sa 20.02.2027
+      10:30
+      Sitzkissenkonzert des Musikhauses Allegra
+      Cello und Harfe für Kinder bis 3 Jahre mit ihren Eltern. Karten und Preise ausschliesslich beim Musikhaus.
+      Rund ums Haus
+      Sa 27.02.2027
+      14:00
+      Hinter dem Vorhang
+      Eine Stunde Führung für neugierige Familien durch Werkstatt und Fundus. Sonderpreis, Auskunft an der Theaterkasse.
+      Gutscheine
+      Kindergruppen ab 10 Personen: 5 € pro Kopf, nur vormittags unter der Woche
+      Puppentheater Zipfelmond
+      Laternengasse 5
+      Kasse: Mi bis Fr 15-18 Uhr
+      Anfahrt
+      Impressum
+      Datenschutz
+angebote:
+  - titel: Der Mond im Eimer
+    beschreibung: Puppenspiel, Vormittagsvorstellung.
+    art: einmalig
+    termine:
+      - 2027-01-24T11:00/2027-01-24T11:35
+    ort: Puppentheater Zipfelmond, Laternengasse 5
+    luecken:
+      preis: 7 €
+      alter: 24-36
+      plaetze: ausgebucht
+  - titel: Der Mond im Eimer
+    beschreibung: Puppenspiel, Nachmittagsvorstellung.
+    art: einmalig
+    termine:
+      - 2027-01-24T15:00/2027-01-24T15:35
+    ort: Puppentheater Zipfelmond, Laternengasse 5
+    luecken:
+      plaetze: wenige
+  - titel: Tropf, tropf, tropf
+    beschreibung: Stück über Wasser, fast ohne Worte.
+    art: einmalig
+    termine:
+      - 2027-02-06T10:00/2027-02-06T10:25
+    ort: Puppentheater Zipfelmond, Laternengasse 5
+    luecken:
+      preis: 7 €
+      alter: 18-36
+      plaetze: frei
+  - titel: Sitzkissenkonzert
+    beschreibung: Cello und Harfe, Gastspiel eines Musikhauses.
+    art: einmalig
+    termine:
+      - 2027-02-20T10:30/2027-02-20T11:15
+    ort: Puppentheater Zipfelmond, Laternengasse 5
+    luecken:
+      preis: null
+      alter: 0-36
+      plaetze: null
+  - titel: Hinter dem Vorhang
+    beschreibung: Führung durch Werkstatt und Fundus.
+    art: einmalig
+    termine:
+      - 2027-02-27T14:00/2027-02-27T15:00
+    ort: Puppentheater Zipfelmond, Laternengasse 5
+    luecken:
+      preis: null
+      alter: null
+      plaetze: null

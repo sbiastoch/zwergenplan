@@ -1,0 +1,94 @@
+# In dieser Liste steht am selben Platz entweder „In den Warenkorb“ oder „ausgebucht“, der Knopf belegt also freie Plätze; der Kurs ohne Statuszeile bleibt offen.
+heute: "2027-01-04"
+anbieter: Volkshochschule Beispielstadt
+hinweise:
+  - Kurse nur über die Website buchbar.
+seiten:
+  - url: https://example.org/vhs/eltern-kind
+    text: |-
+      Volkshochschule Beispielstadt
+      Programm
+      Gesellschaft
+      Beruf
+      Sprachen
+      Gesundheit
+      Kultur
+      Grundbildung
+      junge vhs
+      Eltern und Kind
+      Warenkorb (0)
+      Mein Konto
+      Sie sind hier: Programm > Familie > Eltern und Kind
+      5 Treffer
+      Sortieren nach: Beginn
+      K2104 Spielen und Bewegen für Eltern mit Kindern
+      Mo. 18.01.2027, 09:30 - 11:00 Uhr, 8 Termine
+      vhs-Haus, Raum 104
+      Gebühr: 59,20 €
+      In den Warenkorb
+      K2105 Spielen und Bewegen für Eltern mit Kindern
+      Mi. 20.01.2027, 09:30 - 11:00 Uhr, 8 Termine
+      vhs-Haus, Raum 104
+      Gebühr: 59,20 €
+      ausgebucht
+      K2110 Fingerfarben und Matsch
+      Sa. 23.01.2027, 10:00 - 11:30 Uhr, 1 Termin
+      Zweigstelle West
+      von 1½ bis 3 Jahren, alte Kleidung anziehen
+      Gebühr: 11,00 € zzgl. Material
+      In den Warenkorb
+      K2117 Elternabend: Trotzphase
+      Di. 26.01.2027, 19:00 - 20:30 Uhr
+      Online
+      Gebühr: 9,00 €
+      ausgebucht
+      K2121 Waldzwerge
+      Fr. 29.01.2027, 15:00 - 16:30 Uhr, 4 Termine
+      Treffpunkt Waldparkplatz
+      Dieser Kurs findet in Kooperation mit dem Naturschutzverein statt. Anmeldung dort, die Gebühr wird vom Verein erhoben.
+      Seite 1 von 1
+      Ermäßigung gegen Nachweis: 20 %
+      AGB
+      Widerruf
+      Impressum
+angebote:
+  - titel: Spielen und Bewegen für Eltern mit Kindern
+    beschreibung: Bewegungsspiele am Montagvormittag.
+    art: kurs
+    termine:
+      - 2027-01-18T09:30/2027-01-18T11:00
+      - 2027-01-25T09:30/2027-01-25T11:00
+    ort: vhs-Haus Beispielstadt, Marktplatz 5
+    luecken:
+      preis: 59,20 €
+      alter: null
+      plaetze: frei
+  - titel: Spielen und Bewegen für Eltern mit Kindern
+    beschreibung: Bewegungsspiele am Mittwochvormittag.
+    art: kurs
+    termine:
+      - 2027-01-20T09:30/2027-01-20T11:00
+      - 2027-01-27T09:30/2027-01-27T11:00
+    ort: vhs-Haus Beispielstadt, Marktplatz 5
+    luecken:
+      alter: null
+      plaetze: ausgebucht
+  - titel: Fingerfarben und Matsch
+    beschreibung: Malen und Matschen mit den Händen.
+    art: einmalig
+    termine:
+      - 2027-01-23T10:00/2027-01-23T11:30
+    ort: vhs-Zweigstelle West, Westring 17
+    luecken:
+      alter: 18-36
+  - titel: Waldzwerge
+    beschreibung: Mit Kindern den Wald entdecken.
+    art: kurs
+    termine:
+      - 2027-01-29T15:00/2027-01-29T16:30
+      - 2027-02-05T15:00/2027-02-05T16:30
+    ort: Waldparkplatz Beispielstadt
+    luecken:
+      preis: null
+      alter: null
+      plaetze: null

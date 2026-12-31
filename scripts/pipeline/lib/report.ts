@@ -8,6 +8,7 @@ import { NETWORK_IDS } from "../../../src/domain/regions.ts";
 import { berlinIsoDate, formatGermanDate } from "../../../src/domain/time.ts";
 import { type CostSummary, summarizeCosts } from "./cost.ts";
 import { CALL_STEPS, type CallRecord } from "./extract.ts";
+import { GapStep, Gaps, gapStepLines, gapsSection } from "./gaps.ts";
 import { ADMISSION_KINDS, CATEGORY_CONFLICT, type ProviderRaw, providerStatus, rawEvents } from "./raw.ts";
 import type { ProviderResult } from "./refresh.ts";
 
@@ -77,7 +78,8 @@ const AdapterSummary = z.object({
 export const IdGateEntry = z.object({
   provider: z.string(),
   unit: z.string(),
-  outcome: z.enum(["uebernommen", "hingenommen", "gehalten"]),
+  /** `strittig`: ohne Urteil danebengestellt, oder ein strittiges Angebot war wieder dran (ADR 0067) */
+  outcome: z.enum(["uebernommen", "hingenommen", "gehalten", "strittig"]),
   /** nur bei `gehalten`: Grund des Haltens */
   held: z.enum(["unklar", "grenze"]).optional(),
   /** Urteil je verlorener ID; bei Grenze oder Hinnehmen ohne Urteil `kind` fehlt */
@@ -85,7 +87,11 @@ export const IdGateEntry = z.object({
     z.object({
       id: z.string(),
       title: z.string(),
-      kind: z.enum(["gleich", "fehlerhaft", "entfallen", "unklar"]).optional(),
+      /**
+       * `frist`: zum letzten Mal `unklar`, das alte Angebot geht. `ersetzt`: Ein spätes `gleich` gab sein Angebot der
+       * älteren ID
+       */
+      kind: z.enum(["gleich", "fehlerhaft", "entfallen", "unklar", "frist", "ersetzt"]).optional(),
       reason: z.string().optional(),
     }),
   ),
@@ -93,6 +99,23 @@ export const IdGateEntry = z.object({
   note: z.string().optional(),
 });
 export type IdGateEntry = z.infer<typeof IdGateEntry>;
+
+const Disputes = z.object({
+  open: z.array(
+    z.object({ provider: z.string(), id: z.string(), title: z.string(), since: z.string(), tries: z.number() }),
+  ),
+  settled: z.array(
+    z.object({
+      provider: z.string(),
+      id: z.string(),
+      title: z.string(),
+      how: z.string(),
+      isRunning: z.literal(true).optional(),
+      isFirst: z.literal(true).optional(),
+    }),
+  ),
+});
+export type Disputes = z.infer<typeof Disputes>;
 
 /** Ein Urteil über ein Angebot einer selbst angehängten Seite (Plan 0098) oder, ohne `kind`, warum es keins gab */
 const AdmissionEntry = z.object({
@@ -158,9 +181,15 @@ export const NightlyReport = z.object({
     jumps: z.array(z.object({ provider: z.string(), before: z.number(), after: z.number() })).optional(),
     /** sichtbare Angebote, deren Ort sicher außerhalb des Gebiets liegt; sie gehen in die Ruhe (ADR 0057) */
     outside: z.array(z.object({ id: z.string(), title: z.string(), place: z.string() })).optional(),
+    /** strittige Angebote, die danebenstehen, und welcher Streit mit diesem Build endete (ADR 0067) */
+    disputes: Disputes.optional(),
   }),
   /** Vorstand `data/offers.json` vor dem Lauf; fehlt ohne Vorstand */
   previous: z.object({ offers: z.number(), sessions: z.number() }).optional(),
+  /** fehlende Angaben nach dem Lauf und im Vorstand (Plan 0100, M2); fehlt ohne Build und in älteren Berichten */
+  gaps: z.object({ now: Gaps, before: Gaps.optional() }).optional(),
+  /** Nachfrage zu den Lücken (Plan 0100, Etappe 3) */
+  gapStep: GapStep.optional(),
   /** ID-Gate (ADR 0041); fehlt, wenn keine Einheit eine ID verloren hätte */
   idGate: z.array(IdGateEntry).optional(),
   /** Urteile der Nacht; fehlt, wenn nichts fällig war */
@@ -458,6 +487,8 @@ export function renderStatus(s: StatusInput): string {
     `| Angebote | ${prev ? de(prev.offers) : "–"} | ${de(r.build.offers)} | ${prev ? signed(r.build.offers - prev.offers) : "–"} |`,
     `| Termine | ${prev ? de(prev.sessions) : "–"} | ${de(r.build.sessions)} | ${prev ? signed(r.build.sessions - prev.sessions) : "–"} |`,
   );
+  if (r.gaps) out.push("", ...gapsSection(r.gaps.now, r.gaps.before));
+  if (r.gapStep) out.push("", ...gapStepLines(r.gapStep));
   const transition = categoryLines(r, s.raws);
   if (transition.length > 0) out.push("", ...transition.map((l) => `- ${l}`));
   if (r.build.errors.length > 0) out.push("", "**Build-Fehler:**", ...r.build.errors.map((e) => `- ${e}`));
@@ -494,6 +525,8 @@ export function renderStatus(s: StatusInput): string {
   if (r.removed.length > 0) out.push("", `Zustand entfernt (nicht mehr im Katalog): ${r.removed.join(", ")}`);
   if (r.admissions && r.admissions.length > 0) out.push("", ...admissionSection(r.admissions));
   if (r.idGate && r.idGate.length > 0) out.push("", ...idGateSection(r.idGate));
+  const disputed = r.build.disputes ? disputeSection(r.build.disputes) : [];
+  if (disputed.length > 0) out.push("", ...disputed);
 
   const warned = Object.entries(r.warnings);
   if (warned.length > 0) {
@@ -531,7 +564,7 @@ export function nightlyCommitMessage(r: NightlyReport, raws: Readonly<Record<str
   if (failing.length > 0) lines.push(`Fehler: ${failing.join(", ")}`);
   lines.push(...categoryLines(r, raws));
   if (r.admissions && r.admissions.length > 0) lines.push(...admissionLines(r.admissions));
-  if (r.idGate && r.idGate.length > 0) lines.push(...idGateLines(r.idGate));
+  lines.push(...idGateLines(r.idGate ?? [], r.build.disputes?.settled ?? []));
   if (r.abort || r.brake || r.budgetHit)
     lines.push(`Vorzeitig beendet: ${r.abort ?? r.brake ?? "Zeitbudget"} (Rest unverändert)`);
   lines.push(
@@ -577,14 +610,16 @@ const GATE_KIND: Record<string, string> = {
   gleich: "geerbt",
   fehlerhaft: "fehlerhaft",
   entfallen: "entfallen",
-  unklar: "unklar",
+  unklar: "unklar, bleibt daneben stehen",
+  frist: "Frist abgelaufen",
+  ersetzt: "ersetzt",
 };
 
 /** Abschnitt des Berichts: jede gerichtete Einheit mit Ergebnis und Urteil je ID (ADR 0041, Konsequenzen: jedes Erbe). */
 function idGateSection(entries: readonly IdGateEntry[]): string[] {
   const out = ["## ID-Gate (ADR 0041)", "", "| Anbieter | Ergebnis | ID | Titel | Urteil |", "|---|---|---|---|---|"];
   for (const e of entries) {
-    const result = e.outcome === "gehalten" ? `gehalten (${e.held ?? "unklar"})` : e.outcome;
+    const result = e.outcome === "gehalten" ? `gehalten (${e.held ?? "grenze"})` : e.outcome;
     for (const id of e.ids)
       out.push(
         `| ${cell(`${e.provider} ${e.unit}`)} | ${result} | ${id.id} | ${cell(id.title)} | ${cell(
@@ -596,16 +631,54 @@ function idGateSection(entries: readonly IdGateEntry[]): string[] {
   return out;
 }
 
+const DISPUTE_END: Record<string, string> = {
+  "wieder-da": "steht wieder auf einer Seite",
+  weg: "vorbei, oder seine Seite, sein Ort, sein Anbieter fehlt",
+  frist: "Frist abgelaufen, das alte Angebot geht",
+  fehlerhaft: "fehlerhaft, das alte Angebot geht",
+  entfallen: "entfallen, das alte Angebot geht",
+  ersetzt: "dasselbe wie ein älteres, dessen ID bleibt",
+};
+
+const STAYS = "der Kurs läuft schon und bleibt bis zum letzten Termin";
+
+/** Abschnitt des Berichts: jedes strittige Angebot, solange es danebensteht, und jedes Ende (ADR 0067) */
+function disputeSection({ open, settled: all }: Disputes): string[] {
+  const settled = all.filter((x) => !x.isFirst);
+  if (open.length + settled.length === 0) return [];
+  const row = (x: { provider: string; id: string; title: string }, state: string) =>
+    `| ${cell(x.provider)} | ${x.id} | ${cell(x.title)} | ${cell(state)} |`;
+  return [
+    "## Strittige Angebote (ADR 0067)",
+    "",
+    "| Anbieter | ID | Titel | Stand |",
+    "|---|---|---|---|",
+    ...open.map((x) => row(x, `offen seit ${x.since.slice(0, 10)}, danach ${x.tries}-mal unklar`)),
+    ...settled.map((x) => row(x, `${DISPUTE_END[x.how] ?? x.how}${x.isRunning ? `; ${STAYS}` : ""}`)),
+  ];
+}
+
 /**
  * Zeilen im Commit-Text: Summen je Urteil über alle gerichteten Einheiten, dazu jedes Hinnehmen mit Grund und jede
- * weggefallene ID mit Urteil (Arch-Review B, M4). Was geerbt oder gehalten ist, steht nur im Bericht.
+ * weggefallene ID mit Urteil (Arch-Review B, M4). Was geerbt, strittig oder gehalten ist, steht nur im Bericht. Aus
+ * `settled` kommen dazu die strittigen, die ohne Urteil gingen, und welcher Kurs trotz Urteil bis zum Ende bleibt.
  */
-function idGateLines(entries: readonly IdGateEntry[]): string[] {
-  const ids = entries.flatMap((e) => e.ids.map((id) => ({ outcome: e.outcome, kind: id.kind })));
+function idGateLines(entries: readonly IdGateEntry[], settled: Disputes["settled"]): string[] {
+  const vanished = settled
+    .filter((x) => x.how === "weg" && !x.isRunning)
+    .map((x) => `Weggefallen ${x.provider}: ${x.id} „${x.title.slice(0, 80)}“ (strittig; ${DISPUTE_END[x.how]})`);
+  if (entries.length === 0) return vanished;
+  const running = new Set(settled.flatMap((x) => (x.isRunning ? [x.id] : [])));
+  const ids = entries.flatMap((e) => e.ids.map((id) => ({ outcome: e.outcome, kind: id.kind, id: id.id })));
   const n = (f: (x: (typeof ids)[number]) => boolean) => ids.filter(f).length;
+  const isGone = ({ id, kind }: Pick<IdGateEntry["ids"][number], "id" | "kind">) =>
+    !running.has(id) && (kind === "fehlerhaft" || kind === "entfallen" || kind === "frist" || kind === "ersetzt");
+  const isOpen = (x: (typeof ids)[number]) => x.kind === "unklar" || (x.outcome === "strittig" && !x.kind);
   const sum = `ID-Gate: ${n((x) => x.outcome !== "gehalten" && x.kind === "gleich")} geerbt, ${n(
-    (x) => x.outcome !== "gehalten" && x.kind !== "gleich",
-  )} weggefallen, ${n((x) => x.outcome === "gehalten")} gehalten (ADR 0041)`;
+    (x) => x.outcome === "hingenommen" || (x.outcome !== "gehalten" && isGone(x)),
+  )} weggefallen, ${n((x) => x.outcome !== "gehalten" && isOpen(x))} strittig, ${n(
+    (x) => x.outcome === "gehalten",
+  )} gehalten (ADR 0041, ADR 0067)`;
   const who = (e: IdGateEntry) => (e.unit === "" ? e.provider : `${e.provider} ${e.unit}`);
   const accepted = entries
     .filter((e) => e.outcome === "hingenommen")
@@ -614,12 +687,12 @@ function idGateLines(entries: readonly IdGateEntry[]): string[] {
     e.outcome === "gehalten"
       ? []
       : e.ids.flatMap((id) =>
-          id.kind === "fehlerhaft" || id.kind === "entfallen"
+          isGone(id)
             ? [
                 `Weggefallen ${who(e)}: ${id.id} „${id.title.slice(0, 80)}“ (${id.kind}: ${(id.reason ?? "").slice(0, 80)})`,
               ]
             : [],
         ),
   );
-  return [sum, ...accepted, ...dropped];
+  return [sum, ...accepted, ...dropped, ...vanished];
 }

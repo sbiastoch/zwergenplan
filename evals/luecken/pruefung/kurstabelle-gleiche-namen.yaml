@@ -1,0 +1,134 @@
+# Kurstabelle mit einer Zelle je Zeile und mehreren gleich benannten Kursen: Preis und Plätze hängen an Kursnummer und Beginn, ein Strich oder „a. A.“ ist keine Angabe.
+heute: "2027-01-04"
+anbieter: Kursraum Lindenblüte
+hinweise: []
+seiten:
+  - url: https://example.org/kurse/babys
+    text: |-
+      Kurse für Babys | Kursraum Lindenblüte
+      Menü
+      Schwangerschaft
+      Babys
+      Rund ums Tragen
+      Team
+      Räume
+      Gutscheine
+      Warenkorb (0)
+      Babymassage
+      Mit ruhigen Griffen lernt Ihr Euer Baby neu kennen. Wir nehmen uns Zeit fürs Wickeln, Stillen und Schnuddeln.
+      Alle Babymassage-Kurse sind für Babys von 2 bis 7 Monaten.
+      Bitte mitbringen: ein grosses Handtuch, Wickelsachen, evtl. Fläschchen. Öl ist da.
+      Krabbelgruppe
+      Für Babys, die schon robben oder krabbeln. Wir singen, spielen und tauschen uns aus.
+      Kursübersicht Winter 2027
+      Nr.
+      Kurs
+      Beginn
+      Uhrzeit
+      Einheiten
+      Gebühr
+      Plätze
+      B-101
+      Babymassage
+      Mo, 18.01.27
+      10:00-11:00
+      5
+      60,00 €
+      ausgebucht
+      B-102
+      Babymassage
+      Mi, 20.01.27
+      10:00-11:00
+      6
+      72,00 €
+      4 frei
+      B-103
+      Krabbelgruppe
+      Fr, 22.01.27
+      09:30-11:00
+      8
+      88,00 €
+      -
+      B-104
+      Workshop Tragehilfen
+      Sa, 30.01.27
+      14:00-16:00
+      1
+      a. A.
+      1 frei
+      B-105
+      Babymassage
+      Mi, 03.03.27
+      10:00-11:00
+      5
+      62,50 €
+      2 frei
+      a. A. = auf Anfrage
+      Rücktritt bis 14 Tage vor Kursbeginn kostenfrei, danach fällt die halbe Gebühr an.
+      Kursraum Lindenblüte
+      Spitalgasse 11, Hinterhaus
+      Mo-Do 9-12 Uhr
+      AGB
+      Impressum
+angebote:
+  - titel: Babymassage
+    beschreibung: Massage für Babys mit ihren Eltern, montags.
+    art: kurs
+    termine:
+      - 2027-01-18T10:00/2027-01-18T11:00
+      - 2027-01-25T10:00/2027-01-25T11:00
+      - 2027-02-01T10:00/2027-02-01T11:00
+      - 2027-02-08T10:00/2027-02-08T11:00
+      - 2027-02-15T10:00/2027-02-15T11:00
+    ort: Kursraum Lindenblüte, Spitalgasse 11
+    luecken:
+      preis: 60 €
+      alter: 2-7
+      plaetze: ausgebucht
+  - titel: Babymassage
+    beschreibung: Massage für Babys mit ihren Eltern, mittwochs ab Januar.
+    art: kurs
+    termine:
+      - 2027-01-20T10:00/2027-01-20T11:00
+      - 2027-01-27T10:00/2027-01-27T11:00
+      - 2027-02-03T10:00/2027-02-03T11:00
+      - 2027-02-10T10:00/2027-02-10T11:00
+      - 2027-02-17T10:00/2027-02-17T11:00
+      - 2027-02-24T10:00/2027-02-24T11:00
+    ort: Kursraum Lindenblüte, Spitalgasse 11
+    luecken:
+      preis: 72 €
+      plaetze: frei
+  - titel: Krabbelgruppe
+    beschreibung: Singen, Spielen und Austausch für Eltern mit Baby.
+    art: kurs
+    termine:
+      - 2027-01-22T09:30/2027-01-22T11:00
+      - 2027-01-29T09:30/2027-01-29T11:00
+      - 2027-02-05T09:30/2027-02-05T11:00
+    ort: Kursraum Lindenblüte, Spitalgasse 11
+    luecken:
+      preis: 88 €
+      alter: null
+      plaetze: null
+  - titel: Workshop Tragehilfen
+    beschreibung: Tücher und Tragen ausprobieren, Babys kommen mit.
+    art: einmalig
+    termine:
+      - 2027-01-30T14:00/2027-01-30T16:00
+    ort: Kursraum Lindenblüte, Spitalgasse 11
+    luecken:
+      preis: null
+      alter: null
+      plaetze: wenige
+  - titel: Babymassage
+    beschreibung: Massage für Babys mit ihren Eltern, mittwochs ab März.
+    art: kurs
+    termine:
+      - 2027-03-03T10:00/2027-03-03T11:00
+      - 2027-03-10T10:00/2027-03-10T11:00
+      - 2027-03-17T10:00/2027-03-17T11:00
+    ort: Kursraum Lindenblüte, Spitalgasse 11
+    luecken:
+      preis: 62,50 €
+      plaetze: wenige

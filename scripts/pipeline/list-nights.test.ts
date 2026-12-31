@@ -138,6 +138,7 @@ function stock() {
       kept: unit?.kept?.length ?? 0,
       failing: unit?.list?.failing?.reason,
       isHeld: unit?.held !== undefined,
+      disputed: raw?.disputed?.length ?? 0,
       judged,
     };
   };
@@ -187,9 +188,12 @@ describe("Liste über zwei Seiten und mehrere Nächte (Plan 0073)", () => {
       const first = await night("2026-12-27", { second: FEB, answer: both(FEB) });
       await night("2026-12-28", { second: 503 });
       const back = await night("2026-12-29", { second: MAR, answer, verdict });
-      expect([back.judged, back.isHeld], verdict).toEqual([1, verdict === "unklar"]);
-      if (verdict === "unklar") expect(back.ids).toEqual(first.ids);
-      else {
+      expect([back.judged, back.isHeld, back.disputed], verdict).toEqual([1, false, verdict === "unklar" ? 1 : 0]);
+      if (verdict === "unklar") {
+        // Der alte Kurs bleibt neben dem neuen stehen
+        expect(back.ids).toMatchObject(first.ids);
+        expect(Object.keys(back.ids).sort()).toEqual([iso(JAN), iso(FEB), iso(MAR)].sort());
+      } else {
         expect(Object.keys(back.ids)).toEqual([iso(JAN), iso(MAR)]);
         expect(back.ids[iso(JAN)]).toBe(first.ids[iso(JAN)]);
         expect(back.ids[iso(MAR)]).not.toBe(first.ids[iso(FEB)]);

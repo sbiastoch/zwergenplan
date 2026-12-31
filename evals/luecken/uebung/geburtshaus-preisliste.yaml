@@ -1,0 +1,98 @@
+# Die Preise stehen erst in der Preisliste auf der zweiten Seite, dort fehlt der Tragekurs; „max. 7 Paare“ ist keine Angabe zu freien Plätzen.
+heute: "2027-01-11"
+anbieter: Geburtshaus Wiesengrund
+hinweise: []
+seiten:
+  - url: https://example.org/wiesengrund/kurse
+    text: |-
+      Geburtshaus Wiesengrund
+      Geburtshaus
+      Team
+      Vorsorge
+      Kurse
+      Preisliste
+      Infoabend
+      Galerie
+      Kontakt
+      Kurse nach der Geburt
+      Babymassage am Dienstag
+      Beginn: Dienstag, 19. Januar 2027, 14.00 bis 15.15 Uhr, 5 Mal
+      Wir massieren mit warmem Öl und viel Ruhe. Euer Baby sollte beim Start mind. 8 Wochen alt und noch nicht mobil sein.
+      Erste-Hilfe am Säugling
+      Samstag, 23. Januar 2027, 10.00 bis 14.00 Uhr
+      Was tun bei Fieber, Verschlucken, Verbrennung? Babys können mitgebracht werden.
+      max. 7 Paare
+      Tragekurs
+      Mittwoch, 27. Januar 2027, 16.00 bis 17.30 Uhr
+      Wir üben Wickelkreuztrage und Känguru mit Puppen und, wer mag, mit dem eigenen Kind.
+      Es sind noch zwei Plätze frei.
+      Infoabend
+      Jeden ersten Montag im Monat um 19 Uhr
+      Zur Anmeldung
+      Bitte nutzt das Formular oder ruft in der Kurszeit an.
+      Geburtshaus Wiesengrund GbR
+      Am Anger 15
+      Rufbereitschaft nur für angemeldete Familien
+      Impressum
+      Datenschutz
+  - url: https://example.org/wiesengrund/preisliste
+    text: |-
+      Geburtshaus Wiesengrund
+      Geburtshaus
+      Team
+      Vorsorge
+      Kurse
+      Preisliste
+      Infoabend
+      Galerie
+      Kontakt
+      Preisliste (Stand Januar 2027)
+      Rufbereitschaftspauschale
+      490 €
+      Geburtsvorbereitung, Partnergebühr
+      110 €
+      Babymassage (5 Termine, inkl. Öl)
+      68 €
+      Erste-Hilfe am Säugling
+      85 € pro Paar
+      Akupunktur, je Sitzung
+      25 €
+      Kinesiotape
+      15 €
+      Was hier nicht steht, erfragt ihr bitte im Büro.
+      Bitte überweist den Betrag bis eine Woche vor Beginn.
+      Bei Absage weniger als 14 Tage vorher berechnen wir die Hälfte.
+      Geburtshaus Wiesengrund GbR
+      Am Anger 15
+      Impressum
+      Datenschutz
+angebote:
+  - titel: Babymassage am Dienstag
+    beschreibung: Massage mit warmem Öl.
+    art: kurs
+    termine:
+      - 2027-01-19T14:00/2027-01-19T15:15
+      - 2027-01-26T14:00/2027-01-26T15:15
+    ort: Geburtshaus Wiesengrund, Am Anger 15
+    luecken:
+      preis: 68 €
+      plaetze: null
+  - titel: Erste-Hilfe am Säugling
+    beschreibung: Notfälle im ersten Lebensjahr, Babys können mitkommen.
+    art: einmalig
+    termine:
+      - 2027-01-23T10:00/2027-01-23T14:00
+    ort: Geburtshaus Wiesengrund, Am Anger 15
+    luecken:
+      preis: 85 €
+      plaetze: null
+  - titel: Tragekurs
+    beschreibung: Binden mit Puppe oder eigenem Kind.
+    art: einmalig
+    termine:
+      - 2027-01-27T16:00/2027-01-27T17:30
+    ort: Geburtshaus Wiesengrund, Am Anger 15
+    luecken:
+      preis: null
+      alter: null
+      plaetze: wenige

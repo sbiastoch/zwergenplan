@@ -1,0 +1,78 @@
+# Die Hinweise aus dem Katalog sind veraltet (alter Preis, altes Alter, „immer ausgebucht“); es gilt, was die Seite heute sagt.
+heute: "2027-02-01"
+anbieter: Nachbarschaftshaus Südhang
+hinweise:
+  - "PEKiP kostet 95 € für 10 Treffen."
+  - "PEKiP ist für Babys von 0 bis 12 Monaten."
+  - "PEKiP ist fast immer ausgebucht."
+seiten:
+  - url: https://example.org/suedhang/baby
+    text: |-
+      Nachbarschaftshaus Südhang > Angebote > Mit Baby
+      Angebote
+      Für Kinder
+      Für Jugendliche
+      Mit Baby
+      Für Ältere
+      Beratung
+      Werkstatt
+      Mitmachen
+      Haus und Team
+      Mit Baby im Südhang
+      PEKiP®
+      Spiel- und Bewegungsanregungen für Eltern und Babys im warmen Raum.
+      Start: Montag, 8. Februar 2027
+      Zeit: 10:45 bis 12:15 Uhr
+      Umfang: 10 Treffen
+      Alter: 4 bis 10 Monate
+      Teilnahmegebühr: 115 Euro
+      Es gibt noch 4 freie Plätze.
+      Stillcafé
+      Jeden Donnerstag von 10 bis 12 Uhr, auch in den Ferien
+      Unsere Stillberaterin ist da und hört zu. Nächstes Mal am Donnerstag, 4. Februar 2027.
+      Eltern-Kind-Singen
+      Freitags, 15:30 bis 16:15 Uhr, ab Freitag, 5. Februar 2027
+      Alte und neue Kinderlieder, ab 1 Jahr.
+      Beitrag: 3 Euro pro Familie und Termin
+      So erreichen Sie uns
+      Anmeldung am Empfang oder per Mail: empfang@example.org
+      Hangweg 30, barrierefreier Eingang im Hof
+      Gefördert aus Mitteln der Kommune
+      Haus und Team
+      Spenden
+      Impressum
+      Datenschutz
+angebote:
+  - titel: PEKiP
+    beschreibung: Spiel- und Bewegungsanregungen für Eltern und Babys.
+    art: kurs
+    termine:
+      - 2027-02-08T10:45/2027-02-08T12:15
+      - 2027-02-15T10:45/2027-02-15T12:15
+      - 2027-02-22T10:45/2027-02-22T12:15
+    ort: Nachbarschaftshaus Südhang, Hangweg 30
+    luecken:
+      preis: 115 €
+      alter: 4-10
+      plaetze: frei
+  - titel: Stillcafé
+    beschreibung: Offenes Treffen mit Stillberaterin.
+    art: regelmaessig
+    termine:
+      - 2027-02-04T10:00/2027-02-04T12:00
+      - 2027-02-11T10:00/2027-02-11T12:00
+    ort: Nachbarschaftshaus Südhang, Hangweg 30
+    luecken:
+      preis: null
+      alter: null
+  - titel: Eltern-Kind-Singen
+    beschreibung: Alte und neue Kinderlieder.
+    art: regelmaessig
+    termine:
+      - 2027-02-05T15:30/2027-02-05T16:15
+      - 2027-02-12T15:30/2027-02-12T16:15
+    ort: Nachbarschaftshaus Südhang, Hangweg 30
+    luecken:
+      preis: 3 €
+      alter: 12-36
+      plaetze: null

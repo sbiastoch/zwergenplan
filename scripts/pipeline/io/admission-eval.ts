@@ -61,6 +61,10 @@ export function loadAdmissionCases(set: CaseDir): Array<{ name: string; data: Ad
 
 const CONCURRENCY = 8;
 
+/** Erst die Version der CLI sagt, welches Modell ein Alias wie `opus` meint */
+export const cliVersion = (llm?: LlmOptions): string =>
+  execFileSync(llm?.bin ?? process.env["CLAUDE_BIN"] ?? "claude", ["--version"], { encoding: "utf8" });
+
 export async function measureAdmission(o: {
   set: string;
   model: string;
@@ -74,8 +78,7 @@ export async function measureAdmission(o: {
   if (!measure) throw new Error(`unbekannter Satz ${o.set}`);
   const { appeal: mode } = measure;
   const started = performance.now();
-  // Erst die Version der CLI sagt, welches Modell ein Alias wie `opus` meint
-  const cli = execFileSync(o.llm?.bin ?? process.env["CLAUDE_BIN"] ?? "claude", ["--version"], { encoding: "utf8" });
+  const cli = cliVersion(o.llm);
   const cases = measure.dirs.flatMap(loadAdmissionCases).filter((c) => !o.only || o.only.includes(c.name));
   const options = { model: o.model, effort: o.effort, ...(o.llm ? { llm: o.llm } : {}) };
   const { signal } = new AbortController();

@@ -4,6 +4,7 @@ import {
   availabilityLabel,
   clock,
   costLabel,
+  costText,
   maybeOffLabel,
   maybeOffNote,
   monthShort,
@@ -46,6 +47,17 @@ describe("Datumswörter und Uhrzeit in Berlin (Test läuft in America/Los_Angele
     expect(clock("2026-10-20T09:30:00+02:00")).toBe("9:30");
     expect(clock("2026-10-27T09:30:00+01:00")).toBe("9:30");
     expect(timeRange({ start: "2026-10-27T09:30:00+01:00", end: "2026-10-27T11:00:00+01:00" })).toBe("9:30–11:00");
+  });
+});
+
+describe("Mitgliedsbeitrag (Plan 0100, N7)", () => {
+  it("steht ausgeschrieben hinter dem Preis, und gekürzt wird nur der Preis", () => {
+    const fee = { cost: "kostenpflichtig", price: "9 € im Monat", membershipFee: true } as const;
+    expect(costText(fee)).toBe("9 € im Monat (Mitgliedsbeitrag)");
+    expect(costText({ cost: "kostenpflichtig", price: "9 €" })).toBe("9 €");
+    expect(costText(fee, (price, reserved) => `${price.slice(0, 3)}…${reserved}`)).toBe("9 €…19 (Mitgliedsbeitrag)");
+    // Die Kachel zeigt den Preis und setzt das Sternchen selbst
+    expect(costLabel(fee)).toBe("9 € im Monat");
   });
 });
 

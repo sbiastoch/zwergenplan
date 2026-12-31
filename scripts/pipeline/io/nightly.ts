@@ -9,7 +9,8 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from
 import { dirname, join } from "node:path";
 import { dataPath } from "../../../src/domain/data-path.ts";
 import { inNetwork, type NetworkId } from "../../../src/domain/regions.ts";
-import type { OffersFile, Provider } from "../../../src/domain/schema.ts";
+import type { Offer, OffersFile, Provider } from "../../../src/domain/schema.ts";
+import { addedIn } from "../lib/additions.ts";
 import { type BuildInput, buildFromState, nightlyWindow } from "../lib/build-offers.ts";
 import { isSource } from "../lib/candidate.ts";
 import {
@@ -20,6 +21,9 @@ import {
   type Brakes,
   brakeHit,
   costJsonl,
+  GAPS_BRAKES,
+  GAPS_CHECK_BRAKES,
+  GAPS_PAGES_BRAKES,
   GATE_RESERVE_MIN,
   JUDGE_BUDGET_MIN,
   judgeBrakeHit,
@@ -28,20 +32,24 @@ import {
   summarizeCosts,
 } from "../lib/cost.ts";
 import { type DetailPages, isUnseen, withDetails } from "../lib/details.ts";
+import { settleDisputes } from "../lib/disputed.ts";
 import type { CallRecord, ExtractKeyParts, Extractor } from "../lib/extract.ts";
 import { renderFetchMarkdown, runLimited, unitTexts } from "../lib/fetch.ts";
+import { type Gaps, gapsOf } from "../lib/gaps.ts";
 import { rereadUnits } from "../lib/id-gate.ts";
 import type { Judge } from "../lib/judge.ts";
 import { sessionJumps } from "../lib/jumps.ts";
 import { goneOutside } from "../lib/moves.ts";
+import { SEARCH_UNIT } from "../lib/page-search.ts";
 import { type ProviderRaw, rawsOf } from "../lib/raw.ts";
 import { isOfToday } from "../lib/refresh.ts";
-import { changedProviders, type NightlyReport, type ProviderState } from "../lib/report.ts";
+import { changedProviders, type Disputes, type NightlyReport, type ProviderState } from "../lib/report.ts";
 import { planFetch } from "../lib/select.ts";
 import { unitIdOf } from "../lib/units.ts";
 import type { Admit, Appeal } from "./admission.ts";
 import { runAdmissions } from "./admission-step.ts";
 import { type DetailFetch, detailFetcher } from "./detail-fetcher.ts";
+import { type FactFetcher, factFetcher, type KeepFact } from "./fact-pages.ts";
 import type { fetchInputs } from "./fetch-inputs.ts";
 import {
   readCatalog,
@@ -57,6 +65,8 @@ import {
   writeRaw,
   writeResting,
 } from "./files.ts";
+import type { AskGaps, ChoosePages } from "./gaps.ts";
+import { runGaps } from "./gaps-step.ts";
 import { type Geocoder, type GeocoderOptions, knownPlaces, lookUpIn } from "./geocode.ts";
 import { type FreeDaysLoader, freeDaysIn } from "./holidays.ts";
 import { crawlDelayStats, httpTimeIn, robotsExceptionStats, setHttpDeadline } from "./http.ts";
@@ -110,6 +120,10 @@ export interface NightlyOptions {
   judge?: Judge;
   /** Urteilt über Angebote selbst angehängter Seiten (Plan 0098); ohne erscheint dort nur, was schon ein Urteil hat */
   admission?: { admit: Admit; appeal: Appeal };
+  /** Fragt nach, was Angeboten fehlt (Plan 0100, Etappe 3); ohne bleibt es bei dem, was schon ergänzt ist */
+  askGaps?: AskGaps;
+  /** Suche nach Seiten mit fehlenden Angaben (Plan 0100, Etappe 2); nur zusammen mit `askGaps` */
+  pageSearch?: { choose: ChoosePages; fetcher?: FactFetcher };
   /** Eintrag in `data/id-hinnehmen.yaml` für Anbieter und Beginn des Haltens; ohne: nichts hingenommen */
   accepted?: (providerId: string, heldSince: string) => { grund: string } | undefined;
   /** Datei für das verschlüsselte Archiv der abgerufenen Seiten (Plan 0066, E3); ohne: nichts gesammelt */
@@ -127,6 +141,11 @@ export interface NightlyOptions {
  * E4). Kursseiten, die erst das Lesen braucht, haben bis zu seinem Ende Zeit.
  */
 const FETCH_SHARE = 0.5;
+/**
+ * Anteil der Restzeit für die Seiten, die der Schritt „Lücken“ sich gemerkt hat: Verlangt ein Host lange Pausen, bleibt
+ * danach noch Zeit zum Fragen. Was nicht hineinpasst, gilt als gestört, und das Ergänzte bleibt (ADR 0065, Punkt 7)
+ */
+const FACTS_SHARE = 0.25;
 /** Frist für das Abrufen der Seiten: ihr Anteil am Zeitbudget, auch für Läufe von Hand (Plan 0102, E4) */
 export const startFetchDeadline = (budgetMin = DEFAULT_BUDGET_MIN): void =>
   setHttpDeadline(httpTimeIn(FETCH_SHARE * budgetMin * 60_000));
@@ -260,7 +279,6 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
           mayContinue: mayGo,
           ...(o.strongRetry ? { mayRetry: mayGo } : {}),
           reread: reread.has(provider.id),
-          ...(o.accepted ? { acceptHeld: (since: string) => o.accepted?.(provider.id, since) !== undefined } : {}),
           freeDays,
           today: o.today,
           now: fetchedAt,
@@ -389,7 +407,71 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
       for (const unit of list) units[id] = { ...units[id], [unit]: "gehalten" };
     if (gate.entries.length > 0) idGate = gate.entries;
   }
-  const { removed, build } = await buildFromRaw({
+  let gapStep: NightlyReport["gapStep"];
+  /** Schritt „Lücken“: Scheitert er, baut der Lauf mit den Ergänzungen der Vornacht */
+  const fillGaps: FillGaps = async (raws, buildWith) => {
+    const { askGaps } = o;
+    if (!askGaps) return {};
+    const { signal, inTime } = untilMin(o.budgetMin);
+    const own: CallRecord[] = [];
+    const facts = o.pageSearch && { choose: o.pageSearch.choose, fetcher: o.pageSearch.fetcher ?? factFetcher() };
+    const archived = kept.length;
+    const deadlineAt = (share: number) => setHttpDeadline(httpTimeIn(share * (o.budgetMin - elapsedMin()) * 60_000));
+    if (facts) deadlineAt(FACTS_SHARE);
+    try {
+      const r = await runGaps({
+        raws,
+        catalog,
+        build: buildWith,
+        today: o.today,
+        generatedAt,
+        freeDays,
+        inputs,
+        // Was das ID-Gate hält, beschreibt die Seite von gestern
+        isCurrent: (id, unit) => isOfToday(read[id]?.[unit]) && units[id]?.[unit] !== "gehalten",
+        isUnseen: (id, unit, event) => isUnseen(event, details[id]?.[unit]),
+        reread,
+        ...(facts
+          ? {
+              facts: {
+                ...facts,
+                all,
+                loaded: () => deadlineAt(1),
+                keep: (provider: string, page: Parameters<KeepFact>[0]) =>
+                  kept.push({ provider, unit: SEARCH_UNIT, ...page }),
+              },
+            }
+          : {}),
+        ask: async (input, options) => {
+          const answer = await askGaps(input, options);
+          own.push(...answer.calls);
+          return answer;
+        },
+        signal,
+        mayAsk: (made) =>
+          inTime() &&
+          !stepBrakeHit("gaps", made, GAPS_BRAKES) &&
+          !stepBrakeHit("gaps-check", made, GAPS_CHECK_BRAKES) &&
+          !stepBrakeHit("gaps-pages", made, GAPS_PAGES_BRAKES),
+      });
+      writeJson(join(inputDir, "luecken.json"), r.factTexts);
+      // Vollständig, auch mit der Wahl der Seiten; scheitert der Schritt, zählen die Nachfragen bis dahin
+      own.splice(0, own.length, ...r.calls);
+      gapStep = r.report;
+      for (const [id, raw] of Object.entries(r.raws)) writeRaw(outDir, id, raw);
+      return r.raws;
+    } catch (e) {
+      gapStep = { asked: 0, filled: {}, gone: 0, unproven: [], waiting: 0, error: (e as Error).message };
+      return {};
+    } finally {
+      calls.push(...own);
+      if (facts) deadlineAt(1);
+      await facts?.fetcher.close();
+      if (kept.length > archived) rawPages = archive();
+    }
+  };
+  const { removed, build, gaps } = await buildFromRaw({
+    fillGaps,
     dataDir: o.dataDir,
     network,
     all,
@@ -420,6 +502,8 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
     removed,
     adapters: fetched.adapters,
     build,
+    ...(gaps ? { gaps: { now: gaps, ...(previous ? { before: gapsOf(previous) } : {}) } } : {}),
+    ...(gapStep ? { gapStep } : {}),
     ...(admissions ? { admissions } : {}),
     ...(idGate ? { idGate } : {}),
     ...(rawPages ? { rawPages } : {}),
@@ -436,6 +520,10 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
   appendCostRow(o.dryRun ? join(o.runDir, "kosten.csv") : join(o.dataDir, "kosten.csv"), out);
   return out;
 }
+
+type Raws = Readonly<Record<string, ProviderRaw>>;
+/** Ergänzt den Zustand vor dem Build; gibt die geänderten Anbieter zurück */
+type FillGaps = (raws: Raws, build: (raws: Raws) => ReturnType<typeof buildFromState>) => Promise<Raws>;
 
 /**
  * Aufräumen und `build` aus `data/raw` nach `data/offers.json`, gemeinsam für Nachtlauf und `--build-only`: gleiche
@@ -459,7 +547,8 @@ async function buildFromRaw(o: {
   /** Trockenlauf: Zustand dieses Laufs aus `overlayDir` überlagert data/raw, offers.json nach `target` */
   dryRun?: { overlayDir: string; target: string };
   freeDays?: FreeDaysLoader;
-}): Promise<{ removed: string[]; build: NightlyReport["build"] }> {
+  fillGaps?: FillGaps;
+}): Promise<{ removed: string[]; build: NightlyReport["build"]; gaps?: Gaps }> {
   const rawDir = join(o.dataDir, "raw");
   // Zustand von Anbietern, die nicht mehr im Katalog stehen (Rücknahme per Revert, E7), räumt der Lauf weg;
   // sonst bliebe data:validate rot (Arch-Review S2, M1). Im Trockenlauf nur gemeldet. Verglichen wird mit dem ganzen
@@ -479,8 +568,7 @@ async function buildFromRaw(o: {
   });
   const span = nightlyWindow(o.today).freeDaysSpan;
   const refused = readRejectedPages(o.dataDir);
-  const { file, report, notes, resting } = buildFromState({
-    raws,
+  const args = {
     catalog,
     takenIds: o.taken,
     previous: o.previous,
@@ -492,7 +580,15 @@ async function buildFromRaw(o: {
     rejected: refused.rejected,
     // nach dem Gate gelesen: Eine gehaltene Einheit steht hier mit ihrem alten Stand
     newVersion: rereadUnits(o.before ?? {}, raws),
-  });
+    matchAdded: addedIn(raws),
+  };
+  // Dieselben Argumente wie der endgültige Build, sonst vergäbe der vorläufige andere IDs (Plan 0100, N1). Dazu gehören
+  // die Ergänzungen der Vornacht: Was der Schritt „Lücken“ heute streicht, tragen Vorstand und Ruhe noch
+  const buildWith = (from: Raws) => buildFromState({ ...args, raws: from });
+  const filled = { ...raws, ...(await o.fillGaps?.(raws, buildWith)) };
+  const { file, report, notes, resting } = buildWith(filled);
+  const disputes = file && settle(file.offers, report.origins, filled, o.previous);
+  for (const [id, raw] of Object.entries(disputes?.raws ?? {})) writeRaw(o.dryRun?.overlayDir ?? rawDir, id, raw);
   const outside = goneOutside({ previous: o.previous, next: file?.offers ?? [], raws, catalog });
   let written: string | undefined;
   if (file) {
@@ -503,6 +599,7 @@ async function buildFromRaw(o: {
   }
   return {
     removed,
+    ...(file ? { gaps: gapsOf(file) } : {}),
     build: {
       offers: report.offers,
       sessions: report.sessions,
@@ -517,8 +614,26 @@ async function buildFromRaw(o: {
       joined: report.joined,
       ...(file && o.previous ? { jumps: sessionJumps(o.previous.offers, file.offers, o.today) } : {}),
       ...(file && outside.length > 0 ? { outside } : {}),
+      ...(disputes?.report ? { disputes: disputes.report } : {}),
     },
   };
+}
+
+/** Erledigte strittige Angebote streichen, wenn der Build gelang (`settleDisputes`), samt Namen für den Bericht */
+function settle(
+  offers: readonly Offer[],
+  origins: Readonly<Record<string, string>>,
+  raws: Raws,
+  previous: OffersFile | undefined,
+): { raws: Raws; report?: Disputes } {
+  const { raws: changed, settled } = settleDisputes(raws, { offers, origins });
+  const titles = new Map([...(previous?.offers ?? []), ...offers].map((x) => [x.id, x.title] as const));
+  const titleOf = (id: string) => titles.get(id) ?? id;
+  const open = Object.entries({ ...raws, ...changed }).flatMap(([provider, raw]) =>
+    (raw.disputed ?? []).map(({ id, since, tries }) => ({ provider, id, title: titleOf(id), since, tries })),
+  );
+  if (open.length + settled.length === 0) return { raws: changed };
+  return { raws: changed, report: { open, settled: settled.map((s) => ({ ...s, title: titleOf(s.id) })) } };
 }
 
 /**

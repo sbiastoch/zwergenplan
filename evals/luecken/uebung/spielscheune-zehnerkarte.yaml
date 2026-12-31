@@ -1,0 +1,75 @@
+# Die Zehnerkarte gilt laut Seite nur für die Zwergenstunde; der Lichterabend hat keinen Preis, und „ab 3 Jahren“ steht beim Ponyreiten.
+heute: "2027-01-04"
+anbieter: Spielscheune Butterblume
+hinweise: []
+seiten:
+  - url: https://example.org/butterblume/kleine
+    text: |-
+      Spielscheune Butterblume
+      Die Scheune
+      Für die Kleinen
+      Ponyhof
+      Hofladen
+      Feiern
+      Anfahrt
+      Für die Kleinen
+      Stroh, Holz und viel Platz - bei uns darf getobt werden, auch wenn's draussen regnet.
+      Zwergenstunde
+      Do. 9.30-11 h, los geht's wieder am Do. 14.01.27
+      für alle Kinder zwischen 12 und 30 Monaten
+      Bezahlt wird mit der 10er-Karte für 60 € (gilt nur für die Zwergenstunde, Einzeleintritt gibt es nicht).
+      Die Gruppe hat höchstens 12 Kinder.
+      Heubabys
+      Fr. 10-11 h, 5x ab Fr. 22.01.27
+      für Babys im ersten Lebensjahr
+      Kursbeitrag 45 €
+      Achtung: nur noch ein Platz!
+      Lichterabend in der Scheune
+      Sa. 30.01.27, 17-19 h
+      Wir machen die Lichterketten an und erzählen Geschichten vom Hofkater. Decke mitbringen.
+      Ponyreiten
+      So. 24.01.27, 13-15 h
+      ab 3 Jahren, 5 € pro Runde
+      Hofladen
+      Eier, Kartoffeln, Apfelsaft (1 l 2,20 €)
+      Mi + Fr 14-18 h
+      Feiern
+      Scheune mieten ab 180 € pro Nachmittag
+      Kontakt
+      Fam. Mustermann, Feldweg 77
+      hof@example.org
+      Hunde bitte an die Leine!
+      Impressum
+      Datenschutz
+angebote:
+  - titel: Zwergenstunde
+    beschreibung: Toben im Stroh für die Kleinen.
+    art: regelmaessig
+    termine:
+      - 2027-01-14T09:30/2027-01-14T11:00
+      - 2027-01-21T09:30/2027-01-21T11:00
+    ort: Spielscheune Butterblume, Feldweg 77
+    luecken:
+      preis: 10er-Karte 60 €
+      alter: 12-30
+      plaetze: null
+  - titel: Heubabys
+    beschreibung: Mit Babys im Heu.
+    art: kurs
+    termine:
+      - 2027-01-22T10:00/2027-01-22T11:00
+      - 2027-01-29T10:00/2027-01-29T11:00
+    ort: Spielscheune Butterblume, Feldweg 77
+    luecken:
+      alter: 0-12
+      plaetze: wenige
+  - titel: Lichterabend in der Scheune
+    beschreibung: Geschichten bei Lichterketten.
+    art: einmalig
+    termine:
+      - 2027-01-30T17:00/2027-01-30T19:00
+    ort: Spielscheune Butterblume, Feldweg 77
+    luecken:
+      preis: null
+      alter: null
+      plaetze: null

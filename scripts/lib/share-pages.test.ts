@@ -130,6 +130,14 @@ describe("Kachel im Bild (Nachtrag A, E16)", () => {
     expect(preview.description).toContain(price);
   });
 
+  it("ein Mitgliedsbeitrag ist auch gekürzt noch als solcher zu erkennen (Plan 0100, N7)", () => {
+    const price = "9 € im Monat für Kinder, 15 € im Monat für Erwachsene";
+    const preview = offerPreview({ ...byTitle("PEKiP-Gruppe Herbst"), price, membershipFee: true }, GENERATED_AT);
+    expect(preview.facts[1]?.text).toMatch(/^9 € im Monat.*… \(Mitgliedsbeitrag\)$/);
+    expect(preview.facts[1]?.text.length).toBeLessThanOrEqual(40);
+    expect(preview.description).toContain(`${price} (Mitgliedsbeitrag)`);
+  });
+
   it("Version des Bildes folgt den Texten", () => {
     const offer = byTitle("PEKiP-Gruppe Herbst");
     const v = offerPreview(offer, GENERATED_AT).imageVersion;

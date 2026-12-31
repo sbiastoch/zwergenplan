@@ -1,0 +1,100 @@
+# Preise stehen teils nur für die Gruppe ab 4 Jahren; für die Kleinen heißt es „Preis folgt“ oder gar nichts, das bleibt leer.
+heute: "2027-02-01"
+anbieter: Kindermuseum Schatzkiste
+hinweise: []
+seiten:
+  - url: https://example.org/kalender/kleine-gaeste
+    text: |-
+      Kalender: Kleine Gäste
+      Kindermuseum Schatzkiste
+      DE
+      EN
+      Besuch planen
+      Ausstellung
+      Kalender
+      Kita & Schule
+      Museumsladen
+      Unterstützen
+      Februar & März 2027
+      Donnerstags, 9.30–11.00 Uhr
+      Krabbelzeit
+      Der Tastraum gehört vor der Öffnung nur den Jüngsten: Kinder bis 2 Jahre und ihre Begleitung.
+      Treffpunkt Garderobe
+      + merken
+      Donnerstags, 15.00–16.30 Uhr
+      Offene Werkstatt
+      Sägen, leimen, malen. Ab 4 Jahren.
+      7 € inkl. Material
+      + merken
+      Ab Dienstag, 16.02.2027, 10.00–11.00 Uhr (4 Termine)
+      Farbenmatsch
+      Fingerfarben, Kleister, Eis und Schnee: Atelierkurs für Zwei- und Dreijährige mit einem Erwachsenen.
+      Kursgebühr 48 €
+      Nur noch wenige Plätze!
+      + merken
+      Sonntag, 28.02.2027
+      Klangreise durchs Museum
+      11.00 Uhr: Große Gruppe, Kinder ab 4 Jahren, 5 €
+      14.00 Uhr: Kleine Gruppe, Kinder bis 3 Jahre, Preis folgt
+      Dauer jeweils 45 Minuten
+      + merken
+      Sonntag, 14.03.2027, 10.00–17.00 Uhr
+      Familiensonntag "Alles rollt"
+      Kugelbahnen in allen Räumen, Vorführungen und Mitmachstationen für Groß und Klein.
+      Familienkarte 12 €, gilt den ganzen Tag, andere Karten gibt es an diesem Tag nicht
+      + merken
+      Gut zu wissen
+      Kinderwagen bitte im Erdgeschoß abstellen. Wickelraum im 1. OG.
+      Geburtstagsfeiern (ab 5 Jahre) ab 120 €
+      Kindermuseum Schatzkiste
+      Alte Münze 9
+      Di–So 10–17 Uhr
+      Newsletter
+      Presse
+      Impressum
+angebote:
+  - titel: Krabbelzeit
+    beschreibung: Der Tastraum ist vor der Öffnung für die Jüngsten reserviert.
+    art: regelmaessig
+    termine:
+      - 2027-02-04T09:30/2027-02-04T11:00
+      - 2027-02-11T09:30/2027-02-11T11:00
+      - 2027-02-18T09:30/2027-02-18T11:00
+    ort: Kindermuseum Schatzkiste, Alte Münze 9
+    luecken:
+      preis: null
+      alter: 0-24
+      plaetze: null
+  - titel: Farbenmatsch
+    beschreibung: Atelierkurs mit Fingerfarben, Kleister und Eis.
+    art: kurs
+    termine:
+      - 2027-02-16T10:00/2027-02-16T11:00
+      - 2027-02-23T10:00/2027-02-23T11:00
+      - 2027-03-02T10:00/2027-03-02T11:00
+      - 2027-03-09T10:00/2027-03-09T11:00
+    ort: Kindermuseum Schatzkiste, Alte Münze 9
+    luecken:
+      preis: 48 €
+      alter: 24-36
+      plaetze: wenige
+  - titel: Klangreise durchs Museum, kleine Gruppe
+    beschreibung: Klänge entdecken in den Museumsräumen, 45 Minuten.
+    art: einmalig
+    termine:
+      - 2027-02-28T14:00/2027-02-28T14:45
+    ort: Kindermuseum Schatzkiste, Alte Münze 9
+    luecken:
+      preis: null
+      alter: 0-36
+      plaetze: null
+  - titel: Familiensonntag „Alles rollt“
+    beschreibung: Kugelbahnen, Vorführungen und Mitmachstationen.
+    art: einmalig
+    termine:
+      - 2027-03-14T10:00/2027-03-14T17:00
+    ort: Kindermuseum Schatzkiste, Alte Münze 9
+    luecken:
+      preis: 12 €
+      alter: null
+      plaetze: null

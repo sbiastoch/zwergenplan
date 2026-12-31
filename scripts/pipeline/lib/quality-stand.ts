@@ -40,6 +40,8 @@ export interface UnitView {
   /** Zeilen je Event, ab 1; `undefined`, wenn sich seine Fundstelle nicht auf den Text übertragen lässt */
   at: ReadonlyArray<readonly number[] | undefined>;
   reasons: ReadonlyMap<number, OtherReason>;
+  /** Steht heute nichts da, was die Lesung noch nicht kannte? */
+  isRead: boolean;
 }
 
 export interface Stand {
@@ -63,13 +65,15 @@ export function viewOf(
   const reasons = reasonsFrom(read.other);
   const base = { provider, unit, events, lines };
   const at = read.at.map((ranges) => parseRanges(ranges) ?? []);
-  if (packKeys(lines.map((l) => l.key)) === read.lines) return { ...base, at: at.map(numbersIn), reasons };
+  if (packKeys(lines.map((l) => l.key)) === read.lines)
+    return { ...base, at: at.map(numbersIn), reasons, isRead: true };
   const old = unpackKeys(read.lines);
   const comparison = compare({ old, days: parseRanges(read.days ?? "") ?? [], at }, lines, pastDateKeys(events, today));
   return {
     ...base,
     at: comparison.states.map((s) => (s.kind === "weg" ? undefined : s.lines)),
     reasons: carryReasons({ old, reasons }, lines, comparison),
+    isRead: comparison.fresh.size === 0,
   };
 }
 

@@ -1,0 +1,77 @@
+# Der Geburtszeitraum ergibt beim Kurs ein Alter am ersten Termin; bei der laufenden Gruppe nicht, und die Altersangabe der Früherziehung gehört nicht zu den Kleinen.
+heute: "2027-02-01"
+anbieter: Klanggarten Beispielhausen
+hinweise: []
+seiten:
+  - url: https://example.org/klanggarten
+    text: |-
+      Klanggarten Beispielhausen
+      Musik mit Herz und Hand
+      Start
+      Babys
+      Kleinkinder
+      Früherziehung
+      Lehrerin
+      Fotos
+      Anfrage
+      Stundenplan ab Februar 2027
+      Klangbabys
+      Mittwoch 10.02.2027, 10:15 bis 11:00 Uhr
+      8 Einheiten
+      für Babys, die zwischen dem 1. April 2026 und dem 30. Juni 2026 geboren sind
+      92,- € inkl. Liederheft
+      Klangkäfer
+      fortlaufende Gruppe, Mittwoch 16:00 bis 16:45 Uhr, ab 10.02.2027
+      Einstieg jederzeit, kündbar zum Monatsende
+      für Kinder, die zwischen Januar 2025 und Dezember 2025 geboren sind
+      29,- € im Monat
+      Aufnahme nur noch über die Warteliste
+      Klangwelt (Früherziehung)
+      fortlaufende Gruppe, Donnerstag 15:30 bis 16:30 Uhr
+      4 bis 6 Jahre
+      34,- € im Monat
+      zwei Plätze frei
+      Klangfest
+      Samstag 27.02.2027, 15:00 bis 17:00 Uhr
+      Alle Gruppen zeigen, was sie können. Gäste, Omas und Opas sind herzlich eingeladen!
+      Kuchenbuffet
+      Kleine Rechenhilfe: Eine Einheit dauert 45 Minuten.
+      Probestunde nach Absprache möglich.
+      Mitbringen: Stoppersocken
+      Klanggarten Beispielhausen
+      Gartenstr. 5a (Rückgebäude)
+      klang@example.org
+      Impressum
+      Datenschutz
+angebote:
+  - titel: Klangbabys
+    beschreibung: Musikkurs für Babys mit Eltern.
+    art: kurs
+    termine:
+      - 2027-02-10T10:15/2027-02-10T11:00
+      - 2027-02-17T10:15/2027-02-17T11:00
+    ort: Klanggarten Beispielhausen, Gartenstr. 5a
+    luecken:
+      preis: 92 €
+      alter: 7-10
+      plaetze: null
+  - titel: Klangkäfer
+    beschreibung: Laufende Musikgruppe am Nachmittag.
+    art: regelmaessig
+    termine:
+      - 2027-02-10T16:00/2027-02-10T16:45
+      - 2027-02-17T16:00/2027-02-17T16:45
+    ort: Klanggarten Beispielhausen, Gartenstr. 5a
+    luecken:
+      preis: 29 € im Monat
+      alter: null
+      plaetze: warteliste
+  - titel: Klangfest
+    beschreibung: Fest aller Gruppen mit Kuchen.
+    art: einmalig
+    termine:
+      - 2027-02-27T15:00/2027-02-27T17:00
+    ort: Klanggarten Beispielhausen, Gartenstr. 5a
+    luecken:
+      preis: null
+      alter: null

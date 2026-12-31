@@ -304,6 +304,11 @@ export const OfferFields = z.strictObject({
   registration: Registration,
   cost: Cost,
   price: z.string().optional(),
+  /**
+   * `price` ist der Beitrag einer Mitgliedschaft, ohne die niemand teilnimmt, kein eigener Preis des Angebots (Plan
+   * 0100, N7). Setzt nur die Nachfrage der Pipeline, nie die Lesung einer Seite.
+   */
+  membershipFee: z.literal(true).optional(),
   age: AgeRange.optional(),
   sessions: z.array(Session).min(1),
   registrationWindow: z.strictObject({ opens: Instant.optional(), deadline: Instant.optional() }).optional(),
@@ -353,6 +358,10 @@ export const Offer = OfferFields.refine((o) => categoriesOf(o.topics).length > 0
     (o) => o.sessions.every((s, i, all) => i === 0 || Date.parse(all[i - 1]?.start ?? "") < Date.parse(s.start)),
     { message: "sessions aufsteigend und ohne Dubletten", path: ["sessions"] },
   )
+  .refine((o) => !o.membershipFee || o.price !== undefined, {
+    message: "nur mit einem Preis",
+    path: ["membershipFee"],
+  })
   .refine((o) => !o.endMayShift || (o.format === "kurs" && o.sessions.some((s) => s.maybeOff)), {
     message: "nur bei einem Kurs, der einen Termin mit Vorbehalt hat",
     path: ["endMayShift"],

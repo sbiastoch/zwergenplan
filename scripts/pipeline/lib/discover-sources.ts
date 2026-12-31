@@ -8,7 +8,7 @@ import { z } from "zod";
 import type { RegionId } from "../../../src/domain/regions.ts";
 import type { Provider } from "../../../src/domain/schema.ts";
 import { type Find, similarName } from "./discover.ts";
-import { isShared, umbrellaHosts } from "./site-crawl.ts";
+import { isShared, umbrellaHosts } from "./site-scope.ts";
 import { hostOf, normalizeUrl } from "./url.ts";
 
 /** Eine Quelle mit ihren Parametern; die Parameter prüft das Schema je Quelle */

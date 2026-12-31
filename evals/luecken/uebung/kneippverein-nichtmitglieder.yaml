@@ -1,0 +1,80 @@
+# Neben dem Mitgliederpreis steht ein Preis für alle anderen, es gilt der gewöhnliche; der Jahresbeitrag des Vereins ist für keine Teilnahme nötig.
+heute: "2027-01-04"
+anbieter: Gesundheitsverein Quellental
+hinweise: []
+seiten:
+  - url: https://example.org/quellental/familie
+    text: |-
+      Gesundheitsverein Quellental e.V.
+      Über den Verein
+      Fünf Säulen
+      Wassertreten
+      Kursprogramm
+      Erwachsene
+      Familie
+      Wandern
+      Mitgliedschaft
+      Vereinszeitung
+      Kursprogramm Familie
+      Unser Verein steht allen offen. Man muss nicht Mitglied sein, um mitzumachen!
+      Baby-Yoga
+      Mo., 11.01.27, 10.30 - 11.30 Uhr, 6x
+      Leitung: C. Beispiel
+      Mitglieder 48 €
+      Nichtmitglieder 63 €
+      Alter der Babys: von 3 Mon. bis zum Krabbeln
+      Anmeldung in der Geschäftsstelle
+      Zwergenturnen
+      Fr., 15.01.27, 16.00 - 17.00 Uhr, 8x
+      Leitung: Übungsleiterteam
+      Mitglieder 40 €
+      Nichtmitglieder 56 €
+      für Kinder von 2 bis 4 Jahren mit Begleitperson
+      Es gibt noch 6 freie Plätze.
+      Barfuß durch den Winter
+      Sa., 16.01.27, 14.00 - 15.30 Uhr
+      Wechselbäder, Schneetreten und heißer Tee, Familien mit Kindern jeden Alters
+      Treffpunkt: Tretbecken im Kurpark
+      Rücken-Fit für Erwachsene
+      Di., 12.01.27, 18.30 Uhr, 10x
+      Mitglieder 60 €, Nichtmitglieder 85 €
+      Mitgliedschaft
+      Einzelmitglied 32 € im Jahr
+      Familie 45 € im Jahr
+      Mitglied werden (PDF)
+      Geschäftsstelle: Brunnenplatz 6
+      geöffnet Di 15 - 18 Uhr
+      Impressum
+      Datenschutz
+angebote:
+  - titel: Baby-Yoga
+    beschreibung: Yoga für Eltern mit Baby.
+    art: kurs
+    termine:
+      - 2027-01-11T10:30/2027-01-11T11:30
+      - 2027-01-18T10:30/2027-01-18T11:30
+    ort: Vereinsräume Quellental, Brunnenplatz 6
+    luecken:
+      preis: 63 €
+      plaetze: null
+  - titel: Zwergenturnen
+    beschreibung: Eltern-Kind-Turnen am Freitagnachmittag.
+    art: kurs
+    termine:
+      - 2027-01-15T16:00/2027-01-15T17:00
+      - 2027-01-22T16:00/2027-01-22T17:00
+    ort: Vereinsräume Quellental, Brunnenplatz 6
+    luecken:
+      preis: 56 €
+      alter: 24-36
+      plaetze: frei
+  - titel: Barfuß durch den Winter
+    beschreibung: Schneetreten und Tee für Familien.
+    art: einmalig
+    termine:
+      - 2027-01-16T14:00/2027-01-16T15:30
+    ort: Tretbecken im Kurpark Quellental
+    luecken:
+      preis: null
+      alter: null
+      plaetze: null

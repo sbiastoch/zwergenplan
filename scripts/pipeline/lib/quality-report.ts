@@ -9,6 +9,7 @@ import {
   type OfferResult,
   type OfferVerdict,
   type Outcome,
+  unfilled,
   wilson,
 } from "./quality.ts";
 
@@ -89,27 +90,37 @@ function fieldTable(offers: readonly JudgedOffer[]): string[] {
   ];
 }
 
-/** Funde nach Anbieter: So fällt eine gemeinsame Ursache sofort auf */
-function findings(offers: readonly JudgedOffer[]): string[] {
-  const wrong = offers.filter((o) => o.result.kind === "fehler");
-  const groups = [...new Set(wrong.map((o) => o.provider))]
-    .map((provider) => [provider, wrong.filter((o) => o.provider === provider)] as const)
+/** Nach Anbieter: So fällt eine gemeinsame Ursache sofort auf */
+function byProvider(offers: readonly JudgedOffer[], details: (o: JudgedOffer) => string[]): string[] {
+  const groups = [...new Set(offers.map((o) => o.provider))]
+    .map((provider) => [provider, offers.filter((o) => o.provider === provider)] as const)
     .sort(([a, x], [b, y]) => y.length - x.length || a.localeCompare(b));
   return groups.flatMap(([provider, list]) => [
     `### ${provider} (${list.length})`,
     "",
-    ...list.flatMap(({ id, title, url, verdict, result }) => [
-      `- \`${id}\` ${line(title)} – ${url}`,
-      ...result.causes.map((c) => {
+    ...list.flatMap((o) => [`- \`${o.id}\` ${line(o.title)} – ${o.url}`, ...details(o)]),
+    "",
+  ]);
+}
+
+const findings = (offers: readonly JudgedOffer[]): string[] =>
+  byProvider(
+    offers.filter((o) => o.result.kind === "fehler"),
+    ({ verdict, result }) =>
+      result.causes.map((c) => {
         if (c === "gefunden") return "  - steht nicht auf der Seite";
         if (c === "kleinkind") return "  - nicht für Kinder unter 3 Jahren";
         const judged = verdict?.[c];
         return `  - **${c}** ${judged?.urteil}: ${line(judged?.grund ?? "ohne Begründung")}`;
       }),
-    ]),
-    "",
-  ]);
-}
+  );
+
+const withGaps = (offers: readonly JudgedOffer[]) => offers.filter((o) => unfilled(o.verdict).length > 0);
+
+const unfilledList = (offers: readonly JudgedOffer[]): string[] =>
+  byProvider(withGaps(offers), ({ verdict }) =>
+    unfilled(verdict).map((f) => `  - **${f}**: ${line(verdict?.[f].grund ?? "ohne Begründung")}`),
+  );
 
 export function renderQuality(r: QualityReport): string {
   const errors = r.offers.filter((o) => o.result.kind === "fehler").length;
@@ -156,6 +167,11 @@ export function renderQuality(r: QualityReport): string {
     "## Funde",
     "",
     ...findings(r.offers),
+    "## Lücken",
+    "",
+    `Die Website nennt es, die App nicht: ${withGaps(r.offers).length} von ${r.offers.length} Angeboten. Das zählt nicht als Fehler.`,
+    "",
+    ...unfilledList(r.offers),
     "## Weggelassene Stellen",
     "",
     `- fehlt zu Unrecht: ${found} Angebote an ${missing.length} von ${r.gaps.length} geprüften Stellen, gezogen aus ${r.totalGaps}; hochgerechnet ${per100.toFixed(1)} je 100 gezeigte`,
@@ -202,7 +218,7 @@ export function qualityRow(r: QualityReport): string {
     `${r.run}, ${r.selection}`,
     `\`${r.hash}\``,
     r.model,
-    share(errors, r.offers.length),
+    `${share(errors, r.offers.length)}; Lücken: ${withGaps(r.offers).length} von ${r.offers.length}`,
     `${per100.toFixed(1)} (${found} an ${r.gaps.length} von ${r.totalGaps} Stellen)`,
     r.decisions?.outcome ?? "ohne Entscheidung",
     `${r.costUsd.toFixed(2)} $`,

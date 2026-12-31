@@ -1,0 +1,79 @@
+# Bibliothek: Der Eintritt fürs Puppentheater und die Gebühr des Leseausweises sind keine Preise der Vorlesetreffs, und „ab 4 Jahren“ gehört zum Nachbartermin.
+heute: "2027-01-04"
+anbieter: Stadtbibliothek Beispielstadt
+hinweise: []
+seiten:
+  - url: https://example.org/bibliothek/kinder
+    text: |-
+      Stadtbibliothek Beispielstadt - Kinder und Familien
+      Katalog
+      Mein Konto
+      Ausleihe & Gebühren
+      Onleihe
+      Zweigstellen
+      Veranstaltungen
+      Kinder und Familien
+      Schulen und Kitas
+      Barrierefreie Angebote
+      Leichte Sprache
+      Öffnungszeiten
+      Di - Fr 10 - 18 Uhr
+      Sa 10 - 14 Uhr
+      Leseausweis
+      Erwachsene: 18 € im Jahr
+      Kinder und Jugendliche: ohne Gebühr
+      Regelmäßige Angebote
+      Lesezwerge
+      Bilderbücher, Fingerspiele und Reime für Kinder von 1 bis 3 Jahren mit Begleitung.
+      Jeden Mittwoch, 10:00 - 10:30 Uhr, Kinderbibliothek (ab 13.01.2027)
+      Einfach vorbeikommen!
+      Bücherbabys
+      Erste Pappbilderbücher und Schmusereime für die Allerkleinsten.
+      Jeden Donnerstag, 10:30 - 11:00 Uhr, Kinderbibliothek (ab 14.01.2027)
+      Bitte vorher anmelden, telefonisch oder an der Theke.
+      Einzelne Termine
+      Sa, 23.01.2027, 11:00 Uhr
+      Puppentheater "Der kleine Dachs", ab 4 Jahren
+      Eintritt 4,50 €, Kartenvorverkauf an der Theke
+      noch 12 Karten
+      Sa, 30.01.2027, 10:30 - 11:15 Uhr
+      Bilderbuchkino mit Basteln
+      Wir zeigen ein Bilderbuch auf der großen Leinwand. Kinder unter 3 Jahren bitte nur mit Begleitung.
+      Anmeldung an der Theke. Alle Plätze sind vergeben.
+      Zentralbibliothek, Bücherplatz 1
+      Newsletter abonnieren
+      Förderverein der Stadtbibliothek
+      Impressum
+      Datenschutz
+      Seite drucken
+angebote:
+  - titel: Lesezwerge
+    beschreibung: Bilderbücher, Fingerspiele und Reime.
+    art: regelmaessig
+    termine:
+      - 2027-01-13T10:00/2027-01-13T10:30
+      - 2027-01-20T10:00/2027-01-20T10:30
+    ort: Zentralbibliothek, Bücherplatz 1
+    luecken:
+      preis: null
+      alter: 12-36
+  - titel: Bücherbabys
+    beschreibung: Erste Bücher und Reime für Babys.
+    art: regelmaessig
+    termine:
+      - 2027-01-14T10:30/2027-01-14T11:00
+      - 2027-01-21T10:30/2027-01-21T11:00
+    ort: Zentralbibliothek, Bücherplatz 1
+    luecken:
+      preis: null
+      alter: null
+      plaetze: null
+  - titel: Bilderbuchkino mit Basteln
+    beschreibung: Bilderbuch auf der Leinwand, danach wird gebastelt.
+    art: einmalig
+    termine:
+      - 2027-01-30T10:30/2027-01-30T11:15
+    ort: Zentralbibliothek, Bücherplatz 1
+    luecken:
+      preis: null
+      plaetze: ausgebucht

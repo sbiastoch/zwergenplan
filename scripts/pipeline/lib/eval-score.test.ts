@@ -292,6 +292,8 @@ describe("scoreCase", () => {
       registration: { hits: 0, total: 1 },
       topics: { hits: 1, total: 1 },
       category: { hits: 1, total: 1 },
+      price: { hits: 1, total: 1 },
+      age: { hits: 1, total: 1 },
     });
   });
 
@@ -405,7 +407,7 @@ describe("summarize und resultsRow", () => {
     const s = summarize(some);
     expect(s.hints).toEqual({ expected: 3, predicted: 3, matched: 2 });
     const meta = { date: "d", model: "m", hash: "h" };
-    expect(resultsRow(s, some, meta)).toContain("; mit Hinweis 67/67 (2 von 3, 3 geliefert) |");
+    expect(resultsRow(s, some, meta)).toContain("; mit Hinweis 67/67 (2 von 3, 3 geliefert)");
     expect(resultsRow(summarize(results), results, meta)).not.toContain("Hinweis");
   });
 
@@ -472,6 +474,39 @@ describe("summarize und resultsRow", () => {
     const md = `${RESULTS_HEADER}\n${resultsRow(summarize(results), results, { date: "2026-10-11", model: "haiku", hash: "abc123def456" })}\n`;
     expect(hasResultFor(md, "abc123def456")).toBe(true);
     expect(hasResultFor(md, "000000000000")).toBe(false);
+  });
+});
+
+describe("Preis und Alter (Plan 0100, M5)", () => {
+  const hits = (soll: Partial<EvalOffer>, ist: Partial<EvalOffer>) => {
+    const { price, age } = scoreCase([offer(soll)], [offer(ist)]).fields;
+    return { price: price.hits, age: age.hits };
+  };
+  it("die Schreibweise des Preises zählt nicht, die Beträge schon", () => {
+    expect(hits({ price: "130,- €" }, { price: "130,00 EUR" }).price).toBe(1);
+    expect(hits({ price: "130 €" }, { price: "13 €" }).price).toBe(0);
+    expect(hits({ price: "130 €" }, {}).price).toBe(0);
+    expect(hits({}, { price: "130 €" }).price).toBe(0);
+    expect(hits({}, {}).price).toBe(1);
+    const paid = { price: "wird von der Krankenkasse bezahlt" };
+    expect(hits(paid, { price: "zahlt die Krankenkasse" }).price).toBe(1);
+    expect(hits(paid, {}).price).toBe(0);
+    expect(hits({}, paid).price).toBe(0);
+  });
+
+  it("beim Alter zählen beide Grenzen", () => {
+    const age = { minMonths: 3, maxMonths: 6 };
+    expect(hits({ age }, { age }).age).toBe(1);
+    expect(hits({ age }, { age: { ...age, maxMonths: 12 } }).age).toBe(0);
+    expect(hits({ age }, {}).age).toBe(0);
+    expect(hits({}, {}).age).toBe(1);
+  });
+
+  it("steht in der Zeile am Ende, ohne eigene Spalte", () => {
+    const score = scoreCase([offer({ price: "5 €" })], [offer()]);
+    const results: CaseResult[] = [{ name: "x", outcome: "ok", score, calls: [call()] }];
+    const row = resultsRow(summarize(results), results, { date: "d", model: "m", hash: "h" });
+    expect(row).toMatch(/; Preis 0 %, Alter 100 % \|$/);
   });
 });
 

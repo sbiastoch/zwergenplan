@@ -208,6 +208,27 @@ export const UnitTexts = z.record(
 );
 export type UnitTexts = z.infer<typeof UnitTexts>;
 
+/**
+ * `fetch/luecken.json` (Plan 0100, S4): je Anbieter die Seiten außerhalb des Katalogs, auf denen Ergänzungen stehen. Sie
+ * kommen erst nach dem Lesen dazu, der Leser sah sie nicht
+ */
+export const FactTexts = z.record(z.string(), z.array(z.object({ url: z.string(), text: z.string() })));
+export type FactTexts = z.infer<typeof FactTexts>;
+
+/** Für den Prüfer der Güte stehen sie bei den Detailseiten jeder Einheit: Sonst hielte er Belegtes für erfunden */
+export const withFactTexts = (texts: UnitTexts, facts: FactTexts): UnitTexts =>
+  Object.fromEntries(
+    Object.entries(texts).map(([id, units]) => {
+      const more = facts[id] ?? [];
+      return [
+        id,
+        Object.fromEntries(
+          Object.entries(units).map(([u, own]) => [u, { ...own, details: [...own.details, ...more] }]),
+        ),
+      ];
+    }),
+  );
+
 /** Einheiten ohne Text (ausgefallen, leer) fehlen; die übrigen eines Anbieters sind trotzdem da */
 export const unitTexts = (
   inputs: Readonly<Record<string, Pick<FetchedProvider, "units">>>,

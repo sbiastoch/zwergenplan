@@ -15,10 +15,10 @@ import {
   proofInput,
   unitInputs,
 } from "./fetch-inputs.ts";
+import { hostQueue } from "./host-queue.ts";
 import { httpTimeIn, RobotsError, resetHttp, setHttpDeadline } from "./http.ts";
 import { drive, manualClock } from "./manual-clock.ts";
 import { openArchive, packPages, type RawPage, sealArchive, unpackPages } from "./raw-pages.ts";
-import { hostQueue } from "./site-crawl.ts";
 
 const base = loadFixtures().providers.find((p) => p.id === "familientreff-beispiel");
 if (base?.role !== "anbieter") throw new Error("Fixture fehlt");
@@ -255,12 +255,22 @@ describe("fetchInputs mit keep (Plan 0066, E1)", () => {
     expect(r).toMatchObject({ ok: false, reason: "HTTP 404" });
   });
 
-  it("eine Datei, wo der Katalog eine Seite erwartet, ist ein Fehler und kein Text", async () => {
+  it.each([
+    ["PDF", "%PDF-1.4\n<p>".padEnd(300, "x")],
+    ["Bild oder Archiv", `PK\u0003\u0004\u0000${"<b>".repeat(100)}`],
+  ])("eine Datei statt einer Seite (%s) wird gar nicht erst als HTML zerlegt", async (_, body) => {
+    // Eine PDF mit 17 MB ergab als HTML einen so tiefen Baum, dass der Nachtlauf stehen blieb (2026-12-31)
     resetHttp();
-    vi.stubGlobal("fetch", async () => new Response("%PDF-1.7", { headers: { "content-type": "text/html" } }));
-    const noBrowser = { render: async () => Promise.reject(new Error("kein Browser")) };
-    const r = await fetchOutcome({ url: "https://example.org/programm", kind: "html" }, noBrowser);
-    expect(r).toMatchObject({ ok: false, reason: "eine Datei, keine Seite" });
+    vi.stubGlobal("fetch", async () => new Response(body, { status: 200 }));
+    const keep = vi.fn();
+    const render = vi.fn();
+    expect(await fetchOutcome({ url: A, kind: "html" }, { render }, keep)).toMatchObject({
+      ok: false,
+      reason: "eine Datei, keine Seite",
+      klasse: "voruebergehend",
+    });
+    expect(keep).toHaveBeenCalledOnce();
+    expect(render).not.toHaveBeenCalled();
   });
 
   it("ganzer Weg: gepackt, verschlüsselt und zurückgeholt ergibt jede Seite wieder den Text des Abrufs", async () => {

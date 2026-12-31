@@ -16,6 +16,7 @@ import { validateDataset } from "../../../src/domain/dataset.ts";
 import { shortId } from "../../../src/domain/ids.ts";
 import { inNetwork } from "../../../src/domain/regions.ts";
 import type { Provider } from "../../../src/domain/schema.ts";
+import { addDays } from "../../../src/domain/time.ts";
 import { importsOf } from "../../lib/import-graph.ts";
 import { appendProgramme } from "../lib/catalog-yaml.ts";
 import { JUDGE_BRAKES } from "../lib/cost.ts";
@@ -23,11 +24,13 @@ import { emptyState } from "../lib/discover-state.ts";
 import type { CallRecord, ExtractOutcome, Extractor, ExtractResult } from "../lib/extract.ts";
 import type { Judge, JudgeInput, JudgeResult, Verdict } from "../lib/judge.ts";
 import { type ProviderRaw, providerStatus, RawEvent } from "../lib/raw.ts";
+import { nightlyCommitMessage } from "../lib/report.ts";
 import { RestingFile } from "../lib/resting.ts";
 import { planFetch } from "../lib/select.ts";
 import { okOutcome, unitOfInput } from "../lib/test-events.ts";
 import { watchFindings } from "../lib/watch.ts";
 import { readCatalog, readPreviousOffers, readRaw, readRawDir } from "./files.ts";
+import type { AskGaps } from "./gaps.ts";
 import type { GeoOutcome } from "./geocode.ts";
 import { type NightlyReport, runBuildOnly, runNightly } from "./nightly.ts";
 import { fakeFetch } from "./test-fetch.ts";
@@ -189,6 +192,9 @@ describe("runNightly (Plan 0032, E5/E6)", () => {
     expect(read(JSON.parse(readFileSync(join(dirsOf.runDir, "nightly.json"), "utf8")))).toEqual(read(first));
     expect(first.build.errors).toEqual([]);
     expect(first.build.written).toBe(join(dirsOf.dataDir, "offers.json"));
+    // Lücken nach dem Lauf und im Vorstand (Plan 0100, M2)
+    expect(first.gaps?.now.infos.age.of).toBe(first.build.offers);
+    expect(first.gaps?.before?.infos.age.of).toBe(first.previous?.offers);
     // ohne data/ruhend.json: leere Ruhe mit Hinweis, danach angelegt (Plan 0061, E2)
     expect(first.build.notes.some((n) => n.startsWith("Ruhe:") && n.includes("fehlt"))).toBe(true);
     expect(RestingFile.parse(JSON.parse(readFileSync(join(dirsOf.dataDir, "ruhend.json"), "utf8"))).generatedAt).toBe(
@@ -910,6 +916,9 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
       ),
     });
 
+  /** Der Richter läuft nicht: Nur dann hält das Gate noch eine Seite */
+  const BROKEN = (): JudgeResult["outcome"] => ({ kind: "fehler", reason: "Richter kaputt" });
+
   /** Extraktor je Einheit; zählt Aufrufe */
   function unitExtractor(eventsOf: (unit: string) => RawEvent[]) {
     const seen: string[] = [];
@@ -933,6 +942,13 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
     const r = readRaw(dir, PROVIDER);
     return r ? r.units[unit] : undefined;
   }
+  const disputedOf = (dirsOf: Dirs, dir = join(dirsOf.dataDir, "raw")) => readRaw(dir, PROVIDER)?.disputed ?? [];
+  /** Jedes alte Angebot steht mit seiner ID da, und jedes neue daneben */
+  const expectBoth = (dirsOf: Dirs, ids: Record<string, string>, fresh: readonly RawEvent[], file?: string) => {
+    const now = idsByTitle(dirsOf, file);
+    expect(now).toMatchObject(ids);
+    expect(Object.keys(now).sort()).toEqual([...new Set([...Object.keys(ids), ...fresh.map((e) => e.title)])].sort());
+  };
   const byId = (ids: Record<string, string>) => Object.entries(ids).sort(([, a], [, b]) => a.localeCompare(b));
   const expectInherited = (dirsOf: Dirs, ids: Record<string, string>, file?: string) => {
     const now = idsByTitle(dirsOf, file);
@@ -1132,7 +1148,7 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
       );
     });
 
-    it("hält das ID-Gate eine Einheit am unklaren Ort, bleibt dieser im Zustand (Plan 0086, E3)", async () => {
+    it("ein strittiges Angebot am unklaren Ort behält ihn, auch in den Nächten danach (Plan 0086, E3; ADR 0067)", async () => {
       const dirsOf = tempData();
       const lost: Extractor = async (input) => ({
         outcome: okOutcome(treffs.map((e) => ({ ...e, venueId: input.places?.unclear.add("Saal") ?? "" }))),
@@ -1143,21 +1159,25 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
       const before = shown(dirsOf);
       expect(before.venues.map((v) => v.includes("ort-unklar"))).toEqual([true, true, true]);
       const { extractor } = unitExtractor(() => renamed);
-      const held = await runNightly({
-        ...options(dirsOf, extractor),
-        ...later,
-        only,
-        keyParts: NEW_PARTS,
-        reread: only,
-        judge: fakeJudge(all("unklar")).judge,
-        geocoder: geocoder(down),
-      });
-      expect(rawUnit(dirsOf)?.held).toBeDefined();
-      expect(held.build.errors).toEqual([]);
-      expect(shown(dirsOf)).toMatchObject({ ids: before.ids, venues: before.venues });
-      const state = readRaw(join(dirsOf.dataDir, "raw"), PROVIDER);
-      const kept = state ? (state.places ?? []).map((p) => p.id).sort() : [];
-      expect(kept).toEqual([...before.venues].sort());
+      for (const n of [7, 8, 9]) {
+        const r = await runNightly({
+          ...options(dirsOf, extractor),
+          ...day(n),
+          only,
+          keyParts: NEW_PARTS,
+          reread: only,
+          judge: fakeJudge(all("unklar")).judge,
+          geocoder: geocoder(down),
+        });
+        expect(r.build.errors).toEqual([]);
+        expect(disputedOf(dirsOf).map((d) => d.id)).toEqual([...before.ids].sort());
+        const { ids, venues } = shown(dirsOf);
+        expect(ids).toHaveLength(6);
+        expect(ids).toEqual(expect.arrayContaining(before.ids));
+        expect(venues).toEqual(expect.arrayContaining(before.venues));
+        const places = readRaw(join(dirsOf.dataDir, "raw"), PROVIDER)?.places ?? [];
+        expect(places.map((p) => p.id).sort()).toEqual([...before.venues].sort());
+      }
     });
   });
 
@@ -1298,8 +1318,8 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
 
     it("Ein Mensch nimmt den Verlust hin: Der Kurs bleibt ebenfalls (ADR 0041, Punkt 7)", async () => {
       const { dirsOf, id, course } = await withCourse();
-      const { r } = await gateNight(dirsOf, { judge: fakeJudge(all("unklar")).judge, events: () => treffs });
-      expect(r.idGate?.[0]).toMatchObject({ outcome: "gehalten", held: "unklar" });
+      const { r } = await gateNight(dirsOf, { judge: fakeJudge(BROKEN).judge, events: () => treffs });
+      expect(r.idGate?.[0]).toMatchObject({ outcome: "gehalten", held: "grenze" });
       expect(course()?.unlistedSince).toBeUndefined();
       const accepted = () => ({ grund: "Kurs geprüft" });
       const next = await gateNight(dirsOf, {
@@ -1366,45 +1386,423 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
     expect(again.r.build.jumps).toEqual([]);
   });
 
-  it("Richter unklar: Einheit gehalten, IDs bleiben, Wächter ids; zweite Nacht gleiche Eingabe ohne Extraktion und Richter", async () => {
+  it("Richter unklar: Die neue Lesung gilt, jedes alte Angebot bleibt daneben; die nächste Nacht fragt nicht", async () => {
     const { dirsOf, ids } = await baseline();
-    const before = rawUnit(dirsOf);
     const { r } = await gateNight(dirsOf, { judge: fakeJudge(all("unklar")).judge });
-    expect(idsByTitle(dirsOf)).toEqual(ids);
-    const held = rawUnit(dirsOf);
-    expect(held?.events).toEqual(before?.events);
-    expect(held?.inputHash).toBe(before?.inputHash);
-    expect(held?.partsHash).toBe(before?.partsHash);
-    expect(held?.held).toMatchObject({ reason: "unklar", since: NOW(), model: "haiku" });
-    expect(held?.held?.events.map((e) => e.title)).toEqual(renamed.map((e) => e.title));
-    expect([...(held?.held?.lost ?? [])].sort()).toEqual(Object.values(ids).sort());
-    expect(r.units?.[PROVIDER]?.[UNIT_A]).toBe("gehalten");
-    expect(r.idGate).toEqual([expect.objectContaining({ outcome: "gehalten", held: "unklar", unit: UNIT_A })]);
-    const findings = watchFindings({
-      raws: readRawDir(join(dirsOf.dataDir, "raw")),
-      catalog: readCatalog(join(dirsOf.dataDir, "providers.yaml")),
-      discover: [],
-      today: TODAY,
-      jumps: r.build.jumps,
-      rawPages: r.rawPages,
-      measurement: { state: "gruen" },
-    }).filter((f) => f.subject === PROVIDER);
-    expect(findings.map((f) => f.kind)).toContain("ids");
+    expectBoth(dirsOf, ids, renamed);
+    expect(rawUnit(dirsOf)?.held).toBeUndefined();
+    expect(rawUnit(dirsOf)?.events.map((e) => e.title)).toEqual(renamed.map((e) => e.title));
+    const list = disputedOf(dirsOf);
+    expect(list.map((d) => d.id)).toEqual(Object.values(ids).sort());
+    for (const d of list) expect(d).toMatchObject({ unit: UNIT_A, since: NOW(), askedOn: TODAY, tries: 0 });
+    expect(r.idGate).toEqual([expect.objectContaining({ outcome: "uebernommen", unit: UNIT_A })]);
+    expect(r.idGate?.[0]?.ids.map((x) => x.kind)).toEqual(["unklar", "unklar", "unklar"]);
+    expect(r.build.disputes?.open.map((d) => [d.id, d.title])).toEqual(byId(ids).map(([title, id]) => [id, title]));
+    const old = readPreviousOffers(join(dirsOf.dataDir, "offers.json"))?.offers.filter((o) =>
+      Object.values(ids).includes(o.id),
+    );
+    // Zu den alten Angaben sagt heute keine Seite mehr etwas; „nicht mehr gelistet“ wäre aber geraten
+    for (const o of old ?? []) expect(o.unlistedSince).toBeUndefined();
 
+    const shownBefore = idsByTitle(dirsOf);
     const j2 = fakeJudge(all("unklar"));
-    const second = await gateNight(dirsOf, { judge: j2.judge, quiet: true });
+    const second = await gateNight(dirsOf, { judge: j2.judge, quiet: true, extra: later });
     expect(second.seen).toEqual([]);
     expect(j2.seen).toEqual([]);
-    expect(second.r.units?.[PROVIDER]?.[UNIT_A]).toBe("gehalten");
     expect(second.r.idGate).toBeUndefined();
-    expect(idsByTitle(dirsOf)).toEqual(ids);
-    expect(rawUnit(dirsOf)?.held?.since).toBe(NOW());
+    expect(idsByTitle(dirsOf)).toEqual(shownBefore);
+    expect(disputedOf(dirsOf)).toEqual(list);
+    // auch der Neubau ohne Modell trägt sie weiter
+    await runBuildOnly({ dataDir: dirsOf.dataDir, today: TODAY, now: NOW, freeDays: async () => ({}) });
+    expect(idsByTitle(dirsOf)).toEqual(shownBefore);
+  });
+
+  it("je Angebot: gleich erbt, entfallen geht, nur das unklare wird strittig", async () => {
+    const { dirsOf, ids } = await baseline();
+    const judge = fakeJudge((input) => {
+      const same = sameByNumber(input);
+      if (same.kind !== "ok") return same;
+      return {
+        kind: "ok",
+        verdicts: input.lost.map((l): Verdict => {
+          if (lastWord(l.title) === "2") return { id: l.id, kind: "entfallen", reason: "fällt aus" };
+          if (lastWord(l.title) === "3") return { id: l.id, kind: "unklar", reason: "zwei passen" };
+          return same.verdicts.find((v) => v.id === l.id) ?? { id: l.id, kind: "unklar" };
+        }),
+      };
+    }).judge;
+    await gateNight(dirsOf, { judge });
+    const now = idsByTitle(dirsOf);
+    expect(now["Spielgruppe Zwerge 1"]).toBe(ids["Offener Krabbeltreff 1"]);
+    expect(Object.values(now)).not.toContain(ids["Offener Krabbeltreff 2"]);
+    expect(now["Offener Krabbeltreff 3"]).toBe(ids["Offener Krabbeltreff 3"]);
+    expect(Object.keys(now)).toHaveLength(4);
+    expect(disputedOf(dirsOf).map((d) => d.id)).toEqual([ids["Offener Krabbeltreff 3"]]);
+  });
+
+  describe("ein Urteil dieser Nacht gibt keine ID frei (Arch-Review M1)", () => {
+    /** Gleicher Titel, gleicher Ort, gleicher Tag: Nur die Uhrzeit trennt sie */
+    const group = (title: string, start: string, over: object = {}) =>
+      RawEvent.parse({
+        ...treff,
+        title,
+        schedule: { ...treff.schedule, start: `${start}:00`, end: `${start}:45` },
+        ...over,
+      });
+    const offersOf = (dirsOf: Dirs) =>
+      (readPreviousOffers(join(dirsOf.dataDir, "offers.json"))?.offers ?? []).filter((o) => o.providerId === PROVIDER);
+    const at = (dirsOf: Dirs, start: string) =>
+      offersOf(dirsOf).find((o) => o.sessions[0]?.start.slice(11, 13) === start)?.id;
+    async function start(events: RawEvent[]) {
+      const dirsOf = tempData();
+      const first = await runNightly({ ...options(dirsOf, unitExtractor(() => events).extractor), only });
+      expect(first.build.errors).toEqual([]);
+      return dirsOf;
+    }
+
+    it("A unklar, B entfallen: Das neue Angebot bekommt weder die ID von A noch die von B", async () => {
+      const dirsOf = await start([group("Krabbelgruppe Zwerge", "09"), group("Krabbelgruppe Sonne", "11")]);
+      const [a, b] = [at(dirsOf, "09"), at(dirsOf, "11")];
+      const answer = (input: JudgeInput): JudgeResult["outcome"] => ({
+        kind: "ok",
+        verdicts: input.lost.map((l) =>
+          l.id === b ? { id: l.id, kind: "entfallen", reason: "steht nicht mehr da" } : { id: l.id, kind: "unklar" },
+        ),
+      });
+      const j = fakeJudge(answer);
+      const events = () => [group("Krabbelgruppe", "15")];
+      await gateNight(dirsOf, { judge: j.judge, events });
+      expect(j.seen[0]?.lost.map((l) => l.id).sort()).toEqual([a, b].sort());
+      const fresh = at(dirsOf, "15");
+      expect(at(dirsOf, "09")).toBe(a);
+      expect(at(dirsOf, "11")).toBeUndefined();
+      expect([a, b]).not.toContain(fresh);
+      expect(offersOf(dirsOf)).toHaveLength(2);
+      await gateNight(dirsOf, { judge: j.judge, events, quiet: true, extra: later });
+      expect([at(dirsOf, "09"), at(dirsOf, "15")]).toEqual([a, fresh]);
+    });
+
+    it.each<[string, (id: string, index: number) => Verdict[]]>([
+      ["inhaltlich", (id) => [{ id, kind: "unklar" }]],
+      ["ungültig", (id) => [{ id, kind: "unklar", reason: "Urteil ungültig", formal: true }]],
+      ["gar nicht", () => []],
+    ])(
+      "A gleich dem einen, zu B %s geurteilt: Das andere neue bekommt nicht B, nur weil A vergeben ist",
+      async (_, onB) => {
+        const dirsOf = await start([group("Krabbelgruppe Zwerge", "09"), group("Krabbelgruppe Sonne", "11")]);
+        const [a, b] = [at(dirsOf, "09"), at(dirsOf, "11")];
+        const j = fakeJudge((input) => ({
+          kind: "ok",
+          verdicts: input.lost.flatMap((l): Verdict[] => {
+            const f = input.fresh.find((x) => x.starts[0]?.slice(11, 13) === "15");
+            return l.id === a && f?.starts[0]
+              ? [{ id: l.id, kind: "gleich", index: f.index, start: f.starts[0] }]
+              : onB(l.id, f?.index ?? 0);
+          }),
+        }));
+        const events = () => [group("Krabbelgruppe Mond", "15"), group("Krabbelgruppe Stern", "16")];
+        await gateNight(dirsOf, { judge: j.judge, events });
+        expect(j.seen[0]?.lost.map((l) => l.id).sort()).toEqual([a, b].sort());
+        expect([at(dirsOf, "15"), at(dirsOf, "11")]).toEqual([a, b]);
+        expect([a, b, undefined]).not.toContain(at(dirsOf, "16"));
+      },
+    );
+
+    it("unklar zwischen zwei neuen: keins bekommt die ID, auch nicht aus der Ruhe", async () => {
+      const dirsOf = await start([group("Krabbelgruppe Zwerge", "09")]);
+      const a = at(dirsOf, "09");
+      const j = fakeJudge(all("unklar"));
+      const events = () => [group("Krabbelgruppe Zwerge am Mittwoch", "15"), group("Krabbelgruppe Mond", "16")];
+      await gateNight(dirsOf, { judge: j.judge, events });
+      expect(j.seen[0]?.lost.map((l) => l.id)).toEqual([a]);
+      expect(at(dirsOf, "09")).toBe(a);
+      expect(disputedOf(dirsOf).map((d) => d.id)).toEqual([a]);
+      expect(offersOf(dirsOf)).toHaveLength(3);
+    });
+
+    /** Der Richter sagt spät: Das alte ist das neue mit diesem Titel */
+    const sameAs = (title: string) =>
+      fakeJudge((input) => ({
+        kind: "ok",
+        verdicts: input.lost.map((l): Verdict => {
+          const f = input.fresh.find((x) => x.event.title === title);
+          return { id: l.id, kind: "gleich", index: f?.index ?? -1, start: f?.starts[0] ?? "" };
+        }),
+      })).judge;
+    const week = { today: "2026-10-13", now: () => "2026-10-13T03:00:00+02:00" };
+    const gone = (r: NightlyReport) =>
+      (r.idGate ?? []).flatMap((e) => e.ids.flatMap((x) => (x.kind === "ersetzt" ? [x.id] : [])));
+
+    it("spätes gleich: Die verdrängte jüngere ID bekommt auch das Angebot nicht, das heute dazukommt", async () => {
+      const dirsOf = await start([group("Babymassage", "09")]);
+      const a = at(dirsOf, "09");
+      const mond = group("Krabbelgruppe Mond", "15");
+      await gateNight(dirsOf, { judge: fakeJudge(all("unklar")).judge, events: () => [mond] });
+      const m = at(dirsOf, "15");
+      expect(at(dirsOf, "09")).toBe(a);
+      expect([a, undefined]).not.toContain(m);
+      const events = () => [mond, group("Krabbelgruppe Stern", "16")];
+      const { r } = await gateNight(dirsOf, { judge: sameAs(mond.title), events, extra: week });
+      expect(at(dirsOf, "15")).toBe(a);
+      expect([a, m, undefined]).not.toContain(at(dirsOf, "16"));
+      expect(gone(r)).toEqual([m]);
+      expect(disputedOf(dirsOf)).toEqual([]);
+    });
+
+    it("spätes gleich: Eine zweite junge Gruppe zur selben Zeit bleibt samt ID, auch wenn sie heute anders heißt", async () => {
+      const dirsOf = await start([group("Krabbelgruppe Zwerge", "09")]);
+      const a = at(dirsOf, "09");
+      const mond = group("Krabbelgruppe Mond", "15");
+      await gateNight(dirsOf, {
+        judge: fakeJudge(all("unklar")).judge,
+        events: () => [mond, group("Krabbelgruppe Sonne", "15")],
+      });
+      const idOf = (title: string) => offersOf(dirsOf).find((o) => o.title === title)?.id;
+      const [m, sonne] = [idOf(mond.title), idOf("Krabbelgruppe Sonne")];
+      expect(new Set([a, m, sonne, undefined]).size).toBe(4);
+      const events = () => [mond, group("Krabbelgruppe Sonnenschein", "15")];
+      const { r } = await gateNight(dirsOf, { judge: sameAs(mond.title), events, extra: week });
+      const now = offersOf(dirsOf).map((o) => o.id);
+      expect(now).toContain(a);
+      expect(now).toContain(sonne);
+      expect(gone(r)).not.toContain(sonne);
+    });
+  });
+
+  describe("strittig, später noch einmal gefragt (Plan 0100, G3)", () => {
+    const on = (today: string) => ({ today, now: () => `${today}T03:00:00+02:00` });
+    /** Nacht 1: Der Richter sagt zu allen `unklar`; danach je Tag eine Nacht mit derselben Seite */
+    async function disputedNight(first: Parameters<typeof fakeJudge>[0] = all("unklar")) {
+      const { dirsOf, ids } = await baseline();
+      await gateNight(dirsOf, { judge: fakeJudge(first).judge });
+      const night = async (today: string, answer: Parameters<typeof fakeJudge>[0] = all("unklar"), more = {}) => {
+        const j = fakeJudge(answer);
+        const { r } = await gateNight(dirsOf, { judge: j.judge, quiet: true, extra: on(today), ...more });
+        return { r, asked: j.seen };
+      };
+      return { dirsOf, ids, night };
+    }
+
+    it("gleich: Die ältere ID gewinnt, die jüngere geht; danach erbt der Build ohne Hilfe weiter", async () => {
+      const { dirsOf, ids, night } = await disputedNight();
+      const shown = idsByTitle(dirsOf);
+      expect((await night("2026-10-12")).asked).toEqual([]);
+      const { r, asked } = await night("2026-10-13", sameByNumber);
+      expect(asked.map((x) => x.lost.map((l) => l.id).sort())).toEqual([Object.values(ids).sort()]);
+      // Was erst seit dem Streit dasteht, ist noch frei
+      expect(asked[0]?.fresh.map((f) => f.taken)).toEqual([false, false, false]);
+      expectInherited(dirsOf, ids);
+      expect(Object.keys(idsByTitle(dirsOf)).sort()).toEqual(renamed.map((e) => e.title).sort());
+      expect(disputedOf(dirsOf)).toEqual([]);
+      expect(r.idGate).toEqual([expect.objectContaining({ outcome: "strittig", unit: UNIT_A })]);
+      // Auch die jüngeren IDs waren veröffentlicht: Der Commit-Text nennt jede (Arch-Review M3)
+      const younger = renamed.map((e) => shown[e.title] ?? "");
+      const gone = r.idGate?.[0]?.ids.filter((x) => x.kind === "ersetzt");
+      expect(gone?.map((x) => x.id).sort()).toEqual([...younger].sort());
+      const message = nightlyCommitMessage(r, readRawDir(join(dirsOf.dataDir, "raw")));
+      expect(message).toContain("3 weggefallen");
+      for (const id of younger) expect(message).toMatch(new RegExp(`^Weggefallen .*: ${id} `, "m"));
+      const { asked: none } = await night("2026-10-14");
+      expect(none).toEqual([]);
+      expectInherited(dirsOf, ids);
+      expect(Object.keys(idsByTitle(dirsOf))).toHaveLength(3);
+    });
+
+    it("gleich mit einem Angebot, das es schon vor dem Streit gab: nicht frei, beide IDs bleiben", async () => {
+      const { dirsOf, ids } = await baseline();
+      // Treff 1 heißt neu, Treff 2 und 3 bleiben, wie sie sind
+      const fresh = [renamed[0], treffs[1], treffs[2]].flatMap((e) => (e ? [e] : []));
+      await gateNight(dirsOf, { judge: fakeJudge(all("unklar")).judge, events: () => fresh, extra: later });
+      const before = idsByTitle(dirsOf);
+      const j = fakeJudge((input) => ({
+        kind: "ok",
+        verdicts: input.lost.map((l) => ({ id: l.id, kind: "unklar", reason: "belegt" })),
+      }));
+      await gateNight(dirsOf, { judge: j.judge, quiet: true, events: () => fresh, extra: on("2026-10-13") });
+      expect(j.seen[0]?.fresh.map((f) => [f.event.title, f.taken])).toEqual([
+        [renamed[0]?.title, false],
+        [treffs[1]?.title, true],
+        [treffs[2]?.title, true],
+      ]);
+      expect(before).toMatchObject(ids);
+      expect(idsByTitle(dirsOf)).toEqual(before);
+    });
+
+    it("Ein neuer Durchgang macht ein älteres Angebot nicht jung: Es behält seine ID (Arch-Review M4)", async () => {
+      const { dirsOf } = await baseline();
+      const fresh = [renamed[0], treffs[1], treffs[2]].flatMap((e) => (e ? [e] : []));
+      await gateNight(dirsOf, { judge: fakeJudge(all("unklar")).judge, events: () => fresh, extra: later });
+      // Wie nach `isNewRun`: gleiche ID, `listedAt` nach dem Beginn des Streits
+      const path = join(dirsOf.dataDir, "offers.json");
+      const file = JSON.parse(readFileSync(path, "utf8"));
+      for (const o of file.offers) if (o.title === treffs[1]?.title) o.listedAt = "2026-10-08T03:00:00+02:00";
+      writeFileSync(path, JSON.stringify(file));
+      const j = fakeJudge(all("unklar"));
+      await gateNight(dirsOf, { judge: j.judge, quiet: true, events: () => fresh, extra: on("2026-10-14") });
+      expect(j.seen[0]?.fresh.map((f) => [f.event.title, f.taken])).toEqual([
+        [renamed[0]?.title, false],
+        [treffs[1]?.title, true],
+        [treffs[2]?.title, true],
+      ]);
+    });
+
+    it("Auch was beim Beginn des Streits ruhte, gilt später nicht als jünger", async () => {
+      const { dirsOf } = await baseline();
+      const resting = RestingFile.parse({
+        generatedAt: NOW(),
+        entries: [
+          {
+            id: "ruht0001",
+            key: "ruht",
+            providerId: PROVIDER,
+            venueId: treff.venueId,
+            title: "Ruhender Treff",
+            format: "regelmaessig",
+            age: { minMonths: 0, maxMonths: 36 },
+            restingSince: NOW(),
+            horizonTo: "2027-01-06",
+            starts: ["2027-01-05T10:00:00+01:00"],
+          },
+        ],
+      });
+      writeFileSync(join(dirsOf.dataDir, "ruhend.json"), JSON.stringify(resting));
+      await gateNight(dirsOf, { judge: fakeJudge(all("unklar")).judge });
+      expect(disputedOf(dirsOf)).toHaveLength(3);
+      for (const d of disputedOf(dirsOf)) expect(d.older).toContain("ruht0001");
+    });
+
+    it("Ein Fehler beim zweiten Fragen kostet nichts und steht im Bericht", async () => {
+      const { dirsOf, ids, night } = await disputedNight();
+      const before = [idsByTitle(dirsOf), disputedOf(dirsOf)];
+      buildHook.calls = 0;
+      buildHook.fail = (i) => {
+        if (i === 0) throw new Error("kaputt");
+        return false;
+      };
+      const { r } = await night("2026-10-13", sameByNumber);
+      expect([idsByTitle(dirsOf), disputedOf(dirsOf)]).toEqual(before);
+      expect(r.idGate).toEqual([
+        expect.objectContaining({ provider: PROVIDER, outcome: "strittig", note: "Strittige Angebote: kaputt" }),
+      ]);
+      expect(r.idGate?.[0]?.ids.map((x) => x.id).sort()).toEqual(Object.values(ids).sort());
+      buildHook.fail = undefined;
+      await night("2026-10-14", sameByNumber);
+      expectInherited(dirsOf, ids);
+    });
+
+    it.each(["fehlerhaft", "entfallen"] as const)("%s: Das alte geht, das neue bleibt", async (kind) => {
+      const { dirsOf, ids, night } = await disputedNight();
+      const { r } = await night("2026-10-13", all(kind));
+      expect(Object.keys(idsByTitle(dirsOf)).sort()).toEqual(renamed.map((e) => e.title).sort());
+      expect(disputedOf(dirsOf)).toEqual([]);
+      expect(r.build.disputes?.open).toEqual([]);
+      expect(r.build.disputes?.settled.map((s) => [s.id, s.title, s.how])).toEqual(
+        byId(ids).map(([title, id]) => [id, title, kind]),
+      );
+    });
+
+    it("dreimal weiter unklar: an Tag 7, 35 und 63 gefragt, dann geht das alte, mit Namen im Bericht", async () => {
+      const { dirsOf, ids, night } = await disputedNight();
+      const asked: string[] = [];
+      let last: NightlyReport | undefined;
+      for (let k = 1; k <= 63; k++) {
+        const day = addDays(TODAY, k);
+        if (![1, 6, 7, 8, 34, 35, 36, 62, 63].includes(k)) continue;
+        const n = await night(day);
+        if (n.asked.length > 0) asked.push(day);
+        last = n.r;
+        if (k < 63) expect(idsByTitle(dirsOf)).toMatchObject(ids);
+      }
+      expect(asked).toEqual([addDays(TODAY, 7), addDays(TODAY, 35), addDays(TODAY, 63)]);
+      expect(Object.keys(idsByTitle(dirsOf)).sort()).toEqual(renamed.map((e) => e.title).sort());
+      expect(last?.idGate?.[0]?.ids.map((x) => x.kind)).toEqual(["frist", "frist", "frist"]);
+      expect(last?.build.disputes?.settled.map((s) => s.how)).toEqual(["frist", "frist", "frist"]);
+    }, 30_000);
+
+    it("Ein Richter, der nicht lief oder nichts sagte, zählt nicht zur Frist und wird die Nacht darauf wieder gefragt", async () => {
+      const silent = (): JudgeResult["outcome"] => ({ kind: "ok", verdicts: [] });
+      const { dirsOf, ids, night } = await disputedNight(silent);
+      expect(disputedOf(dirsOf).every((d) => d.askedOn === undefined)).toBe(true);
+      for (const [k, answer] of [silent, BROKEN, silent, BROKEN].entries()) {
+        const { asked } = await night(addDays(TODAY, k + 1), answer);
+        expect(asked).toHaveLength(1);
+        expect(disputedOf(dirsOf).map((d) => [d.askedOn, d.tries])).toEqual([1, 2, 3].map(() => [undefined, 0]));
+        expect(idsByTitle(dirsOf)).toMatchObject(ids);
+      }
+      await night("2026-10-11");
+      expect(disputedOf(dirsOf).map((d) => [d.askedOn, d.tries])).toEqual([1, 2, 3].map(() => ["2026-10-11", 0]));
+    });
+
+    it("Trägt ein gleich im Build nicht, bleiben beide IDs, und die Antwort zählt wie ein unklar", async () => {
+      const { dirsOf, ids, night } = await disputedNight();
+      const before = idsByTitle(dirsOf);
+      // alle drei auf dasselbe Event und denselben Beginn: Der Prüfer im Richter ist hier umgangen
+      const { r } = await night("2026-10-13", (input) => ({
+        kind: "ok",
+        verdicts: input.lost.map((l): Verdict => {
+          const f = input.fresh[0];
+          return { id: l.id, kind: "gleich", index: f?.index ?? 0, start: f?.starts[0] ?? "" };
+        }),
+      }));
+      expect(r.build.errors).toEqual([]);
+      expect(idsByTitle(dirsOf)).toEqual(before);
+      expect(disputedOf(dirsOf).map((d) => [d.id, d.askedOn, d.tries])).toEqual(
+        Object.values(ids)
+          .sort()
+          .map((id) => [id, "2026-10-13", 1]),
+      );
+      expect(rawUnit(dirsOf)?.events.some((e) => e.keepIds)).toBe(false);
+    });
+
+    it("Kommt der alte Wortlaut zurück, bekommt die Lesung die alte ID wieder, ohne Richter", async () => {
+      const { dirsOf, ids, night } = await disputedNight();
+      const { r, asked } = await night("2026-10-08", all("unklar"), {
+        events: () => treffs,
+        text: (url: string) => `Programm ${url} zurück`,
+      });
+      expect(asked).toEqual([]);
+      expect(idsByTitle(dirsOf)).toMatchObject(ids);
+      expect(disputedOf(dirsOf)).toEqual([]);
+      expect(r.build.disputes?.settled.map((s) => s.how)).toEqual(["wieder-da", "wieder-da", "wieder-da"]);
+    });
+  });
+
+  it("Bestand aus der Zeit vor ADR 0067 (gehalten, unklar): Die nächste Nacht legt ihn vor und übernimmt die Lesung", async () => {
+    const { dirsOf, ids } = await baseline();
+    await gateNight(dirsOf, { judge: fakeJudge(BROKEN).judge });
+    const rawFile = join(dirsOf.dataDir, "raw", `${PROVIDER}.json`);
+    const raw = JSON.parse(readFileSync(rawFile, "utf8"));
+    raw.units[UNIT_A].held.reason = "unklar";
+    writeFileSync(rawFile, JSON.stringify(raw));
+    const j = fakeJudge(all("unklar"));
+    const { seen } = await gateNight(dirsOf, { judge: j.judge, quiet: true, extra: later });
+    expect(seen).toEqual([]);
+    expect(j.seen).toHaveLength(1);
+    expect(rawUnit(dirsOf)?.held).toBeUndefined();
+    expectBoth(dirsOf, ids, renamed);
+  });
+
+  it("eine gehaltene Seite wird nicht nach Lücken gefragt: Ihr Stand beschreibt den Text von gestern (Plan 0100, N1)", async () => {
+    const { dirsOf } = await baseline();
+    const units: string[] = [];
+    const askGaps: AskGaps = async (input) => {
+      units.push(input.unit);
+      return { answers: [], calls: [] };
+    };
+    const night = (judge: Judge) =>
+      gateNight(dirsOf, { judge, text: (url) => `Neues Programm ${url}`, extra: { ...later, askGaps } });
+    const { r } = await night(fakeJudge(BROKEN).judge);
+    expect(r.units?.[PROVIDER]?.[UNIT_A]).toBe("gehalten");
+    expect(units).toEqual([]);
+    // Gegenprobe: Übernimmt das Gate die Lesung, wird gefragt
+    await night(fakeJudge(sameByNumber).judge);
+    expect(units).toContain(UNIT_A);
   });
 
   it("gehalten, am nächsten Tag ändert sich eine Zeile der Seite: neu extrahiert, wieder gerichtet, IDs bleiben (Review N2, B1)", async () => {
     const { dirsOf, ids } = await baseline();
-    await gateNight(dirsOf, { judge: fakeJudge(all("unklar")).judge });
-    const j = fakeJudge(all("unklar"));
+    await gateNight(dirsOf, { judge: fakeJudge(BROKEN).judge });
+    const j = fakeJudge(BROKEN);
     const n2 = await gateNight(dirsOf, {
       judge: j.judge,
       quiet: true,
@@ -1471,12 +1869,11 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
     const { r } = await gateNight(dirsOf, { judge: j.judge, events: (u) => (u === UNIT_B ? [massageNeu] : renamed) });
     expect(j.seen.map((x) => x.unit)).toEqual([UNIT_B]);
     // Babymassage → „Sanfte Berührung 4“: anderer Titel, keine Nummer → unklar; Seite A ohne Aufruf: grenze
-    const now = idsByTitle(dirsOf);
-    expect(now).toEqual(ids);
+    expectBoth(dirsOf, ids, [massageNeu]);
     expect(rawUnit(dirsOf, UNIT_A)?.held?.reason).toBe("grenze");
-    expect(rawUnit(dirsOf, UNIT_B)?.held?.reason).toBe("unklar");
+    expect(rawUnit(dirsOf, UNIT_B)?.held).toBeUndefined();
     expect(r.idGate?.map((e) => [e.unit, e.outcome, e.held])).toEqual([
-      [UNIT_B, "gehalten", "unklar"],
+      [UNIT_B, "uebernommen", undefined],
       [UNIT_A, "gehalten", "grenze"],
     ]);
     expect(r.calls.filter((c) => c.step === "judge")).toHaveLength(1);
@@ -1486,7 +1883,7 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
 
   it("Hinnehmen (accepted): gehaltenes Ergebnis ohne Richter übernommen, Bericht hingenommen", async () => {
     const { dirsOf, ids } = await baseline();
-    await gateNight(dirsOf, { judge: fakeJudge(all("unklar")).judge });
+    await gateNight(dirsOf, { judge: fakeJudge(BROKEN).judge });
     const j = fakeJudge(all("unklar"));
     const asked: Array<[string, string]> = [];
     const { r, seen } = await gateNight(dirsOf, {
@@ -1514,9 +1911,9 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
 
   it("Hinnehmen deckt nur die hingenommenen Verluste: kostet die neue Extraktion einer geänderten Seite mehr, wird gerichtet", async () => {
     const { dirsOf, ids } = await baseline();
-    // neue Fassung: Treff 3 bleibt, 1 und 2 werden umformuliert → unklar, gehalten mit lost = [1, 2]
+    // neue Fassung: Treff 3 bleibt, 1 und 2 werden umformuliert, der Richter fällt aus: gehalten mit lost = [1, 2]
     const partly = [renamed[0], renamed[1], treffs[2]].flatMap((e) => (e ? [e] : []));
-    await gateNight(dirsOf, { judge: fakeJudge(all("unklar")).judge, events: () => partly });
+    await gateNight(dirsOf, { judge: fakeJudge(BROKEN).judge, events: () => partly });
     expect([...(rawUnit(dirsOf)?.held?.lost ?? [])].sort()).toEqual(
       [ids["Offener Krabbeltreff 1"], ids["Offener Krabbeltreff 2"]].sort(),
     );
@@ -1524,29 +1921,29 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
     const firstSince = rawUnit(dirsOf)?.held?.since ?? "";
     const accepted = (_: string, since: string) => (since <= firstSince ? { grund: "1 und 2 geprüft" } : undefined);
     // zugleich ändert sich die Seite, und die neue Extraktion formuliert auch Treff 3 um
-    const j = fakeJudge(all("unklar"));
+    const j = fakeJudge(BROKEN);
     const { r } = await gateNight(dirsOf, {
       judge: j.judge,
       quiet: true,
       text: (url) => `Programm ${url} neu`,
       extra: { accepted, now: () => "2026-10-07T03:00:00+02:00" },
     });
-    // Treff 3 hat niemand hingenommen: Er geht vor den Richter, und der sagt unklar
+    // Treff 3 hat niemand hingenommen: Er geht vor den Richter, und der fällt wieder aus
     expect(j.seen).toHaveLength(1);
     expect(idsByTitle(dirsOf)["Offener Krabbeltreff 3"]).toBe(ids["Offener Krabbeltreff 3"]);
-    expect(r.idGate?.[0]).toMatchObject({ outcome: "gehalten", held: "unklar" });
+    expect(r.idGate?.[0]).toMatchObject({ outcome: "gehalten", held: "grenze" });
     // der neue Verlust setzt den Beginn des Haltens neu (Arch-Review 2, B1): Der alte Eintrag deckt ihn nicht
     expect(rawUnit(dirsOf)?.held?.since).not.toBe(firstSince);
     // dritte Nacht, Seite unverändert: kein stilles Hinnehmen von Treff 3, sondern wieder der Richter
-    const j3 = fakeJudge(all("unklar"));
+    const j3 = fakeJudge(BROKEN);
     const n3 = await gateNight(dirsOf, {
       judge: j3.judge,
       quiet: true,
       text: (url) => `Programm ${url} neu`,
       extra: { accepted, now: () => "2026-10-08T03:00:00+02:00" },
     });
-    expect(n3.r.idGate).toBeUndefined();
-    expect(j3.seen).toEqual([]);
+    expect(n3.r.idGate?.[0]).toMatchObject({ outcome: "gehalten", held: "grenze" });
+    expect(j3.seen).toHaveLength(1);
     expect(rawUnit(dirsOf)?.held?.lost).toContain(ids["Offener Krabbeltreff 3"]);
     expect(idsByTitle(dirsOf)["Offener Krabbeltreff 3"]).toBe(ids["Offener Krabbeltreff 3"]);
   });
@@ -1559,33 +1956,34 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
       title: "Elterncafé",
       schedule: { ...massage.schedule, weekdays: ["TU"] },
     });
-    const j = fakeJudge(all("unklar"));
+    const j = fakeJudge(BROKEN);
     const { r } = await gateNight(dirsOf, {
       judge: j.judge,
       events: (u) => (u === UNIT_B ? [cafe] : [...renamed, massage]),
     });
     // gerichtet wird nur A (B verliert in (a) nichts: A hält die ID der Babymassage); A wird gehalten
     expect(j.seen.map((x) => x.unit)).toEqual([UNIT_A]);
-    expect(rawUnit(dirsOf, UNIT_A)?.held?.reason).toBe("unklar");
-    // mit A im alten Stand fehlte die Babymassage, wenn B übernommen würde: B muss mit gehalten werden
-    const now = idsByTitle(dirsOf);
-    for (const [title, id] of Object.entries(ids)) expect(now[title]).toBe(id);
-    expect(rawUnit(dirsOf, UNIT_B)?.held).toMatchObject({ reason: "grenze", lost: [ids["Babymassage"]] });
-    expect(r.idGate?.find((e) => e.unit === UNIT_B)).toMatchObject({ outcome: "gehalten", held: "grenze" });
-    expect(r.units?.[PROVIDER]?.[UNIT_B]).toBe("gehalten");
-    // nächste Nacht: B wird ohne Extraktion vorgelegt; A bleibt gehalten, also fehlt die Babymassage und B wird gerichtet
-    const j2 = fakeJudge(all("unklar"));
+    expect(rawUnit(dirsOf, UNIT_A)?.held?.reason).toBe("grenze");
+    // mit A im alten Stand fehlte die Babymassage: Sie bleibt neben dem Elterncafé stehen, und B gilt neu
+    expectBoth(dirsOf, ids, [cafe]);
+    expect(rawUnit(dirsOf, UNIT_B)?.held).toBeUndefined();
+    // Geurteilt hat darüber noch niemand: Die nächste Nacht fragt
+    expect(disputedOf(dirsOf).map((d) => [d.id, d.unit, d.askedOn])).toEqual([[ids["Babymassage"], UNIT_B, undefined]]);
+    expect(r.idGate?.find((e) => e.unit === UNIT_B)).toMatchObject({ outcome: "strittig" });
+    // nächste Nacht: A kommt durch und nennt die Babymassage, sie bekommt ihre ID zurück
     const n2 = await gateNight(dirsOf, {
-      judge: j2.judge,
+      judge: fakeJudge(sameByNumber).judge,
       quiet: true,
       events: (u) => (u === UNIT_B ? [cafe] : [...renamed, massage]),
+      extra: later,
     });
     expect(n2.seen).toEqual([]);
-    expect(j2.seen.map((x) => [x.unit, x.lost.map((l) => l.id)])).toEqual([[UNIT_B, [ids["Babymassage"]]]]);
-    expect(idsByTitle(dirsOf)).toEqual(ids);
+    expectInherited(dirsOf, ids);
+    expect(idsByTitle(dirsOf)["Babymassage"]).toBe(ids["Babymassage"]);
+    expect(disputedOf(dirsOf)).toEqual([]);
   });
 
-  it("scheitert ein Erbe im Build (zwei Erben treffen in einem Angebot zusammen), wird die Einheit gehalten", async () => {
+  it("scheitert ein Erbe im Build (zwei Erben treffen in einem Angebot zusammen), werden beide strittig", async () => {
     const { dirsOf, ids } = await baseline();
     // neue Fassung: Treffs 1 und 2 heißen gleich und werden im Build ein regelmäßiges Angebot (Termine vereinigt)
     const twins = [0, 1].map((k) => ({ ...renamed[k], title: "Spielgruppe Zwerge" }) as RawEvent);
@@ -1603,10 +2001,30 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
     const { r } = await gateNight(dirsOf, { judge: j.judge, events: () => fresh });
     expect(j.seen[0]?.lost.map((l) => l.title).sort()).toEqual(["Offener Krabbeltreff 1", "Offener Krabbeltreff 2"]);
     // ohne Nachprüfung gingen beide IDs verloren („ID-Erbe … treffen zusammen – keins gilt“)
-    expect(idsByTitle(dirsOf)).toEqual(ids);
-    expect(rawUnit(dirsOf)?.held?.reason).toBe("grenze");
-    expect(r.idGate).toEqual([expect.objectContaining({ unit: UNIT_A, outcome: "gehalten", held: "grenze" })]);
+    expectBoth(dirsOf, ids, fresh);
+    expect(rawUnit(dirsOf)?.held).toBeUndefined();
+    expect(disputedOf(dirsOf).map((d) => [d.id, d.askedOn])).toEqual(
+      [ids["Offener Krabbeltreff 1"] ?? "", ids["Offener Krabbeltreff 2"] ?? ""].sort().map((id) => [id, undefined]),
+    );
+    expect(r.idGate).toEqual([expect.objectContaining({ unit: UNIT_A, outcome: "strittig" })]);
     expect(r.idGate?.[0]?.note).toMatch(/^Nachprüfung/);
+    // Bliebe das Erbe stehen, scheiterte jedes spätere `gleich` daran (Arch-Review M2)
+    expect(rawUnit(dirsOf)?.events.some((e) => e.keepIds)).toBe(false);
+    const [one, two] = [ids["Offener Krabbeltreff 1"] ?? "", ids["Offener Krabbeltreff 2"] ?? ""];
+    const second = fakeJudge((input) => ({
+      kind: "ok",
+      verdicts: input.lost.map((l): Verdict => {
+        const start = input.fresh[0]?.starts[0] ?? "";
+        return l.id === one
+          ? { id: l.id, kind: "gleich", index: 0, start }
+          : { id: l.id, kind: "entfallen", reason: "aufgegangen" };
+      }),
+    }));
+    await gateNight(dirsOf, { judge: second.judge, quiet: true, events: () => fresh, extra: later });
+    expect(second.seen).toHaveLength(1);
+    expect(idsByTitle(dirsOf)["Spielgruppe Zwerge"]).toBe(one);
+    expect(Object.values(idsByTitle(dirsOf))).not.toContain(two);
+    expect(disputedOf(dirsOf)).toEqual([]);
   });
 
   it("Einzeltermine: je Termin ein Angebot, je Termin ein Urteil gleich@Beginn, jede ID bleibt", async () => {
@@ -1685,40 +2103,55 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
     return { dirsOf, ids, r, j };
   }
 
-  it("crossUnit und eigener Verlust derselben Einheit: ein Eintrag, alle Verluste in held.lost, kein Richter", async () => {
+  it("crossUnit und eigener Verlust an derselben Lesung: Der eigene geht vor den Richter, der andere wird strittig", async () => {
     const { dirsOf, ids, r, j } = await crossNight(renamed);
-    expect(j.seen).toEqual([]);
-    expect(r.idGate?.map((e) => [e.unit, e.outcome, e.held])).toEqual([[UNIT_B, "gehalten", "unklar"]]);
-    expect(r.idGate?.[0]?.ids.map((x) => x.id).sort()).toEqual(Object.values(ids).sort());
-    const held = rawUnit(dirsOf, UNIT_B);
-    expect([...(held?.held?.lost ?? [])].sort()).toEqual(Object.values(ids).sort());
-    // gehalten ist das Ergebnis der neuen Fassung, ohne Erbe
-    expect(held?.held?.events.map((e) => e.title)).toEqual([...renamed.map((e) => e.title), "Kinderwagen-Runde"]);
-    expect(held?.held?.events.some((e) => e.keepIds)).toBe(false);
-    expect(held?.events.map((e) => e.title)).toEqual(treffs.map((e) => e.title));
+    expect(j.seen.map((x) => [x.unit, x.lost.length])).toEqual([[UNIT_B, 3]]);
+    expect(rawUnit(dirsOf, UNIT_B)?.held).toBeUndefined();
     const now = idsByTitle(dirsOf);
-    expect(now["Sanfte Berührung für Babys"]).toBe(ids["Babymassage"]);
-    for (const t of treffs) expect(now[t.title]).toBe(ids[t.title]);
+    expectInherited(dirsOf, ids);
+    // Die alte Babymassage steht neben beiden, die ihre ID nicht bekommen konnten
+    expect(now["Babymassage"]).toBe(ids["Babymassage"]);
+    expect(now["Sanfte Berührung für Babys"]).toBeDefined();
+    expect(now["Kinderwagen-Runde"]).toBeDefined();
+    // Gefragt wird mit der Seite, von der sie stammt
+    expect(disputedOf(dirsOf).map((d) => [d.id, d.unit, d.askedOn])).toEqual([[ids["Babymassage"], UNIT_A, undefined]]);
+    expect(r.idGate?.map((e) => [e.unit, e.outcome]).sort()).toEqual(
+      [
+        [UNIT_A, "strittig"],
+        [UNIT_B, "uebernommen"],
+      ].sort(),
+    );
   });
 
-  it("Verlust mit Ursprung in einer nicht gated Einheit: die gated Einheit wird ohne Richter gehalten (crossUnit), ID bleibt", async () => {
+  it("Verlust mit Ursprung in einer nicht gated Einheit: heute strittig ohne Urteil, in der nächsten Nacht entscheidet der Richter", async () => {
     const { dirsOf, ids, r, j } = await crossNight(treffs);
     expect(j.seen).toEqual([]);
-    expect(rawUnit(dirsOf, UNIT_B)?.held).toMatchObject({ reason: "unklar", lost: [ids["Babymassage"]] });
-    expect(rawUnit(dirsOf, UNIT_A)?.held).toBeUndefined();
-    expect(rawUnit(dirsOf, UNIT_A)?.events.map((e) => e.title)).toEqual(["Sanfte Berührung für Babys"]);
+    expect([rawUnit(dirsOf, UNIT_A)?.held, rawUnit(dirsOf, UNIT_B)?.held]).toEqual([undefined, undefined]);
     expect(r.idGate).toEqual([
       expect.objectContaining({
-        unit: UNIT_B,
-        outcome: "gehalten",
-        held: "unklar",
+        unit: UNIT_A,
+        outcome: "strittig",
         note: expect.stringMatching(/^Verlust über eine andere Einheit/),
       }),
     ]);
+    expect(idsByTitle(dirsOf)).toMatchObject(ids);
+    const j2 = fakeJudge((input) => {
+      const start = input.fresh[0]?.starts[0] ?? "";
+      return { kind: "ok", verdicts: input.lost.map(({ id }) => ({ id, kind: "gleich", index: 0, start })) };
+    });
+    await gateNight(dirsOf, {
+      judge: j2.judge,
+      quiet: true,
+      keyParts: KEY_PARTS,
+      text: (url) => `Programm ${url} geändert`,
+      extra: later,
+    });
+    expect(j2.seen.map((x) => [x.unit, x.lost.map((l) => l.id)])).toEqual([[UNIT_A, [ids["Babymassage"]]]]);
     const now = idsByTitle(dirsOf);
     expect(now["Sanfte Berührung für Babys"]).toBe(ids["Babymassage"]);
+    expect(now["Babymassage"]).toBeUndefined();
+    expect(now["Kinderwagen-Runde"]).toBeDefined();
     for (const t of treffs) expect(now[t.title]).toBe(ids[t.title]);
-    expect(now["Kinderwagen-Runde"]).toBeUndefined();
   });
 
   it("Stand (b) scheitert an einem Datenfehler eines nicht gated Anbieters: gated Einheiten gehalten (grenze), offers.json bleibt", async () => {
@@ -1783,12 +2216,11 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
   it("Fehler im Gate selbst (Ausnahme beim Hinnehmen): alle gated Einheiten grenze, der Lauf baut, IDs bleiben", async () => {
     const { dirsOf, ids } = await baseline(true);
     const events = (u: string) => (u === UNIT_B ? [massageNeu] : renamed);
-    await gateNight(dirsOf, { judge: fakeJudge(all("unklar")).judge, events });
+    await gateNight(dirsOf, { judge: fakeJudge(BROKEN).judge, events });
     expect([rawUnit(dirsOf, UNIT_A)?.held?.reason, rawUnit(dirsOf, UNIT_B)?.held?.reason]).toEqual([
-      "unklar",
-      "unklar",
+      "grenze",
+      "grenze",
     ]);
-    // `accepted` fragt erst `refreshProvider` je gehaltener Einheit (2×), dann das Gate: dort wirft es
     let asked = 0;
     const j = fakeJudge(sameByNumber);
     const { r } = await gateNight(dirsOf, {
@@ -1798,12 +2230,11 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
       extra: {
         accepted: () => {
           asked++;
-          if (asked > 2) throw new Error("Hinnehmen kaputt");
-          return { grund: "geprüft" };
+          throw new Error("Hinnehmen kaputt");
         },
       },
     });
-    expect(asked).toBe(3);
+    expect(asked).toBe(1);
     expect(j.seen).toEqual([]);
     expect(r.build.errors).toEqual([]);
     expect(r.build.written).toBeDefined();
@@ -1852,9 +2283,9 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
     const rawDir = join(dirsOf.dataDir, "raw");
     const before = readRaw(rawDir, PROVIDER);
     const beforeA = rawUnit(dirsOf, UNIT_A);
-    // Richter unklar → Halten wirft → Fehlerpfad hält alle → wirft wieder → revertAll (Einträge nach Einheit sortiert)
+    // Richter fällt aus → Halten wirft → Fehlerpfad hält alle → wirft wieder → revertAll (Einträge nach Einheit sortiert)
     holdHook.fail = true;
-    const j = fakeJudge(all("unklar"));
+    const j = fakeJudge(BROKEN);
     const { r, seen } = await gateNight(dirsOf, {
       judge: j.judge,
       events: (u) => (u === UNIT_B ? [massage] : renamed),
@@ -1977,11 +2408,11 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
     expect(Object.keys(idsByTitle(dirsOf)).sort()).toEqual(renamed.map((e) => e.title).sort());
   });
 
-  it("ein Richter ohne Urteil zu einer verlorenen ID übernimmt nicht (fehlendes Urteil = unklar)", async () => {
+  it("ein Richter ohne Urteil zu einer verlorenen ID: strittig, und zur Frist zählt es nicht", async () => {
     const { dirsOf, ids } = await baseline();
     const { r } = await gateNight(dirsOf, { judge: fakeJudge(() => ({ kind: "ok", verdicts: [] })).judge });
-    expect(idsByTitle(dirsOf)).toEqual(ids);
-    expect(rawUnit(dirsOf)?.held?.reason).toBe("unklar");
+    expectBoth(dirsOf, ids, renamed);
+    expect(disputedOf(dirsOf).map((d) => d.askedOn)).toEqual([undefined, undefined, undefined]);
     expect(r.idGate?.[0]?.ids.every((x) => x.kind === "unklar" && x.reason === "kein Urteil")).toBe(true);
   });
 
@@ -1998,7 +2429,7 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
     for (const t of treffs) expect(now[t.title]).toBe(ids[t.title]);
     expect(rawUnit(dirsOf, UNIT_B)?.held).toBeUndefined();
     expect(rawUnit(dirsOf, UNIT_B)?.events.map((e) => e.title)).toEqual(["Babymassage"]);
-    expect(rawUnit(dirsOf, UNIT_A)?.held?.reason).toBe("unklar");
+    expect(disputedOf(dirsOf).map((d) => d.id)).toEqual(Object.values(ids).sort());
     expect(r.idGate?.map((e) => e.unit)).toEqual([UNIT_A]);
   });
 
@@ -2015,12 +2446,12 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
     expect(rawUnit(dirsOf, UNIT_A, join(dirsOf.runDir, "raw"))?.events.every((e) => e.keepIds)).toBe(true);
   });
 
-  it("Trockenlauf mit unklar: Overlay hält die Einheit, IDs im Trockenergebnis bleiben", async () => {
+  it("Trockenlauf mit unklar: Die Streitfälle stehen im Overlay, IDs im Trockenergebnis bleiben", async () => {
     const { dirsOf, ids } = await baseline();
     await gateNight(dirsOf, { judge: fakeJudge(all("unklar")).judge, extra: { dryRun: true } });
-    expect(idsByTitle(dirsOf, join(dirsOf.runDir, "offers.json"))).toEqual(ids);
-    expect(rawUnit(dirsOf, UNIT_A, join(dirsOf.runDir, "raw"))?.held?.reason).toBe("unklar");
-    expect(rawUnit(dirsOf)?.held).toBeUndefined();
+    expectBoth(dirsOf, ids, renamed, join(dirsOf.runDir, "offers.json"));
+    expect(disputedOf(dirsOf, join(dirsOf.runDir, "raw"))).toHaveLength(3);
+    expect(disputedOf(dirsOf)).toEqual([]);
   });
 
   it("erste Nacht nach der Umstellung: Vorstand ohne Lesung → ganze Seite gelesen und gerichtet (Plan 0071, E13)", async () => {
@@ -2046,7 +2477,7 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
     const j = fakeJudge(all("unklar"));
     await gateNight(dirsOf, { judge: j.judge, quiet: true, keyParts: KEY_PARTS, text: (url) => `Programm ${url} neu` });
     expect(j.seen).toHaveLength(1);
-    expect(idsByTitle(dirsOf)).toEqual(ids);
+    expectBoth(dirsOf, ids, renamed);
   });
 
   it("gleiche Fassung, Seite geändert: kein Gate, Verluste wie bisher erlaubt (ADR 0022)", async () => {
