@@ -383,9 +383,9 @@ Neues ADR (Aufnahme von Anbietern ohne Mensch; ändert ADR 0033 und ADR 0051, Pu
 
 Was danach noch auf einen Menschen wartet, bekommt je ein Kapitel mit Review:
 
-Abgestimmt am 2026-12-31 mit zwei parallelen Sessions; die Zeilen bleiben hier, bis der Nutzer den jeweiligen Plan freigibt:
+Abgestimmt am 2026-12-31 mit zwei parallelen Sessions; so ist die Handarbeit verteilt:
 
-- **ID-Gate** (erste Zeile): übernimmt Plan 0100 (Lücken bei Preis, Alter und Plätzen; im Entwurf). Er sucht auch Seiten mit fehlenden Angaben zu bekannten Angeboten. Terminseiten und der Ersatz für tote Seiten bleiben hier.
+- **ID-Gate** (erste Zeile): geht an Plan 0100, Etappe 4 (am 2026-12-31 freigegeben, mit Frist für strittige Angebote), und wird hier nicht mehr bearbeitet. Plan 0100 sucht auch Seiten mit fehlenden Angaben zu bekannten Angeboten. Terminseiten und der Ersatz für tote Seiten bleiben hier.
 - **Pflege der übrigen Netze:** umgesetzt mit Plan 0101, je Netz ein Tag (Mi bis Sa). Im Monatslauf angepasst: Er lässt der Pflege an allen vier Tagen den Vortritt; weil vom 1. bis 5. dann manchmal nur ein Tag frei wäre, reicht sein Fenster jetzt bis zum 7. (immer drei Tage ohne Pflege).
 
 | heute von Hand | soll |
