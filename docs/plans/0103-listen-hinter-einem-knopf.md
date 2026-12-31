@@ -1,0 +1,175 @@
+# Plan 0103 – Listen weiterlesen, auch hinter einem Knopf
+
+Status: Review eingearbeitet
+Datum: 2026-12-31
+
+## Anlass
+
+Vorgaben des Nutzers:
+
+- „Es ist ganz wichtig, dass keine Kurse fehlen in der App.“ (Plan 0097)
+- Harte Grenzen beim Abruf „sollen alle gestrichen werden“. (ADR 0063)
+
+Beim Schattenlauf zu Plan 0102, Stufe 2, meldete der Bericht für 13 Seiten in drei Netzen: „Es gibt weitere Seiten, der Code findet sie nicht“. Der Hinweis ist alt (Plan 0073, ADR 0050, Konsequenzen), nachgesehen hatte niemand.
+
+## Befund
+
+`nextPage` (`scripts/pipeline/lib/next-page.ts`) folgt nur Links mit einer Adresse, die es als Seite derselben Liste erkennt, und nur auf Seiten ohne Browser. Viele Listen laden ihren Rest per Skript: ein Knopf „Weitere Termine laden“ oder Seitenzahlen ohne `href`. Der Lauf liest dann nur die erste Seite.
+
+Durchgeklickt am 2026-12-31 mit Chromium und dem User-Agent der Pipeline:
+
+| Seite | Wie es weitergeht | Was fehlt |
+|---|---|---|
+| `stephanie-wordtmann-babyfit`, `/babyfit/` | Seitenzahlen 1–3 ohne `href` | 28 von 48 Kursen für Babys von 4 bis 18 Monaten |
+| `die-agb-duesseldorf`, `/termine/` | Knopf „Weitere Termine laden“, 4 Klicks | „griffbereitMINI“ (Babys im 1. Lebensjahr): bei uns bis 1.3., dort bis 20.12. |
+| `ev-kg-linksrheinisch`, Kalender von ChurchDesk | **Link** um den Knopf „Nächste Seite“, 35 Seiten, **keine Warnung** | alles nach dem 12.1.: beide Eltern-Kind-Gruppen bis 30.12.2027 |
+| `kunsthalle-nuernberg` | Knopf „Weitere Veranstaltungen“, 3 Klicks, **keine Warnung** | heute nur Führungen für Erwachsene, das nächste „Baby an Bord“ stünde dahinter |
+| `nachbarschaftshaus-gostenhof`, Veranstaltungen | Knopf „Eine Seite weiter springen“ | neun Termine bis Dezember (stehen auch in der Datenbank der Stadt) |
+| `evangelische-freie-gemeinde-oldenburg` | Knopf „Weitere Termine anzeigen“ | sechs Termine der Krabbelgruppe bis 18.3. |
+| `stadtteiltreff-kreyenbrueck-gemeinwesenarbeit`, zwei Kalender der Stadt Oldenburg | Knopf „Weitere Inhalte laden“, 33 Klicks | 434 Zeilen, keine davon trifft `isRelevant` |
+
+ChurchDesk blättert über gewöhnliche Links: von `/de/w/2882/event/cqPrvETt-1-j/1/1369738` nach `/w/2882/event/cqPrvETt-1-j/2/1369738/-/-/-/-/-/or/list?frameId=&excludeId=`. `isSameList` lehnt sie ab, weil `/de/` fehlt und die Seitenzahl im Pfad wechselt. Ohne Browser kommen alle 35 Seiten (gemessen). Auf der letzten ist der Knopf im Link `disabled`.
+
+Falscher Alarm ist die Warnung bei fünf Seiten:
+
+- `ev-friedens-kg-duesseldorf`, `ev-kg-linksrheinisch` (Gottesdienste) und `familienzentrum-rosengarten-mit-familiencafe`: „Mehr anzeigen“ steht unsichtbar im Cookie-Fenster.
+- `olantis-…`, zwei Seiten: „20, 40, 60“ ist die Zahl der Einträge je Seite.
+
+`musication-musikgarten` („Vor“ führt zum nächsten Blogbeitrag) und `staatstheater-nuernberg-familie` (Pfeil einer Bildleiste, `javascript:`) haben keine Liste dahinter.
+
+Umfrage am selben Tag über die 280 Terminseiten vom Typ `html` (38 davon mit `render: browser`): Knöpfe und Links ohne Adresse, deren Beschriftung nach „weiter“, „mehr“ oder einer Seitenzahl klingt, setzen außer den genannten keine Liste fort. Auf den Seiten mit `render: browser` steht heute kein Blätterlink; käme einer dazu, folgte der Lauf ihm nicht (`fetchTask`, `linked`). `robots.txt` erlaubt die Adressen, die die Knöpfe bei Babyfit, AGB, Stadt Nürnberg und Stadt Oldenburg abrufen.
+
+## Entscheidungen
+
+Zwei Stufen, jede für sich auslieferbar: **Stufe 1** folgt mehr Links (E1), **Stufe 2** drückt Knöpfe (E2 bis E7, E9).
+
+**E1 – Zuerst Links, ohne Browser (Stufe 1).** `nextPage` erkennt mehr:
+
+- Beschriftungen von Elementen im Link zählen mit (`aria-label`, `title`, `alt`), wenn der Link selbst keinen Text hat. „Eine Seite weiter springen“ gilt wie „Nächste Seite“.
+- Steht in der Beschriftung `number + 1` (in einer Blätterleiste) oder „Nächste Seite“, darf sich im Pfad die Seitenzahl ändern. `isNextInList(url, first, number)`: Genau ein Abschnitt heißt auf der ersten Seite `k` und im Link `k + number`; setzt man ihn auf `k` zurück, muss `isSameList` gelten. Ein Sprachkürzel am Anfang (`/de/`) darf in einer der beiden Adressen fehlen. Ein Pfeil allein genügt dafür nicht.
+- Dieselbe Funktion prüft in `followList`, ob eine Weiterleitung noch auf der Liste ist.
+- Ein Link, der selbst oder dessen Knopf darin `disabled` oder `aria-disabled="true"` ist, führt nirgends hin.
+- `nextPage` gilt auch für Seiten aus dem Browser. Ihre Folgeseiten lädt ebenfalls der Browser (`render`), auch wenn die erste erst ohne ihn leer war (`list.inBrowser`).
+- `hasPager` zählt in der Leiste nur noch `number + 1` statt jeder größeren Zahl; das nimmt den falschen Alarm bei „20, 40, 60“ weg. „Nächste Seite“ und „Weitere Termine“ (Veranstaltungen, Kurse, Events, Einträge, Ergebnisse, Inhalte) ohne Zusatz zählen auch außerhalb einer Leiste, damit Kunsthalle nicht mehr still endet, aber nicht als gewöhnlicher Link auf ein anderes Dokument.
+
+Bleibt ein Blätterlink oder Knopf übrig, dem der Lauf nicht folgen kann, endet die Liste mit `ohne-weg`, nie mit `ende`.
+
+**E2 – Wo es keinen Link gibt, drückt der Browser den Knopf (Stufe 2).** Meldet eine Seite `more`, öffnet der Lauf **diese** Seite (`finalUrl`, nicht die erste) in Chromium und drückt, bis nichts mehr kommt. Das gilt für jede Liste, ohne Eintrag im Katalog und ohne Code für eine Website, und ohne Höchstzahl an Klicks (ADR 0063).
+
+- `BrowserSession` (`io/browser.ts`) bekommt `open(url, place, untilMs?)`. Es lädt wie `render`, lässt die Seite offen und gibt `{ page: FetchedPage, turn(o?: { nextBar?: true }): Promise<Turned>, close() }` zurück. `Turned` ist `{ kind: "seite", page }`, `{ kind: "leiste-zu-ende" }`, `{ kind: "fertig", left?: string }`, `{ kind: "gesperrt", reason }` oder `{ kind: "gestoert", reason }`. Welche Seite gerade offen ist, weiß nur `open`.
+- **Der geöffnete Stand zählt.** Zeigt er Einträge, die der bisherige Text nicht nennt (`entriesOf`), ist er selbst der erste Stand, auch wenn danach kein Knopf sichtbar ist. Der Browser zeigt mehr als der einfache Abruf, und das Nachgeladene steht erst dahinter.
+- **Je Leiste ein eigener Durchgang.** `followList` prüft jeden Stand wie eine Folgeseite: leer, Archiv, hinter dem Horizont, nichts Neues. Ein solches Ende beendet nur die Leiste; mit `turn({ nextBar: true })` geht es bei der nächsten weiter, mit neuem Kalender-Gedächtnis. Das Ende der ganzen Liste ist das schwerste aller Leisten: `gestoert`, `gesperrt`, `ohne-weg`, `unklar`, `ende`. Hat der Lauf einmal gedrückt, geht es nur noch im Browser weiter. Die Prüfungen auf bekannte Adressen entfallen, sie ändert sich beim Klicken oft nicht.
+- `withFollowing` (`io/fetch-inputs.ts`) öffnet beim ersten `turn` und schließt im `finally`. `open` und `turn` laufen durch `opts.queue`, `maxPages` gilt auch für Klicks. **Jeder** Stand geht durch `checked`, der geöffnete auch durch `isBlank`: Sperrseite, HTTP-Fehler oder leere Hülle heißen `gestoert`.
+- **Kein Fehler verlässt `withFollowing`.** Alles, was `open` oder `turn` wirft (auch ein gescheiterter Browserstart), wird ein `PageOutcome` mit Fehlerklasse wie in `fetchOutcome`; `close` wirft nie. Aufrufe ohne eigenes Zeitlimit (`evaluate`, `content`, `goBack`) bekommen eines (`PAGE_CALL_MS`, 15 s); läuft es ab, schließt der Lauf zuerst den Kontext, damit der Platz des Hosts frei wird. Das Warten auf den Platz zählt nicht mit.
+
+**E3 – Welcher Knopf (Stufe 2).** Vor jedem Auslesen setzt der Browser an jedes sichtbare `a, button, [role=button]` ein Attribut `data-zp` mit laufender Nummer. `turnTargets({ html, finalUrl, first })` in `lib/next-page.ts` ist rein und nennt daraus alle Stellen, die in Frage kommen, mit `ref` (der Nummer), `kind` und `bar`:
+
+1. `zahl`: in einer Blätterleiste (`PAGER`) eine Seitenzahl, mit `page`,
+2. `weiter`: „Nächste Seite“, „Eine Seite weiter springen“, oder in einer Blätterleiste ein Pfeil,
+3. `mehr`: die Beschriftungen zum Nachladen aus E1.
+
+- `bar` kennzeichnet die Leiste: Art und Klassen der Elternkette bis zur Leiste, bei `mehr` die Klassen des Knopfs und seines Elternteils samt laufender Nummer unter gleichen. Zwei Listen auf einer Seite haben so getrennte Zähler.
+- **Gleiche Knöpfe je Eintrag** („Mehr anzeigen“ auf 40 Karten) sind je eine eigene Leiste derselben Gruppe. Bringen zwei hintereinander keine neue Zeile mit Tag oder Uhrzeit, ist die Gruppe fertig, wie zwei Seiten ohne Neues eine Liste beenden.
+- Ein `a` mit Adresse kommt nur in Frage, wenn `nextPage` ihm folgen würde. Was es ablehnt, gehört nicht zur Liste (`musication-musikgarten`).
+- Nicht in Frage kommt: Unsichtbares (ohne `data-zp`; damit auch das Cookie-Fenster); `disabled` in allen drei Formen (Attribut, `aria-disabled`, Klasse); ein Knopf, der ein Formular absendet (`type=submit` oder ein `button` ohne `type` in einem `form`), außer in einer Blätterleiste und mit `method=get`.
+- Gedrückt wird im DOM (`element.click()` auf `[data-zp="<ref>"]`), denn ein Cookie-Hinweis darüber finge einen Mausklick ab. Der Lauf stimmt nichts zu und lehnt nichts ab.
+
+**Reihenfolge:** eine Leiste nach der anderen, jede mit eigenem Zähler ab der geöffneten Seite. In der Leiste nimmt er die Zahl `Zähler + 1`, sonst `weiter`, sonst `mehr`. Bleibt der Klick ohne Wirkung oder führt er zu einem Stand, den es schon gab, ist diese Leiste zu Ende. Blieb dabei die Zahl `Zähler + 1` oder ein Link ohne Wirkung, oder brachte kein einziger Klick etwas, endet die Liste `ohne-weg`; ein Pfeil, der auf der letzten Seite stehen bleibt, ist ein gewöhnliches Ende.
+
+Ist kein Knopf sichtbar, bleibt es bei `ohne-weg` mit dem Grund „Knopf nicht sichtbar“: eine Zeile im Bericht wie heute, ohne Meldung an den Wächter. Hatte die Liste gestern mehr Seiten, schützt genau dieses Ende den Bestand 14 Nächte (`nightOf`, `lib/kept.ts`).
+
+**E4 – Wann ein Klick fertig ist und was ein Fehler ist (Stufe 2).** Fertig ist er, wenn die Anfragen vom Klick (`xhr`, `fetch`, Dokument; begonnen nach dem Klick) beantwortet sind und die Textlänge zwei Takte gleich bleibt (`SETTLE_TICK_MS`), spätestens nach `SETTLE_TIMEOUT_MS`. Verglichen wird der Text, den auch das Modell bekäme (`programmeText`).
+
+- Kommt eine neue Zeile mit Tag oder Uhrzeit dazu: ein neuer Stand. Was nebenbei hängt, scheitert oder gesperrt ist, zählt nicht. Der Lauf merkt sich Host und Pfad (Ziffern gleichgesetzt) der beantworteten Anfragen als Quelle der Liste.
+- Kommt keine dazu und ist eine Anfrage vom Klick gesperrt: `gesperrt`; gescheitert (auch HTTP ab 400) oder noch offen: `gestoert`. So gilt weder „Fehler beim Laden“ noch „Lädt …“ als Seite. Kennt er die Quelle schon, zählen dafür nur Anfragen an sie, sonst machte eine Statistik im Hintergrund aus dem letzten Klick eine Störung.
+- Kommt keine dazu, aber anderer Text, und alles ist beantwortet: auch ein Stand; ob er etwas taugt, entscheiden die Prüfungen in `followList`.
+- Führt der Klick auf ein anderes Dokument: Ist es dieselbe Liste (`isNextInList`), zählt es als neuer Stand, sonst ist die Leiste zu Ende; der Lauf geht zurück (`goBack`), und gelingt das nicht, endet er mit dem Gelesenen und `ohne-weg`. Neue Fenster schließt er ungelesen.
+
+**E5 – Regeln anderer gelten auch für den Klick (Stufe 2).** `open` und jeder Klick belegen den Platz des Hosts beim Taktgeber (`withHostSlot`); ein `Crawl-delay` wird damit abgewartet. Zwischen zwei Klicks liegen durch das Abwarten mindestens zwei Sekunden. Reicht die Zeit des Laufs nicht, wirft er `LateError`, die Liste gilt als `gestoert`. Der Kontext von `open` sperrt Service Worker (`serviceWorkers: "block"`), und nach dem Öffnen prüft `context.route` (auch für neue Fenster) jede `xhr`-, `fetch`- und Dokumentanfrage vorher gegen `robots.txt` ihres Hosts (`checkPageUrl`). Gesperrtes bricht er ab, ebenso jede Dokumentanfrage, die kein `GET` ist, denn so sendet ein Skript ein Formular ab. Das Ziel einer Weiterleitung sieht `route` nicht; wo das Dokument landet, prüft `checkLanding` wie bisher. Beim ersten Laden bleibt es wie bisher (Plan 0048, S3).
+
+**E6 – Beim Anhängen kommt nur das Neue dazu (Stufe 2).** Der eine Knopf ersetzt die Seite, der andere hängt an; dann steht in jedem Stand alles davor noch einmal, und 34 Stände hintereinander wären der Text im Quadrat. `addedPart(before, after)` (`lib/next-page.ts`, rein) stellt das fest: Gemeinsamer Anfang und gemeinsames Ende, Zeile für Zeile und wörtlich, decken zusammen den ganzen vorigen Stand. Zeilen, die allein aus einem Zähler („20 von 48 Angeboten“), einer Beschriftung aus E3 („Weitere Termine laden“, „Weniger anzeigen“) oder einem Ladehinweis bestehen, zählen beim Vergleich nicht, denn der Knopf verschwindet am Ende. Dann ist der neue Stand das Stück dazwischen, plus `ENTRY` Zeilen dahinter (wie `ownPart`). In jedem anderen Fall gilt der ganze Stand.
+
+- `before` ist immer der vorige Stand **des Browsers**, beim ersten Klick der geöffnete.
+- Weggelassen wird also nur, was wörtlich in einem Stand steht, der schon im Text ist. Kein gelesener Stand wird verworfen (ADR 0063, Punkt 7), und die erste Seite steht wörtlich da wie bisher.
+- `ended.pages` zählt die Stände. `details` ist die Vereinigung aller Stände. `followed` bekommt je Stand einen Eintrag mit der Adresse, die der Browser danach zeigt. Das Archiv der Rohseiten (`keep`) bekommt jeden Stand mit `art: browser`.
+
+**E7 – Rückweg.** `turnsLists: false` in `FetchInputsOptions` schaltet nur das Drücken ab. `pagesPerList: 1` bleibt der Rückweg für das Blättern über Links; es träfe auch Listen, die heute elf Seiten haben. Abgeschaltet heißt `ohne-weg`; der Bestand dahinter bleibt 14 Nächte.
+
+**E8 – Eingabe-Epoche.** Der Text der betroffenen Seiten wächst, der übrige ändert sich nicht (ADR 0041). Stufe 1 geht mit Plan 0102, Stufe 2, unter deren Epoche 7 auf `main`; dafür liest der Schattenlauf Linksrheinisch neu. Stufe 2 hebt auf 8, nach einem Schattenlauf der betroffenen Anbieter. Neu gelesen wird nur, was dazukommt (ADR 0049, ADR 0050).
+
+**E9 – Echter Browser in der CI (Stufe 2).** Sichtbarkeit, Klick, Abwarten und Sperren lassen sich mit nachgebauten Seiten nicht prüfen. `scripts/pipeline/io/browser-turn.browser.test.ts` läuft mit Chromium gegen einen lokalen HTTP-Server (`node:http`, freier Port), über eine eigene Konfiguration `vitest.browser.config.ts` und `pnpm test:browser`.
+
+- Adressen im eigenen Rechner lehnt `http.ts` ab, und das bleibt so. `BrowserDeps` bekommt deshalb neben `launch` und `slot` auch `resolve` und `check`, ersetzbar nur für Tests; der Start des Browsers bleibt im Test der echte. `vitest.browser.config.ts` übernimmt `vitest.setup.ts` samt gesperrtem `fetch`: Die Tests holen nichts selbst, nur der Browser.
+- `vitest.config.ts` nimmt `*.browser.test.ts` aus.
+- In der CI läuft der Befehl im Job `smoke`, der Chromium schon installiert, auf Branches und auf `main`, mit `if: needs.scope.outputs.data != 'true'`: Daten hält er nicht auf. Er sperrt den Deploy wie jedes Gate; `scripts/lib/ci-workflow.test.ts` hält Schritt und Bedingung fest.
+- Lokal gehört er zu Änderungen an `io/browser*.ts` und steht so in `CLAUDE.md`, „Lokal prüfen“.
+
+**E10 – Doku.** Stufe 1: ADR 0064 „Listen: erst Links, dann Knöpfe“ (ändert ADR 0050, Punkt 2 und die Konsequenz „Wo der Code den Weg nicht findet“, und ADR 0026, „Links werden nie verfolgt“), Verweise in ADR 0050 und 0063 (Punkt 7), `docs/architecture.md` (Listen). Stufe 2: im selben ADR, dass der Lauf erstmals fremde Seiten bedient, mit den Grenzen aus E3 und E5 und der Lücke bei Weiterleitungen; dazu Skill (Befund `liste`), Kopfkommentare in `browser.ts` und `fetch.ts` (`ohne-weg`).
+
+## Nicht hier
+
+- **Der Seitenfinder der Pflege** drückt keine Knöpfe. Er sucht Seiten, nicht Termine; hängt er eine an, blättert der Nachtlauf.
+- **Karussells und Monatskalender ohne eine der Beschriftungen aus E1.** Die Umfrage fand keinen mit Terminen dahinter.
+- **Schatten-DOM und Iframes:** `page.content()` zeigt sie auch heute nicht.
+
+## Dateien
+
+**Stufe 1:** `scripts/pipeline/lib/next-page.ts`, `scripts/pipeline/lib/list-pages.ts`, `scripts/pipeline/lib/fetch.ts` (`list.inBrowser`), `scripts/pipeline/io/fetch-inputs.ts`, Tests daneben, Doku.
+
+**Stufe 2:** dieselben, dazu `scripts/pipeline/io/browser.ts`, neu `scripts/pipeline/io/browser-turn.ts` (offene Seite: markieren, drücken, abwarten, prüfen; die Seite beschreibt es mit einer eigenen schmalen Schnittstelle, Playwright importiert weiter nur `browser.ts`), `scripts/pipeline/lib/normalize.ts` (Epoche 8), `vitest.config.ts`, neu `vitest.browser.config.ts`, `package.json`, `.github/workflows/ci.yml`, `scripts/lib/e2e-map.ts` (`NO_E2E`), `CLAUDE.md`.
+
+## Tests
+
+**Stufe 1**
+
+1. `next-page.test.ts`, `nextPage`: die echten Adressen von ChurchDesk, Seite 1 → 2 → 3 und das Ende mit `disabled`; Beschriftung am Element im Link; Seitenzahl im Pfad nur mit passender Beschriftung, nicht bei einem Pfeil, nicht bei `/kurs/2` neben `/kurs/1` ohne Leiste; die bisherigen Fälle bleiben grün. `hasPager`: „Weitere Veranstaltungen“ als Knopf ja, als Link auf eine andere Seite nein; „20, 40, 60“ nein.
+2. `list-pages.test.ts`: Liste mit wechselnder Zahl im Pfad läuft durch; eine Weiterleitung auf eine andere Seite bleibt „führt woanders hin“.
+3. `fetch-inputs.test.ts`: Folgeseiten einer Browser-Seite kommen aus dem Browser, auch wenn die erste erst nachgeladen wurde; die einer gewöhnlichen nicht.
+
+**Stufe 2**
+
+4. `next-page.test.ts`, `turnTargets`: Art, Zahl und Leiste; zwei Leisten getrennt; gleiche Knöpfe je Karte als eigene Leisten; ohne `data-zp` nichts; `disabled` in allen drei Formen; `a` auf ein anderes Dokument nein, auf die nächste Seite ja; Absende-Knopf mit und ohne `type`, in der Leiste mit `get` und mit `post`.
+5. `next-page.test.ts`, `addedPart`: angehängt, auch mit „40 von 48“ statt „20 von 48“ und mit verschwundenem Knopf; ersetzt; „Miniclub, Kurs Nr. 1, 1–2 Monate, Montag, 9:00 Uhr“ gegen Nr. 2 bleibt ganz; „Kurs 1 von 5“ ist kein Zähler.
+6. `list-pages.test.ts`: drei Seiten per Knopf; Anhängen über vier Stände: **der Text** enthält jeden Kurs genau einmal; die Miniclub-Reihe per Knopf: der Text enthält alle fünf; geöffneter Stand mit mehr Einträgen als der einfache Abruf, mit und ohne sichtbaren Knopf; oben ein endloser Kalender, darunter eine Liste: Beide werden gelesen; Störung und Sperre in der Mitte behalten das Gelesene; `maxPages` zählt Klicks; ohne `turn` wie bisher.
+7. `browser-turn.browser.test.ts` (E9): ersetzen, anhängen, zwei Leisten nacheinander, erster Knopf wirkungslos und zweiter richtig, Knopf unter einem Cookie-Hinweis, unsichtbarer Knopf, 40 Karten mit „Mehr anzeigen“, langsame Antwort, HTTP 500 mit Fehlermeldung im Text, Sperrseite nach dem Klick, gesperrte Adresse der Liste, gesperrte Statistik neben erfolgreicher Liste, dauerndes Nachfragen im Hintergrund, Leiste, die im Kreis läuft, Link, der erst nach dem Klick erscheint, Sprung auf ein fremdes Dokument, neues Fenster, Seite, die nie antwortet, Absende-Knopf wird nie gedrückt und `javascript:`-Absenden abgebrochen (der Server zählt POST).
+8. `fetch-inputs.test.ts` mit eingesetzter Sitzung (`opts.session`, nur für Tests): `more` öffnet genau einmal, die Seite, auf der es steht; schließt auch bei einem Fehler; ein gescheiterter Browserstart lässt die übrigen Anbieter unberührt; Sperrseite beim Öffnen ist `gestoert`; `turnsLists: false` und Beilagen öffnen nie; `queue` bekommt `open` und `turn`.
+9. `kept.test.ts`: gestern fünf Stände, heute „Knopf nicht sichtbar“: Der Bestand bleibt 14 Nächte.
+
+Je Stufe jede Schutzregel einmal ausgebaut: Ein Test wird rot. E2E: Stufe 1 löst keine aus; Stufe 2 ändert `package.json` und `.github/`, also `pnpm e2e:local --affected`.
+
+## Prüfung
+
+- **Beide Fassungen auf dieselben gespeicherten Seiten** aller Anbieter anwenden (zwei Abrufe liefern nie zeichengleiche Texte, manche Website sortiert jedes Mal neu): Eine andere nächste Seite oder eine andere Warnung gibt es nur bei den im Befund genannten.
+- **Stufe 1:** ChurchDesk 35 Seiten bis 30.12.2027; Olantis ohne Zeile im Bericht. Schattenlauf Linksrheinisch: Die Eltern-Kind-Gruppen reichen bis Dezember, keine ID mit künftigem Termin geht verloren.
+- **Stufe 2:** Babyfit 48 Kurse; AGB bis 20.12.2027; Kunsthalle 4 Stände; Gostenhof bis 1.12.2027; EFG bis 18.3.2027; Oldenburg zweimal bis zum letzten Eintrag. Schattenlauf der betroffenen Anbieter: keine verlorene ID, Babyfit bekommt die fehlenden Kurse (ohne Wiefelstede, siehe `hint` im Katalog), „griffbereitMINI“ reicht bis Dezember. Dauer des Abrufs vorher und nachher; erwartet sind einige Minuten mehr, nebenläufig zu den übrigen Hosts.
+
+## Schritte
+
+1. Stufe 1 mit Tests 1 bis 3, Prüfung, `pnpm verify`, mit Plan 0102, Stufe 2, nach `main`.
+2. Stufe 2: E3 und E6 rein mit Tests 4, 5, 6 und 9, dann E2, E4, E5 mit Tests 7 und 8, E9.
+3. Prüfung, `pnpm verify`, `pnpm test:browser`, `pnpm e2e:local --affected`, `/arch-review`, Schattenlauf, nach `main`; nach dem nächsten Nachtlauf Babyfit, AGB und Linksrheinisch in der App prüfen.
+
+## Risiken
+
+- **Ein Klick löst etwas aus.** Gedrückt wird nur, was wie eine Blätterleiste oder „Weitere … laden“ beschriftet ist, nie ein Knopf, der ein Formular absendet (Ausnahme: Blätterleiste mit `get`).
+- **Mehr Anfragen:** bei ChurchDesk 34, bei der Stadt Oldenburg zweimal 33 je Nacht, sonst unter 10. Alle nacheinander.
+- **Rückweg:** `turnsLists: false`, nie ein Revert (ADR 0050).
+
+## Review 1 (2026-12-31) – Verdict: Überarbeiten
+
+**Übernommen:** beide Blocker, alle Majors, alle Minors.
+
+- **B1** (Links mit Adresse galten nie als Weg, ChurchDesk und Browser-Seiten endeten still): E1, nachgemessen an 35 Seiten.
+- **B2** (`isCoveredBy` hätte echte Seiten verworfen): ersetzt durch E6. Weggelassen wird nur, was wörtlich im vorigen Stand steht.
+- **M1** Fehler aus dem Browser brechen die Nacht nicht ab, Gesamtfrist (E2). **M2** kein sichtbarer Knopf ist kein Ende (E3). **M3** eigener Schalter (E7). **M4** mehrere Kandidaten, Zähler je Leiste (E3). **M5** nur Anfragen vom Klick und an die Quelle zählen (E4). **M6** Tests mit Chromium als Gate (E9).
+- **Minor 1–10:** keine Nummer nach außen, geöffnet wird die Seite mit dem Knopf, kein Vergleich der Adressen, Formular-Regel, Abstand richtig beschrieben, `queue` und `maxPages`, Archiv, Detail-Links und `followed` bestimmt, Markierung `data-zp`, eigenes ADR, Dateiliste und messbare Ziele.
+- **Scope** (E1 vorab ausliefern): seit Review 2 eine eigene Stufe.
+
+## Review 2 (2026-12-31) – Verdict: Überarbeiten
+
+**Übernommen:** der Blocker, alle Majors, alle Minors und die Teilung in zwei Stufen.
+
+- **B1** (der Browser-Test erreichte den lokalen Server nicht): `resolve` und `check` ersetzbar, die Sperre interner Adressen bleibt (E9).
+- **M1** der geöffnete Stand zählt (E2, E6). **M2** keine Gesamtfrist, nur Zeitlimits für Aufrufe ohne eigenes (E2). **M3** Fehlermeldung und Ladehinweis sind kein Stand (E4). **M4** ein Ende gilt nur für die Leiste (E2). **M5** Links zählen auch nach dem Klick, Übriggebliebenes heißt `ohne-weg` (E3). **M6** Beschriftungen zählen beim Vergleich nicht (E6). **M7** `context.route`, keine Service Worker, kein Absenden (E5).
+- **M8** (Knopf je Eintrag) anders gelöst als vorgeschlagen: Nur einmalige Knöpfe zuzulassen, verlöre zwei gleich gebaute Listen auf einer Seite. Stattdessen endet eine Gruppe gleicher Knöpfe nach zwei ohne neuen Termin (E3).
+- **Minor 1–6:** schmale Schnittstelle statt Playwright-Typen, E2E-Pflicht, Bedingung in der CI, `hasPager` mit Adresse, eine gemeinsame Pfadregel, Vergleich an gespeicherten Seiten.
