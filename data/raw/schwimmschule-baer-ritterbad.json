@@ -67,7 +67,7 @@
    "inputHash": "55773fcda032693d60fc2202b7f77c38cd05157d55baa942bcc432de438db336",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T09:33:27+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-31T09:33:27+01:00",
    "read": {
     "whole": "2026-12-30T07:46:24+01:00",
@@ -90,14 +90,5 @@
    }
   }
  },
- "places": [
-  {
-   "id": "schwimmschule-baer-ritterbad-ort-unklar",
-   "name": "Ort beim Anbieter nachsehen",
-   "since": "2026-12-30",
-   "reason": "unklar",
-   "lastTry": "2026-12-30"
-  }
- ],
  "unclearIssued": 1
 }
