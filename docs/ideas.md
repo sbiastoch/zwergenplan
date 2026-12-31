@@ -41,7 +41,6 @@ Bewusst zurückgestellt. Wer eine davon angeht, schreibt zuerst einen Plan (`doc
   - **Kursnummer als Identität:** 253 von 489 Düsseldorfer Angeboten tragen genau eine. Sie überstünde auch einen neuen Titel.
 - **Englische Oberfläche**: Die Texte liegen zentral, damit das billig wird.
 - **Straßen für die Autozeit erneuern** (Plan 0096, E18): Workflow je Quartal nach dem Muster von `fahrplan.yml`. Heute startet `pnpm pipeline strassen` ein Mensch. Overpass antwortet manchmal stundenlang mit 503 oder 504, der Lauf muss also ohne Ergebnis enden dürfen.
-- **Autozeiten mit der Wirklichkeit vergleichen** (Plan 0096, Schritt 7; nur der Nutzer): 40 Strecken stehen im Plan unter „Vergleichsliste“, an einem Dienstag um 9 Uhr außerhalb der Ferien. Liegt die mittlere absolute Abweichung über 5 Min., Tempo oder Ampelzuschlag in `scripts/transit/streets.ts` anpassen.
 - **Autozeit genauer** (Plan 0096, Nicht-Ziele): Abbiegeverbote, Tageszeit, Parken je Gegend statt pauschal 5 Min.; dazu das Fahrrad als weiteres Verkehrsmittel.
 - **Live-Routing-APIs** für echte Wegzeiten. Vorrang hat die statische Wegzeit-Tabelle aus VGN-GTFS (ADR 0005, ADR 0011).
 - **Echtzeit der Öffis** (GTFS-Realtime: Verspätungen, Baustellen-Umleitungen), Tarife, Barrierefreiheit (Aufzüge), Kinderwagen-Plätze (Plan 0009, Nicht-Ziele).
@@ -187,6 +186,7 @@ Bewusst zurückgestellt. Wer eine davon angeht, schreibt zuerst einen Plan (`doc
 
 Restpunkte archivierter Pläne (Plan 0027, Etappe 6, Nutzerentscheid 3). Die Einzelheiten stehen jeweils im genannten Abschnitt des Plans in `docs/plans/archiv/`. Die meisten Punkte sind Prüfungen am echten Gerät, die nur der Nutzer machen kann.
 
+- **Aus Plan 0096 (Wegzeit mit dem Auto), Schritt 7, nur der Nutzer:** Autozeiten mit der Wirklichkeit vergleichen. 40 Strecken stehen im Plan unter „Vergleichsliste“, an einem Dienstag um 9 Uhr außerhalb der Ferien. Liegt die mittlere absolute Abweichung über 5 Min., Tempo oder Ampelzuschlag in `scripts/transit/streets.ts` anpassen.
 - **Aus Plan 0048 (Seite als Einheit), vor einer Änderung im Eval zu messen:**
   - **Kontext für `kandidaten`:** Die Einheit der Sammelkalender sieht die Texte der eigenen Seiten nicht und nimmt so Angebote auf, die eine Seite wegen des Alters ausschließt (`ev-fischbach`). Denkbar: Kandidaten, deren Quelle zugleich eine eigene Seite ist, nur aus der Seite nehmen.
   - **Zwillinge gleicher Bauart** (`stadtteilhaus-fisch`): Sammelfassung und Einzelgruppen auch bei gleichem Format zusammenlegen, wenn die Termine der einen ganz in der anderen liegen. Es dürfen keine echten Parallelgruppen verloren gehen.
@@ -194,6 +194,8 @@ Restpunkte archivierter Pläne (Plan 0027, Etappe 6, Nutzerentscheid 3). Die Ein
 - **Anmeldung und Kosten nur auf der Detailseite des Kirchenkalenders** (Güte vom 2026-12-30, `vq5l6lmq`, Eibach): `evangelische-termine.de` nennt sie auf der Seite des Termins, der Leser sieht nur die Liste. Ein `detail` für den Kalender holte sehr viele Seiten.
 - **Anschrift nicht auf der Kursseite** (Güte vom 2026-12-30, `vl02bo51`, Happy Bellies): Die Seite, die der Lauf liest, nennt keine. Nachsehen, wo sie sonst steht, und den Ort im Katalog ergänzen.
 - **Berichtigte Kurse gelten einmal als „neu“** (Plan 0095, Nicht-Ziel; Plan 0074, E7): Ändert eine genauere Lesung die Termine, melden zehn von 263 Angeboten bei ASG und efa „neu“, obwohl ihre ID bleibt.
+- **Einzeltermine verlinken ihre Kursseite nicht** (Plan 0095, Abnahme): Die Zuordnung über die Kursnummer gilt nur für Kurse. Beim ASG stehen deshalb rund 20 Workshops ohne Preis da, obwohl ihre Seite einen nennt.
+- **Offene Einwände bleiben liegen** (Plan 0095, Abnahme): Beantwortet das Modell eine Rückfrage nicht, fragt erst eine Änderung der Seite oder `neu_lesen` wieder. Am 2026-12-30 betraf das beim ASG vier Kurse (`2702622016`, `-017`, `-018`, `-020`).
 - **Kartenformen je Stadt nachladen** (Plan 0093, E1): Jede Stadt macht `zahlen/` rund 1,6 kB größer (gepackt 35 von 48 kB). Ab etwa sieben weiteren Städten nur die gewählte Form laden.
 - **efa Düsseldorf, zwei Kurse fälschlich „ohne Anmeldung“** (Lauf 52745373606 vom 2026-12-30, `7986rmro`, `1bveed5r`): Der Knopf sagt `nicht-buchbar`, das Modell schließt daraus, dass keine Anmeldung nötig ist. Der Platzstatus stimmt („unbekannt“). Denkbar: `availability.how` der efa berichtigen (die Liste hat keine Ampel, sondern Warenkorb-Knöpfe) und dort sagen, dass „nicht buchbar“ nichts über die Anmeldung aussagt.
 - **Zwei Fälle nach dem unklaren Ort** (Plan 0086, „Noch offen“):
@@ -209,7 +211,10 @@ Restpunkte archivierter Pläne (Plan 0027, Etappe 6, Nutzerentscheid 3). Die Ein
   - Werner-Alfred-Bad (Babyschwimmen ab 5 Monaten): Zeiten nur im eingebetteten Buchungssystem auf `werneralfredbad.de/kursbuchungen/`, im Abruf leer.
   - Hochschulsport Potsdam mit FamFIT (Babyschwimmen, Kleinkinderturnen): `buchung.hochschulsport-potsdam.de` antwortet GitHub nicht (Probeläufe 52779925598 und 52807694019, 2026-12-30; der zweite nennt eine Zeitüberschreitung beim Verbindungsaufbau) und lud am selben Tag auch in einem gewöhnlichen Browser nicht. Laut Website sind die Buchungsseiten bis 03.01.2027 von außen nur teilweise erreichbar; danach erneut versuchen, der fertige Eintrag steht in Commit 39b56adc.
   - Babyzeit Potsdam: Website nicht erreichbar; die Suchmaschine zeigt eine Startseite, nach der die Kurse bis Juli 2021 pausieren. Vermutlich nicht mehr aktiv.
-- **Gehaltene Listen nach dem Lesen aller Kursseiten** (Plan 0087, „Schattenlauf“): Im Trockenlauf hielt das ID-Gate die DRK-Kategorie 130 (alte Dublette) und die Kaiserswerther Familienakademie (Beratungstermine werden zu einer Monatsreihe). Nennt sie nach dem Düsseldorfer Nachtlauf auch das Wächter-Issue, entscheidet der Nutzer über einen Eintrag in `data/id-hinnehmen.yaml`.
+- **Gehaltene Listen in Düsseldorf** (Pläne 0087 und 0095, Stand 2026-12-30; der Nutzer entscheidet über einen Eintrag in `data/id-hinnehmen.yaml`):
+  - DRK, Kategorie 130: `t0zzfowg` nennt nur noch einmal den ersten Termin eines Kurses, der im Bestand bleibt.
+  - ASG, Eltern-Kind-Musik: zehn Angebote, deren Kursseiten alle „3 bis 6 Jahre“ nennen. Der Richter nannte zwei davon „unklar“, weil er je Aufruf nur einen Teil der Seite sieht.
+- **Wackelnder Test `scripts/pipeline/io/quality.test.ts`** („prüft Angebote und Stellen …“): einmal rot in der CI (Lauf 52866337495, 2026-12-31), weil dem Bericht ein Urteil des simulierten Modellaufrufs fehlte. Zehn Läufe lokal, sechs davon gleichzeitig, blieben grün. Tritt es wieder auf, zuerst nachsehen, woran der Aufruf von `tests/fixtures/fake-claude.mjs` scheiterte.
 - **Testlücken und Doku-Drift aus der Nachprüfung** (Plan 0017, „Nachprüfung“): 15 von 128 Unit-Mutationen und eine von 7 E2E-Mutationen fing kein Test. Die Einzelliste stand nur in der damaligen Session.
 - **Startpunkt nach dem Stadtwechsel** (Plan 0039, Browser-Review, niedrig): Er verschwindet unter der Falz ohne Hinweis. An der heutigen App (Plan 0078) nachsehen.
 - **Kurs, dessen Quelle vergangene Termine nicht mehr nennt** (Plan 0053, „Offen“): Er gilt dann als noch nicht begonnen. Für schon bekannte Kurse hält der Bestand den Beginn seit Plan 0068 fest; neu gefundene trifft es weiter.
