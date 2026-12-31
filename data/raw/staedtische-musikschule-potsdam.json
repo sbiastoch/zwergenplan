@@ -8,6 +8,7 @@
      "venueId": "staedtische-musikschule-potsdam",
      "title": "Baby-Klanggarten (ab 6 Monaten), Montag 15:40",
      "summary": "Musikalische Früherziehung für die ganz Kleinen mit Klängen, Liedern und Bewegung. Ein Starttermin steht nicht auf der Seite.",
+     "category": "musik",
      "topics": [
       "musik"
      ],
@@ -17,7 +18,6 @@
      "price": "laut Gebührensatzung",
      "url": "https://www.potsdam.de/de/online-anmeldung",
      "sourceUrl": "https://www.potsdam.de/de/online-anmeldung",
-     "category": "musik",
      "age": {
       "minMonths": 6,
       "maxMonths": 36
@@ -42,6 +42,7 @@
      "venueId": "staedtische-musikschule-potsdam",
      "title": "Baby-Klanggarten (ab 6 Monaten), Donnerstag 15:50",
      "summary": "Musikalische Früherziehung für die ganz Kleinen mit Klängen, Liedern und Bewegung. Ein Starttermin steht nicht auf der Seite.",
+     "category": "musik",
      "topics": [
       "musik"
      ],
@@ -51,7 +52,6 @@
      "price": "laut Gebührensatzung",
      "url": "https://www.potsdam.de/de/online-anmeldung",
      "sourceUrl": "https://www.potsdam.de/de/online-anmeldung",
-     "category": "musik",
      "age": {
       "minMonths": 6,
       "maxMonths": 36
@@ -76,6 +76,7 @@
      "venueId": "staedtische-musikschule-potsdam",
      "title": "Klanggarten 1 (ab 1,5 Jahren), Montag 17:15",
      "summary": "Musikalische Früherziehung für Kleinkinder mit Klängen, Liedern und Bewegung. Ein Starttermin steht nicht auf der Seite.",
+     "category": "musik",
      "topics": [
       "musik"
      ],
@@ -85,7 +86,6 @@
      "price": "laut Gebührensatzung",
      "url": "https://www.potsdam.de/de/online-anmeldung",
      "sourceUrl": "https://www.potsdam.de/de/online-anmeldung",
-     "category": "musik",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -110,6 +110,7 @@
      "venueId": "staedtische-musikschule-potsdam",
      "title": "Klanggarten 1 (ab 1,5 Jahren), Dienstag 15:45",
      "summary": "Musikalische Früherziehung für Kleinkinder mit Klängen, Liedern und Bewegung. Ein Starttermin steht nicht auf der Seite.",
+     "category": "musik",
      "topics": [
       "musik"
      ],
@@ -119,7 +120,6 @@
      "price": "laut Gebührensatzung",
      "url": "https://www.potsdam.de/de/online-anmeldung",
      "sourceUrl": "https://www.potsdam.de/de/online-anmeldung",
-     "category": "musik",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -144,6 +144,7 @@
      "venueId": "staedtische-musikschule-potsdam",
      "title": "Klanggarten 1 (ab 1,5 Jahren), Dienstag 16:25",
      "summary": "Musikalische Früherziehung für Kleinkinder mit Klängen, Liedern und Bewegung. Ein Starttermin steht nicht auf der Seite.",
+     "category": "musik",
      "topics": [
       "musik"
      ],
@@ -153,7 +154,6 @@
      "price": "laut Gebührensatzung",
      "url": "https://www.potsdam.de/de/online-anmeldung",
      "sourceUrl": "https://www.potsdam.de/de/online-anmeldung",
-     "category": "musik",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -178,6 +178,7 @@
      "venueId": "staedtische-musikschule-potsdam-stern",
      "title": "Klanggarten 1 (ab 1,5 Jahren), Mittwoch 15:40 (Galileistraße)",
      "summary": "Musikalische Früherziehung für Kleinkinder mit Klängen, Liedern und Bewegung. Ein Starttermin steht nicht auf der Seite.",
+     "category": "musik",
      "topics": [
       "musik"
      ],
@@ -187,7 +188,6 @@
      "price": "laut Gebührensatzung",
      "url": "https://www.potsdam.de/de/online-anmeldung",
      "sourceUrl": "https://www.potsdam.de/de/online-anmeldung",
-     "category": "musik",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -212,6 +212,7 @@
      "venueId": "staedtische-musikschule-potsdam",
      "title": "Klanggarten 1 (ab 1,5 Jahren), Donnerstag 16:30",
      "summary": "Musikalische Früherziehung für Kleinkinder mit Klängen, Liedern und Bewegung. Ein Starttermin steht nicht auf der Seite.",
+     "category": "musik",
      "topics": [
       "musik"
      ],
@@ -221,7 +222,6 @@
      "price": "laut Gebührensatzung",
      "url": "https://www.potsdam.de/de/online-anmeldung",
      "sourceUrl": "https://www.potsdam.de/de/online-anmeldung",
-     "category": "musik",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -246,6 +246,7 @@
      "venueId": "staedtische-musikschule-potsdam",
      "title": "Klanggarten 2 (ab 2,5 Jahren), Montag 16:20",
      "summary": "Musikalische Früherziehung für Kleinkinder mit Klängen, Liedern und Bewegung. Ein Starttermin steht nicht auf der Seite.",
+     "category": "musik",
      "topics": [
       "musik"
      ],
@@ -255,7 +256,6 @@
      "price": "laut Gebührensatzung",
      "url": "https://www.potsdam.de/de/online-anmeldung",
      "sourceUrl": "https://www.potsdam.de/de/online-anmeldung",
-     "category": "musik",
      "age": {
       "minMonths": 30,
       "maxMonths": 36
@@ -280,6 +280,7 @@
      "venueId": "staedtische-musikschule-potsdam",
      "title": "Klanggarten 2 (ab 2,5 Jahren), Dienstag 15:30",
      "summary": "Musikalische Früherziehung für Kleinkinder mit Klängen, Liedern und Bewegung. Ein Starttermin steht nicht auf der Seite.",
+     "category": "musik",
      "topics": [
       "musik"
      ],
@@ -289,7 +290,6 @@
      "price": "laut Gebührensatzung",
      "url": "https://www.potsdam.de/de/online-anmeldung",
      "sourceUrl": "https://www.potsdam.de/de/online-anmeldung",
-     "category": "musik",
      "age": {
       "minMonths": 30,
       "maxMonths": 36
@@ -314,6 +314,7 @@
      "venueId": "staedtische-musikschule-potsdam",
      "title": "Klanggarten 2 (ab 2,5 Jahren), Dienstag 17:05",
      "summary": "Musikalische Früherziehung für Kleinkinder mit Klängen, Liedern und Bewegung. Ein Starttermin steht nicht auf der Seite.",
+     "category": "musik",
      "topics": [
       "musik"
      ],
@@ -323,7 +324,6 @@
      "price": "laut Gebührensatzung",
      "url": "https://www.potsdam.de/de/online-anmeldung",
      "sourceUrl": "https://www.potsdam.de/de/online-anmeldung",
-     "category": "musik",
      "age": {
       "minMonths": 30,
       "maxMonths": 36
@@ -348,6 +348,7 @@
      "venueId": "staedtische-musikschule-potsdam",
      "title": "Klanggarten 2 (ab 2,5 Jahren), Mittwoch 15:15",
      "summary": "Musikalische Früherziehung für Kleinkinder mit Klängen, Liedern und Bewegung. Ein Starttermin steht nicht auf der Seite.",
+     "category": "musik",
      "topics": [
       "musik"
      ],
@@ -357,7 +358,6 @@
      "price": "laut Gebührensatzung",
      "url": "https://www.potsdam.de/de/online-anmeldung",
      "sourceUrl": "https://www.potsdam.de/de/online-anmeldung",
-     "category": "musik",
      "age": {
       "minMonths": 30,
       "maxMonths": 36
@@ -382,6 +382,7 @@
      "venueId": "staedtische-musikschule-potsdam-stern",
      "title": "Klanggarten 2 (ab 2,5 Jahren), Mittwoch 16:20 (Galileistraße)",
      "summary": "Musikalische Früherziehung für Kleinkinder mit Klängen, Liedern und Bewegung. Ein Starttermin steht nicht auf der Seite.",
+     "category": "musik",
      "topics": [
       "musik"
      ],
@@ -391,7 +392,6 @@
      "price": "laut Gebührensatzung",
      "url": "https://www.potsdam.de/de/online-anmeldung",
      "sourceUrl": "https://www.potsdam.de/de/online-anmeldung",
-     "category": "musik",
      "age": {
       "minMonths": 30,
       "maxMonths": 36
@@ -416,6 +416,7 @@
      "venueId": "staedtische-musikschule-potsdam",
      "title": "Klanggarten 2 (ab 2,5 Jahren), Donnerstag 17:10",
      "summary": "Musikalische Früherziehung für Kleinkinder mit Klängen, Liedern und Bewegung. Ein Starttermin steht nicht auf der Seite.",
+     "category": "musik",
      "topics": [
       "musik"
      ],
@@ -425,7 +426,6 @@
      "price": "laut Gebührensatzung",
      "url": "https://www.potsdam.de/de/online-anmeldung",
      "sourceUrl": "https://www.potsdam.de/de/online-anmeldung",
-     "category": "musik",
      "age": {
       "minMonths": 30,
       "maxMonths": 36
@@ -449,7 +449,7 @@
    "inputHash": "a0987bbcdcf5c75b4c569c62ef16bc27c3b32fdc690da22bbf05f985fb8955fe",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T21:29:07+01:00",
+   "checkedAt": "2026-12-31T10:29:29+01:00",
    "changedAt": "2026-12-30T21:29:07+01:00",
    "read": {
     "whole": "2026-12-30T21:29:07+01:00",

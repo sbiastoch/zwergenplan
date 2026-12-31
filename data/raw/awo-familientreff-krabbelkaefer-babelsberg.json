@@ -8,6 +8,7 @@
      "venueId": "awo-familientreff-krabbelkaefer-babelsberg",
      "title": "Offene Krabbelgruppe Babelsberg (0–12 Monate)",
      "summary": "Offene Krabbelgruppe für Babys bis etwa ein Jahr mit ihren Eltern im Familientreff Krabbelkäfer. Die Teilnahme setzt eine vorherige Anmeldung voraus.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "krabbelgruppe",
       "eltern-kind-gruppe"
@@ -18,7 +19,6 @@
      "price": "kostenlos",
      "url": "https://awo-potsdam.de/de/standort/familientreff-krabbelkaefer-babelsberg/",
      "sourceUrl": "https://awo-potsdam.de/de/standort/familientreff-krabbelkaefer-babelsberg/",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 0,
       "maxMonths": 12
@@ -42,7 +42,7 @@
    "inputHash": "acc828e7b30ca7fcadd8fa3a5dc565d20b41cd9928f5b446e20818f9e1feab40",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T12:05:18+01:00",
+   "checkedAt": "2026-12-31T10:29:29+01:00",
    "changedAt": "2026-12-30T12:05:18+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",

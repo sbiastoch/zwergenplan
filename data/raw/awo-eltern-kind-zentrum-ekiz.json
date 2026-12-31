@@ -8,6 +8,7 @@
      "venueId": "awo-eltern-kind-zentrum-ekiz",
      "title": "Offener Familien- und Spielenachmittag (Mittwoch)",
      "summary": "Offener Treff zum Spielen und Kennenlernen anderer Familien, mit Kaffee, Tee und Obst. Einfach vorbeikommen, ohne Anmeldung.",
+     "category": "treffs-cafes",
      "topics": [
       "elterntreff",
       "elterncafe"
@@ -18,7 +19,6 @@
      "price": "kostenlos",
      "url": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
      "sourceUrl": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
-     "category": "treffs-cafes",
      "availability": {
       "status": "ohne-anmeldung"
      },
@@ -29,7 +29,7 @@
       ],
       "start": "15:00",
       "end": "17:00",
-      "from": "2026-12-30"
+      "from": "2027-01-06"
      }
     },
     {
@@ -37,6 +37,7 @@
      "venueId": "awo-eltern-kind-zentrum-ekiz",
      "title": "Offener Familien- und Spielenachmittag (Dienstag)",
      "summary": "Offener Treff im großen Spielzimmer mit Kaffee, Tee, Wasser und Obst. Einfach vorbeikommen, ohne Anmeldung.",
+     "category": "treffs-cafes",
      "topics": [
       "elterntreff",
       "elterncafe"
@@ -47,7 +48,6 @@
      "price": "kostenlos",
      "url": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
      "sourceUrl": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
-     "category": "treffs-cafes",
      "availability": {
       "status": "ohne-anmeldung"
      },
@@ -66,6 +66,7 @@
      "venueId": "awo-eltern-kind-zentrum-ekiz",
      "title": "Offener Familien- und Spielenachmittag (Freitag)",
      "summary": "Offener Treff mit Kaffee, Tee und Obst zum Spielen und Kennenlernen anderer Familien. Einfach vorbeikommen, ohne Anmeldung.",
+     "category": "treffs-cafes",
      "topics": [
       "elterntreff",
       "elterncafe"
@@ -76,7 +77,6 @@
      "price": "kostenlos",
      "url": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
      "sourceUrl": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
-     "category": "treffs-cafes",
      "availability": {
       "status": "ohne-anmeldung"
      },
@@ -95,6 +95,7 @@
      "venueId": "awo-eltern-kind-zentrum-ekiz",
      "title": "Freie Turnhallennutzung (Mittwoch)",
      "summary": "Offene Turnhalle mit viel Platz und Spielgeräten zum Toben, Rennen und Springen. Eltern sind dabei, eine Anmeldung ist nicht nötig.",
+     "category": "bewegung",
      "topics": [
       "spielplatz-indoor",
       "bewegung"
@@ -105,7 +106,6 @@
      "price": "kostenlos",
      "url": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
      "sourceUrl": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
-     "category": "bewegung",
      "availability": {
       "status": "ohne-anmeldung"
      },
@@ -116,7 +116,7 @@
       ],
       "start": "15:00",
       "end": "17:00",
-      "from": "2026-12-30"
+      "from": "2027-01-06"
      }
     },
     {
@@ -124,6 +124,7 @@
      "venueId": "awo-eltern-kind-zentrum-ekiz",
      "title": "Freie Turnhallennutzung (Freitag)",
      "summary": "Offene Turnhalle mit viel Platz und Spielgeräten zum Toben, Spielen und Klettern. Eltern sind dabei, eine Anmeldung ist nicht nötig.",
+     "category": "bewegung",
      "topics": [
       "spielplatz-indoor",
       "bewegung"
@@ -134,7 +135,6 @@
      "price": "kostenlos",
      "url": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
      "sourceUrl": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
-     "category": "bewegung",
      "availability": {
       "status": "ohne-anmeldung"
      },
@@ -153,6 +153,7 @@
      "venueId": "awo-eltern-kind-zentrum-ekiz",
      "title": "EKiZ Küchenbande - gesund und gemeinsam kochen",
      "summary": "Gemeinsames Kochen für Familien mit gesunden Rezepten, ohne Vorkenntnisse nötig. Eine Anmeldung ist erforderlich.",
+     "category": "buehne",
      "topics": [
       "kreativ"
      ],
@@ -162,7 +163,6 @@
      "price": "kostenlos",
      "url": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
      "sourceUrl": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
-     "category": "buehne",
      "availability": {
       "status": "unbekannt",
       "note": "Anmeldung erforderlich"
@@ -182,6 +182,7 @@
      "venueId": "awo-eltern-kind-zentrum-ekiz",
      "title": "Eltern-Kind-Gruppe (Kinder 0–3 Jahre)",
      "summary": "Regelmäßige Gruppe für Potsdamer Kinder von 0 bis 3 Jahren mit Eltern oder Bezugspersonen: Kennenlernen, Austausch, gemeinsames Basteln, Musik, Turnen und Ausflüge. Eigene Ideen sind willkommen.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "eltern-kind-gruppe",
       "elterntreff"
@@ -192,7 +193,6 @@
      "price": "kostenfrei",
      "url": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
      "sourceUrl": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 0,
       "maxMonths": 36
@@ -220,6 +220,7 @@
      "venueId": "awo-eltern-kind-zentrum-ekiz",
      "title": "Babygruppe (montags)",
      "summary": "Gruppe für Babys im EKiZ zum Spielen und Austauschen. Eine vorherige Anmeldung ist nötig.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "krabbelgruppe"
      ],
@@ -228,7 +229,6 @@
      "cost": "kostenlos",
      "url": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
      "sourceUrl": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
-     "category": "krabbel-spielgruppen",
      "availability": {
       "status": "unbekannt",
       "note": "Anmeldung telefonisch bei der Ansprechperson"
@@ -248,6 +248,7 @@
      "venueId": "awo-eltern-kind-zentrum-ekiz",
      "title": "Familiencafé (dienstags, mittwochs, freitags)",
      "summary": "Offener Treff im EKiZ zum Austausch und Spielen. Man kann einfach vorbeikommen.",
+     "category": "treffs-cafes",
      "topics": [
       "elterncafe",
       "elterntreff"
@@ -257,7 +258,6 @@
      "cost": "kostenlos",
      "url": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
      "sourceUrl": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
-     "category": "treffs-cafes",
      "availability": {
       "status": "ohne-anmeldung",
       "note": "Offener Treff, ohne Anmeldung"
@@ -275,37 +275,38 @@
      }
     }
    ],
-   "inputHash": "70622895aa7b20f1b82ec3d4f3262a219dea89af19b1e623870446379348ea3b",
+   "inputHash": "13407ea83088ce94754408d9852d871b147722482a36472410350073fdf1a799",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T12:05:18+01:00",
-   "changedAt": "2026-12-30T12:05:18+01:00",
+   "checkedAt": "2026-12-31T10:29:29+01:00",
+   "changedAt": "2026-12-31T10:29:29+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",
+    "until": "2027-12-31",
     "excerpt": "6be7c2dc49993260",
-    "lines": "rMG5K8wB7KFTYql5tiMW0EBcIUv8CaUORGpPQ3U9uJwyzu-uyN_LlxzMfkeh5_cSMfMWHJn1xh1KxRMl7s-dJr98QSVQbzMcLHhkfpy5tORSEOGUhsy4u1vEOZmoowdRJjgpV_IwAhcRreLxPhlui7sVxNqoVD6V4jpFk9J78_l8WSllSMUOExbUD7awqDhc406tTII11SC0ZOunZztAhAWn8cmMy5LQog2mStWxT0Q3U9uJdR59UaEZ4mTUKQ-La9bB_K8ypwH7dG-BgG6PLK54l8IjNWtqfGHsTMLe6wsmnzgAd9GOdpVTKVApIBbyFJl0g2YDR2c3Rzq1SLK5PBJr98QSR4GdzlpOsBwke5za3X9UG2U1d21ocO8VblRz6go20a_kdNYVT0rx8Gqgg1YxKfEF36A449wMg2YDR2c3Rzq1SLK5PBJr98QSR4GdzlpOsBwkSW1gNBR58XzxYqgCB6fpo9EGIZb-tt9CT0L7NN3lZXYOrKOgos78LdzCAlbh_4g6nFjsjEPbSgKwp3WlY7Um2yfdPXfYWu-3xh1KxRtSEsgYhCFrZJsAmhAqXCWAkOe-3N6qX4Z0EJSgKwp3WlY7Um2yfdPXfYWu-3xh1KxRtSEsgYP-tyfRoQqLLFuaj3BOv33GmgW3ykV9SgKwp3cy0Fl564A1PifYWu-3xh1KxRtSEsgY9LTqL7oQqLLFZ8Ittgv33GmgbwGag6nfGzOMEjJT5D64A1PifYWu-3xh1KxRtSEsgYVQGw-omAIL0wQw0_d9vmgmxPnfGzOMOa9Dxm2yfdPXfYWu-3xh1KxRtSEsgYdg_kB1oQqLLFuaj3BOv33GmgW3ykV9t9596-EjJT5D64A1PifYWu-3xh1KxRtSEsgYuYO65rCIVIM36dSQpVQgn4q7FEO9NHt9596-SANnQ_64A1PifYWu-3xh1KxRtSEsgYllSMUOZOunZzfEJCFNcrNcwjXCWAkOe-3N6qX4Z0EJt9596-WlY7Um2yfdPXfYWu-3xh1KxRtSEsgYrVDB8FoQqLLFuaj3BOv33GmgW3ykV9xb6hUR7V70nZ64A1PifYWu-3xh1KxRtSEsgYnt0baAoQqLLFuaj3BOv33GmgW3ykV9prAZBG7V70nZ64A1PifYWu-3xh1KxRtSEsgYYOrKOgMnhO-BQw0_d9buHA88HCyABiFPtqlwprAZBGWlY7Um2yfdPXfYWu-3xh1KxRtSEsgYxuIES2yxbfcc10_gQCchz2yJuvsxo3prAZBGcy0Fl5fYWu-3xh1KxRtSEsgYllSMUO406tTIZOunZzYOrKOgshljaXzCAlbhobOMM8jsjEPbeMHqaCWlY7Um2yfdPXfYWu-3xh1KxRtSEsgYHtFpO5pUVSyjbrFcTnrcFFXu5AH4gOWYv9ezyAh3jTyRIxyj5AH4gOG8pgYqcdyIfIcDetF3sMCdJ3hip3VUUOM2UkRxpnfDTZ-X1yjQ0eYCCRLmZyc3Ba1CUNwqml_q29vzYoUCPJ673LMXnC4ym1CANJNZVtYZLZ5NdzyiafWaNQXV2-Gw4-VQQE3tAlSjoAtEd1BqTmbPu-7H-_YxngDkxPl20ofGDp2P1kK0eD6Q5QP2JCW5klMc3uhxJ_PYwQj7xmOgH7hI4DQyhedBfaVLOVwYG2djarhT6jwvTaNWwNFgqKkQkwwsNuLt_WZxFGhXHAbC9-JU2fQemIoxvBHrKq5Xl5sUy9jiJ-e30bTKSz4VsKrNL3lrkVWIAyq_oAtEd19ddnR0_zV6lge31044wS6aLAOUNnDgrA_eRUOUNnDgDd6eZDjtI_c9ynUhL2-XjoROBCoojEVTpVbIOSmBJDITM7qNNy-dBo0HKgf5Dly1W30HKgf50bGhQhkyJxavABtQqKv0M2xmItZkRloWMroyCyN4v4gE5GGaI4_gSOU8E2Lc3vjfWwIYcTI2KCMgOJQ63v-NzCAlbhLYhn_8fo4ZnqRPca4Pypq7xQE2GxclfUNd5ufDdBjKHaJMpNSp_8o3xkY60MoemK25YADeJdVwoUTFxpNejUtKFrpZgI-SRvMGfLBMlm_vZTfLlZkylisYNU1f3Brwyis6JJbR4OjAz_cuQ7bR4OjA3lyQ3GbR4OjAqnhVCrbR4OjAyVTUfot_ytNkRtBTNXq94O2cHLC6Elb91K9ZjXPBWbvzcJ88g4dO7QiP_X7esXyyq3zXN1jOy0uHnMrNOgO_2t8YyQQJ-8rH_TkINETQpiO246nEWUJRI_dla-R6_73oefVCv1bmO_-ufCkHul7FHQTi_O3CGyPjIjcEp4rwqMtNRRFOgBnNZyXD3CkljrwD7JVq5QlnuU5QKwXvFUidPQEPKpyECNS6qjVUkPO6FwLHhkfpAWaLYV03QmsYBqPY1ejGZbTJtfzLW7LHhkfpQTFyi-oJRNCp9AB60ha0jgTIi8nTgFFIKKSHmtmqh-_0SwxYUoxDLivR92nD21Ik6wMfifRoVDK_tiORm_xlC9jfSTpb5MxVSm-dJ5nxOPeH-ufCkHvFuz6iXWTxCf41Sije4yTyQ_hsuwxEyN_LlxZLHxVPP7CkUs6MAaC__4cSeMMLKnC4PEgAfeHIFuuTiTm4ILjUdhQlQ85gIrSS5cUFQiG5uAQiujHD7OcPS7JE8OXTPEgAfeloIFZUiP_X7eL7PhmsNpipSR19fop1srwG1Nb_zUxqTE3vAT3UrQaW7fhoPusr9hcXX42PgY_0oTG9Ny-dBowS6aLALVgD_97hVOOglz1W16zbMoG-COQeof6XPQx0Hzl4p_h5wOZdRh0LYD4P7R_fLp2XlE_WbSIfaJ6TrQMt4pTKHH6hiQyN_LlxF4U94wVIYRzlBW8TKbx5pPdIjPlvn_LMTtpvkHyGvIGWExOPn0kWuuOE5aivTZEntzvzpT6IXmaKffiqlh1luKYFGSy-XP339iT88Ny-XP33kRgw42hEt0XoISmAnQQG-pLZOtcqkGg2YDR2c3Rzq1SLK5PB4Lnwg_e5za3X9UG2U14Lnwg_6go20a_kdNYVT0rx8G4Lnwg_",
-    "days": "19,21,24,26,95,162,438",
+    "lines": "rMG5K8wB7KFTYql5tiMW0EBcIUv8CaUORGpPQ3U9uJwyzu-uyN_LlxzMfkeh5_cSMfMWHJn1xh1KxRMl7s-dJr98QSVQbzMcLHhkfpy5tORSEOGUhsy4u1vEOZmoowdRJjgpV_IwAhcRreLxPhlui7sVxNqoVD6V4jpFk9J78_l8WSllSMUOExbUD7awqDhc406tTII11SC0ZOunZztAhAWn8cmMy5LQog2mStWxT0Q3U9uJdR59UaEZ4mTUKQ-La9bB_K8ypwH7dG-BgG6PLK54l8IjNWtqfGHsTMLe6wsmnzgAd9GOdpVTKVApIBbyFJl0g2YDR2c3Rzq1SLK5PBJr98QSR4GdzlpOsBwke5za3X9UG2U1d21ocO8VblRz6go20a_kdNYVT0rx8Gqgg1YxKfEF36A449wMg2YDR2c3Rzq1SLK5PBJr98QSR4GdzlpOsBwkSW1gNBR58XzxYqgCB6fpo9EGIZb-tt9CT0L7NN3lZX9LTqL7oQqLLFZ8Ittgv33GmgbwGag6nfGzOMEjJT5D64A1PifYWu-3xh1KxRtSEsgYVQGw-omAIL0wQw0_d9vmgmxPnfGzOMOa9Dxm2yfdPXfYWu-3xh1KxRtSEsgYdg_kB1oQqLLFuaj3BOv33GmgW3ykV9t9596-EjJT5D64A1PifYWu-3xh1KxRtSEsgYuYO65rCIVIM36dSQpVQgn4q7FEO9NHt9596-SANnQ_64A1PifYWu-3xh1KxRtSEsgYllSMUOZOunZzfEJCFNcrNcwjXCWAkOe-3N6qX4Z0EJt9596-WlY7Um2yfdPXfYWu-3xh1KxRtSEsgYrVDB8FoQqLLFuaj3BOv33GmgW3ykV9xb6hUR7V70nZ64A1PifYWu-3xh1KxRtSEsgYnt0baAoQqLLFuaj3BOv33GmgW3ykV9prAZBG7V70nZ64A1PifYWu-3xh1KxRtSEsgYYOrKOgMnhO-BQw0_d9buHA88HCyABiFPtqlwprAZBGWlY7Um2yfdPXfYWu-3xh1KxRtSEsgYxuIES2yxbfcc10_gQCchz2yJuvsxo3prAZBGcy0Fl5fYWu-3xh1KxRtSEsgYllSMUO406tTIZOunZzYOrKOgos78LdzCAlbh_4g6nFjsjEPbjs-X64WlY7Um2yfdPXfYWu-3xh1KxRtSEsgYhCFrZJsAmhAqXCWAkOe-3N6qX4Z0EJjs-X64WlY7Um2yfdPXfYWu-3xh1KxRtSEsgYP-tyfRoQqLLFuaj3BOv33GmgW3ykV9js-X64cy0Fl564A1PifYWu-3xh1KxRtSEsgYYOrKOgshljaXzCAlbhobOMM8jsjEPbeMHqaCWlY7Um2yfdPXfYWu-3xh1KxRtSEsgYHtFpO5pUVSyjbrFcTnrcFFXu5AH4gOWYv9ezyAh3jTyRIxyj5AH4gOG8pgYqcdyIfIcDetF3sMCdJ3hip3VUUOM2UkRxpnfDTZ-X1yjQ0eYCCRLmZyc3Ba1CUNwqml_q29vzYoUCPJ673LMXnC4ym1CANJNZVtYZLZ5NdzyiafWaNQXV2-Gw4-VQQE3tAlSjoAtEd1BqTmbPu-7H-_YxngDkxPl20ofGDp2P1kK0eD6Q5QP2JCW5klMc3uhxJ_PYwQj7xmOgH7hI4DQyhedBfaVLOVwYG2djarhT6jwvTaNWwNFgqKkQkwwsNuLt_WZxFGhXHAbC9-JU2fQemIoxvBHrKq5Xl5sUy9jiJ-e30bTKSz4VsKrNL3lrkVWIAyq_oAtEd19ddnR0_zV6lge31044wS6aLAOUNnDgrA_eRUOUNnDgDd6eZDjtI_c9ynUhL2-XjoROBCoojEVTpVbIOSmBJDITM7qNNy-dBo0HKgf5Dly1W30HKgf50bGhQhkyJxavABtQqKv0M2xmItZkRloWMroyCyN4v4gE5GGaI4_gSOU8E2Lc3vjfWwIYcTI2KCMgOJQ63v-NzCAlbhLYhn_8fo4ZnqRPca4Pypq7xQE2GxclfUNd5ufDdBjKHaJMpNSp_8o3xkY60MoemK25YADeJdVwoUTFxpNejUtKFrpZgI-SRvMGfLBMlm_vZTfLlZkylisYNU1f3Brwyis6JJbR4OjAz_cuQ7bR4OjA3lyQ3GbR4OjAqnhVCrbR4OjAyVTUfot_ytNkRtBTNXq94O2cHLC6Elb91K9ZjXPBWbvzcJ88g4dO7QiP_X7esXyyq3zXN1jOy0uHnMrNOgO_2t8YyQQJ-8rH_TkINETQpiO246nEWUJRI_dla-R6_73oefVCv1bmO_-ufCkHul7FHQTi_O3CGyPjIjcEp4rwqMtNRRFOgBnNZyXD3CkljrwD7JVq5QlnuU5QKwXvFUidPQEPKpyECNS6qjVUkPO6FwLHhkfpAWaLYV03QmsYBqPY1ejGZbTJtfzLW7LHhkfpQTFyi-oJRNCp9AB60ha0jgTIi8nTgFFIKKSHmtmqh-_0SwxYUoxDLivR92nD21Ik6wMfifRoVDK_tiORm_xlC9jfSTpb5MxVSm-dJ5nxOPeH-ufCkHvFuz6iXWTxCf41Sije4yTyQ_hsuwxEyN_LlxZLHxVPP7CkUs6MAaC__4cSeMMLKnC4PEgAfeHIFuuTiTm4ILjUdhQlQ85gIrSS5cUFQiG5uAQiujHD7OcPS7JE8OXTPEgAfeloIFZUiP_X7eL7PhmsNpipSR19fop1srwG1Nb_zUxqTE3vAT3UrQaW7fhoPusr9hcXX42PgY_0oTG9Ny-dBowS6aLALVgD_97hVOOglz1W16zbMoG-COQeof6XPQx0Hzl4p_h5wOZdRh0LYD4P7R_fLp2XlE_WbSIfaJ6TrQMt4pTKHH6hiQyN_LlxF4U94wVIYRzlBW8TKbx5pPdIjPlvn_LMTtpvkHyGvIGWExOPn0kWuuOE5aivTZEntzvzpT6IXmaKffiqlh1luKYFGSy-XP339iT88Ny-XP33kRgw42hEt0XoISmAnQQG-pLZOtcqkGg2YDR2c3Rzq1SLK5PB4Lnwg_e5za3X9UG2U14Lnwg_6go20a_kdNYVT0rx8G4Lnwg_",
+    "days": "19,21,24,26,129,198,438",
     "at": [
-     "77-82,84-94",
-     "195-206",
+     "187-197",
+     "162-173",
      "220-230",
-     "77-82,95-105",
-     "162-172",
-     "149-159",
+     "198-208",
+     "129-139",
+     "116-126",
      "380-383,406-423",
      "373-374",
      "386-387"
     ],
     "other": {
-     "ab-3": "128-137,207-216",
-     "ohne-kind": "106-127,138-148,173-194,371-372,392-395,454",
-     "vorbei": "231-349,479",
+     "ab-3": "95-101,103,113,115,174-179,182",
+     "ohne-kind": "13,84-94,102,104-112,114,140-161,180-181,183,209-219,371-372,392-395,454",
+     "vorbei": "231-328,330-349,479",
      "fremd": "388-389,435-444",
-     "kein-kinderangebot": "18-27,400-404",
+     "kein-kinderangebot": "17-27,77-82,400-403",
      "ohne-termin": "377-379,384-385"
     }
    },
-   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   }
  }
 }

@@ -8,6 +8,7 @@
      "venueId": "evangelische-kirchengemeinde-babelsberg",
      "title": "Baby-Kirchenliedersingen (Babys bis 18 Monate)",
      "summary": "Gemeinsames Singen von Kirchenliedern mit Babys in der Friedrichskirche. Die Gruppe läuft wöchentlich und ist ohne Anmeldung offen.",
+     "category": "musik",
      "topics": [
       "singen",
       "musik"
@@ -17,7 +18,6 @@
      "cost": "kostenlos",
      "url": "https://www.evangelisch-in-potsdam.de/gemeinden/babelsberg/gemeindeleben/kinder-und-jugendliche",
      "sourceUrl": "https://www.evangelisch-in-potsdam.de/gemeinden/babelsberg/gemeindeleben/kinder-und-jugendliche",
-     "category": "musik",
      "age": {
       "minMonths": 0,
       "maxMonths": 18
@@ -38,7 +38,7 @@
    "inputHash": "14e44ad104f49385f46032b6a6036a456340f7c98e379fc76d126ae45665841c",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T12:05:18+01:00",
+   "checkedAt": "2026-12-31T10:29:29+01:00",
    "changedAt": "2026-12-30T12:05:18+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",

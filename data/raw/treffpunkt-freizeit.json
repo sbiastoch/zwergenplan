@@ -8,6 +8,7 @@
      "venueId": "treffpunkt-freizeit",
      "title": "Eltern-Kind-Gruppe: Krabbel-Treff (bis 2 Jahre)",
      "summary": "Offene Gruppe zum Spielen, Singen und Austausch für Kinder bis 2 Jahre mit Eltern oder Großeltern. Die Leiterinnen beantworten Fragen zur kindlichen Entwicklung. Findet in den Ferien nicht statt.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "krabbelgruppe",
       "eltern-kind-gruppe"
@@ -18,7 +19,6 @@
      "price": "2 €/ Termin",
      "url": "https://www.treffpunktfreizeit.de/angebote/eltern-kind-gruppe-wonneproppen/",
      "sourceUrl": "https://www.treffpunktfreizeit.de/kurse/eltern-kind-angebote/",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 0,
       "maxMonths": 24
@@ -42,6 +42,7 @@
      "venueId": "treffpunkt-freizeit",
      "title": "MAMA Workout – Fitness nach der Rückbildung, Baby darf mit",
      "summary": "Fitnesskurs als Anschluss nach der Rückbildung mit Bauch- und Beckenbodentraining sowie Kraftübungen. Babys von 3 bis 11 Monaten dürfen mitkommen.",
+     "category": "bewegung",
      "topics": [
       "fitness-mit-baby"
      ],
@@ -51,7 +52,6 @@
      "price": "130 € (8-Wochen-Kurs)",
      "url": "https://www.treffpunktfreizeit.de/angebote/mama-workout-2/",
      "sourceUrl": "https://www.treffpunktfreizeit.de/kurse/eltern-kind-angebote/",
-     "category": "bewegung",
      "age": {
       "minMonths": 3,
       "maxMonths": 11
@@ -76,6 +76,7 @@
      "venueId": "treffpunkt-freizeit",
      "title": "GESCHWISTERsport (Kinder 1–2 Jahre + Geschwisterkind)",
      "summary": "Parcoursbewegung für ein Geschwisterpaar mit einer Bezugsperson, dazu Begrüßungs- und Abschlusskreis und ein gemeinsames Sportspiel für die ganze Familie. Das Geschwisterkind darf bis 4,5 Jahre alt sein.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -86,7 +87,6 @@
      "price": "189 € (Kursturnus)",
      "url": "https://www.treffpunktfreizeit.de/angebote/geschwistersport/",
      "sourceUrl": "https://www.treffpunktfreizeit.de/kurse/eltern-kind-angebote/",
-     "category": "bewegung",
      "age": {
       "minMonths": 12,
       "maxMonths": 24
@@ -111,6 +111,7 @@
      "venueId": "treffpunkt-freizeit",
      "title": "Känguru-Tanzen für Erwachsene mit Baby (ab 4 Monaten)",
      "summary": "Tanzen mit dem Baby im Tragetuch oder Babycarrier, mit Choreografien ohne Sprünge und Kräftigung für den Beckenboden. Tragehilfen können ausgeliehen werden. Der Kurs ist für Eltern nach dem Rückbildungskurs gedacht.",
+     "category": "bewegung",
      "topics": [
       "tanz",
       "fitness-mit-baby"
@@ -121,7 +122,6 @@
      "price": "144 € (8 Einheiten innerhalb von 3 Monaten)",
      "url": "https://www.treffpunktfreizeit.de/angebote/kaenguru-tanzen-fuer-erwachsene-mit-baby/",
      "sourceUrl": "https://www.treffpunktfreizeit.de/kurse/eltern-kind-angebote/",
-     "category": "bewegung",
      "age": {
       "minMonths": 4,
       "maxMonths": 36
@@ -146,6 +146,7 @@
      "venueId": "treffpunkt-freizeit",
      "title": "Pekip – Bindung stärken, gemeinsam wachsen: Gruppe 1 (Di 10 Uhr, Babys 4–5 Monate)",
      "summary": "Spiel- und Bewegungsanregungen für Babys im ersten Lebensjahr, dazu Raum für Austausch der Eltern. Für Babys, die zum Starttermin 4 bis 5 Monate alt sind.",
+     "category": "babykurse",
      "topics": [
       "pekip"
      ],
@@ -155,7 +156,6 @@
      "price": "96 € (8 Termine)",
      "url": "https://www.treffpunktfreizeit.de/angebote/pekip-bindung-staerken-gemeinsam-wachsen/",
      "sourceUrl": "https://www.treffpunktfreizeit.de/kurse/eltern-kind-angebote/",
-     "category": "babykurse",
      "age": {
       "minMonths": 4,
       "maxMonths": 5
@@ -185,6 +185,7 @@
      "venueId": "treffpunkt-freizeit",
      "title": "Pekip – Bindung stärken, gemeinsam wachsen: Gruppe 2 (Di 11:30 Uhr, Babys 6–7 Monate)",
      "summary": "Spiel- und Bewegungsanregungen für Babys im ersten Lebensjahr, dazu Raum für Austausch der Eltern. Für Babys, die zum Starttermin 6 bis 7 Monate alt sind.",
+     "category": "babykurse",
      "topics": [
       "pekip"
      ],
@@ -194,7 +195,6 @@
      "price": "96 € (8 Termine)",
      "url": "https://www.treffpunktfreizeit.de/angebote/pekip-bindung-staerken-gemeinsam-wachsen/",
      "sourceUrl": "https://www.treffpunktfreizeit.de/kurse/eltern-kind-angebote/",
-     "category": "babykurse",
      "age": {
       "minMonths": 6,
       "maxMonths": 7
@@ -220,31 +220,30 @@
      }
     }
    ],
-   "inputHash": "ffcbe13c984962464b6ade0037a44025f86b1561fb68b335510e076d30116778",
+   "inputHash": "757337c1f62d0ab10ab381d7a449cbfb953ea3b42ccabaa7bf1d254279301ba6",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T12:05:18+01:00",
+   "checkedAt": "2026-12-31T10:29:29+01:00",
    "changedAt": "2026-12-30T12:05:18+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",
+    "until": "2027-12-31",
     "excerpt": "daeb9f678153638b",
-    "lines": "pdQhqtwB7KFT_-DfO0EaX8w-nKknuyrucQ_weO2HV5y-XP336qGuv9pqtpAChEFhAPrucQ_wpker9zOdMmWLy-XP336qGuv9pqtpAChEFhAPpker9zvxms3_7l0FUAy-XP33FGH80hP9TJO0hEFhAPvxms3_bFq3bGhxTKWIy-XP334nd6y6zVcLd5hEFhAPbFq3bGpJSwk_oEElEJy-XP33qLEgdPPaQI_ShEFhAPpJSwk_5pebMARq1_Aoy-XP335JSY9DFu_OIlhEFhAP5pebMAQHeH9Pxs-1Qty-XP336qGuv9rvLKtkhEFhAPQHeH9PkldvWXDzb2bYy-XP336qGuv9iR3unzhEFhAPkldvWXxbRUUmX1KkLky-XP33KdNRyND6pCm4hEFhAPxbRUUmcqfJv76flmUNy-XP334nd6y6E56CZohEFhAPcqfJv7D2YcfD7ktVLcy-XP33KdNRyNLp17SZDDv1MRhEFhAPD2YcfD38SBW-90vgEXy-XP33KdNRyNwpYDu9D0z4nphEFhAP38SBW-WKkWwCHfrqIjy-XP33KdNRyNL-xfpmlTWeXkhEFhAPWKkWwC",
+    "lines": "pdQhqtwB7KFT_-DfO0EaX8w-nKknuyvxms3_7l0FUAy-XP33FGH80hP9TJO0hEFhAPvxms3_bFq3bGhxTKWIy-XP334nd6y6zVcLd5hEFhAPbFq3bGpJSwk_oEElEJy-XP33qLEgdPPaQI_ShEFhAPpJSwk_5pebMARq1_Aoy-XP335JSY9DFu_OIlhEFhAP5pebMAQHeH9Pxs-1Qty-XP336qGuv9rvLKtkhEFhAPQHeH9PkldvWXDzb2bYy-XP336qGuv9iR3unzhEFhAPkldvWXxbRUUmX1KkLky-XP33KdNRyND6pCm4hEFhAPxbRUUmcqfJv76flmUNy-XP334nd6y6E56CZohEFhAPcqfJv7rucQ_w_AzL7oy-XP336qGuv9pqtpAChEFhAPrucQ_wpker9zAgum_By-XP336qGuv9pqtpAChEFhAPpker9zD2YcfD7ktVLcy-XP33KdNRyNLp17SZDDv1MRhEFhAPD2YcfD38SBW-90vgEXy-XP33KdNRyNwpYDu9D0z4nphEFhAP38SBW-WKkWwCHfrqIjy-XP33KdNRyNL-xfpmlTWeXkhEFhAPWKkWwC",
     "at": [
+     "6-11",
      "20-25",
      "34-39",
-     "48-53",
+     "41-46",
      "55-60",
-     "69-74",
-     "69-74"
+     "55-60"
     ],
     "other": {
-     "ab-3": "27-32",
-     "ohne-kind": "62-67,76-82,84-99",
-     "fremd": "6-11,13-18,41-46"
+     "ab-3": "13-14,16-17",
+     "ohne-kind": "48-54,76-99",
+     "fremd": "15,18,27-32,62-75"
     },
     "details": {
-     "https://www.treffpunktfreizeit.de/angebote/kindersport/": "1iYZU4vy",
-     "https://www.treffpunktfreizeit.de/angebote/kindersport-ii/": "TQGnFZU-",
      "https://www.treffpunktfreizeit.de/angebote/eltern-kind-gruppe-wonneproppen/": "lNyUzPxA",
      "https://www.treffpunktfreizeit.de/angebote/gefuehlskruemel-eine-gruppe-fuer-kinder-und-jugendliche/": "KKaK_QrN",
      "https://www.treffpunktfreizeit.de/angebote/mama-workout-2/": "Iqmfl5TY",
@@ -253,13 +252,15 @@
      "https://www.treffpunktfreizeit.de/angebote/kaenguru-tanzen-fuer-erwachsene-mit-baby/": "6ZX0ZBeX",
      "https://www.treffpunktfreizeit.de/angebote/naehtreff-am-vormittag/": "ijKe25w6",
      "https://www.treffpunktfreizeit.de/angebote/pekip-bindung-staerken-gemeinsam-wachsen/": "n1DiLrTs",
+     "https://www.treffpunktfreizeit.de/angebote/kindersport/": "1iYZU4vy",
+     "https://www.treffpunktfreizeit.de/angebote/kindersport-ii/": "TQGnFZU-",
      "https://www.treffpunktfreizeit.de/angebote/schulvermeidung-schuldistanz-ihr-seid-damit-nicht-allein/": "GeyVYYeB",
      "https://www.treffpunktfreizeit.de/angebote/elternforum-stark-hart-dominant-wie-social-media-das-maennerbild-von-jungen-praegt/": "ei1JASxm",
      "https://www.treffpunktfreizeit.de/angebote/elternforum-zwischen-neugier-und-risiko-cannabis-vapes-co-im-jugendalter/": "JHjt08Sw"
     },
     "doubts": 1
    },
-   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2",
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3",
    "detailsFailing": {
     "reason": "Kurs ohne Ende trotz Detailseiten: „GESCHWISTERsport (Kinder 1–2 Jahre + Geschwisterkind)“ – und 1 weitere",
     "since": "2026-12-30T12:05:18+01:00"
@@ -272,6 +273,7 @@
      "venueId": "treffpunkt-freizeit",
      "title": "Tanzparcours für Eltern und Kinder III (ab 2 Jahren)",
      "summary": "Spielerischer Tanz- und Bewegungskurs für Eltern mit Kindern ab 2 Jahren. Es geht um Körperwahrnehmung, Koordination und Beweglichkeit, gemeinsam mit Spielmaterialien.",
+     "category": "bewegung",
      "topics": [
       "tanz",
       "bewegung"
@@ -282,7 +284,6 @@
      "price": "50 € / Monat",
      "url": "https://www.treffpunktfreizeit.de/angebote/tanzparcours-fuer-kinder-iii/",
      "sourceUrl": "https://www.treffpunktfreizeit.de/angebote/tanzparcours-fuer-kinder-iii/",
-     "category": "bewegung",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -305,7 +306,7 @@
    "inputHash": "a9bc47432c5be2abd339c354fa67c2f82ee58b3dec14e3f870f3f62f763aaed3",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T12:05:18+01:00",
+   "checkedAt": "2026-12-31T10:29:29+01:00",
    "changedAt": "2026-12-30T12:05:18+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",

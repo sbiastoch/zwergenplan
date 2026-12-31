@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-30T21:30:26+01:00",
+  "generatedAt": "2026-12-31T10:33:36+01:00",
   "horizon": {
-    "from": "2026-12-30",
-    "to": "2027-12-30"
+    "from": "2026-12-31",
+    "to": "2027-12-31"
   },
   "offers": [
     {
@@ -21,7 +21,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung telefonisch bei der Ansprechperson",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
       "sourceUrl": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
@@ -266,7 +266,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung erforderlich",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
       "sourceUrl": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
@@ -296,16 +296,11 @@
       "availability": {
         "status": "unbekannt",
         "note": "Voranmeldung telefonisch oder per E-Mail",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
       "sourceUrl": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
       "sessions": [
-        {
-          "start": "2026-12-30T08:30:00+01:00",
-          "end": "2026-12-30T14:30:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
         {
           "start": "2026-12-31T08:30:00+01:00",
           "end": "2026-12-31T14:30:00+01:00",
@@ -1418,6 +1413,11 @@
           "start": "2027-12-30T08:30:00+01:00",
           "end": "2027-12-30T14:30:00+01:00",
           "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2027-12-31T08:30:00+01:00",
+          "end": "2027-12-31T14:30:00+01:00",
+          "maybeOff": "Weihnachtsferien"
         }
       ],
       "listedAt": "2026-12-30T12:17:19+01:00",
@@ -1444,16 +1444,11 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Offener Treff, ohne Anmeldung",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
       "sourceUrl": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
       "sessions": [
-        {
-          "start": "2026-12-30T15:00:00+01:00",
-          "end": "2026-12-30T17:00:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
         {
           "start": "2027-01-01T15:00:00+01:00",
           "end": "2027-01-01T17:00:00+01:00",
@@ -2117,6 +2112,11 @@
           "start": "2027-12-29T15:00:00+01:00",
           "end": "2027-12-29T17:00:00+01:00",
           "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2027-12-31T15:00:00+01:00",
+          "end": "2027-12-31T17:00:00+01:00",
+          "maybeOff": "Weihnachtsferien"
         }
       ],
       "listedAt": "2026-12-30T12:17:19+01:00"
@@ -2137,7 +2137,7 @@
       "cost": "kostenlos",
       "availability": {
         "status": "ohne-anmeldung",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
       "sourceUrl": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
@@ -2364,6 +2364,11 @@
           "start": "2027-12-24T15:00:00+01:00",
           "end": "2027-12-24T17:00:00+01:00",
           "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2027-12-31T15:00:00+01:00",
+          "end": "2027-12-31T17:00:00+01:00",
+          "maybeOff": "Weihnachtsferien"
         }
       ],
       "listedAt": "2026-12-30T12:17:19+01:00",
@@ -2385,16 +2390,11 @@
       "cost": "kostenlos",
       "availability": {
         "status": "ohne-anmeldung",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
       "sourceUrl": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
       "sessions": [
-        {
-          "start": "2026-12-30T15:00:00+01:00",
-          "end": "2026-12-30T17:00:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
         {
           "start": "2027-01-06T15:00:00+01:00",
           "end": "2027-01-06T17:00:00+01:00"
@@ -2635,7 +2635,7 @@
       "cost": "kostenlos",
       "availability": {
         "status": "ohne-anmeldung",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
       "sourceUrl": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
@@ -2881,7 +2881,7 @@
       "cost": "kostenlos",
       "availability": {
         "status": "ohne-anmeldung",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
       "sourceUrl": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
@@ -3103,6 +3103,11 @@
           "start": "2027-12-24T15:00:00+01:00",
           "end": "2027-12-24T17:00:00+01:00",
           "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2027-12-31T15:00:00+01:00",
+          "end": "2027-12-31T17:00:00+01:00",
+          "maybeOff": "Weihnachtsferien"
         }
       ],
       "listedAt": "2026-12-30T12:17:19+01:00",
@@ -3124,16 +3129,11 @@
       "cost": "kostenlos",
       "availability": {
         "status": "ohne-anmeldung",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
       "sourceUrl": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
       "sessions": [
-        {
-          "start": "2026-12-30T15:00:00+01:00",
-          "end": "2026-12-30T17:00:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
         {
           "start": "2027-01-06T15:00:00+01:00",
           "end": "2027-01-06T17:00:00+01:00"
@@ -3375,7 +3375,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung per E-Mail",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://awo-potsdam.de/de/standort/familientreff-krabbelkaefer-babelsberg/",
       "sourceUrl": "https://awo-potsdam.de/de/standort/familientreff-krabbelkaefer-babelsberg/",
@@ -3845,7 +3845,7 @@
       "availability": {
         "status": "wenige",
         "note": "1 freie Plätze laut Kursshop; Buchung im Kursshop",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://blp-potsdam.ewv-shop.de/babyschwimmen-3-7-monate",
       "sourceUrl": "https://blp-potsdam.ewv-shop.de/baby-und-kleinkindschwimmkurs",
@@ -3915,7 +3915,7 @@
       "availability": {
         "status": "frei",
         "note": "4 freie Plätze laut Kursshop; Buchung im Kursshop",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://blp-potsdam.ewv-shop.de/babyschwimmen-8-12-monate",
       "sourceUrl": "https://blp-potsdam.ewv-shop.de/baby-und-kleinkindschwimmkurs",
@@ -3985,7 +3985,7 @@
       "availability": {
         "status": "wenige",
         "note": "2 freie Plätze",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://blp-potsdam.ewv-shop.de/baby-und-kleinkinderkurse",
       "sourceUrl": "https://blp-potsdam.ewv-shop.de/baby-und-kleinkinderkurse",
@@ -4056,7 +4056,7 @@
       "availability": {
         "status": "frei",
         "note": "Freie Plätze laut Kursplan; Probestunde vorab vereinbaren",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.bornimer-sc.de/eltern-kind-sport/",
       "sourceUrl": "https://www.bornimer-sc.de/eltern-kind-sport/",
@@ -4081,11 +4081,6 @@
         {
           "start": "2027-01-28T16:00:00+01:00",
           "end": "2027-01-28T17:00:00+01:00"
-        },
-        {
-          "start": "2027-02-04T16:00:00+01:00",
-          "end": "2027-02-04T17:00:00+01:00",
-          "maybeOff": "Winterferien"
         },
         {
           "start": "2027-02-11T16:00:00+01:00",
@@ -4313,16 +4308,11 @@
       "availability": {
         "status": "frei",
         "note": "Freie Plätze laut Kursplan; Probestunde vorab vereinbaren",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.bornimer-sc.de/eltern-kind-sport/",
       "sourceUrl": "https://www.bornimer-sc.de/eltern-kind-sport/",
       "sessions": [
-        {
-          "start": "2026-12-30T15:15:00+01:00",
-          "end": "2026-12-30T16:15:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
         {
           "start": "2027-01-06T15:15:00+01:00",
           "end": "2027-01-06T16:15:00+01:00"
@@ -4338,11 +4328,6 @@
         {
           "start": "2027-01-27T15:15:00+01:00",
           "end": "2027-01-27T16:15:00+01:00"
-        },
-        {
-          "start": "2027-02-03T15:15:00+01:00",
-          "end": "2027-02-03T16:15:00+01:00",
-          "maybeOff": "Winterferien"
         },
         {
           "start": "2027-02-10T15:15:00+01:00",
@@ -4567,7 +4552,7 @@
       "availability": {
         "status": "frei",
         "note": "Freie Plätze laut Kursplan; Probestunde vorab vereinbaren",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.bornimer-sc.de/eltern-kind-sport/",
       "sourceUrl": "https://www.bornimer-sc.de/eltern-kind-sport/",
@@ -4587,11 +4572,6 @@
         {
           "start": "2027-01-25T16:00:00+01:00",
           "end": "2027-01-25T17:00:00+01:00"
-        },
-        {
-          "start": "2027-02-01T16:00:00+01:00",
-          "end": "2027-02-01T17:00:00+01:00",
-          "maybeOff": "Winterferien"
         },
         {
           "start": "2027-02-08T16:00:00+01:00",
@@ -4815,9 +4795,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Keine Platzangabe; Probestunde vereinbaren",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "status": "warteliste",
+        "note": "Warteliste; Anfragen möglich",
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.bornimer-sc.de/eltern-kind-sport/",
       "sourceUrl": "https://www.bornimer-sc.de/eltern-kind-sport/",
@@ -5067,7 +5047,7 @@
       "availability": {
         "status": "frei",
         "note": "Freie Plätze laut Kursplan; Probestunde vorab vereinbaren",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.bornimer-sc.de/eltern-kind-sport/",
       "sourceUrl": "https://www.bornimer-sc.de/eltern-kind-sport/",
@@ -5092,11 +5072,6 @@
         {
           "start": "2027-01-30T09:30:00+01:00",
           "end": "2027-01-30T10:30:00+01:00"
-        },
-        {
-          "start": "2027-02-06T09:30:00+01:00",
-          "end": "2027-02-06T10:30:00+01:00",
-          "maybeOff": "Winterferien"
         },
         {
           "start": "2027-02-13T09:30:00+01:00",
@@ -5318,7 +5293,7 @@
       "cost": "kostenlos",
       "availability": {
         "status": "ohne-anmeldung",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://xn--brgerhaus-bornim-jzb.de/events/krabbelgruppe/",
       "sourceUrl": "https://xn--brgerhaus-bornim-jzb.de/events/krabbelgruppe/",
@@ -5567,7 +5542,7 @@
       "cost": "kostenlos",
       "availability": {
         "status": "ohne-anmeldung",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.evangelisch-in-potsdam.de/gemeinden/babelsberg/gemeindeleben/kinder-und-jugendliche",
       "sourceUrl": "https://www.evangelisch-in-potsdam.de/gemeinden/babelsberg/gemeindeleben/kinder-und-jugendliche",
@@ -5794,6 +5769,11 @@
           "start": "2027-12-24T09:30:00+01:00",
           "end": "2027-12-24T10:30:00+01:00",
           "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2027-12-31T09:30:00+01:00",
+          "end": "2027-12-31T10:30:00+01:00",
+          "maybeOff": "Weihnachtsferien"
         }
       ],
       "listedAt": "2026-12-30T12:17:19+01:00",
@@ -5819,7 +5799,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "Warteliste per E-Mail möglich",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://fabrikpotsdam.de/course/55",
       "sourceUrl": "https://fabrikpotsdam.de/course/55",
@@ -5889,7 +5869,7 @@
       "availability": {
         "status": "wenige",
         "note": "Noch wenige Plätze",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -5939,7 +5919,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze vorhanden",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -5972,7 +5952,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze vorhanden",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -6005,7 +5985,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Warteliste offen",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -6034,7 +6014,7 @@
       "availability": {
         "status": "wenige",
         "note": "Noch wenige Plätze",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -6096,7 +6076,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze vorhanden",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -6159,7 +6139,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Warteliste offen",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -6222,7 +6202,7 @@
       "availability": {
         "status": "wenige",
         "note": "Noch wenige Plätze",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -6276,7 +6256,7 @@
       "availability": {
         "status": "wenige",
         "note": "Noch wenige Plätze",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -6330,7 +6310,7 @@
       "availability": {
         "status": "wenige",
         "note": "Noch wenige Plätze, 1 freier Platz",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -6392,7 +6372,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Warteliste offen",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -6454,7 +6434,7 @@
       "availability": {
         "status": "wenige",
         "note": "Noch wenige Plätze, 1 freier Platz",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -6516,7 +6496,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Warteliste offen",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -6582,7 +6562,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Warteliste offen",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -6648,7 +6628,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze vorhanden",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -6714,7 +6694,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Warteliste offen",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -6780,7 +6760,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Warteliste offen",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -6846,7 +6826,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Warteliste offen",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -6912,7 +6892,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze vorhanden",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -6978,7 +6958,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "Ausgebucht",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -7044,7 +7024,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze vorhanden",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -7111,7 +7091,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Warteliste offen",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -7177,7 +7157,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze vorhanden",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -7243,7 +7223,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Warteliste offen",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -7309,7 +7289,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze vorhanden",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -7375,7 +7355,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Warteliste offen",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -7441,7 +7421,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze vorhanden",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -7507,7 +7487,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze vorhanden",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -7541,7 +7521,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Warteliste offen",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -7600,7 +7580,7 @@
       "availability": {
         "status": "wenige",
         "note": "Noch wenige Plätze",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -7659,16 +7639,11 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Keine Anmeldung nötig",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.geburtshaus-apfelbaum.de/eltern-kind-kurse/",
       "sourceUrl": "https://www.geburtshaus-apfelbaum.de/eltern-kind-kurse/",
       "sessions": [
-        {
-          "start": "2026-12-30T11:15:00+01:00",
-          "end": "2026-12-30T12:15:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
         {
           "start": "2027-01-06T11:15:00+01:00",
           "end": "2027-01-06T12:15:00+01:00"
@@ -7914,16 +7889,11 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Keine Anmeldung nötig",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.geburtshaus-apfelbaum.de/eltern-kind-kurse/",
       "sourceUrl": "https://www.geburtshaus-apfelbaum.de/eltern-kind-kurse/",
       "sessions": [
-        {
-          "start": "2026-12-30T10:00:00+01:00",
-          "end": "2026-12-30T11:00:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
         {
           "start": "2027-01-06T10:00:00+01:00",
           "end": "2027-01-06T11:00:00+01:00"
@@ -8169,7 +8139,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Erstanmeldung per Textnachricht",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.geburtshaus-apfelbaum.de/eltern-kind-kurse/",
       "sourceUrl": "https://www.geburtshaus-apfelbaum.de/eltern-kind-kurse/",
@@ -8423,16 +8393,11 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Keine Anmeldung nötig",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.geburtshaus-apfelbaum.de/eltern-kind-kurse/",
       "sourceUrl": "https://www.geburtshaus-apfelbaum.de/eltern-kind-kurse/",
       "sessions": [
-        {
-          "start": "2026-12-30T16:00:00+01:00",
-          "end": "2026-12-30T17:00:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
         {
           "start": "2027-01-06T16:00:00+01:00",
           "end": "2027-01-06T17:00:00+01:00"
@@ -8677,7 +8642,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze vorhanden",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -8710,7 +8675,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze vorhanden",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -8743,7 +8708,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze vorhanden",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -8776,7 +8741,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze vorhanden",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -8809,7 +8774,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze vorhanden",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -8842,7 +8807,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze vorhanden",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -8875,7 +8840,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze vorhanden",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -8904,7 +8869,7 @@
       "availability": {
         "status": "wenige",
         "note": "Noch wenige Plätze",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -8933,7 +8898,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Anmeldeformular der Seite",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.hebamme-potsdam.de/kurs/pekip/",
       "sourceUrl": "https://www.hebamme-potsdam.de/kurs/pekip/",
@@ -9183,7 +9148,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Anmeldeformular der Seite",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.hebamme-potsdam.de/kurs/pekip/",
       "sourceUrl": "https://www.hebamme-potsdam.de/kurs/pekip/",
@@ -9433,7 +9398,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Anmeldeformular der Seite",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.hebamme-potsdam.de/kurs/pekip/",
       "sourceUrl": "https://www.hebamme-potsdam.de/kurs/pekip/",
@@ -9690,16 +9655,11 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Anmeldeformular der Seite",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.hebamme-potsdam.de/kurs/pekip/",
       "sourceUrl": "https://www.hebamme-potsdam.de/kurs/pekip/",
       "sessions": [
-        {
-          "start": "2026-12-30T11:00:00+01:00",
-          "end": "2026-12-30T12:00:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
         {
           "start": "2027-01-06T11:00:00+01:00",
           "end": "2027-01-06T12:00:00+01:00"
@@ -9944,16 +9904,11 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Anmeldeformular der Seite",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.hebamme-potsdam.de/kurs/pekip/",
       "sourceUrl": "https://www.hebamme-potsdam.de/kurs/pekip/",
       "sessions": [
-        {
-          "start": "2026-12-30T12:30:00+01:00",
-          "end": "2026-12-30T13:30:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
         {
           "start": "2027-01-06T12:30:00+01:00",
           "end": "2027-01-06T13:30:00+01:00"
@@ -10198,16 +10153,11 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Anmeldeformular der Seite",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.hebamme-potsdam.de/kurs/pekip/",
       "sourceUrl": "https://www.hebamme-potsdam.de/kurs/pekip/",
       "sessions": [
-        {
-          "start": "2026-12-30T09:30:00+01:00",
-          "end": "2026-12-30T10:30:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
         {
           "start": "2027-01-06T09:30:00+01:00",
           "end": "2027-01-06T10:30:00+01:00"
@@ -10452,7 +10402,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Anmeldeformular der Seite",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.hebamme-potsdam.de/kurs/pekip/",
       "sourceUrl": "https://www.hebamme-potsdam.de/kurs/pekip/",
@@ -10702,7 +10652,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Anmeldeformular der Seite",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.hebamme-potsdam.de/kurs/pekip/",
       "sourceUrl": "https://www.hebamme-potsdam.de/kurs/pekip/",
@@ -10952,7 +10902,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Anmeldeformular der Seite",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.hebamme-potsdam.de/kurs/pekip/",
       "sourceUrl": "https://www.hebamme-potsdam.de/kurs/pekip/",
@@ -11202,16 +11152,11 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anfrage per Telefon oder E-Mail bei der Schwimmschule",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/babyschwimmen/",
       "sourceUrl": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/babyschwimmen/",
       "sessions": [
-        {
-          "start": "2026-12-30T09:00:00+01:00",
-          "end": "2026-12-30T13:30:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
         {
           "start": "2026-12-31T09:00:00+01:00",
           "end": "2026-12-31T13:30:00+01:00",
@@ -11904,7 +11849,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anfrage per Telefon oder E-Mail bei der Schwimmschule",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/babyschwimmen/",
       "sourceUrl": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/babyschwimmen/",
@@ -12131,6 +12076,11 @@
           "start": "2027-12-24T09:00:00+01:00",
           "end": "2027-12-24T11:15:00+01:00",
           "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2027-12-31T09:00:00+01:00",
+          "end": "2027-12-31T11:15:00+01:00",
+          "maybeOff": "Weihnachtsferien"
         }
       ],
       "listedAt": "2026-12-30T12:17:19+01:00",
@@ -12155,7 +12105,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anfrage per Telefon oder E-Mail bei der Schwimmschule",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/babyschwimmen/",
       "sourceUrl": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/babyschwimmen/",
@@ -12404,7 +12354,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anfrage per Kontakt oder Voranmeldung online",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/kleinkinderschwimmen/",
       "sourceUrl": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/kleinkinderschwimmen/",
@@ -12653,16 +12603,11 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anfrage per Kontakt oder Voranmeldung online",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/kleinkinderschwimmen/",
       "sourceUrl": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/kleinkinderschwimmen/",
       "sessions": [
-        {
-          "start": "2026-12-30T15:00:00+01:00",
-          "end": "2026-12-30T18:45:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
         {
           "start": "2027-01-06T15:00:00+01:00",
           "end": "2027-01-06T18:45:00+01:00"
@@ -12906,7 +12851,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anfrage per Kontakt oder Voranmeldung online",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/kleinkinderschwimmen/",
       "sourceUrl": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/kleinkinderschwimmen/",
@@ -13155,7 +13100,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anfrage per Kontakt oder Voranmeldung online",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/kleinkinderschwimmen/",
       "sourceUrl": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/kleinkinderschwimmen/",
@@ -13407,7 +13352,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Alle Gruppen belegt; Platz auf der Warteliste sichern",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://potsdam-bewegt.de/eltern-kind-turnen/",
       "sourceUrl": "https://potsdam-bewegt.de/eltern-kind-turnen/",
@@ -13585,7 +13530,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Alle Gruppen belegt; Platz auf der Warteliste sichern",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://potsdam-bewegt.de/eltern-kind-turnen/",
       "sourceUrl": "https://potsdam-bewegt.de/eltern-kind-turnen/",
@@ -13763,7 +13708,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Alle Gruppen belegt; Platz auf der Warteliste sichern",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://potsdam-bewegt.de/eltern-kind-turnen/",
       "sourceUrl": "https://potsdam-bewegt.de/eltern-kind-turnen/",
@@ -13941,7 +13886,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Alle Gruppen belegt; Platz auf der Warteliste sichern",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://potsdam-bewegt.de/eltern-kind-turnen/",
       "sourceUrl": "https://potsdam-bewegt.de/eltern-kind-turnen/",
@@ -14119,7 +14064,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Alle Gruppen belegt; Platz auf der Warteliste sichern",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://potsdam-bewegt.de/eltern-kind-turnen/",
       "sourceUrl": "https://potsdam-bewegt.de/eltern-kind-turnen/",
@@ -14305,7 +14250,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Alle Gruppen belegt; Platz auf der Warteliste sichern",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://potsdam-bewegt.de/eltern-kind-turnen/",
       "sourceUrl": "https://potsdam-bewegt.de/eltern-kind-turnen/",
@@ -14490,7 +14435,7 @@
       "availability": {
         "status": "wenige",
         "note": "2 Plätze frei",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://rochenkinder.de/schwimmkurs/",
       "sourceUrl": "https://rochenkinder.de/schwimmkurs/",
@@ -14576,7 +14521,7 @@
       "availability": {
         "status": "frei",
         "note": "3 Plätze frei",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://rochenkinder.de/schwimmkurs/",
       "sourceUrl": "https://rochenkinder.de/schwimmkurs/",
@@ -14663,7 +14608,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Online-Formular, Plätze nicht angegeben",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.schwimmschule-kugelfisch.de/wasserkurse/eltern-kind-turnen/",
       "sourceUrl": "https://www.schwimmschule-kugelfisch.de/wasserkurse/eltern-kind-turnen/",
@@ -14853,7 +14798,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Online-Formular, Plätze nicht angegeben",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.schwimmschule-kugelfisch.de/wasserkurse/eltern-kind-turnen/",
       "sourceUrl": "https://www.schwimmschule-kugelfisch.de/wasserkurse/eltern-kind-turnen/",
@@ -15043,7 +14988,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Online-Formular, Plätze nicht angegeben",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.schwimmschule-kugelfisch.de/wasserkurse/eltern-kind-turnen/",
       "sourceUrl": "https://www.schwimmschule-kugelfisch.de/wasserkurse/eltern-kind-turnen/",
@@ -15229,7 +15174,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Online-Formular, Plätze nicht angegeben",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.schwimmschule-kugelfisch.de/wasserkurse/eltern-kind-turnen/",
       "sourceUrl": "https://www.schwimmschule-kugelfisch.de/wasserkurse/eltern-kind-turnen/",
@@ -15415,7 +15360,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung über den Button „Anmelden“ auf der Seite",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://song-potsdam.de/kinderwagenchor",
       "sourceUrl": "https://song-potsdam.de/kinderwagenchor",
@@ -15473,7 +15418,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Online-Anmeldung; freie Plätze nicht angegeben",
-        "checkedAt": "2026-12-30T21:29:07+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.potsdam.de/de/online-anmeldung",
       "sourceUrl": "https://www.potsdam.de/de/online-anmeldung",
@@ -15611,7 +15556,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Online-Anmeldung; freie Plätze nicht angegeben",
-        "checkedAt": "2026-12-30T21:29:07+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.potsdam.de/de/online-anmeldung",
       "sourceUrl": "https://www.potsdam.de/de/online-anmeldung",
@@ -15748,7 +15693,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Online-Anmeldung; freie Plätze nicht angegeben",
-        "checkedAt": "2026-12-30T21:29:07+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.potsdam.de/de/online-anmeldung",
       "sourceUrl": "https://www.potsdam.de/de/online-anmeldung",
@@ -15885,7 +15830,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Online-Anmeldung; freie Plätze nicht angegeben",
-        "checkedAt": "2026-12-30T21:29:07+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.potsdam.de/de/online-anmeldung",
       "sourceUrl": "https://www.potsdam.de/de/online-anmeldung",
@@ -16022,7 +15967,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Online-Anmeldung; freie Plätze nicht angegeben",
-        "checkedAt": "2026-12-30T21:29:07+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.potsdam.de/de/online-anmeldung",
       "sourceUrl": "https://www.potsdam.de/de/online-anmeldung",
@@ -16160,16 +16105,11 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Online-Anmeldung; freie Plätze nicht angegeben",
-        "checkedAt": "2026-12-30T21:29:07+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.potsdam.de/de/online-anmeldung",
       "sourceUrl": "https://www.potsdam.de/de/online-anmeldung",
       "sessions": [
-        {
-          "start": "2026-12-30T15:40:00+01:00",
-          "end": "2026-12-30T16:10:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
         {
           "start": "2027-01-06T15:40:00+01:00",
           "end": "2027-01-06T16:10:00+01:00"
@@ -16301,7 +16241,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Online-Anmeldung; freie Plätze nicht angegeben",
-        "checkedAt": "2026-12-30T21:29:07+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.potsdam.de/de/online-anmeldung",
       "sourceUrl": "https://www.potsdam.de/de/online-anmeldung",
@@ -16438,7 +16378,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Online-Anmeldung; freie Plätze nicht angegeben",
-        "checkedAt": "2026-12-30T21:29:07+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.potsdam.de/de/online-anmeldung",
       "sourceUrl": "https://www.potsdam.de/de/online-anmeldung",
@@ -16575,7 +16515,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Online-Anmeldung; freie Plätze nicht angegeben",
-        "checkedAt": "2026-12-30T21:29:07+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.potsdam.de/de/online-anmeldung",
       "sourceUrl": "https://www.potsdam.de/de/online-anmeldung",
@@ -16712,7 +16652,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Online-Anmeldung; freie Plätze nicht angegeben",
-        "checkedAt": "2026-12-30T21:29:07+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.potsdam.de/de/online-anmeldung",
       "sourceUrl": "https://www.potsdam.de/de/online-anmeldung",
@@ -16850,16 +16790,11 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Online-Anmeldung; freie Plätze nicht angegeben",
-        "checkedAt": "2026-12-30T21:29:07+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.potsdam.de/de/online-anmeldung",
       "sourceUrl": "https://www.potsdam.de/de/online-anmeldung",
       "sessions": [
-        {
-          "start": "2026-12-30T15:15:00+01:00",
-          "end": "2026-12-30T16:00:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
         {
           "start": "2027-01-06T15:15:00+01:00",
           "end": "2027-01-06T16:00:00+01:00"
@@ -16991,16 +16926,11 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Online-Anmeldung; freie Plätze nicht angegeben",
-        "checkedAt": "2026-12-30T21:29:07+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.potsdam.de/de/online-anmeldung",
       "sourceUrl": "https://www.potsdam.de/de/online-anmeldung",
       "sessions": [
-        {
-          "start": "2026-12-30T16:20:00+01:00",
-          "end": "2026-12-30T17:05:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
         {
           "start": "2027-01-06T16:20:00+01:00",
           "end": "2027-01-06T17:05:00+01:00"
@@ -17132,7 +17062,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Online-Anmeldung; freie Plätze nicht angegeben",
-        "checkedAt": "2026-12-30T21:29:07+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.potsdam.de/de/online-anmeldung",
       "sourceUrl": "https://www.potsdam.de/de/online-anmeldung",
@@ -17270,7 +17200,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "offene Gruppe, keine Anmeldung nötig",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.treffpunktfreizeit.de/angebote/eltern-kind-gruppe-wonneproppen/",
       "sourceUrl": "https://www.treffpunktfreizeit.de/kurse/eltern-kind-angebote/",
@@ -17528,7 +17458,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über turnflummis-potsdam.de",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.treffpunktfreizeit.de/angebote/geschwistersport/",
       "sourceUrl": "https://www.treffpunktfreizeit.de/kurse/eltern-kind-angebote/",
@@ -17563,7 +17493,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über Onlineformular",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.treffpunktfreizeit.de/angebote/kaenguru-tanzen-fuer-erwachsene-mit-baby/",
       "sourceUrl": "https://www.treffpunktfreizeit.de/kurse/eltern-kind-angebote/",
@@ -17597,7 +17527,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über fitmitmaria.de",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.treffpunktfreizeit.de/angebote/mama-workout-2/",
       "sourceUrl": "https://www.treffpunktfreizeit.de/kurse/eltern-kind-angebote/",
@@ -17662,7 +17592,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Nur mit Anmeldung per E-Mail",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.treffpunktfreizeit.de/angebote/pekip-bindung-staerken-gemeinsam-wachsen/",
       "sourceUrl": "https://www.treffpunktfreizeit.de/kurse/eltern-kind-angebote/",
@@ -17724,7 +17654,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Nur mit Anmeldung per E-Mail",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.treffpunktfreizeit.de/angebote/pekip-bindung-staerken-gemeinsam-wachsen/",
       "sourceUrl": "https://www.treffpunktfreizeit.de/kurse/eltern-kind-angebote/",
@@ -17787,16 +17717,11 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anfrage beim Kursleiter",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.treffpunktfreizeit.de/angebote/tanzparcours-fuer-kinder-iii/",
       "sourceUrl": "https://www.treffpunktfreizeit.de/angebote/tanzparcours-fuer-kinder-iii/",
       "sessions": [
-        {
-          "start": "2026-12-30T17:15:00+01:00",
-          "end": "2026-12-30T18:15:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
         {
           "start": "2027-01-06T17:15:00+01:00",
           "end": "2027-01-06T18:15:00+01:00"
@@ -18042,7 +17967,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung ab 24.01.2027 über die Website",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.turnflummis-potsdam.de/",
       "sourceUrl": "https://www.turnflummis-potsdam.de/",
@@ -18118,7 +18043,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung ab 24.01.2027 über die Website",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.turnflummis-potsdam.de/",
       "sourceUrl": "https://www.turnflummis-potsdam.de/",
@@ -18194,7 +18119,7 @@
       "availability": {
         "status": "frei",
         "note": "Freie Plätze laut Seite; Anmeldung über die Seite, Platzvergabe nach Eingang (first-come-first-served)",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.turnflummis-potsdam.de/eltern-kind-sport-w26-27",
       "sourceUrl": "https://www.turnflummis-potsdam.de/eltern-kind-sport-w26-27",
@@ -18245,7 +18170,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung ab 24.01.2027 über die Website",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.turnflummis-potsdam.de/",
       "sourceUrl": "https://www.turnflummis-potsdam.de/",
@@ -18321,7 +18246,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung ab 24.01.2027 über die Website",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.turnflummis-potsdam.de/",
       "sourceUrl": "https://www.turnflummis-potsdam.de/",
@@ -18397,7 +18322,7 @@
       "availability": {
         "status": "frei",
         "note": "Freie Plätze laut Seite; Anmeldung über die Seite, Platzvergabe nach Eingang (first-come-first-served)",
-        "checkedAt": "2026-12-30T12:05:18+01:00"
+        "checkedAt": "2026-12-31T10:29:29+01:00"
       },
       "url": "https://www.turnflummis-potsdam.de/eltern-kind-sport-w26-27",
       "sourceUrl": "https://www.turnflummis-potsdam.de/eltern-kind-sport-w26-27",

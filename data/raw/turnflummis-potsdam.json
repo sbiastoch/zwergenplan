@@ -8,6 +8,7 @@
      "venueId": "turnflummis-potsdam",
      "title": "S1 MINIsport (10–30 Monate), Samstag",
      "summary": "Gemeinsames Turnen für Kleinkinder mit einer Begleitperson. Die Anmeldung garantiert keinen Platz; Plätze werden nach Eingang vergeben.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -18,7 +19,6 @@
      "price": "79,- €",
      "url": "https://www.turnflummis-potsdam.de/eltern-kind-sport-w26-27",
      "sourceUrl": "https://www.turnflummis-potsdam.de/eltern-kind-sport-w26-27",
-     "category": "bewegung",
      "age": {
       "minMonths": 10,
       "maxMonths": 30
@@ -58,6 +58,7 @@
      "venueId": "turnflummis-potsdam",
      "title": "M2 KINDERsport (2–3 Jahre), Mittwoch",
      "summary": "Gemeinsames Turnen für Kinder von zwei bis drei Jahren mit einer Begleitperson. Die Anmeldung garantiert keinen Platz; Plätze werden nach Eingang vergeben.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -68,7 +69,6 @@
      "price": "79,- €",
      "url": "https://www.turnflummis-potsdam.de/eltern-kind-sport-w26-27",
      "sourceUrl": "https://www.turnflummis-potsdam.de/eltern-kind-sport-w26-27",
-     "category": "bewegung",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -107,7 +107,7 @@
    "inputHash": "eecf1deca96a2c445a4d64f3936883c7e9a55c70cb30e74cdfe54c0ece758720",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T12:05:18+01:00",
+   "checkedAt": "2026-12-31T10:29:29+01:00",
    "changedAt": "2026-12-30T12:05:18+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",
@@ -127,6 +127,7 @@
      "venueId": "turnflummis-potsdam",
      "title": "MINIsport 1&2 Jahre – Mittwoch 14:40 Uhr (M1)",
      "summary": "Pädagogisch begleiteter Eltern-Kind-Sport für Kleinkinder: Bewegung, motorische Entwicklung und gemeinsame Zeit mit den Eltern. Kursrunde ab Februar 2027.",
+     "category": "bewegung",
      "topics": [
       "bewegung",
       "eltern-kind-turnen"
@@ -136,7 +137,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.turnflummis-potsdam.de/",
      "sourceUrl": "https://www.turnflummis-potsdam.de/",
-     "category": "bewegung",
      "age": {
       "minMonths": 12,
       "maxMonths": 35
@@ -161,6 +161,7 @@
      "venueId": "turnflummis-potsdam",
      "title": "MINIsport 1&2 Jahre – Samstag 09:00 Uhr (S1)",
      "summary": "Pädagogisch begleiteter Eltern-Kind-Sport für Kleinkinder: Bewegung, motorische Entwicklung und gemeinsame Zeit mit den Eltern. Kursrunde ab Februar 2027.",
+     "category": "bewegung",
      "topics": [
       "bewegung",
       "eltern-kind-turnen"
@@ -170,7 +171,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.turnflummis-potsdam.de/",
      "sourceUrl": "https://www.turnflummis-potsdam.de/",
-     "category": "bewegung",
      "age": {
       "minMonths": 12,
       "maxMonths": 35
@@ -195,6 +195,7 @@
      "venueId": "turnflummis-potsdam",
      "title": "KINDERsport I 2&3 Jahre – Mittwoch 15:30 Uhr (M2)",
      "summary": "Pädagogisch begleiteter Eltern-Kind-Sport mit Rennen, Klettern und kleinen Spielen; Ausprobieren und Spaß stehen im Vordergrund. Kursrunde ab Februar 2027.",
+     "category": "bewegung",
      "topics": [
       "bewegung",
       "eltern-kind-turnen"
@@ -204,7 +205,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.turnflummis-potsdam.de/",
      "sourceUrl": "https://www.turnflummis-potsdam.de/",
-     "category": "bewegung",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -229,6 +229,7 @@
      "venueId": "turnflummis-potsdam",
      "title": "KINDERsport I 2&3 Jahre – Samstag 09:50 Uhr (S2)",
      "summary": "Pädagogisch begleiteter Eltern-Kind-Sport mit Rennen, Klettern und kleinen Spielen; Ausprobieren und Spaß stehen im Vordergrund. Kursrunde ab Februar 2027.",
+     "category": "bewegung",
      "topics": [
       "bewegung",
       "eltern-kind-turnen"
@@ -238,7 +239,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.turnflummis-potsdam.de/",
      "sourceUrl": "https://www.turnflummis-potsdam.de/",
-     "category": "bewegung",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -262,7 +262,7 @@
    "inputHash": "e8d943f3eb1ded33c16a5d23ebcc21ddfae9fcb6a486888b55d2bb1b58eef529",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T12:05:18+01:00",
+   "checkedAt": "2026-12-31T10:29:29+01:00",
    "changedAt": "2026-12-30T12:05:18+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",

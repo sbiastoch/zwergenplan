@@ -8,6 +8,7 @@
      "venueId": "pinguin-schwimmschule-sc-potsdam",
      "title": "Babyschwimmen (Mo, 9:45–13:30 Uhr)",
      "summary": "Babyschwimmen Haut an Haut mit einem Elternteil in kleiner Gruppe von 6 bis 8 Babys, 45 Minuten im 32 Grad warmen Wasser. Für Babys ab etwa 10 Wochen mit Mindestgewicht und stabilem Kopf. Einstieg auf Anfrage, Laufzeit 12–13 Wochen.",
+     "category": "wasser",
      "topics": [
       "babyschwimmen"
      ],
@@ -16,7 +17,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/babyschwimmen/",
      "sourceUrl": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/babyschwimmen/",
-     "category": "wasser",
      "age": {
       "minMonths": 2,
       "maxMonths": 12
@@ -40,6 +40,7 @@
      "venueId": "pinguin-schwimmschule-sc-potsdam",
      "title": "Babyschwimmen (Di–Do, 9–13:30 Uhr)",
      "summary": "Babyschwimmen Haut an Haut mit einem Elternteil in kleiner Gruppe von 6 bis 8 Babys, 45 Minuten im 32 Grad warmen Wasser. Für Babys ab etwa 10 Wochen mit Mindestgewicht und stabilem Kopf. Einstieg auf Anfrage, Laufzeit 12–13 Wochen.",
+     "category": "wasser",
      "topics": [
       "babyschwimmen"
      ],
@@ -48,7 +49,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/babyschwimmen/",
      "sourceUrl": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/babyschwimmen/",
-     "category": "wasser",
      "age": {
       "minMonths": 2,
       "maxMonths": 12
@@ -74,6 +74,7 @@
      "venueId": "pinguin-schwimmschule-sc-potsdam",
      "title": "Babyschwimmen (Fr, 9–11:15 Uhr)",
      "summary": "Babyschwimmen Haut an Haut mit einem Elternteil in kleiner Gruppe von 6 bis 8 Babys, 45 Minuten im 32 Grad warmen Wasser. Für Babys ab etwa 10 Wochen mit Mindestgewicht und stabilem Kopf. Einstieg auf Anfrage, Laufzeit 12–13 Wochen.",
+     "category": "wasser",
      "topics": [
       "babyschwimmen"
      ],
@@ -82,7 +83,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/babyschwimmen/",
      "sourceUrl": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/babyschwimmen/",
-     "category": "wasser",
      "age": {
       "minMonths": 2,
       "maxMonths": 12
@@ -105,7 +105,7 @@
    "inputHash": "4b92f7752338f6a24e0c84cc8abc6227fba32e642ae09d8a618b31161f0cfd21",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T12:05:18+01:00",
+   "checkedAt": "2026-12-31T10:29:29+01:00",
    "changedAt": "2026-12-30T12:05:18+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",
@@ -126,6 +126,7 @@
      "venueId": "pinguin-schwimmschule-sc-potsdam",
      "title": "Kleinkinderschwimmen Montag 15:00–18:45",
      "summary": "Kleinkinder ab etwa einem Jahr lernen gemeinsam mit Mama oder Papa spielerisch das Wasser kennen und erste Schwimmbewegungen. 45 Minuten im 32 Grad warmen Wasser. Einstieg auf Anfrage, Angebotsdauer 12–13 Wochen.",
+     "category": "wasser",
      "topics": [
       "kleinkindschwimmen"
      ],
@@ -134,7 +135,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/kleinkinderschwimmen/",
      "sourceUrl": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/kleinkinderschwimmen/",
-     "category": "wasser",
      "age": {
       "minMonths": 12,
       "maxMonths": 48
@@ -158,6 +158,7 @@
      "venueId": "pinguin-schwimmschule-sc-potsdam",
      "title": "Kleinkinderschwimmen Dienstag 14:15–16:30",
      "summary": "Kleinkinder ab etwa einem Jahr lernen gemeinsam mit Mama oder Papa spielerisch das Wasser kennen und erste Schwimmbewegungen. 45 Minuten im 32 Grad warmen Wasser. Einstieg auf Anfrage, Angebotsdauer 12–13 Wochen.",
+     "category": "wasser",
      "topics": [
       "kleinkindschwimmen"
      ],
@@ -166,7 +167,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/kleinkinderschwimmen/",
      "sourceUrl": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/kleinkinderschwimmen/",
-     "category": "wasser",
      "age": {
       "minMonths": 12,
       "maxMonths": 48
@@ -190,6 +190,7 @@
      "venueId": "pinguin-schwimmschule-sc-potsdam",
      "title": "Kleinkinderschwimmen Mittwoch 15:00–18:45",
      "summary": "Kleinkinder ab etwa einem Jahr lernen gemeinsam mit Mama oder Papa spielerisch das Wasser kennen und erste Schwimmbewegungen. 45 Minuten im 32 Grad warmen Wasser. Einstieg auf Anfrage, Angebotsdauer 12–13 Wochen.",
+     "category": "wasser",
      "topics": [
       "kleinkindschwimmen"
      ],
@@ -198,7 +199,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/kleinkinderschwimmen/",
      "sourceUrl": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/kleinkinderschwimmen/",
-     "category": "wasser",
      "age": {
       "minMonths": 12,
       "maxMonths": 48
@@ -222,6 +222,7 @@
      "venueId": "pinguin-schwimmschule-sc-potsdam",
      "title": "Kleinkinderschwimmen Samstag 09:00–12:45",
      "summary": "Kleinkinder ab etwa einem Jahr lernen gemeinsam mit Mama oder Papa spielerisch das Wasser kennen und erste Schwimmbewegungen. 45 Minuten im 32 Grad warmen Wasser. Einstieg auf Anfrage, Angebotsdauer 12–13 Wochen.",
+     "category": "wasser",
      "topics": [
       "kleinkindschwimmen"
      ],
@@ -230,7 +231,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/kleinkinderschwimmen/",
      "sourceUrl": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/kleinkinderschwimmen/",
-     "category": "wasser",
      "age": {
       "minMonths": 12,
       "maxMonths": 48
@@ -253,7 +253,7 @@
    "inputHash": "473b6699c6ed80ba624b7cf006251c994fe29ce58a045b2ca0da0908abd769c2",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T12:05:18+01:00",
+   "checkedAt": "2026-12-31T10:29:29+01:00",
    "changedAt": "2026-12-30T12:05:18+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",

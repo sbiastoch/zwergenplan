@@ -8,6 +8,7 @@
      "venueId": "bornimer-sc-e-v-in-der-feldmark-28",
      "title": "Eltern-Kind-Sport 1,5–3 Jahre, Montag 16:00 (Grundschule Golm)",
      "summary": "Bewegungsgruppe für Kinder von 1,5 bis 3 Jahren mit einem Elternteil: Parcours, Spiele und erste Ballaktionen, dazu Eltern-Fitness, bei der die Kinder mitmachen. Einstieg jederzeit möglich, vorher kurz melden.",
+     "category": "bewegung",
      "topics": [
       "bewegung",
       "eltern-kind-turnen"
@@ -17,7 +18,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.bornimer-sc.de/eltern-kind-sport/",
      "sourceUrl": "https://www.bornimer-sc.de/eltern-kind-sport/",
-     "category": "bewegung",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -40,6 +40,7 @@
      "venueId": "bornimer-sc-e-v-karl-foerster-schule",
      "title": "Eltern-Kind-Sport 1,5–3 Jahre, Montag 16:00 (Karl-Förster-Schule)",
      "summary": "Bewegungsgruppe für Kinder von 1,5 bis 3 Jahren mit einem Elternteil: Parcours, Spiele und erste Ballaktionen, dazu Eltern-Fitness, bei der die Kinder mitmachen. Einstieg jederzeit möglich, vorher kurz melden.",
+     "category": "bewegung",
      "topics": [
       "bewegung",
       "eltern-kind-turnen"
@@ -49,14 +50,13 @@
      "cost": "kostenpflichtig",
      "url": "https://www.bornimer-sc.de/eltern-kind-sport/",
      "sourceUrl": "https://www.bornimer-sc.de/eltern-kind-sport/",
-     "category": "bewegung",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Keine Platzangabe; Probestunde vereinbaren"
+      "status": "warteliste",
+      "note": "Warteliste; Anfragen möglich"
      },
      "schedule": {
       "kind": "weekly",
@@ -72,6 +72,7 @@
      "venueId": "bornimer-sc-e-v",
      "title": "Eltern-Kind-Sport 1,5–3 Jahre, Mittwoch 15:15 (Trainingszentrum Bornim)",
      "summary": "Bewegungsgruppe für Kinder von 1,5 bis 3 Jahren mit einem Elternteil: Parcours, Spiele und erste Ballaktionen, dazu Eltern-Fitness, bei der die Kinder mitmachen. Einstieg jederzeit möglich, vorher kurz melden.",
+     "category": "bewegung",
      "topics": [
       "bewegung",
       "eltern-kind-turnen"
@@ -81,7 +82,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.bornimer-sc.de/eltern-kind-sport/",
      "sourceUrl": "https://www.bornimer-sc.de/eltern-kind-sport/",
-     "category": "bewegung",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -104,6 +104,7 @@
      "venueId": "bornimer-sc-e-v-konrad-zuse-ring-4",
      "title": "Eltern-Kind-Sport 1,5–3 Jahre, Donnerstag 16:00 (Kita am Jungfernsee)",
      "summary": "Bewegungsgruppe für Kinder von 1,5 bis 3 Jahren mit einem Elternteil: Parcours, Spiele und erste Ballaktionen, dazu Eltern-Fitness, bei der die Kinder mitmachen. Einstieg jederzeit möglich, vorher kurz melden.",
+     "category": "bewegung",
      "topics": [
       "bewegung",
       "eltern-kind-turnen"
@@ -113,7 +114,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.bornimer-sc.de/eltern-kind-sport/",
      "sourceUrl": "https://www.bornimer-sc.de/eltern-kind-sport/",
-     "category": "bewegung",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -136,6 +136,7 @@
      "venueId": "bornimer-sc-e-v",
      "title": "Eltern-Kind-Sport 1,5–3 Jahre, Samstag 09:30 (Trainingszentrum Bornim)",
      "summary": "Bewegungsgruppe für Kinder von 1,5 bis 3 Jahren mit einem Elternteil: Parcours, Spiele und erste Ballaktionen, dazu Eltern-Fitness, bei der die Kinder mitmachen. Einstieg jederzeit möglich, vorher kurz melden.",
+     "category": "bewegung",
      "topics": [
       "bewegung",
       "eltern-kind-turnen"
@@ -145,7 +146,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.bornimer-sc.de/eltern-kind-sport/",
      "sourceUrl": "https://www.bornimer-sc.de/eltern-kind-sport/",
-     "category": "bewegung",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -164,28 +164,29 @@
      }
     }
    ],
-   "inputHash": "8f909db3cf1fd2f61835e031738a5431e6b17853c39d299ace94062476e4b96f",
+   "inputHash": "924819aba436ab83a8a7a01f45d1d75ff261d76b6a45bb5109e65c203c5b8d26",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T12:05:18+01:00",
-   "changedAt": "2026-12-30T12:05:18+01:00",
+   "checkedAt": "2026-12-31T10:29:29+01:00",
+   "changedAt": "2026-12-31T10:29:29+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",
+    "until": "2027-12-31",
     "excerpt": "340d8472b668d48a",
-    "lines": "JaMHpGwB7KFT57HkTYAiP9SDlNpxkbmt26t98ANvf3uGpC0dLUbOspBSkCwlKIIa9QlNpxkbmt26t98ANvf3uGpC0dLUbOspBSkCwlKIIa9QFtyteIapPq74mt26t9Ur3-uEaqP4EnqgWJLh_nhwzRw3g7cUFjkQum57lnZAzbTuKu0f6VteFL5fiVzbTuKuqcLpNOCOJBKUQJWFE_L_a4WZMaxaC--7AJm6twP8auDvrLxAKLrJp9SCuY4WKO6AsydPJJMf6ZurZAMPslkSS28hGf9WiC18DvrLxASCuY4WKO6AsydPJJMf6ZurZAMPslkS9_DQ-iwuECyhaHsPS0dsk60VDvrLxAKLrJp9SCuY4WKO6AsydPJJMfAmrej4MPslkSFr-g1D9WiC18sVxNqoDvrLxAKLrJp9SCuY4WKO6AsydPJJMf6ZurZAMPslkSzo5XCo9WiC18WBXd8faHsPS0fCKq2CDvrLxAKLrJp9SCuY4WKO6AsydPJJMfLmfv8dMPslkSFr-g1D9WiC181c1V8dS28hGfV7QX749_DQ-iPmsgCEzo5XCoYTOw8_Fr-g1DfXHjLCUfANc1u9nuQlFfG511a_RYLqtYwlo1RscXZ7GYa3mUFMW7t2EyczRA-5SArnTq4PnZLns4mQGCyBeCkKnuEU7HyZT1hVLMnpYZrL4mIfJLtARmzojOSpBRGBLLtRSPCG_bL-ELaV9a------xnwEdae-dc7XOc09Mmtb9hbtFklbV6jbce0o7SdXw4sY6T9TnnQH6xqkaUqMjbce0o",
-    "days": "39,56,58,68,78,80",
+    "lines": "JaMHpGwB7KFT57HkTYAiP9SDKMtJ6szHPGomwhv2AcO-1YLHuPv3wL0s4gef7f-F7rE3xf9q7gNbim-89Z7AqcLpNOCOJBKUCI14zfQJWFE_L_a4WZ-7AJm65fNfVMgiWMtftwP8audsk60VsVxNqofCKq2ClqVd0RHCr6uNNm0coQO-1YLHD8pso_-U7iT7VMZiIuT-VpKTGj0RZEtwP8au6ZurZAS28hGf-7AJm6Bg7q9IDS_5eAtwP8au6ZurZA9_DQ-iL_a4WZ7a4K8pXftbzWdsk60VAmrej4Fr-g1DQJWFE_Bg7q9IDS_5eAsVxNqo6ZurZAzo5XCoCI14zfBg7q9IDS_5eAfCKq2CLmfv8dFr-g1DQJWFE_Bg7q9IDS_5eAJjYIgBO-1YLH-U7iT7ovN0sMWM7RBphpNTh16CyXQkcGtuusLNZvc9LZW1OLMQNAUBGYa3mUWEuS-fS1xHN0xevnRpTq4PnZZPXlLWYF0gtpG5p3c4ba_hh4h5P7_UKMJcYVy-3Hz9NTUYPzx1I3-na743QhKkPIzYkoO2TIOZ5Y2QMbm7yO_PTZTixqtIL1PeCUrm1ATx2Xt2oNaUQ4hDa2sNhUQsOpGDKLjtYFyb2GKUjbPdSlWdI0m2-r5RiEioyTsmVxzHPGom16l19LjYciFLbRNu519i3N0LSorEqAJpONh3------3ZT5IpC_Ht2yXGfRyVuAj26X",
+    "days": "23-26,36,42,48,54,60",
     "at": [
-     "22-24,39-48,114",
-     "22-24,39,49-55,114",
-     "22-24,58-67,114",
-     "22-24,68-77,114",
-     "22-24,80-89,114"
+     "23,30-41",
+     "23,30-35,42-47",
+     "24,30-35,48-53",
+     "25,30-35,54-59",
+     "26,30-35,60-65"
     ],
     "other": {
-     "kein-kinderangebot": "56-57,78-79"
+     "ohne-termin": "92"
     }
    },
-   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   },
   "seite:https://www.bornimer-sc.de/schnupperkurse-potsdam/": {
    "events": [
@@ -193,7 +194,8 @@
      "providerId": "bornimer-sc-e-v",
      "venueId": "bornimer-sc-e-v-in-der-feldmark-28",
      "title": "Eltern Kind Sport 1,5–3 Jahre, Montag 16:00 Uhr (Golm)",
-     "summary": "Gemeinsames Bewegen für Eltern mit Kind von etwa 1,5 bis 3 Jahren. Fünf Wochen zum Ausprobieren, Einstieg in der ersten oder zweiten Woche möglich; danach kann man Mitglied werden.",
+     "summary": "Gemeinsames Bewegen für Eltern mit Kind von etwa 1,5 bis 3 Jahren. Fünf Wochen zum Ausprobieren, alle Kurse starten in der ersten Woche; danach kann man Mitglied werden.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -204,17 +206,16 @@
      "price": "40 € einmalig (Schnupperkurs, 5 Wochen)",
      "url": "https://www.bornimer-sc.de/schnupperkurse-potsdam/",
      "sourceUrl": "https://www.bornimer-sc.de/schnupperkurse-potsdam/",
-     "category": "bewegung",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Schnuppern möglich; Anmeldung über den Chat Bornie ab 04.01.2027"
+      "status": "frei",
+      "note": "Plätze frei; Anmeldung ab 01.01.2027 im Kursplan oder über Bornie"
      },
      "registrationWindow": {
-      "opens": "2027-01-04T00:00"
+      "opens": "2027-01-01T00:00"
      },
      "schedule": {
       "kind": "weekly",
@@ -223,14 +224,20 @@
       ],
       "start": "16:00",
       "from": "2027-01-25",
-      "until": "2027-02-27"
+      "until": "2027-02-27",
+      "count": 4,
+      "skipHolidays": false,
+      "except": [
+       "2027-02-01"
+      ]
      }
     },
     {
      "providerId": "bornimer-sc-e-v",
      "venueId": "bornimer-sc-e-v",
      "title": "Eltern Kind Sport 1,5–3 Jahre, Mittwoch 15:15 Uhr (Bornim)",
-     "summary": "Gemeinsames Bewegen für Eltern mit Kind von etwa 1,5 bis 3 Jahren. Fünf Wochen zum Ausprobieren, Einstieg in der ersten oder zweiten Woche möglich; danach kann man Mitglied werden.",
+     "summary": "Gemeinsames Bewegen für Eltern mit Kind von etwa 1,5 bis 3 Jahren. Fünf Wochen zum Ausprobieren, alle Kurse starten in der ersten Woche; danach kann man Mitglied werden.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -241,17 +248,16 @@
      "price": "40 € einmalig (Schnupperkurs, 5 Wochen)",
      "url": "https://www.bornimer-sc.de/schnupperkurse-potsdam/",
      "sourceUrl": "https://www.bornimer-sc.de/schnupperkurse-potsdam/",
-     "category": "bewegung",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Schnuppern möglich; Anmeldung über den Chat Bornie ab 04.01.2027"
+      "status": "frei",
+      "note": "Plätze frei; Anmeldung ab 01.01.2027 im Kursplan oder über Bornie"
      },
      "registrationWindow": {
-      "opens": "2027-01-04T00:00"
+      "opens": "2027-01-01T00:00"
      },
      "schedule": {
       "kind": "weekly",
@@ -260,14 +266,20 @@
       ],
       "start": "15:15",
       "from": "2027-01-27",
-      "until": "2027-02-27"
+      "until": "2027-02-27",
+      "count": 4,
+      "skipHolidays": false,
+      "except": [
+       "2027-02-03"
+      ]
      }
     },
     {
      "providerId": "bornimer-sc-e-v",
      "venueId": "bornimer-sc-e-v-konrad-zuse-ring-4",
      "title": "Eltern Kind Sport 1,5–3 Jahre, Donnerstag 16:00 Uhr (Kita am Jungfernsee)",
-     "summary": "Gemeinsames Bewegen für Eltern mit Kind von etwa 1,5 bis 3 Jahren. Fünf Wochen zum Ausprobieren, Einstieg in der ersten oder zweiten Woche möglich; danach kann man Mitglied werden.",
+     "summary": "Gemeinsames Bewegen für Eltern mit Kind von etwa 1,5 bis 3 Jahren. Fünf Wochen zum Ausprobieren, alle Kurse starten in der ersten Woche; danach kann man Mitglied werden.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -278,17 +290,16 @@
      "price": "40 € einmalig (Schnupperkurs, 5 Wochen)",
      "url": "https://www.bornimer-sc.de/schnupperkurse-potsdam/",
      "sourceUrl": "https://www.bornimer-sc.de/schnupperkurse-potsdam/",
-     "category": "bewegung",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Schnuppern möglich; Anmeldung über den Chat Bornie ab 04.01.2027"
+      "status": "frei",
+      "note": "Plätze frei; Anmeldung ab 01.01.2027 im Kursplan oder über Bornie"
      },
      "registrationWindow": {
-      "opens": "2027-01-04T00:00"
+      "opens": "2027-01-01T00:00"
      },
      "schedule": {
       "kind": "weekly",
@@ -297,14 +308,20 @@
       ],
       "start": "16:00",
       "from": "2027-01-28",
-      "until": "2027-02-27"
+      "until": "2027-02-27",
+      "count": 4,
+      "skipHolidays": false,
+      "except": [
+       "2027-02-04"
+      ]
      }
     },
     {
      "providerId": "bornimer-sc-e-v",
      "venueId": "bornimer-sc-e-v",
      "title": "Eltern Kind Sport 1,5–3 Jahre, Samstag 9:30 Uhr (Bornim)",
-     "summary": "Gemeinsames Bewegen für Eltern mit Kind von etwa 1,5 bis 3 Jahren. Fünf Wochen zum Ausprobieren, Einstieg in der ersten oder zweiten Woche möglich; danach kann man Mitglied werden.",
+     "summary": "Gemeinsames Bewegen für Eltern mit Kind von etwa 1,5 bis 3 Jahren. Fünf Wochen zum Ausprobieren, alle Kurse starten in der ersten Woche; danach kann man Mitglied werden.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -315,17 +332,16 @@
      "price": "40 € einmalig (Schnupperkurs, 5 Wochen)",
      "url": "https://www.bornimer-sc.de/schnupperkurse-potsdam/",
      "sourceUrl": "https://www.bornimer-sc.de/schnupperkurse-potsdam/",
-     "category": "bewegung",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Schnuppern möglich; Anmeldung über den Chat Bornie ab 04.01.2027"
+      "status": "frei",
+      "note": "Plätze frei; Anmeldung ab 01.01.2027 im Kursplan oder über Bornie"
      },
      "registrationWindow": {
-      "opens": "2027-01-04T00:00"
+      "opens": "2027-01-01T00:00"
      },
      "schedule": {
       "kind": "weekly",
@@ -334,32 +350,37 @@
       ],
       "start": "09:30",
       "from": "2027-01-30",
-      "until": "2027-02-27"
+      "until": "2027-02-27",
+      "count": 4,
+      "skipHolidays": false,
+      "except": [
+       "2027-02-06"
+      ]
      }
     }
    ],
-   "inputHash": "dae3f00410a63b100cd75a1954a47504326c099e772e0c1b66fbdfb9906f2a7e",
+   "inputHash": "62bcaaddadd8c543b886c05cb66a62fd519b930b6d9c60efb7a0c6f412f5c032",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T12:05:18+01:00",
-   "changedAt": "2026-12-30T12:05:18+01:00",
+   "checkedAt": "2026-12-31T10:29:29+01:00",
+   "changedAt": "2026-12-31T10:29:29+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",
+    "until": "2027-12-31",
     "excerpt": "340d8472b668d48a",
-    "lines": "Sk-o9XwB7KFTuhgaTNAiP9SDH851qVwUmsGXWfa8P58tXqBNI92ax4xqtIL1OA3EjMklRnqMB0dxg7oRhvy6a4ayc_h5P7_UTep-H-YdOEkKQtgjjM1HNeOinPTRRkjl0idlTgdAhWHWrUZU0k7kSNK6a8Z3SVUqomSCuY4WXuBAQlb285AP6qGuv9xj9FrzzvgIZLFNX8VLvAtQG7mt26t9RxkeFybr5RVo2LjXQUBRPAPit95LxBVpgpfAezq_JPkLbZ3GbuDNel3BT6MClw0Y2YpZC9aPA7FdgWqcLpNOCOJBKUQJWFE_L_a4WZMaxaC-muyaAC-7AJm66jPtIILF85dQt9Y7NVtwP8autwP8au3Rm9B7B0PXlGDvrLxAv81v4iSCuY4WKO6AsydPJJMf6ZurZAMPslkSS28hGf9WiC182bHhPz8Be8xNv81v4iSCuY4WdZ3oiLdPJJMf6ZurZAMPslkSFr-g1D9WiC18rhfXJUv81v4iSCuY4WdZ3oiLdPJJMf6ZurZAMPslkSPNcLDl9WiC18RpmOvUv81v4iSCuY4WpDVsXNdPJJMf6ZurZAMPslkSEQOszi9WiC18nUzPSIv81v4iSCuY4Wl5h7GMdPJJMfUwwOdPMPslkSEQOszi9WiC18DgGdtxv81v4iSCuY4WvJxOFldPJJMfUwwOdPMPslkSFr-g1D9WiC18rhfXJUv81v4iSCuY4WdZ3oiLdPJJMfUwwOdPMPslkSPNcLDl9WiC18Htx3c8v81v4iSCuY4W_P8O9ZdPJJMfUwwOdPMPslkS2YJqhz9WiC18fPrbj9v81v4iSCuY4WoSDOR0dPJJMftd4Ru_MPslkS9_DQ-i9WiC18dowiT_v81v4iSCuY4Wzkhft_dPJJMftd4Ru_MPslkSS28hGf9WiC18dowiT_v81v4iSCuY4Wzkhft_dPJJMftd4Ru_MPslkS2YJqhz9WiC18dwx54Tv81v4iSCuY4WW9J3iUdPJJMftd4Ru_MPslkSFr-g1D_O75K-v81v4iSCuY4Wk98KJ-dPJJMfo94QtLMPslkSFr-g1D9WiC18pSLAXlv81v4iSCuY4WoSDOR0dPJJMfbcsKk4MPslkSEQOszi9WiC18JFD-HCv81v4iSCuY4Wt23qCtdPJJMfIpHe0uMPslkS2YJqhz9WiC18wuECyhwuECyh69LodKB0PXlG07WftUv81v4iSCuY4WDCsPZvdPJJMf7UEkg3MPslkSFr-g1D9WiC18se3Ijuv81v4iSCuY4W_P8O9ZdPJJMftN56vNMPslkSPNcLDl9WiC182bHhPzwVlro1v81v4iSCuY4WKxGPCZdPJJMf6ZurZAMPslkSPMq8gQ9WiC18fNpKnRv81v4iSCuY4WvJxOFldPJJMf6ZurZAMPslkSPNcLDl9WiC18mbFJSLv81v4iSCuY4WSABZP8dPJJMf6ZurZAMPslkSEQOszi9WiC18rhfXJUv81v4iSCuY4WdZ3oiLdPJJMf6ZurZAMPslkS9_DQ-i9WiC18RpmOvUv81v4iSCuY4WpDVsXNdPJJMf6ZurZAMPslkSFr-g1D9WiC182bHhPzt50kfwv81v4iSCuY4WSABZP8dPJJMfUwwOdPMPslkSPMq8gQ9WiC18nUzPSIv81v4iSCuY4Wl5h7GMdPJJMfUwwOdPMPslkSFr-g1D9WiC18rhfXJUv81v4iSCuY4WdZ3oiLdPJJMfUwwOdPMPslkSS28hGf9WiC18G1hxgCv81v4iSCuY4W_P8O9ZdPJJMfUwwOdPMPslkS9_DQ-i9WiC18m60nNKv81v4iSCuY4W2wij6FdPJJMflDk4lJMPslkS2YJqhz9WiC182bHhPzmxxQ1ov81v4iSCuY4WoSDOR0dPJJMftd4Ru_MPslkSPMq8gQ9WiC18JFD-HCv81v4iSCuY4Wt23qCtdPJJMftd4Ru_MPslkSFr-g1D9WiC18gQ35Qgv81v4iSCuY4Wzkhft_dPJJMftd4Ru_MPslkS9_DQ-i9WiC18ugXKb8v81v4iSCuY4WoSDOR0dPJJMfo94QtLMPslkS9_DQ-i9WiC18dsk60Vdsk60VNzBO4FB0PXlGt9q_qrv81v4iSCuY4WoSDOR0dPJJMfEwP_39MPslkSFr-g1D9WiC182bHhPz07WftUv81v4iSCuY4WDCsPZvdPJJMf7UEkg3MPslkSFr-g1D9WiC18Htx3c8v81v4iSCuY4W_P8O9ZdPJJMfNYEjnrMPslkSPNcLDl9WiC182bHhPzvxB-Kwv81v4iSCuY4WKxGPCZdPJJMftN56vNMPslkSEQOszi9WiC18DvrLxAv81v4iSCuY4WKO6AsydPJJMfAmrej4MPslkSFr-g1D9WiC18rhfXJUv81v4iSCuY4WdZ3oiLdPJJMfzgtyCQMPslkSRTkxoi9WiC18orYUaev81v4iSCuY4WnWWkuxdPJJMf6ZurZAMPslkS9_DQ-i9WiC18rhfXJUv81v4iSCuY4WdZ3oiLdPJJMf6ZurZAMPslkSFr-g1D9WiC18Htx3c8v81v4iSCuY4W_P8O9ZdPJJMf6ZurZAMPslkS2YJqhz9WiC182bHhPzneC2Pxv81v4iSCuY4WSABZP8dPJJMf6ZurZAMPslkSEQOszi9WiC18WBFG9Lv81v4iSCuY4WKxGPCZdPJJMfqQ9F9KMPslkSzo5XCo9WiC182oF1FWv81v4iSCuY4WSABZP8dPJJMfUwwOdPMPslkSS28hGf9WiC185q40wdv81v4iSCuY4WGEP2NtdPJJMfUwwOdPMPslkS2YJqhz9WiC18r2dWUqv81v4iSCuY4WdZ3oiLdPJJMfUwwOdPMPslkSFr-g1D9WiC18Htx3c8v81v4iSCuY4W_P8O9ZdPJJMfUwwOdPMPslkSdJ8HXl9WiC182oF1FWv81v4iSCuY4WSABZP8dPJJMflDk4lJMPslkSzo5XCo9WiC182bHhPzWz7jrNv81v4iSCuY4Wt23qCtdPJJMftd4Ru_MPslkSFr-g1D9WiC18CpWe_6v81v4iSCuY4WoSDOR0dPJJMftd4Ru_MPslkSS28hGf9WiC18KUVq7Cv81v4iSCuY4WV6oMvrdPJJMftd4Ru_MPslkS9_DQ-i9WiC18Lz3NXzv81v4iSCuY4WiFaJhndPJJMftd4Ru_MPslkS9_DQ-i2bHhPzeP_uI-v81v4iSCuY4WoSDOR0dPJJMfo94QtLMPslkS9_DQ-i9WiC18-iTqbav81v4iSCuY4WoSDOR0dPJJMfo94QtLMPslkSFr-g1D9WiC18lgsy6Nv81v4iSCuY4WoSDOR0dPJJMfo94QtLMPslkSdJ8HXl9WiC18sVxNqosVxNqo62StiOB0PXlGvbMiQyv81v4iSCuY4WKxGPCZdPJJMftN56vNMPslkSFr-g1D9WiC18iEqlw2v81v4iSCuY4WvJxOFldPJJMfKeTmSPMPslkSPNcLDl9WiC18DvrLxAv81v4iSCuY4WKO6AsydPJJMf6ZurZAMPslkSzo5XCo9WiC18rhfXJUv81v4iSCuY4WdZ3oiLdPJJMf6ZurZAMPslkSFr-g1D9WiC18onn6x2v81v4iSCuY4WdI3EocdPJJMf6ZurZAMPslkS9_DQ-i9WiC18s6zJFMv81v4iSCuY4WSABZP8dPJJMf6ZurZAMPslkSEQOszi9WiC18Knpv5rv81v4iSCuY4WUWD75wdPJJMfUwwOdPMPslkSS28hGf9WiC18rhfXJUv81v4iSCuY4WdZ3oiLdPJJMfUwwOdPMPslkSzo5XCo9WiC18TdYzxWv81v4iSCuY4WJUVKMsdPJJMfUwwOdPMPslkSEQOszi9WiC18Febu9fv81v4iSCuY4WTMdhmLdPJJMfUwwOdPMPslkSFr-g1D9WiC1803llPxv81v4iSCuY4WoSDOR0dPJJMfUwwOdPMPslkS2YJqhz9WiC18KUVq7Cv81v4iSCuY4WV6oMvrdPJJMftd4Ru_MPslkSS28hGf9WiC187kAvMZv81v4iSCuY4WJUVKMsdPJJMftd4Ru_MPslkSEQOszi9WiC182bHhPzWHhVGiv81v4iSCuY4W8VxZXrdPJJMftd4Ru_MPslkSFr-g1D9WiC18ugXKb8v81v4iSCuY4WoSDOR0dPJJMftd4Ru_MPslkS2YJqhz9WiC182bHhPzWz7jrNv81v4iSCuY4Wt23qCtdPJJMfo94QtLMPslkSS28hGf9WiC18bdxDp4v81v4iSCuY4WoSDOR0dPJJMfo94QtLMPslkSFr-g1D9WiC18WBXd8fWBXd8fRv5r4fB0PXlG07WftUv81v4iSCuY4WDCsPZvdPJJMf7UEkg3MPslkSEQOszi9WiC18V0GAg_v81v4iSCuY4WTMdhmLdPJJMffuPx2fMPslkSdJ8HXl9WiC18sCLTkCv81v4iSCuY4WvJxOFldPJJMfCSzzWVMPslkSdJ8HXl9WiC182bHhPzKnpv5rv81v4iSCuY4WUWD75wdPJJMf6ZurZAMPslkS9_DQ-i9WiC18rhfXJUv81v4iSCuY4WdZ3oiLdPJJMf6ZurZAMPslkSFr-g1D9WiC18nsoMd8v81v4iSCuY4WUWD75wdPJJMfUwwOdPMPslkS9_DQ-iKUVq7Cv81v4iSCuY4WV6oMvrdPJJMftd4Ru_MPslkS9_DQ-i9WiC18Lz3NXzv81v4iSCuY4W5EePGBdPJJMftd4Ru_MPslkS9_DQ-i2bHhPzeP_uI-v81v4iSCuY4WoSDOR0dPJJMfo94QtLMPslkS9_DQ-i9WiC18fCKq2CfCKq2C0-y2cEB0PXlGDvrLxAv81v4iSCuY4WKO6AsydPJJMfLmfv8dMPslkSFr-g1D9WiC18rhfXJUv81v4iSCuY4WdZ3oiLdPJJMf633-wRMPslkSFr-g1D9WiC18y3lwTsFBdKhfRxBfwaOA3EjM8k8YwE1c1V8d-EjyApIL4KT-Fr-g1DFTaXfuKEGbRGMs-Ti6IL4KT-EQOsziLI3Ff0KEGbRGMs-Ti62YJqhz3ILROsKEGbRGMs-Ti69_DQ-ifG81Gi7BZtB0KEGbRGMs-Ti6S28hGfySeIb_KEGbRGMs-Ti6dJ8HXlPpBhFKKEGbRGMs-Ti6PNcLDliEzrJJKEGbRGMs-Ti6PMq8gQVd35UfKEGbRGMs-Ti6pf1nzplVi3cIKEGbRGMs-Ti6RTkxoiCCgTgqKEGbRGMs-Ti6ZQKSPs3O9E_9KEGbRGMs-Ti6PQK_cSuGtvNCKEGbRGMs-Ti6yiaVkNOT2NaCFb18P71Z7O0dxMyQ7TSSNAUablPqmWKQyd2oKoabifgd9ZR1mopa0Nfv9pW2UXJo5GzZNFPpC0-UUwhXfhsGPKxWs67oRi_7Ba5oIT3SKH7ndATx3dhUG1N8CUsvE1uC8gBwgDmDFGpfSlU2VYHnLM1Z7O0dcWVBU0QSunAjGcxy78V_QU2FqI0sck9mgYMzxmRxXJ5q3MD9NtzX2TletcWsjveO24whv2AcfzGcesQw7K5JZjZk6j1Z7O0dn04ql7IbS1jYriUgUBldMwdWbbmucuqUqdOOuTfme21Z7O0dmkxg4ovLP9QSGZKEtynVQPrHzbTuKuUfANc1u9nuQlDcdFsHOA3EjMdRjtKDwhv2AcbMxqwqELaV9a------xnwEdae-dc7XOc09Mmtb9hbtFklbV6jbce0o7SdXw4FBdKhfSmvwxUqkaUqMjbce0o",
-    "days": "60-61,199-200,350-351,565-566,724-725,809-810",
+    "lines": "Sk-o9XwB7KFTrcQpE2AiP9SDKMtJ6szHPGomwhv2AcwUmsGXyirxDW2infpYH851qVIIy_hX8tXqBNxqtIL1OA3EjMklRnqMB0dxg7t85pKpa4ayc_h5P7_UTep-H-YdOEkK5w8WQ_1HNeOilYEF_IhAcV6GTgdAhWHWrUZU0k7kSNK6a8Z3SVUqomT4qYvqOAGjXFNdMn1aY_Q6jd9Th_m7Zqg_BeJps5G_9Qua-0xj9FrzgOJOe_zvgIZLt23qCtpqcCNdE1OtsMnsIUFuow2l1h71PEpeBRPAPiRxkeFyt95LxB2LjXQUQOrAh1qcLpNOCOJBKUCI14zfQJWFE_L_a4WZmuyaAC-7AJm66jPtII5fNfVMgiWMtftwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2ClqVd0RyZuRgir63J5aQ-xjktz5mz8iow2l1how2l1hZyxK8g3BT6MChdYnOBMc-QYhoSDOR0JTAht1tb31c7Bg7q9IwuECyhtd4Ru_PMq8gQL_a4WZoSDOR02bHhPzAlnyrgBg7q9IDS_5eAdsk60Vtd4Ru_Fr-g1DQJWFE_t23qCt2bHhPzBg7q9IDS_5eAsVxNqoo94QtLS28hGf-7AJm6t23qCt2bHhPzBg7q9IDS_5eAkLbZ3GIqNb_yoSDOR0L_a4WZUOrxE3Bg7q9ItwP8autd4Ru_9_DQ-iL_a4WZAlnyrgBg7q9IDS_5eAhrtgCF7o0lHQt23qCtQJWFE_JL4WNKBg7q9ItwP8auIpHe0u2YJqhzQJWFE_Bg7q9IDS_5eAwuECyhtd4Ru_Fr-g1DQJWFE_Bg7q9IDS_5eAbr5RVo21zT1gzkcUzAZV9DqTLCACjJBg7q9ItwP8autd4Ru_S28hGf-7AJm6zkcUzABg7q9IDS_5eAtwP8autd4Ru_2YJqhzQJWFE_zkcUzABg7q9IDS_5eAwuECyhtd4Ru_9_DQ-iL_a4WZ5CZyCFzkcUzABg7q9IDS_5eAdsk60VUwwOdP2YJqhzQJWFE_XA8TL7Bg7q9IDS_5eAezq_JPzYPU1doSDOR0NfAD69_6zMVyBg7q9ItwP8aubcsKk4EQOsziQJWFE_fZyPyFLGjy9ABg7q9IDS_5eAdsk60VEwP_39Fr-g1DQJWFE_5fegwjIQuZ-gBg7q9IDS_5eAdsk60Vtd4Ru_S28hGf-7AJm6wO4TjmyW9xKyBg7q9IDS_5eAdsk60Vo94QtLFr-g1DQJWFE_rKRMRJLm58vbBg7q9IDS_5eAdsk60Vo94QtLdJ8HXl6jPtIIGhNcx1yic2PTBg7q9IDS_5eAsVxNqoo94QtLFr-g1DQJWFE_vNsOWbBg7q9IDS_5eAF1ecXahdYnOBOYj3bgw7-SUbQSMqQ0tb31c7Bg7q9IwuECyhlDk4lJ2YJqhzQJWFE_2SzjvIBg7q9IDS_5eAsVxNqoKeTmSPPNcLDlCI14zf1t03yxBg7q9IDS_5eAsVxNqotd4Ru_Fr-g1DQJWFE_bpiMVS2bHhPzBg7q9IDS_5eA71PEpe71PEpeTLtnFxlw0Y2YhdYnOB0-pZeMDCsPZvQJWFE_tb31c7Bg7q9IwuECyh7UEkg3Fr-g1DQJWFE_Bg7q9IDS_5eAdsk60V7UEkg3Fr-g1DQJWFE_2bHhPzBg7q9IDS_5eAWBXd8f7UEkg3EQOsziQJWFE_Bg7q9IDS_5eABRPAPiBRPAPiknjqC2P4u37qhdYnOBEJ9DNBCV20x7QJWFE_UOrxE3Bg7q9ItwP8au6ZurZAFr-g1DQJWFE_2bHhPz_3xbumBg7q9IDS_5eA3rd3f6hdYnOB8Wr1UFoVrJABVMZiIuVuCj0J9z4cDjtwP8auUwwOdPFr-g1DQJWFE_1t03yx_3xbumBg7q9IDS_5eAtwP8autd4Ru_Fr-g1DQJWFE_oVrJABh7Od0TBg7q9IXftbzWwuECyhtN56vNPNcLDlCI14zfBSherT8kjmx8_3xbumBg7q9IDS_5eAwuECyh6ZurZAPNcLDlCI14zfOJvVFn1t03yx_3xbumBg7q9IDS_5eAdsk60V6ZurZA9_DQ-iL_a4WZXZ6DQe_3xbumBg7q9IDS_5eAdsk60VUwwOdP9_DQ-iL_a4WZDndKomh7Od0T7a4K8pXftbzWsVxNqoUwwOdPS28hGf-7AJm6DndKom_3xbumBg7q9IDS_5eAWBXd8f6ZurZA9_DQ-iL_a4WZDndKom2bHhPz_3xbumBg7q9IDS_5eAWBXd8fUwwOdP9_DQ-iL_a4WZDndKomh7Od0TBg7q9IXftbzW21QjZK6DH_NBNKEHOeUlmPajtb31c7Bg7q9Idsk60Vtd4Ru_9_DQ-iL_a4WZ_3xbumBg7q9IDS_5eAsVxNqotd4Ru_S28hGf-7AJm6_3xbumBg7q9IDS_5eAWBXd8ftd4Ru_9_DQ-iL_a4WZ_3xbumBg7q9IDS_5eApcnmVAhdYnOBqJUspKk98KJ-a5_pLOtb31c7Bg7q9ItwP8auo94QtLFr-g1DQJWFE_k98KJ-_3xbumBg7q9IDS_5eAdsk60Vo94QtL9_DQ-iL_a4WZoSDOR02bHhPz_3xbumBg7q9IDS_5eAWBXd8fo94QtL9_DQ-iL_a4WZoSDOR02bHhPz_3xbumBg7q9IDS_5eAuow95NA3V1Ps5EePGBL_a4WZJL4WNKBg7q9Idsk60Vtd4Ru_9_DQ-iL_a4WZWin7QFh7Od0TBg7q9IXftbzWWBXd8ftd4Ru_9_DQ-iL_a4WZ5EePGBh7Od0TBg7q9IXftbzWRxkeFyRxkeFyuMvVt9O-1YLHD8pso_-U7iT77YLotuLCACjJBg7q9ItwP8au6ZurZAS28hGf-7AJm6Bg7q9IDS_5eAdsk60VAmrej4Fr-g1DQJWFE_Bg7q9IDS_5eAsVxNqo6ZurZAzo5XCoCI14zfBg7q9IDS_5eAfCKq2CLmfv8dFr-g1DQJWFE_Bg7q9IDS_5eApZC9aPhdYnOBvOvM0M2WXfzTQJWFE_JL4WNKBg7q9Idsk60VtN56vNEQOsziQJWFE_moP7kd2bHhPzBg7q9IDS_5eAdsk60V6ZurZAEQOsziQJWFE_Q279652bHhPzBg7q9IDS_5eAkWf3XqYaCJ8kCV20x7YmIZoeFUCTGj72camMtwP8au6ZurZAPNcLDlCI14zfBg7q9IDS_5eAtwP8auUwwOdPPNcLDlCI14zfBg7q9IDS_5eAwuECyh6ZurZA9_DQ-iL_a4WZBg7q9IDS_5eAwuECyhUwwOdPS28hGf-7AJm6Bg7q9IDS_5eAdsk60VzgtyCQRTkxoimuyaACBg7q9IDS_5eAdsk60V6ZurZAdJ8HXl6jPtII7a4K8pXftbzWdsk60V6ZurZAFr-g1DQJWFE_Bg7q9IDS_5eAdsk60VUwwOdPFr-g1DQJWFE_AlnyrgBg7q9IDS_5eAsVxNqo6ZurZAFr-g1DQJWFE_Bg7q9IDS_5eAsVxNqoUwwOdPzo5XCoCI14zfBg7q9IDS_5eAWBXd8f6ZurZAFr-g1DQJWFE_Bg7q9IDS_5eAfCKq2C633-wRFr-g1DQJWFE_Bg7q9IDS_5eAzePfH2NR9-588kjmx8_eVyFtLCACjJBg7q9ItwP8auUwwOdP2YJqhzQJWFE_Bg7q9IDS_5eAdsk60VNYEjnrPNcLDlCI14zfBg7q9IDS_5eAdsk60V6ZurZA2YJqhzQJWFE_Bg7q9IDS_5eAdsk60VUwwOdPdJ8HXl6jPtIIBg7q9IDS_5eAZM7eDwM08LoMk9FyQbL_a4WZUOrxE3Bg7q9IsVxNqo6ZurZA9_DQ-iL_a4WZAlnyrgBg7q9IDS_5eAA7FdgWLXv2Hw8kjmx8C0NCpjJL4WNKZKwh49wuECyhUwwOdP9_DQ-iL_a4WZBg7q9IDS_5eAsVxNqofXUDL7PNcLDlCI14zf7a4K8pXftbzWOgcDiDunyGwBbKnyIpQJWFE_UOrxE3Bg7q9IsVxNqoUwwOdPFr-g1DQJWFE_Bg7q9IDS_5eAt95LxBt95LxBFOg8jwe5DMyVkNVBjkoaqbgfVMZiIu_6zMVyBg7q9ItwP8auUwwOdPEQOsziQJWFE_7dYkZ9Bg7q9IDS_5eAwuECyhUwwOdPFr-g1DQJWFE_7dYkZ9Bg7q9IDS_5eAdsk60VUwwOdPS28hGf-7AJm6Q27965Bg7q9IDS_5eAdsk60VlDk4lJzo5XCoCI14zfQ27965Bg7q9IDS_5eAWBXd8ffuPx2fdJ8HXl6jPtIIyml5QqbKnyIpBg7q9IDS_5eAWBXd8fCSzzWVdJ8HXl6jPtII6z8zZ01t03yxBg7q9IDS_5eA9tTtm2hcGEUbQ27965QJWFE_UOrxE3Bg7q9IwuECyh6ZurZAEQOsziQJWFE_Bg7q9IDS_5eAXmN9zZoOZY6EmoP7kdCI14zfUOrxE3Bg7q9Idsk60VqQ9F9Kzo5XCoCI14zfBg7q9IDS_5eAopJpXk1VTUSEJ6cg98QJWFE_JL4WNKBg7q9ItwP8au6ZurZAEQOsziQJWFE_Bg7q9IDS_5eAwuECyh6ZurZAFr-g1DQJWFE_Bg7q9IDS_5eAgT_VsbASsTV9U3gcY-QJWFE_tb31c7Bg7q9IsVxNqo6ZurZAEQOsziQJWFE_oqBONdQ27965Bg7q9IDS_5eAsVxNqoUwwOdPEQOsziQJWFE_oqBONdwDo2yxh7Od0TBg7q9IDS_5eAsVxNqotd4Ru_EQOsziQJWFE_oqBONdwDo2yx_3xbumBg7q9IDS_5eA2LjXQU2LjXQUTLtnFx3ly0MFhdYnOBw-E4Gp2WXfzTL_a4WZJL4WNKBg7q9IwuECyh6ZurZAPMq8gQL_a4WZmoP7kd2bHhPz_3xbumBg7q9IDS_5eAwuECyhUwwOdPPMq8gQL_a4WZQ279652bHhPz_3xbumBg7q9IDS_5eA6YR_n1PziGWJmoP7kdQJWFE_UOrxE3Bg7q9IsVxNqotN56vNFr-g1DQJWFE_-dR6TXBg7q9IDS_5eAQOrAh1QOrAh1TLtnFxw4vUonzdqhnKoSDOR0MYOAZBJL4WNKBg7q9IwuECyho94QtL9_DQ-iL_a4WZBg7q9IDS_5eAsVxNqotd4Ru_2YJqhzQJWFE_Bg7q9IDS_5eAiex_fHiZD095oSDOR0QJWFE_UOrxE3Bg7q9IsVxNqoUwwOdP2YJqhzQJWFE_Bg7q9IDS_5eANYlCrZRxBfwa3S3yNY8k8YwE1c1V8d-EjyApIL4KT-Fr-g1DFTaXfuKEGbRGIL4KT-EQOsziLI3Ff0KEGbRG2YJqhz3ILROsKEGbRG9_DQ-ifG81Gi7BZtB0KEGbRGS28hGfySeIb_KEGbRGdJ8HXlPpBhFKKEGbRGPNcLDliEzrJJKEGbRGPMq8gQVd35UfKEGbRGpf1nzplVi3cIKEGbRGRTkxoiCCgTgqKEGbRGZQKSPs3O9E_9KEGbRGPQK_cSuGtvNCKEGbRGyiaVkNOT2NaCFb18P71Z7O0dxMyQ7TSSNAUablPqmWKQyd2oKoabifgd9ZR1mopa0Nfv9pW2UXJo5GzZNFPpC0-UUwhXfhsGPKxWs67oRi_7Ba5oIT3SKH7ndATx3dhUG1N8CUsvE1uC8gBwgDmDFGpfSlU2VYHnLM1Z7O0dtoGtjVQSunAjX5-LCzV_QU2F2pmmB3Kc6qstxmRxXJ5q3MD9NtzX2TletcWsjveO24whv2AcfzGcesQw7K5JZjZk6j1Z7O0dn04ql7IbS1jYriUgUBldMwdWciGwzMqUqdOOuTfme21Z7O0dmkxg4ovLP9QSGZKEtynVQPrHzbTuKuUfANc1u9nuQljKRq-TOA3EjMdRjtKDwhv2AcbMxqwq16l19LjYciFLbRNu519i3N0LSorEqAJpONh3------3ZT5IpC_Ht2yXGfRyVuAj26X",
+    "days": "64-69,85,94,102,116,129,135,147,154,161,169,182,190,198,206,214,222,236,243,250,268,274,281,297,312,320,328,337,346,354,362,370,379,393,400,407,421,429,438,453,461,478,484,490,496,509,517,531,537,543,549,555,561,567,573,580,586,592,598,610,616,622,628,640,653,659,671,686,693,700,707,714,722,736,748,760,766,778,786,795,814,823,838,854,860,872",
     "at": [
-     "5,7-8,14,60-61,64-72,832,891-894,919,922,942-943,948,962",
-     "5,7-8,14,350-351,392-400,832,891-894,919,922,942-943,948,962",
-     "5,7-8,14,565-566,587-595,832,891-894,919,922,942-943,948,962",
-     "5,7-8,14,809-810,813-821,832,891-894,919,922,942-943,948,962"
+     "11-12,18,32,472-483,878,925-928,953-956,977,982",
+     "11-12,18,32,472-477,484-489,878,925-928,953-956,977,982",
+     "11-12,18,32,472-477,490-495,878,925-928,953-956,977,982",
+     "11-12,18,32,472-477,496-501,878,925-928,953-956,977,982"
     ],
     "other": {
-     "ab-3": "73-189,212-322,332-349,352-362,373-391,401-500,511-536,547-564,567-586,596-704,715-723,737-798,822-830",
-     "ohne-kind": "190-211,323-331,363-372,501-510,537-546,705-714,724-736,799-808"
+     "ohne-kind": "43,62-471,502-877"
     }
    },
-   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   }
  }
 }

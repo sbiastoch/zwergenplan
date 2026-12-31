@@ -8,6 +8,7 @@
      "venueId": "fabrik-potsdam",
      "title": "Groß und Klein tanzen (1,5–4 J.)",
      "summary": "Gemeinsames Tanzen, Bewegen und Spielen für Eltern und Kinder, das Bindung und Kommunikation stärkt. Für die Erwachsenen gibt es auch Zeit zum Ausruhen und Auftanken.",
+     "category": "bewegung",
      "topics": [
       "tanz",
       "bewegung"
@@ -18,7 +19,6 @@
      "price": "Kurskarte 1 (1 Kurs/Woche) 46 €, erm. 40 €, monatlich; Kurskarte 2 69 €; Kurskarte 3+ 80 €; 10er-Karte (4 Monate, alle Tanzkurse) 149 €; Probestunde 7 €",
      "url": "https://fabrikpotsdam.de/course/55",
      "sourceUrl": "https://fabrikpotsdam.de/course/55",
-     "category": "bewegung",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -77,7 +77,7 @@
    "inputHash": "1611d2bca663706981dd3d227cac7ec947f3eae6440f681815a8750ecb51a5da",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T12:05:18+01:00",
+   "checkedAt": "2026-12-31T10:29:29+01:00",
    "changedAt": "2026-12-30T12:05:18+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",
