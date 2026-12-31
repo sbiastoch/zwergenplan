@@ -13,6 +13,7 @@ import {
   type OfferResult,
   OfferVerdict,
   rateOffer,
+  unfilled,
   wilson,
 } from "./quality.ts";
 
@@ -75,6 +76,13 @@ describe("Was als Fehler zählt (Tabelle in E1)", () => {
     expect(rateOffer(verdict({ gefunden: false, termine: "unbelegt" }), page).kind).toBe("nicht-pruefbar");
     expect(rateOffer(verdict({ ort: "falsch" }), page)).toEqual({ kind: "fehler", causes: ["ort"] });
     expect(rateOffer(undefined).kind).toBe("nicht-pruefbar");
+  });
+
+  it("Lücken: was die Website nennt und die App nicht, zählt für sich und nie als Fehler (Plan 0100, M4)", () => {
+    const gaps = verdict({ preis: "fehlt", ort: "fehlt", ende: "fehlt", alter: "ohne", plaetze: "unbelegt" });
+    expect(unfilled(gaps)).toEqual(["preis", "ort"]);
+    expect(rateOffer(gaps)).toEqual({ kind: "richtig", causes: [] });
+    expect([unfilled(verdict()), unfilled(undefined)]).toEqual([[], []]);
   });
 
   it("Stellen: so viele fehlen, wie der Prüfer nennt, mindestens eins", () => {
