@@ -1,0 +1,102 @@
+# Jeder Kurs hat nur einen Knopf „Jetzt anmelden“, voll ist keiner gekennzeichnet, also sagt der Knopf nichts über Plätze; der Monatspreis gilt nur für den Kindertanz ab 4.
+heute: "2027-01-11"
+anbieter: Tanzschule Federschritt
+hinweise: []
+seiten:
+  - url: https://example.org/kinder-und-familie
+    text: |-
+      Kinder & Familie – Tanzschule Federschritt
+      Kurse
+      Paartanz
+      Hip Hop
+      Kinder & Familie
+      Hochzeitskurs
+      Events
+      Blog
+      Kontakt
+      Jetzt anmelden
+      Kinder & Familie
+      Tanzen macht von Anfang an Spaß! Unsere kleinsten Gäste kommen mit Mama, Papa, Oma oder Opa.
+      Tanzmäuse
+      Für 2- bis 3-Jährige mit Begleitung
+      montags 15:15 – 16:00 Uhr, ab 18.01.2027
+      Saal Blau
+      Hüpfen, drehen, stampfen: erste Tanzspiele zu bekannten Liedern.
+      Jetzt anmelden
+      Kindertanz
+      4 bis 6 Jahre, ohne Begleitung
+      montags 16:15 – 17:00 Uhr
+      Saal Blau
+      39 € im Monat
+      Jetzt anmelden
+      Tanzen mit Trage
+      mittwochs 10:00 – 11:00 Uhr, ab 20.01.2027
+      Saal Rot
+      Dein Baby kuschelt in der Trage, Du bekommst Bewegung. Der Kurs läuft über 8 Wochen und kostet 96 €.
+      Babys ab 3 Monaten, Tragen kann man leihen
+      Jetzt anmelden
+      Wiegenlieder & Walzer
+      donnerstags 10:00 – 10:45 Uhr, ab 21.01.2027
+      Saal Rot
+      Ganz sanft: schaukeln, summen, wiegen. 6 Wochen, mit Baby ab dem 4. Lebensmonat.
+      Jetzt anmelden
+      Schnuppertag Familie
+      Samstag, 30.01.2027, 10:00 – 13:00 Uhr
+      Alle Säle offen, unsere Trainer zeigen euch kurze Stunden aus dem ganzen Programm.
+      Jetzt anmelden
+      Häufige Fragen
+      Was ziehen wir an?
+      Bequeme Kleidung und Schläppchen oder Socken.
+      Kann ich eine Stunde nachholen?
+      Klar, im Parallelkurs.
+      Newsletter
+      E-Mail-Adresse eingeben
+      Tanzschule Federschritt, Hafenring 6
+      Impressum
+      AGB
+      Datenschutz
+angebote:
+  - titel: Tanzmäuse
+    beschreibung: Erste Tanzspiele mit Begleitung.
+    art: kurs
+    termine:
+      - 2027-01-18T15:15/2027-01-18T16:00
+      - 2027-01-25T15:15/2027-01-25T16:00
+      - 2027-02-01T15:15/2027-02-01T16:00
+    ort: Tanzschule Federschritt, Hafenring 6
+    luecken:
+      preis: null
+      alter: 24-36
+      plaetze: null
+  - titel: Tanzen mit Trage
+    beschreibung: Tanzkurs für Eltern, das Baby ist in der Trage dabei.
+    art: kurs
+    termine:
+      - 2027-01-20T10:00/2027-01-20T11:00
+      - 2027-01-27T10:00/2027-01-27T11:00
+    ort: Tanzschule Federschritt, Hafenring 6
+    luecken:
+      preis: 96 €
+      alter: 3-36
+      plaetze: null
+  - titel: Wiegenlieder & Walzer
+    beschreibung: Sanftes Schaukeln, Summen und Wiegen mit Baby.
+    art: kurs
+    termine:
+      - 2027-01-21T10:00/2027-01-21T10:45
+      - 2027-01-28T10:00/2027-01-28T10:45
+    ort: Tanzschule Federschritt, Hafenring 6
+    luecken:
+      preis: null
+      alter: 3-36
+      plaetze: null
+  - titel: Schnuppertag Familie
+    beschreibung: Kurze Probestunden aus dem ganzen Programm.
+    art: einmalig
+    termine:
+      - 2027-01-30T10:00/2027-01-30T13:00
+    ort: Tanzschule Federschritt, Hafenring 6
+    luecken:
+      preis: null
+      alter: null
+      plaetze: null

@@ -1,0 +1,91 @@
+# Laufende Gruppen nach Geburtsmonaten (kein festes Alter), Warteliste nur bei einer; der Monatsbeitrag gehört allein zur Wichtelgruppe.
+heute: "2027-01-18"
+anbieter: Kirchengemeinde St. Kilian am Berg
+hinweise: []
+seiten:
+  - url: https://example.org/gruppen/kinder
+    text: |-
+      Gruppen für Kinder und Eltern
+      Kirchengemeinde St. Kilian am Berg
+      Aktuelles
+      Gottesdienste
+      Gruppen
+      Kinder und Eltern
+      Jugend
+      Senioren
+      Kirchenmusik
+      Taufe, Trauung, Trauer
+      Kita
+      Pfarrbüro
+      Miniclubs
+      Singen, spielen, eine Geschichte hören und mit anderen Müttern und Vätern ins Gespräch kommen. Alle Gruppen treffen sich im Gemeindehaus, Untergeschoß.
+      Mo 9.30 - 11.00 Uhr
+      Miniclub Spatzen – Kinder geb. 07/2025 - 02/2026 (Warteliste)
+      Ansprechpartnerin: Frau Seidl
+      Mi 9.30 - 11.00 Uhr
+      Miniclub Finken – Kinder geb. 03/2026 - 10/2026
+      Zwei Familien können noch dazukommen.
+      Ansprechpartner: Pfr. Hagen
+      Fr 9.00 - 11.30 Uhr
+      Wichtelgruppe
+      Spielgruppe mit fester Betreuerin, die Eltern dürfen auch mal eine Tasse Kaffee trinken gehn. Für Kinder von 1 1/2 bis 3 Jahren.
+      Unkostenbeitrag 5 € im Monat für Obst und Bastelsachen
+      Zur Zeit sind alle Plätze vergeben.
+      Ansprechpartnerin: Frau Oberhofer
+      Krabbelgottesdienst
+      einmal im Monat, siehe Gottesdienste
+      Eltern-Kind-Frühstück
+      Samstag, 6. Februar 2027, 9.00 - 11.00 Uhr, Gemeindesaal
+      Erwachsene zahlen 4 €, Kinder frühstücken gratis mit. Es gibt eine Spielecke.
+      Bitte bis 2. Februar im Pfarrbüro anmelden, damit wir einkaufen können.
+      Seniorennachmittag
+      jeden 2. Dienstag, Kaffee und Kuchen 3 €
+      Pfarrbüro
+      Kirchplatz 1
+      Di und Do 9 - 12 Uhr
+      Spendenkonto auf Anfrage
+      Impressum | Datenschutz
+angebote:
+  - titel: Miniclub Spatzen
+    beschreibung: Eltern-Kind-Gruppe mit Singen, Spielen und Geschichte.
+    art: regelmaessig
+    termine:
+      - 2027-01-25T09:30/2027-01-25T11:00
+      - 2027-02-01T09:30/2027-02-01T11:00
+    ort: Gemeindehaus, Kirchplatz 1
+    luecken:
+      preis: null
+      alter: null
+      plaetze: warteliste
+  - titel: Miniclub Finken
+    beschreibung: Eltern-Kind-Gruppe mit Singen, Spielen und Geschichte.
+    art: regelmaessig
+    termine:
+      - 2027-01-20T09:30/2027-01-20T11:00
+      - 2027-01-27T09:30/2027-01-27T11:00
+    ort: Gemeindehaus, Kirchplatz 1
+    luecken:
+      preis: null
+      alter: null
+      plaetze: wenige
+  - titel: Wichtelgruppe
+    beschreibung: Spielgruppe mit fester Betreuerin.
+    art: regelmaessig
+    termine:
+      - 2027-01-22T09:00/2027-01-22T11:30
+      - 2027-01-29T09:00/2027-01-29T11:30
+    ort: Gemeindehaus, Kirchplatz 1
+    luecken:
+      preis: 5 € im Monat
+      alter: 18-36
+      plaetze: ausgebucht
+  - titel: Eltern-Kind-Frühstück
+    beschreibung: Gemeinsames Frühstück mit Spielecke.
+    art: einmalig
+    termine:
+      - 2027-02-06T09:00/2027-02-06T11:00
+    ort: Gemeindesaal, Kirchplatz 1
+    luecken:
+      preis: 4 €
+      alter: null
+      plaetze: null

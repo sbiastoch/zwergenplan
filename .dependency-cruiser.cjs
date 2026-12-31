@@ -344,7 +344,7 @@ module.exports = {
       name: "nightly-not-pflege",
       severity: "error",
       comment:
-        "Der Nachtlauf erreicht den Code der Pflege nicht, auch nicht transitiv (Plan 0049, Nachtrag 5; Arch-Review N5-1, Minor 7): Korrekturen am Seitenfinder ändern nur den Modus pflege. Typ-Importe zählen mit.",
+        "Der Nachtlauf erreicht den Code der Pflege nicht, auch nicht transitiv (Plan 0049, Nachtrag 5; Arch-Review N5-1, Minor 7): Korrekturen am Seitenfinder ändern nur den Modus pflege. Typ-Importe zählen mit. Geteilt ist nur der Bereich eines Anbieters (lib/site-scope.ts; Plan 0100, S2).",
       from: { path: "^scripts/pipeline/io/nightly\\.ts$" },
       to: {
         path: "^scripts/pipeline/(lib/site-crawl|lib/pflege[^/]*|io/pflege)\\.ts$",

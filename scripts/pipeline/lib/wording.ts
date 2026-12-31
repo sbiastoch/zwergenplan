@@ -148,10 +148,16 @@ export function keepWording(read: Offer, shown: Offer, w: WordingWindow, reread 
   const keepPrice =
     sameCost &&
     (read.price === undefined || (shown.price !== undefined && same(amounts(shown.price), amounts(read.price))));
-  const { age: _a, price: _p, ...rest } = read;
+  const { age: _a, price: _p, membershipFee: _m, ...rest } = read;
   const age = read.age ?? (movingAge(shown) || movingAge(read) ? undefined : shown.age);
-  const price = keepPrice ? shown.price : read.price;
-  const next: Offer = { ...rest, ...(price === undefined ? {} : { price }), ...(age === undefined ? {} : { age }) };
+  // Das Kennzeichen gehört zum Preis: Der Leser kennt es nicht, bei anderem Betrag gilt es nicht mehr (Plan 0100, N7)
+  const { price, membershipFee } = keepPrice ? shown : read;
+  const next: Offer = {
+    ...rest,
+    ...(price === undefined ? {} : { price }),
+    ...(price !== undefined && membershipFee ? { membershipFee } : {}),
+    ...(age === undefined ? {} : { age }),
+  };
   if (!titleHolds(shown, next, w)) return next;
   return {
     ...next,

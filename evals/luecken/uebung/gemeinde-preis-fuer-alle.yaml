@@ -1,0 +1,74 @@
+# Der Preis steht einmal für alle Eltern-Kind-Gruppen; das Angebot der freien Musikpädagogin ist ausdrücklich ausgenommen und bleibt ohne Preis.
+heute: "2027-01-04"
+anbieter: Kirchengemeinde Sankt Beispiel
+hinweise: []
+seiten:
+  - url: https://example.org/gemeinde/eltern-kind
+    text: |-
+      Eltern-Kind-Gruppen - Kirchengemeinde Sankt Beispiel
+      Gottesdienste
+      Gruppen und Kreise
+      Kinder & Jugend
+      Eltern-Kind-Gruppen
+      Kirchenmusik
+      Seniorennachmittag
+      Kita Arche
+      Friedhof
+      Spenden
+      Eltern-Kind-Gruppen im Gemeindehaus
+      Gemeinsam singen, spielen, frühstücken - egal welcher Konfession.
+      In den Schulferien treffen wir uns nicht. Bitte Hausschuhe mitbringen!
+      Krabbelkäfer
+      montags 9.30 - 11.00 Uhr, wieder ab 11.1.2027
+      für Kinder von 6 Monaten bis 1 Jahr
+      Leitung: Fr. Muster
+      Zwergentreff
+      mittwochs 9.30 - 11.00 Uhr, wieder ab 13.1.2027
+      für Kinder von 1 bis 3 J.
+      Leitung: Team
+      Die Gruppe ist zur Zeit leider voll.
+      Kosten: Für alle Eltern-Kind-Gruppen erbitten wir 45,- pro Kind und Halbjahr.
+      Zu Gast im Gemeindehaus: Klangmäuse
+      freitags 15.30 - 16.15 Uhr, ab 15.1.2027
+      Eine freie Musikpädagogin singt und trommelt mit den Kleinsten.
+      Dies ist kein Angebot der Gemeinde, Anmeldung und Bezahlung bitte direkt bei der Kursleitung erfragen.
+      Kontakt für die Eltern-Kind-Gruppen:
+      Gemeindebüro, Kirchplatz 3
+      Tel. 0000 / 12 34 0
+      Öffnungszeiten: Di u. Do 9 - 12 Uhr
+      Spendenkonto
+      Impressum | Datenschutz | Losung des Tages
+angebote:
+  - titel: Krabbelkäfer
+    beschreibung: Singen, Spielen und Frühstücken in der Gemeinde.
+    art: regelmaessig
+    termine:
+      - 2027-01-11T09:30/2027-01-11T11:00
+      - 2027-01-18T09:30/2027-01-18T11:00
+    ort: Gemeindehaus Sankt Beispiel, Kirchplatz 3
+    luecken:
+      preis: 45 € pro Halbjahr
+      alter: 6-12
+      plaetze: null
+  - titel: Zwergentreff
+    beschreibung: Eltern-Kind-Gruppe am Mittwochvormittag.
+    art: regelmaessig
+    termine:
+      - 2027-01-13T09:30/2027-01-13T11:00
+      - 2027-01-20T09:30/2027-01-20T11:00
+    ort: Gemeindehaus Sankt Beispiel, Kirchplatz 3
+    luecken:
+      preis: 45 € pro Halbjahr
+      alter: 12-36
+      plaetze: ausgebucht
+  - titel: Klangmäuse
+    beschreibung: Singen und Trommeln mit einer Musikpädagogin.
+    art: regelmaessig
+    termine:
+      - 2027-01-15T15:30/2027-01-15T16:15
+      - 2027-01-22T15:30/2027-01-22T16:15
+    ort: Gemeindehaus Sankt Beispiel, Kirchplatz 3
+    luecken:
+      preis: null
+      alter: null
+      plaetze: null

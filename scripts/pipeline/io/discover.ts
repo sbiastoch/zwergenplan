@@ -66,15 +66,8 @@ import { extractPage, type FetchedPage } from "../lib/html-extract.ts";
 import { addKlaerfall, endKlaerfall, type KlaerfallArt, klaerfallFinds } from "../lib/klaerfall.ts";
 import { anbieterVids } from "../lib/match.ts";
 import { placeholderWindow } from "../lib/placeholders.ts";
-import {
-  type CrawlFetch,
-  type CrawlScope,
-  exploreSite,
-  FIND_CRAWL,
-  findPages,
-  findScope,
-  umbrellaHosts,
-} from "../lib/site-crawl.ts";
+import { type CrawlFetch, exploreSite, FIND_CRAWL, findPages, findScope } from "../lib/site-crawl.ts";
+import { type CrawlScope, umbrellaHosts } from "../lib/site-scope.ts";
 import { hostOf, normalizeUrl } from "../lib/url.ts";
 import { GateError } from "./discover-git.ts";
 import { GONE, type Proof, type ProofContext, proveEntry, rebuildEntry } from "./discover-proof.ts";

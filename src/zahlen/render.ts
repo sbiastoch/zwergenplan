@@ -2,6 +2,7 @@
  * Zeichnet „Zwergenplan in Zahlen“ (Plan 0090, E2, E5): rein, (Daten, Auswahl) → HTML. Der Build füllt damit die Seite,
  * `main.ts` zeichnet nach jeder Auswahl die betroffenen Teile mit denselben Funktionen neu. Alles Fremde geht durch `esc`.
  */
+import type { Known } from "../domain/offer-info.ts";
 import type { RegionId } from "../domain/regions.ts";
 import { IMPRINT_PATH } from "../domain/share.ts";
 import {
@@ -9,7 +10,6 @@ import {
   type DistrictStats,
   type EmptyReason,
   type Gap,
-  type Known,
   MAP,
   type Places,
   REACH_MINUTES,

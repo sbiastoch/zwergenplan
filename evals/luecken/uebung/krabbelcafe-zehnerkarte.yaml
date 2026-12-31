@@ -1,0 +1,74 @@
+# Der Spielraum wird nur über die Zehnerkarte bezahlt; die Preise der Speisekarte und der Geburtstagsfeier gehören nicht dazu.
+heute: "2027-01-04"
+anbieter: Krabbelcafé Wolkenstein
+hinweise: []
+seiten:
+  - url: https://example.org/wolkenstein
+    text: |-
+      Krabbelcafé Wolkenstein
+      Café
+      Speisekarte
+      Spielraum
+      Gruppen
+      Geburtstage
+      Gutschein kaufen
+      Jobs
+      Willkommen im Wolkenstein!
+      Kaffee trinken, während die Kleinen krabbeln. Unser Café ist Di bis Sa von 9 bis 17 Uhr geöffnet.
+      Aus der Speisekarte
+      Cappuccino 3,40
+      Waffel mit Apfelmus 4,20
+      Babybrei des Tages 2,90
+      Unsere Gruppen
+      Krabbelrunde
+      jeden Dienstag 9.30-11h, wieder ab 12.01.27
+      für Kinder von 6 bis 14 Monaten
+      Teilnahme nur mit Zehnerkarte: 75,- € (übertragbar, 1 Jahr gültig). Einzelzahlung geht leider nicht.
+      Frühstück für Zwillingseltern
+      jeden 2. Freitag im Monat 9-11h (Januar entfällt), nächster Termin Fr 12.02.27
+      Gegenseitig Mut machen und Tipps tauschen. Reservierung unter 0000 / 77 88 99
+      Babyfotos bei uns
+      Sa 16.01.27, 10-14h, Fotografin im Haus, Shooting 35,- je Kind, 15 Min.
+      nur noch 1 Slot frei (13.30h)
+      Papa-Samstag
+      Sa 23.01.27, 10-12h
+      Väter und Kinder spielen, bauen, toben. Wir freuen uns auf euch.
+      Kindergeburtstag
+      ab 129,- € für 8 Kinder, 3 Stunden, inkl. Waffeln
+      Wolkenstein GmbH i.G.
+      Himmelsgasse 9
+      Allergene
+      Impressum
+      Datenschutz
+angebote:
+  - titel: Krabbelrunde
+    beschreibung: Angeleitete Krabbelgruppe im Café.
+    art: regelmaessig
+    termine:
+      - 2027-01-12T09:30/2027-01-12T11:00
+      - 2027-01-19T09:30/2027-01-19T11:00
+    ort: Krabbelcafé Wolkenstein, Himmelsgasse 9
+    luecken:
+      preis: Zehnerkarte 75 €
+      alter: 6-14
+      plaetze: null
+  - titel: Frühstück für Zwillingseltern
+    beschreibung: Austausch für Eltern von Zwillingen, Kinder kommen mit.
+    art: regelmaessig
+    termine:
+      - 2027-02-12T09:00/2027-02-12T11:00
+      - 2027-03-12T09:00/2027-03-12T11:00
+    ort: Krabbelcafé Wolkenstein, Himmelsgasse 9
+    luecken:
+      preis: null
+      alter: null
+  - titel: Papa-Samstag
+    beschreibung: Väter und Kinder spielen gemeinsam.
+    art: einmalig
+    termine:
+      - 2027-01-23T10:00/2027-01-23T12:00
+    ort: Krabbelcafé Wolkenstein, Himmelsgasse 9
+    luecken:
+      preis: null
+      alter: null
+      plaetze: null

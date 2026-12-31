@@ -11,6 +11,7 @@
 import { newOfferIds } from "../../../src/domain/news.ts";
 import type { Offer, OffersFile, Provider } from "../../../src/domain/schema.ts";
 import { addDays, berlinIsoDate, daysBetween, fromBerlinLocal, isoWeekday } from "../../../src/domain/time.ts";
+import { addedIn } from "./additions.ts";
 import { buildFromState } from "./build-offers.ts";
 import { rereadUnits } from "./id-gate.ts";
 import type { ProviderRaw } from "./raw.ts";
@@ -68,6 +69,8 @@ export function replayNights(nights: Iterable<HistoryNight>, freeDays: Readonly<
         sources: {},
         resting: state.resting,
         newVersion: rereadUnits(before, raws),
+        // wie im Nachtlauf: Was der Schritt „Lücken“ in dieser Nacht strich, trägt der Vorstand noch
+        matchAdded: addedIn(before),
       });
       if (built.file) state = { file: built.file, resting: built.resting ?? state.resting };
       else out.failed.push({ day, commit, reason: built.report.errors.slice(0, 2).join("; ") });

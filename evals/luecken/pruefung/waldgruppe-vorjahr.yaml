@@ -1,0 +1,92 @@
+# Alte Kurse von 2026 stehen mit anderem Preis und Platzstand noch auf der Seite, und die Kataloghinweise sind veraltet; es gilt nur, was bei 2027 steht.
+heute: "2027-02-01"
+anbieter: Naturwerkstatt Fuchsbau
+hinweise:
+  - "Waldwichtel: 75 € für 10 Vormittage (Stand 2025)"
+  - "Waldwichtel nehmen Kinder ab 1 Jahr auf (Stand 2025)"
+seiten:
+  - url: https://example.org/waldwichtel
+    text: |-
+      Waldwichtel & Co. - Naturwerkstatt Fuchsbau
+      Startseite
+      Waldwichtel
+      Kindergeburtstag
+      Für Kitas
+      Wer wir sind
+      Anfahrt
+      Waldwichtel & Co.
+      Bei jedem Wetter draussen: Wir sammeln, matschen, lauschen und machen Brotzeit auf dem Waldsofa.
+      Frühjahr 2027
+      Waldwichtel
+      Kinder ab 18 Monaten bis 3 Jahre, mit einem Erwachsenen
+      10 Vormittage, 89 € (für beide Gruppen gleich)
+      Gruppe Eichhorn: dienstags 9:30-11:30 Uhr, 2. März bis 18. Mai
+      Gruppe Igel: freitags 9:30-11:30 Uhr, 5. März bis 28. Mai
+      In der Gruppe Igel ist nur noch 1 Platz zu haben.
+      NEU: Babywald
+      donnerstags 10:00-11:30 Uhr, ab 4. März, 6 Vormittage
+      Babys von 5 bis 12 Monaten in Trage oder Wagen
+      Die Gebühr steht noch nicht fest, wir warten auf die Förderzusage.
+      Matschtag
+      Samstag, 20. März 2027, 14:00-16:30 Uhr
+      Genaueres geben wir Anfang März hier bekannt. Gummistiefel!!
+      ---------
+      Archiv
+      Herbst 2026
+      Waldwichtel dienstags, 15.9. bis 24.11.2026
+      79 €, noch 4 Plätze frei
+      Frühjahr 2026
+      Waldwichtel dienstags, 3.3. bis 19.5.2026
+      75 €, ausgebucht
+      Matschtag, 21. März 2026
+      Kinder ab 2 Jahren, 6 € pro Kind
+      ---------
+      Treffpunkt ist immer der Wanderparkplatz Fuchsbau, Forstweg.
+      Zecken: bitte Kinder nach dem Wald absuchen
+      Bei Sturm fällt die Gruppe aus, wir sagen über den Messenger Bescheid.
+      Kontakt: Ines und Matthis, wald@example.org
+      Impressum
+angebote:
+  - titel: Waldwichtel, Gruppe Eichhorn
+    beschreibung: Vormittage im Wald mit Brotzeit auf dem Waldsofa, dienstags.
+    art: kurs
+    termine:
+      - 2027-03-02T09:30/2027-03-02T11:30
+      - 2027-03-09T09:30/2027-03-09T11:30
+      - 2027-03-16T09:30/2027-03-16T11:30
+    ort: Wanderparkplatz Fuchsbau, Forstweg
+    luecken:
+      preis: 89 €
+      alter: 18-36
+      plaetze: null
+  - titel: Waldwichtel, Gruppe Igel
+    beschreibung: Vormittage im Wald mit Brotzeit auf dem Waldsofa, freitags.
+    art: kurs
+    termine:
+      - 2027-03-05T09:30/2027-03-05T11:30
+      - 2027-03-12T09:30/2027-03-12T11:30
+    ort: Wanderparkplatz Fuchsbau, Forstweg
+    luecken:
+      preis: 89 €
+      plaetze: wenige
+  - titel: Babywald
+    beschreibung: Waldspaziergänge mit Baby in Trage oder Wagen.
+    art: kurs
+    termine:
+      - 2027-03-04T10:00/2027-03-04T11:30
+      - 2027-03-11T10:00/2027-03-11T11:30
+    ort: Wanderparkplatz Fuchsbau, Forstweg
+    luecken:
+      preis: null
+      alter: 5-12
+      plaetze: null
+  - titel: Matschtag
+    beschreibung: Nachmittag zum Matschen im Wald.
+    art: einmalig
+    termine:
+      - 2027-03-20T14:00/2027-03-20T16:30
+    ort: Wanderparkplatz Fuchsbau, Forstweg
+    luecken:
+      preis: null
+      alter: null
+      plaetze: null

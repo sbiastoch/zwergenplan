@@ -1,0 +1,96 @@
+# Der Jahresbeitrag des Vereins ist freiwillig und kein Preis der Treffs; Standgebühr und Kinderbetreuung kosten etwas, gelten aber nur dort.
+heute: "2027-01-18"
+anbieter: Mütterzentrum Sonnenblick
+hinweise: []
+seiten:
+  - url: https://example.org/wochenplan
+    text: |-
+      Mütterzentrum Sonnenblick e.V.
+      Wochenplan
+      Kinderbetreuung
+      Second-Hand
+      Vermietung
+      Mitmachen
+      Kontakt
+      <#top>
+      Unser Wochenplan
+      Bei uns ist immer was los. Mitglied muss man dafür nicht sein! Wer den Verein mittragen möchte, zahlt freiwillig 30 Euro im Jahr.
+      MONTAG
+      9.30 - 12 Uhr
+      Offenes Café
+      Ankommen, Tee trinken, reden. Die Spielecke ist geöffnet.
+      15 - 17 Uhr
+      Nähtreff (Erwachsene)
+      Maschinen sind vorhanden, 4 Euro pro Nachmittag
+      DIENSTAG
+      9.30 - 11 Uhr
+      Krabbeltreff
+      Kuschelige Runde für Eltern mit Kindern von 0 bis 12 Monaten.
+      2 Euro pro Vormittag
+      MITTWOCH
+      9 - 12 Uhr
+      Kinderbetreuung "Spielstube"
+      für Kinder ab 12 Monaten, 3,50 Euro pro Stunde, bitte bis Montag anmelden, max. 8 Kinder
+      DONNERSTAG
+      15.30 - 17 Uhr
+      Zwergenwerkstatt
+      Kleben, kneten, klecksen für Kinder ab 2 mit Mama, Papa oder Oma.
+      Bitte alte Kleidung anziehen
+      FREITAG
+      geschlossen, Vermietung möglich
+      Termine
+      Sonntag, 7. Februar 2027, 14.30 - 17 Uhr
+      Faschingsfeier
+      Mit Polonaise, Krapfen und Kinderschminken. Wir freuen uns über Helferinnen!
+      Samstag, 6. März 2027, 9.30 - 12.30 Uhr
+      Basar rund ums Kind
+      Standgebühr 8 Euro, Tische sind schon alle vergeben
+      <#top>
+      Mütterzentrum Sonnenblick e.V.
+      Gartenstr. 12, Erdgeschoss
+      Der Eingang ist ebenerdig, Kinderwagen koennen im Flur stehen.
+      Impressum
+      Datenschutz
+angebote:
+  - titel: Offenes Café
+    beschreibung: Tee trinken und reden, Spielecke geöffnet.
+    art: regelmaessig
+    termine:
+      - 2027-01-25T09:30/2027-01-25T12:00
+      - 2027-02-01T09:30/2027-02-01T12:00
+    ort: Mütterzentrum Sonnenblick, Gartenstr. 12
+    luecken:
+      preis: null
+      alter: null
+  - titel: Krabbeltreff
+    beschreibung: Offene Runde für Eltern mit Baby.
+    art: regelmaessig
+    termine:
+      - 2027-01-19T09:30/2027-01-19T11:00
+      - 2027-01-26T09:30/2027-01-26T11:00
+    ort: Mütterzentrum Sonnenblick, Gartenstr. 12
+    luecken:
+      preis: 2 €
+      alter: 0-12
+      plaetze: null
+  - titel: Zwergenwerkstatt
+    beschreibung: Kleben, Kneten und Klecksen mit Begleitung.
+    art: regelmaessig
+    termine:
+      - 2027-01-21T15:30/2027-01-21T17:00
+      - 2027-01-28T15:30/2027-01-28T17:00
+    ort: Mütterzentrum Sonnenblick, Gartenstr. 12
+    luecken:
+      preis: null
+      alter: 24-36
+      plaetze: null
+  - titel: Faschingsfeier
+    beschreibung: Feier mit Polonaise, Krapfen und Kinderschminken.
+    art: einmalig
+    termine:
+      - 2027-02-07T14:30/2027-02-07T17:00
+    ort: Mütterzentrum Sonnenblick, Gartenstr. 12
+    luecken:
+      preis: null
+      alter: null
+      plaetze: null
