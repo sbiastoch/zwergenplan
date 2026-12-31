@@ -9,6 +9,7 @@ import type { SessionRule } from "./date-range.ts";
 import { type Reach, roundedDistance, roundedMinutes } from "./reach.ts";
 import type { Offer } from "./schema.ts";
 import { addDays, berlinIsoDate } from "./time.ts";
+import type { TravelMode } from "./transit-types.ts";
 
 /** So lange trägt ein Angebot das Etikett „Neu“; je Gruppe der Liste eine Woche */
 export const NEW_DAYS = 14;
@@ -63,6 +64,8 @@ export type ListGroupHead =
  */
 interface ReachBand {
   unit: "min" | "m";
+  /** nur bei Minuten: womit gerechnet ist (Plan 0096, E15) */
+  travel?: TravelMode;
   upTo?: number;
 }
 
@@ -102,13 +105,13 @@ export function groupByListing<T extends Offer>(
   return groups;
 }
 
-/** Gerundeter Wert wie auf der Karte (`reachShort`) und sein Band; „über 2 Std.“ zählt als unendlich */
+/** Gerundeter Wert wie auf der Karte (`reachTimes`) und sein Band; „über 2 Std.“ zählt als unendlich */
 function reachKey(reach: Reach): { band: ReachBand; value: number } {
-  if (reach.kind === "oepnv") {
+  if (reach.kind !== "luftlinie") {
     const { over, value } = roundedMinutes(reach.minutes);
     const minutes = over ? Number.POSITIVE_INFINITY : value;
     const upTo = MINUTE_BANDS.find((limit) => minutes <= limit);
-    return { band: upTo === undefined ? { unit: "min" } : { unit: "min", upTo }, value: minutes };
+    return { band: { unit: "min", travel: reach.kind, ...(upTo !== undefined && { upTo }) }, value: minutes };
   }
   const { unit, value } = roundedDistance(reach.meters);
   const meters = unit === "km" ? value * 1000 : value;

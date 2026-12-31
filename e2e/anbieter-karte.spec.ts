@@ -141,6 +141,8 @@ test.describe("Anbieterkarte (Plan 0055)", () => {
         },
       ],
     }));
+    // Verkehrsmittel gilt auch ohne Startpunkt für den Routen-Link (Plan 0096, E14)
+    await page.addInitScript(() => localStorage.setItem("zwergenplan.unterwegs", "auto"));
     await openTab(page);
     const props = await features(page);
     expect(props.filter((p) => p["blass"] === true)).toHaveLength(2);
@@ -151,6 +153,10 @@ test.describe("Anbieterkarte (Plan 0055)", () => {
     const sheet = page.getByRole("dialog", { name: "Familientreff Beispielhof" });
     await expect(sheet).toBeVisible();
     await expect(sheet).toContainText("2 Anbieter an diesem Ort");
+    await expect(sheet.getByRole("link", { name: /Route in Google Maps/ })).toHaveAttribute(
+      "href",
+      /&travelmode=driving$/,
+    );
     await expect(sheet.locator("button.place")).toHaveCount(2);
     await expect(sheet.locator("button.place.idle")).toContainText("Gerade keine Termine");
     await expect(sheet.getByRole("button", { name: /Nachbarhaus \(fiktiv\) abonnieren/ })).toBeVisible();

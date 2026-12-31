@@ -3,7 +3,8 @@
  *   public/data/angebote.json, public/data/site.json (dasselbe für alte App-Stände), public/data/meta.json, public/ics/**.ics,
  *   public/data/anbieter.json (Anbieterübersicht, lädt erst beim Öffnen; Plan 0010, E6),
  *   public/data/wegzeit.json (Wegzeit-Tabelle aus dem Fahrplanauszug, Plan 0009, E5/E7) und
- *   public/data/linien.json (Linien je Zelle der Tabelle, Plan 0012, E7); weitere Netze mit Angeboten
+ *   public/data/linien.json (Linien je Zelle der Tabelle, Plan 0012, E7),
+ *   public/data/auto.json (Fahrzeit mit dem Auto je Zelle aus dem Straßenauszug, Plan 0096, E5); weitere Netze mit Angeboten
  *   unter public/data/<netz>/ (`siteDataPath`, Plan 0078, E3), dort auch ihre angebote.json, site.json und anbieter.json,
  *   public/a/<id>/, public/p/<publicId>/, public/404.html (Vorschauseiten zum Teilen, Plan 0026, ADR 0020/0022),
  *   public/impressum/index.html (Impressum und Datenschutz, Plan 0034)
@@ -21,6 +22,7 @@ import { sumOf } from "../src/domain/dataset.ts";
 import { DISTRICTS_BY_REGION } from "../src/domain/districts.ts";
 import { icsContextFor, icsForSeries, icsForSession } from "../src/domain/ics.ts";
 import { seriesIcsPath, sessionIcsPath } from "../src/domain/ics-paths.ts";
+import { placeKey } from "../src/domain/place-key.ts";
 import { NETWORK_IDS, NETWORKS, type NetworkId, regionsOf } from "../src/domain/regions.ts";
 import { IMPRINT_PATH } from "../src/domain/share.ts";
 import {
@@ -32,12 +34,22 @@ import {
   toSiteData,
 } from "../src/domain/site-data.ts";
 import { packSite, type SiteFile, unpackSite } from "../src/domain/site-file.ts";
-import { decodeTransitTable, INSIDE_METERS, transitReach } from "../src/domain/transit.ts";
-import { dataSource, loadDataset, loadTimetable, networksWithData, ROOT, timetableIssues } from "./lib/load-data.ts";
+import { decodeDriveTable, decodeTransitTable, INSIDE_METERS, transitReach, valueAt } from "../src/domain/transit.ts";
+import {
+  dataSource,
+  loadDataset,
+  loadStreets,
+  loadTimetable,
+  networksWithData,
+  ROOT,
+  streetsIssues,
+  timetableIssues,
+} from "./lib/load-data.ts";
 import { withoutNews } from "./lib/push-weekly-core.ts";
 import { checkSharePages, imprintPage, notFoundPage, offerSharePage, providerSharePage } from "./lib/share-pages.ts";
 import { type StatsInput, statsOf } from "./lib/stats.ts";
 import { accessIssues, transitGates } from "./transit/gates.ts";
+import { buildDriveTable, driveGates } from "./transit/streets.ts";
 import { buildTransitTables, bytesPerCell, cityPrefixes, maxBytesPerCell, perCellIssues } from "./transit/table.ts";
 
 const source = dataSource();
@@ -201,6 +213,38 @@ for (const network of NETWORK_IDS) {
       console.error(`✗ ${issues.join("\n✗ ")}`);
       process.exit(1);
     }
+  }
+  // Fahrzeit mit dem Auto in denselben Zeilen und Spalten (Plan 0096, E5)
+  const streets = loadStreets(source, network);
+  const streetsCheck = streetsIssues(streets, { required: source === "real", network });
+  for (const w of streetsCheck.warnings) console.log(`::warning::${w}`);
+  if (streetsCheck.errors.length > 0) {
+    console.error(`✗ Autozeit ${network}:\n  ${streetsCheck.errors.join("\n  ")}`);
+    process.exit(1);
+  }
+  if (streets.kind === "ok" && decoded && table.places.length > 0) {
+    const driveStarted = performance.now();
+    const rows = Array.from(decoded.lat, (lat, i) => ({ lat, lon: valueAt(decoded.lon, i) }));
+    const byKey = new Map(places.map((p) => [placeKey(p), p]));
+    const columns = table.places.map((key) => {
+      const place = byKey.get(key);
+      if (!place) throw new Error(`Autozeit ${network}: Ort ${key} der Wegzeit-Tabelle fehlt`);
+      return place;
+    });
+    const drive = buildDriveTable(streets.streets, { id: table.id, rows, places: columns });
+    // dieselbe Prüfung wie im Browser; lehnte er die Datei ab, sähe man mit „Auto“ nur die Luftlinie
+    if (!decodeDriveTable(drive.file, table)) throw new Error(`Autozeit ${network}: auto.json passt nicht zur Tabelle`);
+    write(`data/${siteDataPath(network, "auto.json")}`, JSON.stringify(drive.file));
+    const cells = rows.length * columns.length;
+    const gzipMinutes = source === "real" ? gzipSync(drive.file.minutes).length : 0;
+    const driveCheck = driveGates({ network, ...drive.stats, gzipMinutes, cells });
+    for (const w of driveCheck.warnings) console.log(`::warning::${w}`);
+    if (driveCheck.errors.length > 0) {
+      console.error(`✗ ${driveCheck.errors.join("\n✗ ")}`);
+      process.exit(1);
+    }
+    const driveTook = ((performance.now() - driveStarted) / 1000).toLocaleString("de-DE", { maximumFractionDigits: 1 });
+    console.log(`✓ Autozeit ${network}: ${streets.streets.lat.length} Kreuzungen, ${cells} Zellen in ${driveTook} s`);
   }
   // Jeder wählbare Stadtteil der Regionen des Netzes braucht einen Zugangshalt, sonst hieße es dort „außerhalb des
   // Stadtgebiets“ (Plan 0009, Schritt 5; je Netz seit Plan 0078). Nur im echten Build: Die Fixture-Netze decken

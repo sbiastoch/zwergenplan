@@ -183,6 +183,7 @@ Weitere Kandidaten außerhalb der Tabelle in E8 haben nichts gebracht: Minifier-
 | Plan 0059, Nachtrag 1 (Zahl als Knopf, Liste im Ausschnitt als Sheet in `App` mit `discoverList`/`providerPanel`, `focusKey`, `revealsSelection`; Statusleiste per Meta-Tag und CSS. Gemessen gegen die Basis 569aa0c (112,86 kB, nach den Plänen, die seit 10be9c9 auf `main` kamen). Geschätzt waren +0,4 kB. CSS 13,97 → 14,09 kB von 15 kB (Streifen, Knopf). Lazy: `Karte JS` 430,52 → 430,58 kB von 450 kB. Bis 150 kB bleiben etwa 36,8 kB) | 112,86 kB | 113,24 kB | +0,38 kB |
 | Plan 0060 (Sheets nach unten wegwischen: `src/ui/sheet-swipe.ts` mit `swipeOutcome`, `swipesFor`, `useSheetSwipe`, eingebunden in `Dialog`; Filter-Reihenfolge ohne Änderung am Start-JS; CSS unverändert 14,155 kB; gemessen gegen 37fb047 per `vite build` mit und ohne den Einbau in `Dialog.tsx`) | 113,246 kB | 113,978 kB | +0,732 kB |
 | Plan 0070 (Kurse ohne genanntes Ende: `endUnknown` und `courseEnding` in `agenda.ts`, Texte „mehrere Termine“, „ab …“, „Weitere Termine beim Anbieter“ und „Seit … finden wir diesen Kurs nicht mehr …“. Gemessen gegen 1d2396c (114,196 kB, nach den Plänen, die seit 37fb047 auf `main` kamen). Lazy: `Export JS` 1,080 → 1,110 kB von 2 kB; CSS 14,250 → 14,263 kB) | 114,196 kB | 114,372 kB | +0,176 kB |
+| Plan 0096 (Wegzeit mit dem Auto: `TravelToggle`, `ReachShort` und `reachTimes`, Texte je Verkehrsmittel in `format.ts`, zwei Abschnitte im Wege-Sheet, Laden und Zustand der Autozeiten in `use-transit.ts`, Symbole Tram und Auto; gemessen gegen b90a3ef2. Lazy: `Wegzeit JS` 2,29 → 2,85 kB von 3 kB, `Onboarding JS` 7,29 → 7,63 kB (Nachtrag 2026-12-30); CSS 14,31 → 14,41 kB, Service Worker unverändert 6,92 kB) | 120,85 kB | 122,47 kB | +1,62 kB |
 
 ## Nachtrag (2026-10-11): Budget 101 kB, Plan 0033
 
@@ -218,3 +219,9 @@ Weitere Kandidaten außerhalb der Tabelle in E8 haben nichts gebracht: Minifier-
 - **Ausgangslage:** Die Messung mit echten Daten schwankte bei gleichem Code um 2,5 s und machte „Messungen“ immer wieder rot: `main` e45120a 2500/2520 ms, der Branch zu Plan 0088 2512/2508 und 2500/2532 ms, `main` 24f879f mit demselben Code grün. Lokal, je 14 Läufe, lag der Median bei 2288 ms ohne und 2280 ms mit Potsdam.
 - **Nutzerentscheid (2026-12-30), wörtlich: „Diese Ladeseitentests sind gefühlt andauernd rot. Setzte sie auf 3 Sekunden hoch.“** Alle LCP-Prüfungen nutzen `LCP_BUDGET_MS = 3000` (`e2e/vitals.ts`). CLS < 0,05, Schrift-Swap und `.size-limit.json` bleiben unverändert.
 - **Folge:** Wo die Nachträge oben „LCP < 2,5 s bleibt unverändert“ als Gegengewicht zum größeren Start-JS nennen, gilt jetzt 3 s. Der Puffer von rund 0,7 s zum Median ist für Schwankungen da, nicht als Raum für mehr Start-JS; die Messwerte stehen weiter in jedem CI-Log.
+
+## Nachtrag (2026-12-30): Onboarding 7,7 kB, Plan 0096
+
+- **Ausgangslage:** `Onboarding JS (lazy)` lag bei 7,29 von 7,3 kB. Der Schritt „Weg“ bekommt mit der Wahl des Verkehrsmittels ein zweites Bild (Auto) und zwei weitere Texte, beides Teil des vom Nutzer freigegebenen Mockups. Gemessen 7,63 kB. Der Umschalter selbst liegt im Start, weil Filter und Kind-Sheet ihn auch zeigen.
+- **Alternative:** Tram-Bild für alle. Es passt nicht zu „mit dem Auto“ und widerspräche dem Mockup.
+- **Folge:** `.size-limit.json` setzt `Onboarding JS (lazy)` auf 7,7 kB und führt `Auto-Daten` mit 80 kB. Der Chunk lädt nur beim ersten Öffnen; das Startbudget bleibt bei 150 kB (ADR 0061).

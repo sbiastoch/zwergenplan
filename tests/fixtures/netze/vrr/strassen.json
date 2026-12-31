@@ -1,0 +1,12 @@
+{
+  "source": {"attribution":"Fiktive Testdaten (Zwergenplan)","title":"Fiktive Straßen für Tests","url":"https://zwergenplan.app/","license":"CC0 1.0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","modified":"2026-10-01T06:00:00+02:00","fetchedAt":"2026-10-05T06:00:00+02:00"},
+  "kinds": [["secondary",50,false]],
+  "lat": [5122600,-380,-230],
+  "lon": [677300,1160,980],
+  "lights": [],
+  "from": [0,1],
+  "to": [1,1],
+  "meters": [1625,1083],
+  "kind": [0,0],
+  "signals": [0,0]
+}

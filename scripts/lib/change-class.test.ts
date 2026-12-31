@@ -56,6 +56,9 @@ describe("isDataPath: Positivliste der Daten (Plan 0067, E1)", () => {
     // schreibt der Monatslauf (Plan 0085, E4; ADR 0056)
     "data/oepnv/fahrplan.json",
     "data/netze/vrr/fahrplan.json",
+    // Straßen für die Wegzeit mit dem Auto (Plan 0096, E17)
+    "data/oepnv/strassen.json",
+    "data/netze/vrr/strassen.json",
     "data/raw/fbs-nuernberg.json",
     "data/discover/nuernberg.json",
     "data/kosten.csv",
@@ -188,7 +191,7 @@ describe("Doku liest niemand", () => {
     // liest die Prompts scripts/pipeline/prompt/quality-*.md und die Tabelle evals/guete.md (Plan 0075); unschädlich wie
     // io/extract.ts, und evals/ steht ebenso wenig auf der Positivliste
     "scripts/pipeline/io/quality.ts",
-    // liest den Prompt scripts/pipeline/prompt/admission.md (Plan 0096, E4); unschädlich wie io/extract.ts
+    // liest den Prompt scripts/pipeline/prompt/admission.md (Plan 0097, E4); unschädlich wie io/extract.ts
     "scripts/pipeline/io/admission.ts",
   ]);
   // auch Vite-Importe mit Query wie "./x.md?raw" (Arch-Review m2)

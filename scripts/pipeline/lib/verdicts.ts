@@ -1,5 +1,5 @@
 /**
- * Urteile des Aufnahme-Richters am Bestand (Plan 0096), rein: Was gilt von einer Seite, die die Pflege selbst angehängt
+ * Urteile des Aufnahme-Richters am Bestand (Plan 0097), rein: Was gilt von einer Seite, die die Pflege selbst angehängt
  * hat (`auto` im Katalog), welches Urteil bleibt nach einer neuen Lesung und was ist fällig.
  */
 import type { MergedAnbieter } from "../../../src/domain/found-venues.ts";

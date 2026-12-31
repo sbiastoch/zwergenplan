@@ -794,7 +794,7 @@ describe("G3 und zweite Fassung im selben Lauf (Plan 0049, E3)", () => {
   });
 });
 
-describe("Urteile im Pflegelauf (Plan 0096, P4)", () => {
+describe("Urteile im Pflegelauf (Plan 0097, P4)", () => {
   const both = html(
     "<h1>Kurse</h1><p>Babymassage und Musikgarten für Babys: 09.10., 13.10., 16.10., 20.10., 13.11., 17.11., 20.11.</p>",
   );

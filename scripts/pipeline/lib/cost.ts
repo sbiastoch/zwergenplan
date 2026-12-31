@@ -136,7 +136,7 @@ export const DISCOVER_BUDGET_MIN = 240;
 export const JUDGE_BRAKES: Brakes = { maxCalls: 60, maxTokens: 6_000_000 };
 
 /**
- * Grenzen des Aufnahme-Richters und der zweiten Instanz je Nacht (Plan 0096). Eine angehängte Seite braucht meist je einen
+ * Grenzen des Aufnahme-Richters und der zweiten Instanz je Nacht (Plan 0097). Eine angehängte Seite braucht meist je einen
  * Aufruf; was nicht drankommt, wartet eine Nacht und erscheint so lange nicht
  */
 export const ADMISSION_BRAKES: Brakes = { maxCalls: 60, maxTokens: 6_000_000 };

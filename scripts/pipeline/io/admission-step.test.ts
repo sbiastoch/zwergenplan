@@ -176,7 +176,7 @@ function world(...more: string[]) {
   return { night };
 }
 
-describe("Aufnahme im Nachtlauf (Plan 0096, P3)", () => {
+describe("Aufnahme im Nachtlauf (Plan 0097, P3)", () => {
   it("zeigt nur, was der Richter aufnahm, und fragt danach nicht wieder", async () => {
     const { night } = world();
     const one = await night({ day: 0, auto: [klang, matsch], first: { Matschbande: "falsch" } });
@@ -444,7 +444,7 @@ describe("Aufnahme im Nachtlauf (Plan 0096, P3)", () => {
   });
 });
 
-describe("Widerspruch zwischen zwei Seiten (Plan 0096, P4a)", () => {
+describe("Widerspruch zwischen zwei Seiten (Plan 0097, P4a)", () => {
   const rival = { kind: "widerspruch", known: 0 } as const;
   const late = event("Offener Krabbeltreff", "10:30", AUTO);
 

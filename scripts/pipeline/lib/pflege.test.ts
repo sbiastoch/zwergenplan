@@ -146,7 +146,7 @@ const proveC = (raws: Readonly<Record<string, ProviderRaw>>, events: RawEvent[],
   });
 };
 
-describe("outcomeOf: Ergebnis aus den Urteilen (Plan 0096, P4)", () => {
+describe("outcomeOf: Ergebnis aus den Urteilen (Plan 0097, P4)", () => {
   const judged = (...kinds: Array<Judged["kind"] | "offen">): Judged[] =>
     kinds.map((k) => ({ title: "x", ...(k === "offen" ? { kind: "unklar", open: true } : { kind: k }) }));
   it.each([
@@ -322,7 +322,7 @@ describe("Reihenfolge und Ruhezeit (E4, E5)", () => {
     expect(inRest(seite(), { stand: "s1", durable: false, today: "2026-10-27" })).toBe(false);
     expect(inRest(seite(), { stand: "s2", durable: false, today: "2026-10-01" })).toBe(false);
     expect(inRest(seite(), { stand: "s1", durable: true, today: "2026-10-01" })).toBe(false);
-    // `anhaengen` ruht nicht, `unklar` nur 4 Wochen (Plan 0096, P4a)
+    // `anhaengen` ruht nicht, `unklar` nur 4 Wochen (Plan 0097, P4a)
     expect(inRest(seite({ ergebnis: "anhaengen" }), { stand: "s1", durable: false, today: "2026-09-02" })).toBe(false);
     expect(inRest(seite({ ergebnis: "unklar" }), { stand: "s1", durable: false, today: "2026-09-28" })).toBe(true);
     expect(inRest(seite({ ergebnis: "unklar" }), { stand: "s1", durable: false, today: "2026-09-29" })).toBe(false);
@@ -455,7 +455,7 @@ describe("pflegeReport live (S2)", () => {
   });
 });
 
-describe("pflegeAmpel (Plan 0096, P5)", () => {
+describe("pflegeAmpel (Plan 0097, P5)", () => {
   const ampel = (abort: string | undefined, datum = "2026-09-15") =>
     pflegeAmpel({ abort, participants: ["a", "neu"], gepflegt: [{ anbieter: "a", datum }], today: TODAY });
 

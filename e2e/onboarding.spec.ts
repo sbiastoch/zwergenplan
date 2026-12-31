@@ -184,7 +184,7 @@ test.describe("Test 4: Weg und Privatsphäre", () => {
     const transit: string[] = [];
     page.on("request", (req) => {
       const path = new URL(req.url()).pathname;
-      if (/\/data\/(wegzeit|linien)\.json$/.test(path)) transit.push(path.slice(path.lastIndexOf("/") + 1));
+      if (/\/data\/(wegzeit|linien|auto)\.json$/.test(path)) transit.push(path.slice(path.lastIndexOf("/") + 1));
     });
     let release = () => {};
     const held = new Promise<void>((resolve) => {
@@ -210,11 +210,15 @@ test.describe("Test 4: Weg und Privatsphäre", () => {
     await expect(chips.getByRole("button", { name: "Egal" })).toBeEnabled();
     release();
     await expect(chips.getByRole("button", { name: "30 Min." })).toBeEnabled();
-    await expect.poll(() => [...transit].sort()).toEqual(["linien.json", "wegzeit.json"]);
+    await expect.poll(() => [...transit].sort()).toEqual(["auto.json", "linien.json", "wegzeit.json"]);
     await chips.getByRole("button", { name: "30 Min." }).click();
     await expect(chips.getByRole("button", { name: "30 Min." })).toHaveAttribute("aria-pressed", "true");
 
-    expect([...transit].sort(), "keine weiteren Requests nach Wahl und Chip").toEqual(["linien.json", "wegzeit.json"]);
+    expect([...transit].sort(), "keine weiteren Requests nach Wahl und Chip").toEqual([
+      "auto.json",
+      "linien.json",
+      "wegzeit.json",
+    ]);
     const url = new URL(page.url());
     expect([...url.searchParams.keys()]).toEqual(["wegzeit"]);
     expect(url.searchParams.get("wegzeit")).toBe("30");
@@ -373,7 +377,7 @@ test.describe("Test 10: Bestandsnutzer und Privatsphäre", () => {
     });
     const tables: string[] = [];
     page.on("request", (req) => {
-      const name = /\/(wegzeit|linien)\.json$/.exec(new URL(req.url()).pathname)?.[1];
+      const name = /\/(wegzeit|linien|auto)\.json$/.exec(new URL(req.url()).pathname)?.[1];
       if (name) tables.push(name);
     });
     await opened(page);
@@ -384,7 +388,11 @@ test.describe("Test 10: Bestandsnutzer und Privatsphäre", () => {
     await expect(intro(page).getByRole("combobox", { name: "Stadtteil" })).toHaveValue("gostenhof");
     await intro(page).getByRole("button", { name: "Überspringen" }).click();
     await expect(intro(page)).toHaveCount(0);
-    expect(tables.sort(), "je genau ein Request auf Tabelle und Linien").toEqual(["linien", "wegzeit"]);
+    expect(tables.sort(), "je genau ein Request auf Tabelle, Linien und Autozeiten").toEqual([
+      "auto",
+      "linien",
+      "wegzeit",
+    ]);
     expect(
       await page.evaluate(() => [
         localStorage.getItem("zwergenplan.geburtsdatum"),
@@ -672,6 +680,23 @@ test.describe("Test 13: Mobile-UX je Schritt", () => {
     });
   });
 
+  // Plan 0096, E15: „Beides“ hat den längsten Lead, „Auto“ ein eigenes Bild
+  for (const travel of ["Auto", "Beides"]) {
+    test(`Schritt „Weg“ mit „${travel}“ besteht die Gates, auch bei 320 px und 200 %`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
+      await opened(page);
+      await goTo(page, "weg");
+      await intro(page).getByRole("group", { name: "Unterwegs mit" }).getByRole("button", { name: travel }).click();
+      await expect(intro(page).locator(".onb-lead")).toContainText("5 Minuten fürs Parken");
+      await expectMobileUx(page);
+      await expectNoBrightIslands(page);
+      await page.setViewportSize({ width: 320, height: 640 });
+      await setTextScale(page, 2);
+      await expectNoHorizontalScroll(page);
+      await expectTextFits(page, { scale: 2 });
+    });
+  }
+
   test("Tastatur: sichtbarer Fokus auf jedem Schritt", async ({ page, isMobile }) => {
     test.skip(isMobile, "Tastatur-Fokus wird auf Desktop geprüft");
     await opened(page);
@@ -954,7 +979,7 @@ test.describe("Nachtrag 2026-10-11: Dropdown und Standort im Schritt Weg", () =>
     await opened(page);
     await goTo(page, "weg");
     await expect(intro(page).locator(".onb-lead")).toHaveText(
-      "Ich zeige, wie lange ihr mit Bus und Bahn braucht – mit höchstens einem Umstieg.",
+      "Ich zeige, wie lange ihr mit Bus und Bahn braucht, mit höchstens einem Umstieg.",
     );
     const district = intro(page).getByRole("combobox", { name: "Stadtteil" });
     await expect(district).toBeVisible();

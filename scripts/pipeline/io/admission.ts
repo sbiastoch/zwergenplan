@@ -1,5 +1,5 @@
 /**
- * Aufnahme-Richter und zweite Instanz (Plan 0096): Anleitungen in `prompt/`, Aufruf über `io/llm.ts`, Regeln in
+ * Aufnahme-Richter und zweite Instanz (Plan 0097): Anleitungen in `prompt/`, Aufruf über `io/llm.ts`, Regeln in
  * `lib/admission.ts` und `lib/appeal.ts`
  */
 import { fileURLToPath } from "node:url";

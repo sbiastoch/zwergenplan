@@ -3,6 +3,7 @@
  * in der Liste, mit Glocke (Plan 0054); ein Tipp auf die Zeile öffnet das Anbieter-Sheet. Inhalt des Dialogs, die Hülle
  * ist Dialog.tsx. Sitzungszustand, nie in der URL.
  */
+import type { RouteMode } from "../../domain/maps-link.ts";
 // `providerLine`/`idleLine` liegen im Anbieter-Chunk und sind hier nicht erreichbar, daher eine schlanke Zeile
 import { type ProviderPlace, placeProviderLine } from "../../domain/provider-places.ts";
 import { BellButton } from "../OfferCard.tsx";
@@ -10,6 +11,7 @@ import { RouteHint, routeLink } from "../Ways.tsx";
 
 export function ProviderPlaceSheet({
   place,
+  mode,
   saved,
   bellBusy,
   onToggleSaved,
@@ -17,6 +19,8 @@ export function ProviderPlaceSheet({
   onClose,
 }: {
   place: ProviderPlace;
+  /** Verkehrsmittel der Route in Google Maps (Plan 0096, E14) */
+  mode: RouteMode;
   saved: readonly string[];
   bellBusy: boolean;
   onToggleSaved: (providerId: string) => void;
@@ -30,7 +34,7 @@ export function ProviderPlaceSheet({
         <div className="grab" />
         <h2>{place.name}</h2>
         <p className="place-where">
-          <a className="place-route" {...routeLink(place.address)}>
+          <a className="place-route" {...routeLink(place.address, mode)}>
             {place.district ? `${place.address} · ${place.district}` : place.address}
             <RouteHint />
           </a>

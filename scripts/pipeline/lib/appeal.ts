@@ -1,5 +1,5 @@
 /**
- * Zweite Instanz des Aufnahme-Richters (Plan 0096, P4a), rein: Sie entscheidet, was der erste nicht sicher entscheiden
+ * Zweite Instanz des Aufnahme-Richters (Plan 0097, P4a), rein: Sie entscheidet, was der erste nicht sicher entscheiden
  * konnte, und bestätigt, bevor etwas aus der App verschwindet. Nachricht und Belegprüfung sind die des ersten.
  */
 import { z } from "zod";

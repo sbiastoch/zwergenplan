@@ -1,6 +1,6 @@
 # Aufnahme-Richter
 
-Ergebnisse von `pnpm pipeline aufnahme <satz> --model M --effort E` (Plan 0096): Der Richter entscheidet an erfundenen Seiten, welche Angebote in den Bestand kommen. Bestanden heißt: nichts falsch aufgenommen, höchstens 10 % übersehen, kein Fall ohne Urteil. `uebung` dient der Anleitung, `pruefung` der Auswahl von Modell und Stufe.
+Ergebnisse von `pnpm pipeline aufnahme <satz> --model M --effort E` (Plan 0097): Der Richter entscheidet an erfundenen Seiten, welche Angebote in den Bestand kommen. Bestanden heißt: nichts falsch aufgenommen, höchstens 10 % übersehen, kein Fall ohne Urteil. `uebung` dient der Anleitung, `pruefung` der Auswahl von Modell und Stufe.
 
 ## Gegenprobe an echten Seiten (2026-12-30)
 
@@ -21,7 +21,7 @@ Nachgemessen nach der letzten Änderung an der Belegprüfung (`501edce38fd6`; se
 
 **Entscheidung:** Opus mit `low`. Alle drei Einstellungen nehmen nichts Falsches auf und übersehen gleich viel. Opus war in der ersten Fassung am offenen Fall vorsichtiger. Sonnet mit `medium` ist ebenbürtig und wird im Trockenlauf von Etappe 2 gegen Opus verglichen. Ob die 5 % halten, zeigt erst Etappe 2.
 
-## Zweite Instanz (Plan 0096, P4a)
+## Zweite Instanz (Plan 0097, P4a)
 
 Opus mit `high`. Drei Sätze: `zweite` sind 14 eigene Seiten mit 46 Angeboten, geschrieben ohne Kenntnis der Anleitung. `zweite-unklar` und `zweite-gezeigt` fragen die Fälle des ersten Richters anders: als habe er sich nicht festgelegt, oder als stehe das Angebot schon in der App. Dort heißt „falsch aufgenommen“, dass etwas Falsches stehen bliebe, und „übersehen“, dass etwas Richtiges verschwände.
 

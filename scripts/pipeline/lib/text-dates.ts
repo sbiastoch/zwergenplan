@@ -383,7 +383,7 @@ const EARLIEST = "06:00";
 const SPAN_END =
   /(?:(?<=\d\s*(?:uhr|h)?\s*)[-–—]|(?<!\p{L})bis(?!\p{L}))\s*(?:ca\.?\s*)?\d{1,2}(?:[.:]\d{2})?(?!\d)/giu;
 /**
- * Uhrzeiten, zu denen laut Text etwas beginnen kann (Plan 0096, E2): wie `statedClocks`, aber ohne das Ende einer Spanne,
+ * Uhrzeiten, zu denen laut Text etwas beginnen kann (Plan 0097, E2): wie `statedClocks`, aber ohne das Ende einer Spanne,
  * ohne Datum, Alter und Preis. Damit wird belegt, nicht nur widerlegt
  */
 export function statedBegins(text: string): Set<string> {

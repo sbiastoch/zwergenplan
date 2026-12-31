@@ -106,7 +106,7 @@ export interface NightlyOptions {
    * Regeln) übernimmt der Lauf jedes Ergebnis wie vor dem Gate.
    */
   judge?: Judge;
-  /** Urteilt über Angebote selbst angehängter Seiten (Plan 0096); ohne erscheint dort nur, was schon ein Urteil hat */
+  /** Urteilt über Angebote selbst angehängter Seiten (Plan 0097); ohne erscheint dort nur, was schon ein Urteil hat */
   admission?: { admit: Admit; appeal: Appeal };
   /** Eintrag in `data/id-hinnehmen.yaml` für Anbieter und Beginn des Haltens; ohne: nichts hingenommen */
   accepted?: (providerId: string, heldSince: string) => { grund: string } | undefined;

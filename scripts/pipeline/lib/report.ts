@@ -94,7 +94,7 @@ export const IdGateEntry = z.object({
 });
 export type IdGateEntry = z.infer<typeof IdGateEntry>;
 
-/** Ein Urteil über ein Angebot einer selbst angehängten Seite (Plan 0096) oder, ohne `kind`, warum es keins gab */
+/** Ein Urteil über ein Angebot einer selbst angehängten Seite (Plan 0097) oder, ohne `kind`, warum es keins gab */
 const AdmissionEntry = z.object({
   provider: z.string(),
   unit: z.string(),
@@ -544,7 +544,7 @@ export function nightlyCommitMessage(r: NightlyReport, raws: Readonly<Record<str
 
 function admissionSection(entries: readonly AdmissionEntry[]): string[] {
   const out = [
-    "## Aufnahme auf angehängten Seiten (Plan 0096)",
+    "## Aufnahme auf angehängten Seiten (Plan 0097)",
     "",
     "| Anbieter | Angebot | Urteil | Grund |",
     "|---|---|---|---|",
@@ -565,7 +565,7 @@ function admissionLines(entries: readonly AdmissionEntry[]): string[] {
   const n = (f: (e: AdmissionEntry) => boolean) => entries.filter(f).length;
   const withdrawn = entries.filter((e) => e.withdrawn);
   return [
-    `Aufnahme: ${n((e) => e.kind === "neu" && !e.shown)} neu, ${n((e) => e.kind !== undefined && e.kind !== "neu" && !e.shown)} ausgeschlossen, ${withdrawn.length} zurückgenommen, ${n((e) => e.kind === undefined)} Seiten ohne Urteil (Plan 0096)`,
+    `Aufnahme: ${n((e) => e.kind === "neu" && !e.shown)} neu, ${n((e) => e.kind !== undefined && e.kind !== "neu" && !e.shown)} ausgeschlossen, ${withdrawn.length} zurückgenommen, ${n((e) => e.kind === undefined)} Seiten ohne Urteil (Plan 0097)`,
     ...withdrawn.map(
       (e) =>
         `Zurückgenommen ${e.provider}: ${e.withdrawn?.join(", ")} „${(e.title ?? "").slice(0, 80)}“ (${e.kind}: ${(e.reason ?? "").slice(0, 80)})`,

@@ -1,5 +1,5 @@
 /**
- * Aufnahme-Richter (Plan 0096), rein: Welche Angebote einer neu gefundenen Seite kommen in den Bestand? Er urteilt je
+ * Aufnahme-Richter (Plan 0097), rein: Welche Angebote einer neu gefundenen Seite kommen in den Bestand? Er urteilt je
  * Angebot; ein `neu` gilt nur, wenn die Zeilen, die er nennt, Tag, Beginn und ein Kind wirklich enthalten. Im Zweifel bleibt ein
  * Angebot draußen, anders als beim Richter des ID-Gates (`judge.ts`), der im Zweifel den alten Stand hält.
  */

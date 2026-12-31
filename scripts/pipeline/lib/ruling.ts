@@ -1,4 +1,4 @@
-/** Aus den Antworten beider Instanzen wird das Urteil am Event (Plan 0096, P3 und P4a), rein */
+/** Aus den Antworten beider Instanzen wird das Urteil am Event (Plan 0097, P3 und P4a), rein */
 import type { Admission, AdmissionKind } from "./admission.ts";
 import type { Ruling } from "./appeal.ts";
 import type { Verdict } from "./raw.ts";

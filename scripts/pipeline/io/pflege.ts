@@ -4,7 +4,7 @@
  * Kandidaten mit ihren Beilagen in ein frisches Verzeichnis unter `runs/<datum>/pflege/beweis/` (B1) und schreibt nie
  * nach `data/raw`. Live (S2) hängt der Lauf die Seiten je Anbieter an `programme` an (G3) und committet sie über
  * `live.commit` (G1, G2, G4). Welche Angebote neu sind, entscheiden der Aufnahme-Richter und die zweite Instanz (Plan
- * 0096), im Trockenlauf genauso; Zustand und `kosten.csv` schreibt er dann nach `data/`, den Commit dafür macht `cli.ts`.
+ * 0097), im Trockenlauf genauso; Zustand und `kosten.csv` schreibt er dann nach `data/`, den Commit dafür macht `cli.ts`.
  * Die reine Logik steht in `lib/pflege.ts`.
  */
 
@@ -200,7 +200,7 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
     return totalBrakeHit(calls, o.brakes);
   };
 
-  // Notbremse (Plan 0096, P5): Der Nachtlauf prüft weiter nach, und unter der Grenze hängt der nächste Lauf wieder an
+  // Notbremse (Plan 0097, P5): Der Nachtlauf prüft weiter nach, und unter der Grenze hängt der nächste Lauf wieder an
   const isPaused = isAppendPaused(o.raws, o.today);
   if (isPaused)
     runNotes.push(
@@ -572,7 +572,7 @@ interface Proof {
 /**
  * Ertragsbeweis einer Kandidatenseite (E2): Katalogeintrag mit dem Kandidaten als letzter Seite (kanonische URL),
  * Text aus der Erkundung (M5), Beilagen einmal je Anbieter, `refreshProvider` ohne Vorstand in ein frisches
- * Verzeichnis (B1), simulierter Nachtlauf, Urteil je Angebot (Plan 0096, P4). Vor dem Richter entscheiden nur Regeln,
+ * Verzeichnis (B1), simulierter Nachtlauf, Urteil je Angebot (Plan 0097, P4). Vor dem Richter entscheiden nur Regeln,
  * die kein Urteil brauchen: kein künftiger Termin, kein Kleinkindbezug, ganz mit dem Bestand vereinigt, Build-Fehler.
  */
 async function prove(

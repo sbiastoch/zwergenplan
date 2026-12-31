@@ -70,7 +70,7 @@ const linksOwnPage = (offer: Offer, provider: MergedProvider | undefined) =>
 
 /**
  * Laufende Kurse des Vorstands, die in `next` fehlen und bleiben, mit dem Lauf, seit dem sie fehlen. Es gehen: Anbieter
- * oder Ort nicht mehr im Katalog, Seite entfernt oder von einem Menschen abgelehnt, Angebot vom Richter zurückgenommen (Plan 0096). Wer seine eigene Seite verlinkt
+ * oder Ort nicht mehr im Katalog, Seite entfernt oder von einem Menschen abgelehnt, Angebot vom Richter zurückgenommen (Plan 0097). Wer seine eigene Seite verlinkt
  * (`linksOwnPage`), verlinkt ab dann die Liste.
  */
 export function runningCoursesToKeep(o: {

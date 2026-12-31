@@ -2,7 +2,7 @@
  * Pflege bekannter Anbieter (Plan 0049, E2, E4, E5), reine Logik: Vergleichsstand, simulierter Nachtlauf über den
  * Ertragsbeweis einer Kandidatenseite, Ergebnis aus den Urteilen, Reihenfolge, Ruhezeit, Zustand und Bericht.
  * Erkundung und Auswahl der Kandidaten stehen in `lib/site-crawl.ts`, Abruf und Extraktion in `io/pflege.ts`. Ob ein
- * Angebot neu ist, entscheidet der Aufnahme-Richter (Plan 0096).
+ * Angebot neu ist, entscheidet der Aufnahme-Richter (Plan 0097).
  */
 import { createHash } from "node:crypto";
 import { z } from "zod";
@@ -21,7 +21,7 @@ import { asRead } from "./wording.ts";
 const DURABLE_MIN_DAYS = 2;
 /** Ruhezeit geprüfter Kandidaten (E4): 8 Wochen */
 const REST_DAYS = 56;
-/** Was beiden Instanzen unklar blieb, bekommt früher einen neuen Versuch (Plan 0096, P4a) */
+/** Was beiden Instanzen unklar blieb, bekommt früher einen neuen Versuch (Plan 0097, P4a) */
 const RETRY_DAYS = 28;
 /** Ruhe je Ergebnis; `fehler` kommt im nächsten Lauf wieder, `anhaengen` steht danach im Katalog */
 const REST: Readonly<Partial<Record<PflegeErgebnis, number>>> = {
@@ -38,7 +38,7 @@ type Programm = Anbieter["programme"][number];
 /** G3 (E3): höchstens so viele angehängte Seiten je Anbieter und je Lauf */
 export const MAX_APPEND_PER_PROVIDER = 3;
 export const MAX_APPEND_PER_RUN = 20;
-/** So viele selbst angehängte Seiten trägt ein Anbieter zugleich (Plan 0096, P5) */
+/** So viele selbst angehängte Seiten trägt ein Anbieter zugleich (Plan 0097, P5) */
 export const MAX_AUTO_PAGES = 10;
 /** So lange zählt eine angehängte Seite, von der nichts gezeigt wird */
 const IDLE_AUTO_DAYS = 56;
@@ -187,7 +187,7 @@ export interface Judged {
   open?: true;
 }
 
-/** Ergebnis der Seite aus den Urteilen (Plan 0096, P4): ein neues Angebot genügt zum Anhängen */
+/** Ergebnis der Seite aus den Urteilen (Plan 0097, P4): ein neues Angebot genügt zum Anhängen */
 export function outcomeOf(judged: readonly Judged[]): { ergebnis: PflegeErgebnis; grund?: string } {
   const has = (...kinds: Array<Judged["kind"]>) => judged.some((j) => kinds.includes(j.kind));
   if (has("neu")) return { ergebnis: "anhaengen" };
@@ -419,7 +419,7 @@ const CARE_DAYS = 21;
 
 /**
  * Ampel des Pflegelaufs: Reicht Zeit oder Bremse nicht für alle, ist das in Ordnung, solange jeder Anbieter in den
- * letzten `CARE_DAYS` Tagen dran war (Plan 0096, P5). Wer noch nie dran war, steht im nächsten Lauf vorn.
+ * letzten `CARE_DAYS` Tagen dran war (Plan 0097, P5). Wer noch nie dran war, steht im nächsten Lauf vorn.
  */
 export function pflegeAmpel(o: {
   abort: string | undefined;
@@ -485,7 +485,7 @@ export type PflegeLauf = z.infer<typeof PflegeLauf>;
 /**
  * `anhaengen.json` eines Pflegelaufs: je Seite, die angehängt würde, Anbieter, Katalogeintrag der Seite und die neuen
  * Angebote. Geschrieben von `io/pflege.ts`, gelesen von der Messung für Ziel 1 (Nachtrag 3, Schritt C). `schatten`
- * steht nur in Läufen vor Plan 0096: Erst ein zweiter Versuch hätte die Seite angehängt.
+ * steht nur in Läufen vor Plan 0097: Erst ein zweiter Versuch hätte die Seite angehängt.
  */
 export const AnhaengenFile = z.array(
   z.object({
@@ -566,7 +566,7 @@ export function pflegeIssue(
   return {
     title: `Pflege ${o.date}: ${pages} ${pages === 1 ? "Seite" : "Seiten"} angehängt`,
     body: [
-      `Die Pflege bekannter Anbieter hat ${pages} ${what} an den Katalog angehängt. Die nächste Nacht liest sie und zeigt, was der Richter aufnimmt; später prüft sie es von selbst nach (Plan 0096). Hier ist nichts zu tun.`,
+      `Die Pflege bekannter Anbieter hat ${pages} ${what} an den Katalog angehängt. Die nächste Nacht liest sie und zeigt, was der Richter aufnimmt; später prüft sie es von selbst nach (Plan 0097). Hier ist nichts zu tun.`,
       "",
       ...lines,
       "",
