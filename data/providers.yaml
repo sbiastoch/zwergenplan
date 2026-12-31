@@ -2500,6 +2500,10 @@
       kind: html
       use: termine
       hint: Nur die Bambini-Gruppen (2–4 Jahre, mit Begleitperson), Altersstufe 1 und 2 sind ab 4. Einstieg jederzeit nach Absprache mit dem Sportbüro
+    - url: https://post-sv.de/sport/postis-kinderwelt/postis-sportschule/
+      kind: html
+      use: termine
+      auto: 2026-12-31
   availability:
     shown: ja
     how: "Kurstabellen Spalte 'Belegung' = 'Platz frei' / 'ausgebucht'; Detailseite 'Freie Plätze: ...' + Warteliste. Dauerangebote (Turnzwerge) ohne Platzanzeige"
