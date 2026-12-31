@@ -89,7 +89,7 @@
    "inputHash": "07d337bf55614b630e6b5100142ad6d1992bad9ae986cea9023dfa9008d0292b",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T10:50:10+01:00",
+   "checkedAt": "2026-12-31T22:56:38+01:00",
    "changedAt": "2026-12-31T09:33:27+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
@@ -196,7 +196,7 @@
    "inputHash": "c556536fcdde18abdd4b9d93deb98cc244a188bb6d8503035dbb0559d5888c6c",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T10:50:10+01:00",
+   "checkedAt": "2026-12-31T22:56:38+01:00",
    "changedAt": "2026-12-31T09:33:27+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
@@ -224,7 +224,7 @@
    "inputHash": "c1465d0fbbd12c0f7404e6a8f5c63f363eb7d33714f5f5ab1905901a0b7346f3",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-31T10:50:10+01:00",
+   "checkedAt": "2026-12-31T22:56:38+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
@@ -513,7 +513,7 @@
    "inputHash": "ad390e79b06d06dcd72cbca2576cb16ddeb170a8e8c2db75f7445515447b794d",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T10:50:10+01:00",
+   "checkedAt": "2026-12-31T22:56:38+01:00",
    "changedAt": "2026-12-28T14:14:22+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
@@ -578,7 +578,7 @@
    "inputHash": "e47cb9638040c0cf85d0f1e2f034c79e9c746ad340132421020a0f790f93e458",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T10:50:10+01:00",
+   "checkedAt": "2026-12-31T22:56:38+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
@@ -768,7 +768,7 @@
    "inputHash": "d38431c89d7ed8cd76c93f17ed082cb5d0a678a3e46ba151628166b39759bd12",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T10:50:10+01:00",
+   "checkedAt": "2026-12-31T22:56:38+01:00",
    "changedAt": "2026-12-31T09:33:27+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
@@ -791,6 +791,326 @@
     }
    },
    "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
+  },
+  "seite:https://post-sv.de/sport/postis-kinderwelt/postis-sportschule/": {
+   "events": [
+    {
+     "providerId": "post-sv-nuernberg",
+     "venueId": "post-sv-nuernberg-sportpark-schweinau",
+     "title": "Sportschule Bambini 1 (2-4 Jahre mit Eltern, Montag)",
+     "summary": "Bewegungsstunde für Kleinkinder, Eltern sind dabei. Teilnahme nur nach vorheriger Absprache möglich.",
+     "category": "bewegung",
+     "topics": [
+      "bewegung",
+      "eltern-kind-turnen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://post-sv.de/sport/postis-kinderwelt/postis-sportschule/",
+     "sourceUrl": "https://post-sv.de/sport/postis-kinderwelt/postis-sportschule/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung nach Absprache mit dem Sportbüro"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "16:00",
+      "end": "17:00",
+      "from": "2027-01-04",
+      "skipHolidays": true
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2026-12-31",
+      "since": "2026-12-31"
+     }
+    },
+    {
+     "providerId": "post-sv-nuernberg",
+     "venueId": "post-sv-nuernberg-theodor-billroth-schule",
+     "title": "Sportschule Bambini 2 (2-4 Jahre mit Eltern, Montag)",
+     "summary": "Bewegungsstunde für Kleinkinder, Eltern sind dabei. Teilnahme nur nach vorheriger Absprache möglich.",
+     "category": "bewegung",
+     "topics": [
+      "bewegung",
+      "eltern-kind-turnen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://post-sv.de/sport/postis-kinderwelt/postis-sportschule/",
+     "sourceUrl": "https://post-sv.de/sport/postis-kinderwelt/postis-sportschule/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung nach Absprache mit dem Sportbüro"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "16:30",
+      "end": "17:30",
+      "from": "2027-01-04",
+      "skipHolidays": true
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2026-12-31",
+      "since": "2026-12-31"
+     }
+    },
+    {
+     "providerId": "post-sv-nuernberg",
+     "venueId": "post-sv-nuernberg-reutersbrunnenschule",
+     "title": "Sportschule Bambini 3 (2-4 Jahre mit Eltern, Dienstag)",
+     "summary": "Bewegungsstunde für Kleinkinder, Eltern sind dabei. Teilnahme nur nach vorheriger Absprache möglich.",
+     "category": "bewegung",
+     "topics": [
+      "bewegung",
+      "eltern-kind-turnen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://post-sv.de/sport/postis-kinderwelt/postis-sportschule/",
+     "sourceUrl": "https://post-sv.de/sport/postis-kinderwelt/postis-sportschule/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung nach Absprache mit dem Sportbüro"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "16:00",
+      "end": "17:00",
+      "from": "2027-01-05",
+      "skipHolidays": true
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2026-12-31",
+      "since": "2026-12-31"
+     }
+    },
+    {
+     "providerId": "post-sv-nuernberg",
+     "venueId": "post-sv-nuernberg-gretel-bergmann-schule",
+     "title": "Sportschule Bambini 4 (2-4 Jahre mit Eltern, Freitag)",
+     "summary": "Bewegungsstunde für Kleinkinder, Eltern sind dabei. Teilnahme nur nach vorheriger Absprache möglich.",
+     "category": "bewegung",
+     "topics": [
+      "bewegung",
+      "eltern-kind-turnen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://post-sv.de/sport/postis-kinderwelt/postis-sportschule/",
+     "sourceUrl": "https://post-sv.de/sport/postis-kinderwelt/postis-sportschule/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung nach Absprache mit dem Sportbüro"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "15:30",
+      "end": "16:30",
+      "from": "2027-01-01",
+      "skipHolidays": true
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2026-12-31",
+      "since": "2026-12-31"
+     }
+    },
+    {
+     "providerId": "post-sv-nuernberg",
+     "venueId": "post-sv-nuernberg-gebrueder-grimm-schule",
+     "title": "Sportschule Bambini 6 (2-4 Jahre mit Eltern, Samstag)",
+     "summary": "Bewegungsstunde für Kleinkinder, Eltern sind dabei. Teilnahme nur nach vorheriger Absprache möglich.",
+     "category": "bewegung",
+     "topics": [
+      "bewegung",
+      "eltern-kind-turnen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://post-sv.de/sport/postis-kinderwelt/postis-sportschule/",
+     "sourceUrl": "https://post-sv.de/sport/postis-kinderwelt/postis-sportschule/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung nach Absprache mit dem Sportbüro"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "SA"
+      ],
+      "start": "09:00",
+      "end": "10:00",
+      "from": "2027-01-02",
+      "skipHolidays": true
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2026-12-31",
+      "since": "2026-12-31"
+     }
+    },
+    {
+     "providerId": "post-sv-nuernberg",
+     "venueId": "post-sv-nuernberg-gebrueder-grimm-schule",
+     "title": "Sportschule Bambini 7 (2-4 Jahre mit Eltern, Samstag)",
+     "summary": "Bewegungsstunde für Kleinkinder, Eltern sind dabei. Teilnahme nur nach vorheriger Absprache möglich.",
+     "category": "bewegung",
+     "topics": [
+      "bewegung",
+      "eltern-kind-turnen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://post-sv.de/sport/postis-kinderwelt/postis-sportschule/",
+     "sourceUrl": "https://post-sv.de/sport/postis-kinderwelt/postis-sportschule/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung nach Absprache mit dem Sportbüro"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "SA"
+      ],
+      "start": "10:00",
+      "end": "11:00",
+      "from": "2027-01-02",
+      "skipHolidays": true
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2026-12-31",
+      "since": "2026-12-31"
+     }
+    },
+    {
+     "providerId": "post-sv-nuernberg",
+     "venueId": "post-sv-nuernberg",
+     "title": "Sportschule Bambini Schwimmen (2-4 Jahre mit Eltern, Donnerstag)",
+     "summary": "Wasserstunde für Kleinkinder mit Eltern, um das Element Wasser kennenzulernen. Teilnahme nur nach vorheriger Absprache möglich.",
+     "category": "wasser",
+     "topics": [
+      "kleinkindschwimmen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://post-sv.de/sport/postis-kinderwelt/postis-sportschule/",
+     "sourceUrl": "https://post-sv.de/sport/postis-kinderwelt/postis-sportschule/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung nach Absprache mit dem Sportbüro"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "15:45",
+      "end": "16:30",
+      "from": "2026-12-31",
+      "skipHolidays": true
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2026-12-31",
+      "since": "2026-12-31"
+     }
+    }
+   ],
+   "inputHash": "bb94d85943c178cab7c06135c66112ee02acd10c58faba234eae17f78e458451",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "changedAt": "2026-12-31T22:56:38+01:00",
+   "read": {
+    "whole": "2026-12-31T22:56:38+01:00",
+    "until": "2027-12-31",
+    "excerpt": "3d8ef4730d75e12d",
+    "lines": "ivZBSCwB7KFTr1kinIQ6pF5CZhRHlccdh84m0g8Ds2LJFMVuhTVP4B9-8kdjAQTMDjdnbiXeiH_8TiQyiAyKd_CVQp4E0kxSmghd2FTkyTfgQ6pF5CwQpJTA-5CW25QG8h8EjzdCxUyTcFOJ-bZo2hhmgPg2xSIT_BWhyIm_nKqVzixt4jH4_uM7wXNY8D5f8mZZeAEUh6Vj4qAB-GAbg0SjZAAKUuzlddr4ARhMKinAqNXbTDlZT5HMwK3ESCuY4W5fNfVMMX8KaeRZid5JWcVXEQVbTF8tEHT95ewuECyhq8tPCkTJzg3p7_EML4_Vl-0TEHT95esVxNqoV8czJlTJzg3pSCBz99_Vl-0TEHT95eWBXd8fQFMrV5TJzg3pSp7F723UywyYEHT95etwP8au9eRpEHTJzg3pSp7F72VbTF8tEHT95esVxNqo16RppgTJzg3p50HExpMoqXCcEHT95etwP8auV8czJlTJzg3pzjJpgX5byMfAEHT95edsk60V9eRpEHTJzg3pZEvNfoTDlZT5HMwK3ESCuY4W5fNfVMMX8KaeRZid5JqlrMFk_Vl-0Tx5YXC1dsk60V5AZiO0TJzg3py0qiR2_Vl-0Tx5YXC1dsk60VUPap9mTJzg3pDlhrTP5byMfAx5YXC1sVxNqoV8czJlTJzg3py4F2MyTDlZT5HMwK3ESCuY4W5fNfVMMX8KaeRZid5JUVskAjMoqXCcRLxrp9twP8auJ3iN-tTJzg3pla0wBw3UywyYRLxrp9twP8au5AZiO0TJzg3p4vgq745byMfARLxrp9wuECyhJ3iN-tTJzg3p30NhH1DDM-RJRLxrp9WBXd8f9eRpEHTJzg3pE_B0MX3wY8NkRLxrp9fCKq2CucuNWCTJzg3pczZNRa3wY8NkRLxrp9fCKq2CHIElplTJzg3pExJWhLTDlZT5HMwK3ESCuY4W5fNfVMMX8KaeRZid5JCjEOsXVbTF8tRLxrp9sVxNqo73E6hoTJzg3pOsNmCHYh6SZ_IinDUw7zTZPzJJcKB6xfM48UE6OHQlzOFhGAP6imsrNRSs9hSupRBYO3odF9o0D2FQOc09MmeF8-x-Fh8ycab9cvbR92Zl1cOc09MmP9ujXwFh8ycapcKy3CXieP6mOc09Mma4ayc_1HNeOiTgdAhWtJNYlM7y0SfeH_V6Kd2-x9W6OETeFZwMtbbMn2UeGw2nC6uf",
+    "days": "50,56,62,68,74,80,86,99,105,111,124,130,136,142,148,154,167",
+    "at": [
+     "8,25,35,38,121-126",
+     "8,25,35,38,127-132",
+     "8,25,35,38,133-138",
+     "8,25,35,38,139-144",
+     "8,25,35,38,145-150",
+     "8,25,35,38,151-156",
+     "8,25,35,39,164-169"
+    ],
+    "other": {
+     "ab-3": "47-113",
+     "vorbei": "178-191",
+     "kein-kinderangebot": "34,175-177"
+    }
+   },
+   "partsHash": "ef5383899b89bd4b8fe6efe675ef5f179da0013be4d5f7930160f0dc86fd59eb",
+   "auto": {
+    "checks": []
+   }
   }
- }
+ },
+ "places": [
+  {
+   "id": "post-sv-nuernberg-gebrueder-grimm-schule",
+   "name": "Gebrüder-Grimm-Schule",
+   "address": "Grimmstraße 16, 90491 Nürnberg",
+   "district": "Östliche Außenstadt",
+   "geo": {
+    "lat": 49.4688501,
+    "lon": 11.126192
+   },
+   "since": "2026-12-31",
+   "foundOn": "2026-12-31"
+  }
+ ]
 }

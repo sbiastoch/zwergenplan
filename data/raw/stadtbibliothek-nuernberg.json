@@ -6,7 +6,7 @@
    "inputHash": "68a63dd302fd50c056c704c178c24ae456dede42d5e1b79cac152863df715e2f",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-31T10:50:10+01:00",
+   "checkedAt": "2026-12-31T22:56:38+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "emptySince": "2026-12-18T08:09:44+01:00",
    "read": {
@@ -89,18 +89,19 @@
      "via": "stadt-vk"
     }
    ],
-   "inputHash": "f1c1efe56a4f10a7e7e967bb4c3d1cd754c78d679be6890c27af9e451d8599d5",
+   "inputHash": "f3c2e640767d6399bac2c85dcd3ea54d7095908efe56bd676e595570e21ca5e3",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T10:50:10+01:00",
+   "checkedAt": "2026-12-31T22:56:38+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "sources": [
     "stadt-vk"
    ],
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
+    "until": "2027-12-31",
     "excerpt": "8ffb60f19b5235c6",
-    "lines": "oEhyuPQqAhj1CSjBlcv7YD11I4WUC_PSoepAoyoGcYtSHLt7UsavWUYHXsr6UykLw5bMFxNO56-iWxUjH_qYUykLw5ReRi2mUykLw5yT1r2R",
+    "lines": "oEhyuPQqAhj1CSjBlcv7YD11I4WUC_PSoepAoyoGcYtSHLt7UsavWUYHXsr6B6sym3bMFxNORxJeDZUjH_qYB6sym3ReRi2mB6sym3yT1r2R",
     "at": [
      "2-10"
     ],
@@ -108,7 +109,7 @@
      "ab-3": "11-18"
     }
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "ef5383899b89bd4b8fe6efe675ef5f179da0013be4d5f7930160f0dc86fd59eb"
   }
  }
 }

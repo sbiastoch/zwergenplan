@@ -24,6 +24,24 @@
    "district": "Östliche Außenstadt",
    "gemeinde": "Nürnberg",
    "datum": "2026-12-31"
+  },
+  "nur Name:  | Philippuskirche": {
+   "lat": 49.3808466,
+   "lon": 11.0322,
+   "adresse": "Beim Wahlbaum 20, 90453 Nürnberg",
+   "stufe": 3,
+   "district": "Südwestliche Außenstadt",
+   "gemeinde": "Nürnberg",
+   "datum": "2026-12-31"
+  },
+  "nur Name:  | Gemeindesaal": {
+   "lat": 49.4767725,
+   "lon": 11.0662204,
+   "adresse": "Cuxhavener Straße 54, 90425 Nürnberg",
+   "stufe": 3,
+   "district": "Nordwestliche Außenstadt",
+   "gemeinde": "Nürnberg",
+   "datum": "2026-12-31"
   }
  },
  "klaerfaelle": [],
@@ -1074,6 +1092,4682 @@
   {
    "anbieter": "zoff-harmonie",
    "datum": "2026-12-31"
+  }
+ ],
+ "erkundung": [
+  {
+   "anbieter": "atv-1873-frankonia",
+   "seit": "2026-12-31",
+   "offen": [
+    {
+     "url": "https://www.atv1873frankonia.de/de/mitglieder-service/deine-mitgliedschaft/mitgliedsbeitraege/",
+     "score": 99
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/individualsport/turnen-und-gymnastik/kinderturnen/",
+     "score": 98
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/_cache/downloads/4192-157a0b2eab/cms/Vereinsmagazin/_2023_Chronik_A5_lay.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/_cache/downloads/4195-1e14f46eaa/cms/Vereinsmagazin/2020_1_vereint.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/_cache/downloads/4196-0f2c20e630/cms/Vereinsmagazin/2019_3_vereint_hompage.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/_cache/downloads/4197-c67d19c66a/cms/Vereinsmagazin/2020_2_vereint_online.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/_cache/downloads/4198-15994e87dd/cms/Vereinsmagazin/2020_3_vereint_online.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/_cache/downloads/4200-7750198f65/cms/Vereinsmagazin/2021_2_vereint_online.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/_cache/downloads/4201-8abdbd79ff/cms/Vereinsmagazin/2022_1_vereint_klein.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/_cache/downloads/4202-a29256e6da/cms/Vereinsmagazin/vereint_03_2018.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/_cache/downloads/4203-3fa68c81bc/cms/Vereinsmagazin/2022_2_vereint_klein.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/_cache/downloads/4204-c65e7f1159/cms/Vereinsmagazin/2021_1_vereint_homepage.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/_cache/downloads/4205-ae581ecb9a/cms/Vereinsmagazin/2022_3_vereint_klein.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/_cache/downloads/4215-833b60b232/cms/Downloads/Leitfaden-Ubungsleiter-Trainer_Abrechnung.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/_cache/downloads/4216-e4f9733b5e/cms/Downloads/Anderungsantrag_2023_11.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/_cache/downloads/4217-f17f0d6189/cms/Downloads/SEPA_Lastschriftmandat_2023_11.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/_cache/downloads/4221-d565e08ce7/cms/Downloads/2023_UL-Abrechnung.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/_cache/downloads/4623-ee97f01180/cms/Downloads/2025_Beitragsordnung_ATV_1873_Frankonia.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/_cache/downloads/4624-f7607d89df/cms/Downloads/2025_Satzung_ATV_1873_Frankonia.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/_cache/downloads/5004-4514f50957/cms/Abteilungen/Reha-Sport/2025_RehaAktivReisen_Plakat-1-komprimiert.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/_cache/downloads/5059-68b61962be/cms/Abteilungen/Judo/Ausschreibung_2-Walhalla-Pokal-U12U14_BJV-Sichtung-1.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/_cache/downloads/5197-5e1276928f/cms/Downloads/Finanzordnung-ATV-1873-Frankonia-Nuernberg.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/_cache/downloads/5367-9b9a096e7b/cms/Abteilungen/Reha-Sport/2026_RehaAktivReisen.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/_cache/downloads/5459-bcbe62aa8c/cms/Abteilungen/Tennis/ATV-Nurnberger-Jugend-Cup_Februar-2027.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/_cache/downloads/5467-0e3da851ff/cms/Abteilungen/Berg--und-Wintersport/L-a-u-f-p-l-a-n----2-0-2-6.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/_cache/downloads/5970-eb40d12788/cms/Sportstaetten/Sportpark-Sued/Karte1.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/_cache/downloads/5971-0565f0ef84/cms/Sportstaetten/Sportpark-Sued/8318dc72-6f77-4e27-84b4-6d8ee35454c8.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/_cache/downloads/6003-3fa4b76cbf/cms/Downloads/Mitgliedsantrag_2026-ab-09.11.2026.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/leichte-sprache/sport-fuer-alle/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/leichte-sprache/ueber-den-dosb/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/leichte-sprache/warum-sport-wichtig-ist/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/news/abteilungs-news/?news278_page=2#moduleWrapper278",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/news/abteilungs-news/?news278_page=3#moduleWrapper278",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/news/newsroom/erstes-lenkballturnier-in-nuernberg/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/deinen-sport-finden/deutsches-sportabzeichen/sportabzeichen-erwerben/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/deinen-sport-finden/deutsches-sportabzeichen/sportabzeichen-und-inklusion/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/deinen-sport-finden/sportsuche/?Special_Club_SearchList108_page=10&search108=#moduleWrapper108",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/deinen-sport-finden/sportsuche/?Special_Club_SearchList108_page=11&search108=#moduleWrapper108",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/deinen-sport-finden/sportsuche/?Special_Club_SearchList108_page=2&search108=#moduleWrapper108",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/deinen-sport-finden/sportsuche/?Special_Club_SearchList108_page=29&search108=#moduleWrapper108",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/deinen-sport-finden/sportsuche/?Special_Club_SearchList108_page=3&search108=#moduleWrapper108",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/deinen-sport-finden/sportsuche/?Special_Club_SearchList108_page=4&search108=#moduleWrapper108",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/deinen-sport-finden/sportsuche/?Special_Club_SearchList108_page=5&search108=#moduleWrapper108",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/deinen-sport-finden/sportsuche/?Special_Club_SearchList108_page=6&search108=#moduleWrapper108",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/deinen-sport-finden/sportsuche/?Special_Club_SearchList108_page=7&search108=#moduleWrapper108",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/deinen-sport-finden/sportsuche/?Special_Club_SearchList108_page=8&search108=#moduleWrapper108",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/deinen-sport-finden/sportsuche/?Special_Club_SearchList108_page=9&search108=#moduleWrapper108",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/ballsport/prellball/aktuelles/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/ballsport/tischtennis--pingpongparkinson/aktuelles/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/ballsport/volleyball/aktuelles/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/individualsport/rhythmische-sportgymnastik/aktuelles/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/individualsport/schwimmen-und-aquasport/formulare-Schwimmen-Aquasport-Schwimmschule/formulare-Schwimmen-Probetraining-Turmspringen-Nuernberg/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/individualsport/schwimmen-und-aquasport/schwimmen-infos-ATV1873Frankonia/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/individualsport/schwimmen-und-aquasport/schwimmen-infos-ATV1873Frankonia/info-aktuelles-Schwimmen-ATV1873Frankonia/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/individualsport/schwimmen-und-aquasport/schwimmen-infos-ATV1873Frankonia/infos-ansprechpartner-Schwimmen-ATV1873Frankonia/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/individualsport/schwimmen-und-aquasport/schwimmen-infos-ATV1873Frankonia/infos-schwimmabzeichen-Schwimmen-ATV1873Frankonia/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/individualsport/schwimmen-und-aquasport/turmspringen-nuernberg/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/individualsport/spielgolf/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/individualsport/spielgolf/aktuelles/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/individualsport/spielgolf/ansprechpartnerinnen/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/individualsport/tanz/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/individualsport/tanz/aktuelles/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/individualsport/tanz/ansprechpartnerinnen/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/individualsport/tanz/boogie-woogie/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/individualsport/tanz/boogie-woogie/boogie-woogie-erwachsene/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/individualsport/tanz/boogie-woogie/boogie-woogie-swing-geschickte/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/individualsport/tanz/boogie-woogie/boogie4kids/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/individualsport/tanz/boogie-woogie/tanz-formulare/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/individualsport/tanz/klassischer-tanz/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/individualsport/tanz/moderner-tanz/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/individualsport/tanz/trainingszeiten/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/individualsport/turnen-und-gymnastik/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/kampfsport/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/kampfsport/aikido/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/kampfsport/aikido/aktuelles/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/kampfsport/aikido/ansprechpartnerinnen/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/kampfsport/aikido/trainingszeiten/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/kampfsport/judo/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/kampfsport/judo/aktuelles/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/kampfsport/judo/aktuelles/auszeichnung-inklusion-in-unserer-judoabteilung/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/kampfsport/judo/aktuelles/fit-fuer-vielfalt---bewegung-fuer-alle/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/kampfsport/judo/aktuelles/infos-und-downloads/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/kampfsport/judo/ansprechpartnerinnen/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/kampfsport/judo/trainingszeiten/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/kampfsport/karate/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/kampfsport/karate/aktuelles/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/kampfsport/karate/ansprechpartnerinnen/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/kampfsport/karate/trainingszeiten/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/kampfsport/katori/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/kampfsport/kickboxen/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/kampfsport/kickboxen/aktuelles/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/kampfsport/kickboxen/ansprechpartnerinnen/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/kampfsport/kickboxen/trainingszeiten/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/kampfsport/taekwondo/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/kampfsport/taekwondo/aktuelles/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/kampfsport/taekwondo/ansprechpartnerinnen/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/kampfsport/taekwondo/trainingszeiten/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/kids/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/kids/ganztagsbetreuung/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/kids/ganztagsbetreuung/aktuelles/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/kids/ganztagsbetreuung/ansprechpartnerinnen/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/kids/kidissimo/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/kids/kidissimo/aktuelles/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/kids/kidissimo/ansprechpartnerinnen/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/kids/kidissimo/kidissimo-ballschule/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/kids/kidissimo/kidissimo-entdecker/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/kids/kidissimo/kidissimo-next-level/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/kids/kidissimo/kidissimo-Workshop/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/kids/sportcamps/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/kids/sportcamps/aktuelles/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/kids/sportcamps/ansprechpartnerinnen/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/sonstiges/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/sonstiges/atv-eventlocations/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/sonstiges/atv-eventlocations/tennisheim/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/sonstiges/atv-eventlocations/tennisheim/tennisheim-mieten/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/sonstiges/gebersdorf-bewegt/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/sonstiges/gebersdorf-bewegt/aktuelles/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/sonstiges/gebersdorf-bewegt/ansprechpartnerinnen/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/sonstiges/gebersdorf-bewegt/trainingszeiten/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/sonstiges/pickleball/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/sonstiges/protectissimo-selbstbehauptungstraining/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/unser-verein/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/unser-verein/ATV-1873-Frankonia-Nuernberg-eV/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/unser-verein/geschaeftsstelle/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/unser-verein/sponsoren-partner/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/unser-verein/sponsoren-partner/kooperationen/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/unser-verein/sponsoren-partner/sponsor-werden/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/unser-verein/sportstaetten/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/unser-verein/sportstaetten/externe-sportstaetten/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/unser-verein/sportstaetten/externe-sportstaetten/externe-schwimmhallen/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/unser-verein/sportstaetten/externe-sportstaetten/externe-sporthallen/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/unser-verein/sportstaetten/sportpark-sued/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/unser-verein/sportstaetten/sportpark-sued/der-geier-im-sportpark-sued/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/unser-verein/sportstaetten/sportpark-sued/spielgolf/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/unser-verein/sportstaetten/sportpark-sued/tennisanlage-sued/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/unser-verein/sportstaetten/sportpark-sued/tennishalle-sued/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/unser-verein/sportstaetten/sportpark-sued/unsere-sportanlage/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/unser-verein/sportstaetten/sportpark-west/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/unser-verein/sportstaetten/sportpark-west/fitissimo/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/unser-verein/sportstaetten/sportpark-west/niwaki-asia---sushi--poke-bowl/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/unser-verein/sportstaetten/sportpark-west/tennisanlage-west/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/unser-verein/sportstaetten/sportpark-west/unsere-sportanlage/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/unser-verein/vereinshistorie/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/unser-verein/vereinsstruktur/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/unser-verein/vorstand/",
+     "score": 0
+    },
+    {
+     "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/individualsport/schwimmen-und-aquasport/formulare-Schwimmen-Aquasport-Schwimmschule/entschuldigung-Schwimmen-Auqasport-Schwimmschule/",
+     "score": -1
+    }
+   ],
+   "besucht": "006ece7200f7b9150439382e06391a9c06c39846071a1aa907a90f79089dbcac09cc38ff0d95e9411099b2b8118442d912c4dc6313b6c9ce145dbd3f14ac07d514c131951a8227fa1ac8572b1af2b4391bde19191d512d6b1d95efa01dd764941e7cb9731fdd34242013243a2194ad7a2360b5d323854afb23a22d5824b6953a2b53b5b02c35d9502c9387e62d9b54382ee17a6c30de82ac364908df384121443a36ba3b3ae61b9b3baa70e03cfec8c23f762c4e40bb49644154b2334199a5634755672c480f6fcb4afd89dc4b67f3824bd84d534cfea1aa51dc29875254af1853d19c6f553735ae56a2a2fe56b53f7e570178ed5777c93558eff418598745d05c6a7bdf5ca92b4d5dafeb875fe0b3fd5ff4c71a624ffead62bc52ff640da5d865a484a865e7ce8066074dbf6724a9476874be9768b715d46a54ffc76a550d336b2a9c3b6dd2d3036e8f05006e9725e470a56bad723f836372df23fe7457733e749c879f76d1047a7ab226dd7bbcad897c3200d77d67bb2d7ddac0c47f9d177d7fe38d3d8061c55480f2dadc81076354812bbdbf82bf5d668589ab6e8765848c8767580b892262f98a0e91098a1659f68ac90a488b8f0c2d8fda85559283d05192e7e37f94a7050b94b60fb3983101a598fd01929fc20719a0b394f8a20fc4c7a722058ea79549ffa843137aa9239e6fa976529dab5d7619ab618ed7ab94a26dabdb2d59ac1fdc45aca6403eae10732aae23fa84aff11883affc7aa7b10287ebb120fcc4b22456afb2b9acf3b3a0e4dcb4aaa215b5f89ecfb612deffb8e5dcf4bab7f831bac43cbbbb0ca3bfbb26ac01bcd2cee6bec1445ac36182f1c4678ad0c6ba7ac5c7169bc5ca6d5c27cb8451bfcbc98cb2ce449194d0e79215d1421687d1434b4bd1ea8addd4e1a750d555c370d6ea7ae6d9fe521cda21095adb3efcefdb8460dddccb18a6dce5b643dde36ad5ddfbde3fdf74b6cce36bffbbe3b087f2e5643e45e5b418a8e681bfcbe6b07a60e7f1e4bce84c63e7e8516ca9e9b67acbe9ebd5dfec966dc5ed3a7577ef77a0f3f10d10a3f4303f15f50a3dd7f5b0763ef9409d6efc738148fe9cfb2bff7972d6"
+  },
+  {
+   "anbieter": "babykonzert-nuernberg",
+   "seit": "2026-12-31",
+   "offen": [
+    {
+     "url": "https://babykonzert.de/adventskalender-16-tuerchen/",
+     "score": 1
+    },
+    {
+     "url": "https://babykonzert.de/1-adventskerze-2/",
+     "score": 0
+    },
+    {
+     "url": "https://babykonzert.de/1-adventskerze-3/",
+     "score": 0
+    },
+    {
+     "url": "https://babykonzert.de/1-adventskerze/",
+     "score": 0
+    },
+    {
+     "url": "https://babykonzert.de/2-adventskerze-2/",
+     "score": 0
+    },
+    {
+     "url": "https://babykonzert.de/2-adventskerze-3/",
+     "score": 0
+    },
+    {
+     "url": "https://babykonzert.de/2-adventskerze/",
+     "score": 0
+    },
+    {
+     "url": "https://babykonzert.de/3-adventskerze-2/",
+     "score": 0
+    },
+    {
+     "url": "https://babykonzert.de/3-adventskerze-3/",
+     "score": 0
+    },
+    {
+     "url": "https://babykonzert.de/3-adventskerze/",
+     "score": 0
+    },
+    {
+     "url": "https://babykonzert.de/4-adventskerze-2/",
+     "score": 0
+    },
+    {
+     "url": "https://babykonzert.de/4-adventskerze-3/",
+     "score": 0
+    },
+    {
+     "url": "https://babykonzert.de/4-adventskerze/",
+     "score": 0
+    },
+    {
+     "url": "https://babykonzert.de/ab-jetzt-limitiertes-kontigent-an-reduzierten-karten/",
+     "score": 0
+    },
+    {
+     "url": "https://babykonzert.de/alarm-fake-in-frankfurt-main-auf-facebook-unterwegs/",
+     "score": 0
+    },
+    {
+     "url": "https://babykonzert.de/bambinchen-unser-grosser-helfer/",
+     "score": 0
+    },
+    {
+     "url": "https://babykonzert.de/blog/page/6/",
+     "score": 0
+    },
+    {
+     "url": "https://babykonzert.de/blog/page/7/",
+     "score": 0
+    },
+    {
+     "url": "https://babykonzert.de/category/allgemein/",
+     "score": 0
+    },
+    {
+     "url": "https://babykonzert.de/interessantes-zum-thema-stillen/",
+     "score": 0
+    },
+    {
+     "url": "https://babykonzert.de/nikolaus-aktion/",
+     "score": 0
+    },
+    {
+     "url": "https://babykonzert.de/nikolaus/",
+     "score": 0
+    },
+    {
+     "url": "https://babykonzert.de/uih-zum-ersten-mal-4-konzerte-in-berlin/",
+     "score": 0
+    },
+    {
+     "url": "https://babykonzert.de/und-wieder-verschoben/",
+     "score": 0
+    },
+    {
+     "url": "https://babykonzert.de/vielen-dank-bambinchen/",
+     "score": 0
+    },
+    {
+     "url": "https://babykonzert.de/vielen-dank-dm-drogeriemarkt/",
+     "score": 0
+    },
+    {
+     "url": "https://babykonzert.de/wir-in-klassik-radio/",
+     "score": 0
+    }
+   ],
+   "besucht": "02dacef703b819ac0408d51604bf5b69184621f41efa705427281be4301146e830c88f30324156c63974b1ea3cc7deec3e1da28342ca2783462d735c4d647dda578e44655c4ad0715d00212d63ad7de76ad404986b1210566c4bd7ba6c956cb8702046cf7874dd2c806c794181e2acda871b1e758b223ec19a6f3ec99fa99be5af35c0caaf3f428cb09199b8bcffbfc7bde1c3b5c0986c02cef61861d376ba16e323c4eee9ece675f61ad325f87b11faf9b88b33fd5a587b"
+  },
+  {
+   "anbieter": "brk-familienzentrum",
+   "seit": "2026-12-31",
+   "offen": [
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/angebote/kinder-jugend-und-familie/kindertageseinrichtungen/kindergarten-lindenhain.html",
+     "score": 99
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/angebote/kinder-jugend-und-familie/kindertageseinrichtungen/kinderhaus-woehrder-stadtteilkinder.html",
+     "score": 99
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder.html",
+     "score": 98
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/angebote/kinder-jugend-und-familie/jugendrotkreuz.html",
+     "score": 98
+    },
+    {
+     "url": "https://www.brk.de/angebote/kinder-jugend-und-familie.html",
+     "score": 2
+    },
+    {
+     "url": "https://www.brk.de/angebote/kinder-jugend-und-familie/babysitterausbildung-und-vermittlung.html",
+     "score": 2
+    },
+    {
+     "url": "https://www.brk.de/angebote/kinder-jugend-und-familie/beratung-zur-kur-und-erholung.html",
+     "score": 2
+    },
+    {
+     "url": "https://www.brk.de/angebote/kinder-jugend-und-familie/familienhilfen.html",
+     "score": 2
+    },
+    {
+     "url": "https://www.brk.de/angebote/kinder-jugend-und-familie/hilfen-zur-erziehung.html",
+     "score": 2
+    },
+    {
+     "url": "https://www.brk.de/angebote/kinder-jugend-und-familie/jugendarbeit.html",
+     "score": 2
+    },
+    {
+     "url": "https://www.brk.de/angebote/kinder-jugend-und-familie/kindertageseinrichtungen.html",
+     "score": 2
+    },
+    {
+     "url": "https://www.brk.de/angebote/kinder-jugend-und-familie/mehrgenerationenhaus.html",
+     "score": 2
+    },
+    {
+     "url": "https://www.brk.de/angebote/kinder-jugend-und-familie/schwangerschaftsberatung.html",
+     "score": 2
+    },
+    {
+     "url": "https://www.brk.de/angebote/gesundheit/gesundheitsprogramme.html",
+     "score": 1
+    },
+    {
+     "url": "https://brk.de/spenden",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/aktuell/flyer-und-broschueren/download.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/aktuell/ims-app.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/aktuell/oeffentliche-ausschreibungen-des-brk.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/aktuell/projekte/innovation.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/aktuell/projekte/sozialer-besser-staerker.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/aktuell/zeitzeugen-projekt.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/angebote.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/angebote/alltagshilfen/alten-service-zentren.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/angebote/alltagshilfen/ambulante-pflege.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/angebote/alltagshilfen/ambulante-wohngemeinschaften.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/angebote/alltagshilfen/besuchsdienst.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/angebote/alltagshilfen/betreuungsangebote.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/angebote/alltagshilfen/einkaufsservice.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/angebote/alltagshilfen/entlastende-hilfen-fuer-pflegende.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/angebote/alltagshilfen/essen-auf-raedern.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/angebote/alltagshilfen/fahrdienst.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/angebote/alltagshilfen/hausnotruf.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/angebote/alltagshilfen/hauswirtschaftliche-hilfen.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/angebote/alltagshilfen/hilfsmittelverleih.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/angebote/alltagshilfen/pflegeberatung.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/angebote/alltagshilfen/tagespflege.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/angebote/angebotsfinder.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/angebote/bevoelkerungsschutz-und-rettung/rettungsdienst.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/angebote/bildung-im-brk/anfrage-zur-berufsausbildung.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/angebote/bildung-im-brk/bildungsangebote.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/angebote/bildung-im-brk/brk-bildungsverbund.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/angebote/erste-hilfe/kleiner-lebensretter.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/angebote/existenzsichernde-hilfe/kleidercontainer.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/angebote/existenzsichernde-hilfe/kleiderkammern.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/angebote/existenzsichernde-hilfe/kleiderlaeden.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/angebote/existenzsichernde-hilfe/schuldnerberatung.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/angebote/existenzsichernde-hilfe/wohnungslosigkeit.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/angebote/gesundheit/beratung-fuer-krebskranke.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/angebote/gesundheit/kliniken-und-krankenhaeuser.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/angebote/gesundheit/rueckholdienst.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/angebote/gesundheit/selbsthilfegruppen.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/angebote/kleidercontainerfinder.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/angebote/menschen-mit-behinderungen/allgemeine-unterstuetzungsangebote.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/angebote/menschen-mit-behinderungen/menschen-mit-psychischen-erkrankungen.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/angebote/menschen-mit-behinderungen/menschen-mit-unterschiedlichen-behinderungen.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/angebote/migration-und-integration/angebote-fuer-vulnerable-und-psychisch-hochbelastete-gefluechtete.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/angebote/migration-und-integration/beratung-fuer-zuwanderer.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/angebote/migration-und-integration/integrationsangebote.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/angebote/migration-und-integration/veroeffentlichungen.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/angebote/migration-und-integration/weitere-projekte.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/angebote/wohnen-und-betreuung/betreutes-wohnen.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/angebote/wohnen-und-betreuung/hospizangebote.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/angebote/wohnen-und-betreuung/kurzzeitpflege.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/angebote/wohnen-und-betreuung/senioren-wohnberatung.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/angebote/wohnen-und-betreuung/stationaere-altenpflege.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/bereitschaften.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/bereitschaften/fachdienste-der-brk-bereitschaften.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/bergwacht.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/blog.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/ehrenamt.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/fileadmin/user_upload/LkSG_Bericht_2023.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/ihr-weg-zu-uns.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/integrierte-leitstellen.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/jugendrotkreuz.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/kontakt/brk.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/mitwirken/aenderung-ihrer-adresse.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/mitwirken/aenderung-ihrer-bankverbindung.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/mitwirken/engagement/freiwilligendienste-im-ausland.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/mitwirken/engagement/freiwilligendienste.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/mitwirken/faq-haustuer-fundraising.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/mitwirken/fragen-zu-ihrer-mitgliedschaft.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/mitwirken/mitglied-im-brk-werden.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/rotes-kreuz/adressen.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/rotes-kreuz/kontakt/beschwerde-lob.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/rotes-kreuz/selbstverstaendnis.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/rotes-kreuz/selbstverstaendnis/auftrag.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/rotes-kreuz/selbstverstaendnis/geschichte.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/rotes-kreuz/selbstverstaendnis/grundsaetze.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/rotes-kreuz/selbstverstaendnis/leitbild.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/rotes-kreuz/selbstverstaendnis/transparenz.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/rotes-kreuz/selbstverstaendnis/vielfalt.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/rotes-kreuz/ueber-uns.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/rotes-kreuz/ueber-uns/das-deutsche-rote-kreuz.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/rotes-kreuz/ueber-uns/landesgeschaeftsstelle/forschung.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/rotes-kreuz/ueber-uns/landesversammlung.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/rotes-kreuz/ueber-uns/landesvorstand.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/rotes-kreuz/ueber-uns/organigramm-der-landesgeschaeftsstelle.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/rotes-kreuz/ueber-uns/satzung.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/rotes-kreuz/ueber-uns/satzung/",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/rotes-kreuz/ueber-uns/tochtergesellschaften.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/rotes-kreuz/ueber-uns/verbandsstruktur.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/rotes-kreuz/ueber-uns/verbandsstruktur/landeshaushaltsausschuss.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/rotes-kreuz/ueber-uns/verbandsstruktur/praesidium.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/service/sitemap.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/spenden/blut-spenden.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/spenden/formular.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/startseite.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/suchdienst.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/verguetung-im-brk.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/wasserwacht.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.brk.de/wohlfahrts-und-sozialarbeit.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/angebote.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/angebote/alltags-und-versorgungshilfen.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/angebote/alltags-und-versorgungshilfen/essen-auf-raedern.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/angebote/alltags-und-versorgungshilfen/hausnotruf.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/angebote/alltags-und-versorgungshilfen/hausnotruf/unsere-pakete.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/angebote/alltags-und-versorgungshilfen/kleiderkammer.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/angebote/alltags-und-versorgungshilfen/nuernberger-tafel.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/angebote/beratung.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/angebote/beratung/beratung-fuer-fluechtlinge.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/angebote/beratung/beratung-und-unterstuetzung-von-menschen-mit-behinderung.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/angebote/beratung/kontaktformular-beratung.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/angebote/beratung/migrationsberatung.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/angebote/beratung/rueckkehrberatung.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/angebote/beratung/sozialberatung.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/angebote/beratung/suchdienst.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/angebote/betreuung-und-pflege.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/angebote/betreuung-und-pflege/betreutes-wohnen.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/angebote/betreuung-und-pflege/betreutes-wohnen/betreutes-wohnen-am-langwassersee.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/angebote/betreuung-und-pflege/betreutes-wohnen/betreutes-wohnen-sonnenhof-60-plus.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/angebote/betreuung-und-pflege/pflegeheime.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/angebote/bevoelkerungsschutz-und-rettung.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/angebote/bevoelkerungsschutz-und-rettung/gemeinschaften.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/angebote/bevoelkerungsschutz-und-rettung/katastrophenschutz.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/angebote/bevoelkerungsschutz-und-rettung/rettungsdienst-und-krankentransport.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/angebote/gebrauchtwaren-und-wertstoffe.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/angebote/gebrauchtwaren-und-wertstoffe/flohmarkt.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/angebote/gebrauchtwaren-und-wertstoffe/gebrauchtwarenhalle.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/angebote/gebrauchtwaren-und-wertstoffe/geschirrverleih.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/angebote/gebrauchtwaren-und-wertstoffe/kleider-und-buecherladen.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/angebote/gebrauchtwaren-und-wertstoffe/kleidersammlung.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/angebote/gebrauchtwaren-und-wertstoffe/moebellager-und-wohnungsraeumungen.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/angebote/gebrauchtwaren-und-wertstoffe/wertstoffhoefe.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/angebote/museum.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/angebote/museum/kontaktformular-museum.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/angebote/museum/rot-kreuz-museum-nuernberg.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/angebote/museum/spendenprojekt-opel-blitz.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/angebote/senioren.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/angebote/senioren/kontaktformular-senioren.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/angebote/senioren/projekt-mi-poruch-mi-razom.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/angebote/senioren/seniorennetzwerk-nordostbahnhof.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/angebote/senioren/seniorennetzwerk-woehrd.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/angebote/senioren/seniorentreff-woehrd.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/angebote/senioren/sigena-stuetzpunkt-nordostbahnhof.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/engagement.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/engagement/bereitschaften/buchung-sanitaetsdienst.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/engagement/spalte-5/mitmachen/ehrenamtlich-engagieren.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/fileadmin/Eigene_Bilder_und_Videos/Spenden/Spendenaufruf/Datenschutzinformation__f%C3%BCr__Spender_F%C3%B6rderer.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/footer-menue-deutsch/service/sitemap.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/spenden.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/spenden/foerdermitgliedschaft/foerdermitglied-werden.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/startseite-kv.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/ueber-uns.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/ueber-uns/arbeiten-beim-brk.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/ueber-uns/arbeiten-beim-brk/aktuelle-stellenangebote.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/ueber-uns/arbeiten-beim-brk/anerkennungsjahr-berufspraktikum.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/ueber-uns/arbeiten-beim-brk/ausbildungsstellen.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/ueber-uns/arbeiten-beim-brk/ausbildungsstellen/kaufleute-fuer-buerokommunikation-mwd.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/ueber-uns/arbeiten-beim-brk/ausbildungsstellen/notfallsanitaeterin-mwd.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/ueber-uns/arbeiten-beim-brk/ausbildungsstellen/pflegefachfraupflegefachmann-mwd.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/ueber-uns/arbeiten-beim-brk/ausbildungsstellen/pflegefachhelferpflegefachhelferin-mwd.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/ueber-uns/arbeiten-beim-brk/ausbildungsstellen/praktikum-in-der-pflege.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/ueber-uns/arbeiten-beim-brk/ausbildungsstellen/studium-bachelor-pflege-mwd.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/ueber-uns/arbeiten-beim-brk/fsj-und-bfd.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/ueber-uns/danke-fuer-1500-beu.html#c23048",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/ueber-uns/das-rote-kreuz.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/ueber-uns/das-rote-kreuz/geschichte-des-roten-kreuzes.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/ueber-uns/das-rote-kreuz/rotkreuz-grundsaetze.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/ueber-uns/nuernberger-rotes-kreuz.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/ueber-uns/nuernberger-rotes-kreuz/abteilungen-und-ansprechpartner.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/ueber-uns/nuernberger-rotes-kreuz/abteilungen-und-ansprechpartner/kontaktformular-abteilungen.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/ueber-uns/nuernberger-rotes-kreuz/geschaeftsfuehrung.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/ueber-uns/nuernberger-rotes-kreuz/jahresberichte.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/ueber-uns/nuernberger-rotes-kreuz/vorstand-und-haushaltsausschuss.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/ueber-uns/spalte-4/informationen-downloads.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/ueber-uns/spalte-4/informationen-downloads/newsletter-brk-aktuell.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/ueber-uns/spalte-4/informationen-downloads/pressemitteilungen-und-meldungen.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/ueber-uns/spalte-4/informationen-downloads/pressemitteilungen-und-meldungen/tag-des-ehrenamts.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.kvnuernberg-stadt.brk.de/ueber-uns/spalte-5/kontakt.html",
+     "score": 0
+    }
+   ],
+   "besucht": "077f70db092cf44b096e5ae50d40525e0e233669124e6a0f13180bc315c7d6891e4121fd21120f192e6b66fe2f27b0fc34888f683489659337e8fbf33b8e39964119b412426d74cc42902604484853aa4c0695274d11076c5618733f58f48c575a43ff865aca638c5b5efad566f39be768f9794a6b3452eb6bb5e41a7a96bff583d6b9fb86d0551389aebeaf90dc3a2691ca47f494891cf19db9dcd1a3bcd9afa7f2de54ae547e6faf4a647db0ab1cf2b52c0582b94c2161bd80bc3ec247cf9cc5b8a3eac7739c95c912bd2fd25833c8d35b0350dacb09dddb857f9ce1b24b6ae2dfa15fe384f991e3caaa02e7f11ac5e9aead08ef2e48b0eff5437cf83dbf45f880bd18fa639410"
+  },
+  {
+   "anbieter": "cvjm-gostenhof-miniclub",
+   "seit": "2026-12-31",
+   "offen": [
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/resources/ecics_432.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/resources/ecics_1545.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/resources/ecics_1221.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/resources/ecics_1462.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/website/de/v/gostenhof/freizeiten",
+     "score": 99
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/resources/ecics_1093.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/eventcalendar?calendar=27",
+     "score": 99
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/resources/ecics_1368.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/eventcalendar?calendar=27&cat=gruppen",
+     "score": 99
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/resources/ecics_1546.doc",
+     "score": 99
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/website/de/v/gostenhof/gruppen/musik",
+     "score": 99
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/website/de/v/gostenhof/kindergeburtstage/mario-party-geburtstag/mario-party-geburtstag",
+     "score": 99
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/website/de/v/gostenhof/kindergeburtstage/paw-patrol-geburtstag",
+     "score": 99
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/website/de/v/gostenhof/kindergeburtstage/spiel-und-kreativgeburtstag/spiel-und-kreativgeburtstag",
+     "score": 99
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/website/de/v/gostenhof/kindergeburtstage/turniergeburtstag/turniergeburtstag",
+     "score": 99
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/website/de/v/gostenhof/gruppen/kinder/mini-club",
+     "score": 98
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/website/de/v/gostenhof/kindergeburtstage",
+     "score": 98
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/",
+     "score": 98
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/eventcalendar?calendar=27&cats_as_string=gruppen;veranstaltungen;digitale-angebote;",
+     "score": 98
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/website/de/v/gostenhof/ueber-uns/unser-anzeiger",
+     "score": 98
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/website/de/v/gostenhof/service/mitglied-werden",
+     "score": 98
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/resources/ecics_1827.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/resources/ecics_1966.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/resources/ecics_2169.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/resources/ecics_2285.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/resources/ecics_2409.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/resources/ecics_2445.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/resources/ecics_2447.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/resources/ecics_2532.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/resources/ecics_2605.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/resources/ecics_2704.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/resources/ecics_2856.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/resources/ecics_2917.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/resources/ecics_2921.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/resources/ecics_2922.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/resources/ecics_2969_zat9bzed.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/resources/ecics_433.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/resources/ecics_434.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/resources/ecics_435.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/resources/ecics_436.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/resources/ecics_603.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/resources/ecics_609.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/resources/ecics_685.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/resources/ecics_828.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/resources/ecics_964.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/website/",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/website/de/v/gostenhof/kirche-kunterbunt/oekumenische-angebote-in-gostenhof",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/website/de/v/gostenhof/service/mitglied-werden/mitgliedsantrag",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/website/de/v/gostenhof/ueber-uns/fsj/erfahrungsbericht-fsj-bergthold",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/website/de/v/gostenhof/ueber-uns/fsj/fsj-erfahrungsbericht",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/website/de/v/gostenhof/ueber-uns/fsj/fsj-simon-schaefer",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/resources/ecics_1695.pdf",
+     "score": -1
+    }
+   ],
+   "besucht": "0050a6ca06040e880612ecd50dadc9a20fe4131f1024f5b412d7602615fbc20a162d5e3b19753d7a1b4669931ff1ed322089322c23628df32377c391277add5e2a162c402a41c44f2ba93f01310544673690489b3a28bacb3c362b343ec2f8ad453c0c934708207d4943f90c4b86185c4bbb4b0f4f535d7057bc64be57ea82b55d19ef875e473f0f60b83def60c1c5c861728d0a61c0246d62745ced6449b5bf67d298cb6c08cca67815e4347d89932a80e641968163086a83222d0c852a4d1485a7abf485b2d18889a170a389d5bdda89e6a95c8a76851f8c3fbfd58d1c99318e2eca988f69cbda90c35dbb954cbd7595b7df9f9c507ca89d2a69b4a2272180a2cb19c6a3911d34a502f288a84dd317ae28e3b2b1694711b25288d9b52a9d4fb602c442b9ebbbcfbbbbf74ebdaa70e2bef9fd10c0968480c0cfd6e8c163e8bdc6349d00cbd7d94ad55cc760d9cdc0aadd774ca6e0408eaee0dd09d4e26299b7e7f40a76e805cf05e96d4ed0eaadd3b4ed98fd78f1bb22c9f349683aff2cde34ff64c810"
+  },
+  {
+   "anbieter": "cvjm-nuernberg-wuselwelt",
+   "seit": "2026-12-31",
+   "offen": [
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/freizeiten-und-reisen/kinder-und-familien",
+     "score": 99
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/programm/familien/bewegungsangebote",
+     "score": 98
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/eventcalendar?calendar=2&cat=familien",
+     "score": 98
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/programm/familien",
+     "score": 98
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/freizeiten-und-reisen/jugendliche-und-18plus/jugendfreizeit-italien-2025",
+     "score": 1
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/programm/zusammen-leben/gespraechsgruppen/bibelgespraechskreis",
+     "score": 1
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/programm/zusammen-leben/gespraechsgruppen/meeting",
+     "score": 1
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/programm/zusammen-leben/glauben-und-leben-teilen/leben-erleben",
+     "score": 1
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/programm/zusammen-leben/glauben-und-leben-teilen/sofarunde",
+     "score": 1
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/programm/zusammen-leben/integrative-angebote/clubnachmittag",
+     "score": 1
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/programm/zusammen-leben/interkulturelle-angebote-in-der-zweiten-lebenshaelfte/englisch-sprachclub",
+     "score": 1
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/programm/zusammen-leben/interkulturelle-angebote-in-der-zweiten-lebenshaelfte/kochbar",
+     "score": 1
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/programm/zusammen-leben/interkulturelle-angebote-in-der-zweiten-lebenshaelfte/kreativworkshop",
+     "score": 1
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/programm/zusammen-leben/interkulturelle-angebote-in-der-zweiten-lebenshaelfte/kunsttherapie",
+     "score": 1
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/programm/zusammen-leben/interkulturelle-angebote-in-der-zweiten-lebenshaelfte/literaturcaf",
+     "score": 1
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/news?action=view_navigator&category_id=21",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/news?action=view_one_article&article_id=2794",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/news?action=view_one_article&article_id=2850",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/news?action=view_one_article&article_id=2862",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/news?action=view_one_article&article_id=2865",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/news?action=view_one_article&article_id=2867",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/news?action=view_one_article&article_id=2869",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/news?view_navigator&category_id=21",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/china/cvjm-nuernberg",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/china/ijfd-praktika/ijfd",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/china/ijfd-praktika/ijfd-team-20-21",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/china/media/buecher",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/china/mitarbeiter",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/kostbar-nuernberg",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/events",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/events/gottesdienste/adventsfeier",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/freizeiten-und-reisen",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/freizeiten-und-reisen/55plus",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/freizeiten-und-reisen/55plus/seniorenfreizeit",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/freizeiten-und-reisen/alle-generationen",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/freizeiten-und-reisen/jugendliche-und-18plus",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/freizeiten-und-reisen/mitarbeitende",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/freizeiten-und-reisen/mitarbeitende/ostertagung",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/freizeiten-und-reisen/mittendrin",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/freizeiten-und-reisen/reisebedingungen",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/freizeiten-und-reisen/zusammen-leben",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/mitmachen",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/service",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/service/cvjm-wg",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/service/cvjms-in-nuernberg",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/service/fluechtlings-und-integrationsberatung",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/service/media",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/service/raumvermietung",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/service/stellenangebote",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/suche",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/transparenz",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/ueber-uns",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/ueber-uns/fsj-praktika",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/ueber-uns/fsj-praktika/fsj/entwurf",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/ueber-uns/mitgliedschaft",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/ueber-uns/schutzkonzept",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/ueber-uns/spenden",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/ueber-uns/wer-wir-sind-02",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/ueber-uns/wer-wir-sind-02/ansprechpartner",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/ueber-uns/wer-wir-sind-02/mitarbeitergemeinschaft",
+     "score": 0
+    },
+    {
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/programm/weltweit/china-partnerschaft/partnerschaften/struktur-der-partnerschaften",
+     "score": -1
+    }
+   ],
+   "besucht": "0196021b01b81be7021c715402b07cfd02b255e804dfce81052e223b06f5306b08f689780ad5f05f0d951de70e4eaade0ec332ad1009a940104ecae014d98c2f1650d309181af5b91844cbc219148883195d8b361a8cc6f21e032637214eb39822da9fb2236c13c02433ea10279eb5102971518f2a4936092a4f5d3e2a51f6be2e7c193c2ecdaf9d31c138393212bd06358a6fc037b85c18398dc5ef399a47c93b5b3f3f3be63a5d3db142354083e8a941c474f0435d5a794488dee446f7ea47478ccfcf47e0d15249ec71634beac0734d68e28f511d4c4f529daa1b53c044b7585a17095b264b5e5b665e075b77cf5a5c1ed09c5cad380d5d415fb15dc1da306017244a60c1355c61c8be226258194f62e0b3d062eb56d463cada9e63f7e40d661aabb667392ead675a6f5369b33e67703ca644728a9d3672d62f4f78740d3e7893b1f67917e2d779da3ea379fc22b27ba6ee127ceae1107db45e077fc38c6d8040eaf583901a87857462e58653b0ec86feef3e88104a90884fa2898b68ff3a8ba96f2f8bf6710f8c8d6fca8ca462d68dbc57358f73b03590295e09906f45d292de561395d76f359a3c1efc9a9d5f4f9abaedb29be9b5339dc13ed69dcd5f549f5bf839a5d3bfb8a6b14f04aab59322ab1a01f2ab85ac00ac24ae29b02317cab60e0ab1b70655c8b88412e4bc12bc5abd84845dbe66e765bfceb95bc17cfd31c2767903c327297cc3388a93c34ec460c456ffffc68ba022c6c74aeec8750dd2c8ee715fcb1319a0ce3e682cce987322d01fcb56d198e15cd31413afdc4c3e14dd28a59adfe96533e375eabae4fa7b39e65e5d26e66ef70be7cc974eeb552e26ec5cf455ee76d28af0e271e2f2dbafc9f496a529f7bb9c87f9346528fa2b587ffb0b5172fc235211fc67a1c9fe741d6f"
+  },
+  {
+   "anbieter": "dance-maxx-nuernberg",
+   "seit": "2026-12-31",
+   "offen": [
+    {
+     "url": "https://dance-maxx.de/kursplan/fit-dank-baby-maxi/",
+     "score": -1
+    },
+    {
+     "url": "https://www.dance-maxx.de/",
+     "score": -1
+    },
+    {
+     "url": "https://www.dance-maxx.de/kursplan/eltern-kind-tanz/",
+     "score": -1
+    },
+    {
+     "url": "https://www.dance-maxx.de/kursplan/fit-dank-baby-mini/",
+     "score": -1
+    },
+    {
+     "url": "https://www.dance-maxx.de/tanzschule-nuernberg/tanzkurse/",
+     "score": -1
+    }
+   ],
+   "besucht": "7192d315"
+  },
+  {
+   "anbieter": "die-familienbox",
+   "seit": "2026-12-31",
+   "offen": [
+    {
+     "url": "https://www.eversports.de/widget/w/PC12GL?list=course&group=64844",
+     "score": 4
+    },
+    {
+     "url": "https://www.eversports.de/org/activity/56aa7e1b-25ac-44d5-8024-62f1246da09a",
+     "score": 1
+    },
+    {
+     "url": "https://www.eversports.de/org/activity/9c9aa69f-600a-4599-bf26-a0ca0e927606",
+     "score": 1
+    },
+    {
+     "url": "https://www.eversports.de/org/activity/ee54818f-4b60-4d52-b0da-7088077d5ae7",
+     "score": 1
+    },
+    {
+     "url": "https://www.eversports.de/org/activity/fdadf115-5a60-462c-8d5c-d46081dbdca0",
+     "score": 1
+    },
+    {
+     "url": "https://www.eversports.de/org/widget/0455f70c-bfb9-40da-b2ca-d4a77077dae2?venueId=6ffa06db-0965-43e9-80fb-47f4e18aa5d5",
+     "score": 1
+    },
+    {
+     "url": "https://www.eversports.de/org/widget/29ce96bc-e66b-4b5a-aea1-0a6405e198db?venueId=6ffa06db-0965-43e9-80fb-47f4e18aa5d5",
+     "score": 1
+    },
+    {
+     "url": "https://www.eversports.de/org/widget/4670280d-2746-43e1-82f6-cbdc791c8d09?venueId=6ffa06db-0965-43e9-80fb-47f4e18aa5d5",
+     "score": 1
+    },
+    {
+     "url": "https://www.eversports.de/org/widget/6770bde8-4a7e-462a-a3be-2622a7a50eea?venueId=6ffa06db-0965-43e9-80fb-47f4e18aa5d5",
+     "score": 1
+    },
+    {
+     "url": "https://www.eversports.de/org/widget/7f716250-dd4e-42cb-91b6-adcc4b3ef5c6?venueId=6ffa06db-0965-43e9-80fb-47f4e18aa5d5",
+     "score": 1
+    },
+    {
+     "url": "https://www.eversports.de/org/widget/8dc7ba6e-9ff6-4e5f-962f-b2434a8fd11b?venueId=6ffa06db-0965-43e9-80fb-47f4e18aa5d5",
+     "score": 1
+    },
+    {
+     "url": "https://www.eversports.de/org/widget/f83b141b-578c-4593-9416-0ba1cb575470?venueId=6ffa06db-0965-43e9-80fb-47f4e18aa5d5",
+     "score": 1
+    },
+    {
+     "url": "https://www.diefamilienbox.de/hebammen/",
+     "score": 0
+    },
+    {
+     "url": "https://www.diefamilienbox.de/hebammen/hebammensuche/",
+     "score": 0
+    },
+    {
+     "url": "https://www.diefamilienbox.de/home/%C3%BCber-uns/",
+     "score": 0
+    },
+    {
+     "url": "https://www.diefamilienbox.de/home/kooperationspartner/",
+     "score": 0
+    },
+    {
+     "url": "https://www.diefamilienbox.de/j/legal-guarantee",
+     "score": 0
+    },
+    {
+     "url": "https://www.diefamilienbox.de/j/withdrawal",
+     "score": 0
+    },
+    {
+     "url": "https://www.diefamilienbox.de/mindfulmotherhood/",
+     "score": 0
+    },
+    {
+     "url": "https://www.diefamilienbox.de/nach-der-geburt/bauch-beine-beckenboden/",
+     "score": 0
+    },
+    {
+     "url": "https://www.diefamilienbox.de/pekip/",
+     "score": 0
+    },
+    {
+     "url": "https://www.diefamilienbox.de/r%C3%BCckbildung-n%C3%BCrnberg/",
+     "score": 0
+    },
+    {
+     "url": "https://www.diefamilienbox.de/r%C3%BCckbildung/",
+     "score": 0
+    },
+    {
+     "url": "https://www.diefamilienbox.de/r%C3%BCckbildung/beckenboden-yoga/",
+     "score": 0
+    },
+    {
+     "url": "https://www.diefamilienbox.de/r%C3%BCckbildung/beikost-einf%C3%BChrung/",
+     "score": 0
+    },
+    {
+     "url": "https://www.diefamilienbox.de/r%C3%BCckbildung/paarseminare/",
+     "score": 0
+    },
+    {
+     "url": "https://www.diefamilienbox.de/r%C3%BCckbildung/postnatales-pilates/",
+     "score": 0
+    },
+    {
+     "url": "https://www.diefamilienbox.de/r%C3%BCckbildung/r%C3%BCckbildungsyoga/",
+     "score": 0
+    },
+    {
+     "url": "https://www.diefamilienbox.de/r%C3%BCckbildung/selbstf%C3%BCrsorge-f%C3%BCr-m%C3%BCtter-mindful-motherhood/",
+     "score": 0
+    },
+    {
+     "url": "https://www.diefamilienbox.de/r%C3%BCckbildung/selbstverteidigung-f%C3%BCr-frauen-1/",
+     "score": 0
+    },
+    {
+     "url": "https://www.diefamilienbox.de/r%C3%BCckbildung/selbstverteidigung-f%C3%BCr-frauen/",
+     "score": 0
+    },
+    {
+     "url": "https://www.diefamilienbox.de/r%C3%BCckbildung/yoga-f%C3%BCr-m%C3%A4nner/",
+     "score": 0
+    },
+    {
+     "url": "https://www.diefamilienbox.de/r%C3%BCckbildung/zyklus-workshop/",
+     "score": 0
+    },
+    {
+     "url": "https://www.diefamilienbox.de/schwangerschaftsfitness/",
+     "score": 0
+    },
+    {
+     "url": "https://www.diefamilienbox.de/sitemap/",
+     "score": 0
+    },
+    {
+     "url": "https://www.diefamilienbox.de/weitere-angebote/",
+     "score": 0
+    },
+    {
+     "url": "https://www.diefamilienbox.de/weitere-angebote/gutscheine/",
+     "score": 0
+    },
+    {
+     "url": "https://www.diefamilienbox.de/weitere-angebote/kinesiologie/",
+     "score": 0
+    },
+    {
+     "url": "https://www.diefamilienbox.de/weitere-angebote/paarseminare/",
+     "score": 0
+    },
+    {
+     "url": "https://www.diefamilienbox.de/weitere-angebote/retreats/",
+     "score": 0
+    },
+    {
+     "url": "https://www.diefamilienbox.de/weitere-angebote/selbstverteidigung-f%C3%BCr-frauen/",
+     "score": 0
+    },
+    {
+     "url": "https://www.diefamilienbox.de/weitere-angebote/stillberatung/",
+     "score": 0
+    },
+    {
+     "url": "https://www.diefamilienbox.de/weitere-angebote/stoffwindeln-windelfrei/",
+     "score": 0
+    },
+    {
+     "url": "https://www.diefamilienbox.de/weitere-angebote/trageberatung/",
+     "score": 0
+    },
+    {
+     "url": "https://www.diefamilienbox.de/weitere-angebote/whatsapp-community/",
+     "score": 0
+    },
+    {
+     "url": "https://www.diefamilienbox.de/weitere-angebote/zyklus-workshop/",
+     "score": 0
+    },
+    {
+     "url": "https://www.diefamilienbox.de/yoga-fuer-maenner/",
+     "score": 0
+    },
+    {
+     "url": "https://www.diefamilienbox.de/yoga/",
+     "score": 0
+    },
+    {
+     "url": "https://www.diefamilienbox.de/yoga/beckenboden-yoga/",
+     "score": 0
+    },
+    {
+     "url": "https://www.diefamilienbox.de/yoga/flow-yoga-f%C3%BCr-schwangere/",
+     "score": 0
+    },
+    {
+     "url": "https://www.diefamilienbox.de/yoga/healing-yoga/",
+     "score": 0
+    },
+    {
+     "url": "https://www.diefamilienbox.de/yoga/r%C3%BCckbildungsyoga/",
+     "score": 0
+    },
+    {
+     "url": "https://www.diefamilienbox.de/yoga/yoga-f%C3%BCr-m%C3%A4nner/",
+     "score": 0
+    },
+    {
+     "url": "https://www.eversports.de/auth/register",
+     "score": 0
+    },
+    {
+     "url": "https://www.eversports.de/org/activity/1c576b59-a9b7-4850-b9fb-5dd2cb84a7ef",
+     "score": 0
+    },
+    {
+     "url": "https://www.eversports.de/org/widget/1aa3a82b-122b-455f-9e4c-27ee0e0fa49b?venueId=6ffa06db-0965-43e9-80fb-47f4e18aa5d5",
+     "score": 0
+    },
+    {
+     "url": "https://www.eversports.de/org/widget/overview?companyId=d4e87a69-6fd1-4afa-bb17-508a40f078ae",
+     "score": 0
+    },
+    {
+     "url": "https://www.kikudoo.com/mawiba-mit-sophie",
+     "score": 0
+    }
+   ],
+   "besucht": "03f1b632075f8f0e0a21dff00a26b4860b41b7540dac57881b620cc222fdd7d626eafa442b3055d32e55cbd3321359c33497b28e35c67b6035f6d22038d6e65b3c3b28a23cd8a31a40610f9947f1317c4d36967d4dfe976552dd1dcd57e01aaa5a0b39055bb3edf3678f3c8a70260ce778c6be8a79551f327b4f5de07d1ce0357e25c87b7f655b008169b75082689bfc84ebe8338d1b8b7890cd86ec9164170e9732769397c4bbdb99bd45339ad8dec4a193791da5561b91a8450b6ab1de559bb2c70c96b8789911ba7b3388bc38f622bcbb07a2c20888dcc28ae550c9fd559bca9afb16cd0f045bcf72943acff3ce84d55c44c3d5833420dfa755d6e03376fce1a6b925e67f2337e74c274bf13ff895f1c40860f525aa0ef5bfea5ffccf83c8fe04b7adff05c617"
+  },
+  {
+   "anbieter": "djk-eibach",
+   "seit": "2026-12-31",
+   "offen": [
+    {
+     "url": "https://www.djk-eibach.de/aktuelles-2022/",
+     "score": 99
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/eltern-kind-turnen-ist-zurueck/",
+     "score": 99
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/kinderturnen-wieder-bei-der-djk/",
+     "score": 99
+    },
+    {
+     "url": "https://www.djk-eibach.de/abteilungen/turnen/",
+     "score": 98
+    },
+    {
+     "url": "https://www.djk-eibach.de/aktuelles-2021/",
+     "score": 98
+    },
+    {
+     "url": "https://www.djk-eibach.de/aktuelles-2020/2/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/calendar-embed/yooedIdPPND/embed/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/advent-mit-der-djk/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/aktuelles-djk-skifahren-2026/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/aktuelles-djk-sportcamp-2024/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/aktuelles-einladung-zur-ordentlichen-jahreshauptversammlung-duplikat/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/aktuelles-fasching-beim-djk-eibach/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/ausgabe-02-21-des-vereinsheftes-jetzt-verfuegbar/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/bhv-legt-spielpause-ein/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/bttv-stellt-spielbetrieb-vorerst-ein/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/djk_uerbergibt_spende_an_save_the_children/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/djk-hat-fussball-spiele-abgesagt/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/ehemaliger-geistlicher-beirat-gestorben/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/es-geht-wieder-los-auf-den-platz/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/esportler-gehen-in-der-bfv-efootball-league-an-den-start/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/esportler-steigen-in-die-bayernliga-auf/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/esports-abteilung-braucht-unterstuetzung/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/esports-neue-saison-steht-vor-der-tuer/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/essen-togo-ab-sofort-do-so/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/essen-togo-im-lockdown/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/event-100-jahre-djk-eibach/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/fitness-diese-woche/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/fitness-online-ist-zurueck/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/fitness-wissenswertes-ueber-yoga-pilates-bei-der-djk/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/fitnessspecial-am-ostermontag/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/fitnessvideos-von-roberta/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/fussball-abschiedsspiel-thomas-neubaue/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/fussball-damen-spielen-fuer-flutopfer/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/fussball-erfolge-bei-den-dioezesanmeisterschaften/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/fussball-hallen-dioezesanmeisterschaften-2025/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/fussball-meister-und-aufstieg/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/fussball-schnuppertraining-fuer-maedel/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/fussball-trainer-gesucht/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/fussball-trainer-und-spieler-gesucht/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/fussball-u19-schafft-souveraen-bol-aufstieg/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/fussball-u19-sucht-noch-verstaerkung/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/fussball-u7-und-u13-feiern-dioezesanmeisterschaft-in-der-halle-2/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/fussballjugend-sucht-co-trainer/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/geschaeftsstelle-in-der-urlaubszeit/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/geschaeftsstunde-ab-7-7-wieder-besetzt/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/gutscheinaktion-von-aloe-vera-dewald/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/handball-b2-juniorinnen-meister-der-uebol/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/handball-maedels-camp-unserer-hsg/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/handball-tischtennis-punktspielbetrieb-eingestellt/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/herzsport-faellt-aus/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/januarausgabe-2022-des-vereinsheftes-jetzt-verfuegbar/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/januarausgabe-des-vereinsheftes-jetzt-verfuegbar-2/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/jhv-2022-der-neue-ist-der-alte-und-ein-paar-neue-gesichter-im-gesamtvorstand/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/jscheine-fuer-vereine-aktion-2022-gestartet/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/juliausgabe2021-des-vereinsheftes-jetzt-online-verfuegbar/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/kampfsport-taiji-macht-kurz-pause/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/karate-erfolgreiche-europameisterschaft-in-italien/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/karate-erstmals-weltmeisterinnen-bei-der-djk/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/karate-europameisterschaft-2024-in-debrecen/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/kleine-fussballer-suchen-nach-trainern/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/maskenaktion-die-zweite/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/mini-club-fuer-die-allerkleinsten-startet/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/nachruf-fuer-unseren-freund-und-vereinswirt-kostas/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/neu-bei-der-djk-taiji-boxing/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/neu-yoga-online-ab-dem-31-mai/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/neue-fitnessvideos-von-roberta/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/neues-ballregal-in-der-kabine-3-im-huettla/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/oeffnungszeiten-vereinsheims/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/offene_geschaeftsstunde_bis_auf_weiteres_ausgesetzt/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/pilates-sucht-trainer-in/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/tanzsport-ist-zurueck/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/theatergruppe-ankuendigung/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/theatergruppe-blackout-im-verschwoerungswahn/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/theatergruppe-es-faehrt-kein-zug-nach-nirgendwo/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/tischtennis-auch-fuer-gehoerlose/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/u7-im-soccerpark-in-pottenstein/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/urlaubszeit-vereinsheim-geschlossen/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/verein-djk-laedt-zur-ordentlichen-jahreshauptversammlung-am-12-11-2020-ein/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/vereinsheim-kocht-weiter/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/wegweiser-fuer-seniorinnen-und-senioren/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/weihnachtsbraten-togo-von-kostas/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/yoga_ist_wieder_da/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/zumba-auch-wieder-online-am-start/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/zumba-startet-ins-neue-jahr/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/djk_news/zumbakids-auch-wieder-online/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/download/45/downloads/1228/djk-mitgliedsordnung-2.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/download/82/vereinswechsel/2342/bfv-passantrag-fuer-jugend.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/download/82/vereinswechsel/2343/einverstaendniserklaerung-zur-online-abmeldung.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/download/82/vereinswechsel/2344/bfv-einverstaendniserklaerung-zur-datenverwendung.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/fussball/1-mannschaft/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/fussball/2-mannschaft/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/fussball/3-mannschaft/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/fussball/a2-junioren-u19/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/fussball/alte-herren-ah/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/fussball/bambinis/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/fussball/damen-i/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/fussball/damen-ii/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/fussball/e-junioren-u11-3/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/fussball/fussball-junioren/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/fussball/u11-1-junioren/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/fussball/u11-2-junioren/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/fussball/u11-juniorinnen/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/fussball/u13-1-junioren/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/fussball/u13-2-junioren/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/fussball/u13-juniorinnen/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/fussball/u15-junioren/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/fussball/u15-juniorinnen-2/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/fussball/u15-juniorinnen/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/fussball/u17-1-junioren/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/fussball/u19-junioren/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/fussball/u7-1-junioren/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/fussball/u9-1-junioren/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/fussball/u9-2-junioren/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/fussball/u9-3-junioren/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/partner/spender-und-sponsoren-der-djk-eibach/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/verein/ehrenamt/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/verein/geschichte-der-djk-nuernberg-eibach/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/verein/leitfaden-zur-sozialen-und-gesellschaftlichen-verantwortung/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/verein/mitgliedschaft-bei-der-djk-eibach/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/verein/satzung-der-djk-eibach/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/verein/vereinsgaststaette-der-djk-eibach/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/verein/vereinshefte-der-djk-eibach/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/verein/vereinsjugendordnung-der-djk-eibach/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/vorstand/vorstandsmitglieder/",
+     "score": 0
+    },
+    {
+     "url": "https://www.djk-eibach.de/fussball/fussball-damen-juniorinnen/",
+     "score": -1
+    },
+    {
+     "url": "https://www.djk-eibach.de/fussball/fussball-herren/",
+     "score": -1
+    }
+   ],
+   "besucht": "003e0e100167f9041d5fe0d3212625ed26ec96e627246bd6354ec98438979c023af60ddb3bccdee93d3ec83848e408504e52c53157a84ff159f6a5085a0d4b465c5cdf7c5f36a47563ec5d326443cadd65dd80fc6b2ad1bd6c3397d36e7f1b7c70758952759f5da476182fa67d51bff6815907c888c0119b8ba053b18fb37b9b972cbba1993f749699b39bfb99e021029e80cd18a5a2dfa1a82a8013ac0d5638bce6fc62c397dbb6c571e814c8872524cbf3c81acf827ae0d62830f8f13edcd4f4c30fdffb081841fd2740b6"
+  },
+  {
+   "anbieter": "ev-altenfurt-minigottesdienst",
+   "seit": "2026-12-31",
+   "offen": [
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/april_-_mai_2024.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/april_-_mai_2026.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/gem-bf-18-02_2.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/gembf18-04_1.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/gemeindebrief_april_mai_20-final_web_-ohnenamen.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/03_gemeindebrief-juni_juli_2018_v_3.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/g19-4.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/gemeindebrief_aug_sept_2019.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/19-02_0.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/Juni%20-%20Juli%202025.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/april-mai_2023_1.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/01_gemeindebrief_feb_maerz_final.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/april_-_mai_2025.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/03_gemeindebrief_junijuli2019_finalweb.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/februar_-_maerz_2026.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/Juni%20-%20Juli%202024_1.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/juni_-_juli_2026_0.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/04_gemeindebrief_aug_sept_v3-komprimiert.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/Gemeindebrief%20AprilMai%202022.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/februar_-_maerz_2025.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/Gemeindebrief%20JuniJuli%202022.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/gemeindebrief_aprilmai_final_ohnenamen_0.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/gemeindebrief_juni_juli_final_web.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/juni-juli_2023_0.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/01_gemeindebrief-dez17_jan18_final.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/februar-maerz_2023_0.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/Gemeindebrief%20August%20-%20September%202024.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/gemeindebrief_okt_nov_2019.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/gemeindebrief_dezjan19_final_1.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/07_gemeindebrief_dez19_jan_20.final_web.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/dezember2023-januar2024.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/gemeindebrief_augsept_final_0.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/august-september_2023.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/gemeindebrief-febmaerz22_webohnenamenv2_-_kopie.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/oktober_-_november_2024.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/oktober_-_november_2025.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/August%20-%20September%202025_0.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/_gemeindebrief_augsept_web_ohnenamen.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/05_gemeindebrief_okt-nov_v2.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/oktober-november_2023_0.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/gemeindebrief_dezjan22_final_web_ohnenamen_0.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/gemeindebrief_junijuli_web_ohnenamen.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/dezember_25_-_januar_26.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/gemeindebrief_dez_jan21_final-2_gb.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/gemeindebrief_dezjan2023_final_ohnenamen.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/gemeindebrief_oktnov_2022.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/gemeindebrief_oktnov_2021_final_web_ohnenamen.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/flyer_altenfurt_haus_fur_kinder.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/gruppen-und-kreise/kinder/eltern-kind-gruppen",
+     "score": 98
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/kindertagesstaette",
+     "score": 98
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/gemeindebrief/gemeindebrief-bis-2021",
+     "score": 98
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/gemeindebrief/gemeindebriefe-2022-2024",
+     "score": 98
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/gemeindebrief/gemeindebriefe-ab-2025",
+     "score": 98
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/lebensstationen-0/seelsorge",
+     "score": 0
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/lebensstationen-0/taufe",
+     "score": 0
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/lebensstationen-0/trauung",
+     "score": 0
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/2016ritter.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/august_-_september_Update_2026.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/dezember_24_-_januar_25_0.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/freizeit-check.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/fuer_alle_faelle.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/system/files/dateien/oktober_-_november_2026.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/tags/mini",
+     "score": 0
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/tags/minigottesdienst",
+     "score": 0
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/wir-sind-fuer-sie-da/diakonie",
+     "score": 0
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/wir-sind-fuer-sie-da/ehrenamt",
+     "score": 0
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/wir-sind-fuer-sie-da/kirchenvorstand",
+     "score": 0
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/wir-sind-fuer-sie-da/stiftungen",
+     "score": 0
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/wir-sind-fuer-sie-da/unsere-kirche",
+     "score": 0
+    },
+    {
+     "url": "https://www.christuskirche-altenfurt.de/lebensstationen-0/konfirmation",
+     "score": -1
+    }
+   ],
+   "besucht": "0062a94c01d66951020ba7cf03a329fe043901010d458c370ec113580ec6c10010f7c34f152785d8168ef07420fe4191230dfc79247c69892718a3b72c65cd272cde0e7d2ebd6093320276b3324fb82132eda58b380ac0df390c405b3d0629173e0bdac7436a927346af826b46d079a64d9d41994e4d8d1151c4937f554b90b2587311c559818e965aa09b535cc7e27560093be26061d8236c576b3f6c68874c6e9932977683ec297c8fc81d7ddaf09f8204e25084aee911850ff23e85e1a6d686d9507b886793918b3085248bd9160290deddea9571b77f982806af983294899c73d4919d44b9ee9da17a9d9dc0f464a83cbef7a9a79506acd17595ad202e58af06b5a7b9806785bf5aa504bf9fb4c0c43d99cac5a454f7c6bc7460c7fb1158cf6addf3d00a5e53d0e6de01d14176a8d596cc6bd6bf9ba4e3deb27fe8a6ef97ec14e928ec2e7a97ed7052eaef732209f30b3189f3be7e3df4836b40f728ef86f94d17adf966c11cf9676bb5f97200a3f9ca9e5efb81fd7f"
+  },
+  {
+   "anbieter": "ev-buchenbuehl-miniclub",
+   "seit": "2026-12-31",
+   "offen": [
+    {
+     "url": "http://www.kirche-buchenbuehl.de/userfiles/downloads/Gemeindebrief26_05+.pdf",
+     "score": 99
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/userfiles/downloads/Gemeindebrief26_08+.pdf",
+     "score": 99
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/userfiles/downloads/Gemeindebrief15_06_07.pdf",
+     "score": 99
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/userfiles/downloads/Gemeindebrief18_02+03.pdf",
+     "score": 99
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/userfiles/downloads/Gemeindebrief19_0203.pdf",
+     "score": 99
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/userfiles/downloads/Gemeindebrief26_12-.pdf",
+     "score": 99
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/userfiles/downloads/Gemeindebrief18_04+05.pdf",
+     "score": 99
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/userfiles/downloads/Gemeindebrief16_06+.pdf",
+     "score": 99
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/userfiles/downloads/Gemeindebrief18_0607.pdf",
+     "score": 99
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/userfiles/downloads/Gemeindebrief26_03+.pdf",
+     "score": 99
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/userfiles/downloads/Gemeindebrief19_0607.pdf",
+     "score": 99
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/userfiles/downloads/Gemeindebrief17_0607.pdf",
+     "score": 99
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/userfiles/downloads/Gemeindebrief15_02_03.pdf",
+     "score": 99
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/userfiles/downloads/Gemeindebrief25_12+.pdf",
+     "score": 99
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/userfiles/downloads/Gemeindebrief16_2+.pdf",
+     "score": 99
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/userfiles/downloads/Gemeindebrief14_0607.pdf",
+     "score": 99
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/userfiles/downloads/Gemeindebrief15_04.pdf",
+     "score": 99
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/userfiles/downloads/Gemeindebrief15_08_09.pdf",
+     "score": 99
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/userfiles/downloads/Gemeindebrief17_12+.pdf",
+     "score": 99
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/userfiles/downloads/Gemeindebrief19_12+.pdf",
+     "score": 99
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/userfiles/downloads/Gemeindebrief14_04.pdf.pdf",
+     "score": 99
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/userfiles/downloads/Gemeindebrief14_05.pdf",
+     "score": 99
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/userfiles/downloads/Gemeindebrief16_08+.pdf",
+     "score": 99
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/userfiles/downloads/Gemeindebrief18_12+.pdf",
+     "score": 99
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/userfiles/downloads/Gemeindebrief15_05.pdf",
+     "score": 99
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/userfiles/downloads/Gemeindebrief17_05.pdf",
+     "score": 99
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/userfiles/downloads/Gemeindebrief16_10.pdf",
+     "score": 99
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/userfiles/downloads/Gemeindebrief16_12+.pdf",
+     "score": 99
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/userfiles/downloads/Gemeindebrief15_12+.pdf",
+     "score": 99
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/userfiles/downloads/Gemeindebrief14_12+.pdf",
+     "score": 99
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/userfiles/downloads/Gemeindebrief15_11.pdf",
+     "score": 99
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/userfiles/downloads/Gemeindebrief14_11.pdf",
+     "score": 99
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/userfiles/downloads/Gemeindebrief16_11.pdf",
+     "score": 99
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/userfiles/downloads/Gemeindebrief17_11.pdf",
+     "score": 99
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gemeindebrief",
+     "score": 98
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gemeindebrief___2014",
+     "score": 98
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gemeindebrief___2015",
+     "score": 98
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gemeindebrief___2016",
+     "score": 98
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gemeindebrief___2017",
+     "score": 98
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gemeindebrief___2018",
+     "score": 98
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gemeindebrief___2019",
+     "score": 98
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/userfiles/downloads/Gemeindebrief20_0405.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/userfiles/downloads/Gemeindebrief20_1011.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://kirche-buchenbuehl.de/?DOPPELTE_UeBERSCHRIFT_1&month=1&year=2027",
+     "score": 0
+    },
+    {
+     "url": "http://kirche-buchenbuehl.de/?DOPPELTE_UeBERSCHRIFT_1&month=11&year=2026",
+     "score": 0
+    },
+    {
+     "url": "http://kirche-buchenbuehl.de/?DOPPELTE_UeBERSCHRIFT_1&print",
+     "score": 0
+    },
+    {
+     "url": "http://kirche-buchenbuehl.de/?Impressum&month=1&year=2027&print",
+     "score": 0
+    },
+    {
+     "url": "http://kirche-buchenbuehl.de/?Impressum&month=10&year=2026",
+     "score": 0
+    },
+    {
+     "url": "http://kirche-buchenbuehl.de/?Impressum&month=11&year=2026&print",
+     "score": 0
+    },
+    {
+     "url": "http://kirche-buchenbuehl.de/?Impressum&month=12&year=2026",
+     "score": 0
+    },
+    {
+     "url": "http://kirche-buchenbuehl.de/?Impressum&month=2&year=2027",
+     "score": 0
+    },
+    {
+     "url": "http://kirche-buchenbuehl.de/pc-buchenbuehl.de",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?&month=10&year=2026&print",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?&month=2&year=2027&print",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?&month=3&year=2027",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?&month=9&year=2026",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Anfang:Event_List&month=10&year=2026",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Anfang:Event_List&month=2&year=2027",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Ansprechpartner___Kirchenvorstand&month=1&year=2027",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Ansprechpartner___Kirchenvorstand&month=11&year=2026",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Ansprechpartner___Kirchenvorstand&print",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Ansprechpartner___Mitarbeiter&month=1&year=2027",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Ansprechpartner___Mitarbeiter&month=11&year=2026",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Ansprechpartner___Mitarbeiter&print",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Ansprechpartner&month=1&year=2027&print",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Ansprechpartner&month=10&year=2026",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Ansprechpartner&month=11&year=2026&print",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Ansprechpartner&month=12&year=2026",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Ansprechpartner&month=2&year=2027",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gemeindebrief___2014&month=1&year=2027",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gemeindebrief___2014&month=11&year=2026",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gemeindebrief___2014&print",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gemeindebrief___2015&month=1&year=2027",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gemeindebrief___2015&month=11&year=2026",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gemeindebrief___2015&print",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gemeindebrief___2016&month=1&year=2027",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gemeindebrief___2016&month=11&year=2026",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gemeindebrief___2016&print",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gemeindebrief___2017&month=1&year=2027",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gemeindebrief___2017&month=11&year=2026",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gemeindebrief___2017&print",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gemeindebrief___2018&month=1&year=2027",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gemeindebrief___2018&month=11&year=2026",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gemeindebrief___2018&print",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gemeindebrief___2019&month=1&year=2027",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gemeindebrief___2019&month=11&year=2026",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gemeindebrief___2019&print",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gemeindebrief___2020&month=1&year=2027",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gemeindebrief___2020&month=11&year=2026",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gemeindebrief___2020&print",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gemeindebrief___2021",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gemeindebrief___2022",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gemeindebrief___2023",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gemeindebrief___2024",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gemeindebrief___2025",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gemeindebrief&month=1&year=2027&print",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gemeindebrief&month=10&year=2026",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gemeindebrief&month=11&year=2026&print",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gemeindebrief&month=12&year=2026",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gemeindebrief&month=2&year=2027",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gottesdienste___%C2%BBStatt_einer_Predigt%C2%AB___Zu_Jubilate",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gottesdienste___%C2%BBStatt_einer_Predigt%C2%AB___Zu_Judika",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gottesdienste___%C2%BBStatt_einer_Predigt%C2%AB___Zu_Laetare",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gottesdienste___%C2%BBStatt_einer_Predigt%C2%AB___Zu_Misericordias_Domini",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gottesdienste___%C2%BBStatt_einer_Predigt%C2%AB___Zum_Ostersonntag",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gottesdienste___%C2%BBStatt_einer_Predigt%C2%AB___Zum_Palmsonntag",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gottesdienste___%C2%BBStatt_einer_Predigt%C2%AB___Zum_Weissen_Sonntag",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gottesdienste___Donnerstagsgebet",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gottesdienste___Donnerstagsgebet&month=1&year=2027",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gottesdienste___Donnerstagsgebet&month=11&year=2026",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gottesdienste___Donnerstagsgebet&page=1#realblogContainer",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gottesdienste___Donnerstagsgebet&realblogaction=view&realblogID=301&page=1&print",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gottesdienste___Donnerstagsgebet&realblogaction=view&realblogID=302&page=1&print",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gottesdienste___Donnerstagsgebet&realblogaction=view&realblogID=303&page=1&print",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gottesdienste___Donnerstagsgebet&realblogaction=view&realblogID=306&page=1&print",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gottesdienste&month=1&year=2027",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gottesdienste&month=11&year=2026",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gottesdienste&print",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gruppen_und_Kreise___Ehepaarkreis&month=1&year=2027",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gruppen_und_Kreise___Ehepaarkreis&month=11&year=2026",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gruppen_und_Kreise___Ehepaarkreis&print",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gruppen_und_Kreise___EinkaufsFahrten&month=1&year=2027",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gruppen_und_Kreise___EinkaufsFahrten&month=11&year=2026",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gruppen_und_Kreise___EinkaufsFahrten&print",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gruppen_und_Kreise___Frauenkreis&month=1&year=2027",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gruppen_und_Kreise___Frauenkreis&month=11&year=2026",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gruppen_und_Kreise___Frauenkreis&print",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gruppen_und_Kreise___Kinder_%26amp%3B_Jugend___Jugendtreff_Buchenbuehl",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gruppen_und_Kreise___Kinder_%26amp%3B_Jugend&month=1&year=2027",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gruppen_und_Kreise___Kinder_%26amp%3B_Jugend&month=11&year=2026",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gruppen_und_Kreise___Kinder_%26amp%3B_Jugend&print",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gruppen_und_Kreise___Miniclub&month=1&year=2027&print",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gruppen_und_Kreise___Miniclub&month=10&year=2026",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gruppen_und_Kreise___Miniclub&month=11&year=2026&print",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gruppen_und_Kreise___Miniclub&month=12&year=2026",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gruppen_und_Kreise___Miniclub&month=2&year=2027",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gruppen_und_Kreise___Posaunenchor&month=1&year=2027",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gruppen_und_Kreise___Posaunenchor&month=11&year=2026",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gruppen_und_Kreise___Posaunenchor&print",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gruppen_und_Kreise___Seniorenkreis&month=1&year=2027",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gruppen_und_Kreise___Seniorenkreis&month=11&year=2026",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gruppen_und_Kreise___Seniorenkreis&print",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gruppen_und_Kreise___SeniorenNetzwerk&month=1&year=2027",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gruppen_und_Kreise___SeniorenNetzwerk&month=11&year=2026",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gruppen_und_Kreise___SeniorenNetzwerk&print",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gruppen_und_Kreise&month=1&year=2027",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gruppen_und_Kreise&month=11&year=2026",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Gruppen_und_Kreise&print",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Jakobsweg___Herbergen",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Jakobsweg&month=1&year=2027",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Jakobsweg&month=11&year=2026",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Jakobsweg&print",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Kooperation&month=1&year=2027",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Kooperation&month=11&year=2026",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Kooperation&print",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Links&month=1&year=2027",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Links&month=11&year=2026",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Links&print",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Unsere_Gemeinde___Kirchen-Farben",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Unsere_Gemeinde___Kirchen-Farben___Der_Kreis_schliesst_sich.",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Unsere_Gemeinde___Kirchen-Farben___Gruen",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Unsere_Gemeinde___Kirchen-Farben___Rot",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Unsere_Gemeinde___Kirchen-Farben___Schwarz",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Unsere_Gemeinde___Kirchen-Farben___Violett",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Unsere_Gemeinde___Kirchen-Farben___Weiss",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Unsere_Gemeinde___Kirchen-Toene",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Unsere_Gemeinde&month=1&year=2027",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Unsere_Gemeinde&month=11&year=2026",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Unsere_Gemeinde&print",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Veranstaltungen___Konzert_mit_Patricia_Kelly",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Veranstaltungen&month=1&year=2027",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Veranstaltungen&month=11&year=2026",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Veranstaltungen&print",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Waldkindergarten&month=1&year=2027",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Waldkindergarten&month=11&year=2026",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?Waldkindergarten&print",
+     "score": 0
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/?download=Gemeindebrief20_0809.pdf",
+     "score": -1
+    },
+    {
+     "url": "http://www.kirche-buchenbuehl.de/userfiles/downloads/Gemeindebrief20_0203.pdf",
+     "score": -1
+    }
+   ],
+   "besucht": "0053a3d508164cbe0890760b0c33b2f10dada5ca11700f0812761cef1365cf7f14d5b85518f404ec1d9238fd1fcca0992350dbc0237ff80c27dc233529a0b2162bea24882dac64b52e6c993131e3029d353aa082361609763700fafb397514e63b45ee783df94f1741560ba9437d08b345d0f86246e329ea4a524d434b4057204bbc832e51dfd0d15a9f715e5af89b7b5b241a955be722905fd677d364054a736d3e21b7722e3b2a75a1894a789c9d3278f2522079ebcc8e7befb3b37cb74bc67cf8e62e7de012fd7e10c13780ab9a69853db669880bd3938966b5838dfe7a7c900a9f849894ae3a994f373f9b03344f9c8735a29ce87baba07cdca5a086bcb7a4389dd1ad2eb7e1adf57e0eae37a02cb27f4c36b4726553b6853a0db71d8a8aba541dd1bb1d2551bb7e55d7bc7d5d7cbf4882c3c494cd87c586ce0fc668e681c7b14bcbcd3217c5cdf9a993d1293254d284d497d3d1b4a8d412665fd8e379c6db4c9a54dc4c77e0dc78e364dee5870fe3ebb26ce45f47ece4d5eecfe58a6ac0e69f8043e8c75ce0ea3a6178eb245008ebc41bdeec1ea228ed1c7489f13e9b5af1494347f19d5928f2965534f2d45fdaf33cad00f6697abafa0f7b7cfd7fa221fee42419"
+  },
+  {
+   "anbieter": "ev-eibach",
+   "seit": "2026-12-31",
+   "offen": [
+    {
+     "url": "https://pfar-rer.de/wp-content/uploads/sites/19/2026/11/Pfarreibrief-Dezember26-Januar27.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://pfar-rer.de/wp-content/uploads/sites/19/2026/05/2026-Juni-Juli-Pfarrei-Roethenbach-Eibach-Reichelsdorf.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://pfar-rer.de/wp-content/uploads/sites/19/2026/07/2026-August-September-Pfarrei-Roethenbach-Eibach-Reichelsdorf.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://pfar-rer.de/wp-content/uploads/sites/19/2026/10/Pfarreibrief-Oktober-November-2026.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://pfar-rer.de/wp-content/uploads/sites/19/2026/03/260316_KiBo-Redesign-April-Mai_Doppelseiten_online_kl.pdf",
+     "score": 99
+    }
+   ],
+   "besucht": ""
+  },
+  {
+   "anbieter": "ev-emmaus-gartenstadt",
+   "seit": "2026-12-31",
+   "offen": [
+    {
+     "url": "https://www.emmaus-nuernberg.de/gemeindeleben/erwachsene/mitarbeiter.html#ma_gitti",
+     "score": 0
+    },
+    {
+     "url": "https://www.emmaus-nuernberg.de/gemeindeleben/erwachsene/spenden.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.emmaus-nuernberg.de/gemeindeleben/mitarbeiter.html#ma_faul",
+     "score": 0
+    },
+    {
+     "url": "https://www.emmaus-nuernberg.de/gemeindeleben/nachrichtenarchiv.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.emmaus-nuernberg.de/gemeindeleben/nachrichtenarchiv/fackelwanderung-2025.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.emmaus-nuernberg.de/gemeindeleben/nachrichtenarchiv/flossenbuerg.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.emmaus-nuernberg.de/gemeindeleben/nachrichtenarchiv/gloria-in-excelsis-deo.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.emmaus-nuernberg.de/gemeindeleben/nachrichtenarchiv/kirchenmusik-in-emmaus.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.emmaus-nuernberg.de/gemeindeleben/nachrichtenarchiv/konzerte-gospelchor.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.emmaus-nuernberg.de/gemeindeleben/nachrichtenarchiv/spenden.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.emmaus-nuernberg.de/gemeindeleben/seniorenkreis.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.emmaus-nuernberg.de/gemeindeleben/spenden.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.emmaus-nuernberg.de/informationen/gottesdienste.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.emmaus-nuernberg.de/informationen/mitgliederbereich/passwort-vergessen.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.emmaus-nuernberg.de/informationen/mitgliederbereich/registrierung.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.emmaus-nuernberg.de/informationen/musik-in-emmaus/musikalisches-archiv.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.emmaus-nuernberg.de/informationen/spenden.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.emmaus-nuernberg.de/informationen/suchfunktion.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.emmaus-nuernberg.de/informationen/unsere-treffpunkte.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.emmaus-nuernberg.de/kontform.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.emmaus-nuernberg.de/spenden.html",
+     "score": 0
+    },
+    {
+     "url": "https://www.evangelische-termine.de/teaser.html?vid=562&itemsPerPage=5&encoding=utf8&tpl=1;css=https://www.emmaus-nuernberg.de/emmaus57/files/theme/css/et_neu.css",
+     "score": 0
+    },
+    {
+     "url": "https://www.emmaus-nuernberg.de/gemeindeleben/erwachsene/seniorengymnastik.html",
+     "score": -1
+    },
+    {
+     "url": "https://www.emmaus-nuernberg.de/gemeindeleben/erwachsene/spieletreff.html",
+     "score": -1
+    },
+    {
+     "url": "https://www.emmaus-nuernberg.de/gemeindeleben/kibo.html",
+     "score": -1
+    }
+   ],
+   "besucht": "013f42840324bc97054ed06409bf55c60fe00c8b17fa5c4c2980ea812b2cc84b2f2fc5cc2ff65f0d34e57dc4362504fc3782d56443d390a653c57fc8575570d65ddd217c7993e83b7e1e0c098cbdc3488d9f50358f6de10e9a0bd0899c593582a28a5b22b5a78b08bd8972e6c21c90b5cae25a20d22dfb40d61e0f94dc635421e52cce54e889513dec2e09fef0201bb5fc4dec1ffe2feeedfe9a0e33ff63b7df"
+  },
+  {
+   "anbieter": "ev-fischbach",
+   "seit": "2026-12-31",
+   "offen": [
+    {
+     "url": "https://fischbach-evangelisch.de/joomla/wordpress/wp-content/uploads/2021/06/2_2020.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/joomla/wordpress/wp-content/uploads/2021/06/3_2020.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/joomla/wordpress/wp-content/uploads/2021/06/1_2020.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/joomla/wordpress/wp-content/uploads/2021/06/5_2020.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/joomla/wordpress/wp-content/uploads/2021/06/1_2021.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/joomla/wordpress/wp-content/uploads/2021/06/6_2020.pdf",
+     "score": 99
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/2021/01/23/trausprueche/",
+     "score": 99
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/2022/07/29/minigottesdienst/",
+     "score": 99
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/unsere-gemeinde/gruppen-kreise/",
+     "score": 99
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/",
+     "score": 98
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/begleitung-im-leben/hochzeit/",
+     "score": 98
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/2022/07/29/friedensgebet-ab-september/",
+     "score": 98
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/news/",
+     "score": 98
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/?sdm_process_download=1&download_id=3694",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/?sdm_process_download=1&download_id=3832",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/?sdm_process_download=1&download_id=3843",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/?sdm_process_download=1&download_id=4057",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/?sdm_process_download=1&download_id=4193",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/?sdm_process_download=1&download_id=4209",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/?sdm_process_download=1&download_id=4406",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/?sdm_process_download=1&download_id=4485",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/?sdm_process_download=1&download_id=4549",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/?sdm_process_download=1&download_id=4593",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/?sdm_process_download=1&download_id=4728",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/?sdm_process_download=1&download_id=4742",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/?sdm_process_download=1&download_id=4829",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/?sdm_process_download=1&download_id=4843",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/?sdm_process_download=1&download_id=4853",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/?sdm_process_download=1&download_id=4865",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/?sdm_process_download=1&download_id=4873",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/?sdm_process_download=1&download_id=4936",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/?sdm_process_download=1&download_id=4947",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/?sdm_process_download=1&download_id=4959",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/?sdm_process_download=1&download_id=4971",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/?sdm_process_download=1&download_id=4995",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/?sdm_process_download=1&download_id=5037",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/?sdm_process_download=1&download_id=5053",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/?sdm_process_download=1&download_id=5068",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/?sdm_process_download=1&download_id=5083",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/?sdm_process_download=1&download_id=5096",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/2020/12/06/bauprojekt-auferstehungskirche/",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/2020/12/16/christbaum-action-muss-leider-entfallen/",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/2021/01/07/ein-besuch-auf-der-baustelle/",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/2021/01/14/unsere-marienkirche-ist-offen/",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/2021/01/25/andachten-making-of/",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/2021/01/25/blitzlicht-von-der-baustelle-ii/",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/2021/02/01/2867/",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/2021/02/01/neuigkeiten-von-der-baustelle/",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/2021/03/30/rueckblick-weltgebetstag-2021-worauf-bauen-wir/",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/2021/07/31/gemeindereise-nach-isreal/",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/2022/03/17/arbeitseinsatz-in-der-gemeinde/",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/2022/07/29/3791/",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/2022/07/29/kuenstlerwettbewerb/",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/2022/10/02/buss-und-bettag-und-mitgliederversammlung/",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/2022/10/14/open-hours-come-meet-chill/",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/begleitung-im-leben/lebensstationen/beerdigung/",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/begleitung-im-leben/lebensstationen/hochzeit/",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/begleitung-im-leben/lebensstationen/kircheneintritt/",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/begleitung-im-leben/lebensstationen/konfirmation/",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/begleitung-im-leben/lebensstationen/seelsorge/",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/begleitung-im-leben/lebensstationen/taufe/",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/joomla/wordpress/unsere-gemeinde/auferstehungskirche/",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/joomla/wordpress/unsere-gemeinde/gemeindezentrum#vermietung",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/joomla/wordpress/unsere-gemeinde/gruppen-kreise#gemeindeverein",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/joomla/wordpress/unsere-gemeinde/jugendhaus/",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/joomla/wordpress/unsere-gemeinde/kirchenmusik#foerderkreis",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/joomla/wordpress/unsere-gemeinde/kirchenvorstand/",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/joomla/wordpress/unsere-gemeinde/marienkirche/",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/joomla/wordpress/unsere-gemeinde/praedikant-lektorin/",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/joomla/wordpress/wir-sind-fuer-sie-da/",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/joomla/wordpress/wir-sind-fuer-sie-da/ansprechpartner#hausmeister",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/joomla/wordpress/wp-content/uploads/2020/11/Beitrittserklaerung.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/joomla/wordpress/wp-content/uploads/2021/01/EinzugsermaechtigungFoerderkreis.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/joomla/wordpress/wp-content/uploads/2021/01/fuer_alle_faelle.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/joomla/wordpress/wp-content/uploads/2023/11/Belegungsplan-fuer-das-Haus-der-Begegnung.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/joomla/wordpress/wp-content/uploads/2023/11/Mietpreise-Stand-Januar-2023-fuer-Homepage.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/joomla/wordpress/wp-content/uploads/2023/11/Nutzungsvereinbarung-Vorlage.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/joomla/wordpress/wp-content/uploads/2026/01/Hausordnung-Jugendhaus-Fischbach-2026.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/joomla/wordpress/wp-content/uploads/2026/01/Miet-und-Nutzungsvertrag-Jugendhaus-Fischbach.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/news/?avia-element-paging=2",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/news/?avia-element-paging=3",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/news/?avia-element-paging=7",
+     "score": 0
+    },
+    {
+     "url": "https://fischbach-evangelisch.de/unsere-gemeinde/jugendhaus/evangelischeJugend.Fischbach@elkb.de",
+     "score": 0
+    },
+    {
+     "url": "https://www.evangelische-termine.de/Veranstalter/index.php?vid=556&eventtype=1&itemsPerPage=10",
+     "score": 0
+    }
+   ],
+   "besucht": "03a4c0fc03f8b7fe04c4a1a20798af0209ff327e0bbec50010b2204013154a1013699a89141a62d01571926b159fbf811b736e421d40995e1f0f9ed61f2e739222f14c9a24981464263095ee311e1855357d662336fb807837adda09398daa333ad8ecd43e4322d84147dd5643281d0b4372950b444b230544e47dfd4a92f6a84b9c63d64c2d719d52823bc9530f3e2256b3918b58ce5111597addf959c2f3e05b751f3f5c1f29355db8138f5ffd4f97614e7ae06880573c692f338e6c14b1686c724ce16c9f5a696fe97a3c73fb353478434c8979d3fe397a4ea2d47ad539807aea93647dd5ab9782a3a39e831efa0283f1e84b840476a685b73edd864c360a8859bfdd8ab91ad88e0bd78f903bb3d59111717c91e5d46a9381b7c9942b834aa6a4e1c3b0ca3e73b10d8e76b160cc0ab43d97c2b620d9e6b8f5ff0abc07036bbc33ecb7bf4078fdc087701bc2006460c2df166dc4cfc902c515116dc648a5a7c68b2c71cbecfb18ceeacdd1d1028d2ed18502b6d1950bb2d1c29aa2d470cb31d7600eaed782f310d8d0234ed9440705e32ac50ae3817c81e4413dd8e49315f7e750d6f8e807af17ea94d2faebac7097f16a0058f75141e8fe4c21e0fe85d3c6ffa17b9e"
+  },
+  {
+   "anbieter": "ev-langwasser-miniclubs",
+   "seit": "2026-12-31",
+   "offen": [
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/bonhoeffer-aktuelles.html?file=files/download/Festschrift_DBK_web.pdf",
+     "score": 99
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/bonhoeffer-aktuelles.html",
+     "score": 98
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/archiv2018/EiL1802%20web%20korr.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/archiv2018/EiL1804%20web.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/archiv2018/EiL1805%20web.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/archiv2018/EiL1806%20web.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/archiv2018/EiL1807%20web.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/archiv2018/EiL1808f%20web.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/archiv2018/EiL1810%20web.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/archiv2018/EiL1811_web.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/archiv2018/EiL1812f_web.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/archiv2019/April_2019.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/archiv2019/EiL1905_web.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/archiv2019/EiL1906_web.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/archiv2019/EiL1907_web.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/archiv2019/EiL1908f_web.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/archiv2019/Februar_2019.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/archiv2019/M%C3%A4rz_2019.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief%202019/EiL1911%20web.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief%202019/EiL1912f%20web%20b.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief%202020/EiL2002%20web.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief%202020/EiL2003%20web.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief%202020/EiL2004%20web.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief%202020/EiL2008f%20web_comp.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief%202020/EiL2010%20web_comp.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief%202020/EiL2011%20web_comp2.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief%202020/EiL2012f%20web_comp2.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief%202021/EiL2102%20web_comp2.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief%202021/EiL2103%20web_compressed_compressed.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief%202021/EiL2104%20web.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief%202021/EiL2105%20web_compressed.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief%202021/EiL2106%20web_compressed.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief%202021/EiL2107%20web_compressed.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief%202021/EiL2108f%20web_compressed.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief%202021/EiL2110%20web_compressed.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief%202021/EiL2111%20web_compressed.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief%202021/EiL2112f%20web_compressed.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief%202022/EiL2202%20web_compressed%20kor.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief%202022/EiL2203%20web_compressed.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief%202022/EiL2204%20web_compressed.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief%202022/EiL2205%20web_compressed.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief%202022/EiL2206%20web_compressed.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief%202022/EiL2207%20web_compressed.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief%202022/EiL2208f%20web_compressed.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief%202022/EiL2210%20web_compressed.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief%202022/EiL2211%20web_compressed.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief%202022/EiL2212f%20web_compressed.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief2023/EiL2302%20neu%20web%20mit%20qr_compressed.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief2023/EiL2303%20web_compressed.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief2023/EiL2304%20web_compressed.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief2023/EiL2305%20web-min.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief2023/EiL2306%20web-min.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief2023/EiL2307%20web-min.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief2023/EiL2308f%20web-min.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief2023/EiL2310%20web-min.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief2023/EiL2311%20web-min.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief2023/EiL2312f%20web-min.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief2024/EiL2402%20web-min.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief2024/EiL2403%20web-min.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief2024/EiL2404%20web-min.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief2024/EiL2405%20web-min.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief2024/EiL2406%20web-min.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief2024/EiL2407%20web-min.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief2024/EiL2408f%20web-min.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief2024/EiL2410%20web-min.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief2024/EiL2411%20web-min.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief2024/EiL2412f%20web-min%20korr.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief2025/2503%20web-min(3)_compressed_compressed.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief2025/2504%20web%20korr-min.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief2025/2505%20web-min.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief2025/2506%20web-min.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief2025/2507%20web-min.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief2025/2508f%20web-min.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief2025/2510%20web-min.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief2025/2511%20web-min.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief2025/EiL2502%20web-min.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief2025/EiL2512f%20web-min.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief2026/2602%20web-min.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief2026/2603%20web%20min.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief2026/EiL2604%20web.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief2026/EiL2605%20web.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief2026/EiL2606%20web.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief2026/EiL2608f%20web%20b.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief2026/EiL2610%20web.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief2026/EiL2611%20web.pdf",
+     "score": 1
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief%202020/EiL2005-extra.pdf",
+     "score": 0
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief%202020/Juligru%C3%9F%202007%20web.pdf",
+     "score": 0
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief%202020/Junigru%C3%9F%202006%20web.pdf",
+     "score": 0
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief%202020/Ostergru%C3%9F%202004%20Bildschirm.pdf",
+     "score": 0
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/MahlZeit24Handzettel%20web-min.pdf",
+     "score": 0
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/MahlZeit25Handzettel%20web-min.pdf",
+     "score": 0
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/MahlZeit26Handzettel%20min-min.pdf",
+     "score": 0
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Nachlese2/80Jahre%20Von%20guten%20M%C3%A4chten%20241229%201SndChristfest.pdf",
+     "score": 0
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Nachlese2/Flyer%20FamKirche%202026_27_V4.pdf",
+     "score": 0
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Nachlese2/Kirchenf%C3%BChrer%2026%20b%20Druckb%C3%B6gen.pdf",
+     "score": 0
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Nachlese2/MahlZeitAnfang20.pdf",
+     "score": 0
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Nachlese2/MahlZeitEnde20%20Gruner.pdf",
+     "score": 0
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Nachlese2/MiniClubFlyer260729%C3%B6k%20A6%20korr.pdf",
+     "score": 0
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Umweltbericht.%20Passionskirche.DRUCK_compressed.pdf",
+     "score": 0
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/gemeindebrief.html?file=files/download/Gemeindebrief%202021/SeitenvorlageTimes%20210301.doc",
+     "score": 0
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/gemeindebrief.html?file=files/download/Gemeindebrief2024/Gemeindebrief%20von%20vielen%20241014.pdf",
+     "score": 0
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/gemeindebrief.html?file=files/download/GemeindebriefTermine2026Druckerei.pdf",
+     "score": 0
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/konfizeit.html",
+     "score": 0
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/kooperation.html",
+     "score": 0
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/links.html",
+     "score": 0
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/mnk-aktuelles.html",
+     "score": 0
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/mnk-gruppen.html",
+     "score": 0
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/nachlese.html",
+     "score": 0
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/pgk-aktuelles.html",
+     "score": 0
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/pgk-gruppen.html",
+     "score": 0
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/schutzkonzept.html",
+     "score": 0
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/senioren.html",
+     "score": 0
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/sitemap.html",
+     "score": 0
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/team.html",
+     "score": 0
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/we-bereitschaft.html",
+     "score": 0
+    },
+    {
+     "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief%202019/EiL1910_web.pdf",
+     "score": -1
+    }
+   ],
+   "besucht": "2c427b552f9c896e3243a8a8355cfa793854d08b3c9d11403e5887ac546725105a6138205dc86bce64d111cf6faa1589704972de768ba75285c8d69f8c0796a191f67cd8a4f37ce0aab3d6bdab62154ab094e003c6bcfd07debc3985ec2c9c9eecd24752f38272b6f855cc4a"
   }
  ]
 }

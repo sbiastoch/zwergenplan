@@ -20,6 +20,8 @@ import {
   type FetchedUnit,
   failureClassOf,
   type HashesFile,
+  isFile,
+  NOT_A_PAGE,
   type PageOutcome,
   programmeText,
   reasonOf,
@@ -171,6 +173,7 @@ async function fetchTask(
   const post = task.request ? { post: task.request.body } : {};
   const page = await fetchPage(task.url, { headers, ...post, ...task.limits });
   keep(page);
+  if (task.kind === "html" && isFile(page.body)) throw new Error(NOT_A_PAGE);
   const text = checked(page.status, programmeText(task.kind, page.body, page.finalUrl), page.answerMs);
   // Hebamio lieferte bis Ende Oktober 2026 die Kursliste im HTML, seither nur „Hebamio v2“ und den Rest per Skript
   if (task.kind === "html" && isBlank(text, task.url)) {

@@ -6,7 +6,7 @@
    "inputHash": "759e7357f5defd3aab4f05e39c81559d8053f89bf1cd0f3280e7e482f1e4590b",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-31T10:50:10+01:00",
+   "checkedAt": "2026-12-31T22:56:38+01:00",
    "changedAt": "2026-12-31T09:33:27+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
@@ -48,34 +48,34 @@
      }
     }
    ],
-   "inputHash": "3b4ba1dd2165725308ea334d1b363fc47d0e73bf8b153e2bde498dc77134fee7",
+   "inputHash": "8fb5b97cbf3988db09a62ebaed7b3b71ab9850f11c65abd082eb567b494adb31",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T10:50:10+01:00",
+   "checkedAt": "2026-12-31T22:56:38+01:00",
    "changedAt": "2026-12-31T09:33:27+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
     "until": "2027-12-31",
     "excerpt": "76672c96c98cd35d",
-    "lines": "mXwTwywB7KFTWdoteBPLwv_Dhj1-FT4E0kxSYrZ-H25x6bHiYrZ-H2yEUWvrIVb8EEOsNmCHgNMWUS83Zlf04wxbQw5x6bHi0uogDYyEUWvrbsmDMY92W2UJdSGretu5XgIFUkhlJtxR2s3SaaqTKVKj_aIsiRVKSAkCTBl9KO1ExHqGlWAXzWdOl1yEUWvrMLzOxt4SUkVSIwoZnbGLGHyp4JKcqGaQzfF2Wg8-SCB-gfZDy-XP33r7zt-5y-XP33iv9FPJE7USt9IWLkXqFURVN4thq37svkfDoh8zmzi8fyHhYDMW8kKIXIqrlPgkW8HRsEdlnHX7H-GH4m7vXFS4S_kyS-JhwBS9fdF1DwLGut0j6GfjFqtyh02PM6E6MAlOC-7tj5AWqVHvx5-x3xoka4ayc_omXrd6LZBU9Dthe5gxC9m_MV1HNeOiTgdAhWsu5C3jzliYlHtJ1-jeC9m_MVSyJ3d9SdwbFlzliYlHnwJ8adC9m_MVRO9zmvU8BXVu0uogDYC9m_MVEU1h6AncnX_DimNfUYC9m_MV7y0Sfe5_bAEXz8K5dbeQJpm-FjJN7rzliYlHtJ1-jeC9m_MVLGJCMsomXrd6LZBU9Dthe5gxC9m_MVGVgeJ9SkTcFTsu5C3jzliYlHtJ1-jeC9m_MVS1Kn1juzOyTT92W2UJT8grJqSdwbFlzliYlHnwJ8adC9m_MVz10RJP8EBt7YT948oFRO9zmvU8BXVu0uogDYC9m_MVEU1h6AncnX_DimNfUYC9m_MVmP6M4aujcDfMvhNZvba1HUMdP9ujXwUCjJsIhSeokeFjJN7rzliYlHtJ1-jeC9m_MV5in6ZZomXrd6LZBU9Dthe5gxC9m_MVsX720ZRSNUDxsu5C3jzliYlHtJ1-jeC9m_MVTslZn8SdwbFlzliYlHnwJ8adC9m_MVRO9zmvU8BXVu0uogDYC9m_MVEU1h6AncnX_DimNfUYC9m_MVlADxsh9co490McpW5nb0tmEhFjJN7rzliYlHtJ1-jeC9m_MVeF8-x-omXrd6LZBU9Dthe5gxC9m_MVU1-jDXwjVgaeoNgIN8su5C3jzliYlHtJ1-jeC9m_MVXStha4ujcDfMt8wZ0qSBsEnWt6Voc8mON2j9SdwbFlzliYlHnwJ8adC9m_MVRO9zmvU8BXVu0uogDYC9m_MVEU1h6AncnX_DimNfUYC9m_MVX5xKsIHLidDrZwZxzZWeGXBtFjJN7rzliYlHtJ1-jeC9m_MVNRNaqmomXrd6LZBU9Dthe5gxC9m_MVYktgxY6x4z6KZolmVisu5C3jzliYlHtJ1-jeC9m_MVX7eoqfujcDfM4m7vXFS4S_ky_cXS6ULmLfZXy-XP33PIk4d0tpixD5y-XP33DbFO1zy-XP33nWMiwf",
-    "days": "62-68",
+    "lines": "mXwTwywB7KFTWdoteBPLwv_Dhj1-FT4E0kxSYrZ-H25x6bHiYrZ-H2yEUWvrIVb8EEOsNmCHgNMWUS83Zlf04wxbQw5x6bHi0uogDYyEUWvrbsmDMY92W2UJdSGretu5XgIFUkhlJtxR2s3SaaqTKVKj_aIsiRVKSAkCTBl9KO1ExHqGlWAXzWdOl1yEUWvrMLzOxt4SUkVSIwoZnbGLGHyp4JKcqGaQzfF2Wg8-SCB-gfZDy-XP33r7zt-5y-XP33iv9FPJE7USt9IWLkXqFURVN4thq37svkfDoh8zmzi8fyHhYDMW8kKIXIqrlPgkW8HRsEdlnHoOa4XOS-JhwBS9fdF1DwLGut0j6GfjFqtyh02PM6E6MAlOC-7tj5AWqVHvx5-x3xoka4ayc_omXrd6LZBU9Dthe5gxC9m_MV1HNeOiTgdAhWsu5C3jzliYlHtJ1-jeC9m_MVSyJ3d9SdwbFlzliYlHnwJ8adC9m_MVRO9zmvU8BXVu0uogDYC9m_MVEU1h6AncnX_DimNfUYC9m_MV7y0Sfe5_bAEXz8K5dbeQJpm-FjJN7rzliYlHtJ1-jeC9m_MVLGJCMsomXrd6LZBU9Dthe5gxC9m_MVGVgeJ9SkTcFTsu5C3jzliYlHtJ1-jeC9m_MVS1Kn1juzOyTT92W2UJT8grJqSdwbFlzliYlHnwJ8adC9m_MVz10RJP8EBt7YT948oFRO9zmvU8BXVu0uogDYC9m_MVEU1h6AncnX_DimNfUYC9m_MVmP6M4aujcDfMvhNZvba1HUMdP9ujXwUCjJsIhSeokeFjJN7rzliYlHtJ1-jeC9m_MV5in6ZZomXrd6LZBU9Dthe5gxC9m_MVsX720ZRSNUDxsu5C3jzliYlHtJ1-jeC9m_MVTslZn8SdwbFlzliYlHnwJ8adC9m_MVRO9zmvU8BXVu0uogDYC9m_MVEU1h6AncnX_DimNfUYC9m_MVlADxsh9co490McpW5nb0tmEhFjJN7rzliYlHtJ1-jeC9m_MVeF8-x-omXrd6LZBU9Dthe5gxC9m_MVU1-jDXwjVgaeoNgIN8su5C3jzliYlHtJ1-jeC9m_MVXStha4ujcDfMt8wZ0qSBsEnWt6Voc8mON2j9SdwbFlzliYlHnwJ8adC9m_MVRO9zmvU8BXVu0uogDYC9m_MVEU1h6AncnX_DimNfUYC9m_MVX5xKsIHLidDrZwZxzZWeGXBtFjJN7rzliYlHtJ1-jeC9m_MVNRNaqmomXrd6LZBU9Dthe5gxC9m_MVYktgxY6x4z6KZolmVisu5C3jzliYlHtJ1-jeC9m_MVX7eoqfujcDfM4m7vXFS4S_ky_cXS6ULmLfZXy-XP33PIk4d0tpixD5y-XP33DbFO1zy-XP33nWMiwf",
+    "days": "60-66",
     "at": [
      "32-36"
     ],
     "other": {
-     "ohne-kind": "74-84,93-100,108-111,116-119,135-141,147-157,166-173,179-185,190-195,204-211,217-223",
-     "vorbei": "120-122,131-134,186-189",
-     "kein-kinderangebot": "45-73,85-92,101-107,112-115,123-130,142-146,158-165,174-178,196-203,212-216,224-227"
+     "ohne-kind": "72-78,91-98,106-109,114-117,133-139,145-155,164-171,177-183,188-193,202-209,215-221",
+     "vorbei": "118-120,129-132,184-187",
+     "kein-kinderangebot": "17,20,45-55,57-71,79-90,99-105,110-111,113,121-128,140-144,156-163,172-176,194-195,197-201,210-214,222-225"
     }
    },
-   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
+   "partsHash": "ef5383899b89bd4b8fe6efe675ef5f179da0013be4d5f7930160f0dc86fd59eb"
   },
   "kandidaten": {
    "events": [],
    "inputHash": "69c2babbfc8553bf5b684e657b8db03953d2c4d1f3584d389a82c6c60ec18bdb",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-31T10:50:10+01:00",
+   "checkedAt": "2026-12-31T22:56:38+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "emptySince": "2026-12-24T08:54:44+01:00",
    "sources": [],

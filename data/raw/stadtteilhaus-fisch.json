@@ -175,7 +175,7 @@
    "inputHash": "60e2fcd451beac595e3fac2662058e2a5d941db9e44571a84d8292aef43181bc",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T10:50:10+01:00",
+   "checkedAt": "2026-12-31T22:56:38+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -335,7 +335,7 @@
    "inputHash": "e46c0258dff1fe203404c8ff05b903dd9715eb37c4bb6a7b95b6f831fbc8b13c",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T10:50:10+01:00",
+   "checkedAt": "2026-12-31T22:56:38+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -357,6 +357,78 @@
     }
    },
    "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+  },
+  "seite:https://www.nuernberg.de/internet/asd_fisch/temp_2_bitte_pruefen.html": {
+   "events": [
+    {
+     "providerId": "stadtteilhaus-fisch",
+     "venueId": "stadtteilhaus-fisch-burg-hoheneck",
+     "title": "Familienfreizeit auf Burg Hoheneck (April 2027)",
+     "summary": "Mehrtägige Freizeit auf einer Burg: Jede Familie hat ein eigenes Zimmer, Mahlzeiten am gemeinsamen Tisch, dazu Spiele, Lagerfeuer und Ausflüge. Anmeldung erst nach Ausschreibung im Stadtteilhaus.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "nach den Gebühren der Unterkunft",
+     "url": "https://www.nuernberg.de/internet/asd_fisch/temp_2_bitte_pruefen.html",
+     "sourceUrl": "https://www.nuernberg.de/internet/asd_fisch/temp_2_bitte_pruefen.html",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung nach Ausschreibung im Stadtteilhaus FiSch"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-09T15:00"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2026-12-31",
+      "since": "2026-12-31"
+     }
+    }
+   ],
+   "inputHash": "95f9b33210cbc03bd7f9f1b6787994019751adabf90dacce61ca5f85719cd7e5",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "changedAt": "2026-12-31T22:56:38+01:00",
+   "read": {
+    "whole": "2026-12-31T22:56:38+01:00",
+    "until": "2027-12-31",
+    "excerpt": "206be075d5ab6ce6",
+    "lines": "RUrOshwB7KFTrlYTRtzWad_arlYTRtQKeKBfH73kwcJ-Il3nM_30uvuYKJWEf78VYvCQmCta_LVLDWPeuDBCSewkY843cCUvakreboDCkc01unjAmaq4SHPiSWe_ZdCnmwymqxpeaDjmeOfqx3AMVMQKeKBfV-WiEHElu8NWrOi3RZmrmR_FDnh8cTE21u7IxELq5A8O610Sg_B9xu0ncShBJ-Il3nTrPlzvtEweYBUYvhDU_VbGBcY2DRgHg0RpAqwTSTc2VbaUZWuYKJWElYyE0jDq3I8n1apTlCrWBgdlCsYdmwwgAfURIAL5nd7Fk25mDwTQ4rwTSTc22dkziEpKYbei9LXggrCQmCtagH67IJ1apTlCnxd3lnCsYdmwcIlTXbN6pWBz7Fk25mez4wbUwTSTc22dkziEPeuDBC2YHjYcdhZllh1apTlCfDoQrC7Fk25mExaD70wTSTc2cQl4eV2JY6gf1XoAKdgxXAeQ43cCUvM3sF_YDCkc01kmQ2zWfRz2zBNMqCDPM3cPnMg_B9xuDroLGKq4SHPixgzhXsWgh8SsijzGYxdLM-n3g_B9xu",
+    "days": "66",
+    "at": [
+     "60-70"
+    ],
+    "other": {
+     "ab-3": "37-45,71-91",
+     "ohne-kind": "20,92-97",
+     "vorbei": "26-36",
+     "ohne-termin": "46-59"
+    }
+   },
+   "partsHash": "ef5383899b89bd4b8fe6efe675ef5f179da0013be4d5f7930160f0dc86fd59eb",
+   "auto": {
+    "checks": []
+   }
   }
- }
+ },
+ "places": [
+  {
+   "id": "stadtteilhaus-fisch-burg-hoheneck",
+   "name": "Burg Hoheneck",
+   "address": "Burg Hoheneck",
+   "since": "2026-12-31",
+   "reason": "kein-treffer",
+   "lastTry": "2026-12-31"
+  }
+ ]
 }
