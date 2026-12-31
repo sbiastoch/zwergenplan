@@ -38,7 +38,6 @@ async function withGostenhof(page: Page) {
   await sheet.getByRole("button", { name: "Fertig" }).click();
   await expect(sheet).toBeHidden();
   // die Statuszeile nennt den Startpunkt nicht mehr (Plan 0056, E2)
-  // bei „Beides“ steht „Min.“ nur an der zweiten Zeit
   await expect(
     page
       .locator(".meta .dist")
@@ -495,7 +494,7 @@ const VIEWS: Record<string, (page: Page) => Promise<void>> = {
       .click();
     await expect(page.getByRole("dialog", { name: "Wege ab Gostenhof" }).locator(".ways li")).toHaveCount(2);
   },
-  // Plan 0096, E10 bis E13: zwei Zeiten je Kachel, Umschalter in Filter und Kind-Sheet, Sheet mit zwei Abschnitten und
+  // Plan 0096, E10 bis E13: Symbol auf der Kachel, Umschalter in Filter und Kind-Sheet, Sheet mit zwei Abschnitten und
   // zwei Maps-Knöpfen. Musikgarten: 30 Min. mit Bus & Bahn, 15 mit dem Auto (nachgerechnet in auto.spec.ts)
   "entdecken-auto": (page) => withTravel(page, "auto"),
   "entdecken-beides": (page) => withTravel(page, "beides"),
@@ -680,7 +679,7 @@ const VIEWS: Record<string, (page: Page) => Promise<void>> = {
     await openProviders(page);
     await expect(providerRow(page, "Kleines Theater")).toContainText("5 Min.");
   },
-  // zwei Zeiten je Zeile (Plan 0096, E12)
+  // Zeit mit Symbol je Zeile
   "anbieter-beides": async (page) => {
     await withTravel(page, "beides");
     await openProviders(page);

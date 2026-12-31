@@ -220,7 +220,7 @@ describe("stepText (E10)", () => {
       "Ich zeige, wie lange ihr mit dem Auto braucht, inklusive 5 Minuten fürs Parken.",
     );
     expect(stepText("weg", { first: false, travel: "beides" }).lead).toBe(
-      "Ich zeige beide Zeiten: mit Bus und Bahn und mit dem Auto, inklusive 5 Minuten fürs Parken.",
+      "Ich zeige den schnelleren Weg: mit Bus und Bahn oder mit dem Auto, inklusive 5 Minuten fürs Parken.",
     );
   });
 

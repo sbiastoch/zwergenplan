@@ -54,6 +54,14 @@ export function compareReach(a: Reach, b: Reach): number {
 }
 
 /**
+ * Der schnellere Weg bei „Beides“: ungerundet verglichen, bei Gleichstand Bus & Bahn. Eine Regel für
+ * das Symbol der Kachel (`reachTime`) und den Routen-Link (`routeMode`).
+ */
+export function fasterReach({ oepnv, auto }: BothReach): TransitReach | DriveReach {
+  return auto.minutes < oepnv.minutes ? auto : oepnv;
+}
+
+/**
  * Zuschlag auf jede Fahrt mit dem Auto: Parkplatz suchen und zur Tür laufen, überall gleich (Nutzerentscheid
  * 2026-12-30, Plan 0096).
  */

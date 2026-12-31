@@ -93,13 +93,13 @@ test("Kind-Sheet: Auto und Beides wählen ändert die Kacheln ohne einen Request
     .getByRole("button", { name: "Beides" })
     .click();
   await sheet.getByRole("button", { name: "Fertig" }).click();
-  await expect(times(page, "Musikgarten")).toHaveText(["mit Bus und Bahn 30", "mit dem Auto 15 Min."]);
+  await expect(times(page, "Musikgarten")).toHaveText("mit dem Auto 15 Min.");
   await page.waitForTimeout(300);
   expect(requests, "Umschalten löst keinen Request aus").toEqual([]);
   expect(page.url()).not.toMatch(/auto|beides|unterwegs/);
 
   await page.reload();
-  await expect(times(page, "Musikgarten")).toHaveText(["mit Bus und Bahn 30", "mit dem Auto 15 Min."]);
+  await expect(times(page, "Musikgarten")).toHaveText("mit dem Auto 15 Min.");
   // Bus & Bahn hinterlässt keinen Eintrag
   await toggle(await openKidSheet(page))
     .getByRole("button", { name: "Bus & Bahn" })
@@ -122,7 +122,7 @@ test("Filter: Der Umschalter wirkt auf die Grenze, bei „Beides“ reicht eine 
   await expect(show).toHaveText(`${before + 2} Angebote zeigen`);
   await expect(sheet.getByText("Es reicht, wenn eine der beiden Zeiten passt.")).toBeVisible();
   await show.click();
-  await expect(times(page, "Musikgarten")).toHaveText(["mit Bus und Bahn 30", "mit dem Auto 15 Min."]);
+  await expect(times(page, "Musikgarten")).toHaveText("mit dem Auto 15 Min.");
   expect(new URL(page.url()).search).toBe("?wegzeit=20");
 });
 
@@ -174,7 +174,7 @@ test.describe("ohne linien.json", () => {
   test("Beides: Die Wege stehen trotzdem da, ohne Linien (E13)", async ({ page }) => {
     await page.route("**/data/linien.json", (route) => route.abort());
     await ready(page, "beides");
-    await expect(times(page, "Musikgarten")).toHaveCount(2);
+    await expect(times(page, "Musikgarten")).toHaveText("mit dem Auto 15 Min.");
     await openDetail(page, /^Musikgarten/);
     await page
       .getByRole("dialog")
@@ -188,7 +188,7 @@ test.describe("ohne linien.json", () => {
 
 test("Zu Fuß schneller als mit dem Auto: Das Auto erscheint nicht, und es gibt kein Wege-Sheet", async ({ page }) => {
   await ready(page, "beides");
-  await expect(times(page, "Kuckuck im Nest")).toHaveText(["mit Bus und Bahn 5 Min.", "5 Min. zu Fuß"]);
+  await expect(times(page, "Kuckuck im Nest")).toHaveText("5 Min. zu Fuß");
   await openDetail(page, /Kuckuck im Nest/);
   await expect(page.getByRole("dialog").getByRole("link", { name: /Route in Google Maps/ })).toBeVisible();
 });
@@ -197,14 +197,14 @@ test.describe("Anbieter", () => {
   // Der Tab zeigt die Anbieterkarte (Plan 0055, E8)
   test.use({ tiles: "mock" });
 
-  test("Anbieterliste zeigt dieselben Zeiten", async ({ page }) => {
+  test("Anbieterliste zeigt wie die Kachel die schnellere Zeit", async ({ page }) => {
     await ready(page, "beides");
     await page
       .getByRole("navigation", { name: "Hauptnavigation" })
       .getByRole("button", { name: /^Anbieter/ })
       .click();
     const row = page.getByRole("listitem").filter({ hasText: "Musikschule" });
-    await expect(row.locator(".dist")).toHaveText(["mit Bus und Bahn 30", "mit dem Auto 15 Min."]);
+    await expect(row.locator(".dist")).toHaveText("mit dem Auto 15 Min.");
     // Anbieter-Sheet: Der Ort führt zur schnelleren Route (E14)
     await row
       .getByRole("button", { name: /Musikschule/ })
@@ -256,7 +256,7 @@ test.describe("auto.json fehlt (E8)", () => {
     await sheet.getByRole("button", { name: "Nochmal laden" }).click();
     await expect(sheet.getByText("Autozeiten gerade nicht verfügbar")).toHaveCount(0);
     await sheet.getByRole("button", { name: /Angebote zeigen$/ }).click();
-    await expect(times(page, "Musikgarten")).toHaveText(["mit Bus und Bahn 30", "mit dem Auto 15 Min."]);
+    await expect(times(page, "Musikgarten")).toHaveText("mit dem Auto 15 Min.");
   });
 });
 
