@@ -8,6 +8,7 @@
      "venueId": "brk-familienzentrum",
      "title": "PEKiP (Babys geb. März–April 2026), Do 11:15 Uhr",
      "summary": "Achtsame Zeit für Eltern und Baby mit Bewegungs- und Spielanregungen und Austausch unter Eltern. Läuft bereits; 10 Termine donnerstags bis 4. Februar 2027, in den Weihnachtsferien pausiert. Platzstand nicht angegeben.",
+     "category": "babykurse",
      "topics": [
       "pekip"
      ],
@@ -17,7 +18,10 @@
      "price": "140 € (10 Einheiten)",
      "url": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/prager-eltern-kind-programm-pekip.html",
      "sourceUrl": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/prager-eltern-kind-programm-pekip.html",
-     "category": "babykurse",
+     "age": {
+      "minMonths": 6,
+      "maxMonths": 8
+     },
      "availability": {
       "status": "unbekannt",
       "note": "Kurs läuft bereits"
@@ -45,6 +49,7 @@
      "venueId": "brk-familienzentrum",
      "title": "PEKiP (Babys geb. April–Mai 2026), Mo 10:00 Uhr",
      "summary": "Achtsame Zeit für Eltern und unbekleidete Babys mit Anregungen zur Entwicklung und Austausch unter Eltern. 8 Termine montags von 18. Januar bis 15. März 2027. Anmeldung per Telefon oder E-Mail bis 14 Tage vor Kursbeginn.",
+     "category": "babykurse",
      "topics": [
       "pekip"
      ],
@@ -54,7 +59,10 @@
      "price": "112 € (8 Einheiten)",
      "url": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/prager-eltern-kind-programm-pekip.html",
      "sourceUrl": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/prager-eltern-kind-programm-pekip.html",
-     "category": "babykurse",
+     "age": {
+      "minMonths": 7,
+      "maxMonths": 9
+     },
      "availability": {
       "status": "unbekannt",
       "note": "Platzstand nicht angegeben"
@@ -80,6 +88,7 @@
      "venueId": "brk-familienzentrum",
      "title": "PEKiP (Babys geb. Juni–Juli 2026), Di 9:30 Uhr",
      "summary": "Achtsame Zeit für Eltern und unbekleidete Babys mit Anregungen zur Entwicklung und Austausch unter Eltern. 9 Termine dienstags von 19. Januar bis 16. März 2027. Anmeldung per Telefon oder E-Mail bis 14 Tage vor Kursbeginn.",
+     "category": "babykurse",
      "topics": [
       "pekip"
      ],
@@ -89,7 +98,10 @@
      "price": "126 € (9 Einheiten)",
      "url": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/prager-eltern-kind-programm-pekip.html",
      "sourceUrl": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/prager-eltern-kind-programm-pekip.html",
-     "category": "babykurse",
+     "age": {
+      "minMonths": 5,
+      "maxMonths": 7
+     },
      "availability": {
       "status": "unbekannt",
       "note": "Platzstand nicht angegeben"
@@ -112,6 +124,7 @@
      "venueId": "brk-familienzentrum",
      "title": "PEKiP (Babys geb. Juli–Aug. 2026), Mi 9:30 Uhr",
      "summary": "Achtsame Zeit für Eltern und unbekleidete Babys mit Anregungen zur Entwicklung und Austausch unter Eltern. 9 Termine mittwochs von 20. Januar bis 17. März 2027. Anmeldung per Telefon oder E-Mail bis 14 Tage vor Kursbeginn.",
+     "category": "babykurse",
      "topics": [
       "pekip"
      ],
@@ -121,7 +134,10 @@
      "price": "126 € (9 Einheiten)",
      "url": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/prager-eltern-kind-programm-pekip.html",
      "sourceUrl": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/prager-eltern-kind-programm-pekip.html",
-     "category": "babykurse",
+     "age": {
+      "minMonths": 4,
+      "maxMonths": 6
+     },
      "availability": {
       "status": "unbekannt",
       "note": "Platzstand nicht angegeben"
@@ -144,6 +160,7 @@
      "venueId": "brk-familienzentrum",
      "title": "PEKiP (Babys geb. Sept.–Okt. 2026), Fr 9:00 Uhr",
      "summary": "Achtsame Zeit für Eltern und unbekleidete Babys mit Anregungen zur Entwicklung und Austausch unter Eltern. 7 Termine freitags von 5. Februar bis 19. März 2027. Anmeldung per Telefon oder E-Mail bis 14 Tage vor Kursbeginn.",
+     "category": "babykurse",
      "topics": [
       "pekip"
      ],
@@ -153,7 +170,10 @@
      "price": "98 € (7 Einheiten)",
      "url": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/prager-eltern-kind-programm-pekip.html",
      "sourceUrl": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/prager-eltern-kind-programm-pekip.html",
-     "category": "babykurse",
+     "age": {
+      "minMonths": 3,
+      "maxMonths": 5
+     },
      "availability": {
       "status": "unbekannt",
       "note": "Platzstand nicht angegeben"
@@ -172,28 +192,29 @@
      }
     }
    ],
-   "inputHash": "aa05d1b936648fd1cd136f1c51dc74bf496f5a9b683dd18fcfa0f84107df9a63",
+   "inputHash": "85cf40525b1711a8a1d9531567a93c0b4e8330aa3f3698d058d4544866d6417b",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
-   "changedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
+   "changedAt": "2026-12-31T09:33:27+01:00",
    "read": {
-    "whole": "2026-12-28T09:08:48+01:00",
-    "excerpt": "1ee26d5f47dac75b",
+    "whole": "2026-12-31T09:33:27+01:00",
+    "until": "2027-12-31",
+    "excerpt": "9e9b07a4bd41e629",
     "lines": "4V2t7iwB7KFTIdf7ZKMlNxJkOWMtKqRo3p7pk1UV7BbagoX7IO5_A2Io46wdx-pLcs6uwOnLQrZ84pMlNxJkfFTCiJ1DDVFlxG3rNzBIx5MT2pX0S5TaCuipBtixHOQ5wYeB93LN69dg9-meCdyWoSZYcU7IEDcwnSd8J9N4f8FdmiIybASVEc1k6uuiBIl94aZGu0FLK_wtQFrJy-uPOmk24aZGu0K_3X_1EUFd0g2UVJiVsyC2gzZ1lXRalqugB2Mt32rgnY-cxinRTGHV",
     "at": [
-     "10,20-24,42-46",
-     "10,26-29,42-46",
-     "10,30-33,42-46",
-     "10,34-37,42-46",
-     "10,38-46"
+     "16-24,42-46",
+     "16-19,25-29,42-46",
+     "16-19,25,30-33,42-46",
+     "16-19,25,34-37,42-46",
+     "16-19,25,38-46"
     ],
     "other": {
      "kein-kinderangebot": "7"
     },
     "doubts": 2
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   },
   "seite:https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/experimente-fuer-gross-und-klein.html": {
    "events": [
@@ -202,6 +223,7 @@
      "venueId": "brk-familienzentrum",
      "title": "Singen mit dem Baby (4–18 Monate)",
      "summary": "Gemeinsames Singen, Fingerspiele, Kniereiter und Tanzen zur Musik für Babys mit Eltern. Der Kurs läuft bereits seit November; Anfragen zu einem Einstieg gehen an das Familienzentrum.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -212,7 +234,6 @@
      "price": "100 € (10 Einheiten)",
      "url": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/experimente-fuer-gross-und-klein.html",
      "sourceUrl": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/experimente-fuer-gross-und-klein.html",
-     "category": "musik",
      "age": {
       "minMonths": 4,
       "maxMonths": 18
@@ -240,34 +261,24 @@
      }
     }
    ],
-   "inputHash": "dd3c0502197f16f5ee068b9ec70dfacc63445a5c698ebf9cbc4ecbe0851755b2",
+   "inputHash": "3abe5ee3251e0ed8eaa55ef88fdb265143cfbfaf53c15653520403238c001570",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
-   "changedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
+   "changedAt": "2026-12-31T09:33:27+01:00",
    "read": {
-    "whole": "2026-12-28T09:08:48+01:00",
-    "excerpt": "1ee26d5f47dac75b",
+    "whole": "2026-12-31T09:33:27+01:00",
+    "until": "2027-12-31",
+    "excerpt": "9e9b07a4bd41e629",
     "lines": "0ir-i9wB7KFTpezCVeMlNxJkOWMtKqRo3p7pk1UV7BbagoX7IO5_A2Io46wdx-pLcs6uwOnLQrZ84pSNKfWqQEwFpNAYWQxUUTn0W5gguekAWRFv0BkwQ5j1ur0700UzB4uq-WlsojGgP7GxcbuJOiJ1K_2G0CxJmoS8U5QFnf70hSJjwkQ9Y0QCLkvBi8KOZ1lXRaFtfYV3Mt32rgnRTGHV",
     "at": [
-     "3-6,8-36"
+     "3,12,14-36"
     ],
     "other": {
      "kein-kinderangebot": "7"
     }
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
-  },
-  "seite:https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/miniclub-fuer-kinder-von-12-24-monaten.html": {
-   "events": [],
-   "status": "fehler",
-   "reason": "entfernt: https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/miniclub-fuer-kinder-von-12-24-monaten.html: HTTP 404 seit 2026-12-15",
-   "checkedAt": "2026-12-14T17:20:02+01:00",
-   "failingSince": "2026-12-15T21:55:19+01:00",
-   "klasse": "dauerhaft",
-   "klasseSince": "2026-12-15T21:55:19+01:00",
-   "emptySince": "2026-12-16T13:55:34+01:00",
-   "removedAt": "2026-12-29T09:57:20+01:00"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   },
   "seite:https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/auf-entdeckungsreise-mit-papa.html": {
    "events": [
@@ -275,7 +286,8 @@
      "providerId": "brk-familienzentrum",
      "venueId": "brk-familienzentrum",
      "title": "Auf Entdeckungsreise mit Papa (Termine Jan.–März 2027)",
-     "summary": "Spielgruppe für Väter mit Kindern von 10 bis 24 Monaten: Singspiele, kreative Aktionen, freies Spiel und eine gemeinsame Brotzeit. Mittwochs 16:00–17:30 Uhr, 6 Einheiten. Anmeldung bis 10 Tage vor Kursbeginn.",
+     "summary": "Spielgruppe für Väter mit Kindern von 10 bis 24 Monaten: Singspiele, kreative Aktionen, freies Spiel und eine gemeinsame Brotzeit.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "spielgruppe",
       "vaeter"
@@ -286,7 +298,6 @@
      "price": "72 € (6 Einheiten)",
      "url": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/auf-entdeckungsreise-mit-papa.html",
      "sourceUrl": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/auf-entdeckungsreise-mit-papa.html",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 10,
       "maxMonths": 24
@@ -294,9 +305,6 @@
      "availability": {
       "status": "unbekannt",
       "note": "Kontakt auf der Website"
-     },
-     "registrationWindow": {
-      "deadline": "2027-01-17T23:59"
      },
      "schedule": {
       "kind": "weekly",
@@ -314,7 +322,8 @@
      "providerId": "brk-familienzentrum",
      "venueId": "brk-familienzentrum",
      "title": "Auf Entdeckungsreise mit Papa (Termine Apr.–Mai 2027)",
-     "summary": "Spielgruppe für Väter mit Kindern von 10 bis 24 Monaten: Singspiele, kreative Aktionen, freies Spiel und eine gemeinsame Brotzeit. Mittwochs 16:00–17:30 Uhr, 6 Einheiten. Anmeldung bis 10 Tage vor Kursbeginn.",
+     "summary": "Spielgruppe für Väter mit Kindern von 10 bis 24 Monaten: Singspiele, kreative Aktionen, freies Spiel und eine gemeinsame Brotzeit.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "spielgruppe",
       "vaeter"
@@ -325,7 +334,6 @@
      "price": "72 € (6 Einheiten)",
      "url": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/auf-entdeckungsreise-mit-papa.html",
      "sourceUrl": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/auf-entdeckungsreise-mit-papa.html",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 10,
       "maxMonths": 24
@@ -333,9 +341,6 @@
      "availability": {
       "status": "unbekannt",
       "note": "Kontakt auf der Website"
-     },
-     "registrationWindow": {
-      "deadline": "2027-03-28T23:59"
      },
      "schedule": {
       "kind": "weekly",
@@ -351,25 +356,26 @@
      }
     }
    ],
-   "inputHash": "f28115e0dbbcf445188d5838be651827b696542aace81fcc91cab75b548f0023",
+   "inputHash": "3ad14a37729f52e16751733a0f76c19f621df6b527ab7439d3a5ce1eb561ac6b",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
-   "changedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
+   "changedAt": "2026-12-31T09:33:27+01:00",
    "read": {
-    "whole": "2026-12-28T09:08:48+01:00",
-    "excerpt": "1ee26d5f47dac75b",
+    "whole": "2026-12-31T09:33:27+01:00",
+    "until": "2027-12-31",
+    "excerpt": "9e9b07a4bd41e629",
     "lines": "1OAmM6wB7KFTI0fh0FOWMtKqRo3p7pk1UV7BbagoX7IO5_A2Io46wdx-pLcs6uwOnLQrZ84pMlY3mEg_PENR2Vld2QNXcFs7327bCoFPZEybk1klx0cbH4H5Pqo6BXE7JkbZvNSo4ZcbH4H5USU0PcE7JkbZvNSo4ZY2Pm917vxAqM",
     "days": "20,24",
     "at": [
      "15-23,28",
-     "15-18,24-28"
+     "15-19,24-28"
     ],
     "other": {
      "kein-kinderangebot": "6"
     }
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   },
   "seite:https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/auf-entdeckungsreise-mit-papa-1.html": {
    "events": [
@@ -378,6 +384,7 @@
      "venueId": "brk-familienzentrum",
      "title": "Auf Entdeckungsreise mit Mama oder Papa (1–2 Jahre)",
      "summary": "Gruppe für Kleinkinder ab etwa 1 Jahr, die mit einem Elternteil freies Spielen, Bewegung, Sinneserfahrungen und eine Picknickzeit erleben. Eltern tauschen sich aus. Anmeldung bis 10 Tage vor Kursbeginn.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "spielgruppe",
       "eltern-kind-gruppe"
@@ -388,7 +395,6 @@
      "price": "84 € (7 Einheiten)",
      "url": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/auf-entdeckungsreise-mit-papa-1.html",
      "sourceUrl": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/auf-entdeckungsreise-mit-papa-1.html",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 12,
       "maxMonths": 24
@@ -411,24 +417,81 @@
      }
     }
    ],
-   "inputHash": "aa6c86d7869276ea775ced086824f66476cab6f1c750eb1dcd9e4d4e03e8e514",
+   "inputHash": "55c36cea62d0461cb25633f1d35d39bc53dd5635a1cca7b7215fadbfc19ab8e9",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
-   "changedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
+   "changedAt": "2026-12-31T09:33:27+01:00",
    "read": {
-    "whole": "2026-12-28T09:08:48+01:00",
-    "excerpt": "1ee26d5f47dac75b",
+    "whole": "2026-12-31T09:33:27+01:00",
+    "until": "2027-12-31",
+    "excerpt": "9e9b07a4bd41e629",
     "lines": "hhriapwB7KFTgWXDoiOWMtKqRo3p7pk1UV7BbagoX7IO5_A2Io46wdx-pLcs6uwOnLQrZ84pdy_MMlYa1cJgRlhagtrxFaUT6K3jIwEump5XZ9weexk1klx0ZXvrCCZSc_krsET2aqNSXXEtY2Pm917vxAqM",
     "days": "21",
     "at": [
-     "14-25"
+     "11,14-25"
     ],
     "other": {
      "kein-kinderangebot": "6"
     }
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
+  },
+  "seite:https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/familientreff-wintertraum.html": {
+   "events": [
+    {
+     "providerId": "brk-familienzentrum",
+     "venueId": "brk-familienzentrum-stadtteilcafe",
+     "title": "Familientreff „Wintertraum“",
+     "summary": "Offener Treff zum Austausch unter Eltern, mit warmen und kalten Getränken und einem kleinen Snack. Die Kinder dürfen in der Krabbellandschaft klettern und entdecken.",
+     "category": "treffs-cafes",
+     "topics": [
+      "elterntreff",
+      "elterncafe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "Unkostenbeitrag 5 €",
+     "url": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/familientreff-wintertraum.html",
+     "sourceUrl": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/familientreff-wintertraum.html",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Offener Treff, einfach vorbeikommen"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "10:00",
+      "end": "13:00",
+      "from": "2027-01-18"
+     }
+    }
+   ],
+   "inputHash": "7a8f4520c3bf53a77a0e8d526cd731cfb6a70c474f0565ed605ff5702b807c19",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
+   "changedAt": "2026-12-31T09:33:27+01:00",
+   "read": {
+    "whole": "2026-12-31T09:33:27+01:00",
+    "until": "2027-12-31",
+    "excerpt": "9e9b07a4bd41e629",
+    "lines": "FHLxifwB7KFTquvec5OWMtKqRo3p7pk1UV7BbagoX7IO5_A2Io46wdx-pLcs4ZRKifUymdgcBjqNKiEeKGTn0qnzgO8Y_AjDll61M9OOrjfa2gNbC_HPRDPq",
+    "at": [
+     "3,11-20"
+    ],
+    "other": {
+     "kein-kinderangebot": "6"
+    }
+   },
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   },
   "kandidaten": {
    "events": [
@@ -437,6 +500,7 @@
      "venueId": "brk-familienzentrum",
      "title": "PEKiP-Gruppe Fr 9:00 Uhr (Babys geb. März–April 2026)",
      "summary": "Auszeit für Mutter oder Vater mit Baby: bewusste gemeinsame Zeit, Bewegungs- und Spielanregungen und Austausch unter Eltern. Anmeldung telefonisch oder per E-Mail.",
+     "category": "babykurse",
      "topics": [
       "pekip"
      ],
@@ -445,10 +509,13 @@
      "cost": "kostenpflichtig",
      "url": "https://www.frankenkids.de/veranstaltungen/pekip-7/",
      "sourceUrl": "https://www.frankenkids.de/veranstaltungen/pekip-7/",
-     "category": "babykurse",
+     "age": {
+      "minMonths": 8,
+      "maxMonths": 10
+     },
      "availability": {
       "status": "unbekannt",
-      "note": "Kontakt auf der Website"
+      "note": "Anmeldung telefonisch oder per E-Mail"
      },
      "schedule": {
       "kind": "dates",
@@ -467,6 +534,7 @@
      "venueId": "brk-familienzentrum",
      "title": "PEKiP-Gruppe Mo 11:30 Uhr (Babys geb. März–April 2026)",
      "summary": "Auszeit für Mutter oder Vater mit Baby: bewusste gemeinsame Zeit, Bewegungs- und Spielanregungen und Austausch unter Eltern. Anmeldung telefonisch oder per E-Mail.",
+     "category": "babykurse",
      "topics": [
       "pekip"
      ],
@@ -475,10 +543,13 @@
      "cost": "kostenpflichtig",
      "url": "https://www.frankenkids.de/veranstaltungen/pekip-7/",
      "sourceUrl": "https://www.frankenkids.de/veranstaltungen/pekip-7/",
-     "category": "babykurse",
+     "age": {
+      "minMonths": 8,
+      "maxMonths": 10
+     },
      "availability": {
       "status": "unbekannt",
-      "note": "Kontakt auf der Website"
+      "note": "Anmeldung telefonisch oder per E-Mail"
      },
      "schedule": {
       "kind": "dates",
@@ -497,6 +568,7 @@
      "venueId": "brk-familienzentrum",
      "title": "PEKiP-Gruppe Mi 9:30 Uhr (Babys geb. März–April 2026)",
      "summary": "Auszeit für Mutter oder Vater mit Baby: bewusste gemeinsame Zeit, Bewegungs- und Spielanregungen und Austausch unter Eltern. Anmeldung telefonisch oder per E-Mail.",
+     "category": "babykurse",
      "topics": [
       "pekip"
      ],
@@ -505,10 +577,13 @@
      "cost": "kostenpflichtig",
      "url": "https://www.frankenkids.de/veranstaltungen/pekip-7/",
      "sourceUrl": "https://www.frankenkids.de/veranstaltungen/pekip-7/",
-     "category": "babykurse",
+     "age": {
+      "minMonths": 8,
+      "maxMonths": 10
+     },
      "availability": {
       "status": "unbekannt",
-      "note": "Kontakt auf der Website"
+      "note": "Anmeldung telefonisch oder per E-Mail"
      },
      "schedule": {
       "kind": "dates",
@@ -521,30 +596,94 @@
      },
      "via": "frankenkids",
      "openEnd": true
+    },
+    {
+     "providerId": "brk-familienzentrum",
+     "venueId": "brk-familienzentrum-stadtteilcafe",
+     "title": "Familientreff „Wintertraum“ (Mo 10–13 Uhr)",
+     "summary": "Offener Treff für Familien mit Kindern von 0 bis 4 Jahren im BRK-Stadtteilcafé, zum Austausch unter Eltern. Die Termine reichen bis Mitte März 2027.",
+     "category": "treffs-cafes",
+     "topics": [
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/familientreff-wintertraum.html",
+     "sourceUrl": "https://www.frankenkids.de/veranstaltungen/familientreff-wintertraum/2027-01-18/",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung telefonisch oder per E-Mail"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-18T10:00",
+        "end": "2027-01-18T13:00"
+       },
+       {
+        "start": "2027-01-25T10:00",
+        "end": "2027-01-25T13:00"
+       },
+       {
+        "start": "2027-02-01T10:00",
+        "end": "2027-02-01T13:00"
+       },
+       {
+        "start": "2027-02-15T10:00",
+        "end": "2027-02-15T13:00"
+       },
+       {
+        "start": "2027-02-22T10:00",
+        "end": "2027-02-22T13:00"
+       },
+       {
+        "start": "2027-03-01T10:00",
+        "end": "2027-03-01T13:00"
+       },
+       {
+        "start": "2027-03-08T10:00",
+        "end": "2027-03-08T13:00"
+       },
+       {
+        "start": "2027-03-15T10:00",
+        "end": "2027-03-15T13:00"
+       }
+      ]
+     },
+     "via": "frankenkids"
     }
    ],
-   "inputHash": "3a87af6e41f3508abef92f7f1e04b8ffc886944fe8a3d150cf5e0ac7bf532066",
+   "inputHash": "372a0287fcbaf7667c35c43de573b02ce6019207e3e526ff63d1ea75b2d5417c",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
-   "changedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
+   "changedAt": "2026-12-31T09:33:27+01:00",
    "sources": [
     "frankenkids"
    ],
    "read": {
-    "whole": "2026-12-28T09:08:48+01:00",
-    "excerpt": "1ee26d5f47dac75b",
-    "lines": "Ic76TLGscGGZRl2dClpFgiPjAkSTaGHiZ6SF1prk9dpfm9tgNuKlD0nbIzTorn38y3P7DqxT",
+    "whole": "2026-12-31T09:33:27+01:00",
+    "until": "2027-12-31",
+    "excerpt": "9e9b07a4bd41e629",
+    "lines": "oEhyuPGscGGZRl2dClpFgiPjAkSTaGHiZ6SF1prk9dpfm9tgNuKlD0z9VmglbIaVNuZZvJMyxVPfWe-d-3zSYNGgyJ5s6ub3jWavOHOkkK7LnbIzTorn38y3P7DqxT",
     "at": [
      "6-7",
      "6,8",
-     "6,9"
+     "6,9",
+     "10-18"
     ],
     "other": {
-     "ohne-kind": "1-5,10-12"
+     "ohne-kind": "19-21",
+     "vorbei": "2-5"
     }
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   }
  }
 }

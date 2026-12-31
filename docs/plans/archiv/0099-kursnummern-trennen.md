@@ -1,6 +1,6 @@
 # Plan 0099 – Zwei Kursnummern sind zwei Kurse
 
-Status: in Umsetzung
+Status: abgeschlossen, live seit 456626de (2026-12-31)
 Datum: 2026-12-31
 
 ## Anlass
@@ -35,6 +35,8 @@ Unit-Tests für `url.ts` (Nummernformen von DRK, efa, efb Oldenburg und ASG; `cH
 
 1. Nachbau aller Netze mit `buildFromState` (`lib/build-offers.ts`) aus `data/raw`, Katalog, `offers.json` und `ruhend.json`, einmal mit dem alten und einmal mit dem neuen Code; bei Einheiten mit `held` tritt dessen Ergebnis an die Stelle der Einheit. Im Vergleich kommen genau `t0zzfowg` und das Familiencafé 271-1115 dazu, `zi0fnx9c` hat fünf statt neun Termine, sonst ändert sich nichts.
 2. Nach dem Lauf mit `neu_lesen` stehen beide Kurse in `data/netze/vrr/offers.json`, und von den 86 Angeboten des DRK haben 85 einen Preis.
+
+**Ergebnis (2026-12-31, Lauf 52927077487):** 773 statt 772 Angebote, keine ID fiel weg. `t0zzfowg` steht mit fünf Terminen da, `zi0fnx9c` mit fünf statt neun, das Familiencafé als `voi25ig4`. Beim DRK ist bei allen 86 Angeboten der Preis bekannt (vorher bei 75, kostenlose mitgezählt), und keine Liste wird mehr gehalten.
 
 ## Review (2026-12-31) – Verdict: Freigabe mit Änderungen
 

@@ -2,20 +2,54 @@
  "version": 2,
  "units": {
   "kandidaten": {
-   "events": [],
-   "inputHash": "aaa77d90fe3d3c02dd9bb398549d82507a0bd623098d70fe2c36c2aa4cf0e814",
-   "model": "ohne-eingabe",
-   "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
-   "changedAt": "2026-10-27T09:00:54+01:00",
-   "sources": [],
+   "events": [
+    {
+     "providerId": "ev-moegeldorf-minigottesdienst",
+     "venueId": "ev-moegeldorf-minigottesdienst",
+     "title": "Minigottesdienst zum Erntedank",
+     "summary": "Kurzer Gottesdienst für kleine Kinder zum Erntedankfest in der Kirche St. Nikolaus und St. Ulrich in Mögeldorf.",
+     "category": "treffs-cafes",
+     "topics": [
+      "krabbelgottesdienst"
+     ],
+     "format": "einmalig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8240167",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8240167",
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-10-03T11:30"
+       }
+      ]
+     },
+     "via": "evtermine"
+    }
+   ],
+   "inputHash": "806c545e34d9cdcf793f98e698888202481260beff0673fc49e040af93cf834a",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
+   "changedAt": "2026-12-31T09:33:27+01:00",
+   "sources": [
+    "evtermine"
+   ],
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
+    "until": "2027-12-31",
     "excerpt": "18fc40509ac76a8f",
-    "lines": "------",
-    "at": []
+    "lines": "amNtw7EpYDM_6KFu5O",
+    "at": [
+     "2-3"
+    ],
+    "doubts": 1
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   }
  }
 }

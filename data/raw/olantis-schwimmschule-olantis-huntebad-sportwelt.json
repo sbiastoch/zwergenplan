@@ -8,6 +8,7 @@
      "venueId": "olantis-schwimmschule-olantis-huntebad-sportwelt",
      "title": "Babyschwimmen (4–12 Monate)",
      "summary": "Wassergewöhnung für Babys von 4 bis 12 Monaten gemeinsam mit einem Elternteil im extra erwärmten Becken. Die Einheiten dauern 45 Minuten.",
+     "category": "wasser",
      "topics": [
       "babyschwimmen"
      ],
@@ -17,7 +18,6 @@
      "price": "122,00 € (inkl. Eintrittspreis)",
      "url": "https://buchung.olantis.com/de/course_blocks/details/6099/",
      "sourceUrl": "https://buchung.olantis.com/de/bookings/block_list/course_id/19/",
-     "category": "wasser",
      "age": {
       "minMonths": 4,
       "maxMonths": 12
@@ -73,26 +73,28 @@
      }
     }
    ],
-   "inputHash": "62204e5bb6874f2a26388fd14d0cc7be15ced650c8bc6aeae7186d74bcb2374a",
+   "inputHash": "3f2fb09993f61aeed5c8ebd178bae48eadfeaa00d36aa7b7919f6957a75e15cb",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T10:21:04+01:00",
+   "checkedAt": "2026-12-31T10:19:13+01:00",
    "changedAt": "2026-12-29T22:56:06+01:00",
    "read": {
     "whole": "2026-12-29T22:49:09+01:00",
+    "until": "2027-12-31",
     "excerpt": "57171ef75c3352fc",
-    "lines": "6DwZaHwB7KFTEgc5l8DX6fqg4S0eTJnKknuyTSuzaPEycSyyYdOEkKAz8NC0LvthO31t424cnWMiwfUFjXeYQ2GweAxeKTWc-44g_CR8V7oqoIiztQKYtt7FerZ5h-zbwqmya4ayc_B93ua3a4ayc_F5ChBS9co4901Z7O0dOfqewZSESaFKrVc2aG1QWMLAuKYFGSXDL2mv7w_oc7gWvxWC9EHQ5wPGbCg5Hqm5KLoYaHL6jf28Lv1B9bSXutV-94E3PDOF75IL2_wB7KFT3dnCopDX6fqg4S0eTJnKknuyTSuzaPEycSyyYdOEkKAz8NC0LvthO31t424cnWMiwf9fC2exQ2GweAxeKTWc-44g_CR8V7oqoIiztQKYtt7FerZ5h-zbwqmya4ayc_B93ua3X-zrZvF5ChBS9co4901Z7O0dOfqewZSESaFKrVc2aG1QWMLAuKYFGSXDL2mv7w_oc7gWvxWC9EHQ5wPGbCg5Hqm5KLoYaHL6jf28Lv1B9bSXutV-94E3PDOFJruPmCwB7KFT3dnCopDX6fqg4S0eTJnKknuyTSuzaPEycSyyYdOEkKAz8NC0LvthO31t424cnWMiwf9fC2exuhPhSpTd4PPDixCNqJR8V7oqoIiztQKYtt7FI6zVRatA7cSua4ayc_B93ua3X-zrZvF5ChBS9co4901Z7O0dOfqewZSESaFKrVc2aG1QWMLAuKYFGSXDL2mv7w_oc7gWvxWC9EHQ5wPGbCg5Hqm5KLoYaHL6jf28Lv1B9bSXutV-94E3PDOF",
+    "lines": "6DwZaHwB7KFTEgc5l8DX6fqg4S0eTJnKknuyTSuzaPEycSyyYdOEkKAz8NC0LvthO31t424cnWMiwfUFjXeYQ2GweAxeKTWc-44g_CR8V7oqoIiztQKYtt7FerZ5h-zbwqmyQ2GweAWBXd8fy-XP33RaU9EuA06girQ2GweAMX8KaeWBXd8fF-pHJIqw8v1bRaU9EuEMUxzvEWc7O4OEOXHcQK6mB_1XYcuzX-zrZv7PNMyJPGbCg5mIMpHmcCgRLmoIiztQ-XeLU4zbwqmyRZid5J4KWck8a4ayc_B93ua3a4ayc_F5ChBS9co4901Z7O0dOfqewZSESaFKrVc2aG1QWMLAuKYFGSXDL2mv7w_oc7gWvxWC9EHQ5wPGbCg5Hqm5KLoYaHL6jf28Lv1B9bSXutV-94E3PDOF75IL2_wB7KFT3dnCopDX6fqg4S0eTJnKknuyTSuzaPEycSyyYdOEkKAz8NC0LvthO31t424cnWMiwf9fC2exQ2GweAxeKTWc-44g_CR8V7oqoIiztQKYtt7FerZ5h-zbwqmya4ayc_B93ua3X-zrZvF5ChBS9co4901Z7O0dOfqewZSESaFKrVc2aG1QWMLAuKYFGSXDL2mv7w_oc7gWvxWC9EHQ5wPGbCg5Hqm5KLoYaHL6jf28Lv1B9bSXutV-94E3PDOFJruPmCwB7KFT3dnCopDX6fqg4S0eTJnKknuyTSuzaPEycSyyYdOEkKAz8NC0LvthO31t424cnWMiwf9fC2exuhPhSpTd4PPDixCNqJR8V7oqoIiztQKYtt7FI6zVRatA7cSua4ayc_B93ua3X-zrZvF5ChBS9co4901Z7O0dOfqewZSESaFKrVc2aG1QWMLAuKYFGSXDL2mv7w_oc7gWvxWC9EHQ5wPGbCg5Hqm5KLoYaHL6jf28Lv1B9bSXutV-94E3PDOF",
+    "days": "24,30",
     "at": [
-     "15-22,59-66"
+     "15-48,85-92"
     ],
     "other": {
-     "ohne-termin": "103-110"
+     "ohne-termin": "129-136"
     },
     "details": {
-     "https://buchung.olantis.com/de/course_blocks/details/6099/": "9A_YsUIH"
+     "https://buchung.olantis.com/de/course_blocks/details/6099/": "l3xqp3Oo"
     }
    },
-   "partsHash": "da9d3a86366471fd2c28f1fcd8eea34cec0654e2d38dac7bbe38c99f92a0d074"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   },
   "seite:https://buchung.olantis.com/de/bookings/block_list/course_id/28/": {
    "events": [
@@ -101,6 +103,7 @@
      "venueId": "olantis-schwimmschule-olantis-huntebad-sportwelt",
      "title": "Eltern-Kind-Schwimmen (2–3,5 J.), donnerstags 16:00",
      "summary": "Kinder lernen das Wasser spielerisch kennen, mit Bewegungsspielen und ersten Sprüngen vom Beckenrand. Anschluss an das Babyschwimmen, Gruppenerlebnis für Eltern und Kind.",
+     "category": "wasser",
      "topics": [
       "kleinkindschwimmen"
      ],
@@ -110,7 +113,6 @@
      "price": "116,00 € (inkl. Eintrittspreis)",
      "url": "https://buchung.olantis.com/de/course_blocks/details/6810/",
      "sourceUrl": "https://buchung.olantis.com/de/bookings/block_list/course_id/28/",
-     "category": "wasser",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -169,36 +171,38 @@
      }
     }
    ],
-   "inputHash": "bcb282dfb4acb0bb94a9e55406b60fc7d6cdb92ac636e3934bb8879758388374",
+   "inputHash": "96981b67327cda139bf05055c4589945b67bc011ecf8844820f0ea7985e34342",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T10:21:04+01:00",
+   "checkedAt": "2026-12-31T10:19:13+01:00",
    "changedAt": "2026-12-29T22:56:06+01:00",
    "read": {
     "whole": "2026-12-29T22:49:09+01:00",
+    "until": "2027-12-31",
     "excerpt": "0c7af614a5f5749e",
-    "lines": "Wn2ImPwB7KFTEgc5l8DX6fqg4S0eTJnKknuyTSuzaPEycSyyYdOEkKAz8NC0LvthO31t424cnWMiwfUFjXeYuhPhSpTd4PPDixCNqJR8V7oqoIiztQKYtt7FI6zVRatA7cSua4ayc_B93ua3a4ayc_F5ChBS9co4901Z7O0dOfqewZSESaFKrVc2aG1QWMLAuKYFGSXDL2mv7w_oc7gWvxWC9EHQ5wPGbCg5Hqm5KLoYaHL6jf28Lv1B9bSXutV-94E3PDOF75IL2_wB7KFT3dnCopDX6fqg4S0eTJnKknuyTSuzaPEycSyyYdOEkKAz8NC0LvthO31t424cnWMiwf9fC2exQ2GweAxeKTWc-44g_CR8V7oqoIiztQKYtt7FerZ5h-zbwqmya4ayc_B93ua3X-zrZvF5ChBS9co4901Z7O0dOfqewZSESaFKrVc2aG1QWMLAuKYFGSXDL2mv7w_oc7gWvxWC9EHQ5wPGbCg5Hqm5KLoYaHL6jf28Lv1B9bSXutV-94E3PDOFJruPmCwB7KFT3dnCopDX6fqg4S0eTJnKknuyTSuzaPEycSyyYdOEkKAz8NC0LvthO31t424cnWMiwf9fC2exuhPhSpTd4PPDixCNqJR8V7oqoIiztQKYtt7FI6zVRatA7cSua4ayc_B93ua3X-zrZvF5ChBS9co4901Z7O0dOfqewZSESaFKrVc2aG1QWMLAuKYFGSXDL2mv7w_oc7gWvxWC9EHQ5wPGbCg5Hqm5KLoYaHL6jf28Lv1B9bSXutV-94E3PDOF",
+    "lines": "Wn2ImPwB7KFTEgc5l8DX6fqg4S0eTJnKknuyTSuzaPEycSyyYdOEkKAz8NC0LvthO31t424cnWMiwfUFjXeYuhPhSpTd4PPDixCNqJR8V7oqoIiztQKYtt7FI6zVRatA7cSuuhPhSpsVxNqoy-XP33uJ_7QjA06giruhPhSpMX8KaesVxNqoXStha4qw8v1buJ_7QjEMUxzvEWc7O4OEOXHcdyZIGK1XYcuz5in6ZZ7PNMyJPGbCg5mIMpHmR8V7oqoIiztQ-XeLU4tA7cSuRZid5Ja4ayc_B93ua3a4ayc_F5ChBS9co4901Z7O0dOfqewZSESaFKrVc2aG1QWMLAuKYFGSXDL2mv7w_oc7gWvxWC9EHQ5wPGbCg5Hqm5KLoYaHL6jf28Lv1B9bSXutV-94E3PDOF75IL2_wB7KFT3dnCopDX6fqg4S0eTJnKknuyTSuzaPEycSyyYdOEkKAz8NC0LvthO31t424cnWMiwf9fC2exQ2GweAxeKTWc-44g_CR8V7oqoIiztQKYtt7FerZ5h-zbwqmya4ayc_B93ua3X-zrZvF5ChBS9co4901Z7O0dOfqewZSESaFKrVc2aG1QWMLAuKYFGSXDL2mv7w_oc7gWvxWC9EHQ5wPGbCg5Hqm5KLoYaHL6jf28Lv1B9bSXutV-94E3PDOFJruPmCwB7KFT3dnCopDX6fqg4S0eTJnKknuyTSuzaPEycSyyYdOEkKAz8NC0LvthO31t424cnWMiwf9fC2exuhPhSpTd4PPDixCNqJR8V7oqoIiztQKYtt7FI6zVRatA7cSua4ayc_B93ua3X-zrZvF5ChBS9co4901Z7O0dOfqewZSESaFKrVc2aG1QWMLAuKYFGSXDL2mv7w_oc7gWvxWC9EHQ5wPGbCg5Hqm5KLoYaHL6jf28Lv1B9bSXutV-94E3PDOF",
+    "days": "24,30",
     "at": [
-     "15-22,103-110"
+     "15-47,128-135"
     ],
     "other": {
-     "ohne-termin": "59-66"
+     "ohne-termin": "83-91"
     },
     "details": {
-     "https://buchung.olantis.com/de/course_blocks/details/6810/": "Wuqyzmqg"
+     "https://buchung.olantis.com/de/course_blocks/details/6810/": "GNuWtdC3"
     }
    },
-   "partsHash": "da9d3a86366471fd2c28f1fcd8eea34cec0654e2d38dac7bbe38c99f92a0d074"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   }
  },
  "beilagen": {
   "seite:https://buchung.olantis.com/de/bookings/single_bookings/19/": {
    "status": "ok",
-   "checkedAt": "2026-12-30T10:21:04+01:00"
+   "checkedAt": "2026-12-31T10:19:13+01:00"
   },
   "seite:https://buchung.olantis.com/de/bookings/single_bookings/28/": {
    "status": "ok",
-   "checkedAt": "2026-12-30T10:21:04+01:00"
+   "checkedAt": "2026-12-31T10:19:13+01:00"
   }
  }
 }

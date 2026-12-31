@@ -8,6 +8,7 @@
      "venueId": "nachbarschaftshaus-gostenhof",
      "title": "Offenes Kinderzimmer Dienstag 9–12 Uhr (Kinder 0–2 Jahre)",
      "summary": "Offener Treff für Eltern mit Kleinkindern bis 2 Jahre: Spielen, Kennenlernen und Austausch ohne festes Programm. Kostenfrei, ohne Anmeldung, nicht in den Ferien.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "spielgruppe",
       "eltern-kind-gruppe",
@@ -19,7 +20,6 @@
      "price": "Kostenfrei",
      "url": "https://www.nuernberg.de/internet/nh_gostenhof/kurse.html",
      "sourceUrl": "https://www.nuernberg.de/internet/nh_gostenhof/kurse.html",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 0,
       "maxMonths": 24
@@ -44,6 +44,7 @@
      "venueId": "nachbarschaftshaus-gostenhof",
      "title": "Offenes Kinderzimmer Donnerstag 14–17 Uhr (Kinder 0–2 Jahre)",
      "summary": "Offener Treff für Eltern mit Kleinkindern bis 2 Jahre: Spielen, Kennenlernen und Austausch ohne festes Programm. Kostenfrei, ohne Anmeldung, nicht in den Ferien.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "spielgruppe",
       "eltern-kind-gruppe",
@@ -55,7 +56,6 @@
      "price": "Kostenfrei",
      "url": "https://www.nuernberg.de/internet/nh_gostenhof/kurse.html",
      "sourceUrl": "https://www.nuernberg.de/internet/nh_gostenhof/kurse.html",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 0,
       "maxMonths": 24
@@ -79,7 +79,7 @@
    "inputHash": "b1b4230ac0b3cbbbfb76d2a02733abb58077cc60c8d7b12351eec2bf61182380",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-12-10T16:50:55+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -101,7 +101,7 @@
    "inputHash": "45710fe0d70cb3aefa583c6195719d3f7b740aa95448416d68889055589ba4eb",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -120,7 +120,7 @@
    "inputHash": "4322e3b66344dd3bc203a1898601ad242291b0da567252bbb8e28f9cb9202fcb",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",

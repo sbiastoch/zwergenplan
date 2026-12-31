@@ -1,22 +1,237 @@
 {
  "version": 2,
  "units": {
-  "kandidaten": {
+  "seite:https://www.evangelische-termine.de/ical?vid=124": {
    "events": [],
-   "inputHash": "82ffb15bd9f301fad2cf3cc402dc237caf094e73d3c2f6ea54d762b633a060ac",
+   "inputHash": "00b85749fd33233f317ab5a089c2e658a76afcd4b00c2d175b7ca145e5ec9ba8",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
+   "changedAt": "2026-12-31T09:33:27+01:00",
+   "read": {
+    "whole": "2026-12-31T09:33:27+01:00",
+    "until": "2027-12-31",
+    "excerpt": "e887a88997cfee0b",
+    "lines": "Jmlj1Qc6o24biH2i5UdkRlUqCzm4xlxuOtjbcBj9RyPEnS6bc9RFD-VOlrStp_Gz8-d8DiNJ_s_DZPTaKu9RFhZbxfJU-fWoTVGxGQsIKkAwQ7VcAbuxVkQpTaywLPLjsVem4xvB1ZYNMr_Pq_YRd-U0EDi4s6rQZNQ8zO24ge5pssng5fj01m0U-cnvpMYduq9FoI656AIhxCxG-G3dVEc5fg1OGI5LQCuD8n7xa1kIW6ho-WJFUefyFgwJdkRlUqNXJGM5JD_lMgQkXJQGi3IkvZldLI_iAY3Y5YnpoT57lGzfrm63m6U6ygCpBb-DP0dhvp_JRjZQrv9yJFg1droNpJ-rSGQiomd-uiZpTKI5pOBVzrAVpl6Vq9XWthc4Cu3-EEdyd-1Ien8FVyM9LfX4f3heCs6xKKGbzyB495hJQyIVlIMq1vSo2A0igYy2pXASO8SEgKvOag8hEUqgHc6Y3mQkqrIoUZHn4719ytpxmwXrEIL2cKuL5S1lnr",
+    "at": [],
+    "other": {
+     "ab-3": "31-34,51-52",
+     "kein-kinderangebot": "3-30,35-50,53-85"
+    }
+   },
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
+  },
+  "seite:https://www.zabo-evangelisch.de/download/oktober-november-2026-2/?wpdmdl=2855": {
+   "events": [
+    {
+     "providerId": "ev-zerzabelshof-musikzwerge",
+     "venueId": "ev-zerzabelshof-musikzwerge-arche",
+     "title": "Miniclub für Kinder bis 2 Jahre (donnerstags 9 Uhr)",
+     "summary": "Spielgruppe für kleine Kinder bis etwa 2 Jahre in der Arche, mit Begleitperson. Infos bei der Leitung.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "krabbelgruppe",
+      "spielgruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.zabo-evangelisch.de/download/oktober-november-2026-2/?wpdmdl=2855",
+     "sourceUrl": "https://www.zabo-evangelisch.de/download/oktober-november-2026-2/?wpdmdl=2855",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 24
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "keine Platzangabe; Kontakt telefonisch bei der Leitung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "09:00",
+      "from": "2026-12-31"
+     }
+    },
+    {
+     "providerId": "ev-zerzabelshof-musikzwerge",
+     "venueId": "ev-zerzabelshof-musikzwerge",
+     "title": "Musikzwerge ab 3 Monate, montags 9.15–10.15 Uhr",
+     "summary": "Musikalische Früherziehung für Babys und Kleinkinder ab etwa 3 Monaten mit Begleitperson. Singen, Musizieren und Bewegen im Großen Gemeindesaal.",
+     "category": "musik",
+     "topics": [
+      "musik",
+      "singen"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.zabo-evangelisch.de/download/oktober-november-2026-2/?wpdmdl=2855",
+     "sourceUrl": "https://www.zabo-evangelisch.de/download/oktober-november-2026-2/?wpdmdl=2855",
+     "age": {
+      "minMonths": 3,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "keine Platzangabe im Gemeindebrief"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "09:15",
+      "end": "10:15",
+      "from": "2027-01-04"
+     }
+    },
+    {
+     "providerId": "ev-zerzabelshof-musikzwerge",
+     "venueId": "ev-zerzabelshof-musikzwerge",
+     "title": "Musikzwerge ab 3 Monate, montags 10.30–11.30 Uhr",
+     "summary": "Musikalische Früherziehung für Babys und Kleinkinder ab etwa 3 Monaten mit Begleitperson. Singen, Musizieren und Bewegen im Großen Gemeindesaal.",
+     "category": "musik",
+     "topics": [
+      "musik",
+      "singen"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.zabo-evangelisch.de/download/oktober-november-2026-2/?wpdmdl=2855",
+     "sourceUrl": "https://www.zabo-evangelisch.de/download/oktober-november-2026-2/?wpdmdl=2855",
+     "age": {
+      "minMonths": 3,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "keine Platzangabe im Gemeindebrief"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "10:30",
+      "end": "11:30",
+      "from": "2027-01-04"
+     }
+    },
+    {
+     "providerId": "ev-zerzabelshof-musikzwerge",
+     "venueId": "ev-zerzabelshof-musikzwerge",
+     "title": "Musikzwerge ab 3 Monate, dienstags 9.15–10.15 Uhr",
+     "summary": "Musikalische Früherziehung für Babys und Kleinkinder ab etwa 3 Monaten mit Begleitperson. Singen, Musizieren und Bewegen im Großen Gemeindesaal.",
+     "category": "musik",
+     "topics": [
+      "musik",
+      "singen"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.zabo-evangelisch.de/download/oktober-november-2026-2/?wpdmdl=2855",
+     "sourceUrl": "https://www.zabo-evangelisch.de/download/oktober-november-2026-2/?wpdmdl=2855",
+     "age": {
+      "minMonths": 3,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "keine Platzangabe im Gemeindebrief"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "09:15",
+      "end": "10:15",
+      "from": "2027-01-05"
+     }
+    },
+    {
+     "providerId": "ev-zerzabelshof-musikzwerge",
+     "venueId": "ev-zerzabelshof-musikzwerge",
+     "title": "Musikzwerge ab 3 Monate, dienstags 10.30–11.30 Uhr",
+     "summary": "Musikalische Früherziehung für Babys und Kleinkinder ab etwa 3 Monaten mit Begleitperson. Singen, Musizieren und Bewegen im Großen Gemeindesaal.",
+     "category": "musik",
+     "topics": [
+      "musik",
+      "singen"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.zabo-evangelisch.de/download/oktober-november-2026-2/?wpdmdl=2855",
+     "sourceUrl": "https://www.zabo-evangelisch.de/download/oktober-november-2026-2/?wpdmdl=2855",
+     "age": {
+      "minMonths": 3,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "keine Platzangabe im Gemeindebrief"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "10:30",
+      "end": "11:30",
+      "from": "2027-01-05"
+     }
+    }
+   ],
+   "inputHash": "5c8ed30a6c9d8623dde66c6502b888471ed9baca32f0e44759cbf3f1a0d809a2",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
+   "changedAt": "2026-12-31T09:33:27+01:00",
+   "read": {
+    "whole": "2026-12-31T09:33:27+01:00",
+    "until": "2027-12-31",
+    "excerpt": "9bd92753aed80870",
+    "lines": "-G685lmbCP3jlcDrAom_jDhIQUwUyuo1PeZnSlnS-0yzhrVmPMRlWS9I_ddVTgdAhWlypmbdSyJ3d9NiYiGR7y0SfepnjBFx7y0Sfel73j6J5_bAEXKmJY9ReQJpm-AnOl0rLGJCMsMWcUeWGVgeJ9B9jRE7SkTcFTC6hAzJT8grJqx_mqmJa1HUMdf45tYSP9ujXwINOQoHhSeokeYAxdcssX720Z3xv4JVTslZn8lxcUDeTslZn80c2TGAlADxshwQ3_NSlADxshPtNR3x9co490LfH_zXeF8-x-BKRZqqX5xKsIy16gbKtWYXAePWAzXfdXYbXItCgb28tbDT4n71l2GP2mjK0m56ZhayAFcm8u5K5kjO1HNeOikZQ6wE9MSn42yg9yfQ7sRrRssi2P4eIC_VEr9I_ddVpaaSZ0DiRjMnluk74Der_KFZYC71Wi9sRFxeWHSKqsYg88LopiH5GzSXz-YQnZUV_0hK0ejNhCpQf14wJ2vRDqBGA-N3b5bGue22W2bPUQGmyQLKyST4MjyTNbGV9KrFZU9bkLbVar64mrAHv0CiuF4qarFTxqthRmq2qRUaqJjfIr3FILi6-XN1yYkB14TxIVqPw5s00U55J7dGSJFqmY7dVxXhtqhgawlnKs0lrHl_PXyC2HDXOmwmMk5YoL4KLTIkNFIH_0c_y75UQcwyGwg39pKBb5o6qfxXPcaS6FlFQBryfvKz6EkB184pDIYo0Rvv-18nIQTgdAhWXMB8PAlypmbdwWiR16HBReEmMnOAEUHBReEmtLCCek5Z5_WPVvkRkBDaUD-jBkOczxnL1hCdL_wNZ_rY2HRXLFtD_e4jU7ucW0ON514Vfz1PagXMnd4Hu7dPbBHa1F7UyMA7CtWI7KuDIskxxVTEHO4ag6u-exqXev2L1BRp-peEi3KjPRDvILH-szeoabuxUQiPNOW59MrZcmLST6NiYiGROmWf9TcX6Qmk1kKuapjGnE37rF1KY4nZR59hCTogqkdi2lrnpLKTRe6qlyOMOWEPxYCKoU0129MmPE12F9vgrhsk4kZMqe8M7-bjjScmLST6USmikVpnjBFxJSqPirmybzTPVk9uwsDwsISKSyJ3d98KxVdbvsabDPwxWIwa2twu4s4I75tl7y0SfeHtFpO5l73j6JkGPen8osLJddH-EYLFUxVnPS8BLPwKS4TgKMeL9I6Xug8p3wRrhEvmTsCY2llpB9PvVfMPpGA8pSOCeEwUbDI6VMEWPg1Znrcfz2UgKzqYi0TlqePZ7jQ0VezUmmigNfyb8tSn64o4tOcUKCNR6TUAaKv3ZT2hnVVmB3GIEWz9C5tbczzE8UKIcNOCKmJY9RmK9lyd0QmrrwPTZXj5Pf4k02uXOSlTBhTm76XEXGxe66H_gbCi1fn7-bYWMmMjIDwjNQ_5eahH-SzgBOM1-dyH0E8GVlQp24gx7gNOXYQcax88Jy_fMHC5UWv2gmv3_gCZIjA9nLB5kDx47JIV2xeJoCYABSL3sQgWg_B9xuAiGOXqersVCpMPslkSEhNz_Ov4w0-4w-lYFrIv9aMw_iGR68A0UklXHmyTkaimOEzH7EZhQh8lJM9qr2wK51lUEFUYFn-l4bBuCoj5G9K05mentK_clWzqkwEzq6a7P8NtLFyT6fp0UxPlvxt5GPEyyZd7G_FI3pxaFI3pxaOWoUqyhr6aVXsoRCeUOsHsvSlvxJjUoK-YGwAKnkJVzQqphWdOHLOf47mKTaOdYz3JWU5Rmusz_CTnIGrcwvhrYYK95ZBA6h5_bAEXeQJpm-HtFpO5AnOl0rS7rxVM3RMwO2rJdhe-oXTwIMQPfTPy9ZZVNbTwJkvzdoL8mxTcGUwSoUwohHTzZypTxoGa-MD_PEVysuBflOsuMk8LNnrg7tP1BgbdGMY8yPDftSRgJ-oxwGlExsw7X3i0zN1O65De7tsqxVnEoye3IXldXuxYp0Z51x0a8Ml_zviPS49IYQXLGDRPRGYfscjT7VRL1DsOdjLGJCMsAyfYJjUbuOI0txlmv1DWB9bu7p_ZxsrybuYuLo2PPsCWE1lOj5pMv0KeC6tFfMsCYqET-Qr4MR98512VUnCsIa8_WFqsgmMHmAwdB1z0-dFDbXX0M_V-InZuGGV7EZ8EBYi9X4oZpsTkkiNaiIJBLrMWcUeWilRNVcLZZIr8dOj3kXz9t5gLaBnlQIbMK8bJf8RIwMt3bdLxdyiNd38c2XRLxq51dg0Owfk_mp9_6pIfD-kVBS0YzMGIbvmwqNefQN5bzW9K-tZEkNwKEdVhY_abZvNmczE65y3WMi-TVPTkS3iK57zem6zcnvqRjPGVgeJ9vmSbo20A_BF6XsWWxxC6hAzJXP22A6vmSbo2yl5X3IolUTx-7YFBm8oyjnT4dn6Y0_P-sSfHmeg1sUIBprzIhzZwofx_n87qFvAoHfaPjhuUXoeGIYtQNM_9VqWBZ3cFDtWi6zwX3U3n0bch1lCyrUsYDz8k9WpQ0loC4uXm9v4VjAkXuY_k8fCFfQP7iClEoQD7Hpxi0rLS_9KtOsw0HsEYda3TfUda3TfUda3TfUda3TfU2kOyLiJZWLvbVSSLcGjCjTiJDqv0tLuammWKoDZW4CQMMJZutQrj0faEiIwOt3z9vkxGlPLpSkTcFThJYj7nCuWyRyxlcpMLcNkoceDMDn19QcOAURr1nnnwcNNVr2T8grJq_vdzuvx_mqmJi8VHj9UNMJDAuvyXpvQA6sggwAXehk4oVgqpJD_GXmE0CkrDomPRUSb9ptyMvAjNlT3c8JMZQ-dgagf45tYSkPYA6hI-4RYJV7ZJQP8OhHf-EFq_RHa2HA8yWrntYXD9u-jua3Di1ZjiUBgVSob6t_UB4P965vGMdHA-Lts3Kp2GIPe5e4QEZMcIQP9pxDe8t4rqZ-hWzJnYjoTYD5i1Kg_McpcDdOQxVKW5kaHClg4jEpSfnPj2NRvrs7rGMcW_46RYjd6e5_-src467LbjknW6ZxTDZJk3NOJtvga1HUMdjQG-Q903y3mCmg_3BkvhC-GEUG4iR0LavXytXm4rM9VVHVWK-2Zo1E1hbXu16O2_MXoydc42U7wctrAQGpG2gs76gofKFLtNcVkWUFuB2Vk6RIy1-wdDyfru8BoHIYNJZPgUakk3pEymGRQLyGHvNa7DNhCJQcO4NhL2L6G2Tv7z3FZm3mWPBLgsbKKJG4pnDV-7UkTbsWR1V73sgTz0-rq8-XzFrnkg_o6CP9ujXwINOQoHhSeoke5in6ZZYAxdcsy_aZi5_6lcyIsX720ZRSNUDx3xv4JVxGW9T93-zxoQun2pOrun2pOr0c2TGAybUCxFZTEn3w1LLfraQWUqWI41OX3gMkbfylkhvkVMMVkZ6zXU6Im6Dn4qwUlxcUDeOLesdM2pfdt4fCQYM-rpIuPwzjHFdsszKfFlqhh-baim0kwjFPLmqeuio3XypIIagDtHj89JMM-EyQJSuBbVIVKiVnV3dAJEID2JgHV7kj_BBkPLnRFaXUhUbXMmK8HxJKrrRR5IUFKwjBKTcU_E8odiSncrpPZXADAuCgWBTslZn8v0dYmv7k9-74aFFJ3NeFZMWIwQ3_NSbtz6gMSi6UtQIwGfmB8XZIZDYtyMV0eSUHSdd-jp2uSFbPmKGH9Y1RoyVIJcdh0ecOp368aT7uGsCMlADxshPtNR3xI1KjLIAQ-x32JUctF2g_00je5RfBjBXH0OUc07DQ7D6qGuv9Kn8gX6RujDCBBO74DwVZrq0I2oLqJexwn2SZoP3dmjZ14EAGefg3Xs4DORtkBHMnh8Y0SDczPtD0atPtD0atPtD0atPtD0atz4GKZTsZaVKIQ8VaDkPtD0atwomGiozvgIZLV5_Q7YQQrCZ0XQ_Sco6yAbGs9kGzzOMYK89s4wVzJRSNy_rW6yAbGsPtD0atQelCqCyT4eZzDcVZ0XGi-ZIDPtD0atEI1NU0Ms5B11RkdU5oLUigWh28nEp-4Xs5eDobNNwfvP5OL55jK3CV5vSlfhmwTIKtm78g_z5jK3CVb0EnI-gisavJdx2qgn9kfO6p9co490UYAFV33ameoELkLwSp9kfO6pIT_yY5HarplGYumPHaxSAZKLbw_r4VVZrq0IemxAQT8Pl1-93oqeKTKJhMVrPtD0atRrqV-oqlKhY2e_0-X6VZrq0IDhqh6L0alVa8AfSCbTdsW_gXVZrq0IiC79TVoyfAJiPEG8JzVZrq0ISWMfpGlxxzZ2BC0MxDPtD0at-tBWKg6qGuv9n5YarMWSm84M9kfO6p-tBWKgnO1jq5zyoaXaNl0vNjxO1a11the5gxcuX30DNlej1gAfTqEYPtD0at0uogDYf3YLQgjNBTPkPtD0at9kfO6pfrw_jcb0tmEhpk1pfTLfH_zXU2HHOVUGZqL9CBPdvCEfW87bUgjCh14m08e7QYtSAaF5myo6pJxpv1iXJeXsY2DRgHhJdX2DM4w66aQ31_FLTHRLqgPdorV5ReYUX5Kwr8xjhN7yn5_dpbP0LDC60pZoGw8siN5pMFeF8-x-U1-jDXwjVgaet6Voc8BKRZqqV73sgTg54NhqeuSVMytj7ScqLDOjmBd1yvPlJ52yyySI3GOcDVX5i_LMfaMSz6lIkcaQJYXs_9KPldhrI3F7ctGycHm78g_zJAGR_VfS1RqAvb5H76FZ1eOoMDU6lIG4_JO9Fv318iEi2budS9-OXE7TGvK5wqtm2e_CA-YrabUcbt9nWC5LFMQZOYjtQyY-5L29IkYV3Kh22lGOQ87_hj5BdDMIXOsbBUSdhXBL7kr0WhFhX5xKsIk_ExS2A0SsTi0WQn9yX2ik3sshR8vfGOK8kAJKE7fyFu24zE4pnF2JLEuSF0FgwGZrg1NGY_t786lDdebR3evEH68FJKE7fyiMpN8AZwrtWTkY4uvE2rjj06zYV3G_1iPLZ2kEnxffJKE7fybsSsf1PgzcELvFtZvycw1y3ieUAfkVQl3XPGve7OXSgzMleQJKE7fyhyNgan9mweJ-Si-27UpGSgPTA5pPUDZwZxzZP5HmW6iequ0t3VKWDKp8YqXiVlpncY",
+    "at": [
+     "627-631",
+     "632-636,640",
+     "632-635,637,641",
+     "632-635,638,642",
+     "632-635,639,643"
+    ],
+    "other": {
+     "ab-3": "127-128,131-161,393-395,397-405,644-648,711-714",
+     "ohne-kind": "364-392,456-458,461-469,559-569,604-618,654-664,715-719,753-761",
+     "vorbei": "129-130,227,250-276,459-460,698-701",
+     "fremd": "396,406-453",
+     "kein-kinderangebot": "53-56,277-299,303-363,470-553,570-603,649-653,665-681,683-697,702-710,720-734,737-752,776-780"
+    }
+   },
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
+  },
+  "kandidaten": {
+   "events": [],
+   "inputHash": "028380e0dccf194395515a454553a642eccfa6c83355e236b45d9fb1853a1b0f",
+   "model": "haiku",
+   "status": "keine-termine",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "emptySince": "2026-12-23T08:51:15+01:00",
    "sources": [],
    "read": {
-    "whole": "2026-12-28T09:08:48+01:00",
-    "excerpt": "f5fc16510f68b40b",
+    "whole": "2026-12-31T09:33:27+01:00",
+    "until": "2027-12-31",
+    "excerpt": "e887a88997cfee0b",
     "lines": "------",
     "at": []
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   }
  }
 }

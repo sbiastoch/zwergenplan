@@ -8,6 +8,7 @@
      "venueId": "zentrum-kobergerstrasse",
      "title": "Koberger Minis – Offener Treff, Babys 1–6 Monate (donnerstags)",
      "summary": "Offener Treff für Eltern mit Babys von 1 bis 6 Monaten: Austausch unter Eltern und erste Kontakte für die Kleinen, Fragen können mit dem Team besprochen werden. Einfach vorbeikommen, keine Anmeldung nötig; nicht in den Schulferien.",
+     "category": "treffs-cafes",
      "topics": [
       "elterntreff"
      ],
@@ -16,7 +17,6 @@
      "cost": "kostenlos",
      "url": "https://www.zentrum-koberger.de/koberger-minis-midis-maxis/",
      "sourceUrl": "https://www.zentrum-koberger.de/koberger-minis-midis-maxis/",
-     "category": "treffs-cafes",
      "age": {
       "minMonths": 1,
       "maxMonths": 6
@@ -41,6 +41,7 @@
      "venueId": "zentrum-kobergerstrasse",
      "title": "Koberger Midis – Offenes Café, Babys 6–12 Monate (dienstags)",
      "summary": "Offenes Café für Eltern mit Babys von 6 bis 12 Monaten: bei Tee oder Kaffee austauschen, während die Kinder im Souterrain spielen. Ohne Anmeldung; vor Weihnachten pausiert das Café ab dem 22.12.2026, nicht in den Schulferien.",
+     "category": "treffs-cafes",
      "topics": [
       "elterncafe"
      ],
@@ -49,7 +50,6 @@
      "cost": "kostenlos",
      "url": "https://www.zentrum-koberger.de/koberger-minis-midis-maxis/",
      "sourceUrl": "https://www.zentrum-koberger.de/koberger-minis-midis-maxis/",
-     "category": "treffs-cafes",
      "age": {
       "minMonths": 6,
       "maxMonths": 12
@@ -77,6 +77,7 @@
      "venueId": "zentrum-kobergerstrasse",
      "title": "Koberger Maxis – Offenes Café, Kleinkinder 12–24 Monate (mittwochs)",
      "summary": "Offenes Café für Eltern mit Kleinkindern von 12 bis 24 Monaten: Austausch bei Kaffee oder Tee, die Kinder toben und klettern im Souterrain. Ohne Anmeldung; vor Weihnachten pausiert das Café ab dem 23.12.2026, nicht in den Schulferien.",
+     "category": "treffs-cafes",
      "topics": [
       "elterncafe"
      ],
@@ -85,7 +86,6 @@
      "cost": "kostenlos",
      "url": "https://www.zentrum-koberger.de/koberger-minis-midis-maxis/",
      "sourceUrl": "https://www.zentrum-koberger.de/koberger-minis-midis-maxis/",
-     "category": "treffs-cafes",
      "age": {
       "minMonths": 12,
       "maxMonths": 24
@@ -112,7 +112,7 @@
    "inputHash": "2fb4403b8ec3bf827dc6356490e31bae5ae5a58d409a89cb259a7a6377d6458a",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-12-14T17:20:02+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -135,7 +135,7 @@
    "inputHash": "64945d2a90e083b3be6297a237dbf9f681a47d71550d6e8c713db4491dfb5da1",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-11-14T08:57:02+01:00",
    "emptySince": "2026-10-29T08:35:39+01:00",
    "read": {
@@ -154,7 +154,7 @@
    "inputHash": "b6544a5138ad7ca972c2c3e2947b3f2f9f02b8438a2d1cfe907cdd243b1a113d",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -175,6 +175,7 @@
      "venueId": "zentrum-kobergerstrasse",
      "title": "Koberger Midis – Elterncafé mit Babys (6–12 Monate)",
      "summary": "Offener Elterntreff für Eltern mit Babys und Kleinkindern im Alter von 6 bis 12 Monaten: Austausch mit anderen Eltern und altersgerechte Entdeckungsangebote für die Kleinen. Ohne Anmeldung, in den Schulferien findet kein Treff statt.",
+     "category": "treffs-cafes",
      "topics": [
       "elterncafe",
       "elterntreff"
@@ -184,7 +185,6 @@
      "cost": "kostenlos",
      "url": "https://www.frankenkids.de/veranstaltungen/koberger-midis-elterncafe-mit-babys-6-12-mon/2026-12-01/",
      "sourceUrl": "https://www.frankenkids.de/veranstaltungen/koberger-midis-elterncafe-mit-babys-6-12-mon/2026-12-01/",
-     "category": "treffs-cafes",
      "age": {
       "minMonths": 6,
       "maxMonths": 12
@@ -257,6 +257,7 @@
      "venueId": "zentrum-kobergerstrasse",
      "title": "Koberger Minis – offener Eltern-Treff mit Babys (1–6 Monate)",
      "summary": "Offener Treff donnerstags für Eltern mit Babys von 1 bis 6 Monaten: Kennenlernen und Austausch, außerdem erste Kontakte der Babys zu Gleichaltrigen. Ohne Anmeldung, in den Schulferien findet kein Treff statt.",
+     "category": "treffs-cafes",
      "topics": [
       "elterntreff"
      ],
@@ -265,7 +266,6 @@
      "cost": "kostenlos",
      "url": "https://www.frankenkids.de/veranstaltungen/koberger-minis-offener-eltern-treff-mit-babys-1-6-mon-2/2026-12-03/",
      "sourceUrl": "https://www.frankenkids.de/veranstaltungen/koberger-minis-offener-eltern-treff-mit-babys-1-6-mon-2/2026-12-03/",
-     "category": "treffs-cafes",
      "age": {
       "minMonths": 1,
       "maxMonths": 6
@@ -333,7 +333,7 @@
    "inputHash": "26c6b4f27bdd3c03b243b834fafc3c0a3e95a7b50ad9047bd85559afdc2b1647",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "sources": [
     "frankenkids"

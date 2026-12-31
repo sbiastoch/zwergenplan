@@ -8,6 +8,7 @@
      "venueId": "ev-st-johannis",
      "title": "Kirche Kunterbunt Mini (Krabbelgottesdienst für 0–6 Jahre)",
      "summary": "Kindergottesdienst für Eltern und Kinder mit Geschichten, Liedern und Mitmachaktionen, danach Zeit zum Beisammensein. Meist am dritten Sonntag im Monat, ohne Anmeldung.",
+     "category": "treffs-cafes",
      "topics": [
       "krabbelgottesdienst"
      ],
@@ -16,7 +17,6 @@
      "cost": "kostenlos",
      "url": "https://www.st-johannis-nuernberg.de/gemeindeleben/fuer-kinder",
      "sourceUrl": "https://www.st-johannis-nuernberg.de/gemeindeleben/fuer-kinder",
-     "category": "treffs-cafes",
      "age": {
       "minMonths": 0,
       "maxMonths": 36
@@ -38,6 +38,7 @@
      "venueId": "ev-st-johannis-evang-familienzentrum",
      "title": "Krabbelgruppe Montag 9.30 Uhr (Familienzentrum Julienstraße)",
      "summary": "Krabbelgruppe in der Turnhalle des Evang. Familienzentrums Julienstraße, jeden Montag von 9.30 bis 11 Uhr. Anfragen per Mail an das Familienzentrum.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "krabbelgruppe",
       "eltern-kind-gruppe"
@@ -47,7 +48,6 @@
      "cost": "kostenlos",
      "url": "https://www.st-johannis-nuernberg.de/gemeindeleben/fuer-kinder",
      "sourceUrl": "https://www.st-johannis-nuernberg.de/gemeindeleben/fuer-kinder",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 0,
       "maxMonths": 36
@@ -71,6 +71,7 @@
      "venueId": "ev-st-johannis",
      "title": "Krabbelgruppe Montag 11 Uhr (TabeaHaus)",
      "summary": "Offene Krabbelgruppe im TabeaHaus, montags von 11 bis 13 Uhr. Neue Mamis sind willkommen; einfach vorbeikommen.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "krabbelgruppe"
      ],
@@ -79,7 +80,6 @@
      "cost": "kostenlos",
      "url": "https://www.st-johannis-nuernberg.de/gemeindeleben/fuer-kinder",
      "sourceUrl": "https://www.st-johannis-nuernberg.de/gemeindeleben/fuer-kinder",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 0,
       "maxMonths": 36
@@ -103,6 +103,7 @@
      "venueId": "ev-st-johannis",
      "title": "Krabbelgruppe Dienstag 15 Uhr (TabeaHaus)",
      "summary": "Krabbelgruppe im TabeaHaus, dienstags von 15 bis 18 Uhr. Vorher bei Julia K. melden.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "krabbelgruppe"
      ],
@@ -111,7 +112,6 @@
      "cost": "kostenlos",
      "url": "https://www.st-johannis-nuernberg.de/gemeindeleben/fuer-kinder",
      "sourceUrl": "https://www.st-johannis-nuernberg.de/gemeindeleben/fuer-kinder",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 0,
       "maxMonths": 36
@@ -135,6 +135,7 @@
      "venueId": "ev-st-johannis",
      "title": "Spanische Eltern-Kind-Gruppe (Mittwoch 11 Uhr, TabeaHaus)",
      "summary": "Eltern-Kind-Gruppe auf Spanisch im TabeaHaus, mittwochs von 11 bis 13.30 Uhr. Die Gruppe ist derzeit voll belegt; Infos gibt das Pfarramt.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "eltern-kind-gruppe",
       "krabbelgruppe",
@@ -145,7 +146,6 @@
      "cost": "kostenlos",
      "url": "https://www.st-johannis-nuernberg.de/gemeindeleben/fuer-kinder",
      "sourceUrl": "https://www.st-johannis-nuernberg.de/gemeindeleben/fuer-kinder",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 0,
       "maxMonths": 36
@@ -169,6 +169,7 @@
      "venueId": "ev-st-johannis",
      "title": "Krabbelgruppe Donnerstag 9.30 Uhr (TabeaHaus)",
      "summary": "Krabbelgruppe im TabeaHaus, donnerstags von 9.30 bis 11.30 Uhr. Vorher bei Julia K. melden.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "krabbelgruppe"
      ],
@@ -177,7 +178,6 @@
      "cost": "kostenlos",
      "url": "https://www.st-johannis-nuernberg.de/gemeindeleben/fuer-kinder",
      "sourceUrl": "https://www.st-johannis-nuernberg.de/gemeindeleben/fuer-kinder",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 0,
       "maxMonths": 36
@@ -200,7 +200,7 @@
    "inputHash": "f8a56c152fc65254ec6d7f2a9c292dd632918b5e934ccf3c42288a98095331fe",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -227,6 +227,7 @@
      "venueId": "ev-st-johannis",
      "title": "Eltern-Kind-Gruppe für Säuglinge und Kleinkinder (Do, 9:30–11:30)",
      "summary": "Spiel- und Austauschgruppe für Eltern mit Säuglingen und Kleinkindern, donnerstags vormittags im TabeaHaus. Anmeldung und freie Plätze bitte bei der Gemeinde erfragen.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "eltern-kind-gruppe",
       "spielgruppe"
@@ -236,7 +237,6 @@
      "cost": "kostenlos",
      "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8369085.html",
      "sourceUrl": "https://www.evangelische-termine.de/ical?vid=583",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 0,
       "maxMonths": 36
@@ -376,6 +376,7 @@
      "venueId": "ev-st-johannis",
      "title": "Mutter-Kind-Gruppe für Säuglinge und Kleinstkinder (Mo, 10–13 Uhr)",
      "summary": "Treffen für Mütter mit Säuglingen und Kleinstkindern zum Kennenlernen und Austausch über verschiedene Themen, montags im TabeaHaus. Anmeldung und freie Plätze bitte bei der Gemeinde erfragen.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "krabbelgruppe",
       "elterntreff",
@@ -386,7 +387,6 @@
      "cost": "kostenlos",
      "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8369221.html",
      "sourceUrl": "https://www.evangelische-termine.de/ical?vid=583",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 0,
       "maxMonths": 36
@@ -521,7 +521,7 @@
    "inputHash": "ea417ca76b4f93e4212b172a7ff57d4dfdcbecb7357c02fc5efab8571f765528",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-12-28T10:23:17+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -546,6 +546,7 @@
      "venueId": "ev-st-johannis",
      "title": "Mutter-Kind-Gruppe für Säuglinge und Kleinstkinder (montags)",
      "summary": "Treffen im TabeaHaus für Eltern mit Säuglingen und sehr kleinen Kindern, montags vormittags. Die Kinder spielen, die Eltern tauschen sich aus. Platzangabe bei der Gemeinde erfragen.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "krabbelgruppe",
       "elterntreff"
@@ -555,7 +556,6 @@
      "cost": "kostenlos",
      "url": "http://www.st-johannis-nuernberg.de",
      "sourceUrl": "http://www.st-johannis-nuernberg.de",
-     "category": "krabbel-spielgruppen",
      "availability": {
       "status": "unbekannt",
       "note": "Keine Platzangabe im Kalender; Anfrage bei der Gemeinde"
@@ -688,6 +688,7 @@
      "venueId": "ev-st-johannis",
      "title": "Eltern-Kind-Gruppe für Säuglinge und Kleinkinder (donnerstags)",
      "summary": "Eltern-Kind-Gruppe im TabeaHaus, donnerstags vormittags von 9:30 bis 11:30 Uhr. Gespielt, gesungen und gebastelt wird, daneben ist Zeit für den Austausch der Eltern. Platzangabe bei der Gemeinde erfragen.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "eltern-kind-gruppe",
       "elterntreff",
@@ -698,7 +699,6 @@
      "cost": "kostenlos",
      "url": "http://www.st-johannis-nuernberg.de",
      "sourceUrl": "http://www.st-johannis-nuernberg.de",
-     "category": "krabbel-spielgruppen",
      "availability": {
       "status": "unbekannt",
       "note": "Keine Platzangabe im Kalender; Anfrage bei der Gemeinde"
@@ -834,7 +834,7 @@
    "inputHash": "d0b4c5470c1248ccc736b878afc7c47e40120d0b35bb059b54d42155d6f9f907",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "sources": [
     "evtermine"

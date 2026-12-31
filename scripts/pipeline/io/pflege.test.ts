@@ -247,6 +247,7 @@ async function pflege(o: {
   /** statt des Fake-Extraktors, etwa mit wechselndem Ergebnis (Nachtrag 4, Schritt E) */
   extract?: (fake: Extractor) => Extractor;
   judges?: ReturnType<typeof judges>;
+  geocoder?: Partial<Parameters<typeof runPflege>[0]["deps"]["geocoder"]>;
   brakes?: { maxCalls: number; maxTokens: number };
 }) {
   const s = site(o.pages, o.blocked);
@@ -282,6 +283,12 @@ async function pflege(o: {
         );
       },
       extractor: o.extract ? o.extract(x.fn) : x.fn,
+      geocoder: {
+        geocodeExact: async () => ({ kind: "kein-treffer" }),
+        geocodeName: async () => ({ kind: "kein-treffer" }),
+        newOrte: () => ({}),
+        ...o.geocoder,
+      },
       admit: j.admit,
       appeal: j.appeal,
     },
@@ -868,6 +875,96 @@ describe("Urteile im Pflegelauf (Plan 0098, P4)", () => {
     const state = open.run.states.nuernberg;
     const again = async (today: string) => (await pflege({ pages, ...(state ? { state } : {}), today })).asked.length;
     expect([await again("2026-11-02"), await again("2026-11-03")]).toEqual([0, 1]);
+  });
+
+  describe("Kurs an einem Ort, den der Katalog nicht kennt (Plan 0101, E6)", () => {
+    const HALL = { name: "Turnhalle Beispielschule", address: "Musterweg 7, 90402 Nürnberg" };
+    const TWO = {
+      ...PAGES,
+      [HOME]: html(
+        `<a href="${URL_A}">Programm</a> <a href="${URL_C}">Babymassage</a> <a href="${URL_C}-2">Musikgarten</a>`,
+      ),
+      [URL_C]: MASSAGE,
+      [`${URL_C}-2`]: course("Musikgarten"),
+    };
+    /** Das Modell nennt den Ort, und das Ortsbuch des Laufs ordnet ihn zu */
+    const atHall =
+      (fake: Extractor): Extractor =>
+      async (input, signal) => {
+        const r = await fake(input, signal);
+        const at = await input.places?.place(HALL);
+        if (r.outcome.kind !== "ok") return r;
+        const events = r.outcome.events.flatMap((e) => (at && "venueId" in at ? [{ ...e, venueId: at.venueId }] : []));
+        return { ...r, outcome: okOutcome(events) };
+      };
+
+    it("wird angehängt, auch ohne Lage; die zweite Seite nutzt denselben Ort und fragt nicht noch einmal", async () => {
+      const asked: unknown[] = [];
+      const { run, runDir } = await pflege({
+        pages: TWO,
+        extract: atHall,
+        geocoder: {
+          geocodeExact: async (address) => {
+            asked.push(address);
+            return { kind: "kein-treffer" };
+          },
+        },
+      });
+      const [a, b] = run.append.map((x) => x.neu[0]?.venueId);
+      expect(run.append.map((x) => x.neu[0]?.title)).toEqual(["Babymassage am Freitag", "Musikgarten"]);
+      expect(a).toBe(`${P}-musterweg-7`);
+      expect(b).toBe(a);
+      expect(asked).toHaveLength(1);
+      // Der Beweis trägt den Ort, sonst bräche der Build in `katalog-budget` ab
+      const proofs = AngehaengtFile.parse(JSON.parse(readFileSync(join(runDir, "wuerde-anhaengen.json"), "utf8")));
+      for (const { beweis } of proofs)
+        expect(JSON.parse(readFileSync(join(runDir, beweis), "utf8")).places).toEqual([
+          expect.objectContaining({ id: a, reason: "kein-treffer" }),
+        ]);
+    });
+
+    it("eine einmal vergebene Nummer eines unklaren Orts kommt nicht wieder, auch ohne Ort im Zustand (ADR 0057)", async () => {
+      const { run } = await pflege({
+        pages: PAGES,
+        raws: { [P]: { ...raw({ [A]: unit([event()]) }), unclearIssued: 1 } },
+        extract: (fake) => async (input, signal) => {
+          const r = await fake(input, signal);
+          if (r.outcome.kind !== "ok") return r;
+          return {
+            ...r,
+            outcome: okOutcome(r.outcome.events.map((e) => ({ ...e, venueId: input.places?.unclear.add() ?? "" }))),
+          };
+        },
+      });
+      expect(run.append.map((x) => x.neu[0]?.venueId)).toEqual([`${P}-ort-unklar-2`]);
+    });
+
+    it("Treffer des Geocoders stehen im Zustand der Region, damit der Nachtlauf nicht noch einmal fragt", async () => {
+      const ort = { lat: 49.45, lon: 11.08, adresse: HALL.address, stufe: 1 as const, datum: TODAY };
+      const old = { ...ort, lat: 49.4 };
+      const { run } = await pflege({
+        pages: PAGES,
+        state: { ...emptyState("nuernberg"), orte: { alt: old } },
+        geocoder: { newOrte: () => ({ neu: ort }) },
+      });
+      expect(run.states.nuernberg?.orte).toEqual({ alt: old, neu: ort });
+    });
+
+    it("sicher außerhalb des Gebiets: kein Angebot", async () => {
+      const { run } = await pflege({
+        pages: PAGES,
+        extract: atHall,
+        geocoder: {
+          geocodeExact: async () => ({
+            kind: "treffer",
+            stufe: 1,
+            geo: { lat: 52.52, lon: 13.4, display: HALL.address, municipality: "Berlin" },
+          }),
+        },
+      });
+      expect(run.append).toEqual([]);
+      expect(run.states.nuernberg?.seiten.map((s) => s.ergebnis)).toEqual(["ohne-ertrag"]);
+    });
   });
 
   it("beim Widerspruch sieht die zweite Instanz den Text der anderen Seite", async () => {

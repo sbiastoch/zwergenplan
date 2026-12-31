@@ -122,8 +122,8 @@ export interface NightlyOptions {
   geocoder?: (init: Pick<GeocoderOptions, "known" | "orte" | "signal" | "mayRequest">) => Geocoder;
 }
 
-/** Anfragen an den Geocoder je Nacht: 15 Minuten Wartezeit */
-const MAX_GEO_REQUESTS = 60;
+/** Anfragen an den Geocoder je Nacht bzw. Pflegelauf: 15 Minuten Wartezeit */
+export const MAX_GEO_REQUESTS = 60;
 
 export type { NightlyReport } from "../lib/report.ts";
 

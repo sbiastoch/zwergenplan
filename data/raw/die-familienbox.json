@@ -8,6 +8,7 @@
      "venueId": "die-familienbox",
      "title": "Kleinkindturnen 12–36 Monate, Mo 9:30–10:30",
      "summary": "Turnstunde für Kinder von 12 bis 36 Monaten, montags vormittags. Buchung über Eversports, freie Plätze dort je Termin.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -17,7 +18,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
-     "category": "bewegung",
      "age": {
       "minMonths": 12,
       "maxMonths": 36
@@ -41,6 +41,7 @@
      "venueId": "die-familienbox",
      "title": "Babyturnen 8–15 Monate, Mo 10:45–11:45",
      "summary": "Turnstunde für Babys von 8 bis 15 Monaten, montags. Buchung über Eversports, freie Plätze dort je Termin.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -50,7 +51,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
-     "category": "bewegung",
      "age": {
       "minMonths": 8,
       "maxMonths": 15
@@ -74,6 +74,7 @@
      "venueId": "die-familienbox",
      "title": "Achtsame Babymassage 6 Wochen–5 Monate, Mo 11:00–12:15",
      "summary": "Massage- und Berührungsangebot für Babys von etwa sechs Wochen bis fünf Monaten, montags. Buchung über Eversports.",
+     "category": "babykurse",
      "topics": [
       "babymassage"
      ],
@@ -82,7 +83,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
-     "category": "babykurse",
      "age": {
       "minMonths": 1,
       "maxMonths": 5
@@ -106,6 +106,7 @@
      "venueId": "die-familienbox",
      "title": "Musikalische Früherziehung 1–3 Jahre, Mo 16:30–17:15",
      "summary": "Musikalische Früherziehung für Kinder von einem bis drei Jahren, montags nachmittags. Buchung über Eversports.",
+     "category": "musik",
      "topics": [
       "musik"
      ],
@@ -114,7 +115,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
-     "category": "musik",
      "age": {
       "minMonths": 12,
       "maxMonths": 36
@@ -138,6 +138,7 @@
      "venueId": "die-familienbox",
      "title": "BabySinne 6–12 Monate, Di 10:30–11:15",
      "summary": "Sinnesanregungen für Babys von 6 bis 12 Monaten, dienstags. Buchung über Eversports.",
+     "category": "babykurse",
      "topics": [
       "eltern-kind-gruppe"
      ],
@@ -146,7 +147,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
-     "category": "babykurse",
      "age": {
       "minMonths": 6,
       "maxMonths": 12
@@ -170,6 +170,7 @@
      "venueId": "die-familienbox",
      "title": "BabySinne 12–30 Monate, Di 9:30–10:15",
      "summary": "Sinnesanregungen für Kinder von 12 bis 30 Monaten, dienstags. Buchung über Eversports.",
+     "category": "babykurse",
      "topics": [
       "eltern-kind-gruppe"
      ],
@@ -178,7 +179,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
-     "category": "babykurse",
      "age": {
       "minMonths": 12,
       "maxMonths": 30
@@ -202,6 +202,7 @@
      "venueId": "die-familienbox",
      "title": "Kleinkindturnen 12–36 Monate, Di 9:30–10:30",
      "summary": "Turnstunde für Kinder von 12 bis 36 Monaten, dienstags vormittags. Buchung über Eversports, freie Plätze dort je Termin.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -211,7 +212,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
-     "category": "bewegung",
      "age": {
       "minMonths": 12,
       "maxMonths": 36
@@ -235,6 +235,7 @@
      "venueId": "die-familienbox",
      "title": "Babygymnastik 5–8 Monate, Di 10:45–11:45",
      "summary": "Turnstunde für Babys von 5 bis 8 Monaten, dienstags. Buchung über Eversports, freie Plätze dort je Termin.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -244,7 +245,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
-     "category": "bewegung",
      "age": {
       "minMonths": 5,
       "maxMonths": 8
@@ -268,6 +268,7 @@
      "venueId": "die-familienbox",
      "title": "Babygymnastik 2–5 Monate, Di 12:00–13:00",
      "summary": "Turnstunde für Babys von 2 bis 5 Monaten, dienstags. Buchung über Eversports, freie Plätze dort je Termin.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -277,7 +278,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
-     "category": "bewegung",
      "age": {
       "minMonths": 2,
       "maxMonths": 5
@@ -301,6 +301,7 @@
      "venueId": "die-familienbox",
      "title": "Zumbini 0–4 Jahre, Di 14:00–14:45",
      "summary": "Tanz- und Bewegungsstunde mit Musik für Kinder von 0 bis 4 Jahren, dienstags. Buchung über Eversports.",
+     "category": "bewegung",
      "topics": [
       "tanz"
      ],
@@ -309,7 +310,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
-     "category": "bewegung",
      "age": {
       "minMonths": 0,
       "maxMonths": 36
@@ -333,6 +333,7 @@
      "venueId": "die-familienbox",
      "title": "Zumbini 0–4 Jahre, Di 15:00–15:45",
      "summary": "Tanz- und Bewegungsstunde mit Musik für Kinder von 0 bis 4 Jahren, dienstags. Buchung über Eversports.",
+     "category": "bewegung",
      "topics": [
       "tanz"
      ],
@@ -341,7 +342,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
-     "category": "bewegung",
      "age": {
       "minMonths": 0,
       "maxMonths": 36
@@ -365,6 +365,7 @@
      "venueId": "die-familienbox",
      "title": "Babyturnen 8–18 Monate, Di 14:45–15:45",
      "summary": "Turnstunde für Babys von 8 bis 18 Monaten, dienstags. Buchung über Eversports, freie Plätze dort je Termin.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -374,7 +375,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
-     "category": "bewegung",
      "age": {
       "minMonths": 8,
       "maxMonths": 18
@@ -398,6 +398,7 @@
      "venueId": "die-familienbox",
      "title": "Kleinkindturnen 18–36 Monate, Di 16:00–17:00",
      "summary": "Turnstunde für Kinder von 18 bis 36 Monaten, dienstags nachmittags. Buchung über Eversports, freie Plätze dort je Termin.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -407,7 +408,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
-     "category": "bewegung",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -431,6 +431,7 @@
      "venueId": "die-familienbox",
      "title": "Musikalische Früherziehung 9–15 Monate, Mi 9:30–10:15",
      "summary": "Musikalische Früherziehung für Kinder von 9 bis 15 Monaten, mittwochs. Buchung über Eversports.",
+     "category": "musik",
      "topics": [
       "musik"
      ],
@@ -439,7 +440,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
-     "category": "musik",
      "age": {
       "minMonths": 9,
       "maxMonths": 15
@@ -463,6 +463,7 @@
      "venueId": "die-familienbox",
      "title": "Musikalische Früherziehung 6–12 Monate, Mi 10:30–11:15",
      "summary": "Musikalische Früherziehung für Babys von 6 bis 12 Monaten, mittwochs. Buchung über Eversports.",
+     "category": "musik",
      "topics": [
       "musik"
      ],
@@ -471,7 +472,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
-     "category": "musik",
      "age": {
       "minMonths": 6,
       "maxMonths": 12
@@ -495,6 +495,7 @@
      "venueId": "die-familienbox",
      "title": "Babyturnen 8–15 Monate, Mi 10:45–11:45",
      "summary": "Turnstunde für Babys von 8 bis 15 Monaten, mittwochs. Buchung über Eversports, freie Plätze dort je Termin.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -504,7 +505,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
-     "category": "bewegung",
      "age": {
       "minMonths": 8,
       "maxMonths": 15
@@ -528,6 +528,7 @@
      "venueId": "die-familienbox",
      "title": "Babyturnen 8–15 Monate, Do 9:30–10:30",
      "summary": "Turnstunde für Babys von 8 bis 15 Monaten, donnerstags. Buchung über Eversports, freie Plätze dort je Termin.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -537,7 +538,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
-     "category": "bewegung",
      "age": {
       "minMonths": 8,
       "maxMonths": 15
@@ -561,6 +561,7 @@
      "venueId": "die-familienbox",
      "title": "Kleinkindturnen 12–36 Monate, Do 10:45–11:45",
      "summary": "Turnstunde für Kinder von 12 bis 36 Monaten, donnerstags. Buchung über Eversports, freie Plätze dort je Termin.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -570,7 +571,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
-     "category": "bewegung",
      "age": {
       "minMonths": 12,
       "maxMonths": 36
@@ -594,6 +594,7 @@
      "venueId": "die-familienbox",
      "title": "Babymassage 0–4 Monate, Do 12:00–13:00",
      "summary": "Massage- und Berührungsangebot für Babys von 0 bis 4 Monaten, donnerstags. Buchung über Eversports.",
+     "category": "babykurse",
      "topics": [
       "babymassage"
      ],
@@ -602,7 +603,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
-     "category": "babykurse",
      "age": {
       "minMonths": 0,
       "maxMonths": 4
@@ -626,6 +626,7 @@
      "venueId": "die-familienbox",
      "title": "PEKiP-Gruppe, Do 9:30–11:00",
      "summary": "Spiel- und Bewegungsangebote für Babys mit Austausch für Eltern. Derzeit nur über Warteliste buchbar.",
+     "category": "babykurse",
      "topics": [
       "pekip"
      ],
@@ -634,7 +635,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
-     "category": "babykurse",
      "availability": {
       "status": "warteliste",
       "note": "Nur über Warteliste buchbar"
@@ -654,6 +654,7 @@
      "venueId": "die-familienbox",
      "title": "PEKiP-Gruppe, Do 11:30–13:00",
      "summary": "Spiel- und Bewegungsangebote für Babys mit Austausch für Eltern. Derzeit nur über Warteliste buchbar.",
+     "category": "babykurse",
      "topics": [
       "pekip"
      ],
@@ -662,7 +663,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
-     "category": "babykurse",
      "availability": {
       "status": "warteliste",
       "note": "Nur über Warteliste buchbar"
@@ -682,6 +682,7 @@
      "venueId": "die-familienbox",
      "title": "PEKiP-Gruppe, Do 13:30–15:00",
      "summary": "Spiel- und Bewegungsangebote für Babys mit Austausch für Eltern. Derzeit nur über Warteliste buchbar.",
+     "category": "babykurse",
      "topics": [
       "pekip"
      ],
@@ -690,7 +691,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
-     "category": "babykurse",
      "availability": {
       "status": "warteliste",
       "note": "Nur über Warteliste buchbar"
@@ -710,6 +710,7 @@
      "venueId": "die-familienbox",
      "title": "Beckenboden Mama Baby Yoga, Fr 10:30–12:00",
      "summary": "Yoga für Mütter nach der Rückbildung mit Baby, freitags. Buchung über Eversports, Platzangabe dort je Termin.",
+     "category": "bewegung",
      "topics": [
       "yoga-mit-baby",
       "rueckbildung"
@@ -719,7 +720,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
-     "category": "bewegung",
      "availability": {
       "status": "unbekannt",
       "note": "Buchung über Eversports, Platzangabe dort je Termin"
@@ -739,6 +739,7 @@
      "venueId": "die-familienbox",
      "title": "Zumba Mami (mit/ohne Kids), Di 16:00–17:00",
      "summary": "Zumba-Stunde für Frauen; Kinder dürfen mitkommen. Ein Alter der Kinder ist nicht angegeben.",
+     "category": "bewegung",
      "topics": [
       "tanz",
       "fitness-mit-baby"
@@ -748,7 +749,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
-     "category": "bewegung",
      "availability": {
       "status": "unbekannt",
       "note": "Keine Platzangabe im Stundenplan"
@@ -767,7 +767,7 @@
    "inputHash": "fad7f476215f8c533b6601be461b03925f968001f16fca73cb127bcce9385596",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -814,7 +814,7 @@
    "inputHash": "cd0d27c825f874e8060094c0f91d8f6a713b43a18a2299851969ebc424737db9",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -832,7 +832,7 @@
    "inputHash": "9b1ab5579e8552319b96c3977c39a3596e365a855b55cc039ee8aede8d6b3207",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -853,6 +853,7 @@
      "venueId": "die-familienbox",
      "title": "Kleinkindturnen 12–36 Monate (Mo 9:30)",
      "summary": "Turnen und Bewegungsspiele für Kleinkinder zusammen mit einem Elternteil. Anmeldung und freie Plätze laufen über Eversports.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen"
      ],
@@ -861,7 +862,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
-     "category": "bewegung",
      "age": {
       "minMonths": 12,
       "maxMonths": 36
@@ -885,6 +885,7 @@
      "venueId": "die-familienbox",
      "title": "Babyturnen 8–15 Monate (Mo 10:45)",
      "summary": "Bewegungsstunde für Babys mit Eltern, Turnen und Spielen auf dem Boden. Anmeldung und Platzangabe über Eversports.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen"
      ],
@@ -893,7 +894,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
-     "category": "bewegung",
      "age": {
       "minMonths": 8,
       "maxMonths": 15
@@ -917,6 +917,7 @@
      "venueId": "die-familienbox",
      "title": "Achtsame Babymassage 6 Wochen–5 Monate (Mo 11:00)",
      "summary": "Sanfte Massage für Babys, die Eltern unter Anleitung lernen. Anmeldung und Platzangabe über Eversports.",
+     "category": "babykurse",
      "topics": [
       "babymassage"
      ],
@@ -925,7 +926,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
-     "category": "babykurse",
      "age": {
       "minMonths": 1,
       "maxMonths": 5
@@ -949,6 +949,7 @@
      "venueId": "die-familienbox",
      "title": "Musikalische Früherziehung 1–3 Jahre (Mo 16:30)",
      "summary": "Singen, Musizieren und Bewegen mit Kleinkindern in der Gruppe, Eltern machen mit. Anmeldung und Platzangabe über Eversports.",
+     "category": "musik",
      "topics": [
       "musik"
      ],
@@ -957,7 +958,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
-     "category": "musik",
      "age": {
       "minMonths": 12,
       "maxMonths": 36
@@ -981,6 +981,7 @@
      "venueId": "die-familienbox",
      "title": "BabySinne 12–30 Monate (Di 9:30)",
      "summary": "Sinnesanregungen für Kleinkinder mit einem Elternteil, Ausprobieren von Materialien und Bewegung. Anmeldung über Eversports.",
+     "category": "babykurse",
      "topics": [
       "eltern-kind-gruppe"
      ],
@@ -989,7 +990,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
-     "category": "babykurse",
      "age": {
       "minMonths": 12,
       "maxMonths": 30
@@ -1013,6 +1013,7 @@
      "venueId": "die-familienbox",
      "title": "Kleinkindturnen 12–36 Monate (Di 9:30)",
      "summary": "Turnen und Bewegungsspiele für Kleinkinder zusammen mit einem Elternteil. Anmeldung und freie Plätze laufen über Eversports.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen"
      ],
@@ -1021,7 +1022,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
-     "category": "bewegung",
      "age": {
       "minMonths": 12,
       "maxMonths": 36
@@ -1045,6 +1045,7 @@
      "venueId": "die-familienbox",
      "title": "BabySinne 6–12 Monate (Di 10:30)",
      "summary": "Sinnesanregungen für Babys zusammen mit einem Elternteil. Anmeldung und Platzangabe über Eversports.",
+     "category": "babykurse",
      "topics": [
       "eltern-kind-gruppe"
      ],
@@ -1053,7 +1054,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
-     "category": "babykurse",
      "age": {
       "minMonths": 6,
       "maxMonths": 12
@@ -1077,6 +1077,7 @@
      "venueId": "die-familienbox",
      "title": "Babygymnastik 5–8 Monate (Di 10:45)",
      "summary": "Gemeinsames Turnen für Babys mit Eltern, mit Bewegungsanregungen am Boden. Anmeldung und Platzangabe über Eversports.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen"
      ],
@@ -1085,7 +1086,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
-     "category": "bewegung",
      "age": {
       "minMonths": 5,
       "maxMonths": 8
@@ -1109,6 +1109,7 @@
      "venueId": "die-familienbox",
      "title": "Babygymnastik 2–5 Monate (Di 12:00)",
      "summary": "Gemeinsames Turnen für sehr junge Babys mit Eltern. Anmeldung und Platzangabe über Eversports.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen"
      ],
@@ -1117,7 +1118,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
-     "category": "bewegung",
      "age": {
       "minMonths": 2,
       "maxMonths": 5
@@ -1141,6 +1141,7 @@
      "venueId": "die-familienbox",
      "title": "Zumbini 0–4 Jahre (Di 14:00)",
      "summary": "Tanz- und Bewegungsstunde mit Musik für Kleinkinder zusammen mit einem Elternteil. Anmeldung über Eversports.",
+     "category": "bewegung",
      "topics": [
       "tanz",
       "bewegung"
@@ -1150,7 +1151,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
-     "category": "bewegung",
      "age": {
       "minMonths": 0,
       "maxMonths": 36
@@ -1174,6 +1174,7 @@
      "venueId": "die-familienbox",
      "title": "Babyturnen 8–18 Monate (Di 14:45)",
      "summary": "Bewegungsstunde für Babys und Krabbelkinder mit Eltern. Anmeldung und Platzangabe über Eversports.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen"
      ],
@@ -1182,7 +1183,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
-     "category": "bewegung",
      "age": {
       "minMonths": 8,
       "maxMonths": 18
@@ -1206,6 +1206,7 @@
      "venueId": "die-familienbox",
      "title": "Zumbini 0–4 Jahre (Di 15:00)",
      "summary": "Tanz- und Bewegungsstunde mit Musik für Kleinkinder zusammen mit einem Elternteil. Anmeldung über Eversports.",
+     "category": "bewegung",
      "topics": [
       "tanz",
       "bewegung"
@@ -1215,7 +1216,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
-     "category": "bewegung",
      "age": {
       "minMonths": 0,
       "maxMonths": 36
@@ -1239,6 +1239,7 @@
      "venueId": "die-familienbox",
      "title": "Kleinkindturnen 18–36 Monate (Di 16:00)",
      "summary": "Turnen und Bewegungsspiele für ältere Kleinkinder zusammen mit einem Elternteil. Anmeldung über Eversports.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen"
      ],
@@ -1247,7 +1248,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
-     "category": "bewegung",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -1271,6 +1271,7 @@
      "venueId": "die-familienbox",
      "title": "Musikalische Früherziehung 9–15 Monate (Mi 9:30)",
      "summary": "Singen und Musizieren mit Babys und Kleinkindern in der Gruppe, Eltern machen mit. Anmeldung und Platzangabe über Eversports.",
+     "category": "musik",
      "topics": [
       "musik"
      ],
@@ -1279,7 +1280,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
-     "category": "musik",
      "age": {
       "minMonths": 9,
       "maxMonths": 15
@@ -1303,6 +1303,7 @@
      "venueId": "die-familienbox",
      "title": "Babyturnen 8–15 Monate (Mi 10:45)",
      "summary": "Bewegungsstunde für Babys mit Eltern, Turnen und Spielen am Boden. Anmeldung und Platzangabe über Eversports.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen"
      ],
@@ -1311,7 +1312,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
-     "category": "bewegung",
      "age": {
       "minMonths": 8,
       "maxMonths": 15
@@ -1335,6 +1335,7 @@
      "venueId": "die-familienbox",
      "title": "Musikalische Früherziehung 6–12 Monate (Mi 10:30)",
      "summary": "Singen und Musizieren mit jungen Babys in der Gruppe, Eltern machen mit. Anmeldung und Platzangabe über Eversports.",
+     "category": "musik",
      "topics": [
       "musik"
      ],
@@ -1343,7 +1344,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
-     "category": "musik",
      "age": {
       "minMonths": 6,
       "maxMonths": 12
@@ -1367,6 +1367,7 @@
      "venueId": "die-familienbox",
      "title": "Babyturnen 8–15 Monate (Do 9:30)",
      "summary": "Bewegungsstunde für Babys mit Eltern, Turnen und Spielen am Boden. Anmeldung und Platzangabe über Eversports.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen"
      ],
@@ -1375,7 +1376,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
-     "category": "bewegung",
      "age": {
       "minMonths": 8,
       "maxMonths": 15
@@ -1399,6 +1399,7 @@
      "venueId": "die-familienbox",
      "title": "PEKiP-Gruppe (Do 9:30)",
      "summary": "Bewegungs- und Spielanregungen für Babys mit Austausch für Eltern. Derzeit nur über die Warteliste buchbar.",
+     "category": "babykurse",
      "topics": [
       "pekip"
      ],
@@ -1407,7 +1408,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
-     "category": "babykurse",
      "availability": {
       "status": "warteliste",
       "note": "derzeit Warteliste"
@@ -1427,6 +1427,7 @@
      "venueId": "die-familienbox",
      "title": "Kleinkindturnen 12–36 Monate (Do 10:45)",
      "summary": "Turnen und Bewegungsspiele für Kleinkinder zusammen mit einem Elternteil. Anmeldung und freie Plätze laufen über Eversports.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen"
      ],
@@ -1435,7 +1436,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
-     "category": "bewegung",
      "age": {
       "minMonths": 12,
       "maxMonths": 36
@@ -1459,6 +1459,7 @@
      "venueId": "die-familienbox",
      "title": "PEKiP-Gruppe (Do 11:30)",
      "summary": "Bewegungs- und Spielanregungen für Babys mit Austausch für Eltern. Derzeit nur über die Warteliste buchbar.",
+     "category": "babykurse",
      "topics": [
       "pekip"
      ],
@@ -1467,7 +1468,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
-     "category": "babykurse",
      "availability": {
       "status": "warteliste",
       "note": "derzeit Warteliste"
@@ -1487,6 +1487,7 @@
      "venueId": "die-familienbox",
      "title": "Babymassage 0–4 Monate (Do 12:00)",
      "summary": "Massage für sehr junge Babys, die Eltern unter Anleitung lernen. Anmeldung und Platzangabe über Eversports.",
+     "category": "babykurse",
      "topics": [
       "babymassage"
      ],
@@ -1495,7 +1496,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
-     "category": "babykurse",
      "age": {
       "minMonths": 0,
       "maxMonths": 4
@@ -1519,6 +1519,7 @@
      "venueId": "die-familienbox",
      "title": "PEKiP-Gruppe (Do 13:30)",
      "summary": "Bewegungs- und Spielanregungen für Babys mit Austausch für Eltern. Derzeit nur über die Warteliste buchbar.",
+     "category": "babykurse",
      "topics": [
       "pekip"
      ],
@@ -1527,7 +1528,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
-     "category": "babykurse",
      "availability": {
       "status": "warteliste",
       "note": "derzeit Warteliste"
@@ -1547,6 +1547,7 @@
      "venueId": "die-familienbox",
      "title": "Beckenboden Mama-Baby-Yoga (Fr 10:30)",
      "summary": "Yoga und Beckenbodentraining für Mütter mit Baby nach der Rückbildung. Anmeldung und Platzangabe über Eversports.",
+     "category": "bewegung",
      "topics": [
       "yoga-mit-baby",
       "rueckbildung"
@@ -1556,7 +1557,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
-     "category": "bewegung",
      "availability": {
       "status": "unbekannt",
       "note": "Plätze nur in Eversports je Termin sichtbar, Anmeldung dort"
@@ -1576,6 +1576,7 @@
      "venueId": "die-familienbox",
      "title": "Zumba Mami (Frauen mit/ohne Kids, Di 16:00)",
      "summary": "Zumba-Tanzstunde mit Musik für Frauen, mit oder ohne Kinder. Die Kleinen dürfen mitkommen.",
+     "category": "bewegung",
      "topics": [
       "tanz",
       "bewegung"
@@ -1585,7 +1586,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
-     "category": "bewegung",
      "availability": {
       "status": "unbekannt",
       "note": "Plätze nur in Eversports je Termin sichtbar, Anmeldung dort"
@@ -1604,7 +1604,7 @@
    "inputHash": "95f5b70c4e8870487a5c8dbbe88aeef591d822ae46a988f47595b71da5e9a1b0",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -1651,7 +1651,7 @@
    "inputHash": "e30bc80683d5a2aac369aef16a6f8dd65bac2bdd4aefe7621324996e52411f53",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",

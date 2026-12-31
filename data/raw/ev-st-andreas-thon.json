@@ -8,6 +8,7 @@
      "venueId": "ev-st-andreas-thon",
      "title": "Miniclub Mo: Kinder geb. 04/2024–07/2024",
      "summary": "Offener Miniclub für Eltern mit Kindern dieses Jahrgangs zum Austausch, Spielen, Basteln und Singen. Anmeldung über das Pfarrbüro; offen für alle Konfessionen.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "eltern-kind-gruppe",
       "krabbelgruppe"
@@ -17,7 +18,6 @@
      "cost": "kostenlos",
      "url": "https://www.evangelische-termine.de/detail-bt?ID=8245259",
      "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8245259",
-     "category": "krabbel-spielgruppen",
      "availability": {
       "status": "unbekannt",
       "note": "Kein Platzstand angegeben. Anfrage über das Pfarrbüro."
@@ -142,6 +142,7 @@
      "venueId": "ev-st-andreas-thon",
      "title": "Miniclub Di: Kinder geb. 07/2024–02/2025",
      "summary": "Miniclub für Eltern mit Kindern dieses Jahrgangs zum Austausch, Spielen, Basteln und Singen. Die Gruppe ist voll, es gibt eine Warteliste; Anfragen über das Pfarrbüro.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "eltern-kind-gruppe",
       "krabbelgruppe"
@@ -151,7 +152,6 @@
      "cost": "kostenlos",
      "url": "https://www.evangelische-termine.de/detail-bt?ID=8225014",
      "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8225014",
-     "category": "krabbel-spielgruppen",
      "availability": {
       "status": "warteliste",
       "note": "Warteliste. Anfrage über das Pfarrbüro."
@@ -284,6 +284,7 @@
      "venueId": "ev-st-andreas-thon",
      "title": "Miniclub Mi 9:30: Kinder geb. 02–06/2026",
      "summary": "Miniclub für Eltern mit Kindern dieses Jahrgangs zum Austausch, Spielen, Basteln und Singen. Die Gruppe ist voll, es gibt eine Warteliste; Anfragen über das Pfarrbüro.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "eltern-kind-gruppe",
       "krabbelgruppe"
@@ -293,7 +294,6 @@
      "cost": "kostenlos",
      "url": "https://www.evangelische-termine.de/detail-bt?ID=8154393",
      "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8154393",
-     "category": "krabbel-spielgruppen",
      "availability": {
       "status": "warteliste",
       "note": "Warteliste. Anfrage über das Pfarrbüro."
@@ -426,6 +426,7 @@
      "venueId": "ev-st-andreas-thon",
      "title": "Miniclub Mi 15:30: Kinder geb. 09/2025–01/2026",
      "summary": "Offener Miniclub für Eltern mit Kindern dieses Jahrgangs zum Austausch, Spielen, Basteln und Singen. Anmeldung über das Pfarrbüro; offen für alle Konfessionen.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "eltern-kind-gruppe",
       "krabbelgruppe"
@@ -435,7 +436,6 @@
      "cost": "kostenlos",
      "url": "https://www.evangelische-termine.de/detail-bt?ID=8361462",
      "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8361462",
-     "category": "krabbel-spielgruppen",
      "availability": {
       "status": "unbekannt",
       "note": "Kein Platzstand angegeben. Anfrage über das Pfarrbüro."
@@ -568,6 +568,7 @@
      "venueId": "ev-st-andreas-thon",
      "title": "Miniclub Do: Kinder geb. 04/2025–09/2025",
      "summary": "Miniclub für Eltern mit Kindern dieses Jahrgangs zum Austausch, Spielen, Basteln und Singen. Die Gruppe ist voll, es gibt eine Warteliste; Anfragen über das Pfarrbüro.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "eltern-kind-gruppe",
       "krabbelgruppe"
@@ -577,7 +578,6 @@
      "cost": "kostenlos",
      "url": "https://www.evangelische-termine.de/detail-bt?ID=8154895",
      "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8154895",
-     "category": "krabbel-spielgruppen",
      "availability": {
       "status": "warteliste",
       "note": "Warteliste. Anfrage über das Pfarrbüro."
@@ -702,6 +702,7 @@
      "venueId": "ev-st-andreas-thon",
      "title": "Miniclub Fr: Kinder geb. ab 11/2025",
      "summary": "Offener Miniclub für Eltern mit Kindern dieses Jahrgangs zum Austausch, Spielen, Basteln und Singen. Anmeldung über das Pfarrbüro; offen für alle Konfessionen.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "eltern-kind-gruppe",
       "krabbelgruppe"
@@ -711,7 +712,6 @@
      "cost": "kostenlos",
      "url": "https://www.evangelische-termine.de/detail-bt?ID=8361424",
      "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8361424",
-     "category": "krabbel-spielgruppen",
      "availability": {
       "status": "unbekannt",
       "note": "Kein Platzstand angegeben. Anfrage über das Pfarrbüro."
@@ -834,30 +834,118 @@
       ]
      },
      "via": "evtermine"
+    },
+    {
+     "providerId": "ev-st-andreas-thon",
+     "venueId": "ev-st-andreas-thon",
+     "title": "Ökumenischer Kindergottesdienst (evang. Teil)",
+     "summary": "Gottesdienst für Familien mit Kindern von 0 bis 10 Jahren im Gemeindezentrum Thon. Ohne Anmeldung, einfach kommen.",
+     "category": "treffs-cafes",
+     "topics": [
+      "krabbelgottesdienst"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8011632",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8011632",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-31T11:00"
+       },
+       {
+        "start": "2027-02-28T11:00"
+       },
+       {
+        "start": "2027-04-25T11:00"
+       },
+       {
+        "start": "2027-06-06T11:00"
+       }
+      ]
+     },
+     "via": "evtermine"
+    },
+    {
+     "providerId": "ev-st-andreas-thon",
+     "venueId": "ev-st-andreas-thon-cuxhavener-strasse-60",
+     "title": "Ökumenischer Kindergottesdienst (kath. Teil)",
+     "summary": "Gottesdienst für Familien mit Kindern von 0 bis 10 Jahren im katholischen Teil des Gemeindezentrums. Ohne Anmeldung, einfach kommen.",
+     "category": "treffs-cafes",
+     "topics": [
+      "krabbelgottesdienst"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8382000",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8382000",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-21T10:45"
+       }
+      ]
+     },
+     "via": "evtermine"
     }
    ],
-   "inputHash": "bc133e707d8bef0561bb8200d857bc7deb827ea94dab374d3997c06d6b839ff3",
+   "inputHash": "45483a7229aadcae90de1096857f582f432d1c51307aba6f85347baadbd81dd8",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
-   "changedAt": "2026-12-24T08:54:44+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
+   "changedAt": "2026-12-31T09:33:27+01:00",
    "sources": [
     "evtermine"
    ],
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
+    "until": "2027-12-31",
     "excerpt": "a64dfed3d63d439c",
-    "lines": "L88UA6dbJvmuoOz5Ax5o-hpbu95rdjtBFtzCCqZ_pZ69sf6uHzBfN6QLMwUnzirGUpvrXTGadRfP_1x4a4_KpMHttpDwklMsWr0uWq4S96j_QwG270FHfySUtz256VQfN9LhewPgk0fXMRH_7jLiXEcTEvAuVI41mE4iOg0s87T-mZEdF7Y7RMuCEiP2vRE51ijIZrRb8Loqs3FJcls53D0dykUX2Fsb7TaOlDt4DmP_qemfbH1FP3LA9rPN71UeFABluNzmsQc-Zx62DuYIUwYidfl_ER0mmCsC9f6TMdT78L-31YE0sBir1il3a9bZW31akmzFBBj7YldjbIG7v1_IVGKtsV3DOyTS0Uuv0jWu6GNuKlD070o7jKtsg69tm7MS6d7Fmj_Bmv3x8FHj9UDnZoAqSbCffa6KCsNZUFbwc90O8rjWgObOPnBAy4oo6k3yjkrKcBnKKLKZBfULB9PAC8Dt7kbOtAJeCsPKnw8e8DD7yChL6jhULdodZpMcfzTbh11HDk3-8DuT_BudBhxU19h3xRFmBMowBobQuGq5je3yZO7l4Sav2-9ZaJxG8HI8N4pHYX5xFV_hUd5FDuHqyz103zT_VyfkqP3CzbcQak_Sdigm0_WiIYCCjrsZUnCm_APYzHMZ277cjjoPGqk33nCBRKuH3CF282M4ZnePW1uJQWLqbKRJAybnvwwP_VcbKyebcd3Wnfn0HGhwTkG0b_-jXFIf3jwibOiQwjVCT1tYuyvKGJpEysdamoLfPzoaicdGhOb-lf-JWXQVYfdC-_V6TH7VpFWuaLS2ycUx67pHu2YLL1ACXoAzxANLLBKN5JZk_eOUIbtOv8jwvkSQm9S-1zkBzMKiBAghZGrIiInRQL3yA962oCqDTTwjeNE_NehIzP7CS3-KIE2N-nI19X3g4vzSk6IyHkQToBZBTb0Guhr9sPFBzgUKvGe2nFbKuGsf7pENBtmUkLKbOgK7-EFXXpFWsZ_XOMTN3-iHofzzqurVrxS9wWhmiFyXOYrpI-c9SmsaJxHElKXpLgGdAR5q8BRX",
+    "lines": "5yliNydbJvmuoOz5Ax5o-hpbu95rdjtBFtzCCqZ_pZ69sf6uHzBfN6QLMwUnzirGUpvrXTGadRfP_1x4a4_KpMHttpDwklMsWr0uWq4S96j_QwG270FHfySUtz256VQfN9LhewPgk0fXMRH_7jLiXEcTEvAuVI41mE4iOg0s87T-mZEdF7Y7RMuCEiP2vRE51ijIZrRb8Loqs3FJcls53D0dykUX2Fsb7TaOlDt4DmP_qemfbH1FP3LA9rPN71UeFABluNzmsQc-Zx62DuYIUwYidfl_ER0mmCsC9f6TMdT78L-31YE0sBir1il3a9bZW31akmzFBBj7YldjbIG7v1_IVGKtsV3DOyTS0Uuv0jWu6GNuKlD070o7jKtsg69tm7MS6d7Fmj_Bmv3x8FHj9UDnZoAqSbCffa6KCsNZUFbwc90O8rjWgObOPnBAy4oo6k3yjkrKcBnKKLKZBfULB9PAC8Dt7kbOtAJeCsPKnw8e8DD7yChL6jhULdodZpMcfzTbh11HDk3-8DuT_BudBhxU19h3xRFmBMowBobQuGq5je3yZO7l4Sav2-9ZaJxG8HI8N4pHYX5xFV_hUd5FDuHqyz103zT_VyfkqP3CzbcQak_Sdigm0_WiIYCCjrsZUnCm_APYzHMZ277cjjoPGqk33nCBRKuH3CF282M4ZnePW1uJQWLqbKRJAybnvwwP_VcbKyebcd3Wnfn0HGhwTkG0b_-jXFIf3jwibOiQwjVCT1tYuyvKGJpEysdamoLfPzoaicdGhOb-lf-JWXQVYfdC-_V6TH7VpFWuaLS2ycUx67pHu2YLL1ACXoAzxANLLBKN5JZk_eOUIbtOv8jwvkSQm9S-1zkBzMKiBAghZGrIiInRQL3yA962oCqDTTwjeNE_NehIzP7CS3-KIE2N-nI19X3g4vzSk6IyHkQToBZBTb0Guhr9sPFBzgUKvGe2nFbKuGsf7pENBtmUkLKbOgK7-EFXXpFWsZ_XOMTN3-iHofzzqurVrxS9wWhmiFyXOYrpI-c9SmsaJxHElKXpLgGdAR5q8BRXRTN4BhdV-nUC4Tk30mRb0_0-47CADqLzZ2CXkZYxqe",
     "at": [
      "2-29",
      "30-59",
      "60-89",
      "90-119",
      "120-147",
-     "148-176"
+     "148-176",
+     "177-181",
+     "182-183"
     ]
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   }
- }
+ },
+ "places": [
+  {
+   "id": "ev-st-andreas-thon-cuxhavener-strasse-60",
+   "name": "Ökumenisches Gemeindezentrum Thon (kath. Teil, EG)",
+   "address": "Cuxhavener Straße 60, 90425 Nürnberg",
+   "district": "Nordwestliche Außenstadt",
+   "geo": {
+    "lat": 49.4766871,
+    "lon": 11.0669796
+   },
+   "since": "2026-12-31",
+   "foundOn": "2026-12-31"
+  }
+ ]
 }

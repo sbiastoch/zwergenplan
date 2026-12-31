@@ -8,6 +8,7 @@
      "venueId": "ev-thomaskirche-grossreuth",
      "title": "Krabbelgruppe (montags, Gemeindehaus Großreuth)",
      "summary": "Spielen, Krabbeln, Singen und Fingerspiele mit Zeit für Austausch unter Eltern, montags 15:30–17:30 im kleinen Saal. Die Termine sind unregelmäßig und enden im Dezember 2027. Anmeldung und Kosten stehen im Kalender nicht; bitte vorab nachfragen.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "krabbelgruppe",
       "eltern-kind-gruppe",
@@ -18,7 +19,6 @@
      "cost": "kostenlos",
      "url": "https://www.evangelische-termine.de/detail-bt?ID=8004143",
      "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8004143",
-     "category": "krabbel-spielgruppen",
      "availability": {
       "status": "unbekannt",
       "note": "Kein Anmeldehinweis und keine Platzangabe im Kalender; Rückfragen über thomaskirche-nuernberg.de"
@@ -183,6 +183,7 @@
      "venueId": "ev-thomaskirche-grossreuth",
      "title": "FenKid – Eltern mit Babys von 5–12 Monaten",
      "summary": "Kurs zur frühen Entwicklung von Kindern für Eltern mit Babys von 5 bis 12 Monaten, 8 Termine donnerstags 9:45–11:00 im Gemeindehaus. Anmeldung und Kosten stehen im Kalender nicht; bitte vorab nachfragen.",
+     "category": "babykurse",
      "topics": [
       "fenkid"
      ],
@@ -191,7 +192,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.evangelische-termine.de/detail-bt?ID=8335946",
      "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8335946",
-     "category": "babykurse",
      "age": {
       "minMonths": 5,
       "maxMonths": 12
@@ -238,26 +238,106 @@
       ]
      },
      "via": "evtermine"
+    },
+    {
+     "providerId": "ev-thomaskirche-grossreuth",
+     "venueId": "ev-thomaskirche-grossreuth",
+     "title": "Musikalische Früherziehung für Familien mit Kindern von 1–3 Jahren (donnerstags)",
+     "summary": "Gemeinsames Singen und Musizieren für Familien mit Kindern von 1 bis 3 Jahren im kleinen Saal des Gemeindehauses.",
+     "category": "musik",
+     "topics": [
+      "musik",
+      "singen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8335916",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8335916",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzangabe in der Quelle"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-14T15:30",
+        "end": "2027-01-14T16:15"
+       },
+       {
+        "start": "2027-01-21T15:30",
+        "end": "2027-01-21T16:15"
+       },
+       {
+        "start": "2027-01-28T15:30",
+        "end": "2027-01-28T16:15"
+       },
+       {
+        "start": "2027-02-04T15:30",
+        "end": "2027-02-04T16:15"
+       },
+       {
+        "start": "2027-02-18T15:30",
+        "end": "2027-02-18T16:15"
+       },
+       {
+        "start": "2027-02-25T15:30",
+        "end": "2027-02-25T16:15"
+       },
+       {
+        "start": "2027-03-04T15:30",
+        "end": "2027-03-04T16:15"
+       },
+       {
+        "start": "2027-03-11T15:30",
+        "end": "2027-03-11T16:15"
+       },
+       {
+        "start": "2027-03-18T15:30",
+        "end": "2027-03-18T16:15"
+       },
+       {
+        "start": "2027-04-08T15:30",
+        "end": "2027-04-08T16:15"
+       },
+       {
+        "start": "2027-04-15T15:30",
+        "end": "2027-04-15T16:15"
+       },
+       {
+        "start": "2027-04-22T15:30",
+        "end": "2027-04-22T16:15"
+       }
+      ]
+     },
+     "via": "evtermine"
     }
    ],
-   "inputHash": "2ff2d87ca317c2e71b90c92d55d091e1712acb40db3269fb6326b0e91e08cc79",
+   "inputHash": "3e6cbc8bed8106b2e44e307224c5bb25f04e421dcbb015a3fd8c0b056045646f",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
-   "changedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
+   "changedAt": "2026-12-31T09:33:27+01:00",
    "sources": [
     "evtermine"
    ],
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
+    "until": "2027-12-31",
     "excerpt": "8e5bb767844cf5fe",
-    "lines": "miyykaaTf-NCrrXPZjaZBtKO-fo_Ik-fej2KBFOpwrgPWQD6Fv1egZ5QH6pCvtzUXaGaEj5P7ZRBjyGF5F6m3YBCS1mGwgXwk9EwAK_F_36x3ci26AJIxcfH4-R-d83hfqyR0x1Z4BdPDrr3zsE4pTbIqdh8Z2iWwSzUiz4h4KcDjBeEL5Bzm5JfxOfcGY-utsUwxLeioNmK8MD6I_5qkI6Ers-n8T_SnMaymepHI_AWFKkmn4QoBiuixAGZiibJVAGHrn5cSHSpd8MUiyezmYjFXzbn0mcN",
+    "lines": "UPJZ2YaTf-NCrrXPZjaZBtKO-fo_Ik-fej2KBFOpwrgPWQD6Fv1egZ5QH6pCvtzUXaGaEj5P7ZRBjyGF5F6m3YBCS1mGwgXwk9EwAK_F_36x3ci26AJIxcfH4-R-d83hfqyR0x1Z4BdPDrr3zsE4pTbIqdh8Z2iWwSzUiz4h4KcDjBeEL5Bzm5JfxOfcGY-utsUwxLeioNmK8MD6I_5qkI6Ers-n8T_SnMaymepHI_NbRCWZ6Z-6js9tVp9XssMFSN4mrkD7vbU2gpMq_Un1cLMJXhiL29-TmAjwwGd7poSQIVwy0bxCVnzWAWFKkmn4QoBiuixAGZiibJVAGHrn5cSHSpd8MUiyezmYjFXzbn0mcN",
     "at": [
      "2-39",
-     "40-48"
+     "53-61",
+     "40-52"
     ]
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   }
  }
 }

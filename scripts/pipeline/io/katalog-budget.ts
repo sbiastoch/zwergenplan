@@ -65,7 +65,7 @@ function addProofUnit(worktree: string, runDir: string, a: AngehaengtFile[number
   if (!unit) throw new Error(`${a.beweis}: Einheit ${a.einheit} fehlt`);
   const file = join(worktree, "data", "raw", `${a.anbieter}.json`);
   const old = existsSync(file) ? ProviderRaw.parse(JSON.parse(readFileSync(file, "utf8"))) : undefined;
-  writeFileSync(file, `${JSON.stringify(mergeProofUnit(old, a.einheit, unit), null, 1)}\n`);
+  writeFileSync(file, `${JSON.stringify(mergeProofUnit(old, a.einheit, unit, proof), null, 1)}\n`);
 }
 
 /** Trockenlauf: die Seiten je Anbieter an den Katalog des Worktrees */

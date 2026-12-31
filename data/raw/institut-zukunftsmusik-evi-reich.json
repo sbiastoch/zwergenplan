@@ -8,6 +8,7 @@
      "venueId": "institut-zukunftsmusik-evi-reich",
      "title": "MUSIKSPIELEREI für Babys & Minis (14–24 Mon.), Montag 9:15",
      "summary": "Gemeinsames Musikspiel für Eltern und Kinder ab 14 Monaten, 45 Minuten, 10 Termine von Januar bis März 2027. Auf der Kursseite ist nur die Warteliste angeboten.",
+     "category": "musik",
      "topics": [
       "musik"
      ],
@@ -17,7 +18,6 @@
      "price": "154 €",
      "url": "https://institut-zukunftsmusik.de/kurse-buchen/",
      "sourceUrl": "https://institut-zukunftsmusik.de/kurse-buchen/",
-     "category": "musik",
      "age": {
       "minMonths": 14,
       "maxMonths": 24
@@ -77,6 +77,7 @@
      "venueId": "institut-zukunftsmusik-evi-reich",
      "title": "MUSIKSPIELEREI für Babys (4–8 Mon.), Montag 11:15",
      "summary": "Gemeinsames Musikspiel für Eltern und Babys ab 4 Monaten, 45 Minuten mit Liedern, Versen und Bewegungsspielen. Buchung direkt über die Kursseite.",
+     "category": "musik",
      "topics": [
       "musik"
      ],
@@ -86,7 +87,6 @@
      "price": "154 €",
      "url": "https://institut-zukunftsmusik.de/timetable/event/musikspielerei-babys-ag-4-8-monate-januar-27/",
      "sourceUrl": "https://institut-zukunftsmusik.de/kurse-buchen/",
-     "category": "musik",
      "age": {
       "minMonths": 4,
       "maxMonths": 8
@@ -146,6 +146,7 @@
      "venueId": "institut-zukunftsmusik-evi-reich",
      "title": "MUSIKSPIELEREI für Babys (9–13 Mon.), Montag 10:15",
      "summary": "Gemeinsames Musikspiel für Eltern und Babys ab 9 Monaten, 45 Minuten, 10 Termine von Januar bis März 2027. Buchung direkt über die Kursseite.",
+     "category": "musik",
      "topics": [
       "musik"
      ],
@@ -155,7 +156,6 @@
      "price": "154 €",
      "url": "https://institut-zukunftsmusik.de/kurse-buchen/",
      "sourceUrl": "https://institut-zukunftsmusik.de/kurse-buchen/",
-     "category": "musik",
      "age": {
       "minMonths": 9,
       "maxMonths": 13
@@ -218,6 +218,7 @@
      "venueId": "institut-zukunftsmusik-evi-reich",
      "title": "MUSIKSPIEL für Minis (1,5–3 J.), Dienstag 15 Uhr",
      "summary": "Musikspiel für Kinder ab 1,5 Jahren mit Eltern, wöchentlich 45 Minuten. Laufende Gruppe, Einstieg auf Anfrage. Buchung als Abo mit monatlicher Zahlung, jederzeit zum Ende des Folgemonats kündbar.",
+     "category": "musik",
      "topics": [
       "musik"
      ],
@@ -227,7 +228,6 @@
      "price": "43 € / Monat (1 Kind mit 1 Elternteil), 75 € / Monat (2 Kinder)",
      "url": "https://institut-zukunftsmusik.de/kurse-buchen/",
      "sourceUrl": "https://institut-zukunftsmusik.de/kurse-buchen/",
-     "category": "musik",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -251,6 +251,7 @@
      "venueId": "institut-zukunftsmusik-evi-reich",
      "title": "MUSIKSPIEL für Minis (1,5–3 J.), Mittwoch 15:30 Uhr",
      "summary": "Musikspiel für Kinder ab 1,5 Jahren mit Eltern, wöchentlich 45 Minuten. Laufende Gruppe, Einstieg auf Anfrage. Buchung als Abo mit monatlicher Zahlung, jederzeit zum Ende des Folgemonats kündbar.",
+     "category": "musik",
      "topics": [
       "musik"
      ],
@@ -260,7 +261,6 @@
      "price": "43 € / Monat (1 Kind mit 1 Elternteil), 75 € / Monat (2 Kinder)",
      "url": "https://institut-zukunftsmusik.de/kurse-buchen/",
      "sourceUrl": "https://institut-zukunftsmusik.de/kurse-buchen/",
-     "category": "musik",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -284,6 +284,7 @@
      "venueId": "institut-zukunftsmusik-evi-reich",
      "title": "MUSIKSPIEL für Minis (1,5–3 J.), Mittwoch 16:30 (neue Gruppe)",
      "summary": "Neue Musikspiel-Gruppe für Kinder ab 1,5 Jahren mit Eltern, gestartet im November 2026, wöchentlich 45 Minuten. Einstieg auf Anfrage. Buchung als Abo mit monatlicher Zahlung.",
+     "category": "musik",
      "topics": [
       "musik"
      ],
@@ -293,7 +294,6 @@
      "price": "43 € / Monat (1 Kind mit 1 Elternteil), 75 € / Monat (2 Kinder)",
      "url": "https://institut-zukunftsmusik.de/kurse-buchen/",
      "sourceUrl": "https://institut-zukunftsmusik.de/kurse-buchen/",
-     "category": "musik",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -316,7 +316,7 @@
    "inputHash": "ab61add49b533541ee0890fb96b1175050aab5ecca61cbcefc3df491c85f8372",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-12-30T09:35:57+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",

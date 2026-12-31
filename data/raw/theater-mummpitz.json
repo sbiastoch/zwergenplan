@@ -8,6 +8,7 @@
      "venueId": "theater-mummpitz",
      "title": "Jazz für Kinder",
      "summary": "Jazzkonzert zum Zuhören, sonntags um 11 Uhr im Kachelbau. Alle gelisteten Termine sind laut Spielplan ausverkauft.",
+     "category": "buehne",
      "topics": [
       "musik",
       "konzert"
@@ -17,7 +18,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.theater-mummpitz.de/stuecke/jazz-fuer-kinder/",
      "sourceUrl": "https://www.theater-mummpitz.de/spielplan/",
-     "category": "buehne",
      "availability": {
       "status": "ausgebucht",
       "note": "Alle Termine laut Spielplan ausverkauft"
@@ -48,6 +48,7 @@
      "venueId": "theater-mummpitz",
      "title": "Klassik für Kinder: Die Oboe auf Reisen",
      "summary": "Klassikkonzert der Reihe Klassik für Kinder zum Zuhören, sonntags um 11 Uhr. Laut Spielplan ausverkauft; Tickets über Reservix.",
+     "category": "buehne",
      "topics": [
       "musik",
       "konzert"
@@ -57,7 +58,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.theater-mummpitz.de/stuecke/klassik-fuer-kinder-o-a/",
      "sourceUrl": "https://www.theater-mummpitz.de/spielplan/",
-     "category": "buehne",
      "availability": {
       "status": "ausgebucht",
       "note": "Laut Spielplan ausverkauft"
@@ -76,6 +76,7 @@
      "venueId": "theater-mummpitz",
      "title": "Klassik für Kinder: Pfeif drauf! Die Blockflötenfamilie stellt sich vor",
      "summary": "Klassikkonzert der Reihe Klassik für Kinder zum Zuhören, sonntags um 11 Uhr. Laut Spielplan ausverkauft; Tickets über Reservix.",
+     "category": "buehne",
      "topics": [
       "musik",
       "konzert"
@@ -85,7 +86,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.theater-mummpitz.de/stuecke/klassik-fuer-kinder-o-a/",
      "sourceUrl": "https://www.theater-mummpitz.de/spielplan/",
-     "category": "buehne",
      "availability": {
       "status": "ausgebucht",
       "note": "Laut Spielplan ausverkauft"
@@ -104,6 +104,7 @@
      "venueId": "theater-mummpitz",
      "title": "Klassik für Kinder: Klingende und singende Violine",
      "summary": "Klassikkonzert der Reihe Klassik für Kinder zum Zuhören, sonntags um 11 Uhr. Laut Spielplan ausverkauft; Tickets über Reservix.",
+     "category": "buehne",
      "topics": [
       "musik",
       "konzert"
@@ -113,7 +114,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.theater-mummpitz.de/stuecke/klassik-fuer-kinder-o-a/",
      "sourceUrl": "https://www.theater-mummpitz.de/spielplan/",
-     "category": "buehne",
      "availability": {
       "status": "ausgebucht",
       "note": "Laut Spielplan ausverkauft"
@@ -132,6 +132,7 @@
      "venueId": "theater-mummpitz",
      "title": "Klassik für Kinder: Vorhang auf für die Überraschung",
      "summary": "Klassikkonzert der Reihe Klassik für Kinder zum Zuhören, sonntags um 11 Uhr. Laut Spielplan ausverkauft; Tickets über Reservix.",
+     "category": "buehne",
      "topics": [
       "musik",
       "konzert"
@@ -141,7 +142,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.theater-mummpitz.de/stuecke/klassik-fuer-kinder-o-a/",
      "sourceUrl": "https://www.theater-mummpitz.de/spielplan/",
-     "category": "buehne",
      "availability": {
       "status": "ausgebucht",
       "note": "Laut Spielplan ausverkauft"
@@ -159,7 +159,7 @@
    "inputHash": "94b4443498f9f998b10bcfaf3f8561a76da71fbf5b5d6372bcf8f5252a5898c7",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-12-25T09:06:56+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -186,6 +186,7 @@
      "venueId": "theater-mummpitz",
      "title": "Jazz für Kinder: König Semmelwurst mit Live-Jazz",
      "summary": "Puppentheater mit Kasperl, Seppl und Gretel, begleitet von Live-Jazz. Die Vorstellungen dauern etwa 50 Minuten. Kinder unter 3 Jahren haben freien Eintritt; ein Frühstück im Café Mahlzahn kann man optional vorbestellen. Alle angezeigten Termine sind ausverkauft.",
+     "category": "buehne",
      "topics": [
       "theater",
       "konzert"
@@ -196,7 +197,6 @@
      "price": "6 € (ohne VGN); Kinder unter 3 Jahren frei",
      "url": "https://www.theater-mummpitz.de/stuecke/jazz-fuer-kinder/",
      "sourceUrl": "https://www.theater-mummpitz.de/stuecke/jazz-fuer-kinder/",
-     "category": "buehne",
      "availability": {
       "status": "ausgebucht",
       "note": "Alle angezeigten Termine (10.01.–09.05.2027) ausverkauft"
@@ -231,7 +231,7 @@
    "inputHash": "9bae7a1a41feef88ba2f483e9ac2855c8d82b72002b44fe246ee79b699aa2335",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-12-28T14:14:22+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -251,6 +251,7 @@
      "venueId": "theater-mummpitz",
      "title": "Klassik für Kinder (moderierte Konzerte)",
      "summary": "Moderierte Konzerte, in denen Studierende der Hochschule für Musik Nürnberg Instrumente wie Oboe, Blockflöte, Violine und Schlagzeug vorstellen. Richtet sich an Kinder jeden Alters mit Begleitung; alle Termine im Frühjahr 2027 sind ausverkauft.",
+     "category": "buehne",
      "topics": [
       "konzert",
       "musik"
@@ -261,7 +262,6 @@
      "price": "6 € (ohne VGN)",
      "url": "https://www.theater-mummpitz.de/stuecke/klassik-fuer-kinder-o-a/",
      "sourceUrl": "https://www.theater-mummpitz.de/stuecke/klassik-fuer-kinder-o-a/",
-     "category": "buehne",
      "availability": {
       "status": "ausgebucht",
       "note": "Alle Vorstellungen (24.01., 21.02., 14.03., 25.04.2027) ausverkauft"
@@ -292,7 +292,7 @@
    "inputHash": "86b3748b28b1ecd4b4dfeb9fcc0ed477432f6107f47253d426d882eec6eefac2",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-12-21T08:52:02+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -310,7 +310,7 @@
    "inputHash": "5f2f973b074c67fa34b4b27b998693abb8cd1458ec83501346bb4865e94ff7d3",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "sources": [
     "frankenkids"

@@ -44,6 +44,33 @@ describe("mergeProofUnit (Arch-Review S2, Minor 9)", () => {
     const old = { version: 2 as const, units: { "seite:https://example.org/alt": unit("alt") } };
     expect(mergeProofUnit(old, entry.einheit, neu).units).toEqual({ ...old.units, [entry.einheit]: neu });
   });
+
+  it("Orte beider Seiten, bei gleicher ID die des Beweises; die höchste vergebene Nummer bleibt (Plan 0101, E6)", () => {
+    const place = (id: string, reason: "ausfall" | "kein-treffer") => ({
+      id,
+      name: id,
+      address: "Musterweg 7, 90402 Nürnberg",
+      since: "2026-10-06",
+      reason,
+      lastTry: "2026-10-06",
+    });
+    const old = {
+      version: 2 as const,
+      units: {},
+      places: [place("a", "ausfall"), place("b", "ausfall")],
+      unclearIssued: 3,
+    };
+    const merged = mergeProofUnit(old, entry.einheit, neu, {
+      places: [place("b", "kein-treffer"), place("c", "ausfall")],
+      unclearIssued: 1,
+    });
+    expect(merged.places?.map((p) => [p.id, p.reason])).toEqual([
+      ["a", "ausfall"],
+      ["b", "kein-treffer"],
+      ["c", "ausfall"],
+    ]);
+    expect(merged.unclearIssued).toBe(3);
+  });
 });
 
 describe("budgetStateMessage (Arch-Review S2, Minor 3)", () => {

@@ -1,22 +1,242 @@
 {
  "version": 2,
  "units": {
+  "seite:https://www.evangelische-termine.de/ical?vid=562": {
+   "events": [
+    {
+     "providerId": "ev-emmaus-gartenstadt",
+     "venueId": "ev-emmaus-gartenstadt",
+     "title": "Die Flitzefüchse (Kleinkindergruppe, donnerstags)",
+     "summary": "Gruppe für kleine Kinder mit ersten Erfahrungen im gemeinsamen Spielen und Erleben. Treffen im kleinen Saal des Gemeindezentrums.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "spielgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8150004.html",
+     "sourceUrl": "https://www.evangelische-termine.de/ical?vid=562",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Im Kalender keine Platzangabe"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-14T15:30",
+        "end": "2027-01-14T16:30"
+       },
+       {
+        "start": "2027-01-21T15:30",
+        "end": "2027-01-21T16:30"
+       },
+       {
+        "start": "2027-01-28T15:30",
+        "end": "2027-01-28T16:30"
+       },
+       {
+        "start": "2027-02-04T15:30",
+        "end": "2027-02-04T16:30"
+       },
+       {
+        "start": "2027-02-18T15:30",
+        "end": "2027-02-18T16:30"
+       },
+       {
+        "start": "2027-02-25T15:30",
+        "end": "2027-02-25T16:30"
+       },
+       {
+        "start": "2027-03-04T15:30",
+        "end": "2027-03-04T16:30"
+       },
+       {
+        "start": "2027-03-11T15:30",
+        "end": "2027-03-11T16:30"
+       },
+       {
+        "start": "2027-03-18T15:30",
+        "end": "2027-03-18T16:30"
+       },
+       {
+        "start": "2027-04-08T15:30",
+        "end": "2027-04-08T16:30"
+       },
+       {
+        "start": "2027-04-15T15:30",
+        "end": "2027-04-15T16:30"
+       },
+       {
+        "start": "2027-04-22T15:30",
+        "end": "2027-04-22T16:30"
+       },
+       {
+        "start": "2027-04-29T15:30",
+        "end": "2027-04-29T16:30"
+       },
+       {
+        "start": "2027-05-06T15:30",
+        "end": "2027-05-06T16:30"
+       },
+       {
+        "start": "2027-05-13T15:30",
+        "end": "2027-05-13T16:30"
+       },
+       {
+        "start": "2027-06-03T15:30",
+        "end": "2027-06-03T16:30"
+       },
+       {
+        "start": "2027-06-10T15:30",
+        "end": "2027-06-10T16:30"
+       },
+       {
+        "start": "2027-06-17T15:30",
+        "end": "2027-06-17T16:30"
+       },
+       {
+        "start": "2027-06-24T15:30",
+        "end": "2027-06-24T16:30"
+       },
+       {
+        "start": "2027-07-01T15:30",
+        "end": "2027-07-01T16:30"
+       }
+      ]
+     }
+    }
+   ],
+   "inputHash": "feb1baa5209ca462cb7d4a60e0354a8d864dfdf2854ab0097b2b443798e23f6c",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
+   "changedAt": "2026-12-31T09:33:27+01:00",
+   "read": {
+    "whole": "2026-12-31T09:33:27+01:00",
+    "until": "2027-12-31",
+    "excerpt": "3d6984657222c75e",
+    "lines": "U0GFAmc6o24bdKKoLbnL7ezXt8j5sMjpCOio0WHgGSBY40w-GYe3BNBhP-bG4v-EDMv7P2JVizi2cDVR9dTQeoQRKGeCTuJ8oLQNsSpdnXmd-ctXYBoPnXrdQKCG_EMimBihBmzECUZWvhD7UY4qsHU2Ed3C06KI-lbzFLUap1jWMPAf0_GmJgO6pMfdOnsF5buOJUB4w9vNUSt9Mok3Qchm-c4AtZionGQ5m7Whzqv-WO6YW_m7V02P8gKuB8vAKQmscMCkBpRbPckgO0_cZgfRmM6-tSRHM1M7yz568Rbn2siZMoVfHciYUDU4uu6m-ivC1c0_KYZnaZAFkDbJFBdSW_ZYcPPugxAnYzGttwSJJjXxN63zncxX0_5dxdJGiBzRhuHK-m6cUNqxQ5DYvUp1UkY5DVndRAy7T8GqSfUq5kesm3eg5Ejis_Z6Z0gU-ftsMa5xFMSk7HH4PgZkxvg-vB7ERCJHq3qILJs8fb3NR9dZRMIYb-2sEPL3qYQMF8217eZeyh5Ly6xzyKK6m0BcE0ZoCl4pfFTVX-HNELcQpWG3NdVIjUuURFZO0bYzylln3-uhYewUA6ZOh8biMvDi7S5-r4EyXyA7G2PAtF-iIj5CR0d5sPD8Wg9ofglsDfW-ithjSn5l06Z6zyREifcf61dSi7Tf2AQ6fXaZykDSPE_jf1U6om45E8gH2BJnTT25_5ynMgEXgK2VN4FQNANhWxOJ5FFpDXtMT0XwNEqAHBUGyEb-5p0Cyqmc2-C72xnwdFxYdyO6lAwFVNXNDYUD8nLLI3fHpkXbGFATQjgD-E6ueypB9uZDyr_cenJPQPLcUi6CjbT81xEe4sFZW5G8t-HRYDgnSlvCCSNjUHtRTagmxGIoXw6ptadv37vHw6iYslzFv_KFYjMA0Fk-t0ZcSZGehiEr-3OtjeBY9hPyETsij1qkMkwQ1itdxQm0GiKmjuvtRMoaHOvviBianI_6M4Pt6ru0gFosYIB8N1XrapYb6QKxMKAQLihRpq9M4D-pvQsGYVcNsJraegrutV7vnsdiZYXoZbSAdM6iBVwjLmjOl1Yqg3g6ucEL3NIcwEsuz4wneLi-tcYJAqKr0BftLsLyiN_U3Z_iba8lRy8MhsQClIu6kb59juoyHzQfLXOE3EicJZCGuovbQ0FBn6lUmUGhT8TB08cYN1jH0NREeH6hG_95s9zWCdao5m7rtxDl71XPtoEdsEkbZTYU_dmyEQUHOslddyp7fSTU5YvgAfUmFyjUuURFZYsia5dkRlUqL9hU3CtMT0XwEY__71I_a9li",
+    "at": [
+     "164-184"
+    ],
+    "other": {
+     "ab-3": "106-116,217-218",
+     "ohne-kind": "3-13,87-88,123-133",
+     "kein-kinderangebot": "14-86,89-105,117-122,134-163,185-216"
+    }
+   },
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
+  },
+  "seite:https://www.emmaus-nuernberg.de/gemeindeleben/kinder-familien/die-kleinen.html": {
+   "events": [
+    {
+     "providerId": "ev-emmaus-gartenstadt",
+     "venueId": "ev-emmaus-gartenstadt",
+     "title": "Krabbelzwerge (Babys und Krabbelkinder bis 2 Jahre)",
+     "summary": "Offene Gruppe für Mamis mit Babys und Krabbelkindern: Die Eltern tauschen sich aus, die Kleinen spielen und knüpfen erste Freundschaften. Neue Mamis können sich vorab per Mail melden.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "krabbelgruppe",
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.emmaus-nuernberg.de/gemeindeleben/kinder-familien/die-kleinen.html",
+     "sourceUrl": "https://www.emmaus-nuernberg.de/gemeindeleben/kinder-familien/die-kleinen.html",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 24
+     },
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Neue Mamis melden sich vorab per Mail"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "10:00",
+      "end": "11:00",
+      "from": "2026-12-31"
+     }
+    },
+    {
+     "providerId": "ev-emmaus-gartenstadt",
+     "venueId": "ev-emmaus-gartenstadt",
+     "title": "Flitzefüchse (Kleinkinder ab Laufalter bis 5 Jahre)",
+     "summary": "Eltern-Kind-Gruppe für Kleinkinder, die schon laufen können: gemeinsames Singen, Basteln und viel Spielen. Richtet sich an Kinder bis etwa 5 Jahre.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "eltern-kind-gruppe",
+      "spielgruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.emmaus-nuernberg.de/gemeindeleben/kinder-familien/die-kleinen.html",
+     "sourceUrl": "https://www.emmaus-nuernberg.de/gemeindeleben/kinder-familien/die-kleinen.html",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 60
+     },
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Keine Anmeldung angegeben"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "15:30",
+      "end": "16:30",
+      "from": "2026-12-31"
+     }
+    }
+   ],
+   "inputHash": "8f5955b494b3944335a50cda9d177d628b285bd6b7cb228925fb49e5d6748f79",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
+   "changedAt": "2026-12-31T09:33:27+01:00",
+   "read": {
+    "whole": "2026-12-31T09:33:27+01:00",
+    "until": "2027-12-31",
+    "excerpt": "fab76b0b32edacff",
+    "lines": "mQDKvewB7KFTynCg1rsf1eBP3WVDmdP-rCGpXRi6K2xlH0-mt3z9vk3aM8axf_pXDqw3x3usXRi6K2jBKwDdXIb5OEvQKH2QPF8a-ubq63fzyynuHXM36G_TPOhgBe9dizNjuosr5F4chi1kfU3_Emh2f_8TRg7_sklzFTdNJq0y0F1HNeOifTBKQWhdqvb3oAkOavoLDLuUzowhgd82nLifOMMC2pZSrLB_------",
+    "at": [
+     "4-9",
+     "10-14"
+    ],
+    "other": {
+     "vorbei": "16",
+     "kein-kinderangebot": "38"
+    }
+   },
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
+  },
   "kandidaten": {
    "events": [],
-   "inputHash": "06a35917c772122b7d1bee33e513aa27bd596889eaae25ce461ffdd93731abde",
+   "inputHash": "7ce5c085af69554cd6408189c31951a742a952301f256d9d6be705780d1440d3",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-12-11T18:00:37+01:00",
    "emptySince": "2026-12-11T18:00:37+01:00",
    "sources": [],
    "read": {
-    "whole": "2026-12-28T09:08:48+01:00",
-    "excerpt": "6240ea55e9fa17b9",
+    "whole": "2026-12-31T09:33:27+01:00",
+    "until": "2027-12-31",
+    "excerpt": "3d6984657222c75e",
     "lines": "------",
     "at": []
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   }
  }
 }

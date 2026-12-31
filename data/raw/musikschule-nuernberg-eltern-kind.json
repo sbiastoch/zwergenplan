@@ -8,6 +8,7 @@
      "venueId": "musikschule-nuernberg-eltern-kind-musikschulschloesschen",
      "title": "Eltern-Kind-Kurs Mo 15 Uhr (Ziegenstraße)",
      "summary": "Singen, Lauschen, Bewegen und erste Instrumentalspiele zu Geschichten, gemeinsam mit einem Elternteil. Gruppen mit 4–6 Eltern-Kind-Paaren; Anmeldung per Formular per E-Mail. Läuft wöchentlich außer in den bayerischen Schulferien.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen",
@@ -18,7 +19,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.nuernberg.de/internet/musikschule/elementarbereich.html",
      "sourceUrl": "https://www.nuernberg.de/internet/musikschule/elementarbereich.html",
-     "category": "musik",
      "age": {
       "minMonths": 6,
       "maxMonths": 42
@@ -44,6 +44,7 @@
      "venueId": "musikschule-nuernberg-eltern-kind-musikschulschloesschen",
      "title": "Eltern-Kind-Kurs Mo 16 Uhr (Ziegenstraße)",
      "summary": "Singen, Lauschen, Bewegen und erste Instrumentalspiele zu Geschichten, gemeinsam mit einem Elternteil. Gruppen mit 4–6 Eltern-Kind-Paaren; Anmeldung per Formular per E-Mail. Läuft wöchentlich außer in den bayerischen Schulferien.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen",
@@ -54,7 +55,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.nuernberg.de/internet/musikschule/elementarbereich.html",
      "sourceUrl": "https://www.nuernberg.de/internet/musikschule/elementarbereich.html",
-     "category": "musik",
      "age": {
       "minMonths": 6,
       "maxMonths": 42
@@ -80,6 +80,7 @@
      "venueId": "musikschule-nuernberg-eltern-kind",
      "title": "Eltern-Kind-Kurs Di 15.45 Uhr (Auf AEG)",
      "summary": "Singen, Lauschen, Bewegen und erste Instrumentalspiele zu Geschichten, gemeinsam mit einem Elternteil. Gruppen mit 4–6 Eltern-Kind-Paaren; Anmeldung per Formular per E-Mail. Läuft wöchentlich außer in den bayerischen Schulferien.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen",
@@ -90,7 +91,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.nuernberg.de/internet/musikschule/elementarbereich.html",
      "sourceUrl": "https://www.nuernberg.de/internet/musikschule/elementarbereich.html",
-     "category": "musik",
      "age": {
       "minMonths": 6,
       "maxMonths": 42
@@ -116,6 +116,7 @@
      "venueId": "musikschule-nuernberg-eltern-kind",
      "title": "Eltern-Kind-Kurs Di 16.45 Uhr (Auf AEG)",
      "summary": "Singen, Lauschen, Bewegen und erste Instrumentalspiele zu Geschichten, gemeinsam mit einem Elternteil. Gruppen mit 4–6 Eltern-Kind-Paaren; Anmeldung per Formular per E-Mail. Läuft wöchentlich außer in den bayerischen Schulferien.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen",
@@ -126,7 +127,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.nuernberg.de/internet/musikschule/elementarbereich.html",
      "sourceUrl": "https://www.nuernberg.de/internet/musikschule/elementarbereich.html",
-     "category": "musik",
      "age": {
       "minMonths": 6,
       "maxMonths": 42
@@ -152,6 +152,7 @@
      "venueId": "musikschule-nuernberg-eltern-kind-ludwig-uhland-grundschule",
      "title": "Eltern-Kind-Kurs Di 14.15 Uhr (Ludwig-Uhland-Grundschule)",
      "summary": "Singen, Lauschen, Bewegen und erste Instrumentalspiele zu Geschichten, gemeinsam mit einem Elternteil. Stattfinden an der Ludwig-Uhland-Grundschule; Gruppen mit 4–6 Eltern-Kind-Paaren. Anmeldung per Formular per E-Mail; läuft wöchentlich außer in den bayerischen Schulferien.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen",
@@ -162,7 +163,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.nuernberg.de/internet/musikschule/elementarbereich.html",
      "sourceUrl": "https://www.nuernberg.de/internet/musikschule/elementarbereich.html",
-     "category": "musik",
      "age": {
       "minMonths": 6,
       "maxMonths": 42
@@ -187,7 +187,7 @@
    "inputHash": "a0adef8422beadcccefc20116297e5e67f88a34fd63d7660a5feac1410ec6366",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-12-28T14:14:22+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",

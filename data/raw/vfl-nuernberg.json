@@ -8,6 +8,7 @@
      "venueId": "vfl-nuernberg",
      "title": "Mutter-Kind-Turnen, montags 15:30–16:30",
      "summary": "Wöchentliche Turnstunde für Kleinkinder mit Mutter oder Vater in der VfL-Sporthalle. Kein Aufnahmestopp vermerkt; die Angabe „neuer Kurs ab Januar 2024“ ist veraltet, deshalb vorab über die Kontaktseite anfragen.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -17,7 +18,6 @@
      "cost": "kostenpflichtig",
      "url": "https://vfl-nuernberg.de/turnen/trainingszeiten/",
      "sourceUrl": "https://vfl-nuernberg.de/turnen/trainingszeiten/",
-     "category": "bewegung",
      "age": {
       "minMonths": 12,
       "maxMonths": 36
@@ -40,7 +40,7 @@
    "inputHash": "e7804995b2b439e9a71c1b60dcffcae1918b9768fbfb36b2a85afd602fd256a4",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",

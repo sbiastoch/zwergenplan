@@ -8,6 +8,7 @@
      "venueId": "baeder-duesseldorf",
      "title": "Babyschwimmen Di 10:30–12:00 – Freizeitbad Düsselstrand",
      "summary": "Offener Babyschwimmkurs für Babys von 3 bis 12 Monaten mit einem Elternteil. Einzelne Einheiten lassen sich aussetzen. Anmeldung nur vor Ort an der Schwimmbadkasse vor Kursbeginn. Entfällt in den Ferien und an Feiertagen.",
+     "category": "wasser",
      "topics": [
       "babyschwimmen"
      ],
@@ -17,7 +18,6 @@
      "price": "11,40 € je Kurseinheit; 10er Tarif 107,60 €",
      "url": "https://www.baeder-duesseldorf.de/kurse/schwimmkurse-fuer-kinder/babyschwimmen-ab-3-monaten/",
      "sourceUrl": "https://www.baeder-duesseldorf.de/kurse/schwimmkurse-fuer-kinder/babyschwimmen-ab-3-monaten/",
-     "category": "wasser",
      "age": {
       "minMonths": 3,
       "maxMonths": 12
@@ -45,6 +45,7 @@
      "venueId": "baeder-duesseldorf",
      "title": "Babyschwimmen Do 10:30–12:00 – Freizeitbad Düsselstrand",
      "summary": "Offener Babyschwimmkurs für Babys von 3 bis 12 Monaten mit einem Elternteil. Einzelne Einheiten lassen sich aussetzen. Anmeldung nur vor Ort an der Schwimmbadkasse vor Kursbeginn. Entfällt in den Ferien und an Feiertagen.",
+     "category": "wasser",
      "topics": [
       "babyschwimmen"
      ],
@@ -54,7 +55,6 @@
      "price": "11,40 € je Kurseinheit; 10er Tarif 107,60 €",
      "url": "https://www.baeder-duesseldorf.de/kurse/schwimmkurse-fuer-kinder/babyschwimmen-ab-3-monaten/",
      "sourceUrl": "https://www.baeder-duesseldorf.de/kurse/schwimmkurse-fuer-kinder/babyschwimmen-ab-3-monaten/",
-     "category": "wasser",
      "age": {
       "minMonths": 3,
       "maxMonths": 12
@@ -85,6 +85,7 @@
      "venueId": "baeder-duesseldorf",
      "title": "Babyschwimmen So 09:00–10:30 – Freizeitbad Düsselstrand",
      "summary": "Offener Babyschwimmkurs für Babys von 3 bis 12 Monaten mit einem Elternteil. Einzelne Einheiten lassen sich aussetzen. Anmeldung nur vor Ort an der Schwimmbadkasse vor Kursbeginn. Entfällt in den Ferien und an Feiertagen.",
+     "category": "wasser",
      "topics": [
       "babyschwimmen"
      ],
@@ -94,7 +95,6 @@
      "price": "11,40 € je Kurseinheit; 10er Tarif 107,60 €",
      "url": "https://www.baeder-duesseldorf.de/kurse/schwimmkurse-fuer-kinder/babyschwimmen-ab-3-monaten/",
      "sourceUrl": "https://www.baeder-duesseldorf.de/kurse/schwimmkurse-fuer-kinder/babyschwimmen-ab-3-monaten/",
-     "category": "wasser",
      "age": {
       "minMonths": 3,
       "maxMonths": 12
@@ -122,6 +122,7 @@
      "venueId": "baeder-duesseldorf-rheinblick-741",
      "title": "Babyschwimmen Mi 10:00–11:30 – Rheinblick 741",
      "summary": "Offener Babyschwimmkurs für Babys von 3 bis 12 Monaten mit einem Elternteil. Einzelne Einheiten lassen sich aussetzen. Anmeldung nur vor Ort an der Schwimmbadkasse vor Kursbeginn. Findet an Feiertagen nicht statt.",
+     "category": "wasser",
      "topics": [
       "babyschwimmen"
      ],
@@ -131,7 +132,6 @@
      "price": "11,40 € je Kurseinheit; 10er Tarif 107,60 €",
      "url": "https://www.baeder-duesseldorf.de/kurse/schwimmkurse-fuer-kinder/babyschwimmen-ab-3-monaten/",
      "sourceUrl": "https://www.baeder-duesseldorf.de/kurse/schwimmkurse-fuer-kinder/babyschwimmen-ab-3-monaten/",
-     "category": "wasser",
      "age": {
       "minMonths": 3,
       "maxMonths": 12
@@ -155,6 +155,7 @@
      "venueId": "baeder-duesseldorf-niederheid",
      "title": "Babyschwimmen So 11:30–13:00 – Familienbad Niederheid",
      "summary": "Offener Babyschwimmkurs für Babys von 3 bis 12 Monaten mit einem Elternteil. Einzelne Einheiten lassen sich aussetzen. Anmeldung nur vor Ort an der Schwimmbadkasse vor Kursbeginn.",
+     "category": "wasser",
      "topics": [
       "babyschwimmen"
      ],
@@ -164,7 +165,6 @@
      "price": "11,40 € je Kurseinheit; 10er Tarif 107,60 €",
      "url": "https://www.baeder-duesseldorf.de/kurse/schwimmkurse-fuer-kinder/babyschwimmen-ab-3-monaten/",
      "sourceUrl": "https://www.baeder-duesseldorf.de/kurse/schwimmkurse-fuer-kinder/babyschwimmen-ab-3-monaten/",
-     "category": "wasser",
      "age": {
       "minMonths": 3,
       "maxMonths": 12
@@ -188,6 +188,7 @@
      "venueId": "baeder-duesseldorf-allwetterbad-flingern",
      "title": "Babyschwimmen Mi 12:30–13:15 – Allwetterbad Flingern",
      "summary": "Offener Babyschwimmkurs für Babys von 3 bis 12 Monaten mit einem Elternteil. Einzelne Einheiten lassen sich aussetzen. Anmeldung nur vor Ort an der Schwimmbadkasse vor Kursbeginn. Findet an Feiertagen nicht statt.",
+     "category": "wasser",
      "topics": [
       "babyschwimmen"
      ],
@@ -197,7 +198,6 @@
      "price": "11,40 € je Kurseinheit; 10er Tarif 107,60 €",
      "url": "https://www.baeder-duesseldorf.de/kurse/schwimmkurse-fuer-kinder/babyschwimmen-ab-3-monaten/",
      "sourceUrl": "https://www.baeder-duesseldorf.de/kurse/schwimmkurse-fuer-kinder/babyschwimmen-ab-3-monaten/",
-     "category": "wasser",
      "age": {
       "minMonths": 3,
       "maxMonths": 12
@@ -221,6 +221,7 @@
      "venueId": "baeder-duesseldorf-badehaus-benrath",
      "title": "Babyschwimmen Do 08:30–10:00 – Badehaus Benrath",
      "summary": "Offener Babyschwimmkurs für Babys von 3 bis 12 Monaten mit einem Elternteil. Einzelne Einheiten lassen sich aussetzen. Anmeldung nur vor Ort an der Schwimmbadkasse vor Kursbeginn.",
+     "category": "wasser",
      "topics": [
       "babyschwimmen"
      ],
@@ -230,7 +231,6 @@
      "price": "11,40 € je Kurseinheit; 10er Tarif 107,60 €",
      "url": "https://www.baeder-duesseldorf.de/kurse/schwimmkurse-fuer-kinder/babyschwimmen-ab-3-monaten/",
      "sourceUrl": "https://www.baeder-duesseldorf.de/kurse/schwimmkurse-fuer-kinder/babyschwimmen-ab-3-monaten/",
-     "category": "wasser",
      "age": {
       "minMonths": 3,
       "maxMonths": 12
@@ -253,7 +253,7 @@
    "inputHash": "bad5604cde710cb3b92f195fa8c0d8bc30a9eb9cb43c9c2379b42b201251caf6",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:47:04+01:00",
+   "checkedAt": "2026-12-31T09:55:34+01:00",
    "changedAt": "2026-12-28T23:04:11+01:00",
    "read": {
     "whole": "2026-12-28T23:04:11+01:00",

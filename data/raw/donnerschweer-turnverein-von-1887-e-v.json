@@ -8,6 +8,7 @@
      "venueId": "donnerschweer-turnverein-von-1887-e-v",
      "title": "Eltern-Kind-Turnen, dienstags 16:00",
      "summary": "Gemeinsames Turnen und Bewegungsspiele für Eltern mit ihren kleinen Kindern in der Halle der Grundschule Donnerschwee. Alter und Anmeldung stehen auf der Seite nicht.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -17,7 +18,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.donnerschweer-tv.de/sportangebote/sportangebot-halle-donnerschwee/",
      "sourceUrl": "https://www.donnerschweer-tv.de/sportangebote/sportangebot-halle-donnerschwee/",
-     "category": "bewegung",
      "availability": {
       "status": "unbekannt",
       "note": "Keine Platzangabe auf der Seite"
@@ -36,7 +36,7 @@
    "inputHash": "d828ccc69d1cc8648bb6e3dda38f482eafe65552fd394ae767324c48778babac",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T10:21:04+01:00",
+   "checkedAt": "2026-12-31T10:19:13+01:00",
    "changedAt": "2026-12-29T21:25:58+01:00",
    "read": {
     "whole": "2026-12-29T21:25:58+01:00",
@@ -60,6 +60,7 @@
      "venueId": "donnerschweer-turnverein-von-1887-e-v-rennplatzstrasse-182",
      "title": "Eltern-Kind-Turnen Ohmstede (donnerstags)",
      "summary": "Gemeinsames Turnen für Eltern und Kinder in der Halle der Grundschule Ohmstede, jeden Donnerstag. Alter und Anmeldung stehen auf der Seite nicht.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -69,7 +70,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.donnerschweer-tv.de/sportangebote/sportangebot-halle-ohmstede/",
      "sourceUrl": "https://www.donnerschweer-tv.de/sportangebote/sportangebot-halle-ohmstede/",
-     "category": "bewegung",
      "availability": {
       "status": "unbekannt",
       "note": "keine Angabe auf der Seite"
@@ -88,7 +88,7 @@
    "inputHash": "e1156ba6f8e45ce27cb1a48e54f170fb20e9c781ad2c35826bd1ec2447d3b37b",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T10:21:04+01:00",
+   "checkedAt": "2026-12-31T10:19:13+01:00",
    "changedAt": "2026-12-29T21:25:58+01:00",
    "read": {
     "whole": "2026-12-29T21:25:58+01:00",

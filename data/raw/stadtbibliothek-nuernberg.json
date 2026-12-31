@@ -6,7 +6,7 @@
    "inputHash": "68a63dd302fd50c056c704c178c24ae456dede42d5e1b79cac152863df715e2f",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "emptySince": "2026-12-18T08:09:44+01:00",
    "read": {
@@ -31,6 +31,7 @@
      "venueId": "stadtbibliothek-nuernberg-stadtbibliothek-langwasser",
      "title": "Bücherzwerge (12–36 Monate), Stadtbibliothek Langwasser",
      "summary": "Einmal im Monat donnerstags 10–11 Uhr in der Bibliothek Langwasser: Fingerspiele, Lieder, Reime und Vorlesen gemeinsam mit einer Begleitperson, dazu Bilderbuchtipps für Eltern. Anmeldung erforderlich, telefonisch oder per E-Mail bei der Zweigstelle.",
+     "category": "buehne",
      "topics": [
       "vorlesen",
       "singen"
@@ -40,7 +41,6 @@
      "cost": "kostenlos",
      "url": "https://www.nuernberg.de/internet/stadtportal/veranstaltung.html?vid=438811",
      "sourceUrl": "https://www.nuernberg.de/internet/stadtportal/veranstaltung.html?vid=438811",
-     "category": "buehne",
      "age": {
       "minMonths": 12,
       "maxMonths": 36
@@ -92,7 +92,7 @@
    "inputHash": "f1c1efe56a4f10a7e7e967bb4c3d1cd754c78d679be6890c27af9e451d8599d5",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T09:33:27+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "sources": [
     "stadt-vk"
