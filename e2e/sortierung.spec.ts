@@ -342,7 +342,7 @@ test.describe("Nächstgelegen (E7)", () => {
   }) => {
     const tables: string[] = [];
     page.on("request", (r) => {
-      if (/\/data\/(wegzeit|linien)\.json/.test(r.url())) tables.push(r.url());
+      if (/\/data\/(wegzeit|linien|auto)\.json/.test(r.url())) tables.push(r.url());
     });
     await ready(page);
     await sortButton(page).click();

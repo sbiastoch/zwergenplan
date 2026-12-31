@@ -41,7 +41,7 @@ interface Target {
 }
 
 /** Dateien der Wegzeit (Plan 0009, Plan 0012): Sie laden nur auf Anlass, deshalb kein Precache, nur Laufzeit-Cache */
-const TRANSIT_FILES = /^data\/(?:[a-z]+\/)?(?:wegzeit|linien)\.json$/;
+const TRANSIT_FILES = /^data\/(?:[a-z]+\/)?(?:wegzeit|linien|auto)\.json$/;
 /** je Netz eine (Plan 0078, E4) */
 const SITE_FILE = /^data\/(?:[a-z]+\/)?angebote\.json$/;
 /** hieß bis Plan 0089 so; nur noch für alte App-Stände, dieser Service Worker hält sie nicht vor (ADR 0058) */

@@ -1,10 +1,12 @@
 /**
- * Route in Google Maps (Plan 0019, E1–E3, E7): Link mit der Adresse des Orts als Ziel, im Modus Bus & Bahn. Ohne
+ * Route in Google Maps (Plan 0019, E1–E3, E7): Link mit der Adresse des Orts als Ziel, mit Bus & Bahn oder Auto. Ohne
  * `origin`: Maps nimmt den Standort des Geräts, der Startpunkt des Zwergenplans verlässt das Gerät nie. Nicht zu
  * verwechseln mit `route.ts` (URL-Route der App).
  */
+import type { Reach } from "./reach.ts";
 // Laufzeit-Import aus site-data.ts: Das Modul importiert kein Zod, der Rest fällt per Tree-Shaking weg (E2, Review N6).
 import { MIN_ADDRESS } from "./site-data.ts";
+import type { TravelMode } from "./transit-types.ts";
 
 const MAPS_DIR = "https://www.google.com/maps/dir/";
 /** Teil mit PLZ und Ort: „90402 Nürnberg“ */
@@ -36,8 +38,21 @@ export function mapsDestination(address: string): string {
   return postcode > 0 && street >= 0 ? `${parts[street]}, ${parts[postcode]}` : clean;
 }
 
-/** `https://www.google.com/maps/dir/?api=1&destination=…&travelmode=transit` (E1) */
-export function mapsDirectionsUrl(address: string): string {
-  const query = new URLSearchParams({ api: "1", destination: mapsDestination(address), travelmode: "transit" });
+/** Verkehrsmittel eines Links: Google Maps kennt je Link nur eines */
+export type RouteMode = "oepnv" | "auto";
+
+/**
+ * Verkehrsmittel eines einzelnen Routen-Links (Plan 0096, E14): das gewählte, bei „Beides“ das schnellere. Ohne bekannte
+ * Zeit Bus & Bahn.
+ */
+export function routeMode(travel: TravelMode, reach: Reach | undefined): RouteMode {
+  if (travel !== "beides") return travel;
+  return reach?.kind === "beides" && reach.auto.minutes < reach.oepnv.minutes ? "auto" : "oepnv";
+}
+
+/** `https://www.google.com/maps/dir/?api=1&destination=…&travelmode=transit` bzw. `driving` (E1; Plan 0096, E14) */
+export function mapsDirectionsUrl(address: string, mode: RouteMode): string {
+  const travelmode = mode === "auto" ? "driving" : "transit";
+  const query = new URLSearchParams({ api: "1", destination: mapsDestination(address), travelmode });
   return `${MAPS_DIR}?${query.toString()}`;
 }

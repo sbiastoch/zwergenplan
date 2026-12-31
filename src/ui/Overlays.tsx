@@ -5,6 +5,7 @@
 import { type RefObject, useState } from "react";
 import type { ThemeChoice } from "../data/preferences.ts";
 import type { FilterState } from "../domain/filter.ts";
+import type { Origin } from "../domain/reach.ts";
 import type { SavedFilter } from "../domain/saved.ts";
 import { offerSharePath, providerSharePath, shareNetwork } from "../domain/share.ts";
 import type { SiteOffer } from "../domain/site-data.ts";
@@ -187,6 +188,7 @@ export function Overlays(props: OverlaysProps) {
             origin={origin}
             reach={ctx.reachOf(detailOffer)}
             reachPending={ctx.reachPending}
+            travel={ctx.travel}
             stage={ctx.stageOf(detailOffer.id)}
             onCycle={onCycle}
             onHold={onHold}
@@ -205,7 +207,8 @@ export function Overlays(props: OverlaysProps) {
           onReset={props.resetFilters}
           age={props.filterAge}
           resultCount={props.resultCount}
-          mode={transit.mode}
+          transit={transit}
+          origin={origin}
           limitAction={props.limitAction}
           today={today}
           onClose={() => setSheet(null)}
@@ -221,6 +224,7 @@ export function Overlays(props: OverlaysProps) {
         <SavedFilterContent
           sheet={props.savedFilter}
           transit={transit}
+          origin={origin}
           limitAction={props.limitAction}
           today={today}
           onClose={() => setSheet(null)}
@@ -241,8 +245,7 @@ export function Overlays(props: OverlaysProps) {
           onTheme={theme.setChoice}
           today={today}
           origin={originApi}
-          reachMode={transit.mode}
-          transitSource={transit.source}
+          transit={transit}
           focusOrigin={sheet === "origin"}
           onIntro={props.onIntro}
           onClose={() => setSheet(null)}
@@ -268,12 +271,14 @@ export function Overlays(props: OverlaysProps) {
 function SavedFilterContent({
   sheet,
   transit,
+  origin,
   limitAction,
   today,
   onClose,
 }: {
   sheet: SavedFilterSheet;
   transit: TransitApi;
+  origin: Origin | undefined;
   limitAction: LimitActionFor;
   today: string;
   onClose: () => void;
@@ -292,7 +297,8 @@ function SavedFilterContent({
       onReset={sheet.onReset}
       age={undefined}
       resultCount={sheet.resultCount}
-      mode={transit.mode}
+      transit={transit}
+      origin={origin}
       limitAction={limitAction}
       today={today}
       onClose={onClose}

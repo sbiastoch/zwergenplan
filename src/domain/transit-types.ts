@@ -16,12 +16,15 @@ export interface TransitSource {
   validFrom: string;
   validTo: string;
   /**
-   * Erklärung des Modells für den Quellenhinweis (Plan 0012, E10). Steht nie in den Dateien, erst `decodeTransitTable`
-   * setzt ihn aus den Konstanten der Rechnung. So liegt der Text im Lazy-Chunk statt im Start-JS (Arch-Review 0012,
-   * Befund 2).
+   * Erklärung des Modells für den Quellenhinweis, je Verkehrsmittel (Plan 0012, E10; Plan 0096, E15). Steht nie in den
+   * Dateien, erst `decodeTransitTable` setzt sie aus den Konstanten der Rechnung. So liegen die Texte im Lazy-Chunk
+   * statt im Start-JS (Arch-Review 0012, Befund 2).
    */
-  rule?: string;
+  rules?: Record<TravelMode, string>;
 }
+
+/** Womit man unterwegs ist (Plan 0096, E7); „beides“ zeigt beide Zeiten nebeneinander */
+export type TravelMode = "oepnv" | "auto" | "beides";
 
 /**
  * `public/data/wegzeit.json`: Build-Artefakt wie `angebote.json`, ohne Zod im Client. Entsteht nur durch
@@ -62,6 +65,17 @@ export interface TransitLinesFile {
   first: string;
   /** dasselbe für die zweite Linie (nach dem Umstieg), 0 = keine (Direktverbindung oder keine Linien) */
   second: string;
+}
+
+/** `public/data/auto.json` (Plan 0096, E5): Fahrzeit mit dem Auto je Zelle der Wegzeit-Tabelle, ohne Parken */
+export interface DriveTableFile {
+  version: 1;
+  /** `id` der passenden `wegzeit.json`: deren Zeilen und Spalten gelten auch hier */
+  table: string;
+  /** Namensnennung der Straßen (OpenStreetMap, ODbL) */
+  source: { attribution: string; title: string; url: string; license: string; licenseUrl: string; modified: string };
+  /** Base64 eines `Uint8Array(Zeilen × Spalten)`, zeilenweise wie in `wegzeit.json`: Minuten 0–120, 255 = keine Angabe */
+  minutes: string;
 }
 
 /** Dekodierte Tabelle (`decodeTransitTable`). */
@@ -107,6 +121,21 @@ export interface TransitReach {
   transfer?: true;
   /** Andere Wege, höchstens zwei, aufsteigend nach Minuten; fehlt ohne andere Wege, nie leer (Plan 0019, E4) */
   others?: readonly TransitOther[];
+}
+
+/** Wegzeit mit dem Auto samt Parken oder zu Fuß, wenn das nicht länger dauert (Plan 0096, E6) */
+export interface DriveReach {
+  kind: "auto";
+  minutes: number;
+  byFoot: boolean;
+}
+
+/** Beide Zeiten nebeneinander (Plan 0096, E7); `minutes` ist die kürzere, sie zählt für Filter und Sortierung */
+export interface BothReach {
+  kind: "beides";
+  minutes: number;
+  oepnv: TransitReach;
+  auto: DriveReach;
 }
 
 /** Linien einer Verbindung, die zweite nach dem Umstieg */

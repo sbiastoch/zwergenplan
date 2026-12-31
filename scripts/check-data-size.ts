@@ -16,10 +16,12 @@ const networks = NETWORK_IDS.filter(
   (n) => n !== "vgn" && existsSync(new URL(`../dist/data/${siteDataPath(n, "angebote.json")}`, import.meta.url)),
 );
 const issues = networks.flatMap((n) =>
-  (["angebote.json", "site.json", "anbieter.json", "wegzeit.json", "linien.json"] as const).flatMap((name) => {
-    const path = `dist/data/${siteDataPath(n, name)}`;
-    return overLimit(path, gzipSync(read(path)).length, limitOf(limits, `dist/data/${name}`));
-  }),
+  (["angebote.json", "site.json", "anbieter.json", "wegzeit.json", "linien.json", "auto.json"] as const).flatMap(
+    (name) => {
+      const path = `dist/data/${siteDataPath(n, name)}`;
+      return overLimit(path, gzipSync(read(path)).length, limitOf(limits, `dist/data/${name}`));
+    },
+  ),
 );
 if (issues.length > 0) {
   console.error(`✗ Datenbudget:\n  ${issues.join("\n  ")}`);

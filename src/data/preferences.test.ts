@@ -7,10 +7,12 @@ import {
   loadOriginPoint,
   loadSavedProviders,
   loadTentative,
+  loadTravel,
   saveOnboardingDone,
   saveOrigin,
   saveSavedProviders,
   saveTentative,
+  saveTravel,
   storageUsable,
 } from "./preferences.ts";
 
@@ -169,6 +171,36 @@ describe("Altlast Such-Abos (Plan 0054, Nachtrag A)", () => {
     };
     vi.stubGlobal("localStorage", { getItem: fail, setItem: fail, removeItem: fail });
     expect(() => forgetSearchAbos()).not.toThrow();
+  });
+});
+
+describe("Verkehrsmittel (Plan 0096, E9)", () => {
+  const TRAVEL_KEY = "zwergenplan.unterwegs";
+  let storage: ReturnType<typeof fakeStorage>;
+
+  beforeEach(() => {
+    storage = fakeStorage();
+    vi.stubGlobal("localStorage", storage);
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("ohne Eintrag oder mit unbekanntem Wert Bus & Bahn", () => {
+    expect(loadTravel()).toBe("oepnv");
+    storage.data.set(TRAVEL_KEY, "fahrrad");
+    expect(loadTravel()).toBe("oepnv");
+  });
+
+  it("merkt sich Auto und Beides, Bus & Bahn löscht den Eintrag", () => {
+    saveTravel("auto");
+    expect(storage.data.get(TRAVEL_KEY)).toBe("auto");
+    expect(loadTravel()).toBe("auto");
+    saveTravel("beides");
+    expect(loadTravel()).toBe("beides");
+    saveTravel("oepnv");
+    expect(storage.data.has(TRAVEL_KEY)).toBe(false);
   });
 });
 

@@ -6,6 +6,7 @@
 import { type ComponentType, useCallback, useEffect, useMemo, useState } from "react";
 import { originKey } from "../../domain/camera.ts";
 import type { Bounds } from "../../domain/map-view.ts";
+import { routeMode } from "../../domain/maps-link.ts";
 import {
   mapUpcoming,
   providerCamera,
@@ -144,6 +145,7 @@ export function ProviderMapScreen(props: ProviderMapScreenProps) {
         {place && (
           <ProviderPlaceSheet
             place={place}
+            mode={routeMode(props.transit.travel, props.transit.reach?.(place))}
             saved={props.saved}
             bellBusy={props.bellBusy}
             onToggleSaved={props.onToggleSaved}

@@ -23,6 +23,8 @@ Private, mobile-first Seite mit Angeboten für Kinder unter 3 Jahren in Düsseld
   - Die Nennung bedeutet keine Unterstützung durch DELFI oder gtfs.de.
 - **Fahrplan Potsdam**: dieselbe Quelle, derselbe Titel und dieselbe Lizenz wie bei Oldenburg (DELFI e.V., aufbereitet von gtfs.de, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de)).
   - **Abgewandelt:** Auszug für einen Dienstagvormittag (`data/netze/potsdam/fahrplan.json`, erzeugt mit `pnpm pipeline oepnv --netz potsdam`), mit eigenen Halt-IDs (ADR 0055). Maßgeblich für Titel und Stand ist das Feld `source` darin.
+- **Straßen für die Wegzeit mit dem Auto:** © OpenStreetMap-Mitwirkende, https://www.openstreetmap.org/copyright. Lizenz: [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) (https://opendatacommons.org/licenses/odbl/1-0/).
+  - **Abgewandelt:** Auszug je Netz (`data/oepnv/strassen.json`, `data/netze/<netz>/strassen.json`, erzeugt mit `pnpm pipeline strassen`), zu Kreuzungen zusammengezogen, und daraus geschätzte Fahrzeiten (`data/auto.json` auf der Website, entsteht bei jedem Build). Beide stehen unter der ODbL 1.0 (ADR 0061). Maßgeblich für den Stand ist das Feld `source` im Auszug.
 
 ## Als App installieren
 

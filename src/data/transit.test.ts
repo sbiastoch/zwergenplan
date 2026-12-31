@@ -1,24 +1,27 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { loadTransit, TRANSIT_TIMEOUT_MS, type TransitEnv } from "./transit.ts";
+import { loadTransit, TRANSIT_TIMEOUT_MS, type TransitEnv, type TransitLoad } from "./transit.ts";
 
 const FILE = { version: 2, id: "0badc0de", places: [], lat: [], lon: [], minutes: "" };
 const LINES = { version: 1, table: "0badc0de", lines: [], first: "", second: "" };
 const URL = `${import.meta.env.BASE_URL}data/wegzeit.json`;
 const LINES_URL = `${import.meta.env.BASE_URL}data/linien.json`;
+const DRIVE = { version: 1, table: "0badc0de", minutes: "" };
+const DRIVE_URL = `${import.meta.env.BASE_URL}data/auto.json`;
 const LOGIC = { name: "Rechenlogik" };
 const logicOk = async () => LOGIC;
 const never = <T>() => new Promise<T>(() => {});
 
-/** Antwortet je URL: Tabelle oder Linien */
-const okFetch = async (url: string) => new Response(JSON.stringify(url === URL ? FILE : LINES), { status: 200 });
+/** Antwortet je URL: Tabelle, Linien oder Autozeiten */
+const FILES: Record<string, unknown> = { [URL]: FILE, [LINES_URL]: LINES, [DRIVE_URL]: DRIVE };
+const okFetch = async (url: string) => new Response(JSON.stringify(FILES[url]), { status: 200 });
 
 function env(fields: Partial<TransitEnv> = {}): TransitEnv {
   return { fetch: vi.fn(okFetch), timeoutMs: 50, ...fields };
 }
 
-/** Ergebnis ohne das Versprechen der Linien (für `toEqual`) */
-const core = async <L>(p: Promise<{ logic: L | undefined; file: unknown; chunk: string; lines: Promise<unknown> }>) => {
-  const { lines: _lines, ...rest } = await p;
+/** Ergebnis ohne die Versprechen der Linien und Autozeiten (für `toEqual`) */
+const core = async <L>(p: Promise<TransitLoad<L>>) => {
+  const { lines: _lines, drive: _drive, ...rest } = await p;
   return rest;
 };
 
@@ -43,7 +46,14 @@ describe("loadTransit: Tabelle und Rechenlogik (Plan 0009, E9)", () => {
     expect(await core(Promise.resolve(result))).toEqual({ logic: LOGIC, file: FILE, chunk: "ok" });
     expect(e.fetch).toHaveBeenCalledWith(URL, { signal: expect.any(AbortSignal), cache: "default" });
     expect(await result.lines).toEqual(LINES);
-    expect(e.fetch).toHaveBeenCalledTimes(2);
+    // Autozeiten immer dazu, so verrät kein Request das gewählte Verkehrsmittel (Plan 0096, E8)
+    expect(await result.drive).toEqual(DRIVE);
+    expect(e.fetch).toHaveBeenCalledWith(DRIVE_URL, {
+      signal: expect.any(AbortSignal),
+      cache: "default",
+      priority: "low",
+    });
+    expect(e.fetch).toHaveBeenCalledTimes(3);
   });
 
   it("„Nochmal laden“ umgeht den HTTP-Cache: sonst käme dieselbe veraltete Datei (Arch-Review 0009, Befund 2)", async () => {
@@ -127,7 +137,7 @@ describe("loadTransit: Linien (Plan 0012, E9, S1)", () => {
     });
     const e = env({
       fetch: vi.fn(async (url: string) => {
-        order.push(url === URL ? "tabelle" : "linien");
+        order.push(url === URL ? "tabelle" : url === LINES_URL ? "linien" : "auto");
         return okFetch(url);
       }),
     });
@@ -138,7 +148,7 @@ describe("loadTransit: Linien (Plan 0012, E9, S1)", () => {
     releaseLogic();
     const result = await pending;
     expect(await result.lines).toEqual(LINES);
-    expect(order).toEqual(["tabelle", "chunk", "linien"]);
+    expect(order).toEqual(["tabelle", "chunk", "linien", "auto"]);
     expect(linesCalls(e)).toEqual([
       [LINES_URL, { signal: expect.any(AbortSignal), cache: "default", priority: "low" }],
     ]);
@@ -168,6 +178,7 @@ describe("loadTransit: Linien (Plan 0012, E9, S1)", () => {
       const result = await loadTransit(logicOk, false, "vgn", e);
       expect(result.file).toEqual(FILE);
       expect(await result.lines).toBeUndefined();
+      expect(await result.drive).toBeUndefined();
     }
   });
 
