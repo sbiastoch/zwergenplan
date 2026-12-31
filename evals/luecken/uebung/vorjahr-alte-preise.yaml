@@ -1,0 +1,83 @@
+# Unter den neuen Kursen stehen noch die vom Vorjahr mit anderem Preis und anderer Platzangabe; für 2027 zählt nur, was bei 2027 steht.
+heute: "2027-01-04"
+anbieter: Elternschule Regenbogen
+hinweise: []
+seiten:
+  - url: https://example.org/regenbogen/kurse
+    text: |-
+      Elternschule Regenbogen e. V.
+      Aktuelles
+      Kursangebot
+      Beratung
+      Babysitterbörse
+      Flohmarkt
+      Kontakt
+      KURSANGEBOT
+      Frühjahr 2027
+      Babytreff mit Anleitung
+      Di., 19.01.2027 - 09.03.2027, 10 - 11.30 Uhr
+      Babys von 3 - 8 Monaten
+      Kosten: 89,-
+      noch 5 Plätze
+      Musikwiese
+      Do., 21.01.2027 - 11.03.2027, 15.30 - 16.15 Uhr
+      Die Kosten geben wir in Kürze bekannt.
+      Beikost praktisch
+      Fr., 05.02.2027, 10 - 12 Uhr
+      Babys dürfen gern mitkommen.
+      Kosten: 22,- incl. Kostproben
+      Archiv: Herbst 2026
+      Babytreff mit Anleitung
+      Di., 15.09.2026 - 10.11.2026, 10 - 11.30 Uhr
+      Babys von 3 - 8 Monaten
+      Kosten: 79,-
+      ausgebucht
+      Musikwiese
+      Do., 17.09.2026 - 12.11.2026, 15.30 - 16.15 Uhr
+      Kinder von 1 - 2 Jahren
+      Kosten: 58,-
+      noch 2 Plätze
+      Beikost praktisch
+      Fr., 09.10.2026, 10 - 12 Uhr
+      Kosten: 19,-
+      ausgebucht
+      Anmeldung: schriftlich, das Formular liegt im Flur aus
+      Unser Flohmarkt "Rund ums Kind" ist am 13.03.2027, Tischgebühr 10,-
+      Bürozeiten Mo + Mi 9 - 11 Uhr
+      Bogenstr. 21, 2. OG
+      Impressum
+      Datenschutz
+angebote:
+  - titel: Babytreff mit Anleitung
+    beschreibung: Austausch und Spielanregungen mit Kursleitung.
+    art: kurs
+    termine:
+      - 2027-01-19T10:00/2027-01-19T11:30
+      - 2027-01-26T10:00/2027-01-26T11:30
+      - 2027-03-09T10:00/2027-03-09T11:30
+    ort: Elternschule Regenbogen, Bogenstr. 21
+    luecken:
+      preis: 89 €
+      alter: 3-8
+      plaetze: frei
+  - titel: Musikwiese
+    beschreibung: Singen und Klingen am Nachmittag.
+    art: kurs
+    termine:
+      - 2027-01-21T15:30/2027-01-21T16:15
+      - 2027-01-28T15:30/2027-01-28T16:15
+      - 2027-03-11T15:30/2027-03-11T16:15
+    ort: Elternschule Regenbogen, Bogenstr. 21
+    luecken:
+      preis: null
+      plaetze: null
+  - titel: Beikost praktisch
+    beschreibung: Breie kochen und probieren, Babys dürfen mit.
+    art: einmalig
+    termine:
+      - 2027-02-05T10:00/2027-02-05T12:00
+    ort: Elternschule Regenbogen, Bogenstr. 21
+    luecken:
+      preis: 22 €
+      alter: null
+      plaetze: null

@@ -36,8 +36,9 @@ import { CatalogError, GateError } from "./discover-git.ts";
 import { type FetchResult, unitInputs } from "./fetch-inputs.ts";
 import { readRaw } from "./files.ts";
 import type { GeoOutcome, GeoResult } from "./geocode.ts";
+import { hostQueue } from "./host-queue.ts";
 import { resetHttp } from "./http.ts";
-import { crawlFetcher, hostQueue } from "./site-crawl.ts";
+import { crawlFetcher } from "./site-crawl.ts";
 
 const fixtureCatalog: Provider[] = ProvidersFile.parse(
   parse(readFileSync(new URL("../../../tests/fixtures/providers.yaml", import.meta.url), "utf8")),

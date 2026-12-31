@@ -1,10 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { Provider } from "../../../src/domain/schema.ts";
-import { crawlScope, exploreSite } from "../lib/site-crawl.ts";
+import { exploreSite } from "../lib/site-crawl.ts";
+import { crawlScope } from "../lib/site-scope.ts";
 import type { Clock } from "./clock.ts";
+import { HOST_GAP_MS, hostQueue } from "./host-queue.ts";
 import { crawlDelayStats, resetHttp, robotsCached, setKnownBans } from "./http.ts";
 import { drive, manualClock } from "./manual-clock.ts";
-import { crawlFetcher, HOST_GAP_MS, hostQueue } from "./site-crawl.ts";
+import { crawlFetcher } from "./site-crawl.ts";
 
 /** Fake-Uhr: `sleep` springt sofort vor, protokolliert die Zeitpunkte */
 function fakeClock(): Clock & { t: number } {
@@ -118,6 +120,32 @@ describe("crawlFetcher", () => {
       cost: 1,
     });
     expect(calls).toEqual([]);
+  });
+
+  it("Download-Link ohne .pdf (2026-12-31): das PDF wird gelesen, eine andere Datei nie als HTML zerlegt", async () => {
+    resetHttp();
+    const nested = "<a>".repeat(500);
+    const file = (start: string) => () =>
+      new Response(start + nested, { headers: { "content-type": "application/octet-stream" } });
+    const f = fakeFetch({
+      "https://s.de/robots.txt": () => new Response("", { status: 404 }),
+      "https://s.de/?download=1": file("%PDF-1.7\r\n"),
+      "https://s.de/?download=2": file("PK\u0003\u0004\u0000\u0000"),
+    });
+    const p = provider("s", "https://s.de/");
+    const deps = { queue: hostQueue(fakeClock()), browser: browser([]), fetchImpl: f.impl };
+    const one = crawlFetcher(crawlScope(p, [p]), { ...deps, pdfText: async () => "Babykurs am 04.11." });
+    expect(await one("https://s.de/?download=1")).toMatchObject({
+      ok: true,
+      contentType: "application/pdf",
+      page: { text: "Babykurs am 04.11." },
+    });
+    expect(await one("https://s.de/?download=2")).toEqual({
+      ok: false,
+      url: "https://s.de/?download=2",
+      reason: "eine Datei, keine Seite",
+      cost: 1,
+    });
   });
 
   it("403 auf einem Plattform-Widget: einmal Browser, zählt zu den Abrufen; Weiterleitung zählt mit", async () => {

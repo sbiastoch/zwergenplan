@@ -100,6 +100,15 @@ describe("validateDataset", () => {
       expect(errors).toContain("nur bei einem Kurs, der einen Termin mit Vorbehalt hat");
   });
 
+  it("`membershipFee` nur mit einem Preis (Plan 0100, N7)", () => {
+    const withFee = (price?: string) =>
+      errorsOf(
+        mutate((o) => Object.assign(o.offers[0] as object, { cost: "kostenpflichtig", price, membershipFee: true })),
+      );
+    expect(withFee("9 €")).toBe("");
+    expect(withFee()).toContain("nur mit einem Preis");
+  });
+
   it("prüft Referenzen und Eindeutigkeit", () => {
     expect(errorsOf(mutate((o) => o.offers.push(structuredClone(o.offers[0]) as Record<string, unknown>)))).toContain(
       "ID doppelt",

@@ -16,7 +16,7 @@ import { nightlyWindow } from "../lib/build-offers.ts";
 import { type Brakes, brakeHit, costJsonl } from "../lib/cost.ts";
 import { promptHash } from "../lib/eval-score.ts";
 import { type CallRecord, callRecordOf, type ModelReply } from "../lib/extract.ts";
-import { runLimited, UnitTexts } from "../lib/fetch.ts";
+import { FactTexts, runLimited, UnitTexts, withFactTexts } from "../lib/fetch.ts";
 import {
   decide,
   decideGaps,
@@ -223,6 +223,8 @@ async function readRun(dir: string, region: RegionId | undefined, freeDaysOf?: F
     ),
   );
   const today = berlinIsoDate(file.generatedAt);
+  const factFile = join(dir, "fetch/luecken.json");
+  const facts = existsSync(factFile) ? FactTexts.parse(readJson(factFile)) : {};
   const span = nightlyWindow(today).freeDaysSpan;
   return {
     today,
@@ -230,7 +232,7 @@ async function readRun(dir: string, region: RegionId | undefined, freeDaysOf?: F
     offers: file.offers.filter((o) => catalog.has(o.providerId)),
     catalog,
     raws: readRawDir(need("raw")),
-    texts: UnitTexts.parse(readJson(need("fetch/einheiten.json"))),
+    texts: withFactTexts(UnitTexts.parse(readJson(need("fetch/einheiten.json"))), facts),
     freeDays: await (freeDaysOf ?? freeDaysIn(network))(span.from, span.to),
   };
 }

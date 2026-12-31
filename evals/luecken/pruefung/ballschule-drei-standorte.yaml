@@ -1,0 +1,99 @@
+# Derselbe Kurs an drei Standorten mit eigenem Preis und Platzstand; was für West oder Süd dasteht, gilt nicht für Ost, und Süd hat ein eigenes Mindestalter.
+heute: "2027-02-01"
+anbieter: Ballschule Kullerball
+hinweise: []
+seiten:
+  - url: https://example.org/ballzwerge
+    text: |-
+      BALLZWERGE | Ballschule Kullerball
+      Konzept
+      Ballzwerge
+      Ballhelden
+      Feriencamps
+      Trainer werden
+      Partner
+      Kontakt
+      Mein Konto
+      Ballzwerge – rollen, werfen, lachen
+      Die erste Ballschule mit Mama oder Papa.
+      Alter: 2 bis 3 Jahre (Ausnahmen siehe Standort)
+      45 Minuten, 12 Einheiten
+      Unsere Standorte
+      STANDORT WEST
+      Turnhalle Grundschule Wiesengrund, Feldstr. 30
+      montags 16:00-16:45 Uhr
+      Start: 08.02.2027
+      Preis: 96,00 €
+      noch 3 Plätze frei
+      Trainer: Can
+      STANDORT OST
+      Sporthalle des Partnervereins SC Ostend, Uferweg 14
+      mittwochs 16:30-17:15 Uhr
+      Start: 10.02.2027
+      Preis: legt der Partnerverein fest, bitte dort erfragen
+      Trainerin: Lea
+      Anmeldung direkt beim SC Ostend
+      STANDORT SÜD
+      Bewegungsraum Kita Pusteblume, Kirschallee 2
+      freitags 15:00-15:45 Uhr
+      Start: 12.02.2027
+      hier schon ab 18 Monaten!
+      Preis: 84,00 € (kleiner Raum, 10 Einheiten)
+      Gruppe komplett
+      Trainerin: Lea
+      Tag der offenen Halle
+      Samstag, 06.02.2027, 10:00-12:30 Uhr am Standort Ost
+      Bälle in allen Größen, Torwand und Hüpfburg. Alle Altersgruppen sind willkommen, kommt vorbei!
+      Ballhelden (4-6 Jahre)
+      West: dienstags 16:00 Uhr, 108,00 €, Warteliste
+      Ost: mittwochs 17:30 Uhr, noch 6 Plätze frei
+      Bringt mit: Hallenschuhe, Trinkflasche, gute Laune.
+      Geschwisterrabatt 10 % auf den zweiten Kurs
+      Folgt uns auf Instagram
+      Impressum
+      AGB
+angebote:
+  - titel: Ballzwerge
+    beschreibung: Ballschule mit Mama oder Papa am Standort West.
+    art: kurs
+    termine:
+      - 2027-02-08T16:00/2027-02-08T16:45
+      - 2027-02-15T16:00/2027-02-15T16:45
+      - 2027-02-22T16:00/2027-02-22T16:45
+    ort: Turnhalle Grundschule Wiesengrund, Feldstr. 30
+    luecken:
+      preis: 96 €
+      alter: 24-36
+      plaetze: frei
+  - titel: Ballzwerge
+    beschreibung: Ballschule mit Mama oder Papa am Standort Ost.
+    art: kurs
+    termine:
+      - 2027-02-10T16:30/2027-02-10T17:15
+      - 2027-02-17T16:30/2027-02-17T17:15
+    ort: Sporthalle SC Ostend, Uferweg 14
+    luecken:
+      preis: null
+      alter: 24-36
+      plaetze: null
+  - titel: Ballzwerge
+    beschreibung: Ballschule mit Mama oder Papa am Standort Süd.
+    art: kurs
+    termine:
+      - 2027-02-12T15:00/2027-02-12T15:45
+      - 2027-02-19T15:00/2027-02-19T15:45
+    ort: Bewegungsraum Kita Pusteblume, Kirschallee 2
+    luecken:
+      preis: 84 €
+      alter: 18-36
+      plaetze: ausgebucht
+  - titel: Tag der offenen Halle
+    beschreibung: Bälle, Torwand und Hüpfburg zum Ausprobieren.
+    art: einmalig
+    termine:
+      - 2027-02-06T10:00/2027-02-06T12:30
+    ort: Sporthalle SC Ostend, Uferweg 14
+    luecken:
+      preis: null
+      alter: null
+      plaetze: null

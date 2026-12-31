@@ -53,7 +53,7 @@ const BY_NAME = new RegExp(`${NAME_LEAD}${NAME}(?:\\s+${YEAR})?(?:${NAME_DASH}${
 /** 02-06/2026, 04/2024-07/2024, 03/2026 */
 const BY_NUMBER = new RegExp(`${LEAD}${NUM}(?:\\/${YEAR})?(?:${DASH}${NUM})?\\/${YEAR}`, "i");
 
-const monthOfName = (name: string) => MONTHS[name.toLowerCase().slice(0, 3)];
+export const monthOfName = (name: string) => MONTHS[name.toLowerCase().slice(0, 3)];
 const ym = (year: number, month: number) => `${year}-${String(month).padStart(2, "0")}`;
 
 function cohort(

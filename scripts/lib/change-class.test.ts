@@ -195,6 +195,8 @@ describe("Doku liest niemand", () => {
     "scripts/pipeline/io/admission.ts",
     // liest den Prompt scripts/pipeline/prompt/provider.md (Plan 0098, D2); unschädlich wie io/extract.ts
     "scripts/pipeline/io/provider-verdict.ts",
+    // liest den Prompt scripts/pipeline/prompt/gaps.md (Plan 0100, N2); unschädlich wie io/extract.ts
+    "scripts/pipeline/io/gaps.ts",
   ]);
   // auch Vite-Importe mit Query wie "./x.md?raw" (Arch-Review m2)
   const MD_STRING = /\.md(\?[^"'`]*)?["'`]|\*\.md\b|\.md\$/;

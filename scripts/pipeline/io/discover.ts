@@ -79,15 +79,8 @@ import { anbieterVids } from "../lib/match.ts";
 import { placeholderWindow } from "../lib/placeholders.ts";
 import { rawsOf, venuesFrom } from "../lib/raw.ts";
 import { isTooLate } from "../lib/robots.ts";
-import {
-  type CrawlFetch,
-  type CrawlScope,
-  exploreSite,
-  FIND_CRAWL,
-  findPages,
-  findScope,
-  umbrellaHosts,
-} from "../lib/site-crawl.ts";
+import { type CrawlFetch, exploreSite, FIND_CRAWL, findPages, findScope } from "../lib/site-crawl.ts";
+import { type CrawlScope, umbrellaHosts } from "../lib/site-scope.ts";
 import { hostOf, normalizeUrl } from "../lib/url.ts";
 import { isAppendPaused } from "../lib/verdicts.ts";
 import type { Admit, Appeal } from "./admission.ts";

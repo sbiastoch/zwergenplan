@@ -142,6 +142,21 @@ export const JUDGE_BRAKES: Brakes = { maxCalls: 60, maxTokens: 6_000_000 };
 export const ADMISSION_BRAKES: Brakes = { maxCalls: 300, maxTokens: 30_000_000 };
 export const APPEAL_BRAKES: Brakes = { maxCalls: 200, maxTokens: 30_000_000 };
 
+/**
+ * Grenze der Nachfrage zu Lücken je Nacht (Plan 0100, N5), Haiku. Der größte gemessene Lauf war am 2026-12-31 die jeweils
+ * erste Nacht mit allen offenen Lücken: 89 Aufrufe (`vgn`), 461 000 Tokens im Opus-Gegenwert (`vrr`). Diese Grenze und
+ * die beiden danach liegen weit darüber und halten nur eine Schleife auf (ADR 0063). Was nicht drankommt, wartet eine Nacht
+ */
+export const GAPS_BRAKES: Brakes = { maxCalls: 900, maxTokens: 5_000_000 };
+/** Grenze ihrer Bestätigung je Nacht, Opus; gemessen 14 Aufrufe, 168 000 Tokens */
+export const GAPS_CHECK_BRAKES: Brakes = { maxCalls: 150, maxTokens: 2_000_000 };
+
+/**
+ * Grenze der Suche nach Seiten je Nacht, Opus: höchstens fünf Anbieter. Die fünf teuersten der Messung brauchten zusammen
+ * 10 Aufrufe und 317 000 Tokens
+ */
+export const GAPS_PAGES_BRAKES: Brakes = { maxCalls: 100, maxTokens: 3_500_000 };
+
 /** Grenze einer Güteprüfung (Plan 0075, E1): eine Messung braucht bis zu 320 Aufrufe, Opus */
 export const QUALITY_BRAKES: Brakes = { maxCalls: 600, maxTokens: 15_000_000 };
 
@@ -195,9 +210,9 @@ function hitOf(calls: readonly CallRecord[], brakes: Brakes): BrakeKind | undefi
 
 type Step = CallRecord["step"];
 /** Schritte mit eigener Grenze */
-const LIMITED: ReadonlySet<Step> = new Set(["judge", "admission", "appeal"]);
+const LIMITED: ReadonlySet<Step> = new Set(["judge", "admission", "appeal", "gaps", "gaps-check", "gaps-pages"]);
 
-/** Erreichte Bremse nach den bisherigen Aufrufen, ohne die Richter. `MAX_TOKENS` zählt Opus-gleichwertige Tokens. */
+/** Erreichte Bremse nach den bisherigen Aufrufen, ohne die Schritte mit eigener Grenze. `MAX_TOKENS` zählt Opus-gleichwertige Tokens. */
 export function brakeHit(calls: readonly CallRecord[], brakes: Brakes): BrakeKind | undefined {
   return hitOf(
     calls.filter((c) => !LIMITED.has(c.step)),

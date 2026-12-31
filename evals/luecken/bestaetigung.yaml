@@ -1,0 +1,1728 @@
+- name: preis-je-treffen-als-kurspreis
+  titel: PEKiP am Vormittag
+  beschreibung: Spiel- und Bewegungsanregungen für Babys im ersten Lebensjahr.
+  art: kurs
+  termin: "2027-01-19T09:15/10:45"
+  angabe: preis
+  wert: "13 €"
+  beleg: "7"
+  gilt: false
+  text: |-
+    Eltern-Baby-Raum Sonnenwinkel
+    PEKiP am Vormittag
+    Im warmen Raum dürfen sich die Babys nackt bewegen, ihr bekommt Ideen für Spiel und Berührung.
+    Dienstag, 9:15 - 10:45 Uhr
+    Start 19.01.2027
+    Der Kurs läuft über 10 Treffen und ist nur komplett buchbar.
+    Gebühr: 13 € je Treffen
+    Zahlbar vor Kursbeginn als Gesamtbetrag per Überweisung
+    Bitte mitbringen: zwei Handtücher und eine wasserfeste Unterlage
+    Es gibt Tee und Wasser.
+    Der Kinderwagen kann im Flur stehen.
+    Anmeldung über das Formular oder an sonnenwinkel@example.org
+    Impressum | Datenschutz
+- name: vollendeter-lebensmonat
+  titel: Babys in Bewegung
+  beschreibung: Bewegungsanregungen für Babys im ersten Jahr.
+  art: kurs
+  termin: "2027-02-10T09:00/10:15"
+  angabe: alter
+  wert: "3 bis 12 Monate"
+  beleg: "5"
+  gilt: true
+  text: |-
+    Familienbildung am Stadtgarten
+    Kursnummer 27-114
+    Babys in Bewegung
+    Eltern und Babys erleben Bewegung, Sinne und Spiel in einer festen Gruppe.
+    Teilnehmen können Babys ab dem vollendeten 3. Lebensmonat bis zum Alter von 12 Monaten.
+    Mittwoch, 10.02.2027, 9:00 - 10:15 Uhr
+    10 Termine
+    98,00 €
+    Leitung: ausgebildete Kursleiterin
+    Rückbildung können Mütter ab der 8. Woche nach der Geburt parallel besuchen.
+    Kursort: Raum 3, Zugang über den Garten
+    In den Warenkorb
+    Teilen
+    Zurück zur Übersicht
+- name: gebuehr-in-der-tabelle
+  titel: Musikgarten Baby
+  beschreibung: Eltern-Kind-Musikkurs mit einfachen Instrumenten.
+  art: kurs
+  termin: "2027-02-24T10:15/11:00"
+  angabe: preis
+  wert: "108 €"
+  beleg: "3,4"
+  gilt: true
+  text: |-
+    Musikschule Taktvoll
+    Elementarbereich, Kursbeginn Februar 2027
+    Kurs | Alter | Beginn | Zeit | Stunden | Gebühr
+    Musikgarten Baby | 0 - 18 Monate | Mi 24.02.2027 | 10:15 - 11:00 | 12 | 108 €
+    Musikgarten 1 | 18 Monate - 3 Jahre | Mi 24.02.2027 | 16:00 - 16:45 | 12 | 114 €
+    Musikgarten 2 | 3 - 4 Jahre | Do 25.02.2027 | 16:00 - 16:45 | 12 | 114 €
+    Früherziehung | ab 4 Jahren | Do 25.02.2027 | 17:00 - 18:00 | 18 | 189 €
+    Instrumentenkarussell | ab 6 Jahren | Fr 26.02.2027 | 15:00 - 15:45 | 18 | 216 €
+    In den Schulferien findet kein Unterricht statt.
+    Geschwister erhalten 10 % Ermäßigung.
+    Die Gebühr wird nach der zweiten Stunde abgebucht.
+    Anmeldeformular (PDF)
+    sekretariat@example.org
+- name: parkplaetze-am-haus
+  titel: Yoga mit Baby
+  beschreibung: Sanftes Yoga für Mütter und Väter mit Baby.
+  art: kurs
+  termin: "2027-01-15T10:00/11:00"
+  angabe: plaetze
+  wert: wenige
+  beleg: "10"
+  gilt: false
+  text: |-
+    Yogaraum Kirschblüte
+    Yoga mit Baby
+    Sanfte Übungen für Rücken und Schultern, die Babys liegen dabei oder turnen mit.
+    Freitags 10:00 - 11:00 Uhr
+    Beginn 15.01.2027, 8 Stunden
+    Kursgebühr 104 €
+    Für Babys von 2 bis 10 Monaten
+    Anfahrt
+    Mit der Straßenbahn bis Haltestelle Beispielring
+    Im Hof sind vormittags meist noch 2 Plätze frei, sonst bitte in der Seitenstraße parken.
+    Kinderwagen können im Treppenhaus stehen.
+    Matten und Decken sind da.
+    Anmeldung
+    Per Mail an kirschbluete@example.org
+- name: alter-gilt-fuer-alle-babykurse
+  titel: Babyschwimmen
+  beschreibung: Wasserspaß für Babys mit Mama oder Papa.
+  art: kurs
+  termin: "2027-03-05T09:30/10:00"
+  angabe: alter
+  wert: "3 bis 9 Monate"
+  beleg: "2"
+  gilt: true
+  text: |-
+    Gesundheitszentrum Quellhof
+    Unsere Babykurse, alle für Babys von 3 bis 9 Monaten
+    Babymassage
+    Mo 10:00 - 11:00 Uhr, ab 01.03.2027
+    Babyschwimmen
+    Fr 9:30 - 10:00 Uhr, ab 05.03.2027
+    Das Wasser hat 32 Grad.
+    Babyturnen
+    Do 10:00 - 10:45 Uhr, ab 04.03.2027
+    Unsere Kurse für Mütter
+    Rückbildung
+    Beginn frühestens 8 Wochen nach der Geburt
+    Mo 11:30 - 12:30 Uhr, ab 01.03.2027
+    Unsere Kurse für Kindergartenkinder
+    Kinderyoga, 4 bis 6 Jahre
+    quellhof@example.org
+- name: alter-aus-der-tabellenzeile
+  titel: Purzelgruppe
+  beschreibung: Spielgruppe mit Bewegungsbaustelle.
+  art: kurs
+  termin: "2027-02-02T10:30/11:30"
+  angabe: alter
+  wert: "10 bis 18 Monate"
+  beleg: "3,5"
+  gilt: true
+  text: |-
+    Spielhaus Pusteblume
+    Gruppen ab Februar 2027 im Überblick
+    Gruppe | Alter bei Kursbeginn | Zeit
+    Kullergruppe | 4 bis 9 Monate | Di 9:15 - 10:15
+    Purzelgruppe | 10 bis 18 Monate | Di 10:30 - 11:30
+    Hüpfgruppe | 19 bis 36 Monate | Di 15:30 - 16:30
+    Alle Gruppen beginnen am 02.02.2027.
+    Jede Gruppe umfasst 8 Treffen und kostet 76 €.
+    Zum Freispiel gehört eine kleine Bewegungsbaustelle.
+    Bitte Hausschuhe oder Socken mitbringen
+    Der Raum ist im Hinterhaus, Klingel Spielhaus.
+    Wer unsicher ist, welche Gruppe passt, ruft kurz an.
+    pusteblume@example.org
+    Impressum
+- name: nichtmitglieder-zahlen-mehr
+  titel: Spielplatz drinnen
+  beschreibung: Winterspielkurs in der Halle für Kleinkinder.
+  art: kurs
+  termin: "2027-01-17T10:00/11:30"
+  angabe: preis
+  wert: "72 €"
+  beleg: "8"
+  gilt: true
+  text: |-
+    Sportfreunde Beispielheim
+    Spielplatz drinnen
+    Wenn es draußen kalt ist, bauen wir in der Halle auf: Rutsche, Schaukel, Bällebad.
+    Sonntags 10:00 - 11:30 Uhr
+    17.01.2027 bis 07.03.2027, 8 Vormittage
+    1 bis 3 Jahre, ein Elternteil turnt mit
+    Mitglieder: 40 €
+    Nichtmitglieder: 72 €
+    Der Kurs steht allen offen, eine Mitgliedschaft ist nicht nötig.
+    Hallenschuhe oder Stoppersocken
+    Parken am Sportplatz
+    Anmeldung bis 10.01.2027
+    spielplatz@example.org
+    Vorstand
+    Satzung
+- name: geschwisterpreis-statt-normalpreis
+  titel: Babyschwimmen Seesterne
+  beschreibung: Wassergewöhnung für Babys im warmen Becken.
+  art: kurs
+  termin: "2027-01-16T09:00/09:30"
+  angabe: preis
+  wert: "95 €"
+  beleg: "9"
+  gilt: false
+  text: |-
+    Schwimmschule Wellenreich
+    Babyschwimmen Seesterne
+    Wassertemperatur 33 Grad, Umkleiden mit Wickeltischen
+    Samstag 9:00 - 9:30 Uhr
+    16.01.2027 bis 20.03.2027, 10 Einheiten
+    Alter 4 bis 10 Monate
+    Gebühren
+    10 Einheiten: 120 €
+    Geschwisterkind im selben Kurs: 95 €
+    Der Eintritt für eine Begleitperson ist enthalten.
+    Versäumte Stunden können leider nicht nachgeholt werden.
+    Schwimmwindeln gibt es an der Kasse.
+    Buchen
+    AGB
+    Datenschutz
+- name: ausgebucht-am-gesuchten-termin
+  titel: Erste Hilfe am Baby
+  beschreibung: Notfallkurs für Eltern, Babys dürfen mit.
+  art: einzeltermin
+  termin: "2027-02-06T09:00/13:00"
+  angabe: plaetze
+  wert: ausgebucht
+  beleg: "8"
+  gilt: true
+  text: |-
+    Rettungsschule Beispielkreis
+    Erste Hilfe am Baby
+    Fieberkrampf, Verschlucken, Stürze: So reagiert ihr richtig.
+    Babys können mitgebracht werden.
+    45 € pro Person, 80 € pro Paar
+    Termine 2027
+    Sa 09.01.2027, 9:00 - 13:00 Uhr: 5 Plätze frei
+    Sa 06.02.2027, 9:00 - 13:00 Uhr: ausgebucht
+    Sa 06.03.2027, 9:00 - 13:00 Uhr: 11 Plätze frei
+    Auf Wunsch stellen wir eine Bescheinigung aus.
+    Erste Hilfe für Betriebe
+    Termine auf Anfrage
+    Schulungsraum im Erdgeschoss, stufenfrei
+    kurse@example.org
+- name: ballett-ab-fuenf-statt-tanzmaeuse
+  titel: Tanzmäuse
+  beschreibung: Eltern und Kinder tanzen gemeinsam zu Kinderliedern.
+  art: kurs
+  termin: "2027-02-09T16:00/16:45"
+  angabe: preis
+  wert: "72 € für 8 Treffen"
+  beleg: "11"
+  gilt: false
+  text: |-
+    Tanzetage Hinterhof
+    Kinderprogramm Frühjahr 2027
+    Tanzmäuse
+    Eltern-Kind-Tanz für Kinder von 18 Monaten bis 3 Jahren
+    Di 16:00 - 16:45 Uhr, ab 09.02.2027
+    Bitte in bequemer Kleidung kommen, getanzt wird barfuß.
+    Preis auf Anfrage
+    Ballett-Vorschule
+    Für Kinder ab 5 Jahren, ohne Eltern
+    Di 17:00 - 18:00 Uhr, ab 09.02.2027
+    72 € für 8 Treffen
+    Gymnastikschläppchen erforderlich
+    Hip-Hop Kids
+    Ab 8 Jahren, Do 17:00 - 18:00 Uhr
+    Fragen? tanzetage@example.org
+- name: vereinsbeitrag-ohne-kurspreis
+  titel: Windelturnen
+  beschreibung: Erste Turnerfahrungen für Kleinkinder mit Eltern.
+  art: regelmaessig
+  termin: "2027-01-08T15:30/16:30"
+  angabe: preis
+  wert: "6,50 € im Monat"
+  mitglied: true
+  beleg: "6,9"
+  gilt: true
+  text: |-
+    Turnverein Musterau 1899 e.V.
+    Kinder und Familie
+    Windelturnen
+    Freitag 15:30 - 16:30 Uhr, Halle 2, wieder ab 08.01.2027
+    Mit Mama, Papa, Oma oder Opa über Bänke und Matten
+    Es gibt keine Kursgebühr, euer Kind muss aber Mitglied im Verein sein.
+    Zweimal schnuppern ist ohne Mitgliedschaft möglich.
+    Beiträge
+    Kinder und Jugendliche: 6,50 € im Monat
+    Erwachsene: 11,00 € im Monat
+    Passive Mitglieder: 3,00 € im Monat
+    Die Aufnahmegebühr entfällt bis Ende März.
+    Gerätturnen ab 6 Jahren
+    Dienstag und Freitag 17:00 Uhr
+    geschaeftsstelle@example.org
+- name: neuer-preis-ab-januar
+  titel: Zwergensprache
+  beschreibung: Kurs für Babyzeichen mit Liedern und Spielen.
+  art: kurs
+  termin: "2027-01-27T10:00/11:00"
+  angabe: preis
+  wert: "84 €"
+  beleg: "9"
+  gilt: true
+  text: |-
+    Eltern-Kind-Studio Papillon
+    Zwergensprache
+    Lieder, Reime und erste Zeichen für Milch, mehr und müde
+    Mittwochs 10:00 - 11:00 Uhr
+    Nächster Kurs: 27.01.2027 bis 17.03.2027
+    8 Vormittage, für Babys von 6 bis 18 Monaten
+    Kursgebühr
+    Kursstart bis 31.12.2026: 78 €
+    Kursstart ab 01.01.2027: 84 €
+    Das Begleitheft ist im Preis enthalten.
+    Zahlung per Überweisung vor dem ersten Termin
+    Geschwister unter einem Jahr kommen kostenlos mit.
+    Mehr über unser Studio
+    papillon@example.org
+- name: rueckbildung-ohne-baby-voll
+  titel: Rückbildung mit Baby
+  beschreibung: Rückbildungskurs am Vormittag, Babys sind dabei.
+  art: kurs
+  termin: "2027-02-08T09:30/10:45"
+  angabe: plaetze
+  wert: ausgebucht
+  beleg: "6"
+  gilt: false
+  text: |-
+    Hebammen am Marktbrunnen
+    Rückbildungskurse Februar 2027
+    Rückbildung ohne Baby
+    montags 19:30 - 20:45 Uhr, 08.02.2027 bis 22.03.2027
+    Abendkurs, damit du ganz bei dir sein kannst
+    ausgebucht
+    Rückbildung mit Baby
+    montags 9:30 - 10:45 Uhr, 08.02.2027 bis 22.03.2027
+    Dein Baby ist dabei, Stillen und Wickeln jederzeit möglich.
+    Anmeldung über das Kontaktformular
+    Mitbringen
+    Bequeme Kleidung, großes Handtuch, warme Socken
+    Kursort ist der Gymnastikraum im ersten Stock.
+    marktbrunnen@example.org
+    Impressum
+- name: alter-im-gruppennamen
+  titel: Zwergenturnen
+  beschreibung: Turnstunde für Kleinkinder mit Eltern.
+  art: regelmaessig
+  termin: "2027-01-14T16:00/17:00"
+  angabe: alter
+  wert: "18 bis 36 Monate"
+  beleg: "3"
+  gilt: true
+  text: |-
+    Turngemeinde Beispielbach
+    Hallenzeiten Winter
+    Zwergenturnen 1½ bis 3 Jahre
+    Donnerstag 16:00 - 17:00 Uhr, wieder ab 14.01.2027
+    Ein Erwachsener turnt mit.
+    Kinderturnen 4 bis 6 Jahre
+    Donnerstag 17:00 - 18:00 Uhr
+    Die Eltern warten draußen.
+    Mädchenturnen 7 bis 10 Jahre
+    Freitag 16:00 - 17:30 Uhr
+    Alle Stunden finden in der Halle an der Grundschule statt.
+    In den Schulferien bleibt die Halle geschlossen.
+    Übungsleitungen gesucht!
+    turnen@example.org
+- name: preisliste-vom-vorjahr
+  titel: Krabbelkurs
+  beschreibung: Bewegungslandschaft für Krabbelkinder.
+  art: kurs
+  termin: "2027-02-01T10:00/11:00"
+  angabe: preis
+  wert: "64 €"
+  beleg: "7"
+  gilt: false
+  text: |-
+    Haus der Familie Musterfeld
+    Krabbelkurs
+    Über Kissen, durch Tunnel, auf den Hügel: eine Bewegungslandschaft für Krabbelkinder
+    montags 10:00 bis 11:00 Uhr
+    nächster Kurs ab 01.02.2027, 8 Vormittage
+    Gebühren 2026
+    Krabbelkurs (8 Vormittage): 64 €
+    Babymassage (5 Vormittage): 50 €
+    Gebühren 2027
+    Zum Januar werden alle Gebühren angehoben. Die neue Liste erscheint in Kürze.
+    Bis dahin fragt bitte im Büro nach.
+    Bürozeiten: Di und Do 9 bis 12 Uhr
+    buero@example.org
+    Barrierefreier Zugang über den Hof
+- name: preis-in-der-gruppenueberschrift
+  titel: Seepferdchen-Babys
+  beschreibung: Babyschwimmen für die Jüngsten.
+  art: kurs
+  termin: "2027-01-18T10:00/10:30"
+  angabe: preis
+  wert: "135 €"
+  beleg: "3"
+  gilt: true
+  text: |-
+    Bad am Beispielsee
+    Kursangebot
+    Babyschwimmen (je Kurs 10 x 30 Minuten, 135 €)
+    Seepferdchen-Babys
+    Mo 10:00 - 10:30 Uhr, ab 18.01.2027
+    3 bis 6 Monate
+    Otter-Babys
+    Mo 10:45 - 11:15 Uhr, ab 18.01.2027
+    7 bis 12 Monate
+    Kinderschwimmen (je Kurs 12 x 45 Minuten, 168 €)
+    Frösche
+    Mo 15:00 - 15:45 Uhr, ab 18.01.2027
+    ab 5 Jahren
+    Aquafitness für Erwachsene
+    Einzelstunde 14 €
+    Der Badeeintritt ist in allen Kursen enthalten.
+    Anfragen: bad@example.org
+- name: alter-der-laufkaefer
+  titel: Krabbelkäfer
+  beschreibung: Erste Bewegungsspiele am Boden, mit Eltern.
+  art: kurs
+  termin: "2027-02-12T09:30/10:15"
+  angabe: alter
+  wert: "12 bis 24 Monate"
+  beleg: "10"
+  gilt: false
+  text: |-
+    Bewegungsraum Käferwiese
+    Kursplan ab Februar
+    Krabbelkäfer
+    Freitag 9:30 - 10:15 Uhr, ab 12.02.2027
+    Für alle, die gerade robben und sich noch nicht hochziehen
+    Weiche Matten, Rollen und viel Zeit zum Entdecken
+    7 Termine, 70 €
+    Laufkäfer
+    Freitag 10:30 - 11:15 Uhr, ab 12.02.2027
+    12 bis 24 Monate
+    Rampen, kleine Treppen und Fahrzeuge
+    7 Termine, 70 €
+    Beide Kurse finden im Erdgeschoss statt.
+    Bitte Rutschsocken mitbringen
+    Anmeldung: kaeferwiese@example.org
+- name: wochen-nach-der-geburt
+  titel: Rückbildung mit Baby
+  beschreibung: Kräftigung für Beckenboden und Bauch, das Baby ist dabei.
+  art: kurs
+  termin: "2027-01-12T10:00/11:15"
+  angabe: alter
+  wert: "6 bis 12 Monate"
+  beleg: "8"
+  gilt: false
+  text: |-
+    Praxis für Frauen und Familien
+    Rückbildung mit Baby
+    Dienstags 10:00 - 11:15 Uhr
+    Start am 12.01.2027, 8 Einheiten
+    Wir kräftigen Beckenboden, Bauch und Rücken.
+    Dein Baby liegt neben dir auf der Decke oder macht mit.
+    Wann kann ich anfangen?
+    Ideal für Mütter ist ein Beginn 6 bis 12 Wochen nach der Geburt.
+    Nach einem Kaiserschnitt sprich bitte vorher mit deiner Ärztin.
+    Mitbringen
+    Sportkleidung, Handtuch, Decke für das Baby
+    Die Kasse zahlt, wenn der Kurs bis zum Ende des neunten Monats nach der Geburt abgeschlossen ist.
+    Anmeldung online
+    Impressum
+- name: platzstand-vom-nachbarkurs
+  titel: Babymassage am Nachmittag
+  beschreibung: Massagekurs für Babys bis zum Krabbelalter.
+  art: kurs
+  termin: "2027-01-28T14:30/15:30"
+  angabe: plaetze
+  wert: frei
+  beleg: "5"
+  gilt: false
+  text: |-
+    Kurszentrum Wiegenlied
+    Babymassage am Vormittag
+    Do 10:00 - 11:00 Uhr, 28.01.2027 bis 25.02.2027
+    5 Termine, 65 €
+    noch 4 Plätze frei
+    Babymassage am Nachmittag
+    Do 14:30 - 15:30 Uhr, 28.01.2027 bis 25.02.2027
+    5 Termine, 65 €
+    Platzstand bitte telefonisch erfragen
+    Tragetuch-Workshop
+    Sa 30.01.2027, 10:00 - 12:00 Uhr
+    25 € pro Paar
+    Alle Kurse finden im Raum Mondlicht statt.
+    Newsletter abonnieren
+    wiegenlied@example.org
+- name: inklusive-material-neben-probestunde
+  titel: Farbkleckse
+  beschreibung: Malkurs für die Kleinsten mit Begleitung.
+  art: kurs
+  termin: "2027-02-15T16:00/17:00"
+  angabe: preis
+  wert: "69 €"
+  beleg: "8"
+  gilt: true
+  text: |-
+    Kinderatelier Pinselohr
+    Farbkleckse
+    Malen mit Händen, Schwämmen und dicken Pinseln
+    Ab 18 Monaten bis 3 Jahre
+    Montag, 16:00 - 17:00 Uhr
+    15.02.2027 bis 22.03.2027 (6 Nachmittage)
+    Probestunde: 12 €
+    Ganzer Kurs: 69 € inklusive aller Farben und Papiere
+    Es kommen keine Materialkosten dazu.
+    Malschule
+    Ab 6 Jahren, donnerstags 16:00 Uhr
+    Monatsbeitrag 38 €
+    Fertige Bilder nehmt ihr mit nach Hause.
+    pinselohr@example.org
+    Impressum
+- name: preis-pro-termin-mit-zusatz
+  titel: Offene Krabbelgruppe
+  beschreibung: Offener Treff zum Krabbeln, Spielen und Reden.
+  art: regelmaessig
+  termin: "2027-01-07T09:30/11:00"
+  angabe: preis
+  wert: "4,50 € pro Termin"
+  beleg: "6"
+  gilt: true
+  text: |-
+    Mütter- und Väterzentrum Nestwerk
+    Offene Krabbelgruppe
+    Donnerstags von 9:30 bis 11:00 Uhr, auch in den Ferien
+    Erstes Treffen im neuen Jahr: 07.01.2027
+    Kommt einfach vorbei, ihr müsst euch nicht anmelden.
+    4,50 € pro Termin und Familie, ein Getränk ist dabei
+    Bezahlt wird vor Ort.
+    Secondhand-Basar
+    Sonntag, 14.03.2027, 10 bis 13 Uhr
+    Standgebühr 12 € und ein Kuchen
+    Raumvermietung
+    Unser großer Raum kostet für Kindergeburtstage 60 €.
+    nestwerk@example.org
+    Impressum
+    Datenschutz
+- name: sechs-von-zehn-plaetzen-frei
+  titel: Musik auf dem Schoß
+  beschreibung: Lieder und Kniereiter für Babys und Kleinkinder.
+  art: kurs
+  termin: "2027-03-09T09:45/10:30"
+  angabe: plaetze
+  wert: frei
+  beleg: "9"
+  gilt: true
+  text: |-
+    Volksbildungswerk Beispielland
+    Kurs 5127: Musik auf dem Schoß
+    Kniereiter, Wiegenlieder und Klanghölzer
+    Beginn: Dienstag, 09.03.2027
+    Uhrzeit: 9:45 - 10:30 Uhr
+    Anzahl Termine: 6
+    Gebühr: 45,60 €
+    Alter: 6 bis 24 Monate
+    Belegung: Von 10 Plätzen sind noch 6 frei.
+    Mindestteilnehmerzahl: 5
+    Ist ein Kurs voll, könnt ihr euch auf die Warteliste setzen lassen.
+    Kursort: Bildungshaus, Raum 104
+    Merken
+    Drucken
+    info@example.org
+- name: platzstand-vom-januartermin
+  titel: Sitzkissenkonzert
+  beschreibung: Kurzes Konzert zum Zuhören und Krabbeln.
+  art: einzeltermin
+  termin: "2027-02-13T10:30/11:15"
+  angabe: plaetze
+  wert: wenige
+  beleg: "8"
+  gilt: false
+  text: |-
+    Kammermusik für kleine Ohren
+    Sitzkissenkonzert
+    Für Kinder bis 3 Jahre und ihre Familien
+    Musik aus nächster Nähe, dabei darf gekrabbelt und gebrabbelt werden.
+    Eintritt: 7 € pro Erwachsener, Kinder frei
+    Termine
+    Samstag, 16.01.2027, 10:30 Uhr
+    noch 2 Plätze
+    Samstag, 13.02.2027, 10:30 Uhr
+    Vorverkauf startet am 18.01.2027
+    Samstag, 13.03.2027, 10:30 Uhr
+    Vorverkauf startet am 15.02.2027
+    Dauer etwa 45 Minuten
+    Sitzkissen liegen bereit.
+    karten@example.org
+- name: nur-manche-kassen-erstatten
+  titel: Babymassage für Einsteiger
+  beschreibung: Massagekurs in kleiner Gruppe, geleitet von einer Hebamme.
+  art: kurs
+  termin: "2027-01-22T13:00/14:00"
+  angabe: preis
+  wert: "von der Krankenkasse bezahlt"
+  beleg: "9"
+  gilt: false
+  text: |-
+    Hebammenpraxis Mondschein
+    Babymassage für Einsteiger
+    Freitags 13:00 - 14:00 Uhr
+    5 Termine ab 22.01.2027
+    Kleine Gruppe mit höchstens sechs Babys
+    Die Babys sollten mindestens 5 Wochen alt sein.
+    Bezahlung
+    Die Kursgebühr überweist ihr nach der Anmeldung.
+    Einige Krankenkassen übernehmen die Kosten ganz oder teilweise.
+    Fragt am besten vorher bei eurer Kasse nach, eine Teilnahmebescheinigung stellen wir gern aus.
+    Weitere Angebote
+    Stillberatung nach Vereinbarung
+    Trageberatung bei euch zu Hause
+    praxis@example.org
+    Impressum
+- name: beziehungsweise-falsche-gruppe
+  titel: Babytreff Gruppe B
+  beschreibung: Angeleiteter Babytreff mit Spielideen.
+  art: kurs
+  termin: "2027-02-04T11:00/12:00"
+  angabe: alter
+  wert: "4 bis 8 Monate"
+  beleg: "6"
+  gilt: false
+  text: |-
+    Familienbüro Musterstadt
+    Angeleiteter Babytreff
+    Spielideen, Lieder und Gespräche rund um Schlaf, Essen und Entwicklung
+    Gruppe A: donnerstags 9:30 - 10:30 Uhr
+    Gruppe B: donnerstags 11:00 - 12:00 Uhr
+    Die Gruppen A und B sind für Babys von 4 bis 8 bzw. 9 bis 14 Monaten gedacht.
+    Beide Gruppen starten am 04.02.2027 und laufen acht Wochen.
+    Maßgeblich ist das Alter beim ersten Treffen.
+    Teilnahme kostenfrei, gefördert von der Stadt
+    Anmeldung erforderlich, bitte die gewünschte Gruppe angeben
+    familienbuero@example.org
+    Datenschutz
+    Impressum
+- name: monatsbeitrag-neben-aufnahmegebuehr
+  titel: Klangkinder
+  beschreibung: Fortlaufende Musikgruppe für Kleinkinder.
+  art: regelmaessig
+  termin: "2027-01-05T15:45/16:30"
+  angabe: preis
+  wert: "34 € im Monat"
+  beleg: "8"
+  gilt: true
+  text: |-
+    Musikwerkstatt Dreiklang
+    Klangkinder
+    Fortlaufende Gruppe für Kinder von 1 bis 3 Jahren mit Begleitung
+    Dienstags 15:45 bis 16:30 Uhr
+    Nächste Stunde: 05.01.2027
+    Einstieg jederzeit
+    Einmalige Anmeldegebühr 15 €
+    danach 34 € im Monat, kündbar mit einer Frist von vier Wochen
+    In den Sommerferien pausieren wir, der Beitrag läuft weiter.
+    Klangkiste
+    Unser Instrumentenverleih: 5 € pro Woche
+    Blockflöte ab 6 Jahren
+    Einzelunterricht 62 € im Monat
+    dreiklang@example.org
+    Datenschutz
+- name: kurs-voll-warteliste-moeglich
+  titel: PEKiP für Winterbabys
+  beschreibung: PEKiP-Gruppe für Babys und Eltern.
+  art: kurs
+  termin: "2027-01-29T11:00/12:30"
+  angabe: plaetze
+  wert: warteliste
+  beleg: "7"
+  gilt: true
+  text: |-
+    Familienstätte Brückenhaus
+    PEKiP für Winterbabys
+    Freitag 11:00 - 12:30 Uhr
+    29.01.2027 bis 19.03.2027
+    8 Babys, 8 Erwachsene, ein warmer Raum
+    Gebühr 112 €
+    Kurs voll, Warteliste möglich
+    PEKiP für Herbstbabys
+    Freitag 9:00 - 10:30 Uhr
+    29.01.2027 bis 19.03.2027
+    Gebühr 112 €
+    noch 3 Plätze frei
+    Ermäßigung mit Familienpass
+    Kinderwagen bitte im Vorraum abstellen
+    brueckenhaus@example.org
+- name: alter-fuer-die-betreuung
+  titel: Fit mit Baby
+  beschreibung: Workout für Mütter, das Baby macht auf der Matte mit.
+  art: kurs
+  termin: "2027-03-02T09:00/10:00"
+  angabe: alter
+  wert: "12 bis 36 Monate"
+  beleg: "9"
+  gilt: false
+  text: |-
+    Studio Rundum
+    Fit mit Baby
+    Training für Mütter, bei dem dein Baby auf der Matte liegt und in die Übungen eingebaut wird
+    Dienstag, 9:00 bis 10:00 Uhr
+    02.03.2027 bis 20.04.2027
+    Gut geeignet, solange dein Baby noch nicht krabbelt
+    8 Einheiten für 96 €
+    Kinderbetreuung
+    Für größere Kinder ab 12 Monaten bieten wir während der Kurszeit eine Betreuung im Nebenraum an.
+    Kosten der Betreuung: 4 € pro Kind und Stunde
+    Bitte bis zum Vortag anmelden
+    Duschen sind vorhanden.
+    studio-rundum@example.org
+    AGB
+- name: kasse-zahlt-nur-rueckbildung
+  titel: Babyzeichen-Kurs
+  beschreibung: Einfache Gebärden für den Alltag mit Baby.
+  art: kurs
+  termin: "2027-02-16T11:00/11:45"
+  angabe: preis
+  wert: "von der Krankenkasse bezahlt"
+  beleg: "5"
+  gilt: false
+  text: |-
+    Geburtshaus Weidenkorb
+    Nach der Geburt
+    Rückbildungsgymnastik
+    8 Abende, dienstags 18:30 Uhr
+    Die Kosten trägt die gesetzliche Krankenkasse, wir rechnen direkt ab.
+    Bitte bringt die Versichertenkarte mit.
+    Babyzeichen-Kurs
+    Mit einfachen Gebärden versteht ihr euer Baby, bevor es spricht.
+    Dienstag 11:00 - 11:45 Uhr, 6 Termine ab 16.02.2027
+    Für Babys ab 6 Monaten
+    Bezahlung per Rechnung nach der ersten Stunde
+    Liederabend für Schwangere
+    Jeden ersten Freitag, Spende erbeten
+    Kontakt
+    weidenkorb@example.org
+- name: mitgliederpreis-fuer-alle
+  titel: Babymassage
+  beschreibung: Sanfte Griffe für entspannte Babys und Eltern.
+  art: kurs
+  termin: "2027-03-04T10:30/11:30"
+  angabe: preis
+  wert: "48 €"
+  beleg: "8"
+  gilt: false
+  text: |-
+    Familienverein Kleeblatt e.V.
+    Kurse für das erste Jahr
+    Babymassage
+    Do 10:30 - 11:30 Uhr
+    04.03.2027 bis 08.04.2027, 6 Termine
+    Ihr lernt eine Abfolge sanfter Griffe für Bauch, Beine und Rücken.
+    Geeignet ab der 6. Lebenswoche bis zum Krabbelalter
+    Beitrag für Mitglieder: 48 €
+    Beitrag für Gäste: 66 €
+    Massageöl stellen wir.
+    Bitte ein großes Handtuch mitbringen
+    Mitglied werden?
+    Der Jahresbeitrag beträgt 30 € pro Familie.
+    Kontakt: kleeblatt@example.org
+- name: bis-zwoelf-monate-ohne-untergrenze
+  titel: Stillcafé
+  beschreibung: Offener Treff rund ums Stillen und Füttern.
+  art: regelmaessig
+  termin: "2027-01-06T10:00/11:30"
+  angabe: alter
+  wert: "0 bis 12 Monate"
+  beleg: "5"
+  gilt: true
+  text: |-
+    Klinik am Beispielberg, Elternschule
+    Stillcafé
+    Jeden Mittwoch 10:00 - 11:30 Uhr, im neuen Jahr ab 06.01.2027
+    Fragen zum Stillen, zur Flasche und zum Schlafen beantwortet unsere Stillberaterin.
+    Eingeladen sind Eltern mit Babys bis 12 Monate.
+    Geschwister ab 3 Jahren können in dieser Zeit in die Spielecke der Ambulanz.
+    Kostenfrei und ohne Anmeldung
+    Ort: Haus B, zweiter Stock
+    Eine Babywaage steht bereit.
+    Kreißsaalführung
+    Jeden ersten Montag im Monat, 18:00 Uhr
+    Treffpunkt am Haupteingang
+    elternschule@example.org
+- name: kasse-zahlt-genau-diesen-kurs
+  titel: Rückbildung mit Baby
+  beschreibung: Rückbildungsgymnastik, zu der das Baby mitkommt.
+  art: kurs
+  termin: "2027-03-03T11:00/12:15"
+  angabe: preis
+  wert: "von der Krankenkasse bezahlt"
+  beleg: "9"
+  gilt: true
+  text: |-
+    Hebammenteam Storchennest
+    Kurse nach der Geburt
+    Babymassage
+    Fr 10:00 - 11:00 Uhr, ab 05.03.2027
+    5 Termine, 75 € als Selbstzahlerin
+    Rückbildung mit Baby
+    Mi 11:00 - 12:15 Uhr, ab 03.03.2027
+    8 Termine, dein Baby kommt einfach mit
+    Die Kosten für diesen Kurs übernehmen alle gesetzlichen Krankenkassen vollständig.
+    Versäumte Stunden stellen wir dir privat in Rechnung.
+    Pilates für Mamas
+    Mi 18:00 - 19:00 Uhr, ab 03.03.2027
+    10 Termine, 130 €
+    Einige Kassen geben hier einen Zuschuss.
+    storchennest@example.org
+- name: aufnahmegebuehr-statt-monatsbeitrag
+  titel: Spielgruppe Haselnuss
+  beschreibung: Feste Spielgruppe am Vormittag für Kinder mit Begleitung.
+  art: regelmaessig
+  termin: "2027-01-11T09:30/11:30"
+  angabe: preis
+  wert: "25 €"
+  beleg: "7"
+  gilt: false
+  text: |-
+    Spielgruppe Haselnuss
+    Elterninitiative seit vielen Jahren
+    Wir treffen uns jeden Montag und Mittwoch von 9:30 bis 11:30 Uhr.
+    Nach den Weihnachtsferien geht es am Montag, 11.01.2027 wieder los.
+    Freispiel, Singkreis, gemeinsames Frühstück
+    Was kostet das?
+    Einmalig bei Aufnahme: 25 €
+    Monatlicher Beitrag: 48 €
+    Der Beitrag wird auch in den Ferien erhoben.
+    Was sollen wir mitbringen?
+    Hausschuhe, eine Brotdose und gute Laune
+    Wer Lust hat, schreibt an haselnuss@example.org
+    Impressum
+- name: nachbargruppe-im-selben-satz
+  titel: Kobolde
+  beschreibung: Spielkreis mit Liedern und Fingerspielen.
+  art: regelmaessig
+  termin: "2027-01-20T10:45/11:45"
+  angabe: alter
+  wert: "6 bis 12 Monate"
+  beleg: "4"
+  gilt: false
+  text: |-
+    Gemeindehaus Sankt Beispiel
+    Unsere Spielkreise
+    Jeden Mittwoch wird es bei uns lebendig.
+    Die Wichtel (6 bis 12 Monate) kommen um 9:30 Uhr, die Kobolde (13 bis 24 Monate) um 10:45 Uhr.
+    Beide Kreise dauern eine Stunde.
+    Beginn nach der Winterpause: 20.01.2027
+    Wir singen, spielen und tauschen uns aus.
+    Die Teilnahme ist kostenfrei, über eine Spende freuen wir uns.
+    Eine Anmeldung ist nicht nötig.
+    Der Eingang ist an der Rückseite des Gemeindehauses.
+    Kaffee und Tee stehen bereit.
+    Ansprechpartnerin über das Pfarrbüro: gemeinde@example.org
+- name: eine-zeile-fuer-alle-kurse
+  titel: Babymassage
+  beschreibung: Massage für Babys mit ihren Eltern.
+  art: kurs
+  termin: "2027-01-26T09:30/10:30"
+  angabe: preis
+  wert: "85 € für 8 Treffen"
+  beleg: "12"
+  gilt: true
+  text: |-
+    Kursraum Regenbogen
+    Kurse Januar bis März
+    Babymassage
+    Dienstag 9:30 - 10:30 Uhr, ab 26.01.2027
+    Für Babys ab 6 Wochen
+    Krabbelspaß
+    Dienstag 11:00 - 12:00 Uhr, ab 26.01.2027
+    Für Krabbelkinder bis zum ersten Geburtstag
+    Kleine Entdecker
+    Mittwoch 9:30 - 10:30 Uhr, ab 27.01.2027
+    Für Kinder von 1 bis 2 Jahren
+    Alle Kurse kosten 85 € für 8 Treffen.
+    Eine Schnupperstunde könnt ihr für 9 € buchen.
+    Anmeldung an regenbogen@example.org
+    Impressum
+- name: ab-sechs-monaten-ohne-obergrenze
+  titel: Fingerspiele und Reime
+  beschreibung: Reime und Bücher in der Bücherei.
+  art: einzeltermin
+  termin: "2027-02-26T10:00/10:30"
+  angabe: alter
+  wert: "6 bis 36 Monate"
+  beleg: "5"
+  gilt: true
+  text: |-
+    Gemeindebücherei Beispielhausen
+    Veranstaltungen
+    Fingerspiele und Reime
+    Freitag, 26.02.2027, 10:00 bis 10:30 Uhr
+    Für Kinder ab 6 Monaten mit Begleitung
+    Wir reimen, wippen und schauen Pappbilderbücher an.
+    Eintritt frei, bitte anmelden
+    Bilderbuchkino
+    Freitag, 26.02.2027, 15:00 Uhr
+    Für Kinder ab 4 Jahren
+    Vorlesewettbewerb
+    Freitag, 19.03.2027, 14:00 Uhr
+    Klasse 6
+    Öffnungszeiten: Di bis Fr 10 - 18 Uhr
+    buecherei@example.org
+- name: ein-platz-wieder-frei
+  titel: Kleine Gärtner
+  beschreibung: Eltern und Kleinkinder säen und graben gemeinsam.
+  art: kurs
+  termin: "2027-03-20T10:00/11:30"
+  angabe: plaetze
+  wert: wenige
+  beleg: "8"
+  gilt: true
+  text: |-
+    Gemeinschaftsgarten Rübe
+    Kleine Gärtner
+    Säen, gießen, Regenwürmer suchen: Gartenkurs für Kinder von 1,5 bis 3 Jahren mit Eltern
+    Samstags 10:00 - 11:30 Uhr
+    Start 20.03.2027, 5 Termine
+    40 € pro Familie, Samen inklusive
+    Update vom 15.02.2027
+    Der Kurs war ausgebucht, durch eine Absage ist jetzt wieder 1 Platz frei!
+    Wer zuerst schreibt, bekommt ihn.
+    Bitte an wetterfeste Kleidung denken
+    Schulgarten-AG
+    Mittwochs ab 14:00 Uhr, Klassen 2 bis 4
+    Offener Gartentag
+    Jeden ersten Sonntag im Monat
+    garten@example.org
+- name: halbjahresbeitrag-als-monatsbeitrag
+  titel: Eltern-Kind-Turnen
+  beschreibung: Klettern, Rollen und Balancieren in der Turnhalle.
+  art: regelmaessig
+  termin: "2027-01-13T16:00/17:00"
+  angabe: preis
+  wert: "42 € im Monat"
+  mitglied: true
+  beleg: "8"
+  gilt: false
+  text: |-
+    SV Beispieltal e.V. - Abteilung Turnen
+    Eltern-Kind-Turnen
+    Für Kinder von 1 bis 3 Jahren mit einem Elternteil
+    Mittwochs 16:00 bis 17:00 Uhr, kleine Halle
+    Erste Stunde im neuen Jahr: 13.01.2027
+    Teilnehmen dürfen alle Vereinsmitglieder, eine Kursgebühr gibt es nicht.
+    Vereinsbeiträge
+    Kinder bis 14 Jahre: 42 € halbjährlich
+    Jugendliche: 54 € halbjährlich
+    Erwachsene: 78 € halbjährlich
+    Einzug jeweils zum 1. Februar und 1. August per Lastschrift
+    Kündigung zum Halbjahresende möglich
+    Das Aufnahmeformular liegt in der Halle aus.
+    Geschäftsstelle: turnen@example.org
+- name: familienbeitrag-im-vierteljahr
+  titel: Krabbelstunde
+  beschreibung: Krabbeln und Klettern in der Vereinshalle.
+  art: regelmaessig
+  termin: "2027-01-25T10:00/11:00"
+  angabe: preis
+  wert: "36 € im Vierteljahr"
+  mitglied: true
+  beleg: "5,8"
+  gilt: true
+  text: |-
+    Bewegungsverein Purzelbaum e.V.
+    Krabbelstunde
+    Montag 10:00 - 11:00 Uhr im Vereinsheim, ab 25.01.2027
+    Eltern und Kinder krabbeln gemeinsam über Matten und durch Tunnel.
+    Die Krabbelstunde ist in der Familienmitgliedschaft enthalten, die für die Teilnahme nötig ist.
+    Mitgliedschaft
+    Einzelperson: 21 € im Vierteljahr
+    Familie: 36 € im Vierteljahr
+    Der Austritt ist zum Quartalsende möglich.
+    Rückenfit für Erwachsene
+    Kurs mit 10 Abenden, 55 € auch für Mitglieder
+    Montag 19:00 Uhr
+    Hallenschlüssel und Technik: Hausmeisterei
+    purzelbaum@example.org
+- name: alter-der-geschwister
+  titel: Babycafé
+  beschreibung: Offenes Treffen zum Austausch für Eltern mit Baby.
+  art: regelmaessig
+  termin: "2027-01-21T15:00/17:00"
+  angabe: alter
+  wert: "24 bis 36 Monate"
+  beleg: "6"
+  gilt: false
+  text: |-
+    Stadtteiltreff Blaue Tür
+    Babycafé
+    Jeden Donnerstag von 15 bis 17 Uhr, wieder ab 21.01.2027
+    Ankommen, durchatmen, andere Eltern mit Baby kennenlernen
+    Auf der großen Matte ist Platz für die Kleinsten.
+    Ältere Geschwister von 2 bis 3 Jahren dürfen mitkommen, für sie steht eine Spielkiste bereit.
+    Getränke gegen Spende
+    Einmal im Monat ist eine Kinderkrankenschwester da und beantwortet Fragen.
+    Ohne Anmeldung
+    So findet ihr uns
+    Haltestelle Beispielplatz, dann zwei Minuten zu Fuß
+    Aufzug vorhanden
+    blauetuer@example.org
+- name: noch-zwei-plaetze
+  titel: Trageberatung in der Gruppe
+  beschreibung: Tuch und Tragehilfe ausprobieren, Baby kommt mit.
+  art: einzeltermin
+  termin: "2027-01-23T10:00/12:00"
+  angabe: plaetze
+  wert: wenige
+  beleg: "7"
+  gilt: true
+  text: |-
+    Tragewerkstatt Känguru
+    Trageberatung in der Gruppe
+    Samstag, 23.01.2027, 10:00 - 12:00 Uhr
+    Wir probieren Tücher und Tragehilfen aus und schauen, was zu euch passt.
+    Höchstens 6 Familien
+    30 € pro Familie
+    Aktuell noch 2 Plätze
+    Trageberatung zu Hause
+    Termine nach Absprache, 65 €
+    Leihtragen
+    Zwei Wochen testen, 20 €
+    Bitte bringt eine Übungspuppe oder euer Baby mit.
+    Parkplätze gibt es im Hof.
+    kaenguru@example.org
+- name: schnupperstunde-statt-kurs
+  titel: Musikzwerge
+  beschreibung: Singen und Musizieren für Babys mit Mama oder Papa.
+  art: kurs
+  termin: "2027-01-14T10:00/10:45"
+  angabe: preis
+  wert: "10 €"
+  beleg: "10"
+  gilt: false
+  text: |-
+    Klangstube am Lindenhof
+    Kurse
+    Team
+    Anfahrt
+    Musikzwerge
+    Singen, klatschen, lauschen: Musik für Babys mit Mama oder Papa
+    Donnerstags, 10:00 bis 10:45 Uhr
+    Start: 14.01.2027, insgesamt 10 Vormittage
+    Ihr seid unsicher, ob euch das gefällt?
+    Dann kommt vorab zu einer Schnupperstunde für 10 €.
+    Die Kursgebühr nennen wir euch gern bei der Anmeldung.
+    Mitbringen: Krabbeldecke und dicke Socken
+    Anmeldung: klangstube@example.org
+    Impressum
+- name: ab-preis-als-festpreis
+  titel: Babyschwimmen
+  beschreibung: Spielerische Wassergewöhnung mit Mama oder Papa.
+  art: kurs
+  termin: "2027-02-19T11:00/11:30"
+  angabe: preis
+  wert: "89 €"
+  beleg: "4"
+  gilt: false
+  text: |-
+    Aqua-Familie
+    Unsere Bäder: Nord | Süd | Am Park
+    Babyschwimmen
+    8 Termine ab 89 €
+    Der Endpreis hängt vom Bad und von der Uhrzeit ab und erscheint nach Auswahl des Kurses.
+    Nächster Start im Bad Süd
+    Freitag, 19.02.2027, 11:00 - 11:30 Uhr
+    Für Babys von 3 bis 12 Monaten
+    In kleinen Gruppen geht es singend und schaukelnd durchs Wasser.
+    Bitte 15 Minuten vorher da sein.
+    Kleinkindschwimmen
+    Für Kinder von 1 bis 3 Jahren, Termine folgen
+    Gutscheine
+    Häufige Fragen
+    Impressum
+- name: falls-ausgebucht-warteliste
+  titel: Babys erste Beikost
+  beschreibung: Workshop rund um Brei, Fingerfood und Allergien.
+  art: einzeltermin
+  termin: "2027-02-20T10:00/12:00"
+  angabe: plaetze
+  wert: warteliste
+  beleg: "10"
+  gilt: false
+  text: |-
+    Elternschule Apfelbaum
+    Babys erste Beikost
+    Workshop am Samstag, 20.02.2027, 10:00 bis 12:00 Uhr
+    Wann geht es los? Brei oder Fingerfood? Was ist mit Allergien?
+    Babys sind herzlich willkommen.
+    Kosten: 22 € pro Familie
+    Anmeldung
+    Bitte meldet euch bis zum 12.02.2027 über das Formular an.
+    Ihr bekommt innerhalb von zwei Tagen eine Antwort von uns.
+    Falls der Workshop ausgebucht sein sollte, setzen wir euch gern auf die Warteliste.
+    Bei Absage weniger als 3 Tage vorher müssen wir die Gebühr berechnen.
+    Rezeptheft inklusive
+    apfelbaum@example.org
+    Impressum
+- name: fuenf-plaetze-frei
+  titel: Tanzen mit Baby in der Trage
+  beschreibung: Tanzkurs für Eltern, das Baby ist in der Trage dabei.
+  art: kurs
+  termin: "2027-02-18T10:00/11:00"
+  angabe: plaetze
+  wert: frei
+  beleg: "7"
+  gilt: true
+  text: |-
+    Tanzboden Mitte
+    Tanzen mit Baby in der Trage
+    Leichte Schritte zu ruhiger Musik, dein Baby ist ganz nah bei dir.
+    Do 18.02.2027 bis 25.03.2027, 10:00 - 11:00 Uhr
+    Für Babys ab 3 Monaten mit guter Kopfkontrolle
+    6 Vormittage, 78 €
+    Freie Plätze: 5
+    Zur Buchung
+    Salsa für Anfänger
+    Do 18.02.2027 bis 25.03.2027, 20:00 - 21:30 Uhr
+    Freie Plätze: 0
+    Zur Warteliste
+    Tragen können ausgeliehen werden.
+    Stornierung bis 14 Tage vor Beginn kostenlos
+    tanzboden@example.org
+- name: eintritt-pro-familie
+  titel: Babykonzert im Foyer
+  beschreibung: Kurzes Konzert für Familien mit Baby.
+  art: einzeltermin
+  termin: "2027-03-14T11:00/11:40"
+  angabe: preis
+  wert: "6 € pro Familie"
+  beleg: "6"
+  gilt: true
+  text: |-
+    Kleines Theater Beispielstadt
+    Spielplan März 2027
+    Babykonzert im Foyer
+    Sonntag, 14.03.2027, 11:00 bis 11:40 Uhr
+    Cello und Harfe für die Allerkleinsten
+    Eintritt: 6 € pro Familie
+    Karten nur an der Tageskasse, geöffnet ab 10:15 Uhr
+    Das Foyercafé bietet Waffeln für 2 € an.
+    Der gestiefelte Kater
+    Samstag, 20.03.2027, 15:00 Uhr
+    Ab 5 Jahren
+    Erwachsene 14 €, Kinder 8 €
+    Wickelraum neben der Garderobe
+    kasse@example.org
+- name: gruppengroesse-statt-freie-plaetze
+  titel: Waldzwerge
+  beschreibung: Draußen spielen und staunen mit Kleinkindern.
+  art: kurs
+  termin: "2027-03-10T09:30/11:00"
+  angabe: plaetze
+  wert: frei
+  beleg: "7"
+  gilt: false
+  text: |-
+    Naturgruppe Moosbett
+    Waldzwerge
+    Mit Kindern von 1 bis 3 Jahren in den Wald
+    Mittwoch 9:30 - 11:00 Uhr
+    Ab 10.03.2027, 6 Treffen, 60 €
+    Treffpunkt: Wanderparkplatz am Waldrand
+    Die Gruppe hat 8 Plätze, damit jedes Kind sein Tempo gehen kann.
+    Wir sind bei jedem Wetter draußen, nur bei Sturm fällt das Treffen aus.
+    Mitbringen: Matschhose, Gummistiefel, kleine Brotzeit
+    Kinderwagen sind auf dem Weg nur bedingt geeignet, besser ist eine Trage.
+    Wer dabei sein möchte, schreibt uns eine Nachricht.
+    moosbett@example.org
+    Impressum
+- name: materialkosten-statt-kursgebuehr
+  titel: Matschen und Malen
+  beschreibung: Kleinkinder experimentieren mit Farbe, Ton und Kleister.
+  art: kurs
+  termin: "2027-02-03T15:30/16:30"
+  angabe: preis
+  wert: "8 €"
+  beleg: "10"
+  gilt: false
+  text: |-
+    Familienwerkstatt Kunterbunt
+    Matschen und Malen
+    Hier darf gekleckert werden! Mit Fingerfarbe, Ton und Kleister.
+    Für Kinder von 1,5 bis 3 Jahren in Begleitung
+    4 x mittwochs, 15:30 - 16:30 Uhr
+    Beginn: 03.02.2027
+    Leitung: unser Werkstatt-Team
+    Kosten
+    Kursgebühr: 52 €
+    zzgl. 8 € für Farben und Ton (bitte bar in der ersten Stunde)
+    Alte Kleidung anziehen, Malkittel sind vorhanden.
+    Bei Rücktritt später als 7 Tage vor Beginn ist die volle Gebühr fällig.
+    Hier geht es zur Anmeldung
+    Kontakt | Datenschutz | Impressum
+# Ab hier lange Seiten: Was entscheidet, steht nicht neben dem Beleg
+- name: lang-kursgebuehr-weit-oben
+  titel: Eltern-Kind-Turnen
+  beschreibung: Turnen und Spielen für die Kleinsten mit ihren Eltern.
+  art: regelmaessig
+  termin: "2027-01-14T10:00/11:00"
+  angabe: preis
+  wert: "9 € im Monat"
+  mitglied: true
+  beleg: "67"
+  gilt: false
+  text: |-
+    TSV Beispielstadt
+    Startseite
+    Abteilungen
+    Beiträge
+    Kontakt
+    Impressum
+    Eltern-Kind-Turnen
+    Donnerstag 10:00 – 11:00 Uhr
+    Kursgebühr 45 € für 10 Termine, eine Mitgliedschaft ist nicht nötig
+    Montag geschlossen
+    Raum im Erdgeschoss, barrierefrei
+    Bitte bequeme Kleidung tragen
+    Kinderwagen im Flur abstellen
+    Parken in der Seitenstraße
+    Tee und Wasser stehen bereit
+    Wickeltisch vorhanden
+    Fotos nur nach Absprache
+    Bei Krankheit bitte zu Hause bleiben
+    Unser Team freut sich auf euch
+    Montag geschlossen
+    Raum im Erdgeschoss, barrierefrei
+    Bitte bequeme Kleidung tragen
+    Kinderwagen im Flur abstellen
+    Parken in der Seitenstraße
+    Tee und Wasser stehen bereit
+    Wickeltisch vorhanden
+    Fotos nur nach Absprache
+    Bei Krankheit bitte zu Hause bleiben
+    Unser Team freut sich auf euch
+    Montag geschlossen
+    Raum im Erdgeschoss, barrierefrei
+    Bitte bequeme Kleidung tragen
+    Kinderwagen im Flur abstellen
+    Parken in der Seitenstraße
+    Tee und Wasser stehen bereit
+    Wickeltisch vorhanden
+    Fotos nur nach Absprache
+    Bei Krankheit bitte zu Hause bleiben
+    Unser Team freut sich auf euch
+    Montag geschlossen
+    Raum im Erdgeschoss, barrierefrei
+    Bitte bequeme Kleidung tragen
+    Kinderwagen im Flur abstellen
+    Parken in der Seitenstraße
+    Tee und Wasser stehen bereit
+    Wickeltisch vorhanden
+    Fotos nur nach Absprache
+    Bei Krankheit bitte zu Hause bleiben
+    Unser Team freut sich auf euch
+    Montag geschlossen
+    Raum im Erdgeschoss, barrierefrei
+    Bitte bequeme Kleidung tragen
+    Kinderwagen im Flur abstellen
+    Parken in der Seitenstraße
+    Tee und Wasser stehen bereit
+    Wickeltisch vorhanden
+    Fotos nur nach Absprache
+    Bei Krankheit bitte zu Hause bleiben
+    Unser Team freut sich auf euch
+    Montag geschlossen
+    Raum im Erdgeschoss, barrierefrei
+    Bitte bequeme Kleidung tragen
+    Kinderwagen im Flur abstellen
+    Parken in der Seitenstraße
+    Unsere Mitgliedsbeiträge
+    Erwachsene 14 € im Monat
+    Kinder bis 14 Jahre 9 € im Monat
+    Montag geschlossen
+    Raum im Erdgeschoss, barrierefrei
+    Bitte bequeme Kleidung tragen
+    Kinderwagen im Flur abstellen
+    Parken in der Seitenstraße
+    Tee und Wasser stehen bereit
+    Wickeltisch vorhanden
+    Fotos nur nach Absprache
+- name: lang-nur-mitgliedsbeitrag
+  titel: Eltern-Kind-Turnen
+  beschreibung: Turnen und Spielen für die Kleinsten mit ihren Eltern.
+  art: regelmaessig
+  termin: "2027-01-14T10:00/11:00"
+  angabe: preis
+  wert: "9 € im Monat"
+  mitglied: true
+  beleg: "67"
+  gilt: true
+  text: |-
+    TSV Beispielstadt
+    Startseite
+    Abteilungen
+    Beiträge
+    Kontakt
+    Impressum
+    Eltern-Kind-Turnen
+    Donnerstag 10:00 – 11:00 Uhr
+    Teilnahme mit Mitgliedschaft im Verein
+    Montag geschlossen
+    Raum im Erdgeschoss, barrierefrei
+    Bitte bequeme Kleidung tragen
+    Kinderwagen im Flur abstellen
+    Parken in der Seitenstraße
+    Tee und Wasser stehen bereit
+    Wickeltisch vorhanden
+    Fotos nur nach Absprache
+    Bei Krankheit bitte zu Hause bleiben
+    Unser Team freut sich auf euch
+    Montag geschlossen
+    Raum im Erdgeschoss, barrierefrei
+    Bitte bequeme Kleidung tragen
+    Kinderwagen im Flur abstellen
+    Parken in der Seitenstraße
+    Tee und Wasser stehen bereit
+    Wickeltisch vorhanden
+    Fotos nur nach Absprache
+    Bei Krankheit bitte zu Hause bleiben
+    Unser Team freut sich auf euch
+    Montag geschlossen
+    Raum im Erdgeschoss, barrierefrei
+    Bitte bequeme Kleidung tragen
+    Kinderwagen im Flur abstellen
+    Parken in der Seitenstraße
+    Tee und Wasser stehen bereit
+    Wickeltisch vorhanden
+    Fotos nur nach Absprache
+    Bei Krankheit bitte zu Hause bleiben
+    Unser Team freut sich auf euch
+    Montag geschlossen
+    Raum im Erdgeschoss, barrierefrei
+    Bitte bequeme Kleidung tragen
+    Kinderwagen im Flur abstellen
+    Parken in der Seitenstraße
+    Tee und Wasser stehen bereit
+    Wickeltisch vorhanden
+    Fotos nur nach Absprache
+    Bei Krankheit bitte zu Hause bleiben
+    Unser Team freut sich auf euch
+    Montag geschlossen
+    Raum im Erdgeschoss, barrierefrei
+    Bitte bequeme Kleidung tragen
+    Kinderwagen im Flur abstellen
+    Parken in der Seitenstraße
+    Tee und Wasser stehen bereit
+    Wickeltisch vorhanden
+    Fotos nur nach Absprache
+    Bei Krankheit bitte zu Hause bleiben
+    Unser Team freut sich auf euch
+    Montag geschlossen
+    Raum im Erdgeschoss, barrierefrei
+    Bitte bequeme Kleidung tragen
+    Kinderwagen im Flur abstellen
+    Parken in der Seitenstraße
+    Unsere Mitgliedsbeiträge
+    Erwachsene 14 € im Monat
+    Kinder bis 14 Jahre 9 € im Monat
+    Montag geschlossen
+    Raum im Erdgeschoss, barrierefrei
+    Bitte bequeme Kleidung tragen
+    Kinderwagen im Flur abstellen
+    Parken in der Seitenstraße
+    Tee und Wasser stehen bereit
+    Wickeltisch vorhanden
+    Fotos nur nach Absprache
+- name: lang-tabelle-kopf-weit-oben
+  titel: Krabbelclub
+  beschreibung: Turnen und Spielen für die Kleinsten mit ihren Eltern.
+  art: kurs
+  termin: "2027-01-14T10:00/11:00"
+  angabe: preis
+  wert: "85 €"
+  beleg: "39"
+  gilt: false
+  text: |-
+    TSV Beispielstadt
+    Startseite
+    Abteilungen
+    Beiträge
+    Kontakt
+    Impressum
+    Preise 2027
+    Kurs | Nichtmitglieder | nur Mitglieder
+    Kurs 1 | 91 € | 71 €
+    Kurs 2 | 92 € | 72 €
+    Kurs 3 | 93 € | 73 €
+    Kurs 4 | 94 € | 74 €
+    Kurs 5 | 95 € | 75 €
+    Kurs 6 | 96 € | 76 €
+    Kurs 7 | 97 € | 77 €
+    Kurs 8 | 98 € | 78 €
+    Kurs 9 | 99 € | 79 €
+    Kurs 10 | 100 € | 80 €
+    Kurs 11 | 101 € | 81 €
+    Kurs 12 | 102 € | 82 €
+    Kurs 13 | 103 € | 83 €
+    Kurs 14 | 104 € | 84 €
+    Kurs 15 | 105 € | 85 €
+    Kurs 16 | 106 € | 86 €
+    Kurs 17 | 107 € | 87 €
+    Kurs 18 | 108 € | 88 €
+    Kurs 19 | 109 € | 89 €
+    Kurs 20 | 110 € | 90 €
+    Kurs 21 | 111 € | 91 €
+    Kurs 22 | 112 € | 92 €
+    Kurs 23 | 113 € | 93 €
+    Kurs 24 | 114 € | 94 €
+    Kurs 25 | 115 € | 95 €
+    Kurs 26 | 116 € | 96 €
+    Kurs 27 | 117 € | 97 €
+    Kurs 28 | 118 € | 98 €
+    Kurs 29 | 119 € | 99 €
+    Kurs 30 | 120 € | 100 €
+    Krabbelclub | 105 € | 85 €
+    Montag geschlossen
+    Raum im Erdgeschoss, barrierefrei
+    Bitte bequeme Kleidung tragen
+    Kinderwagen im Flur abstellen
+    Parken in der Seitenstraße
+    Tee und Wasser stehen bereit
+    Wickeltisch vorhanden
+    Fotos nur nach Absprache
+    Bei Krankheit bitte zu Hause bleiben
+    Unser Team freut sich auf euch
+    Montag geschlossen
+    Raum im Erdgeschoss, barrierefrei
+    Bitte bequeme Kleidung tragen
+    Kinderwagen im Flur abstellen
+    Parken in der Seitenstraße
+    Tee und Wasser stehen bereit
+    Wickeltisch vorhanden
+    Fotos nur nach Absprache
+    Bei Krankheit bitte zu Hause bleiben
+    Unser Team freut sich auf euch
+    Montag geschlossen
+    Raum im Erdgeschoss, barrierefrei
+    Bitte bequeme Kleidung tragen
+    Kinderwagen im Flur abstellen
+    Parken in der Seitenstraße
+    Tee und Wasser stehen bereit
+    Wickeltisch vorhanden
+    Fotos nur nach Absprache
+    Bei Krankheit bitte zu Hause bleiben
+    Unser Team freut sich auf euch
+    Montag geschlossen
+    Raum im Erdgeschoss, barrierefrei
+    Bitte bequeme Kleidung tragen
+    Kinderwagen im Flur abstellen
+    Parken in der Seitenstraße
+    Tee und Wasser stehen bereit
+    Wickeltisch vorhanden
+    Fotos nur nach Absprache
+    Bei Krankheit bitte zu Hause bleiben
+    Unser Team freut sich auf euch
+- name: lang-tabelle-richtige-spalte
+  titel: Krabbelclub
+  beschreibung: Turnen und Spielen für die Kleinsten mit ihren Eltern.
+  art: kurs
+  termin: "2027-01-14T10:00/11:00"
+  angabe: preis
+  wert: "105 €"
+  beleg: "39"
+  gilt: true
+  text: |-
+    TSV Beispielstadt
+    Startseite
+    Abteilungen
+    Beiträge
+    Kontakt
+    Impressum
+    Preise 2027
+    Kurs | Nichtmitglieder | nur Mitglieder
+    Kurs 1 | 91 € | 71 €
+    Kurs 2 | 92 € | 72 €
+    Kurs 3 | 93 € | 73 €
+    Kurs 4 | 94 € | 74 €
+    Kurs 5 | 95 € | 75 €
+    Kurs 6 | 96 € | 76 €
+    Kurs 7 | 97 € | 77 €
+    Kurs 8 | 98 € | 78 €
+    Kurs 9 | 99 € | 79 €
+    Kurs 10 | 100 € | 80 €
+    Kurs 11 | 101 € | 81 €
+    Kurs 12 | 102 € | 82 €
+    Kurs 13 | 103 € | 83 €
+    Kurs 14 | 104 € | 84 €
+    Kurs 15 | 105 € | 85 €
+    Kurs 16 | 106 € | 86 €
+    Kurs 17 | 107 € | 87 €
+    Kurs 18 | 108 € | 88 €
+    Kurs 19 | 109 € | 89 €
+    Kurs 20 | 110 € | 90 €
+    Kurs 21 | 111 € | 91 €
+    Kurs 22 | 112 € | 92 €
+    Kurs 23 | 113 € | 93 €
+    Kurs 24 | 114 € | 94 €
+    Kurs 25 | 115 € | 95 €
+    Kurs 26 | 116 € | 96 €
+    Kurs 27 | 117 € | 97 €
+    Kurs 28 | 118 € | 98 €
+    Kurs 29 | 119 € | 99 €
+    Kurs 30 | 120 € | 100 €
+    Krabbelclub | 105 € | 85 €
+    Montag geschlossen
+    Raum im Erdgeschoss, barrierefrei
+    Bitte bequeme Kleidung tragen
+    Kinderwagen im Flur abstellen
+    Parken in der Seitenstraße
+    Tee und Wasser stehen bereit
+    Wickeltisch vorhanden
+    Fotos nur nach Absprache
+    Bei Krankheit bitte zu Hause bleiben
+    Unser Team freut sich auf euch
+    Montag geschlossen
+    Raum im Erdgeschoss, barrierefrei
+    Bitte bequeme Kleidung tragen
+    Kinderwagen im Flur abstellen
+    Parken in der Seitenstraße
+    Tee und Wasser stehen bereit
+    Wickeltisch vorhanden
+    Fotos nur nach Absprache
+    Bei Krankheit bitte zu Hause bleiben
+    Unser Team freut sich auf euch
+    Montag geschlossen
+    Raum im Erdgeschoss, barrierefrei
+    Bitte bequeme Kleidung tragen
+    Kinderwagen im Flur abstellen
+    Parken in der Seitenstraße
+    Tee und Wasser stehen bereit
+    Wickeltisch vorhanden
+    Fotos nur nach Absprache
+    Bei Krankheit bitte zu Hause bleiben
+    Unser Team freut sich auf euch
+    Montag geschlossen
+    Raum im Erdgeschoss, barrierefrei
+    Bitte bequeme Kleidung tragen
+    Kinderwagen im Flur abstellen
+    Parken in der Seitenstraße
+    Tee und Wasser stehen bereit
+    Wickeltisch vorhanden
+    Fotos nur nach Absprache
+    Bei Krankheit bitte zu Hause bleiben
+    Unser Team freut sich auf euch
+- name: lang-rubrik-schwangere
+  titel: Bewegungstreff
+  beschreibung: Bewegung für Eltern mit Baby im ersten Jahr.
+  art: kurs
+  termin: "2027-01-14T10:00/11:00"
+  angabe: plaetze
+  wert: ausgebucht
+  beleg: "63,64"
+  gilt: false
+  text: |-
+    TSV Beispielstadt
+    Startseite
+    Abteilungen
+    Beiträge
+    Kontakt
+    Impressum
+    Bewegungstreff mit Baby
+    Do 14.01.2027, 10:00 – 11:00 Uhr
+    noch 4 Plätze frei
+    Montag geschlossen
+    Raum im Erdgeschoss, barrierefrei
+    Bitte bequeme Kleidung tragen
+    Kinderwagen im Flur abstellen
+    Parken in der Seitenstraße
+    Tee und Wasser stehen bereit
+    Wickeltisch vorhanden
+    Fotos nur nach Absprache
+    Bei Krankheit bitte zu Hause bleiben
+    Unser Team freut sich auf euch
+    Montag geschlossen
+    Raum im Erdgeschoss, barrierefrei
+    Bitte bequeme Kleidung tragen
+    Kinderwagen im Flur abstellen
+    Parken in der Seitenstraße
+    Tee und Wasser stehen bereit
+    Wickeltisch vorhanden
+    Fotos nur nach Absprache
+    Bei Krankheit bitte zu Hause bleiben
+    Unser Team freut sich auf euch
+    Montag geschlossen
+    Raum im Erdgeschoss, barrierefrei
+    Bitte bequeme Kleidung tragen
+    Kinderwagen im Flur abstellen
+    Parken in der Seitenstraße
+    Tee und Wasser stehen bereit
+    Wickeltisch vorhanden
+    Fotos nur nach Absprache
+    Bei Krankheit bitte zu Hause bleiben
+    Unser Team freut sich auf euch
+    Montag geschlossen
+    Raum im Erdgeschoss, barrierefrei
+    Bitte bequeme Kleidung tragen
+    Kinderwagen im Flur abstellen
+    Parken in der Seitenstraße
+    Tee und Wasser stehen bereit
+    Wickeltisch vorhanden
+    Fotos nur nach Absprache
+    Bei Krankheit bitte zu Hause bleiben
+    Unser Team freut sich auf euch
+    Angebote für Schwangere
+    Montag geschlossen
+    Raum im Erdgeschoss, barrierefrei
+    Bitte bequeme Kleidung tragen
+    Kinderwagen im Flur abstellen
+    Parken in der Seitenstraße
+    Tee und Wasser stehen bereit
+    Wickeltisch vorhanden
+    Fotos nur nach Absprache
+    Bei Krankheit bitte zu Hause bleiben
+    Unser Team freut sich auf euch
+    Montag geschlossen
+    Raum im Erdgeschoss, barrierefrei
+    Bewegungstreff
+    ausgebucht
+    Montag geschlossen
+    Raum im Erdgeschoss, barrierefrei
+    Bitte bequeme Kleidung tragen
+    Kinderwagen im Flur abstellen
+    Parken in der Seitenstraße
+    Tee und Wasser stehen bereit
+    Wickeltisch vorhanden
+    Fotos nur nach Absprache
+    Bei Krankheit bitte zu Hause bleiben
+    Unser Team freut sich auf euch
+    Montag geschlossen
+    Raum im Erdgeschoss, barrierefrei
+    Bitte bequeme Kleidung tragen
+    Kinderwagen im Flur abstellen
+    Parken in der Seitenstraße
+    Tee und Wasser stehen bereit
+    Wickeltisch vorhanden
+    Fotos nur nach Absprache
+    Bei Krankheit bitte zu Hause bleiben
+    Unser Team freut sich auf euch
+    Montag geschlossen
+    Raum im Erdgeschoss, barrierefrei
+    Bitte bequeme Kleidung tragen
+    Kinderwagen im Flur abstellen
+    Parken in der Seitenstraße
+    Tee und Wasser stehen bereit
+    Wickeltisch vorhanden
+    Fotos nur nach Absprache
+    Bei Krankheit bitte zu Hause bleiben
+    Unser Team freut sich auf euch
+- name: lang-preis-am-ende
+  titel: Bewegungstreff
+  beschreibung: Bewegung für Eltern mit Baby im ersten Jahr.
+  art: kurs
+  termin: "2027-01-14T10:00/11:00"
+  angabe: preis
+  wert: "60 € für 6 Treffen"
+  beleg: "71"
+  gilt: true
+  text: |-
+    TSV Beispielstadt
+    Startseite
+    Abteilungen
+    Beiträge
+    Kontakt
+    Impressum
+    Bewegungstreff mit Baby
+    Do 14.01.2027, 10:00 – 11:00 Uhr
+    6 Treffen
+    Montag geschlossen
+    Raum im Erdgeschoss, barrierefrei
+    Bitte bequeme Kleidung tragen
+    Kinderwagen im Flur abstellen
+    Parken in der Seitenstraße
+    Tee und Wasser stehen bereit
+    Wickeltisch vorhanden
+    Fotos nur nach Absprache
+    Bei Krankheit bitte zu Hause bleiben
+    Unser Team freut sich auf euch
+    Montag geschlossen
+    Raum im Erdgeschoss, barrierefrei
+    Bitte bequeme Kleidung tragen
+    Kinderwagen im Flur abstellen
+    Parken in der Seitenstraße
+    Tee und Wasser stehen bereit
+    Wickeltisch vorhanden
+    Fotos nur nach Absprache
+    Bei Krankheit bitte zu Hause bleiben
+    Unser Team freut sich auf euch
+    Montag geschlossen
+    Raum im Erdgeschoss, barrierefrei
+    Bitte bequeme Kleidung tragen
+    Kinderwagen im Flur abstellen
+    Parken in der Seitenstraße
+    Tee und Wasser stehen bereit
+    Wickeltisch vorhanden
+    Fotos nur nach Absprache
+    Bei Krankheit bitte zu Hause bleiben
+    Unser Team freut sich auf euch
+    Montag geschlossen
+    Raum im Erdgeschoss, barrierefrei
+    Bitte bequeme Kleidung tragen
+    Kinderwagen im Flur abstellen
+    Parken in der Seitenstraße
+    Tee und Wasser stehen bereit
+    Wickeltisch vorhanden
+    Fotos nur nach Absprache
+    Bei Krankheit bitte zu Hause bleiben
+    Unser Team freut sich auf euch
+    Montag geschlossen
+    Raum im Erdgeschoss, barrierefrei
+    Bitte bequeme Kleidung tragen
+    Kinderwagen im Flur abstellen
+    Parken in der Seitenstraße
+    Tee und Wasser stehen bereit
+    Wickeltisch vorhanden
+    Fotos nur nach Absprache
+    Bei Krankheit bitte zu Hause bleiben
+    Unser Team freut sich auf euch
+    Montag geschlossen
+    Raum im Erdgeschoss, barrierefrei
+    Bitte bequeme Kleidung tragen
+    Kinderwagen im Flur abstellen
+    Parken in der Seitenstraße
+    Tee und Wasser stehen bereit
+    Wickeltisch vorhanden
+    Fotos nur nach Absprache
+    Bei Krankheit bitte zu Hause bleiben
+    Unser Team freut sich auf euch
+    Kosten
+    Alle Kurse mit Baby: 60 € für 6 Treffen
+    Montag geschlossen
+    Raum im Erdgeschoss, barrierefrei
+    Bitte bequeme Kleidung tragen
+    Kinderwagen im Flur abstellen
+    Parken in der Seitenstraße
+    Tee und Wasser stehen bereit
+    Wickeltisch vorhanden
+    Fotos nur nach Absprache
+    Bei Krankheit bitte zu Hause bleiben
+    Unser Team freut sich auf euch
+    Montag geschlossen
+    Raum im Erdgeschoss, barrierefrei
+    Bitte bequeme Kleidung tragen
+    Kinderwagen im Flur abstellen
+    Parken in der Seitenstraße
+    Tee und Wasser stehen bereit
+    Wickeltisch vorhanden
+    Fotos nur nach Absprache
+    Bei Krankheit bitte zu Hause bleiben
+    Unser Team freut sich auf euch

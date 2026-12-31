@@ -1,0 +1,80 @@
+# Geburtszeiträume zählen beim Kurs ab dem ersten Termin (jüngstes bis ältestes Kind); bei der laufenden offenen Stunde lässt sich daraus kein festes Alter ableiten.
+heute: "2027-01-04"
+anbieter: Musikschule Notenbaum
+hinweise: []
+seiten:
+  - url: https://example.org/notenbaum/eltern-kind
+    text: |-
+      Eltern-Kind-Kurse - Musikschule Notenbaum
+      Suche öffnen
+      Schriftgröße ändern
+      Unterricht
+      Instrumente
+      Gesang
+      Ensembles
+      Eltern-Kind-Kurse
+      Musikalische Früherziehung
+      Anmeldung
+      Entgeltordnung (PDF)
+      Veranstaltungen
+      Musik von Anfang an
+      Mit Liedern, Kniereitern und Tüchern entdecken die Jüngsten gemeinsam mit einem Erwachsenen die Welt der Klänge.
+      Kurse Januar bis März 2027
+      Notenzwerge 1
+      geb. Juli bis September 2026
+      Donnerstag, 9:30 Uhr - 10:15 Uhr
+      Beginn 14.01.2027
+      10 x 45 Min.
+      Entgelt 88,50 €
+      Notenzwerge 2
+      geboren zwischen 01.03.2025 und 28.02.2026
+      Dienstag, 16:00 Uhr - 16:45 Uhr
+      Beginn 12.01.2027
+      10 x 45 Min.
+      Entgelt 88,50 €
+      Offene Musikstunde
+      jeden Freitag 10:00 - 10:45 Uhr (nicht in den Ferien), wieder ab 15.01.2027
+      für Kinder der Jahrgänge 2024 und 2025
+      ohne Anmeldung, Entgelt siehe Entgeltordnung
+      Musikalische Früherziehung
+      für Kinder ab 4 Jahren, Jahreskurs, 26 € monatlich
+      Anmeldeschluss für alle Kurse ist eine Woche vor Beginn.
+      Die Platzvergabe erfolgt nach Eingang der Anmeldung.
+      Ihre Lehrkräfte
+      Weiterlesen
+      Sekretariat: Notenweg 8, Mo-Fr 10-13 Uhr
+      Impressum
+      Datenschutz
+      Barrierefreiheit
+angebote:
+  - titel: Notenzwerge 1
+    beschreibung: Lieder und Kniereiter für die Jüngsten.
+    art: kurs
+    termine:
+      - 2027-01-14T09:30/2027-01-14T10:15
+      - 2027-01-21T09:30/2027-01-21T10:15
+    ort: Musikschule Notenbaum, Notenweg 8
+    luecken:
+      preis: 88,50 €
+      alter: 3-6
+      plaetze: null
+  - titel: Notenzwerge 2
+    beschreibung: Musik und Bewegung mit Tüchern und Trommeln.
+    art: kurs
+    termine:
+      - 2027-01-12T16:00/2027-01-12T16:45
+      - 2027-01-19T16:00/2027-01-19T16:45
+    ort: Musikschule Notenbaum, Notenweg 8
+    luecken:
+      alter: 10-22
+      plaetze: null
+  - titel: Offene Musikstunde
+    beschreibung: Offenes Singen ohne Anmeldung.
+    art: regelmaessig
+    termine:
+      - 2027-01-15T10:00/2027-01-15T10:45
+      - 2027-01-22T10:00/2027-01-22T10:45
+    ort: Musikschule Notenbaum, Notenweg 8
+    luecken:
+      preis: null
+      alter: null

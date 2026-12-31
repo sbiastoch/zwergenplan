@@ -125,6 +125,7 @@ function runOf(c: QualityCase, offers: readonly Offer[], freeDays: Readonly<Reco
 }
 
 const viewOf = (text: string): UnitView => ({
+  isRead: true,
   provider: PROVIDER,
   unit: `seite:${LIST}`,
   events: [],

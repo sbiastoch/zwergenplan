@@ -184,10 +184,10 @@ describe("unitLosses: Verluste je gated Einheit", () => {
     expect(losses({ previous: [overnight], a: [], b: [overnight], origins: { lost0001: `${P}#00` } })).toHaveLength(1);
   });
 
-  it("Ursprung in einer nicht gated Einheit: Verlust an der gated Einheit, ohne Urteil (crossUnit)", () => {
+  it("Ursprung in einer nicht gated Einheit: Verlust an der Einheit, aus der das Angebot stammt, ohne Urteil (crossUnit)", () => {
     // (a) und (b) unterscheiden sich nur in den gated Einheiten: Der Verlust kommt von einer neuen Fassung
     expect(losses({ previous: [lost], a: [], b: [lost], origins: { lost0001: `${P}#01` } })).toEqual([
-      { providerId: P, unit: A, lost: [lost], crossUnit: true },
+      { providerId: P, unit: B, lost: [lost], crossUnit: true },
     ]);
   });
 
@@ -202,7 +202,7 @@ describe("unitLosses: Verluste je gated Einheit", () => {
     expect(r).toEqual([{ providerId: P, unit: A, lost: [y, x] }]);
   });
 
-  it("eigener Verlust und Verlust über eine nicht gated Einheit: eine Gruppe mit crossUnit", () => {
+  it("eigener Verlust und Verlust über eine nicht gated Einheit: zwei Gruppen", () => {
     const own = offer("aa000001");
     const cross = offer("zz000001");
     const r = losses({
@@ -211,10 +211,13 @@ describe("unitLosses: Verluste je gated Einheit", () => {
       b: [own, cross],
       origins: { aa000001: `${P}#00`, zz000001: `${P}#01` },
     });
-    expect(r).toEqual([{ providerId: P, unit: A, lost: [own, cross], crossUnit: true }]);
+    expect(r).toEqual([
+      { providerId: P, unit: B, lost: [cross], crossUnit: true },
+      { providerId: P, unit: A, lost: [own] },
+    ]);
   });
 
-  it("Ursprung über mergeParts: dasselbe Angebot auf zwei Seiten liegt im Batch der ersten; ist nur B gated, Verlust ohne Urteil an B", () => {
+  it("Ursprung über mergeParts: dasselbe Angebot auf zwei Seiten liegt im Batch der ersten; ist nur B gated, Verlust ohne Urteil an A", () => {
     const shared = event({ title: "Babymassage", sourceUrl: URL_B });
     const before = { [P]: raw({ [A]: unit([shared], { partsHash: "f1" }), [B]: unit([shared], { partsHash: "f1" }) }) };
     const night0 = build(before);
@@ -232,7 +235,7 @@ describe("unitLosses: Verluste je gated Einheit", () => {
       gated: new Map([[P, new Set([B])]]),
       today: TODAY,
     });
-    expect(r.map((l) => [l.unit, l.lost.map((o) => o.id), l.crossUnit])).toEqual([[B, [id], true]]);
+    expect(r.map((l) => [l.unit, l.lost.map((o) => o.id), l.crossUnit])).toEqual([[A, [id], true]]);
     // ist A gated, ist es ein Verlust von A
     const ra = unitLosses({
       previous: night0.file,
@@ -256,7 +259,7 @@ describe("judgeInputOf: Eingabe des Richters", () => {
       layout: { pageUrls: [URL_A], candidates: 0 },
       lost: o.lost,
       events: o.events,
-      a: file(o.a ?? []),
+      carried: o.a ?? [],
       previous: file(o.previous ?? o.lost),
       window: WINDOW,
     });
@@ -298,7 +301,7 @@ describe("judgeInputOf: Eingabe des Richters", () => {
       layout: { pageUrls: [], candidates: 0 },
       lost: [],
       events: [concert("Babykonzert")],
-      a: file([]),
+      carried: [],
       previous: file([]),
       window: { ...WINDOW, from: "2026-10-11" },
     });

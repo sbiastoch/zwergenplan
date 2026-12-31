@@ -1,0 +1,66 @@
+# Preis und „noch 3 Plätze frei“ gehören zum Kurs für größere Kinder; für die Babykurse nennt die Seite nur das Alter.
+heute: "2027-01-04"
+anbieter: Hallenbad Musterau
+hinweise: []
+seiten:
+  - url: https://example.org/musterau/kurse
+    text: |-
+      Hallenbad Musterau
+      Bäder
+      Hallenbad
+      Freibad
+      Sauna
+      Kurse
+      Aquafitness
+      Kinderkurse
+      Tarife
+      Störungen melden
+      Wasserwerte
+      Kinderkurse im Hallenbad
+      Wasserflöhe
+      für Babys von 5 bis 12 Monaten in Begleitung
+      Mittwoch, 9:30-10:00 Uhr, Start 13.01.2027, 8 Einheiten
+      Die Gebühr für diesen Kurs wird zurzeit neu kalkuliert und bei der Anmeldung mitgeteilt.
+      Seepferdchen-Vorbereitung
+      für Kinder von 4 bis 6 Jahren ohne Begleitung
+      Mittwoch, 15:00-15:45 Uhr, Start 13.01.2027, 10 Einheiten
+      Kursgebühr 119,00 €
+      noch 3 Plätze frei
+      Planschen am Sonntag
+      Sonntag, 17.01.2027, 9:00-11:00 Uhr
+      Warmbadetag im Lehrbecken mit Matten, Bällen und Gießkannen, Kinder bis 3 Jahre und ihre Eltern haben das Becken für sich.
+      Bronze-Kurs
+      ab 8 Jahren, Do 16:00-16:45 Uhr, Start 14.01.2027
+      Kursgebühr 99,00 €
+      ausgebucht
+      Kursanmeldung
+      an der Kasse, ganzjährig zu den Öffnungszeiten
+      Bitte beachten Sie: Kursgebühren werden nicht erstattet, auch nicht bei Krankheit.
+      Parken: 2 h mit Parkscheibe
+      Badstr. 100
+      Stadtwerke Musterau
+      Karriere
+      Impressum
+      Datenschutz
+angebote:
+  - titel: Wasserflöhe
+    beschreibung: Babyschwimmen in Begleitung.
+    art: kurs
+    termine:
+      - 2027-01-13T09:30/2027-01-13T10:00
+      - 2027-01-20T09:30/2027-01-20T10:00
+    ort: Hallenbad Musterau, Badstr. 100
+    luecken:
+      preis: null
+      alter: 5-12
+      plaetze: null
+  - titel: Planschen am Sonntag
+    beschreibung: Warmbadetag im Lehrbecken für die Kleinsten.
+    art: einmalig
+    termine:
+      - 2027-01-17T09:00/2027-01-17T11:00
+    ort: Hallenbad Musterau, Badstr. 100
+    luecken:
+      preis: null
+      alter: 0-36
+      plaetze: null

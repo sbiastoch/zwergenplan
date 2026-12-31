@@ -1,0 +1,95 @@
+# Eine Preiszeile gilt für alle Eltern-Kind-Kurse, ein Kurs nennt einen eigenen Preis; für Treff und Vortrag gilt die Zeile nicht, und die drei freien Plätze gehören zum Kinderyoga.
+heute: "2027-01-04"
+anbieter: Familienzentrum Mühlbogen
+hinweise: []
+seiten:
+  - url: https://example.org/programm
+    text: |-
+      Programm Januar bis März 2027
+      Familienzentrum Mühlbogen
+      Über uns
+      Programm
+      Beratung
+      Raumvermietung
+      Ehrenamt
+      Kontakt
+      Herzlich willkommen im Mühlbogen!
+      Unser Haus ist barrierefrei, der Kinderwagen darf mit rein.
+      ELTERN-KIND-KURSE
+      Alle Eltern-Kind-Kurse umfassen 8 Vormittage und kosten 64 Euro, soweit beim Kurs nichts anderes steht.
+      Spielraum
+      Kleine Podeste, Körbe, Tücher: Die Kinder entdecken in ihrem Tempo, wir schauen zu.
+      Kinder von 10 bis 18 Monaten
+      dienstags, 19.01. bis 09.03.27
+      9.30 bis 10.45 Uhr, Raum Biber
+      Leitung: Dorothee Aigner
+      Musikzwerge
+      Trommeln, Rasseln, Singen und Tanzen für die Kleinsten und ihre Großen.
+      donnerstags, 21.01. bis 11.03.27
+      10.00 bis 10.45 Uhr, Raum Eule
+      Kosten: 78 Euro inkl. Liederheft
+      Leitung: Milan Horvat
+      Noch 2 freie Plätze
+      KINDERKURSE (ohne Eltern)
+      Kinderyoga
+      4 bis 6 Jahre
+      mittwochs, 20.01. bis 10.03.27, 15.00 bis 15.45 Uhr
+      Kosten: 52 Euro
+      noch 3 Plätze frei
+      OFFENE TREFFS
+      Elterncafé
+      Jeden Montag 9.30 bis 11.30 Uhr im Foyer. Kommen Sie einfach dazu, alle Familien aus dem Viertel sind willkommen! In den Ferien geschlossen.
+      ABENDE UND VORTRÄGE
+      Wenn die Nacht zum Tag wird – Babyschlaf verstehen
+      Donnerstag, 04.02.27, 19.30 bis 21.00 Uhr, Raum Eule
+      Vortrag mit Fragerunde für Eltern von Kindern im ersten Lebensjahr. Babys dürfen mitkommen.
+      Die Eintrittspreise der Vorträge entnehmen Sie bitte dem gedruckten Heft.
+      Anmeldung im Büro oder telefonisch (Mo, Mi, Do 9 - 12 Uhr)
+      Familienzentrum Mühlbogen, Am Wehr 3
+      Gefördert durch die Stadt
+      Impressum / Datenschutz
+angebote:
+  - titel: Spielraum
+    beschreibung: Freies Spiel mit Podesten, Körben und Tüchern.
+    art: kurs
+    termine:
+      - 2027-01-19T09:30/2027-01-19T10:45
+      - 2027-01-26T09:30/2027-01-26T10:45
+      - 2027-02-02T09:30/2027-02-02T10:45
+    ort: Familienzentrum Mühlbogen, Am Wehr 3
+    luecken:
+      preis: 64 €
+      alter: 10-18
+      plaetze: null
+  - titel: Musikzwerge
+    beschreibung: Trommeln, Singen und Tanzen für Kinder mit ihren Eltern.
+    art: kurs
+    termine:
+      - 2027-01-21T10:00/2027-01-21T10:45
+      - 2027-01-28T10:00/2027-01-28T10:45
+      - 2027-02-04T10:00/2027-02-04T10:45
+    ort: Familienzentrum Mühlbogen, Am Wehr 3
+    luecken:
+      preis: 78 €
+      alter: null
+      plaetze: wenige
+  - titel: Elterncafé
+    beschreibung: Offener Treff im Foyer.
+    art: regelmaessig
+    termine:
+      - 2027-01-11T09:30/2027-01-11T11:30
+      - 2027-01-18T09:30/2027-01-18T11:30
+    ort: Familienzentrum Mühlbogen, Am Wehr 3
+    luecken:
+      preis: null
+      alter: null
+  - titel: Wenn die Nacht zum Tag wird – Babyschlaf verstehen
+    beschreibung: Vortrag mit Fragerunde, Babys dürfen mitkommen.
+    art: einmalig
+    termine:
+      - 2027-02-04T19:30/2027-02-04T21:00
+    ort: Familienzentrum Mühlbogen, Am Wehr 3
+    luecken:
+      preis: null
+      alter: 0-12
+      plaetze: null

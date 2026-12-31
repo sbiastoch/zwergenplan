@@ -2,6 +2,7 @@
  * Form von `data/zahlen.json` (Plan 0090, E2): gerechnet von `scripts/lib/stats.ts`, gezeichnet von `render.ts`. Die Datei
  * ist öffentlich und enthält nur, was die Seite zeigt.
  */
+import type { Info, Known } from "../domain/offer-info.ts";
 import type { RegionId } from "../domain/regions.ts";
 
 /** Angebote mit Anmeldung nach Platzangabe (Plan 0090, E3); `n` = voll + frei + unbekannt */
@@ -10,15 +11,6 @@ export interface Places {
   full: number;
   free: number;
   unknown: number;
-}
-
-/** Angaben, deren Vollständigkeit wir zählen */
-export type Info = "places" | "age" | "price" | "end" | "location";
-
-/** Wie viele der Angebote, bei denen eine Angabe zählt, sie haben */
-export interface Known {
-  known: number;
-  of: number;
 }
 
 export interface DistrictStats {

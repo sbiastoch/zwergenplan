@@ -1,0 +1,98 @@
+# Vereinsbeitrag, Unkostenbeitrag und Kursbeitrag stehen nebeneinander: Nur der Betrag beim Angebot selbst zählt, der Vereinsbeitrag nirgends, weil keine Mitgliedschaft nötig ist.
+heute: "2027-01-11"
+anbieter: Gesundheitsverein Birkenfeld
+hinweise: []
+seiten:
+  - url: https://example.org/familie
+    text: |-
+      Gesundheitsverein Birkenfeld e.V.
+      Bewegung – Natur – Miteinander
+      Home
+      Der Verein
+      Jahresprogramm
+      Familie & Kinder
+      Wasser & Kräuter
+      Fahrten
+      Links
+      Familie & Kinder
+      Unsere Angebote stehen allen offen, eine Mitgliedschaft ist nicht nötig. Wer uns trotzdem unterstützen mag: der Vereinsbeitrag beträgt 36 € im Jahr, für Familien 48 €.
+      ***
+      Bewegter Spielkreis
+      jeden Montag 15.30 - 17.00 Uhr (nicht in den Ferien)
+      Vereinsheim, grosser Saal
+      Schwungtuch, Bällebad und danach gemeinsames Obstessen. Für Kinder bis 3 Jahre mit Begleitung.
+      Unkostenbeitrag 3 € pro Nachmittag
+      Info: Gudrun, familie@example.org
+      ***
+      Babys in Bewegung
+      8 x dienstags, 26.1. bis 16.3.27, 9.45 - 10.45 Uhr
+      Vereinsheim, kleiner Saal
+      Drehen, robben, staunen: Anregungen für zu Hause.
+      Mitglieder 48 €
+      Nichtmitglieder 72 €
+      noch 5 Plätze
+      ***
+      Yoga-Mäuse
+      6 x mittwochs, 27.1. bis 3.3.27, 16.00 - 16.45 Uhr
+      Vereinsheim, kleiner Saal
+      Spielerisches Yoga, immer ein Kind mit einem Erwachsenen.
+      Kursbeitrag 54 €
+      Anmeldung bis 20.1. an die Geschäftsstelle
+      ***
+      Kräutertag für Familien
+      Samstag, 27.2.27, 14.00 - 17.00 Uhr
+      Vereinsgarten am Sonnenhang
+      Schnuppern, zupfen, Kräuterbutter rühren. Ein Nachmittag für alle Altersgruppen! Näheres im Schaukasten.
+      ***
+      Rückblick: Laternenumzug im November
+      Danke an alle Helfer. Der Erlös von 212 € ging an die Kinderklinik.
+      ***
+      Geschäftsstelle: Sonnenhang 2, Fr 10 - 12 Uhr
+      Datenschutzerklärung
+      Impresum
+angebote:
+  - titel: Bewegter Spielkreis
+    beschreibung: Spielkreis mit Schwungtuch, Bällebad und Obstessen.
+    art: regelmaessig
+    termine:
+      - 2027-01-18T15:30/2027-01-18T17:00
+      - 2027-01-25T15:30/2027-01-25T17:00
+      - 2027-02-01T15:30/2027-02-01T17:00
+    ort: Vereinsheim, Sonnenhang 2
+    luecken:
+      preis: 3 €
+      alter: 0-36
+      plaetze: null
+  - titel: Babys in Bewegung
+    beschreibung: Bewegungsanregungen für Babys, acht Vormittage.
+    art: kurs
+    termine:
+      - 2027-01-26T09:45/2027-01-26T10:45
+      - 2027-02-02T09:45/2027-02-02T10:45
+      - 2027-02-09T09:45/2027-02-09T10:45
+    ort: Vereinsheim, Sonnenhang 2
+    luecken:
+      preis: 72 €
+      alter: null
+      plaetze: frei
+  - titel: Yoga-Mäuse
+    beschreibung: Spielerisches Yoga für ein Kind mit einem Erwachsenen.
+    art: kurs
+    termine:
+      - 2027-01-27T16:00/2027-01-27T16:45
+      - 2027-02-03T16:00/2027-02-03T16:45
+    ort: Vereinsheim, Sonnenhang 2
+    luecken:
+      preis: 54 €
+      alter: null
+      plaetze: null
+  - titel: Kräutertag für Familien
+    beschreibung: Kräuter schnuppern, zupfen und Kräuterbutter rühren.
+    art: einmalig
+    termine:
+      - 2027-02-27T14:00/2027-02-27T17:00
+    ort: Vereinsgarten am Sonnenhang
+    luecken:
+      preis: null
+      alter: null
+      plaetze: null

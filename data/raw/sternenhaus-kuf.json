@@ -6,7 +6,7 @@
    "inputHash": "06fe9394620537e300809a63e75ac8b02dd5ae474fb27ddbd656bea728aa75b2",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-31T10:50:10+01:00",
+   "checkedAt": "2026-12-31T22:56:38+01:00",
    "changedAt": "2026-12-07T11:24:07+01:00",
    "emptySince": "2026-12-07T11:24:07+01:00",
    "read": {
@@ -20,12 +20,77 @@
    },
    "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
+  "seite:https://www.nuernberg.de/internet/kuf_kultur/kinderkulturnacht.html": {
+   "events": [
+    {
+     "providerId": "sternenhaus-kuf",
+     "venueId": "sternenhaus-kuf-fuerther-strasse-244d",
+     "title": "Mini Moon Beats – Kinderdisco (KinderKulturNacht)",
+     "summary": "Freier Tanz mit zwei DJanes bei der KinderKulturNacht in der Kulturwerkstatt Auf AEG; das Programm läuft am selben Abend in zwei Traumzeiten.",
+     "category": "bewegung",
+     "topics": [
+      "tanz"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "Ticket je Traumzeit und Person: Basis 3,30 €, NürnbergPass 3,30 €, Standard 5,50 €, Support 11,00 € (inkl. VVK-Gebühr); unter 3 Jahren frei",
+     "url": "https://kukuq.eventim-inhouse.de/webshop/webticket/shop?event=17721",
+     "sourceUrl": "https://www.nuernberg.de/internet/kuf_kultur/kinderkulturnacht.html",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Tickets im Eventim-Webshop (Vorverkauf ab 11.01.2027), Resttickets an der Abendkasse"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-13T17:45",
+        "end": "2027-02-13T18:30"
+       },
+       {
+        "start": "2027-02-13T21:15",
+        "end": "2027-02-13T22:00"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2026-12-31",
+      "since": "2026-12-31"
+     }
+    }
+   ],
+   "inputHash": "0771da1a0b1dc691c5da8a2aca04a763a556d22cbd1ddcaf9544410d16b257eb",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "changedAt": "2026-12-31T22:56:38+01:00",
+   "read": {
+    "whole": "2026-12-31T22:56:38+01:00",
+    "until": "2027-12-31",
+    "excerpt": "90ca62c63602f72c",
+    "lines": "lSWOnawB7KFTltenYCe0E1zUltenYC0QtOkNCnmwymoCAHEGXVRcVvZOGFzw-7O2IevkxBeYB3GCoOJ95cwZy0oxKVGUrMigsyvNfPLIqrsXNv7vvMRPapuwUhBtgYBja-VeQdIR_boqjWYxn8gkKz8cFOs4HuimsTqXZ2Rdx6wxuEsdfGQ3khjUe8x6wxuEgbC33k74u1kKx6wxuEzOUOAPkTjPJvx6wxuEgbC33kB18VKki_F7MKAid1vJn4UT1sCnmwymxibkyntxu545Cnmwymr74IXtLKdz-FCnmwymxibkynoAhIPbCnmwymxibkynJks1mICnmwymE_kyIkz4xNq9CnmwymwXjS-Sl-vPimxON1Ak19RXPeiaW6tfCbbCmcMH3xyt5WeftMZQqFdO3b-l9_l3AF7MxON1AkfeaP-wd2EN0kJC4tVxWSUXtOwF9FjGGXG9dmxON1Ak7qutdc9S85W4CqCSYx86vwmZ5Tv5yLuk9dAIvGQbnM6Pp7TBgJLbrVTZq4f7vbrspYiQ-puxLraspZTGO35qmzJXAFHzwdHWBUno8BOOK4HV6B_-tISnl8wYU6JWqEgT4unn24S1o9WnvRRhUNP1RiYX3HqVa1rNAumadgeWUxEf9WVCbBJLMSl_zNNGCAhFo9UldXMkZSQeZ3G8BJGde3k_sBg2CAMkZSQeAfIqd0kPcrmHkjzW4N9hNb5l6Cf1YPizrHGT8DJan958xu3V9hNb5lPQv0dyltekwmbqW_JKNtEEdTleOyUinwAoSryrdfBQemVbNWD6D_MaeTAO-UZepulqwVaPsV16o1Lw6dVA-RR84KDXoBgSUOG_NipC9AwrVVI6NjX-TuaQG5_cRBkdZ23p6kCnmwymgORUJjXVRcVvwm7dl0l-vPimSLgtPMo9UldX0SBq1TkjzW4NIXiiMXyrdfBQX0moMMG_NipCAqkLdQsW3uuUCnmwymhmaG0xCnmwymhmaG0xQa-1MjHFMcAQNGCAhFDfFShlAm_YKe1UQhjIStRGASp2yK-Bjl-_6BohPrIW",
+    "at": [
+     "10-11,13-14,16-17,20,23-39,78-82"
+    ],
+    "other": {
+     "ab-3": "12,15,62-77,83-88,94-98,106-110,120-131,143-147",
+     "kein-kinderangebot": "176",
+     "ohne-termin": "89-93,99-105,112-115"
+    }
+   },
+   "partsHash": "ef5383899b89bd4b8fe6efe675ef5f179da0013be4d5f7930160f0dc86fd59eb",
+   "auto": {
+    "checks": []
+   }
+  },
   "kandidaten": {
    "events": [],
    "inputHash": "059099c33e9d88965ba7b7833a8635f0223a78eb83c5f0f490eeabf7293eda37",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-31T10:50:10+01:00",
+   "checkedAt": "2026-12-31T22:56:38+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "emptySince": "2026-12-06T10:21:06+01:00",
    "sources": [],
@@ -37,5 +102,18 @@
    },
    "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   }
- }
+ },
+ "places": [
+  {
+   "id": "sternenhaus-kuf-fuerther-strasse-244d",
+   "name": "Kulturwerkstatt Auf AEG",
+   "address": "Fürther Straße 244d, 90429 Nürnberg",
+   "geo": {
+    "lat": 49.460658,
+    "lon": 11.03232
+   },
+   "since": "2026-12-31",
+   "foundOn": "2026-12-31"
+  }
+ ]
 }

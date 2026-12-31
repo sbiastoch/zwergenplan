@@ -19,6 +19,7 @@
    "availability": {
     "status": "unbekannt"
    },
+   "price": "2 € pro Termin und Person, 9 €/Kilo Töpferware",
    "starts": [
     "2026-10-14T15:30:00+02:00",
     "2026-10-21T15:30:00+02:00",
@@ -79,6 +80,7 @@
    "availability": {
     "status": "unbekannt"
    },
+   "price": "12 € im Monat",
    "starts": [
     "2026-10-13T09:00:00+02:00",
     "2026-10-14T09:00:00+02:00",
@@ -160,6 +162,7 @@
    "availability": {
     "status": "unbekannt"
    },
+   "price": "10 € pro Familie inkl. Frühstücksbuffet",
    "starts": [
     "2026-10-31T09:00:00+01:00",
     "2026-11-21T09:00:00+01:00",

@@ -1,0 +1,117 @@
+# Platzstand als Ampel mit Legende, zwei gleich benannte Kurse nach Geburtsmonaten mit verschiedenem Preis; beim offenen Treff ist der Jahrgang kein festes Alter.
+heute: "2027-01-04"
+anbieter: Familienbildung Brückenstraße
+hinweise: []
+seiten:
+  - url: https://example.org/kursprogramm/eltern-kind
+    text: |-
+      Eltern-Kind-Kurse - Familienbildung Brückenstraße
+      Startseite
+      Kursprogramm
+      Eltern-Kind-Kurse
+      Gesundheit
+      Kochen & Nähen
+      Großeltern
+      Online
+      AGB
+      [Status: ampel green]
+      = Plätze frei
+      [Status: ampel yellow]
+      = Restplätze
+      [Status: ampel red]
+      = Warteliste
+      Baby-Spielkurs
+      geb. Juni bis August 2026
+      14.01.2027
+      Donnerstag
+      09:00
+      bis 10:30 Uhr
+      EK 0311
+      [Status: Anmelden ampel yellow]
+      Beobachten, Bewegen, Austauschen. Der Raum ist gut geheizt, bitte leichte Kleidung.
+      Manche Krankenkassen erstatten einen Teil der Gebühr, Bescheinigung am Kursende.
+      Termine: 7x
+      Gebühren:
+      Kursgebühr 91,00 €
+      ANMELDEN
+      Angebot drucken »
+      Baby-Spielkurs
+      geb. September bis November 2026
+      18.02.2027
+      Donnerstag
+      11:00
+      bis 12:30 Uhr
+      EK 0312
+      [Status: Anmelden ampel green]
+      Beobachten, Bewegen, Austauschen. Der Raum ist gut geheizt, bitte leichte Kleidung.
+      Termine: 6x
+      Gebühren:
+      Kursgebühr 78,00 €
+      ANMELDEN
+      Angebot drucken »
+      Toben und Tanzen
+      Für Familien mit Kleinkindern
+      15.01.2027
+      Freitag
+      15:30
+      bis 16:30 Uhr
+      EK 0340
+      [Status: Anmelden ampel red]
+      Termine: 8x
+      Gebühren:
+      Kursgebühr 74,00 €
+      ANMELDEN
+      Angebot drucken »
+      Offener Treff Milchkaffee
+      jeden Dienstag 10:00 bis 11:30 Uhr, Raum 2
+      Für Mütter und Väter mit Kindern des Jahrgangs 2026. Ohne Anmeldung.
+      Unkostenbeitrag 3,50 € vor Ort bei der Leitung zu bezahlen
+      Angebot drucken »
+      Familienbildung Brückenstraße
+      Brückenstr. 22, 2. Stock (Aufzug)
+      Impressum
+angebote:
+  - titel: Baby-Spielkurs
+    beschreibung: Beobachten, Bewegen und Austausch, Beginn im Januar.
+    art: kurs
+    termine:
+      - 2027-01-14T09:00/2027-01-14T10:30
+      - 2027-01-21T09:00/2027-01-21T10:30
+      - 2027-01-28T09:00/2027-01-28T10:30
+    ort: Familienbildung Brückenstraße, Brückenstr. 22
+    luecken:
+      preis: 91 €
+      alter: 4-7
+      plaetze: wenige
+  - titel: Baby-Spielkurs
+    beschreibung: Beobachten, Bewegen und Austausch, Beginn im Februar.
+    art: kurs
+    termine:
+      - 2027-02-18T11:00/2027-02-18T12:30
+      - 2027-02-25T11:00/2027-02-25T12:30
+    ort: Familienbildung Brückenstraße, Brückenstr. 22
+    luecken:
+      preis: 78 €
+      alter: 2-5
+      plaetze: frei
+  - titel: Toben und Tanzen
+    beschreibung: Bewegung und Musik für Familien am Freitagnachmittag.
+    art: kurs
+    termine:
+      - 2027-01-15T15:30/2027-01-15T16:30
+      - 2027-01-22T15:30/2027-01-22T16:30
+    ort: Familienbildung Brückenstraße, Brückenstr. 22
+    luecken:
+      preis: 74 €
+      alter: null
+      plaetze: warteliste
+  - titel: Offener Treff Milchkaffee
+    beschreibung: Offener Treff für Mütter und Väter.
+    art: regelmaessig
+    termine:
+      - 2027-01-12T10:00/2027-01-12T11:30
+      - 2027-01-19T10:00/2027-01-19T11:30
+    ort: Familienbildung Brückenstraße, Brückenstr. 22
+    luecken:
+      preis: 3,50 €
+      alter: null

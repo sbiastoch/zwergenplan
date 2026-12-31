@@ -90,6 +90,15 @@ export function rateOffer(
   return { kind: causes.length > 0 ? "fehler" : "richtig", causes };
 }
 
+const FILLABLE = ["alter", "preis", "plaetze", "ort"] as const satisfies readonly Field[];
+
+/**
+ * Lücken: Angaben, die die Website nennt und die App nicht zeigt (Plan 0100, M4). Kein Fehler, sonst wären frühere
+ * Messungen nicht mehr vergleichbar.
+ */
+export const unfilled = (verdict: OfferVerdict | undefined): Array<(typeof FILLABLE)[number]> =>
+  verdict ? FILLABLE.filter((f) => verdict[f].urteil === "fehlt") : [];
+
 /** Wie viele Angebote an einer Stelle zu Unrecht fehlen; ein „ja“ zählt mindestens eins */
 export const missingAt = ({ fehlt, anzahl }: GapVerdict): number => (fehlt === "ja" ? Math.max(1, anzahl) : 0);
 

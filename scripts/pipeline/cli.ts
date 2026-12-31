@@ -13,13 +13,18 @@
  *   rohseiten DATEI --schluessel PRIVAT.PEM --out DIR
  *                                               Archiv entschlüsseln und nach DIR auspacken (außerhalb des Repos, muss
  *                                               leer sein): je Seite eine Datei, dazu index.json (Plan 0066, E4).
- *   nachspielen [--seit Z] [--bis Z] [--out DIR]
+ *   nachspielen [--seit Z] [--bis Z] [--out DIR] [--gate]
  *                                               Nachtläufe aus der Git-Historie mit dem heutigen Build noch einmal bauen,
  *                                               jede Nacht auf dem Ergebnis der vorigen, und fünf Messgrößen gegen den
  *                                               committeten Bestand stellen (Plan 0066, E5). Zeiten in UTC, ein Anfang
  *                                               genügt (2026-12-01), beide einschließlich. Tabelle auf der Konsole,
  *                                               Einzelfälle in DIR/nachspielen.json (Standard runs/<heute>/nachspielen/).
  *                                               Kein Modell, kein Abruf außer den Ferien, nichts nach data/.
+ *                                               Mit --gate läuft stattdessen das ID-Gate mit, und der Richter sagt immer
+ *                                               `unklar`: welche IDs trotzdem gehen, in gate.json (Plan 0100, Etappe 4).
+ *   luecken [--netz <netz>] [--seit <commit>]   Fehlende Angaben (Preis, Alter, Plätze, Lage) im Bestand eines Netzes, je
+ *                                               Angabe und für die fünf Anbieter mit den meisten; --seit vergleicht mit
+ *                                               dem Stand eines Commits (Plan 0100, M3). Kein Modell, kein Abruf.
  *   extract ID [--from DIR]                     Probe der Extraktion eines Anbieters mit dem Modell (Plan 0032, E4):
  *                                               Eingabe aus DIR (Ausgabe von `fetch`), sonst frisch abgerufen;
  *                                               Ergebnis und Aufrufe nach runs/<heute>/extract/<id>.json, nichts nach data/.
@@ -133,6 +138,9 @@
  *   guete --eichen [--model opus] [--effort medium]
  *                                               denselben Prüfer an den erfundenen Fällen in evals/guete/ messen; ohne
  *                                               bestandene Eichung entscheidet `guete` nichts.
+ *   luecken-messen [uebung|pruefung|bestaetigung] [--model haiku] [--effort high] [--only a,b]
+ *                                               misst die Nachfrage zu fehlenden Angaben an evals/luecken/ (Plan 0100);
+ *                                               ohne --only eine Zeile in evals/luecken.md.
  *   aufnahme [uebung|pruefung|zweite|zweite-unklar|zweite-gezeigt] [--model opus] [--effort low] [--only a,b]
  *                                               Aufnahme-Richter und zweite Instanz an erfundenen Seiten messen
  *                                               (Plan 0098); ohne --only eine Zeile in evals/aufnahme.md.
@@ -206,10 +214,13 @@ import {
   readRawDir,
   writeJson,
 } from "./io/files.ts";
+import { createGaps, createPageChoice, GAPS_CHECK_DEFAULT, GAPS_DEFAULT } from "./io/gaps.ts";
+import { GAP_SETS, measureChecks, measureGaps } from "./io/gaps-eval.ts";
 import { checkFaelle, createGeocoder, GeocodeFaelle, knownPlaces, recordingKey } from "./io/geocode.ts";
 import { readCurrentTimetable, writeTimetable } from "./io/gtfs.ts";
-import { nightCommits, readNights } from "./io/history.ts";
+import { nightCommits, offersAt, readNights } from "./io/history.ts";
 import { freeDaysIn } from "./io/holidays.ts";
+import { hostQueue } from "./io/host-queue.ts";
 import {
   crawlDelayStats,
   fetchPage,
@@ -232,7 +243,8 @@ import { createProviderJudge, PROVIDER_DEFAULT } from "./io/provider-verdict.ts"
 import { publishNightly } from "./io/publish.ts";
 import { addQualityRow, calibrate, runQuality, type Selection, type Stop } from "./io/quality.ts";
 import { extractRawPages, type RawPage, saveRawPages } from "./io/raw-pages.ts";
-import { crawlFetcher, hostQueue } from "./io/site-crawl.ts";
+import { renderGateReplay, replayWithGate } from "./io/replay-gate.ts";
+import { crawlFetcher } from "./io/site-crawl.ts";
 import { readCurrentStreets, refreshStreets, writeStreets } from "./io/streets.ts";
 import { refreshTimetables } from "./io/timetables.ts";
 import { nightlyWindow } from "./lib/build-offers.ts";
@@ -245,6 +257,7 @@ import { selectTerms } from "./lib/discover-terms.ts";
 import { DiscoverEvalSchema, evalRegions, freshRunDir, modelEnv, UrteileSchema } from "./lib/eval-discover.ts";
 import { promptHash } from "./lib/eval-score.ts";
 import { compareHashes, HashesFile, renderFetchMarkdown } from "./lib/fetch.ts";
+import { gapsOf, gapsSection } from "./lib/gaps.ts";
 import { renderFetchReport } from "./lib/html-extract.ts";
 import { AufgenommenFile, budgetStateMessage, type Verworfen } from "./lib/katalog-budget.ts";
 import { AnhaengenFile, fitSummary, PflegeLauf, pflegeAmpel, pflegeIssue, pflegeStateMessage } from "./lib/pflege.ts";
@@ -279,7 +292,7 @@ import {
 } from "./lib/report.ts";
 import { renderCrawlDelay } from "./lib/robots.ts";
 import { planFetch } from "./lib/select.ts";
-import { crawlScope } from "./lib/site-crawl.ts";
+import { crawlScope } from "./lib/site-scope.ts";
 import { measurementOf, watchFindings, watchIssue } from "./lib/watch.ts";
 
 const { positionals, values } = parseArgs({
@@ -290,6 +303,7 @@ const { positionals, values } = parseArgs({
     links: { type: "boolean", default: false },
     "max-chars": { type: "string", default: "60000" },
     force: { type: "boolean", default: false },
+    gate: { type: "boolean", default: false },
     out: { type: "string" },
     compare: { type: "string" },
     "dry-run": { type: "boolean", default: false },
@@ -475,6 +489,18 @@ function rohseitenCmd(file: string) {
 /** Am 2026-10-31 gab es zwei Läufe; die Zahlen in Plan 0065 beginnen mit dem zweiten (Plan 0066, E5) */
 const REPLAY_SINCE = "2026-10-31T10";
 
+/** Was im Bestand fehlt, auf Wunsch gegen den Stand eines Commits (Plan 0100, M3) */
+function luecken() {
+  try {
+    const network = networkOption();
+    const stock = readPreviousOffers(stockFile(network)) ?? fail(`kein Bestand für ${network}`);
+    const before = values.seit === undefined ? undefined : gapsOf(offersAt(values.seit, network));
+    print(gapsSection(gapsOf(stock), before, values.seit).join("\n"));
+  } catch (e) {
+    fail((e as Error).message);
+  }
+}
+
 /** Vergangene Nächte mit dem heutigen Build nachspielen (Plan 0066, E5) */
 async function nachspielenCmd() {
   try {
@@ -485,6 +511,14 @@ async function nachspielenCmd() {
     if (!first || !last || first === last) fail("weniger als zwei Nachtläufe im Zeitraum");
     const span = (at: string) => nightlyWindow(berlinIsoDate(at)).freeDaysSpan;
     const freeDays = await freeDaysIn(network)(span(first.at).from, span(last.at).to);
+    if (values.gate) {
+      const nights = await replayWithGate(readNights(commits, ROOT, network), freeDays);
+      const target = join(values.out ?? join(ROOT, "runs", today(), "nachspielen"), "gate.json");
+      writeJson(target, nights);
+      print(renderGateReplay(nights));
+      print(`✓ ${target}`);
+      return;
+    }
     const report = replayReport(replayNights(readNights(commits, ROOT, network), freeDays));
     const file = join(values.out ?? join(ROOT, "runs", today(), "nachspielen"), "nachspielen.json");
     writeJson(file, report);
@@ -549,6 +583,8 @@ async function nightly() {
     // ID-Gate (ADR 0041): Richter mit LLM_MODEL_JUDGE (Standard opus), Hinnehmen aus data/id-hinnehmen.yaml
     judge: createJudge(),
     admission: { admit: createAdmission(), appeal: createAppeal() },
+    // Nachfrage zu fehlenden Angaben (Plan 0100); `LUECKEN=aus` überspringt sie
+    ...(process.env["LUECKEN"] === "aus" ? {} : { askGaps: createGaps(), pageSearch: { choose: createPageChoice() } }),
     accepted: (providerId, heldSince) => acceptanceFor(acceptance, providerId, heldSince, date),
     ...(reread ? { reread } : {}),
     ...(values.rohseiten ? { rawPagesFile: resolve(values.rohseiten) } : {}),
@@ -1299,6 +1335,26 @@ function pflegeZiel1Cmd() {
   if (schreibfehler) fail(`gemessen.json nicht geschrieben: ${schreibfehler}`);
 }
 
+/** Nachfrage zu Lücken samt Bestätigung an erfundenen Seiten messen (Plan 0100, Etappe 3) */
+async function lueckenMessen() {
+  const isCheck = args[0] === "bestaetigung";
+  const set = GAP_SETS.find((s) => s === (args[0] ?? "uebung"));
+  const standard = isCheck ? GAPS_CHECK_DEFAULT : GAPS_DEFAULT;
+  const effort = EFFORTS.find((e) => e === (values.effort ?? standard.effort));
+  const sets = [...GAP_SETS, "bestaetigung"].join("|");
+  if (!(set || isCheck) || !effort) fail(`Aufruf: luecken-messen [${sets}] --model M --effort ${EFFORTS.join("|")}`);
+  const o = {
+    model: values.model ?? standard.model,
+    effort,
+    date: today(),
+    ...(values.only ? { only: values.only.split(",") } : {}),
+  };
+  const { score, row } = await (set ? measureGaps({ ...o, set }) : measureChecks(o));
+  for (const note of score.notes) print(`- ${note}`);
+  print(row);
+  if (!values.only) appendFileSync(join(ROOT, "evals/luecken.md"), `${row}\n`);
+}
+
 /** Aufnahme-Richter, zweite Instanz oder Anbieter-Richter an ihren Fällen messen (Plan 0098, E6, P4a und D5) */
 async function aufnahmeCmd() {
   const sets = [...ADMISSION_SETS, ...PROVIDER_SETS];
@@ -1382,6 +1438,9 @@ switch (command) {
   case "nachspielen":
     await nachspielenCmd();
     break;
+  case "luecken":
+    luecken();
+    break;
   case "extract":
     await extractCmd(need(args[0], "Anbieter-ID"));
     break;
@@ -1411,6 +1470,9 @@ switch (command) {
     break;
   case "holidays":
     print(await freeDaysIn(networkOption())(need(args[0], "FROM"), need(args[1], "TO")));
+    break;
+  case "luecken-messen":
+    await lueckenMessen();
     break;
   case "aufnahme":
     await aufnahmeCmd();

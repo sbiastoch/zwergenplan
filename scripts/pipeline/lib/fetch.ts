@@ -66,6 +66,13 @@ export function botWall(text: string): string | undefined {
   return hit ? `Bot-Schutz (${hit.name})` : undefined;
 }
 
+/**
+ * PDF, Bild oder Archiv hinter einer Adresse, die nach einer Seite aussieht. Als HTML zerlegt, ergibt das keinen Text,
+ * und eine große Datei hält den ganzen Lauf auf
+ */
+export const isFile = (body: string): boolean => body.startsWith("%PDF-") || body.slice(0, 1000).includes("\0");
+export const NOT_A_PAGE = "eine Datei, keine Seite";
+
 /** Text einer abgerufenen Seite je Art. Links stehen nicht in der Eingabe. */
 export function programmeText(kind: PageTask["kind"], body: string, finalUrl: string): string {
   switch (kind) {
@@ -200,6 +207,27 @@ export const UnitTexts = z.record(
   ),
 );
 export type UnitTexts = z.infer<typeof UnitTexts>;
+
+/**
+ * `fetch/luecken.json` (Plan 0100, S4): je Anbieter die Seiten außerhalb des Katalogs, auf denen Ergänzungen stehen. Sie
+ * kommen erst nach dem Lesen dazu, der Leser sah sie nicht
+ */
+export const FactTexts = z.record(z.string(), z.array(z.object({ url: z.string(), text: z.string() })));
+export type FactTexts = z.infer<typeof FactTexts>;
+
+/** Für den Prüfer der Güte stehen sie bei den Detailseiten jeder Einheit: Sonst hielte er Belegtes für erfunden */
+export const withFactTexts = (texts: UnitTexts, facts: FactTexts): UnitTexts =>
+  Object.fromEntries(
+    Object.entries(texts).map(([id, units]) => {
+      const more = facts[id] ?? [];
+      return [
+        id,
+        Object.fromEntries(
+          Object.entries(units).map(([u, own]) => [u, { ...own, details: [...own.details, ...more] }]),
+        ),
+      ];
+    }),
+  );
 
 /** Einheiten ohne Text (ausgefallen, leer) fehlen; die übrigen eines Anbieters sind trotzdem da */
 export const unitTexts = (

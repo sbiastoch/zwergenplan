@@ -6,8 +6,10 @@ import { validateDataset } from "../../../src/domain/dataset.ts";
 import { type MergedProvider, usedVenues, withFoundVenues } from "../../../src/domain/found-venues.ts";
 import type { Offer, OffersFile, Provider, Session } from "../../../src/domain/schema.ts";
 import { addDays, addMonths, berlinDate, fromBerlinLocal } from "../../../src/domain/time.ts";
+import { type AddedById, addedIn, withAdditions, withoutAddedAge } from "./additions.ts";
 import type { Source } from "./candidate.ts";
 import { birthCohort, cohortAge } from "./cohort.ts";
+import { barredIn, type Disputed, disputedIn, isFromTonight } from "./disputed.ts";
 import { passagesOf } from "./passages.ts";
 import {
   expansionWindow,
@@ -26,7 +28,7 @@ import {
   withoutContactsIn,
 } from "./raw.ts";
 import { type RestingEntry, type RestingFile, restingEntry, updateResting } from "./resting.ts";
-import { listedOffers, type RejectedPage, runningCoursesToKeep } from "./running-courses.ts";
+import { disputedToKeep, listedOffers, type RejectedPage, runningCoursesToKeep } from "./running-courses.ts";
 import {
   confirmed,
   type ExpandWindow,
@@ -100,10 +102,25 @@ export interface BuildInput {
    * Fehlt es, bleibt keiner (Vergleichsbuilds von ID-Gate und Pflege).
    */
   keepRunning?: { raws: Readonly<Record<string, ProviderRaw>>; rejected: readonly RejectedPage[] } | undefined;
+  /**
+   * Strittige Angebote (Plan 0100, Etappe 4; ADR 0067): bleiben neben den neuen stehen, in jedem Build, auch in den
+   * Vergleichsbuilds. In der Zuordnung zählen sie wie ruhende, sonst stritten sie mit den neuen um deren Entwürfe.
+   */
+  disputed?:
+    | {
+        entries: ReadonlyMap<string, Disputed>;
+        raws: Readonly<Record<string, ProviderRaw>>;
+        rejected: readonly RejectedPage[];
+      }
+    | undefined;
   /** Batches aus Einheiten, die dieser Lauf ganz neu las: Dort gilt, was er neu formuliert (Plan 0071, E10) */
   freshBatches?: ReadonlySet<string> | undefined;
   /** vergebene und ruhende IDs anderer Netze (Plan 0078, E3) */
   takenIds?: readonly string[] | undefined;
+  /** ergänzte Angaben je Angebots-ID (Plan 0100, N4) */
+  added?: AddedById | undefined;
+  /** die Ergänzungen, mit denen Vorstand und Ruhe entstanden: Ihr Alter zählt beim Zuordnen nicht. Standard `added` */
+  matchAdded?: AddedById | undefined;
 }
 
 /** Datenhorizont von `data/offers.json` im Nachtlauf: heute + 12 Monate (Plan 0032, E5; ADR 0003 bisher 4). */
@@ -253,6 +270,13 @@ export function nightlyWindow(today: string): {
 }
 
 /**
+ * Strittige Angebote, die in der Zuordnung wie ruhende zählen. In der Nacht, in der sie strittig werden, stehen sie noch
+ * im Vorstand: So sieht die Zuordnung dieselben Rivalen wie der Build, über den der Richter geurteilt hat
+ */
+const asideOf = (entries: ReadonlyMap<string, Disputed>, generatedAt: string): ReadonlyMap<string, Disputed> =>
+  new Map([...entries].filter(([, d]) => !isFromTonight(d, generatedAt)));
+
+/**
  * Der Build des Nachtlaufs aus dem Zustand je Anbieter (`data/raw`), rein: `batchesFromRaw`, dann `buildOffers` mit
  * Zustand je Anbieter. Gemeinsam für `pipeline nightly`, `--build-only` und den Test der ID-Kontinuität
  * (`id-continuity.test.ts`, Plan 0049, Nachtrag 2, B7), damit der Test genau den Code des Nachtlaufs prüft.
@@ -276,6 +300,8 @@ export function buildFromState(o: {
   newVersion?: ReadonlyMap<string, ReadonlySet<string>>;
   /** vergebene und ruhende IDs anderer Netze (Plan 0078, E3); Vergleichsbuilds brauchen sie nicht, sie schreiben nichts */
   takenIds?: readonly string[];
+  /** wie in `BuildInput`; Standard sind die Ergänzungen in `raws` */
+  matchAdded?: AddedById;
 }): {
   file?: OffersFile;
   report: BuildReport;
@@ -297,10 +323,20 @@ export function buildFromState(o: {
     return !(p?.role === "anbieter" && p.programme.some((g) => samePage(g.url, r.url)));
   });
   // vor `buildOffers`: Abgleich und Vereinigung der Einheiten brauchen die freien Tage (Plan 0048, E6)
+  const added = addedIn(o.raws);
+  const entries = disputedIn(o.raws);
+  const aside = asideOf(entries, o.generatedAt);
+  const matchAdded = o.matchAdded ?? added;
   const { batches, extracted, notes, unitOf } = batchesFromRaw(
     o.raws,
     providers,
-    { previous: listedOffers(o.previous?.offers ?? []).map(asRead), horizon, freeDays: o.freeDays },
+    {
+      previous: listedOffers(o.previous?.offers ?? [])
+        .filter((x) => !aside.has(x.id))
+        .map((x) => withoutAddedAge(asRead(x), matchAdded)),
+      horizon,
+      freeDays: o.freeDays,
+    },
     rejected,
   );
   const freshBatches = new Set(
@@ -321,8 +357,11 @@ export function buildFromState(o: {
     extracted,
     ...(o.resting ? { resting: o.resting } : {}),
     ...(o.keepRunning === false ? {} : { keepRunning: { raws: o.raws, rejected } }),
+    ...(entries.size > 0 ? { disputed: { entries, raws: o.raws, rejected } } : {}),
     freshBatches,
     takenIds: o.takenIds,
+    added,
+    matchAdded,
   });
   return { ...built, notes, unitOf };
 }
@@ -850,18 +889,29 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
   }
 
   // 2. Die Kursfortschreibung hängt an der Zuordnung (Schritt 5, ADR 0022). Vorgänger sind die Angebote, die zuletzt auf
-  // einer Seite standen, mit gelesenem Titel; behaltene Kurse zählen wie ruhende Angebote (Plan 0068, E2)
+  // einer Seite standen, mit gelesenem Titel; behaltene Kurse und strittige Angebote zählen wie ruhende (Plan 0068, E2;
+  // ADR 0067)
   // Die alten Stände kommen am Rohformat vorbei in den Bestand (Plan 0080)
   const shown = (input.previous?.offers ?? []).map(withoutContactsIn);
   const shownById = new Map(shown.map((o) => [o.id, o] as const));
-  const previous = listedOffers(shown).map(asRead);
+  // Was der Lauf ergänzt hat, stand nie auf der Seite: Beim Zuordnen der IDs zählt es nicht (Plan 0100, N4)
+  const added = input.added ?? {};
+  const matchAdded = input.matchAdded ?? added;
+  const disputed: ReadonlyMap<string, Disputed> = input.disputed?.entries ?? new Map();
+  const aside = asideOf(disputed, input.generatedAt);
+  const previous = listedOffers(shown)
+    .filter((o) => !aside.has(o.id))
+    .map((o) => withoutAddedAge(asRead(o), matchAdded));
   const resting = [
     ...(input.resting?.entries ?? []).filter((e) => !shownById.has(e.id)),
     ...shown.flatMap((o) => {
-      if (o.unlistedSince === undefined || !input.previous) return [];
-      return restingEntry(o, o.unlistedSince, input.horizon.from, input.previous.horizon.to) ?? [];
+      const entry = aside.get(o.id);
+      const since = o.unlistedSince ?? entry?.since;
+      if (since === undefined || !input.previous) return [];
+      const { to } = input.previous.horizon;
+      return restingEntry(o, since, input.horizon.from, to, entry ? to : undefined) ?? [];
     }),
-  ];
+  ].map((e) => withoutAddedAge(e, matchAdded));
 
   // 3. Gleicher Fensterschlüssel (Plan 0015 E14, m3): Rang, dann Vereinigung (regelmäßig) bzw. Dublette (Kurs/Einzeltermin)
   const byKey = new Map<string, Candidate[]>();
@@ -947,7 +997,8 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
     providers: input.providers,
     horizon: input.horizon,
     resting,
-    taken: input.takenIds,
+    taken: [...(input.takenIds ?? []), ...disputed.keys()],
+    barred: barredIn(disputed.values(), input.generatedAt),
   });
   assigned.offers.forEach((o, i) => {
     const c = deduped.kept[assigned.sources[i] ?? -1];
@@ -966,11 +1017,13 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
     const old = shownById.get(o.id);
     const { except } = deduped.kept[assigned.sources[i] ?? -1] ?? {};
     // ein behaltener Kurs kommt zurück: Anders als bei der Ruhe sind seine vergangenen Termine bekannt (Plan 0068, E2)
-    const back = old?.unlistedSince ? { ...o, sessions: withPastSessions(old, o, input.horizon.from, except) } : o;
+    const wasAside = old !== undefined && (old.unlistedSince !== undefined || disputed.has(old.id));
+    const back = wasAside ? { ...o, sessions: withPastSessions(old, o, input.horizon.from, except) } : o;
     const read = withFixedEnd(courseCohortAge(withListedAt(back, old, restingById.get(o.id), input)));
-    if (old === undefined) return read;
+    const filled = withAdditions(read, old, added[o.id]);
+    if (filled.shown === undefined) return filled.read;
     const fresh = input.freshBatches?.has(report.origins[o.id] ?? "");
-    return keepWording(read, old, { ...wording, names: names.get(o.providerId) ?? new Set() }, fresh);
+    return keepWording(filled.read, filled.shown, { ...wording, names: names.get(o.providerId) ?? new Set() }, fresh);
   });
   notes.push(...assigned.notes);
   // 6. braucht IDs, deshalb nach der Zuordnung
@@ -1009,6 +1062,21 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
     offers.push({ ...old, sessions });
     ids.add(old.id);
     notes.push(`${old.id}: aus dem Altbestand übernommen (${reason}, Stand ${old.availability.checkedAt})`);
+  }
+
+  // 7a. Strittige Angebote (ADR 0067); was hier geht, kann als laufender Kurs noch bleiben
+  if (input.disputed) {
+    const { entries, ...rest } = input.disputed;
+    const stay = disputedToKeep({
+      previous: shown,
+      next: offers,
+      providers: input.providers,
+      disputed: entries,
+      ...rest,
+      from: input.horizon.from,
+    });
+    offers.push(...stay);
+    if (stay.length > 0) notes.push(`Strittige Angebote bleiben stehen: ${stay.map((o) => o.id).join(", ")}`);
   }
 
   // 7b. Laufende Kurse, die keine Seite mehr nennt (Plan 0068, E2)
@@ -1052,6 +1120,7 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
       next: offers,
       generatedAt: input.generatedAt,
       horizon: input.horizon,
+      disputed,
     }),
   };
 }

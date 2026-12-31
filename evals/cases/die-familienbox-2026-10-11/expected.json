@@ -18,6 +18,10 @@
    "availability": {
     "status": "unbekannt"
    },
+   "age": {
+    "minMonths": 1,
+    "maxMonths": 5
+   },
    "starts": [
     "2026-10-12T11:00:00+02:00",
     "2026-10-19T11:00:00+02:00",
@@ -57,6 +61,10 @@
    "category": "babykurse",
    "availability": {
     "status": "unbekannt"
+   },
+   "age": {
+    "minMonths": 6,
+    "maxMonths": 12
    },
    "starts": [
     "2026-10-13T10:30:00+02:00",
@@ -98,6 +106,10 @@
    "availability": {
     "status": "unbekannt"
    },
+   "age": {
+    "minMonths": 9,
+    "maxMonths": 15
+   },
    "starts": [
     "2026-10-13T09:30:00+02:00",
     "2026-10-20T09:30:00+02:00",
@@ -137,6 +149,10 @@
    "availability": {
     "status": "unbekannt"
    },
+   "age": {
+    "minMonths": 2,
+    "maxMonths": 5
+   },
    "starts": [
     "2026-10-13T12:00:00+02:00",
     "2026-10-20T12:00:00+02:00",
@@ -175,6 +191,10 @@
    "category": "bewegung",
    "availability": {
     "status": "unbekannt"
+   },
+   "age": {
+    "minMonths": 5,
+    "maxMonths": 8
    },
    "starts": [
     "2026-10-13T10:45:00+02:00",
@@ -235,6 +255,10 @@
    "availability": {
     "status": "unbekannt"
    },
+   "age": {
+    "minMonths": 0,
+    "maxMonths": 4
+   },
    "starts": [
     "2026-10-15T12:00:00+02:00",
     "2026-10-22T12:00:00+02:00",
@@ -275,6 +299,10 @@
    "category": "bewegung",
    "availability": {
     "status": "unbekannt"
+   },
+   "age": {
+    "minMonths": 8,
+    "maxMonths": 15
    },
    "starts": [
     "2026-10-15T09:30:00+02:00",
@@ -317,6 +345,10 @@
    "availability": {
     "status": "unbekannt"
    },
+   "age": {
+    "minMonths": 8,
+    "maxMonths": 15
+   },
    "starts": [
     "2026-10-16T12:00:00+02:00",
     "2026-10-23T12:00:00+02:00",
@@ -357,6 +389,10 @@
    "availability": {
     "status": "unbekannt"
    },
+   "age": {
+    "minMonths": 8,
+    "maxMonths": 15
+   },
    "starts": [
     "2026-10-12T10:45:00+02:00",
     "2026-10-19T10:45:00+02:00",
@@ -396,6 +432,10 @@
    "category": "bewegung",
    "availability": {
     "status": "unbekannt"
+   },
+   "age": {
+    "minMonths": 8,
+    "maxMonths": 18
    },
    "starts": [
     "2026-10-13T14:45:00+02:00",
@@ -477,6 +517,10 @@
    "availability": {
     "status": "unbekannt"
    },
+   "age": {
+    "minMonths": 12,
+    "maxMonths": 36
+   },
    "starts": [
     "2026-10-15T10:45:00+02:00",
     "2026-10-22T10:45:00+02:00",
@@ -518,6 +562,10 @@
    "availability": {
     "status": "unbekannt"
    },
+   "age": {
+    "minMonths": 12,
+    "maxMonths": 36
+   },
    "starts": [
     "2026-10-12T15:15:00+02:00",
     "2026-10-19T15:15:00+02:00",
@@ -558,6 +606,10 @@
    "availability": {
     "status": "unbekannt"
    },
+   "age": {
+    "minMonths": 12,
+    "maxMonths": 36
+   },
    "starts": [
     "2026-10-12T16:30:00+02:00",
     "2026-10-19T16:30:00+02:00",
@@ -597,6 +649,10 @@
    "category": "bewegung",
    "availability": {
     "status": "unbekannt"
+   },
+   "age": {
+    "minMonths": 12,
+    "maxMonths": 36
    },
    "starts": [
     "2026-10-12T09:30:00+02:00",
@@ -678,6 +734,10 @@
    "availability": {
     "status": "unbekannt"
    },
+   "age": {
+    "minMonths": 18,
+    "maxMonths": 36
+   },
    "starts": [
     "2026-10-13T16:00:00+02:00",
     "2026-10-20T16:00:00+02:00",
@@ -718,6 +778,10 @@
    "availability": {
     "status": "unbekannt"
    },
+   "age": {
+    "minMonths": 12,
+    "maxMonths": 36
+   },
    "starts": [
     "2026-10-12T16:30:00+02:00",
     "2026-10-19T16:30:00+02:00",
@@ -757,6 +821,10 @@
    "category": "musik",
    "availability": {
     "status": "unbekannt"
+   },
+   "age": {
+    "minMonths": 6,
+    "maxMonths": 12
    },
    "starts": [
     "2026-10-14T10:30:00+02:00",
@@ -799,6 +867,10 @@
    "availability": {
     "status": "unbekannt"
    },
+   "age": {
+    "minMonths": 9,
+    "maxMonths": 15
+   },
    "starts": [
     "2026-10-14T09:30:00+02:00",
     "2026-10-21T09:30:00+02:00",
@@ -839,6 +911,10 @@
    "availability": {
     "status": "warteliste"
    },
+   "age": {
+    "minMonths": 0,
+    "maxMonths": 12
+   },
    "starts": [
     "2026-11-26T11:30:00+01:00",
     "2026-12-03T11:30:00+01:00",
@@ -872,6 +948,10 @@
    "availability": {
     "status": "warteliste"
    },
+   "age": {
+    "minMonths": 0,
+    "maxMonths": 12
+   },
    "starts": [
     "2026-11-26T13:30:00+01:00",
     "2026-12-03T13:30:00+01:00",
@@ -904,6 +984,10 @@
    "category": "babykurse",
    "availability": {
     "status": "warteliste"
+   },
+   "age": {
+    "minMonths": 0,
+    "maxMonths": 12
    },
    "starts": [
     "2026-11-26T09:30:00+01:00",
@@ -979,6 +1063,10 @@
    "availability": {
     "status": "unbekannt"
    },
+   "age": {
+    "minMonths": 0,
+    "maxMonths": 36
+   },
    "starts": [
     "2026-10-13T14:00:00+02:00",
     "2026-10-20T14:00:00+02:00",
@@ -1018,6 +1106,10 @@
    "category": "bewegung",
    "availability": {
     "status": "unbekannt"
+   },
+   "age": {
+    "minMonths": 0,
+    "maxMonths": 36
    },
    "starts": [
     "2026-10-13T15:00:00+02:00",

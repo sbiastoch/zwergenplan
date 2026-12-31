@@ -2,10 +2,11 @@
  * Kennzahlen der Seite „Zwergenplan in Zahlen“ (Plan 0090, E3 bis E5). Rein: `build-data.ts` reicht Bestand und
  * Wegzeiten herein. Was die Begriffe bedeuten, steht in der Tabelle in E3; die Seite erklärt sie in ihren Fußnoten.
  */
-import { discoverable, endUnknown } from "../../src/domain/agenda.ts";
+import { discoverable } from "../../src/domain/agenda.ts";
 import { DISTRICTS_BY_REGION, type District } from "../../src/domain/districts.ts";
 import type { MergedAnbieter, MergedProvider } from "../../src/domain/found-venues.ts";
 import { type GeoPoint, haversineMeters } from "../../src/domain/geo.ts";
+import { hasPlaces, INFOS, type Info, isFree, isFull, knownIn } from "../../src/domain/offer-info.ts";
 import { withinLimit } from "../../src/domain/reach.ts";
 import {
   byPopulation,
@@ -26,8 +27,6 @@ import type {
   DistrictStats,
   EmptyReason,
   Gap,
-  Info,
-  Known,
   Places,
   REACH_MINUTES,
   ZahlenFile,
@@ -52,9 +51,6 @@ const MAX_MONTHS = 36;
 const OLD_DAYS = 60;
 const MAX_GAPS = 3;
 
-const isFull = (o: SiteOffer) => o.availability.status === "ausgebucht" || o.availability.status === "warteliste";
-const isFree = (o: SiteOffer) => o.availability.status === "frei" || o.availability.status === "wenige";
-const hasPlaces = (o: SiteOffer) => o.registration === "mit-anmeldung" && o.availability.status !== "ohne-anmeldung";
 const count = <T>(list: readonly T[], test: (item: T) => boolean) => list.filter(test).length;
 
 function placesOf(offers: readonly SiteOffer[]): Places {
@@ -64,29 +60,17 @@ function placesOf(offers: readonly SiteOffer[]): Places {
   return { n: list.length, full, free, unknown: list.length - full - free };
 }
 
-/** Bei welchen Angeboten eine Angabe zählt und wann sie vorliegt (Plan 0090, E3) */
-const INFO: Record<Info, { counts: (o: SiteOffer) => boolean; has: (o: SiteOffer) => boolean }> = {
-  places: { counts: hasPlaces, has: (o) => isFull(o) || isFree(o) },
-  age: { counts: () => true, has: (o) => o.age !== undefined },
-  price: { counts: (o) => o.cost === "kostenpflichtig", has: (o) => !!o.price },
-  end: { counts: (o) => o.format === "kurs", has: (o) => !endUnknown(o) },
-  location: { counts: () => true, has: (o) => o.venue.geo !== undefined },
-};
-// Cast begründet: `Object.keys` verliert den Schlüsseltyp des Records darüber
-const INFOS = Object.keys(INFO) as Info[];
-function knownIn(offers: readonly SiteOffer[], info: Info): Known {
-  const list = offers.filter(INFO[info].counts);
-  return { known: count(list, INFO[info].has), of: list.length };
-}
+const isPlaced = (o: SiteOffer) => o.venue.geo !== undefined;
+const known = (offers: readonly SiteOffer[], info: Info) => knownIn(offers, info, isPlaced);
 
 /** Die größten Lücken einer Stadt: ein Anbieter, eine Angabe, gezählt in Angeboten (Plan 0093, E2) */
 function gapsOf(byProvider: readonly { provider: MergedAnbieter; offers: readonly SiteOffer[] }[]): Gap[] {
   return byProvider
     .flatMap(({ provider, offers }) =>
       INFOS.map((info): Gap => {
-        const { known, of } = knownIn(offers, info);
+        const found = known(offers, info);
         const onSite = info === "places" && provider.availability.shown === "ja";
-        return { provider: provider.name, info, missing: of - known, ...(onSite ? { onSite } : {}) };
+        return { provider: provider.name, info, missing: found.of - found.known, ...(onSite ? { onSite } : {}) };
       }),
     )
     .filter((g) => g.missing > 0)
@@ -188,7 +172,7 @@ function cityOf(region: RegionId, input: StatsInput, all: readonly SiteOffer[]) 
   const info = PUBLIC_REGIONS[region];
   if (!largest || !info || own.length === 0) return undefined;
 
-  const end = knownIn(own, "end");
+  const end = known(own, "end");
   const isGratis = (o: SiteOffer) => o.cost === "kostenlos";
   const isOpen = (o: SiteOffer) => o.registration === "ohne-anmeldung";
   const today = berlinIsoDate(generatedAt);
@@ -216,11 +200,11 @@ function cityOf(region: RegionId, input: StatsInput, all: readonly SiteOffer[]) 
     withoutRegistration: count(own, isOpen),
     freeAndWithout: count(own, (o) => isGratis(o) && isOpen(o)),
     known: {
-      places: knownIn(own, "places"),
-      age: knownIn(own, "age"),
-      price: knownIn(own, "price"),
+      places: known(own, "places"),
+      age: known(own, "age"),
+      price: known(own, "price"),
       end,
-      location: knownIn(own, "location"),
+      location: known(own, "location"),
     },
     gaps: gapsOf(byProvider),
     providers: providers.length,

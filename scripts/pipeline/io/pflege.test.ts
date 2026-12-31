@@ -21,9 +21,10 @@ import type { CrawlFetch } from "../lib/site-crawl.ts";
 import { okOutcome, unitOfInput } from "../lib/test-events.ts";
 import type { Admit, Appeal } from "./admission.ts";
 import { commitProgrammePages, GateError } from "./discover-git.ts";
+import { hostQueue } from "./host-queue.ts";
 import { resetHttp } from "./http.ts";
 import { pflegeArgsError, runPflege } from "./pflege.ts";
-import { crawlFetcher, hostQueue } from "./site-crawl.ts";
+import { crawlFetcher } from "./site-crawl.ts";
 
 const scratch = mkdtempSync(join(tmpdir(), "zp-pflege-test-"));
 afterAll(() => rmSync(scratch, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }));

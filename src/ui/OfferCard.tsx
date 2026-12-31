@@ -135,7 +135,15 @@ export function OfferCard({
           {soon && <span className="fact soon">{soon}</span>}
           {tentative && <span className="fact tentative-tag">vorgemerkt</span>}
           <span className="fact">{formatFact(offer, session, ctx.now, numbered)}</span>
-          <span className="fact">{costLabel(offer)}</span>
+          <span className="fact">
+            {costLabel(offer)}
+            {offer.membershipFee && (
+              <>
+                <span aria-hidden="true">*</span>
+                <span className="sr-only"> (Mitgliedsbeitrag)</span>
+              </>
+            )}
+          </span>
           <span className={offer.registration === "mit-anmeldung" ? "fact reg" : "fact"}>
             {registrationLabel(offer)}
           </span>

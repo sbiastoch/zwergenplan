@@ -2,6 +2,8 @@
 
 Ergebnisse von `pnpm pipeline guete` (Plan 0075): Ein starkes Modell vergleicht gezogene Angebote und weggelassene Stellen eines Laufs mit der Website des Anbieters. **Eichung** heißt: derselbe Prüfer an den erfundenen Fällen in `evals/guete/`, deren Ergebnis feststeht. Ohne bestandene Eichung mit derselben Anleitung, demselben Modell und Effort entscheidet eine Messung nichts. Die Zeilen schreibt der Befehl, die Abschnitte darunter schreibt, wer misst (E3, Punkte 3 bis 5).
 
+Zeilen ab dem 2026-12-31 nennen in der Spalte „Angebote mit Fehler“ dahinter die Lücken: Angebote, bei denen die Website Alter, Preis, Plätze oder Ort nennt und die App nicht. Sie zählen nicht als Fehler (Plan 0100, M4).
+
 | Datum | Was | Lauf, Auswahl | Anleitung | Modell | Angebote mit Fehler | Fehlende je 100 | Ergebnis | Kosten |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-28 | Eichung | evals/guete | `3973b4bf69c2` | opus (medium) | 16 von 16 gefunden, 0 von 8 Fehlalarm | 6 von 6 gefunden, 0 von 4 Fehlalarm | bestanden | 0.44 $ |

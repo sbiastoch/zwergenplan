@@ -1,0 +1,90 @@
+# Die Kursliste kommt als JSON mit Preisen in Cent (der Fließtext nennt 95 € für den Babykurs); leere Felder sind keine Angabe.
+heute: "2027-01-04"
+anbieter: Schwimmstudio Delfino
+hinweise: []
+seiten:
+  - url: https://example.org/delfino/buchung
+    text: |-
+      Buchung | Schwimmstudio Delfino
+      Kurse
+      Buchung
+      Standort
+      Kontakt
+      Unsere Kurse im Januar
+      Der Babykurs mit 6 Einheiten kostet 95 €, alle Preise siehst du auch bei der Buchung.
+      Wähle deinen Kurs:
+      {
+      "currency": "EUR",
+      "courses": [
+      {
+      "id": 811,
+      "name": "Baby-Delfine",
+      "start": "2027-01-18T10:00:00+01:00",
+      "weekday": "Mo",
+      "units": 6,
+      "price": 9500,
+      "ageFromMonths": 4,
+      "ageToMonths": 11,
+      "freeSeats": 2
+      },
+      {
+      "id": 812,
+      "name": "Mini-Delfine",
+      "start": "2027-01-19T15:30:00+01:00",
+      "weekday": "Di",
+      "units": 8,
+      "price": 13200,
+      "ageFromMonths": 12,
+      "ageToMonths": 36,
+      "freeSeats": 0
+      },
+      {
+      "id": 815,
+      "name": "Familienplanschen",
+      "start": "2027-01-24T09:00:00+01:00",
+      "weekday": "So",
+      "units": 1,
+      "price": null,
+      "ageFromMonths": null,
+      "ageToMonths": null,
+      "freeSeats": null
+      }
+      ]
+      }
+      Bitte dusche dein Kind vor dem Kurs ab.
+      Schwimmwindeln gibt es am Empfang für 2 €.
+      Delfino, Hafenweg 18
+      Impressum
+      Datenschutz
+angebote:
+  - titel: Baby-Delfine
+    beschreibung: Babyschwimmen in kleiner Gruppe.
+    art: kurs
+    termine:
+      - 2027-01-18T10:00/2027-01-18T10:30
+      - 2027-01-25T10:00/2027-01-25T10:30
+    ort: Schwimmstudio Delfino, Hafenweg 18
+    luecken:
+      preis: 95 €
+      alter: 4-11
+      plaetze: wenige
+  - titel: Mini-Delfine
+    beschreibung: Schwimmkurs für Kleinkinder mit Eltern.
+    art: kurs
+    termine:
+      - 2027-01-19T15:30/2027-01-19T16:00
+      - 2027-01-26T15:30/2027-01-26T16:00
+    ort: Schwimmstudio Delfino, Hafenweg 18
+    luecken:
+      preis: 132 €
+      plaetze: ausgebucht
+  - titel: Familienplanschen
+    beschreibung: Freies Planschen am Sonntagmorgen.
+    art: einmalig
+    termine:
+      - 2027-01-24T09:00/2027-01-24T10:30
+    ort: Schwimmstudio Delfino, Hafenweg 18
+    luecken:
+      preis: null
+      alter: null
+      plaetze: null
