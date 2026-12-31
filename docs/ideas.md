@@ -211,10 +211,8 @@ Restpunkte archivierter Pläne (Plan 0027, Etappe 6, Nutzerentscheid 3). Die Ein
 - **Startpunkt nach dem Stadtwechsel** (Plan 0039, Browser-Review, niedrig): Er verschwindet unter der Falz ohne Hinweis. An der heutigen App (Plan 0078) nachsehen.
 - **Kurs, dessen Quelle vergangene Termine nicht mehr nennt** (Plan 0053, „Offen“): Er gilt dann als noch nicht begonnen. Für schon bekannte Kurse hält der Bestand den Beginn seit Plan 0068 fest; neu gefundene trifft es weiter.
 - **Kurse, die in der App noch fehlen** (Plan 0096, nachgesehen am 2026-12-30)
-  - Puppentheater Helmholtzstraße (Düsseldorf): Der Kalender zeigt nur den laufenden Monat, weitere lädt er nach. „Ratz, der Bär“ und „Der kleine Hasenfratz“ (ab 2,5 Jahren) stehen auf Einzelseiten, die nur die Sitemap nennt.
-  - Kunstpalast Düsseldorf: antwortet GitHub mit 403, von anderswo mit 200. Die drei Termine bis April sind ausverkauft.
-  - Aqua Gym Düsseldorf: Das alte Buchungssystem ist abgeschaltet, das neue (Eversports) zeigt keinen Plan. Beim Anbieter nachfragen.
-  - Miniclub Buchenbühl (Mi 15–16:30 Uhr): steht undatiert auf der Gemeindeseite, der gemeinsame Kalender ist leer. Ob es ihn noch gibt, ist offen.
+  - Kunstpalast Düsseldorf: weist den Server des Nachtlaufs ab (403 bei GitHub, von anderswo 200). Umgehen wir nicht. Die drei Termine bis April sind ausverkauft.
+  - Aqua Gym Düsseldorf: Das alte Buchungssystem ist abgeschaltet, das neue (Eversports) sperrt automatische Abrufe (403), und die eigene Website nennt keine Kurszeiten. Beim Anbieter nachfragen.
 - **Gemeindebriefe wechseln die Adresse** (Plan 0096): Zerzabelshof, St. Jobst und St. Matthäus stehen im Katalog mit der Ausgabe Dezember/Januar. Der Lauf merkt nicht, wenn eine neue erscheint. Er könnte auf der Übersicht den neuesten PDF-Link suchen.
 - **Offene Einträge der Sammelkalender melden** (Plan 0096): Findet `matchCandidate` keinen Anbieter oder Ort, verschwindet der Eintrag still; nur das Entdecken sieht ihn, und das läuft nur von Hand. So blieben der Krabbeltreff im Zeltnerschloss und „Baby an Bord“ unbemerkt. Am 2026-12-30 waren es 28 Einträge, das meiste keine Kinderangebote.
 - **Pflege im Zeitplan für alle Netze** (Plan 0096): Der Cron pflegt nur `vgn`. Düsseldorf, Oldenburg und Potsdam gehen von Hand (`netz`). Ein eigener Termin je Netz braucht eine Regel, wie er sich mit Nachtlauf und Eval verträgt (Plan 0062), denn ein Lauf dauert Stunden.

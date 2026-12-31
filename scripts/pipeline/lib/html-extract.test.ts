@@ -123,6 +123,32 @@ describe("extractPage", () => {
   });
 });
 
+describe("extractPage: Seitenverzeichnis (sitemap.xml)", () => {
+  const url = "https://theater.example/sitemap-events.xml";
+  const entry = (slug: string) =>
+    `<url><loc>https://theater.example/stueck/${slug}/</loc><lastmod>2026-10-08T21:13:01+02:00</lastmod></url>`;
+
+  it("ist die Liste seiner Adressen, ohne das Datum der letzten Änderung", () => {
+    const xml = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${entry("baer")}${entry("hase?a=1&amp;b=2")}</urlset>`;
+    const page = extractPage(xml, url);
+    expect(page.links.map((l) => l.url)).toEqual([
+      "https://theater.example/stueck/baer/",
+      "https://theater.example/stueck/hase?a=1&b=2/",
+    ]);
+    expect(page.text).toBe("https://theater.example/stueck/baer/\nhttps://theater.example/stueck/hase?a=1&b=2/");
+  });
+
+  it("viel Leerraum und viele Kommentare am Anfang halten nicht auf", () => {
+    const page = extractPage(`${"\n ".repeat(5_000)}${"<!-- x -->".repeat(500)}<body><p>Kurs</p></body>`, url);
+    expect(page.text).toContain("Kurs");
+  });
+
+  it("eine gewöhnliche Seite, die das Format nur erklärt, bleibt Text", () => {
+    const page = extractPage("<body><p>Ein &lt;urlset&gt; nennt Adressen.</p></body>", url);
+    expect(page.text).toBe("Ein <urlset> nennt Adressen.");
+  });
+});
+
 describe("extractPage: Buchungsknopf ohne Text (Kufer)", () => {
   /** wie bei der efa: derselbe Knopf für schmale und breite Fenster, der Platzstatus nur in Klasse und `title` */
   const button = (cls: string, title: string, nr: string, icon = "Warenkorb-Symbol") =>

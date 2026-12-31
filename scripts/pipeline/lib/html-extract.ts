@@ -164,8 +164,24 @@ function markBookingLinks($: CheerioAPI): void {
   });
 }
 
+/**
+ * Ein Seitenverzeichnis (sitemap.xml) wird zur Liste seiner Adressen. Manche Website zeigt nur den laufenden Monat, und die
+ * Seiten der späteren Termine nennt allein das Verzeichnis; `detail` im Katalog holt sie. Das Datum darin sagt, wann eine
+ * Seite geändert wurde, und läse sich wie ein Termin.
+ */
+function loadPage(html: string): CheerioAPI {
+  if (!(/^\s*<(?:\?xml|urlset)/.test(html) && /<urlset[\s>]/.test(html))) return load(html);
+  const xml = load(html, { xml: true });
+  const $ = load("<body></body>");
+  for (const el of xml("url > loc").toArray()) {
+    const address = xml(el).text().trim();
+    $("body").append($("<p>").append($("<a>").attr("href", address).text(address)));
+  }
+  return $;
+}
+
 export function extractPage(html: string, url: string): PageExtract {
-  const $ = load(html);
+  const $ = loadPage(html);
   const pageLinks = links($, url);
   const jsonLd = jsonLdEvents($);
   const feeds = new Set<string>();
