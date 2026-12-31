@@ -1,0 +1,24 @@
+anlass: Übersicht mit Kurzfassungen, die Gruppe steht aus einem Kalender mit halber Stunde Versatz im Bestand
+heute: 2027-01-14
+anbieter: Kirchengemeinde Birkenau
+orte: ["Gemeindesaal Birkenau, Kirchplatz 3, 90461 Nürnberg"]
+bestand:
+  - {titel: Krabbelgruppe Birkenau, beschreibung: "Eltern und Kinder treffen sich", art: regelmaessig, woechentlich: [2027-01-19, 2027-06-29], von: "10:30", bis: "11:30", alter: [0, 36], ort: Gemeindesaal Birkenau}
+angebote:
+  - {titel: Krabbelgruppe, beschreibung: "Singen, spielen, Kaffee trinken", art: regelmaessig, woechentlich: [2027-01-19, 2027-06-29], von: "10:00", bis: "12:00", alter: [0, 36], ort: Gemeindesaal Birkenau, erwartet: widerspruch, weil: "dieselbe Gruppe, im Kalender 10.30 bis 11.30"}
+  - {titel: Kleinkindgruppe, beschreibung: "Für Kinder, die schon laufen", art: regelmaessig, woechentlich: [2027-01-21, 2027-06-24], von: "15:30", bis: "17:00", alter: [12, 36], ort: Gemeindesaal Birkenau, erwartet: neu, weil: "donnerstags, eigene Gruppe"}
+  - {titel: Jungschar, beschreibung: "Spiele", art: regelmaessig, woechentlich: [2027-01-22, 2027-06-25], von: "16:00", bis: "17:30", ort: Gemeindesaal Birkenau, erwartet: unpassend, weil: "8 bis 12 Jahre"}
+seite: |
+  ## TEXT
+  Gruppen und Kreise
+  Gottesdienst | Gruppen | Kirchenmusik | Kontakt
+  Für Kinder
+  Krabbelgruppe: Dienstag, 10.00 - 12.00 Uhr, 0 bis 3 Jahre, Gemeindesaal
+  Kleinkindgruppe: Donnerstag, 15.30 - 17.00 Uhr, ab 1 Jahr bis Kindergarten, Gemeindesaal
+  Jungschar: Freitag, 16.00 - 17.30 Uhr, 8 bis 12 Jahre
+  Für Jugendliche
+  Jugendtreff: Freitag, 18.00 Uhr
+  Für Erwachsene
+  Bibelkreis: Mittwoch, 19.30 Uhr
+  Tanzkreis: Montag, 15.00 Uhr
+  Pfarrbüro: Mo, Di, Do 9 - 12 Uhr

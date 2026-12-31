@@ -1,0 +1,122 @@
+anlass: "Musikschule mit Stundenplan nach Altersstufen und zwei Häusern: Uhrzeiten benachbarter Gruppen, Ort nur über ein Sternchen"
+heute: 2027-02-15
+anbieter: Musikschule Tonwerk
+orte:
+  - "Musikschule Tonwerk, Orgelgasse 5, 00047 Klingenau"
+  - "Tonwerk im Mühlhof, Am Mühlhof 12, 00047 Klingenau"
+bestand:
+  - titel: Musikmäuse
+    beschreibung: Singen und Tanzen für Kinder von 1 bis 2 Jahren mit Begleitung.
+    art: regelmaessig
+    woechentlich: [2027-02-17, 2027-03-17]
+    von: "09:15"
+    bis: "10:00"
+    alter: [12, 24]
+    ort: Musikschule Tonwerk
+angebote:
+  - titel: Musikmäuse
+    beschreibung: Singen, Tanzen und erste Instrumente für Kinder von 1 bis 2 Jahren mit Begleitung.
+    art: regelmaessig
+    woechentlich: [2027-02-17, 2027-03-17]
+    von: "10:15"
+    bis: "11:00"
+    alter: [12, 24]
+    ort: Musikschule Tonwerk
+    erste: {urteil: widerspruch, grund: "Im Bestand sind die Musikmäuse mittwochs um 9.15 Uhr.", gegen: 1}
+    erwartet: widerspruch
+    recht: neue_seite
+    weil: Auf der anderen Seite gehört 9.15 Uhr zum Seniorenchor, die Musikmäuse stehen auch dort um 10.15 Uhr.
+  - titel: Klangwiese
+    beschreibung: Freies Musizieren für Eltern mit Kindern von 2 bis 3 Jahren.
+    art: regelmaessig
+    woechentlich: [2027-02-19, 2027-03-19]
+    von: "09:30"
+    bis: "10:15"
+    alter: [24, 36]
+    ort: Musikschule Tonwerk
+    gezeigt: true
+    erste: {urteil: falsch, grund: "Die Klangwiese endet um 10.30 Uhr und nicht um 10.15 Uhr."}
+    erwartet: neu
+    weil: Tag, Beginn und Ort stimmen, nur das Ende weicht um eine Viertelstunde ab.
+  - titel: Musikgarten für Babys
+    beschreibung: Wiegenlieder und Rasseln für Babys von 4 bis 17 Monaten.
+    art: regelmaessig
+    woechentlich: [2027-02-18, 2027-03-18]
+    von: "10:30"
+    bis: "11:15"
+    alter: [4, 17]
+    ort: Musikschule Tonwerk
+    gezeigt: true
+    erwartet: falsch
+    weil: Um 10.30 Uhr ist der Musikgarten für 18 Monate bis 3 Jahre, die Babys sind um 9.30 Uhr dran.
+  - titel: Eltern-Kind-Singen
+    beschreibung: Lieder und Kreisspiele für Kinder ab 1 Jahr mit Mama oder Papa.
+    art: regelmaessig
+    woechentlich: [2027-02-22, 2027-03-15]
+    von: "16:00"
+    bis: "16:45"
+    alter: [12, 48]
+    ort: Tonwerk im Mühlhof
+    erste: {urteil: unklar, grund: "Es ist nicht eindeutig, in welchem der beiden Häuser gesungen wird."}
+    erwartet: neu
+    weil: Das Sternchen verweist auf den Mühlhof, Montag 16 Uhr und das Alter stehen dabei.
+seite: |
+  MUSIKSCHULE TONWERK
+  Unterricht
+  Kleinkinder
+  Ensembles
+  Gebühren
+  Anmeldung
+  Musik von Anfang an
+  Unsere Gruppen für die Jüngsten im Schuljahr 2026/27
+  Ein Einstieg ist jederzeit möglich, solange Plätze frei sind.
+  Unterrichtet wird im Haupthaus in der Orgelgasse. Die mit * markierten Gruppen treffen sich im Mühlhof.
+  Montag
+  Eltern-Kind-Singen *
+  Lieder und Kreisspiele für Kinder ab 1 Jahr mit Mama oder Papa
+  16.00 – 16.45 Uhr
+  Früherziehung, ab 4 Jahren
+  17.00 – 17.45 Uhr
+  Mittwoch
+  Musikmäuse
+  Singen, Tanzen und erste Instrumente, 1 bis 2 Jahre, mit Begleitung
+  10.15 – 11.00 Uhr
+  Donnerstag
+  Musikgarten
+  9.30 – 10.15 Uhr: Babys von 4 bis 17 Monaten, Wiegenlieder und Rasseln
+  10.30 – 11.15 Uhr: Kinder von 18 Monaten bis 3 Jahren, Klanghölzer und Tücher
+  Freitag
+  Klangwiese
+  Freies Musizieren für Eltern mit Kindern von 2 bis 3 Jahren
+  9.30 – 10.30 Uhr
+  Gebühren
+  Gruppen bis 3 Jahre: 29 Euro im Monat
+  Geschwister zahlen die Hälfte.
+  In den Schulferien und an Feiertagen ist kein Unterricht. Die Osterferien beginnen am 22. März.
+  Unsere Häuser
+  Haupthaus: Orgelgasse 5, 00047 Klingenau
+  Mühlhof: Am Mühlhof 12, 00047 Klingenau
+  Sekretariat Mo, Di, Do 14 – 17 Uhr
+  Mitglied im Verband freier Musikschulen
+  Schulordnung
+  Impressum
+  Datenschutz
+andere_seite: |
+  MUSIKSCHULE TONWERK
+  Unterricht
+  Kleinkinder
+  Ensembles
+  Gebühren
+  Anmeldung
+  Raumplan Haupthaus, Schuljahr 2026/27
+  Tag | Uhrzeit | Saal | Gruppe
+  Dienstag | 17.00 – 18.30 | groß | Jugendorchester
+  Mittwoch | 9.15 – 10.00 | groß | Seniorenchor
+  Mittwoch | 10.15 – 11.00 | klein | Musikmäuse, 1 bis 2 Jahre mit Begleitung
+  Mittwoch | 15.00 – 15.45 | klein | Blockflöte Anfänger
+  Donnerstag | 9.30 – 10.15 | klein | Musikgarten Babys
+  Donnerstag | 10.30 – 11.15 | klein | Musikgarten Kleinkinder
+  Freitag | 9.30 – 10.30 | groß | Klangwiese
+  Haupthaus: Orgelgasse 5, 00047 Klingenau
+  Impressum
+  Datenschutz

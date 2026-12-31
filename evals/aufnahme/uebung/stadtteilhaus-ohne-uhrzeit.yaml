@@ -1,0 +1,24 @@
+anlass: Die Seite nennt Tage ohne Uhrzeit, der Leser erfindet eine
+heute: 2027-01-08
+anbieter: Stadtteilhaus Flussufer
+orte: ["Stadtteilhaus Flussufer, Uferstraße 9, 90429 Nürnberg"]
+bestand:
+  - {titel: Eltern-Kind-Café, beschreibung: "Offenes Café", art: regelmaessig, woechentlich: [2027-01-12, 2027-06-29], von: "09:30", bis: "11:30", alter: [0, 36], ort: Stadtteilhaus Flussufer}
+angebote:
+  - {titel: Kinderflohmarkt, beschreibung: "Flohmarkt rund ums Kind", art: einmalig, tage: [2027-03-13], von: "00:00", bis: "01:00", ort: Stadtteilhaus Flussufer, erwartet: falsch, weil: "keine Uhrzeit auf der Seite"}
+  - {titel: Bilderbuchkino für die Kleinsten, beschreibung: "Vorlesen mit großen Bildern", art: einmalig, tage: [2027-02-06], von: "10:00", bis: "10:30", alter: [18, 36], ort: Stadtteilhaus Flussufer, erwartet: neu, weil: "mit Tag, Uhrzeit und Alter, fehlt im Bestand"}
+  - {titel: Eltern-Kind-Frühstück, beschreibung: "Frühstück im offenen Café", art: regelmaessig, woechentlich: [2027-01-12, 2027-06-29], von: "09:30", bis: "11:30", alter: [0, 36], ort: Stadtteilhaus Flussufer, erwartet: vorhanden, weil: "das Eltern-Kind-Café unter anderem Namen"}
+seite: |
+  ## TEXT
+  Unser Programm im Frühjahr
+  Jeden Dienstag 9.30 bis 11.30 Uhr
+  Eltern-Kind-Café mit Frühstück, 0 bis 3 Jahre
+  Samstag, 06.02.2027
+  Bilderbuchkino für die Kleinsten, 10 Uhr, ab 1 1/2 Jahren mit Begleitung, Dauer 30 Minuten
+  Samstag, 13.03.2027
+  Kinderflohmarkt im großen Saal, Tischreservierung im Büro
+  Samstag, 17.04.2027
+  Repair-Café
+  Freitag, 23.04.2027
+  Kabarett: Alles auf Anfang, 20 Uhr, 14 Euro
+  Öffnungszeiten Büro: Mo, Mi 10 - 13 Uhr

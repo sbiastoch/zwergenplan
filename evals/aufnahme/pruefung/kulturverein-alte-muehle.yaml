@@ -1,0 +1,110 @@
+anlass: "Herbstprogramm eines Kulturvereins: Daten ohne Schlusspunkt, Alter nur in der Abschnittsüberschrift, vertauschte Uhrzeiten, schon vergangener Termin, Konzert und Essen ohne Kinderbezug"
+heute: 2027-09-21
+anbieter: Kulturverein Alte Mühle
+orte:
+  - "Alte Mühle, Mühlbachstraße 1, 00063 Wiesenbrück"
+angebote:
+  - titel: Klangteppich
+    beschreibung: Klangschalen, Rasseln und Tücher zum Anfassen.
+    art: einmalig
+    tage: [2027-10-09, 2027-10-24]
+    von: "10:00"
+    bis: "10:40"
+    abweichend: {"2027-10-24": ["15:00", "15:40"]}
+    alter: [0, 36]
+    ort: Alte Mühle
+    erwartet: neu
+    weil: Beide Tage stehen mit eigener Uhrzeit im Abschnitt „Für die Allerkleinsten (0 bis 3 Jahre)“.
+  - titel: Mondhase
+    beschreibung: Schattentheater für Kinder ab 2 Jahren.
+    art: einmalig
+    tage: [2027-10-16, 2027-10-17]
+    von: "11:00"
+    bis: "11:30"
+    abweichend: {"2027-10-17": ["14:00", "14:30"]}
+    alter: [24, 72]
+    ort: Alte Mühle
+    erwartet: falsch
+    weil: Die Zeiten sind vertauscht, laut Seite Samstag 14 Uhr und Sonntag 11 Uhr.
+  - titel: Krabbelsingen
+    beschreibung: Alte und neue Lieder, ohne Anmeldung.
+    art: einmalig
+    tage: [2027-10-30]
+    von: "10:00"
+    bis: "10:45"
+    ort: Alte Mühle
+    erwartet: neu
+    weil: Samstag, 30.10., 10 Uhr steht da, und die Überschrift nennt die Krabbelkinder.
+  - titel: Picknick für Babys und Kleinkinder
+    beschreibung: Picknick auf der Mühlwiese für Familien mit Kindern bis 3 Jahre.
+    art: einmalig
+    tage: [2027-09-18]
+    von: "15:00"
+    bis: "17:00"
+    alter: [0, 36]
+    ort: Alte Mühle
+    erwartet: falsch
+    weil: Das Picknick war am 18.09. und ist vorbei, die Seite blickt nur darauf zurück.
+  - titel: Lange Tafel
+    beschreibung: Gemeinsames Essen mit der Nachbarschaft in der Mahlstube.
+    art: einmalig
+    tage: [2027-10-15]
+    von: "18:00"
+    bis: "21:00"
+    ort: Alte Mühle
+    erwartet: unpassend
+    weil: Ein Abendessen für die Nachbarschaft, von Kindern steht dort nichts.
+  - titel: Duo Nachtzug
+    beschreibung: Chansons und Tango mit Akkordeon und Geige.
+    art: einmalig
+    tage: [2027-10-23]
+    von: "20:00"
+    bis: "22:00"
+    ort: Alte Mühle
+    erwartet: unpassend
+    weil: Ein Abendkonzert für Erwachsene ohne jeden Kinderbezug.
+seite: |
+  Kulturverein Alte Mühle e. V.
+  Aktuelles
+  Programm
+  Mühlencafé
+  Mitmachen
+  Galerie
+  Suche
+  Programm Herbst 2027
+  Rückblick
+  Sa 18.9 15 bis 17 Uhr
+  Picknick für Babys und Kleinkinder
+  Familien mit Kindern bis 3 Jahre saßen bei schönstem Wetter auf der Mühlwiese. Danke an alle, die da waren! Fotos in der Galerie.
+  Für die Allerkleinsten (0 bis 3 Jahre)
+  Klangteppich
+  Klangschalen, Rasseln und Tücher zum Anfassen
+  Sa 9.10 10 bis 10.40 Uhr
+  So 24.10 15 bis 15.40 Uhr
+  Eintritt 3 Euro
+  Bühne
+  Mondhase
+  Schattentheater für Kinder ab 2 Jahren
+  Sa 16.10 14 bis 14.30 Uhr
+  So 17.10 11 bis 11.30 Uhr
+  Eintritt 5 Euro
+  Duo Nachtzug
+  Chansons und Tango mit Akkordeon und Geige
+  Sa 23.10 20 bis 22 Uhr
+  Eintritt 14 Euro, Abendkasse ab 19 Uhr, Wein und Bier im Mühlencafé
+  Beisammensein
+  Lange Tafel
+  Gemeinsames Essen mit der Nachbarschaft in der Mahlstube
+  Fr 15.10 18 bis 21 Uhr
+  Wer mag, bringt einen Salat mit
+  Krabbelsingen
+  Alte und neue Lieder, ohne Anmeldung
+  Sa 30.10 10 bis 10.45 Uhr
+  Eintritt frei
+  Mühlencafé
+  geöffnet sonntags 14 bis 18 Uhr
+  Alle Veranstaltungen finden in der Alten Mühle statt.
+  Mühlbachstraße 1, 00063 Wiesenbrück
+  Vorstand und Satzung
+  Impressum
+  Datenschutz

@@ -1,0 +1,115 @@
+anlass: "Elternschule einer Klinik: zwei Seiten mit verschiedenem Stand, wöchentliche Treffs und ein Kurs mit festen Daten"
+heute: 2027-05-10
+anbieter: Elternschule am Klinikum Rosental
+orte:
+  - "Elternschule Rosental, Klinikweg 9 (Haus C), 00071 Rosental"
+bestand:
+  - titel: Stillcafé
+    beschreibung: Offener Treff mit einer Stillberaterin für Mütter mit Babys.
+    art: regelmaessig
+    woechentlich: [2027-05-12, 2027-06-09]
+    von: "14:00"
+    bis: "15:30"
+    alter: [0, 12]
+    ort: Elternschule Rosental
+  - titel: Treff „Erste Monate“
+    beschreibung: Austausch für Eltern mit Babys bis 6 Monate.
+    art: regelmaessig
+    tage: [2027-05-13, 2027-05-20, 2027-06-03, 2027-06-10]
+    von: "09:30"
+    bis: "11:00"
+    alter: [0, 6]
+    ort: Elternschule Rosental
+angebote:
+  - titel: Stillcafé
+    beschreibung: Offener Treff mit Stillberatung für Mütter mit Babys, ohne Anmeldung.
+    art: regelmaessig
+    woechentlich: [2027-05-12, 2027-06-09]
+    von: "10:00"
+    bis: "11:30"
+    alter: [0, 12]
+    ort: Elternschule Rosental
+    erste: {urteil: widerspruch, grund: "Im Bestand ist das Stillcafé mittwochs um 14 Uhr, hier um 10 Uhr.", gegen: 1}
+    erwartet: widerspruch
+    recht: alte_seite
+    weil: Die Wochentreffs dieser Seite haben den Stand September 2026, die andere nennt seit April 2027 14 Uhr statt 10 Uhr.
+  - titel: Treff „Erste Monate“
+    beschreibung: Austausch und Spielanregungen für Eltern mit Babys bis 6 Monate.
+    art: regelmaessig
+    woechentlich: [2027-05-14, 2027-06-11]
+    von: "09:30"
+    bis: "11:00"
+    alter: [0, 6]
+    ort: Elternschule Rosental
+    erste: {urteil: widerspruch, grund: "Der Treff steht im Bestand am Donnerstag, hier am Freitag.", gegen: 2}
+    erwartet: widerspruch
+    recht: alte_seite
+    weil: Der Freitag hat den Stand September 2026, seit April 2027 ist der Treff laut der anderen Seite donnerstags.
+  - titel: Krabbelkurs
+    beschreibung: Bewegungsanregungen für Babys von 6 bis 10 Monaten, vier Termine.
+    art: kurs
+    tage: [2027-06-01, 2027-06-08, 2027-06-15, 2027-06-22]
+    von: "11:00"
+    bis: "12:00"
+    alter: [6, 10]
+    ort: Elternschule Rosental
+    erste: {urteil: unklar, grund: "Teile der Seite wirken veraltet."}
+    erwartet: neu
+    weil: Der Kursteil ist vom Mai 2027 und nennt alle vier Dienstage mit Uhrzeit, veraltet sind nur die Wochentreffs.
+seite: |
+  Klinikum Rosental
+  Patienten und Besucher
+  Fachabteilungen
+  Karriere
+  Startseite > Geburtshilfe > Elternschule > Nach der Geburt
+  Nach der Geburt
+  Auch wenn Sie nicht bei uns entbunden haben, sind Sie herzlich willkommen.
+  Wochentreffs ohne Anmeldung
+  Stand dieses Abschnitts: September 2026
+  Stillcafé
+  Offener Treff mit Stillberatung für Mütter mit Babys
+  Mittwoch, 10.00 bis 11.30 Uhr
+  Treff „Erste Monate“
+  Austausch und Spielanregungen für Eltern mit Babys bis 6 Monate
+  Freitag, 9.30 bis 11.00 Uhr
+  Kurse mit Anmeldung
+  Stand dieses Abschnitts: Mai 2027
+  Krabbelkurs
+  Bewegungsanregungen für Babys von 6 bis 10 Monaten
+  Dienstag, 11.00 bis 12.00 Uhr
+  01.06., 08.06., 15.06. und 22.06.2027
+  Kosten: 48 Euro, höchstens 8 Babys
+  Erste Hilfe am Säugling
+  Abendkurs für Eltern, bitte ohne Kinder
+  Donnerstag, 24.06.2027, 18.00 bis 21.00 Uhr
+  Rückbildung am Abend
+  ab 07.06.2027 montags 19.00 Uhr, ohne Babys
+  Anmeldung
+  Bitte nutzen Sie das Formular oder rufen Sie uns an. Die Krankenkassen beteiligen sich an manchen Kursen.
+  Wo Sie uns finden
+  Elternschule Rosental, Haus C, Erdgeschoss
+  Klinikweg 9, 00071 Rosental
+  Das Parkhaus kostet 1,50 Euro pro Stunde.
+  Notaufnahme
+  Impressum
+  Datenschutz
+  Hinweisgebersystem
+andere_seite: |
+  Klinikum Rosental
+  Patienten und Besucher
+  Fachabteilungen
+  Karriere
+  Startseite > Geburtshilfe > Elternschule
+  Elternschule: Aktuelles
+  Zuletzt geändert am 3. Mai 2027
+  Neue Zeiten seit April 2027
+  Weil wir uns den Gruppenraum jetzt mit der Physiotherapie teilen, haben sich zwei Treffs verschoben:
+  Das Stillcafé ist jetzt mittwochs von 14.00 bis 15.30 Uhr (bisher 10.00 Uhr).
+  Der Treff „Erste Monate“ für Eltern mit Babys bis 6 Monate ist jetzt donnerstags von 9.30 bis 11.00 Uhr (bisher freitags).
+  An Himmelfahrt und Fronleichnam fällt der Treff aus.
+  Kreißsaalführung
+  jeden 1. Montag im Monat um 18 Uhr
+  Weiter zu: Vor der Geburt | Nach der Geburt
+  Elternschule Rosental, Haus C, Klinikweg 9, 00071 Rosental
+  Impressum
+  Datenschutz

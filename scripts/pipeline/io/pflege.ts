@@ -1,18 +1,23 @@
 /**
  * Pflegelauf bekannter Anbieter (Plan 0049, E5): je Anbieter die Website erkunden (`lib/site-crawl.ts`), jeden
- * Kandidaten per Ertragsbeweis prüfen (E2; Plan 0097, E2) und das Ergebnis berichten. Der Beweis extrahiert nur die Einheit des
- * Kandidaten mit ihren Beilagen in ein frisches Verzeichnis unter `runs/<datum>/pflege/beweis/` (B1) und schreibt nie
+ * Kandidaten per Ertragsbeweis prüfen (E2; Plan 0097, E2) und das Ergebnis berichten. Der Beweis extrahiert nur die
+ * Einheit des Kandidaten mit ihren Beilagen in ein frisches Verzeichnis unter `runs/<datum>/pflege/beweis/` (B1) und schreibt nie
  * nach `data/raw`. Live (S2) hängt der Lauf die Seiten je Anbieter an `programme` an (G3) und committet sie über
- * `live.commit` (G1, G2, G4); Zustand und `kosten.csv` schreibt er dann nach `data/`, den Commit dafür macht `cli.ts`.
+ * `live.commit` (G1, G2, G4). Welche Angebote neu sind, entscheiden der Aufnahme-Richter und die zweite Instanz (Plan
+ * 0098), im Trockenlauf genauso; Zustand und `kosten.csv` schreibt er dann nach `data/`, den Commit dafür macht `cli.ts`.
  * Die reine Logik steht in `lib/pflege.ts`.
  */
+
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
+import { withFoundVenues } from "../../../src/domain/found-venues.ts";
 import { REGION_IDS, type RegionId } from "../../../src/domain/regions.ts";
 import type { Anbieter, Offer, OffersFile, Provider } from "../../../src/domain/schema.ts";
 import { berlinIsoDate } from "../../../src/domain/time.ts";
+import { neighborIds } from "../lib/admission-input.ts";
+import { nightlyWindow } from "../lib/build-offers.ts";
 import { appendProgramme } from "../lib/catalog-yaml.ts";
-import { appendCsvRow, type BrakeKind, type Brakes, brakeHit, costJsonl, summarizeCosts } from "../lib/cost.ts";
+import { appendCsvRow, type BrakeKind, type Brakes, costJsonl, summarizeCosts, totalBrakeHit } from "../lib/cost.ts";
 import { DiscoverState, type PflegeErgebnis, type Seite } from "../lib/discover-state.ts";
 import type { CallRecord, ExtractKeyParts, Extractor } from "../lib/extract.ts";
 import { type PageOutcome, programmeText } from "../lib/fetch.ts";
@@ -23,30 +28,27 @@ import {
   comparisonRaws,
   durableUnitIds,
   inRest,
-  judgeProof,
+  type Judged,
   listPages,
+  livingAutoPages,
   MAX_APPEND_PER_PROVIDER,
   MAX_APPEND_PER_RUN,
+  MAX_AUTO_PAGES,
   markVerworfen,
-  neighborIds,
   nextState,
-  PFLEGE_WIEDERHOLEN,
+  outcomeOf,
   type PflegeLauf,
   pflegeReport,
   programmeCommitMessage,
   type ReportCandidate,
   type ReportRow,
   rejectedUrls,
-  reportOnly,
   seiteKey,
   simulateNight,
   standOf,
-  TERMINE_HINTS,
-  type TermineHintsModus,
-  termineHints,
   withCandidate,
 } from "../lib/pflege.ts";
-import type { ProviderRaw, UnitState } from "../lib/raw.ts";
+import { type ProviderRaw, type UnitState, venuesFrom } from "../lib/raw.ts";
 import { isRelevant, joinWordBreaks } from "../lib/relevance.ts";
 import { type PageTask, pageTask } from "../lib/select.ts";
 import {
@@ -67,9 +69,12 @@ import {
 import { PART_MAX_CHARS, splitInput } from "../lib/split.ts";
 import { unitIdOf } from "../lib/units.ts";
 import { canonicalUrl } from "../lib/url.ts";
+import { dueEvents, isAppendPaused } from "../lib/verdicts.ts";
+import type { Admit, Appeal } from "./admission.ts";
+import { decideUnit, withVerdicts } from "./admission-step.ts";
 import { GateError } from "./discover-git.ts";
 import { proofInput } from "./fetch-inputs.ts";
-import { readRaw, writeJson } from "./files.ts";
+import { readRaw, writeJson, writeRaw } from "./files.ts";
 import { refreshProvider } from "./refresh.ts";
 
 interface PflegeDeps {
@@ -78,6 +83,8 @@ interface PflegeDeps {
   /** eine Beilage abrufen wie der Nachtlauf (`fetchOutcome` über die Warteschlange je Host, M5) */
   fetchTask: (task: PageTask) => Promise<PageOutcome>;
   extractor: Extractor;
+  admit: Admit;
+  appeal: Appeal;
 }
 
 export interface PflegeOptions {
@@ -119,10 +126,6 @@ export interface PflegeOptions {
     netz: string;
     commit: (c: { id: string; urls: string[]; message: string }) => void;
   };
-  /** N4 (Nachtrag 3), Standard `TERMINE_HINTS` */
-  termineHints?: TermineHintsModus;
-  /** zweiter Beweis zählt (Nachtrag 4, Schritt E), Standard `PFLEGE_WIEDERHOLEN` */
-  wiederholen?: boolean;
   deps: PflegeDeps;
 }
 
@@ -183,9 +186,6 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
   const calls: CallRecord[] = [];
   const rows: ReportRow[] = [];
   const append: WouldAppend[] = [];
-  /** Seiten, die nur der zweite Versuch angehängt hätte (Schatten, Nachtrag 4, Schritt E) */
-  const schatten: WouldAppend[] = [];
-  const wiederholen = o.wiederholen ?? PFLEGE_WIEDERHOLEN;
   const angehaengt: AngehaengtFile = [];
   const gateErrors: string[] = [];
   const checked: Seite[] = [];
@@ -197,10 +197,18 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
   const stopNow = (): Stop | undefined => {
     if (o.signal.aborted) return "abgebrochen";
     if (clock() - started > o.budgetMin * 60_000) return "zeit";
-    return brakeHit(calls, o.brakes);
+    return totalBrakeHit(calls, o.brakes);
   };
 
+  // Notbremse (Plan 0098, P5): Der Nachtlauf prüft weiter nach, und unter der Grenze hängt der nächste Lauf wieder an
+  const isPaused = isAppendPaused(o.raws, o.today);
+  if (isPaused)
+    runNotes.push(
+      `Notbremse: Zu viele angehängte Angebote wurden zurückgenommen, ${o.live ? "dieser Lauf hängt nichts an" : "live hinge dieser Lauf nichts an"}`,
+    );
+
   for (const id of order) {
+    if (isPaused && o.live) break;
     abort ??= stopNow();
     if (abort) break;
     // G3 je Lauf (E3), nur live: Der Trockenlauf hängt nichts an und prüft alle (Plan 0097, E3). Die übrigen Anbieter
@@ -215,15 +223,10 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
     const stand = standOf(provider, o.raws[id], o.today);
     const isDurable = (durable.get(id)?.length ?? 0) > 0;
     const prior = new Map((region?.seiten ?? []).filter((s) => s.anbieter === id).map((s) => [seiteKey(s.url), s]));
-    // vor `skip`: Seiten nur berichteter Anbieter ruhen auch mit `anhaengen` (Nachtrag 6, Arch-Review N6-1, Major 1)
-    const nurBericht = reportOnly(provider, o.termineHints ?? TERMINE_HINTS);
     const resting = new Set<string>();
     const skip = (url: string) => {
       if (rejected(url)) return true;
-      if (
-        o.ignoreRest ||
-        !inRest(prior.get(seiteKey(url)), { stand, durable: isDurable, today: o.today, nurBericht: !!nurBericht })
-      )
+      if (o.ignoreRest || !inRest(prior.get(seiteKey(url)), { stand, durable: isDurable, today: o.today }))
         return false;
       resting.add(url);
       return true;
@@ -270,7 +273,6 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
       ...(crawl.crawlDelay ? { crawlDelay: crawl.crawlDelay } : {}),
       kandidaten: [],
       ...(isDurable ? { ersatzFuer } : {}),
-      ...(nurBericht ? { nurBericht } : {}),
     };
     const kandidaten: ReportCandidate[] = [...resting].map((url) => {
       const r = crawl.pages.find((p) => p.result.ok && p.result.finalUrl === url)?.result;
@@ -286,9 +288,11 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
       };
     });
     const beilagen = beilagenOf(o, provider);
-    // G3 je Anbieter und Rest je Lauf, nur live (Plan 0097, E3)
+    // G3 je Anbieter und je Lauf, dazu die Grenze über alle Läufe (Plan 0098, P5); nur live, trocken zeigt alles
+    // (Plan 0097, E3)
+    const room = Math.max(0, MAX_AUTO_PAGES - livingAutoPages(provider, o.raws[id], o.today));
     const cap = o.live
-      ? Math.min(MAX_APPEND_PER_PROVIDER, MAX_APPEND_PER_RUN - append.length)
+      ? Math.min(MAX_APPEND_PER_PROVIDER, MAX_APPEND_PER_RUN - append.length, room)
       : Number.POSITIVE_INFINITY;
     const notes: string[] = [];
     // Eintrag und Vergleichsstand mit den Anhängen dieses Laufs: eine zweite Fassung ist dann deckungsgleich
@@ -299,58 +303,41 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
     for (const [ci, cand] of candidates.entries()) {
       abort ??= stopNow();
       if (abort) break;
-      if (!nurBericht && mine.length >= cap) {
+      if (mine.length >= cap) {
+        const rest = `${candidates.length - ci} Kandidaten`;
         notes.push(
-          cap < MAX_APPEND_PER_PROVIDER
-            ? `G3: höchstens ${MAX_APPEND_PER_RUN} Seiten je Lauf, ${candidates.length - ci} Kandidaten im nächsten Lauf`
-            : `G3: höchstens ${MAX_APPEND_PER_PROVIDER} Seiten je Anbieter, ${candidates.length - ci} Kandidaten im nächsten Lauf`,
+          cap === room
+            ? `G3: höchstens ${MAX_AUTO_PAGES} selbst angehängte Seiten je Anbieter, ${rest} bleiben draußen`
+            : cap < MAX_APPEND_PER_PROVIDER
+              ? `G3: höchstens ${MAX_APPEND_PER_RUN} Seiten je Lauf, ${rest} im nächsten Lauf`
+              : `G3: höchstens ${MAX_APPEND_PER_PROVIDER} Seiten je Anbieter, ${rest} im nächsten Lauf`,
         );
         break;
       }
-      const attempt = (k: number, second: boolean) =>
-        prove(o, {
-          provider: current,
-          catalog: catalog.map((p) => (p.id === id ? current : p)),
-          cand,
-          crawl,
-          comparison: comp,
-          beilagen,
-          n: k,
-          second,
-        }).catch(
-          (e: unknown): Proof => ({
-            page: { url: canonicalUrl(cand.url) ?? cand.url, kind: cand.kind, use: "termine" },
-            ergebnis: "fehler",
-            grund: `Ausnahme im Beweis: ${e instanceof Error ? e.message : String(e)}`,
-            neu: [],
-            hinweise: [],
-            calls: [],
-          }),
-        );
-      const k = n++;
-      let proof = await attempt(k, false);
+      const proof = await prove(o, {
+        provider: current,
+        catalog: catalog.map((p) => (p.id === id ? current : p)),
+        cand,
+        crawl,
+        comparison: comp,
+        beilagen,
+        n: n++,
+        mayAsk: (more) => stopNow() === undefined && !totalBrakeHit([...calls, ...more], o.brakes),
+      }).catch(
+        (e: unknown): Proof => ({
+          page: { url: canonicalUrl(cand.url) ?? cand.url, kind: cand.kind, use: "termine" },
+          ergebnis: "fehler",
+          grund: `Ausnahme im Beweis: ${e instanceof Error ? e.message : String(e)}`,
+          neu: [],
+          hinweise: [],
+          calls: [],
+        }),
+      );
       calls.push(...proof.calls);
       if (proof.abort) {
         abort = proof.abort;
         break;
       }
-      // N3 (b): ein zweiter Beweis nach `ohne-ertrag`, Teil desselben Beweises (Ziel 4); im Trockenlauf als Schatten,
-      // live nur mit `wiederholen`, dann zählt er (Nachtrag 4, Schritt E). Beide Aufrufe zählen zu den Bremsen.
-      // Endet der Lauf davor oder darin, bleibt der erste Beweis verbucht; die nächste Runde verlässt die Schleife
-      // (Arch-Review D1, Minor 2)
-      let zweiter: Proof | undefined;
-      if (proof.ergebnis === "ohne-ertrag" && (wiederholen || !o.live)) {
-        abort ??= stopNow();
-        if (!abort) {
-          zweiter = await attempt(k, true);
-          calls.push(...zweiter.calls);
-          if (zweiter.abort) abort = zweiter.abort;
-        }
-      }
-      const first = proof;
-      if (zweiter && wiederholen && !zweiter.abort) proof = zweiter;
-      else if (zweiter?.ergebnis === "anhaengen" && !nurBericht)
-        schatten.push({ anbieter: id, page: zweiter.page, neu: zweiter.neu });
       const url = proof.page.url;
       const seite: Seite = {
         url,
@@ -372,25 +359,19 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
           title: x.title,
           first: x.sessions.find((s) => berlinIsoDate(s.start) >= o.today)?.start ?? x.sessions[0]?.start ?? "",
         })),
-        hinweise: proof === first ? proof.hinweise : [...proof.hinweise, `erster Versuch: ${first.ergebnis}`],
-        ...(proof.ueberschneidung ? { ueberschneidung: true as const } : {}),
-        ...(zweiter
-          ? {
-              zweiterVersuch: {
-                ergebnis: zweiter.ergebnis,
-                ...(zweiter.grund ? { grund: zweiter.grund } : {}),
-              },
-            }
-          : {}),
+        hinweise: proof.hinweise,
+        ...(proof.urteile ? { urteile: proof.urteile } : {}),
       };
       kandidaten.push(reported);
-      if (proof.ergebnis === "anhaengen" && !nurBericht && proof.unit) {
+      if (proof.ergebnis === "anhaengen" && proof.unit) {
         mine.push({ proof, cand: reported, seite });
         current = withCandidate(current, proof.page);
         comp = { ...comp, [id]: withUnit(comp[id], unitIdOf(proof.page), proof.unit) };
       }
       o.log(`  ${id}: ${proof.ergebnis} ${url}${proof.grund ? ` (${proof.grund})` : ""}`);
     }
+    // Zeit oder Bremse mitten im letzten Kandidaten: Der Anbieter ist nicht fertig und steht im nächsten Lauf vorn
+    if (kandidaten.at(-1)?.ergebnis === "fehler") abort ??= stopNow();
     if (o.live && mine.length > 0 && !abort) {
       const ersatz = ersatzFuer.map((url) => {
         const hint = provider.programme.find((g) => unitIdOf(g) === `seite:${url}`)?.hint;
@@ -398,7 +379,12 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
       });
       const message = programmeCommitMessage({
         id,
-        pages: mine.map(({ proof, cand }) => ({ page: proof.page, neu: cand.neu, hinweise: cand.hinweise })),
+        pages: mine.map(({ proof, cand }) => ({
+          page: proof.page,
+          neu: cand.neu,
+          urteile: cand.urteile,
+          hinweise: cand.hinweise,
+        })),
         ersatz,
       });
       const urls = mine.map(({ proof }) => proof.page.url);
@@ -440,7 +426,7 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
           url: proof.page.url,
           einheit: unitIdOf(proof.page),
           beweis: proof.beweis,
-          page: { url: proof.page.url, kind: proof.page.kind, ...pick(proof.page), use: "termine" },
+          page: { url: proof.page.url, kind: proof.page.kind, ...pick(proof.page), use: "termine", auto: o.today },
         });
     }
     rows.push({ ...row, kandidaten, ...(notes.length > 0 ? { hinweise: notes } : {}) });
@@ -508,8 +494,8 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
     join(o.runDir, o.live ? "angehaengt.json" : "wuerde-anhaengen.json"),
     `${JSON.stringify(angehaengt, null, 2)}\n`,
   );
-  // dieselbe Form, die `pflege-ziel1` mit `AnhaengenFile` liest (Arch-Review A–C, Minor 1); dahinter der Schatten
-  const anhaengen: AnhaengenFile = [...append, ...schatten.map((s) => ({ ...s, schatten: true as const }))];
+  // dieselbe Form, die `pflege-ziel1` mit `AnhaengenFile` liest (Arch-Review A–C, Minor 1)
+  const anhaengen: AnhaengenFile = append;
   writeFileSync(join(o.runDir, "anhaengen.json"), `${JSON.stringify(anhaengen, null, 2)}\n`);
   const lauf: PflegeLauf = {
     datum: o.today,
@@ -528,7 +514,7 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
         url: k.url,
         ergebnis: k.ergebnis,
         ...(k.grund ? { grund: k.grund } : {}),
-        ...(k.zweiterVersuch ? { zweiterVersuch: k.zweiterVersuch } : {}),
+        ...(k.urteile ? { urteile: k.urteile.map(({ open: _, ...u }) => u) } : {}),
       })),
       seiten: pagesOf.get(row.id) ?? [],
     })),
@@ -586,14 +572,14 @@ interface Proof {
   unit?: UnitState;
   /** Rohdatei des Beweises relativ zu `runDir` (`angehaengt.json`, katalog-budget) */
   beweis?: string;
-  /** `deckungsgleich` wegen einer Überschneidung mit einem eigenen Angebot: nur berichten (Nachtrag 6, B) */
-  ueberschneidung?: true;
+  urteile?: Judged[];
 }
 
 /**
  * Ertragsbeweis einer Kandidatenseite (E2): Katalogeintrag mit dem Kandidaten als letzter Seite (kanonische URL),
  * Text aus der Erkundung (M5), Beilagen einmal je Anbieter, `refreshProvider` ohne Vorstand in ein frisches
- * Verzeichnis (B1), simulierter Nachtlauf, Urteil.
+ * Verzeichnis (B1), simulierter Nachtlauf, Urteil je Angebot (Plan 0098, P4). Vor dem Richter entscheiden nur Regeln,
+ * die kein Urteil brauchen: kein künftiger Termin, kein Kleinkindbezug, ganz mit dem Bestand vereinigt, Build-Fehler.
  */
 async function prove(
   o: PflegeOptions,
@@ -606,8 +592,8 @@ async function prove(
     comparison: Readonly<Record<string, ProviderRaw>>;
     beilagen: () => Promise<Map<number, PageOutcome>>;
     n: number;
-    /** zweiter Versuch (Nachtrag 4, Schritt E): eigenes frisches Verzeichnis `<n>-2` */
-    second?: boolean;
+    /** Reichen Zeit und Bremse für einen Richter? `more`: Aufrufe dieses Beweises */
+    mayAsk: (more: readonly CallRecord[]) => boolean;
   },
 ): Promise<Proof> {
   const { provider, cand } = c;
@@ -617,6 +603,7 @@ async function prove(
     kind: cand.kind,
     ...(cand.browser ? { render: "browser" as const } : {}),
     use: "termine",
+    auto: o.today,
   };
   const done = (ergebnis: PflegeErgebnis, grund?: string, more: Partial<Proof> = {}): Proof => ({
     page,
@@ -630,12 +617,7 @@ async function prove(
   const fetched = c.crawl.pages.find((p) => p.result.ok && p.result.finalUrl === cand.url)?.result;
   if (!fetched?.ok) return done("fehler", "Seite der Erkundung fehlt");
   const hinweise = listPages(fetched.page.links) ? ["Liste blättert"] : [];
-  const text =
-    cand.kind === "html"
-      ? programmeText("html", fetched.html, fetched.finalUrl)
-      : cand.kind === "ical"
-        ? programmeText("ical", fetched.page.text, fetched.finalUrl)
-        : fetched.page.text;
+  const text = pageText(cand.kind, fetched);
   const unitId = unitIdOf(page);
   // dieselbe Einheit zweimal hieße: der Katalog nennt die Seite schon (Arch-Review S1, M1)
   if (provider.programme.some((g) => unitIdOf(g) === unitId)) return done("fehler", "Seite steht schon im Katalog");
@@ -664,7 +646,7 @@ async function prove(
     hinweise.push(`Eingabe in Teilen (${unit.text.length} Zeichen)`);
 
   // frisch je Kandidat: ein früherer Beweis darf nicht als Vorstand gelten (B1)
-  const dir = join(o.runDir, "beweis", provider.id, c.second ? `${c.n}-2` : String(c.n));
+  const dir = join(o.runDir, "beweis", provider.id, String(c.n));
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
   const now = o.now();
@@ -683,43 +665,110 @@ async function prove(
   if (r.kind === "abort") return done("fehler", `Abbruch (${r.abort})`, { calls: r.calls, abort: r.abort });
   if (r.kind === "abgebrochen") return done("fehler", "abgebrochen", { calls: r.calls, abort: "abgebrochen" });
   const raw = readRaw(dir, provider.id);
-  const state = raw && "version" in raw ? raw.units[unitId] : undefined;
+  const state = raw?.units[unitId];
   const result = r.units[unitId];
-  if (!state || result !== "extrahiert")
+  if (!raw || !state || result !== "extrahiert")
     return done(result === "leer" ? "ohne-ertrag" : "fehler", state?.reason ?? `Extraktion: ${result ?? "fehlt"}`, {
       calls: r.calls,
       hinweise,
     });
   const neighbors = neighborIds(provider, c.catalog);
-  const sim = simulateNight({
-    comparison: c.comparison,
-    catalog: c.catalog,
-    entry,
-    unitId,
-    unit: state,
-    previous: o.previous,
-    today: o.today,
-    freeDays: o.freeDays,
-    now,
-    neighbors,
-  });
+  /** Der Bestand mit dieser Einheit, wie ihn die nächste Nacht baut; ohne `auto` zeigt er alles Gelesene */
+  const nightWith = (candidate: Anbieter["programme"][number], unitState: UnitState) =>
+    simulateNight({
+      comparison: c.comparison,
+      catalog: c.catalog,
+      entry: withCandidate(provider, candidate),
+      unitId,
+      unit: unitState,
+      previous: o.previous,
+      today: o.today,
+      freeDays: o.freeDays,
+      now,
+      neighbors,
+    });
+  const { auto: _, ...plain } = page;
+  const sim = nightWith(plain, state);
   if (sim.errors.length > 0) return done("fehler", `Build: ${sim.errors.join("; ")}`, { calls: r.calls, hinweise });
-  const v = judgeProof({
-    ...sim,
-    // Wortumbrüche aus Baukästen zusammengezogen (Nachtrag 4, D)
-    relevant: isRelevant(joinWordBreaks(unit?.text ?? text)),
-    today: o.today,
-    extracted: state.status === "ok",
+  const window = { from: o.today, to: nightlyWindow(o.today).horizon.to, freeDays: o.freeDays };
+  const due = dueEvents({ events: state.events, offers: [], present: new Set(), window });
+  if (due.length === 0) return done("ohne-ertrag", "kein Angebot mit künftigem Termin", { calls: r.calls, hinweise });
+  if (sim.candidate.length === 0)
+    return done("deckungsgleich", "mit bestehenden Seiten vereinigt", { calls: r.calls, hinweise });
+  // Wortumbrüche aus Baukästen zusammengezogen (Nachtrag 4, D)
+  if (!isRelevant(joinWordBreaks(unit?.text ?? text)))
+    return done("ohne-ertrag", "kein Kleinkindbezug im Text", { calls: r.calls, hinweise });
+
+  const isFuture = (x: Offer) => x.sessions.some((s) => berlinIsoDate(s.start) >= o.today);
+  const merged = withFoundVenues(c.catalog, venuesFrom(c.comparison));
+  const self = merged.find((p) => p.id === provider.id);
+  if (self?.role !== "anbieter") return done("fehler", "Anbieter fehlt im Katalog", { calls: r.calls, hinweise });
+  const calls = [...r.calls];
+  const decision = await decideUnit({
+    due,
+    unit: {
+      provider: self,
+      unitId,
+      unit: state,
+      offers: sim.own.filter(isFuture),
+      neighbors: sim.neighbors.filter(isFuture),
+      venues: merged.flatMap((p) => (p.role === "anbieter" ? p.venues : [])),
+      text: unit?.text ?? text,
+      details: unit?.detailText,
+      window,
+    },
+    shown: new Map(),
+    textOf: (x) => crawledText(c.crawl, x.sourceUrl),
+    instances: {
+      admit: o.deps.admit,
+      appeal: o.deps.appeal,
+      signal: o.signal,
+      mayAdmit: () => c.mayAsk(calls),
+      mayAppeal: () => c.mayAsk(calls),
+    },
+    onCalls: (more) => calls.push(...more),
   });
-  const hints = v.ergebnis === "anhaengen" ? termineHints(provider) : [];
-  if (hints.length > 0)
-    hinweise.push(`Hinweise der Terminseiten gelten hier nicht: ${hints.map((h) => `„${h}“`).join(" / ")}`);
-  return done(v.ergebnis, v.grund, {
-    calls: r.calls,
+  if (decision.kind === "fehlt")
+    return done("fehler", decision.reason, { calls, hinweise, ...(decision.abort ? { abort: decision.abort } : {}) });
+
+  const judged = withVerdicts(state, decision.decided);
+  const urteile = decision.decided.map(({ index, verdict, first, ruling }): Judged => {
+    const reason = (ruling ?? first)?.reason;
+    return {
+      title: state.events[index]?.title ?? "",
+      kind: verdict.kind,
+      ...(reason ? { reason } : {}),
+      ...(verdict.open ? { open: true as const } : {}),
+    };
+  });
+  const { ergebnis, grund } = outcomeOf(urteile);
+  if (ergebnis !== "anhaengen") return done(ergebnis, grund, { calls, hinweise, urteile });
+  // Was die nächste Nacht von der Seite zeigte; der Beweis trägt die Urteile, sonst mäße `katalog-budget` falsch
+  const night = nightWith(page, judged);
+  if (night.errors.length > 0) return done("fehler", `Build: ${night.errors.join("; ")}`, { calls, hinweise, urteile });
+  if (night.candidate.length === 0)
+    return done("deckungsgleich", "mit bestehenden Seiten vereinigt", { calls, hinweise, urteile });
+  writeRaw(dir, provider.id, { ...raw, units: { ...raw.units, [unitId]: judged } });
+  return done("anhaengen", undefined, {
+    calls,
     hinweise,
-    neu: v.neu,
-    unit: state,
+    urteile,
+    neu: night.candidate,
+    unit: judged,
     beweis: relative(o.runDir, join(dir, `${provider.id}.json`)),
-    ...(v.ueberschneidung ? { ueberschneidung: true as const } : {}),
   });
+}
+
+/** Text einer Seite, wie ihn der Leser bekäme */
+function pageText(kind: string, r: Extract<CrawlFetch, { ok: true }>): string {
+  if (kind === "html") return programmeText("html", r.html, r.finalUrl);
+  return kind === "ical" ? programmeText("ical", r.page.text, r.finalUrl) : r.page.text;
+}
+
+/** Text der Seite unter `url`, wenn die Erkundung sie abrief */
+function crawledText(crawl: CrawlResult, url: string): string | undefined {
+  const key = seiteKey(url);
+  for (const { result } of crawl.pages)
+    if (result.ok && seiteKey(result.finalUrl) === key) return pageText(kindOf(result.contentType) ?? "html", result);
+  return undefined;
 }

@@ -1,0 +1,96 @@
+anlass: "Eltern-Kind-Kurse nach Geburtsjahrgängen: Maxis bei Kursbeginn schon 3, neuer Block der Minis, Kurs ohne Uhrzeit"
+heute: 2027-01-11
+anbieter: Musikschule Klangturm
+orte:
+  - "Musikschule Klangturm, Turmgasse 8, 00002 Amselstadt"
+bestand:
+  - titel: Klangzwerge Minis
+    beschreibung: Eltern-Kind-Musikkurs für die Jüngsten, Herbstkurs.
+    art: kurs
+    tage: [2027-01-12, 2027-01-19, 2027-01-26]
+    von: "09:30"
+    bis: "10:15"
+    alter: [6, 24]
+    ort: Musikschule Klangturm
+angebote:
+  - titel: Klangzwerge Minis (Frühjahr)
+    beschreibung: Eltern-Kind-Musikkurs für die Geburtsjahrgänge 2025 und 2026.
+    art: kurs
+    tage: [2027-02-16, 2027-02-23, 2027-03-02, 2027-03-09, 2027-03-16]
+    von: "09:30"
+    bis: "10:15"
+    alter: [3, 24]
+    ort: Musikschule Klangturm
+    erwartet: neu
+    weil: Der Frühjahrsblock beginnt am 16.02., im Bestand steht nur der Herbstkurs bis 26.01.
+  - titel: Klangzwerge Midis
+    beschreibung: Singen, tanzen und erste Instrumente mit einem Elternteil, Geburtsjahrgang 2024 und 2025.
+    art: kurs
+    tage: [2027-02-16, 2027-02-23, 2027-03-02, 2027-03-09, 2027-03-16]
+    von: "10:30"
+    bis: "11:15"
+    alter: [14, 36]
+    ort: Musikschule Klangturm
+    erwartet: neu
+    weil: Zweite Altersstufe direkt nach den Minis, die Kinder sind bei Kursbeginn überwiegend 1 oder 2 Jahre alt, und sie fehlt im Bestand.
+  - titel: Klangzwerge Maxis
+    beschreibung: Eltern-Kind-Musikkurs mit Orff-Instrumenten.
+    art: kurs
+    tage: [2027-02-18, 2027-02-25, 2027-03-04, 2027-03-11, 2027-03-18]
+    von: "15:30"
+    bis: "16:15"
+    alter: [24, 48]
+    ort: Musikschule Klangturm
+    erwartet: unpassend
+    weil: Die Jahrgänge 2022 und 2023 sind bei Kursbeginn am 18.02.2027 alle schon mindestens 3 Jahre alt.
+  - titel: Familiensingen am Samstag
+    beschreibung: Lieder für die ganze Familie, auch für Babys.
+    art: einmalig
+    tage: [2027-03-13]
+    von: "10:00"
+    bis: "11:00"
+    ort: Musikschule Klangturm
+    erwartet: falsch
+    weil: Für das Familiensingen nennt die Seite keine Uhrzeit, sie wird erst noch bekannt gegeben.
+seite: |
+  Eltern-Kind-Kurse | Musikschule Klangturm
+  Menü
+  Unterricht
+  Instrumente von A bis Z
+  Eltern-Kind-Kurse
+  Musikalische Früherziehung
+  Ensembles
+  Gebühren
+  Über uns
+  Eltern-Kind-Kurse „Klangzwerge“
+  Musik von Anfang an! In kleinen Gruppen singen, tanzen und musizieren die Kinder zusammen mit einem Elternteil. Entscheidend für die Einteilung ist der Geburtsjahrgang.
+  Neue Kurse im Frühjahr 2027
+  je 5 Termine, 45 Minuten, 60 Euro
+  Minis
+  Geburtsjahrgänge 2025 und 2026
+  dienstags, 9.30–10.15 Uhr
+  16.02. / 23.02. / 02.03. / 09.03. / 16.03.2027
+  Raum 2
+  [Anmelden]
+  Midis
+  Geburtsjahrgänge 2024 und 2025
+  dienstags, 10.30–11.15 Uhr
+  16.02. / 23.02. / 02.03. / 09.03. / 16.03.2027
+  Raum 2
+  [Anmelden]
+  Maxis
+  Geburtsjahrgänge 2022 und 2023
+  donnerstags, 15.30–16.15 Uhr
+  18.02. / 25.02. / 04.03. / 11.03. / 18.03.2027
+  Orff-Saal
+  [Anmelden]
+  Familiensingen
+  Einmal im Halbjahr singen wir mit allen Klangzwergen, Geschwistern und Großeltern. Auch Babys sind herzlich willkommen.
+  Nächster Termin: Samstag, 13.03.2027
+  Die Uhrzeit geben wir im Februar bekannt.
+  Wie geht es weiter?
+  Ab 4 Jahren besuchen die Kinder die Musikalische Früherziehung ohne Eltern (Mo 14.30 und Mi 15 Uhr).
+  Sekretariat
+  Turmgasse 8, 00002 Amselstadt
+  Mo–Do 10–12 und 14–17 Uhr
+  Impressum | Datenschutz | Schulordnung

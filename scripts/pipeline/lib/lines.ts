@@ -42,14 +42,15 @@ export const PACKED_KEYS = new RegExp(`^(?:[A-Za-z0-9_-]{${KEY_LENGTH}})*$`);
 /** Zeilen `from` bis `to`, ab 1 gezählt, beide eingeschlossen */
 export type Range = readonly [from: number, to: number];
 
-/** `"12, 31-58"` als Bereiche, sortiert und zusammengelegt; `undefined`, wenn etwas anderes dasteht */
-export function parseRanges(text: string): Range[] | undefined {
+/** `"12, 31-58"` als Bereiche, sortiert und zusammengelegt; `undefined`, wenn etwas anderes oder mehr als `max` Zeilen dastehen */
+export function parseRanges(text: string, max = Number.POSITIVE_INFINITY): Range[] | undefined {
   const numbers: number[] = [];
   for (const part of text.split(",")) {
     const m = /^\s*(\d{1,6})(?:\s*[-–]\s*(\d{1,6}))?\s*$/.exec(part);
     const from = Number(m?.[1]);
     const to = Number(m?.[2] ?? m?.[1]);
-    if (!m || from < 1 || to < from) return undefined;
+    // vor dem Ausklappen: „1-999999“ hundertmal wiederholt füllte den Speicher
+    if (!m || from < 1 || to < from || numbers.length + to - from + 1 > max) return undefined;
     for (let n = from; n <= to; n++) numbers.push(n);
   }
   return toRanges(numbers);

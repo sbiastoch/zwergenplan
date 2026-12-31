@@ -11,12 +11,13 @@ import { indexOf, keyOf } from "./reading.ts";
 
 const Lines = z.string().regex(/^\d+(?:-\d+)?(?:, ?\d+(?:-\d+)?)*$/, "Zeilen erwartet, etwa „12, 31-58“");
 
-/** Angaben zu einem Angebot; Anbieter, Herkunft, `openEnd` und `keepIds` setzt der Code */
+/** Angaben zu einem Angebot; Anbieter, Herkunft, `openEnd`, `keepIds` und `verdict` setzt der Code */
 const Fields = RawEvent.omit({
   providerId: true,
   sourceUrl: true,
   via: true,
   keepIds: true,
+  verdict: true,
   openEnd: true,
   movingTo: true,
 }).extend({

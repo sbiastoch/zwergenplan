@@ -7,15 +7,19 @@ import { shortId } from "../../../src/domain/ids.ts";
 import type { Anbieter, Provider } from "../../../src/domain/schema.ts";
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
 import { type TempRepo, tempRepo } from "../../lib/temp-repo.ts";
+import type { AdmissionKind } from "../lib/admission.ts";
+import type { Ruling } from "../lib/appeal.ts";
+import { appendProgramme } from "../lib/catalog-yaml.ts";
 import { type DiscoverState, emptyState } from "../lib/discover-state.ts";
 import type { CallRecord, ExtractInput, Extractor } from "../lib/extract.ts";
 import type { PageOutcome } from "../lib/fetch.ts";
 import { extractPage } from "../lib/html-extract.ts";
 import { AngehaengtFile } from "../lib/katalog-budget.ts";
-import { AnhaengenFile, berichteteSeiten, PFLEGE_WIEDERHOLEN, PflegeLauf } from "../lib/pflege.ts";
+import { AnhaengenFile, PflegeLauf } from "../lib/pflege.ts";
 import { type ProviderRaw, RawEvent, type UnitState } from "../lib/raw.ts";
 import type { CrawlFetch } from "../lib/site-crawl.ts";
 import { okOutcome, unitOfInput } from "../lib/test-events.ts";
+import type { Admit, Appeal } from "./admission.ts";
 import { commitProgrammePages, GateError } from "./discover-git.ts";
 import { pflegeArgsError, runPflege } from "./pflege.ts";
 
@@ -186,6 +190,36 @@ function extractor() {
   return { fn, seen };
 }
 
+type Answer = AdmissionKind | "fehler" | "limit";
+/** Fake-Richter: Was der Bestand oder ein Nachbar zur selben Zeit zeigt, ist nicht neu; `answers` je Titel geht vor */
+function judges(answers: Record<string, Answer> = {}, second: Record<string, Ruling | "fehler"> = {}) {
+  const asked: string[][] = [];
+  const appealed: Array<Parameters<Appeal>[0]> = [];
+  const admit: Admit = async (input) => {
+    asked.push(input.candidates.map((c) => c.title));
+    const given = input.candidates.map((c) => answers[c.title]);
+    const calls = [{ ...call, step: "admission" as const }];
+    if (given.includes("limit")) return { outcome: { kind: "abort", abort: "limit" }, calls };
+    if (given.includes("fehler")) return { outcome: { kind: "fehler", reason: "kaputt" }, calls };
+    const admissions = input.candidates.map((c, i) => {
+      const same = (x: { sessions: ReadonlyArray<{ start: string }> }) =>
+        x.sessions.some((s) => s.start === c.sessions[0]?.start);
+      const known = input.known.findIndex(same);
+      const auto = known >= 0 ? "vorhanden" : input.neighbors.some(same) ? "fremd" : "neu";
+      return { kind: (given[i] ?? auto) as AdmissionKind, reason: "Test", ...(known >= 0 ? { known } : {}) };
+    });
+    return { outcome: { kind: "ok", admissions }, calls };
+  };
+  const appeal: Appeal = async (input) => {
+    appealed.push(input);
+    const calls = [{ ...call, step: "appeal" as const }];
+    const rulings = input.candidates.map((c) => second[c.title] ?? { kind: "unklar" as const, reason: "auch unklar" });
+    if (rulings.includes("fehler")) return { outcome: { kind: "fehler", reason: "kaputt" }, calls };
+    return { outcome: { kind: "ok", rulings: rulings.filter((r) => r !== "fehler") }, calls };
+  };
+  return { admit, appeal, asked, appealed };
+}
+
 const unit = (events: RawEvent[], over: Partial<UnitState> = {}): UnitState => ({
   events,
   inputHash: "h",
@@ -209,15 +243,15 @@ async function pflege(o: {
   fetchTask?: (url: string) => PageOutcome;
   participants?: string[];
   live?: Parameters<typeof runPflege>[0]["live"];
-  termineHints?: "anhaengen" | "bericht";
   blocked?: string[];
   /** statt des Fake-Extraktors, etwa mit wechselndem Ergebnis (Nachtrag 4, Schritt E) */
   extract?: (fake: Extractor) => Extractor;
-  wiederholen?: boolean;
+  judges?: ReturnType<typeof judges>;
   brakes?: { maxCalls: number; maxTokens: number };
 }) {
   const s = site(o.pages, o.blocked);
   const x = extractor();
+  const j = o.judges ?? judges();
   const tasks: string[] = [];
   const runDir = join(scratch, `run-${runs++}`);
   const run = await runPflege({
@@ -239,8 +273,6 @@ async function pflege(o: {
     log: () => undefined,
     modell: "haiku/high",
     ...(o.live ? { live: o.live } : {}),
-    ...(o.termineHints ? { termineHints: o.termineHints } : {}),
-    ...(o.wiederholen === undefined ? {} : { wiederholen: o.wiederholen }),
     deps: {
       crawlFetch: s.crawlFetch,
       fetchTask: async (task) => {
@@ -250,9 +282,20 @@ async function pflege(o: {
         );
       },
       extractor: o.extract ? o.extract(x.fn) : x.fn,
+      admit: j.admit,
+      appeal: j.appeal,
     },
   });
-  return { run, crawled: s.log, remaining: s.remaining, seen: x.seen, tasks, runDir };
+  return {
+    run,
+    asked: j.asked,
+    appealed: j.appealed,
+    crawled: s.log,
+    remaining: s.remaining,
+    seen: x.seen,
+    tasks,
+    runDir,
+  };
 }
 
 const PAGES = {
@@ -267,7 +310,7 @@ describe("runPflege, Trockenlauf (Plan 0049, S1)", () => {
     expect(run.append).toEqual([
       {
         anbieter: P,
-        page: { url: URL_C, kind: "html", use: "termine" },
+        page: { url: URL_C, kind: "html", use: "termine", auto: TODAY },
         neu: [expect.objectContaining({ title: "Babymassage am Freitag" })],
       },
     ]);
@@ -288,7 +331,9 @@ describe("runPflege, Trockenlauf (Plan 0049, S1)", () => {
     expect(run.states.nuernberg?.seiten).toMatchObject([{ url: URL_C, ergebnis: "anhaengen" }]);
     // für katalog-budget --nur-messen (Arch-Review S2, M2)
     const wuerde = AngehaengtFile.parse(JSON.parse(readFileSync(join(runDir, "wuerde-anhaengen.json"), "utf8")));
-    expect(wuerde.map((a) => [a.anbieter, a.page])).toEqual([[P, { url: URL_C, kind: "html", use: "termine" }]]);
+    expect(wuerde.map((a) => [a.anbieter, a.page])).toEqual([
+      [P, { url: URL_C, kind: "html", use: "termine", auto: TODAY }],
+    ]);
     expect(existsSync(join(runDir, "angehaengt.json"))).toBe(false);
   });
 
@@ -299,7 +344,7 @@ describe("runPflege, Trockenlauf (Plan 0049, S1)", () => {
     expect(remaining[2]).toBe(30);
     expect(run.rows[0]).toMatchObject({ fetches: 1, startAbrufe: 2 });
     const lauf = PflegeLauf.parse(JSON.parse(readFileSync(join(runDir, "lauf.json"), "utf8")));
-    expect(lauf).toMatchObject({ datum: TODAY, modell: "haiku/high", kosten: { aufrufe: 1 } });
+    expect(lauf).toMatchObject({ datum: TODAY, modell: "haiku/high", kosten: { aufrufe: 2 } });
     expect(lauf.anbieter[0]).toMatchObject({ id: P, fetches: 1, startAbrufe: 2 });
     expect(lauf.anbieter[0]?.kandidaten).toMatchObject([{ url: URL_C, ergebnis: "anhaengen" }]);
     // anhaengen.json liest die Messung von Ziel 1 mit demselben Schema (Arch-Review A–C, Minor 1)
@@ -382,23 +427,17 @@ describe("runPflege, Trockenlauf (Plan 0049, S1)", () => {
     expect(run.rows[0]?.kandidaten).toEqual([]);
   });
 
-  it("Orts-hint → nur Bericht, nicht in der Liste „würde anhängen“", async () => {
-    const { run } = await pflege({ pages: PAGES, catalog: withProgramme([], "Termine an der Außenstelle weglassen") });
-    expect(run.append).toEqual([]);
-    expect(run.rows[0]?.nurBericht).toMatch(/Orts-hint/);
-    expect(run.report).toMatch(/## Nur berichtet \(1\)/);
-  });
-
-  it("Hinweis einer Terminseite im Modus anhaengen: würde anhängen, mit Vermerk für die Abnahme je Seite", async () => {
-    const { run } = await pflege({
-      pages: PAGES,
-      catalog: withProgramme([], "nur Kurse mit Baby"),
-      termineHints: "anhaengen",
-    });
+  it("Hinweise an den Terminseiten halten nichts auf, der Richter bekommt sie", async () => {
+    const hint = "Termine an der Außenstelle weglassen";
+    const j = judges();
+    let hints: readonly string[] = [];
+    const admit: Admit = (input, signal) => {
+      ({ hints } = input);
+      return j.admit(input, signal);
+    };
+    const { run } = await pflege({ pages: PAGES, catalog: withProgramme([], hint), judges: { ...j, admit } });
+    expect(hints).toEqual([hint]);
     expect(run.append.map((a) => a.page.url)).toEqual([URL_C]);
-    expect(run.rows[0]?.kandidaten[0]?.hinweise).toEqual([
-      "Hinweise der Terminseiten gelten hier nicht: „nur Kurse mit Baby“",
-    ]);
   });
 
   it("Sitzungsparameter: Katalogseite mit ?PHPSESSID ist kein Kandidat, zwei sid-Varianten ergeben einen Beweis (M1)", async () => {
@@ -451,15 +490,23 @@ describe("runPflege, Trockenlauf (Plan 0049, S1)", () => {
     expect(run.abort).toBe("zeit");
     expect(run.states.nuernberg?.gepflegt).toEqual([]);
   });
-});
 
-/** Extraktor, der beim ersten Aufruf nichts findet und danach wie `fake` (Nachtrag 4, Schritt E) */
-const emptyFirst =
-  (times = 1) =>
-  (fake: Extractor): Extractor => {
-    let n = 0;
-    return async (input, signal) => (n++ < times ? { outcome: okOutcome([]), calls: [call] } : fake(input, signal));
-  };
+  it("Zeit läuft im Beweis des letzten Kandidaten ab: Der Anbieter gilt nicht als gepflegt", async () => {
+    let isLate = false;
+    const slow: Admit = async () => {
+      isLate = true;
+      return { outcome: { kind: "fehler", reason: "keine Zeit" }, calls: [] };
+    };
+    const { run } = await pflege({
+      pages: PAGES,
+      clock: () => (isLate ? 999 * 60_000 : 0),
+      judges: { ...judges(), admit: slow },
+    });
+    expect(run.rows[0]?.kandidaten.at(-1)?.ergebnis).toBe("fehler");
+    expect(run.abort).toBe("zeit");
+    expect(run.states.nuernberg?.gepflegt).toEqual([]);
+  });
+});
 
 describe("Nachtrag 4 im Pflegelauf (Plan 0049)", () => {
   it("Beweis: relevant über den zusammengezogenen Text (Nachtrag 4, D)", async () => {
@@ -481,103 +528,9 @@ describe("Nachtrag 4 im Pflegelauf (Plan 0049)", () => {
     expect(lauf.anbieter[0]?.seiten.find((s) => s.url === gesperrt)).toMatchObject({ ok: false, kosten: 0 });
     expect(run.rows[0]).toMatchObject({ fetches: 1, gesperrt: [gesperrt] });
   });
-
-  it("Schatten: erst nichts, dann ein neues Angebot → Ergebnis bleibt ohne-ertrag, zweiterVersuch anhaengen, zwei Aufrufe; ohne Ertrag beide Male: zweiterVersuch ohne-ertrag (Nachtrag 4, Schritt E)", async () => {
-    // Schatten mit wiederholen: false (ausdrücklich, unabhängig vom Standard PFLEGE_WIEDERHOLEN)
-    const once = await pflege({ pages: PAGES, extract: emptyFirst(1), wiederholen: false });
-    expect(once.run.rows[0]?.kandidaten).toMatchObject([
-      { url: URL_C, ergebnis: "ohne-ertrag", zweiterVersuch: { ergebnis: "anhaengen" } },
-    ]);
-    expect(once.run.calls).toHaveLength(2);
-    expect(once.run.append).toEqual([]);
-    expect(existsSync(join(once.runDir, "beweis", P, "0-2"))).toBe(true);
-    expect(once.run.report).toMatch(/zweiter Versuch: anhaengen/);
-    const twice = await pflege({ pages: PAGES, extract: emptyFirst(2), wiederholen: false });
-    expect(twice.run.rows[0]?.kandidaten).toMatchObject([
-      { ergebnis: "ohne-ertrag", zweiterVersuch: { ergebnis: "ohne-ertrag" } },
-    ]);
-    expect(twice.run.calls).toHaveLength(2);
-    // mit Ertrag im ersten Versuch kein zweiter
-    const direct = await pflege({ pages: PAGES });
-    expect(direct.run.rows[0]?.kandidaten[0]?.zweiterVersuch).toBeUndefined();
-    expect(direct.run.calls).toHaveLength(1);
-  });
-
-  it("Schatten in anhaengen.json mit schatten: true und vollen Angeboten, nicht in wuerde-anhaengen.json; zweiterVersuch in lauf.json übersteht PflegeLauf.parse (Nachtrag 4, Schritt E, Runde 3 Major 2)", async () => {
-    const { runDir } = await pflege({ pages: PAGES, extract: emptyFirst(1), wiederholen: false });
-    const append = AnhaengenFile.parse(JSON.parse(readFileSync(join(runDir, "anhaengen.json"), "utf8")));
-    expect(append).toMatchObject([
-      {
-        anbieter: P,
-        page: { url: URL_C },
-        schatten: true,
-        neu: [{ title: "Babymassage am Freitag", sessions: expect.any(Array) }],
-      },
-    ]);
-    expect(JSON.parse(readFileSync(join(runDir, "wuerde-anhaengen.json"), "utf8"))).toEqual([]);
-    const lauf = PflegeLauf.parse(JSON.parse(readFileSync(join(runDir, "lauf.json"), "utf8")));
-    expect(lauf.anbieter[0]?.kandidaten).toMatchObject([
-      { ergebnis: "ohne-ertrag", zweiterVersuch: { ergebnis: "anhaengen" } },
-    ]);
-  });
-
-  it("Bremse oder Abbruch vor bzw. im zweiten Versuch: der erste Beweis bleibt verbucht, dann endet der Lauf (Arch-Review D1, Minor 2)", async () => {
-    // Bremse nach dem ersten Aufruf: kein zweiter Versuch
-    const braked = await pflege({
-      pages: PAGES,
-      extract: emptyFirst(1),
-      brakes: { maxCalls: 1, maxTokens: 1_000_000 },
-    });
-    expect(braked.run.abort).toBe("aufrufe");
-    expect(braked.run.calls).toHaveLength(1);
-    expect(braked.run.rows[0]?.kandidaten).toEqual([expect.objectContaining({ url: URL_C, ergebnis: "ohne-ertrag" })]);
-    expect(braked.run.rows[0]?.kandidaten[0]?.zweiterVersuch).toBeUndefined();
-    // Abbruch des Modells im zweiten Versuch: verbucht als fehler, auch mit wiederholen zählt der erste
-    const abortSecond = (fake: Extractor): Extractor => {
-      let n = 0;
-      return async (input, signal) =>
-        n++ === 0
-          ? { outcome: okOutcome([]), calls: [call] }
-          : n === 2
-            ? { outcome: { kind: "abort", abort: "limit" }, calls: [call] }
-            : fake(input, signal);
-    };
-    for (const wiederholen of [false, true]) {
-      const aborted = await pflege({ pages: PAGES, extract: abortSecond, wiederholen });
-      expect(aborted.run.abort).toBe("limit");
-      expect(aborted.run.rows[0]?.kandidaten).toEqual([
-        expect.objectContaining({
-          ergebnis: "ohne-ertrag",
-          zweiterVersuch: { ergebnis: "fehler", grund: "Abbruch (limit)" },
-        }),
-      ]);
-      expect(aborted.run.append).toEqual([]);
-    }
-  });
-
-  it("PFLEGE_WIEDERHOLEN = true: das zweite Ergebnis zählt (Nachtrag 4, Schritt E)", async () => {
-    const { run, runDir } = await pflege({ pages: PAGES, extract: emptyFirst(1), wiederholen: true });
-    expect(run.rows[0]?.kandidaten).toMatchObject([
-      { ergebnis: "anhaengen", hinweise: ["erster Versuch: ohne-ertrag"], zweiterVersuch: { ergebnis: "anhaengen" } },
-    ]);
-    expect(run.append.map((a) => a.page.url)).toEqual([URL_C]);
-    const append = AnhaengenFile.parse(JSON.parse(readFileSync(join(runDir, "anhaengen.json"), "utf8")));
-    expect(append.map((a) => a.schatten)).toEqual([undefined]);
-  });
 });
 
 describe("Nachtrag 5 im Pflegelauf (Plan 0049)", () => {
-  it("Standard PFLEGE_WIEDERHOLEN: ohne Angabe ist der zweite Versuch wieder Schatten und zählt nicht (Nachtrag 6, nach Schritt F)", async () => {
-    expect(PFLEGE_WIEDERHOLEN).toBe(false);
-    const { run, runDir } = await pflege({ pages: PAGES, extract: emptyFirst(1) });
-    expect(run.rows[0]?.kandidaten).toMatchObject([
-      { url: URL_C, ergebnis: "ohne-ertrag", zweiterVersuch: { ergebnis: "anhaengen" } },
-    ]);
-    expect(run.append).toEqual([]);
-    const append = AnhaengenFile.parse(JSON.parse(readFileSync(join(runDir, "anhaengen.json"), "utf8")));
-    expect(append.map((a) => [a.page.url, a.schatten])).toEqual([[URL_C, true]]);
-  });
-
   it("lauf.json nennt je Seite Blätterseite, Formularseite und doppelt (gleicher Text wie …) (Nachtrag 5)", async () => {
     const blaetter = `${HOME}/kurse?page=2`;
     const formular = `${HOME}/kursanmeldung/?Kurse_submit`;
@@ -658,7 +611,7 @@ describe("runPflege live (Plan 0049, S2): Anhängen mit G1–G4", () => {
     // Zustand der Region und eine Zeile pflege in kosten.csv, beide im Arbeitsbaum für commitRunState
     const state = JSON.parse(readFileSync(join(repo.dir, "data/discover/nuernberg.json"), "utf8")) as DiscoverState;
     expect(state.gepflegt.map((g) => g.anbieter)).toEqual([P, "musikschule-beispiel", "theater-beispiel"].sort());
-    expect(readFileSync(join(repo.dir, "data/kosten.csv"), "utf8")).toMatch(/\n2026-10-06,pflege,vgn,1,.*,0,1\n$/);
+    expect(readFileSync(join(repo.dir, "data/kosten.csv"), "utf8")).toMatch(/\n2026-10-06,pflege,vgn,2,.*,0,1\n$/);
     expect(existsSync(join(runDir, "nuernberg.json"))).toBe(false);
     // angehaengt.json für katalog-budget: Einheit und Rohdatei des Beweises
     const angehaengt = AngehaengtFile.parse(JSON.parse(readFileSync(join(runDir, "angehaengt.json"), "utf8")));
@@ -668,7 +621,7 @@ describe("runPflege live (Plan 0049, S2): Anhängen mit G1–G4", () => {
         url: URL_C,
         einheit: `seite:${URL_C}`,
         beweis: `beweis/${P}/0/${P}.json`,
-        page: { url: URL_C, kind: "html", use: "termine" },
+        page: { url: URL_C, kind: "html", use: "termine", auto: TODAY },
       },
     ]);
     expect(existsSync(join(runDir, "wuerde-anhaengen.json"))).toBe(false);
@@ -716,7 +669,7 @@ describe("runPflege live (Plan 0049, S2): Anhängen mit G1–G4", () => {
         [URL_C]: MASSAGE,
         [neu2]: course("Krabbelturnen"),
       },
-      clock: () => (ticks++ < 3 ? 0 : 10 ** 12),
+      clock: () => (ticks++ < 4 ? 0 : 10 ** 12),
       live: liveRepo().live,
     });
     expect(run.abort).toBe("zeit");
@@ -754,42 +707,12 @@ describe("runPflege live (Plan 0049, S2): Anhängen mit G1–G4", () => {
     expect(programmeOf(catalogNow(), P)).toEqual([URL_A, URL_C]);
   });
 
-  it("N4 im Modus bericht (Schritt G): Anbieter mit Hinweis an einer Terminseite nur berichtet", async () => {
-    const catalog = withProgramme([], "nur Kurse mit Baby");
-    const append = await pflege({ pages: PAGES, catalog, termineHints: "anhaengen" });
-    expect(append.run.append.map((a) => a.page.url)).toEqual([URL_C]);
-    const report = await pflege({ pages: PAGES, catalog, termineHints: "bericht" });
-    expect(report.run.append).toEqual([]);
-    expect(report.run.rows[0]?.nurBericht).toBe("Hinweis an einer Terminseite: Seite von Hand prüfen");
-  });
-
-  it("Standard TERMINE_HINTS: Anbieter mit Hinweis an einer Terminseite nur berichtet, als berichtete Seite (Nachtrag 6, G)", async () => {
-    const { run } = await pflege({ pages: PAGES, catalog: withProgramme([], "nur Kurse mit Baby") });
-    expect(run.append).toEqual([]);
-    expect(berichteteSeiten(run.rows)).toEqual([
-      { anbieter: P, url: URL_C, grund: "Hinweis an einer Terminseite: Seite von Hand prüfen" },
-    ]);
-    expect(run.report).toMatch(/## Nur berichtet \(1\)/);
-  });
-
-  it("nur berichtete Seite (G) ruht im nächsten Lauf ohne neuen Beweis und ohne neue Berichtszeile (Nachtrag 6, Arch-Review N6-1, Major 1)", async () => {
-    const catalog = withProgramme([], "nur Kurse mit Baby");
-    const first = await pflege({ pages: PAGES, catalog });
-    expect(first.run.states.nuernberg?.seiten.map((x) => [x.url, x.ergebnis])).toEqual([[URL_C, "anhaengen"]]);
-    const state = first.run.states.nuernberg;
-    const again = await pflege({ pages: PAGES, catalog, ...(state ? { state } : {}), today: "2026-10-13" });
-    expect(again.seen).toHaveLength(0);
-    expect(again.run.rows[0]?.kandidaten.map((k) => k.ergebnis)).toEqual(["ruhe"]);
-    expect(berichteteSeiten(again.run.rows)).toEqual([]);
-    // im Modus anhaengen ist der Anbieter nicht mehr nur berichtet: `anhaengen` ruht dann nicht
-    const freed = await pflege({
-      pages: PAGES,
-      catalog,
-      ...(state ? { state } : {}),
-      today: "2026-10-13",
-      termineHints: "anhaengen",
-    });
-    expect(freed.run.append.map((a) => a.page.url)).toEqual([URL_C]);
+  it("ohne `auto` im Anhang verweigert G2 den Commit", async () => {
+    const { repo, live } = liveRepo();
+    const yaml = readFileSync(live.catalogFile, "utf8");
+    writeFileSync(live.catalogFile, appendProgramme(yaml, P, [{ url: URL_C, kind: "html", use: "termine" }]));
+    expect(() => live.commit({ id: P, urls: [URL_C], message: "x" })).toThrow(/auto/);
+    expect(repo.git("log", "--format=%s").trim()).toBe("start");
   });
 });
 
@@ -902,72 +825,116 @@ describe("G3 und zweite Fassung im selben Lauf (Plan 0049, E3)", () => {
   });
 });
 
-describe("Nachtrag 6, B im Pflegelauf (Plan 0049)", () => {
-  // wie die Lutherkirche: Krabbeltreff Mi 10:00–11:30 im Bestand (URL_A), die neue Seite nennt Mi 9:30–12:00
-  const URL_K = `${HOME}/gruppen-und-kreise`;
-  const URL_K2 = `${URL_K}/kinder`;
-  const pages = {
-    [HOME]: html(`<a href="${URL_A}">Programm</a> <a href="${URL_K}">Gruppen und Kreise</a>`),
-    [URL_A]: KRABBEL,
-    [URL_K]: html(
-      `<h1>Gruppen und Kreise</h1><p>Krabbeltreff am Mittwoch für Babys 9:30 bis 12 Uhr: 07.10., 14.10., 21.10., 28.10.</p><a href="${URL_K2}">Kinder</a>`,
-    ),
-    [URL_K2]: html(
-      "<h1>Kinder</h1><p>Unser Krabbeltreff am Mittwoch für Babys, 9:30 bis 12 Uhr: 07.10., 14.10., 21.10., 28.10., 04.11.</p>",
-    ),
-  };
-  /** Krabbeltreff Mi 9:30–12:00 von der Seite der Eingabe, sonst wie der Fake-Extraktor */
-  const krabbel: (fake: Extractor) => Extractor = (fake) => async (input, signal) => {
-    if (!input.text.includes("Krabbeltreff am Mittwoch")) return fake(input, signal);
-    const src = input.pageUrls[0] ?? URL_K;
-    const ev = event({
-      title: "Krabbeltreff am Mittwoch",
-      url: src,
-      sourceUrl: src,
-      schedule: {
-        kind: "weekly",
-        weekdays: ["WE"],
-        start: "09:30",
-        end: "12:00",
-        from: "2026-10-07",
-        until: "2026-11-25",
-        skipHolidays: false,
-      },
-    });
-    return { outcome: okOutcome([ev]), calls: [call] };
-  };
+describe("Urteile im Pflegelauf (Plan 0098, P4)", () => {
+  const both = html(
+    "<h1>Kurse</h1><p>Babymassage und Musikgarten für Babys: 09.10., 13.10., 16.10., 20.10., 13.11., 17.11., 20.11.</p>",
+  );
+  const pages = { ...PAGES, [`${URL_C}?utm_source=newsletter#termine`]: both };
+  const MASSAGE_TITLE = "Babymassage am Freitag";
 
-  it("Überschneidung: nur berichtet, nicht in wuerde-anhaengen.json, Zustand deckungsgleich; die Unterseite auch (Nachtrag 6, B)", async () => {
-    const { run, runDir } = await pflege({ pages, extract: krabbel });
-    expect(run.append).toEqual([]);
-    const k = run.rows[0]?.kandidaten ?? [];
-    expect(k.map((c) => [c.url, c.ergebnis, c.ueberschneidung])).toEqual([
-      // Reihenfolge nach künftigen Terminen: die Unterseite nennt einen mehr
-      [URL_K2, "deckungsgleich", true],
-      [URL_K, "deckungsgleich", true],
-    ]);
-    expect(k[0]?.grund).toMatch(
-      /^Überschneidung: „Krabbeltreff am Mittwoch“ Mi 09:30–12:00 neben „Offener Krabbeltreff“ Mi 10:00–11:30/,
-    );
-    expect(berichteteSeiten(run.rows).map((b) => b.url)).toEqual([URL_K2, URL_K]);
-    expect(run.report).toMatch(/## Würde anhängen \(0\)/);
-    expect(run.report).toMatch(/## Nur berichtet \(2\)/);
-    expect(JSON.parse(readFileSync(join(runDir, "wuerde-anhaengen.json"), "utf8"))).toEqual([]);
-    const lauf = PflegeLauf.parse(JSON.parse(readFileSync(join(runDir, "lauf.json"), "utf8")));
-    expect(lauf.anbieter[0]?.kandidaten.map((c) => c.grund?.slice(0, 15))).toEqual([
-      "Überschneidung:",
-      "Überschneidung:",
-    ]);
-    expect(run.states.nuernberg?.seiten.map((x) => x.ergebnis)).toEqual(["deckungsgleich", "deckungsgleich"]);
+  it("ein neues Angebot neben einem falschen: Die Seite wird angehängt, der Beweis trägt beide Urteile", async () => {
+    const { live, repo } = liveRepo();
+    const { run, runDir, asked } = await pflege({ pages, judges: judges({ Musikgarten: "falsch" }), live });
+    expect(asked).toEqual([[MASSAGE_TITLE, "Musikgarten"]]);
+    expect(run.append.map((a) => a.neu.map((o) => o.title))).toEqual([[MASSAGE_TITLE]]);
+    const body = repo.git("log", "-1", "--format=%B");
+    expect(body).toContain(`Urteil: neu: „${MASSAGE_TITLE}“ – Test`);
+    expect(body).toContain("Urteil: falsch: „Musikgarten“ – Test");
+    expect(repo.git("show", "HEAD")).toContain(`auto: ${TODAY}`);
+    const [a] = AngehaengtFile.parse(JSON.parse(readFileSync(join(runDir, "angehaengt.json"), "utf8")));
+    const proof = JSON.parse(readFileSync(join(runDir, a?.beweis ?? ""), "utf8")) as ProviderRaw;
+    expect(proof.units[`seite:${URL_C}`]?.events.map((e) => e.verdict?.kind)).toEqual(["neu", "falsch"]);
+    expect(existsSync(join(repo.dir, "data/raw"))).toBe(false);
   });
 
-  it("live: Überschneidung ohne Commit, angehaengt.json leer (Nachtrag 6, B, Arch-Review N6-1, Minor 4)", async () => {
-    const { live, subjects, catalogNow } = liveRepo();
-    const { run, runDir } = await pflege({ pages, extract: krabbel, live });
-    expect(subjects()).toEqual(["start"]);
-    expect(run.append).toEqual([]);
-    expect(programmeOf(catalogNow(), P)).toEqual([URL_A]);
-    expect(JSON.parse(readFileSync(join(runDir, "angehaengt.json"), "utf8"))).toEqual([]);
-    expect(berichteteSeiten(run.rows).map((b) => b.url)).toEqual([URL_K2, URL_K]);
+  it("ohne neues Angebot wird nichts angehängt", async () => {
+    const { live, subjects } = liveRepo();
+    const answers = { [MASSAGE_TITLE]: "falsch", Musikgarten: "unpassend" } as const;
+    const { run, appealed } = await pflege({ pages, judges: judges(answers), live });
+    expect(run.rows[0]?.kandidaten.map((k) => k.ergebnis)).toEqual(["ohne-ertrag"]);
+    expect([appealed, subjects()]).toEqual([[], ["start"]]);
+  });
+
+  it("Unklares entscheidet die zweite Instanz; bleibt auch sie unsicher, ruht die Seite vier Wochen", async () => {
+    const answers = { [MASSAGE_TITLE]: "unklar", Musikgarten: "falsch" } as const;
+    const yes = await pflege({
+      pages,
+      judges: judges(answers, { [MASSAGE_TITLE]: { kind: "neu", reason: "belegt" } }),
+    });
+    expect(yes.appealed[0]?.candidates.map((c) => c.title)).toEqual([MASSAGE_TITLE]);
+    expect(yes.run.append).toHaveLength(1);
+    const open = await pflege({ pages, judges: judges(answers) });
+    expect(open.run.states.nuernberg?.seiten).toMatchObject([{ url: URL_C, ergebnis: "unklar" }]);
+    const state = open.run.states.nuernberg;
+    const again = async (today: string) => (await pflege({ pages, ...(state ? { state } : {}), today })).asked.length;
+    expect([await again("2026-11-02"), await again("2026-11-03")]).toEqual([0, 1]);
+  });
+
+  it("beim Widerspruch sieht die zweite Instanz den Text der anderen Seite", async () => {
+    const rival = unit([event({ schedule: { ...massage(URL_A).schedule, start: "14:30" } as RawEvent["schedule"] })]);
+    const j = judges();
+    const admit: Admit = async (input) => ({
+      outcome: {
+        kind: "ok",
+        admissions: input.candidates.map(() => ({ kind: "widerspruch", reason: "Uhrzeit", known: 0 })),
+      },
+      calls: [],
+    });
+    const { run, appealed } = await pflege({
+      pages: PAGES,
+      raws: { [P]: raw({ [A]: rival }) },
+      judges: { ...j, admit },
+    });
+    expect(appealed[0]?.questions[0]?.other).toContain("Offener Krabbeltreff für Babys");
+    expect(run.rows[0]?.kandidaten.map((k) => k.ergebnis)).toEqual(["unklar"]);
+  });
+
+  it("scheitert ein Richter, kommt die Seite im nächsten Lauf wieder; am Limit endet der Lauf", async () => {
+    const broken = await pflege({ pages, judges: judges({ Musikgarten: "fehler" }) });
+    expect(broken.run.rows[0]?.kandidaten).toMatchObject([{ ergebnis: "fehler", grund: "kaputt" }]);
+    const none = judges({ [MASSAGE_TITLE]: "unklar", Musikgarten: "falsch" }, { [MASSAGE_TITLE]: "fehler" });
+    expect((await pflege({ pages, judges: none })).run.rows[0]?.kandidaten).toMatchObject([{ ergebnis: "fehler" }]);
+    const limit = await pflege({ pages, judges: judges({ Musikgarten: "limit" }) });
+    expect(limit.run.abort).toBe("limit");
+    expect(limit.run.states.nuernberg?.gepflegt).toEqual([]);
+  });
+
+  it("die Aufrufe der Richter zählen zur Bremse", async () => {
+    const { run, asked } = await pflege({ pages, brakes: { maxCalls: 1, maxTokens: 1_000_000 } });
+    expect(asked).toEqual([]);
+    expect(run.rows[0]?.kandidaten).toMatchObject([{ ergebnis: "fehler" }]);
+  });
+
+  it("Notbremse: Live hängt der Lauf nichts an, ein Trockenlauf sagt es nur", async () => {
+    const bad = { on: "2026-10-01", ok: false };
+    const old = { ...unit([]), auto: { checks: [bad, bad] } };
+    const raws = { [P]: raw({ [A]: unit([event()]), [`seite:${HOME}/alt`]: old }) };
+    const { live, subjects } = liveRepo();
+    const wet = await pflege({ pages: PAGES, raws, live });
+    expect([wet.run.append, wet.crawled, subjects()]).toEqual([[], [], ["start"]]);
+    expect(wet.run.report).toContain("Notbremse");
+    expect(wet.run.abort).toBeUndefined();
+    const dry = await pflege({ pages: PAGES, raws });
+    expect(dry.run.append).toHaveLength(1);
+    expect(dry.run.report).toContain("Notbremse");
+  });
+
+  it("höchstens 10 selbst angehängte Seiten je Anbieter, nur live", async () => {
+    const own = Array.from({ length: 10 }, (_, i) => ({
+      url: `${HOME}/auto-${i}`,
+      kind: "html" as const,
+      use: "termine" as const,
+      auto: "2026-09-01",
+    }));
+    const shown = unit([event({ verdict: { kind: "neu", on: "2026-09-01", since: "2026-09-01" } })]);
+    const units = Object.fromEntries(own.map((g) => [`seite:${g.url}`, shown]));
+    const raws = { [P]: raw({ [A]: unit([event()]), ...units }) };
+    const catalog = withProgramme(own);
+    const { live } = liveRepo(() => {}, stringify(catalog));
+    const { run, seen } = await pflege({ pages: PAGES, catalog, raws, live });
+    expect([run.append, seen]).toEqual([[], []]);
+    expect(run.rows[0]?.hinweise).toEqual([expect.stringContaining("höchstens 10 selbst angehängte Seiten")]);
+    const dry = await pflege({ pages: PAGES, catalog, raws });
+    expect(dry.run.append).toHaveLength(1);
   });
 });

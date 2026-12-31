@@ -1,0 +1,26 @@
+anlass: Produktseite im Shop, derselbe Kurs steht aus der Kursliste im Bestand
+heute: 2027-01-12
+anbieter: Klangraum Sonnenschein
+orte: ["Klangraum Sonnenschein, Gartenstraße 2, 90762 Fürth"]
+bestand:
+  - {titel: "Musikgarten für Babys, Mo 10:15 (9-13 Monate)", beschreibung: "Musikkurs, 10 Termine", art: kurs, woechentlich: [2027-01-18, 2027-03-29], von: "10:15", bis: "11:00", alter: [9, 13], ort: Klangraum Sonnenschein}
+  - {titel: "Musikgarten für Babys, Mo 9:15 (4-8 Monate)", beschreibung: "Musikkurs, 10 Termine", art: kurs, woechentlich: [2027-01-18, 2027-03-29], von: "09:15", bis: "10:00", alter: [4, 8], ort: Klangraum Sonnenschein}
+angebote:
+  - {titel: Musikgarten Krabbelkinder, beschreibung: "Musik erleben im ersten Lebensjahr", art: kurs, woechentlich: [2027-01-18, 2027-03-29], von: "10:15", bis: "11:00", alter: [9, 13], ort: Klangraum Sonnenschein, erwartet: vorhanden, weil: "gleicher Tag, gleiche Zeit, gleiches Alter wie B1"}
+  - {titel: Musikgarten für Laufkinder, beschreibung: "Musik und Bewegung", art: kurs, woechentlich: [2027-01-20, 2027-03-31], von: "10:15", bis: "11:00", alter: [14, 24], ort: Klangraum Sonnenschein, erwartet: neu, weil: "mittwochs, andere Altersstufe"}
+seite: |
+  ## TEXT
+  Warenkorb (0) | Mein Konto
+  Startseite / Kurse / Musikgarten
+  Musikgarten Krabbelkinder
+  129,00 € inkl. MwSt.
+  10 Einheiten montags von 10.15 bis 11.00 Uhr, 18.01.2027 bis 29.03.2027, nicht am 08.02.
+  Alter: 9 bis 13 Monate
+  Mit Rasseln, Trommeln und Tüchern entdecken wir gemeinsam Klänge.
+  In den Warenkorb
+  Ähnliche Produkte
+  Musikgarten für Laufkinder
+  129,00 € | 10 Einheiten mittwochs von 10.15 bis 11.00 Uhr, 20.01.2027 bis 31.03.2027, nicht am 10.02. | Alter: 14 bis 24 Monate
+  Gutschein
+  ab 25,00 €
+  Klangraum Sonnenschein, Gartenstraße 2, 90762 Fürth

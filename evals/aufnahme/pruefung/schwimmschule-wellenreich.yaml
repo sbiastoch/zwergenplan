@@ -1,0 +1,114 @@
+anlass: "Schwimmschule mit Blöcken: Folgeblock nach dem Bestand, zweite Altersstufe, laufender Block nochmals, abgesagter Kurs, Seepferdchen"
+heute: 2027-02-01
+anbieter: Schwimmschule Wellenreich
+orte:
+  - "Therapiebad am Park, Parkring 7, 00007 Quellingen"
+bestand:
+  - titel: Babyschwimmen Stufe 1
+    beschreibung: Babys von 3 bis 6 Monaten, Block 1.
+    art: kurs
+    tage: [2027-02-06, 2027-02-13, 2027-02-20]
+    von: "09:00"
+    bis: "09:30"
+    alter: [3, 6]
+    ort: Therapiebad am Park
+angebote:
+  - titel: Babyschwimmen Stufe 1, Block 2
+    beschreibung: Babys von 3 bis 6 Monaten mit Begleitung im warmen Wasser.
+    art: kurs
+    tage: [2027-02-27, 2027-03-06, 2027-03-13, 2027-03-20]
+    von: "09:00"
+    bis: "09:30"
+    alter: [3, 6]
+    ort: Therapiebad am Park
+    erwartet: neu
+    weil: Block 2 beginnt am 27.02., im Bestand stehen nur die Tage von Block 1 bis 20.02.
+  - titel: Babyschwimmen Stufe 2, Block 2
+    beschreibung: Babys von 7 bis 12 Monaten mit Begleitung.
+    art: kurs
+    tage: [2027-02-27, 2027-03-06, 2027-03-13, 2027-03-20]
+    von: "09:45"
+    bis: "10:15"
+    alter: [7, 12]
+    ort: Therapiebad am Park
+    erwartet: neu
+    weil: Stufe 2 ist eine andere Altersgruppe zu anderer Uhrzeit und fehlt im Bestand.
+  - titel: Wassergewöhnung für Babys
+    beschreibung: Laufender Kurs für Babys von 3 bis 6 Monaten.
+    art: kurs
+    tage: [2027-02-06, 2027-02-13, 2027-02-20]
+    von: "09:00"
+    bis: "09:30"
+    alter: [3, 6]
+    ort: Therapiebad am Park
+    erwartet: vorhanden
+    weil: Das ist der laufende Block 1 der Stufe 1 mit denselben Samstagen und derselben Uhrzeit wie B1.
+  - titel: Kleinkinderschwimmen
+    beschreibung: Kinder von 1 bis 3 Jahren mit Begleitung.
+    art: kurs
+    tage: [2027-02-28, 2027-03-07, 2027-03-14, 2027-03-21]
+    von: "10:30"
+    bis: "11:00"
+    alter: [12, 36]
+    ort: Therapiebad am Park
+    erwartet: falsch
+    weil: Die Seite meldet diesen Sonntagskurs als abgesagt.
+  - titel: Seepferdchen-Kurs
+    beschreibung: Schwimmen lernen in kleinen Gruppen.
+    art: kurs
+    tage: [2027-02-27, 2027-03-06, 2027-03-13, 2027-03-20]
+    von: "11:00"
+    bis: "11:45"
+    ort: Therapiebad am Park
+    erwartet: unpassend
+    weil: Der Seepferdchen-Kurs ist für Kinder ab 5 Jahren.
+seite: |
+  Schwimmschule Wellenreich – Kursplan
+  HOME
+  KURSPLAN
+  PREISE
+  FAQ
+  GUTSCHEINE
+  Kursplan Februar und März 2027
+  Alle Kurse im Therapiebad am Park (32 Grad Wassertemperatur)
+  Bitte 10 Minuten vorher da sein.
+  LAUFENDER BLOCK 1
+  Wassergewöhnung für Babys = Babyschwimmen Stufe 1 (3–6 Monate)
+  Samstag 9:00–9:30 Uhr
+  noch am 06.02., 13.02. und 20.02.2027
+  Quereinstieg möglich, einzelne Stunde 16 Euro
+  NEU: BLOCK 2
+  Babyschwimmen Stufe 1
+  für Babys von 3 bis 6 Monaten mit Mama oder Papa
+  Sa 9:00–9:30 Uhr
+  27.02. | 06.03. | 13.03. | 20.03.2027
+  60 Euro
+  JETZT BUCHEN
+  Babyschwimmen Stufe 2
+  für Babys von 7 bis 12 Monaten mit Mama oder Papa
+  Sa 9:45–10:15 Uhr
+  27.02. | 06.03. | 13.03. | 20.03.2027
+  60 Euro
+  JETZT BUCHEN
+  Kleinkinderschwimmen
+  für Kinder von 1 bis 3 Jahren mit Mama oder Papa
+  So 10:30–11:00 Uhr
+  28.02. | 07.03. | 14.03. | 21.03.2027
+  ABGESAGT – der Kurs findet mangels Anmeldungen nicht statt
+  Seepferdchen
+  ab 5 Jahren, ohne Eltern im Wasser
+  Sa 11:00–11:45 Uhr
+  27.02. | 06.03. | 13.03. | 20.03.2027
+  120 Euro
+  JETZT BUCHEN
+  Aqua-Fitness für Erwachsene
+  Do 19:00 und 20:00 Uhr
+  Häufige Fragen
+  Was ziehen wir an? Eine eng anliegende Schwimmwindel, keine normale Windel.
+  Was, wenn mein Kind krank ist? Eine Stunde lässt sich nachholen.
+  Schwimmschule Wellenreich
+  Parkring 7, 00007 Quellingen
+  Büro telefonisch Mo–Fr 9–11 Uhr
+  AGB
+  Impressum
+  Datenschutz

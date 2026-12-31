@@ -1,0 +1,101 @@
+anlass: "Wochenplan mit vielen Nachbargruppen: Mieterangebote anderer Veranstalter, umgezogene Gruppe, Uhrzeit aus der Zeile darunter"
+heute: 2027-01-27
+anbieter: Mehrgenerationenhaus Brunnenplatz
+orte:
+  - "Mehrgenerationenhaus Brunnenplatz, Brunnenplatz 1, 00010 Steinfurth"
+  - "Alte Post, Poststraße 14, 00010 Steinfurth"
+bestand:
+  - titel: Krabbelkäfer
+    beschreibung: Krabbelgruppe für Eltern mit Kindern bis 18 Monate.
+    art: regelmaessig
+    woechentlich: [2027-02-01, 2027-03-15]
+    von: "09:30"
+    bis: "11:00"
+    alter: [0, 18]
+    ort: Mehrgenerationenhaus Brunnenplatz
+angebote:
+  - titel: Krabbelkäfer
+    beschreibung: Krabbelgruppe für Eltern mit Kindern bis 18 Monate in der Alten Post.
+    art: regelmaessig
+    woechentlich: [2027-02-01, 2027-03-15]
+    von: "09:30"
+    bis: "11:00"
+    alter: [0, 18]
+    ort: Alte Post
+    erwartet: widerspruch
+    weil: Dieselbe Gruppe wie B1 zur selben Zeit, laut Seite ist sie aber vom Brunnenplatz in die Alte Post umgezogen.
+  - titel: Marienkäfer
+    beschreibung: Spielgruppe für Kinder von 18 Monaten bis 3 Jahren mit Begleitung.
+    art: regelmaessig
+    woechentlich: [2027-02-02, 2027-03-16]
+    von: "09:30"
+    bis: "11:00"
+    alter: [18, 36]
+    ort: Alte Post
+    erwartet: neu
+    weil: Die Marienkäfer sind die ältere Stufe am Dienstag und stehen nicht im Bestand.
+  - titel: Musikmäuse
+    beschreibung: Singen und Musizieren für Kinder ab 1 Jahr mit Begleitung.
+    art: regelmaessig
+    woechentlich: [2027-02-03, 2027-03-17]
+    von: "10:00"
+    bis: "10:45"
+    alter: [12, 36]
+    ort: Mehrgenerationenhaus Brunnenplatz
+    erwartet: fremd
+    weil: Die Seite führt die Musikmäuse als Kurs der Musikwerkstatt Tonleiter, die nur den Raum mietet.
+  - titel: Oma-Opa-Enkel-Zeit
+    beschreibung: Großeltern spielen mit Enkeln bis 3 Jahre.
+    art: regelmaessig
+    woechentlich: [2027-02-04, 2027-03-18]
+    von: "14:00"
+    bis: "16:30"
+    alter: [0, 36]
+    ort: Mehrgenerationenhaus Brunnenplatz
+    erwartet: falsch
+    weil: Donnerstag 14 bis 16.30 Uhr ist der Skatnachmittag, die Oma-Opa-Enkel-Zeit läuft von 10 bis 11.30 Uhr.
+  - titel: Baby-Yoga-Stunde
+    beschreibung: Yoga für Mütter mit Babys bis 12 Monate.
+    art: regelmaessig
+    woechentlich: [2027-02-05, 2027-03-19]
+    von: "11:00"
+    bis: "12:00"
+    alter: [0, 12]
+    ort: Mehrgenerationenhaus Brunnenplatz
+    erwartet: fremd
+    weil: Veranstalter ist laut Seite das Yogastudio Atemraum, das MGH vermietet nur den Saal.
+seite: |
+  Mehrgenerationenhaus Brunnenplatz
+  Haus
+  Wochenplan
+  Räume mieten
+  Ehrenamt
+  Spenden
+  UNSER WOCHENPLAN
+  gültig ab 1. Februar 2027
+  Unsere Eltern-Kind-Gruppen sind umgezogen! Weil der Gruppenraum am Brunnenplatz saniert wird, treffen sich die Krabbelkäfer seit Januar in der Alten Post, Poststraße 14.
+  MONTAG
+  9.30–11.00 Krabbelkäfer, Eltern mit Kindern bis 18 Monate (Alte Post)
+  14.00–17.00 Offener Treff
+  18.00–19.30 Deutsch für Anfänger
+  DIENSTAG
+  9.30–11.00 Marienkäfer, Kinder von 18 Monaten bis 3 Jahren mit Begleitung (Alte Post)
+  15.00–16.30 Smartphone-Hilfe für Ältere
+  MITTWOCH
+  10.00–10.45 Musikmäuse ab 1 Jahr mit Begleitung *
+  12.00–13.30 Mittagstisch
+  DONNERSTAG
+  10.00–11.30 Oma-Opa-Enkel-Zeit, Großeltern mit Enkeln bis 3 Jahre
+  14.00–16.30 Skatnachmittag
+  FREITAG
+  11.00–12.00 Yoga für Mütter mit Babys bis 12 Monate **
+  16.00–18.00 Repair-Café (nur am letzten Freitag im Monat)
+  Angebote von Mietern in unserem Haus. Wir vermieten nur den Raum, Veranstalter, Anmeldung und Bezahlung:
+  * Musikwerkstatt Tonleiter
+  ** Yogastudio Atemraum
+  Kommt ihr zum ersten Mal? Unser Team am Empfang zeigt euch alles.
+  Empfang besetzt Mo–Fr 9–17 Uhr
+  Mehrgenerationenhaus Brunnenplatz, Brunnenplatz 1, 00010 Steinfurth
+  gefördert von der Stadt Steinfurth
+  Impressum
+  Datenschutz

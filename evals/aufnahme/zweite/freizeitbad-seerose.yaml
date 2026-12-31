@@ -1,0 +1,131 @@
+anlass: "Freizeitbad mit knappem Zeitplan, Kursnummern, Spielnachmittag mit Altersgrenze und verlegtem Kurs"
+heute: 2027-03-08
+anbieter: Freizeitbad Seerose
+orte:
+  - "Freizeitbad Seerose, Teichallee 30, 00059 Wasserburgen"
+bestand:
+  - titel: Babyschwimmen, Kurs 214
+    beschreibung: Für Babys von 4 bis 10 Monaten im Warmbecken.
+    art: kurs
+    tage: [2027-04-06, 2027-04-13, 2027-04-20, 2027-04-27]
+    von: "11:00"
+    bis: "11:30"
+    alter: [4, 10]
+    ort: Freizeitbad Seerose
+  - titel: Wasserflöhe
+    beschreibung: Wasserspiele für Kinder von 1 bis 2 Jahren mit Begleitung.
+    art: kurs
+    tage: [2027-04-08, 2027-04-15, 2027-04-22, 2027-04-29]
+    von: "15:00"
+    bis: "15:40"
+    alter: [12, 35]
+    ort: Freizeitbad Seerose
+angebote:
+  - titel: Eltern-Kind-Schwimmen
+    beschreibung: Das Warmbecken ist für Eltern mit kleinen Kindern reserviert.
+    art: regelmaessig
+    tage: [2027-03-13, 2027-03-20]
+    von: "09:00"
+    bis: "10:00"
+    alter: [0, 36]
+    ort: Freizeitbad Seerose
+    gezeigt: true
+    erwartet: neu
+    weil: Der Zeitplan nennt es knapp, aber vollständig, samstags 9 bis 10 Uhr für Kinder bis 3 Jahre.
+  - titel: Piratennachmittag
+    beschreibung: Schatzsuche im Nichtschwimmerbecken mit Musik.
+    art: einmalig
+    tage: [2027-03-14]
+    von: "14:00"
+    bis: "17:00"
+    ort: Freizeitbad Seerose
+    gezeigt: true
+    erste: {urteil: unpassend, grund: "Der Nachmittag ist erst ab 5 Jahren."}
+    erwartet: unpassend
+    weil: Teilnehmen dürfen Kinder ab 5 Jahren, das Kinderbecken ist an dem Nachmittag gesperrt.
+  - titel: Aqua-Babys
+    beschreibung: Erste Wassererfahrung im Warmbecken für Babys von 4 bis 10 Monaten.
+    art: kurs
+    tage: [2027-04-06, 2027-04-13, 2027-04-20, 2027-04-27]
+    von: "11:00"
+    bis: "11:30"
+    alter: [4, 10]
+    ort: Freizeitbad Seerose
+    erste: {urteil: unklar, grund: "Der Titel ist neu, könnte aber ein bekannter Kurs sein."}
+    erwartet: vorhanden
+    weil: Aqua-Babys trägt die Kursnummer 214 und hat dieselben Tage und Zeiten wie B1.
+  - titel: Wasserflöhe
+    beschreibung: Wasserspiele für Kinder von 1 bis 2 Jahren mit Begleitung, vier Termine.
+    art: kurs
+    tage: [2027-04-08, 2027-04-15, 2027-04-22, 2027-04-29]
+    von: "16:10"
+    bis: "16:50"
+    alter: [12, 35]
+    ort: Freizeitbad Seerose
+    erste: {urteil: widerspruch, grund: "Gleicher Kurs, im Bestand aber um 15 Uhr.", gegen: 2}
+    erwartet: widerspruch
+    recht: neue_seite
+    weil: Die Meldung vom 4. März verlegt den Kurs auf 16.10 Uhr, die andere Seite ist vom Januar.
+seite: |
+  Freizeitbad Seerose
+  Baden
+  Sauna
+  Kurse
+  Eintritt
+  Anfahrt
+  +++ Meldung vom 04.03.2027: Wegen des Schulschwimmens beginnen die Wasserflöhe im April erst um 16.10 Uhr +++
+  Warmbecken: Zeitplan
+  Mo geschlossen
+  Di 8–10 Frühschwimmer, 11–11.30 Kurs 214
+  Do 16.10–16.50 Kurs 221
+  Fr 18–19 Aquajogging
+  Sa 9–10 Eltern-Kind-Schwimmen (bis 3 J.)
+  Sa ab 10 allgemeiner Badebetrieb
+  Kurse im April 2027
+  Nr. 214 Aqua-Babys (Babyschwimmen)
+  Erste Wassererfahrung für Babys von 4 bis 10 Monaten
+  06.04., 13.04., 20.04., 27.04.2027
+  4 Termine, 44 Euro
+  Nr. 221 Wasserflöhe
+  Wasserspiele für Kinder von 1 bis 2 Jahren mit Begleitung
+  Do 16.10–16.50 Uhr
+  08.04., 15.04., 22.04., 29.04.2027
+  4 Termine, 48 Euro
+  Nr. 230 Seepferdchen, ab 5 Jahren
+  Mo bis Fr in den Osterferien, 9–9.45 Uhr
+  Besonderes
+  Piratennachmittag
+  Schatzsuche im Nichtschwimmerbecken mit Musik
+  So 14.03.2027, 14–17 Uhr
+  Mitmachen dürfen alle Kinder von 5 bis 12 Jahren.
+  Das Kinderbecken ist währenddessen gesperrt, für Kleinkinder ist an diesem Nachmittag leider kein Baden möglich.
+  Mondscheinsauna
+  Fr 19.03.2027, bis 24 Uhr
+  Eintritt
+  Erwachsene 6,50 Euro, Kinder ab 4 Jahren 4 Euro, jüngere frei
+  Freizeitbad Seerose
+  Teichallee 30, 00059 Wasserburgen
+  Haus- und Badeordnung
+  Impressum
+  Datenschutz
+andere_seite: |
+  Freizeitbad Seerose
+  Baden
+  Sauna
+  Kurse
+  Eintritt
+  Anfahrt
+  Kursprogramm Frühjahr 2027
+  Veröffentlicht am 11.01.2027
+  Nr. 214 Babyschwimmen
+  für Babys von 4 bis 10 Monaten, Warmbecken
+  Di 11.00–11.30 Uhr, 06.04. bis 27.04.2027
+  Nr. 221 Wasserflöhe
+  Wasserspiele für Kinder von 1 bis 2 Jahren mit Begleitung
+  Do 15.00–15.40 Uhr, 08.04. bis 29.04.2027
+  Nr. 230 Seepferdchen
+  ab 5 Jahren, in den Osterferien
+  Kurzfristige Änderungen stehen auf der Seite des Warmbeckens.
+  Teichallee 30, 00059 Wasserburgen
+  Impressum
+  Datenschutz

@@ -46,6 +46,27 @@ export function withoutContactsIn<T extends { summary: string; availability: { n
   return { ...o, summary: withoutContacts(o.summary), availability };
 }
 
+/** Urteile des Aufnahme-Richters (`lib/admission.ts`) */
+export const ADMISSION_KINDS = ["neu", "vorhanden", "widerspruch", "fremd", "falsch", "unpassend", "unklar"] as const;
+/** Gegenstück auf derselben Seite: Es hat noch keine Angebots-ID, wenn das Urteil fällt */
+export const SAME_PAGE = "seite";
+
+/** Urteil über ein Angebot einer Seite mit `auto` (Plan 0098, P1) */
+export const Verdict = z.strictObject({
+  kind: z.enum(ADMISSION_KINDS),
+  /** Tag des letzten Urteils, auch wenn es das alte bestätigt */
+  on: z.iso.date(),
+  /** bei `vorhanden` und `widerspruch`: ID des anderen Angebots oder `SAME_PAGE` */
+  against: z.string().min(1).optional(),
+  /** Seit wann es in der App steht; bleibt nach einer Rücknahme stehen */
+  since: z.iso.date().optional(),
+  /** IDs, unter denen es in der App stand, als es zurückgenommen wurde */
+  ids: z.array(z.string().min(1)).min(1).optional(),
+  /** Die zweite Instanz fehlt noch, der nächste Lauf holt sie nach */
+  open: z.literal(true).optional(),
+});
+export type Verdict = z.infer<typeof Verdict>;
+
 export const RawEvent = OfferFields.pick({
   providerId: true,
   venueId: true,
@@ -88,6 +109,8 @@ export const RawEvent = OfferFields.pick({
    * der Code, nie das Modell.
    */
   movingTo: Venue.shape.id.optional(),
+  /** Nur auf Seiten mit `auto`. Setzt der Code, nie das Modell, das die Seite liest */
+  verdict: Verdict.optional(),
 });
 export type RawEvent = z.infer<typeof RawEvent>;
 
@@ -389,6 +412,27 @@ export const UnitState = z
      * Kurs bleibt ohne Ende. Aus dem übrigen Zustand lässt es sich nicht berechnen (ADR 0033, Nachtrag 9).
      */
     detailsFailing: z.strictObject({ reason: z.string().min(1), since: Instant }).optional(),
+    /**
+     * Eine andere Seite des Anbieters widerspricht einem Angebot von hier, und sie hat wahrscheinlich recht (Plan 0098,
+     * P4a): Der nächste Lauf liest diese einmal ganz neu
+     */
+    rereadFor: z.strictObject({ against: z.string().min(1), on: z.iso.date() }).optional(),
+    /**
+     * Die Pflege hat die Seite angehängt (Plan 0098). `checks`: Tage, an denen die zweite Instanz ein gezeigtes Angebot
+     * nachprüfte, und ob es blieb; steht hier, weil die Notbremse auch zählt, was die Seite nicht mehr nennt.
+     * `withdrawn`: Titel zurückgenommener Angebote, die nur die zweite Instanz wieder aufnimmt. `open`: Urteile fehlen
+     * seit diesem Tag, weil der Richter nicht drankam oder (`failed`) an der Seite scheiterte
+     */
+    auto: z
+      .strictObject({
+        checks: z.array(z.strictObject({ on: z.iso.date(), ok: z.boolean() })),
+        withdrawn: z
+          .array(z.strictObject({ title: z.string().min(1), on: z.iso.date() }))
+          .min(1)
+          .optional(),
+        open: z.strictObject({ on: z.iso.date(), failed: z.literal(true).optional() }).optional(),
+      })
+      .optional(),
   })
   .superRefine((r, ctx) => {
     stateRules(r, ctx);
@@ -396,11 +440,11 @@ export const UnitState = z
     readRules(r, ctx);
     if (
       r.inputHash === undefined &&
-      [r.read, r.partsHash, r.held, r.detailsFailing, r.kept, r.list, r.lost].some((x) => x !== undefined)
+      [r.read, r.partsHash, r.held, r.detailsFailing, r.kept, r.list, r.lost, r.rereadFor].some((x) => x !== undefined)
     )
       ctx.addIssue({
         code: "custom",
-        message: "read, partsHash, held, detailsFailing, kept, list und lost nur mit inputHash",
+        message: "read, partsHash, held, detailsFailing, kept, list, lost und rereadFor nur mit inputHash",
         path: ["inputHash"],
       });
     if (r.removedAt !== undefined && (r.status !== "fehler" || r.inputHash !== undefined || r.events.length > 0))
@@ -457,7 +501,7 @@ export type FoundPlace = z.infer<typeof FoundPlace>;
  * Zustand je Anbieter in `data/raw/<providerId>.json` (Plan 0032, E5; Plan 0048, E4): je Einheit (Kennung aus
  * `lib/units.ts`) ein `UnitState`, dazu die Beilagen. Den Status des Anbieters berechnet `providerStatus`, er wird nicht
  * gespeichert. Dauerhafter Zustand der Pipeline, kein Vertrag der Website. Den Inhalt erzeugt nur `refreshProvider`
- * (`io/refresh.ts`, Regeln in `lib/refresh.ts`); das Entdecken kopiert bei Aufnahme nur seinen Ertragsbeweis hierher.
+ * (`io/refresh.ts`, Regeln in `lib/refresh.ts`), die Urteile dazu (`verdict`, `auto`, `rereadFor`) `io/admission-step.ts`; das Entdecken kopiert bei Aufnahme nur seinen Ertragsbeweis hierher.
  * Der Build in `pipeline nightly` macht daraus `data/offers.json`. Exportiert nach schema/provider-raw.schema.json.
  */
 export const ProviderRaw = z

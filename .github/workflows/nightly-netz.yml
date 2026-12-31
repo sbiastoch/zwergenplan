@@ -26,7 +26,7 @@ permissions:
 
 env:
   # gepinnt wie spike-cli.yml (S1.1); Update nur mit Eval-Lauf und llm.test.ts (R7)
-  CLI_VERSION: "2.1.296"
+  CLI_VERSION: "2.1.358"
   # Modell der Extraktion (Plan 0048, Nachtrag 4): Haiku mit Effort high, auch der zweite Versuch nach einem
   # Einbruch. Ein Wechsel liest von selbst nichts neu (ADR 0049; Skill, Abschnitt 5).
   LLM_MODEL_EXTRACT: haiku

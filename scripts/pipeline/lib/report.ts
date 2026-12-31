@@ -8,7 +8,7 @@ import { NETWORK_IDS } from "../../../src/domain/regions.ts";
 import { berlinIsoDate, formatGermanDate } from "../../../src/domain/time.ts";
 import { type CostSummary, summarizeCosts } from "./cost.ts";
 import { CALL_STEPS, type CallRecord } from "./extract.ts";
-import { CATEGORY_CONFLICT, type ProviderRaw, providerStatus, rawEvents } from "./raw.ts";
+import { ADMISSION_KINDS, CATEGORY_CONFLICT, type ProviderRaw, providerStatus, rawEvents } from "./raw.ts";
 import type { ProviderResult } from "./refresh.ts";
 
 const REFRESH_RESULTS = [
@@ -94,6 +94,25 @@ export const IdGateEntry = z.object({
 });
 export type IdGateEntry = z.infer<typeof IdGateEntry>;
 
+/** Ein Urteil über ein Angebot einer selbst angehängten Seite (Plan 0098) oder, ohne `kind`, warum es keins gab */
+const AdmissionEntry = z.object({
+  provider: z.string(),
+  unit: z.string(),
+  title: z.string().optional(),
+  kind: z.enum(ADMISSION_KINDS).optional(),
+  /** was der Richter sagte, wenn trotzdem etwas anderes gilt */
+  said: z.enum(ADMISSION_KINDS).optional(),
+  reason: z.string().optional(),
+  /** die zweite Instanz entschied */
+  appealed: z.literal(true).optional(),
+  /** stand schon in der App */
+  shown: z.literal(true).optional(),
+  /** IDs, die damit aus der App gehen */
+  withdrawn: z.array(z.string()).optional(),
+  note: z.string().optional(),
+});
+export type AdmissionEntry = z.infer<typeof AdmissionEntry>;
+
 /** `UnitReading` (lib/refresh.ts) in `nightly.json` */
 const UnitReadingSchema = z.object({
   kind: z.enum(["ganz", "folge"]).optional(),
@@ -144,6 +163,8 @@ export const NightlyReport = z.object({
   previous: z.object({ offers: z.number(), sessions: z.number() }).optional(),
   /** ID-Gate (ADR 0041); fehlt, wenn keine Einheit eine ID verloren hätte */
   idGate: z.array(IdGateEntry).optional(),
+  /** Urteile der Nacht; fehlt, wenn nichts fällig war */
+  admissions: z.array(AdmissionEntry).optional(),
   /** Archiv der Rohseiten (Plan 0066, E3): Zahl der Seiten und Größe oder der Fehler; fehlt ohne `--rohseiten` */
   rawPages: z.union([z.object({ pages: z.number(), bytes: z.number() }), z.object({ error: z.string() })]).optional(),
 });
@@ -471,6 +492,7 @@ export function renderStatus(s: StatusInput): string {
   }
   out.push(...placesSection(s.raws, r.date));
   if (r.removed.length > 0) out.push("", `Zustand entfernt (nicht mehr im Katalog): ${r.removed.join(", ")}`);
+  if (r.admissions && r.admissions.length > 0) out.push("", ...admissionSection(r.admissions));
   if (r.idGate && r.idGate.length > 0) out.push("", ...idGateSection(r.idGate));
 
   const warned = Object.entries(r.warnings);
@@ -508,6 +530,7 @@ export function nightlyCommitMessage(r: NightlyReport, raws: Readonly<Record<str
   if (r.readings) lines.push(readingLine(r.readings));
   if (failing.length > 0) lines.push(`Fehler: ${failing.join(", ")}`);
   lines.push(...categoryLines(r, raws));
+  if (r.admissions && r.admissions.length > 0) lines.push(...admissionLines(r.admissions));
   if (r.idGate && r.idGate.length > 0) lines.push(...idGateLines(r.idGate));
   if (r.abort || r.brake || r.budgetHit)
     lines.push(`Vorzeitig beendet: ${r.abort ?? r.brake ?? "Zeitbudget"} (Rest unverändert)`);
@@ -517,6 +540,37 @@ export function nightlyCommitMessage(r: NightlyReport, raws: Readonly<Record<str
     "Plan 0032, E6 (pnpm pipeline nightly, publish)",
   );
   return lines.join("\n");
+}
+
+function admissionSection(entries: readonly AdmissionEntry[]): string[] {
+  const out = [
+    "## Aufnahme auf angehängten Seiten (Plan 0098)",
+    "",
+    "| Anbieter | Angebot | Urteil | Grund |",
+    "|---|---|---|---|",
+  ];
+  for (const e of entries) {
+    const verdict = [
+      e.withdrawn ? `**zurückgenommen**: ${e.kind}` : e.shown ? "bleibt" : (e.kind ?? "offen"),
+      e.said ? `Richter: ${e.said}` : "",
+      e.appealed ? "zweite Instanz" : "",
+    ].filter(Boolean);
+    const who = cell(`${e.provider} ${e.unit}`.trim());
+    out.push(`| ${who} | ${cell(e.title ?? "")} | ${verdict.join(", ")} | ${cell(e.reason ?? e.note ?? "")} |`);
+  }
+  return out;
+}
+
+function admissionLines(entries: readonly AdmissionEntry[]): string[] {
+  const n = (f: (e: AdmissionEntry) => boolean) => entries.filter(f).length;
+  const withdrawn = entries.filter((e) => e.withdrawn);
+  return [
+    `Aufnahme: ${n((e) => e.kind === "neu" && !e.shown)} neu, ${n((e) => e.kind !== undefined && e.kind !== "neu" && !e.shown)} ausgeschlossen, ${withdrawn.length} zurückgenommen, ${n((e) => e.kind === undefined)} Seiten ohne Urteil (Plan 0098)`,
+    ...withdrawn.map(
+      (e) =>
+        `Zurückgenommen ${e.provider}: ${e.withdrawn?.join(", ")} „${(e.title ?? "").slice(0, 80)}“ (${e.kind}: ${(e.reason ?? "").slice(0, 80)})`,
+    ),
+  ];
 }
 
 const GATE_KIND: Record<string, string> = {

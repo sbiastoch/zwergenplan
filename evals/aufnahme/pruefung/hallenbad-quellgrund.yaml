@@ -1,0 +1,124 @@
+anlass: "Kursseite eines Gemeindebads: Schwimmkurse mit zwei Wochentagen und zwei Uhrzeiten, einer vertauscht gelesen, Alter nur in der Abschnittsüberschrift, Ortswechsel gegenüber dem Bestand"
+heute: 2027-04-13
+anbieter: Hallenbad Quellgrund
+orte:
+  - "Hallenbad Quellgrund, Badstraße 20, 00078 Quellgrund"
+  - "Lehrschwimmbecken der Ahornschule, Ahornallee 5, 00078 Quellgrund"
+bestand:
+  - titel: Wassergewöhnung für Babys
+    beschreibung: Erste Schritte im warmen Wasser für Babys von 3 bis 9 Monaten.
+    art: kurs
+    tage: [2027-04-22, 2027-04-29, 2027-05-13, 2027-05-20]
+    von: "10:00"
+    bis: "10:30"
+    alter: [3, 9]
+    ort: Hallenbad Quellgrund
+angebote:
+  - titel: Babyschwimmen
+    beschreibung: Kurs für Babys von 4 bis 12 Monaten mit einem Elternteil, zweimal pro Woche.
+    art: kurs
+    tage: [2027-04-20, 2027-04-23, 2027-04-27, 2027-04-30, 2027-05-04, 2027-05-07, 2027-05-11, 2027-05-14, 2027-05-18, 2027-05-21]
+    von: "09:00"
+    bis: "09:30"
+    abweichend:
+      "2027-04-23": ["14:00", "14:30"]
+      "2027-04-30": ["14:00", "14:30"]
+      "2027-05-07": ["14:00", "14:30"]
+      "2027-05-14": ["14:00", "14:30"]
+      "2027-05-21": ["14:00", "14:30"]
+    alter: [4, 12]
+    ort: Hallenbad Quellgrund
+    erwartet: neu
+    weil: Dienstags 9 Uhr und freitags 14 Uhr stehen genau so auf der Seite, im Bestand fehlt der Kurs.
+  - titel: Kleinkindschwimmen
+    beschreibung: Spielen und Tauchen für Kinder von 1 bis 3 Jahren mit einem Elternteil.
+    art: kurs
+    tage: [2027-04-19, 2027-04-24, 2027-04-26, 2027-05-03, 2027-05-08, 2027-05-10, 2027-05-15]
+    von: "09:15"
+    bis: "09:45"
+    abweichend:
+      "2027-04-24": ["15:30", "16:00"]
+      "2027-05-08": ["15:30", "16:00"]
+      "2027-05-15": ["15:30", "16:00"]
+    alter: [12, 36]
+    ort: Hallenbad Quellgrund
+    erwartet: falsch
+    weil: Die Zeiten der beiden Wochentage sind vertauscht, laut Seite montags 15.30 Uhr und samstags 9.15 Uhr.
+  - titel: Warmbadetag für die Kleinsten
+    beschreibung: Freies Planschen im 32 Grad warmen Becken für Kinder bis 3 Jahre mit Begleitung.
+    art: einmalig
+    tage: [2027-04-25, 2027-05-09]
+    von: "14:00"
+    bis: "16:00"
+    abweichend: {"2027-05-09": ["10:00", "12:00"]}
+    alter: [0, 36]
+    ort: Hallenbad Quellgrund
+    erwartet: neu
+    weil: Beide Sonntage stehen mit ihrer eigenen Uhrzeit auf der Seite.
+  - titel: Froschkurs
+    beschreibung: Gleiten, tauchen und die ersten Züge.
+    art: kurs
+    woechentlich: [2027-04-21, 2027-05-19]
+    von: "16:00"
+    bis: "16:45"
+    ort: Hallenbad Quellgrund
+    erwartet: unpassend
+    weil: Der Kurs steht unter der Überschrift „Schwimmkurse ab 5 Jahren“.
+  - titel: Wassergewöhnung für Babys
+    beschreibung: Erste Schritte im warmen Wasser für Babys von 3 bis 9 Monaten.
+    art: kurs
+    tage: [2027-04-22, 2027-04-29, 2027-05-13, 2027-05-20]
+    von: "10:00"
+    bis: "10:30"
+    alter: [3, 9]
+    ort: Lehrschwimmbecken der Ahornschule
+    erwartet: widerspruch
+    weil: Derselbe Kurs steht im Bestand mit dem Hallenbad als Ort, laut Seite ist er jetzt in der Ahornschule.
+seite: |
+  Gemeinde Quellgrund
+  Rathaus
+  Leben und Wohnen
+  Freizeit
+  Hallenbad
+  Startseite > Freizeit > Hallenbad > Kurse
+  Kurse im Hallenbad
+  Frühjahr 2027
+  Wenn kein anderer Ort angegeben ist, finden die Kurse im Hallenbad statt.
+  Kurse mit Eltern
+  Babyschwimmen
+  Für Babys von 4 bis 12 Monaten mit einem Elternteil
+  Dienstag 9.00–9.30 Uhr und Freitag 14.00–14.30 Uhr
+  20.04.2027 bis 21.05.2027, 10 Termine
+  Gebühr 85 Euro
+  Kleinkindschwimmen
+  Spielen und Tauchen für Kinder von 1 bis 3 Jahren mit einem Elternteil
+  Montag 15.30–16.00 Uhr und Samstag 9.15–9.45 Uhr
+  19.04.2027 bis 15.05.2027, 7 Termine, am 1. Mai ist das Bad geschlossen
+  Gebühr 60 Euro
+  Wassergewöhnung für Babys
+  Erste Schritte im warmen Wasser für Babys von 3 bis 9 Monaten
+  Donnerstag 10.00–10.30 Uhr
+  22.04., 29.04., 13.05. und 20.05.2027
+  Ort: Lehrschwimmbecken der Ahornschule, Ahornallee 5 (nicht mehr im Hallenbad!)
+  Gebühr 34 Euro
+  Schwimmkurse ab 5 Jahren
+  Froschkurs
+  Gleiten, tauchen und die ersten Züge
+  Mittwoch 16.00–16.45 Uhr
+  21.04.2027 bis 19.05.2027
+  Gebühr 50 Euro
+  Besondere Badetage
+  Warmbadetag für die Kleinsten
+  Freies Planschen im 32 Grad warmen Becken für Kinder bis 3 Jahre mit Begleitung
+  Sonntag, 25.04.2027, 14–16 Uhr
+  Sonntag, 09.05.2027, 10–12 Uhr
+  Es gilt der normale Eintritt.
+  Anmeldung zu den Kursen an der Kasse oder über das Bürgerportal
+  Bei Chlorgeruch oder Störungen bitte die Badeaufsicht ansprechen.
+  Hallenbad Quellgrund
+  Badstraße 20, 00078 Quellgrund
+  Öffnungszeiten
+  Preise
+  Impressum
+  Datenschutz
+  Erklärung zur Barrierefreiheit

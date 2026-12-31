@@ -51,6 +51,7 @@ import {
 } from "./stable-ids.ts";
 import { KANDIDATEN, type MatchWindow, matchUnits, unitsOf, unitUrlOf } from "./units.ts";
 import { samePage } from "./url.ts";
+import { admittedUnits } from "./verdicts.ts";
 import { asRead, keepWording, placeNames, type ReadOffer } from "./wording.ts";
 
 export interface BuildInput {
@@ -166,7 +167,9 @@ export function batchesFromRaw(
       unit === KANDIDATEN
         ? p.programme.length + orphans.length
         : (order.get(unit) ?? p.programme.length + orphans.indexOf(unit));
-    const read = Object.fromEntries(Object.entries(raw.units).filter(([unit]) => !refused.has(unit)));
+    const wanted = Object.fromEntries(Object.entries(raw.units).filter(([unit]) => !refused.has(unit)));
+    // Vor jedem Abgleich: Ein ausgeschlossenes Angebot soll auch keinem anderen Termine oder IDs geben
+    const read = admittedUnits(p, wanted);
     const units = Object.entries(withSharedMinutes(read))
       .sort(([a], [b]) => indexOf(a) - indexOf(b) || a.localeCompare(b))
       .map(([unit, u]) => ({
@@ -195,7 +198,7 @@ export function batchesFromRaw(
         checkedAt: state.checkedAt,
         batch: { providers: { [id]: check }, events },
       });
-      const { kept } = state;
+      const { kept } = read[u.id] ?? {};
       const missed = all.filter((e) => e.isKept);
       if (!kept || missed.length === 0) return;
       unitOf[`${name}k`] = u.id;

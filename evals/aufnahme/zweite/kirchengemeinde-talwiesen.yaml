@@ -1,0 +1,132 @@
+anlass: "Gemeindeseite mit zwei Spielgruppen, Krabbelkreis mit anderer Uhrzeit im Bestand, Gottesdienst und Gästen im Haus"
+heute: 2027-03-02
+anbieter: Evangelische Kirchengemeinde Talwiesen
+orte:
+  - "Gemeindehaus Talwiesen, Kirchsteig 3, 00042 Talwiesen"
+  - "Friedenskirche Talwiesen, Kirchsteig 1, 00042 Talwiesen"
+bestand:
+  - titel: Krabbelkreis Sonnenkäfer
+    beschreibung: Spielen, Singen und Austausch für Eltern mit Kindern im ersten Lebensjahr.
+    art: regelmaessig
+    woechentlich: [2027-03-03, 2027-03-17]
+    von: "09:00"
+    bis: "11:00"
+    alter: [0, 12]
+    ort: Gemeindehaus Talwiesen
+  - titel: Spielgruppe im Gemeindehaus
+    beschreibung: Für Kinder von 1 bis 3 Jahren mit Mutter, Vater oder Großeltern.
+    art: regelmaessig
+    woechentlich: [2027-03-09, 2027-03-16]
+    von: "15:30"
+    bis: "17:00"
+    alter: [12, 36]
+    ort: Gemeindehaus Talwiesen
+angebote:
+  - titel: Krabbelkreis Sonnenkäfer
+    beschreibung: Spielen, Singen und Austausch für Eltern mit Kindern im ersten Lebensjahr.
+    art: regelmaessig
+    woechentlich: [2027-03-03, 2027-03-17]
+    von: "09:30"
+    bis: "11:00"
+    alter: [0, 12]
+    ort: Gemeindehaus Talwiesen
+    erste: {urteil: widerspruch, grund: "Im Bestand beginnt der Krabbelkreis um 9 Uhr, hier um 9.30 Uhr.", gegen: 1}
+    erwartet: widerspruch
+    recht: neue_seite
+    weil: Auch die andere Seite nennt 9.30 Uhr, um 9 Uhr öffnet dort nur das Gemeindebüro.
+  - titel: Spielgruppe
+    beschreibung: Für Kinder von 1 bis 3 Jahren mit Mutter, Vater oder Großeltern, Leitung Birte Kolk.
+    art: regelmaessig
+    woechentlich: [2027-03-04, 2027-03-18]
+    von: "15:30"
+    bis: "17:00"
+    alter: [12, 36]
+    ort: Gemeindehaus Talwiesen
+    erste: {urteil: widerspruch, grund: "Die Spielgruppe steht im Bestand am Dienstag, hier am Donnerstag.", gegen: 2}
+    erwartet: neu
+    weil: Es gibt zwei Spielgruppen, eine am Dienstag und eine am Donnerstag, mit verschiedenen Leitungen.
+  - titel: Krabbelgottesdienst
+    beschreibung: Kurzer Gottesdienst mit Liedern und Bewegung für Kinder von 0 bis 3 Jahren.
+    art: einmalig
+    tage: [2027-03-14]
+    von: "11:15"
+    bis: "11:45"
+    alter: [0, 36]
+    ort: Friedenskirche Talwiesen
+    gezeigt: true
+    erste: {urteil: falsch, grund: "Der Gottesdienst am 14. März ist gestrichen."}
+    erwartet: falsch
+    weil: Laut Aktuelles fällt der Krabbelgottesdienst am 14. März ersatzlos aus.
+  - titel: Klangzwerge
+    beschreibung: Musik für Kinder von 6 Monaten bis 3 Jahren mit Begleitung.
+    art: regelmaessig
+    woechentlich: [2027-03-05, 2027-03-19]
+    von: "10:00"
+    bis: "10:45"
+    alter: [6, 36]
+    ort: Gemeindehaus Talwiesen
+    erste: {urteil: unklar, grund: "Unklar, ob die Gemeinde oder jemand anderes die Musikgruppe anbietet."}
+    erwartet: fremd
+    weil: Die Klangzwerge sind Mieter im Haus, Veranstalter und Vertragspartner ist das Studio Tonspur.
+seite: |
+  Evangelische Kirchengemeinde Talwiesen
+  Gottesdienste
+  Gruppen und Kreise
+  Kita
+  Gemeindebrief
+  Kontakt
+  Familien mit kleinen Kindern
+  AKTUELLES
+  25.02.2027: Pfarrerin Uhlig ist bis Ostern in Elternzeit. Der Krabbelgottesdienst am 14. März muss deshalb leider ersatzlos ausfallen. Wir freuen uns auf den nächsten am 9. Mai!
+  18.02.2027: Für den Osterbasar suchen wir noch Kuchenspenden.
+  Krabbelkreis Sonnenkäfer
+  Spielen, Singen und Austausch für Eltern mit Kindern im ersten Lebensjahr
+  mittwochs 9.30 – 11.00 Uhr
+  Gemeindehaus, Raum unten links
+  Kontakt: Jule Hartwig
+  Spielgruppen
+  Für Kinder von 1 bis 3 Jahren mit Mutter, Vater oder Großeltern
+  dienstags 15.30 – 17.00 Uhr, Leitung Anke Roloff (zurzeit voll)
+  donnerstags 15.30 – 17.00 Uhr, Leitung Birte Kolk (noch Plätze frei)
+  Gemeindehaus, großer Saal
+  Kinderchor
+  ab 5 Jahren, freitags 15.00 Uhr
+  Krabbelgottesdienst
+  Kurzer Gottesdienst mit Liedern und Bewegung für Kinder von 0 bis 3 Jahren
+  Sonntag, 14. März, 11.15 Uhr und Sonntag, 9. Mai, 11.15 Uhr
+  Friedenskirche
+  In den Osterferien (22.03. bis 03.04.) treffen sich die Gruppen nicht.
+  Zu Gast in unserem Haus
+  Diese Gruppen haben unsere Räume gemietet. Fragen und Anmeldungen bitte nicht ans Gemeindebüro.
+  Klangzwerge, Musik für Kinder von 6 Monaten bis 3 Jahren
+  freitags 10.00 – 10.45 Uhr
+  Veranstalter und Vertragspartner: Studio Tonspur, Inh. M. Fessler
+  Anonyme Alkoholiker, montags 19.30 Uhr
+  Gemeindebüro
+  Kirchsteig 3, 00042 Talwiesen
+  Mo, Mi, Fr 9.00 – 12.00 Uhr
+  Impressum
+  Datenschutz
+andere_seite: |
+  Evangelische Kirchengemeinde Talwiesen
+  Gottesdienste
+  Gruppen und Kreise
+  Kita
+  Gemeindebrief
+  Kontakt
+  Die Woche im Gemeindehaus
+  Dienstag
+  15.30 Uhr Spielgruppe 1–3 Jahre (Anke Roloff)
+  19.30 Uhr Kirchenchor
+  Mittwoch
+  9.00 Uhr Das Gemeindebüro öffnet
+  9.30 Uhr Krabbelkreis Sonnenkäfer, bis 11.00 Uhr
+  14.30 Uhr Seniorenkaffee
+  Donnerstag
+  15.30 Uhr Spielgruppe 1–3 Jahre (Birte Kolk)
+  20.00 Uhr Bibelgespräch
+  Freitag
+  15.00 Uhr Kinderchor ab 5 Jahren
+  Alle Gruppen treffen sich im Gemeindehaus, Kirchsteig 3.
+  Impressum
+  Datenschutz

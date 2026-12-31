@@ -12,10 +12,11 @@
 #
 # Mit `lauf=pflege` (Plan 0049, E5) läuft statt des Entdeckens die Pflege bekannter Anbieter: `pnpm pipeline pflege`,
 # mit dem Modell des Nachtlaufs, mittwochs 05:10 UTC per Zeitplan für vgn, von Hand mit `netz` auch für die übrigen;
-# Modus aus der Repo-Variable PFLEGE_MODUS (leer = trocken). Trocken prüft sie jede Seite mit Terminsignal bei jedem
-# Anbieter (Plan 0097). Live hängt sie je Anbieter Programmseiten an (ein Commit je Anbieter nach G1/G2, G3 3 je
-# Anbieter, 20 je Lauf); vor der Übergabe misst `katalog-budget` das Größenbudget und verwirft bei Rot die Anhänge, im
-# Trockenlauf misst es nur (--nur-messen). Issue „Pflege <datum>: n Seiten angehängt[, m nur berichtet]“
+# Modus aus der Repo-Variable PFLEGE_MODUS (leer = live, ADR 0062; ein Start von Hand bleibt ohne Angabe trocken).
+# Trocken prüft sie jede Seite mit Terminsignal bei jedem Anbieter (Plan 0097). Live hängt sie je Anbieter
+# Programmseiten an, die der Aufnahme-Richter gutheißt (ein Commit je Anbieter nach G1/G2, G3 3 je Anbieter, 20 je
+# Lauf); vor der Übergabe misst `katalog-budget` das Größenbudget und verwirft bei Rot die Anhänge, im Trockenlauf
+# misst es nur (--nur-messen). Issue „Pflege <datum>: n Seiten angehängt“
 # (Nachtrag 6). `only` begrenzt die Anbieter, `stichprobe` misst Ziel 1 mit einem Seed (Nachtrag 3, Schritt C, nur
 # trocken).
 #
@@ -23,7 +24,8 @@
 # Auslösen: Ein wartender Lauf käme sonst nach einem Daten-Lauf mit veraltetem Stand an (Arch-Review S2, M1).
 #
 # Wie nightly.yml: Der Job mit dem Modell hat nur `contents: read`, das Token zum Pushen setzt nur der Push-Schritt
-# (persist-credentials: false). Rot: Abbruch (Auth, Limit), Bremse, Zeitbudget, G1 rot, G2, Budget rot (auch nur
+# (persist-credentials: false). Rot: Abbruch (Auth, Limit), Bremse und Zeitbudget (Pflege: nur,
+# wenn ein Anbieter über 21 Tage nicht dran war), G1 rot, G2, Budget rot (auch nur
 # gemessen), main mit neuem Code seit dem Auslösen, Push gescheitert.
 name: Entdecken
 
@@ -99,7 +101,7 @@ permissions:
 
 env:
   # gepinnt wie nightly.yml; Update nur mit Eval-Lauf und llm.test.ts (R7)
-  CLI_VERSION: "2.1.296"
+  CLI_VERSION: "2.1.358"
   # Modell beim Entdecken (Plan 0048, Nachtrag 4): Opus mit Effort high für Ertragsbeweis, Suche und Bewerten.
   # Der Ertragsbeweis schreibt auch die Lesung mit; der Nachtlauf (haiku/high) liest danach nur, was auf den Seiten neu
   # ist (ADR 0049).
@@ -154,9 +156,9 @@ jobs:
         run: |
           fehler() { echo "::error::$1"; exit 1; }
           if [[ "$EVENT" == schedule ]]; then
-            # je Cron ein Lauf; PFLEGE_MODUS gilt nur für die Pflege (Plan 0049, E5)
+            # je Cron ein Lauf; live ohne Zutun (ADR 0062), PFLEGE_MODUS=trocken hält die Pflege an
             case "$SCHEDULE" in
-              "10 5 * * 3") lauf=pflege; modus="${VAR_PFLEGE_MODUS:-trocken}" ;;
+              "10 5 * * 3") lauf=pflege; modus="${VAR_PFLEGE_MODUS:-live}" ;;
               *) fehler "unbekannter Zeitplan: $SCHEDULE" ;;
             esac
           else
@@ -530,7 +532,7 @@ jobs:
           path: runs/
       # Commits des Laufs auf main legen; `discover-publish` holt fremde Commits per `pull --rebase` nach. Vorher
       # prüfen, mit dem Code dieses Commits: Das Bundle kommt aus dem Job mit dem Modell und darf nur Daten des Laufs
-      # ändern (die Pflege nie data/raw), linear und höchstens so viele Commits wie G3 zulässt (sonst liefe fremder
+      # ändern (die Pflege nie data/raw), linear und höchstens 100 Commits (G2 und G3 prüft `discover-publish`; sonst liefe fremder
       # Code hier mit Schreib-Token; Arch-Review S4, B1). Die Basis kommt aus demselben Job: Sie muss auf main liegen
       # und sich vom Commit des Auslösens nur in data/ unterscheiden (Arch-Review S2, M1).
       - name: Commits des Laufs prüfen und übernehmen
@@ -591,7 +593,7 @@ jobs:
           FILE: ${{ steps.publish.outputs.issue_file }}
         run: gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body-file "$FILE"
 
-  # ── Ampel: rot bei Abbruch, Bremse, Zeitbudget, Budget, Fehler im Lauf oder beim Push (Entdecken und Pflege) ──────
+  # ── Ampel: rot bei Abbruch, Bremse, Zeitbudget (Pflege: nach 21 Tagen), Budget, Fehler im Lauf oder beim Push (Entdecken und Pflege) ──────
   ampel:
     name: Ampel
     needs: [modus, entdecken, veroeffentlichen]

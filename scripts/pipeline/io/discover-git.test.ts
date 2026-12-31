@@ -104,7 +104,7 @@ describe("commitNewProvider (Plan 0032, E7 G1/G2/G4)", () => {
 
 const ANBIETER =
   "- id: alt\n  role: anbieter\n  name: Alt\n  programme:\n    - url: https://example.org/a\n      kind: html\n      use: termine\n";
-const PAGE = "    - url: https://example.org/b\n      kind: html\n      use: termine\n";
+const PAGE = "    - url: https://example.org/b\n      kind: html\n      use: termine\n      auto: 2026-11-01\n";
 
 describe("commitProgrammePages (Plan 0049, E3: G1, G2 mit Anhang, G4)", () => {
   const pflegeSetup = () => {
@@ -248,6 +248,21 @@ describe("publishDiscover (E7.9)", () => {
     raw.work.git("add", "-A");
     raw.work.git("commit", "-qm", "data: Pflege");
     expect(() => publishDiscover({ git: raw.run, validate: () => {}, lauf: "pflege" })).toThrow(/data\/raw\/alt\.json/);
+  });
+
+  it("Pflege: mehr Seiten, als G3 erlaubt, werden nicht gepusht", () => {
+    const pages = (n: number) =>
+      Array.from({ length: n }, (_, i) => PAGE.replace("example.org/b", `example.org/b${i}`)).join("");
+    const push = (before: string, after: string) => {
+      const s = setup({ catalog: before });
+      write(s.work.dir, "data/providers.yaml", after);
+      s.work.git("commit", "-qam", "data: Programmseite für alt (1)");
+      return publishDiscover({ git: s.run, validate: () => {}, lauf: "pflege" }).pushed;
+    };
+    expect(push(ANBIETER, ANBIETER + pages(3))).toBe(true);
+    expect(() => push(ANBIETER, ANBIETER + pages(4))).toThrow(/G3.*alt/);
+    const many = Array.from({ length: 7 }, (_, i) => ANBIETER.replace("id: alt", `id: alt${i}`));
+    expect(() => push(many.join(""), many.map((a) => a + pages(3)).join(""))).toThrow(/G3: 21/);
   });
 
   it("kosten.csv: Zeilen beider Seiten bleiben beim Rebase, ohne Konflikt (.gitattributes, Arch-Review S2, M1)", () => {

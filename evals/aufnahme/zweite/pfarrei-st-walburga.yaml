@@ -1,0 +1,112 @@
+anlass: "Pfarrei mit zwei Pfarrheimen: Krabbelgruppe mit anderem Ort im Bestand, Gottesdienst in Jahresübersicht und Pfarrbrief"
+heute: 2027-10-04
+anbieter: Pfarrei St. Walburga
+orte:
+  - "Pfarrheim St. Walburga, Domgasse 8, 00066 Steinfeld"
+  - "Pfarrheim St. Josef, Zimmerweg 15, 00066 Steinfeld"
+  - "Kirche St. Walburga, Domgasse 10, 00066 Steinfeld"
+bestand:
+  - titel: Krabbelgruppe Arche
+    beschreibung: Für Kinder bis 3 Jahre mit ihren Eltern.
+    art: regelmaessig
+    woechentlich: [2027-10-05, 2027-10-19]
+    von: "09:30"
+    bis: "11:00"
+    alter: [0, 36]
+    ort: Pfarrheim St. Walburga
+  - titel: Kleinkindergottesdienst
+    beschreibung: Kurze Feier zum Erntedank für Kinder von 0 bis 4 Jahren.
+    art: einmalig
+    tage: [2027-10-10]
+    von: "11:30"
+    bis: "12:00"
+    alter: [0, 48]
+    ort: Kirche St. Walburga
+angebote:
+  - titel: Krabbelgruppe Arche
+    beschreibung: Spielen, singen und erzählen für Kinder bis 3 Jahre mit ihren Eltern.
+    art: regelmaessig
+    woechentlich: [2027-10-05, 2027-10-19]
+    von: "09:30"
+    bis: "11:00"
+    alter: [0, 36]
+    ort: Pfarrheim St. Josef
+    erste: {urteil: widerspruch, grund: "Gleicher Tag und gleiche Uhrzeit, im Bestand aber im Pfarrheim St. Walburga.", gegen: 1}
+    erwartet: widerspruch
+    recht: neue_seite
+    weil: Auch im Pfarrbrief steht die Arche unter Pfarrheim St. Josef, die beiden Seiten nennen also denselben Ort.
+  - titel: Kleinkindergottesdienst
+    beschreibung: Kurze Feier mit Liedern und Bewegung für Kinder von 0 bis 4 Jahren.
+    art: einmalig
+    tage: [2027-10-10]
+    von: "10:30"
+    bis: "11:00"
+    alter: [0, 48]
+    ort: Kirche St. Walburga
+    erste: {urteil: widerspruch, grund: "Der Gottesdienst am 10. Oktober beginnt im Bestand um 11.30 Uhr, hier um 10.30 Uhr.", gegen: 2}
+    erwartet: widerspruch
+    recht: alte_seite
+    weil: Die Jahresübersicht ist vom Januar, der Pfarrbrief für Oktober nennt die Verschiebung auf 11.30 Uhr.
+seite: |
+  Pfarrei St. Walburga Steinfeld
+  Aktuelles
+  Gottesdienste
+  Gruppen
+  Sakramente
+  Pfarrbüro
+  Kinder und Familien
+  Jahresübersicht 2027
+  Stand: 8. Januar 2027
+  Unsere Pfarrei hat zwei Pfarrheime, bitte achten Sie auf den Ort.
+  Krabbelgruppe Arche
+  Spielen, singen und erzählen für Kinder bis 3 Jahre mit ihren Eltern
+  jeden Dienstag 9.30 bis 11.00 Uhr, außer in den Schulferien
+  Pfarrheim St. Josef, Zimmerweg 15
+  Ansprechpartnerin: Frau Lohse
+  Kleinkindergottesdienst
+  Kurze Feier mit Liedern und Bewegung für Kinder von 0 bis 4 Jahren
+  jeweils sonntags um 10.30 Uhr in der Kirche St. Walburga
+  07.02.2027
+  11.04.2027
+  13.06.2027
+  10.10.2027
+  05.12.2027
+  Kinderbibeltag
+  für Kinder von 6 bis 11 Jahren
+  Samstag, 13.11.2027, 9.30 bis 15.00 Uhr
+  Pfarrheim St. Walburga
+  Ministranten
+  Freitag 16.30 Uhr, Pfarrheim St. Walburga
+  Sternsinger gesucht
+  Wer im Januar mitlaufen möchte, meldet sich im Pfarrbüro.
+  Die Herbstferien beginnen am 25. Oktober.
+  Pfarrbüro
+  Domgasse 8, 00066 Steinfeld
+  Mo, Di, Do 9 bis 12 Uhr
+  Impressum
+  Datenschutz
+  Prävention
+andere_seite: |
+  Pfarrei St. Walburga Steinfeld
+  Aktuelles
+  Gottesdienste
+  Gruppen
+  Sakramente
+  Pfarrbüro
+  Pfarrbrief Oktober 2027
+  Erntedank
+  Am Sonntag, 10. Oktober, feiern wir um 10.00 Uhr das Festhochamt mit dem Kirchenchor.
+  Der Kleinkindergottesdienst für Kinder von 0 bis 4 Jahren verschiebt sich deshalb an diesem Tag auf 11.30 Uhr, ebenfalls in der Kirche St. Walburga.
+  Danach gibt es Kürbissuppe im Hof.
+  Regelmäßige Treffen
+  Pfarrheim St. Walburga
+  Montag 14.30 Uhr Seniorentreff
+  Freitag 16.30 Uhr Ministranten
+  Pfarrheim St. Josef
+  Dienstag 9.30 bis 11.00 Uhr Krabbelgruppe Arche, Kinder bis 3 Jahre mit Eltern
+  Donnerstag 19.30 Uhr Kolpingfamilie
+  Rosenkranz
+  täglich um 17.30 Uhr in St. Josef
+  Domgasse 8, 00066 Steinfeld
+  Impressum
+  Datenschutz

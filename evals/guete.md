@@ -22,6 +22,7 @@ Ergebnisse von `pnpm pipeline guete` (Plan 0075): Ein starkes Modell vergleicht 
 | 2026-12-29 | Oldenburg | 2026-12-29, Seed 9 | `3973b4bf69c2` | opus (medium) | 7 von 111 (95 %: 3.1 bis 12.4 %) | 0.0 (0 an 120 von 136 Stellen) | bestanden | 3.12 $ |
 | 2026-12-30 | Eichung | evals/guete | `ef91a045b8ef` | opus (medium) | 16 von 16 gefunden, 0 von 8 Fehlalarm | 6 von 6 gefunden, 0 von 4 Fehlalarm | bestanden | 0.75 $ |
 | 2026-12-30 | Potsdam | 2026-12-30, Seed 7 | `ef91a045b8ef` | opus (medium) | 5 von 100 (95 %: 2.2 bis 11.2 %) | 2.0 (2 an 80 von 80 Stellen) | bestanden | 11.58 $ |
+| 2026-12-30 | Eichung | evals/guete | `ef91a045b8ef` | opus (medium, CLI 2.1.358) | 16 von 16 gefunden, 0 von 8 Fehlalarm | 6 von 6 gefunden, 0 von 4 Fehlalarm | bestanden | 0.85 $ |
 | 2026-12-30 | Nürnberg und Fürth | 2026-12-30, Seed 14 | `ef91a045b8ef` | opus (medium) | 8 von 100 (95 %: 4.1 bis 15.0 %) | 1.9 (1 an 120 von 861 Stellen) | bestanden | 11.95 $ |
 
 ## Nürnberg und Fürth am echten Nachtlauf, 30.12.2026

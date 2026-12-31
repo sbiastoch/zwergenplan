@@ -10,6 +10,7 @@ import {
   printedDays,
   saysUnscheduled,
   spansAround,
+  statedBegins,
   statedClocks,
   statedCounts,
   statedDays,
@@ -327,6 +328,41 @@ describe("saysUnscheduled", () => {
     "„%s“ ist keiner",
     (line) => expect(saysUnscheduled(line)).toBe(false),
   );
+});
+
+describe("statedBegins", () => {
+  it.each([
+    ["Di 9.30 - 11 Uhr", "09:30"],
+    ["9-11 Uhr", "09:00"],
+    ["von 10 Uhr bis ca. 12.30 Uhr", "10:00"],
+    ["9:00–10:00 und 10.15–11.15 Uhr", "09:00, 10:15"],
+    ["Mo 12.10. ab 15 Uhr", "15:00"],
+    ["am 3.12.2027, 10 Uhr", "10:00"],
+    ["2027-01-12T09:00:00Z", "10:00"],
+    ["bis 18 Uhr", ""],
+    ["vormittags", ""],
+    // Alter, Preis und Dauer sind keine Uhrzeit
+    ["für Kinder von 0 bis 3 Jahren", ""],
+    ["0-3", ""],
+    ["9-12 Monate, 10-15 €", ""],
+    ["12.30 € oder EUR 11.50", ""],
+    ["Di 9.30 Uhr, 6-12 Monate, 12.30 €", "09:30"],
+    // die Stunde hinter dem Datum ist kein Jahr
+    ["Mo 12.10. 15 Uhr", "15:00"],
+    ["12.10. 15 - 16 Uhr", "15:00"],
+    ["12.10.15-16 Uhr", "15:00"],
+    ["19.01.27 - 16.03.27, 9.30 - 11.00", "09:30"],
+    // ein Datum ohne Schlusspunkt
+    ["Sa 12.10 14 Uhr", "14:00"],
+    ["Samstag, 12.10, 14.30-16 Uhr", "14:30"],
+    ["22.09-24.11.2026, 9.30 Uhr", "09:30"],
+    ["Sa 9.10 - 10 Uhr", "09:10"],
+    ["Sa 9.10 Uhr", "09:10"],
+    ["Sa 9.10 10 bis 10.40 Uhr", "10:00"],
+    ["So 24.10 15 bis 15.40 Uhr", "15:00"],
+    ["am 12.10 14 Uhr", "14:00"],
+    ["am 9.10 Uhr", "09:10"],
+  ])("„%s“ → %s", (text, clocks) => expect([...statedBegins(text)].sort().join(", ")).toBe(clocks));
 });
 
 describe("statedClocks", () => {

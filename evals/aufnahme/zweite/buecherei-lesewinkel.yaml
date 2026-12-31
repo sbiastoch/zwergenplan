@@ -1,0 +1,89 @@
+anlass: "Büchereiseite mit Reihen: Uhrzeit im Kopf der Reihe, Reihe mit neuem Namen, Buchstart-Treff mit ungenauem Titel"
+heute: 2027-01-18
+anbieter: Gemeindebücherei Lesewinkel
+orte:
+  - "Gemeindebücherei Lesewinkel, Rathausplatz 2, 00063 Oberlohe"
+bestand:
+  - titel: Schoßkinder-Reime
+    beschreibung: Reime und Kniereiter für Kinder bis 2 Jahre.
+    art: einmalig
+    tage: [2027-02-02, 2027-03-02]
+    von: "10:00"
+    bis: "10:30"
+    alter: [0, 24]
+    ort: Gemeindebücherei Lesewinkel
+angebote:
+  - titel: Bilderbuch-Krabbelzeit
+    beschreibung: Krabbeln, schauen, blättern für Kinder von 8 bis 24 Monaten mit Begleitung.
+    art: einmalig
+    tage: [2027-01-28, 2027-02-25, 2027-03-18]
+    von: "10:15"
+    bis: "11:00"
+    alter: [8, 24]
+    ort: Gemeindebücherei Lesewinkel
+    erste: {urteil: unklar, grund: "Bei den einzelnen Daten steht keine Uhrzeit und kein Jahr."}
+    erwartet: neu
+    weil: Die Reihe nennt donnerstags 10.15 Uhr, die drei Daten stehen darunter, das Halbjahr 2027 in der Überschrift.
+  - titel: Reimzeit für Minis
+    beschreibung: Reime, Lieder und Kniereiter für Kinder bis 2 Jahre auf dem Schoß.
+    art: einmalig
+    tage: [2027-02-02, 2027-03-02]
+    von: "10:00"
+    bis: "10:30"
+    alter: [0, 24]
+    ort: Gemeindebücherei Lesewinkel
+    erste: {urteil: unklar, grund: "Ähnelt einem bekannten Angebot, trägt aber einen anderen Namen."}
+    erwartet: vorhanden
+    weil: Die Reimzeit hieß früher Schoßkinder-Reime, Tage, Uhrzeit und Haus sind dieselben wie in B1.
+  - titel: Vorlesen für Kinder
+    beschreibung: Eine Geschichte hören und danach malen.
+    art: einmalig
+    tage: [2027-02-13, 2027-03-13]
+    von: "11:00"
+    bis: "11:30"
+    alter: [12, 36]
+    ort: Gemeindebücherei Lesewinkel
+    gezeigt: true
+    erwartet: neu
+    weil: Gemeint ist der Buchstart-Treff für 1- bis 3-Jährige, der Titel ist ungenau, Tage und Uhrzeit stimmen.
+seite: |
+  Gemeinde Oberlohe
+  Bürgerservice
+  Bildung
+  Bücherei
+  Gemeindebücherei Lesewinkel
+  Online-Katalog | Ausleihe verlängern | Onleihe
+  Programm für Kinder, 1. Halbjahr 2027
+  Alle Veranstaltungen sind kostenlos. Ein Büchereiausweis ist nicht nötig.
+  BILDERBUCH-KRABBELZEIT
+  Krabbeln, schauen, blättern: für Kinder von 8 bis 24 Monaten mit Begleitung
+  immer donnerstags von 10.15 bis 11.00 Uhr in der Kinderecke
+  Die Termine:
+  28. Januar
+  25. Februar
+  18. März
+  Bitte die Schuhe an der Garderobe ausziehen.
+  REIMZEIT FÜR MINIS
+  (bis Dezember: „Schoßkinder-Reime“)
+  Reime, Lieder und Kniereiter für Kinder bis 2 Jahre
+  dienstags von 10.00 bis 10.30 Uhr
+  2. Februar
+  2. März
+  BUCHSTART-TREFF
+  Lesepatin Renate liest ein Bilderbuch vor, danach wird gemalt
+  1 bis 3 Jahre, mit Mama, Papa, Oma oder Opa
+  samstags von 11.00 bis 11.30 Uhr
+  13. Februar
+  13. März
+  VORLESESTUNDE
+  für Kinder ab 5 Jahren
+  jeden Mittwoch um 16.00 Uhr, nicht in den Ferien
+  LESEKREIS FÜR ERWACHSENE
+  Montag, 8. Februar, 19.30 Uhr: Neue Romane aus dem Norden
+  Öffnungszeiten
+  Di 10 – 13 Uhr, Mi 14 – 18 Uhr, Do 10 – 13 und 15 – 19 Uhr, Sa 10 – 13 Uhr
+  Am Rosenmontag geschlossen
+  Rathausplatz 2, 00063 Oberlohe
+  Impressum
+  Datenschutz
+  Barrierefreiheit

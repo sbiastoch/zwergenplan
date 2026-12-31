@@ -52,7 +52,7 @@ Kosten des Laufs vom 30.12.: 137 Aufrufe, 37 von 121 Minuten im Modell, 0,40 $ A
 **E4 – Das Zeitbudget reicht für alle Anbieter.** `PFLEGE_BUDGET_MIN` 120 → 240, `BUDGET_PFLEGE` in `discover.yml` ebenso (Job 330 Minuten, wie das Entdecken). Hochgerechnet: 121 Min. ÷ 44 × 67 = 184 Min., dazu etwa 10 Min. für die zusätzlichen Beweise. `PFLEGE_BRAKES.maxCalls` 300 → 600: hochgerechnet 209 Aufrufe plus höchstens 60, verdoppelt nach ADR 0033, Punkt 7. `maxTokens` bleibt.
 - Prüft jeder Lauf alle Anbieter, braucht der Trockenlauf keinen Zustand. Verworfen: Zustand im Trockenlauf nach `main` schreiben (Schreibrecht und Übergabe für einen Lauf, der nichts ändern soll) und ihn aus dem Artefakt des Vorlaufs lesen (14 Tage haltbar, bricht still ab).
 
-- Das ersetzt „zwei Hälften“ aus Plan 0065, Stufe 5. Ob die Hochrechnung stimmt, zeigt der nächste Wochenlauf nach `main` (Schritt 5). Geplant war ein voller Trockenlauf vorher; er hielte den Nachtlauf bis zu vier Stunden auf, und ein zu knappes Budget schadet nicht: Der Lauf endet dann wie bisher mit einem Teil der Anbieter und roter Ampel.
+- Das ersetzt „zwei Hälften“ aus Plan 0065, Stufe 5. Ob die Hochrechnung stimmt, zeigt der nächste Wochenlauf nach `main` (Schritt 5). Geplant war ein voller Trockenlauf vorher; er hielte den Nachtlauf bis zu vier Stunden auf, und ein zu knappes Budget schadet nicht: Der Lauf endet dann wie bisher mit einem Teil der Anbieter. Rot ist die Ampel seit Plan 0098, P5 erst, wenn ein Anbieter über 21 Tage nicht dran war.
 - `katalog-budget` misst trocken jetzt mit allen Vorschlägen, nicht mit höchstens 20. Wird es dabei rot, ist das eine Aussage über das Größenbudget, keine über den Lauf.
 
 **E5 – Drei Seiten in den Katalog.**

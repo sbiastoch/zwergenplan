@@ -97,6 +97,20 @@ export type RefreshResult =
   | "leer"
   | "fehler";
 
+/** So viele Tage versucht der Lauf eine verlangte ganze Lesung (`rereadFor`) */
+export const REREAD_DAYS = 3;
+
+const OF_TODAY: ReadonlySet<string> = new Set<RefreshResult>([
+  "unveraendert",
+  "pending-uebernommen",
+  "gehalten-uebernommen",
+  "entfallen",
+  "extrahiert",
+  "leer",
+]);
+/** Steht im Zustand der Einheit, was heute auf ihrer Seite steht? */
+export const isOfToday = (result: string | undefined): boolean => OF_TODAY.has(result ?? "");
+
 export type RefreshPlan =
   | { kind: "keep"; next: UnitState; result: RefreshResult }
   | { kind: "extract"; page: Page; known: Known };
@@ -226,6 +240,7 @@ function removed(ctx: RefreshContext, next: UnitState): UnitState | undefined {
     kept: _ke,
     list: _l,
     lost: _lo,
+    rereadFor: _rf,
     read: _r,
     ...rest
   } = next;
@@ -829,7 +844,8 @@ export function holdUnit(
 ): UnitState {
   if (candidate.inputHash === undefined || candidate.model === undefined)
     throw new Error("holdUnit: Kandidat ohne inputHash/model");
-  const { detailsFailing: _old, list, ...rest } = prev;
+  // Neu gelesen hat er sie gerade; mit dem Merker täte er es jede Nacht
+  const { detailsFailing: _old, rereadFor: _r, list, ...rest } = prev;
   // Eine Störung, die heute beginnt, meldet der Wächter auch, wenn das Gate hält
   const today = candidate.list && { ...candidate.list, pages: list?.pages ?? candidate.list.pages };
   return {

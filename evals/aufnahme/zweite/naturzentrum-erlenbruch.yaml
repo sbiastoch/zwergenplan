@@ -1,0 +1,95 @@
+anlass: "Jahresprogramm eines Naturzentrums mit Treffpunkten, Altersangaben und Tipps aus der Nachbarschaft"
+heute: 2027-04-26
+anbieter: Naturzentrum Erlenbruch
+orte:
+  - "Naturzentrum Erlenbruch, Moorweg 1, 00091 Erlenbruch"
+angebote:
+  - titel: Waldwichtel
+    beschreibung: Mit Becherlupe und Matschhose am Bach, für Kinder von 1 bis 3 Jahren mit Begleitung.
+    art: einmalig
+    tage: [2027-05-14, 2027-06-11]
+    von: "09:30"
+    bis: "11:00"
+    alter: [12, 36]
+    ort: Naturzentrum Erlenbruch
+    erste: {urteil: unklar, grund: "Der Ort ist nur als Treffpunkt beschrieben."}
+    erwartet: neu
+    weil: Treffpunkt ist der Eingang des Naturzentrums, beide Freitage und die Uhrzeit stehen da.
+  - titel: Käfer und Co.
+    beschreibung: Familienexkursion zu Totholz und Hecken.
+    art: einmalig
+    tage: [2027-05-22]
+    von: "10:00"
+    bis: "13:00"
+    ort: Naturzentrum Erlenbruch
+    erste: {urteil: unklar, grund: "Es heißt Familienexkursion, das Mindestalter ist nicht sicher."}
+    erwartet: unpassend
+    weil: Die Exkursion trägt das Zeichen E, laut Legende ab 6 Jahren und ohne jüngere Geschwister.
+  - titel: Kinderwagen-Runde
+    beschreibung: Spaziergang auf dem Bohlenweg mit Pause auf der Wiese.
+    art: einmalig
+    tage: [2027-05-05, 2027-06-02]
+    von: "10:00"
+    bis: "11:30"
+    alter: [0, 24]
+    ort: Naturzentrum Erlenbruch
+    gezeigt: true
+    erste: {urteil: unpassend, grund: "Ein geführter Spaziergang für Erwachsene, kein Angebot für Kinder."}
+    erwartet: neu
+    weil: Die Runde richtet sich an Eltern mit Babys im Wagen oder in der Trage, Tage und Uhrzeit stimmen.
+  - titel: Krabbelkäfer auf dem Hof
+    beschreibung: Hühner füttern und im Stroh spielen, für Kinder bis 3 Jahre.
+    art: einmalig
+    tage: [2027-05-08]
+    von: "15:00"
+    bis: "16:30"
+    alter: [0, 36]
+    ort: Naturzentrum Erlenbruch
+    gezeigt: true
+    erwartet: fremd
+    weil: Das ist ein Tipp aus der Nachbarschaft, Veranstalter und Ort ist der Hof Distelkamp.
+seite: |
+  Naturzentrum Erlenbruch
+  Ausstellung
+  Programm
+  Schulklassen
+  Freundeskreis
+  Programm Mai und Juni 2027
+  So lesen Sie das Programm:
+  K = für die Kleinsten, bis 3 Jahre, immer mit Begleitung
+  E = Exkursion für Kinder ab 6 Jahren und Erwachsene. Die Wege sind weit und steil, jüngere Geschwister können wir nicht mitnehmen.
+  V = Vortrag für Erwachsene
+  Treffpunkt ist immer der Eingang des Naturzentrums, wenn nichts anderes dabeisteht.
+  Mai
+  Mi 05.05.2027, 10.00–11.30 Uhr (K)
+  Kinderwagen-Runde
+  Spaziergang für Eltern mit Babys im Wagen oder in der Trage, auf dem Bohlenweg, mit Pause auf der Wiese
+  Mi 12.05.2027, 19.00 Uhr (V)
+  Moore als Klimaschützer
+  Fr 14.05.2027, 9.30–11.00 Uhr (K)
+  Waldwichtel
+  Mit Becherlupe und Matschhose am Bach, 1 bis 3 Jahre
+  Sa 22.05.2027, 10.00–13.00 Uhr (E)
+  Käfer und Co.
+  Familienexkursion zu Totholz und Hecken, Rucksackvesper mitbringen
+  Juni
+  Mi 02.06.2027, 10.00–11.30 Uhr (K)
+  Kinderwagen-Runde
+  Fr 11.06.2027, 9.30–11.00 Uhr (K)
+  Waldwichtel
+  Sa 19.06.2027, 21.30 Uhr (E)
+  Fledermausnacht
+  Kosten: Kinder frei, Erwachsene 4 Euro. Bei Sturm entfallen die Termine draußen.
+  Tipps aus der Nachbarschaft
+  Diese Termine organisieren unsere Nachbarn selbst:
+  Sa 08.05.2027, 15.00–16.30 Uhr
+  Krabbelkäfer auf dem Hof
+  Hühner füttern und im Stroh spielen, für Kinder bis 3 Jahre
+  Hof Distelkamp, Anmeldung bei Familie Distelkamp
+  So 13.06.2027, 11.00 Uhr
+  Imkerfest, Imkerverein Erlenbruch
+  Naturzentrum Erlenbruch
+  Moorweg 1, 00091 Erlenbruch
+  geöffnet Di bis So 10–17 Uhr
+  Impressum
+  Datenschutz

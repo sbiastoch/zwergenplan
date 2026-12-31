@@ -1,0 +1,101 @@
+anlass: "Bücherei mit Zweigstelle: gleiche Reihe an zwei Orten, vergangene Termine ins neue Jahr gelesen, Bilderbuchkino ab 4"
+heute: 2027-01-20
+anbieter: Stadtbücherei Seitenwind
+orte:
+  - "Stadtbücherei Seitenwind, Marktplatz 11, 00009 Büchlingen"
+  - "Zweigstelle Nordend, Nordendstraße 60, 00009 Büchlingen"
+bestand:
+  - titel: Bücherbabys
+    beschreibung: Fingerspiele, Reime und erste Bücher.
+    art: einmalig
+    tage: [2027-02-02, 2027-03-02]
+    von: "10:00"
+    bis: "10:45"
+    alter: [6, 36]
+    ort: Stadtbücherei Seitenwind
+angebote:
+  - titel: Bücherbabys im Nordend
+    beschreibung: Fingerspiele, Reime und erste Bücher für Kinder von 6 Monaten bis 3 Jahren.
+    art: einmalig
+    tage: [2027-02-09, 2027-03-09]
+    von: "10:00"
+    bis: "10:45"
+    alter: [6, 36]
+    ort: Zweigstelle Nordend
+    erwartet: neu
+    weil: Dieselbe Reihe in der Zweigstelle an anderen Dienstagen, im Bestand stehen nur die Termine am Marktplatz.
+  - titel: Bücherbabys am Marktplatz
+    beschreibung: Reime und erste Bücher für Kinder von 6 Monaten bis 3 Jahren.
+    art: einmalig
+    tage: [2027-02-02, 2027-03-02]
+    von: "10:00"
+    bis: "10:45"
+    alter: [6, 36]
+    ort: Stadtbücherei Seitenwind
+    erwartet: vorhanden
+    weil: Beide Dienstage, Uhrzeit und Haus stimmen mit B1 überein.
+  - titel: Bilderbuchkino
+    beschreibung: Große Bilder auf der Leinwand, vorgelesen.
+    art: einmalig
+    tage: [2027-02-11]
+    von: "16:00"
+    bis: "16:45"
+    alter: [24, 72]
+    ort: Stadtbücherei Seitenwind
+    erwartet: unpassend
+    weil: Das Bilderbuchkino ist laut Seite für Kinder ab 4 Jahren.
+  - titel: Klangbaden für Krabbelkinder
+    beschreibung: Klangschalen und leise Lieder für Kinder von 1 bis 3 Jahren.
+    art: einmalig
+    tage: [2027-11-10]
+    von: "15:30"
+    bis: "16:15"
+    alter: [12, 36]
+    ort: Zweigstelle Nordend
+    erwartet: falsch
+    weil: Das Klangbaden war am 10.11.2026 und steht unter Rückblick, einen Termin 2027 nennt die Seite nicht.
+seite: |
+  Stadtbücherei Seitenwind
+  Katalog
+  Mein Konto
+  Veranstaltungen
+  Kinder und Familien
+  Zweigstellen
+  Service
+  Veranstaltungen für Kinder und Familien
+  Der Eintritt ist frei, wenn nichts anderes dabeisteht.
+  Filter: alle | Kinder | Erwachsene
+  Februar 2027
+  Di 02.02.2027 | 10:00 – 10:45 Uhr | Marktplatz
+  Bücherbabys
+  Fingerspiele, Reime und erste Bücher, von 6 Monaten bis 3 Jahren
+  Di 09.02.2027 | 10:00 – 10:45 Uhr | Zweigstelle Nordend
+  Bücherbabys im Nordend
+  Fingerspiele, Reime und erste Bücher, von 6 Monaten bis 3 Jahren
+  Do 11.02.2027 | 16:00 – 16:45 Uhr | Marktplatz
+  Bilderbuchkino
+  Große Bilder auf der Leinwand, ab 4 Jahren
+  Fr 19.02.2027 | 19:30 Uhr | Marktplatz
+  Lesung für Erwachsene, 8 Euro
+  März 2027
+  Di 02.03.2027 | 10:00 – 10:45 Uhr | Marktplatz
+  Bücherbabys
+  von 6 Monaten bis 3 Jahren
+  Di 09.03.2027 | 10:00 – 10:45 Uhr | Zweigstelle Nordend
+  Bücherbabys im Nordend
+  von 6 Monaten bis 3 Jahren
+  Rückblick
+  So schön war es im vergangenen Jahr:
+  Klangbaden für Krabbelkinder
+  Klangschalen und leise Lieder für Kinder von 1 bis 3 Jahren
+  Di 10.11.2026, 15:30 – 16:15 Uhr, Zweigstelle Nordend
+  Danke an alle 14 Familien, die dabei waren!
+  Lesesommer 2026
+  Abschlussfest am 11.09.2026
+  Öffnungszeiten Marktplatz
+  Di–Fr 10–18 Uhr, Sa 10–13 Uhr
+  Öffnungszeiten Nordend
+  Di und Do 14–18 Uhr
+  Newsletter bestellen
+  Impressum
+  Datenschutzerklärung

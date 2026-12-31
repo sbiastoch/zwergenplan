@@ -116,7 +116,8 @@ export const DISCOVER_BRAKES: Brakes = { maxCalls: 1500, maxTokens: 150_000_000 
 /**
  * Standard der Pflege (Plan 0049, E5), je Lauf: jeder Kandidat jedes Anbieters bekommt einen Ertragsbeweis (Plan 0097,
  * E2, E4). Hochgerechnet aus dem Lauf vom 2026-12-30 (137 Aufrufe für 44 von 67 Anbietern) und verdoppelt (ADR 0033,
- * Punkt 7).
+ * Punkt 7). Die Aufrufe von Aufnahme-Richter und zweiter Instanz zählen mit, stecken aber nicht in der Hochrechnung;
+ * greift die Bremse, kommt der Rest in der Woche darauf (ADR 0062).
  */
 export const PFLEGE_BRAKES: Brakes = { maxCalls: 600, maxTokens: 30_000_000 };
 /**
@@ -139,6 +140,13 @@ export const DISCOVER_BUDGET_MIN = 240;
  */
 export const JUDGE_BRAKES: Brakes = { maxCalls: 60, maxTokens: 6_000_000 };
 
+/**
+ * Grenzen des Aufnahme-Richters und der zweiten Instanz je Nacht (Plan 0098). Eine angehängte Seite braucht meist je einen
+ * Aufruf; was nicht drankommt, wartet eine Nacht und erscheint so lange nicht
+ */
+export const ADMISSION_BRAKES: Brakes = { maxCalls: 60, maxTokens: 6_000_000 };
+export const APPEAL_BRAKES: Brakes = { maxCalls: 40, maxTokens: 6_000_000 };
+
 /** Grenze einer Güteprüfung (Plan 0075, E1): eine Messung braucht bis zu 320 Aufrufe, Opus */
 export const QUALITY_BRAKES: Brakes = { maxCalls: 600, maxTokens: 15_000_000 };
 
@@ -149,6 +157,9 @@ export const QUALITY_BRAKES: Brakes = { maxCalls: 600, maxTokens: 15_000_000 };
  * die Frist hinaus bricht ab. So bleibt vor Build, Gates, Commit und Push dieselbe Zeit wie ohne Richter.
  */
 export const JUDGE_BUDGET_MIN = 20;
+
+/** So viele Minuten von `JUDGE_BUDGET_MIN` bleiben dem ID-Gate; der Aufnahme-Richter läuft davor */
+export const GATE_RESERVE_MIN = 8;
 
 /** Bremsen aus der Umgebung (`MAX_CALLS`, `MAX_TOKENS`); leer = Standard, ungültig = Fehler (keine stille Grenze). */
 export function parseBrakes(
@@ -187,24 +198,29 @@ function hitOf(calls: readonly CallRecord[], brakes: Brakes): BrakeKind | undefi
   return weighted >= brakes.maxTokens ? "tokens" : undefined;
 }
 
-/**
- * Erreichte Bremse nach den bisherigen Aufrufen, sonst `undefined`. `MAX_TOKENS` zählt Opus-gleichwertige Tokens.
- * Aufrufe des Richters (`step: "judge"`) zählen nicht mit; für sie gilt `judgeBrakeHit`.
- */
+type Step = CallRecord["step"];
+/** Schritte mit eigener Grenze */
+const LIMITED: ReadonlySet<Step> = new Set(["judge", "admission", "appeal"]);
+
+/** Erreichte Bremse nach den bisherigen Aufrufen, ohne die Richter. `MAX_TOKENS` zählt Opus-gleichwertige Tokens. */
 export function brakeHit(calls: readonly CallRecord[], brakes: Brakes): BrakeKind | undefined {
   return hitOf(
-    calls.filter((c) => c.step !== "judge"),
+    calls.filter((c) => !LIMITED.has(c.step)),
     brakes,
   );
 }
 
-/** Erreichte Grenze des Richters (`JUDGE_BRAKES`): nur die Aufrufe mit `step: "judge"`, gewichtet wie `brakeHit`. */
-export function judgeBrakeHit(calls: readonly CallRecord[], brakes: Brakes = JUDGE_BRAKES): BrakeKind | undefined {
-  return hitOf(
-    calls.filter((c) => c.step === "judge"),
+/** Erreichte Grenze eines Richters: nur die Aufrufe seines Schritts, gewichtet wie `brakeHit` */
+export const stepBrakeHit = (step: Step, calls: readonly CallRecord[], brakes: Brakes): BrakeKind | undefined =>
+  hitOf(
+    calls.filter((c) => c.step === step),
     brakes,
   );
-}
+export const judgeBrakeHit = (calls: readonly CallRecord[], brakes: Brakes = JUDGE_BRAKES): BrakeKind | undefined =>
+  stepBrakeHit("judge", calls, brakes);
+
+/** Erreichte Bremse über alle Aufrufe, auch die der Richter (Pflege) */
+export const totalBrakeHit = hitOf;
 
 export const COST_CSV_HEADER =
   "datum,lauf,region,aufrufe,tokens_ein,tokens_aus,usd_schaetzung,abbruch,neue_anbieter,geaenderte_anbieter";

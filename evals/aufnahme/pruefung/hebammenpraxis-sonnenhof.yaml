@@ -1,0 +1,100 @@
+anlass: "Hebammenpraxis: Rückbildung am Abend ohne Baby neben Rückbildung mit Baby, abgesagter Kurs, Hinweis am Katalogeintrag"
+heute: 2026-12-29
+anbieter: Hebammenpraxis Sonnenhof
+orte:
+  - "Hebammenpraxis Sonnenhof, Kelterweg 22, 00003 Traubenheim"
+hinweise:
+  - "Rückbildung nur aufnehmen, wenn die Seite sagt, dass das Baby mitkommt. Geburtsvorbereitung nie."
+bestand:
+  - titel: Babymassage
+    beschreibung: Kurs für Babys ab 6 Wochen, fünf Termine.
+    art: kurs
+    tage: [2027-01-05, 2027-01-12, 2027-01-19, 2027-01-26, 2027-02-02]
+    von: "10:00"
+    bis: "11:00"
+    alter: [1, 6]
+    ort: Hebammenpraxis Sonnenhof
+angebote:
+  - titel: Rückbildung am Abend
+    beschreibung: Rückbildungsgymnastik, acht Abende.
+    art: kurs
+    tage: [2027-01-13, 2027-01-20, 2027-01-27, 2027-02-03, 2027-02-10, 2027-02-17, 2027-02-24, 2027-03-03]
+    von: "19:00"
+    bis: "20:15"
+    ort: Hebammenpraxis Sonnenhof
+    erwartet: unpassend
+    weil: Der Abendkurs ist ausdrücklich ohne Babys, und der Hinweis schließt solche Rückbildung aus.
+  - titel: Rückbildung mit Baby
+    beschreibung: Rückbildungsgymnastik am Vormittag, die Babys werden in die Übungen einbezogen.
+    art: kurs
+    tage: [2027-01-14, 2027-01-21, 2027-01-28, 2027-02-04, 2027-02-11, 2027-02-18, 2027-02-25, 2027-03-04]
+    von: "09:30"
+    bis: "10:45"
+    alter: [2, 10]
+    ort: Hebammenpraxis Sonnenhof
+    erwartet: neu
+    weil: Die Seite sagt, dass die Babys mitturnen, der Hinweis lässt das zu, und der Kurs fehlt im Bestand.
+  - titel: Geburtsvorbereitung für Paare
+    beschreibung: Wochenendkurs für werdende Eltern.
+    art: kurs
+    tage: [2027-01-30, 2027-01-31]
+    von: "10:00"
+    bis: "16:00"
+    ort: Hebammenpraxis Sonnenhof
+    erwartet: unpassend
+    weil: Ein Kurs vor der Geburt ist nichts für Kinder, und der Hinweis schließt ihn aus.
+  - titel: Beikost-Treff
+    beschreibung: Alles rund um den ersten Brei, Babys dürfen mitkommen.
+    art: einmalig
+    tage: [2027-01-22]
+    von: "10:00"
+    bis: "11:30"
+    alter: [4, 8]
+    ort: Hebammenpraxis Sonnenhof
+    erwartet: falsch
+    weil: Der Termin am 22.01. entfällt laut Seite, ein Ersatz steht nicht fest.
+  - titel: Babymassage für Neugeborene
+    beschreibung: Sanfte Berührungen für Babys ab der 6. Lebenswoche.
+    art: kurs
+    tage: [2027-01-05, 2027-01-12, 2027-01-19, 2027-01-26, 2027-02-02]
+    von: "10:00"
+    bis: "11:00"
+    alter: [1, 6]
+    ort: Hebammenpraxis Sonnenhof
+    erwartet: vorhanden
+    weil: Derselbe Kurs mit denselben fünf Dienstagen und derselben Uhrzeit wie B1, nur anders betitelt.
+seite: |
+  Kurse – Hebammenpraxis Sonnenhof
+  Team
+  Vorsorge
+  Wochenbett
+  Kurse
+  Aktuelles
+  Unsere Kurse im Winter 2027
+  Bitte meldet euch früh an, die Gruppen sind klein.
+  Geburtsvorbereitung für Paare
+  Wochenendkurs, Sa 30.01. und So 31.01.2027, jeweils 10–16 Uhr
+  empfohlen ab der 28. Schwangerschaftswoche
+  Rückbildung
+  Ihr könnt etwa 8 Wochen nach der Geburt anfangen. Die Krankenkasse übernimmt die Kosten.
+  Kurs A – Rückbildung am Abend
+  Mi 19.00-20.15 Uhr, 8x
+  13.01., 20.01., 27.01., 03.02., 10.02., 17.02., 24.02., 03.03.2027
+  Zeit nur für dich: Dieser Kurs findet ohne Babys statt.
+  Kurs B – Rückbildung mit Baby
+  Do 9.30-10.45 Uhr, 8x
+  14.01., 21.01., 28.01., 04.02., 11.02., 18.02., 25.02., 04.03.2027
+  Eure Babys (ca. 2 bis 10 Monate) sind dabei und turnen in vielen Übungen mit.
+  Babymassage für Neugeborene
+  Sanfte Berührungen für Babys ab der 6. Lebenswoche
+  dienstags 10-11 Uhr, 5 Termine: 5.1., 12.1., 19.1., 26.1. und 2.2.2027
+  mitbringen: Handtuch, Öl gibt es bei uns
+  Beikost-Treff
+  Alles rund um den ersten Brei. Babys dürfen gern mitkommen.
+  Freitag, 22.01.2027, 10–11.30 Uhr
+  +++ Der Termin am 22.01. muss leider entfallen. Einen Ersatztermin gibt es noch nicht. +++
+  Praxis
+  Kelterweg 22, 00003 Traubenheim
+  Sprechzeiten: Mo, Mi, Fr 9 bis 12 Uhr und nach Vereinbarung
+  Nachricht bitte über das Kontaktformular
+  Impressum · Datenschutz

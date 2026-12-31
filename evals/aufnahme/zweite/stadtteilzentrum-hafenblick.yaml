@@ -1,0 +1,83 @@
+anlass: "Stadtteilzentrum mit eigenen Angeboten, Kooperationen und Untermietern auf einer Seite; Treff nur mit Monatsrhythmus"
+heute: 2027-02-22
+anbieter: Stadtteilzentrum Hafenblick
+orte:
+  - "Stadtteilzentrum Hafenblick, Kaistraße 88, 00024 Süderhafen"
+angebote:
+  - titel: Eltern-Kind-Frühstück
+    beschreibung: Gemeinsam frühstücken und spielen, für Familien mit Kindern bis 3 Jahre.
+    art: regelmaessig
+    woechentlich: [2027-02-26, 2027-03-19]
+    von: "09:30"
+    bis: "11:00"
+    alter: [0, 36]
+    ort: Stadtteilzentrum Hafenblick
+    gezeigt: true
+    erste: {urteil: fremd, grund: "Das Frühstück macht der Verein Familienlotsen."}
+    erwartet: neu
+    weil: Veranstalter ist das Stadtteilzentrum, die Familienlotsen wirken nur mit.
+  - titel: Yoga mit Baby
+    beschreibung: Sanfte Übungen für Mütter mit Babys ab 8 Wochen.
+    art: kurs
+    woechentlich: [2027-03-02, 2027-03-23]
+    von: "10:30"
+    bis: "11:45"
+    alter: [2, 12]
+    ort: Stadtteilzentrum Hafenblick
+    gezeigt: true
+    erste: {urteil: fremd, grund: "Der Kurs steht unter den Vermietungen."}
+    erwartet: fremd
+    weil: Den Kurs bietet das Studio Mondtal als Mieter auf eigene Rechnung an.
+  - titel: Krabbeltreff Kleine Anker
+    beschreibung: Offener Treff für Kinder von 0 bis 2 Jahren mit ihren Eltern.
+    art: regelmaessig
+    tage: [2027-03-01, 2027-03-15, 2027-04-05, 2027-04-19]
+    von: "15:00"
+    bis: "16:30"
+    alter: [0, 24]
+    ort: Stadtteilzentrum Hafenblick
+    erste: {urteil: unklar, grund: "Die Seite nennt keine einzelnen Daten."}
+    erwartet: neu
+    weil: Der Treff ist am 1. und 3. Montag im Monat um 15 Uhr, genau das sind die vier Tage.
+seite: |
+  Stadtteilzentrum Hafenblick
+  Ein Haus für alle in Süderhafen
+  Programm
+  Vermietung
+  Ehrenamt
+  Über uns
+  Programm Frühjahr 2027
+  Kinder und Familie
+  Krabbeltreff Kleine Anker
+  Offener Treff für Kinder von 0 bis 2 Jahren mit ihren Eltern
+  jeden 1. und 3. Montag im Monat, 15.00 bis 16.30 Uhr
+  Spielzimmer im 1. Stock, mit Aufzug
+  Wir sind auch in den Schulferien da.
+  Eltern-Kind-Frühstück
+  Gemeinsam frühstücken und spielen, für Familien mit Kindern bis 3 Jahre
+  jeden Freitag, 9.30 bis 11.00 Uhr, am Karfreitag nicht
+  Ein Angebot des Stadtteilzentrums mit Unterstützung der Familienlotsen Süderhafen e. V.
+  Kosten: 2 Euro pro Familie
+  Anmeldung am Empfang
+  Trommeln für Schulkinder
+  Mittwoch, 16.00 bis 17.00 Uhr
+  Ältere und Junggebliebene
+  Skatrunde, Dienstag ab 14 Uhr
+  Smartphone-Sprechstunde, Donnerstag 10 bis 12 Uhr
+  Kultur
+  Akkordeonabend am Samstag, 20.03.2027, 19 Uhr
+  Fremdveranstaltungen in unseren Räumen
+  Für diese Angebote sind allein die Mieter verantwortlich. Bitte wenden Sie sich direkt an sie.
+  Yoga mit Baby
+  Sanfte Übungen für Mütter mit Babys ab 8 Wochen
+  Dienstag, 10.30 bis 11.45 Uhr, 02.03. bis 23.03.2027
+  Studio Mondtal, Anmeldung und Bezahlung nur beim Studio
+  Line Dance, Donnerstag, 19.00 Uhr
+  Tanzfreunde Süderhafen
+  Café im Erdgeschoss
+  Mo bis Fr 9 bis 17 Uhr, Mittagstisch ab 12 Uhr
+  Kaistraße 88, 00024 Süderhafen
+  Bus 12, Haltestelle Alter Speicher
+  Impressum
+  Datenschutz
+  Hausordnung

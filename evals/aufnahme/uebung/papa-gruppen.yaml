@@ -1,0 +1,23 @@
+anlass: Zwei Gruppen mit fast gleichem Namen, eine davon im Bestand
+heute: 2027-01-11
+anbieter: Haus der Familie Rosengarten
+orte: ["Haus der Familie Rosengarten, Rosenstraße 11, 90409 Nürnberg"]
+bestand:
+  - {titel: Entdecken mit Papa, beschreibung: "Vätergruppe", art: kurs, woechentlich: [2027-01-20, 2027-03-24], von: "16:00", bis: "17:00", alter: [12, 24], ort: Haus der Familie Rosengarten}
+  - {titel: Spielkreis am Montag, beschreibung: "Spielkreis", art: kurs, woechentlich: [2027-01-11, 2027-03-22], von: "09:00", bis: "10:30", alter: [12, 24], ort: Haus der Familie Rosengarten}
+angebote:
+  - {titel: Entdecken mit Mama oder Papa, beschreibung: "Spielideen für Einjährige", art: kurs, woechentlich: [2027-01-15, 2027-03-19], von: "11:00", bis: "12:00", alter: [12, 24], ort: Haus der Familie Rosengarten, erwartet: neu, weil: "freitags für beide Eltern, die Seite grenzt sie von der Vätergruppe ab"}
+  - {titel: Entdecken mit Papa, beschreibung: "Nur für Väter", art: kurs, woechentlich: [2027-01-20, 2027-03-24], von: "16:00", bis: "17:00", alter: [12, 24], ort: Haus der Familie Rosengarten, erwartet: vorhanden, weil: "die Vätergruppe am Mittwoch"}
+  - {titel: Spielkreis, beschreibung: "Spielkreis für Kinder ab 1", art: kurs, woechentlich: [2027-01-11, 2027-03-22], von: "09:30", bis: "11:00", alter: [12, 24], ort: Haus der Familie Rosengarten, erwartet: widerspruch, weil: "derselbe Spielkreis, hier 9.30 statt 9 Uhr"}
+seite: |
+  ## TEXT
+  Haus der Familie Rosengarten / Kursangebote / Eltern und Kinder
+  Entdecken mit Mama oder Papa
+  Freitag, 11.00 - 12.00 Uhr, 15.01. bis 19.03.2027, für Kinder von ca. 1 bis 2 Jahren
+  Du suchst die Gruppe nur für Väter? Die ist mittwochs 16.00 - 17.00 Uhr ab 20.01.
+  Spielkreis
+  Montag, 9.30 - 11.00 Uhr, 11.01. bis 22.03.2027, für Kinder ab 1 Jahr
+  Die Gruppe ist fast voll, bitte rufen Sie uns an.
+  Babysitterkurs
+  Für Jugendliche ab 14, 20.02. 10 - 16 Uhr
+  Rosenstraße 11, 90409 Nürnberg

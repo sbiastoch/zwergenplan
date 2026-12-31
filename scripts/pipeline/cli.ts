@@ -81,8 +81,8 @@
  *                                               (nur mit --dry-run) ersetzt data/providers.yaml (Messung Ziel 1) und
  *                                               ignoriert die Ruhezeiten. Zeitbudget PFLEGE_BUDGET_MIN (240), Bremsen
  *                                               MAX_CALLS (600), MAX_TOKENS (30 Mio.). In Actions: Bericht nach
- *                                               $GITHUB_STEP_SUMMARY, `ampel=` (rot bei jedem vorzeitigen Ende und bei
- *                                               G1 rot), `run_dir=` und `seiten=` (Seiten für katalog-budget) nach
+ *                                               $GITHUB_STEP_SUMMARY, `ampel=` (rot bei Abbruch, bei G1 rot und wenn ein
+ *                                               Anbieter über 21 Tage nicht dran war), `run_dir=` und `seiten=` (Seiten für katalog-budget) nach
  *                                               $GITHUB_OUTPUT; Exit 0 auch bei rot, Exit 1 bei G2. Im Trockenlauf
  *                                               wuerde-anhaengen.json für katalog-budget --nur-messen.
  *   katalog-budget --lauf <runDir> [--basis <sha>] [--nur-messen]
@@ -131,6 +131,9 @@
  *   guete --eichen [--model opus] [--effort medium]
  *                                               denselben Prüfer an den erfundenen Fällen in evals/guete/ messen; ohne
  *                                               bestandene Eichung entscheidet `guete` nichts.
+ *   aufnahme [uebung|pruefung|zweite|zweite-unklar|zweite-gezeigt] [--model opus] [--effort low] [--only a,b]
+ *                                               Aufnahme-Richter und zweite Instanz an erfundenen Seiten messen
+ *                                               (Plan 0098); ohne --only eine Zeile in evals/aufnahme.md.
  *   geocode "Adresse" [--region <id>] [--venue <Name>]
  *                                               Koordinaten, Stadtteil, Stufe (Plan 0050, E5); Region Standard
  *                                               nuernberg, höchstens 4 Anfragen pro Minute (15 s Abstand), gecacht.
@@ -164,6 +167,8 @@ import {
 } from "../../src/domain/regions.ts";
 import { berlinDate, berlinIsoDate, toBerlinIso } from "../../src/domain/time.ts";
 import { withoutGitEnv } from "../lib/git-env.ts";
+import { createAdmission, createAppeal } from "./io/admission.ts";
+import { ADMISSION_SETS, admissionDefault, measureAdmission } from "./io/admission-eval.ts";
 import { browserSession } from "./io/browser.ts";
 import { createDiscoverModel, DISCOVER_CONCURRENCY, fetchAggregatorCandidates, runDiscover } from "./io/discover.ts";
 import {
@@ -240,15 +245,7 @@ import { promptHash } from "./lib/eval-score.ts";
 import { compareHashes, HashesFile, renderFetchMarkdown } from "./lib/fetch.ts";
 import { renderFetchReport } from "./lib/html-extract.ts";
 import { budgetStateMessage } from "./lib/katalog-budget.ts";
-import {
-  AnhaengenFile,
-  berichtetAusCommits,
-  berichteteSeiten,
-  PflegeLauf,
-  pflegeAmpel,
-  pflegeIssue,
-  pflegeStateMessage,
-} from "./lib/pflege.ts";
+import { AnhaengenFile, PflegeLauf, pflegeAmpel, pflegeIssue, pflegeStateMessage } from "./lib/pflege.ts";
 import {
   drawSample,
   Gemessen,
@@ -546,6 +543,7 @@ async function nightly() {
     strongRetry: true,
     // ID-Gate (ADR 0041): Richter mit LLM_MODEL_JUDGE (Standard opus), Hinnehmen aus data/id-hinnehmen.yaml
     judge: createJudge(),
+    admission: { admit: createAdmission(), appeal: createAppeal() },
     accepted: (providerId, heldSince) => acceptanceFor(acceptance, providerId, heldSince, date),
     ...(reread ? { reread } : {}),
     ...(values.rohseiten ? { rawPagesFile: resolve(values.rohseiten) } : {}),
@@ -972,7 +970,7 @@ async function strassen() {
 
 /**
  * Pflege bekannter Anbieter (Plan 0049, E5). Exit 1 nur bei falschen Argumenten, G1 schon vor dem Lauf rot oder G2;
- * Abbruch, Bremse, Zeitbudget und G1 rot an einem Anbieter enden geordnet (Ampel rot).
+ * Abbruch und G1 rot an einem Anbieter enden geordnet (Ampel rot), Bremse und Zeitbudget nach `pflegeAmpel`.
  */
 async function pflegeCmd() {
   const date = today();
@@ -1055,6 +1053,8 @@ async function pflegeCmd() {
         crawlFetch: (scope) => crawlFetcher(scope, { queue, browser }),
         fetchTask: (task) => queue(task.url, () => fetchOutcome(task, browser)),
         extractor: createExtractor({ model }),
+        admit: createAdmission(),
+        appeal: createAppeal(),
       },
     });
     print(
@@ -1067,8 +1067,7 @@ async function pflegeCmd() {
         commitRunState({
           git,
           root: ROOT,
-          // mit den berichteten Seiten fürs Issue (Plan 0049, Nachtrag 6)
-          message: pflegeStateMessage(date, r.append.length, berichteteSeiten(r.rows)),
+          message: pflegeStateMessage(date, r.append.length),
           gate: discoverGates,
         });
       } catch (e) {
@@ -1084,7 +1083,9 @@ async function pflegeCmd() {
     appendFileSync(join(runDir, "report.md"), `\n${crawlDelay}`);
     print(crawlDelay);
     if (summary) appendFileSync(summary, `${r.report}${extra.length > 0 ? `\n${extra.join("")}` : ""}\n${crawlDelay}`);
-    actionsOutput("ampel", red.length > 0 ? "rot" : pflegeAmpel(r.abort));
+    const gepflegt = Object.values(r.states).flatMap((x) => x?.gepflegt ?? []);
+    const ampel = pflegeAmpel({ abort: r.abort, participants, gepflegt, today: date });
+    actionsOutput("ampel", red.length > 0 ? "rot" : ampel);
     // Seiten für katalog-budget: live angehängt, im Trockenlauf würde angehängt (--nur-messen, Arch-Review S2, M2)
     actionsOutput("seiten", String(r.append.length));
   } finally {
@@ -1112,7 +1113,7 @@ function katalogBudgetCmd() {
     },
     restate: (v) => restateVerworfen(join(ROOT, "data"), v),
     gate: discoverGates,
-    stateMessage: (v, dropped) => budgetStateMessage(today(), v, berichtetAusCommits(dropped)),
+    stateMessage: (v) => budgetStateMessage(today(), v),
     nurMessen: values["nur-messen"],
     log: print,
   });
@@ -1250,6 +1251,24 @@ function pflegeZiel1Cmd() {
   if (schreibfehler) fail(`gemessen.json nicht geschrieben: ${schreibfehler}`);
 }
 
+/** Aufnahme-Richter oder zweite Instanz an ihren Fällen messen (Plan 0098, E6 und P4a) */
+async function aufnahmeCmd() {
+  const set = ADMISSION_SETS.find((s) => s === (args[0] ?? "uebung"));
+  const standard = admissionDefault(set ?? "");
+  const effort = EFFORTS.find((e) => e === (values.effort ?? standard.effort));
+  if (!set || !effort) fail(`Aufruf: aufnahme [${ADMISSION_SETS.join("|")}] --model M --effort ${EFFORTS.join("|")}`);
+  const { score, row } = await measureAdmission({
+    set,
+    model: values.model ?? standard.model,
+    effort,
+    date: today(),
+    ...(values.only ? { only: values.only.split(",") } : {}),
+  });
+  for (const note of score.notes) print(`- ${note}`);
+  print(row);
+  if (!values.only) appendFileSync(join(ROOT, "evals/aufnahme.md"), `${row}\n`);
+}
+
 /** Güte messen oder den Prüfer eichen (Plan 0075) */
 async function gueteCmd() {
   const date = today();
@@ -1342,6 +1361,9 @@ switch (command) {
     break;
   case "holidays":
     print(await freeDaysIn(networkOption())(need(args[0], "FROM"), need(args[1], "TO")));
+    break;
+  case "aufnahme":
+    await aufnahmeCmd();
     break;
   case "geocode":
     await geocodeCmd();

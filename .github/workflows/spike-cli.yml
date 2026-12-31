@@ -9,9 +9,9 @@ on:
   workflow_dispatch:
     inputs:
       cli_version:
-        description: "Version von @anthropic-ai/claude-code (lokal geprüft: 2.1.296)"
+        description: "Version von @anthropic-ai/claude-code (lokal geprüft: 2.1.358)"
         required: true
-        default: "2.1.296"
+        default: "2.1.358"
       model:
         description: "Modell"
         required: true

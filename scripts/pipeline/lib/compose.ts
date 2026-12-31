@@ -584,6 +584,8 @@ export function compose(given: readonly ReadAnswer[], reading: Reading, ctx: Com
       ...(schedule ? { schedule, openEnd: undefined } : {}),
       providerId: ctx.providerId,
       via: undefined,
+      // Geändertes braucht ein neues Urteil; ob das alte noch passt, sagt `withCarried` (`lib/verdicts.ts`)
+      ...(answer ? { verdict: undefined } : {}),
       ...linksOf(url, lines, source),
     };
     // `null` heißt: steht nicht mehr da

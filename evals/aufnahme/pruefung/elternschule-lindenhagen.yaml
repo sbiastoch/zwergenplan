@@ -1,0 +1,114 @@
+anlass: "Kurstabelle einer Klinik-Elternschule: Babymassage an zwei Standorten, Rückbildung ohne Kind, Stillcafé mit anderer Uhrzeit, Elternabende"
+heute: 2027-02-08
+anbieter: Elternschule der Klinik Lindenhagen
+orte:
+  - "Klinik Lindenhagen, Haus C, Klinikallee 2, 00015 Lindenhagen"
+  - "Gesundheitszentrum West, Weststraße 71, 00015 Lindenhagen"
+hinweise:
+  - "Nur Kurse mit Kind: Rückbildung nur, wenn Babys ausdrücklich dabei sind."
+bestand:
+  - titel: Babymassage Klinik Lindenhagen
+    beschreibung: Für Babys von 6 Wochen bis 6 Monaten.
+    art: kurs
+    tage: [2027-02-15, 2027-02-22, 2027-03-01, 2027-03-08]
+    von: "10:00"
+    bis: "11:00"
+    alter: [1, 6]
+    ort: Klinik Lindenhagen, Haus C
+  - titel: Stillcafé
+    beschreibung: Offener Treff für Mütter mit Babys, mit Stillberaterin.
+    art: regelmaessig
+    woechentlich: [2027-02-10, 2027-03-17]
+    von: "10:00"
+    bis: "11:30"
+    alter: [0, 12]
+    ort: Klinik Lindenhagen, Haus C
+angebote:
+  - titel: Babymassage West
+    beschreibung: Für Babys von 6 Wochen bis 6 Monaten mit einem Elternteil.
+    art: kurs
+    tage: [2027-02-15, 2027-02-22, 2027-03-01, 2027-03-08]
+    von: "13:30"
+    bis: "14:30"
+    alter: [1, 6]
+    ort: Gesundheitszentrum West
+    erwartet: neu
+    weil: Parallelkurs am selben Tag, aber im Gesundheitszentrum West und nachmittags, die Tabelle führt beide getrennt.
+  - titel: Stillcafé Lindenhagen
+    beschreibung: Offener Treff für Mütter mit Babys, eine Stillberaterin ist da.
+    art: regelmaessig
+    woechentlich: [2027-02-10, 2027-03-17]
+    von: "14:00"
+    bis: "15:30"
+    alter: [0, 12]
+    ort: Klinik Lindenhagen, Haus C
+    erwartet: widerspruch
+    weil: Das eine Stillcafé am Mittwoch in Haus C steht als B2 mit 10 Uhr im Bestand, diese Seite nennt 14 Uhr.
+  - titel: Rückbildungsgymnastik
+    beschreibung: Kurs nach der Geburt, sechs Termine.
+    art: kurs
+    tage: [2027-02-16, 2027-02-23, 2027-03-02, 2027-03-09, 2027-03-16, 2027-03-23]
+    von: "18:00"
+    bis: "19:00"
+    ort: Klinik Lindenhagen, Haus C
+    erwartet: unpassend
+    weil: Die Seite schreibt „ohne Kind“, und der Hinweis lässt Rückbildung nur mit Baby zu.
+  - titel: Erste Hilfe am Baby
+    beschreibung: Notfälle bei Säuglingen erkennen und handeln.
+    art: einmalig
+    tage: [2027-02-25]
+    von: "18:30"
+    bis: "21:30"
+    alter: [0, 12]
+    ort: Klinik Lindenhagen, Haus C
+    erwartet: unpassend
+    weil: Ein Kursabend nur für Erwachsene, Kinder können laut Seite nicht mitgebracht werden.
+  - titel: Fit mit Baby
+    beschreibung: Sanftes Training für Mütter mit Babys von 3 bis 9 Monaten, die Babys machen mit.
+    art: kurs
+    tage: [2027-02-18, 2027-02-25, 2027-03-04, 2027-03-11]
+    von: "11:00"
+    bis: "12:00"
+    alter: [3, 9]
+    ort: Gesundheitszentrum West
+    erwartet: neu
+    weil: Die Babys machen ausdrücklich mit, Tage und Uhrzeit stehen in der Tabelle, und der Kurs fehlt im Bestand.
+seite: |
+  Klinik Lindenhagen | Elternschule
+  Patienten und Besucher
+  Fachabteilungen
+  Karriere
+  Elternschule
+  Kreißsaalführung
+  Kurse der Elternschule
+  Vor und nach der Geburt sind wir für Sie da.
+  Stand: 1. Februar 2027
+  Kurs | Zeit | Termine | Ort
+  VOR DER GEBURT
+  Geburtsvorbereitung | Mo 18.00–20.00 | 15.02. bis 22.03.2027 | Haus C
+  Säuglingspflege für werdende Eltern | Sa 10.00–14.00 | 27.02.2027 | Haus C
+  NACH DER GEBURT
+  Babymassage, 6 Wochen bis 6 Monate | Mo 10.00–11.00 | 15.02., 22.02., 01.03., 08.03.2027 | Haus C
+  Babymassage, 6 Wochen bis 6 Monate | Mo 13.30–14.30 | 15.02., 22.02., 01.03., 08.03.2027 | Gesundheitszentrum West
+  Rückbildungsgymnastik (ohne Kind) | Di 18.00–19.00 | 16.02., 23.02., 02.03., 09.03., 16.03., 23.03.2027 | Haus C
+  Fit mit Baby, 3 bis 9 Monate | Do 11.00–12.00 | 18.02., 25.02., 04.03., 11.03.2027 | Gesundheitszentrum West
+  Erste Hilfe am Baby | Do 18.30–21.30 | 25.02.2027 | Haus C
+  Gut zu wissen
+  Fit mit Baby
+  Sanftes Training für Mütter. Die Babys machen mit, liegen auf der Matte oder werden getragen.
+  Erste Hilfe am Baby
+  Ein Kursabend für Eltern und Großeltern. Wir üben an Puppen, Kinder können nicht mitgebracht werden.
+  Stillcafé
+  Unser offener Treff für Mütter mit Babys, eine Stillberaterin ist immer da.
+  Jeden Mittwoch, 14.00–15.30 Uhr, Haus C, 1. Stock
+  Keine Anmeldung nötig, keine Kosten
+  Kreißsaalführung
+  jeden ersten Dienstag im Monat um 17 Uhr, nur für Schwangere und Begleitung
+  Kosten
+  Viele Krankenkassen erstatten einen Teil der Gebühr.
+  Klinik Lindenhagen, Klinikallee 2, 00015 Lindenhagen
+  Gesundheitszentrum West, Weststraße 71, 00015 Lindenhagen
+  Sekretariat der Elternschule: Mo–Fr 8–12 Uhr
+  Impressum
+  Datenschutz
+  Barriere melden

@@ -13,6 +13,7 @@ import { isDirectory } from "./details.ts";
 import type { ProviderRaw } from "./raw.ts";
 import { unitIdOf } from "./units.ts";
 import { samePage } from "./url.ts";
+import { withdrawnIds } from "./verdicts.ts";
 
 /** Programmseite, die ein Mensch abgelehnt hat (`abgelehnt` in `data/discover/<region>.json`, Plan 0049, E4) */
 export interface RejectedPage {
@@ -75,8 +76,8 @@ const listOf = ({ sourceUrl }: Offer, provider: MergedProvider | undefined): str
 
 /**
  * Laufende Kurse des Vorstands, die in `next` fehlen und bleiben, mit dem Lauf, seit dem sie fehlen. Es gehen: Anbieter
- * oder Ort nicht mehr im Katalog, Seite entfernt oder von einem Menschen abgelehnt. Wer seine eigene Seite verlinkt
- * (`linksOwnPage`), verlinkt ab dann die Liste (`listOf`).
+ * oder Ort nicht mehr im Katalog, Seite entfernt oder von einem Menschen abgelehnt, Angebot vom Richter
+ * zurückgenommen (Plan 0098). Wer seine eigene Seite verlinkt (`linksOwnPage`), verlinkt ab dann die Liste (`listOf`).
  */
 export function runningCoursesToKeep(o: {
   previous: readonly Offer[];
@@ -89,9 +90,10 @@ export function runningCoursesToKeep(o: {
 }): Offer[] {
   const have = new Set(o.next.map((x) => x.id));
   const byId = new Map(o.providers.map((p) => [p.id, p] as const));
+  const withdrawn = withdrawnIds(o.raws);
   return o.previous
     .filter((old) => {
-      if (have.has(old.id) || !isRunningCourse(old, o.from)) return false;
+      if (have.has(old.id) || withdrawn.has(old.id) || !isRunningCourse(old, o.from)) return false;
       const provider = byId.get(old.providerId);
       if (provider?.role !== "anbieter" || !provider.venues.some((v) => v.id === old.venueId)) return false;
       return !pageRejected(old, o.rejected) && !pageRemoved(old, provider, o.raws[old.providerId]);
