@@ -208,7 +208,16 @@ export function DetailContent({
             </div>
             <div className="label">
               <span className="cap">Kosten</span>
-              <b>{costLabel(offer)}</b>
+              <b>
+                {costLabel(offer)}
+                {offer.membershipFee && <span aria-hidden="true">*</span>}
+              </b>
+              {offer.membershipFee && (
+                <span>
+                  <span aria-hidden="true">* </span>
+                  Mitgliedsbeitrag des Vereins, kein eigener Kurspreis
+                </span>
+              )}
             </div>
             <div className="label full">
               <span className="cap">Anmeldung</span>

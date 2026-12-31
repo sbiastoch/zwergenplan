@@ -6,7 +6,7 @@
  */
 import { createHash } from "node:crypto";
 import { REGIONS } from "../../../src/domain/regions.ts";
-import { addDays, berlinIsoDate, formatGermanDate } from "../../../src/domain/time.ts";
+import { addDays, berlinIsoDate, daysBetween, formatGermanDate } from "../../../src/domain/time.ts";
 import type { DiscoverState } from "./discover-state.ts";
 import { shownEvents } from "./kept.ts";
 import { placesIn } from "./moves.ts";
@@ -63,6 +63,9 @@ export function measurementOf(value: string | undefined): Measurement {
 /** `leer` wird so lange gemeldet, wie das späteste `emptySince` höchstens so viele Tage zurückliegt (Ziel 3) */
 const EMPTY_REPORT_DAYS = 14;
 
+/** `ids` wird erst gemeldet, wenn der Richter länger als so viele Nächte nicht dazu kam (ADR 0066) */
+const HELD_NIGHTS = 3;
+
 /** Seit mindestens einem Kalendertag (Europe/Berlin) vor `today`, also mindestens die zweite Nacht */
 const sinceYesterday = (instant: string | undefined, today: string) =>
   instant !== undefined && berlinIsoDate(instant) <= addDays(today, -1);
@@ -97,18 +100,17 @@ function unitFindings(providerId: string, page: string, u: UnitState, today: str
       page,
       reason: `${u.lost.events.length} nicht mehr behalten (${u.lost.reason}): ${u.lost.events.map((x) => x.title).join(", ")}`,
     });
-  if (u.held) out.push({ subject: providerId, kind: "ids", page, reason: heldReason(u.held), since: u.held.since });
+  // Eine Nacht ohne Richter holt die nächste nach; gemeldet wird erst, was so nicht mehr aufgeht
+  const heldSince = u.held && (u.held.first ?? u.held.since);
+  if (u.held && heldSince && daysBetween(berlinIsoDate(heldSince), today) > HELD_NIGHTS)
+    out.push({ subject: providerId, kind: "ids", page, reason: heldReason(u.held), since: heldSince });
   return out;
 }
 
 /** Grund eines vom ID-Gate gehaltenen Ergebnisses (ADR 0041, Punkt 6): Zahl und IDs der Verluste, Art des Haltens */
 function heldReason(held: NonNullable<UnitState["held"]>): string {
   const n = held.lost.length;
-  const why =
-    held.reason === "unklar"
-      ? "Urteil unklar, Einheit gehalten"
-      : "Richter nicht gelaufen (Grenze), nächste Nacht erneut";
-  return `${n} ${n === 1 ? "ID" : "IDs"}: ${why} (${held.lost.join(", ")})`;
+  return `${n} ${n === 1 ? "ID" : "IDs"}: Richter nicht gelaufen (Grenze), nächste Nacht erneut (${held.lost.join(", ")})`;
 }
 
 function beilageFindings(providerId: string, raw: ProviderRaw, today: string): WatchFinding[] {
@@ -298,9 +300,9 @@ function line(f: WatchFinding): string {
   return `${head}${page} · \`${clean(f.reason, room)}\`${tail}`;
 }
 
-/** Was bei `ids` zu tun ist (ADR 0041, Punkt 7; Skill babyevents-nuernberg, „Wächter: IDs gehalten“) */
+/** Was `ids` heißt (ADR 0066; Skill babyevents-nuernberg, „Wächter: IDs gehalten“) */
 const IDS_HINT =
-  "Zu `ids` (ID-Gate, ADR 0041): hinnehmen: Eintrag in data/id-hinnehmen.yaml (Anbieter, Grund, Datum); oder Zuordnung verbessern. Bis dahin zeigt die Einheit ihren alten Stand.";
+  "Zu `ids` (ID-Gate, ADR 0066): Der Richter kam seit mehreren Nächten nicht dazu, zu urteilen. Bis dahin zeigt die Seite ihren alten Stand; der Lauf versucht es jede Nacht wieder, einzutragen ist nichts.";
 
 /**
  * Text des Wächter-Issues (E10) als Liste; leer ohne Befunde. Letzte Zeile ein Marker mit den Paaren `schlüssel:art`,

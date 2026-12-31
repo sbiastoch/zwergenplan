@@ -85,8 +85,20 @@ export function courseCount(offer: Pick<Offer, "sessions" | "endMayShift">, many
   return mayDrop(offer) && !offer.endMayShift ? `bis zu ${count}` : count;
 }
 
-export function costLabel(offer: SiteOffer): string {
+export function costLabel(offer: Pick<Offer, "cost" | "price">): string {
   return offer.cost === "kostenlos" ? "Kostenlos" : (offer.price ?? "Kostenpflichtig");
+}
+
+/**
+ * Kosten mit ausgeschriebenem Kennzeichen, wo keine Fußnote Platz hat (Plan 0100, N7). `cut` kürzt nur den Preis und
+ * erfährt, wie viele Zeichen das Kennzeichen braucht.
+ */
+export function costText(
+  offer: Pick<Offer, "cost" | "price" | "membershipFee">,
+  cut: (price: string, reserved: number) => string = (price) => price,
+): string {
+  const mark = offer.membershipFee ? " (Mitgliedsbeitrag)" : "";
+  return `${cut(costLabel(offer), mark.length)}${mark}`;
 }
 
 export function registrationLabel(offer: SiteOffer): string {

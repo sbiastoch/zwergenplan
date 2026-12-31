@@ -5,13 +5,14 @@
  *
  * Verlust: eine ID mit künftigem Termin im Vorstand, die im Build mit allen neuen Ergebnissen (a) fehlt, im Build mit
  * dem alten Stand der gated Einheiten (b) aber vorkommt. Da sich (a) und (b) nur in den gated Einheiten unterscheiden,
- * verursacht immer eine von ihnen den Verlust. Gerichtet wird die Einheit, aus der das Angebot in (b) stammt; liegt
- * der Ursprung in einer Einheit, die nicht gated ist (über `mergeParts` vereinigt), kann der Richter dort nicht urteilen,
- * und der Verlust hängt an der ersten gated Einheit des Anbieters (`crossUnit`, gehalten).
+ * verursacht immer eine von ihnen den Verlust. Gerichtet wird die Einheit, aus der das Angebot in (b) stammt; ist sie
+ * nicht gated (über `mergeParts` vereinigt), gibt es dort heute nichts zu urteilen, und das Angebot wird strittig
+ * (`crossUnit`, ADR 0066).
  */
 import type { MergedAnbieter } from "../../../src/domain/found-venues.ts";
 import type { Offer, OffersFile } from "../../../src/domain/schema.ts";
 import { berlinIsoDate, fromBerlinLocal } from "../../../src/domain/time.ts";
+import type { Disputed } from "./disputed.ts";
 import type { Decision, FreshEvent, JudgeInput, LostOffer } from "./judge.ts";
 import { expansionWindow, type ProviderRaw, type RawEvent, type UnitState } from "./raw.ts";
 import { isGated, isReread, mergeUnitStates } from "./refresh.ts";
@@ -65,7 +66,7 @@ export interface UnitLoss {
   unit: string;
   /** verlorene Angebote aus dem Vorstand, nach ID */
   lost: Offer[];
-  /** Ursprung in einer Einheit, die nicht gated ist: kein Urteil möglich, die Einheit wird gehalten */
+  /** Ihr Ursprung ist nicht gated: heute kein Urteil möglich, die Angebote werden strittig */
   crossUnit?: true;
 }
 
@@ -92,15 +93,10 @@ export function unitLosses(o: {
     const units = o.gated.get(offer.providerId);
     // ohne Ursprung (Altbestand) oder ohne gated Einheit beim Anbieter kein Verlust, für den das Gate zuständig ist
     if (origin === undefined || units === undefined) continue;
-    const cross = !units.has(origin);
-    const unit = cross ? [...units].sort()[0] : origin;
-    if (unit === undefined) continue;
-    // eine Gruppe je Einheit: Mit einem Verlust über eine andere Einheit wird sie ohnehin gehalten, ein Urteil über
-    // ihre eigenen Verluste änderte nichts; zwei Gruppen ergäben zwei Einträge und ein Urteil über den alten Stand
-    const key = `${offer.providerId}\u0000${unit}`;
-    const g: UnitLoss = groups.get(key) ?? { providerId: offer.providerId, unit, lost: [] };
+    const key = `${offer.providerId}\u0000${origin}`;
+    const crossUnit = units.has(origin) ? {} : { crossUnit: true as const };
+    const g: UnitLoss = groups.get(key) ?? { providerId: offer.providerId, unit: origin, lost: [], ...crossUnit };
     g.lost.push(offer);
-    if (cross) g.crossUnit = true;
     groups.set(key, g);
   }
   return [...groups.values()].sort((x, y) => x.providerId.localeCompare(y.providerId) || x.unit.localeCompare(y.unit));
@@ -164,6 +160,9 @@ export function expiredOf(
  * Eingabe des Richters für eine Einheit. `taken`: Das Event hat im Build (a) schon eine alte ID behalten (gleicher
  * Anbieter, ähnlicher Titel, gemeinsamer Beginn mit einem Angebot, dessen ID im Vorstand steht und nicht verloren ist);
  * es ist kein zulässiges Ziel für `gleich` (Review N2-2, M2).
+ *
+ * Mit `dispute` geht es um strittige Angebote (ADR 0066): Was erst seit dem Streit dasteht, darf seine ID an das ältere
+ * verlieren. Vergeben ist nur, was es davor schon gab; bei Einzelterminen zählt das je Termin.
  */
 export function judgeInputOf(o: {
   excerpt: MergedAnbieter;
@@ -173,21 +172,25 @@ export function judgeInputOf(o: {
   layout: InputLayout;
   lost: readonly Offer[];
   events: readonly RawEvent[];
-  a: OffersFile;
+  /** Angebote des Builds, die ein Event trägt; ein strittiges trägt keins */
+  carried: readonly Offer[];
   previous: OffersFile | undefined;
   window: { from: string; to: string; freeDays: ExpandWindow["freeDays"] };
+  dispute?: Beginning;
 }): JudgeInput {
   const lostIds = new Set(o.lost.map((x) => x.id));
   const kept = new Set((o.previous?.offers ?? []).map((x) => x.id).filter((id) => !lostIds.has(id)));
+  const { dispute } = o;
+  const isKeeper = (x: Offer) => (dispute === undefined ? kept.has(x.id) : !isYounger(x, dispute));
   // verglichen wird mit gelesenen Titeln, nicht mit festgehaltenen (Plan 0068, E1)
-  const keepers = o.a.offers.filter((x) => x.providerId === o.excerpt.id && kept.has(x.id)).map(asRead);
+  const keepers = o.carried.filter((x) => x.providerId === o.excerpt.id && isKeeper(x)).map(asRead);
   const fresh: FreshEvent[] = o.events.map((event, index) => {
     const starts = eventStarts(event, o.window);
-    const times = new Set(starts.map((s) => Date.parse(s)));
-    const taken = keepers.some(
-      (k) => similarTitle(k.title, event.title) && k.sessions.some((s) => times.has(Date.parse(s.start))),
-    );
-    return { index, event, starts, taken };
+    const isFree = (list: readonly string[]) => !keepers.some((k) => carriesAt(k, event, list));
+    if (dispute === undefined || event.format !== "einmalig") return { index, event, starts, taken: !isFree(starts) };
+    const free = starts.filter((s) => isFree([s]));
+    const takenStarts = starts.filter((s) => !free.includes(s));
+    return { index, event, starts: free, takenStarts, taken: free.length === 0 };
   });
   const lost: LostOffer[] = o.lost.map(asRead).map((x) => ({
     id: x.id,
@@ -206,6 +209,43 @@ export function judgeInputOf(o: {
     fresh,
     layout: o.layout,
   };
+}
+
+/** Beginn eines Streits: seit wann, und was es davor schon gab */
+type Beginning = Pick<Disputed, "since" | "older">;
+
+/** Gibt es das Angebot erst seit dem Streit? Ohne `listedAt` ist es älter als das Feld */
+const isYounger = ({ id, listedAt }: Pick<Offer, "id" | "listedAt">, { since, older }: Beginning): boolean =>
+  listedAt !== undefined && Date.parse(listedAt) >= Date.parse(since) && !older.includes(id);
+
+/** Trägt das Event dieses Angebot (mit gelesenem Titel) an einem dieser Beginne? */
+function carriesAt(offer: Offer, event: RawEvent, starts: readonly string[]): boolean {
+  const times = new Set(starts.map((s) => Date.parse(s)));
+  return similarTitle(offer.title, event.title) && offer.sessions.some((s) => times.has(Date.parse(s.start)));
+}
+
+/**
+ * Angebote, die seit dem Streit an diesem Beginn des Events stehen: Sie weichen, wenn es das alte ist (ADR 0066).
+ * Parallele Gruppen am selben Ort heißen oft ähnlich, deshalb zählt der gleiche Titel vor dem ähnlichen. Heißt keins
+ * gleich (die Fassung einer anderen Seite trägt es), muss es das einzige sein. Sonst weicht keins, und das `gleich` gilt
+ * nicht (`settleUnions`)
+ */
+export function rivalsOf(o: {
+  carried: readonly Offer[];
+  event: RawEvent;
+  start: string;
+  dispute: Beginning;
+}): Offer[] {
+  const { providerId, venueId, title } = o.event;
+  const near = o.carried.filter(
+    (x) =>
+      x.providerId === providerId &&
+      x.venueId === venueId &&
+      isYounger(x, o.dispute) &&
+      carriesAt(asRead(x), o.event, [o.start]),
+  );
+  const same = near.filter((x) => asRead(x).title === title);
+  return same.length > 0 ? same : near.length === 1 ? near : [];
 }
 
 /**

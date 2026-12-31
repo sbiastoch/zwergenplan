@@ -5,7 +5,7 @@
 import { readFileSync } from "node:fs";
 import type { Download, Locator, Page, Request } from "@playwright/test";
 import { expect, test } from "./fixtures.ts";
-import { expectMobileUx } from "./mobile-ux.ts";
+import { expectMobileUx, expectTextFits } from "./mobile-ux.ts";
 import { patchOffer } from "./rewrite-site.ts";
 
 const PEKIP = "PEKiP-Gruppe Herbst (Babys geb. Juni–Aug. 2026)";
@@ -286,6 +286,39 @@ test.describe("Kurs ohne genanntes Ende (Plan 0070)", () => {
     await expect(dialog.getByRole("link", { name: "Weitere Termine beim Anbieter" })).toHaveCount(0);
     await expectMobileUx(page);
   });
+});
+
+// Plan 0100, N7
+for (const colorScheme of ["light", "dark"] as const)
+  test(`Mitgliedsbeitrag: Sternchen auf der Kachel, Erklärung im Detail (${colorScheme})`, async ({ page }) => {
+    await patchOffer(page, PEKIP_ID, () => ({ price: "9 € im Monat", membershipFee: true }));
+    await page.emulateMedia({ colorScheme });
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto("./");
+    const card = page.getByTestId("offer").filter({ hasText: PEKIP });
+    const fact = card.locator(".fact", { hasText: "9 € im Monat" });
+    await fact.scrollIntoViewIfNeeded();
+    // Vorgelesen wird das Wort, nicht das Sternchen
+    await expect(fact).toHaveText("9 € im Monat* (Mitgliedsbeitrag)");
+    await expectMobileUx(page);
+    const dialog = await openDetail(page, PEKIP);
+    const note = dialog.getByText("Mitgliedsbeitrag des Vereins, kein eigener Kurspreis");
+    await note.scrollIntoViewIfNeeded();
+    await expect(note).toBeVisible();
+    await expect(dialog.getByText("9 € im Monat*", { exact: true })).toBeVisible();
+    await expectMobileUx(page);
+  });
+
+test("der längste ergänzte Preis passt auf 320 px (Plan 0100, N3)", async ({ page }) => {
+  const price = "12,50 € je Termin, Geschwister 6,25 €, Zehnerkarte 110 €, erste Stunde kostenlos";
+  expect(price.length).toBe(80);
+  await patchOffer(page, PEKIP_ID, () => ({ price, membershipFee: true }));
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto("./");
+  await expect(page.getByText(price).first()).toBeAttached();
+  await expectTextFits(page);
+  await openDetail(page, PEKIP);
+  await expectTextFits(page);
 });
 
 // Plan 0019, E1–E3, E5: Die Kachel „Wo“ öffnet die Route in Google Maps, nur mit der Adresse als Ziel. Kein Test tippt

@@ -1,10 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { Provider } from "../../../src/domain/schema.ts";
-import { crawlScope, exploreSite } from "../lib/site-crawl.ts";
+import { exploreSite } from "../lib/site-crawl.ts";
+import { crawlScope } from "../lib/site-scope.ts";
 import type { Clock } from "./clock.ts";
+import { HOST_GAP_MS, hostQueue } from "./host-queue.ts";
 import { crawlDelayStats, resetHttp, robotsCached, setKnownBans } from "./http.ts";
 import { drive, manualClock } from "./manual-clock.ts";
-import { crawlFetcher, HOST_GAP_MS, hostQueue } from "./site-crawl.ts";
+import { crawlFetcher } from "./site-crawl.ts";
 
 /** Fake-Uhr: `sleep` springt sofort vor, protokolliert die Zeitpunkte */
 function fakeClock(): Clock & { t: number } {

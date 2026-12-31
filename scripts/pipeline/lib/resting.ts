@@ -67,17 +67,18 @@ export function parseResting(value: unknown): { file: RestingFile } | { error: s
 
 /**
  * Ruht ein Angebot ab `today`: seine Beginne ab heute bis `horizonTo`; ohne einen keiner. Auch ein laufender Kurs, den
- * keine Seite mehr nennt, geht so in die Zuordnung ein (Plan 0068, E2).
+ * keine Seite mehr nennt, geht so in die Zuordnung ein (Plan 0068, E2), ebenso ein strittiges Angebot. Bei ihm gilt der
+ * ganze Horizont (`capTo`, ADR 0066): Seine ID darf auch dann keine andere bekommen, wenn es erst in Monaten beginnt.
  */
 export function restingEntry(
   published: Offer,
   generatedAt: string,
   today: string,
   previousHorizonTo: string,
+  capTo = addDays(today, RESTING_SPAN_DAYS),
 ): RestingEntry | undefined {
   const offer = asRead(published);
-  const cap = addDays(today, RESTING_SPAN_DAYS);
-  const horizonTo = previousHorizonTo < cap ? previousHorizonTo : cap;
+  const horizonTo = previousHorizonTo < capTo ? previousHorizonTo : capTo;
   const starts = offer.sessions
     .map((s) => s.start)
     .filter((start) => {
@@ -114,6 +115,8 @@ export function updateResting(o: {
   next: readonly Offer[];
   generatedAt: string;
   horizon: { from: string; to: string };
+  /** Angebote, die bis zu diesem Lauf strittig waren (ADR 0066) */
+  disputed?: { has: (id: string) => boolean };
 }): RestingFile {
   const today = o.horizon.from;
   const out = new Set(o.next.map((offer) => offer.id));
@@ -121,7 +124,8 @@ export function updateResting(o: {
   const entries: RestingEntry[] = [];
   for (const offer of o.previous?.offers ?? []) {
     if (out.has(offer.id) || !o.previous) continue;
-    const entry = restingEntry(offer, o.generatedAt, today, o.previous.horizon.to);
+    const { to } = o.previous.horizon;
+    const entry = restingEntry(offer, o.generatedAt, today, to, o.disputed?.has(offer.id) ? to : undefined);
     if (entry) entries.push(entry);
   }
   for (const e of o.resting?.entries ?? []) {

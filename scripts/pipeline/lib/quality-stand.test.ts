@@ -250,6 +250,7 @@ describe("Nachricht an den Prüfer", () => {
       "Plätze: wenige Plätze (2 Plätze)",
       "Ort: Halle, Hauptstraße 1, 90402 Nürnberg",
     ]);
+    expect(shown({ ...kurs, membershipFee: true })[8]).toBe("Preis: 40 € (Mitgliedsbeitrag)");
     const late = offer("b", "Turnzwerge", ["2027-01-18"], {}, "15:00", "15:45").sessions;
     const mixed = offer("a", "Turnzwerge", ["2027-01-11"]);
     const two = shown({ ...mixed, sessions: [...mixed.sessions, ...late] });

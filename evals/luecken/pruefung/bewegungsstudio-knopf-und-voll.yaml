@@ -1,0 +1,115 @@
+# Dieselbe Liste zeigt an derselben Stelle „Buchen“ oder „Ausgebucht“, der Knopf heißt hier also frei; bezahlt wird mit der Zehnerkarte, nur nicht bei der Disco.
+heute: "2027-01-25"
+anbieter: Studio Purzelwerk
+hinweise: []
+seiten:
+  - url: https://example.org/stundenplan
+    text: |-
+      Stundenplan | Studio Purzelwerk
+      Skip to content
+      STUDIO
+      STUNDENPLAN
+      GEBURTSTAGE
+      FAQ
+      LOGIN
+      Stundenplan ab Februar
+      So geht's: Karte kaufen, Kurs aussuchen, loslegen. Unsere Kurse gibt es nur mit der 10er-Karte zu 115 €, Einzeltickets bieten wir nicht an. Die Karte gilt ein halbes Jahr.
+      Filter: alle Kurse
+      DI
+      09:00 - 09:45
+      Purzel Minis
+      1,5 bis 2,5 Jahre
+      Start 02.02.27
+      Halle 1
+      Buchen
+      DI
+      10:00 - 10:45
+      Purzel Babys
+      ab 26 Wochen (= 6 Monate) bis 12 Monate
+      Start 02.02.27
+      Halle 2
+      Buchen
+      DO
+      09:00 - 09:45
+      Purzel Minis
+      1,5 bis 2,5 Jahre
+      Start 04.02.27
+      Halle 1
+      Ausgebucht
+      DO
+      16:00 - 17:00
+      Purzel Kids
+      4 bis 6 Jahre
+      Start 04.02.27
+      Halle 1
+      Ausgebucht
+      FR
+      15:30 - 16:15
+      Tanzen auf Papas Arm
+      für alle, die gern schunkeln
+      Start 05.02.27
+      Halle 2
+      Infos folgen
+      SPECIAL
+      Purzel-Disco am Rosenmontag
+      Mo 08.02.27, 15:00 - 17:00
+      Verkleiden, tanzen, Seifenblasen! Die 10er-Karte gilt hier nicht. Tickets nur an der Tür.
+      Was ziehen wir an? Barfuß oder Stoppersocken, bequeme Sachen.
+      Studio Purzelwerk
+      Gerberstraße 17 (Rückgebäude)
+      AGB
+      Impressum
+      Cookie-Einstellungen
+angebote:
+  - titel: Purzel Minis
+    beschreibung: Bewegungskurs mit Eltern am Dienstag.
+    art: kurs
+    termine:
+      - 2027-02-02T09:00/2027-02-02T09:45
+      - 2027-02-09T09:00/2027-02-09T09:45
+      - 2027-02-16T09:00/2027-02-16T09:45
+    ort: Studio Purzelwerk, Gerberstraße 17
+    luecken:
+      preis: Zehnerkarte 115 €
+      alter: 18-30
+      plaetze: frei
+  - titel: Purzel Babys
+    beschreibung: Bewegungskurs für Babys mit Eltern.
+    art: kurs
+    termine:
+      - 2027-02-02T10:00/2027-02-02T10:45
+      - 2027-02-09T10:00/2027-02-09T10:45
+    ort: Studio Purzelwerk, Gerberstraße 17
+    luecken:
+      preis: Zehnerkarte 115 €
+      alter: 6-12
+      plaetze: frei
+  - titel: Purzel Minis
+    beschreibung: Bewegungskurs mit Eltern am Donnerstag.
+    art: kurs
+    termine:
+      - 2027-02-04T09:00/2027-02-04T09:45
+      - 2027-02-11T09:00/2027-02-11T09:45
+    ort: Studio Purzelwerk, Gerberstraße 17
+    luecken:
+      plaetze: ausgebucht
+  - titel: Tanzen auf Papas Arm
+    beschreibung: Tanzstunde für Väter mit kleinen Kindern.
+    art: kurs
+    termine:
+      - 2027-02-05T15:30/2027-02-05T16:15
+      - 2027-02-12T15:30/2027-02-12T16:15
+    ort: Studio Purzelwerk, Gerberstraße 17
+    luecken:
+      alter: null
+      plaetze: null
+  - titel: Purzel-Disco am Rosenmontag
+    beschreibung: Verkleiden, tanzen und Seifenblasen.
+    art: einmalig
+    termine:
+      - 2027-02-08T15:00/2027-02-08T17:00
+    ort: Studio Purzelwerk, Gerberstraße 17
+    luecken:
+      preis: null
+      alter: null
+      plaetze: null

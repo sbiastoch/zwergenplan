@@ -19,6 +19,11 @@
       "availability": {
         "status": "frei"
       },
+      "price": "55 € (5 Termine)",
+      "age": {
+        "minMonths": 1,
+        "maxMonths": 6
+      },
       "starts": [
         "2027-01-12T09:30:00+01:00",
         "2027-01-19T09:30:00+01:00",
@@ -40,6 +45,11 @@
       ],
       "availability": {
         "status": "warteliste"
+      },
+      "price": "112 € (8 Termine)",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 12
       },
       "starts": [
         "2027-01-15T14:00:00+01:00",
@@ -66,6 +76,11 @@
       "availability": {
         "status": "frei"
       },
+      "price": "58 € (6 Termine)",
+      "age": {
+        "minMonths": 6,
+        "maxMonths": 14
+      },
       "starts": [
         "2027-01-19T11:00:00+01:00",
         "2027-01-26T11:00:00+01:00",
@@ -89,6 +104,7 @@
       "availability": {
         "status": "frei"
       },
+      "price": "18 €",
       "starts": [
         "2027-02-06T14:00:00+01:00"
       ]
@@ -106,6 +122,11 @@
       ],
       "availability": {
         "status": "wenige"
+      },
+      "price": "65 € (10 Termine)",
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 36
       },
       "starts": [
         "2027-01-14T16:00:00+01:00",
@@ -134,6 +155,11 @@
       "availability": {
         "status": "frei"
       },
+      "price": "72 € (8 Termine)",
+      "age": {
+        "minMonths": 18,
+        "maxMonths": 36
+      },
       "starts": [
         "2027-01-13T10:00:00+01:00",
         "2027-01-20T10:00:00+01:00",
@@ -159,6 +185,11 @@
       "availability": {
         "status": "frei"
       },
+      "price": "8 €",
+      "age": {
+        "minMonths": 18,
+        "maxMonths": 36
+      },
       "starts": [
         "2027-03-19T15:00:00+01:00"
       ]
@@ -176,6 +207,11 @@
       ],
       "availability": {
         "status": "frei"
+      },
+      "price": "98 € (10 Termine)",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 7
       },
       "starts": [
         "2027-01-11T09:00:00+01:00",
@@ -204,6 +240,11 @@
       "availability": {
         "status": "wenige"
       },
+      "price": "98 € (10 Termine)",
+      "age": {
+        "minMonths": 7,
+        "maxMonths": 10
+      },
       "starts": [
         "2027-01-11T11:00:00+01:00",
         "2027-01-18T11:00:00+01:00",
@@ -231,6 +272,11 @@
       "availability": {
         "status": "frei"
       },
+      "price": "60 € (8 Termine)",
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 24
+      },
       "starts": [
         "2027-01-14T09:30:00+01:00",
         "2027-01-21T09:30:00+01:00",
@@ -256,6 +302,11 @@
       "availability": {
         "status": "frei"
       },
+      "price": "60 € (7 Termine)",
+      "age": {
+        "minMonths": 8,
+        "maxMonths": 14
+      },
       "starts": [
         "2027-01-14T11:00:00+01:00",
         "2027-01-21T11:00:00+01:00",
@@ -279,6 +330,11 @@
       ],
       "availability": {
         "status": "frei"
+      },
+      "price": "25 €",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 12
       },
       "starts": [
         "2027-01-30T10:00:00+01:00"

@@ -131,7 +131,7 @@ Drei Entscheidungen tragen den Plan:
 - **Alle neuen Felder von `ProviderRaw` reicht der Code ausdrücklich durch:** `added`, `asked`, `factPages`, `pageSearch` und `disputed`. `refreshProvider` (`io/refresh.ts`) schreibt die Datei jede Nacht aus einer festen Liste von Feldern neu; `heldBack` und `revertAll` ebenso prüfen. Ein Test je Feld: Folgelesung, stille Nacht, gehaltene Einheit.
 - **Gefundene Seiten stehen in `data/raw`, nicht im Katalog.** Vorbild sind die gefundenen Orte (`places`, ADR 0052). Eine Seite im Katalog änderte den Auszug und läse alle Seiten des Anbieters neu. Außerdem pflegt der Zeitplan der Pflege nur `vgn`, der Nachtlauf dagegen läuft in allen Netzen.
 
-**Abgrenzung zu Plan 0098:** Hier werden Seiten gesucht, die Angaben zu bekannten Angeboten ergänzen. Terminseiten mit neuen Angeboten und Ersatz für tote Seiten bleiben dort. Das `verdict` am Event rührt dieser Plan nicht an. Umgesetzt wird erst auf einem `main`, das Etappe 3 von Plan 0098 enthält (vorab nur M4, es berührt keine gemeinsame Datei), denn beide ändern `io/nightly.ts`, `cli.ts`, `lib/cost.ts`, `lib/verdicts.ts` und `lib/watch.ts`.
+**Abgrenzung zu Plan 0098:** Hier werden Seiten gesucht, die Angaben zu bekannten Angeboten ergänzen. Terminseiten mit neuen Angeboten und Ersatz für tote Seiten bleiben dort. Das `verdict` am Event rührt dieser Plan nicht an. Gebaut wurde er auf dem Branch von Plan 0098, Etappe 3. Nach `main` geht er vor ihr und ohne sie (Entscheidung des Nutzers vom 2026-12-31). Etappe 3 mergt `main` danach ein; gemeinsam sind `io/nightly.ts`, `io/admission-step.ts`, `cli.ts`, `lib/cost.ts` und `lib/watch.ts`.
 
 **Reihenfolge der Umsetzung:** Etappe 1, dann 3, dann 2, denn die Suche benutzt die Nachfrage. Etappe 4 ist unabhängig und darf auch zuerst kommen. Jede Etappe geht einzeln live.
 
@@ -139,11 +139,11 @@ Drei Entscheidungen tragen den Plan:
 
 ## Etappe 1 – Messen
 
-- **M1 – Was eine Lücke ist.** `zahlen/` hat dafür schon eine Definition (`INFO` in `scripts/lib/stats.ts`). Sie zieht in ein reines Modul `src/domain/offer-info.ts` um (aus `scripts/lib/` dürfte `scripts/pipeline/lib/` nicht importieren, Regel `pipeline-lib-pure`), das `stats.ts` und die Pipeline benutzen: Preis bei `kostenpflichtig`, Alter immer, Plätze bei `mit-anmeldung`, außer der Stand ist `ohne-anmeldung`. Die Funktionen nehmen nur die Felder, die sie brauchen (`Pick<Offer, …>`), denn `stats.ts` rechnet auf `SiteOffer` und die Pipeline auf `Offer`. Ob eine Lage bekannt ist, bekommen sie übergeben; sie wird nur gezählt. Neu daneben ist `scripts/pipeline/lib/gaps.ts` mit `openInfos(offer)`, der Liste der offenen Angaben. Behaltene Kurse (`unlistedSince`) und strittige Angebote (Etappe 4) zählen nicht.
-- **M2 – Bericht der Nacht.** `nightly.json` bekommt `gaps`: je Angabe die Zahl und die Bezugsgröße, dazu je Anbieter. `renderStatus` zeigt eine Zeile je Angabe mit dem Unterschied zur Vornacht und die fünf Anbieter mit den meisten Lücken. Die Ampel ändert sich dadurch nicht.
-- **M3 – Befehl** `pipeline luecken [--netz <netz>] [--seit <commit>]`: dieselben Zahlen aus `offers.json`, mit `--seit` im Vergleich zum Stand eines Commits. So entsteht der Verlauf aus git, ohne neue Datei.
+- **M1 – Was eine Lücke ist** (umgesetzt am 2026-12-31). `zahlen/` hat dafür schon eine Definition (`INFO` in `scripts/lib/stats.ts`). Sie zieht in ein reines Modul `src/domain/offer-info.ts` um (aus `scripts/lib/` dürfte `scripts/pipeline/lib/` nicht importieren, Regel `pipeline-lib-pure`), das `stats.ts` und die Pipeline benutzen: Preis bei `kostenpflichtig`, Alter immer, Plätze bei `mit-anmeldung`, außer der Stand ist `ohne-anmeldung`. Die Funktionen nehmen nur die Felder, die sie brauchen (`Pick<Offer, …>`), denn `stats.ts` rechnet auf `SiteOffer` und die Pipeline auf `Offer`. Ob eine Lage bekannt ist, bekommen sie übergeben; sie wird nur gezählt. Neu daneben ist `scripts/pipeline/lib/gaps.ts` mit `openInfos(offer)`, der Liste der offenen Angaben. Behaltene Kurse (`unlistedSince`) und strittige Angebote (Etappe 4) zählen nicht.
+- **M2 – Bericht der Nacht** (umgesetzt am 2026-12-31). `nightly.json` bekommt `gaps`: je Angabe die Zahl und die Bezugsgröße, dazu je Anbieter. `renderStatus` zeigt eine Zeile je Angabe mit dem Unterschied zur Vornacht und die fünf Anbieter mit den meisten Lücken. Die Ampel ändert sich dadurch nicht.
+- **M3 – Befehl** `pipeline luecken [--netz <netz>] [--seit <commit>]`: dieselben Zahlen aus `offers.json`, mit `--seit` im Vergleich zum Stand eines Commits (umgesetzt am 2026-12-31). Ausgangswerte vom 2026-12-31: in `vgn` ohne Preis 132 von 337, ohne Alter 109 von 416, Plätze unbekannt 187 von 345; in `vrr` 148 von 674, 149 von 818 und 150 von 775. So entsteht der Verlauf aus git, ohne neue Datei.
 - **M4 – Güteprüfung** (umgesetzt am 2026-12-31). `unfilled` in `lib/quality.ts` nennt neben `rateOffer` die Angaben `alter`, `preis`, `plaetze` und `ort`, bei denen der Prüfer `fehlt` sagt. Zeile und Bericht nennen „x von 100“ Angeboten, bei denen die Website mehr sagt als die App, der Bericht dazu jeden Fund je Anbieter. Als Fehler zählt es nicht, sonst wären alle früheren Messungen nicht mehr vergleichbar.
-- **M5 – Eval der Extraktion.** `FIELDS` bekommt `price` (gleiche Beträge nach `amounts`, oder beide leer) und `age` (beide Grenzen gleich, oder beide leer). Vorher prüfen, ob die 20 Fälle dazu ein Soll tragen; fehlt es, ergänzt es ein getrennter Prüfer (Opus mit `high`) aus `input.json`. Beide Felder werden berichtet, aber erst nach zwei Läufen bekommen sie eine Grenze.
+- **M5 – Eval der Extraktion** (umgesetzt am 2026-12-31, das Soll steht in allen Fällen, geprüft von zwei Läufen mit wörtlichem Beleg je Angabe). Die Bewertung bekommt `price` (gleiche Beträge nach `amounts`, oder beide leer) und `age` (beide Grenzen gleich, oder beide leer). Vorher prüfen, ob die 20 Fälle dazu ein Soll tragen; fehlt es, ergänzt es ein getrennter Prüfer (Opus mit `high`) aus `input.json`. Beide Felder werden berichtet, aber erst nach zwei Läufen bekommen sie eine Grenze.
 
 **Tests:** `openInfos` je Angabe samt kostenlos, ohne Anmeldung und behaltenem Kurs; Bericht mit und ohne Vornacht; `fehlt` ändert das Ergebnis von `rateOffer` nicht; Feldtreffer bei „130,- €“ gegen „130,00 EUR“.
 
@@ -160,7 +160,7 @@ Je Nacht und Netz höchstens **fünf Anbieter**, zuerst die mit den meisten Lüc
 ### S2 – Suchen
 
 1. Der Code holt die Startseiten: `url`, die Wurzel der Website und alle Seiten aus `programme`, auch `use: info`. Daraus sammelt er höchstens 400 Links mit Linktext und Fundort.
-2. Erlaubt sind nur Adressen im Bereich des Anbieters und nach robots.txt. Den Bereich bestimmen `crawlScope` und `inScope`. Sie stehen in `lib/site-crawl.ts`, das der Nachtlauf nicht erreichen darf (Regel `nightly-not-pflege` in `.dependency-cruiser.cjs`), und ziehen deshalb samt ihren Helfern in ein reines Modul `lib/site-scope.ts` um. Die Regel bleibt; ihr Kommentar und `docs/architecture.md` sagen dann, dass nur der Bereich geteilt ist. Abgerufen wird über `io/http.ts` und `io/browser.ts` aus einem neuen `io/fact-pages.ts`, nicht über `io/site-crawl.ts`. `Crawl-delay` gilt wie beim Seitenfinder: Hosts über 10 s werden nicht durchsucht (ADR 0033, Nachtrag 4). Fremde Hosts gehören nicht dazu, auch kein Buchungssystem, das sich mehrere Anbieter teilen (edoobox). Ausgeschlossen sind Login, Warenkorb, Impressum, Datenschutz, Feeds und Bilder. `neverVisit` ist dafür zu streng und die Rangfolge der Pflege ungeeignet: Beide kennen Preisseiten nicht als Ziel.
+2. Erlaubt sind nur Adressen im Bereich des Anbieters und nach robots.txt. Den Bereich bestimmen `crawlScope` und `inScope`. Sie stehen in `lib/site-crawl.ts`, das der Nachtlauf nicht erreichen darf (Regel `nightly-not-pflege` in `.dependency-cruiser.cjs`), und ziehen deshalb samt ihren Helfern in ein reines Modul `lib/site-scope.ts` um. Die Regel bleibt; ihr Kommentar und `docs/architecture.md` sagen dann, dass nur der Bereich geteilt ist. Abgerufen wird über `io/http.ts` und `io/browser.ts` aus einem neuen `io/fact-pages.ts`, nicht über `io/site-crawl.ts`. Einen `Crawl-delay` wartet die Suche ab, wie lang er auch ist, bis zur Frist des Laufs (ADR 0063, Punkt 5). Fremde Hosts gehören nicht dazu, auch kein Buchungssystem, das sich mehrere Anbieter teilen (edoobox). Ausgeschlossen sind Login, Warenkorb, Impressum, Datenschutz, Feeds und Bilder. `neverVisit` ist dafür zu streng und die Rangfolge der Pflege ungeeignet: Beide kennen Preisseiten nicht als Ziel.
 3. **Opus (`low`)** bekommt die Lücken mit Titel und die Links und wählt bis zu sechs Adressen aus. Der Code nimmt nur, was in der Liste steht, und holt sie, auch PDF.
 4. Einmal darf es mit den Links dieser Seiten weitergehen, wieder bis zu sechs. Die Beitragsordnung des SC Potsdam liegt zwei Klicks tief.
 
@@ -194,7 +194,7 @@ Mitgliedsbeiträge, das häufigste Ziel der Suche, regelt N7.
 | Ergebnis | nächster Versuch |
 |---|---|
 | `gefunden` oder `nirgends` | nach 56 Tagen |
-| `gesperrt` (robots.txt, 403, `Crawl-delay` über 10 s) | nach 56 Tagen |
+| `gesperrt` (robots.txt, 403; einen `Crawl-delay` wartet der Lauf ab, ADR 0063) | nach 56 Tagen |
 | `fehler` (Technik, Bremse, Zeit) | nächste Nacht, nach drei Fehlern in 28 Tagen |
 
 ### Tests
@@ -207,7 +207,15 @@ Auswahl der Anbieter; eine Adresse, die nicht in der Liste stand; Bereich und ro
 2. **Stimmen die Werte?** Ein getrennter Prüfer (Opus mit `high`, ohne die Antworten zu kennen) sucht zu 60 ergänzten Angaben den Wert auf der Website. Höchstens 5 % falsch, bei weniger als 40 Angaben keine.
 3. Verfehlt Punkt 1 das Ziel, geht die Etappe trotzdem live, sofern Punkt 2 besteht: Sie schadet nicht. Verfehlt sie Punkt 2, bleibt sie aus, bis eine neue Fassung besteht.
 
+**Ergebnis 2026-12-31:** beide Punkte bestanden.
+
+- **Punkt 1:** Bei 15 von 16 Anbietern aus Anhang B fand die Suche die richtige Seite.
+- **Punkt 2:** Zwei Trockenläufe nacheinander, im zweiten durfte die Suche je Netz bis zu 50 Anbieter statt fünf nehmen (zusammen 96). Sie ergänzten 139 Angaben: 30 aus den schon bekannten Seiten, 109 mit der Suche. Ohne Preis sind danach in Nürnberg und Fürth 116 von 337 Angeboten, in Düsseldorf 84 statt 141 von 678, in Potsdam 0 statt 16 von 100, in Oldenburg 18 statt 23 von 125. 60 der 139 prüfte ein eigener Agent (Opus, `high`), der die Werte nicht kannte, höchstens zwei je Anbieter und Wert. 54 fand er auf den Websites, bei 6 sperrten sie ihn; deren Belege stehen im Text, den der eigene Abruf bekommt. **Keiner der 60 Werte ist eindeutig falsch, drei sind ungenau oder strittig:** ein Paketpreis ohne den Einzelpreis (dance maxX), ein Alter ab 0 statt ab der 6. Lebenswoche (DRK) und eins ab 3 Monaten, wo ein Wochenplan von 2024 ab 1 Jahr sagt (SOS Kinderdorf). Zählt man alle drei als falsch, sind es genau 5 %. Den Vergleich hat die umsetzende Session gemacht, nicht der Prüfer.
+- **Bremsen:** auf das Doppelte des Gemessenen gesetzt (`lib/cost.ts`).
+
 ## Etappe 3 – Gezielt nachfragen
+
+**Stand 2026-12-31:** N1 bis N5 und N7 sind umgesetzt (ADR 0065), die Freigabe ist bestanden (unten). N6 ist gestrichen. Abweichungen vom Plan: Eine Antwort nur mit Unter- oder Obergrenze gilt, die fehlende ist 0 oder 36. Einen Geburtszeitraum rechnet der Code selbst aus, statt die Antwort zu prüfen. Neben einem Preis für Mitglieder gilt nur der für Nichtmitglieder. Bei Plätzen genügt eine einzelne Zeile, die Kurs und Stand nennt. Kursnummern vergleicht der Code nicht, denn Angebote tragen keine; dafür lehnt er Zeilen mit dem Titel eines anderen Angebots ab. Die Bestätigung durch Opus `low` aus S3 gilt schon hier, für jede Angabe: Der Architektur-Review fand Fragen des Sinns, die Wortlisten nicht lösen (Probestunde, Nachbargruppe). Eine Belegseite, die 14 Tage fehlt, zählt wie ein verschwundener Beleg. `asked` steht je Angabe statt je Angebot. Eine Antwort ohne Beleg nimmt eine Ergänzung erst nach der dritten Nacht zurück. Die gültige Anleitung steht in `scripts/pipeline/prompt/gaps.md`, Anhang A ist ihr Ausgangsstand.
 
 ### N1 – Wer gefragt wird
 
@@ -237,7 +245,7 @@ Anleitung: Anhang A, als `scripts/pipeline/prompt/gaps.md`, mit drei Ergänzunge
 
 ### N3 – Der Code glaubt nur Belegtes
 
-Die Antwort gilt nur, wenn die genannten Zeilen es hergeben (`lib/gaps.ts`, mit den Helfern aus `lib/evidence.ts` und `lib/cohort.ts`):
+Die Antwort gilt nur, wenn die genannten Zeilen es hergeben (`lib/gap-lines.ts`, `gap-price.ts`, `gap-age.ts`, `gap-places.ts`):
 
 | Angabe | Bedingung |
 |---|---|
@@ -293,6 +301,8 @@ Dazu `asked` aus N1. Einträge zu IDs, die weder im Stand noch in der Ruhe stehe
 
 ### N6 – Anleitung des Lesers
 
+**Gestrichen** (Nutzerentscheid 2026-12-31): Die Nachfrage ergänzt fehlende Plätze inzwischen selbst, und jede Änderung der Anleitung lässt alle Seiten neu lesen. Geplant war:
+
 `prompt/extract.md` bekommt höchstens zwei Sätze: die Regel zum Buchungsknopf aus Anhang A und den Vorrang des Seitentexts vor `availability.how`. In Probeläufen besserte das nur die Plätze (SV Johannis, Musication). Das ändert die Fassung und braucht zwei Eval-Läufe und einen Schattenlauf (ADR 0041, Punkt 9). Es kommt deshalb zuletzt und nur, wenn der Eval bei keinem Feld schlechter wird. Ein Schlusssatz „Was fehlt noch?“ brachte beim Alter nichts und entfällt.
 
 ### N7 – Mitgliedsbeiträge
@@ -327,7 +337,34 @@ Entscheidung des Nutzers (2026-12-31): Verlangt die Teilnahme eine Mitgliedschaf
 2. **Trockenlauf aller Netze.** Ein getrennter Prüfer (Opus mit `high`) vergleicht 60 Ergänzungen mit der Website. Höchstens 5 % falsch.
 3. **Zweite Nacht** auf diesem Stand: gleiche IDs, und nur neue oder geänderte Angebote werden gefragt.
 
+**Ergebnis 2026-12-31:** bestanden.
+
+- **Punkt 1:** Mit der endgültigen Fassung (`0eeaca637b87`) zweimal keine falsche von 218 Lücken, 98 und 99 der 117 belegten gefunden (`evals/luecken.md`).
+- **Punkt 2:** gemeinsam mit Etappe 2 gemessen, siehe dort.
+- **Punkt 3:** In der zweiten Nacht wurden zu den schon bekannten Seiten zwei Angebote gefragt, in der ersten 997. In drei Netzen blieben alle IDs gleich. In Düsseldorf bekamen drei Kurse des Geburtshauses neue IDs, die alten ruhen. Mit diesem Plan hat das nichts zu tun: Sechs von sieben Kurslisten der Website fielen in der Nacht aus, und unter den Fassungen desselben Kurses gewann eine andere (`docs/ideas.md`).
+
 ## Etappe 4 – ID-Gate je Angebot
+
+**Stand 2026-12-31:** umgesetzt (ADR 0066), beide Punkte der Freigabe sind bestanden.
+
+| Nachspielen, Richter immer `unklar` | Nächte | neu strittig | höchstens zugleich | letzte Nacht |
+|---|---|---|---|---|
+| `vgn` | 72 | 400 | 203 | 161 von 577 Angeboten |
+| `vrr` | 15 | 32 | 32 | 32 von 850 |
+| `oldenburg` | 7 | 3 | 3 | 3 von 132 |
+| `potsdam` | 2 | 0 | 0 | 0 von 118 |
+
+Kein Build scheiterte, und keine Seite wurde gehalten. Von den IDs mit künftigem Termin gingen in `vgn` 37, alle erklärt: 29 mit ihrem Eintrag im Katalog, 3 mit einer ersetzten Seitenadresse, und 5 hätte der heutige Code auch ohne neue Lesung verloren (sie gingen in denselben Nächten auch in Wirklichkeit). In `oldenburg` gingen 5 mit dem Katalog. So viele strittige Angebote erwarten wir im Betrieb nicht, denn dort entscheidet der Richter.
+
+**Richter:** An 142 Fällen auf 23 Seiten mit bekannter Lösung antworten alte und neue Anleitung gleich, alle richtig (103-mal `gleich`, 39-mal `unklar`, wo das neue Angebot fehlte). Das tritt an die Stelle eines Schattenlaufs über alle Seiten: Geändert ist nur ein Satz über die Folge von `unklar`. **ASG:** Mit den Kursseiten in der Eingabe erkennt der Richter alle zehn Angebote als `fehlerhaft`, mit beiden Anleitungen. Es lag an der Eingabe, und bei späteren Urteilen sind die Kursseiten dabei.
+
+Abweichungen vom Plan: Ein Eintrag in `disputed` merkt sich auch den Ort (`venueId`), sonst verlöre ein strittiges Angebot an einem selbst angelegten Ort diesen in der zweiten Nacht und damit seine ID. `ended` hält das Ende bis nach dem Build fest. `older` nennt, was der Anbieter vor dem Streit schon hatte.
+
+**Architektur-Review:** kein Blocker, fünf Major, sieben Minor, alle eingearbeitet und mit Tests belegt. Vier Wege hätten eine ID gekostet oder vertauscht: Eine gerade beurteilte ID ging an ein neues Angebot, weil ihr Rivale weggefallen war; ein gescheitertes Erbe blockierte jedes spätere `gleich`; die jüngere ID ging ohne Meldung; ein neuer Durchgang ließ ein altes Angebot jung aussehen. Das Nachspielen findet solche Fehler nicht, denn dort sagt der Richter immer `unklar`; es lief nach den Korrekturen noch einmal und bestand (Zahlen oben).
+
+**Zweiter Architektur-Review** über die Korrekturen: kein Blocker, drei Major, sechs Minor, wieder alle eingearbeitet, die Major zuerst als rote Tests. Nach einem späten `gleich` war die jüngere ID frei und ging an ein anderes neues Angebot. Ein ungültiges Urteil gab eine ID frei, ein inhaltliches nicht. Und eine parallele Gruppe zur selben Zeit galt als verdrängt. Jetzt bekommt nichts, was heute strittig wurde oder geht, im selben Build ein neues Angebot (`barredIn`), und verdrängt wird nur, was am selben Ort steht und gleich heißt (`rivalsOf`).
+
+**Nebenbei gefunden:** Die Suche folgte einem Download-Link ohne `.pdf` am Ende, und der Lauf zerlegte die Datei mit 17 MB als HTML. Das hielt ihn fast eine Stunde fest. Eine Datei hinter einer Seitenadresse erkennt der Abruf jetzt vorher (`isFile`), auch beim Entdecken.
 
 ### G1 – Neues gilt, Strittiges bleibt daneben
 
@@ -413,7 +450,7 @@ Jeweils über mindestens zwei Nächte:
 Gegenwerte, keine Ausgaben; knapp ist das Nutzungsfenster.
 
 - **Nachfrage:** 59 Anbieter kosteten zusammen 0,24 $ mit Haiku. Für 99 Anbieter sind es einmalig rund 0,40 $, danach etwa ein Zehntel je Nacht.
-- **Suche:** höchstens fünf Anbieter je Netz und Nacht mit je zwei bis vier kurzen Aufrufen von Opus. Gemessen ist das noch nicht; der erste Trockenlauf setzt die Bremse.
+- **Suche:** höchstens fünf Anbieter je Netz und Nacht mit je ein bis zwei kurzen Aufrufen von Opus. Die fünf teuersten der Messung brauchten zusammen 10 Aufrufe und 317.000 Tokens.
 - **Abrufe:** höchstens zehn `factPages` je Anbieter. Wie viel Zeit das kostet, zeigt der Trockenlauf; über 15 Minuten je Netz wird nur jede zweite Nacht geholt, was allein Preis oder Alter belegt.
 - **Gate:** weniger Aufrufe als heute, denn eine gehaltene Seite liest niemand mehr neu.
 
@@ -430,13 +467,13 @@ Gegenwerte, keine Ausgaben; knapp ist das Nutzungsfenster.
 
 ## ADRs und Doku
 
-- **ADR 0064** (Etappen 2 und 3; 0063 ist für Plan 0098, Etappe 3 vergeben): Ergänzungen neben der Lesung, `factPages`, das Feld `membershipFee`. Es ändert
+- **ADR 0065** (Etappen 2 und 3): Ergänzungen neben der Lesung, `factPages`, das Feld `membershipFee`. Es ändert
   - ADR 0049: „Ein Fehler der ersten Lesung bleibt“ gilt nicht mehr für fehlende Angaben;
   - ADR 0026, Nachtrag zu Punkt 2: Der Nachtlauf folgt jetzt auch Links zu Preis- und Beitragsseiten;
   - ADR 0033, Punkt 3: `data/raw/<id>.json` schreibt nicht mehr nur `refreshProvider`, sondern auch der Schritt „Lücken“; Punkt 4: ein zweiter Seitensucher mit eigenem Budget;
   - ADR 0046, Punkt 5: Eine zurückgenommene Ergänzung (`gone`) kommt nicht aus dem Vorstand zurück.
-- **ADR 0065** (Etappe 4): ID-Gate je Angebot. Es ändert ADR 0041, Punkte 3 bis 7, ergänzt ADR 0044 und ADR 0046 (strittige Angebote zählen in der Zuordnung wie ruhende) und hält das späte `gleich` und die Frist aus G3 fest. Wegen der Frist ändert es auch ADR 0062, Punkte 3 und 4.
-- `docs/architecture.md` („ID-Gate“, „Fundstellen“, Schichtentabelle, „Zustand je Anbieter“, „Stabile IDs“, „Fester Wortlaut“, „Laufende Kurse im Bestand“, „Nachtlauf“, „Ein Datenvertrag“, neuer Punkt „Lücken“), CLAUDE.md (Absatz „Daten“: `data/id-hinnehmen.yaml`; „Ziel“: die Frist als entschiedene Ausnahme von „Bestehendes samt ID behalten“, ADR 0065), Skill `babyevents-nuernberg`.
+- **ADR 0066** (Etappe 4): ID-Gate je Angebot. Es ändert ADR 0041, Punkte 3 bis 7, ergänzt ADR 0044 und ADR 0046 (strittige Angebote zählen in der Zuordnung wie ruhende) und hält das späte `gleich` und die Frist aus G3 fest. Wegen der Frist ändert es auch ADR 0062, Punkte 3 und 4.
+- `docs/architecture.md` („ID-Gate“, „Fundstellen“, Schichtentabelle, „Zustand je Anbieter“, „Stabile IDs“, „Fester Wortlaut“, „Laufende Kurse im Bestand“, „Nachtlauf“, „Ein Datenvertrag“, neuer Punkt „Lücken“), CLAUDE.md (Absatz „Daten“: `data/id-hinnehmen.yaml`; „Ziel“: die Frist als entschiedene Ausnahme von „Bestehendes samt ID behalten“, ADR 0066), Skill `babyevents-nuernberg`.
 - Plan 0098, Etappe 4, erste Zeile: Verweis auf diesen Plan. `docs/ideas.md`: „Halten je Angebot statt je Seite“ streichen.
 - `schema/` erzeugt `pnpm schema:export`, nie von Hand.
 

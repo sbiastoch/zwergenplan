@@ -12,8 +12,11 @@ import { type NetworkId, networkOf } from "../../../src/domain/regions.ts";
 import { OfferFields, type Provider, ProviderAge, Venue } from "../../../src/domain/schema.ts";
 import { berlinIsoDate, fromBerlinLocal } from "../../../src/domain/time.ts";
 import { categoriesOf } from "../../../src/domain/topics.ts";
+import { Added, Asked } from "./additions.ts";
 import { sameStreetAddress } from "./address.ts";
 import { LocalDateTime, SOURCES } from "./candidate.ts";
+import { Disputed } from "./disputed.ts";
+import { FactPages, PageSearch } from "./fact-pages.ts";
 import { PACKED_KEYS, parseRanges, unpackKeys } from "./lines.ts";
 import { type ExpandWindow, expandSchedule, Schedule } from "./schedule.ts";
 
@@ -258,14 +261,16 @@ const pendingFields = {
 const Pending = z.strictObject(pendingFields).superRefine(readRules);
 
 /**
- * Vom ID-Gate gehaltenes Ergebnis (Plan 0049, Nachtrag 2, B4): Es hätte IDs gekostet. `unklar`: Der Richter konnte nicht
- * zuordnen, die Einheit bleibt beim alten Stand, bis sich die Seite wieder ändert oder ein Mensch hinnimmt. `grenze`:
- * Richter nicht gelaufen (Bremse, Zeit, Fehler); die nächste Nacht richtet erneut.
+ * Vom ID-Gate gehaltenes Ergebnis (Plan 0049, Nachtrag 2, B4): Es hätte IDs gekostet, und der Richter lief nicht
+ * (`grenze`: Bremse, Zeit, Fehler). Die nächste Nacht richtet erneut. `unklar` schrieb der Lauf vor ADR 0066; heute wird
+ * dann nur das eine Angebot strittig (`disputed`).
  */
 const Held = z
   .strictObject({
     ...pendingFields,
     since: Instant,
+    /** erste Nacht des Haltens; anders als `since` bleibt sie, wenn weitere Verluste dazukommen */
+    first: Instant.optional(),
     reason: z.enum(["unklar", "grenze"]),
     /** IDs, die verloren gingen */
     lost: z.array(z.string().min(1)),
@@ -513,6 +518,16 @@ export const ProviderRaw = z
     places: z.array(FoundPlace).min(1).optional(),
     /** höchste je vergebene Nummer eines unklaren Orts: Keine kommt wieder (ADR 0057) */
     unclearIssued: z.int().min(1).optional(),
+    /** ergänzte Angaben je Angebots-ID (Plan 0100, N4; ADR 0065); setzt nur der Schritt „Lücken“ des Nachtlaufs */
+    added: z.record(OfferFields.shape.id, Added).optional(),
+    /** wann zuletzt nach den Lücken eines Angebots gefragt wurde (Plan 0100, N1) */
+    asked: z.record(OfferFields.shape.id, Asked).optional(),
+    /** Seiten außerhalb des Katalogs, die fehlende Angaben nennen (Plan 0100, S4); holt der Schritt „Lücken“ jede Nacht */
+    factPages: FactPages.optional(),
+    /** letzte Suche nach solchen Seiten (Plan 0100, S5) */
+    pageSearch: PageSearch.optional(),
+    /** Angebote, zu denen der Richter noch nichts sagen konnte (Plan 0100, G1; ADR 0066); setzt nur das ID-Gate */
+    disputed: z.array(Disputed).min(1).optional(),
   })
   .superRefine((r, ctx) => {
     for (const [id, u] of Object.entries(r.units))

@@ -1,0 +1,95 @@
+# Die Kasse zahlt nur die Rückbildung ganz, beim Yoga gibt es bloß einen Zuschuss ohne Betrag; „6 Wochen nach der Geburt“ gilt der Mutter und ist kein Kindesalter.
+heute: "2027-01-11"
+anbieter: Hebammenpraxis Storchenhof
+hinweise: []
+seiten:
+  - url: https://example.org/kursliste
+    text: |-
+      Kursliste
+      Hebammenpraxis Storchenhof
+      Hier seht ihr alle Kurse der Praxis. Anmelden könnt ihr euch über das Kontaktformular.
+      Einloggen
+      Rückbildung mit Baby, Mo 10.30-11.45 Uhr (25.01.2027 - 15.03.2027)
+      25.01.2027 - 15.03.2027
+      Beckenboden, Bauch, Rücken: Wir bauen langsam wieder auf. Die Babys liegen auf der Matte neben euch.
+      Beginn frühestens 6 Wochen nach der Geburt, nach Kaiserschnitt 8 Wochen. Der Kurs muss bis zum 9. Monat nach der Entbindung abgeschlossen sein.
+      Bitte mitbringen:
+      - Handtuch
+      - rutschfeste Socken
+      - Krankenkassenkarte zum ersten Termin
+      Kosten: werden komplett von der Krankenkasse bezahlt
+      Kursleitung: Hebamme Friederike Lohse
+      auf Warteliste setzen
+      Babymassage, Mi 9.30-10.30 Uhr (27.01.2027 - 24.02.2027)
+      27.01.2027 - 24.02.2027
+      Fünf Vormittage mit warmem Öl und viel Ruhe.
+      Geeignet für Babys zwischen 1 und 5 Monaten
+      Kosten: 85 € inkl. Öl, keine Kassenleistung
+      Kursleitung: Hebamme Friederike Lohse
+      Yoga mit Baby, Fr 9.00-10.15 Uhr (29.01.2027 - 19.03.2027)
+      29.01.2027 - 19.03.2027
+      Sanftes Yoga für Mütter, die Babys sind dabei. Die Rückbildung sollte abgeschlossen sein.
+      Viele Kassen geben einen Zuschuss, fragt bitte vorher bei eurer Kasse nach. Die Gebühr teilen wir euch mit der Bestätigung mit.
+      Kursleitung: Selma Wirth
+      Beikost-Start, Sa 10.00-12.00 Uhr (06.02.2027)
+      06.02.2027
+      Brei, Fingerfood oder beides? Mit kleiner Kostprobe. Babys dürfen gern mitkommen.
+      Kosten: 25 € pro Familie
+      Kursleitung: Selma Wirth
+      Weitere Leistungen
+      Hausbesuche im Wochenbett
+      Stillberatung nach Absprache
+      Trageberatung zu Hause: 60 € / Stunde
+      Akupunktur: 20 €
+      Hebammenpraxis Storchenhof
+      Brunnenweg 8
+      Bürozeiten Di + Do 14-16 Uhr
+      Impressum
+angebote:
+  - titel: Rückbildung mit Baby
+    beschreibung: Rückbildungsgymnastik, das Baby liegt daneben.
+    art: kurs
+    termine:
+      - 2027-01-25T10:30/2027-01-25T11:45
+      - 2027-02-01T10:30/2027-02-01T11:45
+      - 2027-02-08T10:30/2027-02-08T11:45
+    ort: Hebammenpraxis Storchenhof, Brunnenweg 8
+    luecken:
+      preis: Krankenkasse
+      alter: null
+      plaetze: warteliste
+  - titel: Babymassage
+    beschreibung: Fünf Vormittage Massage für Babys.
+    art: kurs
+    termine:
+      - 2027-01-27T09:30/2027-01-27T10:30
+      - 2027-02-03T09:30/2027-02-03T10:30
+      - 2027-02-10T09:30/2027-02-10T10:30
+      - 2027-02-17T09:30/2027-02-17T10:30
+      - 2027-02-24T09:30/2027-02-24T10:30
+    ort: Hebammenpraxis Storchenhof, Brunnenweg 8
+    luecken:
+      preis: 85 €
+      alter: 1-5
+      plaetze: null
+  - titel: Yoga mit Baby
+    beschreibung: Sanftes Yoga für Mütter mit Baby.
+    art: kurs
+    termine:
+      - 2027-01-29T09:00/2027-01-29T10:15
+      - 2027-02-05T09:00/2027-02-05T10:15
+    ort: Hebammenpraxis Storchenhof, Brunnenweg 8
+    luecken:
+      preis: null
+      alter: null
+      plaetze: null
+  - titel: Beikost-Start
+    beschreibung: Workshop zum Beikostbeginn mit Kostprobe.
+    art: einmalig
+    termine:
+      - 2027-02-06T10:00/2027-02-06T12:00
+    ort: Hebammenpraxis Storchenhof, Brunnenweg 8
+    luecken:
+      preis: 25 €
+      alter: null
+      plaetze: null

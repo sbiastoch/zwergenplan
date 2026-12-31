@@ -19,6 +19,10 @@
    "availability": {
     "status": "ohne-anmeldung"
    },
+   "age": {
+    "minMonths": 0,
+    "maxMonths": 36
+   },
    "starts": [
     "2026-10-15T09:30:00+02:00",
     "2026-10-22T09:30:00+02:00",

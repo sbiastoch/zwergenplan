@@ -1,0 +1,142 @@
+# Lange Navigation, Preise nur auf der Gebührenseite, dort fehlen zwei Angebote; das Alter steht teils nur in der Rubrik, beim Spielkurs geht die eigene Angabe vor.
+heute: "2027-01-11"
+anbieter: Elternschule Kranichtal
+hinweise: []
+seiten:
+  - url: https://example.org/elternschule/kurse
+    text: |-
+      Kurse – Elternschule Kranichtal
+      Direkt zum Inhalt
+      Klinik
+      Fachabteilungen
+      Geburtshilfe
+      Kreißsaal
+      Wochenstation
+      Kinderklinik
+      Elternschule
+      Kurse
+      Gebühren
+      Team
+      Anfahrt
+      Pflege
+      Karriere
+      Ausbildung
+      Freie Stellen
+      Spenden
+      Presse
+      Leichte Sprache
+      Suche
+      Elternschule
+      Geburtsvorbereitung
+      Nach der Geburt
+      Stillberatung
+      Kurse nach der Geburt
+      Liebe Eltern, bitte melden Sie sich über unser Online-Formular an. Die Gebühren finden Sie auf einer eigenen Seite.
+      IM ERSTEN LEBENSJAHR
+      Spielkurs Kieselsteine
+      Zehn Treffen im warmen Raum, die Babys dürfen nackt strampeln. Diese Gruppe ist für Babys von 3 bis 6 Monaten.
+      Mittwoch 9.15 - 10.45 Uhr, 20.01. - 24.03.2027
+      Babyzeichen
+      Mit Handzeichen und Liedern verstehen wir uns, bevor die ersten Worte kommen.
+      Donnerstag 10.00 - 11.00 Uhr, 21.01. - 25.02.2027
+      AB DEM ERSTEN GEBURTSTAG BIS 3 JAHRE
+      Spielkreis Wirbelwind
+      Fingerspiele, Bewegungsbaustelle, Matschen.
+      Freitag 9.30 - 11.00 Uhr, 15.01. - 19.03.2027
+      Leitung: Karin Moser. Für diesen Durchgang sind wir leider voll.
+      FÜR DIE GANZE FAMILIE
+      Erste Hilfe am Kind
+      Verschlucken, Fieber, Verbrennungen: Theorie und Übungen an der Puppe. Ihr Kind kann dabei sein.
+      Samstag, 20.02.2027, 9.00 - 13.00 Uhr
+      Vater-Kind-Samstag
+      Bauen, Toben, Brezeln. Nur die Papas und ihre Kinder.
+      Samstag, 13.02.2027, 10.00 - 12.30 Uhr
+      Elternschule Kranichtal
+      Haus C, Parkallee 40
+      Impressum
+      Datenschutz
+      Barrierefreiheit
+      Nach oben
+  - url: https://example.org/elternschule/gebuehren
+    text: |-
+      Gebühren – Elternschule Kranichtal
+      Direkt zum Inhalt
+      Elternschule
+      Kurse
+      Gebühren
+      Team
+      Anfahrt
+      Gebühren 2027
+      Geburtsvorbereitung Partnergebühr
+      110,00 €
+      Geschwisterkurs (4 bis 8 Jahre)
+      18,00 €
+      Säuglingspflege
+      40,00 € pro Paar
+      Spielkurs Kieselsteine (10 Treffen)
+      125,00 €
+      Spielkreis Wirbelwind (10 Treffen)
+      85,00 €
+      Erste Hilfe am Kind
+      35,00 € pro Person
+      Stillberatung ambulant
+      nach Hebammengebührenordnung
+      Die Gebühr wird nach der Anmeldung per Rechnung fällig. Bei Absage weniger als 7 Tage vorher berechnen wir 15,00 €.
+      Einige Kassen erstatten einen Teil der Gebühr.
+      Impressum
+      Datenschutz
+angebote:
+  - titel: Spielkurs Kieselsteine
+    beschreibung: Zehn Treffen mit Bewegungsanregungen im warmen Raum.
+    art: kurs
+    termine:
+      - 2027-01-20T09:15/2027-01-20T10:45
+      - 2027-01-27T09:15/2027-01-27T10:45
+      - 2027-02-03T09:15/2027-02-03T10:45
+    ort: Elternschule Kranichtal, Parkallee 40
+    luecken:
+      preis: 125 €
+      alter: 3-6
+      plaetze: null
+  - titel: Babyzeichen
+    beschreibung: Handzeichen und Lieder für Eltern mit Baby.
+    art: kurs
+    termine:
+      - 2027-01-21T10:00/2027-01-21T11:00
+      - 2027-01-28T10:00/2027-01-28T11:00
+    ort: Elternschule Kranichtal, Parkallee 40
+    luecken:
+      preis: null
+      alter: 0-12
+      plaetze: null
+  - titel: Spielkreis Wirbelwind
+    beschreibung: Fingerspiele, Bewegungsbaustelle und Matschen.
+    art: kurs
+    termine:
+      - 2027-01-15T09:30/2027-01-15T11:00
+      - 2027-01-22T09:30/2027-01-22T11:00
+    ort: Elternschule Kranichtal, Parkallee 40
+    luecken:
+      preis: 85 €
+      alter: 12-36
+      plaetze: ausgebucht
+  - titel: Vater-Kind-Samstag
+    beschreibung: Bauen, Toben und Brezeln für Väter mit Kindern.
+    art: einmalig
+    termine:
+      - 2027-02-13T10:00/2027-02-13T12:30
+    ort: Elternschule Kranichtal, Parkallee 40
+    luecken:
+      preis: null
+      alter: null
+      plaetze: null
+  - titel: Erste Hilfe am Kind
+    beschreibung: Theorie und Übungen zu Notfällen bei Kindern.
+    art: einmalig
+    termine:
+      - 2027-02-20T09:00/2027-02-20T13:00
+    ort: Elternschule Kranichtal, Parkallee 40
+    luecken:
+      preis: 35 €
+      alter: null
+      plaetze: null

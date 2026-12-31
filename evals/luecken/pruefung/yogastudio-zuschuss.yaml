@@ -1,0 +1,94 @@
+# Zuschuss der Kasse ist kein Preis, Wochen nach der Geburt sind kein Kindesalter, und die drei freien Plätze gehören zum Schwangerenyoga.
+heute: "2027-01-11"
+anbieter: Yogaraum Morgenlicht
+hinweise: []
+seiten:
+  - url: https://example.org/mama-und-kind
+    text: |-
+      MAMA & KIND | YOGARAUM MORGENLICHT
+      über mich
+      schwanger
+      mama & kind
+      preise für erwachsene
+      kontakt
+      mama & kind
+      atmen, dehnen, lachen. dein kind ist immer willkommen.
+      SCHWANGERENYOGA
+      montags 18:00 - 19:15 uhr, ab 18.01.27
+      8 einheiten = € 119,-
+      noch 3 plätze frei
+      MAMA-BABY-YOGA
+      dienstags 10:00 - 11:00 uhr, ab 19.01.27
+      für mamas mit babys zwischen 3 und 9 monaten
+      8 einheiten = € 129,-
+      zertifiziert, deine krankenkasse gibt dir evtl. einen zuschuss
+      anmeldung per mail
+      BUGGY-FIT IM PARK
+      donnerstags 9:30 - 10:30 uhr, laufender einstieg
+      treffpunkt parkeingang am teich
+      frühestens 8 wochen nach der geburt, nach kaiserschnitt 12 wochen. bitte sprich vorher mit deiner hebamme.
+      zuschuss durch die krankenkasse möglich (bis zu 80 %)
+      anmeldung per mail
+      YOGA FÜR WINZLINGE
+      freitags 16:00 - 16:45 uhr, laufender einstieg
+      für kinder zwischen zwei und drei jahren mit einem erwachsenen
+      einzelstunde € 13,- / 10er-karte € 110,-
+      anmeldung per mail
+      WORKSHOP: RUHIGE ABENDE
+      samstag, 13.02.27, 14:00 - 16:30 uhr
+      rituale zum einschlafen, für eltern. kinder können in der spielecke dabei sein.
+      € 45,- pro familie
+      der workshop ist voll, der nächste kommt im herbst
+      kann ich eine stunde absagen?
+      ja, bis 24 stunden vorher, dann verfällt nichts.
+      brauche ich eine eigene matte?
+      nein, alles da. bitte ein grosses tuch zum unterlegen mitbringen.
+      yogaraum morgenlicht
+      seestrasse 3, eingang im hof
+      impressum
+      datenschutz
+angebote:
+  - titel: Mama-Baby-Yoga
+    beschreibung: Yoga für Mütter, die Babys machen mit oder schauen zu.
+    art: kurs
+    termine:
+      - 2027-01-19T10:00/2027-01-19T11:00
+      - 2027-01-26T10:00/2027-01-26T11:00
+      - 2027-02-02T10:00/2027-02-02T11:00
+    ort: Yogaraum Morgenlicht, Seestraße 3
+    luecken:
+      preis: 129 €
+      alter: 3-9
+      plaetze: null
+  - titel: Buggy-Fit im Park
+    beschreibung: Training mit Kinderwagen im Park.
+    art: regelmaessig
+    termine:
+      - 2027-01-14T09:30/2027-01-14T10:30
+      - 2027-01-21T09:30/2027-01-21T10:30
+    ort: Parkeingang am Teich
+    luecken:
+      preis: null
+      alter: null
+      plaetze: null
+  - titel: Yoga für Winzlinge
+    beschreibung: Yoga für Kinder mit einem Erwachsenen.
+    art: regelmaessig
+    termine:
+      - 2027-01-15T16:00/2027-01-15T16:45
+      - 2027-01-22T16:00/2027-01-22T16:45
+    ort: Yogaraum Morgenlicht, Seestraße 3
+    luecken:
+      preis: Einzelstunde 13 €, Zehnerkarte 110 €
+      alter: 24-36
+      plaetze: null
+  - titel: "Workshop: Ruhige Abende"
+    beschreibung: Einschlafrituale für Familien, Kinder können dabei sein.
+    art: einmalig
+    termine:
+      - 2027-02-13T14:00/2027-02-13T16:30
+    ort: Yogaraum Morgenlicht, Seestraße 3
+    luecken:
+      preis: 45 €
+      alter: null
+      plaetze: ausgebucht

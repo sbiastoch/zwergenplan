@@ -62,6 +62,12 @@ describe("icsForSeries", () => {
     expect(events).toHaveLength(8);
   });
 
+  it("nennt einen Mitgliedsbeitrag beim Namen (Plan 0100, N7)", () => {
+    const paid = { ...pekip, cost: "kostenpflichtig" as const, price: "9 €", membershipFee: true as const };
+    const [first] = parseEvents(icsForSeries(paid, ctxFor(pekip.id)));
+    expect(first?.description).toContain("Kostenpflichtig: 9 € (Mitgliedsbeitrag)");
+  });
+
   it("nutzt CRLF und faltet lange Zeilen", () => {
     expect(ics.endsWith("\r\n")).toBe(true);
     expect(ics.split("\r\n").every((l) => new TextEncoder().encode(l).length <= 75)).toBe(true);

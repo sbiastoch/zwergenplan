@@ -265,7 +265,7 @@ Was danach noch auf einen Menschen wartet, bekommt je ein Kapitel mit Review:
 
 | heute von Hand | soll |
 |---|---|
-| ID-Gate `unklar` und `data/id-hinnehmen.yaml` | Der Richter ist schon Opus mit `high`, ein stärkeres Modell hilft nicht. Nach einigen Nächten gilt das neue Ergebnis, und nur die strittigen alten Angebote bleiben samt ID mit Frist (Vorbild `kept`, ADR 0050). So endet jedes Halten von selbst |
+| ID-Gate `unklar` und `data/id-hinnehmen.yaml` | umgesetzt mit Plan 0100, Etappe 4 (ADR 0066): Das neue Ergebnis gilt sofort, nur die strittigen alten Angebote bleiben samt ID daneben, mit Frist |
 | Klärfälle und Ablehnungen des Entdeckens | zweite Instanz (Etappe 3) |
 | unbekannter oder unklarer Ort | zweiter Versuch mit einem starken Modell und dem Geocoder |
 | tote oder gesperrte Seite, neue Adresse | die Pflege sucht Ersatz und streicht die alte Seite |

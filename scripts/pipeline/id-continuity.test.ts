@@ -61,15 +61,15 @@ describe("ID-Kontinuität des Build-Codes (Plan 0049, Nachtrag 2, B7)", () => {
   );
 });
 
-describe("Laufende Kurse und fester Wortlaut an einer ganzen Nacht (Plan 0068, E2 und E3)", () => {
-  /** jeder Anbieter antwortet, aber keine Seite nennt etwas */
-  const silent = Object.fromEntries(
-    Object.entries(night.raws).map(([id, raw]): [string, ProviderRaw] => [
-      id,
-      { ...raw, units: Object.fromEntries(Object.entries(raw.units).map(([u, s]) => [u, { ...s, events: [] }])) },
-    ]),
-  );
+/** jeder Anbieter antwortet, aber keine Seite nennt etwas */
+const silent = Object.fromEntries(
+  Object.entries(night.raws).map(([id, raw]): [string, ProviderRaw] => [
+    id,
+    { ...raw, units: Object.fromEntries(Object.entries(raw.units).map(([u, s]) => [u, { ...s, events: [] }])) },
+  ]),
+);
 
+describe("Laufende Kurse und fester Wortlaut an einer ganzen Nacht (Plan 0068, E2 und E3)", () => {
   it(
     "eine Nacht ohne ein Wort von den Seiten: laufende Kurse bleiben, und danach ist alles wie zuvor",
     () => {
@@ -103,5 +103,82 @@ describe("Laufende Kurse und fester Wortlaut an einer ganzen Nacht (Plan 0068, E
       expect(night.build(first.file, first.resting).offers).toEqual(first.offers);
     },
     BUILD_TIMEOUT_MS,
+  );
+});
+
+describe("An Ergänzungen hängt keine ID (Plan 0100, N4)", () => {
+  /** Alter, das der Lauf ergänzt hat, und das, was der Leser danach nennt: Sie widersprechen sich */
+  const ADDED_AGE = { minMonths: 0, maxMonths: 6 };
+  const READ_AGE = { minMonths: 30, maxMonths: 36 };
+  const proof = { url: "https://beispiel.example/", keys: ["aaaaaa"], on: night.today, confirmedAt: night.generatedAt };
+  /**
+   * Dieselben Seiten, auf denen jetzt jedes Alter steht, das vorher fehlte, und jeder Titel etwas anders lautet: Erst dann
+   * entscheidet bei der Zuordnung auch das Alter
+   */
+  const read = Object.fromEntries(
+    Object.entries(night.raws).map(([id, raw]): [string, ProviderRaw] => [
+      id,
+      {
+        ...raw,
+        units: Object.fromEntries(
+          Object.entries(raw.units).map(([u, s]) => [
+            u,
+            {
+              ...s,
+              events: s.events.map((e) => ({
+                age: READ_AGE,
+                ...e,
+                title: `${e.title.slice(0, 110)} für Eltern und Kind`,
+              })),
+            },
+          ]),
+        ),
+      },
+    ]),
+  );
+  const core = (offers: readonly Offer[]) => offers.map((o) => [o.id, o.title, o.sessions.length]);
+
+  const plain = night.build(night.before, night.restingBefore);
+  const withAdded = (raws: Readonly<Record<string, ProviderRaw>>) =>
+    Object.fromEntries(
+      Object.entries(raws).map(([id, raw]): [string, ProviderRaw] => {
+        const own = plain.offers.filter((o) => o.providerId === id);
+        const added = Object.fromEntries(
+          own.map((o) => [
+            o.id,
+            { price: { value: { price: "99 €" }, ...proof }, age: { value: ADDED_AGE, ...proof } },
+          ]),
+        );
+        return [id, { ...raw, added }];
+      }),
+    );
+  const filled = night.build(night.before, night.restingBefore, { raws: withAdded(night.raws) });
+
+  it("die Ergänzungen stehen da, sonst ändert sich nichts", () => {
+    expect(core(filled.offers)).toEqual(core(plain.offers));
+    const isFilled = (o: Offer) => JSON.stringify(o.age) === JSON.stringify(ADDED_AGE);
+    expect(filled.offers.filter(isFilled).length).toBeGreaterThan(20);
+  });
+
+  it(
+    "nennt der Leser später ein anderes Alter, bleiben IDs, Titel und Termine",
+    () => {
+      const next = night.build(filled.file, filled.resting, { raws: withAdded(read) });
+      expect(core(next.offers)).toEqual(core(night.build(plain.file, plain.resting, { raws: read }).offers));
+      expect(next.offers.some((o) => o.age?.minMonths === READ_AGE.minMonths)).toBe(true);
+    },
+    BUILD_TIMEOUT_MS,
+  );
+
+  it(
+    "auch nach einer Nacht Ruhe",
+    () => {
+      const quiet = night.build(filled.file, filled.resting, { raws: withAdded(silent) });
+      const back = night.build(quiet.file, quiet.resting, { raws: withAdded(read) });
+      const plainQuiet = night.build(plain.file, plain.resting, { raws: silent });
+      const plainBack = night.build(plainQuiet.file, plainQuiet.resting, { raws: read });
+      expect(core(back.offers)).toEqual(core(plainBack.offers));
+    },
+    2 * BUILD_TIMEOUT_MS,
   );
 });

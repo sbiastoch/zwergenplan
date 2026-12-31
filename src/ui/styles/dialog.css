@@ -309,7 +309,8 @@
   .label span:not(.cap) {
     hyphens: auto;
   }
-  .label span:not(.cap) {
+  /* `b *`: Das Sternchen am Preis gehört zum Wert und bleibt so groß wie er (Plan 0100, N7) */
+  .label span:not(.cap, b *) {
     font-size: 0.875rem;
     font-weight: 450;
     color: var(--muted);

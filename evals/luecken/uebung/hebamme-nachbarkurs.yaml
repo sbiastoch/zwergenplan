@@ -1,0 +1,67 @@
+# Der einzige Betrag gehört zur Trageberatung und „3 Plätze frei“ zur Rückbildung; „6 Wochen nach der Geburt“ gilt der Mutter, nicht dem Kind.
+heute: "2027-01-04"
+anbieter: Hebammenpraxis Morgenrot
+hinweise: []
+seiten:
+  - url: https://example.org/morgenrot/
+    text: |-
+      Hebammenpraxis Morgenrot
+      Schwangerschaft
+      Geburt
+      Wochenbett
+      Kurse
+      Über mich
+      Kontakt
+      Herzlich willkommen in meiner Praxis!
+      Seit vielen Jahren begleite ich Familien vor, während und nach der Geburt.
+      Zur Zeit kann ich leider keine neuen Wochenbettbetreuungen annehmen (Geburtstermin Februar - April).
+      KURSE
+      Rückbildung mit Baby
+      Kräftigung für Beckenboden u. Rücken. Beginn frühestens 6 Wochen nach der Geburt, nach Kaiserschnitt 8 Wochen.
+      Mi 10.00 - 11.15 Uhr, 8 Abende bzw. Vormittage, ab 20.01.2027
+      Die Kosten übernimmt Ihre Krankenkasse vollständig, bitte Versichertenkarte mitbringen.
+      Es sind noch 3 Plätze frei.
+      Babymassage
+      Kleine Gruppe, max. 6 Babys. Do 9.30 - 10.30 Uhr, 4 x ab 21.01.2027
+      Für Babys ab 6 Wochen bis 6 Monate.
+      Anmeldung über das Kontaktformular.
+      Trageberatung
+      bei Ihnen zuhause od. in der Praxis, ca. 90 min
+      60,- € zzgl. Fahrtkosten
+      Akupunktur
+      ab der 36. Schwangerschaftswoche, Termine nach Absprache
+      Kontakt
+      Musterstr. 12, Hinterhaus
+      Tel. 0000-55501 (bitte auf Band sprechen)
+      Formular
+      Name*
+      E-Mail*
+      Voraussichtlicher Geburtstermin
+      Absenden
+      Impressum
+      Datenschutzerklärung
+angebote:
+  - titel: Babymassage
+    beschreibung: Massagekurs in kleiner Gruppe.
+    art: kurs
+    termine:
+      - 2027-01-21T09:30/2027-01-21T10:30
+      - 2027-01-28T09:30/2027-01-28T10:30
+      - 2027-02-04T09:30/2027-02-04T10:30
+      - 2027-02-11T09:30/2027-02-11T10:30
+    ort: Hebammenpraxis Morgenrot, Musterstr. 12
+    luecken:
+      preis: null
+      alter: 1-6
+      plaetze: null
+  - titel: Rückbildung mit Baby
+    beschreibung: Kräftigung für Beckenboden und Rücken, das Baby kommt mit.
+    art: kurs
+    termine:
+      - 2027-01-20T10:00/2027-01-20T11:15
+      - 2027-01-27T10:00/2027-01-27T11:15
+    ort: Hebammenpraxis Morgenrot, Musterstr. 12
+    luecken:
+      preis: Krankenkasse
+      alter: null
+      plaetze: frei

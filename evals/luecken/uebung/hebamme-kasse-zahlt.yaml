@@ -1,0 +1,72 @@
+# Nur die Rückbildung zahlt die Kasse ganz; der Beikostkurs nennt bloß einen möglichen Zuschuss ohne Betrag, und die Partnergebühr gehört zur Geburtsvorbereitung.
+heute: "2027-01-04"
+anbieter: Hebamme Mia Mustermann
+hinweise: []
+seiten:
+  - url: https://example.org/mustermann/kurse
+    text: |-
+      Hebamme Mia Mustermann
+      Willkommen
+      Leistungen
+      Kurse
+      Kosten
+      Downloads
+      Kontakt
+      Meine Kurse
+      Geburtsvorbereitung für Paare
+      Wochenendkurs, Sa 23.01.2027 und So 24.01.2027, jeweils 10 bis 16 Uhr
+      Für die Schwangere zahlt die Kasse, die Partnergebühr beträgt 95 €.
+      Rückbildungsgymnastik mit Kind
+      Do 14.01.2027, 11.00 - 12.00 Uhr, 10 Stunden
+      Der Kurs ist für Sie kostenfrei, ich rechne ihn komplett mit Ihrer Krankenkasse ab.
+      Versäumte Stunden stelle ich privat in Rechnung.
+      Beginn etwa 8 Wochen nach der Entbindung.
+      Beikost und Familienkost
+      Mo 25.01.2027, 10.00 - 12.00 Uhr
+      Für Eltern, deren Baby 4 bis 7 Monate alt ist. Babys sind willkommen.
+      Manche Krankenkassen geben auf Antrag einen Zuschuss von bis zu 30 €.
+      Babymassage
+      Mi 27.01.2027, 9.30 - 10.30 Uhr, 4 Termine
+      70 € (Selbstzahler, Öl u. Skript inklusive)
+      Leider schon belegt, ein weiterer Kurs ist für Mai geplant.
+      Was Sie mitbringen sollten
+      Bequeme Kleidung, dicke Socken, ein großes Handtuch.
+      Anmelden können Sie sich per E-Mail an kurse@example.org. Bitte Geburtsdatum des Kindes und Krankenkasse angeben.
+      Alle Kurse in der Praxis Lindenplatz 2, Eingang neben der Apotheke
+      Parkplätze hinter dem Haus
+      Impressum
+      Datenschutz
+      Webdesign: Beispielagentur
+angebote:
+  - titel: Rückbildungsgymnastik mit Kind
+    beschreibung: Rückbildung, das Baby ist dabei.
+    art: kurs
+    termine:
+      - 2027-01-14T11:00/2027-01-14T12:00
+      - 2027-01-21T11:00/2027-01-21T12:00
+    ort: Hebammenpraxis, Lindenplatz 2
+    luecken:
+      preis: Krankenkasse
+      alter: null
+      plaetze: null
+  - titel: Beikost und Familienkost
+    beschreibung: Vom ersten Brei zum Familientisch.
+    art: einmalig
+    termine:
+      - 2027-01-25T10:00/2027-01-25T12:00
+    ort: Hebammenpraxis, Lindenplatz 2
+    luecken:
+      preis: null
+      alter: 4-7
+      plaetze: null
+  - titel: Babymassage
+    beschreibung: Massagekurs am Mittwochvormittag.
+    art: kurs
+    termine:
+      - 2027-01-27T09:30/2027-01-27T10:30
+      - 2027-02-03T09:30/2027-02-03T10:30
+    ort: Hebammenpraxis, Lindenplatz 2
+    luecken:
+      preis: 70 €
+      alter: null
+      plaetze: ausgebucht

@@ -20,6 +20,10 @@
    "availability": {
     "status": "warteliste"
    },
+   "age": {
+    "minMonths": 12,
+    "maxMonths": 18
+   },
    "starts": [
     "2026-10-15T15:30:00+02:00",
     "2026-10-22T15:30:00+02:00",
@@ -51,6 +55,10 @@
    "category": "krabbel-spielgruppen",
    "availability": {
     "status": "warteliste"
+   },
+   "age": {
+    "minMonths": 19,
+    "maxMonths": 27
    },
    "starts": [
     "2026-10-13T15:00:00+02:00",
@@ -87,6 +95,10 @@
    "availability": {
     "status": "warteliste"
    },
+   "age": {
+    "minMonths": 3,
+    "maxMonths": 8
+   },
    "starts": [
     "2026-10-14T09:30:00+02:00",
     "2026-10-21T09:30:00+02:00",
@@ -120,6 +132,10 @@
    "availability": {
     "status": "unbekannt"
    },
+   "age": {
+    "minMonths": 8,
+    "maxMonths": 13
+   },
    "starts": [
     "2026-10-16T10:00:00+02:00",
     "2026-10-23T10:00:00+02:00",
@@ -150,6 +166,10 @@
    "category": "krabbel-spielgruppen",
    "availability": {
     "status": "unbekannt"
+   },
+   "age": {
+    "minMonths": 26,
+    "maxMonths": 30
    },
    "starts": [
     "2026-10-12T15:15:00+02:00",

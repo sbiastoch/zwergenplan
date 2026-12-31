@@ -1,0 +1,159 @@
+# Kursliste als JSON mit gleich benannten Kursen: Preis und Platzzahl hängen am Datensatz; ein leerer Preis wird nicht aus der abgelaufenen Preisliste der zweiten Seite ergänzt.
+heute: "2027-01-04"
+anbieter: Schwimmschule Otterbucht
+hinweise: []
+seiten:
+  - url: https://example.org/api/courses?group=kleinkind
+    text: |-
+      {
+      "data": {
+      "total": 6,
+      "items": [
+      {
+      "id": "k-4410",
+      "title": "Babyschwimmen 3 bis 11 Monate",
+      "start": "2027-01-19T09:00:00+01:00",
+      "units": 10,
+      "location": "Nordbad",
+      "price": "132.00",
+      "currency": "EUR",
+      "freePlaces": 0
+      },
+      {
+      "id": "k-4411",
+      "title": "Babyschwimmen 3 bis 11 Monate",
+      "start": "2027-01-19T09:45:00+01:00",
+      "units": 10,
+      "location": "Nordbad",
+      "price": "132.00",
+      "currency": "EUR",
+      "freePlaces": 6
+      },
+      {
+      "id": "k-4417",
+      "title": "Kleinkinderschwimmen ab 2 Jahre",
+      "start": "2027-01-21T15:00:00+01:00",
+      "units": 10,
+      "location": "Nordbad",
+      "price": "141.00",
+      "currency": "EUR",
+      "freePlaces": null
+      },
+      {
+      "id": "k-4420",
+      "title": "Babyschwimmen 3 bis 11 Monate",
+      "start": "2027-01-23T10:00:00+01:00",
+      "units": 11,
+      "location": "Südbad",
+      "price": "148.50",
+      "currency": "EUR",
+      "freePlaces": 1
+      },
+      {
+      "id": "k-4421",
+      "title": "Wasserflöhe mit Elternteil",
+      "start": "2027-01-23T10:45:00+01:00",
+      "units": 11,
+      "location": "Südbad",
+      "price": null,
+      "currency": "EUR",
+      "freePlaces": 4
+      },
+      {
+      "id": "k-4430",
+      "title": "Seepferdchen ab 5 Jahre",
+      "start": "2027-01-23T11:30:00+01:00",
+      "units": 11,
+      "location": "Südbad",
+      "price": "165.00",
+      "currency": "EUR",
+      "freePlaces": 3
+      }
+      ]
+      }
+      }
+  - url: https://example.org/preise
+    text: |-
+      Preise – Schwimmschule Otterbucht
+      Kurse
+      Preise
+      Bäder
+      FAQ
+      Gutscheine
+      Login
+      Warenkorb
+      Preisliste 2026
+      gültig bis 31.12.2026
+      Babyschwimmen (10 x 30 min)
+      118,00 €
+      Wasserflöhe (10 x 30 min)
+      121,00 €
+      Kleinkinderschwimmen (10 x 30 min)
+      126,00 €
+      Seepferdchen (10 x 45 min)
+      149,00 €
+      Die neuen Preise ab Januar 2027 stehen direkt bei den Kursen.
+      Der Badeintritt ist im Preis enthalten.
+      Verpasste Stunden können leider nicht nachgeholt werden.
+      Schwimmwindeln gibt's an der Kasse.
+      Einzelunterricht auf Anfrage, je nach Bad und Uhrzeit.
+      Geschwister schwimmen im selben Kurs 10 % günstiger.
+      Büro: Mo bis Do 9 bis 12 Uhr
+      AGB | Impressum | Datenschutz
+angebote:
+  - titel: Babyschwimmen
+    beschreibung: Babyschwimmen im Nordbad, dienstags um 9 Uhr.
+    art: kurs
+    termine:
+      - 2027-01-19T09:00/2027-01-19T09:30
+      - 2027-01-26T09:00/2027-01-26T09:30
+      - 2027-02-02T09:00/2027-02-02T09:30
+    ort: Nordbad
+    luecken:
+      preis: 132 €
+      alter: 3-11
+      plaetze: ausgebucht
+  - titel: Babyschwimmen
+    beschreibung: Babyschwimmen im Nordbad, dienstags um 9.45 Uhr.
+    art: kurs
+    termine:
+      - 2027-01-19T09:45/2027-01-19T10:15
+      - 2027-01-26T09:45/2027-01-26T10:15
+      - 2027-02-02T09:45/2027-02-02T10:15
+    ort: Nordbad
+    luecken:
+      preis: 132 €
+      plaetze: frei
+  - titel: Kleinkinderschwimmen
+    beschreibung: Schwimmkurs mit einem Elternteil im Nordbad.
+    art: kurs
+    termine:
+      - 2027-01-21T15:00/2027-01-21T15:30
+      - 2027-01-28T15:00/2027-01-28T15:30
+    ort: Nordbad
+    luecken:
+      preis: 141 €
+      alter: 24-36
+      plaetze: null
+  - titel: Babyschwimmen
+    beschreibung: Babyschwimmen im Südbad am Samstag.
+    art: kurs
+    termine:
+      - 2027-01-23T10:00/2027-01-23T10:30
+      - 2027-01-30T10:00/2027-01-30T10:30
+    ort: Südbad
+    luecken:
+      preis: 148,50 €
+      alter: 3-11
+      plaetze: wenige
+  - titel: Wasserflöhe
+    beschreibung: Wassergewöhnung mit einem Elternteil im Südbad.
+    art: kurs
+    termine:
+      - 2027-01-23T10:45/2027-01-23T11:15
+      - 2027-01-30T10:45/2027-01-30T11:15
+    ort: Südbad
+    luecken:
+      preis: null
+      alter: null
+      plaetze: frei

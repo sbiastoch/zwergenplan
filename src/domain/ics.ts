@@ -7,7 +7,7 @@
 import { endUnknown, mayDrop, sessionIndex } from "./agenda.ts";
 import { sessionKey } from "./ics-paths.ts";
 import type { CollectionItem, IcsContext, IcsSource } from "./ics-types.ts";
-import { maybeOffNote } from "./labels.ts";
+import { costText, maybeOffNote } from "./labels.ts";
 import type { Offer, Session } from "./schema.ts";
 import { toIcsUtc } from "./time.ts";
 
@@ -77,7 +77,7 @@ function description(offer: Offer, session: Session, ctx: IcsContext): string {
     `Anbieter: ${ctx.providerName}`,
     `Art: ${FORMAT_TEXT[offer.format]}${endUnknown(offer) ? ", weitere Termine beim Anbieter" : ""}`,
     offer.registration === "mit-anmeldung" ? "Anmeldung erforderlich" : "Ohne Anmeldung",
-    offer.cost === "kostenlos" ? "Kostenlos" : `Kostenpflichtig${offer.price ? `: ${offer.price}` : ""}`,
+    offer.cost === "kostenlos" ? "Kostenlos" : `Kostenpflichtig${offer.price ? `: ${costText(offer)}` : ""}`,
     `Infos: ${offer.url}`,
   ];
   return lines.join("\n");

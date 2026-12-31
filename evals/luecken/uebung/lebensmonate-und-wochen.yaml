@@ -1,0 +1,83 @@
+# Alter in Lebensmonaten, Wochen und halben Jahren; „6 bis 8 Wochen nach der Geburt“ betrifft die Mutter, und der Lebensmonat zählt eins mehr als die vollendeten Monate.
+heute: "2027-01-04"
+anbieter: Elternwerk Sonnenwinkel
+hinweise: []
+seiten:
+  - url: https://example.org/sonnenwinkel/kurse
+    text: |-
+      Elternwerk Sonnenwinkel
+      Kurse
+      Offene Treffs
+      Einzelberatung
+      Team
+      Presse
+      Kontakt
+      Neue Kurse ab Mitte Januar
+      Bitte schau genau auf das Alter, dann passt die Gruppe gut zusammen.
+      Sanfte Babymassage
+      Mo, 18.01.2027, 13.30-14.30 h, 5 Nachmittage
+      Dein Baby ist zwischen 6 Wochen und 5 Monaten alt.
+      Kosten: 74,-
+      Krabbelwerkstatt
+      Di, 19.01.2027, 9.30-10.45 h, 8 Termine
+      ab dem 7. Lebensmonat bis zum 1. Geburtstag
+      Kosten: siehe Aushang
+      Kletterzwerge
+      Do, 21.01.2027, 15.45-16.45 h, 6 Termine
+      ab 1½ Jahren, dein Kind sollte sicher laufen
+      Kosten: 57,-
+      Beckenboden-Kurs mit Babybetreuung
+      Fr, 22.01.2027, 9.00-10.00 h, 8 Termine
+      Einstieg 6 bis 8 Wochen nach der Geburt, bitte ärztlich abklären.
+      Kosten: 105,-, je nach Kasse gibt es einen Teil zurück
+      Offenes Wiegen
+      jeden Mittwoch 11.00-12.00 h, wieder ab Mi, 13.01.2027
+      Waage und Hebamme sind da, Tee auch.
+      Anmeldung
+      Schick uns eine kurze Mail mit Name, Kurs und Geburtsdatum an kurse@example.org.
+      Du bekommst innerhalb von 3 Tagen eine Antwort.
+      Winkelgasse 6, 1. Stock (kein Aufzug)
+      Impressum
+      Datenschutz
+angebote:
+  - titel: Sanfte Babymassage
+    beschreibung: Massagekurs für Babys.
+    art: kurs
+    termine:
+      - 2027-01-18T13:30/2027-01-18T14:30
+      - 2027-01-25T13:30/2027-01-25T14:30
+    ort: Elternwerk Sonnenwinkel, Winkelgasse 6
+    luecken:
+      preis: 74 €
+      alter: 1-5
+      plaetze: null
+  - titel: Krabbelwerkstatt
+    beschreibung: Krabbeln über Kissen und Rampen.
+    art: kurs
+    termine:
+      - 2027-01-19T09:30/2027-01-19T10:45
+      - 2027-01-26T09:30/2027-01-26T10:45
+    ort: Elternwerk Sonnenwinkel, Winkelgasse 6
+    luecken:
+      preis: null
+      alter: 6-12
+  - titel: Kletterzwerge
+    beschreibung: Klettern und Balancieren für Kinder, die laufen.
+    art: kurs
+    termine:
+      - 2027-01-21T15:45/2027-01-21T16:45
+      - 2027-01-28T15:45/2027-01-28T16:45
+    ort: Elternwerk Sonnenwinkel, Winkelgasse 6
+    luecken:
+      alter: 18-36
+      plaetze: null
+  - titel: Beckenboden-Kurs mit Babybetreuung
+    beschreibung: Training für Mütter, Babys werden nebenan betreut.
+    art: kurs
+    termine:
+      - 2027-01-22T09:00/2027-01-22T10:00
+      - 2027-01-29T09:00/2027-01-29T10:00
+    ort: Elternwerk Sonnenwinkel, Winkelgasse 6
+    luecken:
+      preis: 105 €
+      alter: null

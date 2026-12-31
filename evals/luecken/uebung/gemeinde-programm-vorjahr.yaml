@@ -1,0 +1,72 @@
+# Oben stehen noch die Kurse von Anfang 2026 mit altem Preis und „ausgebucht“; für 2027 gilt der neue Block, der beim Spieltreff weder Preis noch Alter wiederholt.
+heute: "2027-01-04"
+anbieter: Kirchengemeinde Musterheim-Ost
+hinweise:
+  - "Miniclub kostet 30 € im Vierteljahr."
+seiten:
+  - url: https://example.org/musterheim-ost/familien
+    text: |-
+      Ev. Kirchengemeinde Musterheim-Ost
+      Start
+      Wir sind für Sie da
+      Gottesdienst
+      Familien
+      Konfirmation
+      Posaunenchor
+      Gemeindebrief
+      Losung
+      Familien in der Gemeinde
+      Achtung: Es gilt immer der jeweils genannte Zeitraum!
+      Zeitraum Januar bis März 2026
+      Miniclub, ab Dienstag, 13.01.2026, 9.30 Uhr
+      30 € im Vierteljahr, z.Zt. ausgebucht
+      Spieltreff "Bauklötze", Sonntag, 08.02.2026, 15 bis 17 Uhr
+      Kinder bis 6 Jahre, 2 € je Familie
+      Kleidermarkt, Samstag, 14.03.2026
+      Zeitraum Januar bis März 2027
+      Miniclub, ab Dienstag, 12.01.2027, 9.30 bis 11 Uhr
+      36 € im Vierteljahr
+      Für Kinder von 10 Monaten bis 3 Jahren. Neue Familien können gern dazukommen, wir haben noch Platz für vier Kinder.
+      Spieltreff "Bauklötze", Sonntag, 07.02.2027, 15 bis 17 Uhr
+      Der Gemeindesaal wird zur Baustelle. Diesmal organisiert das Jugendteam den Nachmittag, die Einzelheiten stehen noch nicht fest.
+      Kirche Kunterbunt, Sonntag, 21.02.2027, 11 bis 13 Uhr
+      Stationen, Feierzeit, Mittagessen. Bitte bis Mittwoch, 17.02.2027 im Büro anmelden, damit das Essen reicht.
+      Gemeindebüro
+      Dorfstr. 27, Di 10 - 12, Do 16 - 18 Uhr
+      buero@example.org
+      Gemeindebrief herunterladen
+      Impressum
+      Datenschutz
+      Seite zuletzt bearbeitet im Dezember
+angebote:
+  - titel: Miniclub
+    beschreibung: Eltern-Kind-Gruppe am Dienstagvormittag.
+    art: regelmaessig
+    termine:
+      - 2027-01-12T09:30/2027-01-12T11:00
+      - 2027-01-19T09:30/2027-01-19T11:00
+    ort: Gemeindehaus Musterheim-Ost, Dorfstr. 27
+    luecken:
+      preis: 36 € im Vierteljahr
+      alter: 10-36
+      plaetze: frei
+  - titel: Spieltreff „Bauklötze“
+    beschreibung: Bauen und Spielen im Gemeindesaal.
+    art: einmalig
+    termine:
+      - 2027-02-07T15:00/2027-02-07T17:00
+    ort: Gemeindehaus Musterheim-Ost, Dorfstr. 27
+    luecken:
+      preis: null
+      alter: null
+      plaetze: null
+  - titel: Kirche Kunterbunt
+    beschreibung: Stationen, Feierzeit und Mittagessen.
+    art: einmalig
+    termine:
+      - 2027-02-21T11:00/2027-02-21T13:00
+    ort: Gemeindehaus Musterheim-Ost, Dorfstr. 27
+    luecken:
+      preis: null
+      alter: null
+      plaetze: null

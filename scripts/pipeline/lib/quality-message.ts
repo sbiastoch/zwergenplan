@@ -2,6 +2,7 @@
  * Was der Prüfer zu sehen bekommt (Plan 0075, E1), rein: das Angebot in Worten, wie die App es zeigt, und der passende
  * Ausschnitt der Website. Der fremde Text steht zuletzt und unter eigener Überschrift.
  */
+import { costText } from "../../../src/domain/labels.ts";
 import { REGIONS } from "../../../src/domain/regions.ts";
 import type { Offer, OpenVenue, Session } from "../../../src/domain/schema.ts";
 import { addDays, berlinIsoDate, formatGermanDate, isoWeekday } from "../../../src/domain/time.ts";
@@ -66,7 +67,7 @@ export function shownOffer(
     ...(end ? [`Letzter Termin: ${end}`] : []),
     `Uhrzeit: ${hours.slice(0, 4).join(" oder ")}`,
     `Alter: ${o.age ? `${o.age.minMonths} bis ${o.age.maxMonths} Monate` : "keine Angabe"}`,
-    `Preis: ${o.price ?? o.cost}`,
+    `Preis: ${o.price ? costText(o) : o.cost}`,
     `Anmeldung: ${o.registration}`,
     `Plätze: ${PLACES[o.availability.status]}${o.availability.note ? ` (${o.availability.note})` : ""}`,
     `Ort: ${venue ? placeText(venue) : "unbekannt"}`,
