@@ -220,6 +220,23 @@ Je Stufe ein Commit oder mehrere, jeder mit grünem `pnpm verify`; je Stufe `/ar
 
 Mit Dauer heißt, die Suche endete von selbst. „Offen“ sind Websites einer ganzen Stadt, eines Großvereins oder einer Volkshochschule; dafür gibt es E3.
 
+## Schattenläufe der Stufe 2 (2026-12-31)
+
+Jede Seite ganz neu gelesen (`--neu-lesen alle`), mit der Fassung des Branches gegen den Bestand auf `main`:
+
+| Netz | Angebote | Termine | IDs verloren | Neu |
+|---|---|---|---|---|
+| Nürnberg und Fürth | 416 → 426 | 8.730 → 9.008 | 0 | 7 Gruppen der Postis Sportschule, 2 Kinderdiscos, 1 Familienfreizeit |
+| Düsseldorf | 818 → 853 | 10.271 → 10.594 | 0 | 8 Kaiserswerther, 3 Kunstpalast, 3 AWO; 21 der ASG zählen nicht, siehe unten |
+| Oldenburg | 129 → 129 | 2.375 → 2.375 | 0 | nichts |
+| Potsdam | 118 → 120 | 3.571 → 3.573 | 0 | eine Kleidertauschbörse, ein Beikostabend |
+
+- **ASG:** Im großen Lauf antwortete der Server mit HTTP 503. Einzeln wiederholt: 131 → 135 Angebote, keine ID verloren, drei Reihen enden wegen eines Feiertags eine Woche später.
+- **Ein Angebot mit weniger Terminen:** „Café Clementinchen donnerstags“ (AWO Düsseldorf) 10 → 5. Die Seite ist dieselbe, das Modell las sie anders.
+- **ID-Gate:** Die Dienstagsgruppe von St. Jobst wurde gehalten, ihr Bestand bleibt.
+- **Kalender (Arch-Review, Minor 3):** Bei allen zehn iCal-Anbietern mit anderem Text fehlen nur ein bis fünf Zeilen, die der Tageswechsel erklärt; keine Reihe wurde kürzer.
+- **Dauer** mit voller Neulesung: Nürnberg und Fürth 64 Min., ohne Abbruch und ohne `limit`. Im Alltag liest die Nacht nur, was neu ist.
+
 ## Review (2026-12-31) – Verdict: Freigabe mit Änderungen, eingearbeitet
 
 ### Dritte Prüfung

@@ -146,6 +146,10 @@ Je Stufe jede Schutzregel einmal ausgebaut: Ein Test wird rot. E2E: Stufe 1 lös
 - **Stufe 1:** ChurchDesk 35 Seiten bis 30.12.2027; Olantis ohne Zeile im Bericht. Schattenlauf Linksrheinisch: Die Eltern-Kind-Gruppen reichen bis Dezember, keine ID mit künftigem Termin geht verloren.
 - **Stufe 2:** Babyfit 48 Kurse; AGB bis 20.12.2027; Kunsthalle 4 Stände; Gostenhof bis 1.12.2027; EFG bis 18.3.2027; Oldenburg zweimal bis zum letzten Eintrag. Schattenlauf der betroffenen Anbieter: keine verlorene ID, Babyfit bekommt die fehlenden Kurse (ohne Wiefelstede, siehe `hint` im Katalog), „griffbereitMINI“ reicht bis Dezember. Dauer des Abrufs vorher und nachher; erwartet sind einige Minuten mehr, nebenläufig zu den übrigen Hosts.
 
+## Ergebnis (2026-12-31)
+
+**Stufe 1.** Auf 269 gespeicherten Seiten ändern sich nur die sechs erwarteten. Schattenlauf Linksrheinisch: 35 ChurchDesk-Seiten bis 28.12.2027, alle drei Angebote behalten ihre ID. Ihre Termine sind dieselben wie vorher, aber jetzt von der Seite belegt statt aus „wöchentlich“ erschlossen.
+
 ## Schritte
 
 1. Stufe 1 mit Tests 1 bis 3, Prüfung, `pnpm verify`, mit Plan 0102, Stufe 2, nach `main`.
