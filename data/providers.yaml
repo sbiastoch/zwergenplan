@@ -2681,6 +2681,10 @@
     - url: https://www.nuernberg.de/imperia/md/fisch/dokumente/programmjanfeb24.pdf
       kind: pdf
       use: termine
+    - url: https://www.nuernberg.de/internet/asd_fisch/temp_2_bitte_pruefen.html
+      kind: html
+      use: termine
+      auto: 2026-12-31
   availability:
     shown: nein
     how: "Keine Platzanzeige; Mini-FiSche: 'Bitte erkundigen Sie sich nach freien Plätzen'"
