@@ -143,7 +143,7 @@
    "inputHash": "72bbae023d6bc43f2bc6e93148b22ad3c27649769fa759f87f9ae7881f5799a3",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T11:10:58+01:00",
+   "checkedAt": "2026-12-31T23:28:59+01:00",
    "changedAt": "2026-12-29T21:25:58+01:00",
    "read": {
     "whole": "2026-12-29T21:25:58+01:00",
@@ -502,31 +502,32 @@
      }
     }
    ],
-   "inputHash": "4e1d5bc3cda3e9c811629d9459457c7ef1ea7cd4b6540130392ce497634cbbb0",
+   "inputHash": "f9b2da3d41caa66ce9711b9d86c7d96d623c1e4f27ca24941998d877031f8209",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T11:10:58+01:00",
+   "checkedAt": "2026-12-31T23:28:59+01:00",
    "changedAt": "2026-12-29T22:23:22+01:00",
    "read": {
-    "whole": "2026-12-31T10:19:13+01:00",
+    "whole": "2026-12-31T23:28:59+01:00",
     "until": "2027-12-31",
     "excerpt": "941d227b6fc5c33a",
     "lines": "_FSARswB7KFTbaJ1EMl3w_fAtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFklSUbQ7kfA6hIORl1JaPaV8SR1j8vA1eGpod6pSUbQ7kfA6hIOywENvytsEcaIj8vA1eGpod6pSUbQ7kfA6hIOIrAledaV8SR1j8vA1eGpod6pSUbQ7kiVIgyape1CF6aV8SR1j8vA1eGpod6pSUbQ7kokJ0azpe1CF6tsEcaIj8vA1eGpod6pSUbQ7kiVIgyaLdE_WHaV8SR1j8vA1eGpod6pSUbQ7kRKUzxJmWmAOotsEcaIj8vA1eGpod6pSUbQ7kNJiHb8mzCuT0tsEcaIj8vA1eGpod6pSUbQ7kwsEGbVmzCuT0aV8SR1j8vA1eGpod6pSUbQ7kRKUzxJm5oqMPaV8SR1j8vA1eGpod6pSUbQ7k0s5iFtNaFl40tsEcaIj8vA1eGpod6pSUbQ7ks3aslFE_cdNvtsEcaIj8vA1eGpod6pSUbQ7k91AI2YE_cdNvaV8SR1j8vA1eGpod6pSUbQ7ks3aslFaqIZmraV8SR1j8vA1eGpod6pSUbQ7kokJ0az1_kYCLtsEcaIj8vA1eGpod6pglZTWySUbQ7khJBLFl",
     "days": "5-11",
     "at": [
-     "4-17,90-104",
-     "4-23,90-104",
-     "4-29,90-104",
-     "4-35,90-104",
-     "4-41,90-104",
-     "4-47",
-     "4-11,78-83",
-     "4-11,84-89",
-     "91-95",
-     "97-101"
+     "13-17",
+     "19-23",
+     "25-29",
+     "31-35",
+     "37-41",
+     "43-47",
+     "79-83",
+     "85-89",
+     "90-95",
+     "96-101"
     ],
     "other": {
-     "ab-3": "48-77"
+     "ab-3": "49-77",
+     "vorbei": "4-11"
     },
     "details": {
      "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=249&date=182382": "Qc0GJ97C",
@@ -536,17 +537,84 @@
      "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=254&date=182195": "UmdOjod7",
      "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=251&date=187891": "ob7v4SMw",
      "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=256&date=181888": "YUx1VKey",
-     "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=264&date=181798": "IOa_q3pp",
+     "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=264&date=181798": "MK465PQ3",
      "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=778&date=187827": "bD5TQuPJ",
      "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=262&date=181914": "ByRrh3RU",
      "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=266&date=181736": "aDvPNSUK",
-     "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=274&date=181573": "IGyvM1HQ",
+     "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=274&date=181573": "QsFIKth-",
      "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=777&date=187943": "ZIlyT1dX",
      "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=271&date=181648": "wUehcxRW",
      "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=273&date=182121": "qSw2DfOl"
     }
    },
-   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
+   "partsHash": "ef5383899b89bd4b8fe6efe675ef5f179da0013be4d5f7930160f0dc86fd59eb"
   }
+ },
+ "asked": {
+  "qx90382l": {
+   "price": {
+    "on": "2026-12-31",
+    "text": "0QDiuuHczKA7"
+   }
+  },
+  "umez7bln": {
+   "price": {
+    "on": "2026-12-31",
+    "text": "0QDiuuHczKA7"
+   }
+  },
+  "eurj9jhr": {
+   "price": {
+    "on": "2026-12-31",
+    "text": "0QDiuuHczKA7"
+   }
+  },
+  "fl34061p": {
+   "price": {
+    "on": "2026-12-31",
+    "text": "0QDiuuHczKA7"
+   }
+  },
+  "66xe6m3z": {
+   "price": {
+    "on": "2026-12-31",
+    "text": "0QDiuuHczKA7"
+   }
+  },
+  "8fbz8b92": {
+   "price": {
+    "on": "2026-12-31",
+    "text": "0QDiuuHczKA7"
+   }
+  },
+  "585mi7pn": {
+   "price": {
+    "on": "2026-12-31",
+    "text": "0QDiuuHczKA7"
+   }
+  },
+  "4j6stu06": {
+   "price": {
+    "on": "2026-12-31",
+    "text": "0QDiuuHczKA7"
+   }
+  },
+  "smtoq967": {
+   "price": {
+    "on": "2026-12-31",
+    "text": "0QDiuuHczKA7"
+   }
+  },
+  "luhdvj0q": {
+   "price": {
+    "on": "2026-12-31",
+    "text": "0QDiuuHczKA7"
+   }
+  }
+ },
+ "pageSearch": {
+  "on": "2026-12-31",
+  "result": "fehler",
+  "fails": 1
  }
 }

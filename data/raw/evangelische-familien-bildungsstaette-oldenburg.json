@@ -5198,7 +5198,7 @@
    "inputHash": "bb070116bbbabc86b4627ae53ef297e217b8b325f6a6199372f037fee08e3506",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T11:10:58+01:00",
+   "checkedAt": "2026-12-31T23:28:59+01:00",
    "changedAt": "2026-12-31T10:19:13+01:00",
    "read": {
     "whole": "2026-12-30T01:19:47+01:00",
@@ -7361,7 +7361,7 @@
    "inputHash": "02d69e01eae1e77aa89cbbb176dff0709804417ae2bb27edcceddd1b02853db4",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T11:10:58+01:00",
+   "checkedAt": "2026-12-31T23:28:59+01:00",
    "changedAt": "2026-12-31T10:19:13+01:00",
    "read": {
     "whole": "2026-12-30T01:19:47+01:00",
@@ -7456,5 +7456,171 @@
    "reason": "kein-treffer",
    "lastTry": "2026-12-29"
   }
- ]
+ ],
+ "added": {
+  "q2zpf5sj": {
+   "price": {
+    "value": {
+     "price": "110,00 €"
+    },
+    "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Rueckbildungsgymnastik-mit-Baby/V13028",
+    "keys": [
+     "VcjIF6",
+     "rAGXKR"
+    ],
+    "on": "2026-12-31",
+    "confirmedAt": "2026-12-31T23:31:36+01:00"
+   }
+  },
+  "h50q6ayj": {
+   "price": {
+    "value": {
+     "price": "110,00 €"
+    },
+    "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Rueckbildungsgymnastik-mit-Baby/V13027",
+    "keys": [
+     "ut7wUY",
+     "rAGXKR"
+    ],
+    "on": "2026-12-31",
+    "confirmedAt": "2026-12-31T23:31:36+01:00"
+   }
+  },
+  "xxy2v67e": {
+   "price": {
+    "value": {
+     "price": "110,00 €"
+    },
+    "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Rueckbildungsgymnastik-mit-Baby/V13026",
+    "keys": [
+     "guwGt1",
+     "rAGXKR"
+    ],
+    "on": "2026-12-31",
+    "confirmedAt": "2026-12-31T23:31:36+01:00"
+   }
+  },
+  "w39iwhfp": {
+   "price": {
+    "value": {
+     "price": "23,00 € pro Person, Kinder unter 5 Jahren gebührenfrei"
+    },
+    "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Waldentdeckertage-fuer-Familien/V17015",
+    "keys": [
+     "u3WBBP",
+     "CTaYQ3tmrTiTkPtAEN"
+    ],
+    "on": "2026-12-31",
+    "confirmedAt": "2026-12-31T23:31:36+01:00"
+   }
+  },
+  "yq6y0m2s": {
+   "price": {
+    "value": {
+     "price": "23,00 € pro Person, Kinder unter 5 Jahren gebührenfrei"
+    },
+    "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Waldentdeckertage-fuer-Familien/V17014",
+    "keys": [
+     "MIW-jy",
+     "CTaYQ3tmrTiTkPtAEN"
+    ],
+    "on": "2026-12-31",
+    "confirmedAt": "2026-12-31T23:31:36+01:00"
+   }
+  }
+ },
+ "asked": {
+  "q2zpf5sj": {
+   "price": {
+    "on": "2026-12-31",
+    "text": "_ckwsHny_4Wi"
+   },
+   "age": {
+    "on": "2026-12-31",
+    "text": "_ckwsHny_4Wi"
+   }
+  },
+  "h50q6ayj": {
+   "price": {
+    "on": "2026-12-31",
+    "text": "_ckwsHny_4Wi"
+   },
+   "age": {
+    "on": "2026-12-31",
+    "text": "_ckwsHny_4Wi"
+   }
+  },
+  "xxy2v67e": {
+   "price": {
+    "on": "2026-12-31",
+    "text": "_ckwsHny_4Wi"
+   },
+   "age": {
+    "on": "2026-12-31",
+    "text": "_ckwsHny_4Wi"
+   }
+  },
+  "w39iwhfp": {
+   "price": {
+    "on": "2026-12-31",
+    "text": "_ckwsHny_4Wi"
+   },
+   "age": {
+    "on": "2026-12-31",
+    "text": "_ckwsHny_4Wi"
+   }
+  },
+  "yq6y0m2s": {
+   "price": {
+    "on": "2026-12-31",
+    "text": "_ckwsHny_4Wi"
+   },
+   "age": {
+    "on": "2026-12-31",
+    "text": "_ckwsHny_4Wi"
+   }
+  },
+  "yk5hijol": {
+   "age": {
+    "on": "2026-12-31",
+    "text": "Hh8pbS0vY4Df"
+   }
+  }
+ },
+ "factPages": [
+  {
+   "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Rueckbildungsgymnastik-mit-Baby/V13026",
+   "kind": "html",
+   "since": "2026-12-31",
+   "used": "2026-12-31"
+  },
+  {
+   "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Rueckbildungsgymnastik-mit-Baby/V13027",
+   "kind": "html",
+   "since": "2026-12-31",
+   "used": "2026-12-31"
+  },
+  {
+   "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Rueckbildungsgymnastik-mit-Baby/V13028",
+   "kind": "html",
+   "since": "2026-12-31",
+   "used": "2026-12-31"
+  },
+  {
+   "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Waldentdeckertage-fuer-Familien/V17014",
+   "kind": "html",
+   "since": "2026-12-31",
+   "used": "2026-12-31"
+  },
+  {
+   "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Waldentdeckertage-fuer-Familien/V17015",
+   "kind": "html",
+   "since": "2026-12-31",
+   "used": "2026-12-31"
+  }
+ ],
+ "pageSearch": {
+  "on": "2026-12-31",
+  "result": "gefunden"
+ }
 }
