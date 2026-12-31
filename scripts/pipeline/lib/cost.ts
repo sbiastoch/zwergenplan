@@ -114,12 +114,16 @@ export const NIGHT_BRAKES: Brakes = { maxCalls: 500, maxTokens: 3_200_000 };
 export const DISCOVER_BRAKES: Brakes = { maxCalls: 1500, maxTokens: 150_000_000 };
 
 /**
- * Standard der Pflege (Plan 0049, E5), je Lauf: höchstens 5 Ertragsbeweise je Anbieter. S3 setzt die Grenzen auf das
- * Doppelte des größten gemessenen vollständigen Laufs (ADR 0033, Punkt 7).
+ * Standard der Pflege (Plan 0049, E5), je Lauf: jeder Kandidat jedes Anbieters bekommt einen Ertragsbeweis (Plan 0097,
+ * E2, E4). Hochgerechnet aus dem Lauf vom 2026-12-30 (137 Aufrufe für 44 von 67 Anbietern) und verdoppelt (ADR 0033,
+ * Punkt 7).
  */
-export const PFLEGE_BRAKES: Brakes = { maxCalls: 300, maxTokens: 30_000_000 };
-/** Zeitbudget der Pflege in Minuten (E5); der Job hat 90 Minuten mehr (`BUDGET_PFLEGE` in discover.yml) */
-export const PFLEGE_BUDGET_MIN = 120;
+export const PFLEGE_BRAKES: Brakes = { maxCalls: 600, maxTokens: 30_000_000 };
+/**
+ * Zeitbudget der Pflege in Minuten (E5); der Job hat 90 Minuten mehr (`BUDGET_PFLEGE` in discover.yml). 120 reichten für
+ * 44 bis 54 von 67 Anbietern, und zwar jede Woche dieselben (Plan 0097, E4).
+ */
+export const PFLEGE_BUDGET_MIN = 240;
 /**
  * Zeitbudget des Entdeckens in Minuten (`RUN_BUDGET_MIN`); der Job hat 90 Minuten mehr, 330 (Plan 0050, E8: der
  * Geocoder wartet nach der Policy 15 s je Anfrage, Qualität geht vor Laufzeit). Hier neben `PFLEGE_BUDGET_MIN`, damit
@@ -136,7 +140,7 @@ export const DISCOVER_BUDGET_MIN = 240;
 export const JUDGE_BRAKES: Brakes = { maxCalls: 60, maxTokens: 6_000_000 };
 
 /**
- * Grenzen des Aufnahme-Richters und der zweiten Instanz je Nacht (Plan 0097). Eine angehängte Seite braucht meist je einen
+ * Grenzen des Aufnahme-Richters und der zweiten Instanz je Nacht (Plan 0098). Eine angehängte Seite braucht meist je einen
  * Aufruf; was nicht drankommt, wartet eine Nacht und erscheint so lange nicht
  */
 export const ADMISSION_BRAKES: Brakes = { maxCalls: 60, maxTokens: 6_000_000 };

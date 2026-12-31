@@ -140,7 +140,7 @@ const Programme = z.strictObject({
   /** kurzer Extraktionshinweis für das Modell, ohne Datum (das veraltet) */
   hint: Hint.optional(),
   /**
-   * An diesem Tag von der Pflege angehängt (Plan 0097): Von der Seite erscheint nur, was der Aufnahme-Richter für neu
+   * An diesem Tag von der Pflege angehängt (Plan 0098): Von der Seite erscheint nur, was der Aufnahme-Richter für neu
    * hält. Ohne das Feld gilt sie als von Hand gepflegt, und alles erscheint
    */
   auto: IsoDate.optional(),
@@ -329,7 +329,7 @@ export const OfferFields = z.strictObject({
    */
   endMayShift: z.literal(true).optional(),
   /**
-   * Seit diesem Lauf nennt keine Seite den begonnenen Kurs mehr, und er bleibt nur für die Merkliste (Plan 0068, E1). Das
+   * Seit diesem Lauf nennt keine Seite den begonnenen Kurs mehr, und er bleibt nur für Merkliste und Anbieter-Sheet (Plan 0068, E1; Plan 0097, E1). Das
    * Detail nennt den Tag (ADR 0048). Verschwindet, sobald eine Seite ihn wieder nennt.
    */
   unlistedSince: Instant.optional(),

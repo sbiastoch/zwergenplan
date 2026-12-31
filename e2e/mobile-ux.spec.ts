@@ -703,6 +703,15 @@ const VIEWS: Record<string, (page: Page) => Promise<void>> = {
     await providerRow(page, "Ev.-Luth. Kirchengemeinde").click();
     await expect(page.getByRole("dialog", { name: "Anbieter" }).getByTestId("offer")).toHaveCount(1);
   },
+  // Plan 0097, E1: Sprungmarke und Abschnitt „Laufende Kurse“; am 20.10. läuft PEKiP seit einer Woche
+  "anbieter-sheet-laufend": async (page) => {
+    await page.clock.setFixedTime(new Date("2026-10-20T12:00:00+02:00"));
+    await page.goto("./?ansicht=anbieter");
+    await providerRow(page, "Familientreff Beispielhof").click();
+    const dialog = page.getByRole("dialog", { name: "Anbieter" });
+    await dialog.getByRole("button", { name: "Dazu 1 laufender Kurs" }).click();
+    await expect(dialog.getByRole("heading", { name: "Laufende Kurse (1)" })).toBeFocused();
+  },
   "anbieter-sheet-leer": async (page) => {
     await openProviders(page);
     await providerRow(page, "Turnverein Beispiel").click();

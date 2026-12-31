@@ -152,8 +152,8 @@ export const ICAL_HEADING = "## ICAL\n";
  * Fassung des Codes, der den Eingabetext und seine Zeilen erzeugt (`extractPage`, `programmeText`, `normalizeLines`, PDF,
  * iCal; Plan 0049, Nachtrag 2, B1). Ändert er sich, sehen viele Zeilen neu aus, ohne dass sich eine Seite geändert hat;
  * ohne neue Epoche liefen diese Lesungen am ID-Gate vorbei. Erhöhen, wenn der Pin-Test in `input-epoch.test.ts` rot wird
- * oder sich die Nachricht oder die Teilung ändert (ADR 0041, Grenzen), auch bei Text, den der Pin nicht kennt (zuletzt 5:
- * Buchungsknöpfe ohne Text, `markBookingLinks` in `lib/html-extract.ts`).
+ * oder sich die Nachricht oder die Teilung ändert (ADR 0041, Grenzen), auch bei Text, den der Pin nicht kennt (5:
+ * Buchungsknöpfe ohne Text, `markBookingLinks` in `lib/html-extract.ts`; 6: Termine in Formularen, `keepSchedules` dort).
  *
  * Grenzen des Pins (Arch-Review B, M1):
  * - Der Abruf (`io/http.ts`) liegt vor `programmeText` und ist nicht pinbar. Ändert er, was die Seiten liefern, muss
@@ -161,7 +161,7 @@ export const ICAL_HEADING = "## ICAL\n";
  * - `LLM_MODEL_FALLBACK` gehört bewusst nicht zur Fassung: Über das Gate entscheidet die Fassung des Laufs, nicht welches
  *   Modell am Ende geantwortet hat.
  */
-export const INPUT_EPOCH = 5;
+export const INPUT_EPOCH = 6;
 
 /**
  * Prüfsumme der Fassung, mit der ein Lauf liest. `"neu"` stand für die Abrufart, als es noch zwei gab; es bleibt, sonst

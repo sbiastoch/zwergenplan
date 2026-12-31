@@ -1,5 +1,5 @@
 /**
- * Fälle für den Aufnahme-Richter (Plan 0097, E5), rein: erfundene Seiten im Aufbau echter, mit dem richtigen Urteil je
+ * Fälle für den Aufnahme-Richter (Plan 0098, E5), rein: erfundene Seiten im Aufbau echter, mit dem richtigen Urteil je
  * Angebot. `evals/aufnahme/uebung` dient der Anleitung, `pruefung` nur der Auswahl, `zweite` der zweiten Instanz.
  */
 import { z } from "zod";

@@ -1,4 +1,4 @@
-# Plan 0097 – Richter je Angebot, dann Pflege und Entdecken ohne Handarbeit
+# Plan 0098 – Richter je Angebot, dann Pflege und Entdecken ohne Handarbeit
 
 Status: in Umsetzung
 Datum: 2026-12-30

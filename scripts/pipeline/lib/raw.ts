@@ -51,7 +51,7 @@ export const ADMISSION_KINDS = ["neu", "vorhanden", "widerspruch", "fremd", "fal
 /** Gegenstück auf derselben Seite: Es hat noch keine Angebots-ID, wenn das Urteil fällt */
 export const SAME_PAGE = "seite";
 
-/** Urteil über ein Angebot einer Seite mit `auto` (Plan 0097, P1) */
+/** Urteil über ein Angebot einer Seite mit `auto` (Plan 0098, P1) */
 export const Verdict = z.strictObject({
   kind: z.enum(ADMISSION_KINDS),
   /** Tag des letzten Urteils, auch wenn es das alte bestätigt */
@@ -408,12 +408,12 @@ export const UnitState = z
      */
     detailsFailing: z.strictObject({ reason: z.string().min(1), since: Instant }).optional(),
     /**
-     * Eine andere Seite des Anbieters widerspricht einem Angebot von hier, und sie hat wahrscheinlich recht (Plan 0097,
+     * Eine andere Seite des Anbieters widerspricht einem Angebot von hier, und sie hat wahrscheinlich recht (Plan 0098,
      * P4a): Der nächste Lauf liest diese einmal ganz neu
      */
     rereadFor: z.strictObject({ against: z.string().min(1), on: z.iso.date() }).optional(),
     /**
-     * Die Pflege hat die Seite angehängt (Plan 0097). `checks`: Tage, an denen die zweite Instanz ein gezeigtes Angebot
+     * Die Pflege hat die Seite angehängt (Plan 0098). `checks`: Tage, an denen die zweite Instanz ein gezeigtes Angebot
      * nachprüfte, und ob es blieb; steht hier, weil die Notbremse auch zählt, was die Seite nicht mehr nennt.
      * `withdrawn`: Titel zurückgenommener Angebote, die nur die zweite Instanz wieder aufnimmt. `open`: Urteile fehlen
      * seit diesem Tag, weil der Richter nicht drankam oder (`failed`) an der Seite scheiterte

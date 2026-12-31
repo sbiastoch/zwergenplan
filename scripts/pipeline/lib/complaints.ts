@@ -12,7 +12,7 @@ import { otherThanListed } from "./listed-sessions.ts";
 import { isSection, type Line } from "./passages.ts";
 import { otherPlaces, type Venue } from "./place-evidence.ts";
 import type { OtherReason, RawEvent } from "./raw.ts";
-import { isRelevant, mentionsChild, namesAgedGroup } from "./relevance.ts";
+import { isRelevant, mentionsChild, namesAgedGroup, namesUnderThree } from "./relevance.ts";
 import type { ExpandWindow } from "./schedule.ts";
 import { isSeriesHead, parseDateLine } from "./series.ts";
 import { coreWords, kindWords } from "./similar.ts";
@@ -287,6 +287,9 @@ export function complaintsOf(answered: Answered): string[] {
     }
     if (reason === "kein-kinderangebot" && namesChildren(row.text))
       out.push(`${whereOf([row])}: ${reason}, aber die Zeile nennt etwas für kleine Kinder`);
+    // Wörter wie „Baby“ stehen auch bei Säuglingspflege und Erster Hilfe, eine Altersspanne nicht (Plan 0097, E8)
+    if ((reason === "ohne-kind" || reason === "ab-3") && namesUnderThree(row.text))
+      out.push(`${whereOf([row])}: ${reason}, aber die Zeile nennt ein Alter unter 3 Jahren`);
   }
   return out;
 }

@@ -2,7 +2,20 @@
 
 /** Baby-/Kleinkindbezug. Bewusst großzügig: Die Relevanz entscheiden am Ende Modell und Ertragsbeweis. */
 const RELEVANT =
-  /bab(y|ies)|krabbel|kleinkind|eltern[- ]kind|kinderwagen|still(caf|treff|gruppe)|pekip|zwerge|allerkleinsten|ab\s*(0|1|2)\s*(jahr|j\.|\+)|ab\s*\d+\s*monat|0\s*[-–bis]+\s*3|u3|mutter[- ]kind|vater[- ]kind|papa[- ]kind|miniclub|musikzwerge|säugling|fenkid|babymassage|rückbildung|fingerspiel|wiegenl|mini[- ]?(club|gruppe|konzert)|familiencaf|elterncaf|spielgruppe/i;
+  /bab(y|ies)|krabbel|kleinkind|eltern[- ]kind|kinderwagen|still(caf|treff|gruppe)|pekip|zwerge|allerkleinsten|ab\s*(0|1|2)\s*(jahr|j\.|\+)|ab\s*\d+\s*monat|0\s*[-–bis]+\s*3|u3|mutter[- ]kind|vater[- ]kind|papa[- ]kind|miniclub|musikzwerge|säugling|fenkid|babymassage|rückbildung|fingerspiel|wiegenl|mini[- ]?(club|gruppe|konzert|kirche|gottesdienst)|familiencaf|elterncaf|spielgruppe/i;
+
+/**
+ * Alter unter 3 als Spanne oder Grenze (Plan 0097, E8): „1 - 3 Jahre“, „2,5 bis 6 Jahren“, „1- bis 3-Jährige“, „zwischen 1
+ * und 3 Jahren“, „6-12 Monaten“, „bis 3 Jahre“; nicht „10-12 Jahre“, „4 bis 6 Jahre“ oder „1.-4. Klasse“.
+ */
+const UNDER_THREE = new RegExp(
+  [
+    String.raw`(?<![\d.,])[012](?:[.,]\d)?\s*(?:[-–]\s*bis|[-–]|bis|und)\s*(?:ca\.\s*)?\d+(?:[.,]\d+)?[\s-]*(?:jahr|jähr|j\.)`,
+    String.raw`(?<![\d.,])[0-3]?\d\s*(?:[-–]\s*bis|[-–]|bis|und)\s*(?:ca\.\s*)?\d+[\s-]*monat`,
+    String.raw`(?:bis|unter)\s*(?:zu\s*)?(?:ca\.\s*)?[1-3][\s-]*(?:jahr|jähr|j\.)`,
+  ].join("|"),
+  "i",
+);
 
 /**
  * Woran zu erkennen ist, dass ein kleines Kind dabei ist, noch großzügiger als `RELEVANT`: Fehlt jedes dieser Wörter, ist
@@ -26,8 +39,15 @@ const AGED_GROUP =
 export const namesAgedGroup = (hint: string, text: string): boolean =>
   [...hint.matchAll(AGED_GROUP)].some(([, name = ""]) => !NO_GROUP.test(name) && text.includes(name));
 
+/** „für Kinder unter 3 Jahren nicht geeignet“, „kein Einlass bis 3 Jahre“: Das Alter steht da, weil es ausgeschlossen ist */
+const NOT_UNDER_THREE =
+  /(?<!\p{L})(?:nicht|kein\p{L}*)\s[^.,;:]{0,30}(?:bis|unter)\s*(?:zu\s*)?[1-3]\s*jahr\p{L}*|(?:bis|unter)\s*(?:zu\s*)?[1-3]\s*jahr\p{L}*\s+(?:leider\s+|noch\s+)?nicht\s+(?:geeignet|empfohlen|zugelassen|erlaubt|möglich)/giu;
+/** Nennt der Text ein Alter unter 3 als Spanne oder Grenze, ohne es auszuschließen? */
+export const namesUnderThree = (text: string): boolean => UNDER_THREE.test(text.replace(NOT_UNDER_THREE, " "));
+
 export function isRelevant(...texts: Array<string | null | undefined>): boolean {
-  return RELEVANT.test(texts.filter(Boolean).join(" "));
+  const text = texts.filter(Boolean).join(" ");
+  return RELEVANT.test(text) || UNDER_THREE.test(text);
 }
 
 /**

@@ -70,8 +70,8 @@
  *                                               für alle fünf LLM_*-Variablen, soweit nicht gesetzt.
  *                                               --model/--effort: Suche und Bewerten (vor LLM_*_DISCOVER).
  *   pflege [--region <id> | --netz <netz>] [--only a,b] [--dry-run] [--katalog <datei>] [--run-dir <pfad>]
- *                                               Pflege bekannter Anbieter (Plan 0049, E5): Website erkunden, bis zu 5
- *                                               Kandidatenseiten je Anbieter per Ertragsbeweis prüfen (Modell wie der
+ *                                               Pflege bekannter Anbieter (Plan 0049, E5): Website erkunden, jede
+ *                                               Kandidatenseite per Ertragsbeweis prüfen (Modell wie der
  *                                               Nachtlauf, LLM_MODEL_EXTRACT/LLM_EFFORT_EXTRACT), Bericht nach
  *                                               runs/<heute>/pflege/. --dry-run: Zustand und Liste „würde anhängen“ nur
  *                                               dorthin, nichts nach data/. Ohne: je Anbieter bis zu 3 Seiten an
@@ -79,8 +79,8 @@
  *                                               G1/G2 (S2), am Ende Zustand und kosten.csv als Commit; angehaengt.json
  *                                               für katalog-budget. --katalog
  *                                               (nur mit --dry-run) ersetzt data/providers.yaml (Messung Ziel 1) und
- *                                               ignoriert die Ruhezeiten. Zeitbudget PFLEGE_BUDGET_MIN (120), Bremsen
- *                                               MAX_CALLS (300), MAX_TOKENS (30 Mio.). In Actions: Bericht nach
+ *                                               ignoriert die Ruhezeiten. Zeitbudget PFLEGE_BUDGET_MIN (240), Bremsen
+ *                                               MAX_CALLS (600), MAX_TOKENS (30 Mio.). In Actions: Bericht nach
  *                                               $GITHUB_STEP_SUMMARY, `ampel=` (rot bei jedem vorzeitigen Ende und bei
  *                                               G1 rot), `run_dir=` und `seiten=` (Seiten für katalog-budget) nach
  *                                               $GITHUB_OUTPUT; Exit 0 auch bei rot, Exit 1 bei G2. Im Trockenlauf
@@ -133,7 +133,7 @@
  *                                               bestandene Eichung entscheidet `guete` nichts.
  *   aufnahme [uebung|pruefung|zweite|zweite-unklar|zweite-gezeigt] [--model opus] [--effort low] [--only a,b]
  *                                               Aufnahme-Richter und zweite Instanz an erfundenen Seiten messen
- *                                               (Plan 0097); ohne --only eine Zeile in evals/aufnahme.md.
+ *                                               (Plan 0098); ohne --only eine Zeile in evals/aufnahme.md.
  *   geocode "Adresse" [--region <id>] [--venue <Name>]
  *                                               Koordinaten, Stadtteil, Stufe (Plan 0050, E5); Region Standard
  *                                               nuernberg, höchstens 4 Anfragen pro Minute (15 s Abstand), gecacht.
@@ -1251,7 +1251,7 @@ function pflegeZiel1Cmd() {
   if (schreibfehler) fail(`gemessen.json nicht geschrieben: ${schreibfehler}`);
 }
 
-/** Aufnahme-Richter oder zweite Instanz an ihren Fällen messen (Plan 0097, E6 und P4a) */
+/** Aufnahme-Richter oder zweite Instanz an ihren Fällen messen (Plan 0098, E6 und P4a) */
 async function aufnahmeCmd() {
   const set = ADMISSION_SETS.find((s) => s === (args[0] ?? "uebung"));
   const standard = admissionDefault(set ?? "");

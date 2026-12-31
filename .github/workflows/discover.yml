@@ -10,11 +10,13 @@
 #            main, CI per workflow_dispatch, genau ein Issue „Neue Anbieter <datum>“, wenn mindestens einer neu ist.
 #            Nur auf main.
 #
-# Mit `lauf=pflege` (Plan 0049, E5) läuft statt des Entdeckens die Pflege bekannter Anbieter: `pnpm pipeline pflege
-# --netz vgn`, mit dem Modell des Nachtlaufs, mittwochs 05:10 UTC per Zeitplan, Modus aus der Repo-Variable
-# PFLEGE_MODUS (leer = live, ADR 0062; ein Start von Hand bleibt ohne Angabe trocken). Live hängt sie je Anbieter Programmseiten an (ein Commit je Anbieter nach G1/G2,
-# G3 3 je Anbieter, 20 je Lauf); vor der Übergabe misst `katalog-budget` das Größenbudget und verwirft bei Rot die
-# Anhänge, im Trockenlauf misst es nur (--nur-messen). Issue „Pflege <datum>: n Seiten angehängt“
+# Mit `lauf=pflege` (Plan 0049, E5) läuft statt des Entdeckens die Pflege bekannter Anbieter: `pnpm pipeline pflege`,
+# mit dem Modell des Nachtlaufs, mittwochs 05:10 UTC per Zeitplan für vgn, von Hand mit `netz` auch für die übrigen;
+# Modus aus der Repo-Variable PFLEGE_MODUS (leer = live, ADR 0062; ein Start von Hand bleibt ohne Angabe trocken).
+# Trocken prüft sie jede Seite mit Terminsignal bei jedem Anbieter (Plan 0097). Live hängt sie je Anbieter
+# Programmseiten an, die der Aufnahme-Richter gutheißt (ein Commit je Anbieter nach G1/G2, G3 3 je Anbieter, 20 je
+# Lauf); vor der Übergabe misst `katalog-budget` das Größenbudget und verwirft bei Rot die Anhänge, im Trockenlauf
+# misst es nur (--nur-messen). Issue „Pflege <datum>: n Seiten angehängt“
 # (Nachtrag 6). `only` begrenzt die Anbieter, `stichprobe` misst Ziel 1 mit einem Seed (Nachtrag 3, Schritt C, nur
 # trocken).
 #
@@ -45,8 +47,13 @@ on:
         options: [entdecken, pflege]
         default: entdecken
       only:
-        description: "nur mit pflege: nur diese Anbieter (Komma-Liste von IDs; leer = alle aus vgn)"
+        description: "nur mit pflege: nur diese Anbieter (Komma-Liste von IDs; leer = alle des Netzes)"
         default: ""
+      netz:
+        description: "nur mit pflege im Modus trocken, nicht mit stichprobe: dieses Netz (Plan 0097)"
+        type: choice
+        options: [vgn, vrr, oldenburg, potsdam]
+        default: vgn
       stichprobe:
         description: "nur mit pflege, nicht mit only: Ziel 1 mit diesem Seed messen (Plan 0049, Nachtrag 3)"
         default: ""
@@ -115,6 +122,7 @@ jobs:
       modus: ${{ steps.m.outputs.modus }}
       lauf: ${{ steps.m.outputs.lauf }}
       timeout: ${{ steps.m.outputs.timeout }}
+      netz: ${{ steps.m.outputs.netz }}
     steps:
       - id: m
         env:
@@ -125,6 +133,7 @@ jobs:
           INPUT_LAUF: ${{ inputs.lauf }}
           INPUT_ONLY: ${{ inputs.only }}
           INPUT_STICHPROBE: ${{ inputs.stichprobe }}
+          INPUT_NETZ: ${{ inputs.netz }}
           INPUT_MEIDEN: ${{ inputs.meiden }}
           INPUT_BOOTSTRAP: ${{ inputs.bootstrap }}
           INPUT_TERMS: ${{ inputs.terms }}
@@ -142,7 +151,7 @@ jobs:
           # Zeitbudgets in Minuten wie DISCOVER_BUDGET_MIN und PFLEGE_BUDGET_MIN (lib/cost.ts); der Job entdecken hat
           # 90 Min. mehr für Ertragsbeweis, Abschluss und Einrichtung (Test: discover-workflow.test.ts)
           BUDGET_ENTDECKEN: "240"
-          BUDGET_PFLEGE: "120"
+          BUDGET_PFLEGE: "240"
         run: |
           fehler() { echo "::error::$1"; exit 1; }
           if [[ "$EVENT" == schedule ]]; then
@@ -162,6 +171,11 @@ jobs:
             pflege) budget="$BUDGET_PFLEGE" ;;
             *) fehler "unbekannter Lauf: $lauf" ;;
           esac
+          # weitere Netze nur im Trockenlauf (Plan 0097, E7); der Zeitplan pflegt vgn
+          netz="${INPUT_NETZ:-vgn}"
+          case "$netz" in vgn|vrr|oldenburg|potsdam) ;; *) fehler "unbekanntes Netz: $netz" ;; esac
+          [[ "$netz" == vgn || ( "$lauf" == pflege && "$modus" == trocken && -z "$INPUT_STICHPROBE" ) ]] \
+            || fehler "netz gilt nur für die Pflege im Modus trocken und ohne stichprobe"
           timeout=$((budget + 90))
           # Sperre nach dem Zustand statt nach der Uhrzeit (Plan 0062, E2), für Zeitplan und Hand gleich. GitHub hält
           # je Gruppe einen laufenden und einen wartenden Lauf; ein neu eingereihter verdrängt den wartenden.
@@ -242,7 +256,7 @@ jobs:
             # Suche, Region und Modell gehören zum Entdecken
             [[ "$INPUT_EVAL" != true && "$INPUT_BOOTSTRAP" != true ]] || fehler "pflege ohne eval und bootstrap"
             [[ -z "$INPUT_MODEL$INPUT_EFFORT$INPUT_REGION$INPUT_TERMS" ]] \
-              || fehler "pflege ohne model, effort, region und terms (Modell wie der Nachtlauf, Netz vgn)"
+              || fehler "pflege ohne model, effort, region und terms (Modell wie der Nachtlauf, Netz per netz)"
             # Bremsen und G3 des Entdeckens: die Pflege nimmt PFLEGE_BRAKES; abweichend lieber ablehnen als übergehen
             # (Standardwerte wie die Eingaben oben, Test: discover-workflow.test.ts)
             [[ "${INPUT_MAX_CALLS:-1500}" == 1500 && "${INPUT_MAX_TOKENS:-150000000}" == 150000000 \
@@ -268,7 +282,7 @@ jobs:
               zustand Entdecken
             fi
           fi
-          { echo "modus=$modus"; echo "lauf=$lauf"; echo "timeout=$timeout"; } >> "$GITHUB_OUTPUT"
+          { echo "modus=$modus"; echo "lauf=$lauf"; echo "timeout=$timeout"; echo "netz=$netz"; } >> "$GITHUB_OUTPUT"
           echo "Modus: **$modus**, Lauf: **$lauf** ($EVENT)" >> "$GITHUB_STEP_SUMMARY"
 
   # ── Lauf mit Modell, nur Leserecht ─────────────────────────────────────────────────────────────────────────────
@@ -286,7 +300,7 @@ jobs:
       group: ${{ inputs.eval && 'entdecken-eval' || 'daten' }}
       cancel-in-progress: false
     # Zeitbudget plus 90 Min. für Ertragsbeweis, Abschluss und Einrichtung: 330 fürs Entdecken (GitHub erlaubt 6 h,
-    # Plan 0050, E8), 210 für die Pflege (Plan 0049, E5)
+    # Plan 0050, E8) und für die Pflege (Plan 0097, E4)
     timeout-minutes: ${{ fromJSON(needs.modus.outputs.timeout) }}
     outputs:
       ampel: ${{ steps.discover.outputs.ampel || steps.pflege.outputs.ampel }}
@@ -406,6 +420,7 @@ jobs:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           MODUS: ${{ needs.modus.outputs.modus }}
           ONLY: ${{ steps.stichprobe.outputs.only || inputs.only }}
+          NETZ: ${{ needs.modus.outputs.netz }}
           KATALOG: ${{ steps.stichprobe.outputs.katalog }}
           # Modell wie nightly.yml (Plan 0049, M2): Ziel 2 misst, was live entstünde; überschreibt Opus von oben
           LLM_MODEL_EXTRACT: haiku
@@ -419,7 +434,7 @@ jobs:
           LEFTHOOK: "0"
         run: |
           # Eingaben nur als Umgebung und gequotet; die IDs prüft die CLI gegen den Katalog
-          args=(--netz vgn)
+          args=(--netz "$NETZ")
           [[ "$MODUS" == trocken ]] && args+=(--dry-run)
           [[ -n "$ONLY" ]] && args+=(--only "$ONLY")
           [[ -n "$KATALOG" ]] && args+=(--katalog "$KATALOG")

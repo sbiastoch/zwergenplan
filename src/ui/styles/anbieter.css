@@ -129,4 +129,8 @@
   .provider-none {
     color: var(--muted);
   }
+  /* Sprungmarke zu „Laufende Kurse“ (Plan 0097, E1): bündig mit der Überschrift, Abstand zur schiefen Kachel darunter */
+  .provider-sheet .sheet-scroll > .linkbtn {
+    margin: -8px 0 8px -4px;
+  }
 }

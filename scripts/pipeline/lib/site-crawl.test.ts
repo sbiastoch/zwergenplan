@@ -395,7 +395,7 @@ describe("exploreSite (Breitensuche)", () => {
     ]);
   });
 
-  it("Liste mit Detailseiten (wie Sharky): Kandidaten nach künftigen Terminen, höchstens 5", async () => {
+  it("Liste mit Detailseiten (wie Sharky): alle sind Kandidaten, nach künftigen Terminen (Plan 0097, E2)", async () => {
     const p = anbieter("sh", "https://sh.de/", []);
     const pages: Record<string, string> = {
       "https://sh.de/": html(
@@ -414,8 +414,10 @@ describe("exploreSite (Breitensuche)", () => {
       "https://sh.de/kurs-4",
       "https://sh.de/kurs-3",
       "https://sh.de/kurs-2",
+      "https://sh.de/kurs-1",
+      "https://sh.de/kurs-0",
     ]);
-    // ruhende oder abgelehnte Seiten fallen vor der Grenze heraus (Plan 0049, E4)
+    // ohne ruhende oder abgelehnte Seiten (Plan 0049, E4)
     const skipped = new Set(["https://sh.de/kurs-6", "https://sh.de/kurs-5"]);
     const d = candidatesOf(await exploreSite(scope, site(pages).fetchOne), scope, today, (u) => skipped.has(u));
     expect(d.map((x) => x.url)).toEqual([
@@ -429,7 +431,7 @@ describe("exploreSite (Breitensuche)", () => {
 });
 
 describe("classifyPages (Plan 0049, Nachtrag 3, lauf.json)", () => {
-  it("Grund je Seite: Abruf, Kontaktseite, nie Kandidat, Signal, Ruhe, Grenze 5", async () => {
+  it("Grund je Seite: Abruf, Kontaktseite, nie Kandidat, Signal, Ruhe", async () => {
     const p = anbieter("sh", "https://sh.de/", [{ url: "https://sh.de/bekannt" }]);
     const kurs = (i: number) =>
       html(
@@ -454,7 +456,7 @@ describe("classifyPages (Plan 0049, Nachtrag 3, lauf.json)", () => {
     expect(by.get("https://sh.de/weg")).toEqual({ kandidat: false, grund: "HTTP 404" });
     expect(by.get("https://sh.de/kurs-6")).toEqual({ kandidat: false, grund: "abgelehnt oder in Ruhe" });
     expect(by.get("https://sh.de/kurs-5")).toEqual({ kandidat: true, grund: "8 künftige Daten" });
-    expect(by.get("https://sh.de/kurs-0")).toEqual({ kandidat: false, grund: "Grenze 5 Kandidaten" });
+    expect(by.get("https://sh.de/kurs-0")).toEqual({ kandidat: true, grund: "3 künftige Daten" });
     // dieselbe Auswahl wie candidatesOf
     const chosen = crawl.pages.filter((_, i) => v[i]?.kandidat).map((x) => x.url);
     expect(chosen.sort()).toEqual(
@@ -932,7 +934,7 @@ describe("Nachtrag 5: gleicher Text (K), regelmäßige Zeile (H2), Blätter- und
       `doppelt (gleicher Text wie ${MZ}/mehrgenerationenhaus_muetterzentrum_fuerth_aktuell.html)`,
     );
     const chosen = candidatesOf(crawl, scope, T).map((c) => c.url);
-    expect(chosen).toHaveLength(5);
+    expect(chosen).toHaveLength(7);
     expect(chosen).toContain(`${MZ}/kurse-kopie.html`);
     expect(chosen.some((u) => u.includes("/index.php/"))).toBe(false);
   });

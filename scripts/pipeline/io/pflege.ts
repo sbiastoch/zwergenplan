@@ -1,10 +1,10 @@
 /**
- * Pflegelauf bekannter Anbieter (Plan 0049, E5): je Anbieter die Website erkunden (`lib/site-crawl.ts`), bis zu 5
- * Kandidaten per Ertragsbeweis prüfen (E2) und das Ergebnis berichten. Der Beweis extrahiert nur die Einheit des
- * Kandidaten mit ihren Beilagen in ein frisches Verzeichnis unter `runs/<datum>/pflege/beweis/` (B1) und schreibt nie
+ * Pflegelauf bekannter Anbieter (Plan 0049, E5): je Anbieter die Website erkunden (`lib/site-crawl.ts`), jeden
+ * Kandidaten per Ertragsbeweis prüfen (E2; Plan 0097, E2) und das Ergebnis berichten. Der Beweis extrahiert nur die
+ * Einheit des Kandidaten mit ihren Beilagen in ein frisches Verzeichnis unter `runs/<datum>/pflege/beweis/` (B1) und schreibt nie
  * nach `data/raw`. Live (S2) hängt der Lauf die Seiten je Anbieter an `programme` an (G3) und committet sie über
  * `live.commit` (G1, G2, G4). Welche Angebote neu sind, entscheiden der Aufnahme-Richter und die zweite Instanz (Plan
- * 0097), im Trockenlauf genauso; Zustand und `kosten.csv` schreibt er dann nach `data/`, den Commit dafür macht `cli.ts`.
+ * 0098), im Trockenlauf genauso; Zustand und `kosten.csv` schreibt er dann nach `data/`, den Commit dafür macht `cli.ts`.
  * Die reine Logik steht in `lib/pflege.ts`.
  */
 
@@ -159,7 +159,7 @@ export function pflegeArgsError(a: { dryRun: boolean; katalog?: string | undefin
 
 /**
  * Pflegelauf (E5) über `participants` in der Reihenfolge `careOrder`, bis Zeitbudget, Bremse, ein Abbruch des
- * Modells oder G3 greift; ein angefangener Anbieter zählt bei einem Abbruch nicht als gepflegt. Schreibt Bericht,
+ * Modells oder (nur live) G3 greift; ein angefangener Anbieter zählt bei einem Abbruch nicht als gepflegt. Schreibt Bericht,
  * Zustand je Region und `kosten.jsonl` nach `runDir`, live den Zustand nach `data/discover/`.
  */
 export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
@@ -200,7 +200,7 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
     return totalBrakeHit(calls, o.brakes);
   };
 
-  // Notbremse (Plan 0097, P5): Der Nachtlauf prüft weiter nach, und unter der Grenze hängt der nächste Lauf wieder an
+  // Notbremse (Plan 0098, P5): Der Nachtlauf prüft weiter nach, und unter der Grenze hängt der nächste Lauf wieder an
   const isPaused = isAppendPaused(o.raws, o.today);
   if (isPaused)
     runNotes.push(
@@ -211,8 +211,9 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
     if (isPaused && o.live) break;
     abort ??= stopNow();
     if (abort) break;
-    // G3 je Lauf (E3): die übrigen Anbieter gelten nicht als gepflegt und stehen im nächsten Lauf vorn
-    if (append.length >= MAX_APPEND_PER_RUN) {
+    // G3 je Lauf (E3), nur live: Der Trockenlauf hängt nichts an und prüft alle (Plan 0097, E3). Die übrigen Anbieter
+    // gelten nicht als gepflegt und stehen im nächsten Lauf vorn
+    if (o.live && append.length >= MAX_APPEND_PER_RUN) {
       runNotes.push(`G3: höchstens ${MAX_APPEND_PER_RUN} Seiten je Lauf erreicht, übrige Anbieter im nächsten Lauf`);
       break;
     }
@@ -287,9 +288,11 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
       };
     });
     const beilagen = beilagenOf(o, provider);
-    // G3 je Anbieter und je Lauf, dazu die Grenze über alle Läufe
+    // G3 je Anbieter und je Lauf, dazu die Grenze über alle Läufe; nur live, trocken zeigt alles (Plan 0098, E3)
     const room = MAX_AUTO_PAGES - livingAutoPages(provider, o.raws[id], o.today);
-    const cap = Math.max(0, Math.min(MAX_APPEND_PER_PROVIDER, MAX_APPEND_PER_RUN - append.length, room));
+    const cap = o.live
+      ? Math.max(0, Math.min(MAX_APPEND_PER_PROVIDER, MAX_APPEND_PER_RUN - append.length, room))
+      : Number.POSITIVE_INFINITY;
     const notes: string[] = [];
     // Eintrag und Vergleichsstand mit den Anhängen dieses Laufs: eine zweite Fassung ist dann deckungsgleich
     let current: Anbieter = provider;
@@ -572,7 +575,7 @@ interface Proof {
 /**
  * Ertragsbeweis einer Kandidatenseite (E2): Katalogeintrag mit dem Kandidaten als letzter Seite (kanonische URL),
  * Text aus der Erkundung (M5), Beilagen einmal je Anbieter, `refreshProvider` ohne Vorstand in ein frisches
- * Verzeichnis (B1), simulierter Nachtlauf, Urteil je Angebot (Plan 0097, P4). Vor dem Richter entscheiden nur Regeln,
+ * Verzeichnis (B1), simulierter Nachtlauf, Urteil je Angebot (Plan 0098, P4). Vor dem Richter entscheiden nur Regeln,
  * die kein Urteil brauchen: kein künftiger Termin, kein Kleinkindbezug, ganz mit dem Bestand vereinigt, Build-Fehler.
  */
 async function prove(

@@ -2,13 +2,15 @@
  * evangelische-termine.de, Dekanat Nürnberg (region 507), aus evtermine.py.
  * - highlight=all ist Pflicht, sonst kommen nur hervorgehobene Termine.
  * - q= verknüpft per ODER und durchsucht Beschreibungen → stichwortweise abfragen.
- * - region 507 enthält Röthenbach/Schwaig/Heroldsberg → auf Nürnberg filtern.
+ * - region 507 enthält Röthenbach/Schwaig/Heroldsberg → auf Nürnberg filtern. Im Feld Stadt steht manchmal der
+ *   Ortsteil („Boxdorf“); dann entscheidet die Postleitzahl (Plan 0097, E8).
  * - MODE „jeweils“ = ein Eintrag für eine wöchentliche Reihe (START…UNTIL, gleicher Wochentag).
  *   Der iCal-Feed kodiert diese Reihen fälschlich als FREQ=DAILY – daher die JSON-API.
  */
 import { z } from "zod";
 import { addDays } from "../../../../src/domain/time.ts";
 import { byFirstStart, type Candidate, type Occurrence, opt, plainText } from "../candidate.ts";
+import { isOurCode } from "../our-area.ts";
 import { isRelevant } from "../relevance.ts";
 
 export const EVTERMINE_API = "https://www.evangelische-termine.de/json";
@@ -56,6 +58,13 @@ const Veranstaltung = z
 export const EvtermineResponse = z.array(z.object({ Veranstaltung: Veranstaltung.optional() }).loose());
 type Veranstaltung = z.infer<typeof Veranstaltung>;
 
+/**
+ * Im Feld Stadt steht manchmal der Ortsteil („Boxdorf“) oder „90482 Nürnberg“. Beginnt es nicht mit „Nü“, entscheidet die
+ * Postleitzahl, wenn eine dasteht: „Schwaig bei Nürnberg“ liegt nicht in unserem Gebiet, Fürth schon (Plan 0097, E8).
+ */
+const isInOurArea = (city: string, code: string): boolean =>
+  /^nü/i.test(city) || (/^\d{5}$/.test(code) ? isOurCode(code) : /(?<!\p{L})nü/iu.test(city));
+
 /** Endzeit „HH:MM“ aus END (Datum ist bei Einzelterminen oft 0000-00-00); 00:00 gilt als unbekannt. */
 function endTime(v: Veranstaltung): string | undefined {
   const t = v.END?.slice(11, 16);
@@ -91,7 +100,7 @@ export function normalizeEvtermine(
     if (seen.has(v.ID)) continue;
     seen.add(v.ID);
     const city = v._place_CITY ?? "";
-    if (city && !city.toLowerCase().startsWith("nü")) continue;
+    if (city && !isInOurArea(city, v._place_ZIP?.trim() ?? "")) continue;
     const title = plainText(v._event_TITLE);
     const description = plainText(v._event_LONG_DESCRIPTION || v._event_SHORT_DESCRIPTION);
     if (opts.filter && !isRelevant(title, v.SUBTITLE, description)) continue;

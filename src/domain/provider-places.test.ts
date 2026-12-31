@@ -177,7 +177,9 @@ describe("placeProviderLine", () => {
   it("Zahl der sichtbaren Angebote, ohne Termine eigener Text", () => {
     expect(placeProviderLine({ id: "a", name: "A", state: "aktiv", shown: 1 })).toBe("1 Angebot");
     expect(placeProviderLine({ id: "a", name: "A", state: "aktiv", shown: 4 })).toBe("4 Angebote");
-    expect(placeProviderLine({ id: "a", name: "A", state: "ohne-termine", shown: 0 })).toBe("Gerade keine Termine");
+    expect(placeProviderLine({ id: "a", name: "A", state: "ohne-termine", shown: 0 })).toBe(
+      "Gerade keine neuen Termine",
+    );
     expect(placeProviderLine({ id: "a", name: "A", state: "ausgeblendet", shown: 0 })).toBe("Passt nicht zur Auswahl");
   });
 });

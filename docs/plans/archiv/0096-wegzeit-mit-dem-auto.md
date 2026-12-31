@@ -1,6 +1,6 @@
 # Plan 0096 – Wegzeit mit dem Auto
 
-Status: in Umsetzung
+Status: abgeschlossen, live seit 0d3167ac (2026-12-31)
 Datum: 2026-12-30
 Mockup: https://claude.ai/artifact/LBkh2b9XqZ6sxdaLPg2Qhj (drei Optionen, vom Nutzer am 2026-12-30 freigegeben)
 Bezug: ADR 0011 (Tabelle Halt→Ort), ADR 0015 (Linien), ADR 0045 und 0056 (Datenweg, Monatslauf), ADR 0010 (Schichten), Plan 0019 (Wege-Sheet). Entscheidung: ADR 0061.
@@ -159,6 +159,7 @@ Schritte 1–6 sind umgesetzt. Der Nutzer hat am 2026-12-31 entschieden, vor dem
 - **Arch-Review**: kein Blocker. Behoben: Routen-Link nennt das Verkehrsmittel, jetzt auch im Datenschutztext, in ADR 0061 und in `docs/architecture.md` (M1); alte Autozeiten gelten beim Auffrischen weiter (m1); Pipeline-Module dokumentiert (m2); `offerAt` in der Domäne und Links je Art an allen Stellen getestet (m3); außerhalb des Stadtgebiets kein Ladefehler (m4).
 - **Arch-Review Runde 2** (nach dem Merge): kein Blocker. Behoben: Autozeiten im Smoke-Test mit echten Daten und zwei Gates im Build, denn der Datenweg (ADR 0045) fährt keine Fixture-Suite (M1); erneutes Laden bei fehlenden Autozeiten dokumentiert (m1); Datenschutztext ohne Widerspruch (m2); Anbieterliste und Orts-Sheet mit „Beides“ in den Mobile-Gates (m3); Wartezeit berichtigt (m4); Overpass-Fehler, die Warten nicht ändert, werden nicht wiederholt (m5).
 - **Browser-Review lokal**: behoben sind Umbrüche bei „Beides“ (Trennpunkt am Zeilenanfang, „ca. 15 / Min.“) und das kleinere Bild im Onboarding-Schritt „Weg“, damit „Weiter“ bei 390 × 844 sichtbar bleibt. Bei 320 px steht „Beides“ im Umschalter in einer zweiten Zeile, das bleibt so.
+- **Browser-Review live** (2026-12-31): in allen vier Netzen stehen Auto- und ÖPNV-Zeiten, Umschalten löst keinen Request aus, keine Konsolenfehler, Service Worker aktiv.
 
 ## Vergleichsliste (Schritt 7, Stand 2026-12-30)
 

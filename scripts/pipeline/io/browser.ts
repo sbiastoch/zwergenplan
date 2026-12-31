@@ -9,7 +9,13 @@ import { RESOLVE_PREFIX } from "../lib/fetch.ts";
 import type { FetchedPage } from "../lib/html-extract.ts";
 import { BOT_UA, checkPageUrl, RobotsError, refuseServerError, resolvePageUrl, withHostSlot } from "./http.ts";
 
-const GOTO_TIMEOUT_MS = 45_000;
+interface RenderLimits {
+  /** bis der Browser die Seite geladen hat; das Nachladen der Widgets kommt dazu */
+  timeoutMs: number;
+  retries: number;
+}
+/** Terminseiten; Detailseiten warten kürzer (`fetchDetail` in `io/fetch-inputs.ts`) */
+const PAGE_LIMITS: RenderLimits = { timeoutMs: 45_000, retries: 2 };
 /**
  * Widgets (kurabu, eversports, Calendly) laden ihre Termine nach `networkidle` nach (kurabu: „LOADING“ bei 1,1 s,
  * Termine ab 2,1 s, gemessen 2026-10-11). Deshalb danach warten, bis die Textlänge zwei Takte gleich bleibt,
@@ -36,8 +42,8 @@ export async function checkLanding(target: string, landed: string, check: (url: 
 }
 
 export interface BrowserSession {
-  /** Seite rendern; 2 Wiederholungen bei Zeitüberschreitung, andere Fehler werfen sofort. */
-  render(url: string): Promise<FetchedPage>;
+  /** Seite rendern; Wiederholungen nur bei Zeitüberschreitung, andere Fehler werfen sofort. */
+  render(url: string, limits?: RenderLimits): Promise<FetchedPage>;
   close(): Promise<void>;
 }
 
@@ -51,7 +57,7 @@ export function browserSession(deps: Partial<BrowserDeps> = {}): BrowserSession 
   const launch = deps.launch ?? (() => chromium.launch());
   const slot = deps.slot ?? withHostSlot;
   let browser: ReturnType<BrowserDeps["launch"]> | undefined;
-  const once = async (url: string): Promise<FetchedPage> => {
+  const once = async (url: string, timeout: number): Promise<FetchedPage> => {
     browser ??= launch();
     // `page.route` sieht nur die erste Anfrage, Weiterleitungen folgt der Browser selbst: `http.ts` löst
     // die Kette vorher auf und prüft jede Station gegen robots.txt (Plan 0048, E8)
@@ -65,16 +71,16 @@ export function browserSession(deps: Partial<BrowserDeps> = {}): BrowserSession 
     });
     // Laden bis Inhalt im Platz des Taktgebers: das Dokument ist eine Anfrage an den Host (Plan 0063, E2)
     try {
-      const page = await slot(target, () => load(context, target));
+      const page = await slot(target, () => load(context, target, timeout));
       refuseServerError(target, page.status);
       return page;
     } finally {
       await context.close();
     }
   };
-  const load = async (context: BrowserContext, target: string): Promise<FetchedPage> => {
+  const load = async (context: BrowserContext, target: string, timeout: number): Promise<FetchedPage> => {
     const page = await context.newPage();
-    const res = await page.goto(target, { waitUntil: "domcontentloaded", timeout: GOTO_TIMEOUT_MS });
+    const res = await page.goto(target, { waitUntil: "domcontentloaded", timeout });
     // Landet der Browser woanders (Weiterleitung per Skript, Cookie), gilt robots.txt auch dort. Abweichung vom
     // Plan: nicht jede Abweichung ist ein Fehler, nur eine gesperrte. Geprüft wird nur das Dokument oben, nicht
     // Iframes und XHR der Seite (Umfang in Plan 0048, S3; Arch-Review S3, m7)
@@ -96,12 +102,12 @@ export function browserSession(deps: Partial<BrowserDeps> = {}): BrowserSession 
     };
   };
   return {
-    async render(url) {
+    async render(url, { timeoutMs, retries } = PAGE_LIMITS) {
       for (let attempt = 0; ; attempt++) {
         try {
-          return await once(url);
+          return await once(url, timeoutMs);
         } catch (e) {
-          if (!isTimeout(e) || attempt >= 2) throw e;
+          if (!isTimeout(e) || attempt >= retries) throw e;
           await sleep(2000 * (attempt + 1));
         }
       }

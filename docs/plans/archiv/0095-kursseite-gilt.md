@@ -1,6 +1,6 @@
 # Plan 0095 – Was die Kursseite aufzählt, gilt
 
-Status: Review eingearbeitet
+Status: abgeschlossen, live seit 1e75a154 (2026-12-30)
 Datum: 2026-12-30
 Bezug:
 - Plan 0074 (`docs/plans/archiv/0074-kursseiten.md`): Ziel und Befund. Dieser Plan ersetzt ihn und braucht nur einen kleinen Teil davon.
@@ -158,3 +158,17 @@ Katalogzeilen und Code gehen zusammen nach `main`; kämen die `detail`-Zeilen al
 | Fehlende Seiten | keine | keine |
 
 Die gehaltene Liste hat das ID-Gate zu Recht angehalten: „Saturday Family Time“ (`zg45ypit`) ist laut Seitentitel und Beschreibung für 1- bis 2-Jährige, nur der Untertitel sagt „3-5“, und der Leser ließ den Kurs deswegen weg. Der Hinweis im Katalog sagt jetzt, was dann gilt. Greift er nicht, bleibt die Liste, wie sie war.
+
+## Abnahme live (2026-12-30, Lauf 52850504363)
+
+| | efa | ASG |
+|---|---|---|
+| Kurse mit eigener Kursseite | 171 von 171 | 130 von 131 |
+| Davon genau die Termine der Seite (wo sie aufzählt) | 170 von 170 | 126 von 129 |
+| Preis fehlt, obwohl die Kursseite einen nennt | 0 | 4 |
+| Angebote ohne Preis in der App | 0 von 138 (vorher 135 von 135) | 35 von 141 (vorher 160 von 160) |
+| IDs weg | 0 | 22, alle ab 3 Jahren |
+
+Die Schwellen der Abnahme sind eingehalten. Beim ASG ließ das Modell in einem von neun Textteilen die Rückfragen zu vier Kursen offen. Die Spielgruppen-Liste ging durch, und `zg45ypit` blieb erhalten. Die Musik-Liste hielt das ID-Gate diesmal an, obwohl die Seiten aller zehn wegfallenden Angebote „3 bis 6 Jahre“ nennen (im Trockenlauf ging sie durch); siehe `docs/ideas.md`.
+
+Kaiserswerth hielt das ID-Gate zu Recht an: Der Leser hatte fünf Beratungstermine übersehen. Neu gelesen (`neu_lesen`, Lauf 52865919306) sind alle fünf wieder da; 60 statt 49 Angebote, alle mit Preis (vorher 27).

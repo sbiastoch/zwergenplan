@@ -1,4 +1,4 @@
-/** Misst den Aufnahme-Richter und die zweite Instanz an den Fällen in `evals/aufnahme/` (Plan 0097, E6); Regeln in `lib/admission-cases.ts` */
+/** Misst den Aufnahme-Richter und die zweite Instanz an den Fällen in `evals/aufnahme/` (Plan 0098, E6); Regeln in `lib/admission-cases.ts` */
 import { execFileSync } from "node:child_process";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";

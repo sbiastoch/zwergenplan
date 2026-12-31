@@ -1,6 +1,6 @@
 # ADR 0062 – Ein Richter nimmt auf, kein Mensch
 
-Status: **angenommen** (2026-12-31, mit Plan 0097, Etappe 2), Nutzervorgabe vom 2026-12-30: Das Projekt läuft von selbst; was zu beurteilen ist, beurteilt ein ausreichend starkes Modell.
+Status: **angenommen** (2026-12-31, mit Plan 0098, Etappe 2), Nutzervorgabe vom 2026-12-30: Das Projekt läuft von selbst; was zu beurteilen ist, beurteilt ein ausreichend starkes Modell.
 
 - **Ersetzt** ADR 0046, Punkt 8: Die Pflege schlägt nicht mehr nur vor, sie hängt Seiten an.
 - **Ändert** ADR 0046, Punkt 2: Auch ein bestätigtes Urteil der zweiten Instanz beendet einen laufenden Kurs vor dem letzten Termin.
@@ -29,7 +29,7 @@ Trockenlauf der Pflege am 2026-12-31 mit den Angeboten von 138 Anbietern in vier
 - **Ausgeschlossen:** 55 geprüft. Bei 49 stimmt der Prüfer zu. Die übrigen 6 sind Termine eines Kurses („Bodyfit mit Baby“), den ein Hinweis im Katalog ausschließt; der Prüfer hielt ihn für passend. Zählt man sie als übersehen, sind es 11 % und damit knapp mehr als die verlangten 10 %. Wir zählen sie nicht, denn der Richter soll Hinweisen des Katalogs folgen.
 - **Seiten ohne Ertrag** (Nürnberg und Fürth, 58): nichts übersehen, eine war nicht lesbar. In den anderen Netzen nicht geprüft.
 - **Zweite Nacht:** alle IDs gleich, kein Angebot verloren (381 → 387 → 387 und 772 → 800 → 800).
-- **Bremsen:** Nürnberg und Fürth brauchten 137 Aufrufe, `PFLEGE_BRAKES` erlaubt 300.
+- **Bremsen:** Nürnberg und Fürth brauchten 137 Aufrufe. Gemessen ist das noch mit höchstens fünf Kandidaten je Anbieter; seit Plan 0097 gibt es diese Grenze nicht mehr, und `PFLEGE_BRAKES` erlaubt 600. Der Richter urteilt dadurch öfter, aber nach denselben Regeln.
 
 ## Alternativen
 
@@ -42,4 +42,4 @@ Trockenlauf der Pflege am 2026-12-31 mit den Angeboten von 138 Anbietern in vier
 - Ein falsches Angebot kann erscheinen und bis zu 30 Tage stehen bleiben.
 - Hat die Seite des Anbieters selbst eine veraltete Angabe, folgt ihr der Richter. Andere Quellen, die der Katalog nicht kennt, zieht er nicht heran.
 - Das Issue „Pflege …“ ist eine Nachricht, keine Aufgabe.
-- Das Entdecken neuer Anbieter bleibt vorerst beim Start von Hand (Plan 0097, Etappe 3).
+- Das Entdecken neuer Anbieter bleibt vorerst beim Start von Hand (Plan 0098, Etappe 3).

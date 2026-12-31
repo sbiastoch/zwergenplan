@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import { parse } from "yaml";
+import { NETWORK_IDS } from "../../src/domain/regions.ts";
 import { DISCOVER_BUDGET_MIN, PFLEGE_BUDGET_MIN } from "../pipeline/lib/cost.ts";
 import { type TempRepo, tempRepo } from "./temp-repo.ts";
 
@@ -95,6 +96,7 @@ const runModus = (env: Record<string, string>) => {
       INPUT_LAUF: "entdecken",
       INPUT_ONLY: "",
       INPUT_STICHPROBE: "",
+      INPUT_NETZ: "",
       INPUT_MEIDEN: "false",
       INPUT_BOOTSTRAP: "false",
       INPUT_TERMS: "",
@@ -203,7 +205,7 @@ describe("discover.yml (Plan 0050, S1)", () => {
   it("timeout-minutes aus dem Job modus, höchstens 330 (GitHub erlaubt 6 Stunden, E8)", () => {
     expect(entdecken?.["timeout-minutes"]).toBe("${{ fromJSON(needs.modus.outputs.timeout) }}");
     expect(outputOf({}, "timeout")).toBe("330");
-    expect(outputOf({ INPUT_LAUF: "pflege" }, "timeout")).toBe("210");
+    expect(outputOf({ INPUT_LAUF: "pflege" }, "timeout")).toBe("330");
     expect(Number(modus?.env?.["BUDGET_ENTDECKEN"])).toBe(DISCOVER_BUDGET_MIN);
     expect(Number(modus?.env?.["BUDGET_PFLEGE"])).toBe(PFLEGE_BUDGET_MIN);
     expect(modus?.env?.["TIMEOUT_MIN"]).toBeUndefined();
@@ -334,9 +336,10 @@ describe("discover.yml: lauf=pflege (Plan 0049, Nachtrag 3, Schritt B; S2)", () 
     expect(pflege?.env?.["CLAUDE_CODE_OAUTH_TOKEN"]).toBe("${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}");
   });
 
-  it("Pflege ruft --netz vgn auf, --dry-run nur trocken, --only/--katalog nur wenn gesetzt, nie --abruf", () => {
+  it("Pflege ruft --netz mit dem geprüften Netz auf, --dry-run nur trocken, --only/--katalog nur wenn gesetzt, nie --abruf", () => {
     const run = pflege?.run ?? "";
-    expect(run).toContain("args=(--netz vgn)");
+    expect(run).toContain('args=(--netz "$NETZ")');
+    expect(pflege?.env?.["NETZ"]).toBe("${{ needs.modus.outputs.netz }}");
     expect(run).toContain('[[ "$MODUS" == trocken ]] && args+=(--dry-run)');
     expect(pflege?.env?.["MODUS"]).toBe("${{ needs.modus.outputs.modus }}");
     // Commits live wie beim Entdecken: Identität, ohne lefthook (G1 läuft im Lauf)
@@ -394,6 +397,21 @@ describe("discover.yml: lauf=pflege (Plan 0049, Nachtrag 3, Schritt B; S2)", () 
     expect(run("false")).toBe("pipeline pflege-stichprobe --seed 51");
   });
 
+  it("netz: Zeitplan und Standard vgn, andere nur für die Pflege im Trockenlauf ohne stichprobe (Plan 0097, E7)", () => {
+    expect(workflow.on.workflow_dispatch.inputs["netz"]).toMatchObject({ options: [...NETWORK_IDS], default: "vgn" });
+    expect(workflow.jobs["modus"]?.outputs?.["netz"]).toBe("${{ steps.m.outputs.netz }}");
+    expect(outputOf({}, "netz")).toBe("vgn");
+    expect(outputOf({ INPUT_LAUF: "pflege", INPUT_NETZ: "vgn", INPUT_MODUS: "live" }, "netz")).toBe("vgn");
+    for (const n of NETWORK_IDS) expect(outputOf({ INPUT_LAUF: "pflege", INPUT_NETZ: n }, "netz")).toBe(n);
+    for (const env of [
+      { INPUT_LAUF: "pflege", INPUT_NETZ: "mvv" },
+      { INPUT_LAUF: "pflege", INPUT_NETZ: "vrr", INPUT_MODUS: "live" },
+      { INPUT_LAUF: "pflege", INPUT_NETZ: "vrr", INPUT_STICHPROBE: "49" },
+      { INPUT_LAUF: "entdecken", INPUT_NETZ: "vrr" },
+    ])
+      expect(runModus(env).status).toBe(1);
+  });
+
   it("Ampel nennt den Lauf", () => {
     const step = workflow.jobs["ampel"]?.steps[0];
     expect(step?.env?.["ART"]).toBe("${{ needs.modus.outputs.lauf }}");
@@ -427,7 +445,7 @@ describe("discover.yml: Zeitplan und Budget der Pflege (Plan 0049, S2, Teil C)",
     expect(outputOf(weekly, "lauf")).toBe("pflege");
     expect(outputOf(weekly, "modus")).toBe("live");
     expect(outputOf({ ...weekly, VAR_PFLEGE_MODUS: "trocken" }, "modus")).toBe("trocken");
-    expect(outputOf(weekly, "timeout")).toBe("210");
+    expect(outputOf(weekly, "timeout")).toBe("330");
     expect(outputOf({ ...weekly, VAR_PFLEGE_MODUS: "live" }, "modus")).toBe("live");
     expect(runModus({ ...weekly, VAR_PFLEGE_MODUS: "live", REF: "refs/heads/x" }).status).toBe(1);
     expect(runModus({ ...weekly, VAR_PFLEGE_MODUS: "laut" }).status).toBe(1);
@@ -465,7 +483,7 @@ describe("discover.yml: Zeitplan und Budget der Pflege (Plan 0049, S2, Teil C)",
     expect(args("trocken")).toBe("pipeline katalog-budget --lauf /r --basis b --nur-messen");
     expect(args("live")).toBe("pipeline katalog-budget --lauf /r --basis b");
     expect(entdecken?.outputs?.["budget"]).toBe("${{ steps.budget.outputs.budget }}");
-    // Job-Zeitlimit deckt den Budgetschritt: 210 = 120 Budget + 90 > 30
+    // Job-Zeitlimit deckt den Budgetschritt: 330 = 240 Budget + 90 > 30
     expect(Number(outputOf({ INPUT_LAUF: "pflege" }, "timeout")) - PFLEGE_BUDGET_MIN).toBeGreaterThan(30);
   });
 

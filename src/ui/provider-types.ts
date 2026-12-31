@@ -49,7 +49,7 @@ export interface ProviderScreenProps {
 export interface ProviderSheetProps {
   directory: ProviderDirectoryData;
   providerId: string;
-  /** alle Angebote; das Sheet zeigt alle kommenden des Anbieters, unabhängig von Filtern und Alter (E4) */
+  /** alle Angebote; das Sheet zeigt alle kommenden und laufenden des Anbieters, unabhängig von Filtern und Alter (E4) */
   offers: readonly SiteOffer[];
   /** für den Hinweis „Alle Angebote, auch die außerhalb deiner Auswahl.“ (E4) */
   visible: readonly SiteOffer[];

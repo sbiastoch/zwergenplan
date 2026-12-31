@@ -38,9 +38,11 @@ import { type ProviderRaw, rawsOf } from "../lib/raw.ts";
 import { isOfToday } from "../lib/refresh.ts";
 import { changedProviders, type NightlyReport, type ProviderState } from "../lib/report.ts";
 import { planFetch } from "../lib/select.ts";
+import { unitIdOf } from "../lib/units.ts";
 import type { Admit, Appeal } from "./admission.ts";
 import { runAdmissions } from "./admission-step.ts";
-import type { fetchDetail, fetchInputs } from "./fetch-inputs.ts";
+import { type DetailFetch, detailFetcher } from "./detail-fetcher.ts";
+import type { fetchInputs } from "./fetch-inputs.ts";
 import {
   readCatalog,
   readDiscoverStates,
@@ -106,7 +108,7 @@ export interface NightlyOptions {
    * Regeln) übernimmt der Lauf jedes Ergebnis wie vor dem Gate.
    */
   judge?: Judge;
-  /** Urteilt über Angebote selbst angehängter Seiten (Plan 0097); ohne erscheint dort nur, was schon ein Urteil hat */
+  /** Urteilt über Angebote selbst angehängter Seiten (Plan 0098); ohne erscheint dort nur, was schon ein Urteil hat */
   admission?: { admit: Admit; appeal: Appeal };
   /** Eintrag in `data/id-hinnehmen.yaml` für Anbieter und Beginn des Haltens; ohne: nichts hingenommen */
   accepted?: (providerId: string, heldSince: string) => { grund: string } | undefined;
@@ -114,7 +116,7 @@ export interface NightlyOptions {
   rawPagesFile?: string;
   /** für Tests: Abruf und Ferien ohne Netz */
   fetch?: typeof fetchInputs;
-  fetchDetail?: typeof fetchDetail;
+  fetchDetail?: DetailFetch;
   freeDays?: FreeDaysLoader;
   /** Geocoder des Laufs für Orte, die der Katalog nicht kennt (Plan 0077); ohne bleibt es beim Hauptort */
   geocoder?: (init: Pick<GeocoderOptions, "known" | "orte" | "signal" | "mayRequest">) => Geocoder;
@@ -144,8 +146,8 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
   const plan = planFetch(catalog, { today: o.today, ...(o.only ? { only: o.only } : {}) });
   // erst hier geladen: fetch-inputs zieht Playwright nach, das Tests mit Fake-Abruf nicht brauchen
   const fetchAll = o.fetch ?? (await import("./fetch-inputs.ts")).fetchInputs;
-  const fetchOne: typeof fetchDetail =
-    o.fetchDetail ?? (async (url, keep) => (await import("./fetch-inputs.ts")).fetchDetail(url, keep));
+  const detailPages = detailFetcher();
+  const fetchOne = o.fetchDetail ?? detailPages.fetch;
   const kept: RawPage[] = [];
   const fetched = await fetchAll(plan, catalog, o.today, o.rawPagesFile ? { keep: (page) => kept.push(page) } : {});
   const fetchedAt = o.now();
@@ -237,7 +239,11 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
           signal: controller.signal,
           keyParts: o.keyParts,
           fetchDetail: (unit, url) =>
-            fetchOne(url, (page) => kept.push({ provider: provider.id, unit, url, art: "html", ...page })),
+            fetchOne(
+              url,
+              (page) => kept.push({ provider: provider.id, unit, url, art: "html", ...page }),
+              provider.programme.some((g) => g.render === "browser" && unitIdOf(g) === unit),
+            ),
           // dieselben Grenzen wie vor jedem Anbieter, jetzt vor jeder Einheit und vor dem zweiten Versuch
           mayContinue: mayGo,
           ...(o.strongRetry ? { mayRetry: mayGo } : {}),
@@ -283,6 +289,7 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
       }
     },
   );
+  await detailPages.close();
   // Für die Güteprüfung (Plan 0075, E1): was der Leser je Einheit vor sich hatte. Erst jetzt sind die Detailseiten da
   writeJson(join(inputDir, "einheiten.json"), unitTexts(fetched.inputs, details));
   // Detailseiten kamen erst beim Lesen dazu (Plan 0070, E2)

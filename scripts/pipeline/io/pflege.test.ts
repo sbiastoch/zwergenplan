@@ -727,12 +727,27 @@ describe("G3 und zweite Fassung im selben Lauf (Plan 0049, E3)", () => {
     }),
   );
 
-  it("höchstens 3 je Anbieter und 20 je Lauf; danach endet der Lauf ohne Abbruch, der Rest kommt im nächsten", async () => {
+  it("Trockenlauf: keine Grenze, jeder Kandidat jedes Anbieters wird geprüft (Plan 0097, E3)", async () => {
     const { run, seen } = await pflege({
       pages: sitePages,
       catalog: [...catalog, ...clones],
       participants: clones.map((c) => c.id),
       raws: {},
+    });
+    expect(run.append).toHaveLength(32);
+    expect(seen).toHaveLength(32);
+    expect(run.rows.map((r) => r.id)).toEqual(clones.map((c) => c.id));
+    expect(run.report).not.toContain("G3");
+  });
+
+  it("live höchstens 3 je Anbieter und 20 je Lauf; danach endet der Lauf ohne Abbruch, der Rest kommt im nächsten", async () => {
+    const list = [...catalog, ...clones];
+    const { run, seen } = await pflege({
+      pages: sitePages,
+      catalog: list,
+      participants: clones.map((c) => c.id),
+      raws: {},
+      live: liveRepo(() => {}, stringify(list)).live,
     });
     const per = (id: string) => run.append.filter((a) => a.anbieter === id).length;
     expect(run.append).toHaveLength(20);
@@ -794,7 +809,7 @@ describe("G3 und zweite Fassung im selben Lauf (Plan 0049, E3)", () => {
   });
 });
 
-describe("Urteile im Pflegelauf (Plan 0097, P4)", () => {
+describe("Urteile im Pflegelauf (Plan 0098, P4)", () => {
   const both = html(
     "<h1>Kurse</h1><p>Babymassage und Musikgarten für Babys: 09.10., 13.10., 16.10., 20.10., 13.11., 17.11., 20.11.</p>",
   );
@@ -888,18 +903,22 @@ describe("Urteile im Pflegelauf (Plan 0097, P4)", () => {
     expect(dry.run.report).toContain("Notbremse");
   });
 
-  it("höchstens 10 selbst angehängte Seiten je Anbieter", async () => {
+  it("höchstens 10 selbst angehängte Seiten je Anbieter, nur live", async () => {
     const own = Array.from({ length: 10 }, (_, i) => ({
       url: `${HOME}/auto-${i}`,
       kind: "html" as const,
       use: "termine" as const,
       auto: "2026-09-01",
     }));
-    const live = unit([event({ verdict: { kind: "neu", on: "2026-09-01", since: "2026-09-01" } })]);
-    const units = Object.fromEntries(own.map((g) => [`seite:${g.url}`, live]));
+    const shown = unit([event({ verdict: { kind: "neu", on: "2026-09-01", since: "2026-09-01" } })]);
+    const units = Object.fromEntries(own.map((g) => [`seite:${g.url}`, shown]));
     const raws = { [P]: raw({ [A]: unit([event()]), ...units }) };
-    const { run, seen } = await pflege({ pages: PAGES, catalog: withProgramme(own), raws });
+    const catalog = withProgramme(own);
+    const { live } = liveRepo(() => {}, stringify(catalog));
+    const { run, seen } = await pflege({ pages: PAGES, catalog, raws, live });
     expect([run.append, seen]).toEqual([[], []]);
     expect(run.rows[0]?.hinweise).toEqual([expect.stringContaining("höchstens 10 selbst angehängte Seiten")]);
+    const dry = await pflege({ pages: PAGES, catalog, raws });
+    expect(dry.run.append).toHaveLength(1);
   });
 });

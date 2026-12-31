@@ -51,7 +51,7 @@ test("Liste ohne Startpunkt: fünf aktive Anbieter alphabetisch, Turnverein blas
   await expect(idleRows(page)).toHaveCount(1);
   await expect(idleRows(page)).toBeVisible();
   await expect(idleRows(page)).toContainText(TURNVEREIN);
-  await expect(idleRows(page)).toContainText("Gerade keine Termine im Plan");
+  await expect(idleRows(page)).toContainText("Gerade keine neuen Termine");
   await expect(list(page).locator(".place").last()).toHaveClass(/idle/);
   await expect(page.getByText(/weitere Anbieter/)).toHaveCount(0);
 });
@@ -194,6 +194,44 @@ test.describe("Anbieter-Sheet", () => {
     await row(page, THEATER).click();
     await expect(sheet(page).getByTestId("offer")).toHaveCount(2);
     await expect(sheet(page).getByText("Alle Angebote, auch die außerhalb deiner Auswahl.")).toBeVisible();
+  });
+
+  test("vor dem Beginn eines Kurses kein Abschnitt „Laufende Kurse“ (Plan 0097, E1)", async ({ page }) => {
+    await openList(page);
+    await row(page, TREFF).click();
+    await expect(sheet(page).getByRole("heading", { level: 3, name: "Kommende Angebote (3)" })).toBeVisible();
+    await expect(sheet(page).getByRole("heading", { name: /^Laufende Kurse/ })).toHaveCount(0);
+  });
+
+  test("laufender Kurs: eigener Abschnitt mit Sprungmarke (Plan 0097, E1)", async ({ page }) => {
+    // PEKiP läuft seit dem 13.10.: nicht mehr unter den kommenden, aber beim Anbieter zu finden
+    await page.clock.setFixedTime(new Date("2026-10-20T12:00:00+02:00"));
+    await openList(page);
+    await row(page, TREFF).click();
+    const heading = sheet(page).getByRole("heading", { level: 3, name: "Laufende Kurse (1)" });
+    await expect(heading).toHaveCount(1);
+    await sheet(page).getByRole("button", { name: "Dazu 1 laufender Kurs" }).click();
+    await expect(heading).toBeFocused();
+    await expect(heading).toBeInViewport();
+    const course = sheet(page).getByTestId("offer").last();
+    await expect(course).toContainText("PEKiP-Gruppe Herbst");
+    await expect(course).toContainText("Termin 3 von 8");
+    await course
+      .getByRole("button", { name: /PEKiP-Gruppe Herbst/ })
+      .first()
+      .click();
+    await expect(page.getByRole("dialog").filter({ hasText: "noch 6 von 8" })).toBeVisible();
+  });
+
+  test("nur ein laufender Kurs: Zeile und Sheet widersprechen sich nicht", async ({ page }) => {
+    await page.clock.setFixedTime(new Date("2026-11-12T08:00:00+01:00"));
+    await openList(page);
+    const idle = row(page, MUSIKSCHULE);
+    await expect(idle).toContainText("Gerade keine neuen Termine");
+    await idle.click();
+    await expect(sheet(page).getByText("Gerade beginnt nichts Neues.")).toBeVisible();
+    await expect(sheet(page).getByRole("heading", { level: 3, name: "Laufende Kurse (1)" })).toBeVisible();
+    await expect(sheet(page).getByTestId("offer")).toHaveCount(1);
   });
 
   test("Turnverein: Text ohne Termine, zwei Orte, Adresse ohne wiederholten Namen", async ({ page }) => {

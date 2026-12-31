@@ -314,6 +314,24 @@ describe("Detailseiten (Plan 0070, E1 und E2)", () => {
     expect(await fetchDetail(`${DETAIL}7`)).toMatchObject({ ok: false, klasse: "dauerhaft", reason: "HTTP 404" });
   });
 
+  it("im Browser, wenn die Terminseite einen braucht (Plan 0097, E8)", async () => {
+    resetHttp();
+    answer(500);
+    const render = vi.fn(async (url: string) => ({
+      status: 200,
+      finalUrl: url,
+      contentType: "text/html",
+      body: "<p>Himmelblau, Mo 1.3.27, 10:00 und 11:30 Uhr</p>",
+    }));
+    expect(await fetchDetail(`${DETAIL}7`, undefined, { render })).toMatchObject({
+      ok: true,
+      art: "browser",
+      text: expect.stringContaining("10:00 und 11:30 Uhr"),
+    });
+    // auch dort mit den kürzeren Grenzen der Detailseiten
+    expect(render.mock.calls).toEqual([[`${DETAIL}7`, { timeoutMs: 20_000, retries: 1 }]]);
+  });
+
   it("hängt sie, ist nach 42 s Schluss (zwei Versuche zu 20 s), nicht nach drei Minuten", async () => {
     const m = manualClock();
     resetHttp(m.clock);

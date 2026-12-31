@@ -163,7 +163,7 @@ test("Reihenfolge: Suchfeld, Statuszeile, „Deine Anbieter-Abos“, „Weitere 
     );
   expect(order).toEqual(["Suche", "Status", "Deine Anbieter-Abos", "Weitere Anbieter"]);
   await expect(savedList(page).locator(".place.idle")).toContainText("Turnverein Beispiel (fiktiv)");
-  await expect(savedList(page).locator(".place.idle")).toContainText("Gerade keine Termine im Plan");
+  await expect(savedList(page).locator(".place.idle")).toContainText("Gerade keine neuen Termine");
   // gespeichert werden nur IDs
   expect(await page.evaluate(() => localStorage.getItem("zwergenplan.anbieter-merkliste"))).toBe(
     JSON.stringify(["fv3fpfp2", "fkbg3oeb"]),

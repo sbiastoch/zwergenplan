@@ -31,7 +31,7 @@ describe("providerLine", () => {
 describe("idleLine", () => {
   it("ohne Termine bzw. ausgeblendet, mit den Orten aus dem Katalog", () => {
     expect(idleLine(row({ state: "ohne-termine", shown: 0, upcoming: 0, places: ["Schweinau"] }))).toBe(
-      "Gerade keine Termine im Plan · Schweinau",
+      "Gerade keine neuen Termine · Schweinau",
     );
     expect(idleLine(row({ state: "ausgeblendet", shown: 0, upcoming: 2, places: [] }))).toBe(
       "2 Angebote, keins passt zur Auswahl",

@@ -50,7 +50,7 @@ export interface IdGateOptions {
   mayJudge: (calls: readonly CallRecord[]) => boolean;
   /** Eintrag in `data/id-hinnehmen.yaml` für Anbieter und Beginn des Haltens (`acceptanceFor`) */
   accepted: (providerId: string, heldSince: string) => { grund: string } | undefined;
-  /** IDs, die der Aufnahme-Richter bestätigt zurücknahm (Plan 0097, P4a): Sie dürfen fehlen */
+  /** IDs, die der Aufnahme-Richter bestätigt zurücknahm (Plan 0098, P4a): Sie dürfen fehlen */
   withdrawn?: ReadonlySet<string>;
 }
 

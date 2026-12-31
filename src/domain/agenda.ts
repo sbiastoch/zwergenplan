@@ -90,7 +90,8 @@ export const courseEnding = (offer: Offer, now: Date): boolean => courseRunning(
 
 /**
  * Steht ein Angebot in „Entdecken“ (Liste, Karte, Anbieter, Wochen-Nachricht)? Mit kommendem Termin und nicht als
- * laufender Kurs (Plan 0053, E1). Die Merkliste zeigt laufende Kurse weiter (`runningCourses` in filter.ts).
+ * laufender Kurs (Plan 0053, E1). Laufende Kurse zeigen die Merkliste (`runningCourses` in filter.ts) und das
+ * Anbieter-Sheet in einem eigenen Abschnitt (`runningProviderCourses` in directory.ts, Plan 0097, E1).
  */
 export function discoverable(offer: Offer, now: Date): boolean {
   return nextSession(offer, now) !== undefined && !startedCourse(offer, now);

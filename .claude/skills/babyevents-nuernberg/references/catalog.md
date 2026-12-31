@@ -26,7 +26,7 @@ Der Nachtlauf (Plan 0032) liest nur Felder, keine Notizen. Je Seite:
 | `url` | darf `{von}`/`{bis}` enthalten (Monatsanfang bis +13 Monate); `pipeline fetch-page` setzt sie ein. Keine Platzhalter in URLs von Sammelkalendern mit `adapter` |
 | `kind` | Format: `html`, `pdf`, `ical`, `json-api` |
 | `render: browser` | Seite braucht JavaScript (früher `kind: js`); Eversports-Widgets mit 403 per Skript gehören hierher |
-| `detail` | Anfang der Adressen, unter denen die Seite ihre Kurse einzeln beschreibt (`https://beispiel.de/kurs/`, ADR 0048). Der Nachtlauf holt die passenden Links jede Nacht alle mit und merkt, wenn sich eine Kursseite ändert. Nötig, wenn Ende, Termine oder Preis eines Kurses nur einen Klick weiter stehen. Nur mit `kind: html` und `use: termine`, auf derselben Website. |
+| `detail` | Anfang der Adressen, unter denen die Seite ihre Kurse einzeln beschreibt (`https://beispiel.de/kurs/`, ADR 0048). Der Nachtlauf holt die passenden Links jede Nacht alle mit und merkt, wenn sich eine Kursseite ändert. Nötig, wenn Ende, Termine oder Preis eines Kurses nur einen Klick weiter stehen. Mit `render: browser` liest er auch sie im Browser. Nur mit `kind: html` und `use: termine`, auf derselben Website. |
 | `use` | `termine` (Abruf und Prompt), `verfuegbarkeit` (nur Plätze), `info` (Linkhub, Erklärseite, Spiegelseite; nicht abgerufen) |
 | `request` | POST mit JSON-Body (Kursorganizer-GraphQL); vor dem Eintragen einmal per `curl` prüfen |
 | `blocked` | `{ reason, since }`, nur mit Abrufbeleg auch im Browser (Login, Bot-Schutz) |
@@ -54,7 +54,7 @@ Der Nachtlauf (Plan 0032) liest nur Felder, keine Notizen. Je Seite:
 | tote oder umgezogene URL | `programme`-Eintrag korrigieren |
 | neues Buchungssystem | `availability.system` und `availability.how` anpassen |
 | Kurse zeigen nur den Beginn („Weitere Termine beim Anbieter“), auf der Kursseite stehen alle | `detail` an der Terminseite setzen |
-| Seite hat ausgedient, war aber richtig | `programme`-Eintrag löschen, ohne `abgelehnt`. Begonnene Kurse mit Anmeldung und bekanntem Ende bleiben bis zum letzten Termin auf der Merkliste (ADR 0046) |
+| Seite hat ausgedient, war aber richtig | `programme`-Eintrag löschen, ohne `abgelehnt`. Begonnene Kurse mit Anmeldung und bekanntem Ende bleiben bis zum letzten Termin auf der Merkliste und beim Anbieter (ADR 0046) |
 | Seite gehörte nie zum Anbieter | `programme`-Eintrag löschen und die Seite in `abgelehnt` eintragen (SKILL.md, „Falsch angehängte Seite“); dann verschwinden auch ihre laufenden Kurse |
 | Schließung | Eintrag löschen, mit `id` und `publicId` in `abgelehnt` eintragen (SKILL.md, Abschnitt 2) und mit Grund in `references/excluded.md` vermerken; dann `pnpm pipeline nightly --build-only` (Angebote und `data/raw/<id>.json` fallen weg) vor `pnpm data:validate` |
 | neuer Veranstalter, mehrfach in Sammelkalendern | findet das Entdecken selbst; sonst von Hand als `anbieter` aufnehmen (SKILL.md, Abschnitt 3) |

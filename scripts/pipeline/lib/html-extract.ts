@@ -4,6 +4,7 @@
  */
 import { type CheerioAPI, load } from "cheerio";
 import { parseIcal } from "./ical.ts";
+import { namesClock, statedDays } from "./text-dates.ts";
 
 interface JsonLdEvent {
   name?: string;
@@ -192,11 +193,29 @@ export function extractPage(html: string, url: string): PageExtract {
       }
     });
   const scripts = $("script").length;
-  $("script, style, noscript, svg, header, footer, nav, form").remove();
+  $("script, style, noscript, svg, header, footer, nav").remove();
+  keepSchedules($);
   const text = textOf($.root().toArray())
     .replace(/\n\s*\n+/g, "\n\n")
     .replace(/\[Status: ([^\]]*?) \]/g, "[Status: $1]");
   return { jsonLd, feeds: [...feeds].sort(), text, links: pageLinks, jsRendered: text.length < 1500 && scripts > 5 };
+}
+
+const FORM_CONTROLS = "select, button, textarea, label, input";
+
+/**
+ * Ein Formular, das ein Datum oder eine Uhrzeit nennt, enthält Termine und bleibt, ohne seine Bedienelemente: Bei ChurchDesk steckt
+ * der ganze Kalender in einem `<form>`, in Buchungssystemen oft die Kurstabelle (Plan 0097, E8). Suche, Anmeldung,
+ * Kontakt und Kalenderauswahl („Mo Di Mi …“) fallen weg.
+ */
+function keepSchedules($: CheerioAPI): void {
+  $("form").each((_, el) => {
+    const $form = $(el);
+    $form.find(FORM_CONTROLS).remove();
+    const text = textOf([el]);
+    if (statedDays(text).size > 0 || namesClock(text)) $form.replaceWith($form.contents());
+    else $form.remove();
+  });
 }
 
 export interface FetchedPage {

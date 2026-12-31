@@ -1,11 +1,20 @@
 /**
  * Anbieter-Sheet (Plan 0010, E10): Name, Kategorien, „Website & Programm“, Orte und alle kommenden Angebote als
- * Kacheln, unabhängig von Filtern und Alter (E4). Inhalt des Dialogs, die Hülle rendert Overlays.tsx (E3).
+ * Kacheln, darunter die laufenden Kurse (Plan 0097, E1), unabhängig von Filtern und Alter (E4). Inhalt des Dialogs,
+ * die Hülle rendert Overlays.tsx (E3).
  */
-import { useMemo } from "react";
+import { useMemo, useRef } from "react";
 import { groupByNextSession } from "../../domain/agenda.ts";
-import { findProvider, hasOffersOutside, offerAt, providerCategories, providerOffers } from "../../domain/directory.ts";
+import {
+  findProvider,
+  hasOffersOutside,
+  offerAt,
+  providerCategories,
+  providerOffers,
+  runningProviderCourses,
+} from "../../domain/directory.ts";
 import { routeMode } from "../../domain/maps-link.ts";
+import type { SiteOffer } from "../../domain/site-data.ts";
 import { CATEGORY_LABELS } from "../../domain/topics.ts";
 import { markAutofocus } from "../Dialog.tsx";
 import { Icon } from "../icons.tsx";
@@ -41,13 +50,24 @@ export function ProviderSheet({
     [directory.providers, offers, providerId],
   );
   const own = useMemo(() => providerOffers(offers, providerId, now), [offers, providerId, now]);
+  const running = useMemo(() => runningProviderCourses(offers, providerId, now), [offers, providerId, now]);
+  const runningHead = useRef<HTMLHeadingElement>(null);
   // Unbekannte IDs fängt schon der Lader ab (`isKnownProvider`, ProviderPanel.tsx) und rendert das Sheet dann nicht.
   if (!provider) return null;
 
   const outside = hasOffersOutside(own, visible);
-  const categories = providerCategories(provider.id, own);
+  const all = [...own, ...running];
+  const categories = providerCategories(provider.id, all);
+  const cards = (list: readonly SiteOffer[]) =>
+    groupByNextSession(list, now).flatMap((group) =>
+      group.items.map((item) => <OfferCard key={item.offer.id} item={item} ctx={ctx} dated context="provider" />),
+    );
+  const toRunning = () => {
+    runningHead.current?.scrollIntoView({ block: "start" });
+    runningHead.current?.focus({ preventScroll: true });
+  };
   const reachAt = (address: string) => {
-    const offer = offerAt(own, address);
+    const offer = offerAt(all, address);
     return offer && ctx.reachOf(offer);
   };
 
@@ -101,16 +121,29 @@ export function ProviderSheet({
         <h3>Kommende Angebote ({own.length})</h3>
         {own.length === 0 ? (
           <p className="provider-none">
-            Gerade stehen keine Termine im Zwergenplan. Auf der Website steht vielleicht mehr.
+            {running.length > 0
+              ? "Gerade beginnt nichts Neues."
+              : "Gerade stehen keine Termine im Zwergenplan. Auf der Website steht vielleicht mehr."}
           </p>
         ) : (
           <>
             {outside && <p className="small">Alle Angebote, auch die außerhalb deiner Auswahl.</p>}
-            {groupByNextSession(own, now).flatMap((group) =>
-              group.items.map((item) => (
-                <OfferCard key={item.offer.id} item={item} ctx={ctx} dated context="provider" />
-              )),
+            {/* Der Abschnitt steht unter allen Kacheln, bei großen Anbietern weit unten */}
+            {running.length > 0 && (
+              <button type="button" className="linkbtn" onClick={toRunning}>
+                {running.length === 1 ? "Dazu 1 laufender Kurs" : `Dazu ${running.length} laufende Kurse`}
+              </button>
             )}
+            {cards(own)}
+          </>
+        )}
+        {running.length > 0 && (
+          <>
+            <h3 ref={runningHead} tabIndex={-1}>
+              Laufende Kurse ({running.length})
+            </h3>
+            <p className="small">Schon begonnen. Ob ein Einstieg noch geht, weiß der Anbieter.</p>
+            {cards(running)}
           </>
         )}
       </div>

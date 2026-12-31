@@ -108,12 +108,37 @@ describe("evangelische-termine (Snapshot „krabbel“)", () => {
     expect(ohneEnde).toBeDefined();
   });
 
+  it("behält Ortsteile und „90482 Nürnberg“ im Feld Stadt; sonst entscheidet die Postleitzahl, auch eine aus Fürth (Plan 0097, E8)", () => {
+    const first = entries.find((e) => e.MODE !== "jeweils");
+    if (!first) throw new Error("Snapshot leer");
+    const at = (ID: string, _place_CITY: string, _place_ZIP: string) => ({
+      ...first,
+      ID,
+      _event_TITLE: `Miniclub ${ID}`,
+      _place_CITY,
+      _place_ZIP,
+    });
+    const out = normalizeEvtermine(
+      [
+        at("boxdorf", "Boxdorf", "90427"),
+        at("feld", "90482 Nürnberg", ""),
+        at("fuerth", "Fürth", "90762"),
+        at("schwaig", "Schwaig bei Nürnberg", "90571"),
+        at("rueckersdorf", "Rückersdorf", "90607"),
+        at("ohne", "Lauf", ""),
+      ],
+      FROM,
+      TO,
+    );
+    expect(out.map((c) => c.title).sort()).toEqual(["Miniclub boxdorf", "Miniclub feld", "Miniclub fuerth"]);
+  });
+
   it("filtert Orte außerhalb Nürnbergs, Warteliste und abschaltbaren Relevanzfilter", () => {
     const first = entries.find((e) => e.MODE !== "jeweils");
     if (!first) throw new Error("Snapshot leer");
     const out = normalizeEvtermine(
       [
-        { ...first, ID: "x1", _place_CITY: "Schwaig" },
+        { ...first, ID: "x1", _place_CITY: "Schwaig", _place_ZIP: "90571" },
         { ...first, ID: "x2", _event_TITLE: "Gemeindefest (Warteliste)", MODE: "vonbis" },
       ],
       FROM,

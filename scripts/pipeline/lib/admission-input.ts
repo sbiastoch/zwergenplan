@@ -1,4 +1,4 @@
-/** Eingabe des Aufnahme-Richters aus Events und Angeboten (Plan 0097), rein; für Pflege und Nachtlauf dieselbe */
+/** Eingabe des Aufnahme-Richters aus Events und Angeboten (Plan 0098), rein; für Pflege und Nachtlauf dieselbe */
 import type { MergedAnbieter } from "../../../src/domain/found-venues.ts";
 import { haversineMeters } from "../../../src/domain/geo.ts";
 import type { Anbieter, Offer, Provider } from "../../../src/domain/schema.ts";
