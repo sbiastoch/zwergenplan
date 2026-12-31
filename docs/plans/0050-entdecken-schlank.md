@@ -10,6 +10,7 @@ Bezug:
   - Punkt 5 (Klärfälle im Wächter);
   - Punkt 1 (ein Abruf);
   - geänderte Wochentage aus ADR 0032, Punkt 8.
+- **Überholt durch ADR 0063** (Plan 0102, Stufe 3): Alle Höchstzahlen hier, für Abrufe, Tiefe, Links, Zeichen und neue Anbieter je Lauf, gelten nicht mehr. Das Entdecken liest eine Website ganz und verteilt Zeit und Platz.
 - Ersetzt Plan 0045 (`docs/plans/archiv/0045-entdecken-vollstaendig.md`). Dessen Abschnitte „Ausgangslage“, „Quellen“ und „Fundorte der neun nicht gefundenen“ sind die Grundlage hier und werden nicht wiederholt. Übernommen sind dort E5.2–E5.5, E6.3 und E7 in schlankerer Form.
 - Plan 0048 (`docs/plans/archiv/0048-nachtlauf-seite-als-einheit.md`): Einheit Seite (E1), Wächter (E10), Abruf mit User-Agent und robots.txt (E8).
 - Plan 0049 (`docs/plans/archiv/0049-seitenfinder.md`): Modul `site-crawl` mit der Schnittstelle des Modus `alle` (E1), `isShared`, `katalog-budget` (E3), Workflow mit `lauf` und `timeout` (E5).

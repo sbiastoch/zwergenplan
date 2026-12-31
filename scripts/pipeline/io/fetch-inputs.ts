@@ -249,6 +249,8 @@ export interface FetchInputsOptions {
    * nicht gleichzeitig ab (ADR 0033, Punkt 1; Arch-Review S3, Minor 2)
    */
   queue?: PerHost;
+  /** Abbruch des Laufs: keine weitere Anfrage; was noch fehlt, scheitert */
+  signal?: AbortSignal;
   /** bekommt jede Antwort einer Programmseite ungekürzt, für das Archiv der Rohseiten (Plan 0066, E1) */
   keep?: (page: RawPage) => void;
   /** So viele Seiten einer Liste liest der Lauf, ohne Angabe alle: nur der Rückweg aus ADR 0050 (1 heißt aus) */
@@ -262,6 +264,15 @@ export interface FetchInputsOptions {
   /** nur für Tests: Abstand des Hosts in ms, statt aus seiner robots.txt */
   delayOf?: (url: string) => Promise<number | undefined>;
 }
+
+/** Abruf einer Seite, solange der Lauf nicht abgebrochen ist */
+const fetchOneOf = (opts: FetchInputsOptions): typeof fetchOutcome => {
+  const fetchOne = opts.fetchOne ?? fetchOutcome;
+  return async (task, ...rest) =>
+    opts.signal?.aborted
+      ? { url: task.url, art: artOf(task), ok: false, reason: "abgebrochen", ms: 0, klasse: "voruebergehend" }
+      : fetchOne(task, ...rest);
+};
 
 /** Hosts, die einen großen Abstand verlangen. Was die robots.txt sperrt, scheitert danach beim Abruf mit Grund */
 async function slowHosts(urls: readonly string[], opts: FetchInputsOptions): Promise<Set<string>> {
@@ -331,7 +342,7 @@ export async function fetchInputs(
       ({ provider, task }) => {
         const { keep } = opts;
         const one = () =>
-          (opts.fetchOne ?? fetchOutcome)(
+          fetchOneOf(opts)(
             task,
             browser,
             keep &&
@@ -449,7 +460,7 @@ async function withFollowing(o: {
   limits: Parameters<typeof runLimited>[1];
 }): Promise<PageOutcome[]> {
   const { tasks, opts, today } = o;
-  const fetchOne = opts.fetchOne ?? fetchOutcome;
+  const fetchOne = fetchOneOf(opts);
   const pagesOf = new Map(
     o.catalog.map((p) => [p.id, p.programme.map((g) => ({ ...g, url: fillPlaceholders(g.url, today) }))] as const),
   );

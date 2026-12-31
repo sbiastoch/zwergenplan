@@ -147,6 +147,21 @@ describe("fetchInputs mit Begrenzer je Host (Arch-Review S3, Minor 2)", () => {
     expect(a.inputs[owner.id]?.status).toBe("ok");
     expect(b.inputs[owner.id]?.status).toBe("ok");
   });
+
+  it("nach dem Abbruch des Laufs geht keine Anfrage mehr hinaus", async () => {
+    const controller = new AbortController();
+    const asked: string[] = [];
+    const queue = hostQueue({ now: () => 0, sleep: async () => undefined });
+    const fetchOne = async (task: { url: string }): Promise<PageOutcome> => {
+      asked.push(task.url);
+      controller.abort();
+      return ok(task.url);
+    };
+    const plan = planFetch([owner], { today: "2026-10-11" });
+    const r = await fetchInputs(plan, [owner], "2026-10-11", { queue, fetchOne, signal: controller.signal });
+    expect(asked).toHaveLength(1);
+    expect(r.inputs[owner.id]?.units.some((u) => u.reason?.includes("abgebrochen"))).toBe(true);
+  });
 });
 
 /** beim Laden der Datei erzeugt, nicht unter dem Zeitlimit des Tests; 2048 Bit genügen hier */

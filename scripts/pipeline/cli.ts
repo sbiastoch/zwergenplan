@@ -56,19 +56,18 @@
  *                                               in den Bericht; nur mit nightly.json. --messung: letzte Messung der CI
  *                                               auf main (Plan 0067, E5), `gruen` oder die Nummer des roten Laufs;
  *                                               alles andere, auch leer oder ohne Option, meldet er als `ungemessen`.
- *   discover [--region <id>] [--bootstrap] [--dry-run] [--terms a,b] [--eval] [--run-dir <pfad>]
+ *   discover [--region <id>] [--dry-run] [--terms a,b] [--eval] [--run-dir <pfad>]
  *            [--model <name>] [--effort <stufe>]
  *                                               Entdecken neuer Anbieter (Plan 0032, E7) je Region, ohne --region die des Netzes vgn:
  *                                               Sammelkalender, Verzeichnisse, Websuche → Vorfilter → Bewerten →
  *                                               Geocodieren → Ertragsbeweis (refreshProvider) → je Anbieter ein Commit
  *                                               nach G1/G2 (G4), am Ende ein Commit mit data/discover und kosten.csv.
  *                                               --dry-run: alles echt, aber nur nach runs/<heute>/discover/, kein
- *                                               Commit. G3: höchstens 10 neue je Region, mit --bootstrap MAX_NEW
- *                                               (Standard 30). Bremsen MAX_CALLS (1500), MAX_TOKENS (150 Mio.),
+ *                                               Commit. Bremsen MAX_CALLS (1500), MAX_TOKENS (150 Mio.),
  *                                               Zeitbudget RUN_BUDGET_MIN (240). --terms: nur diese Suchbegriffe (Probe).
  *                                               --eval (nur mit --dry-run, ohne --region): Entdecken-Eval (Plan 0050,
  *                                               E6) für Nürnberg und Fürth; die Stichprobe aus evals/discover.json
- *                                               gilt als unbekannt, ohne zurückgestellte, Klärfälle und G3; Bericht
+ *                                               gilt als unbekannt, ohne zurückgestellte und Klärfälle; Bericht
  *                                               mit Kennzahlen je Stufe, Ertrag gegen die Referenz, Urteilen aus
  *                                               evals/discover-urteile.json und der Zeile für evals/results.md.
  *                                               Eigenes Laufverzeichnis (-2, -3 …) oder --run-dir. Modell: Opus high
@@ -245,15 +244,16 @@ import { refreshTimetables } from "./io/timetables.ts";
 import { nightlyWindow } from "./lib/build-offers.ts";
 import { removeProgrammePages } from "./lib/catalog-yaml.ts";
 import { DISCOVER_BRAKES, DISCOVER_BUDGET_MIN, PFLEGE_BUDGET_MIN, parseBrakes, QUALITY_BRAKES } from "./lib/cost.ts";
-import { abortOf, MAX_NEW_PER_RUN, newProvidersIssue, renderDiscoverReport } from "./lib/discover.ts";
+import { abortOf, newProvidersIssue, renderDiscoverReport } from "./lib/discover.ts";
 import { selectTerms } from "./lib/discover-terms.ts";
 import { DiscoverEvalSchema, evalRegions, freshRunDir, modelEnv, UrteileSchema } from "./lib/eval-discover.ts";
 import { promptHash } from "./lib/eval-score.ts";
 import { compareHashes, HashesFile, renderFetchMarkdown } from "./lib/fetch.ts";
 import { gapsOf, gapsSection } from "./lib/gaps.ts";
+import { fitSummary } from "./lib/github-text.ts";
 import { renderFetchReport } from "./lib/html-extract.ts";
 import { budgetStateMessage } from "./lib/katalog-budget.ts";
-import { AnhaengenFile, fitSummary, PflegeLauf, pflegeAmpel, pflegeIssue, pflegeStateMessage } from "./lib/pflege.ts";
+import { AnhaengenFile, PflegeLauf, pflegeAmpel, pflegeIssue, pflegeStateMessage } from "./lib/pflege.ts";
 import {
   drawSample,
   Gemessen,
@@ -305,7 +305,6 @@ const { positionals, values } = parseArgs({
     "report-only": { type: "boolean", default: false },
     waechter: { type: "boolean", default: false },
     region: { type: "string" },
-    bootstrap: { type: "boolean", default: false },
     terms: { type: "string" },
     eval: { type: "boolean", default: false },
     "run-dir": { type: "string" },
@@ -719,9 +718,6 @@ async function discoverCmd() {
   if (!brakes.ok) fail(brakes.error);
   const budgetMin = Number(process.env["RUN_BUDGET_MIN"] || DISCOVER_BUDGET_MIN);
   if (!(budgetMin > 0)) fail(`RUN_BUDGET_MIN ungültig: ${process.env["RUN_BUDGET_MIN"]}`);
-  // im Eval ohne G3 (runDiscover)
-  const maxNew = values.bootstrap ? Number(process.env["MAX_NEW"] || 30) : MAX_NEW_PER_RUN;
-  if (!(Number.isInteger(maxNew) && maxNew > 0)) fail(`MAX_NEW ungültig: ${process.env["MAX_NEW"]}`);
   let terms: string[];
   try {
     terms = selectTerms(values.terms?.split(","));
@@ -755,7 +751,6 @@ async function discoverCmd() {
     runDir,
     today: date,
     dryRun,
-    maxNew,
     terms,
     modelle,
     ...(sample
@@ -774,14 +769,23 @@ async function discoverCmd() {
     deps: {
       ...createDiscoverModel(),
       fetchPage,
-      // wie vor S3 der Abruf fürs Bewerten: 15 s ohne Wiederholung, bis zu 20 Seiten je Kandidat (Minor 4)
-      crawlFetch: (scope, signal) => crawlFetcher(scope, { queue, browser, timeoutMs: 15_000, retries: 0, signal }),
+      // wie vor S3 der Abruf fürs Bewerten: 15 s ohne Wiederholung (Minor 4)
+      crawlFetch: (scope, { signal, endedHosts, leftMs }) =>
+        crawlFetcher(scope, {
+          queue,
+          browser,
+          timeoutMs: 15_000,
+          retries: 0,
+          signal,
+          endedHosts,
+          untilMs: httpTimeIn(leftMs),
+        }),
       robotsBlocked: robotsBlockedKnown,
       robotsUnreachable,
       geocoder: (init) => createGeocoder({ today: date, ...init }),
       extractor: createExtractor({ model }),
       // dieselbe Warteschlange je Host wie der Seitenfinder (ADR 0033, Punkt 1; Arch-Review S3, Minor 2)
-      fetchInputs: (plan, catalog, day) => fetchInputs(plan, catalog, day, { queue, pagesPerList: 3 }),
+      fetchInputs: (plan, catalog, day, opts) => fetchInputs(plan, catalog, day, { ...opts, queue }),
       aggregatorCandidates: fetchAggregatorCandidates,
       sourceFinds: (use, region, signal) => fetchPlatformSource(use, region, { signal }),
       freeDays: freeDaysIn(network),
@@ -819,7 +823,7 @@ async function discoverCmd() {
   const md = `${renderDiscoverReport(r)}${extraRed.map((x) => `\n- **rot:** ${x}`).join("")}\n\n${renderCrawlDelay(crawlDelayStats())}`;
   print(md);
   const summary = process.env["GITHUB_STEP_SUMMARY"];
-  if (summary) appendFileSync(summary, md);
+  if (summary) appendFileSync(summary, fitSummary(md));
   actionsOutput("ampel", red.length > 0 ? "rot" : "gruen");
   actionsOutput("neu", String(added));
 }

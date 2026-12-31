@@ -8,7 +8,13 @@ import { REGIONS, type RegionId } from "../../../src/domain/regions.ts";
 import type { Find } from "../lib/discover.ts";
 import type { PlatformUse } from "../lib/discover-sources.ts";
 import { KikudooResponse, kikudooFinds, kikudooQuery } from "../lib/sources/discover/kikudoo.ts";
-import { NavigatorResponse, navigatorFinds, navigatorUrl } from "../lib/sources/discover/navigator.ts";
+import {
+  largerLimit,
+  NAVIGATOR_LIMIT,
+  NavigatorResponse,
+  navigatorFinds,
+  navigatorUrl,
+} from "../lib/sources/discover/navigator.ts";
 import { fetchJson } from "./http.ts";
 
 /** Funde einer Quelle, Zahl der Einträge der Antwort und Hinweise (Seitengrenze, geänderter Aufbau) */
@@ -49,7 +55,17 @@ export async function fetchPlatformSource(
     return { finds: r.finds, treffer: r.treffer, hints: r.warnings };
   }
   const { einrichtungId } = use.params;
-  const body = await json(navigatorUrl(einrichtungId), { ...opts, timeoutMs: NAVIGATOR_TIMEOUT_MS });
-  const r = navigatorFinds(parsed(NavigatorResponse, body), { einrichtungId, bbox });
+  const ask = async (limit: number) =>
+    parsed(
+      NavigatorResponse,
+      await json(navigatorUrl(einrichtungId, limit), { ...opts, timeoutMs: NAVIGATOR_TIMEOUT_MS }),
+    );
+  let limit = NAVIGATOR_LIMIT;
+  let response = await ask(limit);
+  for (let more = largerLimit(response, limit); more; more = largerLimit(response, limit)) {
+    limit = more;
+    response = await ask(limit);
+  }
+  const r = navigatorFinds(response, { einrichtungId, bbox });
   return { finds: r.finds, treffer: r.treffer, hints: r.warnings };
 }

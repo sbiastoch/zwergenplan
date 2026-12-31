@@ -76,6 +76,19 @@ describe("fetchPlatformSource (Plan 0050, E2)", () => {
     ).rejects.toThrow("Antwort passt nicht zum erwarteten Aufbau (data: ");
   });
 
+  it("Navigator: Meldet er mehr Angebote, als er lieferte, fragt ein zweiter Abruf mit dieser Zahl (Plan 0102)", async () => {
+    const all = JSON.parse(fixture("navigator-searchredesign.json"));
+    const f = fakeFetch({
+      "https://www.fruehehilfen-online.nrw.de/robots.txt": text("User-agent: *\nDisallow:\n"),
+      [navigatorUrl(39)]: json(JSON.stringify({ data: [], totalcount: 4000 })),
+      [navigatorUrl(39, 4000)]: json(JSON.stringify({ ...all, totalcount: all.data.length })),
+    });
+    const r = await fetchPlatformSource({ quelle: "navigator", params: { einrichtungId: 39 } }, "nuernberg", {
+      fetchImpl: f.impl,
+    });
+    expect(r).toMatchObject({ treffer: all.data.length, hints: [] });
+  });
+
   it("404 und 5xx: Fehler mit Status, 5xx erst nach den Wiederholungen", async () => {
     // Wiederholungspausen (2 s, 4 s) ohne echtes Warten; Zeitgrenzen (≥ 10 s) laufen bis zum Abbruch nie ab
     const instant: Clock = {

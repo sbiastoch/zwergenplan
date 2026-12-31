@@ -27,9 +27,20 @@ export const Ort = z.strictObject({
 export type Ort = z.infer<typeof Ort>;
 
 /**
+ * Wo ein Lauf auf einer Website aufhörte (Plan 0102, E3; `lib/exploration.ts`). `offen`: das Beste zuerst. `besucht` sind
+ * Prüfsummen aneinandergehängt, sonst nähme die Liste Tausende Zeilen ein.
+ */
+const Fortschritt = z.strictObject({
+  offen: z.array(z.strictObject({ url: z.url(), score: z.number() })),
+  besucht: z.string().regex(/^([0-9a-f]{8})*$/),
+});
+export type Fortschritt = z.infer<typeof Fortschritt>;
+
+/**
  * Kandidat, den ein technischer Grund oder eine mögliche Dublette aufhält (Plan 0050, E5). Ohne Wiedervorlage:
  * jeder Lauf prüft ihn erneut, bis Aufnahme, Verwerfung oder ein Mensch ihn beendet. `anzahl` zählt nur Klärfälle,
- * die am Kandidaten liegen; ab drei in Folge setzt `aussetzenBis` einen Monatslauf aus.
+ * die am Kandidaten liegen; ab drei in Folge setzt `aussetzenBis` einen Monatslauf aus. `erkundung`: Was der Lauf las,
+ * genügte dem Bewerten nicht, und dort geht der nächste weiter (Plan 0102, Stufe 3).
  */
 const Klaerfall = z.strictObject({
   url: z.url(),
@@ -39,6 +50,7 @@ const Klaerfall = z.strictObject({
   zuletzt: IsoDate,
   anzahl: z.number().int().min(0),
   aussetzenBis: IsoDate.optional(),
+  erkundung: Fortschritt.optional(),
 });
 
 /** Ergebnis des Ertragsbeweises einer Kandidatenseite (Plan 0049, E2) */
@@ -69,15 +81,11 @@ const Seite = z.strictObject({
 });
 export type Seite = z.infer<typeof Seite>;
 
-/**
- * Website, mit der ein Pflegelauf nicht fertig wurde (Plan 0102, E3): Der nächste macht bei `offen` weiter, das Beste
- * zuerst. `besucht` sind Prüfsummen (`pageHash`) aneinandergehängt, sonst nähme die Liste Tausende Zeilen ein.
- */
+/** Website, mit der ein Pflegelauf nicht fertig wurde (Plan 0102, E3) */
 const Erkundung = z.strictObject({
   anbieter: z.string().regex(KEBAB_ID_PATTERN),
   seit: IsoDate,
-  offen: z.array(z.strictObject({ url: z.url(), score: z.number() })),
-  besucht: z.string().regex(/^([0-9a-f]{8})*$/),
+  ...Fortschritt.shape,
 });
 export type Erkundung = z.infer<typeof Erkundung>;
 

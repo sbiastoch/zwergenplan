@@ -441,23 +441,21 @@ describe("entryFromAssessment (E7.4, E7.7)", () => {
     expect(second.entry.venues[0]?.id).toBe("krabbelzwerge-gostenhof-2");
   });
 
-  it("bis zu 20 Programmseiten und 20 Orte (Plan 0050, E4.2)", () => {
+  it("beliebig viele Programmseiten und Orte (Plan 0102, Stufe 3)", () => {
     const many = {
       entscheidung: "aufnehmen",
       grund: "g",
       eintrag: {
         ...assessed,
-        programme: Array.from({ length: 20 }, (_, i) => ({
+        programme: Array.from({ length: 60 }, (_, i) => ({
           url: `https://k.example.net/${i}`,
           kind: "html",
           use: "termine",
         })),
-        venues: Array.from({ length: 20 }, (_, i) => ({ name: `Ort ${i}`, address: `Weg ${i + 1}, 90429 Nürnberg` })),
+        venues: Array.from({ length: 60 }, (_, i) => ({ name: `Ort ${i}`, address: `Weg ${i + 1}, 90429 Nürnberg` })),
       },
     };
     expect(parseAssessment(many).kind).toBe("aufnehmen");
-    const tooMany = { ...many, eintrag: { ...many.eintrag, venues: [...many.eintrag.venues, ...many.eintrag.venues] } };
-    expect(parseAssessment(tooMany).kind).toBe("ungueltig");
   });
 
   it("zweiter Ort bekommt eine eigene, freie Orts-ID", () => {

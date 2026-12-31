@@ -312,4 +312,4 @@ Baut eine Website ihren Inhalt erst im Browser auf, liefert der einfache Abruf n
 - **Punkt 4, Nachtrag 2 und „unverändert“ in Nachtrag 14:** Die Grenzen von 30 Abrufen und zwei Klicks je Anbieter entfallen. Der Seitenfinder liest die ganze Website und endet, wenn nichts Neues mehr kommt; reicht die Zeit nicht, macht der nächste Lauf dort weiter. G3 entfällt.
 - **Punkt 7, Nachtrag 14:** Die Bremse der Pflege entfällt, das Zeitbudget von 240 Minuten bleibt.
 - **Nachtrag 4:** Die Obergrenzen für `Crawl-delay` (10 s im Seitenfinder, 120 s und 15 Minuten im Nachtlauf) entfallen. Gewartet wird bis zur Frist des Laufs; was nicht hineinpasst, gilt als vorübergehend gestört.
-- **Das Entdecken** behält seine Grenzen, bis Plan 0102, Stufe 3 sie streicht.
+- **Das Entdecken** hat ebenfalls keine Höchstzahlen mehr: weder 20 Abrufe je Fund noch 10 neue Anbieter je Region (`--bootstrap` entfällt).

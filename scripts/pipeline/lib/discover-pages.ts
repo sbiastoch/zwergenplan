@@ -1,21 +1,41 @@
 /**
- * Prüfung in die Tiefe im Entdecken (Plan 0050, E4), rein: Nachricht ans Bewerten mit allen Seiten des Seitenfinders
- * (Modus `alle`, `lib/site-crawl.ts`), erlaubte Programmseiten, stärkeres Modell nach ungültiger Antwort, Ertrag je
+ * Prüfung in die Tiefe im Entdecken (Plan 0050, E4), rein: Nachricht ans Bewerten mit den Seiten des Seitenfinders
+ * (`findPages`, `lib/site-crawl.ts`), erlaubte Programmseiten, stärkeres Modell nach ungültiger Antwort, Ertrag je
  * Seite und Programmseiten der zweiten Runde. Eigenes Modul, weil `lib/discover.ts` schon über 1000 Zeilen hat; es
  * importiert nichts aus `lib/discover.ts` (kein Zyklus).
  */
 import { networkOf, REGIONS, type RegionId, regionsOf } from "../../../src/domain/regions.ts";
 import type { Anbieter, Offer } from "../../../src/domain/schema.ts";
 import { forUnderThree } from "./eval-discover.ts";
-import type { FindPage } from "./site-crawl.ts";
+import { MAX_INPUT_CHARS } from "./fetch.ts";
+import { type FindPage, linkScore } from "./site-crawl.ts";
 import { unitIdOf } from "./units.ts";
 import { normalizeUrl, parseUrl } from "./url.ts";
 
-/** Zeichen je Seite und zusammen im Bewerten (E4.2) */
-export const ASSESS_PAGE_CHARS = 15_000;
-export const ASSESS_TOTAL_CHARS = 150_000;
-/** Links aller Seiten zusammen, dedupliziert */
-const ASSESS_MAX_LINKS = 300;
+/** Zeichen der Seiten im Bewerten, drei Viertel einer Frage; der Rest ist für die Links */
+export const ASSESS_PAGES_CHARS = MAX_INPUT_CHARS * 0.75;
+/** Ein kürzerer Ausschnitt hülfe dem Bewerter nicht; die Seite steht dann unter den Links */
+const MIN_EXCERPT = 2_000;
+
+/**
+ * Verteilt den Platz der Nachricht an die Seiten, der Reihe nach: Jede bekommt höchstens die Hälfte dessen, was noch frei
+ * ist. So verdrängt kein Programmheft die Seiten dahinter, und was gekürzt ist, sieht der Bewerter.
+ */
+export function pageRoom(chars = ASSESS_PAGES_CHARS) {
+  let left = chars;
+  const isFull = () => left / 2 < MIN_EXCERPT;
+  return {
+    /** So viele Zeichen der Seite passen hinein, 0 heißt nur als Link */
+    take(length: number): number {
+      const most = Math.floor(left / 2);
+      const n = length <= most ? length : isFull() ? 0 : most;
+      left -= n;
+      return n;
+    },
+    /** Danach passt höchstens noch eine sehr kurze Seite hinein: Auch die Erkundung darf enden */
+    isFull,
+  };
+}
 
 /** „Region: Nürnberg (Gebiet: Stadt Nürnberg)“: Region mit Gebiet für die Nachrichten ans Modell (Plan 0050, S2c) */
 export const regionLine = (region: RegionId): string =>
@@ -47,49 +67,52 @@ export interface Rueckmeldung {
   grund: string;
 }
 
+/** Was eine gelesene Seite verspricht, die nur unter den Links steht (`FindPage.rang`); der Prompt erklärt es */
+const PROMISE: Readonly<Record<FindPage["rang"], string>> = {
+  0: "weitere Seite des Anbieters",
+  1: "weitere Seite mit Terminen für Kleine",
+  2: "weitere Seite mit Kursen oder Terminen",
+  3: "weitere gelesene Seite",
+};
+
+/** Links der Seiten und die Seiten, die nicht im Wortlaut dastehen, das Vielversprechendste zuerst */
+function linkLines(pages: readonly FindPage[], shown: ReadonlySet<string>): string[] {
+  const keyOf = (url: string) => normalizeUrl(url) ?? url;
+  const links = new Map<string, { url: string; label: string; rang: FindPage["rang"] }>();
+  for (const { url, label } of pages.flatMap((p) => p.links))
+    if (normalizeUrl(url) && parseUrl(url) && !shown.has(keyOf(url)) && !links.has(keyOf(url)))
+      links.set(keyOf(url), { url, label: label.replace(/\s+/g, " ").slice(0, 80), rang: 3 });
+  for (const { url, rang } of pages) {
+    if (shown.has(keyOf(url))) continue;
+    const label = [links.get(keyOf(url))?.label, PROMISE[rang]].filter(Boolean).join(", ");
+    links.set(keyOf(url), { url, label, rang });
+  }
+  return [...links.values()]
+    .map((l) => ({ ...l, score: linkScore(l.url, l.label) }))
+    .sort((a, b) => a.rang - b.rang || b.score - a.score)
+    .map(({ label, url }) => `${label} -> ${url}`);
+}
+
 /**
- * Nachricht ans Bewerten (E4.2): Region, Kandidat, jede Seite als `## SEITE: <URL>` in der Reihenfolge der Erkundung
- * (Fund-Seite zuerst), je höchstens 15 000 Zeichen, zusammen höchstens 150 000; danach die Links aller Seiten. In der
- * zweiten Runde (E4.5) dazu die Seiten, die keine Termine lieferten.
+ * Nachricht ans Bewerten (E4.2), so groß wie das Fenster des Modells (Plan 0102, Stufe 3): Region, Kandidat, die Seiten
+ * als `## SEITE: <URL>`, das Wichtigste zuerst (`rang`, `pageRoom`), und die Links. Was nicht mehr hineinpasst, steht nur
+ * als Link da. In der zweiten Runde (E4.5) dazu die Seiten, die keine Termine
+ * lieferten. `share` verkleinert die Nachricht, wenn das Modell an der ganzen scheiterte.
  */
 export function assessPagesMessage(
   find: FindLike,
   pages: readonly FindPage[],
   region: RegionId,
-  rueckmeldung: readonly Rueckmeldung[] = [],
+  o: { rueckmeldung?: readonly Rueckmeldung[]; share?: number } = {},
 ): string {
-  let left = ASSESS_TOTAL_CHARS;
-  const sections: string[] = [];
-  let skipped = 0;
-  for (const p of pages) {
-    if (left <= 0) {
-      skipped++;
-      continue;
-    }
-    const take = Math.min(ASSESS_PAGE_CHARS, left);
-    left -= Math.min(take, p.text.length);
-    sections.push(`## SEITE: ${p.url}\n${p.text.slice(0, take)}${p.text.length > take ? "\n[… gekürzt]" : ""}`);
-  }
-  const seen = new Set<string>();
-  const links = pages
-    .flatMap((p) => p.links)
-    .filter((l) => {
-      const n = normalizeUrl(l.url);
-      if (!n || !parseUrl(l.url) || seen.has(n)) return false;
-      seen.add(n);
-      return true;
-    })
-    .slice(0, ASSESS_MAX_LINKS)
-    .map((l) => `${l.label.replace(/\s+/g, " ").slice(0, 80)} -> ${l.url}`);
-  return [
+  const { rueckmeldung = [], share = 1 } = o;
+  const head = [
     regionLine(region),
     ...otherRegionsLine(region),
     `Kandidat: ${find.name} (gefunden über ${find.quelle}: ${find.warum})`,
-    `Abgerufene Seiten: ${pages.length} (Fund-Seite zuerst)`,
-    ...sections,
-    ...(skipped > 0 ? [`[… ${skipped} weitere Seiten ausgelassen]`] : []),
-    `## LINKS\n${links.join("\n")}`,
-    ...(rueckmeldung.length > 0
+  ];
+  const tail =
+    rueckmeldung.length > 0
       ? [
           [
             "## RÜCKMELDUNG",
@@ -97,14 +120,39 @@ export function assessPagesMessage(
             ...rueckmeldung.map((r) => `- ${r.url} lieferte keine Termine (${r.grund})`),
           ].join("\n"),
         ]
-      : []),
+      : [];
+  const free = MAX_INPUT_CHARS * share - tail.join().length;
+  const room = pageRoom(free * 0.75);
+  const sections: string[] = [];
+  const shown = new Set<string>();
+  for (const p of pages.toSorted((a, b) => a.rang - b.rang)) {
+    const section = `## SEITE: ${p.url}\n${p.text}`;
+    const fits = room.take(section.length);
+    if (fits === 0) continue;
+    sections.push(fits < section.length ? `${section.slice(0, fits)}\n[… gekürzt]` : section);
+    shown.add(normalizeUrl(p.url) ?? p.url);
+  }
+  const hidden = pages.length - sections.length;
+  const text = [
+    ...head,
+    `Abgerufene Seiten: ${pages.length} (Fund-Seite zuerst${hidden > 0 ? `, ${hidden} davon nur unter den Links` : ""})`,
+    ...sections,
+    "## LINKS",
   ].join("\n\n");
+  const all = linkLines(pages, shown);
+  // Platz für den Hinweis auf die übrigen Links
+  let left = free - text.length - 100;
+  const last = all.findIndex((line) => {
+    left -= line.length + 1;
+    return left < 0;
+  });
+  const lines = last < 0 ? all : [...all.slice(0, last), `(${all.length - last} weitere Links passten nicht hinein)`];
+  return [`${text}\n${lines.join("\n")}`, ...tail].join("\n\n");
 }
 
 /** Erlaubte Programmseiten (E4.2): Fund-URL, alle erkundeten Seiten und alle ihre Links */
 export const allowedUrlsOfPages = (find: Pick<FindLike, "url">, pages: readonly FindPage[]): string[] => [
-  find.url,
-  ...pages.flatMap((p) => [p.url, ...p.links.map((l) => l.url)]),
+  ...new Set([find.url, ...pages.flatMap((p) => [p.url, ...p.links.map((l) => l.url)])]),
 ];
 
 /**

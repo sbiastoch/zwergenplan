@@ -281,3 +281,20 @@ Zweite Runde: ein Blocker, zwei Major, vier Minor. Übernommen:
 - **B1** (eine Liste ohne Jahr, nach Gruppen sortiert, endete still in der zweiten Gruppe) und **M1** (Kalender ohne Jahr je nach heutigem Tag nicht erkannt): neue Regel in `lib/calendar-end.ts` (E6), geprüft mit sieben Werten von „heute“, fünf Arten von Gruppen, auch mit einem Wechsel mitten auf der Seite, und mit einer Sommerpause. Dabei fiel auf, dass zwei leere Ferienblätter einen Kalender beendeten; auch das ist behoben.
 - **M2** (Server, der erst nach 15 s mit 503 antwortet): zählt wie eine Zeitüberschreitung (E8).
 - **Minor:** `isOpenEnded` nur an Kalendern, fehlende Tests, Größe der Teile, Doku.
+
+**Stufe 3:** ein Blocker, acht Major, zehn Minor. Alle übernommen:
+
+- **B1** (Texte von PDF- und Kalenderseiten gingen in der Pflege vor dem Beweis verloren): behalten wird nach Adresse, ersetzt nur, wo etwas wegfällt. Auf `main` war der Fehler nie.
+- **M1, M2:** Zeitende im Beweis und unvollständige Erkundung werden Klärfälle.
+- **M3, M7:** eigene Plätze und fairer Zeitanteil für die Erkundung, beendete Hosts gelten im ganzen Lauf.
+- **M4, M5, M6:** Rang für Seiten mit Kleinkindbezug, Platzvergabe, Kennzeichnung nicht gezeigter Seiten.
+- **M8:** halb so große zweite Nachricht; die Messung folgt mit dem Eval.
+- **Minor:** Rückmeldung im Budget, Zahl der ausgelassenen Links, gleiche Texte einmal, Grenzen von GitHub, `totalcount`, Uhr im Test, Doku.
+
+Zweite Runde: kein Blocker, fünf Major, sieben Minor. Alle übernommen:
+
+- **M1** (eine Region konnte den nächsten die Zeit nehmen): gleicher Anteil je Region.
+- **M2** (Seiten mit Wochentag und Uhrzeit, aber ohne Datum und Alter, standen nur als Link da): Rang nach jedem Terminsignal, und auch der Rest geht mit, solange Platz ist.
+- **M3, M4** (Klärfälle an beendeten Hosts; die Frist eines Kandidaten beendete den Host für alle): Klärfall des Laufs mit Grund, Frist nur für die eigene Website.
+- **M5** (eine große Website begann jeden Monat von vorn): Fortschritt am Klärfall.
+- **Minor:** Zeitende vor dem ersten Abruf des Beweises, Bremse und Abbruch während der Erkundung und im Abruf, halbe Nachricht, fremde Weiterleitungen, doppelte Links, Erklärung im Prompt, Verweis in Plan 0050.

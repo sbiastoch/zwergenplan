@@ -30,6 +30,8 @@ export interface ProofContext {
   /** Verzeichnis dieses Beweises (je Kandidat und Runde frisch, Plan 0050, E4.7) */
   dir: string;
   signal: AbortSignal;
+  /** vor jeder Seite: Zeitbudget und Bremse des Laufs. Ein Eintrag kann beliebig viele Seiten haben (Plan 0102) */
+  mayContinue: (own: readonly CallRecord[]) => boolean;
   freeDays: Record<string, string>;
   horizon: { from: string; to: string };
   today: string;
@@ -106,7 +108,8 @@ const retryable = (unit: Pick<FetchedUnit, "klasse" | "reason">): boolean =>
  * abrufbar war, sonst läuft der Beweis mit den übrigen Einheiten (S3-Korrekturen, K1).
  */
 export async function proveEntry(entry: Anbieter, ctx: ProofContext): Promise<Proof> {
-  const fetched = await ctx.deps.fetchInputs(planFetch([entry], { today: ctx.today }), [entry], ctx.today);
+  const plan = planFetch([entry], { today: ctx.today });
+  const fetched = await ctx.deps.fetchInputs(plan, [entry], ctx.today, { signal: ctx.signal });
   const input = fetched.inputs[entry.id];
   if (!input) return { kind: "nein", grund: "Programmseite nicht abrufbar: kein Abruf", calls: [], technisch: true };
   const termine = entry.programme.filter((g) => g.use === "termine");
@@ -118,6 +121,8 @@ export async function proveEntry(entry: Anbieter, ctx: ProofContext): Promise<Pr
     });
     // ohne gescheiterte Seite: nichts abgerufen (leer), das sagt nichts über den Kandidaten
     const technical = failed.length === 0 || failed.some((f) => technicalFetch(f.u));
+    // Reichte nur die Zeit nicht mehr, sagt das nichts über die Seite
+    if (technical && !ctx.mayContinue([])) return { kind: "abgebrochen", calls: [] };
     return {
       kind: "nein",
       grund: `Programmseite nicht abrufbar: ${
@@ -170,6 +175,7 @@ async function proveFetched(entry: Anbieter, input: FetchedProvider, ctx: ProofC
     fetched: input,
     extractor: ctx.deps.extractor,
     signal: ctx.signal,
+    mayContinue: ctx.mayContinue,
     keyParts: ctx.keyParts,
     freeDays: ctx.freeDays,
     today: ctx.today,
@@ -178,7 +184,9 @@ async function proveFetched(entry: Anbieter, input: FetchedProvider, ctx: ProofC
     outDir: ctx.dir,
   });
   if (r.kind === "abort") return { kind: "abort", abort: r.abort, calls: r.calls };
-  if (r.kind === "abgebrochen") return { kind: "abgebrochen", calls: r.calls };
+  // Eine Seite, die nicht mehr drankam, hat nicht „keinen Ertrag“: Der Beweis zählt nicht, der nächste Lauf holt ihn nach
+  if (r.kind === "abgebrochen" || Object.values(r.units).includes("offen"))
+    return { kind: "abgebrochen", calls: r.calls };
   const raw = readRaw(ctx.dir, entry.id);
   // Grund je Terminseite ohne Ertrag: Abruf, Extraktion oder kein passendes Angebot
   const why = (url: string): string => {

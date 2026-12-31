@@ -100,7 +100,6 @@ const runModus = (env: Record<string, string>) => {
       INPUT_STICHPROBE: "",
       INPUT_NETZ: "",
       INPUT_MEIDEN: "false",
-      INPUT_BOOTSTRAP: "false",
       INPUT_TERMS: "",
       INPUT_EVAL: "false",
       INPUT_MODEL: "",
@@ -113,7 +112,6 @@ const runModus = (env: Record<string, string>) => {
       BUDGET_PFLEGE: modus?.env?.["BUDGET_PFLEGE"] ?? "",
       INPUT_MAX_CALLS: String(workflow.on.workflow_dispatch.inputs["max_calls"]?.default ?? ""),
       INPUT_MAX_TOKENS: String(workflow.on.workflow_dispatch.inputs["max_tokens"]?.default ?? ""),
-      INPUT_MAX_NEW: String(workflow.on.workflow_dispatch.inputs["max_new"]?.default ?? ""),
       REPO: "beispiel/zwergenplan",
       RUN_ID: String(SELF),
       GH_TOKEN: "unbenutzt",
@@ -300,13 +298,11 @@ describe("discover.yml: lauf=pflege (Plan 0049, Nachtrag 3, Schritt B; S2)", () 
     expect(p({ INPUT_EVAL: "true" })).toBe(1);
     expect(p({ INPUT_MODEL: "sonnet" })).toBe(1);
     expect(p({ INPUT_EFFORT: "xhigh" })).toBe(1);
-    expect(p({ INPUT_BOOTSTRAP: "true" })).toBe(1);
     expect(p({ INPUT_REGION: "fuerth" })).toBe(1);
     expect(p({ INPUT_TERMS: "krabbel" })).toBe(1);
-    // Bremsen und G3 des Entdeckens gelten nicht für die Pflege: abweichend abgelehnt statt still übergangen
+    // Die Bremsen des Entdeckens gelten nicht für die Pflege: abweichend abgelehnt statt still übergangen
     expect(p({ INPUT_MAX_CALLS: "2000" })).toBe(1);
     expect(p({ INPUT_MAX_TOKENS: "1" })).toBe(1);
-    expect(p({ INPUT_MAX_NEW: "5" })).toBe(1);
     expect(runModus({ INPUT_MAX_CALLS: "2000" }).status).toBe(0);
     expect(p({ INPUT_ONLY: "a-1", INPUT_STICHPROBE: "49" })).toBe(1);
     expect(p({ INPUT_ONLY: "familientreff-beispiel,musikschule-beispiel" })).toBe(0);

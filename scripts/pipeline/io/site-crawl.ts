@@ -14,6 +14,12 @@ import type { HostQueue } from "./host-queue.ts";
 import { checkPageUrl, decodeBody, fetchBytes, RobotsError, robotsCached } from "./http.ts";
 import { LateError } from "./robots.ts";
 
+/**
+ * So viele Websites erkunden Pflege und Entdecken zugleich: Jede wartet fast nur auf ihren eigenen Abstand zwischen zwei
+ * Abrufen, eine große hält so die übrigen nicht auf
+ */
+export const PARALLEL_SITES = 12;
+
 const asPage = (text: string): PageExtract => ({ jsonLd: [], feeds: [], text, links: [], jsRendered: false });
 
 export interface CrawlDeps {
@@ -44,16 +50,11 @@ class EndedError extends Error {
 }
 
 /**
- * Ein Abruf der Erkundung (E1). Kosten: 1 je Abruf plus 1 je Weiterleitung plus 1 für den Browser; reicht das Restbudget
- * nicht für den Browser, fällt die Seite mit Grund weg (Arch-Review S1, M4). Weiterleitungen innerhalb eines Abrufs
- * lassen sich nicht vorab ablehnen; sie zählen danach. Startseiten aus dem Katalog bekommen `Infinity` (Plan 0049,
- * Nachtrag 3: sie zählen nicht). Vor dem Abruf prüft robots.txt die Adresse selbst (Nachtrag 4, A): gesperrt oder
- * aufgehalten (HTTP 429, toter Origin; ADR 0060) heißt `ohneAbruf`, Kosten 0. Nur das Laden der robots.txt geht durch die Warteschlange.
+ * Ein Abruf der Erkundung (E1). Kosten: 1 je Abruf plus 1 je Weiterleitung plus 1 für den Browser. Vor dem Abruf prüft
+ * robots.txt die Adresse selbst (Nachtrag 4, A): gesperrt oder aufgehalten (HTTP 429, toter Origin; ADR 0060) heißt
+ * `ohneAbruf`, Kosten 0. Nur das Laden der robots.txt geht durch die Warteschlange.
  */
-export function crawlFetcher(
-  scope: CrawlScope,
-  deps: CrawlDeps,
-): (url: string, remaining?: number) => Promise<CrawlFetch> {
+export function crawlFetcher(scope: CrawlScope, deps: CrawlDeps): (url: string) => Promise<CrawlFetch> {
   const pdfText = deps.pdfText ?? pdftotext;
   const robotsOpts = {
     ...(deps.fetchImpl ? { fetchImpl: deps.fetchImpl } : {}),
@@ -74,6 +75,7 @@ export function crawlFetcher(
     reason: e.message,
     cost,
     ...(cost === 0 ? { ohneAbruf: true } : {}),
+    ...(e instanceof LateError ? { isLate: true } : {}),
     ...endOf(url, `https://${e.host}/`),
   });
   /** HTTP 429 schon auf die robots.txt beendet den Host; ein toter Origin zählt wie jeder Fehler (ADR 0063, Punkt 4) */
@@ -126,7 +128,7 @@ export function crawlFetcher(
       };
     }
   };
-  return async (url, remaining = Number.POSITIVE_INFINITY) => {
+  return async (url) => {
     let cost = 0;
     // abgebrochen: ein Fehlschlag mit Kosten 1, damit die Erkundung ohne weitere Abrufe endet
     if (deps.signal?.aborted) return { ok: false, url, reason: "abgebrochen", cost: 1 };
@@ -160,7 +162,6 @@ export function crawlFetcher(
       const page = extractPage(body, res.finalUrl);
       const wall = botWall(page.text) !== undefined;
       if (wantsBrowser({ status: res.status, jsRendered: page.jsRendered, botWall: wall, url: res.finalUrl }, scope)) {
-        if (remaining < cost + 1) return { ok: false, url, reason: "Budget: Browser ausgelassen", cost };
         cost += 1;
         // Abstand je Host am Ziel, nicht am Ausgangspunkt der Weiterleitung (m4)
         const r: FetchedPage = await queued(res.finalUrl, () =>

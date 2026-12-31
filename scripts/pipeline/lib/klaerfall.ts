@@ -5,7 +5,7 @@
  */
 import { addDays } from "../../../src/domain/time.ts";
 import type { Find } from "./discover.ts";
-import type { DiscoverState } from "./discover-state.ts";
+import type { DiscoverState, Fortschritt } from "./discover-state.ts";
 import { normalizeUrl } from "./url.ts";
 
 /** Ab drei Klärfällen am Kandidaten setzt er einen Monatslauf aus */
@@ -14,18 +14,27 @@ const SUSPEND_AFTER = 3;
 
 /**
  * `kandidat`: liegt am Kandidaten (Seite leer, Geocoder ohne Treffer, Dublette, ungültige Antwort). `lauf`: liegt am
- * Lauf (Zeitbudget, Limit, G3, Geocoder-Ausfall); aktualisiert `zuletzt`, zählt aber nicht für `anzahl`.
+ * Lauf (Zeitbudget, Limit, Geocoder-Ausfall); aktualisiert `zuletzt`, zählt aber nicht für `anzahl`.
  */
 export type KlaerfallArt = "kandidat" | "lauf";
 
 const sameUrl = (a: string, b: string) => (normalizeUrl(a) ?? a) === (normalizeUrl(b) ?? b);
 
+/** Wo der letzte Lauf auf der Website dieses Kandidaten aufhörte */
+export const progressOf = (state: DiscoverState, url: string): Fortschritt | undefined =>
+  state.klaerfaelle.find((k) => sameUrl(k.url, url))?.erkundung;
+
+/**
+ * `erkundung` nur, wenn das Bewerten nach allem, was gelesen ist, nichts aufnahm. Bei jedem anderen Grund bleibt der alte
+ * Fortschritt, sonst übersprünge der nächste Lauf die Seiten, deren Prüfung heute scheiterte.
+ */
 export function addKlaerfall(
   state: DiscoverState,
   find: Find,
   grund: string,
   art: KlaerfallArt,
   today: string,
+  erkundung?: Fortschritt,
 ): DiscoverState {
   const before = state.klaerfaelle.find((k) => sameUrl(k.url, find.url));
   const anzahl = (before?.anzahl ?? 0) + (art === "kandidat" ? 1 : 0);
@@ -45,6 +54,7 @@ export function addKlaerfall(
       : before?.aussetzenBis
         ? { aussetzenBis: before.aussetzenBis }
         : {}),
+    ...(erkundung ? { erkundung } : {}),
   };
   return {
     ...state,

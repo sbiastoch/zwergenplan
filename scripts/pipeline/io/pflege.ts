@@ -20,6 +20,7 @@ import { appendProgramme } from "../lib/catalog-yaml.ts";
 import { appendCsvRow, costJsonl, summarizeCosts } from "../lib/cost.ts";
 import { readDetails } from "../lib/details.ts";
 import { DiscoverState, type Erkundung, type PflegeErgebnis, type Seite } from "../lib/discover-state.ts";
+import { resumeOf } from "../lib/exploration.ts";
 import type { CallRecord, ExtractKeyParts, Extractor } from "../lib/extract.ts";
 import { type PageOutcome, programmeText, runLimited } from "../lib/fetch.ts";
 import { type AngehaengtFile, mergeProofUnit, type Verworfen } from "../lib/katalog-budget.ts";
@@ -42,7 +43,6 @@ import {
   type ReportCandidate,
   type ReportRow,
   rejectedUrls,
-  resumeOf,
   seiteKey,
   simulateNight,
   standOf,
@@ -75,16 +75,14 @@ import { proofInput } from "./fetch-inputs.ts";
 import { readRaw, writeJson, writeRaw } from "./files.ts";
 import { type Geocoder, lookUpIn } from "./geocode.ts";
 import { refreshProvider } from "./refresh.ts";
+import { PARALLEL_SITES } from "./site-crawl.ts";
 
 interface PflegeDeps {
   /**
    * Abruf der Erkundung je Anbieter (`crawlFetcher` mit gemeinsamer Warteschlange je Host); `endedHosts` bekommt im
    * Lauf keine Anfrage mehr
    */
-  crawlFetch: (
-    scope: CrawlScope,
-    endedHosts: ReadonlyMap<string, string>,
-  ) => (url: string, remaining: number) => Promise<CrawlFetch>;
+  crawlFetch: (scope: CrawlScope, endedHosts: ReadonlyMap<string, string>) => (url: string) => Promise<CrawlFetch>;
   /** eine Beilage abrufen wie der Nachtlauf (`fetchOutcome` über die Warteschlange je Host, M5) */
   fetchTask: (task: PageTask) => Promise<PageOutcome>;
   extractor: Extractor;
@@ -135,11 +133,6 @@ export interface PflegeOptions {
   deps: PflegeDeps;
 }
 
-/**
- * So viele Websites zugleich: Jede wartet fast nur auf ihren eigenen Abstand zwischen zwei Abrufen, eine große hält so die
- * übrigen nicht auf
- */
-const PARALLEL_SITES = 12;
 /** davon höchstens so viele, die ein früherer Lauf nicht schaffte, solange andere warten: Zu zwölft hielten sie die auf */
 const PARALLEL_UNFINISHED = 6;
 /** Beweise zugleich, wie die Anbieter im Nachtlauf */
@@ -275,17 +268,17 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
     const scope = crawlScope(provider, catalog, umbrellas, readPages);
     const resume = before.get(id);
     /** Seiten, die ein Beweis noch braucht: Kandidaten und bekannte Seiten, gegen die er vergleicht */
-    const kept = new Set<CrawlFetch>();
+    const kept = new Set<string>();
     let crawl: CrawlResult;
     try {
       crawl = await exploreSite(scope, o.deps.crawlFetch(scope, endedHosts), {
         isOver: () => isPast(EXPLORE_SHARE),
         endedHosts,
-        keepsHtml: (r) => {
+        keeps: (r) => {
           const isKept =
             pageSignals(r.page, o.today).candidate || scope.known.has(normalizeUrl(r.finalUrl) ?? r.finalUrl);
-          if (isKept) kept.add(r);
-          return isKept;
+          if (isKept) kept.add(r.finalUrl);
+          return { html: isKept, links: isKept };
         },
         ...(resume ? { resume: resumeOf(resume) } : {}),
       });
@@ -314,7 +307,7 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
     );
     // Zwölf große Websites zugleich: Den Text der übrigen Seiten braucht nach der Auswahl niemand mehr
     for (const p of crawl.pages)
-      if (p.result.ok && p.depth > 0 && !kept.has(p.result))
+      if (p.result.ok && p.depth > 0 && !kept.has(p.result.finalUrl))
         p.result = { ...p.result, page: { ...p.result.page, text: "" } };
     o.log(
       `${id}: ${crawl.fetches} Abrufe, ${candidates.length} Kandidaten, ${resting.size} in Ruhe` +
@@ -936,7 +929,7 @@ function pageText(kind: string, r: Extract<CrawlFetch, { ok: true }>): string {
   return kind === "ical" ? programmeText("ical", r.page.text, r.finalUrl) : r.page.text;
 }
 
-/** Text der Seite unter `url`, wenn die Erkundung sie abrief und ihr HTML noch hat (`keepsHtml`) */
+/** Text der Seite unter `url`, wenn die Erkundung sie abrief und ihr HTML noch hat (`keeps`) */
 function crawledText(crawl: CrawlResult, url: string): string | undefined {
   const key = seiteKey(url);
   for (const { result } of crawl.pages)

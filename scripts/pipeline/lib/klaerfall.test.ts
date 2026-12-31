@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Find } from "./discover.ts";
 import { emptyState } from "./discover-state.ts";
-import { addKlaerfall, endKlaerfall, klaerfallFinds, SUSPEND_DAYS } from "./klaerfall.ts";
+import { addKlaerfall, endKlaerfall, klaerfallFinds, progressOf, SUSPEND_DAYS } from "./klaerfall.ts";
 
 const find: Find = {
   name: "Krabbelzwerge",
@@ -37,6 +37,18 @@ describe("Klärfälle im Zustand (Plan 0050, E5)", () => {
     s = addKlaerfall(s, find, "d", "kandidat", "2026-11-01");
     expect(s.klaerfaelle[0]).toMatchObject({ anzahl: 3, aussetzenBis: "2026-12-06" });
     expect(SUSPEND_DAYS).toBe(35);
+  });
+
+  it("merkt sich, wo der Lauf aufhörte; ein anderer Grund lässt den Fortschritt stehen (Plan 0102, Stufe 3)", () => {
+    const erkundung = { offen: [{ url: "https://krabbelzwerge.example.net/a", score: 3 }], besucht: "" };
+    let s = addKlaerfall(start, find, "keine Termine", "lauf", "2026-10-01", erkundung);
+    expect(progressOf(s, `${find.url}/`)).toEqual(erkundung);
+    s = addKlaerfall(s, find, "HTTP 503", "kandidat", "2026-10-02");
+    expect(progressOf(s, find.url)).toEqual(erkundung);
+    const next = { offen: [], besucht: "0123abcd" };
+    s = addKlaerfall(s, find, "keine Termine", "lauf", "2026-10-03", next);
+    expect(progressOf(s, find.url)).toEqual(next);
+    expect(progressOf(start, find.url)).toBeUndefined();
   });
 
   it("endKlaerfall beendet ihn (Aufnahme, Verwerfung, bekannt), andere bleiben", () => {
