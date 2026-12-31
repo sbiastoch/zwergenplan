@@ -203,7 +203,7 @@ import {
   readRawDir,
   writeJson,
 } from "./io/files.ts";
-import { checkFaelle, createGeocoder, GeocodeFaelle, recordingKey } from "./io/geocode.ts";
+import { checkFaelle, createGeocoder, GeocodeFaelle, knownPlaces, recordingKey } from "./io/geocode.ts";
 import { readCurrentTimetable, writeTimetable } from "./io/gtfs.ts";
 import { nightCommits, readNights } from "./io/history.ts";
 import { freeDaysIn } from "./io/holidays.ts";
@@ -220,7 +220,7 @@ import { createJudge } from "./io/judge.ts";
 import { katalogBudget } from "./io/katalog-budget.ts";
 import { liveStatus } from "./io/live.ts";
 import { EFFORTS, type Effort } from "./io/llm.ts";
-import { DEFAULT_BUDGET_MIN, runBuildOnly, runNightly } from "./io/nightly.ts";
+import { DEFAULT_BUDGET_MIN, MAX_GEO_REQUESTS, runBuildOnly, runNightly } from "./io/nightly.ts";
 import { pflegeArgsError, restateVerworfen, runPflege } from "./io/pflege.ts";
 import { publishNightly } from "./io/publish.ts";
 import { addQualityRow, calibrate, runQuality, type Selection, type Stop } from "./io/quality.ts";
@@ -1020,13 +1020,22 @@ async function pflegeCmd() {
     }
   const queue = hostQueue();
   const browser = browserSession();
+  const states = readDiscoverStates(join(ROOT, "data"));
+  const deadline = Date.now() + budgetMin * 60_000;
+  const geocoder = createGeocoder({
+    today: date,
+    known: knownPlaces(catalog),
+    orte: Object.fromEntries(states.map((s) => [s.region, s.orte])),
+    signal: controller.signal,
+    mayRequest: (n) => n < MAX_GEO_REQUESTS && Date.now() < deadline,
+  });
   try {
     const r = await runPflege({
       catalog,
       participants,
       raws: rawsOf(catalog, network, readRawDir(join(ROOT, "data", "raw"))),
       previous: readPreviousOffers(stockFile(network)),
-      states: Object.fromEntries(readDiscoverStates(join(ROOT, "data")).map((s) => [s.region, s] as const)),
+      states: Object.fromEntries(states.map((s) => [s.region, s] as const)),
       today: date,
       now: () => toBerlinIso(new Date()),
       freeDays: await freeDaysIn(network)(freeDaysSpan.from, freeDaysSpan.to),
@@ -1053,6 +1062,7 @@ async function pflegeCmd() {
         crawlFetch: (scope) => crawlFetcher(scope, { queue, browser }),
         fetchTask: (task) => queue(task.url, () => fetchOutcome(task, browser)),
         extractor: createExtractor({ model }),
+        geocoder,
         admit: createAdmission(),
         appeal: createAppeal(),
       },

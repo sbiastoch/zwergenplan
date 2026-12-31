@@ -58,6 +58,8 @@ interface Run {
   created_at: string;
 }
 const runs = (...list: Run[]) => JSON.stringify({ total_count: list.length, workflow_runs: list });
+/** Je Netz ein Tag (Plan 0101), Reihenfolge wie `NETWORK_IDS` */
+const PFLEGE_CRONS = { "10 5 * * 3": "vgn", "10 5 * * 4": "vrr", "10 5 * * 5": "oldenburg", "10 5 * * 6": "potsdam" };
 /** Standardlage: Montag 2026-12-14 12:00 UTC, der Nachtlauf von heute fertig, von Entdecken nur der eigene Lauf */
 const JETZT = "2026-12-14T12:00:00Z";
 const SELF = 4711;
@@ -198,8 +200,8 @@ function runnerRepo() {
 }
 
 describe("discover.yml (Plan 0050, S1)", () => {
-  it("kein Cron fürs Entdecken: der einzige Zeitplan ist die Pflege (bis Plan 0050, S6)", () => {
-    expect(workflow.on.schedule).toEqual([{ cron: "10 5 * * 3" }]);
+  it("kein Cron fürs Entdecken: im Zeitplan läuft nur die Pflege (bis Plan 0050, S6)", () => {
+    expect(workflow.on.schedule).toEqual(Object.keys(PFLEGE_CRONS).map((cron) => ({ cron })));
   });
 
   it("timeout-minutes aus dem Job modus, höchstens 330 (GitHub erlaubt 6 Stunden, E8)", () => {
@@ -219,13 +221,17 @@ describe("discover.yml (Plan 0050, S1)", () => {
   it("Lauf-Cache des Geocoders: restore vor dem Lauf, save immer danach (E5)", () => {
     const restore = steps.findIndex((s) => s.uses?.startsWith("actions/cache/restore@"));
     const run = steps.findIndex((s) => s.name === "Entdecken");
+    const care = steps.findIndex((s) => s.name === "Pflege");
     const save = steps.findIndex((s) => s.uses?.startsWith("actions/cache/save@"));
     expect(restore).toBeGreaterThanOrEqual(0);
     expect(restore).toBeLessThan(run);
+    expect(restore).toBeLessThan(care);
     expect(save).toBeGreaterThan(run);
-    expect(steps[restore]?.if).toBe("needs.modus.outputs.lauf == 'entdecken'");
+    expect(save).toBeGreaterThan(care);
     expect(steps[run]?.if).toBe("needs.modus.outputs.lauf == 'entdecken'");
-    expect(steps[save]?.if).toBe("always() && needs.modus.outputs.lauf == 'entdecken'");
+    // auch für die Pflege: Sie schlägt Orte nach wie der Nachtlauf (Plan 0101, E6)
+    expect(steps[restore]?.if).toBeUndefined();
+    expect(steps[save]?.if).toBe("always()");
     for (const i of [restore, save]) {
       expect(steps[i]?.with).toMatchObject({
         path: "~/.cache/zwergenplan/geocode-v3.json",
@@ -397,15 +403,18 @@ describe("discover.yml: lauf=pflege (Plan 0049, Nachtrag 3, Schritt B; S2)", () 
     expect(run("false")).toBe("pipeline pflege-stichprobe --seed 51");
   });
 
-  it("netz: Zeitplan und Standard vgn, andere nur für die Pflege im Trockenlauf ohne stichprobe (Plan 0097, E7)", () => {
+  it("netz: Standard vgn, andere nur für die Pflege ohne stichprobe, auch live (Plan 0101)", () => {
     expect(workflow.on.workflow_dispatch.inputs["netz"]).toMatchObject({ options: [...NETWORK_IDS], default: "vgn" });
     expect(workflow.jobs["modus"]?.outputs?.["netz"]).toBe("${{ steps.m.outputs.netz }}");
     expect(outputOf({}, "netz")).toBe("vgn");
-    expect(outputOf({ INPUT_LAUF: "pflege", INPUT_NETZ: "vgn", INPUT_MODUS: "live" }, "netz")).toBe("vgn");
-    for (const n of NETWORK_IDS) expect(outputOf({ INPUT_LAUF: "pflege", INPUT_NETZ: n }, "netz")).toBe(n);
+    for (const n of NETWORK_IDS)
+      for (const m of ["trocken", "live"]) {
+        const env = { INPUT_LAUF: "pflege", INPUT_NETZ: n, INPUT_MODUS: m };
+        expect([outputOf(env, "netz"), outputOf(env, "modus")]).toEqual([n, m]);
+      }
     for (const env of [
       { INPUT_LAUF: "pflege", INPUT_NETZ: "mvv" },
-      { INPUT_LAUF: "pflege", INPUT_NETZ: "vrr", INPUT_MODUS: "live" },
+      { INPUT_LAUF: "pflege", INPUT_NETZ: "vrr", INPUT_MODUS: "live", REF: "refs/heads/x" },
       { INPUT_LAUF: "pflege", INPUT_NETZ: "vrr", INPUT_STICHPROBE: "49" },
       { INPUT_LAUF: "entdecken", INPUT_NETZ: "vrr" },
     ])
@@ -453,6 +462,14 @@ describe("discover.yml: Zeitplan und Budget der Pflege (Plan 0049, S2, Teil C)",
     expect(outputOf({ ...weekly, INPUT_LAUF: "", INPUT_MODUS: "" }, "lauf")).toBe("pflege");
     expect(runModus({ ...weekly, SCHEDULE: "0 3 * * 1" }).status).toBe(1);
     expect(runModus({ ...weekly, SCHEDULE: "30 4 * * 3" }).status).toBe(1);
+  });
+
+  it("jedes Netz hat genau einen Tag und pflegt dort live (Plan 0101)", () => {
+    expect(Object.values(PFLEGE_CRONS)).toEqual([...NETWORK_IDS]);
+    for (const [cron, netz] of Object.entries(PFLEGE_CRONS)) {
+      const env = { ...weekly, SCHEDULE: cron, INPUT_NETZ: "" };
+      expect([outputOf(env, "lauf"), outputOf(env, "netz"), outputOf(env, "modus")]).toEqual(["pflege", netz, "live"]);
+    }
   });
 
   it("PFLEGE_MODUS gilt nur für die Pflege; ENTDECKEN_MODUS liest keiner mehr", () => {
@@ -643,9 +660,10 @@ describe("discover.yml: Sperre nach dem Zustand des Nachtlaufs (Plan 0062)", () 
     const nightly = readWorkflow("nightly.yml");
     expect(nightly.on.schedule?.map((s) => s.cron)).toEqual(["30 1 * * *"]);
     expect(nightly.concurrency?.group).toBe("daten");
-    expect(workflow.on.schedule?.map((s) => s.cron)).toEqual(["10 5 * * 3"]);
     expect(modus?.run).toContain('TERMIN_NACHT="01:30"');
     expect(modus?.run).toContain('TERMIN_PFLEGE="05:10"');
+    for (const cron of Object.keys(PFLEGE_CRONS)) expect(cron).toMatch(/^10 5 \* \* [3-6]$/);
+    expect(modus?.run).toContain('TAGE_PFLEGE="3456"');
   });
 
   it("D1: Daten-Lauf abgewiesen, wenn ein Nachtlauf auf die Gruppe wartet", () => {
@@ -743,9 +761,10 @@ describe("discover.yml: Sperre nach dem Zustand des Nachtlaufs (Plan 0062)", () 
     expect(runModus({ ...evalLauf, JETZT_UTC: "2026-12-14T22:00:00Z" }).status).toBe(0);
   });
 
-  it("V4: Eval abgewiesen, solange die fällige Pflege (Mi 05:10) nicht kam, höchstens 24 Std.", () => {
+  it("V4: Eval abgewiesen, solange die fällige Pflege (Mi bis Sa 05:10) nicht kam, höchstens 24 Std.", () => {
     const nachtMi: Run = { ...nachtFertig, created_at: "2026-12-16T03:00:00Z" };
     const nachtDo: Run = { ...nachtFertig, created_at: "2026-12-17T03:00:00Z" };
+    const nachtSo: Run = { ...nachtFertig, created_at: "2026-12-20T03:00:00Z" };
     const pflegeLauf: Run = { id: 55, event: "schedule", status: "completed", created_at: "2026-12-16T05:40:00Z" };
     const at = (jetzt: string, nachtLauf: Run, ...entdecken: Run[]) =>
       runModus({ ...evalLauf, JETZT_UTC: jetzt, FAKE_NIGHTLY: runs(nachtLauf), FAKE_DISCOVER: runs(...entdecken) });
@@ -753,9 +772,12 @@ describe("discover.yml: Sperre nach dem Zustand des Nachtlaufs (Plan 0062)", () 
     expect(offen.status).toBe(1);
     expect(offen.stdout).toContain("Pflege");
     expect(at("2026-12-16T06:00:00Z", nachtMi, eigenerLauf, pflegeLauf).status).toBe(0);
-    // vor dem Termin und mehr als 24 Std. danach
+    // vor dem ersten Termin der Woche und mehr als 24 Std. nach dem letzten
     expect(at("2026-12-16T04:00:00Z", nachtMi, eigenerLauf).status).toBe(0);
-    expect(at("2026-12-17T06:00:00Z", nachtDo, eigenerLauf).status).toBe(0);
+    expect(at("2026-12-20T04:00:00Z", nachtSo, eigenerLauf).status).toBe(1);
+    expect(at("2026-12-20T06:00:00Z", nachtSo, eigenerLauf).status).toBe(0);
+    // Donnerstag ist das nächste Netz dran; der Lauf vom Mittwoch zählt nicht dafür
+    expect(at("2026-12-17T06:00:00Z", nachtDo, eigenerLauf, pflegeLauf).status).toBe(1);
     // die Pflege selbst prüft keine fällige Pflege
     expect(runModus({ ...pflege, JETZT_UTC: "2026-12-16T06:00:00Z", FAKE_NIGHTLY: runs(nachtMi) }).status).toBe(0);
   });

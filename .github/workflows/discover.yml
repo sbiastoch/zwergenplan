@@ -11,7 +11,7 @@
 #            Nur auf main.
 #
 # Mit `lauf=pflege` (Plan 0049, E5) läuft statt des Entdeckens die Pflege bekannter Anbieter: `pnpm pipeline pflege`,
-# mit dem Modell des Nachtlaufs, mittwochs 05:10 UTC per Zeitplan für vgn, von Hand mit `netz` auch für die übrigen;
+# mit dem Modell des Nachtlaufs, je Netz an einem festen Tag um 05:10 UTC (Plan 0101), von Hand mit `netz`;
 # Modus aus der Repo-Variable PFLEGE_MODUS (leer = live, ADR 0062; ein Start von Hand bleibt ohne Angabe trocken).
 # Trocken prüft sie jede Seite mit Terminsignal bei jedem Anbieter (Plan 0097). Live hängt sie je Anbieter
 # Programmseiten an, die der Aufnahme-Richter gutheißt (ein Commit je Anbieter nach G1/G2, G3 3 je Anbieter, 20 je
@@ -31,10 +31,14 @@ name: Entdecken
 
 on:
   schedule:
-    # Pflege bekannter Anbieter für vgn (Plan 0049, E5, N2): mittwochs 05:10 UTC, nach dem Cron des Nachtlaufs
-    # (01:30); nicht zur vollen Stunde. GitHub startet Zeitpläne Stunden zu spät; den Abstand zum Nachtlauf hält
-    # nicht die Uhrzeit, sondern der Job `modus` (Plan 0062). Termin auch in TERMIN_PFLEGE unten.
+    # Pflege bekannter Anbieter (Plan 0049, E5, N2), je Netz ein eigener Tag (Plan 0101): 05:10 UTC, nach dem Cron des
+    # Nachtlaufs (01:30); nicht zur vollen Stunde. GitHub startet Zeitpläne Stunden zu spät; den Abstand zum Nachtlauf
+    # hält nicht die Uhrzeit, sondern der Job `modus` (Plan 0062). Welcher Tag zu welchem Netz gehört, steht dort;
+    # Termin auch in TERMIN_PFLEGE und TAGE_PFLEGE.
     - cron: "10 5 * * 3"
+    - cron: "10 5 * * 4"
+    - cron: "10 5 * * 5"
+    - cron: "10 5 * * 6"
   workflow_dispatch:
     inputs:
       modus:
@@ -51,7 +55,7 @@ on:
         description: "nur mit pflege: nur diese Anbieter (Komma-Liste von IDs; leer = alle des Netzes)"
         default: ""
       netz:
-        description: "nur mit pflege im Modus trocken, nicht mit stichprobe: dieses Netz (Plan 0097)"
+        description: "nur mit pflege, nicht mit stichprobe: dieses Netz (Plan 0101)"
         type: choice
         options: [vgn, vrr, oldenburg, potsdam]
         default: vgn
@@ -158,12 +162,18 @@ jobs:
           if [[ "$EVENT" == schedule ]]; then
             # je Cron ein Lauf; live ohne Zutun (ADR 0062), PFLEGE_MODUS=trocken hält die Pflege an
             case "$SCHEDULE" in
-              "10 5 * * 3") lauf=pflege; modus="${VAR_PFLEGE_MODUS:-live}" ;;
+              "10 5 * * 3") netz=vgn ;;
+              "10 5 * * 4") netz=vrr ;;
+              "10 5 * * 5") netz=oldenburg ;;
+              "10 5 * * 6") netz=potsdam ;;
               *) fehler "unbekannter Zeitplan: $SCHEDULE" ;;
             esac
+            lauf=pflege
+            modus="${VAR_PFLEGE_MODUS:-live}"
           else
             modus="${INPUT_MODUS:-trocken}"
             lauf="${INPUT_LAUF:-entdecken}"
+            netz="${INPUT_NETZ:-vgn}"
           fi
           case "$modus" in trocken|live) ;; *) fehler "unbekannter Modus: $modus" ;; esac
           [[ "$modus" != live || "$REF" == refs/heads/main ]] || fehler "Modus live nur auf main ($REF)"
@@ -172,11 +182,9 @@ jobs:
             pflege) budget="$BUDGET_PFLEGE" ;;
             *) fehler "unbekannter Lauf: $lauf" ;;
           esac
-          # weitere Netze nur im Trockenlauf (Plan 0097, E7); der Zeitplan pflegt vgn
-          netz="${INPUT_NETZ:-vgn}"
           case "$netz" in vgn|vrr|oldenburg|potsdam) ;; *) fehler "unbekanntes Netz: $netz" ;; esac
-          [[ "$netz" == vgn || ( "$lauf" == pflege && "$modus" == trocken && -z "$INPUT_STICHPROBE" ) ]] \
-            || fehler "netz gilt nur für die Pflege im Modus trocken und ohne stichprobe"
+          [[ "$netz" == vgn || ( "$lauf" == pflege && -z "$INPUT_STICHPROBE" ) ]] \
+            || fehler "netz gilt nur für die Pflege und ohne stichprobe"
           timeout=$((budget + 90))
           # Sperre nach dem Zustand statt nach der Uhrzeit (Plan 0062, E2), für Zeitplan und Hand gleich. GitHub hält
           # je Gruppe einen laufenden und einen wartenden Lauf; ein neu eingereihter verdrängt den wartenden.
@@ -190,8 +198,9 @@ jobs:
           # Termine wie die Crons (Test: discover-workflow.test.ts); JETZT_UTC nur für den Test.
           TERMIN_NACHT="01:30"
           TERMIN_PFLEGE="05:10"
+          TAGE_PFLEGE="3456" # Mittwoch bis Samstag, je Netz ein Tag
           zustand() {
-            local nacht entd jetzt heute t p w n l treffer grund zuletzt
+            local nacht entd jetzt heute t p n l treffer grund zuletzt
             nacht="$(gh api "repos/$REPO/actions/workflows/nightly.yml/runs?per_page=30")" \
               || fehler "Zustand des Nachtlaufs nicht lesbar (gh api), $1 abgewiesen; später neu starten"
             entd="$(gh api "repos/$REPO/actions/workflows/discover.yml/runs?per_page=30")" \
@@ -235,10 +244,9 @@ jobs:
             grund+=" (GitHub startet Zeitpläne Stunden zu spät) und liefe neben dem Eval. Nach dem Nachtlauf neu starten."
             n="$(seit "$nacht" "$t")" || fehler "Läufe des Nachtlaufs nicht auswertbar, Eval abgewiesen"
             [[ "$n" != 0 ]] || fehler "$grund"
-            # letzter Mittwoch (Tag 3) zum Termin der Pflege
-            w="$(date -u -d "@$jetzt" +%u)"
-            p=$(( $(date -u -d "$heute $TERMIN_PFLEGE" +%s) - (w + 4) % 7 * 86400 ))
-            (( p <= jetzt )) || p=$((p - 7 * 86400))
+            # letzter Termin der Pflege, gleich welches Netz
+            p="$(date -u -d "$heute $TERMIN_PFLEGE" +%s)"
+            until (( p <= jetzt )) && [[ "$TAGE_PFLEGE" == *"$(date -u -d "@$p" +%u)"* ]]; do p=$((p - 86400)); done
             n="$(seit "$entd" "$p")" || fehler "Läufe von Entdecken nicht auswertbar, Eval abgewiesen"
             if (( jetzt - p < 86400 )) && [[ "$n" == 0 ]]; then
               grund="Eval abgewiesen: Die Pflege zum Termin $(date -u -d "@$p" '+%F %H:%M') UTC kam noch nicht"
@@ -284,7 +292,7 @@ jobs:
             fi
           fi
           { echo "modus=$modus"; echo "lauf=$lauf"; echo "timeout=$timeout"; echo "netz=$netz"; } >> "$GITHUB_OUTPUT"
-          echo "Modus: **$modus**, Lauf: **$lauf** ($EVENT)" >> "$GITHUB_STEP_SUMMARY"
+          echo "Modus: **$modus**, Lauf: **$lauf**, Netz: **$netz** ($EVENT)" >> "$GITHUB_STEP_SUMMARY"
 
   # ── Lauf mit Modell, nur Leserecht ─────────────────────────────────────────────────────────────────────────────
   # Job-ID bleibt `entdecken`, auch für die Pflege: `veroeffentlichen` und `ampel` lesen seine Ausgaben
@@ -352,9 +360,9 @@ jobs:
           npm i -g "@anthropic-ai/claude-code@${CLI_VERSION}"
           echo "CLI: $(claude --version)" >> "$GITHUB_STEP_SUMMARY"
       # Lauf-Cache des Geocoders über Läufe (Plan 0050, E5): Nominatim verlangt Caching; neuester Eintrag mit dem
-      # Präfix (Schlüssel je Lauf eindeutig), GitHub verwirft ihn nach 7 Tagen ohne Zugriff
+      # Präfix (Schlüssel je Lauf eindeutig), GitHub verwirft ihn nach 7 Tagen ohne Zugriff. Auch die Pflege schlägt
+      # Orte nach (Plan 0101, E6)
       - name: Geocoder-Cache laden
-        if: needs.modus.outputs.lauf == 'entdecken'
         uses: actions/cache/restore@v4
         with:
           path: ~/.cache/zwergenplan/geocode-v3.json
@@ -394,12 +402,6 @@ jobs:
           [[ -n "$MODEL" ]] && args+=(--model "$MODEL")
           [[ -n "$EFFORT" ]] && args+=(--effort "$EFFORT")
           pnpm pipeline discover "${args[@]}"
-      - name: Geocoder-Cache sichern
-        if: always() && needs.modus.outputs.lauf == 'entdecken'
-        uses: actions/cache/save@v4
-        with:
-          path: ~/.cache/zwergenplan/geocode-v3.json
-          key: geocode-${{ github.run_id }}
       # Ziel 1 (Plan 0049, Nachtrag 3, Schritt C): Katalogkopie ohne je eine Seite von 10 Anbietern; die Pflege läuft
       # dann mit --katalog und --only über genau diese
       - name: Stichprobe (Ziel 1)
@@ -440,6 +442,12 @@ jobs:
           [[ -n "$ONLY" ]] && args+=(--only "$ONLY")
           [[ -n "$KATALOG" ]] && args+=(--katalog "$KATALOG")
           pnpm pipeline pflege "${args[@]}"
+      - name: Geocoder-Cache sichern
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.cache/zwergenplan/geocode-v3.json
+          key: geocode-${{ github.run_id }}
       # misst nur; Ergebnis in ziel1.md im Laufverzeichnis und im Job-Summary, dazu gemessen.json zum Übernehmen nach
       # evals/ (Plan 0049, Nachtrag 4); rot nur, wenn gemessen.json sich nicht schreiben ließ
       - name: Ziel 1 auswerten

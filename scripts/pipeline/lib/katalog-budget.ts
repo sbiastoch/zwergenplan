@@ -46,12 +46,28 @@ export interface Verworfen {
   seiten: Array<{ anbieter: string; url: string }>;
 }
 
-/** Einheit eines Ertragsbeweises in die Rohdatei des Anbieters, wie sie die nächste Nacht schriebe */
-export const mergeProofUnit = (old: ProviderRaw | undefined, einheit: string, unit: UnitState): ProviderRaw => ({
-  ...old,
-  version: 2,
-  units: { ...old?.units, [einheit]: unit },
-});
+/**
+ * Einheit eines Ertragsbeweises in die Rohdatei des Anbieters, wie sie die nächste Nacht schriebe, samt den Orten, die
+ * der Beweis fand: Ohne sie zeigte ein Angebot auf einen Ort, den der Build nicht kennt. Der Beweis kennt die Orte aus
+ * `old`, bei gleicher ID gilt also seiner.
+ */
+export function mergeProofUnit(
+  old: ProviderRaw | undefined,
+  einheit: string,
+  unit: UnitState,
+  found: Pick<ProviderRaw, "places" | "unclearIssued"> = {},
+): ProviderRaw {
+  const news = found.places ?? [];
+  const places = [...(old?.places ?? []).filter((p) => !news.some((n) => n.id === p.id)), ...news];
+  const unclearIssued = Math.max(old?.unclearIssued ?? 0, found.unclearIssued ?? 0);
+  return {
+    ...old,
+    version: 2,
+    units: { ...old?.units, [einheit]: unit },
+    ...(places.length > 0 ? { places } : {}),
+    ...(unclearIssued > 0 ? { unclearIssued } : {}),
+  };
+}
 
 /**
  * Text des Zustands-Commits nach dem Verwerfen (statt „n Seiten angehängt“ des verworfenen Commits). */

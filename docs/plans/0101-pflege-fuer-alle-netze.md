@@ -1,0 +1,77 @@
+# Plan 0101 – Die Pflege hängt in allen Städten selbst an
+
+Status: in Umsetzung
+Datum: 2026-12-31
+
+## Anlass
+
+Vorgabe des Nutzers: Es dürfen keine Kurse in der App fehlen, niemand soll dafür Seiten von Hand eintragen, und das soll so schnell wie möglich live gehen („Die GitHub Actions sind im Zweifel von Hand zu triggern“, 2026-12-31).
+
+Seit ADR 0062 hängt die Pflege neu gefundene Kursseiten selbst an den Katalog an. Das gilt nur für Nürnberg und Fürth (`vgn`). Für Düsseldorf (`vrr`), Oldenburg und Potsdam lehnt der Job `modus` in `.github/workflows/discover.yml` den Modus `live` ab, und einen Zeitplan haben sie nicht. Dort fehlt eine neue Kursseite also, bis jemand sie einträgt.
+
+## Befund
+
+Alles hinter dem Job `modus` arbeitet schon je Netz oder über alle Netze:
+
+- `pipeline pflege --netz <netz>` (`cli.ts`, `pflegeCmd`) nimmt Anbieter, Bestand, freie Tage und Rohdaten des Netzes.
+- Der Zustand liegt je Region in `data/discover/<region>.json`. Für Düsseldorf, Oldenburg und Potsdam gibt es die Datei noch nicht; `readDiscoverStates` liefert dann einen leeren Zustand, und der erste Live-Lauf legt sie an.
+- `katalog-budget` baut mit `nightly --build-only` ohne `--netz`, also jedes Netz, und `pnpm size` misst auch die Dateien der übrigen (`scripts/check-data-size.ts`).
+- `discover-publish` prüft Pfade, G2 und G3 ohne Bezug zum Netz.
+- Die Notbremse (`isAppendPaused`) zählt je Lauf über die Rohdaten seines Netzes.
+
+Der Richter ist für diese Städte gemessen: Der Trockenlauf aus ADR 0062 lief über alle vier Netze (138 Anbieter), 0 von 34 aufgenommenen Angeboten waren falsch. Ob er außerhalb von Nürnberg und Fürth etwas **übersah**, ist nicht gemessen; dort prüfte niemand die Seiten ohne Ertrag.
+
+Teilnehmende Anbieter heute: `vgn` 74, `vrr` 37, `potsdam` 17, `oldenburg` 13.
+
+**Lücke in allen Netzen (Review, M1):** Nennt eine Kursseite eine Anschrift, die der Katalog nicht kennt, schlägt der Nachtlauf sie nach und zeigt den Kurs notfalls ohne Lage (ADR 0052, 0057). Der Ertragsbeweis der Pflege bekam den Geocoder nicht. Dort fiel derselbe Kurs als „fremd“ weg, die Seite galt als `ohne-ertrag` und ruhte 56 Tage. Gerade Kurse an neuen Orten hätte die Pflege also nie gefunden.
+
+**Die Live-Kette lief noch nie,** auch nicht für `vgn`: `data/kosten.csv` hat keine Zeile `pflege`, der Katalog kein `auto`.
+
+## Entscheidungen
+
+- **E1 – Live für jedes Netz.** Der Job `modus` erlaubt `netz` für die Pflege in beiden Modi. Weiter abgelehnt: ein anderes Netz als `vgn` beim Entdecken oder mit `stichprobe`. Live geht nur auf `main`, wie bisher.
+- **E2 – Je Netz ein fester Tag,** immer 05:10 UTC: Mittwoch `vgn` (wie bisher), Donnerstag `vrr`, Freitag `oldenburg`, Samstag `potsdam`. Das Netz folgt im Job `modus` aus dem Cron. `PFLEGE_MODUS=trocken` hält alle vier an.
+  - *Nicht alle an einem Tag:* Zwei Läufe von `discover.yml` zugleich gibt es nicht (Sperre D2, Plan 0062), der zweite würde abgewiesen und fiele eine Woche aus. Das gilt auch, wenn beim Termin noch ein Entdecken oder Eval von Hand läuft.
+  - *Verträglichkeit mit dem Nachtlauf:* An der Sperre ändert sich nichts. GitHub startete den Nachtlauf zuletzt zwischen 07:38 und 08:42 UTC, die Pflege zwischen 12:10 und 15:54 UTC. Kommen sie doch zusammen, wartet der spätere hinter dem laufenden (Gruppe `daten`). Ein Lauf dauert höchstens 330 Minuten. Musste er lange warten, wartet danach der Nachtlauf; verloren geht nichts.
+- **E3 – Eval-Sperre (V4) nach demselben Muster:** Die fällige Pflege ist jetzt der letzte Termin aus Mittwoch bis Samstag, nicht mehr nur der Mittwoch. Ein Eval des Entdeckens geht damit Sonntag nach 05:10 bis Mittwoch 05:10 UTC jederzeit und an den übrigen Tagen, sobald die Pflege des Tages kam und fertig ist.
+- **E4 – Bremsen bleiben:** 240 Minuten, 600 Aufrufe, je Anbieter höchstens 3 neue Seiten, je Lauf 20. Düsseldorf brauchte im Trockenlauf 155 Minuten, allerdings noch mit höchstens fünf Kandidaten je Anbieter (die Grenze fiel mit Plan 0097). Ein voller Lauf ohne sie ist nicht gemessen, der erste Live-Lauf liefert die Zahl. Reicht ein Lauf nicht, stehen die übrigen Anbieter im nächsten vorn (`careOrder`); rot wird die Ampel, wenn ein schon einmal gepflegter Anbieter 21 Tage nicht dran war. Wer nie dran war, steht immer vorn.
+- **E5 – Die ersten Läufe starten von Hand,** gleich nach dem Livegang und nacheinander:
+  1. Zuerst ein kleiner mit zwei Anbietern. Er prüft Bundle, Push und Zustands-Commit, bevor stundenlange Läufe davon abhängen: `gh api -X POST repos/sbiastoch/zwergenplan/actions/workflows/discover.yml/dispatches -f ref=main -f 'inputs[lauf]=pflege' -f 'inputs[modus]=live' -f 'inputs[netz]=potsdam' -f 'inputs[only]=<id>,<id>'`. Ohne `modus=live` bleibt es beim Trockenlauf.
+  2. Dann je Netz ein voller, ohne `only`.
+  3. Danach Nachtläufe, denn erst sie bringen die Angebote der neuen Seiten in die App. Solange ein Nachtlauf wartet, nimmt `modus` keine Pflege an, und zwischen Auslösen und Beginn des Jobs darf nichts außerhalb von `data/` nach `main`.
+- **E6 – Der Beweis schlägt Orte nach wie der Nachtlauf.** `runPflege` bekommt `lookUp`, der Beweis kennt die schon gefundenen Orte des Anbieters (`places`, `unclearIssued`), und die neuen gehen mit in den simulierten Nachtlauf, an den Richter, in den Vergleich für die nächste Seite und in `katalog-budget` (`mergeProofUnit`). Höchstens 60 Anfragen je Lauf wie nachts, mit dem Cache des Entdeckens. Ein Ort sicher außerhalb bringt weiter keinen Ertrag.
+
+Kein neues ADR: ADR 0062 („die Pflege hängt selbst an“) gilt unverändert, nur der Umfang wächst. ADR 0033 bekommt Nachtrag 16, denn sein Nachtrag 14 sagt „im Zeitplan weiter nur für `vgn`“.
+
+## Umsetzung
+
+1. `.github/workflows/discover.yml`: vier Crons; `case "$SCHEDULE"` setzt `netz`; Prüfung von `netz` ohne die Bedingung `trocken`; `TAGE_PFLEGE="3456"` und die Suche nach dem letzten Termin; Netz im Job-Summary; Kommentare und Beschreibung der Eingabe.
+2. `scripts/lib/discover-workflow.test.ts`: jedes Netz mit beiden Modi; je Cron Lauf, Netz und Modus; jedes Netz genau ein Tag; `TAGE_PFLEGE` passt zu den Crons; Ablehnung auf einem Branch, mit `stichprobe` und beim Entdecken; V4 am Mittwoch, Donnerstag und Sonntag.
+3. E6: `io/pflege.ts`, `lib/pflege.ts` (`simulateNight` mit `found`), `lib/katalog-budget.ts`, `io/katalog-budget.ts`, `cli.ts`; Cache des Geocoders in `discover.yml` auch für die Pflege. Tests: Kurs an unbekanntem Ort wird angehängt, die zweite Seite nutzt denselben Ort ohne neue Anfrage, sicher außerhalb bringt nichts, Orte im Beweis und nach `mergeProofUnit`.
+4. Doku: `docs/architecture.md` („Entdecken“, „Pflege live“), ADR 0033 (Nachtrag 16), ADR 0052 (Punkt 2), Skill `babyevents-nuernberg`, `docs/ideas.md` („Pflege im Zeitplan für alle Netze“ entfällt), Tabelle der Handarbeit in Plan 0098.
+
+Es gilt `pnpm verify`. E2E entfällt (Workflow, Pipeline, Doku), ebenso `/browser-review`. Kein Schema, keine Abhängigkeit, kein Modul.
+
+**Abstimmung:** Der Branch `claude/optimistic-thompson-2wij23` (Plan 0098, Etappe 3) baut denselben Job um. Sein Monatslauf (Cron an den Tagen 1 bis 5) weicht der Pflege. Fünf Tage in Folge enthalten immer mindestens einen von Sonntag, Montag und Dienstag, also einen ohne Pflege. Seine Funktion `pflege_kam` rechnet noch mit dem Mittwoch allein und übernimmt beim Zusammenführen die Suche aus E3.
+
+**Rückweg:** Repo-Variable `PFLEGE_MODUS=trocken` hält das Anhängen im Zeitplan sofort an. Einzelne Seiten nimmt der Nachtlauf selbst zurück (ADR 0062, Punkt 4).
+
+## Abnahme
+
+1. CI auf `main` grün, Live-Seite zeigt den Commit.
+2. Pflege live von Hand für alle vier Netze: `gepflegt` in `data/discover/<region>.json` nennt die Anbieter des Netzes, `data/kosten.csv` hat eine Zeile `pflege` je Netz. Zahl der gepflegten Anbieter und Dauer kommen unter „Ergebnis“.
+3. Nach den Nachtläufen: keine Angebots-ID verloren, und ein Modell hat jede angehängte Seite gegen die Website des Anbieters geprüft (Tag, Uhrzeit, Alter unter 3). Das ist die einmalige Messung zum Start, kein Ablauf auf Dauer.
+
+## Review (2026-12-31) – Verdict: Freigabe mit Änderungen
+
+Keine Blocker.
+
+- **M1** (Kurse an unbekannten Orten fallen weg): behoben, E6.
+- **M2** (Live-Kette nie gelaufen): erst ein kleiner Lauf, E5.
+- **m1, m2, m3, m6, m7, m8, m9:** im Text berichtigt (Abnahme, Ampel, Handstart, Budget, Zahlen, D2, Prüfer). `PFLEGE_MODUS` war im Zeitplan-Lauf vom 30.12. leer.
+- **m4** (Issue nennt kein Netz): hingenommen. Das Issue ist eine Nachricht und nennt die Anbieter.
+- **m5** (Notbremse in kleinen Netzen): hingenommen. Hält die Bremse drei Wochen, soll die Ampel rot werden.
+
+## Architektur-Review (2026-12-31) – Verdict: OK
+
+Keine Blocker, kein Major. Behoben: Der Zähler unklarer Orte geht auch ohne Orte in den Beweis (1), Treffer des Geocoders stehen im Zustand der Region, damit der Nachtlauf nicht noch einmal fragt (2), Test für die Orte im Messbuild (3), `docs/architecture.md` (5). Punkt 4, ein Kurs an einem unklaren Ort, der schon auf einer anderen Seite steht, liegt in `docs/ideas.md`.
