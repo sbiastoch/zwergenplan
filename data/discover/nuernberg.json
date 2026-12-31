@@ -15,8 +15,1065 @@
   }
  ],
  "zurueckgestellt": [],
- "orte": {},
+ "orte": {
+  "nur Name:  | Gebrüder-Grimm-Schule": {
+   "lat": 49.4688501,
+   "lon": 11.126192,
+   "adresse": "Grimmstraße 16, 90491 Nürnberg",
+   "stufe": 3,
+   "district": "Östliche Außenstadt",
+   "gemeinde": "Nürnberg",
+   "datum": "2026-12-31"
+  }
+ },
  "klaerfaelle": [],
- "seiten": [],
- "gepflegt": []
+ "seiten": [
+  {
+   "url": "https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/individualsport/turnen-und-gymnastik/trainingszeiten/",
+   "anbieter": "atv-1873-frankonia",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "c1d10ad3797f0a52"
+  },
+  {
+   "url": "https://www.christuskirche-altenfurt.de/kindertagesstaette",
+   "anbieter": "ev-altenfurt-minigottesdienst",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "994e2c0ece98fe0b"
+  },
+  {
+   "url": "https://www.cvjm-nuernberg-gostenhof.de/",
+   "anbieter": "cvjm-gostenhof-miniclub",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "kein neues Angebot",
+   "stand": "8f3af8a911ea0210"
+  },
+  {
+   "url": "https://www.cvjm-nuernberg-gostenhof.de/eventcalendar?calendar=27&cats_as_string=gruppen;veranstaltungen;digitale-angebote;",
+   "anbieter": "cvjm-gostenhof-miniclub",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "kein neues Angebot",
+   "stand": "8f3af8a911ea0210"
+  },
+  {
+   "url": "https://www.cvjm-nuernberg-gostenhof.de/news?action=view_navigator&category_id=31",
+   "anbieter": "cvjm-gostenhof-miniclub",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "8f3af8a911ea0210"
+  },
+  {
+   "url": "https://www.cvjm-nuernberg-gostenhof.de/website/de/v/gostenhof/gruppen/familien",
+   "anbieter": "cvjm-gostenhof-miniclub",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "kein neues Angebot",
+   "stand": "8f3af8a911ea0210"
+  },
+  {
+   "url": "https://www.cvjm-nuernberg-gostenhof.de/website/de/v/gostenhof/gruppen/kinder",
+   "anbieter": "cvjm-gostenhof-miniclub",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "kein neues Angebot",
+   "stand": "8f3af8a911ea0210"
+  },
+  {
+   "url": "https://www.cvjm-nuernberg.de/eventcalendar?calendar=2&cat=freizeiten",
+   "anbieter": "cvjm-nuernberg-wuselwelt",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "e20a59d106678695"
+  },
+  {
+   "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/programm/familien",
+   "anbieter": "cvjm-nuernberg-wuselwelt",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "e20a59d106678695"
+  },
+  {
+   "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/programm/familien/tohuwabohu",
+   "anbieter": "cvjm-nuernberg-wuselwelt",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "e20a59d106678695"
+  },
+  {
+   "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/programm/kinder",
+   "anbieter": "cvjm-nuernberg-wuselwelt",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "e20a59d106678695"
+  },
+  {
+   "url": "https://www.dance-maxx.de/",
+   "anbieter": "dance-maxx-nuernberg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "9c52dc66948550f4"
+  },
+  {
+   "url": "https://www.dance-maxx.de/kursplan/kids-dance-club-4/",
+   "anbieter": "dance-maxx-nuernberg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "9c52dc66948550f4"
+  },
+  {
+   "url": "https://deinkindernotfallkurs.de/aktuelle-kurse/",
+   "anbieter": "geburtshaus-nuernberger-nest",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "aa6a1e1960dda678"
+  },
+  {
+   "url": "https://www.djk-eibach.de/abteilungen/fitness/",
+   "anbieter": "djk-eibach",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "772fc96108357074"
+  },
+  {
+   "url": "https://www.djk-eibach.de/aktuelles-2021/",
+   "anbieter": "djk-eibach",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "772fc96108357074"
+  },
+  {
+   "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief2026/EiL2612f%20web.pdf",
+   "anbieter": "ev-langwasser-miniclubs",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "kein neues Angebot",
+   "stand": "4c91dd52fc3c217b"
+  },
+  {
+   "url": "http://www.evangelisch-in-langwasser.de/pgk-gruppen.html",
+   "anbieter": "ev-langwasser-miniclubs",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "4c91dd52fc3c217b"
+  },
+  {
+   "url": "https://www.eversports.de/org/activity/0c5ba744-abf2-44e6-b707-5fcffd58f991",
+   "anbieter": "wolf-pack-yoga",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "962238ec8ec3b7b9"
+  },
+  {
+   "url": "https://www.eversports.de/org/activity/33aa9c82-9fe0-4b19-bc09-2922f51bd55c",
+   "anbieter": "wolf-pack-yoga",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "kein neues Angebot",
+   "stand": "962238ec8ec3b7b9"
+  },
+  {
+   "url": "https://www.eversports.de/org/activity/81cc46a2-e31d-44ff-9d60-d98dd4f62bcf",
+   "anbieter": "wolf-pack-yoga",
+   "geprueft": "2026-12-31",
+   "ergebnis": "unklar",
+   "grund": "auch die zweite Instanz blieb unsicher",
+   "stand": "962238ec8ec3b7b9"
+  },
+  {
+   "url": "https://www.eversports.de/org/activity/a6a1cca7-fc06-44a3-9e02-6571185616c6",
+   "anbieter": "wolf-pack-yoga",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "962238ec8ec3b7b9"
+  },
+  {
+   "url": "https://www.fbs-nuernberg.de/",
+   "anbieter": "fbs-nuernberg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "be52a7c50b2a081f"
+  },
+  {
+   "url": "https://www.fbs-nuernberg.de/begegnung/cafelichtblick/",
+   "anbieter": "fbs-nuernberg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "be52a7c50b2a081f"
+  },
+  {
+   "url": "https://www.fbs-nuernberg.de/beratung/sprache-und-integration/",
+   "anbieter": "fbs-nuernberg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "be52a7c50b2a081f"
+  },
+  {
+   "url": "https://www.fbs-nuernberg.de/kursprogramm/erziehung/",
+   "anbieter": "fbs-nuernberg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "be52a7c50b2a081f"
+  },
+  {
+   "url": "https://www.fbs-nuernberg.de/kursprogramm/gesundheit-fuer-koerper-geist-und-seele/",
+   "anbieter": "fbs-nuernberg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "be52a7c50b2a081f"
+  },
+  {
+   "url": "https://www.fbs-nuernberg.de/kursprogramm/kinderkurse/",
+   "anbieter": "fbs-nuernberg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "be52a7c50b2a081f"
+  },
+  {
+   "url": "https://www.fbs-nuernberg.de/kursprogramm/kochen-geniessen/",
+   "anbieter": "fbs-nuernberg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "be52a7c50b2a081f"
+  },
+  {
+   "url": "https://www.fbs-nuernberg.de/kursprogramm/online-kurse/",
+   "anbieter": "fbs-nuernberg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "be52a7c50b2a081f"
+  },
+  {
+   "url": "https://feg-nuernberg.de/kalender/",
+   "anbieter": "feg-nuernberg-eltern-kind-kreis",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "37ef27cbfe2ee422"
+  },
+  {
+   "url": "https://fischbach-evangelisch.de/2022/07/29/friedensgebet-ab-september/",
+   "anbieter": "ev-fischbach",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "e0b71ab5223994a2"
+  },
+  {
+   "url": "https://www.gugelrund.de/home.html?page_e1=2",
+   "anbieter": "hebammenpraxis-gugelrund",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "41d69a97a54d393d"
+  },
+  {
+   "url": "https://www.gugelrund.de/kurse-2/babymassagekurs.html",
+   "anbieter": "hebammenpraxis-gugelrund",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "41d69a97a54d393d"
+  },
+  {
+   "url": "https://www.gugelrund.de/kurse-2/rueckbildungsgymnastikkurs-2.html",
+   "anbieter": "hebammenpraxis-gugelrund",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "41d69a97a54d393d"
+  },
+  {
+   "url": "https://www.gugelrund.de/kurse-2/rueckbildungsgymnastikkurs-5.html",
+   "anbieter": "hebammenpraxis-gugelrund",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "41d69a97a54d393d"
+  },
+  {
+   "url": "https://www.gugelrund.de/kurse-2/rueckbildungsgymnastikkurs-6.html",
+   "anbieter": "hebammenpraxis-gugelrund",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "41d69a97a54d393d"
+  },
+  {
+   "url": "https://www.gugelrund.de/kurse-2/rueckbildungsgymnastikkurs.html",
+   "anbieter": "hebammenpraxis-gugelrund",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "41d69a97a54d393d"
+  },
+  {
+   "url": "https://www.gugelrund.de/kurse-2/saeuglingspflegekurs-2.html",
+   "anbieter": "hebammenpraxis-gugelrund",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "41d69a97a54d393d"
+  },
+  {
+   "url": "https://www.happy-bellies.de/kopie-von-r%C3%BCckbildung-basiskurs-1",
+   "anbieter": "happy-bellies",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "fb117a6da36f50f1"
+  },
+  {
+   "url": "https://www.hebanne-schulz.de/geburtsvorbereitung/",
+   "anbieter": "hebanne-schulz",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "5139b2b5b5abd155"
+  },
+  {
+   "url": "https://www.hebanne-schulz.de/geburtsvorbereitung-nach-sternenkind-nuernberg/",
+   "anbieter": "hebanne-schulz",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "5139b2b5b5abd155"
+  },
+  {
+   "url": "https://kh-nuernberg.martha-maria.de/akutgeriatrie",
+   "anbieter": "martha-maria-st-theresien",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "08803a715565d8eb"
+  },
+  {
+   "url": "https://kh-nuernberg.martha-maria.de/das-krankenhaus/cafe-bistro",
+   "anbieter": "martha-maria-st-theresien",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "08803a715565d8eb"
+  },
+  {
+   "url": "https://kh-nuernberg.martha-maria.de/patienten-angehoerige/vor-dem-aufenthalt/anmeldung-und-aufnahme",
+   "anbieter": "martha-maria-st-theresien",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "08803a715565d8eb"
+  },
+  {
+   "url": "https://www.kunstkulturquartier.de/kunsthalle/programm/veranstaltungen-detail/467107/2027-01-22/11-15",
+   "anbieter": "kunsthalle-nuernberg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "57eb641d7be9f0a1"
+  },
+  {
+   "url": "https://www.kunstkulturquartier.de/kunsthalle/programm/vermittlungsangebote",
+   "anbieter": "kunsthalle-nuernberg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "57eb641d7be9f0a1"
+  },
+  {
+   "url": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/flohmarkt-fuer-baby-und-kindersachen.html",
+   "anbieter": "brk-familienzentrum",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "3a6da2b6b874428c"
+  },
+  {
+   "url": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/babysitten-kennt-kein-alter-1.html",
+   "anbieter": "brk-familienzentrum",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "3a6da2b6b874428c"
+  },
+  {
+   "url": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/babysitten-kennt-kein-alter.html",
+   "anbieter": "brk-familienzentrum",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "3a6da2b6b874428c"
+  },
+  {
+   "url": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/fit-fuers-baby-fuer-werdende-vaeter.html",
+   "anbieter": "brk-familienzentrum",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "3a6da2b6b874428c"
+  },
+  {
+   "url": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/fit-fuers-baby-saeuglingspflege-intensiv.html",
+   "anbieter": "brk-familienzentrum",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "3a6da2b6b874428c"
+  },
+  {
+   "url": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/prager-eltern-kind-programm-pekip-1.html",
+   "anbieter": "brk-familienzentrum",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "3a6da2b6b874428c"
+  },
+  {
+   "url": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/sing-mama-sing-singen-fuer-schwangere.html",
+   "anbieter": "brk-familienzentrum",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "3a6da2b6b874428c"
+  },
+  {
+   "url": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/vaeter-im-zentrum.html",
+   "anbieter": "brk-familienzentrum",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "3a6da2b6b874428c"
+  },
+  {
+   "url": "https://www.lutherkirche-nuernberg.de/gruppen-und-kreise",
+   "anbieter": "ev-lutherkirche-hasenbuck",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "kein neues Angebot",
+   "stand": "e1cb78dc68dd3b99"
+  },
+  {
+   "url": "https://musication.de/faq/",
+   "anbieter": "musication-musikgarten",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "d50fca4b15cb1b15"
+  },
+  {
+   "url": "https://musikfuechse.com/kursbuchung-musikzwerge-im-mutherstudio/",
+   "anbieter": "musikfuechse",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "4b2cdbd69eb140cf"
+  },
+  {
+   "url": "https://musikfuechse.com/kursbuchung-musikzwerge-im-mutherstudio-dienstag/",
+   "anbieter": "musikfuechse",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "4b2cdbd69eb140cf"
+  },
+  {
+   "url": "https://musikfuechse.com/musikfuechse-fuer-kinder/",
+   "anbieter": "musikfuechse",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "kein neues Angebot",
+   "stand": "4b2cdbd69eb140cf"
+  },
+  {
+   "url": "https://mutherstudio.com/schwangerschaftsyoga",
+   "anbieter": "mutherstudio",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "e68c9874172ce78e"
+  },
+  {
+   "url": "https://www.nmn.de/de/programm/veranstaltungen/events/familienfest.htm",
+   "anbieter": "neues-museum-baby-museum",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "7df20fff71be124b"
+  },
+  {
+   "url": "https://www.nmn.de/de/programm/veranstaltungen/fuehrungen/erwachsene/fuehrung-durch-die-ausstellung-gerhard-richter.htm",
+   "anbieter": "neues-museum-baby-museum",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "7df20fff71be124b"
+  },
+  {
+   "url": "https://www.nmn.de/de/programm/veranstaltungen/fuehrungen/erwachsene/kuratorinnenfuehrung.htm",
+   "anbieter": "neues-museum-baby-museum",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "7df20fff71be124b"
+  },
+  {
+   "url": "https://www.nmn.de/de/programm/veranstaltungen/fuehrungen/kinder-und-familien/familienfuehrung.htm",
+   "anbieter": "neues-museum-baby-museum",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "7df20fff71be124b"
+  },
+  {
+   "url": "https://www.nmn.de/de/programm/veranstaltungen/workshops/kinder-und-familien/experimentierwerkstatt-fuer-kinder.htm",
+   "anbieter": "neues-museum-baby-museum",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "7df20fff71be124b"
+  },
+  {
+   "url": "https://www.nmn.de/de/programm/veranstaltungen/workshops/kinder-und-familien/familienworkshop.htm",
+   "anbieter": "neues-museum-baby-museum",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "7df20fff71be124b"
+  },
+  {
+   "url": "https://www.nuernberg.de/internet/asd_fisch/kinder.html",
+   "anbieter": "stadtteilhaus-fisch",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "2c3d11486d3aa7c2"
+  },
+  {
+   "url": "https://www.nuernberg.de/internet/asd_fisch/temp_2_bitte_pruefen.html",
+   "anbieter": "stadtteilhaus-fisch",
+   "geprueft": "2026-12-31",
+   "ergebnis": "anhaengen",
+   "stand": "2c3d11486d3aa7c2"
+  },
+  {
+   "url": "https://www.nuernberg.de/internet/kuf_kultur/kinderkulturnacht.html",
+   "anbieter": "sternenhaus-kuf",
+   "geprueft": "2026-12-31",
+   "ergebnis": "anhaengen",
+   "stand": "21102bd7ecf8569c"
+  },
+  {
+   "url": "https://www.nuernberg.de/internet/musikschule/allekonzerte.html",
+   "anbieter": "musikschule-nuernberg-eltern-kind",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "ee8dabb73ed16761"
+  },
+  {
+   "url": "https://www.nuernberg.de/internet/musikschule/blaeserklassefuererwachsene.html",
+   "anbieter": "musikschule-nuernberg-eltern-kind",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "ee8dabb73ed16761"
+  },
+  {
+   "url": "https://www.nuernberg.de/internet/sozialamt_nbg/informationen_fuer_kooperationspartner.html",
+   "anbieter": "stadtteiltreff-nordost",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "bcdb375f8070eeac"
+  },
+  {
+   "url": "https://pfar-rer.de/roethenbach-nikodemuskirche/",
+   "anbieter": "ev-eibach",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "5f4fec12e338b1cc"
+  },
+  {
+   "url": "https://post-sv.de/abteilungen/tanz/kurse-workshops/",
+   "anbieter": "post-sv-nuernberg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "c1c26a6d06b6cc93"
+  },
+  {
+   "url": "https://post-sv.de/specials/kindergeburtstag/",
+   "anbieter": "post-sv-nuernberg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "c1c26a6d06b6cc93"
+  },
+  {
+   "url": "https://post-sv.de/sport/ballsport/postis-ballschule/?ekit-blog-posts-paged=2",
+   "anbieter": "post-sv-nuernberg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "c1c26a6d06b6cc93"
+  },
+  {
+   "url": "https://post-sv.de/sport/ballsport/postis-ballschule/?ekit-blog-posts-paged=3",
+   "anbieter": "post-sv-nuernberg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "c1c26a6d06b6cc93"
+  },
+  {
+   "url": "https://post-sv.de/sport/ballsport/postis-ballschule/?ekit-blog-posts-paged=5",
+   "anbieter": "post-sv-nuernberg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "c1c26a6d06b6cc93"
+  },
+  {
+   "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/?ekit-blog-posts-paged=2",
+   "anbieter": "post-sv-nuernberg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "c1c26a6d06b6cc93"
+  },
+  {
+   "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/?ekit-blog-posts-paged=3",
+   "anbieter": "post-sv-nuernberg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "c1c26a6d06b6cc93"
+  },
+  {
+   "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/?ekit-blog-posts-paged=7",
+   "anbieter": "post-sv-nuernberg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "c1c26a6d06b6cc93"
+  },
+  {
+   "url": "https://post-sv.de/sport/postis-kinderwelt/postis-sportschule/",
+   "anbieter": "post-sv-nuernberg",
+   "geprueft": "2026-12-31",
+   "ergebnis": "anhaengen",
+   "stand": "c1c26a6d06b6cc93"
+  },
+  {
+   "url": "https://shop.sv-johannis07.de/de/bookings/block_list/course_id/2/",
+   "anbieter": "sv-johannis-07",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "e09088c92a9cc353"
+  },
+  {
+   "url": "https://shop.sv-johannis07.de/de/bookings/block_list/referer/user/?page=1&items_per_page=20&sort_field=first_start_datetime&sort_order=asc",
+   "anbieter": "sv-johannis-07",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "e09088c92a9cc353"
+  },
+  {
+   "url": "https://st-matthaeus-n.de/home/gemeindeleben/",
+   "anbieter": "ev-st-matthaeus-nordstadt",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "kein neues Angebot",
+   "stand": "575b5fa8aba7d557"
+  },
+  {
+   "url": "https://st-matthaeus-n.de/home/kindergaerten/",
+   "anbieter": "ev-st-matthaeus-nordstadt",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "575b5fa8aba7d557"
+  },
+  {
+   "url": "https://st-matthaeus-n.de/home/kindergaerten/die-buntstifte/",
+   "anbieter": "ev-st-matthaeus-nordstadt",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "575b5fa8aba7d557"
+  },
+  {
+   "url": "https://st-matthaeus-n.de/kalender/",
+   "anbieter": "ev-st-matthaeus-nordstadt",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "575b5fa8aba7d557"
+  },
+  {
+   "url": "https://st-matthaeus-n.de/kalender/kategorie/kirchengemeinde/",
+   "anbieter": "ev-st-matthaeus-nordstadt",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "kein neues Angebot",
+   "stand": "575b5fa8aba7d557"
+  },
+  {
+   "url": "https://studioherzschlag.de/angebot/aerial-stretching-und-akrobatik/",
+   "anbieter": "studio-herzschlag",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "77f14466f9549656"
+  },
+  {
+   "url": "https://studioherzschlag.de/angebot/frauenkreis-fuer-schwangere/",
+   "anbieter": "studio-herzschlag",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "77f14466f9549656"
+  },
+  {
+   "url": "https://studioherzschlag.de/angebot/mama-vision-night/",
+   "anbieter": "studio-herzschlag",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "77f14466f9549656"
+  },
+  {
+   "url": "https://studioherzschlag.de/telefonkontakt/",
+   "anbieter": "studio-herzschlag",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "77f14466f9549656"
+  },
+  {
+   "url": "https://www.sv-johannis07.de/",
+   "anbieter": "sv-johannis-07",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "e09088c92a9cc353"
+  },
+  {
+   "url": "https://www.theater-mummpitz.de/jazz-fuer-kinder/",
+   "anbieter": "theater-mummpitz",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "879b0b62e553e8e4"
+  },
+  {
+   "url": "https://www.treffpunkt-nbg.de/beendeteprojekte/",
+   "anbieter": "treffpunkt-mut",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "9558ea82bf78f0d9"
+  },
+  {
+   "url": "https://www.wolfpack.yoga/schwangerschaftsyoga",
+   "anbieter": "wolf-pack-yoga",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "962238ec8ec3b7b9"
+  }
+ ],
+ "gepflegt": [
+  {
+   "anbieter": "atv-1873-frankonia",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "babykonzert-nuernberg",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "brk-familienzentrum",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "cvjm-gostenhof-miniclub",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "cvjm-nuernberg-wuselwelt",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "dance-maxx-nuernberg",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "die-familienbox",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "djk-eibach",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "ev-altenfurt-minigottesdienst",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "ev-buchenbuehl-miniclub",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "ev-eibach",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "ev-emmaus-gartenstadt",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "ev-fischbach",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "ev-langwasser-miniclubs",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "ev-lutherkirche-hasenbuck",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "ev-melanchthon-ziegelstein",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "ev-st-jobst",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "ev-st-johannis",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "ev-st-markus-gibitzenhof",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "ev-st-matthaeus-nordstadt",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "ev-suedstadt-krabbelgruppen",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "ev-zerzabelshof-musikzwerge",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "fbs-nuernberg",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "feg-nuernberg-eltern-kind-kreis",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "geburtshaus-nuernberger-nest",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "happy-bellies",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "hebamme-elena-paulus",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "hebamme-eva-kauper-wunderwerk",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "hebamme-kobielski",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "hebamme-mainberger-praenatal",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "hebammen-johannis",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "hebammenpraxis-gugelrund",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "hebanne-schulz",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "imiluv-studio",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "kath-st-georg-ziegelstein",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "kath-st-martin-nordstadt",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "kindertheaterreihe-kuf",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "kunsthalle-nuernberg",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "martha-maria-st-theresien",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "musication-musikgarten",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "musikfuechse",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "musikschule-nuernberg-eltern-kind",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "mutherstudio",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "nachbarschaftshaus-gostenhof",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "neues-museum-baby-museum",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "nuebad-flipper",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "post-sv-nuernberg",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "schwimmschule-baer-ritterbad",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "schwimmschule-ohana-nuernberg",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "schwimmschule-wassermaeuse-nuernberg",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "staatstheater-nuernberg-familie",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "stadtbibliothek-nuernberg",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "stadtteilhaus-fisch",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "stadtteiltreff-nordost",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "sternenhaus-kuf",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "studio-herzschlag",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "sv-johannis-07",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "tb-johannis-1888",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "theater-mummpitz",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "treffpunkt-mut",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "tsv-1846-nuernberg",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "tsv-buch",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "vfl-nuernberg",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "wolf-pack-yoga",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "zentrum-kobergerstrasse",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "zoff-harmonie",
+   "datum": "2026-12-31"
+  }
+ ]
 }

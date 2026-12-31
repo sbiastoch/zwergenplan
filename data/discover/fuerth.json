@@ -117,6 +117,240 @@
  ],
  "orte": {},
  "klaerfaelle": [],
- "seiten": [],
- "gepflegt": []
+ "seiten": [
+  {
+   "url": "https://www.bindungsorientierte-familienbegleitung.de/abenteuerland",
+   "anbieter": "famalie-fuerth-familienzentrum",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "45f9097596e1524b"
+  },
+  {
+   "url": "https://www.bindungsorientierte-familienbegleitung.de/fenkid-kurse-fuerth",
+   "anbieter": "famalie-fuerth-familienzentrum",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "45f9097596e1524b"
+  },
+  {
+   "url": "https://www.bindungsorientierte-familienbegleitung.de/kinderyoga",
+   "anbieter": "famalie-fuerth-familienzentrum",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "45f9097596e1524b"
+  },
+  {
+   "url": "https://www.hebammen-wunderwerk.de/",
+   "anbieter": "hebammen-wunderwerk",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "a70ba1e0430f3925"
+  },
+  {
+   "url": "https://institut-zukunftsmusik.de/produkt/musikspiel-fuer-maxis-3-5-j-mit-eltern-fruehlingskurs-mit-12-terminen-do-15h-kursstart-28-01-2027/",
+   "anbieter": "institut-zukunftsmusik-evi-reich",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "0114282ba2643b05"
+  },
+  {
+   "url": "https://institut-zukunftsmusik.de/produkt/musikspielerei-fuer-babys-ab-11-01-27-alter-14-24-monate-bei-kursbeginn-mo-9-15-10-h/",
+   "anbieter": "institut-zukunftsmusik-evi-reich",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "0114282ba2643b05"
+  },
+  {
+   "url": "https://institut-zukunftsmusik.de/produkt/musikspielerei-fuer-babys-ab-11-01-27-alter-4-8-monate-bei-kursbeginnfr-11-15-12-h/",
+   "anbieter": "institut-zukunftsmusik-evi-reich",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "0114282ba2643b05"
+  },
+  {
+   "url": "https://institut-zukunftsmusik.de/produkt/musikspielerei-fuer-babys-ab-11-januar-2027-alter-9-13-m-bei-kursbeginn-mo-10-15-11-h/",
+   "anbieter": "institut-zukunftsmusik-evi-reich",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "0114282ba2643b05"
+  },
+  {
+   "url": "https://institut-zukunftsmusik.de/produkt/tonforscherei-kurs-ukulelola-ag-5-7-jahre-ohne-eltern-kursstart-28-01-2027/",
+   "anbieter": "institut-zukunftsmusik-evi-reich",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "0114282ba2643b05"
+  },
+  {
+   "url": "https://institut-zukunftsmusik.de/timetable/event/musikspiel-maxis-3-5-jahre-fruehling-2027/",
+   "anbieter": "institut-zukunftsmusik-evi-reich",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "0114282ba2643b05"
+  },
+  {
+   "url": "https://institut-zukunftsmusik.de/timetable/event/musikspielerei-babys-ag-4-8-monate-januar-27/",
+   "anbieter": "institut-zukunftsmusik-evi-reich",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "0114282ba2643b05"
+  },
+  {
+   "url": "https://institut-zukunftsmusik.de/timetable/event/musikspielerei-fuer-babys-ag-14-24-monate-jan/",
+   "anbieter": "institut-zukunftsmusik-evi-reich",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "0114282ba2643b05"
+  },
+  {
+   "url": "https://institut-zukunftsmusik.de/timetable/event/musikspielerei-fuer-babys-ag-9-13-monate-mo-jan/",
+   "anbieter": "institut-zukunftsmusik-evi-reich",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "0114282ba2643b05"
+  },
+  {
+   "url": "https://www.muetterzentrum-fuerth.de/fuer-erwachsene.html",
+   "anbieter": "muetterzentrum-fuerth",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "929ef375bea58daf"
+  },
+  {
+   "url": "https://www.muetterzentrum-fuerth.de/interkulturelle-angebote.html",
+   "anbieter": "muetterzentrum-fuerth",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "kein neues Angebot",
+   "stand": "929ef375bea58daf"
+  },
+  {
+   "url": "https://www.muetterzentrum-fuerth.de/lernen-fuer-kinder.html",
+   "anbieter": "muetterzentrum-fuerth",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "929ef375bea58daf"
+  },
+  {
+   "url": "https://www.muetterzentrum-fuerth.de/mehrgenerationenhaus_muetterzentrum_fuerth_aktuell.html",
+   "anbieter": "muetterzentrum-fuerth",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "929ef375bea58daf"
+  },
+  {
+   "url": "https://www.muetterzentrum-fuerth.de/mehrgenerationenhaus_muetterzentrum_fuerth_krabbelmusik.html",
+   "anbieter": "muetterzentrum-fuerth",
+   "geprueft": "2026-12-31",
+   "ergebnis": "unklar",
+   "grund": "auch die zweite Instanz blieb unsicher",
+   "stand": "929ef375bea58daf"
+  },
+  {
+   "url": "https://www.muetterzentrum-fuerth.de/mehrgenerationenhaus_muetterzentrum_fuerth_omas.html",
+   "anbieter": "muetterzentrum-fuerth",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "929ef375bea58daf"
+  },
+  {
+   "url": "https://www.musikschule-fuerth.de/unterricht/angebote-fuer-erwachsene-und-senioren-unterricht-ensembles/",
+   "anbieter": "musikschule-fuerth",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "557b43f61b0944bd"
+  },
+  {
+   "url": "https://www.musikschule-fuerth.de/unterricht/eltern-kind-kurse/?type=2026",
+   "anbieter": "musikschule-fuerth",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "557b43f61b0944bd"
+  },
+  {
+   "url": "https://www.vhs-fuerth.de/",
+   "anbieter": "vhs-fuerth",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "ee8b63a3b8f8a259"
+  },
+  {
+   "url": "https://www.vhs-fuerth.de/kurs/gesellschaft-junge-vhs/junge-vhs/eltern-kind-turnen-alter-112-bis-212-jahre/262-16301",
+   "anbieter": "vhs-fuerth",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "ee8b63a3b8f8a259"
+  },
+  {
+   "url": "https://www.vhs-fuerth.de/kurs/gesellschaft-junge-vhs/junge-vhs/eltern-kind-turnen-alter-2-bis-3-jahre/262-16303",
+   "anbieter": "vhs-fuerth",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "ee8b63a3b8f8a259"
+  },
+  {
+   "url": "https://www.vhs-fuerth.de/kurs/gesellschaft-junge-vhs/junge-vhs/eltern-kind-turnen-alter-3-bis-4-jahre/262-16302",
+   "anbieter": "vhs-fuerth",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "ee8b63a3b8f8a259"
+  }
+ ],
+ "gepflegt": [
+  {
+   "anbieter": "famalie-fuerth-familienzentrum",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "familienzentrum-rosengarten-mit-familiencafe",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "hebammen-wunderwerk",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "institut-zukunftsmusik-evi-reich",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "muetterzentrum-fuerth",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "musikschule-fuerth",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "tanzparkett-engel",
+   "datum": "2026-12-31"
+  },
+  {
+   "anbieter": "vhs-fuerth",
+   "datum": "2026-12-31"
+  }
+ ]
 }
