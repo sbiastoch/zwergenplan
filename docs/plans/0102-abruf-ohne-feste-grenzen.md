@@ -234,7 +234,7 @@ Jede Seite ganz neu gelesen (`--neu-lesen alle`), mit der Fassung des Branches g
 - **ASG:** Im großen Lauf antwortete der Server mit HTTP 503. Einzeln wiederholt: 131 → 135 Angebote, keine ID verloren, drei Reihen enden wegen eines Feiertags eine Woche später.
 - **Ein Angebot mit weniger Terminen:** „Café Clementinchen donnerstags“ (AWO Düsseldorf) 10 → 5. Die Seite ist dieselbe, das Modell las sie anders.
 - **ID-Gate:** Die Dienstagsgruppe von St. Jobst wurde gehalten, ihr Bestand bleibt.
-- **Kalender (Arch-Review, Minor 3):** Bei allen zehn iCal-Anbietern mit anderem Text fehlen nur ein bis fünf Zeilen, die der Tageswechsel erklärt; keine Reihe wurde kürzer.
+- **Kalender (Arch-Review, Minor 3):** Bei allen zehn iCal-Anbietern mit anderem Text fehlt nur der Altjahrsgottesdienst vom selben Nachmittag, der beim zweiten Abruf vorbei war; keine Reihe wurde kürzer.
 - **Dauer** mit voller Neulesung: Nürnberg und Fürth 64 Min., ohne Abbruch und ohne `limit`. Im Alltag liest die Nacht nur, was neu ist.
 
 ## Review (2026-12-31) – Verdict: Freigabe mit Änderungen, eingearbeitet
