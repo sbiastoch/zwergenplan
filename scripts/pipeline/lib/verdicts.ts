@@ -135,13 +135,20 @@ export function withCarried(prev: UnitState | undefined, next: UnitState, w: Ver
     const same = e.verdict && left.findIndex((o) => JSON.stringify(o) === JSON.stringify(e));
     if (same !== undefined && same >= 0) left.splice(same, 1);
   }
-  const carried = next.events.map((e): RawEvent[] => {
+  /** Teile, die es schon gibt: Bestätigt eine Lesung mehrere Teile einer Liste, nennt jeder wieder alle Termine */
+  const parts = new Set<string>();
+  const carried = next.events.map((e, i): RawEvent[] => {
     const { verdict, ...bare } = e;
     if (verdict && judged.some((o) => covers(o, e, w))) return [e];
     const at = verdict ? -1 : left.findIndex((o) => covers(o, e, w));
     const [old] = at < 0 ? [] : left.splice(at, 1);
     if (old?.verdict) return [{ ...e, verdict: old.verdict }];
-    return splitDates(verdict ? judged : left, e, w) ?? [bare];
+    const split = splitDates(verdict ? judged : left, e, w);
+    if (!split) return [bare];
+    return split.filter((part) => {
+      const key = JSON.stringify([part, next.read?.at[i]]);
+      return !parts.has(key) && parts.add(key);
+    });
   });
   const { read } = next;
   return {
@@ -176,6 +183,8 @@ export function dueEvents(o: {
   /** IDs, die es in der Vornacht oder heute gibt */
   present: ReadonlySet<string>;
   window: VerdictWindow;
+  /** Seine eigene Seite fehlt heute: Ein Urteil behält es dann, und fällig ist es, sobald sie wieder da ist */
+  isUnseen?: (e: RawEvent) => boolean;
 }): Due[] {
   const today = o.window.from;
   const whyOf = (e: RawEvent, starts: readonly string[]): Due["why"] | undefined => {
@@ -200,7 +209,8 @@ export function dueEvents(o: {
   };
   return o.events.flatMap((e, index) => {
     const starts = startsOf(e, o.window);
-    const why = starts.length > 0 ? whyOf(e, starts) : undefined;
+    const waits = e.verdict !== undefined && o.isUnseen?.(e) === true;
+    const why = starts.length > 0 && !waits ? whyOf(e, starts) : undefined;
     return why ? [{ index, why }] : [];
   });
 }

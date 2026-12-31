@@ -172,6 +172,8 @@ export interface AdmissionsOptions {
   inputs: Readonly<Record<string, FetchedProvider>>;
   /** Beschreibt der Stand der Einheit die Seite von heute? Sonst mäße der Richter alte Angebote an neuem Text */
   isCurrent: (provider: string, unit: string) => boolean;
+  /** Fehlt heute gerade die eigene Seite dieses Angebots? */
+  isUnseen: (provider: string, unit: string, event: RawEvent) => boolean;
   admit: Admit;
   appeal: Appeal;
   signal: AbortSignal;
@@ -239,7 +241,13 @@ export async function runAdmissions(o: AdmissionsOptions): Promise<AdmissionsRes
     /** ohne den übrigen Bestand: genug für die Reihenfolge */
     const due = Object.entries(carried).flatMap(([unitId, { events }]) =>
       inputFor(provider.id, unitId)
-        ? dueEvents({ events, offers: [], present: new Set(), window }).map((d) => ({
+        ? dueEvents({
+            events,
+            offers: [],
+            present: new Set(),
+            window,
+            isUnseen: (e) => o.isUnseen(provider.id, unitId, e),
+          }).map((d) => ({
             ...d,
             key: keyOf(provider.id, unitId, d.index),
             on: events[d.index]?.verdict?.on ?? "",
@@ -310,7 +318,13 @@ export async function runAdmissions(o: AdmissionsOptions): Promise<AdmissionsRes
         const was = before?.units[unitId];
         const stock = build({ ...raw, units }, { [unitId]: emptied(state) });
         const offers = stock.offers.filter(isFuture);
-        let due = dueEvents({ events: state.events, offers, present: new Set([...old.keys(), ...stock.ids]), window });
+        let due = dueEvents({
+          events: state.events,
+          offers,
+          present: new Set([...old.keys(), ...stock.ids]),
+          window,
+          isUnseen: (e) => o.isUnseen(id, unitId, e),
+        });
         due = due.filter((d) => d.why !== "nachpruefung" || rechecks.has(keyOf(id, unitId, d.index)));
         if (due.length === 0) return;
 

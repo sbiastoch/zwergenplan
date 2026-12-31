@@ -27,7 +27,7 @@ import {
   stepBrakeHit,
   summarizeCosts,
 } from "../lib/cost.ts";
-import { type DetailPages, withDetails } from "../lib/details.ts";
+import { type DetailPages, isUnseen, withDetails } from "../lib/details.ts";
 import type { CallRecord, ExtractKeyParts, Extractor } from "../lib/extract.ts";
 import { renderFetchMarkdown, runLimited, unitTexts } from "../lib/fetch.ts";
 import { rereadUnits } from "../lib/id-gate.ts";
@@ -338,6 +338,7 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
       sources,
       inputs,
       isCurrent: (id, unit) => isOfToday(read[id]?.[unit]),
+      isUnseen: (id, unit, event) => isUnseen(event, details[id]?.[unit]),
       ...o.admission,
       signal,
       mayAdmit: (own) => inTime() && !isStopped(own) && !stepBrakeHit("admission", own, ADMISSION_BRAKES),

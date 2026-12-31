@@ -339,6 +339,14 @@ export function withoutGone(
   });
 }
 
+/**
+ * Sagt die Eingabe von heute nichts über dieses Angebot, weil seine eigene Seite gestört ist oder im Seitenverzeichnis
+ * fehlt? Dann steht dort bloß die Adresse, und niemand soll es daran messen (ADR 0048, ADR 0062)
+ */
+export const isUnseen = (e: Pick<RawEvent, "url" | "sourceUrl">, today: DetailPages | undefined): boolean =>
+  today !== undefined &&
+  (today.missing.includes(e.url) || (isDirectory(e.sourceUrl) && !today.pages.some((p) => p.url === e.url)));
+
 /** Der Abruf mit den Detailseiten: Der Richter des ID-Gates soll dieselben Seiten sehen wie das Modell (ADR 0041) */
 export function withDetails(
   fetched: FetchedProvider,

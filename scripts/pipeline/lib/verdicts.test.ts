@@ -133,6 +133,16 @@ describe("withCarried", () => {
       "neu",
       "falsch",
     ]);
+    // Bestätigt es beide Teile und nennt bei jedem alle Termine, werden es trotzdem nicht mehr
+    const all = dates("2026-11-17", "2026-11-24", "2026-12-01", "2026-12-08");
+    const both = { ...unit(parts.map((e) => ({ ...e, schedule: all }))), read: next.read };
+    const again = withCarried(unit(parts), both, window);
+    expect(again.events.map((e) => [e.verdict?.kind, e.schedule])).toEqual([
+      ["neu", list.schedule],
+      ["falsch", dates("2026-12-01")],
+      [undefined, dates("2026-12-08")],
+    ]);
+    expect(again.read?.at).toHaveLength(3);
   });
   it("gibt ein Urteil nur einmal weiter", () => {
     const twin = event({ summary: "Zweite Gruppe." });

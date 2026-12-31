@@ -17,7 +17,7 @@ Die Pflege fand Seiten, doch jemand musste jede prüfen und eintragen. Das tat n
 1. **Geurteilt wird je Angebot,** mit sieben Urteilen: `neu`, `vorhanden`, `widerspruch`, `falsch`, `fremd`, `unpassend`, `unklar`. Ein `neu` gilt nur mit Zeilen der Seite, die Tag und Beginn belegen; das prüft Code.
 2. **Eine Seite wird angehängt, wenn mindestens ein Angebot `neu` ist.** Der Eintrag trägt `auto`. Von solchen Seiten zeigt der Build nur, was `neu` ist. Seiten ohne `auto` hat ein Mensch oder das Entdecken eingetragen, für sie ändert sich nichts.
 3. **Was die erste Instanz nicht sicher entscheidet, geht an eine zweite** (Opus mit `high`, ganzer Seitentext). Bleibt auch sie unsicher, kommt nichts Neues dazu, Gezeigtes bleibt samt ID, und nach 28 Tagen folgt ein neuer Versuch.
-4. **Gezeigtes fällt nur mit bestätigtem Urteil weg** (`falsch`, `fremd`, `unpassend`). Der Nachtlauf legt der zweiten Instanz jedes gezeigte Angebot dieser Seiten etwa alle 30 Tage vor.
+4. **Gezeigtes fällt nur mit bestätigtem Urteil weg** (`falsch`, `fremd`, `unpassend`). Der Nachtlauf legt der zweiten Instanz jedes gezeigte Angebot dieser Seiten etwa alle 30 Tage vor. Fehlt heute gerade die eigene Seite eines Angebots, wartet seine Nachprüfung, bis sie wieder da ist (ADR 0048).
 5. **Die Notbremse zieht von selbst:** Sind mehr als 5 % der letzten 40 nachgeprüften Angebote zurückgenommen, hängt die Pflege nichts mehr an, bis der Anteil wieder darunter liegt.
 6. **Der Zeitplan läuft im Modus `live`.** `PFLEGE_MODUS=trocken` hält das Anhängen an. Ein Start von Hand bleibt ohne Angabe `trocken`.
 

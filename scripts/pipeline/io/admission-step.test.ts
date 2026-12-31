@@ -20,6 +20,7 @@ const PROVIDER = "familientreff-beispiel";
 const HAND = "https://example.org/familientreff/programm";
 const AUTO = "https://example.org/familientreff/neu";
 const AUTO_2 = "https://example.org/familientreff/neu-2";
+const DETAIL = "https://example.org/familientreff/kurs/1";
 const UNIT_HAND = `seite:${HAND}`;
 const UNIT_AUTO = `seite:${AUTO}`;
 const START = "2026-10-06";
@@ -90,6 +91,8 @@ interface Night {
   auto2?: RawEvent[];
   /** beim Lesen dieser Seite ist das Nutzungslimit erreicht */
   limit?: string;
+  /** eigene Seite, die `auto` je Angebot verlinkt; `gestoert`: heute 503 */
+  detail?: "da" | "gestoert";
   /** der Leser scheitert an dieser Seite */
   unread?: string;
 }
@@ -158,7 +161,16 @@ function world(...more: string[]) {
       today,
       now: () => now,
       concurrency: 1,
-      fetch: fakeFetch([], (url) => `Programm ${url} ${(url === HAND ? o.handVersion : o.version) ?? ""}`),
+      fetch: async (plan, catalog) => {
+        const text = (url: string) => `Programm ${url} ${(url === HAND ? o.handVersion : o.version) ?? ""}`;
+        const r = await fakeFetch([], text)(plan, catalog);
+        for (const u of r.inputs[PROVIDER]?.units ?? []) if (o.detail && u.id === UNIT_AUTO) u.details = [DETAIL];
+        return r;
+      },
+      fetchDetail: async (url) =>
+        o.detail === "da"
+          ? { url, art: "html", ok: true, text: "Klangwiese, mittwochs 14:00 Uhr", ms: 1 }
+          : { url, art: "html", ok: false, reason: "HTTP 503", ms: 1, klasse: "voruebergehend" },
       freeDays: async () => ({}),
       only: [PROVIDER],
       ...(o.reread ? { reread: [PROVIDER] } : {}),
@@ -284,6 +296,17 @@ describe("Aufnahme im Nachtlauf (Plan 0098, P3)", () => {
     expect(due.appealed[0]?.questions).toEqual([{ first: undefined, isShown: true, other: undefined }]);
     expect(due.verdicts["Klangwiese"]).toEqual({ kind: "neu", on: addDays(START, 30), since: START });
     expect((await night({ day: 31 })).appealed).toEqual([]);
+  });
+
+  it("prüft nicht nach, solange die eigene Seite des Angebots gestört ist (ADR 0048)", async () => {
+    const { night } = world();
+    const auto = [{ ...klang, url: DETAIL }];
+    const second = { Klangwiese: { kind: "falsch", reason: "die Uhrzeit steht nicht da" } as const };
+    const one = await night({ day: 0, auto, detail: "da" });
+    const broken = await night({ day: 30, auto, second, detail: "gestoert" });
+    expect(broken.appealed).toEqual([]);
+    expect(broken.ids).toEqual(one.ids);
+    expect((await night({ day: 31, auto, detail: "da" })).appealed).toHaveLength(1);
   });
 
   it("prüft nur nach, was es von heute gelesen hat: Sonst mäße es alte Angebote an neuem Text", async () => {
