@@ -174,6 +174,8 @@ Je Stufe jede Schutzregel einmal ausgebaut: Ein Test wird rot. E2E: Stufe 1 lös
 
 **Schattenlauf mit Modell, Oldenburg:** Babyfit bekommt 26 Kurse dazu und verliert keinen. Zeile für Zeile gezählt: 48 Kurse auf der Seite, 6 davon in Wiefelstede (laut `hint` weggelassen), die übrigen 42 stehen mit dem richtigen ersten Tag in den Daten. EFG unverändert.
 
+**Düsseldorf und Nürnberg, ebenso:** Die AGB 13 → 14 Angebote, keines verloren: neu das Familienfrühstück im Salzmannbau, und griffbereitMINI hat 38 statt 8 Termine, bis 20.12.2027. Kunsthalle und Gostenhof unverändert.
+
 ## Schritte
 
 1. Stufe 1 mit Tests 1 bis 3, Prüfung, `pnpm verify`, mit Plan 0102, Stufe 2, nach `main`.
