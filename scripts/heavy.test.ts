@@ -74,6 +74,8 @@ async function until(cond: () => boolean, ms = 5_000): Promise<void> {
 
 const holderFile = (dir: string) => join(dir, "heavy.holder");
 const pgidOf = (dir: string) => Number(readFileSync(holderFile(dir), "utf8").split("\n")[3]);
+/** Die Datei gibt es schon, bevor ihr Inhalt geschrieben ist */
+const isHeld = (dir: string) => existsSync(holderFile(dir)) && pgidOf(dir) > 0;
 /** Lebt die Gruppe noch? (process-group.ts: negative Zahl = Gruppe) */
 const alive = (pgid: number) => processAlive(-pgid);
 const watchdogFile = (dir: string, pgid: number) => join(dir, `heavy.watchdog.${pgid}`);
@@ -93,7 +95,7 @@ describe("heavy.ts", () => {
   it("ein zweiter Lauf endet bei belegter Sperre mit Exit 75 und nennt Halter und Kommando", async () => {
     const dir = lockDir();
     holder(dir, "sleep 3");
-    await until(() => existsSync(holderFile(dir)));
+    await until(() => isHeld(dir));
     const r = tryLock(dir);
     expect(r.status).toBe(75);
     expect(r.stderr).toContain("E2E-Sperre belegt");
@@ -107,7 +109,7 @@ describe("heavy.ts", () => {
     // Das exit-Ereignis des äußeren Prozesses taugt dafür nicht, es kann nach dem Ende des zweiten ankommen (CI-Flake).
     const done = join(dir, "first-done");
     holder(dir, `sleep 0.2; touch '${done}'`);
-    await until(() => existsSync(holderFile(dir)));
+    await until(() => isHeld(dir));
     const code = await new Promise<number | null>((resolve) => {
       const c = spawn("node", [HEAVY, "sh", "-c", `test -f '${done}'`], { env: env(dir, "10"), stdio: "ignore" });
       c.on("exit", resolve);
@@ -118,7 +120,7 @@ describe("heavy.ts", () => {
   it("SIGTERM an heavy.ts beendet die ganze Gruppe samt Enkel und gibt die Sperre frei", async () => {
     const dir = lockDir();
     const h = holder(dir, "sleep 30 & wait");
-    await until(() => existsSync(holderFile(dir)));
+    await until(() => isHeld(dir));
     const pgid = pgidOf(dir);
     expect(alive(pgid)).toBe(true);
     h.kill("SIGTERM");
@@ -131,7 +133,7 @@ describe("heavy.ts", () => {
     const dir = lockDir();
     // ohne Wächter, damit nur flock -o die Sperre freigeben kann
     const h = holder(dir, "sleep 30 & wait", { ZP_NO_WATCHDOG: "1" });
-    await until(() => existsSync(holderFile(dir)));
+    await until(() => isHeld(dir));
     const pgid = pgidOf(dir);
     h.kill("SIGKILL"); // heavy.ts kann nicht mehr aufräumen
     process.kill(pgid, "SIGKILL"); // der Gruppenleiter ist flock
@@ -143,7 +145,7 @@ describe("heavy.ts", () => {
   it("SIGKILL nur an heavy.ts (Bash-Tool bricht ab): der Wächter räumt die Gruppe ab, die Sperre wird frei (M2)", async () => {
     const dir = lockDir();
     const h = holder(dir, "sleep 30 & wait");
-    await until(() => existsSync(holderFile(dir)));
+    await until(() => isHeld(dir));
     const pgid = pgidOf(dir);
     await until(() => existsSync(watchdogFile(dir, pgid)));
     const watchdog = watchdogPid(dir, pgid);
@@ -157,7 +159,7 @@ describe("heavy.ts", () => {
   it("nach normalem Ende beendet sich der Wächter selbst (Review ef36c19, m4)", async () => {
     const dir = lockDir();
     const h = holder(dir, "sleep 0.2");
-    await until(() => existsSync(holderFile(dir)));
+    await until(() => isHeld(dir));
     const pgid = pgidOf(dir);
     await until(() => existsSync(watchdogFile(dir, pgid)));
     const watchdog = watchdogPid(dir, pgid);
@@ -179,7 +181,7 @@ describe("heavy.ts", () => {
   it("ignoriert die Gruppe SIGINT und SIGTERM: nach der Frist SIGKILL, danach ist die Gruppe leer (M2)", async () => {
     const dir = lockDir();
     const h = holder(dir, 'trap "" INT TERM; sleep 30');
-    await until(() => existsSync(holderFile(dir)));
+    await until(() => isHeld(dir));
     const pgid = pgidOf(dir);
     const exited = new Promise<number>((resolve) => h.on("exit", () => resolve(Date.now())));
     h.kill("SIGTERM");
@@ -205,7 +207,7 @@ describe("heavy.ts", () => {
   it("die Meldung bei belegter Sperre nennt, wie man einen hängenden Halter beendet (m1)", async () => {
     const dir = lockDir();
     holder(dir, "sleep 3");
-    await until(() => existsSync(holderFile(dir)));
+    await until(() => isHeld(dir));
     expect(tryLock(dir).stderr).toContain(`kill -- -${pgidOf(dir)}`);
   });
 });
