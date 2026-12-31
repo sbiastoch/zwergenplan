@@ -55,11 +55,24 @@ describe("Klärfälle im Zustand (Plan 0050, E5)", () => {
     expect(withoutExpired(s, "2026-07-03").klaerfaelle).toEqual([]);
     const counted = addKlaerfall(s, find, "leer", "kandidat", "2026-02-01");
     expect(withoutExpired(counted, "2026-07-03").klaerfaelle).toHaveLength(1);
+    const forgotten = addKlaerfall(counted, find, "Zeit", "lauf", "2026-08-01");
+    expect(withoutExpired(forgotten, "2026-08-03").klaerfaelle).toEqual([]);
+  });
+
+  it("wer beim Lesen vorankommt, verfällt nicht", () => {
+    const read = (besucht: string) => ({ offen: [{ url: `${find.url}/a`, score: 1 }], besucht });
+    let s = addKlaerfall(start, find, "nein", "lauf", "2026-01-01", read("0123abcd"));
+    s = addKlaerfall(s, find, "nein", "lauf", "2026-05-01", read("0123abcd4567abcd"));
+    expect(withoutExpired(s, "2026-08-01").klaerfaelle).toHaveLength(1);
+    s = addKlaerfall(s, find, "nein", "lauf", "2026-10-01", read("0123abcd4567abcd"));
+    expect(withoutExpired(s, "2026-12-01").klaerfaelle).toEqual([]);
   });
 
   it("höchstens 20 alte Klärfälle kommen vor den neuen Funden", () => {
     const old = Array.from({ length: 22 }, (_, i) => ({ ...find, name: `alt${i}`, quelle: "klaerfall" }));
-    const names = checkOrder([...old, { ...find, name: "neu" }]).map((f) => f.name);
+    const { order, early } = checkOrder([...old, { ...find, name: "neu" }]);
+    const names = order.map((f) => f.name);
+    expect(early.map((f) => f.name)).toEqual(names.slice(0, 20));
     expect(names.indexOf("neu")).toBe(20);
     expect(names).toHaveLength(23);
   });

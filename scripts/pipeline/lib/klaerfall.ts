@@ -46,6 +46,8 @@ export function addKlaerfall(
     );
   const gezaehlt = counts ? today : last;
   const progress = erkundung ?? before?.erkundung;
+  const hasRead = erkundung !== undefined && erkundung.besucht !== (before?.erkundung?.besucht ?? "");
+  const gelesen = hasRead ? today : before?.gelesen;
   const next = {
     url: before?.url ?? find.url,
     name: find.name,
@@ -56,6 +58,7 @@ export function addKlaerfall(
     anzahl,
     ...(gezaehlt ? { gezaehlt } : {}),
     ...(progress ? { erkundung: progress } : {}),
+    ...(gelesen ? { gelesen } : {}),
   };
   return {
     ...state,
@@ -67,11 +70,19 @@ export function endKlaerfall(state: DiscoverState, url: string): DiscoverState {
   return { ...state, klaerfaelle: state.klaerfaelle.filter((k) => !sameUrl(k.url, url)) };
 }
 
-/** Wer nur auf Platz oder Zeit wartet, verfällt nach einem halben Jahr: Die Suche findet ihn wieder */
-export const withoutExpired = (state: DiscoverState, today: string): DiscoverState => ({
-  ...state,
-  klaerfaelle: state.klaerfaelle.filter((k) => k.anzahl > 0 || k.seit > addDays(today, -LONG_POSTPONE_DAYS)),
-});
+/**
+ * Wer nur auf Zeit wartet, verfällt nach einem halben Jahr: Die Suche findet ihn wieder. Es zählt ab dem letzten Tag, an
+ * dem seine Website weitergelesen wurde oder `anzahl` stieg
+ */
+export const withoutExpired = (state: DiscoverState, today: string): DiscoverState => {
+  const oldest = addDays(today, -LONG_POSTPONE_DAYS);
+  return {
+    ...state,
+    klaerfaelle: state.klaerfaelle.filter((k) =>
+      [k.seit, k.gezaehlt, k.gelesen].some((d) => d !== undefined && d > oldest),
+    ),
+  };
+};
 
 /** Offene Klärfälle als Kandidaten (E2, Quelle `klaerfall`), der am längsten nicht geprüfte zuerst */
 export function klaerfallFinds(state: DiscoverState, today: string): Find[] {
@@ -84,8 +95,12 @@ export function klaerfallFinds(state: DiscoverState, today: string): Find[] {
 const isOld = (f: Find) => f.quelle === "klaerfall";
 const MAX_OLD_FIRST = 20;
 
-/** Reihenfolge der Prüfung: höchstens `MAX_OLD_FIRST` alte Klärfälle vor den neuen Funden, damit sie diese nicht verdrängen */
-export function checkOrder(finds: readonly Find[]): Find[] {
+/**
+ * Reihenfolge der Prüfung: höchstens `MAX_OLD_FIRST` alte Klärfälle (`early`) vor den neuen Funden, damit sie diese nicht
+ * verdrängen
+ */
+export function checkOrder(finds: readonly Find[]): { order: Find[]; early: Find[] } {
   const old = finds.filter(isOld);
-  return [...old.slice(0, MAX_OLD_FIRST), ...finds.filter((f) => !isOld(f)), ...old.slice(MAX_OLD_FIRST)];
+  const early = old.slice(0, MAX_OLD_FIRST);
+  return { early, order: [...early, ...finds.filter((f) => !isOld(f)), ...old.slice(MAX_OLD_FIRST)] };
 }

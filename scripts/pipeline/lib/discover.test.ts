@@ -1106,8 +1106,10 @@ describe("Entdecken-Eval: ausgeblendete Anbieter (Plan 0032, E9)", () => {
       const md = renderDiscoverReport(base);
       expect(md).toMatch(/\| Ertragsbeweis \| 3 \| 0 \| 3 \|/);
       expect(md).toMatch(/Falsch aufgenommen: 2 \(1 doppelt, 1 nach Urteil\), 1 unbeurteilt/);
-      expect(md).toMatch(/Lauf gültig: nein \(Kandidaten nicht bewertet\)/);
+      expect(md).toMatch(/Lauf gültig: nein \(Region unvollständig\)/);
       expect(renderDiscoverReport({ ...base, regions: [report({ unassessed: [] })] })).toMatch(/Lauf gültig: ja/);
+      const cut = report({ unassessed: [], incomplete: true });
+      expect(renderDiscoverReport({ ...base, regions: [cut] })).toMatch(/Lauf gültig: nein/);
       expect(md).toMatch(/\| 2026-10-11 \| Suche\/Bewerten opus\/high, Beweis opus\/high \| nein \| 4 \(0\/4\) \|/);
       expect(renderDiscoverReport({ ...base, brake: "tokens" })).toMatch(/Lauf gültig: nein \(Bremse tokens/);
     });

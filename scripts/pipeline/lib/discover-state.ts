@@ -53,6 +53,8 @@ const Klaerfall = z.strictObject({
   gezaehlt: IsoDate.optional(),
   aussetzenBis: IsoDate.optional(),
   erkundung: Fortschritt.optional(),
+  /** Tag, an dem `erkundung` zuletzt weiterkam */
+  gelesen: IsoDate.optional(),
 });
 
 /** Ergebnis des Ertragsbeweises einer Kandidatenseite (Plan 0049, E2) */

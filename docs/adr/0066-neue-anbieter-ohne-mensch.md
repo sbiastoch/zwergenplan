@@ -23,7 +23,7 @@ Das Entdecken lief nur von Hand und meist trocken, weil einzelne neue Anbieter f
 
 ## Messung
 
-Steht aus (Plan 0098, D5).
+Steht aus (Plan 0098, D5). Bis dahin fehlt der Zeitplan in `discover.yml`, und das Entdecken startet nur von Hand.
 
 ## Alternativen
 

@@ -390,7 +390,7 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
     known: knownPlaces(catalog),
     orte: Object.fromEntries(allStates.map((st) => [st.region, st.orte])),
     signal: controller.signal,
-    mayRequest: () => elapsedMin() < o.budgetMin,
+    mayRequest: () => elapsedMin() < Math.min(regionEnd, o.budgetMin),
   });
   const freeDays = await o.deps.freeDays(addMonths(o.today, -12), addMonths(o.today, 24));
   const horizon = { from: o.today, to: addMonths(o.today, HORIZON_MONTHS) };
@@ -485,12 +485,12 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
       const { dublette, days = dublette && LONG_POSTPONE_DAYS } = why;
       // Vielleicht fehlte gerade die Seite mit den Kursen; eine Dublette bleibt eine
       const rest = unread.get(find);
-      if (halfSeen.has(find) && !dublette)
-        return klaer(find, `${grund} (Modell sah nur einen Teil)`, "kandidat", stufe, orte);
       if (rest && !dublette) {
         const missing = `${rest.offen.length} gefundene Adressen noch nicht gelesen`;
         return klaer(find, `${grund} (${missing})`, "lauf", stufe, orte, rest);
       }
+      if (halfSeen.has(find) && !dublette)
+        return klaer(find, `${grund} (Modell sah nur einen Teil)`, "kandidat", stufe, orte);
       report.rejected.push({ find, grund, stufe, ...(dublette ? { dublette } : {}), ...(orte ? { orte } : {}) });
       log(`  ✗ ${find.name} (${find.url}): ${grund}`);
       state = endKlaerfall(postpone(state, find, grund, o.today, days), find.url);
@@ -498,10 +498,11 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
     /** Klärfall (Plan 0050, E5): ohne Wiedervorlage; im Trockenlauf nur im Bericht */
     let isCut = false;
     /**
-     * Die Zeit reichte nicht. Beim ersten Mal liegt das am Lauf. Ein offener Klärfall war früh dran und hatte die Zeit der
-     * Region: Dann ist seine Website zu langsam, und er darf die Region nicht jeden Monat offen halten
+     * Die Zeit reichte nicht. Das liegt am Lauf, außer bei einem offenen Klärfall, der früh dran war und die Zeit der
+     * Region hatte: Dann ist seine Website zu langsam, und er darf die Region nicht jeden Monat offen halten
      */
-    const timeCause = (find: Find): KlaerfallArt => (find.quelle === "klaerfall" ? "kandidat" : "lauf");
+    const early = new Set<Find>();
+    const timeCause = (find: Find): KlaerfallArt => (early.has(find) ? "kandidat" : "lauf");
     const klaer = (
       find: Find,
       grund: string,
@@ -661,9 +662,23 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
       return true;
     };
 
-    /** gerade erkundet oder beurteilt; wer dazwischen auf einen Platz wartet, hält niemanden auf */
+    /** gerade erkundet oder beurteilt; wer auf einen Platz, den Geocoder oder die Aufnahme wartet, hält niemanden auf */
     const atWork = new Set<Find>();
-    const waiting = checkOrder(keep);
+    const leaveWork = (find: Find) => {
+      if (!halted()) atWork.delete(find);
+    };
+    const enterWork = (find: Find) => {
+      if (!halted()) atWork.add(find);
+    };
+    const { order: waiting, early: first } = checkOrder(keep);
+    for (const f of first) early.add(f);
+    /** Der Host einer Terminseite nimmt in diesem Lauf keine Anfrage mehr an (ADR 0063, Punkt 4) */
+    const endedHostOf = (entry: Anbieter): string | undefined =>
+      entry.programme.flatMap((g) => {
+        const host = g.use === "termine" ? hostOf(g.url) : undefined;
+        const why = host === undefined ? undefined : endedHosts.get(host);
+        return why === undefined ? [] : [`${host}: ${why}`];
+      })[0];
     /** nächster Kandidat aus `waiting`; was dahinter liegt, wartet noch auf seine Erkundung */
     let next = 0;
     const check = async (find: Find): Promise<void> => {
@@ -706,7 +721,9 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
       const found = findPages(crawl, scope, o.today);
       if (!found.ok) {
         // nur 404/410 sagen etwas über den Kandidaten; Netz, 5xx, Bot-Schutz und leere Seiten sind technisch (E5)
-        if (found.isOpen) klaer(find, found.grund, timeCause(find), "vorfilter");
+        // Wehrt sich der Host, vielleicht schon bei einem anderen Kandidaten, liegt es nicht an diesem
+        const isTimeUp = crawl.ended.length === 0 || isTooLate(found.grund);
+        if (found.isOpen) klaer(find, found.grund, isTimeUp ? timeCause(find) : "lauf", "vorfilter");
         else if (GONE.test(found.grund)) reject(find, found.grund, "vorfilter");
         else klaer(find, found.grund, "kandidat", "vorfilter");
         return;
@@ -725,14 +742,14 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
       }
       // Vielleicht fehlt gerade die Seite mit den Kursen: Der nächste Lauf liest von hier an weiter
       if (count > 0) unread.set(find, { offen: crawl.open, besucht: visitedAfter(before, crawl.visited) });
-      if (!halted()) atWork.delete(find);
+      leaveWork(find);
       await judging(() => judge(find, pages));
     };
 
     /** 4.–9. für einen erkundeten Kandidaten */
     const judge = async (find: Find, pages: readonly FindPage[]): Promise<void> => {
       if (halted() || known(find)) return;
-      atWork.add(find);
+      enterWork(find);
       const allowedUrls = allowedUrlsOfPages(find, pages);
       // Text je Seite für die Prüfung der Städte auf den Terminseiten (K4)
       const pageTexts = new Map(pages.map((p) => [normalizeUrl(p.url) ?? p.url, p.text] as const));
@@ -760,7 +777,9 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
       // kostet nur den Ort (Plan 0050, E5)
       const geos: Array<GeoResult | null> = [];
       let outage: string | undefined;
+      leaveWork(find);
       for (const v of assessed.entry.venues) {
+        if (halted()) return;
         if (geocoderBlocked) {
           outage = "Geocoder gesperrt";
           break;
@@ -777,6 +796,8 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
         klaer(find, outage, "lauf", "aufnehmen");
         return;
       }
+
+      enterWork(find);
 
       // 6. seriell: Eintrag mit reservierten IDs (E4.3) gegen den laufenden Katalog
       const built = await serial(async () => {
@@ -807,6 +828,8 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
 
         // 7. Ertragsbeweis je Seite (E4.4) über refreshProvider (genau ein Extraktionsweg, E1), eigenes Verzeichnis
         if (halted()) return;
+        const ended = endedHostOf(entry);
+        if (ended) return klaer(find, `Beweis ohne Abruf: ${ended}`, "lauf", "orte", orte);
         reached.set(find, "im Ertragsbeweis");
         const dir = join(proofRaw, entry.id);
         let round: "runde-1" | "runde-2" = "runde-1";
@@ -842,6 +865,8 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
           entry = second.entry;
           notes.push(...second.notes, "zweite Runde: Seiten nach Rückmeldung neu gewählt");
           if (halted()) return;
+          const ended = endedHostOf(entry);
+          if (ended) return klaer(find, `Beweis ohne Abruf: ${ended}`, "lauf", "orte", orte);
           round = "runde-2";
           proof = await proveEntry(entry, proofCtx(join(dir, round)));
           calls.push(...proof.calls);
@@ -935,8 +960,10 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
         // 9. seriell aufnehmen: Anbieter-Richter gegen den laufenden Katalog (D2), dann Katalog, Rohdaten und im Modus
         // live der Commit (G1, G2, G4). Vorher erneut der Vorfilter, parallel Geprüfte können inzwischen drin sein
         reached.set(find, "vor der Aufnahme");
+        leaveWork(find);
         await serial(async () => {
           if (fatal || halted()) return;
+          enterWork(find);
           if (known(find)) return;
           entry = first.entry;
           const duplicate = (id: string, why: string) =>

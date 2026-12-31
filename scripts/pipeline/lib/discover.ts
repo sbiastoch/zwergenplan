@@ -985,7 +985,7 @@ function validity(r: DiscoverReport): string {
     ...(r.abort ? [`Abbruch ${r.abort}`] : []),
     ...(r.brake ? [`Bremse ${r.brake}`] : []),
     ...(r.budgetHit ? ["Zeitbudget"] : []),
-    ...(!r.budgetHit && r.regions.some((x) => x.unassessed?.length) ? ["Kandidaten nicht bewertet"] : []),
+    ...(!r.budgetHit && r.regions.some((x) => x.incomplete || x.unassessed?.length) ? ["Region unvollständig"] : []),
   ];
   return why.length === 0 ? "ja" : `nein (${why.join(", ")})`;
 }

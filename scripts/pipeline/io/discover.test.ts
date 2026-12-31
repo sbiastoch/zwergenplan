@@ -1131,7 +1131,7 @@ describe("Härte: Orte und Klärfälle (Plan 0050, E5)", () => {
     const partly: DiscoverDeps["crawlFetch"] = (scope, o) => {
       const first = crawlVia(async (url) => page(url, HOME))(scope, o);
       return async (url) =>
-        url === KURSE ? { ok: false, url, reason, cost: 0, ohneAbruf: true, endsHost: true } : first(url);
+        url === KURSE ? { ok: false, url, reason, cost: 0, ohneAbruf: true, endsHost: true, isLate: true } : first(url);
     };
     const rejecting = { ...one(), assess: { [SITE]: { entscheidung: "verwerfen", grund: "kein Programm" } } };
     const slow = { ...live, deps: { ...deps(rejecting), crawlFetch: partly } };
@@ -2136,7 +2136,7 @@ describe("Tiefe: Seitenfinder, Ertrag je Seite, zweite Runde, Parallelität (Pla
       const f: Fakes = { search: kandidaten({ name: "Zwerge A", url: a }, { name: "Mäuse B", url: b }) };
       const d = tempData();
       const asked: string[] = [];
-      await run(d, f, {
+      const o: Partial<Parameters<typeof runDiscover>[0]> = {
         dryRun: false,
         deps: {
           ...deps(f),
@@ -2154,7 +2154,10 @@ describe("Tiefe: Seitenfinder, Ertrag je Seite, zweite Runde, Parallelität (Pla
               };
             },
         },
-      });
+      };
+      await run(d, f, o);
+      // auch als offene Klärfälle, einen Monat später
+      await run(d, { search: {} }, { ...o, today: "2026-11-02" });
       const { klaerfaelle, zurueckgestellt } = stateOf(d);
       expect(zurueckgestellt).toEqual([]);
       expect(klaerfaelle.map((k) => [k.url, k.anzahl]).toSorted()).toEqual([
@@ -2163,6 +2166,119 @@ describe("Tiefe: Seitenfinder, Ertrag je Seite, zweite Runde, Parallelität (Pla
       ]);
       for (const k of klaerfaelle) expect(k.grund).toContain("HTTP 429");
       expect(asked.length).toBeGreaterThan(0);
+    });
+
+    it("endet der Host erst bei den Nebenseiten, fragt ihn auch der Ertragsbeweis nicht mehr", async () => {
+      const d = tempData();
+      const f: Fakes = {
+        search: kandidaten({ name: "Krabbelzwerge", url: SITE }),
+        assess: { [SITE]: assessOk("Krabbelzwerge") },
+      };
+      let proofs = 0;
+      await run(d, f, {
+        dryRun: false,
+        deps: {
+          ...deps(f),
+          crawlFetch: (scope, o) => {
+            const first = crawlVia(async (url) => page(url, linking(`${SITE}kurse`)))(scope, o);
+            return async (url) =>
+              url === SITE ? first(url) : { ok: false, url, reason: "HTTP 429", endsHost: true, cost: 1 };
+          },
+          fetchInputs: async (...args) => {
+            proofs++;
+            return fakeFetchInputs(args[0], args[1]);
+          },
+        },
+      });
+      expect(proofs).toBe(0);
+      expect(stateOf(d).klaerfaelle).toMatchObject([{ anzahl: 0, grund: expect.stringContaining("HTTP 429") }]);
+    });
+
+    it("viele Orte beim Geocoder nehmen der nächsten Region keine Zeit und zählen nicht gegen den Kandidaten", async () => {
+      const w = watch();
+      const d = tempData();
+      const a = assessOk("Krabbelzwerge");
+      const venues = Array.from({ length: 30 }, (_, i) => ({ name: `Haus ${i}`, address: `Weg ${i}, Nürnberg` }));
+      const f: Fakes = {
+        search: kandidaten({ name: "Krabbelzwerge", url: SITE }),
+        assess: { [SITE]: { ...a, eintrag: { ...a.eintrag, venues } } },
+        geocode: async () => {
+          w.pass(10);
+          return null;
+        },
+      };
+      await run(d, f, { clock: w.clock, dryRun: false, regions: ["nuernberg", "fuerth"] });
+      // 45 der 90 Minuten für die erste Region, dazu höchstens die laufende Anfrage; die zweite ebenso
+      expect(w.clock() / 60_000).toBeLessThanOrEqual(110);
+      expect(stateOf(d).klaerfaelle[0]).toMatchObject({ anzahl: 0, grund: "Lauf nach dem Bewerten beendet" });
+      expect(stateOf(d).entdeckt).toBeUndefined();
+    });
+
+    it("der Geocoder fragt nur bis zum Ende der Region, nicht bis zum Ende des Laufs", async () => {
+      const w = watch();
+      const d = tempData();
+      const f: Fakes = {
+        search: kandidaten({ name: "Krabbelzwerge", url: SITE }),
+        assess: { [SITE]: assessOk("Krabbelzwerge") },
+      };
+      const allowed: Array<boolean | undefined> = [];
+      await run(d, f, {
+        clock: w.clock,
+        dryRun: false,
+        regions: ["nuernberg", "fuerth"],
+        deps: {
+          ...deps(f),
+          geocoder: (init) => {
+            const fake = fakeGeocoder(undefined)(init);
+            return {
+              ...fake,
+              geocode: async (...args) => {
+                allowed.push(init.mayRequest?.());
+                // 50 von 90 Minuten: Der Anteil der ersten Region (45) ist um, der Lauf nicht
+                if (allowed.length === 1) w.pass(50);
+                allowed.push(init.mayRequest?.());
+                return fake.geocode(...args);
+              },
+            };
+          },
+        },
+      });
+      expect(allowed.slice(0, 2)).toEqual([true, false]);
+    });
+
+    it("ein Klärfall hinter den ersten 20 trägt keine Schuld, wenn die Zeit in seiner Prüfung endet", async () => {
+      const w = watch();
+      const d = tempData();
+      const urlOf = (i: number) => `https://alt${i}.example.net/`;
+      const last = urlOf(20);
+      let state = emptyState("nuernberg");
+      for (let i = 0; i <= 20; i++) {
+        const old: Find = { name: `Alt ${i}`, url: urlOf(i), warum: "0–3", quelle: "suche:x" };
+        state = addKlaerfall(state, old, "Zeit", "lauf", i === 20 ? "2026-09-06" : "2026-09-05");
+      }
+      mkdirSync(join(d.dataDir, "discover"), { recursive: true });
+      writeFileSync(join(d.dataDir, "discover", "nuernberg.json"), JSON.stringify(state));
+      const no = { entscheidung: "verwerfen", grund: "kein Programm" };
+      const all = Array.from({ length: 20 }, (_, i) => [urlOf(i), no] as const);
+      const f: Fakes = { search: {}, assess: { ...Object.fromEntries(all), [last]: assessOk("Alt 20") } };
+      const base = deps(f);
+      const assessed: string[] = [];
+      await run(d, f, {
+        clock: w.clock,
+        dryRun: false,
+        concurrency: 1,
+        deps: {
+          ...base,
+          assess: async (find, ...rest) => {
+            assessed.push(find.url);
+            if (find.url === last) w.pass(100);
+            return base.assess(find, ...rest);
+          },
+        },
+      });
+      expect(assessed.at(-1)).toBe(last);
+      expect(stateOf(d).klaerfaelle.find((k) => k.url === last)).toMatchObject({ anzahl: 0 });
+      expect(stateOf(d).entdeckt).toBeUndefined();
     });
 
     it("ein beendeter Host bekommt auch vom nächsten Kandidaten keine Anfrage mehr", async () => {
