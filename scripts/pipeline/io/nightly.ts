@@ -31,6 +31,7 @@ import {
 import { type DetailPages, isUnseen, withDetails } from "../lib/details.ts";
 import type { CallRecord, ExtractKeyParts, Extractor } from "../lib/extract.ts";
 import { renderFetchMarkdown, runLimited, unitTexts } from "../lib/fetch.ts";
+import { type Gaps, gapsOf } from "../lib/gaps.ts";
 import { rereadUnits } from "../lib/id-gate.ts";
 import type { Judge } from "../lib/judge.ts";
 import { sessionJumps } from "../lib/jumps.ts";
@@ -381,7 +382,7 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
       for (const unit of list) units[id] = { ...units[id], [unit]: "gehalten" };
     if (gate.entries.length > 0) idGate = gate.entries;
   }
-  const { removed, build } = await buildFromRaw({
+  const { removed, build, gaps } = await buildFromRaw({
     dataDir: o.dataDir,
     network,
     all,
@@ -412,6 +413,7 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
     removed,
     adapters: fetched.adapters,
     build,
+    ...(gaps ? { gaps: { now: gaps, ...(previous ? { before: gapsOf(previous) } : {}) } } : {}),
     ...(admissions ? { admissions } : {}),
     ...(idGate ? { idGate } : {}),
     ...(rawPages ? { rawPages } : {}),
@@ -451,7 +453,7 @@ async function buildFromRaw(o: {
   /** Trockenlauf: Zustand dieses Laufs aus `overlayDir` überlagert data/raw, offers.json nach `target` */
   dryRun?: { overlayDir: string; target: string };
   freeDays?: FreeDaysLoader;
-}): Promise<{ removed: string[]; build: NightlyReport["build"] }> {
+}): Promise<{ removed: string[]; build: NightlyReport["build"]; gaps?: Gaps }> {
   const rawDir = join(o.dataDir, "raw");
   // Zustand von Anbietern, die nicht mehr im Katalog stehen (Rücknahme per Revert, E7), räumt der Lauf weg;
   // sonst bliebe data:validate rot (Arch-Review S2, M1). Im Trockenlauf nur gemeldet. Verglichen wird mit dem ganzen
@@ -495,6 +497,7 @@ async function buildFromRaw(o: {
   }
   return {
     removed,
+    ...(file ? { gaps: gapsOf(file) } : {}),
     build: {
       offers: report.offers,
       sessions: report.sessions,

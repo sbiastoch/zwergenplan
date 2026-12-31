@@ -15,7 +15,7 @@ import { type JoinedEvent, UnitState } from "./raw.ts";
 import { listedOffers } from "./running-courses.ts";
 import { similarTitle } from "./similar.ts";
 import { isUnclearId } from "./unclear-places.ts";
-import { asRead } from "./wording.ts";
+import { amounts, asRead } from "./wording.ts";
 
 /**
  * Art eines Falls (E9): Abrufart, Sammelkalender-Kandidaten, große Eingabe, keine Termine. `folgelesung` (Plan 0071):
@@ -79,6 +79,9 @@ export const EvalOffer = z.strictObject({
   category: CategoryField,
   topics: OfferFields.shape.topics,
   availability: z.strictObject({ status: OfferFields.shape.availability.shape.status }),
+  /** Preis und Alter, wie die Eingabe sie nennt; fehlen sie, nennt sie keine (Plan 0100, M5) */
+  price: OfferFields.shape.price,
+  age: OfferFields.shape.age,
   starts: z.array(Instant).min(1),
   /** davon die mit Hinweis: Die Seite sagt nicht, ob sie in den Ferien stattfinden (Plan 0072) */
   maybeOff: z.array(Instant).optional(),
@@ -135,6 +138,8 @@ export function toEvalOffers(offers: readonly Offer[], window: Window): EvalOffe
           category: o.category,
           topics: o.topics,
           availability: { status: o.availability.status },
+          ...(o.price === undefined ? {} : { price: o.price }),
+          ...(o.age === undefined ? {} : { age: o.age }),
           starts: sessions.map((s) => s.start),
           ...(maybeOff.length > 0 ? { maybeOff } : {}),
         },
@@ -179,7 +184,10 @@ export function predictOffers(p: {
 }
 
 const FIELDS = ["format", "availability.status", "cost", "registration", "topics", "category"] as const;
-type Field = (typeof FIELDS)[number];
+/** Gemeldet neben den Spalten, damit ältere Zeilen in results.md ihre Spaltenzahl behalten (Plan 0100, M5) */
+const DESCRIPTIONS = ["price", "age"] as const;
+const ALL_FIELDS = [...FIELDS, ...DESCRIPTIONS] as const;
+type Field = (typeof ALL_FIELDS)[number];
 
 interface Count {
   expected: number;
@@ -224,6 +232,8 @@ const emptyFields = (): Record<Field, Hits> => ({
   registration: { hits: 0, total: 0 },
   topics: { hits: 0, total: 0 },
   category: { hits: 0, total: 0 },
+  price: { hits: 0, total: 0 },
+  age: { hits: 0, total: 0 },
 });
 const hasHint = ({ maybeOff = [] }: EvalOffer, start: string) =>
   maybeOff.some((s) => Date.parse(s) === Date.parse(start));
@@ -240,6 +250,10 @@ const fieldHit: Record<Field, (a: EvalOffer, b: EvalOffer) => boolean> = {
   registration: (a, b) => a.registration === b.registration,
   topics: (a, b) => sameTopics(a.topics, b.topics),
   category: (a, b) => a.category === b.category,
+  // Schreibweise zählt nicht: „130,- €“ und „130,00 EUR“ sind derselbe Preis
+  // „wird von der Krankenkasse bezahlt“ nennt keinen Betrag, ist aber eine Angabe
+  price: (a, b) => !a.price === !b.price && amounts(a.price).join() === amounts(b.price).join(),
+  age: (a, b) => a.age?.minMonths === b.age?.minMonths && a.age?.maxMonths === b.age?.maxMonths,
 };
 
 /**
@@ -298,7 +312,7 @@ export function scoreCase(
     const e = expected[ei];
     const p = predicted[pi];
     if (!e || !p) continue;
-    for (const f of FIELDS) {
+    for (const f of ALL_FIELDS) {
       fields[f].total++;
       if (fieldHit[f](e, p)) fields[f].hits++;
     }
@@ -359,7 +373,7 @@ export function summarize(results: readonly CaseResult[]): Summary {
   const offers = results.reduce((s, r) => add(s, r.score.offers), zero);
   const fields = emptyFields();
   for (const r of results)
-    for (const f of FIELDS) {
+    for (const f of ALL_FIELDS) {
       fields[f].hits += r.score.fields[f].hits;
       fields[f].total += r.score.fields[f].total;
     }
@@ -397,7 +411,7 @@ export function promptHash(parts: { prompt: string; schema: string }): string {
 }
 
 export const RESULTS_HEADER = [
-  "| Datum | Modell | Prompt-Hash | Fälle gültig | Aufrufe gültig | Termine R | Termine P | Angebote R | Angebote P | format | Platzstand | cost | registration | topics | category | Kat. ohne Thema | Kosten (USD, Schätzung) | Dauer | je Fall (Termine R/P in %, FP = falsch positive Termine, fehlverortet = Angebote an fremdem Ort), zuletzt alle Termine mit Hinweis |",
+  "| Datum | Modell | Prompt-Hash | Fälle gültig | Aufrufe gültig | Termine R | Termine P | Angebote R | Angebote P | format | Platzstand | cost | registration | topics | category | Kat. ohne Thema | Kosten (USD, Schätzung) | Dauer | je Fall (Termine R/P in %, FP = falsch positive Termine, fehlverortet = Angebote an fremdem Ort), dahinter alle Termine mit Hinweis, zuletzt Treffer bei Preis und Alter |",
   "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
 ].join("\n");
 
@@ -442,7 +456,7 @@ export function resultsRow(
     `$${s.costUsd.toFixed(2)}`,
     `${Math.round(s.durationMs / 1000)} s`,
     // ohne eigene Spalte wie `fehlverortet`
-    `${results.map(perCase).join("; ")}${hintPart(s.hints)}`,
+    `${results.map(perCase).join("; ")}${hintPart(s.hints)}; Preis ${hitPct(s.fields.price)}, Alter ${hitPct(s.fields.age)}`,
   ];
   return `| ${cells.join(" | ")} |`;
 }

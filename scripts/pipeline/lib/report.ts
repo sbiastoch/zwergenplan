@@ -8,6 +8,7 @@ import { NETWORK_IDS } from "../../../src/domain/regions.ts";
 import { berlinIsoDate, formatGermanDate } from "../../../src/domain/time.ts";
 import { type CostSummary, summarizeCosts } from "./cost.ts";
 import { CALL_STEPS, type CallRecord } from "./extract.ts";
+import { Gaps, gapsSection } from "./gaps.ts";
 import { ADMISSION_KINDS, CATEGORY_CONFLICT, type ProviderRaw, providerStatus, rawEvents } from "./raw.ts";
 import type { ProviderResult } from "./refresh.ts";
 
@@ -161,6 +162,8 @@ export const NightlyReport = z.object({
   }),
   /** Vorstand `data/offers.json` vor dem Lauf; fehlt ohne Vorstand */
   previous: z.object({ offers: z.number(), sessions: z.number() }).optional(),
+  /** fehlende Angaben nach dem Lauf und im Vorstand (Plan 0100, M2); fehlt ohne Build und in älteren Berichten */
+  gaps: z.object({ now: Gaps, before: Gaps.optional() }).optional(),
   /** ID-Gate (ADR 0041); fehlt, wenn keine Einheit eine ID verloren hätte */
   idGate: z.array(IdGateEntry).optional(),
   /** Urteile der Nacht; fehlt, wenn nichts fällig war */
@@ -458,6 +461,7 @@ export function renderStatus(s: StatusInput): string {
     `| Angebote | ${prev ? de(prev.offers) : "–"} | ${de(r.build.offers)} | ${prev ? signed(r.build.offers - prev.offers) : "–"} |`,
     `| Termine | ${prev ? de(prev.sessions) : "–"} | ${de(r.build.sessions)} | ${prev ? signed(r.build.sessions - prev.sessions) : "–"} |`,
   );
+  if (r.gaps) out.push("", ...gapsSection(r.gaps.now, r.gaps.before));
   const transition = categoryLines(r, s.raws);
   if (transition.length > 0) out.push("", ...transition.map((l) => `- ${l}`));
   if (r.build.errors.length > 0) out.push("", "**Build-Fehler:**", ...r.build.errors.map((e) => `- ${e}`));

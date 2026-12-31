@@ -2,7 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import { type TempRepo, tempRepo } from "../../lib/temp-repo.ts";
-import { nightCommits, readNights } from "./history.ts";
+import { nightCommits, offersAt, readNights } from "./history.ts";
 
 const repos: TempRepo[] = [];
 afterAll(() => {
@@ -82,6 +82,12 @@ describe("nightCommits (Plan 0066, E5)", () => {
     shallow.git("checkout", "-q", "FETCH_HEAD");
     expect(() => nightCommits({ since: "2026-10-01", cwd: shallow.dir })).toThrow(/flacher Klon/);
   });
+});
+
+it("offersAt: der Bestand eines Netzes in einem Commit (Plan 0100, M3)", () => {
+  expect(offersAt(first, "vgn", history.dir).generatedAt).toBe("2026-10-05T03:00:00+02:00");
+  expect(offersAt("HEAD", "vgn", history.dir).generatedAt).toBe("2026-10-07T00:30:00+02:00");
+  expect(() => offersAt(first, "vrr", history.dir)).toThrow("data/netze/vrr/offers.json");
 });
 
 describe("readNights (Plan 0066, E5)", () => {

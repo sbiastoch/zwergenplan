@@ -87,6 +87,13 @@ function checked<T>(schema: z.ZodType<T>, value: unknown, where: string): T {
   throw new Error(`${where} passt nicht zum Schema: ${issue?.path.join(".") || "ganze Datei"}: ${issue?.message}`);
 }
 
+/** Der Bestand eines Netzes in einem Commit, für den Verlauf der Lücken (Plan 0100, M3) */
+export function offersAt(commit: string, network: NetworkId, cwd: string = ROOT): OffersFile {
+  const path = `data/${dataPath(network, "offers.json")}`;
+  const text = git(cwd, ["show", `${commit}:${path}`]).toString("utf8");
+  return checked(OffersFile, JSON.parse(text), `${path} in ${commit}`);
+}
+
 /** Stände der Commits, einer nach dem anderen gelesen: Es liegt nie mehr als eine Nacht im Speicher */
 export function* readNights(
   commits: readonly NightCommit[],

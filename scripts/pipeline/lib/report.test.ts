@@ -234,6 +234,19 @@ describe("renderStatus (E10)", () => {
     expect(md).toContain("- 1 Einbruch zurückgehalten");
   });
 
+  it("Lücken: ein eigener Abschnitt, ohne Einfluss auf die Ampel; ältere Berichte haben keinen (Plan 0100, M2)", () => {
+    const count = (missing: number) => ({ missing, of: 330 });
+    const infos = { price: count(20), age: count(30), places: count(40), location: count(2) };
+    const now = { infos, providers: { a: { price: 20 } } };
+    const withGaps = report({ gaps: { now, before: { ...now, infos: { ...infos, price: count(25) } } } });
+    const verdict = assessRun(withGaps, { live });
+    expect(verdict.light).toBe("gruen");
+    const text = renderStatus({ report: withGaps, verdict, live, raws: {} });
+    expect(text).toContain("## Lücken");
+    expect(text).toContain("| Preis | 20 | 330 | -5 |");
+    expect(md).not.toContain("## Lücken");
+  });
+
   it("Angebote und Termine gegen den Vorstand", () => {
     expect(md).toContain("| Angebote | 325 | 330 | +5 |");
     expect(md).toContain("| Termine | 2.050 | 2.100 | +50 |");

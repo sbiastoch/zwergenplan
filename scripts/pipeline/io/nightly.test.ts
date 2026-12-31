@@ -188,6 +188,9 @@ describe("runNightly (Plan 0032, E5/E6)", () => {
     expect(read(JSON.parse(readFileSync(join(dirsOf.runDir, "nightly.json"), "utf8")))).toEqual(read(first));
     expect(first.build.errors).toEqual([]);
     expect(first.build.written).toBe(join(dirsOf.dataDir, "offers.json"));
+    // Lücken nach dem Lauf und im Vorstand (Plan 0100, M2)
+    expect(first.gaps?.now.infos.age.of).toBe(first.build.offers);
+    expect(first.gaps?.before?.infos.age.of).toBe(first.previous?.offers);
     // ohne data/ruhend.json: leere Ruhe mit Hinweis, danach angelegt (Plan 0061, E2)
     expect(first.build.notes.some((n) => n.startsWith("Ruhe:") && n.includes("fehlt"))).toBe(true);
     expect(RestingFile.parse(JSON.parse(readFileSync(join(dirsOf.dataDir, "ruhend.json"), "utf8"))).generatedAt).toBe(

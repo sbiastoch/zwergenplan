@@ -20,6 +20,9 @@
  *                                               genügt (2026-12-01), beide einschließlich. Tabelle auf der Konsole,
  *                                               Einzelfälle in DIR/nachspielen.json (Standard runs/<heute>/nachspielen/).
  *                                               Kein Modell, kein Abruf außer den Ferien, nichts nach data/.
+ *   luecken [--netz <netz>] [--seit <commit>]   Fehlende Angaben (Preis, Alter, Plätze, Lage) im Bestand eines Netzes, je
+ *                                               Angabe und für die fünf Anbieter mit den meisten; --seit vergleicht mit
+ *                                               dem Stand eines Commits (Plan 0100, M3). Kein Modell, kein Abruf.
  *   extract ID [--from DIR]                     Probe der Extraktion eines Anbieters mit dem Modell (Plan 0032, E4):
  *                                               Eingabe aus DIR (Ausgabe von `fetch`), sonst frisch abgerufen;
  *                                               Ergebnis und Aufrufe nach runs/<heute>/extract/<id>.json, nichts nach data/.
@@ -208,7 +211,7 @@ import {
 } from "./io/files.ts";
 import { checkFaelle, createGeocoder, GeocodeFaelle, knownPlaces, recordingKey } from "./io/geocode.ts";
 import { readCurrentTimetable, writeTimetable } from "./io/gtfs.ts";
-import { nightCommits, readNights } from "./io/history.ts";
+import { nightCommits, offersAt, readNights } from "./io/history.ts";
 import { freeDaysIn } from "./io/holidays.ts";
 import {
   crawlDelayStats,
@@ -250,6 +253,7 @@ import { selectTerms } from "./lib/discover-terms.ts";
 import { DiscoverEvalSchema, evalRegions, freshRunDir, modelEnv, UrteileSchema } from "./lib/eval-discover.ts";
 import { promptHash } from "./lib/eval-score.ts";
 import { compareHashes, HashesFile, renderFetchMarkdown } from "./lib/fetch.ts";
+import { gapsOf, gapsSection } from "./lib/gaps.ts";
 import { renderFetchReport } from "./lib/html-extract.ts";
 import { AufgenommenFile, budgetStateMessage, type Verworfen } from "./lib/katalog-budget.ts";
 import { AnhaengenFile, PflegeLauf, pflegeAmpel, pflegeIssue, pflegeStateMessage } from "./lib/pflege.ts";
@@ -477,6 +481,18 @@ function rohseitenCmd(file: string) {
 
 /** Am 2026-10-31 gab es zwei Läufe; die Zahlen in Plan 0065 beginnen mit dem zweiten (Plan 0066, E5) */
 const REPLAY_SINCE = "2026-10-31T10";
+
+/** Was im Bestand fehlt, auf Wunsch gegen den Stand eines Commits (Plan 0100, M3) */
+function luecken() {
+  try {
+    const network = networkOption();
+    const stock = readPreviousOffers(stockFile(network)) ?? fail(`kein Bestand für ${network}`);
+    const before = values.seit === undefined ? undefined : gapsOf(offersAt(values.seit, network));
+    print(gapsSection(gapsOf(stock), before, values.seit).join("\n"));
+  } catch (e) {
+    fail((e as Error).message);
+  }
+}
 
 /** Vergangene Nächte mit dem heutigen Build nachspielen (Plan 0066, E5) */
 async function nachspielenCmd() {
@@ -1382,6 +1398,9 @@ switch (command) {
     break;
   case "nachspielen":
     await nachspielenCmd();
+    break;
+  case "luecken":
+    luecken();
     break;
   case "extract":
     await extractCmd(need(args[0], "Anbieter-ID"));
