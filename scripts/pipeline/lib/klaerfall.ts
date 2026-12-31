@@ -5,25 +5,34 @@
  */
 import { addDays } from "../../../src/domain/time.ts";
 import { type Find, LONG_POSTPONE_DAYS, postpone } from "./discover.ts";
-import type { DiscoverState } from "./discover-state.ts";
+import type { DiscoverState, Fortschritt } from "./discover-state.ts";
 import { normalizeUrl } from "./url.ts";
 
 const END_AFTER = 3;
 
 /**
  * `kandidat`: liegt am Kandidaten (Seite leer, Geocoder ohne Treffer, Urteil unklar, ungültige Antwort). `lauf`: liegt am
- * Lauf (Zeitbudget, Limit, G3, Geocoder-Ausfall); aktualisiert `zuletzt`, zählt aber nicht für `anzahl`.
+ * Lauf (Zeitbudget, Limit, Geocoder-Ausfall); aktualisiert `zuletzt`, zählt aber nicht für `anzahl`.
  */
 export type KlaerfallArt = "kandidat" | "lauf";
 
 const sameUrl = (a: string, b: string) => (normalizeUrl(a) ?? a) === (normalizeUrl(b) ?? b);
 
+/** Wo der letzte Lauf auf der Website dieses Kandidaten aufhörte */
+export const progressOf = (state: DiscoverState, url: string): Fortschritt | undefined =>
+  state.klaerfaelle.find((k) => sameUrl(k.url, url))?.erkundung;
+
+/**
+ * `erkundung` nur, wenn das Bewerten nach allem, was gelesen ist, nichts aufnahm. Bei jedem anderen Grund bleibt der alte
+ * Fortschritt, sonst übersprünge der nächste Lauf die Seiten, deren Prüfung heute scheiterte.
+ */
 export function addKlaerfall(
   state: DiscoverState,
   find: Find,
   grund: string,
   art: KlaerfallArt,
   today: string,
+  erkundung?: Fortschritt,
 ): DiscoverState {
   const before = state.klaerfaelle.find((k) => sameUrl(k.url, find.url));
   const last = before && before.anzahl > 0 ? (before.gezaehlt ?? before.zuletzt) : undefined;
@@ -36,6 +45,7 @@ export function addKlaerfall(
       find.url,
     );
   const gezaehlt = counts ? today : last;
+  const progress = erkundung ?? before?.erkundung;
   const next = {
     url: before?.url ?? find.url,
     name: find.name,
@@ -45,6 +55,7 @@ export function addKlaerfall(
     zuletzt: today,
     anzahl,
     ...(gezaehlt ? { gezaehlt } : {}),
+    ...(progress ? { erkundung: progress } : {}),
   };
   return {
     ...state,
@@ -73,20 +84,8 @@ export function klaerfallFinds(state: DiscoverState, today: string): Find[] {
 const isOld = (f: Find) => f.quelle === "klaerfall";
 const MAX_OLD_FIRST = 20;
 
-/**
- * Reihenfolge der Prüfung, damit alte Klärfälle neue Funde nicht verdrängen: Sie belegen zuerst höchstens die Hälfte der
- * Plätze und `MAX_OLD_FIRST` Prüfungen, dann kommen neue Funde, dann der Rest
- */
-export function checkQueue(finds: readonly Find[], maxNew: number) {
+/** Reihenfolge der Prüfung: höchstens `MAX_OLD_FIRST` alte Klärfälle vor den neuen Funden, damit sie diese nicht verdrängen */
+export function checkOrder(finds: readonly Find[]): Find[] {
   const old = finds.filter(isOld);
-  const [first, fresh, rest] = [old.slice(0, MAX_OLD_FIRST), finds.filter((f) => !isOld(f)), old.slice(MAX_OLD_FIRST)];
-  const share = Math.max(1, Math.floor(maxNew / 2));
-  return {
-    /** Der nächste; `taken`: Aufnahmen aus Klärfällen samt denen, die gerade geprüft werden */
-    next(taken: number): Find | undefined {
-      if (first.length > 0 && taken >= share && fresh.length > 0) rest.unshift(...first.splice(0));
-      return first.shift() ?? fresh.shift() ?? rest.shift();
-    },
-    isEmpty: () => first.length + fresh.length + rest.length === 0,
-  };
+  return [...old.slice(0, MAX_OLD_FIRST), ...finds.filter((f) => !isOld(f)), ...old.slice(MAX_OLD_FIRST)];
 }

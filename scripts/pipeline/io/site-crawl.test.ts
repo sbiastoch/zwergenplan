@@ -114,11 +114,6 @@ describe("crawlFetcher", () => {
       page: { text: "Babykurs am 04.11." },
     });
     expect(await fetchOne("https://s.de/wall")).toMatchObject({ ok: false, reason: "Bot-Schutz", cost: 1 });
-    expect(await fetchOne("https://www.eversports.de/w", 1)).toMatchObject({
-      ok: false,
-      reason: "Budget: Browser ausgelassen",
-      cost: 1,
-    });
     expect(calls).toEqual([]);
   });
 
@@ -378,6 +373,7 @@ describe("crawlFetcher: Crawl-delay (Plan 0063, E4)", () => {
       reason,
       cost: 0,
       ohneAbruf: true,
+      isLate: true,
       endsHost: true,
     });
     expect(r.open.map((x) => x.url)).toEqual(["https://langsam.de/mehr"]);

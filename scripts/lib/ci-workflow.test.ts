@@ -290,3 +290,12 @@ describe("Smoke-Specs: Messungen tragen das Etikett @vitals", () => {
     expect(total).toBe(4);
   });
 });
+
+describe("ci.yml: Tests der Pipeline mit echtem Chromium (Plan 0103, E9)", () => {
+  it("laufen im Job smoke nach der Browser-Installation, nur nicht bei reinen Datenständen", () => {
+    const steps = workflow.jobs["smoke"]?.steps ?? [];
+    const at = steps.findIndex((s) => s.run === "pnpm test:browser");
+    expect(steps[at]?.if).toBe("needs.scope.outputs.data != 'true'");
+    expect(at).toBeGreaterThan(steps.findIndex((s) => s.name === "Playwright-Browser"));
+  });
+});

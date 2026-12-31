@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { endsList, hasPager, nextPage, ownPart } from "./next-page.ts";
+import { endsList, hasMoreButton, hasPager, nextPage, ownPart } from "./next-page.ts";
 
 const LIST = "https://verein.example.org/kurse";
 const pager = (inner: string) => `<main><p>Kurse</p></main><ul class="pagination">${inner}</ul>`;
@@ -161,6 +161,23 @@ describe("nextPage (Plan 0073, E1)", () => {
   });
 });
 
+describe("hasMoreButton: neben der Blätterleiste noch ein Knopf (Plan 0103, Review der Stufe 2)", () => {
+  const has = (html: string) => hasMoreButton({ html, finalUrl: "https://verein.example.org/kurse" });
+
+  it("nur ein eigener, der nicht zur Leiste gehört, kein Link und nicht abgeschaltet ist", () => {
+    expect(has(`<button>Weitere Termine laden</button>`)).toBe(true);
+    expect(has(`<a href="#">Weitere Termine laden</a>`)).toBe(true);
+    for (const html of [
+      `<ul class="pagination"><button>Weitere Termine laden</button></ul>`,
+      `<a href="/kurse?page=2"><button>Weitere Termine laden</button></a>`,
+      `<a href="/blog">Weitere Veranstaltungen</a>`,
+      `<button disabled>Weitere Termine laden</button>`,
+      `<button>Nächste Seite</button>`,
+    ])
+      expect(has(html)).toBe(false);
+  });
+});
+
 describe("hasPager: Es geht weiter, aber der Code findet den Weg nicht", () => {
   it.each([
     ["Knopf mit Zahl", pager(`<button>1</button><button>2</button>`)],
@@ -171,6 +188,11 @@ describe("hasPager: Es geht weiter, aber der Code findet den Weg nicht", () => {
     ["„Weitere Veranstaltungen“ ohne Zusatz", `<button>Weitere Veranstaltungen</button>`],
     ["„Eine Seite weiter springen“ außerhalb einer Leiste", `<button title="Eine Seite weiter springen"></button>`],
     ["„Nächste Seite“ ohne Adresse", `<a role="button">Nächste Seite</a>`],
+    [
+      "ein `div`, das „load-more“ heißt",
+      `<div class="load-more"><div class="mec-load-more-button">Mehr laden</div></div>`,
+    ],
+    ["ein `input`", `<input type="button" value="Weitere Kurse laden">`],
   ])("erste Seite: %s", (_, html) => {
     expect(goesOn(html)).toBe(true);
   });
@@ -179,6 +201,7 @@ describe("hasPager: Es geht weiter, aber der Code findet den Weg nicht", () => {
     expect(goesOn(`<div class="slider"><button>›</button></div>`)).toBe(false);
     expect(goesOn(pager(`<span>1</span><a href="?page=1">1</a>`))).toBe(false);
     expect(goesOn(`<a href="/ueber-uns">Mehr über uns</a>`)).toBe(false);
+    expect(goesOn(`<span class="text">Weitere Kurse</span><h2>Weitere Veranstaltungen</h2>`)).toBe(false);
   });
 
   it("nicht: ein Link auf ein anderes Dokument, der nur so klingt (Plan 0103, E1)", () => {

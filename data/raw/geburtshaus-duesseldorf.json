@@ -3035,7 +3035,7 @@
    "inputHash": "fc6e55d2a08e8d44c52b58b8efc94886137c222e676104a3fcac163b4a6df293",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T10:56:19+01:00",
+   "checkedAt": "2026-12-31T23:09:29+01:00",
    "changedAt": "2026-12-29T00:27:45+01:00",
    "read": {
     "whole": "2026-12-29T00:27:45+01:00",
@@ -6242,7 +6242,7 @@
    "inputHash": "9434b1565093bee76522b497130e4a8957bd0d70977958e61392554d5537b8e0",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T10:56:19+01:00",
+   "checkedAt": "2026-12-31T23:09:29+01:00",
    "changedAt": "2026-12-29T00:27:45+01:00",
    "read": {
     "whole": "2026-12-29T00:27:45+01:00",
@@ -9458,7 +9458,7 @@
    "inputHash": "3a475ec08503cc88de0dc25db67e629e2ac88986a86915c26175db348160b48d",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T10:56:19+01:00",
+   "checkedAt": "2026-12-31T23:09:29+01:00",
    "changedAt": "2026-12-29T00:27:45+01:00",
    "read": {
     "whole": "2026-12-29T00:27:45+01:00",
@@ -12643,7 +12643,7 @@
    "inputHash": "9b370c2c28a50bedc6caf9b134ceaf4910cf4c0836f710dd1cc70e6bba966e76",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T10:56:19+01:00",
+   "checkedAt": "2026-12-31T23:09:29+01:00",
    "changedAt": "2026-12-29T00:27:45+01:00",
    "read": {
     "whole": "2026-12-29T00:27:45+01:00",
@@ -15740,7 +15740,7 @@
    "inputHash": "5397402db99b6df6e46d7c093f3aee8a822a3722b9ac3ef0ffc4315dcacdb0f0",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T10:56:19+01:00",
+   "checkedAt": "2026-12-31T23:09:29+01:00",
    "changedAt": "2026-12-29T10:04:26+01:00",
    "read": {
     "whole": "2026-12-29T10:04:26+01:00",
@@ -18803,7 +18803,7 @@
    "inputHash": "2fa98e172a118156534df1d2d24fa5659f5ce9ecff936b179d5facad0b438911",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T10:56:19+01:00",
+   "checkedAt": "2026-12-31T23:09:29+01:00",
    "changedAt": "2026-12-29T10:04:26+01:00",
    "read": {
     "whole": "2026-12-29T10:04:26+01:00",
@@ -21827,7 +21827,7 @@
    "inputHash": "3751750d520f18b552bed98ae39364671a7a396d5188d71d6709e7c3c77d3dda",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T10:56:19+01:00",
+   "checkedAt": "2026-12-31T23:09:29+01:00",
    "changedAt": "2026-12-29T10:04:26+01:00",
    "read": {
     "whole": "2026-12-29T10:04:26+01:00",

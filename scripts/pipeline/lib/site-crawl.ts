@@ -18,23 +18,16 @@ interface OpenPage {
   score: number;
 }
 
-/** Regeln der Erkundung einer Website. Ohne Grenzen endet sie an der Sache (Plan 0102, E2; ADR 0063) */
+/** Regeln der Erkundung einer Website. Sie endet an der Sache, nicht an einer Zahl (Plan 0102, E2; ADR 0063) */
 export interface CrawlRules {
-  /**
-   * Rangfolge der Links (Plan 0049, Nachtrag 4). `pflege` (Standard) mit Nähe zu den Seiten des Anbieters (B), Termin im
-   * Linktext (C) und Zielgruppe statt Einzelwörtern (G): das Beste zuerst, gleich wie tief. `alle` (Entdecken) wie vor
-   * Nachtrag 4, je Klick eine Stufe.
-   */
-  rank?: "pflege" | "alle";
-  /** nur Entdecken (Plan 0102, Stufe 3): höchstens so viele Abrufe samt Startseiten und so viele Klicks */
-  maxFetches?: number;
-  maxDepth?: number;
   /** Zeit vorbei: Was noch in der Warteschlange steht, kommt nach `open` (Plan 0102, E3) */
   isOver?: () => boolean;
-  /** Seiten, deren HTML nach dem Lesen noch gebraucht wird; sonst wüchse der Speicher mit der Website. Standard alle */
-  keepsHtml?: (result: Extract<CrawlFetch, { ok: true }>) => boolean;
+  /** Was von einer Seite nach dem Lesen bleibt; sonst wüchse der Speicher mit der Website. Standard alles */
+  keeps?: (result: Extract<CrawlFetch, { ok: true }>) => { html: boolean; links: boolean };
   /** Hosts, die keine Anfrage mehr bekommen, mit Grund; je Lauf eine Liste, denn mehrere Anbieter teilen sich Hosts */
   endedHosts?: Map<string, string>;
+  /** Die Frist gilt nur für diese Website, nicht für den Lauf: Läuft sie ab, bleiben ihre Hosts den anderen offen */
+  hasOwnDeadline?: true;
   /** Fortsetzung eines Laufs, dem die Zeit fehlte */
   resume?: {
     open: readonly OpenPage[];
@@ -137,10 +130,8 @@ export function pagingOrForm(url: string): "Blätterseite" | "Formularseite" | u
   return undefined;
 }
 
-/** Form des Angebots, je +1 (beide Modi) */
+/** Form des Angebots, je +1 */
 const FORMAT_WORDS = [/kurs/i, /termin/i, /programm/i, /stundenplan/i, /kalender/i, /veranstaltung/i, /anmeld/i];
-/** Zielgruppe als Einzelwörter, je +1 (nur `rank: "alle"`, wie vor Nachtrag 4) */
-const AUDIENCE_WORDS = [/baby/i, /eltern-?kind/i, /krabbel/i, /famili/i];
 /** Zielgruppe oder Altersangabe („1,5-3 Jahre“, „ab 6 Monaten“), einmal +2 (Nachtrag 4, G) */
 const AUDIENCE =
   /kind|bab(y|ies)|krabbel|famili|zwerg|säugling|mama|papa|eltern|\d+([,.]\d+)?\s*(-|–|bis)\s*\d+([,.]\d+)?\s*(jahr|monat)|\bab\s*\d+([,.]\d+)?\s*(jahr|monat)/i;
@@ -152,10 +143,10 @@ const LABEL_DATE = [
 ];
 
 /**
- * Wörter in Linktext und Pfad; mehr ist früher. `pflege` (Nachtrag 4): Form je +1, Zielgruppe einmal +2, Termin im
- * Linktext einmal +1; `alle`: alle Wörter je +1 wie vor Nachtrag 4.
+ * Wörter in Linktext und Pfad; mehr ist früher (Nachtrag 4): Form je +1, Zielgruppe einmal +2, Termin im Linktext
+ * einmal +1.
  */
-export function linkScore(url: string, label: string, rank: "pflege" | "alle" = "alle"): number {
+export function linkScore(url: string, label: string): number {
   const path = parseUrl(url)?.pathname ?? "";
   let decoded = path;
   try {
@@ -165,7 +156,6 @@ export function linkScore(url: string, label: string, rank: "pflege" | "alle" = 
   }
   const text = `${label} ${decoded}`;
   const format = FORMAT_WORDS.filter((w) => w.test(text)).length;
-  if (rank === "alle") return format + AUDIENCE_WORDS.filter((w) => w.test(text)).length;
   return format + (AUDIENCE.test(text) ? 2 : 0) + (LABEL_DATE.some((d) => d.test(label)) ? 1 : 0);
 }
 
@@ -293,6 +283,8 @@ export function futureDates(text: string, today: string): number {
 
 export interface PageSignals {
   candidate: boolean;
+  /** Termine stehen da, ob für Kleine oder nicht */
+  signal: boolean;
   /** künftige Termine für die Reihenfolge der Kandidaten */
   future: number;
   reason: string;
@@ -301,7 +293,7 @@ export interface PageSignals {
 /**
  * Programmseite? (E1) Ein Signal (iCal, JSON-LD mit künftigen Terminen, ≥ 3 künftige Daten, ≥ 2 Wochentag plus
  * Uhrzeit, seit Nachtrag 4 auch ≥ 2 künftige Daten mit Uhrzeitspanne, seit Nachtrag 5 auch eine Zeile Wochentag mit
- * Uhrzeit, die als regelmäßig ausgewiesen ist) **und** Kleinkindbezug (`toddlerRef`). Nur die Pflege nutzt Signale.
+ * Uhrzeit, die als regelmäßig ausgewiesen ist) **und** Kleinkindbezug (`toddlerRef`).
  */
 export function pageSignals(page: PageExtract, today: string): PageSignals {
   // ein Feed selbst (`text/calendar`): künftige DTSTART (Arch-Review S1, M5)
@@ -312,8 +304,8 @@ export function pageSignals(page: PageExtract, today: string): PageSignals {
   ).size;
   if (icsFuture > 0)
     return toddlerRef(page)
-      ? { candidate: true, future: icsFuture, reason: "iCal" }
-      : { candidate: false, future: icsFuture, reason: "iCal, ohne Kleinkindbezug" };
+      ? { candidate: true, signal: true, future: icsFuture, reason: "iCal" }
+      : { candidate: false, signal: true, future: icsFuture, reason: "iCal, ohne Kleinkindbezug" };
   const future = futureDates(page.text, today);
   const jsonLdFuture = page.jsonLd.filter((e) => e.start && e.start.slice(0, 10) >= today).length;
   const weeklyMatches = [...page.text.matchAll(WEEKDAY_TIME)];
@@ -331,10 +323,10 @@ export function pageSignals(page: PageExtract, today: string): PageSignals {
             : weeklyMatches.some((m) => regular(page.text, m))
               ? "regelmäßig mit Uhrzeit"
               : undefined;
-  if (!signal) return { candidate: false, future, reason: "kein Terminsignal" };
+  if (!signal) return { candidate: false, signal: false, future, reason: "kein Terminsignal" };
   // Kleinkindbezug auch aus JSON-LD (Kursname wie „Babys ab 3 Monate“ steht oft nur dort; S1, Messung Ziel 1)
-  if (!toddlerRef(page)) return { candidate: false, future, reason: `${signal}, ohne Kleinkindbezug` };
-  return { candidate: true, future: Math.max(future, jsonLdFuture), reason: signal };
+  if (!toddlerRef(page)) return { candidate: false, signal: true, future, reason: `${signal}, ohne Kleinkindbezug` };
+  return { candidate: true, signal: true, future: Math.max(future, jsonLdFuture), reason: signal };
 }
 
 /**
@@ -380,6 +372,8 @@ export type CrawlFetch =
        * (Plan 0102, E4), HTTP 429 oder ein toter Host
        */
       endsHost?: true;
+      /** Der Grund war die Frist, nicht der Server */
+      isLate?: true;
     };
 
 /**
@@ -408,9 +402,9 @@ interface CrawlPage {
 
 export interface CrawlResult {
   pages: CrawlPage[];
-  /** gezählte Abrufe */
+  /** Abrufe ohne die Startseiten */
   fetches: number;
-  /** Abrufe der Startseiten in der Rangfolge `pflege`; im Entdecken zählen sie zu `fetches` */
+  /** Abrufe der Startseiten */
   startFetches: number;
   /** abgerufene Seiten, die robots.txt sperrt */
   gesperrt: string[];
@@ -484,7 +478,6 @@ function openOf(pages: readonly OpenPage[]): OpenPage[] {
   }
   return [...byKey.values()].sort((a, b) => b.score - a.score || a.url.localeCompare(b.url));
 }
-const byLevel = (a: Queued, b: Queued) => a.depth - b.depth || byBest(a, b);
 
 /**
  * Erkundet die Website eines Anbieters (Plan 0049, E1; Plan 0102, E1–E3): Startseiten zuerst (Tiefe 0), dann höchstens
@@ -497,13 +490,10 @@ const byLevel = (a: Queued, b: Queued) => a.depth - b.depth || byBest(a, b);
  */
 export async function exploreSite(
   scope: CrawlScope,
-  /** `remaining`: Restbudget; ein Abruf, der mehr kosten würde (Browser), lässt den teuren Teil aus (M4) */
-  fetchOne: (url: string, remaining: number) => Promise<CrawlFetch>,
+  fetchOne: (url: string) => Promise<CrawlFetch>,
   rules: CrawlRules = {},
 ): Promise<CrawlResult> {
-  const { rank = "pflege", maxFetches = Number.POSITIVE_INFINITY, maxDepth = Number.POSITIVE_INFINITY, resume } = rules;
-  const isPflege = rank === "pflege";
-  const order = isPflege ? byBest : byLevel;
+  const { resume } = rules;
   const see = siteMemory();
   const visited = new Set<string>();
   const queue = new Map<string, Queued>();
@@ -539,7 +529,7 @@ export async function exploreSite(
     if (!old) queue.set(key, q);
     // woran der letzte Lauf scheiterte, bleibt hinten, auch wenn ein Link es wieder nach vorn brächte
     else if (old.score === FAILED_SCORE) queue.set(key, { ...q, score: FAILED_SCORE });
-    else queue.set(key, { ...(order(q, old) < 0 ? q : old), isStale: q.isStale && old.isStale });
+    else queue.set(key, { ...(byBest(q, old) < 0 ? q : old), isStale: q.isStale && old.isStale });
   };
   const follow = (result: Extract<CrawlFetch, { ok: true }>, depth: number, isStale: boolean) => {
     const links = [
@@ -560,8 +550,8 @@ export async function exploreSite(
     }
   };
   const rated = (url: string, label: string) => {
-    const naehe = isPflege ? affinity(url, scope) : 0;
-    return { url, score: linkScore(url, label, rank) + naehe, ...(isPflege ? { naehe } : {}) };
+    const naehe = affinity(url, scope);
+    return { url, score: linkScore(url, label) + naehe, naehe };
   };
   /** Eine Seite abrufen, eintragen und ihren Links folgen */
   const visit = async (q: Queued, contact = false): Promise<void> => {
@@ -577,9 +567,8 @@ export async function exploreSite(
     visited.add(key);
     queue.delete(key);
     const isStart = q.depth === 0;
-    // eine Startseite der Pflege bekommt kein Restbudget: ihr Browser fällt nie aus Budgetgründen weg
-    const result = await fetchOne(q.url, isPflege ? Number.POSITIVE_INFINITY : maxFetches - fetches);
-    if (isPflege && isStart) startFetches += costOf(result);
+    const result = await fetchOne(q.url);
+    if (isStart) startFetches += costOf(result);
     else fetches += costOf(result);
     const since = endedHosts.get(host);
     if (!result.ok && result.endsHost && result.ohneAbruf && since !== undefined) {
@@ -600,20 +589,21 @@ export async function exploreSite(
     pages.push(page);
     if (!result.ok) {
       if (result.gesperrt) gesperrt.push(q.url);
-      if (!isPflege || !(result.isTemporary || result.endsHost)) return;
+      if (!(result.isTemporary || result.endsHost)) return;
       const row = [...(failures.get(host) ?? []), q.url];
       failures.set(host, row);
       const known = working.get(host);
       if (!result.endsHost) {
         if (row.length < FAILURES_UNTIL_CHECK) return;
-        const again = known === undefined ? undefined : await fetchOne(known, Number.POSITIVE_INFINITY);
+        const again = known === undefined ? undefined : await fetchOne(known);
         if (again) fetches += costOf(again);
         if (again?.ok) {
           failures.delete(host);
           return;
         }
       }
-      (result.endsHost || known !== undefined ? endedHosts : endedHere).set(host, result.reason);
+      const isForAll = result.isLate ? !rules.hasOwnDeadline : result.endsHost || known !== undefined;
+      (isForAll ? endedHosts : endedHere).set(host, result.reason);
       ended.set(host, result.reason);
       for (const url of row) {
         visited.delete(normalizeUrl(url) ?? url);
@@ -626,17 +616,22 @@ export async function exploreSite(
     const target = normalizeUrl(result.finalUrl);
     if (target) visited.add(target);
     const { isCopy, isNew } = see(result.page.text);
-    const isDeadEnd = isPflege && !isStart && (isCopy || (q.isStale && !isNew));
-    if (!q.leaf && q.depth < maxDepth && !isDeadEnd) follow(result, q.depth, !isNew);
-    if (!isStart && !(rules.keepsHtml?.(result) ?? true))
-      page.result = { ...result, html: "", page: { ...result.page, links: [] } };
+    const isDeadEnd = !isStart && (isCopy || (q.isStale && !isNew));
+    if (!q.leaf && !isDeadEnd) follow(result, q.depth, !isNew);
+    const kept = isStart ? undefined : rules.keeps?.(result);
+    if (kept && !(kept.html && kept.links))
+      page.result = {
+        ...result,
+        html: kept.html ? result.html : "",
+        page: { ...result.page, links: kept.links ? result.page.links : [] },
+      };
   };
 
   // zuerst in die Warteschlange: Ist die Zeit schon bei den Startseiten um, bleibt es so offen
   for (const { url, score } of resume?.open ?? [])
     enqueue({ url, score, depth: 1, leaf: !inScope(url, scope), isStale: false });
   for (const [i, url] of scope.starts.entries()) {
-    if (isOver() || (!isPflege && fetches >= maxFetches)) return done(scope.starts.slice(i));
+    if (isOver()) return done(scope.starts.slice(i));
     await visit({ url, depth: 0, score: 0, leaf: false, isStale: false });
   }
   const contacts = pages.flatMap(({ result: r }) =>
@@ -652,13 +647,13 @@ export async function exploreSite(
     if (!chosen.has(key) && chosen.size < MAX_CONTACT_PAGES) chosen.set(key, c);
   }
   for (const c of chosen.values()) {
-    if (isOver() || fetches >= maxFetches) break;
+    if (isOver()) break;
     await visit({ ...c, depth: 1, score: 0, leaf: false, isStale: false }, true);
   }
   while (queue.size > 0) {
-    if (isOver() || fetches >= maxFetches) break;
+    if (isOver()) break;
     let next: [string, Queued] | undefined;
-    for (const entry of queue) if (!next || order(entry[1], next[1]) < 0) next = entry;
+    for (const entry of queue) if (!next || byBest(entry[1], next[1]) < 0) next = entry;
     if (!next) break;
     queue.delete(next[0]);
     await visit(next[1]);
@@ -830,15 +825,9 @@ export function wantsBrowser(
 }
 
 /**
- * Erkundung im Entdecken (Plan 0050, E4.1), bis Stufe 3 von Plan 0102 mit Grenzen: höchstens 20 Abrufe samt Startseiten
- * und zwei Klicks, je Klick eine Stufe.
- */
-export const FIND_CRAWL = { rank: "alle", maxFetches: 20, maxDepth: 2 } as const satisfies CrawlRules;
-
-/**
- * Bereich im Modus `alle` (Plan 0049, E1; Plan 0050, E4.1): Startseiten sind die Fund-URL und die Wurzel ihrer Website,
+ * Bereich im Entdecken (Plan 0049, E1; Plan 0050, E4.1): Startseiten sind die Fund-URL und die Wurzel ihrer Website,
  * auf einer geteilten Website (`isShared`) nur die Fund-URL; sonst erkundete er etwa ganz `nuernberg.de`. Katalogseiten
- * und Sammelkalender schließt der Modus nicht aus: Er liefert alle Seiten fürs Bewerten, keine Kandidaten.
+ * und Sammelkalender schließt er nicht aus: Er liefert alle Seiten fürs Bewerten, keine Kandidaten.
  */
 export function findScope(url: string, catalog: Catalog, umbrellas = umbrellaHosts(catalog)): CrawlScope {
   const shared = isShared(url, umbrellas);
@@ -858,43 +847,71 @@ export function findScope(url: string, catalog: Catalog, umbrellas = umbrellaHos
   };
 }
 
-/** Seite fürs Bewerten (Modus `alle`) */
+/** Seite fürs Bewerten */
 export interface FindPage {
   url: string;
+  /**
+   * Was der Bewerter zuerst braucht (Plan 0102, Stufe 3): 0 Fund-, Start- und Kontaktseiten, 1 Termine für Kleine,
+   * 2 andere Termine, ein Wort zu Kleinen oder ein Link, der nach Kursen klang oder nahe an der Fund-Seite liegt,
+   * 3 der Rest (Archiv, Berichte)
+   */
+  rang: 0 | 1 | 2 | 3;
   text: string;
   links: ReadonlyArray<{ label: string; url: string }>;
   /** im Browser gerendert: `render: browser` für eine Programmseite von hier */
   browser: boolean;
 }
 
+function rangOf(p: CrawlPage, page: PageExtract, today: string): FindPage["rang"] {
+  if (p.depth === 0 || p.contact) return 0;
+  const signals = pageSignals(page, today);
+  if (signals.candidate) return 1;
+  return signals.signal || signals.future > 0 || (p.score ?? 0) > 0 || toddlerRef(page) ? 2 : 3;
+}
+
 /**
- * Ergebnis des Modus `alle` (Plan 0050, E4.1): alle abgerufenen Seiten mit Text in der Reihenfolge der Erkundung,
+ * Taugt eine gelesene Seite fürs Bewerten? Eine leere nicht, und eine Nebenseite, die aus dem Bereich hinaus weiterleitet,
+ * bringt fremden Text (wie `contactLinks` vor S3, m1)
+ */
+export const isUsable = (url: string, r: Extract<CrawlFetch, { ok: true }>, scope: CrawlScope): boolean =>
+  r.page.text.trim() !== "" && (scope.starts.includes(url) || !inScope(url, scope) || inScope(r.finalUrl, scope));
+
+/**
+ * Ergebnis der Erkundung im Entdecken (Plan 0050, E4.1): alle abgerufenen Seiten mit Text in der Reihenfolge der Erkundung,
  * Kontaktseiten eingeschlossen. Scheitert der Abruf der Fund-URL, kommt ihr Grund zurück (404/410 verwirft, alles
- * andere ist ein Klärfall). Bleiben Fund-Seite oder Startseite (Wurzel) leer, ist das ein Klärfall; leere oder
+ * andere ist ein Klärfall; `isOpen`: Es lag am Lauf, die Seite wartet auf den nächsten). Bleiben Fund-Seite oder Startseite (Wurzel) leer, ist das ein Klärfall; leere oder
  * gescheiterte Nebenseiten fallen still weg, auch eine gescheiterte Wurzel und Nebenseiten, die aus dem Bereich
- * hinaus weiterleiten.
+ * hinaus weiterleiten, und eine zweite Adresse mit demselben Text.
  */
 export function findPages(
   crawl: CrawlResult,
   scope: CrawlScope,
-): { ok: true; pages: FindPage[] } | { ok: false; grund: string } {
+  today: string,
+): { ok: true; pages: FindPage[] } | { ok: false; grund: string; isOpen?: true } {
   const [fund, root] = scope.starts;
   const first = crawl.pages.find((p) => p.url === fund);
-  if (!first) return { ok: false, grund: "Fund-Seite nicht abgerufen" };
-  if (!first.result.ok) return { ok: false, grund: `Seite nicht abrufbar: ${first.result.reason}` };
+  if (!first)
+    return { ok: false, grund: `Fund-Seite nicht abgerufen (${crawl.ended.join("; ") || "Zeit"})`, isOpen: true };
+  if (!first.result.ok)
+    return {
+      ok: false,
+      grund: `Seite nicht abrufbar: ${first.result.reason}`,
+      ...(crawl.open.some((x) => x.url === fund) ? { isOpen: true } : {}),
+    };
   if (first.result.page.text.trim() === "") return { ok: false, grund: "Fund-Seite leer" };
   const start = root === undefined ? undefined : crawl.pages.find((p) => p.url === root);
   if (start?.result.ok && start.result.page.text.trim() === "") return { ok: false, grund: "Startseite leer" };
   const seen = new Set<string>();
   const pages = crawl.pages.flatMap((p): FindPage[] => {
     const r = p.result;
-    if (!r.ok || r.page.text.trim() === "") return [];
-    // eine Weiterleitung aus dem Bereich heraus (Nebenseite) bringt fremden Text (wie `contactLinks` vor S3, m1)
-    if (!scope.starts.includes(p.url) && inScope(p.url, scope) && !inScope(r.finalUrl, scope)) return [];
+    if (!r.ok || !isUsable(p.url, r, scope)) return [];
     const n = normalizeUrl(r.finalUrl) ?? r.finalUrl;
-    if (seen.has(n)) return [];
-    seen.add(n);
-    return [{ url: r.finalUrl, text: r.page.text, links: r.page.links, browser: r.browser }];
+    const text = r.page.text.trim();
+    if (seen.has(n) || seen.has(text)) return [];
+    seen.add(n).add(text);
+    return [
+      { url: r.finalUrl, rang: rangOf(p, r.page, today), text: r.page.text, links: r.page.links, browser: r.browser },
+    ];
   });
   return { ok: true, pages };
 }

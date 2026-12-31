@@ -140,13 +140,7 @@ export interface PushedCommit {
  * Rebase (für das Issue mit Commit-Links, E7.10); ohne eigene Commits kein Push. Vorher prüft es die Pfade je `lauf`
  * und G2 über alle Commits (Pflege: nur Anhänge an `programme`).
  */
-export function publishDiscover(o: {
-  git: Git;
-  validate: () => void;
-  lauf?: "entdecken" | "pflege";
-  /** G3 des Entdeckens über alle Regionen des Laufs; je Region ginge nicht, ein Eintrag kann in der Nachbarregion landen */
-  maxAdded?: number;
-}): {
+export function publishDiscover(o: { git: Git; validate: () => void; lauf?: "entdecken" | "pflege" }): {
   pushed: boolean;
   commits: PushedCommit[];
 } {
@@ -175,9 +169,6 @@ export function publishDiscover(o: {
     throw new Error(`G2: Änderung an bestehenden Katalogeinträgen, nichts gepusht:\n  ${d.errors.join("\n  ")}`);
   if (lauf === "pflege" && d.added.length > 0)
     throw new Error(`G2: Die Pflege nimmt keine Anbieter auf (${d.added.join(", ")}), nichts gepusht`);
-  // G3 noch einmal, wie G2 oben mit dem Code dieses Jobs
-  if (o.maxAdded !== undefined && d.added.length > o.maxAdded)
-    throw new Error(`G3: ${d.added.length} neue Anbieter, erlaubt sind ${o.maxAdded}, nichts gepusht`);
   let commits: PushedCommit[] = [];
   rebaseAndPush(git, () => {
     // nach dem Rebase (FETCH_HEAD = origin/main) und vor dem Push: so tragen die Links die SHAs auf main

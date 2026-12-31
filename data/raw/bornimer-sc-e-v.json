@@ -167,7 +167,7 @@
    "inputHash": "924819aba436ab83a8a7a01f45d1d75ff261d76b6a45bb5109e65c203c5b8d26",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T11:15:42+01:00",
+   "checkedAt": "2026-12-31T23:38:11+01:00",
    "changedAt": "2026-12-31T10:29:29+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",
@@ -362,7 +362,7 @@
    "inputHash": "62bcaaddadd8c543b886c05cb66a62fd519b930b6d9c60efb7a0c6f412f5c032",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T11:15:42+01:00",
+   "checkedAt": "2026-12-31T23:38:11+01:00",
    "changedAt": "2026-12-31T10:29:29+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",
@@ -381,6 +381,38 @@
     }
    },
    "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
+  }
+ },
+ "asked": {
+  "phsmm5s3": {
+   "price": {
+    "on": "2026-12-31",
+    "text": "0ScGWE2zlXpl"
+   }
+  },
+  "98rk7bec": {
+   "price": {
+    "on": "2026-12-31",
+    "text": "0ScGWE2zlXpl"
+   }
+  },
+  "ru6hl9eo": {
+   "price": {
+    "on": "2026-12-31",
+    "text": "0ScGWE2zlXpl"
+   }
+  },
+  "pxj6xnzw": {
+   "price": {
+    "on": "2026-12-31",
+    "text": "0ScGWE2zlXpl"
+   }
+  },
+  "f6uv0408": {
+   "price": {
+    "on": "2026-12-31",
+    "text": "0ScGWE2zlXpl"
+   }
   }
  }
 }

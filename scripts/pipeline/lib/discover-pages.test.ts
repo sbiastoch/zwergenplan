@@ -1,8 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Anbieter, Offer } from "../../../src/domain/schema.ts";
 import {
-  ASSESS_PAGE_CHARS,
-  ASSESS_TOTAL_CHARS,
+  ASSESS_PAGES_CHARS,
   allowedUrlsOfPages,
   assessPagesMessage,
   missingTowns,
@@ -14,11 +13,19 @@ import {
   withoutLinks,
   withoutPages,
 } from "./discover-pages.ts";
+import { MAX_INPUT_CHARS } from "./fetch.ts";
+import type { FindPage } from "./site-crawl.ts";
 import { normalizeUrl } from "./url.ts";
 
 const find = { name: "Krabbelzwerge", url: "https://k.example.net/", warum: "Krabbelgruppe", quelle: "suche:PEKiP" };
-const page = (url: string, text: string, links: Array<{ label: string; url: string }> = []) => ({
+const page = (
+  url: string,
+  text: string,
+  links: Array<{ label: string; url: string }> = [],
+  rang: FindPage["rang"] = 0,
+) => ({
   url,
+  rang,
   text,
   links,
   browser: false,
@@ -52,21 +59,94 @@ describe("Nachricht ans Bewerten mit allen Seiten (Plan 0050, E4.2)", () => {
     expect(m).toMatch(/^Region: Düsseldorf \(Gebiet: Stadt Düsseldorf\)\n\nKandidat: /);
   });
 
-  it("je Seite höchstens 15 000 Zeichen, zusammen höchstens 150 000; übrige Seiten mit Hinweis ausgelassen", () => {
-    const pages = Array.from({ length: 12 }, (_, i) => page(`https://k.example.net/s${i}`, "x".repeat(20_000)));
+  const at = (name: string) => `https://k.example.net/${name}`;
+  const shownPages = (m: string) => [...m.matchAll(/## SEITE: (\S+)/g)].map((x) => x[1]);
+  const linksOf = (m: string) => m.split("## LINKS\n")[1]?.split("\n") ?? [];
+
+  it("Seiten ungekürzt, Termine für Kleine zuerst, der Rest zuletzt (Plan 0102, Stufe 3)", () => {
+    const long = "Bitte eine Decke mitbringen. ".repeat(1_500);
+    const pages = [
+      page(at(""), "Start"),
+      page(at("presse"), "Pressestimmen", [], 3),
+      page(at("yoga"), `Yoga ${long}`, [], 2),
+      page(at("kurse/a"), `Krabbeln ${long}`, [], 1),
+      page(at("kontakt"), "Kernstraße 3"),
+    ];
     const m = assessPagesMessage(find, pages, "nuernberg");
-    const texts = [...m.matchAll(/## SEITE: \S+\n(x*)/g)].map((x) => x[1]?.length ?? 0);
-    expect(texts).toHaveLength(10);
-    expect(Math.max(...texts)).toBe(ASSESS_PAGE_CHARS);
-    expect(texts.reduce((a, b) => a + b, 0)).toBeLessThanOrEqual(ASSESS_TOTAL_CHARS);
-    expect(m).toMatch(/\[… gekürzt\]/);
-    expect(m).toMatch(/2 weitere Seiten ausgelassen/);
+    expect(shownPages(m)).toEqual([at(""), at("kontakt"), at("kurse/a"), at("yoga"), at("presse")]);
+    expect(m).toContain(`Krabbeln ${long}`);
+    expect(m).toContain(`Yoga ${long}`);
+    expect(m).toContain("Abgerufene Seiten: 5 (Fund-Seite zuerst)");
+  });
+
+  it("ein Programmheft verdrängt keine Seite: Jede bekommt höchstens die Hälfte des Rests, gekürzt mit Hinweis", () => {
+    const pages = [
+      page(at(""), "Start"),
+      page(at("heft.pdf"), "x".repeat(400_000), [], 1),
+      page(at("kurse/a"), "Krabbeln montags", [], 1),
+      page(at("kurse/b"), "Singen dienstags", [], 1),
+    ];
+    const m = assessPagesMessage(find, pages, "nuernberg");
+    expect(shownPages(m)).toEqual(pages.map((p) => p.url));
+    expect(m).toMatch(/x\n\[… gekürzt\]/);
+    expect(m.match(/x{1000,}/)?.[0].length).toBeLessThanOrEqual(ASSESS_PAGES_CHARS / 2);
+    expect(m).toContain("Singen dienstags");
+  });
+
+  it("was nicht mehr hineinpasst, führt die Links an, nach dem, was es verspricht, auch wenn eine Seite darauf verweist", () => {
+    const heavy = Array.from({ length: 12 }, (_, i) => page(at(`heft/${i}`), "x".repeat(300_000), [], 1));
+    const pages = [
+      page(at(""), "Start", [
+        { label: "Babykurse und Krabbelgruppen", url: at("kurse") },
+        { label: "Mehr", url: at("heft/11") },
+      ]),
+      page(at("abend"), "Yoga", [], 2),
+      page(at("presse"), "Pressestimmen ".repeat(500), [], 3),
+      ...heavy,
+    ];
+    const m = assessPagesMessage(find, pages, "nuernberg");
+    const hidden = pages.map((p) => p.url).filter((u) => !shownPages(m).includes(u));
+    expect(hidden).toContain(at("heft/11"));
+    const lines = linksOf(m);
+    const promising = hidden.filter((u) => u !== at("presse"));
+    expect(lines.slice(0, promising.length).map((l) => l.split(" -> ")[1])).toEqual(expect.arrayContaining(promising));
+    expect(lines).toContain(`Mehr, weitere Seite mit Terminen für Kleine -> ${at("heft/11")}`);
+    // der Rest neben den übrigen Links, nach dem, was die Adresse verspricht
+    expect(lines.slice(promising.length)).toEqual([
+      `Babykurse und Krabbelgruppen -> ${at("kurse")}`,
+      `weitere gelesene Seite -> ${at("presse")}`,
+    ]);
+  });
+
+  const viele = () => {
+    const links = Array.from({ length: 9_000 }, (_, i) => ({ label: "Seite", url: at(`s${i}`) }));
+    return [...links, { label: "Krabbelkurse", url: at("kurse") }];
+  };
+
+  it("die Nachricht passt immer ins Fenster, samt Rückmeldung, und nennt die Zahl der Links, die fehlen", () => {
+    const pages = [page(at(""), "x".repeat(400_000), viele())];
+    const m = assessPagesMessage(find, pages, "nuernberg", {
+      rueckmeldung: [{ url: at("alt"), grund: "keine Termine" }],
+    });
+    expect(m.length).toBeLessThanOrEqual(MAX_INPUT_CHARS);
+    expect(m.length).toBeGreaterThan(MAX_INPUT_CHARS - 200);
+    // das Beste zuerst, auch wenn es als letztes verlinkt ist
+    expect(m).toMatch(/## LINKS\nKrabbelkurse -> /);
+    const lines = linksOf(m).filter((l) => l.includes(" -> ")).length;
+    expect(m).toContain(`\n(${9_001 - lines} weitere Links passten nicht hinein)\n\n## RÜCKMELDUNG`);
+  });
+
+  it("scheiterte das Modell an der Nachricht, ist die nächste halb so groß", () => {
+    const pages = [page(at(""), "x".repeat(400_000), viele())];
+    const m = assessPagesMessage(find, pages, "nuernberg", { share: 0.5 });
+    expect(m.length).toBeLessThanOrEqual(MAX_INPUT_CHARS / 2);
+    expect(m.length).toBeGreaterThan(MAX_INPUT_CHARS / 2 - 200);
   });
 
   it("zweite Runde: Rückmeldung nennt die Seiten ohne Termine", () => {
-    const m = assessPagesMessage(find, [page("https://k.example.net/", "Start")], "nuernberg", [
-      { url: "https://k.example.net/kurse", grund: "keine Termine" },
-    ]);
+    const m = assessPagesMessage(find, [page(at(""), "Start")], "nuernberg", {
+      rueckmeldung: [{ url: at("kurse"), grund: "keine Termine" }],
+    });
     expect(m).toMatch(
       /## RÜCKMELDUNG\n.*\n- https:\/\/k\.example\.net\/kurse lieferte keine Termine \(keine Termine\)/,
     );
@@ -76,7 +156,10 @@ describe("Nachricht ans Bewerten mit allen Seiten (Plan 0050, E4.2)", () => {
     expect(
       allowedUrlsOfPages(find, [
         page("https://k.example.net/start", "", [{ label: "a", url: "https://k.example.net/a" }]),
-        page("https://k.example.net/b", "", [{ label: "c", url: "https://k.example.net/c" }]),
+        page("https://k.example.net/b", "", [
+          { label: "c", url: "https://k.example.net/c" },
+          { label: "Start", url: "https://k.example.net/start" },
+        ]),
       ]),
     ).toEqual([
       find.url,

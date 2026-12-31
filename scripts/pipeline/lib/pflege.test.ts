@@ -4,12 +4,12 @@ import type { Anbieter, Provider } from "../../../src/domain/schema.ts";
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
 import { neighborIds, termineHints } from "./admission-input.ts";
 import type { DiscoverState, Seite } from "./discover-state.ts";
+import { resumeOf } from "./exploration.ts";
 import {
   careOrder,
   comparisonRaws,
   durableUnitIds,
   explorationAfter,
-  fitSummary,
   inRest,
   type Judged,
   listPages,
@@ -23,7 +23,6 @@ import {
   pflegeStateMessage,
   programmeCommitMessage,
   rejectedUrls,
-  resumeOf,
   simulateNight,
   standOf,
   withCandidate,
@@ -539,16 +538,6 @@ describe("Angefangene Erkundung (Plan 0102, E3)", () => {
     const renewed = { ...e, offen: [{ url: URL_C, score: 99 }] };
     const run = { cared: [], unfinished: [renewed], checked: [], seen: new Map(), today: TODAY };
     expect(nextState(state, run).erkundung).toEqual([renewed]);
-  });
-});
-
-describe("fitSummary", () => {
-  it("kürzt nur, was GitHub verwürfe, am Zeilenende", () => {
-    expect(fitSummary("- kurz\n")).toBe("- kurz\n");
-    const line = "- robots.txt gesperrt: https://example.org/für/1\n";
-    const md = fitSummary(line.repeat(30_000));
-    expect(Buffer.byteLength(md)).toBeLessThan(1024 * 1024);
-    expect(md).toMatch(/\/für\/1\n\nHier gekürzt, der ganze Bericht steht im Artefakt des Laufs\.\n$/);
   });
 });
 

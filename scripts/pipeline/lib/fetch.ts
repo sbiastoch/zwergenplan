@@ -142,7 +142,7 @@ export type PageOutcome =
       ms: number;
       finalUrl?: string;
       details?: string[];
-      /** Führt die Seite weiter (Plan 0073, E1)? `more`: Es geht weiter, aber der Code findet den Weg nicht */
+      /** Führt die Seite weiter (Plan 0073, E1)? `more`: Nur ein Knopf führt weiter, mit `next` zusammen: auch noch einer */
       list?: { next?: string; more?: true };
       /** kam aus dem Browser, geplant oder weil sie ohne ihn leer war: Ihre Folgeseiten kommen auch von dort */
       isRendered?: true;
@@ -159,7 +159,7 @@ export interface ListEnd {
   pages: number;
   /**
    * `gestoert`: Es geht weiter, aber die nächste Seite fehlt; `gesperrt`: dasselbe, weil der Anbieter sie sperrt;
-   * `ohne-weg`: Es gibt weitere Seiten, der Code findet sie nicht; `unklar`: Sie endete an einer Seite, die leer, ein
+   * `ohne-weg`: Es gibt weitere Seiten, der Lauf kommt nicht hin, auch nicht per Knopf; `unklar`: Sie endete an einer Seite, die leer, ein
    * Archiv oder schon gelesen war oder nichts Neues zeigte, oder an einem Kalender, der sein Jahr nicht nennt
    */
   end: "ende" | "gestoert" | "gesperrt" | "ohne-weg" | "unklar";

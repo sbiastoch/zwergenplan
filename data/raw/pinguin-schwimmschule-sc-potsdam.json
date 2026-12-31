@@ -105,7 +105,7 @@
    "inputHash": "4b92f7752338f6a24e0c84cc8abc6227fba32e642ae09d8a618b31161f0cfd21",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T11:15:42+01:00",
+   "checkedAt": "2026-12-31T23:38:11+01:00",
    "changedAt": "2026-12-30T12:05:18+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",
@@ -253,7 +253,7 @@
    "inputHash": "473b6699c6ed80ba624b7cf006251c994fe29ce58a045b2ca0da0908abd769c2",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T11:15:42+01:00",
+   "checkedAt": "2026-12-31T23:38:11+01:00",
    "changedAt": "2026-12-30T12:05:18+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",
@@ -268,5 +268,203 @@
    },
    "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
   }
+ },
+ "added": {
+  "sca23sri": {
+   "price": {
+    "value": {
+     "price": "228,00 € einmalig für 12 Wochen Kurzzeitmitgliedschaft",
+     "membershipFee": true
+    },
+    "url": "https://www.sc-potsdam.de/wp-content/uploads/2025/08/Pinguin-Beitragsordnung-August-2025.pdf",
+    "keys": [
+     "Q2GweAMji62r2nVfXZ",
+     "0TrjwN",
+     "qcXO5k"
+    ],
+    "on": "2026-12-31",
+    "confirmedAt": "2026-12-31T23:39:15+01:00"
+   }
+  },
+  "m07gah8p": {
+   "price": {
+    "value": {
+     "price": "228,00 € einmalig für 12 Wochen Kurzzeitmitgliedschaft",
+     "membershipFee": true
+    },
+    "url": "https://www.sc-potsdam.de/wp-content/uploads/2025/08/Pinguin-Beitragsordnung-August-2025.pdf",
+    "keys": [
+     "Q2GweAMji62r2nVfXZ",
+     "0TrjwN",
+     "qcXO5k"
+    ],
+    "on": "2026-12-31",
+    "confirmedAt": "2026-12-31T23:39:15+01:00"
+   }
+  },
+  "9ait34q4": {
+   "price": {
+    "value": {
+     "price": "228,00 € einmalig für 12 Wochen Kurzzeitmitgliedschaft",
+     "membershipFee": true
+    },
+    "url": "https://www.sc-potsdam.de/wp-content/uploads/2025/08/Pinguin-Beitragsordnung-August-2025.pdf",
+    "keys": [
+     "Q2GweAMji62r2nVfXZ",
+     "0TrjwN",
+     "qcXO5k"
+    ],
+    "on": "2026-12-31",
+    "confirmedAt": "2026-12-31T23:39:15+01:00"
+   }
+  },
+  "l5yrrtvi": {
+   "price": {
+    "value": {
+     "price": "252,00 € einmalig für 12 Wochen Kurzzeitmitgliedschaft",
+     "membershipFee": true
+    },
+    "url": "https://www.sc-potsdam.de/wp-content/uploads/2025/08/Pinguin-Beitragsordnung-August-2025.pdf",
+    "keys": [
+     "Wyvd-2j4GFrOMji62r2nVfXZ",
+     "0TrjwN",
+     "2XyGGQ"
+    ],
+    "on": "2026-12-31",
+    "confirmedAt": "2026-12-31T23:39:15+01:00"
+   }
+  },
+  "xgsulru3": {
+   "price": {
+    "value": {
+     "price": "252,00 € einmalig für 12 Wochen Kurzzeitmitgliedschaft",
+     "membershipFee": true
+    },
+    "url": "https://www.sc-potsdam.de/wp-content/uploads/2025/08/Pinguin-Beitragsordnung-August-2025.pdf",
+    "keys": [
+     "Wyvd-2j4GFrOMji62r2nVfXZ",
+     "0TrjwN",
+     "2XyGGQ"
+    ],
+    "on": "2026-12-31",
+    "confirmedAt": "2026-12-31T23:39:15+01:00"
+   }
+  },
+  "wqtncosz": {
+   "price": {
+    "value": {
+     "price": "252,00 € einmalig für 12 Wochen Kurzzeitmitgliedschaft",
+     "membershipFee": true
+    },
+    "url": "https://www.sc-potsdam.de/wp-content/uploads/2025/08/Pinguin-Beitragsordnung-August-2025.pdf",
+    "keys": [
+     "Wyvd-2j4GFrOMji62r2nVfXZ",
+     "0TrjwN",
+     "2XyGGQ"
+    ],
+    "on": "2026-12-31",
+    "confirmedAt": "2026-12-31T23:39:15+01:00"
+   }
+  },
+  "xpqbjcuf": {
+   "price": {
+    "value": {
+     "price": "252,00 € einmalig für 12 Wochen Kurzzeitmitgliedschaft",
+     "membershipFee": true
+    },
+    "url": "https://www.sc-potsdam.de/wp-content/uploads/2025/08/Pinguin-Beitragsordnung-August-2025.pdf",
+    "keys": [
+     "Wyvd-2j4GFrOMji62r2nVfXZ",
+     "0TrjwN",
+     "2XyGGQ"
+    ],
+    "on": "2026-12-31",
+    "confirmedAt": "2026-12-31T23:39:15+01:00"
+   }
+  }
+ },
+ "asked": {
+  "sca23sri": {
+   "price": {
+    "on": "2026-12-31",
+    "text": "05pzReA7xfSp"
+   },
+   "places": {
+    "on": "2026-12-31",
+    "text": "05pzReA7xfSp"
+   }
+  },
+  "m07gah8p": {
+   "price": {
+    "on": "2026-12-31",
+    "text": "05pzReA7xfSp"
+   },
+   "places": {
+    "on": "2026-12-31",
+    "text": "05pzReA7xfSp"
+   }
+  },
+  "9ait34q4": {
+   "price": {
+    "on": "2026-12-31",
+    "text": "05pzReA7xfSp"
+   },
+   "places": {
+    "on": "2026-12-31",
+    "text": "05pzReA7xfSp"
+   }
+  },
+  "l5yrrtvi": {
+   "price": {
+    "on": "2026-12-31",
+    "text": "49ocI7dA0MGu"
+   },
+   "places": {
+    "on": "2026-12-31",
+    "text": "49ocI7dA0MGu"
+   }
+  },
+  "xgsulru3": {
+   "price": {
+    "on": "2026-12-31",
+    "text": "49ocI7dA0MGu"
+   },
+   "places": {
+    "on": "2026-12-31",
+    "text": "49ocI7dA0MGu"
+   }
+  },
+  "wqtncosz": {
+   "price": {
+    "on": "2026-12-31",
+    "text": "49ocI7dA0MGu"
+   },
+   "places": {
+    "on": "2026-12-31",
+    "text": "49ocI7dA0MGu"
+   }
+  },
+  "xpqbjcuf": {
+   "price": {
+    "on": "2026-12-31",
+    "text": "49ocI7dA0MGu"
+   },
+   "places": {
+    "on": "2026-12-31",
+    "text": "49ocI7dA0MGu"
+   }
+  }
+ },
+ "factPages": [
+  {
+   "url": "https://www.sc-potsdam.de/wp-content/uploads/2025/08/Pinguin-Beitragsordnung-August-2025.pdf",
+   "kind": "pdf",
+   "since": "2026-12-31",
+   "used": "2026-12-31"
+  }
+ ],
+ "pageSearch": {
+  "on": "2026-12-31",
+  "result": "gefunden"
  }
 }

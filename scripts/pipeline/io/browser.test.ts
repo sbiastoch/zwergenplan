@@ -36,7 +36,7 @@ describe("browserSession: Laden im Platz des Taktgebers (Plan 0063, E2, Test 21)
       url: () => url,
       waitForLoadState: async () => undefined,
       waitForTimeout: async () => undefined,
-      evaluate: async () => 42,
+      evaluate: async () => "Kurse",
       content: async () => "",
     };
     const context = { newPage: async () => page, close: async () => undefined };
@@ -63,7 +63,7 @@ describe("browserSession: Laden im Platz des Taktgebers (Plan 0063, E2, Test 21)
       url: () => "https://a.example/kurse",
       waitForLoadState: async () => undefined,
       waitForTimeout: async () => undefined,
-      evaluate: async () => 42,
+      evaluate: async () => "Kurse",
       content: async () => {
         events.push("content");
         return "<html>Kurse</html>";

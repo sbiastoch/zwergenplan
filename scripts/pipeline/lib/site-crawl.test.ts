@@ -8,7 +8,6 @@ import {
   classifyPages,
   contactLinks,
   exploreSite,
-  FIND_CRAWL,
   findScope,
   futureDates,
   iframeLinks,
@@ -208,6 +207,7 @@ describe("kindOf und iCal-Feed als Kandidat (M5)", () => {
     const ics = "BEGIN:VEVENT\nDTSTART;TZID=Europe/Berlin:20261104T100000\nSUMMARY:Krabbelgruppe\nEND:VEVENT";
     expect(pageSignals({ jsonLd: [], feeds: [], text: ics, links: [], jsRendered: false }, today)).toEqual({
       candidate: true,
+      signal: true,
       future: 1,
       reason: "iCal",
     });
@@ -265,10 +265,6 @@ describe("exploreSite (Breitensuche)", () => {
     ]);
     expect(r).toMatchObject({ fetches: 4, startFetches: 1, open: [] });
     expect(r.visited).toHaveLength(5);
-    // das Entdecken wie bisher: eine Stufe nach der anderen, zwei Klicks tief
-    const alle = site(pages);
-    await exploreSite(crawlScope(p, [p]), alle.fetchOne, FIND_CRAWL);
-    expect(alle.log).toEqual(["https://s.de/", "https://s.de/kurse", "https://s.de/a", "https://s.de/kurse/baby"]);
   });
 
   it("200 Seiten in sieben Ebenen: alle besucht (Plan 0102, Test Stufe 1)", async () => {
@@ -295,28 +291,7 @@ describe("exploreSite (Breitensuche)", () => {
     expect(s.log).toEqual(["https://s.de/", "https://s.de/f%FCr-babys"]);
   });
 
-  it("Restbudget geht im Entdecken an den Abruf (M4), in der Pflege gibt es keins", async () => {
-    const p = anbieter("s", "https://s.de/", []);
-    const links = Array.from({ length: 30 }, (_, i) => `<a href="/k${i}">Kurs ${i}</a>`).join("");
-    const pages: Record<string, string> = { "https://s.de/": html(links) };
-    for (let i = 0; i < 30; i++) pages[`https://s.de/k${i}`] = html("");
-    const budgets = async (rules?: typeof FIND_CRAWL) => {
-      const seen: number[] = [];
-      const s = site(pages);
-      const fetchOne = (url: string, remaining: number) => {
-        seen.push(remaining);
-        return s.fetchOne(url);
-      };
-      await exploreSite(crawlScope(p, [p]), fetchOne, rules);
-      return seen;
-    };
-    const alle = await budgets(FIND_CRAWL);
-    expect(alle.slice(0, 3)).toEqual([20, 19, 18]);
-    expect(alle.at(-1)).toBe(1);
-    expect(new Set(await budgets())).toEqual(new Set([Number.POSITIVE_INFINITY]));
-  });
-
-  it("wie die FBS: 13 Startseiten, Tiefe 2 wird trotzdem erreicht; im Entdecken nicht", async () => {
+  it("wie die FBS: 13 Startseiten, Tiefe 2 wird trotzdem erreicht", async () => {
     const programme = Array.from({ length: 13 }, (_, i) => ({ url: `https://f.de/p${i}` }));
     const p = anbieter("f", "https://f.de/", programme);
     const links = Array.from({ length: 10 }, (_, i) => `<a href="/k${i}">Kurs ${i}</a>`).join("");
@@ -329,9 +304,6 @@ describe("exploreSite (Breitensuche)", () => {
     const r = await exploreSite(crawlScope(p, [p]), s.fetchOne);
     expect(s.log).toContain("https://f.de/kursprogramm");
     expect(r.fetches).toBe(12);
-    // mit 20 Abrufen samt Startseiten bleiben nach 14 Startseiten nur 6 für Tiefe 1
-    const old = await exploreSite(crawlScope(p, [p]), site(pages).fetchOne, FIND_CRAWL);
-    expect(old.pages.map((x) => x.url)).not.toContain("https://f.de/kursprogramm");
   });
 
   it("Browser auf einer Startseite zählt nicht, in Tiefe 1 doppelt (wie Wix)", async () => {
@@ -340,18 +312,6 @@ describe("exploreSite (Breitensuche)", () => {
     const r = await exploreSite(crawlScope(p, [p]), async (url) => ({ ...(await s.fetchOne(url)), cost: 2 }));
     expect(r.startFetches).toBe(2);
     expect(r.fetches).toBe(2);
-  });
-
-  it("ohne freie Startseiten: höchstens 20 samt Startseiten (Modus alle, Plan 0050)", async () => {
-    const p = anbieter("s", "https://s.de/", []);
-    const links = Array.from({ length: 40 }, (_, i) => `<a href="/k${i}">Kurs ${i}</a>`).join("");
-    const pages: Record<string, string> = { "https://s.de/": html(links) };
-    for (let i = 0; i < 40; i++) pages[`https://s.de/k${i}`] = html("");
-    const s = site(pages);
-    const r = await exploreSite(crawlScope(p, [p]), s.fetchOne, FIND_CRAWL);
-    expect(r.fetches).toBe(20);
-    expect(r.startFetches).toBe(0);
-    expect(s.log).toHaveLength(20);
   });
 
   it("Plattform-Link und iframe der eigenen Website: ein Sprung, nicht weiter; fremde Websites nie", async () => {
@@ -525,7 +485,9 @@ describe("Woran die Erkundung endet (Plan 0102, E2)", () => {
       "https://s.de/a": html('<p>Baby</p><a href="/b">x</a>'),
       "https://s.de/b": html('<p>Sonstiges</p><a href="/a">x</a>'),
     });
-    const r = await exploreSite(scope, s.fetchOne, { keepsHtml: ({ page }) => page.text.includes("Baby") });
+    const r = await exploreSite(scope, s.fetchOne, {
+      keeps: ({ page }) => ({ html: page.text.includes("Baby"), links: page.text.includes("Baby") }),
+    });
     const kept = r.pages.flatMap((x) => (x.result.ok ? [[x.url, x.result.html !== "", x.result.page.text]] : []));
     expect(kept).toEqual([
       ["https://s.de/", true, "x\nx"],
@@ -665,6 +627,18 @@ describe("Zeit vorbei und Fortsetzung (Plan 0102, E3)", () => {
     expect(r.visited).not.toContain("https://s.de/k02");
     expect(r.ended).toEqual(["s.de: Frist"]);
     expect(r.gesperrt).toEqual([]);
+  });
+
+  it.each([
+    [{}, ["s.de"]],
+    [{ hasOwnDeadline: true as const }, []],
+  ])("läuft die Frist ab, endet der Host für alle nur, wenn sie für alle gilt (%o)", async (rules, ended) => {
+    const endedHosts = new Map<string, string>();
+    const s = many(5, () => ({ reason: "Frist", cost: 0, ohneAbruf: true, endsHost: true, isLate: true }));
+    const r = await exploreSite(scope, s.fetchOne, { endedHosts, ...rules });
+    expect(s.asked.filter((u) => u.startsWith("https://s.de/k"))).toHaveLength(1);
+    expect(r).toMatchObject({ ended: ["s.de: Frist"], open: { length: 5 } });
+    expect([...endedHosts.keys()]).toEqual(ended);
   });
 
   it("wehrt der Server ab, hört die Suche dort auf; das Gescheiterte steht hinten", async () => {
@@ -1053,13 +1027,12 @@ describe("Nachtrag 4: Nähe, Termin im Linktext, Zielgruppe (B, C, G)", () => {
 
   it("Datum, Uhrzeit oder Monat und Jahr im Linktext +1, höchstens einmal (Nachtrag 4, C, wie Herzschlag)", () => {
     const u = "https://h.de/herzzeit";
-    expect(linkScore(u, "HerzZeit", "pflege")).toBe(0);
-    expect(linkScore(u, "HerzZeit 12.01.–16.03.2027 · 14–15 Uhr", "pflege")).toBe(1);
-    expect(linkScore(u, "Programm im Februar 2027", "pflege")).toBe(2);
-    expect(linkScore(u, "um 9:30 Uhr", "pflege")).toBe(1);
-    // nur der Linktext, nicht der Pfad; mit `alle` nie
-    expect(linkScore("https://h.de/12.01./", "x", "pflege")).toBe(0);
-    expect(linkScore(u, "HerzZeit 12.01.", "alle")).toBe(0);
+    expect(linkScore(u, "HerzZeit")).toBe(0);
+    expect(linkScore(u, "HerzZeit 12.01.–16.03.2027 · 14–15 Uhr")).toBe(1);
+    expect(linkScore(u, "Programm im Februar 2027")).toBe(2);
+    expect(linkScore(u, "um 9:30 Uhr")).toBe(1);
+    // nur der Linktext, nicht der Pfad
+    expect(linkScore("https://h.de/12.01./", "x")).toBe(0);
   });
 
   it("Zielgruppe vor Form: ‚Kindersport‘ vor 60 Erwachsenenkursen (Nachtrag 4, G, wie Post SV)", async () => {
@@ -1070,54 +1043,26 @@ describe("Nachtrag 4: Nähe, Termin im Linktext, Zielgruppe (B, C, G)", () => {
     const s = site({ "https://ps.de/": html(`${adults}<a href="/zz">Kindersport</a>`), "https://ps.de/zz": html("") });
     await exploreSite(crawlScope(p, [p]), s.fetchOne);
     expect(s.log[1]).toBe("https://ps.de/zz");
-    expect(linkScore("https://ps.de/zz", "Kindersport", "alle")).toBe(0);
   });
 
   it("Altersangabe im Linktext zählt als Zielgruppe (Nachtrag 4, G, wie Herzschlag: ‚1,5-3 Jahre‘, ‚ab 6 Monaten‘)", () => {
-    expect(linkScore("https://h.de/nest", "BewegungsNest – 1,5-3 Jahre", "pflege")).toBe(2);
-    expect(linkScore("https://h.de/x", "ab 6 Monaten", "pflege")).toBe(2);
-    expect(linkScore("https://h.de/x", "0–12 Monate", "pflege")).toBe(2);
-    expect(linkScore("https://h.de/x", "BewegungsNest", "pflege")).toBe(0);
+    expect(linkScore("https://h.de/nest", "BewegungsNest – 1,5-3 Jahre")).toBe(2);
+    expect(linkScore("https://h.de/x", "ab 6 Monaten")).toBe(2);
+    expect(linkScore("https://h.de/x", "0–12 Monate")).toBe(2);
+    expect(linkScore("https://h.de/x", "BewegungsNest")).toBe(0);
   });
 
   it("Zielgruppe zählt einmal: ‚Eltern-Kind-Krabbelgruppe für Familien‘ gibt +2, nicht +4 (Nachtrag 4, G)", () => {
-    expect(linkScore("https://h.de/x", "Eltern-Kind-Krabbelgruppe für Familien", "pflege")).toBe(2);
-    expect(linkScore("https://h.de/x", "Eltern-Kind-Krabbelgruppe für Familien", "alle")).toBe(3);
-    expect(linkScore("https://h.de/kurse", "Babykurs", "pflege")).toBe(3);
+    expect(linkScore("https://h.de/x", "Eltern-Kind-Krabbelgruppe für Familien")).toBe(2);
+    expect(linkScore("https://h.de/kurse", "Babykurs")).toBe(3);
   });
 
-  it('`rank: "alle"` ordnet wie vor Nachtrag 4 (Nachtrag 4, M2)', async () => {
-    // ohne Feeds und ohne `?anmelden`: A gilt auch im Modus alle (Review Runde 3, Minor 6)
-    const pages = {
-      "https://s.de/reihe/januar.html": html(
-        '<a href="/reihe/februar.html">Februar 2027</a><a href="/zzz/kurs">Kurs</a><a href="/b">Babys</a><a href="/a">Über</a>',
-      ),
-      "https://s.de/": html('<a href="/kurse/baby">Babykurse</a>'),
-    };
-    const scope = findScope("https://s.de/reihe/januar.html", []);
-    const alle = site(pages);
-    await exploreSite(scope, alle.fetchOne, FIND_CRAWL);
-    // wie vor Nachtrag 4: Wörter je +1, dann Tiefe, dann URL; keine Nähe, kein Termin im Linktext
-    expect(alle.log).toEqual([
-      "https://s.de/reihe/januar.html",
-      "https://s.de/",
-      "https://s.de/kurse/baby",
-      "https://s.de/b",
-      "https://s.de/zzz/kurs",
-      "https://s.de/a",
-      "https://s.de/reihe/februar.html",
-    ]);
-    const pflege = site(pages);
-    await exploreSite(scope, pflege.fetchOne, { rank: "pflege" });
-    expect(pflege.log.slice(2, 4)).toEqual(["https://s.de/kurse/baby", "https://s.de/reihe/februar.html"]);
-  });
-
-  it("A gilt auch im Modus alle (Feeds und `?anmelden` ausgelassen)", async () => {
+  it("A gilt auch im Entdecken (Feeds und `?anmelden` ausgelassen)", async () => {
     const s = site({
       "https://s.de/": `<html><head><link type="application/rss+xml" href="/feed/"></head><body><a href="/k?anmelden">Kurs anmelden</a><a href="/k">Kurs</a></body></html>`,
       "https://s.de/k": html(""),
     });
-    await exploreSite(findScope("https://s.de/", []), s.fetchOne, FIND_CRAWL);
+    await exploreSite(findScope("https://s.de/", []), s.fetchOne);
     expect(s.log).toEqual(["https://s.de/", "https://s.de/k"]);
   });
 
@@ -1147,6 +1092,7 @@ describe("Nachtrag 4: Wortumbrüche (D) und Uhrzeitspanne (H)", () => {
   it("2 künftige Daten und eine Uhrzeitspanne sind ein Signal (Nachtrag 4, H, wie Mutherstudio)", () => {
     expect(pageSignals(page("Babymassage 20.01.27 – 17.03.27, 10:45 – 11:45 Uhr"), "2026-12-12")).toEqual({
       candidate: true,
+      signal: true,
       future: 2,
       reason: "2 künftige Daten mit Uhrzeit",
     });
@@ -1308,9 +1254,11 @@ describe("Nachtrag 5: gleicher Text (K), regelmäßige Zeile (H2), Blätter- und
   });
 
   it("regelmäßig mit Uhrzeit (Nachtrag 5, H2, wie famalie)", () => {
-    expect(pageSignals(page(FAM_TREFF), T)).toEqual({ candidate: true, future: 0, reason: "regelmäßig mit Uhrzeit" });
+    const regular = { candidate: true, signal: true, future: 0, reason: "regelmäßig mit Uhrzeit" };
+    expect(pageSignals(page(FAM_TREFF), T)).toEqual(regular);
     expect(pageSignals(page(FAM_KRABBEL), T)).toEqual({
       candidate: true,
+      signal: true,
       future: 0,
       reason: "regelmäßig mit Uhrzeit",
     });

@@ -42,6 +42,7 @@ describe("Abruf gefundener Seiten", () => {
     let started = 0;
     const session: BrowserSession = {
       render: async (url) => ({ status: 200, contentType: "text/html", finalUrl: url, body: HTML }),
+      open: () => Promise.reject(new Error("blättert nicht")),
       close: async () => undefined,
     };
     const open = async () => {

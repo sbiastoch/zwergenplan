@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Find } from "./discover.ts";
 import { emptyState } from "./discover-state.ts";
-import { addKlaerfall, checkQueue, endKlaerfall, klaerfallFinds, withoutExpired } from "./klaerfall.ts";
+import { addKlaerfall, checkOrder, endKlaerfall, klaerfallFinds, progressOf, withoutExpired } from "./klaerfall.ts";
 
 const find: Find = {
   name: "Krabbelzwerge",
@@ -49,27 +49,31 @@ describe("Klärfälle im Zustand (Plan 0050, E5)", () => {
     expect(addKlaerfall(s, find, "c", "kandidat", "2026-11-02").klaerfaelle).toEqual([]);
   });
 
-  it("wer nur auf Platz wartet, verfällt nach einem halben Jahr", () => {
-    const s = addKlaerfall(start, find, "G3", "lauf", "2026-01-01");
+  it("wer nur auf Zeit wartet, verfällt nach einem halben Jahr", () => {
+    const s = addKlaerfall(start, find, "Zeit", "lauf", "2026-01-01");
     expect(withoutExpired(s, "2026-06-01").klaerfaelle).toHaveLength(1);
     expect(withoutExpired(s, "2026-07-03").klaerfaelle).toEqual([]);
     const counted = addKlaerfall(s, find, "leer", "kandidat", "2026-02-01");
     expect(withoutExpired(counted, "2026-07-03").klaerfaelle).toHaveLength(1);
   });
 
-  it("alte Klärfälle belegen zuerst höchstens die Hälfte der Plätze und 20 Prüfungen", () => {
+  it("höchstens 20 alte Klärfälle kommen vor den neuen Funden", () => {
     const old = Array.from({ length: 22 }, (_, i) => ({ ...find, name: `alt${i}`, quelle: "klaerfall" }));
-    const all = [...old, { ...find, name: "neu" }];
-    const drain = (taken: number, maxNew = 10) => {
-      const q = checkQueue(all, maxNew);
-      const names: string[] = [];
-      while (!q.isEmpty()) names.push(q.next(taken)?.name ?? "");
-      return names;
-    };
-    expect(drain(0).indexOf("neu")).toBe(20);
-    expect(drain(5).slice(0, 2)).toEqual(["neu", "alt0"]);
-    expect(drain(0)).toHaveLength(23);
-    expect(drain(1, 1)[0]).toBe("neu");
+    const names = checkOrder([...old, { ...find, name: "neu" }]).map((f) => f.name);
+    expect(names.indexOf("neu")).toBe(20);
+    expect(names).toHaveLength(23);
+  });
+
+  it("merkt sich, wo der Lauf aufhörte; ein anderer Grund lässt den Fortschritt stehen (Plan 0102, Stufe 3)", () => {
+    const erkundung = { offen: [{ url: "https://krabbelzwerge.example.net/a", score: 3 }], besucht: "" };
+    let s = addKlaerfall(start, find, "keine Termine", "lauf", "2026-10-01", erkundung);
+    expect(progressOf(s, `${find.url}/`)).toEqual(erkundung);
+    s = addKlaerfall(s, find, "HTTP 503", "kandidat", "2026-10-02");
+    expect(progressOf(s, find.url)).toEqual(erkundung);
+    const next = { offen: [], besucht: "0123abcd" };
+    s = addKlaerfall(s, find, "keine Termine", "lauf", "2026-10-03", next);
+    expect(progressOf(s, find.url)).toEqual(next);
+    expect(progressOf(start, find.url)).toBeUndefined();
   });
 
   it("endKlaerfall beendet ihn (Aufnahme, Verwerfung, bekannt), andere bleiben", () => {

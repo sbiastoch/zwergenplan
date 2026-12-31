@@ -2,7 +2,8 @@
  * Quelle `navigator` des Entdeckens (Plan 0050, E2): Familien-Navigator der Frühen Hilfen NRW
  * (`fruehehilfen-online.nrw.de`, dieselbe Anwendung wie `guterstart.nrw.de`; Plan 0042), Parameter `einrichtungId`
  * (Düsseldorf: 39). Die Quelle kennt keine Region; sie gilt nur in NRW (Eintrag in `DISCOVER_SOURCES` mit Plan 0039).
- * - Ein Abruf: alle Angebote der Einrichtung (`searchredesign`, bis `NAVIGATOR_LIMIT`).
+ * - Ein Abruf: alle Angebote der Einrichtung (`searchredesign`). Die Schnittstelle verlangt eine Zahl; meldet sie mehr
+ *   Angebote, als sie lieferte, folgt ein zweiter mit der gemeldeten (`largerLimit`; Plan 0102, Stufe 3).
  * - Nur Angebote für 0–3 (`alter` „0 bis 1 Jahre“ oder „1 bis 3 Jahre“) mit Lage in der bbox oder ohne Lage.
  * - Fund ist die Website des Anbieters, ohne sie die des Trägers (`AnbieterUrl` bzw. `TraegerUrl`), je Website einmal.
  *   Genutzt werden nur Name, Website und Zahl der Angebote (Nutzerentscheid N2); Texte und Termine nicht.
@@ -16,7 +17,7 @@ import { type BBox, inBounds } from "../../../../../src/domain/geo.ts";
 import type { Find } from "../../discover.ts";
 import { normalizeUrl, parseUrl } from "../../url.ts";
 
-/** Grenze des Abrufs; Düsseldorf hatte am 2026-12-13 2509 Angebote */
+/** Womit der erste Abruf fragt; Düsseldorf hatte am 2026-12-13 2509 Angebote */
 export const NAVIGATOR_LIMIT = 3000;
 const API = "https://www.fruehehilfen-online.nrw.de/fhiangebot/searchredesign";
 const UNDER_THREE = new Set(["0 bis 1 Jahre", "1 bis 3 Jahre"]);
@@ -37,8 +38,14 @@ const Angebot = z.looseObject({
 export const NavigatorResponse = z.looseObject({ data: z.array(Angebot), totalcount: z.number().optional() });
 export type NavigatorResponse = z.infer<typeof NavigatorResponse>;
 
-export const navigatorUrl = (einrichtungId: number): string =>
-  `${API}?einrichtungId=${einrichtungId}&limit=${NAVIGATOR_LIMIT}`;
+export const navigatorUrl = (einrichtungId: number, limit = NAVIGATOR_LIMIT): string =>
+  `${API}?einrichtungId=${einrichtungId}&limit=${limit}`;
+
+/** Fehlt etwas in der Antwort auf `limit`: die Zahl für den nächsten Abruf; ohne `totalcount` das Doppelte */
+export function largerLimit({ data, totalcount }: NavigatorResponse, limit: number): number | undefined {
+  if (totalcount === undefined) return data.length >= limit ? limit * 2 : undefined;
+  return data.length < totalcount && totalcount > limit ? totalcount : undefined;
+}
 
 /** Adresse aus dem Formular; ohne Schema („www.…“) mit `https://`; der Host braucht einen Punkt („siehe Flyer“ nicht) */
 function website(raw: string | null | undefined): string | undefined {
@@ -102,7 +109,11 @@ export function navigatorFinds(
   const treffer = response.data.length;
   const total = response.totalcount ?? treffer;
   const warnings = [
-    ...(treffer < total || treffer >= NAVIGATOR_LIMIT
+    // Ohne Gesamtzahl merkt `largerLimit` nur an der vollen Seite, dass etwas fehlt
+    ...(treffer > 0 && response.totalcount === undefined
+      ? [`${quelle}: Antwort ohne Gesamtzahl (totalcount), ob alle ${treffer} Angebote dabei sind, ist offen`]
+      : []),
+    ...(treffer < total
       ? [`${quelle}: ${treffer} von ${total} Angeboten geliefert, Seitengrenze? Funde fehlen vielleicht`]
       : []),
     ...(treffer > 0 && usable === 0

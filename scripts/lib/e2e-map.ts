@@ -329,7 +329,7 @@ export const NO_E2E: readonly RegExp[] = [
   // Export von src/domain/schema.ts (schema:check) und die Vorlage der Icons (scripts/icons.ts schreibt public/)
   /^(schema|design)\//,
   // Konfiguration der statischen Gates und der Unit-Tests; check prüft sie, E2E liest sie nicht
-  /^(biome\.json|knip\.jsonc|lefthook\.yml|\.dependency-cruiser\.cjs|\.size-limit\.json|vitest\.(config|setup)\.ts)$/,
+  /^(biome\.json|knip\.jsonc|lefthook\.yml|\.dependency-cruiser\.cjs|\.size-limit\.json|vitest\.(browser\.)?(config|setup)\.ts)$/,
   // nur Typen der Vite-Umgebung; tsc prüft sie
   /^src\/env\.d\.ts$/,
   ...TEST_ONLY.map((p) => new RegExp(`^${p.replaceAll(".", "\\.")}$`)),

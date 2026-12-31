@@ -71,16 +71,9 @@ on:
         description: "nur mit stichprobe: schon gemessene Seiten meiden (evals/pflege-ziel1-gemessen.json, Plan 0049, Nachtrag 4)"
         type: boolean
         default: false
-      bootstrap:
-        description: "Bootstrap einer Region: G3-Grenze aus max_new statt 10"
-        type: boolean
-        default: false
       region:
         description: "nur diese Region (leer = Nürnberg und Fürth)"
         default: ""
-      max_new:
-        description: "G3 mit bootstrap: höchstens so viele neue Anbieter je Region"
-        default: "30"
       max_calls:
         description: "Bremse MAX_CALLS (Plan 0050, E8)"
         default: "1500"
@@ -151,11 +144,9 @@ jobs:
           INPUT_STICHPROBE: ${{ inputs.stichprobe }}
           INPUT_NETZ: ${{ inputs.netz }}
           INPUT_MEIDEN: ${{ inputs.meiden }}
-          INPUT_BOOTSTRAP: ${{ inputs.bootstrap }}
           INPUT_TERMS: ${{ inputs.terms }}
           INPUT_MAX_CALLS: ${{ inputs.max_calls }}
           INPUT_MAX_TOKENS: ${{ inputs.max_tokens }}
-          INPUT_MAX_NEW: ${{ inputs.max_new }}
           INPUT_EVAL: ${{ inputs.eval }}
           INPUT_MODEL: ${{ inputs.model }}
           INPUT_EFFORT: ${{ inputs.effort }}
@@ -343,13 +334,13 @@ jobs:
           [[ "$INPUT_MEIDEN" != true || -n "$INPUT_STICHPROBE" ]] || fehler "meiden nur mit stichprobe"
           if [[ "$lauf" == pflege ]]; then
             # Suche, Region und Modell gehören zum Entdecken
-            [[ "$INPUT_EVAL" != true && "$INPUT_BOOTSTRAP" != true ]] || fehler "pflege ohne eval und bootstrap"
+            [[ "$INPUT_EVAL" != true ]] || fehler "pflege ohne eval"
             [[ -z "$INPUT_MODEL$INPUT_EFFORT$INPUT_REGION$INPUT_TERMS" ]] \
               || fehler "pflege ohne model, effort, region und terms (Modell wie der Nachtlauf, Netz per netz)"
-            # Bremsen und G3 gelten nur fürs Entdecken: abweichend lieber ablehnen als übergehen
+            # Die Bremsen gelten nur fürs Entdecken: abweichend lieber ablehnen als übergehen
             # (Standardwerte wie die Eingaben oben, Test: discover-workflow.test.ts)
-            [[ "${INPUT_MAX_CALLS:-1500}" == 1500 && "${INPUT_MAX_TOKENS:-150000000}" == 150000000 \
-              && "${INPUT_MAX_NEW:-30}" == 30 ]] || fehler "max_calls, max_tokens und max_new gelten nur fürs Entdecken"
+            [[ "${INPUT_MAX_CALLS:-1500}" == 1500 && "${INPUT_MAX_TOKENS:-150000000}" == 150000000 ]] \
+              || fehler "max_calls und max_tokens gelten nur fürs Entdecken"
             [[ -z "$INPUT_ONLY" || -z "$INPUT_STICHPROBE" ]] || fehler "stichprobe oder only, nicht beides"
             # die Stichprobe misst an einer Katalogkopie (--katalog), das geht nur trocken
             [[ -z "$INPUT_STICHPROBE" || "$modus" == trocken ]] || fehler "stichprobe nur im Modus trocken"
@@ -458,10 +449,8 @@ jobs:
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           MODUS: ${{ needs.modus.outputs.modus }}
-          BOOTSTRAP: ${{ inputs.bootstrap }}
           REGION: ${{ inputs.region }}
           TERMS: ${{ inputs.terms }}
-          MAX_NEW: ${{ inputs.max_new }}
           MAX_CALLS: ${{ inputs.max_calls }}
           MAX_TOKENS: ${{ inputs.max_tokens }}
           EVAL: ${{ inputs.eval }}
@@ -480,7 +469,6 @@ jobs:
           args=()
           [[ "$MODUS" == trocken ]] && args+=(--dry-run)
           [[ "$MONAT" == true ]] && args+=(--monat)
-          [[ "$BOOTSTRAP" == true ]] && args+=(--bootstrap)
           [[ -n "$REGION" ]] && args+=(--region "$REGION")
           [[ -n "$TERMS" ]] && args+=(--terms "$TERMS")
           # Eval: Nürnberg und Fürth, Opus high, soweit model/effort nichts anderes sagen (Plan 0050, E7)
@@ -658,10 +646,6 @@ jobs:
         env:
           RUN_DIR: ${{ needs.entdecken.outputs.run_dir }}
           LAUF: ${{ needs.modus.outputs.lauf }}
-          # G3 des Entdeckens
-          BOOTSTRAP: ${{ inputs.bootstrap }}
-          MAX_NEW: ${{ inputs.max_new }}
-          REGION: ${{ inputs.region }}
           TOKEN: ${{ github.token }}
           GIT_AUTHOR_NAME: github-actions[bot]
           GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com

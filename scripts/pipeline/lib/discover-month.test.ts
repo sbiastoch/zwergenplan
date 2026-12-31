@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { byAge, isDone, quotaLeft, unfinishedRed, withAdopted, withDoneOf, withoutAdopted } from "./discover-month.ts";
+import { byAge, isDone, unfinishedRed, withDoneOf, withoutAdopted } from "./discover-month.ts";
 import { type DiscoverState, emptyState } from "./discover-state.ts";
 
 const TODAY = "2027-03-04";
@@ -49,14 +49,9 @@ describe("Monatslauf (Plan 0098, D4)", () => {
     expect(byAge(regions, [])).toEqual(["fuerth", "nuernberg"]);
   });
 
-  it("zehn neue Anbieter zählen über alle Läufe des Monats; was das Budget verwirft, zählt nicht", () => {
-    const seven = withAdopted(withAdopted(at(), 4, "2027-03-01"), 3, "2027-03-02");
-    expect(quotaLeft(seven, 10, TODAY)).toBe(3);
-    expect(quotaLeft(seven, 5, TODAY)).toBe(0);
-    expect(quotaLeft(seven, 10, "2027-04-01")).toBe(10);
+  it("was das Größenbudget verwirft, wartet als Klärfall des Laufs", () => {
     const find = { name: "Zwerge", url: "https://zwerge.example.net/", warum: "0–3", quelle: "suche:x" };
-    const less = withoutAdopted(seven, [find], "Budget rot", TODAY);
-    expect(quotaLeft(less, 10, TODAY)).toBe(4);
-    expect(less.klaerfaelle).toMatchObject([{ url: find.url, grund: "Budget rot", anzahl: 0 }]);
+    const { klaerfaelle } = withoutAdopted(at(), [find], "Budget rot", TODAY);
+    expect(klaerfaelle).toMatchObject([{ url: find.url, grund: "Budget rot", anzahl: 0 }]);
   });
 });

@@ -41,20 +41,17 @@ import {
   type Urteile,
 } from "./eval-discover.ts";
 import type { CallRecord } from "./extract.ts";
+import { fitIssueList } from "./github-text.ts";
 import { matchCandidate } from "./match.ts";
 import { isRelevant, joinWordBreaks } from "./relevance.ts";
 import { costSection } from "./report.ts";
 import { ratio } from "./similar.ts";
 import { hostOf, normalizeUrl, parseUrl } from "./url.ts";
 
-/** G3: höchstens so viele neue Anbieter je Lauf und Region (mit `--bootstrap` gilt `MAX_NEW`) */
-export const MAX_NEW_PER_RUN = 10;
 /** Wiedervorlage eines Kandidaten ohne Ertrag (E7.6): 8 Wochen */
 const WIEDERVORLAGE_DAYS = 56;
 /** Ähnlicher Name bei gleichem Host (E7.3); streng, weil ein verschluckter Anbieter teurer ist als eine Dublette */
 const NAME_RATIO = 0.7;
-/** Externe Links je Verzeichnisseite, die als Kandidat zählen */
-const MAX_DIRECTORY_FINDS = 30;
 /** Seiten ohne eigenes Angebot: Netzwerke, Karten, Suchmaschinen */
 const FOREIGN_HOSTS =
   /(^|\.)(facebook\.com|instagram\.com|youtube\.com|youtu\.be|twitter\.com|x\.com|tiktok\.com|linkedin\.com|xing\.com|pinterest\.\w+|whatsapp\.com|google\.\w+|goo\.gl|apple\.com|wikipedia\.org|openstreetmap\.org)$/;
@@ -263,7 +260,6 @@ export function directoryFinds(dir: Provider, links: ReadonlyArray<{ label: stri
       warum: `Eintrag im Verzeichnis ${dir.name}`,
       quelle: `verzeichnis:${dir.id}`,
     });
-    if (out.size >= MAX_DIRECTORY_FINDS) break;
   }
   return [...out.values()];
 }
@@ -274,9 +270,9 @@ export const searchMessage = (term: string, region: RegionId): string =>
 
 /** Antwort der Websuche (E7.2) */
 const SearchResponse = z.strictObject({
-  kandidaten: z
-    .array(z.strictObject({ name: z.string().min(1).max(160), url: z.string().min(1), warum: z.string().max(400) }))
-    .max(20),
+  kandidaten: z.array(
+    z.strictObject({ name: z.string().min(1).max(160), url: z.string().min(1), warum: z.string().max(400) }),
+  ),
 });
 
 /** JSON Schema ohne `$schema` (die CLI 2.1.296 bricht sonst ab, Stufe 2) */
@@ -304,21 +300,16 @@ const AssessEntrySchema = z.strictObject({
   url: z.string(),
   /** Alter, das der Anbieter insgesamt bedient (vollendete Monate) */
   age: z.strictObject({ minMonths: z.int().min(0).max(216), maxMonths: z.int().min(0).max(216) }).optional(),
-  programme: z
-    .array(
-      z.strictObject({
-        url: z.string(),
-        kind: z.enum(["html", "pdf", "ical", "json-api"]),
-        render: z.literal("browser").optional(),
-        use: z.enum(["termine", "verfuegbarkeit", "info"]),
-      }),
-    )
-    // alle vorgeschlagenen Seiten gehen in den Beweis, höchstens 20 (Plan 0050, E4.2, E4.4)
-    .max(20),
-  venues: z
-    .array(z.strictObject({ name: z.string().min(1), address: z.string().min(5) }))
-    .min(1)
-    .max(20),
+  // alle vorgeschlagenen Seiten gehen in den Beweis (Plan 0050, E4.2, E4.4)
+  programme: z.array(
+    z.strictObject({
+      url: z.string(),
+      kind: z.enum(["html", "pdf", "ical", "json-api"]),
+      render: z.literal("browser").optional(),
+      use: z.enum(["termine", "verfuegbarkeit", "info"]),
+    }),
+  ),
+  venues: z.array(z.strictObject({ name: z.string().min(1), address: z.string().min(5) })).min(1),
   availability: z.enum(["ja", "teilweise", "nein", "unbekannt"]),
 });
 export type AssessEntry = z.infer<typeof AssessEntrySchema>;
@@ -675,7 +666,7 @@ export interface RegionReport {
   klaerfaelle: Array<{ find: Find; grund: string; stufe?: Stufe; orte?: Adopted["orte"] }>;
   /** Zeit, Bremse oder Abbruch ließen Suche oder Kandidaten offen */
   incomplete?: true;
-  /** nach dem Vorfilter übrig, aber nicht bewertet (G3, Bremse, Zeitbudget, Abbruch) */
+  /** nach dem Vorfilter übrig, aber nicht bewertet (Bremse, Zeitbudget, Abbruch) */
   unassessed?: Find[];
   hints: string[];
 }
@@ -850,7 +841,7 @@ export function hiddenEval(
         ...base,
         ergebnis: "nicht bewertet",
         url: u.url,
-        grund: "Lauf vor dem Bewerten beendet (G3, Bremse, Zeit)",
+        grund: "Lauf vor dem Bewerten beendet (Bremse, Zeit)",
       };
     const d = dropped.find((x) => matchesProvider(x.find, p));
     if (d) return { ...base, ergebnis: "vorfilter", url: d.find.url, grund: d.grund };
@@ -994,6 +985,7 @@ function validity(r: DiscoverReport): string {
     ...(r.abort ? [`Abbruch ${r.abort}`] : []),
     ...(r.brake ? [`Bremse ${r.brake}`] : []),
     ...(r.budgetHit ? ["Zeitbudget"] : []),
+    ...(!r.budgetHit && r.regions.some((x) => x.unassessed?.length) ? ["Kandidaten nicht bewertet"] : []),
   ];
   return why.length === 0 ? "ja" : `nein (${why.join(", ")})`;
 }
@@ -1109,7 +1101,7 @@ export function newProvidersIssue(
     body: [
       `Das Entdecken (Plan 0032, E7) hat ${lines.length} neue Anbieter aufgenommen:`,
       "",
-      ...lines,
+      ...fitIssueList(lines),
       "",
       "Nur zur Kenntnis: Über Anbieter und Angebote hat ein Richter geurteilt, der Nachtlauf prüft die Angebote alle " +
         "30 Tage nach und nimmt falsche heraus (Plan 0098).",

@@ -279,7 +279,6 @@ const run = (d: ReturnType<typeof tempData>, f: Fakes, over: Partial<DiscoverOpt
     today: TODAY,
     now: () => NOW,
     dryRun: true,
-    maxNew: 10,
     terms: ["Krabbelgruppe"],
     brakes: DISCOVER_BRAKES,
     budgetMin: 90,
@@ -592,26 +591,6 @@ describe("runDiscover (Plan 0032, E7)", () => {
     expect(state.zurueckgestellt[0]).toMatchObject({ url: SITE, wiedervorlage: "2026-12-06" });
   });
 
-  it("G3: höchstens maxNew neue Anbieter, Rest nicht bewertet", async () => {
-    const d = tempData();
-    const other = "https://zwerge.example.net/";
-    const r = await run(
-      d,
-      {
-        search: kandidaten({ name: "Krabbelzwerge Gostenhof", url: SITE }, { name: "Musikzwerge Süd", url: other }),
-        assess: {
-          [SITE]: assessOk("Krabbelzwerge Gostenhof"),
-          [other]: { ...assessOk("Musikzwerge Süd"), eintrag: { ...assessOk("Musikzwerge Süd").eintrag, url: other } },
-        },
-      },
-      { maxNew: 1 },
-    );
-    expect(r.regions[0]?.adopted.map((a) => a.id)).toEqual(["krabbelzwerge-gostenhof"]);
-    expect(r.regions[0]?.hints.join()).toMatch(
-      /G3: höchstens 1 neue Anbieter in diesem Lauf, 1 Kandidaten nicht bewertet/,
-    );
-  });
-
   it("G1 rot (GateError): Klärfall, Katalog und Rohdatei wie vorher, Lauf geht weiter", async () => {
     const d = tempData();
     const r = await run(
@@ -738,7 +717,7 @@ describe("runDiscover (Plan 0032, E7)", () => {
 
   it("--eval: ausgeblendeter Anbieter wird wiedergefunden, Ertrag gegen die Referenz, G2 bleibt grün", async () => {
     const d = tempData();
-    // Zustand und G3 zählen im Eval nicht (Plan 0050, E6): zurückgestellt, offener Klärfall, maxNew 1
+    // der Zustand zählt im Eval nicht (Plan 0050, E6): zurückgestellt, offener Klärfall
     const pending = find("Krabbelzwerge Gostenhof", SITE);
     const held = addKlaerfall(
       postpone(emptyState("nuernberg"), pending, "kein Ertrag", TODAY),
@@ -788,7 +767,6 @@ describe("runDiscover (Plan 0032, E7)", () => {
       d,
       {},
       {
-        maxNew: 1,
         eval: {
           ids: ["turnverein-beispiel", "theater-beispiel"],
           alt: ["theater-beispiel"],
@@ -885,23 +863,15 @@ describe("Monatslauf (Plan 0098, D4)", () => {
   const stateIn = (d: ReturnType<typeof tempData>, region = "nuernberg") =>
     DiscoverState.parse(JSON.parse(readFileSync(join(d.dataDir, "discover", `${region}.json`), "utf8")));
 
-  it("vollständig: Der Tag steht im Zustand, die Aufnahmen zählen für den Monat", async () => {
+  it("vollständig: Der Tag steht im Zustand", async () => {
     const d = tempData();
     // die zweite nennt dieselbe Kursseite und ist damit bekannt
     const r = await run(d, two, live);
     expect(r.regions[0]?.incomplete).toBeUndefined();
-    expect(stateIn(d)).toMatchObject({ entdeckt: TODAY, aufgenommen: { monat: "2026-10", zahl: 1 } });
+    expect(stateIn(d)).toMatchObject({ entdeckt: TODAY });
     expect(JSON.parse(readFileSync(join(d.runDir, "aufgenommen.json"), "utf8"))).toEqual(
       r.regions[0]?.adopted.map(({ id, find }) => ({ id, region: "nuernberg", find })),
     );
-  });
-
-  it("G3 zählt über die Läufe des Monats; ein Ende durch G3 ist vollständig", async () => {
-    const d = tempData();
-    putState(d, { ...emptyState("nuernberg"), aufgenommen: { monat: "2026-10", zahl: 9 } });
-    const r = await run(d, two, live);
-    expect(r.regions[0]?.adopted).toHaveLength(1);
-    expect(stateIn(d)).toMatchObject({ entdeckt: TODAY, aufgenommen: { zahl: 10 } });
   });
 
   it("nicht vollständig: Bremse, nur ein Teil der Suchbegriffe", async () => {
@@ -994,7 +964,8 @@ describe("Monatslauf (Plan 0098, D4)", () => {
           searched.add(region);
           return base.search(term, region, signal);
         },
-        crawlFetch: (scope, signal) => crawlFetcher(scope, { queue: hostQueue(), browser, fetchImpl, signal }),
+        crawlFetch: (scope, { signal, endedHosts }) =>
+          crawlFetcher(scope, { queue: hostQueue(), browser, fetchImpl, signal, endedHosts }),
       },
     });
     resetHttp();
@@ -1157,20 +1128,38 @@ describe("Härte: Orte und Klärfälle (Plan 0050, E5)", () => {
 
   describe("nur die Fund-Seite kam vor der Frist", () => {
     const reason = "Zeit des Laufs reicht nicht (Crawl-delay 600 s)";
-    const partly: DiscoverDeps["crawlFetch"] = (scope, signal) => {
-      const first = crawlVia(async (url) => page(url, HOME))(scope, signal);
-      return async (url, remaining) =>
-        url === KURSE ? { ok: false, url, reason, cost: 0, ohneAbruf: true, endsHost: true } : first(url, remaining);
+    const partly: DiscoverDeps["crawlFetch"] = (scope, o) => {
+      const first = crawlVia(async (url) => page(url, HOME))(scope, o);
+      return async (url) =>
+        url === KURSE ? { ok: false, url, reason, cost: 0, ohneAbruf: true, endsHost: true } : first(url);
     };
     const rejecting = { ...one(), assess: { [SITE]: { entscheidung: "verwerfen", grund: "kein Programm" } } };
     const slow = { ...live, deps: { ...deps(rejecting), crawlFetch: partly } };
 
-    it("ein Nein zählt nicht, die Region ist nicht fertig", async () => {
+    const waits = {
+      anzahl: 0,
+      grund: expect.stringContaining("1 gefundene Adressen noch nicht gelesen"),
+      erkundung: { offen: [{ url: KURSE }] },
+    };
+
+    it("ein Nein zählt nicht: Er wartet mit der offenen Seite, die Region ist fertig", async () => {
       const d = tempData();
       const r = await run(d, {}, slow);
       expect(r.regions[0]?.rejected).toEqual([]);
-      expect(stateOf(d).klaerfaelle[0]).toMatchObject({ anzahl: 0, grund: expect.stringContaining(reason) });
-      expect(stateOf(d).entdeckt).toBeUndefined();
+      expect(r.regions[0]?.hints.join("\n")).toContain(reason);
+      expect(stateOf(d).klaerfaelle[0]).toMatchObject(waits);
+      expect(stateOf(d).entdeckt).toBe(TODAY);
+      // nach einem halben Jahr ohne Fortschritt ist er weg
+      await run(d, { search: {} }, { ...live, today: "2027-04-20", deps: deps({}) });
+      expect(stateOf(d).klaerfaelle).toEqual([]);
+    });
+
+    it("ein Nein des Anbieter-Richters genauso", async () => {
+      const d = tempData();
+      const f = one({ geocode: async () => GOSTENHOF, judge: () => ({ kind: "vermittler", reason: "nur Links" }) });
+      const r = await run(d, f, { ...live, deps: { ...deps(f), crawlFetch: partly } });
+      expect(r.regions[0]?.rejected).toEqual([]);
+      expect(stateOf(d).klaerfaelle[0]).toMatchObject(waits);
     });
 
     it("„kein Ertrag“ zählt genauso wenig", async () => {
@@ -1178,30 +1167,54 @@ describe("Härte: Orte und Klärfälle (Plan 0050, E5)", () => {
       const f = one({ geocode: async () => GOSTENHOF, empty: ["krabbelzwerge-gostenhof"] });
       const r = await run(d, f, { ...live, deps: { ...deps(f), crawlFetch: partly } });
       expect(r.regions[0]?.rejected).toEqual([]);
-      expect(stateOf(d).klaerfaelle[0]).toMatchObject({ anzahl: 0, grund: expect.stringContaining(reason) });
+      expect(stateOf(d).klaerfaelle[0]).toMatchObject(waits);
     });
+  });
 
-    it("wieder zu langsam: Die Region wird fertig, im dritten Monat ruht er", async () => {
-      const d = tempData();
-      await run(d, {}, slow);
-      await run(d, {}, slow);
-      expect(stateOf(d).klaerfaelle[0]).toMatchObject({ anzahl: 1, grund: expect.stringContaining("kein Programm") });
-      expect(stateOf(d).entdeckt).toBe(TODAY);
-      await run(d, {}, { ...slow, today: "2026-11-02" });
-      await run(d, {}, { ...slow, today: "2026-12-07" });
-      expect(stateOf(d).klaerfaelle).toEqual([]);
-      expect(stateOf(d).zurueckgestellt[0]).toMatchObject({ url: SITE, wiedervorlage: "2027-06-07" });
-    });
+  it("endet die Zeit, während ein alter Klärfall auf einen Platz beim Bewerten wartet, zählt das nicht gegen ihn", async () => {
+    const d = tempData();
+    const [first, second] = ["https://a.example.net/", "https://b.example.net/"] as const;
+    let state = emptyState("nuernberg");
+    for (const url of [first, second])
+      state = addKlaerfall(state, { name: url, url, warum: "0–3", quelle: "suche:x" }, "Zeit", "lauf", "2026-09-05");
+    mkdirSync(join(d.dataDir, "discover"), { recursive: true });
+    writeFileSync(join(d.dataDir, "discover", "nuernberg.json"), JSON.stringify(state));
+    let ms = 0;
+    const base = deps({});
+    const assessed: string[] = [];
+    await run(
+      d,
+      {},
+      {
+        ...live,
+        concurrency: 1,
+        clock: () => ms,
+        deps: {
+          ...base,
+          assess: async (find, ...rest) => {
+            assessed.push(find.url);
+            // beide sind erkundet, bevor die Zeit um ist
+            await new Promise((done) => setTimeout(done, 50));
+            ms += 100 * 60_000;
+            return base.assess(find, ...rest);
+          },
+        },
+      },
+    );
+    expect(assessed).toHaveLength(1);
+    const waiting = stateOf(d).klaerfaelle.find((k) => k.url !== assessed[0]);
+    expect(waiting).toMatchObject({ anzahl: 0, grund: "Lauf vor dem Bewerten beendet" });
+    expect(stateOf(d).entdeckt).toBeUndefined();
   });
 
   it("die Zeit endet mitten in der Prüfung: beim ersten Mal am Lauf, bei einem offenen Klärfall an ihm", async () => {
     const d = tempData();
     const base = deps(one());
-    const slow: DiscoverDeps["crawlFetch"] = (scope, signal) => {
-      const fetchPage = base.crawlFetch(scope, signal);
-      return async (url, remaining) => {
+    const slow: DiscoverDeps["crawlFetch"] = (scope, o) => {
+      const fetchPage = base.crawlFetch(scope, o);
+      return async (url) => {
         await new Promise((done) => setTimeout(done, 350));
-        return fetchPage(url, remaining);
+        return fetchPage(url);
       };
     };
     const o = { ...live, budgetMin: 0.3 / 60, deps: { ...base, crawlFetch: slow } };
@@ -1414,14 +1427,15 @@ describe("Härte: Orte und Klärfälle (Plan 0050, E5)", () => {
     expect(r.regions[0]?.rejected).toEqual([]);
   });
 
-  it("vor dem Bewerten beendet (G3): live ein Klärfall am Lauf mit anzahl 0, trocken keiner", async () => {
+  it("vor dem Bewerten beendet (Bremse): live ein Klärfall am Lauf mit anzahl 0, trocken keiner", async () => {
     const d = tempData();
-    await run(d, one(), { ...live, maxNew: 0 });
+    const brakes = { maxCalls: 1, maxTokens: 1e9 };
+    await run(d, one(), { ...live, brakes });
     expect(stateOf(d).klaerfaelle).toEqual([
       expect.objectContaining({ url: SITE, anzahl: 0, grund: "Lauf vor dem Bewerten beendet" }),
     ]);
     const dry = tempData();
-    await run(dry, one(), { maxNew: 0 });
+    await run(dry, one(), { brakes });
     const state = DiscoverState.parse(JSON.parse(readFileSync(join(dry.runDir, "nuernberg.json"), "utf8")));
     expect(state.klaerfaelle).toEqual([]);
   });
@@ -1719,10 +1733,10 @@ describe("Tiefe: Seitenfinder, Ertrag je Seite, zweite Runde, Parallelität (Pla
         // die Erkundung ruft die gesperrte Seite nicht ab (Vorprüfung, Plan 0049, Nachtrag 4, A)
         crawlFetch: (scope, signal) => {
           const one = siteOf({ [SITE]: linking(KURSE, KURSE2, PDF) })(scope, signal);
-          return async (url, remaining) =>
+          return async (url) =>
             url === PDF
               ? { ok: false, url, reason: "robots.txt sperrt /medien/", cost: 0, gesperrt: true, ohneAbruf: true }
-              : one(url, remaining);
+              : one(url);
         },
         robotsBlocked: async (urls) => new Set(urls.filter((u) => u === PDF)),
         extractor: unitExtractor((url) => url === KURSE2),
@@ -1868,8 +1882,8 @@ describe("Tiefe: Seitenfinder, Ertrag je Seite, zweite Runde, Parallelität (Pla
     expect(r.regions[0]?.unassessed).toHaveLength(4);
   });
 
-  it("G3 mit vier parallelen Kandidaten: nie mehr als G3 Aufnahmen", async () => {
-    const urls = ["a", "b", "c", "d", "e", "f"].map((h) => `https://${h}.example.net/`);
+  it("nimmt alle auf, die bestehen, auch mehr als zehn (Plan 0102, Stufe 3)", async () => {
+    const urls = [..."abcdefghijkl"].map((h) => `https://${h}.example.net/`);
     const f: Fakes = {
       search: kandidaten(...urls.map((url, i) => ({ name: `Zwerge Nummer ${i}`, url }))),
       assess: Object.fromEntries(
@@ -1889,7 +1903,6 @@ describe("Tiefe: Seitenfinder, Ertrag je Seite, zweite Runde, Parallelität (Pla
       }),
     };
     const r = await run(tempData(), f, {
-      maxNew: 2,
       concurrency: 4,
       deps: {
         ...deps(f),
@@ -1897,11 +1910,299 @@ describe("Tiefe: Seitenfinder, Ertrag je Seite, zweite Runde, Parallelität (Pla
         extractor: unitExtractor(() => true),
       },
     });
-    expect(r.regions[0]?.adopted).toHaveLength(2);
-    expect(r.calls.filter((c) => c.step === "assess")).toHaveLength(2);
-    expect(r.regions[0]?.hints.join()).toMatch(
-      /G3: höchstens 2 neue Anbieter in diesem Lauf, 4 Kandidaten nicht bewertet/,
-    );
+    expect(r.regions[0]?.adopted).toHaveLength(12);
+    expect(r.calls.filter((c) => c.step === "assess")).toHaveLength(12);
+  });
+
+  describe("wie lange ein Kandidat erkundet wird (Plan 0102, Stufe 3)", () => {
+    const paths = Array.from({ length: 20 }, (_, n) => `${SITE}kurse/${n}`);
+    const NO = { entscheidung: "verwerfen", grund: "nur für Erwachsene" };
+    /** Uhr, die nur der Test stellt */
+    const watch = () => {
+      let ms = 0;
+      return {
+        clock: () => ms,
+        pass: (min: number) => {
+          ms += min * 60_000;
+        },
+      };
+    };
+
+    const stateOf = (d: ReturnType<typeof tempData>) =>
+      DiscoverState.parse(JSON.parse(readFileSync(join(d.dataDir, "discover", "nuernberg.json"), "utf8")));
+
+    it("bis Seiten mit Terminen für Kleine die Nachricht füllen; der nächste Lauf liest weiter, bis alles gelesen ist", async () => {
+      const kurs = (n: number) =>
+        `<h1>Krabbelgruppe ${"abcdefghijklmnopqrst"[n]}</h1><p>07.12.2026, 14.12.2026, 21.12.2026</p><p>${"Babys spielen. ".repeat(8_000)}</p>`;
+      const log: string[] = [];
+      const f: Fakes = { search: kandidaten({ name: "Krabbelzwerge", url: SITE }), assess: { [SITE]: NO } };
+      const d = tempData();
+      const again = () =>
+        run(d, f, {
+          dryRun: false,
+          deps: {
+            ...deps(f),
+            crawlFetch: crawlVia(async (url) => {
+              log.push(url);
+              const n = paths.indexOf(url);
+              return page(url, n >= 0 ? kurs(n) : linking(...paths));
+            }),
+          },
+        });
+      const r = await again();
+      // je Seite 120 000 Zeichen, jede bekommt höchstens die Hälfte des Rests: nach sieben ist er kleiner als ein Ausschnitt
+      expect(log.filter((u) => paths.includes(u))).toHaveLength(7);
+      expect(r.regions[0]?.rejected).toEqual([]);
+      expect(r.regions[0]?.hints).toContain(
+        "Krabbelzwerge: 13 gefundene Adressen nicht gelesen (Nachricht ans Bewerten voll)",
+      );
+      const [open] = stateOf(d).klaerfaelle;
+      expect(open).toMatchObject({ url: SITE, anzahl: 0, erkundung: { offen: { length: 13 } } });
+
+      expect((await again()).regions[0]?.rejected).toEqual([]);
+      expect(stateOf(d).klaerfaelle[0]?.erkundung?.offen).toHaveLength(6);
+      const last = await again();
+      expect(last.regions[0]?.rejected).toHaveLength(1);
+      expect(stateOf(d)).toMatchObject({ klaerfaelle: [], zurueckgestellt: [{ url: SITE }] });
+      // jede Kursseite genau einmal
+      expect(log.filter((u) => paths.includes(u)).toSorted()).toEqual(paths.toSorted());
+    });
+
+    it("Seiten, die aus der Website hinaus weiterleiten, füllen die Nachricht nicht", async () => {
+      const log: string[] = [];
+      const f: Fakes = { search: kandidaten({ name: "Krabbelzwerge", url: SITE }), assess: { [SITE]: NO } };
+      await run(tempData(), f, {
+        deps: {
+          ...deps(f),
+          crawlFetch: crawlVia(async (url) => {
+            log.push(url);
+            const n = paths.indexOf(url);
+            if (n < 0) return page(url, linking(...paths));
+            const text = `<p>Krabbelgruppe 07.12.2026, 14.12.2026, 21.12.2026</p><p>${`Babys ${n}. `.repeat(20_000)}</p>`;
+            return page(`https://fremd.example.org/${n}`, text);
+          }),
+        },
+      });
+      expect(log.filter((u) => paths.includes(u))).toHaveLength(20);
+    });
+
+    it("längstens die halbe Restzeit; dann ist Verworfenes ein Klärfall, denn vielleicht fehlte gerade die Kursseite", async () => {
+      const w = watch();
+      const log: string[] = [];
+      const f: Fakes = { search: kandidaten({ name: "Krabbelzwerge", url: SITE }), assess: { [SITE]: NO } };
+      const r = await run(tempData(), f, {
+        clock: w.clock,
+        deps: {
+          ...deps(f),
+          crawlFetch: crawlVia(async (url) => {
+            log.push(url);
+            w.pass(10);
+            return page(url, linking(...paths));
+          }),
+        },
+      });
+      // 90 Minuten Budget, je Seite 10
+      expect(log).toHaveLength(5);
+      expect(r.regions[0]?.rejected).toEqual([]);
+      expect(r.regions[0]?.klaerfaelle.map((k) => k.grund)).toEqual([
+        "nur für Erwachsene (16 gefundene Adressen noch nicht gelesen)",
+      ]);
+      expect(r.regions[0]?.hints).toContain("Krabbelzwerge: 16 gefundene Adressen nicht gelesen (Zeit)");
+    });
+
+    it("Websites ohne Ende halten die dahinter nicht auf: Wer wartet, teilt die Zeit mit ihnen", async () => {
+      const w = watch();
+      const endless = Array.from({ length: 12 }, (_, i) => `https://e${i}.example.net/`);
+      const small = "https://klein.example.net/";
+      const f: Fakes = {
+        search: kandidaten(...[...endless, small].map((url, i) => ({ name: `Zwerge Nummer ${i}`, url }))),
+      };
+      const assessed: string[] = [];
+      const base = deps(f);
+      await run(tempData(), f, {
+        clock: w.clock,
+        deps: {
+          ...base,
+          assess: async (x, ...rest) => {
+            assessed.push(x.url);
+            return base.assess(x, ...rest);
+          },
+          crawlFetch: crawlVia(async (url) => {
+            w.pass(0.1);
+            if (url.startsWith(small)) return page(url, linking());
+            const n = Number(new URL(url).searchParams.get("n"));
+            const next = [1, 2].map((k) => `${new URL(url).origin}/?n=${n * 2 + k}`);
+            return page(url, `${linking(...next)}<p>Kurs ${n}, Seite ${url.length}</p>`);
+          }),
+        },
+      });
+      expect(assessed).toHaveLength(13);
+      expect(assessed).toContain(small);
+    });
+
+    it("eine Website ohne Ende nimmt der nächsten Region keine Zeit", async () => {
+      const w = watch();
+      const small = "https://klein.example.net/";
+      const base = deps({});
+      const assessed: string[] = [];
+      await run(
+        tempData(),
+        {},
+        {
+          clock: w.clock,
+          regions: ["fuerth", "nuernberg"],
+          deps: {
+            ...base,
+            search: async (term, region) => {
+              const url = region === "fuerth" ? "https://e.example.net/" : small;
+              const output = { kandidaten: [{ name: `Zwerge ${region}`, url, warum: "0–3" }] };
+              return { output, call: call("search", term), abort: null };
+            },
+            assess: async (x, ...rest) => {
+              assessed.push(x.url);
+              if (x.url !== small) w.pass(20);
+              return base.assess(x, ...rest);
+            },
+            crawlFetch: crawlVia(async (url) => {
+              w.pass(1);
+              if (url.startsWith(small)) return page(url, linking());
+              const n = Number(new URL(url).searchParams.get("n"));
+              const next = [1, 2].map((k) => `${new URL(url).origin}/?n=${n * 2 + k}`);
+              return page(url, `${linking(...next)}<p>Kurs ${n}, Seite ${url.length}</p>`);
+            }),
+          },
+        },
+      );
+      expect(assessed).toEqual(["https://e.example.net/", small]);
+      // die Hälfte des Anteils von 45 Minuten für die erste, 20 fürs Bewerten, eine für die zweite
+      expect(w.clock() / 60_000).toBeLessThanOrEqual(45);
+    });
+
+    it("keine Programmseite kam, weil die Zeit um war: Klärfall des Laufs", async () => {
+      const w = watch();
+      const d = tempData();
+      const f: Fakes = {
+        search: kandidaten({ name: "Krabbelzwerge", url: SITE }),
+        assess: { [SITE]: assessOk("Krabbelzwerge") },
+      };
+      await run(d, f, {
+        clock: w.clock,
+        dryRun: false,
+        deps: {
+          ...deps(f),
+          fetchInputs: async (...args) => {
+            const r = await fakeFetchInputs(args[0], args[1]);
+            w.pass(100);
+            for (const x of Object.values(r.inputs))
+              x.units = x.units.map((u) => ({ ...u, status: "fehler", reason: "Zeit", klasse: "voruebergehend" }));
+            return r;
+          },
+        },
+      });
+      expect(stateOf(d).klaerfaelle).toMatchObject([{ grund: "Lauf im Ertragsbeweis beendet", anzahl: 0 }]);
+    });
+
+    it("die Zeit endet mitten im Beweis: Klärfall des Laufs, nicht „kein Ertrag“", async () => {
+      const w = watch();
+      const d = tempData();
+      const f: Fakes = {
+        search: kandidaten({ name: "Krabbelzwerge", url: SITE }),
+        assess: { [SITE]: withPages("Krabbelzwerge", [`${SITE}a`, `${SITE}b`]) },
+      };
+      const seen: string[] = [];
+      const extract = unitExtractor(() => false, seen);
+      const r = await run(d, f, {
+        clock: w.clock,
+        dryRun: false,
+        deps: {
+          ...deps(f),
+          crawlFetch: crawlVia(async (url) => page(url, linking(`${SITE}a`, `${SITE}b`))),
+          extractor: async (...args) => {
+            w.pass(100);
+            return extract(...args);
+          },
+        },
+      });
+      expect(seen).toHaveLength(1);
+      expect(r.regions[0]?.rejected).toEqual([]);
+      const state = DiscoverState.parse(
+        JSON.parse(readFileSync(join(d.dataDir, "discover", "nuernberg.json"), "utf8")),
+      );
+      expect(state.klaerfaelle).toMatchObject([{ url: SITE, grund: "Lauf im Ertragsbeweis beendet" }]);
+    });
+
+    it("HTTP 429: Beide Kandidaten des Hosts warten auf den nächsten Lauf, mit dem Grund, und zählen nicht", async () => {
+      const [a, b] = ["https://www.eversports.de/s/a", "https://www.eversports.de/s/b"] as const;
+      const f: Fakes = { search: kandidaten({ name: "Zwerge A", url: a }, { name: "Mäuse B", url: b }) };
+      const d = tempData();
+      const asked: string[] = [];
+      await run(d, f, {
+        dryRun: false,
+        deps: {
+          ...deps(f),
+          crawlFetch:
+            (_scope, { endedHosts }) =>
+            async (url) => {
+              const why = endedHosts.get("eversports.de") ?? endedHosts.get("www.eversports.de");
+              if (why === undefined) asked.push(url);
+              return {
+                ok: false,
+                url,
+                reason: why ?? "HTTP 429",
+                endsHost: true,
+                ...(why === undefined ? { cost: 1 } : { cost: 0, ohneAbruf: true }),
+              };
+            },
+        },
+      });
+      const { klaerfaelle, zurueckgestellt } = stateOf(d);
+      expect(zurueckgestellt).toEqual([]);
+      expect(klaerfaelle.map((k) => [k.url, k.anzahl]).toSorted()).toEqual([
+        [a, 0],
+        [b, 0],
+      ]);
+      for (const k of klaerfaelle) expect(k.grund).toContain("HTTP 429");
+      expect(asked.length).toBeGreaterThan(0);
+    });
+
+    it("ein beendeter Host bekommt auch vom nächsten Kandidaten keine Anfrage mehr", async () => {
+      const shared: ReadonlyMap<string, string>[] = [];
+      const f: Fakes = {
+        search: kandidaten({ name: "Zwerge A", url: "https://a.example.net/" }, { name: "Zwerge B", url: SITE }),
+      };
+      const plain = deps(f).crawlFetch;
+      await run(tempData(), f, {
+        deps: {
+          ...deps(f),
+          crawlFetch: (scope, o) => {
+            shared.push(o.endedHosts);
+            return plain(scope, o);
+          },
+        },
+      });
+      expect(shared).toHaveLength(2);
+      expect(shared[0]).toBe(shared[1]);
+    });
+
+    it("scheitert das Modell, vielleicht an der Länge, ist die zweite Nachricht halb so groß, und Verworfenes ruht nicht", async () => {
+      const f: Fakes = { search: kandidaten({ name: "Krabbelzwerge", url: SITE }) };
+      const sizes: number[] = [];
+      const r = await run(tempData(), f, {
+        deps: {
+          ...deps(f),
+          crawlFetch: crawlVia(async (url) => page(url, `<p>${"Babys spielen. ".repeat(40_000)}</p>`)),
+          assess: async (x, message) => {
+            sizes.push(message.length);
+            if (sizes.length === 1) return { output: null, call: call("assess", x.url, "error"), abort: null };
+            return { output: NO, call: call("assess", x.url), abort: null };
+          },
+        },
+      });
+      expect(sizes).toHaveLength(2);
+      expect((sizes[1] ?? 0) / (sizes[0] ?? 1)).toBeCloseTo(0.5, 1);
+      expect(r.regions[0]?.rejected).toEqual([]);
+      expect(r.regions[0]?.klaerfaelle[0]?.grund).toBe("nur für Erwachsene (Modell sah nur einen Teil)");
+    });
   });
 
   describe("Arch-Review S3", () => {

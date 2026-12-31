@@ -28,15 +28,16 @@ import {
   runLimited,
   statusReason,
 } from "../lib/fetch.ts";
+import type { FetchedPage } from "../lib/html-extract.ts";
 import { isAddressList } from "../lib/lines.ts";
-import { followList } from "../lib/list-pages.ts";
+import { followList, type OpenList } from "../lib/list-pages.ts";
 import { anbieterVids, matchCandidate } from "../lib/match.ts";
-import { hasPager, nextPage } from "../lib/next-page.ts";
+import { hasMoreButton, hasPager, nextPage } from "../lib/next-page.ts";
 import { fillPlaceholders, placeholderWindow } from "../lib/placeholders.ts";
 import type { FetchPlan, PageTask } from "../lib/select.ts";
 import { namesClock, namesDay, saysUnscheduled } from "../lib/text-dates.ts";
 import { adoptedOn, KANDIDATEN, unitIdOf, unitsOf } from "../lib/units.ts";
-import { browserSession } from "./browser.ts";
+import { type BrowserSession, browserSession, type OpenedList } from "./browser.ts";
 import { ROBOTS_LIMITS, SLOW_HOST_MS, SLOW_LIMITS } from "./host-queue.ts";
 import { checkPageUrl, fetchBytes, fetchPage, RobotsError } from "./http.ts";
 import type { RawPage } from "./raw-pages.ts";
@@ -121,7 +122,7 @@ function checked(status: number, text: string, answerMs?: number): string {
 
 async function fetchTask(
   task: PageTask,
-  browser: Pick<ReturnType<typeof browserSession>, "render"> | undefined,
+  browser: Pick<BrowserSession, "render"> | undefined,
   keep: Keep,
   /** die wievielte Seite einer Liste; die Adresse der ersten sagt, was sie auswählt */
   place: { number: number; first?: string } = { number: 1 },
@@ -132,7 +133,12 @@ async function fetchTask(
   const linked = ({ body, finalUrl }: { body: string; finalUrl: string }, isRendered = false) => {
     const page = { html: body, finalUrl, number, first: first ?? finalUrl };
     const next = nextPage(page);
-    const list = next ? { next } : hasPager({ ...page, isRendered }) ? { more: true as const } : undefined;
+    const more = { more: true as const };
+    const list = next
+      ? { next, ...(number === 1 && hasMoreButton(page) ? more : {}) }
+      : hasPager({ ...page, isRendered })
+        ? more
+        : undefined;
     return {
       ...(task.detail ? { details: detailLinks(body, finalUrl, task.detail) } : {}),
       ...(task.kind === "html" && list ? { list } : {}),
@@ -175,7 +181,7 @@ async function fetchTask(
  */
 export async function fetchOutcome(
   task: PageTask,
-  browser: Pick<ReturnType<typeof browserSession>, "render"> | undefined,
+  browser: Pick<BrowserSession, "render"> | undefined,
   keep: Keep = () => undefined,
   place?: { number: number; first: string },
 ): Promise<PageOutcome> {
@@ -205,11 +211,7 @@ export async function fetchOutcome(
  * kürzer und hat keinen Browser: Geholt wird nacheinander und mitten im Lesen, da zählt jede Minute. Nur wo schon die
  * Terminseite einen braucht, gibt der Lauf ihn mit; ohne ihn wären dort auch die Detailseiten leer (Plan 0097, E8).
  */
-export const fetchDetail = (
-  url: string,
-  keep?: Keep,
-  browser?: Pick<ReturnType<typeof browserSession>, "render">,
-): Promise<PageOutcome> =>
+export const fetchDetail = (url: string, keep?: Keep, browser?: Pick<BrowserSession, "render">): Promise<PageOutcome> =>
   fetchOutcome(
     {
       url,
@@ -247,15 +249,30 @@ export interface FetchInputsOptions {
    * nicht gleichzeitig ab (ADR 0033, Punkt 1; Arch-Review S3, Minor 2)
    */
   queue?: PerHost;
+  /** Abbruch des Laufs: keine weitere Anfrage; was noch fehlt, scheitert */
+  signal?: AbortSignal;
   /** bekommt jede Antwort einer Programmseite ungekürzt, für das Archiv der Rohseiten (Plan 0066, E1) */
   keep?: (page: RawPage) => void;
   /** So viele Seiten einer Liste liest der Lauf, ohne Angabe alle: nur der Rückweg aus ADR 0050 (1 heißt aus) */
   pagesPerList?: number;
-  /** nur für Tests: statt `fetchOutcome`; ohne `delayOf` gilt dann kein Host als langsam */
+  /** Rückweg aus ADR 0064: `false` drückt keine Knöpfe, eine solche Liste endet dann `ohne-weg` */
+  turnsLists?: boolean;
+  /** nur für Tests: statt `fetchOutcome`; ohne `delayOf` gilt dann kein Host als langsam, ohne `session` öffnet er nichts */
   fetchOne?: typeof fetchOutcome;
+  /** nur für Tests: statt des echten Browsers beim Blättern per Knopf */
+  session?: Pick<BrowserSession, "open">;
   /** nur für Tests: Abstand des Hosts in ms, statt aus seiner robots.txt */
   delayOf?: (url: string) => Promise<number | undefined>;
 }
+
+/** Abruf einer Seite, solange der Lauf nicht abgebrochen ist */
+const fetchOneOf = (opts: FetchInputsOptions): typeof fetchOutcome => {
+  const fetchOne = opts.fetchOne ?? fetchOutcome;
+  return async (task, ...rest) =>
+    opts.signal?.aborted
+      ? { url: task.url, art: artOf(task), ok: false, reason: "abgebrochen", ms: 0, klasse: "voruebergehend" }
+      : fetchOne(task, ...rest);
+};
 
 /** Hosts, die einen großen Abstand verlangen. Was die robots.txt sperrt, scheitert danach beim Abruf mit Grund */
 async function slowHosts(urls: readonly string[], opts: FetchInputsOptions): Promise<Set<string>> {
@@ -328,7 +345,7 @@ export async function fetchInputs(
       ({ provider, task }) => {
         const { keep } = opts;
         const one = () =>
-          (opts.fetchOne ?? fetchOutcome)(
+          fetchOneOf(opts)(
             task,
             browser,
             keep &&
@@ -391,18 +408,62 @@ export async function fetchInputs(
   return { providers, texts, adapters, inputs };
 }
 
+/**
+ * Eine Liste, die nur ein Knopf weiterführt, im Browser (Plan 0103, E2). Jeder Stand wird geprüft wie eine abgerufene
+ * Seite. Kein Fehler verlässt diese Funktion: Ein gescheiterter Browser kostet eine Liste ihre Folgeseiten, nicht die
+ * Nacht.
+ */
+function pressable(o: {
+  session: Pick<BrowserSession, "open">;
+  queued: PerHost;
+  detail: string | undefined;
+  keep: (page: FetchedPage, url: string) => void;
+}) {
+  let opened: OpenedList | undefined;
+  const standOf = (page: FetchedPage, url: string): OpenList["page"] => {
+    o.keep(page, url);
+    const { finalUrl, body } = page;
+    const text = checked(page.status, programmeText("html", body, finalUrl));
+    const details = o.detail ? { details: detailLinks(body, finalUrl, o.detail) } : {};
+    return { url, art: "browser", ok: true, text, ms: 0, finalUrl, ...details };
+  };
+  return {
+    async open(url: string, number: number, first: string): Promise<OpenList | { ok: false; reason: string }> {
+      try {
+        const list = await o.queued(url, () => o.session.open(url, { number, first }));
+        opened = list;
+        const page = standOf(list.page, url);
+        if (isBlank(page.text, url)) throw blankError(page.text, " im Browser");
+        const turn: OpenList["turn"] = async (nextBar) => {
+          try {
+            const r = await o.queued(url, () => list.turn(nextBar));
+            return r.kind === "seite" ? { kind: r.kind, page: standOf(r.page, url) } : r;
+          } catch (e) {
+            const isBanned = e instanceof RobotsError && e.klasse === "gesperrt";
+            return { kind: isBanned ? "gesperrt" : "gestoert", reason: reasonOf(e) };
+          }
+        };
+        return { ok: true, page, turn };
+      } catch (e) {
+        return { ok: false, reason: reasonOf(e) };
+      }
+    },
+    close: async () => opened?.close().catch(() => undefined),
+  };
+}
+
 /** Verfolgt jede Liste bis zu ihrer letzten Seite (Plan 0073, E2); ihre Texte stehen danach im Ergebnis der ersten */
 async function withFollowing(o: {
   tasks: ReadonlyArray<{ provider: string; task: FetchPlan["providers"][number]["pages"][number] }>;
   outcomes: readonly PageOutcome[];
-  browser: Pick<ReturnType<typeof browserSession>, "render">;
+  browser: Pick<BrowserSession, "render" | "open">;
   catalog: readonly Provider[];
   today: string;
   opts: FetchInputsOptions;
   limits: Parameters<typeof runLimited>[1];
 }): Promise<PageOutcome[]> {
   const { tasks, opts, today } = o;
-  const fetchOne = opts.fetchOne ?? fetchOutcome;
+  const fetchOne = fetchOneOf(opts);
   const pagesOf = new Map(
     o.catalog.map((p) => [p.id, p.programme.map((g) => ({ ...g, url: fillPlaceholders(g.url, today) }))] as const),
   );
@@ -419,12 +480,24 @@ async function withFollowing(o: {
       const beilagen = extras(provider);
       if (beilagen.has(task.url)) return outcome;
       const { list, isRendered, ...first } = outcome;
+      const session = opts.session ?? (opts.fetchOne ? undefined : o.browser);
+      const pressed =
+        session && opts.turnsLists !== false
+          ? pressable({
+              session,
+              queued: opts.queue ?? ((_, fn) => fn()),
+              detail: task.detail,
+              keep: ({ status, finalUrl, body }, url) =>
+                opts.keep?.({ provider, unit: task.unit, url, art: "browser", status, finalUrl, body }),
+            })
+          : undefined;
       const r = await followList({
         first: outcome,
         catalog: (pagesOf.get(provider) ?? []).flatMap((g) => (g.url === task.url ? [] : [g.url])),
         ...(opts.pagesPerList ? { maxPages: opts.pagesPerList } : {}),
         today,
         until: addMonths(today, HORIZON_MONTHS),
+        ...(pressed ? { open: pressed.open } : {}),
         fetchPage: (url, number, start) => {
           // Brauchte die erste einen Browser, wären auch ihre Folgeseiten ohne ihn leer
           const next: PageTask = { ...task, url, ...(isRendered ? { render: "browser" } : {}) };
@@ -441,7 +514,7 @@ async function withFollowing(o: {
             );
           return opts.queue ? opts.queue(url, one) : one();
         },
-      });
+      }).finally(() => pressed?.close());
       const { text, details, ended, more } = r;
       return {
         ...first,

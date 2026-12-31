@@ -4,15 +4,18 @@
  * Erkundung und Auswahl der Kandidaten stehen in `lib/site-crawl.ts`, Abruf und Extraktion in `io/pflege.ts`. Ob ein
  * Angebot neu ist, entscheidet der Aufnahme-Richter (Plan 0098).
  */
+
 import { createHash } from "node:crypto";
 import { z } from "zod";
 import { type Anbieter, Offer, type OffersFile, type Provider } from "../../../src/domain/schema.ts";
 import { addDays, berlinIsoDate, daysBetween, formatGermanDate } from "../../../src/domain/time.ts";
 import { buildFromState } from "./build-offers.ts";
 import type { DiscoverState, Erkundung, PflegeErgebnis, Seite } from "./discover-state.ts";
+import { visitedAfter } from "./exploration.ts";
+import { fitIssueList } from "./github-text.ts";
 import { mergeProofUnit } from "./katalog-budget.ts";
 import type { ProviderRaw, UnitState, Verdict } from "./raw.ts";
-import type { CrawlResult, CrawlRules } from "./site-crawl.ts";
+import type { CrawlResult } from "./site-crawl.ts";
 import { unitsOf } from "./units.ts";
 import { canonicalUrl, normalizeUrl } from "./url.ts";
 import { asRead } from "./wording.ts";
@@ -210,11 +213,6 @@ export function careOrder(
     .map((p) => p.id);
 }
 
-const HASH_LENGTH = 8;
-/** Prüfsumme einer besuchten Seite (normalisierte URL) in `erkundung` */
-const pageHash = (key: string) => createHash("sha256").update(key).digest("hex").slice(0, HASH_LENGTH);
-const hashesOf = (besucht: string) => besucht.match(/.{8}/g) ?? [];
-
 /**
  * Wo der letzte Lauf bei diesem Anbieter aufhörte (Plan 0102, E3). Nach acht Wochen beginnt er von vorn, sonst sähe er auf
  * einer Website, die nie zu Ende geht, neue Seiten vorn nicht mehr.
@@ -224,12 +222,6 @@ export const openExploration = (
   id: string,
   today: string,
 ): Erkundung | undefined => state?.erkundung.find((e) => e.anbieter === id && daysBetween(e.seit, today) < REST_DAYS);
-
-/** Fortsetzung für den Seitenfinder */
-export function resumeOf(e: Erkundung): NonNullable<CrawlRules["resume"]> {
-  const seen = new Set(hashesOf(e.besucht));
-  return { open: e.offen, isVisited: (key) => seen.has(pageHash(key)) };
-}
 
 /** Rang der Kandidaten in `offen`: vor jeder Seite, die noch niemand gelesen hat */
 const CANDIDATE_SCORE = 99;
@@ -276,12 +268,11 @@ export function explorationAfter(o: {
     ...[...known.map((x) => x.url), ...o.overviews].map((url) => [url, OVERVIEW_SCORE] as const),
     ...[...unproven, ...o.failed].map((url) => [url, CANDIDATE_SCORE] as const),
   ]);
-  const visited = new Set([...hashesOf(before?.besucht ?? ""), ...crawl.visited.map(pageHash)]);
   return {
     anbieter,
     seit: before?.seit ?? o.today,
     offen: [...offen].map(([url, score]) => ({ url, score })).sort((a, b) => b.score - a.score),
-    besucht: [...visited].sort().join(""),
+    besucht: visitedAfter(before, crawl.visited),
   };
 }
 
@@ -591,9 +582,6 @@ export function programmeCommitMessage(o: {
   ].join("\n");
 }
 
-/** GitHub nimmt höchstens 65.536 Zeichen; Rest für Einleitung und Fuß */
-const ISSUE_LIST_CHARS = 60_000;
-
 /**
  * Text des Issues „Pflege <datum>: n Seiten angehängt“ (E5) aus den gepushten Commits, wie `newProvidersIssue`: je
  * Seite Commit-Link, Anbieter, URL und darunter neue Angebote, Hinweise und Ersatz. Ohne Anhang `undefined`.
@@ -620,36 +608,18 @@ export function pflegeIssue(
   });
   if (pages === 0) return undefined;
   const what = pages === 1 ? "Programmseite" : "Programmseiten";
-  let size = 0;
-  const cut = lines.findIndex((l) => {
-    size += l.length + 1;
-    return size > ISSUE_LIST_CHARS;
-  });
-  const fitting = cut < 0 ? lines : lines.slice(0, cut);
-  const missing = lines.slice(fitting.length).filter((l) => l.startsWith("- ")).length;
   return {
     title: `Pflege ${o.date}: ${pages} ${pages === 1 ? "Seite" : "Seiten"} angehängt`,
     body: [
       `Die Pflege bekannter Anbieter hat ${pages} ${what} an den Katalog angehängt. Die nächste Nacht liest sie und zeigt, was der Richter aufnimmt; später prüft sie es von selbst nach (Plan 0098). Hier ist nichts zu tun.`,
       "",
-      ...fitting,
-      ...(missing > 0 ? [`- und ${missing} weitere, siehe Commits`] : []),
+      ...fitIssueList(lines),
       "",
       "Soll eine Seite trotzdem weg: `git revert <sha>` des Commits und die Seite in `data/discover/<region>.json` unter " +
         '`abgelehnt` eintragen: `{ "url": "<Seite>", "anbieter": "<id>", "grund": "<warum>", "datum": "<heute>" }`. ' +
         "Lief seit dem Commit ein Nachtlauf, danach `pnpm pipeline nightly --build-only`.",
     ].join("\n"),
   };
-}
-
-/** GitHub nimmt je Schritt höchstens 1 MiB ins Job-Summary und verwirft es sonst ganz */
-const SUMMARY_BYTES = 1_000_000;
-
-/** Bericht fürs Job-Summary, nur gekürzt, wenn GitHub ihn sonst verwürfe; ganz steht er im Artefakt */
-export function fitSummary(md: string): string {
-  if (Buffer.byteLength(md) <= SUMMARY_BYTES) return md;
-  const head = Buffer.from(md).subarray(0, SUMMARY_BYTES).toString("utf8");
-  return `${head.slice(0, head.lastIndexOf("\n"))}\n\nHier gekürzt, der ganze Bericht steht im Artefakt des Laufs.\n`;
 }
 
 /**

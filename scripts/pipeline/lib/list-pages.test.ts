@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { addDays, isoWeekday } from "../../../src/domain/time.ts";
 import type { ListEnd, PageOutcome } from "./fetch.ts";
-import { followList } from "./list-pages.ts";
+import { followList, type TurnOutcome } from "./list-pages.ts";
 
 const LIST = "https://verein.example.org/kurse";
 const at = (n: number) => (n === 1 ? LIST : `${LIST}?page=${n}`);
@@ -399,5 +399,258 @@ describe("followList (Plan 0073, E2 und E3)", () => {
         }
       });
     });
+  });
+});
+
+describe("followList: Links, und daneben ein Knopf (Plan 0103, Review der Stufe 2)", () => {
+  const withButton = { ...A, list: { next: at(2), more: true as const } };
+
+  it("sind alle Links gelesen, steht im Bericht, dass vielleicht noch etwas fehlt", async () => {
+    const r = await follow([withButton, B]);
+    expect(r.end).toEqual([2, "ohne-weg", "Neben der Blätterleiste steht ein Knopf zum Nachladen"]);
+    expect((await follow([A, B])).end[1]).toBe("ende");
+  });
+
+  it("eine Störung bleibt eine", async () => {
+    expect((await follow([withButton, { fails: "HTTP 500" }])).end[1]).toBe("gestoert");
+  });
+});
+
+describe("followList drückt Knöpfe (Plan 0103, E2)", () => {
+  type Turn = Page | "leiste-zu-ende" | "aufgeklappt" | "fertig" | { left: string };
+  /** Eine Seite, die nur ein Knopf weiterführt; `turns` sind die Antworten der Reihe nach, danach ist Schluss */
+  const pressing = async (
+    turns: Turn[],
+    o: { shown?: Partial<Ok>; before?: Page[]; over?: Partial<Parameters<typeof followList>[0]> } = {},
+  ) => {
+    const left = [...turns];
+    const asked: boolean[] = [];
+    const opened: Array<[string, number, string]> = [];
+    const before = o.before ?? [{ ...A, list: { more: true } }];
+    const last = before.at(-1);
+    const base = { url: LIST, art: "browser" as const, ms: 1, ok: true as const };
+    const shown = { ...base, text: last && "text" in last && last.text ? last.text : "", ...o.shown };
+    const turn = async (nextBar: boolean): Promise<TurnOutcome> => {
+      asked.push(nextBar);
+      const t = left.shift() ?? "fertig";
+      if (t === "aufgeklappt") return { kind: "leiste-zu-ende", isUnfolded: true };
+      if (t === "fertig" || t === "leiste-zu-ende") return { kind: t };
+      if ("left" in t) return { kind: "fertig", left: t.left };
+      if (!("fails" in t)) return { kind: "seite", page: { ...base, text: textOf(), ...t } };
+      return { kind: t.klasse === "gesperrt" ? "gesperrt" : "gestoert", reason: t.fails };
+    };
+    const open = async (...args: [string, number, string]) => {
+      opened.push(args);
+      return { ok: true as const, page: shown, turn };
+    };
+    return { ...(await follow(before, { open, ...o.over })), pressed: asked, opened };
+  };
+  const names = (text: string) => [...text.matchAll(/^(\p{L}+): /gmu)].map((m) => m[1]);
+
+  it("drei Seiten, die der Knopf ersetzt", async () => {
+    const r = await pressing([B, C]);
+    expect(r.end).toEqual([3, "ende", undefined]);
+    expect(r.text).toBe(`${A.text}\n\n## Seite 2 der Liste\n${B.text}\n\n## Seite 3 der Liste\n${C.text}`);
+    expect(r.opened).toEqual([[LIST, 1, LIST]]);
+    expect(r.more.map((m) => m.ok)).toEqual([true, true]);
+  });
+
+  it("Kursseiten zählen von jedem Stand, auch von Karten ohne Termin", async () => {
+    const cards = { text: textOf("Miniclub", "Mehr erfahren"), details: [`${LIST}/miniclub`] };
+    const r = await pressing([{ ...B, details: [`${LIST}/singen`] }, cards]);
+    expect(r.details).toEqual([`${LIST}/singen`, `${LIST}/miniclub`]);
+  });
+
+  it("auch die Kursseiten, die der Browser schon vor dem ersten Klick zeigt", async () => {
+    const r = await pressing([], { shown: { details: [`${LIST}/turnen`] } });
+    expect(r.details).toEqual([`${LIST}/turnen`]);
+  });
+
+  it("ein endloser Kalender nimmt der Liste darunter nicht den Schutz, wenn sie heute nichts bringt", async () => {
+    const week = (n: number) => ({
+      text: textOf(
+        "Offener Treff",
+        `${addDays("2027-01-04", 7 * n)
+          .split("-")
+          .reverse()
+          .join(".")}`,
+        "10:00 Uhr",
+      ),
+    });
+    const weeks = Array.from({ length: 60 }, (_, n) => week(n + 1));
+    const before = [{ ...week(0), list: { more: true as const } }];
+    const only = await pressing(weeks, { before });
+    expect(only.ended).toMatchObject({ end: "ende", isOpenEnded: true });
+    const until = weeks.slice(0, only.pressed.length - 1);
+    // Der Knopf der Liste bewirkt nichts, einmal ohne und einmal mit Grund
+    for (const last of ["leiste-zu-ende", { left: "Seite 2 lässt sich nicht öffnen" }] as const) {
+      const r = await pressing([...until, last], { before });
+      expect([r.ended.pages, r.ended.isOpenEnded]).toEqual([1, undefined]);
+    }
+  });
+
+  it("bricht eine Störung ab, zählen die Seiten eines endlosen Kalenders darüber nicht mit", async () => {
+    // Sonst hieße es in der nächsten Nacht, die Liste sei plötzlich kürzer
+    const week = (n: number) => ({
+      text: textOf(
+        "Offener Treff",
+        `${addDays("2027-01-04", 7 * n)
+          .split("-")
+          .reverse()
+          .join(".")}`,
+        "10:00 Uhr",
+      ),
+    });
+    const weeks = Array.from({ length: 54 }, (_, n) => week(n + 1));
+    const r = await pressing([...weeks, B, C, { fails: "HTTP 500" }], {
+      before: [{ ...week(0), list: { more: true } }],
+    });
+    expect(r.pressed.filter(Boolean)).toHaveLength(1);
+    expect(r.end.slice(0, 2)).toEqual([3, "gestoert"]);
+  });
+
+  it("hängt der Knopf an, steht jeder Kurs genau einmal da", async () => {
+    const rows = ["Turnen", "Tanzen", "Singen", "Malen"].map((n, i) =>
+      [course(n, `1${i}.01.2027`), "Hauptstraße 1", "Mit Anmeldung", "Frau Beispiel", "12 Euro", "Ab 1 Jahr"].join(
+        "\n",
+      ),
+    );
+    const upTo = (n: number) => ({ text: textOf(...rows.slice(0, n), `${n} von 4 Kursen`, "Weitere Kurse laden") });
+    const r = await pressing([upTo(2), upTo(3), { text: textOf(...rows) }], {
+      before: [{ ...upTo(1), list: { more: true } }],
+    });
+    expect(r.end).toEqual([4, "ende", undefined]);
+    expect(names(r.text)).toEqual(["Turnen", "Tanzen", "Singen", "Malen"]);
+  });
+
+  it("Kurse, die sich nur in Nummer oder Alter unterscheiden, kommen alle an", async () => {
+    const club = (n: number) => ({ text: textOf(`Miniclub, Kurs Nr. ${n}, ${n}–${n + 1} Monate, Montag, 9:00 Uhr`) });
+    const r = await pressing([2, 3, 4, 5].map(club), { before: [{ ...club(1), list: { more: true } }] });
+    expect([r.end[0], r.end[1]]).toEqual([5, "ende"]);
+    for (const n of [1, 2, 3, 4, 5]) expect(r.text).toContain(`Kurs Nr. ${n},`);
+  });
+
+  describe("zeigt der Browser mehr als der einfache Abruf", () => {
+    it("kommt das dazu, auch wenn es dann keinen Knopf gibt", async () => {
+      const shown = {
+        text: textOf(course("Turnen", "11.01.2027"), course("Tanzen", "20.02.2027"), course("Yoga", "1.3.2027")),
+      };
+      const r = await pressing([{ left: "Ein Knopf ist nicht sichtbar" }], { shown });
+      expect(r.end).toEqual([2, "ohne-weg", "Ein Knopf ist nicht sichtbar"]);
+      expect(names(r.text).filter((n) => n === "Yoga")).toHaveLength(1);
+    });
+
+    it("ein Cookie-Hinweis allein ist kein Stand, und eine leere Woche danach nicht schon die zweite", async () => {
+      const shown = { text: textOf("Wir verwenden Cookies", ...A.text.split("\n").slice(1, 3)) };
+      const r = await pressing([EMPTY, B], { shown });
+      expect(r.end).toEqual([3, "ende", undefined]);
+      expect(r.text).not.toContain("Cookies");
+    });
+  });
+
+  it("oben ein Kalender ohne Ende, darunter eine Liste: Beide werden gelesen, und nur die Liste zählt", async () => {
+    const week = (n: number) => ({
+      text: textOf("Offener Treff", addDays("2027-01-04", n * 200), "10:00 Uhr", "Saal", "frei"),
+    });
+    const weeks = [1, 2, 3].map(week);
+    const r = await pressing([...weeks, B, C], { before: [{ ...week(0), list: { more: true } }] });
+    expect(r.pressed).toEqual([false, false, false, true, false, false]);
+    expect(r.end).toEqual([3, "ende", undefined]);
+    expect(r.ended.isOpenEnded).toBeUndefined();
+    expect(names(r.text)).toEqual(["Singen", "Malen"]);
+    const alone = await pressing(weeks, { before: [{ ...week(0), list: { more: true } }] });
+    expect(alone.ended).toEqual({ pages: 4, end: "ende", isOpenEnded: true });
+  });
+
+  it("zwei Monatsblätter, die nur ihr Monat unterscheidet, sind zwei: Dahinter kann noch ein Kurs stehen", async () => {
+    const month = (name: string) => ({ text: textOf("Offener Treff", name, "montags", "10:00 Uhr") });
+    const r = await follow([month("02/2027"), month("03/2027"), { text: textOf(course("Malen", "13.04.2027")) }]);
+    expect(r.text).toContain("Malen");
+  });
+
+  it("zwei Kalender ohne Jahr: Der zweite zählt von vorn und nicht dort weiter, wo der erste aufhörte", async () => {
+    const week = (n: number, from = "2027-01-04") => {
+      const [, month, day] = addDays(from, 7 * n).split("-");
+      return `${Number(day)}.${Number(month)}.`;
+    };
+    // Beide stehen auf derselben Seite, jede Leiste blättert ihren
+    const at = [0, 0];
+    const page = () => ({
+      url: LIST,
+      art: "browser" as const,
+      ms: 1,
+      ok: true as const,
+      text: textOf(
+        ...["Offener Treff", week(at[0] ?? 0), "10:00 Uhr", "Saal Nord", "ohne Anmeldung", "kostenlos"],
+        ...["Offener Treff", week(at[1] ?? 0, "2027-01-20"), "15:00 Uhr", "Saal Süd", "ohne Anmeldung", "kostenlos"],
+        ...(at[1] === 4 ? ["Krabbelgruppe", "Donnerstag", "9:00 Uhr"] : []),
+      ),
+    });
+    let bar = 0;
+    const turn = async (nextBar: boolean): Promise<TurnOutcome> => {
+      if (nextBar) bar++;
+      if (bar > 1) return { kind: "fertig" };
+      at[bar] = (at[bar] ?? 0) + 1;
+      return { kind: "seite", page: page() };
+    };
+    const r = await follow([{ ...page(), list: { more: true } }], {
+      open: async () => ({ ok: true, page: page(), turn }),
+    });
+    expect(r.text).toContain("Krabbelgruppe");
+    expect(at.every((n) => n > 50 && n < 60)).toBe(true);
+  });
+
+  it("jede Leiste endet für sich, das schwerste Ende gilt", async () => {
+    const r = await pressing([B, EMPTY, "leiste-zu-ende", C]);
+    expect(r.end).toEqual([3, "unklar", "Seite 3 der Liste: leer"]);
+    expect(names(r.text)).toEqual(["Turnen", "Tanzen", "Singen", "Malen"]);
+    const open = await pressing([B, EMPTY, "leiste-zu-ende", C, { left: "Seite 4 lässt sich nicht öffnen" }]);
+    expect(open.end).toEqual([3, "ohne-weg", "Seite 4 lässt sich nicht öffnen"]);
+  });
+
+  it("eine Leiste im Kreis ist einfach zu Ende", async () => {
+    const r = await pressing([B, C, A]);
+    expect([r.end, r.pressed.at(-1)]).toEqual([[3, "ende", undefined], true]);
+  });
+
+  it("das Gelesene bleibt, wenn es mittendrin hakt", async () => {
+    const at3 = (end: string, reason: string) => [2, end, `Seite 3 der Liste: ${reason}`];
+    expect((await pressing([B, { fails: "HTTP 503" }])).end).toEqual(at3("gestoert", "HTTP 503"));
+    const banned = { fails: "robots.txt sperrt /api", klasse: "gesperrt" as const };
+    expect((await pressing([B, banned])).end).toEqual(at3("gesperrt", "robots.txt sperrt /api"));
+  });
+
+  it("ging es noch nie weiter, ist es kein neuer Befund: beim Öffnen, beim ersten Klick, ohne neue Termine", async () => {
+    const failing = { open: async () => ({ ok: false as const, reason: "Browser fehlt („x“)" }) };
+    expect((await pressing([], { over: failing })).end).toEqual([1, "ohne-weg", "Browser fehlt"]);
+    expect((await pressing([{ fails: "HTTP 503" }])).end).toEqual([1, "ohne-weg", "HTTP 503"]);
+    expect((await pressing([EMPTY, { text: textOf("Noch ein Text") }])).end).toEqual([
+      1,
+      "ohne-weg",
+      "Kein Klick brachte neue Termine",
+    ]);
+  });
+
+  it("klappt der Klick nur auf, was schon im Text stand, ist die Liste zu Ende", async () => {
+    const [closed, open] = ["Weitere Termine laden", "Weniger anzeigen"].map((label) => ({
+      text: `${A.text}\n${label}`,
+    }));
+    const r = await pressing([open ?? "fertig"], { before: [{ ...closed, list: { more: true } }] });
+    expect([r.end, r.text]).toEqual([[1, "ende", undefined], closed?.text]);
+    expect((await pressing(["aufgeklappt"])).end).toEqual([1, "ende", undefined]);
+    // Eine leere Seite davor ist damit nicht erklärt
+    expect((await pressing([B, EMPTY, "aufgeklappt"])).end[1]).toBe("unklar");
+  });
+
+  it("eine gewollte Grenze zählt auch Klicks; dahinter öffnet er nichts", async () => {
+    expect((await pressing([B, C, B], { over: { maxPages: 2 } })).end).toEqual([2, "ende", undefined]);
+    const none = await pressing([B], { over: { maxPages: 1 } });
+    expect([none.end[1], none.opened]).toEqual(["ohne-weg", []]);
+  });
+
+  it("erst Links, dann ein Knopf: Er öffnet die Seite, auf der er steht", async () => {
+    const r = await pressing([C], { before: [A, { ...B, list: { more: true } }] });
+    expect([r.end, r.opened]).toEqual([[3, "ende", undefined], [[at(2), 2, LIST]]]);
+    expect(names(r.text)).toEqual(["Turnen", "Tanzen", "Singen", "Malen"]);
   });
 });

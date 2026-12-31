@@ -1,7 +1,7 @@
 /**
  * `pnpm pipeline discover` (Plan 0032, E7): je Region Kandidaten sammeln (Quellen nach `DISCOVER_SOURCES`, Websuche),
  * vorfiltern, bewerten, geocodieren, Ertragsbeweis über `refreshProvider` (derselbe Extraktionsweg wie der Nachtlauf,
- * E1), IDs vergeben und im Modus live je Anbieter committen (G1, G2, G3, G4). Zustand `data/discover/<region>.json`,
+ * E1), IDs vergeben und im Modus live je Anbieter committen (G1, G2, G4). Zustand `data/discover/<region>.json`,
  * Kosten nach `runs/<datum>/discover/kosten.jsonl` und eine Zeile je Region nach `data/kosten.csv`.
  *
  * `--dry-run`: alle Schritte echt, aber Katalog, Zustand, Rohdaten und `kosten.csv` nur nach `runs/<datum>/discover/`,
@@ -47,10 +47,11 @@ import {
   searchMessage,
   searchResponseSchema,
 } from "../lib/discover.ts";
-import { byAge, quotaLeft, withAdopted } from "../lib/discover-month.ts";
+import { byAge } from "../lib/discover-month.ts";
 import {
   allowedUrlsOfPages,
   assessPagesMessage,
+  pageRoom,
   replaceProgramme,
   strongerModel,
   withoutLinks,
@@ -63,24 +64,35 @@ import {
   type PlatformUse,
   usesSource,
 } from "../lib/discover-sources.ts";
-import type { DiscoverState, Ort } from "../lib/discover-state.ts";
+import type { DiscoverState, Fortschritt, Ort } from "../lib/discover-state.ts";
 import { matchTermine, type Stufe, type Termin, termineOf, type Urteile, yieldWindow } from "../lib/eval-discover.ts";
+import { resumeOf, visitedAfter } from "../lib/exploration.ts";
 import type { CallRecord, ExtractKeyParts, Extractor } from "../lib/extract.ts";
 import { extractPage, type FetchedPage } from "../lib/html-extract.ts";
 import {
   addKlaerfall,
-  checkQueue,
+  checkOrder,
   endKlaerfall,
   type KlaerfallArt,
   klaerfallFinds,
+  progressOf,
   withoutExpired,
 } from "../lib/klaerfall.ts";
 import { anbieterVids } from "../lib/match.ts";
 import { placeholderWindow } from "../lib/placeholders.ts";
 import { rawsOf, venuesFrom } from "../lib/raw.ts";
 import { isTooLate } from "../lib/robots.ts";
-import { type CrawlFetch, exploreSite, FIND_CRAWL, findPages, findScope } from "../lib/site-crawl.ts";
+import {
+  type CrawlFetch,
+  exploreSite,
+  type FindPage,
+  findPages,
+  findScope,
+  isUsable,
+  pageSignals,
+} from "../lib/site-crawl.ts";
 import { type CrawlScope, umbrellaHosts } from "../lib/site-scope.ts";
+import { slots } from "../lib/slots.ts";
 import { hostOf, normalizeUrl } from "../lib/url.ts";
 import { isAppendPaused } from "../lib/verdicts.ts";
 import type { Admit, Appeal } from "./admission.ts";
@@ -106,9 +118,10 @@ import type { FreeDaysLoader } from "./holidays.ts";
 import { httpTimeIn, setHttpDeadline } from "./http.ts";
 import { callLlm, type Effort, type LlmCall, type LlmOptions } from "./llm.ts";
 import type { JudgeProvider } from "./provider-verdict.ts";
+import { PARALLEL_SITES } from "./site-crawl.ts";
 import { fetchSource } from "./sources.ts";
 
-/** Kandidaten gleichzeitig (Plan 0050, E4.7), Umgebung `DISCOVER_CONCURRENCY` */
+/** Kandidaten gleichzeitig in Bewerten und Ertragsbeweis (Plan 0050, E4.7), Umgebung `DISCOVER_CONCURRENCY` */
 export const DISCOVER_CONCURRENCY = 4;
 
 /** Ergebnis eines Modellschritts des Entdeckens */
@@ -126,9 +139,13 @@ export interface DiscoverDeps {
   fetchPage(url: string, opts?: { timeoutMs?: number; retries?: number }): Promise<FetchedPage>;
   /**
    * Abruf des Seitenfinders (`crawlFetcher` aus `io/site-crawl.ts`: robots.txt, Warteschlange je Host, Browser, PDF
-   * über `pdftotext`), je Kandidat mit seinem Bereich (Plan 0050, E4.1); `signal` bricht die Erkundung ab (Minor 4)
+   * über `pdftotext`), je Kandidat mit seinem Bereich (Plan 0050, E4.1); `signal` bricht die Erkundung ab (Minor 4),
+   * `endedHosts` bekommen im Lauf keine Anfrage mehr, nach `leftMs` beginnt keine neue
    */
-  crawlFetch(scope: CrawlScope, signal: AbortSignal): (url: string, remaining: number) => Promise<CrawlFetch>;
+  crawlFetch(
+    scope: CrawlScope,
+    o: { signal: AbortSignal; endedHosts: ReadonlyMap<string, string>; leftMs: number },
+  ): (url: string) => Promise<CrawlFetch>;
   /**
    * URLs, die robots.txt sperrt, nur für schon geladene robots.txt (`robotsBlockedKnown` aus `io/http.ts`, ohne Abruf):
    * gesperrte Links kommen nicht ins Bewerten (Plan 0050, S3-Korrekturen, K1)
@@ -175,8 +192,6 @@ export interface DiscoverOptions {
   /** YYYY-MM-DD, Europe/Berlin */
   today: string;
   dryRun: boolean;
-  /** G3 je Region und Monat (`aufgenommen` im Zustand); ein Trockenlauf zählt nur sich selbst */
-  maxNew: number;
   /** nur ein Teil der Suchbegriffe: Der Lauf gilt nie als vollständig */
   isPartial?: boolean;
   terms: readonly string[];
@@ -184,6 +199,8 @@ export interface DiscoverOptions {
   budgetMin: number;
   keyParts: ExtractKeyParts;
   deps: DiscoverDeps;
+  /** Uhr des Zeitbudgets in Millisekunden (Tests); Standard `performance.now` */
+  clock?: () => number;
   /** „Jetzt“ mit Offset für Ertragsbeweis und Zustand (Tests); Standard die Uhr */
   now?: () => string;
   /**
@@ -198,13 +215,13 @@ export interface DiscoverOptions {
   commit?: (id: string, message: string) => void;
   /**
    * Entdecken-Eval (Plan 0050, E6): `ids` gelten im Lauf als unbekannt; der Bericht sagt, welche wiedergefunden
-   * wurden, und misst den Ertrag gegen den Ertragsbeweis ihres Handeintrags. Ohne `zurueckgestellt`, Klärfälle und
-   * G3. Nur im Trockenlauf.
+   * wurden, und misst den Ertrag gegen den Ertragsbeweis ihres Handeintrags. Ohne `zurueckgestellt` und Klärfälle.
+   * Nur im Trockenlauf.
    */
   eval?: { ids: readonly string[]; alt?: readonly string[]; urteile?: Urteile };
   /** Modell und Effort je Schritt für den Bericht */
   modelle?: string;
-  /** Kandidaten gleichzeitig in Erkundung, Bewerten und Ertragsbeweis (Plan 0050, E4.7); Standard `DISCOVER_CONCURRENCY` */
+  /** Kandidaten gleichzeitig in Bewerten und Ertragsbeweis (Plan 0050, E4.7); Standard `DISCOVER_CONCURRENCY` */
   concurrency?: number;
 }
 
@@ -316,8 +333,9 @@ const reasonOf = (e: unknown) => (e instanceof Error ? e.message.split("\n")[0] 
 const GEOCODER_BLOCKED = /HTTP (403|429)/;
 
 export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
-  const started = performance.now();
-  const elapsedMin = () => (performance.now() - started) / 60_000;
+  const clock = o.clock ?? (() => performance.now());
+  const started = clock();
+  const elapsedMin = () => (clock() - started) / 60_000;
   const controller = new AbortController();
   const log = o.log ?? (() => undefined);
   const calls: CallRecord[] = [];
@@ -327,11 +345,14 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
   let geocoderBlocked = false;
   /** G2 rot: Der Lauf endet geordnet */
   let broken: string | undefined;
-  /** Bremse, Zeitbudget, Anteil der Region, Abbruch: vor jedem Modellschritt geprüft (E8) */
   let regionEnd = Number.POSITIVE_INFINITY;
-  const halted = (): boolean => {
+  /**
+   * Bremse, Zeitbudget, Anteil der Region, Abbruch: vor jedem Modellschritt geprüft (E8); `own` sind Aufrufe eines
+   * laufenden Beweises
+   */
+  const halted = (own: readonly CallRecord[] = []): boolean => {
     if (abort || broken) return true;
-    brake ??= totalBrakeHit(calls, o.brakes);
+    brake ??= totalBrakeHit([...calls, ...own], o.brakes);
     if (!brake && elapsedMin() >= o.budgetMin) budgetHit = true;
     return brake !== undefined || budgetHit || elapsedMin() >= regionEnd;
   };
@@ -376,6 +397,7 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
   const proofCtx = (dir: string): ProofContext => ({
     dir,
     signal: controller.signal,
+    mayContinue: (own) => !halted(own),
     freeDays,
     horizon,
     today: o.today,
@@ -408,7 +430,9 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
     mayAdmit: () => !halted(),
     mayAppeal: () => !halted(),
   };
-  const concurrency = Math.max(1, o.concurrency ?? DISCOVER_CONCURRENCY);
+  const judging = slots(Math.max(1, o.concurrency ?? DISCOVER_CONCURRENCY));
+  /** beendete Hosts, für alle Kandidaten des Laufs (ADR 0063, Punkt 4) */
+  const endedHosts = new Map<string, string>();
   const regions: RegionReport[] = [];
   const states: DiscoverState[] = [];
   const csvRows: Array<{ region: RegionId; calls: CallRecord[]; adopted: number }> = [];
@@ -418,18 +442,16 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
     !o.dryRun && isAppendPaused(rawsOf(catalog, networkOf(o.regions[0] ?? "nuernberg"), rawFiles), o.today);
   const order = o.eval ? o.regions : byAge(o.regions, allStates);
   for (const [i, region] of (isPaused ? [] : order).entries()) {
-    // Jede Region bekommt ihren Anteil an der Restzeit, sonst käme die letzte nie dran
-    if (!o.eval) regionEnd = elapsedMin() + (o.budgetMin - elapsedMin()) / (order.length - i);
+    // Jede Region bekommt gleich viel Zeit; was eine übrig lässt, kommt den nächsten zugute
+    regionEnd = elapsedMin() + (o.budgetMin - elapsedMin()) / (order.length - i);
     // Auch die Abrufe: Ein Host mit großem `Crawl-delay` wartete sonst in die Zeit der nächsten Region hinein (ADR 0063)
-    setHttpDeadline(httpTimeIn((Math.min(regionEnd, o.budgetMin) - elapsedMin()) * 60_000));
+    setHttpDeadline(httpTimeIn((regionEnd - elapsedMin()) * 60_000));
     const regionName = REGIONS[region].name;
     const callsBefore = calls.length;
     let state = readDiscoverState(o.dataDir, region);
     // Eval: jeder Kandidat wird neu geprüft, offene Klärfälle sind keine Quelle (Plan 0050, E6)
     if (o.eval) state = { ...state, zurueckgestellt: [], klaerfaelle: [] };
     state = withoutExpired(state, o.today);
-    // G3 darf im Eval keinen ausgeblendeten Anbieter verdrängen (Plan 0050, E6)
-    const maxNew = o.eval ? Number.POSITIVE_INFINITY : o.dryRun ? o.maxNew : quotaLeft(state, o.maxNew, o.today);
     /** Zurückstellungen der übrigen Regionen des Netzes, auch aus diesem Lauf */
     const elsewhere = o.eval
       ? []
@@ -446,8 +468,10 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
       hints: [],
     };
     regions.push(report);
-    /** Kandidaten, von deren Website ein Teil fehlt, weil die Zeit nicht reichte, mit dem Grund */
-    const partial = new Map<Find, string>();
+    /** Kandidaten, von deren Website ein Teil noch nicht gelesen ist */
+    const unread = new Map<Find, Fortschritt>();
+    /** Kandidaten, von deren Seiten das Modell nur einen Teil sah */
+    const halfSeen = new Set<Find>();
     /** verworfen, mit Wiedervorlage nach 8 Wochen oder nach `days`; ein offener Klärfall endet */
     // `stufe`: die letzte bestandene, für die Kennzahlen des Evals (Plan 0050, E6)
     // `orte`: Lage der Orte, sobald der Eintrag gebaut war (Zuordnung im Eval, S3-Korrekturen, K6)
@@ -459,11 +483,13 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
       why: { days?: number; dublette?: true } = {},
     ) => {
       const { dublette, days = dublette && LONG_POSTPONE_DAYS } = why;
-      // Vielleicht stand es auf einer Seite, für die die Zeit nicht reichte; eine Dublette bleibt eine
-      const missing = partial.get(find);
-      if (missing !== undefined && !dublette) {
-        klaer(find, `${grund} (Website unvollständig: ${missing})`, "kandidat", stufe, orte);
-        return;
+      // Vielleicht fehlte gerade die Seite mit den Kursen; eine Dublette bleibt eine
+      const rest = unread.get(find);
+      if (halfSeen.has(find) && !dublette)
+        return klaer(find, `${grund} (Modell sah nur einen Teil)`, "kandidat", stufe, orte);
+      if (rest && !dublette) {
+        const missing = `${rest.offen.length} gefundene Adressen noch nicht gelesen`;
+        return klaer(find, `${grund} (${missing})`, "lauf", stufe, orte, rest);
       }
       report.rejected.push({ find, grund, stufe, ...(dublette ? { dublette } : {}), ...(orte ? { orte } : {}) });
       log(`  ✗ ${find.name} (${find.url}): ${grund}`);
@@ -476,14 +502,21 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
      * Region: Dann ist seine Website zu langsam, und er darf die Region nicht jeden Monat offen halten
      */
     const timeCause = (find: Find): KlaerfallArt => (find.quelle === "klaerfall" ? "kandidat" : "lauf");
-    const klaer = (find: Find, grund: string, ursache: KlaerfallArt, stufe: Stufe, orte?: Adopted["orte"]) => {
+    const klaer = (
+      find: Find,
+      grund: string,
+      ursache: KlaerfallArt,
+      stufe: Stufe,
+      orte?: Adopted["orte"],
+      progress?: Fortschritt,
+    ): void => {
       const late = isTooLate(grund);
       const art = late ? timeCause(find) : ursache;
       report.klaerfaelle.push({ find, grund, stufe, ...(orte ? { orte } : {}) });
       log(`  ? ${find.name} (${find.url}): ${grund}`);
       // Zeit, Bremse oder Geocoder-Sperre hielten ihn auf, nicht ein einzelner Ausfall: Die Region ist nicht fertig
-      if (art === "lauf" && (late || geocoderBlocked || halted())) isCut = true;
-      if (!o.dryRun) state = addKlaerfall(state, find, grund, art, o.today);
+      if (art === "lauf" && !progress && (late || geocoderBlocked || halted())) isCut = true;
+      if (!o.dryRun) state = addKlaerfall(state, find, grund, art, o.today, progress);
     };
 
     // 1. Kandidaten aus den Quellen der Region (Code, `DISCOVER_SOURCES`, Plan 0050, E2)
@@ -583,24 +616,31 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
       `${regionName}: ${finds.length} Kandidaten, ${keep.length} nach dem Vorfilter, ${calls.length} Modellaufrufe bisher`,
     );
 
-    // 4.–8. je Kandidat (Plan 0050, E4.7): parallel Erkundung, Bewerten und Ertragsbeweis; seriell (`serial`)
-    // Eintrag samt reservierten IDs und Aufnahme. Der Geocoder hat seine eigene Warteschlange (15 s).
+    // 4.–8. je Kandidat (Plan 0050, E4.7): parallel Erkundung (`PARALLEL_SITES`), Bewerten und Ertragsbeweis (`judging`);
+    // seriell (`serial`) Eintrag samt reservierten IDs und Aufnahme. Der Geocoder hat seine eigene Warteschlange (15 s).
     /** IDs der Kandidaten zwischen Eintrag und Aufnahme (E4.3): belegt für alle anderen, frei nach dem Ausgang */
     const pending = new Map<Find, Anbieter>();
     /** zuletzt erreichte Stufe je Kandidat, für den Klärfall eines vorzeitig beendeten Laufs (Arch-Review S3, Minor 7) */
     const reached = new Map<Find, string>();
-    /** bewertet mit stärkerem Modell nach ungültiger Antwort (E4.2): Haiku → Sonnet → Opus, bei Opus noch einmal Opus */
-    const assessValid = async (find: Find, message: string) => {
-      let a = await o.deps.assess(find, message, controller.signal);
+    /**
+     * bewertet mit stärkerem Modell nach ungültiger Antwort (E4.2): Haiku → Sonnet → Opus, bei Opus noch einmal Opus.
+     * Kam gar keine, vielleicht weil die Nachricht zu lang war, ist die zweite halb so groß.
+     */
+    const assessValid = async (find: Find, message: (share: number) => string) => {
+      let a = await o.deps.assess(find, message(1), controller.signal);
       calls.push(a.call);
       let assessed = a.call.result === "ok" ? parseAssessment(a.output) : { kind: "ungueltig" as const };
+      let share = 1;
       if (!a.abort && assessed.kind === "ungueltig" && !controller.signal.aborted) {
+        if (a.call.result === "error") share = 0.5;
         if (a.call.result === "ok") a.call.result = "invalid";
-        a = await o.deps.assess(find, message, controller.signal, strongerModel(a.call.model));
+        a = await o.deps.assess(find, message(share), controller.signal, strongerModel(a.call.model));
         calls.push(a.call);
         assessed = a.call.result === "ok" ? parseAssessment(a.output) : { kind: "ungueltig" as const };
       }
       if (!a.abort && assessed.kind === "ungueltig" && a.call.result === "ok") a.call.result = "invalid";
+      if (share < 1 && message(share).length < message(1).length) halfSeen.add(find);
+      else halfSeen.delete(find);
       return { assessed, abort: a.abort, result: a.call.result };
     };
     /**
@@ -612,39 +652,65 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
       return p.kind === "abort" || p.kind === "abgebrochen" || controller.signal.aborted;
     };
 
-    const check = async (find: Find): Promise<void> => {
-      // ein früher in diesem Lauf aufgenommener Anbieter kann denselben Kandidaten schon abdecken
-      const known = (): boolean => {
-        const again = prefilter([find], {
-          catalog,
-          state,
-          abgelehnt,
-          zurueckgestellt: elsewhere,
-          today: o.today,
-        });
-        if (again.keep.length > 0) return false;
-        report.dropped.push(...again.dropped);
-        for (const d of again.dropped) if (d.bekannt) state = endKlaerfall(state, d.find.url);
-        return true;
-      };
-      if (known()) return;
-      reached.set(find, "vor dem Bewerten");
+    /** Ein früher in diesem Lauf aufgenommener Anbieter kann denselben Kandidaten schon abdecken */
+    const known = (find: Find): boolean => {
+      const again = prefilter([find], { catalog, state, abgelehnt, zurueckgestellt: elsewhere, today: o.today });
+      if (again.keep.length > 0) return false;
+      report.dropped.push(...again.dropped);
+      for (const d of again.dropped) if (d.bekannt) state = endKlaerfall(state, d.find.url);
+      return true;
+    };
 
-      // Seitenfinder im Modus `alle` (E4.1): Fund-URL und Startseite, auf geteilten Websites nur die Fund-URL
+    /** gerade erkundet oder beurteilt; wer dazwischen auf einen Platz wartet, hält niemanden auf */
+    const atWork = new Set<Find>();
+    const waiting = checkOrder(keep);
+    /** nächster Kandidat aus `waiting`; was dahinter liegt, wartet noch auf seine Erkundung */
+    let next = 0;
+    const check = async (find: Find): Promise<void> => {
+      if (known(find)) return;
+      atWork.add(find);
+
+      // Seitenfinder (E4.1): Fund-URL und Startseite, auf geteilten Websites nur die Fund-URL
       const scope = findScope(find.url, catalog, umbrellaHosts(catalog));
-      // Rangfolge wie vor Plan 0049, Nachtrag 4 (B, C, G nur in der Pflege; erst nach einem Vergleichslauf hier)
-      const crawl = await exploreSite(scope, o.deps.crawlFetch(scope, controller.signal), FIND_CRAWL);
+      // Sie endet mit der Website, wenn die Seiten mit Terminen für Kleine die Nachricht ans Bewerten füllen oder mit
+      // ihrem Anteil an der Zeit: Die Hälfte des Rests gehört den Erkundungen, geteilt durch die Runden, die noch warten.
+      // Wird die Schlange kürzer, wächst der Anteil (Plan 0102, Stufe 3)
+      const startedMin = elapsedMin();
+      const halfMin = Math.max(0, regionEnd - startedMin) / 2;
+      const isOver = () =>
+        controller.signal.aborted ||
+        halted() ||
+        elapsedMin() - startedMin >= halfMin / (1 + Math.ceil((waiting.length - next) / PARALLEL_SITES));
+      const room = pageRoom();
+      const texts = new Set<string>();
+      const before = progressOf(state, find.url);
+      const crawl = await exploreSite(
+        scope,
+        o.deps.crawlFetch(scope, { signal: controller.signal, endedHosts, leftMs: halfMin * 60_000 }),
+        {
+          isOver: () => room.isFull() || isOver(),
+          endedHosts,
+          hasOwnDeadline: true,
+          keeps: (r) => {
+            const text = r.page.text.trim();
+            const isNew = !texts.has(text) && isUsable(r.url, r, scope);
+            texts.add(text);
+            if (isNew && pageSignals(r.page, o.today).candidate) room.take(text.length);
+            return { html: false, links: true };
+          },
+          ...(before ? { resume: resumeOf(before) } : {}),
+        },
+      );
       // abgebrochen: die Erkundung ist unvollständig, der Kandidat bleibt unbewertet
       if (controller.signal.aborted) return;
-      const found = findPages(crawl, scope);
+      const found = findPages(crawl, scope, o.today);
       if (!found.ok) {
         // nur 404/410 sagen etwas über den Kandidaten; Netz, 5xx, Bot-Schutz und leere Seiten sind technisch (E5)
-        if (GONE.test(found.grund)) reject(find, found.grund, "vorfilter");
+        if (found.isOpen) klaer(find, found.grund, timeCause(find), "vorfilter");
+        else if (GONE.test(found.grund)) reject(find, found.grund, "vorfilter");
         else klaer(find, found.grund, "kandidat", "vorfilter");
         return;
       }
-      const late = crawl.pages.flatMap((p) => (!p.result.ok && isTooLate(p.result.reason) ? [p.result.reason] : []))[0];
-      if (late !== undefined) partial.set(find, late);
       // Links, die robots.txt sperrt, gar nicht erst anbieten (K1); nur bekannte robots.txt, ohne Abruf
       const blocked = await o.deps.robotsBlocked(allowedUrlsOfPages(find, found.pages));
       const pages = withoutLinks(found.pages, blocked);
@@ -652,11 +718,26 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
         report.hints.push(
           `${find.name}: ${blocked.size} ${blocked.size === 1 ? "Link" : "Links"} von robots.txt gesperrt, nicht im Bewerten`,
         );
+      const count = crawl.open.length;
+      if (count > 0) {
+        const why = room.isFull() ? "Nachricht ans Bewerten voll" : crawl.ended.join("; ") || "Zeit";
+        report.hints.push(`${find.name}: ${count} gefundene Adressen nicht gelesen (${why})`);
+      }
+      // Vielleicht fehlt gerade die Seite mit den Kursen: Der nächste Lauf liest von hier an weiter
+      if (count > 0) unread.set(find, { offen: crawl.open, besucht: visitedAfter(before, crawl.visited) });
+      if (!halted()) atWork.delete(find);
+      await judging(() => judge(find, pages));
+    };
+
+    /** 4.–9. für einen erkundeten Kandidaten */
+    const judge = async (find: Find, pages: readonly FindPage[]): Promise<void> => {
+      if (halted() || known(find)) return;
+      atWork.add(find);
       const allowedUrls = allowedUrlsOfPages(find, pages);
       // Text je Seite für die Prüfung der Städte auf den Terminseiten (K4)
       const pageTexts = new Map(pages.map((p) => [normalizeUrl(p.url) ?? p.url, p.text] as const));
       if (halted()) return;
-      const a = await assessValid(find, assessPagesMessage(find, pages, region));
+      const a = await assessValid(find, (share) => assessPagesMessage(find, pages, region, { share }));
       if (a.abort) {
         stop(a.abort);
         return;
@@ -737,7 +818,9 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
         if (proof.kind === "nein" && !proof.technisch && (proof.ohne?.length ?? 0) > 0) {
           if (halted()) return;
           const rueckmeldung = proof.ohne ?? [];
-          const b = await assessValid(find, assessPagesMessage(find, pages, region, rueckmeldung));
+          const b = await assessValid(find, (share) =>
+            assessPagesMessage(find, pages, region, { rueckmeldung, share }),
+          );
           if (b.abort) {
             stop(b.abort);
             return;
@@ -850,12 +933,11 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
         if (!first) return;
 
         // 9. seriell aufnehmen: Anbieter-Richter gegen den laufenden Katalog (D2), dann Katalog, Rohdaten und im Modus
-        // live der Commit (G1, G2, G4). Vorher erneut Vorfilter und G3, parallel Geprüfte können inzwischen drin sein
+        // live der Commit (G1, G2, G4). Vorher erneut der Vorfilter, parallel Geprüfte können inzwischen drin sein
         reached.set(find, "vor der Aufnahme");
         await serial(async () => {
           if (fatal || halted()) return;
-          if (known()) return;
-          if (report.adopted.length >= maxNew) return;
+          if (known(find)) return;
           entry = first.entry;
           const duplicate = (id: string, why: string) =>
             reject(find, `Dublette von ${id} (${why})`, "beweis", orte, { dublette: true });
@@ -946,18 +1028,15 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
       }
     };
 
-    // Höchstens `concurrency` gleichzeitig; G3 zählt laufende mit, damit nie mehr als G3 aufgenommen werden und kein
-    // Beweis umsonst läuft
-    const running = new Map<Promise<void>, Find>();
-    const queue = checkQueue(keep, maxNew);
-    const fromOld = () =>
-      [...running.values(), ...report.adopted.map((a) => a.find)].filter((f) => f.quelle === "klaerfall").length;
-    while (!queue.isEmpty() && !fatal && !halted() && report.adopted.length < maxNew) {
-      if (running.size >= concurrency || report.adopted.length + running.size >= maxNew) {
-        await Promise.race(running.keys());
+    // Wer erkundet ist und auf das Bewerten wartet, behält seinen Platz: Mehr Websites zu lesen, als das Modell bewerten
+    // kann, hilft niemandem
+    const running = new Set<Promise<void>>();
+    while (next < waiting.length && !fatal && !halted()) {
+      if (running.size >= PARALLEL_SITES) {
+        await Promise.race(running);
         continue;
       }
-      const find = queue.next(fromOld());
+      const find = waiting[next++];
       if (!find) break;
       const p: Promise<void> = check(find)
         .catch((e: unknown) => {
@@ -965,43 +1044,34 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
           if (!controller.signal.aborted) klaer(find, `Fehler: ${reasonOf(e)}`, "kandidat", "aufnehmen");
         })
         .finally(() => running.delete(p));
-      running.set(p, find);
+      running.add(p);
     }
-    await Promise.all(running.keys());
+    await Promise.all(running);
     if (fatal) throw fatal.error;
-    // nach dem Vorfilter übrig, aber nicht bewertet (G3, Bremse, Zeitbudget, Abbruch): für das Entdecken-Eval
+    // nach dem Vorfilter übrig, aber nicht bewertet (Bremse, Zeitbudget, Abbruch): für das Entdecken-Eval
     const handled = new Set(
       [...report.adopted, ...report.rejected, ...report.klaerfaelle, ...report.dropped].map((x) => x.find),
     );
     const unassessed = keep.filter((f) => !handled.has(f));
     if (unassessed.length > 0) {
       report.unassessed = unassessed;
-      report.hints.push(
-        report.adopted.length >= maxNew
-          ? `G3: höchstens ${maxNew} neue Anbieter in diesem Lauf, ${unassessed.length} Kandidaten nicht bewertet`
-          : `${unassessed.length} Kandidaten nicht bewertet (Lauf vorzeitig beendet)`,
-      );
+      report.hints.push(`${unassessed.length} Kandidaten nicht bewertet (Lauf vorzeitig beendet)`);
     }
 
     // Quellen mit Fehlerserie meldet der Wächter des Nachtlaufs (Plan 0048, E10)
 
-    // vorzeitig beendet (G3, Bremse, Zeit, Abbruch), mit der zuletzt erreichten Stufe: Klärfall, der nicht am Kandidaten liegt (Plan 0050, E5)
+    // vorzeitig beendet (Bremse, Zeit, Abbruch), mit der zuletzt erreichten Stufe: Klärfall, der nicht am Kandidaten liegt (Plan 0050, E5)
     const isTimeUp = !abort && !broken && brake === undefined;
-    const tooSlow = new Set(unassessed.filter((f) => isTimeUp && reached.has(f) && timeCause(f) === "kandidat"));
+    const tooSlow = new Set(unassessed.filter((f) => isTimeUp && atWork.has(f) && timeCause(f) === "kandidat"));
     for (const f of unassessed)
       if (!o.dryRun) {
         const grund = `Lauf ${reached.get(f) ?? "vor dem Bewerten"} beendet`;
         state = addKlaerfall(state, f, grund, tooSlow.has(f) ? "kandidat" : "lauf", o.today);
       }
 
-    const isComplete =
-      isSearched &&
-      !abort &&
-      !broken &&
-      (report.adopted.length >= maxNew || (unassessed.length === tooSlow.size && !isCut));
+    const isComplete = isSearched && !abort && !broken && unassessed.length === tooSlow.size && !isCut;
     if (!o.eval && !o.isPartial && isComplete) state = { ...state, entdeckt: o.today };
     if (!isComplete) report.incomplete = true;
-    state = withAdopted(state, report.adopted.length, o.today);
 
     // erst nach allen Regionen geschrieben: ein Commit der nächsten Region erlaubt nur Katalog und Rohdaten
     // (Arch-Review S4, M2)
@@ -1064,7 +1134,7 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
   const report: DiscoverReport = {
     date: o.today,
     dryRun: o.dryRun,
-    durationMs: Math.round(performance.now() - started),
+    durationMs: Math.round(clock() - started),
     regions,
     calls,
     ...(abort ? { abort } : {}),

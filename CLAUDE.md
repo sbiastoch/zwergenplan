@@ -53,6 +53,7 @@ E2E läuft lokal **gezielt**. Die CI fährt auf Branches die gewählten Specs un
 | alles andere (UI, Domäne, Specs, E2E-Helfer, Build) | `pnpm e2e:local --affected`, danach bei UI `/browser-review` |
 | Vorschauseiten, Kachelbilder, Daten (die Auswahl nennt Smoke-Specs) | zusätzlich `pnpm e2e:local --affected --smoke` |
 | Playwright-Konfiguration | zusätzlich die `--list`-Summen aus Plan 0013, Test 1 |
+| `scripts/pipeline/io/browser*.ts`, `lib/turn-targets.ts` | keine; dafür `pnpm test:browser` (Plan 0103, etwa 40 s) |
 
 - `--affected` wählt die Specs aus dem Diff gegen `merge-base HEAD origin/main` samt Arbeitsbaum (Importgraph plus Zuordnung `scripts/lib/e2e-map.ts`, Plan 0029, B4). Lokal laufen höchstens 8 Specs; bei mehr oder bei einer vollen Auswahl (Fixtures, Konfiguration, Styles) laufen die direkt getroffenen Specs plus `app` und `theme`, den Rest prüft die CI. Nachsehen ohne Lauf: `node scripts/e2e-select.ts`, für einzelne Pfade `node scripts/e2e-select.ts <pfad …>`. Specs von Hand zu nennen geht weiter: `pnpm e2e:local e2e/detail.spec.ts`.
 - Eine neue Spec braucht einen Eintrag in `SPEC_COVERS` (`scripts/lib/e2e-map.ts`), ein neues Modul unter `src/ui/` oder `src/sw/` eine Spec dort. Sonst wird `e2e-map.test.ts` rot.

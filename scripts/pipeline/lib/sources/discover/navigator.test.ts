@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { NAVIGATOR_LIMIT, NavigatorResponse, navigatorFinds, navigatorUrl } from "./navigator.ts";
+import { largerLimit, NAVIGATOR_LIMIT, NavigatorResponse, navigatorFinds, navigatorUrl } from "./navigator.ts";
 
 /** Aufbau wie die Antwort vom 2026-12-13 (`einrichtungId=39`, Düsseldorf), Namen und Adressen fiktiv */
 const snapshot = (): Record<string, unknown> =>
@@ -53,11 +53,15 @@ describe("Familien-Navigator (Plan 0050, E2)", () => {
     expect(urls.some((u) => u.includes("klangfarbe"))).toBe(true);
   });
 
-  it("Seitengrenze: weniger Angebote als `totalcount` oder so viele wie die Grenze geben eine Warnung", () => {
+  it("Seitengrenze: weniger Angebote als `totalcount` geben eine Warnung", () => {
     expect(navigatorFinds(response, { einrichtungId: 39, bbox: BBOX }).warnings).toEqual([]);
     const cut = NavigatorResponse.parse({ ...snapshot(), totalcount: 4000 });
     expect(navigatorFinds(cut, { einrichtungId: 39, bbox: BBOX }).warnings).toEqual([
       "navigator:39: 8 von 4000 Angeboten geliefert, Seitengrenze? Funde fehlen vielleicht",
+    ]);
+    const { totalcount: _, ...silent } = NavigatorResponse.parse(snapshot());
+    expect(navigatorFinds(silent, { einrichtungId: 39, bbox: BBOX }).warnings).toEqual([
+      "navigator:39: Antwort ohne Gesamtzahl (totalcount), ob alle 8 Angebote dabei sind, ist offen",
     ]);
   });
 
@@ -65,13 +69,15 @@ describe("Familien-Navigator (Plan 0050, E2)", () => {
   const one = (over: Record<string, unknown>) => NavigatorResponse.parse({ data: [{ alter: U3, ...over }] });
   const ctx = { einrichtungId: 39, bbox: BBOX };
 
-  it("Seitengrenze: so viele Angebote wie `limit` geben eine Warnung, auch ohne `totalcount`", () => {
-    const full = NavigatorResponse.parse({
-      data: Array.from({ length: NAVIGATOR_LIMIT }, () => ({ alter: ["3 bis 6 Jahre"], AnbieterName: "X" })),
-    });
-    expect(navigatorFinds(full, ctx).warnings).toEqual([
-      `navigator:39: ${NAVIGATOR_LIMIT} von ${NAVIGATOR_LIMIT} Angeboten geliefert, Seitengrenze? Funde fehlen vielleicht`,
-    ]);
+  it("fehlt etwas, fragt der nächste Abruf mit der gemeldeten Zahl, ohne `totalcount` mit der doppelten", () => {
+    const reply = (count: number, totalcount?: number) =>
+      NavigatorResponse.parse({ data: Array.from({ length: count }, () => ({ alter: [] })), totalcount });
+    expect(largerLimit(reply(2, 2), 3)).toBeUndefined();
+    expect(largerLimit(reply(3, 5), 3)).toBe(5);
+    // die Schnittstelle liefert nicht mehr: kein weiterer Abruf, der Bericht warnt
+    expect(largerLimit(reply(3, 5), 5)).toBeUndefined();
+    expect(largerLimit(reply(3), 3)).toBe(6);
+    expect(largerLimit(reply(3), 6)).toBeUndefined();
   });
 
   it("Aufbau geändert: Angebote da, aber keines mit Alter und Namen → Warnung (Arch-Review S4, M1)", () => {

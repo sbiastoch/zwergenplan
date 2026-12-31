@@ -73,7 +73,7 @@
    "inputHash": "88e0be2d465e7c60e0a4abb17bacd209b5523d61c6a3a5348a53f1a2ce56775b",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T11:10:58+01:00",
+   "checkedAt": "2026-12-31T23:28:59+01:00",
    "changedAt": "2026-12-29T21:25:58+01:00",
    "read": {
     "whole": "2026-12-29T21:25:58+01:00",
@@ -90,5 +90,31 @@
    },
    "partsHash": "da9d3a86366471fd2c28f1fcd8eea34cec0654e2d38dac7bbe38c99f92a0d074"
   }
+ },
+ "asked": {
+  "oegqrn48": {
+   "price": {
+    "on": "2026-12-31",
+    "text": "FPNW5qW1tbsA"
+   },
+   "places": {
+    "on": "2026-12-31",
+    "text": "FPNW5qW1tbsA"
+   }
+  },
+  "31rpc7ct": {
+   "price": {
+    "on": "2026-12-31",
+    "text": "FPNW5qW1tbsA"
+   },
+   "places": {
+    "on": "2026-12-31",
+    "text": "FPNW5qW1tbsA"
+   }
+  }
+ },
+ "pageSearch": {
+  "on": "2026-12-31",
+  "result": "nirgends"
  }
 }

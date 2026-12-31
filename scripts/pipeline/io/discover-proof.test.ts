@@ -140,6 +140,7 @@ function ctx(deps: ProofContext["deps"]): ProofContext {
   return {
     dir: join(root, "beweis"),
     signal: new AbortController().signal,
+    mayContinue: () => true,
     freeDays: {},
     horizon: { from: TODAY, to: "2027-04-11" },
     today: TODAY,
@@ -149,6 +150,18 @@ function ctx(deps: ProofContext["deps"]): ProofContext {
     deps,
   };
 }
+
+describe("proveEntry: der Lauf muss enden (Plan 0102, Stufe 3)", () => {
+  it("eine Terminseite kam nicht mehr dran: abgebrochen, nicht „kein Ertrag“, auch ohne Fund davor", async () => {
+    const run = (left: number, yields: (url: string) => boolean) => {
+      const c = ctx({ extractor: extractor(yields), fetchInputs: fetchWith() });
+      return proveEntry(entry, { ...c, mayContinue: () => left-- > 0 });
+    };
+    expect((await run(1, () => false)).kind).toBe("abgebrochen");
+    expect((await run(1, () => true)).kind).toBe("abgebrochen");
+    expect((await run(9, () => false)).kind).toBe("nein");
+  });
+});
 
 describe("proveEntry: Orte, die der Eintrag nicht nennt (Plan 0077)", () => {
   const inKita: Extractor = async (input, signal) => {

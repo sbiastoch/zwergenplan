@@ -43,7 +43,7 @@
    "inputHash": "01b187ae2fe9da15e6751ee49237e4f8e1a3175c1622514af126f175acc04d0a",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T11:15:42+01:00",
+   "checkedAt": "2026-12-31T23:38:11+01:00",
    "changedAt": "2026-12-30T12:05:18+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",
@@ -54,6 +54,14 @@
     ]
    },
    "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
+  }
+ },
+ "asked": {
+  "bprrq0jg": {
+   "age": {
+    "on": "2026-12-31",
+    "text": "QBQjMoOji7D4"
+   }
   }
  }
 }

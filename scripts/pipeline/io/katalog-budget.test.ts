@@ -322,9 +322,9 @@ describe("katalogBudget nach dem Entdecken (Plan 0098, D4)", () => {
     return { ok: !isNew, output: "Daten (site.json): 251 kB > 250 kB\n" };
   };
 
-  it("live rot: Der Anbieter verschwindet, wird Klärfall des Laufs und zählt nicht für den Monat", () => {
+  it("live rot: Der Anbieter verschwindet und wird Klärfall des Laufs", () => {
     const { repo, runDir, base, git } = dryRunSetup();
-    const state: DiscoverState = { ...emptyState("nuernberg"), aufgenommen: { monat: "2026-10", zahl: 1 } };
+    const state: DiscoverState = emptyState("nuernberg");
     adopt(repo.dir, "data/");
     git(["add", "-A"]);
     git(["commit", "-qm", "data: neuer Anbieter"]);
@@ -355,7 +355,6 @@ describe("katalogBudget nach dem Entdecken (Plan 0098, D4)", () => {
     ]);
     expect(existsSync(join(repo.dir, `data/raw/${NEU}.json`))).toBe(false);
     expect(JSON.parse(readFileSync(file, "utf8"))).toMatchObject({
-      aufgenommen: { zahl: 0 },
       klaerfaelle: [{ url: "https://zwerge.example.net/", anzahl: 0 }],
     });
   });

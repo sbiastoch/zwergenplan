@@ -67,13 +67,11 @@ const KRABBEL = html(
 /** Fake-Website: URL → HTML; Abrufe werden mitgeschrieben */
 function site(pages: Record<string, string>, blocked: readonly string[] = [], onFetch?: () => void) {
   const log: string[] = [];
-  const remaining: number[] = [];
   const crawlFetch =
     () =>
-    async (url: string, left: number): Promise<CrawlFetch> => {
+    async (url: string): Promise<CrawlFetch> => {
       log.push(url);
       onFetch?.();
-      remaining.push(left);
       // robots.txt sperrt: nicht abgerufen (Vorprüfung, Nachtrag 4, A)
       if (blocked.includes(url))
         return { ok: false, url, reason: "robots.txt sperrt", cost: 0, gesperrt: true, ohneAbruf: true };
@@ -90,7 +88,7 @@ function site(pages: Record<string, string>, blocked: readonly string[] = [], on
         cost: 1,
       };
     };
-  return { log, remaining, crawlFetch };
+  return { log, crawlFetch };
 }
 
 const event = (over: Partial<RawEvent> = {}): RawEvent =>
@@ -302,7 +300,6 @@ async function pflege(o: {
     asked: j.asked,
     appealed: j.appealed,
     crawled: s.log,
-    remaining: s.remaining,
     seen: x.seen,
     tasks,
     runDir,
@@ -360,8 +357,7 @@ describe("runPflege, Trockenlauf (Plan 0049, S1)", () => {
   });
 
   it("lauf.json: gezählte Abrufe und Startseiten, Seiten mit Grund (Nachtrag 3); lauf.json mit score und naehe (Nachtrag 4, M1)", async () => {
-    const { run, remaining, runDir } = await pflege({ pages: PAGES });
-    expect(new Set(remaining)).toEqual(new Set([Number.POSITIVE_INFINITY]));
+    const { run, runDir } = await pflege({ pages: PAGES });
     expect(run.rows[0]).toMatchObject({ fetches: 1, startAbrufe: 2 });
     const lauf = PflegeLauf.parse(JSON.parse(readFileSync(join(runDir, "lauf.json"), "utf8")));
     expect(lauf).toMatchObject({ datum: TODAY, modell: "haiku/high", kosten: { aufrufe: 2 } });
@@ -552,6 +548,39 @@ describe("runPflege, Trockenlauf (Plan 0049, S1)", () => {
       erkundung: [{ anbieter: P, offen: [{ url: expect.stringContaining(URL_C), score: 99 }] }],
     });
   });
+});
+
+it("PDF und Feed: Was die Erkundung las, kommt beim Beweis an, denn sie haben kein HTML", async () => {
+  const [flyer, feed] = [`${HOME}/flyer.pdf`, `${HOME}/kalender.ics`];
+  const s = site({
+    [HOME]: html(`<a href="${URL_A}">Programm</a> <a href="${flyer}">Kurse</a> <a href="${feed}">Kalender</a>`),
+    [URL_A]: KRABBEL,
+  });
+  const texts: Record<string, { contentType: string; text: string }> = {
+    [flyer]: {
+      contentType: "application/pdf",
+      text: "Babymassage für Babys freitags 15:00 Uhr: 09.10., 16.10., 23.10., 30.10., 06.11.",
+    },
+    [feed]: {
+      contentType: "text/calendar",
+      text: ["09", "16", "23"]
+        .map((d) => `BEGIN:VEVENT\nDTSTART:202610${d}T150000\nSUMMARY:Musikgarten für Babys\nEND:VEVENT`)
+        .join("\n"),
+    },
+  };
+  const { seen } = await pflege({
+    pages: {},
+    crawlFetch: () => async (url) => {
+      const file = texts[url];
+      if (!file) return s.crawlFetch()(url);
+      const { contentType, text } = file;
+      const empty = { jsonLd: [], feeds: [], links: [], jsRendered: false };
+      return { ok: true, url, finalUrl: url, contentType, browser: false, page: { ...empty, text }, html: "", cost: 1 };
+    },
+  });
+  const textOf = (url: string) => seen.find((x) => x.pageUrls[0] === url)?.text;
+  expect(textOf(flyer)).toContain("Babymassage für Babys freitags 15:00 Uhr");
+  expect(textOf(feed)).toContain("Musikgarten");
 });
 
 describe("Nachtrag 4 im Pflegelauf (Plan 0049)", () => {

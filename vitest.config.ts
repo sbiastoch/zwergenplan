@@ -4,6 +4,8 @@ export default defineConfig({
   test: {
     // push-worker/: Cloudflare Worker der Push-Abos (Plan 0011, E11; Plan 0017)
     include: ["src/**/*.test.ts", "scripts/**/*.test.ts", "push-worker/**/*.test.ts"],
+    // brauchen Chromium: vitest.browser.config.ts (Plan 0103, E9)
+    exclude: ["**/node_modules/**", "**/*.browser.test.ts"],
     setupFiles: ["./vitest.setup.ts"],
     // Absichtlich NICHT Europe/Berlin: Domänencode darf nie von der Geräte-Zeitzone abhängen.
     env: { TZ: "America/Los_Angeles" },

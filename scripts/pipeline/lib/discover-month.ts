@@ -1,6 +1,5 @@
 /**
- * Regeln des Monatslaufs (Plan 0098, D4), rein: welche Region dran ist, wie viele Anbieter sie noch aufnehmen darf und
- * wann ein unvollständiger Lauf rot ist. `discover.yml` rechnet `isDone` und `FRESH_DAYS` im Job `modus` nach, bevor es
+ * Regeln des Monatslaufs (Plan 0098, D4), rein: welche Region dran ist, wann ein unvollständiger Lauf rot ist. `discover.yml` rechnet `isDone` und `FRESH_DAYS` im Job `modus` nach, bevor es
  * etwas einrichtet.
  */
 import { addDays } from "../../../src/domain/time.ts";
@@ -44,22 +43,12 @@ export const byAge = <R extends string>(
   return [...regions].sort((a, b) => on(a).localeCompare(on(b)));
 };
 
-const adoptedIn = (s: DiscoverState, today: string) =>
-  s.aufgenommen?.monat === monthOf(today) ? s.aufgenommen.zahl : 0;
-
-/** G3 gilt je Monat, nicht je Lauf */
-export const quotaLeft = (s: DiscoverState, max: number, today: string): number =>
-  Math.max(0, max - adoptedIn(s, today));
-
-export const withAdopted = (s: DiscoverState, n: number, today: string): DiscoverState =>
-  n === 0 ? s : { ...s, aufgenommen: { monat: monthOf(today), zahl: Math.max(0, adoptedIn(s, today) + n) } };
-
 /** Der Build scheiterte, nicht das Budget: Nichts wurde veröffentlicht, also gilt wieder der letzte vollständige Lauf */
 export function withDoneOf(s: DiscoverState, before: DiscoverState | undefined): DiscoverState {
   const { entdeckt: _, ...rest } = s;
   return { ...rest, ...(before?.entdeckt ? { entdeckt: before.entdeckt } : {}) };
 }
 
-/** Aufnahmen, die das Größenbudget verwarf: Sie zählen nicht und warten als Klärfall des Laufs */
+/** Aufnahmen, die das Größenbudget verwarf: Sie warten als Klärfall des Laufs */
 export const withoutAdopted = (s: DiscoverState, finds: readonly Find[], grund: string, today: string): DiscoverState =>
-  finds.reduce((state, find) => addKlaerfall(state, find, grund, "lauf", today), withAdopted(s, -finds.length, today));
+  finds.reduce((state, find) => addKlaerfall(state, find, grund, "lauf", today), s);
