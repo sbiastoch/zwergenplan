@@ -1,6 +1,6 @@
 # Entdecken neuer Anbieter (Plan 0032, E7) je Region (leer = die des Netzes vgn), per workflow_dispatch. Der Monatslauf
-# (Plan 0098, D4: vom 1. bis 5., live, bis jede Region einmal vollständig lief) ist vorbereitet, sein Cron
-# „30 8 1-5 * *“ kommt nach der Freigabemessung (D5). Zwei Modi:
+# (Plan 0098, D4: vom 1. bis 7., live, bis jede Region einmal vollständig lief) ist vorbereitet, sein Cron
+# „30 8 1-7 * *“ kommt nach der Freigabemessung (D5). Zwei Modi:
 #
 #   trocken  `pnpm pipeline discover --dry-run`: alle Schritte echt (Websuche, Bewerten, Ertragsbeweis), Bericht
 #            „würde aufnehmen“/„verworfen“ im Job-Summary, Artefakt runs/. Kein Commit, kein Issue.
@@ -30,7 +30,7 @@
 name: Entdecken
 # `modus` unterscheidet daran den Monatslauf von der Pflege, die auch der Zeitplan startet (Plan 0098, D4)
 run-name: >-
-  ${{ github.event.schedule == '30 8 1-5 * *' && 'Entdecken (Monatslauf)' || github.event.schedule && 'Pflege (Zeitplan)'
+  ${{ github.event.schedule == '30 8 1-7 * *' && 'Entdecken (Monatslauf)' || github.event.schedule && 'Pflege (Zeitplan)'
   || inputs.eval && 'Entdecken (Eval)' || inputs.lauf == 'pflege' && 'Pflege (von Hand)' || 'Entdecken (von Hand)' }}
 
 on:
@@ -175,7 +175,7 @@ jobs:
             echo "starten=false" >> "$GITHUB_OUTPUT"
             exit 0
           }
-          # Der Monatslauf hat fünf Tage und zwei Monate Luft: Eine Abweisung ist erst rot, wenn eine Region zu lange
+          # Der Monatslauf hat drei Tage ohne Pflege und zwei Monate Luft: Eine Abweisung ist erst rot, wenn eine Region zu lange
           # nicht vollständig war (FRESH_DAYS, lib/discover-month.ts)
           frisch=false
           abweisen() {
@@ -185,11 +185,11 @@ jobs:
           name=Entdecken
           if [[ "$EVENT" == schedule ]]; then
             # je Cron ein Lauf; live ohne Zutun (ADR 0062), PFLEGE_MODUS=trocken hält die Pflege an,
-            # ENTDECKEN_MODUS=trocken den Monatslauf: Trocken merkt er sich nichts und liefe fünfmal im Monat
+            # ENTDECKEN_MODUS=trocken den Monatslauf: Trocken merkt er sich nichts und liefe siebenmal im Monat
             lauf=pflege
             modus="${VAR_PFLEGE_MODUS:-live}"
             case "$SCHEDULE" in
-              "30 8 1-5 * *")
+              "30 8 1-7 * *")
                 lauf=entdecken; modus=live; name=Monatslauf; netz=vgn
                 case "$VAR_ENTDECKEN_MODUS" in
                   ""|live) ;;
@@ -226,7 +226,7 @@ jobs:
           #     ihm; kommt er später, wartet er hinter entdecken. Beides verdrängt nichts. Von zwei Läufen weicht nur
           #     der jüngere (höhere ID), sonst wiesen sie einander ab; ein wiederholter Lauf hat seine alte ID und
           #     weicht jedem.
-          #   Monatslauf (Plan 0098, D4): weicht jedem aktiven Lauf, denn er hat noch vier Tage. Die anderen warten
+          #   Monatslauf (Plan 0098, D4): weicht jedem aktiven Lauf, denn er hat weitere Tage. Die anderen warten
           #     bis zu 3 Min., ob er das tut, statt sich selbst abzuweisen. Er lässt vor: die Pflege (V4), auch wenn sie erst in seine Laufzeit
           #     fiele, denn ihr nächster Termin ist eine Woche später.
           #   Eval (eigene Gruppe, läuft daneben und teilte das Kontingent, Plan 0050, E6): abgewiesen bei aktivem
@@ -371,7 +371,9 @@ jobs:
             fi
           fi
           { echo "starten=true"; echo "modus=$modus"; echo "lauf=$lauf"; echo "timeout=$timeout"; echo "netz=$netz"; } >> "$GITHUB_OUTPUT"
-          echo "Modus: **$modus**, Lauf: **$lauf**, Netz: **$netz** ($EVENT)" >> "$GITHUB_STEP_SUMMARY"
+          wo="Netz: **$netz**"
+          [[ "$lauf" != entdecken || -z "$INPUT_REGION" ]] || wo="Region: **$INPUT_REGION**"
+          echo "Modus: **$modus**, Lauf: **$lauf**, $wo ($EVENT)" >> "$GITHUB_STEP_SUMMARY"
 
   # ── Lauf mit Modell, nur Leserecht ─────────────────────────────────────────────────────────────────────────────
   # Job-ID bleibt `entdecken`, auch für die Pflege: `veroeffentlichen` und `ampel` lesen seine Ausgaben

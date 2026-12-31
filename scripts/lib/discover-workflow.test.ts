@@ -826,7 +826,7 @@ describe("discover.yml: Monatslauf (Plan 0098, D4)", () => {
   /** Montag, 4. Januar, ohne Pflege: Der Nachtlauf ist durch, beide Regionen liefen zuletzt im Dezember vollständig */
   const monthly = {
     EVENT: "schedule",
-    SCHEDULE: "30 8 1-5 * *",
+    SCHEDULE: "30 8 1-7 * *",
     INPUT_LAUF: "",
     INPUT_MODUS: "",
     JETZT_UTC: "2027-01-04T12:00:00Z",
@@ -900,11 +900,36 @@ describe("discover.yml: Monatslauf (Plan 0098, D4)", () => {
     // Do bis Sa pflegt je ein weiteres Netz (Plan 0101), sonntags keines
     for (const tag of ["04", "05", "06"]) expect(at(`2027-02-${tag}T12:00:00Z`)).toBe("starten=false\n");
     expect(at("2027-02-07T12:00:00Z")).toContain("starten=true");
+    // Ist die Pflege des Tages durch, zählt der nächste Termin: mittwochs der am Donnerstag, samstags der am Mittwoch
+    const nach = (tag: string, zeit: string) => {
+      const kam = { ...pflege, created_at: `2027-02-${tag}T07:00:00Z` };
+      const JETZT_UTC = `2027-02-${tag}T${zeit}:00Z`;
+      return runModus({ ...wednesday, JETZT_UTC, FAKE_DISCOVER: runs(eigenerLauf, kam) }).output;
+    };
+    expect(nach("03", "23:30")).toBe("starten=false\n");
+    expect(nach("06", "23:30")).toContain("starten=true");
+  });
+
+  it("jeder Monat hat mindestens zwei Tage ohne Pflege im Fenster", () => {
+    const tage = /TAGE_PFLEGE="(\d+)"/.exec(modus?.run ?? "")?.[1] ?? "";
+    expect(tage).toBe(
+      Object.keys(PFLEGE_CRONS)
+        .map((c) => c.slice(-1))
+        .join(""),
+    );
+    const fenster = /"30 8 1-(\d) \* \*"/.exec(modus?.run ?? "");
+    const bis = Number(fenster?.[1]);
+    for (let erster = 0; erster < 7; erster++) {
+      const frei = Array.from({ length: bis }, (_, i) => ((erster + i) % 7) + 1).filter(
+        (t) => !tage.includes(String(t)),
+      );
+      expect(frei.length).toBeGreaterThanOrEqual(2);
+    }
   });
 
   it("Name des Laufs: Daran erkennt modus den Monatslauf", () => {
     const name = readFileSync(new URL("../../.github/workflows/discover.yml", import.meta.url), "utf8");
-    expect(name).toContain("github.event.schedule == '30 8 1-5 * *' && 'Entdecken (Monatslauf)'");
+    expect(name).toContain("github.event.schedule == '30 8 1-7 * *' && 'Entdecken (Monatslauf)'");
     expect(modus?.run).toContain('.display_title != "Entdecken (Monatslauf)"');
   });
 
