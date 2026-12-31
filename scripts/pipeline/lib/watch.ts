@@ -5,14 +5,11 @@
  * `.github/workflows/nightly-netz.yml` mit `gh`, ohne Checkout; er vergleicht nur die Marker.
  */
 import { createHash } from "node:crypto";
-import { REGIONS } from "../../../src/domain/regions.ts";
 import { addDays, berlinIsoDate, formatGermanDate } from "../../../src/domain/time.ts";
-import type { DiscoverState } from "./discover-state.ts";
 import { shownEvents } from "./kept.ts";
 import { placesIn } from "./moves.ts";
 import type { ProviderRaw, UnitState } from "./raw.ts";
 import type { NightlyReport } from "./report.ts";
-import { hostOf, normalizeUrl } from "./url.ts";
 
 type WatchKind =
   | "seite"
@@ -25,7 +22,6 @@ type WatchKind =
   | "verlust"
   | "anbieter"
   | "ort"
-  | "klaerfall"
   | "sprung"
   | "rohseiten"
   | "messung"
@@ -33,12 +29,12 @@ type WatchKind =
 
 export interface WatchFinding {
   /**
-   * Katalog-ID, beim Klärfall dessen Name (Plan 0050, S2b), beim Archiv der Rohseiten `nachtlauf` (Plan 0066, E3), bei der
+   * Katalog-ID, beim Archiv der Rohseiten `nachtlauf` (Plan 0066, E3), bei der
    * Messung der CI `website` (Plan 0067, E5)
    */
   subject: string;
   kind: WatchKind;
-  /** Kennung der Einheit oder Beilage (`seite:<URL>`, `kandidaten`) bei Befunden einer Seite, Fund-URL beim Klärfall */
+  /** Kennung der Einheit oder Beilage (`seite:<URL>`, `kandidaten`) bei Befunden einer Seite */
   page?: string | undefined;
   reason: string;
   /** Zeitpunkt, seit dem der Befund gilt */
@@ -135,30 +131,6 @@ function emptyFinding(providerId: string, units: readonly UnitState[], today: st
   return [{ subject: providerId, kind: "leer", reason: "keine künftigen Angebote", since: latest }];
 }
 
-/**
- * Ab so vielen Läufen in Folge steht ein Klärfall im Issue, wie eine Seite ab der zweiten Nacht: Sonst flutete ein
- * Monatslauf mit neuen Quellen das Issue mit Fällen, die sich im nächsten Lauf von selbst klären (Plan 0050, S2b)
- */
-const KLAERFALL_MIN_COUNT = 2;
-
-type DiscoverStates = ReadonlyArray<Pick<DiscoverState, "region" | "klaerfaelle">>;
-
-function klaerfallFindings(states: DiscoverStates): WatchFinding[] {
-  return states.flatMap((s) =>
-    s.klaerfaelle
-      .filter((k) => k.anzahl >= KLAERFALL_MIN_COUNT)
-      .map(
-        (k): WatchFinding => ({
-          subject: k.name.trim() || hostOf(k.url) || k.url,
-          kind: "klaerfall",
-          page: k.url,
-          reason: `${REGIONS[s.region].name}: ${k.grund}`,
-          since: k.seit,
-        }),
-      ),
-  );
-}
-
 /** Die Nummer des Laufs steht nur im Grund: Im Marker gäbe es sonst jede Nacht ein neues Paar und einen Kommentar */
 function measurementFindings(m: Measurement): WatchFinding[] {
   if (m.state === "gruen") return [];
@@ -210,14 +182,13 @@ function placeFindings(providerId: string, raw: ProviderRaw, today: string): Wat
  * `only` sähe sonst eine Teilmenge und schlösse das Issue falsch; Arch-Review S2, M1). Gezählt werden die Anbieter
  * des Katalogs, die der Nachtlauf abruft (`role: anbieter`, ohne `skipCrawl`). `today` ist das Datum des Laufs.
  * Scheitern alle Einheiten seit mindestens einem Tag, steht eine Zeile `anbieter` statt einer je Seite. Dazu kommen
- * die Klärfälle des Entdeckens aus `discover` (`data/discover/*.json`, Plan 0050, S2b), Sprünge nach oben, ein fehlendes
+ * Sprünge nach oben, ein fehlendes
  * Archiv der Rohseiten und die letzte Messung der CI. Sprünge und Archiv betreffen nur diese Nacht und stehen deshalb
  * nicht im Zustand, sondern im Bericht; die Messung holt der Workflow.
  */
 export function watchFindings(i: {
   raws: Readonly<Record<string, ProviderRaw>>;
   catalog: ReadonlyArray<{ id: string; role: string; skipCrawl?: unknown }>;
-  discover: DiscoverStates;
   today: string;
   /** Sprünge nach oben aus dem Bericht des Laufs (Plan 0068, E4). Pflicht, damit es niemand vergisst */
   jumps: NightlyReport["build"]["jumps"] | undefined;
@@ -249,7 +220,7 @@ export function watchFindings(i: {
     out.push(...placeFindings(providerId, raw, i.today));
     out.push(...emptyFinding(providerId, Object.values(raw.units), i.today));
   }
-  out.push(...klaerfallFindings(i.discover), ...jumpFindings(i.jumps));
+  out.push(...jumpFindings(i.jumps));
   if (i.rawPages && "error" in i.rawPages)
     out.push({ subject: "nachtlauf", kind: "rohseiten", reason: `kein Archiv: ${i.rawPages.error}` });
   out.push(...measurementFindings(i.measurement));
@@ -260,11 +231,9 @@ export function watchFindings(i: {
 const hash8 = (s: string) => createHash("sha256").update(s).digest("hex").slice(0, 8);
 
 /**
- * Schlüssel im Marker: Anbieter-ID, bei Befunden einer Seite `<id>#<SHA-256 der Kennung, 8 Hex-Zeichen>`. Ein
- * Klärfall hat keine Katalog-ID und ein Name passt nicht in den Zeichensatz: `klaerfall#<hash8 der normalisierten URL>`
+ * Schlüssel im Marker: Anbieter-ID, bei Befunden einer Seite `<id>#<SHA-256 der Kennung, 8 Hex-Zeichen>`.
  */
 export function watchKey(f: WatchFinding): string {
-  if (f.kind === "klaerfall") return `klaerfall#${hash8(normalizeUrl(f.page ?? "") ?? f.page ?? "")}`;
   return f.page === undefined ? f.subject : `${f.subject}#${hash8(f.page)}`;
 }
 

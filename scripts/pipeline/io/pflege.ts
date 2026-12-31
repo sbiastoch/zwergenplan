@@ -67,7 +67,7 @@ import {
   umbrellaHosts,
 } from "../lib/site-crawl.ts";
 import { PART_MAX_CHARS, splitInput } from "../lib/split.ts";
-import { unitIdOf } from "../lib/units.ts";
+import { adoptedOn, unitIdOf } from "../lib/units.ts";
 import { canonicalUrl } from "../lib/url.ts";
 import { dueEvents, isAppendPaused } from "../lib/verdicts.ts";
 import type { Admit, Appeal } from "./admission.ts";
@@ -219,6 +219,8 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
     }
     const provider = byId.get(id);
     if (provider?.role !== "anbieter") continue;
+    // Eine Seite mit dem Tag der Aufnahme gälte als mit dem Anbieter gekommen (`unitExcerpt`)
+    if (adoptedOn(provider) === o.today) continue;
     const region = o.states[provider.region];
     const stand = standOf(provider, o.raws[id], o.today);
     const isDurable = (durable.get(id)?.length ?? 0) > 0;

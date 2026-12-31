@@ -162,13 +162,14 @@ describe("dueEvents", () => {
     }) as Offer;
   const due = (
     verdict: Verdict | undefined,
-    o: { offers?: Offer[]; present?: string[]; schedule?: RawEvent["schedule"] } = {},
+    o: { offers?: Offer[]; present?: string[]; schedule?: RawEvent["schedule"]; judgedOn?: string } = {},
   ) =>
     dueEvents({
       events: [event({ ...(verdict ? { verdict } : {}), ...(o.schedule ? { schedule: o.schedule } : {}) })],
       offers: o.offers ?? [],
       present: new Set(o.present ?? []),
       window,
+      judgedOn: () => o.judgedOn,
     })[0]?.why;
 
   it("ohne Urteil, aber nur mit künftigem Termin", () => {
@@ -185,6 +186,9 @@ describe("dueEvents", () => {
   });
   it("wenn es neben dem Angebot seitdem ein anderes zur selben Zeit gibt", () => {
     expect(due(neu, { offers: [offer({})] })).toBe("zwilling");
+    // erste Nacht eines aufgenommenen Anbieters: beide am selben Tag beurteilt
+    expect(due(neu, { offers: [offer({})], judgedOn: neu.on })).toBeUndefined();
+    expect(due(neu, { offers: [offer({})], judgedOn: "2026-11-05" })).toBe("zwilling");
     expect(due(neu, { offers: [offer({ listedAt: "2026-10-05T03:00:00+02:00" })] })).toBeUndefined();
     expect(
       due(neu, {

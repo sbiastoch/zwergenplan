@@ -1,6 +1,5 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import type { DiscoverState } from "./discover-state.ts";
 import { type ProviderRaw, RawEvent, type UnitState } from "./raw.ts";
 import {
   type Measurement,
@@ -54,8 +53,7 @@ const v2 = (units: Record<string, UnitState>, beilagen?: ProviderRaw["beilagen"]
 const catalogOf = (raws: Record<string, ProviderRaw>) => Object.keys(raws).map((id) => ({ id, role: "anbieter" }));
 /** Lage ohne Befunde außerhalb des Zustands: kein Sprung, Archiv unbekannt (Lauf ohne `--rohseiten`), letzte Messung der CI grün */
 const quiet = { jumps: undefined, rawPages: undefined, measurement: { state: "gruen" } } as const;
-const find = (raws: Record<string, ProviderRaw>) =>
-  watchFindings({ raws, catalog: catalogOf(raws), discover: [], today, ...quiet });
+const find = (raws: Record<string, ProviderRaw>) => watchFindings({ raws, catalog: catalogOf(raws), today, ...quiet });
 
 describe("watchFindings (Plan 0048, E10)", () => {
   it("nichts offen → keine Befunde", () => {
@@ -64,7 +62,7 @@ describe("watchFindings (Plan 0048, E10)", () => {
 
   it("rohseiten nur, wenn das Archiv nicht geschrieben wurde (Plan 0066, E3)", () => {
     const withPages = (rawPages: Parameters<typeof watchFindings>[0]["rawPages"]) =>
-      watchFindings({ raws: {}, catalog: [], discover: [], today, ...quiet, rawPages });
+      watchFindings({ raws: {}, catalog: [], today, ...quiet, rawPages });
     expect(withPages(undefined)).toEqual([]);
     expect(withPages({ pages: 243, bytes: 4_000_000 })).toEqual([]);
     const findings = withPages({ error: "ENOSPC: no space left on device" });
@@ -89,7 +87,7 @@ describe("watchFindings (Plan 0048, E10)", () => {
 
   it("sprung je Anbieter mit beiden Zahlen, im Marker mit seiner Kennung (Plan 0068, E4)", () => {
     const jumps = [{ provider: "schwimmschule-beispiel", before: 8, after: 481 }];
-    const findings = watchFindings({ raws: {}, catalog: [], discover: [], today, ...quiet, jumps });
+    const findings = watchFindings({ raws: {}, catalog: [], today, ...quiet, jumps });
     expect(findings).toEqual([
       {
         subject: "schwimmschule-beispiel",
@@ -98,12 +96,12 @@ describe("watchFindings (Plan 0048, E10)", () => {
       },
     ]);
     expect(watchIssue(findings, today)).toContain("<!-- waechter: schwimmschule-beispiel:sprung -->");
-    expect(watchFindings({ raws: {}, catalog: [], discover: [], today, ...quiet, jumps: [] })).toEqual([]);
+    expect(watchFindings({ raws: {}, catalog: [], today, ...quiet, jumps: [] })).toEqual([]);
   });
 
   describe("letzte Messung der CI (Plan 0067, E5)", () => {
     const measured = (measurement: Measurement) =>
-      watchFindings({ raws: {}, catalog: [], discover: [], today, ...quiet, measurement });
+      watchFindings({ raws: {}, catalog: [], today, ...quiet, measurement });
     const marker = (m: Measurement) => watchIssue(measured(m), today).split("\n").at(-1);
 
     it("grün → kein Befund, rot → messung mit der Nummer des Laufs", () => {
@@ -300,7 +298,7 @@ describe("watchFindings (Plan 0048, E10)", () => {
       { id: "b", role: "anbieter", skipCrawl: { reason: "ruht", since: "2026-10-01" } },
       { id: "c", role: "aggregator" },
     ];
-    const r = watchFindings({ raws, catalog, discover: [], today, ...quiet });
+    const r = watchFindings({ raws, catalog, today, ...quiet });
     expect(r.map((f) => f.subject)).toEqual(["a"]);
   });
 
@@ -313,65 +311,6 @@ describe("watchFindings (Plan 0048, E10)", () => {
       }),
     });
     expect(r.map((f) => `${f.subject}:${f.kind}`)).toEqual(["a:einbruch", "a:seite", "z:seite"]);
-  });
-});
-
-describe("Klärfälle im Wächter (Plan 0050, S2b)", () => {
-  const k = (over: Partial<DiscoverState["klaerfaelle"][number]> = {}): DiscoverState["klaerfaelle"][number] => ({
-    url: "https://www.beispiel-familie.de/kurse/?utm_source=x",
-    name: "Familienzentrum Beispiel",
-    grund: "mögliche Dublette von familientreff-beispiel",
-    seit: "2026-09-01",
-    zuletzt: "2026-10-01",
-    anzahl: 2,
-    ...over,
-  });
-  const withStates = (discover: Pick<DiscoverState, "region" | "klaerfaelle">[]) =>
-    watchFindings({ raws: {}, catalog: [], discover, today, ...quiet });
-
-  it("meldet einen Klärfall ab anzahl 2 mit Name, Region, Grund und Fund-URL", () => {
-    const r = withStates([
-      { region: "fuerth", klaerfaelle: [k(), k({ url: "https://example.org/neu", name: "Neu", anzahl: 1 })] },
-    ]);
-    expect(r).toEqual([
-      {
-        subject: "Familienzentrum Beispiel",
-        kind: "klaerfall",
-        page: "https://www.beispiel-familie.de/kurse/?utm_source=x",
-        reason: "Fürth: mögliche Dublette von familientreff-beispiel",
-        since: "2026-09-01",
-      },
-    ]);
-  });
-
-  it("ohne Namen steht der Host als Gegenstand", () => {
-    const r = withStates([{ region: "nuernberg", klaerfaelle: [k({ name: " " })] }]);
-    expect(r[0]?.subject).toBe("beispiel-familie.de");
-    expect(r[0]?.reason).toMatch(/^Nürnberg: /);
-  });
-
-  it("Schlüssel klaerfall#hash8 der normalisierten URL, passt zum Marker", () => {
-    const [f] = withStates([{ region: "fuerth", klaerfaelle: [k()] }]);
-    if (!f) throw new Error("kein Befund");
-    expect(watchKey(f)).toBe(`klaerfall#${hash8("beispiel-familie.de/kurse")}`);
-    // Schreibweisen derselben Seite geben denselben Schlüssel
-    expect(watchKey({ ...f, page: "http://beispiel-familie.de/kurse" })).toBe(watchKey(f));
-    const text = watchIssue([f], today);
-    expect(text.match(WATCH_MARKER)?.[1]).toBe(`klaerfall#${hash8("beispiel-familie.de/kurse")}:klaerfall`);
-    expect(text).toContain(
-      "- `Familienzentrum Beispiel` · klaerfall · `https://www.beispiel-familie.de/kurse/?utm_source=x` · `Fürth: mögliche Dublette von familientreff-beispiel` · seit 01.09.2026",
-    );
-  });
-
-  it("Klärfälle stehen neben den Befunden des Nachtlaufs", () => {
-    const r = watchFindings({
-      raws: { a: v2({ [B]: failing("2026-10-20T03:00:00+02:00"), [A]: ok() }) },
-      catalog: [{ id: "a", role: "anbieter" }],
-      discover: [{ region: "fuerth", klaerfaelle: [k()] }],
-      today,
-      ...quiet,
-    });
-    expect(r.map((f) => `${f.subject}:${f.kind}`)).toEqual(["Familienzentrum Beispiel:klaerfall", "a:seite"]);
   });
 });
 

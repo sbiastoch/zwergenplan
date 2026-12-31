@@ -639,7 +639,6 @@ describe("runNightly: Seitenausfall kostet nur die Seite (Plan 0048, Ziel 1)", (
       watchFindings({
         raws: readRawDir(join(dirsOf.dataDir, "raw")),
         catalog: readCatalog(join(dirsOf.dataDir, "providers.yaml")),
-        discover: [],
         today,
         jumps: undefined,
         rawPages: undefined,
@@ -1363,7 +1362,6 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
     const findings = watchFindings({
       raws: readRawDir(join(dirsOf.dataDir, "raw")),
       catalog: readCatalog(join(dirsOf.dataDir, "providers.yaml")),
-      discover: [],
       today: TODAY,
       jumps: r.build.jumps,
       rawPages: r.rawPages,

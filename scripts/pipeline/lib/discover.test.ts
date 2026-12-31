@@ -19,15 +19,14 @@ import {
   hideProviders,
   newProviderCommitMessage,
   newProvidersIssue,
+  pagesOwner,
   parseAssessment,
-  possibleDuplicate,
   postpone,
   prefilter,
   proveYield,
   type RegionReport,
   renderDiscoverReport,
   reservedIds,
-  samePageOwner,
   searchMessage,
   searchResponseSchema,
 } from "./discover.ts";
@@ -477,7 +476,7 @@ describe("entryFromAssessment (E7.4, E7.7)", () => {
     expect(r).toEqual({ ok: false, grund: "keine abrufbare Terminseite (use: termine)" });
   });
 
-  it("Programmseite eines bekannten Anbieters: Klärfall „Dublette von …?“ (Plan 0050, E4.6)", () => {
+  it("alle Terminseiten eines bekannten Anbieters: Dublette (Plan 0098, D2)", () => {
     const known = {
       ...assessed,
       programme: [{ url: "https://example.org/bibliothek/termine", kind: "html" as const, use: "termine" as const }],
@@ -485,8 +484,7 @@ describe("entryFromAssessment (E7.4, E7.7)", () => {
     const r = entryFromAssessment(known, { ...ctx, allowedUrls: ["https://example.org/bibliothek/termine"] });
     expect(r).toEqual({
       ok: false,
-      grund: "Dublette von stadtbibliothek-beispiel? (gleiche Programmseite)",
-      klaerfall: true,
+      grund: "Dublette von stadtbibliothek-beispiel (gleiche Programmseiten)",
       dublette: true,
     });
   });
@@ -739,38 +737,17 @@ describe("entryFromAssessment (E7.4, E7.7)", () => {
   });
 });
 
-describe("possibleDuplicate (Plan 0050, E4.6)", () => {
-  const venue = (lat: number, lon: number) => ({ id: "v", name: "Ort", address: "a", geo: { lat, lon } });
-  const known = catalog.find((p) => p.role === "anbieter" && p.venues.length > 0);
-  if (!known || known.role !== "anbieter") throw new Error("Fixture ohne Anbieter mit Ort");
-  const at = known.venues[0]?.geo ?? { lat: 0, lon: 0 };
-
-  it("ähnlicher Anbietername und Ort ≤ 100 m: Dublette", () => {
-    expect(possibleDuplicate({ name: known.name, venues: [venue(at.lat + 0.0005, at.lon)] }, catalog)).toBe(
-      `Dublette von ${known.id}? (ähnlicher Name, Ort ≤ 100 m)`,
-    );
-  });
-
-  it("Gastanbieter mit anderem Namen am selben Ort: keine Dublette", () => {
-    expect(possibleDuplicate({ name: "Zirkus Purzelbaum", venues: [venue(at.lat, at.lon)] }, catalog)).toBeUndefined();
-  });
-
-  it("ähnlicher Name, aber weit weg: keine Dublette", () => {
-    expect(possibleDuplicate({ name: known.name, venues: [venue(at.lat + 0.05, at.lon)] }, catalog)).toBeUndefined();
-  });
-});
-
-describe("samePageOwner (Plan 0050, E4.6; Arch-Review S3, M1)", () => {
+describe("pagesOwner (Plan 0098, D2)", () => {
   const known = catalog.find((p) => p.programme.length > 0);
   const page = known?.programme[0]?.url ?? "";
-  it("eine Programmseite eines Katalog-Anbieters, auch mit anderer Schreibweise: dessen ID", () => {
+  const termine = (...urls: string[]) => ({ programme: urls.map((url) => ({ url, use: "termine" })) });
+  it("alle Terminseiten gehören einem Katalog-Anbieter, auch mit anderer Schreibweise: dessen ID", () => {
     const variant = page.endsWith("/") ? page.slice(0, -1) : `${page}/`;
-    expect(samePageOwner({ programme: [{ url: "https://neu.example.net/kurse" }, { url: variant }] }, catalog)).toBe(
-      known?.id,
-    );
+    expect(pagesOwner(termine(variant), catalog)).toBe(known?.id);
   });
-  it("nur fremde Seiten: keine Dublette", () => {
-    expect(samePageOwner({ programme: [{ url: "https://neu.example.net/kurse" }] }, catalog)).toBeUndefined();
+  it("ein Gast teilt nur den Kalender des Hauses: Das entscheidet der Richter", () => {
+    expect(pagesOwner(termine("https://neu.example.net/kurse", page), catalog)).toBeUndefined();
+    expect(pagesOwner(termine(), catalog)).toBeUndefined();
   });
 });
 

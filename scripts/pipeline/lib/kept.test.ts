@@ -121,7 +121,6 @@ function list(first: RawEvent[][], linesOf = twoLines) {
       findings: watchFindings({
         raws: { [provider.id]: { version: 2, units: { [UNIT]: state } } },
         catalog: [provider],
-        discover: [],
         today: day,
         jumps: undefined,
         rawPages: undefined,

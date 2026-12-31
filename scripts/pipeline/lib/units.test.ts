@@ -8,6 +8,7 @@ import { formatRanges, lineKeys, packKeys, toRanges } from "./lines.ts";
 import { passagesOf } from "./passages.ts";
 import { RawEvent } from "./raw.ts";
 import {
+  adoptedOn,
   caseUnits,
   duplicateUnitIds,
   KANDIDATEN,
@@ -169,6 +170,18 @@ describe("unitExcerpt (E3, Nachtrag 1)", () => {
     expect(unitExcerpt(changed, b)).not.toEqual(unitExcerpt(p, b));
     const more = anbieter([...programme, page("https://example.org/c")]);
     expect(unitExcerpt(more, a)).not.toEqual(unitExcerpt(p, a));
+  });
+
+  it("Seiten, die mit dem Anbieter kamen, bleiben im Auszug; später angehängte nicht (Plan 0098, D1)", () => {
+    const url = (x: string) => `https://example.org/${x}`;
+    const adopted = [page(url("a"), { auto: "2027-01-04" }), page(url("b"), { auto: "2027-01-04" })];
+    const now = anbieter(adopted);
+    const later = anbieter([...adopted, page(url("c"), { auto: "2027-02-03" })]);
+    const [first] = unitsOf(now, { candidates: false, hadKandidaten: false });
+    if (!first) throw new Error("Einheit fehlt");
+    expect(unitExcerpt(now, first).programme.map((g) => g.url)).toEqual([url("a"), url("b")]);
+    expect(unitExcerpt(later, first)).toEqual(unitExcerpt(now, first));
+    expect([now, anbieter([page(url("a")), ...adopted.slice(1)])].map(adoptedOn)).toEqual(["2027-01-04", undefined]);
   });
 
   it("Detailseiten ändern nur den Auszug ihrer Terminseite (Plan 0070, E1)", () => {

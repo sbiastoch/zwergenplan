@@ -91,7 +91,7 @@ export function similarName(a: string, b: string): boolean {
  * Vorfilter (E7.3): bekannte URL, bekannter Host mit ähnlichem Namen, `abgelehnt`, noch zurückgestellt, ausgesetzter
  * Klärfall (Plan 0050, E5). Bekannte und abgelehnte tragen `bekannt` (beendet ihren Klärfall). `abgelehnt`
  * sind die Sperren aller Regionen, weil sich die Regionen überlappen (Plan 0036, E4); ohne Angabe die der eigenen.
- * `zurueckgestellt` bleibt je Region, der Grund hängt oft an ihr („kein Ort in der Region …“).
+ * `zurueckgestellt` gilt im ganzen Netz, nicht darüber hinaus: „kein Ort in der Region“ sperrt keine andere Stadt.
  */
 export function prefilter(
   finds: readonly Find[],
@@ -99,6 +99,8 @@ export function prefilter(
     catalog: readonly Provider[];
     state: DiscoverState;
     abgelehnt?: DiscoverState["abgelehnt"];
+    /** Zurückstellungen der übrigen Regionen des Netzes (Plan 0098, D3) */
+    zurueckgestellt?: DiscoverState["zurueckgestellt"];
     today: string;
   },
 ): { keep: Find[]; dropped: Array<{ find: Find; grund: string; bekannt?: true }> } {
@@ -125,10 +127,12 @@ export function prefilter(
     }),
   );
   const postponed = new Map(
-    ctx.state.zurueckgestellt.flatMap((z) => {
-      const n = normalizeUrl(z.url);
-      return n ? [[n, z] as const] : [];
-    }),
+    [...ctx.state.zurueckgestellt, ...(ctx.zurueckgestellt ?? [])]
+      .sort((a, b) => a.wiedervorlage.localeCompare(b.wiedervorlage))
+      .flatMap((z) => {
+        const n = normalizeUrl(z.url);
+        return n ? [[n, z] as const] : [];
+      }),
   );
 
   const suspended = new Map(
@@ -171,14 +175,23 @@ export function prefilter(
   return { keep, dropped };
 }
 
+/** Dublette, Vermittler oder dreimal unklar (Plan 0098, D2 und D3): So bald ändert sich daran nichts */
+export const LONG_POSTPONE_DAYS = 26 * 7;
+
 /** Kandidat ohne Ertrag oder mit verworfener Bewertung: Wiedervorlage nach 8 Wochen (E7.6); ersetzt ältere Einträge. */
-export function postpone(state: DiscoverState, find: Find, grund: string, today: string): DiscoverState {
+export function postpone(
+  state: DiscoverState,
+  find: Find,
+  grund: string,
+  today: string,
+  days = WIEDERVORLAGE_DAYS,
+): DiscoverState {
   const n = normalizeUrl(find.url);
   return {
     ...state,
     zurueckgestellt: [
       ...state.zurueckgestellt.filter((z) => normalizeUrl(z.url) !== n),
-      { url: find.url, name: find.name, grund, datum: today, wiedervorlage: addDays(today, WIEDERVORLAGE_DAYS) },
+      { url: find.url, name: find.name, grund, datum: today, wiedervorlage: addDays(today, days) },
     ],
   };
 }
@@ -446,9 +459,8 @@ export function entryFromAssessment(
   const { programme, notes } = programmeOf(a.programme, allowed);
   if (!programme.some((g) => g.use === "termine"))
     return { ok: false, grund: "keine abrufbare Terminseite (use: termine)" };
-  const owner = samePageOwner({ programme }, ctx.catalog);
-  if (owner)
-    return { ok: false, grund: `Dublette von ${owner}? (gleiche Programmseite)`, klaerfall: true, dublette: true };
+  const owner = pagesOwner({ programme }, ctx.catalog);
+  if (owner) return { ok: false, grund: `Dublette von ${owner} (gleiche Programmseiten)`, dublette: true };
   if (ctx.geos.length !== a.venues.length) return { ok: false, grund: "Orte ohne Koordinaten" };
   // Orte außerhalb der Region fallen weg (Nutzerentscheid 2026-10-11, wie „musikfuechse nur Nürnberg“), ebenso Orte
   // ohne Treffer (Plan 0050, E5) oder mit unbekannter Gemeinde (S2c); verworfen wird nur, wenn alle außerhalb liegen
@@ -589,38 +601,23 @@ export function entryFromAssessment(
 }
 
 /**
- * Dublette über die Programmseite (Plan 0050, E4.6): ID des Katalog-Anbieters, dem eine Seite des Eintrags schon gehört
- * (Vergleichsform `normalizeUrl`). Auch bei der Aufnahme geprüft, denn parallel geprüfte Kandidaten und die zweite Runde
- * wählen ihre Seiten nach dem Eintrag (Arch-Review S3, M1).
+ * Dublette ohne Urteil (Plan 0098, D2): ID des Katalog-Anbieters, dem **alle** Terminseiten des Eintrags schon gehören
+ * (Vergleichsform `normalizeUrl`). Teilt ein Gast nur den Kalender eines Hauses, entscheidet der Anbieter-Richter
  */
-export function samePageOwner(
-  entry: { programme: ReadonlyArray<{ url: string }> },
+export function pagesOwner(
+  entry: { programme: ReadonlyArray<{ url: string; use?: string }> },
   catalog: readonly Provider[],
 ): string | undefined {
-  const mine = new Set(entry.programme.flatMap((g) => normalizeUrl(g.url) ?? []));
-  return catalog.find((p) => p.programme.some((g) => mine.has(normalizeUrl(g.url) ?? "")))?.id;
+  const mine = entry.programme.filter((g) => g.use === "termine").map((g) => normalizeUrl(g.url) ?? g.url);
+  if (mine.length === 0) return undefined;
+  return catalog.find((p) => {
+    const theirs = new Set(p.programme.map((g) => normalizeUrl(g.url)));
+    return mine.every((url) => theirs.has(url));
+  })?.id;
 }
 
-/** Umkreis, in dem ein Ort mit ähnlichem Anbieternamen eine mögliche Dublette ist (Plan 0050, E4.6) */
+/** In diesem Umkreis gelten zwei Orte als derselbe */
 const DUPLICATE_RADIUS_M = 100;
-
-/**
- * Mögliche Dublette (Plan 0050, E4.6): ähnlicher Anbietername und ein Ort im Umkreis von 100 m um einen Ort eines
- * Katalog-Anbieters. Gastanbieter in einem Familienzentrum haben andere Namen und bleiben so Kandidaten. Ergebnis ist
- * ein Klärfall, keine Verwerfung („lieber Dublette als verschluckter Anbieter“).
- */
-export function possibleDuplicate(
-  entry: { name: string; venues: ReadonlyArray<{ geo: { lat: number; lon: number } }> },
-  catalog: readonly Provider[],
-): string | undefined {
-  const twin = catalog.find(
-    (p) =>
-      p.role === "anbieter" &&
-      similarName(entry.name, p.name) &&
-      p.venues.some((v) => entry.venues.some((e) => haversineMeters(v.geo, e.geo) <= DUPLICATE_RADIUS_M)),
-  );
-  return twin ? `Dublette von ${twin.id}? (ähnlicher Name, Ort ≤ ${DUPLICATE_RADIUS_M} m)` : undefined;
-}
 
 /**
  * Ertragsbeweis (E7.6, N-D): mindestens ein gültiges Angebot des neuen Anbieters für 0–3 Jahre mit künftigem Termin
@@ -673,9 +670,9 @@ export interface RegionReport {
    * `stufe`: die letzte bestandene (Plan 0050, E6); ohne Angabe gilt „vorfilter“. `orte`: Lage der Orte, sobald der
    * Eintrag gebaut war (Zuordnung im Eval, S3-Korrekturen, K6)
    */
-  rejected: Array<{ find: Find; grund: string; stufe?: Stufe; orte?: Adopted["orte"] }>;
+  rejected: Array<{ find: Find; grund: string; stufe?: Stufe; dublette?: true; orte?: Adopted["orte"] }>;
   /** aufgehalten aus technischem Grund oder als mögliche Dublette (Plan 0050, E5) */
-  klaerfaelle: Array<{ find: Find; grund: string; stufe?: Stufe; dublette?: true; orte?: Adopted["orte"] }>;
+  klaerfaelle: Array<{ find: Find; grund: string; stufe?: Stufe; orte?: Adopted["orte"] }>;
   /** nach dem Vorfilter übrig, aber nicht bewertet (G3, Bremse, Zeitbudget, Abbruch) */
   unassessed?: Find[];
   hints: string[];
@@ -760,7 +757,7 @@ function matchScore(a: Adopted, p: Provider): number {
 }
 
 /** Ein Ort ≤ 100 m oder mit gleicher normalisierter Adresse wie ein Ort des Anbieters (`matchScore`, K6) */
-function samePlace(orte: Adopted["orte"], p: Provider): boolean {
+export function samePlace(orte: Adopted["orte"], p: Provider): boolean {
   return (
     p.role === "anbieter" &&
     (orte ?? []).some((g) =>
@@ -1064,7 +1061,7 @@ function hiddenSection(r: DiscoverReport, h: HiddenEval): string[] {
       kennzahlen: k,
       quellen,
       klaerfaelle: klaer.length,
-      dubletten: klaer.filter((x) => x.dublette).length,
+      dubletten: r.regions.flatMap((x) => x.rejected).filter((x) => x.dublette).length,
       falsch: h.doppelt.length + falschUrteil.length,
       unbeurteilt: unbeurteilt.length,
       neu: urteil("passend").map((a) => a.id),

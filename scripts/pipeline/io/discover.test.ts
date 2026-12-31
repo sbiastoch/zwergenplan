@@ -7,6 +7,9 @@ import { parse } from "yaml";
 import type { Provider } from "../../../src/domain/schema.ts";
 import { ProvidersFile } from "../../../src/domain/schema.ts";
 import { normalizeAddress } from "../lib/address.ts";
+import type { Admission, AdmissionInput } from "../lib/admission.ts";
+import type { Ruling } from "../lib/appeal.ts";
+import { buildFromState } from "../lib/build-offers.ts";
 import { DISCOVER_BRAKES } from "../lib/cost.ts";
 import { type Find, postpone } from "../lib/discover.ts";
 import { DiscoverState, emptyState } from "../lib/discover-state.ts";
@@ -15,10 +18,13 @@ import type { PageOutcome } from "../lib/fetch.ts";
 import { botWall } from "../lib/fetch.ts";
 import { extractPage, type FetchedPage } from "../lib/html-extract.ts";
 import { addKlaerfall } from "../lib/klaerfall.ts";
+import type { ProviderInput, ProviderVerdict } from "../lib/provider-verdict.ts";
 import { RawEvent } from "../lib/raw.ts";
+import { excerptHash } from "../lib/refresh.ts";
 import type { FetchPlan } from "../lib/select.ts";
 import type { CrawlFetch } from "../lib/site-crawl.ts";
 import { okOutcome } from "../lib/test-events.ts";
+import { unitExcerpt, unitsOf } from "../lib/units.ts";
 import {
   createDiscoverModel,
   type DiscoverDeps,
@@ -26,8 +32,9 @@ import {
   runDiscover,
   type StepReply,
 } from "./discover.ts";
-import { GateError } from "./discover-git.ts";
+import { CatalogError, GateError } from "./discover-git.ts";
 import { type FetchResult, unitInputs } from "./fetch-inputs.ts";
+import { readRaw } from "./files.ts";
 import type { GeoOutcome, GeoResult } from "./geocode.ts";
 
 const fixtureCatalog: Provider[] = ProvidersFile.parse(
@@ -188,6 +195,10 @@ interface Fakes {
   empty?: string[];
   /** Plattform-Quellen (`fetchPlatformSource`); Standard: keine Funde */
   sources?: DiscoverDeps["sourceFinds"];
+  /** Richter; Standard: alles neu, jeder Anbieter richtig */
+  admit?: (title: string, input: AdmissionInput) => Admission;
+  appeal?: (title: string) => Ruling;
+  judge?: (input: ProviderInput) => ProviderVerdict;
 }
 
 const GOSTENHOF: GeoResult = { lat: 49.449, lon: 11.06, display: "x", district: "Gostenhof", municipality: "Nürnberg" };
@@ -237,6 +248,24 @@ function deps(f: Fakes): DiscoverDeps {
     aggregatorCandidates: async () => [],
     sourceFinds: f.sources ?? (async () => ({ finds: [], treffer: 0, hints: [] })),
     freeDays: async () => ({}),
+    admit: async (input) => ({
+      outcome: {
+        kind: "ok",
+        admissions: input.candidates.map((c) => f.admit?.(c.title, input) ?? { kind: "neu", reason: "fehlt" }),
+      },
+      calls: [call("admission", input.providerId)],
+    }),
+    appeal: async (input) => ({
+      outcome: {
+        kind: "ok",
+        rulings: input.candidates.map((c) => f.appeal?.(c.title) ?? { kind: "unklar", reason: "?" }),
+      },
+      calls: [call("appeal", input.providerId)],
+    }),
+    judgeProvider: async (input) => ({
+      outcome: { kind: "ok", verdict: f.judge?.(input) ?? { kind: "aufnehmen", reason: "eigene Gruppe" } },
+      calls: [call("provider", input.id)],
+    }),
   };
 }
 
@@ -502,8 +531,8 @@ describe("runDiscover (Plan 0032, E7)", () => {
     expect(existsSync(join(d.runDir, "raw", "krabbelzwerge-gostenhof.json"))).toBe(true);
     const state = DiscoverState.parse(JSON.parse(readFileSync(join(d.runDir, "nuernberg.json"), "utf8")));
     expect(state.zurueckgestellt.map((z) => z.url)).toEqual(["https://yoga.example.net/"]);
-    expect(readFileSync(join(d.runDir, "kosten.csv"), "utf8")).toMatch(/\n2026-10-11,entdecken,nuernberg,4,/);
-    expect(readFileSync(join(d.runDir, "kosten.jsonl"), "utf8").trim().split("\n")).toHaveLength(4);
+    expect(readFileSync(join(d.runDir, "kosten.csv"), "utf8")).toMatch(/\n2026-10-11,entdecken,nuernberg,6,/);
+    expect(readFileSync(join(d.runDir, "kosten.jsonl"), "utf8").trim().split("\n")).toHaveLength(6);
     // Bericht als Markdown neben report.json (Inhalt prüft lib/discover.test.ts)
     expect(existsSync(join(d.runDir, "report.md"))).toBe(true);
   });
@@ -526,7 +555,7 @@ describe("runDiscover (Plan 0032, E7)", () => {
     expect(readFileSync(join(d.dataDir, "providers.yaml"), "utf8")).toMatch(/id: krabbelzwerge-gostenhof/);
     expect(existsSync(join(d.dataDir, "raw", "krabbelzwerge-gostenhof.json"))).toBe(true);
     expect(existsSync(join(d.dataDir, "discover", "nuernberg.json"))).toBe(true);
-    expect(readFileSync(join(d.dataDir, "kosten.csv"), "utf8")).toMatch(/entdecken,nuernberg,3,.*,1,0\n$/);
+    expect(readFileSync(join(d.dataDir, "kosten.csv"), "utf8")).toMatch(/entdecken,nuernberg,5,.*,1,0\n$/);
   });
 
   it("Ertragsbeweis extrahiert immer frisch, auch wenn ein Zustand derselben ID im Laufverzeichnis liegt", async () => {
@@ -578,7 +607,7 @@ describe("runDiscover (Plan 0032, E7)", () => {
     expect(r.regions[0]?.hints.join()).toMatch(/G3: höchstens 1 neue Anbieter je Lauf, 1 Kandidaten nicht bewertet/);
   });
 
-  it("G1 rot (GateError): nicht aufgenommen, Lauf geht weiter", async () => {
+  it("G1 rot (GateError): Klärfall, Katalog und Rohdatei wie vorher, Lauf geht weiter", async () => {
     const d = tempData();
     const r = await run(
       d,
@@ -594,10 +623,11 @@ describe("runDiscover (Plan 0032, E7)", () => {
       },
     );
     expect(r.regions[0]?.adopted).toEqual([]);
-    expect(r.regions[0]?.rejected[0]?.grund).toBe("G1 rot: check:fast");
+    expect(r.regions[0]?.klaerfaelle[0]?.grund).toBe("G1 rot: check:fast");
+    expect(r.regions[0]?.rejected).toEqual([]);
   });
 
-  it("G2 oder anderer Fehler beim Commit bricht den Lauf ab", async () => {
+  it("anderer Fehler beim Commit bricht den Lauf ab", async () => {
     const d = tempData();
     await expect(
       run(
@@ -609,11 +639,52 @@ describe("runDiscover (Plan 0032, E7)", () => {
         {
           dryRun: false,
           commit: () => {
-            throw new Error("G2: Änderung an bestehenden Katalogeinträgen");
+            throw new Error("fremde Änderungen");
           },
         },
       ),
-    ).rejects.toThrow(/G2/);
+    ).rejects.toThrow(/fremde/);
+  });
+
+  it("G2 rot (CatalogError): geordnetes Ende mit Fehler im Bericht, der Zustand wird geschrieben", async () => {
+    const d = tempData();
+    const r = await run(
+      d,
+      {
+        search: kandidaten({ name: "Krabbelzwerge Gostenhof", url: SITE }),
+        assess: { [SITE]: assessOk("Krabbelzwerge Gostenhof") },
+      },
+      {
+        dryRun: false,
+        commit: () => {
+          throw new CatalogError("G2: Änderung an bestehenden Katalogeinträgen");
+        },
+      },
+    );
+    expect(r.regions[0]?.adopted).toEqual([]);
+    expect(r.gateErrors).toEqual(["G2: Änderung an bestehenden Katalogeinträgen"]);
+    const state = DiscoverState.parse(JSON.parse(readFileSync(join(d.dataDir, "discover", "nuernberg.json"), "utf8")));
+    expect(state.klaerfaelle[0]).toMatchObject({ url: SITE, anzahl: 1 });
+  });
+
+  it("ein Fehler an einem Kandidaten wird Klärfall, der nächste läuft weiter", async () => {
+    const other = "https://zwerge.example.net/";
+    const f = {
+      search: kandidaten({ name: "Kaputt", url: other }, { name: "Krabbelzwerge Gostenhof", url: SITE }),
+      assess: { [SITE]: assessOk("Krabbelzwerge Gostenhof") },
+    };
+    const base = deps(f);
+    const r = await run(tempData(), f, {
+      deps: {
+        ...base,
+        assess: async (x, message, signal) => {
+          if (x.url === other) throw new Error("Programmfehler");
+          return base.assess(x, message, signal);
+        },
+      },
+    });
+    expect(r.regions[0]?.klaerfaelle).toMatchObject([{ grund: "Fehler: Programmfehler" }]);
+    expect(r.regions[0]?.adopted).toHaveLength(1);
   });
 
   it("Bremse MAX_CALLS beendet geordnet", async () => {
@@ -852,7 +923,7 @@ describe("Härte: Orte und Klärfälle (Plan 0050, E5)", () => {
     ]);
   });
 
-  it("kein Treffer für alle Orte: Klärfall ohne Wiedervorlage; kommt ohne Websuche wieder, ab dem dritten ausgesetzt", async () => {
+  it("kein Treffer für alle Orte: Klärfall ohne Wiedervorlage; kommt ohne Websuche wieder, der dritte im dritten Monat stellt ihn zurück", async () => {
     const d = tempData();
     const f = one({ geocode: async () => null });
     await run(d, f, live);
@@ -861,10 +932,11 @@ describe("Härte: Orte und Klärfälle (Plan 0050, E5)", () => {
     // zweiter Lauf ohne Fund der Websuche: der Klärfall ist selbst eine Quelle
     const again = await run(d, { ...f, search: {} }, live);
     expect(again.regions[0]?.klaerfaelle[0]?.find.quelle).toBe("klaerfall");
-    await run(d, { ...f, search: {} }, live);
-    expect(stateOf(d).klaerfaelle[0]).toMatchObject({ anzahl: 3, aussetzenBis: "2026-11-15" });
-    const paused = await run(d, f, live);
-    expect(paused.regions[0]?.dropped[0]?.grund).toBe("Klärfall ausgesetzt bis 2026-11-15");
+    expect(stateOf(d).klaerfaelle[0]).toMatchObject({ anzahl: 1 });
+    await run(d, { ...f, search: {} }, { ...live, today: "2026-11-02" });
+    await run(d, { ...f, search: {} }, { ...live, today: "2026-12-07" });
+    expect(stateOf(d).klaerfaelle).toEqual([]);
+    expect(stateOf(d).zurueckgestellt[0]).toMatchObject({ url: SITE, wiedervorlage: "2027-06-07" });
   });
 
   it("Netz, 5xx und Bot-Schutz: Klärfall; 404: verworfen mit Wiedervorlage", async () => {
@@ -892,19 +964,71 @@ describe("Härte: Orte und Klärfälle (Plan 0050, E5)", () => {
     expect(r.regions[0]?.klaerfaelle[0]?.grund).toContain(reason);
   });
 
-  it("mögliche Dublette (ähnlicher Name, Ort ≤ 100 m): Klärfall, nicht aufgenommen", async () => {
-    const twin = fixtureCatalog.find((p) => p.role === "anbieter" && p.venues.length > 0);
-    if (twin?.role !== "anbieter") throw new Error("Fixture ohne Anbieter mit Ort");
+  const twin = fixtureCatalog.find((p) => p.role === "anbieter" && p.venues.length > 0);
+  if (twin?.role !== "anbieter") throw new Error("Fixture ohne Anbieter mit Ort");
+
+  it("ähnlicher Name am selben Ort: Der Anbieter-Richter sieht den Anbieter und erkennt die Dublette", async () => {
     const geo = twin.venues[0]?.geo ?? { lat: 0, lon: 0 };
-    const r = await run(tempData(), {
+    const seen: ProviderInput[] = [];
+    const d = tempData();
+    const f: Fakes = {
       search: kandidaten({ name: twin.name, url: SITE }),
       assess: { [SITE]: assessOk(twin.name) },
       geocode: async () => ({ ...geo, display: "x", municipality: "Nürnberg" }),
-    });
+      judge: (input) => {
+        seen.push(input);
+        return { kind: "dublette", reason: "derselbe Verein", rival: twin.id };
+      },
+    };
+    const r = await run(d, f, live);
+    expect(seen[0]?.rivals.map((x) => x.id)).toContain(twin.id);
+    expect(seen[0]?.offers.map((x) => x.title)).toEqual(["Krabbelgruppe"]);
     expect(r.regions[0]?.adopted).toEqual([]);
-    expect(r.regions[0]?.klaerfaelle[0]?.grund).toBe(`Dublette von ${twin.id}? (ähnlicher Name, Ort ≤ 100 m)`);
-    // Kennzahl „Dubletten“ im Eval hängt am Feld, nicht am Wortlaut (Arch-Review S2, m4)
-    expect(r.regions[0]?.klaerfaelle[0]?.dublette).toBe(true);
+    expect(r.regions[0]?.rejected).toMatchObject([
+      { grund: `Dublette von ${twin.id} (derselbe Verein)`, dublette: true },
+    ]);
+    expect(stateOf(d).zurueckgestellt[0]?.wiedervorlage).toBe("2027-04-11");
+    expect(existsSync(join(d.dataDir, "raw"))).toBe(false);
+  });
+
+  it("Anbieter-Richter: unpassend nach 8 Wochen, Vermittler nach 26 wieder, unklar wird Klärfall", async () => {
+    const by = async (kind: ProviderVerdict["kind"]) => {
+      const d = tempData();
+      const r = await run(d, one({ geocode: async () => GOSTENHOF, judge: () => ({ kind, reason: "darum" }) }), live);
+      expect(r.regions[0]?.adopted).toEqual([]);
+      return stateOf(d);
+    };
+    expect((await by("unpassend")).zurueckgestellt[0]?.wiedervorlage).toBe("2026-12-06");
+    expect((await by("vermittler")).zurueckgestellt[0]?.wiedervorlage).toBe("2027-04-11");
+    const unsure = await by("unklar");
+    expect(unsure.zurueckgestellt).toEqual([]);
+    expect(unsure.klaerfaelle).toMatchObject([{ grund: "Anbieter unklar: darum", anzahl: 1 }]);
+  });
+
+  it("Anbieter-Richter nennt den besseren Namen: Er gilt, die ID bleibt", async () => {
+    const d = tempData();
+    const judge = () => ({ kind: "aufnehmen", reason: "ja", name: "Krabbelzwerge e. V." }) as const;
+    const r = await run(d, one({ geocode: async () => GOSTENHOF, judge }), live);
+    expect(r.regions[0]?.adopted).toMatchObject([{ id: "krabbelzwerge-gostenhof", name: "Krabbelzwerge e. V." }]);
+    expect(readFileSync(join(d.dataDir, "providers.yaml"), "utf8")).toMatch(/name: Krabbelzwerge e\. V\./);
+  });
+
+  it("Aufnahme-Richter: Seite mit `auto`, Urteile in der Rohdatei; ohne neues Angebot keine Aufnahme", async () => {
+    const d = tempData();
+    await run(d, one({ geocode: async () => GOSTENHOF }), live);
+    const catalog = parse(readFileSync(join(d.dataDir, "providers.yaml"), "utf8")) as Provider[];
+    expect(catalog.at(-1)?.programme.filter((g) => g.use === "termine")).toMatchObject([{ url: KURSE, auto: TODAY }]);
+    const raw = readRaw(join(d.dataDir, "raw"), "krabbelzwerge-gostenhof");
+    expect(Object.values(raw?.units ?? {})[0]?.auto).toBeDefined();
+    const no = tempData();
+    const r = await run(
+      no,
+      one({ geocode: async () => GOSTENHOF, admit: () => ({ kind: "unpassend", reason: "ab 6 Jahren" }) }),
+      live,
+    );
+    expect(r.regions[0]?.adopted).toEqual([]);
+    expect(r.regions[0]?.rejected[0]?.grund).toMatch(/^kein Angebot aufgenommen: „Krabbelgruppe“ unpassend: ab 6/);
+    expect(stateOf(no).zurueckgestellt).toHaveLength(1);
   });
 
   it("Klärfälle gelangen im Trockenlauf nicht in den Zustand", async () => {
@@ -1074,6 +1198,57 @@ describe("Tiefe: Seitenfinder, Ertrag je Seite, zweite Runde, Parallelität (Pla
   };
   const linking = (...urls: string[]) =>
     `<html><body><p>Krabbelgruppe für Babys</p>${urls.map((u) => `<a href="${u}">Kurse</a>`).join("")}</body></html>`;
+
+  it("nach der Aufnahme zeigt der Build dasselbe, und die erste Nacht liest nichts neu (Plan 0098, D1)", async () => {
+    const d = tempData();
+    const KURSE3 = `${SITE}ferien`;
+    const urls = [KURSE, KURSE2, KURSE3];
+    const f: Fakes = {
+      search: kandidaten({ name: "Krabbelzwerge Gostenhof", url: SITE }),
+      assess: { [SITE]: withPages("Krabbelzwerge Gostenhof", urls) },
+      // die dritte Seite trägt nichts Neues und fällt weg, ein besserer Name kommt dazu: beides ändert den Auszug
+      admit: (_, input) =>
+        input.unit === `seite:${KURSE3}`
+          ? { kind: "unpassend", reason: "ab 6 Jahren" }
+          : { kind: "neu", reason: "fehlt" },
+      judge: () => ({ kind: "aufnehmen", reason: "ja", name: "Krabbelzwerge e. V." }),
+    };
+    const seen: ProviderInput[] = [];
+    const base = deps(f);
+    await run(d, f, {
+      dryRun: false,
+      commit: () => undefined,
+      deps: {
+        ...base,
+        crawlFetch: siteOf({ [SITE]: linking(...urls) }),
+        extractor: unitExtractor(() => true),
+        judgeProvider: async (input, signal) => {
+          seen.push(input);
+          return base.judgeProvider(input, signal);
+        },
+      },
+    });
+    const catalog = ProvidersFile.parse(parse(readFileSync(join(d.dataDir, "providers.yaml"), "utf8")));
+    const entry = catalog.find((p) => p.id === "krabbelzwerge-gostenhof");
+    const raw = readRaw(join(d.dataDir, "raw"), "krabbelzwerge-gostenhof");
+    if (entry?.role !== "anbieter" || !raw) throw new Error("Aufnahme fehlt");
+    const defs = unitsOf(entry, { candidates: false, hadKandidaten: false });
+    expect(entry.programme.map((g) => g.url)).toEqual([KURSE, KURSE2]);
+    expect(Object.keys(raw.units).sort()).toEqual(defs.map((x) => x.id).sort());
+    for (const def of defs) expect(raw.units[def.id]?.read?.excerpt).toBe(excerptHash(unitExcerpt(entry, def)));
+    const built = buildFromState({
+      raws: { [entry.id]: raw },
+      catalog: [entry],
+      previous: undefined,
+      today: TODAY,
+      freeDays: {},
+      generatedAt: NOW,
+      sources: {},
+    });
+    const titles = built.file?.offers.map((x) => x.title).sort();
+    expect(titles).toHaveLength(2);
+    expect(titles).toEqual(seen[0]?.offers.map((x) => x.title).sort());
+  });
 
   it("Fund auf einer geteilten Website: der Seitenfinder startet nicht an der Wurzel", async () => {
     const fund = "https://www.eversports.de/s/krabbelzwerge";
@@ -1448,7 +1623,7 @@ describe("Tiefe: Seitenfinder, Ertrag je Seite, zweite Runde, Parallelität (Pla
       };
     };
 
-    it("M1: parallel gleiche Programmseite unter anderem Namen: eine Aufnahme, ein Dubletten-Klärfall", async () => {
+    it("M1: parallel gleiche Programmseite unter anderem Namen: eine Aufnahme, eine Dublette", async () => {
       const SHARED = "https://kurs.example.net/kurse";
       const f = pair({ [A]: [SHARED], [B]: [SHARED] });
       const both = barrier(2);
@@ -1465,12 +1640,12 @@ describe("Tiefe: Seitenfinder, Ertrag je Seite, zweite Runde, Parallelität (Pla
       });
       const adopted = r.regions[0]?.adopted ?? [];
       expect(adopted).toHaveLength(1);
-      expect(r.regions[0]?.klaerfaelle).toEqual([
-        expect.objectContaining({ grund: `Dublette von ${adopted[0]?.id}? (gleiche Programmseite)`, dublette: true }),
+      expect(r.regions[0]?.rejected).toEqual([
+        expect.objectContaining({ grund: `Dublette von ${adopted[0]?.id} (gleiche Programmseiten)`, dublette: true }),
       ]);
     });
 
-    it("M1: die zweite Runde wählt eine Seite aus dem Katalog: Dubletten-Klärfall", async () => {
+    it("M1: die zweite Runde wählt eine Seite aus dem Katalog: Dublette", async () => {
       const owner = fixtureCatalog.find((p) => p.role === "anbieter" && p.programme.length > 0);
       const CAT = owner?.programme[0]?.url ?? "";
       const f = { search: kandidaten({ name: "Krabbelzwerge Gostenhof", url: SITE }) };
@@ -1487,12 +1662,12 @@ describe("Tiefe: Seitenfinder, Ertrag je Seite, zweite Runde, Parallelität (Pla
         },
       });
       expect(r.regions[0]?.adopted).toEqual([]);
-      expect(r.regions[0]?.klaerfaelle).toEqual([
-        expect.objectContaining({ grund: `Dublette von ${owner?.id}? (gleiche Programmseite)`, dublette: true }),
+      expect(r.regions[0]?.rejected).toEqual([
+        expect.objectContaining({ grund: `Dublette von ${owner?.id} (gleiche Programmseiten)`, dublette: true }),
       ]);
     });
 
-    it("M2a: Neuaufbau ohne Ertrag nach bewiesenem Ertrag: Klärfall am Lauf, keine Verwerfung", async () => {
+    it("M2a: Neuaufbau ohne Ertrag nach bewiesenem Ertrag: Klärfall am Kandidaten, keine Verwerfung", async () => {
       const d = tempData();
       const f = {
         search: kandidaten({ name: "Krabbelzwerge Gostenhof", url: SITE }),
@@ -1516,7 +1691,7 @@ describe("Tiefe: Seitenfinder, Ertrag je Seite, zweite Runde, Parallelität (Pla
       expect(r.regions[0]?.rejected).toEqual([]);
       expect(r.regions[0]?.klaerfaelle[0]?.grund).toMatch(/^Neuaufbau ohne Ertrag: /);
       expect(stateOf(d).zurueckgestellt).toEqual([]);
-      expect(stateOf(d).klaerfaelle).toEqual([expect.objectContaining({ url: SITE, anzahl: 0 })]);
+      expect(stateOf(d).klaerfaelle).toEqual([expect.objectContaining({ url: SITE, anzahl: 1 })]);
     });
 
     it("M2b: eine Seite technisch gescheitert, die andere ohne Ertrag: Klärfall, keine zweite Runde", async () => {

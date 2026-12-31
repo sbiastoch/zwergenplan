@@ -7,13 +7,14 @@
  * `--dry-run`: alle Schritte echt, aber Katalog, Zustand, Rohdaten und `kosten.csv` nur nach `runs/<datum>/discover/`,
  * kein Commit, kein Issue. Die reine Logik liegt in `lib/discover.ts`.
  */
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
-import { REGIONS, type RegionId } from "../../../src/domain/regions.ts";
-import type { Anbieter, Provider } from "../../../src/domain/schema.ts";
-import { addMonths } from "../../../src/domain/time.ts";
+import { dataPath } from "../../../src/domain/data-path.ts";
+import { networkOf, REGIONS, type RegionId, regionsOf } from "../../../src/domain/regions.ts";
+import type { Anbieter, Offer, Provider } from "../../../src/domain/schema.ts";
+import { addMonths, toBerlinIso } from "../../../src/domain/time.ts";
 import { HORIZON_MONTHS } from "../lib/build-offers.ts";
 import type { Candidate } from "../lib/candidate.ts";
 import { appendEntries } from "../lib/catalog-yaml.ts";
@@ -32,15 +33,16 @@ import {
   type HiddenEval,
   hiddenEval,
   hideProviders,
+  LONG_POSTPONE_DAYS,
   newProviderCommitMessage,
+  pagesOwner,
   parseAssessment,
-  possibleDuplicate,
   postpone,
   prefilter,
+  proveYield,
   type RegionReport,
   renderDiscoverReport,
   reservedIds,
-  samePageOwner,
   searchMessage,
   searchResponseSchema,
 } from "../lib/discover.ts";
@@ -60,10 +62,17 @@ import {
   usesSource,
 } from "../lib/discover-sources.ts";
 import type { DiscoverState, Ort } from "../lib/discover-state.ts";
-import { matchTermine, type Stufe, type Termin, type Urteile, yieldWindow } from "../lib/eval-discover.ts";
+import { matchTermine, type Stufe, type Termin, termineOf, type Urteile, yieldWindow } from "../lib/eval-discover.ts";
 import type { CallRecord, ExtractKeyParts, Extractor } from "../lib/extract.ts";
 import { extractPage, type FetchedPage } from "../lib/html-extract.ts";
-import { addKlaerfall, endKlaerfall, type KlaerfallArt, klaerfallFinds } from "../lib/klaerfall.ts";
+import {
+  addKlaerfall,
+  checkQueue,
+  endKlaerfall,
+  type KlaerfallArt,
+  klaerfallFinds,
+  withoutExpired,
+} from "../lib/klaerfall.ts";
 import { anbieterVids } from "../lib/match.ts";
 import { placeholderWindow } from "../lib/placeholders.ts";
 import {
@@ -76,15 +85,27 @@ import {
   umbrellaHosts,
 } from "../lib/site-crawl.ts";
 import { hostOf, normalizeUrl } from "../lib/url.ts";
-import { GateError } from "./discover-git.ts";
+import type { Admit, Appeal } from "./admission.ts";
+import type { Instances } from "./admission-step.ts";
+import { CatalogError, GateError } from "./discover-git.ts";
+import { judgeEntry, providerInputOf, withExcerpts } from "./discover-judge.ts";
 import { GONE, type Proof, type ProofContext, proveEntry, rebuildEntry } from "./discover-proof.ts";
 import type { PlatformResult } from "./discover-sources.ts";
 import { effortOf } from "./extract.ts";
 import type { fetchInputs } from "./fetch-inputs.ts";
-import { readCatalog, readDiscoverState, readDiscoverStates, writeJson } from "./files.ts";
+import {
+  readCatalog,
+  readDiscoverState,
+  readDiscoverStates,
+  readPreviousOffers,
+  readRaw,
+  writeJson,
+  writeRaw,
+} from "./files.ts";
 import { type Geocoder, type GeoResult, knownPlaces, lookUpIn } from "./geocode.ts";
 import type { FreeDaysLoader } from "./holidays.ts";
 import { callLlm, type Effort, type LlmCall, type LlmOptions } from "./llm.ts";
+import type { JudgeProvider } from "./provider-verdict.ts";
 import { fetchSource } from "./sources.ts";
 
 /** Kandidaten gleichzeitig (Plan 0050, E4.7), Umgebung `DISCOVER_CONCURRENCY` */
@@ -139,6 +160,10 @@ export interface DiscoverDeps {
    */
   sourceFinds(use: PlatformUse, region: RegionId, signal: AbortSignal): Promise<PlatformResult>;
   freeDays: FreeDaysLoader;
+  /** Richter je Angebot (Plan 0098, D1) und je Anbieter (D2) */
+  admit: Admit;
+  appeal: Appeal;
+  judgeProvider: JudgeProvider;
 }
 
 export interface DiscoverOptions {
@@ -356,21 +381,28 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
     lookUp: (region) => lookUpIn(geocoder, region),
     deps: o.deps,
   });
-  /** Fehler eines parallelen Kandidaten (G2, fremde Änderungen): bricht den Lauf nach den laufenden ab */
+  /** Der Commit selbst scheiterte (Git, fremde Änderungen): bricht den Lauf nach den laufenden ab */
   let fatal: { error: unknown } | undefined;
-  /**
-   * seriell (E4.7): Eintrag samt IDs, Dublettenprüfung und Aufnahme laufen nacheinander. Ein Fehler darin gilt als
-   * `fatal`, bevor der nächste Schritt der Kette beginnt (Arch-Review S3, Minor 1)
-   */
+  /** G2 rot: nichts mehr aufnehmen, geordnet enden (Plan 0098, D1) */
+  let broken: string | undefined;
+  /** seriell (E4.7): Eintrag samt IDs und Aufnahme laufen nacheinander */
   let chain: Promise<unknown> = Promise.resolve();
   const serial = <T>(fn: () => Promise<T>): Promise<T> => {
-    const r = chain.then(fn).catch((e: unknown) => {
-      fatal ??= { error: e };
-      controller.abort();
-      throw e;
-    });
+    const r = chain.then(fn);
     chain = r.catch(() => undefined);
     return r;
+  };
+  // Angebote der App und der Aufnahmen dieses Laufs: für Nachbarn und Vergleichsanbieter. Ausgeblendete fehlen auch hier
+  const hiddenIds = new Set(hidden?.map((p) => p.id));
+  const stock: Offer[] = (
+    readPreviousOffers(join(o.dataDir, dataPath(networkOf(o.regions[0] ?? "nuernberg"), "offers.json")))?.offers ?? []
+  ).filter((x) => !hiddenIds.has(x.providerId));
+  const instances: Instances = {
+    admit: o.deps.admit,
+    appeal: o.deps.appeal,
+    signal: controller.signal,
+    mayAdmit: () => !halted(),
+    mayAppeal: () => !halted(),
   };
   const concurrency = Math.max(1, o.concurrency ?? DISCOVER_CONCURRENCY);
   const regions: RegionReport[] = [];
@@ -383,6 +415,13 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
     let state = readDiscoverState(o.dataDir, region);
     // Eval: jeder Kandidat wird neu geprüft, offene Klärfälle sind keine Quelle (Plan 0050, E6)
     if (o.eval) state = { ...state, zurueckgestellt: [], klaerfaelle: [] };
+    state = withoutExpired(state, o.today);
+    /** Zurückstellungen der übrigen Regionen des Netzes, auch aus diesem Lauf */
+    const elsewhere = o.eval
+      ? []
+      : regionsOf(networkOf(region))
+          .filter((r) => r !== region)
+          .flatMap((r) => [...states, ...allStates].find((s) => s.region === r)?.zurueckgestellt ?? []);
     const report: RegionReport = {
       region,
       finds: 0,
@@ -393,24 +432,24 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
       hints: [],
     };
     regions.push(report);
-    /** verworfen; mit `persist` Wiedervorlage nach 8 Wochen, und ein offener Klärfall endet */
+    /** verworfen, mit Wiedervorlage nach 8 Wochen oder nach `days`; ein offener Klärfall endet */
     // `stufe`: die letzte bestandene, für die Kennzahlen des Evals (Plan 0050, E6)
     // `orte`: Lage der Orte, sobald der Eintrag gebaut war (Zuordnung im Eval, S3-Korrekturen, K6)
-    const reject = (find: Find, grund: string, persist: boolean, stufe: Stufe, orte?: Adopted["orte"]) => {
-      report.rejected.push({ find, grund, stufe, ...(orte ? { orte } : {}) });
-      log(`  ✗ ${find.name} (${find.url}): ${grund}`);
-      if (persist) state = endKlaerfall(postpone(state, find, grund, o.today), find.url);
-    };
-    /** Klärfall (Plan 0050, E5): ohne Wiedervorlage; im Trockenlauf nur im Bericht */
-    const klaer = (
+    const reject = (
       find: Find,
       grund: string,
-      art: KlaerfallArt,
       stufe: Stufe,
-      dublette?: true,
       orte?: Adopted["orte"],
+      why: { days?: number; dublette?: true } = {},
     ) => {
-      report.klaerfaelle.push({ find, grund, stufe, ...(dublette ? { dublette } : {}), ...(orte ? { orte } : {}) });
+      const { dublette, days = dublette && LONG_POSTPONE_DAYS } = why;
+      report.rejected.push({ find, grund, stufe, ...(dublette ? { dublette } : {}), ...(orte ? { orte } : {}) });
+      log(`  ✗ ${find.name} (${find.url}): ${grund}`);
+      state = endKlaerfall(postpone(state, find, grund, o.today, days), find.url);
+    };
+    /** Klärfall (Plan 0050, E5): ohne Wiedervorlage; im Trockenlauf nur im Bericht */
+    const klaer = (find: Find, grund: string, art: KlaerfallArt, stufe: Stufe, orte?: Adopted["orte"]) => {
+      report.klaerfaelle.push({ find, grund, stufe, ...(orte ? { orte } : {}) });
       log(`  ? ${find.name} (${find.url}): ${grund}`);
       if (!o.dryRun) state = addKlaerfall(state, find, grund, art, o.today);
     };
@@ -482,7 +521,13 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
     report.finds = finds.length;
 
     // 3. Vorfilter (Code)
-    const { keep, dropped } = prefilter(finds, { catalog, state, abgelehnt, today: o.today });
+    const { keep, dropped } = prefilter(finds, {
+      catalog,
+      state,
+      abgelehnt,
+      zurueckgestellt: elsewhere,
+      today: o.today,
+    });
     report.dropped.push(...dropped);
     // von Hand aufgenommen oder abgelehnt: ein offener Klärfall endet
     for (const d of dropped) if (d.bekannt) state = endKlaerfall(state, d.find.url);
@@ -522,7 +567,13 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
     const check = async (find: Find): Promise<void> => {
       // ein früher in diesem Lauf aufgenommener Anbieter kann denselben Kandidaten schon abdecken
       const known = (): boolean => {
-        const again = prefilter([find], { catalog, state, abgelehnt, today: o.today });
+        const again = prefilter([find], {
+          catalog,
+          state,
+          abgelehnt,
+          zurueckgestellt: elsewhere,
+          today: o.today,
+        });
         if (again.keep.length > 0) return false;
         report.dropped.push(...again.dropped);
         for (const d of again.dropped) if (d.bekannt) state = endKlaerfall(state, d.find.url);
@@ -542,7 +593,7 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
       const found = findPages(crawl, scope);
       if (!found.ok) {
         // nur 404/410 sagen etwas über den Kandidaten; Netz, 5xx, Bot-Schutz und leere Seiten sind technisch (E5)
-        if (GONE.test(found.grund)) reject(find, found.grund, true, "vorfilter");
+        if (GONE.test(found.grund)) reject(find, found.grund, "vorfilter");
         else klaer(find, found.grund, "kandidat", "vorfilter");
         return;
       }
@@ -570,7 +621,7 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
         return;
       }
       if (assessed.kind === "verwerfen") {
-        reject(find, assessed.grund, true, "abgerufen");
+        reject(find, assessed.grund, "abgerufen");
         return;
       }
       reached.set(find, "nach dem Bewerten");
@@ -598,8 +649,8 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
         return;
       }
 
-      // 6. seriell: Eintrag mit reservierten IDs (E4.3) und Dublettenprüfung gegen den laufenden Katalog
-      const { built, twin } = await serial(async () => {
+      // 6. seriell: Eintrag mit reservierten IDs (E4.3) gegen den laufenden Katalog
+      const built = await serial(async () => {
         const b = entryFromAssessment(assessed.entry, {
           find,
           grund: assessed.grund,
@@ -612,21 +663,15 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
           allowedUrls,
           pageTexts,
         });
-        // mögliche Dublette (E4.6): ähnlicher Name und Ort ≤ 100 m, auch gegen Aufnahmen dieses Laufs
-        const t = b.ok ? possibleDuplicate(b.entry, catalog) : undefined;
-        if (b.ok && !t) pending.set(find, b.entry);
-        return { built: b, twin: t };
+        if (b.ok) pending.set(find, b.entry);
+        return b;
       });
       if (!built.ok) {
-        if (built.klaerfall) klaer(find, built.grund, "kandidat", "aufnehmen", built.dublette);
-        else reject(find, built.grund, true, "aufnehmen");
+        if (built.klaerfall) klaer(find, built.grund, "kandidat", "aufnehmen");
+        else reject(find, built.grund, "aufnehmen", undefined, built.dublette ? { dublette: true } : {});
         return;
       }
       const orte = built.entry.venues.map((v) => ({ lat: v.geo.lat, lon: v.geo.lon, adresse: v.address }));
-      if (twin) {
-        klaer(find, twin, "kandidat", "orte", true, orte);
-        return;
-      }
       try {
         let entry = built.entry;
         const notes = [...built.notes];
@@ -651,23 +696,16 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
           }
           if (controller.signal.aborted) return;
           if (b.assessed.kind === "ungueltig") {
-            klaer(
-              find,
-              `zweite Runde: Bewertung ohne gültige Antwort (${b.result})`,
-              "kandidat",
-              "orte",
-              undefined,
-              orte,
-            );
+            klaer(find, `zweite Runde: Bewertung ohne gültige Antwort (${b.result})`, "kandidat", "orte", orte);
             return;
           }
           if (b.assessed.kind === "verwerfen") {
-            reject(find, `zweite Runde: ${b.assessed.grund}`, true, "orte", orte);
+            reject(find, `zweite Runde: ${b.assessed.grund}`, "orte", orte);
             return;
           }
           const second = replaceProgramme(entry, b.assessed.entry.programme, allowedUrls);
           if (!second.ok) {
-            reject(find, `zweite Runde: ${second.grund}`, true, "orte", orte);
+            reject(find, `zweite Runde: ${second.grund}`, "orte", orte);
             return;
           }
           entry = second.entry;
@@ -678,14 +716,14 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
           calls.push(...proof.calls);
           if (halt(proof)) return;
           if (proof.kind === "nein") {
-            if (proof.technisch) klaer(find, proof.grund, "kandidat", "orte", undefined, orte);
-            else reject(find, `kein Ertrag nach der zweiten Runde: ${proof.grund}`, true, "orte", orte);
+            if (proof.technisch) klaer(find, proof.grund, "kandidat", "orte", orte);
+            else reject(find, `kein Ertrag nach der zweiten Runde: ${proof.grund}`, "orte", orte);
             return;
           }
         }
         if (proof.kind === "nein") {
-          if (proof.technisch) klaer(find, proof.grund, "kandidat", "orte", undefined, orte);
-          else reject(find, proof.grund, true, "orte", orte);
+          if (proof.technisch) klaer(find, proof.grund, "kandidat", "orte", orte);
+          else reject(find, proof.grund, "orte", orte);
           return;
         }
         // Seiten ohne Ertrag fallen aus dem Eintrag; die Rohdatei entsteht neu mit dem endgültigen Eintrag (E4.3)
@@ -703,10 +741,9 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
           const final = await rebuildEntry(entry, proof.fetched, proofCtx(rawDir));
           calls.push(...final.calls);
           if (halt(final)) return;
-          // Ertrag war bewiesen: liefert der Neuaufbau keinen, liegt es an der Extraktion, nicht am Kandidaten
-          // (Arch-Review S3, M2a)
+          // Ertrag war bewiesen: ein neuer Versuch, keine Verwerfung (Arch-Review S3, M2a)
           if (final.kind === "nein") {
-            klaer(find, `Neuaufbau ohne Ertrag: ${final.grund}`, "lauf", "orte", undefined, orte);
+            klaer(find, `Neuaufbau ohne Ertrag: ${final.grund}`, "kandidat", "orte", orte);
             return;
           }
           // fällt beim Neuaufbau eine weitere Seite aus, entfällt sie ohne neuen Beweis; ihre Einheit bleibt in der
@@ -721,34 +758,80 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
           }
           proof = final;
         }
-        const ok = proof;
+        const { fetched, behalten } = proof;
 
-        // 8. seriell aufnehmen: Katalog, Rohdaten, im Modus live Commit (G1, G2, G4); vorher erneut Vorfilter,
-        // Dublette und G3, denn parallel geprüfte Kandidaten können inzwischen aufgenommen sein
+        // 8. Aufnahme-Richter je Terminseite (Plan 0098, D1): Erst seine Urteile machen aus Gelesenem Angebote
+        if (halted()) return;
+        reached.set(find, "vor den Urteilen");
+        const read = readRaw(rawDir, entry.id);
+        if (!read) throw new Error(`Rohdatei des Beweises fehlt: ${entry.id}`);
+        const now = o.now?.() ?? toBerlinIso(new Date());
+        const judged = await judgeEntry({
+          entry,
+          raw: read,
+          fetched,
+          keep: new Set(behalten.map((x) => x.url)),
+          catalog,
+          stock,
+          today: o.today,
+          now,
+          freeDays,
+          instances,
+          onCalls: (more) => calls.push(...more),
+        });
+        if (judged.kind === "abort") return stop(judged.abort);
+        if (controller.signal.aborted) return;
+        if (judged.kind === "nein") {
+          if (judged.klaer) klaer(find, judged.grund, judged.klaer, "beweis", orte);
+          else reject(find, judged.grund, "beweis", orte);
+          return;
+        }
+        notes.push(...judged.notes);
+        const { offers } = judged;
+        const shown = proveYield(offers, entry.id, fetched.text, now);
+        if (!shown.ok) {
+          reject(find, shown.grund, "beweis", orte);
+          return;
+        }
+
+        // 9. seriell aufnehmen: Anbieter-Richter gegen den laufenden Katalog (D2), dann Katalog, Rohdaten und im Modus
+        // live der Commit (G1, G2, G4). Vorher erneut Vorfilter und G3, parallel Geprüfte können inzwischen drin sein
         reached.set(find, "vor der Aufnahme");
         await serial(async () => {
-          // ein anderer Kandidat ist an einem Programmfehler gescheitert: nichts mehr aufnehmen (Arch-Review S3, Minor 1)
-          if (fatal) return;
+          if (fatal || broken || halted()) return;
           if (known()) return;
-          // gleiche Programmseite wie ein Anbieter im Katalog, auch einer, der parallel oder in der zweiten Runde dazu
-          // kam (Arch-Review S3, M1)
-          const owner = samePageOwner(entry, catalog);
-          if (owner) {
-            klaer(find, `Dublette von ${owner}? (gleiche Programmseite)`, "kandidat", "orte", true, orte);
-            return;
-          }
-          const late = possibleDuplicate(entry, catalog);
-          if (late) {
-            klaer(find, late, "kandidat", "orte", true, orte);
-            return;
-          }
           if (report.adopted.length >= maxNew) return;
-          // ohne lesbare robots.txt aufgenommen: Sperrt sie uns, muss es ein Mensch sehen (ADR 0060)
+          entry = judged.entry;
+          let raw = judged.raw;
+          const duplicate = (id: string, why: string) =>
+            reject(find, `Dublette von ${id} (${why})`, "beweis", orte, { dublette: true });
+          const owner = pagesOwner(entry, catalog);
+          if (owner) return duplicate(owner, "gleiche Programmseiten");
+          const input = providerInputOf({ entry, raw, offers, fetched, pages, catalog, stock, today: o.today });
+          const { outcome, calls: more } = await o.deps.judgeProvider(input, controller.signal);
+          calls.push(...more);
+          if (outcome.kind === "abort") return stop(outcome.abort);
+          if (controller.signal.aborted) return;
+          if (outcome.kind === "fehler")
+            return klaer(find, `Anbieter-Richter: ${outcome.reason}`, "kandidat", "beweis", orte);
+          const { verdict } = outcome;
+          if (verdict.kind === "dublette") return duplicate(verdict.rival ?? "?", verdict.reason);
+          if (verdict.kind === "unklar")
+            return klaer(find, `Anbieter unklar: ${verdict.reason}`, "kandidat", "beweis", orte);
+          if (verdict.kind !== "aufnehmen") {
+            const long = verdict.kind === "vermittler" ? { days: LONG_POSTPONE_DAYS } : {};
+            return reject(find, `${verdict.kind}: ${verdict.reason}`, "beweis", orte, long);
+          }
+          if (verdict.name) {
+            notes.push(`Name „${verdict.name}“ statt „${entry.name}“`);
+            entry = { ...entry, name: verdict.name };
+            raw = withExcerpts(entry, raw);
+          }
+          // Der Nachtlauf bemerkt eine spätere Sperre (ADR 0060)
           for (const g of entry.programme) {
             const unread = o.deps.robotsUnreachable(g.url);
-            if (unread) notes.push(`ohne lesbare robots.txt aufgenommen, bitte dort nachsehen: ${g.url} (${unread})`);
+            if (unread) notes.push(`ohne lesbare robots.txt aufgenommen: ${g.url} (${unread})`);
           }
-          report.hints.push(...notes.map((n) => `${entry.id}: ${n}`));
           const adopted: Adopted = {
             id: entry.id,
             name: entry.name,
@@ -756,31 +839,39 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
             region: entry.region,
             find,
             grund: assessed.grund,
-            first: { title: ok.first.title, start: ok.start, url: ok.first.url },
+            first: { title: shown.first.title, start: shown.start, url: shown.first.url },
             ...(notes.length > 0 ? { notes } : {}),
-            orte: entry.venues.map((v) => ({ lat: v.geo.lat, lon: v.geo.lon, adresse: v.address })),
+            orte,
           };
           const nextText = appendEntries(catalogText, [entry]);
-          mkdirSync(dirname(outCatalog), { recursive: true });
-          writeFileSync(outCatalog, nextText);
-          mkdirSync(outRaw, { recursive: true });
-          copyFileSync(join(rawDir, `${entry.id}.json`), join(outRaw, `${entry.id}.json`));
-          if (o.commit) {
-            try {
-              o.commit(entry.id, newProviderCommitMessage(adopted));
-            } catch (e) {
-              if (e instanceof GateError) {
-                reject(find, e.message, false, "beweis");
-                return;
-              }
-              throw e;
-            }
+          try {
+            mkdirSync(dirname(outCatalog), { recursive: true });
+            writeFileSync(outCatalog, nextText);
+            writeRaw(outRaw, entry.id, raw);
+          } catch (e) {
+            writeFileSync(outCatalog, catalogText);
+            rmSync(join(outRaw, `${entry.id}.json`), { force: true });
+            throw e;
           }
+          try {
+            o.commit?.(entry.id, newProviderCommitMessage(adopted));
+          } catch (e) {
+            // beide nehmen ihre Änderungen zurück
+            if (e instanceof CatalogError) broken = e.message;
+            else if (!(e instanceof GateError)) {
+              fatal ??= { error: e };
+              controller.abort();
+              return;
+            }
+            return klaer(find, e.message, "kandidat", "beweis", orte);
+          }
+          report.hints.push(...notes.map((n) => `${entry.id}: ${n}`));
           catalogText = nextText;
           catalog = [...catalog, entry];
+          stock.push(...offers);
           state = endKlaerfall(state, find.url);
           report.adopted.push(adopted);
-          if (o.eval) adoptedTermine.set(entry.id, ok.termine);
+          if (o.eval) adoptedTermine.set(entry.id, termineOf(offers, entry.id, entry));
           log(`  ✓ ${entry.id} (${find.url}): ${adopted.first.title}`);
         });
       } finally {
@@ -788,26 +879,28 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
       }
     };
 
-    // Kandidaten in der Reihenfolge des Vorfilters, höchstens `concurrency` gleichzeitig; G3 zählt laufende mit, damit
-    // nie mehr als G3 aufgenommen werden und kein Beweis umsonst läuft
-    const running = new Set<Promise<void>>();
-    let next = 0;
-    while (next < keep.length && !fatal && !halted() && report.adopted.length < maxNew) {
+    // Höchstens `concurrency` gleichzeitig; G3 zählt laufende mit, damit nie mehr als G3 aufgenommen werden und kein
+    // Beweis umsonst läuft
+    const running = new Map<Promise<void>, Find>();
+    const queue = checkQueue(keep, maxNew);
+    const fromOld = () =>
+      [...running.values(), ...report.adopted.map((a) => a.find)].filter((f) => f.quelle === "klaerfall").length;
+    while (!queue.isEmpty() && !fatal && !broken && !halted() && report.adopted.length < maxNew) {
       if (running.size >= concurrency || report.adopted.length + running.size >= maxNew) {
-        await Promise.race(running);
+        await Promise.race(running.keys());
         continue;
       }
-      const find = keep[next++];
+      const find = queue.next(fromOld());
       if (!find) break;
       const p: Promise<void> = check(find)
         .catch((e: unknown) => {
-          fatal ??= { error: e };
-          controller.abort();
+          // Ein Fehler beendet nur diesen Kandidaten (Plan 0098, D1); nach einem Abbruch sagt er nichts über ihn
+          if (!controller.signal.aborted) klaer(find, `Fehler: ${reasonOf(e)}`, "kandidat", "aufnehmen");
         })
         .finally(() => running.delete(p));
-      running.add(p);
+      running.set(p, find);
     }
-    await Promise.all(running);
+    await Promise.all(running.keys());
     if (fatal) throw fatal.error;
     // nach dem Vorfilter übrig, aber nicht bewertet (G3, Bremse, Zeitbudget, Abbruch): für das Entdecken-Eval
     const handled = new Set(
@@ -834,7 +927,7 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
     // (Arch-Review S4, M2)
     states.push({ ...state, orte: { ...state.orte, ...geocoder.newOrte(region) } });
     csvRows.push({ region, calls: calls.slice(callsBefore), adopted: report.adopted.length });
-    if (abort) break;
+    if (abort || broken) break;
   }
   brake ??= brakeHit(calls, o.brakes);
   for (const state of states)
@@ -842,7 +935,7 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
 
   // G2 auch im Trockenlauf (im Modus live prüft ihn jeder Commit): Der Katalog des Laufs darf gegenüber dem
   // Ausgangsstand nur die aufgenommenen Anbieter neu haben
-  const gateErrors: string[] = [];
+  const gateErrors: string[] = broken ? [broken] : [];
   const added = regions.flatMap((x) => x.adopted.map((a) => a.id));
   if (o.dryRun && added.length > 0)
     gateErrors.push(

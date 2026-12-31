@@ -113,7 +113,7 @@ export const withoutBreaks = (text: string) => text.replace(/[\u2028\u2029]/g, "
 export const jsonLine = (value: object) => withoutBreaks(JSON.stringify(value));
 
 /** Eine Zeile JSON: Titel und Beschreibung stammen von fremden Seiten und dürfen keinen Abschnitt vortäuschen */
-const entryText = (nr: string, o: ShownOffer & { provider?: string }) =>
+export const entryText = (nr: string, o: ShownOffer & { provider?: string }) =>
   jsonLine({
     nr,
     ...(o.provider ? { anbieter: o.provider } : {}),

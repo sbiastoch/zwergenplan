@@ -575,6 +575,9 @@ describe("markVerworfen (katalog-budget, E3)", () => {
 it("livingAutoPages zählt, was etwas zeigt oder noch neu ist: Tote Seiten nehmen keiner neuen den Platz", () => {
   const auto = (url: string, on: string) => ({ url, kind: "html" as const, use: "termine" as const, auto: on });
   const old = auto("https://example.org/alt", "2026-01-01");
-  const programme = [old, auto("https://example.org/neu", "2026-10-01"), { ...old, auto: undefined }];
-  expect(livingAutoPages({ programme }, undefined, "2026-10-14")).toBe(1);
+  const fresh = auto("https://example.org/neu", "2026-10-01");
+  expect(livingAutoPages({ programme: [{ ...old, auto: undefined }, old, fresh] }, undefined, "2026-10-14")).toBe(1);
+  // was mit einem selbst aufgenommenen Anbieter kam, hat niemand angehängt
+  const adopted = [auto("https://example.org/a", "2026-09-30"), auto("https://example.org/b", "2026-09-30"), fresh];
+  expect(livingAutoPages({ programme: adopted }, undefined, "2026-10-14")).toBe(1);
 });

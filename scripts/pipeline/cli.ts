@@ -222,6 +222,8 @@ import { liveStatus } from "./io/live.ts";
 import { EFFORTS, type Effort } from "./io/llm.ts";
 import { DEFAULT_BUDGET_MIN, runBuildOnly, runNightly } from "./io/nightly.ts";
 import { pflegeArgsError, restateVerworfen, runPflege } from "./io/pflege.ts";
+import { measureProviders, PROVIDER_SETS } from "./io/provider-eval.ts";
+import { createProviderJudge, PROVIDER_DEFAULT } from "./io/provider-verdict.ts";
 import { publishNightly } from "./io/publish.ts";
 import { addQualityRow, calibrate, runQuality, type Selection, type Stop } from "./io/quality.ts";
 import { extractRawPages, type RawPage, saveRawPages } from "./io/raw-pages.ts";
@@ -746,6 +748,9 @@ async function discoverCmd() {
       robotsUnreachable,
       geocoder: (init) => createGeocoder({ today: date, ...init }),
       extractor: createExtractor({ model }),
+      admit: createAdmission(),
+      appeal: createAppeal(),
+      judgeProvider: createProviderJudge(),
       // dieselbe Warteschlange je Host wie der Seitenfinder (ADR 0033, Punkt 1; Arch-Review S3, Minor 2)
       fetchInputs: (plan, catalog, day) => fetchInputs(plan, catalog, day, { queue, pagesPerList: 3 }),
       aggregatorCandidates: fetchAggregatorCandidates,
@@ -764,7 +769,7 @@ async function discoverCmd() {
   if (abortOf(r)) red.push(`vorzeitig beendet (${abortOf(r)})`);
   red.push(...(r.gateErrors ?? []));
   // G1 rot bei einem Kandidaten heißt meist: der Stand selbst ist rot (Arch-Review S4, m1)
-  const gateRejects = r.regions.flatMap((x) => x.rejected).filter((x) => x.grund.startsWith("G1 rot"));
+  const gateRejects = r.regions.flatMap((x) => x.klaerfaelle).filter((x) => x.grund.startsWith("G1 rot"));
   if (gateRejects.length > 0) red.push(`G1 rot bei ${gateRejects.length} Kandidaten`);
   if (!dryRun)
     try {
@@ -877,7 +882,6 @@ async function status() {
     const findings = watchFindings({
       raws: rawsOf(catalog, network, all),
       catalog: inNetwork(catalog, network),
-      discover: inNetwork(readDiscoverStates(join(ROOT, "data")), network),
       today: report.date,
       jumps: report.build.jumps,
       rawPages: report.rawPages,
@@ -1251,13 +1255,15 @@ function pflegeZiel1Cmd() {
   if (schreibfehler) fail(`gemessen.json nicht geschrieben: ${schreibfehler}`);
 }
 
-/** Aufnahme-Richter oder zweite Instanz an ihren Fällen messen (Plan 0098, E6 und P4a) */
+/** Aufnahme-Richter, zweite Instanz oder Anbieter-Richter an ihren Fällen messen (Plan 0098, E6, P4a und D5) */
 async function aufnahmeCmd() {
-  const set = ADMISSION_SETS.find((s) => s === (args[0] ?? "uebung"));
-  const standard = admissionDefault(set ?? "");
+  const sets = [...ADMISSION_SETS, ...PROVIDER_SETS];
+  const set = sets.find((s) => s === (args[0] ?? "uebung"));
+  const isProvider = PROVIDER_SETS.includes(set ?? "");
+  const standard = isProvider ? PROVIDER_DEFAULT : admissionDefault(set ?? "");
   const effort = EFFORTS.find((e) => e === (values.effort ?? standard.effort));
-  if (!set || !effort) fail(`Aufruf: aufnahme [${ADMISSION_SETS.join("|")}] --model M --effort ${EFFORTS.join("|")}`);
-  const { score, row } = await measureAdmission({
+  if (!set || !effort) fail(`Aufruf: aufnahme [${sets.join("|")}] --model M --effort ${EFFORTS.join("|")}`);
+  const { score, row } = await (isProvider ? measureProviders : measureAdmission)({
     set,
     model: values.model ?? standard.model,
     effort,

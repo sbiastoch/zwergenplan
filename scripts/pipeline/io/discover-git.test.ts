@@ -2,7 +2,14 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { type TempRepo, tempRepo } from "../../lib/temp-repo.ts";
-import { commitNewProvider, commitProgrammePages, commitRunState, GateError, publishDiscover } from "./discover-git.ts";
+import {
+  CatalogError,
+  commitNewProvider,
+  commitProgrammePages,
+  commitRunState,
+  GateError,
+  publishDiscover,
+} from "./discover-git.ts";
 
 const repos: TempRepo[] = [];
 afterEach(() => {
@@ -59,14 +66,15 @@ describe("commitNewProvider (Plan 0032, E7 G1/G2/G4)", () => {
     ]);
   });
 
-  it("G2: Änderung an einem bestehenden Eintrag bricht ab, ohne Commit", () => {
+  it("G2: Änderung an einem bestehenden Eintrag: CatalogError, Arbeitsbaum wie vorher", () => {
     const { work, run } = setup();
     write(work.dir, "data/providers.yaml", WITH_NEW.replace("erste", "geändert"));
     write(work.dir, "data/raw/neu.json", "{}\n");
     expect(() => commitNewProvider({ git: run, root: work.dir, id: "neu", message: "x", gate: () => {} })).toThrow(
-      /G2/,
+      CatalogError,
     );
     expect(subjects(work)).toEqual(["start"]);
+    expect(work.git("status", "--porcelain")).toBe("");
   });
 
   it("G2: ein anderer neuer Eintrag als erwartet bricht ab", () => {

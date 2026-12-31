@@ -22,6 +22,9 @@ const PUBLISH_PATHS = {
 /** G1 rot: der Anbieter wird nicht aufgenommen, der Lauf geht weiter. Jeder andere Fehler bricht den Lauf ab. */
 export class GateError extends Error {}
 
+/** G2 rot: Der Lauf endet geordnet, was er vorher aufnahm, gilt (Plan 0098, D1) */
+export class CatalogError extends Error {}
+
 const within = (path: string, roots: readonly string[]) => roots.some((r) => path === r || path.startsWith(`${r}/`));
 
 function onlyPaths(git: Git, allowed: readonly string[]): void {
@@ -46,32 +49,42 @@ function checkCatalog(
     { allowProgrammeAppend: appended !== undefined },
   );
   if (!d.ok)
-    throw new Error(`G2: Änderung an bestehenden Katalogeinträgen, Lauf abgebrochen:\n  ${d.errors.join("\n  ")}`);
+    throw new CatalogError(
+      `G2: Änderung an bestehenden Katalogeinträgen, Lauf abgebrochen:\n  ${d.errors.join("\n  ")}`,
+    );
   if (d.added.join(",") !== expected.join(","))
-    throw new Error(
+    throw new CatalogError(
       `G2: neue Katalogeinträge ${d.added.join(", ") || "keine"}, erwartet ${expected.join(", ") || "keine"}`,
     );
   const want = appended ? [`${appended.id}: ${appended.urls.join(" ")}`] : [];
   const got = d.appended.map((a) => `${a.id}: ${a.urls.join(" ")}`);
   if (got.join("\n") !== want.join("\n"))
-    throw new Error(`G2: angehängt ${got.join("; ") || "nichts"}, erwartet ${want.join("; ") || "nichts"}`);
+    throw new CatalogError(`G2: angehängt ${got.join("; ") || "nichts"}, erwartet ${want.join("; ") || "nichts"}`);
 }
 
 /**
- * G4: Commit eines neuen Anbieters (Katalog und `data/raw/<id>.json`). Scheitert G1, werden beide Änderungen
- * zurückgenommen und `GateError` geworfen; G2 und fremde Änderungen werfen einen gewöhnlichen Fehler (Abbruch).
+ * G4: Commit eines neuen Anbieters (Katalog und `data/raw/<id>.json`). Scheitert G1 (`GateError`) oder G2
+ * (`CatalogError`), nimmt es beide Änderungen zurück; fremde Änderungen werfen einen gewöhnlichen Fehler (Abbruch).
  */
 export function commitNewProvider(o: { git: Git; root: string; id: string; message: string; gate: () => void }): void {
   const raw = `data/raw/${o.id}.json`;
   // ein neuer Anbieter kommt immer mit dem Zustand seines Ertragsbeweises (E1: ein Extraktionsweg)
   if (!existsSync(join(o.root, raw))) throw new Error(`${raw} fehlt`);
   onlyPaths(o.git, [CATALOG_PATH, raw]);
-  checkCatalog(o.git, o.root, [o.id]);
+  const undo = () => {
+    o.git(["checkout", "-q", "HEAD", "--", CATALOG_PATH]);
+    rmSync(join(o.root, raw), { force: true });
+  };
+  try {
+    checkCatalog(o.git, o.root, [o.id]);
+  } catch (e) {
+    undo();
+    throw e;
+  }
   try {
     o.gate();
   } catch (e) {
-    o.git(["checkout", "-q", "HEAD", "--", CATALOG_PATH]);
-    rmSync(join(o.root, raw), { force: true });
+    undo();
     throw new GateError(`G1 rot: ${(e as Error).message.split("\n")[0]}`);
   }
   o.git(["add", "--", CATALOG_PATH, raw]);

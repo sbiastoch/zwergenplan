@@ -28,10 +28,11 @@ export const termineHints = (provider: Pick<Anbieter, "programme">): string[] =>
   ...new Set(provider.programme.flatMap((g) => (g.use === "termine" && g.hint ? [g.hint] : []))),
 ];
 
-const placeText = (v: { name: string; address?: string | undefined }) => [v.name, v.address].filter(Boolean).join(", ");
+export const placeText = (v: { name: string; address?: string | undefined }) =>
+  [v.name, v.address].filter(Boolean).join(", ");
 
 /** Künftiges eines Angebots, wie der Richter es sieht */
-function shownOffer(o: Offer, today: string, places: ReadonlyMap<string, string>): ShownOffer {
+export function shownOffer(o: Offer, today: string, places: ReadonlyMap<string, string>): ShownOffer {
   return {
     title: o.title,
     summary: o.summary,

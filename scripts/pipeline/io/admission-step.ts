@@ -318,11 +318,15 @@ export async function runAdmissions(o: AdmissionsOptions): Promise<AdmissionsRes
         const was = before?.units[unitId];
         const stock = build({ ...raw, units }, { [unitId]: emptied(state) });
         const offers = stock.offers.filter(isFuture);
+        const unitOfOffer = (x: Offer) => stock.unitOf[stock.report.origins[x.id] ?? ""];
+        const judgedOn = (x: Offer) =>
+          eventsIn(units[unitOfOffer(x) ?? ""]).find((e) => isAdmitted(e) && carries(e, x, window))?.verdict?.on;
         let due = dueEvents({
           events: state.events,
           offers,
           present: new Set([...old.keys(), ...stock.ids]),
           window,
+          judgedOn,
           isUnseen: (e) => o.isUnseen(id, unitId, e),
         });
         due = due.filter((d) => d.why !== "nachpruefung" || rechecks.has(keyOf(id, unitId, d.index)));
@@ -388,7 +392,6 @@ export async function runAdmissions(o: AdmissionsOptions): Promise<AdmissionsRes
         const withoutOldMark = ({ rereadFor, ...unit }: UnitState): UnitState =>
           rereadFor && daysBetween(rereadFor.on, o.today) < REREAD_DAYS ? { ...unit, rereadFor } : unit;
         const near = neighborIds(entry, o.catalog);
-        const unitOfOffer = (x: Offer) => stock.unitOf[stock.report.origins[x.id] ?? ""];
         const decision = await decideUnit({
           due,
           unit: {

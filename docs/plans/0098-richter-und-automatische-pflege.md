@@ -363,6 +363,11 @@ Neues ADR (Aufnahme von Anbietern ohne Mensch; ändert ADR 0033 und ADR 0051, Pu
 
 **Reihenfolge:** D2 mit Fällen, D1, D3, Eval, D4, Freigabe, ADR. Der Cron kommt zuletzt.
 
+### Stand der Umsetzung
+
+- **D2, Messung (2026-12-31):** 44 erfundene Fälle (`evals/anbieter/`), davon 30 von einem Agenten geschrieben, der die Anleitung nicht kannte. Opus mit `low`, `medium` und `high` und Sonnet mit `medium` nahmen in je zwei Läufen 0 von 19 falsch auf und übersahen 0 von 11 (`evals/aufnahme.md`). Die Fälle trennen die Einstellungen also nicht; es bleibt bei Opus `high`. Offen sind die 58 echten URLs aus D5.1.
+- **D1, D2 und D3** sind eingebaut. D4 (Zeitplan, Grenzen je Monat) und die übrigen Messungen aus D5 stehen aus. Bis dahin startet das Entdecken nur von Hand.
+
 ### Review Etappe 3 (2026-12-31) – Verdict: Überarbeiten, eingearbeitet
 
 Übernommen: B1 (Auszug und Reihenfolge um `auto`), M1 bis M9 und alle zehn kleineren Punkte. Abgelehnt: den besseren Namen auf später zu verschieben. Der Richter liest dafür nichts zusätzlich, und ein falscher Name fiele sonst niemandem auf.
