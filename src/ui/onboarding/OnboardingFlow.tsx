@@ -102,7 +102,12 @@ export function OnboardingFlow(props: OnboardingFlowProps) {
   }, [index]);
 
   const textOf = (s: StepId, i: number) =>
-    stepText(s, { first: i === 0, ...(stats && { stats }), ...(parts && { app: parts }) });
+    stepText(s, {
+      first: i === 0,
+      travel: props.transit.travel,
+      ...(stats && { stats }),
+      ...(parts && { app: parts }),
+    });
   const text = textOf(step, index);
   /** Knöpfe ohne Gleiten, Wischen mit `dir`. Ein laufender Stadtwechsel gilt danach nicht mehr */
   const go = (i: number, dir?: SwipeStep) => {
@@ -177,7 +182,7 @@ export function OnboardingFlow(props: OnboardingFlowProps) {
             {ONBOARDING_TEXTS.skip}
           </button>
         </div>
-        <StepArt key={step} step={step} />
+        <StepArt key={step} step={step} car={props.transit.travel === "auto"} />
       </div>
       <div key={`t${index}`} className={`onb-txt${slideClass}`}>
         <p className="onb-kicker">{text.kicker}</p>

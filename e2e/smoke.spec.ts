@@ -140,6 +140,16 @@ test("Stadtteil als Startpunkt mit echten Daten: Wegzeit aus der echten Tabelle 
   }
   expect(named, "ein Detail ab Altstadt mit Linien").toHaveLength(1);
 
+  // Plan 0096: Die echte auto.json passt zur Tabelle. Ein Datenstand geht ohne Fixture-Suite live (ADR 0045), nur hier
+  // fiele auf, dass „Auto“ überall auf die Luftlinie zurückfällt.
+  await page.getByRole("button", { name: /^Kind und Einstellungen/ }).click();
+  await sheet.getByRole("group", { name: "Unterwegs mit" }).getByRole("button", { name: "Auto" }).click();
+  await sheet.getByRole("button", { name: "Fertig" }).click();
+  await expect(sheet).toBeHidden();
+  await expect(dists.filter({ hasText: /^mit dem Auto \d+ Min\.$/ }).first()).toBeVisible();
+  for (const text of await dists.allTextContents())
+    expect(text).toMatch(/^(mit dem Auto (\d+ Min\.|über 2 Std\.)|\d+ Min\. zu Fuß)$/);
+
   await page.setViewportSize({ width: 320, height: 640 });
   await expectNoHorizontalScroll(page);
   await setTextScale(page, 2);
@@ -376,7 +386,7 @@ test.describe("Anbieter mit echten Daten (Plan 0010)", () => {
     await list(page).locator(".place:not(.idle)").nth(counts.indexOf(most)).click();
     const sheet = page.getByRole("dialog", { name: "Anbieter" });
     await expect(sheet.getByRole("heading", { level: 3, name: `Kommende Angebote (${most})` })).toBeVisible();
-    // darunter die laufenden Kurse (Plan 0096, E1), an echten Daten mal mehr, mal keine
+    // darunter die laufenden Kurse (Plan 0097, E1), an echten Daten mal mehr, mal keine
     const running = await sheet.getByRole("heading", { level: 3, name: /^Laufende Kurse/ }).allInnerTexts();
     const more = Number(/\((\d+)\)/.exec(running[0] ?? "")?.[1] ?? 0);
     await expect(sheet.getByTestId("offer")).toHaveCount(most + more);

@@ -47,6 +47,8 @@ describe("ci.yml: gates prüft den Datenweg ein zweites Mal (Plan 0067, E4)", ()
       "data/oepnv/fahrplan.json",
       "data/oepnv/neu.json",
       "data/netze/vrr/fahrplan.json",
+      "data/oepnv/strassen.json",
+      "data/netze/vrr/strassen.json",
       "data/neu.json",
       "data/raw/unter/ordner.json",
       "data/raw/x.ts",

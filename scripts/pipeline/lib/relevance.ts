@@ -5,7 +5,7 @@ const RELEVANT =
   /bab(y|ies)|krabbel|kleinkind|eltern[- ]kind|kinderwagen|still(caf|treff|gruppe)|pekip|zwerge|allerkleinsten|ab\s*(0|1|2)\s*(jahr|j\.|\+)|ab\s*\d+\s*monat|0\s*[-–bis]+\s*3|u3|mutter[- ]kind|vater[- ]kind|papa[- ]kind|miniclub|musikzwerge|säugling|fenkid|babymassage|rückbildung|fingerspiel|wiegenl|mini[- ]?(club|gruppe|konzert|kirche|gottesdienst)|familiencaf|elterncaf|spielgruppe/i;
 
 /**
- * Alter unter 3 als Spanne oder Grenze (Plan 0096, E8): „1 - 3 Jahre“, „2,5 bis 6 Jahren“, „1- bis 3-Jährige“, „zwischen 1
+ * Alter unter 3 als Spanne oder Grenze (Plan 0097, E8): „1 - 3 Jahre“, „2,5 bis 6 Jahren“, „1- bis 3-Jährige“, „zwischen 1
  * und 3 Jahren“, „6-12 Monaten“, „bis 3 Jahre“; nicht „10-12 Jahre“, „4 bis 6 Jahre“ oder „1.-4. Klasse“.
  */
 const UNDER_THREE = new RegExp(

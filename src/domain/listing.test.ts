@@ -145,13 +145,13 @@ describe("groupByReach: Liste „Nächstgelegen“ (Plan 0043, E7)", () => {
       ["w:min:mehr", ["pekip-herbst"]],
     ]);
     expect(groups.map((g) => ("band" in g ? g.band : undefined))).toEqual([
-      { unit: "min", upTo: 20 },
-      { unit: "min", upTo: 25 },
-      { unit: "min", upTo: 30 },
-      { unit: "min", upTo: 35 },
-      { unit: "min", upTo: 45 },
-      { unit: "min", upTo: 50 },
-      { unit: "min" },
+      { unit: "min", travel: "oepnv", upTo: 20 },
+      { unit: "min", travel: "oepnv", upTo: 25 },
+      { unit: "min", travel: "oepnv", upTo: 30 },
+      { unit: "min", travel: "oepnv", upTo: 35 },
+      { unit: "min", travel: "oepnv", upTo: 45 },
+      { unit: "min", travel: "oepnv", upTo: 50 },
+      { unit: "min", travel: "oepnv" },
     ]);
   });
 

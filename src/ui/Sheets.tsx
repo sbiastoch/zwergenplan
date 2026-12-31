@@ -22,7 +22,7 @@ import {
   withDateRange,
   withReachLimit,
 } from "../domain/filter.ts";
-import { LIMIT_MINUTES, type ReachLimit } from "../domain/reach.ts";
+import { LIMIT_MINUTES, type Origin, type ReachLimit } from "../domain/reach.ts";
 import type { Cost, Registration } from "../domain/schema.ts";
 import { CATEGORIES, CATEGORY_LABELS } from "../domain/topics.ts";
 import { markAutofocus } from "./Dialog.tsx";
@@ -30,8 +30,10 @@ import {
   ageOnlyNote,
   DAYTIME_HINT,
   DAYTIME_LABELS,
+  driveMissingText,
   FORMAT_LABELS,
   limitReason,
+  originPhrase,
   plural,
   quickRangeLabel,
   RANGE_IN_CALENDAR,
@@ -39,7 +41,8 @@ import {
   SHARE_MANUAL_HINT,
 } from "./format.ts";
 import { Shape } from "./icons.tsx";
-import type { ReachMode } from "./use-transit.ts";
+import { TravelToggle } from "./TravelToggle.tsx";
+import type { ReachMode, TransitApi } from "./use-transit.ts";
 
 const FORMAT_CHIPS = FORMAT_LABELS;
 const REGISTRATION_CHIPS: [Registration | undefined, string][] = [
@@ -91,8 +94,9 @@ export function LimitAction({
   onPickOrigin: () => void;
   onRetry: () => void;
 }) {
-  if (mode?.kind === "oepnv" || mode?.kind === "laedt") return null;
-  const failed = mode?.reason === "fehler";
+  if (mode?.kind === "laedt" || (mode?.kind === "wegzeit" && !mode.driveMissing)) return null;
+  // Fehlen nur die Autozeiten, lädt derselbe Knopf neu (Plan 0096, E8)
+  const failed = mode?.kind === "wegzeit" || mode?.reason === "fehler";
   const retry = () => {
     focusTarget.current?.focus();
     onRetry();
@@ -213,7 +217,8 @@ export function FilterSheet({
   onReset,
   age,
   resultCount,
-  mode,
+  transit,
+  origin,
   limitAction,
   today,
   onClose,
@@ -230,7 +235,9 @@ export function FilterSheet({
   age: AgeFilter | undefined;
   resultCount: number;
   /** nur mit Wegzeit sind die Grenzen bedienbar; sonst steht die Begründung darunter (E11, M6) */
-  mode: ReachMode | undefined;
+  transit: TransitApi;
+  /** für die Überschrift „Wegzeit ab …“ (Plan 0096, E10) */
+  origin: Origin | undefined;
   /** Knopf zur Begründung (`LimitAction`), Fokus-Ziel ist die Überschrift „Wegzeit“ (N2) */
   limitAction: LimitActionFor;
   /** Berliner „heute“: frühester Tag im Zeitraum (außer ein alter Link nennt einen früheren, E4) */
@@ -245,7 +252,8 @@ export function FilterSheet({
   const ageNoteId = useId();
   const daytimeHeadingId = useId();
   const daytimeNoteId = useId();
-  const reason = limitReason(mode);
+  const reason = limitReason(transit.mode);
+  const note = reason ?? driveMissingText(transit.mode);
   /** Einfachwahl auf einer Listen-Dimension: „Egal“ = leere Liste */
   const single = <T extends string>(selected: readonly T[], value: T | undefined) =>
     value === undefined ? selected.length === 0 : selected.length === 1 && selected[0] === value;
@@ -288,8 +296,10 @@ export function FilterSheet({
           ))}
         </div>
         <h3 ref={reachHeading} tabIndex={-1}>
-          Wegzeit
+          Wegzeit{origin && ` ${originPhrase(origin)}`}
         </h3>
+        <TravelToggle transit={transit} />
+        {transit.travel === "beides" && <p className="small">Es reicht, wenn eine der beiden Zeiten passt.</p>}
         <div className="wrap">
           {REACH_CHIPS.map(([limit, label]) => (
             <Chip
@@ -303,9 +313,9 @@ export function FilterSheet({
             </Chip>
           ))}
         </div>
-        {reason && (
+        {note && (
           <p className="small origin-need">
-            {reason}
+            {note}
             {limitAction(reachHeading)}
           </p>
         )}

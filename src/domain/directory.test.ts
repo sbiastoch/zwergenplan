@@ -3,6 +3,7 @@ import {
   findProvider,
   hasOffersOutside,
   matchesProviderQuery,
+  offerAt,
   type ProviderRow,
   providerCategories,
   providerOffers,
@@ -372,7 +373,7 @@ describe("providerOffers", () => {
   });
 });
 
-describe("runningProviderCourses (Plan 0096, E1): laufende Kurse stehen im Sheet für sich", () => {
+describe("runningProviderCourses (Plan 0097, E1): laufende Kurse stehen im Sheet für sich", () => {
   const pekip = offers.find((o) => o.title.startsWith("PEKiP"));
   if (!pekip) throw new Error("PEKiP fehlt in den Fixtures");
   /** Kurs läuft seit dem 13.10. */
@@ -417,6 +418,16 @@ describe("hasOffersOutside", () => {
     expect(hasOffersOutside(own, upcoming)).toBe(false);
     expect(hasOffersOutside(own, visibleWith(kultur))).toBe(true);
     expect(hasOffersOutside([], visibleWith(kultur))).toBe(false);
+  });
+});
+
+describe("offerAt (Plan 0096, E14)", () => {
+  it("findet ein Angebot an derselben Adresse, sonst nichts", () => {
+    const own = providerOffers(offers, pid("theater-beispiel"), FIXTURE_NOW);
+    const address = own[0]?.venue.address ?? "";
+    expect(offerAt(own, address)).toBe(own[0]);
+    expect(offerAt(own, "Woanders 1, 90402 Nürnberg")).toBeUndefined();
+    expect(offerAt([], address)).toBeUndefined();
   });
 });
 

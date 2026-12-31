@@ -395,7 +395,7 @@ describe("exploreSite (Breitensuche)", () => {
     ]);
   });
 
-  it("Liste mit Detailseiten (wie Sharky): alle sind Kandidaten, nach künftigen Terminen (Plan 0096, E2)", async () => {
+  it("Liste mit Detailseiten (wie Sharky): alle sind Kandidaten, nach künftigen Terminen (Plan 0097, E2)", async () => {
     const p = anbieter("sh", "https://sh.de/", []);
     const pages: Record<string, string> = {
       "https://sh.de/": html(

@@ -1,7 +1,6 @@
 /** Texte der Anbieterübersicht (Plan 0010, E4, E5, E10); im Lazy-Chunk, nicht im Startbundle. */
 import type { ProviderRow } from "../../domain/directory.ts";
-import { plural, reachShort } from "../format.ts";
-import type { ReachMode } from "../use-transit.ts";
+import { plural } from "../format.ts";
 
 /** „Gostenhof“, „Gostenhof, St. Johannis“, „Gostenhof, St. Johannis +2“ */
 export function placesText(places: readonly string[]): string {
@@ -12,16 +11,15 @@ export function placesText(places: readonly string[]): string {
 const join = (parts: readonly string[]) => parts.filter((p) => p !== "").join(" · ");
 
 /**
- * Zweite Zeile eines aktiven Anbieters: „3 Angebote · Gostenhof · 25 Min.“ bzw. „1 von 3 Angeboten · …“. Die Wegzeit
- * steht nur mit Wert und nicht beim Laden; dann zeigt die Liste ohnehin den Platzhalter-Block (E10).
+ * Zweite Zeile eines aktiven Anbieters: „3 Angebote · Gostenhof“ bzw. „1 von 3 Angeboten · …“. Die Wegzeit hängt
+ * `ProviderScreen` an (`ReachShort`).
  */
-export function providerLine(row: ProviderRow, mode: ReachMode | undefined): string {
+export function providerLine(row: ProviderRow): string {
   const count =
     row.shown === row.upcoming
       ? plural(row.upcoming, "Angebot", "Angebote")
       : `${row.shown} von ${plural(row.upcoming, "Angebot", "Angeboten")}`;
-  const reach = mode && mode.kind !== "laedt" && row.nearest ? reachShort(row.nearest) : "";
-  return join([count, placesText(row.places), reach]);
+  return join([count, placesText(row.places)]);
 }
 
 /** Zweite Zeile einer blassen Zeile (E10), die Orte kommen hier aus dem Katalog. */

@@ -114,14 +114,14 @@ export const NIGHT_BRAKES: Brakes = { maxCalls: 500, maxTokens: 3_200_000 };
 export const DISCOVER_BRAKES: Brakes = { maxCalls: 1500, maxTokens: 150_000_000 };
 
 /**
- * Standard der Pflege (Plan 0049, E5), je Lauf: jeder Kandidat jedes Anbieters bekommt einen Ertragsbeweis (Plan 0096,
+ * Standard der Pflege (Plan 0049, E5), je Lauf: jeder Kandidat jedes Anbieters bekommt einen Ertragsbeweis (Plan 0097,
  * E2, E4). Hochgerechnet aus dem Lauf vom 2026-12-30 (137 Aufrufe für 44 von 67 Anbietern) und verdoppelt (ADR 0033,
  * Punkt 7).
  */
 export const PFLEGE_BRAKES: Brakes = { maxCalls: 600, maxTokens: 30_000_000 };
 /**
  * Zeitbudget der Pflege in Minuten (E5); der Job hat 90 Minuten mehr (`BUDGET_PFLEGE` in discover.yml). 120 reichten für
- * 44 bis 54 von 67 Anbietern, und zwar jede Woche dieselben (Plan 0096, E4).
+ * 44 bis 54 von 67 Anbietern, und zwar jede Woche dieselben (Plan 0097, E4).
  */
 export const PFLEGE_BUDGET_MIN = 240;
 /**

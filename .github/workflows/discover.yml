@@ -13,7 +13,7 @@
 # Mit `lauf=pflege` (Plan 0049, E5) läuft statt des Entdeckens die Pflege bekannter Anbieter: `pnpm pipeline pflege`,
 # mit dem Modell des Nachtlaufs, mittwochs 05:10 UTC per Zeitplan für vgn, von Hand mit `netz` auch für die übrigen;
 # Modus aus der Repo-Variable PFLEGE_MODUS (leer = trocken). Trocken prüft sie jede Seite mit Terminsignal bei jedem
-# Anbieter (Plan 0096). Live hängt sie je Anbieter Programmseiten an (ein Commit je Anbieter nach G1/G2, G3 3 je
+# Anbieter (Plan 0097). Live hängt sie je Anbieter Programmseiten an (ein Commit je Anbieter nach G1/G2, G3 3 je
 # Anbieter, 20 je Lauf); vor der Übergabe misst `katalog-budget` das Größenbudget und verwirft bei Rot die Anhänge, im
 # Trockenlauf misst es nur (--nur-messen). Issue „Pflege <datum>: n Seiten angehängt[, m nur berichtet]“
 # (Nachtrag 6). `only` begrenzt die Anbieter, `stichprobe` misst Ziel 1 mit einem Seed (Nachtrag 3, Schritt C, nur
@@ -49,7 +49,7 @@ on:
         description: "nur mit pflege: nur diese Anbieter (Komma-Liste von IDs; leer = alle des Netzes)"
         default: ""
       netz:
-        description: "nur mit pflege im Modus trocken, nicht mit stichprobe: dieses Netz (Plan 0096)"
+        description: "nur mit pflege im Modus trocken, nicht mit stichprobe: dieses Netz (Plan 0097)"
         type: choice
         options: [vgn, vrr, oldenburg, potsdam]
         default: vgn
@@ -170,7 +170,7 @@ jobs:
             pflege) budget="$BUDGET_PFLEGE" ;;
             *) fehler "unbekannter Lauf: $lauf" ;;
           esac
-          # weitere Netze nur im Trockenlauf (Plan 0096, E7); der Zeitplan pflegt vgn
+          # weitere Netze nur im Trockenlauf (Plan 0097, E7); der Zeitplan pflegt vgn
           netz="${INPUT_NETZ:-vgn}"
           case "$netz" in vgn|vrr|oldenburg|potsdam) ;; *) fehler "unbekanntes Netz: $netz" ;; esac
           [[ "$netz" == vgn || ( "$lauf" == pflege && "$modus" == trocken && -z "$INPUT_STICHPROBE" ) ]] \
@@ -299,7 +299,7 @@ jobs:
       group: ${{ inputs.eval && 'entdecken-eval' || 'daten' }}
       cancel-in-progress: false
     # Zeitbudget plus 90 Min. für Ertragsbeweis, Abschluss und Einrichtung: 330 fürs Entdecken (GitHub erlaubt 6 h,
-    # Plan 0050, E8) und für die Pflege (Plan 0096, E4)
+    # Plan 0050, E8) und für die Pflege (Plan 0097, E4)
     timeout-minutes: ${{ fromJSON(needs.modus.outputs.timeout) }}
     outputs:
       ampel: ${{ steps.discover.outputs.ampel || steps.pflege.outputs.ampel }}

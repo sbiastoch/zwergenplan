@@ -4,7 +4,7 @@
  * dessen Ende die Quelle genannt hat, bleibt deshalb bis zu seinem letzten Termin im Bestand, auch wenn ihn keine Seite
  * mehr nennt. Sichtbar ist er auf der Merkliste, per Link und im Anbieter-Sheet, nicht in „Entdecken“ (`discoverable`,
  * Plan 0053). Steht derselbe Kurs daneben unter einer neuen ID, lässt das Sheet den alten weg
- * (`runningProviderCourses`, Plan 0096, E1).
+ * (`runningProviderCourses`, Plan 0097, E1).
  */
 import type { MergedProvider } from "../../../src/domain/found-venues.ts";
 import type { Offer } from "../../../src/domain/schema.ts";

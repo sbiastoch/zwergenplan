@@ -314,7 +314,7 @@ describe("Detailseiten (Plan 0070, E1 und E2)", () => {
     expect(await fetchDetail(`${DETAIL}7`)).toMatchObject({ ok: false, klasse: "dauerhaft", reason: "HTTP 404" });
   });
 
-  it("im Browser, wenn die Terminseite einen braucht (Plan 0096, E8)", async () => {
+  it("im Browser, wenn die Terminseite einen braucht (Plan 0097, E8)", async () => {
     resetHttp();
     answer(500);
     const render = vi.fn(async (url: string) => ({

@@ -504,12 +504,12 @@ Vier Wochen Betrieb und das Nachspielen zeigen, was übrig bleibt. **Der Abgleic
 Voraussetzung ist Plan 0064, denn mehr geplante Läufe verdrängen sich sonst gegenseitig.
 
 - **Seitenfinder:** Er hängt nichts selbst an. Er schlägt im Issue vor, und der Nutzer entscheidet je Seite (Plan 0049, „Zwischenstand nach Trockenlauf 2“, Empfehlung C). Alles andere wäre ein neuer Entscheid, frühestens wenn die fünf Zweitfassungen aus den Trockenläufen als Testfälle bestehen.
-- ~~Der Wochenlauf wird in zwei Hälften geteilt, damit er ins Zeitbudget passt.~~ Ersetzt durch Plan 0096: Das Zeitbudget reicht für alle Anbieter, und die Vorschläge stehen im Issue.
+- ~~Der Wochenlauf wird in zwei Hälften geteilt, damit er ins Zeitbudget passt.~~ Ersetzt durch Plan 0097: Das Zeitbudget reicht für alle Anbieter, und die Vorschläge stehen im Issue.
 - **Leere Seiten,** heute 55, werden einmal im Monat neu gelesen, auch wenn sich nichts geändert hat.
 - **Entdecken** bekommt seinen monatlichen Zeitplan über Plan 0050, Schritt S6, mit den Voraussetzungen von dort. Heute hat es keinen.
 - Der Versuch mit den drei Rangfolgen aus „Decision Models“.
 
-Abnahme: Der Wochenlauf pflegt alle Anbieter (Plan 0096), und die drei Rangfolgen sind am selben Material verglichen.
+Abnahme: Der Wochenlauf pflegt alle Anbieter (Plan 0097), und die drei Rangfolgen sind am selben Material verglichen.
 
 ### Stufe 6 – Abräumen
 

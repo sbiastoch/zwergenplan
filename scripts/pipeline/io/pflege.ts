@@ -1,6 +1,6 @@
 /**
  * Pflegelauf bekannter Anbieter (Plan 0049, E5): je Anbieter die Website erkunden (`lib/site-crawl.ts`), jeden
- * Kandidaten per Ertragsbeweis prüfen (E2; Plan 0096, E2) und das Ergebnis berichten. Der Beweis extrahiert nur die Einheit des
+ * Kandidaten per Ertragsbeweis prüfen (E2; Plan 0097, E2) und das Ergebnis berichten. Der Beweis extrahiert nur die Einheit des
  * Kandidaten mit ihren Beilagen in ein frisches Verzeichnis unter `runs/<datum>/pflege/beweis/` (B1) und schreibt nie
  * nach `data/raw`. Live (S2) hängt der Lauf die Seiten je Anbieter an `programme` an (G3) und committet sie über
  * `live.commit` (G1, G2, G4); Zustand und `kosten.csv` schreibt er dann nach `data/`, den Commit dafür macht `cli.ts`.
@@ -203,7 +203,7 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
   for (const id of order) {
     abort ??= stopNow();
     if (abort) break;
-    // G3 je Lauf (E3), nur live: Der Trockenlauf hängt nichts an und prüft alle (Plan 0096, E3). Die übrigen Anbieter
+    // G3 je Lauf (E3), nur live: Der Trockenlauf hängt nichts an und prüft alle (Plan 0097, E3). Die übrigen Anbieter
     // gelten nicht als gepflegt und stehen im nächsten Lauf vorn
     if (o.live && append.length >= MAX_APPEND_PER_RUN) {
       runNotes.push(`G3: höchstens ${MAX_APPEND_PER_RUN} Seiten je Lauf erreicht, übrige Anbieter im nächsten Lauf`);
@@ -286,7 +286,7 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
       };
     });
     const beilagen = beilagenOf(o, provider);
-    // G3 je Anbieter und Rest je Lauf, nur live (Plan 0096, E3)
+    // G3 je Anbieter und Rest je Lauf, nur live (Plan 0097, E3)
     const cap = o.live
       ? Math.min(MAX_APPEND_PER_PROVIDER, MAX_APPEND_PER_RUN - append.length)
       : Number.POSITIVE_INFINITY;

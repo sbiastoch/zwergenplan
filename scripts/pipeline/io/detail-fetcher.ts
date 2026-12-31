@@ -2,7 +2,7 @@ import type { PageOutcome } from "../lib/fetch.ts";
 import type { BrowserSession } from "./browser.ts";
 import type { fetchDetail } from "./fetch-inputs.ts";
 
-/** `inBrowser`: Die Terminseite braucht einen Browser, also auch ihre Detailseiten (Plan 0096, E8) */
+/** `inBrowser`: Die Terminseite braucht einen Browser, also auch ihre Detailseiten (Plan 0097, E8) */
 export type DetailFetch = (
   url: string,
   keep: Parameters<typeof fetchDetail>[1],

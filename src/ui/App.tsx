@@ -269,7 +269,7 @@ export function App() {
     savedSort,
     listChips,
     // Kalender und Karte der Merkliste warten nicht: Die Grenze zählt dort erst mit Wegzeit (Plan 0057, E7a)
-    savedLimitActive: route.tab === "merkliste" ? limitOn : reachMode?.kind === "oepnv",
+    savedLimitActive: route.tab === "merkliste" ? limitOn : reachMode?.kind === "wegzeit",
     ownProviders: ownActive ? savedProviders : undefined,
     now,
     reach: transit.reach,
@@ -434,6 +434,7 @@ export function App() {
     isUnfit: (id) => views.unfitIds.has(id),
     reachOf: views.reachOf,
     reachPending: reachMode?.kind === "laedt",
+    travel: transit.travel,
     onCycle,
     onHold,
     onOpen: (offer, day) => {
@@ -661,7 +662,7 @@ export function App() {
     <>
       <div className="empty">
         <b>Wovon aus gerechnet?</b>
-        Wähle einen Startpunkt, dann stehen die Angebote mit der kürzesten Wegzeit mit Bus & Bahn oben.
+        Wähle einen Startpunkt, dann stehen die Angebote mit der kürzesten Wegzeit oben.
         <span className="empty-actions">
           <button
             type="button"
@@ -879,6 +880,7 @@ export function App() {
             visible={views.providerVisible}
             now={now}
             origin={origin}
+            transit={transit}
             dark={theme.dark}
             saved={savedProviders}
             onToggleSaved={onToggleProvider}

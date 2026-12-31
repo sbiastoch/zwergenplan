@@ -18,7 +18,7 @@ describe("joinWordBreaks (Plan 0049, Nachtrag 4, D)", () => {
   });
 });
 
-describe("isRelevant (Plan 0096, E8)", () => {
+describe("isRelevant (Plan 0097, E8)", () => {
   it.each([
     "Musikalische Früherziehung für Familien mit Kindern von 1-3 Jahren",
     "Rhythmik mit Eltern und Kindern (1 - 3 Jahre)",

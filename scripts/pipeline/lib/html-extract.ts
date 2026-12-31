@@ -221,7 +221,7 @@ const FORM_CONTROLS = "select, button, textarea, label, input";
 
 /**
  * Ein Formular, das ein Datum oder eine Uhrzeit nennt, enthält Termine und bleibt, ohne seine Bedienelemente: Bei ChurchDesk steckt
- * der ganze Kalender in einem `<form>`, in Buchungssystemen oft die Kurstabelle (Plan 0096, E8). Suche, Anmeldung,
+ * der ganze Kalender in einem `<form>`, in Buchungssystemen oft die Kurstabelle (Plan 0097, E8). Suche, Anmeldung,
  * Kontakt und Kalenderauswahl („Mo Di Mi …“) fallen weg.
  */
 function keepSchedules($: CheerioAPI): void {

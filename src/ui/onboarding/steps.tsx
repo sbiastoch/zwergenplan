@@ -16,6 +16,7 @@ import { Icon } from "../icons.tsx";
 import { SwitchHint } from "../NetworkRows.tsx";
 import { VISIBLE_REGIONS } from "../network.ts";
 import type { OnboardingFlowProps } from "../onboarding-types.ts";
+import { TravelToggle } from "../TravelToggle.tsx";
 
 /**
  * Stadt-Kacheln der sichtbaren Netze, sortiert nach Einwohnern, der Rest im Dropdown (E5). Gespeichert wird die Wahl mit
@@ -132,6 +133,7 @@ export function WayStep({ originApi, transit, filter, setFilter, city }: Onboard
   const reason = limitReason(mode);
   return (
     <>
+      <TravelToggle transit={transit} />
       {showLocated ? (
         <div className="onb-row">
           <p className="onb-origin">

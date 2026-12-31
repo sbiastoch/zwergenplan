@@ -192,7 +192,7 @@ test.describe("Sortierung der Merkliste (E6)", () => {
   }) => {
     const tables: string[] = [];
     page.on("request", (r) => {
-      if (/\/data\/(wegzeit|linien)\.json/.test(r.url())) tables.push(r.url());
+      if (/\/data\/(wegzeit|linien|auto)\.json/.test(r.url())) tables.push(r.url());
     });
     await preset(page, FIVE);
     await openList(page, 5);
@@ -259,7 +259,7 @@ test.describe("Wegzeit-Grenze der Merkliste (E7a)", () => {
   test("ohne Startpunkt: Grenze gesperrt mit Begründung, keine Tabelle", async ({ page }) => {
     const tables: string[] = [];
     page.on("request", (r) => {
-      if (/\/data\/(wegzeit|linien)\.json/.test(r.url())) tables.push(r.url());
+      if (/\/data\/(wegzeit|linien|auto)\.json/.test(r.url())) tables.push(r.url());
     });
     await preset(page, FIVE);
     await openList(page, 5);

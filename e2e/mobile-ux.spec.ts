@@ -38,7 +38,23 @@ async function withGostenhof(page: Page) {
   await sheet.getByRole("button", { name: "Fertig" }).click();
   await expect(sheet).toBeHidden();
   // die Statuszeile nennt den Startpunkt nicht mehr (Plan 0056, E2)
-  await expect(page.locator(".meta .dist").first()).toHaveText(/ Min\.$/);
+  // bei „Beides“ steht „Min.“ nur an der zweiten Zeit
+  await expect(
+    page
+      .locator(".meta .dist")
+      .filter({ hasText: / Min\.$/ })
+      .first(),
+  ).toBeVisible();
+}
+
+/** Verkehrsmittel vor dem Laden gemerkt (Plan 0096, E9), Startpunkt Gostenhof, alle Zeiten da */
+async function withTravel(page: Page, travel: "auto" | "beides", path = "./") {
+  await page.evaluate((value) => {
+    localStorage.setItem("zwergenplan.entfernung-ab", "gostenhof");
+    localStorage.setItem("zwergenplan.unterwegs", value);
+  }, travel);
+  await page.goto(path);
+  await expect(page.getByTestId("offer").filter({ hasText: "Musikgarten" })).toContainText("mit dem Auto 15 Min.");
 }
 
 /** Karte mit Stadtteil als Startpunkt (Plan 0005): Liste darunter mit Wegzeit (Plan 0056, E5), keine Werkzeugzeile (E4). */
@@ -135,6 +151,7 @@ const MAP_VIEWS = new Set([
   "karte-ausschnitt",
   "orts-sheet",
   "orts-sheet-wegzeit",
+  "orts-sheet-beides",
   "karte-fehler",
   "merkliste-karte",
   "karte-gross",
@@ -150,6 +167,7 @@ const MAP_VIEWS = new Set([
 const CONSOLE_ERRORS: Record<string, RegExp[]> = {
   "entdecken-wegzeit-rueckfall": [/\/data\/wegzeit\.json\b/],
   "filter-sheet-wegzeit-rueckfall": [/\/data\/wegzeit\.json\b/],
+  "filter-sheet-auto-rueckfall": [/\/data\/auto\.json\b/],
   "anbieter-fehler": [/\/data\/anbieter\.json\b/],
   "anbieter-sheet-fehler": [/\/data\/anbieter\.json\b/],
 };
@@ -477,6 +495,58 @@ const VIEWS: Record<string, (page: Page) => Promise<void>> = {
       .click();
     await expect(page.getByRole("dialog", { name: "Wege ab Gostenhof" }).locator(".ways li")).toHaveCount(2);
   },
+  // Plan 0096, E10 bis E13: zwei Zeiten je Kachel, Umschalter in Filter und Kind-Sheet, Sheet mit zwei Abschnitten und
+  // zwei Maps-Knöpfen. Musikgarten: 30 Min. mit Bus & Bahn, 15 mit dem Auto (nachgerechnet in auto.spec.ts)
+  "entdecken-auto": (page) => withTravel(page, "auto"),
+  "entdecken-beides": (page) => withTravel(page, "beides"),
+  "filter-sheet-beides": async (page) => {
+    await withTravel(page, "beides");
+    await page.getByRole("button", { name: /^Alle Filter/ }).click();
+    const sheet = page.getByRole("dialog", { name: "Filter" });
+    await sheet.getByRole("heading", { name: "Wegzeit" }).scrollIntoViewIfNeeded();
+    await expect(sheet.getByText("Es reicht, wenn eine der beiden Zeiten passt.")).toBeVisible();
+  },
+  "filter-sheet-auto-rueckfall": async (page) => {
+    await page.route("**/data/auto.json", (route) => route.abort());
+    await page.evaluate(() => {
+      localStorage.setItem("zwergenplan.entfernung-ab", "gostenhof");
+      localStorage.setItem("zwergenplan.unterwegs", "beides");
+    });
+    await page.goto("./");
+    await expect(page.getByRole("status")).toContainText("Autozeit fehlt");
+    await page.getByRole("button", { name: /^Alle Filter/ }).click();
+    const sheet = page.getByRole("dialog", { name: "Filter" });
+    await sheet.getByRole("button", { name: "Nochmal laden" }).scrollIntoViewIfNeeded();
+  },
+  "kind-sheet-beides": async (page) => {
+    await withTravel(page, "beides");
+    await page.getByRole("button", { name: /^Kind und Einstellungen/ }).click();
+    const sheet = page.getByRole("dialog", { name: "Kind und Einstellungen" });
+    await expect(sheet.getByText(/Straßen und Stadtteile/)).toBeVisible();
+    await expect(page.locator(".app-pending")).toHaveCount(0);
+    await expect(page.locator("html")).toHaveAttribute("data-push", "bereit");
+  },
+  "detail-beides": async (page) => {
+    await withTravel(page, "beides");
+    await page
+      .getByRole("heading", { level: 3, name: /^Eltern-Kind-Bewegungslandschaft/ })
+      .getByRole("button")
+      .click();
+    await expect(page.getByRole("dialog").locator(".reach-long")).toContainText("Bus\u00a0202E");
+    await expect(page.getByRole("dialog").locator(".reach-long")).toContainText("mit dem Auto");
+  },
+  "detail-wege-beides": async (page) => {
+    await withTravel(page, "beides");
+    await page
+      .getByRole("heading", { level: 3, name: /^Musikgarten/ })
+      .getByRole("button")
+      .click();
+    await page
+      .getByRole("dialog")
+      .getByRole("button", { name: /Wege & Route in Google Maps/ })
+      .click();
+    await expect(page.getByRole("dialog", { name: "Wege ab Gostenhof" }).locator(".ways li")).toHaveCount(3);
+  },
   // dasselbe Detail ohne Startpunkt (Arch-Review 0012, Befund 3): Preis in der halben Spalte
   "detail-gemeinde": async (page) => {
     await page
@@ -610,6 +680,12 @@ const VIEWS: Record<string, (page: Page) => Promise<void>> = {
     await openProviders(page);
     await expect(providerRow(page, "Kleines Theater")).toContainText("5 Min.");
   },
+  // zwei Zeiten je Zeile (Plan 0096, E12)
+  "anbieter-beides": async (page) => {
+    await withTravel(page, "beides");
+    await openProviders(page);
+    await expect(providerRow(page, "Musikschule")).toContainText("mit dem Auto 15 Min.");
+  },
   // Sticker „Musik“: eine aktive Zeile, „Filter zurücksetzen“, vier ausgeblendete und der Turnverein blass
   "anbieter-filter": async (page) => {
     await page.goto("./?kat=musik&ansicht=anbieter");
@@ -627,7 +703,7 @@ const VIEWS: Record<string, (page: Page) => Promise<void>> = {
     await providerRow(page, "Ev.-Luth. Kirchengemeinde").click();
     await expect(page.getByRole("dialog", { name: "Anbieter" }).getByTestId("offer")).toHaveCount(1);
   },
-  // Plan 0096, E1: Sprungmarke und Abschnitt „Laufende Kurse“; am 20.10. läuft PEKiP seit einer Woche
+  // Plan 0097, E1: Sprungmarke und Abschnitt „Laufende Kurse“; am 20.10. läuft PEKiP seit einer Woche
   "anbieter-sheet-laufend": async (page) => {
     await page.clock.setFixedTime(new Date("2026-10-20T12:00:00+02:00"));
     await page.goto("./?ansicht=anbieter");
@@ -725,6 +801,16 @@ const VIEWS: Record<string, (page: Page) => Promise<void>> = {
     await expect(page.getByRole("dialog", { name: "Familientreff Beispielhof" }).locator(".reach-long")).toContainText(
       "Bus\u00a0202E",
     );
+  },
+  // dasselbe mit beiden Zeiten, die längste Form (Plan 0096, E12)
+  "orts-sheet-beides": async (page) => {
+    await twoLinesEverywhere(page);
+    await withTravel(page, "beides");
+    await openMap(page);
+    await tapTreff(page);
+    const reach = page.getByRole("dialog", { name: "Familientreff Beispielhof" }).locator(".reach-long");
+    await expect(reach).toContainText("Bus\u00a0202E");
+    await expect(reach).toContainText("mit dem Auto");
   },
   // Karte groß (Plan 0059, E8 Nr. 7): Vollbild, Detail halb und ganz, Orts-Sheet, Merkliste und Anbieter
   "karte-gross": async (page) => {

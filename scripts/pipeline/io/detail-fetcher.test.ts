@@ -5,7 +5,7 @@ import type { fetchDetail } from "./fetch-inputs.ts";
 
 const page = (url: string) => ({ url, art: "html" as const, ok: true as const, text: "Kurs", ms: 1 });
 
-describe("detailFetcher (Plan 0096, E8)", () => {
+describe("detailFetcher (Plan 0097, E8)", () => {
   it("startet einen Browser für alle, auch gleichzeitig, gibt ihn nur auf Verlangen mit und schließt ihn", async () => {
     const session = { render: vi.fn(), close: vi.fn(async () => undefined) } satisfies BrowserSession;
     const open = vi.fn(async () => session);

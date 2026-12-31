@@ -527,7 +527,7 @@ describe("runNightly: Archiv der Rohseiten (Plan 0066, E3)", () => {
     expect(r.rawPages.bytes).toBe(readFileSync(rawPagesFile).byteLength);
   });
 
-  it("braucht die Terminseite einen Browser, dann auch ihre Detailseiten (Plan 0096, E8)", async () => {
+  it("braucht die Terminseite einen Browser, dann auch ihre Detailseiten (Plan 0097, E8)", async () => {
     const asked = async (render: boolean) => {
       const dirsOf = tempData();
       const file = join(dirsOf.dataDir, "providers.yaml");

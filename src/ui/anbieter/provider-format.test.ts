@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import type { ProviderRow } from "../../domain/directory.ts";
-import type { Reach } from "../../domain/reach.ts";
 import { idleLine, outsideText, placesText, providerCountText, providerLine } from "./provider-format.ts";
 
 const provider = { id: "x", name: "X", venues: [] };
@@ -12,37 +11,20 @@ const row = (overrides: Partial<ProviderRow> = {}): ProviderRow => ({
   places: ["Gostenhof"],
   ...overrides,
 });
-const minutes = (value: number): Reach => ({ kind: "oepnv", minutes: value, byFoot: false });
-const meters = (value: number): Reach => ({ kind: "luftlinie", meters: value });
 
 describe("providerLine", () => {
   it("zählt die Angebote: alle sichtbar, eins, ein Teil", () => {
-    expect(providerLine(row(), undefined)).toBe("3 Angebote · Gostenhof");
-    expect(providerLine(row({ shown: 1, upcoming: 1 }), undefined)).toBe("1 Angebot · Gostenhof");
-    expect(providerLine(row({ shown: 1, upcoming: 3 }), undefined)).toBe("1 von 3 Angeboten · Gostenhof");
+    expect(providerLine(row())).toBe("3 Angebote · Gostenhof");
+    expect(providerLine(row({ shown: 1, upcoming: 1 }))).toBe("1 Angebot · Gostenhof");
+    expect(providerLine(row({ shown: 1, upcoming: 3 }))).toBe("1 von 3 Angeboten · Gostenhof");
   });
 
   it("nennt einen, zwei oder zwei Stadtteile plus Rest", () => {
-    expect(providerLine(row({ places: ["Gostenhof", "St. Johannis"] }), undefined)).toBe(
-      "3 Angebote · Gostenhof, St. Johannis",
-    );
-    expect(providerLine(row({ places: ["Gostenhof", "St. Johannis", "Altstadt", "Südstadt"] }), undefined)).toBe(
+    expect(providerLine(row({ places: ["Gostenhof", "St. Johannis"] }))).toBe("3 Angebote · Gostenhof, St. Johannis");
+    expect(providerLine(row({ places: ["Gostenhof", "St. Johannis", "Altstadt", "Südstadt"] }))).toBe(
       "3 Angebote · Gostenhof, St. Johannis +2",
     );
-    expect(providerLine(row({ places: [] }), undefined)).toBe("3 Angebote");
-  });
-
-  it("hängt die Wegzeit bzw. Entfernung in Kurzform an, je ReachMode", () => {
-    expect(providerLine(row({ nearest: minutes(24) }), { kind: "oepnv" })).toBe("3 Angebote · Gostenhof · 25 Min.");
-    expect(providerLine(row({ nearest: meters(1427) }), { kind: "luftlinie", reason: "fehler" })).toBe(
-      "3 Angebote · Gostenhof · 1,4 km",
-    );
-  });
-
-  it("ohne Wert, ohne Startpunkt oder beim Laden entfällt die Wegzeit (kein Platzhalter)", () => {
-    expect(providerLine(row(), { kind: "oepnv" })).toBe("3 Angebote · Gostenhof");
-    expect(providerLine(row({ nearest: minutes(24) }), undefined)).toBe("3 Angebote · Gostenhof");
-    expect(providerLine(row({ nearest: minutes(24) }), { kind: "laedt" })).toBe("3 Angebote · Gostenhof");
+    expect(providerLine(row({ places: [] }))).toBe("3 Angebote");
   });
 });
 

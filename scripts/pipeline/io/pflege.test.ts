@@ -820,7 +820,7 @@ describe("G3 und zweite Fassung im selben Lauf (Plan 0049, E3)", () => {
     }),
   );
 
-  it("Trockenlauf: keine Grenze, jeder Kandidat jedes Anbieters wird geprüft (Plan 0096, E3)", async () => {
+  it("Trockenlauf: keine Grenze, jeder Kandidat jedes Anbieters wird geprüft (Plan 0097, E3)", async () => {
     const { run, seen } = await pflege({
       pages: sitePages,
       catalog: [...catalog, ...clones],

@@ -3,7 +3,7 @@
  * - highlight=all ist Pflicht, sonst kommen nur hervorgehobene Termine.
  * - q= verknüpft per ODER und durchsucht Beschreibungen → stichwortweise abfragen.
  * - region 507 enthält Röthenbach/Schwaig/Heroldsberg → auf Nürnberg filtern. Im Feld Stadt steht manchmal der
- *   Ortsteil („Boxdorf“); dann entscheidet die Postleitzahl (Plan 0096, E8).
+ *   Ortsteil („Boxdorf“); dann entscheidet die Postleitzahl (Plan 0097, E8).
  * - MODE „jeweils“ = ein Eintrag für eine wöchentliche Reihe (START…UNTIL, gleicher Wochentag).
  *   Der iCal-Feed kodiert diese Reihen fälschlich als FREQ=DAILY – daher die JSON-API.
  */
@@ -60,7 +60,7 @@ type Veranstaltung = z.infer<typeof Veranstaltung>;
 
 /**
  * Im Feld Stadt steht manchmal der Ortsteil („Boxdorf“) oder „90482 Nürnberg“. Nennt der Eintrag eine Postleitzahl,
- * entscheidet sie, denn „Schwaig bei Nürnberg“ liegt nicht in unserem Gebiet (Plan 0096, E8).
+ * entscheidet sie, denn „Schwaig bei Nürnberg“ liegt nicht in unserem Gebiet (Plan 0097, E8).
  */
 const inNuremberg = (city: string, code: string): boolean =>
   /^nü/i.test(city) || (/^\d{5}$/.test(code) ? isOurCode(code) : /(?<!\p{L})nü/iu.test(city));

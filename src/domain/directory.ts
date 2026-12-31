@@ -172,7 +172,7 @@ export function providerOffers(offers: readonly SiteOffer[], providerId: string,
 }
 
 /**
- * Laufende Kurse eines Anbieters (Plan 0096, E1): schon begonnen und mit Anmeldung, mit noch einem Termin. Sie stehen
+ * Laufende Kurse eines Anbieters (Plan 0097, E1): schon begonnen und mit Anmeldung, mit noch einem Termin. Sie stehen
  * nur im Sheet, für sich. Ein Kurs, den die Website nicht mehr nennt (`unlistedSince`), entfällt, wenn ein gelistetes
  * Angebot des Anbieters mit derselben Kategorie am selben Ort denselben nächsten Beginn hat: Dann ist es dieselbe Gruppe
  * unter neuer ID (ADR 0046). Ohne die Kategorie fiele eine andere Gruppe weg, die im selben Haus zur selben Zeit läuft.
@@ -189,6 +189,13 @@ export function hasOffersOutside(own: readonly SiteOffer[], visible: readonly Si
   const shown = new Set(visible.map((o) => o.id));
   return own.some((o) => !shown.has(o.id));
 }
+
+/**
+ * Angebot an der Adresse eines Katalog-Orts (Plan 0096, E14): Der Ort im Sheet trägt keine Lage, die Wegzeit dorthin
+ * kennt nur ein Angebot. `undefined`, wenn dort gerade keins stattfindet.
+ */
+export const offerAt = (own: readonly SiteOffer[], address: string): SiteOffer | undefined =>
+  own.find((o) => o.venue.address === address);
 
 /** Katalog-Eintrag oder Rückfall aus allen Angeboten des Anbieters; `undefined`, wenn es die ID nirgends gibt (E3) */
 export function findProvider(

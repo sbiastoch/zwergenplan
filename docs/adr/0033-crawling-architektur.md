@@ -289,7 +289,7 @@ Baut eine Website ihren Inhalt erst im Browser auf, liefert der einfache Abruf n
 - **Punkt 3:** Das alte Rohformat je Anbieter (V1) und die Umstellung (`--umstellen`, Ergebnis `umstellung-ausstehend`, Befund `umstellung`) sind entfernt. Alle Rohdateien führen ihren Zustand je Einheit.
 - **Punkt 7:** Die Grenzen des Nachtlaufs stehen auf dem Doppelten des größten gemessenen Laufs: 500 Aufrufe, 3,2 Mio. Tokens (Opus-Gegenwert), 130 Minuten Zeitbudget, 170 Minuten für den Job. Drei Anbieter laufen weiter gleichzeitig. Das ist ein Tempo und keine Bremse.
 
-## Nachtrag 14 (2026-12-30, Plan 0096): die Pflege prüft alles
+## Nachtrag 14 (2026-12-30, Plan 0097): die Pflege prüft alles
 
 - **Punkt 4 und Nachtrag 2, „höchstens 5 Ertragsbeweise je Anbieter und Lauf“, entfällt.** Jede Seite mit Terminsignal wird geprüft. Die Grenze ließ am 30.12. 14 Seiten ungeprüft, darunter eine mit einem Treff für unter 3 Jahren. Dass sie „in der nächsten Woche nachrückt“, stimmte nicht mehr, seit der Trockenlauf keinen Zustand schreibt (Nachtrag 6).
 - **G3** (3 Seiten je Anbieter, 20 je Lauf) gilt nur, wenn der Lauf Seiten selbst anhängt, also nur live.

@@ -108,7 +108,7 @@ describe("evangelische-termine (Snapshot „krabbel“)", () => {
     expect(ohneEnde).toBeDefined();
   });
 
-  it("behält Ortsteile und „90482 Nürnberg“ im Feld Stadt; sonst entscheidet die Postleitzahl (Plan 0096, E8)", () => {
+  it("behält Ortsteile und „90482 Nürnberg“ im Feld Stadt; sonst entscheidet die Postleitzahl (Plan 0097, E8)", () => {
     const first = entries.find((e) => e.MODE !== "jeweils");
     if (!first) throw new Error("Snapshot leer");
     const at = (ID: string, _place_CITY: string, _place_ZIP: string) => ({
