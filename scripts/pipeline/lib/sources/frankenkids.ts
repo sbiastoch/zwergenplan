@@ -55,7 +55,7 @@ export function normalizeFrankenkids(events: readonly Event[]): Candidate[] {
       source: "frankenkids",
       sourceId: String(e.id),
       title,
-      description: description.slice(0, 600),
+      description,
       ...opt("organizer", plainText(e.organizer?.[0]?.organizer)),
       ...opt("location", plainText(venue?.venue)),
       ...opt("address", street ? `${street}, ${venue?.zip ?? ""} ${venue?.city ?? ""}`.trim() : undefined),

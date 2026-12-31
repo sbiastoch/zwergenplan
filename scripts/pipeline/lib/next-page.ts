@@ -106,14 +106,14 @@ export function hasPager({ html, number }: Pick<ListPage, "html" | "number">): b
     });
 }
 
-const linesOf = (text: string) =>
+export const linesOf = (text: string): string[] =>
   text
     .split("\n")
     .map((l) => l.trim())
     .filter((l) => l !== "" && !l.startsWith("## "));
 
 /** Höchstens so viele Zeilen unter seinem Namen stehen Tag und Uhrzeit eines Kurses */
-const ENTRY = 5;
+export const ENTRY = 5;
 
 /**
  * Eine Seite ohne den Anfang und das Ende, die sie Zeile für Zeile mit einer der anderen teilt; es gilt, was mehr ist.
@@ -139,7 +139,8 @@ export function ownPart(page: readonly string[], others: ReadonlyArray<readonly 
  */
 const RECENT_DAYS = 95;
 
-function daysIn(lines: readonly string[], today: string): string[] {
+/** Tage der Zeilen, aufsteigend; einer ohne Jahr ist der letzte, wenn er kurz zurückliegt, sonst der nächste */
+export function daysIn(lines: readonly string[], today: string): string[] {
   const year = Number(today.slice(0, 4));
   const inLine = (line: string): string[] => {
     const stated = [...statedDays(line)];
@@ -158,11 +159,14 @@ function daysIn(lines: readonly string[], today: string): string[] {
   return lines.flatMap(inLine).sort();
 }
 
+export type EndSign = "leer" | "archiv" | "zu spät" | "nichts Neues";
+
 /**
  * Was eine Folgeseite über das Ende der Liste sagt. `leer`: Sie nennt weder eine Uhrzeit noch einen Tag ab heute.
  * `archiv`: Die Liste läuft rückwärts, und hier ist alles vorbei; erst zwei solche Seiten hintereinander beenden sie,
  * denn bei wenigen Kursen je Seite sieht eine auch zufällig so aus. Dass eine Seite nur Begonnenes nennt, genügt nicht:
- * Aufsteigend oder nach Titel sortiert steht Künftiges weiter hinten.
+ * Aufsteigend oder nach Titel sortiert steht Künftiges weiter hinten. `zu spät` (`calendarReader`) und „nichts Neues“
+ * stellt `followList` fest.
  */
 export function endsList(o: {
   /** Texte der Seiten */
@@ -170,7 +174,7 @@ export function endsList(o: {
   previous: string;
   page: string;
   today: string;
-}): "leer" | "archiv" | undefined {
+}): EndSign | undefined {
   const [first, previous, page] = [linesOf(o.first), linesOf(o.previous), linesOf(o.page)];
   const own = ownPart(page, [previous, first]);
   const last = daysIn(own, o.today).at(-1);

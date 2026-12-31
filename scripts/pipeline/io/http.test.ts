@@ -91,12 +91,26 @@ describe("fetchPage: Weiterleitungen je Sprung", () => {
     expect([...f.log, ...f.robots]).toEqual([]);
   });
 
-  it("mehr als 5 Sprünge: Fehler", async () => {
-    const routes: Record<string, () => Response> = {};
-    for (let i = 0; i < 7; i++) routes[`https://a.example.net/${i}`] = redirect(302, `/${i + 1}`);
-    const f = fakeFetch(routes);
-    await expect(fetchPage("https://a.example.net/0", { fetchImpl: f.impl })).rejects.toThrow(/mehr als 5/);
-    expect(f.log).toHaveLength(6);
+  it("acht Sprünge gehen, mehr als 20 nicht (wie im Browser)", async () => {
+    const chain = (count: number) => {
+      const routes: Record<string, () => Response> = { [`https://a.example.net/${count}`]: ok("Kurse") };
+      for (let i = 0; i < count; i++) routes[`https://a.example.net/${i}`] = redirect(302, `/${i + 1}`);
+      return fakeFetch(routes);
+    };
+    const eight = await fetchPage("https://a.example.net/0", { fetchImpl: chain(8).impl });
+    expect([eight.body, eight.finalUrl]).toEqual(["Kurse", "https://a.example.net/8"]);
+    const f = chain(30);
+    await expect(fetchPage("https://a.example.net/0", { fetchImpl: f.impl })).rejects.toThrow(/mehr als 20/);
+    expect(f.log).toHaveLength(21);
+  });
+
+  it("Weiterleitungen im Kreis enden, sobald sich eine Anfrage wiederholt", async () => {
+    const f = fakeFetch({
+      "https://a.example.net/a": redirect(302, "/b"),
+      "https://a.example.net/b": redirect(302, "/a#unten"),
+    });
+    await expect(fetchPage("https://a.example.net/a", { fetchImpl: f.impl })).rejects.toThrow(/im Kreis/);
+    expect(f.log).toHaveLength(2);
   });
 
   it("POST: 307 behält Methode und Body, 303 macht ein GET daraus", async () => {
@@ -376,11 +390,11 @@ describe("User-Agent und robots.txt (Plan 0048, E8)", () => {
     });
   });
 
-  it("robots.txt mit mehr als 5 Weiterleitungen gilt als nicht vorhanden: alles erlaubt (RFC 9309, 2.3.1.2)", async () => {
+  it("robots.txt mit mehr als 20 Weiterleitungen gilt als nicht vorhanden: alles erlaubt (RFC 9309, 2.3.1.2)", async () => {
     resetHttp();
     const routes: Record<string, () => Response> = { "https://a.example.net/kurse": ok("Kurse") };
     routes["https://a.example.net/robots.txt"] = redirect(302, "/r0");
-    for (let i = 0; i < 7; i++) routes[`https://a.example.net/r${i}`] = redirect(302, `/r${i + 1}`);
+    for (let i = 0; i < 25; i++) routes[`https://a.example.net/r${i}`] = redirect(302, `/r${i + 1}`);
     const f = fakeFetch(routes);
     await expect(fetchPage("https://a.example.net/kurse", { fetchImpl: f.impl })).resolves.toMatchObject({
       body: "Kurse",

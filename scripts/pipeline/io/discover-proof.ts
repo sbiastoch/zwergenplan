@@ -78,7 +78,7 @@ export type Proof =
 
 /**
  * Abruffehler einer Einheit technisch? 404/410 (`dauerhaft`) und robots.txt (`gesperrt`) sagen etwas über die Seite,
- * alles andere (Netz, 5xx, Bot-Schutz, „Eingabe zu groß“, ohne Klasse) ist technisch (Plan 0050, S3-Korrekturen, K1).
+ * alles andere (Netz, 5xx, Bot-Schutz, ohne Klasse) ist technisch (Plan 0050, S3-Korrekturen, K1).
  * Ohne Klasse entscheidet der Grund (`GONE`).
  */
 const technicalFetch = (unit: Pick<FetchedUnit, "klasse" | "reason">): boolean =>

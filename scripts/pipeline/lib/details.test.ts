@@ -9,14 +9,15 @@ import {
   detailsAt,
   loadDetails,
   placeDetails,
+  shownIn,
   vacantRows,
   withDetailSize,
   withDetails,
   withoutGone,
 } from "./details.ts";
-import type { FetchedProvider, PageOutcome } from "./fetch.ts";
-import type { OfferState } from "./passages.ts";
-import type { SplitRow } from "./split.ts";
+import { type FetchedProvider, MAX_INPUT_CHARS, type PageOutcome, statusReason } from "./fetch.ts";
+import { linesOf, type OfferState } from "./passages.ts";
+import { PART_MAX_CHARS, type SplitRow, splitRows } from "./split.ts";
 import { firstReading, rawEvent, TEST_PAGE } from "./test-events.ts";
 
 const HOME = "https://example.org/";
@@ -110,18 +111,23 @@ describe("loadDetails (Plan 0070, E2)", () => {
     expect(r).toMatchObject({ missing: [], notes: [] });
   });
 
-  it("hängt der Anbieter eine Minute, holt sie keine weitere, und die übrigen fehlen nur heute", async () => {
+  it("laufen zwei hintereinander in die Zeitüberschreitung, holt sie keine weitere, und die übrigen fehlen nur heute", async () => {
     const urls = [0, 1, 2, 3, 4, 5].map((i) => `https://example.org/kurs?id=${i}`);
-    const failing = (ms: number, ...n: number[]) =>
-      load(urls, (u) => (n.some((i) => u === urls[i]) ? { ...down(u, "voruebergehend"), ms } : page(u)));
-    const r = await failing(30_000, 1, 2);
+    const failing = (reason: string, ...n: number[]) =>
+      load(urls, (u) => (n.some((i) => u === urls[i]) ? { ...down(u, "voruebergehend"), reason } : page(u)));
+    const r = await failing("Zeitüberschreitung", 1, 2);
     expect(r.fetched).toEqual(urls.slice(0, 3));
     expect(r.missing).toEqual(urls.slice(1));
     expect(r.notes.at(-1)).toBe(`Detailseite ${urls[5]} fehlt (nicht geholt, die Seiten davor antworteten nicht)`);
     // Eine Seite dazwischen heißt: Er hängt nicht
-    expect((await failing(30_000, 0, 2, 4)).fetched).toEqual(urls);
+    expect((await failing("Zeitüberschreitung", 0, 2, 4)).fetched).toEqual(urls);
+    // Weist eine Firewall schon die Verbindung ab, steht nur deren Code im Grund
+    expect((await failing("fetch failed (UND_ERR_CONNECT_TIMEOUT)", 0, 1)).fetched).toHaveLength(2);
+    expect((await failing("fetch failed (ETIMEDOUT)", 0, 1)).fetched).toHaveLength(2);
+    // Ein überlasteter Server antwortet, nur spät
+    expect((await failing(statusReason(503, 15_000), 0, 1)).fetched).toHaveLength(2);
     // Schnelle Absagen halten nichts auf, sonst fehlten jede Nacht dieselben hinteren Kurse
-    expect((await failing(200, 0, 1, 2, 3)).fetched).toEqual(urls);
+    expect((await failing(statusReason(500, 900), 0, 1, 2, 3)).fetched).toEqual(urls);
   });
 
   it("muss der Lauf enden, holt sie keine weitere und liefert nichts Halbes", async () => {
@@ -200,9 +206,30 @@ describe("Detailseiten je Aufruf (Plan 0087, E2)", () => {
       ...(i === 1 ? { isSummary: true } : {}),
     }));
     const extras = (...details: string[]) =>
-      withDetailSize(rows, placeDetails(details.join("\n\n"), list())).map((r) => r.extra ?? 0);
+      withDetailSize(rows, placeDetails(details.join("\n\n"), list()), PART_MAX_CHARS).map((r) => r.extra ?? 0);
     expect(extras(FIRST, SECOND)).toEqual([0, 0, 0, 1_600, 0, 0, 1_600, 0]);
     expect(extras(section(3, TWO, "Rückbildung")).map(Math.round)).toEqual([0, 0, 267, 267, 267, 267, 267, 267]);
+  });
+
+  it("eine riesige Detailseite reißt die übrigen Kurse nicht auseinander", async () => {
+    const names = Array.from({ length: 12 }, (_, i) => `Kurs ${"abcdefghijkl"[i]}`);
+    const rows = names.flatMap((name, i) =>
+      [name, "Montag", "10:00 Uhr", "Raum 1", "Tickets"].map((text, k) => ({
+        n: i * 5 + k + 1,
+        text,
+        shown: text,
+      })),
+    );
+    const lines = linesOf(rows.map((r) => r.text).join("\n"));
+    const detail = (name: string, i: number) =>
+      `## Seite ${i + 2}: ${TEST_PAGE}?kurs=${i} (html)\n${name}\n${"Bitte eine Decke mitbringen.\n".repeat(name === "Kurs f" ? 10_000 : 800)}`;
+    const placed = placeDetails(names.map(detail).join("\n\n"), { lines, events: [], asked: new Set() });
+    const { parts, notes } = splitRows(withDetailSize(rows, placed, 25_000), 25_000, { pageUrls: [], candidates: 0 });
+    expect(notes).toEqual([]);
+    for (const part of parts) expect(part.length % 5).toBe(0);
+    // und jeder Teil passt mit seinen Detailseiten in eine Frage
+    const lengths = parts.map((part) => detailsAt(placed, shownIn(part)).length);
+    expect(Math.max(...lengths)).toBeLessThan(MAX_INPUT_CHARS);
   });
 });
 

@@ -796,10 +796,7 @@ async function prove(
   outcomes.set(entry.programme.length - 1, outcome);
   const input = proofInput(entry, unitId, outcomes);
   const unit = input.units[0];
-  if (input.status === "fehler")
-    return /Eingabe zu groß/.test(input.reason ?? "")
-      ? done("abgeschnitten", `${input.reason}; partChars prüfen`, { hinweise })
-      : done("fehler", input.reason ?? "Eingabe fehlt", { hinweise });
+  if (input.status === "fehler") return done("fehler", input.reason ?? "Eingabe fehlt", { hinweise });
   // eine geteilte Eingabe extrahiert der Nachtlauf in Teilen; der Beweis auch (S1-Messung: große Programmseiten)
   if (
     unit &&

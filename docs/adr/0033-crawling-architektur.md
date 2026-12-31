@@ -201,7 +201,7 @@ Der Nutzer hat am 2026-12-12 nach der Empfehlung des Plans entschieden (N3 a).
 - Nicht mit zählen die Startseiten aus dem Katalog: `url` des Eintrags, die Wurzel ihrer Website und die abrufbaren Programmseiten, auch die mit `use: info`. Das gilt samt ihren Weiterleitungen und ihrem Browser-Abruf. Ihre Zahl begrenzt der Katalogeintrag. Die Seiten mit `termine` und `verfuegbarkeit` ruft der Nachtlauf ohnehin täglich ab; neu sind nur `url`, Wurzel und `info`-Seiten.
 - Alles Übrige zählt wie bisher, auch Kontaktseiten, Plattform-Sprünge, PDF, Browser und Weiterleitungen.
 - Ausgenommen sind Seiten, die robots.txt sperrt oder für diesen Lauf aufhält (HTTP 429, toter Host; ADR 0060); sie zählen nicht (Punkt 1). Das gilt auch für das Entdecken (Plan 0049, Nachtrag 4, A).
-- Der Abruf, der das Budget erreicht, darf es um seine Weiterleitungen überziehen (höchstens 5, `MAX_REDIRECTS`), denn sie lassen sich nicht vorab ablehnen (Plan 0049, Nachtrag 4).
+- Der Abruf, der das Budget erreicht, darf es um seine Weiterleitungen überziehen (`MAX_REDIRECTS`, seit Plan 0102 höchstens 20), denn sie lassen sich nicht vorab ablehnen (Plan 0049, Nachtrag 4).
 - Ein zweiter Versuch des Ertragsbeweises (Plan 0049, Nachtrag 3, Schritt E) ist Teil desselben Beweises und zählt nicht als weiterer der 5.
 
 **Für das Entdecken** (Modus `alle`, Punkt 6, Plan 0050, E4.1) bleibt es bei 20 Seiten samt Fund-URL und Startseite. Die Grenze ist ein Parameter je Modus. Zeigt Plan 0050, S3 dort dasselbe Budgetproblem, ändert ein weiterer Nachtrag sie.

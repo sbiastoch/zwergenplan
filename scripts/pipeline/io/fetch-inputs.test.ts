@@ -344,6 +344,23 @@ describe("Detailseiten (Plan 0070, E1 und E2)", () => {
     expect(page).toMatchObject({ ok: false, klasse: "voruebergehend" });
     expect(m.now()).toBe(42_000);
   });
+
+  it("antwortet der Server erst spät mit 503, nennt der Grund es; der Abstand je Host zählt nicht (Plan 0102, E8)", async () => {
+    const reasonAfter = async (ms: number, robots: string) => {
+      const m = manualClock();
+      resetHttp(m.clock);
+      vi.stubGlobal("fetch", async (url: unknown) => {
+        if (String(url).endsWith("/robots.txt")) return new Response(robots);
+        await m.clock.sleep(ms);
+        return new Response("überlastet", { status: 503 });
+      });
+      return drive(m, fetchDetail(`${DETAIL}7`));
+    };
+    const reason = "HTTP 503 nach langem Warten";
+    expect(await reasonAfter(15_000, "")).toMatchObject({ ok: false, klasse: "voruebergehend", reason });
+    const slow = "User-agent: *\nCrawl-delay: 30";
+    expect(await reasonAfter(500, slow)).toMatchObject({ ok: false, reason: "HTTP 503" });
+  });
 });
 
 describe("Seite ohne Text (Hebamio seit Oktober 2026)", () => {
@@ -492,7 +509,7 @@ describe("Folgeseiten einer Liste (Plan 0073, E2)", () => {
     expect(kept).toEqual([A, B, `${A}?page=2`, `${A}?page=3`]);
   });
 
-  it("das Entdecken liest höchstens drei Seiten, die Grenze ist gewollt", async () => {
+  it("`pagesPerList` hält das Blättern an, ohne dass die Einheit als gestört gilt (Rückweg, ADR 0050)", async () => {
     const { unit, asked } = await run(pages, { pagesPerList: 2 });
     expect([unit?.ended, asked.includes(`${A}?page=3`)]).toEqual([{ pages: 2, end: "ende" }, false]);
   });

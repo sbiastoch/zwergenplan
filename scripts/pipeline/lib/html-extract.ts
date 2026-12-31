@@ -241,6 +241,8 @@ export interface FetchedPage {
   finalUrl: string;
   contentType: string;
   body: string;
+  /** So lange ließ der Server auf sich warten (nur `io/http.ts`) */
+  answerMs?: number;
 }
 
 /** Textausgabe von `pipeline fetch-page` (Format wie fetch_page.py, das die Agenten kennen). */

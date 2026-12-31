@@ -106,17 +106,21 @@ Kursseiten, die der Nachtlauf über `detail` gelesen hat (die Adressen in `read.
 
 **E6 – Listen bis zum Ende.** Seiten- und Zeichengrenze samt Reserve für Beilagen entfallen. Es enden wie bisher: keine nächste Seite, schon gelesen, zwei Seiten hintereinander leer oder vergangen. Neu, jeweils bei zwei Seiten hintereinander:
 
-- jeder Tag der Seite liegt hinter dem Horizont des Nachtlaufs (Kalender, die unendlich vorausblättern);
-- jede Zeile der Seite, mit Zahlen, stand schon auf einer früheren (Kalender ohne Jahr oder nur mit Wochentagen wiederholen sich spätestens nach einem Jahr).
+- jeder Tag der Seite liegt hinter dem Horizont des Nachtlaufs, die Seite ist gegenüber der vorigen weitergerückt, und alles auf ihr stand, von den Tagen abgesehen, schon auf einer früheren (Kalender, die unendlich vorausblättern; `lib/calendar-end.ts`). Nennt der Kalender kein Jahr, springen seine Tage nach zwölf Monaten scheinbar zurück, und der Lauf zählt Blatt für Blatt weiter. Genauso sieht aber eine Liste aus, deren nächster Abschnitt („Miniclub 2“) wieder im Januar beginnt. Deshalb muss dann alles schon ein Jahr früher dagestanden haben, und der Bestand bleibt geschützt wie bei jedem unklaren Ende;
+- alles auf der Seite stand schon auf einer früheren, in Gruppen von fünf Zeilen verglichen und mit Zahlen (Kalender nur mit Wochentagen).
 
-Als letzte Sicherung gilt die Frist aus E4: Die Liste endet dann `gestoert`, und ihr Bestand bleibt. `pagesPerList` bleibt als Schalter (Rückweg in ADR 0050) und fürs Entdecken bis Stufe 3.
+Beides beendet nur das Blättern. Was gelesen ist, geht an das Modell; eine einzelne solche Seite am Schluss ist ein gewöhnliches Ende. Die Seitenzahl eines Kalenders ohne Ende schwankt von Nacht zu Nacht und wird nicht verglichen (`isOpenEnded`).
 
-**E7 – Zu groß heißt teilen.** `assembleProvider` prüft keine Länge mehr. Wird eine Frage samt Kursseiten größer als das Fenster des Modells, teilt `runReading` die Seite in halb so große Teile, so lange, bis es passt. Passt ein einzelner Eintrag nicht, scheitert die Seite wie heute mit Grund.
+Leere Blätter beenden einen Kalender erst nach einem halben Jahr ohne Termin, sonst fehlte nach den Ferien der Rest. Wie viele Blätter das sind, ergibt der Abstand der bisherigen.
+
+Als letzte Sicherung gilt die Frist aus E4: Die Liste endet dann `gestoert`, und ihr Bestand bleibt. `pagesPerList` bleibt als Schalter (Rückweg in ADR 0050). Bis Stufe 3 nutzt ihn das Entdecken.
+
+**E7 – Zu groß heißt teilen.** `assembleProvider` prüft keine Länge mehr. Eine sehr lange Kursseite zählt beim Aufteilen mehr, bemessen an der Hälfte des Fensters (`withDetailSize`): So passen die Kursseiten eines Teils hinein, und die Einträge der Liste bleiben ganz. Das gilt auch für den Richter des ID-Gates. Passt ein einzelner Eintrag nicht oder sind die Kursseiten ohne Stelle auf der Liste zusammen zu groß, scheitert die Seite mit Grund.
 
 **E8 – Kleinere Stellen.**
 
 - Beschreibungen aus Sammelkalendern und iCal gehen ungekürzt an das Modell. Die betroffenen Termine liest die erste Nacht einmal neu.
-- Kursseiten: Erst wenn zwei verschiedene hintereinander in die Zeitüberschreitung laufen, gilt der Anbieter für diese Nacht als hängend. Schnelle Absagen zählen nicht.
+- Kursseiten: Erst wenn zwei verschiedene hintereinander in die Zeitüberschreitung laufen, auch schon beim Verbindungsaufbau, oder erst nach 10 s mit einem Serverfehler antworten, gilt der Anbieter für diese Nacht als hängend. Schnelle Absagen zählen nicht.
 - Weiterleitungen: 20 wie im Browser (Fetch-Standard). Kommt dieselbe Adresse mit derselben Methode und denselben Cookies wieder, ist es eine Schleife; da der Abruf keine Cookies hält, endet er dann sofort.
 - Der Geocoder endet am Zeitbudget.
 
@@ -124,7 +128,18 @@ E6 bis E8 ändern den Eingabetext und die Teilung: `INPUT_EPOCH` steigt auf 7, u
 
 ## Stufe 3 – Das Entdecken
 
-Alle Grenzen des Entdeckens aus der Tabelle entfallen; der Bewerter bekommt die Seiten mit Terminsignal zuerst, ungekürzt, bis das Fenster des Modells voll ist, und die Links in der Reihenfolge ihres Scores. Meldet der Navigator mehr Angebote, als er liefert, fragt er noch einmal mit der gemeldeten Zahl. Das ändert, was das Modell sieht, und braucht deshalb vor `live` den Entdecken-Eval (Skill, Abschnitt 4). Das Entdecken läuft nur von Hand. Es findet neue Anbieter, keine Kurse bekannter; deshalb kommt es zuletzt.
+Alle Grenzen des Entdeckens aus der Tabelle entfallen. Was bleibt, ist die Zeit und das Fenster des Modells; beide werden verteilt, statt hinten abzuschneiden:
+
+- **Zeit:** Zwölf Websites werden zugleich erkundet, das Bewerten und Beweisen läuft mit vier Plätzen daneben. Jede Region bekommt gleich viel Zeit, was eine übrig lässt, kommt den nächsten zugute. Die Hälfte der Restzeit einer Region gehört den Erkundungen, geteilt durch die Runden, die noch warten. Wird die Schlange kürzer, wächst der Anteil jeder laufenden.
+- **Platz in der Nachricht** (`pageRoom`): Seiten mit Terminen für Kleine zuerst, dann solche, die Termine, Kleine oder im Link Kurse nennen, dann der Rest (Archiv, Berichte). Jede bekommt höchstens die Hälfte dessen, was noch frei ist, Gekürztes trägt einen Hinweis. Was nicht mehr hineinpasst, steht als Link da, mit dem, was es verspricht; Seiten mit Terminen, Kleinen oder Kursen stehen vor allen anderen Links. Dieselbe Rechnung beendet die Erkundung: Passt höchstens noch ein kurzer Ausschnitt, hülfe Weiterlesen nicht.
+- **Unvollständig gelesen heißt nicht verworfen:** Endete die Erkundung an der Zeit, an der vollen Nachricht oder an einem Server, der sich wehrt, wird aus „verwerfen“ und „kein Ertrag“ ein Klärfall des Laufs. Er merkt sich wie die Pflege, was offen und was gelesen ist (`erkundung`), und der nächste Lauf liest dort weiter, bis alles gelesen ist; erst dann ruht der Kandidat. Kam schon die Fund-Seite nicht, weil der Host sich wehrt, ist es ein Klärfall des Laufs mit diesem Grund. Der Bericht nennt je Kandidat, wie viele Adressen offen blieben und warum.
+- **Endet die Zeit mitten im Beweis,** zählt der Beweis nicht; der Kandidat ist ein Klärfall des Laufs.
+- **Scheitert das Modell an der Nachricht,** ist die zweite mit dem stärkeren Modell halb so groß. Was es dann verwirft, bleibt ein Klärfall.
+- **Hosts, die sich wehren,** bekommen im ganzen Lauf keine Anfrage mehr, wie in der Pflege (E3). Läuft nur die Zeit eines Kandidaten ab, gilt das für ihn allein.
+- **Navigator:** Meldet er mehr Angebote, als er liefert, fragt der Lauf noch einmal mit der gemeldeten Zahl. Nennt er keine Gesamtzahl, sagt es der Bericht.
+- Issue und Job-Summary enden vor GitHubs Grenzen (`lib/github-text.ts`).
+
+Das ändert, was das Modell sieht, und braucht deshalb vor `live` den Entdecken-Eval (Skill, Abschnitt 4). Dabei wird die Tokenzahl der größten Nachricht gemessen und hier festgehalten. Das Entdecken läuft nur von Hand. Es findet neue Anbieter, keine Kurse bekannter; deshalb kommt es zuletzt.
 
 ## ADRs
 
@@ -154,7 +169,7 @@ Je Stufe ein Commit oder mehrere, jeder mit grünem `pnpm verify`; je Stufe `/ar
 - Erkundung endet bei drei Vierteln, zwei Seiten sind bewiesen: beide angehängt, der Rest `offen`. Zwei Anbieter auf derselben Website: der zweite sieht die Seite des ersten. HTTP 429 und fünf Fehler hintereinander halten den Host an, der Rest bleibt offen, das Gescheiterte hinten; ein einzelner Fehler nicht, viele kaputte Links bei sonst antwortender Website auch nicht.
 - `Crawl-delay` 60 s wird abgewartet, ein Tag scheitert sofort `voruebergehend`, ohne zu warten, und die robots.txt gilt danach nicht als unlesbar. Nach der Frist holt auch ein Host ohne Abstand nichts mehr. Schöpft ein Host die Frist aus, werden die Listen der übrigen trotzdem ganz gelesen.
 - Anbieter mit neuer `auto`-Seite liest der Nachtlauf zuletzt.
-- Stufe 2: Eine Liste mit 60 Seiten wird ganz gelesen, auch wenn erst Seite 50 einen neuen Kurs nennt. Kalender hinter dem Horizont, ohne Jahr und nur mit Wochentagen enden. Eingabe über 350.000 Zeichen wird gelesen. Eine hängende Kursseite kostet nur sich selbst. 20 Weiterleitungen gehen, POST → 303 → GET auf dieselbe Adresse geht, eine Schleife endet sofort.
+- Stufe 2: Eine Liste mit 60 Seiten wird ganz gelesen, auch wenn erst Seite 50 einen neuen Kurs nennt. Kalender hinter dem Horizont, ohne Jahr und nur mit Wochentagen enden, Listen ohne Jahr mit mehreren Abschnitten nicht. Eingabe über 350.000 Zeichen wird gelesen. Eine hängende Kursseite kostet nur sich selbst. 20 Weiterleitungen gehen, POST → 303 → GET auf dieselbe Adresse geht, eine Schleife endet sofort.
 
 ## Risiken
 
@@ -196,14 +211,14 @@ Je Stufe ein Commit oder mehrere, jeder mit grünem `pnpm verify`; je Stufe `/ar
 | sternenhaus-kuf | 729 | 14 | 73 Min. |
 | kinderschutzbund-duesseldorf | 898 | 303 | 39 Min. |
 | baeder-potsdam | 1.066 | 26 | 41 Min. |
-| post-sv-nuernberg | 303 | 16 | läuft nach 73 Min., 1.231 offen |
-| dsc-oldenburg-e-v | 955 | 1 | läuft nach 73 Min., 130 offen |
-| vhs-fuerth | 1.136 | 9 | läuft nach 73 Min., 392 offen |
-| stadtteiltreff-kreyenbrueck-gemeinwesenarbeit | 2.826 | 35 | läuft nach 73 Min., 1.453 offen |
-| asg-bildungsforum | 4.630 | 808 | läuft nach 73 Min., 2.154 offen |
-| efa-duesseldorf | 5.350 | 572 | läuft nach 73 Min., 472 offen |
+| post-sv-nuernberg | 512 | 26 | nach 117 Min. noch 1.454 offen |
+| dsc-oldenburg-e-v | 1.209 | 3 | nach 117 Min. noch 12 offen |
+| vhs-fuerth | 1.585 | 10 | nach 117 Min. noch 327 offen |
+| stadtteiltreff-kreyenbrueck-gemeinwesenarbeit | 3.744 | 66 | nach 117 Min. noch 840 offen |
+| asg-bildungsforum | 5.953 | 857 | nach 117 Min. noch 4.608 offen |
+| efa-duesseldorf | 6.478 | 790 | nach 117 Min. noch 680 offen |
 
-Fertig heißt, die Suche endete von selbst. „läuft“ sind Websites einer ganzen Stadt, eines Großvereins oder einer Volkshochschule; dafür gibt es E3.
+Mit Dauer heißt, die Suche endete von selbst. „Offen“ sind Websites einer ganzen Stadt, eines Großvereins oder einer Volkshochschule; dafür gibt es E3.
 
 ## Review (2026-12-31) – Verdict: Freigabe mit Änderungen, eingearbeitet
 
@@ -233,3 +248,19 @@ Drei Blocker, elf Major, sieben Minor. Übernommen:
 - **Schnitt** in drei Stufen.
 
 Abgelehnt: **M5** (Budget schrittweise verwerfen) – nicht jetzt, das Budget ist halb leer; Idee notiert. **M8, zweiter Teil** (Kursseiten ohne Stelle auf Teile verteilen) – die größte Einheit aller Netze hat 125.000 von 350.000 Zeichen; tritt es ein, nennt der Bericht den Grund.
+
+## Architektur-Review (2026-12-31)
+
+**Stufe 2:** ein Blocker, vier Major, fünf Minor. Übernommen:
+
+- **B1** (eine echte letzte Seite wurde verworfen): Zeichen für das Ende verwerfen keinen gelesenen Text mehr, Zahlen zählen beim Vergleich (E6).
+- **M1, M2** (Kalender ohne Jahr, fernes Gültigkeitsdatum): E6, Tests mit echten Kalenderdaten.
+- **M3** (hängender Anbieter beim Verbindungsaufbau): `hasTimedOut` kennt auch die Codes der Verbindung (E8).
+- **M4** und der Richter (Minor 1): Kursseiten zählen nach ihrer Länge, statt alle Teile zu halbieren (E7).
+- **Minor 2 und 4:** `isOpenEnded`, Doku. **Minor 3** (Reihen in iCal-Feeds, deren Beschreibungen sich erst hinten unterscheiden): Der Schattenlauf zählt die Reihen vorher und nachher.
+
+Zweite Runde: ein Blocker, zwei Major, vier Minor. Übernommen:
+
+- **B1** (eine Liste ohne Jahr, nach Gruppen sortiert, endete still in der zweiten Gruppe) und **M1** (Kalender ohne Jahr je nach heutigem Tag nicht erkannt): neue Regel in `lib/calendar-end.ts` (E6), geprüft mit sieben Werten von „heute“, fünf Arten von Gruppen, auch mit einem Wechsel mitten auf der Seite, und mit einer Sommerpause. Dabei fiel auf, dass zwei leere Ferienblätter einen Kalender beendeten; auch das ist behoben.
+- **M2** (Server, der erst nach 15 s mit 503 antwortet): zählt wie eine Zeitüberschreitung (E8).
+- **Minor:** `isOpenEnded` nur an Kalendern, fehlende Tests, Größe der Teile, Doku.

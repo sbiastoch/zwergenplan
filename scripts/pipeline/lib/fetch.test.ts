@@ -8,7 +8,6 @@ import {
   compareHashes,
   failureClassOf,
   type HashesFile,
-  MAX_INPUT_CHARS,
   programmeText,
   renderFetchMarkdown,
   runLimited,
@@ -178,10 +177,10 @@ describe("assembleProvider (Plan 0032, E3)", () => {
     expect(r.entry).toMatchObject({ status: "fehler", art: "adapter", reason: "stadt-vk: HTTP 500" });
   });
 
-  it("fehler: Eingabe über 350 000 Zeichen wird nie gekürzt", () => {
-    const r = assembleProvider({ pages: [page("https://a.de/1", "x".repeat(MAX_INPUT_CHARS))], candidates: [] });
-    expect(r.entry).toMatchObject({ status: "fehler", art: "eingabe" });
-    expect(r.entry.reason).toMatch(/^Eingabe zu groß \(350\.\d{3} Zeichen\)$/);
+  it("auch eine sehr lange Eingabe geht ganz weiter, geteilt wird beim Lesen (Plan 0102, E7)", () => {
+    const r = assembleProvider({ pages: [page("https://a.de/1", "x".repeat(400_000))], candidates: [] });
+    expect(r.entry.status).toBe("ok");
+    expect(r.text.length).toBeGreaterThan(400_000);
   });
 });
 

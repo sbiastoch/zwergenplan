@@ -409,7 +409,15 @@ async function fetchFollowing(
   url: string,
   opts: RequestOptions,
   readBody = true,
-): Promise<{ status: number; headers: Headers; finalUrl: string; redirects: number; bytes: Uint8Array }> {
+): Promise<{
+  status: number;
+  headers: Headers;
+  finalUrl: string;
+  redirects: number;
+  bytes: Uint8Array;
+  /** So lange ließ der Server auf sich warten, ohne die Wartezeit des Taktgebers */
+  answerMs: number;
+}> {
   const blocked = blockedUrl(url);
   if (blocked) throw new RedirectError(`Abruf abgelehnt (${blocked})`);
   const budgetMs = opts.timeoutMs ?? 60_000;
@@ -422,7 +430,10 @@ async function fetchFollowing(
   let method: "GET" | "POST" = opts.post === undefined ? "GET" : "POST";
   let body = opts.post;
   let headers: Record<string, string> = { "User-Agent": BOT_UA, "Accept-Language": "de-DE,de", ...opts.headers };
+  const asked = new Set<string>();
+  const requestOf = (verb: string, page: string) => `${verb} ${page.replace(/#.*$/s, "")}`;
   for (let hops = 0; ; hops++) {
+    asked.add(requestOf(method, current));
     // jede Station einer Weiterleitung, auch die erste (E8). Erst prüfen, dann den Platz holen, sonst wartete die
     // robots.txt auf einen Platz, den ihre eigene Seite hält (Plan 0063; Review, M2)
     const delayMs = await checkRobots(current, opts);
@@ -445,6 +456,7 @@ async function fetchFollowing(
           location: res.headers.get("location"),
           method: sent.method,
           hops,
+          isRepeat: (verb, target) => asked.has(requestOf(verb, new URL(target).href)),
         });
         if (hop.kind === "fertig" && readBody) return { res, hop, bytes: await readBodyOf(res, signal) };
         await res.body?.cancel().catch(() => undefined);
@@ -458,7 +470,14 @@ async function fetchFollowing(
     });
     const { res, hop } = step;
     if (hop.kind === "fertig")
-      return { status: res.status, headers: res.headers, finalUrl: at, redirects: hops, bytes: step.bytes };
+      return {
+        status: res.status,
+        headers: res.headers,
+        finalUrl: at,
+        redirects: hops,
+        bytes: step.bytes,
+        answerMs: usedMs,
+      };
     if (hop.kind === "fehler") throw new RedirectError(hop.reason);
     // wie die Fetch-Spezifikation: ohne Body keine Body-Header, bei anderem Origin kein Authorization (m2)
     const crossOrigin = new URL(hop.url).origin !== new URL(current).origin;
@@ -500,13 +519,13 @@ export async function fetchBytes(
   const retries = opts.retries ?? 2;
   for (let attempt = 0; ; attempt++) {
     try {
-      const { status, headers, finalUrl, redirects, bytes } = await fetchFollowing(url, opts);
+      const { status, headers, finalUrl, redirects, bytes, answerMs } = await fetchFollowing(url, opts);
       if (status >= 500 && attempt < retries && !opts.signal?.aborted) {
         await clock.sleep(2000 * (attempt + 1), opts.signal);
         continue;
       }
       if (opts.robots !== false) refuseServerError(finalUrl, status);
-      return { status, finalUrl, contentType: headers.get("content-type") ?? "", redirects, bytes };
+      return { status, finalUrl, contentType: headers.get("content-type") ?? "", redirects, bytes, answerMs };
     } catch (e) {
       const isFinal = e instanceof RedirectError || e instanceof RobotsError || e instanceof LateError;
       if (isFinal || opts.signal?.aborted || attempt >= retries) throw e;

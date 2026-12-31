@@ -48,6 +48,7 @@ const PFLEGE_ERGEBNISSE = [
   "fremder-anbieter",
   "ohne-ertrag",
   "unklar",
+  // nur noch in alten Ständen: Seit Plan 0102 kürzt niemand mehr eine Seite
   "abgeschnitten",
   "budget",
   "fehler",

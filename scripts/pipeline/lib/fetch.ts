@@ -14,20 +14,33 @@ import { type ExceptionStat, renderRobotsExceptions } from "./robots-exceptions.
 import type { PageTask } from "./select.ts";
 import { candidateSeries, icalSeries } from "./series.ts";
 
+const TIMED_OUT = "Zeitüberschreitung";
+const SLOW = "nach langem Warten";
+const SLOW_MS = 10_000;
+/** Grund für einen Fehlerstatus. Ein überlasteter Server antwortet auch, nur spät, mit 503 oder 504 */
+export const statusReason = (status: number, answerMs = 0): string =>
+  `HTTP ${status}${status >= 500 && answerMs >= SLOW_MS ? ` ${SLOW}` : ""}`;
+/**
+ * Ließ der Server so lange warten, dass es bei jeder weiteren Seite Zeit kostet? Bricht schon der Verbindungsaufbau ab,
+ * nennt der Grund nur dessen Code
+ */
+export const hasTimedOut = (reason: string): boolean =>
+  new RegExp(`${TIMED_OUT}|${SLOW}|TIMED_?OUT|_TIMEOUT`).test(reason);
+
 /** Eine Zeile je Fehler, ohne Stacktrace; Zeitüberschreitung und Netzfehler lesbar. */
 export function reasonOf(e: unknown): string {
-  if (e instanceof Error && e.name === "TimeoutError") return "Zeitüberschreitung";
+  if (e instanceof Error && e.name === "TimeoutError") return TIMED_OUT;
   const c = e instanceof Error ? e.cause : undefined;
   const cause = c instanceof Error ? ` (${"code" in c && typeof c.code === "string" ? c.code : c.message})` : "";
   const msg = e instanceof Error ? e.message : String(e);
   return `${msg.split("\n")[0]}${cause}`.replace(/\s+/g, " ").slice(0, 200);
 }
 
-/** Eingabe-Obergrenze je Anbieter (E3): darüber `fehler`, nie gekürzt. */
+/** So viel passt in eine Frage an das Modell; was größer ist, teilt `run-reading.ts`, gekürzt wird nie */
 export const MAX_INPUT_CHARS = 350_000;
 
-/** Art eines Abrufs für die Fehlerstatistik; `eingabe` ist die Obergrenze, kein Abruf. */
-const ARTS = ["html", "browser", "ical", "json-api", "pdf", "adapter", "eingabe"] as const;
+/** Art eines Abrufs für die Fehlerstatistik */
+const ARTS = ["html", "browser", "ical", "json-api", "pdf", "adapter"] as const;
 type Art = (typeof ARTS)[number];
 
 export const artOf = (task: PageTask): Art => (task.render === "browser" ? "browser" : task.kind);
@@ -138,11 +151,13 @@ export interface ListEnd {
   /**
    * `gestoert`: Es geht weiter, aber die nächste Seite fehlt; `gesperrt`: dasselbe, weil der Anbieter sie sperrt;
    * `ohne-weg`: Es gibt weitere Seiten, der Code findet sie nicht; `unklar`: Sie endete an einer Seite, die leer, ein
-   * Archiv oder schon gelesen war
+   * Archiv oder schon gelesen war oder nichts Neues zeigte, oder an einem Kalender, der sein Jahr nicht nennt
    */
   end: "ende" | "gestoert" | "gesperrt" | "ohne-weg" | "unklar";
   /** außer bei `ende` */
   reason?: string;
+  /** Ein Kalender ohne Ende, verlassen hinter dem Horizont: Seine Seitenzahl schwankt und wird nicht verglichen */
+  isOpenEnded?: boolean;
 }
 
 /** Folgeseite im Bericht (`hashes.json`, `more`; Plan 0073, E2) */
@@ -271,17 +286,6 @@ export function assembleProvider(input: {
       ? [`## Kandidaten (${input.candidates.length})\n${input.candidates.map(candidateSeries).join("\n")}`]
       : []),
   ].join("\n\n");
-  if (doc.length > MAX_INPUT_CHARS)
-    return {
-      entry: {
-        ...base,
-        chars: doc.length,
-        status: "fehler",
-        art: "eingabe",
-        reason: `Eingabe zu groß (${de(doc.length)} Zeichen)`,
-      },
-      text: "",
-    };
   const hashInput = { pages: fetched.map((p) => ({ url: p.url, text: p.text })), candidates: input.candidates };
   return {
     entry: {
@@ -391,10 +395,8 @@ export function renderFetchMarkdown(input: {
     const failures =
       art === "adapter"
         ? adapterRows.flatMap(([name, a]) => (a.status === "fehler" ? [`${name}: ${a.reason ?? ""}`] : []))
-        : art === "eingabe"
-          ? entries.flatMap(([id, e]) => (e.art === "eingabe" ? [`${id}: ${e.reason ?? ""}`] : []))
-          : pages.flatMap(({ id, p }) => (p.ok ? [] : [`${id}: ${p.url}: ${p.reason ?? ""}`]));
-    const total = art === "adapter" ? adapterRows.length : art === "eingabe" ? entries.length : pages.length;
+        : pages.flatMap(({ id, p }) => (p.ok ? [] : [`${id}: ${p.url}: ${p.reason ?? ""}`]));
+    const total = art === "adapter" ? adapterRows.length : pages.length;
     if (total === 0) continue;
     const examples = failures.slice(0, 3).map((f) => f.replaceAll("|", "/").slice(0, 160));
     out.push(`| ${art} | ${total} | ${failures.length} | ${examples.join("<br>")} |`);

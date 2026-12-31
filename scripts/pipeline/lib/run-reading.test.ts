@@ -604,10 +604,24 @@ describe("runReading: große Seite in Teilen", () => {
     ]);
   });
 
-  it("ist ein Teil mit seinen Detailseiten zu groß, scheitert die Lesung vor dem ersten Aufruf", async () => {
+  it("passt eine Frage samt Detailseiten nicht ins Fenster des Modells, werden es mehr Teile (Plan 0102, E7)", async () => {
+    const page = (n: number, title: string) =>
+      `## Seite ${n}: ${TEST_PAGE}?kurs=${n} (html)\n${title}\n${"Bitte eine Decke mitbringen.\n".repeat(7000)}`;
+    const details = [page(3, "PEKiP"), page(4, "Babymassage")].join("\n\n");
+    const f = fake(first, second);
+    const r = await read(f, { reading: reading(), details, maxChars: 100_000 });
+    expect(r.outcome.kind).toBe("ok");
+    expect(f.seen).toHaveLength(2);
+    for (const { user } of f.seen) expect(user.length).toBeLessThanOrEqual(MAX_INPUT_CHARS);
+  });
+
+  it("ist ein Eintrag allein mit seinen Detailseiten zu groß, scheitert die Lesung vor dem ersten Aufruf", async () => {
     const details = `## Seite 3: ${TEST_PAGE}?kurs=3 (html)\nBabymassage\n${"x".repeat(MAX_INPUT_CHARS)}`;
     const r = await read(fake(), { ...parts, details });
-    expect(r).toEqual({ outcome: { kind: "fehler", reason: "Eingabe mit Detailseiten zu groß" }, calls: [] });
+    expect(r).toEqual({
+      outcome: { kind: "fehler", reason: "Ein Eintrag ist mit seinen Detailseiten zu groß" },
+      calls: [],
+    });
   });
 
   it("Modell je Teil verschieden → beide im Ergebnis; Einwände nennen den Teil", async () => {

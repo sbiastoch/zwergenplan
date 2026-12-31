@@ -6,6 +6,8 @@
  */
 import { execFile } from "node:child_process";
 import type { Anbieter, Provider } from "../../../src/domain/schema.ts";
+import { addMonths } from "../../../src/domain/time.ts";
+import { HORIZON_MONTHS } from "../lib/build-offers.ts";
 import { type Candidate, isSource } from "../lib/candidate.ts";
 import { detailLinks, isDirectory } from "../lib/details.ts";
 import {
@@ -18,11 +20,11 @@ import {
   type FetchedUnit,
   failureClassOf,
   type HashesFile,
-  MAX_INPUT_CHARS,
   type PageOutcome,
   programmeText,
   reasonOf,
   runLimited,
+  statusReason,
 } from "../lib/fetch.ts";
 import { isAddressList } from "../lib/lines.ts";
 import { followList } from "../lib/list-pages.ts";
@@ -49,8 +51,6 @@ const SLOW_MS = 5000;
 const SLOW_LIMITS = { total: Number.POSITIVE_INFINITY, perKey: 1 };
 /** robots.txt vorab: je Host eine, alle verschieden */
 const ROBOTS_LIMITS = { total: 16, perKey: 1 };
-/** Platz für Detailseiten, die erst beim Lesen dazukommen */
-const DETAILS_CHARS = 40_000;
 /**
  * Weniger Text hat keine Programmseite: Auf 236 Seiten zweier Städte stehen höchstens 40 oder mindestens 509 Zeichen
  * (gemessen 2026-12-27). Was darunter liegt, baut seinen Inhalt erst im Browser auf.
@@ -117,11 +117,11 @@ async function fetchPdf(url: string, keep: Keep): Promise<{ text: string; finalU
 }
 
 /** Bot-Schutz zählt als Fehler (vor dem HTTP-Status, damit der Grund lesbar ist). */
-function checked(status: number, text: string): string {
+function checked(status: number, text: string, answerMs?: number): string {
   const wall = botWall(text);
   // Bot-Schutz ist vorübergehend, auch mit 403 (E8)
   if (wall) throw new Error(status >= 400 ? `${wall}, HTTP ${status}` : wall);
-  if (status >= 400) throw new HttpError(status, `HTTP ${status}`);
+  if (status >= 400) throw new HttpError(status, statusReason(status, answerMs));
   return text;
 }
 
@@ -163,7 +163,7 @@ async function fetchTask(
   const post = task.request ? { post: task.request.body } : {};
   const page = await fetchPage(task.url, { headers, ...post, ...task.limits });
   keep(page);
-  const text = checked(page.status, programmeText(task.kind, page.body, page.finalUrl));
+  const text = checked(page.status, programmeText(task.kind, page.body, page.finalUrl), page.answerMs);
   // Hebamio lieferte bis Ende Oktober 2026 die Kursliste im HTML, seither nur „Hebamio v2“ und den Rest per Skript
   if (task.kind === "html" && isBlank(text, task.url)) {
     if (browser) return rendered(browser);
@@ -251,7 +251,7 @@ export interface FetchInputsOptions {
   queue?: PerHost;
   /** bekommt jede Antwort einer Programmseite ungekürzt, für das Archiv der Rohseiten (Plan 0066, E1) */
   keep?: (page: RawPage) => void;
-  /** So viele Seiten einer Liste liest der Lauf (Plan 0073, E2); ohne Angabe alle, höchstens `MAX_LIST_PAGES` */
+  /** So viele Seiten einer Liste liest der Lauf, ohne Angabe alle: nur der Rückweg aus ADR 0050 (1 heißt aus) */
   pagesPerList?: number;
   /** nur für Tests: statt `fetchOutcome`; ohne `delayOf` gilt dann kein Host als langsam */
   fetchOne?: typeof fetchOutcome;
@@ -417,20 +417,12 @@ async function withFollowing(o: {
       const beilagen = extras(provider);
       if (beilagen.has(task.url)) return outcome;
       const { list, ...first } = outcome;
-      const besides = indexed.reduce(
-        (n, x) =>
-          x.entry?.provider === provider && x.outcome.ok && beilagen.has(x.entry.task.url)
-            ? n + x.outcome.text.length
-            : n,
-        0,
-      );
       const r = await followList({
         first: outcome,
         catalog: (pagesOf.get(provider) ?? []).flatMap((g) => (g.url === task.url ? [] : [g.url])),
         ...(opts.pagesPerList ? { maxPages: opts.pagesPerList } : {}),
-        reserved: besides + DETAILS_CHARS,
-        maxInput: MAX_INPUT_CHARS,
         today,
+        until: addMonths(today, HORIZON_MONTHS),
         fetchPage: (url, number, start) => {
           const next: PageTask = { ...task, url };
           const { keep } = opts;

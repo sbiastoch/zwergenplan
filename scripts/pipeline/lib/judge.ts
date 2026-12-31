@@ -235,6 +235,7 @@ export function splitJudgeInput(input: JudgeInput, maxChars: number): JudgeInput
   const rows = withDetailSize(
     lines.map(({ text }, i) => ({ n: i + 1, text, shown: text })),
     placed,
+    maxChars,
   );
   const { parts } = splitRows(rows, maxChars, input.layout ?? { pageUrls: [], candidates: 0 });
   if (parts.length <= 1) return [input];
