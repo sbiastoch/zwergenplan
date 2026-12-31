@@ -188,6 +188,7 @@ Bewusst zurückgestellt. Wer eine davon angeht, schreibt zuerst einen Plan (`doc
 
 Restpunkte archivierter Pläne (Plan 0027, Etappe 6, Nutzerentscheid 3). Die Einzelheiten stehen jeweils im genannten Abschnitt des Plans in `docs/plans/archiv/`. Die meisten Punkte sind Prüfungen am echten Gerät, die nur der Nutzer machen kann.
 
+- **Aus Plan 0100 (Lücken schließen): Zahlen der Suche nachmessen.** Je Nacht sucht der Lauf bei fünf Anbietern je Netz, je Frage wählt das Modell bis zu sechs Links, zwei Klicks tief, und je Anbieter bleiben höchstens zehn Seiten gemerkt (ADR 0065, Punkt 7). Zeigen die Berichte nach einigen Wochen, dass Anbieter lange warten oder Seiten verdrängt werden, die Zahlen anheben oder streichen (ADR 0063).
 - **Aus Plan 0096 (Wegzeit mit dem Auto), Schritt 7, nur der Nutzer:** Autozeiten mit der Wirklichkeit vergleichen. 40 Strecken stehen im Plan unter „Vergleichsliste“, an einem Dienstag um 9 Uhr außerhalb der Ferien. Liegt die mittlere absolute Abweichung über 5 Min., Tempo oder Ampelzuschlag in `scripts/transit/streets.ts` anpassen.
 - **Aus Plan 0071 (Fundstellen), Abnahme 7 und 8:**
   - **„Weg“ nach einem neuen Kataloghinweis.** Ist der Hinweis neu, fragt der Lauf nicht nach, wenn das Modell einen Kurs „weg“ nennt, der noch dasteht (`isExcerptNew`, `scripts/pipeline/lib/complaints.ts`), denn der Hinweis könnte ihn gerade ausschließen. Am 30.12. fing das ID-Gate so einen Fehler ab, hielt dafür aber die ganze Seite (`rdurm2c2`, Wassermäuse).
