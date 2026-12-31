@@ -215,7 +215,7 @@ Auswahl der Anbieter; eine Adresse, die nicht in der Liste stand; Bereich und ro
 
 ## Etappe 3 – Gezielt nachfragen
 
-**Stand 2026-12-31:** N1 bis N5 und N7 sind umgesetzt (ADR 0064), die Freigabe ist bestanden (unten). Offen ist N6. Abweichungen vom Plan: Eine Antwort nur mit Unter- oder Obergrenze gilt, die fehlende ist 0 oder 36. Einen Geburtszeitraum rechnet der Code selbst aus, statt die Antwort zu prüfen. Neben einem Preis für Mitglieder gilt nur der für Nichtmitglieder. Bei Plätzen genügt eine einzelne Zeile, die Kurs und Stand nennt. Kursnummern vergleicht der Code nicht, denn Angebote tragen keine; dafür lehnt er Zeilen mit dem Titel eines anderen Angebots ab. Die Bestätigung durch Opus `low` aus S3 gilt schon hier, für jede Angabe: Der Architektur-Review fand Fragen des Sinns, die Wortlisten nicht lösen (Probestunde, Nachbargruppe). Eine Belegseite, die 14 Tage fehlt, zählt wie ein verschwundener Beleg. `asked` steht je Angabe statt je Angebot. Eine Antwort ohne Beleg nimmt eine Ergänzung erst nach der dritten Nacht zurück. Die gültige Anleitung steht in `scripts/pipeline/prompt/gaps.md`, Anhang A ist ihr Ausgangsstand.
+**Stand 2026-12-31:** N1 bis N5 und N7 sind umgesetzt (ADR 0064), die Freigabe ist bestanden (unten). N6 ist gestrichen. Abweichungen vom Plan: Eine Antwort nur mit Unter- oder Obergrenze gilt, die fehlende ist 0 oder 36. Einen Geburtszeitraum rechnet der Code selbst aus, statt die Antwort zu prüfen. Neben einem Preis für Mitglieder gilt nur der für Nichtmitglieder. Bei Plätzen genügt eine einzelne Zeile, die Kurs und Stand nennt. Kursnummern vergleicht der Code nicht, denn Angebote tragen keine; dafür lehnt er Zeilen mit dem Titel eines anderen Angebots ab. Die Bestätigung durch Opus `low` aus S3 gilt schon hier, für jede Angabe: Der Architektur-Review fand Fragen des Sinns, die Wortlisten nicht lösen (Probestunde, Nachbargruppe). Eine Belegseite, die 14 Tage fehlt, zählt wie ein verschwundener Beleg. `asked` steht je Angabe statt je Angebot. Eine Antwort ohne Beleg nimmt eine Ergänzung erst nach der dritten Nacht zurück. Die gültige Anleitung steht in `scripts/pipeline/prompt/gaps.md`, Anhang A ist ihr Ausgangsstand.
 
 ### N1 – Wer gefragt wird
 
@@ -300,6 +300,8 @@ Dazu `asked` aus N1. Einträge zu IDs, die weder im Stand noch in der Ruhe stehe
 - Die Umgebungsvariable `LUECKEN=aus` überspringt Suche und Nachfrage.
 
 ### N6 – Anleitung des Lesers
+
+**Gestrichen** (Nutzerentscheid 2026-12-31): Die Nachfrage ergänzt fehlende Plätze inzwischen selbst, und jede Änderung der Anleitung lässt alle Seiten neu lesen. Geplant war:
 
 `prompt/extract.md` bekommt höchstens zwei Sätze: die Regel zum Buchungsknopf aus Anhang A und den Vorrang des Seitentexts vor `availability.how`. In Probeläufen besserte das nur die Plätze (SV Johannis, Musication). Das ändert die Fassung und braucht zwei Eval-Läufe und einen Schattenlauf (ADR 0041, Punkt 9). Es kommt deshalb zuletzt und nur, wenn der Eval bei keinem Feld schlechter wird. Ein Schlusssatz „Was fehlt noch?“ brachte beim Alter nichts und entfällt.
 
