@@ -170,3 +170,5 @@ Die gehaltene Liste hat das ID-Gate zu Recht angehalten: „Saturday Family Time
 | IDs weg | 0 | 22, alle ab 3 Jahren |
 
 Die Schwellen der Abnahme sind eingehalten. Beim ASG ließ das Modell in einem von neun Textteilen die Rückfragen zu vier Kursen offen. Die Spielgruppen-Liste ging durch, und `zg45ypit` blieb erhalten. Die Musik-Liste hielt das ID-Gate diesmal an, obwohl die Seiten aller zehn wegfallenden Angebote „3 bis 6 Jahre“ nennen (im Trockenlauf ging sie durch); siehe `docs/ideas.md`.
+
+Kaiserswerth hielt das ID-Gate zu Recht an: Der Leser hatte fünf Beratungstermine übersehen. Neu gelesen (`neu_lesen`, Lauf 52865919306) sind alle fünf wieder da; 60 statt 49 Angebote, alle mit Preis (vorher 27).
