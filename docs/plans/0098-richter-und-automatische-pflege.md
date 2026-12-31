@@ -239,6 +239,13 @@ Verfehlt P6 die 5 %, geht jedes `neu` vor dem ersten Erscheinen auch an die zwei
 
 **Ergebnis (2026-12-31):** bestanden, 0 von 34 falsch, IDs in der zweiten Nacht unverändert. Zahlen, Streitfall und Schwächen stehen in ADR 0062, „Messung“. Abweichungen vom Ablauf oben: Weil Nürnberg und Fürth nur 6 Angebote brachten, liefen auch Düsseldorf, Oldenburg und Potsdam mit. Die Nachtläufe liefen lokal, nur mit den betroffenen Anbietern, statt in Actions mit `stand`. `live` gilt im Zeitplan, sobald der Stand auf `main` ist.
 
+**Erster voller Live-Lauf, Nürnberg und Fürth (2026-12-31, Lauf 52948984981):** grün nach 213 Minuten; 74 Anbieter, 125 Kandidaten, 203 Modellaufrufe, 3 Seiten mit 10 Angeboten angehängt. Tag, Uhrzeit und Ort aller 10 stehen so auf den Websites. Dabei fiel auf:
+
+- **Post SV, Sportschule Bambini** (7 Angebote): richtig.
+- **Stadtteilhaus FiSch, Familienfreizeit:** Der Termin stimmt, die Burg Hoheneck liegt aber weit außerhalb von Nürnberg. Der Geocoder fand sie nicht, also erscheint das Angebot ohne Lage (ADR 0057). Angehängt wird bewusst auch ohne Lage (`io/pflege.test.ts`), sonst gingen echte Orte verloren. Offen: Der Richter könnte einen Ort erkennen, der sicher nicht im Gebiet liegt.
+- **Sternenhaus, KinderKulturNacht** (2 Angebote): Termin und Ort stimmen, die Seite gehört aber eher zu den Kulturläden desselben Amts. Dort war sie im selben Lauf „kein passendes Angebot“. Zwei Anbieter einer Dienststelle bekommen dieselbe Seite also getrennt beurteilt, und das Ergebnis hängt von der Lesung ab.
+- **Nicht durchsucht:** fünf Anbieter ohne einen einzigen Abruf, mindestens drei davon wegen `Crawl-delay` 60 s (Grenze der Pflege: 10 s). Der Nachtlauf liest ihre bekannten Seiten weiter.
+
 ### Zurückgestellt
 
 - **Vier Anbieter gleichzeitig.** Mit gespeichertem Zustand reicht die Zeit.
