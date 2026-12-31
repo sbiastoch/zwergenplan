@@ -1,6 +1,6 @@
 # Plan 0100 – Lücken bei Preis, Alter und Plätzen schließen
 
-Status: in Umsetzung
+Status: abgeschlossen, live seit 1fa27335 (2026-12-31)
 Datum: 2026-12-31
 Bezug:
 - ADR 0049 (Fundstellen) und Plan 0071: Unveränderte Zeilen liest niemand neu. Dieser Plan ergänzt, was dabei leer blieb.
@@ -547,3 +547,13 @@ Zwei unabhängige Prüfer, beide „Überarbeiten“. Alle Blocker sind eingearb
 **Architektur-Review nach der Freigabe** (M4 und die beiden Entscheidungen des Nutzers): kein Blocker, drei Major, acht Minor, alle eingearbeitet. Der Code von M4 blieb, wie er war. Die Major betrafen den Mitgliedsbeitrag: Er steht jetzt in Etappe 3 statt 2, wird in beide Richtungen geprüft und ist auch in Kalender, Vorschau und Güteprüfung kenntlich.
 
 **Architektur-Review beim Übertragen auf `main`** (nach Plan 0102 und 0103): kein Blocker, zwei Major, acht Minor, alle eingearbeitet. Ein Host mit langem `Crawl-delay` hätte den ganzen Schritt aufgehalten; gemerkte Seiten haben jetzt eine eigene Frist, langsame Hosts eine eigene Gruppe. Die Suche ließ ab der elften Startseite, dem 401. Link, dem 41. Titel und auf sehr langen Seiten still etwas weg; das gibt es nicht mehr. Eine gestörte Startseite zählt nicht mehr als „nirgends“.
+
+## Live (2026-12-31)
+
+Erster echter Lauf (Nachtlauf 53042941954), beide Netze mit grüner Ampel, keine ID verloren:
+
+- **Oldenburg:** 39 Lücken gefragt, fünf Preise belegt. Ohne Preis sind noch 18 von 125 Angeboten.
+- **Potsdam:** 92 Lücken gefragt, sieben Preise und eine Altersangabe belegt. Ohne Preis sind noch 9 von 100.
+- **Zwei Suchen mit `fehler`:** Beim BTB Oldenburg lieferte eine gewählte Seite keinen Text, bei der Musikschule Potsdam antwortete `vv.potsdam.de` nicht. Beide sucht die nächste Nacht wieder.
+
+Nürnberg/Fürth und Düsseldorf liefen in dieser Nacht noch ohne den Plan.
