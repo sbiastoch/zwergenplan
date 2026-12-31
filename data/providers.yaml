@@ -5224,7 +5224,7 @@
       kind: html
       use: termine
       detail: https://puppentheater.de/veranstaltungen/
-      hint: Jede Adresse ist eine Vorstellung, Tag, Uhrzeit und Alter stehen auf ihrer Seite; nur Stücke ab 2,5 Jahren oder jünger aufnehmen, ältere weglassen
+      hint: Jede Adresse ist eine Vorstellung und wird ein eigenes Angebot mit ihrer Adresse als url; Tag, Uhrzeit und Alter stehen auf ihrer Seite. Stücke ab 3 Jahren oder älter weglassen
   availability:
     shown: ja
     how: Am Termin steht "Ausverkauft"; Reservierung nur telefonisch 0211 372401
