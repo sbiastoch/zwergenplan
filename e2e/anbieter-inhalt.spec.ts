@@ -196,14 +196,14 @@ test.describe("Anbieter-Sheet", () => {
     await expect(sheet(page).getByText("Alle Angebote, auch die außerhalb deiner Auswahl.")).toBeVisible();
   });
 
-  test("vor dem Beginn eines Kurses kein Abschnitt „Laufende Kurse“ (Plan 0096, E1)", async ({ page }) => {
+  test("vor dem Beginn eines Kurses kein Abschnitt „Laufende Kurse“ (Plan 0097, E1)", async ({ page }) => {
     await openList(page);
     await row(page, TREFF).click();
     await expect(sheet(page).getByRole("heading", { level: 3, name: "Kommende Angebote (3)" })).toBeVisible();
     await expect(sheet(page).getByRole("heading", { name: /^Laufende Kurse/ })).toHaveCount(0);
   });
 
-  test("laufender Kurs: eigener Abschnitt mit Sprungmarke (Plan 0096, E1)", async ({ page }) => {
+  test("laufender Kurs: eigener Abschnitt mit Sprungmarke (Plan 0097, E1)", async ({ page }) => {
     // PEKiP läuft seit dem 13.10.: nicht mehr unter den kommenden, aber beim Anbieter zu finden
     await page.clock.setFixedTime(new Date("2026-10-20T12:00:00+02:00"));
     await openList(page);

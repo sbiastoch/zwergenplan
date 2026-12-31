@@ -708,7 +708,7 @@ export interface PageVerdict {
 
 /**
  * Kandidaten (E1) mit Grund je Seite, in der Reihenfolge von `crawl.pages`: Signale, nicht im Katalog, kein
- * Sammelkalender; ohne Höchstzahl (Plan 0096, E2), nach künftigen Terminen, dann URL. `skip` (Pflege: abgelehnt oder
+ * Sammelkalender; ohne Höchstzahl (Plan 0097, E2), nach künftigen Terminen, dann URL. `skip` (Pflege: abgelehnt oder
  * in Ruhe, E4) nimmt eine Seite heraus.
  */
 export function classifyPages(

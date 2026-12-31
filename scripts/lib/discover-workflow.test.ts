@@ -397,7 +397,7 @@ describe("discover.yml: lauf=pflege (Plan 0049, Nachtrag 3, Schritt B; S2)", () 
     expect(run("false")).toBe("pipeline pflege-stichprobe --seed 51");
   });
 
-  it("netz: Zeitplan und Standard vgn, andere nur für die Pflege im Trockenlauf ohne stichprobe (Plan 0096, E7)", () => {
+  it("netz: Zeitplan und Standard vgn, andere nur für die Pflege im Trockenlauf ohne stichprobe (Plan 0097, E7)", () => {
     expect(workflow.on.workflow_dispatch.inputs["netz"]).toMatchObject({ options: [...NETWORK_IDS], default: "vgn" });
     expect(workflow.jobs["modus"]?.outputs?.["netz"]).toBe("${{ steps.m.outputs.netz }}");
     expect(outputOf({}, "netz")).toBe("vgn");

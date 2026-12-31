@@ -190,7 +190,7 @@ export async function fetchOutcome(
 /**
  * Eine Detailseite (Plan 0070, E2), abgerufen wie eine Terminseite: robots.txt, Abstand je Host, Fehlerklasse. Sie wartet
  * kürzer und hat keinen Browser: Geholt wird nacheinander und mitten im Lesen, da zählt jede Minute. Nur wo schon die
- * Terminseite einen braucht, gibt der Lauf ihn mit; ohne ihn wären dort auch die Detailseiten leer (Plan 0096, E8).
+ * Terminseite einen braucht, gibt der Lauf ihn mit; ohne ihn wären dort auch die Detailseiten leer (Plan 0097, E8).
  */
 export const fetchDetail = (
   url: string,

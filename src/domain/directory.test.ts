@@ -372,7 +372,7 @@ describe("providerOffers", () => {
   });
 });
 
-describe("runningProviderCourses (Plan 0096, E1): laufende Kurse stehen im Sheet für sich", () => {
+describe("runningProviderCourses (Plan 0097, E1): laufende Kurse stehen im Sheet für sich", () => {
   const pekip = offers.find((o) => o.title.startsWith("PEKiP"));
   if (!pekip) throw new Error("PEKiP fehlt in den Fixtures");
   /** Kurs läuft seit dem 13.10. */

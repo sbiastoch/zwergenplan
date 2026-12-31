@@ -268,7 +268,7 @@ export function providerSharePage(
 ): SharePage {
   const ref = new Date(generatedAt);
   // Zahl und Kategorien aus den kommenden Angeboten ohne laufende Kurse (directory.ts, Plan 0030, Plan 0053, E1); das
-  // Anbieter-Sheet zeigt die laufenden zusätzlich (Plan 0096, E1)
+  // Anbieter-Sheet zeigt die laufenden zusätzlich (Plan 0097, E1)
   const own = providerOffers(offers, provider.id, ref);
   const upcoming = own.length;
   const count =

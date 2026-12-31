@@ -172,7 +172,7 @@ export function providerOffers(offers: readonly SiteOffer[], providerId: string,
 }
 
 /**
- * Laufende Kurse eines Anbieters (Plan 0096, E1): schon begonnen und mit Anmeldung, mit noch einem Termin. Sie stehen
+ * Laufende Kurse eines Anbieters (Plan 0097, E1): schon begonnen und mit Anmeldung, mit noch einem Termin. Sie stehen
  * nur im Sheet, für sich. Ein Kurs, den die Website nicht mehr nennt (`unlistedSince`), entfällt, wenn ein gelistetes
  * Angebot des Anbieters mit derselben Kategorie am selben Ort denselben nächsten Beginn hat: Dann ist es dieselbe Gruppe
  * unter neuer ID (ADR 0046). Ohne die Kategorie fiele eine andere Gruppe weg, die im selben Haus zur selben Zeit läuft.

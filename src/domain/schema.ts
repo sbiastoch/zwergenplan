@@ -324,7 +324,7 @@ export const OfferFields = z.strictObject({
    */
   endMayShift: z.literal(true).optional(),
   /**
-   * Seit diesem Lauf nennt keine Seite den begonnenen Kurs mehr, und er bleibt nur für Merkliste und Anbieter-Sheet (Plan 0068, E1; Plan 0096, E1). Das
+   * Seit diesem Lauf nennt keine Seite den begonnenen Kurs mehr, und er bleibt nur für Merkliste und Anbieter-Sheet (Plan 0068, E1; Plan 0097, E1). Das
    * Detail nennt den Tag (ADR 0048). Verschwindet, sobald eine Seite ihn wieder nennt.
    */
   unlistedSince: Instant.optional(),

@@ -376,7 +376,7 @@ test.describe("Anbieter mit echten Daten (Plan 0010)", () => {
     await list(page).locator(".place:not(.idle)").nth(counts.indexOf(most)).click();
     const sheet = page.getByRole("dialog", { name: "Anbieter" });
     await expect(sheet.getByRole("heading", { level: 3, name: `Kommende Angebote (${most})` })).toBeVisible();
-    // darunter die laufenden Kurse (Plan 0096, E1), an echten Daten mal mehr, mal keine
+    // darunter die laufenden Kurse (Plan 0097, E1), an echten Daten mal mehr, mal keine
     const running = await sheet.getByRole("heading", { level: 3, name: /^Laufende Kurse/ }).allInnerTexts();
     const more = Number(/\((\d+)\)/.exec(running[0] ?? "")?.[1] ?? 0);
     await expect(sheet.getByTestId("offer")).toHaveCount(most + more);

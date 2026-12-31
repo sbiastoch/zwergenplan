@@ -1,6 +1,6 @@
 /**
  * Anbieter-Sheet (Plan 0010, E10): Name, Kategorien, „Website & Programm“, Orte und alle kommenden Angebote als
- * Kacheln, darunter die laufenden Kurse (Plan 0096, E1), unabhängig von Filtern und Alter (E4). Inhalt des Dialogs,
+ * Kacheln, darunter die laufenden Kurse (Plan 0097, E1), unabhängig von Filtern und Alter (E4). Inhalt des Dialogs,
  * die Hülle rendert Overlays.tsx (E3).
  */
 import { useMemo, useRef } from "react";

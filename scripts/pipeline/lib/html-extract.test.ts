@@ -7,7 +7,7 @@ const html = (file: string) =>
   readFileSync(new URL(`../../../tests/fixtures/pipeline/html/${file}`, import.meta.url), "utf8");
 
 describe("extractPage", () => {
-  it("eine Kurstabelle im Formular bleibt, auch wenn die übrige Seite länger ist (Plan 0096, E8)", () => {
+  it("eine Kurstabelle im Formular bleibt, auch wenn die übrige Seite länger ist (Plan 0097, E8)", () => {
     const page = extractPage(
       `<body><h1>Mini-Kurs</h1><p>${"Eltern und Kinder entdecken das Wasser. ".repeat(40)}</p><form><table><tr><td>Dienstag</td><td>05.01.2027</td><td>15:00</td></tr></table><label>Menge</label><input name="qty"><button>Buchen</button></form></body>`,
       "https://bad.example.org/kurse",
@@ -16,7 +16,7 @@ describe("extractPage", () => {
     expect(page.text).not.toMatch(/Menge|Buchen/);
   });
 
-  it("ein Formular um den ganzen Inhalt ist eine Hülle und bleibt, ohne seine Bedienelemente (Plan 0096, E8)", () => {
+  it("ein Formular um den ganzen Inhalt ist eine Hülle und bleibt, ohne seine Bedienelemente (Plan 0097, E8)", () => {
     const card = (day: string) =>
       `<a href="/e/${day}"><h3>Eltern-Kind-Gruppe</h3><p>Dienstag, ${day}. Januar 2027, 10:00 Uhr</p></a>`;
     const page = extractPage(
