@@ -8,6 +8,7 @@
      "venueId": "nappydancers-happydancers-mit-katharina-in-gorch-fock-strasse-5a",
      "title": "nappydancers® mit Kind – Montag 15:30",
      "summary": "Gemeinsamer Tanz für Eltern und Kleinkind zu eigens komponierter Musik; jedes Lied wird zusammen erlebt. Buchung über die Kursseite.",
+     "category": "bewegung",
      "topics": [
       "tanz"
      ],
@@ -16,7 +17,6 @@
      "cost": "kostenpflichtig",
      "url": "https://app.nappydancers.de/by/katharina-hammel",
      "sourceUrl": "https://app.nappydancers.de/by/katharina-hammel",
-     "category": "bewegung",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -40,6 +40,7 @@
      "venueId": "nappydancers-happydancers-mit-katharina-in-gorch-fock-strasse-5a",
      "title": "nappydancers® mit Kind – Montag 16:30",
      "summary": "Gemeinsamer Tanz für Eltern und Kleinkind zu eigens komponierter Musik; jedes Lied wird zusammen erlebt. Buchung über die Kursseite.",
+     "category": "bewegung",
      "topics": [
       "tanz"
      ],
@@ -48,7 +49,6 @@
      "cost": "kostenpflichtig",
      "url": "https://app.nappydancers.de/by/katharina-hammel",
      "sourceUrl": "https://app.nappydancers.de/by/katharina-hammel",
-     "category": "bewegung",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -71,7 +71,7 @@
    "inputHash": "b372ceac0aeb3e682d3bef636d985c4036273daec9741e576ec241c7e50dc819",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T10:21:04+01:00",
+   "checkedAt": "2026-12-31T10:19:13+01:00",
    "changedAt": "2026-12-29T21:25:58+01:00",
    "read": {
     "whole": "2026-12-29T21:25:58+01:00",

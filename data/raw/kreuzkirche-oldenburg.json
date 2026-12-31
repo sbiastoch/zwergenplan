@@ -8,6 +8,7 @@
      "venueId": "kreuzkirche-oldenburg",
      "title": "Krabbelgruppe (mittwochs 16:00–17:30)",
      "summary": "Offenes Treffen für Eltern mit Kleinkindern: Die Kinder spielen und lernen sich kennen, die Eltern kommen bei Kaffee oder Tee ins Gespräch.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "krabbelgruppe",
       "eltern-kind-gruppe"
@@ -17,7 +18,6 @@
      "cost": "kostenlos",
      "url": "https://kreuzkirche-oldenburg.de/dabeisein-mitmachen/krabbelgruppe",
      "sourceUrl": "https://kreuzkirche-oldenburg.de/dabeisein-mitmachen/krabbelgruppe",
-     "category": "krabbel-spielgruppen",
      "availability": {
       "status": "ohne-anmeldung"
      },
@@ -35,7 +35,7 @@
    "inputHash": "157d0e6e3926b3e7647a41928c5baa9e6b36b41b56ca45859a37f27ee77fa8d1",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T10:21:04+01:00",
+   "checkedAt": "2026-12-31T10:19:13+01:00",
    "changedAt": "2026-12-29T21:25:58+01:00",
    "read": {
     "whole": "2026-12-29T21:25:58+01:00",
