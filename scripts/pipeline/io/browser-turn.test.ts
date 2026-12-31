@@ -63,7 +63,7 @@ function site(onPress: (label: string, page: Site) => void, start = `<ul>${cours
     return page.body.replace(/<button(?! hidden)/g, () => `<button data-zp="${n++}"`);
   };
   let shown = "";
-  const text = () => page.body.replace(/<[^>]+>/g, "\n");
+  const text = () => page.body.replace(/<ul style="display:none">.*?<\/ul>/g, "").replace(/<[^>]+>/g, "\n");
   const live: LivePage = {
     url: () => page.at,
     marked: async () => {
@@ -292,7 +292,7 @@ describe("turner: Es steht etwas Neues da, und doch fehlt die Liste (Plan 0103, 
         }),
       `<ul>${course(1)}</ul>${more}<ol>${more.replace("<button", "<button hidden")}</ol>`,
     );
-    expect(await turns(s, 3)).toEqual(["Singen", "Malen", "fertig: Ein weiterer Knopf ist nicht sichtbar"]);
+    expect(await turns(s, 3)).toEqual(["Singen", "Malen", "fertig: Ein Knopf ist nicht sichtbar"]);
   });
 });
 
@@ -425,5 +425,84 @@ describe("turner: zwei Leisten (Plan 0103, E3)", () => {
     const r = await turns(two(true), 5);
     expect(r.slice(0, 2)).toEqual(["Singen Tanzen", "Malen Tanzen"]);
     expect(r.at(-1)).toBe("fertig: Eine Blätterleiste verschwand, und welche übrig ist, ist unklar");
+  });
+});
+
+describe("turner: Der Knopf, wie er jetzt dasteht (Plan 0103, E4)", () => {
+  const MORE = "<button>Weitere Termine laden</button>";
+  const folded = (n: number) => `<ul style="display:none">${course(n)}</ul>`;
+
+  it("klappt er erst auf und lädt dann nach, drückt der Lauf ihn weiter", async () => {
+    const s = site(
+      (_, page) => {
+        if (page.body.includes("display:none")) {
+          page.body = page.body.replace(' style="display:none"', "");
+          return;
+        }
+        page.ask("/mehr?seite=2", "beantwortet", {
+          done: () => {
+            page.body = page.body.replace(/<button.*/, `<ul>${course(4)}</ul>`);
+          },
+        });
+      },
+      `<ul>${course(1)}</ul>${folded(2)}${folded(3)}${MORE}`,
+    );
+    expect(await turns(s, 2)).toEqual(["Turnen Singen Malen Tanzen", "fertig"]);
+    expect(s.page.pressed).toHaveLength(3);
+  });
+
+  it("klappt der Knopf einer Karte nur sie auf, drückt er nicht jede einzeln, und der Bericht sagt es", async () => {
+    const card = (n: number) => `${folded(n)}<button>Mehr anzeigen</button>`;
+    const s = site((_, page) => {
+      page.body = page.body.replace(' style="display:none"', "").replace(/<button.*?<\/button>/, "");
+    }, [1, 2, 3].map(card).join(""));
+    expect(await turns(s, 2)).toEqual([
+      "leiste-zu-ende",
+      expect.stringMatching(/^fertig: 2 Knöpfe .* nicht gedrückt$/),
+    ]);
+    expect(s.page.pressed).toHaveLength(1);
+  });
+
+  it("ein Karussell, das nur Vorhandenes zeigt, dreht er einmal ganz herum", async () => {
+    let at = 1;
+    const show1 = (n: number) =>
+      [1, 2, 3].map((i) => (i === n ? `<ul>${course(i)}</ul>` : folded(i))).join("") + pager(NEXT);
+    const s = site((_, page) => {
+      at = (at % 3) + 1;
+      page.body = show1(at);
+    }, show1(1));
+    expect(await turns(s, 2)).toEqual(["leiste-zu-ende", "fertig"]);
+    expect(s.page.pressed).toHaveLength(3);
+  });
+
+  it("baut sich die Seite beim Warten auf den Host neu auf, sucht er den Knopf noch einmal", async () => {
+    const s = site((_, page) => page.ask("/kurse?seite=2", "beantwortet", { done: () => show(page, 2) }));
+    const slot = async <T>(_: string, fn: () => Promise<T>) => {
+      s.page.body = s.page.body.replace("›", "»");
+      return fn();
+    };
+    expect(await turns(s, 1, { slot })).toEqual(["Singen"]);
+  });
+
+  it("ohne Antwort dauert ein Klick, der nichts bewirkt, nur ein paar Takte; mit Antwort wartet er auf die Kurse", async () => {
+    await turns(
+      site(() => undefined),
+      1,
+    );
+    expect(Date.now()).toBeLessThanOrEqual(2000);
+    const slow = site((_, page) =>
+      page.ask("/liste?s=2", "beantwortet", { done: () => void setTimeout(() => show(page, 2), 8000) }),
+    );
+    expect(await turns(slow, 1)).toEqual(["Singen"]);
+  });
+
+  it("drückt er nichts, weil der Knopf ein Formular absendet, steht das da", async () => {
+    const form = `<form method="post"><ul>${course(1)}</ul><button>Weitere Termine laden</button></form>`;
+    expect(
+      await turns(
+        site(() => undefined, form),
+        1,
+      ),
+    ).toEqual(["fertig: Der Knopf sendet ein Formular ab"]);
   });
 });

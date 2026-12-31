@@ -1,6 +1,6 @@
 import { load } from "cheerio";
 import { describe, expect, it } from "vitest";
-import { ENTRY } from "./next-page.ts";
+import { BUTTONS, ENTRY } from "./next-page.ts";
 import { addedPart, isControl, leftOver, newsIn, type TurnTarget, turnPlan, turnTargets } from "./turn-targets.ts";
 
 const LIST = "https://verein.example.org/kurse";
@@ -8,7 +8,7 @@ const LIST = "https://verein.example.org/kurse";
 const marked = (html: string) => {
   const $ = load(html, null, false);
   let keys = 0;
-  $("a, button, [role=button]")
+  $(BUTTONS)
     .filter((_, el) => $(el).attr("hidden") === undefined)
     .each((i, el) => {
       $(el).attr("data-zp", String(i));
@@ -100,6 +100,18 @@ describe("turnTargets: welche Knöpfe in Frage kommen (Plan 0103, E3)", () => {
     for (const html of [next("/event/3/77"), next("#"), `<a href="/blog">Blog</a>`]) expect(left(html)).toBeUndefined();
   });
 
+  it("ein `div`, das „load-more“ heißt, ist ein Knopf: das innerste, und nicht das Wort in einem echten", () => {
+    const more = `<div class="load-more">Mehr laden</div>`;
+    const got = [
+      `<div class="load-more-wrap">${more}</div>`,
+      `<div class="load-more-wrap"><button>Mehr laden</button></div>`,
+      `<button><span class="load-more">Mehr laden</span></button>`,
+      `<input type="button" value="Mehr laden">`,
+    ];
+    for (const html of got) expect(short(targets(html))).toEqual(["mehr mehr laden"]);
+    expect(targets(`<div class="load-more">Lädt …</div>`)).toEqual([]);
+  });
+
   it("eine Zahl in der Beschriftung macht keinen anderen Knopf", () => {
     expect(short(targets(`<button>Weitere 8 Termine laden</button>`))).toEqual(["mehr weitere 0 termine laden"]);
   });
@@ -173,6 +185,46 @@ describe("turnPlan: welcher Knopf als nächster (Plan 0103, E3)", () => {
     expect(left(n(2))).toBe("Seite 2 lässt sich nicht öffnen");
     expect(left({ ...go(), isLink: true })).toBe("„Nächste Seite“ lässt sich nicht öffnen");
     expect(left(go())).toBeUndefined();
+  });
+
+  it("bewirkt ein Knopf zum Nachladen nie etwas, fehlt vielleicht etwas; führte er bis hierher, ist er am Ende", () => {
+    const plan = turnPlan(1);
+    plan.next([more("a")]);
+    plan.pressed(false);
+    expect([plan.next([more("a")]), plan.left()]).toEqual(["fertig", "Ein Knopf zum Nachladen bewirkte nichts"]);
+    const led = turnPlan(1);
+    for (const isTurned of [true, false]) {
+      led.next([more("a")]);
+      led.pressed(isTurned);
+    }
+    expect([led.next([more("a")]), led.left()]).toEqual(["fertig", undefined]);
+  });
+
+  it("verschwindet ein Knopf, bevor er dran war, fehlt vielleicht etwas; nicht, wenn er der Zwilling des gedrückten war", () => {
+    const leftWith = (before: TurnTarget[], now: TurnTarget[]) => {
+      const plan = turnPlan(1);
+      plan.next(before);
+      plan.pressed(true);
+      plan.nextBar(now);
+      while (typeof plan.next(now) === "object") {
+        plan.pressed(true);
+        plan.nextBar(now);
+      }
+      return plan.left();
+    };
+    const GONE = "Ein Knopf verschwand, bevor er dran war";
+    expect(leftWith([go(), more("a")], [])).toBe(GONE);
+    expect(leftWith([go(), more("a")], [go(), more("a")])).toBeUndefined();
+    // Oben und unten dieselbe Leiste: Auf der letzten Seite fehlen beide
+    expect(leftWith([n(1), n(2), n(1, "leiste 1"), n(2, "leiste 1")], [])).toBeUndefined();
+    expect(leftWith([n(1), n(2), n(1, "leiste 1"), n(2, "leiste 1"), n(3, "leiste 1")], [])).toBe(GONE);
+  });
+
+  it("nennt die Leiste höhere Seiten, aber nicht die nächste, und hat sie keinen Pfeil, steht das im Bericht", () => {
+    const plan = turnPlan(1);
+    expect([plan.next([n(1), n(5)]), plan.left()]).toEqual(["fertig", "Seite 2 lässt sich nicht öffnen"]);
+    const last = turnPlan(3);
+    expect([last.next([n(1), n(2)]), last.left()]).toEqual(["fertig", undefined]);
   });
 
   it("wechselt die Leiste, sagt er das vorher", () => {
@@ -312,7 +364,7 @@ describe("leftOver: Endet die Liste, obwohl noch etwas weiterführt? (Plan 0103,
     const page = (body: string) => ({ html: marked(body), finalUrl: LIST, first: LIST });
     return leftOver({ start: page(before), end: page(html), shown: new Map(Object.entries(shown)) });
   };
-  const HIDDEN = "Ein weiterer Knopf ist nicht sichtbar";
+  const HIDDEN = "Ein Knopf ist nicht sichtbar";
 
   it("in einem Reiter, der zu ist, auch neben einem Knopf, den der Lauf drückte", () => {
     expect(left(more("hidden"))).toBe(HIDDEN);
@@ -330,6 +382,20 @@ describe("leftOver: Endet die Liste, obwohl noch etwas weiterführt? (Plan 0103,
     // War es von Anfang an verborgen, ist es nicht der Knopf, der gerade verschwand
     expect(left(more("hidden"), { [label]: ["alt"] }, more() + more("hidden"))).toBe(HIDDEN);
     expect(left(pager(`<button>1</button><button hidden>›</button>`))).toBeUndefined();
+  });
+
+  it("nicht die verborgene Leiste fürs Handy, wenn sie dasselbe tut wie die sichtbare", () => {
+    const bar = (tail: string, wrap = "") =>
+      `<div ${wrap}>${pager(["1", "2", "›"].map((t) => `<button ${tail.replace("#", t)}>${t}</button>`).join(""))}</div>`;
+    const hidden = (tail: string) => bar(`hidden ${tail}`);
+    expect(left(bar(`onclick="seite('#')"`) + hidden(`onclick="seite('#')"`))).toBeUndefined();
+    expect(left(more(`data-liste="kurse"`) + more(`hidden data-liste="kurse"`))).toBeUndefined();
+    const links = pager(["1", "2", "›"].map((t) => `<a href="#">${t}</a>`).join(""));
+    expect(left(links + links.replaceAll("<a", "<a hidden"))).toBe(HIDDEN);
+    // Eine andere Liste, oder das HTML sagt nicht, was der Knopf tut: Dann steht er im Bericht
+    expect(left(bar(`onclick="seite('#')"`) + hidden(`onclick="treffen('#')"`))).toBe(HIDDEN);
+    expect(left(bar("") + hidden(""))).toBe(HIDDEN);
+    expect(left(bar(`class="a"`) + hidden(`class="a"`))).toBe(HIDDEN);
   });
 
   it("sendet er ein Formular ab, steht das da; Abgeschaltetes und andere Links zählen nicht", () => {

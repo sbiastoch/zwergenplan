@@ -6,6 +6,7 @@ import { type CheerioAPI, load } from "cheerio";
 import { PAGE_NOISE } from "./calendar-end.ts";
 import {
   ARROW,
+  BUTTONS,
   type Element,
   ENTRY,
   isListPage,
@@ -95,19 +96,40 @@ export function turnTargets({ html, finalUrl, first }: { html: string; finalUrl:
 /** Je Beschriftung und für alle Leisten zusammen: die Namen im letzten Stand, der so etwas zeigte */
 export type Shown = ReadonlyMap<string, readonly string[]>;
 const kindOf = (t: TurnTarget) => (t.own === undefined ? (t.bar.split(" ")[0] ?? "") : t.bar);
-const keyOf = (t: TurnTarget) => t.own ?? (t.bar.split(" ").at(-1) as string);
+const keyOf = (t: TurnTarget) => t.own ?? t.bar.split(" ").at(-1) ?? t.bar;
 
 interface OpenPage {
   html: string;
   finalUrl: string;
   first: string;
 }
+/** Attribute, die nur sagen, wie etwas aussieht und wie es heißt, nicht, was es tut */
+const LOOKS = new RegExp(`^(?:class|id|style|type|role|title|tabindex|hidden|aria-.*|${MARK}|${KEY})$`);
+/**
+ * Was eine Leiste oder ein Knopf tut, soweit es im HTML steht: Ziele, `onclick`, `data-…`. Viele Websites haben eine Leiste
+ * für Handys und eine für breite Fenster, und eine davon ist verborgen. Sagt das HTML nichts, bleibt offen, ob es zwei sind
+ */
+const deedsOf = ($: CheerioAPI, el: Element): string | undefined => {
+  const all = [...$(el).find(BUTTONS).toArray(), el].map((e) =>
+    Object.entries($(e).attr() ?? {})
+      .filter(([name, value]) => !LOOKS.test(name) && !/^(?:#|javascript:.*)?$/i.test(value))
+      .map(([name, value]) => `${name}=${value}`)
+      .sort()
+      .join(" "),
+  );
+  return all.some((deeds) => deeds !== "") ? all.join("\n") : undefined;
+};
+
 /** Was weiterführen könnte, je Beschriftung wie in `Shown`: `hidden` sah man noch nie, `blocked` drückt der Lauf nicht */
 function untouched({ html, finalUrl, first }: OpenPage) {
   const $ = load(html);
   const hidden = new Map<string, Set<Element>>();
   let blocked: string | undefined;
-  for (const el of $("a, button, [role=button]").toArray()) {
+  const elements = $(BUTTONS).toArray();
+  const seen = new Set(elements.map((el) => pagerOf($, el) ?? el).filter((el) => $(el).is(`[${KEY}]`)));
+  const known = new Set([...seen].map((el) => deedsOf($, el)));
+  known.delete(undefined);
+  for (const el of elements) {
     if (isOff($, el)) continue;
     const labels = labelsOf($, el);
     const pager = pagerOf($, el);
@@ -121,7 +143,7 @@ function untouched({ html, finalUrl, first }: OpenPage) {
     if ($(el).is(`[${MARK}]`)) {
       if (isSubmit($, el)) blocked ??= "Der Knopf sendet ein Formular ab";
       else if (isNext && !isInList) blocked ??= "„Nächste Seite“ führt aus der Liste";
-    } else if (isInList && !$(pager ?? el).is(`[${KEY}]`)) {
+    } else if (isInList && !seen.has(pager ?? el) && !known.has(deedsOf($, pager ?? el))) {
       const kind = pager ? "leiste" : isNext ? "nächste" : sameLabel(more ?? "");
       hidden.set(kind, (hidden.get(kind) ?? new Set()).add(pager ?? el));
     }
@@ -142,7 +164,7 @@ export function leftOver(o: { start: OpenPage; end: OpenPage; shown: Shown }): s
   const isRebuilt = ([kind, all]: [string, Set<Element>]) =>
     !before.has(kind) &&
     all.size <= (o.shown.get(kind) ?? []).filter((key) => $(`[${KEY}="${key}"]`).length === 0).length;
-  return [...hidden].every(isRebuilt) ? undefined : "Ein weiterer Knopf ist nicht sichtbar";
+  return [...hidden].every(isRebuilt) ? undefined : "Ein Knopf ist nicht sichtbar";
 }
 
 interface Bar {
@@ -227,6 +249,9 @@ export function turnPlan(number: number) {
       shown.set(kind, [...new Set(targets.filter((t) => kindOf(t) === kind).map(keyOf))]);
     return button(bar(targets));
   };
+  /** Knöpfe und Leisten, die einmal dran gewesen wären, und was sie zuletzt zeigten; dazu dasselbe von gedrückten */
+  const waiting = new Map<string, string>();
+  const used = new Set<string>();
   let last: TurnTarget | undefined;
   /** Leiste, in der zuletzt etwas geschah */
   let current: string | undefined;
@@ -251,6 +276,17 @@ export function turnPlan(number: number) {
       mine.find((t) => t.kind === "mehr" && !state.done.has(t.own ?? ""))
     );
   };
+  /** Oben und unten dieselbe Leiste: Verschwindet die eine mit der anderen, fehlt nichts */
+  const lookOf = (bar: string, targets: readonly TurnTarget[]) =>
+    of(targets, bar)
+      .map((t) => `${t.kind} ${t.page ?? ""}`)
+      .join();
+  /** Merkt sich, was dran wäre, und dass `target` jetzt dran ist */
+  const note = (names: readonly string[], targets: readonly TurnTarget[], target: TurnTarget) => {
+    for (const bar of names.filter((b) => pick(b, targets) !== undefined))
+      for (const { own } of of(targets, bar)) waiting.set(`${bar} ${own ?? ""}`, own ?? lookOf(bar, targets));
+    used.add(target.own ?? lookOf(target.bar, targets));
+  };
   const endBar = (state: Bar) => {
     state.isDone = state.resume === undefined || state.at >= state.resume;
     if (!state.isDone) state.at = state.resume ?? state.at;
@@ -269,12 +305,22 @@ export function turnPlan(number: number) {
         ...names.filter(isGroup),
       ];
       const target = order.map((b) => pick(b, targets)).find((t) => t !== undefined);
-      if (!target) return "fertig";
+      if (!target) {
+        for (const bar of names) {
+          const { at } = stateOf(bar, targets);
+          const beyond = of(targets, bar).flatMap(({ page }) => (page !== undefined && page > at + 1 ? [page] : []));
+          if (beyond.length > 0) reasons.push(`Seite ${at + 1} lässt sich nicht öffnen`);
+        }
+        if ([...waiting.values()].some((look) => !used.has(look)))
+          reasons.push("Ein Knopf verschwand, bevor er dran war");
+        return "fertig";
+      }
       if (current !== undefined && target.bar !== current) {
         current = undefined;
         return "leiste-zu-ende";
       }
       last = target;
+      note(names, targets, target);
       return { ...target, to: stateOf(target.bar, targets).at + 1 };
     },
     /** Der Knopf, den `next` nannte, in einem neueren Stand der Seite */
@@ -283,6 +329,11 @@ export function turnPlan(number: number) {
       const target = last && pick(last.bar, targets);
       if (target) last = target;
       return target;
+    },
+    /** Führt derselbe Knopf noch weiter, oder die Leiste, zu der er gehört? */
+    goesOn(all: readonly TurnTarget[]): boolean {
+      const target = last && pick(last.bar, named(all));
+      return target !== undefined && target.own === last?.own;
     },
     pressed(isTurned: boolean): void {
       const state = last && bars.get(last.bar);
@@ -299,6 +350,8 @@ export function turnPlan(number: number) {
       else state.done.add(own);
       if (page !== undefined) reasons.push(`Seite ${page} lässt sich nicht öffnen`);
       else if (isLink) reasons.push("„Nächste Seite“ lässt sich nicht öffnen");
+      // Führte er bis hierher, ist er am Ende; ein Pfeil gehört vielleicht zu einer Bilderschau
+      else if (own !== undefined && !state.pressed.has(own)) reasons.push("Ein Knopf zum Nachladen bewirkte nichts");
     },
     /** `targets`: was nach dem letzten Klick dasteht */
     nextBar(all: readonly TurnTarget[]): void {

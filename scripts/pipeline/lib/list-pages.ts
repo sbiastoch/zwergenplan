@@ -23,7 +23,7 @@ interface List {
 export type TurnOutcome =
   | { kind: "seite"; page: Fetched }
   /** Hier geht es nicht weiter, vielleicht in einer anderen Leiste der Seite */
-  | { kind: "leiste-zu-ende" }
+  | { kind: "leiste-zu-ende"; isUnfolded?: boolean }
   /** `left`: Hier ginge es vielleicht weiter, aber der Klick bewirkte nichts */
   | { kind: "fertig"; left?: string | undefined }
   | { kind: "gesperrt"; reason: string }
@@ -173,6 +173,7 @@ export async function followList(o: {
       more.push({ url, ok: true, chars: shown.text.length });
     }
     contents.set(contentOf(shown.text), undefined);
+    turnedDetails.push(...(shown.details ?? []));
     for (const k of entriesOf(shown.text)) known.add(k);
     const base = stands.length;
 
@@ -226,7 +227,9 @@ export async function followList(o: {
         return settled(r.left);
       }
       if (r.kind === "leiste-zu-ende") {
-        endBar(atLast());
+        const stop = atLast();
+        // Klappte sie nur auf, was schon im Text stand, ist alles gelesen
+        endBar(r.isUnfolded && stop.end === "ende" ? { ...stop, isRepeated: true } : stop);
         continue;
       }
       hasTurned = true;

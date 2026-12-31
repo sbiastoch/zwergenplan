@@ -21,7 +21,7 @@ Der Bericht des Nachtlaufs nannte seit Wochen Listen, bei denen es weitergeht, o
 7. **Kam eine Seite nicht, sagt der Lauf das.** Welche Anfrage die Liste ist, verrät keine Website. Deshalb zählt nach einem Klick jede einzeln (`requestLog`, `scripts/pipeline/lib/turn-requests.ts`): Blieb eine ohne Antwort, und steht nichts Neues da, ist die Liste gestört, auch wenn ein Zähler daneben antwortete. Als Nebengeräusch gilt nur, was bei einem Klick mit neuen Terminen fehlte und nie zuvor etwas lieferte. Steht nur ein neuer Tag da, kann das der Kopf eines Kalenders sein, dessen Kurse fehlen. Im Zweifel steht es im Bericht, und fehlt eine Stelle, die schon lieferte, ist die Liste gestört: Was dasteht, ist gelesen, der Bestand bleibt, und die nächste Nacht versucht es wieder.
 8. **Hängt der Knopf nur an, zählt das Neue** mit ein paar Zeilen Umgebung (`addedPart`). Was wörtlich schon im Text steht, steht nicht bei jedem Klick noch einmal da.
 
-9. **Was der Lauf nicht drücken konnte, sagt er:** einen Knopf in einem Reiter, der zu ist, einen, der ein Formular absendet, und einen neben einer Blätterleiste mit Links. Die Liste endet dann `ohne-weg`.
+9. **Was der Lauf nicht drücken konnte, sagt er:** einen Knopf in einem Reiter, der zu ist, einen, der ein Formular absendet, einen neben einer Blätterleiste mit Links, einen, der nichts bewirkt, und einen, der verschwand, bevor er dran war. Die Liste endet dann `ohne-weg`.
 
 ## Alternativen
 
@@ -33,7 +33,7 @@ Der Bericht des Nachtlaufs nannte seit Wochen Listen, bei denen es weitergeht, o
 ## Konsequenzen
 
 - **Mehr Abrufe** bei Kalendern, die eine Seite je Woche haben: bei der Gemeinde Linksrheinisch 34 je Nacht, nacheinander.
-- **Mehr Zeit** bei Listen hinter einem Knopf: gut zwei Sekunden je Klick, nebenläufig zu den übrigen Hosts.
+- **Mehr Zeit** bei Listen hinter einem Knopf: zwei bis drei Sekunden je Klick, bis zu 15, wenn die Seite auf eine Antwort nichts zeigt, nebenläufig zu den übrigen Hosts.
 - **Lücke:** Leitet eine Anfrage nach dem Klick um, sieht die Prüfung nur ihre erste Adresse. Bei einem Dokument prüft der Lauf, wo er landet.
 - **Tests mit echtem Chromium** (`pnpm test:browser`) sperren den Deploy von Code, nicht den von Daten.
 - **Zurück:** für Links `pagesPerList: 1`, für Knöpfe `turnsLists: false` (`scripts/pipeline/io/fetch-inputs.ts`), nie ein Revert (ADR 0050).

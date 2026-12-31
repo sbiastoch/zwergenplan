@@ -8,6 +8,7 @@
 import { type Browser, type BrowserContext, chromium, type Page, type Request, type Route } from "@playwright/test";
 import { RESOLVE_PREFIX } from "../lib/fetch.ts";
 import type { FetchedPage } from "../lib/html-extract.ts";
+import { BUTTONS } from "../lib/next-page.ts";
 import type { SeenRequest } from "../lib/turn-requests.ts";
 import { KEY, MARK } from "../lib/turn-targets.ts";
 import { type LivePage, SETTLE_TICK_MS, SETTLE_TIMEOUT_MS, type Turned, turner, withoutMarks } from "./browser-turn.ts";
@@ -74,10 +75,11 @@ interface BrowserDeps {
  * Nummeriert, was man sieht und drücken kann, und gibt allem darum herum einen Namen, der bleibt; läuft in der Seite.
  * `prefix` ist bei jedem Aufruf ein anderer: So trägt nach einem Wechsel des Dokuments nichts einen alten Namen.
  */
-function mark({ name, key, prefix }: { name: string; key: string; prefix: number }): void {
+function mark(o: { buttons: string; name: string; key: string; prefix: number }): void {
+  const { name, key, prefix } = o;
   for (const el of document.querySelectorAll(`[${name}]`)) el.removeAttribute(name);
   let [n, keys] = [0, 0];
-  for (const el of document.querySelectorAll("a, button, [role=button]")) {
+  for (const el of document.querySelectorAll(o.buttons)) {
     const { width, height } = el.getBoundingClientRect();
     const isSeen = width * height > 0 && el.checkVisibility({ visibilityProperty: true, opacityProperty: true });
     if (!isSeen) continue;
@@ -191,7 +193,7 @@ function livePage(page: Page, requests: readonly SeenRequest[]): LivePage {
     url: () => page.url(),
     async marked() {
       await within(page, page.waitForLoadState("domcontentloaded"));
-      await within(page, page.evaluate(mark, { name: MARK, key: KEY, prefix: calls++ }));
+      await within(page, page.evaluate(mark, { buttons: BUTTONS, name: MARK, key: KEY, prefix: calls++ }));
       return within(page, page.content());
     },
     async press(ref) {

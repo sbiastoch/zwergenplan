@@ -188,6 +188,11 @@ describe("hasPager: Es geht weiter, aber der Code findet den Weg nicht", () => {
     ["„Weitere Veranstaltungen“ ohne Zusatz", `<button>Weitere Veranstaltungen</button>`],
     ["„Eine Seite weiter springen“ außerhalb einer Leiste", `<button title="Eine Seite weiter springen"></button>`],
     ["„Nächste Seite“ ohne Adresse", `<a role="button">Nächste Seite</a>`],
+    [
+      "ein `div`, das „load-more“ heißt",
+      `<div class="load-more"><div class="mec-load-more-button">Mehr laden</div></div>`,
+    ],
+    ["ein `input`", `<input type="button" value="Weitere Kurse laden">`],
   ])("erste Seite: %s", (_, html) => {
     expect(goesOn(html)).toBe(true);
   });
@@ -196,6 +201,7 @@ describe("hasPager: Es geht weiter, aber der Code findet den Weg nicht", () => {
     expect(goesOn(`<div class="slider"><button>›</button></div>`)).toBe(false);
     expect(goesOn(pager(`<span>1</span><a href="?page=1">1</a>`))).toBe(false);
     expect(goesOn(`<a href="/ueber-uns">Mehr über uns</a>`)).toBe(false);
+    expect(goesOn(`<span class="text">Weitere Kurse</span><h2>Weitere Veranstaltungen</h2>`)).toBe(false);
   });
 
   it("nicht: ein Link auf ein anderes Dokument, der nur so klingt (Plan 0103, E1)", () => {

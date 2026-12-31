@@ -4,6 +4,8 @@
  * und als Nebengeräusch gilt nur, was bei einem Klick mit neuen Terminen fehlte.
  */
 
+import { CACHE_BREAKER } from "./normalize.ts";
+
 /** Anfrage der offenen Seite: `xhr`, `fetch`, ein Skript oder ein Dokument */
 export interface SeenRequest {
   url: string;
@@ -56,8 +58,8 @@ export function sourceOf({ url, method, body }: Pick<SeenRequest, "url" | "metho
   return `${method} ${host}${pathname.replace(/\d+/g, "0")} ${[...new Set(fields)].sort().join("&")}`;
 }
 
-/** Dieselbe Anfrage noch einmal, bis auf einen Zeitstempel */
-const exactOf = (r: SeenRequest) => `${r.method} ${r.url} ${r.body ?? ""}`.replace(/\d{10,}/g, "0");
+/** Dieselbe Anfrage noch einmal, bis auf einen Zeitstempel. „start=1767225600“ ist keiner: So blättert mancher Kalender */
+const exactOf = (r: SeenRequest) => `${r.method} ${r.url} ${r.body ?? ""}`.replace(CACHE_BREAKER, "$1");
 
 /**
  * Brachte der Klick die nächste Seite? „vielleicht“ ist ein neuer Tag oder ein paar neue Zeilen: Den Kopf „18.01. –
@@ -76,36 +78,41 @@ export function requestLog(requests: readonly SeenRequest[], host: string) {
   const sources = new Map<string, { url: string; asked: Set<string> }>();
   /** Stellen, die bei einem Klick mit neuen Terminen fehlten, etwa eine gesperrte Statistik */
   const noise = new Set<string>();
-  /** Stellen, die von selbst immer wieder dasselbe fragen */
+  /** Fragen, die eine Seite von selbst immer wieder stellt */
   const polls = new Set<string>();
   /** Was bei einem Klick mit neuen Terminen fehlte: sicher eine Lücke auf der Website selbst, oder nur vielleicht */
   const doubts: { firm?: string; weak?: string } = {};
   let since = 0;
+  /** Klicks, die etwas Neues brachten */
+  let turned = 0;
 
   const findPolls = () => {
     const rows = requests.slice(since).map((r, i) => ({ r, at: since + i, exact: exactOf(r), key: sourceOf(r) }));
     for (const { r, at, exact, key } of rows) {
       // Nach einer Antwort: Wer nach einem Fehler noch einmal fragt, will die Liste. Ein Dokument fragt nie von selbst
       const before = rows.filter((b) => b.exact === exact && b.r.state === "beantwortet" && (b.r.endedAt ?? at) <= at);
-      if (!r.isMove && !sources.has(key) && before.length >= REPEATS) polls.add(key);
+      if (!r.isMove && !sources.has(key) && before.length >= REPEATS) polls.add(exact);
     }
   };
   const sinceClick = () => {
     findPolls();
     return requests
       .slice(since)
-      .map((r) => ({ r, key: sourceOf(r) }))
-      .filter(({ key }) => !polls.has(key));
+      .map((r, i) => ({ r, at: since + i, key: sourceOf(r) }))
+      .filter(({ r }) => !polls.has(exactOf(r)));
   };
-  /** Ohne Antwort, auch nicht auf eine spätere Anfrage an dieselbe Stelle */
+  /**
+   * Ohne Antwort, auch nicht auf einen neuen Versuch: dieselbe Frage oder eine, die erst danach kam. Fragt die Seite nach
+   * zwei Räumen zugleich, sind es zwei, auch wenn beide an dieselbe Stelle gehen
+   */
   const missing = () => {
     const all = sinceClick();
-    return all.filter(
-      ({ r, key }, i) =>
-        r.state !== "beantwortet" &&
-        !(noise.has(key) && !sources.has(key)) &&
-        !all.slice(i + 1).some((o) => o.key === key && o.r.state === "beantwortet"),
-    );
+    return all.filter(({ r, key }, i) => {
+      if (r.state === "beantwortet" || (noise.has(key) && !sources.has(key))) return false;
+      const isRetry = (o: (typeof all)[number]) =>
+        exactOf(o.r) === exactOf(r) || r.state === "abgebrochen" || (r.endedAt !== undefined && o.at >= r.endedAt);
+      return !all.slice(i + 1).some((o) => o.key === key && o.r.state === "beantwortet" && isRetry(o));
+    });
   };
   /** Dieselbe Frage wurde schon einmal beantwortet: ein Zähler, denn die Liste fragt jedes Mal nach einer anderen Seite */
   const isRepeat = (r: SeenRequest): boolean => {
@@ -126,6 +133,8 @@ export function requestLog(requests: readonly SeenRequest[], host: string) {
     },
     /** Läuft noch etwas, auf das es ankommt? */
     isWaiting: (): boolean => missing().some(({ r }) => r.state === "offen"),
+    /** Bekam die Seite auf eine neue Frage Antwort? Dann kommt vielleicht gleich noch, was sie daraus macht */
+    isAnswered: (): boolean => sinceClick().some(({ r }) => r.state === "beantwortet" && !isRepeat(r)),
     /** Das Dokument, das der Klick zuletzt laden wollte */
     move: (): SeenRequest | undefined => requests.slice(since).findLast((r) => r.isMove),
     /**
@@ -150,20 +159,22 @@ export function requestLog(requests: readonly SeenRequest[], host: string) {
         sources.set(key, { url, asked: asked.add(exactOf(r)) });
       }
       if (news === "nichts") return;
+      turned++;
       for (const { r, key } of left) {
         noise.add(key);
         // Antwortet die Website selbst mit einem Fehler, fehlt vielleicht jedes Mal ein Teil der Liste
-        const isOwn = r.status !== undefined && new URL(r.url).host === host;
-        if (isOwn || (news === "vielleicht" && isSilent)) doubts.firm ??= reasonOf(r);
-        else if (news === "vielleicht") doubts.weak ??= reasonOf(r);
+        const isOwn = new URL(r.url).host === host;
+        if ((isOwn && r.status !== undefined) || (news === "vielleicht" && isSilent)) doubts.firm ??= reasonOf(r);
+        // Zeigte der Klick, was schon mitkam, war das Gesperrte vielleicht die Seite danach
+        else if (news === "vielleicht" || isOwn) doubts.weak ??= reasonOf(r);
       }
     },
     /**
-     * Fehlte bei jedem Klick etwas, das vielleicht die Liste war? Nicht, wenn eine andere Stelle nach mehreren Seiten
-     * gefragt wurde und jedes Mal antwortete: Dann war sie es, und es fehlte eine Statistik
+     * Fehlte bei jedem Klick etwas, das vielleicht die Liste war? Nicht, wenn eine andere Stelle bei jedem Klick, der
+     * etwas brachte, nach einer anderen Seite gefragt wurde und antwortete: Dann war sie es, und es fehlte eine Statistik
      */
     doubt(): string | undefined {
-      const isProven = [...sources.values()].some(({ asked }) => asked.size > 1);
+      const isProven = turned > 1 && [...sources.values()].some(({ asked }) => asked.size >= turned);
       return doubts.firm ?? (isProven ? undefined : doubts.weak);
     },
     /** Je Host eine Adresse, von der die Liste kommen kann */

@@ -64,7 +64,7 @@ const ZONE_CLOCK = /((?:Zeit|Time)\s*)\(\d{1,2}:\d{2}(?:\s*[ap]m)?\)/gi;
  * Unix-Zeit als Cache-Brecher in der Query (`?_=…`, `?v=…`). Nur dort: In JSON-Antworten kann dieselbe Zahl der
  * Beginn eines Termins oder eine ID sein (Arch-Review S1.2, M1).
  */
-const EPOCH = /([?&](?:_|t|ts|v|cb|time|timestamp)=)1[6-9]\d{8}(?:\d{3})?\b/g;
+export const CACHE_BREAKER = /([?&](?:_|t|ts|v|cb|time|timestamp)=)1[6-9]\d{8}(?:\d{3})?\b/g;
 
 const PATH_SESSION = /;jsessionid=[^?#&\s"'<>]*/gi;
 const QUERY_SESSION =
@@ -119,7 +119,7 @@ function normalizeValues(text: string): string {
     .replace(ISO_SECONDS, "<zeit>")
     .replace(CLOCK_SECONDS, "<zeit>")
     .replace(ZONE_CLOCK, "$1(<zeit>)")
-    .replace(EPOCH, "$1<zeit>")
+    .replace(CACHE_BREAKER, "$1<zeit>")
     .replace(PATH_SESSION, "")
     .replace(QUERY_SESSION, "$1<sid>");
 }

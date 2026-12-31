@@ -19,13 +19,22 @@ const NUMBER = /^(?:(?:gehe zu |zur )?(?:seite|page) )?(\d{1,3})(?: öffnen)?$/i
 export const LOAD_MORE =
   /^(?:mehr|weitere)\b.*\b(?:anzeigen|laden)$|^weitere (?:termine|veranstaltungen|kurse|events|eintr(?:ä|ae)ge|ergebnisse|inhalte)$/i;
 
+const NAMED_MORE = '[class*="load-more" i], [class*="loadmore" i], [class*="load_more" i]';
+/**
+ * Womit man blättert: Links und Knöpfe, dazu das `div` oder `span`, das manches Plugin „load-more“ nennt, statt einen
+ * Knopf zu nehmen; nur das innerste und nicht das Bild oder Wort in einem echten Knopf
+ */
+export const BUTTONS =
+  `a, button, [role=button], input[type=button], ` +
+  `:is(${NAMED_MORE}):not(:has(a, button, [role=button], input, ${NAMED_MORE}), a *, button *, [role=button] *)`;
+
 const tidy = (text: string | undefined) => (text ?? "").replace(/\s+/g, " ").trim();
 export type Element = Parameters<CheerioAPI>[0];
 
 /** Text, `aria-label` und `title`; ohne eigenen Text auch die Namen darin (ein Link um einen Knopf mit Pfeilbild) */
 export const labelsOf = ($: CheerioAPI, el: Element): string[] => {
   const named = (e: Element) => [$(e).attr("aria-label"), $(e).attr("title"), $(e).attr("alt")];
-  const text = tidy($(el).text());
+  const text = tidy($(el).is("input") ? $(el).attr("value") : $(el).text());
   const inside = text === "" ? $(el).find("[aria-label], [title], [alt]").toArray().flatMap(named) : [];
   return [text, ...named(el), ...inside].map(tidy).filter((t) => t !== "");
 };
@@ -168,7 +177,7 @@ export const leavesPage = (href: string, finalUrl: string): boolean => {
 export function hasPager(page: ListPage & { isRendered?: boolean | undefined }): boolean {
   const { html, finalUrl, first, number } = page;
   const $ = load(html);
-  return $("a, button, [role=button]")
+  return $(BUTTONS)
     .toArray()
     .some((el) => {
       const href = $(el).attr("href");
@@ -191,7 +200,7 @@ export function hasPager(page: ListPage & { isRendered?: boolean | undefined }):
 /** Steht neben der Blätterleiste noch ein eigener Knopf zum Nachladen? Vielleicht führt er eine zweite Liste weiter */
 export function hasMoreButton({ html, finalUrl }: Pick<ListPage, "html" | "finalUrl">): boolean {
   const $ = load(html);
-  return $("a, button, [role=button]")
+  return $(BUTTONS)
     .toArray()
     .some((el) => {
       const isLink = [el, ...$(el).parents("a[href]").toArray()].some((a) =>

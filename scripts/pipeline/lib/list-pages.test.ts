@@ -417,7 +417,7 @@ describe("followList: Links, und daneben ein Knopf (Plan 0103, Review der Stufe 
 });
 
 describe("followList drückt Knöpfe (Plan 0103, E2)", () => {
-  type Turn = Page | "leiste-zu-ende" | "fertig" | { left: string };
+  type Turn = Page | "leiste-zu-ende" | "aufgeklappt" | "fertig" | { left: string };
   /** Eine Seite, die nur ein Knopf weiterführt; `turns` sind die Antworten der Reihe nach, danach ist Schluss */
   const pressing = async (
     turns: Turn[],
@@ -433,6 +433,7 @@ describe("followList drückt Knöpfe (Plan 0103, E2)", () => {
     const turn = async (nextBar: boolean): Promise<TurnOutcome> => {
       asked.push(nextBar);
       const t = left.shift() ?? "fertig";
+      if (t === "aufgeklappt") return { kind: "leiste-zu-ende", isUnfolded: true };
       if (t === "fertig" || t === "leiste-zu-ende") return { kind: t };
       if ("left" in t) return { kind: "fertig", left: t.left };
       if (!("fails" in t)) return { kind: "seite", page: { ...base, text: textOf(), ...t } };
@@ -458,6 +459,11 @@ describe("followList drückt Knöpfe (Plan 0103, E2)", () => {
     const cards = { text: textOf("Miniclub", "Mehr erfahren"), details: [`${LIST}/miniclub`] };
     const r = await pressing([{ ...B, details: [`${LIST}/singen`] }, cards]);
     expect(r.details).toEqual([`${LIST}/singen`, `${LIST}/miniclub`]);
+  });
+
+  it("auch die Kursseiten, die der Browser schon vor dem ersten Klick zeigt", async () => {
+    const r = await pressing([], { shown: { details: [`${LIST}/turnen`] } });
+    expect(r.details).toEqual([`${LIST}/turnen`]);
   });
 
   it("ein endloser Kalender nimmt der Liste darunter nicht den Schutz, wenn sie heute nichts bringt", async () => {
@@ -529,8 +535,8 @@ describe("followList drückt Knöpfe (Plan 0103, E2)", () => {
       const shown = {
         text: textOf(course("Turnen", "11.01.2027"), course("Tanzen", "20.02.2027"), course("Yoga", "1.3.2027")),
       };
-      const r = await pressing([{ left: "Knopf nicht sichtbar" }], { shown });
-      expect(r.end).toEqual([2, "ohne-weg", "Knopf nicht sichtbar"]);
+      const r = await pressing([{ left: "Ein Knopf ist nicht sichtbar" }], { shown });
+      expect(r.end).toEqual([2, "ohne-weg", "Ein Knopf ist nicht sichtbar"]);
       expect(names(r.text).filter((n) => n === "Yoga")).toHaveLength(1);
     });
 
@@ -631,6 +637,9 @@ describe("followList drückt Knöpfe (Plan 0103, E2)", () => {
     }));
     const r = await pressing([open ?? "fertig"], { before: [{ ...closed, list: { more: true } }] });
     expect([r.end, r.text]).toEqual([[1, "ende", undefined], closed?.text]);
+    expect((await pressing(["aufgeklappt"])).end).toEqual([1, "ende", undefined]);
+    // Eine leere Seite davor ist damit nicht erklärt
+    expect((await pressing([B, EMPTY, "aufgeklappt"])).end[1]).toBe("unklar");
   });
 
   it("eine gewollte Grenze zählt auch Klicks; dahinter öffnet er nichts", async () => {

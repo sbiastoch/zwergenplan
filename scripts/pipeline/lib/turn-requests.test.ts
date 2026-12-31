@@ -112,6 +112,47 @@ describe("requestLog: Kam die Liste, oder fehlte etwas? (Plan 0103, E4)", () => 
     expect(b.failed()).toBe("/liste?s=3");
   });
 
+  it("fragt die Seite zwei Räume zugleich, macht der eine den anderen nicht wett", () => {
+    const both = () => {
+      const b = browser();
+      b.click(["/raum?id=1&s=1"], ["/raum?id=2&s=1"]);
+      b.log.learn("sicher");
+      b.log.begin();
+      return { b, one: b.ask("/raum?id=1&s=2", "offen"), two: b.ask("/raum?id=2&s=2", "offen") };
+    };
+    const failing = both();
+    failing.b.end(failing.one, "gescheitert");
+    failing.b.end(failing.two, "beantwortet");
+    expect(failing.b.failed("sicher")).toBe("/raum?id=1&s=2");
+    const slow = both();
+    slow.b.end(slow.two, "beantwortet");
+    expect(slow.b.log.isWaiting()).toBe(true);
+    // Wer nach dem Fehler noch einmal fragt, bekommt sie doch, und wer sich selbst überholt, braucht sie nicht mehr
+    failing.b.ask("/raum?id=1&s=2");
+    expect(failing.b.failed("sicher")).toBeUndefined();
+    // Mit anderer Adresse noch einmal, oder dieselbe Frage doppelt
+    const retried = both();
+    retried.b.end(retried.one, "gescheitert");
+    retried.b.end(retried.two, "beantwortet");
+    retried.b.ask("/raum?id=1&s=22");
+    expect(retried.b.failed("sicher")).toBeUndefined();
+    const doubled = both();
+    doubled.b.end(doubled.two, "beantwortet");
+    doubled.b.ask("/raum?id=1&s=2");
+    expect(doubled.b.log.isWaiting()).toBe(false);
+    const typed = browser();
+    const [old] = typed.click(["/liste?s=2", "offen"], ["/liste?s=3"]);
+    if (old) typed.end(old, "abgebrochen");
+    expect(typed.failed()).toBeUndefined();
+  });
+
+  it("blättert eine Liste nach Unix-Zeit, ist das jedes Mal eine andere Frage", () => {
+    const b = browser();
+    const at = (n: number) => `/kalender?start=${1_767_225_600 + n * 604_800}`;
+    b.click([at(1)], [at(2)], [at(3)], [at(4), "offen"]);
+    expect(b.log.isWaiting()).toBe(true);
+  });
+
   it("wer dauernd dasselbe fragt, hält niemanden auf, auch mit Zeitstempel", () => {
     const b = browser();
     b.click(["/neues?_=1767560000001"], ["/neues?_=1767560000002"], ["/neues?_=1767560000003", "offen"]);
@@ -180,7 +221,22 @@ describe("requestLog: Kam die Liste, oder fehlte etwas? (Plan 0103, E4)", () => 
 
     it("nein, wenn daneben etwas nach jeder Seite gefragt wird und antwortet, oder wenn genug Neues dasteht", () => {
       expect(doubtOf(twice(["/liste?"], ["/statistik", "gesperrt"]), "vielleicht")).toBeUndefined();
-      expect(doubtOf([[["/statistik", "gesperrt"]]], "sicher")).toBeUndefined();
+      const b = browser();
+      b.log.begin();
+      b.ask("", "gesperrt", { url: "https://statistik.example.net/" });
+      b.log.learn("sicher");
+      expect(b.log.doubt()).toBeUndefined();
+    });
+
+    it("ja, wenn die Website selbst etwas nicht hergibt und nichts anderes die Liste war", () => {
+      // Der Klick zeigt, was schon mitkam, und fragt die Seite danach an; die sperrt robots.txt
+      expect(doubtOf([[["/liste?s=3", "gesperrt"]]], "sicher")).toBeDefined();
+      // Nach einem einzigen Klick sagt eine Antwort noch nicht, ob sie die Liste oder ein Zähler war
+      expect(doubtOf([[["/zaehler"], ["/liste?s=3", "gesperrt"]]], "sicher")).toBeDefined();
+      expect(doubtOf(twice(["/liste?"], ["/statistik", "gesperrt"]), "sicher")).toBeUndefined();
+      // Der Zähler wurde nur einmal etwas Neues gefragt, bei drei Klicks
+      const counted = [2, 3, 3].map((n): Array<[string, State?]> => [[`/zaehler?n=${n}`], ["/liste", "gesperrt"]]);
+      expect(doubtOf(counted, "sicher")).toBeDefined();
     });
 
     it("ja, wenn die Liste diesmal schwieg und dafür eine neue Stelle fehlte", () => {

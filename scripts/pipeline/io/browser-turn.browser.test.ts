@@ -32,6 +32,11 @@ const MORE = `<button id="mehr">Weitere Termine laden</button>`;
 const replacing = (last: number, api = "/api/kurse?seite=") =>
   `$("#vor").onclick = async () => { if (at < ${last}) list.innerHTML = await get("${api}" + ++at); };`;
 
+/** Wie `replacing(2)`, aber die Kurse stehen erst `ms` nach der Antwort da */
+const late = (ms: number, api: string, first = "") =>
+  `$("#vor").onclick = async () => { if (at > 1) return; at++; ${first}
+     const t = await get("${api}" + 2); setTimeout(() => (list.innerHTML = t), ${ms}); };`;
+
 const SITE: Record<string, string> = {
   "/ersetzen": page(
     `${LIST}<ul class="pagination"><li><button>1</button></li><li><button>2</button></li><li><button>3</button></li></ul>`,
@@ -66,12 +71,31 @@ const SITE: Record<string, string> = {
     `<ul>${course(1)}</ul><ul id="liste" style="display:none">${course(2)}${course(3)}</ul>${MORE}`,
     `$("#mehr").onclick = () => { list.style.display = ""; $("#mehr").textContent = "Weniger anzeigen"; };`,
   ),
+  "/erst-aufklappen": page(
+    `<ul>${course(1)}</ul><ul id="liste" style="display:none">${course(2)}</ul><button id="mehr">Mehr anzeigen</button>`,
+    `$("#mehr").onclick = async () => {
+      if (list.style.display) { list.style.display = ""; $("#mehr").textContent = "Weitere Termine laden"; }
+      else if (at < 4) list.insertAdjacentHTML("beforeend", await get("/api/kurse?seite=" + (at = Math.max(at, 2) + 1))); };`,
+  ),
   "/karten": page(
     `<ul id="liste">${course(1)}${course(2)}</ul>${"<div><button>Mehr anzeigen</button></div>".repeat(12)}`,
     `document.querySelectorAll("button").forEach((b, i) => (b.onclick = () => {
       b.outerHTML = "<p>Beschreibung Nummer " + "abcdefghijkl"[i] + " ohne Termin</p>"; }));`,
   ),
+  "/ohne-knopf": page(
+    `${LIST}<div id="mehr" class="mec-load-more-button">Mehr laden</div>`,
+    `$("#mehr").onclick = async () => { list.innerHTML += await get("/api/kurse?seite=" + ++at); if (at === 3) $("#mehr").remove(); };`,
+  ),
   "/langsam": page(LIST + PAGER, replacing(2, "/api/langsam?seite=")),
+  // Erst ausblenden, dann einsetzen: Zwischen Antwort und neuer Liste ruht die Seite
+  "/spaet-eingesetzt": page(LIST + PAGER, late(600, "/api/langsam?seite=")),
+  "/spaet-geleert": page(LIST + PAGER, late(600, "/api/langsam?seite=", `list.innerHTML = "";`)),
+  "/spaet-nach-bildern": page(LIST + PAGER, late(6000, "/api/kurse?seite=")),
+  "/andere-ansicht": page(
+    LIST + PAGER,
+    `$("#vor").onclick = async () => { const t = await get("/api/kurse?seite=" + ++at); if (at > 2) return;
+       history.pushState({}, "", "/kurse-ansicht"); list.innerHTML = t; };`,
+  ),
   "/fehler": page(
     LIST + PAGER,
     `$("#vor").onclick = () => get("/api/kurse?seite=" + (++at < 3 ? 2 : 500)).then(
@@ -281,17 +305,20 @@ describe.concurrent("Listen hinter einem Knopf, mit Chromium (Plan 0103, E9)", (
   it.each<[string, string, number, number]>([
     ["die Seitenzahl ersetzt die Liste", "/ersetzen", 3, 3],
     ["der Knopf hängt an und verschwindet am Ende", "/anhaengen", 4, 4],
-    ["der erste Knopf bewirkt nichts, der zweite ist der richtige", "/erster-ohne-wirkung", 2, 2],
     ["der Knopf klappt nur auf, was schon im Text steht", "/aufklappen", 3, 1],
+    ["der Knopf klappt erst auf und lädt dann nach", "/erst-aufklappen", 4, 3],
     ["der Knopf liegt unter einem Cookie-Hinweis", "/cookie", 2, 2],
+    ["der Knopf ist ein `div`", "/ohne-knopf", 3, 3],
     ["die Antwort braucht vier Sekunden", "/langsam", 2, 2],
+    ["die Kurse stehen erst nach der Antwort da", "/spaet-eingesetzt", 2, 2],
+    ["dasselbe, und die Liste ist solange leer", "/spaet-geleert", 2, 2],
+    ["die Seite wartet nach der Antwort auf Bilder", "/spaet-nach-bildern", 2, 2],
     ["nebenher eine gesperrte Statistik", "/statistik", 3, 3],
     ["die Seite fragt ohne Pause nach", "/nachfragen", 3, 3],
     // Der einfache Abruf sah hier noch keinen Kurs, deshalb zählt auch der erste Stand im Browser
     ["die Seite baut sich laufend neu auf", "/baut-neu", 3, 4],
     ["die Leiste läuft im Kreis", "/kreis", 3, 3],
     ["der Link kommt erst nach dem Klick", "/link-danach", 3, 3],
-    ["ein Knopf führt auf eine andere Seite", "/fremd", 2, 2],
     ["die Kurse kommen als Skript", "/skript", 3, 3],
   ])("%s", async (_, path, count, pages) => {
     const r = await read(path);
@@ -319,8 +346,14 @@ describe.concurrent("Listen hinter einem Knopf, mit Chromium (Plan 0103, E9)", (
 
   it("ein Knopf in einem Reiter, der zu ist, steht im Bericht, auch wenn der andere fertig ist", async () => {
     const r = await read("/reiter");
-    expect(r.ended).toEqual([3, "ohne-weg", "Ein weiterer Knopf ist nicht sichtbar"]);
+    expect(r.ended).toEqual([3, "ohne-weg", "Ein Knopf ist nicht sichtbar"]);
     expect(r.courses).toEqual(expect.arrayContaining(NAMES.slice(0, 3)));
+  });
+
+  it("wechselt der Klick die Adresse, ohne zu laden, bleibt das Gelesene, und der Bericht nennt es", async () => {
+    const r = await read("/andere-ansicht");
+    expect(r.ended).toEqual([2, "ohne-weg", "Der Klick wechselte die Ansicht"]);
+    expect(r.courses).toEqual(NAMES.slice(0, 2));
   });
 
   it("wechselt nur der Kopf des Kalenders und die Kurse kommen nicht, ist die Liste gestört", async () => {
@@ -332,7 +365,7 @@ describe.concurrent("Listen hinter einem Knopf, mit Chromium (Plan 0103, E9)", (
   it.each([["/unsichtbar"], ["/durchsichtig"], ["/ohne-flaeche"]])(
     "ein Knopf, den man nicht sieht, wird nicht gedrückt: %s",
     async (path) => {
-      expect((await read(path)).ended).toEqual([1, "ohne-weg", "Knopf nicht sichtbar"]);
+      expect((await read(path)).ended).toEqual([1, "ohne-weg", "Ein Knopf ist nicht sichtbar"]);
     },
   );
 
@@ -356,8 +389,17 @@ describe.concurrent("Listen hinter einem Knopf, mit Chromium (Plan 0103, E9)", (
     expect(loading?.ended).toEqual([1, "ohne-weg", "Die Seite antwortet nicht mehr"]);
   });
 
+  it.each([
+    ["bewirkt nichts", "/erster-ohne-wirkung"],
+    ["führt auf eine andere Seite", "/fremd"],
+  ])("der erste Knopf %s: Der zweite kommt dran, und der Bericht nennt den ersten", async (_, path) => {
+    const r = await read(path);
+    expect(r.ended).toEqual([2, "ohne-weg", "Ein Knopf zum Nachladen bewirkte nichts"]);
+    expect(r.courses).toEqual(NAMES.slice(0, 2));
+  });
+
   it("ein neues Fenster lädt nicht einmal", async () => {
-    expect((await read("/fenster")).ended).toEqual([2, "ende", undefined]);
+    expect((await read("/fenster")).ended).toEqual([2, "ohne-weg", "Ein Knopf zum Nachladen bewirkte nichts"]);
     expect(seen.filter((r) => r.includes("neues-fenster"))).toEqual([]);
   });
 
