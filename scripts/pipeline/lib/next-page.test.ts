@@ -3,7 +3,10 @@ import { endsList, hasPager, nextPage, ownPart } from "./next-page.ts";
 
 const LIST = "https://verein.example.org/kurse";
 const pager = (inner: string) => `<main><p>Kurse</p></main><ul class="pagination">${inner}</ul>`;
-const goesOn = (html: string, number = 1) => hasPager({ html, number, finalUrl: LIST });
+const goesOn = (html: string, number = 1, o: { url?: string; first?: string; isRendered?: true } = {}) => {
+  const { url = LIST, first = url, ...rest } = o;
+  return hasPager({ html, number, finalUrl: url, first, ...rest });
+};
 const next = (html: string, o: { url?: string; number?: number; first?: string } = {}) => {
   const { url = LIST, number = 1, first = url } = o;
   return nextPage({ html, finalUrl: url, number, first });
@@ -88,6 +91,7 @@ describe("nextPage (Plan 0073, E1)", () => {
       expect(next(bar(35, true), { url: abs(35), number: 35, first })).toBeUndefined();
       expect(next(`<a href="${at(2)}" aria-disabled="true">Nächste Seite</a>`, { url: first })).toBeUndefined();
       expect(next(pager(`<a href="?page=2" class="disabled">2</a>`))).toBeUndefined();
+      expect(next(pager(`<li class="page-item disabled"><a href="?page=2">2</a></li>`))).toBeUndefined();
     });
 
     it("nur mit passender Beschriftung und nur um so viel, wie die Seite weiter ist", () => {
@@ -99,6 +103,26 @@ describe("nextPage (Plan 0073, E1)", () => {
       expect(next(`<a href="/termine/2">Nächste Seite</a>`, { url })).toBeUndefined();
     });
 
+    it("ist Seite 2 so erreicht, genügt ab da auch ein Pfeil: Eine Leiste in Dreierblöcken endet nicht bei 3", () => {
+      const [url, list] = ["https://verein.example.org/kurse/3", "https://verein.example.org/kurse/1"];
+      const at = { url, number: 3, first: list };
+      const blocks = `<a href="/kurse/1">1</a><a href="/kurse/2">2</a><span>3</span>`;
+      expect(next(pager(`${blocks}<a href="/kurse/4">›</a>`), at)).toBe("https://verein.example.org/kurse/4");
+      expect(next(`<a rel="next" href="/kurse/4">Weiter</a>`, at)).toBe("https://verein.example.org/kurse/4");
+      expect(next(pager(`${blocks}<a href="/kurse/5">›</a>`), at)).toBeUndefined();
+      // Seite 3 über `?page=3` sagt nichts über Zahlen im Pfad
+      expect(next(pager(`<a href="/kurse/4">›</a>`), { ...at, url: `${list}?page=3` })).toBeUndefined();
+    });
+
+    it("eine andere Sprache ist eine andere Liste", () => {
+      const url = "https://verein.example.org/de/kurse/1/7";
+      expect(next(pager(`<a href="/en/kurse/2/7">2</a>`), { url })).toBeUndefined();
+      expect(next(pager(`<a href="/kurse/2/7">2</a>`), { url })).toBe("https://verein.example.org/kurse/2/7");
+      expect(next(pager(`<a href="/de/kurse/2/7">2</a>`), { url: "https://verein.example.org/kurse/1/7" })).toBe(
+        "https://verein.example.org/de/kurse/2/7",
+      );
+    });
+
     it("fehlt nur das Sprachkürzel, gehört auch `/page/2` dazu", () => {
       const url = "https://verein.example.org/de/kurse";
       expect(next(pager(`<a href="/kurse/page/2">2</a>`), { url })).toBe(`${LIST}/page/2`);
@@ -108,6 +132,23 @@ describe("nextPage (Plan 0073, E1)", () => {
       const url = "https://verein.example.org/kurse/0/alle";
       expect(next(pager(`<a href="/kurse/1/alle">2</a>`), { url })).toBe("https://verein.example.org/kurse/1/alle");
     });
+  });
+
+  it.each([
+    ["Seite", "?page=2", `${LIST}?page=2`],
+    ["Zahl der gezeigten Kurse", "?offset=20", `${LIST}?offset=20`],
+    ["`/page/2`", "/kurse/page/2", `${LIST}/page/2`],
+  ])("ein Link „Weitere Termine laden“ zählt als letzter Weg, wenn sich nur eine Zahl ändert: %s", (_, href, url) => {
+    expect(next(`<a href="${href}">Weitere Termine laden</a>`)).toBe(url);
+    expect(next(`<a href="${href}">Mehr anzeigen</a>${pager(`<a href="?seite=2">2</a>`)}`)).toBe(`${LIST}?seite=2`);
+  });
+
+  it("nicht: „Weitere Termine“ auf einer Seite darunter oder ohne neue Zahl", () => {
+    expect(next(`<a href="/kurse/familien">Weitere Termine</a>`)).toBeUndefined();
+    expect(next(`<a href="?ansicht=alle">Mehr anzeigen</a>`)).toBeUndefined();
+    expect(next(`<a href="?page=1">Mehr anzeigen</a>`, { url: `${LIST}?page=1` })).toBeUndefined();
+    const perCourse = `<a href="?id=123">Weitere Termine</a><a href="?id=124">Weitere Termine</a>`;
+    expect(next(perCourse)).toBeUndefined();
   });
 
   it("„Eine Seite weiter springen“ heißt „Nächste Seite“", () => {
@@ -152,9 +193,27 @@ describe("hasPager: Es geht weiter, aber der Code findet den Weg nicht", () => {
     expect(goesOn(`<a href="${LIST}#oben">Nächste Seite</a>`, 2)).toBe(false);
   });
 
-  it("nicht: ein abgeschalteter Knopf", () => {
-    expect(goesOn(`<button disabled>Weitere Termine laden</button>`)).toBe(false);
-    expect(goesOn(pager(`<button aria-disabled="true">2</button>`))).toBe(false);
+  it("ein abgeschalteter Knopf zählt nur im Browser nicht: Ohne ihn hat ihn das Skript noch nicht eingeschaltet", () => {
+    for (const html of [
+      `<button disabled>Weitere Termine laden</button>`,
+      pager(`<button aria-disabled="true">2</button>`),
+    ]) {
+      expect(goesOn(html)).toBe(true);
+      expect(goesOn(html, 1, { isRendered: true })).toBe(false);
+    }
+    expect(goesOn(pager(`<a href="#" class="disabled">2</a>`))).toBe(false);
+  });
+
+  it("ein Link auf dieselbe Liste, dem `nextPage` nicht folgt, endet nicht still", () => {
+    expect(goesOn(`<a href="/kurse/familien">Weitere Termine</a>`)).toBe(true);
+    expect(goesOn(`<a href="?ansicht=alle">Mehr anzeigen</a>`)).toBe(true);
+    const url = "https://verein.example.org/kurse/1";
+    const two = `<a rel="next" href="/kurse/2">Weiter</a>`;
+    expect([next(two, { url }), goesOn(two, 1, { url })]).toEqual([undefined, true]);
+    const three = `${url}?page=3`;
+    expect(goesOn(pager(`<a href="/kurse/4">›</a>`), 3, { url: three, first: url })).toBe(true);
+    // auf der letzten Seite zeigt der Pfeil auf sie selbst
+    expect(goesOn(pager(`<a href="?page=3">›</a>`), 3, { url: three, first: url })).toBe(false);
   });
 
   it("nicht: die Zahl der Einträge je Seite, denn auf Seite 1 folgt die 2", () => {

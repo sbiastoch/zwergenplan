@@ -402,6 +402,8 @@ describe("Seite ohne Text (Hebamio seit Oktober 2026)", () => {
   it("kommt noch einmal aus dem Browser, und das Archiv behält beide Antworten auseinander", async () => {
     const { page, rendered, kept } = await load(SHELL, COURSES);
     expect(page).toMatchObject({ ok: true, art: "html", text: expect.stringContaining("Do 14.01.2027, 10:15 Uhr") });
+    // Ihre Folgeseiten lädt er deshalb auch im Browser
+    expect(page).toHaveProperty("isRendered", true);
     expect(rendered).toBe(1);
     expect(kept).toEqual([
       [SHELL, undefined],
@@ -413,6 +415,7 @@ describe("Seite ohne Text (Hebamio seit Oktober 2026)", () => {
     const xml = '<?xml version="1.0"?><urlset><url><loc>https://a.example/baer/</loc></url></urlset>';
     const short = await load(xml, SHELL, { url: "https://a.example/sitemap.xml" });
     expect(short).toMatchObject({ page: { ok: true }, rendered: 0 });
+    expect(short.page).not.toHaveProperty("isRendered");
     expect(await load("<p>https://a.example/baer/</p>", COURSES)).toMatchObject({ page: { ok: true }, rendered: 1 });
   });
 

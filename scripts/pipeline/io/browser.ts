@@ -1,8 +1,8 @@
 /**
  * Programmseiten mit `render: browser` (Plan 0032, E3) und solche, die ohne Browser keinen Text zeigen
  * (`io/fetch-inputs.ts`): Chromium über Playwright. Einzige Stelle der Pipeline mit Playwright-Import
- * (dependency-cruiser `playwright-only-in-pipeline-browser`). Der Browser startet erst beim ersten Abruf; Links werden
- * nie verfolgt, nur die angegebene Seite geladen.
+ * (dependency-cruiser `playwright-only-in-pipeline-browser`). Der Browser startet erst beim ersten Abruf und lädt nur
+ * die angegebene Seite; welchen Links der Lauf folgt, entscheidet `lib/list-pages.ts`.
  */
 import { type Browser, type BrowserContext, chromium } from "@playwright/test";
 import { RESOLVE_PREFIX } from "../lib/fetch.ts";

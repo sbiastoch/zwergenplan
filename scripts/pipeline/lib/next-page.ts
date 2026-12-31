@@ -30,8 +30,9 @@ const labelsOf = ($: CheerioAPI, el: Element): string[] => {
   return [text, ...named(el), ...inside].map(tidy).filter((t) => t !== "");
 };
 const OFF = "[disabled], [aria-disabled=true], .disabled";
-/** abgeschaltet, selbst oder der Knopf darin */
-const isOff = ($: CheerioAPI, el: Element): boolean => $(el).is(OFF) || $(el).children(OFF).length > 0;
+/** abgeschaltet, selbst, der Knopf darin oder der Eintrag der Leiste */
+const isOff = ($: CheerioAPI, el: Element): boolean =>
+  $(el).is(OFF) || $(el).children(OFF).length > 0 || $(el).parent("li").is(OFF);
 const numbersIn = (labels: readonly string[]) =>
   labels.flatMap((l) => (NUMBER.exec(l)?.[1] ? [Number(NUMBER.exec(l)?.[1])] : []));
 
@@ -66,11 +67,16 @@ function isSameList(nextUrl: string | URL, listUrl: string | URL): boolean {
   });
 }
 
-/** `/de/kurse/2` ohne das Sprachkürzel: Manche Website lässt es ab Seite 2 weg */
-const withoutLanguage = (url: URL): URL => {
-  const u = new URL(url);
-  u.pathname = u.pathname.replace(/^\/[a-z]{2}(?=\/)/, "");
-  return u;
+const LANGUAGE = /^\/[a-z]{2}(?=\/)/;
+/** Fehlt das Sprachkürzel (`/de/kurse/2`) nur in einer der Adressen, fehlt es in beiden: Manche Website lässt es ab Seite 2 weg */
+const alikeInLanguage = (urls: [URL, URL]): [URL, URL] => {
+  if (urls.every((u) => LANGUAGE.test(u.pathname))) return urls;
+  const [a, b] = urls.map((url) => {
+    const u = new URL(url);
+    u.pathname = u.pathname.replace(LANGUAGE, "");
+    return u;
+  });
+  return a && b ? [a, b] : urls;
 };
 
 /**
@@ -79,7 +85,7 @@ const withoutLanguage = (url: URL): URL => {
  */
 export function isListPage(url: string | URL, first: string | URL, page: number): boolean {
   if (isSameList(url, first)) return true;
-  const [here, list] = [withoutLanguage(new URL(url)), withoutLanguage(new URL(first))];
+  const [here, list] = alikeInLanguage([new URL(url), new URL(first)]);
   if (isSameList(here, list)) return true;
   const parts = here.pathname.split("/");
   return list.pathname.split("/").some((k) => {
@@ -93,7 +99,13 @@ export function isListPage(url: string | URL, first: string | URL, page: number)
   });
 }
 
-export interface ListPage {
+/** Trägt die Adresse eine Zahl, die der jetzigen fehlt: `?page=2`, `?offset=20`, `/page/2`? */
+const hasNewNumber = (url: URL, here: URL): boolean =>
+  (url.pathname === here.pathname &&
+    [...url.searchParams].some(([name, value]) => /^\d+$/.test(value) && value !== here.searchParams.get(name))) ||
+  (url.pathname !== here.pathname && /\/(?:page|seite)\/\d+\/?$/.test(url.pathname));
+
+interface ListPage {
   html: string;
   /** Adresse nach Weiterleitungen */
   finalUrl: string;
@@ -103,12 +115,16 @@ export interface ListPage {
   first: string;
 }
 
+const LOAD_MORE_RANK = 3;
+
 /** Adresse der nächsten Seite derselben Liste */
 export function nextPage({ html, finalUrl, number, first }: ListPage): string | undefined {
   const $ = load(html);
   const [list, here] = [parseUrl(first), parseUrl(finalUrl)];
   if (!list || !here) return undefined;
   here.hash = "";
+  // Kam diese Seite selbst über die Zahl im Pfad, ist belegt, dass dort die Seiten zählen und nicht die Kurse
+  const isByPath = !isSameList(here, list) && isListPage(here, list, number);
   const found = $("a[href]")
     .toArray()
     .flatMap((el): Array<{ url: string; rank: number }> => {
@@ -124,16 +140,22 @@ export function nextPage({ html, finalUrl, number, first }: ListPage): string | 
         if (labels.some((l) => NEXT.test(l))) return [{ url: url.href, rank: 1 }];
       }
       // Ein Pfeil oder `rel=next` allein kann auch zum nächsten Kurs führen („/kurse/1“ und „/kurse/2“)
-      if (!isSameList(url, list)) return [];
+      if (!isSameList(url, list) && !(isByPath && isListPage(url, list, number + 1))) return [];
       if ($(el).attr("rel") === "next") return [{ url: url.href, rank: 1 }];
-      return isPager && labels.some((l) => ARROW.test(l)) ? [{ url: url.href, rank: 2 }] : [];
+      if (isPager && labels.some((l) => ARROW.test(l))) return [{ url: url.href, rank: 2 }];
+      return labels.some((l) => LOAD_MORE.test(l)) && hasNewNumber(url, here)
+        ? [{ url: url.href, rank: LOAD_MORE_RANK }]
+        : [];
     });
-  return found.sort((a, b) => a.rank - b.rank)[0]?.url;
+  const best = found.sort((a, b) => a.rank - b.rank)[0];
+  // „Weitere Termine“ an jedem Kurs („?id=123“) blättert nicht weiter
+  const isPerEntry = best?.rank === LOAD_MORE_RANK && found.some((f) => f.url !== best.url);
+  return isPerEntry ? undefined : best?.url;
 }
 
 /** Führt der Link auf ein anderes Dokument? `#` und `javascript:` bleiben auf der Seite */
-const leavesPage = (href: string | undefined, finalUrl: string): boolean => {
-  if (!href || !URL.canParse(href, finalUrl)) return false;
+const leavesPage = (href: string, finalUrl: string): boolean => {
+  if (!URL.canParse(href, finalUrl)) return false;
   const [there, here] = [new URL(href, finalUrl), new URL(finalUrl)];
   there.hash = "";
   here.hash = "";
@@ -142,24 +164,30 @@ const leavesPage = (href: string | undefined, finalUrl: string): boolean => {
 
 /**
  * Geht es weiter, ohne dass `nextPage` den Weg findet? In der Leiste zählt nur die nächste Zahl, denn „20, 40, 60“ ist
- * die Zahl der Einträge je Seite. Auf späteren Seiten zählen nur sie und ein Link „Nächste Seite“, den `nextPage`
- * ablehnt: Einen Pfeil ohne Ziel zeigen viele Leisten auch auf der letzten Seite.
+ * die Zahl der Einträge je Seite. Ein Link zählt auf jeder Seite, wenn er „Nächste Seite“ heißt oder wie einer klingt,
+ * der weiterführt, und in derselben Liste bleibt; „Weitere Veranstaltungen“ auf eine andere zählt nicht. Ein Knopf oder
+ * Pfeil ohne Ziel zählt nur auf der ersten: Viele Leisten zeigen ihn auch auf der letzten Seite.
  */
-export function hasPager({ html, finalUrl, number }: Omit<ListPage, "first">): boolean {
+export function hasPager(page: ListPage & { isRendered?: boolean | undefined }): boolean {
+  const { html, finalUrl, first, number } = page;
   const $ = load(html);
   return $("a, button, [role=button]")
     .toArray()
     .some((el) => {
-      if (isOff($, el)) return false;
+      const href = $(el).attr("href");
+      // Ohne Browser hat das Skript einen Knopf vielleicht nur noch nicht eingeschaltet
+      if (isOff($, el) && (page.isRendered || href !== undefined)) return false;
       const labels = labelsOf($, el);
       const isPager = isInPager($, el);
       if (isPager && numbersIn(labels).includes(number + 1)) return true;
       const isNext = labels.some((l) => NEXT.test(l));
-      const isLink = leavesPage($(el).attr("href"), finalUrl);
-      if (isLink && isNext) return true;
-      if (number > 1) return false;
-      if (isPager && labels.some((l) => ARROW.test(l))) return true;
-      return !isLink && (isNext || labels.some((l) => LOAD_MORE.test(l)));
+      const isMore = labels.some((l) => LOAD_MORE.test(l));
+      const isArrow = isPager && labels.some((l) => ARROW.test(l));
+      if (href !== undefined && leavesPage(href, finalUrl)) {
+        const isOnward = isArrow || isMore || $(el).attr("rel") === "next";
+        return isNext || (isOnward && isListPage(new URL(href, finalUrl), first, number + 1));
+      }
+      return number === 1 && (isNext || isMore || isArrow);
     });
 }
 

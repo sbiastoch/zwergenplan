@@ -1,6 +1,6 @@
 # Plan 0103 – Listen weiterlesen, auch hinter einem Knopf
 
-Status: Review eingearbeitet
+Status: in Umsetzung
 Datum: 2026-12-31
 
 ## Anlass
@@ -46,11 +46,12 @@ Zwei Stufen, jede für sich auslieferbar: **Stufe 1** folgt mehr Links (E1), **S
 **E1 – Zuerst Links, ohne Browser (Stufe 1).** `nextPage` erkennt mehr:
 
 - Beschriftungen von Elementen im Link zählen mit (`aria-label`, `title`, `alt`), wenn der Link selbst keinen Text hat. „Eine Seite weiter springen“ gilt wie „Nächste Seite“.
-- Steht in der Beschriftung `number + 1` (in einer Blätterleiste) oder „Nächste Seite“, darf sich im Pfad die Seitenzahl ändern. `isListPage(url, first, page)`: Genau ein Abschnitt heißt auf der ersten Seite `k` und auf der Seite `page` `k + page - 1`; setzt man ihn auf `k` zurück, muss `isSameList` gelten. Ein Sprachkürzel am Anfang (`/de/`) darf in einer der beiden Adressen fehlen. Ein Pfeil allein genügt dafür nicht.
+- Steht in der Beschriftung `number + 1` (in einer Blätterleiste) oder „Nächste Seite“, darf sich im Pfad die Seitenzahl ändern. `isListPage(url, first, page)`: Genau ein Abschnitt heißt auf der ersten Seite `k` und auf der Seite `page` `k + page - 1`; setzt man ihn auf `k` zurück, muss `isSameList` gelten. Ein Sprachkürzel am Anfang (`/de/`) darf in genau einer der beiden Adressen fehlen. Ein Pfeil allein genügt dafür nicht, außer die Seite selbst wurde schon so erreicht.
+- „Weitere Termine laden“ zählt als letzter Weg, wenn sich an der Adresse nur eine Zahl ändert (`?offset=20`, `/page/2`) und alle solchen Links der Seite dasselbe Ziel haben.
 - Dieselbe Funktion prüft in `followList`, ob eine Weiterleitung noch auf der Liste ist.
-- Ein Link, der selbst oder dessen Knopf darin `disabled` oder `aria-disabled="true"` ist, führt nirgends hin.
+- Ein Link, der selbst, dessen Knopf darin oder dessen Eintrag der Leiste `disabled` oder `aria-disabled="true"` ist, führt nirgends hin. Ein abgeschalteter Knopf ohne Adresse zählt für `hasPager` nur im Browser nicht: Vorher hat ihn das Skript vielleicht nur noch nicht eingeschaltet.
 - `nextPage` gilt auch für Seiten aus dem Browser. Ihre Folgeseiten lädt ebenfalls der Browser (`render`), auch wenn die erste erst ohne ihn leer war (`isRendered`).
-- `hasPager` zählt in der Leiste nur noch `number + 1` statt jeder größeren Zahl; das nimmt den falschen Alarm bei „20, 40, 60“ weg. „Nächste Seite“ und „Weitere Termine“ (Veranstaltungen, Kurse, Events, Einträge, Ergebnisse, Inhalte) ohne Zusatz zählen auch außerhalb einer Leiste, damit Kunsthalle nicht mehr still endet, aber nicht als gewöhnlicher Link auf ein anderes Dokument.
+- `hasPager` zählt in der Leiste nur noch `number + 1` statt jeder größeren Zahl; das nimmt den falschen Alarm bei „20, 40, 60“ weg. „Nächste Seite“ und „Weitere Termine“ (Veranstaltungen, Kurse, Events, Einträge, Ergebnisse, Inhalte) ohne Zusatz zählen auch außerhalb einer Leiste, damit Kunsthalle nicht mehr still endet. Als Link auf ein anderes Dokument zählt nur „Nächste Seite“, und was sonst weiterführt (Pfeil, `rel=next`, „Weitere Termine“), wenn das Ziel in derselben Liste bleibt.
 
 Bleibt ein Blätterlink oder Knopf übrig, dem der Lauf nicht folgen kann, endet die Liste mit `ohne-weg`, nie mit `ende`.
 

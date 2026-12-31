@@ -135,9 +135,10 @@ async function fetchTask(
   Pick<Extract<PageOutcome, { ok: true }>, "text" | "details" | "list" | "isRendered"> & { finalUrl: string }
 > {
   const { number, first } = place;
-  const linked = ({ body, finalUrl }: { body: string; finalUrl: string }) => {
-    const next = nextPage({ html: body, finalUrl, number, first: first ?? finalUrl });
-    const list = next ? { next } : hasPager({ html: body, finalUrl, number }) ? { more: true as const } : undefined;
+  const linked = ({ body, finalUrl }: { body: string; finalUrl: string }, isRendered = false) => {
+    const page = { html: body, finalUrl, number, first: first ?? finalUrl };
+    const next = nextPage(page);
+    const list = next ? { next } : hasPager({ ...page, isRendered }) ? { more: true as const } : undefined;
     return {
       ...(task.detail ? { details: detailLinks(body, finalUrl, task.detail) } : {}),
       ...(task.kind === "html" && list ? { list } : {}),
@@ -149,7 +150,7 @@ async function fetchTask(
     const text = checked(page.status, programmeText("html", page.body, page.finalUrl));
     // Eine leere Seite belegt nicht, dass nichts mehr läuft. Als Fehler bleibt der Bestand, und der Bericht nennt sie
     if (isBlank(text, task.url)) throw blankError(text, ", auch im Browser");
-    return { text, finalUrl: page.finalUrl, isRendered: true as const, ...linked(page) };
+    return { text, finalUrl: page.finalUrl, isRendered: true as const, ...linked(page, true) };
   };
   if (task.render === "browser" && browser) return rendered(browser);
   if (task.kind === "pdf") return fetchPdf(task.url, keep);
