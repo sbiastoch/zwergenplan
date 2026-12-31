@@ -49,4 +49,4 @@ Trockenlauf der Pflege am 2026-12-31 mit den Angeboten von 138 Anbietern in vier
 ## Nachtrag (2026-12-31, ADR 0066)
 
 - **Punkt 2:** Auch die Terminseiten neuer Anbieter tragen `auto`. Ohne `auto` steht eine Seite nur noch im Katalog, wenn ein Mensch sie eingetragen hat oder sie älter ist als ADR 0066.
-- **Punkt 5:** Die Notbremse hält auch das Entdecken an. Die Zahl der Nachprüfungen je Nacht wächst mit dem Bestand, damit jedes Angebot weiter alle 30 Tage drankommt.
+- **Punkt 5:** Die Notbremse hält auch das Entdecken an. Eine eigene Höchstzahl für Nachprüfungen gibt es nicht (ADR 0063); reicht die Nacht nicht, kommt das älteste Urteil zuerst.

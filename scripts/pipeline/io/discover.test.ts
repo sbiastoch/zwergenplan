@@ -36,6 +36,8 @@ import { CatalogError, GateError } from "./discover-git.ts";
 import { type FetchResult, unitInputs } from "./fetch-inputs.ts";
 import { readRaw } from "./files.ts";
 import type { GeoOutcome, GeoResult } from "./geocode.ts";
+import { resetHttp } from "./http.ts";
+import { crawlFetcher, hostQueue } from "./site-crawl.ts";
 
 const fixtureCatalog: Provider[] = ProvidersFile.parse(
   parse(readFileSync(new URL("../../../tests/fixtures/providers.yaml", import.meta.url), "utf8")),
@@ -971,6 +973,35 @@ describe("Monatslauf (Plan 0098, D4)", () => {
     expect(searched.slice(0, 2)).toEqual(["fuerth Krabbelgruppe", "nuernberg Krabbelgruppe"]);
   });
 
+  it("ein Host mit großem Abstand hält die zweite Region nicht auf (ADR 0063)", async () => {
+    resetHttp();
+    const robots = "User-agent: *\nCrawl-delay: 600";
+    const fetchImpl = async (url: string | URL | Request) =>
+      String(url).endsWith("/robots.txt")
+        ? new Response(robots, { status: 200, headers: { "content-type": "text/plain" } })
+        : new Response(HOME, { status: 200, headers: { "content-type": "text/html" } });
+    const browser = { render: async () => Promise.reject(new Error("kein Browser")) };
+    const searched = new Set<string>();
+    const base = deps(two);
+    // 80 s Budget: Der Abstand passt in keinen Anteil. Ohne die Frist wartete der Lauf die 600 s ab
+    const r = await run(tempData(), two, {
+      regions: ["fuerth", "nuernberg"],
+      budgetMin: 80 / 60,
+      deps: {
+        ...base,
+        search: async (term, region, signal) => {
+          searched.add(region);
+          return base.search(term, region, signal);
+        },
+        crawlFetch: (scope, signal) => crawlFetcher(scope, { queue: hostQueue(), browser, fetchImpl, signal }),
+      },
+    });
+    resetHttp();
+    expect([...searched]).toEqual(["fuerth", "nuernberg"]);
+    expect(r.regions[0]).toMatchObject({ region: "fuerth", incomplete: true });
+    expect(r.regions[0]?.klaerfaelle[0]?.grund).toContain("Zeit des Laufs reicht nicht");
+  });
+
   it("eine Suche ohne gültige Antwort wird einmal wiederholt, danach zählt sie als erledigt", async () => {
     const d = tempData();
     const base = deps({});
@@ -1114,9 +1145,45 @@ describe("Härte: Orte und Klärfälle (Plan 0050, E5)", () => {
       ohneAbruf: true,
       endsHost: true,
     });
-    const r = await run(tempData(), {}, { deps: { ...deps(one()), crawlFetch: slow } });
+    const d = tempData();
+    const r = await run(d, {}, { ...live, deps: { ...deps(one()), crawlFetch: slow } });
     expect(r.regions[0]?.rejected).toEqual([]);
     expect(r.regions[0]?.klaerfaelle[0]?.grund).toContain(reason);
+    // liegt am Lauf: zählt nicht gegen den Kandidaten, und die Region ist nicht fertig (Plan 0098, D3 und D4)
+    expect(stateOf(d).klaerfaelle[0]).toMatchObject({ url: SITE, anzahl: 0 });
+    expect(stateOf(d).entdeckt).toBeUndefined();
+  });
+
+  it("dasselbe im Ertragsbeweis: Klärfall am Lauf, Region nicht fertig", async () => {
+    const d = tempData();
+    const fetchInputs: DiscoverDeps["fetchInputs"] = async (plan, catalog) => {
+      const r = await fakeFetchInputs(plan, catalog);
+      const reason = `${KURSE}: Zeit des Laufs reicht nicht (Crawl-delay 60 s)`;
+      return {
+        ...r,
+        inputs: Object.fromEntries(
+          Object.entries(r.inputs).map(([id, x]) => [
+            id,
+            {
+              ...x,
+              units: x.units.map((u) => ({
+                ...u,
+                status: "fehler" as const,
+                klasse: "voruebergehend" as const,
+                reason,
+              })),
+            },
+          ]),
+        ),
+      };
+    };
+    await run(d, {}, { ...live, deps: { ...deps(one()), fetchInputs } });
+    expect(stateOf(d).klaerfaelle[0]).toMatchObject({
+      url: SITE,
+      anzahl: 0,
+      grund: expect.stringContaining("Zeit des"),
+    });
+    expect(stateOf(d).entdeckt).toBeUndefined();
   });
 
   const twin = fixtureCatalog.find((p) => p.role === "anbieter" && p.venues.length > 0);

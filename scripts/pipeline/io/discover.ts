@@ -78,6 +78,7 @@ import {
 import { anbieterVids } from "../lib/match.ts";
 import { placeholderWindow } from "../lib/placeholders.ts";
 import { rawsOf, venuesFrom } from "../lib/raw.ts";
+import { isTooLate } from "../lib/robots.ts";
 import {
   type CrawlFetch,
   type CrawlScope,
@@ -109,6 +110,7 @@ import {
 } from "./files.ts";
 import { type Geocoder, type GeoResult, knownPlaces, lookUpIn } from "./geocode.ts";
 import type { FreeDaysLoader } from "./holidays.ts";
+import { httpTimeIn, setHttpDeadline } from "./http.ts";
 import { callLlm, type Effort, type LlmCall, type LlmOptions } from "./llm.ts";
 import type { JudgeProvider } from "./provider-verdict.ts";
 import { fetchSource } from "./sources.ts";
@@ -425,6 +427,8 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
   for (const [i, region] of (isPaused ? [] : order).entries()) {
     // Jede Region bekommt ihren Anteil an der Restzeit, sonst käme die letzte nie dran
     if (!o.eval) regionEnd = elapsedMin() + (o.budgetMin - elapsedMin()) / (order.length - i);
+    // Auch die Abrufe: Ein Host mit großem `Crawl-delay` wartete sonst in die Zeit der nächsten Region hinein (ADR 0063)
+    setHttpDeadline(httpTimeIn((Math.min(regionEnd, o.budgetMin) - elapsedMin()) * 60_000));
     const regionName = REGIONS[region].name;
     const callsBefore = calls.length;
     let state = readDiscoverState(o.dataDir, region);
@@ -466,11 +470,14 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
     };
     /** Klärfall (Plan 0050, E5): ohne Wiedervorlage; im Trockenlauf nur im Bericht */
     let isCut = false;
-    const klaer = (find: Find, grund: string, art: KlaerfallArt, stufe: Stufe, orte?: Adopted["orte"]) => {
+    const klaer = (find: Find, grund: string, ursache: KlaerfallArt, stufe: Stufe, orte?: Adopted["orte"]) => {
+      // Die Frist der Abrufe sagt nichts über den Kandidaten
+      const late = isTooLate(grund);
+      const art = late ? "lauf" : ursache;
       report.klaerfaelle.push({ find, grund, stufe, ...(orte ? { orte } : {}) });
       log(`  ? ${find.name} (${find.url}): ${grund}`);
       // Zeit, Bremse oder Geocoder-Sperre hielten ihn auf, nicht ein einzelner Ausfall: Die Region ist nicht fertig
-      if (art === "lauf" && (geocoderBlocked || halted())) isCut = true;
+      if (late || (art === "lauf" && (geocoderBlocked || halted()))) isCut = true;
       if (!o.dryRun) state = addKlaerfall(state, find, grund, art, o.today);
     };
 
@@ -988,6 +995,7 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
     if (abort || broken) break;
   }
   regionEnd = Number.POSITIVE_INFINITY;
+  setHttpDeadline(httpTimeIn((o.budgetMin - elapsedMin()) * 60_000));
   brake ??= totalBrakeHit(calls, o.brakes);
   for (const state of states)
     writeJson(join(o.dryRun ? o.runDir : join(o.dataDir, "discover"), `${state.region}.json`), state);

@@ -315,6 +315,17 @@ const PAGES = {
 };
 
 describe("runPflege, Trockenlauf (Plan 0049, S1)", () => {
+  it("ein heute selbst aufgenommener Anbieter kommt erst im nächsten Lauf dran (Plan 0098, D1)", async () => {
+    const adopted = (on: string) =>
+      catalog.map((p) =>
+        p.id === P && p.role === "anbieter" ? { ...p, programme: p.programme.map((g) => ({ ...g, auto: on })) } : p,
+      );
+    const today = await pflege({ pages: PAGES, catalog: adopted(TODAY) });
+    expect([today.crawled, today.run.append, today.run.states.nuernberg?.gepflegt ?? []]).toEqual([[], [], []]);
+    const later = await pflege({ pages: PAGES, catalog: adopted("2026-09-01") });
+    expect(later.run.append).toHaveLength(1);
+  });
+
   it("neue Seite → würde anhängen; Kennung kanonisch, Auszug mit allen Seiten, kein zweiter Abruf, nichts nach data/", async () => {
     const { run, crawled, seen, runDir } = await pflege({ pages: PAGES });
     expect(run.append).toEqual([

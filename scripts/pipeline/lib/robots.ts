@@ -206,6 +206,10 @@ export function robotsFromResponse(status: number, body: string): RobotsState {
 
 const seconds = (ms: number) => `${Math.round(ms / 100) / 10} s`.replace(".", ",");
 
+const TOO_LATE = "Zeit des Laufs reicht nicht";
+/** Der Abruf scheiterte an der Frist des Laufs, nicht an der Seite */
+export const isTooLate = (reason: string): boolean => reason.includes(TOO_LATE);
+
 /**
  * Eine Anfrage ist an der Reihe: warten bis `Ende der vorigen + Abstand` (Plan 0063, E3), oder ablehnen, wenn das
  * hinter der Frist läge. Wie groß der Abstand ist, spielt keine Rolle (Plan 0102, E4; ADR 0063).
@@ -222,7 +226,7 @@ export function paceDecision(i: {
   const waitMs = delayMs === undefined || lastEndMs === undefined ? 0 : Math.max(0, lastEndMs + delayMs - i.now);
   if (i.now + waitMs < i.untilMs) return { waitMs };
   const why = i.ohneRobots ? "Abstand ohne lesbare robots.txt" : "Crawl-delay";
-  return { refuse: `Zeit des Laufs reicht nicht${delayMs ? ` (${why} ${seconds(delayMs)})` : ""}` };
+  return { refuse: `${TOO_LATE}${delayMs ? ` (${why} ${seconds(delayMs)})` : ""}` };
 }
 
 /** Statistik des Taktgebers je Host mit Abstand (`crawlDelayStats` in `io/http.ts`) */

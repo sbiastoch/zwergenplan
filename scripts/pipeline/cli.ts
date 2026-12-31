@@ -993,7 +993,7 @@ async function strassen() {
 
 /**
  * Pflege bekannter Anbieter (Plan 0049, E5). Exit 1 nur bei falschen Argumenten, G1 schon vor dem Lauf rot oder G2;
- * Abbruch und G1 rot an einem Anbieter enden geordnet (Ampel rot), Bremse und Zeitbudget nach `pflegeAmpel`.
+ * Abbruch und G1 rot an einem Anbieter enden geordnet (Ampel rot), Limit und Zeitbudget nach `pflegeAmpel`.
  */
 async function pflegeCmd() {
   const date = today();
