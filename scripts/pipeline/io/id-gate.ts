@@ -1,5 +1,5 @@
 /**
- * ID-Gate im Nachtlauf (ADR 0041, ADR 0066): nach dem Bearbeiten aller Anbieter und vor dem Build. Baut (a) und (b),
+ * ID-Gate im Nachtlauf (ADR 0041, ADR 0067): nach dem Bearbeiten aller Anbieter und vor dem Build. Baut (a) und (b),
  * bestimmt die Verluste je gated Einheit (`lib/id-gate.ts`) und lässt den Richter urteilen: `gleich` vererbt die ID
  * (`keepIds`), `fehlerhaft` und `entfallen` lassen das alte Angebot gehen, `unklar` stellt es strittig, und es bleibt
  * neben den neuen stehen. Lief der Richter nicht, hält das Gate die Einheit beim alten Stand (`holdUnit`, Grund

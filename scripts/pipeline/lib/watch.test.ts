@@ -213,7 +213,7 @@ describe("watchFindings (Plan 0048, E10)", () => {
     ]);
   });
 
-  it("ids: vom ID-Gate gehaltene Einheit mit Zahl und IDs, erst nach mehr als drei Nächten (ADR 0066)", () => {
+  it("ids: vom ID-Gate gehaltene Einheit mit Zahl und IDs, erst nach mehr als drei Nächten (ADR 0067)", () => {
     const held = (day: string, lost: string[]) =>
       ok({
         held: {

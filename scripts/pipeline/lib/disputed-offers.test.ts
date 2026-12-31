@@ -1,5 +1,5 @@
 /**
- * Strittige Angebote im Bestand, über mehrere Nächte (Plan 0100, Etappe 4; ADR 0066). Den Richter ersetzt `dispute`:
+ * Strittige Angebote im Bestand, über mehrere Nächte (Plan 0100, Etappe 4; ADR 0067). Den Richter ersetzt `dispute`:
  * Es macht strittig, was die neue Lesung nicht mehr trägt, wie das Gate nach einem `unklar`.
  */
 import { describe, expect, it } from "vitest";

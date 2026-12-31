@@ -431,6 +431,7 @@ function fakeSite(o: { text?: readonly string[]; failed?: FailureClass; picks?: 
       found.push(url);
       return pageAt(url);
     },
+    isSlow: async () => false,
     close: async () => undefined,
   };
   const choose: ChoosePages = {

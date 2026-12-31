@@ -112,6 +112,16 @@ describe("Nachricht", () => {
   });
 });
 
+describe("Teile", () => {
+  const long = [`## Seite 1: ${PREISE} (html)`, ...Array.from({ length: 30 }, (_, k) => `Kurs ${k}: ${k} €`)];
+  const parts = gapParts({ ...input([ask(["price"])]), text: [], more: sourceLines(long.join("\n")) }, 200);
+  it("auch eine gefundene Seite wird geteilt, jeder Teil nennt sie, und keiner ist leer", () => {
+    expect(parts.length).toBeGreaterThan(1);
+    for (const part of parts) expect(part[0]?.text).toBe(long[0]);
+    expect([...new Set(parts.flat().map((r) => r.n))]).toEqual(long.map((_, k) => k + 1));
+  });
+});
+
 describe("Antworten", () => {
   it("ein belegter Wert kennt seine Seite", () => {
     const [price] = read(input([ask(["price"])]), says({ wert: "90 €", lines: "10" }));

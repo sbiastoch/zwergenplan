@@ -262,7 +262,7 @@ const Pending = z.strictObject(pendingFields).superRefine(readRules);
 
 /**
  * Vom ID-Gate gehaltenes Ergebnis (Plan 0049, Nachtrag 2, B4): Es hätte IDs gekostet, und der Richter lief nicht
- * (`grenze`: Bremse, Zeit, Fehler). Die nächste Nacht richtet erneut. `unklar` schrieb der Lauf vor ADR 0066; heute wird
+ * (`grenze`: Bremse, Zeit, Fehler). Die nächste Nacht richtet erneut. `unklar` schrieb der Lauf vor ADR 0067; heute wird
  * dann nur das eine Angebot strittig (`disputed`).
  */
 const Held = z
@@ -506,7 +506,7 @@ export type FoundPlace = z.infer<typeof FoundPlace>;
  * Zustand je Anbieter in `data/raw/<providerId>.json` (Plan 0032, E5; Plan 0048, E4): je Einheit (Kennung aus
  * `lib/units.ts`) ein `UnitState`, dazu die Beilagen. Den Status des Anbieters berechnet `providerStatus`, er wird nicht
  * gespeichert. Dauerhafter Zustand der Pipeline, kein Vertrag der Website. Den Inhalt erzeugt nur `refreshProvider`
- * (`io/refresh.ts`, Regeln in `lib/refresh.ts`), die Urteile dazu (`verdict`, `auto`, `rereadFor`) `io/admission-step.ts`; das Entdecken kopiert bei Aufnahme nur seinen Ertragsbeweis hierher.
+ * (`io/refresh.ts`, Regeln in `lib/refresh.ts`), die Urteile dazu (`verdict`, `auto`, `rereadFor`) `io/admission-step.ts`, Ergänztes `io/gaps-step.ts`, Strittiges und Gehaltenes das ID-Gate (`io/id-gate.ts`); das Entdecken kopiert bei Aufnahme nur seinen Ertragsbeweis hierher.
  * Der Build in `pipeline nightly` macht daraus `data/offers.json`. Exportiert nach schema/provider-raw.schema.json.
  */
 export const ProviderRaw = z
@@ -526,7 +526,7 @@ export const ProviderRaw = z
     factPages: FactPages.optional(),
     /** letzte Suche nach solchen Seiten (Plan 0100, S5) */
     pageSearch: PageSearch.optional(),
-    /** Angebote, zu denen der Richter noch nichts sagen konnte (Plan 0100, G1; ADR 0066); setzt nur das ID-Gate */
+    /** Angebote, zu denen der Richter noch nichts sagen konnte (Plan 0100, G1; ADR 0067); setzt nur das ID-Gate */
     disputed: z.array(Disputed).min(1).optional(),
   })
   .superRefine((r, ctx) => {

@@ -141,6 +141,11 @@ export interface NightlyOptions {
  * E4). Kursseiten, die erst das Lesen braucht, haben bis zu seinem Ende Zeit.
  */
 const FETCH_SHARE = 0.5;
+/**
+ * Anteil der Restzeit für die Seiten, die der Schritt „Lücken“ sich gemerkt hat: Verlangt ein Host lange Pausen, bleibt
+ * danach noch Zeit zum Fragen. Was nicht hineinpasst, gilt als gestört, und das Ergänzte bleibt (ADR 0065, Punkt 7)
+ */
+const FACTS_SHARE = 0.25;
 /** Frist für das Abrufen der Seiten: ihr Anteil am Zeitbudget, auch für Läufe von Hand (Plan 0102, E4) */
 export const startFetchDeadline = (budgetMin = DEFAULT_BUDGET_MIN): void =>
   setHttpDeadline(httpTimeIn(FETCH_SHARE * budgetMin * 60_000));
@@ -411,6 +416,8 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
     const own: CallRecord[] = [];
     const facts = o.pageSearch && { choose: o.pageSearch.choose, fetcher: o.pageSearch.fetcher ?? factFetcher() };
     const archived = kept.length;
+    const deadlineAt = (share: number) => setHttpDeadline(httpTimeIn(share * (o.budgetMin - elapsedMin()) * 60_000));
+    if (facts) deadlineAt(FACTS_SHARE);
     try {
       const r = await runGaps({
         raws,
@@ -429,6 +436,7 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
               facts: {
                 ...facts,
                 all,
+                loaded: () => deadlineAt(1),
                 keep: (provider: string, page: Parameters<KeepFact>[0]) =>
                   kept.push({ provider, unit: SEARCH_UNIT, ...page }),
               },
@@ -457,6 +465,7 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
       return {};
     } finally {
       calls.push(...own);
+      if (facts) deadlineAt(1);
       await facts?.fetcher.close();
       if (kept.length > archived) rawPages = archive();
     }

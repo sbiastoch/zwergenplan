@@ -112,6 +112,14 @@ describe("Abruf gefundener Seiten", () => {
     });
     expect(await blocked.f.found(URL_, blocked.keep)).toMatchObject({ ok: false, klasse: "gesperrt" });
   });
+  it("langsam ist ein Host ab fünf Sekunden Abstand; ist die robots.txt nicht lesbar, sagt es der Abruf", async () => {
+    const isSlow = (delayOf: () => Promise<number | undefined>) =>
+      fetcher(async ({ url }) => ok(url, "Text"), { delayOf }).f.isSlow(URL_);
+    expect(await isSlow(async () => undefined)).toBe(false);
+    expect(await isSlow(async () => 4000)).toBe(false);
+    expect(await isSlow(async () => 5000)).toBe(true);
+    expect(await isSlow(() => Promise.reject(new RobotsError("sperrt", "gesperrt")))).toBe(false);
+  });
   it("ein langer `Crawl-delay` ist kein Hindernis: Der Abruf wartet ihn ab (ADR 0063)", async () => {
     const { f, keep } = fetcher(async ({ url }) => ok(url, "Text"), { check: async () => 60_000 });
     expect(await f.found(URL_, keep)).toMatchObject({ ok: true, text: "Text" });

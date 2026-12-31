@@ -757,7 +757,7 @@ export function assignIds(input: {
       matchRest(ri, di, "Schlüssel");
   }
 
-  // Erst jetzt, damit sie in allen Stufen Rivalen waren: Wer eine gesperrte ID träfe, bekommt eine neue (ADR 0066)
+  // Erst jetzt, damit sie in allen Stufen Rivalen waren: Wer eine gesperrte ID träfe, bekommt eine neue (ADR 0067)
   for (const [pi, di] of [...partnerOfOld])
     if (input.barred?.has(at(P, pi).id)) {
       partnerOfOld.delete(pi);

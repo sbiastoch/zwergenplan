@@ -1,5 +1,5 @@
 /**
- * Fällige strittige Angebote im ID-Gate (Plan 0100, G3; ADR 0066): Der Richter urteilt noch einmal, mit der Seite von
+ * Fällige strittige Angebote im ID-Gate (Plan 0100, G3; ADR 0067): Der Richter urteilt noch einmal, mit der Seite von
  * heute. `gleich` heißt hier, dass zwei veröffentlichte IDs dasselbe Angebot sind: Die ältere gewinnt, aber nur gegen ein
  * Angebot, das erst seit dem Streit dasteht. Ein inhaltliches `unklar` zählt zur Frist, alles andere lässt den Eintrag,
  * wie er ist, und die nächste Nacht fragt wieder.

@@ -49,7 +49,7 @@ Fertig, wenn jede rote Zeile und jeder neue Anbieter eingeordnet ist: in Ordnung
 
 ### Wächter: IDs gehalten
 
-Befund `ids` (ADR 0041, ADR 0066): Der Richter des ID-Gates (Opus) kam seit mehr als drei Nächten nicht dazu, über alte Angebote einer neu gelesenen Seite zu urteilen (Bremse, Zeit, Fehler), oder ein Build im Gate scheitert. Die Seite zeigt so lange ihren alten Stand, das neue Ergebnis liegt in `held` in `data/raw/<id>.json`. Einzutragen ist nichts, jede Nacht versucht es wieder. Der Grund steht im Bericht des Laufs („ID-Gate“, Spalte Grund): Meist sind die Grenzen (`JUDGE_BRAKES`, `lib/cost.ts`) zu knapp.
+Befund `ids` (ADR 0041, ADR 0067): Der Richter des ID-Gates (Opus) kam seit mehr als drei Nächten nicht dazu, über alte Angebote einer neu gelesenen Seite zu urteilen (Bremse, Zeit, Fehler), oder ein Build im Gate scheitert. Die Seite zeigt so lange ihren alten Stand, das neue Ergebnis liegt in `held` in `data/raw/<id>.json`. Einzutragen ist nichts, jede Nacht versucht es wieder. Der Grund steht im Bericht des Laufs („ID-Gate“, Spalte Grund): Meist sind die Grenzen (`JUDGE_BRAKES`, `lib/cost.ts`) zu knapp.
 
 **Strittige Angebote** sind kein Befund. Konnte der Richter ein altes Angebot keinem neuen zuordnen, stehen beide da, und der Nachtlauf fragt nach 7, 35 und 63 Tagen wieder; danach geht das alte. Der Bericht nennt sie unter „Strittige Angebote“. Zeigt sich dabei ein Muster, etwa immer derselbe Anbieter, hilft eine bessere Zuordnung (`scripts/pipeline/lib/stable-ids.ts`) oder ein Hinweis im Katalog. `data/id-hinnehmen.yaml` wird noch gelesen, braucht aber keine neuen Einträge.
 

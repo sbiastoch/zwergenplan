@@ -1,6 +1,6 @@
 /**
  * Seiten suchen, die fehlende Angaben nennen (Plan 0100, S2), rein: Links der Website sammeln, ein Modell wählen lassen,
- * die Seiten holen und nachfragen. Abruf und Aufrufe reicht `io/gaps-step.ts` hinein.
+ * die Seiten holen und nachfragen. Abruf und Aufrufe reicht `io/page-search-step.ts` hinein.
  */
 import { z } from "zod";
 import type { Offer } from "../../../src/domain/schema.ts";
@@ -16,13 +16,11 @@ import { normalizeUrl, parseUrl } from "./url.ts";
 
 /** Kennung der Suche in den Kosten, wo sonst die Einheit steht */
 export const SEARCH_UNIT = "suche";
-const MAX_LINKS = 400;
-/** Adressen je Runde und Runden: Eine Beitragsordnung liegt manchmal zwei Klicks tief */
+/** Links je Frage; hat die Website mehr, folgen weitere Fragen, die vielversprechendsten Links zuerst */
+const LINKS_PER_CALL = 400;
+/** Adressen je Frage und Runden: Eine Beitragsordnung liegt manchmal zwei Klicks tief */
 const MAX_CHOSEN = 6;
 const ROUNDS = 2;
-/** `url` und die Wurzel zuerst, danach die Seiten des Katalogs */
-const MAX_STARTS = 10;
-const MAX_OFFERS = 40;
 
 export type FactFetch =
   | {
@@ -55,7 +53,7 @@ export interface Link {
   on: string;
 }
 
-/** Links der Seiten im Bereich des Anbieters, ohne Doppelte; bei zu vielen gehen die ohne erkennbaren Bezug */
+/** Links der Seiten im Bereich des Anbieters, ohne Doppelte, die mit erkennbarem Bezug zuerst */
 export function linksOf(
   pages: ReadonlyArray<Pick<FoundPage, "url" | "links">>,
   scope: CrawlScope,
@@ -80,13 +78,9 @@ export function linksOf(
       if (!byUrl.has(key)) byUrl.set(key, { url, label: text, on: page.url });
     }
   const links = [...byUrl.values()];
-  if (links.length <= MAX_LINKS) return links;
   const isHinted = (l: Link) => HINT.test(`${l.label} ${l.url}`);
-  return [...links.filter(isHinted), ...links.filter((l) => !isHinted(l))].slice(0, MAX_LINKS);
+  return [...links.filter(isHinted), ...links.filter((l) => !isHinted(l))];
 }
-
-/** Längere Seiten liest die Nachfrage nicht, etwa eine Vereinschronik als PDF; ihre Links zählen */
-const MAX_PAGE_CHARS = 300_000;
 
 const SearchResponse = z.strictObject({ seiten: z.array(z.int()) });
 export function searchResponseSchema(): object {
@@ -114,11 +108,9 @@ export function searchMessage(
       infos: new Set([...(known?.infos ?? []), ...infos]),
     });
   }
-  const offers = [...byTitle]
-    .slice(0, MAX_OFFERS)
-    .map(([titel, { summary, infos }]) =>
-      jsonLine({ titel, beschreibung: summary, fehlt: [...infos].map((info) => GERMAN[info]) }),
-    );
+  const offers = [...byTitle].map(([titel, { summary, infos }]) =>
+    jsonLine({ titel, beschreibung: summary, fehlt: [...infos].map((info) => GERMAN[info]) }),
+  );
   return [
     `Heute ist der ${formatGermanDate(input.today)}. Anbieter: ${jsonLine({ name: input.provider })}`,
     `## Angebote mit Lücken\n${offers.join("\n")}`,
@@ -173,7 +165,7 @@ export async function runPageSearch(p: {
     return page;
   };
   const starts: FactFetch[] = [];
-  for (const url of scope.starts.slice(0, MAX_STARTS)) starts.push(await load(url));
+  for (const url of scope.starts) starts.push(await load(url));
   let from = starts.filter((s) => s.ok);
   if (from.length === 0) {
     const isBlocked = starts.some((s) => !s.ok && s.klasse === "gesperrt");
@@ -182,8 +174,8 @@ export async function runPageSearch(p: {
     return { result: isBlocked ? "gesperrt" : "fehler", read, calls, error };
   }
   const offered = new Set(p.known);
-  /** Gewählte Seiten, die heute nur gestört waren: Ohne Fund ist die Suche dann nicht zu Ende */
-  const missed: string[] = [];
+  /** Seiten, die heute nur gestört waren: Ohne Fund ist die Suche dann nicht zu Ende */
+  const missed = starts.flatMap((s) => (!s.ok && s.klasse === "voruebergehend" ? [`${s.reason} (${s.url})`] : []));
   let isFound = false;
   const done = (o: Partial<PageSearchOutcome> = {}): PageSearchOutcome => ({
     // Was belegt ist, gilt auch, wenn die Suche danach abbrach
@@ -192,49 +184,53 @@ export async function runPageSearch(p: {
     calls,
     ...o,
   });
-  for (let round = 0; round < ROUNDS; round++) {
-    const open = p.open();
-    const links = linksOf(from, scope, offered);
-    if (open.length === 0 || links.length === 0) break;
-    const user = searchMessage(input, open, links);
-    let chosen: Link[] | undefined;
-    let error: string | undefined;
-    for (let attempt = 0; attempt < 2 && !chosen; attempt++) {
-      if (!p.mayCall(calls)) return done({ error: "Zeit oder Bremse" });
+  /** Eine Frage zu einem Teil der Links; eine unlesbare Antwort wird einmal wiederholt */
+  const choose = async (links: readonly Link[]): Promise<Link[] | Partial<PageSearchOutcome>> => {
+    const user = searchMessage(input, p.open(), links);
+    let error = "keine Auswahl";
+    for (let attempt = 0; attempt < 2; attempt++) {
+      if (!p.mayCall(calls)) return { error: "Zeit oder Bremse" };
       let reply: ModelReply;
       try {
         reply = await p.call(user);
       } catch (e) {
-        return done({ error: (e as Error).message });
+        return { error: (e as Error).message };
       }
-      chosen = reply.truncated ? undefined : readChoice(reply.output, links);
+      const chosen = reply.truncated ? undefined : readChoice(reply.output, links);
       const failed = reply.abort ? "abort" : reply.truncated ? "truncated" : reply.output == null ? "error" : "invalid";
       calls.push({
         ...callRecordOf("gaps-pages", input.providerId, p.model, reply, chosen ? "ok" : failed),
         unit: SEARCH_UNIT,
       });
-      if (reply.abort) return done({ abort: reply.abort, error: "Abbruch" });
+      if (reply.abort) return { abort: reply.abort, error: "Abbruch" };
+      if (chosen) return chosen;
       error = reply.error ?? "Auswahl nicht lesbar";
     }
-    if (!chosen) return done({ error: error ?? "keine Auswahl" });
-    for (const l of links) offered.add(normalizeUrl(l.url) ?? l.url);
-    const pages: FoundPage[] = [];
-    for (const { url } of chosen) {
-      const page = await load(url);
-      if (!page.ok && page.klasse === "voruebergehend") missed.push(`${page.reason} (${url})`);
-      if (page.ok && !read.some((r) => r.url === page.url)) {
-        pages.push(page);
-        read.push(page);
+    return { error };
+  };
+  for (let round = 0; round < ROUNDS; round++) {
+    const links = linksOf(from, scope, offered);
+    from = [];
+    for (let i = 0; i < links.length && p.open().length > 0; i += LINKS_PER_CALL) {
+      const part = links.slice(i, i + LINKS_PER_CALL);
+      const chosen = await choose(part);
+      if (!Array.isArray(chosen)) return done(chosen);
+      for (const l of part) offered.add(normalizeUrl(l.url) ?? l.url);
+      const pages: FoundPage[] = [];
+      for (const { url } of chosen) {
+        const page = await load(url);
+        if (!page.ok && page.klasse === "voruebergehend") missed.push(`${page.reason} (${url})`);
+        if (page.ok && !read.some((r) => r.url === page.url)) {
+          pages.push(page);
+          read.push(page);
+        }
       }
-    }
-    if (pages.length === 0) break;
-    const readable = pages.filter((page) => page.text.length <= MAX_PAGE_CHARS);
-    if (readable.length > 0) {
-      const answer = await p.ask(readable);
+      if (pages.length === 0) continue;
+      const answer = await p.ask(pages);
       isFound ||= answer.isFound;
       if (answer.error !== undefined) return done({ error: answer.error });
+      from = [...from, ...pages];
     }
-    from = pages;
   }
   return done(missed.length > 0 && !isFound ? { error: `nicht abrufbar: ${missed.join(", ")}` } : {});
 }
