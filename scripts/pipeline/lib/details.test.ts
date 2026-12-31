@@ -17,6 +17,7 @@ import type { OfferState } from "./passages.ts";
 import type { SplitRow } from "./split.ts";
 import { firstReading, rawEvent, TEST_PAGE } from "./test-events.ts";
 
+const HOME = "https://example.org/";
 const LIST = "https://example.org/kurse/";
 const ONE = "https://example.org/kurs?id=1";
 const TWO = "https://example.org/kurs?id=2";
@@ -326,12 +327,16 @@ describe("withoutGone", () => {
       notes: [],
       problems: [],
     };
-    const linkOf = (url: string, before = {}) => withoutGone([rawEvent("Kurs", { url })], before, today)[0]?.url;
+    const linkOf = (url: string, before = {}) => withoutGone([rawEvent("Kurs", { url })], before, today, HOME)[0]?.url;
     const BOOKING = "https://buchung.example/42";
     for (const url of [ONE, TWO, BOOKING]) expect([linkOf(url), linkOf(url, { [ONE]: "a" })]).toEqual([url, url]);
     expect(linkOf(THREE)).toBe(TEST_PAGE);
     // Die Liste nennt sie nicht mehr
     expect(linkOf(BOOKING, { [BOOKING]: "a" })).toBe(TEST_PAGE);
+    // Ein Seitenverzeichnis hilft Eltern nicht, dann lieber die Website des Anbieters (Plan 0097)
+    const sitemap = "https://example.org/wp-sitemap-1.xml";
+    const listed = [THREE, sitemap, ONE].map((url) => ({ ...rawEvent("Kurs", { url }), sourceUrl: sitemap }));
+    expect(withoutGone(listed, {}, today, HOME).map((e) => e.url)).toEqual([HOME, HOME, ONE]);
   });
 });
 

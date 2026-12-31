@@ -47,9 +47,12 @@ const DETAILS_CHARS = 40_000;
 const MIN_TEXT_CHARS = 200;
 /** „Zurzeit keine Kurse“, „keine Einträge gefunden“; „Keine Verbindung zum Server“ sagt nichts über die Kurse */
 const NOTHING_ON = /\bkeine?n?\s[^.!?\n]*(?:kurs|termin|angebot|veranstalt|grupp|treff|eintr|ergebnis)/i;
-/** Kein Text, und die Seite nennt weder einen Termin noch, dass gerade nichts läuft */
+/** Eine Zeile aus einem Seitenverzeichnis; im Sommer nennt es manchmal nur eine (Plan 0097) */
+const LISTED = /^https?:\/\/\S+$/m;
+/** Kein Text, und die Seite nennt weder einen Termin noch eine Seite, noch, dass gerade nichts läuft */
 const isBlank = (text: string) =>
   text.length < MIN_TEXT_CHARS &&
+  !LISTED.test(text) &&
   !(namesDay(text) || namesClock(text) || saysUnscheduled(text) || NOTHING_ON.test(text));
 /** Mit dem, was dasteht: Daran erkennt man im Bericht, ob es eine leere Hülle war */
 function blankError(text: string, where = ""): Error {

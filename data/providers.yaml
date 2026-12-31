@@ -1381,7 +1381,7 @@
       geo: { lat: 49.504962, lon: 11.107406 }
   notes:
     - "[evangelische-termine.de/ical?vid=568] ET vid=568, 'Miniclub Himmelfahrtskirche' Mi 15-16:30"
-    - "2026-12-31: Der gemeinsame Kalender ist leer, die Gemeindeseite nennt die Gruppe weiter (regelmäßig mittwochs, 15–16:30 Uhr). Eigene Seite statt coveredBy (Plan 0097, E8)"
+    - "2026-12-31: Der gemeinsame Kalender ist leer, die Gemeindeseite nennt die Gruppe weiter (regelmäßig mittwochs, 15–16:30 Uhr). Eigene Seite statt coveredBy (Plan 0097, E8). Die Seite ist undatiert, eine zweite Quelle fehlt: beim nächsten Prüfen dort nachfragen"
 - id: ev-eibach
   publicId: zv1nl76j
   role: anbieter
@@ -3170,7 +3170,7 @@
   notes:
     - Aggregator. Zusatzquelle für Kinderangebote der Kulturläden, die oft nicht einzeln gelistet sind. Daten kommen aus vk.nuernberg.de (gleiche Datenbank wie der Stadtkalender und die App zoom:in). Alter steht im Einzeltermin.
     - "KUF-Kulturläden haben aktuell (Okt-Dez 2026) praktisch keine offenen Krabbelgruppen/Eltern-Kind-Cafés; nur obige Vereinsgruppen. Gemeinschaftshaus Langwasser, Villa Leon, südpunkt, Vischers, Gartenstadt, Ziegelstein, Almoshof: nur Angebote ab 3-4 J. gefunden. Sammel-Eintrag, damit der Skill die API regelmäßig abfragt und neue 0-3-Angebote findet."
-    - "2026-12-30: Stimmt nicht mehr, vier Gruppen für unter 3 laufen ab Januar; seitdem eigener Eintrag kuf-eltern-kind-gruppen (Plan 0097, E8)"
+    - "2026-12-30: Stimmt nicht mehr, vier Gruppen für unter 3 laufen ab Januar; sie stehen jetzt beim Eintrag kindertheaterreihe-kuf (Plan 0097, E8)"
     - Die json-api-URL deckt nur 15 ortIDs ab (Widget nutzt ~60 ortIDs + 19 veranstalterIDs) und findet nur als Bereich_Kinder getaggte Termine – Kindertheater (z. B. Dornerei) zusätzlich über kindertheaterreihe-kuf bzw. stadt_vk.py prüfen.
     - "Sitz: Amt für Kultur und Freizeit, Gewerbemuseumsplatz 1, 90403 Nürnberg"
     - "Ort Kulturladen Loni-Übler-Haus: Ungarische Mini-Kindergruppe 2-3 J. mit Eltern, Mi 15:00; 'Baby Mama Club'"
@@ -5224,7 +5224,7 @@
       kind: html
       use: termine
       detail: https://puppentheater.de/veranstaltungen/
-      hint: Jede Adresse ist eine Vorstellung und wird ein eigenes Angebot mit ihrer Adresse als url; Tag, Uhrzeit und Alter stehen auf ihrer Seite. Stücke ab 3 Jahren oder älter weglassen
+      hint: Jede Adresse ist eine Vorstellung, Tag, Uhrzeit und Alter stehen auf ihrer Seite. Alle Vorstellungen eines Stücks sind ein Angebot mit mehreren dates. Stücke ab 3 Jahren oder älter weglassen
   availability:
     shown: ja
     how: Am Termin steht "Ausverkauft"; Reservierung nur telefonisch 0211 372401

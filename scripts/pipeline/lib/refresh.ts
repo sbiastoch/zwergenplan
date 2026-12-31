@@ -516,7 +516,7 @@ export function applyOutcome(
   if (outcome.kind === "fehler")
     return { kind: "write", next: withEmptySince(ctx, failed(ctx, outcome.reason)), result: "fehler" };
   const events = page.details
-    ? withoutGone(outcome.events, ctx.prev?.read?.details ?? {}, page.details)
+    ? withoutGone(outcome.events, ctx.prev?.read?.details ?? {}, page.details, ctx.provider.url)
     : outcome.events;
   const said = { found: outcome.found };
   const r = adopt(ctx, resultOf(ctx, page, { ...outcome, events }, baseOf(ctx, known)), said);

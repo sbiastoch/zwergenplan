@@ -1625,6 +1625,42 @@ describe("compose: Antworten aus mehreren Teilen", () => {
   });
 });
 
+describe("compose: Seitenverzeichnis, jede Zeile ist die Adresse einer Detailseite (Plan 0097)", () => {
+  const [ONE, TWO, THREE] = [1, 2, 3].map((n) => `https://beispiel.de/veranstaltungen/baer-${n}/`) as [
+    string,
+    string,
+    string,
+  ];
+  const detailsOf = (...urls: string[]) =>
+    urls.map((url, i) => `## Seite ${i + 2}: ${url} (html)\nDer Bär, 9. Januar 2027, 15 Uhr`).join("\n\n");
+  const urlOf = (said: string, lines: string, details: string, absent: Partial<ComposeContext["absent"]> = {}) =>
+    compose(
+      [answer({ events: [newOffer("Der Bär", lines, { url: said })] })],
+      firstReading([...HEAD, ONE, TWO, THREE]),
+      {
+        ...ctx,
+        details,
+        absent: { unknown: [], gone: [], ...absent },
+      },
+    ).offers[0]?.event.url;
+  const all = detailsOf(ONE, TWO, THREE);
+
+  it("ein Angebot verlinkt eine Seite aus seinen Zeilen, nicht die einer anderen Vorstellung", () => {
+    expect(urlOf(TWO, "4", all)).toBe(TWO);
+    expect(urlOf(ONE, "4", all)).toBe(TWO);
+    expect(urlOf(TWO, "3-5", all)).toBe(TWO);
+  });
+
+  it("gibt es die genannte Seite nicht mehr, gilt die nächste aus seinen Zeilen, nie das Verzeichnis", () => {
+    expect(urlOf(ONE, "3-5", detailsOf(TWO, THREE), { gone: [ONE] })).toBe(TWO);
+    expect(urlOf(TEST_PAGE, "3-5", all)).toBe(ONE);
+  });
+
+  it("fehlt sie nur heute, bleibt sie", () => {
+    expect(urlOf(ONE, "3-5", detailsOf(TWO, THREE), { unknown: [ONE] })).toBe(ONE);
+  });
+});
+
 describe("compose: neue Angebote", () => {
   it("Anbieter und Seite setzt der Code", () => {
     const { offers } = run(firstReading(BEFORE), answer({ events: [newOffer("PEKiP", "3-4")] }));

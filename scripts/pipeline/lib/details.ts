@@ -73,6 +73,10 @@ const addressOf = (section: string) => section.split(" ", 4)[3];
 export const detailOf = (text: string, url: string): string | undefined =>
   sectionsOf(text).find((section) => addressOf(section) === url);
 
+/** Die Detailseite, deren Adresse diese Zeile ist: So steht sie in einem Seitenverzeichnis (Plan 0097) */
+export const pageListed = (text: string, line: string): string | undefined =>
+  /^https?:\/\/\S+$/.test(line) ? detailOf(text, line) : undefined;
+
 /** Adressen der Detailseiten, auf die das zutrifft */
 export const detailsWhere = (text: string, isWanted: (section: string) => boolean): string[] =>
   sectionsOf(text).flatMap((section) => (isWanted(section) ? (addressOf(section) ?? []) : []));
@@ -286,11 +290,25 @@ export function detailNews(before: DetailKeys, today: DetailPages, events: reado
   return { recheck, unowned, added: today.pages.some((p) => !known.has(p.url)) ? pageless : undefined };
 }
 
-/** Ein Angebot, dessen Detailseite es nicht mehr oder noch nicht gibt, verlinkt die Terminseite */
-export function withoutGone(events: readonly RawEvent[], before: DetailKeys, today: DetailPages): RawEvent[] {
+/** Seitenverzeichnis für Suchmaschinen (`sitemap.xml`): Mit ihm fangen Eltern nichts an */
+const isDirectory = (url: string) => URL.parse(url)?.pathname.endsWith(".xml") ?? false;
+
+/**
+ * Ein Angebot, dessen Detailseite es nicht mehr oder noch nicht gibt, verlinkt die Terminseite, und ist die nur ein
+ * Seitenverzeichnis, die Website des Anbieters (`home`)
+ */
+export function withoutGone(
+  events: readonly RawEvent[],
+  before: DetailKeys,
+  today: DetailPages,
+  home: string,
+): RawEvent[] {
   const linked = linkedToday(today);
   const isGone = (url: string) => today.gone.includes(url) || (before[url] !== undefined && !linked.has(url));
-  return events.map((e) => (isGone(e.url) ? { ...e, url: e.sourceUrl } : e));
+  return events.map((e) => {
+    const url = isGone(e.url) ? e.sourceUrl : e.url;
+    return { ...e, url: isDirectory(url) ? home : url };
+  });
 }
 
 /** Der Abruf mit den Detailseiten: Der Richter des ID-Gates soll dieselben Seiten sehen wie das Modell (ADR 0041) */

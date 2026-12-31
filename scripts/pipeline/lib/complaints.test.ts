@@ -226,6 +226,16 @@ describe("complaintsOf: Gründe, die der Text widerlegt", () => {
     );
     expect(complaints(["Eltern-Kind-Turnen 3-5 Jahre, Do 16 Uhr"], [], { 3: "ab-3" })).toEqual([]);
     expect(complaints(["Erste Hilfe für Säuglinge und Kleinkinder, Sa 10 Uhr"], [], { 3: "ohne-kind" })).toEqual([]);
+    // Wer Kinder unter 3 ausschließt, nennt ihr Alter auch
+    for (const line of [
+      "Theater, für Kinder unter 3 Jahren nicht geeignet, So 15 Uhr",
+      "Theater, nicht für Kinder unter 3 Jahren, So 15 Uhr",
+      "Theater, kein Einlass bis 3 Jahre, So 15 Uhr",
+    ])
+      expect(complaints([line], [], { 3: "ab-3" }), line).toEqual([]);
+    expect(complaints(["Spielkreis bis 3 Jahre, Mi 9 Uhr. Nicht in den Ferien"], [], { 3: "ohne-kind" })).toHaveLength(
+      1,
+    );
     // Ein anderer Veranstalter bleibt es auch mit Altersangabe
     expect(complaints(["Babyfit 1-2 Jahre, Mo 9 Uhr"], [], { 3: "fremd" })).toEqual([]);
   });
@@ -590,5 +600,35 @@ describe("complaintsOf: Widerspricht die Antwort der eigenen Detailseite? (Plan 
 
   it("steht nicht fest, dass es seine Seite ist, fragt niemand", () => {
     expect(found(yoga({ price: undefined }, false))).toEqual([]);
+  });
+});
+
+describe("complaintsOf: Seitenverzeichnis (Plan 0097)", () => {
+  const [ONE, TWO] = ["https://beispiel.de/baer-1/", "https://beispiel.de/baer-2/"];
+  const page = [ONE, TWO, "https://beispiel.de/impressum/"];
+  const details = [
+    `## Seite 2: ${ONE} (html)\nDer Bär\nSamstag, 9. Januar 2027, 10 Uhr`,
+    `## Seite 3: ${TWO} (html)\nDer Bär\nSonntag, 10. Januar 2027, 10 Uhr`,
+    "## Seite 4: https://beispiel.de/impressum/ (html)\nImpressum",
+  ].join("\n\n");
+
+  it("übergeht die Antwort eine Adresse, deren Seite einen Termin nennt, geht sie zurück", () => {
+    const over = { details };
+    const bear = offer("Der Bär", [3], { url: ONE, ...dates("2027-01-09") });
+    const said =
+      "Zeile 4 („https://beispiel.de/baer-2/“): Die Seite nennt Tag oder Uhrzeit, die Adresse steht aber weder in lines eines Angebots noch unter other";
+    expect(complaints(page, [bear], {}, over)).toEqual([said]);
+    expect(complaints(page, [bear], { 4: "ab-3" }, over)).toEqual([]);
+  });
+
+  it("ein Angebot mit mehreren Vorstellungen belegen alle Seiten aus seinen Zeilen", () => {
+    const both = (...days: string[]) => ({
+      ...offer("Der Bär", [3, 4], { url: ONE, ...dates(...days) }),
+      hasOwnPage: true as const,
+    });
+    expect(complaints(page, [both("2027-01-09", "2027-01-10")], {}, { details })).toEqual([]);
+    expect(complaints(page, [both("2027-01-09", "2027-01-17")], {}, { details })).toEqual([
+      expect.stringContaining("2027-01-17"),
+    ]);
   });
 });

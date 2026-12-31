@@ -396,6 +396,10 @@ describe("Seite ohne Text (Hebamio seit Oktober 2026)", () => {
     ["wer sagt, dass nichts läuft", "<p>Zurzeit keine Kurse.</p>"],
     ["ebenso in einer Liste", "<p>Es wurden keine Einträge gefunden.</p>"],
     ["wer auf später vertröstet", "<p>Neue Termine folgen in Kürze</p>"],
+    [
+      "ein kurzes Seitenverzeichnis",
+      '<?xml version="1.0"?><urlset><url><loc>https://a.example/baer/</loc></url></urlset>',
+    ],
   ])("%s, braucht keinen Browser", async (_, html) => {
     expect(await load(html, SHELL)).toMatchObject({ page: { ok: true }, rendered: 0 });
   });

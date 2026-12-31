@@ -87,3 +87,7 @@ Anlass ist ein Einwand des Nutzers: Die Zahl 20 war willkürlich. Sie traf siebe
 ## Nachtrag (2026-12-30, Plan 0097, E8): Detailseiten im Browser
 
 Detailseiten holt der Lauf ohne Browser, weil dort jede Minute zählt. Braucht aber schon die Terminseite einen (`render: browser`), stehen auch ihre Detailseiten ohne ihn leer da: Bei der Tonhalle Düsseldorf fehlten so alle Uhrzeiten und damit alle Konzerte. Nur für solche Terminseiten liest der Lauf jetzt auch die Detailseiten im Browser. Die Wartegrenze von einer Minute ohne Antwort gilt weiter.
+
+## Nachtrag (2026-12-31, Plan 0097): ein Seitenverzeichnis als Terminseite
+
+Manche Website zeigt im Kalender nur den laufenden Monat und lädt den Rest nach. Die Seiten der späteren Termine nennt dann nur ihr Seitenverzeichnis (`sitemap.xml`). Es darf deshalb mit `detail` als Terminseite im Katalog stehen: Gelesen wird es als Liste von Adressen ohne ihr Änderungsdatum, Tag und Uhrzeit kommen von den Detailseiten. Jedes Angebot verlinkt eine Seite, deren Adresse in seinen Zeilen steht; das setzt der Code, nicht das Modell. Übergeht die Antwort eine Adresse, deren Seite Tag oder Uhrzeit nennt, fragt der Lauf nach, wie sonst bei einer Zeile mit Datum. Gibt es keine Seite mehr, verlinkt es die Website des Anbieters, nie das Verzeichnis.

@@ -59,10 +59,10 @@ export const EvtermineResponse = z.array(z.object({ Veranstaltung: Veranstaltung
 type Veranstaltung = z.infer<typeof Veranstaltung>;
 
 /**
- * Im Feld Stadt steht manchmal der Ortsteil („Boxdorf“) oder „90482 Nürnberg“. Nennt der Eintrag eine Postleitzahl,
- * entscheidet sie, denn „Schwaig bei Nürnberg“ liegt nicht in unserem Gebiet (Plan 0097, E8).
+ * Im Feld Stadt steht manchmal der Ortsteil („Boxdorf“) oder „90482 Nürnberg“. Beginnt es nicht mit „Nü“, entscheidet die
+ * Postleitzahl, wenn eine dasteht: „Schwaig bei Nürnberg“ liegt nicht in unserem Gebiet, Fürth schon (Plan 0097, E8).
  */
-const inNuremberg = (city: string, code: string): boolean =>
+const isInOurArea = (city: string, code: string): boolean =>
   /^nü/i.test(city) || (/^\d{5}$/.test(code) ? isOurCode(code) : /(?<!\p{L})nü/iu.test(city));
 
 /** Endzeit „HH:MM“ aus END (Datum ist bei Einzelterminen oft 0000-00-00); 00:00 gilt als unbekannt. */
@@ -100,7 +100,7 @@ export function normalizeEvtermine(
     if (seen.has(v.ID)) continue;
     seen.add(v.ID);
     const city = v._place_CITY ?? "";
-    if (city && !inNuremberg(city, v._place_ZIP?.trim() ?? "")) continue;
+    if (city && !isInOurArea(city, v._place_ZIP?.trim() ?? "")) continue;
     const title = plainText(v._event_TITLE);
     const description = plainText(v._event_LONG_DESCRIPTION || v._event_SHORT_DESCRIPTION);
     if (opts.filter && !isRelevant(title, v.SUBTITLE, description)) continue;

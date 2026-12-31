@@ -5,7 +5,7 @@
  */
 import { slug } from "../../../src/domain/ids.ts";
 import { type SaidChanges as Changes, knownLabel, newLabel, type ReadAnswer } from "./answer.ts";
-import { type AbsentDetails, detailOf, detailsWhere, pageBeside, placeDetails } from "./details.ts";
+import { type AbsentDetails, detailOf, detailsWhere, pageBeside, pageListed, placeDetails } from "./details.ts";
 import { describesCourse, namesSlot, slotsOf } from "./evidence.ts";
 import { markOf, marksOfDates, ownAvailability } from "./list-status.ts";
 import { datesUntil } from "./passages.ts";
@@ -331,7 +331,15 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
   };
   /** Angebote, deren Link nach `pageAt` feststeht */
   const sure = new Set<string>();
+  /** Detailseiten, deren Adresse selbst eine dieser Zeilen ist */
+  const pagesIn = (lines: readonly number[]): string[] =>
+    lines.flatMap((n) => {
+      const text = reading.lines[n - 1]?.text ?? "";
+      return pageListed(ctx.details, text) === undefined ? [] : [text];
+    });
   /**
+   * In einem Seitenverzeichnis verlinkt jedes Angebot eine Seite aus seinen Zeilen.
+   *
    * Der Link eines Kurses ist seine Detailseite. Fehlt seine bekannte (`of`) nur heute, behält er sie. Sonst gilt, was die
    * Antwort nennt, außer die Seite beschreibt einen anderen Kurs und nicht diesen. Oft nennt sie bloß die Liste (gemessen
    * beim Post SV: 12 von 20 Kursen, acht davon mit drei Terminen zu viel), und ein neu angelegter Kurs hat eine neue
@@ -342,6 +350,8 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
   const ownPage = (label: string, offer: Timed, of: Fields, list: string, lines: readonly number[]): string => {
     const { format, url } = offer;
     const { unknown, gone } = ctx.absent;
+    const listed = pagesIn(lines);
+    if (listed[0] && !unknown.includes(url)) return listed.includes(url) ? url : listed[0];
     if (format !== "kurs") return url;
     if (unknown.includes(of.url)) return of.url;
     const others = named.filter((o, i) => o.of !== of && !(dropped.has(i) && isSettled(i)));

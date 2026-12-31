@@ -5,7 +5,7 @@
 import { daysBetween } from "../../../src/domain/time.ts";
 import type { PlaceFinding, PlacesBefore } from "./answer.ts";
 import type { Placed } from "./compose.ts";
-import { detailOf, detailsAt, placeDetails } from "./details.ts";
+import { detailOf, detailsAt, pageListed, placeDetails } from "./details.ts";
 import { earlierDays, labelledPrice, otherEnd, slotsOf, unstated, unstatedInTitle } from "./evidence.ts";
 import { formatRanges, toRanges } from "./lines.ts";
 import { otherThanListed } from "./listed-sessions.ts";
@@ -43,11 +43,14 @@ const daysOf = ({ start, end = start }: { start: string; end?: string | undefine
   end.slice(0, 10),
 ];
 
+const isTimed = (text: string) => [namesDay, namesClock, namesHolidays].some((names) => names(text));
+
 /** Zeilen mit Tag, Uhrzeit oder Ferien, zu denen die Antwort nichts sagt, benachbarte beisammen */
 export function unexplained(
   rows: readonly Row[],
   explained: (n: number) => boolean,
   reasons: ReadonlyMap<number, unknown>,
+  counts: (text: string) => boolean = isTimed,
 ) {
   const out: Row[][] = [];
   let open: Row[] = [];
@@ -56,11 +59,7 @@ export function unexplained(
     if (isSeriesHead(row.text)) seriesHasReason = reasons.has(row.n);
     // Ein Grund am Kopf einer Reihe gilt für alle ihre Termine
     if (explained(row.n) || (seriesHasReason && parseDateLine(row.text))) open = [];
-    else if (
-      row.hot &&
-      !isSection(row.text) &&
-      [namesDay, namesClock, namesHolidays].some((names) => names(row.text))
-    ) {
+    else if (row.hot && !isSection(row.text) && counts(row.text)) {
       if (open.length === 0) out.push(open);
       open.push(row);
     }
@@ -201,9 +200,19 @@ function againstPage({ label, event }: Placed, text: string, other: ReturnType<t
 export function complaintsOf(answered: Answered): string[] {
   const { offers, gone, reasons, rows, page, details, today, freeDays } = answered;
   const owned = new Set(offers.flatMap((o) => o.lines));
-  const out = unexplained(rows, (n) => owned.has(n) || reasons.has(n), reasons).map(
+  const isExplained = (n: number) => owned.has(n) || reasons.has(n);
+  const out = unexplained(rows, isExplained, reasons).map(
     (open) => `${whereOf(open)}: Tag, Uhrzeit oder Ferien, aber weder in lines eines Angebots noch unter other`,
   );
+  // Im Seitenverzeichnis steht der Termin nicht in der Zeile, sondern auf der Seite, die sie nennt (Plan 0097)
+  const leadsToDate = (line: string) => {
+    const shown = pageListed(details, line);
+    return shown !== undefined && (namesDay(shown) || namesClock(shown));
+  };
+  for (const open of unexplained(rows, isExplained, reasons, leadsToDate))
+    out.push(
+      `${whereOf(open)}: Die Seite nennt Tag oder Uhrzeit, die Adresse steht aber weder in lines eines Angebots noch unter other`,
+    );
 
   out.push(...(answered.unplaced ?? []));
   const placed = placeDetails(details, { lines: page, events: [], asked: new Set() });
@@ -212,7 +221,10 @@ export function complaintsOf(answered: Answered): string[] {
     const place = placeFinding(offer, answered);
     if (place?.kind === "einwand") out.push(place.text);
     if (!answer) continue;
-    const text = `${passageOf(lines, page)}\n${detailOf(details, event.url) ?? detailsAt(placed, lines)}`;
+    // Im Seitenverzeichnis hat jede Vorstellung eines Stücks ihre eigene Seite
+    const directory = lines.flatMap((n) => pageListed(details, page[n - 1]?.text ?? "") ?? []).join("\n");
+    const shown = directory || (detailOf(details, event.url) ?? detailsAt(placed, lines));
+    const text = `${passageOf(lines, page)}\n${shown}`;
     const read = offer.isEndDerived ? { ...event, schedule: withoutUntil(event.schedule) } : event;
     const missing = unstated(read, text, today);
     if (missing.length > 0) out.push(`${label}: seine Zeilen nennen ${missing.join(" und ")}`);
@@ -236,7 +248,7 @@ export function complaintsOf(answered: Answered): string[] {
     const { schedule: s } = event;
     const own = ownText(offer, answered);
     const other = otherEnd(read, { page: detailOf(details, event.url) ?? "", lines: passageOf(lines, page) }, freeDays);
-    const detail = (offer.hasOwnPage && detailOf(details, event.url)) || "";
+    const detail = directory || (offer.hasOwnPage && detailOf(details, event.url)) || "";
     // Sagt die Liste einen Tag ab, den die Detailseite noch aufzählt, gilt die Liste
     const isOff = clausesOff(passageOf(lines, page)).some(namesDay);
     const listed = isOff ? undefined : otherThanListed(event, detail, today, freeDays);

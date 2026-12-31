@@ -274,7 +274,7 @@ Baut eine Website ihren Inhalt erst im Browser auf, liefert der einfache Abruf n
 
 - **Leer** heißt: weniger als 200 Zeichen, kein Tag, keine Uhrzeit und kein Satz, dass gerade nichts läuft (`isBlank` in `scripts/pipeline/io/fetch-inputs.ts`). Echte Seiten hatten in zwei Städten mindestens 509 Zeichen, leere höchstens 40.
 - Der Lauf lädt eine leere Seite einmal im Browser nach, auch ohne `render: browser` im Katalog. Bleibt sie leer, ist das ein vorübergehender Fehler (Punkt 1), und der Bestand bleibt.
-- **Detailseiten** haben keinen Browser. Eine leere gilt als gestört (Nachtrag 9 und 10): Ihr Kurs bleibt, wie er war, und der Wächter nennt sie.
+- **Detailseiten** haben keinen Browser, außer die Terminseite braucht selbst einen (`render: browser`; Nachtrag in ADR 0048, Plan 0097). Eine leere gilt als gestört (Nachtrag 9 und 10): Ihr Kurs bleibt, wie er war, und der Wächter nennt sie.
 
 ## Nachtrag 12 (2026-12-28, Plan 0073, ADR 0050): Folgeseiten
 
@@ -293,6 +293,6 @@ Baut eine Website ihren Inhalt erst im Browser auf, liefert der einfache Abruf n
 
 - **Punkt 4 und Nachtrag 2, „höchstens 5 Ertragsbeweise je Anbieter und Lauf“, entfällt.** Jede Seite mit Terminsignal wird geprüft. Die Grenze ließ am 30.12. 14 Seiten ungeprüft, darunter eine mit einem Treff für unter 3 Jahren. Dass sie „in der nächsten Woche nachrückt“, stimmte nicht mehr, seit der Trockenlauf keinen Zustand schreibt (Nachtrag 6).
 - **G3** (3 Seiten je Anbieter, 20 je Lauf) gilt nur, wenn der Lauf Seiten selbst anhängt, also nur live.
-- **Punkt 7:** Zeitbudget 240 statt 120 Minuten, 600 statt 300 Aufrufe. 120 Minuten reichten für 44 bis 54 von 67 Anbietern, jede Woche für dieselben. Ein voller Lauf braucht keinen Zustand und muss nicht geteilt werden (ersetzt „zwei Hälften“, Plan 0065, Stufe 5).
+- **Punkt 7:** Zeitbudget 240 statt 120 Minuten, 600 statt 300 Aufrufe. 120 Minuten reichten für 44 bis 54 von 67 Anbietern, jede Woche für dieselben. Hochgerechnet braucht ein voller Lauf 184 Minuten, gemessen ist das noch nicht. Er braucht keinen Zustand und muss nicht geteilt werden (ersetzt „zwei Hälften“, Plan 0065, Stufe 5).
 - **Von Hand läuft die Pflege für jedes Netz,** im Zeitplan weiter nur für `vgn`.
 - **Unverändert:** höchstens 30 gezählte Abrufe je Anbieter (Nachtrag 2). Sie schonen fremde Server. Eine Messung mit 100 Abrufen an sechs Anbietern fand jenseits der 30 noch 8 von 30 Kandidaten, aber keinen mit einem Angebot, das in der App fehlte.
