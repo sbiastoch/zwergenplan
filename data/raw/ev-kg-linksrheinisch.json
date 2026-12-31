@@ -6,7 +6,7 @@
    "inputHash": "87e285e2172c0e305e11de8b96927a6ee8eee8711ee9dd8c7e42c915d05191d3",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-31T10:56:19+01:00",
+   "checkedAt": "2026-12-31T23:09:29+01:00",
    "changedAt": "2026-12-28T23:04:11+01:00",
    "read": {
     "whole": "2026-12-31T09:55:34+01:00",
@@ -56,7 +56,7 @@
    "inputHash": "d73f12fe43fb6194997b809e61223669b5f09594a1d4876e1692148de1b9f766",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T10:56:19+01:00",
+   "checkedAt": "2026-12-31T23:09:29+01:00",
    "changedAt": "2026-12-31T09:55:34+01:00",
    "read": {
     "whole": "2026-12-31T09:55:34+01:00",
@@ -95,12 +95,165 @@
       "note": "kein Anmeldehinweis auf der Seite"
      },
      "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "TU"
-      ],
-      "start": "10:00",
-      "from": "2027-01-05"
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-05T10:00"
+       },
+       {
+        "start": "2027-01-12T10:00"
+       },
+       {
+        "start": "2027-01-19T10:00"
+       },
+       {
+        "start": "2027-01-26T10:00"
+       },
+       {
+        "start": "2027-02-02T10:00"
+       },
+       {
+        "start": "2027-02-09T10:00"
+       },
+       {
+        "start": "2027-02-16T10:00"
+       },
+       {
+        "start": "2027-02-23T10:00"
+       },
+       {
+        "start": "2027-03-02T10:00"
+       },
+       {
+        "start": "2027-03-09T10:00"
+       },
+       {
+        "start": "2027-03-16T10:00"
+       },
+       {
+        "start": "2027-03-23T10:00"
+       },
+       {
+        "start": "2027-03-30T10:00"
+       },
+       {
+        "start": "2027-04-06T10:00"
+       },
+       {
+        "start": "2027-04-13T10:00"
+       },
+       {
+        "start": "2027-04-20T10:00"
+       },
+       {
+        "start": "2027-04-27T10:00"
+       },
+       {
+        "start": "2027-05-04T10:00"
+       },
+       {
+        "start": "2027-05-11T10:00"
+       },
+       {
+        "start": "2027-05-18T10:00"
+       },
+       {
+        "start": "2027-05-25T10:00"
+       },
+       {
+        "start": "2027-06-01T10:00"
+       },
+       {
+        "start": "2027-06-08T10:00"
+       },
+       {
+        "start": "2027-06-15T10:00"
+       },
+       {
+        "start": "2027-06-22T10:00"
+       },
+       {
+        "start": "2027-06-29T10:00"
+       },
+       {
+        "start": "2027-07-06T10:00"
+       },
+       {
+        "start": "2027-07-13T10:00"
+       },
+       {
+        "start": "2027-07-20T10:00"
+       },
+       {
+        "start": "2027-07-27T10:00"
+       },
+       {
+        "start": "2027-08-03T10:00"
+       },
+       {
+        "start": "2027-08-10T10:00"
+       },
+       {
+        "start": "2027-08-17T10:00"
+       },
+       {
+        "start": "2027-08-24T10:00"
+       },
+       {
+        "start": "2027-08-31T10:00"
+       },
+       {
+        "start": "2027-09-07T10:00"
+       },
+       {
+        "start": "2027-09-14T10:00"
+       },
+       {
+        "start": "2027-09-21T10:00"
+       },
+       {
+        "start": "2027-09-28T10:00"
+       },
+       {
+        "start": "2027-10-05T10:00"
+       },
+       {
+        "start": "2027-10-12T10:00"
+       },
+       {
+        "start": "2027-10-19T10:00"
+       },
+       {
+        "start": "2027-10-26T10:00"
+       },
+       {
+        "start": "2027-11-02T10:00"
+       },
+       {
+        "start": "2027-11-09T10:00"
+       },
+       {
+        "start": "2027-11-16T10:00"
+       },
+       {
+        "start": "2027-11-23T10:00"
+       },
+       {
+        "start": "2027-11-30T10:00"
+       },
+       {
+        "start": "2027-12-07T10:00"
+       },
+       {
+        "start": "2027-12-14T10:00"
+       },
+       {
+        "start": "2027-12-21T10:00"
+       },
+       {
+        "start": "2027-12-28T10:00"
+       }
+      ]
      }
     },
     {
@@ -126,31 +279,215 @@
       "note": "kein Anmeldehinweis auf der Seite"
      },
      "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "TH"
-      ],
-      "start": "15:30",
-      "from": "2027-01-07"
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-07T15:30"
+       },
+       {
+        "start": "2027-01-14T15:30"
+       },
+       {
+        "start": "2027-01-21T15:30"
+       },
+       {
+        "start": "2027-01-28T15:30"
+       },
+       {
+        "start": "2027-02-04T15:30"
+       },
+       {
+        "start": "2027-02-11T15:30"
+       },
+       {
+        "start": "2027-02-18T15:30"
+       },
+       {
+        "start": "2027-02-25T15:30"
+       },
+       {
+        "start": "2027-03-04T15:30"
+       },
+       {
+        "start": "2027-03-11T15:30"
+       },
+       {
+        "start": "2027-03-18T15:30"
+       },
+       {
+        "start": "2027-03-25T15:30"
+       },
+       {
+        "start": "2027-04-01T15:30"
+       },
+       {
+        "start": "2027-04-08T15:30"
+       },
+       {
+        "start": "2027-04-15T15:30"
+       },
+       {
+        "start": "2027-04-22T15:30"
+       },
+       {
+        "start": "2027-04-29T15:30"
+       },
+       {
+        "start": "2027-05-06T15:30"
+       },
+       {
+        "start": "2027-05-13T15:30"
+       },
+       {
+        "start": "2027-05-20T15:30"
+       },
+       {
+        "start": "2027-05-27T15:30"
+       },
+       {
+        "start": "2027-06-03T15:30"
+       },
+       {
+        "start": "2027-06-10T15:30"
+       },
+       {
+        "start": "2027-06-17T15:30"
+       },
+       {
+        "start": "2027-06-24T15:30"
+       },
+       {
+        "start": "2027-07-01T15:30"
+       },
+       {
+        "start": "2027-07-08T15:30"
+       },
+       {
+        "start": "2027-07-15T15:30"
+       },
+       {
+        "start": "2027-07-22T15:30"
+       },
+       {
+        "start": "2027-07-29T15:30"
+       },
+       {
+        "start": "2027-08-05T15:30"
+       },
+       {
+        "start": "2027-08-12T15:30"
+       },
+       {
+        "start": "2027-08-19T15:30"
+       },
+       {
+        "start": "2027-08-26T15:30"
+       },
+       {
+        "start": "2027-09-02T15:30"
+       },
+       {
+        "start": "2027-09-09T15:30"
+       },
+       {
+        "start": "2027-09-16T15:30"
+       },
+       {
+        "start": "2027-09-23T15:30"
+       },
+       {
+        "start": "2027-09-30T15:30"
+       },
+       {
+        "start": "2027-10-07T15:30"
+       },
+       {
+        "start": "2027-10-14T15:30"
+       },
+       {
+        "start": "2027-10-21T15:30"
+       },
+       {
+        "start": "2027-10-28T15:30"
+       },
+       {
+        "start": "2027-11-04T15:30"
+       },
+       {
+        "start": "2027-11-11T15:30"
+       },
+       {
+        "start": "2027-11-18T15:30"
+       },
+       {
+        "start": "2027-11-25T15:30"
+       },
+       {
+        "start": "2027-12-02T15:30"
+       },
+       {
+        "start": "2027-12-09T15:30"
+       },
+       {
+        "start": "2027-12-16T15:30"
+       },
+       {
+        "start": "2027-12-23T15:30"
+       },
+       {
+        "start": "2027-12-30T15:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "ev-kg-linksrheinisch",
+     "venueId": "ev-kg-linksrheinisch",
+     "title": "Gottesdienst für kleine Leut’ mit Brunch",
+     "summary": "Gottesdienst für die Kleinsten und ihre Familien in der Auferstehungskirche, danach gemeinsamer Brunch im Festsaal.",
+     "category": "treffs-cafes",
+     "topics": [
+      "krabbelgottesdienst"
+     ],
+     "format": "einmalig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evdus.de/evangelisch-vor-ort/linksrheinisch/linksrheinisch-kinder-und-jugend/linksrheinisch-gottesdienste-fuer-kinder-und-familien",
+     "sourceUrl": "https://widget.churchdesk.com/de/w/2882/event/cqPrvETt-1-j/1/1369738",
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-27T11:00"
+       }
+      ]
      }
     }
    ],
-   "inputHash": "02e9dfe95a721a83e109ab9d72cd29d08b376400b7a23df471730ffdfd614a4a",
+   "inputHash": "e59ce785c300cbc5417d88a236d70cbfe3ed1c795c9e5a6ee2169bdba204d7ae",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T10:56:19+01:00",
-   "changedAt": "2026-12-31T09:55:34+01:00",
+   "checkedAt": "2026-12-31T23:09:29+01:00",
+   "changedAt": "2026-12-31T23:09:29+01:00",
    "read": {
     "whole": "2026-12-31T09:55:34+01:00",
     "until": "2027-12-31",
     "excerpt": "a977c416e26be696",
-    "lines": "1_JEknwB7KFThPZS86a9zT68V7nWVlyXVQzofM6jGDkGH0BGZxlFd0yfdMsra9zT68V7nWVlGbEAq38C3n29tazM_yknuIWayfdMsra9zT68V7nWVla1HUMdfM6jGD1tnErSZxlFd0yfdMsr",
+    "lines": "1_JEknwB7KFThPZS86a9zT68V7nWVlyXVQzofM6jGDkGH0BGZxlFd0yfdMsra9zT68V7nWVlGbEAq38C3n29tazM_yknuIWayfdMsra9zT68V7nWVla1HUMdfM6jGD1tnErSZxlFd0yfdMsrJHoWFpwB7KFThPZS86a9zT68V7nWVlhSeoke8C3n29PxYE5LknuIWayfdMsra9zT68V7nWVllADxshfM6jGD-7vYCEZxlFd0yfdMsra9zT68V7nWVlb0tmEh8C3n29zP_PuRknuIWayfdMsrhPzELTwB7KFThPZS86a9zT68V7nWVlX5xKsIfM6jGDkcxAKiZxlFd0yfdMsra9zT68V7nWVlWeGXBt8C3n29aCSq_eknuIWayfdMsra9zT68x8e-MIqVPwmhfM6jGD9ldem5ZxlFd0yfdMsrGj2SvTwB7KFThPZS86a9zT68x8e-MIbNW25R8C3n29AlkxwGknuIWayfdMsra9zT68x8e-MINRSs9hfM6jGDI7znBwZxlFd0yfdMsra9zT68x8e-MIT8grJq8C3n29m5YyW9knuIWayfdMsr2EN0iVwB7KFThPZS86a9zT68x8e-MIsX720ZfM6jGDi3WxdPZxlFd0yfdMsra9zT68x8e-MITslZn88C3n299j04vNknuIWayfdMsra9zT68x8e-MIU1-jDXfM6jGDpEHSinZxlFd0yfdMsr754H3GwB7KFThPZS86a9zT68x8e-MIt6Voc88C3n29JYFMp-knuIWayfdMsrQ5nHVLx8e-MIZwZxzZCJAk3ZQzpKTTjBQWRhpnjxb_a9zT68OZbFcxqVPwmhfM6jGDBnx-a4ZxlFd0yfdMsrZDL9PCwB7KFThPZS86a9zT68OZbFcxbNW25R8C3n29cSgjNfknuIWayfdMsra9zT68OZbFcxNRSs9hfM6jGDgBlA1bZxlFd0yfdMsra9zT68OZbFcxT8grJq8C3n29pCJ7CoknuIWayfdMsr69DDgmwB7KFThPZS86a9zT68OZbFcxsX720ZfM6jGDQK1W9GZxlFd0yfdMsra9zT68OZbFcxTslZn88C3n29zk-6vZknuIWayfdMsra9zT68OZbFcxU1-jDXfM6jGD6hkpKaZxlFd0yfdMsrMQ17xQwB7KFThPZS86a9zT68OZbFcxt6Voc88C3n29gzKvsnknuIWayfdMsra9zT68OZbFcxYktgxYfM6jGDLwCTR7ZxlFd0yfdMsra9zT68WxWH7uk424yf8C3n29GcA0s5knuIWayfdMsrqHI9kcwB7KFThPZS86a9zT68WxWH7uqs2DS1fM6jGDmqzLGoZxlFd0yfdMsra9zT68WxWH7uMjeDvp8C3n29avd_feknuIWayfdMsra9zT68WxWH7uP9ujXwfM6jGDeseknPZxlFd0yfdMsrmCL05AwB7KFThPZS86a9zT68WxWH7u5in6ZZ8C3n29ExDox-knuIWayfdMsra9zT68WxWH7u9co490fM6jGDJ6lcAuZxlFd0yfdMsra9zT68WxWH7ueF8-x-8C3n29Xu0b0fknuIWayfdMsrYcTTNzwB7KFThPZS86a9zT68WxWH7uZwZxzZfM6jGD9CwtPkZxlFd0yfdMsra9zT68WxWH7uNRNaqm8C3n29BpSP3VknuIWayfdMsra9zT68j93OWtbNW25RfM6jGDfhzE0AZxlFd0yfdMsrDfRzGgwB7KFThPZS86a9zT68j93OWtqs2DS18C3n29jzkW1iknuIWayfdMsra9zT68j93OWtT8grJqfM6jGDPv61MFZxlFd0yfdMsra9zT68j93OWtP9ujXw8C3n29u_wVkEknuIWayfdMsrfLuFOSwB7KFThPZS86a9zT68j93OWtTslZn8fM6jGDOvUmnOZxlFd0yfdMsra9zT68j93OWt9co4908C3n29eXR7OOknuIWayfdMsra9zT68j93OWtt6Voc8fM6jGDZOuYzQZxlFd0yfdMsruEfBXVwB7KFThPZS86a9zT68j93OWtZwZxzZ8C3n29dNtsznknuIWayfdMsra9zT68rbHpiQk424yffM6jGD4US8dLZxlFd0yfdMsra9zT68rbHpiQC476Wj8C3n29ZXBlibknuIWayfdMsrsij2L9wB7KFThPZS86a9zT68rbHpiQMjeDvpfM6jGDKsx76XZxlFd0yfdMsra9zT68rbHpiQSkTcFT8C3n29dPOYoDknuIWayfdMsra9zT68rbHpiQ5in6ZZfM6jGDXpjckZZxlFd0yfdMsrhCOsDZwB7KFThPZS86a9zT68rbHpiQRSNUDx8C3n29AlE5hsknuIWayfdMsra9zT68rbHpiQeF8-x-fM6jGDRr4wVtZxlFd0yfdMsra9zT68rbHpiQwjVgae8C3n29YcgfokknuIWayfdMsrN3sw5pwB7KFThPZS86a9zT68rbHpiQNRNaqmfM6jGDz9FsLjZxlFd0yfdMsra9zT68vLc8Xak424yf8C3n29Ibdsl7knuIWayfdMsra9zT68vLc8Xaqs2DS1fM6jGDZ14VDKZxlFd0yfdMsr7d9XF8wB7KFThPZS86a9zT68vLc8XaMjeDvp8C3n29Ku1HflknuIWayfdMsra9zT68vLc8XaP9ujXwfM6jGDriAsMlZxlFd0yfdMsra9zT68vLc8Xa5in6ZZ8C3n29W606dUknuIWayfdMsrkE7qbewB7KFThPZS86a9zT68vLc8Xa9co490fM6jGDuawB1OZxlFd0yfdMsra9zT68vLc8XaeF8-x-8C3n29B5Tnl0knuIWayfdMsra9zT68vLc8XaZwZxzZfM6jGDyb7mOlZxlFd0yfdMsrkPQBB7wB7KFThPZS86a9zT68vLc8XaNRNaqm8C3n297exdh_knuIWayfdMsra9zT68zH1BBOC476WjfM6jGDCZavuhZxlFd0yfdMsra9zT68zH1BBOyXVQzo8C3n29o-hIruknuIWayfdMsrQ87MzQwB7KFThPZS86a9zT68zH1BBOSkTcFTfM6jGD5MVCPaZxlFd0yfdMsra9zT68zH1BBOa1HUMd8C3n294aNCIxknuIWayfdMsra9zT68zH1BBORSNUDxfM6jGD9LVxaNZxlFd0yfdMsrISQrmrwB7KFThPZS86a9zT68zH1BBOlADxsh8C3n29R0mRBJknuIWayfdMsra9zT68zH1BBOwjVgaefM6jGDm5S4RiZxlFd0yfdMsra9zT68zH1BBOX5xKsI8C3n29clm6ynknuIWayfdMsr8SUVNPwB7KFThPZS86a9zT68zH1BBO6x4z6KfM6jGDlJ_YNlZxlFd0yfdMsra9zT68gyJjEiqVPwmh8C3n29BSeAnPknuIWayfdMsra9zT68gyJjEiGbEAq3fM6jGDT82KOZZxlFd0yfdMsrHNh9kpwB7KFThPZS86a9zT68gyJjEiNRSs9h8C3n29gz1qzOknuIWayfdMsra9zT68gyJjEihSeokefM6jGDqZQCeIZxlFd0yfdMsra9zT68gyJjEisX720Z8C3n29DOad30knuIWayfdMsrsgCXV-wB7KFThPZS86a9zT68gyJjEib0tmEhfM6jGDvgDcpeZxlFd0yfdMsra9zT68gyJjEiU1-jDX8C3n29KfBTNCknuIWayfdMsra9zT68gyJjEiWeGXBtfM6jGD6QG0PiZxlFd0yfdMsrN84KzswB7KFThPZS86a9zT68gyJjEiYktgxY8C3n29BiiMhuknuIWayfdMsra9zT68K5XuLXyXVQzofM6jGDpUWEDwZxlFd0yfdMsra9zT68K5XuLXGbEAq38C3n29q2NOnKknuIWayfdMsrtMlT02wB7KFThPZS86a9zT68K5XuLXa1HUMdfM6jGDydws_nZxlFd0yfdMsra9zT68K5XuLXhSeoke8C3n29TOXm7-knuIWayfdMsra9zT68K5XuLXlADxshfM6jGDEObB-OZxlFd0yfdMsrKJDoUCwB7KFThPZS86a9zT68K5XuLXb0tmEh8C3n29DtKQtXknuIWayfdMsra9zT68K5XuLXX5xKsIfM6jGDogCvUiZxlFd0yfdMsra9zT68K5XuLXWeGXBt8C3n29AKIySIknuIWayfdMsrbkZty-wB7KFThPZS86a9zT686S7A4MqVPwmhfM6jGDixuJnbZxlFd0yfdMsra9zT686S7A4MbNW25R8C3n29lhpf1PknuIWayfdMsra9zT686S7A4MNRSs9hfM6jGDZJfsH_ZxlFd0yfdMsrDHaG9-wB7KFThPZS86a9zT686S7A4MT8grJq8C3n29ctHKHhknuIWayfdMsra9zT686S7A4MsX720ZfM6jGDLE2gQeZxlFd0yfdMsra9zT686S7A4MTslZn88C3n29A2dOoLknuIWayfdMsr-US5MZwB7KFThPZS86a9zT686S7A4MU1-jDXfM6jGD2WQu4YZxlFd0yfdMsra9zT686S7A4Mt6Voc88C3n29V9oEgnknuIWayfdMsra9zT686S7A4MYktgxYfM6jGDtlxuR9ZxlFd0yfdMsrBBd9vawB7KFThPZS86a9zT68TasxDzqVPwmh8C3n29dDQPsiknuIWayfdMsra9zT68TasxDzGbEAq3fM6jGD1ymzRvZxlFd0yfdMsra9zT68TasxDzNRSs9h8C3n29LLq8dPknuIWayfdMsrYunL__wB7KFThPZS86a9zT68TasxDzhSeokefM6jGDeqjZKGZxlFd0yfdMsra9zT68TasxDzsX720Z8C3n29SxHCBlknuIWayfdMsra9zT68TasxDzb0tmEhfM6jGDhFvLH4ZxlFd0yfdMsrO-uhwNwB7KFThPZS86a9zT68TasxDzU1-jDX8C3n29L4TAfmknuIWayfdMsra9zT68TasxDzWeGXBtfM6jGDHLnEDfZxlFd0yfdMsra9zT68TasxDzYktgxY8C3n29PCwR19knuIWayfdMsr",
     "at": [
-     "5-10,19-24",
-     "12-17"
-    ]
+     "5-10,19-24,36-41,53-58,67-72,84-89,101-106,115-120,139-144,156-161,173-178,187-192,204-209,221-226,235-240,252-257,269-274,283-288,300-305,317-322,331-336,348-353,365-370,379-384,396-401,413-418,427-432,444-449,461-466,475-480,492-497,509-514,523-528,540-545,557-562,571-576,588-593,605-610,619-624,636-641,653-658,667-672,684-689,701-706,715-720,732-737,749-754,763-768,779-785,796-802,810-816,827-833",
+     "12-17,29-34,43-48,60-65,77-82,91-96,108-113,125-130,149-154,163-168,180-185,197-202,211-216,228-233,245-250,259-264,276-281,293-298,307-312,324-329,341-346,355-360,372-377,389-394,403-408,420-425,437-442,451-456,468-473,485-490,499-504,516-521,533-538,547-552,564-569,581-586,595-600,612-617,629-634,643-648,660-665,677-682,691-696,708-713,725-730,739-744,756-761,772-778,786-792,803-809,820-826,834-840",
+     "132-137"
+    ],
+    "doubts": 1
    },
-   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
+   "partsHash": "ef5383899b89bd4b8fe6efe675ef5f179da0013be4d5f7930160f0dc86fd59eb",
+   "list": {
+    "pages": 35
+   }
   }
  }
 }
