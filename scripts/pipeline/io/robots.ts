@@ -12,7 +12,14 @@ import {
 } from "../lib/robots.ts";
 
 /** Die Anfrage käme erst nach der Frist des Laufs dran (Plan 0102, E4): nichts über die Seite, keine Wiederholung */
-export class LateError extends Error {}
+export class LateError extends Error {
+  /** Host, an dem es hing; nach einer Weiterleitung nicht der angefragte */
+  readonly host: string;
+  constructor(reason: string, host: string) {
+    super(reason);
+    this.host = host;
+  }
+}
 
 type RobotsVerdict =
   /**

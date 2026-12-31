@@ -84,21 +84,24 @@ export function crawlFetcher(
     ...(deps.timeoutMs === undefined ? {} : { timeoutMs: deps.timeoutMs }),
     ...(deps.retries === undefined ? {} : { retries: deps.retries }),
   };
+  /** Der Host der Adresse antwortet nicht mehr. Hing es am Ziel einer Weiterleitung, scheiterte nur diese Seite */
+  const endOf = (url: string, at: string) =>
+    hostOf(url) === hostOf(at) ? { endsHost: true as const } : { isTemporary: true as const };
   const late = (url: string, e: LateError, cost = 0): CrawlFetch => ({
     ok: false,
     url,
     reason: e.message,
     cost,
     ...(cost === 0 ? { ohneAbruf: true } : {}),
-    endsHost: true,
+    ...endOf(url, `https://${e.host}/`),
   });
-  const http = (url: string, status: number, cost: number, where = ""): CrawlFetch => ({
+  const http = (url: string, finalUrl: string, status: number, cost: number, where = ""): CrawlFetch => ({
     ok: false,
     url,
     reason: `${where}HTTP ${status}`,
     cost,
     ...(status === 403 || status === 429 || status >= 500 ? { isTemporary: true } : {}),
-    ...(status === 429 ? { endsHost: true } : {}),
+    ...(status === 429 ? endOf(url, finalUrl) : {}),
   });
   /** Vorprüfung der Adresse (Nachtrag 4, A); ein anderer Fehler (ungültige Adresse) bleibt beim Abruf */
   const precheck = async (url: string): Promise<CrawlFetch | undefined> => {
@@ -123,7 +126,7 @@ export function crawlFetcher(
         cost: 0,
         ohneAbruf: true,
         // sonst HTTP 429 auf die robots.txt oder ein toter Host (ADR 0060)
-        ...(e.klasse === "gesperrt" ? { gesperrt: true } : { endsHost: true }),
+        ...(e.klasse === "gesperrt" || e.isKnownBan ? { gesperrt: true } : { endsHost: true }),
       };
     }
   };
@@ -141,7 +144,7 @@ export function crawlFetcher(
       );
       cost = 1 + res.redirects;
       const kind = kindOf(res.contentType, res.finalUrl);
-      if (res.status >= 400 && kind !== "html") return http(url, res.status, cost);
+      if (res.status >= 400 && kind !== "html") return http(url, res.finalUrl, res.status, cost);
       if (kind === "pdf" || kind === "ical") {
         const text = kind === "pdf" ? await pdfText(res.bytes) : decodeBody(res.bytes, res.contentType);
         return {
@@ -165,7 +168,7 @@ export function crawlFetcher(
         const r: FetchedPage = await deps.queue(res.finalUrl, () =>
           deps.browser.render(res.finalUrl, undefined, deps.untilMs),
         );
-        if (r.status >= 400) return http(url, r.status, cost, "Browser: ");
+        if (r.status >= 400) return http(url, res.finalUrl, r.status, cost, "Browser: ");
         return {
           ok: true,
           url,
@@ -179,7 +182,7 @@ export function crawlFetcher(
           cost,
         };
       }
-      if (res.status >= 400) return http(url, res.status, cost);
+      if (res.status >= 400) return http(url, res.finalUrl, res.status, cost);
       if (wall) return { ok: false, url, reason: "Bot-Schutz", cost, isTemporary: true };
       return {
         ok: true,

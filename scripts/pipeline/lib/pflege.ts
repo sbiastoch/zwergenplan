@@ -244,7 +244,7 @@ const OVERVIEW_SCORE = 98;
 export function explorationAfter(o: {
   before: Erkundung | undefined;
   anbieter: string;
-  crawl: Pick<CrawlResult, "open" | "visited">;
+  crawl: Pick<CrawlResult, "open" | "visited" | "pages">;
   /** Seiten, die zu einem Kandidaten führten */
   overviews: readonly string[];
   /** Kandidaten, zu deren Beweis der Lauf nicht kam */
@@ -254,16 +254,22 @@ export function explorationAfter(o: {
   today: string;
 }): Erkundung | undefined {
   const { anbieter, before, crawl } = o;
+  // Kandidaten des letzten Laufs, die heute nur vorübergehend nicht kamen: Sonst gälten sie als gelesen
+  const waiting = new Set(before?.offen.filter((x) => x.score === CANDIDATE_SCORE).map((x) => x.url));
+  const missed = crawl.pages.flatMap(({ url, result: r }) =>
+    !r.ok && (r.isTemporary || r.endsHost) && waiting.has(url) ? [url] : [],
+  );
+  const unproven = [...o.unproven, ...missed];
   // Die Website ist zu Ende gelesen, nur Beweise fehlen: Die kommen im nächsten Lauf zuerst, und er liest neu
   if (crawl.open.length === 0)
-    return o.unproven.length === 0
+    return unproven.length === 0
       ? undefined
-      : { anbieter, seit: o.today, offen: o.unproven.map((url) => ({ url, score: CANDIDATE_SCORE })), besucht: "" };
+      : { anbieter, seit: o.today, offen: unproven.map((url) => ({ url, score: CANDIDATE_SCORE })), besucht: "" };
   const known = (before?.offen ?? []).filter((x) => x.score === OVERVIEW_SCORE);
   const offen = new Map([
     ...crawl.open.map((x) => [x.url, x.score] as const),
     ...[...known.map((x) => x.url), ...o.overviews].map((url) => [url, OVERVIEW_SCORE] as const),
-    ...[...o.unproven, ...o.failed].map((url) => [url, CANDIDATE_SCORE] as const),
+    ...[...unproven, ...o.failed].map((url) => [url, CANDIDATE_SCORE] as const),
   ]);
   const visited = new Set([...hashesOf(before?.besucht ?? ""), ...crawl.visited.map(pageHash)]);
   return {

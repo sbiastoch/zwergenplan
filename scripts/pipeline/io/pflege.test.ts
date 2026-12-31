@@ -62,13 +62,14 @@ const KRABBEL = html(
 );
 
 /** Fake-Website: URL → HTML; Abrufe werden mitgeschrieben */
-function site(pages: Record<string, string>, blocked: readonly string[] = []) {
+function site(pages: Record<string, string>, blocked: readonly string[] = [], onFetch?: () => void) {
   const log: string[] = [];
   const remaining: number[] = [];
   const crawlFetch =
     () =>
     async (url: string, left: number): Promise<CrawlFetch> => {
       log.push(url);
+      onFetch?.();
       remaining.push(left);
       // robots.txt sperrt: nicht abgerufen (Vorprüfung, Nachtrag 4, A)
       if (blocked.includes(url))
@@ -246,10 +247,11 @@ async function pflege(o: {
   blocked?: string[];
   /** statt des Fake-Extraktors, etwa mit wechselndem Ergebnis (Nachtrag 4, Schritt E) */
   extract?: (fake: Extractor) => Extractor;
+  onFetch?: () => void;
   judges?: ReturnType<typeof judges>;
   geocoder?: Partial<Parameters<typeof runPflege>[0]["deps"]["geocoder"]>;
 }) {
-  const s = site(o.pages, o.blocked);
+  const s = site(o.pages, o.blocked, o.onFetch);
   const x = extractor();
   const j = o.judges ?? judges();
   const tasks: string[] = [];
@@ -494,6 +496,29 @@ describe("runPflege, Trockenlauf (Plan 0049, S1)", () => {
     expect(run.states.nuernberg).toMatchObject({ gepflegt: [], erkundung: [] });
   });
 
+  it("nach drei Vierteln der Zeit sucht er nicht weiter, was er fand, beweist er noch (Plan 0102, E3)", async () => {
+    const neu2 = `${HOME}/neu2`;
+    const links = Array.from({ length: 5 }, (_, i) => `<a href="${HOME}/seite-${i}">x</a>`).join(" ");
+    let fetched = 0;
+    const { run, crawled } = await pflege({
+      pages: {
+        [HOME]: html(`<a href="${URL_C}">Babymassage</a> <a href="${neu2}">Musikgarten</a> ${links}`),
+        [URL_A]: KRABBEL,
+        [URL_C]: MASSAGE,
+        [neu2]: course("Musikgarten"),
+      },
+      // jede Seite dauert 23 Minuten: Nach der vierten sind 92 von 120 vorbei
+      onFetch: () => fetched++,
+      clock: () => fetched * 23 * 60_000,
+    });
+    expect(crawled).toEqual([HOME, URL_A, URL_C, neu2]);
+    expect(run.append.map((a) => a.page.url).sort()).toEqual([URL_C, neu2]);
+    expect(run.states.nuernberg?.erkundung[0]?.offen.map((x) => x.url)).toEqual([
+      HOME,
+      ...[0, 1, 2, 3, 4].map((i) => `${HOME}/seite-${i}`),
+    ]);
+  });
+
   it("Zeit läuft im Beweis ab: Die Seite kommt im nächsten Lauf zuerst (Plan 0102, E3)", async () => {
     let isLate = false;
     const slow: Admit = async () => {
@@ -649,6 +674,55 @@ describe("runPflege live (Plan 0049, S2): Anhängen mit G1–G4", () => {
     expect(run.states.nuernberg?.gepflegt.map((g) => g.anbieter)).toEqual([
       "familientreff-beispiel",
       "musikschule-beispiel",
+    ]);
+  });
+
+  it("G1 rot an einer von mehreren Seiten: Die übrigen kommen trotzdem, einzeln", async () => {
+    const neu2 = `${HOME}/musik`;
+    const { live, subjects, catalogNow } = liveRepo(() => {
+      if (readFileSync(live.catalogFile, "utf8").includes(URL_C)) throw new Error("Seite passt nicht");
+    });
+    const { run } = await pflege({
+      pages: {
+        [HOME]: html(`<a href="${URL_C}">Babymassage</a> <a href="${neu2}">Musikgarten</a>`),
+        [URL_A]: KRABBEL,
+        [URL_C]: MASSAGE,
+        [neu2]: course("Musikgarten"),
+      },
+      live,
+    });
+    expect(run.append.map((a) => a.page.url)).toEqual([neu2]);
+    expect(programmeOf(catalogNow(), P)).toEqual([URL_A, neu2]);
+    expect(subjects()).toEqual([`data: Programmseite für ${P} (1)`, "start"]);
+    expect(run.gateErrors).toEqual([`${P}: G1 rot: Seite passt nicht`]);
+    expect(run.states.nuernberg?.seiten.map((x) => [x.url, x.ergebnis]).sort()).toEqual([
+      [neu2, "anhaengen"],
+      [URL_C, "fehler"],
+    ]);
+  });
+
+  it("zu spät zum Anhängen: nichts im Katalog, die Seite kommt im nächsten Lauf zuerst (Plan 0102, E3)", async () => {
+    let min = 0;
+    const slow = judges();
+    const { live, subjects } = liveRepo();
+    const { run } = await pflege({
+      pages: PAGES,
+      clock: () => min * 60_000,
+      judges: {
+        ...slow,
+        admit: async (input, signal) => {
+          const r = await slow.admit(input, signal);
+          // Zeitbudget 120 Minuten, angehängt wird höchstens 45 Minuten länger
+          min = 166;
+          return r;
+        },
+      },
+      live,
+    });
+    expect(subjects()).toEqual(["start"]);
+    expect([run.abort, run.append]).toEqual(["zeit", []]);
+    expect(run.states.nuernberg?.seiten).toMatchObject([
+      { url: URL_C, ergebnis: "fehler", grund: "Zeit reichte nicht zum Anhängen" },
     ]);
   });
 
@@ -809,6 +883,28 @@ describe("Viele Seiten und zweite Fassung im selben Lauf (Plan 0049, E3)", () =>
     });
     expect(run.rows[0]?.kandidaten.map((k) => k.ergebnis)).toEqual(["anhaengen", "deckungsgleich"]);
     expect(run.append).toHaveLength(1);
+  });
+
+  it("dieselbe neue Seite bei zwei Anbietern, die nur eine Programmseite auf derselben Website haben: einmal", async () => {
+    const [k1, k2] = clones as [Anbieter, Anbieter];
+    const shared = "https://haus.example/kurse";
+    const neu = "https://haus.example/kurse/babyschwimmen";
+    const own = (p: Anbieter, host: string): Anbieter => ({
+      ...p,
+      url: `https://${host}.example/`,
+      programme: [{ url: `${shared}/${host}`, kind: "html", use: "termine" }],
+    });
+    const two = [own(k1, "eins"), own(k2, "zwei")];
+    const list = [...catalog, ...two];
+    const pages = {
+      "https://eins.example/": html("<p>Eins</p>"),
+      "https://zwei.example/": html("<p>Zwei</p>"),
+      [`${shared}/eins`]: html(`<p>Kurse Eins</p><a href="${neu}">Babyschwimmen Kurs</a>`),
+      [`${shared}/zwei`]: html(`<p>Kurse Zwei</p><a href="${neu}">Babyschwimmen Kurs</a>`),
+      [neu]: course("Babyschwimmen"),
+    };
+    const { run } = await pflege({ pages, catalog: list, participants: two.map((p) => p.id), raws: {} });
+    expect(run.append.map((a) => a.page.url)).toEqual([neu]);
   });
 
   it("Trockenlauf wie live: angehängte Seite bei späteren Anbietern bekannt, ihre Einheit im Vergleich (Arch-Review S2, Minor 1)", async () => {

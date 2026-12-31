@@ -518,27 +518,30 @@ describe("Folgeseiten einer Liste (Plan 0073, E2)", () => {
         use: "termine" as const,
       })),
     };
-    const asked: string[] = [];
+    const askedAt: Record<string, number> = {};
     vi.stubGlobal("fetch", async (url: unknown) => {
       const u = String(url);
       if (u === "https://langsam.example/robots.txt")
-        return new Response("User-agent: *\nCrawl-delay: 60", { headers: { "content-type": "text/plain" } });
+        return new Response("User-agent: *\nCrawl-delay: 60\nDisallow: /1", {
+          headers: { "content-type": "text/plain" },
+        });
       if (u.endsWith("/robots.txt")) return new Response("", { status: 404 });
-      asked.push(u);
+      askedAt[u] = m.now();
       return (pages as Record<string, () => Response>)[u]?.() ?? html(PROSE + kurs("Baden"));
     });
     const catalog = [slow, list];
     const r = await drive(m, fetchInputs(planFetch(catalog, { today: "2027-01-04" }), catalog, "2027-01-04"));
-    // drei Seiten zu 60 s passen nicht in 100 s: Die dritte kommt in einer späteren Nacht
+    // Den Abstand nennt erst die zweite Seite, die erste ist gesperrt. Zwei zu 60 s passen nicht in 100 s
     expect(r.inputs[slow.id]?.units.map((u) => [u.status, u.klasse])).toEqual([
+      ["fehler", "gesperrt"],
       ["ok", undefined],
-      ["fehler", "voruebergehend"],
       ["fehler", "voruebergehend"],
       ["ok", undefined],
       ["leer", undefined],
     ]);
     expect(r.inputs[list.id]?.units[0]?.ended).toEqual({ pages: 3, end: "ende" });
-    // die anderen waren fertig, bevor die zweite Seite des langsamen dran gewesen wäre
-    expect(asked.indexOf(`${A}?page=3`)).toBeGreaterThan(0);
+    // ohne eigene Gruppe hätte die Liste auf den langsamen Host gewartet
+    expect(askedAt["https://langsam.example/2"]).toBe(60_000);
+    expect(askedAt[`${A}?page=3`]).toBeLessThan(60_000);
   });
 });

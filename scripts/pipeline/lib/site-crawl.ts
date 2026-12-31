@@ -33,6 +33,8 @@ export interface CrawlRules {
   isOver?: () => boolean;
   /** Seiten, deren HTML nach dem Lesen noch gebraucht wird; sonst wüchse der Speicher mit der Website. Standard alle */
   keepsHtml?: (result: Extract<CrawlFetch, { ok: true }>) => boolean;
+  /** Hosts, die keine Anfrage mehr bekommen, mit Grund; je Lauf eine Liste, denn mehrere Anbieter teilen sich Hosts */
+  endedHosts?: Map<string, string>;
   /** Fortsetzung eines Laufs, dem die Zeit fehlte */
   resume?: {
     open: readonly OpenPage[];
@@ -618,6 +620,17 @@ export function contactLinks(page: {
 
 const byBest = (a: Queued, b: Queued) =>
   b.score - a.score || a.depth - b.depth || (a.url < b.url ? -1 : a.url > b.url ? 1 : 0);
+/** Jede Seite einmal, das Beste zuerst; woran der Lauf scheiterte, steht hinten, auch wenn ein Link darauf besser wäre */
+function openOf(pages: readonly OpenPage[]): OpenPage[] {
+  const byKey = new Map<string, OpenPage>();
+  for (const { url, score } of pages) {
+    const key = normalizeUrl(url) ?? url;
+    const old = byKey.get(key);
+    const isFailed = score === FAILED_SCORE || old?.score === FAILED_SCORE;
+    byKey.set(key, { url, score: isFailed ? FAILED_SCORE : Math.max(score, old?.score ?? 0) });
+  }
+  return [...byKey.values()].sort((a, b) => b.score - a.score || a.url.localeCompare(b.url));
+}
 const byLevel = (a: Queued, b: Queued) => a.depth - b.depth || byBest(a, b);
 
 /**
@@ -645,7 +658,11 @@ export async function exploreSite(
   const gesperrt: string[] = [];
   /** ohne Versuch geblieben oder am Ende ihres Hosts gescheitert */
   const left: OpenPage[] = [];
-  const endedHosts = new Map<string, string>();
+  const endedHosts = rules.endedHosts ?? new Map<string, string>();
+  /** nur für diese Website: Alles scheiterte, aber nichts zeigt, dass der Host andere bedient */
+  const endedHere = new Map<string, string>();
+  /** Hosts, deretwegen hier etwas offen blieb */
+  const ended = new Map<string, string>();
   const failures = new Map<string, string[]>();
   /** je Host die zuletzt gelungene Adresse */
   const working = new Map<string, string>();
@@ -657,10 +674,8 @@ export async function exploreSite(
     fetches,
     startFetches,
     gesperrt,
-    open: [...left, ...more.map((url) => ({ url, score: 0 })), ...queue.values()]
-      .map(({ url, score }) => ({ url, score }))
-      .sort((a, b) => b.score - a.score || a.url.localeCompare(b.url)),
-    ended: [...endedHosts].map(([host, why]) => `${host}: ${why}`),
+    open: openOf([...more.map((url) => ({ url, score: 0 })), ...queue.values(), ...left]),
+    ended: [...ended].map(([host, why]) => `${host}: ${why}`),
     visited: [...visited],
   });
   /** Links einer Seite in die Warteschlange; über mehrere Links zählt der beste Eintrag */
@@ -669,6 +684,8 @@ export async function exploreSite(
     if (!key || visited.has(key)) return;
     const old = queue.get(key);
     if (!old) queue.set(key, q);
+    // woran der letzte Lauf scheiterte, bleibt hinten, auch wenn ein Link es wieder nach vorn brächte
+    else if (old.score === FAILED_SCORE) queue.set(key, { ...q, score: FAILED_SCORE });
     else queue.set(key, { ...(order(q, old) < 0 ? q : old), isStale: q.isStale && old.isStale });
   };
   const follow = (result: Extract<CrawlFetch, { ok: true }>, depth: number, isStale: boolean) => {
@@ -698,11 +715,14 @@ export async function exploreSite(
     const key = normalizeUrl(q.url);
     if (!key || visited.has(key)) return;
     const host = hostOf(q.url) ?? "";
-    if (endedHosts.has(host)) {
+    const why = endedHosts.get(host) ?? endedHere.get(host);
+    if (why !== undefined) {
+      ended.set(host, why);
       left.push(q);
       return;
     }
     visited.add(key);
+    queue.delete(key);
     const isStart = q.depth === 0;
     // eine Startseite der Pflege bekommt kein Restbudget: ihr Browser fällt nie aus Budgetgründen weg
     const result = await fetchOne(q.url, isPflege ? Number.POSITIVE_INFINITY : maxFetches - fetches);
@@ -722,9 +742,9 @@ export async function exploreSite(
       if (!isPflege || !(result.isTemporary || result.endsHost)) return;
       const row = [...(failures.get(host) ?? []), q.url];
       failures.set(host, row);
+      const known = working.get(host);
       if (!result.endsHost) {
         if (row.length < FAILURES_UNTIL_CHECK) return;
-        const known = working.get(host);
         const again = known === undefined ? undefined : await fetchOne(known, Number.POSITIVE_INFINITY);
         if (again) fetches += costOf(again);
         if (again?.ok) {
@@ -732,7 +752,8 @@ export async function exploreSite(
           return;
         }
       }
-      endedHosts.set(host, result.reason);
+      (result.endsHost || known !== undefined ? endedHosts : endedHere).set(host, result.reason);
+      ended.set(host, result.reason);
       for (const url of row) {
         visited.delete(normalizeUrl(url) ?? url);
         left.push({ url, score: FAILED_SCORE });
@@ -750,6 +771,9 @@ export async function exploreSite(
       page.result = { ...result, html: "", page: { ...result.page, links: [] } };
   };
 
+  // zuerst in die Warteschlange: Ist die Zeit schon bei den Startseiten um, bleibt es so offen
+  for (const { url, score } of resume?.open ?? [])
+    enqueue({ url, score, depth: 1, leaf: !inScope(url, scope), isStale: false });
   for (const [i, url] of scope.starts.entries()) {
     if (isOver() || (!isPflege && fetches >= maxFetches)) return done(scope.starts.slice(i));
     await visit({ url, depth: 0, score: 0, leaf: false, isStale: false });
@@ -771,8 +795,6 @@ export async function exploreSite(
     queue.delete(key);
     await visit({ ...c, depth: 1, score: 0, leaf: false, isStale: false }, true);
   }
-  for (const { url, score } of resume?.open ?? [])
-    enqueue({ url, score, depth: 1, leaf: !inScope(url, scope), isStale: false });
   while (queue.size > 0) {
     if (isOver() || fetches >= maxFetches) break;
     let next: [string, Queued] | undefined;

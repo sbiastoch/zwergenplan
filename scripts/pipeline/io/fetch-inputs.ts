@@ -263,14 +263,20 @@ export interface FetchInputsOptions {
 async function slowHosts(urls: readonly string[], opts: FetchInputsOptions): Promise<Set<string>> {
   const delayOf = opts.delayOf ?? (opts.fetchOne ? async () => undefined : checkPageUrl);
   const slow = new Set<string>();
-  const byHost = new Map(urls.map((u) => [hostOf(u), u] as const));
+  const byHost = new Map<string, string[]>();
+  for (const url of new Set(urls)) byHost.set(hostOf(url), [...(byHost.get(hostOf(url)) ?? []), url]);
   await runLimited(
     [...byHost],
     ROBOTS_LIMITS,
     ([host]) => host,
-    async ([host, url]) => {
-      const delay = await delayOf(url).catch(() => undefined);
-      if (delay !== undefined && delay >= SLOW_MS) slow.add(host);
+    async ([host, pages]) => {
+      // Ist die erste Seite gesperrt, nennt erst die nächste den Abstand; die robots.txt holt nur die erste
+      for (const url of pages)
+        try {
+          const delay = await delayOf(url);
+          if (delay !== undefined && delay >= SLOW_MS) slow.add(host);
+          return;
+        } catch {}
     },
   );
   return slow;

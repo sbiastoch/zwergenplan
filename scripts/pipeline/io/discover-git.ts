@@ -8,7 +8,7 @@ import { existsSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "yaml";
 import { catalogDiff } from "../lib/catalog-diff.ts";
-import { changedPaths, type Git, rebaseAndPush } from "./publish.ts";
+import { changedPaths, commitWith, type Git, rebaseAndPush } from "./publish.ts";
 
 const CATALOG_PATH = "data/providers.yaml";
 const STATE_PATHS = ["data/discover", "data/kosten.csv"] as const;
@@ -74,7 +74,7 @@ export function commitNewProvider(o: { git: Git; root: string; id: string; messa
     throw new GateError(`G1 rot: ${(e as Error).message.split("\n")[0]}`);
   }
   o.git(["add", "--", CATALOG_PATH, raw]);
-  o.git(["commit", "-q", "-m", o.message]);
+  commitWith(o.git, o.message);
 }
 
 /**
@@ -99,7 +99,7 @@ export function commitProgrammePages(o: {
     throw new GateError(`G1 rot: ${(e as Error).message.split("\n")[0]}`);
   }
   o.git(["add", "--", CATALOG_PATH]);
-  o.git(["commit", "-q", "-m", o.message]);
+  commitWith(o.git, o.message);
 }
 
 /** Zustand `data/discover/` und `data/kosten.csv` am Ende des Laufs; `false`, wenn sich nichts geändert hat. */
@@ -113,7 +113,7 @@ export function commitRunState(o: { git: Git; root: string; message: string; gat
     throw new GateError(`G1 rot: ${(e as Error).message.split("\n")[0]}`);
   }
   o.git(["add", "-A", "--", ...STATE_PATHS]);
-  o.git(["commit", "-q", "-m", o.message]);
+  commitWith(o.git, o.message);
   return true;
 }
 

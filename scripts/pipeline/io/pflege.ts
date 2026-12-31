@@ -136,6 +136,8 @@ export interface PflegeOptions {
  * übrigen nicht auf
  */
 const PARALLEL_SITES = 12;
+/** davon höchstens so viele, die ein früherer Lauf nicht schaffte: Sonst hielten sie zu zwölft alle anderen auf */
+const PARALLEL_UNFINISHED = 6;
 /** Beweise zugleich, wie die Anbieter im Nachtlauf */
 const PARALLEL_PROOFS = 3;
 /**
@@ -239,6 +241,8 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
     if (o.signal.aborted) abort ??= "abgebrochen";
     return abort !== undefined;
   };
+  /** beendete Hosts, für alle Websites des Laufs */
+  const endedHosts = new Map<string, string>();
   const isPast = (share: number) => isStopped() || clock() - started > share * o.budgetMin * 60_000;
 
   // Notbremse (Plan 0098, P5): Der Nachtlauf prüft weiter nach, und unter der Grenze hängt der nächste Lauf wieder an
@@ -266,12 +270,19 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
     const readPages = Object.values(o.raws[id]?.units ?? {}).flatMap((u) => readDetails(u.read?.details ?? {}));
     const scope = crawlScope(provider, catalog, umbrellas, readPages);
     const resume = before.get(id);
+    /** Seiten, die ein Beweis noch braucht: Kandidaten und bekannte Seiten, gegen die er vergleicht */
+    const kept = new Set<CrawlFetch>();
     let crawl: CrawlResult;
     try {
       crawl = await exploreSite(scope, o.deps.crawlFetch(scope), {
         isOver: () => isPast(EXPLORE_SHARE),
-        keepsHtml: (r) =>
-          pageSignals(r.page, o.today).candidate || scope.known.has(normalizeUrl(r.finalUrl) ?? r.finalUrl),
+        endedHosts,
+        keepsHtml: (r) => {
+          const isKept =
+            pageSignals(r.page, o.today).candidate || scope.known.has(normalizeUrl(r.finalUrl) ?? r.finalUrl);
+          if (isKept) kept.add(r);
+          return isKept;
+        },
         ...(resume ? { resume: resumeOf(resume) } : {}),
       });
     } catch (e) {
@@ -297,6 +308,10 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
         ...(p.naehe === undefined ? {} : { naehe: p.naehe }),
       })),
     );
+    // Zwölf große Websites zugleich: Den Text der übrigen Seiten braucht nach der Auswahl niemand mehr
+    for (const p of crawl.pages)
+      if (p.result.ok && p.depth > 0 && !kept.has(p.result))
+        p.result = { ...p.result, page: { ...p.result.page, text: "" } };
     o.log(
       `${id}: ${crawl.fetches} Abrufe, ${candidates.length} Kandidaten, ${resting.size} in Ruhe` +
         (crawl.open.length > 0 ? `, noch ${crawl.open.length} Adressen offen` : ""),
@@ -401,17 +416,24 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
   const inProof = slots(PARALLEL_PROOFS);
   const groups = proofGroups(participants, o.catalog);
   const inGroup = new Map([...new Set(groups.values())].map((g) => [g, slots(1)] as const));
+  const perPage = new Map<string, ReturnType<typeof slots>>();
   const proveAll = async (v: Visit) => {
     const lock = inGroup.get(groups.get(v.id) ?? "");
     if (!lock) return;
-    for (const [n, cand] of v.candidates.entries()) await lock(() => inProof(() => proveOne(v, cand, n)));
+    for (const [n, cand] of v.candidates.entries()) {
+      // dieselbe Seite auch über Gruppen hinweg nur einmal: Der Zweite sieht dann, dass sie schon angehängt ist
+      const key = seiteKey(cand.url);
+      const single = perPage.get(key) ?? slots(1);
+      perPage.set(key, single);
+      await lock(() => single(() => inProof(() => proveOne(v, cand, n))));
+    }
   };
   const proofs: Array<Promise<void>> = [];
   if (!(isPaused && o.live))
     await runLimited(
       order,
-      { total: PARALLEL_SITES, perKey: PARALLEL_SITES },
-      () => "alle",
+      { total: PARALLEL_SITES, perKey: PARALLEL_UNFINISHED },
+      (id) => (before.get(id) ? "angefangen" : id),
       async (id) => {
         const provider = byId.get(id);
         if (provider?.role !== "anbieter" || isPast(EXPLORE_SHARE)) return;
@@ -430,38 +452,43 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
    * Bewiesene Seiten, die doch nicht in den Katalog kommen: im nächsten Lauf wieder, nicht 8 Wochen Ruhe. Dasselbe gilt
    * für alles, was in der Gruppe gegen sie verglichen und deshalb abgelehnt wurde
    */
-  const giveBack = (v: Visit, grund: string) => {
+  const giveBack = (v: Visit, pages: Visit["mine"], grund: string) => {
     const group = groups.get(v.id);
+    const back = new Set(pages.map((p) => p.cand));
     for (const w of visits.values())
       if (groups.get(w.id) === group)
         for (const c of w.checked)
-          if (COMPARED.has(c.seite.ergebnis) || (w === v && c.seite.ergebnis === "anhaengen")) {
+          if (COMPARED.has(c.seite.ergebnis) || back.has(c.cand)) {
             c.seite.ergebnis = "fehler";
             c.seite.grund = grund.slice(0, 300);
             c.cand.ergebnis = "fehler";
             c.cand.grund = grund;
           }
   };
+  /** Hängt Seiten eines Anbieters an und liefert, was drin ist. Scheitert G1 an einer, kommen die übrigen einzeln */
+  const appendTo = (live: NonNullable<PflegeOptions["live"]>, v: Visit, pages: Visit["mine"]): Visit["mine"] => {
+    if (clock() - started > (o.budgetMin + COMMIT_MIN) * 60_000) {
+      abort ??= "zeit";
+      giveBack(v, pages, "Zeit reichte nicht zum Anhängen");
+      return [];
+    }
+    try {
+      appendPages(live, v, pages, byId.get(v.id));
+      return pages;
+    } catch (e) {
+      if (!(e instanceof GateError)) throw e;
+      // zurückgenommen (commitProgrammePages)
+      if (pages.length > 1) return pages.flatMap((page) => appendTo(live, v, [page]));
+      gateErrors.push(`${v.id}: ${e.message}`);
+      giveBack(v, pages, e.message);
+      return [];
+    }
+  };
   // am Ende und nacheinander: G1 hielte sonst jede Erkundung an. Auch nach einem Abbruch, denn bewiesen ist bewiesen
   for (const id of order) {
     const v = visits.get(id);
     if (!v || v.mine.length === 0) continue;
-    if (o.live && clock() - started > (o.budgetMin + COMMIT_MIN) * 60_000) {
-      abort ??= "zeit";
-      giveBack(v, "Zeit reichte nicht zum Anhängen");
-      continue;
-    }
-    if (o.live)
-      try {
-        appendPages(o.live, v, byId.get(id));
-      } catch (e) {
-        if (!(e instanceof GateError)) throw e;
-        // zurückgenommen (commitProgrammePages)
-        gateErrors.push(`${id}: ${e.message}`);
-        giveBack(v, e.message);
-        continue;
-      }
-    for (const { proof } of v.mine) {
+    for (const { proof } of o.live ? appendTo(o.live, v, v.mine) : v.mine) {
       append.push({ anbieter: id, page: proof.page, neu: proof.neu });
       if (proof.beweis)
         angehaengt.push({
@@ -623,13 +650,18 @@ function overviewsOf(v: Visit): string[] {
 }
 
 /** Trägt die bewiesenen Seiten eines Anbieters in den Katalog ein und committet sie (G1, G2, G4) */
-function appendPages(live: NonNullable<PflegeOptions["live"]>, v: Visit, provider: Provider | undefined): void {
-  const pages = v.mine.map(({ proof }) => proof.page);
+function appendPages(
+  live: NonNullable<PflegeOptions["live"]>,
+  v: Visit,
+  mine: Visit["mine"],
+  provider: Provider | undefined,
+): void {
+  const pages = mine.map(({ proof }) => proof.page);
   const hintOf = (url: string) =>
     provider?.role === "anbieter" ? provider.programme.find((g) => unitIdOf(g) === `seite:${url}`)?.hint : undefined;
   const message = programmeCommitMessage({
     id: v.id,
-    pages: v.mine.map(({ proof, cand }) => ({
+    pages: mine.map(({ proof, cand }) => ({
       page: proof.page,
       neu: cand.neu,
       urteile: cand.urteile,

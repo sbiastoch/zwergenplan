@@ -84,10 +84,15 @@ function loadLlms(origin: string, crawlDelayMs: number | undefined, opts: Reques
   if (cached) return cached;
   const { signal: _, ...rest } = robotsFileOpts(opts);
   const request = { ...rest, ...(crawlDelayMs ? { ownDelayMs: crawlDelayMs } : {}) };
-  const loading = fetchPage(`${origin}/llms.txt`, request).then(llmsFromResponse, (e: unknown) =>
+  const loading = fetchPage(`${origin}/llms.txt`, request).then(llmsFromResponse, (e: unknown) => {
+    // nur die Frist dieses Aufrufers: sagt nichts über die Datei, der Nächste fragt wieder
+    if (e instanceof LateError) {
+      llmsByOrigin.delete(origin);
+      throw e;
+    }
     // zu viele Sprünge: keine Datei, wie bei der robots.txt
-    e instanceof RedirectError ? ({ kind: "keine" } as const) : ({ kind: "gestoert" } as const),
-  );
+    return e instanceof RedirectError ? ({ kind: "keine" } as const) : ({ kind: "gestoert" } as const);
+  });
   llmsByOrigin.set(origin, loading);
   return loading;
 }
@@ -126,9 +131,12 @@ export const ROBOTS_EXEMPT_HOSTS: readonly string[] = ["nominatim.openstreetmap.
 /** robots.txt verbietet den Abruf (`gesperrt`), bremst ihn oder ist wie die Seite weg (`voruebergehend`); keine Wiederholung */
 export class RobotsError extends Error {
   readonly klasse: "gesperrt" | "voruebergehend";
-  constructor(reason: string, klasse: "gesperrt" | "voruebergehend") {
+  /** Nur diese Adresse bleibt zu, der übrige Host nicht (bekannte Sperre bei nicht lesbarer robots.txt; ADR 0060) */
+  readonly isKnownBan: boolean;
+  constructor(reason: string, klasse: "gesperrt" | "voruebergehend", isKnownBan = false) {
     super(reason);
     this.klasse = klasse;
+    this.isKnownBan = isKnownBan;
   }
 }
 
@@ -205,7 +213,7 @@ function hostPacer(c: Clock) {
         });
       if (!delayMs) {
         const d = decide();
-        if ("refuse" in d) throw new LateError(d.refuse);
+        if ("refuse" in d) throw new LateError(d.refuse, host);
         return timed(host, fn);
       }
       const prev = tail.get(host) ?? Promise.resolve();
@@ -226,7 +234,7 @@ function hostPacer(c: Clock) {
         const d = decide();
         if ("refuse" in d) {
           st.refused.push({ url, reason: d.refuse });
-          throw new LateError(d.refuse);
+          throw new LateError(d.refuse, host);
         }
         if (d.waitMs > 0) {
           await c.sleep(d.waitMs, signal);
@@ -277,7 +285,7 @@ async function checkRobots(url: string, opts: RequestOptions): Promise<number | 
   );
   if (!verdict.ok && verdict.klasse === "voruebergehend") throw new RobotsError(verdict.reason, verdict.klasse);
   if (verdict.ok && verdict.unreachable && (!knownBans || coveringExceptions(knownBans, url).length > 0))
-    throw new RobotsError(verdict.unreachable, "voruebergehend");
+    throw new RobotsError(verdict.unreachable, "voruebergehend", knownBans !== undefined);
   const { origin } = new URL(url);
   // auch für erlaubte Adressen: So ist die llms.txt vor jedem Platz auf dem Host da. Käme sie erst, wenn ein Browser auf
   // der Ausnahme landet, wartete der auf einen Abruf, der auf seinen Platz wartet (Arch-Review, M2)

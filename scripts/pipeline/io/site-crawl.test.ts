@@ -384,6 +384,63 @@ describe("crawlFetcher: Crawl-delay (Plan 0063, E4)", () => {
     expect(r).toEqual({ ok: false, url: "https://s.de/x", reason: `HTTP ${status}`, cost: 1, ...more });
   });
 
+  it("HTTP 429 am Ziel einer Weiterleitung auf eine fremde Website: Nur diese Seite scheitert", async () => {
+    resetHttp();
+    const to = (location: string) => () => new Response(null, { status: 302, headers: { location } });
+    const f = fakeFetch({
+      "https://s.de/robots.txt": robots(""),
+      "https://www.s.de/robots.txt": robots(""),
+      "https://fremd.de/robots.txt": robots(""),
+      "https://s.de/fremd": to("https://fremd.de/x"),
+      "https://s.de/www": to("https://www.s.de/x"),
+      "https://fremd.de/x": () => new Response("", { status: 429 }),
+      "https://www.s.de/x": () => new Response("", { status: 429 }),
+    });
+    const p = provider("s", "https://s.de/");
+    const one = crawlFetcher(crawlScope(p, [p]), {
+      queue: hostQueue(fakeClock()),
+      browser,
+      fetchImpl: f.impl,
+      retries: 0,
+    });
+    const failed = { ok: false, reason: "HTTP 429", isTemporary: true };
+    expect(await one("https://s.de/fremd")).toEqual({ ...failed, url: "https://s.de/fremd", cost: 2 });
+    expect(await one("https://s.de/www")).toEqual({ ...failed, url: "https://s.de/www", cost: 2, endsHost: true });
+  });
+
+  it("läge das Ziel der Weiterleitung hinter der Frist, scheitert nur diese Seite", async () => {
+    const m = manualClock();
+    resetHttp(m.clock);
+    const f = fakeFetch({
+      "https://s.de/robots.txt": robots(""),
+      "https://fremd.de/robots.txt": robots("User-agent: *\nCrawl-delay: 600"),
+      "https://s.de/x": () => new Response(null, { status: 302, headers: { location: "https://fremd.de/x" } }),
+    });
+    const p = provider("s", "https://s.de/");
+    const deps = { queue: hostQueue(m.clock), browser, fetchImpl: f.impl, untilMs: 60_000 };
+    const r = await drive(m, crawlFetcher(crawlScope(p, [p]), deps)("https://s.de/x"));
+    expect(r).toMatchObject({ ok: false, reason: expect.stringContaining("Crawl-delay 600 s"), isTemporary: true });
+    expect(r).not.toHaveProperty("endsHost");
+  });
+
+  it("robots.txt nicht zu lesen: Eine bekannte Sperre hält nur ihre Adresse auf (ADR 0060)", async () => {
+    const m = manualClock();
+    resetHttp(m.clock);
+    const f = fakeFetch({
+      "https://s.de/robots.txt": () => new Response("", { status: 503 }),
+      "https://s.de/offen": html("Babykurs"),
+    });
+    const p = provider("s", "https://s.de/");
+    const banned = [{ url: "https://s.de/zu", kind: "html", use: "termine", blocked: "robots.txt sperrt" }];
+    // Cast: Testfixtur wie `provider`
+    setKnownBans([{ ...p, programme: banned }] as unknown as Parameters<typeof setKnownBans>[0]);
+    const one = crawlFetcher(crawlScope(p, [p]), { queue: hostQueue(m.clock), browser, fetchImpl: f.impl });
+    const zu = await drive(m, one("https://s.de/zu"));
+    expect(zu).toMatchObject({ ok: false, gesperrt: true, ohneAbruf: true });
+    expect(zu).not.toHaveProperty("endsHost");
+    expect(await drive(m, one("https://s.de/offen"))).toMatchObject({ ok: true });
+  });
+
   it("Abstand 10 s: erkundet, im Abstand von 10 s", async () => {
     const m = manualClock();
     resetHttp(m.clock);

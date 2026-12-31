@@ -452,7 +452,7 @@ describe("Angefangene Erkundung (Plan 0102, E3)", () => {
     explorationAfter({
       before: undefined,
       anbieter: P,
-      crawl: { open: [{ url: URL_B, score: 3 }], visited: ["https://example.org/a"] },
+      crawl: { open: [{ url: URL_B, score: 3 }], visited: ["https://example.org/a"], pages: [] },
       overviews: ["https://example.org/kurse"],
       unproven: [URL_C],
       failed: [],
@@ -473,7 +473,11 @@ describe("Angefangene Erkundung (Plan 0102, E3)", () => {
     });
     const second = leftOver({
       before: first,
-      crawl: { open: [{ url: URL_B, score: 3 }], visited: ["https://example.org/a", "https://example.org/b"] },
+      crawl: {
+        open: [{ url: URL_B, score: 3 }],
+        visited: ["https://example.org/a", "https://example.org/b"],
+        pages: [],
+      },
       overviews: [],
       unproven: [],
       failed: [URL_A],
@@ -489,14 +493,31 @@ describe("Angefangene Erkundung (Plan 0102, E3)", () => {
     expect(["a", "b", "c"].map((x) => isVisited(`https://example.org/${x}`))).toEqual([true, true, false]);
   });
 
+  it("ein Kandidat ohne Beweis, der heute nur vorübergehend nicht kam, wartet weiter", () => {
+    const before = leftOver();
+    const failed = (more: object) => [
+      { url: URL_C, depth: 1, result: { ok: false as const, url: URL_C, reason: "weg", cost: 1, ...more } },
+    ];
+    const rest = { before, unproven: [], overviews: [] };
+    const crawl = { open: [{ url: URL_B, score: 3 }], visited: [URL_C] };
+    const temporary = leftOver({ ...rest, crawl: { ...crawl, pages: failed({ isTemporary: true }) } });
+    expect(temporary?.offen[0]).toEqual({ url: URL_C, score: 99 });
+    expect(leftOver({ ...rest, crawl: { ...crawl, open: [], pages: failed({ isTemporary: true }) } })).toMatchObject({
+      offen: [{ url: URL_C, score: 99 }],
+      besucht: "",
+    });
+    const gone = leftOver({ ...rest, crawl: { ...crawl, pages: failed({}) } });
+    expect(gone?.offen.map((x) => x.url)).not.toContain(URL_C);
+  });
+
   it("kam der Lauf überall hin, beginnt der nächste von vorn, auch wenn ein Beweis scheiterte", () => {
-    expect(leftOver({ crawl: { open: [], visited: [] }, unproven: [], failed: [URL_C] })).toBeUndefined();
+    expect(leftOver({ crawl: { open: [], visited: [], pages: [] }, unproven: [], failed: [URL_C] })).toBeUndefined();
   });
 
   it("ist die Website zu Ende gelesen und fehlen nur Beweise, kommen sie zuerst, und sonst beginnt er von vorn", () => {
     const e = leftOver({
       before: leftOver(),
-      crawl: { open: [], visited: ["https://example.org/a"] },
+      crawl: { open: [], visited: ["https://example.org/a"], pages: [] },
       today: "2026-10-13",
     });
     expect(e).toEqual({ anbieter: P, seit: "2026-10-13", offen: [{ url: URL_C, score: 99 }], besucht: "" });

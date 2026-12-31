@@ -587,6 +587,30 @@ describe("Zeit vorbei und Fortsetzung (Plan 0102, E3)", () => {
     expect(r.open).toEqual([{ url: "https://s.de/", score: 0 }]);
   });
 
+  it("bei den Startseiten vorbei: Was der letzte Lauf offen ließ, bleibt offen, mit seinem Rang", async () => {
+    const s = site(pages);
+    const open = [
+      { url: "https://s.de/baby", score: 99 },
+      { url: "https://s.de/tief", score: 3 },
+      { url: "https://s.de/a", score: -1 },
+    ];
+    const r = await exploreSite(scope, s.fetchOne, {
+      isOver: () => true,
+      resume: { open, isVisited: (key) => key === "https://s.de/baby" },
+    });
+    expect(s.log).toEqual([]);
+    expect(r.open).toEqual([open[0], open[1], { url: "https://s.de/", score: 0 }, open[2]]);
+  });
+
+  it("woran der letzte Lauf scheiterte, bleibt im nächsten hinten, auch wenn die Startseite es verlinkt", async () => {
+    const s = site(pages);
+    await exploreSite(scope, s.fetchOne, {
+      resume: { open: [{ url: "https://s.de/baby", score: -1 }], isVisited: () => false },
+    });
+    expect(s.log.at(-2)).toBe("https://s.de/baby");
+    expect(s.log.at(-1)).toBe("https://s.de/tief");
+  });
+
   /** `count` Kursseiten von `s.de`, `fail` sagt, wie eine scheitert */
   const many = (count: number, fail: (n: number) => Partial<Extract<CrawlFetch, { ok: false }>> | undefined) => {
     const links = Array.from({ length: count }, (_, i) => `<a href="/k${String(i).padStart(2, "0")}">x</a>`).join("");
@@ -640,6 +664,34 @@ describe("Zeit vorbei und Fortsetzung (Plan 0102, E3)", () => {
       ["07", "08", "09", "02", "03", "04", "05", "06"].map((n) => `https://s.de/k${n}`),
     );
     expect(r.ended).toEqual(["s.de: HTTP 503"]);
+  });
+
+  it("ein beendeter Host bekommt auch vom nächsten Anbieter keine Anfrage; scheiterte nur dessen Teil, schon", async () => {
+    const endedHosts = new Map<string, string>();
+    await exploreSite(scope, many(3, () => ({ reason: "HTTP 429", endsHost: true })).fetchOne, { endedHosts });
+    expect([...endedHosts]).toEqual([["s.de", "HTTP 429"]]);
+    const next = many(3, () => undefined);
+    const r = await exploreSite(scope, next.fetchOne, { endedHosts });
+    expect(next.asked).toEqual([]);
+    expect(r).toMatchObject({ open: [{ url: "https://s.de/" }], ended: ["s.de: HTTP 429"] });
+
+    // auf der Plattform scheiterten alle fünf Seiten dieses Anbieters: Ob sie andere bedient, weiß er nicht
+    const platform = new Map<string, string>();
+    const links = [1, 2, 3, 4, 5, 6].map((n) => `<a href="https://www.eversports.de/w/${n}">Kurse</a>`).join("");
+    const own = site({ "https://s.de/": html(links) });
+    const asked: string[] = [];
+    const only = await exploreSite(
+      scope,
+      async (url) => {
+        asked.push(url);
+        if (url.startsWith("https://s.de/")) return own.fetchOne(url);
+        return { ok: false, url, reason: "HTTP 403", cost: 1, isTemporary: true };
+      },
+      { endedHosts: platform },
+    );
+    expect(asked).toHaveLength(6);
+    expect(only.ended).toEqual(["eversports.de: HTTP 403"]);
+    expect(platform.size).toBe(0);
   });
 
   it("viele kaputte Links hintereinander beenden die Suche nicht, solange die Website sonst antwortet", async () => {
