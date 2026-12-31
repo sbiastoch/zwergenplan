@@ -842,6 +842,22 @@ describe("dropSameSourceDuplicates: Dubletten gleicher Quelle (Plan 0038, E1; AD
     expect(built("Elternstart – Kurs", "27-1053")).toEqual([9]);
   });
 
+  it("auch gegen eine ranghöhere Quelle bleiben zwei Kursnummern zwei Kurse (Plan 0099)", () => {
+    const course = (title: string, n: string, over: Record<string, unknown>) =>
+      ev({ title, format: "kurs", url: `https://example.org/kurs/${n}`, ...over });
+    const built = (n: string) =>
+      buildOffers(
+        base({
+          batches: [
+            batch("familientreff-beispiel", [course("Elternstart – Kurs", "27-1053", {})]),
+            batch("aggregatoren", [course("Elternstart – Treff", n, { via: "frankenkids", age: undefined })]),
+          ],
+        }),
+      ).file?.offers.length;
+    expect(built("27-1005")).toBe(2);
+    expect(built("27-1053")).toBe(1);
+  });
+
   it("5) über buildOffers: zwei Fassungen aus einer Rohdatei → ein Angebot mit Hinweis", () => {
     const pekip = (title: string, topics: string[]) =>
       ev({

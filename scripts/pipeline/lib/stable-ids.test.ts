@@ -355,6 +355,19 @@ describe("assignIds – Kursnummer (Plan 0099)", () => {
     );
     expect(idOf(r, "Elternstart, Di 9:30")).toBe("aaaaaaaa");
     expect(idOf(r, "Elternstart – Offenes Café")).not.toBe("aaaaaaaa");
+    expect(r.notes).toContain("IDs: Kursnummer aaaaaaaa „Elternstart, Di 9:30“ → „Elternstart, Di 9:30“");
+  });
+
+  it("die Nummer entscheidet nur bei genau einem Paar, gleichem Ort, ähnlichem Titel und gemeinsamem Termin", () => {
+    const start = course("Elternstart, Di 9:30", "47110", nine);
+    const hits = (...drafts: Array<Partial<Draft>>) =>
+      run(drafts.map(draft), prev([old("aaaaaaaa", start)])).notes.filter((n) => n.startsWith("IDs: Kursnummer"));
+    const moved = { ...start, title: "Elternstart am Morgen", sessions: at(nine.slice(1, 6)) };
+    expect(hits(moved)).toHaveLength(1);
+    expect(hits(moved, { ...moved, title: "Elternstart früh" })).toEqual([]);
+    expect(hits({ ...moved, venueId: "turnverein-beispiel-gymnastik" })).toEqual([]);
+    expect(hits({ ...moved, title: "Töpfern" })).toEqual([]);
+    expect(hits({ ...moved, sessions: at(weekly("2027-01-05", 4)) })).toEqual([]);
   });
 
   it("eine neue Nummer nimmt niemandem die ID", () => {
@@ -1123,6 +1136,9 @@ describe("assignIds – Durchgang 2 gegen die Ruhe (Plan 0061, E2)", () => {
     const r = runR([treff, baby], [resting], prev([old("tttttttt", treff)]));
     expect(idOf(r, treff.title)).toBe("tttttttt");
     expect(idOf(r, baby.title)).toBe("rrrrrrrr");
+    // auch umformuliert und mit weniger Terminen
+    const later = { ...baby, title: "PEKiP-Kurs", sessions: at(days.slice(2, 5)) };
+    expect(idOf(runR([treff, later], [resting], prev([old("tttttttt", treff)])), later.title)).toBe("rrrrrrrr");
   });
 
   it("B2: umformuliert nach der Lücke – Stufe 1 trifft die ruhende ID, mit Notiz und Zählung", () => {

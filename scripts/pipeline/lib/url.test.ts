@@ -50,8 +50,14 @@ describe("sameCourse und differentCourses (Plan 0099)", () => {
     );
   });
 
-  it("Rubriken und Jahre sind keine Kursnummern", () => {
-    for (const path of ["kategorie/130", "kategorie/Musik/1383", "programm/2027"])
+  it("Rubriken, Jahre und Daten sind keine Kursnummern", () => {
+    for (const path of [
+      "kategorie/130",
+      "kategorie/Musik/1383",
+      "programm/2027",
+      "krabbeln/2027-01-12",
+      "programm/2027-01",
+    ])
       expect(differentCourses(course("kurs/Pekip/27-1053"), course(path)), path).toBe(false);
   });
 

@@ -430,7 +430,7 @@ export function mergeParts<T extends Mergeable>(
     part: string;
     index: number;
   }
-  const keys = new Map<string, Kept>();
+  const keys = new Map<string, Kept[]>();
   const earlier: Kept[] = [];
   const events: T[] = [];
   const from: number[] = [];
@@ -445,7 +445,7 @@ export function mergeParts<T extends Mergeable>(
     const added: Kept[] = [];
     for (const e of part) {
       const label = `${nameOf(p)}: „${e.title}“`;
-      const same = keys.get(sameOfferKey(e));
+      const same = keys.get(sameOfferKey(e))?.find((x) => !differentCourses(x.e, e));
       if (same) {
         notes.push(`${label} entfällt, gleich „${same.e.title}“ aus ${same.part}`);
         drop(e, same);
@@ -473,7 +473,7 @@ export function mergeParts<T extends Mergeable>(
       from.push(p);
       added.push({ e: kept, shape: own, occ, part: nameOf(p), index: events.length - 1 });
     }
-    for (const a of added) keys.set(sameOfferKey(a.e), a);
+    for (const a of added) keys.set(sameOfferKey(a.e), [a, ...(keys.get(sameOfferKey(a.e)) ?? [])]);
     earlier.push(...added);
   });
   return { events, from, dropped, notes };

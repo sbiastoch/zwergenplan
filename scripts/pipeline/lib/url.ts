@@ -46,9 +46,9 @@ export const samePage = (a: string, b: string): boolean => (normalizeUrl(a) ?? a
 
 /**
  * Kursnummer: `27-1053`, `271-P106`, `V14006`, `2702621230`. Mindestens fünf Ziffern, denn Rubriken (`kategorie/1381`)
- * und Jahre haben höchstens vier
+ * und Jahre haben höchstens vier. Ein Datum ist keine: Manche Kalender geben jedem Termin eine Adresse
  */
-const COURSE_NUMBER = /^(?=(?:.*\d){5})\p{L}{0,3}\d[\p{L}\d]*(?:[-.]\p{L}{0,3}\d+)*$/u;
+const COURSE_NUMBER = /^(?!20\d\d-\d\d(?:-\d\d)?$)(?=(?:.*\d){5})\p{L}{0,3}\d[\p{L}\d]*(?:[-.]\p{L}{0,3}\d+)*$/u;
 
 /** Was zeigt, zu welchem Kurs ein Angebot gehört */
 export interface Linked {

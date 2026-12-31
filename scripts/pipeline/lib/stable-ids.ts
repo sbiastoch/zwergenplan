@@ -1,7 +1,7 @@
 /**
  * Stabile Angebots-IDs (ADR 0022, Plan 0015 E13–E17): Die ID ist gespeichert, nicht abgeleitet. `assignIds` ordnet
  * die Entwürfe eines Laufs dem Vorstand (data/offers.json vor dem Lauf) zu und übernimmt dessen IDs (Durchgang 1: Erbe,
- * Stufe 0, 1, 2, 2b). Die übrigen Entwürfe prüft Durchgang 2 gegen die ruhenden Angebote (`data/ruhend.json`, Plan 0061,
+ * Stufe 0, Kursnummer, Stufe 1, 2, 2b). Die übrigen Entwürfe prüft Durchgang 2 gegen die ruhenden Angebote (`data/ruhend.json`, Plan 0061,
  * E2; ADR 0044); nur Entwürfe ohne Partner bekommen eine neue ID, die keine ruhende belegt. Rein und deterministisch:
  * gleiche Eingabe, gleicher Vorstand und gleiche Ruhe ergeben dieselben IDs.
  *
@@ -374,9 +374,9 @@ export function assignIds(input: {
   const partnerOfOld = new Map<number, number>();
   /**
    * 0–2: Stufen nach ADR 0022; 3: Erbe des Richters (ADR 0041) oder aus der Dublettenregel (Plan 0061, E1.3);
-   * 4: Stufe 2b, Ortswechsel (Plan 0061, E3)
+   * 4: Stufe 2b, Ortswechsel (Plan 0061, E3); 5: gleiche Kursnummer, gleich nach Stufe 0 (Plan 0099)
    */
-  type Stage = 0 | 1 | 2 | 3 | 4;
+  type Stage = 0 | 1 | 2 | 3 | 4 | 5;
   const stageOf = new Map<number, Stage>();
   const match = (pi: number, di: number, stage: Stage) => {
     partnerOfDraft.set(di, pi);
@@ -444,17 +444,18 @@ export function assignIds(input: {
   // Gleiche Kursnummer (Plan 0099): Trennt sich ein Paar, das bisher ein Angebot war, bleibt die ID bei dem Kurs, dessen
   // Titel und Link sie zeigt, nicht bei dem mit den meisten gleichen Terminen. Eine neue Nummer schließt nichts aus, sie
   // wechselt mit dem Halbjahr.
-  const byNumber = (pi: number, di: number) => {
-    const [p, d] = [at(P, pi).offer, at(D, di).offer];
-    return (
-      p.providerId === d.providerId && p.venueId === d.venueId && sameCourse(p, d) && similarTitle(p.title, d.title)
-    );
+  /** Mit einem gemeinsamen Termin: Ein Folgekurs unter derselben Nummer bekommt eine neue ID (ADR 0022, Plan 0072) */
+  const byNumber = (old: Comparable, d: Draft) => {
+    if (old.providerId !== d.providerId || old.venueId !== d.venueId || !sameCourse(old, d)) return false;
+    const known = new Set(old.sessions.map(minuteOf));
+    return similarTitle(old.title, d.title) && d.sessions.some((s) => known.has(minuteOf(s)));
   };
-  const numbered = P.flatMap((_, pi) => D.flatMap((_d, di) => (byNumber(pi, di) ? [{ pi, di }] : [])));
-  for (const { pi, di } of numbered) {
-    const isOnly = numbered.filter((n) => n.pi === pi || n.di === di).length === 1;
-    if (isOnly && !partnerOfOld.has(pi) && !partnerOfDraft.has(di) && !consumed(pi)) match(pi, di, 2);
-  }
+  /** Paare aus altem Angebot und Entwurf mit derselben Nummer, beide nur in diesem einen */
+  const numbered = (list: readonly Comparable[]) => {
+    const pairs = list.flatMap((o, oi) => D.flatMap(({ offer }, di) => (byNumber(o, offer) ? [{ oi, di }] : [])));
+    return pairs.filter((p) => pairs.filter((q) => q.oi === p.oi || q.di === p.di).length === 1);
+  };
+  for (const { oi, di } of numbered(olds)) if (!partnerOfOld.has(oi) && !partnerOfDraft.has(di)) match(oi, di, 5);
 
   const stage1 = (pi: number, di: number) => {
     const p = at(P, pi);
@@ -634,10 +635,11 @@ export function assignIds(input: {
       const restTo = e.horizonTo < input.horizon.to ? e.horizonTo : input.horizon.to;
       return { ...side(offer, from, restTo), e, to: restTo, window: windowKey(offer, from) };
     });
+  type RestStage = "0" | "1" | "2" | "Kursnummer" | "Schlüssel";
   const partnerOfDraftR = new Map<number, number>();
   const partnerOfRest = new Map<number, number>();
-  const restStageOf = new Map<number, "0" | "1" | "2" | "Schlüssel">();
-  const matchRest = (ri: number, di: number, stage: "0" | "1" | "2" | "Schlüssel") => {
+  const restStageOf = new Map<number, RestStage>();
+  const matchRest = (ri: number, di: number, stage: RestStage) => {
     partnerOfDraftR.set(di, ri);
     partnerOfRest.set(ri, di);
     restStageOf.set(di, stage);
@@ -672,6 +674,10 @@ export function assignIds(input: {
     const ri = R.findIndex((r) => r.window === key);
     if (ri >= 0 && unique(draftWindows, key) && unique(restWindows, key)) matchRest(ri, di, "0");
   }
+
+  // Kursnummer gegen die Ruhe (Plan 0099)
+  for (const { oi, di } of numbered(R.map((r) => r.offer)))
+    if (!partnerOfRest.has(oi) && players().includes(di)) matchRest(oi, di, "Kursnummer");
 
   // Stufe 1 gegen die Ruhe: gleiche Termine, ähnlicher Titel, verträgliches Alter, strikt bester Partner für beide
   // Seiten
@@ -757,7 +763,7 @@ export function assignIds(input: {
   ]);
   const offers: Offer[] = [];
   const sources: number[] = [];
-  const counts = [0, 0, 0, 0, 0];
+  const counts = [0, 0, 0, 0, 0, 0];
   const fresh: number[] = [];
   D.forEach(({ offer: d }, di) => {
     const ri = partnerOfDraftR.get(di);
@@ -765,7 +771,7 @@ export function assignIds(input: {
       const { e } = at(R, ri);
       const stage = restStageOf.get(di) ?? "0";
       notes.push(
-        `IDs: aus der Ruhe ${e.id} „${e.title}“ → „${d.title}“ (${stage === "Schlüssel" ? stage : `Stufe ${stage}`}, ruhte seit ${berlinDay(e.restingSince)})`,
+        `IDs: aus der Ruhe ${e.id} „${e.title}“ → „${d.title}“ (${/^\d$/.test(stage) ? `Stufe ${stage}` : stage}, ruhte seit ${berlinDay(e.restingSince)})`,
       );
       offers.push({ id: e.id, ...d });
       sources.push(at(D, di).index);
@@ -790,6 +796,7 @@ export function assignIds(input: {
       notes.push(
         `IDs: Stufe 2b (Ortswechsel) ${p.id} „${p.offer.title}“ @${p.offer.venueId} → „${d.title}“ @${d.venueId}`,
       );
+    else if (stage === 5) notes.push(`IDs: Kursnummer ${p.id} „${p.offer.title}“ → „${d.title}“`);
     else if (stage > 0) notes.push(`IDs: Stufe ${stage} ${p.id} „${p.offer.title}“ → „${d.title}“`);
     offers.push({ id: p.id, ...d, sessions });
     sources.push(at(D, di).index);
