@@ -3,9 +3,11 @@
  * Betrag für Mitglieder ist als solcher erkannt.
  */
 import type { Offer } from "../../../src/domain/schema.ts";
+import { berlinIsoDate } from "../../../src/domain/time.ts";
 import { type Added, MAX_PRICE } from "./additions.ts";
 import { foreignReason, no, type Proof, type Proven, statesNumbers, yes } from "./gap-lines.ts";
 import { withoutContacts } from "./raw.ts";
+import { nearestDate, statedDays } from "./text-dates.ts";
 import { amounts } from "./wording.ts";
 
 const NUM = String.raw`(?:\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?|\d+(?:[.,]\d{1,2})?)(?![\d]|[.,:]\d)`;
@@ -167,9 +169,23 @@ const inEuro = (price: string): string => {
 /** „Unsere Beiträge ab 01.01.2027“, „gültig ab …“: Das Datum gilt der Liste, nicht einem Termin */
 const VALIDITY =
   /gültig|(?<!\p{L})stand(?!\p{L})|(?<!\p{L})(?:beitr(?:ag|äge)|beitragsordnung|preis|gebühren|tarif)\p{L}*\s+(?:ab|seit)(?!\p{L})/iu;
-function withoutValidity(lines: readonly string[]): readonly string[] {
+/** Eine Liste, die zu den Terminen noch nicht oder heute nicht mehr gilt, bleibt ein Widerspruch */
+function isInForce(line: string, offer: Offer, today: string): boolean {
+  const last =
+    offer.sessions
+      .map((s) => berlinIsoDate(s.start))
+      .sort()
+      .at(-1) ?? today;
+  const days = [...statedDays(line)].flatMap((d) => nearestDate(d, today) ?? []).sort();
+  const until = /(?<!\p{L})bis(?!\p{L})/iu.test(line) ? days.pop() : undefined;
+  return (until === undefined || until >= today) && days.every((day) => day <= last);
+}
+function withoutValidity(lines: readonly string[], offer: Offer, today: string): readonly string[] {
   const isValidity = (l: string) =>
-    VALIDITY.test(l) && !/€|euro?(?!\p{L})|\d,[-–—]/iu.test(l) && !/\d{1,2}[:.]\d{2}\s*uhr/iu.test(l);
+    VALIDITY.test(l) &&
+    isInForce(l, offer, today) &&
+    !/€|euro?(?!\p{L})|\d,[-–—]/iu.test(l) &&
+    !/\d{1,2}[:.]\d{2}\s*uhr/iu.test(l);
   const rest = lines.filter((l) => !isValidity(l));
   return rest.length > 0 ? rest : lines;
 }
@@ -179,7 +195,7 @@ export function provePrice(
   answer: { price: string; membershipFee: boolean },
   p: Proof,
 ): Proven<NonNullable<Added["price"]>["value"]> {
-  const other = foreignReason(offer, { ...p, lines: withoutValidity(p.lines) });
+  const other = foreignReason(offer, { ...p, lines: withoutValidity(p.lines, offer, p.today) });
   if (other) return no(other);
   const price = withoutContacts(inEuro(answer.price.replace(/\s+/gu, " ").trim()));
   if (price.length > MAX_PRICE) return no("Preis zu lang");

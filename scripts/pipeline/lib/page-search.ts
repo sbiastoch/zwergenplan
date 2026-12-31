@@ -85,6 +85,9 @@ export function linksOf(
   return [...links.filter(isHinted), ...links.filter((l) => !isHinted(l))].slice(0, MAX_LINKS);
 }
 
+/** Längere Seiten liest die Nachfrage nicht, etwa eine Vereinschronik als PDF; ihre Links zählen */
+const MAX_PAGE_CHARS = 300_000;
+
 const SearchResponse = z.strictObject({ seiten: z.array(z.int()) });
 export function searchResponseSchema(): object {
   const { $schema: _, ...schema } = z.toJSONSchema(SearchResponse, { io: "input" });
@@ -179,6 +182,8 @@ export async function runPageSearch(p: {
     return { result: isBlocked ? "gesperrt" : "fehler", read, calls, error };
   }
   const offered = new Set(p.known);
+  /** Gewählte Seiten, die heute nur gestört waren: Ohne Fund ist die Suche dann nicht zu Ende */
+  const missed: string[] = [];
   let isFound = false;
   const done = (o: Partial<PageSearchOutcome> = {}): PageSearchOutcome => ({
     // Was belegt ist, gilt auch, wenn die Suche danach abbrach
@@ -216,16 +221,20 @@ export async function runPageSearch(p: {
     const pages: FoundPage[] = [];
     for (const { url } of chosen) {
       const page = await load(url);
+      if (!page.ok && page.klasse === "voruebergehend") missed.push(`${page.reason} (${url})`);
       if (page.ok && !read.some((r) => r.url === page.url)) {
         pages.push(page);
         read.push(page);
       }
     }
     if (pages.length === 0) break;
-    const answer = await p.ask(pages);
-    isFound ||= answer.isFound;
-    if (answer.error !== undefined) return done({ error: answer.error });
+    const readable = pages.filter((page) => page.text.length <= MAX_PAGE_CHARS);
+    if (readable.length > 0) {
+      const answer = await p.ask(readable);
+      isFound ||= answer.isFound;
+      if (answer.error !== undefined) return done({ error: answer.error });
+    }
     from = pages;
   }
-  return done();
+  return done(missed.length > 0 && !isFound ? { error: `nicht abrufbar: ${missed.join(", ")}` } : {});
 }

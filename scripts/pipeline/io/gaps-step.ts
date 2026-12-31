@@ -95,6 +95,14 @@ function withGaps(
   };
 }
 
+/** Adressen, auf denen eine geltende Ergänzung steht */
+const provenOn = (own: Readonly<Record<string, Added>> = {}): Set<string> =>
+  new Set(
+    Object.values(own).flatMap((entry) =>
+      ADDED_INFOS.flatMap((info) => (entry[info] && !entry[info].gone ? [entry[info].url] : [])),
+    ),
+  );
+
 const withoutText = ({ text: _, ...page }: FactPage & { text?: string }): FactPage => page;
 
 /** Was eine Antwort an den Ergänzungen eines Angebots ändert */
@@ -325,7 +333,9 @@ export async function runGaps(o: GapsStepOptions): Promise<GapsStepResult> {
       accept: (id, { offerId, info, finding }, page) => {
         const list = pagesOf(id);
         if (!list.some((p) => p.url === page.url)) {
-          if (list.length >= MAX_PAGES) return false;
+          // Voll ist die Liste erst, wenn heute jede Seite etwas belegt; sonst weicht die am längsten ungenutzte
+          const used = provenOn(added[id]);
+          if (list.filter((p) => used.has(p.url)).length >= MAX_PAGES) return false;
           const { url, kind, render, text } = page;
           const fact = { url, kind, ...(render ? { render } : {}), since: today, used: today, text };
           newPages.set(id, [...(newPages.get(id) ?? []), fact]);
@@ -371,8 +381,7 @@ export async function runGaps(o: GapsStepOptions): Promise<GapsStepResult> {
           result.ok ? [] : [[page.url, { isGone: result.klasse !== "voruebergehend" }] as const],
         ),
       );
-      const live = Object.values(own).flatMap((entry) => ADDED_INFOS.flatMap((info) => entry[info] ?? []));
-      const used = new Set(live.flatMap((entry) => (entry.gone ? [] : [entry.url])));
+      const used = provenOn(own);
       // Ohne Abruf heute sagt der Lauf über die Seiten nichts
       const factPages = o.facts && o.inputs[id] ? keptPages(list.map(withoutText), { failed, used, today }) : [...list];
       // Fiel eine Seite weg, darf sofort wieder gesucht werden

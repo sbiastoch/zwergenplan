@@ -11,10 +11,9 @@ import { SEITENFINDER_MAX_DELAY_S } from "../lib/site-scope.ts";
 import type { BrowserSession } from "./browser.ts";
 import { type Clock, realClock } from "./clock.ts";
 import type { fetchOutcome } from "./fetch-inputs.ts";
+import { hostQueue } from "./host-queue.ts";
 import type { RawPage } from "./raw-pages.ts";
 
-/** Pause vor jedem Abruf der Suche: Sie holt mehrere Seiten eines Hosts nacheinander */
-const GAP_MS = 1000;
 const LIMITS = { timeoutMs: 20_000, retries: 1 };
 
 /** Bekommt jede Antwort für das Archiv der Rohseiten */
@@ -47,6 +46,8 @@ export function factFetcher(deps: Partial<Deps> = {}): FactFetcher {
       return (await session).render(...args);
     },
   };
+  // Gleichzeitig gesuchte Anbieter teilen sich manchmal einen Host
+  const queue = hostQueue(clock);
   const load = async (task: Pick<PageTask, "url" | "kind" | "render">, keep: KeepFact): Promise<FactFetch> => {
     const fetch = deps.fetch ?? (await import("./fetch-inputs.ts")).fetchOutcome;
     let links: Extract<FactFetch, { ok: true }>["links"] = [];
@@ -61,25 +62,27 @@ export function factFetcher(deps: Partial<Deps> = {}): FactFetcher {
     });
     // Ein PDF ohne `.pdf` in der Adresse
     if (isPdf && task.kind === "html") return load({ url: task.url, kind: "pdf" }, keep);
-    if (!r.ok) return { ok: false, url: task.url, reason: r.reason, klasse: r.klasse };
+    // Für eine Terminseite ist 403 eine Störung; hier heißt es, dass die Website uns nicht will (Plan 0100, S5)
+    if (!r.ok)
+      return { ok: false, url: task.url, reason: r.reason, klasse: r.reason === "HTTP 403" ? "gesperrt" : r.klasse };
     const kind = task.kind === "pdf" ? "pdf" : "html";
     const render = isRendered ? { render: "browser" as const } : {};
     return { ok: true, url: r.finalUrl ?? task.url, kind, ...render, text: r.text, links };
   };
+  const find = async (url: string, keep: KeepFact): Promise<FactFetch> => {
+    try {
+      const delayMs = await (deps.delayOf ?? (await import("./http.ts")).checkPageUrl)(url);
+      if (delayMs !== undefined && delayMs > SEITENFINDER_MAX_DELAY_S * 1000)
+        return { ok: false, url, reason: `Crawl-delay ${delayMs / 1000} s`, klasse: "gesperrt" };
+    } catch (e) {
+      const { RobotsError } = await import("./http.ts");
+      return { ok: false, url, reason: reasonOf(e), klasse: e instanceof RobotsError ? e.klasse : "voruebergehend" };
+    }
+    return load({ url, kind: /\.pdf$/i.test(new URL(url).pathname) ? "pdf" : "html" }, keep);
+  };
   return {
-    known: load,
-    async found(url, keep) {
-      await clock.sleep(GAP_MS);
-      try {
-        const delayMs = await (deps.delayOf ?? (await import("./http.ts")).checkPageUrl)(url);
-        if (delayMs !== undefined && delayMs > SEITENFINDER_MAX_DELAY_S * 1000)
-          return { ok: false, url, reason: `Crawl-delay ${delayMs / 1000} s`, klasse: "gesperrt" };
-      } catch (e) {
-        const { RobotsError } = await import("./http.ts");
-        return { ok: false, url, reason: reasonOf(e), klasse: e instanceof RobotsError ? e.klasse : "voruebergehend" };
-      }
-      return load({ url, kind: /\.pdf$/i.test(new URL(url).pathname) ? "pdf" : "html" }, keep);
-    },
+    known: (page, keep) => queue(page.url, () => load(page, keep)),
+    found: (url, keep) => queue(url, () => find(url, keep)),
     close: async () => {
       await session?.then((s) => s.close()).catch(() => undefined);
     },

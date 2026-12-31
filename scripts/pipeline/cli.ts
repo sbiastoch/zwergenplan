@@ -218,6 +218,7 @@ import { checkFaelle, createGeocoder, GeocodeFaelle, knownPlaces, recordingKey }
 import { readCurrentTimetable, writeTimetable } from "./io/gtfs.ts";
 import { nightCommits, offersAt, readNights } from "./io/history.ts";
 import { freeDaysIn } from "./io/holidays.ts";
+import { hostQueue } from "./io/host-queue.ts";
 import {
   crawlDelayStats,
   fetchPage,
@@ -238,7 +239,7 @@ import { createProviderJudge, PROVIDER_DEFAULT } from "./io/provider-verdict.ts"
 import { publishNightly } from "./io/publish.ts";
 import { addQualityRow, calibrate, runQuality, type Selection, type Stop } from "./io/quality.ts";
 import { extractRawPages, type RawPage, saveRawPages } from "./io/raw-pages.ts";
-import { crawlFetcher, hostQueue } from "./io/site-crawl.ts";
+import { crawlFetcher } from "./io/site-crawl.ts";
 import { readCurrentStreets, refreshStreets, writeStreets } from "./io/streets.ts";
 import { refreshTimetables } from "./io/timetables.ts";
 import { nightlyWindow } from "./lib/build-offers.ts";

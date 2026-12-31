@@ -524,6 +524,63 @@ describe("Suche nach Seiten", () => {
     expect([full.found, down.found]).toEqual([[], []]);
   });
 
+  it("hält der Lauf eine neue Lesung zurück, bleibt das Gedächtnis stehen", async () => {
+    const { dirsOf } = await first();
+    await night(dirsOf, 1, {
+      text: ["Zurzeit keine Kurse"],
+      events: [],
+      askGaps: fakeGaps().askGaps,
+      pageSearch: fakeSite().pageSearch,
+    });
+    expect(Object.values(raw(dirsOf)?.units ?? {}).some((u) => u.pending)).toBe(true);
+    expect(raw(dirsOf)?.factPages?.map((x) => x.url)).toEqual([PRICES]);
+    expect(raw(dirsOf)?.pageSearch).toEqual({ on: DAY, result: "gefunden" });
+  });
+
+  it("scheitert die Nachfrage der Suche, bleiben die Antworten davor, und morgen wird wieder gesucht", async () => {
+    const dirsOf = tempData();
+    const { askGaps } = fakeGaps({ alter: ANSWERS["alter"] ?? {} });
+    const failing: AskGaps = (input, options) =>
+      input.unit === "suche" ? Promise.reject(new Error("kaputt")) : askGaps(input, options);
+    await night(dirsOf, 0, { askGaps: failing, pageSearch: fakeSite().pageSearch });
+    expect(shown(dirsOf).age).toEqual({ minMonths: 2, maxMonths: 6 });
+    expect(raw(dirsOf)?.pageSearch).toEqual({ on: DAY, result: "fehler", fails: 1 });
+  });
+
+  it("kommt die Nachfrage oder die Bestätigung nicht mehr dran, ist die Suche nicht zu Ende", async () => {
+    for (const isCheckOnly of [false, true]) {
+      const dirsOf = tempData();
+      const { askGaps } = fakeGaps();
+      const stopped: AskGaps = (input, options) =>
+        askGaps(input, {
+          ...options,
+          mayCall: (own) => (input.unit === "suche" ? isCheckOnly && own.length === 0 : options.mayCall(own)),
+        });
+      await night(dirsOf, 0, { text: SHORT, askGaps: stopped, pageSearch: fakeSite().pageSearch });
+      expect(raw(dirsOf)?.pageSearch?.result).toBe("fehler");
+      expect(shown(dirsOf).price).toBeUndefined();
+    }
+  });
+
+  it("volle Liste: Die am längsten ungenutzte Seite weicht dem Fund", async () => {
+    const { dirsOf } = await first(fakeSite({ picks: false }));
+    const file = join(dirsOf.dataDir, "raw", `${PROVIDER}.json`);
+    const { pageSearch: _, ...rest } = JSON.parse(readFileSync(file, "utf8")) as ProviderRaw;
+    const factPages = Array.from({ length: 10 }, (_x, i) => ({
+      url: `${HOME}/alt-${i}`,
+      kind: "html",
+      since: addDays(DAY, -30),
+      used: addDays(DAY, -i),
+    }));
+    writeFileSync(file, JSON.stringify({ ...rest, factPages }));
+    await night(dirsOf, 1, { text: SHORT, askGaps: fakeGaps().askGaps, pageSearch: fakeSite().pageSearch });
+    const urls = raw(dirsOf)?.factPages?.map((x) => x.url);
+    expect(urls).toHaveLength(10);
+    expect(urls?.[0]).toBe(PRICES);
+    expect(urls).not.toContain(`${HOME}/alt-9`);
+    expect(shown(dirsOf).price).toBe("12 €");
+  });
+
   it("ein Lauf ohne die Suche lässt das Gedächtnis stehen", async () => {
     const { dirsOf } = await first();
     const { factPages, pageSearch } = raw(dirsOf) ?? {};

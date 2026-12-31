@@ -74,6 +74,33 @@ describe("Abruf gefundener Seiten", () => {
     expect(await f.found("https://verein.example/ordnung.pdf", keep)).toMatchObject({ kind: "pdf" });
     expect(kinds).toEqual(["html", "pdf", "pdf"]);
   });
+  it("403 heißt gesperrt, eine andere Störung nicht", async () => {
+    const klasseOf = async (reason: string) => {
+      const { f, keep } = fetcher(async ({ url }) => ({
+        url,
+        art: "html",
+        ok: false,
+        reason,
+        ms: 1,
+        klasse: "voruebergehend",
+      }));
+      const r = await f.found(URL_, keep);
+      return r.ok ? undefined : r.klasse;
+    };
+    expect([await klasseOf("HTTP 403"), await klasseOf("HTTP 503")]).toEqual(["gesperrt", "voruebergehend"]);
+  });
+  it("holt von einem Host nur eine Seite auf einmal, auch für mehrere Anbieter", async () => {
+    let running = 0;
+    let most = 0;
+    const { f, keep } = fetcher(async ({ url }) => {
+      most = Math.max(most, ++running);
+      await new Promise((resolve) => setImmediate(resolve));
+      running--;
+      return ok(url, "Text");
+    });
+    await Promise.all(["a", "b", "c"].map((p) => f.found(`https://verein.example/${p}`, keep)));
+    expect(most).toBe(1);
+  });
   it("ruft nichts ab, was robots.txt sperrt oder nur selten erlaubt", async () => {
     const never: Fetch = async () => {
       throw new Error("abgerufen");

@@ -137,6 +137,8 @@ describe("Preis", () => {
       price("Elternteil 10,50 € im Monat", ["Erwachsene", "10,50 Euro"], true, { head: "Aufnahmeantrag" }),
     ).toEqual({ price: "Elternteil 10,50 € im Monat", membershipFee: true });
     expect(price("90 €", ["Beitragsordnung gültig ab 1. Januar 2027", "Kosten 90 €"])).toEqual({ price: "90 €" });
+    for (const line of ["Kursgebühren gültig bis 31.12.2025", "Beiträge ab 01.07.2028"])
+      expect(price("90 €", [line, "Kosten 90 €"])).toBe("die Zeilen nennen einen anderen Termin");
     // Mit Betrag oder Uhrzeit bleibt es ein Termin
     expect(price("90 €", ["Preis ab 01.01.2027: 90 €"])).toBe("die Zeilen nennen einen anderen Termin");
     expect(price("90 €", ["Gebühren ab 01.01.2027, 10:00 Uhr", "90 €"])).toBe("die Zeilen nennen einen anderen Termin");

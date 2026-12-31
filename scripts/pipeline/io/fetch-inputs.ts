@@ -230,7 +230,7 @@ export interface FetchResult {
   inputs: Record<string, FetchedProvider>;
 }
 
-/** Begrenzer je Host über mehrere Abrufe hinweg (`hostQueue` aus `io/site-crawl.ts`) */
+/** Begrenzer je Host über mehrere Abrufe hinweg (`io/host-queue.ts`) */
 type PerHost = <T>(url: string, fn: () => Promise<T>) => Promise<T>;
 
 export interface FetchInputsOptions {

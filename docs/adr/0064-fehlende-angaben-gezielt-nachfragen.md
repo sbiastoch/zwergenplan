@@ -4,6 +4,8 @@ Status: **angenommen** (2026-12-31, mit Plan 0100, Etappen 2 und 3), Nutzerfreig
 
 - **Ändert** ADR 0049: „Ein Fehler der ersten Lesung bleibt“ gilt nicht mehr für fehlenden Preis, fehlendes Alter und fehlende Plätze.
 - **Ändert** ADR 0033, Punkt 3: `data/raw/<id>.json` schreibt neben `refreshProvider` auch der Schritt „Lücken“ (`added`, `asked`, `factPages`, `pageSearch`).
+- **Ändert** ADR 0033, Punkt 4: Neben dem Seitenfinder der Pflege sucht der Nachtlauf selbst nach Seiten, mit eigenem Budget und nur nach fehlenden Angaben.
+- **Ändert** ADR 0026, Punkt 2: Der Nachtlauf folgt dabei auch Links zu Preis- und Beitragsseiten.
 - **Ändert** ADR 0046, Punkt 5: Eine zurückgenommene Ergänzung kommt nicht aus dem Vorstand zurück.
 
 ## Kontext

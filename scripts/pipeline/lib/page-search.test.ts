@@ -168,6 +168,26 @@ describe("Suche", () => {
     expect((await search({ wanted: ["verein"], maxCalls: 1 })).result).toBe("fehler");
     expect((await search({ wanted: ["verein"], provenOn: "verein", askError: "aus" })).result).toBe("gefunden");
   });
+  it("gewählte Seiten sind heute gestört: Fehler, damit die nächste Nacht wieder sucht", async () => {
+    const site = { ...SITE, [`${ROOT}verein`]: down(`${ROOT}verein`) };
+    expect(await search({ wanted: ["verein"], site })).toMatchObject({
+      result: "fehler",
+      error: expect.stringContaining("nicht abrufbar"),
+    });
+    const blocked = { ...SITE, [`${ROOT}verein`]: down(`${ROOT}verein`, "gesperrt") };
+    expect((await search({ wanted: ["verein"], site: blocked })).result).toBe("nirgends");
+    const other = { ...SITE, [`${ROOT}kontakt`]: down(`${ROOT}kontakt`) };
+    expect((await search({ wanted: ["kontakt", "verein"], site: other, provenOn: "verein" })).result).toBe("gefunden");
+  });
+  it("eine übergroße Seite fragt sie nicht ab, folgt aber ihren Links", async () => {
+    const huge = { ...page(`${ROOT}verein`, ["/ordnung.pdf"]), text: "x".repeat(300_001) };
+    const r = await search({
+      wanted: ["verein", "ordnung.pdf"],
+      site: { ...SITE, [`${ROOT}verein`]: huge },
+      provenOn: "verein",
+    });
+    expect([r.result, r.fetched.at(-1)]).toEqual(["nirgends", `${ROOT}ordnung.pdf`]);
+  });
   it("Nutzungslimit: hält an", async () => {
     expect(await search({ wanted: [], replies: [reply({ abort: "limit" })] })).toMatchObject({
       abort: "limit",

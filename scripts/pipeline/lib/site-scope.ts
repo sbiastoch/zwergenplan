@@ -1,7 +1,7 @@
 /**
  * Bereich eines Anbieters (Plan 0049, E1), rein: seine Startseiten, geteilte Websites, und welche Adressen dazugehören.
  * Benutzt vom Seitenfinder (`site-crawl.ts`) und von der Suche des Nachtlaufs nach Seiten mit fehlenden Angaben
- * (`fact-pages.ts`, Plan 0100, S2). Nur das teilen sie, Rangfolge und Ausschlüsse nicht.
+ * (`page-search.ts`, `io/page-search-step.ts`; Plan 0100, S2). Nur das teilen sie, Rangfolge und Ausschlüsse nicht.
  */
 import type { Provider } from "../../../src/domain/schema.ts";
 import { hostOf, normalizeUrl, parseUrl, sameSite } from "./url.ts";

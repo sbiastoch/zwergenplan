@@ -20,6 +20,7 @@ import {
 import type { GapStep } from "../lib/gaps.ts";
 import { type FactFetch, type FoundPage, runPageSearch, SEARCH_UNIT } from "../lib/page-search.ts";
 import type { ProviderRaw } from "../lib/raw.ts";
+import { coveringExceptions, exceptionsOf } from "../lib/robots-exceptions.ts";
 import { crawlScope } from "../lib/site-scope.ts";
 import { hostOf, normalizeUrl } from "../lib/url.ts";
 import type { FactFetcher, KeepFact } from "./fact-pages.ts";
@@ -96,6 +97,7 @@ export async function searchFactPages(o: {
 }): Promise<{ calls: CallRecord[]; searched: Map<string, PageSearch>; report: SearchReport[] }> {
   const calls: CallRecord[] = [];
   const searched = new Map<string, PageSearch>();
+  const exceptions = exceptionsOf(o.source.all);
   const report: SearchReport[] = [];
   const stillOpen = ({ provider, asks }: SearchTarget): GapAsk[] => {
     const isMissing = (offer: string, info: AddedInfo) => {
@@ -134,10 +136,13 @@ export async function searchFactPages(o: {
         scope: crawlScope(provider, o.source.all),
         known,
         open: () => stillOpen(target).flatMap(({ offers, infos }) => offers.map((offer) => ({ offer, infos }))),
-        fetch: (url) =>
+        fetch: async (url) =>
           o.signal.aborted
-            ? Promise.resolve({ ok: false, url, reason: "abgebrochen", klasse: "voruebergehend" })
-            : o.source.fetcher.found(url, (answer) => o.source.keep(id, answer)),
+            ? { ok: false, url, reason: "abgebrochen", klasse: "voruebergehend" }
+            : // Ausnahmen von der robots.txt gelten nur für Termine (ADR 0054)
+              coveringExceptions(exceptions, url).length > 0
+              ? { ok: false, url, reason: "robots.txt", klasse: "gesperrt" }
+              : o.source.fetcher.found(url, (answer) => o.source.keep(id, answer)),
         model: o.source.choose.model,
         call: (user) => o.source.choose.call(user, o.signal),
         mayCall,
@@ -154,7 +159,9 @@ export async function searchFactPages(o: {
             more,
             asks: stillOpen(target),
           };
-          const answer = await o.ask(input, new Map([...target.pages, ...pagesIn([more])]), mayCall);
+          const answer = await o
+            .ask(input, new Map([...target.pages, ...pagesIn([more])]), mayCall)
+            .catch((e: Error): GapResult => ({ answers: [], calls: [], error: e.message }));
           calls.push(...answer.calls);
           let isFound = false;
           for (const a of answer.answers) {
@@ -169,7 +176,9 @@ export async function searchFactPages(o: {
             used.add(url);
           }
           if (answer.abort) o.stop(answer.abort);
-          const error = answer.abort ? "Abbruch" : answer.error;
+          // Bremse und Zeitende melden keinen Fehler, es fehlen nur Antworten: Beurteilt sind die Seiten dann nicht
+          const isPartial = answer.answers.length < countOf(input.asks);
+          const error = answer.abort ? "Abbruch" : (answer.error ?? (isPartial ? "Zeit oder Bremse" : undefined));
           return { isFound, ...(error === undefined ? {} : { error }) };
         },
       });
