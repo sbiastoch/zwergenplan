@@ -140,7 +140,7 @@ describe("nightly.yml (Plan 0048, E7)", () => {
     expect(discover.env).toMatchObject({
       LLM_MODEL_EXTRACT: "opus",
       LLM_MODEL_FALLBACK: "opus",
-      LLM_EFFORT_EXTRACT: "high",
+      LLM_EFFORT_EXTRACT: "low",
       LLM_MODEL_DISCOVER: "opus",
       LLM_EFFORT_DISCOVER: "high",
     });

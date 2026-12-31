@@ -256,13 +256,13 @@ export function quellenZahlen(outcomes: readonly EvalOutcome[]): Record<string, 
   return out;
 }
 
-/** Ausgangswert des Evals (Plan 0050, E7): Opus high für Suche, Bewerten und Ertragsbeweis wie `discover.yml` */
+/** Ausgangswert des Evals (Plan 0050, E7): Suche, Bewerten und Ertragsbeweis wie `discover.yml` */
 const EVAL_MODEL_ENV = {
   LLM_MODEL_DISCOVER: "opus",
   LLM_EFFORT_DISCOVER: "high",
   LLM_MODEL_EXTRACT: "opus",
   LLM_MODEL_FALLBACK: "opus",
-  LLM_EFFORT_EXTRACT: "high",
+  LLM_EFFORT_EXTRACT: "low",
 } as const;
 
 /**

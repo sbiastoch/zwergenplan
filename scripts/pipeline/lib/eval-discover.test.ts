@@ -212,7 +212,7 @@ describe("Auswertung des Entdecken-Evals (Plan 0050, E6)", () => {
       LLM_EFFORT_DISCOVER: "high",
       LLM_MODEL_EXTRACT: "opus",
       LLM_MODEL_FALLBACK: "opus",
-      LLM_EFFORT_EXTRACT: "high",
+      LLM_EFFORT_EXTRACT: "low",
     });
     expect(
       modelEnv({ LLM_MODEL_DISCOVER: "sonnet", LLM_EFFORT_EXTRACT: "medium" }, { eval: true, effort: "xhigh" }),

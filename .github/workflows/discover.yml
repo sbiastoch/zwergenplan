@@ -110,12 +110,13 @@ permissions:
 env:
   # gepinnt wie nightly.yml; Update nur mit Eval-Lauf und llm.test.ts (R7)
   CLI_VERSION: "2.1.358"
-  # Modell beim Entdecken (Plan 0048, Nachtrag 4): Opus mit Effort high für Ertragsbeweis, Suche und Bewerten.
-  # Der Ertragsbeweis schreibt auch die Lesung mit; der Nachtlauf (haiku/high) liest danach nur, was auf den Seiten neu
+  # Modell beim Entdecken (Plan 0048, Nachtrag 4): Opus für alles. Der Ertragsbeweis
+  # liest seit Plan 0098, D5 mit low (evals/results.md, 2026-12-31), Suche und Bewerten mit high.
+  # Er schreibt auch die Lesung mit; der Nachtlauf (haiku/high) liest danach nur, was auf den Seiten neu
   # ist (ADR 0049).
   LLM_MODEL_EXTRACT: opus
   LLM_MODEL_FALLBACK: opus
-  LLM_EFFORT_EXTRACT: high
+  LLM_EFFORT_EXTRACT: low
   LLM_MODEL_DISCOVER: opus
   LLM_EFFORT_DISCOVER: high
 
