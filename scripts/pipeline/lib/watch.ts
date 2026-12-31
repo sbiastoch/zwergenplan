@@ -63,7 +63,7 @@ export function measurementOf(value: string | undefined): Measurement {
 /** `leer` wird so lange gemeldet, wie das späteste `emptySince` höchstens so viele Tage zurückliegt (Ziel 3) */
 const EMPTY_REPORT_DAYS = 14;
 
-/** `ids` wird erst gemeldet, wenn der Richter länger als so viele Nächte nicht dazu kam (ADR 0066) */
+/** `ids` wird erst gemeldet, wenn der Richter länger als so viele Nächte nicht dazu kam (ADR 0067) */
 const HELD_NIGHTS = 3;
 
 /** Seit mindestens einem Kalendertag (Europe/Berlin) vor `today`, also mindestens die zweite Nacht */
@@ -300,9 +300,9 @@ function line(f: WatchFinding): string {
   return `${head}${page} · \`${clean(f.reason, room)}\`${tail}`;
 }
 
-/** Was `ids` heißt (ADR 0066; Skill babyevents-nuernberg, „Wächter: IDs gehalten“) */
+/** Was `ids` heißt (ADR 0067; Skill babyevents-nuernberg, „Wächter: IDs gehalten“) */
 const IDS_HINT =
-  "Zu `ids` (ID-Gate, ADR 0066): Der Richter kam seit mehreren Nächten nicht dazu, zu urteilen. Bis dahin zeigt die Seite ihren alten Stand; der Lauf versucht es jede Nacht wieder, einzutragen ist nichts.";
+  "Zu `ids` (ID-Gate, ADR 0067): Der Richter kam seit mehreren Nächten nicht dazu, zu urteilen. Bis dahin zeigt die Seite ihren alten Stand; der Lauf versucht es jede Nacht wieder, einzutragen ist nichts.";
 
 /**
  * Text des Wächter-Issues (E10) als Liste; leer ohne Befunde. Letzte Zeile ein Marker mit den Paaren `schlüssel:art`,

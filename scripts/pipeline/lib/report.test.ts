@@ -440,7 +440,7 @@ describe("nightlyCommitMessage (Commit des Nachtlaufs)", () => {
       ],
     });
     const body = nightlyCommitMessage(r, {}).split("\n");
-    expect(body).toContain("ID-Gate: 1 geerbt, 5 weggefallen, 2 strittig, 1 gehalten (ADR 0041, ADR 0066)");
+    expect(body).toContain("ID-Gate: 1 geerbt, 5 weggefallen, 2 strittig, 1 gehalten (ADR 0041, ADR 0067)");
     expect(body).toContain("Hingenommen kita kurse: kita-1, kita-2 (Seite neu aufgebaut)");
     expect(body).toContain("Weggefallen fz: fz-bbb „Babymassage“ (entfallen: nicht mehr im Programm)");
     expect(body).toContain(`Weggefallen fz: fz-ccc „Krabbeln“ (fehlerhaft: ${"x".repeat(80)})`);
@@ -449,7 +449,7 @@ describe("nightlyCommitMessage (Commit des Nachtlaufs)", () => {
     expect(body.join("\n")).not.toContain("fbs-1");
   });
 
-  it("Commit-Text: Was ohne Urteil geht, steht da; ein begonnener Kurs, der bis zum Ende bleibt, nicht (ADR 0066)", () => {
+  it("Commit-Text: Was ohne Urteil geht, steht da; ein begonnener Kurs, der bis zum Ende bleibt, nicht (ADR 0067)", () => {
     const base = report({});
     const settled = [
       { provider: "vhs", id: "vhs-1", title: "Singen", how: "entfallen", isRunning: true as const },

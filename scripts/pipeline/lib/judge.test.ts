@@ -219,7 +219,7 @@ describe("readVerdicts", () => {
     expect(s[0]).toEqual({ id: "aaaaaaaa", kind: "gleich", index: 7, start: S2 });
   });
 
-  it("gleich auf einen vergebenen Beginn entscheidet nichts, ist aber eine Antwort: zählt zur Frist (ADR 0066)", () => {
+  it("gleich auf einen vergebenen Beginn entscheidet nichts, ist aber eine Antwort: zählt zur Frist (ADR 0067)", () => {
     const fresh: FreshEvent[] = [
       { index: 0, event: raw("Babykonzert", "einmalig"), starts: [S2], takenStarts: [S1], taken: false },
     ];

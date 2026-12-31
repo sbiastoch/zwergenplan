@@ -37,6 +37,7 @@ import type { FetchPlan, PageTask } from "../lib/select.ts";
 import { namesClock, namesDay, saysUnscheduled } from "../lib/text-dates.ts";
 import { KANDIDATEN, unitIdOf, unitsOf } from "../lib/units.ts";
 import { browserSession } from "./browser.ts";
+import { ROBOTS_LIMITS, SLOW_HOST_MS, SLOW_LIMITS } from "./host-queue.ts";
 import { checkPageUrl, fetchBytes, fetchPage, RobotsError } from "./http.ts";
 import type { RawPage } from "./raw-pages.ts";
 import { fetchSource } from "./sources.ts";
@@ -44,15 +45,6 @@ import { fetchSource } from "./sources.ts";
 const LIMITS = { total: 4, perKey: 2 };
 /** Folgeseiten: je Host eine nach der anderen. Gewartet wird im belegten Platz, ein langsamer Host hat so nur einen */
 const LIST_LIMITS = { total: 4, perKey: 1 };
-/**
- * Ab diesem Abstand zwischen zwei Anfragen (`Crawl-delay`, keine lesbare robots.txt) wartet ein Host fast nur. Alle
- * solchen Hosts laufen deshalb nebeneinander, je einer eine Seite nach der anderen, und halten die übrigen nicht auf:
- * Ihre Anbieter bilden eine eigene Gruppe.
- */
-const SLOW_MS = 5000;
-const SLOW_LIMITS = { total: Number.POSITIVE_INFINITY, perKey: 1 };
-/** robots.txt vorab: je Host eine, alle verschieden */
-const ROBOTS_LIMITS = { total: 16, perKey: 1 };
 /**
  * Weniger Text hat keine Programmseite: Auf 236 Seiten zweier Städte stehen höchstens 40 oder mindestens 509 Zeichen
  * (gemessen 2026-12-27). Was darunter liegt, baut seinen Inhalt erst im Browser auf.
@@ -281,7 +273,7 @@ async function slowHosts(urls: readonly string[], opts: FetchInputsOptions): Pro
       for (const url of pages)
         try {
           const delay = await delayOf(url);
-          if (delay !== undefined && delay >= SLOW_MS) slow.add(host);
+          if (delay !== undefined && delay >= SLOW_HOST_MS) slow.add(host);
           return;
         } catch {}
     },

@@ -1148,7 +1148,7 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
       );
     });
 
-    it("ein strittiges Angebot am unklaren Ort behält ihn, auch in den Nächten danach (Plan 0086, E3; ADR 0066)", async () => {
+    it("ein strittiges Angebot am unklaren Ort behält ihn, auch in den Nächten danach (Plan 0086, E3; ADR 0067)", async () => {
       const dirsOf = tempData();
       const lost: Extractor = async (input) => ({
         outcome: okOutcome(treffs.map((e) => ({ ...e, venueId: input.places?.unclear.add("Saal") ?? "" }))),
@@ -1767,7 +1767,7 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
     });
   });
 
-  it("Bestand aus der Zeit vor ADR 0066 (gehalten, unklar): Die nächste Nacht legt ihn vor und übernimmt die Lesung", async () => {
+  it("Bestand aus der Zeit vor ADR 0067 (gehalten, unklar): Die nächste Nacht legt ihn vor und übernimmt die Lesung", async () => {
     const { dirsOf, ids } = await baseline();
     await gateNight(dirsOf, { judge: fakeJudge(BROKEN).judge });
     const rawFile = join(dirsOf.dataDir, "raw", `${PROVIDER}.json`);

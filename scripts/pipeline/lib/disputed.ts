@@ -1,5 +1,5 @@
 /**
- * Strittige Angebote (Plan 0100, Etappe 4; ADR 0066), rein: Konnte der Richter des ID-Gates zu einem alten Angebot nicht
+ * Strittige Angebote (Plan 0100, Etappe 4; ADR 0067), rein: Konnte der Richter des ID-Gates zu einem alten Angebot nicht
  * sagen, ob es unter den neuen weiterlebt, gilt die neue Lesung, und das alte bleibt mit seiner ID daneben stehen. Hier
  * stehen die Form in `data/raw` und wie ein Streit weitergeht. Weitergetragen wird das Angebot im Build
  * (`disputedToKeep` in `lib/running-courses.ts`), geurteilt wird in `io/id-gate.ts` und, wenn wieder gefragt wird, in

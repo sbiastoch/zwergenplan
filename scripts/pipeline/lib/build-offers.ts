@@ -103,7 +103,7 @@ export interface BuildInput {
    */
   keepRunning?: { raws: Readonly<Record<string, ProviderRaw>>; rejected: readonly RejectedPage[] } | undefined;
   /**
-   * Strittige Angebote (Plan 0100, Etappe 4; ADR 0066): bleiben neben den neuen stehen, in jedem Build, auch in den
+   * Strittige Angebote (Plan 0100, Etappe 4; ADR 0067): bleiben neben den neuen stehen, in jedem Build, auch in den
    * Vergleichsbuilds. In der Zuordnung zählen sie wie ruhende, sonst stritten sie mit den neuen um deren Entwürfe.
    */
   disputed?:
@@ -890,7 +890,7 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
 
   // 2. Die Kursfortschreibung hängt an der Zuordnung (Schritt 5, ADR 0022). Vorgänger sind die Angebote, die zuletzt auf
   // einer Seite standen, mit gelesenem Titel; behaltene Kurse und strittige Angebote zählen wie ruhende (Plan 0068, E2;
-  // ADR 0066)
+  // ADR 0067)
   // Die alten Stände kommen am Rohformat vorbei in den Bestand (Plan 0080)
   const shown = (input.previous?.offers ?? []).map(withoutContactsIn);
   const shownById = new Map(shown.map((o) => [o.id, o] as const));
@@ -1064,7 +1064,7 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
     notes.push(`${old.id}: aus dem Altbestand übernommen (${reason}, Stand ${old.availability.checkedAt})`);
   }
 
-  // 7a. Strittige Angebote (ADR 0066); was hier geht, kann als laufender Kurs noch bleiben
+  // 7a. Strittige Angebote (ADR 0067); was hier geht, kann als laufender Kurs noch bleiben
   if (input.disputed) {
     const { entries, ...rest } = input.disputed;
     const stay = disputedToKeep({

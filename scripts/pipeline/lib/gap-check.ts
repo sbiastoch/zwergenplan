@@ -36,7 +36,7 @@ export function checkResponseSchema(): object {
 const HEAD = 6;
 const BEFORE = 40;
 const AFTER = 15;
-/** So viele weitere Stellen, von allen Seiten des Anbieters zusammen */
+/** So viele weitere Stellen, von allen Seiten des Anbieters zusammen: Preise beim Titel zuerst, jede Seite kommt dran */
 const MAX_ELSEWHERE = 40;
 const PRICE = /€|(?<!\p{L})(?:eur|euro)(?!\p{L})|gebühr/iu;
 
@@ -63,16 +63,29 @@ const rowsText = (rows: ReadonlyArray<{ n: number; row: string }>) =>
  */
 function elsewhere({ offers, membershipFee, url }: CheckItem, shown: ReadonlySet<number>, pages: Pages): string {
   const title = offers[0]?.title ?? "";
-  let left = MAX_ELSEWHERE;
-  return [...pages]
-    .flatMap(([page, lines]) => {
-      const isTitle = lines.map((l) => namesTitle(title, l));
-      const rows = lines.flatMap((text, i) => {
-        const isSeen = page === url && shown.has(i + 1);
-        const isWanted = isTitle[i] || isTitle[i - 1] || isTitle[i - 2] || (membershipFee && PRICE.test(text));
-        return isWanted && !isSeen && left-- > 0 ? [{ n: i + 1, row: `  ${i + 1}| ${text}` }] : [];
-      });
-      return rows.length > 0 ? [`Außerdem auf ${page}:\n${rowsText(rows)}`] : [];
+  const found = [...pages].map(([page, lines]) => {
+    const isTitle = lines.map((l) => namesTitle(title, l));
+    const rows = lines.flatMap((text, i) => {
+      if (page === url && shown.has(i + 1)) return [];
+      const isNear = isTitle[i] || isTitle[i - 1] || isTitle[i - 2];
+      const isPrice = PRICE.test(text);
+      if (!isNear && !(membershipFee && isPrice)) return [];
+      return [{ n: i + 1, row: `  ${i + 1}| ${text}`, rank: isNear && isPrice ? 0 : isNear ? 1 : 2 }];
+    });
+    return { page, rows };
+  });
+  // Reicht der Platz nicht, nimmt eine lange Liste ihn nicht den anderen Seiten weg
+  const kept = new Set(
+    found
+      .flatMap(({ rows }) => rows.toSorted((a, b) => a.rank - b.rank).map((row, turn) => ({ row, turn })))
+      .sort((a, b) => a.turn - b.turn)
+      .slice(0, MAX_ELSEWHERE)
+      .map(({ row }) => row),
+  );
+  return found
+    .flatMap(({ page, rows }) => {
+      const own = rows.filter((row) => kept.has(row));
+      return own.length > 0 ? [`Außerdem auf ${page}:\n${rowsText(own)}`] : [];
     })
     .join("\n");
 }

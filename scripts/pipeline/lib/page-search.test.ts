@@ -42,17 +42,17 @@ describe("Links der Website", () => {
       "/termine.ics",
       "/wp-json/wp/v2/pages/8",
     ];
-    const useful = ["/beitragsordnung.pdf", "/workshop", "/preise.html", "/v1.5/kurse"];
+    const useful = ["/beitragsordnung.pdf", "/preise.html", "/v1.5/kurse", "/workshop"];
     expect(urls([...useless, ...useful].map((p) => link(p)))).toEqual(useful.map((p) => new URL(p, ROOT).href));
     expect(urls([link("/rechtliches", "Impressum")])).toEqual([]);
   });
   it("ohne Seiten, die schon gelesen sind", () => {
     expect(urls([link("/a"), link("/b")], new Set([normalizeUrl(`${ROOT}a`) ?? ""]))).toEqual([`${ROOT}b`]);
   });
-  it("bei zu vielen gehen die ohne Bezug", () => {
+  it("die mit Bezug zuerst, keiner fällt weg", () => {
     const many = [...Array.from({ length: 500 }, (_, i) => link(`/news-${i}`)), link("/beitragsordnung")];
     const kept = urls(many);
-    expect(kept).toHaveLength(400);
+    expect(kept).toHaveLength(501);
     expect(kept[0]).toBe(`${ROOT}beitragsordnung`);
   });
 });
@@ -104,13 +104,14 @@ describe("Suche", () => {
     replies?: ModelReply[];
     askError?: string;
     maxCalls?: number;
+    starts?: string[];
   }) {
     const fetched: string[] = [];
     const messages: string[] = [];
     let isOpen = true;
     const run = runPageSearch({
       input: { providerId: "verein", provider: "Verein", today: "2027-01-10" },
-      scope,
+      scope: { ...scope, ...(o.starts ? { starts: o.starts } : {}) },
       known: NONE,
       open: () => (isOpen ? GAPS : []),
       fetch: async (url) => {
@@ -179,14 +180,28 @@ describe("Suche", () => {
     const other = { ...SITE, [`${ROOT}kontakt`]: down(`${ROOT}kontakt`) };
     expect((await search({ wanted: ["kontakt", "verein"], site: other, provenOn: "verein" })).result).toBe("gefunden");
   });
-  it("eine übergroße Seite fragt sie nicht ab, folgt aber ihren Links", async () => {
-    const huge = { ...page(`${ROOT}verein`, ["/ordnung.pdf"]), text: "x".repeat(300_001) };
-    const r = await search({
-      wanted: ["verein", "ordnung.pdf"],
-      site: { ...SITE, [`${ROOT}verein`]: huge },
-      provenOn: "verein",
+  it("öffnet alle Startseiten; ist eine heute gestört, sucht die nächste Nacht wieder", async () => {
+    const starts = [ROOT, ...Array.from({ length: 12 }, (_, i) => `${ROOT}programm-${i}`)];
+    const site = { ...SITE, ...Object.fromEntries(starts.slice(1).map((url) => [url, page(url)])) };
+    const last = starts.at(-1) ?? "";
+    const linked = { ...site, [last]: page(last, ["/gebuehren"]), [`${ROOT}gebuehren`]: page(`${ROOT}gebuehren`) };
+    const r = await search({ wanted: ["gebuehren"], starts, site: linked, provenOn: "gebuehren" });
+    expect(r.result).toBe("gefunden");
+    expect(await search({ wanted: [], starts, site: { ...site, [last]: down(last) } })).toMatchObject({
+      result: "fehler",
+      error: expect.stringContaining(last),
     });
-    expect([r.result, r.fetched.at(-1)]).toEqual(["nirgends", `${ROOT}ordnung.pdf`]);
+    expect((await search({ wanted: [], starts, site: { ...site, [last]: down(last, "gesperrt") } })).result).toBe(
+      "nirgends",
+    );
+  });
+  it("viele Links: fragt in Teilen, bis nichts mehr fehlt", async () => {
+    const links = [...Array.from({ length: 900 }, (_, i) => `/seite-${i}`), "/x"];
+    const site = { ...SITE, [ROOT]: page(ROOT, links), [`${ROOT}x`]: page(`${ROOT}x`) };
+    const all = await search({ wanted: ["/x"], site, provenOn: "/x" });
+    expect([all.result, all.messages.length]).toEqual(["gefunden", 3]);
+    const early = { ...site, [`${ROOT}seite-3`]: page(`${ROOT}seite-3`) };
+    expect((await search({ wanted: ["seite-3"], site: early, provenOn: "seite-3" })).messages).toHaveLength(1);
   });
   it("Nutzungslimit: hält an", async () => {
     expect(await search({ wanted: [], replies: [reply({ abort: "limit" })] })).toMatchObject({

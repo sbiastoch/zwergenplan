@@ -1,6 +1,6 @@
 /**
  * Was bleibt, obwohl keine Seite es (sicher) mehr nennt, rein: laufende Kurse und strittige Angebote (`disputedToKeep`,
- * ADR 0066).
+ * ADR 0067).
  *
  * Laufende Kurse behalten (Plan 0068, E2; Plan 0065, Stufe 1): Viele Anbieter nehmen einen Kurs von der Seite,
  * sobald er begonnen hat. Wer ihn auf der Merkliste hat, verlöre ihn mitten im Kurs. Ein begonnener Kurs mit Anmeldung,
@@ -104,7 +104,7 @@ function missingWithSource(o: Stock): Offer[] {
 }
 
 /**
- * Strittige Angebote, die in `next` fehlen und bleiben (ADR 0066), wie sie zuletzt dastanden, nur ohne vergangene Termine
+ * Strittige Angebote, die in `next` fehlen und bleiben (ADR 0067), wie sie zuletzt dastanden, nur ohne vergangene Termine
  * und ohne den alten Platzstand. Anders als ein laufender Kurs tragen sie kein `unlistedSince`: Ob die Seite sie noch
  * nennt, ist gerade die Frage. Wen keine Seite des Katalogs mehr nennt, den kann niemand mehr klären; er geht.
  */

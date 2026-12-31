@@ -7,7 +7,7 @@ import type { Provider } from "../../../src/domain/schema.ts";
 import type { Added, AddedInfo, Pages } from "../lib/additions.ts";
 import type { CallRecord } from "../lib/extract.ts";
 import { type FactPage, type PageSearch, searchedOn, toSearch } from "../lib/fact-pages.ts";
-import { type FetchedProvider, pageSection, runLimited } from "../lib/fetch.ts";
+import { pageSection, runLimited } from "../lib/fetch.ts";
 import {
   type GapAnswer,
   type GapAsk,
@@ -25,6 +25,7 @@ import { crawlScope } from "../lib/site-scope.ts";
 import { hostOf, normalizeUrl } from "../lib/url.ts";
 import type { FactFetcher, KeepFact } from "./fact-pages.ts";
 import type { ChoosePages } from "./gaps.ts";
+import { ROBOTS_LIMITS, SLOW_LIMITS } from "./host-queue.ts";
 
 const FETCH_LIMITS = { total: 4, perKey: 1 };
 const CONCURRENCY = 3;
@@ -35,6 +36,8 @@ export interface FactSource {
   /** der ganze Katalog: Ob eine Website geteilt ist, zeigen auch die anderen Netze */
   all: readonly Provider[];
   keep: (provider: string, ...page: Parameters<KeepFact>) => void;
+  /** Die gemerkten Seiten sind geholt; für sie gilt eine engere Frist als für die Suche danach */
+  loaded?: () => void;
 }
 
 /** Text einer Seite, wie ihn die Nachfrage sieht */
@@ -43,8 +46,9 @@ export const factLines = (p: { url: string; kind: "html" | "pdf"; render?: "brow
 
 /** Holt die gemerkten Seiten der Anbieter, die heute dabei sind */
 export async function loadFactPages(o: {
-  raws: Readonly<Record<string, ProviderRaw>>;
-  inputs: Readonly<Record<string, FetchedProvider>>;
+  raws: Readonly<Record<string, Pick<ProviderRaw, "factPages">>>;
+  /** Anbieter, die dieser Lauf holt */
+  inputs: Readonly<Record<string, unknown>>;
   source: FactSource;
   signal: AbortSignal;
 }): Promise<Map<string, Array<{ page: FactPage; result: FactFetch }>>> {
@@ -52,18 +56,39 @@ export async function loadFactPages(o: {
   const work = Object.entries(o.raws).flatMap(([id, raw]) =>
     o.inputs[id] ? (raw.factPages ?? []).map((page) => ({ id, page })) : [],
   );
-  const results = await runLimited(
-    work,
-    FETCH_LIMITS,
-    ({ page }) => hostOf(page.url) ?? page.url,
-    async ({ id, page }) => {
-      const result: FactFetch = o.signal.aborted
-        ? { ok: false, url: page.url, reason: "abgebrochen", klasse: "voruebergehend" }
-        : await o.source.fetcher.known(page, (answer) => o.source.keep(id, answer));
-      return { id, page, result };
+  const keyOf = (page: FactPage) => hostOf(page.url) ?? page.url;
+  const slow = new Set<string>();
+  await runLimited(
+    [...new Map(work.map(({ page }) => [keyOf(page), page.url]))],
+    ROBOTS_LIMITS,
+    ([host]) => host,
+    async ([host, url]) => {
+      if (!o.signal.aborted && (await o.source.fetcher.isSlow(url))) slow.add(host);
     },
   );
-  for (const { id, page, result } of results) out.set(id, [...(out.get(id) ?? []), { page, result }]);
+  const load = (list: typeof work, limits: typeof FETCH_LIMITS) =>
+    runLimited(
+      list,
+      limits,
+      ({ page }) => keyOf(page),
+      async ({ id, page }) => {
+        const result: FactFetch = o.signal.aborted
+          ? { ok: false, url: page.url, reason: "abgebrochen", klasse: "voruebergehend" }
+          : await o.source.fetcher.known(page, (answer) => o.source.keep(id, answer));
+        return { id, page, result };
+      },
+    );
+  // Ein langsamer Host belegt den übrigen keinen Platz (ADR 0063, Punkt 5)
+  const isSlow = ({ page }: (typeof work)[number]) => slow.has(keyOf(page));
+  const results = await Promise.all([
+    load(
+      work.filter((w) => !isSlow(w)),
+      FETCH_LIMITS,
+    ),
+    load(work.filter(isSlow), SLOW_LIMITS),
+  ]);
+  o.source.loaded?.();
+  for (const { id, page, result } of results.flat()) out.set(id, [...(out.get(id) ?? []), { page, result }]);
   return out;
 }
 

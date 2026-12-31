@@ -69,6 +69,19 @@ describe("Stellen weiter weg", () => {
   });
 });
 
+describe("Zu viele Stellen", () => {
+  it("der Kurspreis auf einer anderen Seite geht nicht in einer langen Liste unter", () => {
+    const list = Array.from({ length: 60 }, (_, i) => (i % 3 === 0 ? "Babymassage" : `Termin ${i}`));
+    const many = new Map([
+      [URL, [...PAGE, ...list]],
+      ["https://p.example/preise", ["Preise", "Babymassage", "Kursgebühr 90 €"]],
+    ]);
+    const text = checkMessage(INPUT, [item({ at: [[10, 10]], membershipFee: true })], many);
+    expect(text).toContain("3| Kursgebühr 90 €");
+    expect(text.split("Außerdem auf ")[1]?.match(/^ {2}\d+\|/gm)?.length).toBeLessThan(40);
+  });
+});
+
 describe("Urteile", () => {
   const says = (...urteile: Array<[number, string]>) =>
     reply({ output: { urteile: urteile.map(([nr, urteil]) => ({ nr, grund: "weil", urteil })) } });
