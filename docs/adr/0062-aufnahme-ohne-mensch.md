@@ -3,6 +3,7 @@
 Status: **angenommen** (2026-12-31, mit Plan 0098, Etappe 2), Nutzervorgabe vom 2026-12-30: Das Projekt läuft von selbst; was zu beurteilen ist, beurteilt ein ausreichend starkes Modell.
 
 - **Ersetzt** ADR 0046, Punkt 8: Die Pflege schlägt nicht mehr nur vor, sie hängt Seiten an.
+- **Ändert** ADR 0033, Punkt 4 samt Nachtrag 3 und 6 (dort Nachtrag 15): Über eine gefundene Seite entscheidet kein Mensch.
 - **Ändert** ADR 0046, Punkt 2: Auch ein bestätigtes Urteil der zweiten Instanz beendet einen laufenden Kurs vor dem letzten Termin.
 - **Ergänzt** ADR 0041: Vor dem ID-Gate läuft der Aufnahme-Richter. Einen bestätigten Wegfall zählt das Gate als erlaubt.
 - **Ergänzt** ADR 0049: Ein bestätigtes Urteil nimmt ein Angebot heraus, obwohl seine Zeilen unverändert dastehen, und `rereadFor` liest eine Seite einmal ganz neu.
@@ -29,7 +30,7 @@ Trockenlauf der Pflege am 2026-12-31 mit den Angeboten von 138 Anbietern in vier
 - **Ausgeschlossen:** 55 geprüft. Bei 49 stimmt der Prüfer zu. Die übrigen 6 sind Termine eines Kurses („Bodyfit mit Baby“), den ein Hinweis im Katalog ausschließt; der Prüfer hielt ihn für passend. Zählt man sie als übersehen, sind es 11 % und damit knapp mehr als die verlangten 10 %. Wir zählen sie nicht, denn der Richter soll Hinweisen des Katalogs folgen.
 - **Seiten ohne Ertrag** (Nürnberg und Fürth, 58): nichts übersehen, eine war nicht lesbar. In den anderen Netzen nicht geprüft.
 - **Zweite Nacht:** alle IDs gleich, kein Angebot verloren (381 → 387 → 387 und 772 → 800 → 800).
-- **Bremsen:** Nürnberg und Fürth brauchten 137 Aufrufe. Gemessen ist das noch mit höchstens fünf Kandidaten je Anbieter; seit Plan 0097 gibt es diese Grenze nicht mehr, und `PFLEGE_BRAKES` erlaubt 600. Der Richter urteilt dadurch öfter, aber nach denselben Regeln.
+- **Bremsen:** Nürnberg und Fürth brauchten 137 Aufrufe. Gemessen ist das noch mit höchstens fünf Kandidaten je Anbieter; seit Plan 0097 gibt es diese Grenze nicht mehr, und `PFLEGE_BRAKES` erlaubt 600. Der Richter urteilt dadurch öfter, aber nach denselben Regeln. Ein voller Lauf ohne die Grenze ist noch nicht gemessen. Reichen Zeit oder Bremse nicht, kommt der Rest in der Woche darauf.
 
 ## Alternativen
 

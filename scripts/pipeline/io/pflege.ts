@@ -288,10 +288,11 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
       };
     });
     const beilagen = beilagenOf(o, provider);
-    // G3 je Anbieter und je Lauf, dazu die Grenze über alle Läufe; nur live, trocken zeigt alles (Plan 0098, E3)
-    const room = MAX_AUTO_PAGES - livingAutoPages(provider, o.raws[id], o.today);
+    // G3 je Anbieter und je Lauf, dazu die Grenze über alle Läufe (Plan 0098, P5); nur live, trocken zeigt alles
+    // (Plan 0097, E3)
+    const room = Math.max(0, MAX_AUTO_PAGES - livingAutoPages(provider, o.raws[id], o.today));
     const cap = o.live
-      ? Math.max(0, Math.min(MAX_APPEND_PER_PROVIDER, MAX_APPEND_PER_RUN - append.length, room))
+      ? Math.min(MAX_APPEND_PER_PROVIDER, MAX_APPEND_PER_RUN - append.length, room)
       : Number.POSITIVE_INFINITY;
     const notes: string[] = [];
     // Eintrag und Vergleichsstand mit den Anhängen dieses Laufs: eine zweite Fassung ist dann deckungsgleich
@@ -369,6 +370,8 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
       }
       o.log(`  ${id}: ${proof.ergebnis} ${url}${proof.grund ? ` (${proof.grund})` : ""}`);
     }
+    // Zeit oder Bremse mitten im letzten Kandidaten: Der Anbieter ist nicht fertig und steht im nächsten Lauf vorn
+    if (kandidaten.at(-1)?.ergebnis === "fehler") abort ??= stopNow();
     if (o.live && mine.length > 0 && !abort) {
       const ersatz = ersatzFuer.map((url) => {
         const hint = provider.programme.find((g) => unitIdOf(g) === `seite:${url}`)?.hint;

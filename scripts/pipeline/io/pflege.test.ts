@@ -490,6 +490,22 @@ describe("runPflege, Trockenlauf (Plan 0049, S1)", () => {
     expect(run.abort).toBe("zeit");
     expect(run.states.nuernberg?.gepflegt).toEqual([]);
   });
+
+  it("Zeit läuft im Beweis des letzten Kandidaten ab: Der Anbieter gilt nicht als gepflegt", async () => {
+    let isLate = false;
+    const slow: Admit = async () => {
+      isLate = true;
+      return { outcome: { kind: "fehler", reason: "keine Zeit" }, calls: [] };
+    };
+    const { run } = await pflege({
+      pages: PAGES,
+      clock: () => (isLate ? 999 * 60_000 : 0),
+      judges: { ...judges(), admit: slow },
+    });
+    expect(run.rows[0]?.kandidaten.at(-1)?.ergebnis).toBe("fehler");
+    expect(run.abort).toBe("zeit");
+    expect(run.states.nuernberg?.gepflegt).toEqual([]);
+  });
 });
 
 describe("Nachtrag 4 im Pflegelauf (Plan 0049)", () => {

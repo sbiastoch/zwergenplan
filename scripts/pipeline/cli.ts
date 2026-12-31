@@ -81,8 +81,8 @@
  *                                               (nur mit --dry-run) ersetzt data/providers.yaml (Messung Ziel 1) und
  *                                               ignoriert die Ruhezeiten. Zeitbudget PFLEGE_BUDGET_MIN (240), Bremsen
  *                                               MAX_CALLS (600), MAX_TOKENS (30 Mio.). In Actions: Bericht nach
- *                                               $GITHUB_STEP_SUMMARY, `ampel=` (rot bei jedem vorzeitigen Ende und bei
- *                                               G1 rot), `run_dir=` und `seiten=` (Seiten für katalog-budget) nach
+ *                                               $GITHUB_STEP_SUMMARY, `ampel=` (rot bei Abbruch, bei G1 rot und wenn ein
+ *                                               Anbieter über 21 Tage nicht dran war), `run_dir=` und `seiten=` (Seiten für katalog-budget) nach
  *                                               $GITHUB_OUTPUT; Exit 0 auch bei rot, Exit 1 bei G2. Im Trockenlauf
  *                                               wuerde-anhaengen.json für katalog-budget --nur-messen.
  *   katalog-budget --lauf <runDir> [--basis <sha>] [--nur-messen]

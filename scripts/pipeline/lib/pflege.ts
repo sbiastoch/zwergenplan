@@ -419,7 +419,8 @@ const CARE_DAYS = 21;
 
 /**
  * Ampel des Pflegelaufs: Reicht Zeit oder Bremse nicht für alle, ist das in Ordnung, solange jeder Anbieter in den
- * letzten `CARE_DAYS` Tagen dran war (Plan 0098, P5). Wer noch nie dran war, steht im nächsten Lauf vorn.
+ * letzten `CARE_DAYS` Tagen dran war (Plan 0098, P5). Das gilt auch für einen Lauf, der zu Ende kam: Scheitert die
+ * Erkundung eines Anbieters jede Woche, fällt es so auf. Wer noch nie dran war, steht im nächsten Lauf vorn.
  */
 export function pflegeAmpel(o: {
   abort: string | undefined;
@@ -428,8 +429,7 @@ export function pflegeAmpel(o: {
   gepflegt: ReadonlyArray<{ anbieter: string; datum: string }>;
   today: string;
 }): "rot" | "gruen" {
-  if (!o.abort) return "gruen";
-  if (!["zeit", "aufrufe", "tokens"].includes(o.abort)) return "rot";
+  if (o.abort && !["zeit", "aufrufe", "tokens"].includes(o.abort)) return "rot";
   const ids = new Set(o.participants);
   const isLate = o.gepflegt.some((g) => ids.has(g.anbieter) && daysBetween(g.datum, o.today) > CARE_DAYS);
   return isLate ? "rot" : "gruen";

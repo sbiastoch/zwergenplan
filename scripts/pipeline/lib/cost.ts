@@ -116,7 +116,8 @@ export const DISCOVER_BRAKES: Brakes = { maxCalls: 1500, maxTokens: 150_000_000 
 /**
  * Standard der Pflege (Plan 0049, E5), je Lauf: jeder Kandidat jedes Anbieters bekommt einen Ertragsbeweis (Plan 0097,
  * E2, E4). Hochgerechnet aus dem Lauf vom 2026-12-30 (137 Aufrufe für 44 von 67 Anbietern) und verdoppelt (ADR 0033,
- * Punkt 7).
+ * Punkt 7). Die Aufrufe von Aufnahme-Richter und zweiter Instanz zählen mit, stecken aber nicht in der Hochrechnung;
+ * greift die Bremse, kommt der Rest in der Woche darauf (ADR 0062).
  */
 export const PFLEGE_BRAKES: Brakes = { maxCalls: 600, maxTokens: 30_000_000 };
 /**

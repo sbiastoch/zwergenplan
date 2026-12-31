@@ -467,8 +467,11 @@ describe("pflegeAmpel (Plan 0098, P5)", () => {
     const other = { abort: "zeit", participants: ["b"], gepflegt: [{ anbieter: "a", datum: "2026-01-01" }] };
     expect(pflegeAmpel({ ...other, today: TODAY })).toBe("gruen");
   });
+  it("auch ein Lauf bis zum Ende ist rot, wenn ein Anbieter über 21 Tage nicht dran war", () => {
+    expect(ampel(undefined)).toBe("gruen");
+    expect(ampel(undefined, "2026-09-14")).toBe("rot");
+  });
   it("jedes andere vorzeitige Ende ist rot", () => {
-    expect(ampel(undefined, "2026-01-01")).toBe("gruen");
     for (const abort of ["abgebrochen", "auth", "limit"]) expect(ampel(abort)).toBe("rot");
   });
 });
