@@ -6,7 +6,7 @@
    "inputHash": "7713c46e1ba303b9b9530b2ec96195367bf662bfee0b076a5a3e755bf37fe2cf",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-22T08:58:50+01:00",
    "emptySince": "2026-12-15T21:55:19+01:00",
    "read": {
@@ -30,6 +30,7 @@
      "venueId": "muetterzentrum-fuerth",
      "title": "Offenes Familiencafé (Mütterzentrum Fürth)",
      "summary": "Offenes Café des Hauses zum Frühstücken und Austauschen, ohne Verzehrzwang. Einfach vorbeikommen. Café-Betreuung bis 13:30 Uhr, danach ohne Betreuung bis 16 Uhr.",
+     "category": "treffs-cafes",
      "topics": [
       "elterncafe",
       "elterntreff"
@@ -40,7 +41,6 @@
      "price": "Kein Verzehrzwang",
      "url": "https://www.muetterzentrum-fuerth.de/kurse-kopie.html",
      "sourceUrl": "https://www.muetterzentrum-fuerth.de/kurse-kopie.html",
-     "category": "treffs-cafes",
      "availability": {
       "status": "ohne-anmeldung",
       "note": "Ohne Anmeldung, einfach vorbeikommen"
@@ -63,6 +63,7 @@
      "venueId": "muetterzentrum-fuerth",
      "title": "Offene Krabbelgruppe (Mütterzentrum Fürth)",
      "summary": "Offene Spielgruppe für Kinder mit Eltern oder Großeltern, mit Ausflügen, gemeinsamen Spielen und Bastelaktionen. Ohne Anmeldung. Die Seite nennt Geburtsjahr 2022, daher das passende Alter vorab erfragen.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "krabbelgruppe",
       "eltern-kind-gruppe"
@@ -73,7 +74,6 @@
      "price": "4 € Unkostenbeitrag, Mitglieder kostenfrei",
      "url": "https://www.muetterzentrum-fuerth.de/kurse-kopie.html",
      "sourceUrl": "https://www.muetterzentrum-fuerth.de/kurse-kopie.html",
-     "category": "krabbel-spielgruppen",
      "availability": {
       "status": "ohne-anmeldung",
       "note": "Keine Anmeldung nötig"
@@ -92,7 +92,7 @@
    "inputHash": "f54f1d687b1adf8d6f36df4d3d544be4c345fa7a90e0f3c33a7ceb23872ea79c",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",

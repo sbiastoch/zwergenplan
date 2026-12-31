@@ -8,6 +8,7 @@
      "venueId": "neues-museum-baby-museum",
      "title": "Baby & Museum: Kurzführung für Erwachsene mit Babys",
      "summary": "Kurzführung zu monatlich wechselnden Themen für Erwachsene mit Babys, mit eingeplanten Pausen zum Füttern und Wickeln. Danach Kaffee und Austausch; Kinderwagen und Trage sind im Museum erlaubt. Eintritt kommt zusätzlich dazu.",
+     "category": "buehne",
      "topics": [
       "museum"
      ],
@@ -17,7 +18,6 @@
      "price": "3 € zzgl. Eintritt (für Erwachsene)",
      "url": "https://www.nmn.de/de/programm/veranstaltungen/fuehrungen/kinder-und-familien/baby-museum.htm",
      "sourceUrl": "https://www.nmn.de/de/programm/veranstaltungen/fuehrungen/kinder-und-familien/baby-museum.htm",
-     "category": "buehne",
      "age": {
       "minMonths": 0,
       "maxMonths": 12
@@ -60,7 +60,7 @@
    "inputHash": "6d202db2a66439913be88681b64f345dcc1c5420fd855c833bb101a5b53b5e10",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-27T08:47:53+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -83,6 +83,7 @@
      "venueId": "neues-museum-baby-museum",
      "title": "Lesestunde für Klein und Groß (ab 2 Jahren)",
      "summary": "Eine Schauspielerin liest und spielt Geschichten aus der Ausstellung DOUBLE UP! vor. Kinder ab 2 Jahren machen aktiv mit, Erwachsene begleiten. Dauer 30–45 Min.; Tickets vorab im Shop, Erwachsene zahlen zusätzlich Eintritt.",
+     "category": "buehne",
      "topics": [
       "vorlesen",
       "museum"
@@ -93,7 +94,6 @@
      "price": "3 € pro Person zzgl. Eintritt für Erwachsene",
      "url": "https://www.nmn.de/de/programm/veranstaltungen/workshops/kinder-und-familien/lesestunde-fuer-klein-und-gross.htm",
      "sourceUrl": "https://www.nmn.de/de/programm/veranstaltungen/workshops/kinder-und-familien/lesestunde-fuer-klein-und-gross.htm",
-     "category": "buehne",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -116,7 +116,7 @@
    "inputHash": "e77e0d34a84cf0b29215a3adbab3ce0a4f17b33633458b0ed591f5990f710592",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-28T14:14:22+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -140,6 +140,7 @@
      "venueId": "neues-museum-baby-museum",
      "title": "Baby & Museum: gemeinsame Kurzführung mit Babys",
      "summary": "Kurzführung im Neuen Museum zu wechselnden Themen aus Kunst, Architektur und Design, eingeplante Pausen zum Füttern und Wickeln, danach Kaffee und Austausch. Tickets über den go~mus-Shop.",
+     "category": "buehne",
      "topics": [
       "museum",
       "elterntreff"
@@ -149,7 +150,6 @@
      "cost": "kostenpflichtig",
      "url": "https://nmn-tickets.de/#/product/event/161",
      "sourceUrl": "https://www.nuernberg.de/internet/stadtportal/veranstaltung.html?vid=378173",
-     "category": "buehne",
      "age": {
       "minMonths": 0,
       "maxMonths": 12
@@ -205,7 +205,7 @@
    "inputHash": "5a51affacad4d672c7dd0289e3bbb1cf0c4cee38caabf91af23e5c5f1ff37966",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-11-27T11:02:31+01:00",
    "sources": [
     "stadt-vk"

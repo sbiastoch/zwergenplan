@@ -8,6 +8,7 @@
      "venueId": "schwimmschule-ohana-nuernberg",
      "title": "Babyschwimmen ab 3 Monate, Sa 9:30 (Start 23.01.2027)",
      "summary": "Babyschwimmkurs für Babys ab 3 Monaten, samstags 9:30 Uhr bis 13.03.2027 im Kliniken Dr. Erler. Der Kurs ist laut Buchungsseite ausgebucht.",
+     "category": "wasser",
      "topics": [
       "babyschwimmen"
      ],
@@ -17,7 +18,6 @@
      "price": "189 €",
      "url": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20290",
      "sourceUrl": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20290",
-     "category": "wasser",
      "age": {
       "minMonths": 3,
       "maxMonths": 36
@@ -41,6 +41,7 @@
      "venueId": "schwimmschule-ohana-nuernberg",
      "title": "Babyschwimmen ab 3 Monate, Sa 10:15 (Start 23.01.2027)",
      "summary": "Babyschwimmkurs für Babys ab 3 Monaten, samstags 10:15 Uhr bis 13.03.2027 im Kliniken Dr. Erler. Der Kurs ist laut Buchungsseite ausgebucht.",
+     "category": "wasser",
      "topics": [
       "babyschwimmen"
      ],
@@ -50,7 +51,6 @@
      "price": "189 €",
      "url": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20290",
      "sourceUrl": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20290",
-     "category": "wasser",
      "age": {
       "minMonths": 3,
       "maxMonths": 36
@@ -74,6 +74,7 @@
      "venueId": "schwimmschule-ohana-nuernberg",
      "title": "Babyschwimmen ab 3 Monate, Sa 10:15 (Start 20.03.2027)",
      "summary": "Babyschwimmkurs für Babys ab 3 Monaten, samstags 10:15 Uhr bis 22.05.2027 im Kliniken Dr. Erler. Im Buchungssystem sind noch Plätze frei.",
+     "category": "wasser",
      "topics": [
       "babyschwimmen"
      ],
@@ -83,7 +84,6 @@
      "price": "198 €",
      "url": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20290",
      "sourceUrl": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20290",
-     "category": "wasser",
      "age": {
       "minMonths": 3,
       "maxMonths": 36
@@ -107,6 +107,7 @@
      "venueId": "schwimmschule-ohana-burgfarrnbach",
      "title": "Babyschwimmen ab 3 Monate, Sa 14:50 (Start 16.01.2027)",
      "summary": "Babyschwimmkurs für Babys ab 3 Monaten am Standort Fürth-Burgfarrnbach, Anmeldung über das Buchungssystem der Schwimmschule.",
+     "category": "wasser",
      "topics": [
       "babyschwimmen"
      ],
@@ -116,7 +117,6 @@
      "price": "165 €",
      "url": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20290",
      "sourceUrl": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20290",
-     "category": "wasser",
      "age": {
       "minMonths": 3,
       "maxMonths": 36
@@ -140,6 +140,7 @@
      "venueId": "schwimmschule-ohana-burgfarrnbach",
      "title": "Babyschwimmen ab 3 Monate, Sa 14:50 (Start 13.03.2027)",
      "summary": "Babyschwimmkurs für Babys ab 3 Monaten am Standort Fürth-Burgfarrnbach, Anmeldung über das Buchungssystem der Schwimmschule.",
+     "category": "wasser",
      "topics": [
       "babyschwimmen"
      ],
@@ -149,7 +150,6 @@
      "price": "170 €",
      "url": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20290",
      "sourceUrl": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20290",
-     "category": "wasser",
      "age": {
       "minMonths": 3,
       "maxMonths": 36
@@ -172,7 +172,7 @@
    "inputHash": "7c9cb3d412c9fc4742163ce66ff9a8c5cbf6014fdd8144ee185e2c5f98980ed5",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-30T07:46:24+01:00",
@@ -200,6 +200,7 @@
      "venueId": "schwimmschule-ohana-nuernberg",
      "title": "Minis ab 1 Jahr – Samstag 9:30 Uhr (ab 20.03.2027)",
      "summary": "Schwimmkurs für Kinder ab 1 Jahr in den Kliniken Dr. Erler in Nürnberg, samstags ab 20.03.2027 bis Ende Mai. Online buchbar, laut Buchungsseite sind Plätze frei.",
+     "category": "wasser",
      "topics": [
       "kleinkindschwimmen"
      ],
@@ -209,7 +210,6 @@
      "price": "198 €",
      "url": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20291",
      "sourceUrl": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20291",
-     "category": "wasser",
      "age": {
       "minMonths": 12,
       "maxMonths": 36
@@ -233,6 +233,7 @@
      "venueId": "schwimmschule-ohana-burgfarrnbach",
      "title": "Minis ab 1 Jahr – Samstag 15:50 Uhr (ab 16.01.2027)",
      "summary": "Schwimmkurs für Kinder ab einem Jahr in Fürth-Burgfarrnbach, samstags nachmittags bis Anfang März 2027. Buchung über Kursolino.",
+     "category": "wasser",
      "topics": [
       "kleinkindschwimmen"
      ],
@@ -242,7 +243,6 @@
      "price": "165 €",
      "url": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20291",
      "sourceUrl": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20291",
-     "category": "wasser",
      "age": {
       "minMonths": 12,
       "maxMonths": 36
@@ -266,6 +266,7 @@
      "venueId": "schwimmschule-ohana-burgfarrnbach",
      "title": "Minis ab 1 Jahr – Samstag 15:50 Uhr (ab 13.03.2027)",
      "summary": "Schwimmkurs für Kinder ab einem Jahr in Fürth-Burgfarrnbach, samstags nachmittags von Mitte März bis Ende Mai 2027. Buchung über Kursolino.",
+     "category": "wasser",
      "topics": [
       "kleinkindschwimmen"
      ],
@@ -275,7 +276,6 @@
      "price": "170 €",
      "url": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20291",
      "sourceUrl": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20291",
-     "category": "wasser",
      "age": {
       "minMonths": 12,
       "maxMonths": 36
@@ -298,7 +298,7 @@
    "inputHash": "0c3d4ff74a749e17403dceda0cd6b7025369dbb37e15b71d1c95dd0639cc60a1",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-30T07:46:24+01:00",
@@ -324,6 +324,7 @@
      "venueId": "schwimmschule-ohana-nuernberg",
      "title": "Maxis ab 2 Jahre – Schwimmkurs Sa 11:00, ab 23.01.2027",
      "summary": "Schwimmkurs für Kinder ab 2 Jahren, samstags um 11 Uhr in den Kliniken Dr. Erler, acht Termine vom 23.01. bis 13.03.2027. Der Kurs ist laut Buchungsseite ausgebucht.",
+     "category": "wasser",
      "topics": [
       "kleinkindschwimmen"
      ],
@@ -333,7 +334,6 @@
      "price": "189 €",
      "url": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20292",
      "sourceUrl": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20292",
-     "category": "wasser",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -357,6 +357,7 @@
      "venueId": "schwimmschule-ohana-nuernberg",
      "title": "Maxis ab 2 Jahre – Schwimmkurs Sa 11:00, ab 20.03.2027",
      "summary": "Schwimmkurs für Kinder ab 2 Jahren, samstags um 11 Uhr in den Kliniken Dr. Erler, Termine vom 20.03. bis 22.05.2027. Anmeldung über die Buchungsseite, laut Seite sind noch Plätze frei.",
+     "category": "wasser",
      "topics": [
       "kleinkindschwimmen"
      ],
@@ -366,7 +367,6 @@
      "price": "198 €",
      "url": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20292",
      "sourceUrl": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20292",
-     "category": "wasser",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -390,6 +390,7 @@
      "venueId": "schwimmschule-ohana-burgfarrnbach",
      "title": "Maxis ab 2 Jahre – Schwimmkurs Sa 15:20, ab 16.01.2027",
      "summary": "Schwimmkurs für Kinder ab 2 Jahren in der Physio Aktiv Burgfarrnbach in Fürth. Anmeldung online über die Buchungsseite.",
+     "category": "wasser",
      "topics": [
       "kleinkindschwimmen"
      ],
@@ -399,7 +400,6 @@
      "price": "165 €",
      "url": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20292",
      "sourceUrl": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20292",
-     "category": "wasser",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -423,6 +423,7 @@
      "venueId": "schwimmschule-ohana-burgfarrnbach",
      "title": "Maxis ab 2 Jahre – Schwimmkurs Sa 15:20, ab 13.03.2027",
      "summary": "Schwimmkurs für Kinder ab 2 Jahren in der Physio Aktiv Burgfarrnbach in Fürth. Anmeldung online über die Buchungsseite.",
+     "category": "wasser",
      "topics": [
       "kleinkindschwimmen"
      ],
@@ -432,7 +433,6 @@
      "price": "170 €",
      "url": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20292",
      "sourceUrl": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20292",
-     "category": "wasser",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -455,7 +455,7 @@
    "inputHash": "fa2ddebdb9cf75be203b06e9e4eb3d4dc9d5dca11f53125ec060ad440d2070a4",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-30T07:46:24+01:00",

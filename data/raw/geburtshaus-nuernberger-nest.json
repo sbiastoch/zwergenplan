@@ -8,6 +8,7 @@
      "venueId": "geburtshaus-nuernberger-nest",
      "title": "Stilltreff Milch-Café mit Stillberaterin Sonja Knittel",
      "summary": "Offener Stilltreff für Mamas mit Babys: Erfahrungsaustausch, Hilfe beim Stillen und Fragen zu Familienalltag und Beikost. 8 € pro Treffen, bar vor Ort. Im März und September findet kein Treff statt.",
+     "category": "treffs-cafes",
      "topics": [
       "stillcafe"
      ],
@@ -17,7 +18,6 @@
      "price": "8 € pro Treffen (vor Ort)",
      "url": "https://www.kinder-hautnah.de",
      "sourceUrl": "https://nuernberger-nest.de/kursangebot/#nach-der-geburt",
-     "category": "treffs-cafes",
      "availability": {
       "status": "unbekannt",
       "note": "Kontakt auf der Website"
@@ -77,6 +77,7 @@
      "venueId": "geburtshaus-nuernberger-nest",
      "title": "Rückbildung mit und ohne Baby (Start Januar 2027, dienstags)",
      "summary": "Rückbildungskurs für Frauen ab 8 Wochen nach der Geburt: Kräftigung, Lockerung und Körperwissen. Das Baby darf mitkommen, muss aber nicht. Anmeldung über Hebamio.",
+     "category": "bewegung",
      "topics": [
       "rueckbildung"
      ],
@@ -85,7 +86,6 @@
      "cost": "kostenpflichtig",
      "url": "https://bauersachs.hebamio.de",
      "sourceUrl": "https://nuernberger-nest.de/kursangebot/#nach-der-geburt",
-     "category": "bewegung",
      "availability": {
       "status": "unbekannt",
       "note": "Kontakt auf der Website"
@@ -125,6 +125,7 @@
      "venueId": "geburtshaus-nuernberger-nest",
      "title": "Rückbildung mit und ohne Baby (Start März 2027, dienstags)",
      "summary": "Rückbildungskurs für Frauen ab 8 Wochen nach der Geburt: Kräftigung, Lockerung und Körperwissen. Das Baby darf mitkommen, muss aber nicht. Anmeldung über Hebamio.",
+     "category": "bewegung",
      "topics": [
       "rueckbildung"
      ],
@@ -133,7 +134,6 @@
      "cost": "kostenpflichtig",
      "url": "https://bauersachs.hebamio.de",
      "sourceUrl": "https://nuernberger-nest.de/kursangebot/#nach-der-geburt",
-     "category": "bewegung",
      "availability": {
       "status": "unbekannt",
       "note": "Kontakt auf der Website"
@@ -172,7 +172,7 @@
    "inputHash": "d86ea82779345b69df520c7dc07c875aeafb6d3ef107e930be3619b5db71b454",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-30T07:46:24+01:00",
@@ -199,6 +199,7 @@
      "venueId": "geburtshaus-nuernberger-nest",
      "title": "Rückbildung mit/ohne Baby (Dienstag, Nürnberger Nest)",
      "summary": "Rückbildungskurs in Präsenz für Frauen mindestens 8 Wochen nach der Geburt: Beckenboden, Bauch und Körperwahrnehmung. Das Baby darf frei entschieden mitkommen. Derzeit Warteliste.",
+     "category": "bewegung",
      "topics": [
       "rueckbildung"
      ],
@@ -208,7 +209,6 @@
      "price": "wird von Krankenkassen bezahlt",
      "url": "https://bauersachs.hebamio.de/kursliste",
      "sourceUrl": "https://bauersachs.hebamio.de/kursliste",
-     "category": "bewegung",
      "availability": {
       "status": "warteliste",
       "note": "Warteliste offen"
@@ -252,6 +252,7 @@
      "venueId": "geburtshaus-nuernberger-nest-praxis-bauersachs",
      "title": "Rückbildung mit/ohne Baby (Freitag Mittag, Praxis Bauersachs)",
      "summary": "Rückbildungskurs in Präsenz am Freitagmittag für Frauen mindestens 8 Wochen nach der Geburt. Das Baby darf frei entschieden mitkommen. Derzeit Warteliste.",
+     "category": "bewegung",
      "topics": [
       "rueckbildung"
      ],
@@ -261,7 +262,6 @@
      "price": "wird von Krankenkassen bezahlt",
      "url": "https://bauersachs.hebamio.de/kursliste",
      "sourceUrl": "https://bauersachs.hebamio.de/kursliste",
-     "category": "bewegung",
      "availability": {
       "status": "warteliste",
       "note": "Warteliste offen"
@@ -305,6 +305,7 @@
      "venueId": "geburtshaus-nuernberger-nest-praxis-bauersachs",
      "title": "Postpartum Recovery Class (Rückbildung auf Englisch)",
      "summary": "Rückbildungskurs auf Englisch in Präsenz für Frauen mindestens 8 Wochen nach der Geburt, mit oder ohne Baby. Kräftigung von Beckenboden und Körpermitte, Übungen für den Alltag.",
+     "category": "bewegung",
      "topics": [
       "rueckbildung",
       "mehrsprachig"
@@ -315,7 +316,6 @@
      "price": "wird von Krankenkassen bezahlt (Privatversicherte werden direkt abgerechnet)",
      "url": "https://bauersachs.hebamio.de/kursliste",
      "sourceUrl": "https://bauersachs.hebamio.de/kursliste",
-     "category": "bewegung",
      "availability": {
       "status": "wenige",
       "note": "Noch wenige Plätze"
@@ -358,7 +358,7 @@
    "inputHash": "d4de541a03f4beea992f8ca73aaec1041f960d4c3f8a030fc340bbd60f9959a8",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-30T07:46:24+01:00",
    "read": {
     "whole": "2026-12-30T07:46:24+01:00",
@@ -380,7 +380,7 @@
    "inputHash": "3e5e1693b84e1aa7d55bf207758470879566436f2bc7d15672ff4b5fe4019386",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-30T07:46:24+01:00",
@@ -397,6 +397,7 @@
      "venueId": "geburtshaus-nuernberger-nest",
      "title": "Stilltreff \"Milch-Café\" (Geburtshaus Nürnberger Nest)",
      "summary": "Offener Treff für Mütter mit Babys zum Austausch rund ums Stillen im Geburtshaus. Die Termine werden einzeln gebucht.",
+     "category": "treffs-cafes",
      "topics": [
       "stillcafe"
      ],
@@ -406,7 +407,6 @@
      "price": "8 €",
      "url": "https://kinder-hautnah.de/termine-aktuelles/",
      "sourceUrl": "https://kinder-hautnah.de/termine-aktuelles/",
-     "category": "treffs-cafes",
      "availability": {
       "status": "frei",
       "note": "Anmeldung möglich (Buchung je Termin)"
@@ -445,7 +445,7 @@
    "inputHash": "a08ebec8518efa21a5d9cc7f094bc013ec61277582729f2618d7c4b0b8c8b708",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-30T07:46:24+01:00",
@@ -465,7 +465,7 @@
    "inputHash": "1a35b2a480a722e777f51ebf61bf0e8b794fbb1a5e2d3c578eb8511b5b741d72",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-30T07:46:24+01:00",

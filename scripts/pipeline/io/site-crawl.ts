@@ -5,12 +5,13 @@
  */
 import { botWall, reasonOf } from "../lib/fetch.ts";
 import { extractPage, type FetchedPage, type PageExtract } from "../lib/html-extract.ts";
-import { type CrawlFetch, type CrawlScope, kindOf, SEITENFINDER_MAX_DELAY_S, wantsBrowser } from "../lib/site-crawl.ts";
+import { type CrawlFetch, type CrawlScope, kindOf, wantsBrowser } from "../lib/site-crawl.ts";
 import { hostOf } from "../lib/url.ts";
 import type { BrowserSession } from "./browser.ts";
 import { type Clock, realClock } from "./clock.ts";
 import { pdftotext } from "./fetch-inputs.ts";
-import { checkPageUrl, crawlDelayRefusal, decodeBody, fetchBytes, RobotsError, robotsCached } from "./http.ts";
+import { checkPageUrl, decodeBody, fetchBytes, RobotsError, robotsCached } from "./http.ts";
+import { LateError } from "./robots.ts";
 
 /** Mindestabstand je Host (Ziel 4); einen größeren `Crawl-delay` hält der Taktgeber in `io/http.ts` (Plan 0063, E2) */
 export const HOST_GAP_MS = 1000;
@@ -57,6 +58,19 @@ export interface CrawlDeps {
   retries?: number;
   /** Abbruch des Laufs: kein weiterer Abruf, laufende brechen ab (Arch-Review S3, Minor 4) */
   signal?: AbortSignal;
+  /** Frist der Erkundung, enger als die des Laufs (`httpTimeIn`): Danach bleibt eine Seite offen (Plan 0102, E4) */
+  untilMs?: number;
+  /** Hosts, die im Lauf keine Anfrage mehr bekommen, mit Grund; gefragt, wenn eine Anfrage an der Reihe ist */
+  endedHosts?: ReadonlyMap<string, string>;
+}
+
+/** Während die Anfrage in der Warteschlange stand, endete der Lauf bei diesem Host (Plan 0102, E3) */
+class EndedError extends Error {
+  readonly host: string;
+  constructor(reason: string, host: string) {
+    super(reason);
+    this.host = host;
+  }
 }
 
 /**
@@ -64,26 +78,58 @@ export interface CrawlDeps {
  * nicht für den Browser, fällt die Seite mit Grund weg (Arch-Review S1, M4). Weiterleitungen innerhalb eines Abrufs
  * lassen sich nicht vorab ablehnen; sie zählen danach. Startseiten aus dem Katalog bekommen `Infinity` (Plan 0049,
  * Nachtrag 3: sie zählen nicht). Vor dem Abruf prüft robots.txt die Adresse selbst (Nachtrag 4, A): gesperrt oder
- * aufgehalten (HTTP 429, toter Host; ADR 0060) heißt `ohneAbruf`, Kosten 0. Nur das Laden der robots.txt geht durch die Warteschlange.
+ * aufgehalten (HTTP 429, toter Origin; ADR 0060) heißt `ohneAbruf`, Kosten 0. Nur das Laden der robots.txt geht durch die Warteschlange.
  */
 export function crawlFetcher(
   scope: CrawlScope,
   deps: CrawlDeps,
 ): (url: string, remaining?: number) => Promise<CrawlFetch> {
   const pdfText = deps.pdfText ?? pdftotext;
-  // Hosts mit größerem Abstand nicht erkunden, auch nicht als Ziel einer Weiterleitung (Plan 0063, E4; Review, M4)
-  const maxCrawlDelayMs = SEITENFINDER_MAX_DELAY_S * 1000;
-  const opts = {
-    maxCrawlDelayMs,
-    ...(deps.fetchImpl ? { fetchImpl: deps.fetchImpl } : {}),
-    ...(deps.timeoutMs === undefined ? {} : { timeoutMs: deps.timeoutMs }),
-    ...(deps.retries === undefined ? {} : { retries: deps.retries }),
-    ...(deps.signal ? { signal: deps.signal } : {}),
-  };
   const robotsOpts = {
     ...(deps.fetchImpl ? { fetchImpl: deps.fetchImpl } : {}),
     ...(deps.signal ? { signal: deps.signal } : {}),
+    ...(deps.untilMs === undefined ? {} : { untilMs: deps.untilMs }),
   };
+  const opts = {
+    ...robotsOpts,
+    ...(deps.timeoutMs === undefined ? {} : { timeoutMs: deps.timeoutMs }),
+    ...(deps.retries === undefined ? {} : { retries: deps.retries }),
+  };
+  /** Der Host der Adresse antwortet nicht mehr. Hing es am Ziel einer Weiterleitung, scheiterte nur diese Seite */
+  const endOf = (url: string, at: string) =>
+    hostOf(url) === hostOf(at) ? { endsHost: true as const } : { isTemporary: true as const };
+  const late = (url: string, e: LateError | EndedError, cost = 0): CrawlFetch => ({
+    ok: false,
+    url,
+    reason: e.message,
+    cost,
+    ...(cost === 0 ? { ohneAbruf: true } : {}),
+    ...endOf(url, `https://${e.host}/`),
+  });
+  /** HTTP 429 schon auf die robots.txt beendet den Host; ein toter Origin zählt wie jeder Fehler (ADR 0063, Punkt 4) */
+  const refused = (url: string, e: RobotsError) =>
+    e.klasse === "gesperrt" || e.isKnownBan
+      ? { gesperrt: true as const }
+      : e.throttledHost === undefined
+        ? { isTemporary: true as const }
+        : endOf(url, `https://${e.throttledHost}/`);
+  /** Platz in der Warteschlange des Hosts; endete er inzwischen, geht keine Anfrage mehr hinaus */
+  const queued = <T>(url: string, fn: () => Promise<T>): Promise<T> =>
+    deps.queue(url, async () => {
+      if (deps.signal?.aborted) throw new Error("abgebrochen");
+      const host = hostOf(url) ?? "";
+      const why = deps.endedHosts?.get(host);
+      if (why !== undefined) throw new EndedError(why, host);
+      return fn();
+    });
+  const http = (url: string, finalUrl: string, status: number, cost: number, where = ""): CrawlFetch => ({
+    ok: false,
+    url,
+    reason: `${where}HTTP ${status}`,
+    cost,
+    ...(status === 403 || status === 429 || status >= 500 ? { isTemporary: true } : {}),
+    ...(status === 429 ? endOf(url, finalUrl) : {}),
+  });
   /** Vorprüfung der Adresse (Nachtrag 4, A); ein anderer Fehler (ungültige Adresse) bleibt beim Abruf */
   const precheck = async (url: string): Promise<CrawlFetch | undefined> => {
     let origin: string;
@@ -95,11 +141,10 @@ export function crawlFetcher(
     try {
       const check = () => checkPageUrl(url, robotsOpts);
       // geladen: aus dem Cache, ohne Abstand der Warteschlange; sonst lädt die Prüfung die robots.txt
-      const delayMs = await (robotsCached(origin) ? check() : deps.queue(url, check));
-      const refusal = crawlDelayRefusal(url, delayMs, maxCrawlDelayMs);
-      if (refusal === undefined || delayMs === undefined) return undefined;
-      return { ok: false, url, reason: refusal, cost: 0, ohneAbruf: true, crawlDelayS: delayMs / 1000 };
+      await (robotsCached(origin) ? check() : queued(url, check));
+      return undefined;
     } catch (e) {
+      if (e instanceof LateError || e instanceof EndedError) return late(url, e);
       if (!(e instanceof RobotsError)) return undefined;
       return {
         ok: false,
@@ -107,7 +152,7 @@ export function crawlFetcher(
         reason: reasonOf(e),
         cost: 0,
         ohneAbruf: true,
-        ...(e.klasse === "gesperrt" ? { gesperrt: true } : {}),
+        ...refused(url, e),
       };
     }
   };
@@ -120,12 +165,10 @@ export function crawlFetcher(
     if (deps.signal?.aborted) return { ok: false, url, reason: "abgebrochen", cost: 1 };
     if (pre) return pre;
     try {
-      const res = await deps.queue(url, () =>
-        deps.signal?.aborted ? Promise.reject(new Error("abgebrochen")) : fetchBytes(url, opts),
-      );
+      const res = await queued(url, () => fetchBytes(url, opts));
       cost = 1 + res.redirects;
       const kind = kindOf(res.contentType, res.finalUrl);
-      if (res.status >= 400 && kind !== "html") return { ok: false, url, reason: `HTTP ${res.status}`, cost };
+      if (res.status >= 400 && kind !== "html") return http(url, res.finalUrl, res.status, cost);
       if (kind === "pdf" || kind === "ical") {
         const text = kind === "pdf" ? await pdfText(res.bytes) : decodeBody(res.bytes, res.contentType);
         return {
@@ -146,8 +189,10 @@ export function crawlFetcher(
         if (remaining < cost + 1) return { ok: false, url, reason: "Budget: Browser ausgelassen", cost };
         cost += 1;
         // Abstand je Host am Ziel, nicht am Ausgangspunkt der Weiterleitung (m4)
-        const r: FetchedPage = await deps.queue(res.finalUrl, () => deps.browser.render(res.finalUrl));
-        if (r.status >= 400) return { ok: false, url, reason: `Browser: HTTP ${r.status}`, cost };
+        const r: FetchedPage = await queued(res.finalUrl, () =>
+          deps.browser.render(res.finalUrl, undefined, deps.untilMs),
+        );
+        if (r.status >= 400) return http(url, res.finalUrl, r.status, cost, "Browser: ");
         return {
           ok: true,
           url,
@@ -161,8 +206,8 @@ export function crawlFetcher(
           cost,
         };
       }
-      if (res.status >= 400) return { ok: false, url, reason: `HTTP ${res.status}`, cost };
-      if (wall) return { ok: false, url, reason: "Bot-Schutz", cost };
+      if (res.status >= 400) return http(url, res.finalUrl, res.status, cost);
+      if (wall) return { ok: false, url, reason: "Bot-Schutz", cost, isTemporary: true };
       return {
         ok: true,
         url,
@@ -174,18 +219,14 @@ export function crawlFetcher(
         cost,
       };
     } catch (e) {
+      if (e instanceof LateError || e instanceof EndedError) return late(url, e, cost);
       return {
         ok: false,
         url,
         reason: reasonOf(e),
         // gescheitert im Browser: HTTP-Abruf und Browser zählen (m5)
         cost: Math.max(1, cost),
-        // Crawl-delay ist keine Sperre durch robots.txt, sondern ein eigener Grund (Plan 0063, E6)
-        ...(e instanceof RobotsError && e.crawlDelayS !== undefined
-          ? { crawlDelayS: e.crawlDelayS }
-          : e instanceof RobotsError && e.klasse === "gesperrt"
-            ? { gesperrt: true }
-            : {}),
+        ...(e instanceof RobotsError ? refused(url, e) : { isTemporary: true }),
       };
     }
   };

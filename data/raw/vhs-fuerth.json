@@ -8,6 +8,7 @@
      "venueId": "vhs-fuerth-friedrich-ebert-strasse",
      "title": "Eltern-Kind-Turnen 1½–2½ Jahre (mittwochs)",
      "summary": "Wöchentlich neu aufgebauter Bewegungsparcours zum freien Turnen für Kinder von 1½ bis 2½ Jahren; Eltern turnen aktiv mit und helfen beim Auf- und Abbau. Die Kinder sollten schon laufen können.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -18,7 +19,6 @@
      "price": "82,50 € pro Eltern-Kind-Paar",
      "url": "https://www.vhs-fuerth.de/kurs/gesellschaft-junge-vhs/junge-vhs/eltern-kind-turnen-alter-112-bis-212-jahre/262-16301",
      "sourceUrl": "https://www.vhs-fuerth.de/p/gesellschaft-junge-vhs/junge-vhs-477-CAT-KAT26",
-     "category": "bewegung",
      "age": {
       "minMonths": 18,
       "maxMonths": 30
@@ -101,6 +101,7 @@
      "venueId": "vhs-fuerth-schickedanz-mittelschule",
      "title": "Eltern-Kind-Turnen 2–3 Jahre (donnerstags)",
      "summary": "Wöchentlich neu aufgebauter Bewegungsparcours zum freien Turnen für Kinder von 2 bis 3 Jahren; Eltern turnen aktiv mit und helfen beim Auf- und Abbau.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -111,7 +112,6 @@
      "price": "82,50 € pro Eltern-Kind-Paar",
      "url": "https://www.vhs-fuerth.de/kurs/gesellschaft-junge-vhs/junge-vhs/eltern-kind-turnen-alter-2-bis-3-jahre/262-16303",
      "sourceUrl": "https://www.vhs-fuerth.de/p/gesellschaft-junge-vhs/junge-vhs-477-CAT-KAT26",
-     "category": "bewegung",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -194,6 +194,7 @@
      "venueId": "vhs-fuerth",
      "title": "Familien-Wohlfühl-Yoga (NAMASTE)",
      "summary": "Gemeinsames Yoga für Familien mit spielerischen Elementen, Atem- und Dehnübungen; Eltern und Kinder machen zusammen mit. Ein Alter für die Kinder nennt die Ausschreibung nicht.",
+     "category": "bewegung",
      "topics": [
       "bewegung"
      ],
@@ -202,7 +203,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.vhs-fuerth.de/p/gesellschaft-junge-vhs/junge-vhs-477-CAT-KAT26",
      "sourceUrl": "https://www.vhs-fuerth.de/p/gesellschaft-junge-vhs/junge-vhs-477-CAT-KAT26",
-     "category": "bewegung",
      "availability": {
       "status": "unbekannt",
       "note": "Anmeldung über „In den Warenkorb“; Platzangabe fehlt"
@@ -217,34 +217,34 @@
      }
     }
    ],
-   "inputHash": "f993a20b8abf68b455d5c8092f89c30eb3ae8e99b95922aafcf4eb89a1ffd337",
+   "inputHash": "e4d64714e0cbd5dedac67dd4411122e64e61b7a47e78984a321660dc8f8c3876",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-29T09:57:20+01:00",
    "read": {
     "whole": "2026-12-29T09:57:20+01:00",
+    "until": "2027-12-31",
     "excerpt": "a739bdc9756244c9",
-    "lines": "XLGIspwB7KFTBhy4pa1HBzraoxS9C1ylsMpQylsMpQiLd0TOLGJCMsnKknuyR9KlFebWzsKTmDYKWU0PNV5Ma4ayc_CfqxaCa4ayc_wf9fh1SyJ3d9TgUZZh1HNeOiOsNmCH1uhL0chWi6P0M_3qJ7wewL98l0hxy2PD76uHnT2Opg9pjn6sY44kn0xyz7h2LGJCMsul7FHQL72h06r46HgPPSqbxpmmkUL_yONWnuQiG5uAXPGNWaBx6qFFKLksyc-8YPx0X6so78koSXQIkoSXQIoYtEQt_dS6ZOPWZ7gQ9tMBMp_Bpk3eX7eoqfQiG5uAQHc0gNj-o-Wa8_oCgV1CTKME-8YPx0CXCFhfkoSXQIkoSXQIoYtEQt_dS6ZOrmKn7F9tMBMp_Bpk3ez10RJPQiG5uAQHc0gNj-o-Wa8_oCgVEQ35y8-8YPx0k3EyofkoSXQIkoSXQIoYtEQt_dS6ZOm8Ax-kWZQzAiqie_OFX7eoqfQiG5uALvoBYLj-o-Wa8_oCgVDcEUu7-8YPx0kffcbwkoSXQIkoSXQIoYtEQt_dS6ZOkhHhqjxk43ehEphGNzvo6k38F-pHJIQiG5uAbil7fUnIBzT9gDOYVt-8YPx0q2OKm1koSXQIkoSXQIoYtEQt_dS6ZO3abC6tpGoF2XWpRMjBBCIujYX2YlnsQiG5uAooHnT_xRdW1XFW8gbuz9OAFk-8YPx0QPJMYNkoSXQIkoSXQIoYtEQt_dS6ZOI4kO7x4UaDN1WpRMjBvom0iDX7eoqfQiG5uA0kLUiUJP7gvp_y83dq-8YPx0K-QoPokoSXQIkoSXQIoYtEQt_dS6ZOdh_amqaJkhc7Px8RIskOEGLxQiG5uA6_bLNldT74ZLWPvxTxNkqKrz-8YPx06tvByIkoSXQIkoSXQIoYtEQt_dS6ZO1aUpRnM6uiMMM6uiMMM6uiMM9iT88NGWZAHp9iT88Njbce0oDhAHUDDhAHUD_a-CsyR6QU5h8M6UUCR6QU5hn5i3x_R6QU5hzTsojohb8YqoR6QU5hKSN0D-8M6UUCKSN0D-n5i3x_KSN0D-FLxCAzhb8YqoKSN0D--3rM__8M6UUC-3rM__n5i3x_-3rM__gaZy7yhb8Yqo-3rM__v4zuPP8M6UUCv4zuPPn5i3x_v4zuPPNEA3SQhb8Yqov4zuPP9yHTuM------",
-    "days": "37,51,66,81,97,112,128,142",
+    "lines": "XLGIspwB7KFTBhy4pa1HBzraoxS9C1ylsMpQylsMpQiLd0TOeQJpm-nKknuyR9KlFebWzsKTmDYKWU0PNV5Ma4ayc_CfqxaCa4ayc_wf9fh1SyJ3d9TgUZZha4ayc_OsNmCH1uhL0chWi6P0M_3qJ7wewL98l0hxy2PD76uHnT2Opg9pjn6sY44kn0xyz7h2eQJpm-ul7FHQL72h06r46HgPPSqbxpmmkUL_yONWnuQiG5uAXPGNWaBx6qFFKLksyc-8YPx0X6so78koSXQIkoSXQIoYtEQt_dS6ZOPWZ7gQ9tMBMp_Bpk3eX7eoqfQiG5uAQHc0gNj-o-Wa8_oCgV1CTKME-8YPx0CXCFhfkoSXQIkoSXQIoYtEQt_dS6ZOrmKn7F9tMBMp_Bpk3ez10RJPQiG5uAQHc0gNj-o-Wa8_oCgVEQ35y8-8YPx0k3EyofkoSXQIkoSXQIoYtEQt_dS6ZOm8Ax-kWZQzAiqie_OFX7eoqfQiG5uALvoBYLj-o-Wa8_oCgVDcEUu7-8YPx0kffcbwkoSXQIkoSXQIoYtEQt_dS6ZO3abC6tpGoF2XWpRMjBBCIujYX2YlnsQiG5uAooHnT_xRdW1XFW8gbuz9OAFk-8YPx0QPJMYNkoSXQIkoSXQIoYtEQt_dS6ZOI4kO7x4UaDN1WpRMjBvom0iDX7eoqfQiG5uA0kLUiUJP7gvp_y83dq-8YPx0K-QoPokoSXQIkoSXQIoYtEQt_dS6ZOdh_amqaJkhc7Px8RIskOEGLxQiG5uA6_bLNldT74ZLWPvxTxNkqKrz-8YPx06tvByIkoSXQIkoSXQIoYtEQt_dS6ZO1aUpRnM6uiMMM6uiMMM6uiMM9iT88NGWZAHp9iT88Njbce0oDhAHUDDhAHUD_a-CsyR6QU5h8M6UUCR6QU5hn5i3x_R6QU5hzTsojohb8YqoR6QU5hKSN0D-8M6UUCKSN0D-n5i3x_KSN0D-FLxCAzhb8YqoKSN0D--3rM__8M6UUC-3rM__n5i3x_-3rM__gaZy7yhb8Yqo-3rM__v4zuPP8M6UUCv4zuPPn5i3x_v4zuPPNEA3SQhb8Yqov4zuPP9yHTuM------",
+    "days": "37,51,66,81,97,113,127",
     "at": [
      "50-64",
      "80-94",
-     "126-140"
+     "111-125"
     ],
     "other": {
-     "ab-3": "65-79,95-125,142,145,150,152-155",
-     "ohne-kind": "141,143-144,146-149,151",
-     "vorbei": "35-49",
-     "kein-kinderangebot": "156"
+     "ab-3": "65-79,95-110,127",
+     "ohne-kind": "35-49,126,128-129,131-134,136",
+     "kein-kinderangebot": "141"
     },
     "details": {
-     "https://www.vhs-fuerth.de/kurs/gesellschaft-junge-vhs/junge-vhs/eltern-kind-turnen-alter-112-bis-212-jahre/262-16301": "0vwQ5q4C",
+     "https://www.vhs-fuerth.de/kurs/gesellschaft-junge-vhs/junge-vhs/eltern-kind-turnen-alter-112-bis-212-jahre/262-16301": "_Mgiimgp",
      "https://www.vhs-fuerth.de/kurs/gesellschaft-junge-vhs/junge-vhs/eltern-kind-turnen-alter-3-bis-4-jahre/262-16302": "EwjyZ0wF",
-     "https://www.vhs-fuerth.de/kurs/gesellschaft-junge-vhs/junge-vhs/eltern-kind-turnen-alter-2-bis-3-jahre/262-16303": "gmcWcx3W"
+     "https://www.vhs-fuerth.de/kurs/gesellschaft-junge-vhs/junge-vhs/eltern-kind-turnen-alter-2-bis-3-jahre/262-16303": "Q1Y67I67"
     }
    },
-   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   }
  }
 }

@@ -31,6 +31,7 @@ const DOWN: ListEnd["end"] = "gestoert";
 interface Night {
   pages: RawEvent[][];
   end?: ListEnd["end"];
+  isOpenEnded?: boolean;
   /** Text der Seiten, wenn er anders ist als die Angebote */
   extra?: string[];
   /** Antwort, wenn sie von dem abweicht, was auf den Seiten steht */
@@ -72,6 +73,7 @@ function list(first: RawEvent[][], linesOf = twoLines) {
           pages: n.pages.length,
           end,
           ...(end === "ende" ? {} : { reason: `Seite ${n.pages.length + 1} fehlt` }),
+          ...(n.isOpenEnded ? { isOpenEnded: true } : {}),
         },
       },
       fetched: { via: "seiten", adapterIssues: {} },
@@ -190,6 +192,16 @@ describe("eine Folgeseite ist gestört", () => {
     const off = night({ pages: [[a, b]], failed: true });
     expect([off.result, nightsOf(off)]).toEqual(["ausgefallen", 1]);
     expect(nightsOf(night({ pages: [[a, b]], end: DOWN }))).toBe(2);
+  });
+
+  it("ein Kalender ohne Ende: Weniger Seiten sind kein Befund, geschützt ist er nur, wenn sein Jahr erschlossen ist", () => {
+    const fewer = (n: Pick<Night, "end" | "isOpenEnded">) => {
+      const { kept, findings } = list([[a, b], [c]]).night({ pages: [[a, b]], ...n });
+      return [kept, findings];
+    };
+    expect(fewer({})[0]).toEqual(["Malen"]);
+    expect(fewer({ isOpenEnded: true })).toEqual([[], []]);
+    expect(fewer({ end: "unklar", isOpenEnded: true })).toEqual([["Malen"], []]);
   });
 
   it("die Liste wächst, ein Kurs rutscht auf die neue, gestörte letzte Seite: Er bleibt", () => {

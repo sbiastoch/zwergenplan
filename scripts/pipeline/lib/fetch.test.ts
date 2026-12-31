@@ -8,7 +8,6 @@ import {
   compareHashes,
   failureClassOf,
   type HashesFile,
-  MAX_INPUT_CHARS,
   programmeText,
   renderFetchMarkdown,
   runLimited,
@@ -178,10 +177,10 @@ describe("assembleProvider (Plan 0032, E3)", () => {
     expect(r.entry).toMatchObject({ status: "fehler", art: "adapter", reason: "stadt-vk: HTTP 500" });
   });
 
-  it("fehler: Eingabe über 350 000 Zeichen wird nie gekürzt", () => {
-    const r = assembleProvider({ pages: [page("https://a.de/1", "x".repeat(MAX_INPUT_CHARS))], candidates: [] });
-    expect(r.entry).toMatchObject({ status: "fehler", art: "eingabe" });
-    expect(r.entry.reason).toMatch(/^Eingabe zu groß \(350\.\d{3} Zeichen\)$/);
+  it("auch eine sehr lange Eingabe geht ganz weiter, geteilt wird beim Lesen (Plan 0102, E7)", () => {
+    const r = assembleProvider({ pages: [page("https://a.de/1", "x".repeat(400_000))], candidates: [] });
+    expect(r.entry.status).toBe("ok");
+    expect(r.text.length).toBeGreaterThan(400_000);
   });
 });
 
@@ -318,5 +317,28 @@ describe("runLimited (Höflichkeit: 4 parallel, 2 je Host)", () => {
     expect(out).toEqual(items.map((x) => x.i));
     expect(maxActive).toBe(4);
     expect(maxPerHost).toBe(2);
+  });
+
+  it("mit `yields` gilt `perKey` nur, solange andere warten", async () => {
+    const started: string[] = [];
+    const ends: Array<() => void> = [];
+    const all = runLimited(
+      ["a1", "a2", "a3", "a4", "b1", "c1", "d1"],
+      { total: 4, perKey: 2, yields: true },
+      (x) => x.slice(0, 1),
+      (x) => {
+        started.push(x);
+        return new Promise<void>((end) => ends.push(end));
+      },
+    );
+    expect(started).toEqual(["a1", "a2", "b1", "c1"]);
+    // b1 endet: d1 kommt vor a3; danach wartet niemand sonst, und a3 und a4 dürfen
+    for (const n of [2, 3, 4]) {
+      ends[n]?.();
+      await new Promise((r) => setTimeout(r, 0));
+    }
+    expect(started).toEqual(["a1", "a2", "b1", "c1", "d1", "a3", "a4"]);
+    for (const end of ends) end();
+    await all;
   });
 });

@@ -8,6 +8,7 @@
      "venueId": "rohrspatz-duesseldorf",
      "title": "Musikalische Früherziehung Küken, Mo 15:00 Uhr, Gruppe A",
      "summary": "Musikalische Früherziehung im Eltern-Kind-Kurs für Kleinkinder, ein Quartalskurs mit festen Terminen. Bei Ausbuchung kommt man auf die Warteliste.",
+     "category": "musik",
      "topics": [
       "musik",
       "eltern-kind-gruppe"
@@ -18,7 +19,6 @@
      "price": "148,50 €",
      "url": "https://rohrspatz-duesseldorf.de/eltern-kind-kurs-duesseldorf",
      "sourceUrl": "https://api.yolawo.de/widgets/6b224b3168e8df6e91856ae9/offers?view=default",
-     "category": "musik",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -48,6 +48,7 @@
      "venueId": "rohrspatz-duesseldorf",
      "title": "Musikalische Früherziehung Küken, Mo 15:00 Uhr, Gruppe B",
      "summary": "Musikalische Früherziehung im Eltern-Kind-Kurs für Kleinkinder, ein Quartalskurs mit festen Terminen. Bei Ausbuchung kommt man auf die Warteliste.",
+     "category": "musik",
      "topics": [
       "musik",
       "eltern-kind-gruppe"
@@ -58,7 +59,6 @@
      "price": "148,50 €",
      "url": "https://rohrspatz-duesseldorf.de/eltern-kind-kurs-duesseldorf",
      "sourceUrl": "https://api.yolawo.de/widgets/6b224b3168e8df6e91856ae9/offers?view=default",
-     "category": "musik",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -88,6 +88,7 @@
      "venueId": "rohrspatz-duesseldorf",
      "title": "Musikalische Früherziehung Küken, Mo 16:00 Uhr",
      "summary": "Musikalische Früherziehung im Eltern-Kind-Kurs für Kleinkinder, ein Quartalskurs mit festen Terminen. Bei Ausbuchung kommt man auf die Warteliste.",
+     "category": "musik",
      "topics": [
       "musik",
       "eltern-kind-gruppe"
@@ -98,7 +99,6 @@
      "price": "148,50 €",
      "url": "https://rohrspatz-duesseldorf.de/eltern-kind-kurs-duesseldorf",
      "sourceUrl": "https://api.yolawo.de/widgets/6b224b3168e8df6e91856ae9/offers?view=default",
-     "category": "musik",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -128,6 +128,7 @@
      "venueId": "rohrspatz-duesseldorf",
      "title": "Musikalische Früherziehung Küken, Mo 17:00 Uhr, Gruppe A",
      "summary": "Musikalische Früherziehung im Eltern-Kind-Kurs für Kleinkinder, ein Quartalskurs mit festen Terminen. Bei Ausbuchung kommt man auf die Warteliste.",
+     "category": "musik",
      "topics": [
       "musik",
       "eltern-kind-gruppe"
@@ -138,7 +139,6 @@
      "price": "148,50 €",
      "url": "https://rohrspatz-duesseldorf.de/eltern-kind-kurs-duesseldorf",
      "sourceUrl": "https://api.yolawo.de/widgets/6b224b3168e8df6e91856ae9/offers?view=default",
-     "category": "musik",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -168,6 +168,7 @@
      "venueId": "rohrspatz-duesseldorf",
      "title": "Musikalische Früherziehung Küken, Mo 17:00 Uhr, Gruppe B",
      "summary": "Musikalische Früherziehung im Eltern-Kind-Kurs für Kleinkinder, ein Quartalskurs mit festen Terminen. Bei Ausbuchung kommt man auf die Warteliste.",
+     "category": "musik",
      "topics": [
       "musik",
       "eltern-kind-gruppe"
@@ -178,7 +179,6 @@
      "price": "148,50 €",
      "url": "https://rohrspatz-duesseldorf.de/eltern-kind-kurs-duesseldorf",
      "sourceUrl": "https://api.yolawo.de/widgets/6b224b3168e8df6e91856ae9/offers?view=default",
-     "category": "musik",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -208,6 +208,7 @@
      "venueId": "rohrspatz-duesseldorf",
      "title": "Musikalische Früherziehung Küken, Di 15:00 Uhr, Gruppe A",
      "summary": "Musikalische Früherziehung im Eltern-Kind-Kurs für Kleinkinder, ein Quartalskurs mit festen Terminen. Bei Ausbuchung kommt man auf die Warteliste.",
+     "category": "musik",
      "topics": [
       "musik",
       "eltern-kind-gruppe"
@@ -218,7 +219,6 @@
      "price": "165,00 €",
      "url": "https://rohrspatz-duesseldorf.de/eltern-kind-kurs-duesseldorf",
      "sourceUrl": "https://api.yolawo.de/widgets/6b224b3168e8df6e91856ae9/offers?view=default",
-     "category": "musik",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -245,6 +245,7 @@
      "venueId": "rohrspatz-duesseldorf",
      "title": "Musikalische Früherziehung Küken, Di 15:00 Uhr, Gruppe B",
      "summary": "Musikalische Früherziehung im Eltern-Kind-Kurs für Kleinkinder, ein Quartalskurs mit festen Terminen. Bei Ausbuchung kommt man auf die Warteliste.",
+     "category": "musik",
      "topics": [
       "musik",
       "eltern-kind-gruppe"
@@ -255,7 +256,6 @@
      "price": "148,50 €",
      "url": "https://rohrspatz-duesseldorf.de/eltern-kind-kurs-duesseldorf",
      "sourceUrl": "https://api.yolawo.de/widgets/6b224b3168e8df6e91856ae9/offers?view=default",
-     "category": "musik",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -285,6 +285,7 @@
      "venueId": "rohrspatz-duesseldorf",
      "title": "Musikalische Früherziehung Küken, Di 16:00 Uhr",
      "summary": "Musikalische Früherziehung im Eltern-Kind-Kurs für Kleinkinder, ein Quartalskurs mit festen Terminen. Bei Ausbuchung kommt man auf die Warteliste.",
+     "category": "musik",
      "topics": [
       "musik",
       "eltern-kind-gruppe"
@@ -295,7 +296,6 @@
      "price": "148,50 €",
      "url": "https://rohrspatz-duesseldorf.de/eltern-kind-kurs-duesseldorf",
      "sourceUrl": "https://api.yolawo.de/widgets/6b224b3168e8df6e91856ae9/offers?view=default",
-     "category": "musik",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -325,6 +325,7 @@
      "venueId": "rohrspatz-duesseldorf",
      "title": "Musikalische Früherziehung Küken, Mi 15:00 Uhr",
      "summary": "Musikalische Früherziehung im Eltern-Kind-Kurs für Kleinkinder, ein Quartalskurs mit festen Terminen. Bei Ausbuchung kommt man auf die Warteliste.",
+     "category": "musik",
      "topics": [
       "musik",
       "eltern-kind-gruppe"
@@ -335,7 +336,6 @@
      "price": "165,00 €",
      "url": "https://rohrspatz-duesseldorf.de/eltern-kind-kurs-duesseldorf",
      "sourceUrl": "https://api.yolawo.de/widgets/6b224b3168e8df6e91856ae9/offers?view=default",
-     "category": "musik",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -362,6 +362,7 @@
      "venueId": "rohrspatz-duesseldorf",
      "title": "Mittwoch 17:00 Uhr: Küken (1,5–3 Jahre), musikalische Früherziehung",
      "summary": "Musikalische Früherziehung für Kinder dieser Altersstufe in einer festen Gruppe. Der Kurs läuft quartalsweise; bei Ausbuchung ist ein Eintrag auf die Wartebank möglich.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -372,7 +373,6 @@
      "price": "165 € (10 Termine)",
      "url": "https://rohrspatz-duesseldorf.de/eltern-kind-kurs-duesseldorf",
      "sourceUrl": "https://api.yolawo.de/widgets/6b224b3168e8df6e91856ae9/offers?view=default",
-     "category": "musik",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -399,6 +399,7 @@
      "venueId": "rohrspatz-duesseldorf",
      "title": "Donnerstag 15:00 Uhr: Küken (1,5–3 Jahre), musikalische Früherziehung",
      "summary": "Musikalische Früherziehung für Kinder dieser Altersstufe in einer festen Gruppe. Der Kurs läuft quartalsweise; bei Ausbuchung ist ein Eintrag auf die Wartebank möglich.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -409,7 +410,6 @@
      "price": "165 € (10 Termine)",
      "url": "https://rohrspatz-duesseldorf.de/eltern-kind-kurs-duesseldorf",
      "sourceUrl": "https://api.yolawo.de/widgets/6b224b3168e8df6e91856ae9/offers?view=default",
-     "category": "musik",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -439,6 +439,7 @@
      "venueId": "rohrspatz-duesseldorf",
      "title": "Donnerstag 16:00 Uhr: Küken (1,5–3 Jahre), musikalische Früherziehung",
      "summary": "Musikalische Früherziehung für Kinder dieser Altersstufe in einer festen Gruppe. Der Kurs läuft quartalsweise; bei Ausbuchung ist ein Eintrag auf die Wartebank möglich.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -449,7 +450,6 @@
      "price": "165 € (10 Termine)",
      "url": "https://rohrspatz-duesseldorf.de/eltern-kind-kurs-duesseldorf",
      "sourceUrl": "https://api.yolawo.de/widgets/6b224b3168e8df6e91856ae9/offers?view=default",
-     "category": "musik",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -479,6 +479,7 @@
      "venueId": "rohrspatz-duesseldorf",
      "title": "Donnerstag 17:00 Uhr: Küken (1,5–3 Jahre), musikalische Früherziehung",
      "summary": "Musikalische Früherziehung für Kinder dieser Altersstufe in einer festen Gruppe. Der Kurs läuft quartalsweise; bei Ausbuchung ist ein Eintrag auf die Wartebank möglich.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -489,7 +490,6 @@
      "price": "165 € (10 Termine)",
      "url": "https://rohrspatz-duesseldorf.de/eltern-kind-kurs-duesseldorf",
      "sourceUrl": "https://api.yolawo.de/widgets/6b224b3168e8df6e91856ae9/offers?view=default",
-     "category": "musik",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -519,6 +519,7 @@
      "venueId": "rohrspatz-duesseldorf",
      "title": "Freitag 15:00 Uhr: Küken (1,5–3 Jahre), musikalische Früherziehung",
      "summary": "Musikalische Früherziehung für Kinder dieser Altersstufe in einer festen Gruppe. Der Kurs läuft quartalsweise; bei Ausbuchung ist ein Eintrag auf die Wartebank möglich.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -529,7 +530,6 @@
      "price": "165 € (10 Termine)",
      "url": "https://rohrspatz-duesseldorf.de/eltern-kind-kurs-duesseldorf",
      "sourceUrl": "https://api.yolawo.de/widgets/6b224b3168e8df6e91856ae9/offers?view=default",
-     "category": "musik",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -559,6 +559,7 @@
      "venueId": "rohrspatz-duesseldorf",
      "title": "Montag 10:30 Uhr: Piepmatzen (12–18 Monate), musikalische Früherziehung",
      "summary": "Musikalische Früherziehung für Kinder dieser Altersstufe in einer festen Gruppe. Der Kurs läuft quartalsweise; bei Ausbuchung ist ein Eintrag auf die Wartebank möglich.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -569,7 +570,6 @@
      "price": "148,50 € (9 Termine)",
      "url": "https://rohrspatz-duesseldorf.de/eltern-kind-kurs-duesseldorf",
      "sourceUrl": "https://api.yolawo.de/widgets/6b224b3168e8df6e91856ae9/offers?view=default",
-     "category": "musik",
      "age": {
       "minMonths": 12,
       "maxMonths": 18
@@ -599,6 +599,7 @@
      "venueId": "rohrspatz-duesseldorf",
      "title": "Montag 11:30 Uhr: Ästlinge (8–12 Monate), musikalische Früherziehung",
      "summary": "Musikalische Früherziehung für Kinder dieser Altersstufe in einer festen Gruppe. Der Kurs läuft quartalsweise; bei Ausbuchung ist ein Eintrag auf die Wartebank möglich.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -609,7 +610,6 @@
      "price": "148,50 € (9 Termine)",
      "url": "https://rohrspatz-duesseldorf.de/eltern-kind-kurs-duesseldorf",
      "sourceUrl": "https://api.yolawo.de/widgets/6b224b3168e8df6e91856ae9/offers?view=default",
-     "category": "musik",
      "age": {
       "minMonths": 8,
       "maxMonths": 12
@@ -639,6 +639,7 @@
      "venueId": "rohrspatz-duesseldorf",
      "title": "Küken (18–36 Monate) – Di 9:30 Uhr",
      "summary": "Musikalische Früherziehung als Eltern-Kind-Kurs für diese Altersgruppe, mit Singen und Musizieren. Quartalskurs mit 10 Terminen.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -649,7 +650,6 @@
      "price": "165 € (10 Termine)",
      "url": "https://rohrspatz-duesseldorf.de/eltern-kind-kurs-duesseldorf",
      "sourceUrl": "https://api.yolawo.de/widgets/6b224b3168e8df6e91856ae9/offers?view=default",
-     "category": "musik",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -676,6 +676,7 @@
      "venueId": "rohrspatz-duesseldorf",
      "title": "Küken (18–36 Monate) – Di 10:30 Uhr",
      "summary": "Musikalische Früherziehung als Eltern-Kind-Kurs für diese Altersgruppe, mit Singen und Musizieren. Quartalskurs mit 10 Terminen.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -686,7 +687,6 @@
      "price": "165 € (10 Termine)",
      "url": "https://rohrspatz-duesseldorf.de/eltern-kind-kurs-duesseldorf",
      "sourceUrl": "https://api.yolawo.de/widgets/6b224b3168e8df6e91856ae9/offers?view=default",
-     "category": "musik",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -713,6 +713,7 @@
      "venueId": "rohrspatz-duesseldorf",
      "title": "Ästlinge (8–12 Monate) – Di 11:30 Uhr",
      "summary": "Musikalische Früherziehung als Eltern-Kind-Kurs für diese Altersgruppe, mit Singen und Musizieren. Quartalskurs mit 10 Terminen.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -723,7 +724,6 @@
      "price": "165 € (10 Termine)",
      "url": "https://rohrspatz-duesseldorf.de/eltern-kind-kurs-duesseldorf",
      "sourceUrl": "https://api.yolawo.de/widgets/6b224b3168e8df6e91856ae9/offers?view=default",
-     "category": "musik",
      "age": {
       "minMonths": 8,
       "maxMonths": 12
@@ -750,6 +750,7 @@
      "venueId": "rohrspatz-duesseldorf",
      "title": "Piepmatzen (12–18 Monate) – Mi 9:30 Uhr",
      "summary": "Musikalische Früherziehung als Eltern-Kind-Kurs für diese Altersgruppe, mit Singen und Musizieren. Quartalskurs mit 10 Terminen.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -760,7 +761,6 @@
      "price": "165 € (10 Termine)",
      "url": "https://rohrspatz-duesseldorf.de/eltern-kind-kurs-duesseldorf",
      "sourceUrl": "https://api.yolawo.de/widgets/6b224b3168e8df6e91856ae9/offers?view=default",
-     "category": "musik",
      "age": {
       "minMonths": 12,
       "maxMonths": 18
@@ -787,6 +787,7 @@
      "venueId": "rohrspatz-duesseldorf",
      "title": "Küken (18–36 Monate) – Mi 9:30 Uhr",
      "summary": "Musikalische Früherziehung als Eltern-Kind-Kurs für diese Altersgruppe, mit Singen und Musizieren. Quartalskurs mit 10 Terminen.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -797,7 +798,6 @@
      "price": "165 € (10 Termine)",
      "url": "https://rohrspatz-duesseldorf.de/eltern-kind-kurs-duesseldorf",
      "sourceUrl": "https://api.yolawo.de/widgets/6b224b3168e8df6e91856ae9/offers?view=default",
-     "category": "musik",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -824,6 +824,7 @@
      "venueId": "rohrspatz-duesseldorf",
      "title": "Ästlinge (8–12 Monate) – Mi 10:30 Uhr",
      "summary": "Musikalische Früherziehung als Eltern-Kind-Kurs für diese Altersgruppe, mit Singen und Musizieren. Quartalskurs mit 10 Terminen.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -834,7 +835,6 @@
      "price": "165 € (10 Termine)",
      "url": "https://rohrspatz-duesseldorf.de/eltern-kind-kurs-duesseldorf",
      "sourceUrl": "https://api.yolawo.de/widgets/6b224b3168e8df6e91856ae9/offers?view=default",
-     "category": "musik",
      "age": {
       "minMonths": 8,
       "maxMonths": 12
@@ -861,6 +861,7 @@
      "venueId": "rohrspatz-duesseldorf",
      "title": "Küken (18–36 Monate) – Mi 10:30 Uhr",
      "summary": "Musikalische Früherziehung als Eltern-Kind-Kurs für diese Altersgruppe, mit Singen und Musizieren. Quartalskurs mit 10 Terminen.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -871,7 +872,6 @@
      "price": "165 € (10 Termine)",
      "url": "https://rohrspatz-duesseldorf.de/eltern-kind-kurs-duesseldorf",
      "sourceUrl": "https://api.yolawo.de/widgets/6b224b3168e8df6e91856ae9/offers?view=default",
-     "category": "musik",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -898,6 +898,7 @@
      "venueId": "rohrspatz-duesseldorf",
      "title": "Ästlinge (8–12 Monate) – Mi 11:30 Uhr",
      "summary": "Musikalische Früherziehung als Eltern-Kind-Kurs für diese Altersgruppe, mit Singen und Musizieren. Quartalskurs mit 10 Terminen. Zwei Gruppen zur gleichen Zeit.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -908,7 +909,6 @@
      "price": "165 € (10 Termine)",
      "url": "https://rohrspatz-duesseldorf.de/eltern-kind-kurs-duesseldorf",
      "sourceUrl": "https://api.yolawo.de/widgets/6b224b3168e8df6e91856ae9/offers?view=default",
-     "category": "musik",
      "age": {
       "minMonths": 8,
       "maxMonths": 12
@@ -935,6 +935,7 @@
      "venueId": "rohrspatz-duesseldorf",
      "title": "Nestlinge (4–8 Monate) – Mi 12:30 Uhr",
      "summary": "Musikalische Früherziehung als Eltern-Kind-Kurs für diese Altersgruppe, mit Singen und Musizieren. Quartalskurs mit 10 Terminen.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -945,7 +946,6 @@
      "price": "165 € (10 Termine)",
      "url": "https://rohrspatz-duesseldorf.de/eltern-kind-kurs-duesseldorf",
      "sourceUrl": "https://api.yolawo.de/widgets/6b224b3168e8df6e91856ae9/offers?view=default",
-     "category": "musik",
      "age": {
       "minMonths": 4,
       "maxMonths": 8
@@ -972,6 +972,7 @@
      "venueId": "rohrspatz-duesseldorf",
      "title": "Nestlinge (4–8 Monate) – Do 9:30 Uhr",
      "summary": "Musikalische Früherziehung als Eltern-Kind-Kurs für diese Altersgruppe, mit Singen und Musizieren. Quartalskurs mit 10 Terminen.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -982,7 +983,6 @@
      "price": "165 € (10 Termine)",
      "url": "https://rohrspatz-duesseldorf.de/eltern-kind-kurs-duesseldorf",
      "sourceUrl": "https://api.yolawo.de/widgets/6b224b3168e8df6e91856ae9/offers?view=default",
-     "category": "musik",
      "age": {
       "minMonths": 4,
       "maxMonths": 8
@@ -1012,6 +1012,7 @@
      "venueId": "rohrspatz-duesseldorf",
      "title": "Piepmatzen (12–18 Monate) – Do 10:30 Uhr",
      "summary": "Musikalische Früherziehung als Eltern-Kind-Kurs für diese Altersgruppe, mit Singen und Musizieren. Quartalskurs mit 10 Terminen.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -1022,7 +1023,6 @@
      "price": "165 € (10 Termine)",
      "url": "https://rohrspatz-duesseldorf.de/eltern-kind-kurs-duesseldorf",
      "sourceUrl": "https://api.yolawo.de/widgets/6b224b3168e8df6e91856ae9/offers?view=default",
-     "category": "musik",
      "age": {
       "minMonths": 12,
       "maxMonths": 18
@@ -1052,6 +1052,7 @@
      "venueId": "rohrspatz-duesseldorf",
      "title": "Ästlinge (8–12 Monate) – Do 11:30 Uhr",
      "summary": "Musikalische Früherziehung als Eltern-Kind-Kurs für diese Altersgruppe, mit Singen und Musizieren. Quartalskurs mit 10 Terminen.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -1062,7 +1063,6 @@
      "price": "165 € (10 Termine)",
      "url": "https://rohrspatz-duesseldorf.de/eltern-kind-kurs-duesseldorf",
      "sourceUrl": "https://api.yolawo.de/widgets/6b224b3168e8df6e91856ae9/offers?view=default",
-     "category": "musik",
      "age": {
       "minMonths": 8,
       "maxMonths": 12
@@ -1092,6 +1092,7 @@
      "venueId": "rohrspatz-duesseldorf",
      "title": "Küken (18–36 Monate) – Fr 9:30 Uhr",
      "summary": "Musikalische Früherziehung als Eltern-Kind-Kurs für diese Altersgruppe, mit Singen und Musizieren. Quartalskurs mit 10 Terminen.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -1102,7 +1103,6 @@
      "price": "165 € (10 Termine)",
      "url": "https://rohrspatz-duesseldorf.de/eltern-kind-kurs-duesseldorf",
      "sourceUrl": "https://api.yolawo.de/widgets/6b224b3168e8df6e91856ae9/offers?view=default",
-     "category": "musik",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -1132,6 +1132,7 @@
      "venueId": "rohrspatz-duesseldorf",
      "title": "Küken (18–36 Monate) – Fr 10:30 Uhr",
      "summary": "Musikalische Früherziehung im Eltern-Kind-Kurs für Kinder ab etwa 1,5 Jahren, mit Singen und Musizieren. Quartalskurs mit festen Terminen; bei Ausbuchung Eintrag auf die Warteliste per E-Mail möglich.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -1142,7 +1143,6 @@
      "price": "165 € (10 Termine)",
      "url": "https://rohrspatz-duesseldorf.de/eltern-kind-kurs-duesseldorf",
      "sourceUrl": "https://api.yolawo.de/widgets/6b224b3168e8df6e91856ae9/offers?view=default",
-     "category": "musik",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -1172,6 +1172,7 @@
      "venueId": "rohrspatz-duesseldorf",
      "title": "Piepmatzen (12–18 Monate) – Fr 10:30 Uhr",
      "summary": "Musikalische Früherziehung im Eltern-Kind-Kurs für Kinder von 12 bis 18 Monaten, mit Singen und Musizieren. Quartalskurs mit festen Terminen; bei Ausbuchung Eintrag auf die Warteliste per E-Mail möglich.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -1182,7 +1183,6 @@
      "price": "165 € (10 Termine)",
      "url": "https://rohrspatz-duesseldorf.de/eltern-kind-kurs-duesseldorf",
      "sourceUrl": "https://api.yolawo.de/widgets/6b224b3168e8df6e91856ae9/offers?view=default",
-     "category": "musik",
      "age": {
       "minMonths": 12,
       "maxMonths": 18
@@ -1212,6 +1212,7 @@
      "venueId": "rohrspatz-duesseldorf",
      "title": "Piepmatzen (12–18 Monate) – Fr 11:30 Uhr, Gruppe A",
      "summary": "Musikalische Früherziehung im Eltern-Kind-Kurs für Kinder von 12 bis 18 Monaten, mit Singen und Musizieren. Quartalskurs mit festen Terminen; bei Ausbuchung Eintrag auf die Warteliste per E-Mail möglich.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -1222,7 +1223,6 @@
      "price": "165 € (10 Termine)",
      "url": "https://rohrspatz-duesseldorf.de/eltern-kind-kurs-duesseldorf",
      "sourceUrl": "https://api.yolawo.de/widgets/6b224b3168e8df6e91856ae9/offers?view=default",
-     "category": "musik",
      "age": {
       "minMonths": 12,
       "maxMonths": 18
@@ -1252,6 +1252,7 @@
      "venueId": "rohrspatz-duesseldorf",
      "title": "Piepmatzen (12–18 Monate) – Fr 11:30 Uhr, Gruppe B",
      "summary": "Musikalische Früherziehung im Eltern-Kind-Kurs für Kinder von 12 bis 18 Monaten, mit Singen und Musizieren. Quartalskurs mit festen Terminen; bei Ausbuchung Eintrag auf die Warteliste per E-Mail möglich.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -1262,7 +1263,6 @@
      "price": "165 € (10 Termine)",
      "url": "https://rohrspatz-duesseldorf.de/eltern-kind-kurs-duesseldorf",
      "sourceUrl": "https://api.yolawo.de/widgets/6b224b3168e8df6e91856ae9/offers?view=default",
-     "category": "musik",
      "age": {
       "minMonths": 12,
       "maxMonths": 18
@@ -1291,7 +1291,7 @@
    "inputHash": "4c8e5fd5ad4ccba06cc76ab62b7b4cf122b0f5c2ecae8116ee3d58d89d78e283",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:47:04+01:00",
+   "checkedAt": "2026-12-31T10:56:19+01:00",
    "changedAt": "2026-12-29T12:23:42+01:00",
    "read": {
     "whole": "2026-12-29T12:23:42+01:00",
@@ -1343,7 +1343,7 @@
    "inputHash": "777d5ef303741953c40837024b6013035361b5f62f2c51e25574ca0b8c0f8b6b",
    "model": "ohne-eingabe",
    "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:47:04+01:00",
+   "checkedAt": "2026-12-31T10:56:19+01:00",
    "changedAt": "2026-12-28T23:04:11+01:00",
    "sources": [],
    "read": {

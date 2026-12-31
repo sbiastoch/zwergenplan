@@ -8,6 +8,7 @@
      "venueId": "cvjm-nuernberg-wuselwelt",
      "title": "Wuselwelt – offenes Bewegungsspiel für Kinder 0–3 mit Eltern",
      "summary": "Freispielzeit in der Turnhalle des CVJM für Kinder bis 3 Jahre mit Eltern oder Bezugsperson, jeden Freitag außer in den Ferien. Hallenschuhe oder ABS-Socken mitbringen; keine Anmeldung nötig.",
+     "category": "bewegung",
      "topics": [
       "bewegung",
       "spielplatz-indoor"
@@ -18,7 +19,6 @@
      "price": "keine",
      "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/programm/familien/bewegungsangebote",
      "sourceUrl": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/programm/familien/bewegungsangebote",
-     "category": "bewegung",
      "age": {
       "minMonths": 0,
       "maxMonths": 36
@@ -42,7 +42,7 @@
    "inputHash": "07ee204cf24bc5a8f3874310f31517e096616df92cbf9c618f703b1d44222bb5",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-21T08:52:02+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -62,7 +62,7 @@
    "inputHash": "cf4193fa46d1c97bcd6e492bbd44a48fe2f2909bf7b7c97855bb9f9d3f6abb2c",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-18T08:09:44+01:00",
    "emptySince": "2026-12-18T08:09:44+01:00",
    "read": {
@@ -84,6 +84,7 @@
      "venueId": "cvjm-nuernberg-wuselwelt",
      "title": "Wuselwelt – offene Bewegungs- und Spielzeit für Kinder 0–3 Jahre",
      "summary": "Offene Bewegungs- und Spielzeit in der Turnhalle des CVJM (2. UG) für Kinder bis 3 Jahre mit Begleitung. Einfach ohne Anmeldung vorbeikommen. Die Kosten stehen auf der Quelle nicht; bitte vorher erfragen.",
+     "category": "bewegung",
      "topics": [
       "bewegung",
       "spielplatz-indoor"
@@ -93,7 +94,6 @@
      "cost": "kostenlos",
      "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/programm/familien/bewegungsangebote",
      "sourceUrl": "https://www.cvjm-nuernberg.de/eventcalendar?calendar=2&cat=familien&page=2",
-     "category": "bewegung",
      "age": {
       "minMonths": 0,
       "maxMonths": 36
@@ -144,7 +144,7 @@
    "inputHash": "a115bb99b4fe2cedea77883b612dac1e3eebd079bdbe4ac1aea0a27275f3038f",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-21T08:52:02+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -164,7 +164,7 @@
    "inputHash": "e6ec9eb07812f7eee3d787320812168dc2ff70f81d2b7ab87cf504ec8bdc64f0",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-15T21:55:19+01:00",
    "emptySince": "2026-12-15T21:55:19+01:00",
    "read": {
@@ -187,6 +187,7 @@
      "venueId": "cvjm-nuernberg-wuselwelt",
      "title": "Wuselwelt – offene Spielzeit für Kinder 0–3 mit Eltern",
      "summary": "Eltern oder Großeltern sind mit Kind in der Turnhalle beim offenen Freispiel mit vorbereiteter Spielumgebung. Zeit zum Austausch für die Erwachsenen. Keine Anmeldung nötig.",
+     "category": "bewegung",
      "topics": [
       "bewegung",
       "spielplatz-indoor"
@@ -196,7 +197,6 @@
      "cost": "kostenlos",
      "url": "https://www.frankenkids.de/veranstaltungen/wuselwelt-cvjm/2026-12-04/",
      "sourceUrl": "https://www.frankenkids.de/veranstaltungen/wuselwelt-cvjm/2026-12-04/",
-     "category": "bewegung",
      "age": {
       "minMonths": 0,
       "maxMonths": 36
@@ -259,25 +259,64 @@
       ]
      },
      "via": "frankenkids"
+    },
+    {
+     "providerId": "cvjm-nuernberg-wuselwelt",
+     "venueId": "cvjm-nuernberg-wuselwelt",
+     "title": "Tohuwabohu Kinderkirche (Kinder 0–10 Jahre mit Eltern)",
+     "summary": "Kinderkirche ohne festes Programm: Stationen zum Toben, Basteln und Experimentieren, zum Abschluss eine kurze Andacht mit Musik.",
+     "category": "treffs-cafes",
+     "topics": [
+      "krabbelgottesdienst",
+      "kreativ"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.frankenkids.de/veranstaltungen/tohuwabohu-kinderkirche/2026-12-05/",
+     "sourceUrl": "https://www.frankenkids.de/veranstaltungen/tohuwabohu-kinderkirche/2026-12-05/",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-12-05T15:00",
+        "end": "2026-12-05T17:00"
+       },
+       {
+        "start": "2027-01-30T15:00",
+        "end": "2027-01-30T17:00"
+       }
+      ]
+     },
+     "via": "frankenkids"
     }
    ],
-   "inputHash": "2d480148ed18da884d4388675da9fad0a2f5d3b985790cf1ce858644b0345ff3",
+   "inputHash": "a11c584e63c7b252fb7827cd4edaa8d7828c2f5725350c13ca0036ce1b909939",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
-   "changedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
+   "changedAt": "2026-12-31T09:33:27+01:00",
    "sources": [
     "frankenkids"
    ],
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
+    "until": "2027-12-31",
     "excerpt": "7892e13d6d50fbb0",
-    "lines": "amNtw7tf8staBENQATwVd63f4QCVhIu6_hsEv8-V3yxJDvihfJ6wqjUSG4izi441BqOWmux9oo5KokAwbqIp",
+    "lines": "miyykatf8staBENQATwVd63f4QCVhIu6_hsEv8-V3yxJDvihfJ6wqjUSG4izi441BqOWmux9oo5KokAwbqIp8oG3WWeGn3XW90OWwG",
     "at": [
-     "2-14"
+     "2-14",
+     "15-17"
     ]
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   }
  }
 }

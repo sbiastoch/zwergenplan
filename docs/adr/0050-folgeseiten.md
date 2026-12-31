@@ -17,8 +17,8 @@ Liest der Lauf mehrere Seiten, fällt häufiger eine aus. Dann ist nicht zu unte
 ## Entscheidung
 
 1. **Eine Liste ist eine Einheit,** egal über wie viele Seiten. Die Texte stehen hintereinander, jede Folgeseite unter `## Seite <n> der Liste`. Zustand, Fundstellen und IDs hängen an der ersten Seite.
-2. **Den Weg findet Code, ohne Wissen über den Anbieter** (`nextPage`, `scripts/pipeline/lib/next-page.ts`): die nächste Zahl in der Blätterleiste, `rel=next` oder ein Pfeil, und nur auf derselben Liste. Es gibt nichts im Katalog einzutragen. Nur für `kind: html` ohne `render: browser`.
-3. **Zu Ende ist eine Liste,** wenn es nicht weitergeht oder zwei Seiten in Folge leer oder vergangen sind (`followList`, `scripts/pipeline/lib/list-pages.ts`). Höchstens 40 Seiten und 300.000 Zeichen; das Entdecken liest drei. Regeln und Abstände des Abrufs gelten auch hier (Punkt 1 in ADR 0033).
+2. **Den Weg findet Code, ohne Wissen über den Anbieter** (`nextPage`, `scripts/pipeline/lib/next-page.ts`): die nächste Zahl in der Blätterleiste, `rel=next` oder ein Pfeil, und nur auf derselben Liste. Es gibt nichts im Katalog einzutragen. Nur für `kind: html`; seit ADR 0064 auch mit `render: browser` und mit der Seitenzahl im Pfad.
+3. **Zu Ende ist eine Liste,** wenn es nicht weitergeht oder zwei Seiten in Folge leer oder vergangen sind (`followList`, `scripts/pipeline/lib/list-pages.ts`). Seit ADR 0063 gibt es keine Höchstzahl an Seiten oder Zeichen mehr; zu Ende ist die Liste auch, wenn zwei Seiten in Folge hinter dem Horizont liegen oder keine neue Zeile bringen. Regeln und Abstände des Abrufs gelten auch hier (Punkt 1 in ADR 0033).
 4. **Der Lauf liest immer, was da ist, und behält einzeln, was er vermisst** (`kept`, `scripts/pipeline/lib/kept.ts`). Vermisst ist ein Angebot nur, wenn die Liste auffällig ist (eine Seite fehlt, oder es sind weniger als sonst), es noch einen Termin hat, sein Eintrag heute nicht mehr am Stück dasteht und das Modell es nicht wiederfand. Im Zweifel bleibt es. Das entscheidet Code.
 5. **Die Frist gehört zum Angebot, nicht zur Liste.** Fehlt eine Seite, bleibt es 14 Nächte. Hat die Liste nur weniger Seiten als sonst, geht es in der zweiten Nacht. Ist sie wieder vollständig und es steht nicht darauf, geht es sofort, und über die ID entscheidet das Gate.
 6. **Behaltenes durchläuft denselben Abgleich wie Gelesenes.** Steht es auf derselben Liste doch da, gilt das Gelesene und bekommt seine ID. Es zählt für den Einbruchschutz mit.
@@ -36,6 +36,6 @@ Liest der Lauf mehrere Seiten, fällt häufiger eine aus. Dann ist nicht zu unte
 
 - **Eine neue Liste kostet nichts:** kein Eintrag, kein Code.
 - **Mehr Abrufe** bei Anbietern mit langen Listen, alle nacheinander und in den Grenzen je Host.
-- **Wo der Code den Weg nicht findet** (Knopf „mehr anzeigen“ ohne Adresse), nennt der Bericht die Liste. Beim ersten Zählen waren das in Nürnberg vier Seiten, in Düsseldorf zwei.
+- **Wo der Code den Weg nicht findet** (Knopf „mehr anzeigen“ ohne Adresse), nennt der Bericht die Liste. Beim ersten Zählen waren das in Nürnberg vier Seiten, in Düsseldorf zwei. Seit ADR 0064 gilt das als Mangel.
 - **Ein gestrichener oder abgesagter Kurs** kann bis zu 14 Nächte länger dastehen, wenn genau dann eine Seite der Liste ausfällt. Eine Regel, die Absagen vermissten Angeboten zuordnet, traf in der Prüfung mehrmals das falsche.
 - **Zurück geht es nur durch Abschalten,** nie durch einen Revert (`pagesPerList` auf 1): Kennt das Schema `kept` nicht mehr, sind die Rohdaten ungültig.

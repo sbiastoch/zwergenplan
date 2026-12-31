@@ -8,6 +8,7 @@
      "venueId": "awo-familienbildung-duesseldorf-bilk",
      "title": "Yoga mit Baby – Rückbildung und Kraft für Mamas",
      "summary": "Sanfte Yoga-Übungen zur Rückbildung nach der Geburt, das Baby ist im Kurs dabei. Für Mütter, die wieder zu Kraft und Ausgeglichenheit finden möchten.",
+     "category": "bewegung",
      "topics": [
       "yoga-mit-baby",
       "rueckbildung"
@@ -18,7 +19,6 @@
      "price": "37,50 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2140-03&kursname=Yoga%20mit%20Baby%20Rueckbildung%20und%20Kraft%20fuer%20Mamas&cHash=c1028637c250d691f4629c927299fb38",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=25&katname=Angebote%20fuer%20Eltern%20mit%20Babys&katvaterid=48&cHash=0af260560819fb3280bf77a2491224de",
-     "category": "bewegung",
      "availability": {
       "status": "warteliste"
      },
@@ -53,6 +53,7 @@
      "venueId": "awo-familienbildung-duesseldorf-eller",
      "title": "Elternstart NRW Offenes Spielcafé, Di 10:00",
      "summary": "Offener Treff für Eltern mit Babys im ersten Lebensjahr: Austausch und Anregungen, während die Kleinen nebenher spielen. Die Teilnahme ist flexibel, wie es zum Alltag passt.",
+     "category": "treffs-cafes",
      "topics": [
       "elterncafe",
       "eltern-kind-gruppe"
@@ -63,7 +64,6 @@
      "price": "0,00 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2250-08&kursname=Elternstart%20NRW%20Offenes%20Spielcaf%20-%20kostenlos&cHash=debb25d4d7b4077046e5febb7337bb43",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=25&katname=Angebote%20fuer%20Eltern%20mit%20Babys&katvaterid=48&cHash=0af260560819fb3280bf77a2491224de",
-     "category": "treffs-cafes",
      "age": {
       "minMonths": 0,
       "maxMonths": 12
@@ -123,6 +123,7 @@
      "venueId": "awo-familienbildung-duesseldorf-bilk",
      "title": "PEKiP (Babys geb. Mai–Juli 2026), Mi 9:30",
      "summary": "Spiel-, Sinnes- und Bewegungsanregungen für Babys im ersten Lebensjahr in einer festen Gruppe, dazu viel Raum für die Fragen der Eltern. Besuch ab etwa zwei Monaten.",
+     "category": "babykurse",
      "topics": [
       "pekip"
      ],
@@ -132,7 +133,6 @@
      "price": "81,00 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2101-03&kursname=PEKiP%20-%20Prager%20Eltern-Kind-Programm%20fuer%20Babys%20gebMai%20Juni%20Juli%2026&cHash=2fde0779095373b9dec168783b449b9e",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=25&katname=Angebote%20fuer%20Eltern%20mit%20Babys&katvaterid=48&cHash=0af260560819fb3280bf77a2491224de",
-     "category": "babykurse",
      "age": {
       "minMonths": 5,
       "maxMonths": 8
@@ -187,6 +187,7 @@
      "venueId": "awo-familienbildung-duesseldorf-bilk",
      "title": "PEKiP (Babys geb. Feb.–Apr. 2026), Mi 11:15",
      "summary": "Spiel-, Sinnes- und Bewegungsanregungen für Babys im ersten Lebensjahr in einer festen Gruppe, dazu viel Raum für die Fragen der Eltern. Besuch ab etwa zwei Monaten.",
+     "category": "babykurse",
      "topics": [
       "pekip"
      ],
@@ -196,7 +197,6 @@
      "price": "81,00 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2102-03&kursname=PEKiP%20-%20Prager%20Eltern-Kind-Programm%20fuer%20Babys%20geb%20Feb%20Maerz%20April%2026&cHash=131f4437709bd904777b7670f6a98430",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=25&katname=Angebote%20fuer%20Eltern%20mit%20Babys&katvaterid=48&cHash=0af260560819fb3280bf77a2491224de",
-     "category": "babykurse",
      "age": {
       "minMonths": 8,
       "maxMonths": 11
@@ -251,6 +251,7 @@
      "venueId": "awo-familienbildung-duesseldorf-bilk",
      "title": "PEKiP (Babys geb. Aug.–Okt. 2026), Mi 13:15",
      "summary": "Spiel-, Sinnes- und Bewegungsanregungen für Babys im ersten Lebensjahr in einer festen Gruppe, dazu viel Raum für die Fragen der Eltern. Besuch ab etwa zwei Monaten.",
+     "category": "babykurse",
      "topics": [
       "pekip"
      ],
@@ -260,7 +261,6 @@
      "price": "81,00 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2103-03&kursname=PEKiP%20-%20Prager%20Eltern-Kind-Programm%20fuer%20Babys%20geb%20August%20Sep%20Okt%2026&cHash=7547a28d77c66c952c81625ecd83f087",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=25&katname=Angebote%20fuer%20Eltern%20mit%20Babys&katvaterid=48&cHash=0af260560819fb3280bf77a2491224de",
-     "category": "babykurse",
      "age": {
       "minMonths": 2,
       "maxMonths": 5
@@ -315,6 +315,7 @@
      "venueId": "awo-familienbildung-duesseldorf-bilk",
      "title": "PEKiP in Bewegung (Kinder ab 1 Jahr), Do 9:30",
      "summary": "Bewegungs- und Entwicklungsangebot für Kinder ab einem Jahr, aufbauend auf der PEKiP-Arbeit. Der Austausch der Eltern bleibt Teil des Kurses.",
+     "category": "babykurse",
      "topics": [
       "pekip",
       "bewegung"
@@ -325,7 +326,6 @@
      "price": "81,00 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2104-03&kursname=PEKiP%20in%20Bewegung&cHash=8de6cfc10ddaa7167ccca1c5035f4941",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=25&katname=Angebote%20fuer%20Eltern%20mit%20Babys&katvaterid=48&cHash=0af260560819fb3280bf77a2491224de",
-     "category": "babykurse",
      "age": {
       "minMonths": 12,
       "maxMonths": 36
@@ -380,6 +380,7 @@
      "venueId": "awo-familienbildung-duesseldorf-bilk",
      "title": "PEKiP (Babys geb. Aug.–Okt. 2026), Do 11:15",
      "summary": "Spiel-, Sinnes- und Bewegungsanregungen für Babys im ersten Lebensjahr in einer festen Gruppe, dazu viel Raum für die Fragen der Eltern. Besuch ab etwa zwei Monaten.",
+     "category": "babykurse",
      "topics": [
       "pekip"
      ],
@@ -389,7 +390,6 @@
      "price": "81,00 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2105-03&kursname=PEKiP%20-%20Prager%20Eltern-Kind-Programm%20fuer%20Babys%20geb%20August%20Sep%20Okt%2026&cHash=17cb9d2c0f8633fca56299f08883334d",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=25&katname=Angebote%20fuer%20Eltern%20mit%20Babys&katvaterid=48&cHash=0af260560819fb3280bf77a2491224de",
-     "category": "babykurse",
      "age": {
       "minMonths": 2,
       "maxMonths": 5
@@ -444,6 +444,7 @@
      "venueId": "awo-familienbildung-duesseldorf-bilk",
      "title": "Musikbabys (4–18 Monate), Do 9:00",
      "summary": "Musikalische Früherziehung: Singen, Spielen, Klänge und einfache Instrumente gemeinsam mit Gleichaltrigen. Eltern bekommen Ideen für zu Hause.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -454,7 +455,6 @@
      "price": "60,00 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2703-03&kursname=Musikbabys%204%20-%2018%20Mon&cHash=1ded6f7258dfb0da35b50137f5bb04de",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=25&katname=Angebote%20fuer%20Eltern%20mit%20Babys&katvaterid=48&cHash=0af260560819fb3280bf77a2491224de",
-     "category": "musik",
      "age": {
       "minMonths": 4,
       "maxMonths": 18
@@ -514,6 +514,7 @@
      "venueId": "awo-familienbildung-duesseldorf-bilk",
      "title": "Musikbabys (4–18 Monate), Do 10:00",
      "summary": "Musikalische Früherziehung: Singen, Spielen, Klänge und einfache Instrumente gemeinsam mit Gleichaltrigen. Eltern bekommen Ideen für zu Hause.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -524,7 +525,6 @@
      "price": "60,00 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2704-03&kursname=Musikbabys%204%20-%2018%20Mon&cHash=ea15b2cb70712581d1cfd1ff27220485",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=25&katname=Angebote%20fuer%20Eltern%20mit%20Babys&katvaterid=48&cHash=0af260560819fb3280bf77a2491224de",
-     "category": "musik",
      "age": {
       "minMonths": 4,
       "maxMonths": 18
@@ -584,6 +584,7 @@
      "venueId": "awo-familienbildung-duesseldorf-lierenfeld",
      "title": "Gemeinsam spielen und wachsen (Kinder ab 12 Monaten)",
      "summary": "Spielgruppe für Eltern mit Kindern ab 12 Monaten: Bewegung, Singen und Kreatives, die Eltern werden in der Entwicklung ihres Kindes begleitet. Viele bleiben bis zum Kindergarten.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "spielgruppe",
       "eltern-kind-gruppe"
@@ -594,7 +595,6 @@
      "price": "46,20 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TZ-2302-08&kursname=Gemeinsam%20spielen%20und%20wachsen%20-%20Spielgruppe%20fuer%20Eltern%20mit%20Kindern%20ab%2012%20Monaten&cHash=19e1d9232bff736083d854eaa246fc27",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=25&katname=Angebote%20fuer%20Eltern%20mit%20Babys&katvaterid=48&cHash=0af260560819fb3280bf77a2491224de",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 12,
       "maxMonths": 36
@@ -642,6 +642,7 @@
      "venueId": "awo-familienbildung-duesseldorf",
      "title": "Spielgruppe Frühe Förderung (6 Monate–3 Jahre), Mo 9:00",
      "summary": "Altersgemischte Spielgruppe: Eltern und Kinder singen, spielen und basteln gemeinsam, Eltern tauschen sich aus. Ein Kurstag kann nach Absprache für einen Elternabend genutzt werden.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "spielgruppe",
       "eltern-kind-gruppe"
@@ -652,7 +653,6 @@
      "price": "46,20 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2300-02&kursname=Spielgruppe%20-%20Fruehe%20Foerderung%20fuer%20Eltern%20mit%20Kindern%20von%206%20Monaten%20bis%203%20Jahren&cHash=5fc0a3bb6d8c213a612e25b283a926c3",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=25&katname=Angebote%20fuer%20Eltern%20mit%20Babys&katvaterid=48&cHash=0af260560819fb3280bf77a2491224de",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 6,
       "maxMonths": 36
@@ -700,6 +700,7 @@
      "venueId": "awo-familienbildung-duesseldorf",
      "title": "Spielgruppe Frühe Förderung (6 Monate–3 Jahre), Mo 10:30",
      "summary": "Altersgemischte Spielgruppe: Eltern und Kinder singen, spielen und basteln gemeinsam, Eltern tauschen sich aus. Ein Kurstag kann nach Absprache für einen Elternabend genutzt werden.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "spielgruppe",
       "eltern-kind-gruppe"
@@ -710,7 +711,6 @@
      "price": "46,20 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2302-02&kursname=Spielgruppe%20-%20Fruehe%20Foerderung%20fuer%20Eltern%20mit%20Kindern%20von%206%20Monaten%20bis%203%20Jahren&cHash=8e920fae345cb32381f76119546b4425",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=25&katname=Angebote%20fuer%20Eltern%20mit%20Babys&katvaterid=48&cHash=0af260560819fb3280bf77a2491224de",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 6,
       "maxMonths": 36
@@ -758,6 +758,7 @@
      "venueId": "awo-familienbildung-duesseldorf",
      "title": "Musikbabys (2–12 Monate), Mo 9:00",
      "summary": "Musikalische Früherziehung im ersten Lebensjahr: Singen, Spielen und Klänge mit Gleichaltrigen, dazu Anregungen für zu Hause.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -768,7 +769,6 @@
      "price": "48,00 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2700-02&kursname=Musikbabys%202%20-%2012%20Mon&cHash=928504db70321927128bdaf2ebdf3764",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=25&katname=Angebote%20fuer%20Eltern%20mit%20Babys&katvaterid=48&cHash=0af260560819fb3280bf77a2491224de",
-     "category": "musik",
      "age": {
       "minMonths": 2,
       "maxMonths": 12
@@ -820,6 +820,7 @@
      "venueId": "awo-familienbildung-duesseldorf-bilk",
      "title": "Elternstart NRW Offener Babytreff, Di 10:30",
      "summary": "Treff für Eltern mit Babys im ersten Lebensjahr mit fachlicher Begleitung: Fragen zu Stillen, Babypflege, Tragen und Entwicklung, dazu Austausch. Vom Land NRW gefördert.",
+     "category": "treffs-cafes",
      "topics": [
       "elterntreff",
       "beratung"
@@ -830,7 +831,6 @@
      "price": "0,00 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2251-03&kursname=Elternstart%20NRW%20Offener%20Babytreff%20-%20kostenlos&cHash=d51f07352038a173de1a4419f3bca961",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=25&katname=Angebote%20fuer%20Eltern%20mit%20Babys&katvaterid=48&cHash=0af260560819fb3280bf77a2491224de",
-     "category": "treffs-cafes",
      "age": {
       "minMonths": 0,
       "maxMonths": 12
@@ -886,6 +886,7 @@
      "venueId": "awo-familienbildung-duesseldorf",
      "title": "Elternstart NRW Offenes Spielcafé, Mi 10:00",
      "summary": "Offenes Spielcafé für Eltern mit Babys im ersten Lebensjahr, mit Liedern und Fingerspielen. Vor dem ersten Besuch ist eine Anmeldung nötig.",
+     "category": "treffs-cafes",
      "topics": [
       "elterncafe",
       "eltern-kind-gruppe"
@@ -896,7 +897,6 @@
      "price": "0,00 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2250-02&kursname=Elternstart%20NRW%20Offenes%20Spielcaf%20-%20kostenlos&cHash=9c79eafb9e65c428838ffb23e125ee50",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=25&katname=Angebote%20fuer%20Eltern%20mit%20Babys&katvaterid=48&cHash=0af260560819fb3280bf77a2491224de",
-     "category": "treffs-cafes",
      "age": {
       "minMonths": 0,
       "maxMonths": 12
@@ -948,6 +948,7 @@
      "venueId": "awo-familienbildung-duesseldorf",
      "title": "Musikbabys (4 Monate–2 Jahre), Mi 9:00",
      "summary": "Musikalische Früherziehung für Kinder von 4 Monaten bis 2 Jahren: Singen, Spielen und einfache Instrumente mit Gleichaltrigen. Eltern bekommen Anregungen für zu Hause.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -958,7 +959,6 @@
      "price": "48,00 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2703-02&kursname=Musikbabys%204%20Mon%20-%202%20J&cHash=456a26d7c16c8741300e7570c7d5d457",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=25&katname=Angebote%20fuer%20Eltern%20mit%20Babys&katvaterid=48&cHash=0af260560819fb3280bf77a2491224de",
-     "category": "musik",
      "age": {
       "minMonths": 4,
       "maxMonths": 24
@@ -1009,6 +1009,7 @@
      "venueId": "awo-familienbildung-duesseldorf",
      "title": "Bilinguale Spielgruppe deutsch–russisch (8 Mon.–3 J.), Mi 15:30",
      "summary": "Spielgruppe für russischsprachige Eltern mit Kindern ab 8 Monaten: Lieder, Fingerspiele und Bewegung, so lernen die Kinder Deutsch und Russisch spielerisch kennen. Eltern tauschen sich aus.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "spielgruppe",
       "eltern-kind-gruppe",
@@ -1020,7 +1021,6 @@
      "price": "52,80 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2801-02&kursname=Bilinguale%20Spielgruppe%20deutsch%20-%20russisch%208%20M%20-%203%20J&cHash=87a6f2ff0dc43f95c5296e0984c48c48",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=25&katname=Angebote%20fuer%20Eltern%20mit%20Babys&katvaterid=48&cHash=0af260560819fb3280bf77a2491224de",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 8,
       "maxMonths": 36
@@ -1047,6 +1047,7 @@
      "venueId": "awo-familienbildung-duesseldorf-flingern",
      "title": "Offenes Regenbogenkrabbeln (Babys 0–2 J.), Do 14:30",
      "summary": "Krabbelgruppe für queere Familien, ob Ein-, Zwei- oder Mehrelternfamilien, mit Austausch und Informationen zu Entwicklungsthemen. Ältere Geschwister sind willkommen; man kommt einfach vorbei.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "krabbelgruppe",
       "eltern-kind-gruppe"
@@ -1057,7 +1058,6 @@
      "price": "0,00 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-1610-08&kursname=Offenes%20Regenbogenkrabbeln%20fuer%20Babys%20ab%200%20Monaten%20bis%202%20Jahren&cHash=96753905a47da5eac9c02db9e160837e",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=25&katname=Angebote%20fuer%20Eltern%20mit%20Babys&katvaterid=48&cHash=0af260560819fb3280bf77a2491224de",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 0,
       "maxMonths": 24
@@ -1089,6 +1089,7 @@
      "venueId": "awo-familienbildung-duesseldorf",
      "title": "Spielgruppe für die Kleinen (4–18 Mon.), Fr 10:00",
      "summary": "Altersgemischte Spielgruppe: Eltern und Kinder singen, spielen und basteln gemeinsam, und Eltern tauschen sich aus. Ein Kurstag kann nach Absprache für einen Elternabend genutzt werden.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "spielgruppe",
       "eltern-kind-gruppe"
@@ -1099,7 +1100,6 @@
      "price": "52,80 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2303-02&kursname=Spielgruppe%20fuer%20die%20Kleinen%204%20bis%2018%20Mon&cHash=ffeff64c8ec91e08412a7bb9728b1375",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=25&katname=Angebote%20fuer%20Eltern%20mit%20Babys&katvaterid=48&cHash=0af260560819fb3280bf77a2491224de",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 4,
       "maxMonths": 18
@@ -1151,6 +1151,7 @@
      "venueId": "awo-familienbildung-duesseldorf-flingern",
      "title": "Treffen für Regenbogenfamilien (alle Altersgruppen), Sa 15:00",
      "summary": "Treffen für Regenbogenfamilien: Eltern tauschen sich aus und erhalten Beratung, während die Kinder miteinander spielen. Im Kürtenhof gibt es viele Spielmöglichkeiten.",
+     "category": "treffs-cafes",
      "topics": [
       "elterntreff",
       "eltern-kind-gruppe"
@@ -1161,7 +1162,6 @@
      "price": "0,00 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-1601-08&kursname=Treffen%20Regenbogenfamilien&cHash=b394b74a2e658bc26358e23578b18ef8",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=25&katname=Angebote%20fuer%20Eltern%20mit%20Babys&katvaterid=48&cHash=0af260560819fb3280bf77a2491224de",
-     "category": "treffs-cafes",
      "availability": {
       "status": "frei",
       "note": "wenig Teilnehmer; Anmeldung nur über die AWO Fachstelle Regenbogenfamilien"
@@ -1184,7 +1184,7 @@
    "inputHash": "52c6669ee28e677ed842d8bcc5baf5ff29f613801179d64c8b53b043de16b66b",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:47:04+01:00",
+   "checkedAt": "2026-12-31T10:56:19+01:00",
    "changedAt": "2026-12-30T09:47:04+01:00",
    "read": {
     "whole": "2026-12-30T09:47:04+01:00",
@@ -1253,6 +1253,7 @@
      "venueId": "awo-familienbildung-duesseldorf-immigrather-strasse-45",
      "title": "AWO Mini-Café (Wersten)",
      "summary": "Offenes Café mit Spielmaterial, Büchern und Spielen: Eltern tauschen sich bei Tee oder Kaffee aus, die Kinder spielen mit. Ab 0 Jahren in Begleitung einer erwachsenen Person.",
+     "category": "treffs-cafes",
      "topics": [
       "elterncafe"
      ],
@@ -1262,7 +1263,6 @@
      "price": "0,00 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TZ-2400-09&kursname=AWO%20Mini-Caf&cHash=06d792def15dc1d1185998c8faf948c6",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=27&katname=Angebote%20fuer%20Eltern%20mit%20Kleinkindern%20Vorschul-%20und%20Grundschulkinder&katvaterid=48&cHash=ef508af5b15db1beb5fc426630b7d2ac",
-     "category": "treffs-cafes",
      "age": {
       "minMonths": 0,
       "maxMonths": 36
@@ -1318,6 +1318,7 @@
      "venueId": "awo-familienbildung-duesseldorf-eller",
      "title": "Café Clementinchen (Eller), dienstags",
      "summary": "Eltern-Kind-Café im Familientreff: Eltern tauschen sich über Erziehung, Familie, Gesundheit und Ernährung aus, die Kinder spielen in einem eigenen Raum. Vorher anmelden.",
+     "category": "treffs-cafes",
      "topics": [
       "elterncafe"
      ],
@@ -1327,7 +1328,6 @@
      "price": "0,00 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TE-2400-08&kursname=Caf%20Clementinchen%20-%20das%20Eltern-Kind-Caf%20im%20Familientreff%20Eller&cHash=208dd90b0a4c25f55b680d1041e278d4",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=27&katname=Angebote%20fuer%20Eltern%20mit%20Kleinkindern%20Vorschul-%20und%20Grundschulkinder&katvaterid=48&cHash=ef508af5b15db1beb5fc426630b7d2ac",
-     "category": "treffs-cafes",
      "availability": {
       "status": "frei",
       "note": "Ampel: wenig Teilnehmer; Anmeldung vor dem ersten Besuch (Warenkorb oder Direktbuchung)"
@@ -1350,6 +1350,7 @@
      "venueId": "awo-familienbildung-duesseldorf-bilk",
      "title": "Offener Treff für Eltern mit Kindern 1–3 Jahre (Bilk)",
      "summary": "Familiencafé zum Austausch über Erziehung, Gesundheit und Zusammenleben; die Kinder spielen mit langlebigen, vielseitigen Materialien.",
+     "category": "treffs-cafes",
      "topics": [
       "elterntreff",
       "elterncafe"
@@ -1360,7 +1361,6 @@
      "price": "0,00 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-2402-03&kursname=Offener%20Treff%20fuer%20Eltern%20mit%20Kindern%201-3%20Jahre&cHash=d1cb3bab1f44e8cf1d3d49a2fd1f9bc9",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=27&katname=Angebote%20fuer%20Eltern%20mit%20Kleinkindern%20Vorschul-%20und%20Grundschulkinder&katvaterid=48&cHash=ef508af5b15db1beb5fc426630b7d2ac",
-     "category": "treffs-cafes",
      "age": {
       "minMonths": 12,
       "maxMonths": 36
@@ -1387,6 +1387,7 @@
      "venueId": "awo-familienbildung-duesseldorf-immigrather-strasse-45",
      "title": "Altersgemischte Spiel- und Fördergruppe (ab ca. 1 J.), Wersten",
      "summary": "Spiel- und Bewegungsanregungen für Eltern und Kinder; die Kinder erhalten zusätzlich Sprachförderung, Eltern Zeit für Austausch zu Familie und Erziehung.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "spielgruppe",
       "eltern-kind-gruppe"
@@ -1397,7 +1398,6 @@
      "price": "10,00 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TZ-2301-09&kursname=Altersgemischte%20Spiel-und%20Foerdergruppe%20fuer%20Eltern%20mit%20Kindern&cHash=8fe9fad420a698100639849f06f98f0b",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=27&katname=Angebote%20fuer%20Eltern%20mit%20Kleinkindern%20Vorschul-%20und%20Grundschulkinder&katvaterid=48&cHash=ef508af5b15db1beb5fc426630b7d2ac",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 12,
       "maxMonths": 36
@@ -1424,6 +1424,7 @@
      "venueId": "awo-familienbildung-duesseldorf-eller",
      "title": "Café Clementinchen (Eller), donnerstags",
      "summary": "Eltern-Kind-Café am Nachmittag: Eltern tauschen sich über Erziehung, Familie und Gesundheit aus, die Kinder spielen im kindgerechten Raum. Vorher anmelden.",
+     "category": "treffs-cafes",
      "topics": [
       "elterncafe"
      ],
@@ -1433,7 +1434,6 @@
      "price": "0,00 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TE-2401-08&kursname=Caf%20Clementinchen%20-%20das%20Eltern-Kind-Caf%20am%20Nachmittag&cHash=e6a4e9952748388aa0cfec0589cd50d2",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=27&katname=Angebote%20fuer%20Eltern%20mit%20Kleinkindern%20Vorschul-%20und%20Grundschulkinder&katvaterid=48&cHash=ef508af5b15db1beb5fc426630b7d2ac",
-     "category": "treffs-cafes",
      "availability": {
       "status": "frei",
       "note": "Ampel: wenig Teilnehmer; Anmeldung vor dem ersten Besuch (Warenkorb oder Direktbuchung)"
@@ -1456,6 +1456,7 @@
      "venueId": "awo-familienbildung-duesseldorf-bilk",
      "title": "Musikbabys (4–18 Mon.), Bilk, donnerstags 9 Uhr",
      "summary": "Babys erleben gemeinsam mit Gleichaltrigen und Eltern erste Erfahrungen mit Klang, Rhythmus, Stimme und einfachen Instrumenten; Eltern bekommen Anregungen für zu Hause.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -1466,7 +1467,6 @@
      "price": "60,00 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-2703-03&kursname=Musikbabys%204%20-%2018%20Mon&cHash=1b2240215f3e6896f8673756d8970d76",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=27&katname=Angebote%20fuer%20Eltern%20mit%20Kleinkindern%20Vorschul-%20und%20Grundschulkinder&katvaterid=48&cHash=ef508af5b15db1beb5fc426630b7d2ac",
-     "category": "musik",
      "age": {
       "minMonths": 4,
       "maxMonths": 18
@@ -1493,6 +1493,7 @@
      "venueId": "awo-familienbildung-duesseldorf-bilk",
      "title": "Musikbabys (4–18 Mon.), Bilk, donnerstags 10 Uhr",
      "summary": "Babys erleben gemeinsam mit Gleichaltrigen und Eltern erste Erfahrungen mit Klang, Rhythmus, Stimme und einfachen Instrumenten; Eltern bekommen Anregungen für zu Hause.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -1503,7 +1504,6 @@
      "price": "60,00 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-2704-03&kursname=Musikbabys%204%20-%2018%20Mon&cHash=bdd338506e5721a38e04827b71b4b23d",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=27&katname=Angebote%20fuer%20Eltern%20mit%20Kleinkindern%20Vorschul-%20und%20Grundschulkinder&katvaterid=48&cHash=ef508af5b15db1beb5fc426630b7d2ac",
-     "category": "musik",
      "age": {
       "minMonths": 4,
       "maxMonths": 18
@@ -1530,6 +1530,7 @@
      "venueId": "awo-familienbildung-duesseldorf-lierenfeld",
      "title": "Gemeinsam spielen und wachsen (ab 12 Mon.), Lierenfeld",
      "summary": "Spielgruppe mit Bewegungsangeboten, Singen und kreativem Tun; Eltern werden beim Verständnis und Begleiten der Entwicklung unterstützt. Die Gruppe kann bis zum Kindergarten bleiben.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "spielgruppe",
       "eltern-kind-gruppe"
@@ -1540,7 +1541,6 @@
      "price": "46,20 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TZ-2302-08&kursname=Gemeinsam%20spielen%20und%20wachsen%20-%20Spielgruppe%20fuer%20Eltern%20mit%20Kindern%20ab%2012%20Monaten&cHash=e9e684c2af62231e372f8b32cfd6bb2f",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=27&katname=Angebote%20fuer%20Eltern%20mit%20Kleinkindern%20Vorschul-%20und%20Grundschulkinder&katvaterid=48&cHash=ef508af5b15db1beb5fc426630b7d2ac",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 12,
       "maxMonths": 36
@@ -1588,6 +1588,7 @@
      "venueId": "awo-familienbildung-duesseldorf-eller",
      "title": "Gemeinsam spielen und wachsen (ab 12 Mon.), Eller, montags",
      "summary": "Spielgruppe mit Bewegungsangeboten, Singen und kreativem Tun; Eltern werden beim Verständnis und Begleiten der Entwicklung unterstützt. Die Gruppe kann bis zum Kindergarten bleiben.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "spielgruppe",
       "eltern-kind-gruppe"
@@ -1598,7 +1599,6 @@
      "price": "46,20 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-2301-08&kursname=Gemeinsam%20spielen%20und%20wachsen%20-%20Spielgruppe%20fuer%20Eltern%20mit%20Kindern%20ab%2012%20Monaten&cHash=77e90f0fd2e16a0ad6260510bea86c48",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=27&katname=Angebote%20fuer%20Eltern%20mit%20Kleinkindern%20Vorschul-%20und%20Grundschulkinder&katvaterid=48&cHash=ef508af5b15db1beb5fc426630b7d2ac",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 12,
       "maxMonths": 36
@@ -1646,6 +1646,7 @@
      "venueId": "awo-familienbildung-duesseldorf",
      "title": "Spielgruppe Frühe Förderung (6 Mon.–3 J.), montags 9 Uhr",
      "summary": "Altersgemischte Spielgruppe: Eltern und Kinder singen, spielen und basteln einmal wöchentlich gemeinsam; Eltern tauschen sich über den Erziehungsalltag aus.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "spielgruppe",
       "eltern-kind-gruppe"
@@ -1656,7 +1657,6 @@
      "price": "46,20 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-2300-02&kursname=Spielgruppe%20-%20Fruehe%20Foerderung%20fuer%20Eltern%20mit%20Kindern%20von%206%20Monaten%20bis%203%20Jahren&cHash=33c50887068388ef185eb6ef187b8bcb",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=27&katname=Angebote%20fuer%20Eltern%20mit%20Kleinkindern%20Vorschul-%20und%20Grundschulkinder&katvaterid=48&cHash=ef508af5b15db1beb5fc426630b7d2ac",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 6,
       "maxMonths": 36
@@ -1704,6 +1704,7 @@
      "venueId": "awo-familienbildung-duesseldorf",
      "title": "Spielgruppe Frühe Förderung (6 Mon.–3 J.), montags 10:30",
      "summary": "Altersgemischte Spielgruppe: Eltern und Kinder singen, spielen und basteln einmal wöchentlich gemeinsam; Eltern tauschen sich über den Erziehungsalltag aus.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "spielgruppe",
       "eltern-kind-gruppe"
@@ -1714,7 +1715,6 @@
      "price": "46,20 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-2302-02&kursname=Spielgruppe%20-%20Fruehe%20Foerderung%20fuer%20Eltern%20mit%20Kindern%20von%206%20Monaten%20bis%203%20Jahren&cHash=0c724848ad39e3921f66a3a8fbeba999",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=27&katname=Angebote%20fuer%20Eltern%20mit%20Kleinkindern%20Vorschul-%20und%20Grundschulkinder&katvaterid=48&cHash=ef508af5b15db1beb5fc426630b7d2ac",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 6,
       "maxMonths": 36
@@ -1762,6 +1762,7 @@
      "venueId": "awo-familienbildung-duesseldorf",
      "title": "Musikbabys (2–12 Mon.), Derendorf, montags 9 Uhr",
      "summary": "Musikalische Früherziehung im ersten Lebensjahr: Babys erleben gemeinsam mit Gleichaltrigen Ton, Klang und Rhythmus; Eltern erhalten Anregungen für zu Hause.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -1772,7 +1773,6 @@
      "price": "48,00 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-2700-02&kursname=Musikbabys%202%20-%2012%20Mon&cHash=5053eaf944318801ceef26850228f124",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=27&katname=Angebote%20fuer%20Eltern%20mit%20Kleinkindern%20Vorschul-%20und%20Grundschulkinder&katvaterid=48&cHash=ef508af5b15db1beb5fc426630b7d2ac",
-     "category": "musik",
      "age": {
       "minMonths": 2,
       "maxMonths": 12
@@ -1824,6 +1824,7 @@
      "venueId": "awo-familienbildung-duesseldorf",
      "title": "Musikalische Früherziehung für die Kleinsten (1–3 J.), montags",
      "summary": "Singen, Spielen und erste Instrumente für Kinder von 1 bis 3 Jahren, dazu Bewegung zur Musik und viel Raum für freies Bewegungsspiel.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -1834,7 +1835,6 @@
      "price": "42,00 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-2702-02&kursname=Musikalische%20Frueherziehung%20fuer%20die%20Kleinsten%201%20-%203%20J&cHash=4b31c7225f1cac3d47e93ca035322888",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=27&katname=Angebote%20fuer%20Eltern%20mit%20Kleinkindern%20Vorschul-%20und%20Grundschulkinder&katvaterid=48&cHash=ef508af5b15db1beb5fc426630b7d2ac",
-     "category": "musik",
      "age": {
       "minMonths": 12,
       "maxMonths": 36
@@ -1882,6 +1882,7 @@
      "venueId": "awo-familienbildung-duesseldorf-eller",
      "title": "Spielen und toben – gemeinsam macht es mehr Spaß (Eller)",
      "summary": "Nachmittag in tobegerechten Räumen mit Spielen, Singen und Basteln, bei schönem Wetter auch draußen. Besonders passend für Familien mit mehreren Kindern.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "spielgruppe",
       "eltern-kind-gruppe"
@@ -1892,7 +1893,6 @@
      "price": "52,80 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-2308-08&kursname=Spielen%20und%20toben%20-%20gemeinsam%20macht%20es%20mehr%20Spass&cHash=1c5ec83b76b72b1f3c50c5cf26d3198d",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=27&katname=Angebote%20fuer%20Eltern%20mit%20Kleinkindern%20Vorschul-%20und%20Grundschulkinder&katvaterid=48&cHash=ef508af5b15db1beb5fc426630b7d2ac",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 12,
       "maxMonths": 36
@@ -1919,6 +1919,7 @@
      "venueId": "awo-familienbildung-duesseldorf",
      "title": "Bald geht's in die Kita (ab ca. 1 J.), Derendorf",
      "summary": "Zweitägige Spielgruppe zur Kita-Vorbereitung: Kinder spielen, basteln und singen in ihrem Tempo. Eltern begleiten die Eingewöhnung und nehmen danach im Wechsel teil.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "spielgruppe",
       "eltern-kind-gruppe"
@@ -1929,7 +1930,6 @@
      "price": "121,60 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TP-2301-02&kursname=Bald%20gehts%20in%20die%20Kita%201%20-%203%20J&cHash=a782582a4c1028019ba4c865a26a63ca",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=27&katname=Angebote%20fuer%20Eltern%20mit%20Kleinkindern%20Vorschul-%20und%20Grundschulkinder&katvaterid=48&cHash=ef508af5b15db1beb5fc426630b7d2ac",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 12,
       "maxMonths": 36
@@ -1957,6 +1957,7 @@
      "venueId": "awo-familienbildung-duesseldorf-immigrather-strasse-45",
      "title": "AWO Baby-Treff (Wersten), mittwochs",
      "summary": "Offener Treff für Schwangere, werdende Eltern und Familien mit Neugeborenen: Austausch bei Kaffee und Tee, Zeit mit den Babys, Wickelraum und Beratung bei Fragen.",
+     "category": "treffs-cafes",
      "topics": [
       "elterntreff"
      ],
@@ -1966,7 +1967,6 @@
      "price": "0,00 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TZ-2401-09&kursname=AWO%20Baby-Treff&cHash=299d468762864e769a1eed75010bafc6",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=27&katname=Angebote%20fuer%20Eltern%20mit%20Kleinkindern%20Vorschul-%20und%20Grundschulkinder&katvaterid=48&cHash=ef508af5b15db1beb5fc426630b7d2ac",
-     "category": "treffs-cafes",
      "availability": {
       "status": "frei",
       "note": "Anmeldung vorab per Telefon oder E-Mail"
@@ -2002,6 +2002,7 @@
      "venueId": "awo-familienbildung-duesseldorf-eller",
      "title": "Gemeinsam spielen und wachsen (ab 12 Mon.), Eller, mittwochs",
      "summary": "Spielgruppe mit Bewegungsangeboten, Singen und kreativem Tun; Eltern werden beim Verständnis und Begleiten der Entwicklung unterstützt. Die Gruppe kann bis zum Kindergarten bleiben.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "spielgruppe",
       "eltern-kind-gruppe"
@@ -2012,7 +2013,6 @@
      "price": "52,80 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-2302-08&kursname=Gemeinsam%20spielen%20und%20wachsen%20-%20Spielgruppe%20fuer%20Eltern%20mit%20Kindern%20ab%2012%20Monaten&cHash=00f4ca3052b778c8e6ffdb51e47169f9",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=27&katname=Angebote%20fuer%20Eltern%20mit%20Kleinkindern%20Vorschul-%20und%20Grundschulkinder&katvaterid=48&cHash=ef508af5b15db1beb5fc426630b7d2ac",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 12,
       "maxMonths": 36
@@ -2039,6 +2039,7 @@
      "venueId": "awo-familienbildung-duesseldorf",
      "title": "Musikbabys (4 Mon.–2 J.), Derendorf, mittwochs 9 Uhr",
      "summary": "Babys und Kleinkinder erleben gemeinsam mit Gleichaltrigen und Eltern Ton, Klang und Rhythmus und probieren einfache Instrumente aus. Einstieg erst nach Vorrang der Vorgängergruppe.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -2049,7 +2050,6 @@
      "price": "48,00 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-2703-02&kursname=Musikbabys%204%20Mon%20-%202%20J&cHash=2ab8f7f042343c9ad0d62460365f8f32",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=27&katname=Angebote%20fuer%20Eltern%20mit%20Kleinkindern%20Vorschul-%20und%20Grundschulkinder&katvaterid=48&cHash=ef508af5b15db1beb5fc426630b7d2ac",
-     "category": "musik",
      "age": {
       "minMonths": 4,
       "maxMonths": 24
@@ -2076,6 +2076,7 @@
      "venueId": "awo-familienbildung-duesseldorf",
      "title": "Bilinguale Spielgruppe deutsch-russisch (8 Mon.–3 J.), mittwochs",
      "summary": "Spielgruppe für russischsprachige Eltern: Kinder lernen spielerisch Deutsch und Russisch kennen, Eltern tauschen sich über den Familienalltag aus.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "spielgruppe",
       "eltern-kind-gruppe",
@@ -2087,7 +2088,6 @@
      "price": "52,80 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-2801-02&kursname=Bilinguale%20Spielgruppe%20deutsch%20-%20russisch%208%20M%20-%203%20J&cHash=674faac767f4669ddf87c89162c4fec3",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=27&katname=Angebote%20fuer%20Eltern%20mit%20Kleinkindern%20Vorschul-%20und%20Grundschulkinder&katvaterid=48&cHash=ef508af5b15db1beb5fc426630b7d2ac",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 8,
       "maxMonths": 36
@@ -2114,6 +2114,7 @@
      "venueId": "awo-familienbildung-duesseldorf-flingern",
      "title": "Offenes Regenbogenkrabbeln für Babys (0–2 J.), Flingern",
      "summary": "Offene Krabbelgruppe für queere Familien mit Babys: entspannter Austausch und Informationen zu Entwicklungsthemen. Ältere Geschwister sind willkommen; einfach vorbeikommen.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "krabbelgruppe",
       "elterntreff"
@@ -2124,7 +2125,6 @@
      "price": "0,00 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-1610-08&kursname=Offenes%20Regenbogenkrabbeln%20fuer%20Babys%20ab%200%20Monaten%20bis%202%20Jahren&cHash=0b3bbd6f194634aa486bc9b897f6a6ea",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=27&katname=Angebote%20fuer%20Eltern%20mit%20Kleinkindern%20Vorschul-%20und%20Grundschulkinder&katvaterid=48&cHash=ef508af5b15db1beb5fc426630b7d2ac",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 0,
       "maxMonths": 24
@@ -2156,6 +2156,7 @@
      "venueId": "awo-familienbildung-duesseldorf",
      "title": "Musikalische Früherziehung für die Kleinsten (1–3 J.), donnerstags",
      "summary": "Singen, Spielen und erste Instrumente für Kinder von 1 bis 3 Jahren, dazu Bewegung zur Musik und viel Raum für freies Bewegungsspiel.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -2166,7 +2167,6 @@
      "price": "48,00 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-2704-02&kursname=Musikalische%20Frueherziehung%20fuer%20die%20Kleinsten%201%20-%203%20J&cHash=5f01867db949f9458e195b142d6b261b",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=27&katname=Angebote%20fuer%20Eltern%20mit%20Kleinkindern%20Vorschul-%20und%20Grundschulkinder&katvaterid=48&cHash=ef508af5b15db1beb5fc426630b7d2ac",
-     "category": "musik",
      "age": {
       "minMonths": 12,
       "maxMonths": 36
@@ -2193,6 +2193,7 @@
      "venueId": "awo-familienbildung-duesseldorf",
      "title": "Musikalische Frühförderung rus. (2–5 J.), donnerstags",
      "summary": "Musikalische Früherziehung für russischsprachige Eltern und Kinder: Ton, Klang und Rhythmus, einfache Perkussionsinstrumente und Kinderlieder auf Deutsch und Russisch.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen",
@@ -2204,7 +2205,6 @@
      "price": "48,00 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-2800-02&kursname=Musikalische%20Fruehfoerderung%20rus%202%20-%205%20J&cHash=568cd4b080f14f1865190c7893fb5190",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=27&katname=Angebote%20fuer%20Eltern%20mit%20Kleinkindern%20Vorschul-%20und%20Grundschulkinder&katvaterid=48&cHash=ef508af5b15db1beb5fc426630b7d2ac",
-     "category": "musik",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -2231,6 +2231,7 @@
      "venueId": "awo-familienbildung-duesseldorf",
      "title": "Offenes Spielcafé für Eltern mit Kindern (2 Mon.–6 J.), donnerstags",
      "summary": "Kinder spielen in einer neuen Umgebung und knüpfen erste Gruppenkontakte, Eltern trinken Kaffee und tauschen sich aus. Fragen können mit der Pädagogin besprochen werden. Vorher anmelden.",
+     "category": "treffs-cafes",
      "topics": [
       "elterncafe",
       "elterntreff"
@@ -2241,7 +2242,6 @@
      "price": "0,00 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TZ-2400-02&kursname=Spielcaf%20-%20fuer%20Eltern%20mit%20Kindern%20ab%202%20Monate%20bis%206%20Jahre&cHash=7777cb8a72fbe0360efaa0abb80a30da",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=27&katname=Angebote%20fuer%20Eltern%20mit%20Kleinkindern%20Vorschul-%20und%20Grundschulkinder&katvaterid=48&cHash=ef508af5b15db1beb5fc426630b7d2ac",
-     "category": "treffs-cafes",
      "age": {
       "minMonths": 2,
       "maxMonths": 36
@@ -2268,6 +2268,7 @@
      "venueId": "awo-familienbildung-duesseldorf-eller",
      "title": "Gemeinsam spielen und wachsen – plus (ab 18 Mon.), Eller, freitags",
      "summary": "Spielgruppe für ältere Kleinkinder mit gemeinsamem Singen, Spielen, Basteln und Toben; Eltern tauschen sich aus. Kooperation mit einem Familienzentrum.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "spielgruppe",
       "eltern-kind-gruppe"
@@ -2278,7 +2279,6 @@
      "price": "79,20 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TZ-2305-08&kursname=Gemeinsam%20spielen%20und%20wachsen%20-%20plus%20Fuer%20Eltern%20mit%20Kindern%20ab%2018%20Monaten&cHash=99e31d5c05e3cdc2f5a6e622ddfb59e1",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=27&katname=Angebote%20fuer%20Eltern%20mit%20Kleinkindern%20Vorschul-%20und%20Grundschulkinder&katvaterid=48&cHash=ef508af5b15db1beb5fc426630b7d2ac",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -2305,6 +2305,7 @@
      "venueId": "awo-familienbildung-duesseldorf",
      "title": "Spielgruppe für die Kleinen (4–18 Mon.), Derendorf, freitags",
      "summary": "Altersgemischte Spielgruppe: Eltern und Kinder singen, spielen und basteln gemeinsam; Eltern erhalten Anregungen für den Erziehungsalltag.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "spielgruppe",
       "eltern-kind-gruppe"
@@ -2315,7 +2316,6 @@
      "price": "52,80 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-2303-02&kursname=Spielgruppe%20fuer%20die%20Kleinen%204%20bis%2018%20Mon&cHash=e92a11e765158d1b4838e1e6b5233e62",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=27&katname=Angebote%20fuer%20Eltern%20mit%20Kleinkindern%20Vorschul-%20und%20Grundschulkinder&katvaterid=48&cHash=ef508af5b15db1beb5fc426630b7d2ac",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 4,
       "maxMonths": 18
@@ -2367,6 +2367,7 @@
      "venueId": "awo-familienbildung-duesseldorf",
      "title": "Familiencafé für Familien aus der Ukraine (1,5–7 J.), freitags",
      "summary": "Kostenloses Familiencafé zum Austausch; Kinder spielen in einem liebevoll gestalteten Raum. Auch andere Familien aus dem Stadtteil sind willkommen. Anmeldung über die Kursleiterin.",
+     "category": "treffs-cafes",
      "topics": [
       "elterncafe",
       "elterntreff",
@@ -2378,7 +2379,6 @@
      "price": "0,00 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TZ-2401-02&kursname=Familiencaf%20fuer%20Familien%20aus%20der%20Ukraine%20mit%20Kindern%2015%20bis%207%20Jahre&cHash=5389bf97993371b14b1a63509edaf6d7",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=27&katname=Angebote%20fuer%20Eltern%20mit%20Kleinkindern%20Vorschul-%20und%20Grundschulkinder&katvaterid=48&cHash=ef508af5b15db1beb5fc426630b7d2ac",
-     "category": "treffs-cafes",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -2405,6 +2405,7 @@
      "venueId": "awo-familienbildung-duesseldorf-duesseltal",
      "title": "Bewegung & Wahrnehmung (2–6 J.), Düsseltal, sonntags",
      "summary": "Bewegung, Musik und Spiel für Kinder von 2 bis 6 Jahren; Eltern erhalten Anregungen, die Kinder sind in der Gruppe aktiv.",
+     "category": "bewegung",
      "topics": [
       "bewegung"
      ],
@@ -2414,7 +2415,6 @@
      "price": "52,50 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TZ-2600-02&kursname=Bewegung%20Wahrnehmung%20Impulse%20fuer%20Eltern%20und%20Kinder%20von%202%20bis%206%20Jahren&cHash=cfb1cbe9aa592cfd45072406843a95ed",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=27&katname=Angebote%20fuer%20Eltern%20mit%20Kleinkindern%20Vorschul-%20und%20Grundschulkinder&katvaterid=48&cHash=ef508af5b15db1beb5fc426630b7d2ac",
-     "category": "bewegung",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -2444,6 +2444,7 @@
      "venueId": "awo-familienbildung-duesseldorf-flingern",
      "title": "Treffen für Regenbogenfamilien, Flingern",
      "summary": "Eltern tauschen sich aus und erhalten Beratung, die Kinder spielen miteinander. Kinder aller Altersstufen sind willkommen.",
+     "category": "treffs-cafes",
      "topics": [
       "elterntreff"
      ],
@@ -2453,7 +2454,6 @@
      "price": "0,00 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-1601-08&kursname=Treffen%20Regenbogenfamilien&cHash=74fdacd65e39274b8a16278a42ef91ad",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=27&katname=Angebote%20fuer%20Eltern%20mit%20Kleinkindern%20Vorschul-%20und%20Grundschulkinder&katvaterid=48&cHash=ef508af5b15db1beb5fc426630b7d2ac",
-     "category": "treffs-cafes",
      "availability": {
       "status": "frei",
       "note": "Ampel: wenig Teilnehmer; Anmeldung über die Fachstelle"
@@ -2477,6 +2477,7 @@
      "venueId": "awo-familienbildung-duesseldorf-von-krueger-strasse-18",
      "title": "Die dumme Augustine (Vorlese- und Mitmachaktion, 2–6 J.), Eller",
      "summary": "Vorlesegeschichte über die dumme Augustine mit Mitmachteil für Eltern und Kinder von 2 bis 6 Jahren.",
+     "category": "buehne",
      "topics": [
       "vorlesen"
      ],
@@ -2486,7 +2487,6 @@
      "price": "0,00 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TZ-2502-08&kursname=Die%20dumme%20Augustine&cHash=314c59300b8d28adf0ed80085b3a274d",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=27&katname=Angebote%20fuer%20Eltern%20mit%20Kleinkindern%20Vorschul-%20und%20Grundschulkinder&katvaterid=48&cHash=ef508af5b15db1beb5fc426630b7d2ac",
-     "category": "buehne",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -2510,6 +2510,7 @@
      "venueId": "awo-familienbildung-duesseldorf",
      "title": "Wir begrüßen den Frühling (Vorlese- und Mitmachaktion, 2–6 J.)",
      "summary": "Frühlingsgeschichten zum Vorlesen, dazu Basteln, Singen, Spielen und Verkleiden für Eltern mit Kindern von 2 bis 6 Jahren.",
+     "category": "buehne",
      "topics": [
       "vorlesen"
      ],
@@ -2519,7 +2520,6 @@
      "price": "0,00 EUR",
      "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TZ-2500-02&kursname=Wir%20begruessen%20den%20Fruehling&cHash=3d8b9404e5f33f6af70221f624ed711d",
      "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=27&katname=Angebote%20fuer%20Eltern%20mit%20Kleinkindern%20Vorschul-%20und%20Grundschulkinder&katvaterid=48&cHash=ef508af5b15db1beb5fc426630b7d2ac",
-     "category": "buehne",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -2542,7 +2542,7 @@
    "inputHash": "e8c966365d1fac5238a18cc7d1615f9839e923bac022c73f9f1b86e5ecce53de",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:47:04+01:00",
+   "checkedAt": "2026-12-31T10:56:19+01:00",
    "changedAt": "2026-12-30T09:47:04+01:00",
    "read": {
     "whole": "2026-12-30T09:47:04+01:00",

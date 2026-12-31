@@ -8,6 +8,7 @@
      "venueId": "potsdam-bewegt-e-v",
      "title": "Eltern-Kind-Turnen 2–4 J., Mo 16:00 Uhr, Eiche",
      "summary": "Gemeinsames Bewegungsprogramm für Kinder von 2 bis 4 Jahren mit einem Elternteil: toben, klettern und spielen. Alle Gruppen sind derzeit voll; Eintrag auf die Warteliste möglich, Einstieg auf Anfrage.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -18,7 +19,6 @@
      "price": "90 € pro Halbjahr (Trainingsgruppe); Probestunde 5 €; Aufnahmegebühr 20 € bei Neuanmeldung",
      "url": "https://potsdam-bewegt.de/eltern-kind-turnen/",
      "sourceUrl": "https://potsdam-bewegt.de/eltern-kind-turnen/",
-     "category": "bewegung",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -47,6 +47,7 @@
      "venueId": "potsdam-bewegt-e-v",
      "title": "Eltern-Kind-Turnen 2–4 J., Mo 17:00 Uhr, Eiche",
      "summary": "Gemeinsames Bewegungsprogramm für Kinder von 2 bis 4 Jahren mit einem Elternteil: toben, klettern und spielen. Alle Gruppen sind derzeit voll; Eintrag auf die Warteliste möglich, Einstieg auf Anfrage.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -57,7 +58,6 @@
      "price": "90 € pro Halbjahr (Trainingsgruppe); Probestunde 5 €; Aufnahmegebühr 20 € bei Neuanmeldung",
      "url": "https://potsdam-bewegt.de/eltern-kind-turnen/",
      "sourceUrl": "https://potsdam-bewegt.de/eltern-kind-turnen/",
-     "category": "bewegung",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -86,6 +86,7 @@
      "venueId": "potsdam-bewegt-e-v-2",
      "title": "Eltern-Kind-Turnen 2–4 J., Do 16:00 Uhr, Innenstadt (Eisenhart)",
      "summary": "Gemeinsames Bewegungsprogramm für Kinder von 2 bis 4 Jahren mit einem Elternteil: toben, klettern und spielen. Alle Gruppen sind derzeit voll; Eintrag auf die Warteliste möglich, Einstieg auf Anfrage.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -96,7 +97,6 @@
      "price": "90 € pro Halbjahr (Trainingsgruppe); Probestunde 5 €; Aufnahmegebühr 20 € bei Neuanmeldung",
      "url": "https://potsdam-bewegt.de/eltern-kind-turnen/",
      "sourceUrl": "https://potsdam-bewegt.de/eltern-kind-turnen/",
-     "category": "bewegung",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -124,6 +124,7 @@
      "venueId": "potsdam-bewegt-e-v-2",
      "title": "Eltern-Kind-Turnen 2–4 J., Do 17:00 Uhr, Innenstadt (Eisenhart)",
      "summary": "Gemeinsames Bewegungsprogramm für Kinder von 2 bis 4 Jahren mit einem Elternteil: toben, klettern und spielen. Alle Gruppen sind derzeit voll; Eintrag auf die Warteliste möglich, Einstieg auf Anfrage.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -134,7 +135,6 @@
      "price": "90 € pro Halbjahr (Trainingsgruppe); Probestunde 5 €; Aufnahmegebühr 20 € bei Neuanmeldung",
      "url": "https://potsdam-bewegt.de/eltern-kind-turnen/",
      "sourceUrl": "https://potsdam-bewegt.de/eltern-kind-turnen/",
-     "category": "bewegung",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -162,6 +162,7 @@
      "venueId": "potsdam-bewegt-e-v-3",
      "title": "Eltern-Kind-Turnen 2–4 J., Do 16:00 Uhr, Historische Sporthalle (Gruppe 3)",
      "summary": "Gemeinsames Bewegungsprogramm für Kinder von 2 bis 4 Jahren mit einem Elternteil: toben, klettern und spielen. Alle Gruppen sind derzeit voll; Eintrag auf die Warteliste möglich, Einstieg auf Anfrage.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -172,7 +173,6 @@
      "price": "90 € pro Halbjahr (Trainingsgruppe); Probestunde 5 €; Aufnahmegebühr 20 € bei Neuanmeldung",
      "url": "https://potsdam-bewegt.de/eltern-kind-turnen/",
      "sourceUrl": "https://potsdam-bewegt.de/eltern-kind-turnen/",
-     "category": "bewegung",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -200,6 +200,7 @@
      "venueId": "potsdam-bewegt-e-v-3",
      "title": "Eltern-Kind-Turnen 2–4 J., Do 17:00 Uhr, Historische Sporthalle (Gruppe 4)",
      "summary": "Gemeinsames Bewegungsprogramm für Kinder von 2 bis 4 Jahren mit einem Elternteil: toben, klettern und spielen. Alle Gruppen sind derzeit voll; Eintrag auf die Warteliste möglich, Einstieg auf Anfrage.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -210,7 +211,6 @@
      "price": "90 € pro Halbjahr (Trainingsgruppe); Probestunde 5 €; Aufnahmegebühr 20 € bei Neuanmeldung",
      "url": "https://potsdam-bewegt.de/eltern-kind-turnen/",
      "sourceUrl": "https://potsdam-bewegt.de/eltern-kind-turnen/",
-     "category": "bewegung",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -237,7 +237,7 @@
    "inputHash": "ced1d121faf6eb2d13e460910c8a07fb03b7be1531ff359b1afe9af0412451ab",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T12:05:18+01:00",
+   "checkedAt": "2026-12-31T11:15:42+01:00",
    "changedAt": "2026-12-30T12:05:18+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",

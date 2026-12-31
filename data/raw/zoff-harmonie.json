@@ -8,6 +8,7 @@
      "venueId": "zoff-harmonie",
      "title": "PEKiP-Gruppe Di 9:30 (Babys geb. April–Juni 2026)",
      "summary": "Bewegungs- und Spielanregungen für Babys im ersten Lebensjahr, dazu Austausch mit anderen Eltern. Dienstags 9:30–11:00 vom 19.01. bis 16.03.2027. Preis steht nicht in der Liste; Anmeldung über die Detailseite.",
+     "category": "babykurse",
      "topics": [
       "pekip"
      ],
@@ -16,7 +17,6 @@
      "cost": "kostenpflichtig",
      "url": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/pekip",
      "sourceUrl": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
-     "category": "babykurse",
      "age": {
       "minMonths": 6,
       "maxMonths": 9
@@ -41,6 +41,7 @@
      "venueId": "zoff-harmonie",
      "title": "PEKiP-Gruppe Di 11:30 (Babys geb. August–Oktober 2026)",
      "summary": "Bewegungs- und Spielanregungen für Babys im ersten Lebensjahr, dazu Austausch mit anderen Eltern. Dienstags 11:30–13:00 vom 19.01. bis 16.03.2027. Preis steht nicht in der Liste; Anmeldung über die Detailseite.",
+     "category": "babykurse",
      "topics": [
       "pekip"
      ],
@@ -49,7 +50,6 @@
      "cost": "kostenpflichtig",
      "url": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/pekip",
      "sourceUrl": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
-     "category": "babykurse",
      "age": {
       "minMonths": 2,
       "maxMonths": 5
@@ -74,6 +74,7 @@
      "venueId": "zoff-harmonie",
      "title": "PEKiP-Gruppe Do 14:00 (Babys geb. September–November 2026)",
      "summary": "Bewegungs- und Spielanregungen für Babys im ersten Lebensjahr, dazu Austausch mit anderen Eltern. Donnerstags 14:00–15:30 vom 21.01. bis 18.03.2027. Preis steht nicht in der Liste; Anmeldung über die Detailseite.",
+     "category": "babykurse",
      "topics": [
       "pekip"
      ],
@@ -82,7 +83,6 @@
      "cost": "kostenpflichtig",
      "url": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/pekip",
      "sourceUrl": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
-     "category": "babykurse",
      "age": {
       "minMonths": 1,
       "maxMonths": 4
@@ -107,6 +107,7 @@
      "venueId": "zoff-harmonie",
      "title": "Musikalische Entdeckungsreise (Kinder 1–2 Jahre)",
      "summary": "Gemeinsames Singen, Tanzen und Musizieren für Eltern mit Kindern von 1 bis 2 Jahren. Donnerstags 9:30–10:30 vom 28.01. bis 18.03.2027. Preis und Platzzahl stehen nicht in der Liste.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -116,7 +117,6 @@
      "cost": "kostenpflichtig",
      "url": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/musikalische-angebote",
      "sourceUrl": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
-     "category": "musik",
      "age": {
       "minMonths": 12,
       "maxMonths": 24
@@ -141,6 +141,7 @@
      "venueId": "zoff-harmonie",
      "title": "Offener Elterntreff für Eltern mit Kindern 0–2 Jahre (wechselnde Themen)",
      "summary": "Gemütlicher Austausch für Eltern mit Kindern bis 2 Jahre, jeweils mit einem wechselnden Thema rund um den Familienalltag. Ohne Anmeldung einfach kommen.",
+     "category": "treffs-cafes",
      "topics": [
       "elterntreff"
      ],
@@ -149,7 +150,6 @@
      "cost": "kostenlos",
      "url": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
      "sourceUrl": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
-     "category": "treffs-cafes",
      "age": {
       "minMonths": 0,
       "maxMonths": 24
@@ -180,6 +180,7 @@
      "venueId": "zoff-harmonie",
      "title": "Yoga mit dem Baby (Samstagskurs für Mamas und Papas)",
      "summary": "Sanftes Yoga, Entspannung und gemeinsame Bewegung mit dem Baby, dazu Austausch unter den Eltern. Die Termine liegen an Samstagen.",
+     "category": "bewegung",
      "topics": [
       "yoga-mit-baby"
      ],
@@ -188,7 +189,6 @@
      "cost": "kostenpflichtig",
      "url": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
      "sourceUrl": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
-     "category": "bewegung",
      "availability": {
       "status": "unbekannt",
       "note": "Anmeldung über die Detailseite"
@@ -209,6 +209,7 @@
      "venueId": "zoff-harmonie",
      "title": "babySignal – mit den Händen sprechen (Baby 6–24 Monate)",
      "summary": "Eltern lernen Babyzeichen kennen, mit denen sich das Baby schon vor den ersten Worten verständigen kann. Gedacht für ein Elternteil mit Baby.",
+     "category": "babykurse",
      "topics": [
       "babysignal"
      ],
@@ -217,7 +218,6 @@
      "cost": "kostenpflichtig",
      "url": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
      "sourceUrl": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
-     "category": "babykurse",
      "age": {
       "minMonths": 6,
       "maxMonths": 24
@@ -241,6 +241,7 @@
      "venueId": "zoff-harmonie",
      "title": "Familienausflug: Kräuterwanderung zur alten Baumschule (Kinder 0–10 J.)",
      "summary": "Gemeinsamer Vormittag in der Natur mit Kräutersammeln, Stockbrot am Feuer und Kräuterbutter. Für Familien mit Kindern von 0 bis 10 Jahren.",
+     "category": "bewegung",
      "topics": [
       "tiere-natur"
      ],
@@ -249,7 +250,6 @@
      "cost": "kostenpflichtig",
      "url": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
      "sourceUrl": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
-     "category": "bewegung",
      "age": {
       "minMonths": 0,
       "maxMonths": 36
@@ -273,6 +273,7 @@
      "venueId": "zoff-harmonie",
      "title": "Naturforscher „Spurensucher“ für Väter mit Kindern 2–6 Jahren",
      "summary": "Papa und Kind erkunden gemeinsam den Wald, verfolgen Tierspuren und kommen Naturgeheimnissen auf die Spur.",
+     "category": "bewegung",
      "topics": [
       "vaeter",
       "tiere-natur"
@@ -282,7 +283,6 @@
      "cost": "kostenpflichtig",
      "url": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
      "sourceUrl": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
-     "category": "bewegung",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -306,6 +306,7 @@
      "venueId": "zoff-harmonie",
      "title": "Naturforscher „Baumforscher“ für Väter mit Kindern 2–6 Jahren",
      "summary": "Papa und Kind entdecken gemeinsam die Bäume und den Wald mit allen Sinnen und finden heraus, was Bäume gesund hält.",
+     "category": "bewegung",
      "topics": [
       "vaeter",
       "tiere-natur"
@@ -315,7 +316,6 @@
      "cost": "kostenpflichtig",
      "url": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
      "sourceUrl": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
-     "category": "bewegung",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -339,6 +339,7 @@
      "venueId": "zoff-harmonie",
      "title": "Waldspielgruppe „Die Wühlmäuse“ (Kinder 1–2 Jahre)",
      "summary": "Gemeinsam mit Eltern im Wald spielen, entdecken und die Natur mit allen Sinnen erleben. Freitags vormittags.",
+     "category": "bewegung",
      "topics": [
       "waldgruppe"
      ],
@@ -347,7 +348,6 @@
      "cost": "kostenpflichtig",
      "url": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
      "sourceUrl": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
-     "category": "bewegung",
      "age": {
       "minMonths": 12,
       "maxMonths": 24
@@ -372,6 +372,7 @@
      "venueId": "zoff-harmonie",
      "title": "Waldspielgruppe „Die Eulenbande“ (Kinder 2–4 Jahre)",
      "summary": "Klettern, matschen und sammeln im Wald, gemeinsam mit Eltern die Natur erleben. Freitags nachmittags.",
+     "category": "bewegung",
      "topics": [
       "waldgruppe"
      ],
@@ -380,7 +381,6 @@
      "cost": "kostenpflichtig",
      "url": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
      "sourceUrl": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
-     "category": "bewegung",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -404,7 +404,7 @@
    "inputHash": "4f5c66040bcc10baac4f1fa159363e3b8488750cd96743412fb6f6c96f755982",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-28T14:14:22+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -441,6 +441,7 @@
      "venueId": "zoff-harmonie",
      "title": "PEKiP-Gruppe Do 14:00 (geb. Sept.–Nov. 2026)",
      "summary": "Spielerische Entwicklungsbegleitung für Babys im ersten Lebensjahr mit Sinnesanregungen und Austausch unter Eltern. Donnerstags 14:00–15:30 Uhr. Bitte Handtuch fürs Baby sowie leichte Kleidung und Socken für sich mitbringen. Manche Krankenkassen bezuschussen den Kurs.",
+     "category": "babykurse",
      "topics": [
       "pekip"
      ],
@@ -449,7 +450,6 @@
      "cost": "kostenpflichtig",
      "url": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/pekip",
      "sourceUrl": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/pekip",
-     "category": "babykurse",
      "age": {
       "minMonths": 1,
       "maxMonths": 4
@@ -474,6 +474,7 @@
      "venueId": "zoff-harmonie",
      "title": "PEKiP-Gruppe Di 11:30 (geb. Aug.–Okt. 2026)",
      "summary": "Spielerische Entwicklungsbegleitung für Babys im ersten Lebensjahr mit Sinnesanregungen und Austausch unter Eltern. Dienstags 11:30–13:00 Uhr. Bitte Handtuch fürs Baby sowie leichte Kleidung und Socken für sich mitbringen. Manche Krankenkassen bezuschussen den Kurs.",
+     "category": "babykurse",
      "topics": [
       "pekip"
      ],
@@ -482,7 +483,6 @@
      "cost": "kostenpflichtig",
      "url": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/pekip",
      "sourceUrl": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/pekip",
-     "category": "babykurse",
      "age": {
       "minMonths": 2,
       "maxMonths": 5
@@ -507,6 +507,7 @@
      "venueId": "zoff-harmonie",
      "title": "PEKiP-Gruppe Di 9:30 (geb. Apr.–Juni 2026)",
      "summary": "Spielerische Entwicklungsbegleitung für Babys im ersten Lebensjahr mit Sinnesanregungen und Austausch unter Eltern. Dienstags 9:30–11:00 Uhr. Bitte Handtuch fürs Baby sowie leichte Kleidung und Socken für sich mitbringen. Manche Krankenkassen bezuschussen den Kurs.",
+     "category": "babykurse",
      "topics": [
       "pekip"
      ],
@@ -515,7 +516,6 @@
      "cost": "kostenpflichtig",
      "url": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/pekip",
      "sourceUrl": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/pekip",
-     "category": "babykurse",
      "age": {
       "minMonths": 6,
       "maxMonths": 9
@@ -539,7 +539,7 @@
    "inputHash": "d83329262c0647d654ea3175bbfce51e175331c52150b88cdfc467c032af2306",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -558,7 +558,7 @@
    "inputHash": "3382a7452ceb25b5937a104e3e9d6196f4519cbbf9d0e8ca326facd0e218bb18",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -578,6 +578,7 @@
      "venueId": "zoff-harmonie",
      "title": "Offener Elterntreff für Eltern mit Kindern von 0–2 Jahren",
      "summary": "Gemütlicher Austausch mit wechselnden Impulsen rund um den Familienalltag, für Eltern mit Kindern bis 2 Jahren. Termine: 3.2., 21.4. und 16.6.2027, jeweils mittwochs 10–11:30 Uhr.",
+     "category": "treffs-cafes",
      "topics": [
       "elterntreff"
      ],
@@ -586,7 +587,6 @@
      "cost": "kostenpflichtig",
      "url": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/eltern-kind-gruppen",
      "sourceUrl": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/eltern-kind-gruppen",
-     "category": "treffs-cafes",
      "age": {
       "minMonths": 0,
       "maxMonths": 24
@@ -618,6 +618,7 @@
      "venueId": "zoff-harmonie",
      "title": "Yoga mit dem Baby (Samstagskurs für Mamas und Papas)",
      "summary": "Sanftes Yoga, Entspannung und gemeinsame Bewegung mit dem Baby, dazu Austausch mit anderen Eltern. Samstagstermine ab 27.02. bis 13.03.2027; genaue Termine auf der Detailseite.",
+     "category": "bewegung",
      "topics": [
       "yoga-mit-baby"
      ],
@@ -626,7 +627,6 @@
      "cost": "kostenpflichtig",
      "url": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/eltern-kind-gruppen",
      "sourceUrl": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/eltern-kind-gruppen",
-     "category": "bewegung",
      "availability": {
       "status": "unbekannt",
       "note": "Platzangabe nicht genannt; Anmeldung über die Detailseite"
@@ -646,6 +646,7 @@
      "venueId": "zoff-harmonie",
      "title": "babySignal – mit den Händen sprechen (Babys 6–24 Monate)",
      "summary": "Einführung in Babyzeichen, damit Eltern und Kind schon vor den ersten Worten miteinander kommunizieren können. Für ein Elternteil mit Baby, einmaliger Termin am 17.03.2027.",
+     "category": "babykurse",
      "topics": [
       "babysignal"
      ],
@@ -654,7 +655,6 @@
      "cost": "kostenpflichtig",
      "url": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/eltern-kind-gruppen",
      "sourceUrl": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/eltern-kind-gruppen",
-     "category": "babykurse",
      "age": {
       "minMonths": 6,
       "maxMonths": 24
@@ -677,7 +677,7 @@
    "inputHash": "a2fdb6b032ac465edf6a80488781dc4703aa23f2e41a03fa45dc2433f82994b3",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -698,6 +698,7 @@
      "venueId": "zoff-harmonie",
      "title": "Musikalische Entdeckungsreise für Mütter/Väter mit Kindern von 1–2 Jahren",
      "summary": "Gemeinsam singen, tanzen und musizieren und die Klangwelt entdecken, Eltern und Kind zusammen. Termine laut Programmseite am 28.01.2027 (9:30 Uhr) und 18.03.2027 (10:30 Uhr). Preis im Text nicht angegeben.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -707,7 +708,6 @@
      "cost": "kostenpflichtig",
      "url": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/musikalische-angebote",
      "sourceUrl": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/musikalische-angebote",
-     "category": "musik",
      "age": {
       "minMonths": 12,
       "maxMonths": 24
@@ -732,7 +732,7 @@
    "inputHash": "251a2f52a875d416aaed90b5e00f3bb955005f7f88a67d8a2c4d4a4599fa9faa",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-21T08:52:02+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -751,6 +751,7 @@
      "venueId": "zoff-harmonie",
      "title": "Papa + Ich Naturforscher „Spurensucher“ (Väter mit Kindern 2–6 J.)",
      "summary": "Väter gehen mit ihrem Kind im Wald auf Tierspurensuche und erforschen Naturgeheimnisse. Einmaliger Vormittag, Anmeldung erforderlich. Preis auf der Detailseite prüfen.",
+     "category": "bewegung",
      "topics": [
       "waldgruppe",
       "vaeter"
@@ -760,7 +761,6 @@
      "cost": "kostenpflichtig",
      "url": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/papa---ich-angebote",
      "sourceUrl": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/papa---ich-angebote",
-     "category": "bewegung",
      "age": {
       "minMonths": 24,
       "maxMonths": 72
@@ -784,6 +784,7 @@
      "venueId": "zoff-harmonie",
      "title": "Papa + Ich Naturforscher „Baumforscher“ (Väter mit Kindern 2–6 J.)",
      "summary": "Väter erforschen mit ihrem Kind im Wald Bäume mit allen Sinnen und finden heraus, was Bäume gesund hält. Einmaliger Vormittag, Anmeldung erforderlich. Preis auf der Detailseite prüfen.",
+     "category": "bewegung",
      "topics": [
       "waldgruppe",
       "vaeter"
@@ -793,7 +794,6 @@
      "cost": "kostenpflichtig",
      "url": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/papa---ich-angebote",
      "sourceUrl": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/papa---ich-angebote",
-     "category": "bewegung",
      "age": {
       "minMonths": 24,
       "maxMonths": 72
@@ -816,7 +816,7 @@
    "inputHash": "af4296bf62fea70d868f9870e3203d944fd9a1d8ddb26c79b2c73635077a4959",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-08T13:15:25+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -839,6 +839,7 @@
      "venueId": "zoff-harmonie",
      "title": "Familienausflug Kräuterwanderung (Kinder 0–10 Jahre)",
      "summary": "Gemeinsame Kräuterwanderung mit Kräuterbutter und Stockbrot am Feuer, für Familien mit Kindern von 0 bis 10 Jahren. Einmaliger Termin am 10. April 2027.",
+     "category": "bewegung",
      "topics": [
       "tiere-natur"
      ],
@@ -847,7 +848,6 @@
      "cost": "kostenpflichtig",
      "url": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/angebote-in-der-natur",
      "sourceUrl": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/angebote-in-der-natur",
-     "category": "bewegung",
      "age": {
       "minMonths": 0,
       "maxMonths": 120
@@ -871,6 +871,7 @@
      "venueId": "zoff-harmonie",
      "title": "Waldspielgruppe Die Wühlmäuse (Kinder 1–2 Jahre)",
      "summary": "Freitags im Wald spielen, entdecken und die Natur mit allen Sinnen erleben, für Kinder von 1 bis 2 Jahren mit Mutter oder Vater. Zeitraum 7. Mai bis 18. Juni 2027.",
+     "category": "bewegung",
      "topics": [
       "waldgruppe",
       "eltern-kind-gruppe"
@@ -880,7 +881,6 @@
      "cost": "kostenpflichtig",
      "url": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/angebote-in-der-natur",
      "sourceUrl": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/angebote-in-der-natur",
-     "category": "bewegung",
      "age": {
       "minMonths": 12,
       "maxMonths": 24
@@ -905,6 +905,7 @@
      "venueId": "zoff-harmonie",
      "title": "Waldspielgruppe Die Eulenbande (Kinder 2–4 Jahre)",
      "summary": "Freitags im Wald klettern, matschen, sammeln und Abenteuer erleben, für Kinder von 2 bis 4 Jahren mit Mutter oder Vater. Zeitraum 7. Mai bis 18. Juni 2027.",
+     "category": "bewegung",
      "topics": [
       "waldgruppe",
       "eltern-kind-gruppe"
@@ -914,7 +915,6 @@
      "cost": "kostenpflichtig",
      "url": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/angebote-in-der-natur",
      "sourceUrl": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/angebote-in-der-natur",
-     "category": "bewegung",
      "age": {
       "minMonths": 24,
       "maxMonths": 48
@@ -938,7 +938,7 @@
    "inputHash": "0dc09e82d3e83c4c10371eacf6ff96400d5b56ab8fcc76acd6a25c907394da69",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -960,7 +960,7 @@
    "inputHash": "484939ccd4646e60e2c6ef2eefc803c97ea2b385c86603890f1ead2e7b51f625",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -975,7 +975,7 @@
    "inputHash": "32c05c9f8a063eefbca078a09348208e0d87d7b6dad6fe00987dae04d73d0ab7",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "sources": [],
    "read": {

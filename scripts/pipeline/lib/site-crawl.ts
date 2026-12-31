@@ -7,32 +7,41 @@ import * as cheerio from "cheerio";
 import type { Provider } from "../../../src/domain/schema.ts";
 import { addDays } from "../../../src/domain/time.ts";
 import type { PageExtract } from "./html-extract.ts";
+import { siteMemory } from "./novelty.ts";
 import { isRelevant, joinWordBreaks } from "./relevance.ts";
 import { textDates } from "./text-dates.ts";
 import { hostOf, normalizeUrl, parseUrl, sameSite } from "./url.ts";
 
-/** Grenzen der Erkundung je Anbieter und Lauf (Ziel 4); Browser, PDF und Weiterleitungen zählen mit */
-interface CrawlLimits {
-  maxFetches: number;
+/** Adresse, die noch offen ist, mit ihrem Rang in der Warteschlange */
+interface OpenPage {
+  url: string;
+  score: number;
+}
+
+/** Regeln der Erkundung einer Website. Ohne Grenzen endet sie an der Sache (Plan 0102, E2; ADR 0063) */
+export interface CrawlRules {
   /**
-   * Abrufe der Startseiten aus dem Katalog zählen nicht zu `maxFetches` (Plan 0049, Nachtrag 3, N3 a). Standard nein:
-   * Der Modus `alle` des Entdeckens zählt Fund-URL und Wurzel gegen seine `MAX_FIND_FETCHES` (Plan 0050, E4.1).
-   */
-  freeStarts?: boolean;
-  maxDepth?: number;
-  /**
-   * Rangfolge der Links (Plan 0049, Nachtrag 4): `pflege` mit Nähe zu den Seiten des Anbieters (B), Termin im Linktext
-   * (C) und Zielgruppe statt Einzelwörtern (G); `alle` (Standard, Entdecken) wie vor Nachtrag 4.
+   * Rangfolge der Links (Plan 0049, Nachtrag 4). `pflege` (Standard) mit Nähe zu den Seiten des Anbieters (B), Termin im
+   * Linktext (C) und Zielgruppe statt Einzelwörtern (G): das Beste zuerst, gleich wie tief. `alle` (Entdecken) wie vor
+   * Nachtrag 4, je Klick eine Stufe.
    */
   rank?: "pflege" | "alle";
+  /** nur Entdecken (Plan 0102, Stufe 3): höchstens so viele Abrufe samt Startseiten und so viele Klicks */
+  maxFetches?: number;
+  maxDepth?: number;
+  /** Zeit vorbei: Was noch in der Warteschlange steht, kommt nach `open` (Plan 0102, E3) */
+  isOver?: () => boolean;
+  /** Seiten, deren HTML nach dem Lesen noch gebraucht wird; sonst wüchse der Speicher mit der Website. Standard alle */
+  keepsHtml?: (result: Extract<CrawlFetch, { ok: true }>) => boolean;
+  /** Hosts, die keine Anfrage mehr bekommen, mit Grund; je Lauf eine Liste, denn mehrere Anbieter teilen sich Hosts */
+  endedHosts?: Map<string, string>;
+  /** Fortsetzung eines Laufs, dem die Zeit fehlte */
+  resume?: {
+    open: readonly OpenPage[];
+    /** War die Seite (normalisierte URL) schon dran? Start- und Kontaktseiten und `open` holt der Lauf trotzdem */
+    isVisited: (key: string) => boolean;
+  };
 }
-/**
- * Pflege bekannter Anbieter (Plan 0049, Nachtrag 3; ADR 0033, Nachtrag 2): 30 Abrufe neben den Startseiten aus dem
- * Katalog (`url`, Wurzel, Programmseiten), deren Zahl der Eintrag begrenzt. Das Entdecken (Modus `alle`, Plan 0050)
- * hat eigene Grenzen (`MAX_FIND_FETCHES`, Startseiten zählen mit).
- */
-export const PFLEGE_CRAWL: CrawlLimits = { maxFetches: 30, freeStarts: true, rank: "pflege" };
-const MAX_DEPTH = 2;
 
 /**
  * Buchungs- und Baukasten-Plattformen: viele Anbieter auf einem Host. Bei `jimdofree.com` und `wixsite.com` ist die
@@ -115,7 +124,13 @@ const rootOf = (url: string) => {
  * `blocked` und `despiteRobots` (robots.txt gilt hier ohne Ausnahme, Plan 0083, E2), ohne `{von}`/`{bis}` und ohne `request`. Gesperrte Seiten legen nur den Bereich fest. Auf einer geteilten
  * Website ist die Wurzel keine Startseite (sie gehört allen).
  */
-export function crawlScope(provider: Provider, catalog: Catalog, umbrellas = umbrellaHosts(catalog)): CrawlScope {
+export function crawlScope(
+  provider: Provider,
+  catalog: Catalog,
+  umbrellas = umbrellaHosts(catalog),
+  /** Kursseiten, die der Nachtlauf über `detail` schon liest: bekannt wie eine Katalogseite (Plan 0102, E2) */
+  readPages: Iterable<string> = [],
+): CrawlScope {
   const fetchable = provider.programme.filter(
     (g) => !g.blocked && !g.despiteRobots && !g.request && !hasPlaceholder(g.url),
   );
@@ -138,9 +153,10 @@ export function crawlScope(provider: Provider, catalog: Catalog, umbrellas = umb
   // die eigene `url` ist keine Programmseite: Nach einem Relaunch steht dort oft das Programm (S1, Messung Ziel 1);
   // `url` anderer Anbieter bleibt bekannt, deren Angebote gehören dorthin
   const known = new Set(
-    catalog.flatMap((p) =>
-      (p.id === provider.id ? p.programme.map((g) => g.url) : urlsOf(p)).flatMap((u) => normalizeUrl(u) ?? []),
-    ),
+    [
+      ...catalog.flatMap((p) => (p.id === provider.id ? p.programme.map((g) => g.url) : urlsOf(p))),
+      ...readPages,
+    ].flatMap((u) => normalizeUrl(u) ?? []),
   );
   const aggregatorPrefixes = catalog
     .filter((p) => p.role === "aggregator")
@@ -194,13 +210,31 @@ const FEED_SEGMENT = /(^|\/)(feed|comments|author)(\/|$)/i;
 /** Anmelde-, Login- und Antwort-Links öffnen ein Formular, nie eine Programmseite („?anmeldung=offen“ bleibt) */
 const FORM_QUERY = /[?&](anmelden|login|redirect(_to)?|replytocom)(=|&|$)/i;
 
+/** Kaputter Link: Anführungszeichen, Klammern oder eine zweite Adresse im Pfad (Plan 0102, E2) */
+const BROKEN = /["'<>\\{}]|https?:/i;
+/** Schnittstellen und Bausteine von WordPress */
+const TECHNICAL = /(^|\/)(wp-json|xmlrpc\.php|wp-login\.php|wp-admin|wp-includes|wp-content\/(plugins|themes))(\/|$)/i;
+/** Dateien ohne Programmtext */
+const NO_TEXT =
+  /\.(css|m?js|json|xml|map|webmanifest|woff2?|ttf|otf|eot|mp3|mp4|m4a|webm|mov|avi|wav|ogg|zip|gz|rar|7z|exe)$/i;
+
+const decoded = (path: string): string => {
+  try {
+    return decodeURIComponent(path);
+  } catch {
+    return path;
+  }
+};
+
 /**
  * Nie besucht (E1): Impressum, Datenschutz, AGB, Warenkorb, Login, Shop, Presse, Jobs, Bilder; seit Nachtrag 4 (A)
- * auch Feeds außer iCal, Kommentare, Autorenseiten und Anmelde-Links. Startseiten prüft der Aufrufer nicht.
+ * auch Feeds außer iCal, Kommentare, Autorenseiten und Anmelde-Links; seit Plan 0102 (E2) kaputte Links, technische
+ * Adressen und Dateien ohne Text. Startseiten prüft der Aufrufer nicht.
  */
 export function neverVisit(url: string, label = ""): boolean {
   const u = parseUrl(url);
   if (!u) return true;
+  if (BROKEN.test(decoded(u.pathname)) || TECHNICAL.test(u.pathname) || NO_TEXT.test(u.pathname)) return true;
   if (FEED_SEGMENT.test(u.pathname) && !ICAL_FEED.test(url)) return true;
   if (FORM_QUERY.test(u.search)) return true;
   return IMAGE.test(u.pathname) || EXCLUDED.test(u.pathname) || EXCLUDED.test(label.trim());
@@ -226,7 +260,7 @@ export function neverCandidate(url: string, scope: CrawlScope): boolean {
   return /\.ics$/i.test(path) && SINGLE_ICS.test(`${path}${parseUrl(url)?.search ?? ""}`);
 }
 
-const PAGE_KEY = /^(pageindex|page|seite|paged|pg)$/i;
+const PAGE_KEY = /^(pageindex|page|seite|paged|pg|pno)$/i;
 const OFFSET_KEY = /^(start|offset)$/i;
 const PAGE_PATH = /\/(page|seite)\/(\d+)\/?$/i;
 const FORM_SEGMENT = /^(anmeldung|kursanmeldung|onlineanmeldung|anmeldeformular)$/i;
@@ -486,12 +520,22 @@ export type CrawlFetch =
       gesperrt?: boolean;
       /** nicht abgerufen (robots.txt sperrt, HTTP 429 oder toter Host, Vorprüfung; ADR 0060): zählt nicht (Nachtrag 4, A) */
       ohneAbruf?: true;
-      /** wegen `Crawl-delay` nicht abgerufen, der Wert in Sekunden (Plan 0063, E4) */
-      crawlDelayS?: number;
+      /** 403, 429, 5xx, Bot-Schutz, Zeitüberschreitung, Verbindung: Häuft es sich, wehrt der Server ab */
+      isTemporary?: true;
+      /**
+       * Der Host bekommt in diesem Lauf keine Anfrage mehr, seine Seiten bleiben offen: die nächste läge hinter der Frist
+       * (Plan 0102, E4), HTTP 429 oder ein toter Host
+       */
+      endsHost?: true;
     };
 
-/** Höchster `Crawl-delay`, bei dem der Seitenfinder einen Host noch erkundet (Plan 0063, E4, N1) */
-export const SEITENFINDER_MAX_DELAY_S = 10;
+/**
+ * Nach so vielen vorübergehenden Fehlern eines Hosts hintereinander fragt der Lauf eine Seite noch einmal, die schon ging:
+ * Kommt auch sie nicht, wehrt der Server ab (Plan 0102, E3). Sonst waren es nur kaputte Links, etwa zur Buchung.
+ */
+const FAILURES_UNTIL_CHECK = 5;
+/** Rang der Seiten, an denen ein Host zuletzt scheiterte: ganz hinten, sonst hinge der nächste Lauf wieder an ihnen */
+const FAILED_SCORE = -1;
 
 /** Abrufe, die ein Ergebnis zählt: 0 ohne Abruf, sonst mindestens 1 (Nachtrag 4, A) */
 export const costOf = (r: CrawlFetch): number => (!r.ok && r.ohneAbruf ? 0 : Math.max(1, r.cost));
@@ -511,14 +555,18 @@ interface CrawlPage {
 
 export interface CrawlResult {
   pages: CrawlPage[];
-  /** gezählte Abrufe (gegen `maxFetches`) */
+  /** gezählte Abrufe */
   fetches: number;
-  /** Abrufe der Startseiten, die mit `freeStarts` nicht zählen; sonst 0 */
+  /** Abrufe der Startseiten in der Rangfolge `pflege`; im Entdecken zählen sie zu `fetches` */
   startFetches: number;
   /** abgerufene Seiten, die robots.txt sperrt */
   gesperrt: string[];
-  /** wegen `Crawl-delay` nicht abgerufene Seiten als „<URL> (60 s)“; fehlt ohne solche (Plan 0063, E6) */
-  crawlDelay?: string[];
+  /** Seiten, zu denen der Lauf nicht kam, das Beste zuerst; leer heißt: Die ganze Website ist erkundet */
+  open: OpenPage[];
+  /** Hosts, die keine Anfrage mehr bekamen, mit Grund */
+  ended: string[];
+  /** normalisierte URLs aller besuchten Seiten */
+  visited: string[];
 }
 
 interface Queued {
@@ -530,6 +578,8 @@ interface Queued {
   /** Plattform-Seite oder Iframe außerhalb des Bereichs: abrufen, nicht weiter */
   leaf: boolean;
   from?: string;
+  /** Schon die Seite, die hierher führt, brachte nichts Neues */
+  isStale: boolean;
 }
 
 /** Seiten mit der Adresse: Reihenfolge = Vorrang (Kontakt vor Anfahrt vor Impressum vor „Über uns“) */
@@ -568,66 +618,77 @@ export function contactLinks(page: {
     .flatMap(([n]) => urls.get(n) ?? []);
 }
 
-const cmp = (a: Queued, b: Queued) =>
+const byBest = (a: Queued, b: Queued) =>
   b.score - a.score || a.depth - b.depth || (a.url < b.url ? -1 : a.url > b.url ? 1 : 0);
+/** Jede Seite einmal, das Beste zuerst; woran der Lauf scheiterte, steht hinten, auch wenn ein Link darauf besser wäre */
+function openOf(pages: readonly OpenPage[]): OpenPage[] {
+  const byKey = new Map<string, OpenPage>();
+  for (const { url, score } of pages) {
+    const key = normalizeUrl(url) ?? url;
+    const old = byKey.get(key);
+    const isFailed = score === FAILED_SCORE || old?.score === FAILED_SCORE;
+    byKey.set(key, { url, score: isFailed ? FAILED_SCORE : Math.max(score, old?.score ?? 0) });
+  }
+  return [...byKey.values()].sort((a, b) => b.score - a.score || a.url.localeCompare(b.url));
+}
+const byLevel = (a: Queued, b: Queued) => a.depth - b.depth || byBest(a, b);
 
 /**
- * Breitensuche (E1): Startseiten zuerst (Tiefe 0), dann je Tiefe nach Wörtern, Tiefe und URL; höchstens
- * `limits.maxFetches` Abrufe (mit `freeStarts` ohne die Startseiten) und Tiefe `MAX_DEPTH`. Plattform-Links und Iframes der eigenen Website außerhalb des Bereichs
- * werden abgerufen, aber nicht erkundet. Nach Tiefe 0 kommen höchstens zwei Kontaktseiten der Startseiten im Bereich
- * (Ortsprüfung, Nachtrag 1), auch Impressum trotz `neverVisit`, innerhalb des Budgets.
+ * Erkundet die Website eines Anbieters (Plan 0049, E1; Plan 0102, E1–E3): Startseiten zuerst (Tiefe 0), dann höchstens
+ * zwei Kontaktseiten (Ortsprüfung, Nachtrag 1; auch Impressum trotz `neverVisit`), dann die Links, die vielversprechendsten
+ * zuerst. Plattform-Links und Iframes der eigenen Website außerhalb des Bereichs werden abgerufen, aber nicht erkundet.
+ *
+ * Es endet, wenn nichts mehr offen ist. Damit ein Kalender, der sich endlos blättern lässt, nicht endlos dauert, führen
+ * zwei Seiten nicht weiter: eine Kopie einer gelesenen und die zweite hintereinander ohne neue Zeile (`siteMemory`).
+ * Startseiten führen immer weiter. Antwortet ein Host nicht mehr oder wehrt er ab, bleibt sein Rest offen (E3).
  */
 export async function exploreSite(
   scope: CrawlScope,
   /** `remaining`: Restbudget; ein Abruf, der mehr kosten würde (Browser), lässt den teuren Teil aus (M4) */
   fetchOne: (url: string, remaining: number) => Promise<CrawlFetch>,
-  limits: CrawlLimits = PFLEGE_CRAWL,
+  rules: CrawlRules = {},
 ): Promise<CrawlResult> {
-  const { maxFetches, freeStarts = false, rank = "alle" } = limits;
-  const maxDepth = limits.maxDepth ?? MAX_DEPTH;
+  const { rank = "pflege", maxFetches = Number.POSITIVE_INFINITY, maxDepth = Number.POSITIVE_INFINITY, resume } = rules;
+  const isPflege = rank === "pflege";
+  const order = isPflege ? byBest : byLevel;
+  const see = siteMemory();
   const visited = new Set<string>();
+  const queue = new Map<string, Queued>();
   const pages: CrawlPage[] = [];
   const gesperrt: string[] = [];
-  const crawlDelay: string[] = [];
+  /** ohne Versuch geblieben oder am Ende ihres Hosts gescheitert */
+  const left: OpenPage[] = [];
+  const endedHosts = rules.endedHosts ?? new Map<string, string>();
+  /** nur für diese Website: Alles scheiterte, aber nichts zeigt, dass der Host andere bedient */
+  const endedHere = new Map<string, string>();
+  /** Hosts, deretwegen hier etwas offen blieb */
+  const ended = new Map<string, string>();
+  const failures = new Map<string, string[]>();
+  /** je Host die zuletzt gelungene Adresse */
+  const working = new Map<string, string>();
   let fetches = 0;
   let startFetches = 0;
-  const done = (): CrawlResult => ({
+  const isOver = () => rules.isOver?.() ?? false;
+  const done = (more: readonly string[] = []): CrawlResult => ({
     pages,
     fetches,
     startFetches,
     gesperrt,
-    ...(crawlDelay.length > 0 ? { crawlDelay } : {}),
+    open: openOf([...more.map((url) => ({ url, score: 0 })), ...queue.values(), ...left]),
+    ended: [...ended].map(([host, why]) => `${host}: ${why}`),
+    visited: [...visited],
   });
-  const visit = async (q: Queued, contact: boolean) => {
+  /** Links einer Seite in die Warteschlange; über mehrere Links zählt der beste Eintrag */
+  const enqueue = (q: Queued) => {
     const key = normalizeUrl(q.url);
-    if (!key || visited.has(key)) return undefined;
-    visited.add(key);
-    // eine freie Startseite bekommt kein Restbudget: ihr Browser fällt nie aus Budgetgründen weg
-    const free = freeStarts && q.depth === 0;
-    const result = await fetchOne(q.url, free ? Number.POSITIVE_INFINITY : maxFetches - fetches);
-    if (free) startFetches += costOf(result);
-    else fetches += costOf(result);
-    pages.push({
-      url: q.url,
-      depth: q.depth,
-      result,
-      ...(q.from ? { from: q.from } : {}),
-      ...(contact ? { contact: true as const } : {}),
-      ...(q.depth > 0 && !contact ? { score: q.score, ...(q.naehe === undefined ? {} : { naehe: q.naehe }) } : {}),
-    });
-    if (!result.ok) {
-      if (result.gesperrt) gesperrt.push(q.url);
-      if (result.crawlDelayS !== undefined) crawlDelay.push(`${q.url} (${result.crawlDelayS} s)`);
-      return undefined;
-    }
-    if (result.finalUrl !== q.url) {
-      const fk = normalizeUrl(result.finalUrl);
-      if (fk) visited.add(fk);
-    }
-    return result;
+    if (!key || visited.has(key)) return;
+    const old = queue.get(key);
+    if (!old) queue.set(key, q);
+    // woran der letzte Lauf scheiterte, bleibt hinten, auch wenn ein Link es wieder nach vorn brächte
+    else if (old.score === FAILED_SCORE) queue.set(key, { ...q, score: FAILED_SCORE });
+    else queue.set(key, { ...(order(q, old) < 0 ? q : old), isStale: q.isStale && old.isStale });
   };
-  /** Links einer Seite in Tiefe `depth` als Einträge der nächsten Tiefe */
-  const linksOf = (result: Extract<CrawlFetch, { ok: true }>, depth: number): Queued[] => {
+  const follow = (result: Extract<CrawlFetch, { ok: true }>, depth: number, isStale: boolean) => {
     const links = [
       ...result.page.links,
       // verlinkte iCal-Feeds sind selbst Kandidat (E1); RSS nicht (Nachtrag 4, A)
@@ -636,58 +697,118 @@ export async function exploreSite(
         .map((url) => ({ url, label: "iCal-Kalender" })),
       ...iframeLinks(result.html, result.finalUrl).map((url) => ({ url, label: "iframe" })),
     ];
-    return links.flatMap((l) => {
-      const n = normalizeUrl(l.url);
-      if (!n || visited.has(n) || neverVisit(l.url, l.label)) return [];
+    for (const l of links) {
+      const key = normalizeUrl(l.url);
+      if (!key || resume?.isVisited(key) || neverVisit(l.url, l.label)) continue;
       const own = inScope(l.url, scope);
       // ein Sprung auf eine Plattform nur von der eigenen Website
       const leaf = !own && isPlatform(l.url) && inScope(result.finalUrl, scope);
-      if (!own && !leaf) return [];
-      const naehe = rank === "pflege" ? affinity(l.url, scope) : 0;
-      const score = linkScore(l.url, l.label, rank) + naehe;
-      return [
-        { url: l.url, depth: depth + 1, score, ...(rank === "pflege" ? { naehe } : {}), leaf, from: result.finalUrl },
-      ];
-    });
+      if (own || leaf) enqueue({ ...rated(l.url, l.label), depth: depth + 1, leaf, from: result.finalUrl, isStale });
+    }
   };
-  // Links der Kontaktseiten (Tiefe 1) kommen mit den übrigen Links der Tiefe 1 in Tiefe 2 (Arch-Review N1, M1)
-  let carry: Queued[] = [];
-  let level: Queued[] = scope.starts.map((url) => ({ url, depth: 0, score: 0, leaf: false }));
-  for (let depth = 0; depth <= maxDepth && level.length + carry.length > 0; depth++) {
-    const next: Queued[] = depth === 1 ? carry : [];
-    for (const q of depth === 0 ? level : [...level].sort(cmp)) {
-      if (fetches >= maxFetches && !(freeStarts && depth === 0)) return done();
-      const result = await visit(q, false);
-      if (!result || q.leaf || depth === maxDepth) continue;
-      next.push(...linksOf(result, depth));
+  const rated = (url: string, label: string) => {
+    const naehe = isPflege ? affinity(url, scope) : 0;
+    return { url, score: linkScore(url, label, rank) + naehe, ...(isPflege ? { naehe } : {}) };
+  };
+  /** Eine Seite abrufen, eintragen und ihren Links folgen */
+  const visit = async (q: Queued, contact = false): Promise<void> => {
+    const key = normalizeUrl(q.url);
+    if (!key || visited.has(key)) return;
+    const host = hostOf(q.url) ?? "";
+    const why = endedHosts.get(host) ?? endedHere.get(host);
+    if (why !== undefined) {
+      ended.set(host, why);
+      left.push(q);
+      return;
     }
-    if (depth === 0) {
-      const contacts = pages.flatMap(({ result: r }) =>
-        r.ok
-          ? contactLinks({ finalUrl: r.finalUrl, links: r.page.links })
-              .filter((u) => inScope(u, scope) && !visited.has(normalizeUrl(u) ?? ""))
-              .map((url) => ({ url, from: r.finalUrl }))
-          : [],
-      );
-      const seen = new Set<string>();
-      for (const c of contacts) {
-        const n = normalizeUrl(c.url) ?? c.url;
-        if (seen.has(n) || seen.size >= MAX_CONTACT_PAGES) continue;
-        seen.add(n);
-        if (fetches >= maxFetches) return done();
-        const result = await visit({ url: c.url, depth: 1, score: 0, leaf: false, from: c.from }, true);
-        if (result && maxDepth > 1) carry.push(...linksOf(result, 1));
+    visited.add(key);
+    queue.delete(key);
+    const isStart = q.depth === 0;
+    // eine Startseite der Pflege bekommt kein Restbudget: ihr Browser fällt nie aus Budgetgründen weg
+    const result = await fetchOne(q.url, isPflege ? Number.POSITIVE_INFINITY : maxFetches - fetches);
+    if (isPflege && isStart) startFetches += costOf(result);
+    else fetches += costOf(result);
+    const since = endedHosts.get(host);
+    if (!result.ok && result.endsHost && result.ohneAbruf && since !== undefined) {
+      // endete für alle, während die Anfrage wartete: offen wie jede andere Seite, nicht gescheitert
+      visited.delete(key);
+      ended.set(host, since);
+      left.push(q);
+      return;
+    }
+    const page: CrawlPage = {
+      url: q.url,
+      depth: q.depth,
+      result,
+      ...(q.from ? { from: q.from } : {}),
+      ...(contact ? { contact: true as const } : {}),
+      ...(!isStart && !contact ? { score: q.score, ...(q.naehe === undefined ? {} : { naehe: q.naehe }) } : {}),
+    };
+    pages.push(page);
+    if (!result.ok) {
+      if (result.gesperrt) gesperrt.push(q.url);
+      if (!isPflege || !(result.isTemporary || result.endsHost)) return;
+      const row = [...(failures.get(host) ?? []), q.url];
+      failures.set(host, row);
+      const known = working.get(host);
+      if (!result.endsHost) {
+        if (row.length < FAILURES_UNTIL_CHECK) return;
+        const again = known === undefined ? undefined : await fetchOne(known, Number.POSITIVE_INFINITY);
+        if (again) fetches += costOf(again);
+        if (again?.ok) {
+          failures.delete(host);
+          return;
+        }
       }
+      (result.endsHost || known !== undefined ? endedHosts : endedHere).set(host, result.reason);
+      ended.set(host, result.reason);
+      for (const url of row) {
+        visited.delete(normalizeUrl(url) ?? url);
+        left.push({ url, score: FAILED_SCORE });
+      }
+      return;
     }
-    // gleiche URL über mehrere Links: der beste Eintrag zählt
-    const best = new Map<string, Queued>();
-    for (const q of next) {
-      const n = normalizeUrl(q.url) ?? q.url;
-      const old = best.get(n);
-      if (!old || cmp(q, old) < 0) best.set(n, q);
-    }
-    level = [...best.values()];
-    if (depth >= 1) carry = [];
+    failures.delete(host);
+    working.set(host, q.url);
+    const target = normalizeUrl(result.finalUrl);
+    if (target) visited.add(target);
+    const { isCopy, isNew } = see(result.page.text);
+    const isDeadEnd = isPflege && !isStart && (isCopy || (q.isStale && !isNew));
+    if (!q.leaf && q.depth < maxDepth && !isDeadEnd) follow(result, q.depth, !isNew);
+    if (!isStart && !(rules.keepsHtml?.(result) ?? true))
+      page.result = { ...result, html: "", page: { ...result.page, links: [] } };
+  };
+
+  // zuerst in die Warteschlange: Ist die Zeit schon bei den Startseiten um, bleibt es so offen
+  for (const { url, score } of resume?.open ?? [])
+    enqueue({ url, score, depth: 1, leaf: !inScope(url, scope), isStale: false });
+  for (const [i, url] of scope.starts.entries()) {
+    if (isOver() || (!isPflege && fetches >= maxFetches)) return done(scope.starts.slice(i));
+    await visit({ url, depth: 0, score: 0, leaf: false, isStale: false });
+  }
+  const contacts = pages.flatMap(({ result: r }) =>
+    r.ok
+      ? contactLinks({ finalUrl: r.finalUrl, links: r.page.links })
+          .filter((u) => inScope(u, scope) && !visited.has(normalizeUrl(u) ?? ""))
+          .map((url) => ({ url, from: r.finalUrl }))
+      : [],
+  );
+  const chosen = new Map<string, { url: string; from: string }>();
+  for (const c of contacts) {
+    const key = normalizeUrl(c.url) ?? c.url;
+    if (!chosen.has(key) && chosen.size < MAX_CONTACT_PAGES) chosen.set(key, c);
+  }
+  for (const c of chosen.values()) {
+    if (isOver() || fetches >= maxFetches) break;
+    await visit({ ...c, depth: 1, score: 0, leaf: false, isStale: false }, true);
+  }
+  while (queue.size > 0) {
+    if (isOver() || fetches >= maxFetches) break;
+    let next: [string, Queued] | undefined;
+    for (const entry of queue) if (!next || order(entry[1], next[1]) < 0) next = entry;
+    if (!next) break;
+    queue.delete(next[0]);
+    await visit(next[1]);
   }
   return done();
 }
@@ -855,8 +976,11 @@ export function wantsBrowser(
   return h !== undefined && (isPlatform(r.url) || scope.browserHosts.has(h));
 }
 
-/** Modus `alle` (Plan 0050, E4.1): höchstens so viele Abrufe je Kandidat, Startseiten und Kontaktseiten eingeschlossen */
-export const MAX_FIND_FETCHES = 20;
+/**
+ * Erkundung im Entdecken (Plan 0050, E4.1), bis Stufe 3 von Plan 0102 mit Grenzen: höchstens 20 Abrufe samt Startseiten
+ * und zwei Klicks, je Klick eine Stufe.
+ */
+export const FIND_CRAWL = { rank: "alle", maxFetches: 20, maxDepth: 2 } as const satisfies CrawlRules;
 
 /**
  * Bereich im Modus `alle` (Plan 0049, E1; Plan 0050, E4.1): Startseiten sind die Fund-URL und die Wurzel ihrer Website,

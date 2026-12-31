@@ -6,7 +6,7 @@ import { type PageOutcome, programmeText } from "../lib/fetch.ts";
 import { type PageTask, planFetch } from "../lib/select.ts";
 import { unitIdOf } from "../lib/units.ts";
 import { fetchDetail, fetchInputs, fetchOutcome, proofInput, unitInputs } from "./fetch-inputs.ts";
-import { resetHttp } from "./http.ts";
+import { httpTimeIn, resetHttp, setHttpDeadline } from "./http.ts";
 import { drive, manualClock } from "./manual-clock.ts";
 import { openArchive, packPages, type RawPage, sealArchive, unpackPages } from "./raw-pages.ts";
 import { hostQueue } from "./site-crawl.ts";
@@ -344,6 +344,35 @@ describe("Detailseiten (Plan 0070, E1 und E2)", () => {
     expect(page).toMatchObject({ ok: false, klasse: "voruebergehend" });
     expect(m.now()).toBe(42_000);
   });
+
+  it("antwortet der Server erst spät mit 503, nennt der Grund es; der Abstand je Host zählt nicht (Plan 0102, E8)", async () => {
+    const reasonAfter = async (ms: number, robots: string) => {
+      const m = manualClock();
+      resetHttp(m.clock);
+      vi.stubGlobal("fetch", async (url: unknown) => {
+        if (String(url).endsWith("/robots.txt")) return new Response(robots);
+        await m.clock.sleep(ms);
+        return new Response("überlastet", { status: 503 });
+      });
+      return drive(m, fetchDetail(`${DETAIL}7`));
+    };
+    const reason = "HTTP 503 nach langem Warten";
+    expect(await reasonAfter(15_000, "")).toMatchObject({ ok: false, klasse: "voruebergehend", reason });
+    const slow = "User-agent: *\nCrawl-delay: 30";
+    expect(await reasonAfter(500, slow)).toMatchObject({ ok: false, reason: "HTTP 503" });
+  });
+});
+
+describe("Blätterleiste im Browser (Plan 0103, E1)", () => {
+  it("dort führt derselbe Link weiter, und der Abruf sagt, dass die Seite aus dem Browser kam", async () => {
+    const body = `<main><p>Turnen, 14.01.2027, 10:00 Uhr</p>${PROSE}</main><ul class="pager"><a href="?page=2">2</a></ul>`;
+    const browser = { render: async () => ({ status: 200, finalUrl: A, body, contentType: "text/html" }) };
+    expect(await fetchOutcome({ url: A, kind: "html", render: "browser" }, browser)).toMatchObject({
+      ok: true,
+      isRendered: true,
+      list: { next: `${A}?page=2` },
+    });
+  });
 });
 
 describe("Seite ohne Text (Hebamio seit Oktober 2026)", () => {
@@ -373,6 +402,8 @@ describe("Seite ohne Text (Hebamio seit Oktober 2026)", () => {
   it("kommt noch einmal aus dem Browser, und das Archiv behält beide Antworten auseinander", async () => {
     const { page, rendered, kept } = await load(SHELL, COURSES);
     expect(page).toMatchObject({ ok: true, art: "html", text: expect.stringContaining("Do 14.01.2027, 10:15 Uhr") });
+    // Ihre Folgeseiten lädt er deshalb auch im Browser
+    expect(page).toHaveProperty("isRendered", true);
     expect(rendered).toBe(1);
     expect(kept).toEqual([
       [SHELL, undefined],
@@ -384,6 +415,7 @@ describe("Seite ohne Text (Hebamio seit Oktober 2026)", () => {
     const xml = '<?xml version="1.0"?><urlset><url><loc>https://a.example/baer/</loc></url></urlset>';
     const short = await load(xml, SHELL, { url: "https://a.example/sitemap.xml" });
     expect(short).toMatchObject({ page: { ok: true }, rendered: 0 });
+    expect(short.page).not.toHaveProperty("isRendered");
     expect(await load("<p>https://a.example/baer/</p>", COURSES)).toMatchObject({ page: { ok: true }, rendered: 1 });
   });
 
@@ -429,29 +461,21 @@ describe("fetchOutcome: Crawl-delay (Plan 0063, E3, Test 20)", () => {
   const noBrowser = { render: async () => Promise.reject(new Error("kein Browser")) };
   const task = (url: string): PageTask => ({ url, kind: "html" });
 
-  it("über der Obergrenze: gesperrt; Wartezeit erschöpft: voruebergehend, je mit Grund", async () => {
+  it("wartet bis zur Frist, danach voruebergehend mit Grund (Plan 0102, E4)", async () => {
     const m = manualClock();
     resetHttp(m.clock);
-    vi.stubGlobal("fetch", async (input: string | URL | Request) => {
-      const url = String(input);
-      if (url === "https://weit.example.net/robots.txt") return new Response("User-agent: *\nCrawl-delay: 60200\n");
-      if (url === "https://a.example.net/robots.txt") return new Response("User-agent: *\nCrawl-delay: 100\n");
-      return new Response(`<html><body>${PROSE}</body></html>`, { headers: { "content-type": "text/html" } });
-    });
-    const far = await drive(m, fetchOutcome(task("https://weit.example.net/kurse"), noBrowser));
-    expect(far).toMatchObject({
-      ok: false,
-      klasse: "gesperrt",
-      reason: "robots.txt: Crawl-delay 60200 s über der Obergrenze 120 s",
-    });
-    const outcomes: PageOutcome[] = [];
-    for (let i = 1; i <= 10; i++)
-      outcomes.push(await drive(m, fetchOutcome(task(`https://a.example.net/${i}`), noBrowser)));
-    expect(outcomes.slice(0, 9).every((o) => o.ok)).toBe(true);
-    expect(outcomes[9]).toMatchObject({
+    setHttpDeadline(httpTimeIn(150_000));
+    vi.stubGlobal("fetch", async (input: string | URL | Request) =>
+      String(input).endsWith("/robots.txt")
+        ? new Response("User-agent: *\nCrawl-delay: 100\n")
+        : new Response(`<html><body>${PROSE}</body></html>`, { headers: { "content-type": "text/html" } }),
+    );
+    const get = (n: number) => drive(m, fetchOutcome(task(`https://a.example.net/${n}`), noBrowser));
+    expect(await get(1)).toMatchObject({ ok: true });
+    expect(await get(2)).toMatchObject({
       ok: false,
       klasse: "voruebergehend",
-      reason: "robots.txt: Crawl-delay 100 s, Wartezeit je Host (15 Min.) erschöpft",
+      reason: "Zeit des Laufs reicht nicht (Crawl-delay 100 s)",
     });
   });
 });
@@ -500,7 +524,42 @@ describe("Folgeseiten einer Liste (Plan 0073, E2)", () => {
     expect(kept).toEqual([A, B, `${A}?page=2`, `${A}?page=3`]);
   });
 
-  it("das Entdecken liest höchstens drei Seiten, die Grenze ist gewollt", async () => {
+  it("brauchte die erste Seite einen Browser, kommen auch die nächsten von dort (Plan 0103, E1)", async () => {
+    const calls: Array<[url: string, render: string | undefined, hasBrowser: boolean]> = [];
+    const three = (isRendered: boolean) =>
+      run(
+        {},
+        {
+          fetchOne: async (task, browser, _keep, place) => {
+            calls.push([task.url, task.render, browser !== undefined]);
+            const n = place?.number ?? 1;
+            return {
+              url: task.url,
+              art: "html",
+              ok: true,
+              ms: 1,
+              text: `Kurs ${n}, ${10 + n}.01.2027, ${8 + n}:00 Uhr`,
+              ...(task.url.startsWith(A) && n < 3 ? { list: { next: `${A}?page=${n + 1}` } } : {}),
+              ...(isRendered ? { isRendered } : {}),
+            };
+          },
+        },
+      );
+    const { unit } = await three(true);
+    expect(unit?.ended).toEqual({ pages: 3, end: "ende" });
+    const following = () => calls.splice(0).filter(([url]) => url.includes("?page="));
+    expect(following()).toEqual([
+      [`${A}?page=2`, "browser", true],
+      [`${A}?page=3`, "browser", true],
+    ]);
+    await three(false);
+    expect(following()).toEqual([
+      [`${A}?page=2`, undefined, false],
+      [`${A}?page=3`, undefined, false],
+    ]);
+  });
+
+  it("`pagesPerList` hält das Blättern an, ohne dass die Einheit als gestört gilt (Rückweg, ADR 0050)", async () => {
     const { unit, asked } = await run(pages, { pagesPerList: 2 });
     expect([unit?.ended, asked.includes(`${A}?page=3`)]).toEqual([{ pages: 2, end: "ende" }, false]);
   });
@@ -509,5 +568,47 @@ describe("Folgeseiten einer Liste (Plan 0073, E2)", () => {
     const { unit } = await run({ ...pages, [`${A}?page=2`]: () => html("<p>Lädt</p>") });
     expect([unit?.status, unit?.ended?.pages, unit?.ended?.end]).toEqual(["ok", 1, "gestoert"]);
     expect(unit?.ended?.reason).toContain("Seite 2 der Liste: Seite ohne Text");
+  });
+
+  it("ein Host mit großem Abstand hält niemanden auf: Die Listen der übrigen werden ganz gelesen (Plan 0102, E4)", async () => {
+    const m = manualClock();
+    resetHttp(m.clock);
+    setHttpDeadline(httpTimeIn(100_000));
+    const slowPages = ["1", "2", "3"].map((n) => `https://langsam.example/${n}`);
+    const slow: Anbieter = {
+      ...owner,
+      id: "langsam",
+      // die Liste liegt auf einem schnellen Host, gehört aber zum selben Anbieter
+      programme: [...slowPages, "https://schnell.example/x"].map((url) => ({
+        url,
+        kind: "html" as const,
+        use: "termine" as const,
+      })),
+    };
+    const askedAt: Record<string, number> = {};
+    vi.stubGlobal("fetch", async (url: unknown) => {
+      const u = String(url);
+      if (u === "https://langsam.example/robots.txt")
+        return new Response("User-agent: *\nCrawl-delay: 60\nDisallow: /1", {
+          headers: { "content-type": "text/plain" },
+        });
+      if (u.endsWith("/robots.txt")) return new Response("", { status: 404 });
+      askedAt[u] = m.now();
+      return (pages as Record<string, () => Response>)[u]?.() ?? html(PROSE + kurs("Baden"));
+    });
+    const catalog = [slow, list];
+    const r = await drive(m, fetchInputs(planFetch(catalog, { today: "2027-01-04" }), catalog, "2027-01-04"));
+    // Den Abstand nennt erst die zweite Seite, die erste ist gesperrt. Zwei zu 60 s passen nicht in 100 s
+    expect(r.inputs[slow.id]?.units.map((u) => [u.status, u.klasse])).toEqual([
+      ["fehler", "gesperrt"],
+      ["ok", undefined],
+      ["fehler", "voruebergehend"],
+      ["ok", undefined],
+      ["leer", undefined],
+    ]);
+    expect(r.inputs[list.id]?.units[0]?.ended).toEqual({ pages: 3, end: "ende" });
+    // ohne eigene Gruppe hätte die Liste auf den langsamen Host gewartet
+    expect(askedAt["https://langsam.example/2"]).toBe(60_000);
+    expect(askedAt[`${A}?page=3`]).toBeLessThan(60_000);
   });
 });

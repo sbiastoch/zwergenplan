@@ -6,7 +6,7 @@
    "inputHash": "c0866510d0fc71d61b94d7e8168599852ce2e7eb928d2b29151b401dc12e17e2",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-27T08:47:53+01:00",
    "emptySince": "2026-12-22T08:58:50+01:00",
    "read": {
@@ -28,6 +28,7 @@
      "venueId": "hebanne-schulz",
      "title": "Bindung durch Berührung – Babymassage für Babys von 6 Wochen bis 5 Monaten",
      "summary": "Eltern lernen, mit sanften Berührungen Wohlbefinden und Entwicklung ihres Babys zu fördern und seine Signale besser zu lesen. Höchstens 6 Eltern-Kind-Paare, sechs Montagvormittage ab 11.01.2027. Die Zeit laut Terminübersicht ist 11:15–12:30 Uhr.",
+     "category": "babykurse",
      "topics": [
       "babymassage"
      ],
@@ -37,7 +38,6 @@
      "price": "105,00 €",
      "url": "https://www.hebanne-schulz.de/bindung-durch-beruehrung/",
      "sourceUrl": "https://www.hebanne-schulz.de/bindung-durch-beruehrung/",
-     "category": "babykurse",
      "age": {
       "minMonths": 1,
       "maxMonths": 5
@@ -80,7 +80,7 @@
    "inputHash": "2568e570c21d28b2dfc5bf3a1cbf1bd4e5fe0e2146bc762deae6ada771226c19",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-27T08:47:53+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -100,6 +100,7 @@
      "venueId": "hebanne-schulz",
      "title": "Rückbildungsgymnastik mit Baby, Start 18.11.2026 (Mi 11:15)",
      "summary": "Übungen für Beckenboden, Bauch, Rücken und Beine; Babys dürfen im Raum mitgebracht werden. Kurs in der FamilienBox, Hinterhaus. Kostenerstattung der Krankenkasse möglich, wenn der Kurs bis 9 Monate nach der Geburt endet.",
+     "category": "bewegung",
      "topics": [
       "rueckbildung",
       "bewegung"
@@ -109,7 +110,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.hebanne-schulz.de/rueckbildung/",
      "sourceUrl": "https://www.hebanne-schulz.de/rueckbildung/",
-     "category": "bewegung",
      "availability": {
       "status": "ausgebucht",
       "note": "Teilnehmer 10/10, Kurs ausgebucht"
@@ -130,6 +130,7 @@
      "venueId": "hebanne-schulz",
      "title": "Rückbildungsgymnastik mit Baby, Start 16.12.2026 (Mi 09:30)",
      "summary": "Übungen für Beckenboden, Bauch, Rücken und Beine; Babys dürfen im Raum mitgebracht werden. Kurs in der FamilienBox, Hinterhaus. Kostenerstattung der Krankenkasse möglich, wenn der Kurs bis 9 Monate nach der Geburt endet.",
+     "category": "bewegung",
      "topics": [
       "rueckbildung",
       "bewegung"
@@ -139,7 +140,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.hebanne-schulz.de/rueckbildung/",
      "sourceUrl": "https://www.hebanne-schulz.de/rueckbildung/",
-     "category": "bewegung",
      "availability": {
       "status": "ausgebucht",
       "note": "Teilnehmer 11/10, Kurs ausgebucht"
@@ -160,6 +160,7 @@
      "venueId": "hebanne-schulz",
      "title": "Rückbildungsgymnastik mit Baby, Start 27.01.2027 (Mi 11:15)",
      "summary": "Übungen für Beckenboden, Bauch, Rücken und Beine; Babys dürfen im Raum mitgebracht werden. Kurs in der FamilienBox, Hinterhaus. Kostenerstattung der Krankenkasse möglich, wenn der Kurs bis 9 Monate nach der Geburt endet.",
+     "category": "bewegung",
      "topics": [
       "rueckbildung",
       "bewegung"
@@ -169,7 +170,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.hebanne-schulz.de/rueckbildung/",
      "sourceUrl": "https://www.hebanne-schulz.de/rueckbildung/",
-     "category": "bewegung",
      "availability": {
       "status": "ausgebucht",
       "note": "Teilnehmer 10/10, Kurs ausgebucht"
@@ -190,6 +190,7 @@
      "venueId": "hebanne-schulz",
      "title": "Rückbildungsgymnastik mit Baby, Start 24.02.2027 (Mi 09:30)",
      "summary": "Übungen für Beckenboden, Bauch, Rücken und Beine; Babys dürfen im Raum mitgebracht werden. Kurs in der FamilienBox, Hinterhaus. Kostenerstattung der Krankenkasse möglich, wenn der Kurs bis 9 Monate nach der Geburt endet.",
+     "category": "bewegung",
      "topics": [
       "rueckbildung",
       "bewegung"
@@ -199,7 +200,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.hebanne-schulz.de/rueckbildung/",
      "sourceUrl": "https://www.hebanne-schulz.de/rueckbildung/",
-     "category": "bewegung",
      "availability": {
       "status": "ausgebucht",
       "note": "Teilnehmer 10/10, Kurs ausgebucht"
@@ -220,6 +220,7 @@
      "venueId": "hebanne-schulz",
      "title": "Rückbildungsgymnastik mit Baby, Start 24.03.2027 (Mi 11:15)",
      "summary": "Übungen für Beckenboden, Bauch, Rücken und Beine; Babys dürfen im Raum mitgebracht werden. Kurs in der FamilienBox, Hinterhaus. Kostenerstattung der Krankenkasse möglich, wenn der Kurs bis 9 Monate nach der Geburt endet.",
+     "category": "bewegung",
      "topics": [
       "rueckbildung",
       "bewegung"
@@ -229,7 +230,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.hebanne-schulz.de/rueckbildung/",
      "sourceUrl": "https://www.hebanne-schulz.de/rueckbildung/",
-     "category": "bewegung",
      "availability": {
       "status": "frei",
       "note": "Teilnehmer 2/10, 8 Plätze frei; Anmeldung über „Hier Anmelden“"
@@ -249,7 +249,7 @@
    "inputHash": "24cb776ceb0b25ebc5c1f9be23434ce82c5c6932a9b3d94d934ded10349f769c",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",

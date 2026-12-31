@@ -8,6 +8,7 @@
      "venueId": "die-familienweggefaehrtin-christin-losse",
      "title": "Babymassage meets Babyyoga (ab 07.01.2027)",
      "summary": "Liebevolle Babymassage mit sanften Yogabewegungen, Reimen und Liedern für Babys. Dazu Austausch unter Eltern und fachlicher Input zu Stillen, Babyschlaf und Beikost in kleiner Gruppe.",
+     "category": "babykurse",
      "topics": [
       "babymassage",
       "yoga-mit-baby"
@@ -18,7 +19,6 @@
      "price": "65 € (inkl. Massageöl & Handout)",
      "url": "https://www.kikudoo.com/die-familienweggefahrtin/courses/QYzrXW",
      "sourceUrl": "https://www.kikudoo.com/die-familienweggefahrtin/courses/QYzrXW",
-     "category": "babykurse",
      "age": {
       "minMonths": 2,
       "maxMonths": 5
@@ -54,6 +54,7 @@
      "venueId": "die-familienweggefaehrtin-christin-losse",
      "title": "Babymassage meets Babyyoga (ab 04.02.2027)",
      "summary": "Liebevolle Babymassage mit sanften Yogabewegungen, Reimen und Liedern für Babys. Dazu Austausch unter Eltern und fachlicher Input zu Stillen, Babyschlaf und Beikost in kleiner Gruppe.",
+     "category": "babykurse",
      "topics": [
       "babymassage",
       "yoga-mit-baby"
@@ -64,7 +65,6 @@
      "price": "65 € (inkl. Massageöl & Handout)",
      "url": "https://www.kikudoo.com/die-familienweggefahrtin/courses/QYzrXW",
      "sourceUrl": "https://www.kikudoo.com/die-familienweggefahrtin/courses/QYzrXW",
-     "category": "babykurse",
      "age": {
       "minMonths": 2,
       "maxMonths": 5
@@ -99,7 +99,7 @@
    "inputHash": "88f1c32f1c9d46b1bf7538a9a4ea87ab510df73703031be43b68364d16a47503",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T10:21:04+01:00",
+   "checkedAt": "2026-12-31T11:10:58+01:00",
    "changedAt": "2026-12-29T21:25:58+01:00",
    "read": {
     "whole": "2026-12-29T21:25:58+01:00",

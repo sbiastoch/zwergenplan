@@ -120,7 +120,7 @@ export function normalizeEvtermine(
       sourceId: v.ID,
       title,
       ...opt("subtitle", plainText(v.SUBTITLE)),
-      description: description.slice(0, 600),
+      description,
       ...opt("organizer", v._user_REALNAME?.trim()),
       ...opt("organizerId", v._user_ID),
       ...opt("organizerUrl", v._user_URL),

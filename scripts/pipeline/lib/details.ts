@@ -7,7 +7,14 @@
  */
 import { createHash } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
-import { type FetchedProvider, type FetchedUnit, type PageOutcome, pageSection } from "./fetch.ts";
+import {
+  type FetchedProvider,
+  type FetchedUnit,
+  hasTimedOut,
+  MAX_INPUT_CHARS,
+  type PageOutcome,
+  pageSection,
+} from "./fetch.ts";
 import { extractPage } from "./html-extract.ts";
 import { isAddressList, NOTHING } from "./lines.ts";
 import { linesOf } from "./passages.ts";
@@ -18,17 +25,24 @@ import { namesClock, namesDay } from "./text-dates.ts";
 import { samePage } from "./url.ts";
 
 /**
- * So lange wartet der Lauf auf Detailseiten, von denen hintereinander keine kommt: Dann hängt der Anbieter, und die
- * übrigen holt er heute nicht. Schnelle Absagen (leer, gesperrt, HTTP 500) zählen kaum, sonst blieben hinter ein paar
- * kaputten Seiten jede Nacht dieselben Kurse ungelesen
+ * Lassen zwei verschiedene Detailseiten hintereinander lange auf einen Fehler warten (`hasTimedOut`), hängt der Anbieter,
+ * und die übrigen holt der Lauf heute nicht. Eine allein kostet nur sich selbst. Schnelle Absagen (leer, gesperrt,
+ * HTTP 500) zählen nicht, sonst blieben hinter ein paar kaputten Seiten jede Nacht dieselben Kurse ungelesen
  */
-const MAX_WAIT_MS = 60_000;
+const HANGS_AFTER = 2;
 
 /**
  * So viel zählt eine Detailseite beim Aufteilen der Liste (`SplitRow.extra`): so viel wie ein Kurs der dichtesten
  * gemessenen Liste (`PART_MAX_CHARS`), denn sie bringt der Antwort einen ganzen Kurs, egal wie lang sie ist
  */
 const DETAIL_SIZE = 1_600;
+/**
+ * Eine sehr lange zählt mehr, damit alle eines Teils in eine Frage passen; die Hälfte des Fensters ist für sie. Vier Kurse
+ * passen immer daneben, sonst risse das Aufteilen den Eintrag auseinander. Reicht es trotzdem nicht, scheitert die Lesung
+ * sichtbar (`run-reading.ts`).
+ */
+const sizeOf = ({ section }: PlacedDetail, maxChars: number) =>
+  Math.max(DETAIL_SIZE, Math.min(maxChars - 4 * DETAIL_SIZE, (section.length * maxChars) / (MAX_INPUT_CHARS / 2)));
 
 /** Steht vor den Detailseiten, damit aus Liste und Detailseite ein Angebot wird */
 const INTRO = [
@@ -159,13 +173,16 @@ export function pageBeside(
 export function withDetailSize<T extends SplitRow & { n: number; isSummary?: true }>(
   rows: readonly T[],
   placed: readonly PlacedDetail[],
+  /** Schwelle, an der die Liste geteilt wird */
+  maxChars: number,
 ): T[] {
   const shown = shownIn(rows);
-  const share = (placed.filter(({ at }) => at.size === 0).length * DETAIL_SIZE) / Math.max(1, shown.length);
+  const homeless = placed.filter(({ at }) => at.size === 0).reduce((n, d) => n + sizeOf(d, maxChars), 0);
+  const share = homeless / Math.max(1, shown.length);
   const extra = new Map(shown.map((n) => [n, share]));
-  for (const { at } of placed) {
-    const first = shown.find((n) => at.has(n));
-    if (first !== undefined) extra.set(first, (extra.get(first) ?? 0) + DETAIL_SIZE);
+  for (const detail of placed) {
+    const first = shown.find((n) => detail.at.has(n));
+    if (first !== undefined) extra.set(first, (extra.get(first) ?? 0) + sizeOf(detail, maxChars));
   }
   return rows.map((r) => (extra.get(r.n) ? { ...r, extra: extra.get(r.n) } : r));
 }
@@ -192,11 +209,12 @@ export async function loadDetails(
   const gone: string[] = [];
   const problems: string[] = [];
   const notes: string[] = [];
-  let waitedMs = 0;
+  let timeouts = 0;
   for (const url of urls) {
     if (!mayContinue()) return undefined;
-    const page = waitedMs < MAX_WAIT_MS ? await fetchDetail(url) : notAsked(url);
-    waitedMs = page.ok ? 0 : waitedMs + page.ms;
+    const isHanging = timeouts >= HANGS_AFTER;
+    const page = isHanging ? notAsked(url) : await fetchDetail(url);
+    if (!isHanging) timeouts = !page.ok && hasTimedOut(page.reason) ? timeouts + 1 : 0;
     if (page.ok) {
       sections.push(pageSection(unit.pages.length + 1 + sections.length, page));
       pages.push({ url: page.url, text: page.text });
@@ -262,6 +280,10 @@ export function detailKeys(
     ...today.missing.map((url) => [url, (concerned(url).some(isRead) ? undefined : before?.keys[url]) ?? MISSING]),
   ]);
 }
+
+/** Adressen der Detailseiten, die der Nachtlauf wirklich las */
+export const readDetails = (keys: DetailKeys): string[] =>
+  Object.entries(keys).flatMap(([url, key]) => (key === MISSING || key === GONE ? [] : [url]));
 
 /**
  * Seiten eines Seitenverzeichnisses, die heute anders sind als bei der Lesung: geändert, dazugekommen, wieder da oder

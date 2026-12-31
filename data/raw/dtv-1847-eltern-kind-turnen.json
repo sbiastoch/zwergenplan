@@ -8,6 +8,7 @@
      "venueId": "dtv-1847-eltern-kind-turnen",
      "title": "Eltern-Kind-Turnen Dienstag 16:25–17:10 Uhr",
      "summary": "Bewegungsbaustellen und Spiele in der Sporthalle für Kleinkinder, die laufen können und noch nicht 4 Jahre alt sind. Ein Erwachsener macht mit. Derzeit alle Gruppen voll, nur Vormerkung auf der Warteliste.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -18,7 +19,6 @@
      "price": "135 € pro Jahr (1 Erwachsener, 1 Kind)",
      "url": "https://www.duesseldorfertv.de/eltern-kind-turnen",
      "sourceUrl": "https://www.duesseldorfertv.de/eltern-kind-turnen",
-     "category": "bewegung",
      "age": {
       "minMonths": 12,
       "maxMonths": 47
@@ -42,6 +42,7 @@
      "venueId": "dtv-1847-eltern-kind-turnen",
      "title": "Eltern-Kind-Turnen Dienstag 17:15–18:00 Uhr",
      "summary": "Bewegungsbaustellen und Spiele in der Sporthalle für Kleinkinder, die laufen können und noch nicht 4 Jahre alt sind. Ein Erwachsener macht mit. Derzeit alle Gruppen voll, nur Vormerkung auf der Warteliste.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -52,7 +53,6 @@
      "price": "135 € pro Jahr (1 Erwachsener, 1 Kind)",
      "url": "https://www.duesseldorfertv.de/eltern-kind-turnen",
      "sourceUrl": "https://www.duesseldorfertv.de/eltern-kind-turnen",
-     "category": "bewegung",
      "age": {
       "minMonths": 12,
       "maxMonths": 47
@@ -76,6 +76,7 @@
      "venueId": "dtv-1847-eltern-kind-turnen",
      "title": "Eltern-Kind-Turnen Donnerstag 16:25–17:10 Uhr",
      "summary": "Bewegungsbaustellen und Spiele in der Sporthalle für Kleinkinder, die laufen können und noch nicht 4 Jahre alt sind. Ein Erwachsener macht mit. Derzeit alle Gruppen voll, nur Vormerkung auf der Warteliste.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -86,7 +87,6 @@
      "price": "135 € pro Jahr (1 Erwachsener, 1 Kind)",
      "url": "https://www.duesseldorfertv.de/eltern-kind-turnen",
      "sourceUrl": "https://www.duesseldorfertv.de/eltern-kind-turnen",
-     "category": "bewegung",
      "age": {
       "minMonths": 12,
       "maxMonths": 47
@@ -110,6 +110,7 @@
      "venueId": "dtv-1847-eltern-kind-turnen",
      "title": "Eltern-Kind-Turnen Donnerstag 17:15–18:00 Uhr",
      "summary": "Bewegungsbaustellen und Spiele in der Sporthalle für Kleinkinder, die laufen können und noch nicht 4 Jahre alt sind. Ein Erwachsener macht mit. Derzeit alle Gruppen voll, nur Vormerkung auf der Warteliste.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -120,7 +121,6 @@
      "price": "135 € pro Jahr (1 Erwachsener, 1 Kind)",
      "url": "https://www.duesseldorfertv.de/eltern-kind-turnen",
      "sourceUrl": "https://www.duesseldorfertv.de/eltern-kind-turnen",
-     "category": "bewegung",
      "age": {
       "minMonths": 12,
       "maxMonths": 47
@@ -143,7 +143,7 @@
    "inputHash": "0a5baf977122ad8bf6e29d782357992923e946833ee0527d5d346f3d3d018f65",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:47:04+01:00",
+   "checkedAt": "2026-12-31T10:56:19+01:00",
    "changedAt": "2026-12-28T23:04:11+01:00",
    "read": {
     "whole": "2026-12-29T03:29:32+01:00",

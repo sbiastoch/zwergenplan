@@ -8,6 +8,7 @@
      "venueId": "famalie-fuerth-familienzentrum",
      "title": "Offener Eltern-Kind-Treff (mittwochs)",
      "summary": "Offener Treff für Eltern mit Kleinkindern: Die Kinder spielen zusammen, Eltern kommen bei Kaffee ins Gespräch. Einfach vorbeikommen, keine Anmeldung nötig.",
+     "category": "treffs-cafes",
      "topics": [
       "elterntreff",
       "eltern-kind-gruppe"
@@ -17,7 +18,6 @@
      "cost": "kostenlos",
      "url": "https://www.bindungsorientierte-familienbegleitung.de/eltern-kind-treff",
      "sourceUrl": "https://www.bindungsorientierte-familienbegleitung.de/eltern-kind-treff",
-     "category": "treffs-cafes",
      "availability": {
       "status": "ohne-anmeldung"
      },
@@ -35,7 +35,7 @@
    "inputHash": "a6bd8749388afc01de7e081278ef813569a33f4c62f55eaff0402a24902abe96",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -53,7 +53,7 @@
    "inputHash": "1fb0f05b943eed0fffabcf88e62d18d08f25574ab7b562ccbcdf4b5fc75bd69e",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -74,6 +74,7 @@
      "venueId": "famalie-fuerth-familienzentrum",
      "title": "Krabbelgruppe „Grüne Zukunft“ (dienstags 9:30–11:30)",
      "summary": "Offene Krabbelgruppe für Eltern mit Kindern, die ab Herbst 2024 geboren sind, mit Austausch bei Kaffee oder Tee und Schwerpunkt auf nachhaltigem Familienleben. Einstieg jederzeit ohne Anmeldung; 5 € pro Termin oder Elferkarte für 50 €.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "krabbelgruppe",
       "elterntreff"
@@ -84,7 +85,6 @@
      "price": "5 € pro Termin; Elferkarte 50 € (10 Termine bezahlen, 11 besuchen)",
      "url": "https://www.bindungsorientierte-familienbegleitung.de/krabbelgruppe-gruene-zukunft",
      "sourceUrl": "https://www.bindungsorientierte-familienbegleitung.de/krabbelgruppe-gruene-zukunft",
-     "category": "krabbel-spielgruppen",
      "availability": {
       "status": "ohne-anmeldung",
       "note": "Keine Anmeldung nötig."
@@ -103,7 +103,7 @@
    "inputHash": "c6762999878b45b74da428201cce4b4352d8329a7e5711ac9f1db0a3a0ccff6b",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -120,7 +120,7 @@
    "inputHash": "034ef2e31e9019b22f91ce26f17509d273334add85d6a66a2e0d560e0d9b03c2",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "emptySince": "2026-12-22T08:58:50+01:00",
    "read": {

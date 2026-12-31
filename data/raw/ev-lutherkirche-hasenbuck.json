@@ -3,15 +3,16 @@
  "units": {
   "seite:https://www.evangelische-termine.de/ical?vid=571": {
    "events": [],
-   "inputHash": "736ff9e5845cd84e272008125df28ab4a7b932440b6acad9ee48fa27877f42b4",
+   "inputHash": "190c1cefa16e0c5c143c4c4f4c33fc913ce15941a18bc0bba0ca0cca440bd1ec",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-23T08:51:15+01:00",
    "emptySince": "2026-12-23T08:51:15+01:00",
    "read": {
-    "whole": "2026-12-28T09:08:48+01:00",
-    "excerpt": "ad4724a13384391e",
+    "whole": "2026-12-31T09:33:27+01:00",
+    "until": "2027-12-31",
+    "excerpt": "94c59a7a0068a181",
     "lines": "FGcK-Gc6o24bHnxTEdZU1W7PdcvrTtnCmsZADmOtiL3ZJhwCH53TYak-xwLg1_oYNbO9mCCNBsPrjOqKWLcO9b_0PXY6OMan14JB2BGEUKeGZj9ceZYBBacC_i_rV5-Jof_R-DP0dhEHap_9H0iU-9DQGeC37S5-r4bZuT5fEJP2PpjfdOkbtMT0Xw_246ALCcfVI2JnTT25NEqAHBlQKkkOczbWfnUGyEb-2LeHwy6tl_ia5p0Cyqm3ARYXmc2-C7ZRzN-6yXD3WJM_BU3cdqhYkF2xnwdFLK8QYHeN_2rc0iN1NtxYdyO6Ho-Ap5R0d5sPrCrOU7ykQVUxJEh_Tcu2hxDFfKmNWjZFA4mu2fkrHhmIDN3l99oCVTdfG1sIlAwFVN-qOwrdNzE_nRzWiocHTxKNRrXNDYUD5kKSlO0EtMzfGqRimD8nLLI3qzEDdiv-VuV8uLhwaUUlVkHCNFuzVrEXgK2VFtPR-UEZD4E-5BWzpz",
     "at": [],
     "other": {
@@ -19,24 +20,80 @@
      "kein-kinderangebot": "3-14,17-83"
     }
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
+  },
+  "seite:https://www.lutherkirche-nuernberg.de/gruppen-und-kreise/kinder-und-jugendliche": {
+   "events": [
+    {
+     "providerId": "ev-lutherkirche-hasenbuck",
+     "venueId": "ev-lutherkirche-hasenbuck",
+     "title": "Krabbelgruppe (0–3 Jahre), dienstags 10–12 Uhr",
+     "summary": "Wöchentlicher Treff für Krabbelkinder mit ihren Eltern im Krabbelgruppenraum im Keller des Pfarramts; Zugang über die äußere Kellertreppe.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "krabbelgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.lutherkirche-nuernberg.de/gruppen-und-kreise/kinder-und-jugendliche",
+     "sourceUrl": "https://www.lutherkirche-nuernberg.de/gruppen-und-kreise/kinder-und-jugendliche",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "10:00",
+      "end": "12:00",
+      "from": "2027-01-05"
+     }
+    }
+   ],
+   "inputHash": "24a94751cd520536e68cfbfd8506341410280ed42a102a8732ed6311fdd1b933",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
+   "changedAt": "2026-12-31T09:33:27+01:00",
+   "read": {
+    "whole": "2026-12-31T09:33:27+01:00",
+    "until": "2027-12-31",
+    "excerpt": "504ab68e390efad8",
+    "lines": "03ZknEwB7KFThZ9Iitk4NyrGW04Ceo4E0kxS5x6bHiOESsEiOESsEihkVUsJ7mgxxk4XfG2gx8f8AKKdhxhN0AWASD-RocPoimNfUYm4gJN-bE2hcQpe1EPrjerFTyJeBWaqnJ3FfNyb_nqZciZErau8aCZFvwixfoKTbN5Y",
+    "at": [
+     "10-12"
+    ],
+    "other": {
+     "ab-3": "14-25",
+     "kein-kinderangebot": "26-28"
+    }
+   },
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   },
   "kandidaten": {
    "events": [],
-   "inputHash": "5f22b968cd281adc9c537951b6c3074ea99dd021cc82fb7725721be9d2b9f8de",
+   "inputHash": "aca5dc782d4f1a044e247609a06b131c403e119825aea50c30974b8e12e098e3",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "emptySince": "2026-12-23T08:51:15+01:00",
    "sources": [],
    "read": {
-    "whole": "2026-12-28T09:08:48+01:00",
-    "excerpt": "ad4724a13384391e",
+    "whole": "2026-12-31T09:33:27+01:00",
+    "until": "2027-12-31",
+    "excerpt": "94c59a7a0068a181",
     "lines": "------",
     "at": []
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   }
  }
 }

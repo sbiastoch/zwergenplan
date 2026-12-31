@@ -8,6 +8,7 @@
      "venueId": "dsc-oldenburg-e-v",
      "title": "Eltern/Kind-Turnen ab 1 Jahr (Montag)",
      "summary": "Spielerisches Turnen für Eltern mit Kleinkind in der Sporthalle, mit Geräten, Bällen und Kleingeräten. Einfach vorbeikommen, Sportzeug mitbringen.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -17,7 +18,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.dsc-ol.de/sportarten-breitensport/kindersport",
      "sourceUrl": "https://www.dsc-ol.de/sportarten-breitensport/kindersport",
-     "category": "bewegung",
      "age": {
       "minMonths": 12,
       "maxMonths": 48
@@ -41,6 +41,7 @@
      "venueId": "dsc-oldenburg-e-v-2",
      "title": "Eltern/Kind-Sport ab 1 bis 3 Jahre (Mittwoch)",
      "summary": "Eltern und Kleinkinder entdecken gemeinsam die Sporthalle mit all ihren Möglichkeiten. Einfach vorbeikommen, Sportzeug mitbringen.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -50,7 +51,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.dsc-ol.de/sportarten-breitensport/kindersport",
      "sourceUrl": "https://www.dsc-ol.de/sportarten-breitensport/kindersport",
-     "category": "bewegung",
      "age": {
       "minMonths": 12,
       "maxMonths": 36
@@ -73,7 +73,7 @@
    "inputHash": "74b76f41d7c5faf570f7dbc56b96b267fc59eaa3933c285f833696a5743076b6",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T10:21:04+01:00",
+   "checkedAt": "2026-12-31T11:10:58+01:00",
    "changedAt": "2026-12-29T22:23:22+01:00",
    "read": {
     "whole": "2026-12-29T22:23:22+01:00",

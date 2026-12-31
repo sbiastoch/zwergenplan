@@ -8,6 +8,7 @@
      "venueId": "hebamme-nina-kruegel",
      "title": "Babymassage + Rückbildung – Start 12.01.2027 (Di)",
      "summary": "Kurs für Mütter mit Babys von etwa 6 Wochen bis 4 Monaten: Babymassage, Babylieder und Beckenbodenübungen in einer kleinen Gruppe mit höchstens 10 Teilnehmerinnen.",
+     "category": "babykurse",
      "topics": [
       "babymassage",
       "rueckbildung"
@@ -18,7 +19,6 @@
      "price": "192 € (8 Termine), mögliche Erstattung 114 €",
      "url": "https://www.hebamme-nina-kruegel.de/kurse/kurse-nach-der-geburt.php",
      "sourceUrl": "https://www.hebamme-nina-kruegel.de/kurse/kurse-nach-der-geburt.php",
-     "category": "babykurse",
      "age": {
       "minMonths": 1,
       "maxMonths": 4
@@ -43,6 +43,7 @@
      "venueId": "hebamme-nina-kruegel",
      "title": "Babymassage + Rückbildung – Start 17.02.2027 (Mi)",
      "summary": "Kurs für Mütter mit Babys von etwa 6 Wochen bis 4 Monaten: Babymassage, Babylieder und Beckenbodenübungen in einer kleinen Gruppe mit höchstens 10 Teilnehmerinnen.",
+     "category": "babykurse",
      "topics": [
       "babymassage",
       "rueckbildung"
@@ -53,7 +54,6 @@
      "price": "192 € (8 Termine), mögliche Erstattung 114 €",
      "url": "https://www.hebamme-nina-kruegel.de/kurse/kurse-nach-der-geburt.php",
      "sourceUrl": "https://www.hebamme-nina-kruegel.de/kurse/kurse-nach-der-geburt.php",
-     "category": "babykurse",
      "age": {
       "minMonths": 1,
       "maxMonths": 4
@@ -78,6 +78,7 @@
      "venueId": "hebamme-nina-kruegel",
      "title": "Babymassage + Rückbildung – Start 13.04.2027 (Di)",
      "summary": "Kurs für Mütter mit Babys von etwa 6 Wochen bis 4 Monaten: Babymassage, Babylieder und Beckenbodenübungen in einer kleinen Gruppe mit höchstens 10 Teilnehmerinnen.",
+     "category": "babykurse",
      "topics": [
       "babymassage",
       "rueckbildung"
@@ -88,7 +89,6 @@
      "price": "192 € (8 Termine), mögliche Erstattung 114 €",
      "url": "https://www.hebamme-nina-kruegel.de/kurse/kurse-nach-der-geburt.php",
      "sourceUrl": "https://www.hebamme-nina-kruegel.de/kurse/kurse-nach-der-geburt.php",
-     "category": "babykurse",
      "age": {
       "minMonths": 1,
       "maxMonths": 4
@@ -113,6 +113,7 @@
      "venueId": "hebamme-nina-kruegel",
      "title": "Babymassage + Rückbildung – Start 24.06.2027 (Do)",
      "summary": "Kurs für Mütter mit Babys von etwa 6 Wochen bis 4 Monaten: Babymassage, Babylieder und Beckenbodenübungen in einer kleinen Gruppe mit höchstens 10 Teilnehmerinnen.",
+     "category": "babykurse",
      "topics": [
       "babymassage",
       "rueckbildung"
@@ -123,7 +124,6 @@
      "price": "192 € (8 Termine), mögliche Erstattung 114 €",
      "url": "https://www.hebamme-nina-kruegel.de/kurse/kurse-nach-der-geburt.php",
      "sourceUrl": "https://www.hebamme-nina-kruegel.de/kurse/kurse-nach-der-geburt.php",
-     "category": "babykurse",
      "age": {
       "minMonths": 1,
       "maxMonths": 4
@@ -148,6 +148,7 @@
      "venueId": "hebamme-nina-kruegel",
      "title": "Babymassage + Rückbildung – Start 26.08.2027 (Do)",
      "summary": "Kurs für Mütter mit Babys von etwa 6 Wochen bis 4 Monaten: Babymassage, Babylieder und Beckenbodenübungen in einer kleinen Gruppe mit höchstens 10 Teilnehmerinnen.",
+     "category": "babykurse",
      "topics": [
       "babymassage",
       "rueckbildung"
@@ -158,7 +159,6 @@
      "price": "192 € (8 Termine), mögliche Erstattung 114 €",
      "url": "https://www.hebamme-nina-kruegel.de/kurse/kurse-nach-der-geburt.php",
      "sourceUrl": "https://www.hebamme-nina-kruegel.de/kurse/kurse-nach-der-geburt.php",
-     "category": "babykurse",
      "age": {
       "minMonths": 1,
       "maxMonths": 4
@@ -183,6 +183,7 @@
      "venueId": "hebamme-nina-kruegel",
      "title": "Babymassage + Rückbildung – Start 04.11.2027 (Do)",
      "summary": "Kurs für Mütter mit Babys von etwa 6 Wochen bis 4 Monaten: Babymassage, Babylieder und Beckenbodenübungen in einer kleinen Gruppe mit höchstens 10 Teilnehmerinnen.",
+     "category": "babykurse",
      "topics": [
       "babymassage",
       "rueckbildung"
@@ -193,7 +194,6 @@
      "price": "192 € (8 Termine), mögliche Erstattung 114 €",
      "url": "https://www.hebamme-nina-kruegel.de/kurse/kurse-nach-der-geburt.php",
      "sourceUrl": "https://www.hebamme-nina-kruegel.de/kurse/kurse-nach-der-geburt.php",
-     "category": "babykurse",
      "age": {
       "minMonths": 1,
       "maxMonths": 4
@@ -217,7 +217,7 @@
    "inputHash": "6fd0fcc3f768009c7303087ca9de471a521a009e4ee0fcb7bd4d593682a451c7",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:47:04+01:00",
+   "checkedAt": "2026-12-31T10:56:19+01:00",
    "changedAt": "2026-12-28T23:04:11+01:00",
    "read": {
     "whole": "2026-12-28T23:04:11+01:00",

@@ -8,6 +8,7 @@
      "venueId": "yogakitchen-duesseldorf",
      "title": "Babymassagekurs (dienstags 9:30–10:15)",
      "summary": "Eltern lernen Massagegriffe für ihr Baby und üben sie im Kurs gemeinsam. Feste Kursserie mit Voranmeldung über das Anmeldeformular der Seite.",
+     "category": "babykurse",
      "topics": [
       "babymassage"
      ],
@@ -16,7 +17,6 @@
      "cost": "kostenpflichtig",
      "url": "http://www.yogakitchen-duesseldorf.de/praeventionskurs-anmeldung.php",
      "sourceUrl": "http://www.yogakitchen-duesseldorf.de/praeventionskurs-anmeldung.php",
-     "category": "babykurse",
      "availability": {
       "status": "frei",
       "note": "Anmeldung über das Online-Formular; Warteliste nur bei ausgebuchten Kursen"
@@ -37,6 +37,7 @@
      "venueId": "yogakitchen-duesseldorf",
      "title": "Babygymnastikkurs ab 6 Monaten (montags 12:45–14:00)",
      "summary": "Bewegungsübungen für Babys ab etwa sechs Monaten, die Eltern gemeinsam mit dem Kind machen. Feste Kursserie mit Voranmeldung über das Anmeldeformular der Seite.",
+     "category": "bewegung",
      "topics": [
       "bewegung",
       "eltern-kind-turnen"
@@ -46,7 +47,6 @@
      "cost": "kostenpflichtig",
      "url": "http://www.yogakitchen-duesseldorf.de/praeventionskurs-anmeldung.php",
      "sourceUrl": "http://www.yogakitchen-duesseldorf.de/praeventionskurs-anmeldung.php",
-     "category": "bewegung",
      "age": {
       "minMonths": 6,
       "maxMonths": 36
@@ -67,25 +67,26 @@
      }
     }
    ],
-   "inputHash": "f3520bd2470c2e017134c6dafede48540e5381f8ea375f75d3cca144b78436da",
+   "inputHash": "6cf7b878486d5d7db06f4843331becf12ef54d626678a026c7b6b6c3f436bb6d",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:47:04+01:00",
+   "checkedAt": "2026-12-31T10:56:19+01:00",
    "changedAt": "2026-12-28T23:04:11+01:00",
    "read": {
     "whole": "2026-12-28T23:04:11+01:00",
+    "until": "2027-12-31",
     "excerpt": "c887216cfdda2752",
-    "lines": "3gS5tjwB7KFTsVV-iK_JDkU6sFfrjbFDvaetC6i9oOpio_9fw-_YIzJ1tN3EXWE9MDUh1ar59I31XcvVG75feBmOerL27Ilb9I31XcPzytZ9eBmOerL27IlbSNUl5Otd8TJweBmOerL27IlbSNUl5OuUWVJ3eBmOerL27Ilb3D4_sANONgFdeBmOerM3UJEV3D4_sANJtA69eBmOerM3UJEVKeKKJ1NJaxLreBmOerCePR2AKeKKJ1eXXanteBmOerCePR2AFb-bxp2GsoXgeBmOer_kp1eL9blwVZTOceO-W99oee--MQdGNJeffPuN8ljuNexhlZgR7fZTU5tPn1R8ijCIXKHeWDNJeffPuN8lju2IDjAl1MbOk58GpoTF1nEq_cI5Qce-CYIG5vKc8xtpMD0k9UCYIG5vKc8xtpuVjSytO2OmwG09yaEj77sUxVKc8xtpMD0k9UO2OmwG09yaEj77sUxVKc8xtpuVjSyt4pzEz9dwzHAexYa_u4m8H2sQJ_7AXmQOm4swO2OmwGCV9i-U77sUxVWIArG5p5c3Psl5DXp0NhAiKwxYa_u4WIArG5PcrTi4xYa_u4WIArG5OeUV8UHmLl06WIArG5EVuR63hkU3O8WIArG5PcrTi4hkU3O8WIArG5OeUV8UVqxLLECYIG5vWIArG5DqLpAkrXjQbXWIArG5v7jL8kNZnxENWIArG5r17dNMNZnxENWIArG5w9ycmXB88hAUxYa_u4WIArG56WfUSwxYa_u4WIArG5hkU9TLl523MzIlp07wprGbFdzQi_QVM561uUQPyKjNMUKRAkkCTBl9CUT69bLrEzVMy3tFjOsS0mqxPxlnY0PxlnY0OnhpU4t0lesuC5RCLeWYUDnxWYUDnxMja5b7_EIKus_EIKus_kp1eLM3UJEVLOHSOrsJD9JIlEoniJfQf2DKRqIY7449nZN4zIMkJ-zIMkJ-pVu84FUQ_jcyV0eP-t6Y2zQtmbHTDImbHTDI8Kw_kO2PbApq2PbApq5NSx4RlEoniJ8gRAIh8gRAIhlEoniJppOkNbppOkNb_kp1eLM3UJEVlEoniJtNB2jytNB2jygTmkLJJcuZhFJcuZhFfdzRLzIh_abS0t-iIyhc0dGhdmEcSIt9KtydZSKICZa7YYDgNzKms5nYZoeSV5clyrE-xyJsE-xyJsewNsDDiPztY7-hBB1XV5clyrwgrke6wgrke6LY7Iarid60TVZQhUSmV5clyrFTVL2cFTVL2cZQhUSm6TpcYGTKJ04vV5clyr5BaqbvM561uUMTmbDQ9hda779hda775NzsLLySnJftZltsBzHpbqp6Hpbqp6NJeffPboIiKBNJeffPMfRquMNJeffPxA58fL40Gms240Gms2I0IRmI0psdAT5-avUmOJBBpUOJBBpUNJeffPXtJ9qRNJeffPpqNJBRNJeffPYTUGXONJeffPY5usH1NJeffPqPMMv3NJeffPTYX1mJNJeffPBCCIq0NJeffP47Og6BNJeffPpmk6gkNJeffPn1ukrbNJeffPALGizUNJeffPToLNAsNJeffPADhd2DNJeffP7RGnmHNJeffPOwuKBWNJeffPZeKU8CqfWYs7qfWYs7NJeffP0VGeUp6b6cec6b6cecq26l25",
+    "lines": "3gS5tjwB7KFTsVV-iK_JDkU6sFfrjbFDvaetC6i9oOpio_9fw-_YIzJ1tN3EXWE9MDUh1ar5nO-o6uyKu9uteBmOer_kp1eLqFPxT7TOceO-W99oee--MQdGNJeffPuN8ljuNexhlZgR7fZTU5tPn1R8ijCIXKHeWDNJeffPuN8lju2IDjAl1MbOk58GpoTF1nEq_cI5Qce-CYIG5vKc8xtpMD0k9UCYIG5vKc8xtpuVjSytO2OmwG09yaEj77sUxVKc8xtpMD0k9UO2OmwG09yaEj77sUxVKc8xtpuVjSyt4pzEz9dwzHAexYa_u4m8H2sQJ_7AXmQOm4swO2OmwGCV9i-U77sUxVWIArG5p5c3Psl5DXp0NhAiKwxYa_u4WIArG5PcrTi4xYa_u4WIArG5OeUV8UHmLl06WIArG5EVuR63hkU3O8WIArG5PcrTi4hkU3O8WIArG5OeUV8UVqxLLECYIG5vWIArG5DqLpAkrXjQbXWIArG5v7jL8kNZnxENWIArG5r17dNMNZnxENWIArG5w9ycmXB88hAUxYa_u4WIArG56WfUSwxYa_u4WIArG5hkU9TLl523MzIlp07wprGbFdzQi_QVM561uUQPyKjNMUKRAkkCTBl9CUT69bLrEzVMy3tFjOsS0mqxPxlnY0PxlnY0OnhpU4t0lesuC5RCLeWYUDnxWYUDnxMja5b7_EIKus_EIKus_kp1eLM3UJEVLOHSOrsJD9JIlEoniJfQf2DKRqIY7449nZN4zIMkJ-zIMkJ-pVu84FUQ_jcyV0eP-t6Y2zQtmbHTDImbHTDI8Kw_kO2PbApq2PbApq5NSx4RlEoniJ8gRAIh8gRAIhlEoniJppOkNbppOkNb_kp1eLM3UJEVlEoniJtNB2jytNB2jygTmkLJJcuZhFJcuZhFfdzRLzIh_abS0t-iIyhc0dGhdmEcSIt9KtydZSKICZa7YYDgNzKms5nYZoeSV5clyrE-xyJsE-xyJsewNsDDiPztY7-hBB1XV5clyrwgrke6wgrke6LY7Iarid60TVZQhUSmV5clyrFTVL2cFTVL2cZQhUSm6TpcYGTKJ04vV5clyr5BaqbvM561uUMTmbDQ9hda779hda775NzsLLySnJftZltsBzHpbqp6Hpbqp6NJeffPboIiKBNJeffPMfRquMNJeffPxA58fL40Gms240Gms2I0IRmI0psdAT5-avUmOJBBpUOJBBpUNJeffPXtJ9qRNJeffPpqNJBRNJeffPYTUGXONJeffPY5usH1NJeffPqPMMv3NJeffPTYX1mJNJeffPBCCIq0NJeffP47Og6BNJeffPpmk6gkNJeffPn1ukrbNJeffPALGizUNJeffPToLNAsNJeffPADhd2DNJeffP7RGnmHNJeffPOwuKBWNJeffPZeKU8CqfWYs7qfWYs7NJeffP0VGeUp6b6cec6b6cecq26l25",
     "at": [
-     "83-87",
-     "83,88-93"
+     "51-55",
+     "51,56-61"
     ],
     "other": {
-     "ohne-kind": "12-49,66-82,94-130,153",
-     "kein-kinderangebot": "50-65,226,228,230,239-262,264,266,268,270"
+     "ohne-kind": "12-17,33-50,62-98,121-122,148",
+     "kein-kinderangebot": "18-32,194,196,198,207-230,232,234,236,238"
     }
    },
-   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   }
  }
 }

@@ -8,8 +8,7 @@ import { existsSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "yaml";
 import { catalogDiff } from "../lib/catalog-diff.ts";
-import { MAX_APPEND_PER_PROVIDER, MAX_APPEND_PER_RUN } from "../lib/pflege.ts";
-import { changedPaths, type Git, rebaseAndPush } from "./publish.ts";
+import { changedPaths, commitWith, type Git, rebaseAndPush } from "./publish.ts";
 
 const CATALOG_PATH = "data/providers.yaml";
 const STATE_PATHS = ["data/discover", "data/kosten.csv"] as const;
@@ -88,7 +87,7 @@ export function commitNewProvider(o: { git: Git; root: string; id: string; messa
     throw new GateError(`G1 rot: ${(e as Error).message.split("\n")[0]}`);
   }
   o.git(["add", "--", CATALOG_PATH, raw]);
-  o.git(["commit", "-q", "-m", o.message]);
+  commitWith(o.git, o.message);
 }
 
 /**
@@ -113,7 +112,7 @@ export function commitProgrammePages(o: {
     throw new GateError(`G1 rot: ${(e as Error).message.split("\n")[0]}`);
   }
   o.git(["add", "--", CATALOG_PATH]);
-  o.git(["commit", "-q", "-m", o.message]);
+  commitWith(o.git, o.message);
 }
 
 /** Zustand `data/discover/` und `data/kosten.csv` am Ende des Laufs; `false`, wenn sich nichts geändert hat. */
@@ -127,7 +126,7 @@ export function commitRunState(o: { git: Git; root: string; message: string; gat
     throw new GateError(`G1 rot: ${(e as Error).message.split("\n")[0]}`);
   }
   o.git(["add", "-A", "--", ...STATE_PATHS]);
-  o.git(["commit", "-q", "-m", o.message]);
+  commitWith(o.git, o.message);
   return true;
 }
 
@@ -179,12 +178,6 @@ export function publishDiscover(o: {
   // G3 noch einmal, wie G2 oben mit dem Code dieses Jobs
   if (o.maxAdded !== undefined && d.added.length > o.maxAdded)
     throw new Error(`G3: ${d.added.length} neue Anbieter, erlaubt sind ${o.maxAdded}, nichts gepusht`);
-  if (lauf === "pflege") {
-    const total = d.appended.reduce((n, a) => n + a.urls.length, 0);
-    const over = d.appended.filter((a) => a.urls.length > MAX_APPEND_PER_PROVIDER).map((a) => a.id);
-    if (total > MAX_APPEND_PER_RUN || over.length > 0)
-      throw new Error(`G3: ${total} Seiten angehängt, zu viele bei: ${over.join(", ") || "–"}, nichts gepusht`);
-  }
   let commits: PushedCommit[] = [];
   rebaseAndPush(git, () => {
     // nach dem Rebase (FETCH_HEAD = origin/main) und vor dem Push: so tragen die Links die SHAs auf main

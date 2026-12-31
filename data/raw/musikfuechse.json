@@ -8,6 +8,7 @@
      "venueId": "musikfuechse",
      "title": "Musikfüchse Baby I, Mo 10:30, Kraftshof (ab Feb. 2027)",
      "summary": "Musikgarten für Babys ca. 4–12 Monate mit Eltern, 45 Min., 8 Termine von Februar bis April 2027 im Mutherstudio Kraftshof.",
+     "category": "musik",
      "topics": [
       "musik"
      ],
@@ -17,7 +18,6 @@
      "price": "120 € (8 Termine)",
      "url": "https://musikfuechse.com/musikfuechse-babys/",
      "sourceUrl": "https://musikfuechse.com/musikfuechse-babys/",
-     "category": "musik",
      "age": {
       "minMonths": 4,
       "maxMonths": 12
@@ -69,6 +69,7 @@
      "venueId": "musikfuechse",
      "title": "Musikfüchse Baby II, Mo 9:30, Kraftshof (ab Feb. 2027)",
      "summary": "Musikgarten für Babys ca. 10–18 Monate mit Eltern, 45 Min., 8 Termine von Februar bis April 2027 im Mutherstudio Kraftshof.",
+     "category": "musik",
      "topics": [
       "musik"
      ],
@@ -78,7 +79,6 @@
      "price": "120 € (8 Termine)",
      "url": "https://musikfuechse.com/musikfuechse-babys/",
      "sourceUrl": "https://musikfuechse.com/musikfuechse-babys/",
-     "category": "musik",
      "age": {
       "minMonths": 10,
       "maxMonths": 18
@@ -130,6 +130,7 @@
      "venueId": "musikfuechse-fuerth-innenstadt",
      "title": "Musikfüchse Baby I, Di 10:30, Fürth Innenstadt (ab Feb. 2027)",
      "summary": "Musikgarten für Babys ca. 4–12 Monate mit Eltern, 45 Min., 8 Termine Februar bis April 2027 im Herzla-Laden, Geleitsgasse 4, Fürth.",
+     "category": "musik",
      "topics": [
       "musik"
      ],
@@ -139,7 +140,6 @@
      "price": "120 € (8 Termine)",
      "url": "https://musikfuechse.com/musikfuechse-babys/",
      "sourceUrl": "https://musikfuechse.com/musikfuechse-babys/",
-     "category": "musik",
      "age": {
       "minMonths": 4,
       "maxMonths": 12
@@ -191,6 +191,7 @@
      "venueId": "musikfuechse-fuerth-innenstadt",
      "title": "Musikfüchse Baby II, Di 9:30, Fürth Innenstadt (ab Feb. 2027)",
      "summary": "Musikgarten für Babys ca. 10–18 Monate mit Eltern, 45 Min., 8 Termine Februar bis April 2027 im Herzla-Laden, Geleitsgasse 4, Fürth.",
+     "category": "musik",
      "topics": [
       "musik"
      ],
@@ -200,7 +201,6 @@
      "price": "120 € (8 Termine)",
      "url": "https://musikfuechse.com/musikfuechse-babys/",
      "sourceUrl": "https://musikfuechse.com/musikfuechse-babys/",
-     "category": "musik",
      "age": {
       "minMonths": 10,
       "maxMonths": 18
@@ -252,6 +252,7 @@
      "venueId": "musikfuechse-poppenreuth",
      "title": "Musikfüchse Baby I, Do 10:30, Poppenreuth (ab Feb. 2027)",
      "summary": "Musikgarten für Babys ca. 4–12 Monate mit Eltern, 45 Min., 8 Termine von Februar bis April 2027 in der Pfarrscheune Poppenreuth.",
+     "category": "musik",
      "topics": [
       "musik"
      ],
@@ -261,7 +262,6 @@
      "price": "120 € (8 Termine)",
      "url": "https://musikfuechse.com/musikfuechse-babys/",
      "sourceUrl": "https://musikfuechse.com/musikfuechse-babys/",
-     "category": "musik",
      "age": {
       "minMonths": 4,
       "maxMonths": 12
@@ -313,6 +313,7 @@
      "venueId": "musikfuechse-poppenreuth",
      "title": "Musikfüchse Baby II, Do 9:30, Poppenreuth (ab Feb. 2027)",
      "summary": "Musikgarten für Babys ca. 10–18 Monate mit Eltern, 45 Min., 8 Termine von Februar bis April 2027 in der Pfarrscheune Poppenreuth.",
+     "category": "musik",
      "topics": [
       "musik"
      ],
@@ -322,7 +323,6 @@
      "price": "120 € (8 Termine)",
      "url": "https://musikfuechse.com/musikfuechse-babys/",
      "sourceUrl": "https://musikfuechse.com/musikfuechse-babys/",
-     "category": "musik",
      "age": {
       "minMonths": 10,
       "maxMonths": 18
@@ -374,6 +374,7 @@
      "venueId": "musikfuechse",
      "title": "Musikfüchse-Musikzwerge Baby I, Mo 10:30, Kraftshof (Nov. 2026–Jan. 2027)",
      "summary": "Laufender Musikgarten-Kurs für Babys ca. 4–12 Monate, 45 Min., 8 Termine von November 2026 bis Januar 2027 im Mutherstudio Kraftshof. Die ersten Termine liegen vor heute.",
+     "category": "musik",
      "topics": [
       "musik"
      ],
@@ -383,7 +384,6 @@
      "price": "120 € (8 Termine)",
      "url": "https://musikfuechse.com/musikfuechse-babys/",
      "sourceUrl": "https://musikfuechse.com/musikfuechse-babys/",
-     "category": "musik",
      "age": {
       "minMonths": 4,
       "maxMonths": 12
@@ -435,6 +435,7 @@
      "venueId": "musikfuechse",
      "title": "Musikfüchse-Musikzwerge Baby II, Mo 9:30, Kraftshof (Nov. 2026–Jan. 2027)",
      "summary": "Laufender Musikgarten-Kurs für Babys ca. 10–18 Monate, 45 Min., 8 Termine von November 2026 bis Januar 2027 im Mutherstudio Kraftshof. Die ersten Termine liegen vor heute.",
+     "category": "musik",
      "topics": [
       "musik"
      ],
@@ -444,7 +445,6 @@
      "price": "120 € (8 Termine)",
      "url": "https://musikfuechse.com/musikfuechse-babys/",
      "sourceUrl": "https://musikfuechse.com/musikfuechse-babys/",
-     "category": "musik",
      "age": {
       "minMonths": 10,
       "maxMonths": 18
@@ -496,6 +496,7 @@
      "venueId": "musikfuechse",
      "title": "Musikfüchse-Musikzwerge Baby I, Di 10:30, Kraftshof (Nov. 2026–Jan. 2027)",
      "summary": "Musikgarten-Kurs für Babys ca. 4–12 Monate, 45 Min., 8 Termine von Ende November 2026 bis Ende Januar 2027 im Mutherstudio Kraftshof. Der Kurs ist ausgebucht.",
+     "category": "musik",
      "topics": [
       "musik"
      ],
@@ -505,7 +506,6 @@
      "price": "120 € (8 Termine)",
      "url": "https://musikfuechse.com/musikfuechse-babys/",
      "sourceUrl": "https://musikfuechse.com/musikfuechse-babys/",
-     "category": "musik",
      "age": {
       "minMonths": 4,
       "maxMonths": 12
@@ -557,6 +557,7 @@
      "venueId": "musikfuechse-poppenreuth",
      "title": "Musikfüchse Baby I, Do 10:00, Poppenreuth (Nov. 2026–Feb. 2027)",
      "summary": "Musikgarten für Babys ca. 4–18 Monate laut Seite, 45 Min., 8 Termine von Ende November 2026 bis 4. Februar 2027 in der Pfarrscheune Poppenreuth.",
+     "category": "musik",
      "topics": [
       "musik"
      ],
@@ -566,7 +567,6 @@
      "price": "120 € (8 Termine)",
      "url": "https://musikfuechse.com/musikfuechse-babys/",
      "sourceUrl": "https://musikfuechse.com/musikfuechse-babys/",
-     "category": "musik",
      "age": {
       "minMonths": 4,
       "maxMonths": 18
@@ -618,6 +618,7 @@
      "venueId": "musikfuechse-poppenreuth",
      "title": "Musikfüchse Baby I & II, Do 15:30, Poppenreuth (Nov. 2026–Feb. 2027)",
      "summary": "Nachmittagskurs für Babys ca. 4–18 Monate, 45 Min., 8 Termine von Ende November 2026 bis 4. Februar 2027 in der Pfarrscheune Poppenreuth.",
+     "category": "musik",
      "topics": [
       "musik"
      ],
@@ -627,7 +628,6 @@
      "price": "120 € (8 Termine)",
      "url": "https://musikfuechse.com/musikfuechse-babys/",
      "sourceUrl": "https://musikfuechse.com/musikfuechse-babys/",
-     "category": "musik",
      "age": {
       "minMonths": 4,
       "maxMonths": 18
@@ -678,7 +678,7 @@
    "inputHash": "0233032a7b1f86e7494ed8d167f8819382501b5396128d8c026dcad34812a413",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -711,6 +711,7 @@
      "venueId": "musikfuechse",
      "title": "Musikzwerge I, Mo 15:30, Kraftshof – Start Nov. 2026",
      "summary": "Musikgarten für Kinder von ca. 18 Monaten bis 3 Jahren: Singen, Bewegungs- und Instrumentalspiele gemeinsam mit einer Begleitperson, 45 Minuten pro Termin. Der Kurs ist ausgebucht.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -721,7 +722,6 @@
      "price": "120 €",
      "url": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
      "sourceUrl": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
-     "category": "musik",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -773,6 +773,7 @@
      "venueId": "musikfuechse",
      "title": "Musikzwerge I, Mo 15:30, Kraftshof – Start Feb. 2027",
      "summary": "Musikgarten für Kinder von ca. 18 Monaten bis 3 Jahren: Singen, Bewegungs- und Instrumentalspiele gemeinsam mit einer Begleitperson, 45 Minuten pro Termin. Acht Termine ab 15. Februar 2027.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -783,7 +784,6 @@
      "price": "120 €",
      "url": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
      "sourceUrl": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
-     "category": "musik",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -835,6 +835,7 @@
      "venueId": "musikfuechse-poppenreuth",
      "title": "Musikfüchse I, Di 15:30, Poppenreuth – Start Nov. 2026",
      "summary": "Musikgarten für Kleinkinder ab ca. 18 Monaten mit Singen, Echospielen und einfachen Instrumenten, 45 Minuten pro Termin. Der Kurs ist ausgebucht.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -845,7 +846,6 @@
      "price": "120 €",
      "url": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
      "sourceUrl": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
-     "category": "musik",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -897,6 +897,7 @@
      "venueId": "musikfuechse-poppenreuth",
      "title": "Musikfüchse I & II, Di 16:30, Poppenreuth – Start Nov. 2026",
      "summary": "Musikgarten für Kinder von ca. 18 Monaten bis 4,5 Jahren, auch für Geschwister geeignet: Singen, Nachahmungsspiele und Musizieren mit einfachen Instrumenten, 45 Minuten pro Termin. Der Kurs ist ausgebucht.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -907,7 +908,6 @@
      "price": "120 €",
      "url": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
      "sourceUrl": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
-     "category": "musik",
      "age": {
       "minMonths": 18,
       "maxMonths": 54
@@ -959,6 +959,7 @@
      "venueId": "musikfuechse-poppenreuth",
      "title": "Musikfüchse I & II, Do 16:30, Poppenreuth – Start Nov. 2026",
      "summary": "Musikgarten für Kinder von ca. 18 Monaten bis 4,5 Jahren, auch für Geschwister geeignet: Singen, Nachahmungsspiele und Musizieren mit einfachen Instrumenten, 45 Minuten pro Termin. Der Kurs ist ausgebucht.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -969,7 +970,6 @@
      "price": "120 €",
      "url": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
      "sourceUrl": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
-     "category": "musik",
      "age": {
       "minMonths": 18,
       "maxMonths": 54
@@ -1021,6 +1021,7 @@
      "venueId": "musikfuechse-poppenreuth",
      "title": "Musikfüchse I, Di 15:30, Poppenreuth – Start Feb. 2027",
      "summary": "Musikgarten für Kleinkinder ab ca. 18 Monaten mit Singen, Echospielen und einfachen Instrumenten, 45 Minuten pro Termin. Acht Termine ab 16. Februar 2027.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -1031,7 +1032,6 @@
      "price": "120 €",
      "url": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
      "sourceUrl": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
-     "category": "musik",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -1083,6 +1083,7 @@
      "venueId": "musikfuechse-poppenreuth",
      "title": "Musikfüchse I & II, Di 16:30, Poppenreuth – Start Feb. 2027",
      "summary": "Musikgarten für Kinder von ca. 18 Monaten bis 4,5 Jahren, auch für Geschwister geeignet: Singen, Nachahmungsspiele und Musizieren mit einfachen Instrumenten, 45 Minuten pro Termin. Acht Termine ab 16. Februar 2027.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -1093,7 +1094,6 @@
      "price": "120 €",
      "url": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
      "sourceUrl": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
-     "category": "musik",
      "age": {
       "minMonths": 18,
       "maxMonths": 54
@@ -1145,6 +1145,7 @@
      "venueId": "musikfuechse-poppenreuth",
      "title": "Musikfüchse I & II, Do 15:30, Poppenreuth – Start Feb. 2027",
      "summary": "Musikgarten für Kinder von ca. 18 Monaten bis 4,5 Jahren, auch für Geschwister geeignet: Singen, Nachahmungsspiele und Musizieren mit einfachen Instrumenten, 45 Minuten pro Termin. Acht Termine ab 18. Februar 2027.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -1155,7 +1156,6 @@
      "price": "120 €",
      "url": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
      "sourceUrl": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
-     "category": "musik",
      "age": {
       "minMonths": 18,
       "maxMonths": 54
@@ -1206,7 +1206,7 @@
    "inputHash": "4f255637f1da16648a659f3bebf6f13ae4e8f05d1d3167cf88fab0b58d1eb288",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -1230,7 +1230,7 @@
    "inputHash": "febfa06a1212bc29c00f775837641b443f16bdad314f5f50f7e7edc59c93e845",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",

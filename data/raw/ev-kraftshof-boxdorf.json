@@ -2,20 +2,188 @@
  "version": 2,
  "units": {
   "kandidaten": {
-   "events": [],
-   "inputHash": "a97a349638e6979d90c04753ad3a2932dbd8d6d6caa5653c9089e457f94d2d69",
-   "model": "ohne-eingabe",
-   "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
-   "changedAt": "2026-10-27T09:00:54+01:00",
-   "sources": [],
+   "events": [
+    {
+     "providerId": "ev-kraftshof-boxdorf",
+     "venueId": "ev-kraftshof-boxdorf",
+     "title": "Miniclub Boxdorf (ca. 3 Monate bis 3 Jahre, dienstags)",
+     "summary": "Regelmäßiger Treff für Eltern, Großeltern und Paten mit Kleinkindern: Singen, Spielen und Austausch, dazu pädagogische Anregungen zu Entwicklung und Sprachförderung.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "krabbelgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8382395",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8382395",
+     "age": {
+      "minMonths": 3,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzangabe im Kalender"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-12T10:00",
+        "end": "2027-01-12T11:00"
+       },
+       {
+        "start": "2027-01-19T10:00",
+        "end": "2027-01-19T11:00"
+       },
+       {
+        "start": "2027-01-26T10:00",
+        "end": "2027-01-26T11:00"
+       },
+       {
+        "start": "2027-02-02T10:00",
+        "end": "2027-02-02T11:00"
+       },
+       {
+        "start": "2027-02-16T10:00",
+        "end": "2027-02-16T11:00"
+       },
+       {
+        "start": "2027-02-23T10:00",
+        "end": "2027-02-23T11:00"
+       },
+       {
+        "start": "2027-03-02T10:00",
+        "end": "2027-03-02T11:00"
+       },
+       {
+        "start": "2027-03-09T10:00",
+        "end": "2027-03-09T11:00"
+       },
+       {
+        "start": "2027-03-16T10:00",
+        "end": "2027-03-16T11:00"
+       },
+       {
+        "start": "2027-04-06T10:00",
+        "end": "2027-04-06T11:00"
+       },
+       {
+        "start": "2027-04-13T10:00",
+        "end": "2027-04-13T11:00"
+       },
+       {
+        "start": "2027-04-20T10:00",
+        "end": "2027-04-20T11:00"
+       },
+       {
+        "start": "2027-04-27T10:00",
+        "end": "2027-04-27T11:00"
+       },
+       {
+        "start": "2027-05-04T10:00",
+        "end": "2027-05-04T11:00"
+       },
+       {
+        "start": "2027-05-11T10:00",
+        "end": "2027-05-11T11:00"
+       },
+       {
+        "start": "2027-06-01T10:00",
+        "end": "2027-06-01T11:00"
+       },
+       {
+        "start": "2027-06-08T10:00",
+        "end": "2027-06-08T11:00"
+       },
+       {
+        "start": "2027-06-15T10:00",
+        "end": "2027-06-15T11:00"
+       },
+       {
+        "start": "2027-06-22T10:00",
+        "end": "2027-06-22T11:00"
+       },
+       {
+        "start": "2027-06-29T10:00",
+        "end": "2027-06-29T11:00"
+       },
+       {
+        "start": "2027-07-06T10:00",
+        "end": "2027-07-06T11:00"
+       },
+       {
+        "start": "2027-07-13T10:00",
+        "end": "2027-07-13T11:00"
+       },
+       {
+        "start": "2027-07-20T10:00",
+        "end": "2027-07-20T11:00"
+       },
+       {
+        "start": "2027-07-27T10:00",
+        "end": "2027-07-27T11:00"
+       }
+      ]
+     },
+     "via": "evtermine"
+    },
+    {
+     "providerId": "ev-kraftshof-boxdorf",
+     "venueId": "ev-kraftshof-boxdorf-st-georgskirche-kraftshof",
+     "title": "Minikirche St. Georg Kraftshof (Gottesdienst für die Kleinen, monatlich freitags)",
+     "summary": "Einmal im Monat ein kleiner Gottesdienst mit Spaß und Bewegung für die Kleinen der Gemeinde, zusammen mit Eltern, Paten und Großeltern.",
+     "category": "treffs-cafes",
+     "topics": [
+      "krabbelgottesdienst"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8339847",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8339847",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzangabe im Kalender"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-22T17:00"
+       },
+       {
+        "start": "2027-02-26T17:00"
+       }
+      ]
+     },
+     "via": "evtermine"
+    }
+   ],
+   "inputHash": "06bdc6b343d4279167d6abd4c27fb100b1536274029f439ee957b93ae3b2e9e8",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
+   "changedAt": "2026-12-31T09:33:27+01:00",
+   "sources": [
+    "evtermine"
+   ],
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
+    "until": "2027-12-31",
     "excerpt": "299ab56bf93b3f15",
-    "lines": "------",
-    "at": []
+    "lines": "miyykaumA7zA9Gm8kHAP2VRpxY76-I9K-j0fwdetTbT5Rp-vule4EkI6Vis-2Wsx5GBo9bhH_KtJQg9laRI08OBbQMGOnHfQYKTdKkDxHUaEzPrXVnPAS2vyw66uGZC9fWwFzHagGRy19q64sh9-79VlyMNg4GWJGVEFNo-WMTPqU1",
+    "at": [
+     "2-26",
+     "27-29"
+    ]
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   }
  }
 }

@@ -20,7 +20,7 @@ describe("parseIcal", () => {
     expect(events.some((e) => e.RRULE?.includes("BYMONTH=10"))).toBe(false);
   });
 
-  it("entfaltet Zeilen, löst Escapes auf und kürzt Beschreibungen", () => {
+  it("entfaltet Zeilen, löst Escapes auf und lässt Beschreibungen ganz (Plan 0102, E8)", () => {
     const text = [
       "BEGIN:VCALENDAR",
       "BEGIN:VEVENT",
@@ -36,6 +36,6 @@ describe("parseIcal", () => {
       { SUMMARY: "Krabbelgruppe, offen; mit Kaffee", DESCRIPTION: "Zeile eins Zeile zwei" },
     ]);
     const long = parseIcal(`BEGIN:VEVENT\nDESCRIPTION:${"a".repeat(400)}\nEND:VEVENT`);
-    expect(long[0]?.DESCRIPTION).toHaveLength(300);
+    expect(long[0]?.DESCRIPTION).toHaveLength(400);
   });
 });

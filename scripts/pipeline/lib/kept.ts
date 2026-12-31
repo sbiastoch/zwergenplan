@@ -32,7 +32,7 @@ type Night = { kind: "ruhig" } | { kind: "gestoert" | "unklar"; reason: string; 
 function nightOf(ended: ListEnd | undefined, expected: number | undefined): Night {
   if (!ended) return { kind: "ruhig" };
   const { pages, end, reason = "" } = ended;
-  const isShorter = expected !== undefined && pages < expected;
+  const isShorter = expected !== undefined && pages < expected && !ended.isOpenEnded;
   if (end === "gestoert") return { kind: "gestoert", reason, isNews: true };
   // Nie gelesen und gesperrt, oder eine Leiste, die der Code nie verstand: Das bleibt so, eine Frist hülfe nicht
   if (end === "gesperrt" || end === "ohne-weg")

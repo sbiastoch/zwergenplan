@@ -8,6 +8,7 @@
      "venueId": "feg-nuernberg-eltern-kind-kreis",
      "title": "Zwergenaufstand – Eltern-Kind-Kreis für 0–3-Jährige (dienstags)",
      "summary": "Jeden Dienstag Singen, Spielen, Geschichten, Basteln und gemeinsames Frühstück (abwechselnd mitbringen) für Eltern mit Kindern bis 3 Jahre. Schnuppern ist erlaubt; in den Schulferien findet kein Treff statt. Spenden für das Bastelmaterial sind willkommen.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "eltern-kind-gruppe",
       "spielgruppe"
@@ -18,7 +19,6 @@
      "price": "kostenlos, gelegentliche Spenden erbeten",
      "url": "https://feg-nuernberg.de/kinder-und-jugendliche/eltern-kind-kreis/",
      "sourceUrl": "https://feg-nuernberg.de/kinder-und-jugendliche/eltern-kind-kreis/",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 0,
       "maxMonths": 36
@@ -42,7 +42,7 @@
    "inputHash": "588175144dcfe4188bdc35c922ff8e90646a21fe61bbe1872560018a56a0065f",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-10-29T08:35:39+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",

@@ -8,6 +8,7 @@
      "venueId": "tb-johannis-1888",
      "title": "Eltern-Kind-Turnen (montags 15–16 Uhr)",
      "summary": "Wöchentliche Turnstunde für Eltern mit Kleinkind im Turnerbund St. Johannis. Die Seite nennt weder Preis noch Anmeldeweg; Plätze werden nicht angezeigt, Anfragen laufen über das Kontaktformular.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -17,7 +18,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.tbj1888.de/abteilungen/turnen-und-gymnastik",
      "sourceUrl": "https://www.tbj1888.de/abteilungen/turnen-und-gymnastik",
-     "category": "bewegung",
      "age": {
       "minMonths": 12,
       "maxMonths": 36
@@ -41,6 +41,7 @@
      "venueId": "tb-johannis-1888",
      "title": "Eltern-Kind-Turnen (montags 16–17 Uhr)",
      "summary": "Zweite Montagsgruppe Eltern-Kind-Turnen im Turnerbund St. Johannis, im Anschluss an die Stunde um 15 Uhr. Plätze werden nicht angezeigt; Anfragen laufen über das Kontaktformular.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -50,7 +51,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.tbj1888.de/abteilungen/turnen-und-gymnastik",
      "sourceUrl": "https://www.tbj1888.de/abteilungen/turnen-und-gymnastik",
-     "category": "bewegung",
      "age": {
       "minMonths": 12,
       "maxMonths": 36
@@ -73,7 +73,7 @@
    "inputHash": "2df503d6cf4ab191ca49e8ad412b40d07c60713c9ab5c0295971ea06527bede6",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",

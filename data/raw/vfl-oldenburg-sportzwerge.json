@@ -8,6 +8,7 @@
      "venueId": "vfl-oldenburg-sportzwerge-2",
      "title": "Kinderturnen 1–3 Jahre (Montag, VfL-Einfeldhalle)",
      "summary": "Gemeinsames Turnen für Kleinkinder, ein Elternteil ist dabei. Mit Geräten wie Matten, Bällen und Reifen, dazu kleine Musik- und Tanzeinheiten.",
+     "category": "bewegung",
      "topics": [
       "bewegung",
       "eltern-kind-turnen"
@@ -17,7 +18,6 @@
      "cost": "kostenpflichtig",
      "url": "https://vfl-oldenburg.de/sportzwerge/",
      "sourceUrl": "https://vfl-oldenburg.de/sportzwerge/",
-     "category": "bewegung",
      "age": {
       "minMonths": 12,
       "maxMonths": 36
@@ -41,6 +41,7 @@
      "venueId": "vfl-oldenburg-sportzwerge",
      "title": "Kinderturnen 1–3 Jahre (Donnerstag, Robert-Schumann-Halle)",
      "summary": "Gemeinsames Turnen für Kleinkinder, ein Elternteil ist dabei. Mit Geräten wie Matten, Bällen und Reifen, dazu kleine Musik- und Tanzeinheiten.",
+     "category": "bewegung",
      "topics": [
       "bewegung",
       "eltern-kind-turnen"
@@ -50,7 +51,6 @@
      "cost": "kostenpflichtig",
      "url": "https://vfl-oldenburg.de/sportzwerge/",
      "sourceUrl": "https://vfl-oldenburg.de/sportzwerge/",
-     "category": "bewegung",
      "age": {
       "minMonths": 12,
       "maxMonths": 36
@@ -73,7 +73,7 @@
    "inputHash": "88e0be2d465e7c60e0a4abb17bacd209b5523d61c6a3a5348a53f1a2ce56775b",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T10:21:04+01:00",
+   "checkedAt": "2026-12-31T11:10:58+01:00",
    "changedAt": "2026-12-29T21:25:58+01:00",
    "read": {
     "whole": "2026-12-29T21:25:58+01:00",

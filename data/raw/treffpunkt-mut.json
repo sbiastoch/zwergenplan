@@ -8,6 +8,7 @@
      "venueId": "treffpunkt-mut",
      "title": "MUT – Gruppe für junge Mütter mit Kind (donnerstags)",
      "summary": "Gruppe für junge Mütter und Schwangere bis 25 Jahre aus Nürnberg: gemeinsames Spielen mit dem Kind, Austausch und Beratung durch zwei Pädagoginnen. Anmeldung telefonisch oder per E-Mail.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "eltern-kind-gruppe",
       "elterntreff",
@@ -18,7 +19,6 @@
      "cost": "kostenlos",
      "url": "https://www.treffpunkt-nbg.de/mut/",
      "sourceUrl": "https://www.treffpunkt-nbg.de/mut/",
-     "category": "krabbel-spielgruppen",
      "availability": {
       "status": "unbekannt",
       "note": "Keine Platzangabe. Anmeldung telefonisch unter 09 11 / 27 47 69-0 oder per E-Mail."
@@ -37,7 +37,7 @@
    "inputHash": "1bcb780cad9dce658af53312a563a1a1b01e53b0a7767fb2538455912bb022e7",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-28T14:14:22+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -57,7 +57,7 @@
    "inputHash": "9b087480ded19657107b8ea2f0f81897965bf9e4e748d9a80482250c1c635fca",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",

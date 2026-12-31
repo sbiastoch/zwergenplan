@@ -1,22 +1,99 @@
 {
  "version": 2,
  "units": {
-  "kandidaten": {
+  "seite:https://www.evangelische-termine.de/ical?vid=558": {
    "events": [],
-   "inputHash": "4783f01fa61ba4322a1badf2c87729fae0c0c073f93950c8df405eb088afdf84",
+   "inputHash": "dec75e3778e7569be654c961b8841385523e6f18466f7fbbfb892ba2c6cd7b5b",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
+   "changedAt": "2026-12-31T09:33:27+01:00",
+   "read": {
+    "whole": "2026-12-31T09:33:27+01:00",
+    "until": "2027-12-31",
+    "excerpt": "ce15170e83dc1581",
+    "lines": "tdL0ogc6o24bKzQ4WNdkRlUq98HL-dfMP0H3shWWEAWce9RpjUWVBCYYRShM8Y3fwBuxgzFEalZYVY1ZF3nQHUfLa_sp0woy81VJeUHIbF-ohYG4OUHK-m6cd4xJEln4dxec",
+    "at": [],
+    "other": {
+     "ab-3": "19-20",
+     "kein-kinderangebot": "3-18,21-22"
+    }
+   },
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
+  },
+  "seite:https://www.christuskirche-altenfurt.de/gruppen-und-kreise/kinder/eltern-kind-gruppen": {
+   "events": [
+    {
+     "providerId": "ev-altenfurt-minigottesdienst",
+     "venueId": "ev-altenfurt-minigottesdienst",
+     "title": "Babykrabbelgruppe (Dienstag, Altenfurt)",
+     "summary": "Eltern-Kind-Gruppe für Babys ab wenigen Monaten bis etwa 2 oder 3 Jahre mit Liedern, Tänzen, freiem Spiel und Austausch für Eltern. Die Gruppe findet im Eltern-Kind-Raum des Gemeindehauses statt.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "krabbelgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.christuskirche-altenfurt.de/gruppen-und-kreise/kinder/eltern-kind-gruppen",
+     "sourceUrl": "https://www.christuskirche-altenfurt.de/gruppen-und-kreise/kinder/eltern-kind-gruppen",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Auskunft bei Uschi Lauterbach"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "09:30",
+      "end": "10:30",
+      "from": "2027-01-05"
+     }
+    }
+   ],
+   "inputHash": "696e1485d22e0531dca70d2c8c1fe94b26eb516aa271412ef62d37a8a996b3f8",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
+   "changedAt": "2026-12-31T09:33:27+01:00",
+   "read": {
+    "whole": "2026-12-31T09:33:27+01:00",
+    "until": "2027-12-31",
+    "excerpt": "b3991949211563fd",
+    "lines": "j83osOwB7KFTeytDomk4NyrGW04CeoI5U-aHr0TV0LZtnPedKdQSmlwuECyhupKrBKbXdTfn9ceuaTE7USt9ySBxe8ySBxe8nCZdMHPJzBxjvVbNZ_EfBI39ul7FHQYOVakvNMK2QaQz4dFEte36U08jMIiP8XLsJ6UNSi5GPmCArjMJ6ODf",
+    "days": "10",
+    "at": [
+     "7-13"
+    ],
+    "other": {
+     "kein-kinderangebot": "14-30"
+    }
+   },
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
+  },
+  "kandidaten": {
+   "events": [],
+   "inputHash": "db319189485760bc3ac6842caeec5aef7edeca89c4a46bf9184f8e017994555b",
+   "model": "haiku",
+   "status": "keine-termine",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "emptySince": "2026-12-23T08:51:15+01:00",
    "sources": [],
    "read": {
-    "whole": "2026-12-28T09:08:48+01:00",
-    "excerpt": "891f24446485d50b",
+    "whole": "2026-12-31T09:33:27+01:00",
+    "until": "2027-12-31",
+    "excerpt": "ce15170e83dc1581",
     "lines": "------",
     "at": []
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   }
  }
 }

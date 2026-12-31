@@ -164,7 +164,8 @@ export function writeOffers(file: OffersFile, target: string = OFFERS): void {
 }
 
 export function git(args: string[]): string {
-  return execFileSync("git", args, { cwd: ROOT, encoding: "utf8" }).trim();
+  // Der Katalog und die Commit-Texte der Pflege wachsen mit den Websites, der Standardpuffer (1 MB) reicht nicht immer
+  return execFileSync("git", args, { cwd: ROOT, encoding: "utf8", maxBuffer: 256 * 1024 * 1024 }).trim();
 }
 
 /** `<dir>/<providerId>.json`, geprüft; fehlt die Datei, `undefined`. */

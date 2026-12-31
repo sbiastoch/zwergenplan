@@ -8,6 +8,7 @@
      "venueId": "ev-laufamholz-miniclub",
      "title": "Miniclub Donnerstag (Eltern-Kind-Gruppe)",
      "summary": "Offene Eltern-Kind-Gruppe der Kirchengemeinde: Mütter und Väter tauschen sich über Erziehungsalltag aus, die Kinder lernen Lieder, Geschichten und erste Gruppenerfahrungen kennen.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "eltern-kind-gruppe",
       "elterntreff"
@@ -17,7 +18,6 @@
      "cost": "kostenlos",
      "url": "https://www.evangelische-termine.de/detail-bt?ID=8383630",
      "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8383630",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 0,
       "maxMonths": 36
@@ -234,6 +234,7 @@
      "venueId": "ev-laufamholz-miniclub",
      "title": "Miniclub Freitag (Eltern-Kind-Gruppe)",
      "summary": "Offene Eltern-Kind-Gruppe der Kirchengemeinde: Mütter und Väter tauschen sich über Erziehungsalltag aus, die Kinder lernen Lieder, Geschichten und erste Gruppenerfahrungen kennen.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "eltern-kind-gruppe",
       "elterntreff"
@@ -243,7 +244,6 @@
      "cost": "kostenlos",
      "url": "https://www.evangelische-termine.de/detail-bt?ID=8383630",
      "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8383630",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 0,
       "maxMonths": 36
@@ -459,7 +459,7 @@
    "inputHash": "4048a745eabe21e9d6f1c6d4990c7364a87b1866b2fdf034d58072f4a95d78c9",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-30T09:35:57+01:00",
    "sources": [
     "evtermine"

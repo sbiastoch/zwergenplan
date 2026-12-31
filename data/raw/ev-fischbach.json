@@ -2,43 +2,395 @@
  "version": 2,
  "units": {
   "seite:https://www.evangelische-termine.de/ical?vid=556": {
-   "events": [],
-   "inputHash": "7e25c4fe5e7beff647be5c0ae64fe1a42102034025f3ac367979b94b6a6a849f",
+   "events": [
+    {
+     "providerId": "ev-fischbach",
+     "venueId": "ev-fischbach",
+     "title": "Mutter-Kind-Gruppe (3 Monate bis 3 Jahre)",
+     "summary": "Treffen für Mütter mit Babys und Kleinkindern bis 3 Jahre im Haus der Begegnung der Auferstehungskirche Fischbach. Einstieg ohne Anmeldung.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "eltern-kind-gruppe",
+      "muetter"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8384853.html",
+     "sourceUrl": "https://www.evangelische-termine.de/ical?vid=556",
+     "age": {
+      "minMonths": 3,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-14T09:30",
+        "end": "2027-01-14T10:30"
+       },
+       {
+        "start": "2027-01-21T09:30",
+        "end": "2027-01-21T10:30"
+       },
+       {
+        "start": "2027-01-28T09:30",
+        "end": "2027-01-28T10:30"
+       },
+       {
+        "start": "2027-02-04T09:30",
+        "end": "2027-02-04T10:30"
+       },
+       {
+        "start": "2027-02-18T09:30",
+        "end": "2027-02-18T10:30"
+       },
+       {
+        "start": "2027-02-25T09:30",
+        "end": "2027-02-25T10:30"
+       },
+       {
+        "start": "2027-03-04T09:30",
+        "end": "2027-03-04T10:30"
+       },
+       {
+        "start": "2027-03-11T09:30",
+        "end": "2027-03-11T10:30"
+       },
+       {
+        "start": "2027-03-18T09:30",
+        "end": "2027-03-18T10:30"
+       },
+       {
+        "start": "2027-04-08T09:30",
+        "end": "2027-04-08T10:30"
+       },
+       {
+        "start": "2027-04-15T09:30",
+        "end": "2027-04-15T10:30"
+       },
+       {
+        "start": "2027-04-22T09:30",
+        "end": "2027-04-22T10:30"
+       },
+       {
+        "start": "2027-04-29T09:30",
+        "end": "2027-04-29T10:30"
+       },
+       {
+        "start": "2027-05-06T09:30",
+        "end": "2027-05-06T10:30"
+       },
+       {
+        "start": "2027-05-13T09:30",
+        "end": "2027-05-13T10:30"
+       },
+       {
+        "start": "2027-06-03T09:30",
+        "end": "2027-06-03T10:30"
+       },
+       {
+        "start": "2027-06-10T09:30",
+        "end": "2027-06-10T10:30"
+       },
+       {
+        "start": "2027-06-17T09:30",
+        "end": "2027-06-17T10:30"
+       },
+       {
+        "start": "2027-06-24T09:30",
+        "end": "2027-06-24T10:30"
+       },
+       {
+        "start": "2027-07-01T09:30",
+        "end": "2027-07-01T10:30"
+       },
+       {
+        "start": "2027-07-08T09:30",
+        "end": "2027-07-08T10:30"
+       },
+       {
+        "start": "2027-07-15T09:30",
+        "end": "2027-07-15T10:30"
+       },
+       {
+        "start": "2027-07-22T09:30",
+        "end": "2027-07-22T10:30"
+       },
+       {
+        "start": "2027-07-29T09:30",
+        "end": "2027-07-29T10:30"
+       }
+      ]
+     }
+    }
+   ],
+   "inputHash": "1639e90e66d4ecc485f22a9d23852dfe913eff24fc31bd80b138d8c53523f69f",
    "model": "haiku",
-   "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
-   "changedAt": "2026-12-28T09:08:48+01:00",
-   "emptySince": "2026-12-18T08:09:44+01:00",
+   "status": "ok",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
+   "changedAt": "2026-12-31T09:33:27+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
+    "until": "2027-12-31",
     "excerpt": "82d8d0623f4cd968",
-    "lines": "ngJu5Oc6o24bpU0U1axKNq_BP6GL6yjbT81xPiSr1xMxtOEWJoZblG-Jof_RVvB4BWqanlXCTATYVB9WaFpk7LJ6hb9M9x6AH7Hf7pNNAnpndt5Qin7bAwt52KYxZH9fdcaQ0IdEnPZ-C17-kX7DBMhY9DUGTLCA0Of1UHJt17NUvS_oApiDi5wdg9I0DIKYZtRdOylizZ5T2T7KqoJlz9cTkwPAfN1L5mp6ocXkh_Boe3jW2CHNh5is23AuHIfUOcjBUnM9HIbF-oFRMRF7OCQdGlWIlgX2Ul2W9LQcaTsYHprfFllbV3y9FhZbxf5qCInb40LYexC_oosTkwQm5ET-Qd0zno4qxlneIpUazzgZcLtQ717r",
-    "at": [],
+    "lines": "ngJu5Oc6o24bpU0U1axKNq_BP6GL6yjbT81xPiSr1xMxtOEWJoZblG-Jof_RVvB4BWqanlXCTATYVB9WaFpk7LJ6hb9M9x6AH7Hf7pNNAnpndt5Qin7bAwt52KYxZH9fdcaQ0IdEnPZ-C17-kX7DBMhY9DUGTLCA0Of1UHJt17NUvS_oApiDi5wdg9I0DIKYZtRdOylizZ5T2T7KqoJlz9cTkwPAfN1L5mp6ocXkh_Boe3jW2CHNh5is23AuHIfUOcjBUnM9HIbF-oFRMRF7OCQdGlWIlgX2Ul2W9LQcaTsYHprfFllbV3y9FhZbxf5qCInb40LYexC_oosTkwQm5ECymlFpu-CMhKXjTap9WAnDXVfUA-n5c-EJboATk88Q-SIUPG2R6GJ4Pt3J94QUfAMIw5VQZn32_RBaGTwM1swPL_GUdxI1zE_IkxvfnCRxOiZXRONHykTk8XDV7a56T2c9SWSGmvMuxXdOg52rCyCzm1f4QlnSr83SDAM6QxclGqKz-Jqnw6mXDFNmW1nePUR8zo75tzYiGr6elrqdUe7Kz052xVcODsFhd7-vo_oCIHqOSRSBgKtiHkYvkI4FCBzIautPRnAz4qEkZxBrMYNsTYTRU_Bdy9PL6uxdutyO_oT-Qd0zno4qxlneIpUazzgZcLtQ717r",
+    "at": [
+     "83-107"
+    ],
     "other": {
-     "ab-3": "11-12,40-41,46-47",
-     "ohne-kind": "48-49",
+     "ab-3": "11-12,40-41,46-47,58-82",
      "abgesagt": "5-6",
-     "kein-kinderangebot": "3-4,7-10,13-39,42-45,50-62"
+     "kein-kinderangebot": "3-4,7-10,13-39,42-45,48-57,108-112"
     }
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   },
   "kandidaten": {
-   "events": [],
-   "inputHash": "ec8b107e881609710742d4d328ef2cdf044e14fc0f691c381d93c69213453086",
+   "events": [
+    {
+     "providerId": "ev-fischbach",
+     "venueId": "ev-fischbach",
+     "title": "Mutter-Kind-Gruppe montags 15–17 Uhr",
+     "summary": "Eltern-Kind-Gruppe der Kirchengemeinde: Mütter und Väter tauschen sich aus und bekommen Anregungen für den Alltag. Gemeinsam werden gesungen, gespielt und gebastelt.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "eltern-kind-gruppe",
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8109416",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8109416",
+     "availability": {
+      "status": "unbekannt",
+      "note": "keine Angabe zur Belegung"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-11T15:00",
+        "end": "2027-01-11T17:00"
+       },
+       {
+        "start": "2027-01-18T15:00",
+        "end": "2027-01-18T17:00"
+       },
+       {
+        "start": "2027-01-25T15:00",
+        "end": "2027-01-25T17:00"
+       },
+       {
+        "start": "2027-02-01T15:00",
+        "end": "2027-02-01T17:00"
+       },
+       {
+        "start": "2027-02-15T15:00",
+        "end": "2027-02-15T17:00"
+       },
+       {
+        "start": "2027-02-22T15:00",
+        "end": "2027-02-22T17:00"
+       },
+       {
+        "start": "2027-03-01T15:00",
+        "end": "2027-03-01T17:00"
+       },
+       {
+        "start": "2027-03-08T15:00",
+        "end": "2027-03-08T17:00"
+       },
+       {
+        "start": "2027-03-15T15:00",
+        "end": "2027-03-15T17:00"
+       },
+       {
+        "start": "2027-04-05T15:00",
+        "end": "2027-04-05T17:00"
+       },
+       {
+        "start": "2027-04-12T15:00",
+        "end": "2027-04-12T17:00"
+       },
+       {
+        "start": "2027-04-19T15:00",
+        "end": "2027-04-19T17:00"
+       },
+       {
+        "start": "2027-04-26T15:00",
+        "end": "2027-04-26T17:00"
+       },
+       {
+        "start": "2027-05-03T15:00",
+        "end": "2027-05-03T17:00"
+       },
+       {
+        "start": "2027-05-10T15:00",
+        "end": "2027-05-10T17:00"
+       },
+       {
+        "start": "2027-05-31T15:00",
+        "end": "2027-05-31T17:00"
+       },
+       {
+        "start": "2027-06-07T15:00",
+        "end": "2027-06-07T17:00"
+       },
+       {
+        "start": "2027-06-14T15:00",
+        "end": "2027-06-14T17:00"
+       },
+       {
+        "start": "2027-06-21T15:00",
+        "end": "2027-06-21T17:00"
+       },
+       {
+        "start": "2027-06-28T15:00",
+        "end": "2027-06-28T17:00"
+       },
+       {
+        "start": "2027-07-05T15:00",
+        "end": "2027-07-05T17:00"
+       }
+      ]
+     },
+     "via": "evtermine"
+    },
+    {
+     "providerId": "ev-fischbach",
+     "venueId": "ev-fischbach",
+     "title": "Mutter-Kind-Gruppe donnerstags 9:30–10:30 Uhr",
+     "summary": "Eltern-Kind-Gruppe der Kirchengemeinde: Mütter und Väter tauschen sich aus und bekommen Anregungen für den Alltag. Gemeinsam werden gesungen, gespielt und gebastelt.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "eltern-kind-gruppe",
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8109416",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8109416",
+     "availability": {
+      "status": "unbekannt",
+      "note": "keine Angabe zur Belegung"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-14T09:30",
+        "end": "2027-01-14T10:30"
+       },
+       {
+        "start": "2027-01-21T09:30",
+        "end": "2027-01-21T10:30"
+       },
+       {
+        "start": "2027-01-28T09:30",
+        "end": "2027-01-28T10:30"
+       },
+       {
+        "start": "2027-02-04T09:30",
+        "end": "2027-02-04T10:30"
+       },
+       {
+        "start": "2027-02-18T09:30",
+        "end": "2027-02-18T10:30"
+       },
+       {
+        "start": "2027-02-25T09:30",
+        "end": "2027-02-25T10:30"
+       },
+       {
+        "start": "2027-03-04T09:30",
+        "end": "2027-03-04T10:30"
+       },
+       {
+        "start": "2027-03-11T09:30",
+        "end": "2027-03-11T10:30"
+       },
+       {
+        "start": "2027-03-18T09:30",
+        "end": "2027-03-18T10:30"
+       },
+       {
+        "start": "2027-04-08T09:30",
+        "end": "2027-04-08T10:30"
+       },
+       {
+        "start": "2027-04-15T09:30",
+        "end": "2027-04-15T10:30"
+       },
+       {
+        "start": "2027-04-22T09:30",
+        "end": "2027-04-22T10:30"
+       },
+       {
+        "start": "2027-04-29T09:30",
+        "end": "2027-04-29T10:30"
+       },
+       {
+        "start": "2027-05-06T09:30",
+        "end": "2027-05-06T10:30"
+       },
+       {
+        "start": "2027-05-13T09:30",
+        "end": "2027-05-13T10:30"
+       },
+       {
+        "start": "2027-06-03T09:30",
+        "end": "2027-06-03T10:30"
+       },
+       {
+        "start": "2027-06-10T09:30",
+        "end": "2027-06-10T10:30"
+       },
+       {
+        "start": "2027-06-17T09:30",
+        "end": "2027-06-17T10:30"
+       },
+       {
+        "start": "2027-06-24T09:30",
+        "end": "2027-06-24T10:30"
+       },
+       {
+        "start": "2027-07-01T09:30",
+        "end": "2027-07-01T10:30"
+       },
+       {
+        "start": "2027-07-08T09:30",
+        "end": "2027-07-08T10:30"
+       }
+      ]
+     },
+     "via": "evtermine"
+    }
+   ],
+   "inputHash": "6891caaa88aca872d3aeb6ee9c32e840df38d3fce83842213e3a65ad8e1cf27b",
    "model": "haiku",
-   "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
-   "changedAt": "2026-12-28T09:08:48+01:00",
-   "emptySince": "2026-12-22T08:58:50+01:00",
-   "sources": [],
+   "status": "ok",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
+   "changedAt": "2026-12-31T09:33:27+01:00",
+   "sources": [
+    "evtermine"
+   ],
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
+    "until": "2027-12-31",
     "excerpt": "82d8d0623f4cd968",
-    "lines": "------",
-    "at": []
+    "lines": "amNtw73fxyaAu-CMhKnSr83SXjTap9DAM6QxWAnDXVclGqKzfUA-n5-Jqnw6c-EJbomXDFNmATk88QW1nePU-SIUPGR8zo752R6GJ4tzYiGrPt3J946elrqdQUfAMIUe7Kz0w5VQZn52xVcO32_RBaDsFhd7GTwM1s-vo_oCwPL_GUIHqOSRdxI1zESBgKti_IkxvfHkYvkInCRxOi4FCBzIZXRONHautPRnykTk8XAz4qEkDV7a56ZxBrMYT2c9SWNsTYTR",
+    "at": [
+     "2-3,5,7,9,11,13,15,17,19,21,23,25,27,29,31,33,35,37,39,41,43",
+     "2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,42,44"
+    ]
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   }
  }
 }

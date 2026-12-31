@@ -8,6 +8,7 @@
      "venueId": "ev-st-markus-gibitzenhof",
      "title": "Offene Tür für Groß und Klein (Mo, FreiRaum)",
      "summary": "Offener Vormittag für Große und Kleine im FreiRaum der Markuskirche. Man kommt ohne Anmeldung vorbei.",
+     "category": "treffs-cafes",
      "topics": [
       "eltern-kind-gruppe",
       "elterntreff"
@@ -17,7 +18,6 @@
      "cost": "kostenlos",
      "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8286333.html",
      "sourceUrl": "https://www.evangelische-termine.de/ical?vid=586",
-     "category": "treffs-cafes",
      "availability": {
       "status": "ohne-anmeldung",
       "note": "offener Treff, keine Plätze"
@@ -45,6 +45,7 @@
      "venueId": "ev-st-markus-gibitzenhof",
      "title": "Café für Alle (Di, Helmut-Herold-Platz)",
      "summary": "Offenes Café am Platz vor der Markuskirche, dienstags am Nachmittag. Zwischendurch gibt es Sonderprogramme wie Bilderbuchkino, Brettspiele oder ein Theater aus dem Kindergarten.",
+     "category": "treffs-cafes",
      "topics": [
       "elterncafe",
       "elterntreff"
@@ -54,7 +55,6 @@
      "cost": "kostenlos",
      "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8286341.html",
      "sourceUrl": "https://www.evangelische-termine.de/ical?vid=586",
-     "category": "treffs-cafes",
      "availability": {
       "status": "ohne-anmeldung",
       "note": "offener Treff, keine Plätze"
@@ -218,28 +218,29 @@
      }
     }
    ],
-   "inputHash": "c8fe45354c53f09bc845c2693c49aa906f5e26c722d0e69661e362003c836450",
+   "inputHash": "6dd592d8e20fa9b18dcc609fa8c86dc349c95eeeb1a30d5c9e42d5a30cb86410",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
+    "until": "2027-12-31",
     "excerpt": "4b327b2dc9e224aa",
-    "lines": "-ShnN-c6o24b9lvVw9uvBvUUVR5I2pq_YRd-2w1pxCHA6HHrFeCDadLZj3Fdgf6sJaaSG3i2-YP_JmCipG_51tsahZEDMwx2JnTT25HpdEA7OIugiRXF6zyIX65B0qafnDMDlh7lvHQgPCp-n6eYVb4nngvZL9PKpluzZeevFPow006wB3RJMyqIi9A-2huVD9M4y91TERqRk2GYTdbxPRDQB0JIhEqCS8nfYZQ8eoEU8BIEijKZGz2smXgnatZhFTiUhL_cTohTFcIaCIl3x5fAw1-3bmslM9u_sRIGi5-l2GMGNNF3Sy-GPIUlrixsi2p4EtWGxePUlS-mcsgu25vjbEsSmGTkwc-wsMDFDYMycCx9QOX5obdThm2r4xMkP6Rz7o9Kl3jqRQwk_D7WQF3sfBY3TAwv_HPLXckLbKhuzRdg_YKgT6mN7hRZnCSl7-UwaL2fsDeBxgrDoSd4G1aXNcIrS-ZVY-Y3jCMn_JxfYuTBQl0ad88u5pjGumhjeDm7TEmpv1Cv4_2veYbRrKbVn56pLEBRuG9NJzgx-_5NLt08VJWVbr4t6P1-_NNO6zR7mJeBj77DNqqYViNI14F81ROcuDvDgQLxByeyU6cnO0zd_wstEs-gOFTpSVHWm1TBvcfr74lDN-0pupsAuIMtUVy8Y8K_BImO1tBMapjnKgClIUM8R_sZODaSquA8N-VX1cWxAGnWhQyNGFo9Z6YFpg-my4aNrexW7pmCD393NFO0VIUZk2iWN1EjCGBSYn0PeUhitoGsX4rhxYxty-WrEjicuYnGQml0ScLzHehg7O7ZOP0nL5jKQXgmHa70WjEdetu5kaJA-wy_k1W_gf3jw4XzDDyOdzAJp0kBVm_8G3BeGF98UQ8c2su814HW12yo8kbaZiO4DksdKKcWP98STv_McrXcbd9Mee0fD6eb6eV57qnJXp2XtMpJ7jcTKgfUaIpVawDszjpSxwMD1ONzVx12XQ9P5KboAHKCJAipZO6VAvTgAVBcPcMSOPDMtQ8Tah6m0uo662ydfp7YbrIlA3SW7Fi3oKYZy_1KdqionTcPi2BHIDL81ROcuDFMV3naVJL8B2nyGNnqzAonW2pQmJvys6NxgbOJ7W-rHbmUv4KxAhfuXL60NhXpU76v20W93qL4XPCl0GDnI_C6XOvWAz0h1Q84dIggBnTZJtiu9X4_hAMUgsobuOvNMIQJUdV159pKi4SSI-tRIEsb_vIA0Zai6tWdUCHzhslEzLzFS4Tm3oql_Wjp8DoMVYGhzUYKAK04rTvgVPxeeu05hEIwhhZcxxnhDnixMv2EtMtMCluc5eTx3tndJ1j4wLZPF3oU24-KKPBI9GEOdxcyFZolWQsDe3w10vulnUGuztpgskZb-qKElMm4TGiICcfVI2EHap_9NEqAHBlQKkkOczbWfnmMfcx2Ht0j4Cj9J3FAZNc4vcYLyamW-DP0dhUDPlEs0yBBsKQgyXv04wwsCa96HdRtYRQZRI2nU269DuJ2h9w6vSZw2F-3Azza6gRVJN8pGQu6Hs5AqhfqpLRy4EOMoFmjwvpOtk0IMJP4VFNlgqy7sA_Txn",
+    "lines": "-ShnN-c6o24b9lvVw9uvBvUUVR5I2pq_YRd-2w1pxCHA6HHrFeCDadLZj3Fdgf6sJaaSG3i2-YP_JmCipG_51tsahZEDMwx2JnTT25HpdEA7OIugiRXF6zyIX65B0qafnDMDlh7lvHQgPCp-n6eYVb4nngvZL9PKpluzZeevFPow006wB3RJMyqIi9A-2huVD9M4y91TERqRk2GYTdbxPRDQB0JIhEqCS8nfYZQ8eoEU8BIEijKZGz2smXgnatZhFTiUhL_cTohTFcIaCIl3x5fAw1-3bmslM9u_sRIGi5-l2GMGNNF3Sy-GPIUlrixsi2p4EtWGxePUlS-mcsgu25vjbEsSmGTkwc-wsMDFDYMycCx9QOX5obdThm2r4xMkP6Rz7o9Kl3jqRQwk_D7WQF3sfBY3TAwv_HPLXckLbKhuzRdg_YKgT6mN7hRZnCSl7-UwaL2fsDeBxgrDoSd4G1aXNcIrS-ZVY-Y3jCMn_JxfYuTBQl0ad88u5pjGumhjeDm7TEmpv1Cv4_2veYbRrKbVn56pLEBRuG9NJzgx-_5NLt08VJWVbr4t6P1-_NNO6zR7mJeBj77DNqqYViNI14F81ROcuDvDgQLxcnO0zd_wstEs-gOFTpSVHWm1TBvcfr74lDN-0pupsAuIMtUVy8Y8K_BImO1tBMapjnKgClIUM8R_sZODaSquA8N-VX1cWxAGnWhQyNGFo9Z6YFpg-my4aNrexW7pmCD393NFO0VIUZk2iWN1EjCGBSYn0PeUhitoGsX4rhxYxty-WrEjicuYnGQml0ScLzHehg7O7ZOP0nL5jKQXgmHa70WjEdetu5kaJA-wy_k1W_gf3jw4XzDDyOdzAJp0kBVm_8G3BeGF98UQ8c2su814HW12yo8kbaZiO4DksdKKcWP98STv_McrXcbd9Mee0fD6eb6eV57qnJXp2XtMpJ7jcTKgfUaIpVawDszjpSxwMD1ONzVx12XQ9P5KboAHKCJAipZO6VAvTgAVBcPcMSOPDMtQ8Tah6m0uo662ydfp7YbrIlA3SW7Fi3oKYZy_1KdqionTcPi2BHIDL81ROcuDFMV3naVJL8B2nyGNnqzAonW2pQmJvys6NxgbOJ7W-rHbmUv4KxAhfuXL60NhXpU76v20W93qL4XPCl0GDnI_C6XOvWAz0h1Q84dIggBnTZJtiu9X4_hAMUgsobuOvNMIQJUdV159pKi4SSI-tRIEsb_vIA0Zai6tWdUCHzhslEzLzFS4Tm3oql_Wjp8DoMVYGhzUYKAK04rTvgVPxeeu05hEIwhhZcxxnhDnixMv2EtMtMCluc5eTx3tndJ1j4wLZPF3oU24-KKPBI9GEOdxcyFZolWQsDe3w10vulnUGuztpgskZb-qKElMm4TGiICcfVI2EHap_9NEqAHBlQKkkOczbWfnmMfcx2Ht0j4C3sZu7-ZNc4vcYLyamW-DP0dhUDPlEs0yBBsKQgyXv04wwsCa96HdRtYRQZRI2nU269DuJ2h9w6vSZw2F-3Azza6gRVJN8pGQu6Hs5AqhfqpLRy4EOMoFmjwvpOtk0IMJP4VFNlgqy7sA_Txn",
     "at": [
-     "201-204",
+     "200-203",
      "20-61"
     ],
     "other": {
      "ab-3": "16-17",
-     "ohne-kind": "62-101,136-137,190-200,231-233",
-     "abgesagt": "102-107,218-220",
-     "kein-kinderangebot": "3-15,18-19,108-135,138-189,205-217,221-230,234-265"
+     "ohne-kind": "62-101,135-136,189-199,230-232",
+     "abgesagt": "102-106,217-219",
+     "kein-kinderangebot": "3-15,18-19,107-134,137-188,204-216,220-229,233-264"
     },
     "doubts": 1
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   },
   "seite:https://www.sanktmarkus-nuernberg.de/familiencafe/": {
    "events": [
@@ -248,6 +249,7 @@
      "venueId": "ev-st-markus-gibitzenhof",
      "title": "Café für Alle – dienstags im FreiRaum / Markuskirche",
      "summary": "Offener Treff für Familien mit Kindern jeden Alters und alle Interessierten, mit Kaffee und Kuchen gegen Spende. Bei schönem Wetter draußen vor der Kirche, sonst im FreiRaum. Die Zeiten auf der Seite widersprechen sich (15–18 bzw. 14–17 Uhr), bitte vorher nachfragen.",
+     "category": "treffs-cafes",
      "topics": [
       "elterncafe"
      ],
@@ -257,7 +259,6 @@
      "price": "Kaffee und Kuchen gegen Spende",
      "url": "https://www.sanktmarkus-nuernberg.de/familiencafe/",
      "sourceUrl": "https://www.sanktmarkus-nuernberg.de/familiencafe/",
-     "category": "treffs-cafes",
      "availability": {
       "status": "ohne-anmeldung",
       "note": "Einfach vorbeikommen, keine Anmeldung nötig."
@@ -273,15 +274,16 @@
      }
     }
    ],
-   "inputHash": "4eb747b26eeb76672d4308bc0349b3edf9022ac559afcf69d6e2a823cdfab1cc",
+   "inputHash": "4e387dedabd3153425dde8715586f7c8f4858f3fcb8902abb5b9d54146872c4c",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
+    "until": "2027-12-31",
     "excerpt": "4b327b2dc9e224aa",
-    "lines": "KBXluYwB7KFTz_cQM_AiP9SD1t2S1XDoTBXqH1YXHusYDz8kJ2gYg-KxtphBIUagKafMMvAMhJYj7n1q40FhTrVKyi_DBCXajDYzfiNZAPZOkeiMX37zTZPz2nYuqok4uwohPGBT7QPQ3qVUgf2DdHss2B-SIsvPypAfTIUyutV-94zbTuKu9NhlrhsEdlnH0tNLfCJnwjaV4-FEp1kOEGLxDfYiE4OClDDg0tNLfC47fnoD4-FEp1XStha4vhKWI7mjU33QOl6Z7kbzgjhlLRFKLG4_odRN0b9ecr7BaMVa6qGuv9Uxj7rsj_kxYFhKghzH0uogDYXGK7E0L1NqBX",
+    "lines": "KBXluYwB7KFTz_cQM_AiP9SD1t2S1XDoTBXqH1YXHusYDz8kJ2gYg-KxtphBIUagKafMMvAMhJYj7n1q40FhTrVKyi_DBCXajDYzfiNZAPZOkeiMX37zTZPz2nYuqok4uwohPGBT7QPQ3qVUgf2DdHss2B-SIsvPypAfTIUyutV-94zbTuKu9NhlrhsEdlnH0tNLfCJnwjaV4-FEp1kOEGLxDfYiE4OClDDg0tNLfC47fnoD4-FEp1XStha4vhKWI7DOhnJFOl6Z7kbzgjhlLRFKLG4_odRN0b9ecr7BaMVa6qGuv9Uxj7rsj_kxYFhKghzH0uogDYXGK7E0L1NqBX",
     "days": "33,39",
     "at": [
      "3-23"
@@ -290,19 +292,20 @@
      "kein-kinderangebot": "33-44"
     }
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   },
   "seite:https://www.sanktmarkus-nuernberg.de/familien-kinder/": {
    "events": [],
-   "inputHash": "9b2a9d4be354059bcc84e5bee4713fb22e7da7514f5d5a050e3cca1702973151",
+   "inputHash": "6b48634b3519c20dbc7b7956c8698fe763cc0fc04e31c0d5b772b71063a6d009",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
+    "until": "2027-12-31",
     "excerpt": "4b327b2dc9e224aa",
-    "lines": "BKG8rHwB7KFTMeItFRAiP9SDxjSSOmiar628u3IIvJDw-M8QnuAkEODw-M8Q346fqoVevGa2GnML45aGcvDTGnML45agw-ZcVevGa2xjouwrmps9cUUpy8jykJmmlh9NhlrhsEdlnH0tNLfCJnwjaV4-FEp1kOEGLxDfYiE4OClDDg0tNLfC47fnoD4-FEp1XStha4vhKWI7mjU33QOl6Z7kbzgjhlLRFKLG4_odRN0b9ecr7BaMVa6qGuv9Uxj7rsj_kxYFhKghzH0uogDYXGK7E0L1NqBX",
+    "lines": "BKG8rHwB7KFTMeItFRAiP9SDxjSSOmiar628u3IIvJDw-M8QnuAkEODw-M8Q346fqoVevGa2GnML45aGcvDTGnML45agw-ZcVevGa2xjouwrmps9cUUpy8jykJmmlh9NhlrhsEdlnH0tNLfCJnwjaV4-FEp1kOEGLxDfYiE4OClDDg0tNLfC47fnoD4-FEp1XStha4vhKWI7DOhnJFOl6Z7kbzgjhlLRFKLG4_odRN0b9ecr7BaMVa6qGuv9Uxj7rsj_kxYFhKghzH0uogDYXGK7E0L1NqBX",
     "days": "24,30",
     "at": [],
     "other": {
@@ -311,7 +314,7 @@
      "ohne-termin": "8-12,18-21"
     }
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   },
   "kandidaten": {
    "events": [
@@ -320,6 +323,7 @@
      "venueId": "ev-st-markus-gibitzenhof",
      "title": "Offene Tür für Groß und Klein (Markuskirche)",
      "summary": "Offener Vormittagstreff zum Spielen mit dem Kleinkind, bei Kaffee und Gesellschaft. Einfach vorbeikommen, eine Anmeldung ist nicht nötig.",
+     "category": "treffs-cafes",
      "topics": [
       "elterntreff",
       "elterncafe"
@@ -329,7 +333,6 @@
      "cost": "kostenlos",
      "url": "https://www.evangelische-termine.de/detail-bt?ID=8286333",
      "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8286333",
-     "category": "treffs-cafes",
      "availability": {
       "status": "ohne-anmeldung",
       "note": "Offener Treff, einfach vorbeikommen"
@@ -357,7 +360,7 @@
    "inputHash": "f236bdc5feb0b4ffa63f7226ceb61952e90d491fd3dd4a04ffbb9187f565087b",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-22T08:58:50+01:00",
    "sources": [
     "evtermine"

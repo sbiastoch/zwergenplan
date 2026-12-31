@@ -2,15 +2,7 @@
 import { describe, expect, it } from "vitest";
 import type { Provider } from "../../../src/domain/schema.ts";
 import { extractPage } from "./html-extract.ts";
-import {
-  type CrawlFetch,
-  exploreSite,
-  findPages,
-  findScope,
-  kindOf,
-  MAX_FIND_FETCHES,
-  neverVisit,
-} from "./site-crawl.ts";
+import { type CrawlFetch, exploreSite, FIND_CRAWL, findPages, findScope, kindOf, neverVisit } from "./site-crawl.ts";
 
 const anbieter = (id: string, url: string, programme: string[]): Provider =>
   ({
@@ -81,7 +73,7 @@ describe("Erkundung im Modus alle", () => {
       "https://www.nuernberg.de/internet/c/kurse": html("<p>Kurse für Babys</p>"),
     });
     const scope = findScope(fund, catalog);
-    await exploreSite(scope, s.fetchOne, { maxFetches: MAX_FIND_FETCHES });
+    await exploreSite(scope, s.fetchOne, FIND_CRAWL);
     expect(s.log).toEqual([fund, "https://www.nuernberg.de/internet/c/kurse"]);
   });
 
@@ -95,7 +87,7 @@ describe("Erkundung im Modus alle", () => {
     for (let i = 0; i < 40; i++) pages[`https://s.de/k${i}`] = html(`<p>Kurs ${i}</p>`);
     const s = site(pages);
     const scope = findScope("https://s.de/kurse", []);
-    const crawl = await exploreSite(scope, s.fetchOne, { maxFetches: MAX_FIND_FETCHES });
+    const crawl = await exploreSite(scope, s.fetchOne, FIND_CRAWL);
     expect(crawl.fetches).toBe(20);
     expect(s.log.slice(0, 3)).toEqual(["https://s.de/kurse", "https://s.de/", "https://s.de/kontakt"]);
     const r = findPages(crawl, scope);
@@ -106,7 +98,7 @@ describe("Erkundung im Modus alle", () => {
 describe("findPages", () => {
   const run = async (pages: Record<string, string>, fund = "https://s.de/kurse") => {
     const scope = findScope(fund, []);
-    return findPages(await exploreSite(scope, site(pages).fetchOne, { maxFetches: MAX_FIND_FETCHES }), scope);
+    return findPages(await exploreSite(scope, site(pages).fetchOne, FIND_CRAWL), scope);
   };
 
   it("alle Seiten mit Text, Kontaktseite (Impressum) eingeschlossen; leere Nebenseite fällt still weg", async () => {
@@ -150,7 +142,7 @@ describe("findPages", () => {
           ? { ...(await s.fetchOne("https://s.de/")), url, finalUrl: "https://fremd.example.org/" }
           : r;
       },
-      { maxFetches: MAX_FIND_FETCHES },
+      FIND_CRAWL,
     );
     const r = findPages(crawl, scope);
     expect(r.ok && r.pages.map((p) => p.url)).toEqual(["https://s.de/kurse", "https://s.de/"]);
@@ -211,7 +203,7 @@ describe("Modus alle unverändert (Plan 0049, Nachtrag 5)", () => {
     const s = site(pages);
     const scope = findScope("https://s.de/kurse", []);
     // dieselben Grenzen wie `io/discover.ts`
-    const crawl = await exploreSite(scope, s.fetchOne, { maxFetches: MAX_FIND_FETCHES, rank: "alle" });
+    const crawl = await exploreSite(scope, s.fetchOne, FIND_CRAWL);
     // festgehalten auf dem Stand vor Nachtrag 5
     expect(s.log).toEqual(ORDER_ALLE);
     const r = findPages(crawl, scope);

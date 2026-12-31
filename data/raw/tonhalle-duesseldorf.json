@@ -2,26 +2,261 @@
  "version": 2,
  "units": {
   "seite:https://www.tonhalle.de/programm-fuer-kinder-und-familie": {
-   "events": [],
-   "inputHash": "08bacd5acf97b9c874d922f2faad96685f1235f7f4c5b1b0c73a7c64947a30f8",
+   "events": [
+    {
+     "providerId": "tonhalle-duesseldorf",
+     "venueId": "tonhalle-duesseldorf",
+     "title": "Himmelblau – Konzert für 0–2 Jahre (März 2027)",
+     "summary": "Musik mit Improvisation, Liedern, Rhythmen und Wiegenliedern für die Allerkleinsten, zum Zuhören und Mitsingen. Konzert im Trautvetter-Brückner-Saal.",
+     "category": "buehne",
+     "topics": [
+      "konzert",
+      "musik"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.tonhalle.de/veranstaltung/himmelblau/21555-himmelblau-fuer-0-2-jahre",
+     "sourceUrl": "https://www.tonhalle.de/programm-fuer-kinder-und-familie",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 24
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Tickets über tonhalle.de; Vorverkauf ab 07.01.2027, 10 Uhr"
+     },
+     "registrationWindow": {
+      "opens": "2027-01-07T10:00"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-01T10:00"
+       },
+       {
+        "start": "2027-03-01T11:30"
+       },
+       {
+        "start": "2027-03-01T14:00"
+       },
+       {
+        "start": "2027-03-01T16:00"
+       },
+       {
+        "start": "2027-03-02T10:00"
+       },
+       {
+        "start": "2027-03-02T11:30"
+       },
+       {
+        "start": "2027-03-02T14:00"
+       },
+       {
+        "start": "2027-03-02T16:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "tonhalle-duesseldorf",
+     "venueId": "tonhalle-duesseldorf",
+     "title": "Himmelblau – Konzert für 0–2 Jahre (Juni 2027)",
+     "summary": "Musikalische Entdeckungsreise mit Saiten- und Blasinstrumenten, ein Klangraum für die Allerkleinsten zum Lauschen und Träumen.",
+     "category": "buehne",
+     "topics": [
+      "konzert",
+      "musik"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.tonhalle.de/veranstaltung/himmelblau/21563-himmelblau-fuer-0-2-jahre",
+     "sourceUrl": "https://www.tonhalle.de/programm-fuer-kinder-und-familie",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 24
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Tickets über tonhalle.de; Vorverkauf ab 13.05.2027, 10 Uhr"
+     },
+     "registrationWindow": {
+      "opens": "2027-05-13T10:00"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-06-28T10:00"
+       },
+       {
+        "start": "2027-06-28T11:30"
+       },
+       {
+        "start": "2027-06-28T14:00"
+       },
+       {
+        "start": "2027-06-28T16:00"
+       },
+       {
+        "start": "2027-06-29T10:00"
+       },
+       {
+        "start": "2027-06-29T11:30"
+       },
+       {
+        "start": "2027-06-29T14:00"
+       },
+       {
+        "start": "2027-06-29T16:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "tonhalle-duesseldorf",
+     "venueId": "tonhalle-duesseldorf",
+     "title": "Sterntaler – Konzert für 2–4 Jahre (März 2027)",
+     "summary": "Konzert mit Schauspiel, Gesang und Musik rund um einen hartnäckigen Ohrwurm, den das Orchester gemeinsam weiterspinnt.",
+     "category": "buehne",
+     "topics": [
+      "konzert",
+      "theater",
+      "musik"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.tonhalle.de/veranstaltung/sterntaler/21572-sterntaler-fuer-2-4-jahre",
+     "sourceUrl": "https://www.tonhalle.de/programm-fuer-kinder-und-familie",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Tickets über tonhalle.de; Vorverkauf ab 07.01.2027, 10 Uhr"
+     },
+     "registrationWindow": {
+      "opens": "2027-01-07T10:00"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-03T16:00"
+       },
+       {
+        "start": "2027-03-04T16:00"
+       },
+       {
+        "start": "2027-03-05T16:00"
+       },
+       {
+        "start": "2027-03-06T16:00"
+       },
+       {
+        "start": "2027-03-07T16:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "tonhalle-duesseldorf",
+     "venueId": "tonhalle-duesseldorf",
+     "title": "Sterntaler – für alle ab 2 Jahren: Was bleibt (Familienmusikwoche)",
+     "summary": "Geschichte mit Schauspiel und Live-Musik: Lumi sucht im Wald ein verschwundenes Echo. Kinder ab 2 Jahren und ihre Begleitung schauen zu.",
+     "category": "buehne",
+     "topics": [
+      "konzert",
+      "theater"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.tonhalle.de/veranstaltung/sterntaler/21591-sterntaler-fuer-2-4-jahre",
+     "sourceUrl": "https://www.tonhalle.de/programm-fuer-kinder-und-familie",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Karten über tonhalle.de (Konzertkasse); Vorverkauf ab 13.05.2027, 10 Uhr"
+     },
+     "registrationWindow": {
+      "opens": "2027-05-13T10:00"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-06-30T16:00"
+       },
+       {
+        "start": "2027-07-01T16:00"
+       },
+       {
+        "start": "2027-07-02T16:00"
+       },
+       {
+        "start": "2027-07-03T16:00"
+       },
+       {
+        "start": "2027-07-04T16:00"
+       }
+      ]
+     }
+    }
+   ],
+   "inputHash": "59307414953b1dca92785d755b8dbc5ab53bfc78fc504c41d3bf73f27de27c60",
    "model": "haiku",
-   "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:47:04+01:00",
-   "changedAt": "2026-12-28T23:04:11+01:00",
+   "status": "ok",
+   "checkedAt": "2026-12-31T10:56:19+01:00",
+   "changedAt": "2026-12-31T09:55:34+01:00",
    "read": {
-    "whole": "2026-12-28T23:04:11+01:00",
-    "excerpt": "542bf5b9cf0ba197",
-    "lines": "wxAlxRwB7KFTtqUWmxk4NyrGO5wOU--nrHGU-nrHGU-Rc-0F-Rc-0F9TYBgJ9TYBgJFTn4NRFTn4NR-nrHGU-nrHGU-Rc-0F-Rc-0F9TYBgJ9TYBgJFTn4NRFTn4NR6gK7lLlxkhwvtJpIZU_FslByc7fJ8zwzTxkuKMuyIT-Rc-0FGnu5T6icgTDSua2cqROSPNhCrvI4SgpMBxUtxG-3mb-GzWRMu2Ii_hsrBgh4xct0Wn6jFosWq1zkMJcrw72tUGH6cbfAfHb0EfJiz7_dPekVgZhPOR-RUEqMgga3hX6cfu17w2sR_u1ncZDgu49I7irwOUnF-Eyi53pf4hjloSNe-87w_oc7uKYFGSTgsQhwauycMjYQZjvENaAj_lFTn4NR-bjMaYaIWwD-PxgO1lxbFNQRhokYebuJ-gAhZN1VbGzpEnaGb23Ij6DwC8ss19va8KvcuUzi7FwQBlSQM-jsvcuUzi7FwQBlzvEpOy7FwQBlWiR2C2zvEpOy7FwQBl3xUSQX7FwQBlSQM-js3xUSQX7FwQBlmhdT6y7FwQBlSQM-jsmhdT6y7FwQBlLRLQBY7FwQBlSQM-jsLRLQBY7FwQBldUbO5A7FwQBlSQM-jsdUbO5A7FwQBl-1G0iLLRLQBYL22QqraEiIwOL22QqraEiIwOL22QqraEiIwOL22Qqrq132JbL22Qqrq132JbakY_KQLRLQBYL22QqraEiIwOL22QqraEiIwOL22QqraEiIwOL22Qqrq132JbL22Qqrq132JbvcuUzi1BYAZjaEiIwOF5V0G0aEiIwOMh-_dsaEiIwOcgn_kPq132Jb1BYAZjq132JbakY_KQvcuUzi1BYAZjaEiIwOF5V0G0aEiIwOMh-_dsaEiIwOcgn_kPq132Jb1BYAZjq132JbU9lRwZ1BYAZj1BYAZjakY_KQU9lRwZ1BYAZj1BYAZjdUbO5AF5V0G0F5V0G0akY_KQdUbO5AF5V0G0F5V0G03xUSQXMh-_dsaEiIwOcgn_kPaEiIwOZ_iUQ2aEiIwOZ_iUQ2Mh-_dsq132JbakY_KQ3xUSQXMh-_dsaEiIwOcgn_kPaEiIwOZ_iUQ2aEiIwOZ_iUQ2Mh-_dsq132Jb8ZHH46Z_iUQ2Z_iUQ2akY_KQ8ZHH46Z_iUQ2Z_iUQ2N7gCPZLRLQBYdhmORjaEiIwOdhmORjaEiIwOdhmORjaEiIwOdhmORjq132JbdhmORjq132JbZAh8b0LRLQBYdhmORjaEiIwOdhmORjaEiIwOdhmORjaEiIwOdhmORjq132JbdhmORjq132Jb3xUSQXP_fNbkaEiIwOI4l8xCaEiIwOPVheoWaEiIwOPVheoWP_fNbkq132JbZAh8b03xUSQXP_fNbkaEiIwOI4l8xCaEiIwOPVheoWaEiIwOPVheoWP_fNbkq132JbvcuUziFQKjpraEiIwOXPWj5naEiIwOI4l8xCaEiIwOPVheoWq132JbFQKjprq132JbZAh8b0vcuUziFQKjpraEiIwOXPWj5naEiIwOI4l8xCaEiIwOPVheoWq132JbFQKjprq132JbmhdT6yFQKjprFQKjprZAh8b0mhdT6yFQKjprFQKjpr8ZHH467MvyLf7MvyLfZAh8b08ZHH467MvyLf7MvyLfdUbO5A7MvyLf7MvyLf7NI08BdUbO5A7MvyLf7MvyLfEydPqbRXq95wcybgPKcybgPKEcFj_ORXq95wcybgPKcybgPK466j9hdjJCtJdjJCtJEcFj_O466j9hdjJCtJdjJCtJqwcFJwWXbg5UchTGLsdGCgC1LiAR2WF1uNzpzKjJT8PzMeww",
-    "at": [],
+    "whole": "2026-12-31T09:55:34+01:00",
+    "until": "2027-12-31",
+    "excerpt": "97cd53d1bb51754c",
+    "lines": "wxAlxRwB7KFTtqUWmxO5wOU-k4NyrG-nrHGU-nrHGU-Rc-0F-Rc-0F9TYBgJ9TYBgJFTn4NRFTn4NR-nrHGU-nrHGU-Rc-0F-Rc-0F9TYBgJ9TYBgJFTn4NRFTn4NR6gK7lLlxkhwvtJpIZU_FslByc7fJ8zwzTxkuKMuyIT-Rc-0FGnu5T6icgTDSua2cqROSPNhCrvI4SgpMBxUtxG-3mb-GzWRMu2Ii_hsrBgh4xct0Wn6jFosWq1zkMJcrw72tUGH6cbfAfHb0EfJiz7_dPekVgZhPOR-RUEqMgga3hX6cfu17w2sR_u1ncZDgu49I7irwOUnF-Eyi53pf4hjloSNe-87w_oc7uKYFGSTgsQhwauycMjYQZjvENaAj_lFTn4NR-bjMaYaIWwD-PxgO1lxbFNQRhokYebuJ-gAhZN1VbGzpEnaGb23Ij6DwC8ss19va8KvcuUzi7FwQBlSQM-jsvcuUzi7FwQBlzvEpOy7FwQBlWiR2C2zvEpOy7FwQBl3xUSQX7FwQBlSQM-js3xUSQX7FwQBlmhdT6y7FwQBlSQM-jsmhdT6y7FwQBlLRLQBY7FwQBlSQM-jsLRLQBY7FwQBldUbO5A7FwQBlSQM-jsdUbO5A7FwQBl-1G0iLLRLQBYL22QqraEiIwOL22QqraEiIwOL22QqraEiIwOL22Qqrq132JbL22Qqrq132JbakY_KQLRLQBYL22QqraEiIwOL22QqraEiIwOL22QqraEiIwOL22Qqrq132JbL22Qqrq132JbvcuUzi1BYAZjaEiIwOF5V0G0aEiIwOMh-_dsaEiIwOcgn_kPq132Jb1BYAZjq132JbakY_KQvcuUzi1BYAZjaEiIwOF5V0G0aEiIwOMh-_dsaEiIwOcgn_kPq132Jb1BYAZjq132JbU9lRwZ1BYAZj1BYAZjakY_KQU9lRwZ1BYAZj1BYAZjdUbO5AF5V0G0F5V0G0akY_KQdUbO5AF5V0G0F5V0G03xUSQXMh-_dsaEiIwOcgn_kPaEiIwOZ_iUQ2aEiIwOZ_iUQ2Mh-_dsq132JbakY_KQ3xUSQXMh-_dsaEiIwOcgn_kPaEiIwOZ_iUQ2aEiIwOZ_iUQ2Mh-_dsq132Jb8ZHH46Z_iUQ2Z_iUQ2akY_KQ8ZHH46Z_iUQ2Z_iUQ2N7gCPZLRLQBYdhmORjaEiIwOdhmORjaEiIwOdhmORjaEiIwOdhmORjq132JbdhmORjq132JbZAh8b0LRLQBYdhmORjaEiIwOdhmORjaEiIwOdhmORjaEiIwOdhmORjq132JbdhmORjq132Jb3xUSQXP_fNbkaEiIwOI4l8xCaEiIwOPVheoWaEiIwOPVheoWP_fNbkq132JbZAh8b03xUSQXP_fNbkaEiIwOI4l8xCaEiIwOPVheoWaEiIwOPVheoWP_fNbkq132JbvcuUziFQKjpraEiIwOXPWj5naEiIwOI4l8xCaEiIwOPVheoWq132JbFQKjprq132JbZAh8b0vcuUziFQKjpraEiIwOXPWj5naEiIwOI4l8xCaEiIwOPVheoWq132JbFQKjprq132JbmhdT6yFQKjprFQKjprZAh8b0mhdT6yFQKjprFQKjpr8ZHH467MvyLf7MvyLfZAh8b08ZHH467MvyLf7MvyLfdUbO5A7MvyLf7MvyLf7NI08BdUbO5A7MvyLf7MvyLfEydPqbRXq95wcybgPKcybgPKEcFj_ORXq95wcybgPKcybgPK466j9hdjJCtJdjJCtJEcFj_O466j9hdjJCtJdjJCtJqwcFJwWXbg5UchTGLsdGCgC1LiAR2WF1uNzpzKjJT8PzMeww",
+    "at": [
+     "107-130",
+     "196-219",
+     "131-153",
+     "241-263"
+    ],
     "other": {
      "ab-3": "161-195,220-240,271-299",
      "ohne-kind": "154-160,264-270",
      "vorbei": "76-106",
-     "kein-kinderangebot": "306",
-     "ohne-termin": "107-153,196-219,241-263"
+     "kein-kinderangebot": "300-307"
+    },
+    "details": {
+     "https://www.tonhalle.de/veranstaltung/sterntaler/21526-sterntaler-fuer-2-4-jahre": "bwvQCLsM",
+     "https://www.tonhalle.de/veranstaltung/sternschnuppen/21480-ente-tod-und-tulpe": "ft7UtQCd",
+     "https://www.tonhalle.de/veranstaltung/plutino/21544-plutino-fuer-4-6-jahre": "-v0NSalT",
+     "https://www.tonhalle.de/veranstaltung/ultraschall/21543-ultraschall-musik-yoga": "pYjpM3Vg",
+     "https://www.tonhalle.de/veranstaltung/himmelblau/21535-himmelblau-fuer-0-2-jahre": "h8WlA6ic",
+     "https://www.tonhalle.de/veranstaltung/plutino/21551-relaxed-performance-fuer-familien": "lR_vhMt_",
+     "https://www.tonhalle.de/veranstaltung/himmelblau/21555-himmelblau-fuer-0-2-jahre": "3aVOrNBL",
+     "https://www.tonhalle.de/veranstaltung/sterntaler/21572-sterntaler-fuer-2-4-jahre": "x1Z7I1od",
+     "https://www.tonhalle.de/veranstaltung/ultraschall/21553-ultraschall-musik-yoga-fuer-schwangere": "MCbS-h8g",
+     "https://www.tonhalle.de/veranstaltung/plutino/21588-relaxed-performance-fuer-familien": "WzFOQ9Xj",
+     "https://www.tonhalle.de/veranstaltung/plutino/21585-plutino-fuer-4-6-jahre": "OGE8rsQv",
+     "https://www.tonhalle.de/veranstaltung/sternschnuppen/21481-sternschnuppe-ab-6-jahren": "-dt4HEbH",
+     "https://www.tonhalle.de/veranstaltung/himmelblau/21563-himmelblau-fuer-0-2-jahre": "-tiY8ykV",
+     "https://www.tonhalle.de/veranstaltung/plutino/21602-plutino-fuer-4-6-jahre": "-qhAPWsW",
+     "https://www.tonhalle.de/veranstaltung/sterntaler/21591-sterntaler-fuer-2-4-jahre": "touZCBgy",
+     "https://www.tonhalle.de/veranstaltung/ultraschall/21554-ultraschall-musik-yoga": "WG0cmIt_",
+     "https://www.tonhalle.de/veranstaltung/sternschnuppen/21482-sternschnuppe-ab-6-jahren": "XRD5tz_x",
+     "https://www.tonhalle.de/veranstaltung/plutino/21604-relaxed-performance-fuer-familien": "7nlfvxrp",
+     "https://www.tonhalle.de/veranstaltung/junior-sternzeichen/21523-junior-sternzeichen-fruehlingserwachen": "Yl8um5O2",
+     "https://www.tonhalle.de/veranstaltung/junior-sternzeichen/21524-junior-sternzeichen-der-berg-ruft": "b6Doqhb7"
     }
    },
-   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   }
  }
 }

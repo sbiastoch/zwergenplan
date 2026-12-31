@@ -36,7 +36,7 @@ Der Nachtlauf (Plan 0032) liest nur Felder, keine Notizen. Je Seite:
 - Bei jedem neuen Host `/llms.txt` lesen: Was sie Sprachmodellen untersagt, gilt für uns, auch wo robots.txt den Abruf erlaubt (ADR 0054). Sperrt nur die robots.txt KI-Dienste mit Namen, uns aber nicht, bleibt der Anbieter.
 - Ein `anbieter` ohne `coveredBy` braucht eine Seite mit `use: termine` ohne `blocked`. Veröffentlicht er keine Termine, bleibt er mit `skipCrawl: { reason, since }` im Katalog (in der Anbieterübersicht, ohne Abruf); `use` steht dann ehrlich auf `info`.
 - Abgerufen werden nur `anbieter` ohne `coveredBy`/`skipCrawl`. `programme` von Sammelkalendern und Verzeichnissen ist Doku für die Pflege. Bei `coveredBy` auf evangelische-termine bleibt die URL mit `vid=` Pflicht, sie ist der Zuordnungsschlüssel.
-- Folgeseiten einer Liste (Seite 2, 3, …) gehören **nicht** in den Katalog: Der Nachtlauf blättert sie selbst durch (ADR 0050), außer bei `render: browser`. Einen eigenen Eintrag braucht nur, was keine Fortsetzung derselben Liste ist. Kursseiten nennt `detail` mit dem gemeinsamen Anfang ihrer Adressen; anderen Links folgt der Crawler nie. Eine URL, die nur in einer Notiz steht, sieht er nicht.
+- Folgeseiten einer Liste (Seite 2, 3, …) gehören **nicht** in den Katalog: Der Nachtlauf blättert sie selbst durch (ADR 0050 und 0064), auch bei `render: browser`. Einen eigenen Eintrag braucht nur, was keine Fortsetzung derselben Liste ist. Kursseiten nennt `detail` mit dem gemeinsamen Anfang ihrer Adressen; anderen Links folgt der Crawler nie. Eine URL, die nur in einer Notiz steht, sieht er nicht.
 - `detail` so eng wie möglich wählen: `pnpm pipeline fetch-page <url> --links` zeigt, welche Links passen. Jede Seite kostet jede Nacht einen Abruf.
 
 ## Orte (`venues`)

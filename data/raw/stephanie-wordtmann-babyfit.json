@@ -8,6 +8,7 @@
      "venueId": "stephanie-wordtmann-babyfit",
      "title": "Babyfit 4–8 Monate, Di 09:00 (Bloherfelde, ab 05.01.2027)",
      "summary": "Babykurs mit wöchentlich wechselnden Spielinseln für Tastsinn und Wahrnehmung, dazu Entwicklungsinfos und Austausch unter den Eltern. Stornierung ist bis vier Wochen vor Kursbeginn möglich, versäumte Stunden lassen sich nicht nachholen.",
+     "category": "babykurse",
      "topics": [
       "eltern-kind-gruppe",
       "bewegung"
@@ -18,7 +19,6 @@
      "price": "195 €",
      "url": "https://stephanie-wordtmann.de/babyfit/",
      "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-     "category": "babykurse",
      "age": {
       "minMonths": 4,
       "maxMonths": 8
@@ -43,6 +43,7 @@
      "venueId": "stephanie-wordtmann-babyfit",
      "title": "Babyfit 8–18 Monate, Di 10:30 (Bloherfelde, ab 05.01.2027)",
      "summary": "Babykurs mit wöchentlich wechselnden Spielinseln für Tastsinn und Wahrnehmung, dazu Entwicklungsinfos und Austausch unter den Eltern. Stornierung ist bis vier Wochen vor Kursbeginn möglich, versäumte Stunden lassen sich nicht nachholen.",
+     "category": "babykurse",
      "topics": [
       "eltern-kind-gruppe",
       "bewegung"
@@ -53,7 +54,6 @@
      "price": "195 €",
      "url": "https://stephanie-wordtmann.de/babyfit/",
      "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-     "category": "babykurse",
      "age": {
       "minMonths": 8,
       "maxMonths": 18
@@ -78,6 +78,7 @@
      "venueId": "stephanie-wordtmann-babyfit",
      "title": "Babyfit 4–8 Monate, Mo 09:00 (Bloherfelde, ab 11.01.2027)",
      "summary": "Babykurs mit wöchentlich wechselnden Spielinseln für Tastsinn und Wahrnehmung, dazu Entwicklungsinfos und Austausch unter den Eltern. Stornierung ist bis vier Wochen vor Kursbeginn möglich, versäumte Stunden lassen sich nicht nachholen.",
+     "category": "babykurse",
      "topics": [
       "eltern-kind-gruppe",
       "bewegung"
@@ -88,7 +89,6 @@
      "price": "195 €",
      "url": "https://stephanie-wordtmann.de/babyfit/",
      "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-     "category": "babykurse",
      "age": {
       "minMonths": 4,
       "maxMonths": 8
@@ -113,6 +113,7 @@
      "venueId": "stephanie-wordtmann-babyfit",
      "title": "Babyfit 8–18 Monate, Mo 10:30 (Bloherfelde, ab 11.01.2027)",
      "summary": "Babykurs mit wöchentlich wechselnden Spielinseln für Tastsinn und Wahrnehmung, dazu Entwicklungsinfos und Austausch unter den Eltern. Stornierung ist bis vier Wochen vor Kursbeginn möglich, versäumte Stunden lassen sich nicht nachholen.",
+     "category": "babykurse",
      "topics": [
       "eltern-kind-gruppe",
       "bewegung"
@@ -123,7 +124,6 @@
      "price": "195 €",
      "url": "https://stephanie-wordtmann.de/babyfit/",
      "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-     "category": "babykurse",
      "age": {
       "minMonths": 8,
       "maxMonths": 18
@@ -148,6 +148,7 @@
      "venueId": "stephanie-wordtmann-babyfit-2",
      "title": "Babyfit 4–8 Monate, Mi 09:00 (Tweelbäke, ab 20.01.2027)",
      "summary": "Babykurs mit wöchentlich wechselnden Spielinseln für Tastsinn und Wahrnehmung, dazu Entwicklungsinfos und Austausch unter den Eltern. Stornierung ist bis vier Wochen vor Kursbeginn möglich, versäumte Stunden lassen sich nicht nachholen.",
+     "category": "babykurse",
      "topics": [
       "eltern-kind-gruppe",
       "bewegung"
@@ -158,7 +159,6 @@
      "price": "195 €",
      "url": "https://stephanie-wordtmann.de/babyfit/",
      "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-     "category": "babykurse",
      "age": {
       "minMonths": 4,
       "maxMonths": 8
@@ -183,6 +183,7 @@
      "venueId": "stephanie-wordtmann-babyfit-2",
      "title": "Babyfit 8–18 Monate, Mi 10:30 (Tweelbäke, ab 20.01.2027)",
      "summary": "Babykurs mit wöchentlich wechselnden Spielinseln für Tastsinn und Wahrnehmung, dazu Entwicklungsinfos und Austausch unter den Eltern. Stornierung ist bis vier Wochen vor Kursbeginn möglich, versäumte Stunden lassen sich nicht nachholen.",
+     "category": "babykurse",
      "topics": [
       "eltern-kind-gruppe",
       "bewegung"
@@ -193,7 +194,6 @@
      "price": "195 €",
      "url": "https://stephanie-wordtmann.de/babyfit/",
      "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-     "category": "babykurse",
      "age": {
       "minMonths": 8,
       "maxMonths": 18
@@ -218,6 +218,7 @@
      "venueId": "stephanie-wordtmann-babyfit-kleine-amalie-oldenburg",
      "title": "Babyfit 4–8 Monate, Di 09:00 (Kleine Amalie, ab 23.02.2027)",
      "summary": "Babykurs mit wöchentlich wechselnden Spielinseln für Tastsinn und Wahrnehmung, dazu Entwicklungsinfos und Austausch unter den Eltern. Stornierung ist bis vier Wochen vor Kursbeginn möglich, versäumte Stunden lassen sich nicht nachholen.",
+     "category": "babykurse",
      "topics": [
       "eltern-kind-gruppe",
       "bewegung"
@@ -228,7 +229,6 @@
      "price": "195 €",
      "url": "https://stephanie-wordtmann.de/babyfit/",
      "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-     "category": "babykurse",
      "age": {
       "minMonths": 4,
       "maxMonths": 8
@@ -253,6 +253,7 @@
      "venueId": "stephanie-wordtmann-babyfit-kleine-amalie-oldenburg",
      "title": "Babyfit 8–18 Monate, Di 10:30 (Kleine Amalie, ab 23.02.2027)",
      "summary": "Babykurs mit wöchentlich wechselnden Spielinseln für Tastsinn und Wahrnehmung, dazu Entwicklungsinfos und Austausch unter den Eltern. Stornierung ist bis vier Wochen vor Kursbeginn möglich, versäumte Stunden lassen sich nicht nachholen.",
+     "category": "babykurse",
      "topics": [
       "eltern-kind-gruppe",
       "bewegung"
@@ -263,7 +264,6 @@
      "price": "195 €",
      "url": "https://stephanie-wordtmann.de/babyfit/",
      "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-     "category": "babykurse",
      "age": {
       "minMonths": 8,
       "maxMonths": 18
@@ -288,6 +288,7 @@
      "venueId": "stephanie-wordtmann-babyfit-hebammenpraxis-he-y-oldenburg",
      "title": "Babyfit 4–8 Monate, Fr 09:00 (HE:Y Nadorst, ab 05.03.2027)",
      "summary": "Babykurs mit wöchentlich wechselnden Spielinseln für Tastsinn und Wahrnehmung, dazu Entwicklungsinfos und Austausch unter den Eltern. Stornierung ist bis vier Wochen vor Kursbeginn möglich, versäumte Stunden lassen sich nicht nachholen.",
+     "category": "babykurse",
      "topics": [
       "eltern-kind-gruppe",
       "bewegung"
@@ -298,7 +299,6 @@
      "price": "195 €",
      "url": "https://stephanie-wordtmann.de/babyfit/",
      "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-     "category": "babykurse",
      "age": {
       "minMonths": 4,
       "maxMonths": 8
@@ -323,6 +323,7 @@
      "venueId": "stephanie-wordtmann-babyfit-hebammenpraxis-he-y-oldenburg",
      "title": "Babyfit 8–18 Monate, Fr 10:30 (HE:Y Nadorst, ab 05.03.2027)",
      "summary": "Babykurs mit wöchentlich wechselnden Spielinseln für Tastsinn und Wahrnehmung, dazu Entwicklungsinfos und Austausch unter den Eltern. Stornierung ist bis vier Wochen vor Kursbeginn möglich, versäumte Stunden lassen sich nicht nachholen.",
+     "category": "babykurse",
      "topics": [
       "eltern-kind-gruppe",
       "bewegung"
@@ -333,7 +334,6 @@
      "price": "195 €",
      "url": "https://stephanie-wordtmann.de/babyfit/",
      "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-     "category": "babykurse",
      "age": {
       "minMonths": 8,
       "maxMonths": 18
@@ -358,6 +358,7 @@
      "venueId": "stephanie-wordtmann-babyfit",
      "title": "Babyfit 4–8 Monate, Di 09:00 (Bloherfelde, ab 23.03.2027)",
      "summary": "Babykurs mit wöchentlich wechselnden Spielinseln für Tastsinn und Wahrnehmung, dazu Entwicklungsinfos und Austausch unter den Eltern. Stornierung ist bis vier Wochen vor Kursbeginn möglich, versäumte Stunden lassen sich nicht nachholen.",
+     "category": "babykurse",
      "topics": [
       "eltern-kind-gruppe",
       "bewegung"
@@ -368,7 +369,6 @@
      "price": "195 €",
      "url": "https://stephanie-wordtmann.de/babyfit/",
      "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-     "category": "babykurse",
      "age": {
       "minMonths": 4,
       "maxMonths": 8
@@ -393,6 +393,7 @@
      "venueId": "stephanie-wordtmann-babyfit",
      "title": "Babyfit 8–18 Monate, Di 10:30 (Bloherfelde, ab 23.03.2027)",
      "summary": "Babykurs mit wöchentlich wechselnden Spielinseln für Tastsinn und Wahrnehmung, dazu Entwicklungsinfos und Austausch unter den Eltern. Stornierung ist bis vier Wochen vor Kursbeginn möglich, versäumte Stunden lassen sich nicht nachholen.",
+     "category": "babykurse",
      "topics": [
       "eltern-kind-gruppe",
       "bewegung"
@@ -403,7 +404,6 @@
      "price": "195 €",
      "url": "https://stephanie-wordtmann.de/babyfit/",
      "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-     "category": "babykurse",
      "age": {
       "minMonths": 8,
       "maxMonths": 18
@@ -428,6 +428,7 @@
      "venueId": "stephanie-wordtmann-babyfit",
      "title": "Babyfit 4–8 Monate, Mo 09:00 (Bloherfelde, ab 05.04.2027)",
      "summary": "Babykurs mit wöchentlich wechselnden Spielinseln für Tastsinn und Wahrnehmung, dazu Entwicklungsinfos und Austausch unter den Eltern. Stornierung ist bis vier Wochen vor Kursbeginn möglich, versäumte Stunden lassen sich nicht nachholen.",
+     "category": "babykurse",
      "topics": [
       "eltern-kind-gruppe",
       "bewegung"
@@ -438,7 +439,6 @@
      "price": "195 €",
      "url": "https://stephanie-wordtmann.de/babyfit/",
      "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-     "category": "babykurse",
      "age": {
       "minMonths": 4,
       "maxMonths": 8
@@ -463,6 +463,7 @@
      "venueId": "stephanie-wordtmann-babyfit",
      "title": "Babyfit 8–18 Monate, Mo 10:30 (Bloherfelde, ab 05.04.2027)",
      "summary": "Babykurs mit wöchentlich wechselnden Spielinseln für Tastsinn und Wahrnehmung, dazu Entwicklungsinfos und Austausch unter den Eltern. Stornierung ist bis vier Wochen vor Kursbeginn möglich, versäumte Stunden lassen sich nicht nachholen.",
+     "category": "babykurse",
      "topics": [
       "eltern-kind-gruppe",
       "bewegung"
@@ -473,7 +474,6 @@
      "price": "195 €",
      "url": "https://stephanie-wordtmann.de/babyfit/",
      "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-     "category": "babykurse",
      "age": {
       "minMonths": 8,
       "maxMonths": 18
@@ -498,6 +498,7 @@
      "venueId": "stephanie-wordtmann-babyfit-2",
      "title": "Babyfit 4–8 Monate, Mi 09:00 (Tweelbäke, ab 07.04.2027)",
      "summary": "Babykurs mit wöchentlich wechselnden Spielinseln für Tastsinn und Wahrnehmung, dazu Entwicklungsinfos und Austausch unter den Eltern. Stornierung ist bis vier Wochen vor Kursbeginn möglich, versäumte Stunden lassen sich nicht nachholen.",
+     "category": "babykurse",
      "topics": [
       "eltern-kind-gruppe",
       "bewegung"
@@ -508,7 +509,6 @@
      "price": "195 €",
      "url": "https://stephanie-wordtmann.de/babyfit/",
      "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-     "category": "babykurse",
      "age": {
       "minMonths": 4,
       "maxMonths": 8
@@ -533,6 +533,7 @@
      "venueId": "stephanie-wordtmann-babyfit-2",
      "title": "Babyfit 8–18 Monate, Mi 10:30 (Tweelbäke, ab 07.04.2027)",
      "summary": "Babykurs mit wöchentlich wechselnden Spielinseln für Tastsinn und Wahrnehmung, dazu Entwicklungsinfos und Austausch unter den Eltern. Stornierung ist bis vier Wochen vor Kursbeginn möglich, versäumte Stunden lassen sich nicht nachholen.",
+     "category": "babykurse",
      "topics": [
       "eltern-kind-gruppe",
       "bewegung"
@@ -543,7 +544,6 @@
      "price": "195 €",
      "url": "https://stephanie-wordtmann.de/babyfit/",
      "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-     "category": "babykurse",
      "age": {
       "minMonths": 8,
       "maxMonths": 18
@@ -567,7 +567,7 @@
    "inputHash": "710fa1e1e85566582e895465046a7181295650aef2494ad81931eadcb831aa62",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T10:21:04+01:00",
+   "checkedAt": "2026-12-31T11:10:58+01:00",
    "changedAt": "2026-12-29T21:25:58+01:00",
    "read": {
     "whole": "2026-12-30T07:59:40+01:00",
@@ -604,6 +604,7 @@
      "venueId": "stephanie-wordtmann-babyfit",
      "title": "Kinderfit 1,5–3 J., Mo ab 11.01.2027 (Kurs 05)",
      "summary": "Kurs für Kleinkinder, jeweils mit einer Bezugsperson: wöchentlich wechselnde Spiel- und Bewegungsthemen, Balance- und Feinmotorik, Basteln und Austausch für Eltern. Versäumte Termine werden nicht nachgeholt.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "bewegung",
       "spielgruppe"
@@ -614,7 +615,6 @@
      "price": "195 € (10 Termine), mit Epassi 70 €",
      "url": "https://stephanie-wordtmann.de/kinderfit/",
      "sourceUrl": "https://stephanie-wordtmann.de/kinderfit/",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -639,6 +639,7 @@
      "venueId": "stephanie-wordtmann-babyfit-2",
      "title": "Kinderfit 1,5–3 J., Do ab 11.02.2027 (Kurs 01)",
      "summary": "Kurs für Kleinkinder, jeweils mit einer Bezugsperson: wöchentlich wechselnde Spiel- und Bewegungsthemen, Balance- und Feinmotorik, Basteln und Austausch für Eltern. Versäumte Termine werden nicht nachgeholt.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "bewegung",
       "spielgruppe"
@@ -649,7 +650,6 @@
      "price": "195 € (10 Termine), mit Epassi 70 €",
      "url": "https://stephanie-wordtmann.de/kinderfit/",
      "sourceUrl": "https://stephanie-wordtmann.de/kinderfit/",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -674,6 +674,7 @@
      "venueId": "stephanie-wordtmann-babyfit-2",
      "title": "Kinderfit 1,5–3 J., Do ab 13.05.2027 (Kurs 02)",
      "summary": "Kurs für Kleinkinder, jeweils mit einer Bezugsperson: wöchentlich wechselnde Spiel- und Bewegungsthemen, Balance- und Feinmotorik, Basteln und Austausch für Eltern. Versäumte Termine werden nicht nachgeholt.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "bewegung",
       "spielgruppe"
@@ -684,7 +685,6 @@
      "price": "195 € (10 Termine), mit Epassi 70 €",
      "url": "https://stephanie-wordtmann.de/kinderfit/",
      "sourceUrl": "https://stephanie-wordtmann.de/kinderfit/",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -709,6 +709,7 @@
      "venueId": "stephanie-wordtmann-babyfit-2",
      "title": "Kinderfit 1,5–3 J., Do ab 26.08.2027 (Kurs 03)",
      "summary": "Kurs für Kleinkinder, jeweils mit einer Bezugsperson: wöchentlich wechselnde Spiel- und Bewegungsthemen, Balance- und Feinmotorik, Basteln und Austausch für Eltern. Versäumte Termine werden nicht nachgeholt.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "bewegung",
       "spielgruppe"
@@ -719,7 +720,6 @@
      "price": "195 € (10 Termine), mit Epassi 70 €",
      "url": "https://stephanie-wordtmann.de/kinderfit/",
      "sourceUrl": "https://stephanie-wordtmann.de/kinderfit/",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -744,6 +744,7 @@
      "venueId": "stephanie-wordtmann-babyfit-2",
      "title": "Kinderfit 1,5–3 J., Do ab 11.11.2027 (Kurs 04)",
      "summary": "Kurs für Kleinkinder, jeweils mit einer Bezugsperson: wöchentlich wechselnde Spiel- und Bewegungsthemen, Balance- und Feinmotorik, Basteln und Austausch für Eltern. Versäumte Termine werden nicht nachgeholt.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "bewegung",
       "spielgruppe"
@@ -754,7 +755,6 @@
      "price": "195 € (10 Termine), mit Epassi 70 €",
      "url": "https://stephanie-wordtmann.de/kinderfit/",
      "sourceUrl": "https://stephanie-wordtmann.de/kinderfit/",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -778,7 +778,7 @@
    "inputHash": "661a66b7c28cb4444e5cd8dfffc2913dbc85eb9e198163e0d6066fd7a8fb2350",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T10:21:04+01:00",
+   "checkedAt": "2026-12-31T11:10:58+01:00",
    "changedAt": "2026-12-29T21:25:58+01:00",
    "read": {
     "whole": "2026-12-30T07:59:40+01:00",
@@ -801,6 +801,7 @@
      "venueId": "stephanie-wordtmann-babyfit-2",
      "title": "Babymassage meets Baby-Yoga, donnerstags 9:00 (Tweelbäke)",
      "summary": "Indische Babymassage kombiniert mit spielerischer Baby-Yoga für Babys ab 4 Wochen bis 6 Monate, vor allem für nicht mobile Babys. Der Kurs umfasst 6 Termine à 45 Minuten, ein Startdatum nennt die Seite nicht. Babydecke oder Handtuch und eine Einmalwickelunterlage mitbringen.",
+     "category": "babykurse",
      "topics": [
       "babymassage",
       "yoga-mit-baby"
@@ -811,7 +812,6 @@
      "price": "95,00 € inkl. 19 % MwSt (Epassi-Mitglieder 30 €)",
      "url": "https://stephanie-wordtmann.de/babymassagekurs-meets-baby-yoga/",
      "sourceUrl": "https://stephanie-wordtmann.de/babymassagekurs-meets-baby-yoga/",
-     "category": "babykurse",
      "age": {
       "minMonths": 0,
       "maxMonths": 6
@@ -835,6 +835,7 @@
      "venueId": "stephanie-wordtmann-babyfit",
      "title": "Babymassage meets Baby-Yoga, montags 14:00 (Bloherfelde)",
      "summary": "Indische Babymassage kombiniert mit spielerischer Baby-Yoga für Babys ab 4 Wochen bis 6 Monate, vor allem für nicht mobile Babys. Der Kurs umfasst 6 Termine à 45 Minuten, ein Startdatum nennt die Seite nicht. Babydecke oder Handtuch und eine Einmalwickelunterlage mitbringen.",
+     "category": "babykurse",
      "topics": [
       "babymassage",
       "yoga-mit-baby"
@@ -845,7 +846,6 @@
      "price": "95,00 € inkl. 19 % MwSt (Epassi-Mitglieder 30 €)",
      "url": "https://stephanie-wordtmann.de/babymassagekurs-meets-baby-yoga/",
      "sourceUrl": "https://stephanie-wordtmann.de/babymassagekurs-meets-baby-yoga/",
-     "category": "babykurse",
      "age": {
       "minMonths": 0,
       "maxMonths": 6
@@ -868,7 +868,7 @@
    "inputHash": "f05cce088882cdfa747212e19149c2e5631fddc165e5c3d27b245f28e5b2e260",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T10:21:04+01:00",
+   "checkedAt": "2026-12-31T11:10:58+01:00",
    "changedAt": "2026-12-30T07:59:40+01:00",
    "read": {
     "whole": "2026-12-30T07:59:40+01:00",

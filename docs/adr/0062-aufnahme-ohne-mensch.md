@@ -5,6 +5,7 @@ Status: **angenommen** (2026-12-31, mit Plan 0098, Etappe 2), Nutzervorgabe vom 
 - **Ersetzt** ADR 0046, Punkt 8: Die Pflege schlägt nicht mehr nur vor, sie hängt Seiten an.
 - **Ändert** ADR 0033, Punkt 4 samt Nachtrag 3 und 6 (dort Nachtrag 15): Über eine gefundene Seite entscheidet kein Mensch.
 - **Ändert** ADR 0046, Punkt 2: Auch ein bestätigtes Urteil der zweiten Instanz beendet einen laufenden Kurs vor dem letzten Termin.
+- **Geändert** durch ADR 0063: Höchstzahlen beim Anhängen (G3) und `PFLEGE_BRAKES` gibt es nicht mehr.
 - **Ergänzt** ADR 0041: Vor dem ID-Gate läuft der Aufnahme-Richter. Einen bestätigten Wegfall zählt das Gate als erlaubt.
 - **Ergänzt** ADR 0049: Ein bestätigtes Urteil nimmt ein Angebot heraus, obwohl seine Zeilen unverändert dastehen, und `rereadFor` liest eine Seite einmal ganz neu.
 
@@ -45,7 +46,7 @@ Trockenlauf der Pflege am 2026-12-31 mit den Angeboten von 138 Anbietern in vier
 - Das Issue „Pflege …“ ist eine Nachricht, keine Aufgabe.
 - Das Entdecken neuer Anbieter bleibt vorerst beim Start von Hand (Plan 0098, Etappe 3).
 
-## Nachtrag (2026-12-31, ADR 0063)
+## Nachtrag (2026-12-31, ADR 0066)
 
-- **Punkt 2:** Auch die Terminseiten neuer Anbieter tragen `auto`. Ohne `auto` steht eine Seite nur noch im Katalog, wenn ein Mensch sie eingetragen hat oder sie älter ist als ADR 0063.
+- **Punkt 2:** Auch die Terminseiten neuer Anbieter tragen `auto`. Ohne `auto` steht eine Seite nur noch im Katalog, wenn ein Mensch sie eingetragen hat oder sie älter ist als ADR 0066.
 - **Punkt 5:** Die Notbremse hält auch das Entdecken an. Die Zahl der Nachprüfungen je Nacht wächst mit dem Bestand, damit jedes Angebot weiter alle 30 Tage drankommt.

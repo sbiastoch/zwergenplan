@@ -8,6 +8,7 @@
      "venueId": "nuebad-flipper",
      "title": "Mutter/Vater-Baby-Schwimmen, Mo 16:30–17:00 Uhr",
      "summary": "Schwimmkurs für Babys zusammen mit einem Elternteil im Langwasserbad, 12 Termine von Januar bis April 2027.",
+     "category": "wasser",
      "topics": [
       "babyschwimmen"
      ],
@@ -16,7 +17,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.xn--nbad-flipper-dlb.de/kurskategorie/eltern-kind-schwimmkurse/",
      "sourceUrl": "https://api.kursorganizer.com/graphql",
-     "category": "wasser",
      "age": {
       "minMonths": 3,
       "maxMonths": 12
@@ -84,6 +84,7 @@
      "venueId": "nuebad-flipper",
      "title": "Mutter/Vater-Baby-Schwimmen, Mo 17:00–17:30 Uhr",
      "summary": "Babyschwimmen mit einem Elternteil im Langwasserbad, 12 Termine von Januar bis April 2027. Der Kurs ist voll.",
+     "category": "wasser",
      "topics": [
       "babyschwimmen"
      ],
@@ -92,7 +93,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.xn--nbad-flipper-dlb.de/kurskategorie/eltern-kind-schwimmkurse/",
      "sourceUrl": "https://api.kursorganizer.com/graphql",
-     "category": "wasser",
      "age": {
       "minMonths": 3,
       "maxMonths": 12
@@ -160,6 +160,7 @@
      "venueId": "nuebad-flipper",
      "title": "Mutter/Vater-Baby-Schwimmen, Mo 17:30–18:00 Uhr",
      "summary": "Babyschwimmen mit einem Elternteil im Langwasserbad, 12 Termine von Januar bis April 2027.",
+     "category": "wasser",
      "topics": [
       "babyschwimmen"
      ],
@@ -168,7 +169,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.xn--nbad-flipper-dlb.de/kurskategorie/eltern-kind-schwimmkurse/",
      "sourceUrl": "https://api.kursorganizer.com/graphql",
-     "category": "wasser",
      "age": {
       "minMonths": 3,
       "maxMonths": 12
@@ -236,6 +236,7 @@
      "venueId": "nuebad-flipper",
      "title": "Mutter/Vater-Kleinkind-Schwimmen, Do 16:30–17:15 Uhr",
      "summary": "Schwimmkurs für Kleinkinder zusammen mit einem Elternteil im Langwasserbad, 12 Termine von Januar bis April 2027. Der Kurs ist voll.",
+     "category": "wasser",
      "topics": [
       "kleinkindschwimmen"
      ],
@@ -244,7 +245,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.xn--nbad-flipper-dlb.de/kurskategorie/eltern-kind-schwimmkurse/",
      "sourceUrl": "https://api.kursorganizer.com/graphql",
-     "category": "wasser",
      "age": {
       "minMonths": 12,
       "maxMonths": 24
@@ -312,6 +312,7 @@
      "venueId": "nuebad-flipper",
      "title": "Mutter/Vater-Baby-Schwimmen, Sa 10:15–10:45 Uhr",
      "summary": "Babyschwimmen mit einem Elternteil im Langwasserbad, 12 Termine von Januar bis April 2027. Plätze sind voll, eine Person steht auf der Warteliste.",
+     "category": "wasser",
      "topics": [
       "babyschwimmen"
      ],
@@ -320,7 +321,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.xn--nbad-flipper-dlb.de/kurskategorie/eltern-kind-schwimmkurse/",
      "sourceUrl": "https://api.kursorganizer.com/graphql",
-     "category": "wasser",
      "age": {
       "minMonths": 3,
       "maxMonths": 12
@@ -388,6 +388,7 @@
      "venueId": "nuebad-flipper",
      "title": "Kleinkinderschwimmen ab 2 Jahre mit Elternteil, Sa 10:45–11:30 Uhr",
      "summary": "Schwimmkurs für Kinder ab 2 Jahren zusammen mit einem Elternteil im Langwasserbad, 12 Termine von Januar bis April 2027. Plätze sind voll, auf der Warteliste stehen fünf Personen.",
+     "category": "wasser",
      "topics": [
       "kleinkindschwimmen"
      ],
@@ -396,7 +397,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.xn--nbad-flipper-dlb.de/kurskategorie/eltern-kind-schwimmkurse/",
      "sourceUrl": "https://api.kursorganizer.com/graphql",
-     "category": "wasser",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -464,6 +464,7 @@
      "venueId": "nuebad-flipper",
      "title": "Mutter/Vater-Baby-Schwimmen, So 08:45–09:15 Uhr",
      "summary": "Babyschwimmen mit einem Elternteil im Langwasserbad, 12 Termine von Januar bis April 2027. Aktuell fünf Plätze frei.",
+     "category": "wasser",
      "topics": [
       "babyschwimmen"
      ],
@@ -472,7 +473,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.xn--nbad-flipper-dlb.de/kurskategorie/eltern-kind-schwimmkurse/",
      "sourceUrl": "https://api.kursorganizer.com/graphql",
-     "category": "wasser",
      "age": {
       "minMonths": 3,
       "maxMonths": 12
@@ -540,6 +540,7 @@
      "venueId": "nuebad-flipper",
      "title": "Mutter/Vater-Baby-Schwimmen, So 09:15–09:45 Uhr",
      "summary": "Babyschwimmen mit einem Elternteil im Langwasserbad, 12 Termine von Januar bis April 2027. Der Kurs ist voll.",
+     "category": "wasser",
      "topics": [
       "babyschwimmen"
      ],
@@ -548,7 +549,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.xn--nbad-flipper-dlb.de/kurskategorie/eltern-kind-schwimmkurse/",
      "sourceUrl": "https://api.kursorganizer.com/graphql",
-     "category": "wasser",
      "age": {
       "minMonths": 3,
       "maxMonths": 12
@@ -616,6 +616,7 @@
      "venueId": "nuebad-flipper",
      "title": "Mutter/Vater-Kleinkind-Schwimmen, So 09:45–10:30 Uhr",
      "summary": "Schwimmkurs für Kleinkinder zusammen mit einem Elternteil im Langwasserbad, 12 Termine von Januar bis April 2027. Plätze sind voll, zwei Personen stehen auf der Warteliste.",
+     "category": "wasser",
      "topics": [
       "kleinkindschwimmen"
      ],
@@ -624,7 +625,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.xn--nbad-flipper-dlb.de/kurskategorie/eltern-kind-schwimmkurse/",
      "sourceUrl": "https://api.kursorganizer.com/graphql",
-     "category": "wasser",
      "age": {
       "minMonths": 12,
       "maxMonths": 24
@@ -692,6 +692,7 @@
      "venueId": "nuebad-flipper",
      "title": "Kleinkinderschwimmen ab 2 Jahre mit Elternteil, So 10:30–11:15 Uhr",
      "summary": "Schwimmkurs für Kinder ab 2 Jahren zusammen mit einem Elternteil im Langwasserbad, 12 Termine von Januar bis April 2027. Plätze sind voll, sechs Personen stehen auf der Warteliste.",
+     "category": "wasser",
      "topics": [
       "kleinkindschwimmen"
      ],
@@ -700,7 +701,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.xn--nbad-flipper-dlb.de/kurskategorie/eltern-kind-schwimmkurse/",
      "sourceUrl": "https://api.kursorganizer.com/graphql",
-     "category": "wasser",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -767,7 +767,7 @@
    "inputHash": "82839126ad5eb2eec2ec9690ead09241ce908dc9a88d46b17ba64ba922fb527e",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-30T09:35:57+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",

@@ -599,7 +599,7 @@ describe("discover.yml: Stand des Laufs und Prüfung des Bundles (Arch-Review S2
     r.commit(o.path, "neu\n");
     r.repo.git("bundle", "create", "-q", join(r.repo.dir, "entdecken.bundle"), "HEAD", `^${basis}`);
     r.repo.git("checkout", "-q", "--detach", start);
-    const res = r.run(check?.run ?? "exit 99", { GITHUB_SHA: start, LAUF: o.lauf, BASIS: basis, MAX_COMMITS: "100" });
+    const res = r.run(check?.run ?? "exit 99", { GITHUB_SHA: start, LAUF: o.lauf, BASIS: basis });
     return { ...res, onMain: existsSync(join(r.repo.dir, o.path)) };
   };
 

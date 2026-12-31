@@ -60,7 +60,9 @@ const leavesMore = (a: Judged, b: Judged) =>
     ? questionsOf(a).length > questionsOf(b).length
     : a.complaints.length > b.complaints.length;
 
-const TOO_LARGE: Stop = { kind: "fehler", reason: "Eingabe mit Detailseiten zu groß" };
+const TOO_LARGE: Stop = { kind: "fehler", reason: "Ein Eintrag ist mit seinen Detailseiten zu groß" };
+/** Eine Detailseite, deren Kurs auf der Liste niemand erkennt, geht mit jedem Teil mit; da hilft kein Aufteilen */
+const TOO_MANY: Stop = { kind: "fehler", reason: "Detailseiten ohne Stelle auf der Liste sind zusammen zu groß" };
 
 /** Beim zweiten Durchgang geht es nur um übrige Zeilen: wenig Umgebung, sonst stünde fast die ganze Seite wieder da */
 const FOLLOW_UP_CONTEXT = 3;
@@ -238,7 +240,7 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
   /** Einmal durch die Seite; Teile, in denen es um nichts geht, gehen nicht ans Modell */
   const pass = async (reading: Reading, kind: ReadKind, context?: number): Promise<ReadAnswer[] | Stop> => {
     const placed = placeDetails(p.details ?? "", reading);
-    const split = splitRows(withDetailSize(viewOf(reading, context), placed), p.maxChars, reading.layout);
+    const split = splitRows(withDetailSize(viewOf(reading, context), placed, p.maxChars), p.maxChars, reading.layout);
     notes.push(...split.notes);
     const parts = split.parts.filter((rows) => rows.some((r) => r.hot));
     const questions = parts.map((rows, i) => {
@@ -251,7 +253,8 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
       };
     });
     // Zu groß heißt gescheitert, nie gekürzt
-    if (questions.some(({ user }) => user.length > MAX_INPUT_CHARS)) return TOO_LARGE;
+    if (questions.some(({ user }) => user.length > MAX_INPUT_CHARS))
+      return placed.some(({ at }) => at.size === 0) ? TOO_MANY : TOO_LARGE;
     const answers: ReadAnswer[] = [];
     for (const { part, question, user } of questions) {
       const where = part ? `Teil ${part.index}/${part.count}: ` : "";

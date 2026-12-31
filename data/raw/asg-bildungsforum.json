@@ -3367,7 +3367,7 @@
    "inputHash": "960ed36ddda896fe4647150b15da7ed1a4a0cccfb8b21fedb64487ade9e485b1",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T23:13:37+01:00",
+   "checkedAt": "2026-12-31T10:56:19+01:00",
    "changedAt": "2026-12-30T23:13:37+01:00",
    "read": {
     "whole": "2026-12-30T23:13:37+01:00",
@@ -4620,7 +4620,7 @@
    "inputHash": "4d7f7565dd592c06b6a09f43cbbf6bd306e5ade67d7a4ac04f16338b832b548c",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T23:13:37+01:00",
+   "checkedAt": "2026-12-31T10:56:19+01:00",
    "changedAt": "2026-12-30T23:13:37+01:00",
    "read": {
     "whole": "2026-12-30T23:13:37+01:00",
@@ -6355,7 +6355,7 @@
    "inputHash": "b960aff4afe0b4b3c095ded843758a88441d53e0166e499bd489dae976898c00",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T23:13:37+01:00",
+   "checkedAt": "2026-12-31T10:56:19+01:00",
    "changedAt": "2026-12-30T23:13:37+01:00",
    "read": {
     "whole": "2026-12-30T23:13:37+01:00",
@@ -6496,20 +6496,65 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
+     "price": "94,00 €",
+     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Singen-spielen-kreativ-sein-Fuer-Eltern-und-Kinder-von-1--3-J/2702621221",
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
      "availability": {
       "status": "warteliste",
       "note": "Warteliste, alle freien Plätze belegt"
      },
      "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "FR"
-      ],
-      "start": "09:00",
-      "from": "2027-01-08",
-      "count": 11
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-08T09:00",
+        "end": "2027-01-08T10:30"
+       },
+       {
+        "start": "2027-01-15T09:00",
+        "end": "2027-01-15T10:30"
+       },
+       {
+        "start": "2027-01-22T09:00",
+        "end": "2027-01-22T10:30"
+       },
+       {
+        "start": "2027-01-29T09:00",
+        "end": "2027-01-29T10:30"
+       },
+       {
+        "start": "2027-02-05T09:00",
+        "end": "2027-02-05T10:30"
+       },
+       {
+        "start": "2027-02-26T09:00",
+        "end": "2027-02-26T10:30"
+       },
+       {
+        "start": "2027-03-05T09:00",
+        "end": "2027-03-05T10:30"
+       },
+       {
+        "start": "2027-03-12T09:00",
+        "end": "2027-03-12T10:30"
+       },
+       {
+        "start": "2027-03-19T09:00",
+        "end": "2027-03-19T10:30"
+       },
+       {
+        "start": "2027-03-26T09:00",
+        "end": "2027-03-26T10:30"
+       },
+       {
+        "start": "2027-04-02T09:00",
+        "end": "2027-04-02T10:30"
+       }
+      ]
      }
     },
     {
@@ -6525,8 +6570,13 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
+     "price": "100,00 € (Geschwistergebühr 50,00 €)",
+     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-fuer-Eltern-und-Kinder-von-15-bis-25-Jahren/2702621020",
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 30
+     },
      "availability": {
       "status": "warteliste",
       "note": "Warteliste, alle freien Plätze belegt"
@@ -6537,6 +6587,7 @@
        "WE"
       ],
       "start": "16:30",
+      "end": "17:30",
       "from": "2027-01-13",
       "count": 10
      }
@@ -6554,8 +6605,13 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
+     "price": "100,00 € (Geschwistergebühr 50,00 €)",
+     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-fuer-Eltern-und-Kinder-von-15-bis-25-Jahren/2702621021",
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 30
+     },
      "availability": {
       "status": "frei",
       "note": "Anmeldung möglich"
@@ -6566,6 +6622,7 @@
        "WE"
       ],
       "start": "17:30",
+      "end": "18:30",
       "from": "2027-01-13",
       "count": 10
      }
@@ -6582,8 +6639,13 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
+     "price": "88,00 €",
+     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Musik-frei-entdecken-mit-Gitarre-kleinen-Instrumenten-7-18/2702621115",
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
+     "age": {
+      "minMonths": 7,
+      "maxMonths": 18
+     },
      "availability": {
       "status": "warteliste",
       "note": "Warteliste, alle freien Plätze belegt"
@@ -6594,6 +6656,7 @@
        "FR"
       ],
       "start": "11:10",
+      "end": "11:55",
       "from": "2027-01-15",
       "count": 10
      }
@@ -6610,8 +6673,13 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
+     "price": "88,00 €",
+     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Musik-frei-entdecken-mit-Gitarre-kleinen-Instrumenten-7-18/2702621116",
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
+     "age": {
+      "minMonths": 7,
+      "maxMonths": 18
+     },
      "availability": {
       "status": "frei",
       "note": "Anmeldung möglich"
@@ -6622,96 +6690,9 @@
        "FR"
       ],
       "start": "12:00",
+      "end": "12:45",
       "from": "2027-01-15",
       "count": 10
-     }
-    },
-    {
-     "providerId": "asg-bildungsforum",
-     "venueId": "asg-bildungsforum",
-     "title": "Musik erleben – Sa 10:00 (ab 16.01.)",
-     "summary": "Singen, Tanzen und Trommeln gemeinsam mit dem Kind in einer kurzen Musikreihe.",
-     "category": "musik",
-     "topics": [
-      "musik",
-      "singen",
-      "tanz"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
-     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
-     "availability": {
-      "status": "frei",
-      "note": "Anmeldung möglich"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "SA"
-      ],
-      "start": "10:00",
-      "from": "2027-01-16",
-      "count": 5
-     }
-    },
-    {
-     "providerId": "asg-bildungsforum",
-     "venueId": "asg-bildungsforum",
-     "title": "Musik erleben – Sa 11:00 (ab 16.01.)",
-     "summary": "Singen, Tanzen und Trommeln gemeinsam mit dem Kind in einer kurzen Musikreihe.",
-     "category": "musik",
-     "topics": [
-      "musik",
-      "singen",
-      "tanz"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
-     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
-     "availability": {
-      "status": "warteliste",
-      "note": "Warteliste, alle freien Plätze belegt"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "SA"
-      ],
-      "start": "11:00",
-      "from": "2027-01-16",
-      "count": 5
-     }
-    },
-    {
-     "providerId": "asg-bildungsforum",
-     "venueId": "asg-bildungsforum-bullerbue",
-     "title": "Musikworkshop: Sonnenklänge & bunte Lieder (Sa 13.03., 10:30)",
-     "summary": "Einmaliger Musikworkshop mit bunten Liedern und Klängen zum Mitmachen für Eltern mit Kind.",
-     "category": "musik",
-     "topics": [
-      "musik",
-      "singen"
-     ],
-     "format": "einmalig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
-     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
-     "availability": {
-      "status": "frei",
-      "note": "Anmeldung möglich"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-03-13T10:30"
-       }
-      ]
      }
     },
     {
@@ -6727,8 +6708,13 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
+     "price": "120,00 €",
+     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-fuer-Eltern-und-Kinder-von-15-bis-25-Jahren/2702622020",
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 30
+     },
      "availability": {
       "status": "frei",
       "note": "Anmeldung möglich"
@@ -6756,8 +6742,13 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
+     "price": "120,00 €",
+     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-fuer-Eltern-und-Kinder-von-15-bis-25-Jahren/2702622021",
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 30
+     },
      "availability": {
       "status": "frei",
       "note": "Anmeldung möglich"
@@ -6785,20 +6776,69 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
+     "price": "90,00 €",
+     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Rasselbande-Sing--und-Musikkurs-von-8-bis-18-Monaten/2702622119",
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
+     "age": {
+      "minMonths": 8,
+      "maxMonths": 18
+     },
      "availability": {
       "status": "frei",
       "note": "Anmeldung möglich"
      },
      "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "TH"
-      ],
-      "start": "11:45",
-      "from": "2027-04-08",
-      "count": 12
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-08T11:45",
+        "end": "2027-04-08T12:30"
+       },
+       {
+        "start": "2027-04-15T11:45",
+        "end": "2027-04-15T12:30"
+       },
+       {
+        "start": "2027-04-22T11:45",
+        "end": "2027-04-22T12:30"
+       },
+       {
+        "start": "2027-04-29T11:45",
+        "end": "2027-04-29T12:30"
+       },
+       {
+        "start": "2027-05-13T11:45",
+        "end": "2027-05-13T12:30"
+       },
+       {
+        "start": "2027-05-20T11:45",
+        "end": "2027-05-20T12:30"
+       },
+       {
+        "start": "2027-06-03T11:45",
+        "end": "2027-06-03T12:30"
+       },
+       {
+        "start": "2027-06-10T11:45",
+        "end": "2027-06-10T12:30"
+       },
+       {
+        "start": "2027-06-17T11:45",
+        "end": "2027-06-17T12:30"
+       },
+       {
+        "start": "2027-06-24T11:45",
+        "end": "2027-06-24T12:30"
+       },
+       {
+        "start": "2027-07-01T11:45",
+        "end": "2027-07-01T12:30"
+       },
+       {
+        "start": "2027-07-08T11:45",
+        "end": "2027-07-08T12:30"
+       }
+      ]
      }
     },
     {
@@ -6813,20 +6853,61 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
+     "price": "88,00 €",
+     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Musik-frei-entdecken-mit-Gitarre-kleinen-Instrumenten-7-18/2702622115",
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
+     "age": {
+      "minMonths": 7,
+      "maxMonths": 18
+     },
      "availability": {
       "status": "frei",
       "note": "Anmeldung möglich"
      },
      "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "FR"
-      ],
-      "start": "11:10",
-      "from": "2027-04-09",
-      "count": 10
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-09T11:10",
+        "end": "2027-04-09T11:55"
+       },
+       {
+        "start": "2027-04-16T11:10",
+        "end": "2027-04-16T11:55"
+       },
+       {
+        "start": "2027-04-23T11:10",
+        "end": "2027-04-23T11:55"
+       },
+       {
+        "start": "2027-04-30T11:10",
+        "end": "2027-04-30T11:55"
+       },
+       {
+        "start": "2027-05-14T11:10",
+        "end": "2027-05-14T11:55"
+       },
+       {
+        "start": "2027-05-21T11:10",
+        "end": "2027-05-21T11:55"
+       },
+       {
+        "start": "2027-06-04T11:10",
+        "end": "2027-06-04T11:55"
+       },
+       {
+        "start": "2027-06-11T11:10",
+        "end": "2027-06-11T11:55"
+       },
+       {
+        "start": "2027-06-18T11:10",
+        "end": "2027-06-18T11:55"
+       },
+       {
+        "start": "2027-06-25T11:10",
+        "end": "2027-06-25T11:55"
+       }
+      ]
      }
     },
     {
@@ -6842,20 +6923,61 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
+     "price": "88,00 €",
+     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Taller-de-msica-para-familias-nios-de-6-a-18-meses/2702622116",
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
+     "age": {
+      "minMonths": 6,
+      "maxMonths": 18
+     },
      "availability": {
       "status": "frei",
       "note": "Anmeldung möglich"
      },
      "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "FR"
-      ],
-      "start": "12:00",
-      "from": "2027-04-09",
-      "count": 10
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-09T12:00",
+        "end": "2027-04-09T12:45"
+       },
+       {
+        "start": "2027-04-16T12:00",
+        "end": "2027-04-16T12:45"
+       },
+       {
+        "start": "2027-04-23T12:00",
+        "end": "2027-04-23T12:45"
+       },
+       {
+        "start": "2027-04-30T12:00",
+        "end": "2027-04-30T12:45"
+       },
+       {
+        "start": "2027-05-14T12:00",
+        "end": "2027-05-14T12:45"
+       },
+       {
+        "start": "2027-05-21T12:00",
+        "end": "2027-05-21T12:45"
+       },
+       {
+        "start": "2027-06-04T12:00",
+        "end": "2027-06-04T12:45"
+       },
+       {
+        "start": "2027-06-11T12:00",
+        "end": "2027-06-11T12:45"
+       },
+       {
+        "start": "2027-06-18T12:00",
+        "end": "2027-06-18T12:45"
+       },
+       {
+        "start": "2027-06-25T12:00",
+        "end": "2027-06-25T12:45"
+       }
+      ]
      }
     },
     {
@@ -6869,12 +6991,17 @@
      ],
      "format": "einmalig",
      "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
+     "cost": "kostenlos",
+     "price": "0,00 €",
      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 30
+     },
      "availability": {
       "status": "frei",
-      "note": "Anmeldung möglich"
+      "note": "Nicht online buchbar, Anmeldung im Familienzentrum per E-Mail oder Telefon"
      },
      "schedule": {
       "kind": "dates",
@@ -6883,66 +7010,6 @@
         "start": "2027-04-10T10:30"
        }
       ]
-     }
-    },
-    {
-     "providerId": "asg-bildungsforum",
-     "venueId": "asg-bildungsforum",
-     "title": "Musik erleben – Sa 10:00 (ab 24.04.)",
-     "summary": "Singen, Tanzen und Trommeln gemeinsam mit dem Kind in einer kurzen Musikreihe.",
-     "category": "musik",
-     "topics": [
-      "musik",
-      "singen",
-      "tanz"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
-     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
-     "availability": {
-      "status": "frei",
-      "note": "Anmeldung möglich"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "SA"
-      ],
-      "start": "10:00",
-      "from": "2027-04-24",
-      "count": 6
-     }
-    },
-    {
-     "providerId": "asg-bildungsforum",
-     "venueId": "asg-bildungsforum",
-     "title": "Musik erleben – Sa 11:00 (ab 24.04.)",
-     "summary": "Singen, Tanzen und Trommeln gemeinsam mit dem Kind in einer kurzen Musikreihe.",
-     "category": "musik",
-     "topics": [
-      "musik",
-      "singen",
-      "tanz"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
-     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
-     "availability": {
-      "status": "frei",
-      "note": "Anmeldung möglich"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "SA"
-      ],
-      "start": "11:00",
-      "from": "2027-04-24",
-      "count": 6
      }
     },
     {
@@ -6958,100 +7025,22 @@
      "format": "einmalig",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
+     "price": "5,00 € (Geschwistergebühr 5,00 €)",
      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 30
+     },
      "availability": {
       "status": "frei",
-      "note": "Anmeldung möglich"
+      "note": "Nicht online buchbar, Anmeldung im Familienzentrum per E-Mail oder Telefon"
      },
      "schedule": {
       "kind": "dates",
       "dates": [
        {
         "start": "2027-05-22T10:00"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "asg-bildungsforum",
-     "venueId": "asg-bildungsforum-stuerzelberger-strasse",
-     "title": "Musikworkshop: Sonnenklänge & bunte Lieder (Sa 22.05., 11:15)",
-     "summary": "Einmaliger Musikworkshop mit bunten Liedern und Klängen zum Mitmachen für Eltern mit Kind.",
-     "category": "musik",
-     "topics": [
-      "musik",
-      "singen"
-     ],
-     "format": "einmalig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
-     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
-     "availability": {
-      "status": "wenige",
-      "note": "Nur noch wenige freie Plätze"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-05-22T11:15"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "asg-bildungsforum",
-     "venueId": "asg-bildungsforum-st-margareta",
-     "title": "Musikworkshop: Sonnenklänge & bunte Lieder (Sa 05.06., 10:30)",
-     "summary": "Einmaliger Musikworkshop mit bunten Liedern und Klängen zum Mitmachen für Eltern mit Kind.",
-     "category": "musik",
-     "topics": [
-      "musik",
-      "singen"
-     ],
-     "format": "einmalig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
-     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
-     "availability": {
-      "status": "frei",
-      "note": "Anmeldung möglich"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-06-05T10:30"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "asg-bildungsforum",
-     "venueId": "asg-bildungsforum-diedenhofener-strasse-7-a",
-     "title": "Obstsalat – ein musikalisches Farbenfest (Sa 23.01., 10:00)",
-     "summary": "Einmaliger Musikworkshop zum Mitmachen für Eltern mit Kind rund ums Thema Obst und Farben.",
-     "category": "musik",
-     "topics": [
-      "musik"
-     ],
-     "format": "einmalig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
-     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
-     "availability": {
-      "status": "frei",
-      "note": "Anmeldung möglich"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-01-23T10:00"
        }
       ]
      }
@@ -7068,8 +7057,13 @@
      "format": "einmalig",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
+     "price": "5,00 €",
      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 30
+     },
      "availability": {
       "status": "warteliste",
       "note": "Warteliste, alle freien Plätze belegt"
@@ -7079,34 +7073,6 @@
       "dates": [
        {
         "start": "2027-02-27T10:00"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "asg-bildungsforum",
-     "venueId": "asg-bildungsforum-pastor-busch-weg-7-9",
-     "title": "Eltern-Kind-Musikworkshop: Wenn die Tiere munter werden (Sa 27.02., 11:15)",
-     "summary": "Einmaliger Musikworkshop zum Mitmachen für Eltern mit Kind, ein musikalisches Abenteuer rund um Tiere.",
-     "category": "musik",
-     "topics": [
-      "musik",
-      "tiere-natur"
-     ],
-     "format": "einmalig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
-     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
-     "availability": {
-      "status": "wenige",
-      "note": "Nur noch wenige freie Plätze"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-02-27T11:15"
        }
       ]
      }
@@ -7123,8 +7089,13 @@
      "format": "einmalig",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
+     "price": "5,00 €",
      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
      "availability": {
       "status": "frei",
       "note": "Anmeldung möglich"
@@ -7137,44 +7108,16 @@
        }
       ]
      }
-    },
-    {
-     "providerId": "asg-bildungsforum",
-     "venueId": "asg-bildungsforum-am-scheitenweg-4",
-     "title": "Eltern-Kind-Musikworkshop: Tierisch musizieren (Sa 24.04., 10:30)",
-     "summary": "Einmaliger Musikworkshop zum Mitmachen für Eltern mit Kind rund um Tiere und Lieder.",
-     "category": "musik",
-     "topics": [
-      "musik",
-      "tiere-natur"
-     ],
-     "format": "einmalig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
-     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
-     "availability": {
-      "status": "frei",
-      "note": "Anmeldung möglich"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-04-24T10:30"
-       }
-      ]
-     }
     }
    ],
-   "inputHash": "7b19978491642dfe8be42ddac7f959b91b70f2e4902203b9be74b1c60645454b",
+   "inputHash": "696e51f92210ce64820ceafe4ed5692954f4f1abbea4420aba37eeef7a22b3dc",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:47:04+01:00",
-   "changedAt": "2026-12-29T03:29:32+01:00",
+   "checkedAt": "2026-12-31T10:56:19+01:00",
+   "changedAt": "2026-12-31T09:55:34+01:00",
    "read": {
-    "whole": "2026-12-29T03:29:32+01:00",
-    "excerpt": "d27ad430203e00c6",
+    "whole": "2026-12-30T23:13:37+01:00",
+    "excerpt": "405dab2861a06780",
     "lines": "LdUz_7wB7KFTT1Y0IKdM3b7v4E0kxSnKknuyRzJP4Sgb50RRRsiQk5RzJP4Sgb50RRRsiQk5RsiQk5RzJP4Sgb50RRRsiQk5yRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNndJ8DN6wJkfblvVGmP1WpRMjBJLc_Tbb95VUpaXIxUcn4pmNYXG2JxicfZF1HdJ8DN6wJkfblavFBH49tMBMpAjHyEobTDqEqKYtt7FNkH7WWRHoGZXcfZF1HYmOCrvt2oGthavFBH49tMBMpAjHyEouw-vYGKYtt7FNkH7WWJe6pfdcfZF1HdJ8DN6wJkfblWjIpB4WpRMjBliVoN8ad98QAKYtt7Fn4pmNYNioJMMcfZF1HYmOCrvt2oGthWjIpB4WpRMjBliVoN8VBE0P6KYtt7Fn4pmNYSh8_V1cfZF1HYmOCrvt2oGthABdw1FaJkhc7ezT93DPMoAw6T-VpKTpY2xIs0bhLGOcfZF1HdJ8DN6wJkfblABdw1FaJkhc7ezT93DjWlQrzT-VpKTpY2xIs0DetCpcfZF1HFeH6p5exGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnJHoWFpwB7KFTT1Y0IKdM3b7v4E0kxSnKknuyRzJP4Sgb50RRRsiQk5RzJP4Sgb50RRRsiQk5RsiQk5RzJP4Sgb50RRRsiQk5yRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGthKdxppcaJkhc75zQO9mPMoAw6UOrxE3vgjx6B3OdNyTdJ8DN6wJkfblObiyZ1aJkhc7wwSbxvPMoAw6UOrxE3BGM49ZIpPGg0cfZF1HOKqdIWQ6edm0cTbXWcaJkhc7wwSbxviYa80UUOrxE3BGM49ZgyJARVcfZF1HYmOCrvt2oGthiHSfHQaJkhc73wBbVuo5UNjxUOrxE3o6EXJ1FdI9s0cfZF1HYmOCrvt2oGthl2YAEXaJkhc7tOIdhfPMoAw6UOrxE3vvqBDac3ZqQIcfZF1HYmOCrvt2oGthavFBH49tMBMprKRcJcbTDqEqFUCTGjNkH7WWnRzc3QcfZF1HYmOCrvt2oGthavFBH49tMBMprKRcJcuw-vYGFUCTGjNkH7WWtq1K11cfZF1H6ugiiMexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnhPzELTwB7KFTT1Y0IKdM3b7v4E0kxSnKknuyRzJP4Sgb50RRRsiQk5RzJP4Sgb50RRRsiQk5RsiQk5RzJP4Sgb50RRRsiQk5yRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGthoOQpz2WZQzAikOrIzXGwCylmFUCTGjvUMQtl_Au0EQcfZF1HYmOCrvt2oGthWjIpB4WpRMjBGzE5IOad98QAKYtt7Fn4pmNYLIvFEJcfZF1HYmOCrvt2oGtha-rypNWpRMjBGzE5IOVBE0P6KYtt7Fn4pmNY4sjqAYcfZF1HYmOCrvt2oGthObiyZ1aJkhc7FpRSF1o5UNjxUOrxE3368T73XE2IaIYmOCrvt2oGthABdw1FaJkhc7jBrr9fPMoAw6_6zMVypY2xIsBoh211cfZF1HYmOCrvt2oGth-CFaksaJkhc7jBrr9fo5UNjxUOrxE3Ifo65u-h9WFbcfZF1HYmOCrvt2oGthABdw1FaJkhc7jBrr9fjWlQrz_6zMVypY2xIsgli-AXcfZF1HRq4hW3exGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnGj2SvTwB7KFTT1Y0IKdM3b7v4E0kxSnKknuyRzJP4Sgb50RRRsiQk5RzJP4Sgb50RRRsiQk5RsiQk5RzJP4Sgb50RRRsiQk5yRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGth-CFaksaJkhc7i9pbqFPMoAw6UOrxE3au6GruncURFnOKqdIWQ6edm0iHSfHQaJkhc7i9pbqFiYa80UUOrxE3au6Grur1UCN_YmOCrvt2oGthiHSfHQaJkhc7m6Hz4po5UNjxUOrxE3NkH7WW43XLYrcfZF1HVIcZUsexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
     "days": "28,38,48,58,68,78,88,137,146,156,166,176,186,196,245,255,265,275,284,294,304,353,362,371",
     "at": [
@@ -7183,727 +7126,47 @@
      "45-54",
      "55-64",
      "65-74",
-     "75-84",
-     "85-94",
-     "163-172",
      "183-192",
      "193-202",
      "242-251",
      "252-261",
      "262-271",
      "272-280",
-     "281-290",
-     "301-310",
      "350-358",
-     "359-367",
-     "368-377",
-     "134-142",
      "143-152",
-     "153-162",
-     "173-182",
-     "291-300"
-    ]
-   },
-   "partsHash": "da9d3a86366471fd2c28f1fcd8eea34cec0654e2d38dac7bbe38c99f92a0d074",
-   "held": {
-    "inputHash": "696e51f92210ce64820ceafe4ed5692954f4f1abbea4420aba37eeef7a22b3dc",
-    "read": {
-     "whole": "2026-12-30T23:13:37+01:00",
-     "excerpt": "405dab2861a06780",
-     "lines": "LdUz_7wB7KFTT1Y0IKdM3b7v4E0kxSnKknuyRzJP4Sgb50RRRsiQk5RzJP4Sgb50RRRsiQk5RsiQk5RzJP4Sgb50RRRsiQk5yRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNndJ8DN6wJkfblvVGmP1WpRMjBJLc_Tbb95VUpaXIxUcn4pmNYXG2JxicfZF1HdJ8DN6wJkfblavFBH49tMBMpAjHyEobTDqEqKYtt7FNkH7WWRHoGZXcfZF1HYmOCrvt2oGthavFBH49tMBMpAjHyEouw-vYGKYtt7FNkH7WWJe6pfdcfZF1HdJ8DN6wJkfblWjIpB4WpRMjBliVoN8ad98QAKYtt7Fn4pmNYNioJMMcfZF1HYmOCrvt2oGthWjIpB4WpRMjBliVoN8VBE0P6KYtt7Fn4pmNYSh8_V1cfZF1HYmOCrvt2oGthABdw1FaJkhc7ezT93DPMoAw6T-VpKTpY2xIs0bhLGOcfZF1HdJ8DN6wJkfblABdw1FaJkhc7ezT93DjWlQrzT-VpKTpY2xIs0DetCpcfZF1HFeH6p5exGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnJHoWFpwB7KFTT1Y0IKdM3b7v4E0kxSnKknuyRzJP4Sgb50RRRsiQk5RzJP4Sgb50RRRsiQk5RsiQk5RzJP4Sgb50RRRsiQk5yRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGthKdxppcaJkhc75zQO9mPMoAw6UOrxE3vgjx6B3OdNyTdJ8DN6wJkfblObiyZ1aJkhc7wwSbxvPMoAw6UOrxE3BGM49ZIpPGg0cfZF1HOKqdIWQ6edm0cTbXWcaJkhc7wwSbxviYa80UUOrxE3BGM49ZgyJARVcfZF1HYmOCrvt2oGthiHSfHQaJkhc73wBbVuo5UNjxUOrxE3o6EXJ1FdI9s0cfZF1HYmOCrvt2oGthl2YAEXaJkhc7tOIdhfPMoAw6UOrxE3vvqBDac3ZqQIcfZF1HYmOCrvt2oGthavFBH49tMBMprKRcJcbTDqEqFUCTGjNkH7WWnRzc3QcfZF1HYmOCrvt2oGthavFBH49tMBMprKRcJcuw-vYGFUCTGjNkH7WWtq1K11cfZF1H6ugiiMexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnhPzELTwB7KFTT1Y0IKdM3b7v4E0kxSnKknuyRzJP4Sgb50RRRsiQk5RzJP4Sgb50RRRsiQk5RsiQk5RzJP4Sgb50RRRsiQk5yRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGthoOQpz2WZQzAikOrIzXGwCylmFUCTGjvUMQtl_Au0EQcfZF1HYmOCrvt2oGthWjIpB4WpRMjBGzE5IOad98QAKYtt7Fn4pmNYLIvFEJcfZF1HYmOCrvt2oGtha-rypNWpRMjBGzE5IOVBE0P6KYtt7Fn4pmNY4sjqAYcfZF1HYmOCrvt2oGthObiyZ1aJkhc7FpRSF1o5UNjxUOrxE3368T73XE2IaIYmOCrvt2oGthABdw1FaJkhc7jBrr9fPMoAw6_6zMVypY2xIsBoh211cfZF1HYmOCrvt2oGth-CFaksaJkhc7jBrr9fo5UNjxUOrxE3Ifo65u-h9WFbcfZF1HYmOCrvt2oGthABdw1FaJkhc7jBrr9fjWlQrz_6zMVypY2xIsgli-AXcfZF1HRq4hW3exGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnGj2SvTwB7KFTT1Y0IKdM3b7v4E0kxSnKknuyRzJP4Sgb50RRRsiQk5RzJP4Sgb50RRRsiQk5RsiQk5RzJP4Sgb50RRRsiQk5yRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGth-CFaksaJkhc7i9pbqFPMoAw6UOrxE3au6GruncURFnOKqdIWQ6edm0iHSfHQaJkhc7i9pbqFiYa80UUOrxE3au6Grur1UCN_YmOCrvt2oGthiHSfHQaJkhc7m6Hz4po5UNjxUOrxE3NkH7WW43XLYrcfZF1HVIcZUsexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
-     "days": "28,38,48,58,68,78,88,137,146,156,166,176,186,196,245,255,265,275,284,294,304,353,362,371",
-     "at": [
-      "25-34",
-      "35-44",
-      "45-54",
-      "55-64",
-      "65-74",
-      "183-192",
-      "193-202",
-      "242-251",
-      "252-261",
-      "262-271",
-      "272-280",
-      "350-358",
-      "143-152",
-      "173-182"
-     ],
-     "other": {
-      "ab-3": "75-94,134-142,153-172,281-310,359-377"
-     },
-     "details": {
-      "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Singen-spielen-kreativ-sein-Fuer-Eltern-und-Kinder-von-1--3-J/2702621221": "_7eSrOb2",
-      "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-fuer-Eltern-und-Kinder-von-15-bis-25-Jahren/2702621020": "lsnr4N4C",
-      "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-fuer-Eltern-und-Kinder-von-15-bis-25-Jahren/2702621021": "OJ0Aq7NK",
-      "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Musik-frei-entdecken-mit-Gitarre-kleinen-Instrumenten-7-18/2702621115": "U4-XIdEW",
-      "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Musik-frei-entdecken-mit-Gitarre-kleinen-Instrumenten-7-18/2702621116": "MbEojLW1",
-      "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Musik-erleben-mit-allen-Sinnen/2702621039": "6aTR1IBR",
-      "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Musik-erleben-mit-allen-Sinnen/2702621040": "GP0OPSEw",
-      "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Musikworkshop-Obstsalat-Fuer-Eltern-und-Kinder-von-3-bis-6-Jahren/2702621301": "uPe1VBTb",
-      "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Musikworkshop-Wie-klingt-der-Wald-Fuer-Eltern-und-Kinder-15-bis-25/2702621326": "Yf-FDHdm",
-      "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Musikworkshop-Wenn-die-Tiere-munter-werden-von-3-6-Jahren/2702621328": "8m75dk7B",
-      "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Musikworkshop-Sonnenklaenge-bunte-Lieder/2702622312": "ikMcGc6v",
-      "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Workshop-Instrumentenkarussell-von-2-bis-4-Jahren/2702621327": "ajxR1mtv",
-      "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-fuer-Eltern-und-Kinder-von-15-bis-25-Jahren/2702622020": "dQ5pvhii",
-      "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-fuer-Eltern-und-Kinder-von-15-bis-25-Jahren/2702622021": "wEtIb9LF",
-      "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Rasselbande-Sing--und-Musikkurs-von-8-bis-18-Monaten/2702622119": "zdjWfgbc",
-      "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Musik-frei-entdecken-mit-Gitarre-kleinen-Instrumenten-7-18/2702622115": "yaFhp_kA",
-      "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Taller-de-msica-para-familias-nios-de-6-a-18-meses/2702622116": "oNNj6qvt",
-      "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Musikworkshop-Wie-klingt-der-Wald-Fuer-Eltern-und-Kinder-15-bis-25/2702621315": "G_iDNGGq",
-      "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Musik-erleben-mit-allen-Sinnen/2702622039": "dKiOrsFa",
-      "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Musikworkshop-Tierisch-musizieren-Fuer-Eltern-und-Kinder-von-3-bis-6/2702622329": "QJksyd0Q",
-      "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Musik-erleben-mit-allen-Sinnen/2702622040": "jQmBUsb_",
-      "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Musikworkshop-Tierisch-musizieren-Fuer-Eltern-und-Kinder-von-15-25/2702622330": "M1Rcgpj2",
-      "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Musikworkshop-Sonnenklaenge-bunte-Lieder-von-3-bis-6-Jahren/2702622331": "oFLcrUmZ",
-      "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Musikworkshop-Sonnenklaenge-bunte-Lieder/2702622308": "IoCGLTej"
-     }
-    },
-    "model": "haiku",
-    "events": [
-     {
-      "providerId": "asg-bildungsforum",
-      "venueId": "asg-bildungsforum-oberkassel",
-      "title": "Singen, spielen, kreativ sein – Fr 09:00 (ab 08.01.)",
-      "summary": "Gemeinsames Singen, Spielen und kreatives Gestalten für Eltern mit ihrem kleinen Kind.",
-      "category": "krabbel-spielgruppen",
-      "topics": [
-       "eltern-kind-gruppe",
-       "singen",
-       "kreativ"
-      ],
-      "format": "kurs",
-      "registration": "mit-anmeldung",
-      "cost": "kostenpflichtig",
-      "price": "94,00 €",
-      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Singen-spielen-kreativ-sein-Fuer-Eltern-und-Kinder-von-1--3-J/2702621221",
-      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
-      "age": {
-       "minMonths": 12,
-       "maxMonths": 36
-      },
-      "availability": {
-       "status": "warteliste",
-       "note": "Warteliste, alle freien Plätze belegt"
-      },
-      "schedule": {
-       "kind": "dates",
-       "dates": [
-        {
-         "start": "2027-01-08T09:00",
-         "end": "2027-01-08T10:30"
-        },
-        {
-         "start": "2027-01-15T09:00",
-         "end": "2027-01-15T10:30"
-        },
-        {
-         "start": "2027-01-22T09:00",
-         "end": "2027-01-22T10:30"
-        },
-        {
-         "start": "2027-01-29T09:00",
-         "end": "2027-01-29T10:30"
-        },
-        {
-         "start": "2027-02-05T09:00",
-         "end": "2027-02-05T10:30"
-        },
-        {
-         "start": "2027-02-26T09:00",
-         "end": "2027-02-26T10:30"
-        },
-        {
-         "start": "2027-03-05T09:00",
-         "end": "2027-03-05T10:30"
-        },
-        {
-         "start": "2027-03-12T09:00",
-         "end": "2027-03-12T10:30"
-        },
-        {
-         "start": "2027-03-19T09:00",
-         "end": "2027-03-19T10:30"
-        },
-        {
-         "start": "2027-03-26T09:00",
-         "end": "2027-03-26T10:30"
-        },
-        {
-         "start": "2027-04-02T09:00",
-         "end": "2027-04-02T10:30"
-        }
-       ]
-      }
-     },
-     {
-      "providerId": "asg-bildungsforum",
-      "venueId": "asg-bildungsforum-st-margareta",
-      "title": "Tanzen für Minis – Mi 16:30 (ab 13.01.)",
-      "summary": "Gemeinsames Tanzen und Bewegen zu Musik für Eltern mit ihrem kleinen Kind.",
-      "category": "bewegung",
-      "topics": [
-       "tanz",
-       "bewegung"
-      ],
-      "format": "kurs",
-      "registration": "mit-anmeldung",
-      "cost": "kostenpflichtig",
-      "price": "100,00 € (Geschwistergebühr 50,00 €)",
-      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-fuer-Eltern-und-Kinder-von-15-bis-25-Jahren/2702621020",
-      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
-      "age": {
-       "minMonths": 18,
-       "maxMonths": 30
-      },
-      "availability": {
-       "status": "warteliste",
-       "note": "Warteliste, alle freien Plätze belegt"
-      },
-      "schedule": {
-       "kind": "weekly",
-       "weekdays": [
-        "WE"
-       ],
-       "start": "16:30",
-       "end": "17:30",
-       "from": "2027-01-13",
-       "count": 10
-      }
-     },
-     {
-      "providerId": "asg-bildungsforum",
-      "venueId": "asg-bildungsforum-st-margareta",
-      "title": "Tanzen für Minis – Mi 17:30 (ab 13.01.)",
-      "summary": "Gemeinsames Tanzen und Bewegen zu Musik für Eltern mit ihrem kleinen Kind.",
-      "category": "bewegung",
-      "topics": [
-       "tanz",
-       "bewegung"
-      ],
-      "format": "kurs",
-      "registration": "mit-anmeldung",
-      "cost": "kostenpflichtig",
-      "price": "100,00 € (Geschwistergebühr 50,00 €)",
-      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-fuer-Eltern-und-Kinder-von-15-bis-25-Jahren/2702621021",
-      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
-      "age": {
-       "minMonths": 18,
-       "maxMonths": 30
-      },
-      "availability": {
-       "status": "frei",
-       "note": "Anmeldung möglich"
-      },
-      "schedule": {
-       "kind": "weekly",
-       "weekdays": [
-        "WE"
-       ],
-       "start": "17:30",
-       "end": "18:30",
-       "from": "2027-01-13",
-       "count": 10
-      }
-     },
-     {
-      "providerId": "asg-bildungsforum",
-      "venueId": "asg-bildungsforum-oberkassel",
-      "title": "Musik frei entdecken – Fr 11:10 (ab 15.01.)",
-      "summary": "Gemeinsames Musizieren mit Gitarre und kleinen Instrumenten für Eltern und Kind, frei und ohne festen Ablauf.",
-      "category": "musik",
-      "topics": [
-       "musik"
-      ],
-      "format": "kurs",
-      "registration": "mit-anmeldung",
-      "cost": "kostenpflichtig",
-      "price": "88,00 €",
-      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Musik-frei-entdecken-mit-Gitarre-kleinen-Instrumenten-7-18/2702621115",
-      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
-      "age": {
-       "minMonths": 7,
-       "maxMonths": 18
-      },
-      "availability": {
-       "status": "warteliste",
-       "note": "Warteliste, alle freien Plätze belegt"
-      },
-      "schedule": {
-       "kind": "weekly",
-       "weekdays": [
-        "FR"
-       ],
-       "start": "11:10",
-       "end": "11:55",
-       "from": "2027-01-15",
-       "count": 10
-      }
-     },
-     {
-      "providerId": "asg-bildungsforum",
-      "venueId": "asg-bildungsforum-oberkassel",
-      "title": "Musik frei entdecken – Fr 12:00 (ab 15.01.)",
-      "summary": "Gemeinsames Musizieren mit Gitarre und kleinen Instrumenten für Eltern und Kind, frei und ohne festen Ablauf.",
-      "category": "musik",
-      "topics": [
-       "musik"
-      ],
-      "format": "kurs",
-      "registration": "mit-anmeldung",
-      "cost": "kostenpflichtig",
-      "price": "88,00 €",
-      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Musik-frei-entdecken-mit-Gitarre-kleinen-Instrumenten-7-18/2702621116",
-      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
-      "age": {
-       "minMonths": 7,
-       "maxMonths": 18
-      },
-      "availability": {
-       "status": "frei",
-       "note": "Anmeldung möglich"
-      },
-      "schedule": {
-       "kind": "weekly",
-       "weekdays": [
-        "FR"
-       ],
-       "start": "12:00",
-       "end": "12:45",
-       "from": "2027-01-15",
-       "count": 10
-      }
-     },
-     {
-      "providerId": "asg-bildungsforum",
-      "venueId": "asg-bildungsforum-st-margareta",
-      "title": "Tanzen für Minis – Mi 16:30 (ab 07.04.)",
-      "summary": "Gemeinsames Tanzen und Bewegen zu Musik für Eltern mit ihrem kleinen Kind.",
-      "category": "bewegung",
-      "topics": [
-       "tanz",
-       "bewegung"
-      ],
-      "format": "kurs",
-      "registration": "mit-anmeldung",
-      "cost": "kostenpflichtig",
-      "price": "120,00 €",
-      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-fuer-Eltern-und-Kinder-von-15-bis-25-Jahren/2702622020",
-      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
-      "age": {
-       "minMonths": 18,
-       "maxMonths": 30
-      },
-      "availability": {
-       "status": "frei",
-       "note": "Anmeldung möglich"
-      },
-      "schedule": {
-       "kind": "weekly",
-       "weekdays": [
-        "WE"
-       ],
-       "start": "16:30",
-       "from": "2027-04-07",
-       "count": 12
-      }
-     },
-     {
-      "providerId": "asg-bildungsforum",
-      "venueId": "asg-bildungsforum-st-margareta",
-      "title": "Tanzen für Minis – Mi 17:30 (ab 07.04.)",
-      "summary": "Gemeinsames Tanzen und Bewegen zu Musik für Eltern mit ihrem kleinen Kind.",
-      "category": "bewegung",
-      "topics": [
-       "tanz",
-       "bewegung"
-      ],
-      "format": "kurs",
-      "registration": "mit-anmeldung",
-      "cost": "kostenpflichtig",
-      "price": "120,00 €",
-      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-fuer-Eltern-und-Kinder-von-15-bis-25-Jahren/2702622021",
-      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
-      "age": {
-       "minMonths": 18,
-       "maxMonths": 30
-      },
-      "availability": {
-       "status": "frei",
-       "note": "Anmeldung möglich"
-      },
-      "schedule": {
-       "kind": "weekly",
-       "weekdays": [
-        "WE"
-       ],
-       "start": "17:30",
-       "from": "2027-04-07",
-       "count": 12
-      }
-     },
-     {
-      "providerId": "asg-bildungsforum",
-      "venueId": "asg-bildungsforum-ev-linksrheinisch",
-      "title": "Rasselbande – Do 11:45 (ab 08.04.)",
-      "summary": "Singen und Musizieren für Eltern mit ihrem Kleinkind in einer Kursreihe.",
-      "category": "musik",
-      "topics": [
-       "musik",
-       "singen"
-      ],
-      "format": "kurs",
-      "registration": "mit-anmeldung",
-      "cost": "kostenpflichtig",
-      "price": "90,00 €",
-      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Rasselbande-Sing--und-Musikkurs-von-8-bis-18-Monaten/2702622119",
-      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
-      "age": {
-       "minMonths": 8,
-       "maxMonths": 18
-      },
-      "availability": {
-       "status": "frei",
-       "note": "Anmeldung möglich"
-      },
-      "schedule": {
-       "kind": "dates",
-       "dates": [
-        {
-         "start": "2027-04-08T11:45",
-         "end": "2027-04-08T12:30"
-        },
-        {
-         "start": "2027-04-15T11:45",
-         "end": "2027-04-15T12:30"
-        },
-        {
-         "start": "2027-04-22T11:45",
-         "end": "2027-04-22T12:30"
-        },
-        {
-         "start": "2027-04-29T11:45",
-         "end": "2027-04-29T12:30"
-        },
-        {
-         "start": "2027-05-13T11:45",
-         "end": "2027-05-13T12:30"
-        },
-        {
-         "start": "2027-05-20T11:45",
-         "end": "2027-05-20T12:30"
-        },
-        {
-         "start": "2027-06-03T11:45",
-         "end": "2027-06-03T12:30"
-        },
-        {
-         "start": "2027-06-10T11:45",
-         "end": "2027-06-10T12:30"
-        },
-        {
-         "start": "2027-06-17T11:45",
-         "end": "2027-06-17T12:30"
-        },
-        {
-         "start": "2027-06-24T11:45",
-         "end": "2027-06-24T12:30"
-        },
-        {
-         "start": "2027-07-01T11:45",
-         "end": "2027-07-01T12:30"
-        },
-        {
-         "start": "2027-07-08T11:45",
-         "end": "2027-07-08T12:30"
-        }
-       ]
-      }
-     },
-     {
-      "providerId": "asg-bildungsforum",
-      "venueId": "asg-bildungsforum-oberkassel",
-      "title": "Musik frei entdecken – Fr 11:10 (ab 09.04.)",
-      "summary": "Gemeinsames Musizieren mit Gitarre und kleinen Instrumenten für Eltern und Kind, frei und ohne festen Ablauf.",
-      "category": "musik",
-      "topics": [
-       "musik"
-      ],
-      "format": "kurs",
-      "registration": "mit-anmeldung",
-      "cost": "kostenpflichtig",
-      "price": "88,00 €",
-      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Musik-frei-entdecken-mit-Gitarre-kleinen-Instrumenten-7-18/2702622115",
-      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
-      "age": {
-       "minMonths": 7,
-       "maxMonths": 18
-      },
-      "availability": {
-       "status": "frei",
-       "note": "Anmeldung möglich"
-      },
-      "schedule": {
-       "kind": "dates",
-       "dates": [
-        {
-         "start": "2027-04-09T11:10",
-         "end": "2027-04-09T11:55"
-        },
-        {
-         "start": "2027-04-16T11:10",
-         "end": "2027-04-16T11:55"
-        },
-        {
-         "start": "2027-04-23T11:10",
-         "end": "2027-04-23T11:55"
-        },
-        {
-         "start": "2027-04-30T11:10",
-         "end": "2027-04-30T11:55"
-        },
-        {
-         "start": "2027-05-14T11:10",
-         "end": "2027-05-14T11:55"
-        },
-        {
-         "start": "2027-05-21T11:10",
-         "end": "2027-05-21T11:55"
-        },
-        {
-         "start": "2027-06-04T11:10",
-         "end": "2027-06-04T11:55"
-        },
-        {
-         "start": "2027-06-11T11:10",
-         "end": "2027-06-11T11:55"
-        },
-        {
-         "start": "2027-06-18T11:10",
-         "end": "2027-06-18T11:55"
-        },
-        {
-         "start": "2027-06-25T11:10",
-         "end": "2027-06-25T11:55"
-        }
-       ]
-      }
-     },
-     {
-      "providerId": "asg-bildungsforum",
-      "venueId": "asg-bildungsforum-oberkassel",
-      "title": "Musik frei entdecken auf Spanisch – Fr 12:00 (ab 09.04.)",
-      "summary": "Musizieren mit Gitarre und kleinen Instrumenten für Eltern und Kind, Anleitung auf Spanisch.",
-      "category": "musik",
-      "topics": [
-       "musik",
-       "mehrsprachig"
-      ],
-      "format": "kurs",
-      "registration": "mit-anmeldung",
-      "cost": "kostenpflichtig",
-      "price": "88,00 €",
-      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Taller-de-msica-para-familias-nios-de-6-a-18-meses/2702622116",
-      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
-      "age": {
-       "minMonths": 6,
-       "maxMonths": 18
-      },
-      "availability": {
-       "status": "frei",
-       "note": "Anmeldung möglich"
-      },
-      "schedule": {
-       "kind": "dates",
-       "dates": [
-        {
-         "start": "2027-04-09T12:00",
-         "end": "2027-04-09T12:45"
-        },
-        {
-         "start": "2027-04-16T12:00",
-         "end": "2027-04-16T12:45"
-        },
-        {
-         "start": "2027-04-23T12:00",
-         "end": "2027-04-23T12:45"
-        },
-        {
-         "start": "2027-04-30T12:00",
-         "end": "2027-04-30T12:45"
-        },
-        {
-         "start": "2027-05-14T12:00",
-         "end": "2027-05-14T12:45"
-        },
-        {
-         "start": "2027-05-21T12:00",
-         "end": "2027-05-21T12:45"
-        },
-        {
-         "start": "2027-06-04T12:00",
-         "end": "2027-06-04T12:45"
-        },
-        {
-         "start": "2027-06-11T12:00",
-         "end": "2027-06-11T12:45"
-        },
-        {
-         "start": "2027-06-18T12:00",
-         "end": "2027-06-18T12:45"
-        },
-        {
-         "start": "2027-06-25T12:00",
-         "end": "2027-06-25T12:45"
-        }
-       ]
-      }
-     },
-     {
-      "providerId": "asg-bildungsforum",
-      "venueId": "asg-bildungsforum-katharinenstrasse",
-      "title": "Musikworkshop: Wie klingt der Wald (Sa 10.04., 10:30)",
-      "summary": "Einmaliger Musikworkshop rund um Waldklänge zum Mitmachen für Eltern mit Kind.",
-      "category": "musik",
-      "topics": [
-       "musik"
-      ],
-      "format": "einmalig",
-      "registration": "mit-anmeldung",
-      "cost": "kostenlos",
-      "price": "0,00 €",
-      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
-      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
-      "age": {
-       "minMonths": 18,
-       "maxMonths": 30
-      },
-      "availability": {
-       "status": "frei",
-       "note": "Nicht online buchbar, Anmeldung im Familienzentrum per E-Mail oder Telefon"
-      },
-      "schedule": {
-       "kind": "dates",
-       "dates": [
-        {
-         "start": "2027-04-10T10:30"
-        }
-       ]
-      }
-     },
-     {
-      "providerId": "asg-bildungsforum",
-      "venueId": "asg-bildungsforum-stuerzelberger-strasse",
-      "title": "Musikworkshop: Tierisch musizieren (Sa 22.05., 10:00)",
-      "summary": "Einmaliger Musikworkshop rund um Tiere zum Mitmachen für Eltern mit Kind.",
-      "category": "musik",
-      "topics": [
-       "musik",
-       "tiere-natur"
-      ],
-      "format": "einmalig",
-      "registration": "mit-anmeldung",
-      "cost": "kostenpflichtig",
-      "price": "5,00 € (Geschwistergebühr 5,00 €)",
-      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
-      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
-      "age": {
-       "minMonths": 18,
-       "maxMonths": 30
-      },
-      "availability": {
-       "status": "frei",
-       "note": "Nicht online buchbar, Anmeldung im Familienzentrum per E-Mail oder Telefon"
-      },
-      "schedule": {
-       "kind": "dates",
-       "dates": [
-        {
-         "start": "2027-05-22T10:00"
-        }
-       ]
-      }
-     },
-     {
-      "providerId": "asg-bildungsforum",
-      "venueId": "asg-bildungsforum-pastor-busch-weg-7-9",
-      "title": "Eltern-Kind-Musikworkshop: Wie klingt der Wald (Sa 27.02., 10:00)",
-      "summary": "Einmaliger Musikworkshop zum Mitmachen für Eltern mit Kind rund um Waldklänge.",
-      "category": "musik",
-      "topics": [
-       "musik"
-      ],
-      "format": "einmalig",
-      "registration": "mit-anmeldung",
-      "cost": "kostenpflichtig",
-      "price": "5,00 €",
-      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
-      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
-      "age": {
-       "minMonths": 18,
-       "maxMonths": 30
-      },
-      "availability": {
-       "status": "warteliste",
-       "note": "Warteliste, alle freien Plätze belegt"
-      },
-      "schedule": {
-       "kind": "dates",
-       "dates": [
-        {
-         "start": "2027-02-27T10:00"
-        }
-       ]
-      }
-     },
-     {
-      "providerId": "asg-bildungsforum",
-      "venueId": "asg-bildungsforum-auf-der-reide-2",
-      "title": "Eltern-Kind-Workshop: Instrumentenkarussell – Musik zum Anfassen (Sa 20.03., 10:00)",
-      "summary": "Einmaliger Musikworkshop, bei dem Eltern mit Kind verschiedene Instrumente zum Anfassen ausprobieren.",
-      "category": "musik",
-      "topics": [
-       "musik"
-      ],
-      "format": "einmalig",
-      "registration": "mit-anmeldung",
-      "cost": "kostenpflichtig",
-      "price": "5,00 €",
-      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
-      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
-      "age": {
-       "minMonths": 24,
-       "maxMonths": 36
-      },
-      "availability": {
-       "status": "frei",
-       "note": "Anmeldung möglich"
-      },
-      "schedule": {
-       "kind": "dates",
-       "dates": [
-        {
-         "start": "2027-03-20T10:00"
-        }
-       ]
-      }
-     }
+     "173-182"
     ],
-    "missed": [],
-    "since": "2026-12-30T23:13:37+01:00",
-    "reason": "unklar",
-    "lost": [
-     "44nuwbro",
-     "97p20ug8",
-     "dy2bvigc",
-     "ehtcia9e",
-     "exe4cd5a",
-     "n53fhulh",
-     "r98p3yfq",
-     "vzl2l6m7",
-     "xfknf29n",
-     "zyoea64l"
-    ]
+    "other": {
+     "ab-3": "75-94,134-142,153-172,281-310,359-377"
+    },
+    "details": {
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Singen-spielen-kreativ-sein-Fuer-Eltern-und-Kinder-von-1--3-J/2702621221": "_7eSrOb2",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-fuer-Eltern-und-Kinder-von-15-bis-25-Jahren/2702621020": "lsnr4N4C",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-fuer-Eltern-und-Kinder-von-15-bis-25-Jahren/2702621021": "OJ0Aq7NK",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Musik-frei-entdecken-mit-Gitarre-kleinen-Instrumenten-7-18/2702621115": "U4-XIdEW",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Musik-frei-entdecken-mit-Gitarre-kleinen-Instrumenten-7-18/2702621116": "MbEojLW1",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Musik-erleben-mit-allen-Sinnen/2702621039": "6aTR1IBR",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Musik-erleben-mit-allen-Sinnen/2702621040": "GP0OPSEw",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Musikworkshop-Obstsalat-Fuer-Eltern-und-Kinder-von-3-bis-6-Jahren/2702621301": "uPe1VBTb",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Musikworkshop-Wie-klingt-der-Wald-Fuer-Eltern-und-Kinder-15-bis-25/2702621326": "Yf-FDHdm",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Musikworkshop-Wenn-die-Tiere-munter-werden-von-3-6-Jahren/2702621328": "8m75dk7B",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Musikworkshop-Sonnenklaenge-bunte-Lieder/2702622312": "ikMcGc6v",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Workshop-Instrumentenkarussell-von-2-bis-4-Jahren/2702621327": "ajxR1mtv",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-fuer-Eltern-und-Kinder-von-15-bis-25-Jahren/2702622020": "dQ5pvhii",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-fuer-Eltern-und-Kinder-von-15-bis-25-Jahren/2702622021": "wEtIb9LF",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Rasselbande-Sing--und-Musikkurs-von-8-bis-18-Monaten/2702622119": "zdjWfgbc",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Musik-frei-entdecken-mit-Gitarre-kleinen-Instrumenten-7-18/2702622115": "yaFhp_kA",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Taller-de-msica-para-familias-nios-de-6-a-18-meses/2702622116": "oNNj6qvt",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Musikworkshop-Wie-klingt-der-Wald-Fuer-Eltern-und-Kinder-15-bis-25/2702621315": "G_iDNGGq",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Musik-erleben-mit-allen-Sinnen/2702622039": "dKiOrsFa",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Musikworkshop-Tierisch-musizieren-Fuer-Eltern-und-Kinder-von-3-bis-6/2702622329": "QJksyd0Q",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Musik-erleben-mit-allen-Sinnen/2702622040": "jQmBUsb_",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Musikworkshop-Tierisch-musizieren-Fuer-Eltern-und-Kinder-von-15-25/2702622330": "M1Rcgpj2",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Musikworkshop-Sonnenklaenge-bunte-Lieder-von-3-bis-6-Jahren/2702622331": "oFLcrUmZ",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Musikworkshop-Sonnenklaenge-bunte-Lieder/2702622308": "IoCGLTej"
+    }
    },
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3",
    "list": {
     "pages": 4
    }
@@ -8939,7 +8202,7 @@
    "inputHash": "d438fced43156d139310c962c676d37f5c8f667b54e73316d5d64bd99da15649",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T23:13:37+01:00",
+   "checkedAt": "2026-12-31T10:56:19+01:00",
    "changedAt": "2026-12-30T23:13:37+01:00",
    "read": {
     "whole": "2026-12-30T23:13:37+01:00",

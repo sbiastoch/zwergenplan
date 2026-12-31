@@ -8,6 +8,7 @@
      "venueId": "hebamme-kobielski",
      "title": "Babymassage-Kurs (montags 10:00)",
      "summary": "Babymassage für Eltern mit ihrem Baby in der Hebammenpraxis, montags 10:00–10:45 Uhr. Keine Kassenleistung. Anmeldung über das Kontaktformular der Website; Plätze werden nicht online angezeigt.",
+     "category": "babykurse",
      "topics": [
       "babymassage"
      ],
@@ -16,7 +17,6 @@
      "cost": "kostenpflichtig",
      "url": "https://hebamme-nuernberg.de/",
      "sourceUrl": "https://hebamme-nuernberg.de/",
-     "category": "babykurse",
      "availability": {
       "status": "unbekannt",
       "note": "Anmeldung über das Kontaktformular auf hebamme-nuernberg.de"
@@ -36,6 +36,7 @@
      "venueId": "hebamme-kobielski",
      "title": "Mama Fitness mit Baby (montags 09:30)",
      "summary": "Fitnesstraining für Mütter in der Hebammenpraxis, montags 09:30–10:30 Uhr. Kein Babysitter nötig. Anmeldung über das Kontaktformular der Website; Plätze werden nicht online angezeigt.",
+     "category": "bewegung",
      "topics": [
       "fitness-mit-baby"
      ],
@@ -44,7 +45,6 @@
      "cost": "kostenpflichtig",
      "url": "https://hebamme-nuernberg.de/",
      "sourceUrl": "https://hebamme-nuernberg.de/",
-     "category": "bewegung",
      "availability": {
       "status": "unbekannt",
       "note": "Anmeldung über das Kontaktformular auf hebamme-nuernberg.de"
@@ -63,7 +63,7 @@
    "inputHash": "03e20a0681bd02dca6b3b7336ee2c3232b085c3d59ab90514b41164eb31243b2",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",

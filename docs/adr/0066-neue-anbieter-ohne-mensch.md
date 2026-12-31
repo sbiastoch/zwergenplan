@@ -1,4 +1,4 @@
-# ADR 0063 – Neue Anbieter nimmt ein Richter auf, jeden Monat von selbst
+# ADR 0066 – Neue Anbieter nimmt ein Richter auf, jeden Monat von selbst
 
 Status: **vorgeschlagen** (2026-12-31, mit Plan 0098, Etappe 3); angenommen, sobald die Messung unten besteht.
 

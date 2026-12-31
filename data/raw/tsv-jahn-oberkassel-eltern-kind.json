@@ -8,6 +8,7 @@
      "venueId": "tsv-jahn-oberkassel-eltern-kind-heinrich-heine-schule",
      "title": "Eltern und Kind 2,5–4 J. – Team 205 (Montag)",
      "summary": "Gemeinsames Turnen von Eltern und Kind in einer Vereinsgruppe für Kinder von etwa 2,5 bis 4 Jahren. Anmeldung über den Verein.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -17,7 +18,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.tsv-jahn.de/de/sportangebot/sportangebote-und-abteilungen/eltern-kind/",
      "sourceUrl": "https://www.tsv-jahn.de/de/sportangebot/sportangebote-und-abteilungen/eltern-kind/",
-     "category": "bewegung",
      "age": {
       "minMonths": 30,
       "maxMonths": 36
@@ -45,6 +45,7 @@
      "venueId": "tsv-jahn-oberkassel-eltern-kind",
      "title": "Eltern und Kind 1,5–3 J. – Team 202 (Dienstag)",
      "summary": "Gemeinsames Turnen von Eltern und Kind für Kinder von etwa 1,5 bis 3 Jahren. Anmeldung über den Verein; die Gruppe ist laut Seite zurzeit voll.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -54,7 +55,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.tsv-jahn.de/de/sportangebot/sportangebote-und-abteilungen/eltern-kind/",
      "sourceUrl": "https://www.tsv-jahn.de/de/sportangebot/sportangebote-und-abteilungen/eltern-kind/",
-     "category": "bewegung",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -82,6 +82,7 @@
      "venueId": "tsv-jahn-oberkassel-eltern-kind",
      "title": "Babys in Bewegung 6–12 M. – Team 203 (Dienstag)",
      "summary": "Bewegungsübungen sowie Lieder-, Finger- und Bewegungsspiele für Babys von etwa 6 bis 12 Monaten, gemeinsam mit den Eltern. Anmeldung über den Verein.",
+     "category": "bewegung",
      "topics": [
       "bewegung",
       "eltern-kind-turnen"
@@ -91,7 +92,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.tsv-jahn.de/de/sportangebot/sportangebote-und-abteilungen/eltern-kind/",
      "sourceUrl": "https://www.tsv-jahn.de/de/sportangebot/sportangebote-und-abteilungen/eltern-kind/",
-     "category": "bewegung",
      "age": {
       "minMonths": 6,
       "maxMonths": 12
@@ -119,6 +119,7 @@
      "venueId": "tsv-jahn-oberkassel-eltern-kind-bodelschwingh-schule",
      "title": "Eltern und Kind 2,5–4 J. – Team 201 (Dienstag)",
      "summary": "Gemeinsames Turnen von Eltern und Kind in einer Vereinsgruppe für Kinder von etwa 2,5 bis 4 Jahren. Anmeldung über den Verein.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -128,7 +129,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.tsv-jahn.de/de/sportangebot/sportangebote-und-abteilungen/eltern-kind/",
      "sourceUrl": "https://www.tsv-jahn.de/de/sportangebot/sportangebote-und-abteilungen/eltern-kind/",
-     "category": "bewegung",
      "age": {
       "minMonths": 30,
       "maxMonths": 36
@@ -156,6 +156,7 @@
      "venueId": "tsv-jahn-oberkassel-eltern-kind",
      "title": "Eltern und Kind 2,5–4 J. – Team 210 (Dienstag)",
      "summary": "Gemeinsames Turnen von Eltern und Kind in einer Vereinsgruppe für Kinder von etwa 2,5 bis 4 Jahren. Anmeldung über den Verein.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -165,7 +166,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.tsv-jahn.de/de/sportangebot/sportangebote-und-abteilungen/eltern-kind/",
      "sourceUrl": "https://www.tsv-jahn.de/de/sportangebot/sportangebote-und-abteilungen/eltern-kind/",
-     "category": "bewegung",
      "age": {
       "minMonths": 30,
       "maxMonths": 36
@@ -193,6 +193,7 @@
      "venueId": "tsv-jahn-oberkassel-eltern-kind-bodelschwingh-schule",
      "title": "Eltern und Kind 2,5–4 J. – Team 209 (Mittwoch)",
      "summary": "Gemeinsames Turnen von Eltern und Kind in einer Vereinsgruppe für Kinder von etwa 2,5 bis 4 Jahren. Anmeldung über den Verein.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -202,7 +203,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.tsv-jahn.de/de/sportangebot/sportangebote-und-abteilungen/eltern-kind/",
      "sourceUrl": "https://www.tsv-jahn.de/de/sportangebot/sportangebote-und-abteilungen/eltern-kind/",
-     "category": "bewegung",
      "age": {
       "minMonths": 30,
       "maxMonths": 36
@@ -230,6 +230,7 @@
      "venueId": "tsv-jahn-oberkassel-eltern-kind-bodelschwingh-schule",
      "title": "Eltern und Kind 2,5–4 J. – Team 208 (Donnerstag)",
      "summary": "Gemeinsames Turnen von Eltern und Kind in einer Vereinsgruppe für Kinder von etwa 2,5 bis 4 Jahren. Anmeldung über den Verein.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -239,7 +240,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.tsv-jahn.de/de/sportangebot/sportangebote-und-abteilungen/eltern-kind/",
      "sourceUrl": "https://www.tsv-jahn.de/de/sportangebot/sportangebote-und-abteilungen/eltern-kind/",
-     "category": "bewegung",
      "age": {
       "minMonths": 30,
       "maxMonths": 36
@@ -266,6 +266,7 @@
      "venueId": "tsv-jahn-oberkassel-eltern-kind",
      "title": "Eltern und Kind 2,5–4 J. – Team 206 (Freitag)",
      "summary": "Gemeinsames Turnen von Eltern und Kind in einer Vereinsgruppe für Kinder von etwa 2,5 bis 4 Jahren. Anmeldung über den Verein.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -275,7 +276,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.tsv-jahn.de/de/sportangebot/sportangebote-und-abteilungen/eltern-kind/",
      "sourceUrl": "https://www.tsv-jahn.de/de/sportangebot/sportangebote-und-abteilungen/eltern-kind/",
-     "category": "bewegung",
      "age": {
       "minMonths": 30,
       "maxMonths": 36
@@ -302,6 +302,7 @@
      "venueId": "tsv-jahn-oberkassel-eltern-kind",
      "title": "Eltern und Kind 2,5–4 J. – Team 207 (Freitag)",
      "summary": "Gemeinsames Turnen von Eltern und Kind in einer Vereinsgruppe für Kinder von etwa 2,5 bis 4 Jahren. Anmeldung über den Verein.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -311,7 +312,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.tsv-jahn.de/de/sportangebot/sportangebote-und-abteilungen/eltern-kind/",
      "sourceUrl": "https://www.tsv-jahn.de/de/sportangebot/sportangebote-und-abteilungen/eltern-kind/",
-     "category": "bewegung",
      "age": {
       "minMonths": 30,
       "maxMonths": 36
@@ -338,6 +338,7 @@
      "venueId": "tsv-jahn-oberkassel-eltern-kind",
      "title": "Eltern und Kind 2,5–4 J. – Team 211 (Freitag)",
      "summary": "Gemeinsames Turnen von Eltern und Kind in einer Vereinsgruppe für Kinder von etwa 2,5 bis 4 Jahren. Anmeldung über den Verein.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -347,7 +348,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.tsv-jahn.de/de/sportangebot/sportangebote-und-abteilungen/eltern-kind/",
      "sourceUrl": "https://www.tsv-jahn.de/de/sportangebot/sportangebote-und-abteilungen/eltern-kind/",
-     "category": "bewegung",
      "age": {
       "minMonths": 30,
       "maxMonths": 36
@@ -373,7 +373,7 @@
    "inputHash": "597b4e81b06774ee5ca7d07871060a0ff62c905780bbc6be7bdb41d3aa78c2f5",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:47:04+01:00",
+   "checkedAt": "2026-12-31T10:56:19+01:00",
    "changedAt": "2026-12-28T23:04:11+01:00",
    "read": {
     "whole": "2026-12-29T03:29:32+01:00",

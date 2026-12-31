@@ -8,6 +8,7 @@
      "venueId": "schwimmschule-kugelfisch-2",
      "title": "Eltern-Kind-Turnen montags 16–17 Uhr (2–5 Jahre)",
      "summary": "Gemeinsames Turnen mit Begleitperson in der Turnhalle, jede Woche wechselnde Bewegungsstationen. Mitgliedschaft über das Jahr, Einstieg bei freien Plätzen auf Anfrage.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -18,7 +19,6 @@
      "price": "20,00 € / Monat (Halbjahresmitgliedschaft), einmalige Aufnahmegebühr 30 €",
      "url": "https://www.schwimmschule-kugelfisch.de/wasserkurse/eltern-kind-turnen/",
      "sourceUrl": "https://www.schwimmschule-kugelfisch.de/wasserkurse/eltern-kind-turnen/",
-     "category": "bewegung",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -48,6 +48,7 @@
      "venueId": "schwimmschule-kugelfisch-2",
      "title": "Eltern-Kind-Turnen montags 17–18 Uhr (2–5 Jahre)",
      "summary": "Gemeinsames Turnen mit Begleitperson in der Turnhalle, jede Woche wechselnde Bewegungsstationen. Mitgliedschaft über das Jahr, Einstieg bei freien Plätzen auf Anfrage.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -58,7 +59,6 @@
      "price": "20,00 € / Monat (Halbjahresmitgliedschaft), einmalige Aufnahmegebühr 30 €",
      "url": "https://www.schwimmschule-kugelfisch.de/wasserkurse/eltern-kind-turnen/",
      "sourceUrl": "https://www.schwimmschule-kugelfisch.de/wasserkurse/eltern-kind-turnen/",
-     "category": "bewegung",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -88,6 +88,7 @@
      "venueId": "schwimmschule-kugelfisch-2",
      "title": "Eltern-Kind-Turnen mittwochs 16–17 Uhr (2–5 Jahre)",
      "summary": "Gemeinsames Turnen mit Begleitperson in der Turnhalle, jede Woche wechselnde Bewegungsstationen. Mitgliedschaft über das Jahr, Einstieg bei freien Plätzen auf Anfrage.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -98,7 +99,6 @@
      "price": "20,00 € / Monat (Halbjahresmitgliedschaft), einmalige Aufnahmegebühr 30 €",
      "url": "https://www.schwimmschule-kugelfisch.de/wasserkurse/eltern-kind-turnen/",
      "sourceUrl": "https://www.schwimmschule-kugelfisch.de/wasserkurse/eltern-kind-turnen/",
-     "category": "bewegung",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -123,6 +123,7 @@
      "venueId": "schwimmschule-kugelfisch-2",
      "title": "Eltern-Kind-Turnen mittwochs 17–18 Uhr (2–5 Jahre)",
      "summary": "Gemeinsames Turnen mit Begleitperson in der Turnhalle, jede Woche wechselnde Bewegungsstationen. Mitgliedschaft über das Jahr, Einstieg bei freien Plätzen auf Anfrage.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -133,7 +134,6 @@
      "price": "20,00 € / Monat (Halbjahresmitgliedschaft), einmalige Aufnahmegebühr 30 €",
      "url": "https://www.schwimmschule-kugelfisch.de/wasserkurse/eltern-kind-turnen/",
      "sourceUrl": "https://www.schwimmschule-kugelfisch.de/wasserkurse/eltern-kind-turnen/",
-     "category": "bewegung",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -154,15 +154,16 @@
      }
     }
    ],
-   "inputHash": "7f5c31822b8da4d657b214721da099c895fb5648cfda64054c716bde96d142fe",
+   "inputHash": "45aa86f7edd1706e5005c4ce7d36d527e13d4e9eac1b6756f6488870479af981",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T12:05:18+01:00",
+   "checkedAt": "2026-12-31T11:15:42+01:00",
    "changedAt": "2026-12-30T12:05:18+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",
+    "until": "2027-12-31",
     "excerpt": "421b88e496176b42",
-    "lines": "0TCZRPwB7KFTH7DSHyAiP9SDz__uLRQTtbRFcHKx1O5qIwbwvtB3O1DFRGJguXBJt1QvLd0_WYP4D6YSAXTbKmA3z6clCsewMUFjd2b7WpXa2kfD0QR-JqRL6XmVLagJ_dFqlWJ7iZKwhgfKGy608Nq132Jb9hGeR2Gy608Nq132Jbu3KaOT8AlevSGDwDSXq132JbiYrA_B8AlevSq132JbokFQZy8AlevSq132JbNJaku-8AlevSSQMBb0q132JbokFQZy8AlevSq132Jbzf2mJG8AlevSEKPBp4q132Jbr_WygG8AlevS5TDxUXq132JbnupiQkX5gBuaq132JbYZ7n3jX5gBuaADhUw6q132Jbna2YjuX5gBuaq132JbRgebVvX5gBuasPEUAoq132JbIQEcDD0ZdlQK2c6q7sI7pup8q132JbwxCxST0ZdlQKt4ALTLHVFN0Z9wWNlmMqu6H5q132Jb2KitiJEv8sM8lxWelE0d27_9CvtS5cq132JbcHKx1O4Nu35miSt-0d9juQrQTJHc-WRp7CBf7w_oc7HSKenemls3_KzbTuKuLyDEodMt32rgbpCiCUJAkDxxXveO-7yjHIZ5ri3qoUP5puBT1EW7N4uhPhSp1EW7N4mHjUv31EW7N4ZoXrdY1EW7N4oFJxCF1EW7N4ch5wi81EW7N4k9_Gi21EW7N47uause1EW7N4ELaV9alWxCHHwB7KFTzWEz6oAiP9SDQ2GweAt6oEjXOUKY7ot6oEjXV8qaAlt6oEjXDIc0EBt6oEjXA6xiVjt6oEjX7uauset6oEjXksAiPEt6oEjXPGtmDbt6oEjXgAiKMQM3NVtHIAjvua9jTU9YXLbDFdueeQxa8D-KhxlN2D2JzbTuKuyMYYGQ56wHhmUoNjrUkb8qYie7N99cLxeg-NJP24MYfs9tvj3i1yAE0DfX0eEcQ1Bp5gU4_0YrZ-H2tiYzqJu_PxHLyL5DdNpiraFs6XmVLagJ_dFqlWJ7iZKwhgfKGy608Nq132Jb9hGeR2Gy608Nq132Jbu3KaOT8AlevSGDwDSXq132JbiYrA_B8AlevSq132JbokFQZy8AlevSq132JbNJaku-8AlevSSQMBb0q132JbokFQZy8AlevSq132Jbzf2mJG8AlevSEKPBp4q132Jbr_WygG8AlevS5TDxUXq132JbnupiQkX5gBuaq132JbYZ7n3jX5gBuaADhUw6q132Jbna2YjuX5gBuaq132JbRgebVvX5gBuasPEUAoq132JbIQEcDD0ZdlQK2c6q7sI7pup8q132JbwxCxST0ZdlQKt4ALTLHVFN0Z9wWNlmMqu6H5q132Jb2KitiJEv8sM8lxWelE0d27_9CvtS5cq132JbELaV9a",
+    "lines": "0TCZRPwB7KFTH7DSHyAiP9SDz__uLRQTtbRFcHKx1O5qIwbwvtB3O1DFRGJguXBJt1QvLd0_WYP4D6YSAXTbKmA3z6clCsewMUFjd2b7WpXa2kfD0QR-JqRL6XmVLagJ_dFqlWJ7iZKwhgfKGy608Nq132Jb9hGeR28AlevSq132Jbu3KaOT8AlevSGDwDSXq132JbiYrA_B8AlevSq132JbokFQZy8AlevSq132JbNJaku-8AlevSSQMBb0q132JbokFQZy8AlevSq132Jbzf2mJG8AlevSEKPBp4q132Jbr_WygG8AlevS5TDxUXq132JbnupiQkX5gBuaq132JbYZ7n3jX5gBuaADhUw6q132Jbna2YjuX5gBuaq132JbRgebVvX5gBuasPEUAoq132JbIQEcDD0ZdlQK2c6q7sI7pup8q132JbwxCxST0ZdlQKt4ALTLHVFN0Z9wWNlmMqu6H5q132Jb2KitiJEv8sM8lxWelE0d27_9CvtS5cq132JbcHKx1O4Nu35miSt-0d9juQrQTJHc-WRp7CBf7w_oc7HSKenemls3_KzbTuKuLyDEodMt32rgbpCiCUJAkDxxXveO-7yjHIZ5ri3qoUP5puBT1EW7N4uhPhSp1EW7N4mHjUv31EW7N4ZoXrdY1EW7N4oFJxCF1EW7N4ch5wi81EW7N4k9_Gi21EW7N47uause1EW7N4ELaV9alWxCHHwB7KFTzWEz6oAiP9SDQ2GweAt6oEjXOUKY7ot6oEjXV8qaAlt6oEjXDIc0EBt6oEjXA6xiVjt6oEjX7uauset6oEjXksAiPEt6oEjXPGtmDbt6oEjXgAiKMQM3NVtHIAjvua9jTU9YXLbDFdueeQxa8D-KhxlN2D2JzbTuKuyMYYGQ56wHhmUoNjrUkb8qYie7N99cLxeg-NJP24MYfs9tvj3i1yAE0DfX0eEcQ1Bp5gU4_0YrZ-H2tiYzqJu_PxHLyL5DdNpiraFs6XmVLagJ_dFqlWJ7iZKwhgfKGy608Nq132Jb9hGeR28AlevSq132Jbu3KaOT8AlevSGDwDSXq132JbiYrA_B8AlevSq132JbokFQZy8AlevSq132JbNJaku-8AlevSSQMBb0q132JbokFQZy8AlevSq132Jbzf2mJG8AlevSEKPBp4q132Jbr_WygG8AlevS5TDxUXq132JbnupiQkX5gBuaq132JbYZ7n3jX5gBuaADhUw6q132Jbna2YjuX5gBuaq132JbRgebVvX5gBuasPEUAoq132JbIQEcDD0ZdlQK2c6q7sI7pup8q132JbwxCxST0ZdlQKt4ALTLHVFN0Z9wWNlmMqu6H5q132Jb2KitiJEv8sM8lxWelE0d27_9CvtS5cq132JbELaV9a",
     "at": [
      "7-16,87-91,97-101",
      "7-16,87-91,97-101",
@@ -173,13 +174,13 @@
      "ohne-termin": "141-145"
     }
    },
-   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   }
  },
  "beilagen": {
   "seite:https://www.schwimmschule-kugelfisch.de/": {
    "status": "ok",
-   "checkedAt": "2026-12-30T12:05:18+01:00"
+   "checkedAt": "2026-12-31T11:15:42+01:00"
   }
  }
 }

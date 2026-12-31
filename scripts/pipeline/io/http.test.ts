@@ -6,6 +6,7 @@ import {
   crawlDelayStats,
   fetchJson,
   fetchPage,
+  httpTimeIn,
   ROBOTS_EXEMPT_HOSTS,
   RobotsError,
   refuseServerError,
@@ -15,11 +16,13 @@ import {
   robotsCached,
   robotsExceptionStats,
   robotsUnreachable,
+  setHttpDeadline,
   setKnownBans,
   setRobotsExceptions,
   withHostSlot,
 } from "./http.ts";
 import { drive, type Manual, manualClock, settle } from "./manual-clock.ts";
+import { LateError } from "./robots.ts";
 
 /**
  * Fake-Server: Antwort je URL; protokolliert URL, Methode, Body und `redirect` jedes Aufrufs. Eine robots.txt, die der
@@ -88,12 +91,26 @@ describe("fetchPage: Weiterleitungen je Sprung", () => {
     expect([...f.log, ...f.robots]).toEqual([]);
   });
 
-  it("mehr als 5 Sprünge: Fehler", async () => {
-    const routes: Record<string, () => Response> = {};
-    for (let i = 0; i < 7; i++) routes[`https://a.example.net/${i}`] = redirect(302, `/${i + 1}`);
-    const f = fakeFetch(routes);
-    await expect(fetchPage("https://a.example.net/0", { fetchImpl: f.impl })).rejects.toThrow(/mehr als 5/);
-    expect(f.log).toHaveLength(6);
+  it("acht Sprünge gehen, mehr als 20 nicht (wie im Browser)", async () => {
+    const chain = (count: number) => {
+      const routes: Record<string, () => Response> = { [`https://a.example.net/${count}`]: ok("Kurse") };
+      for (let i = 0; i < count; i++) routes[`https://a.example.net/${i}`] = redirect(302, `/${i + 1}`);
+      return fakeFetch(routes);
+    };
+    const eight = await fetchPage("https://a.example.net/0", { fetchImpl: chain(8).impl });
+    expect([eight.body, eight.finalUrl]).toEqual(["Kurse", "https://a.example.net/8"]);
+    const f = chain(30);
+    await expect(fetchPage("https://a.example.net/0", { fetchImpl: f.impl })).rejects.toThrow(/mehr als 20/);
+    expect(f.log).toHaveLength(21);
+  });
+
+  it("Weiterleitungen im Kreis enden, sobald sich eine Anfrage wiederholt", async () => {
+    const f = fakeFetch({
+      "https://a.example.net/a": redirect(302, "/b"),
+      "https://a.example.net/b": redirect(302, "/a#unten"),
+    });
+    await expect(fetchPage("https://a.example.net/a", { fetchImpl: f.impl })).rejects.toThrow(/im Kreis/);
+    expect(f.log).toHaveLength(2);
   });
 
   it("POST: 307 behält Methode und Body, 303 macht ein GET daraus", async () => {
@@ -373,11 +390,11 @@ describe("User-Agent und robots.txt (Plan 0048, E8)", () => {
     });
   });
 
-  it("robots.txt mit mehr als 5 Weiterleitungen gilt als nicht vorhanden: alles erlaubt (RFC 9309, 2.3.1.2)", async () => {
+  it("robots.txt mit mehr als 20 Weiterleitungen gilt als nicht vorhanden: alles erlaubt (RFC 9309, 2.3.1.2)", async () => {
     resetHttp();
     const routes: Record<string, () => Response> = { "https://a.example.net/kurse": ok("Kurse") };
     routes["https://a.example.net/robots.txt"] = redirect(302, "/r0");
-    for (let i = 0; i < 7; i++) routes[`https://a.example.net/r${i}`] = redirect(302, `/r${i + 1}`);
+    for (let i = 0; i < 25; i++) routes[`https://a.example.net/r${i}`] = redirect(302, `/r${i + 1}`);
     const f = fakeFetch(routes);
     await expect(fetchPage("https://a.example.net/kurse", { fetchImpl: f.impl })).resolves.toMatchObject({
       body: "Kurse",
@@ -587,55 +604,69 @@ describe("Crawl-delay: Abstand je Host (Plan 0063, E2, E3)", () => {
     expect(crawlDelayStats().map((s) => s.host)).toEqual(["a.example.net"]);
   });
 
-  it("über 120 s: gesperrt ohne Abruf der Seite; erschöpfte Wartezeit: voruebergehend, die Seiten davor kommen durch", async () => {
+  it("gewartet wird, solange es vor der Frist noch geht, gleich wie lang; danach sofort `LateError` (Plan 0102, E4)", async () => {
     const m = manualClock();
     resetHttp(m.clock);
-    const routes: Record<string, () => Response> = {
-      "https://weit.example.net/robots.txt": robotsTxt("User-agent: *\nCrawl-delay: 121\n"),
-      "https://a.example.net/robots.txt": robotsTxt("User-agent: *\nCrawl-delay: 100\n"),
-    };
-    for (let i = 1; i <= 10; i++) routes[`https://a.example.net/${i}`] = ok(String(i));
-    const f = timedFetch(m, routes);
+    setHttpDeadline(httpTimeIn(3_600_000));
+    const f = timedFetch(m, {
+      "https://weit.example.net/robots.txt": robotsTxt("User-agent: *\nCrawl-delay: 86400\n"),
+      "https://a.example.net/robots.txt": robotsTxt("User-agent: *\nCrawl-delay: 1000\n"),
+      ...Object.fromEntries([1, 2, 3, 4].map((i) => [`https://a.example.net/${i}`, ok(String(i))])),
+    });
+    // schon die robots.txt zählt als Anfrage: Bei einem Tag Abstand kommt in diesem Lauf keine Seite mehr dran
     const far = await drive(m, fetchPage("https://weit.example.net/kurse", { fetchImpl: f.impl })).catch((e) => e);
-    expect(far).toBeInstanceOf(RobotsError);
-    expect(far).toMatchObject({
-      klasse: "gesperrt",
-      crawlDelayS: 121,
-      message: "robots.txt: Crawl-delay 121 s über der Obergrenze 120 s",
-    });
-    expect(f.log.map((l) => l.url)).toEqual(["https://weit.example.net/robots.txt"]);
+    expect(far).toBeInstanceOf(LateError);
+    expect(m.now()).toBe(0);
     const results = [];
-    for (let i = 1; i <= 10; i++)
+    for (let i = 1; i <= 4; i++)
       results.push(await drive(m, fetchPage(`https://a.example.net/${i}`, { fetchImpl: f.impl })).catch((e) => e));
-    // 9 Seiten mit je 100 s Wartezeit = 15 Min.; die zehnte überschritte sie
-    expect(results.slice(0, 9).map((r) => r.body)).toEqual(["1", "2", "3", "4", "5", "6", "7", "8", "9"]);
-    expect(results[9]).toMatchObject({
-      klasse: "voruebergehend",
-      crawlDelayS: 100,
-      message: "robots.txt: Crawl-delay 100 s, Wartezeit je Host (15 Min.) erschöpft",
-    });
-    expect(f.at("https://a.example.net/10")).toEqual([]);
+    expect(results.slice(0, 3).map((r) => r.body)).toEqual(["1", "2", "3"]);
+    expect(results[3]).toBeInstanceOf(LateError);
+    expect(results[3].message).toBe("Zeit des Laufs reicht nicht (Crawl-delay 1000 s)");
+    expect(m.now()).toBe(3_000_000);
+    expect(f.at("https://a.example.net/4")).toEqual([]);
+    expect(crawlDelayStats().find((s) => s.host === "weit.example.net")).toMatchObject({ requests: 1, waitedMs: 0 });
     expect(crawlDelayStats().find((s) => s.host === "weit.example.net")?.refused).toHaveLength(1);
   });
 
-  it("maxCrawlDelayMs: auch eine Weiterleitung auf einen Host über der Grenze wird abgelehnt", async () => {
+  it("nach der Frist holt auch ein Host ohne Abstand nichts mehr; die robots.txt gilt deshalb nicht als unlesbar", async () => {
+    const m = manualClock();
+    resetHttp(m.clock);
+    const f = timedFetch(m, {
+      "https://a.example.net/robots.txt": robotsTxt("User-agent: *\nDisallow: /intern/\n"),
+      "https://a.example.net/kurse": ok("Kurse"),
+    });
+    setHttpDeadline(httpTimeIn(0));
+    const get = (path: string) =>
+      drive(m, fetchPage(`https://a.example.net${path}`, { fetchImpl: f.impl })).catch((e) => e);
+    expect(await get("/kurse")).toBeInstanceOf(LateError);
+    expect(f.log).toEqual([]);
+    // neue Frist (Nachtlauf: Kursseiten nach den Listen): Die robots.txt wird jetzt gelesen und gilt
+    setHttpDeadline(httpTimeIn(60_000));
+    expect(await get("/kurse")).toMatchObject({ body: "Kurse" });
+    expect(await get("/intern/x")).toBeInstanceOf(RobotsError);
+  });
+
+  it("die engere Frist einer Anfrage gilt vor der des Laufs, auch hinter einer Weiterleitung", async () => {
     const m = manualClock();
     resetHttp(m.clock);
     const f = timedFetch(m, {
       "https://a.example.net/robots.txt": robotsTxt(""),
       "https://langsam.example.net/robots.txt": robotsTxt("User-agent: *\nCrawl-delay: 60\n"),
       "https://a.example.net/weiter": redirect(302, "https://langsam.example.net/kurse"),
+      "https://langsam.example.net/kurse": ok("Kurse"),
     });
-    const err = await drive(
-      m,
-      fetchPage("https://a.example.net/weiter", { fetchImpl: f.impl, maxCrawlDelayMs: 10_000 }),
-    ).catch((e) => e);
-    expect(err).toMatchObject({
-      klasse: "gesperrt",
-      crawlDelayS: 60,
-      message: "robots.txt: Crawl-delay 60 s über der Grenze 10 s",
-    });
+    const get = (untilMs?: number) =>
+      drive(
+        m,
+        fetchPage("https://a.example.net/weiter", {
+          fetchImpl: f.impl,
+          ...(untilMs === undefined ? {} : { untilMs }),
+        }),
+      ).catch((e) => e);
+    expect(await get(httpTimeIn(10_000))).toBeInstanceOf(LateError);
     expect(f.at("https://langsam.example.net/kurse")).toEqual([]);
+    expect(await get()).toMatchObject({ body: "Kurse" });
   });
 
   it("Abbruch während des Wartens: sofort, ohne Anfrage", async () => {
@@ -788,15 +819,14 @@ describe("Ausnahmen von robots.txt (ADR 0054, Plan 0083)", () => {
     expect((await get(plain, "http://p.example.net/kurse/liste")).result).toMatchObject({ klasse: "gesperrt" });
   });
 
-  it("Crawl-delay hinter der Sperre gilt; über der Obergrenze bleibt die Seite gesperrt", async () => {
+  it("Crawl-delay hinter der Sperre gilt", async () => {
     except(undefined);
     const slow = (s: number) => ({
       ...base,
       [`${P}/robots.txt`]: text(`User-agent: *\nCrawl-delay: ${s}\nDisallow: /\n`),
     });
     expect((await get(slow(60))).now).toBeGreaterThanOrEqual(60_000);
-    expect((await get(slow(200))).result).toMatchObject({ klasse: "gesperrt", crawlDelayS: 200 });
-    expect(robotsExceptionStats()).toEqual([]);
+    expect((await get(slow(200))).now).toBeGreaterThanOrEqual(200_000);
   });
 
   it.each(["zwergenplan", "ClaudeBot", "GPTBot"])("%s mit Namen gesperrt: keine Ausnahme", async (name) => {
@@ -870,6 +900,27 @@ describe("Ausnahmen von robots.txt (ADR 0054, Plan 0083)", () => {
     });
     const other = fetchPage(URL_, { fetchImpl: f.impl }).then((p) => p.body);
     expect(await drive(m, Promise.all([browser, other]))).toEqual([10_000, "Kurse"]);
+  });
+
+  it("reicht die Frist für die llms.txt nicht, fragt der Nächste sie noch einmal", async () => {
+    except(undefined);
+    const m = manualClock();
+    resetHttp(m.clock);
+    const f = fakeFetch({ ...base, [`${P}/robots.txt`]: text(`User-agent: *\nCrawl-delay: 60\nDisallow: /\n`) });
+    const late = fetchPage(URL_, { fetchImpl: f.impl, untilMs: 30_000 }).catch((e: unknown) => e);
+    expect(await drive(m, late)).toBeInstanceOf(LateError);
+    expect((await drive(m, fetchPage(URL_, { fetchImpl: f.impl }))).body).toBe("Kurse");
+  });
+
+  it("nur den Abstand zu erfragen zählt nicht als genutzte Ausnahme", async () => {
+    except(undefined);
+    const m = manualClock();
+    resetHttp(m.clock);
+    const f = fakeFetch(base);
+    expect(await drive(m, checkPageUrl(URL_, { fetchImpl: f.impl, isProbe: true }))).toBe(5000);
+    expect(robotsExceptionStats()).toEqual([]);
+    await drive(m, fetchPage(URL_, { fetchImpl: f.impl }));
+    expect(robotsExceptionStats()).toEqual([{ prefix: `${P}/kurse/`, admitted: 1 }]);
   });
 
   it("robots.txt und llms.txt je Origin und Lauf einmal", async () => {

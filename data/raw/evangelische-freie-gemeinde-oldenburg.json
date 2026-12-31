@@ -8,6 +8,7 @@
      "venueId": "evangelische-freie-gemeinde-oldenburg",
      "title": "Krabbelgruppe (Kinder 0–3 Jahre)",
      "summary": "Gemeinsames Singen und Spielen für Kleinkinder, dazu Kaffee und Austausch für die Eltern. Es gibt auch kreative Angebote für Kinder und Eltern. Keine Anmeldung nötig.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "krabbelgruppe",
       "eltern-kind-gruppe"
@@ -17,7 +18,6 @@
      "cost": "kostenlos",
      "url": "https://www.efg-ol.de/termine/489-krabbelgruppe",
      "sourceUrl": "https://www.efg-ol.de/termine/489-krabbelgruppe",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 0,
       "maxMonths": 36
@@ -40,7 +40,7 @@
    "inputHash": "235820387c14f6be9deef5114fc59fbcdb2b77e9e77c5168aaee6f8c6874ce93",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T10:21:04+01:00",
+   "checkedAt": "2026-12-31T11:10:58+01:00",
    "changedAt": "2026-12-29T21:25:58+01:00",
    "read": {
     "whole": "2026-12-29T21:25:58+01:00",

@@ -8,6 +8,7 @@
      "venueId": "post-sv-nuernberg",
      "title": "Babyschwimmen 3–6 Monate, Freitag",
      "summary": "Spielerische Eltern-Kind-Gymnastik im warmen Wasser für Babys von 3 bis 6 Monaten im Hallenbad Ebensee. Anmeldung über die Kursverwaltung oder die Detailseite.",
+     "category": "wasser",
      "topics": [
       "babyschwimmen"
      ],
@@ -17,7 +18,6 @@
      "price": "95 € (Mitglieder), 180 € (Nicht-Mitglieder), Sonderpreis 40 €",
      "url": "https://post-sv.de/detailansicht/?kursid=afda1c00-b579-48c2-838c-50ed9d6fc4ac",
      "sourceUrl": "https://post-sv.de/sport/schwimmen/kursangebot/babyschwimmen/",
-     "category": "wasser",
      "age": {
       "minMonths": 3,
       "maxMonths": 6
@@ -49,6 +49,7 @@
      "venueId": "post-sv-nuernberg",
      "title": "Babyschwimmen 6–12 Monate, Freitag",
      "summary": "Spielerische Eltern-Kind-Gymnastik im warmen Wasser für Babys von 6 bis 12 Monaten, freitags im Hallenbad Ebensee. Erster Termin am 15.01.2027. Der Kurs war zum Zeitpunkt der Abfrage ausgebucht.",
+     "category": "wasser",
      "topics": [
       "babyschwimmen"
      ],
@@ -58,7 +59,6 @@
      "price": "95 € (Mitglieder), 180 € (Nicht-Mitglieder), Sonderpreis 40 €",
      "url": "https://post-sv.de/detailansicht/?kursid=d6f54e59-a9f9-465f-984c-3e5ea7b8c7d5",
      "sourceUrl": "https://post-sv.de/sport/schwimmen/kursangebot/babyschwimmen/",
-     "category": "wasser",
      "age": {
       "minMonths": 6,
       "maxMonths": 12
@@ -86,14 +86,15 @@
      }
     }
    ],
-   "inputHash": "aaf31467e0e021090108a82dbbcbec68b9fc624c2bf258ae4ad03c7f6051115d",
+   "inputHash": "07d337bf55614b630e6b5100142ad6d1992bad9ae986cea9023dfa9008d0292b",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
-   "changedAt": "2026-12-28T14:14:22+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
+   "changedAt": "2026-12-31T09:33:27+01:00",
    "read": {
-    "whole": "2026-12-28T14:14:22+01:00",
-    "excerpt": "f673262ed281dc02",
+    "whole": "2026-12-31T09:33:27+01:00",
+    "until": "2027-12-31",
+    "excerpt": "1f70bcb0aa63afd8",
     "lines": "U-RnoMwB7KFTws4lfiQ2GweA2gfYgrvdrhR7B5ILl_qF4Y0U4E0kxSmghd2F53uf3zkuEid-Q2GweAMlZ3PvTDlZT5HMwK3ESCuY4W5fNfVMSkjdsLMX8KaeeqvD_dRZid5J8pzxSYVbTF8tNMS-GKWBXd8f287xiVWlC_ljwIYFGTTJzg3pm3cQSKVbTF8t2-J_tVWBXd8f287xiVHVcQIQ07hCn8TJzg3pY4UZqX8Bc4o_0zO6117zTZPzHPU_PW2-x9W6OETeFZwMtbbMn2UeGw2nC6uf",
     "days": "26,34",
     "at": [
@@ -105,7 +106,7 @@
      "https://post-sv.de/detailansicht/?kursid=d6f54e59-a9f9-465f-984c-3e5ea7b8c7d5": "I3McSKQi"
     }
    },
-   "partsHash": "ed811b1c929faa0e636e5db9d52179a71fa3c0e0fbee87b0a6fb17548f8af0d3"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   },
   "seite:https://post-sv.de/sport/schwimmen/kursangebot/kleinkindschwimmen/": {
    "events": [
@@ -114,6 +115,7 @@
      "venueId": "post-sv-nuernberg",
      "title": "Kleinkindschwimmen 2–3 Jahre (Mittwoch 15:00)",
      "summary": "Wassergewöhnung für Kinder von 2 bis 3 Jahren zusammen mit einer Begleitperson im Hallenbad Ebensee: Springen, Tauchen und erste Bewegungen im Wasser. Start am 13.01.2027, die Kurstabelle zeigt freie Plätze.",
+     "category": "wasser",
      "topics": [
       "kleinkindschwimmen"
      ],
@@ -123,7 +125,6 @@
      "price": "95 € (Mitglieder), 180 € (Nicht-Mitglieder), Sonderpreis 40 €",
      "url": "https://post-sv.de/detailansicht/?kursid=ca3a2115-e0ae-4172-b1d4-442c4f8c5e12",
      "sourceUrl": "https://post-sv.de/sport/schwimmen/kursangebot/kleinkindschwimmen/",
-     "category": "wasser",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -155,6 +156,7 @@
      "venueId": "post-sv-nuernberg",
      "title": "Kleinkindschwimmen 1–2 Jahre (Donnerstag 10:15)",
      "summary": "Wassergewöhnung für Kleinkinder von 1 bis 2 Jahren mit Begleitperson im Hallenbad Ebensee; spielerisches Herantasten an Wasser und Schwimmhilfen. Start am 14.01.2027, die Kurstabelle zeigt freie Plätze.",
+     "category": "wasser",
      "topics": [
       "kleinkindschwimmen"
      ],
@@ -164,7 +166,6 @@
      "price": "95 € (Mitglieder), 180 € (Nicht-Mitglieder), Sonderpreis 40 €",
      "url": "https://post-sv.de/detailansicht/?kursid=9284af51-abfc-4fb0-9916-924d4134e65a",
      "sourceUrl": "https://post-sv.de/sport/schwimmen/kursangebot/kleinkindschwimmen/",
-     "category": "wasser",
      "age": {
       "minMonths": 12,
       "maxMonths": 24
@@ -192,14 +193,15 @@
      }
     }
    ],
-   "inputHash": "9e1a76510e7d7498b3ce219d0a57d1ad51bef5671212ce0bb73e8bef01ea7a3e",
+   "inputHash": "c556536fcdde18abdd4b9d93deb98cc244a188bb6d8503035dbb0559d5888c6c",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
-   "changedAt": "2026-12-28T14:14:22+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
+   "changedAt": "2026-12-31T09:33:27+01:00",
    "read": {
-    "whole": "2026-12-28T14:14:22+01:00",
-    "excerpt": "5294198e065a4c78",
+    "whole": "2026-12-31T09:33:27+01:00",
+    "until": "2027-12-31",
+    "excerpt": "dd7e201fdde5a3a0",
     "lines": "KfEzqXwB7KFTqyKPZW9ZTFq21p-uFmTq8YVPqF4Y0U4E0kxSmghd2F53uf3zkuEid-9ZTFq2MlZ3PvTDlZT5HMwK3ESCuY4W5fNfVMSkjdsLMX8KaeeqvD_dRZid5J9ZTFq2VbTF8tI-5sdMdsk60VIr3eJOq8tPCkwIYFGTTJzg3p9ZTFq2VbTF8tFP_ngodsk60VIr3eJO8ckUDI07hCn8TJzg3p9ZTFq2VbTF8tbrzSu6sVxNqoACFeZDc9ZzoKwIYFGTTJzg3pY4UZqX8Bc4o_0zO6117zTZPzHPU_PW2-x9W6OETeFZwMtbbMn2UeGw2nC6uf",
     "days": "25,33,41",
     "at": [
@@ -215,25 +217,23 @@
      "https://post-sv.de/detailansicht/?kursid=9284af51-abfc-4fb0-9916-924d4134e65a": "DG6a7miF"
     }
    },
-   "partsHash": "ed811b1c929faa0e636e5db9d52179a71fa3c0e0fbee87b0a6fb17548f8af0d3"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   },
   "seite:https://post-sv.de/sport/schwimmen/kursangebot/baby-kleinkindschwimmen/": {
    "events": [],
-   "inputHash": "8c8b9aeca75d8bdd93534846ef02bf06f9a139b16b1f4e163022e99d6baa8fbf",
+   "inputHash": "c1465d0fbbd12c0f7404e6a8f5c63f363eb7d33714f5f5ab1905901a0b7346f3",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
-    "whole": "2026-12-28T14:14:22+01:00",
-    "excerpt": "b4b89b32c229ec58",
+    "whole": "2026-12-31T09:33:27+01:00",
+    "until": "2027-12-31",
+    "excerpt": "45082bf6871848eb",
     "lines": "OXloApwB7KFT-nP5zNPSanxW2gfYgrvdrhR7B5ILl_qF4Y0U4E0kxSmghd2F53uf3zkuEid-PSanxWMlZ3PvTDlZT5HMwK3ESCuY4W5fNfVMSkjdsLMX8KaeeqvD_dRZid5JY4UZqX8Bc4o_0zO6117zTZPzHPU_PW2-x9W6OETeFZwMtbbMn2UeGw2nC6uf",
-    "at": [],
-    "other": {
-     "ohne-termin": "14-22"
-    }
+    "at": []
    },
-   "partsHash": "ed811b1c929faa0e636e5db9d52179a71fa3c0e0fbee87b0a6fb17548f8af0d3"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   },
   "seite:https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/": {
    "events": [
@@ -242,6 +242,7 @@
      "venueId": "post-sv-nuernberg-sportzentrum-nordost",
      "title": "Krabbelturner (0–1 Jahr), Mittwoch 9:30",
      "summary": "Gemeinsame Turnstunde für Babys mit Begleitperson in der Halle, mit Krabbel- und Spielaufgaben. Keine feste Bindung an einen Termin; Probestunde für Nichtmitglieder möglich, Teilnahme mit Zusatzbeitrag „Fit und Gesund – Kinder“.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -252,7 +253,6 @@
      "price": "Zusatzbeitrag „Fit und Gesund – Kinder“ (Betrag nicht angegeben)",
      "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
      "sourceUrl": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
-     "category": "bewegung",
      "age": {
       "minMonths": 0,
       "maxMonths": 12
@@ -276,6 +276,7 @@
      "venueId": "post-sv-nuernberg-sportzentrum-nordost",
      "title": "Turnzwerge (1–2 Jahre), Dienstag 9:30",
      "summary": "Gemeinsame Turnstunde für Kleinkinder mit Begleitperson in der Halle, mit Lauf-, Fang- und Klettergelegenheiten. Keine feste Bindung an einen Termin; Probestunde für Nichtmitglieder möglich, Teilnahme mit Zusatzbeitrag „Fit und Gesund – Kinder“.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -286,7 +287,6 @@
      "price": "Zusatzbeitrag „Fit und Gesund – Kinder“ (Betrag nicht angegeben)",
      "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
      "sourceUrl": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
-     "category": "bewegung",
      "age": {
       "minMonths": 12,
       "maxMonths": 24
@@ -310,6 +310,7 @@
      "venueId": "post-sv-nuernberg-sportzentrum-nordost",
      "title": "Turnzwerge (2–3 Jahre), Dienstag 10:15",
      "summary": "Gemeinsame Turnstunde für Kinder ab zwei Jahren mit Begleitperson in der Halle, mit Lauf-, Fang- und Klettergelegenheiten. Keine feste Bindung an einen Termin; Probestunde für Nichtmitglieder möglich, Teilnahme mit Zusatzbeitrag „Fit und Gesund – Kinder“.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -320,7 +321,6 @@
      "price": "Zusatzbeitrag „Fit und Gesund – Kinder“ (Betrag nicht angegeben)",
      "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
      "sourceUrl": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
-     "category": "bewegung",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -344,6 +344,7 @@
      "venueId": "post-sv-nuernberg-theodor-billroth-schule",
      "title": "Turnzwerge (1–3 Jahre), Dienstag 15:00",
      "summary": "Gemeinsame Turnstunde für Kleinkinder mit Begleitperson in der Turnhalle der Schule. Keine feste Bindung an einen Termin; Probestunde für Nichtmitglieder möglich, Teilnahme mit Zusatzbeitrag „Fit und Gesund – Kinder“.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -354,7 +355,6 @@
      "price": "Zusatzbeitrag „Fit und Gesund – Kinder“ (Betrag nicht angegeben)",
      "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
      "sourceUrl": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
-     "category": "bewegung",
      "age": {
       "minMonths": 12,
       "maxMonths": 36
@@ -378,6 +378,7 @@
      "venueId": "post-sv-nuernberg-vereinshalle-hasenbuck",
      "title": "Turnzwerge (1–3 Jahre), Donnerstag 9:30",
      "summary": "Gemeinsame Turnstunde für Kleinkinder mit Begleitperson in der Halle. Keine feste Bindung an einen Termin; Probestunde für Nichtmitglieder möglich, Teilnahme mit Zusatzbeitrag „Fit und Gesund – Kinder“.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -388,7 +389,6 @@
      "price": "Zusatzbeitrag „Fit und Gesund – Kinder“ (Betrag nicht angegeben)",
      "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
      "sourceUrl": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
-     "category": "bewegung",
      "age": {
       "minMonths": 12,
       "maxMonths": 36
@@ -412,6 +412,7 @@
      "venueId": "post-sv-nuernberg-vereinshalle-hasenbuck",
      "title": "Turnzwerge (1–3 Jahre), Montag 15:30",
      "summary": "Gemeinsame Turnstunde für Kleinkinder mit Begleitperson in der Halle. Keine feste Bindung an einen Termin; Probestunde für Nichtmitglieder möglich, Teilnahme mit Zusatzbeitrag „Fit und Gesund – Kinder“.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -422,7 +423,6 @@
      "price": "Zusatzbeitrag „Fit und Gesund – Kinder“ (Betrag nicht angegeben)",
      "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
      "sourceUrl": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
-     "category": "bewegung",
      "age": {
       "minMonths": 12,
       "maxMonths": 36
@@ -446,6 +446,7 @@
      "venueId": "post-sv-nuernberg-sportpark-schweinau",
      "title": "Turnzwerge (1–3 Jahre), Freitag 15:00",
      "summary": "Gemeinsame Turnstunde für Kleinkinder mit Begleitperson in der Halle. Keine feste Bindung an einen Termin; Probestunde für Nichtmitglieder möglich, Teilnahme mit Zusatzbeitrag „Fit und Gesund – Kinder“.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -456,7 +457,6 @@
      "price": "Zusatzbeitrag „Fit und Gesund – Kinder“ (Betrag nicht angegeben)",
      "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
      "sourceUrl": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
-     "category": "bewegung",
      "age": {
       "minMonths": 12,
       "maxMonths": 36
@@ -480,6 +480,7 @@
      "venueId": "post-sv-nuernberg-reutersbrunnenschule",
      "title": "Eltern-Kind-Turnen (2–4 Jahre), Montag 16:30",
      "summary": "Gemeinsames Turnen für Kinder ab zwei Jahren mit Begleitperson in der Turnhalle. Keine feste Bindung an einen Termin; Probestunde für Nichtmitglieder möglich, Teilnahme mit Zusatzbeitrag „Fit und Gesund – Kinder“.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -490,7 +491,6 @@
      "price": "Zusatzbeitrag „Fit und Gesund – Kinder“ (Betrag nicht angegeben)",
      "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
      "sourceUrl": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
-     "category": "bewegung",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -510,34 +510,35 @@
      }
     }
    ],
-   "inputHash": "3393fe0c4fdc3b8ec007a88bd5862d0aa83424883d8b4408223c948826ddd5e7",
+   "inputHash": "ad390e79b06d06dcd72cbca2576cb16ddeb170a8e8c2db75f7445515447b794d",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-28T14:14:22+01:00",
    "read": {
-    "whole": "2026-12-28T14:14:22+01:00",
-    "excerpt": "2d30801a6f23bb77",
+    "whole": "2026-12-31T09:33:27+01:00",
+    "until": "2027-12-31",
+    "excerpt": "f5de2317a3d64d98",
     "lines": "xY20KywB7KFTwqlY1Zj7aHE_RVBCGL4AuoIuT3wIxhx7kYdbnzchWxbLxv6mRL3x7AiH_8TiQyiAyKd_CVQp4E0kxSmghd2FTkyTfgj7aHE_KzLy5l4aMxqtcS9JWZcHKx1OboW396dIZ6Nha3ZA6evuL4rL4aMxqtTDlZT5HMwK3ESCuY4W5fNfVMMX8KaeRZid5J4aMxqt9hbybVx5YXC1WBXd8fRxSAr0TJzg3pn9yn1uTDlZT5HMwK3ESCuY4W5fNfVMMX8KaeRZid5J5eiLxB_Vl-0T32rXhadsk60VL8pWYnTJzg3psEKxkW_Vl-0TbrzSu6wuECyhL8pWYnTJzg3psEKxkW_Vl-0TI-5sdMwuECyhc9ZzoKTJzg3psEKxkW3UywyYyFJVOdwuECyhq8tPCkTJzg3psEKxkW9hbybVyFJVOdsVxNqoL8pWYnTJzg3psEKxkWMoqXCcyFJVOdWBXd8fq8tPCkTJzg3psEKxkW9hbybVyFJVOdtwP8auoA6M7ATJzg3pcHKx1OTDlZT5HMwK3ESCuY4W5fNfVMMX8KaeRZid5JcHKx1O3UywyYBf2PFLwuECyh73E6hoTJzg3pcHKx1OES897TNMS-GKwuECyhyz0CflTJzg3pcHKx1OSaFoK8NMS-GKdsk60V8ckUDITJzg3pcHKx1O9hbybVNMS-GKdsk60V8ckUDITJzg3pcHKx1OQHtiMvBf2PFLsVxNqoataevMTJzg3pcHKx1O_Vl-0TNMS-GKWBXd8f8ckUDITJzg3pcHKx1OMoqXCcNMS-GKWBXd8f73E6hoTJzg3pcHKx1O5byMfARLxrp9twP8auRxSAr0TJzg3pcHKx1O3wY8NkBf2PFLtwP8auataevMTJzg3pcHKx1O5byMfAEHT95etwP8auyz0CflTJzg3pcHKx1O_Vl-0TNMS-GKsVxNqoq8tPCkTJzg3pcHKx1O5byMfANMS-GKwuECyhataevMTJzg3pcHKx1O2Vur10NMS-GKwuECyh8ckUDITJzg3pcHKx1O9hbybVNMS-GKtwP8auStRCWuTJzg3pVowDu_TDlZT5HMwK3ESCuY4W5fNfVMMX8KaeRZid5Jow_H0PES897Tx5YXC1wuECyhaRVvk6TJzg3pow_H0P3UywyYTic-mzwuECyhRxSAr0TJzg3pow_H0P3UywyYfb3hRVwuECyhyz0CflTJzg3pow_H0PNHKaM-Bf2PFLwuECyhYwjsYFTJzg3pow_H0PNHKaM--WnKdnwuECyhe2LeQ0TJzg3pow_H0PSaFoK8-WnKdndsk60VMVrzSQTJzg3pow_H0P9hbybVx5YXC1dsk60V16RppgTJzg3pow_H0P9ODoZL-WnKdnsVxNqoq8tPCkTJzg3pow_H0P9ODoZLP_GZmYsVxNqo73E6hoTJzg3pow_H0PAt7qmOBf2PFLsVxNqoataevMTJzg3pow_H0PAt7qmO-WnKdnsVxNqoyM_00RTJzg3pow_H0PdnAN1bBf2PFLsVxNqoataevMTJzg3pow_H0PdnAN1b-WnKdnsVxNqoyM_00RTJzg3pow_H0P_Vl-0Tx5YXC1WBXd8fataevMTJzg3pow_H0P3wY8Nkx5YXC1twP8auyM_00RTJzg3pow_H0P5byMfA2-J_tVtwP8auaRVvk6TJzg3pow_H0PQHtiMvx5YXC1sVxNqoyM_00RTJzg3pow_H0PMoqXCcx5YXC1WBXd8fRxSAr0TJzg3pow_H0PDDM-RJiM6r-8WBXd8fRxSAr0TJzg3pdIZ6NhTDlZT5HMwK3ESCuY4W5fNfVMMX8KaeRZid5JdIZ6Nh5byMfAyHOJQDdsk60VRxSAr0TJzg3psQM7NyTDlZT5HMwK3ESCuY4W5fNfVMMX8KaeRZid5JvuL4rL5byMfAbbKPhmWBXd8fKtIs5eTJzg3pvuL4rL5byMfAbbKPhmWBXd8fJ3iN-tTJzg3pa3ZA6eTDlZT5HMwK3ESCuY4W5fNfVMMX8KaeRZid5JxDWEtUWPN5lICt4EB_twP8auqJ06y8TJzg3pNbrfsS6xLmXgx9uLq3WBXd8fJ3iN-tTJzg3p6G43dp2ffwINe7-azbWBXd8fVK5WCmTJzg3pt9KvVS4vI_5HXSGz_WpZhFklV8czJlTJzg3pKbmCCd9hbybVaalFgOWBXd8fJSMWWmTJzg3pMfbiVGVbTF8tXSGz_Wdsk60Ve2LeQ0TJzg3pTrSEmU9hbybVyFJVOdtwP8auoA6M7ATJzg3pDDq8OzVbTF8tlqdeOvdsk60VataevMTJzg3pOsNmCHLvyVH2qBRSxN2JmFVpGaoOoMs_TaV-cdxEGxQlJKYmNRSs9hSupRBYO3odF9o0D2FQOc09MmeF8-x-Fh8ycab9cvbR92Zl1cOc09MmP9ujXwFh8ycapcKy3CXieP6mOc09Mma4ayc_1HNeOiTgdAhWtJNYlMeQJpm-H_V6Kd2-x9W6OETeFZwMtbbMn2UeGw2nC6uf",
     "days": "37,50,56,62,68,74,80,86,99,105,111,117,123,129,135,141,147,153,159,165,171,177,190,196,202,208,214,220,226,232,238,244,250,256,262,268,274,280,286,292,298,311,324,330,343,349,355,361,367,373,379,385",
     "at": [
-     "5-8,47-52",
-     "5-8,53-58",
-     "5-8,59-64",
-     "5-8,65-70",
-     "5-8,71-76",
-     "5-8,83-88,376-381",
-     "5-8,77-82",
-     "5-8,138-143"
+     "40,47-52",
+     "40,53-58",
+     "40,59-64",
+     "40,65-70",
+     "40,71-76",
+     "40,83-88,376-381",
+     "40,77-82",
+     "138-143"
     ],
     "other": {
-     "ab-3": "34-39,89-137,144-179,301-375,382-387",
+     "ab-3": "34-39,96-137,144-179,301-375,382-387",
      "ohne-kind": "180-300",
      "vorbei": "396-410",
      "kein-kinderangebot": "19,392-394"
     }
    },
-   "partsHash": "ed811b1c929faa0e636e5db9d52179a71fa3c0e0fbee87b0a6fb17548f8af0d3"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   },
   "seite:https://post-sv.de/abteilungen/tanz/baby-dance/": {
    "events": [
@@ -546,6 +547,7 @@
      "venueId": "post-sv-nuernberg-studio-n1",
      "title": "Babydance – Eltern-Kleinkind-Tanz (1–2 Jahre)",
      "summary": "Eltern tanzen mit Kindern ab einem Jahr zu Musik und entdecken gemeinsam Rhythmen und erste Tanzschritte. Dauerangebot mittwochs; Einstieg nach kostenlosem Probetraining, Anfrage über das Onlineformular oder per Mail.",
+     "category": "bewegung",
      "topics": [
       "tanz"
      ],
@@ -554,7 +556,6 @@
      "cost": "kostenpflichtig",
      "url": "https://post-sv.de/abteilungen/tanz/baby-dance/",
      "sourceUrl": "https://post-sv.de/abteilungen/tanz/baby-dance/",
-     "category": "bewegung",
      "age": {
       "minMonths": 12,
       "maxMonths": 24
@@ -574,21 +575,222 @@
      }
     }
    ],
-   "inputHash": "327d938bf1e292cb55bdc9c4ced311f94015c5df3d9c3b10220fcf7e2517d0be",
+   "inputHash": "e47cb9638040c0cf85d0f1e2f034c79e9c746ad340132421020a0f790f93e458",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
-    "whole": "2026-12-28T14:14:22+01:00",
-    "excerpt": "ed27c430651a10ea",
+    "whole": "2026-12-31T09:33:27+01:00",
+    "until": "2027-12-31",
+    "excerpt": "1f7369684610dcdf",
     "lines": "p_dWoTwB7KFT5w_OBGsev-aElwwkI2qF4Y0UgVJ6cPiH_8TiQyiAyKd_CVQp4E0kxSPL5wrFEQewAwZuWldZsev-aETDlZT5HMwK3ESCuY4W5fNfVMMX8KaeRZid5JmjfLXJ6xLmXgbrzSu6dsk60Vq8tPCkTJzg3pmjfLXJ6xLmXgbrzSu6dsk60Vq8tPCkTJzg3puDO0ZJMcy6nwb-BFNB7zTZPzHb00ozVcSEzs1hZh252-x9W6OETeFZwMtbbMn2UeGw2nC6uf",
     "days": "25,31",
     "at": [
-     "3-5,22-33,39-40"
+     "5,14-15,22-33,39-40"
     ]
    },
-   "partsHash": "ed811b1c929faa0e636e5db9d52179a71fa3c0e0fbee87b0a6fb17548f8af0d3"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
+  },
+  "seite:https://post-sv.de/sport/ballsport/postis-ballschule/": {
+   "events": [
+    {
+     "providerId": "post-sv-nuernberg",
+     "venueId": "post-sv-nuernberg-sportpark-schweinau",
+     "title": "Ballschule Bambini (2–4 J. mit Eltern) – Gruppe 1, Donnerstag",
+     "summary": "Ballspielerische Übungen für Kleinkinder ab 2 Jahren mit einer Begleitperson. Teilnahme nur nach vorheriger Absprache; in den Schulferien finden keine Stunden statt.",
+     "category": "bewegung",
+     "topics": [
+      "bewegung",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://post-sv.de/sport/ballsport/postis-ballschule/",
+     "sourceUrl": "https://post-sv.de/sport/ballsport/postis-ballschule/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung nach vorheriger Absprache"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "16:00",
+      "end": "17:00",
+      "from": "2026-12-31",
+      "skipHolidays": true
+     }
+    },
+    {
+     "providerId": "post-sv-nuernberg",
+     "venueId": "post-sv-nuernberg-sportzentrum-nordost",
+     "title": "Ballschule Bambini (2–4 J. mit Eltern) – Gruppe 2, Dienstag",
+     "summary": "Ballspielerische Übungen für Kleinkinder ab 2 Jahren mit einer Begleitperson. Teilnahme nur nach vorheriger Absprache; in den Schulferien finden keine Stunden statt.",
+     "category": "bewegung",
+     "topics": [
+      "bewegung",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://post-sv.de/sport/ballsport/postis-ballschule/",
+     "sourceUrl": "https://post-sv.de/sport/ballsport/postis-ballschule/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung nach vorheriger Absprache"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "15:45",
+      "end": "16:45",
+      "from": "2027-01-05",
+      "skipHolidays": true
+     }
+    },
+    {
+     "providerId": "post-sv-nuernberg",
+     "venueId": "post-sv-nuernberg-gretel-bergmann-schule",
+     "title": "Ballschule Bambini (2–4 J. mit Eltern) – Gruppe 3, Freitag",
+     "summary": "Ballspielerische Übungen für Kleinkinder ab 2 Jahren mit einer Begleitperson. Teilnahme nur nach vorheriger Absprache; in den Schulferien finden keine Stunden statt.",
+     "category": "bewegung",
+     "topics": [
+      "bewegung",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://post-sv.de/sport/ballsport/postis-ballschule/",
+     "sourceUrl": "https://post-sv.de/sport/ballsport/postis-ballschule/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung nach vorheriger Absprache"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "16:30",
+      "end": "17:30",
+      "from": "2027-01-01",
+      "skipHolidays": true
+     }
+    },
+    {
+     "providerId": "post-sv-nuernberg",
+     "venueId": "post-sv-nuernberg-sportzentrum-nordost",
+     "title": "Ballschule Bambini (2–4 J. mit Eltern) – Gruppe 4, Donnerstag",
+     "summary": "Ballspielerische Übungen für Kleinkinder ab 2 Jahren mit einer Begleitperson. Teilnahme nur nach vorheriger Absprache; in den Schulferien finden keine Stunden statt.",
+     "category": "bewegung",
+     "topics": [
+      "bewegung",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://post-sv.de/sport/ballsport/postis-ballschule/",
+     "sourceUrl": "https://post-sv.de/sport/ballsport/postis-ballschule/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung nach vorheriger Absprache"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "16:00",
+      "end": "17:00",
+      "from": "2026-12-31",
+      "skipHolidays": true
+     }
+    },
+    {
+     "providerId": "post-sv-nuernberg",
+     "venueId": "post-sv-nuernberg-sportzentrum-nordost",
+     "title": "Ballschule Bambini (2–4 J. mit Eltern) – Gruppe 5, Freitag",
+     "summary": "Ballspielerische Übungen für Kleinkinder ab 2 Jahren mit einer Begleitperson. Teilnahme nur nach vorheriger Absprache; in den Schulferien finden keine Stunden statt.",
+     "category": "bewegung",
+     "topics": [
+      "bewegung",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://post-sv.de/sport/ballsport/postis-ballschule/",
+     "sourceUrl": "https://post-sv.de/sport/ballsport/postis-ballschule/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung nach vorheriger Absprache"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "16:15",
+      "end": "17:15",
+      "from": "2027-01-01",
+      "skipHolidays": true
+     }
+    }
+   ],
+   "inputHash": "d38431c89d7ed8cd76c93f17ed082cb5d0a678a3e46ba151628166b39759bd12",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
+   "changedAt": "2026-12-31T09:33:27+01:00",
+   "read": {
+    "whole": "2026-12-31T09:33:27+01:00",
+    "until": "2027-12-31",
+    "excerpt": "b984f4e70299f071",
+    "lines": "yCQolxwB7KFT3oPFgp0DKdPrKa_gr68MODMprzV6MlSISV_rRa70iTdnbiXehTVP4BiH_8TiQyiAyKd_CVQp4E0kxSmghd2FwQlRBl0DKdPrZu5sBzxSIT_BWhyIm_nKqVzivAgHo2YTDCYx-PAa7DM_tzV34qAB-Gyjz3KIxRyiN4o3LT0AAFCjpWTDlZT5HMwK3ESCuY4W5fNfVMMX8KaeRZid5JNDHLjmMoqXCcEHT95etwP8auKtIs5eTJzg3pitpgGr_Vl-0TEHT95ewuECyhzhJkwhTJzg3pm8tjUr4vI_5HEHT95esVxNqoKtIs5eTJzg3pppyEFZDDM-RJEHT95eWBXd8f9eRpEHTJzg3p9f6EDO_Vl-0TEHT95edsk60V9eRpEHTJzg3pFG7AN25byMfAEHT95esVxNqoJ3iN-tTJzg3pjBBFuWdj_pX8EHT95eWBXd8fKtIs5eTJzg3phHFMvCTDlZT5HMwK3ESCuY4W5fNfVMMX8KaeRZid5JdugbEkMoqXCc-WnKdnsVxNqoV8czJlTJzg3pkBuP6Ldj_pX8-WnKdnWBXd8fJ3iN-tTJzg3pMtXzyPTDlZT5HMwK3ESCuY4W5fNfVMMX8KaeRZid5JeO1D4JMoqXCcRLxrp9sVxNqoJ3iN-tTJzg3plQV3MH_Vl-0TRLxrp9wuECyhSqewmbTJzg3pfy5o9BDDM-RJRLxrp9WBXd8f5AZiO0TJzg3pw-T3kR_Vl-0TRLxrp9sVxNqoJ3iN-tTJzg3pPAoFZU_Vl-0TRLxrp9WBXd8fmu8UiUTJzg3pOsNmCHYh6SZ_IinDUw7zTZPzyFRBNcxfM48UE6OHQlzOFhGAwYFtt7NRSs9hSupRBYO3odF9o0D2FQOc09MmeF8-x-Fh8ycab9cvbR92Zl1cOc09MmP9ujXwFh8ycapcKy3CXieP6mOc09Mma4ayc_1HNeOiTgdAhWtJNYlM7y0SfeH_V6Kd2-x9W6OETeFZwMtbbMn2UeGw2nC6uf",
+    "days": "41,47,53,59,65,71,77,90,96,109,115,121,127,133",
+    "at": [
+     "5-7,27,30,106-111",
+     "5-7,27,30,112-117",
+     "5-7,27,30,118-123",
+     "5-7,27,30,124-129",
+     "5-7,27,30,130-135"
+    ],
+    "other": {
+     "ab-3": "38-98",
+     "vorbei": "145-159",
+     "kein-kinderangebot": "141-143",
+     "ohne-termin": "25"
+    }
+   },
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   }
  }
 }

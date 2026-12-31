@@ -6,7 +6,7 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import { reasonOf } from "../lib/fetch.ts";
 import type { FetchedPage } from "../lib/html-extract.ts";
 import { blockedUrl, nextHop } from "../lib/redirect.ts";
-import { type CrawlDelayStat, delayRefusal, paceDecision } from "../lib/robots.ts";
+import { type CrawlDelayStat, paceDecision } from "../lib/robots.ts";
 import {
   coveringExceptions,
   EXCEPTION_DELAY_MS,
@@ -19,7 +19,7 @@ import {
   type RobotsException,
 } from "../lib/robots-exceptions.ts";
 import { type Clock, realClock } from "./clock.ts";
-import { bothUnreachable, type RobotsCache, robotsCache } from "./robots.ts";
+import { bothUnreachable, LateError, type RobotsCache, robotsCache } from "./robots.ts";
 
 /** User-Agent jedes Abrufs: Token `zwergenplan` für robots.txt und Kontakt (Plan 0048, E8) */
 export const BOT_UA = "Mozilla/5.0 (compatible; zwergenplan/1.0; +https://zwergenplan.app/impressum/)";
@@ -33,9 +33,22 @@ export function resetHttp(c: Clock = realClock): void {
   robots = robotsCache();
   clock = c;
   pacer = hostPacer(c);
+  untilMs = Number.POSITIVE_INFINITY;
   llmsByOrigin.clear();
   exceptionStats.clear();
 }
+
+/** Zeitpunkt `ms` ab jetzt, auf der Uhr der Abrufe */
+export const httpTimeIn = (ms: number): number => clock.now() + ms;
+
+/**
+ * Frist aller Abrufe (Plan 0102, E4), ein Wert von `httpTimeIn`: Was erst danach dran wäre, scheitert sofort mit
+ * `LateError`. Statt einer Höchstzahl von Seiten oder Wartezeit; ohne Angabe gibt es keine.
+ */
+export function setHttpDeadline(at: number): void {
+  untilMs = at;
+}
+let untilMs = Number.POSITIVE_INFINITY;
 
 /**
  * Ausnahmen von robots.txt aus dem Katalog (ADR 0054, Plan 0083, E2). Nur `fetch`, `extract` und `nightly` setzen sie;
@@ -71,10 +84,15 @@ function loadLlms(origin: string, crawlDelayMs: number | undefined, opts: Reques
   if (cached) return cached;
   const { signal: _, ...rest } = robotsFileOpts(opts);
   const request = { ...rest, ...(crawlDelayMs ? { ownDelayMs: crawlDelayMs } : {}) };
-  const loading = fetchPage(`${origin}/llms.txt`, request).then(llmsFromResponse, (e: unknown) =>
+  const loading = fetchPage(`${origin}/llms.txt`, request).then(llmsFromResponse, (e: unknown) => {
+    // nur die Frist dieses Aufrufers: sagt nichts über die Datei, der Nächste fragt wieder
+    if (e instanceof LateError) {
+      llmsByOrigin.delete(origin);
+      throw e;
+    }
     // zu viele Sprünge: keine Datei, wie bei der robots.txt
-    e instanceof RedirectError ? ({ kind: "keine" } as const) : ({ kind: "gestoert" } as const),
-  );
+    return e instanceof RedirectError ? ({ kind: "keine" } as const) : ({ kind: "gestoert" } as const);
+  });
   llmsByOrigin.set(origin, loading);
   return loading;
 }
@@ -84,16 +102,14 @@ function applyException(
   url: string,
   verdict: { reason: string; crawlDelayMs?: number; bannedName?: string },
   llms: LlmsState | undefined,
-  opts: RequestOptions,
+  isProbe: boolean,
 ): number {
   const covering = coveringExceptions(exceptions, url);
   const [first] = covering;
-  if (!first) throw new RobotsError(verdict.reason, "gesperrt");
+  if (!first || !llms) throw new RobotsError(verdict.reason, "gesperrt");
   const delayMs = Math.max(EXCEPTION_DELAY_MS, verdict.crawlDelayMs ?? 0);
-  const tooSlow = delayRefusal(delayMs, opts.maxCrawlDelayMs);
-  if (tooSlow || !llms) throw new RobotsError(tooSlow ?? verdict.reason, "gesperrt", delayMs / 1000);
   const stat = exceptionStats.get(first.prefix) ?? { prefix: first.prefix, admitted: 0 };
-  exceptionStats.set(first.prefix, stat);
+  if (!isProbe) exceptionStats.set(first.prefix, stat);
   const refusal = verdict.bannedName
     ? { reason: `robots.txt schließt ${verdict.bannedName} namentlich aus`, klasse: "gesperrt" as const }
     : exceptionRefusal(covering, llms);
@@ -113,17 +129,22 @@ function applyException(
  */
 export const ROBOTS_EXEMPT_HOSTS: readonly string[] = ["nominatim.openstreetmap.org", "openholidaysapi.org"];
 
-/**
- * robots.txt verbietet den Abruf (`gesperrt`), bremst ihn oder ist wie die Seite weg (`voruebergehend`), oder ihr `Crawl-delay` lässt ihn
- * nicht zu (`crawlDelayS`, Plan 0063, E3); keine Wiederholung
- */
+/** robots.txt verbietet den Abruf (`gesperrt`), bremst ihn oder ist wie die Seite weg (`voruebergehend`); keine Wiederholung */
 export class RobotsError extends Error {
   readonly klasse: "gesperrt" | "voruebergehend";
-  readonly crawlDelayS: number | undefined;
-  constructor(reason: string, klasse: "gesperrt" | "voruebergehend", crawlDelayS?: number) {
+  /** Nur diese Adresse bleibt zu, der übrige Host nicht (bekannte Sperre bei nicht lesbarer robots.txt; ADR 0060) */
+  readonly isKnownBan: boolean;
+  /** Dieser Host antwortete schon auf die robots.txt mit HTTP 429: Er will in diesem Lauf keine Anfrage mehr */
+  readonly throttledHost: string | undefined;
+  constructor(
+    reason: string,
+    klasse: "gesperrt" | "voruebergehend",
+    more: { isKnownBan?: boolean; throttledHost?: string | undefined } = {},
+  ) {
     super(reason);
     this.klasse = klasse;
-    this.crawlDelayS = crawlDelayS;
+    this.isKnownBan = more.isKnownBan ?? false;
+    this.throttledHost = more.throttledHost;
   }
 }
 
@@ -179,16 +200,30 @@ function hostPacer(c: Clock) {
     }
   };
   return {
-    /** Ablehnung ohne Platz (Abstand über der Grenze) für die Statistik */
-    refuse(url: string, delayMs: number, reason: string): void {
-      statOf(hostKey(url), delayMs).refused.push({ url, reason });
-    },
-    async run<T>(url: string, own: number | undefined, signal: AbortSignal | undefined, fn: () => Promise<T>) {
+    async run<T>(
+      url: string,
+      own: number | undefined,
+      { signal, untilMs: requestUntil = untilMs }: Pick<RequestOptions, "signal" | "untilMs">,
+      fn: () => Promise<T>,
+    ) {
       const { origin } = new URL(url);
       const host = hostKey(url);
       if (own) known.set(host, Math.max(known.get(host) ?? 0, own));
       const delayMs = own ?? known.get(host);
-      if (!delayMs || inSlot.getStore() === host) return timed(host, fn);
+      if (inSlot.getStore() === host) return timed(host, fn);
+      const decide = () =>
+        paceDecision({
+          delayMs,
+          lastEndMs: lastEnd.get(host),
+          now: c.now(),
+          untilMs: Math.min(requestUntil, untilMs),
+          ohneRobots: robots.unreachable(origin) !== undefined,
+        });
+      if (!delayMs) {
+        const d = decide();
+        if ("refuse" in d) throw new LateError(d.refuse, host);
+        return timed(host, fn);
+      }
       const prev = tail.get(host) ?? Promise.resolve();
       let release = () => {};
       const mine = new Promise<void>((r) => {
@@ -204,17 +239,10 @@ function hostPacer(c: Clock) {
         const gone = robots.dead(origin);
         if (gone) throw new RobotsError(gone, "voruebergehend");
         const st = statOf(host, delayMs);
-        const d = paceDecision({
-          delayMs,
-          lastEndMs: lastEnd.get(host),
-          now: c.now(),
-          waitedMs: st.waitedMs,
-          ohneRobots: robots.unreachable(origin) !== undefined,
-        });
+        const d = decide();
         if ("refuse" in d) {
           st.refused.push({ url, reason: d.refuse });
-          // am Lauf, nicht an der Seite: technisch, im Entdecken ein Klärfall (Review, M3)
-          throw new RobotsError(d.refuse, "voruebergehend", delayMs / 1000);
+          throw new LateError(d.refuse, host);
         }
         if (d.waitMs > 0) {
           await c.sleep(d.waitMs, signal);
@@ -263,20 +291,20 @@ async function checkRobots(url: string, opts: RequestOptions): Promise<number | 
     },
     opts.signal,
   );
-  if (!verdict.ok && verdict.klasse === "voruebergehend") throw new RobotsError(verdict.reason, verdict.klasse);
+  if (!verdict.ok && verdict.klasse === "voruebergehend")
+    throw new RobotsError(verdict.reason, verdict.klasse, {
+      throttledHost: verdict.isThrottled ? hostKey(url) : undefined,
+    });
   if (verdict.ok && verdict.unreachable && (!knownBans || coveringExceptions(knownBans, url).length > 0))
-    throw new RobotsError(verdict.unreachable, "voruebergehend");
+    throw new RobotsError(verdict.unreachable, "voruebergehend", { isKnownBan: knownBans !== undefined });
   const { origin } = new URL(url);
   // auch für erlaubte Adressen: So ist die llms.txt vor jedem Platz auf dem Host da. Käme sie erst, wenn ein Browser auf
   // der Ausnahme landet, wartete der auf einen Abruf, der auf seinen Platz wartet (Arch-Review, M2)
   let llms: LlmsState | undefined;
-  if (
-    exceptions.some((e) => new URL(e.prefix).origin === origin) &&
-    !delayRefusal(verdict.crawlDelayMs, opts.maxCrawlDelayMs)
-  )
+  if (exceptions.some((e) => new URL(e.prefix).origin === origin))
     llms = await loadLlms(origin, verdict.crawlDelayMs, opts);
   opts.signal?.throwIfAborted();
-  return verdict.ok ? verdict.crawlDelayMs : applyException(url, verdict, llms, opts);
+  return verdict.ok ? verdict.crawlDelayMs : applyException(url, verdict, llms, opts.isProbe === true);
 }
 
 /** Abruf der robots.txt und der llms.txt: ohne robots-Prüfung, die llms.txt ohne Wiederholung */
@@ -286,28 +314,8 @@ const robotsFileOpts = (opts: RequestOptions): RequestOptions => ({
   timeoutMs: 30_000,
   ...(opts.fetchImpl ? { fetchImpl: opts.fetchImpl } : {}),
   ...(opts.signal ? { signal: opts.signal } : {}),
+  ...(opts.untilMs === undefined ? {} : { untilMs: opts.untilMs }),
 });
-
-/**
- * robots.txt und Grenze des Abstands vor einem Platz beim Taktgeber (Plan 0063, E2, E3; erst prüfen, dann den Platz
- * holen, sonst wartete die robots.txt auf einen Platz, den ihre eigene Seite hält; Review, M2)
- */
-async function admit(url: string, opts: RequestOptions): Promise<number | undefined> {
-  const delayMs = await checkRobots(url, opts);
-  const refusal = crawlDelayRefusal(url, delayMs, opts.maxCrawlDelayMs);
-  if (refusal && delayMs !== undefined) throw new RobotsError(refusal, "gesperrt", delayMs / 1000);
-  return delayMs;
-}
-
-/**
- * Grund, wenn der Abstand über der Grenze liegt (`delayRefusal`), und dann in der Statistik vermerkt; auch für die
- * Vorprüfung des Seitenfinders, die ohne Abruf ablehnt (Plan 0063, E4, E6; Arch-Review Minor 4)
- */
-export function crawlDelayRefusal(url: string, delayMs: number | undefined, maxDelayMs?: number): string | undefined {
-  const refusal = delayRefusal(delayMs, maxDelayMs);
-  if (refusal && delayMs !== undefined) pacer.refuse(url, delayMs, refusal);
-  return refusal;
-}
 
 /** Zeitgrenze über die Uhr; `clear` beendet sie (Plan 0063, E2: je Sprung mit dem Restbudget; Review, M1) */
 function timeoutAfter(ms: number): { signal: AbortSignal; clear: () => void } {
@@ -379,8 +387,10 @@ interface RequestOptions {
   ownDelayMs?: number;
   /** Abbruch von außen (Seitenfinder des Entdeckens, Arch-Review S3, Minor 4); keine Wiederholung danach */
   signal?: AbortSignal;
-  /** Grenze des Abstands für diesen Abruf statt `MAX_CRAWL_DELAY_S` (Seitenfinder, Plan 0063, E4; Review, M4) */
-  maxCrawlDelayMs?: number;
+  /** engere Frist als die des Laufs (`setHttpDeadline`), ein Wert von `httpTimeIn` */
+  untilMs?: number;
+  /** nur den Abstand des Hosts erfragen: zählt nicht als genutzte Ausnahme (`robotsExceptionStats`) */
+  isProbe?: true;
 }
 
 const BODY_HEADERS = new Set(["content-type", "content-length", "content-encoding", "content-language"]);
@@ -399,7 +409,15 @@ async function fetchFollowing(
   url: string,
   opts: RequestOptions,
   readBody = true,
-): Promise<{ status: number; headers: Headers; finalUrl: string; redirects: number; bytes: Uint8Array }> {
+): Promise<{
+  status: number;
+  headers: Headers;
+  finalUrl: string;
+  redirects: number;
+  bytes: Uint8Array;
+  /** So lange ließ der Server auf sich warten, ohne die Wartezeit des Taktgebers */
+  answerMs: number;
+}> {
   const blocked = blockedUrl(url);
   if (blocked) throw new RedirectError(`Abruf abgelehnt (${blocked})`);
   const budgetMs = opts.timeoutMs ?? 60_000;
@@ -412,12 +430,16 @@ async function fetchFollowing(
   let method: "GET" | "POST" = opts.post === undefined ? "GET" : "POST";
   let body = opts.post;
   let headers: Record<string, string> = { "User-Agent": BOT_UA, "Accept-Language": "de-DE,de", ...opts.headers };
+  const asked = new Set<string>();
+  const requestOf = (verb: string, page: string) => `${verb} ${page.replace(/#.*$/s, "")}`;
   for (let hops = 0; ; hops++) {
-    // jede Station einer Weiterleitung, auch die erste (E8)
-    const delayMs = await admit(current, opts);
+    asked.add(requestOf(method, current));
+    // jede Station einer Weiterleitung, auch die erste (E8). Erst prüfen, dann den Platz holen, sonst wartete die
+    // robots.txt auf einen Platz, den ihre eigene Seite hält (Plan 0063; Review, M2)
+    const delayMs = await checkRobots(current, opts);
     const at = current;
     const sent = { headers, method, body };
-    const step = await pacer.run(at, delayMs, opts.signal, async () => {
+    const step = await pacer.run(at, delayMs, opts, async () => {
       const started = clock.now();
       const timeout = timeoutAfter(budgetMs - usedMs);
       const signal = opts.signal ? AbortSignal.any([timeout.signal, opts.signal]) : timeout.signal;
@@ -434,6 +456,7 @@ async function fetchFollowing(
           location: res.headers.get("location"),
           method: sent.method,
           hops,
+          isRepeat: (verb, target) => asked.has(requestOf(verb, new URL(target).href)),
         });
         if (hop.kind === "fertig" && readBody) return { res, hop, bytes: await readBodyOf(res, signal) };
         await res.body?.cancel().catch(() => undefined);
@@ -447,7 +470,14 @@ async function fetchFollowing(
     });
     const { res, hop } = step;
     if (hop.kind === "fertig")
-      return { status: res.status, headers: res.headers, finalUrl: at, redirects: hops, bytes: step.bytes };
+      return {
+        status: res.status,
+        headers: res.headers,
+        finalUrl: at,
+        redirects: hops,
+        bytes: step.bytes,
+        answerMs: usedMs,
+      };
     if (hop.kind === "fehler") throw new RedirectError(hop.reason);
     // wie die Fetch-Spezifikation: ohne Body keine Body-Header, bei anderem Origin kein Authorization (m2)
     const crossOrigin = new URL(hop.url).origin !== new URL(current).origin;
@@ -489,15 +519,16 @@ export async function fetchBytes(
   const retries = opts.retries ?? 2;
   for (let attempt = 0; ; attempt++) {
     try {
-      const { status, headers, finalUrl, redirects, bytes } = await fetchFollowing(url, opts);
+      const { status, headers, finalUrl, redirects, bytes, answerMs } = await fetchFollowing(url, opts);
       if (status >= 500 && attempt < retries && !opts.signal?.aborted) {
         await clock.sleep(2000 * (attempt + 1), opts.signal);
         continue;
       }
       if (opts.robots !== false) refuseServerError(finalUrl, status);
-      return { status, finalUrl, contentType: headers.get("content-type") ?? "", redirects, bytes };
+      return { status, finalUrl, contentType: headers.get("content-type") ?? "", redirects, bytes, answerMs };
     } catch (e) {
-      if (e instanceof RedirectError || e instanceof RobotsError || opts.signal?.aborted || attempt >= retries) throw e;
+      const isFinal = e instanceof RedirectError || e instanceof RobotsError || e instanceof LateError;
+      if (isFinal || opts.signal?.aborted || attempt >= retries) throw e;
       await clock.sleep(2000 * (attempt + 1), opts.signal);
     }
   }
@@ -523,7 +554,10 @@ export async function fetchJson(url: string, opts: Parameters<typeof fetchPage>[
  * Ziel einer Seite nach allen Weiterleitungen, jede Station gegen robots.txt geprüft (E8). Für den Browser, dessen
  * `page.route` nur die erste Anfrage sieht. Der Status zählt nicht: Auch eine 403 für Skripte endet die Kette.
  */
-export async function resolvePageUrl(url: string, opts: Pick<RequestOptions, "fetchImpl"> = {}): Promise<string> {
+export async function resolvePageUrl(
+  url: string,
+  opts: Pick<RequestOptions, "fetchImpl" | "untilMs"> = {},
+): Promise<string> {
   // ohne Body: er gehört dem Browser, der die Seite gleich selbst lädt (Review, M1)
   const { finalUrl } = await fetchFollowing(url, { timeoutMs: 30_000, ...opts }, false);
   return finalUrl;
@@ -531,11 +565,12 @@ export async function resolvePageUrl(url: string, opts: Pick<RequestOptions, "fe
 
 /**
  * `fn` im Platz des Taktgebers für `url` (Browser: `page.goto` bis `page.content()`, Plan 0063, E2). Prüft robots.txt
- * und die Obergrenze des Abstands wie ein Sprung.
+ * wie ein Sprung.
  */
-export async function withHostSlot<T>(url: string, fn: () => Promise<T>): Promise<T> {
-  const delayMs = await admit(url, {});
-  return pacer.run(url, delayMs, undefined, () =>
+export async function withHostSlot<T>(url: string, fn: () => Promise<T>, untilMs?: number): Promise<T> {
+  const opts = untilMs === undefined ? {} : { untilMs };
+  const delayMs = await checkRobots(url, opts);
+  return pacer.run(url, delayMs, opts, () =>
     fn().catch((e: unknown) => {
       // nur Fehler der Verbindung, nicht jeder Fehler des Browsers; ein `RobotsError` meint evtl. einen anderen Host
       throw !(e instanceof RobotsError) && isConnectionError(e) ? pageError(url, e) : e;
@@ -550,7 +585,7 @@ export async function withHostSlot<T>(url: string, fn: () => Promise<T>): Promis
  */
 export const checkPageUrl = (
   url: string,
-  opts: Pick<RequestOptions, "fetchImpl" | "signal"> = {},
+  opts: Pick<RequestOptions, "fetchImpl" | "signal" | "untilMs" | "isProbe"> = {},
 ): Promise<number | undefined> => checkRobots(url, opts);
 
 /** Warum die robots.txt zu dieser Adresse in diesem Lauf nicht zu lesen war, sonst `undefined` (ADR 0060) */

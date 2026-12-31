@@ -7,6 +7,10 @@
  * Das Token für den Push setzt der Workflow nur für diesen Schritt (`persist-credentials: false`).
  */
 
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
 /** git im Projekt; wirft bei Exit-Code ≠ 0 (wie `execFileSync`) */
 export type Git = (args: string[]) => string;
 
@@ -26,6 +30,17 @@ export function changedPaths(git: Git): string[] {
   return `${tracked}\n${untracked}`.split("\n").filter((l) => l.trim() !== "");
 }
 
+/** Commit mit einem Text beliebiger Länge: Als Argument nähme Linux höchstens 128 KiB, und der Lauf wäre verloren */
+export function commitWith(git: Git, message: string): void {
+  const dir = mkdtempSync(join(tmpdir(), "zp-commit-"));
+  try {
+    writeFileSync(join(dir, "text"), message);
+    git(["commit", "-q", "-F", join(dir, "text")]);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 export function publishNightly(o: { git: Git; message: string; validate: () => void }): { pushed: boolean } {
   const { git } = o;
   if (git(["rev-parse", "--abbrev-ref", "HEAD"]) !== "main") throw new Error("publish nur auf main (ADR 0002)");
@@ -39,7 +54,7 @@ export function publishNightly(o: { git: Git; message: string; validate: () => v
   if (staged.length === 0) return { pushed: false };
   const stray = staged.filter((p) => !inNightlyPaths(p));
   if (stray.length > 0) throw new Error(`Fremde Pfade im Commit, nichts committet:\n  ${stray.join("\n  ")}`);
-  git(["commit", "-q", "-m", o.message]);
+  commitWith(git, o.message);
   rebaseAndPush(git, o.validate);
   return { pushed: true };
 }

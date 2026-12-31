@@ -6,7 +6,7 @@
    "inputHash": "d398156178fa028869e83cb2e5335c6323d21342e67d8e6c3848440a22458699",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -26,6 +26,7 @@
      "venueId": "happy-bellies",
      "title": "Rückbildung mit Baby, Basiskurs Mo/Mi (Start 30.11.2026)",
      "summary": "Rückbildungskurs mit Baby, zertifizierter Präventionskurs nach § 20 SGB; die Krankenkasse bezuschusst bei regelmäßiger Teilnahme. Vier Termine montags 10–11 Uhr, sechs mittwochs 9:15–10:15 Uhr. Anfragen und Anmeldung per E-Mail.",
+     "category": "bewegung",
      "topics": [
       "rueckbildung"
      ],
@@ -34,7 +35,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.happy-bellies.de/kopie-von-laufamholz",
      "sourceUrl": "https://www.happy-bellies.de/kopie-von-laufamholz",
-     "category": "bewegung",
      "availability": {
       "status": "unbekannt",
       "note": "Keine Platzanzeige; Anmeldung per E-Mail an die Kursleitung"
@@ -90,6 +90,7 @@
      "venueId": "happy-bellies",
      "title": "Rückbildung mit Baby, Basiskurs Di/Do 10:30 (Start 12.01.2027)",
      "summary": "Rückbildungskurs mit Baby, zertifizierter Präventionskurs nach § 20 SGB; die Krankenkasse bezuschusst bei regelmäßiger Teilnahme. Acht dienstags und zwei donnerstags, jeweils 10:30–11:30 Uhr. Anfragen und Anmeldung per E-Mail.",
+     "category": "bewegung",
      "topics": [
       "rueckbildung"
      ],
@@ -98,7 +99,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.happy-bellies.de/kopie-von-laufamholz",
      "sourceUrl": "https://www.happy-bellies.de/kopie-von-laufamholz",
-     "category": "bewegung",
      "availability": {
       "status": "unbekannt",
       "note": "Keine Platzanzeige; Anmeldung per E-Mail an die Kursleitung"
@@ -149,7 +149,7 @@
    "inputHash": "3b638a264f1fe0bf8953dae858d40b8f3e5979d32a81006d211439c68a68d6de",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -170,7 +170,7 @@
    "inputHash": "058d0152321ab0c75be3cc45eeb2b084bfd20e42abd960fa7696337b3d434dd5",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "emptySince": "2026-11-26T10:59:44+01:00",
    "read": {

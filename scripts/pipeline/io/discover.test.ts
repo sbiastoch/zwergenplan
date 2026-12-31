@@ -1103,8 +1103,8 @@ describe("Härte: Orte und Klärfälle (Plan 0050, E5)", () => {
     expect(gone.regions[0]?.klaerfaelle).toEqual([]);
   });
 
-  it("Fund-URL auf einem Host mit Crawl-delay über 10 s: Klärfall, nicht verworfen (Plan 0063, E4; Arch-Review Minor 8)", async () => {
-    const reason = "robots.txt: Crawl-delay 60 s über der Grenze 10 s";
+  it("Fund-URL auf einem Host, der erst nach der Frist dran wäre: Klärfall, nicht verworfen (Plan 0063, E4; Arch-Review Minor 8)", async () => {
+    const reason = "Zeit des Laufs reicht nicht (Crawl-delay 60 s)";
     // wie die Vorprüfung in `crawlFetcher`: ohne Abruf, Kosten 0
     const slow: DiscoverDeps["crawlFetch"] = () => async (url) => ({
       ok: false,
@@ -1112,7 +1112,7 @@ describe("Härte: Orte und Klärfälle (Plan 0050, E5)", () => {
       reason,
       cost: 0,
       ohneAbruf: true,
-      crawlDelayS: 60,
+      endsHost: true,
     });
     const r = await run(tempData(), {}, { deps: { ...deps(one()), crawlFetch: slow } });
     expect(r.regions[0]?.rejected).toEqual([]);

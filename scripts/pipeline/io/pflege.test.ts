@@ -21,7 +21,9 @@ import type { CrawlFetch } from "../lib/site-crawl.ts";
 import { okOutcome, unitOfInput } from "../lib/test-events.ts";
 import type { Admit, Appeal } from "./admission.ts";
 import { commitProgrammePages, GateError } from "./discover-git.ts";
+import { resetHttp } from "./http.ts";
 import { pflegeArgsError, runPflege } from "./pflege.ts";
+import { crawlFetcher, hostQueue } from "./site-crawl.ts";
 
 const scratch = mkdtempSync(join(tmpdir(), "zp-pflege-test-"));
 afterAll(() => rmSync(scratch, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }));
@@ -62,13 +64,14 @@ const KRABBEL = html(
 );
 
 /** Fake-Website: URL → HTML; Abrufe werden mitgeschrieben */
-function site(pages: Record<string, string>, blocked: readonly string[] = []) {
+function site(pages: Record<string, string>, blocked: readonly string[] = [], onFetch?: () => void) {
   const log: string[] = [];
   const remaining: number[] = [];
   const crawlFetch =
     () =>
     async (url: string, left: number): Promise<CrawlFetch> => {
       log.push(url);
+      onFetch?.();
       remaining.push(left);
       // robots.txt sperrt: nicht abgerufen (Vorprüfung, Nachtrag 4, A)
       if (blocked.includes(url))
@@ -246,11 +249,12 @@ async function pflege(o: {
   blocked?: string[];
   /** statt des Fake-Extraktors, etwa mit wechselndem Ergebnis (Nachtrag 4, Schritt E) */
   extract?: (fake: Extractor) => Extractor;
+  onFetch?: () => void;
   judges?: ReturnType<typeof judges>;
   geocoder?: Partial<Parameters<typeof runPflege>[0]["deps"]["geocoder"]>;
-  brakes?: { maxCalls: number; maxTokens: number };
+  crawlFetch?: Parameters<typeof runPflege>[0]["deps"]["crawlFetch"];
 }) {
-  const s = site(o.pages, o.blocked);
+  const s = site(o.pages, o.blocked, o.onFetch);
   const x = extractor();
   const j = o.judges ?? judges();
   const tasks: string[] = [];
@@ -267,7 +271,6 @@ async function pflege(o: {
     keyParts: { prompt: "P", schema: "{}", model: "haiku" },
     runDir,
     ignoreRest: o.ignoreRest ?? false,
-    brakes: o.brakes ?? { maxCalls: 100, maxTokens: 1_000_000 },
     budgetMin: 120,
     ...(o.clock ? { clock: o.clock } : {}),
     signal: new AbortController().signal,
@@ -275,7 +278,7 @@ async function pflege(o: {
     modell: "haiku/high",
     ...(o.live ? { live: o.live } : {}),
     deps: {
-      crawlFetch: s.crawlFetch,
+      crawlFetch: o.crawlFetch ?? s.crawlFetch,
       fetchTask: async (task) => {
         tasks.push(task.url);
         return (
@@ -344,11 +347,9 @@ describe("runPflege, Trockenlauf (Plan 0049, S1)", () => {
     expect(existsSync(join(runDir, "angehaengt.json"))).toBe(false);
   });
 
-  it("lauf.json: Startseiten frei (PFLEGE_CRAWL), gezählte Abrufe, Seiten mit Grund (Nachtrag 3); lauf.json mit score und naehe (Nachtrag 4, M1)", async () => {
+  it("lauf.json: gezählte Abrufe und Startseiten, Seiten mit Grund (Nachtrag 3); lauf.json mit score und naehe (Nachtrag 4, M1)", async () => {
     const { run, remaining, runDir } = await pflege({ pages: PAGES });
-    // Startseiten (url, Programmseite) ohne Budget, danach 30
-    expect(remaining.slice(0, 2)).toEqual([Number.POSITIVE_INFINITY, Number.POSITIVE_INFINITY]);
-    expect(remaining[2]).toBe(30);
+    expect(new Set(remaining)).toEqual(new Set([Number.POSITIVE_INFINITY]));
     expect(run.rows[0]).toMatchObject({ fetches: 1, startAbrufe: 2 });
     const lauf = PflegeLauf.parse(JSON.parse(readFileSync(join(runDir, "lauf.json"), "utf8")));
     expect(lauf).toMatchObject({ datum: TODAY, modell: "haiku/high", kosten: { aufrufe: 2 } });
@@ -475,7 +476,7 @@ describe("runPflege, Trockenlauf (Plan 0049, S1)", () => {
     expect(run.states.nuernberg?.gepflegt).toEqual([{ anbieter: P, datum: TODAY }]);
   });
 
-  it("große Seite: in Teilen bewiesen (Vermerk), über MAX_INPUT_CHARS abgeschnitten", async () => {
+  it("große Seite: in Teilen bewiesen (Vermerk), egal wie lang (Plan 0102, E7)", async () => {
     const filler = (n: number) => `<p>${"Krabbeln und Spielen mit Babys. ".repeat(n)}</p>`;
     const big = html(
       `<h1>Babymassage</h1><p>Babymassage freitags 15:00 Uhr: 09.10., 16.10., 23.10.</p>${filler(1500)}`,
@@ -486,19 +487,41 @@ describe("runPflege, Trockenlauf (Plan 0049, S1)", () => {
       hinweise: [expect.stringMatching(/^Eingabe in Teilen/)],
     });
     const huge = html(`<h1>Babymassage</h1><p>freitags 15:00 Uhr: 09.10., 16.10., 23.10.</p>${filler(12_000)}`);
-    const cut = await pflege({ pages: { ...PAGES, [`${URL_C}?utm_source=newsletter#termine`]: huge } });
-    expect(cut.run.rows[0]?.kandidaten[0]).toMatchObject({ ergebnis: "abgeschnitten" });
-    expect(cut.seen).toHaveLength(0);
+    const whole = await pflege({ pages: { ...PAGES, [`${URL_C}?utm_source=newsletter#termine`]: huge } });
+    expect(whole.run.rows[0]?.kandidaten[0]).toMatchObject({ ergebnis: "anhaengen" });
   });
 
-  it("Zeitbudget: Lauf endet geordnet, der angefangene Anbieter gilt nicht als gepflegt", async () => {
+  it("Zeit schon um: Wer nicht drankam, gilt nicht als gepflegt", async () => {
     let t = 0;
-    const { run } = await pflege({ pages: PAGES, clock: () => (t += 61 * 60_000) });
-    expect(run.abort).toBe("zeit");
-    expect(run.states.nuernberg?.gepflegt).toEqual([]);
+    const { run, crawled } = await pflege({ pages: PAGES, clock: () => (t += 121 * 60_000) });
+    expect([run.abort, crawled, run.rows]).toEqual(["zeit", [], []]);
+    expect(run.states.nuernberg).toMatchObject({ gepflegt: [], erkundung: [] });
   });
 
-  it("Zeit läuft im Beweis des letzten Kandidaten ab: Der Anbieter gilt nicht als gepflegt", async () => {
+  it("nach drei Vierteln der Zeit sucht er nicht weiter, was er fand, beweist er noch (Plan 0102, E3)", async () => {
+    const neu2 = `${HOME}/neu2`;
+    const links = Array.from({ length: 5 }, (_, i) => `<a href="${HOME}/seite-${i}">x</a>`).join(" ");
+    let fetched = 0;
+    const { run, crawled } = await pflege({
+      pages: {
+        [HOME]: html(`<a href="${URL_C}">Babymassage</a> <a href="${neu2}">Musikgarten</a> ${links}`),
+        [URL_A]: KRABBEL,
+        [URL_C]: MASSAGE,
+        [neu2]: course("Musikgarten"),
+      },
+      // jede Seite dauert 23 Minuten: Nach der vierten sind 92 von 120 vorbei
+      onFetch: () => fetched++,
+      clock: () => fetched * 23 * 60_000,
+    });
+    expect(crawled).toEqual([HOME, URL_A, URL_C, neu2]);
+    expect(run.append.map((a) => a.page.url).sort()).toEqual([URL_C, neu2]);
+    expect(run.states.nuernberg?.erkundung[0]?.offen.map((x) => x.url)).toEqual([
+      HOME,
+      ...[0, 1, 2, 3, 4].map((i) => `${HOME}/seite-${i}`),
+    ]);
+  });
+
+  it("Zeit läuft im Beweis ab: Die Seite kommt im nächsten Lauf zuerst (Plan 0102, E3)", async () => {
     let isLate = false;
     const slow: Admit = async () => {
       isLate = true;
@@ -509,9 +532,13 @@ describe("runPflege, Trockenlauf (Plan 0049, S1)", () => {
       clock: () => (isLate ? 999 * 60_000 : 0),
       judges: { ...judges(), admit: slow },
     });
-    expect(run.rows[0]?.kandidaten.at(-1)?.ergebnis).toBe("fehler");
+    expect(run.rows[0]?.kandidaten).toEqual([]);
     expect(run.abort).toBe("zeit");
-    expect(run.states.nuernberg?.gepflegt).toEqual([]);
+    expect(run.states.nuernberg).toMatchObject({
+      gepflegt: [{ anbieter: P, datum: TODAY }],
+      seiten: [],
+      erkundung: [{ anbieter: P, offen: [{ url: expect.stringContaining(URL_C), score: 99 }] }],
+    });
   });
 });
 
@@ -652,6 +679,55 @@ describe("runPflege live (Plan 0049, S2): Anhängen mit G1–G4", () => {
     ]);
   });
 
+  it("G1 rot an einer von mehreren Seiten: Die übrigen kommen trotzdem, einzeln", async () => {
+    const neu2 = `${HOME}/musik`;
+    const { live, subjects, catalogNow } = liveRepo(() => {
+      if (readFileSync(live.catalogFile, "utf8").includes(URL_C)) throw new Error("Seite passt nicht");
+    });
+    const { run } = await pflege({
+      pages: {
+        [HOME]: html(`<a href="${URL_C}">Babymassage</a> <a href="${neu2}">Musikgarten</a>`),
+        [URL_A]: KRABBEL,
+        [URL_C]: MASSAGE,
+        [neu2]: course("Musikgarten"),
+      },
+      live,
+    });
+    expect(run.append.map((a) => a.page.url)).toEqual([neu2]);
+    expect(programmeOf(catalogNow(), P)).toEqual([URL_A, neu2]);
+    expect(subjects()).toEqual([`data: Programmseite für ${P} (1)`, "start"]);
+    expect(run.gateErrors).toEqual([`${P}: G1 rot: Seite passt nicht`]);
+    expect(run.states.nuernberg?.seiten.map((x) => [x.url, x.ergebnis]).sort()).toEqual([
+      [neu2, "anhaengen"],
+      [URL_C, "fehler"],
+    ]);
+  });
+
+  it("zu spät zum Anhängen: nichts im Katalog, die Seite kommt im nächsten Lauf zuerst (Plan 0102, E3)", async () => {
+    let min = 0;
+    const slow = judges();
+    const { live, subjects } = liveRepo();
+    const { run } = await pflege({
+      pages: PAGES,
+      clock: () => min * 60_000,
+      judges: {
+        ...slow,
+        admit: async (input, signal) => {
+          const r = await slow.admit(input, signal);
+          // Zeitbudget 120 Minuten, angehängt wird höchstens 45 Minuten länger
+          min = 166;
+          return r;
+        },
+      },
+      live,
+    });
+    expect(subjects()).toEqual(["start"]);
+    expect([run.abort, run.append]).toEqual(["zeit", []]);
+    expect(run.states.nuernberg?.seiten).toMatchObject([
+      { url: URL_C, ergebnis: "fehler", grund: "Zeit reichte nicht zum Anhängen" },
+    ]);
+  });
+
   it("ein anderer Fehler beim Commit (G2) bricht den Lauf ab", async () => {
     const { live } = liveRepo();
     const broken = {
@@ -664,29 +740,44 @@ describe("runPflege live (Plan 0049, S2): Anhängen mit G1–G4", () => {
     expect(new GateError("x")).toBeInstanceOf(Error);
   });
 
-  it("Abbruch nach einem Beweis: nichts committet, der Bericht nennt die Seite nicht „Angehängt“ (Arch-Review S2, Minor 2)", async () => {
-    const { subjects } = liveRepo();
+  it("Zeit um nach einem Beweis: Das Bewiesene wird angehängt, der Rest kommt im nächsten Lauf (Plan 0102, E3)", async () => {
+    const { repo, live, subjects, catalogNow } = liveRepo();
     const neu2 = `${HOME}/neu2`;
-    // Zeit läuft ab, nachdem der erste Kandidat bewiesen ist (vor dem zweiten)
-    let ticks = 0;
-    const { run } = await pflege({
-      pages: {
-        [HOME]: html(`<a href="${URL_C}">Babymassage</a> <a href="${neu2}">Krabbelturnen</a>`),
-        [URL_A]: KRABBEL,
-        [URL_C]: MASSAGE,
-        [neu2]: course("Krabbelturnen"),
+    const pages = {
+      [HOME]: html(`<a href="${URL_C}">Babymassage</a> <a href="${neu2}">Musikgarten</a>`),
+      [URL_A]: KRABBEL,
+      [URL_C]: MASSAGE,
+      [neu2]: course("Musikgarten"),
+    };
+    let isLate = false;
+    const slow = judges();
+    const first = await pflege({
+      pages,
+      clock: () => (isLate ? 121 * 60_000 : 0),
+      judges: {
+        ...slow,
+        admit: async (input, signal) => {
+          const r = await slow.admit(input, signal);
+          isLate = true;
+          return r;
+        },
       },
-      clock: () => (ticks++ < 4 ? 0 : 10 ** 12),
-      live: liveRepo().live,
+      live,
     });
-    expect(run.abort).toBe("zeit");
-    expect(run.rows[0]?.kandidaten.map((k) => k.ergebnis)).toEqual(["anhaengen"]);
-    expect(run.append).toEqual([]);
-    expect(subjects()).toEqual(["start"]);
-    expect(run.report).toMatch(/## Angehängt \(0\)\n\nkeine/);
-    expect(run.report).toMatch(
-      /## Bewiesen, nicht angehängt \(1\)\n\n- familientreff-beispiel: https:\/\/example\.org\/familientreff\/neu /,
-    );
+    expect(first.run.abort).toBe("zeit");
+    expect(first.run.append.map((a) => a.page.url)).toEqual([URL_C]);
+    expect(subjects()).toEqual([`data: Programmseite für ${P} (1)`, "start"]);
+    const state = first.run.states.nuernberg;
+    if (!state) throw new Error("Zustand fehlt");
+    expect(state.erkundung[0]?.offen.map((x) => x.url)).toEqual([neu2]);
+    // Zustands-Commit wie in cli.ts (commitRunState)
+    repo.git("add", "-A");
+    repo.git("commit", "-qm", "data: Pflege 2026-10-06 (1 Seite angehängt)");
+    // der nächste Lauf hängt nur noch die zweite an
+    const second = await pflege({ pages, state, live, catalog: catalogNow() });
+    expect(second.run.append.map((a) => a.page.url)).toEqual([neu2]);
+    expect(second.run.abort).toBeUndefined();
+    expect(second.run.states.nuernberg?.erkundung).toEqual([]);
   });
 
   it("Ziel 3 als Durchlauf: erst deckungsgleich ohne Commit, dann 404 seit zwei Tagen → angehängt, Ersatz im Commit", async () => {
@@ -723,7 +814,7 @@ describe("runPflege live (Plan 0049, S2): Anhängen mit G1–G4", () => {
   });
 });
 
-describe("G3 und zweite Fassung im selben Lauf (Plan 0049, E3)", () => {
+describe("Viele Seiten und zweite Fassung im selben Lauf (Plan 0049, E3)", () => {
   /** Anbieter p1 … p8 auf example.org, je mit vier neuen Kursseiten; Orte über 100 m auseinander */
   const home = catalog.find((p): p is Anbieter => p.id === P && p.role === "anbieter");
   if (!home) throw new Error("Fixture fehlt");
@@ -750,41 +841,120 @@ describe("G3 und zweite Fassung im selben Lauf (Plan 0049, E3)", () => {
     }),
   );
 
-  it("Trockenlauf: keine Grenze, jeder Kandidat jedes Anbieters wird geprüft (Plan 0097, E3)", async () => {
-    const { run, seen } = await pflege({
-      pages: sitePages,
-      catalog: [...catalog, ...clones],
-      participants: clones.map((c) => c.id),
-      raws: {},
-    });
-    expect(run.append).toHaveLength(32);
-    expect(seen).toHaveLength(32);
-    expect(run.rows.map((r) => r.id)).toEqual(clones.map((c) => c.id));
-    expect(run.report).not.toContain("G3");
+  it("jeder Kandidat jedes Anbieters, trocken und live, ohne Höchstzahl (Plan 0102, E5)", async () => {
+    const list = [...catalog, ...clones];
+    const common = { pages: sitePages, catalog: list, participants: clones.map((c) => c.id), raws: {} };
+    const dry = await pflege(common);
+    expect(dry.run.append).toHaveLength(32);
+    expect(dry.seen).toHaveLength(32);
+    expect(dry.run.rows.map((r) => r.id)).toEqual(clones.map((c) => c.id));
+    const { live, subjects } = liveRepo(() => {}, stringify(list));
+    const wet = await pflege({ ...common, live });
+    expect(wet.run.append).toHaveLength(32);
+    expect(wet.run.abort).toBeUndefined();
+    // ein Commit je Anbieter, in der Reihenfolge des Laufs
+    expect(subjects().slice(0, -1).reverse()).toEqual(clones.map((c) => `data: Programmseite für ${c.id} (4)`));
   });
 
-  it("live höchstens 3 je Anbieter und 20 je Lauf; danach endet der Lauf ohne Abbruch, der Rest kommt im nächsten", async () => {
-    const list = [...catalog, ...clones];
-    const { run, seen } = await pflege({
+  it("G1 rot an einer von vier Seiten: Der Lauf halbiert, die drei übrigen kommen in zwei Commits", async () => {
+    const [one] = clones as [Anbieter];
+    const bad = `${one.url}/pekipgruppe`;
+    let runs = 0;
+    const { live, subjects, catalogNow } = liveRepo(
+      () => {
+        runs++;
+        if (readFileSync(live.catalogFile, "utf8").includes(bad)) throw new Error("Seite passt nicht");
+      },
+      stringify([...catalog, one]),
+    );
+    const { run } = await pflege({
       pages: sitePages,
-      catalog: list,
-      participants: clones.map((c) => c.id),
+      catalog: [...catalog, one],
+      participants: [one.id],
       raws: {},
-      live: liveRepo(() => {}, stringify(list)).live,
+      live,
     });
-    const per = (id: string) => run.append.filter((a) => a.anbieter === id).length;
-    expect(run.append).toHaveLength(20);
-    expect(clones.slice(0, 6).map((c) => per(c.id))).toEqual([3, 3, 3, 3, 3, 3]);
-    expect(per("pflege-klon-7")).toBe(2);
-    expect(per("pflege-klon-8")).toBe(0);
-    // der vierte Kandidat wird nicht bewiesen
-    expect(seen).toHaveLength(20);
-    expect(run.abort).toBeUndefined();
-    expect(run.rows.find((r) => r.id === "pflege-klon-1")?.hinweise).toEqual([
-      expect.stringMatching(/^G3: höchstens 3 Seiten je Anbieter/),
+    expect(run.append).toHaveLength(3);
+    expect(programmeOf(catalogNow(), one.id)).not.toContain(bad);
+    expect(subjects().slice(0, -1).sort()).toEqual([1, 2].map((n) => `data: Programmseite für ${one.id} (${n})`));
+    // alle vier, zweimal die Hälfte, die rote noch einmal einzeln
+    expect(runs).toBe(5);
+    expect(run.gateErrors).toEqual([`${one.id}: G1 rot: Seite passt nicht`]);
+  });
+
+  it("wer wegen eines beendeten Hosts keine Anfrage bekam, gilt nicht als gepflegt und kommt als Nächster", async () => {
+    const two = clones.slice(0, 2);
+    const ids = two.map((c) => c.id);
+    const asked: string[] = [];
+    // Cast: das Fake deckt nur die genutzte Signatur ab
+    const fetchImpl = (async (input: string | URL | Request) => {
+      asked.push(String(input));
+      return new Response("", { status: String(input).endsWith("/robots.txt") ? 404 : 429 });
+    }) as typeof fetch;
+    resetHttp();
+    const clock = { now: () => 0, sleep: async () => undefined };
+    const queue = hostQueue(clock);
+    const browser = { render: async () => Promise.reject(new Error("kein Browser")) };
+    const old = { anbieter: "", seit: "2026-10-01", offen: [{ url: `${two[1]?.url}/neu`, score: 99 }], besucht: "" };
+    const state = {
+      ...emptyState("nuernberg"),
+      gepflegt: ids.map((anbieter) => ({ anbieter, datum: "2026-09-29" })),
+      erkundung: ids.map((anbieter) => ({ ...old, anbieter })),
+    };
+    const { run } = await pflege({
+      pages: {},
+      catalog: [...catalog, ...two],
+      participants: ids,
+      raws: {},
+      state,
+      crawlFetch: (scope, endedHosts) => crawlFetcher(scope, { queue, browser, fetchImpl, retries: 0, endedHosts }),
+    });
+    resetHttp();
+    expect(asked).toEqual(["https://example.org/robots.txt", two[0]?.url]);
+    expect(run.states.nuernberg?.gepflegt).toEqual([
+      { anbieter: ids[0], datum: TODAY },
+      { anbieter: ids[1], datum: "2026-09-29" },
     ]);
-    expect(run.report).toContain("G3: höchstens 20 Seiten je Lauf");
-    expect(run.states.nuernberg?.gepflegt.map((g) => g.anbieter)).not.toContain("pflege-klon-8");
+    expect(run.states.nuernberg?.erkundung.map((e) => e.anbieter)).toEqual(ids);
+    expect(run.states.nuernberg?.erkundung[1]).toMatchObject({
+      seit: "2026-10-01",
+      offen: [{ score: 99 }, { score: 0 }, { score: 0 }],
+    });
+    expect(run.rows.map((r) => r.beendet)).toEqual([["example.org: HTTP 429"], ["example.org: HTTP 429"]]);
+  });
+
+  it("Angefangene belegen höchstens sechs Plätze, solange andere warten", async () => {
+    const erkundung = clones.map((c) => ({ anbieter: c.id, seit: "2026-10-01", offen: [], besucht: "" }));
+    const { crawled } = await pflege({
+      pages: sitePages,
+      catalog: [...catalog, ...clones],
+      participants: [P, ...clones.map((c) => c.id)],
+      raws: {},
+      state: { ...emptyState("nuernberg"), erkundung },
+    });
+    const starts = [HOME, ...clones.map((c) => c.url)];
+    expect(crawled.filter((u) => starts.includes(u)).slice(0, 9)).toEqual([
+      ...clones.slice(0, 6).map((c) => c.url),
+      HOME,
+      ...clones.slice(6).map((c) => c.url),
+    ]);
+  });
+
+  it("scheitert G1 bei einem Anbieter, zählt auch nicht, was gegen seine Seiten verglichen wurde", async () => {
+    const neu2 = `${HOME}/neu2`;
+    const { live } = liveRepo(() => {
+      throw new Error("rot");
+    });
+    const { run } = await pflege({
+      pages: {
+        [HOME]: html(`<a href="${URL_C}">Babymassage</a> <a href="${neu2}">Babymassage Druckansicht</a>`),
+        [URL_A]: KRABBEL,
+        [URL_C]: MASSAGE,
+        [neu2]: MASSAGE_2,
+      },
+      live,
+    });
+    expect(run.states.nuernberg?.seiten.map((x) => x.ergebnis)).toEqual(["fehler", "fehler"]);
   });
 
   it("zweite Fassung einer im selben Lauf angehängten Seite ist deckungsgleich", async () => {
@@ -799,6 +969,28 @@ describe("G3 und zweite Fassung im selben Lauf (Plan 0049, E3)", () => {
     });
     expect(run.rows[0]?.kandidaten.map((k) => k.ergebnis)).toEqual(["anhaengen", "deckungsgleich"]);
     expect(run.append).toHaveLength(1);
+  });
+
+  it("dieselbe neue Seite bei zwei Anbietern, die nur eine Programmseite auf derselben Website haben: einmal", async () => {
+    const [k1, k2] = clones as [Anbieter, Anbieter];
+    const shared = "https://haus.example/kurse";
+    const neu = "https://haus.example/kurse/babyschwimmen";
+    const own = (p: Anbieter, host: string): Anbieter => ({
+      ...p,
+      url: `https://${host}.example/`,
+      programme: [{ url: `${shared}/${host}`, kind: "html", use: "termine" }],
+    });
+    const two = [own(k1, "eins"), own(k2, "zwei")];
+    const list = [...catalog, ...two];
+    const pages = {
+      "https://eins.example/": html("<p>Eins</p>"),
+      "https://zwei.example/": html("<p>Zwei</p>"),
+      [`${shared}/eins`]: html(`<p>Kurse Eins</p><a href="${neu}">Babyschwimmen Kurs</a>`),
+      [`${shared}/zwei`]: html(`<p>Kurse Zwei</p><a href="${neu}">Babyschwimmen Kurs</a>`),
+      [neu]: course("Babyschwimmen"),
+    };
+    const { run } = await pflege({ pages, catalog: list, participants: two.map((p) => p.id), raws: {} });
+    expect(run.append.map((a) => a.page.url)).toEqual([neu]);
   });
 
   it("Trockenlauf wie live: angehängte Seite bei späteren Anbietern bekannt, ihre Einheit im Vergleich (Arch-Review S2, Minor 1)", async () => {
@@ -993,13 +1185,9 @@ describe("Urteile im Pflegelauf (Plan 0098, P4)", () => {
     expect((await pflege({ pages, judges: none })).run.rows[0]?.kandidaten).toMatchObject([{ ergebnis: "fehler" }]);
     const limit = await pflege({ pages, judges: judges({ Musikgarten: "limit" }) });
     expect(limit.run.abort).toBe("limit");
-    expect(limit.run.states.nuernberg?.gepflegt).toEqual([]);
-  });
-
-  it("die Aufrufe der Richter zählen zur Bremse", async () => {
-    const { run, asked } = await pflege({ pages, brakes: { maxCalls: 1, maxTokens: 1_000_000 } });
-    expect(asked).toEqual([]);
-    expect(run.rows[0]?.kandidaten).toMatchObject([{ ergebnis: "fehler" }]);
+    expect(limit.run.states.nuernberg?.erkundung).toMatchObject([
+      { anbieter: P, offen: [{ url: expect.stringContaining(URL_C), score: 99 }] },
+    ]);
   });
 
   it("Notbremse: Live hängt der Lauf nichts an, ein Trockenlauf sagt es nur", async () => {
@@ -1014,24 +1202,5 @@ describe("Urteile im Pflegelauf (Plan 0098, P4)", () => {
     const dry = await pflege({ pages: PAGES, raws });
     expect(dry.run.append).toHaveLength(1);
     expect(dry.run.report).toContain("Notbremse");
-  });
-
-  it("höchstens 10 selbst angehängte Seiten je Anbieter, nur live", async () => {
-    const own = Array.from({ length: 10 }, (_, i) => ({
-      url: `${HOME}/auto-${i}`,
-      kind: "html" as const,
-      use: "termine" as const,
-      auto: "2026-09-01",
-    }));
-    const shown = unit([event({ verdict: { kind: "neu", on: "2026-09-01", since: "2026-09-01" } })]);
-    const units = Object.fromEntries(own.map((g) => [`seite:${g.url}`, shown]));
-    const raws = { [P]: raw({ [A]: unit([event()]), ...units }) };
-    const catalog = withProgramme(own);
-    const { live } = liveRepo(() => {}, stringify(catalog));
-    const { run, seen } = await pflege({ pages: PAGES, catalog, raws, live });
-    expect([run.append, seen]).toEqual([[], []]);
-    expect(run.rows[0]?.hinweise).toEqual([expect.stringContaining("höchstens 10 selbst angehängte Seiten")]);
-    const dry = await pflege({ pages: PAGES, catalog, raws });
-    expect(dry.run.append).toHaveLength(1);
   });
 });

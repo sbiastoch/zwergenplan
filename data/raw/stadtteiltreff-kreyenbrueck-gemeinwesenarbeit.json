@@ -8,6 +8,7 @@
      "venueId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit",
      "title": "Café mit Kinderwagen (Babys im ersten Lebensjahr)",
      "summary": "Offener Treff für Eltern mit Babys im ersten Lebensjahr im Stadtteiltreff Kreyenbrück.",
+     "category": "treffs-cafes",
      "topics": [
       "elterncafe",
       "elterntreff"
@@ -17,7 +18,6 @@
      "cost": "kostenlos",
      "url": "https://www.oldenburg.de/startseite/kultur/veranstaltungen/was-ist-los-in-oldenburg.html",
      "sourceUrl": "https://www.oldenburg.de/startseite/kultur/veranstaltungen/was-ist-los-in-oldenburg.html",
-     "category": "treffs-cafes",
      "age": {
       "minMonths": 0,
       "maxMonths": 11
@@ -35,25 +35,27 @@
      }
     }
    ],
-   "inputHash": "47fd6a417a3dd10fa2002a742c02022e8d823b812d13b3de76931dbb05ac3a2e",
+   "inputHash": "53f973182fcaed15b1b9c678a7129c9ce386ff4e09b9fde5a8da50760fe1dd00",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T10:21:04+01:00",
+   "checkedAt": "2026-12-31T11:10:58+01:00",
    "changedAt": "2026-12-29T21:25:58+01:00",
    "read": {
     "whole": "2026-12-30T07:59:40+01:00",
+    "until": "2027-12-31",
     "excerpt": "9e1a41a26bb415be",
-    "lines": "LaEXfjwB7KFTYOu7PIaBTvRvB5fyfJgBz-D6aBTvRvgBz-D6aTdLCbuhGL9_UBwmsl5JXVO5TgsQhw4O2NwrpPKSLiaBTvRvB5fyfJgBz-D6aBTvRvgBz-D6aTdLCbuhGL9_UBwmsl5JXVO55qV5qQom7eKlzOLnUTio3oI9zOLnUTu2zkE2P2C1qggo2wUcR9737DvAA7IjDbX5D7tKppMfZ6j-iTQE9kfocuajBj3DBF0caFVAPcLQ7epAqF4Y0UP2C1qggo2wUcR9737DvAA7IjDbX5D7tKppMfZ6j-iTyIIP3ccuajBj3DBF0cZLr0-aeEuadFqF4Y0UP2C1qggo2wUcR9737DvAA7IjDbX5D7tKppMfZ6j-iT7I87VKcuajBjAbg7MZlkLmtykAgHHUqF4Y0UP2C1qggo2wUcjHQ1SHRxM3OSwbvUnDZ6j-iTlNazYycuajBj2LpAaC9gfENE2IGhPQqF4Y0UlGlXqRgo2wUc966tjrfBryOTZ6j-iTSBAxHmcuajBjdT5wiIc3Y12lHlOaSJqF4Y0UQc5-06go2wUc966tjrfBryOTZ6j-iTNz41KtcuajBjdT5wiIc3Y12ltg6uc6qF4Y0UJqJGGCgo2wUc966tjrfBryOTZ6j-iT3rdAnIcuajBj3QkqM5Sl7P6aBXPeK_qF4Y0UP2C1qggo2wUcR9737DvAA7IjDbX5D7tKppMfZ6j-iT66anmjXvKt4E3DBF0crRJTKPc4hpaGqF4Y0UP2C1qggo2wUcR9737DvAA7IjDbX5D7tKppMfZ6j-iTy59bxEXvKt4E3DBF0cJoq23wf6sx_BqF4Y0UP2C1qggo2wUcjHQ1SH0ixnXxBfCAWFXvKt4Eo4i1GniYXufCeaQqBKqF4Y0U7IkYAMgo2wUcjHQ1SH0ixnXx71eTQVXvKt4EtUXRtuiYXufCY8z1tlqF4Y0UNzklQGgo2wUcjHQ1SH43GzGHh8vo6yRxM3OSZ6j-iT0mApqCB0nl6QdT5wiIiYXufCGRmlYhqF4Y0UP2C1qggo2wUcR9737DvAA7IjDbX5D7tKppMfZ6j-iT66anmj9EeW683DBF0crRJTKPc4hpaGqF4Y0UP2C1qggo2wUcR9737DvAA7IjDbX5D7tKppMfZ6j-iTy59bxE9EeW683DBF0cJoq23wf6sx_BqF4Y0UlGlXqRgo2wUc966tjrfBryOTZ6j-iTSBAxHm9EeW68dT5wiIc3Y12lHlOaSJqF4Y0UQc5-06go2wUc966tjrfBryOTZ6j-iTNz41Kt9EeW68dT5wiIc3Y12ltg6uc6qF4Y0UJqJGGCgo2wUc966tjrfBryOTZ6j-iT3rdAnI9EeW68t2SfSgSl7P6aBXPeK_qF4Y0UlGlXqRgo2wUc966tjrfBryOTZ6j-iTSBAxHmttnBkedT5wiIc3Y12lHlOaSJqF4Y0UQc5-06go2wUc966tjrfBryOTZ6j-iTNz41KtttnBkedT5wiIc3Y12ltg6uc6qF4Y0UJqJGGCgo2wUc966tjrfBryOTZ6j-iT3rdAnIttnBket2SfSgSl7P6aBXPeK_qF4Y0U35hOtIIyDE-pE-gGiD1B9bSXakDt8f3YRCW3L65vswanUrRCkczJbqlbXfDp",
+    "lines": "LaEXfjwB7KFTYOu7PIaBTvRvB5fyfJgBz-D6aBTvRvgBz-D6aTdLCbuhGL9_UBwmsl5JXVO5TgsQhw4O2NwrpPKSLiaBTvRvB5fyfJgBz-D6aBTvRvgBz-D6aTdLCbuhGL9_UBwmsl5JXVO55qV5qQom7eKlzOLnUTio3oI9zOLnUTu2zkE2P2C1qggo2wUcR9737DvAA7IjDbX5D7tKppMfZ6j-iT66anmjXvKt4E3DBF0crRJTKPc4hpaGqF4Y0UP2C1qggo2wUcR9737DvAA7IjDbX5D7tKppMfZ6j-iTy59bxEXvKt4E3DBF0cJoq23wf6sx_BqF4Y0UP2C1qggo2wUcjHQ1SH0ixnXxBfCAWFXvKt4Eo4i1GniYXufCeaQqBKqF4Y0U7IkYAMgo2wUcjHQ1SH0ixnXx71eTQVXvKt4EtUXRtuiYXufCY8z1tlqF4Y0UNzklQGgo2wUcjHQ1SH43GzGHh8vo6yRxM3OSZ6j-iT0mApqCB0nl6QdT5wiIiYXufCGRmlYhqF4Y0UP2C1qggo2wUcR9737DvAA7IjDbX5D7tKppMfZ6j-iT66anmj9EeW683DBF0crRJTKPc4hpaGqF4Y0UP2C1qggo2wUcR9737DvAA7IjDbX5D7tKppMfZ6j-iTy59bxE9EeW683DBF0cJoq23wf6sx_BqF4Y0UlGlXqRgo2wUc966tjrfBryOTZ6j-iTSBAxHm9EeW68dT5wiIc3Y12lHlOaSJqF4Y0UQc5-06go2wUc966tjrfBryOTZ6j-iTNz41Kt9EeW68dT5wiIc3Y12ltg6uc6qF4Y0UJqJGGCgo2wUc966tjrfBryOTZ6j-iT3rdAnI9EeW68t2SfSgSl7P6aBXPeK_qF4Y0UlGlXqRgo2wUc966tjrfBryOTZ6j-iTSBAxHmttnBkedT5wiIc3Y12lHlOaSJqF4Y0UQc5-06go2wUc966tjrfBryOTZ6j-iTNz41KtttnBkedT5wiIc3Y12ltg6uc6qF4Y0UJqJGGCgo2wUc966tjrfBryOTZ6j-iT3rdAnIttnBket2SfSgSl7P6aBXPeK_qF4Y0UwTOW0mRlZBr4go2wUc966tjrfBryOTZ6j-iTW_Qi9jttnBket2SfSgc3Y12lSpjiCGqF4Y0UJqJGGCRlZBr4go2wUc966tjrfBryOTZ6j-iTPuKFbHttnBketUXRtuSl7P6aBXPeK_qF4Y0UoeZzyFgo2wUcfBryOTL-4w39Z6j-iTT_Dr8uVJAW91Abg7MZch0c_m1s3WG4qF4Y0U1zD-UIgo2wUcjHQ1SHRxM3OSwbvUnDZ6j-iTIVwKFWVJAW91h0wRLXiYXufCZMG-YhqF4Y0UP2C1qggo2wUcR9737DvAA7IjDbX5D7tKppMfZ6j-iT66anmjUvIaps3DBF0crRJTKPc4hpaGqF4Y0UP2C1qggo2wUcR9737DvAA7IjDbX5D7tKppMfZ6j-iTy59bxEUvIaps3DBF0cJoq23wf6sx_BqF4Y0UoeZzyFgo2wUcfBryOTL-4w39Z6j-iTT_Dr8uUvIapsAbg7MZch0c_m1s3WG4qF4Y0U35hOtIIyDE-pE-gGiD1B9bSXakDt8f3YRCW3L65vswanUrRCkczJbqlbXfDp",
     "days": "11,23",
     "at": [
-     "161-173"
+     "77-89"
     ],
     "other": {
-     "ohne-kind": "70-81",
-     "kein-kinderangebot": "1-69,82-160,174-275"
+     "ab-3": "182-205",
+     "ohne-kind": "59,68,76,90,109",
+     "kein-kinderangebot": "1-58,60-67,69-75,91-108,110-181,206-275"
     }
    },
-   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   },
   "seite:https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/was-ist-los-in-oldenburg.html": {
    "events": [
@@ -62,6 +64,7 @@
      "venueId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit",
      "title": "Café mit Kinderwagen (Babys im ersten Lebensjahr)",
      "summary": "Offener Treff für Eltern mit Kindern im ersten Lebensjahr im Stadtteiltreff Kreyenbrück, ohne Anmeldung.",
+     "category": "treffs-cafes",
      "topics": [
       "elterncafe",
       "elterntreff"
@@ -71,7 +74,6 @@
      "cost": "kostenlos",
      "url": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/was-ist-los-in-oldenburg.html",
      "sourceUrl": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/was-ist-los-in-oldenburg.html",
-     "category": "treffs-cafes",
      "age": {
       "minMonths": 0,
       "maxMonths": 12
@@ -90,26 +92,27 @@
      }
     }
    ],
-   "inputHash": "00c7af4a0cd88ecba54fe8b98b191d07cc17bd087630dcc2002e94e0946df3c6",
+   "inputHash": "b1cbd56cce4dd824daf78e08e2d374375349565b9f085e7d00ae6b2e4fe00a83",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T10:21:04+01:00",
+   "checkedAt": "2026-12-31T11:10:58+01:00",
    "changedAt": "2026-12-29T21:25:58+01:00",
    "read": {
     "whole": "2026-12-30T07:59:40+01:00",
+    "until": "2027-12-31",
     "excerpt": "9e1a41a26bb415be",
-    "lines": "nFY_rkwB7KFTYOu7PIaBTvRvB5fyfJgBz-D6aBTvRvgBz-D6aTdLCbuhGL9_UBwmsl5JXVO5TgsQhw4O2NwrpPKSLiaBTvRvB5fyfJgBz-D6aBTvRvgBz-D6aTdLCbuhGL9_UBwmsl5JXVO5UXRpySom7eKlzOLnUTio3oI90tVGFuP2C1qggo2wUcjHQ1SHRxM3OSwbvUnDZ6j-iTlNazYycuajBj2LpAaC9gfENE2IGhPQqF4Y0UP2C1qggo2wUcjHQ1SH0ixnXxBfCAWFXvKt4Eo4i1GniYXufCeaQqBKqF4Y0U7IkYAMgo2wUcjHQ1SH0ixnXx71eTQVXvKt4EtUXRtuiYXufCY8z1tlqF4Y0UNzklQGgo2wUcjHQ1SH43GzGHh8vo6yRxM3OSZ6j-iT0mApqCB0nl6QdT5wiIiYXufCGRmlYhqF4Y0U1zD-UIgo2wUcjHQ1SHRxM3OSwbvUnDZ6j-iTIVwKFWVJAW91h0wRLXiYXufCZMG-YhqF4Y0UP2C1qggo2wUcjHQ1SH0ixnXxBfCAWFUvIapso4i1GniYXufCeaQqBKqF4Y0UP2C1qggo2wUcjHQ1SHRxM3OSwbvUnDZ6j-iTlNazYyn1VSWW2LpAaC9gfENE2IGhPQqF4Y0UuIUkG5go2wUcOTvT9Z43GzGHh8vo6yxfeX0SZ6j-iTExmsqIn1VSWWKT9IzPlaTbkxHG5v37qF4Y0UP2C1qggo2wUcjHQ1SH0ixnXxBfCAWFpCCIoGo4i1GniYXufCeaQqBKqF4Y0U7IkYAMgo2wUcjHQ1SH0ixnXx71eTQVpCCIoGtUXRtuiYXufCY8z1tlqF4Y0UNzklQGgo2wUcjHQ1SH43GzGHh8vo6yRxM3OSZ6j-iT0mApqCytwFPwdT5wiIiYXufCGRmlYhqF4Y0UJqJGGCRlZBr4go2wUc966tjrfBryOT43GzGHh8vo6yc5Z1-MZ6j-iTkm07NHcPXtNnt2SfSgSl7P6aLb0uaYqF4Y0UoE0OoJgo2wUc4FTqqVWGFIXRZ6j-iToE0OoJcPXtNnZNzCJaz06GgmkrbEqZqF4Y0UTpyFfRgo2wUcKehIv0cxpqUfyzy0cZZ6j-iTEmG5Mg2VOjDZt2SfSglVx4WCwCOamHqF4Y0U1zD-UIgo2wUcjHQ1SHRxM3OSwbvUnDZ6j-iTIVwKFWfmJzg_h0wRLXiYXufCZMG-YhqF4Y0UP2C1qggo2wUcjHQ1SH0ixnXxBfCAWF97YJT4o4i1GniYXufCeaQqBKqF4Y0UPWFIh5go2wUcckSxvGxfeX0SKehIv0mlwmMMZ6j-iTPUid6697YJT4uu23lx6tdIiK7knwgyqF4Y0UWBN5kpgo2wUcOTvT9Z43GzGH3ZJtXkh8vo6yxfeX0Sc5Z1-MZ6j-iTQSNa1P97YJT4w07MW1DSG9UgeA08P9qF4Y0UP2C1qggo2wUcjHQ1SHRxM3OSwbvUnDZ6j-iTlNazYy0WLSbD2LpAaC9gfENE2IGhPQqF4Y0U3oJxIKgo2wUcZrUyfjDbX5D7xfeX0SgqJAJxRxM3OSZ6j-iTq55UfmLhg6zXdT5wiIiYXufCRCG43VqF4Y0U35hOtIIyDE-pE-gGiD1B9bSXakDt8f3YRCW3L65vswanUrRCkczJbqlbXfDp",
+    "lines": "nFY_rkwB7KFTYOu7PIaBTvRvB5fyfJgBz-D6aBTvRvgBz-D6aTdLCbuhGL9_UBwmsl5JXVO5TgsQhw4O2NwrpPKSLiaBTvRvB5fyfJgBz-D6aBTvRvgBz-D6aTdLCbuhGL9_UBwmsl5JXVO5UXRpySom7eKlzOLnUTio3oI90tVGFuP2C1qggo2wUcjHQ1SH0ixnXxBfCAWFXvKt4Eo4i1GniYXufCeaQqBKqF4Y0U7IkYAMgo2wUcjHQ1SH0ixnXx71eTQVXvKt4EtUXRtuiYXufCY8z1tlqF4Y0UNzklQGgo2wUcjHQ1SH43GzGHh8vo6yRxM3OSZ6j-iT0mApqCB0nl6QdT5wiIiYXufCGRmlYhqF4Y0U1zD-UIgo2wUcjHQ1SHRxM3OSwbvUnDZ6j-iTIVwKFWVJAW91h0wRLXiYXufCZMG-YhqF4Y0UP2C1qggo2wUcjHQ1SH0ixnXxBfCAWFUvIapso4i1GniYXufCeaQqBKqF4Y0UP2C1qggo2wUcjHQ1SHRxM3OSwbvUnDZ6j-iTlNazYyn1VSWW2LpAaC9gfENE2IGhPQqF4Y0UuIUkG5go2wUcOTvT9Z43GzGHh8vo6yxfeX0SZ6j-iTExmsqIn1VSWWKT9IzPlaTbkxHG5v37qF4Y0UP2C1qggo2wUcjHQ1SH0ixnXxBfCAWFpCCIoGo4i1GniYXufCeaQqBKqF4Y0U7IkYAMgo2wUcjHQ1SH0ixnXx71eTQVpCCIoGtUXRtuiYXufCY8z1tlqF4Y0UNzklQGgo2wUcjHQ1SH43GzGHh8vo6yRxM3OSZ6j-iT0mApqCytwFPwdT5wiIiYXufCGRmlYhqF4Y0UJqJGGCRlZBr4go2wUc966tjrfBryOT43GzGHh8vo6yc5Z1-MZ6j-iTkm07NHcPXtNnt2SfSgSl7P6aLb0uaYqF4Y0UoE0OoJgo2wUc4FTqqVWGFIXRZ6j-iToE0OoJcPXtNnZNzCJaz06GgmkrbEqZqF4Y0UTpyFfRgo2wUcKehIv0cxpqUfyzy0cZZ6j-iTEmG5Mg2VOjDZt2SfSglVx4WCwCOamHqF4Y0U1zD-UIgo2wUcjHQ1SHRxM3OSwbvUnDZ6j-iTIVwKFWfmJzg_h0wRLXiYXufCZMG-YhqF4Y0UP2C1qggo2wUcjHQ1SH0ixnXxBfCAWF97YJT4o4i1GniYXufCeaQqBKqF4Y0UPWFIh5go2wUcckSxvGxfeX0SKehIv0mlwmMMZ6j-iTPUid6697YJT4uu23lx6tdIiK7knwgyqF4Y0UWBN5kpgo2wUcOTvT9Z43GzGH3ZJtXkh8vo6yxfeX0Sc5Z1-MZ6j-iTQSNa1P97YJT4w07MW1DSG9UgeA08P9qF4Y0UP2C1qggo2wUcjHQ1SHRxM3OSwbvUnDZ6j-iTlNazYy0WLSbD2LpAaC9gfENE2IGhPQqF4Y0U3oJxIKgo2wUcZrUyfjDbX5D7xfeX0SgqJAJxRxM3OSZ6j-iTq55UfmLhg6zXdT5wiIiYXufCRCG43VqF4Y0UP2C1qggo2wUcjHQ1SH0ixnXxBfCAWFLhg6zXo4i1GniYXufCeaQqBKqF4Y0U35hOtIIyDE-pE-gGiD1B9bSXakDt8f3YRCW3L65vswanUrRCkczJbqlbXfDp",
     "days": "11,23",
     "at": [
-     "62-74,142-154"
+     "50-62,130-142"
     ],
     "other": {
-     "ab-3": "155-169,181-192",
-     "ohne-kind": "30-41,97-121,243-254",
-     "kein-kinderangebot": "11,23,42-61,75-96,122-141,170-180,193-242,255-269,278"
+     "ab-3": "143-144,146-150,152-156,159,162,168-169,171-173,175-179,182,186,192",
+     "ohne-kind": "30-32,39,66-68,91-95,97-112,119,151,184-185,237-241,244,249-250,256-257,259",
+     "kein-kinderangebot": "11,23,33-38,40-49,63-65,69-90,96,113-118,120-129,145,157-158,160-161,163-167,170,174,180-181,183,187-191,193-236,242-243,245-248,251-255,258,260-267,276"
     }
    },
-   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   }
  }
 }

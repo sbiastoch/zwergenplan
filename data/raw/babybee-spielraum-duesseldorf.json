@@ -8,6 +8,7 @@
      "venueId": "babybee-spielraum-duesseldorf",
      "title": "Baby Bee Spielraum: freies Spiel und Café (0–5 Jahre)",
      "summary": "Offener Spielbetrieb im ruhigen Indoor-Spielraum: Kinder spielen frei und in eigenem Tempo, Eltern können begleiten und im Café ankommen. Vorab online reservieren wird empfohlen, spontaner Einlass ist nur nach Verfügbarkeit möglich.",
+     "category": "bewegung",
      "topics": [
       "spielplatz-indoor",
       "elterncafe"
@@ -18,7 +19,6 @@
      "price": "Kinder 8,50 €, Erwachsene 7,90 €, Babys unter 6 Monaten kostenlos; 10er-Karte 59 € (5,90 € pro Person)",
      "url": "https://www.babybee-spielraum.de/duesseldorf",
      "sourceUrl": "https://www.babybee-spielraum.de/duesseldorf",
-     "category": "bewegung",
      "age": {
       "minMonths": 0,
       "maxMonths": 36
@@ -47,7 +47,7 @@
    "inputHash": "612bdb6383695e4d9ccb72dec44422b215d11fd1b343c5cdb5e1939c434793a1",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:47:04+01:00",
+   "checkedAt": "2026-12-31T10:56:19+01:00",
    "changedAt": "2026-12-28T23:04:11+01:00",
    "read": {
     "whole": "2026-12-28T23:04:11+01:00",

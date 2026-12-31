@@ -6,7 +6,7 @@
    "inputHash": "f546f8709067d75301b2e26f75d634ce794607746f43a820a6293a2462d57fff",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-28T10:23:17+01:00",
    "emptySince": "2026-12-28T10:23:17+01:00",
    "read": {
@@ -28,6 +28,7 @@
      "venueId": "ev-langwasser-miniclubs-gemeindehaus-passionskirche",
      "title": "Mini-Club Passionskirche, Donnerstagvormittag (9–10:30 Uhr)",
      "summary": "Offene Gruppe für Mütter, Väter und Großeltern mit kleinen Kindern im Bühnenraum des Gemeindehauses. Der Kalender nennt weder Anmeldung noch Kosten; bitte vorab bei der Gemeinde nachfragen.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "eltern-kind-gruppe",
       "spielgruppe"
@@ -37,7 +38,6 @@
      "cost": "kostenlos",
      "url": "http://www.evangelisch-in-langwasser.de/passionskirche-gruppen.html",
      "sourceUrl": "https://www.evangelische-termine.de/ical?vid=555",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 0,
       "maxMonths": 36
@@ -256,7 +256,7 @@
    "inputHash": "2e8a6eea203121ea9ec098fb8b17e4744fd0c69126b9d124d115ac1d273fbc0e",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-28T10:23:17+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -280,6 +280,7 @@
      "venueId": "ev-langwasser-miniclubs-gemeindehaus-passionskirche",
      "title": "Mini-Club Passionskirche (Eltern-Kind-Gruppe, donnerstags)",
      "summary": "Eltern-Kind-Treff im Gemeindehaus der Passionskirche für Mütter und Väter mit Kindern bis Kindergartenalter: gemeinsam spielen, basteln und ins Gespräch kommen. Auf der Seite ist keine Anmeldung genannt; Kontakt über Katharina Neubauer.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "eltern-kind-gruppe",
       "spielgruppe"
@@ -289,7 +290,6 @@
      "cost": "kostenlos",
      "url": "http://www.evangelisch-in-langwasser.de/passionskirche-gruppen.html",
      "sourceUrl": "http://www.evangelisch-in-langwasser.de/passionskirche-gruppen.html",
-     "category": "krabbel-spielgruppen",
      "availability": {
       "status": "unbekannt",
       "note": "Keine Angabe zur Anmeldung auf der Seite; Kontakt: Katharina Neubauer"
@@ -308,7 +308,7 @@
    "inputHash": "17af403a4dac04a1965030c2eb0609b85a14631f89cb9a49a56f23a9c3ecdb85",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -331,6 +331,7 @@
      "venueId": "ev-langwasser-miniclubs",
      "title": "Miniclub Dietrich-Bonhoeffer-Kirche (Mo 15–17 Uhr)",
      "summary": "Kinder mit Müttern (teils auch Vätern) singen gemeinsam, machen Fingerspiele und tauschen sich aus. Fragen und Infos laufen über das Pfarramt.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "eltern-kind-gruppe",
       "singen",
@@ -341,7 +342,6 @@
      "cost": "kostenlos",
      "url": "http://www.evangelisch-in-langwasser.de/bonhoeffer-gruppen.html",
      "sourceUrl": "http://www.evangelisch-in-langwasser.de/bonhoeffer-gruppen.html",
-     "category": "krabbel-spielgruppen",
      "availability": {
       "status": "unbekannt",
       "note": "Kontakt auf der Website"
@@ -360,7 +360,7 @@
    "inputHash": "f3925b729b190518cf827a12ede71ea052ec7fd1f2468438bb493d56989acc22",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -382,6 +382,7 @@
      "venueId": "ev-langwasser-miniclubs-gemeindehaus-passionskirche",
      "title": "Mini-Club, donnerstags 9–10:30 Uhr (Passionskirche)",
      "summary": "Eltern-Kind-Gruppe im Bühnenraum des Gemeindehauses: gemeinsames Spiel, erste Lieder und Reime, Kontakt zu Gleichaltrigen. Anmeldung und Preis stehen nicht im Kalender, bitte vorab bei der Gemeinde erfragen.",
+     "category": "krabbel-spielgruppen",
      "topics": [
       "eltern-kind-gruppe",
       "spielgruppe"
@@ -391,7 +392,6 @@
      "cost": "kostenlos",
      "url": "https://www.evangelische-termine.de/detail-bt?ID=8009827",
      "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8009827",
-     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 0,
       "maxMonths": 36
@@ -563,7 +563,7 @@
    "inputHash": "ca1affb51b561bab2dfce4c0f3379b9ac8c113fe031742850a8a65d0678a92fd",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "sources": [
     "evtermine"

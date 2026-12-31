@@ -257,16 +257,6 @@ export function carries(e: RawEvent, offer: Offer, w: VerdictWindow): boolean {
 export const wasWithdrawn = (auto: UnitState["auto"], title: string): boolean =>
   auto?.withdrawn?.some((x) => sameCoreTitle(x.title, title)) ?? false;
 
-const RECHECK_MIN = 20;
-
-/** So viele Angebote prüft eine Nacht nach: Jedes gezeigte kommt alle 30 Tage dran, mit etwas Luft */
-export function recheckLimit(raws: Readonly<Record<string, ProviderRaw>>, today: string): number {
-  const judged = Object.values(raws)
-    .flatMap((raw) => Object.values(raw.units).flatMap((u) => (u.auto ? u.events : [])))
-    .filter((e) => isAdmitted(e) && e.verdict && e.verdict.on <= today).length;
-  return Math.max(RECHECK_MIN, Math.ceil(judged / 30) + 5);
-}
-
 /** Nahm die Nachprüfung zu viel zurück? Dann hängt die Pflege nichts an, bis die Fehler alt genug sind */
 export function isAppendPaused(raws: Readonly<Record<string, ProviderRaw>>, today: string): boolean {
   const checked = Object.values(raws)

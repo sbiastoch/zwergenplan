@@ -8,6 +8,7 @@
      "venueId": "geburtshaus-apfelbaum",
      "title": "Still- und Babygruppe 0–6 Monate (mittwochs 11:15)",
      "summary": "Offene Stillgruppe zum Austausch unter Eltern mit Babys bis 6 Monate, mit Fragen und Unterstützung. Einstieg jederzeit, einfach vorbeikommen.",
+     "category": "treffs-cafes",
      "topics": [
       "stillcafe",
       "elterntreff"
@@ -18,7 +19,6 @@
      "price": "5 € pro Person (Unkostenbeitrag)",
      "url": "https://www.geburtshaus-apfelbaum.de/eltern-kind-kurse/",
      "sourceUrl": "https://www.geburtshaus-apfelbaum.de/eltern-kind-kurse/",
-     "category": "treffs-cafes",
      "age": {
       "minMonths": 0,
       "maxMonths": 6
@@ -42,6 +42,7 @@
      "venueId": "geburtshaus-apfelbaum",
      "title": "Still- und Babygruppe 6–12 Monate (mittwochs 10:00)",
      "summary": "Offene Gruppe zum Austausch für Eltern mit Babys von 6 bis 12 Monaten. Einstieg jederzeit, einfach vorbeikommen.",
+     "category": "treffs-cafes",
      "topics": [
       "stillcafe",
       "elterntreff"
@@ -52,7 +53,6 @@
      "price": "5 € pro Person (Unkostenbeitrag)",
      "url": "https://www.geburtshaus-apfelbaum.de/eltern-kind-kurse/",
      "sourceUrl": "https://www.geburtshaus-apfelbaum.de/eltern-kind-kurse/",
-     "category": "treffs-cafes",
      "age": {
       "minMonths": 6,
       "maxMonths": 12
@@ -76,6 +76,7 @@
      "venueId": "geburtshaus-apfelbaum",
      "title": "Still- und Babygruppe über 1 Jahr (mittwochs 16:00)",
      "summary": "Offene Gruppe zum Austausch für Eltern mit Kindern über einem Jahr. Einstieg jederzeit, einfach vorbeikommen.",
+     "category": "treffs-cafes",
      "topics": [
       "stillcafe",
       "elterntreff"
@@ -86,7 +87,6 @@
      "price": "5 € pro Person (Unkostenbeitrag)",
      "url": "https://www.geburtshaus-apfelbaum.de/eltern-kind-kurse/",
      "sourceUrl": "https://www.geburtshaus-apfelbaum.de/eltern-kind-kurse/",
-     "category": "treffs-cafes",
      "age": {
       "minMonths": 13,
       "maxMonths": 36
@@ -110,6 +110,7 @@
      "venueId": "geburtshaus-apfelbaum",
      "title": "Still- und Babygruppe für Eltern mit Mehrlingen (donnerstags 10:00)",
      "summary": "Austausch für Eltern von Zwillingen und Mehrlingen zu Alltag, Ämtern und Förderungen. Themen rund ums Stillen und die Ernährung begleitet eine Stillberaterin.",
+     "category": "treffs-cafes",
      "topics": [
       "stillcafe",
       "elterntreff"
@@ -120,7 +121,6 @@
      "price": "5 € pro Person (Unkostenbeitrag)",
      "url": "https://www.geburtshaus-apfelbaum.de/eltern-kind-kurse/",
      "sourceUrl": "https://www.geburtshaus-apfelbaum.de/eltern-kind-kurse/",
-     "category": "treffs-cafes",
      "availability": {
       "status": "unbekannt",
       "note": "Erstanmeldung per Textnachricht"
@@ -139,7 +139,7 @@
    "inputHash": "08d40e9093eb0167f4469f0915608a443da3eddd9bf184f907a50aa8557de724",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T12:05:18+01:00",
+   "checkedAt": "2026-12-31T11:15:42+01:00",
    "changedAt": "2026-12-30T12:05:18+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",
@@ -165,6 +165,7 @@
      "venueId": "geburtshaus-apfelbaum",
      "title": "Rückbildungsgymnastik donnerstags 9–10 Uhr (mit Baby)",
      "summary": "Gymnastik nach der Geburt mit Übungen für Beckenboden und Bauchmuskeln sowie Tipps für den Alltag. Babys sind willkommen. Beginn frühestens 6–8 Wochen nach der Geburt.",
+     "category": "bewegung",
      "topics": [
       "rueckbildung",
       "bewegung"
@@ -175,7 +176,6 @@
      "price": "wird von Krankenkassen bezahlt",
      "url": "https://apfelbaum.hebamio.de/kursliste/10",
      "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
-     "category": "bewegung",
      "availability": {
       "status": "warteliste",
       "note": "Warteliste offen"
@@ -231,6 +231,7 @@
      "venueId": "geburtshaus-apfelbaum",
      "title": "Rückbildungsgymnastik montags 14:00–15:00 Uhr",
      "summary": "Übungen für Beckenboden und Bauchmuskulatur nach der Geburt; Babys sind willkommen. Frühestens etwa 6–8 Wochen nach der Geburt beginnen.",
+     "category": "bewegung",
      "topics": [
       "rueckbildung"
      ],
@@ -240,7 +241,6 @@
      "price": "wird von Krankenkassen bezahlt",
      "url": "https://apfelbaum.hebamio.de/kursliste/10",
      "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
-     "category": "bewegung",
      "availability": {
       "status": "warteliste",
       "note": "Warteliste offen"
@@ -296,6 +296,7 @@
      "venueId": "geburtshaus-apfelbaum",
      "title": "PEKiP Dienstags 15:00–16:15 Uhr (geboren April–Mai 2026)",
      "summary": "Bewegungs- und Spielanregungen für Babys im ersten Lebensjahr, Austausch für Eltern. Die Kinder spielen in vorbereiteter Umgebung in ihrem eigenen Tempo.",
+     "category": "babykurse",
      "topics": [
       "pekip"
      ],
@@ -305,7 +306,6 @@
      "price": "120,00 €",
      "url": "https://apfelbaum.hebamio.de/kursliste/10",
      "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
-     "category": "babykurse",
      "age": {
       "minMonths": 5,
       "maxMonths": 7
@@ -357,6 +357,7 @@
      "venueId": "geburtshaus-apfelbaum",
      "title": "PEKiP Mittwoch 10:00–11:15 Uhr (geboren Mai/Juni 2026)",
      "summary": "Bewegungs- und Spielanregungen für Babys im ersten Lebensjahr, Austausch für Eltern. Die Kinder spielen in vorbereiteter Umgebung in ihrem eigenen Tempo.",
+     "category": "babykurse",
      "topics": [
       "pekip"
      ],
@@ -366,7 +367,6 @@
      "price": "120,00 €",
      "url": "https://apfelbaum.hebamio.de/kursliste/10",
      "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
-     "category": "babykurse",
      "age": {
       "minMonths": 4,
       "maxMonths": 6
@@ -418,6 +418,7 @@
      "venueId": "geburtshaus-apfelbaum",
      "title": "PEKiP Mittwochs 12:00–13:15 Uhr (geboren April–Juni 2026)",
      "summary": "Bewegungs- und Spielanregungen für Babys im ersten Lebensjahr, Austausch für Eltern. Die Kinder spielen in vorbereiteter Umgebung in ihrem eigenen Tempo.",
+     "category": "babykurse",
      "topics": [
       "pekip"
      ],
@@ -427,7 +428,6 @@
      "price": "120,00 €",
      "url": "https://apfelbaum.hebamio.de/kursliste/10",
      "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
-     "category": "babykurse",
      "age": {
       "minMonths": 4,
       "maxMonths": 7
@@ -479,6 +479,7 @@
      "venueId": "geburtshaus-apfelbaum",
      "title": "Rückbildungsgymnastik donnerstags 10:30–11:30 Uhr",
      "summary": "Übungen für Beckenboden und Bauchmuskulatur nach der Geburt; Babys sind willkommen. Anmeldung erst nach der Geburt.",
+     "category": "bewegung",
      "topics": [
       "rueckbildung"
      ],
@@ -488,7 +489,6 @@
      "price": "wird von Krankenkassen bezahlt",
      "url": "https://apfelbaum.hebamio.de/kursliste/10",
      "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
-     "category": "bewegung",
      "availability": {
       "status": "warteliste",
       "note": "Warteliste offen"
@@ -544,6 +544,7 @@
      "venueId": "geburtshaus-apfelbaum",
      "title": "Hatha Yoga nach der Geburt mit Baby, montags 11:00–12:00 Uhr",
      "summary": "Sanftes Hatha Yoga mit Atem- und Entspannungsübungen nach der Geburt; das Baby ist dabei. Voraussetzung ist eine abgeschlossene Rückbildung.",
+     "category": "bewegung",
      "topics": [
       "yoga-mit-baby"
      ],
@@ -553,7 +554,6 @@
      "price": "130,00 €",
      "url": "https://apfelbaum.hebamio.de/kursliste/10",
      "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
-     "category": "bewegung",
      "age": {
       "minMonths": 0,
       "maxMonths": 12
@@ -605,6 +605,7 @@
      "venueId": "geburtshaus-apfelbaum",
      "title": "Rückbildungsgymnastik donnerstags 12:00–13:00 Uhr",
      "summary": "Übungen für Beckenboden und Bauchmuskulatur nach der Geburt; Babys sind willkommen. Anmeldung erst nach der Geburt.",
+     "category": "bewegung",
      "topics": [
       "rueckbildung"
      ],
@@ -614,7 +615,6 @@
      "price": "wird von Krankenkassen bezahlt",
      "url": "https://apfelbaum.hebamio.de/kursliste/10",
      "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
-     "category": "bewegung",
      "availability": {
       "status": "warteliste",
       "note": "Warteliste offen"
@@ -670,6 +670,7 @@
      "venueId": "geburtshaus-apfelbaum",
      "title": "Rückbildungsgymnastik donnerstags 13:15–14:15 Uhr",
      "summary": "Übungen für Beckenboden und Bauchmuskulatur nach der Geburt; Babys sind willkommen. Anmeldung erst nach der Geburt.",
+     "category": "bewegung",
      "topics": [
       "rueckbildung"
      ],
@@ -679,7 +680,6 @@
      "price": "wird von Krankenkassen bezahlt",
      "url": "https://apfelbaum.hebamio.de/kursliste/10",
      "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
-     "category": "bewegung",
      "availability": {
       "status": "ausgebucht",
       "note": "Ausgebucht"
@@ -735,6 +735,7 @@
      "venueId": "geburtshaus-apfelbaum",
      "title": "Rückbildungsgymnastik dienstags 09:30–10:30 Uhr",
      "summary": "Übungen für Beckenboden und Bauchmuskulatur nach der Geburt; Babys sind willkommen. Anmeldung erst nach der Geburt.",
+     "category": "bewegung",
      "topics": [
       "rueckbildung"
      ],
@@ -744,7 +745,6 @@
      "price": "wird von Krankenkassen bezahlt",
      "url": "https://apfelbaum.hebamio.de/kursliste/10",
      "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
-     "category": "bewegung",
      "availability": {
       "status": "warteliste",
       "note": "Warteliste offen"
@@ -800,6 +800,7 @@
      "venueId": "geburtshaus-apfelbaum",
      "title": "SpielRaum 10:00 Uhr (Kinder geb. Juni–Sept. 2026)",
      "summary": "Freies Spielen in altersgerecht vorbereiteter Umgebung mit Klettermöglichkeiten. Die Kinder entdecken ihre Bewegung in eigenem Tempo, Eltern beobachten und begleiten.",
+     "category": "bewegung",
      "topics": [
       "bewegung",
       "spielplatz-indoor"
@@ -810,7 +811,6 @@
      "price": "120,00 €",
      "url": "https://apfelbaum.hebamio.de/kursliste/10",
      "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
-     "category": "bewegung",
      "age": {
       "minMonths": 3,
       "maxMonths": 7
@@ -858,6 +858,7 @@
      "venueId": "geburtshaus-apfelbaum",
      "title": "SpielRaum 11:30 Uhr (Kinder geb. Feb.–Mai 2026)",
      "summary": "Freies Spielen in altersgerecht vorbereiteter Umgebung mit Klettermöglichkeiten. Die Kinder entdecken ihre Bewegung in eigenem Tempo, Eltern beobachten und begleiten.",
+     "category": "bewegung",
      "topics": [
       "bewegung",
       "spielplatz-indoor"
@@ -868,7 +869,6 @@
      "price": "120,00 €",
      "url": "https://apfelbaum.hebamio.de/kursliste/10",
      "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
-     "category": "bewegung",
      "age": {
       "minMonths": 7,
       "maxMonths": 11
@@ -916,6 +916,7 @@
      "venueId": "geburtshaus-apfelbaum",
      "title": "Babymassage donnerstags 13:00–14:00 Uhr",
      "summary": "Sanfte Massage und Körperkontakt mit dem Baby, mit Anleitung der Hebamme. Gebucht werden kann nur für ein Elternteil.",
+     "category": "babykurse",
      "topics": [
       "babymassage"
      ],
@@ -925,7 +926,6 @@
      "price": "70,00 €",
      "url": "https://apfelbaum.hebamio.de/kursliste/10",
      "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
-     "category": "babykurse",
      "age": {
       "minMonths": 2,
       "maxMonths": 6
@@ -965,6 +965,7 @@
      "venueId": "geburtshaus-apfelbaum",
      "title": "Vom Stillen zur Beikost (für Wöchnerinnen)",
      "summary": "Einführung in den Beikoststart mit Klärung gängiger Mythen, unabhängig von Firmen. Ein Termin.",
+     "category": "babykurse",
      "topics": [
       "beikost"
      ],
@@ -974,7 +975,6 @@
      "price": "45 € pro Person, für Paare 75 €",
      "url": "https://apfelbaum.hebamio.de/kursliste/10",
      "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
-     "category": "babykurse",
      "availability": {
       "status": "wenige",
       "note": "Noch wenige Plätze"
@@ -994,6 +994,7 @@
      "venueId": "geburtshaus-apfelbaum",
      "title": "Rückbildungsgymnastik montags 12:30–13:30 Uhr",
      "summary": "Übungen für Beckenboden und Bauchmuskeln nach Schwangerschaft und Geburt. Babys sind willkommen. Beginn frühestens 6–8 Wochen nach der Geburt.",
+     "category": "bewegung",
      "topics": [
       "rueckbildung"
      ],
@@ -1003,7 +1004,6 @@
      "price": "wird von Krankenkassen bezahlt",
      "url": "https://apfelbaum.hebamio.de/kursliste/10",
      "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
-     "category": "bewegung",
      "availability": {
       "status": "warteliste",
       "note": "Warteliste offen"
@@ -1059,6 +1059,7 @@
      "venueId": "geburtshaus-apfelbaum",
      "title": "Rückbildungsgymnastik dienstags 10:45–11:45 Uhr",
      "summary": "Übungen für Beckenboden und Bauchmuskeln nach Schwangerschaft und Geburt. Babys sind willkommen. Beginn frühestens 6–8 Wochen nach der Geburt.",
+     "category": "bewegung",
      "topics": [
       "rueckbildung"
      ],
@@ -1068,7 +1069,6 @@
      "price": "wird von Krankenkassen bezahlt",
      "url": "https://apfelbaum.hebamio.de/kursliste/10",
      "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
-     "category": "bewegung",
      "availability": {
       "status": "warteliste",
       "note": "Warteliste offen"
@@ -1124,6 +1124,7 @@
      "venueId": "geburtshaus-apfelbaum",
      "title": "Babytränen – warum Babys weinen",
      "summary": "Workshop, der ein Grundverständnis für das Weinen von Babys schafft; Babys sind willkommen. Ersetzt keine Einzelberatung.",
+     "category": "babykurse",
      "topics": [
       "beratung"
      ],
@@ -1133,7 +1134,6 @@
      "price": "45 € pro Person, Paare 75 €",
      "url": "https://apfelbaum.hebamio.de/kursliste/10",
      "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
-     "category": "babykurse",
      "age": {
       "minMonths": 0,
       "maxMonths": 23
@@ -1157,6 +1157,7 @@
      "venueId": "geburtshaus-apfelbaum",
      "title": "Trageberatung (Babys bis ca. 5 Lebensmonate)",
      "summary": "Praktische Beratung zu Tragetuch, Tragehilfen und Wickelkreuztrage, mit Tragepuppe und Baby. Für Schwangere, Partner:innen und Eltern.",
+     "category": "babykurse",
      "topics": [
       "beratung"
      ],
@@ -1166,7 +1167,6 @@
      "price": "30 € pro Person, für Paare 40 €",
      "url": "https://apfelbaum.hebamio.de/kursliste/10",
      "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
-     "category": "babykurse",
      "age": {
       "minMonths": 0,
       "maxMonths": 5
@@ -1190,6 +1190,7 @@
      "venueId": "geburtshaus-apfelbaum",
      "title": "Erste Hilfe bei Kindernotfällen (Säugling und Kleinkind)",
      "summary": "Notfallkurs mit praktischen Übungen, etwa Wiederbelebung und stabile Seitenlage. Babys, die noch nicht krabbeln, sind willkommen; buchbar vor und nach der Geburt.",
+     "category": "babykurse",
      "topics": [
       "erste-hilfe"
      ],
@@ -1199,7 +1200,6 @@
      "price": "65 € pro Person, für Paare 100 €",
      "url": "https://apfelbaum.hebamio.de/kursliste/10",
      "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
-     "category": "babykurse",
      "availability": {
       "status": "warteliste",
       "note": "Warteliste offen"
@@ -1219,6 +1219,7 @@
      "venueId": "geburtshaus-apfelbaum",
      "title": "Rückbildungsgymnastik montags 14:00–15:00 Uhr",
      "summary": "Übungen für Beckenboden und Bauchmuskeln nach Schwangerschaft und Geburt. Babys sind willkommen. Beginn frühestens 6–8 Wochen nach der Geburt.",
+     "category": "bewegung",
      "topics": [
       "rueckbildung"
      ],
@@ -1228,7 +1229,6 @@
      "price": "wird von Krankenkassen bezahlt",
      "url": "https://apfelbaum.hebamio.de/kursliste/10",
      "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
-     "category": "bewegung",
      "availability": {
       "status": "frei",
       "note": "Plätze vorhanden"
@@ -1284,6 +1284,7 @@
      "venueId": "geburtshaus-apfelbaum",
      "title": "Rückbildungsgymnastik donnerstags 09:00–10:00 Uhr",
      "summary": "Übungen für Beckenboden und Bauchmuskeln nach Schwangerschaft und Geburt. Babys sind willkommen. Beginn frühestens 6–8 Wochen nach der Geburt.",
+     "category": "bewegung",
      "topics": [
       "rueckbildung"
      ],
@@ -1293,7 +1294,6 @@
      "price": "wird von Krankenkassen bezahlt",
      "url": "https://apfelbaum.hebamio.de/kursliste/10",
      "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
-     "category": "bewegung",
      "availability": {
       "status": "frei",
       "note": "Plätze vorhanden"
@@ -1349,6 +1349,7 @@
      "venueId": "geburtshaus-apfelbaum",
      "title": "MAMA-Workout freitags 09:00–09:50 Uhr",
      "summary": "Sechs Termine mit Beckenboden- und Ganzkörpertraining für Mütter bis ca. 12 Monate nach der Geburt. Babys von 3 bis 12 Monaten dürfen mitkommen.",
+     "category": "bewegung",
      "topics": [
       "fitness-mit-baby"
      ],
@@ -1358,7 +1359,6 @@
      "price": "97,00 € (6-Wochen-Kurs)",
      "url": "https://apfelbaum.hebamio.de/kursliste/10",
      "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
-     "category": "bewegung",
      "age": {
       "minMonths": 3,
       "maxMonths": 12
@@ -1402,6 +1402,7 @@
      "venueId": "geburtshaus-apfelbaum",
      "title": "Hatha Yoga nach der Geburt, Montag 11:00 Uhr (mit Baby)",
      "summary": "Sanfte Yoga- und Atemübungen für Frauen nach der Geburt. Voraussetzung ist eine abgeschlossene Rückbildung; Babys bis etwa 12 Monate sind willkommen.",
+     "category": "bewegung",
      "topics": [
       "yoga-mit-baby",
       "rueckbildung"
@@ -1412,7 +1413,6 @@
      "price": "130,00 €",
      "url": "https://apfelbaum.hebamio.de/kursliste/10",
      "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
-     "category": "bewegung",
      "age": {
       "minMonths": 0,
       "maxMonths": 12
@@ -1464,6 +1464,7 @@
      "venueId": "geburtshaus-apfelbaum",
      "title": "Rückbildungsgymnastik donnerstags 10:30–11:30 Uhr (Babys willkommen)",
      "summary": "Übungen für Beckenboden und Bauchmuskulatur nach der Geburt, mit Tipps für den Alltag. Babys sind willkommen. Anmeldung erst nach der Geburt, Beginn frühestens 6–8 Wochen danach.",
+     "category": "bewegung",
      "topics": [
       "rueckbildung"
      ],
@@ -1473,7 +1474,6 @@
      "price": "wird von Krankenkassen bezahlt",
      "url": "https://apfelbaum.hebamio.de/kursliste/10",
      "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
-     "category": "bewegung",
      "availability": {
       "status": "warteliste",
       "note": "Warteliste offen"
@@ -1529,6 +1529,7 @@
      "venueId": "geburtshaus-apfelbaum",
      "title": "Schlaf, mein Kindlein! Workshop zu Babyschlaf",
      "summary": "Workshop über den Schlaf von Babys und Kleinkindern: was dazu gehört und welche Mythen nicht stimmen. Ersetzt keine Einzelberatung; Babys sind willkommen.",
+     "category": "babykurse",
      "topics": [
       "beratung"
      ],
@@ -1538,7 +1539,6 @@
      "price": "45 € pro Person bzw. 75 € für Paare",
      "url": "https://apfelbaum.hebamio.de/kursliste/10",
      "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
-     "category": "babykurse",
      "age": {
       "minMonths": 0,
       "maxMonths": 24
@@ -1562,6 +1562,7 @@
      "venueId": "geburtshaus-apfelbaum",
      "title": "Rückbildungsgymnastik donnerstags 12:00–13:00 Uhr (Babys willkommen)",
      "summary": "Übungen für Beckenboden und Bauchmuskulatur nach der Geburt, mit Tipps für den Alltag. Babys sind willkommen. Anmeldung erst nach der Geburt.",
+     "category": "bewegung",
      "topics": [
       "rueckbildung"
      ],
@@ -1571,7 +1572,6 @@
      "price": "wird von Krankenkassen bezahlt",
      "url": "https://apfelbaum.hebamio.de/kursliste/10",
      "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
-     "category": "bewegung",
      "availability": {
       "status": "frei",
       "note": "Plätze vorhanden"
@@ -1627,6 +1627,7 @@
      "venueId": "geburtshaus-apfelbaum",
      "title": "Vom Stillen zur Beikost",
      "summary": "Einführung in den Beikoststart: wie er gelingt, was feste Kost betrifft und welche Mythen nicht stimmen. Richtet sich an Wöchnerinnen.",
+     "category": "babykurse",
      "topics": [
       "beikost"
      ],
@@ -1636,7 +1637,6 @@
      "price": "45 € pro Person bzw. 75 € für Paare",
      "url": "https://apfelbaum.hebamio.de/kursliste/10",
      "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
-     "category": "babykurse",
      "availability": {
       "status": "frei",
       "note": "Plätze vorhanden"
@@ -1656,6 +1656,7 @@
      "venueId": "geburtshaus-apfelbaum",
      "title": "Rückbildungsgymnastik donnerstags 13:15–14:15 Uhr",
      "summary": "Übungen für Beckenboden und Muskulatur nach der Geburt, dazu Tipps für den Alltag. Babys sind willkommen; die Anmeldung ist erst nach der Geburt vorgesehen.",
+     "category": "bewegung",
      "topics": [
       "rueckbildung"
      ],
@@ -1665,7 +1666,6 @@
      "price": "wird von Krankenkassen bezahlt",
      "url": "https://apfelbaum.hebamio.de/kursliste/10",
      "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
-     "category": "bewegung",
      "availability": {
       "status": "frei",
       "note": "Plätze vorhanden"
@@ -1721,6 +1721,7 @@
      "venueId": "geburtshaus-apfelbaum",
      "title": "Babytränen – warum Babys weinen",
      "summary": "Workshop mit Fachwissen, der hilft, das Weinen von Babys besser zu deuten. Babys sind willkommen; er ersetzt keine Einzelberatung.",
+     "category": "babykurse",
      "topics": [
       "beratung"
      ],
@@ -1730,7 +1731,6 @@
      "price": "45 € pro Person bzw. 75 € für Paare",
      "url": "https://apfelbaum.hebamio.de/kursliste/10",
      "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
-     "category": "babykurse",
      "age": {
       "minMonths": 0,
       "maxMonths": 24
@@ -1754,6 +1754,7 @@
      "venueId": "geburtshaus-apfelbaum",
      "title": "MAMA-Workout Freitag 09:00 Uhr (3er Block)",
      "summary": "Bauch-, Beckenboden- und Ganzkörpertraining nach der Rückbildung, mit und ohne Kleingeräte. Das Baby (3–12 Monate) darf mit.",
+     "category": "bewegung",
      "topics": [
       "fitness-mit-baby",
       "rueckbildung"
@@ -1764,7 +1765,6 @@
      "price": "97 €",
      "url": "https://apfelbaum.hebamio.de/kursliste/10",
      "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
-     "category": "bewegung",
      "age": {
       "minMonths": 3,
       "maxMonths": 12
@@ -1796,6 +1796,7 @@
      "venueId": "geburtshaus-apfelbaum",
      "title": "MAMA-Workout Freitag 09:00 Uhr (6er Block)",
      "summary": "Bauch-, Beckenboden- und Ganzkörpertraining nach der Rückbildung, mit und ohne Kleingeräte. Das Baby (3–12 Monate) darf mit.",
+     "category": "bewegung",
      "topics": [
       "fitness-mit-baby",
       "rueckbildung"
@@ -1806,7 +1807,6 @@
      "price": "97 €",
      "url": "https://apfelbaum.hebamio.de/kursliste/10",
      "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
-     "category": "bewegung",
      "age": {
       "minMonths": 3,
       "maxMonths": 12
@@ -1850,6 +1850,7 @@
      "venueId": "geburtshaus-apfelbaum",
      "title": "Trageberatung",
      "summary": "Workshop zu Tragetuch und Tragehilfen, mit Üben an der Tragepuppe und mit dem Baby. Richtet sich an Eltern mit Babys bis etwa 4–5 Lebensmonate und an Schwangere.",
+     "category": "babykurse",
      "topics": [
       "beratung"
      ],
@@ -1859,7 +1860,6 @@
      "price": "30 € pro Person bzw. 40 € für Paare",
      "url": "https://apfelbaum.hebamio.de/kursliste/10",
      "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
-     "category": "babykurse",
      "age": {
       "minMonths": 0,
       "maxMonths": 5
@@ -1883,6 +1883,7 @@
      "venueId": "geburtshaus-apfelbaum",
      "title": "Rückbildungsgymnastik montags 12:30–13:30 Uhr",
      "summary": "Übungen für Beckenboden und Muskulatur nach der Geburt, dazu Tipps für den Alltag. Babys sind willkommen; die Anmeldung ist erst nach der Geburt vorgesehen.",
+     "category": "bewegung",
      "topics": [
       "rueckbildung"
      ],
@@ -1892,7 +1893,6 @@
      "price": "wird von Krankenkassen bezahlt",
      "url": "https://apfelbaum.hebamio.de/kursliste/10",
      "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
-     "category": "bewegung",
      "availability": {
       "status": "frei",
       "note": "Plätze vorhanden"
@@ -1948,6 +1948,7 @@
      "venueId": "geburtshaus-apfelbaum",
      "title": "Hatha Yoga nach der Geburt Montag 11:00 Uhr",
      "summary": "Sanfte Yogaübungen und Atemübungen, um nach der Geburt wieder zu Körper und Gleichgewicht zu finden. Voraussetzung ist eine abgeschlossene Rückbildung; das Baby ist willkommen.",
+     "category": "bewegung",
      "topics": [
       "yoga-mit-baby"
      ],
@@ -1957,7 +1958,6 @@
      "price": "130 €",
      "url": "https://apfelbaum.hebamio.de/kursliste/10",
      "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
-     "category": "bewegung",
      "age": {
       "minMonths": 0,
       "maxMonths": 12
@@ -2009,6 +2009,7 @@
      "venueId": "geburtshaus-apfelbaum",
      "title": "Rückbildungsgymnastik für Wöchnerinnen (montags 14–15 Uhr)",
      "summary": "Kräftigung von Beckenboden und Rumpf nach der Geburt, mit Übungen und Tipps für den Alltag. Babys sind willkommen. Anmeldung erst nach der Geburt, Beginn frühestens 6–8 Wochen danach.",
+     "category": "bewegung",
      "topics": [
       "rueckbildung"
      ],
@@ -2018,7 +2019,6 @@
      "price": "wird von Krankenkassen bezahlt",
      "url": "https://apfelbaum.hebamio.de/kursliste/10",
      "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
-     "category": "bewegung",
      "availability": {
       "status": "frei",
       "note": "Plätze vorhanden"
@@ -2074,6 +2074,7 @@
      "venueId": "geburtshaus-apfelbaum",
      "title": "Trageberatung für Eltern mit Babys (23.05.2027)",
      "summary": "Workshop rund ums Tragen: Wickelkreuztrage mit Tragepuppe und eigenem Baby üben und verschiedene Tragehilfen kennenlernen. Auch Schwangere und Partner:innen sind willkommen.",
+     "category": "babykurse",
      "topics": [
       "beratung"
      ],
@@ -2083,7 +2084,6 @@
      "price": "30,00 € (Partnergebühr 10,00 €)",
      "url": "https://apfelbaum.hebamio.de/kursliste/10",
      "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
-     "category": "babykurse",
      "age": {
       "minMonths": 0,
       "maxMonths": 5
@@ -2107,6 +2107,7 @@
      "venueId": "geburtshaus-apfelbaum",
      "title": "Trageberatung für Eltern mit Babys (22.08.2027)",
      "summary": "Workshop rund ums Tragen: Wickelkreuztrage mit Tragepuppe und eigenem Baby üben und verschiedene Tragehilfen kennenlernen. Auch Schwangere und Partner:innen sind willkommen.",
+     "category": "babykurse",
      "topics": [
       "beratung"
      ],
@@ -2116,7 +2117,6 @@
      "price": "30,00 € (Partnergebühr 10,00 €)",
      "url": "https://apfelbaum.hebamio.de/kursliste/10",
      "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
-     "category": "babykurse",
      "age": {
       "minMonths": 0,
       "maxMonths": 5
@@ -2140,6 +2140,7 @@
      "venueId": "geburtshaus-apfelbaum",
      "title": "Trageberatung für Eltern mit Babys (17.10.2027)",
      "summary": "Workshop rund ums Tragen: Wickelkreuztrage mit Tragepuppe und eigenem Baby üben und verschiedene Tragehilfen kennenlernen. Auch Schwangere und Partner:innen sind willkommen.",
+     "category": "babykurse",
      "topics": [
       "beratung"
      ],
@@ -2149,7 +2150,6 @@
      "price": "30,00 € (Partnergebühr 10,00 €)",
      "url": "https://apfelbaum.hebamio.de/kursliste/10",
      "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
-     "category": "babykurse",
      "age": {
       "minMonths": 0,
       "maxMonths": 5
@@ -2173,6 +2173,7 @@
      "venueId": "geburtshaus-apfelbaum",
      "title": "Trageberatung für Eltern mit Babys (05.12.2027)",
      "summary": "Workshop rund ums Tragen: Wickelkreuztrage mit Tragepuppe und eigenem Baby üben und verschiedene Tragehilfen kennenlernen. Auch Schwangere und Partner:innen sind willkommen.",
+     "category": "babykurse",
      "topics": [
       "beratung"
      ],
@@ -2182,7 +2183,6 @@
      "price": "30,00 € (Partnergebühr 10,00 €)",
      "url": "https://apfelbaum.hebamio.de/kursliste/10",
      "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
-     "category": "babykurse",
      "age": {
       "minMonths": 0,
       "maxMonths": 5
@@ -2202,63 +2202,64 @@
      }
     }
    ],
-   "inputHash": "6fe576b97d186f82bca99723a6183e3f835552b493448e8630a4be89b49d4885",
+   "inputHash": "2a4167c40139a76e5d895a600242d4834b6c5869d54b3966f4cb19b58726e159",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T12:05:18+01:00",
+   "checkedAt": "2026-12-31T11:15:42+01:00",
    "changedAt": "2026-12-30T12:05:18+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",
+    "until": "2027-12-31",
     "excerpt": "f579604580f5d49e",
-    "lines": "SAPwYUwB7KFTUsA_mCOAGjXFu7llqwnuNY_84pycGACuzJZXGmViWQA06girqw8v1bqN3u6fX4KX_FbsVr1WnuNY_8qw8v1bwhZSwHqN3u6fVGYJ4gX4KX_FMHWOAV6M2tZzYE6nQuI9B832kJX-6gLjUTu9SUOzsAZ1lXRa5H424p1RsEU_5H424psEdlnHJUCf_9ReT4wBLSoBn9ReT4wBHFyrqpR7O9sHnuNY_8qw8v1bwhZSwHqN3u6fOHcMAFX4KX_FMHWOAVvNd5LTTRnBFctpexyhCvjEv5qG_WA7LjUTu9a3rIrdZ1lXRa5H424p1RsEU_5H424psEdlnHJUCf_9TyVZ4zLSoBn9TyVZ4zHFyrqpV4cVkpCuzJZXqw8v1bZbx2oPqN3u6fQTw7VBX4KX_FMHWOAVkovV8x5eoJIzrSUKhgqJRGJ299cX83Z1lXRa5H424p1RsEU_Ru454asEdlnHamji0WYhH-E1LSoBn9YhH-E1HFyrqpC1uxP0CuzJZXqw8v1bZbx2oPqN3u6ffE3DWIX4KX_FMHWOAVXHWNJSFr53MsKqWeSeDfBtxdmYLvUYgblpH3rPDsB4gLxQ0OJmotdL2EBwDCge6S-WZ1lXRa5H424psEdlnHamji0WhXWO3nLSoBn9hXWO3nHFyrqp7Vu52HnuNY_8qw8v1bZbx2oPqN3u6fQTw7VBX4KX_FMHWOAV3COLdYhVTa1ybKp5PZkofqucF1wvYsDfugrF3W7L0av8Zb6KIDF7JWtAyeEQRG2pwkoirOjpZy0N_QOVuA28lkf4y-pYVrW54MPgEe0eQqPQABHufvZ1lXRa5H424p1RsEU_C2IgLosEdlnHamji0WReT4wBLSoBn9ReT4wBHFyrqpAPOkwNCuzJZXqw8v1bZbx2oPqN3u6f_Kj-qrX4KX_FMHWOAVlAXB4IGzCua7ca4lTYIMFWtsZ1lXRa5H424p1RsEU_5H424psEdlnHamji0WHTFrfvLSoBn9HTFrfvHFyrqpe9gbG8CuzJZXqw8v1bZbx2oPqN3u6fcZvrolX4KX_FUbGWexmkl8NUAYQWoR9g-krv_yLKSoLjUTu9SUOzsAZ1lXRa5H424p1RsEU_5H424psEdlnHamji0WHTFrfvFJtTALLSoBn9HTFrfvFJtTALHFyrqpSalyhQCuzJZXqw8v1bZbx2oPqN3u6fcZvrolX4KX_FMHWOAVQu7AhnC_suDCAYQWoRniqwASgknGrSd8iXEsLjUTu9SUOzsAZ1lXRa5H424p1RsEU_5H424psEdlnHamji0WHTFrfvFJtTALLSoBn9HTFrfvFJtTALHFyrqpmy5Es4nuNY_8qw8v1bZbx2oPqN3u6fWfsCb6X4KX_FMHWOAVz4j2IKuY6qpe_BzgFbwR1bdjhq0P3FzfhnefdHDmJuLjUTu9NnNoAHZ1lXRa5H424p1RsEU_5H424psEdlnHamji0WNo9ABULSoBn9No9ABUoymjImmU9u5lCuzJZXqw8v1bZbx2oPqN3u6f0epHTMX4KX_FMHWOAVSM3mTAupiJ2zQhaIhiKJZ17XPQhOaWAFWhcRgblpH3rAWzk3csShxpFsBRYQC-PWaae0NDutZ1lXRa5H424psEdlnHamji0W-T1EVnLSoBn9-T1EVnHFyrqpPwIMM8CuzJZXqw8v1bZbx2oPqN3u6fcZvrolX4KX_FMHWOAV6gGrsBTzjsCCAYQWoRFR0ZtH_yLKSofd6VlvLjUTu9SUOzsAZ1lXRa5H424p1RsEU_5H424psEdlnHamji0WHTFrfvLSoBn9HTFrfvHFyrqpSfJmqgCuzJZXqw8v1bZbx2oPqN3u6fOHcMAFX4KX_FMHWOAVYfJBd7dlDLTxANQMsvwfVnc167GA6yE2uoXJcZrIEQQ8azbsLjUTu90Wp2dTZ1lXRa5H424psEdlnHamji0WHTFrfvLSoBn9HTFrfvHFyrqpt7DYDNnuNY_8qw8v1bZbx2oPqN3u6frAGXKRX4KX_FMHWOAVSpBoKzBu4ZzKHV53L59OBSMFabi068Kf1BT98Czqu4Z1lXRa5H424psEdlnHamji0WrhGYtoLSoBn9Fmpx5ZHFyrqpC28wUxqw8v1bLdl8zfqN3u6f6P8a7qX4KX_FMHWOAVJ4twrbmCaPC6qpJaNauEIhnloO8XD92EBwDCge6S-W5FQw35LjUTu9gZXBHxZ1lXRa5H424psEdlnH2fT7ZpJHRZ2XFJtTALLSoBn9JHRZ2XHFyrqpAANIyECuzJZXqw8v1bPhVV6dqN3u6fWfsCb6X4KX_FnMKw6MTWRpVmNgBJDUfB6SDy5FQw35Z1lXRa5H424p1RsEU_P7o-gYsEdlnHp5gTUuFpGABfjr3r-GFpGABfP4pdn0FpGABf0Xt0r0FpGABf_-fLPgFpGABfTqMXZtFpGABfcYHRuLFpGABf_O1L5GFpGABf_YOz4UFpGABfN3wrdSFpGABfZvgrrqMsJPeUCuzJZXqw8v1bx19-KTqN3u6fWfsCb6X4KX_FnMKw6MTWRpVmNgBJDUfB6SDy5FQw35Z1lXRa5H424p1RsEU_HHVvEgsEdlnHIIDHVIGJq0stpt6zVkGJq0stw7kZ6ZGJq0stevRfFTGJq0stHiMhZLGJq0st3kQrswGJq0stNC9LuJGJq0stZos2koGJq0stuhlfvKGJq0stgmQgP7GJq0stZvgrrq2dQ5sTCuzJZXqw8v1brqL92oqN3u6fQTw7VBX4KX_FUbGWex7QgqOJETsvJFw-RKPMKld5nc1Tc7RcEJiOUC99cX83Z1lXRa5H424p1RsEU_5H424psEdlnHtpMJiqiMuyIQmg7bNhiMuyIQnPQfb4iMuyIQUEOllyiMuyIQhTJX9siMuyIQHy0dnIiMuyIQa8zeBuiMuyIQxUwlgMiMuyIQHFyrqpDqRf2TCuzJZXqw8v1beELevhqN3u6fQTw7VBX4KX_FnMKw6M7QgqOJETsvJFw-RKPMKld5nc1Tc7RcEJiOUC99cX83Z1lXRa5H424p1RsEU_5H424psEdlnHTw7gPlTxiQR9ptnZyvTxiQR919wsfyTxiQR92eza9vTxiQR9BLsaQ0TxiQR98Ad5CITxiQR9FU8fgKTxiQR9oOlHeGTxiQR9Zvgrrq2lBVFpCuzJZXqw8v1beELevhqN3u6fQTw7VBX4KX_FUbGWex7QgqOJETsvJFw-RKPMKld5nc1Tc7RcEJiOUC99cX83Z1lXRa5H424p1RsEU_5H424psEdlnHTw7gPltDJvFpptnZyvtDJvFp19wsfytDJvFp2eza9vtDJvFpBLsaQ0tDJvFp8Ad5CItDJvFpFU8fgKtDJvFpoOlHeGtDJvFpHFyrqp3QPUaRCuzJZXqw8v1ba6ZwHqqN3u6fWfsCb6X4KX_FnMKw6MTWRpVmNgBJDUfB6SDy5FQw35Z1lXRa5H424p1RsEU_P7o-gYsEdlnHP4pdn0P9uLCs0Xt0r0P9uLCs_-fLPgP9uLCsTqMXZtP9uLCscYHRuLP9uLCs_O1L5GP9uLCs_YOz4UP9uLCsN3wrdSP9uLCsIXTEFYP9uLCsiq1CMGP9uLCsZvgrrq5ySy8dnuNY_8qw8v1b1BbQ5dqN3u6fVSfYp3X4KX_FUbGWexEzKSJWZVnxP2xO5LhV87MwPcY7Adf7rrF0mhZ1lXRa5H424p1RsEU_5H424psEdlnHevRfFTI873s5HiMhZLI873s53kQrswI873s5NC9LuJI873s5uhlfvKI873s5gmQgP7I873s5mtmbHAI873s5p672NKI873s5HFyrqpB4Br5RCuzJZXqw8v1b1BbQ5dqN3u6f_jR-njX4KX_FUbGWexyqvg-0vqENTXKC1wHqZo0IQTbnvO2nJoxIahqkypDBvQaf0GY7Adf7rrF0mhZ1lXRa5H424p1RsEU_5H424psEdlnHevRfFTxLS5XbHiMhZLxLS5Xb3kQrswxLS5XbNC9LuJxLS5XbuhlfvKxLS5XbgmQgP7xLS5XbmtmbHAxLS5Xbp672NKxLS5XbHFyrqpoITa0anuNY_8qw8v1bTpzP97qN3u6fVSfYp3X4KX_FnMKw6MEzKSJWZVnxP2xO5LhV87MwPcY7Adf7rrF0mhZ1lXRa5H424p1RsEU_5H424psEdlnH2eza9vWhVMsuBLsaQ0WhVMsu8Ad5CIWhVMsuXs6peOWhVMsuFU8fgKWhVMsuoOlHeGWhVMsufcI2JdWhVMsuBl7EvXWhVMsuZvgrrqBUwo84CuzJZXqw8v1buO4mayqN3u6fWfsCb6X4KX_FnMKw6MTWRpVmNgBJDUfB6SDy5FQw35Z1lXRa5H424p1RsEU_l2hGUmsEdlnH0Xt0r0O0maV0_-fLPgO0maV0TqMXZtO0maV0cYHRuLO0maV0_O1L5GO0maV0_YOz4UO0maV0N3wrdSO0maV0IXTEFYO0maV0iq1CMGO0maV0tW2vXCO0maV0ZvgrrqfHnbdfCuzJZXqw8v1bK5k1xjqN3u6fWfsCb6X4KX_Fr4wWrtTWRpVmNgBJDUfB6SDy5FQw35Z1lXRa5H424p1RsEU_HHVvEgsEdlnHTqMXZtw1vF5wcYHRuLw1vF5w_O1L5Gw1vF5w_YOz4Uw1vF5wN3wrdSw1vF5wIXTEFYw1vF5wiq1CMGw1vF5wtW2vXCw1vF5wgwDhcZw1vF5wEOKYA8w1vF5wr4wWrtJQd-0JCuzJZXqw8v1bI9dGFzqN3u6f_jR-njX4KX_FMHWOAV7QgqOJETsvJFw-RKPMKld5nc1Tc7RcEJiOUC99cX83Z1lXRa5H424p1RsEU_5H424psEdlnHNC9LuJRyYxotsH7hD6_jqRpyHFyrqpABUHjknuNY_8qw8v1bmgtcTKqN3u6fWfsCb6X4KX_FMHWOAV3UfFVU-QpaJ_dHDmJuP3JpX23tr77ZzfhnefcwhUjALjUTu9NnNoAHZ1lXRa5H424p1RsEU_5H424psEdlnHieuvDUYhH-E1sH7hD6YhH-E1oymjImQMdP99CuzJZXqw8v1bfirfk5qN3u6fWfsCb6X4KX_FnMKw6MTWRpVmNgBJDUfB6SDy5FQw35Z1lXRa5H424p1RsEU_MNmh9msEdlnHa8zeBuk8TLeOxUwlgMk8TLeOahBWZXk8TLeONQqGfHk8TLeOdHLC_yk8TLeOSwEWJtk8TLeOlHHs2ek8TLeOahNTMjk8TLeOgXTRvbk8TLeO_OlM16k8TLeOZvgrrqM-bItHCuzJZXqw8v1bGi5LbQqN3u6fQTw7VBX4KX_FnMKw6MkovV8x5eoJIzrSUKhgqJRGJ299cX83Z1lXRa5H424p1RsEU_5H424psEdlnHa8zeBu-T1EVnxUwlgM-T1EVnahBWZX-T1EVnNQqGfH-T1EVndHLC_y-T1EVnSwEWJt-T1EVnlHHs2e-T1EVnZvgrrqxREqQnCuzJZXqw8v1bGi5LbQqN3u6fQTw7VBX4KX_FUbGWexkovV8x5eoJIzrSUKhgqJRGJ299cX83Z1lXRa5H424p1RsEU_5H424psEdlnHa8zeBu2Lbjd2xUwlgM2Lbjd2ahBWZX2Lbjd2NQqGfH2Lbjd2dHLC_y2Lbjd2SwEWJt2Lbjd2lHHs2e2Lbjd2HFyrqpl-z2AmnuNY_8qw8v1bXoN9HQqN3u6fWfsCb6X4KX_FnMKw6Mz4j2IKuY6qpe_BzgFbwR1bdjhq0P3FzfhnefdHDmJuLjUTu9NnNoAHZ1lXRa5H424p1RsEU_P7o-gYsEdlnHFU8fgKU5TvBFFJtTALoOlHeGU5TvBFFJtTALfcI2JdU5TvBFFJtTALBl7EvXU5TvBFFJtTALw-u1O7aJSGJoFJtTALKD6kRbaJSGJoFJtTALZvgrrqKOgPPfCuzJZXqw8v1bt_2QHSqN3u6f_Kj-qrX4KX_FUbGWexlAXB4IGzCua7ca4lTYIMFWtsZ1lXRa5H424p1RsEU_5H424psEdlnH_O1L5GGZa6FU_YOz4UGZa6FUN3wrdSGZa6FUIXTEFYGZa6FUiq1CMGGZa6FUHFyrqpKY44KQnuNY_8qw8v1bnNhpG5qN3u6fWfsCb6X4KX_FUbGWexz4j2IKuY6qpe_BzgFbwR1bdjhq0P3FzfhnefdHDmJuLjUTu9NnNoAHZ1lXRa5H424p1RsEU_MNmh9msEdlnH_O1L5GIU8flT_YOz4UIU8flTN3wrdSIU8flTIXTEFYIU8flTtW2vXCIU8flTgwDhcZIU8flToymjIm2cei9bCuzJZXqw8v1b683Y54qN3u6fcZvrolX4KX_FUbGWex2rgfvPGkA0DKSzoBFxtTa94MyEn3_ELjUTu9SUOzsAZ1lXRa5H424p1RsEU_5H424psEdlnHqURZFUEAPDiCHFyrqpcS4GbSCuzJZXqw8v1bZefADqqN3u6fWfsCb6X4KX_FnMKw6MTWRpVmNgBJDUfB6SDy5FQw35Z1lXRa5H424p1RsEU_HHVvEgsEdlnHgmQgP7WnAgrhmtmbHAWnAgrhp672NKWnAgrh4sj63IWnAgrhWl6u6eWnAgrhZpaDBQWnAgrhljyMlcWnAgrhmuU5z2WnAgrh4mFyb-WnAgrhZ3bdSoWnAgrhZvgrrqWXs5F6CuzJZXqw8v1bKQPTOgqN3u6fWfsCb6X4KX_FnMKw6MTWRpVmNgBJDUfB6SDy5FQw35Z1lXRa5H424p1RsEU_MNmh9msEdlnHxUwlgM0mob2fahBWZX0mob2fNQqGfH0mob2fdHLC_y0mob2fSwEWJt0mob2flHHs2e0mob2fahNTMj0mob2f5HHatb0mob2fgXTRvb0mob2f_OlM160mob2fZvgrrqO5uvIRCuzJZXqw8v1b287xiVqN3u6fcZvrolX4KX_FMHWOAVQu7AhnC_suDCAYQWoRniqwASgknGrSd8iXEsLjUTu9SUOzsAZ1lXRa5H424p1RsEU_5H424psEdlnHWCLYa3Dkr59AFJtTALHFyrqp_djnpnnuNY_8qw8v1bmrYMd_qN3u6fVGYJ4gX4KX_FUbGWex6M2tZzYE6nQuI9B832kJX-6gLjUTu9SUOzsAZ1lXRa5H424p1RsEU_5H424psEdlnH2Dn7M_TJTfGHHFyrqpQB3MFuCuzJZXqw8v1boQ4D-0qN3u6fSUOzsAX4KX_FMHWOAVYfJBd7dlDLTxANQMsvwfVnc167GA6yE2uoXJcZrIEQQ8azbsLjUTu9wf_orpZ1lXRa5H424p1RsEU_5H424psEdlnH6H5qf2AOeX_fFJtTALHFyrqpTDODmEnuNY_8qw8v1boQ4D-0qN3u6fKc47q8X4KX_FMHWOAVSpBoKzBu4ZzKHV53L59OBSMFabi068Kf1BT98Czqu4Z1lXRa5H424p1RsEU_5H424psEdlnH6H5qf2rhGYtoHFyrqpp5-hZhCuzJZXqw8v1bvom0iDqN3u6f6P8a7qX4KX_FnMKw6MeKPSs0YwyjjVtIDmu1ifU2bwCTnNyZBnDH5iD-1Jk1LjUTu9gZXBHxZ1lXRa5H424p1RsEU_5H424psEdlnH9LL6-E_jqRpyZvgrrqtrMSR8nuNY_8qw8v1bBgV4qCqN3u6fWfsCb6X4KX_Fr4wWrtz4j2IKuY6qpe_BzgFbwR1bdjhq0P3FzfhnefdHDmJuLjUTu9NnNoAHZ1lXRa5H424p1RsEU_MNmh9msEdlnHBT87R7RyYxotFJtTALN4blX6RyYxotFJtTALr4wWrtMsJPeUCuzJZXqw8v1b8JLV1YqN3u6fWfsCb6X4KX_FMHWOAVTWRpVmNgBJDUfB6SDy5FQw35Z1lXRa5H424p1RsEU_HHVvEgsEdlnHp672NKGJq0st4sj63IGJq0stWl6u6eGJq0stZpaDBQGJq0stljyMlcGJq0stmuU5z2GJq0st4mFyb-GJq0stZ3bdSoGJq0stsVYOo6GJq0stHsjyqZGJq0stoymjImAANIyECuzJZXqw8v1b1ZibcDqN3u6fWfsCb6X4KX_FMHWOAVTWRpVmNgBJDUfB6SDy5FQw35Z1lXRa5H424p1RsEU_P7o-gYsEdlnHIXTEFYFpGABfiq1CMGFpGABftW2vXCFpGABfgwDhcZFpGABfEOKYA8FpGABfS2YvXrFpGABfzAAxCPFpGABftLy0E7FpGABfpV38xIFpGABfTKZL-mFpGABfoymjImDgv5PSCuzJZXqw8v1bntVe74qN3u6fUhnN13X4KX_FUbGWexr9WBkqFxezzDVY1iR2XfBt4uPGkv8tXefizKeP_LFJS37eKmM_OVo7H0I4by6kFyNA6ExTjnZ1lXRa5H424p1RsEU_5H424psEdlnHsUEfb1PNQEmDk-6sXHPNQEmDg1n2DhPNQEmDkkIeSLPNQEmDnTWXqcPNQEmDCvG8DuPNQEmDHFyrqp5oBAEPnuNY_8qw8v1bgtm_VMqN3u6fcZvrolX4KX_FMHWOAVMdALtLCVSKoLM_ffO0RK5myueMWzMVtTa94Md8iXEsLjUTu9SUOzsAZ1lXRa5H424p1RsEU_5H424psEdlnHsUEfb1qPS-DzFJtTALHFyrqp5ySy8dnuNY_8qw8v1ba-QOP4qN3u6fVSfYp3X4KX_FUbGWexEzKSJWZVnxP2xO5LhV87MwPcY7Adf7rrF0mhZ1lXRa5H424p1RsEU_5H424psEdlnHWl6u6eI873s5ZpaDBQI873s5ljyMlcI873s5muU5z2I873s54mFyb-I873s5Z3bdSoI873s5sVYOo6I873s5HsjyqZI873s5HFyrqpB4Br5RCuzJZXqw8v1ba-QOP4qN3u6f_jR-njX4KX_FnMKw6Myqvg-0vqENTXKC1wHqZo0IQTbnvO2nJoxIahqkypDBvQaf0GY7Adf7rrF0mhZ1lXRa5H424p1RsEU_5H424psEdlnHWl6u6exLS5XbZpaDBQxLS5XbljyMlcxLS5XbmuU5z2xLS5Xb4mFyb-xLS5XbZ3bdSoxLS5XbsVYOo6xLS5XbHsjyqZxLS5XbZvgrrqSegaWKnuNY_8qw8v1bUyUBB4qN3u6fWfsCb6X4KX_FUbGWexz4j2IKuY6qpe_BzgFbwR1bdjhq0P3FzfhnefdHDmJuLjUTu9NnNoAHZ1lXRa5H424p1RsEU_MXKJ1XsEdlnHdHLC_yQWQzo8SwEWJtQWQzo8lHHs2eQWQzo8ahNTMjQWQzo85HHatbQWQzo8gXTRvbQWQzo8oymjImoITa0anuNY_8qw8v1bCGxwpcqN3u6fVSfYp3X4KX_FMHWOAVEzKSJWZVnxP2xO5LhV87MwPcY7Adf7rrF0mhZ1lXRa5H424p1RsEU_5H424psEdlnHKD6kRbWhVMsufbeZEGWhVMsubuuVguWhVMsuqRvUzVWhVMsuxlTHe-WhVMsug1qukFWhVMsupTCYbsWhVMsuBZpFAsWhVMsuHFyrqp3QPUaRCuzJZXqw8v1b8UrCpgqN3u6fWfsCb6X4KX_FnMKw6MTWRpVmNgBJDUfB6SDy5FQw35Z1lXRa5H424p1RsEU_P7o-gYsEdlnHtW2vXCP9uLCsgwDhcZP9uLCsEOKYA8P9uLCsS2YvXrP9uLCszAAxCPP9uLCstLy0E7P9uLCspV38xIP9uLCsTKZL-mP9uLCsqLLsnAP9uLCsFNIobIP9uLCsZvgrrq2cei9bCuzJZXqw8v1b2sFRBKqN3u6fcZvrolX4KX_FMHWOAV2rgfvPGkA0DKSzoBFxtTa94MyEn3_ELjUTu9SUOzsAZ1lXRa5H424p1RsEU_5H424psEdlnHg1n2DhEAPDiCHFyrqptrMSR8nuNY_8qw8v1boXszTnqN3u6fWfsCb6X4KX_Fr4wWrtz4j2IKuY6qpe_BzgFbwR1bdjhq0P3FzfhnefdHDmJuLjUTu9NnNoAHZ1lXRa5H424p1RsEU_MXKJ1XsEdlnHxhf-_7nUfq0pFJtTALEwwN12nUfq0pFJtTALr4wWrtl-z2AmnuNY_8qw8v1b07rdYZqN3u6fWfsCb6X4KX_FUbGWexz4j2IKuY6qpe_BzgFbwR1bdjhq0P3FzfhnefdHDmJuLjUTu9NnNoAHZ1lXRa5H424p1RsEU_P7o-gYsEdlnHfbeZEGU5TvBFFJtTALbuuVguU5TvBFFJtTALqRvUzVU5TvBFFJtTALxlTHe-U5TvBFFJtTALg1qukFaJSGJoFJtTALArWKFtaJSGJoFJtTALoymjImu4Q5B6CuzJZXqw8v1bUf6cX7qN3u6fcZvrolX4KX_FMHWOAV6gGrsBTzjsCCAYQWoRFR0ZtH_yLKSofd6VlvLjUTu9SUOzsAZ1lXRa5H424p1RsEU_5H424psEdlnHkkIeSLDkr59AFJtTALHFyrqp6PBblznuNY_8qw8v1bql9i1TqN3u6fWfsCb6X4KX_Fr4wWrt3UfFVU-QpaJ_dHDmJuP3JpX23tr77ZzfhnefcwhUjALjUTu9NnNoAHZ1lXRa5H424p1RsEU_C2IgLosEdlnHkkIeSLvdBg_mFJtTAL_n6DS-WtTHWFFJtTAL_n6DS-ZhrWtbFJtTALbDgVK3WtTHWFFJtTALbDgVK3ZhrWtbFJtTALr4wWrtBUwo84CuzJZXqw8v1bBhZCbwqN3u6fWfsCb6X4KX_FMHWOAVTWRpVmNgBJDUfB6SDy5FQw35Z1lXRa5H424p1RsEU_l2hGUmsEdlnHEOKYA8O0maV0YCn3P7O0maV0S2YvXrO0maV0zAAxCPO0maV0pV38xIO0maV0TKZL-mO0maV0qLLsnAO0maV0FNIobIO0maV0_ERw_3O0maV0MABgTNO0maV0oymjImKY44KQnuNY_8qw8v1b_lXPllqN3u6fWfsCb6X4KX_FUbGWexz4j2IKuY6qpe_BzgFbwR1bdjhq0P3FzfhnefdHDmJuLjUTu9NnNoAHZ1lXRa5H424p1RsEU_MNmh9msEdlnHEOKYA8IU8flTYCn3P7IU8flTS2YvXrIU8flTzAAxCPIU8flTtLy0E7IU8flTz5miQ6IU8flToymjIm5oBAEPnuNY_8qw8v1bY7lIj6qN3u6fcZvrolX4KX_FMHWOAVMdALtLCVSKoLM_ffO0RK5myueMWzMVtTa94Md8iXEsLjUTu9SUOzsAZ1lXRa5H424p1RsEU_5H424psEdlnHnTWXqcqPS-DzFJtTALHFyrqpBoF-GLnuNY_8qw8v1bKdfDFrqN3u6fWfsCb6X4KX_FUbGWexxKwnR2vgNuPI-fmybdVsxl7ptt75Hf4twrpZ1xnWssLjUTu9NnNoAHZ1lXRa5H424p1RsEU_MNmh9msEdlnHfIEMavRyYxotQIXy3xRyYxotoymjIm2cei9bCuzJZXqw8v1bg0Fnv3qN3u6fcZvrolX4KX_FMHWOAV2rgfvPGkA0DKSzoBFxtTa94MyEn3_ELjUTu9SUOzsAZ1lXRa5H424p1RsEU_5H424psEdlnHCvG8DuEAPDiCHFyrqpfHnbdfCuzJZXqw8v1b6Ddz_4qN3u6fWfsCb6X4KX_FMHWOAVTWRpVmNgBJDUfB6SDy5FQw35Z1lXRa5H424p1RsEU_HHVvEgsEdlnHS2YvXrw1vF5wzAAxCPw1vF5wpV38xIw1vF5wTKZL-mw1vF5wqLLsnAw1vF5wFNIobIw1vF5w_ERw_3w1vF5wMABgTNw1vF5w63MsM3w1vF5wKavf7xw1vF5woymjImO5uvIRCuzJZXqw8v1bkt6hwsqN3u6fcZvrolX4KX_FMHWOAVQu7AhnC_suDCAYQWoRniqwASgknGrSd8iXEsLjUTu9SUOzsAZ1lXRa5H424p1RsEU_5H424psEdlnHV0yh0IDkr59AFJtTALHFyrqpLhZecGCuzJZXqw8v1bafV4KWqN3u6fUhnN13X4KX_FUbGWexr9WBkqFxezzDVY1iR2XfBt4uPGkv8tXefizKeP_LFJS37eKmM_OVo7H0I4by6kFyNA6ExTjnZ1lXRa5H424p1RsEU_5H424psEdlnHQQ1sCAPNQEmDc2qWwwPNQEmDu-9IgSPNQEmDHFyrqpQe5ywCCuzJZXqw8v1bGHc43BqN3u6fUhnN13X4KX_FUbGWexr9WBkqFxezzDVY1iR2XfBt4uPGkv8tXefizKeP_LFJS37eKmM_OVo7H0I4by6kFyNA6ExTjnZ1lXRa5H424p1RsEU_5H424psEdlnHQQ1sCAPNQEmDc2qWwwPNQEmDu-9IgSPNQEmDBaC9o5PNQEmDKJpUtSPNQEmD7j0FcVPNQEmDHFyrqp5oBAEPnuNY_8qw8v1b2ROSyhqN3u6fcZvrolX4KX_FMHWOAVMdALtLCVSKoLM_ffO0RK5myueMWzMVtTa94Md8iXEsLjUTu9SUOzsAZ1lXRa5H424p1RsEU_5H424psEdlnHQQ1sCAqPS-DzFJtTALHFyrqptrMSR8nuNY_8qw8v1b475p7-qN3u6fWfsCb6X4KX_FnMKw6Mz4j2IKuY6qpe_BzgFbwR1bdjhq0P3FzfhnefdHDmJuLjUTu9NnNoAHZ1lXRa5H424p1RsEU_MNmh9msEdlnHQuAI9_RyYxotFJtTALwokjepRyYxotFJtTALZvgrrqQB3MFuCuzJZXqw8v1bUPHiydqN3u6fSUOzsAX4KX_FMHWOAVYfJBd7dlDLTxANQMsvwfVnc167GA6yE2uoXJcZrIEQQ8azbsLjUTu9wf_orpZ1lXRa5H424p1RsEU_5H424psEdlnHwokjepAOeX_fFJtTALHFyrqp1ZujSpCuzJZXqw8v1bLLJJHeqN3u6f_jR-njX4KX_FUbGWexr9WBkqFxezzDVY1iR2XfBt4uPGkv8tXefizKeP_LFJS37eKmM_OVo7H0I4by6kFyNA6ExTjnZ1lXRa5H424p1RsEU_5H424psEdlnHc2qWwwPNQEmDHFyrqpcS4GbSCuzJZXqw8v1buvWbPLqN3u6fWfsCb6X4KX_FMHWOAVTWRpVmNgBJDUfB6SDy5FQw35Z1lXRa5H424p1RsEU_HHVvEgsEdlnHsVYOo6WnAgrhHsjyqZWnAgrh25QGyaWnAgrhwuC4L1WnAgrhn8mf1_WnAgrhFm5Q0hWnAgrh11miH9WnAgrhcYqfY3WnAgrh1QtBnPWnAgrhIOpdHZWnAgrhoymjImSegaWKnuNY_8qw8v1bvB0pblqN3u6fWfsCb6X4KX_FMHWOAVz4j2IKuY6qpe_BzgFbwR1bdjhq0P3FzfhnefdHDmJuLjUTu9NnNoAHZ1lXRa5H424p1RsEU_MXKJ1XsEdlnH4Nn8MMQWQzo8EwH05wQWQzo8W9KCUNQWQzo8JxnWtjQWQzo88SO4zmQWQzo8ixZ_NKQWQzo8oymjIm5ySy8dnuNY_8qw8v1bFffaBcqN3u6fVSfYp3X4KX_FMHWOAVEzKSJWZVnxP2xO5LhV87MwPcY7Adf7rrF0mhZ1lXRa5H424p1RsEU_5H424psEdlnH25QGyaI873s5wuC4L1I873s5n8mf1_I873s5Fm5Q0hI873s511miH9I873s5cYqfY3I873s51QtBnPI873s5IOpdHZI873s5HFyrqpB4Br5RCuzJZXqw8v1bFffaBcqN3u6f_jR-njX4KX_FMHWOAVyqvg-0vqENTXKC1wHqZo0IQTbnvO2nJoxIahqkypDBvQaf0GY7Adf7rrF0mhZ1lXRa5H424p1RsEU_5H424psEdlnH25QGyaxLS5XbwuC4L1xLS5Xbn8mf1_xLS5XbFm5Q0hxLS5Xb11miH9xLS5XbcYqfY3xLS5Xb1QtBnPxLS5XbIOpdHZxLS5XbHFyrqptrMSR8nuNY_8qw8v1bp2JyGIqN3u6fWfsCb6X4KX_FUbGWexz4j2IKuY6qpe_BzgFbwR1bdjhq0P3FzfhnefdHDmJuLjUTu9NnNoAHZ1lXRa5H424p1RsEU_MXKJ1XsEdlnHUmKlhInUfq0pFJtTALJB7guenUfq0pFJtTALoymjImMsJPeUCuzJZXqw8v1b9stZ6FqN3u6fWfsCb6X4KX_FMHWOAVTWRpVmNgBJDUfB6SDy5FQw35Z1lXRa5H424p1RsEU_HHVvEgsEdlnHwuC4L1GJq0stn8mf1_GJq0stFm5Q0hGJq0st11miH9GJq0stcYqfY3GJq0st1QtBnPGJq0stIOpdHZGJq0stI9HQllGJq0stLGslCgGJq0stxp7wkNGJq0stoymjImoITa0anuNY_8qw8v1buzz0jfqN3u6fVSfYp3X4KX_FMHWOAVEzKSJWZVnxP2xO5LhV87MwPcY7Adf7rrF0mhZ1lXRa5H424p1RsEU_5H424psEdlnHB8obo8WhVMsuaJXB6EWhVMsuR762kkWhVMsug_GFFWWhVMsuP_aipXWhVMsu5JeKZPWhVMsuGq9IXMWhVMsuWhUziGWhVMsuHFyrqp5oBAEPnuNY_8qw8v1b44jtxwqN3u6fcZvrolX4KX_FMHWOAVMdALtLCVSKoLM_ffO0RK5myueMWzMVtTa94Md8iXEsLjUTu9SUOzsAZ1lXRa5H424p1RsEU_5H424psEdlnH7j0FcVqPS-DzFJtTALHFyrqptrMSR8nuNY_8qw8v1bgvxYZhqN3u6fWfsCb6X4KX_FMHWOAVz4j2IKuY6qpe_BzgFbwR1bdjhq0P3FzfhnefdHDmJuLjUTu9NnNoAHZ1lXRa5H424p1RsEU_MNmh9msEdlnH2bh9vGRyYxotFJtTALgbwBEaRyYxotFJtTALoymjImQB3MFuCuzJZXqw8v1bAn0WjPqN3u6fSUOzsAX4KX_FMHWOAVYfJBd7dlDLTxANQMsvwfVnc167GA6yE2uoXJcZrIEQQ8azbsLjUTu9wf_orpZ1lXRa5H424p1RsEU_5H424psEdlnHgbwBEaAOeX_fFJtTALHFyrqptrMSR8nuNY_8qw8v1bO1nmvaqN3u6fWfsCb6X4KX_FMHWOAVz4j2IKuY6qpe_BzgFbwR1bdjhq0P3FzfhnefdHDmJuLjUTu9NnNoAHZ1lXRa5H424p1RsEU_MXKJ1XsEdlnHZPLRFxnUfq0pFJtTALA5Gh6CnUfq0pFJtTALoymjImQB3MFuCuzJZXqw8v1b8o_mW9qN3u6fSUOzsAX4KX_FMHWOAVYfJBd7dlDLTxANQMsvwfVnc167GA6yE2uoXJcZrIEQQ8azbsLjUTu9wf_orpZ1lXRa5H424p1RsEU_5H424psEdlnHhFfhG2AOeX_fFJtTALHFyrqpQB3MFuCuzJZXqw8v1b-EaQeZqN3u6fSUOzsAX4KX_FMHWOAVYfJBd7dlDLTxANQMsvwfVnc167GA6yE2uoXJcZrIEQQ8azbsLjUTu9wf_orpZ1lXRa5H424p1RsEU_5H424psEdlnHKxHlqHAOeX_fFJtTALHFyrqpQB3MFuCuzJZXqw8v1b7A4zUpqN3u6fSUOzsAX4KX_FMHWOAVYfJBd7dlDLTxANQMsvwfVnc167GA6yE2uoXJcZrIEQQ8azbsLjUTu9wf_orpZ1lXRa5H424p1RsEU_5H424psEdlnHb0rSHnAOeX_fFJtTALHFyrqp",
-    "days": "951,1521,1682,2216",
+    "lines": "SAPwYUwB7KFTUsA_mCOAGjXF_1oa4BnuNY_8WeGXBtCuzJZXc0dctAA06girqw8v1bqN3u6fX4KX_FR7O9sHnuNY_8qw8v1bwhZSwHqN3u6fOHcMAFX4KX_FMHWOAVvNd5LTTRnBFctpexyhCvjEv5qG_WA7LjUTu9a3rIrdZ1lXRa5H424p1RsEU_5H424psEdlnHJUCf_9TyVZ4zLSoBn9TyVZ4zHFyrqpAANIyECuzJZXqw8v1bPhVV6dqN3u6fWfsCb6X4KX_FnMKw6MTWRpVmNgBJDUfB6SDy5FQw35Z1lXRa5H424p1RsEU_P7o-gYsEdlnHp5gTUuFpGABfjr3r-GFpGABfP4pdn0FpGABf0Xt0r0FpGABf_-fLPgFpGABfTqMXZtFpGABfcYHRuLFpGABf_O1L5GFpGABf_YOz4UFpGABfN3wrdSFpGABfZvgrrqMsJPeUCuzJZXqw8v1bx19-KTqN3u6fWfsCb6X4KX_FnMKw6MTWRpVmNgBJDUfB6SDy5FQw35Z1lXRa5H424p1RsEU_HHVvEgsEdlnHIIDHVIGJq0stpt6zVkGJq0stw7kZ6ZGJq0stevRfFTGJq0stHiMhZLGJq0st3kQrswGJq0stNC9LuJGJq0stZos2koGJq0stuhlfvKGJq0stgmQgP7GJq0stZvgrrq2dQ5sTCuzJZXqw8v1brqL92oqN3u6fQTw7VBX4KX_FUbGWex7QgqOJETsvJFw-RKPMKld5nc1Tc7RcEJiOUC99cX83Z1lXRa5H424p1RsEU_5H424psEdlnHtpMJiqiMuyIQmg7bNhiMuyIQnPQfb4iMuyIQUEOllyiMuyIQhTJX9siMuyIQHy0dnIiMuyIQa8zeBuiMuyIQxUwlgMiMuyIQHFyrqpDqRf2TCuzJZXqw8v1beELevhqN3u6fQTw7VBX4KX_FnMKw6M7QgqOJETsvJFw-RKPMKld5nc1Tc7RcEJiOUC99cX83Z1lXRa5H424p1RsEU_5H424psEdlnHTw7gPlTxiQR9ptnZyvTxiQR919wsfyTxiQR92eza9vTxiQR9BLsaQ0TxiQR98Ad5CITxiQR9FU8fgKTxiQR9oOlHeGTxiQR9Zvgrrq2lBVFpCuzJZXqw8v1beELevhqN3u6fQTw7VBX4KX_FUbGWex7QgqOJETsvJFw-RKPMKld5nc1Tc7RcEJiOUC99cX83Z1lXRa5H424p1RsEU_5H424psEdlnHTw7gPltDJvFpptnZyvtDJvFp19wsfytDJvFp2eza9vtDJvFpBLsaQ0tDJvFp8Ad5CItDJvFpFU8fgKtDJvFpoOlHeGtDJvFpHFyrqp3QPUaRCuzJZXqw8v1ba6ZwHqqN3u6fWfsCb6X4KX_FnMKw6MTWRpVmNgBJDUfB6SDy5FQw35Z1lXRa5H424p1RsEU_P7o-gYsEdlnHP4pdn0P9uLCs0Xt0r0P9uLCs_-fLPgP9uLCsTqMXZtP9uLCscYHRuLP9uLCs_O1L5GP9uLCs_YOz4UP9uLCsN3wrdSP9uLCsIXTEFYP9uLCsiq1CMGP9uLCsZvgrrq5ySy8dnuNY_8qw8v1b1BbQ5dqN3u6fVSfYp3X4KX_FUbGWexEzKSJWZVnxP2xO5LhV87MwPcY7Adf7rrF0mhZ1lXRa5H424p1RsEU_5H424psEdlnHevRfFTI873s5HiMhZLI873s53kQrswI873s5NC9LuJI873s5uhlfvKI873s5gmQgP7I873s5mtmbHAI873s5p672NKI873s5HFyrqpB4Br5RCuzJZXqw8v1b1BbQ5dqN3u6f_jR-njX4KX_FUbGWexyqvg-0vqENTXKC1wHqZo0IQTbnvO2nJoxIahqkypDBvQaf0GY7Adf7rrF0mhZ1lXRa5H424p1RsEU_5H424psEdlnHevRfFTxLS5XbHiMhZLxLS5Xb3kQrswxLS5XbNC9LuJxLS5XbuhlfvKxLS5XbgmQgP7xLS5XbmtmbHAxLS5Xbp672NKxLS5XbHFyrqpoITa0anuNY_8qw8v1bTpzP97qN3u6fVSfYp3X4KX_FnMKw6MEzKSJWZVnxP2xO5LhV87MwPcY7Adf7rrF0mhZ1lXRa5H424p1RsEU_5H424psEdlnH2eza9vWhVMsuBLsaQ0WhVMsu8Ad5CIWhVMsuXs6peOWhVMsuFU8fgKWhVMsuoOlHeGWhVMsufcI2JdWhVMsuBl7EvXWhVMsuZvgrrqBUwo84CuzJZXqw8v1buO4mayqN3u6fWfsCb6X4KX_FnMKw6MTWRpVmNgBJDUfB6SDy5FQw35Z1lXRa5H424p1RsEU_l2hGUmsEdlnH0Xt0r0O0maV0_-fLPgO0maV0TqMXZtO0maV0cYHRuLO0maV0_O1L5GO0maV0_YOz4UO0maV0N3wrdSO0maV0IXTEFYO0maV0iq1CMGO0maV0tW2vXCO0maV0ZvgrrqfHnbdfCuzJZXqw8v1bK5k1xjqN3u6fWfsCb6X4KX_Fr4wWrtTWRpVmNgBJDUfB6SDy5FQw35Z1lXRa5H424p1RsEU_HHVvEgsEdlnHTqMXZtw1vF5wcYHRuLw1vF5w_O1L5Gw1vF5w_YOz4Uw1vF5wN3wrdSw1vF5wIXTEFYw1vF5wiq1CMGw1vF5wtW2vXCw1vF5wgwDhcZw1vF5wEOKYA8w1vF5wr4wWrtJQd-0JCuzJZXqw8v1bI9dGFzqN3u6f_jR-njX4KX_FMHWOAV7QgqOJETsvJFw-RKPMKld5nc1Tc7RcEJiOUC99cX83Z1lXRa5H424p1RsEU_5H424psEdlnHNC9LuJRyYxotsH7hD6_jqRpyHFyrqpABUHjknuNY_8qw8v1bmgtcTKqN3u6fWfsCb6X4KX_FMHWOAV3UfFVU-QpaJ_dHDmJuP3JpX23tr77ZzfhnefcwhUjALjUTu9NnNoAHZ1lXRa5H424p1RsEU_5H424psEdlnHieuvDUYhH-E1sH7hD6YhH-E1oymjImQMdP99CuzJZXqw8v1bfirfk5qN3u6fWfsCb6X4KX_FnMKw6MTWRpVmNgBJDUfB6SDy5FQw35Z1lXRa5H424p1RsEU_MNmh9msEdlnHa8zeBuk8TLeOxUwlgMk8TLeOahBWZXk8TLeONQqGfHk8TLeOdHLC_yk8TLeOSwEWJtk8TLeOlHHs2ek8TLeOahNTMjk8TLeOgXTRvbk8TLeO_OlM16k8TLeOZvgrrqM-bItHCuzJZXqw8v1bGi5LbQqN3u6fQTw7VBX4KX_FnMKw6MkovV8x5eoJIzrSUKhgqJRGJ299cX83Z1lXRa5H424p1RsEU_5H424psEdlnHa8zeBu-T1EVnxUwlgM-T1EVnahBWZX-T1EVnNQqGfH-T1EVndHLC_y-T1EVnSwEWJt-T1EVnlHHs2e-T1EVnZvgrrqxREqQnCuzJZXqw8v1bGi5LbQqN3u6fQTw7VBX4KX_FUbGWexkovV8x5eoJIzrSUKhgqJRGJ299cX83Z1lXRa5H424p1RsEU_5H424psEdlnHa8zeBu2Lbjd2xUwlgM2Lbjd2ahBWZX2Lbjd2NQqGfH2Lbjd2dHLC_y2Lbjd2SwEWJt2Lbjd2lHHs2e2Lbjd2HFyrqpl-z2AmnuNY_8qw8v1bXoN9HQqN3u6fWfsCb6X4KX_FnMKw6Mz4j2IKuY6qpe_BzgFbwR1bdjhq0P3FzfhnefdHDmJuLjUTu9NnNoAHZ1lXRa5H424p1RsEU_P7o-gYsEdlnHFU8fgKU5TvBFFJtTALoOlHeGU5TvBFFJtTALfcI2JdU5TvBFFJtTALBl7EvXU5TvBFFJtTALw-u1O7aJSGJoFJtTALKD6kRbaJSGJoFJtTALZvgrrqKOgPPfCuzJZXqw8v1bt_2QHSqN3u6f_Kj-qrX4KX_FUbGWexlAXB4IGzCua7ca4lTYIMFWtsZ1lXRa5H424p1RsEU_5H424psEdlnH_O1L5GGZa6FU_YOz4UGZa6FUN3wrdSGZa6FUIXTEFYGZa6FUiq1CMGGZa6FUHFyrqpKY44KQnuNY_8qw8v1bnNhpG5qN3u6fWfsCb6X4KX_FUbGWexz4j2IKuY6qpe_BzgFbwR1bdjhq0P3FzfhnefdHDmJuLjUTu9NnNoAHZ1lXRa5H424p1RsEU_MNmh9msEdlnH_O1L5GIU8flT_YOz4UIU8flTN3wrdSIU8flTIXTEFYIU8flTtW2vXCIU8flTgwDhcZIU8flToymjIm2cei9bCuzJZXqw8v1b683Y54qN3u6fcZvrolX4KX_FUbGWex2rgfvPGkA0DKSzoBFxtTa94MyEn3_ELjUTu9SUOzsAZ1lXRa5H424p1RsEU_5H424psEdlnHqURZFUEAPDiCHFyrqpcS4GbSCuzJZXqw8v1bZefADqqN3u6fWfsCb6X4KX_FnMKw6MTWRpVmNgBJDUfB6SDy5FQw35Z1lXRa5H424p1RsEU_HHVvEgsEdlnHgmQgP7WnAgrhmtmbHAWnAgrhp672NKWnAgrh4sj63IWnAgrhWl6u6eWnAgrhZpaDBQWnAgrhljyMlcWnAgrhmuU5z2WnAgrh4mFyb-WnAgrhZ3bdSoWnAgrhZvgrrqWXs5F6CuzJZXqw8v1bKQPTOgqN3u6fWfsCb6X4KX_FnMKw6MTWRpVmNgBJDUfB6SDy5FQw35Z1lXRa5H424p1RsEU_MNmh9msEdlnHxUwlgM0mob2fahBWZX0mob2fNQqGfH0mob2fdHLC_y0mob2fSwEWJt0mob2flHHs2e0mob2fahNTMj0mob2f5HHatb0mob2fgXTRvb0mob2f_OlM160mob2fZvgrrqO5uvIRCuzJZXqw8v1b287xiVqN3u6fcZvrolX4KX_FMHWOAVQu7AhnC_suDCAYQWoRniqwASgknGrSd8iXEsLjUTu9SUOzsAZ1lXRa5H424p1RsEU_5H424psEdlnHWCLYa3Dkr59AFJtTALHFyrqp_djnpnnuNY_8qw8v1bmrYMd_qN3u6fVGYJ4gX4KX_FUbGWex6M2tZzYE6nQuI9B832kJX-6gLjUTu9SUOzsAZ1lXRa5H424p1RsEU_5H424psEdlnH2Dn7M_TJTfGHHFyrqpQB3MFuCuzJZXqw8v1boQ4D-0qN3u6fSUOzsAX4KX_FMHWOAVYfJBd7dlDLTxANQMsvwfVnc167GA6yE2uoXJcZrIEQQ8azbsLjUTu9wf_orpZ1lXRa5H424p1RsEU_5H424psEdlnH6H5qf2AOeX_fFJtTALHFyrqpTDODmEnuNY_8qw8v1boQ4D-0qN3u6fKc47q8X4KX_FMHWOAVSpBoKzBu4ZzKHV53L59OBSMFabi068Kf1BT98Czqu4Z1lXRa5H424p1RsEU_5H424psEdlnH6H5qf2rhGYtoHFyrqpp5-hZhCuzJZXqw8v1bvom0iDqN3u6f6P8a7qX4KX_FnMKw6MeKPSs0YwyjjVtIDmu1ifU2bwCTnNyZBnDH5iD-1Jk1LjUTu9gZXBHxZ1lXRa5H424p1RsEU_5H424psEdlnH9LL6-E_jqRpyZvgrrqtrMSR8nuNY_8qw8v1bBgV4qCqN3u6fWfsCb6X4KX_Fr4wWrtz4j2IKuY6qpe_BzgFbwR1bdjhq0P3FzfhnefdHDmJuLjUTu9NnNoAHZ1lXRa5H424p1RsEU_MNmh9msEdlnHBT87R7RyYxotFJtTALN4blX6RyYxotFJtTALr4wWrtMsJPeUCuzJZXqw8v1b8JLV1YqN3u6fWfsCb6X4KX_FMHWOAVTWRpVmNgBJDUfB6SDy5FQw35Z1lXRa5H424p1RsEU_HHVvEgsEdlnHp672NKGJq0st4sj63IGJq0stWl6u6eGJq0stZpaDBQGJq0stljyMlcGJq0stmuU5z2GJq0st4mFyb-GJq0stZ3bdSoGJq0stsVYOo6GJq0stHsjyqZGJq0stoymjImAANIyECuzJZXqw8v1b1ZibcDqN3u6fWfsCb6X4KX_FMHWOAVTWRpVmNgBJDUfB6SDy5FQw35Z1lXRa5H424p1RsEU_P7o-gYsEdlnHIXTEFYFpGABfiq1CMGFpGABftW2vXCFpGABfgwDhcZFpGABfEOKYA8FpGABfS2YvXrFpGABfzAAxCPFpGABftLy0E7FpGABfpV38xIFpGABfTKZL-mFpGABfoymjImDgv5PSCuzJZXqw8v1bntVe74qN3u6fUhnN13X4KX_FUbGWexr9WBkqFxezzDVY1iR2XfBt4uPGkv8tXefizKeP_LFJS37eKmM_OVo7H0I4by6kFyNA6ExTjnZ1lXRa5H424p1RsEU_5H424psEdlnHsUEfb1PNQEmDk-6sXHPNQEmDg1n2DhPNQEmDkkIeSLPNQEmDnTWXqcPNQEmDCvG8DuPNQEmDHFyrqp5oBAEPnuNY_8qw8v1bgtm_VMqN3u6fcZvrolX4KX_FMHWOAVMdALtLCVSKoLM_ffO0RK5myueMWzMVtTa94Md8iXEsLjUTu9SUOzsAZ1lXRa5H424p1RsEU_5H424psEdlnHsUEfb1qPS-DzFJtTALHFyrqp5ySy8dnuNY_8qw8v1ba-QOP4qN3u6fVSfYp3X4KX_FUbGWexEzKSJWZVnxP2xO5LhV87MwPcY7Adf7rrF0mhZ1lXRa5H424p1RsEU_5H424psEdlnHWl6u6eI873s5ZpaDBQI873s5ljyMlcI873s5muU5z2I873s54mFyb-I873s5Z3bdSoI873s5sVYOo6I873s5HsjyqZI873s5HFyrqpB4Br5RCuzJZXqw8v1ba-QOP4qN3u6f_jR-njX4KX_FnMKw6Myqvg-0vqENTXKC1wHqZo0IQTbnvO2nJoxIahqkypDBvQaf0GY7Adf7rrF0mhZ1lXRa5H424p1RsEU_5H424psEdlnHWl6u6exLS5XbZpaDBQxLS5XbljyMlcxLS5XbmuU5z2xLS5Xb4mFyb-xLS5XbZ3bdSoxLS5XbsVYOo6xLS5XbHsjyqZxLS5XbZvgrrqSegaWKnuNY_8qw8v1bUyUBB4qN3u6fWfsCb6X4KX_FUbGWexz4j2IKuY6qpe_BzgFbwR1bdjhq0P3FzfhnefdHDmJuLjUTu9NnNoAHZ1lXRa5H424p1RsEU_MXKJ1XsEdlnHdHLC_yQWQzo8SwEWJtQWQzo8lHHs2eQWQzo8ahNTMjQWQzo85HHatbQWQzo8gXTRvbQWQzo8oymjImoITa0anuNY_8qw8v1bCGxwpcqN3u6fVSfYp3X4KX_FMHWOAVEzKSJWZVnxP2xO5LhV87MwPcY7Adf7rrF0mhZ1lXRa5H424p1RsEU_5H424psEdlnHKD6kRbWhVMsufbeZEGWhVMsubuuVguWhVMsuqRvUzVWhVMsuxlTHe-WhVMsug1qukFWhVMsupTCYbsWhVMsuBZpFAsWhVMsuHFyrqp3QPUaRCuzJZXqw8v1b8UrCpgqN3u6fWfsCb6X4KX_FnMKw6MTWRpVmNgBJDUfB6SDy5FQw35Z1lXRa5H424p1RsEU_P7o-gYsEdlnHtW2vXCP9uLCsgwDhcZP9uLCsEOKYA8P9uLCsS2YvXrP9uLCszAAxCPP9uLCstLy0E7P9uLCspV38xIP9uLCsTKZL-mP9uLCsqLLsnAP9uLCsFNIobIP9uLCsZvgrrq2cei9bCuzJZXqw8v1b2sFRBKqN3u6fcZvrolX4KX_FMHWOAV2rgfvPGkA0DKSzoBFxtTa94MyEn3_ELjUTu9SUOzsAZ1lXRa5H424p1RsEU_5H424psEdlnHg1n2DhEAPDiCHFyrqptrMSR8nuNY_8qw8v1boXszTnqN3u6fWfsCb6X4KX_Fr4wWrtz4j2IKuY6qpe_BzgFbwR1bdjhq0P3FzfhnefdHDmJuLjUTu9NnNoAHZ1lXRa5H424p1RsEU_MXKJ1XsEdlnHxhf-_7nUfq0pFJtTALEwwN12nUfq0pFJtTALr4wWrtl-z2AmnuNY_8qw8v1b07rdYZqN3u6fWfsCb6X4KX_FUbGWexz4j2IKuY6qpe_BzgFbwR1bdjhq0P3FzfhnefdHDmJuLjUTu9NnNoAHZ1lXRa5H424p1RsEU_P7o-gYsEdlnHfbeZEGU5TvBFFJtTALbuuVguU5TvBFFJtTALqRvUzVU5TvBFFJtTALxlTHe-U5TvBFFJtTALg1qukFaJSGJoFJtTALArWKFtaJSGJoFJtTALoymjImu4Q5B6CuzJZXqw8v1bUf6cX7qN3u6fcZvrolX4KX_FMHWOAV6gGrsBTzjsCCAYQWoRFR0ZtH_yLKSofd6VlvLjUTu9SUOzsAZ1lXRa5H424p1RsEU_5H424psEdlnHkkIeSLDkr59AFJtTALHFyrqp6PBblznuNY_8qw8v1bql9i1TqN3u6fWfsCb6X4KX_Fr4wWrt3UfFVU-QpaJ_dHDmJuP3JpX23tr77ZzfhnefcwhUjALjUTu9NnNoAHZ1lXRa5H424p1RsEU_C2IgLosEdlnHkkIeSLvdBg_mFJtTAL_n6DS-WtTHWFFJtTAL_n6DS-ZhrWtbFJtTALbDgVK3WtTHWFFJtTALbDgVK3ZhrWtbFJtTALr4wWrtBUwo84CuzJZXqw8v1bBhZCbwqN3u6fWfsCb6X4KX_FMHWOAVTWRpVmNgBJDUfB6SDy5FQw35Z1lXRa5H424p1RsEU_l2hGUmsEdlnHEOKYA8O0maV0YCn3P7O0maV0S2YvXrO0maV0zAAxCPO0maV0pV38xIO0maV0TKZL-mO0maV0qLLsnAO0maV0FNIobIO0maV0_ERw_3O0maV0MABgTNO0maV0oymjImKY44KQnuNY_8qw8v1b_lXPllqN3u6fWfsCb6X4KX_FUbGWexz4j2IKuY6qpe_BzgFbwR1bdjhq0P3FzfhnefdHDmJuLjUTu9NnNoAHZ1lXRa5H424p1RsEU_MNmh9msEdlnHEOKYA8IU8flTYCn3P7IU8flTS2YvXrIU8flTzAAxCPIU8flTtLy0E7IU8flTz5miQ6IU8flToymjIm5oBAEPnuNY_8qw8v1bY7lIj6qN3u6fcZvrolX4KX_FMHWOAVMdALtLCVSKoLM_ffO0RK5myueMWzMVtTa94Md8iXEsLjUTu9SUOzsAZ1lXRa5H424p1RsEU_5H424psEdlnHnTWXqcqPS-DzFJtTALHFyrqpBoF-GLnuNY_8qw8v1bKdfDFrqN3u6fWfsCb6X4KX_FUbGWexxKwnR2vgNuPI-fmybdVsxl7ptt75Hf4twrpZ1xnWssLjUTu9NnNoAHZ1lXRa5H424p1RsEU_MNmh9msEdlnHfIEMavRyYxotQIXy3xRyYxotoymjIm2cei9bCuzJZXqw8v1bg0Fnv3qN3u6fcZvrolX4KX_FMHWOAV2rgfvPGkA0DKSzoBFxtTa94MyEn3_ELjUTu9SUOzsAZ1lXRa5H424p1RsEU_5H424psEdlnHCvG8DuEAPDiCHFyrqpfHnbdfCuzJZXqw8v1b6Ddz_4qN3u6fWfsCb6X4KX_FMHWOAVTWRpVmNgBJDUfB6SDy5FQw35Z1lXRa5H424p1RsEU_HHVvEgsEdlnHS2YvXrw1vF5wzAAxCPw1vF5wpV38xIw1vF5wTKZL-mw1vF5wqLLsnAw1vF5wFNIobIw1vF5w_ERw_3w1vF5wMABgTNw1vF5w63MsM3w1vF5wKavf7xw1vF5woymjImO5uvIRCuzJZXqw8v1bkt6hwsqN3u6fcZvrolX4KX_FMHWOAVQu7AhnC_suDCAYQWoRniqwASgknGrSd8iXEsLjUTu9SUOzsAZ1lXRa5H424p1RsEU_5H424psEdlnHV0yh0IDkr59AFJtTALHFyrqpLhZecGCuzJZXqw8v1bafV4KWqN3u6fUhnN13X4KX_FUbGWexr9WBkqFxezzDVY1iR2XfBt4uPGkv8tXefizKeP_LFJS37eKmM_OVo7H0I4by6kFyNA6ExTjnZ1lXRa5H424p1RsEU_5H424psEdlnHQQ1sCAPNQEmDc2qWwwPNQEmDu-9IgSPNQEmDHFyrqpQe5ywCCuzJZXqw8v1bGHc43BqN3u6fUhnN13X4KX_FUbGWexr9WBkqFxezzDVY1iR2XfBt4uPGkv8tXefizKeP_LFJS37eKmM_OVo7H0I4by6kFyNA6ExTjnZ1lXRa5H424p1RsEU_5H424psEdlnHQQ1sCAPNQEmDc2qWwwPNQEmDu-9IgSPNQEmDBaC9o5PNQEmDKJpUtSPNQEmD7j0FcVPNQEmDHFyrqp5oBAEPnuNY_8qw8v1b2ROSyhqN3u6fcZvrolX4KX_FMHWOAVMdALtLCVSKoLM_ffO0RK5myueMWzMVtTa94Md8iXEsLjUTu9SUOzsAZ1lXRa5H424p1RsEU_5H424psEdlnHQQ1sCAqPS-DzFJtTALHFyrqptrMSR8nuNY_8qw8v1b475p7-qN3u6fWfsCb6X4KX_FnMKw6Mz4j2IKuY6qpe_BzgFbwR1bdjhq0P3FzfhnefdHDmJuLjUTu9NnNoAHZ1lXRa5H424p1RsEU_MNmh9msEdlnHQuAI9_RyYxotFJtTALwokjepRyYxotFJtTALZvgrrqQB3MFuCuzJZXqw8v1bUPHiydqN3u6fSUOzsAX4KX_FMHWOAVYfJBd7dlDLTxANQMsvwfVnc167GA6yE2uoXJcZrIEQQ8azbsLjUTu9wf_orpZ1lXRa5H424p1RsEU_5H424psEdlnHwokjepAOeX_fFJtTALHFyrqp1ZujSpCuzJZXqw8v1bLLJJHeqN3u6f_jR-njX4KX_FUbGWexr9WBkqFxezzDVY1iR2XfBt4uPGkv8tXefizKeP_LFJS37eKmM_OVo7H0I4by6kFyNA6ExTjnZ1lXRa5H424p1RsEU_5H424psEdlnHc2qWwwPNQEmDHFyrqpcS4GbSCuzJZXqw8v1buvWbPLqN3u6fWfsCb6X4KX_FMHWOAVTWRpVmNgBJDUfB6SDy5FQw35Z1lXRa5H424p1RsEU_HHVvEgsEdlnHsVYOo6WnAgrhHsjyqZWnAgrh25QGyaWnAgrhwuC4L1WnAgrhn8mf1_WnAgrhFm5Q0hWnAgrh11miH9WnAgrhcYqfY3WnAgrh1QtBnPWnAgrhIOpdHZWnAgrhoymjImSegaWKnuNY_8qw8v1bvB0pblqN3u6fWfsCb6X4KX_FMHWOAVz4j2IKuY6qpe_BzgFbwR1bdjhq0P3FzfhnefdHDmJuLjUTu9NnNoAHZ1lXRa5H424p1RsEU_MXKJ1XsEdlnH4Nn8MMQWQzo8EwH05wQWQzo8W9KCUNQWQzo8JxnWtjQWQzo88SO4zmQWQzo8ixZ_NKQWQzo8oymjIm5ySy8dnuNY_8qw8v1bFffaBcqN3u6fVSfYp3X4KX_FMHWOAVEzKSJWZVnxP2xO5LhV87MwPcY7Adf7rrF0mhZ1lXRa5H424p1RsEU_5H424psEdlnH25QGyaI873s5wuC4L1I873s5n8mf1_I873s5Fm5Q0hI873s511miH9I873s5cYqfY3I873s51QtBnPI873s5IOpdHZI873s5HFyrqpB4Br5RCuzJZXqw8v1bFffaBcqN3u6f_jR-njX4KX_FMHWOAVyqvg-0vqENTXKC1wHqZo0IQTbnvO2nJoxIahqkypDBvQaf0GY7Adf7rrF0mhZ1lXRa5H424p1RsEU_5H424psEdlnH25QGyaxLS5XbwuC4L1xLS5Xbn8mf1_xLS5XbFm5Q0hxLS5Xb11miH9xLS5XbcYqfY3xLS5Xb1QtBnPxLS5XbIOpdHZxLS5XbHFyrqptrMSR8nuNY_8qw8v1bp2JyGIqN3u6fWfsCb6X4KX_FUbGWexz4j2IKuY6qpe_BzgFbwR1bdjhq0P3FzfhnefdHDmJuLjUTu9NnNoAHZ1lXRa5H424p1RsEU_MXKJ1XsEdlnHUmKlhInUfq0pFJtTALJB7guenUfq0pFJtTALoymjImMsJPeUCuzJZXqw8v1b9stZ6FqN3u6fWfsCb6X4KX_FMHWOAVTWRpVmNgBJDUfB6SDy5FQw35Z1lXRa5H424p1RsEU_HHVvEgsEdlnHwuC4L1GJq0stn8mf1_GJq0stFm5Q0hGJq0st11miH9GJq0stcYqfY3GJq0st1QtBnPGJq0stIOpdHZGJq0stI9HQllGJq0stLGslCgGJq0stxp7wkNGJq0stoymjImoITa0anuNY_8qw8v1buzz0jfqN3u6fVSfYp3X4KX_FMHWOAVEzKSJWZVnxP2xO5LhV87MwPcY7Adf7rrF0mhZ1lXRa5H424p1RsEU_5H424psEdlnHB8obo8WhVMsuaJXB6EWhVMsuR762kkWhVMsug_GFFWWhVMsuP_aipXWhVMsu5JeKZPWhVMsuGq9IXMWhVMsuWhUziGWhVMsuHFyrqp5oBAEPnuNY_8qw8v1b44jtxwqN3u6fcZvrolX4KX_FMHWOAVMdALtLCVSKoLM_ffO0RK5myueMWzMVtTa94Md8iXEsLjUTu9SUOzsAZ1lXRa5H424p1RsEU_5H424psEdlnH7j0FcVqPS-DzFJtTALHFyrqptrMSR8nuNY_8qw8v1bgvxYZhqN3u6fWfsCb6X4KX_FMHWOAVz4j2IKuY6qpe_BzgFbwR1bdjhq0P3FzfhnefdHDmJuLjUTu9NnNoAHZ1lXRa5H424p1RsEU_MNmh9msEdlnH2bh9vGRyYxotFJtTALgbwBEaRyYxotFJtTALoymjImQB3MFuCuzJZXqw8v1bAn0WjPqN3u6fSUOzsAX4KX_FMHWOAVYfJBd7dlDLTxANQMsvwfVnc167GA6yE2uoXJcZrIEQQ8azbsLjUTu9wf_orpZ1lXRa5H424p1RsEU_5H424psEdlnHgbwBEaAOeX_fFJtTALHFyrqptrMSR8nuNY_8qw8v1bO1nmvaqN3u6fWfsCb6X4KX_FMHWOAVz4j2IKuY6qpe_BzgFbwR1bdjhq0P3FzfhnefdHDmJuLjUTu9NnNoAHZ1lXRa5H424p1RsEU_MXKJ1XsEdlnHZPLRFxnUfq0pFJtTALA5Gh6CnUfq0pFJtTALoymjImQB3MFuCuzJZXqw8v1b8o_mW9qN3u6fSUOzsAX4KX_FMHWOAVYfJBd7dlDLTxANQMsvwfVnc167GA6yE2uoXJcZrIEQQ8azbsLjUTu9wf_orpZ1lXRa5H424p1RsEU_5H424psEdlnHhFfhG2AOeX_fFJtTALHFyrqpQB3MFuCuzJZXqw8v1b-EaQeZqN3u6fSUOzsAX4KX_FMHWOAVYfJBd7dlDLTxANQMsvwfVnc167GA6yE2uoXJcZrIEQQ8azbsLjUTu9wf_orpZ1lXRa5H424p1RsEU_5H424psEdlnHKxHlqHAOeX_fFJtTALHFyrqpQB3MFuCuzJZXqw8v1b7A4zUpqN3u6fSUOzsAX4KX_FMHWOAVYfJBd7dlDLTxANQMsvwfVnc167GA6yE2uoXJcZrIEQQ8azbsLjUTu9wf_orpZ1lXRa5H424p1RsEU_5H424psEdlnHb0rSHnAOeX_fFJtTALHFyrqp",
+    "days": "608,1178,1339,1873",
     "at": [
-     "382-419",
-     "427-457",
-     "458-494",
-     "495-531",
-     "532-568",
-     "569-606",
-     "643-682",
-     "719-756",
-     "757-794",
-     "847-884",
-     "885-917",
-     "918-950",
-     "992-1019",
-     "1055-1077",
-     "1078-1115",
-     "1116-1153",
-     "1154-1178",
-     "1201-1227",
-     "1251-1275",
-     "1305-1342",
-     "1343-1380",
-     "1381-1418",
-     "1481-1520",
+     "39-76",
+     "84-114",
+     "115-151",
+     "152-188",
+     "189-225",
+     "226-263",
+     "300-339",
+     "376-413",
+     "414-451",
+     "504-541",
+     "542-574",
+     "575-607",
+     "649-676",
+     "712-734",
+     "735-772",
+     "773-810",
+     "811-835",
+     "858-884",
+     "908-932",
+     "962-999",
+     "1000-1037",
+     "1038-1075",
+     "1138-1177",
+     "1249-1286",
+     "1380-1404",
+     "1443-1480",
+     "1569-1591",
      "1592-1629",
-     "1723-1747",
-     "1786-1823",
-     "1912-1934",
-     "1935-1972",
-     "1973-1997",
-     "1998-2029",
-     "2030-2067",
-     "2123-2149",
-     "2178-2215",
-     "2287-2326",
-     "2356-2393",
-     "2485-2511",
-     "2541-2567",
-     "2568-2594",
-     "2595-2621"
+     "1630-1654",
+     "1655-1686",
+     "1687-1724",
+     "1780-1806",
+     "1835-1872",
+     "1944-1983",
+     "2013-2050",
+     "2142-2168",
+     "2198-2224",
+     "2225-2251",
+     "2252-2278"
     ],
     "other": {
-     "ohne-kind": "420-426,607-642,683-718,820-846,951-991,1020-1054,1179-1200,1228-1250,1276-1304,1419-1480,1521-1591,1630-1722,1748-1785,1824-1911,2068-2122,2216-2286,2327-2355,2394-2484,2512-2540",
-     "ohne-termin": "14-381,795-819,2150-2177"
+     "ohne-kind": "77,80,264,267,269,272-277,283-298,340,343,345,347-353,359-375,477,480,482,485-486,488-489,491,499,501,608-609,611,613,615,621-622,624,628,630-631,633-634,636-637,639-640,642-643,645-648,677-678,680,682,684-691,693,697,699-711,836-837,839,843,855-856,885-886,888,890,905,933-934,936,938,940-947,949,952-953,955-961,1076-1077,1079,1084-1089,1095,1098-1100,1102-1103,1105,1107,1109-1115,1121-1136,1178-1192,1194,1196-1198,1200-1219,1221-1226,1228-1230,1232-1247,1287,1289-1291,1293,1295-1300,1302-1304,1306-1308,1310-1311,1313,1315,1317-1327,1329-1355,1357-1359,1361-1379,1405-1424,1426-1442,1481-1520,1522,1524-1531,1533-1540,1542-1568,1725-1731,1733-1749,1751-1779,1809,1811,1813-1814,1827-1831,1873-1879,1881-1914,1916-1942,1984-1990,1992-2012,2051-2057,2059-2093,2095-2111,2113-2119,2121-2141,2169-2197",
+     "ohne-termin": "6,8,11-38,78-79,81-83,265-266,268,270-271,278-282,299,341-342,344,346,354-358,452-476,478-479,481,483-484,487,490,492-498,500,502-503,610,612,614,616-620,623,625-627,629,632,635,638,641,644,679,681,683,692,694-696,698,838,840-842,844-854,857,887,889,891-904,906-907,935,937,939,948,950-951,954,1078,1080-1083,1090-1094,1096-1097,1101,1104,1106,1108,1116-1120,1137,1193,1195,1199,1220,1227,1231,1248,1288,1292,1294,1301,1305,1309,1312,1314,1316,1328,1356,1360,1425,1521,1523,1532,1541,1732,1750,1807-1808,1810,1812,1815-1826,1832-1834,1880,1915,1943,1991,2058,2094,2112,2120"
     }
    },
-   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   }
  }
 }

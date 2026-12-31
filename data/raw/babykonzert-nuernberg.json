@@ -8,6 +8,7 @@
      "venueId": "babykonzert-nuernberg-villa-leon",
      "title": "Neujahrs-Babykonzert – Klassik auf der Krabbeldecke",
      "summary": "Klassische Musik für Babys und Kleinkinder, die die Eltern miterleben. Das Neujahrskonzert gilt als besonders beliebt und ist oft schnell ausverkauft.",
+     "category": "buehne",
      "topics": [
       "konzert"
      ],
@@ -17,7 +18,6 @@
      "price": "Babys und Kinder frei; Eintrittskarten für Erwachsene",
      "url": "https://babykonzert.de/home/nuernberg/",
      "sourceUrl": "https://babykonzert.de/home/nuernberg/",
-     "category": "buehne",
      "age": {
       "minMonths": 0,
       "maxMonths": 36
@@ -39,7 +39,7 @@
    "inputHash": "f9f7525ff18706ab7029098c5126157d6c980727f8b729c779ea930cd7dff3f2",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-30T07:46:24+01:00",
    "read": {
     "whole": "2026-12-30T07:46:24+01:00",

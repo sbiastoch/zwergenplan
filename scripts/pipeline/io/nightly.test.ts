@@ -17,6 +17,7 @@ import { shortId } from "../../../src/domain/ids.ts";
 import { inNetwork } from "../../../src/domain/regions.ts";
 import type { Provider } from "../../../src/domain/schema.ts";
 import { importsOf } from "../../lib/import-graph.ts";
+import { appendProgramme } from "../lib/catalog-yaml.ts";
 import { JUDGE_BRAKES } from "../lib/cost.ts";
 import { emptyState } from "../lib/discover-state.ts";
 import type { CallRecord, ExtractOutcome, Extractor, ExtractResult } from "../lib/extract.ts";
@@ -350,6 +351,25 @@ describe("runNightly (Plan 0032, E5/E6)", () => {
     expect(Object.values(r.results).filter((s) => s === "offen").length).toBeGreaterThan(0);
     expect(readRaw(join(dirsOf.dataDir, "raw"), seen[0] ?? "")).toBeDefined();
     expect(r.build.written).toBeDefined();
+  });
+
+  it("Anbieter mit einer gerade erst angehängten Seite kommen zuletzt: Reißt die Bremse, wartet sie (Plan 0102, E5)", async () => {
+    const order = async (catalog?: (text: string) => string) => {
+      const dirsOf = tempData();
+      const file = join(dirsOf.dataDir, "providers.yaml");
+      if (catalog) writeFileSync(file, catalog(readFileSync(file, "utf8")));
+      const { extractor, seen } = fakeExtractor();
+      await runNightly(options(dirsOf, extractor));
+      return [...new Set(seen)];
+    };
+    const usual = await order();
+    const first = usual[0] ?? "";
+    const withNew = await order((text) =>
+      appendProgramme(text, first, [
+        { url: "https://example.org/neu", kind: "html", use: "termine", auto: "2026-10-05" },
+      ]),
+    );
+    expect(withNew).toEqual([...usual.slice(1), first]);
   });
 
   it("reißt der letzte Anbieter die Bremse, ist sie trotzdem erreicht", async () => {

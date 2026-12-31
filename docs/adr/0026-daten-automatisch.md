@@ -70,7 +70,7 @@ Punkt 5 (Rechte) bleibt, wie er ist, und die übrigen Artefakte des Laufs ebenso
 
 ## Nachtrag (2026-12-28, Plan 0073, ADR 0050): Folgeseiten
 
-**Zu Punkt 2 („Links werden nie verfolgt“):** Der Nachtlauf folgt jetzt auch der Blätterleiste einer Liste bis zu ihrer letzten Seite, höchstens 40 Seiten und nur innerhalb derselben Liste. Alle Seiten gehören zu einer Einheit und liegen wie jede abgerufene Seite 90 Tage im verschlüsselten Archiv. Anderen Links folgt er weiter nicht.
+**Zu Punkt 2 („Links werden nie verfolgt“):** Der Nachtlauf folgt jetzt auch der Blätterleiste einer Liste bis zu ihrer letzten Seite, nur innerhalb derselben Liste (anfangs höchstens 40 Seiten, seit ADR 0063 ohne Höchstzahl). Seit ADR 0064 gilt das auch für Seiten aus dem Browser. Alle Seiten gehören zu einer Einheit und liegen wie jede abgerufene Seite 90 Tage im verschlüsselten Archiv. Anderen Links folgt er weiter nicht.
 
 ## Nachtrag (2026-12-28, Plan 0075, ADR 0051): Eine Messung sperrt eine Stadt
 

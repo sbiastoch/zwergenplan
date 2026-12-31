@@ -50,6 +50,7 @@ const PFLEGE_ERGEBNISSE = [
   "fremder-anbieter",
   "ohne-ertrag",
   "unklar",
+  // nur noch in alten Ständen: Seit Plan 0102 kürzt niemand mehr eine Seite
   "abgeschnitten",
   "budget",
   "fehler",
@@ -69,6 +70,18 @@ const Seite = z.strictObject({
   stand: z.string().min(1),
 });
 export type Seite = z.infer<typeof Seite>;
+
+/**
+ * Website, mit der ein Pflegelauf nicht fertig wurde (Plan 0102, E3): Der nächste macht bei `offen` weiter, das Beste
+ * zuerst. `besucht` sind Prüfsummen (`pageHash`) aneinandergehängt, sonst nähme die Liste Tausende Zeilen ein.
+ */
+const Erkundung = z.strictObject({
+  anbieter: z.string().regex(KEBAB_ID_PATTERN),
+  seit: IsoDate,
+  offen: z.array(z.strictObject({ url: z.url(), score: z.number() })),
+  besucht: z.string().regex(/^([0-9a-f]{8})*$/),
+});
+export type Erkundung = z.infer<typeof Erkundung>;
 
 /**
  * Zustand des Entdeckens je Region (`data/discover/<region>.json`, E5/E13), dauerhafter Zustand der Pipeline, kein
@@ -121,6 +134,7 @@ export const DiscoverState = z.strictObject({
   aufgenommen: z.strictObject({ monat: z.string().regex(/^\d{4}-\d{2}$/), zahl: z.number().int().min(0) }).optional(),
   /** letzter Pflegelauf je Anbieter, auch ohne Kandidaten (Reihenfolge, E5) */
   gepflegt: z.array(z.strictObject({ anbieter: z.string().regex(KEBAB_ID_PATTERN), datum: IsoDate })).default([]),
+  erkundung: z.array(Erkundung).default([]),
 });
 export type DiscoverState = z.infer<typeof DiscoverState>;
 
@@ -132,6 +146,7 @@ export const emptyState = (region: RegionId): DiscoverState => ({
   klaerfaelle: [],
   seiten: [],
   gepflegt: [],
+  erkundung: [],
 });
 
 /**

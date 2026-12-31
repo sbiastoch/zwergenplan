@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { blockedUrl, MAX_REDIRECTS, nextHop } from "./redirect.ts";
 
 const base = { url: "https://a.example.net/x", method: "GET" as const, hops: 0 };
+const post = { ...base, method: "POST" as const };
 
 describe("blockedUrl", () => {
   it("erlaubt öffentliche http(s)-Adressen, sperrt IP-Literale, localhost und andere Schemata", () => {
@@ -35,7 +36,6 @@ describe("nextHop (Weiterleitung je Sprung)", () => {
   });
 
   it("Methode wie fetch: 303 und 301/302 machen aus POST ein GET, 307/308 behalten POST samt Body", () => {
-    const post = { ...base, method: "POST" as const };
     expect(nextHop({ ...post, status: 303, location: "/a" })).toMatchObject({ method: "GET", body: false });
     expect(nextHop({ ...post, status: 302, location: "/a" })).toMatchObject({ method: "GET", body: false });
     expect(nextHop({ ...post, status: 307, location: "/a" })).toMatchObject({ method: "POST", body: true });
@@ -48,6 +48,15 @@ describe("nextHop (Weiterleitung je Sprung)", () => {
       reason: "Weiterleitung abgelehnt (interne Adresse: 127.0.0.1)",
     });
     expect(nextHop({ ...base, status: 302, location: "ftp://a.example.net/" }).kind).toBe("fehler");
+  });
+
+  it("im Kreis: Fehler, sobald sich eine Anfrage wiederholt; dieselbe Adresse mit anderer Methode ist keine", () => {
+    const isRepeat = (method: string, url: string) => method === "POST" && url === base.url;
+    expect(nextHop({ ...post, status: 307, location: base.url, isRepeat })).toEqual({
+      kind: "fehler",
+      reason: `Weiterleitung im Kreis: ${base.url}`,
+    });
+    expect(nextHop({ ...post, status: 303, location: base.url, isRepeat })).toMatchObject({ method: "GET" });
   });
 
   it(`höchstens ${MAX_REDIRECTS} Sprünge`, () => {

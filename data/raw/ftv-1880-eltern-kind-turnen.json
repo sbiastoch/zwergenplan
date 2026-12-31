@@ -8,6 +8,7 @@
      "venueId": "ftv-1880-eltern-kind-turnen",
      "title": "Eltern-Kind-Turnen Montag, 2–4 Jahre (Florastraße)",
      "summary": "Gemeinsame Bewegungsstunde für Eltern und Kinder mit Aufwärmspiel, Bewegungslandschaft und Abschlussspiel. Ein Elternteil und das Kind müssen im Verein angemeldet sein. Derzeit nur Warteliste.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -17,7 +18,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.ftv-duesseldorf.de/sportangebot/eltern-kind-turnen/",
      "sourceUrl": "https://www.ftv-duesseldorf.de/sportangebot/eltern-kind-turnen/",
-     "category": "bewegung",
      "age": {
       "minMonths": 24,
       "maxMonths": 48
@@ -41,6 +41,7 @@
      "venueId": "ftv-1880-eltern-kind-turnen-jahnstrasse",
      "title": "Eltern-Kind-Turnen Dienstag, 2–5 Jahre (Jahnstraße)",
      "summary": "Gemeinsame Bewegungsstunde für Eltern und Kinder mit Aufwärmspiel, Bewegungslandschaft und Abschlussspiel. Ein Elternteil und das Kind müssen im Verein angemeldet sein. Das Schulgelände darf nur mit der Übungsleitung ab 16:15 Uhr betreten werden. Derzeit nur Warteliste.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -50,7 +51,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.ftv-duesseldorf.de/sportangebot/eltern-kind-turnen/",
      "sourceUrl": "https://www.ftv-duesseldorf.de/sportangebot/eltern-kind-turnen/",
-     "category": "bewegung",
      "age": {
       "minMonths": 24,
       "maxMonths": 60
@@ -74,6 +74,7 @@
      "venueId": "ftv-1880-eltern-kind-turnen-weberstrasse-5",
      "title": "Eltern-Kind-Turnen Dienstag, 2–5 Jahre (Weberstraße)",
      "summary": "Gemeinsame Bewegungsstunde für Eltern und Kinder mit Aufwärmspiel, Bewegungslandschaft und Abschlussspiel. Ein Elternteil und das Kind müssen im Verein angemeldet sein. Derzeit nur Warteliste.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -83,7 +84,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.ftv-duesseldorf.de/sportangebot/eltern-kind-turnen/",
      "sourceUrl": "https://www.ftv-duesseldorf.de/sportangebot/eltern-kind-turnen/",
-     "category": "bewegung",
      "age": {
       "minMonths": 24,
       "maxMonths": 60
@@ -107,6 +107,7 @@
      "venueId": "ftv-1880-eltern-kind-turnen-faerberstrasse",
      "title": "Eltern-Kind-Turnen Mittwoch, 2–5 Jahre (Färberstraße)",
      "summary": "Gemeinsame Bewegungsstunde für Eltern und Kinder mit Aufwärmspiel, Bewegungslandschaft und Abschlussspiel. Ein Elternteil und das Kind müssen im Verein angemeldet sein. Derzeit nur Warteliste.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -116,7 +117,6 @@
      "cost": "kostenpflichtig",
      "url": "https://www.ftv-duesseldorf.de/sportangebot/eltern-kind-turnen/",
      "sourceUrl": "https://www.ftv-duesseldorf.de/sportangebot/eltern-kind-turnen/",
-     "category": "bewegung",
      "age": {
       "minMonths": 24,
       "maxMonths": 60
@@ -139,7 +139,7 @@
    "inputHash": "c2902faa6d8c5476a46d4891928f8d5fad5245407d5b1f3b0c24000aa27d041f",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:47:04+01:00",
+   "checkedAt": "2026-12-31T10:56:19+01:00",
    "changedAt": "2026-12-28T23:04:11+01:00",
    "read": {
     "whole": "2026-12-29T03:29:32+01:00",

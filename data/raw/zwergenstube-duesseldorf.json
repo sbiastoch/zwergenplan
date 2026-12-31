@@ -8,6 +8,7 @@
      "venueId": "zwergenstube-duesseldorf",
      "title": "Turnzwerge 1 (Mo 16:00) – Nov 2026 bis Jan 2027",
      "summary": "Eltern-Kind-Turnkurs für Kinder ab etwa 2,5 Jahren in der Turnhalle am Lohbachweg. Der Kurs läuft bis Mitte Januar; Anmeldung über die Buchungsliste.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -18,7 +19,6 @@
      "price": "ab 33,00 €",
      "url": "https://zwergenstube-duesseldorf.com/alle-kurse/",
      "sourceUrl": "https://zwergenstube-duesseldorf.com/alle-kurse/",
-     "category": "bewegung",
      "age": {
       "minMonths": 30,
       "maxMonths": 36
@@ -43,6 +43,7 @@
      "venueId": "zwergenstube-duesseldorf",
      "title": "Turnzwerge 2 (Mo 17:00) – Nov 2026 bis Jan 2027",
      "summary": "Eltern-Kind-Turnkurs für Kinder ab etwa 2,5 Jahren in der Turnhalle am Lohbachweg. Der Kurs läuft bis Mitte Januar; Anmeldung über die Buchungsliste.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -53,7 +54,6 @@
      "price": "ab 33,00 €",
      "url": "https://zwergenstube-duesseldorf.com/alle-kurse/",
      "sourceUrl": "https://zwergenstube-duesseldorf.com/alle-kurse/",
-     "category": "bewegung",
      "age": {
       "minMonths": 30,
       "maxMonths": 36
@@ -78,6 +78,7 @@
      "venueId": "zwergenstube-duesseldorf",
      "title": "Turnzwerge 3 (Di 16:00) – Nov 2026 bis Jan 2027",
      "summary": "Eltern-Kind-Turnkurs für Kinder von etwa 2 bis 3,5 Jahren in der Turnhalle am Lohbachweg. Der Kurs läuft bis Mitte Januar; Anmeldung über die Buchungsliste.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -88,7 +89,6 @@
      "price": "ab 33,00 €",
      "url": "https://zwergenstube-duesseldorf.com/alle-kurse/",
      "sourceUrl": "https://zwergenstube-duesseldorf.com/alle-kurse/",
-     "category": "bewegung",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -113,6 +113,7 @@
      "venueId": "zwergenstube-duesseldorf",
      "title": "Turnzwerge 3 Schnupperstunde (Di 16:00, Einzelstunde)",
      "summary": "Einzelne Probestunde im Eltern-Kind-Turnen für Kinder von etwa 2 bis 3,5 Jahren in der Turnhalle am Lohbachweg. Einzelne Termine sind buchbar.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -123,7 +124,6 @@
      "price": "ab 17,00 € (Einzelstunde)",
      "url": "https://zwergenstube-duesseldorf.com/alle-kurse/",
      "sourceUrl": "https://zwergenstube-duesseldorf.com/alle-kurse/",
-     "category": "bewegung",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -148,6 +148,7 @@
      "venueId": "zwergenstube-duesseldorf",
      "title": "Turnzwerge 1 (Mo 16:00) – Jan bis Apr 2027",
      "summary": "Eltern-Kind-Turnkurs für Kinder ab etwa 2,5 Jahren in der Turnhalle am Lohbachweg. Anmeldung über die Buchungsliste.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -158,14 +159,13 @@
      "price": "ab 148,50 €",
      "url": "https://zwergenstube-duesseldorf.com/alle-kurse/",
      "sourceUrl": "https://zwergenstube-duesseldorf.com/alle-kurse/",
-     "category": "bewegung",
      "age": {
       "minMonths": 30,
       "maxMonths": 36
      },
      "availability": {
       "status": "frei",
-      "note": "7 Plätze frei"
+      "note": "6 Plätze frei"
      },
      "schedule": {
       "kind": "weekly",
@@ -183,6 +183,7 @@
      "venueId": "zwergenstube-duesseldorf",
      "title": "Turnzwerge 2 (Mo 17:00) – Jan bis Apr 2027",
      "summary": "Eltern-Kind-Turnkurs für Kinder ab etwa 2,5 Jahren in der Turnhalle am Lohbachweg. Anmeldung über die Buchungsliste.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -193,7 +194,6 @@
      "price": "ab 148,50 €",
      "url": "https://zwergenstube-duesseldorf.com/alle-kurse/",
      "sourceUrl": "https://zwergenstube-duesseldorf.com/alle-kurse/",
-     "category": "bewegung",
      "age": {
       "minMonths": 30,
       "maxMonths": 36
@@ -218,6 +218,7 @@
      "venueId": "zwergenstube-duesseldorf",
      "title": "Turnzwerge 3 (Di 16:00) – Jan bis Apr 2027",
      "summary": "Eltern-Kind-Turnkurs für Kinder von etwa 2 bis 3,5 Jahren in der Turnhalle am Lohbachweg. Anmeldung über die Buchungsliste.",
+     "category": "bewegung",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -228,7 +229,6 @@
      "price": "ab 165,00 €",
      "url": "https://zwergenstube-duesseldorf.com/alle-kurse/",
      "sourceUrl": "https://zwergenstube-duesseldorf.com/alle-kurse/",
-     "category": "bewegung",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -249,15 +249,16 @@
      }
     }
    ],
-   "inputHash": "6cffe3764e506c5d677cf6bfc750ab07d5ebd61e05e92b6472697e83ec153384",
+   "inputHash": "79959e3c204dea527318eeb71c3e280ad1e7cd056ac6b7d4b9f7c8bd42f0848d",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:47:04+01:00",
-   "changedAt": "2026-12-29T11:50:16+01:00",
+   "checkedAt": "2026-12-31T10:56:19+01:00",
+   "changedAt": "2026-12-31T09:55:34+01:00",
    "read": {
     "whole": "2026-12-29T11:50:16+01:00",
+    "until": "2027-12-31",
     "excerpt": "30ccdd1af4852e77",
-    "lines": "DcLFXrwB7KFTv-4WlSS2irOEBEcspWi2ygraLIX6z69WgEJf911siP80HrcDnviow3FLnS208J6l3CvaBQWFKI1Pwtx_itgVnVBnOQjoiQw3N8jNvPRZid5J8J6l3CvaBQWFKI1Pwte43unYnVBnOQjoiQw3N8jNvPRZid5J_2wHNTvaBQWF20feu_Ic1cegl1qS9QnVBnOQjoiQw3UFjXeYRZid5J_2wHNTvaBQWF20feu_Ef6FEil1qS9QnVBnOQjoiQw3UFjXeYRZid5JlW_Mt6vaBQWF9xTAhFx_itgViEWnbznVBnOQBU0nmJUFjXeYRZid5JlW_Mt6vaBQWF9xTAhFe43unY0zze-BnVBnOQBU0nmJUFjXeYRZid5JdRhG0MvaBQWFSg6thmIc1cegqCpkFynVBnOQ6PTIM_UFjXeYRZid5JdRhG0MvaBQWFSg6thmEf6FEiaj0DbRnVBnOQ6PTIM_UFjXeYRZid5J2znfaHiKmg_HaYo46y43-hT7YV5-QykqWpVQXHoVrPHeyQzqVSCfYbmQLbO21i2ij0tDbEQsKXoZLdhv9Wt2c_TNKf_2wHNTvaBQWF20feu_lOqeBAbd3beGnVBnOQzSlzjRUFjXeYRZid5J_2wHNTvaBQWF20feu_NrQWCqhZcbFfnVBnOQzSlzjRUFjXeYRZid5JrswWNE",
+    "lines": "DcLFXrwB7KFTv-4WlSS2irOEBEcspWi2ygraLIX6z69WgEJf911siP80HrcDnviow3FLnS208J6l3CvaBQWFKI1Pwtx_itgVnVBnOQjoiQw3N8jNvPRZid5J8J6l3CvaBQWFKI1Pwte43unYnVBnOQjoiQw3N8jNvPRZid5J_2wHNTvaBQWF20feu_Ic1cegl1qS9QnVBnOQjoiQw3UFjXeYRZid5J_2wHNTvaBQWF20feu_Ef6FEil1qS9QnVBnOQjoiQw3UFjXeYRZid5JlW_Mt6vaBQWF9xTAhFx_itgVQURJAcnVBnOQBU0nmJUFjXeYRZid5JlW_Mt6vaBQWF9xTAhFe43unY0zze-BnVBnOQBU0nmJUFjXeYRZid5JdRhG0MvaBQWFSg6thmIc1cegqCpkFynVBnOQ6PTIM_UFjXeYRZid5JdRhG0MvaBQWFSg6thmEf6FEiaj0DbRnVBnOQ6PTIM_UFjXeYRZid5J2znfaHiKmg_HaYo46y43-hT7YV5-QykqWpVQXHoVrPHeyQzqVSCfYbmQLbO21i2ij0tDbEQsKXoZLdhv9Wt2c_TNKf_2wHNTvaBQWF20feu_lOqeBAbd3beGnVBnOQzSlzjRUFjXeYRZid5J_2wHNTvaBQWF20feu_NrQWCqhZcbFfnVBnOQzSlzjRUFjXeYRZid5JrswWNE",
     "at": [
      "13-20",
      "21-28",
@@ -271,7 +272,7 @@
      "ab-3": "38-46,74-82,107-115"
     }
    },
-   "partsHash": "da9d3a86366471fd2c28f1fcd8eea34cec0654e2d38dac7bbe38c99f92a0d074"
+   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   }
  }
 }

@@ -8,6 +8,7 @@
      "venueId": "musication-musikgarten",
      "title": "Musikgarten für Babys (4–18 Monate) – Dienstag 9:15",
      "summary": "15 Musikstunden à 35 Minuten für Babys von 4 bis 18 Monaten mit Bezugsperson, mit Liedern, Fingerspielen und Rhythmusspielen an einfachen Instrumenten. Keine Stunden in den Schulferien; der Preis enthält das Instrumentenpaket.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -18,7 +19,6 @@
      "price": "€ 170,- inkl. Instrumentenpaket",
      "url": "https://musication.de/kinder-musik/musikgarten-fuer-babys/",
      "sourceUrl": "https://musication.de/kinder-musik/musikgarten-fuer-babys/",
-     "category": "musik",
      "age": {
       "minMonths": 4,
       "maxMonths": 18
@@ -44,6 +44,7 @@
      "venueId": "musication-musikgarten",
      "title": "Musikgarten für Babys (4–18 Monate) – Mittwoch 14:30",
      "summary": "15 Musikstunden à 35 Minuten für Babys von 4 bis 18 Monaten mit Bezugsperson, mit Liedern, Fingerspielen und Rhythmusspielen an einfachen Instrumenten. Keine Stunden in den Schulferien; der Preis enthält das Instrumentenpaket.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -54,7 +55,6 @@
      "price": "€ 170,- inkl. Instrumentenpaket",
      "url": "https://musication.de/kinder-musik/musikgarten-fuer-babys/",
      "sourceUrl": "https://musication.de/kinder-musik/musikgarten-fuer-babys/",
-     "category": "musik",
      "age": {
       "minMonths": 4,
       "maxMonths": 18
@@ -87,6 +87,7 @@
      "venueId": "musication-musikgarten",
      "title": "Musikgarten für Babys (4–18 Monate) – Donnerstag 15:00",
      "summary": "15 Musikstunden à 35 Minuten für Babys von 4 bis 18 Monaten mit Bezugsperson, mit Liedern, Fingerspielen und Rhythmusspielen an einfachen Instrumenten. Keine Stunden in den Schulferien; der Preis enthält das Instrumentenpaket.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -97,7 +98,6 @@
      "price": "€ 170,- inkl. Instrumentenpaket",
      "url": "https://musication.de/kinder-musik/musikgarten-fuer-babys/",
      "sourceUrl": "https://musication.de/kinder-musik/musikgarten-fuer-babys/",
-     "category": "musik",
      "age": {
       "minMonths": 4,
       "maxMonths": 18
@@ -130,7 +130,7 @@
    "inputHash": "2b0fb4521f1f7786cfd9715b2034e5c462550dc72cdcc9537425293bfe0d84af",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-28T14:14:22+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -155,6 +155,7 @@
      "venueId": "musication-musikgarten",
      "title": "Musikgarten Dienstag 10:00 Uhr (18 Monate–3 Jahre)",
      "summary": "Eltern-Kind-Musikkurs mit Singen, Bewegen und Musizieren mit einfachen Instrumenten. 15 Termine à 35 Minuten, nicht in den Schulferien. Kursgebühr 150 €.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -165,7 +166,6 @@
      "price": "150 € (15 Termine)",
      "url": "https://musication.de/kinder-musik/musikgarten/",
      "sourceUrl": "https://musication.de/kinder-musik/musikgarten/",
-     "category": "musik",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -191,6 +191,7 @@
      "venueId": "musication-musikgarten",
      "title": "Musikgarten Mittwoch 15:15 Uhr (18 Monate–3 Jahre)",
      "summary": "Eltern-Kind-Musikkurs mit Singen, Bewegen und Musizieren mit einfachen Instrumenten. 15 Termine à 35 Minuten, nicht in den Schulferien. Kursgebühr 150 €.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -201,7 +202,6 @@
      "price": "150 € (15 Termine)",
      "url": "https://musication.de/kinder-musik/musikgarten/",
      "sourceUrl": "https://musication.de/kinder-musik/musikgarten/",
-     "category": "musik",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -234,6 +234,7 @@
      "venueId": "musication-musikgarten",
      "title": "Musikgarten Mittwoch 15:30 Uhr (18 Monate–3 Jahre)",
      "summary": "Eltern-Kind-Musikkurs mit Singen, Bewegen und Musizieren mit einfachen Instrumenten. 15 Termine à 35 Minuten, nicht in den Schulferien. Kursgebühr 150 €.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -244,7 +245,6 @@
      "price": "150 € (15 Termine)",
      "url": "https://musication.de/kinder-musik/musikgarten/",
      "sourceUrl": "https://musication.de/kinder-musik/musikgarten/",
-     "category": "musik",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -277,6 +277,7 @@
      "venueId": "musication-musikgarten",
      "title": "Musikgarten Donnerstag 15:45 Uhr (18 Monate–3 Jahre)",
      "summary": "Eltern-Kind-Musikkurs mit Singen, Bewegen und Musizieren mit einfachen Instrumenten. 15 Termine à 35 Minuten, nicht in den Schulferien. Kursgebühr 150 €.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -287,7 +288,6 @@
      "price": "150 € (15 Termine)",
      "url": "https://musication.de/kinder-musik/musikgarten/",
      "sourceUrl": "https://musication.de/kinder-musik/musikgarten/",
-     "category": "musik",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -321,6 +321,7 @@
      "venueId": "musication-musikgarten",
      "title": "Musikgarten Donnerstag 16:15 Uhr (18 Monate–3 Jahre)",
      "summary": "Eltern-Kind-Musikkurs mit Singen, Bewegen und Musizieren mit einfachen Instrumenten. 15 Termine à 35 Minuten, nicht in den Schulferien. Kursgebühr 150 €.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen"
@@ -331,7 +332,6 @@
      "price": "150 € (15 Termine)",
      "url": "https://musication.de/kinder-musik/musikgarten/",
      "sourceUrl": "https://musication.de/kinder-musik/musikgarten/",
-     "category": "musik",
      "age": {
       "minMonths": 18,
       "maxMonths": 36
@@ -364,7 +364,7 @@
    "inputHash": "91e179b768bc57afb315aaa45c0b8386ad94dba03d5678358b9c9aedbe8826cc",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-28T14:14:22+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -391,6 +391,7 @@
      "venueId": "musication-musikgarten",
      "title": "Musikgarten auf Englisch (2–4 Jahre, Mi 16:15)",
      "summary": "Englische Lieder, Reime und Bewegungsspiele für Kinder von 2 bis 4 Jahren mit Bezugsperson. 15 Einheiten à 35 Minuten, einmal wöchentlich außer in den Schulferien. Anmeldung über die Onlinebuchung.",
+     "category": "musik",
      "topics": [
       "musik",
       "singen",
@@ -402,7 +403,6 @@
      "price": "150 € pro Kind",
      "url": "https://musication.de/kinder-musik/musikgarten-englisch-singing-english/",
      "sourceUrl": "https://musication.de/kinder-musik/musikgarten-englisch-singing-english/",
-     "category": "musik",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -434,7 +434,7 @@
    "inputHash": "11f026d28ac2d0fd674ec71a5140b9ba22a9ed21e2aaa218d1f62899d2abf25c",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-28T14:14:22+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -454,7 +454,7 @@
    "inputHash": "2b6ab4122d8fed2d0fcc7e71450c273ddeb3af667360d943075673eee88d6e79",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",

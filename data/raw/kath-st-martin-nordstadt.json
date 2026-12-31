@@ -6,7 +6,7 @@
    "inputHash": "42470c275487ab3e977827ee91d4a06346582a6c87d069330827809f34f0619b",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-15T21:55:19+01:00",
    "emptySince": "2026-12-14T17:20:02+01:00",
    "read": {
@@ -29,6 +29,7 @@
      "venueId": "kath-st-martin-nordstadt",
      "title": "Kleinkindergottesdienst (Kinder von 0 bis 8 Jahren)",
      "summary": "Gottesdienst für Kleinkinder mit ihren Familien im Pfarrzentrum St. Martin. Im Terminkalender steht der Termin am 10. Januar 2027; eine Anmeldung ist dort nicht angegeben, Rückfragen über das Pfarrbüro.",
+     "category": "treffs-cafes",
      "topics": [
       "krabbelgottesdienst"
      ],
@@ -37,7 +38,6 @@
      "cost": "kostenlos",
      "url": "https://st-martin-nuernberg.de/aktuelles/termine",
      "sourceUrl": "https://st-martin-nuernberg.de/aktuelles/termine",
-     "category": "treffs-cafes",
      "age": {
       "minMonths": 0,
       "maxMonths": 36
@@ -60,7 +60,7 @@
    "inputHash": "5b1f3ee2e7d435064db945f0ec77c89e4a5469bf40a649f6151fbb1e2768edc2",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "checkedAt": "2026-12-31T10:50:10+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
