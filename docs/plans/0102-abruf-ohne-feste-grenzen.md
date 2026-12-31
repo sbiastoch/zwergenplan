@@ -139,7 +139,7 @@ Alle Grenzen des Entdeckens aus der Tabelle entfallen. Was bleibt, ist die Zeit 
 - **Navigator:** Meldet er mehr Angebote, als er liefert, fragt der Lauf noch einmal mit der gemeldeten Zahl. Nennt er keine Gesamtzahl, sagt es der Bericht.
 - Issue und Job-Summary enden vor GitHubs Grenzen (`lib/github-text.ts`).
 
-Das ändert, was das Modell sieht, und braucht deshalb vor `live` den Entdecken-Eval (Skill, Abschnitt 4). Dabei wird die Tokenzahl der größten Nachricht gemessen und hier festgehalten. Das Entdecken läuft nur von Hand. Es findet neue Anbieter, keine Kurse bekannter; deshalb kommt es zuletzt.
+Das ändert, was das Modell sieht, und braucht deshalb vor `live` den Entdecken-Eval (Skill, Abschnitt 4). Dabei wird die Tokenzahl der größten Nachricht gemessen und hier festgehalten. Das Entdecken läuft nur von Hand. Es findet neue Anbieter, keine Kurse bekannter; deshalb kommt es zuletzt. Das Eval fährt die Session zu Plan 0098 einmal für beide Pläne auf dem zusammengeführten Stand (abgesprochen am 2026-12-31); bis dahin läuft kein Entdecken mit `modus=live`.
 
 ## ADRs
 
