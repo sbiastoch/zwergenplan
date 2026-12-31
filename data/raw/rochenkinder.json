@@ -23,8 +23,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "wenige",
-      "note": "2 Plätze frei"
+      "status": "frei",
+      "note": "3 Plätze frei"
      },
      "schedule": {
       "kind": "weekly",
@@ -35,8 +35,6 @@
       "end": "17:15",
       "from": "2027-01-08",
       "until": "2027-04-16",
-      "count": 14,
-      "skipHolidays": false,
       "except": [
        "2027-03-26"
       ]
@@ -63,7 +61,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "3 Plätze frei"
+      "note": "4 Plätze frei"
      },
      "schedule": {
       "kind": "weekly",
@@ -74,34 +72,32 @@
       "end": "09:45",
       "from": "2027-01-10",
       "until": "2027-04-18",
-      "count": 14,
-      "skipHolidays": false,
       "except": [
        "2027-03-28"
       ]
      }
     }
    ],
-   "inputHash": "037a8cafc31207e3cdd24a186acd5ed5ab73588706658d60a973bbae87e48708",
+   "inputHash": "0c900c2d0f2592f1897716d51e8727232ba7cc11848db041b9d43e85258f493d",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T11:15:42+01:00",
-   "changedAt": "2026-12-31T10:29:29+01:00",
+   "checkedAt": "2026-12-31T23:38:11+01:00",
+   "changedAt": "2026-12-31T23:38:11+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",
     "until": "2027-12-31",
     "excerpt": "acc3e4e557c7e3cb",
-    "lines": "MM99DhwB7KFTFfTv0HAiP9SD3PJSg_oTfxeh55tLzs7eCl68YfbwF8k-okFAp9_X7608p3Eay6lgRVkLQtS4WBXd8fwP1MEfYg7YS4Xm-3hIeNRxfZpZhFklFkXedFYg7YS4ilFh9lSPRrUj4Z72jRC5yuydSY6qw30DUCxDZBvp_0Qt_dTXrjStkDTA8fGsL65vswXmwSlEoSNe-8zbTuKuOyV_LSlRCP-xB1vVv--L6uzs7woHB1zbTuKux0sipGpRTBX4_EDsLxZs-R2mhYC57TFUNLngDD7_fE02qkiGKpyTZ0oSNe-8zbTuKu9LMVOVBsWAOm4Z72jRSepCLb2R7PKgdWHu3VAFePCAZXIz-Or4F5AExRuBOJ8shfBLPMFrircGR0AA891N4h5KowjdHMr79Q4Z72jRh384XaRBelwJDlOghdJTOH6G4ndAc1YNw1q3MAM5ohKYBQmC4ndAc1261vHDzslJmY4DsQCamkdINk4ndAc1eIgu2EwoSylU7s_3AB7q3Mi6UJ5WnMB1vVv-B1vVv-6q78Skj3VMRZziSw3WKpyTZ0oSNe-8zbTuKu9LMVOVby2WdSojG_OpxlG-N51N_ZsyKpyTZ0oSNe-8zbTuKu9LMVOVhzXSE5IjjdYa4OKPqmJPlgFznxFMo96p4ev55t5Yq4WmvaUGcm88HuL93etc3RCigW7NDja0LKd_CQJcW7HHKpyTZ0oSNe-8zbTuKu9LMVOVAYNdSUdIllDSLmyzE2YFLIObqSokrxqtMzhF6JqeIebTaSkceBBa5SI0y3N7lUAKqDIKZZmZxh1KxRMxUnk9lUAKqD3j4TVmLxe-yoV8EFcWoSNe-8zbTuKuQxfVkCunufFHsEdlnHRpWIGyM7ndGvPdKHWxr7u9s7kCjhWPCs9dvEW5nVPXgZ9fhN4ZAYeJ3luYIemp-RA16OTU2MAOGW9AmIMpHmeK0JGm61P92wSC5aDBHhUT5uAOx5s_ZA1Z7Tl9kqSgpLtDRhkVYfNCbBNLTURT_lIAsuBZiDFBIfgiXCnhmMFv7RQuZehnyUovh5TsAZHC_e4Z72jRkMtHb3kKnuEUmTmbQNB1vVv-B1vVv-2INo_B7woHB17woHB1HO8ZjDwu0ufGIhohlicbNrwxIoyyMclRgulxK8fLKytIwm21-sCIJMK-6LJEQJ92ZbkJMR3Ff-mDkGMWXCAFgkyzNjTciub0TY-yvXH15eTlB1vVv-B1vVv-zbTuKuO8lHgfu1bOR9wM2eZ0X12h8_4mWS2Quwoxi8cU-9mBFIHsAnhV8qC90bHedtmaFz5i7lKbX0uJDIIMz3OOcz8yTx4QXvwkJcBkuqI7XW8fPGYBm8Tk4Z72jR08p3EalKBVUaB1vVv-B1vVv-U5pbeU7woHB17woHB1ZM5skCw63v0h7-Bp1e4Z72jRkGavol1B9bSX1f4p_daVkjqtMi3g5NUfONG83513sNHXW85wYjPc8YaVkjqtMi3g5NUfONG8kGavolutV-941f4p_daVkjqtMi3g5NUfONG8kGavolS2irOE1f4p_daVkjqtMi3g5NUfONG83513sNHXW85wYjPc8YaVkjqtMi3g5NUfONG8kGavolKSN0D-1f4p_daVkjqtMi3g5NUfONG8kGavolKSN0D-1f4p_daVkjqtMi3g5NUfONG8",
-    "days": "15,20",
+    "lines": "MM99DhwB7KFTFfTv0HAiP9SD3PJSg_oTfxeh55tLzs7eCl68YfbwF8k-okFAp9_X7608p3Eay6lgRVkLQtS4WBXd8fwP1MEfRCR65w8XeMjsXm-3hISPRrUjpZhFklFkXedFRCR65w8XeMjsilFh9lOCsmiK4Z72jRf5M50USY6qw30DUCxDZBvp_0Qt_dTXrjStkDTA8fGsL65vswXmwSlEoSNe-8zbTuKuOyV_LSlRCP-xB1vVv--L6uzs7woHB1zbTuKux0sipGpRTBX4_EDsLxZs-R2mhYC57TFUNLngDD7_fE02qkiGKpyTZ0oSNe-8zbTuKu9LMVOVBsWAOm4Z72jRSepCLb2R7PKgdWHu3VAFePCAZXIz-Or4F5AExRuBOJ8shfBLPMFrircGR0AA891N4h5KowjdHMr79Q4Z72jRh384XaRBelwJDlOghdJTOH6G4ndAc1YNw1q3MAM5ohKYBQmC4ndAc1261vHDzslJmY4DsQCamkdINk4ndAc1eIgu2EwoSylU7s_3AB7q3Mi6-76WzfB1vVv-B1vVv-R7vprn7woHB17woHB1zbTuKu6q78Skj3VMRZziSw3WKpyTZ0oSNe-8zbTuKu9LMVOVby2WdSojG_OpxlG-N51N_ZsyKpyTZ0oSNe-8zbTuKu9LMVOVhzXSE5IjjdYa4OKPqmJPlgFznxFMo96p4ev55t5Yq4WmvaUGcm88HuL93etc3RCigW7NDja0LKd_CQJcW7HHKpyTZ0oSNe-8zbTuKu9LMVOVAYNdSUdIllDSLmyzE2YFLIObqSokrxqtMzhF6JqeIebTaSkceBBa5SI0y3N7lUAKqDIKZZmZxh1KxRMxUnk9lUAKqD3j4TVmLxe-yoV8EFcWoSNe-8zbTuKuQxfVkCunufFHsEdlnHRpWIGyM7ndGvPdKHWxr7u9s7kCjhWPCs9dvEW5nVPXgZ9fhN4ZAYeJ3luYIeRCR65w8XeMjshWzJnY3wamDo6OTU2MAOGW9AmIMpHmeK0JGm61P92wSC5aDBHhUT5uAOx5s_ZA1Z7Tl9kqSgpLtDRhkVYfNCbBNLTURT_lIAsuBZiDFBIfgiXCnhmMFv7RQuZehnyUovh5TsAZHC_e4Z72jRkMtHb3kKnuEUmTmbQNB1vVv-B1vVv-2INo_B7woHB17woHB1HO8ZjDwu0ufGM1H4_CcbNrwxIoyyMclRgulxK8fLKytIwm21-sCIJMK-6LJEQJ92ZbkJMR3Ff-mDkGMWXCAFgkyzNjTciub0TY-yvX4e2hedB1vVv-B1vVv-R7vprn7woHB17woHB1zbTuKuO8lHgfu1bOR9wM2eZ0X12h8_4mWS2Quwoxi8cU-9mBFIHsAnhV8qC90bHedtmaFz5i7lKbX0uJDIIMz3OOcz8yTx4QXvwkJcBkuqI7XW8fPGYBm8Tk4Z72jR08p3EalKBVUaB1vVv-B1vVv-U5pbeU7woHB17woHB1ZM5skCw63v0h7-Bp1e4Z72jRkGavol1B9bSX1f4p_daVkjqtMi3g5NUfONG83513sNHXW85wYjPc8YaVkjqtMi3g5NUfONG8kGavolutV-941f4p_daVkjqtMi3g5NUfONG8kGavolS2irOE1f4p_daVkjqtMi3g5NUfONG83513sNHXW85wYjPc8YaVkjqtMi3g5NUfONG8kGavolKSN0D-1f4p_daVkjqtMi3g5NUfONG8kGavolKSN0D-1f4p_daVkjqtMi3g5NUfONG8",
+    "days": "15,21",
     "at": [
-     "15-19,146-149,152-153,155-163",
-     "20-24,146-147,150-152,154-163"
+     "15-20,153-155,158-159,161-167,170-172",
+     "21-26,153,156-158,160-167,170-172"
     ],
     "other": {
-     "ohne-termin": "26-31,73"
+     "ohne-termin": "29-33,75"
     }
    },
-   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
   }
  }
 }
