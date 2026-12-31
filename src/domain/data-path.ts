@@ -4,14 +4,17 @@
  */
 import type { NetworkId } from "./regions.ts";
 
-/** Datei im Repo, unter `data/` bzw. den Fixtures: Bestand, Ruhe und Fahrplanauszug eines Netzes */
-export function dataPath(network: NetworkId, name: "offers.json" | "ruhend.json" | "fahrplan.json"): string {
+/** Datei im Repo, unter `data/` bzw. den Fixtures: Bestand, Ruhe, Fahrplan- und Straßenauszug eines Netzes */
+export function dataPath(
+  network: NetworkId,
+  name: "offers.json" | "ruhend.json" | "fahrplan.json" | "strassen.json",
+): string {
   if (network !== "vgn") return `netze/${network}/${name}`;
-  return name === "fahrplan.json" ? "oepnv/fahrplan.json" : name;
+  return name === "fahrplan.json" || name === "strassen.json" ? `oepnv/${name}` : name;
 }
 
 /** Datei der Website, unter `data/` */
 export const siteDataPath = (
   network: NetworkId,
-  name: "angebote.json" | "site.json" | "anbieter.json" | "wegzeit.json" | "linien.json",
+  name: "angebote.json" | "site.json" | "anbieter.json" | "wegzeit.json" | "linien.json" | "auto.json",
 ): string => (network === "vgn" ? name : `${network}/${name}`);

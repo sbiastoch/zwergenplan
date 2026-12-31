@@ -200,6 +200,7 @@ Eine neue Region ist ein eigener Plan (Muster: Plan 0084 Oldenburg, ADR 0029, AD
 ```
 pnpm schema:export
 pnpm pipeline oepnv --netz <netz>    # nur für ein neues Netz
+pnpm pipeline strassen --netz <netz> # nur für ein neues Netz: Straßen für die Wegzeit mit dem Auto (ADR 0061)
 pnpm data:build                      # jeder Stadtteil braucht einen Zugangshalt; einer ohne fällt aus der Liste
 ```
 
@@ -222,6 +223,7 @@ Macht der Workflow `fahrplan.yml` am 20. jedes Monats für alle Netze (ADR 0056)
 
 - **Lauf rot:** Im Schritt „Fahrpläne holen“ steht je Netz der Grund. Der alte Auszug rechnet weiter, es eilt nicht. Danach neu starten: `gh workflow run fahrplan.yml`.
 - **„nur … statt … Fahrten“:** Der neue Auszug hat weniger als 70 % der Fahrten, meist fehlt ein Betreiber im Feed. Nächsten Monat abwarten. Stimmt der neue Stand, lokal `pnpm pipeline oepnv --netz <netz> --force` und committen.
+- **Straßen** (`strassen.json`, Wegzeit mit dem Auto) holt der Workflow nicht. Sie altern langsam; bei Bedarf `pnpm pipeline strassen` für alle Netze oder mit `--netz <netz>`. Antwortet Overpass mit 503 oder 504, später noch einmal; der alte Auszug bleibt stehen.
 - **„kein Schul-Dienstag“:** normal in den Sommerferien, der Lauf bleibt grün.
 - **Warnung von `pnpm data:validate`**, ein Auszug sei abgelaufen: Seit mindestens 35 Tagen hat kein Lauf geklappt, also den letzten Lauf ansehen.
 

@@ -10,29 +10,27 @@ import { flushSync } from "react-dom";
 import { districtGroups } from "../domain/district-groups.ts";
 import { nearestDistrictLabel } from "../domain/districts.ts";
 import type { RegionId } from "../domain/regions.ts";
-import type { TransitSource } from "../domain/transit-types.ts";
 import { markAutofocus } from "./Dialog.tsx";
 import { originHint, transitSourceNote } from "./format.ts";
 import { Icon } from "./icons.tsx";
 import type { OriginApi } from "./use-app-state.ts";
-import type { ReachMode } from "./use-transit.ts";
+import type { TransitApi } from "./use-transit.ts";
 
 export function OriginPicker({
   api,
-  mode,
-  source,
+  transit,
   focus,
   city,
 }: {
   api: OriginApi;
-  /** Modus der Anzeige ab dem Startpunkt (useTransit) */
-  mode: ReachMode | undefined;
-  source: TransitSource | undefined;
+  /** Modus der Anzeige ab dem Startpunkt, Quelle und Verkehrsmittel */
+  transit: TransitApi;
   focus: boolean;
   /** ihre Stadtteile zuerst */
   city: RegionId;
 }) {
   const { origin, locating } = api;
+  const { mode, source, travel } = transit;
   const selectId = useId();
   const hint = originHint(api.problem, origin, mode);
   const located = origin?.source === "standort";
@@ -116,7 +114,7 @@ export function OriginPicker({
       {/* Eigene Live-Region im Dialog; die einzige role="status" der Seite bleibt die Statuszeile. */}
       <div aria-live="polite">{hint && <p className={hint.cls}>{hint.text}</p>}</div>
       <p className="small source-note">
-        {transitSourceNote(source).map((part) =>
+        {transitSourceNote(source, travel).map((part) =>
           typeof part === "string" ? (
             part
           ) : (
@@ -131,8 +129,12 @@ export function OriginPicker({
             </a>
           ),
         )}{" "}
-        Dein Startpunkt bleibt nur auf diesem Gerät (ein Standort auf ca. 100 m gerundet). Stadtteile: ©
-        OpenStreetMap-Mitwirkende.
+        Dein Startpunkt bleibt nur auf diesem Gerät (ein Standort auf ca. 100 m gerundet).{" "}
+        {travel === "oepnv" ? "Stadtteile" : "Straßen und Stadtteile"}: ©{" "}
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">
+          OpenStreetMap-Mitwirkende
+        </a>
+        .
       </p>
     </section>
   );

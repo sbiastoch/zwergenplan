@@ -143,6 +143,9 @@
  *   oepnv [--netz <netz>] [--force]            Fahrplanauszüge (`dataPath`) aus den GTFS-Feeds, ohne --netz für
  *                                               alle Netze; jede Quelle wird einmal gelesen (Plan 0085). Monatlich in
  *                                               fahrplan.yml. Exit 1, wenn ein Netz scheiterte (alter Auszug bleibt)
+ *   strassen [--netz <netz>] [--force]         Straßenauszüge für die Wegzeit mit dem Auto aus OpenStreetMap (Overpass),
+ *                                               ohne --netz für alle Netze (Plan 0096). Exit 1 wie bei oepnv; --force
+ *                                               nimmt auch einen deutlich dünneren Auszug an
  */
 import { execFileSync, spawnSync } from "node:child_process";
 import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
@@ -218,6 +221,7 @@ import { publishNightly } from "./io/publish.ts";
 import { addQualityRow, calibrate, runQuality, type Selection, type Stop } from "./io/quality.ts";
 import { extractRawPages, type RawPage, saveRawPages } from "./io/raw-pages.ts";
 import { crawlFetcher, hostQueue } from "./io/site-crawl.ts";
+import { readCurrentStreets, refreshStreets, writeStreets } from "./io/streets.ts";
 import { refreshTimetables } from "./io/timetables.ts";
 import { nightlyWindow } from "./lib/build-offers.ts";
 import { removeProgrammePages } from "./lib/catalog-yaml.ts";
@@ -954,6 +958,18 @@ async function oepnv() {
   if (failed.length > 0) fail(`nicht erneuert: ${failed.join(", ")}`);
 }
 
+/** Straßenauszüge für die Wegzeit mit dem Auto (Plan 0096, E1). Exit 1, wenn ein Netz scheiterte. */
+async function strassen() {
+  const failed = await refreshStreets({
+    networks: networksOf(values.netz),
+    force: values.force ?? false,
+    read: readCurrentStreets,
+    write: writeStreets,
+    print,
+  });
+  if (failed.length > 0) fail(`nicht erneuert: ${failed.join(", ")}`);
+}
+
 /**
  * Pflege bekannter Anbieter (Plan 0049, E5). Exit 1 nur bei falschen Argumenten, G1 schon vor dem Lauf rot oder G2;
  * Abbruch, Bremse, Zeitbudget und G1 rot an einem Anbieter enden geordnet (Ampel rot).
@@ -1335,6 +1351,9 @@ switch (command) {
     break;
   case "oepnv":
     await oepnv();
+    break;
+  case "strassen":
+    await strassen();
     break;
   default:
     fail(`Unbekannter Befehl: ${command ?? "(keiner)"} – siehe Kopf von scripts/pipeline/cli.ts`);

@@ -190,6 +190,13 @@ export function hasOffersOutside(own: readonly SiteOffer[], visible: readonly Si
   return own.some((o) => !shown.has(o.id));
 }
 
+/**
+ * Angebot an der Adresse eines Katalog-Orts (Plan 0096, E14): Der Ort im Sheet trägt keine Lage, die Wegzeit dorthin
+ * kennt nur ein Angebot. `undefined`, wenn dort gerade keins stattfindet.
+ */
+export const offerAt = (own: readonly SiteOffer[], address: string): SiteOffer | undefined =>
+  own.find((o) => o.venue.address === address);
+
 /** Katalog-Eintrag oder Rückfall aus allen Angeboten des Anbieters; `undefined`, wenn es die ID nirgends gibt (E3) */
 export function findProvider(
   providers: readonly SiteProvider[],

@@ -2,10 +2,18 @@
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
+import type { z } from "zod";
 import { dataPath } from "../../src/domain/data-path.ts";
 import { ofNetwork, type ValidationResult, validateDataset } from "../../src/domain/dataset.ts";
 import { NETWORK_IDS, NETWORKS, type NetworkId } from "../../src/domain/regions.ts";
-import { type Provider, ProvidersFile, type Timetable, timetableSchema } from "../../src/domain/schema.ts";
+import {
+  type Provider,
+  ProvidersFile,
+  type Streets,
+  streetsSchema,
+  type Timetable,
+  timetableSchema,
+} from "../../src/domain/schema.ts";
 
 export const ROOT = new URL("../../", import.meta.url);
 
@@ -53,10 +61,13 @@ export const readCatalog = (source: DataSource = dataSource()): Provider[] =>
 export const networksWithData = (source: DataSource = dataSource(), dir: URL = dataDir(source)): NetworkId[] =>
   NETWORK_IDS.filter((n) => NETWORKS[n].isPublic || existsSync(new URL(dataPath(n, "offers.json"), dir)));
 
-export type TimetableLoad =
-  | { kind: "ok"; timetable: Timetable }
+/** Auszug eines Netzes: gelesen, nicht da oder ungültig */
+type ExtractLoad<T> =
+  | ({ kind: "ok" } & T)
   | { kind: "missing"; file: string }
   | { kind: "invalid"; file: string; errors: string[] };
+export type TimetableLoad = ExtractLoad<{ timetable: Timetable }>;
+type StreetsLoad = ExtractLoad<{ streets: Streets }>;
 
 /** Pfad relativ zum Repo, sonst absolut (für Meldungen) */
 function relativeToRoot(file: URL): string {
@@ -65,8 +76,7 @@ function relativeToRoot(file: URL): string {
   return path.startsWith(root) ? path.slice(root.length) : path;
 }
 
-/** Liest und prüft den Fahrplanauszug eines Netzes (`timetableSchema`, src/domain/schema.ts). */
-export function readTimetable(file: URL, network: NetworkId): TimetableLoad {
+function readExtract<T>(file: URL, schema: z.ZodType<T>): ExtractLoad<{ data: T }> {
   const text = readOptional(file);
   const path = relativeToRoot(file);
   if (text === undefined) return { kind: "missing", file: path };
@@ -76,10 +86,16 @@ export function readTimetable(file: URL, network: NetworkId): TimetableLoad {
   } catch (e) {
     return { kind: "invalid", file: path, errors: [`Lesefehler: ${(e as Error).message}`] };
   }
-  const r = timetableSchema(network).safeParse(raw);
-  if (r.success) return { kind: "ok", timetable: r.data };
+  const r = schema.safeParse(raw);
+  if (r.success) return { kind: "ok", data: r.data };
   const errors = r.error.issues.map((i) => `${i.path.join(".") || "(Wurzel)"}: ${i.message}`);
   return { kind: "invalid", file: path, errors };
+}
+
+/** Liest und prüft den Fahrplanauszug eines Netzes (`timetableSchema`, src/domain/schema.ts). */
+export function readTimetable(file: URL, network: NetworkId): TimetableLoad {
+  const load = readExtract(file, timetableSchema(network));
+  return load.kind === "ok" ? { kind: "ok", timetable: load.data } : load;
 }
 
 /** Auszug des Netzes im Datenverzeichnis (Plan 0009, E4/E7; ein Auszug je Netz, Plan 0078, E3) */
@@ -87,17 +103,40 @@ export function loadTimetable(source: DataSource, network: NetworkId): Timetable
   return readTimetable(new URL(dataPath(network, "fahrplan.json"), dataDir(source)), network);
 }
 
+/** Straßenauszug des Netzes (`streetsSchema`; Plan 0096, E1) */
+export function loadStreets(source: DataSource, network: NetworkId): StreetsLoad {
+  const load = readExtract(new URL(dataPath(network, "strassen.json"), dataDir(source)), streetsSchema(network));
+  return load.kind === "ok" ? { kind: "ok", streets: load.data } : load;
+}
+
+interface IssueOptions {
+  required: boolean;
+  network: NetworkId;
+}
+interface Issues {
+  errors: string[];
+  warnings: string[];
+}
+
 /** Fehler und Warnungen zum Auszug; Aktualität prüft `timetableWarnings` (scripts/transit/freshness.ts). */
-export function timetableIssues(
-  load: TimetableLoad,
-  opts: { required: boolean; network: NetworkId },
-): { errors: string[]; warnings: string[] } {
+export const timetableIssues = (load: TimetableLoad, opts: IssueOptions): Issues =>
+  extractIssues(load, opts, { name: "Fahrplanauszug", gone: "Wegzeit entfällt", command: "oepnv" });
+
+/** Fehler und Warnungen zum Straßenauszug (Plan 0096, E5) */
+export const streetsIssues = (load: StreetsLoad, opts: IssueOptions): Issues =>
+  extractIssues(load, opts, { name: "Straßenauszug", gone: "Wegzeit mit dem Auto entfällt", command: "strassen" });
+
+function extractIssues(
+  load: ExtractLoad<object>,
+  { required, network }: IssueOptions,
+  text: { name: string; gone: string; command: string },
+): Issues {
   if (load.kind === "invalid") {
-    return { errors: load.errors.map((e) => `Fahrplanauszug ${load.file}: ${e}`), warnings: [] };
+    return { errors: load.errors.map((e) => `${text.name} ${load.file}: ${e}`), warnings: [] };
   }
   if (load.kind === "missing") {
-    const msg = `Kein Fahrplanauszug (${load.file}) – Wegzeit entfällt, \`pnpm pipeline oepnv --netz ${opts.network}\` ausführen`;
-    return opts.required ? { errors: [msg], warnings: [] } : { errors: [], warnings: [msg] };
+    const msg = `Kein ${text.name} (${load.file}) – ${text.gone}, \`pnpm pipeline ${text.command} --netz ${network}\` ausführen`;
+    return required ? { errors: [msg], warnings: [] } : { errors: [], warnings: [msg] };
   }
   return { errors: [], warnings: [] };
 }

@@ -11,6 +11,7 @@ import { countProviders } from "../../domain/provider-count.ts";
 import { EmptyState, ListPending, NoOffers } from "../ListView.tsx";
 import { BellButton } from "../OfferCard.tsx";
 import type { ProviderScreenProps } from "../provider-types.ts";
+import { ReachShort } from "../ReachShort.tsx";
 import { ANNOUNCE_DELAY_MS, useSettled } from "../use-settled.ts";
 import { idleLine, outsideText, providerCountText, providerLine } from "./provider-format.ts";
 
@@ -80,7 +81,16 @@ export function ProviderScreen({
           <b className="provider-name" lang="de">
             {r.provider.name}
           </b>
-          <span>{idleRow ? idleLine(r) : providerLine(r, reachMode)}</span>
+          <span>
+            {idleRow ? idleLine(r) : providerLine(r)}
+            {/* nur mit Wert; beim Laden steht hier der Platzhalter-Block (E10) */}
+            {!idleRow && r.nearest && (
+              <>
+                {" · "}
+                <ReachShort reach={r.nearest} />
+              </>
+            )}
+          </span>
         </button>
         <BellButton
           label={r.provider.name}

@@ -8,10 +8,12 @@ import { groupByNextSession } from "../../domain/agenda.ts";
 import {
   findProvider,
   hasOffersOutside,
+  offerAt,
   providerCategories,
   providerOffers,
   runningProviderCourses,
 } from "../../domain/directory.ts";
+import { routeMode } from "../../domain/maps-link.ts";
 import type { SiteOffer } from "../../domain/site-data.ts";
 import { CATEGORY_LABELS } from "../../domain/topics.ts";
 import { markAutofocus } from "../Dialog.tsx";
@@ -54,7 +56,8 @@ export function ProviderSheet({
   if (!provider) return null;
 
   const outside = hasOffersOutside(own, visible);
-  const categories = providerCategories(provider.id, [...own, ...running]);
+  const all = [...own, ...running];
+  const categories = providerCategories(provider.id, all);
   const cards = (list: readonly SiteOffer[]) =>
     groupByNextSession(list, now).flatMap((group) =>
       group.items.map((item) => <OfferCard key={item.offer.id} item={item} ctx={ctx} dated context="provider" />),
@@ -62,6 +65,10 @@ export function ProviderSheet({
   const toRunning = () => {
     runningHead.current?.scrollIntoView({ block: "start" });
     runningHead.current?.focus({ preventScroll: true });
+  };
+  const reachAt = (address: string) => {
+    const offer = offerAt(all, address);
+    return offer && ctx.reachOf(offer);
   };
 
   return (
@@ -101,7 +108,7 @@ export function ProviderSheet({
               {provider.venues.map((v) => (
                 <li key={`${v.name}\n${v.address}`}>
                   {/* jeder Ort öffnet die Route in Google Maps (Plan 0019, E5) */}
-                  <a className="venue-route" {...routeLink(v.address)}>
+                  <a className="venue-route" {...routeLink(v.address, routeMode(ctx.travel, reachAt(v.address)))}>
                     <b>{v.name}</b>
                     <span>{v.district ? `${v.address} · ${v.district}` : v.address}</span>
                     <RouteHint />

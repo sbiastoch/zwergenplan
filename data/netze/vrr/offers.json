@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-31T00:39:59+01:00",
+  "generatedAt": "2026-12-31T01:24:53+01:00",
   "horizon": {
-    "from": "2026-12-30",
-    "to": "2027-12-30"
+    "from": "2026-12-31",
+    "to": "2027-12-31"
   },
   "offers": [
     {
@@ -4086,7 +4086,7 @@
       "providerId": "asg-bildungsforum",
       "venueId": "asg-bildungsforum-spielplatz-rotdornstrasse",
       "title": "Elternstart NRW: Offener Spielplatztreff (Do ab 11.02.2027)",
-      "summary": "Offener Treff auf dem Spielplatz im Programm Elternstart NRW für Eltern mit Babys im ersten Lebensjahr: spielen und austauschen im Freien, auch in den Ferien.",
+      "summary": "Offener Treff auf dem Spielplatz für Eltern mit Babys im ersten Lebensjahr, zum Spielen und Austauschen. Einstieg jederzeit, auch in den Ferien.",
       "category": "bewegung",
       "topics": [
         "spielgruppe",
@@ -4097,11 +4097,11 @@
       "cost": "kostenlos",
       "availability": {
         "status": "ohne-anmeldung",
-        "note": "Ohne Anmeldung, auch in den Ferien",
+        "note": "Ohne Anmeldung laut Kursseite",
         "checkedAt": "2026-12-30T23:13:37+01:00"
       },
-      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/elternstart-nrw/kategorie/Elternstart+NRW/1380",
-      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/elternstart-nrw/kategorie/Elternstart+NRW/1380",
+      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Elternstart-NRW-Offener-Spielplatztreff-fuer-Eltern-und-Babys-im-1-Lebensjahr/2702622229",
+      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
       "sessions": [
         {
           "start": "2027-02-11T15:30:00+01:00",
@@ -4129,13 +4129,11 @@
         },
         {
           "start": "2027-03-25T15:30:00+01:00",
-          "end": "2027-03-25T17:00:00+01:00",
-          "maybeOff": "Osterferien"
+          "end": "2027-03-25T17:00:00+01:00"
         },
         {
           "start": "2027-04-01T15:30:00+02:00",
-          "end": "2027-04-01T17:00:00+02:00",
-          "maybeOff": "Osterferien"
+          "end": "2027-04-01T17:00:00+02:00"
         },
         {
           "start": "2027-04-08T15:30:00+02:00",
@@ -4155,8 +4153,7 @@
         },
         {
           "start": "2027-05-06T15:30:00+02:00",
-          "end": "2027-05-06T17:00:00+02:00",
-          "maybeOff": "Christi Himmelfahrt"
+          "end": "2027-05-06T17:00:00+02:00"
         },
         {
           "start": "2027-05-13T15:30:00+02:00",
@@ -4168,8 +4165,7 @@
         },
         {
           "start": "2027-05-27T15:30:00+02:00",
-          "end": "2027-05-27T17:00:00+02:00",
-          "maybeOff": "Fronleichnam"
+          "end": "2027-05-27T17:00:00+02:00"
         },
         {
           "start": "2027-06-03T15:30:00+02:00",
@@ -4205,7 +4201,8 @@
       "age": {
         "minMonths": 0,
         "maxMonths": 11
-      }
+      },
+      "readTitle": "Elternstart NRW: Offener Spielplatztreff (Do 15:30 Uhr, ab 11.02.)"
     },
     {
       "id": "9ibisvgi",
@@ -4431,27 +4428,22 @@
       "providerId": "asg-bildungsforum",
       "venueId": "asg-bildungsforum-oberkassel",
       "title": "Elternstart NRW: Offener Spieltreff (Mi ab 08.09.2027)",
-      "summary": "Offener Spieltreff im Programm Elternstart NRW für Eltern mit Babys im ersten Lebensjahr: Spielen, Singen und Austausch mit anderen Familien. Keine Anmeldung nötig, einfach vorbeikommen; ältere Kinder sind willkommen.",
+      "summary": "Offener Spieltreff im Rahmen von Elternstart NRW, zum Spielen und Austausch für Eltern mit kleinen Kindern.",
       "category": "krabbel-spielgruppen",
       "topics": [
         "spielgruppe",
         "eltern-kind-gruppe"
       ],
-      "format": "regelmaessig",
+      "format": "kurs",
       "registration": "ohne-anmeldung",
       "cost": "kostenlos",
-      "price": "0,00 €",
       "availability": {
         "status": "ohne-anmeldung",
-        "note": "Keine Anmeldung nötig",
+        "note": "keine Anmeldung nötig",
         "checkedAt": "2026-12-30T23:13:37+01:00"
       },
-      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/elternstart-nrw/kategorie/Elternstart+NRW/1380",
-      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/elternstart-nrw/kategorie/Elternstart+NRW/1380",
-      "age": {
-        "minMonths": 3,
-        "maxMonths": 36
-      },
+      "url": "https://www.asg-bildungsforum.de/kurse/familie/elterncafes-offene-treffs/kurs/Elternstart-NRW-Offener-Spieltreff-fuer-Eltern-und-Babys-im-1-Lebensjahr/2702623220",
+      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/elterncafes-offene-treffs",
       "sessions": [
         {
           "start": "2027-09-08T09:30:00+02:00",
@@ -4502,7 +4494,14 @@
           "end": "2027-12-08T11:45:00+01:00"
         }
       ],
-      "listedAt": "2026-12-31T00:39:59+01:00"
+      "endKnown": true,
+      "listedAt": "2026-12-31T00:39:59+01:00",
+      "price": "0,00 €",
+      "age": {
+        "minMonths": 3,
+        "maxMonths": 12
+      },
+      "readTitle": "Spieltreff Oberkassel, Mi 09:30 ab 08.09.2027 (Elternstart NRW)"
     },
     {
       "id": "uo8e37oh",
@@ -4973,7 +4972,6 @@
       "format": "einmalig",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "5,00 €",
       "availability": {
         "status": "frei",
         "note": "Freie Plätze; nicht online buchbar, Anmeldung im Familienzentrum",
@@ -4981,17 +4979,18 @@
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Familienaktion-Fuego-sucht-sein-Feuer-Fuer-Eltern-und-Kinder-von-2-5-3-Jahren/2702621303",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
-      "age": {
-        "minMonths": 30,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-30T10:00:00+01:00",
           "end": "2027-01-30T12:15:00+01:00"
         }
       ],
-      "listedAt": "2026-12-31T00:39:59+01:00"
+      "listedAt": "2026-12-31T00:39:59+01:00",
+      "price": "5,00 €",
+      "age": {
+        "minMonths": 30,
+        "maxMonths": 36
+      }
     },
     {
       "id": "f4ppoz2r",
@@ -5585,7 +5584,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenlos",
-      "price": "0,00 €",
       "availability": {
         "status": "unbekannt",
         "note": "Widersprüchlich: Liste 'Anmeldung möglich', Kursseite 'bereits ausgebucht' und 'nicht online buchbar'; beim Anbieter nachfragen",
@@ -5636,7 +5634,8 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T00:04:27+01:00"
+      "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "0,00 €"
     },
     {
       "id": "5lnxbjos",
@@ -8322,7 +8321,6 @@
       "format": "kurs",
       "registration": "ohne-anmeldung",
       "cost": "kostenlos",
-      "price": "0,00 €",
       "availability": {
         "status": "ohne-anmeldung",
         "note": "ohne Anmeldung, unkompliziert vorbeikommen",
@@ -8330,10 +8328,6 @@
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/elterncafes-offene-treffs/kurs/Elternstart-NRW-Offener-Spielplatztreff-fuer-Eltern-und-Babys-im-1-Lebensjahr/2702622229",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/elterncafes-offene-treffs",
-      "age": {
-        "minMonths": 0,
-        "maxMonths": 12
-      },
       "sessions": [
         {
           "start": "2027-02-11T15:30:00+01:00",
@@ -8429,7 +8423,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-31T00:39:59+01:00"
+      "listedAt": "2026-12-31T00:39:59+01:00",
+      "price": "0,00 €",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 12
+      }
     },
     {
       "id": "zmy9ft5j",
@@ -8445,7 +8444,6 @@
       "format": "kurs",
       "registration": "ohne-anmeldung",
       "cost": "kostenlos",
-      "price": "0,00 €",
       "availability": {
         "status": "ohne-anmeldung",
         "note": "keine Anmeldung nötig",
@@ -8453,10 +8451,6 @@
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/elterncafes-offene-treffs/kurs/Elternstart-NRW-Offener-Spieltreff-fuer-Eltern-und-Babys-im-1-Lebensjahr/2702623224",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/elterncafes-offene-treffs",
-      "age": {
-        "minMonths": 3,
-        "maxMonths": 12
-      },
       "sessions": [
         {
           "start": "2027-09-09T10:00:00+02:00",
@@ -8508,34 +8502,34 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T00:04:27+01:00"
+      "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "0,00 €",
+      "age": {
+        "minMonths": 3,
+        "maxMonths": 12
+      }
     },
     {
       "id": "cjd2iyff",
       "providerId": "asg-bildungsforum",
       "venueId": "asg-bildungsforum-oberkassel",
       "title": "Spieltreff Oberkassel, Mi 09:30 ab 08.09.2027 (Elternstart NRW)",
-      "summary": "Offener Spieltreff im Rahmen von Elternstart NRW, zum Spielen und Austausch für Eltern mit kleinen Kindern.",
+      "summary": "Offenes Spielangebot im Rahmen von Elternstart NRW, bei dem Eltern mit kleinen Kindern miteinander spielen und sich austauschen.",
       "category": "krabbel-spielgruppen",
       "topics": [
         "spielgruppe",
         "eltern-kind-gruppe"
       ],
-      "format": "kurs",
+      "format": "regelmaessig",
       "registration": "ohne-anmeldung",
       "cost": "kostenlos",
-      "price": "0,00 €",
       "availability": {
         "status": "ohne-anmeldung",
-        "note": "keine Anmeldung nötig",
+        "note": "ohne Anmeldung, einfach vorbeikommen",
         "checkedAt": "2026-12-30T23:13:37+01:00"
       },
-      "url": "https://www.asg-bildungsforum.de/kurse/familie/elterncafes-offene-treffs/kurs/Elternstart-NRW-Offener-Spieltreff-fuer-Eltern-und-Babys-im-1-Lebensjahr/2702623220",
-      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/elterncafes-offene-treffs",
-      "age": {
-        "minMonths": 3,
-        "maxMonths": 12
-      },
+      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Elternstart-NRW-Offener-Spieltreff-fuer-Eltern-und-Babys-im-1-Lebensjahr/2702623220",
+      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
       "sessions": [
         {
           "start": "2027-09-08T09:30:00+02:00",
@@ -8586,8 +8580,13 @@
           "end": "2027-12-08T11:45:00+01:00"
         }
       ],
-      "endKnown": true,
-      "listedAt": "2026-12-29T00:04:27+01:00"
+      "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "0,00 €",
+      "age": {
+        "minMonths": 3,
+        "maxMonths": 36
+      },
+      "readTitle": "Elternstart NRW: Offener Spieltreff (Mi 9:30 Uhr, ab 08.09.)"
     },
     {
       "id": "xodbyjd1",
@@ -11380,11 +11379,6 @@
       "sourceUrl": "https://www.babybee-spielraum.de/duesseldorf",
       "sessions": [
         {
-          "start": "2026-12-30T09:30:00+01:00",
-          "end": "2026-12-30T18:15:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
-        {
           "start": "2026-12-31T09:30:00+01:00",
           "end": "2026-12-31T18:15:00+01:00",
           "maybeOff": "Weihnachtsferien"
@@ -12935,6 +12929,11 @@
           "start": "2027-12-30T09:30:00+01:00",
           "end": "2027-12-30T18:15:00+01:00",
           "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2027-12-31T09:30:00+01:00",
+          "end": "2027-12-31T18:15:00+01:00",
+          "maybeOff": "Weihnachtsferien"
         }
       ],
       "listedAt": "2026-12-29T00:04:27+01:00",
@@ -13587,11 +13586,6 @@
       "sourceUrl": "https://www.baeder-duesseldorf.de/kurse/schwimmkurse-fuer-kinder/babyschwimmen-ab-3-monaten/",
       "sessions": [
         {
-          "start": "2026-12-30T10:00:00+01:00",
-          "end": "2026-12-30T11:30:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
-        {
           "start": "2027-01-06T10:00:00+01:00",
           "end": "2027-01-06T11:30:00+01:00",
           "maybeOff": "Weihnachtsferien"
@@ -13840,11 +13834,6 @@
       "url": "https://www.baeder-duesseldorf.de/kurse/schwimmkurse-fuer-kinder/babyschwimmen-ab-3-monaten/",
       "sourceUrl": "https://www.baeder-duesseldorf.de/kurse/schwimmkurse-fuer-kinder/babyschwimmen-ab-3-monaten/",
       "sessions": [
-        {
-          "start": "2026-12-30T12:30:00+01:00",
-          "end": "2026-12-30T13:15:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
         {
           "start": "2027-01-06T12:30:00+01:00",
           "end": "2027-01-06T13:15:00+01:00",
@@ -22410,7 +22399,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "80,50 €",
       "availability": {
         "status": "warteliste",
         "note": "Schon voll, Warteliste über den Warenkorb möglich",
@@ -22418,10 +22406,6 @@
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/spielgruppen/kurs/Bewegung-und-Kreativitaet-Kleine-Entdecker-fuer-Kinder-im-Alter-von-2-3-Jahren/271-P224",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/spielgruppen",
-      "age": {
-        "minMonths": 24,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-13T16:00:00+01:00",
@@ -22465,7 +22449,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T00:04:27+01:00"
+      "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "80,50 €",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      }
     },
     {
       "id": "c80hxqw5",
@@ -23380,17 +23369,12 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "31,20 €",
       "availability": {
         "status": "warteliste",
         "checkedAt": "2026-12-30T23:13:37+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse/kurs/Bewegungsspiele-am-Samstag/271-2118",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
-      "age": {
-        "minMonths": 24,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-23T10:45:00+01:00",
@@ -23414,7 +23398,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-31T00:39:59+01:00"
+      "listedAt": "2026-12-31T00:39:59+01:00",
+      "price": "31,20 €",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      }
     },
     {
       "id": "uuxzu1dn",
@@ -24793,7 +24782,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenlos",
-      "price": "0,00 €",
       "availability": {
         "status": "frei",
         "note": "buchbar im Warenkorb",
@@ -24801,10 +24789,6 @@
       },
       "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen/kurs/Elternstart-NRW-Offener-Treff/271-1142",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
-      "age": {
-        "minMonths": 0,
-        "maxMonths": 12
-      },
       "sessions": [
         {
           "start": "2027-01-13T11:00:00+01:00",
@@ -24848,7 +24832,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-31T00:39:59+01:00"
+      "listedAt": "2026-12-31T00:39:59+01:00",
+      "price": "0,00 €",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 12
+      }
     },
     {
       "id": "22lnfwu4",
@@ -25777,7 +25766,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenlos",
-      "price": "0,00 €",
       "availability": {
         "status": "frei",
         "note": "buchbar im Warenkorb",
@@ -25808,7 +25796,8 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T00:04:27+01:00"
+      "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "0,00 €"
     },
     {
       "id": "qs3lxr0b",
@@ -25823,7 +25812,6 @@
       "format": "regelmaessig",
       "registration": "ohne-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "0,00 € Kursentgelt, Frühstücksumlage 4,50 €",
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Keine Anmeldung nötig",
@@ -25873,7 +25861,8 @@
           "end": "2027-03-17T11:00:00+01:00"
         }
       ],
-      "listedAt": "2026-12-31T00:39:59+01:00"
+      "listedAt": "2026-12-31T00:39:59+01:00",
+      "price": "0,00 € Kursentgelt, Frühstücksumlage 4,50 €"
     },
     {
       "id": "utsbk5mq",
@@ -33791,11 +33780,6 @@
       "sourceUrl": "https://www.ftv-duesseldorf.de/sportangebot/eltern-kind-turnen/",
       "sessions": [
         {
-          "start": "2026-12-30T16:00:00+01:00",
-          "end": "2026-12-30T17:00:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
-        {
           "start": "2027-01-06T16:00:00+01:00",
           "end": "2027-01-06T17:00:00+01:00",
           "maybeOff": "Weihnachtsferien"
@@ -39238,6 +39222,11 @@
           "start": "2027-12-24T17:00:00+01:00",
           "end": "2027-12-24T18:00:00+01:00",
           "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2027-12-31T17:00:00+01:00",
+          "end": "2027-12-31T18:00:00+01:00",
+          "maybeOff": "Weihnachtsferien"
         }
       ],
       "listedAt": "2026-12-29T00:04:27+01:00",
@@ -39517,11 +39506,6 @@
       "url": "https://www.gtv-sport.de/sportangebot-verein/eltern-kind-turnen/",
       "sourceUrl": "https://www.gtv-sport.de/sportangebot-verein/eltern-kind-turnen/",
       "sessions": [
-        {
-          "start": "2026-12-30T16:00:00+01:00",
-          "end": "2026-12-30T17:00:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
         {
           "start": "2027-01-06T16:00:00+01:00",
           "end": "2027-01-06T17:00:00+01:00",
@@ -40020,11 +40004,6 @@
       "url": "https://www.gtv-sport.de/sportangebot-verein/eltern-kind-turnen/",
       "sourceUrl": "https://www.gtv-sport.de/sportangebot-verein/eltern-kind-turnen/",
       "sessions": [
-        {
-          "start": "2026-12-30T17:00:00+01:00",
-          "end": "2026-12-30T18:00:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
         {
           "start": "2027-01-06T17:00:00+01:00",
           "end": "2027-01-06T18:00:00+01:00",
@@ -42832,13 +42811,13 @@
         "beratung",
         "beikost"
       ],
-      "format": "regelmaessig",
+      "format": "einmalig",
       "registration": "mit-anmeldung",
       "cost": "kostenlos",
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich bzw. Plätze frei",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
@@ -42846,18 +42825,70 @@
         {
           "start": "2027-02-02T16:45:00+01:00",
           "end": "2027-02-02T17:45:00+01:00"
-        },
+        }
+      ],
+      "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "kostenlos"
+    },
+    {
+      "id": "68k4r5ob",
+      "providerId": "kaiserswerther-familienakademie",
+      "venueId": "kaiserswerther-familienakademie",
+      "title": "Baby satt & zufrieden – kostenlose Beratung zu Stillen, Flasche und Beikost",
+      "summary": "Kostenlose Beratung zu Stillen, Flasche und Beikost für Eltern mit Babys. Einzeltermine, jeweils mit Anmeldung.",
+      "category": "babykurse",
+      "topics": [
+        "beratung",
+        "beikost"
+      ],
+      "format": "einmalig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenlos",
+      "price": "kostenlos",
+      "availability": {
+        "status": "frei",
+        "note": "Anmeldung möglich bzw. Plätze frei",
+        "checkedAt": "2026-12-31T00:56:07+01:00"
+      },
+      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+      "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+      "sessions": [
         {
           "start": "2027-03-02T16:45:00+01:00",
           "end": "2027-03-02T17:45:00+01:00"
-        },
+        }
+      ],
+      "listedAt": "2026-12-31T01:24:53+01:00"
+    },
+    {
+      "id": "36bxty4z",
+      "providerId": "kaiserswerther-familienakademie",
+      "venueId": "kaiserswerther-familienakademie",
+      "title": "Baby satt & zufrieden – kostenlose Beratung zu Stillen, Flasche und Beikost",
+      "summary": "Kostenlose Beratung zu Stillen, Flasche und Beikost für Eltern mit Babys. Einzeltermine, jeweils mit Anmeldung.",
+      "category": "babykurse",
+      "topics": [
+        "beratung",
+        "beikost"
+      ],
+      "format": "einmalig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenlos",
+      "price": "kostenlos",
+      "availability": {
+        "status": "frei",
+        "note": "Anmeldung möglich bzw. Plätze frei",
+        "checkedAt": "2026-12-31T00:56:07+01:00"
+      },
+      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+      "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+      "sessions": [
         {
           "start": "2027-04-06T16:45:00+02:00",
           "end": "2027-04-06T17:45:00+02:00"
         }
       ],
-      "listedAt": "2026-12-29T00:04:27+01:00",
-      "price": "kostenlos"
+      "listedAt": "2026-12-31T01:24:53+01:00"
     },
     {
       "id": "lsn70o5o",
@@ -42876,7 +42907,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze frei",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kategorie/Das+Baby+ist+da/10",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
@@ -42906,7 +42937,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze frei",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kategorie/Das+Baby+ist+da/10",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
@@ -42936,7 +42967,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze frei",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kategorie/Das+Baby+ist+da/10",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
@@ -42966,7 +42997,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze frei",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kategorie/Das+Baby+ist+da/10",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
@@ -42996,7 +43027,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze frei",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kategorie/Das+Baby+ist+da/10",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
@@ -43026,7 +43057,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze frei",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kategorie/Das+Baby+ist+da/10",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
@@ -43056,7 +43087,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze frei",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kategorie/Das+Baby+ist+da/10",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
@@ -43086,7 +43117,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Babymassage-fuer-Vaeter/27-3061",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
@@ -43137,18 +43168,39 @@
       "availability": {
         "status": "frei",
         "note": "Plätze frei",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
-      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Babymassage-fuer-Vaeter/27-3062",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
       "sessions": [
         {
           "start": "2027-04-17T13:30:00+02:00",
-          "end": "2027-04-17T14:30:00+02:00"
+          "end": "2027-04-17T15:00:00+02:00"
+        },
+        {
+          "start": "2027-04-24T13:30:00+02:00",
+          "end": "2027-04-24T15:00:00+02:00"
+        },
+        {
+          "start": "2027-05-08T13:30:00+02:00",
+          "end": "2027-05-08T15:00:00+02:00"
+        },
+        {
+          "start": "2027-05-15T13:30:00+02:00",
+          "end": "2027-05-15T15:00:00+02:00"
+        },
+        {
+          "start": "2027-05-22T13:30:00+02:00",
+          "end": "2027-05-22T15:00:00+02:00"
         }
       ],
-      "endKnown": false,
-      "listedAt": "2026-12-29T00:04:27+01:00"
+      "endKnown": true,
+      "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "73,00 €",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 6
+      }
     },
     {
       "id": "2u6eys9d",
@@ -43166,14 +43218,38 @@
       "availability": {
         "status": "frei",
         "note": "Plätze frei",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
-      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kategorie/Das+Baby+ist+da/10",
+      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Beckenbodentraining-Beckenboden-als-Kraftquelle/27-8803",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
       "sessions": [
         {
           "start": "2027-05-13T18:15:00+02:00",
           "end": "2027-05-13T19:15:00+02:00"
+        },
+        {
+          "start": "2027-05-20T18:15:00+02:00",
+          "end": "2027-05-20T19:15:00+02:00"
+        },
+        {
+          "start": "2027-06-03T18:15:00+02:00",
+          "end": "2027-06-03T19:15:00+02:00"
+        },
+        {
+          "start": "2027-06-10T18:15:00+02:00",
+          "end": "2027-06-10T19:15:00+02:00"
+        },
+        {
+          "start": "2027-06-17T18:15:00+02:00",
+          "end": "2027-06-17T19:15:00+02:00"
+        },
+        {
+          "start": "2027-06-24T18:15:00+02:00",
+          "end": "2027-06-24T19:15:00+02:00"
+        },
+        {
+          "start": "2027-07-01T18:15:00+02:00",
+          "end": "2027-07-01T19:15:00+02:00"
         },
         {
           "start": "2027-09-02T18:15:00+02:00",
@@ -43185,7 +43261,8 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T00:04:27+01:00"
+      "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "72,10 €"
     },
     {
       "id": "61k774oj",
@@ -43203,18 +43280,43 @@
       "availability": {
         "status": "frei",
         "note": "Plätze frei",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
-      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Beckenbodentraining-Beckenboden-als-Kraftquelle/27-8802",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
       "sessions": [
         {
           "start": "2027-03-04T18:15:00+01:00",
           "end": "2027-03-04T19:15:00+01:00"
+        },
+        {
+          "start": "2027-03-11T18:15:00+01:00",
+          "end": "2027-03-11T19:15:00+01:00"
+        },
+        {
+          "start": "2027-03-18T18:15:00+01:00",
+          "end": "2027-03-18T19:15:00+01:00"
+        },
+        {
+          "start": "2027-04-08T18:15:00+02:00",
+          "end": "2027-04-08T19:15:00+02:00"
+        },
+        {
+          "start": "2027-04-15T18:15:00+02:00",
+          "end": "2027-04-15T19:15:00+02:00"
+        },
+        {
+          "start": "2027-04-22T18:15:00+02:00",
+          "end": "2027-04-22T19:15:00+02:00"
+        },
+        {
+          "start": "2027-04-29T18:15:00+02:00",
+          "end": "2027-04-29T19:15:00+02:00"
         }
       ],
-      "endKnown": false,
-      "listedAt": "2026-12-29T00:04:27+01:00"
+      "endKnown": true,
+      "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "72,10 €"
     },
     {
       "id": "javqmjdr",
@@ -43232,7 +43334,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze frei",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Beckenbodentraining-Beckenboden-als-Kraftquelle/27-8801",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
@@ -43287,17 +43389,33 @@
       "availability": {
         "status": "frei",
         "note": "Plätze frei",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
-      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Elternstart-NRW-fuer-Muetter-und-Vaeter-mit-Babys-im-1-Lebensjahr/27-E-1202",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
       "sessions": [
         {
           "start": "2027-03-10T11:30:00+01:00",
-          "end": "2027-03-10T12:30:00+01:00"
+          "end": "2027-03-10T13:00:00+01:00"
+        },
+        {
+          "start": "2027-03-17T11:30:00+01:00",
+          "end": "2027-03-17T13:00:00+01:00"
+        },
+        {
+          "start": "2027-04-07T11:30:00+02:00",
+          "end": "2027-04-07T13:00:00+02:00"
+        },
+        {
+          "start": "2027-04-14T11:30:00+02:00",
+          "end": "2027-04-14T13:00:00+02:00"
+        },
+        {
+          "start": "2027-04-21T11:30:00+02:00",
+          "end": "2027-04-21T13:00:00+02:00"
         }
       ],
-      "endKnown": false,
+      "endKnown": true,
       "listedAt": "2026-12-29T00:04:27+01:00",
       "price": "kostenfrei (0,00 €)",
       "age": {
@@ -43322,7 +43440,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Elternstart-NRW-fuer-Muetter-und-Vaeter-mit-Babys-im-1-Lebensjahr/27-E-1201",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
@@ -43373,7 +43491,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Elternstart-NRW-fuer-Muetter-und-Vaeter-mit-Babys-im-1-Lebensjahr/26-E-1206",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
@@ -43408,6 +43526,209 @@
       }
     },
     {
+      "id": "8tdt4ja4",
+      "providerId": "kaiserswerther-familienakademie",
+      "venueId": "kaiserswerther-familienakademie",
+      "title": "Erste Hilfe für Säuglinge und Kleinkinder (Praxis)",
+      "summary": "Praxiskurs in Erster Hilfe für Säuglinge und Kleinkinder: Lagerung, Verbände und Wiederbelebung üben. Säuglinge dürfen zum Kurs mitgebracht werden.",
+      "category": "babykurse",
+      "topics": [
+        "erste-hilfe"
+      ],
+      "format": "einmalig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "Einzelanmeldung: 55,00 €",
+      "availability": {
+        "status": "frei",
+        "note": "Anmeldung möglich",
+        "checkedAt": "2026-12-31T00:56:07+01:00"
+      },
+      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Erste-Hilfe-fuer-Saeuglinge-und-Kleinkinder-Praxis/27-1602",
+      "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+      "sessions": [
+        {
+          "start": "2027-02-16T18:30:00+01:00",
+          "end": "2027-02-16T21:30:00+01:00"
+        }
+      ],
+      "listedAt": "2026-12-31T01:24:53+01:00"
+    },
+    {
+      "id": "k6awvgir",
+      "providerId": "kaiserswerther-familienakademie",
+      "venueId": "kaiserswerther-familienakademie",
+      "title": "Erste Hilfe für Säuglinge und Kleinkinder (Praxis)",
+      "summary": "Praxiskurs zur Ersten Hilfe bei Säuglingen und Kleinkindern: Wiederbelebung, richtige Lagerung, Verbände und Vorbeugung von Unfällen. Säuglinge dürfen zum Kurs mitgebracht werden. Jeder Termin wird einzeln gebucht.",
+      "category": "babykurse",
+      "topics": [
+        "erste-hilfe"
+      ],
+      "format": "einmalig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "Einzelanmeldung: 55,00 €",
+      "availability": {
+        "status": "frei",
+        "note": "Plätze frei",
+        "checkedAt": "2026-12-31T00:56:07+01:00"
+      },
+      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Erste-Hilfe-fuer-Saeuglinge-und-Kleinkinder-Praxis/27-1603",
+      "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+      "sessions": [
+        {
+          "start": "2027-03-16T18:30:00+01:00",
+          "end": "2027-03-16T21:30:00+01:00"
+        }
+      ],
+      "listedAt": "2026-12-31T01:24:53+01:00"
+    },
+    {
+      "id": "kq4hx9kg",
+      "providerId": "kaiserswerther-familienakademie",
+      "venueId": "kaiserswerther-familienakademie",
+      "title": "Erste Hilfe für Säuglinge und Kleinkinder (Praxis)",
+      "summary": "Praxiskurs zur Ersten Hilfe bei Säuglingen und Kleinkindern: Wiederbelebung, richtige Lagerung, Verbände und Vorbeugung von Unfällen. Säuglinge dürfen zum Kurs mitgebracht werden. Jeder Termin wird einzeln gebucht.",
+      "category": "babykurse",
+      "topics": [
+        "erste-hilfe"
+      ],
+      "format": "einmalig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "Einzelanmeldung: 55,00 €",
+      "availability": {
+        "status": "frei",
+        "note": "Plätze frei",
+        "checkedAt": "2026-12-31T00:56:07+01:00"
+      },
+      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Erste-Hilfe-fuer-Saeuglinge-und-Kleinkinder-Praxis/27-1603",
+      "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+      "sessions": [
+        {
+          "start": "2027-04-13T18:30:00+02:00",
+          "end": "2027-04-13T21:30:00+02:00"
+        }
+      ],
+      "listedAt": "2026-12-31T01:24:53+01:00"
+    },
+    {
+      "id": "ccp68308",
+      "providerId": "kaiserswerther-familienakademie",
+      "venueId": "kaiserswerther-familienakademie",
+      "title": "Erste Hilfe für Säuglinge und Kleinkinder (Praxis)",
+      "summary": "Praxiskurs zur Ersten Hilfe bei Säuglingen und Kleinkindern: Wiederbelebung, richtige Lagerung, Verbände und Vorbeugung. Säuglinge dürfen mitgebracht werden.",
+      "category": "babykurse",
+      "topics": [
+        "erste-hilfe"
+      ],
+      "format": "einmalig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "Einzelanmeldung: 55,00 €",
+      "availability": {
+        "status": "frei",
+        "note": "Plätze frei",
+        "checkedAt": "2026-12-31T00:56:07+01:00"
+      },
+      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Erste-Hilfe-fuer-Saeuglinge-und-Kleinkinder-Praxis/27-1605",
+      "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+      "sessions": [
+        {
+          "start": "2027-05-11T18:30:00+02:00",
+          "end": "2027-05-11T21:30:00+02:00"
+        }
+      ],
+      "listedAt": "2026-12-31T01:24:53+01:00"
+    },
+    {
+      "id": "mxf7c21t",
+      "providerId": "kaiserswerther-familienakademie",
+      "venueId": "kaiserswerther-familienakademie",
+      "title": "Erste Hilfe für Säuglinge und Kleinkinder (Praxis)",
+      "summary": "Praxiskurs zur Ersten Hilfe bei Säuglingen und Kleinkindern: Wiederbelebung, richtige Lagerung, Verbände und Vorbeugung. Säuglinge dürfen mitgebracht werden.",
+      "category": "babykurse",
+      "topics": [
+        "erste-hilfe"
+      ],
+      "format": "einmalig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "Einzelanmeldung: 55,00 €",
+      "availability": {
+        "status": "frei",
+        "note": "Plätze frei",
+        "checkedAt": "2026-12-31T00:56:07+01:00"
+      },
+      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Erste-Hilfe-fuer-Saeuglinge-und-Kleinkinder-Praxis/27-1605",
+      "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+      "sessions": [
+        {
+          "start": "2027-06-15T18:30:00+02:00",
+          "end": "2027-06-15T21:30:00+02:00"
+        }
+      ],
+      "listedAt": "2026-12-31T01:24:53+01:00"
+    },
+    {
+      "id": "a6ymvvll",
+      "providerId": "kaiserswerther-familienakademie",
+      "venueId": "kaiserswerther-familienakademie",
+      "title": "Erste Hilfe für Säuglinge und Kleinkinder (Praxis)",
+      "summary": "Praxiskurs zur Ersten Hilfe bei Säuglingen und Kleinkindern: Wiederbelebung, richtige Lagerung, Verbände und Vorbeugung. Säuglinge dürfen mitgebracht werden.",
+      "category": "babykurse",
+      "topics": [
+        "erste-hilfe"
+      ],
+      "format": "einmalig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "Einzelanmeldung: 55,00 €",
+      "availability": {
+        "status": "frei",
+        "note": "Plätze frei",
+        "checkedAt": "2026-12-31T00:56:07+01:00"
+      },
+      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Erste-Hilfe-fuer-Saeuglinge-und-Kleinkinder-Praxis/27-1605",
+      "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+      "sessions": [
+        {
+          "start": "2027-07-06T18:30:00+02:00",
+          "end": "2027-07-06T21:30:00+02:00"
+        }
+      ],
+      "listedAt": "2026-12-31T01:24:53+01:00"
+    },
+    {
+      "id": "zvkd0qep",
+      "providerId": "kaiserswerther-familienakademie",
+      "venueId": "kaiserswerther-familienakademie",
+      "title": "Erste Hilfe für Säuglinge und Kleinkinder (Praxis), 26.01.27",
+      "summary": "Praxiskurs zu Erster Hilfe bei Säuglingen und Kleinkindern: Notfälle, Wiederbelebung, Lagerung und Verbände. Säuglinge dürfen zum Kurs mitgebracht werden.",
+      "category": "babykurse",
+      "topics": [
+        "erste-hilfe"
+      ],
+      "format": "einmalig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "Einzelanmeldung: 55,00 €",
+      "availability": {
+        "status": "warteliste",
+        "note": "Anmeldung auf Warteliste",
+        "checkedAt": "2026-12-31T00:56:07+01:00"
+      },
+      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Erste-Hilfe-fuer-Saeuglinge-und-Kleinkinder-Praxis/27-1601",
+      "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+      "sessions": [
+        {
+          "start": "2027-01-26T18:30:00+01:00",
+          "end": "2027-01-26T21:30:00+01:00"
+        }
+      ],
+      "listedAt": "2026-12-31T01:24:53+01:00"
+    },
+    {
       "id": "8oq39zrb",
       "providerId": "kaiserswerther-familienakademie",
       "venueId": "kaiserswerther-familienakademie",
@@ -43424,21 +43745,50 @@
       "availability": {
         "status": "ausgebucht",
         "note": "Anmeldung auf Warteliste",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
-      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Gut-durchs-erste-Lebensjahr-Babys-geb-Juni-Aug-26/27-3011",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
       "sessions": [
         {
           "start": "2027-02-15T11:45:00+01:00",
-          "end": "2027-02-15T12:45:00+01:00"
+          "end": "2027-02-15T13:15:00+01:00"
+        },
+        {
+          "start": "2027-02-22T11:45:00+01:00",
+          "end": "2027-02-22T13:15:00+01:00"
+        },
+        {
+          "start": "2027-03-01T11:45:00+01:00",
+          "end": "2027-03-01T13:15:00+01:00"
+        },
+        {
+          "start": "2027-03-08T11:45:00+01:00",
+          "end": "2027-03-08T13:15:00+01:00"
+        },
+        {
+          "start": "2027-03-15T11:45:00+01:00",
+          "end": "2027-03-15T13:15:00+01:00"
+        },
+        {
+          "start": "2027-03-29T11:45:00+02:00",
+          "end": "2027-03-29T13:15:00+02:00"
+        },
+        {
+          "start": "2027-04-05T11:45:00+02:00",
+          "end": "2027-04-05T13:15:00+02:00"
+        },
+        {
+          "start": "2027-04-12T11:45:00+02:00",
+          "end": "2027-04-12T13:15:00+02:00"
         }
       ],
-      "endKnown": false,
+      "endKnown": true,
       "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "109,00 €",
       "age": {
-        "minMonths": 0,
-        "maxMonths": 12
+        "minMonths": 5,
+        "maxMonths": 8
       }
     },
     {
@@ -43458,7 +43808,7 @@
       "availability": {
         "status": "wenige",
         "note": "fast ausgebucht",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Gut-durchs-erste-Lebensjahr-Babys-geb-Juni-Aug-26/26-3021",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
@@ -43496,8 +43846,8 @@
       "listedAt": "2026-12-29T00:04:27+01:00",
       "price": "95,00 €",
       "age": {
-        "minMonths": 0,
-        "maxMonths": 12
+        "minMonths": 3,
+        "maxMonths": 5
       }
     },
     {
@@ -43517,7 +43867,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Gut-durchs-erste-Lebensjahr-Babys-geb-Juni-Aug-26/26-3016",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
@@ -43555,8 +43905,8 @@
       "listedAt": "2026-12-29T00:04:27+01:00",
       "price": "95,00 €",
       "age": {
-        "minMonths": 0,
-        "maxMonths": 12
+        "minMonths": 3,
+        "maxMonths": 5
       }
     },
     {
@@ -43575,18 +43925,47 @@
       "availability": {
         "status": "frei",
         "note": "Plätze frei",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
-      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kategorie/Das+Baby+ist+da/10",
+      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Gut-durchs-erste-Lebensjahr-Babys-geb-Juni-Aug-26/27-3012",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
       "sessions": [
         {
           "start": "2027-04-19T11:45:00+02:00",
-          "end": "2027-04-19T12:45:00+02:00"
+          "end": "2027-04-19T13:15:00+02:00"
+        },
+        {
+          "start": "2027-04-26T11:45:00+02:00",
+          "end": "2027-04-26T13:15:00+02:00"
+        },
+        {
+          "start": "2027-05-03T11:45:00+02:00",
+          "end": "2027-05-03T13:15:00+02:00"
+        },
+        {
+          "start": "2027-05-10T11:45:00+02:00",
+          "end": "2027-05-10T13:15:00+02:00"
+        },
+        {
+          "start": "2027-05-24T11:45:00+02:00",
+          "end": "2027-05-24T13:15:00+02:00"
+        },
+        {
+          "start": "2027-05-31T11:45:00+02:00",
+          "end": "2027-05-31T13:15:00+02:00"
+        },
+        {
+          "start": "2027-06-07T11:45:00+02:00",
+          "end": "2027-06-07T13:15:00+02:00"
+        },
+        {
+          "start": "2027-06-14T11:45:00+02:00",
+          "end": "2027-06-14T13:15:00+02:00"
         }
       ],
-      "endKnown": false,
+      "endKnown": true,
       "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "109,00 €",
       "age": {
         "minMonths": 7,
         "maxMonths": 10
@@ -43609,21 +43988,42 @@
       "availability": {
         "status": "frei",
         "note": "Plätze frei",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
-      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Gut-durchs-erste-Lebensjahr-Babys-geb-Maerz-Mai-2026/27-3001",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
       "sessions": [
         {
           "start": "2027-02-16T13:30:00+01:00",
-          "end": "2027-02-16T14:30:00+01:00"
+          "end": "2027-02-16T15:00:00+01:00"
+        },
+        {
+          "start": "2027-02-23T13:30:00+01:00",
+          "end": "2027-02-23T15:00:00+01:00"
+        },
+        {
+          "start": "2027-03-02T13:30:00+01:00",
+          "end": "2027-03-02T15:00:00+01:00"
+        },
+        {
+          "start": "2027-03-09T13:30:00+01:00",
+          "end": "2027-03-09T15:00:00+01:00"
+        },
+        {
+          "start": "2027-03-16T13:30:00+01:00",
+          "end": "2027-03-16T15:00:00+01:00"
+        },
+        {
+          "start": "2027-03-23T13:30:00+01:00",
+          "end": "2027-03-23T15:00:00+01:00"
         }
       ],
-      "endKnown": false,
+      "endKnown": true,
       "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "82,00 €",
       "age": {
-        "minMonths": 0,
-        "maxMonths": 12
+        "minMonths": 8,
+        "maxMonths": 11
       }
     },
     {
@@ -43643,7 +44043,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "Anmeldung auf Warteliste",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Gut-durchs-erste-Lebensjahr-Babys-geb-Maerz-Mai-2026/26-3007",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
@@ -43685,8 +44085,8 @@
       "listedAt": "2026-12-29T00:04:27+01:00",
       "price": "109,00 €",
       "age": {
-        "minMonths": 0,
-        "maxMonths": 12
+        "minMonths": 6,
+        "maxMonths": 9
       }
     },
     {
@@ -43706,18 +44106,47 @@
       "availability": {
         "status": "frei",
         "note": "Plätze frei",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
-      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Gut-durchs-erste-Lebensjahr-Babys-geb-Okt-Dez-2026/27-3002",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
       "sessions": [
         {
           "start": "2027-04-06T13:30:00+02:00",
-          "end": "2027-04-06T14:30:00+02:00"
+          "end": "2027-04-06T15:00:00+02:00"
+        },
+        {
+          "start": "2027-04-13T13:30:00+02:00",
+          "end": "2027-04-13T15:00:00+02:00"
+        },
+        {
+          "start": "2027-04-20T13:30:00+02:00",
+          "end": "2027-04-20T15:00:00+02:00"
+        },
+        {
+          "start": "2027-04-27T13:30:00+02:00",
+          "end": "2027-04-27T15:00:00+02:00"
+        },
+        {
+          "start": "2027-05-04T13:30:00+02:00",
+          "end": "2027-05-04T15:00:00+02:00"
+        },
+        {
+          "start": "2027-05-11T13:30:00+02:00",
+          "end": "2027-05-11T15:00:00+02:00"
+        },
+        {
+          "start": "2027-05-18T13:30:00+02:00",
+          "end": "2027-05-18T15:00:00+02:00"
+        },
+        {
+          "start": "2027-05-25T13:30:00+02:00",
+          "end": "2027-05-25T15:00:00+02:00"
         }
       ],
-      "endKnown": false,
+      "endKnown": true,
       "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "109,00 €",
       "age": {
         "minMonths": 3,
         "maxMonths": 6
@@ -43740,18 +44169,47 @@
       "availability": {
         "status": "frei",
         "note": "Plätze frei",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
-      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Kleine-Klangentdecker-I-10-17-M/27-3511",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
       "sessions": [
         {
           "start": "2027-02-01T14:45:00+01:00",
           "end": "2027-02-01T15:45:00+01:00"
+        },
+        {
+          "start": "2027-02-08T14:45:00+01:00",
+          "end": "2027-02-08T15:45:00+01:00"
+        },
+        {
+          "start": "2027-02-15T14:45:00+01:00",
+          "end": "2027-02-15T15:45:00+01:00"
+        },
+        {
+          "start": "2027-02-22T14:45:00+01:00",
+          "end": "2027-02-22T15:45:00+01:00"
+        },
+        {
+          "start": "2027-03-01T14:45:00+01:00",
+          "end": "2027-03-01T15:45:00+01:00"
+        },
+        {
+          "start": "2027-03-08T14:45:00+01:00",
+          "end": "2027-03-08T15:45:00+01:00"
+        },
+        {
+          "start": "2027-03-15T14:45:00+01:00",
+          "end": "2027-03-15T15:45:00+01:00"
+        },
+        {
+          "start": "2027-03-22T14:45:00+01:00",
+          "end": "2027-03-22T15:45:00+01:00"
         }
       ],
-      "endKnown": false,
+      "endKnown": true,
       "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "85,00 €",
       "age": {
         "minMonths": 10,
         "maxMonths": 17
@@ -43774,7 +44232,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "Anmeldung auf Warteliste",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Kleine-Klangentdecker-I-10-17-M/26-3516",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
@@ -43821,18 +44279,47 @@
       "availability": {
         "status": "frei",
         "note": "Plätze frei",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
-      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Kleine-Klangentdecker-II-15-25-J/27-3521",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
       "sessions": [
         {
           "start": "2027-02-01T15:45:00+01:00",
           "end": "2027-02-01T16:45:00+01:00"
+        },
+        {
+          "start": "2027-02-08T15:45:00+01:00",
+          "end": "2027-02-08T16:45:00+01:00"
+        },
+        {
+          "start": "2027-02-15T15:45:00+01:00",
+          "end": "2027-02-15T16:45:00+01:00"
+        },
+        {
+          "start": "2027-02-22T15:45:00+01:00",
+          "end": "2027-02-22T16:45:00+01:00"
+        },
+        {
+          "start": "2027-03-01T15:45:00+01:00",
+          "end": "2027-03-01T16:45:00+01:00"
+        },
+        {
+          "start": "2027-03-08T15:45:00+01:00",
+          "end": "2027-03-08T16:45:00+01:00"
+        },
+        {
+          "start": "2027-03-15T15:45:00+01:00",
+          "end": "2027-03-15T16:45:00+01:00"
+        },
+        {
+          "start": "2027-03-22T15:45:00+01:00",
+          "end": "2027-03-22T16:45:00+01:00"
         }
       ],
-      "endKnown": false,
+      "endKnown": true,
       "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "85,00 €",
       "age": {
         "minMonths": 18,
         "maxMonths": 30
@@ -43855,7 +44342,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Kleine-Klangentdecker-II-15-25-J/26-3526",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
@@ -43902,26 +44389,47 @@
       "availability": {
         "status": "frei",
         "note": "Plätze frei",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
-      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kategorie/Das+Baby+ist+da/10",
+      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Mama-Yoga-mit-Baby/27-2503",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
       "sessions": [
         {
           "start": "2027-05-20T12:45:00+02:00",
-          "end": "2027-05-20T13:45:00+02:00"
+          "end": "2027-05-20T14:00:00+02:00"
+        },
+        {
+          "start": "2027-06-03T12:45:00+02:00",
+          "end": "2027-06-03T14:00:00+02:00"
+        },
+        {
+          "start": "2027-06-10T12:45:00+02:00",
+          "end": "2027-06-10T14:00:00+02:00"
+        },
+        {
+          "start": "2027-06-17T12:45:00+02:00",
+          "end": "2027-06-17T14:00:00+02:00"
+        },
+        {
+          "start": "2027-06-24T12:45:00+02:00",
+          "end": "2027-06-24T14:00:00+02:00"
+        },
+        {
+          "start": "2027-07-01T12:45:00+02:00",
+          "end": "2027-07-01T14:00:00+02:00"
         },
         {
           "start": "2027-09-02T12:45:00+02:00",
-          "end": "2027-09-02T13:45:00+02:00"
+          "end": "2027-09-02T14:00:00+02:00"
         },
         {
           "start": "2027-11-11T12:45:00+01:00",
-          "end": "2027-11-11T13:45:00+01:00"
+          "end": "2027-11-11T14:00:00+01:00"
         }
       ],
       "endKnown": true,
       "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "72,00 €",
       "age": {
         "minMonths": 0,
         "maxMonths": 12
@@ -43943,18 +44451,43 @@
       "availability": {
         "status": "frei",
         "note": "Plätze frei",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
-      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Mama-Yoga-mit-Baby/27-2502",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
       "sessions": [
         {
           "start": "2027-03-04T12:45:00+01:00",
-          "end": "2027-03-04T13:45:00+01:00"
+          "end": "2027-03-04T14:00:00+01:00"
+        },
+        {
+          "start": "2027-03-11T12:45:00+01:00",
+          "end": "2027-03-11T14:00:00+01:00"
+        },
+        {
+          "start": "2027-03-18T12:45:00+01:00",
+          "end": "2027-03-18T14:00:00+01:00"
+        },
+        {
+          "start": "2027-04-08T12:45:00+02:00",
+          "end": "2027-04-08T14:00:00+02:00"
+        },
+        {
+          "start": "2027-04-15T12:45:00+02:00",
+          "end": "2027-04-15T14:00:00+02:00"
+        },
+        {
+          "start": "2027-04-22T12:45:00+02:00",
+          "end": "2027-04-22T14:00:00+02:00"
         }
       ],
-      "endKnown": false,
-      "listedAt": "2026-12-29T00:04:27+01:00"
+      "endKnown": true,
+      "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "72,00 €",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 12
+      }
     },
     {
       "id": "j3voq2kw",
@@ -43972,7 +44505,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "Anmeldung auf Warteliste",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Mama-Yoga-mit-Baby/27-2501",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
@@ -44027,26 +44560,47 @@
       "availability": {
         "status": "frei",
         "note": "Plätze frei",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
-      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kategorie/Das+Baby+ist+da/10",
+      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/MamaFit-BabyLove-Rueckbildungskurs-mit-Babymassage/27-2203",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
       "sessions": [
         {
           "start": "2027-05-25T10:30:00+02:00",
-          "end": "2027-05-25T11:30:00+02:00"
+          "end": "2027-05-25T11:45:00+02:00"
         },
         {
-          "start": "2027-08-31T10:30:00+02:00",
-          "end": "2027-08-31T11:30:00+02:00"
+          "start": "2027-06-01T10:30:00+02:00",
+          "end": "2027-06-01T11:45:00+02:00"
+        },
+        {
+          "start": "2027-06-08T10:30:00+02:00",
+          "end": "2027-06-08T11:45:00+02:00"
+        },
+        {
+          "start": "2027-06-15T10:30:00+02:00",
+          "end": "2027-06-15T11:45:00+02:00"
+        },
+        {
+          "start": "2027-06-22T10:30:00+02:00",
+          "end": "2027-06-22T11:45:00+02:00"
+        },
+        {
+          "start": "2027-06-29T10:30:00+02:00",
+          "end": "2027-06-29T11:45:00+02:00"
+        },
+        {
+          "start": "2027-07-06T10:30:00+02:00",
+          "end": "2027-07-06T11:45:00+02:00"
         },
         {
           "start": "2027-11-09T10:30:00+01:00",
-          "end": "2027-11-09T11:30:00+01:00"
+          "end": "2027-11-09T11:45:00+01:00"
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T00:04:27+01:00"
+      "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "119,00 €"
     },
     {
       "id": "yo2mevw8",
@@ -44065,26 +44619,51 @@
       "availability": {
         "status": "frei",
         "note": "Plätze frei",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
-      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kategorie/Das+Baby+ist+da/10",
+      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/MamaFit-BabyLove-Rueckbildungskurs-mit-Babymassage/27-2213",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
       "sessions": [
         {
           "start": "2027-05-13T11:15:00+02:00",
-          "end": "2027-05-13T12:15:00+02:00"
+          "end": "2027-05-13T12:30:00+02:00"
+        },
+        {
+          "start": "2027-05-20T11:15:00+02:00",
+          "end": "2027-05-20T12:30:00+02:00"
+        },
+        {
+          "start": "2027-06-03T11:15:00+02:00",
+          "end": "2027-06-03T12:30:00+02:00"
+        },
+        {
+          "start": "2027-06-10T11:15:00+02:00",
+          "end": "2027-06-10T12:30:00+02:00"
+        },
+        {
+          "start": "2027-06-17T11:15:00+02:00",
+          "end": "2027-06-17T12:30:00+02:00"
+        },
+        {
+          "start": "2027-06-24T11:15:00+02:00",
+          "end": "2027-06-24T12:30:00+02:00"
+        },
+        {
+          "start": "2027-07-01T11:15:00+02:00",
+          "end": "2027-07-01T12:30:00+02:00"
         },
         {
           "start": "2027-09-02T11:15:00+02:00",
-          "end": "2027-09-02T12:15:00+02:00"
+          "end": "2027-09-02T12:30:00+02:00"
         },
         {
           "start": "2027-11-11T11:15:00+01:00",
-          "end": "2027-11-11T12:15:00+01:00"
+          "end": "2027-11-11T12:30:00+01:00"
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T00:04:27+01:00"
+      "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "119,00 €"
     },
     {
       "id": "z2f1gu2p",
@@ -44103,18 +44682,43 @@
       "availability": {
         "status": "frei",
         "note": "Plätze frei",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
-      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/MamaFit-BabyLove-Rueckbildungskurs-mit-Babymassage/27-2202",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
       "sessions": [
         {
           "start": "2027-03-02T10:30:00+01:00",
-          "end": "2027-03-02T11:30:00+01:00"
+          "end": "2027-03-02T11:45:00+01:00"
+        },
+        {
+          "start": "2027-03-09T10:30:00+01:00",
+          "end": "2027-03-09T11:45:00+01:00"
+        },
+        {
+          "start": "2027-03-16T10:30:00+01:00",
+          "end": "2027-03-16T11:45:00+01:00"
+        },
+        {
+          "start": "2027-04-06T10:30:00+02:00",
+          "end": "2027-04-06T11:45:00+02:00"
+        },
+        {
+          "start": "2027-04-13T10:30:00+02:00",
+          "end": "2027-04-13T11:45:00+02:00"
+        },
+        {
+          "start": "2027-04-20T10:30:00+02:00",
+          "end": "2027-04-20T11:45:00+02:00"
+        },
+        {
+          "start": "2027-04-27T10:30:00+02:00",
+          "end": "2027-04-27T11:45:00+02:00"
         }
       ],
-      "endKnown": false,
-      "listedAt": "2026-12-29T00:04:27+01:00"
+      "endKnown": true,
+      "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "119,00 €"
     },
     {
       "id": "r6j6jb3m",
@@ -44133,7 +44737,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/MamaFit-BabyLove-Rueckbildungskurs-mit-Babymassage/27-2211",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
@@ -44188,7 +44792,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/MamaFit-BabyLove-Rueckbildungskurs-mit-Babymassage/27-2201",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
@@ -44239,18 +44843,98 @@
       "availability": {
         "status": "frei",
         "note": "Plätze frei",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
-      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/MamaFit-BabyLove-Rueckbildungskurs-mit-Babymassage/27-2212",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
       "sessions": [
         {
           "start": "2027-02-25T11:15:00+01:00",
-          "end": "2027-02-25T12:15:00+01:00"
+          "end": "2027-02-25T12:30:00+01:00"
+        },
+        {
+          "start": "2027-03-04T11:15:00+01:00",
+          "end": "2027-03-04T12:30:00+01:00"
+        },
+        {
+          "start": "2027-03-11T11:15:00+01:00",
+          "end": "2027-03-11T12:30:00+01:00"
+        },
+        {
+          "start": "2027-04-08T11:15:00+02:00",
+          "end": "2027-04-08T12:30:00+02:00"
+        },
+        {
+          "start": "2027-04-15T11:15:00+02:00",
+          "end": "2027-04-15T12:30:00+02:00"
+        },
+        {
+          "start": "2027-04-22T11:15:00+02:00",
+          "end": "2027-04-22T12:30:00+02:00"
+        },
+        {
+          "start": "2027-04-29T11:15:00+02:00",
+          "end": "2027-04-29T12:30:00+02:00"
         }
       ],
-      "endKnown": false,
-      "listedAt": "2026-12-29T00:04:27+01:00"
+      "endKnown": true,
+      "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "119,00 €"
+    },
+    {
+      "id": "ir8ljfyq",
+      "providerId": "kaiserswerther-familienakademie",
+      "venueId": "kaiserswerther-familienakademie",
+      "title": "MamaFit & BabyLove, Rückbildung mit Babymassage (Aug.–Okt. 2027)",
+      "summary": "Rückbildungsgymnastik für Mütter mindestens 6 Wochen nach der Geburt, danach Babymassage gemeinsam mit dem Baby. Großes Handtuch und Babyöl mitbringen.",
+      "category": "bewegung",
+      "topics": [
+        "rueckbildung",
+        "babymassage"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "119,00 €",
+      "availability": {
+        "status": "frei",
+        "note": "Plätze frei",
+        "checkedAt": "2026-12-31T00:56:07+01:00"
+      },
+      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/MamaFit-BabyLove-Rueckbildungskurs-mit-Babymassage/27-2204",
+      "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+      "sessions": [
+        {
+          "start": "2027-08-31T10:30:00+02:00",
+          "end": "2027-08-31T11:45:00+02:00"
+        },
+        {
+          "start": "2027-09-07T10:30:00+02:00",
+          "end": "2027-09-07T11:45:00+02:00"
+        },
+        {
+          "start": "2027-09-14T10:30:00+02:00",
+          "end": "2027-09-14T11:45:00+02:00"
+        },
+        {
+          "start": "2027-09-21T10:30:00+02:00",
+          "end": "2027-09-21T11:45:00+02:00"
+        },
+        {
+          "start": "2027-09-28T10:30:00+02:00",
+          "end": "2027-09-28T11:45:00+02:00"
+        },
+        {
+          "start": "2027-10-05T10:30:00+02:00",
+          "end": "2027-10-05T11:45:00+02:00"
+        },
+        {
+          "start": "2027-10-12T10:30:00+02:00",
+          "end": "2027-10-12T11:45:00+02:00"
+        }
+      ],
+      "endKnown": true,
+      "listedAt": "2026-12-31T01:24:53+01:00"
     },
     {
       "id": "60twm4nd",
@@ -44264,37 +44948,38 @@
       ],
       "format": "regelmaessig",
       "registration": "mit-anmeldung",
-      "cost": "kostenpflichtig",
+      "cost": "kostenlos",
       "availability": {
         "status": "frei",
         "note": "Plätze frei bzw. Anmeldung möglich, je Termin",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
       "sessions": [
         {
           "start": "2027-01-20T13:15:00+01:00",
-          "end": "2027-01-20T14:15:00+01:00"
+          "end": "2027-01-20T14:45:00+01:00"
         },
         {
           "start": "2027-01-27T13:15:00+01:00",
-          "end": "2027-01-27T14:15:00+01:00"
+          "end": "2027-01-27T14:45:00+01:00"
         },
         {
           "start": "2027-02-03T13:15:00+01:00",
-          "end": "2027-02-03T14:15:00+01:00"
+          "end": "2027-02-03T14:45:00+01:00"
         },
         {
           "start": "2027-02-17T13:15:00+01:00",
-          "end": "2027-02-17T14:15:00+01:00"
+          "end": "2027-02-17T14:45:00+01:00"
         },
         {
           "start": "2027-02-24T13:15:00+01:00",
-          "end": "2027-02-24T14:15:00+01:00"
+          "end": "2027-02-24T14:45:00+01:00"
         }
       ],
       "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "0,00 €",
       "age": {
         "minMonths": 0,
         "maxMonths": 12
@@ -44316,18 +45001,43 @@
       "availability": {
         "status": "ausgebucht",
         "note": "Anmeldung auf Warteliste",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
-      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/PEKiP-Babys-geb-Mai-Juli-2026/27-3112",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
       "sessions": [
         {
           "start": "2027-03-04T09:00:00+01:00",
-          "end": "2027-03-04T10:00:00+01:00"
+          "end": "2027-03-04T10:30:00+01:00"
+        },
+        {
+          "start": "2027-03-11T09:00:00+01:00",
+          "end": "2027-03-11T10:30:00+01:00"
+        },
+        {
+          "start": "2027-03-18T09:00:00+01:00",
+          "end": "2027-03-18T10:30:00+01:00"
+        },
+        {
+          "start": "2027-04-08T09:00:00+02:00",
+          "end": "2027-04-08T10:30:00+02:00"
+        },
+        {
+          "start": "2027-04-15T09:00:00+02:00",
+          "end": "2027-04-15T10:30:00+02:00"
+        },
+        {
+          "start": "2027-04-22T09:00:00+02:00",
+          "end": "2027-04-22T10:30:00+02:00"
+        },
+        {
+          "start": "2027-04-29T09:00:00+02:00",
+          "end": "2027-04-29T10:30:00+02:00"
         }
       ],
-      "endKnown": false,
+      "endKnown": true,
       "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "101,00 €",
       "age": {
         "minMonths": 7,
         "maxMonths": 10
@@ -44349,7 +45059,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "Anmeldung auf Warteliste",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/PEKiP-Babys-geb-Mai-Juli-2026/27-3111",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
@@ -44411,18 +45121,47 @@
       "availability": {
         "status": "frei",
         "note": "Plätze frei",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
-      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/PEKiP-Babys-geb-Okt-Dez-2026/27-3122",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
       "sessions": [
         {
           "start": "2027-03-04T10:30:00+01:00",
-          "end": "2027-03-04T11:30:00+01:00"
+          "end": "2027-03-04T12:00:00+01:00"
+        },
+        {
+          "start": "2027-03-11T10:30:00+01:00",
+          "end": "2027-03-11T12:00:00+01:00"
+        },
+        {
+          "start": "2027-03-18T10:30:00+01:00",
+          "end": "2027-03-18T12:00:00+01:00"
+        },
+        {
+          "start": "2027-03-25T10:30:00+01:00",
+          "end": "2027-03-25T12:00:00+01:00"
+        },
+        {
+          "start": "2027-04-01T10:30:00+02:00",
+          "end": "2027-04-01T12:00:00+02:00"
+        },
+        {
+          "start": "2027-04-08T10:30:00+02:00",
+          "end": "2027-04-08T12:00:00+02:00"
+        },
+        {
+          "start": "2027-04-15T10:30:00+02:00",
+          "end": "2027-04-15T12:00:00+02:00"
+        },
+        {
+          "start": "2027-04-22T10:30:00+02:00",
+          "end": "2027-04-22T12:00:00+02:00"
         }
       ],
-      "endKnown": false,
+      "endKnown": true,
       "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "115,00 €",
       "age": {
         "minMonths": 2,
         "maxMonths": 5
@@ -44444,7 +45183,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/PEKiP-Babys-geb-Okt-Dez-2026/27-3121",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
@@ -44506,18 +45245,43 @@
       "availability": {
         "status": "ausgebucht",
         "note": "Anmeldung auf Warteliste",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
-      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/PEKiP-Babys-geb-Sept--Nov-2026/27-3132",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
       "sessions": [
         {
           "start": "2027-03-04T12:15:00+01:00",
-          "end": "2027-03-04T13:15:00+01:00"
+          "end": "2027-03-04T13:45:00+01:00"
+        },
+        {
+          "start": "2027-03-11T12:15:00+01:00",
+          "end": "2027-03-11T13:45:00+01:00"
+        },
+        {
+          "start": "2027-03-18T12:15:00+01:00",
+          "end": "2027-03-18T13:45:00+01:00"
+        },
+        {
+          "start": "2027-04-08T12:15:00+02:00",
+          "end": "2027-04-08T13:45:00+02:00"
+        },
+        {
+          "start": "2027-04-15T12:15:00+02:00",
+          "end": "2027-04-15T13:45:00+02:00"
+        },
+        {
+          "start": "2027-04-22T12:15:00+02:00",
+          "end": "2027-04-22T13:45:00+02:00"
+        },
+        {
+          "start": "2027-04-29T12:15:00+02:00",
+          "end": "2027-04-29T13:45:00+02:00"
         }
       ],
-      "endKnown": false,
+      "endKnown": true,
       "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "101,00 €",
       "age": {
         "minMonths": 3,
         "maxMonths": 6
@@ -44539,7 +45303,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "Anmeldung auf Warteliste",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/PEKiP-Babys-geb-Sept--Nov-2026/27-3131",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
@@ -44601,7 +45365,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Rueckbildungsgymnastik/26-2106",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
@@ -44656,30 +45420,110 @@
       "availability": {
         "status": "frei",
         "note": "Plätze frei",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
-      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kategorie/Das+Baby+ist+da/10",
+      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Spiel-Bewegung-am-Vormittag-1-25-J/27-3303",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
       "sessions": [
         {
           "start": "2027-05-26T09:30:00+02:00",
-          "end": "2027-05-26T10:30:00+02:00"
+          "end": "2027-05-26T11:00:00+02:00"
         },
         {
-          "start": "2027-07-21T09:30:00+02:00",
-          "end": "2027-07-21T10:30:00+02:00"
+          "start": "2027-06-02T09:30:00+02:00",
+          "end": "2027-06-02T11:00:00+02:00"
+        },
+        {
+          "start": "2027-06-09T09:30:00+02:00",
+          "end": "2027-06-09T11:00:00+02:00"
+        },
+        {
+          "start": "2027-06-16T09:30:00+02:00",
+          "end": "2027-06-16T11:00:00+02:00"
+        },
+        {
+          "start": "2027-06-23T09:30:00+02:00",
+          "end": "2027-06-23T11:00:00+02:00"
+        },
+        {
+          "start": "2027-06-30T09:30:00+02:00",
+          "end": "2027-06-30T11:00:00+02:00"
+        },
+        {
+          "start": "2027-07-14T09:30:00+02:00",
+          "end": "2027-07-14T11:00:00+02:00"
         },
         {
           "start": "2027-09-29T09:30:00+02:00",
-          "end": "2027-09-29T10:30:00+02:00"
+          "end": "2027-09-29T11:00:00+02:00"
         }
       ],
       "endKnown": true,
       "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "99,00 €",
       "age": {
         "minMonths": 12,
         "maxMonths": 30
       }
+    },
+    {
+      "id": "mth5k3qf",
+      "providerId": "kaiserswerther-familienakademie",
+      "venueId": "kaiserswerther-familienakademie",
+      "title": "Spiel & Bewegung am Vormittag (1–2,5 J.), Start 21.07.27",
+      "summary": "Spiel-, Bewegungs- und Singangebote für Eltern mit Kindern von 1 bis 2,5 Jahren, mit Raum für freies Spiel und Austausch unter den Eltern.",
+      "category": "bewegung",
+      "topics": [
+        "bewegung",
+        "spielgruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "99,00 €",
+      "availability": {
+        "status": "frei",
+        "note": "Plätze frei",
+        "checkedAt": "2026-12-31T00:56:07+01:00"
+      },
+      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Spiel-Bewegung-am-Vormittag-1-25-J/27-3304",
+      "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 30
+      },
+      "sessions": [
+        {
+          "start": "2027-07-21T09:30:00+02:00",
+          "end": "2027-07-21T11:00:00+02:00"
+        },
+        {
+          "start": "2027-07-28T09:30:00+02:00",
+          "end": "2027-07-28T11:00:00+02:00"
+        },
+        {
+          "start": "2027-08-04T09:30:00+02:00",
+          "end": "2027-08-04T11:00:00+02:00"
+        },
+        {
+          "start": "2027-08-11T09:30:00+02:00",
+          "end": "2027-08-11T11:00:00+02:00"
+        },
+        {
+          "start": "2027-08-18T09:30:00+02:00",
+          "end": "2027-08-18T11:00:00+02:00"
+        },
+        {
+          "start": "2027-08-25T09:30:00+02:00",
+          "end": "2027-08-25T11:00:00+02:00"
+        },
+        {
+          "start": "2027-09-01T09:30:00+02:00",
+          "end": "2027-09-01T11:00:00+02:00"
+        }
+      ],
+      "endKnown": true,
+      "listedAt": "2026-12-31T01:24:53+01:00"
     },
     {
       "id": "1ois37hp",
@@ -44698,7 +45542,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "Anmeldung auf Warteliste",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Spiel-Bewegung-am-Vormittag-1-25-J/27-3301",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
@@ -44749,18 +45593,47 @@
       "availability": {
         "status": "frei",
         "note": "Plätze frei",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
-      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Spiel-Bewegung-am-Vormittag-1-25-J/27-3302",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
       "sessions": [
         {
           "start": "2027-03-24T09:30:00+01:00",
-          "end": "2027-03-24T10:30:00+01:00"
+          "end": "2027-03-24T11:00:00+01:00"
+        },
+        {
+          "start": "2027-03-31T09:30:00+02:00",
+          "end": "2027-03-31T11:00:00+02:00"
+        },
+        {
+          "start": "2027-04-07T09:30:00+02:00",
+          "end": "2027-04-07T11:00:00+02:00"
+        },
+        {
+          "start": "2027-04-14T09:30:00+02:00",
+          "end": "2027-04-14T11:00:00+02:00"
+        },
+        {
+          "start": "2027-04-21T09:30:00+02:00",
+          "end": "2027-04-21T11:00:00+02:00"
+        },
+        {
+          "start": "2027-04-28T09:30:00+02:00",
+          "end": "2027-04-28T11:00:00+02:00"
+        },
+        {
+          "start": "2027-05-05T09:30:00+02:00",
+          "end": "2027-05-05T11:00:00+02:00"
+        },
+        {
+          "start": "2027-05-12T09:30:00+02:00",
+          "end": "2027-05-12T11:00:00+02:00"
         }
       ],
-      "endKnown": false,
+      "endKnown": true,
       "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "113,00 €",
       "age": {
         "minMonths": 12,
         "maxMonths": 30
@@ -44783,7 +45656,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Vater-Kind-Turnen-10-25-J/27-3321",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
@@ -44834,18 +45707,35 @@
       "availability": {
         "status": "frei",
         "note": "Plätze frei",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-31T00:56:07+01:00"
       },
-      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+      "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Vater-Kind-Turnen-10-25-J/27-3322",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
       "sessions": [
         {
           "start": "2027-04-17T15:15:00+02:00",
           "end": "2027-04-17T16:15:00+02:00"
+        },
+        {
+          "start": "2027-04-24T15:15:00+02:00",
+          "end": "2027-04-24T16:15:00+02:00"
+        },
+        {
+          "start": "2027-05-08T15:15:00+02:00",
+          "end": "2027-05-08T16:15:00+02:00"
+        },
+        {
+          "start": "2027-05-15T15:15:00+02:00",
+          "end": "2027-05-15T16:15:00+02:00"
+        },
+        {
+          "start": "2027-05-22T15:15:00+02:00",
+          "end": "2027-05-22T16:15:00+02:00"
         }
       ],
-      "endKnown": false,
+      "endKnown": true,
       "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "49,00 €",
       "age": {
         "minMonths": 12,
         "maxMonths": 30
@@ -45461,6 +46351,11 @@
         {
           "start": "2027-12-24T09:30:00+01:00",
           "end": "2027-12-24T11:30:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2027-12-31T09:30:00+01:00",
+          "end": "2027-12-31T11:30:00+01:00",
           "maybeOff": "Weihnachtsferien"
         }
       ],
@@ -46392,6 +47287,11 @@
           "start": "2027-12-24T15:00:00+01:00",
           "end": "2027-12-24T16:00:00+01:00",
           "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2027-12-31T15:00:00+01:00",
+          "end": "2027-12-31T16:00:00+01:00",
+          "maybeOff": "Weihnachtsferien"
         }
       ],
       "listedAt": "2026-12-29T00:04:27+01:00",
@@ -46640,6 +47540,11 @@
         {
           "start": "2027-12-24T16:00:00+01:00",
           "end": "2027-12-24T17:00:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2027-12-31T16:00:00+01:00",
+          "end": "2027-12-31T17:00:00+01:00",
           "maybeOff": "Weihnachtsferien"
         }
       ],
@@ -46890,6 +47795,11 @@
           "start": "2027-12-24T16:00:00+01:00",
           "end": "2027-12-24T17:00:00+01:00",
           "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2027-12-31T16:00:00+01:00",
+          "end": "2027-12-31T17:00:00+01:00",
+          "maybeOff": "Weihnachtsferien"
         }
       ],
       "listedAt": "2026-12-29T00:04:27+01:00",
@@ -47139,6 +48049,11 @@
           "start": "2027-12-24T17:00:00+01:00",
           "end": "2027-12-24T18:00:00+01:00",
           "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2027-12-31T17:00:00+01:00",
+          "end": "2027-12-31T18:00:00+01:00",
+          "maybeOff": "Weihnachtsferien"
         }
       ],
       "listedAt": "2026-12-29T00:04:27+01:00",
@@ -47169,11 +48084,6 @@
       "url": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
       "sourceUrl": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
       "sessions": [
-        {
-          "start": "2026-12-30T16:00:00+01:00",
-          "end": "2026-12-30T17:00:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
         {
           "start": "2027-01-06T16:00:00+01:00",
           "end": "2027-01-06T17:00:00+01:00",
@@ -47424,11 +48334,6 @@
       "sourceUrl": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
       "sessions": [
         {
-          "start": "2026-12-30T16:00:00+01:00",
-          "end": "2026-12-30T17:00:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
-        {
           "start": "2027-01-06T16:00:00+01:00",
           "end": "2027-01-06T17:00:00+01:00",
           "maybeOff": "Weihnachtsferien"
@@ -47677,11 +48582,6 @@
       "url": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
       "sourceUrl": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
       "sessions": [
-        {
-          "start": "2026-12-30T17:00:00+01:00",
-          "end": "2026-12-30T18:00:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
         {
           "start": "2027-01-06T17:00:00+01:00",
           "end": "2027-01-06T18:00:00+01:00",
@@ -54735,6 +55635,11 @@
           "start": "2027-12-24T09:00:00+01:00",
           "end": "2027-12-24T10:30:00+01:00",
           "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2027-12-31T09:00:00+01:00",
+          "end": "2027-12-31T10:30:00+01:00",
+          "maybeOff": "Weihnachtsferien"
         }
       ],
       "listedAt": "2026-12-29T00:04:27+01:00",
@@ -54760,11 +55665,6 @@
       "url": "https://www.sos-kinderdorf.de/service/download/Programm%20im%20Mehrgenerationenhaus?id=238436",
       "sourceUrl": "https://www.sos-kinderdorf.de/service/download/Programm%20im%20Mehrgenerationenhaus?id=238436",
       "sessions": [
-        {
-          "start": "2026-12-30T09:00:00+01:00",
-          "end": "2026-12-30T10:30:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
         {
           "start": "2027-01-06T09:00:00+01:00",
           "end": "2027-01-06T10:30:00+01:00",
@@ -55228,6 +56128,11 @@
           "start": "2027-12-24T10:30:00+01:00",
           "end": "2027-12-24T12:00:00+01:00",
           "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2027-12-31T10:30:00+01:00",
+          "end": "2027-12-31T12:00:00+01:00",
+          "maybeOff": "Weihnachtsferien"
         }
       ],
       "listedAt": "2026-12-29T00:04:27+01:00",
@@ -55253,11 +56158,6 @@
       "url": "https://www.sos-kinderdorf.de/service/download/Programm%20im%20Mehrgenerationenhaus?id=238436",
       "sourceUrl": "https://www.sos-kinderdorf.de/service/download/Programm%20im%20Mehrgenerationenhaus?id=238436",
       "sessions": [
-        {
-          "start": "2026-12-30T10:30:00+01:00",
-          "end": "2026-12-30T12:00:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
         {
           "start": "2027-01-06T10:30:00+01:00",
           "end": "2027-01-06T12:00:00+01:00",
@@ -57481,6 +58381,11 @@
           "start": "2027-12-24T15:30:00+01:00",
           "end": "2027-12-24T16:30:00+01:00",
           "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2027-12-31T15:30:00+01:00",
+          "end": "2027-12-31T16:30:00+01:00",
+          "maybeOff": "Weihnachtsferien"
         }
       ],
       "listedAt": "2026-12-29T00:04:27+01:00",
@@ -57511,11 +58416,6 @@
       "url": "https://www.sportgeister.de/uebersicht_sportgruppen_und_freie_plaetze",
       "sourceUrl": "https://www.sportgeister.de/uebersicht_sportgruppen_und_freie_plaetze",
       "sessions": [
-        {
-          "start": "2026-12-30T16:00:00+01:00",
-          "end": "2026-12-30T17:00:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
         {
           "start": "2027-01-06T16:00:00+01:00",
           "end": "2027-01-06T17:00:00+01:00",
@@ -58494,6 +59394,11 @@
           "start": "2027-12-24T15:30:00+01:00",
           "end": "2027-12-24T16:30:00+01:00",
           "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2027-12-31T15:30:00+01:00",
+          "end": "2027-12-31T16:30:00+01:00",
+          "maybeOff": "Weihnachtsferien"
         }
       ],
       "listedAt": "2026-12-29T00:04:27+01:00",
@@ -58742,6 +59647,11 @@
         {
           "start": "2027-12-24T16:00:00+01:00",
           "end": "2027-12-24T17:30:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2027-12-31T16:00:00+01:00",
+          "end": "2027-12-31T17:30:00+01:00",
           "maybeOff": "Weihnachtsferien"
         }
       ],
@@ -58992,6 +59902,11 @@
           "start": "2027-12-24T16:00:00+01:00",
           "end": "2027-12-24T18:00:00+01:00",
           "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2027-12-31T16:00:00+01:00",
+          "end": "2027-12-31T18:00:00+01:00",
+          "maybeOff": "Weihnachtsferien"
         }
       ],
       "listedAt": "2026-12-30T07:56:29+01:00",
@@ -59022,11 +59937,6 @@
       "url": "https://tbh-sport.de/eltern-kind-turnen/",
       "sourceUrl": "https://tbh-sport.de/eltern-kind-turnen/",
       "sessions": [
-        {
-          "start": "2026-12-30T16:30:00+01:00",
-          "end": "2026-12-30T17:30:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
         {
           "start": "2027-01-06T16:30:00+01:00",
           "end": "2027-01-06T17:30:00+01:00",
@@ -60725,6 +61635,11 @@
           "start": "2027-12-24T15:00:00+01:00",
           "end": "2027-12-24T16:00:00+01:00",
           "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2027-12-31T15:00:00+01:00",
+          "end": "2027-12-31T16:00:00+01:00",
+          "maybeOff": "Weihnachtsferien"
         }
       ],
       "listedAt": "2026-12-29T00:04:27+01:00",
@@ -60968,6 +61883,11 @@
         {
           "start": "2027-12-24T16:00:00+01:00",
           "end": "2027-12-24T17:00:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2027-12-31T16:00:00+01:00",
+          "end": "2027-12-31T17:00:00+01:00",
           "maybeOff": "Weihnachtsferien"
         }
       ],
@@ -61952,6 +62872,11 @@
         {
           "start": "2027-12-24T17:00:00+01:00",
           "end": "2027-12-24T18:00:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2027-12-31T17:00:00+01:00",
+          "end": "2027-12-31T18:00:00+01:00",
           "maybeOff": "Weihnachtsferien"
         }
       ],
