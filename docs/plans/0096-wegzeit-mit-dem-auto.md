@@ -154,8 +154,72 @@ Alle Befunde übernommen:
 
 ## Umsetzung (2026-12-30)
 
-Schritte 1–6 sind umgesetzt. Offen ist Schritt 7 (Plausibilität), dann der Weg nach `main` und `/browser-review live`.
+Schritte 1–6 sind umgesetzt. Der Nutzer hat am 2026-12-31 entschieden, vor dem Vergleich aus Schritt 7 live zu gehen: Es sind Ferien, ein Vergleich wäre jetzt nicht aussagekräftig. Schritt 7 wird nachgeholt (`docs/ideas.md`), bis dahin sind die Autozeiten ungeprüfte Schätzungen.
 
 - **Arch-Review**: kein Blocker. Behoben: Routen-Link nennt das Verkehrsmittel, jetzt auch im Datenschutztext, in ADR 0061 und in `docs/architecture.md` (M1); alte Autozeiten gelten beim Auffrischen weiter (m1); Pipeline-Module dokumentiert (m2); `offerAt` in der Domäne und Links je Art an allen Stellen getestet (m3); außerhalb des Stadtgebiets kein Ladefehler (m4).
 - **Arch-Review Runde 2** (nach dem Merge): kein Blocker. Behoben: Autozeiten im Smoke-Test mit echten Daten und zwei Gates im Build, denn der Datenweg (ADR 0045) fährt keine Fixture-Suite (M1); erneutes Laden bei fehlenden Autozeiten dokumentiert (m1); Datenschutztext ohne Widerspruch (m2); Anbieterliste und Orts-Sheet mit „Beides“ in den Mobile-Gates (m3); Wartezeit berichtigt (m4); Overpass-Fehler, die Warten nicht ändert, werden nicht wiederholt (m5).
 - **Browser-Review lokal**: behoben sind Umbrüche bei „Beides“ (Trennpunkt am Zeilenanfang, „ca. 15 / Min.“) und das kleinere Bild im Onboarding-Schritt „Weg“, damit „Weiter“ bei 390 × 844 sichtbar bleibt. Bei 320 px steht „Beides“ im Umschalter in einer zweiten Zeile, das bleibt so.
+
+## Vergleichsliste (Schritt 7, Stand 2026-12-30)
+
+Verglichen wird die reine Fahrzeit, ohne Parken.
+
+### Nürnberg und Fürth
+
+| Start | Ziel | Fahrzeit (Min.) | mit 5 Min. Parken | Karten-App, Di 9 Uhr |
+|---|---|---|---|---|
+| Altstadt (Fürth) (49.48, 10.987) | Gemeindehaus Passionskirche, Bühnenraum, Dr.-Linnert-Ring 28, 90473 Nürnberg | 29 | 34 |  |
+| Hasenbuck (49.426, 11.091) | Theater Mummpitz im Kachelbau – Jazz für Kinder / Klassik für Kinder, Michael-Ende-Straße 17, 90439 Nürnberg | 13 | 18 |  |
+| Stadeln (49.513, 10.975) | Musikschulschlösschen Ziegenstraße, Ziegenstraße 12, 90482 Nürnberg (Mögeldorf) | 33 | 38 |  |
+| St. Leonhard (49.44, 11.051) | vhs Fürth, Hirschenstraße 27/29, 90762 Fürth | 19 | 24 |  |
+| Fischbach (49.42, 11.188) | Christuskirche Steinbühl, Siemensplatz 2, 90443 Nürnberg | 23 | 28 |  |
+| Espan (49.478, 11.006) | Turnhalle Friedrich-Ebert-Straße, Friedrich-Ebert-Straße 21, 90766 Fürth | 11 | 16 |  |
+| Mögeldorf (49.46, 11.132) | BRK Familienzentrum – Kreisverband Nürnberg-Stadt (Familienstützpunkt), Nunnenbeckstraße 43 (EG), 90489 Nürnberg | 9 | 14 |  |
+| Westvorstadt (Fürth) (49.47, 10.968) | Gustav-Adolf-Gedächtniskirche Lichtenhof, Allersberger Straße 116, 90461 Nürnberg | 28 | 33 |  |
+| Wöhrd (49.454, 11.095) | Zentrum Kobergerstraße – Beratungsstelle für Schwangere, Eltern und Kinder (Familienstützpunkt), Kobergerstraße 79, 90408 Nürnberg | 8 | 13 |  |
+| Gleißhammer (49.442, 11.107) | Ludwig-Uhland-Grundschule, Uhlandstraße 33, 90408 Nürnberg | 15 | 20 |  |
+
+### Düsseldorf
+
+| Start | Ziel | Fahrzeit (Min.) | mit 5 Min. Parken | Karten-App, Di 9 Uhr |
+|---|---|---|---|---|
+| Altstadt (Düsseldorf) (51.226, 6.774) | Ev. Familienzentrum Calvinstraße (Benrath), Calvinstr. 1, 40597 Düsseldorf | 26 | 31 |  |
+| Lohausen (51.279, 6.731) | Turnhalle Lindenstraße (Flingern-Nord), Lindenstraße 102, 40233 Düsseldorf | 22 | 27 |  |
+| Friedrichstadt (51.214, 6.782) | Familienzentrum Die Arche (Wersten), Werstener Feld 69, 40591 Düsseldorf | 14 | 19 |  |
+| Unterbach (51.203, 6.898) | Familienzentrum St. Apollinaris, Höhenstraße 20, 40227 Düsseldorf | 21 | 26 |  |
+| Hubbelrath (51.258, 6.908) | Turnhalle 2 Martin-Luther-King-Schule, Schönaustraße 25, 40625 Düsseldorf | 16 | 21 |  |
+| Carlstadt (51.222, 6.773) | Turnhalle Florastraße, Florastraße 69, 40217 Düsseldorf | 6 | 11 |  |
+| Oberbilk (51.214, 6.802) | YogaKitchen Düsseldorf (Oberkassel), Oberkasseler Straße 100, 40545 Düsseldorf | 17 | 22 |  |
+| Hafen (Düsseldorf) (51.217, 6.734) | Geburtshaus Düsseldorf, Achenbachstraße 56a, 40237 Düsseldorf | 23 | 28 |  |
+| Volmerswerth (51.187, 6.762) | Turnhalle Jahnstraße, Jahnstraße 97, 40215 Düsseldorf | 11 | 16 |  |
+| Lichtenbroich (51.284, 6.795) | Städtisches Familienzentrum Stürzelberger Straße, Stürzelberger Straße 33, 40547 Düsseldorf | 22 | 27 |  |
+
+### Oldenburg
+
+| Start | Ziel | Fahrzeit (Min.) | mit 5 Min. Parken | Karten-App, Di 9 Uhr |
+|---|---|---|---|---|
+| Alexandersfeld (53.189, 8.201) | Stadtteiltreff Kreyenbrück, Alter Postweg 1, 26133 Oldenburg | 21 | 26 |  |
+| Innenstadt (Oldenburg) (53.14, 8.214) | Evangelische Freie Gemeinde Oldenburg, Elbestraße 1-5, 26135 Oldenburg | 6 | 11 |  |
+| Dietrichsfeld (53.169, 8.185) | Grundschule Ohmstede, Rennplatzstraße 182, 26125 Oldenburg | 13 | 18 |  |
+| Osternburg (53.133, 8.228) | Sporthalle der Grundschule Bümmerstede, Bümmersteder Tredde 110, Oldenburg | 13 | 18 |  |
+| Eversten (53.133, 8.184) | Hebammenpraxis HE:Y Oldenburg, Nadorster Str. 125-127, 26123 Oldenburg | 11 | 16 |  |
+| Bloherfelde (53.142, 8.165) | Kleine Amalie Oldenburg, Amalienstr. 10, 26135 Oldenburg | 14 | 19 |  |
+| Nadorst (53.166, 8.227) | Ev. Familien-Bildungsstätte, Gorch-Fock-Straße 5a, 26135 Oldenburg | 11 | 16 |  |
+| Donnerschwee (53.152, 8.236) | Halle 1 - BTB Oldenburg, Alexanderstr. 191, 26121 Oldenburg | 8 | 13 |  |
+| Wechloy (53.151, 8.174) | Grundschule Donnerschwee, Donnerschweer Straße 262, 26123 Oldenburg | 12 | 17 |  |
+| Haarenesch (53.144, 8.198) | Gemeindehaus St. Johannes, Pasteurstr. 5, 26133 Oldenburg | 11 | 16 |  |
+
+### Potsdam
+
+| Start | Ziel | Fahrzeit (Min.) | mit 5 Min. Parken | Karten-App, Di 9 Uhr |
+|---|---|---|---|---|
+| Auf dem Kiewitt (52.395, 13.041) | Sport- und Freizeitbad blu, Brauhausberg 1, 14473 Potsdam | 9 | 14 |  |
+| Nedlitz (52.438, 13.036) | Historische Sporthalle (Innenstadt), Kurfürstenstraße 49, 14467 Potsdam | 15 | 20 |  |
+| Eiche (52.407, 12.994) | Friedrichskirche, Weberplatz, 14482 Potsdam | 22 | 27 |  |
+| Templiner Vorstadt (52.384, 13.048) | Jägerstraße 3-4 (Städtische Musikschule), Jägerstraße 3-4, 14467 Potsdam | 14 | 19 |  |
+| Kartzow (52.492, 12.978) | AWO Eltern-Kind-Zentrum (EKiZ), Röhrenstraße 6, 14480 Potsdam | 39 | 44 |  |
+| Berliner Vorstadt (52.412, 13.079) | Galileistraße 6 (Städtische Musikschule), Galileistraße 6, 14480 Potsdam | 14 | 19 |  |
+| Potsdam West (52.387, 13.024) | Kiezbad Am Stern, Newtonstraße 12, 14480 Potsdam | 22 | 27 |  |
+| Groß Glienicke (52.467, 13.105) | Karl-Förster-Schule, Alexander-Klein-Straße, 14469 Potsdam | 19 | 24 |  |
+| Waldstadt I und Industriegelände (52.365, 13.105) | Kita am Jungfernsee, Konrad-Zuse-Ring 4, 14469 Potsdam | 27 | 32 |  |
+| Krampnitz (52.457, 13.059) | Studiohaus, Schiffbauergasse 4G, 14467 Potsdam | 25 | 30 |  |

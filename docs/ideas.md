@@ -41,6 +41,7 @@ Bewusst zurückgestellt. Wer eine davon angeht, schreibt zuerst einen Plan (`doc
   - **Kursnummer als Identität:** 253 von 489 Düsseldorfer Angeboten tragen genau eine. Sie überstünde auch einen neuen Titel.
 - **Englische Oberfläche**: Die Texte liegen zentral, damit das billig wird.
 - **Straßen für die Autozeit erneuern** (Plan 0096, E18): Workflow je Quartal nach dem Muster von `fahrplan.yml`. Heute startet `pnpm pipeline strassen` ein Mensch. Overpass antwortet manchmal stundenlang mit 503 oder 504, der Lauf muss also ohne Ergebnis enden dürfen.
+- **Autozeiten mit der Wirklichkeit vergleichen** (Plan 0096, Schritt 7; nur der Nutzer): 40 Strecken stehen im Plan unter „Vergleichsliste“, an einem Dienstag um 9 Uhr außerhalb der Ferien. Liegt die mittlere absolute Abweichung über 5 Min., Tempo oder Ampelzuschlag in `scripts/transit/streets.ts` anpassen.
 - **Autozeit genauer** (Plan 0096, Nicht-Ziele): Abbiegeverbote, Tageszeit, Parken je Gegend statt pauschal 5 Min.; dazu das Fahrrad als weiteres Verkehrsmittel.
 - **Live-Routing-APIs** für echte Wegzeiten. Vorrang hat die statische Wegzeit-Tabelle aus VGN-GTFS (ADR 0005, ADR 0011).
 - **Echtzeit der Öffis** (GTFS-Realtime: Verspätungen, Baustellen-Umleitungen), Tarife, Barrierefreiheit (Aufzüge), Kinderwagen-Plätze (Plan 0009, Nicht-Ziele).
