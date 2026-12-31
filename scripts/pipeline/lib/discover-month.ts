@@ -54,6 +54,12 @@ export const quotaLeft = (s: DiscoverState, max: number, today: string): number 
 export const withAdopted = (s: DiscoverState, n: number, today: string): DiscoverState =>
   n === 0 ? s : { ...s, aufgenommen: { monat: monthOf(today), zahl: Math.max(0, adoptedIn(s, today) + n) } };
 
+/** Der Build scheiterte, nicht das Budget: Nichts wurde veröffentlicht, also gilt wieder der letzte vollständige Lauf */
+export function withDoneOf(s: DiscoverState, before: DiscoverState | undefined): DiscoverState {
+  const { entdeckt: _, ...rest } = s;
+  return { ...rest, ...(before?.entdeckt ? { entdeckt: before.entdeckt } : {}) };
+}
+
 /** Aufnahmen, die das Größenbudget verwarf: Sie zählen nicht und warten als Klärfall des Laufs */
 export const withoutAdopted = (s: DiscoverState, finds: readonly Find[], grund: string, today: string): DiscoverState =>
   finds.reduce((state, find) => addKlaerfall(state, find, grund, "lauf", today), withAdopted(s, -finds.length, today));

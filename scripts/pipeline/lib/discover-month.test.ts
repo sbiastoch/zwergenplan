@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { byAge, isDone, quotaLeft, unfinishedRed, withAdopted, withoutAdopted } from "./discover-month.ts";
+import { byAge, isDone, quotaLeft, unfinishedRed, withAdopted, withDoneOf, withoutAdopted } from "./discover-month.ts";
 import { type DiscoverState, emptyState } from "./discover-state.ts";
 
 const TODAY = "2027-03-04";
@@ -27,6 +27,11 @@ describe("Monatslauf (Plan 0098, D4)", () => {
     expect(red({ ...whole, paused: true, regions: [] }, [at()])).toBe("Notbremse");
     expect(red({ ...whole, brake: "aufrufe" }, [at()])).toBe("aufrufe");
     expect(red(whole, [at()])).toBeUndefined();
+  });
+
+  it("scheitert der Build, gilt wieder der letzte vollständige Lauf", () => {
+    expect(withDoneOf(at(TODAY), at("2027-02-02")).entdeckt).toBe("2027-02-02");
+    expect(withDoneOf(at(TODAY), undefined)).not.toHaveProperty("entdeckt");
   });
 
   it("Anmeldung und Limit sind immer rot, ein unvollständiger Trockenlauf auch", () => {

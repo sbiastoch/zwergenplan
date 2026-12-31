@@ -31,3 +31,7 @@ Die robots.txt wurde je Host und Lauf einmal abgerufen, ohne Wiederholung. Ein e
 - Eine robots.txt, die länger als zweimal 15 s braucht, wird nicht mehr befolgt (bisher 30 s).
 - Fällt eine robots.txt aus, die uns etwas verbietet, kann ein Lauf ausnahmsweise eine gesperrte Seite lesen, von deren Sperre der Katalog nichts weiß.
 - Wer uns per robots.txt ausschließt, ist bei einem Ausfall der Datei nicht geschützt. Der sichere Weg bleibt die Nachricht an die Adresse im Impressum; dann entfällt der Anbieter (ADR 0054, Punkt 5).
+
+## Nachtrag (2026-12-31, ADR 0063)
+
+Den Hinweis „ohne lesbare robots.txt aufgenommen“ muss niemand mehr nachsehen, er steht nur zur Nachricht im Commit und im Issue. Der Nachtlauf versucht die robots.txt jede Nacht neu. Was geschieht, wenn sie die Seite dann sperrt, entscheidet bis zu Etappe 4 von Plan 0098 noch ein Mensch.

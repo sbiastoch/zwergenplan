@@ -66,7 +66,7 @@ const SELF = 4711;
 const nachtFertig: Run = { id: 900, event: "schedule", status: "completed", created_at: "2026-12-14T08:00:00Z" };
 const eigenerLauf: Run = { id: SELF, event: "workflow_dispatch", status: "in_progress", created_at: JETZT };
 
-/** `gh` im PATH von runModus: gibt je Workflow die Liste aus FAKE_NIGHTLY bzw. FAKE_DISCOVER aus */
+/** `gh` im PATH von runModus: gibt je Workflow die Liste aus FAKE_NIGHTLY bzw. FAKE_DISCOVER aus (ab der zweiten Frage FAKE_LATER) */
 const ghBin = join(tmp, "gh-bin");
 mkdirSync(ghBin, { recursive: true });
 writeFileSync(
@@ -75,7 +75,9 @@ writeFileSync(
 [ -n "$FAKE_GH_FAIL" ] && { echo "HTTP 502" >&2; exit 1; }
 case "$*" in
   *"repos/$REPO/actions/workflows/nightly.yml/runs"*) printf '%s' "$FAKE_NIGHTLY" ;;
-  *"repos/$REPO/actions/workflows/discover.yml/runs"*) printf '%s' "$FAKE_DISCOVER" ;;
+  *"repos/$REPO/actions/workflows/discover.yml/runs"*)
+    if [ -n "$FAKE_LATER" ] && [ -e "$GITHUB_OUTPUT.asked" ]; then printf '%s' "$FAKE_LATER"
+    else printf '%s' "$FAKE_DISCOVER"; touch "$GITHUB_OUTPUT.asked"; fi ;;
   *"repos/$REPO/contents/data/discover/fuerth.json?ref=main"*) printf '%s' "$FAKE_FUERTH" ;;
   *"repos/$REPO/contents/data/discover/nuernberg.json?ref=main"*) printf '%s' "$FAKE_NUERNBERG" ;;
   *) echo "unerwartet: $*" >&2; exit 2 ;;
@@ -849,9 +851,16 @@ describe("discover.yml: Monatslauf (Plan 0098, D4)", () => {
 
   it("von zwei gleichzeitigen Läufen läuft genau einer: Der jüngere weicht, ein wiederholter jedem", () => {
     expect(runModus({ ...monthly, FAKE_DISCOVER: runs(eigenerLauf, run(SELF - 1)) }).output).toBe("starten=false\n");
-    expect(runModus({ ...monthly, FAKE_DISCOVER: runs(run(SELF + 1), eigenerLauf) }).output).toContain("starten=true");
-    const again = { ...monthly, RUN_ATTEMPT: "2", FAKE_DISCOVER: runs(run(SELF + 1), eigenerLauf) };
-    expect(runModus(again).output).toBe("starten=false\n");
+    const hand = { FAKE_DISCOVER: runs(run(SELF + 1), eigenerLauf) };
+    expect(runModus(hand).output).toContain("starten=true");
+    // der Monatslauf weicht auch einem jüngeren; der wartet und weist sich erst ab, wenn er bleibt
+    expect(runModus({ ...monthly, ...hand }).output).toBe("starten=false\n");
+    const month = run(SELF - 1, { display_title: "Entdecken (Monatslauf)" });
+    const wait = { WARTEN_S: "0", FAKE_DISCOVER: runs(eigenerLauf, month) };
+    expect(runModus(wait)).toMatchObject({ status: 1, output: "" });
+    expect(runModus({ ...wait, FAKE_LATER: runs(eigenerLauf) }).output).toContain("starten=true");
+    const again = { ...hand, RUN_ATTEMPT: "2", FAKE_DISCOVER: runs(run(SELF + 1), eigenerLauf) };
+    expect(runModus(again).status).toBe(1);
   });
 
   it("mittwochs hat die Pflege Vorrang, auch wenn sie erst in seine Laufzeit fiele", () => {

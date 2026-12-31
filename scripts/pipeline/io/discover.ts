@@ -19,7 +19,7 @@ import { addMonths, toBerlinIso } from "../../../src/domain/time.ts";
 import { HORIZON_MONTHS } from "../lib/build-offers.ts";
 import type { Candidate } from "../lib/candidate.ts";
 import { appendEntries } from "../lib/catalog-yaml.ts";
-import { appendCsvRow, type BrakeKind, type Brakes, brakeHit, costJsonl, summarizeCosts } from "../lib/cost.ts";
+import { appendCsvRow, type BrakeKind, type Brakes, costJsonl, summarizeCosts, totalBrakeHit } from "../lib/cost.ts";
 import {
   type Adopted,
   abortOf,
@@ -77,7 +77,7 @@ import {
 } from "../lib/klaerfall.ts";
 import { anbieterVids } from "../lib/match.ts";
 import { placeholderWindow } from "../lib/placeholders.ts";
-import { venuesFrom } from "../lib/raw.ts";
+import { rawsOf, venuesFrom } from "../lib/raw.ts";
 import {
   type CrawlFetch,
   type CrawlScope,
@@ -336,7 +336,7 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
   let regionEnd = Number.POSITIVE_INFINITY;
   const halted = (): boolean => {
     if (abort || broken) return true;
-    brake ??= brakeHit(calls, o.brakes);
+    brake ??= totalBrakeHit(calls, o.brakes);
     if (!brake && elapsedMin() >= o.budgetMin) budgetHit = true;
     return brake !== undefined || budgetHit || elapsedMin() >= regionEnd;
   };
@@ -419,7 +419,8 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
   const csvRows: Array<{ region: RegionId; calls: CallRecord[]; adopted: number }> = [];
 
   // Notbremse der Pflege (ADR 0062, Punkt 5): Sonst würde jeder Kandidat zum Klärfall
-  const isPaused = !o.dryRun && isAppendPaused(rawFiles, o.today);
+  const isPaused =
+    !o.dryRun && isAppendPaused(rawsOf(catalog, networkOf(o.regions[0] ?? "nuernberg"), rawFiles), o.today);
   const order = o.eval ? o.regions : byAge(o.regions, allStates);
   for (const [i, region] of (isPaused ? [] : order).entries()) {
     // Jede Region bekommt ihren Anteil an der Restzeit, sonst käme die letzte nie dran
@@ -464,9 +465,12 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
       state = endKlaerfall(postpone(state, find, grund, o.today, days), find.url);
     };
     /** Klärfall (Plan 0050, E5): ohne Wiedervorlage; im Trockenlauf nur im Bericht */
+    let isCut = false;
     const klaer = (find: Find, grund: string, art: KlaerfallArt, stufe: Stufe, orte?: Adopted["orte"]) => {
       report.klaerfaelle.push({ find, grund, stufe, ...(orte ? { orte } : {}) });
       log(`  ? ${find.name} (${find.url}): ${grund}`);
+      // Zeit, Bremse oder Geocoder-Sperre hielten ihn auf, nicht ein einzelner Ausfall: Die Region ist nicht fertig
+      if (art === "lauf" && (geocoderBlocked || halted())) isCut = true;
       if (!o.dryRun) state = addKlaerfall(state, find, grund, art, o.today);
     };
 
@@ -520,6 +524,7 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
 
     // 2. Websuche (Modell, nur WebSearch), ein Aufruf je Suchbegriff
     let isSearched = true;
+    let failedTerms = 0;
     const searchOnce = async (term: string) => {
       const r = await o.deps.search(term, region, controller.signal);
       calls.push(r.call);
@@ -543,9 +548,12 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
       if (found.ok) finds.push(...found.finds);
       else {
         if (r.call.result === "ok") r.call.result = "invalid";
+        failedTerms++;
         report.hints.push(`Suche „${term}“ ohne gültige Antwort (${r.call.result})`);
       }
     }
+    // Ein Ausfall der Websuche, kein einzelner Begriff: Der nächste Lauf sucht noch einmal
+    if (failedTerms > 0 && failedTerms * 2 >= o.terms.length) isSearched = false;
     report.finds = finds.length;
 
     // 3. Vorfilter (Code)
@@ -970,7 +978,8 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
       if (!o.dryRun)
         state = addKlaerfall(state, f, `Lauf ${reached.get(f) ?? "vor dem Bewerten"} beendet`, "lauf", o.today);
 
-    const isComplete = isSearched && !abort && !broken && (unassessed.length === 0 || report.adopted.length >= maxNew);
+    const isComplete =
+      isSearched && !abort && !broken && (report.adopted.length >= maxNew || (unassessed.length === 0 && !isCut));
     if (!o.eval && !o.isPartial && isComplete) state = { ...state, entdeckt: o.today };
     if (!isComplete) report.incomplete = true;
     state = withAdopted(state, report.adopted.length, o.today);
@@ -982,7 +991,7 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
     if (abort || broken) break;
   }
   regionEnd = Number.POSITIVE_INFINITY;
-  brake ??= brakeHit(calls, o.brakes);
+  brake ??= totalBrakeHit(calls, o.brakes);
   for (const state of states)
     writeJson(join(o.dryRun ? o.runDir : join(o.dataDir, "discover"), `${state.region}.json`), state);
 
@@ -1029,7 +1038,7 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
     }
     // Kosten der Referenz in kosten.csv bei der letzten Region (Arch-Review S2, m3)
     csvRows.at(-1)?.calls.push(...calls.slice(callsBefore));
-    brake ??= brakeHit(calls, o.brakes);
+    brake ??= totalBrakeHit(calls, o.brakes);
   }
 
   const report: DiscoverReport = {

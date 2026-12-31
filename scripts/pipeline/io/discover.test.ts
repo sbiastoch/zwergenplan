@@ -911,6 +911,36 @@ describe("Monatslauf (Plan 0098, D4)", () => {
     expect(stateIn(partial).entdeckt).toBeUndefined();
   });
 
+  it("nicht vollständig: Geocoder gesperrt oder Bremse während der Urteile", async () => {
+    const blocked = tempData();
+    await run(blocked, { ...two, geocode: async () => Promise.reject(new Error("Nominatim HTTP 429")) }, live);
+    expect(stateIn(blocked).entdeckt).toBeUndefined();
+    const braked = tempData();
+    const one = { search: kandidaten({ name: "Krabbelzwerge Gostenhof", url: SITE }), assess: two.assess };
+    const unsure = { ...one, admit: () => ({ kind: "unklar" as const, reason: "?" }) };
+    // der erste Richter ist unsicher, für die zweite Instanz reicht die Bremse nicht
+    const r = await run(braked, unsure, { ...live, brakes: { maxCalls: 4, maxTokens: 1e9 } });
+    expect(r.regions[0]?.unassessed).toBeUndefined();
+    expect(r.regions[0]?.klaerfaelle).toHaveLength(1);
+    expect(stateIn(braked).entdeckt).toBeUndefined();
+  });
+
+  it("nicht vollständig: Die Websuche fällt für die Hälfte der Begriffe aus", async () => {
+    const base = deps({});
+    const failing = async (bad: number) => {
+      const d = tempData();
+      const terms = ["a", "b", "c", "d"];
+      const search: DiscoverDeps["search"] = async (term, region, signal) =>
+        terms.indexOf(term) < bad
+          ? { output: "kaputt", call: call("search", `suche:${term}`), abort: null }
+          : base.search(term, region, signal);
+      await run(d, {}, { ...live, terms, deps: { ...base, search } });
+      return stateIn(d).entdeckt;
+    };
+    expect(await failing(1)).toBe(TODAY);
+    expect(await failing(2)).toBeUndefined();
+  });
+
   it("die am längsten nicht vollständige Region zuerst", async () => {
     const d = tempData();
     putState(d, { ...emptyState("fuerth"), entdeckt: "2026-10-01" });
@@ -950,9 +980,11 @@ describe("Monatslauf (Plan 0098, D4)", () => {
       {},
       {
         ...live,
+        terms: ["kaputt", "PEKiP", "Krabbelgruppe"],
         deps: {
           ...base,
-          search: async (term) => {
+          search: async (term, region, signal) => {
+            if (term !== "kaputt") return base.search(term, region, signal);
             calls++;
             return { output: "kaputt", call: call("search", `suche:${term}`), abort: null };
           },
@@ -960,7 +992,7 @@ describe("Monatslauf (Plan 0098, D4)", () => {
       },
     );
     expect(calls).toBe(2);
-    expect(r.calls.map((c) => c.result)).toEqual(["invalid", "invalid"]);
+    expect(r.calls.map((c) => c.result).slice(0, 2)).toEqual(["invalid", "invalid"]);
     expect(stateIn(d).entdeckt).toBe(TODAY);
   });
 

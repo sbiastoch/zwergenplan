@@ -244,13 +244,14 @@ import {
   QUALITY_BRAKES,
 } from "./lib/cost.ts";
 import { MAX_NEW_PER_RUN, newProvidersIssue, renderDiscoverReport } from "./lib/discover.ts";
-import { isDone, unfinishedRed, withoutAdopted } from "./lib/discover-month.ts";
+import { isDone, unfinishedRed, withDoneOf, withoutAdopted } from "./lib/discover-month.ts";
+import { DiscoverState } from "./lib/discover-state.ts";
 import { selectTerms } from "./lib/discover-terms.ts";
 import { DiscoverEvalSchema, evalRegions, freshRunDir, modelEnv, UrteileSchema } from "./lib/eval-discover.ts";
 import { promptHash } from "./lib/eval-score.ts";
 import { compareHashes, HashesFile, renderFetchMarkdown } from "./lib/fetch.ts";
 import { renderFetchReport } from "./lib/html-extract.ts";
-import { AufgenommenFile, budgetStateMessage } from "./lib/katalog-budget.ts";
+import { AufgenommenFile, budgetStateMessage, type Verworfen } from "./lib/katalog-budget.ts";
 import { AnhaengenFile, PflegeLauf, pflegeAmpel, pflegeIssue, pflegeStateMessage } from "./lib/pflege.ts";
 import {
   drawSample,
@@ -1117,12 +1118,15 @@ async function pflegeCmd() {
   }
 }
 
-function restateAdopted(adopted: AufgenommenFile, grund: string) {
+function restateAdopted(adopted: AufgenommenFile, v: Verworfen, base: string) {
   const dataDir = join(ROOT, "data");
   for (const region of new Set(adopted.map((a) => a.region))) {
     const finds = adopted.filter((a) => a.region === region).map((a) => a.find);
-    const state = withoutAdopted(readDiscoverState(dataDir, region), finds, grund.slice(0, 300), today());
-    writeJson(join(dataDir, "discover", `${region}.json`), state);
+    const state = withoutAdopted(readDiscoverState(dataDir, region), finds, v.grund.slice(0, 300), today());
+    const path = `data/discover/${region}.json`;
+    const hadState = git(["ls-tree", "--name-only", base, path]) !== "";
+    const before = hadState ? DiscoverState.parse(JSON.parse(git(["show", `${base}:${path}`]))) : undefined;
+    writeJson(join(ROOT, path), v.ergebnis === "fehler" ? withDoneOf(state, before) : state);
   }
 }
 
@@ -1146,7 +1150,7 @@ function katalogBudgetCmd() {
       if (p.status !== 0) console.error(output);
       return { ok: p.status === 0, output };
     },
-    restate: (v) => (adopted ? restateAdopted(adopted, v.grund) : restateVerworfen(join(ROOT, "data"), v)),
+    restate: (v) => (adopted ? restateAdopted(adopted, v, base) : restateVerworfen(join(ROOT, "data"), v)),
     gate: discoverGates,
     stateMessage: (v) => budgetStateMessage(today(), v, adopted ? "Entdecken" : "Pflege"),
     nurMessen: values["nur-messen"],

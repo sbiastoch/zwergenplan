@@ -44,3 +44,8 @@ Trockenlauf der Pflege am 2026-12-31 mit den Angeboten von 138 Anbietern in vier
 - Hat die Seite des Anbieters selbst eine veraltete Angabe, folgt ihr der Richter. Andere Quellen, die der Katalog nicht kennt, zieht er nicht heran.
 - Das Issue „Pflege …“ ist eine Nachricht, keine Aufgabe.
 - Das Entdecken neuer Anbieter bleibt vorerst beim Start von Hand (Plan 0098, Etappe 3).
+
+## Nachtrag (2026-12-31, ADR 0063)
+
+- **Punkt 2:** Auch die Terminseiten neuer Anbieter tragen `auto`. Ohne `auto` steht eine Seite nur noch im Katalog, wenn ein Mensch sie eingetragen hat oder sie älter ist als ADR 0063.
+- **Punkt 5:** Die Notbremse hält auch das Entdecken an. Die Zahl der Nachprüfungen je Nacht wächst mit dem Bestand, damit jedes Angebot weiter alle 30 Tage drankommt.

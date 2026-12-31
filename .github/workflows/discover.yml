@@ -119,7 +119,8 @@ jobs:
   modus:
     name: Modus
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    # bis zu 3 Min. wartet `zustand` auf einen Monatslauf, der gleich weicht
+    timeout-minutes: 6
     # liest die Läufe von nightly.yml und discover.yml (Plan 0062, E2) und den Zustand des Entdeckens (Plan 0098, D4)
     permissions:
       actions: read
@@ -217,7 +218,8 @@ jobs:
           #     ihm; kommt er später, wartet er hinter entdecken. Beides verdrängt nichts. Von zwei Läufen weicht nur
           #     der jüngere (höhere ID), sonst wiesen sie einander ab; ein wiederholter Lauf hat seine alte ID und
           #     weicht jedem.
-          #   Monatslauf (Plan 0098, D4): dazu die Pflege vom Mittwoch (V4), auch wenn sie erst in seine Laufzeit
+          #   Monatslauf (Plan 0098, D4): weicht jedem aktiven Lauf, denn er hat noch vier Tage. Die anderen warten
+          #     bis zu 3 Min., ob er das tut, statt sich selbst abzuweisen. Er lässt vor: die Pflege vom Mittwoch (V4), auch wenn sie erst in seine Laufzeit
           #     fiele, denn ihr nächster Termin ist eine Woche später.
           #   Eval (eigene Gruppe, läuft daneben und teilte das Kontingent, Plan 0050, E6): abgewiesen bei aktivem
           #     Nachtlauf (V1) oder anderem aktivem Lauf von Entdecken (V2) und solange der fällige Nachtlauf (V3)
@@ -241,13 +243,15 @@ jobs:
           # gilt rot: Ein Monatslauf, der nie zustande kommt, fiele sonst niemandem auf
           REGIONEN="fuerth nuernberg"
           letzter_lauf() {
-            local heute grenze region tag fertig=true
+            local heute grenze region stand tag fertig=true
             heute="$(date -u -d "${JETZT_UTC:-now}" +%F)"
             grenze="$(date -u -d "$heute - 70 days" +%F)"
             frisch=true
             for region in $REGIONEN; do
-              tag="$(gh api -H "Accept: application/vnd.github.raw+json" \
-                "repos/$REPO/contents/data/discover/$region.json?ref=main" | jq -r '.entdeckt // ""')" \
+              # getrennt gelesen: Ohne pipefail verschwände ein Fehler von gh hinter jq
+              { stand="$(gh api -H "Accept: application/vnd.github.raw+json" \
+                "repos/$REPO/contents/data/discover/$region.json?ref=main")" \
+                && tag="$(jq -er '.entdeckt // ""' <<<"$stand")"; } \
                 || { echo "::warning::Zustand von $region nicht lesbar"; tag=""; }
               [[ -n "$tag" && ! "$tag" < "$grenze" ]] || frisch=false
               [[ "${tag:0:7}" == "${heute:0:7}" ]] || fertig=false
@@ -256,7 +260,7 @@ jobs:
             [[ "$fertig" != true ]] || nichts_zu_tun "In diesem Monat ist jede Region schon vollständig"
           }
           zustand() {
-            local nacht entd jetzt heute t p n l treffer grund zuletzt
+            local nacht entd jetzt heute t p n l treffer grund zuletzt jeder=false i
             nacht="$(gh api "repos/$REPO/actions/workflows/nightly.yml/runs?per_page=30")" \
               || abweisen "Zustand des Nachtlaufs nicht lesbar (gh api), $1 abgewiesen; später neu starten"
             entd="$(gh api "repos/$REPO/actions/workflows/discover.yml/runs?per_page=30")" \
@@ -282,9 +286,17 @@ jobs:
               [[ -z "$treffer" ]] || abweisen "Eval abgewiesen: Nachtlauf $treffer ist aktiv; beide teilten das Kontingent."
             fi
             # D2 und V2: höchstens ein Lauf von Entdecken zugleich, außer dem eigenen
-            treffer="$(jq -r --argjson self "$RUN_ID" --argjson versuch "${RUN_ATTEMPT:-1}" '[.workflow_runs[]
-              | select(.status != "completed" and (.id < $self or ($versuch > 1 and .id != $self)))][0] // empty | "\(.id) (\(.status))"' <<<"$entd")" \
-              || abweisen "Läufe von Entdecken nicht auswertbar, $1 abgewiesen"
+            [[ "$1" != Monatslauf && "${RUN_ATTEMPT:-1}" == 1 ]] || jeder=true
+            for i in 1 2 3 4 5 6 7; do
+              treffer="$(jq -r --argjson self "$RUN_ID" --argjson jeder "$jeder" '[.workflow_runs[]
+                | select(.status != "completed" and (.id < $self or ($jeder and .id != $self)))][0] // empty
+                | "\(.id) (\(.status))" + (if .display_title == "Entdecken (Monatslauf)" then ", Monatslauf" else "" end)' \
+                <<<"$entd")" || abweisen "Läufe von Entdecken nicht auswertbar, $1 abgewiesen"
+              [[ "$1" != Monatslauf && "$treffer" == *", Monatslauf" && "$i" != 7 ]] || break
+              sleep "${WARTEN_S:-30}"
+              entd="$(gh api "repos/$REPO/actions/workflows/discover.yml/runs?per_page=30")" \
+                || abweisen "Läufe von Entdecken nicht lesbar (gh api), $1 abgewiesen; später neu starten"
+            done
             grund="$1 abgewiesen: Lauf $treffer von Entdecken (Pflege, Entdecken oder Eval) ist aktiv"
             [[ -z "$treffer" ]] || abweisen "$grund; nach seinem Ende neu starten."
             # Zeitplan-Läufe eines Workflows seit dem Termin $2 (Epoch-Sekunden), ohne den Monatslauf
