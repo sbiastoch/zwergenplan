@@ -52,7 +52,7 @@ Kosten des Laufs vom 30.12.: 137 Aufrufe, 37 von 121 Minuten im Modell, 0,40 $ A
 **E4 – Das Zeitbudget reicht für alle Anbieter.** `PFLEGE_BUDGET_MIN` 120 → 240, `BUDGET_PFLEGE` in `discover.yml` ebenso (Job 330 Minuten, wie das Entdecken). Hochgerechnet: 121 Min. ÷ 44 × 67 = 184 Min., dazu etwa 10 Min. für die zusätzlichen Beweise. `PFLEGE_BRAKES.maxCalls` 300 → 600: hochgerechnet 209 Aufrufe plus höchstens 60, verdoppelt nach ADR 0033, Punkt 7. `maxTokens` bleibt.
 - Prüft jeder Lauf alle Anbieter, braucht der Trockenlauf keinen Zustand. Verworfen: Zustand im Trockenlauf nach `main` schreiben (Schreibrecht und Übergabe für einen Lauf, der nichts ändern soll) und ihn aus dem Artefakt des Vorlaufs lesen (14 Tage haltbar, bricht still ab).
 
-- Das ersetzt „zwei Hälften“ aus Plan 0065, Stufe 5. Vor `main` misst ein voller Trockenlauf vom Branch, ob die Hochrechnung stimmt.
+- Das ersetzt „zwei Hälften“ aus Plan 0065, Stufe 5. Ob die Hochrechnung stimmt, zeigt der nächste Wochenlauf nach `main` (Schritt 5). Geplant war ein voller Trockenlauf vorher; er hielte den Nachtlauf bis zu vier Stunden auf, und ein zu knappes Budget schadet nicht: Der Lauf endet dann wie bisher mit einem Teil der Anbieter und roter Ampel.
 - `katalog-budget` misst trocken jetzt mit allen Vorschlägen, nicht mit höchstens 20. Wird es dabei rot, ist das eine Aussage über das Größenbudget, keine über den Lauf.
 
 **E5 – Drei Seiten in den Katalog.**
@@ -68,7 +68,7 @@ Kosten des Laufs vom 30.12.: 137 Aufrufe, 37 von 121 Minuten im Modell, 0,40 $ A
 **E8 – Weitere Ursachen fehlender Gruppen (Nutzer, 2026-12-30: „Es ist ganz wichtig, dass keine Kurse fehlen in der App“).**
 - `evtermine.ts`: Beginnt das Feld Stadt nicht mit „Nü“, entscheidet die Postleitzahl (`isOurCode`), ohne sie ein „Nürnberg“ irgendwo im Feld.
 - `relevance.ts`: „Minikirche“, „Minigottesdienst“ und jedes Alter unter 3 als Spanne oder Grenze („1- bis 3-Jährige“, „6-12 Monaten“, „bis 3 Jahre“). Die Regel gilt überall, wo `isRelevant` filtert, auch in Pflege und Entdecken. Gegenprobe am 30.12. an 23 Gemeinden: Von 461 Einträgen im nächsten halben Jahr bleiben 30; unter den übrigen ist keiner für unter 3, den der Katalog nicht über die eigene Seite liest.
-- `html-extract.ts`: Ein `<form>`, das ein Datum oder eine Uhrzeit nennt, bleibt ohne seine Bedienelemente; die übrigen fallen weg wie bisher. Der Eingabetext ändert sich, also `INPUT_EPOCH` 6 (ADR 0041), der Pin kennt jetzt beide Arten. Gemessen am 30.12. ohne Modell an 347 HTML-Seiten aller vier Netze, auch denen im Browser: Sechs ändern sich, bei keiner fällt eine Zeile weg. Es sind die beiden ChurchDesk-Widgets, zwei Schwimmkurse in Oldenburg, „Mini Kurs blu“ in Potsdam und „Sinneszauber“ bei Mamalea. Neu in die App bringt die Regel heute nur die Gruppen von ChurchDesk, die übrigen Kurse stehen dort schon. Offen: Schattenlauf (ADR 0041, Punkt 9) für diese Anbieter, siehe Schritt 4.
+- `html-extract.ts`: Ein `<form>`, das ein Datum oder eine Uhrzeit nennt, bleibt ohne seine Bedienelemente; die übrigen fallen weg wie bisher. Der Eingabetext ändert sich, also `INPUT_EPOCH` 6 (ADR 0041), der Pin kennt jetzt beide Arten. Gemessen am 30.12. ohne Modell an 347 HTML-Seiten aller vier Netze, auch denen im Browser: Sechs ändern sich, bei keiner fällt eine Zeile weg. Es sind die beiden ChurchDesk-Widgets, zwei Schwimmkurse in Oldenburg, „Mini Kurs blu“ in Potsdam und „Sinneszauber“ bei Mamalea. Neu in die App bringt die Regel heute nur die Gruppen von ChurchDesk, die übrigen Kurse stehen dort schon. Den Schattenlauf (ADR 0041, Punkt 9) nennt der Abschnitt „Prüfungen“. `--neu-lesen alle` braucht es nicht, obwohl sich der Text vorhandener Seiten ändert: Es kommen nur Zeilen dazu, und neue Zeilen liest der Nachtlauf von selbst (ADR 0049).
 - Detailseiten: im Browser, wenn schon die Terminseite `render: browser` braucht, sonst wie bisher ohne (Nachtrag zu ADR 0048). Den Browser teilen sich alle Anbieter des Laufs (`io/detail-fetcher.ts`, auch für die Güteprüfung); auch dort gelten 20 s und eine Wiederholung.
 - Katalog: Gemeindeseiten für `ev-altenfurt-minigottesdienst` und `ev-emmaus-gartenstadt`, Gemeindebriefe für `ev-zerzabelshof-musikzwerge` und `ev-st-jobst`; alle vier ohne `coveredBy`. Neu: `ev-st-matthaeus-nordstadt`, `kunsthalle-nuernberg`. Die Gruppen der Kulturläden kommen zu `kindertheaterreihe-kuf`, das jetzt „Kulturläden Nürnberg (KUF)“ heißt: Zwei Anbieter an denselben Orten machten die Zuordnung aus dem Stadtkalender mehrdeutig. Düsseldorf: `ev-kg-linksrheinisch` (zwei Widgets, Ort Lörick), `tonhalle-duesseldorf` (`detail`, dazu Sterntaler für 2–4 Jahre). Postleitzahl des Zeltnerschlosses berichtigt.
 - `complaints.ts` (Nachtrag nach dem Trockenlauf): Sortiert das Modell eine Zeile als `ohne-kind` oder `ab-3` aus, obwohl sie ein Alter unter 3 als Spanne nennt, bekommt es das vorgehalten. Gemessen am Nachtlauf vom 30.12. (275 Einheiten in drei Netzen): zwei Treffer, beide zu Unrecht aussortiert, kein Fehlalarm. Die weite Fassung (jedes Wort wie „Baby“ oder „Kleinkind“) träfe 203 Zeilen mit `ohne-kind`, fast alle zu Recht aussortiert (Säuglingspflege, Erste Hilfe, Geburtsvorbereitung).
@@ -105,13 +105,13 @@ Kosten des Laufs vom 30.12.: 137 Aufrufe, 37 von 121 Minuten im Modell, 0,40 $ A
 - `/browser-review` am Fixture-Build (320×640, 390×844, 915×412, hell und dunkel): kein Überlauf, keine Konsolenfehler. Wann, was, Ort und Status stehen auf der Kachel wie bei kommenden Angeboten, die Überschrift trennt beide Abschnitte, „Teilen“ und „Schließen“ bleiben unten. Leerer Zustand: „Gerade beginnt nichts Neues.“, darunter die laufenden Kurse.
 - Trockenläufe mit Modell für E5 und E8, zugleich der Schattenlauf für Epoche 6 (lokal, ganze Lesung von 18 Anbietern in vier Netzen): Ampel überall grün, keine Angebots-ID verloren. Nürnberg bekommt 26 neue Angebote bei 12 Anbietern, darunter den Wintertraum (Mo 10–13 Uhr, ab 18.01.2027), Düsseldorf 30 bei drei Anbietern (davon 26 Konzerttermine der Tonhalle). Oldenburg und Potsdam: gleiche Angebote. Eine Einheit hielt das ID-Gate (`brk-familienzentrum`, Sammelkalender, ein PEKiP-Termin), ihr alter Stand bleibt.
 - Der Nachtlauf `vrr` vom 30.12. auf `main` nahm beim ASG-Bildungsforum 22 Angebote heraus. Nachgeprüft an den Kursseiten: alle für Kinder ab 3 oder älter, kein Verlust.
-- Offen: die volle Pflege trocken (E4). Sie belegt die Gruppe `daten` bis zu vier Stunden und hielte den Nachtlauf auf.
+- Offen: die volle Pflege (E4), gemessen am nächsten Wochenlauf.
 
 ## Review (2026-12-30, plan-reviewer): Freigabe mit Änderungen, kein Blocker
 
 | Befund | Ergebnis |
 |---|---|
-| Major 1: Vorschläge erreichen niemanden | erst übernommen, dann dem Richter überlassen (E7) |
+| Major 1: Vorschläge erreichen niemanden | erst übernommen, dann dem Richter überlassen („Gebaut und wieder entfernt“) |
 | Major 2: E4 ersetzt Plan 0065 „zwei Hälften“ stillschweigend; Hochrechnung ungemessen | übernommen: genannt, Plan 0065 geändert, Messlauf in Schritt 4 |
 | Major 3: Dubletten aus ADR 0046 werden im Sheet sichtbar | übernommen, E1 „Dubletten“, ADR-Nachtrag |
 | Major 4: „Gerade keine Termine“ in Zeile und Karte widerspricht dem Sheet | übernommen, E1, E2E-Test |
@@ -128,7 +128,7 @@ E7 kam nach diesem Review dazu.
 
 ## Architektur-Review (2026-12-30, arch-reviewer, zwei Durchgänge): kein Blocker
 
-Befunde zum Issue mit den Vorschlägen (im ersten Durchgang ein Major und vier Minor, im zweiten ein Major und drei Minor) sind mit ihm entfallen (E7).
+Befunde zum Issue mit den Vorschlägen (im ersten Durchgang ein Major und vier Minor, im zweiten ein Major und drei Minor) sind mit ihm entfallen („Gebaut und wieder entfernt“).
 
 | Befund | Ergebnis |
 |---|---|
@@ -144,3 +144,15 @@ Befunde zum Issue mit den Vorschlägen (im ersten Durchgang ein Major und vier M
 | 2, Minor: gemeinsamer Browser ohne Test | behoben |
 | 2, Minor: Hinweis der Kunsthalle nannte Angebotsdaten | behoben |
 | 2, Minor: Güteprüfung las Detailseiten ohne Browser | behoben |
+
+## Architektur-Review der Zusammenführung mit Plan 0096 (2026-12-31, arch-reviewer): kein Blocker
+
+Wegzeit und Routen-Link gelten auch für laufende Kurse, die Schichten passen zusammen.
+
+| Befund | Ergebnis |
+|---|---|
+| Einwand „nennt ein Alter unter 3“ trifft auch „für Kinder unter 3 Jahren nicht geeignet“ | behoben (`namesUnderThree`), Test. „6–12 Monate“ als Kursdauer bleibt: Eine Rückfrage zu viel kostet wenig, ein fehlender Kurs viel |
+| `inNuremberg` lässt auch Fürth durch | gewollt, heißt jetzt `isInOurArea`, Test |
+| E4 steht da wie gemessen | als Hochrechnung gekennzeichnet, gemessen wird am nächsten Wochenlauf |
+| Toter Verweis im Katalog, falsche Sätze zu Issue, Detailseiten und „Himmelblau“ | berichtigt |
+| Text von sechs Seiten ändert sich ohne `--neu-lesen alle` | begründet in E8 |

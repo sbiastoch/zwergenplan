@@ -3166,7 +3166,7 @@
   notes:
     - Aggregator. Zusatzquelle für Kinderangebote der Kulturläden, die oft nicht einzeln gelistet sind. Daten kommen aus vk.nuernberg.de (gleiche Datenbank wie der Stadtkalender und die App zoom:in). Alter steht im Einzeltermin.
     - "KUF-Kulturläden haben aktuell (Okt-Dez 2026) praktisch keine offenen Krabbelgruppen/Eltern-Kind-Cafés; nur obige Vereinsgruppen. Gemeinschaftshaus Langwasser, Villa Leon, südpunkt, Vischers, Gartenstadt, Ziegelstein, Almoshof: nur Angebote ab 3-4 J. gefunden. Sammel-Eintrag, damit der Skill die API regelmäßig abfragt und neue 0-3-Angebote findet."
-    - "2026-12-30: Stimmt nicht mehr, vier Gruppen für unter 3 laufen ab Januar; seitdem eigener Eintrag kuf-eltern-kind-gruppen (Plan 0097, E8)"
+    - "2026-12-30: Stimmt nicht mehr, vier Gruppen für unter 3 laufen ab Januar; sie stehen jetzt beim Eintrag kindertheaterreihe-kuf (Plan 0097, E8)"
     - Die json-api-URL deckt nur 15 ortIDs ab (Widget nutzt ~60 ortIDs + 19 veranstalterIDs) und findet nur als Bereich_Kinder getaggte Termine – Kindertheater (z. B. Dornerei) zusätzlich über kindertheaterreihe-kuf bzw. stadt_vk.py prüfen.
     - "Sitz: Amt für Kultur und Freizeit, Gewerbemuseumsplatz 1, 90403 Nürnberg"
     - "Ort Kulturladen Loni-Übler-Haus: Ungarische Mini-Kindergruppe 2-3 J. mit Eltern, Mi 15:00; 'Baby Mama Club'"

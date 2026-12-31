@@ -39,12 +39,15 @@ const AGED_GROUP =
 export const namesAgedGroup = (hint: string, text: string): boolean =>
   [...hint.matchAll(AGED_GROUP)].some(([, name = ""]) => !NO_GROUP.test(name) && text.includes(name));
 
-/** Nennt der Text ein Alter unter 3 als Spanne oder Grenze? */
-export const namesUnderThree = (text: string): boolean => UNDER_THREE.test(text);
+/** „für Kinder unter 3 Jahren nicht geeignet“, „kein Einlass bis 3 Jahre“: Das Alter steht da, weil es ausgeschlossen ist */
+const NOT_UNDER_THREE =
+  /(?<!\p{L})(?:nicht|kein\p{L}*)\s[^.,;:]{0,30}(?:bis|unter)\s*(?:zu\s*)?[1-3]\s*jahr\p{L}*|(?:bis|unter)\s*(?:zu\s*)?[1-3]\s*jahr\p{L}*\s+(?:leider\s+|noch\s+)?nicht\s+(?:geeignet|empfohlen|zugelassen|erlaubt|möglich)/giu;
+/** Nennt der Text ein Alter unter 3 als Spanne oder Grenze, ohne es auszuschließen? */
+export const namesUnderThree = (text: string): boolean => UNDER_THREE.test(text.replace(NOT_UNDER_THREE, " "));
 
 export function isRelevant(...texts: Array<string | null | undefined>): boolean {
   const text = texts.filter(Boolean).join(" ");
-  return RELEVANT.test(text) || namesUnderThree(text);
+  return RELEVANT.test(text) || UNDER_THREE.test(text);
 }
 
 /**
