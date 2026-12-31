@@ -263,6 +263,10 @@ export function detailKeys(
   ]);
 }
 
+/** Adressen der Detailseiten, die der Nachtlauf wirklich las */
+export const readDetails = (keys: DetailKeys): string[] =>
+  Object.entries(keys).flatMap(([url, key]) => (key === MISSING || key === GONE ? [] : [url]));
+
 /**
  * Seiten eines Seitenverzeichnisses, die heute anders sind als bei der Lesung: geändert, dazugekommen, wieder da oder
  * nicht mehr zu haben. Fehlt eine nur heute, weiß es niemand, und sie gilt als unverändert

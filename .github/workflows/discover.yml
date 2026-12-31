@@ -13,9 +13,9 @@
 # Mit `lauf=pflege` (Plan 0049, E5) läuft statt des Entdeckens die Pflege bekannter Anbieter: `pnpm pipeline pflege`,
 # mit dem Modell des Nachtlaufs, je Netz an einem festen Tag um 05:10 UTC (Plan 0101), von Hand mit `netz`;
 # Modus aus der Repo-Variable PFLEGE_MODUS (leer = live, ADR 0062; ein Start von Hand bleibt ohne Angabe trocken).
-# Trocken prüft sie jede Seite mit Terminsignal bei jedem Anbieter (Plan 0097). Live hängt sie je Anbieter
-# Programmseiten an, die der Aufnahme-Richter gutheißt (ein Commit je Anbieter nach G1/G2, G3 3 je Anbieter, 20 je
-# Lauf); vor der Übergabe misst `katalog-budget` das Größenbudget und verwirft bei Rot die Anhänge, im Trockenlauf
+# Sie liest jede Website ohne Obergrenze und prüft jede Seite mit Terminsignal (Plan 0102, ADR 0063); was die Zeit nicht
+# hergibt, holt der nächste Lauf nach. Live hängt sie an, was der Aufnahme-Richter gutheißt (ein Commit je Anbieter
+# nach G1/G2); vor der Übergabe misst `katalog-budget` das Größenbudget und verwirft bei Rot die Anhänge, im Trockenlauf
 # misst es nur (--nur-messen). Issue „Pflege <datum>: n Seiten angehängt“
 # (Nachtrag 6). `only` begrenzt die Anbieter, `stichprobe` misst Ziel 1 mit einem Seed (Nachtrag 3, Schritt C, nur
 # trocken).
@@ -266,7 +266,7 @@ jobs:
             [[ "$INPUT_EVAL" != true && "$INPUT_BOOTSTRAP" != true ]] || fehler "pflege ohne eval und bootstrap"
             [[ -z "$INPUT_MODEL$INPUT_EFFORT$INPUT_REGION$INPUT_TERMS" ]] \
               || fehler "pflege ohne model, effort, region und terms (Modell wie der Nachtlauf, Netz per netz)"
-            # Bremsen und G3 des Entdeckens: die Pflege nimmt PFLEGE_BRAKES; abweichend lieber ablehnen als übergehen
+            # Bremsen und G3 gelten nur fürs Entdecken: abweichend lieber ablehnen als übergehen
             # (Standardwerte wie die Eingaben oben, Test: discover-workflow.test.ts)
             [[ "${INPUT_MAX_CALLS:-1500}" == 1500 && "${INPUT_MAX_TOKENS:-150000000}" == 150000000 \
               && "${INPUT_MAX_NEW:-30}" == 30 ]] || fehler "max_calls, max_tokens und max_new gelten nur fürs Entdecken"
@@ -414,8 +414,8 @@ jobs:
           args=(--seed "$SEED")
           [[ "$MEIDEN" == true ]] && args+=(--meiden)
           pnpm pipeline pflege-stichprobe "${args[@]}"
-      # Pflege bekannter Anbieter (Plan 0049, E5); Bremsen und Zeitbudget aus lib/cost.ts (PFLEGE_BRAKES,
-      # PFLEGE_BUDGET_MIN), max_calls und max_tokens gelten nur fürs Entdecken
+      # Pflege bekannter Anbieter (Plan 0049, E5); Zeitbudget aus lib/cost.ts (PFLEGE_BUDGET_MIN),
+      # max_calls und max_tokens gelten nur fürs Entdecken
       - name: Pflege
         id: pflege
         if: needs.modus.outputs.lauf == 'pflege'
@@ -540,12 +540,11 @@ jobs:
           path: runs/
       # Commits des Laufs auf main legen; `discover-publish` holt fremde Commits per `pull --rebase` nach. Vorher
       # prüfen, mit dem Code dieses Commits: Das Bundle kommt aus dem Job mit dem Modell und darf nur Daten des Laufs
-      # ändern (die Pflege nie data/raw), linear und höchstens 100 Commits (G2 und G3 prüft `discover-publish`; sonst liefe fremder
-      # Code hier mit Schreib-Token; Arch-Review S4, B1). Die Basis kommt aus demselben Job: Sie muss auf main liegen
+      # ändern (die Pflege nie data/raw), linear (G2 prüft `discover-publish`; sonst liefe fremder Code hier mit
+      # Schreib-Token; Arch-Review S4, B1). Die Basis kommt aus demselben Job: Sie muss auf main liegen
       # und sich vom Commit des Auslösens nur in data/ unterscheiden (Arch-Review S2, M1).
       - name: Commits des Laufs prüfen und übernehmen
         env:
-          MAX_COMMITS: "100"
           LAUF: ${{ needs.modus.outputs.lauf }}
           BASIS: ${{ needs.entdecken.outputs.basis }}
         run: |
@@ -559,8 +558,6 @@ jobs:
           rm entdecken.bundle
           git merge-base --is-ancestor "$BASIS" FETCH_HEAD || fehler "Bundle baut nicht auf dem Lauf auf"
           [[ -z "$(git rev-list --merges "$BASIS"..FETCH_HEAD)" ]] || fehler "Merge-Commit im Bundle"
-          n="$(git rev-list --count "$BASIS"..FETCH_HEAD)"
-          (( n <= MAX_COMMITS )) || fehler "$n Commits im Bundle"
           case "$LAUF" in
             pflege) erlaubt='^$|^data/providers\.yaml$|^data/discover/[a-z0-9-]+\.json$|^data/kosten\.csv$' ;;
             entdecken) erlaubt='^$|^data/providers\.yaml$|^data/raw/[a-z0-9-]+\.json$|^data/discover/[a-z0-9-]+\.json$|^data/kosten\.csv$' ;;

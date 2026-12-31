@@ -4,6 +4,7 @@ Status: **angenommen** (2026-12-30, mit Plan 0092). Entscheidung des Nutzers vom
 
 - **Ändert** ADR 0033, Punkt 1: Eine nicht erreichbare robots.txt sperrt die Website nicht mehr für den Lauf. Damit zählen solche Seiten im Seitenfinder (Nachtrag 2), und es gibt einen Abstand ohne `Crawl-delay` (Nachtrag 4).
 - **Ergänzt** ADR 0054, Punkt 1 um den Fall, dass die robots.txt nicht zu lesen ist.
+- **Neu begründet** in ADR 0063: Die Pflege liest auch solche Websites ganz, mit demselben Abstand und nur, solange sie antworten.
 - **Weicht bewusst ab** von RFC 9309, 2.3.1.4: Danach gälte bei 5xx und Netzfehlern alles als verboten.
 
 ## Kontext

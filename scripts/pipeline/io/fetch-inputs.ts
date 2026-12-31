@@ -1,7 +1,8 @@
 /**
  * Abruf aller Eingaben des Nachtlaufs nach Plan (Plan 0032, E3; Stufe 1 / S1.2 misst damit Hash-Rauschen und
  * Fehler). Erst die Sammelkalender (eigene Paginierung, `io/sources.ts`), dann alle Programmseiten mit höchstens
- * 4 Abrufen parallel und 2 je Host. Kein Modellaufruf, nichts nach `data/`.
+ * 4 Abrufen parallel und 2 je Host; Hosts mit großem Abstand warten daneben für sich (Plan 0102, E4). Kein
+ * Modellaufruf, nichts nach `data/`.
  */
 import { execFile } from "node:child_process";
 import type { Anbieter, Provider } from "../../../src/domain/schema.ts";
@@ -32,13 +33,22 @@ import type { FetchPlan, PageTask } from "../lib/select.ts";
 import { namesClock, namesDay, saysUnscheduled } from "../lib/text-dates.ts";
 import { KANDIDATEN, unitIdOf, unitsOf } from "../lib/units.ts";
 import { browserSession } from "./browser.ts";
-import { fetchBytes, fetchPage, RobotsError } from "./http.ts";
+import { checkPageUrl, fetchBytes, fetchPage, RobotsError } from "./http.ts";
 import type { RawPage } from "./raw-pages.ts";
 import { fetchSource } from "./sources.ts";
 
 const LIMITS = { total: 4, perKey: 2 };
 /** Folgeseiten: je Host eine nach der anderen. Gewartet wird im belegten Platz, ein langsamer Host hat so nur einen */
 const LIST_LIMITS = { total: 4, perKey: 1 };
+/**
+ * Ab diesem Abstand zwischen zwei Anfragen (`Crawl-delay`, keine lesbare robots.txt) wartet ein Host fast nur. Alle
+ * solchen Hosts laufen deshalb nebeneinander, je einer eine Seite nach der anderen, und halten die übrigen nicht auf:
+ * Ihre Anbieter bilden eine eigene Gruppe.
+ */
+const SLOW_MS = 5000;
+const SLOW_LIMITS = { total: Number.POSITIVE_INFINITY, perKey: 1 };
+/** robots.txt vorab: je Host eine, alle verschieden */
+const ROBOTS_LIMITS = { total: 16, perKey: 1 };
 /** Platz für Detailseiten, die erst beim Lesen dazukommen */
 const DETAILS_CHARS = 40_000;
 /**
@@ -243,8 +253,27 @@ export interface FetchInputsOptions {
   keep?: (page: RawPage) => void;
   /** So viele Seiten einer Liste liest der Lauf (Plan 0073, E2); ohne Angabe alle, höchstens `MAX_LIST_PAGES` */
   pagesPerList?: number;
-  /** nur für Tests: statt `fetchOutcome` */
+  /** nur für Tests: statt `fetchOutcome`; ohne `delayOf` gilt dann kein Host als langsam */
   fetchOne?: typeof fetchOutcome;
+  /** nur für Tests: Abstand des Hosts in ms, statt aus seiner robots.txt */
+  delayOf?: (url: string) => Promise<number | undefined>;
+}
+
+/** Hosts, die einen großen Abstand verlangen. Was die robots.txt sperrt, scheitert danach beim Abruf mit Grund */
+async function slowHosts(urls: readonly string[], opts: FetchInputsOptions): Promise<Set<string>> {
+  const delayOf = opts.delayOf ?? (opts.fetchOne ? async () => undefined : checkPageUrl);
+  const slow = new Set<string>();
+  const byHost = new Map(urls.map((u) => [hostOf(u), u] as const));
+  await runLimited(
+    [...byHost],
+    ROBOTS_LIMITS,
+    ([host]) => host,
+    async ([host, url]) => {
+      const delay = await delayOf(url).catch(() => undefined);
+      if (delay !== undefined && delay >= SLOW_MS) slow.add(host);
+    },
+  );
+  return slow;
 }
 
 export async function fetchInputs(
@@ -276,11 +305,17 @@ export async function fetchInputs(
 
   const browser = browserSession();
   const tasks = plan.providers.flatMap((p) => p.pages.map((task) => ({ provider: p.id, task })));
-  let outcomes: PageOutcome[];
-  try {
-    outcomes = await runLimited(
-      tasks,
-      LIMITS,
+  const slow = await slowHosts(
+    tasks.map((t) => t.task.url),
+    opts,
+  );
+  // Je Anbieter ganz, denn seine Listen brauchen seine Beilagen
+  const waiting = new Set(tasks.flatMap((t) => (slow.has(hostOf(t.task.url)) ? [t.provider] : [])));
+  const fetchGroup = async (isSlow: boolean) => {
+    const group = tasks.filter((t) => waiting.has(t.provider) === isSlow);
+    const pages = await runLimited(
+      group,
+      isSlow ? SLOW_LIMITS : LIMITS,
       (t) => hostOf(t.task.url),
       ({ provider, task }) => {
         const { keep } = opts;
@@ -295,8 +330,15 @@ export async function fetchInputs(
         return opts.queue ? opts.queue(task.url, one) : one();
       },
     );
-    // Erst wenn alle Seiten des Katalogs da sind, damit die Wartezeit eines Hosts zuerst an sie geht
-    outcomes = await withFollowing({ tasks, outcomes, catalog, today, opts });
+    // Erst wenn alle Seiten der Gruppe da sind, damit die Zeit eines Hosts zuerst an sie geht
+    const limits = isSlow ? SLOW_LIMITS : LIST_LIMITS;
+    const read = await withFollowing({ tasks: group, outcomes: pages, catalog, today, opts, limits });
+    return group.map((t, i) => [t, read[i]] as const);
+  };
+  let outcomes: Array<PageOutcome | undefined>;
+  try {
+    const read = new Map((await Promise.all([fetchGroup(false), fetchGroup(true)])).flat());
+    outcomes = tasks.map((t) => read.get(t));
   } finally {
     // ein gescheiterter Browserstart kostet nur die Browser-Seiten, nicht den Lauf (Arch-Review S1.2, Minor 4)
     await browser.close().catch(() => undefined);
@@ -315,7 +357,7 @@ export async function fetchInputs(
   }
   const byId = new Map(catalog.map((c) => [c.id, c] as const));
   for (const p of plan.providers) {
-    const pages = outcomes.filter((_, i) => tasks[i]?.provider === p.id);
+    const pages = outcomes.flatMap((x, i) => (x && tasks[i]?.provider === p.id ? [x] : []));
     const adapterFailure = adapterFailureFor(p.via, adapters);
     const candidates = byProvider.get(p.id) ?? [];
     const r = assembleProvider({ pages, candidates, ...(adapterFailure ? { adapterFailure } : {}) });
@@ -348,6 +390,7 @@ async function withFollowing(o: {
   catalog: readonly Provider[];
   today: string;
   opts: FetchInputsOptions;
+  limits: Parameters<typeof runLimited>[1];
 }): Promise<PageOutcome[]> {
   const { tasks, opts, today } = o;
   const fetchOne = opts.fetchOne ?? fetchOutcome;
@@ -359,7 +402,7 @@ async function withFollowing(o: {
   const indexed = o.outcomes.map((outcome, i) => ({ outcome, entry: tasks[i] }));
   return runLimited(
     indexed,
-    LIST_LIMITS,
+    o.limits,
     ({ entry }) => hostOf(entry?.task.url ?? ""),
     async ({ outcome, entry }): Promise<PageOutcome> => {
       if (!entry || !outcome.ok || entry.task.kind !== "html") return outcome;

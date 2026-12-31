@@ -8,6 +8,7 @@ import { type Browser, type BrowserContext, chromium } from "@playwright/test";
 import { RESOLVE_PREFIX } from "../lib/fetch.ts";
 import type { FetchedPage } from "../lib/html-extract.ts";
 import { BOT_UA, checkPageUrl, RobotsError, refuseServerError, resolvePageUrl, withHostSlot } from "./http.ts";
+import { LateError } from "./robots.ts";
 
 interface RenderLimits {
   /** bis der Browser die Seite geladen hat; das Nachladen der Widgets kommt dazu */
@@ -27,11 +28,11 @@ const SETTLE_TICK_MS = 1000;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const isTimeout = (e: unknown) => e instanceof Error && e.name === "TimeoutError";
 
-async function resolveFirst(url: string): Promise<string> {
+async function resolveFirst(url: string, untilMs: number | undefined): Promise<string> {
   try {
-    return await resolvePageUrl(url);
+    return await resolvePageUrl(url, untilMs === undefined ? {} : { untilMs });
   } catch (e) {
-    if (e instanceof RobotsError) throw e;
+    if (e instanceof RobotsError || e instanceof LateError) throw e;
     throw new Error(`${RESOLVE_PREFIX}${e instanceof Error ? e.message : String(e)}`, { cause: e });
   }
 }
@@ -42,26 +43,29 @@ export async function checkLanding(target: string, landed: string, check: (url: 
 }
 
 export interface BrowserSession {
-  /** Seite rendern; Wiederholungen nur bei Zeitüberschreitung, andere Fehler werfen sofort. */
-  render(url: string, limits?: RenderLimits): Promise<FetchedPage>;
+  /**
+   * Seite rendern; Wiederholungen nur bei Zeitüberschreitung, andere Fehler werfen sofort. `untilMs`: Frist auf der Uhr
+   * von `httpTimeIn`, enger als die des Laufs
+   */
+  render(url: string, limits?: RenderLimits, untilMs?: number): Promise<FetchedPage>;
   close(): Promise<void>;
 }
 
 /** Ersetzbar nur für Tests (Plan 0063, Test 21): Start des Browsers und Platz beim Taktgeber */
 interface BrowserDeps {
   launch: () => Promise<Pick<Browser, "newContext" | "close">>;
-  slot: <T>(url: string, fn: () => Promise<T>) => Promise<T>;
+  slot: typeof withHostSlot;
 }
 
 export function browserSession(deps: Partial<BrowserDeps> = {}): BrowserSession {
   const launch = deps.launch ?? (() => chromium.launch());
   const slot = deps.slot ?? withHostSlot;
   let browser: ReturnType<BrowserDeps["launch"]> | undefined;
-  const once = async (url: string, timeout: number): Promise<FetchedPage> => {
+  const once = async (url: string, timeout: number, untilMs?: number): Promise<FetchedPage> => {
     browser ??= launch();
     // `page.route` sieht nur die erste Anfrage, Weiterleitungen folgt der Browser selbst: `http.ts` löst
     // die Kette vorher auf und prüft jede Station gegen robots.txt (Plan 0048, E8)
-    const target = await resolveFirst(url);
+    const target = await resolveFirst(url, untilMs);
     // Ohne festen UA meldet sich Headless-Chromium als „HeadlessChrome“, und eversports zeigt nur die
     // Cloudflare-Sperrseite (Probe 2026-10-11: 9 von 17 Browser-Abrufen); mit UA kommen die Kurse.
     const context = await (await browser).newContext({
@@ -71,7 +75,7 @@ export function browserSession(deps: Partial<BrowserDeps> = {}): BrowserSession 
     });
     // Laden bis Inhalt im Platz des Taktgebers: das Dokument ist eine Anfrage an den Host (Plan 0063, E2)
     try {
-      const page = await slot(target, () => load(context, target, timeout));
+      const page = await slot(target, () => load(context, target, timeout), untilMs);
       refuseServerError(target, page.status);
       return page;
     } finally {
@@ -102,10 +106,10 @@ export function browserSession(deps: Partial<BrowserDeps> = {}): BrowserSession 
     };
   };
   return {
-    async render(url, { timeoutMs, retries } = PAGE_LIMITS) {
+    async render(url, { timeoutMs, retries } = PAGE_LIMITS, untilMs) {
       for (let attempt = 0; ; attempt++) {
         try {
-          return await once(url, timeoutMs);
+          return await once(url, timeoutMs, untilMs);
         } catch (e) {
           if (!isTimeout(e) || attempt >= retries) throw e;
           await sleep(2000 * (attempt + 1));

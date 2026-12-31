@@ -1,6 +1,6 @@
 # Plan 0102 – Beim Abruf keine festen Obergrenzen
 
-Status: Review eingearbeitet
+Status: in Umsetzung
 Datum: 2026-12-31
 
 ## Anlass
@@ -11,7 +11,7 @@ Vorgabe des Nutzers (2026-12-31): „Diese arbiträren, harten Limits, die wir b
 
 Beim vollen Pflegelauf für Nürnberg und Fürth am 31.12. endete die Suche bei 62 von 74 Anbietern an der Grenze von 30 Abrufen, jede Woche an denselben 30 Seiten. Was dahinter liegt, sah nie jemand.
 
-**Messung** (23 Anbieter aus allen Netzen, ohne Seiten- und Tiefengrenze, mit den Regeln aus E2; Stand nach 12 Minuten, die Tabelle „Ergebnis“ unten trägt den Endstand):
+**Messung** (23 Anbieter aus allen Netzen, ohne Seiten- und Tiefengrenze, mit den Regeln aus E2; Tabelle im Abschnitt „Messung“):
 
 - Kleine Websites sind nach 1 bis 50 Seiten von selbst zu Ende, mittlere nach 90 bis 240. Kursplattformen und Stadtseiten haben einige Hundert bis wenige Tausend.
 - Passende Kandidaten liegen auch hinter der 30. Seite und tiefer als zwei Klicks, etwa beim CVJM Gostenhof 34 von 40.
@@ -35,7 +35,7 @@ Beim vollen Pflegelauf für Nürnberg und Fürth am 31.12. endete die Suche bei 
 | `lib/redirect.ts` `MAX_REDIRECTS` | 5 | Browser folgen 20 | 2 |
 | `lib/sources/evtermine.ts`, `stadt-vk.ts`, `frankenkids.ts` | Beschreibung nach 600 Zeichen abgeschnitten | trifft 26 von 56 bzw. 11 von 16 Terminen; dahinter stehen oft Alter, Preis und Anmeldung | 2 |
 | `lib/ical.ts` | Beschreibung nach 300 Zeichen abgeschnitten | wie oben | 2 |
-| `io/nightly.ts` `MAX_GEO_REQUESTS` | 60 Anschriften je Lauf | neue Orte warten | 2 |
+| `io/nightly.ts` `MAX_GEO_REQUESTS` | 60 Anschriften je Lauf | neue Orte warten | 1 |
 | `io/admission-step.ts` `MAX_RECHECKS`; `lib/cost.ts` `ADMISSION_BRAKES`, `APPEAL_BRAKES` | 20 Nachprüfungen, 60 und 40 Aufrufe je Nacht | viele neue Seiten erscheinen erst nach mehreren Nächten | 1 |
 | `lib/site-crawl.ts` `MAX_FIND_FETCHES` (Entdecken) | 20 Abrufe | Anbieter wird verworfen, obwohl er Termine hat | 3 |
 | `cli.ts` `pagesPerList: 3` (Entdecken) | 3 Seiten je Liste | wie oben | 3 |
@@ -75,13 +75,15 @@ Kursseiten, die der Nachtlauf über `detail` gelesen hat (die Adressen in `read.
 
 **E3 – Reicht die Zeit nicht, geht es weiter statt von vorn.**
 
-- Der Lauf erkundet zwölf Websites gleichzeitig, jede für sich mit ihrem Abstand, und führt drei Beweise gleichzeitig wie der Nachtlauf. Heute kommt ein Anbieter nach dem anderen. Beweise eines Anbieters und seiner Nachbarn (`neighborIds`) laufen weiter nacheinander, und jeder sieht die bewiesenen Seiten davor. Sonst hingen zwei Anbieter auf derselben Website beide dieselbe Gruppe an.
+- Der Lauf erkundet zwölf Websites gleichzeitig, jede für sich mit ihrem Abstand, und führt drei Beweise gleichzeitig wie der Nachtlauf. Heute kommt ein Anbieter nach dem anderen. Beweise von Anbietern an derselben Adresse (`neighborIds`) oder mit derselben Website laufen weiter nacheinander, und jeder sieht die bewiesenen Seiten davor. Sonst hingen zwei Anbieter auf derselben Website beide dieselbe Gruppe an.
 - Drei Viertel des Zeitbudgets darf erkundet werden, der Rest gehört den Beweisen.
-- Ist ein Anbieter dann nicht fertig, hält `data/discover/<region>.json` unter `erkundung` fest: `anbieter`, `seit`, `offen` (Adresse und Score) und `besucht` (Prüfsummen zu acht Zeichen, in einer Zeile). **`offen` sind die Adressen der Warteschlange und jeder Kandidat, der weder angehängt noch endgültig beurteilt ist**: ohne Beweis, mit Ergebnis `fehler` (rotes G1, Störung) oder bewiesen und nicht committet. Kandidaten stehen vorn. So geht nichts verloren, wenn der Lauf zwischen Fund, Beweis und Commit endet.
+- Kam der Lauf bei einem Anbieter nicht überall hin, hält `data/discover/<region>.json` unter `erkundung` fest: `anbieter`, `seit`, `offen` (Adresse und Score) und `besucht` (Prüfsummen zu acht Zeichen, in einer Zeile). **`offen` sind die Adressen der Warteschlange und jeder Kandidat, der weder angehängt noch endgültig beurteilt ist**: ohne Beweis, mit Ergebnis `fehler` (rotes G1, Störung) oder bewiesen und nicht committet. Kandidaten stehen vorn. So geht nichts verloren, wenn der Lauf zwischen Fund, Beweis und Commit endet. Gleich danach stehen die Übersichten, die zu Kandidaten führten: Jede Fortsetzung holt sie wieder, denn dort erscheint ein neuer Kurs zuerst.
+- Ist die Website zu Ende gelesen und fehlen nur Beweise, stehen allein diese Kandidaten in `offen`, `besucht` ist leer, und der nächste Lauf liest von vorn. Scheiterte nur ein Beweis (`fehler`), braucht es keinen Eintrag: Solche Seiten ruhen nicht, und der nächste volle Lauf findet sie wieder.
+- Verwirft `katalog-budget` einen Anhang mit `fehler` (Build kaputt), kommt die Seite wieder nach `offen` (`markVerworfen`).
 - Bewiesene Seiten hängt der Lauf immer an, auch bei einem Anbieter, dessen Erkundung noch nicht fertig ist. Sonst bekäme eine große Website nie etwas angehängt.
-- Der nächste Lauf nimmt Anbieter mit `erkundung` zuerst, besucht die Startseiten und dann `offen` samt neuer Links, die nicht unter `besucht` stehen. Das Gedächtnis der Regeln 2 und 3 beginnt leer; das kostet höchstens Abrufe. Ist er fertig, entfällt der Eintrag, und die Woche darauf beginnt von vorn. Von vorn beginnt er auch, wenn `seit` acht Wochen her ist, sonst sähe er auf einer nie endenden Website neue Seiten vorn nicht mehr.
+- Die Reihenfolge bleibt fair: wer am längsten nicht dran war, zuerst, bei Gleichstand Angefangenes. Der nächste Lauf besucht die Startseiten und dann `offen` samt neuer Links, die nicht unter `besucht` stehen. Das Gedächtnis der Regeln 2 und 3 beginnt leer; das kostet höchstens Abrufe. Ist er fertig, entfällt der Eintrag, und die Woche darauf beginnt von vorn. Von vorn beginnt er auch, wenn `seit` acht Wochen her ist, sonst sähe er auf einer nie endenden Website neue Seiten vorn nicht mehr.
 - `gepflegt` bekommt das Datum, wer im Lauf dran war, auch wenn er nicht fertig wurde: Die Ampel soll zeigen, dass jemand vergessen wird, nicht dass eine Website groß ist. `--katalog` (Stichprobe) beachtet `erkundung` nicht, wie schon die Ruhezeiten.
-- **Wehrt sich der Server, hört der Lauf dort auf.** Nach HTTP 429, oder wenn fünf Abrufe eines Hosts hintereinander an 403, 5xx, Bot-Schutz, Zeitüberschreitung oder Verbindung scheitern, bekommt der Host in diesem Lauf keine Anfrage der Erkundung mehr. Sein Rest bleibt `offen`, die gescheiterten Seiten ganz hinten, damit der nächste Lauf nicht wieder an ihnen hängen bleibt. Heute hält ihn nur die Grenze von 30 Abrufen auf. Eine einzelne gescheiterte Seite gilt als besucht, bis die Suche von vorn beginnt.
+- **Wehrt sich der Server, hört der Lauf dort auf.** Nach HTTP 429 sofort. Scheitern fünf Abrufe eines Hosts hintereinander an 403, 5xx, Bot-Schutz, Zeitüberschreitung oder Verbindung, holt er eine Seite noch einmal, die vorher ging. Kommt sie, waren es nur kaputte Links (etwa zur Buchung), und er macht weiter. Kommt auch sie nicht, bekommt der Host in diesem Lauf keine Anfrage der Erkundung mehr. Sein Rest bleibt `offen`, die gescheiterten Seiten ganz hinten, damit der nächste Lauf nicht wieder an ihnen hängen bleibt. Heute hält ihn nur die Grenze von 30 Abrufen auf. Eine einzelne gescheiterte Seite gilt als besucht, bis die Suche von vorn beginnt.
 - Größe: 5.000 besuchte Seiten sind 40 kB, 1.000 offene 100 kB. Der Zustand geht nicht auf die Website. Die Adressen sind öffentliche Webseiten.
 - HTML und Links einer Seite werden nach dem Lesen verworfen, wenn sie weder Terminsignal hat noch im Katalog steht; sonst wächst der Speicher mit der Website.
 
@@ -90,12 +92,13 @@ Kursseiten, die der Nachtlauf über `detail` gelesen hat (die Adressen in `read.
 - *Pflege:* die Erkundung bis drei Viertel, alles andere bis zum Ende des Zeitbudgets. Scheitert ein Host an der Frist, bleibt sein ganzer Rest sofort `offen`, ohne weitere Versuche.
 - *Nachtlauf:* Seiten und Listen bis zur Hälfte des Zeitbudgets (65 Min.; am 31.12. brauchten sie höchstens 13), Kursseiten, die er beim Lesen holt, bis zu dessen Ende.
 - *Entdecken:* bis zum Ende seines Zeitbudgets. *`fetch` von Hand:* 65 Minuten wie der Nachtlauf.
-- Gewartet wird nicht mehr auf Kosten der anderen: Hosts mit einem Abstand ab 5 s bekommen im Nachtlauf eine eigene Gruppe, je Host eine Seite nach der anderen, alle Hosts nebeneinander. Jede Gruppe holt erst ihre Seiten und dann ihre Listen, ohne auf die andere zu warten; so beginnt keine Liste zu spät, weil woanders ein Host lange braucht. Das Lesen beginnt nach beiden Gruppen, spätestens zur Halbzeit; die zweite Hälfte ist länger als der längste gemessene Lauf samt Abruf (62 Min.). Die robots.txt aller Hosts wird dafür vorab gelesen, was der Lauf ohnehin tut. Heute belegen zwei langsame Hosts alle vier Plätze.
+- Gewartet wird nicht mehr auf Kosten der anderen: Hosts mit einem Abstand ab 5 s bekommen im Nachtlauf eine eigene Gruppe, je Host eine Seite nach der anderen, alle Hosts nebeneinander. Ein Anbieter gehört ganz zu einer Gruppe, denn seine Listen brauchen seine Beilagen. Jede Gruppe holt erst ihre Seiten und dann ihre Listen, ohne auf die andere zu warten; so beginnt keine Liste zu spät, weil woanders ein Host lange braucht. Das Lesen beginnt nach beiden Gruppen, spätestens zur Halbzeit; die zweite Hälfte ist länger als der längste gemessene Lauf samt Abruf (62 Min.). Die robots.txt aller Hosts wird dafür vorab gelesen, was der Lauf ohnehin tut. Heute belegen zwei langsame Hosts alle vier Plätze.
 
 **E5 – Anhängen ohne Höchstzahl.** Die drei Zahlen aus G3 entfallen, auch in `discover-publish`, ebenso `MAX_COMMITS` und `PFLEGE_BRAKES`: Jeder Kandidat bekommt genau einen Beweis mit begrenzten Aufrufen, eine Schleife kann es nicht geben, und das Zeitbudget beendet den Lauf. Was bleibt: Der Aufnahme-Richter prüft jedes Angebot zweimal, im Beweis und in der ersten Nacht, beim Zweifel mit der zweiten Instanz; dazu Nachprüfung und Notbremse (ADR 0062), G1, G2 und die Pfadprüfung. Bis zum 31.12. war von 34 so aufgenommenen Angeboten keines falsch.
 
-- Angehängt und committet wird am Ende, ein Anbieter nach dem anderen: G1 läuft als eigener Prozess und hielte sonst alle Erkundungen an. Auch wenn das Modell den Lauf abbricht, wird committet, was bewiesen ist.
-- Im Nachtlauf kommen Anbieter mit einer noch nie gelesenen `auto`-Seite zuletzt dran. Reißt eine Bremse, warten so die neuen Seiten und nicht der Bestand.
+- Angehängt und committet wird am Ende, ein Anbieter nach dem anderen: G1 läuft als eigener Prozess und hielte sonst alle Erkundungen an. Dafür sind nach dem Zeitbudget 45 Minuten vorgesehen (gemessen 7 bis 11 s je Anbieter); was nicht hineinpasst, bleibt `offen`, denn läuft der Job in sein Zeitlimit, ist der ganze Lauf weg. Scheitert G1 bei einem Anbieter, zählt auch nicht, was gegen seine Seiten als `deckungsgleich` beurteilt wurde. Auch wenn das Modell den Lauf abbricht, wird committet, was bewiesen ist.
+- Im Nachtlauf kommen Anbieter mit einer noch nie gelesenen `auto`-Seite zuletzt dran. Reißt eine Bremse, warten diese Anbieter und nicht alle übrigen.
+- Endet die Pflege am Nutzungsfenster des Modells (`limit`), ist die Ampel wie bei `zeit` grün, solange jeder in den letzten 21 Tagen dran war.
 - `ADMISSION_BRAKES` und `APPEAL_BRAKES` steigen auf 300 und 200 Aufrufe, ihre Tokengrenze auf je 30 Mio. (heute 6), `MAX_RECHECKS` entfällt. Das Zeitbudget und die Reihenfolge (Neues vor Nachprüfungen) begrenzen beide schon.
 - Der Text des Issues endet vor GitHubs Grenze (65.536 Zeichen) mit „und n weitere, siehe Commits“.
 
@@ -129,13 +132,13 @@ Alle Grenzen des Entdeckens aus der Tabelle entfallen; der Bewerter bekommt die 
 
 ## Umsetzung
 
-Je Stufe ein Commit oder mehrere, jeder mit grünem `pnpm verify`; je Stufe `/arch-review`. E2E und `/browser-review` entfallen (nur Pipeline).
+Je Stufe ein Commit oder mehrere, jeder mit grünem `pnpm verify`; je Stufe `/arch-review`. E2E und `/browser-review` entfallen, wo nur die Pipeline betroffen ist. Ausnahme: Das Impressum (`scripts/lib/share-pages.ts`) sagt künftig, dass wöchentlich ganze Websites gelesen werden.
 
 **Stufe 1**
 
 1. `lib/site-crawl.ts` (E1, E2; `CrawlLimits` wird `CrawlRules`), neues Modul `lib/novelty.ts` (Zeilen ohne Zahlen und Kalenderwörter, Gedächtnis je Website), `io/site-crawl.ts`.
 2. `lib/robots.ts`, `io/http.ts` (`setHttpDeadline`, je Abruf enger mit `untilMs`), `io/nightly.ts`, `io/fetch-inputs.ts` (E4).
-3. `lib/discover-state.ts` (`erkundung`, Vorgabe `[]`), `lib/pflege.ts`, `io/pflege.ts`, `io/discover-git.ts`, `lib/cost.ts`, `io/admission-step.ts`, `cli.ts`, `.github/workflows/discover.yml` (E3, E5). `src/domain/schema.ts` bleibt gleich.
+3. `lib/discover-state.ts` (`erkundung`, Vorgabe `[]`), `lib/pflege.ts`, `io/pflege.ts`, `io/browser.ts` (Frist), `io/discover-git.ts`, `lib/cost.ts`, `io/admission-step.ts`, `cli.ts`, `.github/workflows/discover.yml` (E3, E5). `src/domain/schema.ts` bleibt gleich.
 4. Doku: ADR 0063 samt Verweisen, `docs/architecture.md`, Skill `babyevents-nuernberg`, `lib/pflege-stichprobe.ts` („Budget“ als Ursache entfällt).
 5. Pflege von Hand für alle vier Netze, danach Nachtläufe; ab dann im Zeitplan.
 
@@ -148,7 +151,7 @@ Je Stufe ein Commit oder mehrere, jeder mit grünem `pnpm verify`; je Stufe `/ar
 - Stufe 1: Eine Website mit 200 Seiten in sieben Ebenen wird ganz besucht, das Beste zuerst. Ein unendlicher Kalender mit leeren Monaten endet, ebenso einer mit wöchentlich gleichem Termin. Kaputte und technische Adressen kosten keinen Abruf. Eine gelesene Kursseite ist nie Kandidat, eine ungelesene mit demselben Präfix schon. Das Entdecken besucht dieselben Seiten in derselben Reihenfolge wie vorher.
 - Ende der Zeit während der Erkundung und zwischen Fund und Beweis: Der nächste Lauf holt Startseiten und Offenes, beweist die übrigen Kandidaten, nichts doppelt; danach ist der Eintrag weg. Nach acht Wochen beginnt er von vorn.
 - 25 neue Seiten eines Anbieters und 60 im Lauf werden alle angehängt; zwei Anbieter mit derselben neuen Seite hängen sie nur einmal an. Issue-Text mit 200 Seiten bleibt unter der Grenze.
-- Erkundung endet bei drei Vierteln, zwei Seiten sind bewiesen: beide angehängt, der Rest `offen`. Zwei Anbieter auf derselben Website: der zweite sieht die Seite des ersten. HTTP 429 und fünf Fehler hintereinander halten den Host an, der Rest bleibt offen, das Gescheiterte hinten; ein einzelner Fehler nicht.
+- Erkundung endet bei drei Vierteln, zwei Seiten sind bewiesen: beide angehängt, der Rest `offen`. Zwei Anbieter auf derselben Website: der zweite sieht die Seite des ersten. HTTP 429 und fünf Fehler hintereinander halten den Host an, der Rest bleibt offen, das Gescheiterte hinten; ein einzelner Fehler nicht, viele kaputte Links bei sonst antwortender Website auch nicht.
 - `Crawl-delay` 60 s wird abgewartet, ein Tag scheitert sofort `voruebergehend`, ohne zu warten, und die robots.txt gilt danach nicht als unlesbar. Nach der Frist holt auch ein Host ohne Abstand nichts mehr. Schöpft ein Host die Frist aus, werden die Listen der übrigen trotzdem ganz gelesen.
 - Anbieter mit neuer `auto`-Seite liest der Nachtlauf zuletzt.
 - Stufe 2: Eine Liste mit 60 Seiten wird ganz gelesen, auch wenn erst Seite 50 einen neuen Kurs nennt. Kalender hinter dem Horizont, ohne Jahr und nur mit Wochentagen enden. Eingabe über 350.000 Zeichen wird gelesen. Eine hängende Kursseite kostet nur sich selbst. 20 Weiterleitungen gehen, POST → 303 → GET auf dieselbe Adresse geht, eine Schleife endet sofort.
@@ -167,7 +170,7 @@ Je Stufe ein Commit oder mehrere, jeder mit grünem `pnpm verify`; je Stufe `/ar
 1. Im vollen Pflegelauf jedes Netzes endet keine Suche an einer Zahl; was offen blieb, steht in `erkundung` und ist nach dem nächsten Lauf kleiner oder weg.
 2. Zoff-Harmonie, St. Martin und die Stadtkirche werden erkundet, mit 60 s Abstand.
 3. Stichprobe: Alle angehängten Seiten gegen die Websites geprüft, höchstens 5 % falsch.
-4. Der Nachtlauf bleibt in seinem Zeitbudget, keine ID geht verloren.
+4. Der Nachtlauf bleibt in seinem Zeitbudget und endet nicht mit `limit`, keine ID geht verloren.
 5. Nach jeder Stufe wirkt keine ihrer Grenzen aus der Tabelle mehr.
 
 ## Messung (2026-12-31)
@@ -202,7 +205,16 @@ Je Stufe ein Commit oder mehrere, jeder mit grünem `pnpm verify`; je Stufe `/ar
 
 Fertig heißt, die Suche endete von selbst. „läuft“ sind Websites einer ganzen Stadt, eines Großvereins oder einer Volkshochschule; dafür gibt es E3.
 
-## Review (2026-12-31) – Verdict: Überarbeiten, eingearbeitet
+## Review (2026-12-31) – Verdict: Freigabe mit Änderungen, eingearbeitet
+
+### Dritte Prüfung
+
+Kein Blocker, drei Major, neun Minor. Alles übernommen:
+
+- **M1** (neue Kurse auf schon besuchten Übersichten): Übersichten kommen bei jeder Fortsetzung wieder dran, ein Eintrag nur für Beweise beginnt von vorn (E3).
+- **M2** (fünf kaputte Links halten die Suche an): Gegenprobe mit einer Seite, die vorher ging (E3).
+- **M3** (Verworfenes fehlt bei Unfertigen): `markVerworfen` legt es nach `offen` (E3).
+- **Minor:** nur wirklich gelesene Kursseiten gelten als bekannt, Frist auch im Browser, Urteile gegen zurückgenommene Seiten zählen nicht, faire Reihenfolge, Zeit für Commits, Ampel bei `limit`, Beweisgruppen genauer, langsame Gruppe je Anbieter, Impressum. Die Größe der Beweisgruppen kommt nicht in den Bericht: Sie begrenzt nur das Tempo.
 
 ### Zweite Prüfung
 

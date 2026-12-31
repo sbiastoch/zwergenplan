@@ -52,10 +52,6 @@ export interface RobotsRules {
   crawlDelayMs?: number;
 }
 
-/** Abstand über dieser Grenze: kein Abruf mehr im Lauf, Fehlerklasse `gesperrt` (Plan 0063, E3) */
-export const MAX_CRAWL_DELAY_S = 120;
-/** Wartezeit je Host und Lauf in Summe; darüber `voruebergehend` (Plan 0063, E3; Review, M3) */
-export const MAX_HOST_WAIT_MIN = 15;
 /** Sekunden mit optionalem Dezimalteil; `Number` allein nähme auch „“, „1e3“, „0x10“ und „Infinity“ (Review, Minor 1) */
 const DELAY_VALUE = /^\d+(\.\d+)?$/;
 
@@ -211,36 +207,22 @@ export function robotsFromResponse(status: number, body: string): RobotsState {
 const seconds = (ms: number) => `${Math.round(ms / 100) / 10} s`.replace(".", ",");
 
 /**
- * Abstand zu groß für diesen Abruf (Plan 0063, E3, E4)? Grund, sonst `undefined`. Ohne Grenze gilt `MAX_CRAWL_DELAY_S`;
- * der Seitenfinder übergibt seine kleinere.
- */
-export function delayRefusal(delayMs: number | undefined, maxDelayMs = MAX_CRAWL_DELAY_S * 1000): string | undefined {
-  if (delayMs === undefined || delayMs <= maxDelayMs) return undefined;
-  const which = maxDelayMs === MAX_CRAWL_DELAY_S * 1000 ? "Obergrenze" : "Grenze";
-  return `robots.txt: Crawl-delay ${seconds(delayMs)} über der ${which} ${seconds(maxDelayMs)}`;
-}
-
-/**
- * Eine Anfrage ist an der Reihe (Plan 0063, E3): warten bis `Ende der vorigen + Abstand`, oder ablehnen, wenn die
- * Wartezeit des Hosts im Lauf damit `maxWaitMs` überschritte. Gezählt wird nur, was hier anfällt (Review, Minor 2).
+ * Eine Anfrage ist an der Reihe: warten bis `Ende der vorigen + Abstand` (Plan 0063, E3), oder ablehnen, wenn das
+ * hinter der Frist läge. Wie groß der Abstand ist, spielt keine Rolle (Plan 0102, E4; ADR 0063).
  */
 export function paceDecision(i: {
   delayMs: number | undefined;
   lastEndMs: number | undefined;
   now: number;
-  waitedMs: number;
-  maxWaitMs?: number;
+  untilMs: number;
   /** robots.txt nicht zu lesen: Der Abstand ist unserer (ADR 0060) */
   ohneRobots?: boolean;
 }): { waitMs: number } | { refuse: string } {
-  if (i.delayMs === undefined || i.lastEndMs === undefined) return { waitMs: 0 };
-  const waitMs = Math.max(0, i.lastEndMs + i.delayMs - i.now);
-  const max = i.maxWaitMs ?? MAX_HOST_WAIT_MIN * 60_000;
-  if (waitMs > 0 && i.waitedMs + waitMs > max)
-    return {
-      refuse: `${i.ohneRobots ? "Abstand ohne lesbare robots.txt" : "robots.txt: Crawl-delay"} ${seconds(i.delayMs)}, Wartezeit je Host (${Math.round(max / 60_000)} Min.) erschöpft`,
-    };
-  return { waitMs };
+  const { delayMs, lastEndMs } = i;
+  const waitMs = delayMs === undefined || lastEndMs === undefined ? 0 : Math.max(0, lastEndMs + delayMs - i.now);
+  if (i.now + waitMs < i.untilMs) return { waitMs };
+  const why = i.ohneRobots ? "Abstand ohne lesbare robots.txt" : "Crawl-delay";
+  return { refuse: `Zeit des Laufs reicht nicht${delayMs ? ` (${why} ${seconds(delayMs)})` : ""}` };
 }
 
 /** Statistik des Taktgebers je Host mit Abstand (`crawlDelayStats` in `io/http.ts`) */

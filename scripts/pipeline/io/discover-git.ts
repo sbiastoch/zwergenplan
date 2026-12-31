@@ -8,7 +8,6 @@ import { existsSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "yaml";
 import { catalogDiff } from "../lib/catalog-diff.ts";
-import { MAX_APPEND_PER_PROVIDER, MAX_APPEND_PER_RUN } from "../lib/pflege.ts";
 import { changedPaths, type Git, rebaseAndPush } from "./publish.ts";
 
 const CATALOG_PATH = "data/providers.yaml";
@@ -157,13 +156,6 @@ export function publishDiscover(o: { git: Git; validate: () => void; lauf?: "ent
     throw new Error(`G2: Änderung an bestehenden Katalogeinträgen, nichts gepusht:\n  ${d.errors.join("\n  ")}`);
   if (lauf === "pflege" && d.added.length > 0)
     throw new Error(`G2: Die Pflege nimmt keine Anbieter auf (${d.added.join(", ")}), nichts gepusht`);
-  // G3 noch einmal, wie G2 oben mit dem Code dieses Jobs
-  if (lauf === "pflege") {
-    const total = d.appended.reduce((n, a) => n + a.urls.length, 0);
-    const over = d.appended.filter((a) => a.urls.length > MAX_APPEND_PER_PROVIDER).map((a) => a.id);
-    if (total > MAX_APPEND_PER_RUN || over.length > 0)
-      throw new Error(`G3: ${total} Seiten angehängt, zu viele bei: ${over.join(", ") || "–"}, nichts gepusht`);
-  }
   let commits: PushedCommit[] = [];
   rebaseAndPush(git, () => {
     // nach dem Rebase (FETCH_HEAD = origin/main) und vor dem Push: so tragen die Links die SHAs auf main

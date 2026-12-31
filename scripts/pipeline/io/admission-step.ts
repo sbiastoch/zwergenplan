@@ -192,12 +192,9 @@ export interface AdmissionsResult {
   calls: CallRecord[];
 }
 
-/** So viele gezeigte Angebote prüft eine Nacht nach; bei 30 Tagen Abstand reicht das für 600 */
-const MAX_RECHECKS = 20;
 const CONCURRENCY = 3;
 
 const admittedIn = (unit: UnitState | undefined) => eventsIn(unit).some(isAdmitted);
-const keyOf = (provider: string, unit: string, index: number) => JSON.stringify([provider, unit, index]);
 
 export async function runAdmissions(o: AdmissionsOptions): Promise<AdmissionsResult> {
   const out: AdmissionsResult = { raws: {}, withdrawn: new Set(), prev: {}, entries: [], calls: [] };
@@ -247,28 +244,21 @@ export async function runAdmissions(o: AdmissionsOptions): Promise<AdmissionsRes
             present: new Set(),
             window,
             isUnseen: (e) => o.isUnseen(provider.id, unitId, e),
-          }).map((d) => ({
-            ...d,
-            key: keyOf(provider.id, unitId, d.index),
-            on: events[d.index]?.verdict?.on ?? "",
-            hasFailed: openOf(provider.id, unitId)?.failed ?? false,
-          }))
+          }).map((d) => ({ ...d, on: events[d.index]?.verdict?.on ?? "" }))
         : [],
     );
     return ids.length > 0 ? [{ provider, entry, raw: { ...raw, units: { ...raw.units, ...carried } }, ids, due }] : [];
   });
-  const rechecks = new Set(
-    work
-      .flatMap((w) => w.due.filter((d) => d.why === "nachpruefung"))
-      .sort((a, b) => Number(a.hasFailed) - Number(b.hasFailed) || a.on.localeCompare(b.on))
-      .slice(0, MAX_RECHECKS)
-      .map((d) => d.key),
-  );
   // Neues zuerst, bloße Nachprüfungen zuletzt: Reicht die Zeit nicht, wartet, was ohnehin gezeigt wird
   const rank = ({ due }: (typeof work)[number]) =>
     due.some((d) => d.why === "offen") ? 0 : due.some((d) => d.why !== "nachpruefung") ? 1 : 2;
-  /** Was wartet, kommt vor Neuem, je länger, desto eher; woran der Richter scheiterte, zuletzt */
-  const turn = ({ provider, ids }: (typeof work)[number]) => {
+  /**
+   * Was wartet, kommt vor Neuem, je länger, desto eher; woran der Richter scheiterte, zuletzt. Unter den Nachprüfungen
+   * kommt die mit dem ältesten Urteil zuerst
+   */
+  const turn = (w: (typeof work)[number]) => {
+    const { provider, ids, due } = w;
+    if (rank(w) === 2) return due.map((d) => d.on).sort()[0] ?? o.today;
     const opens = ids.flatMap((unitId) => openOf(provider.id, unitId) ?? []);
     const waiting = opens.filter((x) => !x.failed).map((x) => x.on);
     return waiting.sort()[0] ?? (opens.length > 0 ? `~${opens.map((x) => x.on).sort()[0]}` : o.today);
@@ -318,14 +308,13 @@ export async function runAdmissions(o: AdmissionsOptions): Promise<AdmissionsRes
         const was = before?.units[unitId];
         const stock = build({ ...raw, units }, { [unitId]: emptied(state) });
         const offers = stock.offers.filter(isFuture);
-        let due = dueEvents({
+        const due = dueEvents({
           events: state.events,
           offers,
           present: new Set([...old.keys(), ...stock.ids]),
           window,
           isUnseen: (e) => o.isUnseen(id, unitId, e),
         });
-        due = due.filter((d) => d.why !== "nachpruefung" || rechecks.has(keyOf(id, unitId, d.index)));
         if (due.length === 0) return;
 
         const shown = new Map<number, { ids: string[]; since: string }>();

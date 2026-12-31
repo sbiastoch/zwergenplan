@@ -1,8 +1,5 @@
 import { describe, expect, it } from "vitest";
 import {
-  delayRefusal,
-  MAX_CRAWL_DELAY_S,
-  MAX_HOST_WAIT_MIN,
   paceDecision,
   parseRobots,
   ROBOTS_MAX_BYTES,
@@ -167,30 +164,27 @@ describe("Crawl-delay (Plan 0063, E1)", () => {
   });
 });
 
-describe("delayRefusal und paceDecision (Plan 0063, E3)", () => {
-  it("delayRefusal: über der Grenze ein Grund mit Wert und Grenze, darauf und darunter keiner", () => {
-    expect(MAX_CRAWL_DELAY_S).toBe(120);
-    expect(delayRefusal(undefined)).toBeUndefined();
-    expect(delayRefusal(120_000)).toBeUndefined();
-    expect(delayRefusal(60_200_000)).toBe("robots.txt: Crawl-delay 60200 s über der Obergrenze 120 s");
-    expect(delayRefusal(60_000, 10_000)).toBe("robots.txt: Crawl-delay 60 s über der Grenze 10 s");
-    expect(delayRefusal(10_000, 10_000)).toBeUndefined();
-  });
-
-  it("paceDecision: ohne Abstand und bei der ersten Anfrage 0, sonst Ende + Abstand − jetzt, nie negativ", () => {
-    const base = { now: 100_000, waitedMs: 0 };
+describe("paceDecision (Plan 0063, E3; Plan 0102, E4)", () => {
+  const forever = Number.POSITIVE_INFINITY;
+  it("ohne Abstand und bei der ersten Anfrage 0, sonst Ende + Abstand − jetzt, nie negativ", () => {
+    const base = { now: 100_000, untilMs: forever };
     expect(paceDecision({ ...base, delayMs: undefined, lastEndMs: 99_000 })).toEqual({ waitMs: 0 });
     expect(paceDecision({ ...base, delayMs: 60_000, lastEndMs: undefined })).toEqual({ waitMs: 0 });
     expect(paceDecision({ ...base, delayMs: 60_000, lastEndMs: 90_000 })).toEqual({ waitMs: 50_000 });
     expect(paceDecision({ ...base, delayMs: 60_000, lastEndMs: 10_000 })).toEqual({ waitMs: 0 });
   });
 
-  it("paceDecision: Wartezeit je Host erschöpft, genau auf der Grenze nicht", () => {
-    const max = MAX_HOST_WAIT_MIN * 60_000;
-    const at = { delayMs: 100_000, lastEndMs: 0, now: 0 };
-    expect(paceDecision({ ...at, waitedMs: max - 100_000 })).toEqual({ waitMs: 100_000 });
-    expect(paceDecision({ ...at, waitedMs: max - 99_999 })).toEqual({
-      refuse: "robots.txt: Crawl-delay 100 s, Wartezeit je Host (15 Min.) erschöpft",
+  it("wie groß der Abstand ist, spielt keine Rolle, nur ob es vor der Frist noch geht", () => {
+    const at = { delayMs: 86_400_000, lastEndMs: 0, now: 0 };
+    expect(paceDecision({ ...at, untilMs: 86_400_001 })).toEqual({ waitMs: 86_400_000 });
+    expect(paceDecision({ ...at, untilMs: 86_400_000 })).toEqual({
+      refuse: "Zeit des Laufs reicht nicht (Crawl-delay 86400 s)",
+    });
+    expect(paceDecision({ delayMs: 5000, lastEndMs: 0, now: 0, untilMs: 10, ohneRobots: true })).toEqual({
+      refuse: "Zeit des Laufs reicht nicht (Abstand ohne lesbare robots.txt 5 s)",
+    });
+    expect(paceDecision({ delayMs: undefined, lastEndMs: 0, now: 11, untilMs: 10 })).toEqual({
+      refuse: "Zeit des Laufs reicht nicht",
     });
   });
 });
@@ -205,15 +199,13 @@ describe("renderCrawlDelay (Plan 0063, E6)", () => {
         delayS: 60200,
         requests: 1,
         waitedMs: 0,
-        refused: [
-          { url: "https://weit.example/a", reason: "robots.txt: Crawl-delay 60200 s über der Obergrenze 120 s" },
-        ],
+        refused: [{ url: "https://weit.example/a", reason: "Zeit des Laufs reicht nicht (Crawl-delay 60200 s)" }],
       },
     ]);
     expect(md).toContain("| Host | Crawl-delay | Anfragen | gewartet | nicht abgerufen |");
     expect(md).toContain("| zoff-harmonie.de | 60 s | 9 | 8 Min. | 0 |");
     expect(md).toContain("| weit.example | 60200 s | 1 | 0 Min. | 1 |");
-    expect(md).toContain("- https://weit.example/a: robots.txt: Crawl-delay 60200 s über der Obergrenze 120 s");
+    expect(md).toContain("- https://weit.example/a: Zeit des Laufs reicht nicht (Crawl-delay 60200 s)");
     expect(md).not.toContain("Ohne lesbare robots.txt");
   });
 

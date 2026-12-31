@@ -11,6 +11,9 @@ import {
   UNREACHABLE_DELAY_MS,
 } from "../lib/robots.ts";
 
+/** Die Anfrage käme erst nach der Frist des Laufs dran (Plan 0102, E4): nichts über die Seite, keine Wiederholung */
+export class LateError extends Error {}
+
 type RobotsVerdict =
   /**
    * `crawlDelayMs`: Abstand aus der gewählten Gruppe (Plan 0063, E1); `unreachable`: robots.txt nicht zu lesen, im
@@ -25,7 +28,7 @@ type RobotsVerdict =
 type FetchRobotsTxt = (url: string) => Promise<{ status: number; body: string }>;
 
 export interface RobotsCache {
-  /** `signal`: abgebrochen heißt nicht „unerreichbar“; der Fehler geht weiter und bleibt nicht im Cache */
+  /** `signal`: abgebrochen heißt nicht „unerreichbar“, `LateError` auch nicht; der Fehler geht weiter und bleibt nicht im Cache */
   check(url: string, fetchRobotsTxt: FetchRobotsTxt, signal?: AbortSignal): Promise<RobotsVerdict>;
   /** robots.txt des Origins schon geladen oder im Laden, auch „unerreichbar“ (Plan 0049, Nachtrag 4, A) */
   has(origin: string): boolean;
@@ -51,8 +54,8 @@ export function robotsCache(): RobotsCache {
       const res = await fetchRobotsTxt(`${origin}/robots.txt`);
       return robotsFromResponse(res.status, res.body);
     } catch (e) {
-      // abgebrochen (Plan 0049, Nachtrag 4; Arch-Review D1, Minor 1): ein späterer Lauf lädt neu
-      if (signal?.aborted) {
+      // abgebrochen (Plan 0049, Nachtrag 4; Arch-Review D1, Minor 1) oder zu spät: eine spätere Anfrage lädt neu
+      if (signal?.aborted || e instanceof LateError) {
         byOrigin.delete(origin);
         throw e;
       }

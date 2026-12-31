@@ -5,6 +5,7 @@ Status: **angenommen** (2026-12-31, mit Plan 0098, Etappe 2), Nutzervorgabe vom 
 - **Ersetzt** ADR 0046, Punkt 8: Die Pflege schlägt nicht mehr nur vor, sie hängt Seiten an.
 - **Ändert** ADR 0033, Punkt 4 samt Nachtrag 3 und 6 (dort Nachtrag 15): Über eine gefundene Seite entscheidet kein Mensch.
 - **Ändert** ADR 0046, Punkt 2: Auch ein bestätigtes Urteil der zweiten Instanz beendet einen laufenden Kurs vor dem letzten Termin.
+- **Geändert** durch ADR 0063: Höchstzahlen beim Anhängen (G3) und `PFLEGE_BRAKES` gibt es nicht mehr.
 - **Ergänzt** ADR 0041: Vor dem ID-Gate läuft der Aufnahme-Richter. Einen bestätigten Wegfall zählt das Gate als erlaubt.
 - **Ergänzt** ADR 0049: Ein bestätigtes Urteil nimmt ein Angebot heraus, obwohl seine Zeilen unverändert dastehen, und `rereadFor` liest eine Seite einmal ganz neu.
 

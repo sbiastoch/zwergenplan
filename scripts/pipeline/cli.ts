@@ -74,13 +74,13 @@
  *                                               Kandidatenseite per Ertragsbeweis prüfen (Modell wie der
  *                                               Nachtlauf, LLM_MODEL_EXTRACT/LLM_EFFORT_EXTRACT), Bericht nach
  *                                               runs/<heute>/pflege/. --dry-run: Zustand und Liste „würde anhängen“ nur
- *                                               dorthin, nichts nach data/. Ohne: je Anbieter bis zu 3 Seiten an
- *                                               programme anhängen (höchstens 20 je Lauf), ein Commit je Anbieter nach
- *                                               G1/G2 (S2), am Ende Zustand und kosten.csv als Commit; angehaengt.json
- *                                               für katalog-budget. --katalog
+ *                                               dorthin, nichts nach data/. Ohne: bewiesene Seiten an programme
+ *                                               anhängen, ein Commit je Anbieter nach G1/G2 (S2), am Ende Zustand und
+ *                                               kosten.csv als Commit; angehaengt.json für katalog-budget. --katalog
  *                                               (nur mit --dry-run) ersetzt data/providers.yaml (Messung Ziel 1) und
- *                                               ignoriert die Ruhezeiten. Zeitbudget PFLEGE_BUDGET_MIN (240), Bremsen
- *                                               MAX_CALLS (600), MAX_TOKENS (30 Mio.). In Actions: Bericht nach
+ *                                               ignoriert Ruhezeiten und angefangene Erkundungen. Zeitbudget
+ *                                               PFLEGE_BUDGET_MIN (240), bis drei Viertel sucht er Seiten; was offen
+ *                                               bleibt, macht der nächste Lauf (ADR 0063). In Actions: Bericht nach
  *                                               $GITHUB_STEP_SUMMARY, `ampel=` (rot bei Abbruch, bei G1 rot und wenn ein
  *                                               Anbieter über 21 Tage nicht dran war), `run_dir=` und `seiten=` (Seiten für katalog-budget) nach
  *                                               $GITHUB_OUTPUT; Exit 0 auch bei rot, Exit 1 bei G2. Im Trockenlauf
@@ -210,9 +210,11 @@ import { freeDaysIn } from "./io/holidays.ts";
 import {
   crawlDelayStats,
   fetchPage,
+  httpTimeIn,
   robotsBlockedKnown,
   robotsExceptionStats,
   robotsUnreachable,
+  setHttpDeadline,
   setKnownBans,
   setRobotsExceptions,
 } from "./io/http.ts";
@@ -220,8 +222,8 @@ import { createJudge } from "./io/judge.ts";
 import { katalogBudget } from "./io/katalog-budget.ts";
 import { liveStatus } from "./io/live.ts";
 import { EFFORTS, type Effort } from "./io/llm.ts";
-import { DEFAULT_BUDGET_MIN, MAX_GEO_REQUESTS, runBuildOnly, runNightly } from "./io/nightly.ts";
-import { pflegeArgsError, restateVerworfen, runPflege } from "./io/pflege.ts";
+import { DEFAULT_BUDGET_MIN, FETCH_SHARE, runBuildOnly, runNightly } from "./io/nightly.ts";
+import { EXPLORE_SHARE, pflegeArgsError, restateVerworfen, runPflege } from "./io/pflege.ts";
 import { publishNightly } from "./io/publish.ts";
 import { addQualityRow, calibrate, runQuality, type Selection, type Stop } from "./io/quality.ts";
 import { extractRawPages, type RawPage, saveRawPages } from "./io/raw-pages.ts";
@@ -230,14 +232,7 @@ import { readCurrentStreets, refreshStreets, writeStreets } from "./io/streets.t
 import { refreshTimetables } from "./io/timetables.ts";
 import { nightlyWindow } from "./lib/build-offers.ts";
 import { removeProgrammePages } from "./lib/catalog-yaml.ts";
-import {
-  DISCOVER_BRAKES,
-  DISCOVER_BUDGET_MIN,
-  PFLEGE_BRAKES,
-  PFLEGE_BUDGET_MIN,
-  parseBrakes,
-  QUALITY_BRAKES,
-} from "./lib/cost.ts";
+import { DISCOVER_BRAKES, DISCOVER_BUDGET_MIN, PFLEGE_BUDGET_MIN, parseBrakes, QUALITY_BRAKES } from "./lib/cost.ts";
 import { abortOf, MAX_NEW_PER_RUN, newProvidersIssue, renderDiscoverReport } from "./lib/discover.ts";
 import { selectTerms } from "./lib/discover-terms.ts";
 import { DiscoverEvalSchema, evalRegions, freshRunDir, modelEnv, UrteileSchema } from "./lib/eval-discover.ts";
@@ -380,6 +375,7 @@ async function fetchCmd() {
     `Abruf: ${plan.providers.length} Anbieter, ${plan.providers.reduce((s, p) => s + p.pages.length, 0)} Seiten, ` +
       `Sammelkalender ${plan.adapters.map((a) => a.adapter).join(", ") || "keine"}`,
   );
+  setHttpDeadline(httpTimeIn(FETCH_SHARE * DEFAULT_BUDGET_MIN * 60_000));
   const kept: RawPage[] = [];
   const result = await fetchInputs(plan, catalog, date, values.rohseiten ? { keep: (page) => kept.push(page) } : {});
   const rawPages = values.rohseiten
@@ -712,6 +708,7 @@ async function discoverCmd() {
   if (!(Number.isInteger(concurrency) && concurrency > 0))
     fail(`DISCOVER_CONCURRENCY ungültig: ${process.env["DISCOVER_CONCURRENCY"]}`);
   // Seitenfinder (Plan 0050, E4.1): eine Warteschlange je Host über den ganzen Lauf, Browser bei Bedarf
+  setHttpDeadline(httpTimeIn(budgetMin * 60_000));
   const queue = hostQueue();
   const browser = browserSession();
   const r = await runDiscover({
@@ -996,8 +993,6 @@ async function pflegeCmd() {
     .filter((p) => p.role === "anbieter" && !p.coveredBy && !p.skipCrawl && regions.includes(p.region))
     .filter((p) => !only || only.includes(p.id))
     .map((p) => p.id);
-  const brakes = parseBrakes(process.env, PFLEGE_BRAKES);
-  if (!brakes.ok) fail(brakes.error);
   const budgetMin = Number(process.env["PFLEGE_BUDGET_MIN"] || PFLEGE_BUDGET_MIN);
   if (!(budgetMin > 0)) fail(`PFLEGE_BUDGET_MIN ungültig: ${process.env["PFLEGE_BUDGET_MIN"]}`);
   // dasselbe Modell und derselbe Schlüssel wie der Nachtlauf (M2): Ziel 2 misst, was live entstünde
@@ -1022,12 +1017,14 @@ async function pflegeCmd() {
   const browser = browserSession();
   const states = readDiscoverStates(join(ROOT, "data"));
   const deadline = Date.now() + budgetMin * 60_000;
+  setHttpDeadline(httpTimeIn(budgetMin * 60_000));
+  const exploreUntil = httpTimeIn(EXPLORE_SHARE * budgetMin * 60_000);
   const geocoder = createGeocoder({
     today: date,
     known: knownPlaces(catalog),
     orte: Object.fromEntries(states.map((s) => [s.region, s.orte])),
     signal: controller.signal,
-    mayRequest: (n) => n < MAX_GEO_REQUESTS && Date.now() < deadline,
+    mayRequest: () => Date.now() < deadline,
   });
   try {
     const r = await runPflege({
@@ -1042,7 +1039,6 @@ async function pflegeCmd() {
       keyParts: { ...EXTRACT_KEY_PARTS, model: modelKey(model, effort) },
       runDir,
       ignoreRest: values.katalog !== undefined,
-      brakes: brakes.brakes,
       budgetMin,
       signal: controller.signal,
       log: print,
@@ -1059,7 +1055,7 @@ async function pflegeCmd() {
             },
           }),
       deps: {
-        crawlFetch: (scope) => crawlFetcher(scope, { queue, browser }),
+        crawlFetch: (scope) => crawlFetcher(scope, { queue, browser, untilMs: exploreUntil }),
         fetchTask: (task) => queue(task.url, () => fetchOutcome(task, browser)),
         extractor: createExtractor({ model }),
         geocoder,
