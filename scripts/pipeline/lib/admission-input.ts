@@ -3,7 +3,7 @@ import type { MergedAnbieter } from "../../../src/domain/found-venues.ts";
 import { haversineMeters } from "../../../src/domain/geo.ts";
 import type { Anbieter, Offer, Provider } from "../../../src/domain/schema.ts";
 import { berlinIsoDate } from "../../../src/domain/time.ts";
-import type { AdmissionInput, ShownOffer, Twin } from "./admission.ts";
+import type { AdmissionInput, OtherOffer, ShownOffer } from "./admission.ts";
 import { viewOf } from "./quality-stand.ts";
 import type { RawEvent, UnitState } from "./raw.ts";
 import { sameCoreTitle } from "./similar.ts";
@@ -26,23 +26,28 @@ export function neighborIds(provider: Anbieter, catalog: readonly Provider[]): S
   return out;
 }
 
+/** mit gelesenem Titel */
+type Course = Pick<ReadOffer, "providerId" | "venueId" | "title" | "readTitle"> & {
+  sessions: ReadonlyArray<{ start: string }>;
+};
+
 /**
  * Derselbe Kurs bei anderen Anbietern? Gleicher gelesener Titel im Kern und ein gleicher Beginn, außer beide Orte haben
  * eine Lage und liegen auseinander. Bieten zwei Häuser einen Kurs gemeinsam an, stünde er sonst doppelt in der App. Ob
  * es derselbe ist, entscheidet der Richter (Plan 0101, Nachtrag 3)
  */
-export function twinsOf(o: {
+export function twinsOf<T extends Course>(o: {
   providerId: string;
   event: RawEvent;
-  offers: readonly ReadOffer[];
+  offers: readonly T[];
   /** samt gefundener Orte */
   venues: ReadonlyArray<Pick<Venue, "id" | "geo">>;
   window: VerdictWindow;
-}): ReadOffer[] {
+}): T[] {
   const { event } = o;
   const geoOf = (id: string) => o.venues.find((v) => v.id === id)?.geo;
   const here = geoOf(event.venueId);
-  const isElsewhere = (x: ReadOffer) => {
+  const isElsewhere = (x: Course) => {
     const there = geoOf(x.venueId);
     return here !== undefined && there !== undefined && haversineMeters(here, there) > NEIGHBOR_RADIUS_M;
   };
@@ -54,6 +59,30 @@ export function twinsOf(o: {
       sameCoreTitle(event.title, x.title) &&
       !isElsewhere(x),
   );
+}
+
+/**
+ * Je Anbieter der Name seiner Kette: Wer heute denselben Kurs vor dem Richter hat, ist in derselben und kommt
+ * nacheinander dran. Zugleich geurteilt sähe keiner den Kurs des anderen, und er stünde auf Dauer doppelt in der App
+ */
+export function chainsOf(o: {
+  /** was je Anbieter zu beurteilen ist */
+  asked: ReadonlyMap<string, readonly RawEvent[]>;
+  venues: ReadonlyArray<Pick<Venue, "id" | "geo">>;
+  window: VerdictWindow;
+}): Map<string, string> {
+  const { venues, window } = o;
+  const offers = [...o.asked].flatMap(([providerId, events]) =>
+    events.map((e) => ({ providerId, venueId: e.venueId, title: e.title, sessions: sessionsOf(e, window) })),
+  );
+  const chain = new Map([...o.asked.keys()].map((id) => [id, id]));
+  for (const [providerId, events] of o.asked)
+    for (const event of events)
+      for (const other of twinsOf({ providerId, event, offers, venues, window })) {
+        const [from, to] = [chain.get(other.providerId), chain.get(providerId)];
+        if (to !== undefined) for (const [id, key] of chain) if (key === from) chain.set(id, to);
+      }
+  return chain;
 }
 
 /** Hinweise an den Terminseiten: Sie sagen oft, was von diesem Anbieter nicht in die App gehört */
@@ -88,7 +117,7 @@ export function admissionInputOf(o: {
   neighbors: readonly Offer[];
   /** was die App von den übrigen Anbietern des Netzes zeigt */
   others: readonly Offer[];
-  /** Events, die schon in der App stehen: Wer zuerst da war, weicht keinem Zwilling */
+  /** Events, deren Kurs dieser Anbieter schon in der App hat: Wer zuerst da war, weicht keinem Zwilling */
   shown: ReadonlySet<number>;
   /** Katalog samt gefundener Orte */
   venues: ReadonlyArray<Pick<Venue, "id" | "name" | "address" | "geo">>;
@@ -112,7 +141,7 @@ export function admissionInputOf(o: {
         { title, summary, format, age, place: places.get(e.venueId) ?? e.venueId, sessions: sessionsOf(e, o.window) },
       ];
     });
-  const ofOther = (x: Offer): Twin => ({ ...shownOffer(x, today, places), id: x.id, provider: x.providerId });
+  const ofOther = (x: Offer): OtherOffer => ({ ...shownOffer(x, today, places), id: x.id, provider: x.providerId });
   const others = o.others.map(asRead);
   const search = { providerId: o.provider.id, offers: others, venues: o.venues, window: o.window };
   const candidates = o.indexes.flatMap((i) => {

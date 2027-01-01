@@ -180,7 +180,7 @@ const slotOf = (start: string) => {
 export function dueEvents(o: {
   events: readonly RawEvent[];
   offers: readonly Offer[];
-  /** IDs, die es in der Vornacht oder heute gibt, auch die der anderen Anbieter */
+  /** IDs der Vornacht, auch die der anderen Anbieter, und was dieser heute ohne sie zeigt */
   present: ReadonlySet<string>;
   window: VerdictWindow;
   /** Seine eigene Seite fehlt heute: Ein Urteil behält es dann, und fällig ist es, sobald sie wieder da ist */
