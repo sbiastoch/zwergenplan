@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T12:03:48+01:00",
+  "generatedAt": "2027-01-01T14:36:58+01:00",
   "horizon": {
     "from": "2027-01-01",
     "to": "2028-01-01"
@@ -37570,7 +37570,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung nur telefonisch beim Familienzentrum",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T14:32:53+01:00"
       },
       "url": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-niederrheinstrasse/veranstaltungen-fz-niederrheinstrasse/eltern-kind-turnen",
       "sourceUrl": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-niederrheinstrasse/veranstaltungen-fz-niederrheinstrasse",
@@ -37806,6 +37806,298 @@
       }
     },
     {
+      "id": "yj8gs1zw",
+      "providerId": "ev-familienzentren-diakonie-duesseldorf",
+      "venueId": "ev-familienzentren-diakonie-duesseldorf-ort-unklar-3",
+      "title": "Elterncafé",
+      "summary": "Regelmäßiger zwangloser Austausch für Eltern bei Kaffee im Familienzentrum Benrath.",
+      "category": "treffs-cafes",
+      "topics": [
+        "elterncafe",
+        "elterntreff"
+      ],
+      "format": "regelmaessig",
+      "registration": "ohne-anmeldung",
+      "cost": "kostenlos",
+      "availability": {
+        "status": "ohne-anmeldung",
+        "checkedAt": "2027-01-01T14:06:43+01:00"
+      },
+      "url": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-benrath/veranstaltungen-fz-benrath",
+      "sourceUrl": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-benrath/veranstaltungen-fz-benrath",
+      "sessions": [
+        {
+          "start": "2027-01-20T15:00:00+01:00",
+          "end": "2027-01-20T16:00:00+01:00"
+        },
+        {
+          "start": "2027-02-17T15:00:00+01:00",
+          "end": "2027-02-17T16:00:00+01:00"
+        },
+        {
+          "start": "2027-03-17T15:00:00+01:00",
+          "end": "2027-03-17T16:00:00+01:00"
+        },
+        {
+          "start": "2027-04-21T15:00:00+02:00",
+          "end": "2027-04-21T16:00:00+02:00"
+        },
+        {
+          "start": "2027-05-19T15:00:00+02:00",
+          "end": "2027-05-19T16:00:00+02:00"
+        },
+        {
+          "start": "2027-06-16T15:00:00+02:00",
+          "end": "2027-06-16T16:00:00+02:00"
+        },
+        {
+          "start": "2027-07-21T15:00:00+02:00",
+          "end": "2027-07-21T16:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-18T15:00:00+02:00",
+          "end": "2027-08-18T16:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-09-15T15:00:00+02:00",
+          "end": "2027-09-15T16:00:00+02:00"
+        },
+        {
+          "start": "2027-10-20T15:00:00+02:00",
+          "end": "2027-10-20T16:00:00+02:00"
+        },
+        {
+          "start": "2027-11-17T15:00:00+01:00",
+          "end": "2027-11-17T16:00:00+01:00"
+        },
+        {
+          "start": "2027-12-15T15:00:00+01:00",
+          "end": "2027-12-15T16:00:00+01:00"
+        }
+      ],
+      "listedAt": "2027-01-01T14:36:58+01:00"
+    },
+    {
+      "id": "mglqoacz",
+      "providerId": "ev-familienzentren-diakonie-duesseldorf",
+      "venueId": "ev-familienzentren-diakonie-duesseldorf-ort-unklar-2",
+      "title": "Familienzeit Trödeln-Spielen-Begegnen",
+      "summary": "Zwangloses Beisammensein für Familien zum Trödeln, Spielen und Begegnen im Familienzentrum Benrath.",
+      "category": "krabbel-spielgruppen",
+      "topics": [
+        "spielgruppe",
+        "elterntreff"
+      ],
+      "format": "einmalig",
+      "registration": "ohne-anmeldung",
+      "cost": "kostenlos",
+      "availability": {
+        "status": "ohne-anmeldung",
+        "checkedAt": "2027-01-01T14:06:43+01:00"
+      },
+      "url": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-benrath/veranstaltungen-fz-benrath",
+      "sourceUrl": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-benrath/veranstaltungen-fz-benrath",
+      "sessions": [
+        {
+          "start": "2027-04-16T15:00:00+02:00",
+          "end": "2027-04-16T17:00:00+02:00"
+        }
+      ],
+      "listedAt": "2027-01-01T14:36:58+01:00"
+    },
+    {
+      "id": "s14fgh03",
+      "providerId": "ev-familienzentren-diakonie-duesseldorf",
+      "venueId": "ev-familienzentren-diakonie-duesseldorf-ort-unklar-5",
+      "title": "FiW - Familie im Wandel - Baby (1/2027)",
+      "summary": "Begleitung für Eltern mit Babys im ersten Lebensjahr, mit Austausch und Themen rund um das Familienleben mit dem neuen Kind. Feste Reihe.",
+      "category": "babykurse",
+      "topics": [
+        "elterntreff"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Anmeldung telefonisch oder per E-Mail beim Familienzentrum",
+        "checkedAt": "2027-01-01T14:06:43+01:00"
+      },
+      "url": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-oberkassel/veranstaltungen-fz-oberkassel",
+      "sourceUrl": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-oberkassel/veranstaltungen-fz-oberkassel",
+      "sessions": [
+        {
+          "start": "2027-02-24T11:15:00+01:00",
+          "end": "2027-02-24T12:45:00+01:00"
+        },
+        {
+          "start": "2027-03-03T11:15:00+01:00",
+          "end": "2027-03-03T12:45:00+01:00"
+        },
+        {
+          "start": "2027-03-10T11:15:00+01:00",
+          "end": "2027-03-10T12:45:00+01:00"
+        },
+        {
+          "start": "2027-03-17T11:15:00+01:00",
+          "end": "2027-03-17T12:45:00+01:00"
+        },
+        {
+          "start": "2027-03-24T11:15:00+01:00",
+          "end": "2027-03-24T12:45:00+01:00",
+          "maybeOff": "Osterferien"
+        }
+      ],
+      "endKnown": true,
+      "listedAt": "2027-01-01T14:14:13+01:00",
+      "endMayShift": true,
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 12
+      }
+    },
+    {
+      "id": "p2mgjx96",
+      "providerId": "ev-familienzentren-diakonie-duesseldorf",
+      "venueId": "ev-familienzentren-diakonie-duesseldorf-ort-unklar",
+      "title": "Miteinander erleben – Bewegungs- und Kreativzeit (1–3 Jahre)",
+      "summary": "Gemeinsames Bewegen und Gestalten für Eltern mit Kindern von 1 bis 3 Jahren im Familienzentrum Benrath.",
+      "category": "krabbel-spielgruppen",
+      "topics": [
+        "eltern-kind-gruppe",
+        "bewegung",
+        "kreativ"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Anmeldung telefonisch oder per E-Mail beim Familienzentrum",
+        "checkedAt": "2027-01-01T14:06:43+01:00"
+      },
+      "url": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-benrath/veranstaltungen-fz-benrath",
+      "sourceUrl": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-benrath/veranstaltungen-fz-benrath",
+      "sessions": [
+        {
+          "start": "2027-01-11T16:30:00+01:00",
+          "end": "2027-01-11T18:00:00+01:00"
+        },
+        {
+          "start": "2027-01-18T16:30:00+01:00",
+          "end": "2027-01-18T18:00:00+01:00"
+        },
+        {
+          "start": "2027-01-25T16:30:00+01:00",
+          "end": "2027-01-25T18:00:00+01:00"
+        },
+        {
+          "start": "2027-02-01T16:30:00+01:00",
+          "end": "2027-02-01T18:00:00+01:00"
+        },
+        {
+          "start": "2027-02-08T16:30:00+01:00",
+          "end": "2027-02-08T18:00:00+01:00"
+        },
+        {
+          "start": "2027-02-15T16:30:00+01:00",
+          "end": "2027-02-15T18:00:00+01:00"
+        },
+        {
+          "start": "2027-02-22T16:30:00+01:00",
+          "end": "2027-02-22T18:00:00+01:00"
+        },
+        {
+          "start": "2027-03-01T16:30:00+01:00",
+          "end": "2027-03-01T18:00:00+01:00"
+        },
+        {
+          "start": "2027-03-08T16:30:00+01:00",
+          "end": "2027-03-08T18:00:00+01:00"
+        }
+      ],
+      "endKnown": true,
+      "listedAt": "2027-01-01T14:14:13+01:00",
+      "price": "74,60 € Euro",
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 36
+      }
+    },
+    {
+      "id": "eyagtk9m",
+      "providerId": "ev-familienzentren-diakonie-duesseldorf",
+      "venueId": "ev-familienzentren-diakonie-duesseldorf-ort-unklar-4",
+      "title": "Musik-Mäuse für Eltern und Kinder ab 1 Jahr (1-2027)",
+      "summary": "Gemeinsames Singen und Musizieren für Eltern mit Kindern ab einem Jahr, als feste Reihe angelegt.",
+      "category": "musik",
+      "topics": [
+        "musik",
+        "singen",
+        "eltern-kind-gruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Anmeldung telefonisch oder per E-Mail beim Familienzentrum",
+        "checkedAt": "2027-01-01T14:06:43+01:00"
+      },
+      "url": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-oberkassel/veranstaltungen-fz-oberkassel",
+      "sourceUrl": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-oberkassel/veranstaltungen-fz-oberkassel",
+      "sessions": [
+        {
+          "start": "2027-01-14T15:15:00+01:00",
+          "end": "2027-01-14T16:15:00+01:00"
+        },
+        {
+          "start": "2027-01-21T15:15:00+01:00",
+          "end": "2027-01-21T16:15:00+01:00"
+        },
+        {
+          "start": "2027-01-28T15:15:00+01:00",
+          "end": "2027-01-28T16:15:00+01:00"
+        },
+        {
+          "start": "2027-02-04T15:15:00+01:00",
+          "end": "2027-02-04T16:15:00+01:00"
+        },
+        {
+          "start": "2027-02-11T15:15:00+01:00",
+          "end": "2027-02-11T16:15:00+01:00"
+        },
+        {
+          "start": "2027-02-18T15:15:00+01:00",
+          "end": "2027-02-18T16:15:00+01:00"
+        },
+        {
+          "start": "2027-02-25T15:15:00+01:00",
+          "end": "2027-02-25T16:15:00+01:00"
+        },
+        {
+          "start": "2027-03-04T15:15:00+01:00",
+          "end": "2027-03-04T16:15:00+01:00"
+        },
+        {
+          "start": "2027-03-11T15:15:00+01:00",
+          "end": "2027-03-11T16:15:00+01:00"
+        },
+        {
+          "start": "2027-03-18T15:15:00+01:00",
+          "end": "2027-03-18T16:15:00+01:00"
+        }
+      ],
+      "endKnown": true,
+      "listedAt": "2027-01-01T14:14:13+01:00",
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 36
+      }
+    },
+    {
       "id": "tgk1s05s",
       "providerId": "ev-familienzentren-diakonie-duesseldorf",
       "venueId": "ev-familienzentren-diakonie-duesseldorf-dresdener-strasse",
@@ -37821,7 +38113,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung telefonisch oder per E-Mail bei der Kita-Leitung",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T14:32:53+01:00"
       },
       "url": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-hellerhof/veranstaltungen-fz-hellerhof/musikwerkstatt-fuer-minis",
       "sourceUrl": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-hellerhof/veranstaltungen-fz-hellerhof",
@@ -37855,7 +38147,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung telefonisch bei der Ansprechperson Eva El-Ali",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T14:32:53+01:00"
       },
       "url": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-holthausen/veranstaltungen-fz-holthausen/selbstorganisierte-eltern-baby-gruppe",
       "sourceUrl": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-holthausen/veranstaltungen-fz-holthausen",
@@ -38107,7 +38399,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung telefonisch bei der Ansprechperson Eva El-Ali",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T14:32:53+01:00"
       },
       "url": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-holthausen/veranstaltungen-fz-holthausen/selbstorganisierte-eltern-kind-gruppe",
       "sourceUrl": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-holthausen/veranstaltungen-fz-holthausen",
@@ -53001,7 +53293,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "72,10 €",
       "availability": {
         "status": "frei",
         "note": "Plätze frei",
@@ -53040,7 +53331,8 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2027-01-01T12:03:48+01:00"
+      "listedAt": "2027-01-01T12:03:48+01:00",
+      "price": "72,10 €"
     },
     {
       "id": "61k774oj",
@@ -53109,7 +53401,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "61,80 €",
       "availability": {
         "status": "frei",
         "note": "Plätze frei",
@@ -53144,7 +53435,8 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2027-01-01T12:03:48+01:00"
+      "listedAt": "2027-01-01T12:03:48+01:00",
+      "price": "61,80 €"
     },
     {
       "id": "2u6eys9d",
@@ -53159,7 +53451,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "72,10 €",
       "availability": {
         "status": "frei",
         "note": "Plätze frei",
@@ -53198,7 +53489,8 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T00:04:27+01:00"
+      "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "72,10 €"
     },
     {
       "id": "javqmjdr",
@@ -53268,7 +53560,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenlos",
-      "price": "kostenfrei (0,00 €)",
       "availability": {
         "status": "frei",
         "note": "Plätze frei",
@@ -53276,10 +53567,6 @@
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Elternstart-NRW-fuer-Muetter-und-Vaeter-mit-Babys-im-1-Lebensjahr/27-E-1202",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
-      "age": {
-        "minMonths": 0,
-        "maxMonths": 12
-      },
       "sessions": [
         {
           "start": "2027-03-10T11:30:00+01:00",
@@ -53303,7 +53590,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T00:04:27+01:00"
+      "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "kostenfrei (0,00 €)",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 12
+      }
     },
     {
       "id": "ie63pzck",
@@ -53319,7 +53611,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenlos",
-      "price": "kostenfrei (0,00 €)",
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
@@ -53327,10 +53618,6 @@
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Elternstart-NRW-fuer-Muetter-und-Vaeter-mit-Babys-im-1-Lebensjahr/27-E-1201",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
-      "age": {
-        "minMonths": 0,
-        "maxMonths": 12
-      },
       "sessions": [
         {
           "start": "2027-01-20T11:30:00+01:00",
@@ -53354,7 +53641,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T00:04:27+01:00"
+      "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "kostenfrei (0,00 €)",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 12
+      }
     },
     {
       "id": "dboqh8si",
@@ -53624,7 +53916,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "109,00 €",
       "availability": {
         "status": "ausgebucht",
         "note": "Anmeldung auf Warteliste",
@@ -53632,10 +53923,6 @@
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Gut-durchs-erste-Lebensjahr-Babys-geb-Juni-Aug-26/27-3011",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
-      "age": {
-        "minMonths": 5,
-        "maxMonths": 8
-      },
       "sessions": [
         {
           "start": "2027-02-15T11:45:00+01:00",
@@ -53671,7 +53958,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T00:04:27+01:00"
+      "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "109,00 €",
+      "age": {
+        "minMonths": 5,
+        "maxMonths": 8
+      }
     },
     {
       "id": "o9negnqk",
@@ -53804,7 +54096,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "109,00 €",
       "availability": {
         "status": "frei",
         "note": "Plätze frei",
@@ -53812,10 +54103,6 @@
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Gut-durchs-erste-Lebensjahr-Babys-geb-Juni-Aug-26/27-3012",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
-      "age": {
-        "minMonths": 7,
-        "maxMonths": 10
-      },
       "sessions": [
         {
           "start": "2027-04-19T11:45:00+02:00",
@@ -53851,7 +54138,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T00:04:27+01:00"
+      "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "109,00 €",
+      "age": {
+        "minMonths": 7,
+        "maxMonths": 10
+      }
     },
     {
       "id": "jw34eehd",
@@ -53867,7 +54159,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "82,00 €",
       "availability": {
         "status": "frei",
         "note": "Plätze frei",
@@ -53875,10 +54166,6 @@
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Gut-durchs-erste-Lebensjahr-Babys-geb-Maerz-Mai-2026/27-3001",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
-      "age": {
-        "minMonths": 8,
-        "maxMonths": 11
-      },
       "sessions": [
         {
           "start": "2027-02-16T13:30:00+01:00",
@@ -53906,7 +54193,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T00:04:27+01:00"
+      "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "82,00 €",
+      "age": {
+        "minMonths": 8,
+        "maxMonths": 11
+      }
     },
     {
       "id": "fzsy777b",
@@ -53985,7 +54277,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "109,00 €",
       "availability": {
         "status": "frei",
         "note": "Plätze frei",
@@ -53993,10 +54284,6 @@
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Gut-durchs-erste-Lebensjahr-Babys-geb-Okt-Dez-2026/27-3002",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
-      "age": {
-        "minMonths": 3,
-        "maxMonths": 6
-      },
       "sessions": [
         {
           "start": "2027-04-06T13:30:00+02:00",
@@ -54032,7 +54319,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T00:04:27+01:00"
+      "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "109,00 €",
+      "age": {
+        "minMonths": 3,
+        "maxMonths": 6
+      }
     },
     {
       "id": "732hhzs2",
@@ -54048,7 +54340,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "85,00 €",
       "availability": {
         "status": "frei",
         "note": "Plätze frei",
@@ -54056,10 +54347,6 @@
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Kleine-Klangentdecker-I-10-17-M/27-3511",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
-      "age": {
-        "minMonths": 10,
-        "maxMonths": 17
-      },
       "sessions": [
         {
           "start": "2027-02-01T14:45:00+01:00",
@@ -54095,7 +54382,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T00:04:27+01:00"
+      "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "85,00 €",
+      "age": {
+        "minMonths": 10,
+        "maxMonths": 17
+      }
     },
     {
       "id": "e2sqmfvu",
@@ -54111,7 +54403,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "43,00 €",
       "availability": {
         "status": "ausgebucht",
         "note": "Anmeldung auf Warteliste",
@@ -54119,10 +54410,6 @@
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Kleine-Klangentdecker-I-10-17-M/26-3516",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
-      "age": {
-        "minMonths": 10,
-        "maxMonths": 17
-      },
       "sessions": [
         {
           "start": "2026-11-09T14:45:00+01:00",
@@ -54142,7 +54429,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T00:04:27+01:00"
+      "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "43,00 €",
+      "age": {
+        "minMonths": 10,
+        "maxMonths": 17
+      }
     },
     {
       "id": "gjg7ij8m",
@@ -54158,7 +54450,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "85,00 €",
       "availability": {
         "status": "frei",
         "note": "Plätze frei",
@@ -54166,10 +54457,6 @@
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Kleine-Klangentdecker-II-15-25-J/27-3521",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
-      "age": {
-        "minMonths": 18,
-        "maxMonths": 30
-      },
       "sessions": [
         {
           "start": "2027-02-01T15:45:00+01:00",
@@ -54205,7 +54492,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T00:04:27+01:00"
+      "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "85,00 €",
+      "age": {
+        "minMonths": 18,
+        "maxMonths": 30
+      }
     },
     {
       "id": "t6j6kkeg",
@@ -54221,7 +54513,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "43,00 €",
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
@@ -54229,10 +54520,6 @@
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Kleine-Klangentdecker-II-15-25-J/26-3526",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
-      "age": {
-        "minMonths": 18,
-        "maxMonths": 30
-      },
       "sessions": [
         {
           "start": "2026-11-09T15:45:00+01:00",
@@ -54252,7 +54539,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T00:04:27+01:00"
+      "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "43,00 €",
+      "age": {
+        "minMonths": 18,
+        "maxMonths": 30
+      }
     },
     {
       "id": "lgfhc1ig",
@@ -55454,7 +55746,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "101,00 €",
       "availability": {
         "status": "ausgebucht",
         "note": "Anmeldung auf Warteliste",
@@ -55462,10 +55753,6 @@
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/PEKiP-Babys-geb-Mai-Juli-2026/27-3112",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
-      "age": {
-        "minMonths": 7,
-        "maxMonths": 10
-      },
       "sessions": [
         {
           "start": "2027-03-04T09:00:00+01:00",
@@ -55497,7 +55784,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T00:04:27+01:00"
+      "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "101,00 €",
+      "age": {
+        "minMonths": 7,
+        "maxMonths": 10
+      }
     },
     {
       "id": "qdllybpd",
@@ -55512,7 +55804,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "115,00 €",
       "availability": {
         "status": "ausgebucht",
         "note": "Anmeldung auf Warteliste",
@@ -55520,10 +55811,6 @@
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/PEKiP-Babys-geb-Mai-Juli-2026/27-3111",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
-      "age": {
-        "minMonths": 5,
-        "maxMonths": 8
-      },
       "sessions": [
         {
           "start": "2027-01-07T09:00:00+01:00",
@@ -55559,7 +55846,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T00:04:27+01:00"
+      "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "115,00 €",
+      "age": {
+        "minMonths": 5,
+        "maxMonths": 8
+      }
     },
     {
       "id": "2e9doq8k",
@@ -55574,7 +55866,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "115,00 €",
       "availability": {
         "status": "frei",
         "note": "Plätze frei",
@@ -55582,10 +55873,6 @@
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/PEKiP-Babys-geb-Okt-Dez-2026/27-3122",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
-      "age": {
-        "minMonths": 2,
-        "maxMonths": 5
-      },
       "sessions": [
         {
           "start": "2027-03-04T10:30:00+01:00",
@@ -55621,7 +55908,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T00:04:27+01:00"
+      "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "115,00 €",
+      "age": {
+        "minMonths": 2,
+        "maxMonths": 5
+      }
     },
     {
       "id": "y0dfsvzi",
@@ -55636,7 +55928,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "115,00 €",
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
@@ -55644,10 +55935,6 @@
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/PEKiP-Babys-geb-Okt-Dez-2026/27-3121",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
-      "age": {
-        "minMonths": 0,
-        "maxMonths": 3
-      },
       "sessions": [
         {
           "start": "2027-01-07T10:30:00+01:00",
@@ -55683,7 +55970,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T00:04:27+01:00"
+      "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "115,00 €",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 3
+      }
     },
     {
       "id": "nj0br3c0",
@@ -55698,7 +55990,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "101,00 €",
       "availability": {
         "status": "ausgebucht",
         "note": "Anmeldung auf Warteliste",
@@ -55706,10 +55997,6 @@
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/PEKiP-Babys-geb-Sept--Nov-2026/27-3132",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
-      "age": {
-        "minMonths": 3,
-        "maxMonths": 6
-      },
       "sessions": [
         {
           "start": "2027-03-04T12:15:00+01:00",
@@ -55741,7 +56028,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T00:04:27+01:00"
+      "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "101,00 €",
+      "age": {
+        "minMonths": 3,
+        "maxMonths": 6
+      }
     },
     {
       "id": "lmm3hxzj",
@@ -55756,7 +56048,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "115,00 €",
       "availability": {
         "status": "ausgebucht",
         "note": "Anmeldung auf Warteliste",
@@ -55764,10 +56055,6 @@
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/PEKiP-Babys-geb-Sept--Nov-2026/27-3131",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
-      "age": {
-        "minMonths": 1,
-        "maxMonths": 4
-      },
       "sessions": [
         {
           "start": "2027-01-07T12:15:00+01:00",
@@ -55803,7 +56090,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T00:04:27+01:00"
+      "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "115,00 €",
+      "age": {
+        "minMonths": 1,
+        "maxMonths": 4
+      }
     },
     {
       "id": "jvu1klqz",
@@ -55907,7 +56199,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "99,00 €",
       "availability": {
         "status": "frei",
         "note": "Plätze frei",
@@ -55915,10 +56206,6 @@
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Spiel-Bewegung-am-Vormittag-1-25-J/27-3305",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
-      "age": {
-        "minMonths": 12,
-        "maxMonths": 30
-      },
       "sessions": [
         {
           "start": "2027-05-26T09:30:00+02:00",
@@ -55954,7 +56241,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T00:04:27+01:00"
+      "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "99,00 €",
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 30
+      }
     },
     {
       "id": "mth5k3qf",
@@ -55970,7 +56262,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "99,00 €",
       "availability": {
         "status": "frei",
         "note": "Plätze frei",
@@ -55978,10 +56269,6 @@
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Spiel-Bewegung-am-Vormittag-1-25-J/27-3304",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
-      "age": {
-        "minMonths": 12,
-        "maxMonths": 30
-      },
       "sessions": [
         {
           "start": "2027-07-21T09:30:00+02:00",
@@ -56013,7 +56300,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-31T01:24:53+01:00"
+      "listedAt": "2026-12-31T01:24:53+01:00",
+      "price": "99,00 €",
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 30
+      }
     },
     {
       "id": "1ois37hp",
@@ -56029,7 +56321,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "72,00 €",
       "availability": {
         "status": "ausgebucht",
         "note": "Anmeldung auf Warteliste",
@@ -56037,10 +56328,6 @@
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Spiel-Bewegung-am-Vormittag-1-25-J/27-3301",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
-      "age": {
-        "minMonths": 12,
-        "maxMonths": 30
-      },
       "sessions": [
         {
           "start": "2027-01-13T09:30:00+01:00",
@@ -56064,7 +56351,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T00:04:27+01:00"
+      "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "72,00 €",
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 30
+      }
     },
     {
       "id": "uch7jbjf",
@@ -56080,7 +56372,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "113,00 €",
       "availability": {
         "status": "frei",
         "note": "Plätze frei",
@@ -56088,10 +56379,6 @@
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Spiel-Bewegung-am-Vormittag-1-25-J/27-3302",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
-      "age": {
-        "minMonths": 12,
-        "maxMonths": 30
-      },
       "sessions": [
         {
           "start": "2027-03-24T09:30:00+01:00",
@@ -56127,7 +56414,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T00:04:27+01:00"
+      "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "113,00 €",
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 30
+      }
     },
     {
       "id": "i2z7e76t",
@@ -56143,7 +56435,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "49,00 €",
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
@@ -56151,10 +56442,6 @@
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Vater-Kind-Turnen-10-25-J/27-3321",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
-      "age": {
-        "minMonths": 12,
-        "maxMonths": 30
-      },
       "sessions": [
         {
           "start": "2027-01-17T15:15:00+01:00",
@@ -56178,7 +56465,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T00:04:27+01:00"
+      "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "49,00 €",
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 30
+      }
     },
     {
       "id": "3fbe3dyu",
@@ -56194,7 +56486,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "49,00 €",
       "availability": {
         "status": "frei",
         "note": "Plätze frei",
@@ -56202,10 +56493,6 @@
       },
       "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Vater-Kind-Turnen-10-25-J/27-3322",
       "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
-      "age": {
-        "minMonths": 12,
-        "maxMonths": 30
-      },
       "sessions": [
         {
           "start": "2027-04-17T15:15:00+02:00",
@@ -56229,7 +56516,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T00:04:27+01:00"
+      "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "49,00 €",
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 30
+      }
     },
     {
       "id": "74694ob8",
@@ -78477,7 +78769,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Warteliste laut Seite",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T14:32:53+01:00"
       },
       "url": "http://www.yogakitchen-duesseldorf.de/sandra-hecklinger.php",
       "sourceUrl": "http://www.yogakitchen-duesseldorf.de/sandra-hecklinger.php",
@@ -78539,7 +78831,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung über das Anmeldeformular",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T14:32:53+01:00"
       },
       "url": "http://www.yogakitchen-duesseldorf.de/sandra-hecklinger.php",
       "sourceUrl": "http://www.yogakitchen-duesseldorf.de/sandra-hecklinger.php",
@@ -78602,7 +78894,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung über das Online-Formular; Warteliste nur bei ausgebuchten Kursen",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T14:32:53+01:00"
       },
       "url": "http://www.yogakitchen-duesseldorf.de/praeventionskurs-anmeldung.php",
       "sourceUrl": "http://www.yogakitchen-duesseldorf.de/praeventionskurs-anmeldung.php",
@@ -78666,7 +78958,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung über das Online-Formular; Warteliste nur bei ausgebuchten Kursen",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T14:32:53+01:00"
       },
       "url": "http://www.yogakitchen-duesseldorf.de/praeventionskurs-anmeldung.php",
       "sourceUrl": "http://www.yogakitchen-duesseldorf.de/praeventionskurs-anmeldung.php",
@@ -78709,6 +79001,360 @@
       "listedAt": "2026-12-29T00:04:27+01:00",
       "endMayShift": true,
       "price": "79,00 € (8 x 45 Min.); 59 € nur in Kombination mit Rückbildungsgymnastik"
+    },
+    {
+      "id": "3lakkfie",
+      "providerId": "yogakitchen-duesseldorf",
+      "venueId": "yogakitchen-duesseldorf",
+      "title": "Bodyfit nach der Schwangerschaft – Di 10:30 (Start 02.03.27)",
+      "summary": "Postnatales Training für Bauch-, Rücken- und Beckenboden in der Gruppe, maximal 15 Teilnehmerinnen. Das Baby ist dabei und wird in die Übungen einbezogen. Die Krankenkassen bezuschussen den Kurs meist.",
+      "category": "bewegung",
+      "topics": [
+        "rueckbildung",
+        "fitness-mit-baby"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "144,00 € Kursgebühr",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Online-Anmeldung über die Anmeldeseite",
+        "checkedAt": "2027-01-01T14:32:53+01:00"
+      },
+      "url": "http://www.yogakitchen-duesseldorf.de/praeventionskurse-bodyfit-nach-der-schwangerschaft.php",
+      "sourceUrl": "http://www.yogakitchen-duesseldorf.de/praeventionskurse-bodyfit-nach-der-schwangerschaft.php",
+      "sessions": [
+        {
+          "start": "2027-03-02T10:30:00+01:00",
+          "end": "2027-03-02T11:45:00+01:00"
+        },
+        {
+          "start": "2027-03-09T10:30:00+01:00",
+          "end": "2027-03-09T11:45:00+01:00"
+        },
+        {
+          "start": "2027-03-16T10:30:00+01:00",
+          "end": "2027-03-16T11:45:00+01:00"
+        },
+        {
+          "start": "2027-04-06T10:30:00+02:00",
+          "end": "2027-04-06T11:45:00+02:00"
+        },
+        {
+          "start": "2027-04-13T10:30:00+02:00",
+          "end": "2027-04-13T11:45:00+02:00"
+        },
+        {
+          "start": "2027-04-20T10:30:00+02:00",
+          "end": "2027-04-20T11:45:00+02:00"
+        },
+        {
+          "start": "2027-04-27T10:30:00+02:00",
+          "end": "2027-04-27T11:45:00+02:00"
+        },
+        {
+          "start": "2027-05-04T10:30:00+02:00",
+          "end": "2027-05-04T11:45:00+02:00"
+        }
+      ],
+      "endKnown": true,
+      "listedAt": "2027-01-01T14:36:58+01:00"
+    },
+    {
+      "id": "uj7zyxpb",
+      "providerId": "yogakitchen-duesseldorf",
+      "venueId": "yogakitchen-duesseldorf",
+      "title": "Bodyfit nach der Schwangerschaft – Di 10:30 (Start 05.01.27)",
+      "summary": "Postnatales Training für Bauch-, Rücken- und Beckenboden in der Gruppe, maximal 15 Teilnehmerinnen. Das Baby ist dabei und wird in die Übungen einbezogen. Die Krankenkassen bezuschussen den Kurs meist.",
+      "category": "bewegung",
+      "topics": [
+        "rueckbildung",
+        "fitness-mit-baby"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "144,00 € Kursgebühr",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Online-Anmeldung über die Anmeldeseite",
+        "checkedAt": "2027-01-01T14:32:53+01:00"
+      },
+      "url": "http://www.yogakitchen-duesseldorf.de/praeventionskurse-bodyfit-nach-der-schwangerschaft.php",
+      "sourceUrl": "http://www.yogakitchen-duesseldorf.de/praeventionskurse-bodyfit-nach-der-schwangerschaft.php",
+      "sessions": [
+        {
+          "start": "2027-01-05T10:30:00+01:00",
+          "end": "2027-01-05T11:45:00+01:00"
+        },
+        {
+          "start": "2027-01-12T10:30:00+01:00",
+          "end": "2027-01-12T11:45:00+01:00"
+        },
+        {
+          "start": "2027-01-19T10:30:00+01:00",
+          "end": "2027-01-19T11:45:00+01:00"
+        },
+        {
+          "start": "2027-01-26T10:30:00+01:00",
+          "end": "2027-01-26T11:45:00+01:00"
+        },
+        {
+          "start": "2027-02-02T10:30:00+01:00",
+          "end": "2027-02-02T11:45:00+01:00"
+        },
+        {
+          "start": "2027-02-09T10:30:00+01:00",
+          "end": "2027-02-09T11:45:00+01:00"
+        },
+        {
+          "start": "2027-02-16T10:30:00+01:00",
+          "end": "2027-02-16T11:45:00+01:00"
+        },
+        {
+          "start": "2027-02-23T10:30:00+01:00",
+          "end": "2027-02-23T11:45:00+01:00"
+        }
+      ],
+      "endKnown": true,
+      "listedAt": "2027-01-01T14:36:58+01:00"
+    },
+    {
+      "id": "izgnkhzz",
+      "providerId": "yogakitchen-duesseldorf",
+      "venueId": "yogakitchen-duesseldorf",
+      "title": "Bodyfit nach der Schwangerschaft – Di 12:00 (Start 02.03.27)",
+      "summary": "Postnatales Training für Bauch-, Rücken- und Beckenboden in der Gruppe, maximal 15 Teilnehmerinnen. Das Baby ist dabei und wird in die Übungen einbezogen. Die Krankenkassen bezuschussen den Kurs meist.",
+      "category": "bewegung",
+      "topics": [
+        "rueckbildung",
+        "fitness-mit-baby"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "144,00 € Kursgebühr",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Online-Anmeldung über die Anmeldeseite",
+        "checkedAt": "2027-01-01T14:32:53+01:00"
+      },
+      "url": "http://www.yogakitchen-duesseldorf.de/praeventionskurse-bodyfit-nach-der-schwangerschaft.php",
+      "sourceUrl": "http://www.yogakitchen-duesseldorf.de/praeventionskurse-bodyfit-nach-der-schwangerschaft.php",
+      "sessions": [
+        {
+          "start": "2027-03-02T12:00:00+01:00",
+          "end": "2027-03-02T13:15:00+01:00"
+        },
+        {
+          "start": "2027-03-09T12:00:00+01:00",
+          "end": "2027-03-09T13:15:00+01:00"
+        },
+        {
+          "start": "2027-03-16T12:00:00+01:00",
+          "end": "2027-03-16T13:15:00+01:00"
+        },
+        {
+          "start": "2027-04-06T12:00:00+02:00",
+          "end": "2027-04-06T13:15:00+02:00"
+        },
+        {
+          "start": "2027-04-13T12:00:00+02:00",
+          "end": "2027-04-13T13:15:00+02:00"
+        },
+        {
+          "start": "2027-04-20T12:00:00+02:00",
+          "end": "2027-04-20T13:15:00+02:00"
+        },
+        {
+          "start": "2027-04-27T12:00:00+02:00",
+          "end": "2027-04-27T13:15:00+02:00"
+        },
+        {
+          "start": "2027-05-04T12:00:00+02:00",
+          "end": "2027-05-04T13:15:00+02:00"
+        }
+      ],
+      "endKnown": true,
+      "listedAt": "2027-01-01T14:36:58+01:00"
+    },
+    {
+      "id": "9tgbaved",
+      "providerId": "yogakitchen-duesseldorf",
+      "venueId": "yogakitchen-duesseldorf",
+      "title": "Bodyfit nach der Schwangerschaft – Di 12:00 (Start 05.01.27)",
+      "summary": "Postnatales Training für Bauch-, Rücken- und Beckenboden in der Gruppe, maximal 15 Teilnehmerinnen. Das Baby ist dabei und wird in die Übungen einbezogen. Die Krankenkassen bezuschussen den Kurs meist.",
+      "category": "bewegung",
+      "topics": [
+        "rueckbildung",
+        "fitness-mit-baby"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "144,00 € Kursgebühr",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Online-Anmeldung über die Anmeldeseite",
+        "checkedAt": "2027-01-01T14:32:53+01:00"
+      },
+      "url": "http://www.yogakitchen-duesseldorf.de/praeventionskurse-bodyfit-nach-der-schwangerschaft.php",
+      "sourceUrl": "http://www.yogakitchen-duesseldorf.de/praeventionskurse-bodyfit-nach-der-schwangerschaft.php",
+      "sessions": [
+        {
+          "start": "2027-01-05T12:00:00+01:00",
+          "end": "2027-01-05T13:15:00+01:00"
+        },
+        {
+          "start": "2027-01-12T12:00:00+01:00",
+          "end": "2027-01-12T13:15:00+01:00"
+        },
+        {
+          "start": "2027-01-19T12:00:00+01:00",
+          "end": "2027-01-19T13:15:00+01:00"
+        },
+        {
+          "start": "2027-01-26T12:00:00+01:00",
+          "end": "2027-01-26T13:15:00+01:00"
+        },
+        {
+          "start": "2027-02-02T12:00:00+01:00",
+          "end": "2027-02-02T13:15:00+01:00"
+        },
+        {
+          "start": "2027-02-09T12:00:00+01:00",
+          "end": "2027-02-09T13:15:00+01:00"
+        },
+        {
+          "start": "2027-02-16T12:00:00+01:00",
+          "end": "2027-02-16T13:15:00+01:00"
+        },
+        {
+          "start": "2027-02-23T12:00:00+01:00",
+          "end": "2027-02-23T13:15:00+01:00"
+        }
+      ],
+      "endKnown": true,
+      "listedAt": "2027-01-01T14:36:58+01:00"
+    },
+    {
+      "id": "q2cbruyi",
+      "providerId": "yogakitchen-duesseldorf",
+      "venueId": "yogakitchen-duesseldorf",
+      "title": "Bodyfit nach der Schwangerschaft – Do 09:30 (Start 04.03.27)",
+      "summary": "Postnatales Training für Bauch-, Rücken- und Beckenboden in der Gruppe, maximal 15 Teilnehmerinnen. Das Baby ist dabei und wird in die Übungen einbezogen. Die Krankenkassen bezuschussen den Kurs meist.",
+      "category": "bewegung",
+      "topics": [
+        "rueckbildung",
+        "fitness-mit-baby"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "144,00 € Kursgebühr",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Online-Anmeldung über die Anmeldeseite",
+        "checkedAt": "2027-01-01T14:32:53+01:00"
+      },
+      "url": "http://www.yogakitchen-duesseldorf.de/praeventionskurse-bodyfit-nach-der-schwangerschaft.php",
+      "sourceUrl": "http://www.yogakitchen-duesseldorf.de/praeventionskurse-bodyfit-nach-der-schwangerschaft.php",
+      "sessions": [
+        {
+          "start": "2027-03-04T09:30:00+01:00",
+          "end": "2027-03-04T10:45:00+01:00"
+        },
+        {
+          "start": "2027-03-11T09:30:00+01:00",
+          "end": "2027-03-11T10:45:00+01:00"
+        },
+        {
+          "start": "2027-03-18T09:30:00+01:00",
+          "end": "2027-03-18T10:45:00+01:00"
+        },
+        {
+          "start": "2027-04-08T09:30:00+02:00",
+          "end": "2027-04-08T10:45:00+02:00"
+        },
+        {
+          "start": "2027-04-15T09:30:00+02:00",
+          "end": "2027-04-15T10:45:00+02:00"
+        },
+        {
+          "start": "2027-04-22T09:30:00+02:00",
+          "end": "2027-04-22T10:45:00+02:00"
+        },
+        {
+          "start": "2027-04-29T09:30:00+02:00",
+          "end": "2027-04-29T10:45:00+02:00"
+        },
+        {
+          "start": "2027-05-13T09:30:00+02:00",
+          "end": "2027-05-13T10:45:00+02:00"
+        }
+      ],
+      "endKnown": true,
+      "listedAt": "2027-01-01T14:36:58+01:00"
+    },
+    {
+      "id": "n1cia1c1",
+      "providerId": "yogakitchen-duesseldorf",
+      "venueId": "yogakitchen-duesseldorf",
+      "title": "Bodyfit nach der Schwangerschaft – Do 09:30 (Start 07.01.27)",
+      "summary": "Postnatales Training für Bauch-, Rücken- und Beckenboden in der Gruppe, maximal 15 Teilnehmerinnen. Das Baby ist dabei und wird in die Übungen einbezogen. Die Krankenkassen bezuschussen den Kurs meist.",
+      "category": "bewegung",
+      "topics": [
+        "rueckbildung",
+        "fitness-mit-baby"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "144,00 € Kursgebühr",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Online-Anmeldung über die Anmeldeseite",
+        "checkedAt": "2027-01-01T14:32:53+01:00"
+      },
+      "url": "http://www.yogakitchen-duesseldorf.de/praeventionskurse-bodyfit-nach-der-schwangerschaft.php",
+      "sourceUrl": "http://www.yogakitchen-duesseldorf.de/praeventionskurse-bodyfit-nach-der-schwangerschaft.php",
+      "sessions": [
+        {
+          "start": "2027-01-07T09:30:00+01:00",
+          "end": "2027-01-07T10:45:00+01:00"
+        },
+        {
+          "start": "2027-01-14T09:30:00+01:00",
+          "end": "2027-01-14T10:45:00+01:00"
+        },
+        {
+          "start": "2027-01-21T09:30:00+01:00",
+          "end": "2027-01-21T10:45:00+01:00"
+        },
+        {
+          "start": "2027-01-28T09:30:00+01:00",
+          "end": "2027-01-28T10:45:00+01:00"
+        },
+        {
+          "start": "2027-02-04T09:30:00+01:00",
+          "end": "2027-02-04T10:45:00+01:00"
+        },
+        {
+          "start": "2027-02-11T09:30:00+01:00",
+          "end": "2027-02-11T10:45:00+01:00"
+        },
+        {
+          "start": "2027-02-18T09:30:00+01:00",
+          "end": "2027-02-18T10:45:00+01:00"
+        },
+        {
+          "start": "2027-02-25T09:30:00+01:00",
+          "end": "2027-02-25T10:45:00+01:00"
+        }
+      ],
+      "endKnown": true,
+      "listedAt": "2027-01-01T14:36:58+01:00"
     },
     {
       "id": "1y11clk3",
@@ -79253,6 +79899,28 @@
     "sportgeister-duesseldorf": [
       {
         "id": "sportgeister-duesseldorf-ort-unklar",
+        "name": "Ort beim Anbieter nachsehen"
+      }
+    ],
+    "ev-familienzentren-diakonie-duesseldorf": [
+      {
+        "id": "ev-familienzentren-diakonie-duesseldorf-ort-unklar",
+        "name": "Ort beim Anbieter nachsehen"
+      },
+      {
+        "id": "ev-familienzentren-diakonie-duesseldorf-ort-unklar-2",
+        "name": "Ort beim Anbieter nachsehen"
+      },
+      {
+        "id": "ev-familienzentren-diakonie-duesseldorf-ort-unklar-3",
+        "name": "Ort beim Anbieter nachsehen"
+      },
+      {
+        "id": "ev-familienzentren-diakonie-duesseldorf-ort-unklar-4",
+        "name": "Ort beim Anbieter nachsehen"
+      },
+      {
+        "id": "ev-familienzentren-diakonie-duesseldorf-ort-unklar-5",
         "name": "Ort beim Anbieter nachsehen"
       }
     ],

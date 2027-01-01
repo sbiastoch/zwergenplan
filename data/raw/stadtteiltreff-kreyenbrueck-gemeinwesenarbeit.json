@@ -38,7 +38,7 @@
    "inputHash": "73fc56aae8172453ef75510a0b1959f9b5e3778582890d1142345911dc5ebdc6",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:41:55+01:00",
+   "checkedAt": "2027-01-01T15:36:44+01:00",
    "changedAt": "2026-12-29T21:25:58+01:00",
    "read": {
     "whole": "2027-01-01T10:22:59+01:00",
@@ -94,7 +94,7 @@
    "inputHash": "e5d5e20e4f6ec715ddc1dbb4d6a2346464a606b3e3230efe68494d42b9adaff4",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:41:55+01:00",
+   "checkedAt": "2027-01-01T15:36:44+01:00",
    "changedAt": "2026-12-29T21:25:58+01:00",
    "read": {
     "whole": "2027-01-01T10:22:59+01:00",
@@ -266,7 +266,7 @@
    "inputHash": "624134556125a5a68dc4417eb56f24dedd8a71ec86c448c1f2ad79c045aab790",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:41:55+01:00",
+   "checkedAt": "2027-01-01T15:36:44+01:00",
    "changedAt": "2027-01-01T10:22:59+01:00",
    "read": {
     "whole": "2027-01-01T10:22:59+01:00",
@@ -484,7 +484,7 @@
    "inputHash": "6c042c5a9db7b512e29f8b0c57f4947884c62647de397b3a816864d44df7ff0b",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:41:55+01:00",
+   "checkedAt": "2027-01-01T15:36:44+01:00",
    "changedAt": "2027-01-01T10:22:59+01:00",
    "read": {
     "whole": "2027-01-01T10:22:59+01:00",
@@ -947,7 +947,7 @@
    "inputHash": "4ce7bed894a478596cbf59e6d9dc5faeb46529bdcf2641b0ab7988c30320c61e",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:41:55+01:00",
+   "checkedAt": "2027-01-01T15:36:44+01:00",
    "changedAt": "2027-01-01T10:22:59+01:00",
    "read": {
     "whole": "2027-01-01T10:22:59+01:00",
@@ -972,6 +972,107 @@
     "other": {
      "fremd": "125-167",
      "kein-kinderangebot": "11,23,184-185"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
+  },
+  "seite:https://www.oldenburg.de/startseite/leben-in-oldenburg/sport-freizeit/stadtteilangebote/stadtteiltreff-dietrichsfeld/vielfaeltige-angebote-im-stadtteiltreff-dietrichsfeld.html": {
+   "events": [
+    {
+     "providerId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit",
+     "venueId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit-dietrichsfeld",
+     "title": "Café mit Bobbycar und Kinderwagen (Eltern mit Kindern 0–3 Jahre)",
+     "summary": "Offener Treff für Eltern mit Kindern bis drei Jahren: Bis ein Jahr begleitet eine Familienhebamme, ab einem Jahr eine pädagogische Fachkraft für Fragen zu Erziehung und Entwicklung. Zum Spielen und Austauschen, ohne Anmeldung.",
+     "category": "treffs-cafes",
+     "topics": [
+      "elterncafe",
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenlos",
+     "url": "https://www.oldenburg.de/startseite/leben-in-oldenburg/sport-freizeit/stadtteilangebote/stadtteiltreff-dietrichsfeld/vielfaeltige-angebote-im-stadtteiltreff-dietrichsfeld.html",
+     "sourceUrl": "https://www.oldenburg.de/startseite/leben-in-oldenburg/sport-freizeit/stadtteilangebote/stadtteiltreff-dietrichsfeld/vielfaeltige-angebote-im-stadtteiltreff-dietrichsfeld.html",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "09:30",
+      "end": "11:00",
+      "from": "2027-01-01"
+     },
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "qjsamrxb"
+     }
+    },
+    {
+     "providerId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit",
+     "venueId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit-dietrichsfeld",
+     "title": "Offenes Café für Groß und Klein (dienstags)",
+     "summary": "Offener Nachmittag bei Kaffee und Kuchen mit Spielen und Gesprächen, Groß und Klein sind willkommen. Für die Kleinsten gibt es während des Nachmittags eine Kinderbetreuung. Einfach vorbeikommen, ohne Anmeldung.",
+     "category": "treffs-cafes",
+     "topics": [
+      "elterncafe",
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.oldenburg.de/startseite/leben-in-oldenburg/sport-freizeit/stadtteilangebote/stadtteiltreff-dietrichsfeld/vielfaeltige-angebote-im-stadtteiltreff-dietrichsfeld.html",
+     "sourceUrl": "https://www.oldenburg.de/startseite/leben-in-oldenburg/sport-freizeit/stadtteilangebote/stadtteiltreff-dietrichsfeld/vielfaeltige-angebote-im-stadtteiltreff-dietrichsfeld.html",
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "14:30",
+      "end": "16:30",
+      "from": "2027-01-05"
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    }
+   ],
+   "inputHash": "088306c1588adfe07791f5555b303802434b4d1dcb94a6d1a1eb6925209fc345",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T15:36:44+01:00",
+   "changedAt": "2027-01-01T15:36:44+01:00",
+   "read": {
+    "whole": "2027-01-01T15:36:44+01:00",
+    "until": "2028-01-01",
+    "excerpt": "bec65f13b2dc5607",
+    "lines": "tSrHgGwB7KFTZ32gK1aBTvRvB5fyfJgBz-D6aBTvRvgBz-D6aTdLCbuhGL9_UBwmsl5JXVO5TgsQhw4O2NwrpPKSLiaBTvRvB5fyfJgBz-D6aBTvRvgBz-D6aTdLCbuhGL9_UBwmsl5JXVO5Inm9E0zOLnUTRQtbY6YHX0cuRQtbY6f9-m9nBdFjddcxXGrUzOLnUT-BhYYBBmUfRB7zTZPzuNe9mWv_BzFsrIPxzjiJo-E4M0JhH6UaO1xkRzl-Ic9LsvlbAFSI1HzbTuKud0XgbytFHKWN23khPNUa7LsCDe07hOfPgardJl6EB0Qfy0SwKRkob08XuTibInm9E0zOLnUTJ0Bqaur6o8_sL5n9l9Inm9E0zOLnUT5k2etL-ZBiKiiuw_k0RB0ONzeaCrJ8uwsX22m_fop5FpsX9SlGjb5EInm9E0zOLnUTKpvgL_1pFh1YP5D7lwL4PStnInm9E0zOLnUT-jXWlXKO00nlNccXa919DraZqpoq6OOwg16h6q9aMRCKTUnbGBUcusVvNxekyJuHVXgicYusInm9E0zOLnUTxbbHdoZPMzO5KMKBvrQTBIgzWOxYfwssr1hwtHGEOJjP01D2Inm9E0zOLnUTlNrubmxztL3bT1-EtJEDeWsET5fYlE6y8t4-YwzQfyh6FqOzdBG9eWiYu9cIxDSyssXlY852Inm9E0zOLnUTdBG9eWGcKpoR0DGKrWyF0acBInm9E0zOLnUT6SOinQFhUhPCtu8OtvXWjIeqjSze47mnTCWxFxZIpdWnd3YG-koeFgxQ2ECZ23UJEcU04WvOiC79TVzOLnUT_tcTWMA__CNw6kiRJzHK24javUK2KQQAW7FoziX0JqJrnzljzOLnUTzbTuKuUMnRKrJtKXG3IyDE-pE-gGiD1B9bSXakDt8f3YRCW3L65vswanUrRCkczJbqOJIr6C",
+    "days": "11,23",
+    "at": [
+     "56-60",
+     "112-115"
+    ],
+    "other": {
+     "ab-3": "84-87",
+     "ohne-kind": "61-83,88-111",
+     "kein-kinderangebot": "11,23,47-55,116-145,159",
+     "ohne-termin": "149-150"
     }
    },
    "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
@@ -1107,6 +1208,12 @@
    "age": {
     "on": "2027-01-01",
     "text": "ey51G_IGG5bm"
+   }
+  },
+  "dqva8x10": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "KvIWC4ctpJnL"
    }
   }
  },

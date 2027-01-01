@@ -6363,7 +6363,8 @@
       hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
     - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-benrath/veranstaltungen-fz-benrath
       kind: html
-      use: info
+      use: termine
+      detail: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-benrath/veranstaltungen-fz-benrath/
       hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
     - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-daimlerstrasse/veranstaltungen-fz-daimlerstrasse
       kind: html
@@ -6403,7 +6404,8 @@
       hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
     - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-oberkassel/veranstaltungen-fz-oberkassel
       kind: html
-      use: info
+      use: termine
+      detail: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-oberkassel/veranstaltungen-fz-oberkassel/
       hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
     - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-oberrather-strasse/veranstaltungen-fz-oberrather-strasse
       kind: html
@@ -6431,7 +6433,8 @@
     system: keins
   verified: 2027-01-01
   notes:
-    - Die meisten Kurse der Familienzentren veranstaltet die efa (eigener Anbieter). Eigene Angebote für Kinder unter 3 haben derzeit Holthausen, Niederrheinstraße und Hellerhof; die übrigen Zentren stehen als info da, damit die Pflege neue eigene Angebote findet.
+    - Die meisten Kurse der Familienzentren veranstaltet die efa (eigener Anbieter). Eigene Angebote für Kinder unter 3 haben derzeit Holthausen, Niederrheinstraße und Hellerhof; die übrigen Zentren stehen als info da, damit die Pflege neue eigene Angebote findet. Benrath und Oberkassel werden gelesen, zeigen aber derzeit nur Kurse der efa.
+    - Die Übersichtsseiten der Zentren (…/familienzentrum-<name>) wiederholen die Kurse, ohne die efa als Veranstalter zu nennen. Maßgeblich sind die Seiten veranstaltungen-fz-<name>.
     - Die Krabbelgruppen in Unterrath gehören zur Kirchengemeinde (ev-kg-unterrath-lichtenbroich-krabbelgruppen).
   venues:
     - id: ev-familienzentren-diakonie-duesseldorf
@@ -7698,6 +7701,10 @@
       kind: html
       use: termine
       hint: Alle Orte der Seite aufnehmen, auch die anderer Träger, je Ort und Wochentag ein Angebot. Nur was im Familienzentrum Osternburg (Gorch-Fock-Straße) stattfindet, weglassen.
+      auto: 2027-01-01
+    - url: https://www.oldenburg.de/startseite/leben-in-oldenburg/sport-freizeit/stadtteilangebote/stadtteiltreff-dietrichsfeld/vielfaeltige-angebote-im-stadtteiltreff-dietrichsfeld.html
+      kind: html
+      use: termine
       auto: 2027-01-01
   availability:
     shown: unbekannt
