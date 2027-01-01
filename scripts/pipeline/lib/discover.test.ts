@@ -224,6 +224,8 @@ describe("aggregatorFinds (E7.1)", () => {
       aggregatorFinds(all, catalog, o).finds.map((f) => f.name);
     expect(names(home)).toEqual(["stadt", "ohne"]);
     expect(names({ region: "fuerth", isHome: false })).toEqual(["land", "strasse"]);
+    const street = aggregatorFinds(all, catalog, { region: "fuerth", isHome: false }).finds[1];
+    expect(street?.warum).toMatch(/Hauptstraße 1 90579 Langenzenn$/);
   });
 
   it("Veranstalter ohne Katalog-Treffer mit eigener Website und Babybezug; die Begründung nennt Ort und Anschrift", () => {
@@ -290,7 +292,7 @@ describe("coveredByCalendar (Plan 0101, Nachtrag 1)", () => {
   it("nur im Kalender der Gemeinden: Die Termine holt der Adapter", () => {
     expect(coveredByCalendar(pages(own), withCalendar, [event]).coveredBy).toBe(calendar.id);
   });
-  it("findet ein Termin keinen Ort des Eintrags, liest der Nachtlauf die Seite selbst; sonst fiele er weg", () => {
+  it("auch wenn ein Termin keinen Ort des Eintrags findet; ohne Termine oder mit geteilter vid liest er die Seite", () => {
     const second = {
       id: "zweites-haus",
       name: "Zweites Haus",
@@ -300,8 +302,10 @@ describe("coveredByCalendar (Plan 0101, Nachtrag 1)", () => {
     const two = { ...pages(own), venues: [...parish.venues, second] };
     expect(coveredByCalendar(two, withCalendar, [event]).coveredBy).toBe(calendar.id);
     const lost = { ...event, address: "Unbekannter Weg 3, 90402 Nürnberg" };
-    expect(coveredByCalendar(two, withCalendar, [event, lost])).toBe(two);
+    expect(coveredByCalendar(two, withCalendar, [event, lost]).coveredBy).toBe(calendar.id);
     expect(coveredByCalendar(two, withCalendar, [])).toBe(two);
+    const shared = [...withCalendar, { ...two, id: "zweiter-eintrag" }];
+    expect(coveredByCalendar(two, shared, [lost])).toBe(two);
   });
   it("mit eigener Terminseite, ohne Kalender im Netz oder in einem anderen Netz: unverändert", () => {
     const both = pages(own, "https://gemeinde.example.net/gruppen");

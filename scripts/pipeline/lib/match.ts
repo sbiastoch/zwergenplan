@@ -1,5 +1,6 @@
 /**
- * Ordnet einen Sammelkalender-Kandidaten einem Katalog-Anbieter und einem seiner Orte zu (Plan 0002, E7).
+ * Ordnet einen Sammelkalender-Kandidaten einem Katalog-Anbieter und einem seiner Orte zu (Plan 0002, E7). Erkennt
+ * ihn die Veranstalter-ID, gehört der Termin auch ohne erkannten Ort dazu (ADR 0057): Den Ort klärt der Leser.
  * Nur Orte von Anbietern (role: anbieter) – Aggregatoren und Verzeichnisse haben keine Angebote.
  * Der Nachtlauf gibt Kandidaten so ihrem Anbieter mit; das Entdecken sieht Kandidaten ohne Treffer als neue
  * Veranstalter (Plan 0032, E7.1).
@@ -11,7 +12,7 @@ import type { Candidate } from "./candidate.ts";
 import { ratio } from "./similar.ts";
 
 export type Match =
-  | { kind: "ok"; providerId: string; venueId: string; via: string }
+  | { kind: "ok"; providerId: string; venueId?: string; via: string }
   | { kind: "offen"; reason: string; providerId?: string };
 
 const GEO_METERS = 75;
@@ -90,8 +91,9 @@ export function matchCandidate(c: Candidate, catalog: readonly Provider[]): Matc
       const v = venueOf(c, p);
       if (v) return { kind: "ok", providerId: p.id, venueId: v.id, via: "vid" };
     }
-    if (byVid.length > 0)
-      return { kind: "offen", reason: "Anbieter per vid erkannt, Ort unbekannt", providerId: byVid[0]?.id ?? "" };
+    const [only, ...others] = byVid;
+    if (only && others.length === 0) return { kind: "ok", providerId: only.id, via: "vid" };
+    if (only) return { kind: "offen", reason: "mehrere Anbieter mit dieser vid, Ort unbekannt", providerId: only.id };
   }
 
   // 2. Koordinaten in der Nähe eines Orts

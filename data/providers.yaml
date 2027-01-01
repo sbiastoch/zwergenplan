@@ -3726,6 +3726,7 @@
     - url: https://evang.obermichelbach.net/2026/05/13/entdecker-club-fuer-kinder-von-1-3-jahren-deren-eltern-dienstags-1545-1700-uhr/
       kind: html
       use: termine
+      hint: Nur Mini-Club und Entdecker-Club; die Minigottesdienste stehen im Kalender der Gemeinde
     - url: https://www.evangelische-termine.de/ical?vid=829
       kind: ical
       use: info

@@ -72,7 +72,8 @@ function inputUnit(
   return {
     ...withKeys(unit.text),
     status,
-    candidates: unit.candidates.map((c) => JSON.stringify(c)),
+    // ohne `town`, das nur das Entdecken braucht: Der Leser sieht es nicht
+    candidates: unit.candidates.map(({ town: _town, ...c }) => JSON.stringify(c)),
     ended: ended ? JSON.stringify(ended) : "",
     details: (linked?.pages ?? []).map(({ url, text }) => ({ url, ...withKeys(text) })),
     gone: [...(linked?.gone ?? [])],

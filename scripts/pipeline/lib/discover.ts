@@ -209,9 +209,9 @@ export function aggregatorFinds(
   for (const c of candidates) {
     const url = c.organizerUrl || (c.source === "evtermine" && c.organizerId && parishCalendar(c.organizerId));
     if (c.cancelled || !url) continue;
-    const where = c.address ?? c.town;
-    // nennt die Anschrift nur die Straße, entscheidet der Sitz
-    const there = regionOfCode(/\b\d{5}\b/.exec([c.address, c.town].join(" "))?.[0] ?? "");
+    // nennt die Anschrift nur die Straße, sagt der Sitz, in welchem Ort
+    const where = /\b\d{5}\b/.test(c.address ?? "") ? c.address : [c.address, c.town].filter(Boolean).join(" ");
+    const there = regionOfCode(/\b\d{5}\b/.exec(where ?? "")?.[0] ?? "");
     if (there ? there !== region : !isHome) continue;
     const n = normalizeUrl(url);
     if (!n) continue;
@@ -240,8 +240,8 @@ export function aggregatorFinds(
 
 /**
  * Stehen alle Terminseiten eines neuen Anbieters im Kalender der Gemeinden, holt sie der Nachtlauf über dessen Adapter.
- * Ohne `coveredBy` läse er die Kalenderseite und bekäme dieselben Termine als Kandidaten noch einmal. Findet einer der
- * Termine (`candidates`) keinen Ort des Eintrags, bleibt es trotzdem dabei, denn als Kandidat fiele er weg.
+ * Ohne `coveredBy` läse er die Kalenderseite und bekäme dieselben Termine als Kandidaten noch einmal. Gehört einer der
+ * Termine (`candidates`) im Katalog nicht eindeutig zum Eintrag, bleibt es trotzdem dabei, denn sonst fiele er weg.
  */
 export function coveredByCalendar(
   entry: Anbieter,
@@ -252,7 +252,11 @@ export function coveredByCalendar(
   const vids = vidsIn(pages);
   if (vids.length < pages.length) return entry;
   const mine = candidates.filter((c) => c.source === "evtermine" && vids.includes(c.organizerId ?? ""));
-  if (mine.length === 0 || mine.some((c) => matchCandidate(c, [entry]).kind !== "ok")) return entry;
+  const belongs = (c: Candidate) => {
+    const m = matchCandidate(c, [...catalog.filter((p) => p.id !== entry.id), entry]);
+    return m.kind === "ok" && m.providerId === entry.id;
+  };
+  if (mine.length === 0 || mine.some((c) => !belongs(c))) return entry;
   const calendar = inNetwork(catalog, networkOf(entry.region)).find(
     (p) => p.role === "aggregator" && p.adapter === "evtermine",
   );

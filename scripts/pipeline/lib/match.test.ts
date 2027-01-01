@@ -120,15 +120,25 @@ describe("matchCandidate", () => {
     ).toMatchObject({ kind: "ok", venueId: "ev-zerzabelshof-musikzwerge" });
   });
 
-  it("vid erkannt, aber mehrere Orte und keine Ortsangabe → offen; Name aus dem Ortsfeld", () => {
+  it("vid erkannt, aber kein Ort: Der Termin gehört trotzdem dem Anbieter (ADR 0057); Name aus dem Ortsfeld", () => {
     const multi = catalog.map((p) =>
       p.id === "ev-zerzabelshof-musikzwerge" && p.role === "anbieter"
         ? { ...p, venues: [...p.venues, venue("ev-zerzabelshof-saal", "Andere Str. 1, 90480 Nürnberg", 49.44, 11.12)] }
         : p,
     );
-    expect(matchCandidate(cand({ source: "evtermine", organizerId: "124" }), multi)).toEqual({
+    const own = { source: "evtermine", organizerId: "124" } as const;
+    for (const where of [{}, { address: "Friedhofstr. 4, 90480 Nürnberg" }])
+      expect(matchCandidate(cand({ ...own, ...where }), multi)).toEqual({
+        kind: "ok",
+        providerId: "ev-zerzabelshof-musikzwerge",
+        via: "vid",
+      });
+    // führen zwei Einträge dieselbe vid, entscheidet nur der Ort
+    const shared = multi.flatMap((p) =>
+      p.id === "ev-zerzabelshof-musikzwerge" ? [p, { ...p, id: "zweiter-eintrag" }] : [p],
+    );
+    expect(matchCandidate(cand(own), shared)).toMatchObject({
       kind: "offen",
-      reason: "Anbieter per vid erkannt, Ort unbekannt",
       providerId: "ev-zerzabelshof-musikzwerge",
     });
     expect(matchCandidate(cand({ location: "HebAnne – Hebamme Anne Schulz" }), catalog)).toMatchObject({

@@ -245,6 +245,8 @@ describe("Kursseiten und Kandidaten (Plan 0104, E11)", () => {
     expect(kindOf(of(a), side())).toEqual(["anders"]);
     const moved = { ...a, geo: { lat: 49.45, lon: 11.08 } };
     expect(notesOf(of(a), of(moved))).toEqual(["anders: ein Kandidat fehlt oder ist anders"]);
+    // den Sitz liest nur das Entdecken
+    expect(kindOf(of(a), of({ ...a, town: "90522 Oberasbach" }))).toEqual([]);
   });
 });
 
