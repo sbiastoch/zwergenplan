@@ -1,0 +1,205 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://bibertbad.de/babyschwimmen/": {
+   "events": [
+    {
+     "providerId": "bibertbad-babyschwimmen",
+     "venueId": "bibertbad-babyschwimmen",
+     "title": "Babyschwimmen Donnerstag 9:00–9:30 Uhr",
+     "summary": "Spielerisches Schwimmen mit Baby im warmen Wasser (ca. 30 °C) zur Bewegungs- und Sinnesförderung. Die Kursleitung teilt die Kinder nach Alter in die Gruppen ein. Späterer Einstieg und fortlaufende Teilnahme sind möglich.",
+     "category": "wasser",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "95 € für 10 Einheiten (Babys frei, Eintritt für die begleitende Person extra)",
+     "url": "https://bibertbad.de/babyschwimmen/",
+     "sourceUrl": "https://bibertbad.de/babyschwimmen/",
+     "age": {
+      "minMonths": 3,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung per E-Mail bei der Kursleiterin"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "09:00",
+      "end": "09:30",
+      "from": "2027-01-07",
+      "skipHolidays": true,
+      "except": [
+       "2027-05-06",
+       "2028-05-25"
+      ]
+     }
+    },
+    {
+     "providerId": "bibertbad-babyschwimmen",
+     "venueId": "bibertbad-babyschwimmen",
+     "title": "Babyschwimmen Donnerstag 9:30–10:00 Uhr",
+     "summary": "Spielerisches Schwimmen mit Baby im warmen Wasser (ca. 30 °C) zur Bewegungs- und Sinnesförderung. Die Kursleitung teilt die Kinder nach Alter in die Gruppen ein. Späterer Einstieg und fortlaufende Teilnahme sind möglich.",
+     "category": "wasser",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "95 € für 10 Einheiten (Babys frei, Eintritt für die begleitende Person extra)",
+     "url": "https://bibertbad.de/babyschwimmen/",
+     "sourceUrl": "https://bibertbad.de/babyschwimmen/",
+     "age": {
+      "minMonths": 3,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung per E-Mail bei der Kursleiterin"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "09:30",
+      "end": "10:00",
+      "from": "2027-01-07",
+      "skipHolidays": true,
+      "except": [
+       "2027-05-06",
+       "2028-05-25"
+      ]
+     }
+    },
+    {
+     "providerId": "bibertbad-babyschwimmen",
+     "venueId": "bibertbad-babyschwimmen",
+     "title": "Babyschwimmen Donnerstag 10:00–10:30 Uhr",
+     "summary": "Spielerisches Schwimmen mit Baby im warmen Wasser (ca. 30 °C) zur Bewegungs- und Sinnesförderung. Die Kursleitung teilt die Kinder nach Alter in die Gruppen ein. Späterer Einstieg und fortlaufende Teilnahme sind möglich.",
+     "category": "wasser",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "95 € für 10 Einheiten (Babys frei, Eintritt für die begleitende Person extra)",
+     "url": "https://bibertbad.de/babyschwimmen/",
+     "sourceUrl": "https://bibertbad.de/babyschwimmen/",
+     "age": {
+      "minMonths": 3,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung per E-Mail bei der Kursleiterin"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "10:00",
+      "end": "10:30",
+      "from": "2027-01-07",
+      "skipHolidays": true,
+      "except": [
+       "2027-05-06",
+       "2028-05-25"
+      ]
+     }
+    },
+    {
+     "providerId": "bibertbad-babyschwimmen",
+     "venueId": "bibertbad-babyschwimmen",
+     "title": "Babyschwimmen Donnerstag 10:30–11:00 Uhr",
+     "summary": "Spielerisches Schwimmen mit Baby im warmen Wasser (ca. 30 °C) zur Bewegungs- und Sinnesförderung. Die Kursleitung teilt die Kinder nach Alter in die Gruppen ein. Späterer Einstieg und fortlaufende Teilnahme sind möglich.",
+     "category": "wasser",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "95 € für 10 Einheiten (Babys frei, Eintritt für die begleitende Person extra)",
+     "url": "https://bibertbad.de/babyschwimmen/",
+     "sourceUrl": "https://bibertbad.de/babyschwimmen/",
+     "age": {
+      "minMonths": 3,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung per E-Mail bei der Kursleiterin"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "10:30",
+      "end": "11:00",
+      "from": "2027-01-07",
+      "skipHolidays": true,
+      "except": [
+       "2027-05-06",
+       "2028-05-25"
+      ]
+     }
+    }
+   ],
+   "inputHash": "799670761ff7da4e91d31d0bd9620428b56acbbe852021830113b4c7066a8c09",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "changedAt": "2027-01-01T10:01:45+01:00",
+   "read": {
+    "whole": "2027-01-01T10:01:45+01:00",
+    "until": "2028-01-01",
+    "excerpt": "35ea36a85ece1429",
+    "lines": "3rRS9BwB7KFTth6DTOQ2GweADhBAmqQ2GweAGVmJb9Q2GweADKg6YXvsXdwNp7e0Lhsu6KMcrYqR_93dNowNlMbFz2jlaXsSATPeMWyvvoVKbNkMEXxzbv7CIuM7GVJg6DeZgqIxpMwi3D4XHwWkorwTSTc2HdfZulZkB5k0Muuxq8PGm993c65KY44WhkK-jHtpzqMDp03h_jBbnTDVmCqf7bctY0YG1FEFQLZGBXZkB5k0Muuxq8PGm993phltTIByjtpigKFDa9Xun8am",
+    "at": [
+     "3-9,13,21-25,27-33,35-37",
+     "3-9,13,21-25,27-33,35-37",
+     "3-9,13,21-25,27-33,35-37",
+     "3-9,13,21-25,27-33,35-37"
+    ]
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ },
+ "asked": {
+  "dct7ap1a": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "Bz1htbYt_5eR"
+   }
+  },
+  "0j5dbmnv": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "Bz1htbYt_5eR"
+   }
+  },
+  "9lqjhd6s": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "Bz1htbYt_5eR"
+   }
+  },
+  "531h8gmy": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "Bz1htbYt_5eR"
+   }
+  }
+ }
+}

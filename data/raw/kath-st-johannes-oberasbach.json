@@ -1,0 +1,58 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://st-johannes-oberasbach.de/was-wir-tun/gruppierungen/kinder/krabbelgruppe/": {
+   "events": [
+    {
+     "providerId": "kath-st-johannes-oberasbach",
+     "venueId": "kath-st-johannes-oberasbach",
+     "title": "Krabbelnest St. Johannes (Babys bis 2 Jahre)",
+     "summary": "Offener Spielraum für Babys und Kleinkinder bis 2 Jahre, während Eltern bei Kaffee oder Tee ins Gespräch kommen. Für Austausch und Organisation gibt es eine WhatsApp-Gruppe.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "krabbelgruppe",
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenlos",
+     "url": "https://st-johannes-oberasbach.de/was-wir-tun/gruppierungen/kinder/krabbelgruppe/",
+     "sourceUrl": "https://st-johannes-oberasbach.de/was-wir-tun/gruppierungen/kinder/krabbelgruppe/",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 24
+     },
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "10:00",
+      "end": "11:30",
+      "from": "2027-01-05",
+      "skipHolidays": true
+     }
+    }
+   ],
+   "inputHash": "417f59ff3ce6420b881ad2ee858d452b2923f1f3b0a4c42f1fdafbafdbedaf7e",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "changedAt": "2027-01-01T10:01:45+01:00",
+   "read": {
+    "whole": "2027-01-01T10:01:45+01:00",
+    "until": "2028-01-01",
+    "excerpt": "0e1d5ab8a7214bc9",
+    "lines": "7Et9BCwB7KFTSNqwYBAiP9SDPkjErFfsm0je7gWZsq7P1yDDVjAtBKzbTuKuCjiDOcL2QWGncbN7mo7WPneIR-1b1HaZX8O3pBBzCI1XACItBqDZXJ5g12azW16dn-6qGuv9PoCIvyPkjErF9Prb3y7BaMVa0jJAKopFT1r29Prb3ydOnsF22ekL_gXGK7E0irVQRzxRz-sTACmvEi9G49FIM73yy_X5rOnkUwnS5NLgAZc4",
+    "at": [
+     "3,5-7"
+    ]
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ }
+}

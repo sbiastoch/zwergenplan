@@ -1,0 +1,94 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://asvfuerth.de/eltern-kind-turnen/": {
+   "events": [
+    {
+     "providerId": "asv-fuerth-eltern-kind-turnen",
+     "venueId": "asv-fuerth-eltern-kind-turnen",
+     "title": "Eltern-Kind-Turnen ab 1½ Jahren, Di 16:00–17:30",
+     "summary": "Gemeinsames Turnen für Kinder ab anderthalb Jahren mit einem Elternteil: Spiel, Klettern und erste Erfahrungen an den Turngeräten in der Turnhalle.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "kein Abteilungsbeitrag, nur Vereinsbeitrag",
+     "url": "https://asvfuerth.de/eltern-kind-turnen/",
+     "sourceUrl": "https://asvfuerth.de/eltern-kind-turnen/",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "keine Angabe zu Plätzen; Anfrage über Nachricht an die Abteilungsleitung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "16:00",
+      "end": "17:30",
+      "from": "2027-01-05"
+     }
+    },
+    {
+     "providerId": "asv-fuerth-eltern-kind-turnen",
+     "venueId": "asv-fuerth-eltern-kind-turnen",
+     "title": "Eltern-Kind-Turnen ab 1½ Jahren, Di 17:45–19:00",
+     "summary": "Gemeinsames Turnen für Kinder ab anderthalb Jahren mit einem Elternteil: Spiel, Klettern und erste Erfahrungen an den Turngeräten in der Turnhalle.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "kein Abteilungsbeitrag, nur Vereinsbeitrag",
+     "url": "https://asvfuerth.de/eltern-kind-turnen/",
+     "sourceUrl": "https://asvfuerth.de/eltern-kind-turnen/",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "keine Angabe zu Plätzen; Anfrage über Nachricht an die Abteilungsleitung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "17:45",
+      "end": "19:00",
+      "from": "2027-01-05"
+     }
+    }
+   ],
+   "inputHash": "a3375132b0121a2edad5878dacc1ec3188cfa4e77898db5ce047b578c1981e49",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "changedAt": "2027-01-01T10:01:45+01:00",
+   "read": {
+    "whole": "2027-01-01T10:01:45+01:00",
+    "until": "2028-01-01",
+    "excerpt": "1aa992211f5d36dd",
+    "lines": "P3NPWrwB7KFTI4zUmWAiP9SDcHKx1Owuk06tTrVKyiv2u9dZyRPJcStngPSjhJYj7nwuECyhL2b67xNdSUB7sYDz8krrAK1RQAayQ3Ib5ydTo9MjxDvnJdyKQPlA_yRy5z15FsjxAEbpE2OcHe1mKm-sf3TTjhlrDI8R_TM58R_TM5rw90EUDRbil3hTYg5MhTYg5MLAV4LhwMIPplwMIPpliq2-MOuZ3TTn9ZBM969ZBM96r8fX5wQYgPyba1iz1HbtM_pqGNMNl5xnwEdae-dc7XutVQoFM3ly3GutVQoF143jZn143jZn143jZn-sf3TT",
+    "days": "12",
+    "at": [
+     "3,5-13,15-19",
+     "3,5-12,14-19"
+    ]
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ }
+}

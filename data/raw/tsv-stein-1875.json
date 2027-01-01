@@ -1,0 +1,109 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.tsv-stein-1875.de/sportarten/turnabteilung/eltern-kind-turnen/": {
+   "events": [
+    {
+     "providerId": "tsv-stein-1875",
+     "venueId": "tsv-stein-1875",
+     "title": "Eltern-Kind-Turnen donnerstags (ca. 2–4 Jahre)",
+     "summary": "Kinder turnen mit einem Elternteil Geräte- und Bewegungsübungen mit und ohne Material. Die Gruppe ist ausgebucht; eine Warteliste ist möglich.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.tsv-stein-1875.de/sportarten/turnabteilung/eltern-kind-turnen/",
+     "sourceUrl": "https://www.tsv-stein-1875.de/sportarten/turnabteilung/eltern-kind-turnen/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ausgebucht",
+      "note": "Warteliste möglich"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "15:45",
+      "end": "16:45",
+      "from": "2027-01-07"
+     }
+    },
+    {
+     "providerId": "tsv-stein-1875",
+     "venueId": "tsv-stein-1875-muehlstrasse",
+     "title": "Eltern-Kind-Turnen montags (ca. 2–4 Jahre)",
+     "summary": "Kinder turnen mit einem Elternteil Geräte- und Bewegungsübungen mit und ohne Material. Die Gruppe ist ausgebucht; eine Warteliste ist möglich.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.tsv-stein-1875.de/sportarten/turnabteilung/eltern-kind-turnen/",
+     "sourceUrl": "https://www.tsv-stein-1875.de/sportarten/turnabteilung/eltern-kind-turnen/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ausgebucht",
+      "note": "Warteliste möglich"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "15:30",
+      "end": "17:00",
+      "from": "2027-01-04"
+     }
+    }
+   ],
+   "inputHash": "62ad5f99816997758a102c714ead666287750c96266a577e54f3c14d39e69755",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T10:10:12+01:00",
+   "changedAt": "2027-01-01T10:10:12+01:00",
+   "read": {
+    "whole": "2027-01-01T10:10:12+01:00",
+    "until": "2028-01-01",
+    "excerpt": "690e4dd4e83d4686",
+    "lines": "0WdEAtwB7KFT84DSaxIbJdMndkyyQ_RaGX8BcHKx1O5JYXUA0ZRtNUskTi1QOgsuHcYsMh1VEaPewCMigXyMZhL_og------------------oSNe-8zbTuKueeSk9M------------------oSNe-8zbTuKuvS3DAZeW8WOdOWZ3e3VYwBux0JvmbsulHaOpwbQu8ZZFjuGU95ob-VARW8uOiu0z4UwbQu8ZZFjuGUOWZ3e3LEZekAeyeUeCFVjzdCiVDSEsePp2GwZSCgNivjcFmugvU3FAjl4HB5iVDSEswTSTc2lpN5XtMYgTb_jAFHeqF1B9z4Z6TsbCIP3KBt4p6fnINTDRgGxl87zRxWucXz53uf3zoKVxmx7xSGBhE0xQxW2LjXQUzfd-E2utQFLu6aTM0nh3Uic1-BpHUrW08MFfSt8OHvZ6TsbCwhuSWI6h9FOIPzRpW4LY8PwV7OpIXZVFE0GnQ-nRTMgncln3nSdZ_SMW2BfXlWsGGL1c1V8dKQNeeE9iT88NMl7s-duKYFGSGEWKBh------------------oSNe-8zbTuKuELaV9aI_Ffl0",
+    "days": "47,49,77",
+    "at": [
+     "12-13,28,30-34,48-49",
+     "12-13,28,35-39,46-47"
+    ],
+    "other": {
+     "kein-kinderangebot": "75-79"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ },
+ "asked": {
+  "4pie2o8b": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "QivS1QQ0qS6P"
+   }
+  },
+  "xb3ctl07": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "QivS1QQ0qS6P"
+   }
+  }
+ }
+}

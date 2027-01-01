@@ -6,7 +6,7 @@
    "inputHash": "dec75e3778e7569be654c961b8841385523e6f18466f7fbbfb892ba2c6cd7b5b",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2027-01-01T04:19:14+01:00",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
    "changedAt": "2026-12-31T09:33:27+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
@@ -60,7 +60,7 @@
    "inputHash": "696e1485d22e0531dca70d2c8c1fe94b26eb516aa271412ef62d37a8a996b3f8",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T04:19:14+01:00",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
    "changedAt": "2026-12-31T09:33:27+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
@@ -82,7 +82,7 @@
    "inputHash": "db319189485760bc3ac6842caeec5aef7edeca89c4a46bf9184f8e017994555b",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2027-01-01T04:19:14+01:00",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "emptySince": "2026-12-23T08:51:15+01:00",
    "sources": [],

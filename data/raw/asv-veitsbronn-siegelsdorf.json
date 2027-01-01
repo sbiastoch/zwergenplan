@@ -1,0 +1,21 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.asv-veitsbronn-siegelsdorf.de/sportangebot/turnen": {
+   "events": [],
+   "inputHash": "54aabc6f84ba4e7dd2b161ca9efd98c2bd6241215f52537a530c67df931b02f5",
+   "model": "haiku",
+   "status": "keine-termine",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "changedAt": "2027-01-01T10:01:45+01:00",
+   "read": {
+    "whole": "2027-01-01T10:01:45+01:00",
+    "until": "2028-01-01",
+    "excerpt": "ba9da89aa861202f",
+    "lines": "Xr5tlywB7KFTM4avqQMHCtMJ2LjXQUWDKN_eeBCk-9Gjslv9XR9aYjXba47tkbssVrSL8ipzfUX_8PRuksIfMl7s-dx66_eL4Aaa-WPm1UEppX4u215LohX1yRVmaMPs0LGaPLFaYPGo_SVZpX4u21cvVqXb",
+    "at": []
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ }
+}

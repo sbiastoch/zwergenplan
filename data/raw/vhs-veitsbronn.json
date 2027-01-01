@@ -1,0 +1,40 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.vhs-veitsbronn.de/kurse/junge-vhs": {
+   "events": [],
+   "inputHash": "6c4cb37d6dbde7ea8a3244b2c969b28784a3ae204c10e1b872307b4336ff3853",
+   "model": "haiku",
+   "status": "keine-termine",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "changedAt": "2027-01-01T10:01:45+01:00",
+   "read": {
+    "whole": "2027-01-01T10:01:45+01:00",
+    "until": "2028-01-01",
+    "excerpt": "1616a969fe98b35d",
+    "lines": "N9SnhIwB7KFTGbZLKYdM3b7v4E0kxSnKknuyd8JmYXGbZLKYyRWR9jGbZLKYt-AYySgY5sYD1Sx3YLeMcq61NMs6Ne2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSA5jJi7a-CbE6B-44g_C9tMBMpV0mGVKWXeR8GuBOCRy5jJi7aMM8-rl-44g_C9tMBMpA7BJlKVfd4ySS6rkUC5jJi7aBZ8TPa-44g_C9tMBMpA7BJlKiYa80UPrC6Xj5jJi7a7BqonZ-44g_CWZQzAi4RvbTsHnnLsUclZ0ir5jJi7a7BqonZ-44g_CWZQzAi4RvbTsD49jeavcKftu5jJi7awamfYi-44g_C9tMBMpA7BJlKD49jeaJWJEBv5jJi7aqJwETn-44g_C55JwR95wMFelq3ugtNB5tKCnG87WZO3t_I24dXfJAcKJFedCPyIGXQ_LX0DfHupFE-sLYKX9KJFedCIGKlKwG87WZOHupFE-xg3fQWKJFedC8vkIxL5jJi7a6W1McS-44g_CWZQzAid2W7nVD49jea7r0lKd0Ck2PH_-OskZmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
+    "days": "25,32,39,46,53,60,67,89",
+    "at": [],
+    "other": {
+     "ab-3": "22-28",
+     "vorbei": "29-70",
+     "kein-kinderangebot": "71-92"
+    },
+    "details": {
+     "https://www.vhs-veitsbronn.de/kurse/junge-vhs/kurs/Lesung-fuer-Kinder-von-4-6-Jahren/262-7001-V": "6wFlHtGV",
+     "https://www.vhs-veitsbronn.de/kurse/junge-vhs/kurs/Rasselbande-musikalisch-aktiv-fuer-Kinder-von-1-3-Jahren/262-7111-V": "Y835UT_q",
+     "https://www.vhs-veitsbronn.de/kurse/junge-vhs/kurs/Baby--Rasselbande-ab-4-Monaten-bis-1Jahr/262-7112-V": "HftPTxDj",
+     "https://www.vhs-veitsbronn.de/kurse/junge-vhs/kurs/Rasselbande-musikalisch-aktiv-fuer-Kinder-von-3-5-Jahren/262-7131-V": "rYMzwazE",
+     "https://www.vhs-veitsbronn.de/kurse/junge-vhs/kurs/Rasselbande-musikalisch-aktiv-fuer-Kinder-von-3-5-Jahren/262-7132-V": "xmvDGX3C",
+     "https://www.vhs-veitsbronn.de/kurse/junge-vhs/kurs/Eltern-Kind-Tanz-fuer-Kinder-von-2-4-Jahren/262-7133-V": "yICG0F25",
+     "https://www.vhs-veitsbronn.de/kurse/junge-vhs/kurs/Babymassage-Beruehrung-mit-Respekt/262-7301-V": "YeSydb4E",
+     "https://www.vhs-veitsbronn.de/kurse/junge-vhs/kurs/Pruefungsvorbereitung-Mathematik-Realschulabschluss-Zweig-II-und-III/262-7401-V": "p2Ejp-wM",
+     "https://www.vhs-veitsbronn.de/kurse/junge-vhs/kurs/Vorbereitungskurs-Mathematik-fuer-die-Abschlussklassen-des-Gymnasiums/262-7402-V": "ty7X0evN",
+     "https://www.vhs-veitsbronn.de/kurse/junge-vhs/kurs/Vorbereitungskurs-Mathematik-fuer-die-Abschlussklassen-des-Gymnasiums/262-7403-V": "0Ej7FAEL",
+     "https://www.vhs-veitsbronn.de/kurse/junge-vhs/kurs/Superhirn-Vokabeln-lernen-im-Sekundentakt-fuer-Schuelerinnen-und-Schuel/262-7451-V": "S91dKrvC"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ }
+}

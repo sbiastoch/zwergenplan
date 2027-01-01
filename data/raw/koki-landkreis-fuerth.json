@@ -1,0 +1,427 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://familie-landkreis-fuerth.de/veranstaltungen/cafe-kinderwagen-in-oberasbach/kalender.ics": {
+   "events": [
+    {
+     "providerId": "koki-landkreis-fuerth",
+     "venueId": "koki-landkreis-fuerth",
+     "title": "Café Kinderwagen Oberasbach (montags, offener Treff)",
+     "summary": "Offener Treff für Eltern mit Babys und Kleinkindern: Spielbereich, Austausch mit anderen Eltern und Fragen an eine Familienkinderkrankenschwester, Kinder können gewogen werden. Kommen und Gehen jederzeit möglich. Nicht in den Schulferien und an Feiertagen.",
+     "category": "treffs-cafes",
+     "topics": [
+      "elterncafe",
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenlos",
+     "url": "https://familie-landkreis-fuerth.de/veranstaltungen/cafe-kinderwagen-in-oberasbach",
+     "sourceUrl": "https://familie-landkreis-fuerth.de/veranstaltungen/cafe-kinderwagen-in-oberasbach/kalender.ics",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Offener Treff ohne Anmeldung, flexibles Kommen und Gehen"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-11T10:15",
+        "end": "2027-01-11T11:45"
+       },
+       {
+        "start": "2027-01-18T10:15",
+        "end": "2027-01-18T11:45"
+       },
+       {
+        "start": "2027-01-25T10:15",
+        "end": "2027-01-25T11:45"
+       },
+       {
+        "start": "2027-02-01T10:15",
+        "end": "2027-02-01T11:45"
+       },
+       {
+        "start": "2027-02-15T10:15",
+        "end": "2027-02-15T11:45"
+       },
+       {
+        "start": "2027-02-22T10:15",
+        "end": "2027-02-22T11:45"
+       },
+       {
+        "start": "2027-03-01T10:15",
+        "end": "2027-03-01T11:45"
+       },
+       {
+        "start": "2027-03-08T10:15",
+        "end": "2027-03-08T11:45"
+       },
+       {
+        "start": "2027-03-15T10:15",
+        "end": "2027-03-15T11:45"
+       },
+       {
+        "start": "2027-04-05T10:15",
+        "end": "2027-04-05T11:45"
+       },
+       {
+        "start": "2027-04-12T10:15",
+        "end": "2027-04-12T11:45"
+       },
+       {
+        "start": "2027-04-19T10:15",
+        "end": "2027-04-19T11:45"
+       },
+       {
+        "start": "2027-04-26T10:15",
+        "end": "2027-04-26T11:45"
+       },
+       {
+        "start": "2027-05-03T10:15",
+        "end": "2027-05-03T11:45"
+       },
+       {
+        "start": "2027-05-10T10:15",
+        "end": "2027-05-10T11:45"
+       },
+       {
+        "start": "2027-05-31T10:15",
+        "end": "2027-05-31T11:45"
+       },
+       {
+        "start": "2027-06-07T10:15",
+        "end": "2027-06-07T11:45"
+       },
+       {
+        "start": "2027-06-14T10:15",
+        "end": "2027-06-14T11:45"
+       },
+       {
+        "start": "2027-06-21T10:15",
+        "end": "2027-06-21T11:45"
+       },
+       {
+        "start": "2027-06-28T10:15",
+        "end": "2027-06-28T11:45"
+       },
+       {
+        "start": "2027-07-05T10:15",
+        "end": "2027-07-05T11:45"
+       },
+       {
+        "start": "2027-07-12T10:15",
+        "end": "2027-07-12T11:45"
+       },
+       {
+        "start": "2027-07-19T10:15",
+        "end": "2027-07-19T11:45"
+       }
+      ]
+     }
+    }
+   ],
+   "inputHash": "2563682b47eac837b5c29d9db79807f06e6fcb24611b03edba9f7c872c9cb67f",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "changedAt": "2027-01-01T10:01:45+01:00",
+   "read": {
+    "whole": "2027-01-01T10:01:45+01:00",
+    "until": "2028-01-01",
+    "excerpt": "1d9f439dcd3f441e",
+    "lines": "nzbz2_c6o24bsq9Yz-VQcg2K6VqqyuEcZLHcE244z9cw2Q_j1b4vup9TrX2NZwQ-OwoY0sT6aeWFE1-Xp0-hM8TAcFwht6DnvQYBLZCuSoFcVqlOJriG8n9a3fvfTAzb4ATdIXg87QtKh8i1kJXYt723I6tV",
+    "at": [
+     "3-26"
+    ]
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  },
+  "seite:https://familie-landkreis-fuerth.de/veranstaltungen/cafe-kinderwagen-in-zirndorf-36a91220-3a51-494a-ab13-51bb89afe7c0/kalender.ics": {
+   "events": [
+    {
+     "providerId": "koki-landkreis-fuerth",
+     "venueId": "koki-landkreis-fuerth-zirndorf",
+     "title": "Café Kinderwagen Zirndorf (donnerstags)",
+     "summary": "Offener Treff für Eltern mit Baby oder Kleinkind in der Spielumgebung des Familienzentrums. Fragen an eine Familienkinderkrankenschwester, Wiegen des Kindes und Austausch mit anderen Eltern. Kommen und Gehen jederzeit möglich.",
+     "category": "treffs-cafes",
+     "topics": [
+      "elterncafe",
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://familie-landkreis-fuerth.de/veranstaltungen/cafe-kinderwagen-in-zirndorf-36a91220-3a51-494a-ab13-51bb89afe7c0",
+     "sourceUrl": "https://familie-landkreis-fuerth.de/veranstaltungen/cafe-kinderwagen-in-zirndorf-36a91220-3a51-494a-ab13-51bb89afe7c0/kalender.ics",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-14T09:30",
+        "end": "2027-01-14T11:00"
+       },
+       {
+        "start": "2027-01-21T09:30",
+        "end": "2027-01-21T11:00"
+       },
+       {
+        "start": "2027-01-28T09:30",
+        "end": "2027-01-28T11:00"
+       },
+       {
+        "start": "2027-02-04T09:30",
+        "end": "2027-02-04T11:00"
+       },
+       {
+        "start": "2027-02-18T09:30",
+        "end": "2027-02-18T11:00"
+       },
+       {
+        "start": "2027-02-25T09:30",
+        "end": "2027-02-25T11:00"
+       },
+       {
+        "start": "2027-03-04T09:30",
+        "end": "2027-03-04T11:00"
+       },
+       {
+        "start": "2027-03-11T09:30",
+        "end": "2027-03-11T11:00"
+       },
+       {
+        "start": "2027-03-18T09:30",
+        "end": "2027-03-18T11:00"
+       },
+       {
+        "start": "2027-04-08T09:30",
+        "end": "2027-04-08T11:00"
+       },
+       {
+        "start": "2027-04-15T09:30",
+        "end": "2027-04-15T11:00"
+       },
+       {
+        "start": "2027-04-22T09:30",
+        "end": "2027-04-22T11:00"
+       },
+       {
+        "start": "2027-04-29T09:30",
+        "end": "2027-04-29T11:00"
+       },
+       {
+        "start": "2027-05-06T09:30",
+        "end": "2027-05-06T11:00"
+       },
+       {
+        "start": "2027-05-13T09:30",
+        "end": "2027-05-13T11:00"
+       },
+       {
+        "start": "2027-06-03T09:30",
+        "end": "2027-06-03T11:00"
+       },
+       {
+        "start": "2027-06-10T09:30",
+        "end": "2027-06-10T11:00"
+       },
+       {
+        "start": "2027-06-17T09:30",
+        "end": "2027-06-17T11:00"
+       },
+       {
+        "start": "2027-06-24T09:30",
+        "end": "2027-06-24T11:00"
+       },
+       {
+        "start": "2027-07-01T09:30",
+        "end": "2027-07-01T11:00"
+       },
+       {
+        "start": "2027-07-08T09:30",
+        "end": "2027-07-08T11:00"
+       },
+       {
+        "start": "2027-07-15T09:30",
+        "end": "2027-07-15T11:00"
+       },
+       {
+        "start": "2027-07-22T09:30",
+        "end": "2027-07-22T11:00"
+       }
+      ]
+     }
+    }
+   ],
+   "inputHash": "121cb43322b130cf22c3afd3bd02c85dfaf8ba7e437da043e9dffebf5cdbe329",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "changedAt": "2027-01-01T10:01:45+01:00",
+   "read": {
+    "whole": "2027-01-01T10:01:45+01:00",
+    "until": "2028-01-01",
+    "excerpt": "1d9f439dcd3f441e",
+    "lines": "wGwlEwc6o24bRsutOORYQXy2XPOukMWvrj8tDMKokY_Uvsiw-oC_ZANi8OA3GIwZx_ANFtZ0nPvpl1CQ8Z4FWX8TyNt5lf4VYzTCmCj-Nsk_3K64J5TzOvXS-idon4HaVTvkFnsmWNOtVKpZDXQjIvWWE-qw",
+    "at": [
+     "2-26"
+    ]
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  },
+  "seite:https://familie-landkreis-fuerth.de/veranstaltungen/cafe-kinderwagen-in-stein-9de6c342-711f-42cd-9197-4290ee6aee42/kalender.ics": {
+   "events": [
+    {
+     "providerId": "koki-landkreis-fuerth",
+     "venueId": "koki-landkreis-fuerth-stein",
+     "title": "Café Kinderwagen Stein (Eltern mit Baby oder Kleinkind)",
+     "summary": "Offener Treff für Eltern mit Babys und Kleinkindern mit Spielumgebung, Wiegen des Kindes und Fragen an eine Familienkinderkrankenschwester. Kommen und Gehen ist jederzeit möglich, ohne Anmeldung.",
+     "category": "treffs-cafes",
+     "topics": [
+      "elterncafe",
+      "elterntreff",
+      "beratung"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenlos",
+     "url": "https://familie-landkreis-fuerth.de/veranstaltungen/cafe-kinderwagen-in-stein-9de6c342-711f-42cd-9197-4290ee6aee42",
+     "sourceUrl": "https://familie-landkreis-fuerth.de/veranstaltungen/cafe-kinderwagen-in-stein-9de6c342-711f-42cd-9197-4290ee6aee42/kalender.ics",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Offener Treff ohne Anmeldung, kommen und gehen"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-15T10:00",
+        "end": "2027-01-15T11:30"
+       },
+       {
+        "start": "2027-01-22T10:00",
+        "end": "2027-01-22T11:30"
+       },
+       {
+        "start": "2027-01-29T10:00",
+        "end": "2027-01-29T11:30"
+       },
+       {
+        "start": "2027-02-05T10:00",
+        "end": "2027-02-05T11:30"
+       },
+       {
+        "start": "2027-02-18T10:00",
+        "end": "2027-02-18T11:30"
+       },
+       {
+        "start": "2027-02-26T10:00",
+        "end": "2027-02-26T11:30"
+       },
+       {
+        "start": "2027-03-05T10:00",
+        "end": "2027-03-05T11:30"
+       },
+       {
+        "start": "2027-03-12T10:00",
+        "end": "2027-03-12T11:30"
+       },
+       {
+        "start": "2027-03-19T10:00",
+        "end": "2027-03-19T11:30"
+       },
+       {
+        "start": "2027-04-09T10:00",
+        "end": "2027-04-09T11:30"
+       },
+       {
+        "start": "2027-04-16T10:00",
+        "end": "2027-04-16T11:30"
+       },
+       {
+        "start": "2027-04-23T10:00",
+        "end": "2027-04-23T11:30"
+       },
+       {
+        "start": "2027-04-30T10:00",
+        "end": "2027-04-30T11:30"
+       },
+       {
+        "start": "2027-05-07T10:00",
+        "end": "2027-05-07T11:30"
+       },
+       {
+        "start": "2027-05-14T10:00",
+        "end": "2027-05-14T11:30"
+       },
+       {
+        "start": "2027-06-04T10:00",
+        "end": "2027-06-04T11:30"
+       },
+       {
+        "start": "2027-06-11T10:00",
+        "end": "2027-06-11T11:30"
+       },
+       {
+        "start": "2027-06-18T10:00",
+        "end": "2027-06-18T11:30"
+       },
+       {
+        "start": "2027-06-25T10:00",
+        "end": "2027-06-25T11:30"
+       },
+       {
+        "start": "2027-07-02T10:00",
+        "end": "2027-07-02T11:30"
+       },
+       {
+        "start": "2027-07-09T10:00",
+        "end": "2027-07-09T11:30"
+       },
+       {
+        "start": "2027-07-16T10:00",
+        "end": "2027-07-16T11:30"
+       },
+       {
+        "start": "2027-07-23T10:00",
+        "end": "2027-07-23T11:30"
+       }
+      ]
+     }
+    }
+   ],
+   "inputHash": "5aada83826186264fd1fe84b70906322cff9d02633f31e8dd51be04cf5373c2e",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "changedAt": "2027-01-01T10:01:45+01:00",
+   "read": {
+    "whole": "2027-01-01T10:01:45+01:00",
+    "until": "2028-01-01",
+    "excerpt": "1d9f439dcd3f441e",
+    "lines": "USZdYGc6o24baJVAI8oCqDTTwjeNE_NehIzP7CS3-KaMutg54vzSk6IyHkQToBZBTb0Guhr9UKvGe2nFbKuGsf7pENBtmUkLKbOgK7-EFXXpiHofzzqurVrxS9wWhmiFyXOYrpI-c9SmsaJxHElKXpLgGdAR",
+    "at": [
+     "3-26"
+    ]
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ }
+}

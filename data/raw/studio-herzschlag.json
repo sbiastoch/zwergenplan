@@ -190,7 +190,7 @@
    "inputHash": "7fedfb98010362b521d9dd84d5e642a9cb1dc23a95ff87fd726a2b5cda508816",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T04:28:24+01:00",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
    "changedAt": "2026-12-28T14:14:22+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -461,7 +461,7 @@
    "inputHash": "e48c5c7c6d1700591beee7916a29b9a569a15a736d7866b5cd2325243cca4cd7",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T04:28:24+01:00",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
    "changedAt": "2026-11-06T09:24:07+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -558,7 +558,7 @@
    "inputHash": "703501e71356482c95186a85d60ac2031d626b0a681f4bd7a0c6d49609f16f75",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T04:28:24+01:00",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
    "changedAt": "2026-12-31T09:33:27+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -644,7 +644,7 @@
    "inputHash": "4aebae966cf1e2f9471292f0d201512d57b22d33290ffce9e3d6b35a1255be1d",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T04:28:24+01:00",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -665,7 +665,7 @@
    "inputHash": "626540de158bf49d0f4809727f24f9edfa976796eccefa6807b2292e5877475f",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2027-01-01T04:28:24+01:00",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -1165,10 +1165,11 @@
    "inputHash": "12ec4d73acfa4449756e20e284ce421622a224d4ce65f9d9a15ff46fe8c86f9f",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T04:28:24+01:00",
-   "changedAt": "2026-12-28T14:14:22+01:00",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "changedAt": "2027-01-01T10:01:45+01:00",
    "read": {
-    "whole": "2026-12-28T14:14:22+01:00",
+    "whole": "2027-01-01T10:01:45+01:00",
+    "until": "2028-01-01",
     "excerpt": "4e183cf09bab792f",
     "lines": "FxGdrvwB7KFTg1yh7JAiP9SDoxS9C1IhEb6qX5iKoHhv-lELs_Z7rVUaiKGgdaeayxObnO3-MvyojnTJzg3poTfxehoxMRTuFU3t2IdaeayxgeGhsgMvyojnTJzg3poTfxehoxMRTuUaiKGgq5oSar73xjrcMvyojnTJzg3poTfxehoxMRTuFU3t2Iq5oSarayJaKPMvyojnTJzg3poTfxehoxMRTuUaiKGgjBPetgPCC2MKMvyojnTJzg3poTfxehoxMRTuFU3t2IjBPetgTwxss2MvyojnTJzg3poTfxehoxMRTuoANcYaoTBgEbmEduOuMvyojnTJzg3poTfxehoxMRTuJQNTCuoTBgEb8I1WNcMvyojnTJzg3poTfxehoxMRTuoANcYaAd9zx3cNXnUGMvyojnK7hZIOJQNTCuAd9zx3rX34_KMvyojnK7hZIOqrEBFcLn5GGJoANcYabeNQWXNKeS9dMvyojnK7hZIOoANcYabeNQWXL72pZAMvyojnK7hZIOJQNTCubeNQWX7UKLclMvyojnK7hZIOJQNTCubeNQWX6Ib4nkMvyojnK7hZIOl2d7yebeNQWXnzvHbwMvyojnK7hZIOoANcYamkjMOBqrHoxXMvyojnK7hZIOoANcYaBL4Acsp82lnvMvyojnK7hZIOoANcYaBL4AcsUlCWA0MvyojnK7hZIOoANcYamkjMOB4V8VxEMvyojnK7hZIOJQNTCuBL4AcsIF1qVdMvyojnK7hZIOJQNTCuBL4Acsa_xlRiMvyojnK7hZIOJQNTCuqkJNtN_tcRz7MvyojnK7hZIOJQNTCuBL4Acs45oV_7MvyojnK7hZIOdX7TqUoANcYanGNzcTBJSQEeMvyojnK7hZIOl2d7yenGNzcTkNMYVMMvyojnK7hZIOl2d7yeoFpQrXDg6osSMvyojnK7hZIOoANcYa-9r89jE-a4KrMvyojnTJzg3poTfxehoxMRTul2d7ye-9r89jBHjmBSMvyojnTJzg3poTfxehoxMRTuoANcYao5igVPomr8xrMvyojnK7hZIOl2d7yeypHxgI9_nordMvyojnTJzg3poTfxehoxMRTuzFdKB-oANcYadQdv6uJZTAWRMvyojnTJzg3poTfxehoxMRTul2d7yedQdv6uEmk7xeMvyojnTJzg3poTfxehoxMRTuoANcYapxGIygPjZCvmMvyojnK7hZIOl2d7yepxGIygJjxnVaMvyojnK7hZIOl2d7yepxGIygYB0-rHMvyojnK7hZIOl2d7yecQd_V7k0EvcSMvyojnTJzg3poTfxehoxMRTuoANcYaLkRUGTSYaR_cMvyojnK7hZIOl2d7yeLkRUGTLJ_cPfMvyojnK7hZIOoANcYarsXP_dUOurqdMvyojnTJzg3poTfxehoxMRTul2d7yersXP_dYv9LNSMvyojnTJzg3poTfxehoxMRTulMjdNZoANcYaIAN94CNt5LJJMvyojnK7hZIOl2d7yeIAN94CgVuKXxMvyojnK7hZIOl2d7yevvSbp7RVnKhoMvyojnK7hZIOoANcYaSbczkJj37Fa6MvyojnK7hZIODQ1KSPKE7aH2d4NqyJgSyVKMMvyojnK7hZIOoANcYaU_i9X3_XCF2uMvyojnTJzg3poTfxehoxMRTuoANcYa-CrSuKKYduT-MvyojnTJzg3poTfxehoxMRTuoANcYa8me1TndsEgE9MvyojnoxMRTuqV7IgNKE7aH2IoZJHpUlzPNKMvyojnK7hZIOKE7aH2r6goYPRE-5NLMvyojnK7hZIOCQhqbPUaiKGgU_LuKU-BO5VTMvyojnTJzg3poTfxehoxMRTuFU3t2IU_LuKUYYo_QhMvyojnTJzg3poTfxehoxMRTuUaiKGg1FipMP6PDlFbMvyojnTJzg3poTfxehoxMRTuUaiKGg9nqijUJ6MG4jMvyojnTJzg3poTfxehoxMRTuFU3t2I9nqijUjfe23vMvyojnTJzg3pKks5vVHpDursO9CPDeMvyojnTJzg3poTfxehoxMRTu1AO1T4uGiMowMvyojnTJzg3poTfxehoxMRTuoANcYa_hcwo4boT_l2MvyojnK7hZIO1AO1T4002E-zMvyojnTJzg3poTfxehoxMRTu1AO1T49-Y0SBMvyojnTJzg3poTfxehoxMRTuCYhBqlx3xj4UMvyojnK7hZIO1AO1T4Yn8NrFMvyojnTJzg3poTfxehoxMRTu1jBbhnUaiKGgjGJ_D-fup5MZMvyojnTJzg3poTfxehoxMRTuFU3t2IjGJ_D-fZiq7KMvyojnTJzg3poTfxehoxMRTuUaiKGgjzmyQQESzYliMvyojnTJzg3poTfxehoxMRTuFU3t2IjzmyQQ9AOKyBMvyojnTJzg3poTfxehoxMRTuoANcYazDef0_l_GbWzMvyojnK7hZIOKE7aH2cQDgTEQH1y3vMvyojnK7hZIOKE7aH2RqWZyFfUeC1-MvyojnK7hZIOJQNTCudSTOz343_nupMvyojnK7hZIOCgcqkvzF08raHxYEZ-6M5zIaTd1dccMvyojnTJzg3poTfxehoxMRTuUaiKGgjzmyQQESzYliMvyojnTJzg3poTfxehoxMRTuFU3t2IjzmyQQ9AOKyBMvyojnTJzg3poTfxehoxMRTuJzEDOzE0JV5qeYYMrLuLfVugGJbf2X0XOUocMvyojnTJzg3poTfxehoxMRTuPdRASH5_8JHVMvyojnTJzg3poTfxehoxMRTu0fsYpy_DCZ8MMvyojnTJzg3poTfxehoxMRTuXrTBOrgPLx06JkQupSMvyojnK7hZIOV0lkLIP-9t1G8YjmvGxQRzVdMvyojnK7hZIOF4pIZui11aXmMvyojnK7hZIOp5hD4aWBFM0pdyxkDiGo2F1xMt32rg-sf3TTjhlrDI8R_TM58R_TM5rw90EUDRbil3hTYg5MhTYg5MLAV4LhwMIPplwMIPpliq2-MOuZ3TTn9ZBM969ZBM96r8fX5wQYgPyba1iz1HbtM_pqGNMNl5xnwEdae-dc7XutVQoFM3ly3GutVQoF143jZn143jZn143jZn-sf3TT",
     "at": [
@@ -1186,16 +1187,12 @@
      "333-336"
     ],
     "other": {
-     "ab-3": "269-302",
-     "ohne-kind": "9-75,386-391,400-405,412-420,443-448",
-     "vorbei": "79-142,144-148,160-165,174-177,179-184,187-192,201-204,216-221,223-226,233-238,248-251,263-266,305-310,319-331,338-376,379-384,393-398,407-410,422-425,427-434,436-441,449-485,487-490"
+     "ab-3": "267-302",
+     "ohne-kind": "11-75,377-490",
+     "vorbei": "79-142,145-148,160-165,174-184,187-192,200-204,216-226,233-238,248-251,263-266,305-310,319-331,338-376"
     }
    },
-   "partsHash": "ed811b1c929faa0e636e5db9d52179a71fa3c0e0fbee87b0a6fb17548f8af0d3",
-   "rereadFor": {
-    "against": "kohee8qo",
-    "on": "2027-01-01"
-   }
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
   },
   "seite:https://studioherzschlag.de/angebot/babymassage/": {
    "events": [
@@ -1249,7 +1246,7 @@
    "inputHash": "b0ff47c7c22c98d7f18ecd484c3699aaa7fe550b2aad83f7dce9bd0fca1c6a02",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T04:28:24+01:00",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
    "changedAt": "2026-12-16T13:55:34+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -1457,7 +1454,7 @@
    "inputHash": "bf975c7c3d75146008c996d2ea61cdde0e81e865e80350bfa25bfb68e1ddcffe",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T04:28:24+01:00",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
    "changedAt": "2026-12-03T00:14:21+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -1518,7 +1515,7 @@
    "inputHash": "5fb817ff830e949c8586e0c0c5549a1fa6df8989133028c2d6af6586b608cfa1",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T04:28:24+01:00",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
    "changedAt": "2026-12-28T14:14:22+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -1542,7 +1539,7 @@
    "inputHash": "6697d3e0e97e49cea95faa32b793ddb73d6aae9dfe6b19222a79acb4a490e183",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2027-01-01T04:28:24+01:00",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -1562,7 +1559,7 @@
    "inputHash": "18ba9c7134cb0620404a990b48e845b59e927aabac0849426c12abf09a7b5c01",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2027-01-01T04:28:24+01:00",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -1645,9 +1642,13 @@
    ],
    "inputHash": "7bf5edc2fe965d6962080efe9d9c86768d36f6e8f5f802e033285cb2d6df0556",
    "model": "haiku",
-   "status": "ok",
+   "status": "fehler",
+   "reason": "https://studioherzschlag.de/angebot/outdoor-fitness-mit-baby/: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
    "checkedAt": "2027-01-01T04:28:24+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
+   "failingSince": "2027-01-01T10:01:45+01:00",
+   "klasse": "voruebergehend",
+   "klasseSince": "2027-01-01T10:01:45+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
     "until": "2027-12-31",
@@ -1665,7 +1666,7 @@
    "inputHash": "8d53d5f2bb83def03f949b717de957d31939144ad9321efede1ce55026dc0083",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2027-01-01T04:28:24+01:00",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -1685,7 +1686,7 @@
    "inputHash": "b140937b2c5997a0e981a0d0d0b9059e5d4758984c8c0e6be18c0f96c1aa9be6",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2027-01-01T04:28:24+01:00",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -1910,7 +1911,7 @@
    "inputHash": "43e9b2cf14b4215517bf02c0e86652cc15d6e71bdd1374dc2f510e42c37f81b4",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T04:28:24+01:00",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
    "changedAt": "2027-01-01T04:28:24+01:00",
    "read": {
     "whole": "2027-01-01T04:28:24+01:00",
@@ -1997,7 +1998,7 @@
    "inputHash": "3cc05b0fead3a9bfbba83f3a59798ed6824cd53e4bcb05ad588dec47fa13df20",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T04:28:24+01:00",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
    "changedAt": "2027-01-01T04:28:24+01:00",
    "read": {
     "whole": "2027-01-01T04:28:24+01:00",
@@ -2078,7 +2079,7 @@
    "inputHash": "548cd2687774effe43064f1da7e7bfa36f909584fc58d2ab6eb06bcdbd0ee5ae",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T04:28:24+01:00",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
    "changedAt": "2027-01-01T04:28:24+01:00",
    "read": {
     "whole": "2027-01-01T04:28:24+01:00",
@@ -2341,7 +2342,7 @@
    "inputHash": "effc3cae4af01d70b47f668d60d8fe87ddd208ce8b6b0e88ee95047a1c3d6090",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T04:28:24+01:00",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
    "changedAt": "2026-12-31T09:33:27+01:00",
    "sources": [
     "frankenkids"

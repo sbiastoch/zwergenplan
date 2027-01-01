@@ -112,7 +112,7 @@
    "inputHash": "feb1baa5209ca462cb7d4a60e0354a8d864dfdf2854ab0097b2b443798e23f6c",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T04:28:24+01:00",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
    "changedAt": "2026-12-31T09:33:27+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
@@ -182,7 +182,7 @@
      "sourceUrl": "https://www.emmaus-nuernberg.de/gemeindeleben/kinder-familien/die-kleinen.html",
      "age": {
       "minMonths": 12,
-      "maxMonths": 60
+      "maxMonths": 36
      },
      "availability": {
       "status": "ohne-anmeldung",
@@ -199,175 +199,33 @@
      }
     }
    ],
-   "inputHash": "0913674340a92115fbf692f41c6e9064484ea3523a65a5f3e662e26bda39f6d5",
+   "inputHash": "fbbb34962dbb0d8c0aa92d959def6bd7e06f87bcf388f1747e74d3de4e5785e4",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T04:28:24+01:00",
-   "changedAt": "2026-12-31T09:33:27+01:00",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "changedAt": "2027-01-01T10:01:45+01:00",
    "read": {
-    "whole": "2026-12-31T09:33:27+01:00",
+    "whole": "2027-01-01T10:01:45+01:00",
     "until": "2028-01-01",
     "excerpt": "fab76b0b32edacff",
-    "lines": "mQDKvewB7KFTynCg1rsf1eBP3WVDmdP-rCGpXRi6K2xlH0-mt3z9vk3aM8axf_pXDqw3x3usXRi6K2jBKwDdXIb5OEvQKH2QPF8a-ubq63fzyynuHXM36G_TPOhgBe9dizNjuosr5F4chi1kfU3_Emh2f_8TRg7_sklzFTdNJq0y0F1HNeOifTBKQWhSeokeoAkOavUA3Stdzowhgd82nLifOMMC2pZSrLB_------",
+    "lines": "mQDKvewB7KFTynCg1rsf1eBP3WVDmdP-rCGpXRi6K2xlH0-mt3z9vk3aM8axf_pXDqw3x3usXRi6K2jBKwDdXIb5OEvQKH2QPF8a-ubq63fzyynuHXM36G_TPOhgBe9dizNjuosr5F4chi1kfU3_Emh2f_8TRg7_sklzFTdNJq0y0FTgdAhWfTBKQWxvOsV5oAkOavkp-Kbczowhgd82nLifOMMC2pZSrLB_------",
     "at": [
      "4-9",
      "10-14"
     ],
     "other": {
      "vorbei": "16",
-     "kein-kinderangebot": "28-39"
+     "kein-kinderangebot": "38"
     }
    },
-   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
-   "rereadFor": {
-    "against": "ze8gfifb",
-    "on": "2027-01-01"
-   }
-  },
-  "seite:https://www.emmaus-nuernberg.de/files/content/dokumente/kirchenboten/2026%20Kirchenbote/2026-06%20KiBo%20Juli-Sep.pdf": {
-   "events": [
-    {
-     "providerId": "ev-emmaus-gartenstadt",
-     "venueId": "ev-emmaus-gartenstadt",
-     "title": "Miniclub (Donnerstag vormittags)",
-     "summary": "Regelmäßige Spielgruppe für Kleinkinder im Gemeindezentrum der Emmauskirche. Angaben aus dem Gemeindebrief Sommer 2026; aktuelle Termine bitte erfragen.",
-     "category": "krabbel-spielgruppen",
-     "topics": [
-      "eltern-kind-gruppe",
-      "spielgruppe"
-     ],
-     "format": "regelmaessig",
-     "registration": "ohne-anmeldung",
-     "cost": "kostenlos",
-     "url": "https://www.emmaus-nuernberg.de/files/content/dokumente/kirchenboten/2026%20Kirchenbote/2026-06%20KiBo%20Juli-Sep.pdf",
-     "sourceUrl": "https://www.emmaus-nuernberg.de/files/content/dokumente/kirchenboten/2026%20Kirchenbote/2026-06%20KiBo%20Juli-Sep.pdf",
-     "availability": {
-      "status": "ohne-anmeldung"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "TH"
-      ],
-      "start": "09:30",
-      "end": "11:00",
-      "from": "2027-01-07"
-     },
-     "verdict": {
-      "kind": "widerspruch",
-      "on": "2027-01-01",
-      "against": "ze8gfifb"
-     }
-    },
-    {
-     "providerId": "ev-emmaus-gartenstadt",
-     "venueId": "ev-emmaus-gartenstadt",
-     "title": "Flitzefüchse (Donnerstag nachmittags, Kinder bis 5 Jahre)",
-     "summary": "Regelmäßige Gruppe für Kinder bis 5 Jahre im Gemeindezentrum. Angaben aus dem Gemeindebrief Sommer 2026; ob Eltern dabei sind, ist nicht angegeben, bitte erfragen.",
-     "category": "krabbel-spielgruppen",
-     "topics": [
-      "spielgruppe"
-     ],
-     "format": "regelmaessig",
-     "registration": "ohne-anmeldung",
-     "cost": "kostenlos",
-     "url": "https://www.emmaus-nuernberg.de/files/content/dokumente/kirchenboten/2026%20Kirchenbote/2026-06%20KiBo%20Juli-Sep.pdf",
-     "sourceUrl": "https://www.emmaus-nuernberg.de/files/content/dokumente/kirchenboten/2026%20Kirchenbote/2026-06%20KiBo%20Juli-Sep.pdf",
-     "age": {
-      "minMonths": 0,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "ohne-anmeldung"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "TH"
-      ],
-      "start": "15:30",
-      "end": "16:30",
-      "from": "2027-01-07"
-     },
-     "verdict": {
-      "kind": "vorhanden",
-      "on": "2027-01-01",
-      "against": "5hbwjyk6"
-     }
-    },
-    {
-     "providerId": "ev-emmaus-gartenstadt",
-     "venueId": "ev-emmaus-gartenstadt",
-     "title": "Maxi-Club (ab 2 Jahren, Montag und Dienstag)",
-     "summary": "Regelmäßige Spielgruppe für Kinder ab 2 Jahren im Gemeindezentrum, montags und dienstags vormittags. Angaben aus dem Gemeindebrief Sommer 2026; aktuelle Termine bitte erfragen.",
-     "category": "krabbel-spielgruppen",
-     "topics": [
-      "spielgruppe"
-     ],
-     "format": "regelmaessig",
-     "registration": "ohne-anmeldung",
-     "cost": "kostenlos",
-     "url": "https://www.emmaus-nuernberg.de/files/content/dokumente/kirchenboten/2026%20Kirchenbote/2026-06%20KiBo%20Juli-Sep.pdf",
-     "sourceUrl": "https://www.emmaus-nuernberg.de/files/content/dokumente/kirchenboten/2026%20Kirchenbote/2026-06%20KiBo%20Juli-Sep.pdf",
-     "age": {
-      "minMonths": 24,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "ohne-anmeldung"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "MO",
-       "TU"
-      ],
-      "start": "09:00",
-      "end": "11:30",
-      "from": "2027-01-04"
-     },
-     "verdict": {
-      "kind": "neu",
-      "on": "2027-01-01",
-      "since": "2027-01-01"
-     }
-    }
-   ],
-   "inputHash": "e562f3823f0160d14c252a46b5a567005262f9d0c39c8ffb51c4ee29ee410e8c",
-   "model": "haiku",
-   "status": "ok",
-   "checkedAt": "2027-01-01T04:28:24+01:00",
-   "changedAt": "2027-01-01T04:28:24+01:00",
-   "read": {
-    "whole": "2027-01-01T04:28:24+01:00",
-    "until": "2028-01-01",
-    "excerpt": "af6800959edc899a",
-    "lines": "IRlhHMAo_mfBLLHGOaa4ayc_PMRlWSSOZxZnNb3IPXMF6-iZIx0NhkdFxCbuKlptrjBJPlW2D6h9TsQ3vCBALzBBxMLk9OLGQK6op45wIBZCcR0wO6VegyfVogM4lLA6y-Tl5N2NUcs7XdTG5lp62qG2WTHF0Li-D9aa14cbOluoFsrdLAy88V40pQm_G7jm5dGaHiwJEy8aqaB3yNg2J-syRaDwK9UPLBlXsj0y6-lDyGeIBxPgv88rGrUO2w3TTxmDNaaygFHw9CaHFiifOfK67QeTQzJa2keApPAGXwQzzD3WzygXD1-rhjYxZJH2DkRPRFjc1JZqQMG_0wUNNfbun7AJi4vpk3pYGjfTDc1hJIYC4hSeIbYhkPuKYFGSV8UgsMD7sM2rG9pCIyQimMz1KJUjYo3RLvblIGRJDzSFHrEsCMq3bC22Ulx3rBJr_9vct8QcyW9DWHF3Eorh2Y3sP0UsxN5v0LZ4_souDWsbwsmppDHa_jqRYS4KyfYh-zcpz7tztSeoC6OjdpCCgbcvmWiiJeul-tbRKQQ6TroPniphaG1nDyCbttVnxiWCC7-guulY6vEwPWnrThtwL5rpTsFqxSfvd9OuOS2BdUZ_85uRkidd48xSnfAp_BjqTooIwFPtK1OddDAewjjnoDcHHwfuhGpd1QHCmrvX-mjzZfT70qV9xLS_i56pppm7eh_yl4n3V7TgdAhWkeHz_212B5-5IE_WVfj9vDcMTVDMMgriJ67UuW6NhrHyMgDlOrHteaNEdhR3bUGsuEZ_0BRruH2jdw1dFQ6Al6fQRpd_jltE2zKKTsVYfddv3m9wvLDcKa3pTCs-lZWgkeiCA0qbp0VcvvXf4S20WeTXznWwFqSAvaRGEJ-CRN6B-jSyJ3d9QkvXsyfLhRvKDBiubKO9JWKeRAJm58WUrM5r_v1S7PGpNmgGf0BbwiRBFMIyan57VP3Q5mWs2qZJTt1vKxRNr8mN4kZSHQpBeJ-bLsHNJ6bd_haMq5afPW1L2aqA-u9JRUVYC9n0Dad7UVxUCiTD1TlUNnO1dagw8s3Wgk3JkeHz_2XV5uq6MPRfn5uu4nY-bpZj5lK3kxkOAw7IHQ4mZBZko27Oh9toQZWD4eV2jGF35_uZVOCqzUn1tgY3vwGyp15m6bUUFy0c_inLm5zX3YMVOqqKbE1_e4aMzFQfL9zUeE91KKtLlxGT3LBjrNrXBZpDv3ljd7-4VFdw3RdAS62xn1gXSYA_YCvmlTLBc20sJZWWhyPWZe2uNBEe5Qrrr6YgUbjnF8RDrjl4W3rq5P97e_wJZtXrLdDIyV1WYA5nQEsHf9rsUYxEYP36Spo40P29hepcw4MbN8j34uDlmTZA3N3HZYGUA4owvJw4MbN87y0SfekeHz_2TeLcIA0D-bG1F6k33jS0Kvfew4MbN8G0Tv5wX6_Zv7bX3TC4Hg7mo5jEOq-LnGN3hPXrWrap8-XSojzbj-8DJCHWycv5ALJJqkXXBnCC5GZaeF7FtGvmUyfRrLwbafyY0Cw-iwM_FiipuPeRvgu00ZIaTaa-Y2FIPLTb--y5OAbjTre3cq48DigiJd5Y6TaMXi6PrFOjv4Do5_bAEXsxbDPAhAZB1Egp53eQcRV7mfhRijkiqg6pdwB3opzeZ-9na6ljj3QCJbwKr6S91SbXlQgeTyKuINS53fQUvI4sS2tHmECPO7IrF1gI86ifdd3ymwgO96HCWjMCEeyarBf6m5y-Yc6LmFXMUsvK4u9Mx9RdOTWBgMtL4wMsoANDDU7nquhE8kCrZvKsmNNLyAn0Z8RtkeHz_208LW006YBf3QlNn3tBjjjYX7jJweIOF-sbM43XwVw5bwh7AsTX3K6pqL4eNudx8TDzf8gMCRksrBA5gd5brdhyzWYW2OCdVZ4TPixxOqFsmv2X2D4LTJZVmQd96F-ATz29JlJGvsfkDqXfIoU7iXoPjs0N6W1SsT3z_cs-zZ3-Sh4mHBUBM3rgnuDatjk4DwYTvr4cIvnAiC4XFTSIYi5sXXU9jrB2gR7501amODB-JuxQ3ZNRzU-MZKFYZuRirxyDF2NnlbIZWie2R6KKXN9ujokIfV0k7G1UDtoYTg3XYje6UUZBuQEb9AMt5yP4GXsPvyJvp614-bot3ohO-5SsDzUp6GWXf2eufUUBdQrtOfWETZ-OrrxB-_W-YMgZsKG4vU-zEgBKmq4NEffAGqdST2zmZbGF5gUF1r_wJuyC4VVofKeQJpm-x88JxXjiwExDj7FQpgVcrnZdor8v4hXduzQClcSaY3EQA23mmfsrK2tzWy2igd2V3Et1DErUbyodjawnqAxt_6GhQsnuMrxV6yhXmjn_W1uSsYCdl-qHL6yKRkzlFiiKVGreN3smdj-kIkhYQVcjCV5nr8Cxfn_cYerXR-7xMO7oVrcvLnRYWE20cYsGas_AJ-9dwTaAvoK0gyFnLh422BgAs2EIceLGJCMsLECOfrBZvJrd7Ep0c4GczflxPLZOl6HYKz7Wp10GBhEsVhZ2zkRf90stvINAZc7d_EpQu8EQfIREmWTJNE8TwOvNt6YBcFcC6Lh3nbITCy_-DByDamN38nsDgKg5cRpADVGTXokTVVT5Y42MgGK__LbLm2vyRzMMNg_iZQR3wkv2sG4iIIYual1hW1xGzamOZwZPpHYEArbVQKLD7VQ2RIZa1MmPkjtwhuFM4gMS6HefcCpa7R8a-bxk4D5s-oClqlT1tA_fx_g1RSRT9E299Cb1c6qqwExLtbwkM5aU0Wlmeo11ipHbiyF06CDWPtME2Ly2SPxyYBYupuFWDIejtDfG1ZwwOoR7S2RmMuULDKsu1jrNh21wc46iDxqlulXLM62beqwHDXvaOb-gIcplr_5cR1yGFrDk6VGPRJ5G1_6sTBfkE8pu9xBD3LXRc676kcTmgf8E2FQxNhSdL_3ezY57pR_2GjWzlgikh6Rr5uDa2PHtmGhi2PXS2PLiuiYheBbIlb5182BaoZ8NOwAOS6GVgeJ9Gt59HBwp5A_XCl28_NM1i-CXla7IexPuFXmt60kIrfyQPbbUvAO4uaVpMIuBQs09B9QFO739XGtYddnD1jKMUVvpgYi2kN7A8lncmszr_LulUYan12iXGV1ct3Fs2miDA-S-_IidKHeYA29G53DxCNOplpQUcgamtBLIVzanMZvH_uh0s9KEI2UtbZmcl9350YqI7NNhpse7AvMD1idwpcEyG6RoL7GBKWN-KiRQrIreg4nKNqEd2mKiO2XvQDEt6vJp779sKAjFKISkTcFTRG21oV4azYpuRG21oV4azYpua9YlEgvS-cozNrRgtJcHRNgucgg14E3ipRE7IkTiX3Ay-eeNDbDwqBNrc_dkKcgW6l56wHhm56wHhm56wHhm3YFsYnegj8yBn_x5QWc779zE72gO3zhEm3MHDSIKzNvS-cozNrRgtJMl7s-dqsCaZI5bcZJA3ipRE7_cB-JxIgypabRA4213Y26-hla9YlEgFuJQjKyg4qsBFuJQjKIkTiX3cHRNgucgg14EAy-eeNDbDwqBNrc_dkKcgW6l_cB-Jx56wHhm56wHhm56wHhm3YFsYnegj8yBn_x5QWIgypabRA4213Y26-hlm6n8LBFuJQjK9uLncFCho51Eyg4qsBFuJQjKriJnA2ClfwZohDtlIepO2bDnudPUXlK1Yds6-sIzbC0h1AIBokCNqi8TtcpBk7ynWY4NX6DMQBhJ-tbtX9z1Ep419yFGNyfCuqANNCnmPJjOA5HfzmUpFFXlxFC3jWzeTBTK0UlF2nxNJMP-uIFnwKwlh7QGzwba6ctYqli9RhbjPPd0gyokk4YnJJkEMjH1s_J7e-C1HtylzTwrCdLk-uxLKh1fdbIHUCj1T8grJq83Zlf082DUBSDWmxhlydwtigHXVVspySon6S22kD26pcUC38Cd8IrbbTS3neY7ARchWBXd8fTEmC5v6Ut3emJ5OHjWBHJ-YFgLHHNnX4KUI3VuOUDOA7vEbNPINypSvk8a0Xd3VCrHH5fo3vWYUDnxuGCSgOToToq3clC80ULt0a_lijqxGwXAJbVSAEaLpdq1w_FCJWY2IBLwDFGNun7gGEqdiGrEufmGOdclC80UWNiYVpzce7izToToq39qADytoLMdJeSiiaRIf-ZO8yWxxbki3Huz1GDedoqqZ4lwkUnmtTQBJ8f9AckWpmLjN03I6WWQobxJ2Sc-WoUik-A_J5OHjWBHJ-YFWBXd8f6mOWr3Z5a9x5axvR-wPsEZ6_JmADHmWYUDnxWswE5kN9YseMa9yaxV6e0JhQAEaLpdl88AmQqkihMgogqXJfLbxOZemUPjcHtjvSavDqHJkntjxWmvF46OkeBusJpaa1HUMdULGt1fv4_ittCgtwjsFDxM7QBgDKiPfXfAXFzt1K_x7S2Zwh88EY2CP9ujXwudzp7lV94NDPD15HtYRm0mVa2Y_ypB3oA7k_T5tN4VcOsBxZWr8hC7Z4g9LD2dnKaA9ZbHXr8XRbTiy2mQgpqtVmXI7yNs6DfJn9J2FfwSzG7xU3SjZt_SgLjGg-HDSuKIgYTz74ydnG0NvVq9CNZAT1BWxTdGBaryVgeGmwzGbEXnnm2Yv45F_iOW61KlQoMREUnAmjgnPyc0RQKs7zvo8SXpxxgryFxIJCpjy4YIN_EF2N7j0nUvI5XLVq7ke7Sj3bPosDegs9htcgHA8zHV3QC7z81XXMhSeokeUvtsnzKbxEVs8ALteG6juL2A-JwdckcNkP-ozC8Gz3ZZ9cI5937_saXUNLRCBe5R1sgndyaITrUcrW2Eu66xJ6njMCdwGfZQF4ljPtQghqd6BUj26ODtcDp9vDVOSqnyaIwKEMoMt2nw-HuRgygDPvVe3MTxEtjy0Ss4buhYLRYldL-E0aOpoeimhsNoCycMtU27r1WKM8EIEAZ5grVbcsdT3iYGeSfLlNdwDWpTjkc6ZoojP_vmcZpHd2DTZ8FCHZbVtNESSXkPBiLFOB8djlS6d639N3U_YILhA1f4irtUHDMQ94W7sCL8t7AL6MyMPfYbUKvnpbQymXWUA6D43XlwDvFjhEV1kEB4WbvgsRXTCCKgM-ccJvVZgwO4A0YKCiEsit8vLUDzTj85fkmKsUbLDWmxhlgb4e71ME5fXAqz15eekMijJl8QyUEGHPG05raIZmExQqTst6taXD7U5in6ZZ499pBo539ePNqEKUT4Ekzw7zTI2mrGAD_gYYWoG2sHhMpP7Zluva3F9ytE0cC40WNHJt1dh3Qp5HEZwKrStAes38Yq-b8l5DU3Z8khLjvCqVpZp3MDTOf8ZiqPP83Icomzi93iqU43Um_RyPXnEcITE6KeBecaWgg2LY_GXEf1Apwe5RLuA7HnwVJuVXg1wHG9wlGNSHeY5NJIaCJ8sX720ZfDjlYWLBy6yoP2rnD5D2AuvGZla6PE6wb8KBMl7s-d8i8_ohbOsdestvolxGG78SgFO29AQbRvIuigI_6sUu96LD8MW2C1v8Ml7s-dQLJJz_bOsdeshTwigCIDeZW_nCY07jydwtig6e8MGIJfori3jn3RS72Eu66xgWV6LYRzsozGWoSBfFTGoDeoQ98teT_XLlEXv2DXcLZySVqOrb7Dkdvv4wo4Z4Nh-0cfw910F3ZL7uTFGvaktniIT3t_XoFIJagBG1SmM9EhIXhPE4WncZaacYxj_V03ssLIBGcB7d5IUR2o6b9JUevd9_5q7TmP6Rjd_Zsnwtjqts6h0eOqlFn_v4p4SPndGoPV8BwGEg3LAr5KLB6_W-JR_2O1ks-DfAZWmyG5hNvnr9di3vDqNDwxZzbDK_nz-osBO2DXBKo70FRBh4RJT-JpUdb8IKuTnVi7qDtth36rKz7rW2qxVqly9rO7cgsXjc9Z4zuHJEJ7oCGgMbLgIyCKfIBjC7VOgGHbiyF0pMHGomGWW3K7k074KhRSNUDxJmRZQzKKw9ffukvQaXSFXB_bXajVnqSiYcPuDU-zstpO3wbUA8Yne_8x7dEwBlgb-yMBYzNV47lNKhyBUEgNIlLz4VgLqmscgPxYM-WmMGiGYMGNwAv5TdD4NYe9SLHZ0ThSU4lnkj8_P8e3IxTB92L30QEk7bLSE_mkoIpjzvBDYTxE61k5xPM_WDnsD5YQPSAOB79jqwGng3wSCXLAqpaMIQLXHkg-5xxC-DbmqjxX_K2qTslZn89maIW3Ub1wD2KLdxmFSYYMvY6vsOBKNWWOjkl9szBvLNQ3Ythm25tOoCV5Fto5CqQvvfctthn9N9gPfwhlUdVvUm4rayiICJydstXEQs5949FUxU_1SFHrEsWcdFnHYqitQ9-mMnd4y9Wc_5bnCYSDeN4kFS7eH-wkW0-g37BoPqNZ85HbdqPzZltlvCFAnNUuwSbE76VU7ZUmy96pE5tIc9yqX_noGzwEZIw3emVQquoZ4Ihuz37nG3wjzHQtC7wBmY_m3F77OplSbmaruMTwFr-CX0Q4QQHEnPrGd1SJUdZB_Yqdx5cSAESJI-FqvAOqdIfGgJdsTepbArM9EnnTm12a1F3KzshGAftXlXx1qQt0wRqYXZFGfx02uHwTgq8dnBhBjwXe3_cg75ZKQGRqARcfFqhz3jPQ4CcFLhyhExHn7xfhZbPWdGY5KpG7qcqcNRXTcIqf2CCJlADxshwSOaL6CAQqMkVrW48zECR4gWjnzRRxd3l4XRB5bMS5lmbXYU4gTZXCD-KowkS94BCdoSMVQtTMogD-JN7x4paJ9ZFQgicYus3Lyd3BK0LuGnXJQ29fIWv0s85ZrOQe-AnjcQNefmaflVfGt1fl-EA2QT-I9dcQIlt4kfQuGk48VPrtxuFk3r8eG1JdKXZCZ1k8KvNz30QjCQ-TLkVdnMW7Ar9VzPUu4eQlxDjbyFRKPWlBA9RzOkuBegOgtwj_kxYFwwgjpEFglsDNV2g7xISnE4AIgX_U-eS88xe28NFXJijPnulGwL39PmIHd4oTM7gxa2cBvkH3gTT3abhjSNpfy0sd9Z-AnjcQ9co490mC-W_0k1jW7wOOWElIwJroYX5NC0d-S-Eo4aO5OQCHyB3zmZ6U-gmW2O13Dr1V0SdTf_dqVkXvuimSMGQ-o0FRlkjYp3K6dbjvPN_EIwRrc3O-qPKJ8NFXJi_As9QN60HIXwk4m2MXSA2jUtNaU4AIt-DMLazrx20xd9kTMYVK45xRQekd7jc00_43VVXnAneTsmaA0siwuNXtEX38-gkxypqfWYJyey9qJql5bdYFppnSo3sM_SLMY7ARch4DBJhfIwRrc3KSrmuPnvIuFYQJLWA0_j1PjfnFMzpEjnSooq17yDg-0Bmr29iXvw0X_iC99_gEx9uf2mJt60OlsjLL4GHSgpi63mS-rtsXPrTt_pGT1kDSJpwUaZcivXZF6j4cK7ymB0fSg2RF2tmcyRFtc-j_kxYFcyTfz_At0XdFu8qjIxzA8oLyYFM9KZ1mQlGvzA8oLyjwClOUpXDZTIQar_U30UqZBdCAQqMk9n5JZlKR7T_swxd_ITrXRjb4b0tmEhBKRZqqPNo3qoW2C1v8aeTUo6C9wDDeI8fOPpsurqEknCY07jRVaFJHs8Pcl2O0M8q596LD8MNjxe1Zy5tORStwP8aurkxcILwuECyhJTJa3RWBXd8fJTJa3RVR71bJdFvQdiqnUxJqU7XdqoxwtAqepfML4Oy5tORSKZpc95VR71bJIUt2gyA__0aXhFNxldsO2KcXLXiPKm2WDTQd6-ZkXxKTaAI5JrubFNgwC9RXvLrq-rNmzLP8zmMCgPO0M8q5mV1Pvo_XBaFKx7TfD0p7nR6hjCggO7CavOT9ZUWvxzlf2cJv85XFUBabUcbt0TdliB948XiteF8-x-zPJKj6r8OWT_DoelIRS9-OXEwGEg3Ls13E9ZWtwitP4meOZIFuJQjK8k_XUObmRyO0S0B3_Qjm-u57intNyL9u6B1j112D72OlDiEsuQVFp-6k9MmJPq3BOMDGGUY-WgfTCfXzxQm2706jCP3rq_-R2mR1tsngyl1I0P2tfS_4_gFmKgpPurd-tkYT-9_h255dm_OGKw8Cg27vOPkZYhLyjCUFs28ti4952nfSgkeNkdqVXSSpJzK6399A93cug9CjypbS7ha7oyWeB__SYln_djTvZKJ-9CRgt-j_Evcxh_b4IEREiKiDN6lP70cc98t__hEUiMDJ4chTI1uslNYC_4_gFmUvr2hW-FSxGWFu24zEEx5eJaOM1IPFpmgx1ZVR71bJ81P1V5qlQHghsDDmmx_4_gFmeQpef88SRSruZh79Ibf4P9LSs8Pcl2lL_CTxAbgfTBVR71bJDs8ecG81P1V5UuBYs3SYMqGvH1yAwznkg6m6R7EM5AQG6qxDFiT8O5Rqvv8S_4_gFm5piykZ8SRSruZh79Ib6RHTVZ4B4qmaC4hXZ-emA9XIJMCHJ1U1-jDXirmu6SxULR-1_eBobBHs3AWfj58us8wjVgae",
-    "days": "663,711,1278,1280,1282",
-    "at": [
-     "1198-1201",
-     "1202-1206",
-     "1207-1211"
-    ],
-    "other": {
-     "ab-3": "937-972,1246-1249",
-     "ohne-kind": "1212-1216",
-     "vorbei": "529-732,744-769,843-854,865-870,983-985,1067-1105,1186-1188",
-     "kein-kinderangebot": "75,358-360,371,461-463,471,475-477,508-509,519-525,770-809,811-817,855-864,998-1060,1119-1185,1189-1195,1217-1239,1242-1243,1251-1262,1277-1283,1289-1291"
-    },
-    "doubts": 1
-   },
-   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
-   "auto": {
-    "checks": []
-   }
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
   },
   "kandidaten": {
    "events": [],
    "inputHash": "7ce5c085af69554cd6408189c31951a742a952301f256d9d6be705780d1440d3",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2027-01-01T04:28:24+01:00",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
    "changedAt": "2026-12-11T18:00:37+01:00",
    "emptySince": "2026-12-11T18:00:37+01:00",
    "sources": [],

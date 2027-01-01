@@ -1,0 +1,209 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://musikschule.zirndorf.de/unsere-angebote/unterrichtsangebote": {
+   "events": [
+    {
+     "providerId": "musikschule-zirndorf",
+     "venueId": "musikschule-zirndorf",
+     "title": "Musikkäfer (Eltern-Kind-Gruppe, bis 18 Monate)",
+     "summary": "Eltern-Kind-Gruppe der Musikschule für Kinder bis 18 Monate. Angebot des Schuljahrs 2026/2027.",
+     "category": "musik",
+     "topics": [
+      "musik",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://musikschule.zirndorf.de/unsere-angebote/unterrichtsangebote",
+     "sourceUrl": "https://musikschule.zirndorf.de/unsere-angebote/unterrichtsangebote",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 18
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung telefonisch oder per E-Mail"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "10:00",
+      "end": "10:45",
+      "from": "2027-01-01",
+      "until": "2027-08-01"
+     }
+    },
+    {
+     "providerId": "musikschule-zirndorf",
+     "venueId": "musikschule-zirndorf",
+     "title": "Musikmäuse (Eltern-Kind-Gruppe, ab 18 Monate)",
+     "summary": "Eltern-Kind-Gruppe der Musikschule für Kinder ab 18 Monaten. Angebot des Schuljahrs 2026/2027.",
+     "category": "musik",
+     "topics": [
+      "musik",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://musikschule.zirndorf.de/unsere-angebote/unterrichtsangebote",
+     "sourceUrl": "https://musikschule.zirndorf.de/unsere-angebote/unterrichtsangebote",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung telefonisch oder per E-Mail"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "16:15",
+      "end": "17:00",
+      "from": "2027-01-01",
+      "until": "2027-08-01"
+     }
+    },
+    {
+     "providerId": "musikschule-zirndorf",
+     "venueId": "musikschule-zirndorf",
+     "title": "Musikzwerge Donnerstag (Eltern-Kind-Gruppe, ab 3. Lebensjahr)",
+     "summary": "Eltern-Kind-Gruppe der Musikschule für Kinder ab dem 3. Lebensjahr. Angebot des Schuljahrs 2026/2027; alternativ gibt es eine Gruppe am Freitag.",
+     "category": "musik",
+     "topics": [
+      "musik",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://musikschule.zirndorf.de/unsere-angebote/unterrichtsangebote",
+     "sourceUrl": "https://musikschule.zirndorf.de/unsere-angebote/unterrichtsangebote",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung telefonisch oder per E-Mail"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "16:15",
+      "end": "17:00",
+      "from": "2027-01-01",
+      "until": "2027-08-01"
+     }
+    },
+    {
+     "providerId": "musikschule-zirndorf",
+     "venueId": "musikschule-zirndorf",
+     "title": "Musikzwerge Freitag (Eltern-Kind-Gruppe, ab 3. Lebensjahr)",
+     "summary": "Eltern-Kind-Gruppe der Musikschule für Kinder ab dem 3. Lebensjahr. Angebot des Schuljahrs 2026/2027; alternativ gibt es eine Gruppe am Donnerstag.",
+     "category": "musik",
+     "topics": [
+      "musik",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://musikschule.zirndorf.de/unsere-angebote/unterrichtsangebote",
+     "sourceUrl": "https://musikschule.zirndorf.de/unsere-angebote/unterrichtsangebote",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung telefonisch oder per E-Mail"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "16:15",
+      "end": "17:00",
+      "from": "2027-01-01",
+      "until": "2027-08-01"
+     }
+    }
+   ],
+   "inputHash": "676b956ff4a3d74b2dfbaee302d1012cc263a013e95455632fe2b1e87ecb6320",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "changedAt": "2027-01-01T10:01:45+01:00",
+   "read": {
+    "whole": "2027-01-01T10:01:45+01:00",
+    "until": "2028-01-01",
+    "excerpt": "efdff77ce533d2f0",
+    "lines": "X6HxACwB7KFTc26KgtErgre1aNnqPC0DUCxDfb4F040DUCxDG91D_s0DUCxD9uHowO0DUCxDEeqrBc0DUCxDuAj26XSHAOFvBToJnwZR4AbPu0yQ5x8kc_eRd_52uPtWQQP4SHAOFvSHAOFv9RRzgFobHMNjuk2mGsqN3u6fE0eJ8LSHAOFvSHAOFv4q-z2IpaAlfZHtFpO5Az8NC0D9VgUCcTPGUspPKSLiPMRlWSuKYFGS9iT88NaSjeibUORGpPSHAOFv4E0kxS9RRzgFuk2mGs2yTPCC4E0kxS9RRzgFuk2mGsuk2mGs4Lky52bLNNNPOQK8SwecpHbEBJtb7EIgVy4YLwILLlOFbvdunsz4sSNA8NaxLBhs8BOsLlzpFPmOYozkDN_2dE9X9jYiYIH1IxaBClgcSGEtkUKsamu4FbsG78kMYD1ESyaZoVXZfWbU89yoBkEcR37EOCYxMFF0Ij9eNE8VHbxCsceA30QXMyHaP8PrQxuDvN-dp72RpxSnFhygZlfc-xhuoxjeDiOsNmCHnaF4SNEFjCnd3rj2ltfPz5DyAEnTvTu9HRAWQrZ84p",
+    "at": [
+     "28-29,53,74,95-97",
+     "28-29,53,75,95-97",
+     "28-29,53,76,95-97",
+     "28-29,53,76,95-97"
+    ],
+    "other": {
+     "ab-3": "77-78",
+     "kein-kinderangebot": "33"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ },
+ "asked": {
+  "s3ruwnqg": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "ZJJCLCODr9Fp"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "ZJJCLCODr9Fp"
+   }
+  },
+  "sjp643t0": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "ZJJCLCODr9Fp"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "ZJJCLCODr9Fp"
+   }
+  },
+  "ycpq6n2c": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "ZJJCLCODr9Fp"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "ZJJCLCODr9Fp"
+   }
+  },
+  "e54k4b49": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "ZJJCLCODr9Fp"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "ZJJCLCODr9Fp"
+   }
+  }
+ }
+}
