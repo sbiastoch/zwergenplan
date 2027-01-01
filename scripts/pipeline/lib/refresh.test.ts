@@ -446,23 +446,47 @@ describe("applyOutcome: Lesung wird Zustand", () => {
     expect(nextOf(run(ctx({ fetched: empty }))).pending).toBeDefined();
   });
 
+  const candidate = (source: Candidate["source"], sourceId: string): Candidate => ({
+    source,
+    sourceId,
+    title: "Treff",
+    description: "",
+    detailUrl: `https://${source}.example.org/${sourceId}`,
+    cancelled: false,
+    soldOut: false,
+    waitlist: false,
+    weekly: false,
+    occurrences: [{ start: "2026-10-20T10:00" }],
+  });
+
   it("sources: Sammelkalender mit Kandidaten, sortiert und ohne Dubletten", () => {
-    const candidate = (source: Candidate["source"], sourceId: string): Candidate => ({
-      source,
-      sourceId,
-      title: "Treff",
-      description: "",
-      detailUrl: `https://${source}.example.org/${sourceId}`,
-      cancelled: false,
-      soldOut: false,
-      waitlist: false,
-      weekly: false,
-      occurrences: [{ start: "2026-10-20T10:00" }],
-    });
     const candidates = [candidate("stadt-vk", "1"), candidate("evtermine", "1"), candidate("stadt-vk", "2")];
     const text = ["## Kandidaten (3)", ...candidates.map(candidateSeries)].join("\n");
     const f = fetched([], { id: KANDIDATEN, pages: [], candidates, text });
     expect(nextOf(run(ctx({ prev: undefined, fetched: f }), ok(f, []))).sources).toEqual(["evtermine", "stadt-vk"]);
+  });
+
+  it("sources folgt den Kandidaten auch ohne neue Lesung; ein Ausfall ändert nichts (Plan 0108)", () => {
+    const unit = (candidates: Candidate[], text: string) =>
+      fetched([], { id: KANDIDATEN, pages: [], candidates, text });
+    const empty = unit([], "");
+    const none = nextOf(run(ctx({ prev: undefined, fetched: { ...empty, status: "leer" } })));
+    const stale = { ...none, sources: ["stadt-vk" as const] };
+    const r = run(ctx({ prev: stale, fetched: { ...empty, status: "leer" } }));
+    expect(r).toMatchObject({ called: false, result: "unveraendert" });
+    expect(nextOf(r).sources).toEqual([]);
+
+    const one = candidate("evtermine", "1");
+    const f = unit([one], ["## Kandidaten (1)", candidateSeries(one)].join("\n"));
+    const read = nextOf(run(ctx({ prev: undefined, fetched: f }), ok(f, [rawEvent("Treff")], { at: ["1-2"] })));
+    const both = { ...read, sources: ["evtermine" as const, "stadt-vk" as const] };
+    const same = run(ctx({ prev: both, fetched: f }));
+    expect(same).toMatchObject({ called: false, result: "unveraendert" });
+    expect(nextOf(same).sources).toEqual(["evtermine"]);
+    const unchanged = nextOf(run(ctx({ prev: read, fetched: f }))).events;
+    expect(nextOf(same).events).toEqual(unchanged);
+    const down = nextOf(run(ctx({ prev: both, fetched: { ...f, adapterIssues: { "stadt-vk": "HTTP 500" } } })));
+    expect(down).toMatchObject({ status: "fehler", sources: both.sources });
   });
 });
 

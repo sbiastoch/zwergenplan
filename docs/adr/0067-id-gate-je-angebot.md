@@ -40,3 +40,11 @@ War sich der Richter bei einem alten Angebot nicht sicher, blieb die ganze Seite
 - Ein Angebot kann rund neun Wochen doppelt in der App stehen, bei einem begonnenen Kurs bis zu dessen Ende. Länger dauert es, wenn der Richter ausfällt oder keine gültige Antwort gibt, denn das zählt nicht zur Frist.
 - Bei einem späten `gleich` verliert ein Angebot seine ID, das höchstens so alt ist wie der Streit.
 - `data/id-hinnehmen.yaml` wird noch gelesen und nach vier Wochen ohne neuen Eintrag entfernt.
+
+## Nachtrag (2027-01-01, Plan 0108): Ein gestrichener Sammelkalender braucht kein Urteil
+
+Ergänzt Punkt 1. Nehmen wir einen Sammelkalender aus dem Katalog, ist die Einheit `kandidaten` der betroffenen Anbieter leer. Der Richter sähe keinen Text und müsste `unklar` sagen, und die Angebote blieben bis zu neun Wochen samt Link auf die gestrichene Quelle stehen.
+
+- Kam die Einheit im Vorstand **nur** aus Kalendern, die nicht mehr im Katalog stehen, und steht heute nichts darin, gehen ihre Angebote ohne Urteil (`retiredSources` in `scripts/pipeline/lib/id-gate.ts`). Sie ruhen dann 56 Tage (ADR 0044).
+- Der Bericht führt sie als `hingenommen`, mit dem Namen des Kalenders. Auch der Commit-Text nennt jede ID.
+- Läuft einer der Kalender noch, steht heute ein Angebot da, das die ID erben könnte, oder ist der Kalender nur gestört oder leer, gilt alles wie bisher. Davor greift weiter der Einbruchschutz (ADR 0033).

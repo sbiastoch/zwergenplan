@@ -604,7 +604,9 @@ function settled(ctx: RefreshContext, prev: UnitState, page: Page): RefreshPlan 
   if (events) {
     // Alte Events bestätigt: Fehlerserie, zurückgehaltene und gehaltene Ergebnisse sind hinfällig
     const { reason: _r, failingSince: _f, pending: _p, klasse: _k, klasseSince: _s, held: _h, ...rest } = prev;
-    const next = withKept(ctx, { ...rest, events, status: statusOf(events), checkedAt: ctx.now });
+    // `sources` wie heute: Ein Kalender, der nichts mehr liefert, hinge sonst für immer an der Einheit (Plan 0108, B2)
+    const confirmed = { ...rest, events, status: statusOf(events), checkedAt: ctx.now, ...withSources(ctx) };
+    const next = withKept(ctx, confirmed);
     // Die Seite kam zurück, die Angebote nicht: ein Einbruch, wie wenn sie gleich gefehlt hätten
     const [old, now] = [prev, next].map((u) => eventUnits(shownEvents(u), ctx.today));
     if (

@@ -641,7 +641,6 @@
   verified: 2026-12-30
   notes:
     - Hausanschrift Sulzbacher Str. 42, Kurse aber in Nunnenbeckstr. 43 (~500 m östlich Laufertorgraben). Termine nur als Fließtext auf Einzelseiten, keine Event-Struktur. PEKiP 140 €/10 Einheiten. 'Väter im Zentrum' und 'Fit fürs Baby' sind ohne Kind (nicht aufnehmen).
-    - Termine stehen auch im frankenkids-Kalender (z.B. PEKiP). Evtl. Überschneidung mit Familienbildungs-Recherche.
     - "Anmeldestart: laufend (per Telefon oder E-Mail)"
     - "Anmeldeschluss: 14 Tage vor Kursbeginn"
     - "[kvnuernberg-stadt.brk.de/…/kurse-fuer-eltern-und-kinder.html] Übersicht mit Links zu Einzelseiten je Kursart (enthält auch Schwangeren-/Großelternkurse – filtern)"
@@ -1174,8 +1173,8 @@
   verified: 2026-10-04
   notes:
     - Ca. 1,1 km vom Spittlertorgraben. Kosten nicht angegeben (cost=kostenlos ist Annahme, unbestätigt).
-    - Kosten/Anmeldung auf der Seite nicht angegeben (offen formuliert 'Wir freuen uns auf Euer Kommen'); Einzeltermine stehen im frankenkids-Kalender. Die dortigen 'Musikzwerge' sind 4-7 J (nicht 0-3).
-    - Eigener Veranstaltungskalender lieferte 0 Treffer – Termine über evangelische-termine/frankenkids
+    - Kosten/Anmeldung auf der Seite nicht angegeben (offen formuliert 'Wir freuen uns auf Euer Kommen'). Die 'Musikzwerge' sind 4-7 J (nicht 0-3).
+    - Eigener Veranstaltungskalender lieferte 0 Treffer – Termine über evangelische-termine
     - "[cvjm-nuernberg-gostenhof.de/…/mini-club] Di 10-11:30 (nicht in den Ferien), 18 Monate bis 3 Jahre mit Mama/Papa"
   venues:
     - id: cvjm-gostenhof-miniclub
@@ -3853,32 +3852,6 @@
     - "[evangelische-termine.de/ical?region=…&highlight=all&q=krabbel] gleicher Filter als iCal; per vid: https://www.evangelische-termine.de/ical?vid=<vid>"
     - "[feb-nuernberg.de/…/eltern-kind-gruppen] Übersicht aller Eltern-Kind-Gruppen ev. Gemeinden (Forum Erwachsenenbildung, speist sich aus ET), 2 Seiten (Pagination-Link 'nächste'), Wochentag/Uhrzeit/Ort/Kontakt"
   adapter: evtermine
-- id: frankenkids-eventkalender
-  role: aggregator
-  region: nuernberg
-  name: frankenkids – Familienmagazin Metropolregion Nürnberg, Eventkalender (WP The Events Calendar)
-  url: https://www.frankenkids.de/eventkalender-franken/
-  programme:
-    - url: https://www.frankenkids.de/wp-json/tribe/events/v1/events?start_date=2026-10-05&end_date=2026-10-18&per_page=50&tags=nuernberg
-      kind: json-api
-      use: termine
-    - url: https://www.frankenkids.de/veranstaltungeneintragen/?ical=1
-      kind: ical
-      use: termine
-    - url: https://www.frankenkids.de/eventkalender-franken/
-      kind: html
-      use: info
-  availability:
-    shown: nein
-    how: Keine Platzinfos; Link 'website' führt zum Anbieter
-    system: WordPress The Events Calendar (tribe)
-  verified: 2026-10-04
-  notes:
-    - "Aggregator, beste Zusatzquelle für 0-3: Test 05.-18.10.2026 enthielt Koberger Minis/Midis/Maxis, CVJM-Gostenhof Mini-Club, BRK-PEKiP, FBS Abenteuerturnen, Barre für Mamas & Babys, Bilderbuchkino. Kategorie 'baby' ist dünn gepflegt – besser tags=nuernberg + Stichwortfilter (baby, eltern, krabbel, monat, 0-3, mini, pekip, musik)."
-    - "[frankenkids.de/wp-json/tribe/events/v1/events?start_date=2026-10-05&end_date=2026-10-18&per_page=50&tags=nuernberg] REST-API. Parameter: start_date/end_date (YYYY-MM-DD), per_page (max 50) + page, search=<Wort>, categories=<slug> (baby, eltern, kinder, konzerte, theater, museen ...), tags=<slug> (nuernberg, eltern-kind-kurs, baby, musik, fbs, gostenhof ...). Felder: title, start_date, end_date, url, website, cost, venue{venue,address,city}, organizer, tags. Ohne tags-Filter ganze Region -> clientseitig venue.city=='Nürnberg' filtern."
-    - "[frankenkids.de/veranstaltungeneintragen?ical=1] iCal-Feed (nur ~30 nächste Termine, kein Datumsfilter)"
-    - "[frankenkids.de/eventkalender-franken] Browser-Ansicht"
-  adapter: frankenkids
 - id: kuf-kinderkultur-aggregator
   role: verzeichnis
   region: nuernberg
@@ -4092,8 +4065,8 @@
   verified: 2026-10-18
   notes:
     - "2026-12-29: Beide Babykurse stehen im Stundenplan nur bis Anfang Dezember, für Januar 2027 unter keiner Kursnummer."
-    - Aus frankenkids aufgenommen. Barre und Reformer Pilates für Mamas mit Babys (6 Wochen–12 Monate), 14-täglich laut frankenkids, Anmeldung über die IMILUV-App. Ärztliche Freigabe nach der Geburt erforderlich.
-    - "2026-10-18: coveredBy frankenkids-eventkalender entfernt. Seit 11.10. scheiterte jeder Nachtlauf am Build-Probelauf (der entfernt coveredBy und verlangt dann eine Terminseite). Der Stundenplan imiluv.de/schedule ist ein bsport-Widget (Firma 2795); die öffentliche bsport-API liefert je Kurs (activity) alle Termine, wöchentlich statt 14-täglich wie bei frankenkids. Ändert das Studio die activity-ID, die API ohne activity abrufen und nach activity_name suchen."
+    - Barre und Reformer Pilates für Mamas mit Babys (6 Wochen–12 Monate), Anmeldung über die IMILUV-App. Ärztliche Freigabe nach der Geburt erforderlich.
+    - "2026-10-18: Der Stundenplan imiluv.de/schedule ist ein bsport-Widget (Firma 2795); die öffentliche bsport-API liefert je Kurs (activity) alle Termine, wöchentlich. Ändert das Studio die activity-ID, die API ohne activity abrufen und nach activity_name suchen."
   venues:
     - id: imiluv-studio
       name: IMILUV Studio by Julia Beese

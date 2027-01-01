@@ -1,6 +1,6 @@
 # Plan 0108 – Frankenkids ganz entfernen
 
-Status: Review eingearbeitet
+Status: in Umsetzung
 Datum: 2027-01-01
 
 ## Anlass
@@ -13,7 +13,7 @@ Der Nutzer hat am 2027-01-01 gefragt, ob das Auslesen des Kalenders von frankenk
 - Die `robots.txt` sperrt weder Kalender noch API, eine `llms.txt` gibt es nicht. Die AGB regeln nur Anzeigen und Beilagen, das Impressum sagt nichts zum Auslesen.
 - Schweigen ist keine Erlaubnis. Der Kalender kann als Datenbank geschützt sein (§§ 87a, 87b UrhG), und auch das wiederholte, systematische Entnehmen kleiner Teile kann verboten sein. Wir laden jede Nacht alle Nürnberger Termine des Zeitraums. Die Schranke für Text und Data Mining (§§ 44b, 87c) deckt Kopien für die Analyse, nicht das Veröffentlichen.
 
-**Nutzen** (Bestand `vgn` vom 2027-01-01, 538 Angebote): 16 gelesene Angebote, davon 7 Dubletten und **9 sichtbare**. Kein Anbieter hat `coveredBy: frankenkids-eventkalender`.
+**Nutzen** (Bestand `vgn` vom 2027-01-01, 538 Angebote, nach dem Nachtlauf desselben Tages 563): 16 gelesene Angebote, davon 7 Dubletten und **9 sichtbare**. Kein Anbieter hat `coveredBy: frankenkids-eventkalender`.
 
 | Anbieter | Angebote, die wegfallen | Ersatz |
 |---|---|---|
@@ -61,10 +61,11 @@ Gerechnet mit dem echten Stand, `planRefresh`, `runIdGate` und `buildFromState`,
    - Eine leere Einheit `kandidaten` ohne Angebote verliert ihre alte Quelle.
    - Eine Einheit mit zwei Quellen behält nur die, die heute noch Kandidaten liefert, und ihre Angebote bleiben wörtlich.
    - Fällt ein Adapter aus, bleiben `sources` und Angebote wie bisher.
-4. **ID-Gate**: Stammt eine Einheit nur aus Sammelkalendern, die nicht mehr im Katalog stehen, dürfen ihre Angebote ohne Urteil gehen. Maßgeblich sind die `sources` des Vorstands: Die Liste ist nicht leer, und keinen ihrer Werte nennt ein Eintrag mit `role: aggregator` als `adapter`. Die Regel wird eine reine Funktion in `scripts/pipeline/lib/id-gate.ts` und läuft in `judgeLosses` (`scripts/pipeline/io/id-gate.ts`) neben `expiredOf`. Tests zuerst, alle mit alter `partsHash`:
+4. **ID-Gate**: Stammt eine Einheit nur aus Sammelkalendern, die nicht mehr im Katalog stehen, dürfen ihre Angebote ohne Urteil gehen. Maßgeblich sind die `sources` des Vorstands: Die Liste ist nicht leer, und keinen ihrer Werte nennt ein Eintrag mit `role: aggregator` als `adapter`. Außerdem steht heute in der Einheit kein Angebot, das eine ID erben könnte. Im Bericht gelten sie als `hingenommen`, damit der Commit-Text jede ID nennt. Die Regel wird eine reine Funktion in `scripts/pipeline/lib/id-gate.ts` und läuft in `judgeLosses` (`scripts/pipeline/io/id-gate.ts`) neben `expiredOf`. Tests zuerst, alle mit alter `partsHash`:
    - Quelle gestrichen: Die Angebote gehen, der Richter wird nicht gefragt.
    - Quelle steht im Katalog, ist aber heute leer: Der Richter wird gefragt wie bisher.
    - Zwei Quellen, eine davon gestrichen: Der Richter wird gefragt wie bisher.
+   - Quelle gestrichen, aber heute steht etwas anderes da: Der Richter wird gefragt.
    - Eine gewöhnliche Seite ohne `sources`: unverändert.
 5. **ADR 0049**: Nachtrag zu Punkt 1. `frankenkids.ts` entfällt auf Entscheidung des Nutzers, mit dem rechtlichen Befund in zwei Sätzen. Als Ausnahme bleibt nur `stadt-vk.ts`. Frankenkids kommt nur mit Erlaubnis des Verlags zurück. **ADR 0067** bekommt einen Nachtrag mit der Regel aus Punkt 4.
 

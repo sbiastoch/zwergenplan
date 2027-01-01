@@ -73,7 +73,7 @@ const AdapterSummary = z.object({
 /** `runs/<datum>/nightly.json`, geschrieben von `runNightly` (io/nightly.ts), gelesen von `pipeline status`. */
 /**
  * Ergebnis des ID-Gates je gerichteter Einheit (ADR 0041; Plan 0049, Nachtrag 2, B5): `uebernommen` nach Urteil ohne
- * `unklar`, `hingenommen` über `data/id-hinnehmen.yaml`, `gehalten` bei `unklar` oder einer Grenze (Bremse, Zeit,
+ * `unklar`, `hingenommen` über `data/id-hinnehmen.yaml` oder weil der Sammelkalender gestrichen ist (Plan 0108), `gehalten` bei `unklar` oder einer Grenze (Bremse, Zeit,
  * Fehler des Richters).
  */
 export const IdGateEntry = z.object({

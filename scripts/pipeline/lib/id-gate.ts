@@ -10,10 +10,11 @@
  * (`crossUnit`, ADR 0067).
  */
 import type { MergedAnbieter } from "../../../src/domain/found-venues.ts";
-import type { Offer, OffersFile } from "../../../src/domain/schema.ts";
+import type { Offer, OffersFile, Provider } from "../../../src/domain/schema.ts";
 import { berlinIsoDate, fromBerlinLocal } from "../../../src/domain/time.ts";
 import type { Disputed } from "./disputed.ts";
 import type { Decision, FreshEvent, JudgeInput, LostOffer } from "./judge.ts";
+import { shownEvents } from "./kept.ts";
 import { expansionWindow, type ProviderRaw, type RawEvent, type UnitState } from "./raw.ts";
 import { isGated, isReread, mergeUnitStates } from "./refresh.ts";
 import { type ExpandWindow, expandSchedule } from "./schedule.ts";
@@ -119,6 +120,21 @@ function eventStarts(e: RawEvent, w: { from: string; to: string; freeDays: Expan
       }
     },
   );
+}
+
+/**
+ * Sammelkalender, aus denen allein eine Einheit stammte und die nicht mehr im Katalog stehen (Plan 0108, ADR 0067,
+ * Nachtrag). Dann haben wir die Quelle gestrichen: Der Richter sähe keinen Text, und es gibt nichts zu urteilen. Leer,
+ * sobald ein Kalender noch läuft oder heute ein Event dasteht, das eine ID erben könnte
+ */
+export function retiredSources(
+  prev: Pick<UnitState, "sources"> | undefined,
+  next: Pick<UnitState, "events" | "kept">,
+  catalog: readonly Provider[],
+): string[] {
+  const active = new Set<string>(catalog.flatMap((p) => (p.role === "aggregator" ? [p.adapter] : [])));
+  const sources = prev?.sources ?? [];
+  return shownEvents(next).length > 0 || sources.some((s) => active.has(s)) ? [] : [...sources];
 }
 
 /**
