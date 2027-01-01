@@ -5286,6 +5286,10 @@
       kind: html
       use: termine
       hint: Nur Stücke mit "ab 2 Jahren" (derzeit "Bin gleich fertig!"); alle mit höherer Altersangabe und Studiotermine weglassen
+    - url: https://www.dhaus.de/programm/spielplan/2027-03/
+      kind: html
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: unbekannt
     how: Link "Karten" je Vorstellung, Platzangabe im Spielplan nicht sichtbar
