@@ -6086,6 +6086,14 @@
     - url: https://olantis.com/sportwelt-schwimmen-lernen-familie/
       kind: html
       use: info
+    - url: https://olantis.com/sportwelt-schwimmen-lernen-familie/
+      kind: html
+      use: termine
+      auto: 2027-01-01
+    - url: https://olantis.com/wp-content/uploads/2026/08/OLantis_Imagebroschur_48S_A5_11-2025_WEB.pdf
+      kind: pdf
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: teilweise
   verified: 2026-12-29
