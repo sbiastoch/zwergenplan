@@ -77,7 +77,7 @@
    "inputHash": "517e3f6607dfe8983c10af19f0d7daf9e5c62925f5ec0cc53c68515563c132e6",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T03:02:19+01:00",
+   "checkedAt": "2027-01-01T06:20:12+01:00",
    "changedAt": "2027-01-01T03:02:19+01:00",
    "read": {
     "whole": "2026-12-29T04:50:57+01:00",
@@ -97,6 +97,199 @@
     "doubts": 1
    },
    "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  },
+  "seite:https://www.dhaus.de/programm/spielplan/2027-03/": {
+   "events": [
+    {
+     "providerId": "schauspielhaus-junges-schauspiel",
+     "venueId": "schauspielhaus-junges-schauspiel",
+     "title": "ZUSAMMEN.BAUEN (Junges Schauspiel, ab 2 Jahren)",
+     "summary": "Theaterstück des Jungen Schauspiels für Kinder ab 2 Jahren im Central 2 des Schauspielhauses. Karten gibt es je Vorstellung im Ticketshop.",
+     "category": "buehne",
+     "topics": [
+      "theater"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.dhaus.de/programm/spielplan/2027-03/",
+     "sourceUrl": "https://www.dhaus.de/programm/spielplan/2027-03/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Karten je Vorstellung im Ticketshop, Platzangabe nicht sichtbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-02T10:00"
+       },
+       {
+        "start": "2027-03-03T10:00"
+       },
+       {
+        "start": "2027-03-09T10:00"
+       },
+       {
+        "start": "2027-03-10T10:00"
+       },
+       {
+        "start": "2027-03-30T10:00"
+       },
+       {
+        "start": "2027-03-31T10:00"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    }
+   ],
+   "inputHash": "3d3cd4160ac2108ee1b632b6b39ede0bee08122a42212dd4d3186d416ccc34f5",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T06:20:12+01:00",
+   "changedAt": "2027-01-01T06:20:12+01:00",
+   "read": {
+    "whole": "2027-01-01T06:20:12+01:00",
+    "until": "2028-01-01",
+    "excerpt": "9d9115ffb78c4ae7",
+    "lines": "52IHsSwB7KFT02hBfENkE_57Y44kn0MPslkSzCwSreUhD6Xm5Z6Z2TcWpEHV6pHilUpqr4AsEZsrtyuUpJ3TbVf1WeAgDw0HBhNhscUvKoekzCwSreqkwGzwZPzOOooGrOldAz8NC01r0h7NFkdr7wK4GbrG0rlo9pDk0sljcmLST6pmINKihPQfNLc4_ERmIn8dIUAGDnrdzCwSreJk69BRqRvrKR0vpOOSGRlHI2fkqF36kTWILT4-FEp1dC0lfXhqxNZ2Sv5uoV13tr0ICPJxiHPznVw0CPJxiHPznVw09nqxCtjeCzxHjeCzxHWeGXBtNRNaqmYktgxY6x4z6Kk424yfqVPwmhC476WjbNW25RyXVQzoqs2DS1GbEAq3MjeDvpNRSs9hSkTcFTT8grJqa1HUMdP9ujXwhSeoke5in6ZZsX720ZRSNUDxTslZn8lADxsh9co490b0tmEheF8-x-U1-jDXwjVgaet6Voc8X5xKsIZwZxzZWeGXBtNRNaqmYktgxY6x4z6KCPJxiHPznVw0CPJxiHPznVw09nqxCtjeCzxHjeCzxHk424yfqVPwmhC476WjbNW25RyXVQzoqs2DS1GbEAq3MjeDvpNRSs9hSkTcFTT8grJqa1HUMdP9ujXwhSeoke5in6ZZsX720ZRSNUDxTslZn8lADxsh9co490b0tmEheF8-x-U1-jDXwjVgaet6Voc8X5xKsIZwZxzZWeGXBtCPJxiHPznVw0CPJxiHPznVw09nqxCtjeCzxHjeCzxHk424yfqVPwmhC476WjbNW25RyXVQzoqs2DS1GbEAq3MjeDvpNRSs9hSkTcFTT8grJqa1HUMdP9ujXwhSeoke5in6ZZsX720ZRSNUDxTslZn8lADxsh9co490b0tmEheF8-x-U1-jDXwjVgaet6Voc8X5xKsIZwZxzZWeGXBtNRNaqmYktgxY6x4z6Kk424yfqVPwmhC476WjbNW25RCPJxiHPznVw0CPJxiHPznVw09nqxCtjeCzxHjeCzxHNRNaqmYktgxY6x4z6Kk424yfqVPwmhC476WjbNW25RyXVQzoqs2DS1GbEAq3MjeDvpNRSs9hSkTcFTT8grJqa1HUMdP9ujXwhSeoke5in6ZZsX720ZRSNUDxTslZn8lADxsh9co490b0tmEheF8-x-U1-jDXwjVgaet6Voc8X5xKsIZwZxzZWeGXBtNRNaqmYktgxYk424yfqVPwmhCPJxiHPznVw0CPJxiHPznVw09nqxCtjeCzxHjeCzxHX5xKsIZwZxzZWeGXBtNRNaqmYktgxYk424yfqVPwmhC476WjbNW25RyXVQzoqs2DS1GbEAq3MjeDvpNRSs9hSkTcFTT8grJqa1HUMdP9ujXwhSeoke5in6ZZsX720ZRSNUDxTslZn8lADxsh9co490b0tmEheF8-x-U1-jDXwjVgaet6Voc8X5xKsIZwZxzZWeGXBtNRNaqmYktgxY6x4z6Kk424yfqVPwmhC476WjbNW25RyXVQzoqs2DS1hLEyV3S7ZdVn14r87YYH-VxNyztbP0-Eyi53_DwGmQwGcmtg8mX6hM4oEruVFqtyh0PTGHZTkOEGLxZcFROBxv95u9Q85gIrhvIjxYC_-PBQRuGCPdZPzOOoWrt4udkgPeHVmNfKPuwGcmtg8mX6hM4oEruV2PM6E61hhj1ekOEGLxZcFROBxv95u9Q85gIrhvIjxYC_-PBQRuGCPdZPzOOoWrt4udkgPeHVmNfKPuwGcmtg8mX6hM4oEruV2PM6E61hhj1eNvYDAD8gQ929_JEr1gQ85gIrGKjTboC_-PBQKJhP2XqkwGzwkgPeHVmNfKPuwGcmtg8mX6hM4oEruVMAlOC-Xhj7yZ3AC5RSqcvtgK9K0o2ODpoa6j_mj9bDC_-PBQG14EUHqkwGzwi3XLbnkgPeHVmNfKPuwGcmtg8mX6hM4oEruVMAlOC-Xhj7yZRqqh5eZcFROBlCMPg-Q85gIrqjyKttC_-PBQ7fAcFIoGrOldkgPeHVmNfKPuwGcmtg8mX6hM4oEruVMAlOC-Xhj7yZ4Pqx6d8gQ929-m9gZ32UGjbbhnvWYQRkok3unjxVG3qkwGzwkgPeHVmNfKPuwGcmtg8mX6hM4oEruV7tj5AW-nLvoWNS4Y2zqcvtgKy2q7f_Q85gIr8V8rZS2nT2qWH6EcgcGYLUMpNXhuB5hWzJnYVilTHsCBRQYKFR04MtC_-PBQVuo-HmqkwGzwkgPeHVmNfKPuwGcmtg8mX6hM4oEruV7tj5AW-nLvoWAb9c6w8gQ929by5ZJx2UGjbberU8TDkH7OWV92TBsYhWzJnYmUPDOgC_-PBQRLDH2IoGrOldkgPeHVmNfKPuwGcmtg8mX6hM4oEruVqVHvx5qaEJGdLeqwfMqcvtgKg4Xo1zQ85gIrgPkFrJC_-PBQuFAi4-qkwGzwkgPeHVmNfKPuwGcmtg8mX6hM4oEruVqVHvx5qaEJGdmP6M4aZcFROB53qUSP6OGIR4oGrOldkgPeHVmNfKPuwGcmtg8mX6hM4oEruV-x3xokEjGq7H7SBcg1qcvtgKc5ISpQQ85gIryKqCyBDpoa6j3hl6heC_-PBQHZ8JgYqkwGzwZPzOOojgg_055czJrRkgPeHVp9KJ3dwGcmtg8mX6hM4oEruV-x3xokEjGq7HIlT8QO8gQ929L2Nq9AQ85gIr1b69dTC_-PBQDgR1O5qkwGzwkgPeHVmNfKPuwGcmtg8mX6hM4oEruV-x3xokEjGq7Hwr4lDKqcvtgKc5ISpQQ85gIryKqCyBDpoa6j3hl6heC_-PBQHZ8JgYqkwGzwZPzOOojgg_055czJrRkgPeHVp9KJ3dwGcmtg8mX6hM4oEruV0j6GfjmxebopR6CX9MqcvtgKc5ISpQQ85gIryKqCyBDpoa6j3hl6heC_-PBQHZ8JgYqkwGzwZPzOOo5czJrRkgPeHVp9KJ3dwGcmtg8mX6hM4oEruVFqtyh0aBJ81ykOEGLxZcFROBxv95u9Q85gIrhvIjxYC_-PBQRuGCPdZPzOOoWrt4udkgPeHVmNfKPuwGcmtg8mX6hM4oEruVFqtyh0aBJ81y3AC5RS8gQ929WZogsbel1mi0Q85gIr3qAaa5hWzJnYQrJcuqC_-PBQkqjY3GqkwGzw8yk5v3kgPeHVmNfKPuwGcmtg8mX6hM4oEruV2PM6E6oUsQ46kOEGLxZcFROBxv95u9Q85gIrhvIjxYC_-PBQRuGCPdZPzOOoWrt4udkgPeHVmNfKPuwGcmtg8mX6hM4oEruV2PM6E6oUsQ46HsWpXC8gQ929rJSEVAtyKewqkUv2W5qkwGzwkgPeHVmNfKPuwGcmtg8mX6hM4oEruVMAlOC-UT9-zdG6Gg4HZcFROBLeOAe1LDDGQ1C85rIShTzXBZQ85gIr5ngxekhWzJnYRpY_y6C_-PBQhLpRMaZPzOOo9SUPNTkgPeHVqdQnliwGcmtg8mX6hM4oEruVMAlOC-UT9-zdHsWpXC8gQ929rJSEVAtyKewqkUv2W5qkwGzwkgPeHVmNfKPuwGcmtg8mX6hM4oEruV7tj5AW8LML75z10RJP-wrFoFQMJtLLobFerDQ85gIrmEizvxC_-PBQTi-wYsZPzOOolbodrpmkj0iUkgPeHVqdQnliwGcmtg8mX6hM4oEruV7tj5AW8LML75HsWpXC8gQ929WZogsbel1mi0Q85gIr3qAaa5hWzJnYQrJcuqC_-PBQkqjY3GqkwGzw7cmgEIkgPeHVqdQnliwGcmtg8mX6hM4oEruVqVHvx5aeZHwnl4LSDbZcFROBLeOAe1LDDGQ1C85rIShTzXBZQ85gIr5ngxekhWzJnYRpY_y6C_-PBQhLpRMaZPzOOo9SUPNTkgPeHVmNfKPuwGcmtg8mX6hM4oEruVqVHvx5aeZHwnmP6M4aqcvtgKHYxAz9Q85gIrkZDo2ahWzJnYYUHGcIMfto029Mdy2if-iNX7kZDo2aqkwGzwlbodrpkgPeHVmNfKPuwGcmtg8mX6hM4oEruV-x3xokbiwEpNXStha4-wrFoFQMJtLLobFerDQ85gIrmEizvxC_-PBQTi-wYsZPzOOomkj0iUkgPeHVmNfKPuwGcmtg8mX6hM4oEruV0j6GfjZ7lrxrkOEGLx-wrFoFQMJtLLobFerDQ85gIrmEizvxC_-PBQTi-wYsZPzOOomkj0iUkgPeHVmNfKPuwGcmtg8mX6hM4oEruV0j6GfjZ7lrxrmP6M4aqcvtgKN4Ccb1cbw8iwQ85gIr5QIlwoC_-PBQabaA16qkwGzwbbLB4xkgPeHVmNfKPuwGcmtg8mX6hM4oEruVFqtyh0pmQId-bIXyt_qcvtgKN4Ccb1cbw8iwQ85gIr5QIlwoC_-PBQabaA16qkwGzwbbLB4xkgPeHVmNfKPuwGcmtg8mX6hM4oEruVFqtyh0pmQId-kOEGLx-wrFoFQMJtLLobFerDQ85gIrmEizvxC_-PBQTi-wYsZPzOOomkj0iUkgPeHVmNfKPuwGcmtg8mX6hM4oEruVMAlOC-5BC_Cbp1WI1V-wrFoFCxPpX7Q85gIrqhsrwMiAYIVeETr5eUuIMsfDQ85gIr2Hg_hDC_-PBQ0hsa2DZPzOOoHo4KZSkgPeHVmNfKPuwGcmtg8mX6hM4oEruV7tj5AWl-xxlmbcY3Yy-wrFoFCxPpX7Q85gIrqhsrwMiAYIVeETr5eUuIMsfDQ85gIr2Hg_hDC_-PBQ0hsa2DZPzOOoDw3qktHo4KZSJeQBaikgPeHVmNfKPuwGcmtg8mX6hM4oEruV7tj5AWl-xxlmmP6M4aZcFROBsHI1nASGCKlooGrOldkgPeHVmNfKPuwGcmtg8mX6hM4oEruVqVHvx5-zJXTHqGyb55-wrFoFCxPpX7Q85gIrqhsrwMiAYIVeETr5eUuIMsfDQ85gIr2Hg_hDC_-PBQ0hsa2DZPzOOoHo4KZSkgPeHVmNfKPuwGcmtg8mX6hM4oEruVqVHvx5-zJXTHmP6M4aZcFROBsHI1nASGCKlooGrOldkgPeHVmNfKPuwGcmtg8mX6hM4oEruV-x3xokAGqvrBz10RJPZcFROBsHI1nASGCKlooGrOldkgPeHVmNfKPuwGcmtg8mX6hM4oEruV2PM6E6VzikZLkOEGLx-wrFoFQMJtLLobFerDQ85gIrmEizvxC_-PBQTi-wYsZPzOOomkj0iUkgPeHVmNfKPuwGcmtg8mX6hM4oEruVMAlOC-R2oeOGkOEGLx-wrFoFQMJtLLobFerDQ85gIrmEizvxC_-PBQTi-wYsZPzOOomkj0iUkgPeHVmNfKPuwGcmtg8mX6hM4oEruV-x3xokTLFCEpXStha4-wrFoFQMJtLLobFerDQ85gIrmEizvxC_-PBQTi-wYsZPzOOojgg_05mkj0iUkgPeHVmNfKPuwGcmtg8mX6hM4oEruV0j6Gfjp3ceJRXStha4ZcFROBJmR27Oxv95u9Q85gIrhvIjxYC_-PBQRuGCPdZPzOOojgg_05JmR27OnjRy5FJmR27OskFdliWrt4udkgPeHVwGcmtg8mX6hM4oEruV0j6Gfjp3ceJRwr4lDKqcvtgKc5ISpQQ85gIryKqCyBDpoa6j3hl6heC_-PBQHZ8JgYqkwGzwZPzOOojgg_055czJrRkgPeHVp9KJ3dwGcmtg8mX6hM4oEruVFqtyh0Pg7225kOEGLxZcFROBxv95u9Q85gIrhvIjxYC_-PBQRuGCPdZPzOOoWrt4udkgPeHVmNfKPuwGcmtg8mX6hM4oEruV2PM6E6et4S7KkOEGLxZcFROBxv95u9Q85gIrhvIjxYC_-PBQRuGCPdZPzOOoWrt4udkgPeHVmNfKPuwGcmtg8mX6hM4oEruV2PM6E6et4S7Kz10RJP8gQ929clstRy2UGjbb06hGpgZZ6fqHfpAPYwhWzJnYP0fyO8C_-PBQfpAPYwoGrOld8yk5v3kgPeHVmNfKPuSUx7d7",
+    "days": "267,283,299,314,330,345,360,383,402,417,429,449,464,484,503,519,538,554,567,588,601,619,638,659,679,696,713,730,747,764,785,808,820,841,853,865,882,899,917,938,958,974,990",
+    "at": [
+     "267-279,283-295,503-515,538-550,958-970,974-986"
+    ],
+    "other": {
+     "ab-3": "299-499,519-535,554-913,938-954,990-1006",
+     "abgesagt": "917-934",
+     "kein-kinderangebot": "258-261"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
+  }
+ },
+ "added": {
+  "g6prwkl4": {
+   "price": {
+    "value": {
+     "price": "Kinder/Jugendliche 7 €, Erwachsene 13 € (Junges Schauspiel im Central)"
+    },
+    "url": "https://www.dhaus.de/besuch/karten/",
+    "keys": [
+     "AgDw0HZPzOOo",
+     "SEkCf2s1NqXozvgIZLarRpVO"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T06:25:27+01:00"
+   }
+  },
+  "bvg3s7mw": {
+   "price": {
+    "value": {
+     "price": "Kinder/Jugendliche 7 €, Erwachsene 13 € (Junges Schauspiel im Central)"
+    },
+    "url": "https://www.dhaus.de/besuch/karten/",
+    "keys": [
+     "AgDw0HZPzOOo",
+     "SEkCf2s1NqXozvgIZLarRpVO"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T06:25:27+01:00"
+   }
+  },
+  "twkh4uoe": {
+   "price": {
+    "value": {
+     "price": "Kinder/Jugendliche 7 €, Erwachsene 13 € (Junges Schauspiel im Central)"
+    },
+    "url": "https://www.dhaus.de/besuch/karten/",
+    "keys": [
+     "AgDw0HZPzOOo",
+     "SEkCf2s1NqXozvgIZLarRpVO"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T06:25:27+01:00"
+   }
+  },
+  "jt5ztj0z": {
+   "price": {
+    "value": {
+     "price": "Kinder/Jugendliche 7 €, Erwachsene 13 € (Junges Schauspiel im Central)"
+    },
+    "url": "https://www.dhaus.de/besuch/karten/",
+    "keys": [
+     "AgDw0HZPzOOo",
+     "SEkCf2s1NqXozvgIZLarRpVO"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T06:25:27+01:00"
+   }
+  },
+  "cscc28z0": {
+   "price": {
+    "value": {
+     "price": "Kinder/Jugendliche 7 €, Erwachsene 13 € (Junges Schauspiel im Central)"
+    },
+    "url": "https://www.dhaus.de/besuch/karten/",
+    "keys": [
+     "AgDw0HZPzOOo",
+     "SEkCf2s1NqXozvgIZLarRpVO"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T06:25:27+01:00"
+   }
+  },
+  "ywh8l7kk": {
+   "price": {
+    "value": {
+     "price": "Kinder/Jugendliche 7 €, Erwachsene 13 € (Junges Schauspiel im Central)"
+    },
+    "url": "https://www.dhaus.de/besuch/karten/",
+    "keys": [
+     "AgDw0HZPzOOo",
+     "SEkCf2s1NqXozvgIZLarRpVO"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T06:25:27+01:00"
+   }
+  },
+  "th6kh5i0": {
+   "price": {
+    "value": {
+     "price": "Kinder/Jugendliche 7 €, Erwachsene 13 € (Junges Schauspiel im Central)"
+    },
+    "url": "https://www.dhaus.de/besuch/karten/",
+    "keys": [
+     "AgDw0HZPzOOo",
+     "SEkCf2s1NqXozvgIZLarRpVO"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T06:25:27+01:00"
+   }
+  },
+  "7xiet6qd": {
+   "price": {
+    "value": {
+     "price": "Kinder/Jugendliche 7 €, Erwachsene 13 € (Junges Schauspiel im Central)"
+    },
+    "url": "https://www.dhaus.de/besuch/karten/",
+    "keys": [
+     "AgDw0HZPzOOo",
+     "SEkCf2s1NqXozvgIZLarRpVO"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T06:25:27+01:00"
+   }
   }
  },
  "asked": {
@@ -131,6 +324,78 @@
     "on": "2027-01-01",
     "text": "OMTqsyQ_420q"
    }
+  },
+  "twkh4uoe": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "0gsER3T4Uve1"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "0gsER3T4Uve1"
+   }
+  },
+  "jt5ztj0z": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "0gsER3T4Uve1"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "0gsER3T4Uve1"
+   }
+  },
+  "cscc28z0": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "0gsER3T4Uve1"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "0gsER3T4Uve1"
+   }
+  },
+  "ywh8l7kk": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "0gsER3T4Uve1"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "0gsER3T4Uve1"
+   }
+  },
+  "th6kh5i0": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "0gsER3T4Uve1"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "0gsER3T4Uve1"
+   }
+  },
+  "7xiet6qd": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "0gsER3T4Uve1"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "0gsER3T4Uve1"
+   }
   }
+ },
+ "factPages": [
+  {
+   "url": "https://www.dhaus.de/besuch/karten/",
+   "kind": "html",
+   "since": "2027-01-01",
+   "used": "2027-01-01"
+  }
+ ],
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "gefunden"
  }
 }
