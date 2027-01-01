@@ -1414,6 +1414,10 @@
     - url: https://pfar-rer.de/
       kind: html
       use: info
+    - url: https://pfar-rer.de/wp-content/uploads/sites/19/2026/11/Pfarreibrief-Dezember26-Januar27.pdf
+      kind: pdf
+      use: termine
+      auto: 2026-12-31
   availability:
     shown: nein
     system: evangelische-termine.de
