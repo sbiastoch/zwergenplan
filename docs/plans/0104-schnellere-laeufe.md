@@ -310,9 +310,12 @@ Jede Stufe geht für sich live. Es gilt `pnpm verify` und `/arch-review`; E2E lo
 
 **Stufe 2:** Matrix und Test ändern, drei Läufe auf `main` messen. Die Stufe kann auch vor oder neben Stufe 1 gehen.
 
+- *Ergebnis (1.1.2027):* 17,5, 15,8 und 21,6 Min. (Läufe 53060907871, 53064359871 und 53067249950), im Median 17,5 statt vorher 20,4. Das Ziel von 15 ist damit verfehlt. Neben allen dreien liefen die CI des Branches und mehrere Daten-Läufe. Einzelne Shards warteten deshalb bis zu 6 Min. auf einen Runner, im schnellsten der drei Läufe höchstens 17 s. Der längste Shard brauchte 14,0, 14,6 und 15,6 Min., der kürzeste mit chromium 8,8 bis 10,5: Playwright teilt nach Testzahl, nicht nach Dauer. Mehr Shards brächten also weniger als eine gleichmäßigere Aufteilung. Eine Messung ohne Nachbarn steht aus.
+
 **Stufe 3**
 
 1. Probe auf dem Branch: `nightly.yml` trocken über alle Netze mit Gruppe am aufrufenden Job, dazu ein zweiter Lauf für ein Netz. Erwartet: vier Netze nebeneinander, der zweite Lauf wartet nur in seiner Spur, auch auf Wächter und Ampel des ersten. Sonst gilt der Rückfall aus E6.
+   - *Ergebnis (1.1.2027):* wie erwartet. Im Lauf 53065295338 liefen `vrr`, `oldenburg` und `vgn` nebeneinander. `potsdam` wartete hinter der Pflege 53065339605 und begann 2 s nach deren Ampel; der zweite Lauf für `potsdam`, 53065327651, begann 2 s nach der Ampel des ersten. Verdrängt wurde keiner, und die Spur war bis zum letzten Job belegt.
 2. Zuerst die Sicherungen E7 und E8 samt Zähler der Geocoder-Anfragen und dem Eintrag `limit` aus E9, test-first, noch in der gemeinsamen Schlange live.
 3. Dann E6 und die Plätze aus E9 mit dem neuen ADR „Daten-Läufe je Netz in eigener Spur“ (ändert Plan 0062, E1 und E2, sowie Plan 0078, E6; nächste freie Nummer).
 4. Ab dann gilt: Probeläufe nur von Branches, die diesen Stand enthalten. Ein älterer Branch nutzt noch die Gruppe `daten` und liefe neben allen Spuren her. Er schreibt zwar nichts, fragt aber dieselben Websites ein zweites Mal. Die Regel steht im Skill.
@@ -332,6 +335,7 @@ Jede Stufe geht für sich live. Es gilt `pnpm verify` und `/arch-review`; E2E lo
    - (b) Eine absichtliche Änderung an `html-extract.ts` ergibt genau die erwarteten Einheiten.
    - (c) Eine absichtliche Änderung an einem Header und eine an der Wartezeit in `io/browser.ts` kommen nicht aus dem Mitschnitt: `main` fragt selbst an, und Seiten, die darauf reagieren, sind nicht `gleich`.
    - (d) Die nächste echte Änderung am Abruf bekommt beides, Vergleich und vollen Schattenlauf. Der volle findet keinen Verlust außerhalb der gemeldeten Einheiten, den nicht auch ein zweiter Lauf ohne Änderung zeigt.
+   - *Ergebnis (1.1.2027, `oldenburg`, lokal, 25 Einheiten):* (a) Derselbe Code zweimal: alles `gleich`, der zweite Abruf brauchte 10 statt 92 s. (b) `html-extract.ts` ließ Zeilen mit „Kursleitung“ weg und hängte an Zeilen mit „Preis“ eine an: gemeldet wurden genau die zehn Einheiten, die ein eigenes Skript aus dem ersten Abruf berechnete, sieben `anders` und drei `mehr`. (c) Mit anderem `Accept-Language` kam nichts aus dem Mitschnitt, der um 145 Antworten wuchs; keine Seite reagiert auf diesen Header, also alles `gleich`. Ohne Wartezeit im Browser: sechsmal `anders`, einmal `fehlt`, alle bei Seiten aus dem Browser. Es fehlen (a) in Actions über alle Netze und (d).
 3. Erst danach gilt die Tabelle aus E11 in ADR 0041 und im Skill. Geht (d) nicht auf, bleibt der volle Schattenlauf Pflicht, parallel je Netz, und der Vergleich ist ein Zusatz.
 
 **Stufe 6:** `fetchInputs` in zwei Lieferungen, danach ein Trockenlauf aller Netze gegen den letzten Nachtlauf.
@@ -420,7 +424,7 @@ Die Reihenfolge folgt dem Gewinn je Aufwand. Stufe 3 setzt `queue` und die Grupp
 Was sich vor der Umsetzung nicht belegen ließ:
 
 - Wie lange die Pflege nach Plan 0102 wirklich braucht und was `vrr` verbraucht. Beides zeigen die Läufe, die gerade anstehen; vor Stufe 4 werden Budget und Zahl der Etappen daran geprüft.
-- Ob `queue: max` und die Gruppe am aufrufenden Job einer Matrix sich so verhalten wie dokumentiert (Proben 1.3 und 3.1).
+- Ob `queue: max` und die Gruppe am aufrufenden Job einer Matrix sich so verhalten wie dokumentiert. Inzwischen belegt: ja (Proben 1.3 und 3.1).
 - Wie viele Anfragen ein Entdecken an Nominatim stellt (Messung in Schritt 3.2).
 - Wie viel vom Nutzungsfenster die Arbeit am Rechner braucht. Deshalb die Vorgabe mit zwei Plätzen.
 - Wie viele gleichzeitige Jobs der Tarif erlaubt (Stufe 2 rechnet mit 20).
