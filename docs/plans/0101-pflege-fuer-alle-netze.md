@@ -457,7 +457,7 @@ Lauf 53149838899, dritte Fassung, zwei Durchgänge je Satz. Nichts falsch aufgen
 
 **Anlass.** „Bambinis in Action“ steht im Stundenplan der SFD ’75 dreimal mit „Für Kids von 2 bis 4 Jahren“. Der Nachtlauf sortierte alle drei Stellen als `ohne-kind` aus und blieb auch nach der Rückfrage dabei (Plan 0097, E8). Damit wäre der Kurs für immer weg gewesen: Die Seite steht im Katalog, also prüft die Pflege sie nicht mehr, und Unverändertes liest der Nachtlauf nicht neu (ADR 0049).
 
-**Regel.** Bleibt nach der Rückfrage ein `ohne-kind` oder `ab-3` stehen, obwohl die Zeile ein Alter unter 3 nennt, sieht der Richter (`LLM_MODEL_JUDGE`, Opus) nach: Er liest dieselbe Nachricht, und von seiner Antwort zählt nur, was er auf genau diesen Zeilen findet, also neue Angebote dort und bekannte, die die erste Antwort für weg hielt. Alles andere bleibt, wie die erste Antwort es sagt. So kann nichts verloren gehen und nichts Fremdes dazukommen. Sein Fund zählt, wenn danach weniger Einwände offen sind als vorher. Sonst bleibt es bei der ersten Antwort samt Einwand.
+**Regel.** Bleibt nach der Rückfrage ein `ohne-kind` oder `ab-3` stehen, obwohl die Zeile ein Alter unter 3 nennt, sieht der Richter (`LLM_MODEL_JUDGE`, Opus) nach: Er liest dieselbe Nachricht, und von seiner Antwort zählt nur, was er auf genau diesen Zeilen findet, also neue Angebote dort und bekannte, die die erste Antwort für weg hielt. Alles andere bleibt, wie die erste Antwort es sagt. So kann nichts verloren gehen und anderswo nichts Fremdes dazukommen. Ist die Zeile nur die Überschrift eines Angebots, das schon dasteht, zählt sein Fund nicht, sonst stünde es doppelt da. Er zählt auch nicht, wenn an ihm selbst etwas auszusetzen ist, etwa ein falscher Tag oder ein unbelegter Ort: Es müssen weniger Zeilen aussortiert sein und nicht mehr andere Einwände offen als vorher. Sonst bleibt es bei der ersten Antwort samt Einwand.
 
 Der Bericht nennt den Ausgang: „Zweiter Blick (opus): …“, die Kostentabelle den Schritt `recheck`. Ist das Limit erreicht oder die Anmeldung weg, endet die Lesung ohne Ergebnis wie bei jedem anderen Aufruf, und die nächste Nacht liest die Seite neu. Der Schritt ersetzt nicht den zweiten Versuch nach einem Einbruch (`needsStrongRetry`). Liest schon das Modell des Richters (Ertragsbeweis des Entdeckens), entfällt er.
 
@@ -468,9 +468,9 @@ Der Bericht nennt den Ausgang: „Zweiter Blick (opus): …“, die Kostentabell
 
 **Späterer Versuch.** Bleibt der Einwand offen, weil der Richter das Urteil bestätigte oder der Aufruf scheiterte, liest der Nachtlauf die Seite 28 Tage nach ihrer letzten ganzen Lesung wieder ganz, auch wenn sie unverändert ist (`isSecondLookDue`, `lib/refresh.ts`). Scheitert das drei Nächte lang, ruht es wieder vier Wochen, denn solange eine ganze Lesung verlangt ist, kommt auch Neues von der Seite nicht an. So kommen auch ältere Fälle nach spätestens vier Wochen an die Reihe.
 
-**Warum nur bei diesem Einwand.** In den 79 Laufberichten, die vorlagen, blieb er bei drei Anbietern offen: beim Puppentheater Helmholtzstraße und bei der SFD fehlten wirklich Angebote, beim Schauspielhaus stand das Stück schon im Bestand. Die übrigen Einwände sind fast immer falscher Alarm („Babysitter-Führerschein“, „Miniclubraum“) und lösen keinen dritten Aufruf aus. Das hält die Mehrkosten klein.
+**Warum nur bei diesem Einwand.** In den 79 Laufberichten, die vorlagen, blieb er bei drei Düsseldorfer Anbietern offen: beim Puppentheater Helmholtzstraße und bei der SFD fehlten wirklich Angebote, beim Schauspielhaus stand das Stück schon im Bestand. Die übrigen Einwände sind fast immer falscher Alarm („Babysitter-Führerschein“, „Miniclubraum“) und lösen keinen dritten Aufruf aus. Das hält die Mehrkosten klein.
 
-**Umsetzung:** `droppedLines` (`lib/complaints.ts`), `withFindsAt` (`lib/answer.ts`), `askPart` (`lib/run-reading.ts`), `recheckModelOf` (`io/extract.ts`). Tests in `lib/run-reading.test.ts`: gefunden, bestätigt, gescheitert, Limit, nur anders aussortiert, nichts anderes fällt weg oder kommt dazu, ein bekanntes Angebot bleibt, ein Fund mit falschem Tag zählt nicht, und kein dritter Aufruf bei anderen Einwänden. In `lib/refresh.test.ts`: Der zweite Versuch nach einem Einbruch bleibt; der spätere Versuch kommt nach 28 Tagen, ruht nach drei Nächten und kommt nicht bei anderen Einwänden. `pnpm verify` grün, E2E entfällt (nur Pipeline).
+**Umsetzung:** `droppedLines` (`lib/complaints.ts`), `withFindsAt` (`lib/answer.ts`), `askPart` (`lib/run-reading.ts`), `recheckModelOf` (`io/extract.ts`). Tests in `lib/run-reading.test.ts`: gefunden, bestätigt, gescheitert, Limit, nur anders aussortiert, nichts anderes fällt weg oder kommt dazu, ein bekanntes Angebot bleibt, ein Fund mit falschem Tag zählt nicht, auch nicht statt dreier Einwände, eine Überschrift bringt nichts doppelt, Seite in Teilen, und kein dritter Aufruf bei anderen Einwänden. Mit unbelegtem Ort: `lib/run-reading-places.test.ts`. In `lib/refresh.test.ts`: Der zweite Versuch nach einem Einbruch bleibt; der spätere Versuch kommt nach 28 Tagen, ruht nach drei Nächten und kommt nicht bei anderen Einwänden. `pnpm verify` grün, E2E entfällt (nur Pipeline).
 
 **Messung vor dem Livegang:** ein Trockenlauf auf dem Branch über die drei Anbieter, bei denen der Einwand offen blieb:
 
@@ -485,7 +485,10 @@ Bestanden ist sie, wenn der zweite Blick mindestens einmal lief, „Bambinis in 
 **Ergebnis der Messung:**
 
 - Lauf 53190031223 (Stand `0f1b0583`, noch mit dem Fallback-Modell): „Bambinis in Action“ dabei, von Haiku selbst gelesen. Beim Schauspielhaus blieb der Einwand offen, und der zweite Blick lief nicht. **Nicht bestanden;** die Ursache steht oben.
-- Lauf mit dem Richter: steht noch aus.
+- Lauf 53192277767 (Stand `50495c7c`, mit dem Richter): „Bambinis in Action“ wieder dabei (`e7z68fsv`), sonst am Bestand nichts verändert, 947 zu 948 Angebote. Der zweite Blick lief nicht, denn diesmal las Haiku auch die Zeile beim Schauspielhaus richtig. **Ohne Aussage über den zweiten Blick.**
+- Wie selten der Fall ist, zeigt der volle Schattenlauf über alle 196 Seiten von Nürnberg und Fürth (53127048142): Er trat einmal auf, bei der Emmausgemeinde („ab 1 Jahr – Pachelbelstraße 15“). Ein Lauf über drei Anbieter trifft ihn nur mit Glück. Der dritte Lauf nimmt deshalb sechs weitere dazu, deren Seiten offene Einwände haben.
+- Dritter Lauf, Stand nach dem Architektur-Review: steht noch aus.
+- Wie gut Opus liest, ist unabhängig davon gemessen (`evals/results.md`, 2026-10-27, Effort high): Es fand 98 bis 100 % der erwarteten Termine.
 
 **Abnahme:** ein Nachtlauf live für die SFD ’75 und das Puppentheater Helmholtzstraße mit `neu_lesen`. „Bambinis in Action“ steht danach in der App, beim Puppentheater fehlt kein Stück, das die Seite ab einem Alter unter 3 nennt.
 
@@ -523,6 +526,17 @@ Abgelehnt:
 
 - **Gegenbeispiel in der Messung** (Kurs für Erwachsene mit Betreuung ab 1 Jahr): Ein Treffer des zweiten Blicks durchläuft dieselben Prüfungen wie jedes neue Angebot, darunter den Hinweis auf das Kind in den eigenen Zeilen. Ob dabei etwas Falsches entsteht, zeigt der Bericht je Fall.
 - **Die zweite Antwort vor dem Zählen nachbessern lassen:** ein vierter Aufruf für einen Fall, der in der Messung erst auftreten müsste. Der Bericht nennt ihn jetzt, und der spätere Versuch folgt.
+
+### Architektur-Review zum umgebauten Nachtrag 4 (2027-01-01) – Verdict: Nacharbeit nötig, kein Blocker
+
+Behoben, jeweils mit einem Test, der vorher rot war:
+
+- **M1:** Ein Einwand zum Ort des Funds ging beim Zusammenlegen verloren, und der Kurs erschien ohne Ort. Er steht jetzt am Angebot selbst (`placeDoubt`).
+- **M2:** Verglichen wurde nur die Summe der Einwände. Bei drei aussortierten Zeilen, wie bei „Bambinis in Action“, zählte so auch ein Fund mit falschem Tag.
+- **Verdacht bestätigt:** Stand ein Alter nur in einer Überschrift, kamen die Kurse darunter doppelt.
+- **m1 bis m5:** zwei veraltete Sätze, die Aufzählung in `docs/architecture.md`, zwei Kommentare, ein Test für Seiten in Teilen.
+
+Nicht geändert, **M3:** Gibt es in einem Netz mehr als zwölf Websites, deren Listen nur wachsen, kommt in jeder Etappe jemand nicht dran, und die Kette läuft doch bis zu sieben Tage. Heute ist es eine. Nur die zu zählen, die in der Kette noch nie dran waren, beendete sie dagegen auch dann, wenn die Wartenden noch etwas brächten, und Vollständigkeit geht vor. Steht in `docs/ideas.md`.
 
 ## Architektur-Review zu den Nachträgen 1 und 2 (2027-01-01) – Verdict: Nacharbeit nötig, kein Blocker
 

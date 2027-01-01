@@ -42,6 +42,7 @@ async function read(
   answer: Lookup | LookUp,
   withBook = true,
   known: readonly FoundPlace[] = [],
+  recheckModel = "haiku",
 ) {
   const users: string[] = [];
   const lookUp = vi.fn<LookUp>(typeof answer === "function" ? answer : async () => answer);
@@ -55,7 +56,7 @@ async function read(
     maxChars: 25_000,
     model: "haiku",
     fallbackModel: "haiku",
-    recheckModel: "haiku",
+    recheckModel,
     ...(withBook ? { places } : {}),
     call: async (_, user) => {
       users.push(user);
@@ -92,6 +93,16 @@ describe("ein neues Angebot an einem unbekannten Ort", () => {
     const lines = [...HEAD, "PEKiP", TIME, "Schulweg 2, 91052 Erlangen"];
     const offer = { ...newOffer("PEKiP", "3-5"), place: { address: "Schulweg 2, 91052 Erlangen" } };
     expect((await read(firstReading(lines), [says([offer])], far)).events).toEqual([]);
+  });
+
+  it("findet es erst der Richter und ist sein Ort nicht belegt, zählt es nicht (Plan 0101, Nachtrag 4)", async () => {
+    const kids = "Turnen für Kids von 2 bis 4 Jahren";
+    const dropped = reply({ known: [], events: [], other: [{ lines: "3-4", reason: "ohne-kind" }] });
+    const turnen = { ...newOffer("Turnen", "3-4"), place: { address: "Ahornweg 7, 90455 Nürnberg" } };
+    const replies = [dropped, dropped, says([turnen])];
+    const r = await read(firstReading([...HEAD, kids, TIME]), replies, found(), true, [], "opus");
+    expect(r.events).toEqual([]);
+    expect(r.warnings.at(-1)).toContain("passt nicht zu seinen Zeilen");
   });
 
   it("ohne Ortsbuch bleibt es beim Hauptort", async () => {

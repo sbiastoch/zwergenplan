@@ -42,7 +42,7 @@ const MAX_TURNS = 3;
 
 export interface ExtractorOptions {
   model?: string;
-  /** gilt für Haupt- und Fallback-Modell, Standard `LLM_EFFORT_EXTRACT` (Plan 0048, Nachtrag 2) */
+  /** gilt für alle Modelle einer Lesung, auch den zweiten Blick; Standard `LLM_EFFORT_EXTRACT` (Plan 0048, Nachtrag 2) */
   effort?: Effort;
   fallbackModel?: string;
   /** Standard `recheckModelOf` */

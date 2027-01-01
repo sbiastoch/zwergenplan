@@ -647,7 +647,7 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
       if (failed) rows.push(failed);
       else if (!isPaused || !o.live) {
         isShort = true;
-        // wer dran war, rückt nach hinten: Die nächste Etappe beginnt mit denen, die es noch nicht waren
+        // wer in dieser Kette noch nicht dran war, kommt in der nächsten Etappe zuerst (`careOrder`)
         isAhead ||= [...visits.values()].some((w) => w.crawl.pages.length > 0);
       }
       continue;

@@ -261,20 +261,43 @@ describe("runReading: eine Antwort", () => {
       }
     });
 
+    it("ist die Zeile nur die Überschrift eines Angebots, das schon dasteht, kommt es nicht doppelt", async () => {
+      const list = [...HEAD, "Kurse für Kinder von 1 bis 3 Jahren", "PEKiP", "mittwochs 10 bis 11.30 Uhr"];
+      const first = says([newOffer("PEKiP", "4-5")], [], [noKids("3")]);
+      const second = says([newOffer("PEKiP für Kinder von 1 bis 3 Jahren", "3-5")]);
+      expect(await look(first, second, { ...over, reading: firstReading(list) })).toEqual({
+        titles: ["PEKiP"],
+        last: "Zweiter Blick (opus): sieht dort kein weiteres Angebot für uns",
+      });
+    });
+
     it("stimmt an seinem Fund selbst etwas nicht, zählt er nicht", async () => {
       const times = { start: "14:00", end: "15:00", from: "2026-10-09" };
       const friday: RawEvent["schedule"] = { kind: "weekly", weekdays: ["FR"], ...times };
-      const wrong = newOffer("Turnen", "3-4", { schedule: friday, cost: "kostenpflichtig", price: "12 €" });
-      expect(await look(dropped, says([wrong]), over)).toEqual({
+      const wrong = (lines: string) =>
+        says([newOffer("Turnen", lines, { schedule: friday, cost: "kostenpflichtig", price: "12 €" })]);
+      const not = {
         titles: [],
-        last: "Zweiter Blick (opus): Angebot gefunden, aber es passt nicht zu seinen Zeilen oder zum Rest, zählt nicht",
-      });
+        last: "Zweiter Blick (opus): Angebot gefunden, aber es passt nicht zu seinen Zeilen, zählt nicht",
+      };
+      expect(await look(dropped, wrong("3-4"), over)).toEqual(not);
+      // auch nicht, wenn es drei Einwände gegen einen tauscht
+      const [line = "", time = ""] = page.slice(2);
+      const thrice = { ...over, reading: firstReading([...HEAD, line, time, line, time, line, time]) };
+      expect(await look(says([], [], [noKids("3-8")]), wrong("3-8"), thrice)).toEqual(not);
+    });
+
+    it("findet er nur einen von zwei Kursen, zählt der", async () => {
+      const two = [...page.slice(0, 4), "Tanzen ab 1 Jahr", "montags 9 Uhr"];
+      const req = { ...over, reading: firstReading(two) };
+      const first = says([], [], [noKids("3-6")]);
+      expect((await look(first, says([turnen], [], [noKids("5-6")]), req)).titles).toEqual(["Turnen"]);
     });
 
     it("bestätigt er das Urteil oder scheitert er, bleibt die Antwort, und beides steht im Bericht", async () => {
       const failed = "ohne gültige Antwort";
       for (const [third, said] of [
-        [dropped, "bestätigt, dass dort kein Angebot für uns steht"],
+        [dropped, "sieht dort kein weiteres Angebot für uns"],
         [invalid, failed],
         [truncated, failed],
         [reply({ error: "Zeitüberschreitung" }), failed],
@@ -686,6 +709,23 @@ describe("runReading: große Seite in Teilen", () => {
         { title: "PEKiP", sourceUrl: TEST_PAGE },
         { title: "Babymassage", sourceUrl: SECOND },
       ],
+    });
+  });
+
+  it("der Richter sieht nur in dem Teil nach, der etwas aussortiert (Plan 0101, Nachtrag 4)", async () => {
+    const kids = lines.map((l) => (l === "Babymassage" ? "Turnen für Kids von 2 bis 4 Jahren" : l));
+    const dropped = says([], [], [{ lines: "7-8", reason: "ohne-kind" }]);
+    const f = fake(first, dropped, dropped, says([newOffer("Turnen", "7-8", friday)]));
+    const r = await read(f, { ...parts, reading: { ...reading(), lines: firstReading(kids).lines } });
+    expect(r.calls.map((c) => [c.step, c.part])).toEqual([
+      ["extract", "1/2"],
+      ["extract", "2/2"],
+      ["extract", "2/2"],
+      ["recheck", "2/2"],
+    ]);
+    expect(r.outcome).toMatchObject({
+      events: [{ title: "PEKiP" }, { title: "Turnen" }],
+      warnings: ["Teil 2/2: Zweiter Blick (opus): Angebot gefunden"],
     });
   });
 

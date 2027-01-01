@@ -541,14 +541,17 @@ const CHAIN_DAYS = 7;
 
 /**
  * Folgt auf diesen Pflegelauf gleich eine Etappe (Plan 0104, E10)? Ja, solange nur die Zeit fehlte und er vorankam. Eine
- * Höchstzahl gibt es nicht: Jede Etappe beweist etwas oder verkürzt die Liste, und jede Seite ist je Lauf einmal dran.
+ * Höchstzahl gibt es nicht: Was als Fortschritt zählt, sagt `isAhead`, und jede Seite ist je Lauf einmal dran.
  * Wird die Liste nur länger, macht der nächste Termin weiter (Plan 0101, Nachtrag 5).
  */
 export function hasNextStage(o: {
   abort: string | undefined;
   /** Jemand kam nicht dran, oder auf einer Website blieb aus Zeitmangel etwas offen */
   isShort: boolean;
-  /** einen Kandidaten gefunden oder geprüft, eine Website von vorn begonnen, oder irgendwo ist weniger offen als davor */
+  /**
+   * einen Kandidaten gefunden oder geprüft, eine Website von vorn begonnen, irgendwo ist weniger ungelesen als davor, oder
+   * jemand kam nicht dran
+   */
   isAhead: boolean;
   /** Tag der ersten Etappe */
   since: string;

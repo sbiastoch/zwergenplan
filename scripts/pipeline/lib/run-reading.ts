@@ -6,6 +6,7 @@
 import type { Provider } from "../../../src/domain/schema.ts";
 import {
   knownLabel,
+  newLabel,
   type PlaceFinding,
   type PlacesBefore,
   type ReadAnswer,
@@ -62,8 +63,6 @@ interface Judged {
   /** `droppedLines` */
   dropped: number[];
   answer?: ReadAnswer;
-  /** Einwände zu Orten, die `settlePlaces` nicht belegt fand */
-  unplaced: string[];
 }
 
 const questionsOf = ({ places }: Judged) => places.flatMap((p) => (p.kind === "frage" ? [p.text] : []));
@@ -72,6 +71,9 @@ const leavesMore = (a: Judged, b: Judged) =>
   a.complaints.length === b.complaints.length
     ? questionsOf(a).length > questionsOf(b).length
     : a.complaints.length > b.complaints.length;
+
+/** Einwände außer denen zu aussortierten Zeilen, davon gibt es je Zeile einen (`droppedLines`) */
+const otherComplaints = ({ complaints, dropped }: Judged) => complaints.length - dropped.length;
 
 const TOO_LARGE: Stop = { kind: "fehler", reason: "Ein Eintrag ist mit seinen Detailseiten zu groß" };
 /** Eine Detailseite, deren Kurs auf der Liste niemand erkennt, geht mit jedem Teil mit; da hilft kein Aufteilen */
@@ -145,18 +147,13 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
     const { reading, rows } = question;
     const shown = { numbers: new Set(rows.map((r) => r.n)), titles: reading.events.map((e) => e.title), required };
     const read = readAnswer(output, shown);
-    if (!read.ok) return { errors: read.errors, complaints: [], places: [], notes: [], dropped: [], unplaced: [] };
-    const placed = await settlePlaces(read.answer, reading, p.details ?? "", p.places);
-    return assess({ ...placed.answer, ...(before ? { before } : {}) }, placed.complaints, question, required);
+    if (!read.ok) return { errors: read.errors, complaints: [], places: [], notes: [], dropped: [] };
+    const answer = await settlePlaces(read.answer, reading, p.details ?? "", p.places);
+    return assess({ ...answer, ...(before ? { before } : {}) }, question, required);
   };
 
   /** Was gegen eine Antwort spricht, deren Orte feststehen */
-  const assess = (
-    answer: ReadAnswer,
-    unplaced: string[],
-    { reading, rows, part }: Question,
-    required: ReadonlySet<number>,
-  ): Judged => {
+  const assess = (answer: ReadAnswer, { reading, rows, part }: Question, required: ReadonlySet<number>): Judged => {
     const titles = reading.events.map((e) => e.title);
     const ctx = context();
     const state = compose([answer], reading, { ...ctx, isPart: part !== undefined });
@@ -166,6 +163,12 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
       return event ? [{ event, label: knownLabel(i, titles) }] : [];
     });
     const { isExcerptNew, lines: page } = reading;
+    const unstated = [
+      ...answer.events.flatMap((e, i) => (e.placeDoubt ? [`${newLabel(i, e.fields.title)}: ${e.placeDoubt}`] : [])),
+      ...[...answer.known].flatMap(([i, r]) =>
+        "placeDoubt" in r && r.placeDoubt ? [`${knownLabel(i, titles)}: ${r.placeDoubt}`] : [],
+      ),
+    ];
     const answered = {
       ...ctx,
       ...state,
@@ -175,7 +178,7 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
       hints: p.provider.programme.flatMap((g) => g.hint ?? []),
       isExcerptNew,
       ...(answer.before ? { before: answer.before } : {}),
-      unplaced: p.places ? [...unplaced, ...state.unplaced] : [],
+      unplaced: p.places ? [...unstated, ...state.unplaced] : [],
     };
     return {
       answer,
@@ -184,7 +187,6 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
       places: state.offers.flatMap((o) => placeFinding(o, answered) ?? []),
       notes: state.notes,
       dropped: droppedLines(answered),
-      unplaced,
     };
   };
 
@@ -266,9 +268,13 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
         if (reply.abort) return { kind: "abort", abort: reply.abort };
         const second = valid ? judged?.answer : undefined;
         const answer = second && withFindsAt(result.answer, second, result.dropped);
-        const both = answer && assess(answer, result.unplaced, question, required);
+        const both = answer && assess(answer, question, required);
         // Ein Kurs, an dem dafür etwas anderes nicht stimmt, ist kein Gewinn
-        const isBetter = both && both.errors.length === 0 && both.complaints.length < result.complaints.length;
+        const isBetter =
+          both &&
+          both.errors.length === 0 &&
+          both.dropped.length < result.dropped.length &&
+          otherComplaints(both) <= otherComplaints(result);
         if (isBetter) {
           models.add(p.recheckModel);
           result = { ...both, answer };
@@ -276,10 +282,10 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
         const outcome = !second
           ? "ohne gültige Antwort"
           : !answer
-            ? "bestätigt, dass dort kein Angebot für uns steht"
+            ? "sieht dort kein weiteres Angebot für uns"
             : isBetter
               ? "Angebot gefunden"
-              : "Angebot gefunden, aber es passt nicht zu seinen Zeilen oder zum Rest, zählt nicht";
+              : "Angebot gefunden, aber es passt nicht zu seinen Zeilen, zählt nicht";
         said.push(`Zweiter Blick (${p.recheckModel}): ${outcome}`);
       }
       doubts += result.complaints.length;
