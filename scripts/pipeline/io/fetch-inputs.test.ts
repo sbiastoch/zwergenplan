@@ -372,7 +372,7 @@ describe("Detailseiten (Plan 0070, E1 und E2)", () => {
       text: expect.stringContaining("10:00 und 11:30 Uhr"),
     });
     // auch dort mit den kürzeren Grenzen der Detailseiten; es gilt die Frist des Laufs
-    expect(render.mock.calls).toEqual([[`${DETAIL}7`, { timeoutMs: 20_000, retries: 1 }, undefined]]);
+    expect(render.mock.calls).toEqual([[`${DETAIL}7`, { timeoutMs: 20_000, retries: 1 }, {}]]);
   });
 
   it("hängt sie, ist nach 42 s Schluss (zwei Versuche zu 20 s), nicht nach drei Minuten", async () => {
@@ -832,7 +832,7 @@ describe("in zwei Lieferungen, jede Anfrage mit eigener Frist (Plan 0104, E12)",
   it("nach der Frist der Seiten beginnt keine Seite und keine Liste mehr, eine Kursseite schon", async () => {
     const { m, askedAt } = serve({ [`${SLOW}/1`]: () => html(kurs("Turnen") + pager(2)) });
     const only = { ...slow, programme: pagesOf(`${SLOW}/1`) };
-    const r = await drive(m, fetchInputs(plan([only]), [only], TODAY, { untilMs: httpTimeIn(100_000) }));
+    const r = await drive(m, fetchInputs(plan([only]), [only], TODAY, { until: { untilMs: httpTimeIn(100_000) } }));
     expect(r.inputs[slow.id]?.units[0]).toMatchObject({ status: "ok", ended: { pages: 1, end: "gestoert" } });
     expect(r.inputs[slow.id]?.units[0]?.ended?.reason).toContain("Zeit des Laufs reicht nicht");
     const course = `${SLOW}/kurs?id=7`;
@@ -846,7 +846,7 @@ describe("in zwei Lieferungen, jede Anfrage mit eigener Frist (Plan 0104, E12)",
     const pdf: Anbieter = { ...fast, programme: [{ url: `${A}.pdf`, kind: "pdf", use: "termine" }] };
     const all = [pdf, slow, ...calendar];
     const late = planFetch(all, { today: TODAY });
-    const r = await drive(m, fetchInputs(late, all, TODAY, { untilMs: httpTimeIn(0) }));
+    const r = await drive(m, fetchInputs(late, all, TODAY, { until: { untilMs: httpTimeIn(0) } }));
     expect(askedAt).toEqual({});
     const reason = expect.stringContaining("Zeit des Laufs reicht nicht");
     expect(Object.values(r.adapters)).toEqual([expect.objectContaining({ status: "fehler", reason })]);
@@ -854,19 +854,96 @@ describe("in zwei Lieferungen, jede Anfrage mit eigener Frist (Plan 0104, E12)",
       expect(r.inputs[id]?.units[0]).toMatchObject({ status: "fehler", klasse: "voruebergehend", reason });
   });
 
-  it("auch der Browser bekommt sie, beim Laden und beim Blättern", async () => {
+  it("auch der Browser bekommt sie samt Abbruch, beim Laden und beim Blättern", async () => {
+    const until = { untilMs: 7_000, signal: new AbortController().signal };
     const render = vi.fn(async () => ({
       status: 200,
       finalUrl: A,
       contentType: "text/html",
       body: `<html><body>${PROSE}</body></html>`,
     }));
-    await fetchOutcome({ url: A, kind: "html", render: "browser" }, { render }, undefined, undefined, { untilMs: 5 });
-    expect(render.mock.calls).toEqual([[A, undefined, 5]]);
+    await fetchOutcome({ url: A, kind: "html", render: "browser" }, { render }, undefined, undefined, until);
+    expect(render.mock.calls).toEqual([[A, undefined, until]]);
     const { m } = serve({ [A]: () => html(kurs("Turnen") + BUTTON) });
     const open = vi.fn(() => Promise.reject(new Error("Chromium fehlt")));
-    await drive(m, fetchInputs(plan([fast]), [fast], TODAY, { untilMs: 7_000, session: { open } }));
-    expect(open.mock.calls).toEqual([[A, { number: 1, first: A }, 7_000]]);
+    await drive(m, fetchInputs(plan([fast]), [fast], TODAY, { until, session: { open } }));
+    expect(open.mock.calls).toEqual([[A, { number: 1, first: A }, until]]);
+  });
+
+  it.each([
+    ["während der Host noch Pause verlangt", "pause", [], 0],
+    ["während eine Seite mit 503 scheitert", "antwort", [`${SLOW}/1`], 60_000],
+  ])("steht der Abbruch bei der Frist, beginnt auch kein zweiter Versuch: %s", async (_, when, asked, at) => {
+    const controller = new AbortController();
+    const { m, askedAt } = serve({
+      [`${SLOW}/1`]: () => {
+        controller.abort();
+        return new Response("", { status: 503 });
+      },
+    });
+    const ready = () => {
+      if (when === "pause") controller.abort();
+    };
+    const r = await drive(m, fetchInputs(plan(), catalog, TODAY, { until: { signal: controller.signal }, ready }));
+    expect(m.now()).toBe(at);
+    expect(Object.keys(askedAt).filter((u) => u.startsWith(SLOW))).toEqual([`${SLOW}/robots.txt`, ...asked]);
+    expect(r.inputs[slow.id]?.units.map((u) => u.status)).toEqual(["fehler", "fehler", "leer"]);
+    expect(r.inputs[slow.id]?.units[1]?.reason).toBe(`${SLOW}/2: abgebrochen`);
+    expect(r.inputs[fast.id]?.status).toBe("ok");
+  });
+
+  describe("scheitert der Abruf selbst an einem Anbieter (Programmfehler)", () => {
+    const more = { ...slow, programme: pagesOf(`${SLOW}/1`, `${SLOW}/2`, `${SLOW}/3`) };
+    const withPager = { [A]: () => html(kurs("Turnen") + pager(2)) };
+    /** Der Abruf einer Folgeseite wirft, statt ihren Fehler zu melden */
+    const throwing: NonNullable<FetchInputsOptions["fetchOne"]> = (task, browser, keep, place) =>
+      place ? Promise.reject(new Error("kaputt")) : fetchOutcome(task, browser, keep);
+    const run = async (o: { catalog?: Anbieter[]; opts?: FetchInputsOptions }) => {
+      const { m } = serve(withPager);
+      const failed: Array<[string, string]> = [];
+      const parts: FetchResult[] = [];
+      const result = (opts: FetchInputsOptions) =>
+        drive(m, fetchInputs(plan(), o.catalog ?? catalog, TODAY, { ...o.opts, ...opts }));
+      const r = await result({
+        ready: (part) => parts.push(part),
+        providerFailed: (id, reason) => failed.push([id, reason]),
+      });
+      return { r, parts, failed, bare: () => result({}) };
+    };
+
+    it("fehlt nur er in den Eingaben, und der Grund steht im Bericht des Abrufs", async () => {
+      // Der Katalog nennt eine Seite mehr, als der Plan abrief
+      const { r, failed, bare } = await run({ catalog: [more, fast] });
+      const reason = "langsam: 2 Abrufe für 3 Seiten im Katalog";
+      expect(failed).toEqual([[slow.id, reason]]);
+      expect(Object.keys(r.inputs)).toEqual([fast.id]);
+      expect(Object.keys(r.texts)).toEqual([fast.id]);
+      expect(Object.keys(r.providers)).toEqual([slow.id, fast.id]);
+      expect(r.providers[slow.id]).toMatchObject({ status: "fehler", reason });
+      await expect(bare()).rejects.toThrow(reason);
+    });
+
+    it("gilt das auch für eine Liste, und er zählt nur einmal", async () => {
+      const { r, parts, failed, bare } = await run({ opts: { fetchOne: throwing } });
+      expect(failed).toEqual([[fast.id, "kaputt"]]);
+      // ohne Abstand gehören hier beide zur ersten Lieferung
+      expect([...parts, r].map((x) => Object.keys(x.inputs))).toEqual([[slow.id], [slow.id]]);
+      await expect(bare()).rejects.toThrow("kaputt");
+    });
+  });
+
+  it("scheitert die langsame Gruppe ganz und zuerst, kommt die schnelle trotzdem noch", async () => {
+    const { m } = serve();
+    const parts: FetchResult[] = [];
+    const fetchOne: NonNullable<FetchInputsOptions["fetchOne"]> = async (task, browser, keep) => {
+      if (task.url.startsWith(SLOW)) throw new Error("kaputt");
+      await m.clock.sleep(1_000);
+      return fetchOutcome(task, browser, keep);
+    };
+    const delayOf = async (url: string) => (url.startsWith(SLOW) ? 60_000 : undefined);
+    const ready = (part: FetchResult) => parts.push(part);
+    await expect(drive(m, fetchInputs(plan(), catalog, TODAY, { fetchOne, delayOf, ready }))).rejects.toThrow("kaputt");
+    expect(parts.map((p) => Object.keys(p.inputs))).toEqual([[fast.id]]);
   });
 
   it("nach dem Abbruch endet die langsame Gruppe: Eine Anfrage läuft aus, keine beginnt", async () => {

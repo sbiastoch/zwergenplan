@@ -421,6 +421,9 @@ interface RequestOptions {
   isProbe?: true;
 }
 
+/** Engere Frist einer Anfrage und ihr Abbruch, der auch das Warten beendet; ohne gilt nur die Frist des Laufs */
+export type Until = Pick<RequestOptions, "untilMs" | "signal">;
+
 const BODY_HEADERS = new Set(["content-type", "content-length", "content-encoding", "content-language"]);
 
 /** Weiterleitung abgelehnt (intern, zu viele Sprünge): kein Netzfehler, also keine Wiederholung */
@@ -584,7 +587,7 @@ export async function fetchJson(url: string, opts: Parameters<typeof fetchPage>[
  */
 export async function resolvePageUrl(
   url: string,
-  opts: Pick<RequestOptions, "fetchImpl" | "untilMs"> = {},
+  opts: Pick<RequestOptions, "fetchImpl"> & Until = {},
 ): Promise<string> {
   // ohne Body: er gehört dem Browser, der die Seite gleich selbst lädt (Review, M1)
   const { finalUrl } = await fetchFollowing(url, { timeoutMs: 30_000, ...opts }, false);
@@ -595,10 +598,9 @@ export async function resolvePageUrl(
  * `fn` im Platz des Taktgebers für `url` (Browser: `page.goto` bis `page.content()`, Plan 0063, E2). Prüft robots.txt
  * wie ein Sprung.
  */
-export async function withHostSlot<T>(url: string, fn: () => Promise<T>, untilMs?: number): Promise<T> {
-  const opts = untilMs === undefined ? {} : { untilMs };
-  const delayMs = await checkRobots(url, opts);
-  return pacer.run(url, delayMs, opts, () =>
+export async function withHostSlot<T>(url: string, fn: () => Promise<T>, until: Until = {}): Promise<T> {
+  const delayMs = await checkRobots(url, until);
+  return pacer.run(url, delayMs, until, () =>
     fn().catch((e: unknown) => {
       // nur Fehler der Verbindung, nicht jeder Fehler des Browsers; ein `RobotsError` meint evtl. einen anderen Host
       throw !(e instanceof RobotsError) && isConnectionError(e) ? pageError(url, e) : e;

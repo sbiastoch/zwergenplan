@@ -25,7 +25,7 @@ import { emptyState } from "../lib/discover-state.ts";
 import type { CallRecord, ExtractOutcome, Extractor, ExtractResult } from "../lib/extract.ts";
 import type { Judge, JudgeInput, JudgeResult, Verdict } from "../lib/judge.ts";
 import { type ProviderRaw, providerStatus, RawEvent } from "../lib/raw.ts";
-import { nightlyCommitMessage } from "../lib/report.ts";
+import { assessRun, nightlyCommitMessage } from "../lib/report.ts";
 import { RestingFile } from "../lib/resting.ts";
 import { planFetch } from "../lib/select.ts";
 import { okOutcome, unitOfInput } from "../lib/test-events.ts";
@@ -468,13 +468,15 @@ describe("runNightly liest, sobald die schnellen Hosts fertig sind (Plan 0104, E
       keepAll(plan, opts, false);
       const part = { ...plan, providers: plan.providers.filter((p) => !slow.includes(p.id)) };
       opts?.ready?.(await fakeFetch()(part, catalog));
-      await Promise.race([isDue, new Promise((r) => opts?.signal?.addEventListener("abort", r, { once: true }))]);
-      if (!opts?.signal?.aborted) keepAll(plan, opts, true);
-      return opts?.signal?.aborted ? fakeFetch(slow)(plan, catalog) : last(plan, catalog, today, opts);
+      const over = opts?.until?.signal;
+      await Promise.race([isDue, new Promise((r) => over?.addEventListener("abort", r, { once: true }))]);
+      if (!over?.aborted) keepAll(plan, opts, true);
+      return over?.aborted ? fakeFetch(slow)(plan, catalog) : last(plan, catalog, today, opts);
     };
     return { fetch, state, finish: () => finish() };
   };
   const readJson = (file: string): unknown => JSON.parse(readFileSync(file, "utf8"));
+  const redOf = (r: NightlyReport) => assessRun(r, { live: { kind: "aktuell", commit: "abc1234" } }).red;
   const offersOf = (dataDir: string, id: string) =>
     (readPreviousOffers(join(dataDir, "offers.json"))?.offers ?? []).filter((x) => x.providerId === id);
 
@@ -564,21 +566,67 @@ describe("runNightly liest, sobald die schnellen Hosts fertig sind (Plan 0104, E
     expect(offersOf(dirsOf.dataDir, TREFF).map((x) => x.id)).toEqual(before);
   });
 
-  it("wirft der Abruf nach der ersten Lieferung, wird sie gelesen, und die übrigen behalten ihren Stand", async () => {
+  it.each<[string, Fetch, { error: string; warnings: NightlyReport["warnings"] }]>([
+    [
+      "nach der ersten Lieferung ganz",
+      () => Promise.reject(new Error("2 Abrufe für 3 Seiten im Katalog")),
+      { error: "Abruf der langsamen Hosts: 2 Abrufe für 3 Seiten im Katalog", warnings: {} },
+    ],
+    [
+      "an einem einzigen Anbieter",
+      (plan, catalog, _today, opts) => {
+        opts?.providerFailed?.(TREFF, "2 Abrufe für 3 Seiten im Katalog");
+        return fakeFetch()({ ...plan, providers: plan.providers.filter((p) => p.id !== TREFF) }, catalog);
+      },
+      {
+        error: `Abruf von ${TREFF}: 2 Abrufe für 3 Seiten im Katalog`,
+        warnings: { [TREFF]: ["Abruf gescheitert: 2 Abrufe für 3 Seiten im Katalog"] },
+      },
+    ],
+  ])(
+    "scheitert der Abruf selbst %s, bleibt deren Stand, der Rest wird gelesen, und der Lauf ist rot",
+    async (_, last, expected) => {
+      const dirsOf = tempData();
+      await runNightly(options(dirsOf, fakeExtractor().extractor));
+      const before = offersOf(dirsOf.dataDir, TREFF).map((x) => x.id);
+      const said = vi.spyOn(console, "error").mockImplementation(() => undefined);
+      const parts = twoParts([TREFF], last);
+      parts.finish();
+      const rawPagesFile = join(dirsOf.dataDir, "..", "rohseiten", "seiten.zpr");
+      const r = await runNightly({ ...options(dirsOf, fakeExtractor().extractor), fetch: parts.fetch, rawPagesFile });
+      expect(r.results[TREFF]).toBe("fehler");
+      expect(new Set(Object.values(r.results))).toEqual(new Set(["fehler", "unveraendert"]));
+      expect(r.errors).toEqual([expected.error]);
+      expect(r.warnings).toEqual(expected.warnings);
+      expect(redOf(r)).toContain(`Fehler im Lauf: ${expected.error}`);
+      expect(said.mock.calls.flat().join("\n")).toContain(expected.error);
+      expect(r.build.written).toBeDefined();
+      expect(offersOf(dirsOf.dataDir, TREFF).map((x) => x.id)).toEqual(before);
+      expect(existsSync(rawPagesFile)).toBe(true);
+    },
+  );
+
+  it("scheitert die Ablage, liest und baut der Lauf zu Ende, schreibt seine Kosten und ist rot", async () => {
     const dirsOf = tempData();
-    await runNightly(options(dirsOf, fakeExtractor().extractor));
-    const before = offersOf(dirsOf.dataDir, TREFF).map((x) => x.id);
-    const said = vi.spyOn(console, "error").mockImplementation(() => undefined);
-    const parts = twoParts([TREFF], () => Promise.reject(new Error("2 Abrufe für 3 Seiten im Katalog")));
-    parts.finish();
-    const rawPagesFile = join(dirsOf.dataDir, "..", "rohseiten", "seiten.zpr");
-    const r = await runNightly({ ...options(dirsOf, fakeExtractor().extractor), fetch: parts.fetch, rawPagesFile });
-    expect(r.results[TREFF]).toBe("fehler");
-    expect(new Set(Object.values(r.results))).toEqual(new Set(["fehler", "unveraendert"]));
-    expect(said.mock.calls.flat().join("\n")).toContain("2 Abrufe für 3 Seiten im Katalog");
+    const ids = idsIn(dirsOf.dataDir);
+    // wo der Ordner der Eingaben hingehört, liegt eine Datei
+    mkdirSync(dirsOf.runDir, { recursive: true });
+    writeFileSync(join(dirsOf.runDir, "fetch"), "");
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const parts = twoParts([TREFF]);
+    const { extractor, seen } = fakeExtractor();
+    const r = await runNightly({
+      ...options(dirsOf, (input, signal) => {
+        parts.finish();
+        return extractor(input, signal);
+      }),
+      fetch: parts.fetch,
+    });
+    expect(seen).toEqual([...ids.slice(1), TREFF]);
     expect(r.build.written).toBeDefined();
-    expect(offersOf(dirsOf.dataDir, TREFF).map((x) => x.id)).toEqual(before);
-    expect(existsSync(rawPagesFile)).toBe(true);
+    expect(readFileSync(join(dirsOf.dataDir, "kosten.csv"), "utf8")).toContain(`${TODAY},nacht,`);
+    expect(r.errors?.map((e) => e.split(":")[0])).toEqual(["Ablage des Abrufs", "Ablage der Einheiten"]);
+    expect(redOf(r)).toEqual([`Fehler im Lauf: ${r.errors?.join("; ")}`]);
   });
 
   it("wirft er schon vorher, scheitert der Lauf wie bisher", async () => {
@@ -603,7 +651,7 @@ describe("runNightly liest, sobald die schnellen Hosts fertig sind (Plan 0104, E
     const parts = twoParts([TREFF]);
     const r = await runNightly({ ...options(dirsOf, extractor), ...over, fetch: parts.fetch });
     expect(r).toMatchObject(expected);
-    expect(parts.state.opts?.signal?.aborted).toBe(true);
+    expect(parts.state.opts?.until?.signal?.aborted).toBe(true);
     expect(r.results[TREFF]).toBe("offen");
     expect(Object.keys(r.results).sort()).toEqual([...ids].sort());
     expect(r.build.written).toBeDefined();

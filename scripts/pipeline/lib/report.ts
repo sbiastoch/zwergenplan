@@ -161,6 +161,12 @@ export const NightlyReport = z.object({
   calls: z.array(CallRecordSchema),
   /** Hinweise der Prüfung je Anbieter mit neuer Antwort (`validateRaw`, Teile), nur Anbieter mit Hinweisen */
   warnings: z.record(z.string(), z.array(z.string())),
+  /**
+   * Fehler, nach denen der Lauf trotzdem zu Ende las und baute (Plan 0104, E12): im Programm des Abrufs (ganz oder an
+   * einem Anbieter; dessen Stand bleibt) oder in der Ablage daneben. Rot, denn jede Nacht derselbe Fehler ließe Termine
+   * still auslaufen. Fehlt ohne
+   */
+  errors: z.array(z.string()).optional(),
   /** durch den Cache gesparte Aufrufe (E8) */
   cached: z.number(),
   abort: z.enum(["auth", "limit"]).optional(),
@@ -287,7 +293,10 @@ export interface Verdict {
   yellow: string[];
 }
 
-/** Ampel nach E6. Rot: Abbruch, Bremse, Zeitbudget, Build, > 20 % fehler, Gates, Push, Live-Stand > 1 Tag hinter. */
+/**
+ * Ampel nach E6. Rot: Abbruch, Bremse, Zeitbudget, Fehler im Lauf, Build, > 20 % fehler, Gates, Push, Live-Stand > 1 Tag
+ * hinter.
+ */
 export function assessRun(
   r: NightlyReport | undefined,
   ctx: { live: LiveStatus; gates?: StepOutcome; push?: StepOutcome },
@@ -299,6 +308,7 @@ export function assessRun(
     if (r.abort) red.push(`Abbruch: ${r.abort} (Auth oder Nutzungslimit)`);
     if (r.brake) red.push(`Bremse erreicht: ${r.brake} (E8)`);
     if (r.budgetHit) red.push("Zeitbudget erreicht (RUN_BUDGET_MIN)");
+    if (r.errors?.length) red.push(`Fehler im Lauf: ${r.errors.join("; ")}`);
     if (!r.build.written) red.push(`Build abgebrochen: ${r.build.errors.join("; ")}`);
     const total = Object.keys(r.results).length;
     const failed = countOf(r, FAILED);

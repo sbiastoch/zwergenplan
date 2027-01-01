@@ -35,7 +35,7 @@ import {
 import { type DetailPages, isUnseen, withDetails } from "../lib/details.ts";
 import { settleDisputes } from "../lib/disputed.ts";
 import type { CallRecord, ExtractKeyParts, Extractor } from "../lib/extract.ts";
-import { renderFetchMarkdown, runLimited, unitTexts } from "../lib/fetch.ts";
+import { reasonOf, renderFetchMarkdown, runLimited, unitTexts } from "../lib/fetch.ts";
 import { type Gaps, gapsOf } from "../lib/gaps.ts";
 import { rereadUnits } from "../lib/id-gate.ts";
 import type { Judge } from "../lib/judge.ts";
@@ -188,7 +188,7 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
   let archived = 0;
   const inputDir = join(o.runDir, "fetch");
   /** Archiv, Eingaben und Bericht, sobald alle Seiten da sind */
-  const saveFetched = (fetched: Delivery): Delivery => {
+  const saveFetched = (fetched: Delivery): void => {
     // gleich nach dem Abruf: Das Archiv liegt so auch vor, wenn später das Modell oder der Build scheitert (Plan 0066, E3)
     rawPages = archive(fetched);
     archived = kept.length;
@@ -211,12 +211,26 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
         robotsExceptions: robotsExceptionStats(),
       }),
     );
-    return fetched;
   };
 
   const results: Record<string, ProviderState> = {};
   const calls: CallRecord[] = [];
   const warnings: Record<string, string[]> = {};
+  const errors: string[] = [];
+  /** Der Lauf liest und baut trotzdem zu Ende, der Bericht wird rot */
+  const failed = (what: string, e: unknown) => {
+    const error = `${what}: ${reasonOf(e)}`;
+    console.error(`✗ ${error}`);
+    errors.push(error);
+  };
+  /** Was neben den Daten liegt, hält weder Lesen noch Build auf (Plan 0104, E12) */
+  const store = (what: string, save: () => void) => {
+    try {
+      save();
+    } catch (e) {
+      failed(`Ablage ${what}`, e);
+    }
+  };
   const controller = new AbortController();
   /** Zeitbudget oder Bremse: Was die langsamen Hosts noch brächten, läse niemand mehr */
   const readingOver = new AbortController();
@@ -267,8 +281,12 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
     deliver = resolve;
   });
   const fetching = fetchAll(plan, catalog, o.today, {
-    untilMs: fetchUntil(o.budgetMin),
-    signal: AbortSignal.any([controller.signal, readingOver.signal]),
+    until: { untilMs: fetchUntil(o.budgetMin), signal: AbortSignal.any([controller.signal, readingOver.signal]) },
+    providerFailed: (id, reason) => {
+      results[id] = "fehler";
+      warnings[id] = [`Abruf gescheitert: ${reason}`];
+      failed(`Abruf von ${id}`, reason);
+    },
     ready: (part) => {
       early = delivered(part);
       deliver(early);
@@ -279,11 +297,14 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
     .catch((e: unknown) => {
       // Programmfehler bei den langsamen Hosts: Ihre Anbieter behalten ihren Stand, die übrigen werden gelesen
       if (!early) throw e;
-      console.error(`✗ Abruf der langsamen Hosts: ${e instanceof Error ? e.message : String(e)}`);
+      failed("Abruf der langsamen Hosts", e);
       for (const { id } of plan.providers) if (!early.inputs[id]) results[id] = "fehler";
       return early;
     })
-    .then(saveFetched);
+    .then((all) => {
+      store("des Abrufs", () => saveFetched(all));
+      return all;
+    });
   const work = workOf(await Promise.race([first, fetching])).filter((w) => !hasNewPage(w));
   const begun = new Set(work.map((w) => w.provider.id));
   const later = fetching.then((all) =>
@@ -367,7 +388,7 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
   const fetched = await fetching;
   await detailPages.close();
   // Für die Güteprüfung (Plan 0075, E1): was der Leser je Einheit vor sich hatte. Erst jetzt sind die Detailseiten da
-  writeJson(join(inputDir, "einheiten.json"), unitTexts(fetched.inputs, details));
+  store("der Einheiten", () => writeJson(join(inputDir, "einheiten.json"), unitTexts(fetched.inputs, details)));
   // Detailseiten kamen erst beim Lesen dazu (Plan 0070, E2)
   if (kept.length > archived) rawPages = archive(fetched);
   // Auch die zuletzt laufenden Anbieter können die Grenze reißen (E8: erreicht → rot)
@@ -545,6 +566,7 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
     readings,
     calls,
     warnings,
+    ...(errors.length > 0 ? { errors } : {}),
     cached,
     ...(abort ? { abort } : {}),
     ...(stepAbort ? { stepAbort } : {}),

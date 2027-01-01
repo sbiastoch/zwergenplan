@@ -165,7 +165,7 @@ export function crawlFetcher(scope: CrawlScope, deps: CrawlDeps): (url: string) 
         cost += 1;
         // Abstand je Host am Ziel, nicht am Ausgangspunkt der Weiterleitung (m4)
         const r: FetchedPage = await queued(res.finalUrl, () =>
-          deps.browser.render(res.finalUrl, undefined, deps.untilMs),
+          deps.browser.render(res.finalUrl, undefined, deps.untilMs === undefined ? {} : { untilMs: deps.untilMs }),
         );
         if (r.status >= 400) return http(url, res.finalUrl, r.status, cost, "Browser: ");
         return {

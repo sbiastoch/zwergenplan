@@ -9,7 +9,7 @@ import {
   STADT_VK_KEYWORDS,
   StadtVkResponse,
 } from "../lib/sources/stadt-vk.ts";
-import { fetchJson, withParams } from "./http.ts";
+import { fetchJson, type Until, withParams } from "./http.ts";
 
 /** Eine Zeile je Fehler – Zod-Fehler sonst über Dutzende Zeilen. */
 function shortError(e: unknown): string {
@@ -35,9 +35,6 @@ async function pool<T, R>(items: readonly T[], size: number, fn: (item: T) => Pr
   );
   return out;
 }
-
-/** Frist einer Anfrage (`httpTimeIn`), enger als die des Laufs; ohne gilt nur diese */
-export type Until = { untilMs?: number };
 
 async function stadtVk(from: string, to: string, until: Until): Promise<SourceResult> {
   const warnings: string[] = [];
