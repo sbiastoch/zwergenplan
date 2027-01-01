@@ -470,7 +470,7 @@ Der Bericht nennt den Ausgang: „Zweiter Blick (opus): …“, die Kostentabell
 
 **Späterer Versuch.** Bleibt der Einwand offen, weil der Richter das Urteil bestätigte oder der Aufruf scheiterte, liest der Nachtlauf die Seite 28 Tage nach ihrer letzten ganzen Lesung wieder ganz, auch wenn sie unverändert ist (`isSecondLookDue`, `lib/refresh.ts`). Scheitert das drei Nächte lang, ruht es wieder vier Wochen, denn solange eine ganze Lesung verlangt ist, kommt auch Neues von der Seite nicht an. So kommen auch ältere Fälle nach spätestens vier Wochen an die Reihe.
 
-**Warum nur bei diesem Einwand.** In den 79 Laufberichten, die vorlagen, blieb er bei drei Düsseldorfer Anbietern offen: beim Puppentheater Helmholtzstraße und bei der SFD fehlten wirklich Angebote, beim Schauspielhaus war das Urteil richtig („Kitavoraufführung“, eine geschlossene Vorstellung). Die übrigen Einwände sind fast immer falscher Alarm („Babysitter-Führerschein“, „Miniclubraum“) und lösen keinen dritten Aufruf aus. Das hält die Mehrkosten klein.
+**Warum nur bei diesem Einwand.** In den 79 Laufberichten, die vorlagen, blieb er bei drei Düsseldorfer Anbietern offen. Bei der SFD fehlten wirklich Angebote. Beim Schauspielhaus war das Urteil richtig („Kitavoraufführung“, eine geschlossene Vorstellung), beim Puppentheater Helmholtzstraße ebenso: Die fraglichen Stücke sind ab 3 Jahren, und das Alter unter 3 steht nur im Satz „Kinder unter 3 Jahren … haben noch keinen Einlass“. Die übrigen Einwände sind fast immer falscher Alarm („Babysitter-Führerschein“, „Miniclubraum“) und lösen keinen dritten Aufruf aus. Das hält die Mehrkosten klein.
 
 **Umsetzung:** `droppedLines` (`lib/complaints.ts`), `withFindsAt` (`lib/answer.ts`), `askPart` (`lib/run-reading.ts`), `recheckModelOf` (`io/extract.ts`). Tests in `lib/run-reading.test.ts`: gefunden, bestätigt, gescheitert, Limit, nur anders aussortiert, nichts anderes fällt weg oder kommt dazu, ein bekanntes Angebot bleibt, ein Fund mit falschem Tag zählt nicht, auch nicht statt dreier Einwände, eine Überschrift bringt nichts doppelt, Seite in Teilen, und kein dritter Aufruf bei anderen Einwänden. Mit unbelegtem Ort: `lib/run-reading-places.test.ts`. In `lib/refresh.test.ts`: Der zweite Versuch nach einem Einbruch bleibt; der spätere Versuch kommt nach 28 Tagen, ruht nach drei Nächten und kommt nicht bei anderen Einwänden. `pnpm verify` grün, E2E entfällt (nur Pipeline).
 
@@ -493,6 +493,8 @@ Bestanden ist sie, wenn der zweite Blick mindestens einmal lief, „Bambinis in 
 - Wie gut Opus liest, ist unabhängig davon gemessen (`evals/results.md`, 2026-10-27, Effort high): Es fand 98 bis 100 % der erwarteten Termine.
 
 **Abnahme:** ein Nachtlauf live für die SFD ’75 und das Puppentheater Helmholtzstraße mit `neu_lesen`. „Bambinis in Action“ steht danach in der App, beim Puppentheater fehlt kein Stück, das die Seite ab einem Alter unter 3 nennt.
+
+**Erfüllt am 2027-01-01** (Nachtlauf 53198752772, Commit `04088f6d`): 947 → 948 Angebote, neu ist „Bambinis in Action“ (`e7z68fsv`, mittwochs 16 Uhr in der TH Niederheid). Das Puppentheater zeigt alle 25 Termine seiner drei Stücke ab 2,5 Jahren. Die übrigen fünf Stücke sind laut ihren Seiten ab 3 Jahren oder vorbei.
 
 ## Nachtrag 5: Gleich weiter nur, wenn die Etappe etwas brachte (2027-01-01)
 
