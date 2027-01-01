@@ -7825,6 +7825,34 @@
       address: Große Weinmeisterstraße 49b, 14469 Potsdam
       district: Nauener Vorstadt
       geo: { lat: 52.4154147, lon: 13.0622603 }
+- id: ev-kirchengemeinde-gross-glienicke
+  publicId: ncw99xhl
+  role: anbieter
+  region: potsdam
+  name: Ev. Kirchengemeinde Groß Glienicke – Baby-Kirchen-Lieder-Singen
+  url: https://www.kirche-gross-glienicke.de/wir/fuer-uns-kinder
+  programme:
+    - url: https://www.ekbo-termine.de/veranstaltungen?vid=2609&itemsPerPage=100&q=Baby-Kirchen-Lieder
+      kind: html
+      use: termine
+    - url: https://www.kirche-gross-glienicke.de/wir/fuer-uns-kinder
+      kind: html
+      use: info
+      hint: Beim Baby-Kirchen-Lieder-Singen gelten Wochentag und Termine aus dem Kalender (montags), nicht freitags wie auf dieser Seite
+  availability:
+    shown: nein
+  verified: 2027-01-01
+  notes:
+    - Von Hand aufgenommen beim Abgleich mit dem Kalender der Landeskirche. Die Website nennt noch freitags, der Kalender ab 11. Januar 2027 jeden Montag mit Ferienpausen.
+  age:
+    minMonths: 0
+    maxMonths: 18
+  venues:
+    - id: ev-kirchengemeinde-gross-glienicke
+      name: Ev. Gemeindezentrum Groß Glienicke
+      address: Glienicker Dorfstraße 12, 14476 Potsdam
+      district: Groß Glienicke
+      geo: { lat: 52.469221, lon: 13.108273 }
 - id: buergerhaus-bornim
   publicId: 536azl8f
   role: anbieter
