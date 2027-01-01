@@ -1,0 +1,220 @@
+{
+ "version": 2,
+ "units": {
+  "kandidaten": {
+   "events": [
+    {
+     "providerId": "ev-kornburg",
+     "venueId": "ev-kornburg",
+     "title": "Krabbelgruppe Krabbelzwerge (Mi, 0–30 Monate)",
+     "summary": "Regelmäßiger Vormittagstreff für Kinder bis etwa 30 Monate im evangelischen Gemeindehaus Kornburg, mit Spielen, Entdecken und Austausch für die Eltern. Neue Familien sind willkommen; Kontakt über die Krabbelgruppenleitung.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "krabbelgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8381737",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8381737",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 30
+     },
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-13T10:00",
+        "end": "2027-01-13T11:30"
+       },
+       {
+        "start": "2027-01-20T10:00",
+        "end": "2027-01-20T11:30"
+       },
+       {
+        "start": "2027-01-27T10:00",
+        "end": "2027-01-27T11:30"
+       },
+       {
+        "start": "2027-02-03T10:00",
+        "end": "2027-02-03T11:30"
+       },
+       {
+        "start": "2027-02-17T10:00",
+        "end": "2027-02-17T11:30"
+       },
+       {
+        "start": "2027-02-24T10:00",
+        "end": "2027-02-24T11:30"
+       },
+       {
+        "start": "2027-03-03T10:00",
+        "end": "2027-03-03T11:30"
+       },
+       {
+        "start": "2027-03-10T10:00",
+        "end": "2027-03-10T11:30"
+       },
+       {
+        "start": "2027-03-17T10:00",
+        "end": "2027-03-17T11:30"
+       },
+       {
+        "start": "2027-04-07T10:00",
+        "end": "2027-04-07T11:30"
+       },
+       {
+        "start": "2027-04-14T10:00",
+        "end": "2027-04-14T11:30"
+       },
+       {
+        "start": "2027-04-21T10:00",
+        "end": "2027-04-21T11:30"
+       },
+       {
+        "start": "2027-04-28T10:00",
+        "end": "2027-04-28T11:30"
+       },
+       {
+        "start": "2027-05-05T10:00",
+        "end": "2027-05-05T11:30"
+       },
+       {
+        "start": "2027-05-12T10:00",
+        "end": "2027-05-12T11:30"
+       },
+       {
+        "start": "2027-06-02T10:00",
+        "end": "2027-06-02T11:30"
+       },
+       {
+        "start": "2027-06-09T10:00",
+        "end": "2027-06-09T11:30"
+       },
+       {
+        "start": "2027-06-16T10:00",
+        "end": "2027-06-16T11:30"
+       },
+       {
+        "start": "2027-06-23T10:00",
+        "end": "2027-06-23T11:30"
+       },
+       {
+        "start": "2027-06-30T10:00",
+        "end": "2027-06-30T11:30"
+       },
+       {
+        "start": "2027-07-07T10:00",
+        "end": "2027-07-07T11:30"
+       },
+       {
+        "start": "2027-07-14T10:00",
+        "end": "2027-07-14T11:30"
+       },
+       {
+        "start": "2027-07-21T10:00",
+        "end": "2027-07-21T11:30"
+       },
+       {
+        "start": "2027-07-28T10:00",
+        "end": "2027-07-28T11:30"
+       },
+       {
+        "start": "2027-09-15T10:00",
+        "end": "2027-09-15T11:30"
+       },
+       {
+        "start": "2027-09-22T10:00",
+        "end": "2027-09-22T11:30"
+       },
+       {
+        "start": "2027-09-29T10:00",
+        "end": "2027-09-29T11:30"
+       },
+       {
+        "start": "2027-10-06T10:00",
+        "end": "2027-10-06T11:30"
+       },
+       {
+        "start": "2027-10-13T10:00",
+        "end": "2027-10-13T11:30"
+       },
+       {
+        "start": "2027-10-20T10:00",
+        "end": "2027-10-20T11:30"
+       },
+       {
+        "start": "2027-10-27T10:00",
+        "end": "2027-10-27T11:30"
+       },
+       {
+        "start": "2027-11-10T10:00",
+        "end": "2027-11-10T11:30"
+       },
+       {
+        "start": "2027-11-17T10:00",
+        "end": "2027-11-17T11:30"
+       },
+       {
+        "start": "2027-11-24T10:00",
+        "end": "2027-11-24T11:30"
+       },
+       {
+        "start": "2027-12-01T10:00",
+        "end": "2027-12-01T11:30"
+       },
+       {
+        "start": "2027-12-08T10:00",
+        "end": "2027-12-08T11:30"
+       },
+       {
+        "start": "2027-12-15T10:00",
+        "end": "2027-12-15T11:30"
+       },
+       {
+        "start": "2027-12-22T10:00",
+        "end": "2027-12-22T11:30"
+       },
+       {
+        "start": "2028-01-12T10:00",
+        "end": "2028-01-12T11:30"
+       },
+       {
+        "start": "2028-01-19T10:00",
+        "end": "2028-01-19T11:30"
+       },
+       {
+        "start": "2028-01-26T10:00",
+        "end": "2028-01-26T11:30"
+       }
+      ]
+     },
+     "via": "evtermine"
+    }
+   ],
+   "inputHash": "cc0b5d84e8c0fb4a02a6a1b6a9dfcb1efac5fcdbeea3c9e25d31ffe64c08c51e",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T17:08:12+01:00",
+   "changedAt": "2027-01-01T17:08:12+01:00",
+   "sources": [
+    "evtermine"
+   ],
+   "read": {
+    "whole": "2027-01-01T17:08:12+01:00",
+    "until": "2028-01-01",
+    "excerpt": "36ca77c7f236bf99",
+    "lines": "amNtw7l1SCT5pgmUBx0Grl0YPTV2HosPa5TSPk6by-pWL0phKNz3xawYmWcVrcZJw__0KAHiqfdguQWgeEVh62QTnKGaRH_IK9v_bxWDhohxdeDEHjKKQFx2dz1tQSzYEpvS7pIChjaToXOE2c9Tz7LnkVoieJFiqurBbODlhwTolLpjkyyomRUHsWpDGnZa-zsvUX2k0DL0UWV02GG1OR4O2whJzTPpecH7Kr7spiV5s5K0M_5_Uk1QAD7O3nywyG",
+    "at": [
+     "2-43"
+    ]
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ }
+}

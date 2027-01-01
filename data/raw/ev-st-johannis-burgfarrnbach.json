@@ -1,0 +1,242 @@
+{
+ "version": 2,
+ "units": {
+  "kandidaten": {
+   "events": [
+    {
+     "providerId": "ev-st-johannis-burgfarrnbach",
+     "venueId": "ev-st-johannis-burgfarrnbach",
+     "title": "Krabbelgruppe für jüngere und ältere Babys",
+     "summary": "Offene Krabbelgruppe im Gemeindehaus St. Johannis für Babys und Krabbelkinder mit ihren Eltern, zum Spielen und Austauschen. Wöchentlich montags.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "krabbelgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8382669",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8382669",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-11T10:00"
+       },
+       {
+        "start": "2027-01-18T10:00"
+       },
+       {
+        "start": "2027-01-25T10:00"
+       },
+       {
+        "start": "2027-02-01T10:00"
+       },
+       {
+        "start": "2027-02-08T10:00"
+       },
+       {
+        "start": "2027-02-15T10:00"
+       },
+       {
+        "start": "2027-02-22T10:00"
+       },
+       {
+        "start": "2027-03-01T10:00"
+       },
+       {
+        "start": "2027-03-08T10:00"
+       },
+       {
+        "start": "2027-03-15T10:00"
+       },
+       {
+        "start": "2027-03-22T10:00"
+       },
+       {
+        "start": "2027-03-29T10:00"
+       },
+       {
+        "start": "2027-04-05T10:00"
+       },
+       {
+        "start": "2027-04-12T10:00"
+       },
+       {
+        "start": "2027-04-19T10:00"
+       },
+       {
+        "start": "2027-04-26T10:00"
+       },
+       {
+        "start": "2027-05-03T10:00"
+       },
+       {
+        "start": "2027-05-10T10:00"
+       },
+       {
+        "start": "2027-05-17T10:00"
+       },
+       {
+        "start": "2027-05-24T10:00"
+       },
+       {
+        "start": "2027-05-31T10:00"
+       },
+       {
+        "start": "2027-06-07T10:00"
+       },
+       {
+        "start": "2027-06-14T10:00"
+       },
+       {
+        "start": "2027-06-21T10:00"
+       },
+       {
+        "start": "2027-06-28T10:00"
+       },
+       {
+        "start": "2027-07-05T10:00"
+       },
+       {
+        "start": "2027-07-12T10:00"
+       },
+       {
+        "start": "2027-07-19T10:00"
+       },
+       {
+        "start": "2027-07-26T10:00"
+       },
+       {
+        "start": "2027-08-02T10:00"
+       },
+       {
+        "start": "2027-08-09T10:00"
+       },
+       {
+        "start": "2027-08-16T10:00"
+       },
+       {
+        "start": "2027-08-23T10:00"
+       },
+       {
+        "start": "2027-08-30T10:00"
+       },
+       {
+        "start": "2027-09-06T10:00"
+       },
+       {
+        "start": "2027-09-13T10:00"
+       },
+       {
+        "start": "2027-09-20T10:00"
+       },
+       {
+        "start": "2027-09-27T10:00"
+       },
+       {
+        "start": "2027-10-04T10:00"
+       },
+       {
+        "start": "2027-10-11T10:00"
+       },
+       {
+        "start": "2027-10-18T10:00"
+       },
+       {
+        "start": "2027-10-25T10:00"
+       },
+       {
+        "start": "2027-11-01T10:00"
+       },
+       {
+        "start": "2027-11-08T10:00"
+       },
+       {
+        "start": "2027-11-15T10:00"
+       },
+       {
+        "start": "2027-11-22T10:00"
+       },
+       {
+        "start": "2027-11-29T10:00"
+       },
+       {
+        "start": "2027-12-06T10:00"
+       },
+       {
+        "start": "2027-12-13T10:00"
+       },
+       {
+        "start": "2027-12-20T10:00"
+       },
+       {
+        "start": "2027-12-27T10:00"
+       }
+      ]
+     },
+     "via": "evtermine"
+    },
+    {
+     "providerId": "ev-st-johannis-burgfarrnbach",
+     "venueId": "ev-st-johannis-burgfarrnbach",
+     "title": "Minigottesdienst XL – kindgerechter Gottesdienst für Familien",
+     "summary": "Kindgerechter Gottesdienst im Gemeindehaus St. Johannis für Familien mit kleinen Kindern von 0 bis 6 Jahren.",
+     "category": "treffs-cafes",
+     "topics": [
+      "krabbelgottesdienst"
+     ],
+     "format": "einmalig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8382660",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8382660",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-31T11:00",
+        "end": "2027-01-31T13:00"
+       }
+      ]
+     },
+     "via": "evtermine"
+    }
+   ],
+   "inputHash": "2b4168c9fc3d2dae8a327b2898d345ff7df9fd37d0d90ab816938f43181c5470",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T17:08:12+01:00",
+   "changedAt": "2027-01-01T17:08:12+01:00",
+   "sources": [
+    "evtermine"
+   ],
+   "read": {
+    "whole": "2027-01-01T17:08:12+01:00",
+    "until": "2028-01-01",
+    "excerpt": "ad012ddf625537d2",
+    "lines": "miyykaAZXwUE9ZPCb0_b4-CwwWX1B9PYNpEKe6khu1D02OLRVULtPgI7Z1l60A3azaZ63xCvNPLLUViAeJNE2MuOYBjrxyPiM_BGfD9YeiqWzaalQXLD7xzTuowB9JZuXJU8q3S2ejoU0UwximIbOk40lLySquXGcSthZWsI1v-PoqTREv8R_8yDSxJahO_TppqAU4eyD0BgIdl7K2IOatzSLM-UErS62jzV2ernDwNVNnooJ1VVovqlFygijhwydN64wzOcHUalLPznoYcLUDrSJ-xQCV90TYhzVb0KIv8oybkqe-rFdul3TFp1VHMYoWipZbVAKT",
+    "at": [
+     "2-53",
+     "54-55"
+    ]
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ }
+}

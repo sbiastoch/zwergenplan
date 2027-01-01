@@ -1,0 +1,392 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.oberasbach-evangelisch.de/system/files/dateien/oa_gb_8_web.pdf": {
+   "events": [
+    {
+     "providerId": "ev-oberasbach",
+     "venueId": "ev-oberasbach",
+     "title": "Krabbelgruppe Mittwochvormittag (St. Markus)",
+     "summary": "Spielen und Austausch für Eltern mit Krabbelkindern im Gemeindehaus St. Markus. Zeiten laut Gemeindebrief Herbst 2026, vor dem Besuch bitte bestätigen.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "krabbelgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.oberasbach-evangelisch.de/system/files/dateien/oa_gb_8_web.pdf",
+     "sourceUrl": "https://www.oberasbach-evangelisch.de/system/files/dateien/oa_gb_8_web.pdf",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "09:30",
+      "end": "11:00",
+      "from": "2027-01-06"
+     }
+    },
+    {
+     "providerId": "ev-oberasbach",
+     "venueId": "ev-oberasbach-st-stephanus",
+     "title": "Krabbelgruppe Mittwochnachmittag (St. Stephanus)",
+     "summary": "Spielen und Austausch für Eltern mit Krabbelkindern im Gemeindehaus St. Stephanus. Zeiten laut Gemeindebrief Herbst 2026, vor dem Besuch bitte bestätigen.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "krabbelgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.oberasbach-evangelisch.de/system/files/dateien/oa_gb_8_web.pdf",
+     "sourceUrl": "https://www.oberasbach-evangelisch.de/system/files/dateien/oa_gb_8_web.pdf",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "15:00",
+      "end": "16:30",
+      "from": "2027-01-06"
+     }
+    },
+    {
+     "providerId": "ev-oberasbach",
+     "venueId": "ev-oberasbach-st-lorenz",
+     "title": "Eltern-Kind-Treff freitags (St. Lorenz)",
+     "summary": "Offener Treff für Eltern mit kleinen Kindern im Gemeindehaus St. Lorenz. Zeiten laut Gemeindebrief Herbst 2026, vor dem Besuch bitte bestätigen.",
+     "category": "treffs-cafes",
+     "topics": [
+      "elterntreff",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.oberasbach-evangelisch.de/system/files/dateien/oa_gb_8_web.pdf",
+     "sourceUrl": "https://www.oberasbach-evangelisch.de/system/files/dateien/oa_gb_8_web.pdf",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "09:30",
+      "end": "11:00",
+      "from": "2027-01-01"
+     }
+    }
+   ],
+   "inputHash": "5328a06b7455227a08535c14ed65d6fc5f4ba9f4b12e61e6fe00c62d5a1fc28d",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T17:08:12+01:00",
+   "changedAt": "2027-01-01T17:08:12+01:00",
+   "read": {
+    "whole": "2027-01-01T17:08:12+01:00",
+    "until": "2028-01-01",
+    "excerpt": "f5b2242ff2fe5364",
+    "lines": "xf0PBeyob1Uy_LHyzNq16etR3jKxpBeRkgKLSYUQqjm1rXs7KfhQj555GabCmdvhDfdbWT5URJdT_gCPRrITvm9Vrdyl5X3Idz4MBIa4ayc_qGlWAXWtakBfBgFr9weRkgKLm1rXs77BaMVaz6mHFOfrIJtERUhXaqYOsuyY862mG1fI5sIAK3rKloAmLCDAj9toS9dF9YBm83Zlf0Jlbh3czLJ_A_mpM0uJeo-gVLmX-x48Ml7s-dbCvvJ85ag--t-9Oofk83Zlf0i1Aw4rT4hlq-T4hlq-T4hlq-BPnVArNos0RmD09td3rRNFHM8pQwYpzAZAdkuKYFGSu99octz7LNbUPncp_KG3QaxSEBWui8n0UNLtbT9nmKRDCZFWgrj_fEx7dR0y7YFOUnDxjGw7QWOSqCzy0w3dd4GlWT_bYe1zy4oDe0PAtwlgh7ZDubMU2GMkpvYPHXWqxQpuocfMmF1ncDzZtpWavJQNmVe0HIJN5kN7cs9RUsenlzvA1FevNHU6vhdhemVrkSihjAv23AvXYNVxe8pag1tDeMdzU1OwdE255QYFkPdOe6RObQ4-D31onkwfEOwe1yBxKl__upxolny3eOaiT6hWpFxMl10GWNFg_fIqi56VDhqpIKKUcYGJJOjUc9ckxVZvPsm37srZ-yt0e4WUjNvMGDc8yYIEjPJlRDKVm3qJDHP2M_Wy1HNeOiWtakBfnrWzGvrggyDJeO8bLBkV2eml2uyFX4c8uViS771NKEZfq9Z8_MZ69u71iMs-LRWQ465Rrp-Veuz9_gMctqaSUvA7DiGWEUskk074KhvMG4crDGyC9KaY_jlD6UGTC22cRRW1L70RX9P0fhVo91Z7Nl29gwQ9OZr6mEpr4kVPAGfMtEwKNA2vzZxx_cVctH_o59viyKmHP5DwS10OTkjiLng-dD-zVjIBwaQmooQNF6-GqRbSxKuu3bjeAP6pGWo0Db9DL6T_W9qaLP-XK1-8FBIucZ92880-U0igli4QSLPDnPZFzPowe5pwYj1TEDWnwGtPowKVKAJhR54QLtwZZw0DoddcPAr3YQjiHXa1KdEr97J3dfQXMiH-b0zY2HKzd61GSwkxu7Chn8D2eHEIRalB_XR1wgzx4AFO1C9aXp6jjzoZTESQxhr4ezBkZ1K8ZhOBBJAE5M0m8vyAdSSJpnA1M0sAuqH0jZqxbUKxD-47WznhPPmDjXrkOMWKYzlhlfPuFaKuQxvhKTseZs8W6x9tH-zy6MKQDRZC7POlino2dJ5Vh45EQUC9lReRkgKLTgdAhWGlykb6F-A4-nwRr0VyD8O_TVGH2YrPBRMrHYKW_IV0c18p1gweuVdgSPMPP3LyxeMXql-3bOD4byieUbCwO9lww_DgdOnDUl780kxqKW_yOC0OO9IUHYYDntOuiLwib1ZIDFWClnU0WzOLS9_oAuOdGqc8s0sdwfhM3hmakIREfg2G46wcVK_oAuOdQhsG2h918ToIuYJckLOclNVU4vjAWk9NEWV9j9JvCFAksEe_dBEV5RwcD3k61OXiJ479ey_pZt16WEE2timUaxOf-06tDM0mJW5I3mAMYG6I4LyUL8PTwqL7UE9S9fF0AEmFQM2XEHb1s3c4kpDZMrOzySP_PsRIpo7TcJNCR5eZBt0Q0oGi-6FsxacHpuaLCyeut7Iior_GsK2yhc5j6rGpfGtEeh0gBgIFSyJ3d97BaMVa0nJE0Yram0JuO2OHggdptYYA3Bhqt__F061TvlvcWI4bEM_xN4jdxRM4Ah1Yj0hkeu2DcVLE1gVCdxQ_q-jyL3c87_WpotQr1ZgS899w47RTMbfvfpQ4OdmxCvk8bqATpeLqLTDrC3R6kwuytN1aBISvhL3A3JOw4X5XrKtBBCl7oc6mJ-V5DurJXY6Y3pJCSrZ0-8rN-J2O7bgWXvRaOtB2gDVRtTY8WeG6m5EfmqlFhF80aMHlMvvgCVtCEQ4u2B-HZkih6tPaHzh9sC_WmKu_28wg8Y05LQCIRUV3ciuo_34Mz6zGlFDp7-a8YJDKdOsUEsPsJdXpNY1c4z0eBYMXXc_GBzVQQySYUQqjR1DuZnN1X0jtkyrv5eqxBWVZhM5QEqAZCBmbeaNkE3tpxlgPVyu_RegDVRtTZXjOJX5-GwxO7y0SfefkMfvXnOtArl4FOHRY1vAfO2HP8fyaI4ujJWNAwIPiYlde3ohGzLyGgUuZZ2d6_p0jvkOFTTZ3MZY9KDZHFUxCL2K4hWs4TdPOYZfgJDWdu4hxhR_-twUp-K10OEGz9R4-cJrua5u6NTzfO80F60bc59oq4s08Haex_JSQ7eJtSAXCy8NsHudZz6ZNMpXYczm045yqg8Tey-Fy2kmjeI7rJlWGi8rmZ_eg2driLdSVl_pBFB_oPD5408isXLERM_0S3dFDLVC2xsVUOItQy8bD6ntnU--FlIkDgand2XbKXvHpc88N5_bAEXfI5sIANQzy54qYW0qIlv8mT6ogx3Z6x1BCQznPTMFRQq0vha455Alu3aX6phwOkBBxOYrHo5MT3Tztr3GUKvRzzLbX5zKTtIuYW9TpoB77dRX6LzEgR4mhJ5PbvqoTR8OB1qKG49ITvdM5kPF35-obKbj9EjdAtLjaQ89s7a-fk1DGItNerg2rN351m--EHeYsv_4plJ0PuEr_Q9BJ1uXtDJfeiOnnE1vlmYnVNwDgOihUqvec5yr7l8QUy-qGN9ng0RRKyzxqezFZALWDnthh6OuXb6TSF9med_19_E2d7mlc0L7pFwmrAt3Imo07wWqvPgK9PuRNaPPJCS1pO_n8slrnVu7RXiXi7nRPVUkTdH8OFRgbzTv8r2qQObnjNevTFtepftrzB1nNTd5ml-wU_BGq1ApoxWtVtaylOJS8YT_EnPuo87b3tKBjdrYv5IodfSf27MpZ9xCpYQ8_zL0Ww0DgLMPm7qlHRvyx8GVmaeoY5btyNH6-xx4smecvX-1-plHcxefHSz3nSRWoU5NRWYGeQT0tARYoVtZTHL8yNkCgHLMIptDOqjkt8Vd18WaKrbDzEe8xxOYN4DcP1oLiwKPf5XOTX8T3rCu86bfykoLqAc6vH-cKq3a-jOy4U2N4S3T1hkslPXUPt2TUHXCoZU_Om8MBRWYkiWY59PcpNSTnD_SgUXPlRitGVsXzwCHMM9jEzNSAvSNYfdqsFPO6kPS6Esn-c_8X5Dcj7bUf1_bYTCvi04fcOlyaX8JYVJNIPCxbvVUY5WJWrxonzTKxv8MdLrV6FuYdlm7FoWpBgDVRtTagmNQ4eQJpm-jJg8wmtRie4E9bbLYtp-vSLlN27YF3dReQgrOqv8yB6zKSE4RGUpPNJYeMRSdZc7pBh_mk8xu0VM2NwkxyTgbhV4UPt_Y_VZmxrs0WSDd05LmbOpaETuIjfpBXUBF-eXtkNGUKhAr_OXMThI89AvXdMEnf7MO8wIKaIRrSERnbwIYN8_k6V4MaGXCLtn-EKvewlEq4mR11Wx5n6xoPWkb9i0N2VM75WziMWoIw9E4VT0wj90YZ1FW0bgafXaYj3-FrM8gPYipzVaKmOoKRcRDb7-Aky0QZsyVic_RGCjaXTvvoKkfbQp_OdjuVseziZLCiwERm90v0gVDhg6WqyemZO9qmXfMGWPxnqE5TtDDumrUi_ioBdULGJCMsfrIJtEs7eQiLFmju49bAyOk6FNeARZBukxt_UNg2PMjIau4nNlG8Y0gDVRtTb_QVJ9XmcYGChYk4LcWl4gy4a8dnpKRnmbnOMVvma7ceIVYTe0nQ6FiARZ-QRuN-39RsHb4V8353DP1lAPKIAiVMhap0SGFy8W8ZonoIo1t50xir5sGgg_lpmj7BBZV_gh-Wt3KhkJbXqgVUiiRr13UireqmMl5YSkY0oh7ka_Rp08WQ00k8t-_HTCAos3yoioDQ4sfMjKMEI2Udh7krITTkYMgBTyUOXKHGmj7BBZV_gh-WxCLWMmQkN_ztBkizFmOEIqlqpkWVpW0fhSXFuNa9JNUVRPoXiajnS3xWYD5BNyvMY782Y7SXOPNGy49La_XZa-0AcWUiSY3qC2m998iajnS3xWYD5BEme_BQVMXkavgVTB62sIyYj06WzKDyeo-t293M8qbsLLRYmgJ1qpuODCadqGV_gh-WPDw6y1s5E-2vgtd6_GaR2U6UiajnS3xWYD5BjvZBhbd8oO9kFMaAf2vof2O1ngVZFE0xir5siajnS3xWYD5Bfhs4vsrpOTJNmJfJWYXSgde_Mu8hnM9FYADxqYReTsY2IBF0DCadqGxWYD5B6ql0-uGcPLscnK8ucEGRAdK0eOQ14IdjXMgmo6ONuF9GplGbiajnS3xWYD5Bmj7BBZJrYwqRmj7BBZV_gh-WXDJcTyUS0pdu41Ithia8dnpKGVgeJ9zWA346nVLzDo9DUX1HnVLzDoAAdInNlXTyi7vXO5Yr1UlhUxlXTyi7mZniDSU6RChW4PTMBGqCyO9EqC8l6UXhij2oJMoVktXhij2o358LeOPRBTIBrap7Bo3GdIPjKKNpwwrZ6HuWTDwwMBJMoVktJMoVkt358LeOPRBTIBrap7BoozHsLFKKNpwwrZ6HuWTDwwMB358LeOhWzJnYPRBTIBrap7BoJM1ipFWClnU0dfqav2EfH8lu9sqUEijRqO5sCTSLS-fzBS1XQdptYriKmwPyiKmwPyP0TJQmB81i9o4_1xtFx-KAz_0bPUxwB81i9o4_1xtFx-KAz_ExG70uoNwGT-oNwGT-DFI9icoNwGT-Bz8hdZd8lqyNd8lqyNd8lqyNUd8eOkYsZqeloNwGT-kR7o0QFjsUoDrH4kgTZ_JpkzBMkl9caEiIwOjjBiB8uFEi6sl3wyuc3FJVxckQorPsgc50iZGY8RnRetHAiAGPIwB0Plr7bgcjjEt2WfPDesKXJs0M4aPwTiRcqEVARcqEVAoz4lV2yaFm5I9sK1A0nODgfMSkTcFTzLJ_A_AkKc7l5bo4fyXYH0YIn_N5RenYLNEesjmNQoGZ8sSl5bo4fypti_Mkl6auKhBhh78DD6kWQdpV8n7dOm3cx_CljjfmGZenGC9ECiQDKEvT_XYidb8Xnp5eEiSJ-_tB-nqa22s72GsQOHZnpeePP843LA4ay_EeUWRxfUS9DA7A3kYfkf4MM13dWUR3gYNjK4BQBdZ8sbW2WWfxpIjs85taqfO9HOoKpoN0Smy49QoXGWnSmao0Pdb0v0HMw2d560LNyoKmAA40dS4QeKs1KqaDjMxmeiyCOsWYUepg4OtYymXwI78rLxDyVxAOA9Kxk8pS-I9uVp2C0XJizH_YEu3frtSqrbL_EZbA2qwjhuCPsar2jVR8AewyLaUyKawxuTg4b6RZfrIJtET8grJqn0Z6u4zpbeBrOBS0qG1jNWmuBWivqo2rJwDsx-rn6l4vElwaSv0rVaexGwQnCHblZSdJlsy1CSWH8hGqzqBdhnBvFqlhLHj72-qHt7JqB_GubgeVAdFJO4EcDrZ2c7S4_1lbe2iw8ZBdZowygSbZB5Kyf6vopBVCUmoCT5SyB3KzLRvXfR9fGDbVdSKBeEWKdc25WgdCfo10RbRkfVD0kd7HchmlgL4wNVkOkieofRwsU8tC2WXM00akmnD3QeZICNhWzJnYb3bC1yxzmtl2JnoFFjmj7BBZIES5sqC2m99845mZTIjhFvYJ0hOCrAiKjeQ21nopv4baTD2DGflEERle-O3e5jS8FWBECTxQGLvhaz2pZ9QrI2Udh7h3K0fMeo-gVLHXP-_MyoYBNuQxUkFD0bZOb-aR2U6UC5jUWrwmdbeFmj7BBZQKVPaGjruy-Km1e-oj0hOCrAIES5sqlpHUYayHzBF8PZ-k_U9siFA6a1HUMdzpbeBrvVGTwuspPa1PX4jyBOU3R3oJ0TbjBhBR32GizQ4bux-MuH67Ros-aY2awE9l84xwQQYMgBTyghrtHYl2yVD6IES5sqbPufLawFhK_AYzXWW4oFzaozssIkW5j43b_EwlZfAfQwdonxw3mYHS82SSAXKBZThRy1t1_DJSEGLZXlQ7UsZK9e83S77yY9zjGVzorX7kwXrfAtYO695BY-dQdgfFCa_Ixpl9TLm7oQrrnWybVrQX7Sk8OW36F8KmydVzGlPG7H_1VMVT1jFquALt1y7w9JhTearjd3gP5P2rffYPdbTZxVzFg2bkLinumnDG4Ch7N4LDD9HXP-_MyoYBNu_vtkGoP5KhmzV8tVTQlf3X2VtPqoJTvrx-twdebQ_D0Atb-FAES47Zup0mH2CIaOiEHrNBVe6r0Za92r-mKV4Pr-nsFfARJ6eo-gVLP9ujXwndN-lEpIBJv0C8fgcgdWyUdI2Vg4zTbWnoviU3el9GWGq35jIIG02f6VSLj0_YOqrzO27GgqSYUQqjzdhUbsY-pP7u3Jg9CfxC1bQxUAfrkUJR5N9X_uID5aN8TbmKRpR42_wQpDepHpssl6Q1i9aVXXsqOOR1DuZnzdhUbszwVnZa_0C4XoxC1bQxLxQgniN8TbmK3NMXE9vpVdsYm9rnbBZXjOJXzdhUbs5dF6l46qnOuZq0ODUqxC1bQx5Nb62uWY0uVcN8TbmKOboovtZXjOJXBPBDrlD5cdllWfoda5aVIzShxC1bQx-Lwq1i6o2OeLdL4dX-pHDDo4muN6g9ZXjOJXSYUQqjVzLjOqNiMwEexC1bQxil4ZbUXfvYtN0mfou6K_2irvFy_mFTYS0m3NjbAJNYFiUjaYxC1bQxLh_MQHhWjEkQT1C5Bx93Jkt_QQym_Q9r6Yg0xC1bQx9pu-Li1SOKHch5nndsK_2irvirwHlGSgN2y9TKwiS0sx4du-mQa1hPCKVkGnbLFhOGxC1bQxji-Ac8KuWJ6HK_2irv53dbK1frCgKchSeokeMl7s-dNBAIBvWoWDfAxC1bQxAgIG3xcHF7TWhbUROEUul8gHhqhje_xC1bQxBbg_7xbJYwsgLv2ll9MnIfXGq0ODUq8Q8CWvERN8IzTaZmt0P_oOk0R1DuZncG9O-1L5rQJCYxQyzKxC1bQxM1ch77bk3AzXapoa3wK_2irvj3WOPaQ4fMRGedrGWgtDgu2ra5C8qrxC1bQxLhnzOXmoUaUaBIPs_rK_2irvHthS7vfT2x6DSYUQqjR1DuZnZXjOJX9ozEm3UAqJ-OeUudUmBP-XWFPJFxbS1gX5VUXyoUy5kCD84jOzKbRTVT1TovzVfa-U5T7v-bUVoYl0moo6EXRpYnqDnPgagq1oBdgN5E2Le-4Xy6aiLJIo-t1MsXrxeUudUmKLfGundSGretLHDNwXeUudUmp77R-eV5WGPoGcdD2ejXAtqP1R9p9qt14us8JvVZgw0tKCPVaecBDcbtDn0ILh4pP3KdfgfmPVX4cC0uogDYCf0IRzeUudUmJ1cVDJkmWk5SFYMpBGrhVnrRUVoYl0Cn4oFmx1li8Umxn50fx3FZINvWeyunYwUrxHUVoYl01cjoF0vZcdaNp8djWgbcQwpi_Woo9DMohB5uS-Eo4arIQPNjELugCKMI5RwLoGu1b8hvunWqu59oHRhkVUsJ0HW5jTYRPHD_6HOLF3NzRVkOKaFiZ2ABLb7Fk_b-9LnaTj7tUYMfZH0qO5dpKT_RnXB3XiGkenGM7teUudUmvNa2x67XKWOAynT28JyeOtjF1PMLjWC6GzEzP3m7e0ipQT9OcRan0BbcNMa09xdf8LzF8WpwjsTDoEtPPwb91ajtxCdSGret6RiSqp8lbGkegtp3YIUVoYl0EWxZLhEhhBItHgED2VF9ZGZvG_S9BpUxj7rs6Mo5K-UVoYl0hkVUsJzdCJmeUVoYl0qg0p_ziV45gKGCcrZAHAMwiNUVoYl0mU56VYQZG4WWrv-LWLUVoYl0C9wYu0ZJ5zxCGFVzpZMHyTTgQKATZaJ4dgqZtpu3216HPHS5L-Uv7oCaw6vsJleepCUVoYl06f1FoMnYl7jBUYMfZH4LtqwLUVoYl01_X1dZtmFH3IBg5O90kAftkmY0tGh_ujVMENb2xH5I5in6ZZSYUQqjR1DuZnZXjOJXbWJW2tvLgKszBksYBPNo8r-YRcbDFw8No2uSsG1i0jHeNHXTQYlmga9N0WVtI_RLYw63NBKJXQOHV5I_RLYwdah1gEnZH7phjoECP7Y-Y3QIXQOHV5sG1i0jXQOHV5EhhBItjoECP7BkcNO863NBKJFI-XufWYUDnx2jX0xljoECP7RsHIMAMJHBa1z3voadXQOHV5sG1i0jZzxbJM_4UTTUB1hAHG5WSZAWBkcNO863NBKJjoECP7qoNp81a34Ry6WHCArbzCavqxXQOHV563NBKJdah1gEjoECP7XJnTuCRLPhIoVXb3F9fgEGnV3dv_McaCDtCSQFCM3DPVLdXn3_ZUJOXQOHV5sG1i0jJkLnjhNQ2JrY1NfsgUdah1gEWFMzRwLZpOFel9cLN_WHCArbc-z7PFXQOHV5JshCT2TdMEVojoECP76me-EqfDxsfadah1gE63NBKJsG1i0jb4nyvRA3MJBm63NBKJ2S1byeyLzM5PYGUY-UMgMlU0ES2J0FhU_pYldah1gEW8hylfTx5KR5EhhBItsG1i0j63NBKJjoECP7GD7zuSIa-UwTvgdlU5iYuqa-zATaP4pjKybosG1i0jXQOHV5xWfReIF9ZGZvjoECP7dah1gEsX720Z83Zlf00b9ecr",
+    "days": "15,306,570,906,1063,1200,1292",
+    "at": [
+     "1266-1270",
+     "1309-1313",
+     "1227-1230"
+    ],
+    "other": {
+     "ab-3": "248-261,906,934-949,1038-1057",
+     "vorbei": "124-137,218-247,277-286,305-325,384-453,523-549,629-735,838-839,902-905,907-933,950-1037,1231-1233,1242-1265,1275-1278,1296-1298,1302-1308,1318-1339,1349-1457",
+     "kein-kinderangebot": "15-16,109-110,138-149,158-169,345-347,362-381,454-511,552-624,857-872,1062-1065,1144-1146,1199-1213,1218-1226,1238-1241,1289-1293,1314-1317",
+     "ohne-termin": "1214-1217"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  },
+  "kandidaten": {
+   "events": [
+    {
+     "providerId": "ev-oberasbach",
+     "venueId": "ev-oberasbach",
+     "title": "Krabbelgruppe",
+     "summary": "Gemeinsames Spielen für Krabbelkinder und ihre Eltern im Gemeindehaus St. Markus, mittwochs am Vormittag.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "krabbelgruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8090256",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8090256",
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-06T09:30",
+        "end": "2027-01-06T11:00"
+       },
+       {
+        "start": "2027-01-13T09:30",
+        "end": "2027-01-13T11:00"
+       },
+       {
+        "start": "2027-01-20T09:30",
+        "end": "2027-01-20T11:00"
+       },
+       {
+        "start": "2027-01-27T09:30",
+        "end": "2027-01-27T11:00"
+       },
+       {
+        "start": "2027-02-03T09:30",
+        "end": "2027-02-03T11:00"
+       }
+      ]
+     },
+     "via": "evtermine"
+    },
+    {
+     "providerId": "ev-oberasbach",
+     "venueId": "ev-oberasbach-st-stephanus",
+     "title": "Eltern-Kind-Gruppe (donnerstags, großer Saal)",
+     "summary": "Treffen für Eltern mit ihren kleinen Kindern im großen Saal des Gemeindehauses St. Stephanus, donnerstags am Nachmittag.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8238191",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8238191",
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-07T15:00",
+        "end": "2027-01-07T17:00"
+       },
+       {
+        "start": "2027-01-14T15:00",
+        "end": "2027-01-14T17:00"
+       },
+       {
+        "start": "2027-01-21T15:00",
+        "end": "2027-01-21T17:00"
+       },
+       {
+        "start": "2027-01-28T15:00",
+        "end": "2027-01-28T17:00"
+       },
+       {
+        "start": "2027-02-04T15:00",
+        "end": "2027-02-04T17:00"
+       },
+       {
+        "start": "2027-02-11T15:00",
+        "end": "2027-02-11T17:00"
+       },
+       {
+        "start": "2027-02-18T15:00",
+        "end": "2027-02-18T17:00"
+       },
+       {
+        "start": "2027-02-25T15:00",
+        "end": "2027-02-25T17:00"
+       },
+       {
+        "start": "2027-03-04T15:00",
+        "end": "2027-03-04T17:00"
+       },
+       {
+        "start": "2027-03-11T15:00",
+        "end": "2027-03-11T17:00"
+       },
+       {
+        "start": "2027-03-18T15:00",
+        "end": "2027-03-18T17:00"
+       },
+       {
+        "start": "2027-03-25T15:00",
+        "end": "2027-03-25T17:00"
+       },
+       {
+        "start": "2027-04-01T15:00",
+        "end": "2027-04-01T17:00"
+       },
+       {
+        "start": "2027-04-08T15:00",
+        "end": "2027-04-08T17:00"
+       },
+       {
+        "start": "2027-04-15T15:00",
+        "end": "2027-04-15T17:00"
+       },
+       {
+        "start": "2027-04-22T15:00",
+        "end": "2027-04-22T17:00"
+       },
+       {
+        "start": "2027-04-29T15:00",
+        "end": "2027-04-29T17:00"
+       },
+       {
+        "start": "2027-05-06T15:00",
+        "end": "2027-05-06T17:00"
+       },
+       {
+        "start": "2027-05-13T15:00",
+        "end": "2027-05-13T17:00"
+       },
+       {
+        "start": "2027-05-20T15:00",
+        "end": "2027-05-20T17:00"
+       },
+       {
+        "start": "2027-05-27T15:00",
+        "end": "2027-05-27T17:00"
+       },
+       {
+        "start": "2027-06-03T15:00",
+        "end": "2027-06-03T17:00"
+       },
+       {
+        "start": "2027-06-10T15:00",
+        "end": "2027-06-10T17:00"
+       },
+       {
+        "start": "2027-06-17T15:00",
+        "end": "2027-06-17T17:00"
+       },
+       {
+        "start": "2027-06-24T15:00",
+        "end": "2027-06-24T17:00"
+       },
+       {
+        "start": "2027-07-01T15:00",
+        "end": "2027-07-01T17:00"
+       },
+       {
+        "start": "2027-07-08T15:00",
+        "end": "2027-07-08T17:00"
+       },
+       {
+        "start": "2027-07-15T15:00",
+        "end": "2027-07-15T17:00"
+       },
+       {
+        "start": "2027-07-22T15:00",
+        "end": "2027-07-22T17:00"
+       },
+       {
+        "start": "2027-07-29T15:00",
+        "end": "2027-07-29T17:00"
+       }
+      ]
+     },
+     "via": "evtermine"
+    },
+    {
+     "providerId": "ev-oberasbach",
+     "venueId": "ev-oberasbach-st-stephanus",
+     "title": "Krabbelgottesdienst zu Ostern mit Nestersuche",
+     "summary": "Ostergottesdienst für die Kleinsten mit Eltern und Großeltern im Gemeindehaus St. Stephanus, danach Nestersuche im Garten.",
+     "category": "treffs-cafes",
+     "topics": [
+      "krabbelgottesdienst"
+     ],
+     "format": "einmalig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8263201",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8263201",
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-28T11:30"
+       }
+      ]
+     },
+     "via": "evtermine"
+    }
+   ],
+   "inputHash": "87d58a61c9e6c54f1737f552310cf07ba468f401836d9978e549e71cad9df99c",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T17:08:12+01:00",
+   "changedAt": "2027-01-01T17:08:12+01:00",
+   "sources": [
+    "evtermine"
+   ],
+   "read": {
+    "whole": "2027-01-01T17:08:12+01:00",
+    "until": "2028-01-01",
+    "excerpt": "574b0e54575c23a4",
+    "lines": "UPJZ2YK0_yi2YBnci40jWu6GNuKlD070o7jKtsg69ti7oRQZggS2kRoFmjwvMJP4VF4wwsCamWLUn3woyQq74yBEo4YRQZRIk1zNpqqQadpO2nU269MFMZgC7IFRaEdJA41qFYthPADuJ2h9V20w0uYfjVeTw6vSZw82IzSk9vEcU_GgMZTFwToStR2F-3AzCDcMUcg-xdN4m7mJ6zhvvewAza6gRVGCUC_r9HmzEN8G1dcH",
+    "at": [
+     "2-7",
+     "8-38",
+     "39-40"
+    ]
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ },
+ "asked": {
+  "0maft48w": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "NyZMQMQr8JDf"
+   }
+  },
+  "hucp4n3c": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "NyZMQMQr8JDf"
+   }
+  },
+  "oqwqef3q": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "NyZMQMQr8JDf"
+   }
+  }
+ },
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "nirgends"
+ }
+}

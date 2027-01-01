@@ -415,7 +415,7 @@
    "inputHash": "dc63a5c78684dbc6c57059d76268ad96439e3d7110e7c0f8cdf1db7b722e2600",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-01T17:08:12+01:00",
    "changedAt": "2027-01-01T10:01:45+01:00",
    "read": {
     "whole": "2027-01-01T10:01:45+01:00",
@@ -834,7 +834,8 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "url": "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung",
+     "price": "40,00 €",
+     "url": "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/Mama-Balance-Ganzkoerpertraining-mit-Baby/27-7360",
      "sourceUrl": "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung",
      "availability": {
       "status": "frei",
@@ -844,11 +845,39 @@
       "kind": "dates",
       "dates": [
        {
-        "start": "2027-01-13T09:45"
+        "start": "2027-01-13T09:45",
+        "end": "2027-01-13T10:45"
+       },
+       {
+        "start": "2027-01-20T09:45",
+        "end": "2027-01-20T10:45"
+       },
+       {
+        "start": "2027-01-27T09:45",
+        "end": "2027-01-27T10:45"
+       },
+       {
+        "start": "2027-02-03T09:45",
+        "end": "2027-02-03T10:45"
+       },
+       {
+        "start": "2027-02-17T09:45",
+        "end": "2027-02-17T10:45"
+       },
+       {
+        "start": "2027-02-24T09:45",
+        "end": "2027-02-24T10:45"
+       },
+       {
+        "start": "2027-03-03T09:45",
+        "end": "2027-03-03T10:45"
+       },
+       {
+        "start": "2027-03-10T09:45",
+        "end": "2027-03-10T10:45"
        }
       ]
-     },
-     "openEnd": true
+     }
     },
     {
      "providerId": "vhs-suedlicher-landkreis-fuerth",
@@ -862,7 +891,8 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "url": "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung",
+     "price": "132,00 €",
+     "url": "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/FenKid-MINI-FenKid-Fruehe-Entwicklung-von-Kindern-begleiten/27-2901",
      "sourceUrl": "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung",
      "age": {
       "minMonths": 4,
@@ -876,11 +906,39 @@
       "kind": "dates",
       "dates": [
        {
-        "start": "2027-01-14T09:00"
+        "start": "2027-01-14T09:00",
+        "end": "2027-01-14T10:00"
+       },
+       {
+        "start": "2027-01-21T09:00",
+        "end": "2027-01-21T10:00"
+       },
+       {
+        "start": "2027-01-28T09:00",
+        "end": "2027-01-28T10:00"
+       },
+       {
+        "start": "2027-02-04T09:00",
+        "end": "2027-02-04T10:00"
+       },
+       {
+        "start": "2027-02-18T09:00",
+        "end": "2027-02-18T10:00"
+       },
+       {
+        "start": "2027-03-04T09:00",
+        "end": "2027-03-04T10:00"
+       },
+       {
+        "start": "2027-03-11T09:00",
+        "end": "2027-03-11T10:00"
+       },
+       {
+        "start": "2027-03-18T09:00",
+        "end": "2027-03-18T10:00"
        }
       ]
-     },
-     "openEnd": true
+     }
     },
     {
      "providerId": "vhs-suedlicher-landkreis-fuerth",
@@ -894,7 +952,8 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "url": "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung",
+     "price": "132,00 €",
+     "url": "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/FenKid-MIDI-FenKid-Fruehe-Entwicklung-von-Kindern-begleiten/27-2902",
      "sourceUrl": "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung",
      "age": {
       "minMonths": 6,
@@ -908,11 +967,39 @@
       "kind": "dates",
       "dates": [
        {
-        "start": "2027-01-14T10:30"
+        "start": "2027-01-14T10:30",
+        "end": "2027-01-14T11:30"
+       },
+       {
+        "start": "2027-01-21T10:30",
+        "end": "2027-01-21T11:30"
+       },
+       {
+        "start": "2027-01-28T10:30",
+        "end": "2027-01-28T11:30"
+       },
+       {
+        "start": "2027-02-04T10:30",
+        "end": "2027-02-04T11:30"
+       },
+       {
+        "start": "2027-02-18T10:30",
+        "end": "2027-02-18T11:30"
+       },
+       {
+        "start": "2027-03-04T10:30",
+        "end": "2027-03-04T11:30"
+       },
+       {
+        "start": "2027-03-11T10:30",
+        "end": "2027-03-11T11:30"
+       },
+       {
+        "start": "2027-03-18T10:30",
+        "end": "2027-03-18T11:30"
        }
       ]
-     },
-     "openEnd": true
+     }
     },
     {
      "providerId": "vhs-suedlicher-landkreis-fuerth",
@@ -926,7 +1013,8 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "url": "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung",
+     "price": "115,50 €",
+     "url": "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/FenKid-MINI-FenKid-Fruehe-Entwicklung-von-Kindern-begleiten/27-2907",
      "sourceUrl": "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung",
      "age": {
       "minMonths": 2,
@@ -940,11 +1028,35 @@
       "kind": "dates",
       "dates": [
        {
-        "start": "2027-04-08T09:00"
+        "start": "2027-04-08T09:00",
+        "end": "2027-04-08T10:00"
+       },
+       {
+        "start": "2027-04-15T09:00",
+        "end": "2027-04-15T10:00"
+       },
+       {
+        "start": "2027-04-22T09:00",
+        "end": "2027-04-22T10:00"
+       },
+       {
+        "start": "2027-04-29T09:00",
+        "end": "2027-04-29T10:00"
+       },
+       {
+        "start": "2027-05-13T09:00",
+        "end": "2027-05-13T10:00"
+       },
+       {
+        "start": "2027-06-03T09:00",
+        "end": "2027-06-03T10:00"
+       },
+       {
+        "start": "2027-06-10T09:00",
+        "end": "2027-06-10T10:00"
        }
       ]
-     },
-     "openEnd": true
+     }
     },
     {
      "providerId": "vhs-suedlicher-landkreis-fuerth",
@@ -958,7 +1070,8 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "url": "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung",
+     "price": "60,00 €",
+     "url": "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/Babymassagekurs-von-6-Wochen-bis-zum-Krabbelalter-bis-8-Monate/27-2906",
      "sourceUrl": "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung",
      "age": {
       "minMonths": 1,
@@ -972,11 +1085,27 @@
       "kind": "dates",
       "dates": [
        {
-        "start": "2027-04-14T09:30"
+        "start": "2027-04-14T09:30",
+        "end": "2027-04-14T11:00"
+       },
+       {
+        "start": "2027-04-21T09:30",
+        "end": "2027-04-21T11:00"
+       },
+       {
+        "start": "2027-04-28T09:30",
+        "end": "2027-04-28T11:00"
+       },
+       {
+        "start": "2027-05-05T09:30",
+        "end": "2027-05-05T11:00"
+       },
+       {
+        "start": "2027-05-12T09:30",
+        "end": "2027-05-12T11:00"
        }
       ]
-     },
-     "openEnd": true
+     }
     },
     {
      "providerId": "vhs-suedlicher-landkreis-fuerth",
@@ -991,7 +1120,8 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "url": "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung",
+     "price": "7,50 € (Erwachsene), 5,50 € (Kinder ab 2 Jahren)",
+     "url": "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/Familien-Yoga/27-7901",
      "sourceUrl": "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung",
      "availability": {
       "status": "frei",
@@ -1001,54 +1131,81 @@
       "kind": "dates",
       "dates": [
        {
-        "start": "2027-01-30T10:00"
+        "start": "2027-01-30T10:00",
+        "end": "2027-01-30T11:30"
        },
        {
-        "start": "2027-02-27T10:00"
+        "start": "2027-02-27T10:00",
+        "end": "2027-02-27T11:30"
        }
       ]
      }
     }
    ],
-   "inputHash": "cd3625937ba20ae2d472667124fefc5c16f52ae5faab0048e1212f47f52a48f4",
+   "inputHash": "eaf4389d5bd176ca0189b6b778b89ca667a033f6c12a60c50bdbf6b09762cbcc",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
-   "changedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-01T17:08:12+01:00",
+   "changedAt": "2027-01-01T17:08:12+01:00",
    "read": {
-    "whole": "2027-01-01T10:01:45+01:00",
+    "whole": "2027-01-01T17:08:12+01:00",
     "until": "2028-01-01",
-    "excerpt": "df54b07c5674c383",
+    "excerpt": "87e03257580e480f",
     "lines": "QPujZvwB7KFTZTsYQTdM3b7v4E0kxSnKknuyHH8vGdZTsYQTRDVLW-ZTsYQTyRWR9jZTsYQTRfEx2iH4UOmr2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSACoEmuC8nZBHiqUGmXFPSqbxpPC3_F4uPtHUFY6OtlLy42OW-CoEmuC7xPjHQFftVJxPSqbxpPC3_F4q3ugtNY6OtlL5mbG1VCoEmuC_deimrSBV0kLPSqbxpPC3_F4HnnLsU7kEyBB31pH8jCoEmuCo1OxJvBtxSVkdGNFQFPSqbxpPC3_F4WXeR8GbM4LpZM-2BHaCoEmuCcHKx1OnhfNz7PSqbxpPC3_F4D49jea7kEyBBWjNWE2CoEmuCcHKx1O6CqeyAPSqbxpPC3_F4JDTl8f7kEyBBnCSOXVG87WZOubsDJzRNzfNL9tMBMpA8NaeFJDTl8fxQ0QaIzLEfPnCoEmuC_deimrSBV0kL55JwR9u43_2aHnnLsUIGGY9tILOHkkCoEmuCcHKx1OnhfNz755JwR9u43_2aD49jeaIGGY9tKD1gijCoEmuCXOsk8dBtxSVkdGNFQFPSqbxpUcFVMRWXeR8GbM4LpZ4ck44JG87WZOX5G95mT6SkHo55JwR9etdE2cHnnLsUUr3QkfK7PCwrG87WZOKYCWhIt1Vr_09tMBMpAjHyEoAy4hszgUxXVt9__H3rgDABslL3Oa7_VPAmX0WZQzAiDTBkKBb95VUpaEt6YvePVAwqG87WZOJZZXoiVPAmX0WZQzAiDTBkKBo5UNjxaEt6Yvqml_ITCoEmuCZL_UMVRNzfNLaJkhc7ezT93DPMoAw6WtPvBHKp4HUHG87WZO_deimrSBV0kL55JwR99gpjbBHnnLsUxQ0QaI_xIoqvCoEmuC8nZBHiqUGmXFPSqbxptqqpltuPtHUFY6OtlLRJOL_bG87WZO7xPjHQUQtfqSPSqbxptqqpltq3ugtNY6OtlLK434IwG87WZOHdC5j80gnjFSaJkhc7mMWJpcPMoAw6lgqYBUyZYN6hG87WZO7aUHzFPSqbxpY0469kHnnLsUxQ0QaIrRYdUAG87WZOcHKx1OvrziYePSqbxpY0469kHnnLsUUr3Qkf4a7-rbCoEmuCo1OxJvBtxSVkdGNFQFPSqbxpY0469kWXeR8GbM4LpZAuniFAG87WZOHdC5j80gnjFSaJkhc7wwSbxvPMoAw6lgqYBUvVXclLG87WZOJoFioc3m1-IjWpRMjBmWsuf7HnnLsUGgasUTpkpI_iG87WZOhwFKQDb8dDIhPSqbxpxoaoivq3ugtNIXPj2TG1OXDrBqPUIXmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnJHoWFpwB7KFTZTsYQTdM3b7v4E0kxSnKknuyHH8vGdZTsYQTRDVLW-ZTsYQTRDVLW-ZTsYQTyRWR9jZTsYQTRfEx2iH4UOmr2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSAG87WZOX5G95mT6SkHo55JwR9huGJjVHnnLsUUr3Qkfo2BrWogDABslkryal8VPAmX0WZQzAikOrIzXb95VUpaEt6YvGrZ6HQG87WZOT6Hwwu3m1-IjWpRMjBGzE5IOHnnLsUGgasUTy03cP-G87WZObb_mpUZKqL4X9tMBMpXO6xB_q3ugtN2eO0tDAMAb6cG87WZONbRwqYu1KVeeaJkhc7jBrr9fPMoAw6GgasUTy7ahoVG87WZOpMLlhNu1KVeeaJkhc7m6Hz4pq3ugtNGgasUTVejp-jG87WZOPpYH_53Q1MAMaJkhc7m6Hz4pPMoAw6UyzS7SlzVibDIDF89bmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
     "days": "24,32,40,49,57,65,73,81,89,98,106,114,122,130,138,146,154,162,170,177,185,194,202,210,218,258,266,274,282,290,298,306",
     "at": [
      "37-44",
      "78-85",
-     "143-150",
-     "111-118",
-     "119-126",
-     "127-134",
+     "144-151",
+     "112-119",
+     "120-127",
+     "128-135",
      "263-270",
      "279-286",
-     "167-174,199-206"
+     "168-175,200-207"
     ],
     "other": {
-     "ab-3": "21-28,45-77,86-110,135-142,151-158,175-198,207-222,255-262,271-278,287-310",
-     "fremd": "29-36,159-166"
+     "ab-3": "21-28,45-77,86-110,136-143,152-167,176-199,208-222,255-262,271-278,287-310",
+     "fremd": "29-36"
     },
     "details": {
+     "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/Bambinischwimmen--Fuer-Familien-mit-Kindern-von-4-5-Jahren/26-7969": "Sgj908TJ",
+     "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/Minischwimmen-Fuer-Familien-mit-Kindern-von-3-Jahren/26-7968": "YdbhDNrz",
      "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/Eltern-Kind-Turnen-fuer-die-Kleinsten/26-7958": "sPx6bKAW",
+     "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/Naturexpedition-Die-Naturkrokodile-I/26-7977": "4Jjx7xxp",
+     "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/Eltern-Kind-Turnen-I/26-7960": "NXPnNtPh",
+     "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/Eltern-Kind-Turnen-II/26-7961": "mkf2htpe",
+     "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/Turnen-fuer-Schulkinder-mit-einer-erwachsenen-Begleitperson/26-7962": "xnuWxfBC",
      "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/Eltern-Kind-Turnen-fuer-die-Kleinsten/26-7957": "WH384vTQ",
-     "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/Eltern-Kind-Turnen-fuer-die-Kleinsten-Mages/27-7914": "AqovmdpA"
+     "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/Eltern-Kind-Turnen-I/26-7959": "Ur2U2VpQ",
+     "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/Naturexpedition-Die-Naturkrokodile-II/26-7978": "SCGOcBeZ",
+     "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/Eltern-Kind-Zumba-Family-Beat-Dance/27-7912": "a4bcw6gz",
+     "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/Mama-Balance-Ganzkoerpertraining-mit-Baby/27-7360": "3B2PqCvy",
+     "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/FenKid-MINI-FenKid-Fruehe-Entwicklung-von-Kindern-begleiten/27-2901": "4xtcybFM",
+     "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/FenKid-MIDI-FenKid-Fruehe-Entwicklung-von-Kindern-begleiten/27-2902": "IoQWUF-G",
+     "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/Italienische-Lieblingsgerichte/27-7931": "vqmbdHIo",
+     "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/Eltern-Kind-Turnen-fuer-die-Kleinsten-Mages/27-7914": "AqovmdpA",
+     "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/Bambinischwimmen--Fuer-Familien-mit-Kindern-von-4-5-Jahren/27-7904": "45XuxPeA",
+     "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/Minischwimmen-Fuer-Familien-mit-Kindern-im-Alter-von-3-Jahren/27-7903": "i3pBF6za",
+     "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/Familien-Yoga/27-7901": "pNoynJ5H",
+     "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/Turnen-und-Spielen-fuer-Kinder-3-bis-7-Jahren-ohne-Begleitperson/27-7907": "b1voi_Qx",
+     "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/Eltern-Kind-Turnen/27-7909": "-S4PqYAt",
+     "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/Naturexpedition-Die-Naturkrokodile-I/27-7916": "ODgRTU96",
+     "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/Familien-Yoga/27-7902": "swBH7l-C",
+     "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/Skateboardkurs-Einstiegskurs/27-7910": "nYalnVJE",
+     "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/Kinderkochschule-in-den-Osterferien/27-7932": "PsL2fZxo",
+     "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/Eltern-Kind-Zumba-Family-Beat-Dance/27-7913": "AezBCQHo",
+     "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/FenKid-MINI-FenKid-Fruehe-Entwicklung-von-Kindern-begleiten/27-2907": "gSXGeIot",
+     "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/Skateboardkurs-Fortgeschrittenenkurs/27-7911": "v6Xu7-P_",
+     "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/Babymassagekurs-von-6-Wochen-bis-zum-Krabbelalter-bis-8-Monate/27-2906": "GP2eLUGr",
+     "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/Skating-Kids-Level-1/27-7918": "f4Ay_Gj2",
+     "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/Skating-Kids-Level-2-Aufbaukurs/27-7919": "Rsl4tYrV",
+     "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/Lirum-Larum-Loeffelstiel-Outdoor/27-7933": "AO4epDd7"
     }
    },
    "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
    "list": {
     "pages": 2
-   },
-   "detailsFailing": {
-    "reason": "Kurs ohne Ende trotz Detailseiten: „Mama Balance – Ganzkörpertraining mit Baby“ – und 4 weitere",
-    "since": "2027-01-01T10:01:45+01:00"
    }
   }
  },
@@ -1111,5 +1268,9 @@
     "text": "-y3o4gO9tmiM"
    }
   }
+ },
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "nirgends"
  }
 }

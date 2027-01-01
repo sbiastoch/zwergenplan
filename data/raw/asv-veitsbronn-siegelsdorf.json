@@ -1,21 +1,74 @@
 {
  "version": 2,
  "units": {
-  "seite:https://www.asv-veitsbronn-siegelsdorf.de/sportangebot/turnen": {
-   "events": [],
-   "inputHash": "54aabc6f84ba4e7dd2b161ca9efd98c2bd6241215f52537a530c67df931b02f5",
+  "seite:https://www.asv-veitsbronn-siegelsdorf.de/sportangebot/turnen/trainingsgruppen-turnen": {
+   "events": [
+    {
+     "providerId": "asv-veitsbronn-siegelsdorf",
+     "venueId": "asv-veitsbronn-siegelsdorf",
+     "title": "Eltern-Kind-Turnen, mittwochs 15:45",
+     "summary": "Spiel- und Bewegungsstunde für Kinder zusammen mit Eltern oder Großeltern in der Turnhalle der ehemaligen Mittelschule Veitsbronn. Altersangabe, Preis und Anmeldung stehen nicht auf der Seite.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.asv-veitsbronn-siegelsdorf.de/sportangebot/turnen/trainingsgruppen-turnen",
+     "sourceUrl": "https://www.asv-veitsbronn-siegelsdorf.de/sportangebot/turnen/trainingsgruppen-turnen",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platz- oder Anmeldeangabe auf der Seite"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "15:45",
+      "end": "16:45",
+      "from": "2027-01-06"
+     }
+    }
+   ],
+   "inputHash": "2d6bde607f1130060175e97a61406c739ad82b026465a7943f6870be48f47e58",
    "model": "haiku",
-   "status": "keine-termine",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
-   "changedAt": "2027-01-01T10:01:45+01:00",
+   "status": "ok",
+   "checkedAt": "2027-01-01T17:08:12+01:00",
+   "changedAt": "2027-01-01T17:08:12+01:00",
    "read": {
-    "whole": "2027-01-01T10:01:45+01:00",
+    "whole": "2027-01-01T17:08:12+01:00",
     "until": "2028-01-01",
-    "excerpt": "ba9da89aa861202f",
-    "lines": "Xr5tlywB7KFTM4avqQMHCtMJ2LjXQUWDKN_eeBCk-9Gjslv9XR9aYjXba47tkbssVrSL8ipzfUX_8PRuksIfMl7s-dx66_eL4Aaa-WPm1UEppX4u215LohX1yRVmaMPs0LGaPLFaYPGo_SVZpX4u21cvVqXb",
-    "at": []
+    "excerpt": "28df07677bce304e",
+    "lines": "N6gmE9wB7KFTAKI-ODMHCtMJwsaG0mglZTWyShhfFkusKGFD8ykBk7cTjRVeDYBtWhtsVJ9W0aL0AH2zK5IC5fNfVMNqeY4_MX8KaeMPslkSAxmD9m5fNfVMtwP8auNqeY4_KgaNXMMX8KaebPXaiHMPslkSOWr_nfAxmD9mL0wOcTxtTFko5fNfVMtwP8auNqeY4__pAvCCMX8Kaed6HfALMPslkSOWr_nfAxmD9mfI39h95fNfVMtwP8auNqeY4_VpgpfAMX8KaezDz506MPslkSOWr_nfAxmD9mxn7AsD5fNfVMNqeY4_MX8KaeMPslkSAxmD9m5fNfVMwuECyhNqeY4_zYDPJgMX8KaeJQcA2JMPslkSOWr_nfAxmD9m8C6mTc5fNfVMwuECyhNqeY4_iSiapuMX8KaeoMU9UmMPslkSOWr_nfAxmD9mTRR9Rn5fNfVMwuECyhNqeY4_ByIXz9MX8KaeoMU9UmMPslkSOWr_nfAxmD9mjRyTPR5fNfVMwuECyhNqeY4_g3hg-ZMX8KaeaJSGJoMPslkSOWr_nfAxmD9mWpryNo5fNfVMwuECyhNqeY4_g3hg-ZMX8KaeCu4aHFMPslkSOWr_nfAxmD9mWpryNo5fNfVMwuECyhNqeY4_AXlqjWMX8KaeCu4aHFMPslkSOWr_nfAxmD9muiE_mE5fNfVMNqeY4_MX8KaeMPslkSAxmD9m5fNfVMdsk60VNqeY4_BNZAEnMX8Kaexzj5l0MPslkSOWr_nfAxmD9m5fNfVMdsk60VNqeY4_OIQIvcMX8Kaed6HfALMPslkSOWr_nfAxmD9mjAu2L35fNfVMNqeY4_MX8KaeMPslkSAxmD9m5fNfVMWBXd8fNqeY4_hGmlzBMX8Kaeo-oWLeMPslkSOWr_nfAxmD9mcv1dY75fNfVMWBXd8fNqeY4_qGbqSeMX8KaeNhHLI4MPslkSOWr_nfAxmD9mql8012xtTFkorcx8S45fNfVMWBXd8fNqeY4_g3hg-ZMX8KaeB02UhkMPslkSOWr_nfAxmD9mWpryNo5fNfVMWBXd8fNqeY4_ziRXQ_MX8KaezDz506MPslkSOWr_nfAxmD9mnSAqYqDI2-dCI0uyUAp3mwJXAaEVdNhmVpnz6fUhfiMaHtRCJSschQXq-YXBU1-jDXzenlipzenlipaeotoEFJt3dQO8A_Jqt6Voc8zenlipzenlipaeotoEl6wBcAr198QXt6Voc8zenlipzenlipaeotoEIA13Yh-GbPEzt6Voc8zenlipaeotoEFIe_5g02m4O5SkTcFTzenlipkOvBveS2irOE6fPOZFBs6hxCAOwD7xgTNNJAXkSGFa5Dr0RAWgQtjSHZTU4v0UJzCW-EvFoVE7PDZcMwZjOWOA1HuUkJKSUtcvVqXb",
+    "days": "21,32,42,57,67,77,87,97,107,122,131,146,156,168,178",
+    "at": [
+     "121-129,191-192"
+    ],
+    "other": {
+     "ab-3": "20-30,56-105,145-176,193-223",
+     "ohne-kind": "31-50,106-115,130-139,177-186,225-236"
+    }
    },
    "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
   }
+ },
+ "asked": {
+  "sfmadwuw": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "HHYALxMeUuMP"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "HHYALxMeUuMP"
+   }
+  }
+ },
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "nirgends"
  }
 }
