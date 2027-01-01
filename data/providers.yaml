@@ -1417,11 +1417,12 @@
     - url: https://pfar-rer.de/wp-content/uploads/sites/19/2026/11/Pfarreibrief-Dezember26-Januar27.pdf
       kind: pdf
       use: termine
+      hint: Der Gemeindesaal in der Stuttgarter Straße ist der Saal der Nikodemuskirche; dort findet auch das Café Niko statt
       auto: 2026-12-31
   availability:
     shown: nein
     system: evangelische-termine.de
-  verified: 2026-10-04
+  verified: 2027-01-01
   notes:
     - Zusätzlich 'Familienarbeit Eibach' (Motterstraße 1) als städtischer Familientreffpunkt gelistet.
     - "Koordinate: Faberpark (Treffpunkt laut Beschreibung)"
@@ -1434,6 +1435,11 @@
       address: Gemeindehaus Eibach, Eibacher Hauptstraße 61, 90451 Nürnberg
       district: Eibach
       geo: { lat: 49.402702, lon: 11.035894 }
+    - id: ev-eibach-nikodemus
+      name: Nikodemuskirche, Gemeindesaal
+      address: Stuttgarter Straße 33, 90449 Nürnberg
+      district: Südwestliche Außenstadt
+      geo: { lat: 49.416888, lon: 11.0310907 }
     - id: ev-eibach-waldkrabbelgruppe-bogen-an-der
       name: "Waldkrabbelgruppe: Bogen an der Weiherbrücke im Faberpark/-wald"
       address: Faberpark, Rednitzstraße/Castellstraße, 90451 Nürnberg
@@ -3453,10 +3459,10 @@
     - url: https://www.muetterzentrum-fuerth.de/offene-treffs-kopie.html
       kind: html
       render: browser
-      use: info
+      use: termine
   availability:
     shown: unbekannt
-  verified: 2026-10-12
+  verified: 2027-01-01
   notes:
     - "Entdeckt 2026-10-12 über suche:Krabbelgruppe: http://www.muetterzentrum-fuerth.de/index.php/mehrgenerationenhaus_muetterzentrum_fuerth_fabel.html – Mütterzentrum Fürth bietet selbst eine offene Krabbelgruppe für Kinder mit ihren Eltern, Spielgruppen und Familiencafés sowie Beikost-Kurse für Mütter mit Babys ab etwa 4 Monaten, mit veröffentlichten Terminen am Standort Rosenstraße 16-20 in Fürth."
   venues:
@@ -5953,10 +5959,10 @@
       use: info
     - url: https://kreuzkirche-oldenburg.de/dabeisein-mitmachen/winterspielplatz
       kind: html
-      use: info
+      use: termine
   availability:
     shown: unbekannt
-  verified: 2026-12-29
+  verified: 2027-01-01
   notes:
     - "Entdeckt 2026-12-29 über suche:Krabbelgruppe: https://kreuzkirche-oldenburg.de/dabeisein-mitmachen/krabbelgruppe – Die Kreuzkirche Oldenburg veranstaltet selbst eine Krabbelgruppe, in der sich Eltern mit ihren Kindern jeden Mittwoch von 16.00 bis 17.30 Uhr in der Stadt Oldenburg treffen."
   venues:
@@ -6245,10 +6251,10 @@
       hint: Termine in der Pfadfinderbildungsstätte Sager Schweiz weglassen (Großenkneten, außerhalb der Region)
     - url: https://www.efb-oldenburg.de/fazo/offene-angebote
       kind: html
-      use: info
+      use: termine
   availability:
     shown: ja
-  verified: 2026-12-29
+  verified: 2027-01-01
   notes:
     - "Entdeckt 2026-12-29 über suche:Krabbelgruppe: https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12 – Die EFB führt in Oldenburg selbst Eltern-Kind-Kurse durch, etwa DELFI, Babymassage, einen Krabbel- und Spieltreff ab 9 Monaten und Eltern-Kind-Tanzen ab 1,5 Jahren, jeweils mit Terminen und Buchungsstatus."
   age:
@@ -6630,19 +6636,24 @@
     - url: https://www.evangelisch-in-potsdam.de/gemeinden/babelsberg/gemeindeleben/kinder-und-jugendliche
       kind: html
       use: termine
-      hint: Das Baby-Kirchenliedersingen ist für Eltern mit Babys bis 18 Monate
+      hint: Baby-Kirchenliedersingen für Eltern mit Babys bis 18 Monate, ab 8. Januar 2027 im Bethlehemsaal statt in der Friedrichskirche, nicht in den Schulferien
   availability:
     shown: unbekannt
-  verified: 2026-12-30
+  verified: 2027-01-01
   notes:
     - "Entdeckt 2026-12-30 über suche:Eltern-Kind-Gruppe Pfarrei: https://www.evangelisch-in-potsdam.de/fileadmin/sites/kirchenkreis-potsdam.de/Gemeinden/Babelsberg/PDF/Babelsberg_Feb_2026-web.pdf – Laut Gemeindeblatt lädt die Gemeinde freitags um 9:30 Uhr zum Singen für Eltern mit Babys bis 18 Monaten im Bethlehemsaal bzw. in der Friedrichskirche in Potsdam-Babelsberg ein, dazu kommt ein Eltern-Kind-Kreis."
-    - "Der Gemeindebrief hat jeden Monat eine neue Adresse; die Seite Kinder und Jugendliche nennt das Baby-Kirchenliedersingen dauerhaft (freitags 9:30 Uhr, Friedrichskirche)."
+    - "Der Gemeindebrief hat jeden Monat eine neue Adresse; die Seite Kinder und Jugendliche nennt das Baby-Kirchenliedersingen dauerhaft (freitags 9:30 Uhr, Friedrichskirche). Ab 08.01.2027 ist es laut Gemeindeblatt Dezember 2026/Januar 2027 im Bethlehemsaal."
   venues:
     - id: evangelische-kirchengemeinde-babelsberg
       name: Friedrichskirche
       address: Weberplatz, 14482 Potsdam
       district: Babelsberg Nord
       geo: { lat: 52.3941265, lon: 13.0955921 }
+    - id: evangelische-kirchengemeinde-babelsberg-bethlehemsaal
+      name: Bethlehemsaal, Gemeindehaus
+      address: Schulstraße 8c, 14482 Potsdam
+      district: Babelsberg Süd
+      geo: { lat: 52.3904552, lon: 13.0914082 }
 - id: buergerhaus-bornim
   publicId: 536azl8f
   role: anbieter
