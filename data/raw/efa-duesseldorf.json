@@ -1546,7 +1546,7 @@
    "inputHash": "65251de2d2f9aa2212a8787ba02ce925965423600023fdfa4bec0b6fc179155b",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "checkedAt": "2027-01-02T00:36:24+01:00",
    "changedAt": "2027-01-01T09:31:03+01:00",
    "read": {
     "whole": "2027-01-01T09:31:03+01:00",
@@ -2561,7 +2561,7 @@
    "inputHash": "d55dbb8b25e6f5a1ff9dde4d8ae65c1ec11e124c18022b09781d0b84d30614eb",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "checkedAt": "2027-01-02T00:36:24+01:00",
    "changedAt": "2027-01-01T09:31:03+01:00",
    "read": {
     "whole": "2027-01-01T09:31:03+01:00",
@@ -3659,7 +3659,7 @@
    "inputHash": "b34607aac9f83892a66ce7dc002d237ebb729652083a8b37042c7574ed9526d7",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "checkedAt": "2027-01-02T00:36:24+01:00",
    "changedAt": "2027-01-01T09:31:03+01:00",
    "read": {
     "whole": "2027-01-01T09:31:03+01:00",
@@ -4966,7 +4966,7 @@
    "inputHash": "3ceec3ff26bf30dc9c7e11f4526c5b12d852a4fb733115187e82d7aaef7fa6aa",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "checkedAt": "2027-01-02T00:36:24+01:00",
    "changedAt": "2027-01-01T09:31:03+01:00",
    "read": {
     "whole": "2027-01-01T09:31:03+01:00",
@@ -6992,7 +6992,7 @@
    "inputHash": "911442f7807b83eab7610d69779998c8700d418eb4dd10817bcb346a59c1a3ed",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "checkedAt": "2027-01-02T00:36:24+01:00",
    "changedAt": "2027-01-01T09:31:03+01:00",
    "read": {
     "whole": "2027-01-01T09:31:03+01:00",
@@ -7385,7 +7385,7 @@
    "inputHash": "81c1d41083c67877dd7fc18218dafe1cc27b7bba12246c6b09f1151124982902",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "checkedAt": "2027-01-02T00:36:24+01:00",
    "changedAt": "2026-12-30T23:13:37+01:00",
    "read": {
     "whole": "2027-01-01T09:31:03+01:00",
@@ -8393,7 +8393,7 @@
    "inputHash": "a6eff242d5c4f0395b747a7505203c6f902bb85f2383d4f7060321be197baf01",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "checkedAt": "2027-01-02T00:36:24+01:00",
    "changedAt": "2027-01-01T09:31:03+01:00",
    "read": {
     "whole": "2027-01-01T09:31:03+01:00",
@@ -8927,7 +8927,7 @@
    "inputHash": "9fd7add3ed6b440b5c6037fd2212afb1d4bd1e1f090210b5f7b17c12ff2cdf43",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "checkedAt": "2027-01-02T00:36:24+01:00",
    "changedAt": "2027-01-01T09:31:03+01:00",
    "read": {
     "whole": "2027-01-01T09:31:03+01:00",
@@ -9227,7 +9227,7 @@
    "inputHash": "80911737a9b4b3493738afc5f005a6151fd9327e3ebfa56507b46af92665c771",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "checkedAt": "2027-01-02T00:36:24+01:00",
    "changedAt": "2027-01-01T09:31:03+01:00",
    "read": {
     "whole": "2027-01-01T09:31:03+01:00",
@@ -9775,7 +9775,7 @@
    "inputHash": "44e3644c0ed96730292b229223ab172325aa83d19fa46c65fbdb76177d87accc",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "checkedAt": "2027-01-02T00:36:24+01:00",
    "changedAt": "2027-01-01T09:31:03+01:00",
    "read": {
     "whole": "2027-01-01T09:31:03+01:00",
@@ -10105,7 +10105,7 @@
    "inputHash": "04eaf9c22dff754b30cfe6de16de83afb54717fa96b7e7af7fdbee24f8e8c811",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "checkedAt": "2027-01-02T00:36:24+01:00",
    "changedAt": "2027-01-01T09:31:03+01:00",
    "read": {
     "whole": "2027-01-01T09:31:03+01:00",
@@ -10338,7 +10338,7 @@
    "inputHash": "798d02da2aedd5f9fc8936882338aa9ffe2f19c933b4782d71def808d726495a",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "checkedAt": "2027-01-02T00:36:24+01:00",
    "changedAt": "2027-01-01T09:31:03+01:00",
    "read": {
     "whole": "2027-01-01T09:31:03+01:00",
@@ -10370,6 +10370,180 @@
     }
    },
    "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  },
+  "seite:https://www.efa-duesseldorf.de/weitere/stadtteil-kurse/sonderkategorie/Garath+-+Hellerhof/172": {
+   "events": [
+    {
+     "providerId": "efa-duesseldorf",
+     "venueId": "efa-duesseldorf-matthias-erzberger-strasse-22",
+     "title": "Eltern-Kind-Backen",
+     "summary": "Eltern backen gemeinsam mit ihrem Kind. Einmaliger Termin in der Kita.",
+     "category": "buehne",
+     "topics": [
+      "kreativ"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efa-duesseldorf.de/weitere/stadtteil-kurse/sonderkategorie/Garath+-+Hellerhof/172",
+     "sourceUrl": "https://www.efa-duesseldorf.de/weitere/stadtteil-kurse/sonderkategorie/Garath+-+Hellerhof/172",
+     "availability": {
+      "status": "unbekannt",
+      "note": "derzeit nicht buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-09T10:00"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-02",
+      "since": "2027-01-02"
+     }
+    },
+    {
+     "providerId": "efa-duesseldorf",
+     "venueId": "efa-duesseldorf-stettiner-str",
+     "title": "Spiel- und Bewegungsspaß für Kinder von 1 bis 3 Jahren",
+     "summary": "Spielen und Bewegen gemeinsam für Eltern mit ihren Kleinkindern im Familienzentrum.",
+     "category": "bewegung",
+     "topics": [
+      "bewegung",
+      "spielgruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efa-duesseldorf.de/weitere/stadtteil-kurse/sonderkategorie/Garath+-+Hellerhof/172",
+     "sourceUrl": "https://www.efa-duesseldorf.de/weitere/stadtteil-kurse/sonderkategorie/Garath+-+Hellerhof/172",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "derzeit nicht buchbar"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "15:30",
+      "from": "2027-01-13",
+      "count": 10
+     },
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-02",
+      "against": "1bveed5r"
+     }
+    },
+    {
+     "providerId": "efa-duesseldorf",
+     "venueId": "efa-duesseldorf-dresdener-strasse-59",
+     "title": "Mini Move Kids (2 bis 3 Jahre)",
+     "summary": "Gemeinsame Bewegungsstunden für Eltern und Kinder von 2 bis 3 Jahren in der Kita.",
+     "category": "bewegung",
+     "topics": [
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efa-duesseldorf.de/weitere/stadtteil-kurse/sonderkategorie/Garath+-+Hellerhof/172",
+     "sourceUrl": "https://www.efa-duesseldorf.de/weitere/stadtteil-kurse/sonderkategorie/Garath+-+Hellerhof/172",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Buchung über den Warenkorb möglich"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "16:00",
+      "from": "2027-01-28",
+      "count": 8
+     },
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-02",
+      "against": "2i33nmuy"
+     }
+    },
+    {
+     "providerId": "efa-duesseldorf",
+     "venueId": "efa-duesseldorf-dresdener-strasse-61",
+     "title": "Farbenzauber und Klangreise (ab 2 Jahren)",
+     "summary": "Gemeinsames Erkunden von Farben und Klängen für Eltern mit Kindern ab 2 Jahren. Einmaliges Angebot.",
+     "category": "musik",
+     "topics": [
+      "musik",
+      "kreativ"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efa-duesseldorf.de/weitere/stadtteil-kurse/sonderkategorie/Garath+-+Hellerhof/172",
+     "sourceUrl": "https://www.efa-duesseldorf.de/weitere/stadtteil-kurse/sonderkategorie/Garath+-+Hellerhof/172",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Buchung über den Warenkorb möglich"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-13T10:00"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-02",
+      "against": "pcnofask"
+     }
+    }
+   ],
+   "inputHash": "2eb18721615519d215e3d1e4cc70c3720ad5ffc2d46be9e2b9795cf6bc0f6ac9",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-02T00:36:24+01:00",
+   "changedAt": "2027-01-02T00:36:24+01:00",
+   "read": {
+    "whole": "2027-01-02T00:36:24+01:00",
+    "until": "2028-01-02",
+    "excerpt": "eceee6e5a901e9f7",
+    "lines": "2414TXwB7KFTitmZFEdM3b7v4E0kxSgbe4rRDkxpy4GhCkC9itmZFEDkxpy4GhCkC9itmZFEyRWR9j2zaJrXq8r8gtkTWILTMPslkSMYylSAg_QKEG-44g_CaJkhc7FLJMdbPMoAw6iibayYnERlRxiDUnVLiFeDXWBjLfBAVtZioyVlhWP5-44g_C9tMBMpAjHyEoWXeR8GKYtt7FDQLyXuiDUnVLdAMswNBjLfBAU_EhN1-44g_C55JwR99gpjbBpP8LT_iibayYnERlRxiDUnVLeR4zstBjLfBABq852R-44g_CPSqbxpIl6V2jHnnLsUiibayY9i2ruiiDUnVLHu7hoRBjLfBAbfbek1AJluTl-44g_CPSqbxpIl6V2jAKeyRXtb31c7DQLyXuiDUnVLc1L8YiBjLfBA_S1tYj8MhE5h-44g_CWpRMjBjU8jWy1R1-n4iibayYDQLyXuiDUnVLZ-jHhJBjLfBApoVzDHeAQdCG-44g_CWZQzAip4jOEXD49jeabf_tATD4A5EKz8VcPl_h-gG6BjLfBAEluNnIaAag2u-44g_CaJkhc7lb2RfRHnnLsUiibayYDQLyXuiDUnVLqynSfcBjLfBAgs83hWPKfVq4-44g_CaJkhc7lb2RfRPMoAw6iibayYmOtLLCz8VcPleE3-_6BjLfBAqx7x3DYaFi-w-44g_CPSqbxpGELohK3mLRGAiibayY9i2ruiiDUnVL-OitvBBjLfBAmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
+    "days": "21,32,42,52,63,74,85,96,107,118",
+    "at": [
+     "19-26",
+     "29-37",
+     "82-90",
+     "104-112"
+    ],
+    "other": {
+     "ab-3": "71-80,93-101",
+     "ohne-kind": "40-48,50-58,60-69,115-123"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
   }
  },
  "places": [
@@ -10532,6 +10706,18 @@
    "since": "2027-01-01",
    "reason": "kein-treffer",
    "lastTry": "2027-01-01"
+  },
+  {
+   "id": "efa-duesseldorf-matthias-erzberger-strasse-22",
+   "name": "SOS Kinderdorf, Kita Schatzkiste",
+   "address": "Matthias-Erzberger-Straße 22, 40595 Düsseldorf",
+   "district": "Garath",
+   "geo": {
+    "lat": 51.1409228,
+    "lon": 6.9044927
+   },
+   "since": "2027-01-02",
+   "foundOn": "2027-01-02"
   }
  ],
  "added": {
@@ -10675,6 +10861,20 @@
    "age": {
     "on": "2027-01-01",
     "text": "y_HFTO7PJM7T"
+   }
+  },
+  "wx9vt5uc": {
+   "price": {
+    "on": "2027-01-02",
+    "text": "7TXdH4KlVyDS"
+   },
+   "age": {
+    "on": "2027-01-02",
+    "text": "7TXdH4KlVyDS"
+   },
+   "places": {
+    "on": "2027-01-02",
+    "text": "7TXdH4KlVyDS"
    }
   }
  },
