@@ -220,6 +220,17 @@ const OVERVIEW_SCORE = 98;
 /** Übersichten, die schon eine Etappe dieses Termins las */
 const READ_OVERVIEW_SCORE = 97;
 
+/** Jede Übersicht einmal, ohne ihre Sortierung (`withoutSort`): Sonst gälte die sortierte Adresse nie als gelesen */
+function unsortedOverviews(offen: Erkundung["offen"]): Erkundung["offen"] {
+  const isOverview = (score: number) => score === OVERVIEW_SCORE || score === READ_OVERVIEW_SCORE;
+  const seen = new Set<string>();
+  return offen.flatMap((x) => {
+    if (!isOverview(x.score)) return [x];
+    const url = withoutSort(x.url);
+    return seen.has(pageKey(url)) ? [] : (seen.add(pageKey(url)), [{ ...x, url }]);
+  });
+}
+
 /**
  * Wo der letzte Lauf bei diesem Anbieter aufhörte (Plan 0102, E3). Nach acht Wochen beginnt er von vorn, sonst sähe er auf
  * einer Website, die nie zu Ende geht, neue Seiten vorn nicht mehr. Ein neuer Termin holt alle Übersichten wieder, und
@@ -231,7 +242,8 @@ export function openExploration(
   id: string,
   o: { today: string; isAgain: boolean; starts: readonly string[] },
 ): Erkundung | undefined {
-  const e = state?.erkundung.find((x) => x.anbieter === id && daysBetween(x.seit, o.today) < REST_DAYS);
+  const last = state?.erkundung.find((x) => x.anbieter === id && daysBetween(x.seit, o.today) < REST_DAYS);
+  const e = last && { ...last, offen: unsortedOverviews(last.offen) };
   if (!e || o.isAgain) return e;
   const starts = new Set(o.starts.map(pageKey));
   const offen = e.offen.map((x) => (x.score === READ_OVERVIEW_SCORE ? { ...x, score: OVERVIEW_SCORE } : x));

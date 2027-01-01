@@ -542,6 +542,18 @@ describe("Angefangene Erkundung (Plan 0102, E3)", () => {
     ]);
   });
 
+  it("Übersichten, die sich nur in der Sortierung unterscheiden, sind eine, und jeder Termin holt sie wieder", () => {
+    const url = (x: string) => `https://example.org/${x}`;
+    const offen = [
+      { url: url("kurse?orderby=ort"), score: 97 },
+      { url: url("kurse?orderby=nr&orderbyasc=1"), score: 97 },
+      { url: url("neu?orderby=ort"), score: 20 },
+    ];
+    const state = { erkundung: [{ anbieter: P, seit: TODAY, offen, besucht: "" }] };
+    const open = openExploration(state, P, { today: TODAY, isAgain: false, starts: [] });
+    expect(open?.offen).toEqual([{ url: url("kurse"), score: 98 }, offen[2]]);
+  });
+
   it("gelesene Übersichten holt erst der nächste Termin wieder, ungelesene schon die nächste Etappe (Plan 0104, E10)", () => {
     const [read, unread] = ["https://example.org/kurse", "https://example.org/termine"];
     const visited = [normalizeUrl(read) ?? ""];

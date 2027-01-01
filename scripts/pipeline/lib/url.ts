@@ -50,9 +50,12 @@ const SORT_PARAM = /^(?:order|sort)(?:_?(?:by|asc|dir|direction|order|ierung))*$
  */
 export function withoutSort(url: string): string {
   const u = parseUrl(url);
-  const sorts = [...(u?.searchParams.keys() ?? [])].filter((k) => SORT_PARAM.test(k));
-  if (!u || sorts.length === 0 || u.searchParams.has("cHash")) return url;
-  for (const k of sorts) u.searchParams.delete(k);
+  if (!u || u.searchParams.has("cHash")) return url;
+  // Aus dem Text der Adresse geschnitten: `searchParams` schriebe auch die übrigen Parameter neu (`B%FCrger`)
+  const parts = u.search.slice(1).split("&");
+  const kept = parts.filter((part) => !SORT_PARAM.test(part.split("=")[0] ?? ""));
+  if (kept.length === parts.length) return url;
+  u.search = kept.join("&");
   return u.href;
 }
 

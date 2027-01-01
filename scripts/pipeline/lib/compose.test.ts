@@ -1613,6 +1613,25 @@ describe("compose: Die Liste bekommt neue Termine, die bekannten stehen weiter d
     expect(datesAfter([...PAGE.slice(0, 5), ...more], "3-11")).toEqual(rest);
   });
 
+  it("außer eine Zeile sagt den Tag ab, auch wenn er weiter in der Liste steht", () => {
+    const rest = days("10-12T09:00", "10-26T09:00", "11-02T09:00");
+    for (const off of [
+      "Am 19.10. entfällt die Babyrunde",
+      "Die Babyrunde am 19.10. ist abgesagt",
+      "Kein Treff am 19.10.",
+      "Jeden Montag außer 19.10.",
+    ]) {
+      expect(datesAfter([...PAGE, ...more, off], "3-15")).toEqual(rest);
+      // Die Antwort nennt die Zeile nicht, sie ist aber neu
+      expect(datesAfter([...PAGE, ...more, "Unser Haus", off], "3-14")).toEqual(rest);
+      // Seine Stelle gilt als unverändert
+      const before = [...PAGE, "Unser Haus"];
+      const reading = followUp(before, [...before, off, ...more], [{ event, at: [[3, 8]] }]);
+      const r = run(reading, answer({ known: { 0: changed("10-16", { schedule: NEW }) } }));
+      expect(r.offers[0]?.event.schedule).toEqual(rest);
+    }
+  });
+
   it("außer die Uhrzeit ist eine andere, oder die Seite wird ganz neu gelesen", () => {
     const later = [...PAGE, ...more].map((l) => l.replace("9 Uhr", "11 Uhr"));
     expect(datesAfter(later, "3-14")).toEqual(NEW);

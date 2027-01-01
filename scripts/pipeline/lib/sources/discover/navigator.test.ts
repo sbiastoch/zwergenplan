@@ -100,6 +100,9 @@ describe("Familien-Navigator (Plan 0050, E2)", () => {
     ]);
     expect(urls({ AngebotUrl, AngebotForm: "Medizinische Versorgung" })).toEqual([]);
     expect(urls({ AngebotUrl, AngebotForm: "Beratung, Medizinische Versorgung" })).toHaveLength(1);
+    // Wer eine eigene Website nennt, bleibt ein Fund: Hebammenpraxen stufen auch ihre Babymassage so ein
+    const praxis = { AnbieterUrl: "https://praxis.example.net/", AngebotForm: "Medizinische Versorgung" };
+    expect(urls(praxis)).toHaveLength(1);
   });
 
   it("Website und Name gehören zusammen: Anbieter-URL ohne Anbieternamen nimmt den Träger (Arch-Review S4, Minor 2)", () => {

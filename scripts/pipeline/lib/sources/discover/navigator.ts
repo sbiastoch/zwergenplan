@@ -6,8 +6,8 @@
  *   Angebote, als sie lieferte, folgt ein zweiter mit der gemeldeten (`largerLimit`; Plan 0102, Stufe 3).
  * - Nur Angebote für 0–3 (`alter` „0 bis 1 Jahre“ oder „1 bis 3 Jahre“) mit Lage in der bbox oder ohne Lage.
  * - Fund ist die Website des Anbieters, ohne sie die des Trägers (`AnbieterUrl` bzw. `TraegerUrl`), ohne beide die des
- *   Angebots (`AngebotUrl`), je Website einmal. Sportvereine tragen ihre Website oft nur dort ein. Arztpraxen zählen
- *   nicht (`AngebotForm` nur „Medizinische Versorgung“).
+ *   Angebots (`AngebotUrl`), je Website einmal. Sportvereine tragen ihre Website oft nur dort ein, Arztpraxen auch
+ *   (`AngebotForm` nur „Medizinische Versorgung“); die zählen nicht.
  *   Genutzt werden nur Name, Website und Zahl der Angebote (Nutzerentscheid N2); Texte und Termine nicht.
  * - Die Anbieterliste (`fhianbieter/public`) lädt ihre Einträge seit 2026-12 per Skript nach und liefert ohne Browser
  *   keine Namen. Sie fehlt deshalb (Plan 0050, S4 – Umsetzung).
@@ -83,13 +83,13 @@ export function navigatorFinds(
     const anbieterName = a.AnbieterName?.trim() || undefined;
     const traegerName = a.TraegerName?.trim() || undefined;
     if (a.alter.length > 0 && (anbieterName || traegerName)) usable++;
-    if (!a.alter.some((x) => UNDER_THREE.has(x.trim())) || a.AngebotForm?.trim() === MEDICAL) continue;
+    if (!a.alter.some((x) => UNDER_THREE.has(x.trim()))) continue;
     const lat = coord(a.AdGeoLat);
     const lon = coord(a.AdGeoLng);
     if (lat !== undefined && lon !== undefined && !inBounds({ lat, lon }, ctx.bbox)) continue;
     const anbieter = website(a.AnbieterUrl);
     const traeger = website(a.TraegerUrl);
-    const angebot = website(a.AngebotUrl);
+    const angebot = a.AngebotForm?.trim() === MEDICAL ? undefined : website(a.AngebotUrl);
     const anyName = anbieterName ?? traegerName;
     const pick =
       anbieter && anbieterName

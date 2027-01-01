@@ -6,8 +6,8 @@
 import { weekdayName } from "../../../src/domain/labels.ts";
 import { addDays, daysBetween, isoWeekday } from "../../../src/domain/time.ts";
 import type { RawEvent } from "./raw.ts";
-import { type ExpandWindow, expandSchedule, WEEKDAYS } from "./schedule.ts";
-import { clausesOff, namesPause, pausesOf } from "./text-breaks.ts";
+import { calledOff, type ExpandWindow, expandSchedule, WEEKDAYS } from "./schedule.ts";
+import { clausesOf, clausesOff, namesPause, pausesOf } from "./text-breaks.ts";
 import {
   inBerlinTime,
   inStatedSpan,
@@ -16,6 +16,7 @@ import {
   namesDay,
   nearestDate,
   printedDays,
+  statedBegins,
   statedClocks,
   statedDays,
   statedEnds,
@@ -178,22 +179,32 @@ const CALLED_OFF = /abgesagt|verschoben|verlegt|storniert|ausgefallen/iu;
 /** Weiter weg von ihrem Tag gehören Uhrzeit und Absage zu etwas anderem */
 const BESIDE = 5;
 
+/** Sagt ein Satzteil diesen Tag ab, egal wo er sonst noch steht („Am 19.10. entfällt die Babyrunde“)? */
+function saysOff(text: string): (day: string) => boolean {
+  const isOff = calledOff(text);
+  const moved = clausesOf(text).flatMap((part) => (CALLED_OFF.test(part) ? [statedDays(part)] : []));
+  return (day) => isOff(day) || moved.some((days) => namesDate(days, day));
+}
+
 /**
- * Welche dieser Termine nennen die Zeilen noch, mit Tag und Uhrzeit und ohne Absage? Was zu einem Tag gehört, reicht bis
- * zur nächsten Zeile, die einen nennt
+ * Welche dieser Termine nennen die Zeilen noch, mit Tag und Beginn? Was zu einem Tag gehört, reicht bis zur nächsten
+ * Zeile, die einen nennt. Eine Absage geht vor, auch wenn sie in `fresh` steht, den neuen Zeilen der Seite (ADR 0049)
  */
-export function stillListed(dates: Dates, rows: readonly string[]): Dates {
-  const days = rows.map(statedDays);
+export function stillListed(dates: Dates, rows: readonly string[], fresh: readonly string[] = []): Dates {
+  const lines = rows.map(inBerlinTime);
+  const isOff = saysOff([...lines, ...fresh].join("\n"));
+  const days = lines.map(statedDays);
   const isFree = (i: number) => days[i]?.size === 0;
   const beside = (at: number) => {
     let [from, to] = [at, at];
     while (at - from < BESIDE && isFree(from - 1)) from--;
     while (to - at < BESIDE && isFree(to + 1)) to++;
-    return rows.slice(from, to + 1).join("\n");
+    return lines.slice(from, to + 1).join("\n");
   };
   return dates.filter(({ start }) => {
-    const places = days.flatMap((stated, i) => (namesDate(stated, start.slice(0, 10)) ? [beside(i)] : []));
-    return places.some((t) => statedClocks(t).has(start.slice(11, 16)) && !CALLED_OFF.test(t) && !namesPause(t));
+    const [day, clock] = [start.slice(0, 10), start.slice(11, 16)];
+    const places = days.flatMap((stated, i) => (namesDate(stated, day) ? [beside(i)] : []));
+    return !isOff(day) && places.some((t) => statedBegins(t).has(clock) && !CALLED_OFF.test(t) && !namesPause(t));
   });
 }
 

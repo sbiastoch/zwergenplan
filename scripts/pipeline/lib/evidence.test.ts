@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { describesCourse, labelledPrice, namesSlot, otherEnd, unstated, unstatedInTitle } from "./evidence.ts";
+import {
+  describesCourse,
+  labelledPrice,
+  namesSlot,
+  otherEnd,
+  stillListed,
+  unstated,
+  unstatedInTitle,
+} from "./evidence.ts";
 import type { RawEvent } from "./raw.ts";
 
 const TODAY = "2026-12-26";
@@ -275,5 +283,34 @@ describe("otherEnd: Der Text nennt den Beginn und ein anderes Ende als die Antwo
     const own = { lines: "15.01.2027 bis 23.04.2027" };
     expect(ask(rule, own)).toBeUndefined();
     expect(ask({ kind: "dates", dates: [{ start: "2027-01-15T10:45" }] }, own)).toBeUndefined();
+  });
+});
+
+describe("stillListed: Was die Zeilen noch nennen (Plan 0103, Nachtrag 1)", () => {
+  const kept = (starts: string[], rows: string[], fresh: string[] = []) =>
+    stillListed(
+      starts.map((start) => ({ start })),
+      rows,
+      fresh,
+    ).map((d) => d.start);
+
+  it("Tag und Beginn stehen da, auch als Zeitpunkt in UTC", () => {
+    const starts = ["2027-01-12T09:00", "2027-01-19T16:30"];
+    expect(kept(starts, ["Baby", "12.1.2027, 9–10 Uhr", "19.1.", "16.30 Uhr"])).toEqual(starts);
+    expect(kept(starts.slice(1), ['"start": "2027-01-19T15:30:00Z"'])).toEqual(starts.slice(1));
+  });
+
+  it("das Ende einer Spanne ist kein Beginn, und ein anderer Tag belegt nichts", () => {
+    expect(kept(["2027-01-12T10:00", "2027-01-13T09:00"], ["12.1.2027, 9–10 Uhr"])).toEqual([]);
+  });
+
+  it("eine Absage geht vor: in der Liste gegen die Detailseite, in einer neuen Zeile, in einem Zeitraum", () => {
+    const starts = ["2027-01-12T09:00", "2027-01-19T09:00"];
+    const rows = ["Termine: 12.1. und 19.1.2027, 9 Uhr"];
+    for (const off of ["19.1. entfällt", "Der 19.1. ist verschoben", "Kein Kurs am 19.1.", "Pause 18.1.–22.1."]) {
+      expect(kept(starts, [...rows, off]), off).toEqual(starts.slice(0, 1));
+      expect(kept(starts, rows, [off]), off).toEqual(starts.slice(0, 1));
+    }
+    expect(kept(starts, rows, ["Kein Kurs am 26.1."])).toEqual(starts);
   });
 });

@@ -223,6 +223,8 @@ Im ersten Nachtlauf mit Folgeseiten verlor „griffbereitMINI“ der AGB Düssel
 
 Seitdem behält eine neue Terminliste jeden bekannten Termin, den die Zeilen des Angebots noch mit Tag und Uhrzeit nennen und nicht absagen (`stillListed`, `lib/evidence.ts`; `withKept`, `lib/compose.ts`). Liest der Lauf die Seite auf Verlangen neu, zählt allein die Antwort. Ein Vergleich aller Stände seit dem 29.12. in allen vier Netzen fand keinen zweiten Anbieter mit diesem Verlust.
 
+**Architektur-Review (2027-01-01), ein Blocker, behoben:** Die erste Fassung prüfte eine Absage nur neben dem Termin selbst. Nannte sie ihren Tag („Am 19.10. entfällt die Babyrunde“), kam der abgesagte Termin zurück. Jetzt geht jede Absage vor, die den Tag nennt: in den Zeilen des Angebots, auf seiner Detailseite und in jeder neuen Zeile der Seite. Dazu belegt nur noch ein Beginn die Uhrzeit, nicht das Ende einer Spanne, und Zeitpunkte in UTC zählen in Berliner Zeit.
+
 ## Risiken
 
 - **Ein Klick löst etwas aus.** Gedrückt wird nur, was wie eine Blätterleiste oder „Weitere … laden“ beschriftet ist, nie ein Knopf, der ein Formular absendet (Ausnahme: Blätterleiste mit `get`).

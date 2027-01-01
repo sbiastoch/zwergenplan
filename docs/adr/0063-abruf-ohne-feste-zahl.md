@@ -45,3 +45,7 @@ Der volle Pflegelauf für Nürnberg und Fürth endete am 31.12. bei 62 von 74 An
 ## Nachtrag 2027-01-01: Die Pflege läuft in Etappen (Plan 0104, E10)
 
 Zu Punkt 3: In der Pflege ist der nächste Lauf nicht mehr der der nächsten Woche. Fehlte nur die Zeit, folgt gleich die nächste Etappe, bis alles gelesen und geprüft ist. Eine Höchstzahl gibt es auch hier nicht. Die Kette endet, wenn eine Etappe nicht vorankam, und nach sieben Tagen, denn dann beginnt ohnehin der nächste Termin. Innerhalb der Kette liest sie außer Startseiten nichts noch einmal. Nur ein Kandidat, zu dessen Beweis die Zeit fehlte, kommt noch einmal, wenn er bewiesen wird. Ein Host, der sich wehrte, bekommt bis zum nächsten Termin keine Anfrage. Große Websites sind damit nach Tagen ganz gelesen statt nach Wochen, im selben Tempo je Host.
+
+## Nachtrag 2027-01-01: Eine Liste, egal wie sortiert (Plan 0102)
+
+Ein Buchungssystem verlinkt dieselbe Liste nach jeder Spalte auf- und absteigend sortiert. Die Pflege hielt jede Fassung für eine eigene Seite. Adressen, die sich nur in Parametern der Sortierung unterscheiden, sind jetzt eine (`withoutSort` in `scripts/pipeline/lib/url.ts`). Übersichten holt weiter jeder Termin wieder, jede einmal.

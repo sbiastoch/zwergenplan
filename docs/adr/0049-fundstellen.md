@@ -119,3 +119,7 @@ Ergänzt „Was unverändert dasteht, liest niemand neu“. Eine Lesung nimmt nu
 - Auch vermisste Angebote einer Liste (`kept`) und Ergänzungen ohne Beleg (ADR 0065) zählen Nächte und nicht Läufe.
 - `since` bleibt beim ersten Lauf, auch wenn sich die Seite dazwischen ändert. Sonst schöben häufige Läufe die Frist vor sich her. Ausnahme: Scheitert der zweite Versuch mit dem Fallback-Modell, fällt `pending` wie bisher weg, und die Frist beginnt neu. Ohne `since` (Stände von früher) zählt der heutige Lauf als erster.
 - Folge: Wer eine Adresse im Katalog ändert und den Anbieter am selben Tag zweimal laufen lässt, sieht einen Einbruch erst am nächsten Tag bestätigt. Das gilt auch für zwei Trockenläufe nacheinander (`stand`).
+
+## Nachtrag (2027-01-01, Plan 0103): Was noch dasteht, bleibt auch gegen die Antwort
+
+Ergänzt Punkt 5. Kommt zu einer Terminliste ein Block dazu, nennt das Modell manchmal nur dessen Termine, und die bekannten gingen verloren. Code behält deshalb jeden bekannten Termin, den die Zeilen des Angebots noch mit Tag und Beginn nennen (`stillListed` in `scripts/pipeline/lib/evidence.ts`). Nennt die Antwort den Tag mit anderer Uhrzeit, gilt sie. Eine Absage geht vor, in den Zeilen des Angebots wie in jeder neuen Zeile der Seite. Wird die Seite auf Verlangen neu gelesen, zählt allein die Antwort.

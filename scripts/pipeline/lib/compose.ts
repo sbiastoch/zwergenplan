@@ -132,20 +132,26 @@ const union = (lists: ReadonlyArray<readonly number[]>) => [...new Set(lists.fla
 /** Nennen mehrere Teile dasselbe Feld, gilt der erste */
 const mergeChanges = (list: readonly Changes[]): Changes => Object.assign({}, ...[...list].reverse());
 
+type DateList = Extract<RawEvent["schedule"], { kind: "dates" }>["dates"];
 /**
  * Was eine neue Terminliste vom Bekannten behält: bis heute alles, wenn es dieselbe ist, also mindestens einen Termin
- * teilt, denn manche Seite streicht den heutigen schon am Morgen (gemessen: bei 3 von 19 geänderten). Danach, was die
- * Zeilen des Angebots (`rows`) noch nennen: Kommt ein Block dazu, nennt die Antwort manchmal nur den (gemessen: sieben
- * Termine weg, die weiter dastanden). Nennt sie den Tag mit anderer Uhrzeit, gilt sie
+ * teilt, denn manche Seite streicht den heutigen schon am Morgen (gemessen: bei 3 von 19 geänderten). Danach, was noch
+ * dasteht (`listed`): Kommt ein Block dazu, nennt die Antwort manchmal nur den (gemessen: sieben Termine weg, die weiter
+ * dastanden). Nennt sie den Tag mit anderer Uhrzeit, gilt sie
  */
-function withKept(next: Changes["schedule"], before: RawEvent["schedule"], rows: readonly string[], today: string) {
+function withKept(
+  next: Changes["schedule"],
+  before: RawEvent["schedule"],
+  listed: (dates: DateList) => DateList,
+  today: string,
+) {
   if (next?.kind !== "dates" || before.kind !== "dates") return undefined;
   const starts = new Set(next.dates.map((d) => d.start));
   const days = new Set([...starts].map((start) => start.slice(0, 10)));
   const isSame = before.dates.some((d) => starts.has(d.start));
   const past = isSame ? datesUntil(before, today).filter((d) => !starts.has(d.start)) : [];
   const others = before.dates.filter((d) => !past.includes(d) && !days.has(d.start.slice(0, 10)));
-  const dates = [...past, ...stillListed(others, rows), ...next.dates];
+  const dates = [...past, ...listed(others), ...next.dates];
   return { kind: next.kind, dates: dates.sort((a, b) => a.start.localeCompare(b.start)) };
 }
 
@@ -501,9 +507,12 @@ export function compose(given: readonly ReadAnswer[], reading: Reading, ctx: Com
     const minutes = statedMinutes(all) ?? (known && minutesOf(known));
     return { schedule: lasting(counted, minutes), isUnstated, taken: takenOver(said, whole) };
   };
+  const freshTexts = texts.filter((_, i) => isFresh(i + 1));
   /** Liest der Lauf die Seite auf Verlangen neu, zählt nur, was die Antwort nennt */
-  const keep = (before: RawEvent, { schedule, url = before.url }: Changes, lines: readonly number[]) =>
-    withKept(schedule, before.schedule, reading.isReread ? [] : ownTexts(lines, url).join("\n").split("\n"), today);
+  const keep = (before: RawEvent, { schedule, url = before.url }: Changes, lines: readonly number[]) => {
+    const rows = reading.isReread ? [] : ownTexts(lines, url).join("\n").split("\n");
+    return withKept(schedule, before.schedule, (dates) => stillListed(dates, rows, freshTexts), today);
+  };
   /** Termine aus einem Kalender gelten, wie sie dort stehen; was die Seite davon schon weglässt, bleibt am Angebot */
   const withDates = (offer: Fields, changes: Changes, lines: readonly number[], before?: RawEvent): Changes => {
     const said = Object.assign({}, offer, changes);
