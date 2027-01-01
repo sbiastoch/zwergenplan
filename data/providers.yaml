@@ -6052,6 +6052,40 @@
       kind: html
       use: info
       hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-benrath/veranstaltungen-fz-benrath
+      kind: html
+      render: browser
+      use: termine
+      auto: 2027-01-01
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-oberkassel/veranstaltungen-fz-oberkassel
+      kind: html
+      render: browser
+      use: termine
+      auto: 2027-01-01
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-unterrath-lichtenbroich
+      kind: html
+      use: termine
+      auto: 2027-01-01
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-holthausen
+      kind: html
+      use: termine
+      auto: 2027-01-01
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-kreuzkirche
+      kind: html
+      use: termine
+      auto: 2027-01-01
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-am-hackenbruch
+      kind: html
+      use: termine
+      auto: 2027-01-01
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-daimlerstrasse
+      kind: html
+      use: termine
+      auto: 2027-01-01
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-wersten
+      kind: html
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: nein
     how: Anmeldung telefonisch oder per E-Mail beim Familienzentrum
