@@ -143,7 +143,7 @@
    "inputHash": "72bbae023d6bc43f2bc6e93148b22ad3c27649769fa759f87f9ae7881f5799a3",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:28:59+01:00",
+   "checkedAt": "2027-01-01T03:01:51+01:00",
    "changedAt": "2026-12-29T21:25:58+01:00",
    "read": {
     "whole": "2026-12-29T21:25:58+01:00",
@@ -505,7 +505,7 @@
    "inputHash": "f9b2da3d41caa66ce9711b9d86c7d96d623c1e4f27ca24941998d877031f8209",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:28:59+01:00",
+   "checkedAt": "2027-01-01T03:01:51+01:00",
    "changedAt": "2026-12-29T22:23:22+01:00",
    "read": {
     "whole": "2026-12-31T23:28:59+01:00",
@@ -613,8 +613,8 @@
   }
  },
  "pageSearch": {
-  "on": "2026-12-31",
+  "on": "2027-01-01",
   "result": "fehler",
-  "fails": 1
+  "fails": 2
  }
 }
