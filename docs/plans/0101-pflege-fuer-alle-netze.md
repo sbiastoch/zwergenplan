@@ -80,6 +80,9 @@ Es gilt `pnpm verify`. E2E entfällt (Workflow, Pipeline, Doku), ebenso `/browse
 | 53159058662 (2027-01-01) | potsdam, Etappe 7 | 2 Anbieter mit offenen Websites | 0 Seiten | 80 Min., 1.546 Abrufe, 2 Websites offen |
 | 53145497946 (2027-01-01) | oldenburg, Termin nach Zeitplan | 21 von 21 Anbietern | 1 Seite | 83 Min., 9.040 Abrufe, 6 Websites offen |
 | 53159044168 (2027-01-01) | vrr, Etappe 3 | 50 Anbieter | 4 Seiten | 87 Min., 14.008 Abrufe, 19 Websites offen |
+| 53169360458 (2027-01-01) | potsdam, Etappe 8 | 2 Anbieter mit offenen Websites | 0 Seiten | 61 Min., 31 Kandidaten, 1 Website offen (Musikschule) |
+| 53177357445 (2027-01-01) | potsdam, Etappe 9 | nur noch die Musikschule | 0 Seiten | 60 Min., 631 Abrufe, kein Kandidat; Anlass für Nachtrag 5 |
+| 53185373913 (2027-01-01) | potsdam, Etappe 10 | nur noch die Musikschule | – | von Hand abgebrochen, sie hätte nur weitergelesen |
 
 Der Lauf brachte nichts. Eine Gemeinde verlinkt einen Download ohne Dateiendung (`?sdm_process_download=1`), dahinter liegt ein PDF mit 3,7 MB. Der Seitenfinder zerlegte es als HTML, und das hielt den ganzen Prozess an, über drei Stunden ohne eine Zeile im Log. Seit `a66a9745` erkennt er Dateien am Inhalt: Ein PDF wird gelesen, alles andere übergangen. Zur Kontrolle liefen die 13 Websites, die damals offen waren, noch einmal: gut 1.200 Seiten in 400 Sekunden, kein Stillstand.
 
@@ -461,6 +464,23 @@ Lauf 53149838899, dritte Fassung, zwei Durchgänge je Satz. Nichts falsch aufgen
 **Umsetzung:** `mayLoseOffer` (`lib/complaints.ts`), `askPart` (`lib/run-reading.ts`). Tests in `lib/run-reading.test.ts`: gefunden, bestätigt, gescheitert, Limit, und kein dritter Aufruf bei anderen Einwänden.
 
 **Abnahme:** ein Nachtlauf für die SFD ’75 mit `neu_lesen`. „Bambinis in Action“ steht danach in der App.
+
+## Nachtrag 5: Gleich weiter nur, wenn die Etappe etwas brachte (2027-01-01)
+
+**Anlass.** Die Musikschule Potsdam hat keine eigene Website, ihre zwei Seiten stehen auf `potsdam.de`. Die Pflege liest deshalb das ganze Portal der Stadt, mit Amtsblättern und einem Kalender von 269 Seiten. Jede Seite führt zu neuen: Offen waren nach den Etappen 7 bis 9 erst 3.330, dann 3.466, dann 3.630 Adressen, obwohl jede rund 600 las. Als Fortschritt galt schon eine neu gelesene Seite (Plan 0104, E10). Die Kette wäre sieben Tage lang gelaufen und hätte einen der zwei Plätze belegt, auf die auch die anderen Netze warten.
+
+**Regel.** Gleich weiter geht es, wenn die Etappe bei mindestens einem Anbieter etwas brachte:
+
+- sie fand oder prüfte einen Kandidaten,
+- sie begann eine Website von vorn,
+- danach ist weniger offen als davor, oder
+- jemand kam noch gar nicht dran.
+
+Sonst macht der nächste Termin des Netzes an derselben Stelle weiter. Es geht also nichts verloren, und eine feste Grenze gibt es nicht. Von den Etappen, deren Berichte vorlagen, hätte nur Potsdam 9 die Kette beendet.
+
+**Verworfen: auf Stadtportalen nur die Ecke des Anbieters lesen.** Gebaut und an den gespeicherten Ständen gemessen: In Potsdam entfielen 3.628 von 3.630 offenen Adressen, in Oldenburg 577 von 582. Es kostet aber echte Angebote. „Offenes Café für Groß und Klein“ im Stadtteiltreff Dietrichsfeld hat die Pflege am 1.1.2027 in einer anderen Rubrik von `oldenburg.de` gefunden, und die hätte sie dann nicht gelesen. Auch nur Links zu folgen, die nach Kindern oder Kursen klingen, hätte nicht gereicht: Die Übersicht dieses Treffs hat Rang 0.
+
+**Umsetzung:** `isAhead` in `runPflege` (`io/pflege.ts`), `hasNextStage` (`lib/pflege.ts`). Tests in `io/pflege.test.ts`, je einer für jede der vier Bedingungen und für das Ende.
 
 ## Architektur-Review zu beiden Nachträgen (2027-01-01) – Verdict: Nacharbeit nötig, kein Blocker
 

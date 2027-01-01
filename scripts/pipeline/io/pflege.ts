@@ -638,12 +638,17 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
   const rows: ReportRow[] = [];
   const unfinished: Erkundung[] = [];
   let isShort = false;
+  let isAhead = false;
   for (const id of order) {
     const v = visits.get(id);
     if (!v) {
       const failed = failedRows.get(id);
       if (failed) rows.push(failed);
-      else isShort ||= !isPaused || !o.live;
+      else if (!isPaused || !o.live) {
+        isShort = true;
+        // wer dran war, rückt nach hinten: Die nächste Etappe beginnt mit denen, die es noch nicht waren
+        isAhead ||= [...visits.values()].some((w) => w.crawl.pages.length > 0);
+      }
       continue;
     }
     const fresh = v.candidates.map((c) => c.url).filter((url) => isUnproven(v, url));
@@ -671,6 +676,12 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
       today: o.today,
     });
     if (rest) unfinished.push(rest);
+    // `besucht` ist leer, wenn die Website in diesem Termin von vorn beginnt: Dann wird die Liste erst einmal länger
+    isAhead ||=
+      (v.before?.besucht ? (rest?.offen.length ?? 0) < v.before.offen.length : v.crawl.visited.length > 0) ||
+      fresh.length > 0 ||
+      v.checked.some((c) => c.seite.ergebnis !== "fehler") ||
+      [...v.fetched.values()].some((cand) => cand === undefined);
     const ended = [...new Set([...v.crawl.ended, ...(v.late?.ended ?? [])])];
     rows.push({
       id,
@@ -684,21 +695,12 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
     });
   }
   if (isShort) abort ??= "zeit";
-  const isNew = (v: Visit) => {
-    const seen = v.before && resumeOf(v.before);
-    return v.crawl.visited.some((key) => !seen?.isVisited(key));
-  };
   const weiter =
     o.live !== undefined &&
     hasNextStage({
       abort,
       isShort: isShort || [...visits.values()].some((v) => v.crawl.isShort),
-      isAhead: [...visits.values()].some(
-        (v) =>
-          isNew(v) ||
-          v.checked.some((c) => c.seite.ergebnis !== "fehler") ||
-          [...v.fetched.values()].some((cand) => cand === undefined),
-      ),
+      isAhead,
       since: o.stage?.since ?? o.today,
       today: o.today,
     });

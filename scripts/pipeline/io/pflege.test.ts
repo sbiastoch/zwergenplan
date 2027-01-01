@@ -66,13 +66,13 @@ const KRABBEL = html(
 );
 
 /** Fake-Website: URL → HTML; Abrufe werden mitgeschrieben */
-function site(pages: Record<string, string>, blocked: readonly string[] = [], onFetch?: () => void) {
+function site(pages: Record<string, string>, blocked: readonly string[] = [], onFetch?: (url: string) => void) {
   const log: string[] = [];
   const crawlFetch =
     () =>
     async (url: string): Promise<CrawlFetch> => {
       log.push(url);
-      onFetch?.();
+      onFetch?.(url);
       // robots.txt sperrt: nicht abgerufen (Vorprüfung, Nachtrag 4, A)
       if (blocked.includes(url))
         return { ok: false, url, reason: "robots.txt sperrt", cost: 0, gesperrt: true, ohneAbruf: true };
@@ -251,7 +251,7 @@ async function pflege(o: {
   blocked?: string[];
   /** statt des Fake-Extraktors, etwa mit wechselndem Ergebnis (Nachtrag 4, Schritt E) */
   extract?: (fake: Extractor) => Extractor;
-  onFetch?: () => void;
+  onFetch?: (url: string) => void;
   judges?: ReturnType<typeof judges>;
   geocoder?: Partial<Parameters<typeof runPflege>[0]["deps"]["geocoder"]>;
   budgetMin?: number;
@@ -1314,6 +1314,60 @@ describe("Etappen (Plan 0104, E10)", () => {
     expect(run.states.nuernberg?.gepflegt).toEqual([]);
   });
 
+  describe("gleich weiter geht es nur, wenn die Etappe etwas brachte (Plan 0101, Nachtrag 5)", () => {
+    const word = (n: number) => String(n).replace(/\d/g, (d) => "abcdefghij"[Number(d)] ?? "");
+    const node = (n: number) => `${HOME}/${word(n)}`;
+    const links = (ns: number[]) => ns.map((n) => `<a href="${node(n)}">x</a>`).join(" ");
+    const numbers = Array.from({ length: 600 }, (_, i) => i + 1);
+    const siteOf = (home: number[], next: (n: number) => number[]) => ({
+      [HOME]: html(links(home)),
+      [URL_A]: KRABBEL,
+      ...Object.fromEntries(numbers.map((n) => [node(n), html(`<p>Amt ${word(n)}</p>${links(next(n))}`)])),
+    });
+    /** Wie das Portal einer Stadt: kein Kurs, und jede Seite führt zu zwei neuen */
+    const portal = siteOf([1], (n) => [2 * n, 2 * n + 1]);
+    /** Etappen derselben Kette, je 60 Minuten Suche zu einer Minute je Seite; `slow` verbraucht den Rest der Zeit */
+    const stages = async (pages: Record<string, string>, slow?: string) => {
+      const { repo, live } = liveRepo();
+      const out: Array<{ weiter: boolean; offen: number; bewiesen: number }> = [];
+      let state: DiscoverState | undefined;
+      for (const _ of [1, 2]) {
+        let min = 0;
+        const { run, seen } = await pflege({
+          pages,
+          live,
+          ...(state ? { state, stage: { since: TODAY, endedHosts: [] } } : {}),
+          budgetMin: 80,
+          clock: () => min * MIN,
+          onFetch: (url) => (min += url === slow ? 80 : 1),
+        });
+        state = run.states.nuernberg;
+        out.push({
+          weiter: run.weiter,
+          offen: state?.erkundung[0]?.offen.length ?? 0,
+          bewiesen: seen.length,
+        });
+        repo.git("add", "-A");
+        repo.git("commit", "-qm", "data: Pflege");
+      }
+      return out;
+    };
+
+    it("nach dem ersten Blick ja; verlängert die nächste nur die Liste, macht der nächste Termin weiter", async () => {
+      const [first, second] = await stages(portal);
+      expect([first?.weiter, second?.weiter]).toEqual([true, false]);
+      expect(second?.offen).toBeGreaterThan(first?.offen ?? 0);
+    });
+    it("wenn weniger offen ist als davor", async () => {
+      const r = await stages(siteOf(numbers.slice(0, 200), () => []));
+      expect(r.map((x) => x.weiter)).toEqual([true, true]);
+    });
+    it("wenn sie einen Kandidaten fand, auch ohne Zeit für den Beweis", async () => {
+      const [, second] = await stages({ ...portal, [node(80)]: MASSAGE }, node(80));
+      expect(second).toMatchObject({ weiter: true, bewiesen: 0 });
+    });
+  });
+
   it("keine nächste Etappe im Trockenlauf, am Limit des Modells und ohne Fortschritt", async () => {
     const late = { pages: PAGES, clock: () => 0, budgetMin: 0.000001 };
     let t = 0;
@@ -1499,6 +1553,39 @@ describe("Viele Seiten und zweite Fassung im selben Lauf (Plan 0049, E3)", () =>
     const ids = many.map((c) => c.id);
     expect(await beendetFor(ids.slice(0, -1))).toEqual([PARALLEL_SITES, ["example.org"]]);
     expect(await beendetFor(ids)).toEqual([PARALLEL_SITES, []]);
+  });
+
+  it("kam jemand nicht dran, folgt eine Etappe, auch wenn bei den übrigen die Liste nur länger wurde", async () => {
+    const many = Array.from({ length: PARALLEL_SITES + 1 }, (_, i) => clone(i));
+    const { live } = liveRepo();
+    const weiterFor = async (sites: readonly Anbieter[]) => {
+      let asked = 0;
+      const { run } = await pflege({
+        pages: {},
+        live,
+        catalog: [...catalog, ...many],
+        participants: sites.map((c) => c.id),
+        raws: {},
+        state: {
+          ...emptyState("nuernberg"),
+          erkundung: many.map((c) => ({
+            anbieter: c.id,
+            seit: TODAY,
+            offen: [{ url: `${c.url}/x`, score: 0 }],
+            besucht: "00000000",
+          })),
+        },
+        clock: () => (asked < 3 * PARALLEL_SITES ? 0 : 1000 * 60_000),
+        crawlFetch: () => async (url) => {
+          asked++;
+          const links = ["a", "b", "c"].map((x) => `<a href="${url}/${x}">x</a>`).join(" ");
+          return site({ [url]: html(`<p>Amt ${url}</p>${links}`) }).crawlFetch()(url);
+        },
+      });
+      return [run.rows.length, run.weiter];
+    };
+    expect(await weiterFor(many.slice(0, -1))).toEqual([PARALLEL_SITES, false]);
+    expect(await weiterFor(many)).toEqual([PARALLEL_SITES, true]);
   });
 
   it("Angefangene belegen höchstens sechs Plätze, solange andere warten", async () => {
