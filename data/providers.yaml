@@ -5334,6 +5334,32 @@
       address: Helmholtzstraße 38, 40215 Düsseldorf
       district: Friedrichstadt
       geo: { lat: 51.214131, lon: 6.786808 }
+- id: ev-kg-kaiserswerth-tersteegen
+  publicId: a9m6gpf5
+  role: anbieter
+  region: duesseldorf
+  name: Ev. Kirchengemeinde Kaiserswerth-Tersteegen – MiniKirche
+  url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-tersteegenstrasse/veranstaltungen-fz-tersteegenstrasse/ev-kirchengemeinde-kaiserswerth-tersteegen-minikirche-1
+  age:
+    minMonths: 0
+    maxMonths: 72
+  programme:
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-tersteegenstrasse/veranstaltungen-fz-tersteegenstrasse/ev-kirchengemeinde-kaiserswerth-tersteegen-minikirche-1
+      kind: html
+      use: termine
+  availability:
+    shown: nein
+    how: ohne Anmeldung
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gottesdienst für Familien mit Babys und kleinen Kindern (0 bis etwa 6 Jahre), einmal im Monat freitags; die Termine nennt die Seite des Familienzentrums der Diakonie. Die Gemeinde hat im Kalender des Kirchenkreises (evdus.de, ChurchDesk) keine Angebote für Kinder unter 3 (2027-01-01).
+  venues:
+    - id: ev-kg-kaiserswerth-tersteegen
+      name: Jonakirche
+      address: Niederrheinstraße 128, 40474 Düsseldorf
+      district: Lohausen
+      geo: { lat: 51.277538, lon: 6.741564 }
 - id: ev-kg-linksrheinisch
   publicId: apc4pkr1
   role: anbieter
