@@ -2,10 +2,11 @@ import { spawnSync } from "node:child_process";
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { runInNewContext } from "node:vm";
 import { afterAll, describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import { NETWORK_IDS, networkOf, REGION_IDS } from "../../src/domain/regions.ts";
-import { DISCOVER_BUDGET_MIN, PFLEGE_BUDGET_MIN } from "../pipeline/lib/cost.ts";
+import { COST_CSV_HEADER, DISCOVER_BUDGET_MIN, PFLEGE_BUDGET_MIN } from "../pipeline/lib/cost.ts";
 import { type TempRepo, tempRepo } from "./temp-repo.ts";
 
 interface Step {
@@ -70,6 +71,10 @@ const SELF = 4711;
 const nachtFertig: Run = { id: 900, event: "schedule", status: "completed", created_at: "2026-12-14T08:00:00Z" };
 const eigenerLauf: Run = { id: SELF, event: "workflow_dispatch", status: "in_progress", created_at: JETZT };
 
+/** `data/kosten.csv` mit einer Nacht ohne Abbruch, dahinter je Eintrag eine Zeile */
+const kosten = (...rows: Array<{ datum: string; abbruch: string }>) =>
+  `${COST_CSV_HEADER}\n${[{ datum: "2026-12-14", abbruch: "" }, ...rows].map((r) => `${r.datum},nacht,vgn,1,1,1,0.1,${r.abbruch},0,0`).join("\n")}\n`;
+
 /** `gh` im PATH von runModus: gibt je Workflow die Liste aus FAKE_NIGHTLY bzw. FAKE_DISCOVER aus */
 const ghBin = join(tmp, "gh-bin");
 mkdirSync(ghBin, { recursive: true });
@@ -80,6 +85,7 @@ writeFileSync(
 case "$*" in
   *"repos/$REPO/actions/workflows/nightly.yml/runs"*) printf '%s' "$FAKE_NIGHTLY" ;;
   *"repos/$REPO/actions/workflows/discover.yml/runs"*) printf '%s' "$FAKE_DISCOVER" ;;
+  *"repos/$REPO/contents/data/kosten.csv?ref=main"*) printf '%s' "$FAKE_KOSTEN" ;;
   *) echo "unerwartet: $*" >&2; exit 2 ;;
 esac
 `,
@@ -123,6 +129,7 @@ const runModus = (env: Record<string, string>) => {
       JETZT_UTC: JETZT,
       FAKE_NIGHTLY: runs(nachtFertig),
       FAKE_DISCOVER: runs(eigenerLauf),
+      FAKE_KOSTEN: kosten(),
       ...env,
     },
     encoding: "utf8",
@@ -438,7 +445,7 @@ describe("discover.yml: lauf=pflege (Plan 0049, Nachtrag 3, Schritt B; S2)", () 
     expect(workflow.permissions).toEqual({ contents: "read" });
     for (const [id, job] of Object.entries(workflow.jobs)) {
       if (id === "veroeffentlichen" || id === "nachtlauf") expect(job.permissions?.["contents"]).toBe("write");
-      else if (id === "modus") expect(job.permissions).toEqual({ actions: "read" });
+      else if (id === "modus") expect(job.permissions).toEqual({ actions: "read", contents: "read" });
       else expect(job.permissions).toBeUndefined();
     }
   });
@@ -687,14 +694,68 @@ describe("discover.yml: Warteschlange und Sperre des Evals (Plan 0062, Plan 0104
   const evalLauf = { INPUT_EVAL: "true" };
   const datenLaeufe = [{}, pflege, { EVENT: "schedule", SCHEDULE: "10 5 * * 3" }];
 
-  it("alle Daten-Läufe warten in einer Gruppe am Workflow, keiner verdrängt einen anderen; das Eval hat eine eigene", () => {
-    const wartend = { queue: "max", "cancel-in-progress": false };
-    expect(workflow.concurrency).toEqual({ group: "${{ inputs.eval && 'entdecken-eval' || 'daten' }}", ...wartend });
-    expect(readWorkflow("nightly.yml").concurrency).toEqual({ group: "daten", ...wartend });
+  const wartend = { queue: "max", "cancel-in-progress": false };
+  /** Gruppe des Laufs, ausgerechnet wie in Actions: Die Ausdrücke dort sind bis auf die Funktionen auch JavaScript */
+  const gruppe = (inputs: Record<string, unknown>, schedule?: string): unknown => {
+    const expr = /^\$\{\{([\s\S]*)\}\}$/.exec(workflow.concurrency?.group ?? "")?.[1] ?? "";
+    const format = (text: string, arg: string) => text.replace("{0}", arg);
+    return runInNewContext(expr, { inputs, github: { event: { schedule } }, fromJSON: JSON.parse, format });
+  };
+  /** Eingaben eines Starts von Hand ohne Angaben */
+  const standard = Object.fromEntries(
+    Object.entries(workflow.on.workflow_dispatch.inputs).map(([name, i]) => [name, i.default]),
+  );
+
+  it("jeder Lauf wartet in der Spur seines Netzes, dem aus dem Job modus; das Eval hat eine eigene (Plan 0104, E6)", () => {
+    expect(workflow.concurrency).toMatchObject(wartend);
+    const crons = workflow.on.schedule?.map((s) => s.cron) ?? [];
+    // ein neues Netz ohne Termin im Zeitplan fällt hier auf
+    expect(crons.map((c) => gruppe({}, c))).toEqual(NETWORK_IDS.map((n) => `daten-${n}`));
+    for (const c of crons)
+      expect(gruppe({}, c)).toBe(`daten-${outputOf({ EVENT: "schedule", SCHEDULE: c, INPUT_NETZ: "" }, "netz")}`);
+    for (const netz of NETWORK_IDS) expect(gruppe({ ...standard, lauf: "pflege", netz })).toBe(`daten-${netz}`);
+    for (const region of REGION_IDS) expect(gruppe({ ...standard, region })).toBe(`daten-${networkOf(region)}`);
+    expect(gruppe(standard)).toBe("daten-vgn");
+    expect(gruppe({ ...standard, eval: true })).toBe("entdecken-eval");
+  });
+
+  it("der Nachtlauf wartet je Netz in derselben Spur, alle Netze nebeneinander (Plan 0104, E6)", () => {
+    const nightly = readWorkflow("nightly.yml");
+    expect(nightly.concurrency).toBeUndefined();
+    expect(nightly.jobs["nacht"]?.concurrency).toEqual({ group: "daten-${{ matrix.netz }}", ...wartend });
     // mit der Gruppe des Aufrufers wartete die Kette auf sich selbst
-    expect(readWorkflow("nightly-netz.yml").concurrency).toBeUndefined();
-    for (const job of Object.values(workflow.jobs)) expect(job.concurrency).toBeUndefined();
-    expect(workflow.jobs["modus"]?.permissions).toEqual({ actions: "read" });
+    const chain = readWorkflow("nightly-netz.yml");
+    expect(chain.concurrency).toBeUndefined();
+    for (const job of Object.values(chain.jobs)) expect(job.concurrency).toBeUndefined();
+  });
+
+  it("Pflege und Entdecken teilen sich zwei Plätze, nur der Job mit dem Modell hält einen (Plan 0104, E9)", () => {
+    for (const [id, job] of Object.entries(workflow.jobs))
+      expect(job.concurrency).toEqual(
+        id === "entdecken" ? { group: "pflege-platz-${{ needs.modus.outputs.platz }}", ...wartend } : undefined,
+      );
+    expect(workflow.jobs["modus"]?.outputs?.["platz"]).toBe("${{ steps.m.outputs.platz }}");
+    const platz = (env: Record<string, string>) => outputOf(env, "platz");
+    expect(NETWORK_IDS.map((n) => platz({ ...pflege, INPUT_NETZ: n }))).toEqual(
+      NETWORK_IDS.map((n) => (n === "vrr" || n === "oldenburg" ? "2" : "1")),
+    );
+    for (const region of REGION_IDS)
+      expect(platz({ INPUT_REGION: region })).toBe(platz({ ...pflege, INPUT_NETZ: networkOf(region) }));
+    expect(platz({ EVENT: "schedule", SCHEDULE: "10 5 * * 5" })).toBe("2");
+    expect(platz(evalLauf)).toBe("eval");
+  });
+
+  it("nach einem Abbruch am Limit haben alle sieben Tage lang einen Platz, ebenso ohne lesbare Zeitreihe", () => {
+    const platz = (env: Record<string, string>) => outputOf({ ...pflege, INPUT_NETZ: "vrr", ...env }, "platz");
+    // heute ist der 14.12.
+    expect(platz({ FAKE_KOSTEN: kosten({ datum: "2026-12-08", abbruch: "limit" }) })).toBe("1");
+    expect(platz({ FAKE_KOSTEN: kosten({ datum: "2026-12-06", abbruch: "limit" }) })).toBe("2");
+    expect(platz({ FAKE_KOSTEN: kosten({ datum: "2026-12-13", abbruch: "zeit" }) })).toBe("2");
+    expect(platz({ FAKE_KOSTEN: "umgebaut,ohne,Spalten\n" })).toBe("1");
+    expect(platz({ FAKE_GH_FAIL: "1" })).toBe("1");
+  });
+
+  it("modus liest Läufe und Zeitreihe mit eigenem Token", () => {
     expect(modus?.env).toMatchObject({
       GH_TOKEN: "${{ github.token }}",
       REPO: "${{ github.repository }}",

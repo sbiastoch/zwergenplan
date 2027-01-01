@@ -11,7 +11,8 @@
 # Alle drei heben die abgerufenen Programmseiten verschlüsselt 90 Tage auf (Artefakt rohseiten-<run_id>, je Netz mit -<netz>, Plan 0066).
 #
 # Je Netz läuft die ganze Kette für sich (Lauf, Veröffentlichen, Wächter, Ampel; Plan 0078, E6): Sie steht in
-# nightly-netz.yml, hier ruft eine Matrix sie nacheinander auf. Scheitert ein Netz, laufen die anderen weiter. Die Netze
+# nightly-netz.yml, hier ruft eine Matrix sie nebeneinander auf, jedes Netz in seiner Spur (Gruppe `daten-<netz>`, gemeinsam
+# mit discover.yml; Plan 0104, E6, ADR 0068). Scheitert ein Netz, laufen die anderen weiter. Die Netze
 # sind die mit Anbietern im Katalog (scripts/nightly-networks.ts), von Hand auch eins allein (`netz`).
 #
 # Der Job mit dem Modell hat nur `contents: read`; Schreibrecht und Token hat allein der Job `veroeffentlichen`, und
@@ -59,21 +60,13 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  # gemeinsam mit discover.yml: Alle Daten-Läufe gehen nacheinander, denn jeder baut auf dem Push des vorigen auf.
-  # `queue: max` lässt sie in der Reihenfolge ihrer Ankunft warten; ohne die Zeile verwürfe GitHub alle wartenden bis
-  # auf den letzten (Plan 0104, E2)
-  group: daten
-  queue: max
-  cancel-in-progress: false
-
 jobs:
   modus:
     name: Modus
     runs-on: ubuntu-latest
     timeout-minutes: 2
     permissions:
-      actions: read # Artefakt eines früheren Laufs (`stand`)
+      actions: read # Artefakt eines früheren Laufs (`stand`), aktive Läufe (`messen`)
     outputs:
       modus: ${{ steps.m.outputs.modus }}
     steps:
@@ -85,6 +78,9 @@ jobs:
           STAND: ${{ inputs.stand }}
           NETZ: ${{ inputs.netz }}
           REF: ${{ github.ref }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
         run: |
           if [[ "$EVENT" == schedule ]]; then modus="${VAR_MODUS:-messen}"; else modus="${INPUT_MODUS:-trocken}"; fi
           case "$modus" in messen|trocken|live) ;; *) echo "::error::unbekannter Modus: $modus"; exit 1 ;; esac
@@ -96,6 +92,16 @@ jobs:
             [[ "$modus" == trocken ]] || { echo "::error::stand gibt es nur im Trockenlauf"; exit 1; }
           fi
           [[ "$modus" != messen || -z "$NETZ" ]] || { echo "::error::netz gibt es nicht bei messen"; exit 1; }
+          # `messen` ruft alle Netze ab und passt in keine Spur: nicht neben einem Lauf, der dieselben Websites liest. Er
+          # schreibt nichts, niemand wartet auf ihn (Plan 0104, E6)
+          if [[ "$modus" == messen ]]; then
+            for datei in nightly.yml discover.yml; do
+              aktiv="$(gh api "repos/$REPO/actions/workflows/$datei/runs?per_page=30" --jq ".workflow_runs[]
+                | select(.status != \"completed\" and .id != $RUN_ID) | .id")" \
+                || { echo "::error::messen abgewiesen: aktive Läufe nicht lesbar (gh api)"; exit 1; }
+              [[ -z "$aktiv" ]] || { echo "::error::messen abgewiesen: Lauf ${aktiv%%$'\n'*} ($datei) ist aktiv"; exit 1; }
+            done
+          fi
           echo "modus=$modus" >> "$GITHUB_OUTPUT"
           echo "Modus: **$modus** ($EVENT)" >> "$GITHUB_STEP_SUMMARY"
       # Zweite Nacht prüfen, bevor die erste live ist (Plan 0071, E13): Die Daten des früheren Laufs gehen als Artefakt
@@ -207,7 +213,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          # wie der Lauf selbst: Ein wartender kennt so den Anbieter, den der Lauf vor ihm aufnahm
+          # wie der Lauf selbst. Dieser Job wartet in keiner Spur: Was ein Lauf davor gerade erst aufnimmt, kennt er nicht
           ref: ${{ needs.modus.outputs.modus == 'live' && 'main' || github.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -221,16 +227,22 @@ jobs:
           ONLY: ${{ inputs.only }}
         run: node scripts/nightly-networks.ts --netz "$NETZ" --only "$ONLY"
 
-  # Nacheinander: Der Geocoder erlaubt vier Anfragen je Minute über alle zusammen, und jeder Lauf muss die neuen IDs des
-  # vorigen kennen
+  # Nebeneinander, jedes Netz in seiner Spur (Plan 0104, E6, ADR 0068). Was die Läufe teilen, regelt der Code: Abstand des
+  # Geocoders und gemeinsamer Hosts (`lib/shared-hosts.ts`), abgelehnter Push (`io/publish.ts`), doppelte IDs
+  # (`data:validate` vor jedem Push)
   nacht:
     name: ${{ matrix.netz }}
     needs: [modus, netze]
     strategy:
-      max-parallel: 1
       fail-fast: false
       matrix:
         netz: ${{ fromJSON(needs.netze.outputs.netze) }}
+    # Lauf, Push, Wächter und Ampel eines Netzes zusammen. `queue: max` lässt in der Reihenfolge der Ankunft warten; ohne
+    # die Zeile verwürfe GitHub alle wartenden bis auf den letzten
+    concurrency:
+      group: daten-${{ matrix.netz }}
+      queue: max
+      cancel-in-progress: false
     # Obergrenze für die Jobs dort; jeder nimmt sich nur, was er braucht
     permissions:
       contents: write

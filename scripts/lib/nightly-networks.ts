@@ -1,5 +1,5 @@
 /**
- * Welche Netze der Nachtlauf nacheinander abarbeitet (Plan 0078, E6): die mit Anbietern im Katalog. Eins ohne ergäbe
+ * Welche Netze der Nachtlauf abarbeitet, jedes in seiner Spur (Plan 0078, E6): die mit Anbietern im Katalog. Eins ohne ergäbe
  * einen leeren Bestand, und der ist rot. Läuft in Actions ohne `pnpm install`: nur Node und src/domain, der Katalog
  * deshalb als Text statt über ein YAML-Paket. Rein.
  */

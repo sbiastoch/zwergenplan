@@ -20,7 +20,8 @@
 # (Nachtrag 6). `only` begrenzt die Anbieter, `stichprobe` misst Ziel 1 mit einem Seed (Nachtrag 3, Schritt C, nur
 # trocken).
 #
-# Alle Daten-Läufe warten in einer Schlange (Gruppe `daten`, Plan 0104, E2). Ein live-Lauf arbeitet auf dem Stand, den main
+# Je Netz warten die Daten-Läufe in einer Spur (Gruppe `daten-<netz>`, Plan 0104, E2 und E6, ADR 0068), Pflege und Entdecken
+# zusätzlich auf einen von zwei Plätzen (E9). Ein live-Lauf arbeitet auf dem Stand, den main
 # beim Start des Jobs hat, auch mit neuem Code, nicht auf dem beim Auslösen; `veroeffentlichen` nimmt denselben. Hat er
 # Anbieter oder Seiten ergänzt, folgt im selben Lauf ein kurzer Nachtlauf nur für sie (E4).
 #
@@ -34,7 +35,7 @@ on:
   schedule:
     # Pflege bekannter Anbieter (Plan 0049, E5, N2), je Netz ein eigener Tag (Plan 0101): 05:10 UTC, nach dem Cron des
     # Nachtlaufs (01:30); nicht zur vollen Stunde. GitHub startet Zeitpläne Stunden zu spät; den Abstand zum Nachtlauf
-    # hält nicht die Uhrzeit, sondern die Gruppe `daten`. Welcher Tag zu welchem Netz gehört, steht im Job `modus`;
+    # hält nicht die Uhrzeit, sondern die Gruppe. Welcher Tag zu welchem Netz gehört, steht dort und im Job `modus`;
     # Termin auch in TERMIN_PFLEGE und TAGE_PFLEGE.
     - cron: "10 5 * * 3"
     - cron: "10 5 * * 4"
@@ -93,11 +94,17 @@ on:
 permissions:
   contents: read
 
-# Gemeinsam mit nightly.yml, am ganzen Workflow: Auch der Push und der kurze Nachtlauf danach liegen darin, und der nächste
-# Lauf beginnt auf ihrem Stand. `queue: max` lässt alle warten, verdrängt wird keiner (Plan 0104, E2). Ein Eval schreibt
-# nichts und hat eine eigene Gruppe.
+# Gemeinsam mit nightly.yml, am ganzen Workflow: Auch der Push und der kurze Nachtlauf danach liegen in der Spur des Netzes,
+# und der nächste Lauf dort beginnt auf ihrem Stand. `queue: max` lässt alle warten, verdrängt wird keiner (Plan 0104, E2,
+# E6). Das Netz folgt aus dem Cron, bei der Pflege aus `netz`, beim Entdecken aus der Region, wie im Job `modus` (Test:
+# discover-workflow.test.ts). Ein Eval schreibt nichts und hat eine eigene Gruppe.
 concurrency:
-  group: ${{ inputs.eval && 'entdecken-eval' || 'daten' }}
+  group: >-
+    ${{ inputs.eval && 'entdecken-eval' || format('daten-{0}',
+    fromJSON('{"10 5 * * 3":"vgn","10 5 * * 4":"vrr","10 5 * * 5":"oldenburg","10 5 * * 6":"potsdam"}')[github.event.schedule || '-']
+    || (inputs.lauf == 'pflege' && inputs.netz)
+    || fromJSON('{"duesseldorf":"vrr","oldenburg":"oldenburg","potsdam":"potsdam"}')[inputs.region || '-']
+    || 'vgn') }}
   queue: max
   cancel-in-progress: false
 
@@ -118,14 +125,16 @@ jobs:
     name: Modus
     runs-on: ubuntu-latest
     timeout-minutes: 2
-    # liest nur die Läufe von nightly.yml und discover.yml, für das Eval (Plan 0062, E2)
+    # liest nur: die Läufe von nightly.yml und discover.yml für das Eval (Plan 0062, E2), kosten.csv für den Platz
     permissions:
       actions: read
+      contents: read
     outputs:
       modus: ${{ steps.m.outputs.modus }}
       lauf: ${{ steps.m.outputs.lauf }}
       timeout: ${{ steps.m.outputs.timeout }}
       netz: ${{ steps.m.outputs.netz }}
+      platz: ${{ steps.m.outputs.platz }}
     steps:
       - id: m
         env:
@@ -276,8 +285,24 @@ jobs:
               fehler "model und effort nur mit eval"
             fi
           fi
-          { echo "modus=$modus"; echo "lauf=$lauf"; echo "timeout=$timeout"; echo "netz=$netz"; } >> "$GITHUB_OUTPUT"
-          echo "Modus: **$modus**, Lauf: **$lauf**, Netz: **$netz** ($EVENT)" >> "$GITHUB_STEP_SUMMARY"
+          # Höchstens zwei Läufe von Pflege und Entdecken zugleich, je Platz einer, damit das Nutzungsfenster reicht
+          # (Plan 0104, E9): je ein großes und ein kleines Netz, ein neues nimmt Platz 1. Endete in den letzten sieben
+          # Tagen ein Lauf am Limit, oder ist das nicht zu lesen, teilen sich alle Platz 1
+          am_limit() {
+            local kosten seit
+            kosten="$(gh api -H "Accept: application/vnd.github.raw+json" "repos/$REPO/contents/data/kosten.csv?ref=main")" \
+              || { echo "::warning::data/kosten.csv nicht lesbar, ein Platz für alle"; return 0; }
+            seit="$(date -u -d "@$(($(date -u -d "${JETZT_UTC:-now}" +%s) - 7 * 86400))" +%F)"
+            awk -F, -v seit="$seit" 'NR == 1 { for (i = 1; i <= NF; i++) s[$i] = i; next }
+              $s["datum"] >= seit && $s["abbruch"] == "limit" { n++ }
+              END { exit !(n || !s["datum"] || !s["abbruch"]) }' <<<"$kosten"
+          }
+          platz=1
+          if [[ "$INPUT_EVAL" == true ]]; then platz=eval
+          elif [[ "$netz" == vrr || "$netz" == oldenburg ]] && ! am_limit; then platz=2; fi
+          { echo "modus=$modus"; echo "lauf=$lauf"; echo "timeout=$timeout"; echo "netz=$netz"; echo "platz=$platz"; } \
+            >> "$GITHUB_OUTPUT"
+          echo "Modus: **$modus**, Lauf: **$lauf**, Netz: **$netz**, Platz: $platz ($EVENT)" >> "$GITHUB_STEP_SUMMARY"
 
   # ── Lauf mit Modell, nur Leserecht ─────────────────────────────────────────────────────────────────────────────
   # Job-ID bleibt `entdecken`, auch für die Pflege: `veroeffentlichen` und `ampel` lesen seine Ausgaben
@@ -285,6 +310,11 @@ jobs:
     name: ${{ needs.modus.outputs.lauf == 'pflege' && 'Pflege' || 'Entdecken' }} (${{ needs.modus.outputs.modus }})
     needs: modus
     runs-on: ubuntu-latest
+    # erst die Spur, dann der Platz, und der kurze Nachtlauf hält keinen: Im Kreis warten kann so niemand (Plan 0104, E9)
+    concurrency:
+      group: pflege-platz-${{ needs.modus.outputs.platz }}
+      queue: max
+      cancel-in-progress: false
     # Zeitbudget plus 90 Min. für Ertragsbeweis, Abschluss und Einrichtung: 330 fürs Entdecken (GitHub erlaubt 6 h,
     # Plan 0050, E8) und für die Pflege (Plan 0097, E4)
     timeout-minutes: ${{ fromJSON(needs.modus.outputs.timeout) }}

@@ -2579,6 +2579,21 @@ describe("Nachtlauf je Netz (Plan 0078, E3 und E6)", () => {
     expect(read(dirsOf, `raw/${RHEIN}.json`)).toBe(raw);
   });
 
+  it("zwei Netze zugleich, jedes auf dem Stand vor dem anderen, ergeben dasselbe wie nacheinander, samt IDs (Plan 0104, E6)", async () => {
+    const files = ["offers.json", "ruhend.json", "netze/vrr/offers.json", "netze/vrr/ruhend.json"];
+    const inTurn = twoNetworks();
+    await runNightly(options(inTurn, extractor));
+    await runNightly({ ...options(inTurn, extractor), network: "vrr" });
+    const [vgn, vrr] = [twoNetworks(), twoNetworks()];
+    await Promise.all([
+      runNightly(options(vgn, extractor)),
+      runNightly({ ...options(vrr, extractor), network: "vrr" }),
+    ]);
+    const together = files.map((n) => read(n.startsWith("netze/") ? vrr : vgn, n));
+    expect(together).toEqual(files.map((n) => read(inTurn, n)));
+    for (const text of [together[0], together[2]]) expect(text).toContain("Offener Krabbeltreff 1");
+  });
+
   it("eine neue ID meidet vergebene und ruhende IDs der anderen Netze", async () => {
     const dirsOf = twoNetworks();
     const vrr = { ...options(dirsOf, extractor), network: "vrr" as const };

@@ -1,6 +1,6 @@
 # Nachtlauf eines Netzes (Plan 0078, E6), aufgerufen von nightly.yml je Netz und von discover.yml für die Anbieter, die
 # ein Lauf geändert hat (Plan 0104, E4): Lauf mit Modell, Veröffentlichen, Wächter, Ampel. Jedes Netz hat so eigene Bremsen, ein eigenes Zeitbudget, eine eigene Ampel und ein eigenes Wächter-Issue.
-# Was die Modi und Eingaben bedeuten, steht in nightly.yml. Die Reihenfolge und die Gruppe `daten` hält der Aufrufer.
+# Was die Modi und Eingaben bedeuten, steht in nightly.yml. Die Gruppe `daten-<netz>` hält der Aufrufer.
 name: Nachtlauf (Netz)
 
 on:
@@ -94,7 +94,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          # live nicht der Commit des Auslösens: Ein Netz davor hat inzwischen neue IDs auf main gebracht
+          # live nicht der Commit des Auslösens: Ein anderer Lauf hat inzwischen neue Seiten oder IDs auf main gebracht
           ref: ${{ inputs.modus == 'live' && 'main' || github.sha }}
           persist-credentials: false
           # ganze Historie: Live-Stand gegen origin/main (Commits seit dem ausgelieferten, E6)

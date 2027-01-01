@@ -103,11 +103,31 @@ describe("nightly.yml (Plan 0048, E7)", () => {
   });
 
   /** Führt den Schritt „Modus“ aus, wie Actions es täte */
+  /** `gh` beantwortet die Frage nach den Läufen mit den IDs aus FAKE_<Workflow>, `fehler` lässt es scheitern */
+  const fakeGh = `gh() {
+    [[ "$*" == *" --jq "* && "$*" == *"!= \\"completed\\" and .id != 4711"* ]] || { echo "unerwartet: $*" >&2; return 2; }
+    case "$2" in
+      repos/b/z/actions/workflows/nightly.yml/runs*) ids="$FAKE_NIGHTLY" ;;
+      repos/b/z/actions/workflows/discover.yml/runs*) ids="$FAKE_DISCOVER" ;;
+      *) return 2 ;;
+    esac
+    [[ "$ids" != fehler ]] || return 1
+    [[ -z "$ids" ]] || printf '%s\\n' "$ids"
+  }`;
   const modusOf = (env: Record<string, string>) => {
     const script = workflow.jobs["modus"]?.steps.find((s) => s.id === "m")?.run ?? "";
-    const r = spawnSync("bash", ["-e", "-c", script], {
+    const r = spawnSync("bash", ["-e", "-c", `${fakeGh}\n${script}`], {
       encoding: "utf8",
-      env: { PATH: process.env["PATH"] ?? "", GITHUB_OUTPUT: "/dev/null", GITHUB_STEP_SUMMARY: "/dev/null", ...env },
+      env: {
+        PATH: process.env["PATH"] ?? "",
+        GITHUB_OUTPUT: "/dev/null",
+        GITHUB_STEP_SUMMARY: "/dev/null",
+        REPO: "b/z",
+        RUN_ID: "4711",
+        FAKE_NIGHTLY: "",
+        FAKE_DISCOVER: "",
+        ...env,
+      },
     });
     return { ok: r.status === 0, text: r.stdout };
   };
@@ -125,6 +145,24 @@ describe("nightly.yml (Plan 0048, E7)", () => {
     expect(modusOf({ ...base, INPUT_MODUS: "messen", NETZ: "vgn" }).text).toContain("nicht bei messen");
     expect(modusOf({ ...base, INPUT_MODUS: "messen", NETZ: "" }).ok).toBe(true);
     expect(modusOf({ ...base, INPUT_MODUS: "trocken", NETZ: "vrr" }).ok).toBe(true);
+  });
+
+  it("messen weicht jedem aktiven Daten-Lauf, denn es liest alle Netze; trocken und live fragen nicht (Plan 0104, E6)", () => {
+    const messen = {
+      EVENT: "workflow_dispatch",
+      REF: "refs/heads/main",
+      VAR_MODUS: "",
+      STAND: "",
+      INPUT_MODUS: "messen",
+    };
+    expect(modusOf({ ...messen, FAKE_NIGHTLY: "901\n900" }).text).toContain("Lauf 901 (nightly.yml) ist aktiv");
+    expect(modusOf({ ...messen, FAKE_DISCOVER: "77" }).text).toContain("Lauf 77 (discover.yml) ist aktiv");
+    expect(modusOf({ ...messen, FAKE_DISCOVER: "fehler" }).text).toContain("nicht lesbar");
+    expect(modusOf({ ...messen, EVENT: "schedule", FAKE_DISCOVER: "77" }).ok).toBe(false);
+    for (const INPUT_MODUS of ["trocken", "live"])
+      expect(modusOf({ ...messen, INPUT_MODUS, FAKE_NIGHTLY: "fehler", FAKE_DISCOVER: "77" }).ok).toBe(true);
+    const env = workflow.jobs["modus"]?.steps.find((s) => s.id === "m")?.env;
+    expect(env).toMatchObject({ GH_TOKEN: "${{ github.token }}", RUN_ID: "${{ github.run_id }}" });
   });
 
   it("Modell und Effort: Nachtlauf Haiku high, Entdecken Opus high (Plan 0048, Nachtrag 4)", () => {
@@ -207,9 +245,8 @@ describe("Nachtlauf je Netz (Plan 0078, E6)", () => {
   const nacht = workflow.jobs["nacht"];
   const publish = netz.jobs["veroeffentlichen"];
 
-  it("die Netze laufen nacheinander, und eins, das scheitert, hält die anderen nicht auf", () => {
+  it("die Netze laufen nebeneinander, und eins, das scheitert, hält die anderen nicht auf", () => {
     expect(nacht?.strategy).toEqual({
-      "max-parallel": 1,
       "fail-fast": false,
       matrix: { netz: "${{ fromJSON(needs.netze.outputs.netze) }}" },
     });
@@ -235,7 +272,7 @@ describe("Nachtlauf je Netz (Plan 0078, E6)", () => {
     expect(step?.run).toContain('args=(--netz "$NETZ")');
   });
 
-  it("live liest jedes Netz main nach dem Push des vorigen, und veröffentlicht wird auf dem gelesenen Stand", () => {
+  it("live liest jedes Netz main beim Start, und veröffentlicht wird auf dem gelesenen Stand", () => {
     expect(nachtlauf?.steps[0]?.with?.["ref"]).toBe("${{ inputs.modus == 'live' && 'main' || github.sha }}");
     expect(nachtlauf?.steps[1]).toMatchObject({
       id: "sha",
@@ -301,11 +338,6 @@ describe("Nachtlauf je Netz (Plan 0078, E6)", () => {
     );
     expect(names.length).toBeGreaterThanOrEqual(7);
     for (const n of names.filter((n) => n !== "stand")) expect(n).toMatch(/-\$\{\{ inputs\.netz \}\}$/);
-  });
-
-  it("die Kette hat keine eigene Gruppe: Mit der des Aufrufers wartete sie auf sich selbst", () => {
-    expect(netz).not.toHaveProperty("concurrency");
-    expect(workflow).toHaveProperty("concurrency.group", "daten");
   });
 });
 
