@@ -314,7 +314,7 @@ Jede Stufe geht für sich live. Es gilt `pnpm verify` und `/arch-review`; E2E lo
 
 - *Ergebnis mit 6 und 3 (1.1.2027):* 17,5, 15,8, 21,6 und 18,1 Min. (Läufe 53060907871, 53064359871, 53067249950 und 53072643524), im Median 17,8 statt vorher 20,4. Das Ziel von 15 ist damit verfehlt, aus drei Gründen: Die Blöcke mit chromium brauchen für die Tests allein 8 bis 14 Min. In zwei Läufen hing die Browser-Installation 2,5 Min. Und neben einer vollen CI auf dem Branch warteten einzelne Blöcke bis zu 6 Min. auf einen Runner.
 - *Danach 8 und 4 und ein kürzerer erster Versuch der Installation (E5).* Zu erwarten sind 10 bis 11 Min. für die Tests im längsten Block und 13 bis 14 insgesamt: Playwright teilt nach Testzahl, der längste Block schrumpft also nicht im Verhältnis. E2E lokal entfällt: Die Änderung betrifft nur die Aufteilung in Actions, die der Lauf auf dem Branch zeigt. Verfehlen auch diese Läufe das Ziel, ist die schiefe Aufteilung dran (`docs/ideas.md`, „E2E-Shards von chromium neu verteilen“).
-- *Ergebnis mit 8 und 4, bisher:* erste Messung auf `main` 11,9 Min. (53077533749), ohne Wartezeit über 20 s und ohne Hänger, längster Block 11,2 Min. Auf dem Branch davor 14,0 Min. mit einem Hänger der Installation von 2,8 Min. in webkit 3/4 (53075899181). Es fehlen zwei Messungen auf `main`.
+- *Ergebnis mit 8 und 4, bisher:* erste Messung auf `main` 11,9 Min. (53077533749), ohne Wartezeit über 20 s und ohne Hänger, längster Block 11,2 Min. Auf dem Branch davor 14,0 Min. mit einem Hänger der Installation von 2,8 Min. in webkit 3/4 (53075899181). Zweite Messung auf `main` 12,4 Min. (53090157674, in der Ausweichspur aus Plan 0105, von 04:44:50 bis 04:57:14 UTC). Es fehlt eine Messung auf `main`.
 
 **Stufe 3**
 
