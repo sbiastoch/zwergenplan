@@ -100,7 +100,7 @@ Beide falschen stammen aus einer älteren Ausgabe, obwohl es eine neuere gab. Di
 
 Bestand danach 155 → 156 und 118 → 121, keine ID verloren.
 
-**Dabei gefunden:** Eigene Seiten mit `use: info` galten als bekannt, obwohl der Nachtlauf sie nicht liest. Von 82 zeigten 20 Termine mit Kleinkindbezug, auf dreien fehlten Angebote in der App. Die Pflege prüft jetzt auch sie und hängt sie als Terminseite an. Der erste Stand davon (`903ba6c0`) verwarf eine solche Seite beim Push wieder, weil `appendAgain` den Info-Eintrag für dieselbe Seite hielt; das fand der Architektur-Review, bevor er live ging.
+**Dabei gefunden:** Eigene Seiten mit `use: info` galten als bekannt, obwohl der Nachtlauf sie nicht liest. Von 82 zeigten 20 Termine mit Kleinkindbezug, auf dreien fehlten Angebote in der App. Die Pflege prüft jetzt auch sie und hängt sie als Terminseite an. Der erste Stand davon (`903ba6c0`) verwarf eine solche Seite beim Push wieder, weil `appendAgain` den Info-Eintrag für dieselbe Seite hielt; das fand der Architektur-Review, bevor er live ging. Zwei Seiten, die laut Katalognotiz nur wiederholen, was anderswo steht, sind abgelehnt (Sternenhaus, Musikzwerge beim Mutherstudio). „Winterspielplatz“ und „Indoorspielplatz“ gelten jetzt als Kleinkindbezug (`relevance.ts`). Das wirkt auch im Nachtlauf: Solche Termine aus Sammelkalendern kommen nun bis zum Modell, das sie prüft. Gemessen ist diese Wirkung nicht.
 
 ## Review (2026-12-31) – Verdict: Freigabe mit Änderungen
 

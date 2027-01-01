@@ -24,6 +24,18 @@
    "anbieter": "ev-emmaus-gartenstadt",
    "grund": "Kirchenbote Juli bis September 2026. Den Maxi-Club nennen weder das Heft Oktober/November noch die Website.",
    "datum": "2027-01-01"
+  },
+  {
+   "url": "https://www.nuernberg.de/internet/kuf_kultur/sternenhaus.html",
+   "anbieter": "sternenhaus-kuf",
+   "grund": "Zweite Fassung: Jede Vorstellung stand doppelt da, denn dieselben Termine kommen mit anderen Titeln aus der Kalender-API.",
+   "datum": "2027-01-01"
+  },
+  {
+   "url": "https://mutherstudio.com/musikzwerge",
+   "anbieter": "musikfuechse",
+   "grund": "Spiegelseite: Der Raumgeber nennt die Kraftshof-Kurse, die schon auf musikfuechse.com stehen.",
+   "datum": "2027-01-01"
   }
  ],
  "zurueckgestellt": [],

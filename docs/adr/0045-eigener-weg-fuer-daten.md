@@ -7,7 +7,7 @@ Status: **angenommen** (2026-12-26, mit Plan 0067), Nutzerentscheide 2 und 3 zu 
 
 > **Nachtrag 2026-12-28 (Plan 0078, E3):** Zu den Datenpfaden gehören auch `data/netze/<netz>/offers.json` und `ruhend.json`. Ein neuer Fahrplanauszug daneben bleibt Code.
 >
-> **Nachtrag 2027-01-01 (ADR 0069):** Zu Nr. 2 und 4: Ein Deployment, das noch auf seinen Start wartet (`waiting`), zählt nicht als Live-Stand; `scope` und `gates` vergleichen mit dem davor.
+> **Nachtrag 2027-01-01 (ADR 0069):** Zu Nr. 2 und 4: Ein Deployment, das noch auf seinen Start wartet (`waiting`), zählt nicht als Live-Stand; `scope` und `gates` vergleichen mit dem davor. Zu den Konsequenzen: Wird nur `deploy` wiederholt, prüft jetzt sein erster Schritt, ob schon ein neuerer Stand live ist, und endet dann rot.
 >
 > **Geändert durch ADR 0056 (2026-12-29, Plan 0085):** Fahrplanauszüge zählen als Daten (Punkt 1): `data/oepnv/fahrplan.json` und `data/netze/<netz>/fahrplan.json`.
 >

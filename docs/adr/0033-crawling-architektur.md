@@ -313,3 +313,7 @@ Baut eine Website ihren Inhalt erst im Browser auf, liefert der einfache Abruf n
 - **Punkt 7, Nachtrag 14:** Die Bremse der Pflege entfällt, das Zeitbudget von 240 Minuten bleibt (seit 2027-01-01 live 80 Minuten je Etappe, die nächste folgt von selbst; ADR 0063, Nachtrag).
 - **Nachtrag 4:** Die Obergrenzen für `Crawl-delay` (10 s im Seitenfinder, 120 s und 15 Minuten im Nachtlauf) entfallen. Gewartet wird bis zur Frist des Laufs; was nicht hineinpasst, gilt als vorübergehend gestört.
 - **Das Entdecken** hat ebenfalls keine Höchstzahlen mehr: weder 20 Abrufe je Fund noch 10 neue Anbieter je Region (`--bootstrap` entfällt).
+
+## Nachtrag 18 (2027-01-01, Plan 0101): auch Info-Seiten des Katalogs
+
+Eine Seite, die beim selben Anbieter mit `use: info` im Katalog steht, ist Kandidat wie jede andere und wird als `termine` angehängt, wenn dort ein neues Angebot steht. Der Info-Eintrag bleibt daneben. Der Nachtlauf liest Info-Seiten nicht, und auf drei von 82 fehlten deshalb Angebote. Soll eine Seite nie angehängt werden, etwa eine Spiegelseite, steht sie unter `abgelehnt`. Info-Seiten anderer Anbieter und gesperrte Seiten bleiben ausgeschlossen.

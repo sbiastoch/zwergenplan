@@ -226,6 +226,9 @@ jq -r "$4" "$datei"
 
   it.each([
     ["ein fremdes wartendes Deployment davor", "c".repeat(40), "waiting"],
+    ["eine fremde Auslieferung, die gerade läuft", "c".repeat(40), "in_progress"],
+    ["eine fremde, die scheiterte", "c".repeat(40), "failure"],
+    ["eine abgelöste", "c".repeat(40), "inactive"],
     ["das eigene, das gerade läuft", SELF, "in_progress"],
     ["das eigene, das beim ersten Mal scheiterte", SELF, "failure"],
   ])("%s zählt nicht, das davor gilt", (_, sha, state) => {
@@ -237,8 +240,13 @@ jq -r "$4" "$datei"
   });
 
   it.each([
-    ["fremdes Deployment läuft noch", [[LIVE, "in_progress"]] as Array<[string, string]>],
-    ["letztes ist abgelöst", [[LIVE, "inactive"]] as Array<[string, string]>],
+    [
+      "keines war je live",
+      [
+        [LIVE, "in_progress"],
+        [LIVE, "failure"],
+      ] as Array<[string, string]>,
+    ],
     ["Live ist der eigene Stand", [[SELF, "success"]] as Array<[string, string]>],
     ["kein gültiger SHA", [["abc", "success"]] as Array<[string, string]>],
     ["kein Deployment", []],

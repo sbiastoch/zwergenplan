@@ -306,10 +306,8 @@ jobs:
           while read -r id sha; do
             [[ "$id" =~ ^[0-9]+$ && "$sha" =~ ^[0-9a-f]{40}$ ]] || break
             status="$(timeout 30 gh api "$api/deployments/$id/statuses?per_page=100" --jq 'max_by(.id).state')" || break
-            # wartende waren nie live; das eigene läuft gerade oder scheiterte beim ersten Mal
-            if [[ "$status" == waiting || ( "$sha" == "$GITHUB_SHA" && "$status" != success ) ]]; then continue; fi
-            if [[ "$status" == success ]]; then live="$sha"; fi
-            break
+            # Live ist das neueste mit success. Was davor wartet, läuft oder scheiterte, hat es nicht abgelöst
+            if [[ "$status" == success ]]; then live="$sha"; break; fi
           done <<< "$liste"
           if [[ -z "$live" ]]; then echo "Live-Stand unbekannt, gilt als nicht überholt"; exit 0; fi
           stand="$(timeout 30 gh api "$api/compare/$GITHUB_SHA...$live" --jq .status)" || stand="unbekannt"
@@ -387,10 +385,8 @@ jobs:
           while read -r id sha; do
             [[ "$id" =~ ^[0-9]+$ && "$sha" =~ ^[0-9a-f]{40}$ ]] || break
             status="$(timeout 30 gh api "$api/deployments/$id/statuses?per_page=100" --jq 'max_by(.id).state')" || break
-            # wartende waren nie live; das eigene läuft gerade oder scheiterte beim ersten Mal
-            if [[ "$status" == waiting || ( "$sha" == "$GITHUB_SHA" && "$status" != success ) ]]; then continue; fi
-            if [[ "$status" == success ]]; then live="$sha"; fi
-            break
+            # Live ist das neueste mit success. Was davor wartet, läuft oder scheiterte, hat es nicht abgelöst
+            if [[ "$status" == success ]]; then live="$sha"; break; fi
           done <<< "$liste"
           if [[ -z "$live" ]]; then echo "Live-Stand unbekannt, gilt als nicht überholt"; exit 0; fi
           stand="$(timeout 30 gh api "$api/compare/$GITHUB_SHA...$live" --jq .status)" || stand="unbekannt"

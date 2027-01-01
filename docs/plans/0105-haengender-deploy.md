@@ -29,7 +29,7 @@ Sie stehen zusätzlich als ADR 0069, denn sie ergänzen ADR 0021 (Nr. 8) und ADR
 - **E3 – Kein Rückschritt.** Gibt GitHub den hängenden Lauf später frei, liefert er seinen alten Stand aus, und in der normalen Gruppe rückt der wartende Lauf nach, dessen Commit auch älter sein kann als der Live-Stand. Seit E1 kann ein neuerer Stand auch live gehen, während die volle Suite eines älteren noch läuft. Derselbe Schritt „Schon überholt?“ steht deshalb an zwei Stellen. Er vergleicht den eigenen Commit über die API (`compare/<eigener>...<live>`, Antwort `ahead`) mit dem Live-Commit:
   - **In `gates`,** auf `main`, vor dem Schritt „Datenweg“: Ist der Commit überholt, entfallen „Datenweg“ und der Job `deploy` (Ausgabe `veraltet`). Der Lauf bleibt grün, denn sein Inhalt ist schon live.
   - **Im Job `deploy`,** als erster Schritt: Er fängt den aufwachenden Job ab, der `gates` längst hinter sich hat, und ein von Hand wiederholtes `deploy`. Hier endet der Job rot und liefert nicht aus. Grün ginge nicht, denn dann trüge ein Deployment `success`, das nie live war. Der Job bekommt dafür `contents: read` und `deployments: read`.
-  - Steht der Live-Commit nicht fest, gilt der Lauf als nicht überholt, wie heute. Das eigene, gerade laufende Deployment zählt dabei nicht mit.
+  - Live ist das neueste Deployment mit `success`. Wartende, laufende, gescheiterte und abgelöste davor zählen nicht, auch das eigene nicht. Anders als in `scope` ist das sicher, denn der Wert sperrt hier nur. Ohne eines mit `success` oder bei einer gescheiterten Abfrage gilt der Lauf als nicht überholt.
   - `scope` entscheidet weiter wie bisher (kein Vorfahre → volle Suite). Der Fall ist zu selten, um dort Laufzeit zu sparen.
   - Der jetzt hängende Lauf 53083628371 hat noch die alte Fassung des Workflows und bleibt ungeschützt. Sein Pages-Artefakt verfällt nach einem Tag; wacht er danach auf, scheitert er.
 - **E4 – Wartende Deployments waren nie live.** `liveCommit` in `ci-scope.ts` und die Schritte „Schon überholt?“ und „Datenweg“ überspringen Deployments, deren letzter Status `waiting` ist, und nehmen das nächstältere. Sonst wäre das hängende Deployment das neueste, der Live-Stand gälte als unbekannt, und jeder Datenstand führe die volle Suite, in der auch die Messungen sperren. Ist eine rot, kommt kein neues Deployment dazu, und der nächste Datenstand steht vor derselben Hürde. Vor ADR 0045 scheiterten so 19 von 82 Datenständen.
@@ -47,16 +47,18 @@ Verworfen:
 - `.github/workflows/ci.yml`: Eingabe `spur`, zwei Gruppen, Schritt „Schon überholt?“ in `gates` (Ausgabe `veraltet`) und in `deploy`, Bedingung von `deploy`, `waiting` überspringen im Schritt „Datenweg“.
 - `.github/start-ci.sh` (neu, ausführbar); `nightly-netz.yml`, `discover.yml`, `fahrplan.yml` rufen es auf. Die Jobs haben `actions: write` und ein Checkout schon.
 - `scripts/lib/ci-scope.ts`: E4.
+- `scripts/lib/start-ci.test.ts` (neu), `ci-workflow.test.ts`, `ci-scope.test.ts`.
 - `docs/adr/0069-ausweichspur-fuer-haengende-deploys.md` (neu), Nachträge in ADR 0021, 0026 und 0045, `docs/architecture.md`, ein Hinweis in Plan 0041 (er baut auf die eine Gruppe).
 
 ## Tests
 
-- `ci-workflow.test.ts`
+- `start-ci.test.ts`
   - Beide Gruppen tragen denselben Zusatz und heißen ohne Eingabe wie bisher.
   - Jede der drei Dateien ruft das Skript, und keine startet `ci.yml` noch direkt.
   - Das Skript wird direkt aufgerufen (nicht über `bash`), damit ein fehlendes Ausführbit auffällt, gegen ein gestelltes `gh`, das die echte Antwort von oben als Vorlage hat: kein wartender Lauf; einer seit 23 Minuten; zwei (die höhere ID gewinnt); einer seit Sekunden, der danach weg ist; einer seit Sekunden, der bleibt; einer, der erst bei der zweiten Abfrage auftaucht; nur ein Pull Request; Abfrage scheitert; Antwort ist kein JSON; Start mit Spur abgelehnt. Die Wartezeit ist im Test null. Der Name der Eingabe ist in Skript und `ci.yml` derselbe.
-  - „Schon überholt?“ hat an beiden Stellen denselben Text. Live ist neuer → `veraltet=true`; gleich, älter, getrennte Zweige, Live-Stand unbekannt, API gescheitert → keine Ausgabe. Der Schritt ist nie rot. Eigenes laufendes und fremdes wartendes Deployment zählen nicht.
+  - „Schon überholt?“ hat an beiden Stellen denselben Text. Live ist neuer → `veraltet=true`; gleich, älter, getrennte Zweige, Live-Stand unbekannt, API gescheitert → keine Ausgabe. Der Schritt ist nie rot. Davor stehende Deployments ohne `success` zählen nicht.
   - `deploy` liefert nur ohne `veraltet` aus und endet sonst rot.
+- `ci-workflow.test.ts`
   - Datenweg: neuestes Deployment `waiting`, davor `success` → grün mit dem älteren als Live-Stand; `in_progress` bleibt rot.
   - Das Token haben in `gates` genau diese zwei Schritte, in `deploy` nur der erste.
 - `ci-scope.test.ts`: Deployment `waiting` wird übersprungen, `queued` und `in_progress` nicht; alle wartend → volle Suite; Bedingung von `deploy`.
