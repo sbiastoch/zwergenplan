@@ -844,6 +844,7 @@ function discoverPublish(runDir: string, laufArg: string | undefined) {
         execFileSync("node", ["scripts/validate-data.ts"], { cwd: ROOT, stdio: "inherit", env: gateEnv() }),
     });
     actionsOutput("pushed", String(r.pushed));
+    actionsOutput("only", r.changed.join(","));
     const repoUrl = `${process.env["GITHUB_SERVER_URL"] ?? "https://github.com"}/${process.env["GITHUB_REPOSITORY"] ?? ""}`;
     // Entdecken oder Pflege: die Betreffe schließen sich aus (Plan 0049, S2)
     const issue =

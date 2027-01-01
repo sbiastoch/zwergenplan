@@ -20,20 +20,21 @@
 # (Nachtrag 6). `only` begrenzt die Anbieter, `stichprobe` misst Ziel 1 mit einem Seed (Nachtrag 3, Schritt C, nur
 # trocken).
 #
-# Ein live-Lauf arbeitet auf dem Stand von main beim Start des Jobs (Schritt „Stand des Laufs“), nicht auf dem beim
-# Auslösen: Ein wartender Lauf käme sonst nach einem Daten-Lauf mit veraltetem Stand an (Arch-Review S2, M1).
+# Alle Daten-Läufe warten in einer Schlange (Gruppe `daten`, Plan 0104, E2). Ein live-Lauf arbeitet auf dem Stand, den main
+# beim Start des Jobs hat, auch mit neuem Code, nicht auf dem beim Auslösen; `veroeffentlichen` nimmt denselben. Hat er
+# Anbieter oder Seiten ergänzt, folgt im selben Lauf ein kurzer Nachtlauf nur für sie (E4).
 #
 # Wie nightly.yml: Der Job mit dem Modell hat nur `contents: read`, das Token zum Pushen setzt nur der Push-Schritt
 # (persist-credentials: false). Rot: Abbruch (Auth, Limit), Bremse und Zeitbudget (Pflege: nur,
 # wenn ein Anbieter über 21 Tage nicht dran war), G1 rot, G2, Budget rot (auch nur
-# gemessen), main mit neuem Code seit dem Auslösen, Push gescheitert.
+# gemessen), Push gescheitert, kurzer Nachtlauf rot.
 name: Entdecken
 
 on:
   schedule:
     # Pflege bekannter Anbieter (Plan 0049, E5, N2), je Netz ein eigener Tag (Plan 0101): 05:10 UTC, nach dem Cron des
     # Nachtlaufs (01:30); nicht zur vollen Stunde. GitHub startet Zeitpläne Stunden zu spät; den Abstand zum Nachtlauf
-    # hält nicht die Uhrzeit, sondern der Job `modus` (Plan 0062). Welcher Tag zu welchem Netz gehört, steht dort;
+    # hält nicht die Uhrzeit, sondern die Gruppe `daten`. Welcher Tag zu welchem Netz gehört, steht dort;
     # Termin auch in TERMIN_PFLEGE und TAGE_PFLEGE.
     - cron: "10 5 * * 3"
     - cron: "10 5 * * 4"
@@ -92,9 +93,13 @@ on:
 permissions:
   contents: read
 
-# Keine concurrency am Workflow (Plan 0062, E1): Die Gruppe hängt am Job `entdecken`, damit `modus` den Zustand des
-# Nachtlaufs prüft, bevor der Lauf in die Gruppe kommt. GitHub hält je Gruppe nur einen wartenden Lauf; ein neu
-# eingereihter verdrängt ihn. Am Workflow käme die Prüfung zu spät.
+# Gemeinsam mit nightly.yml, am ganzen Workflow: Auch der Push und der kurze Nachtlauf danach liegen darin, und der nächste
+# Lauf beginnt auf ihrem Stand. `queue: max` lässt alle warten, verdrängt wird keiner (Plan 0104, E2). Ein Eval schreibt
+# nichts und hat eine eigene Gruppe.
+concurrency:
+  group: ${{ inputs.eval && 'entdecken-eval' || 'daten' }}
+  queue: max
+  cancel-in-progress: false
 
 env:
   # gepinnt wie nightly.yml; Update nur mit Eval-Lauf und llm.test.ts (R7)
@@ -113,7 +118,7 @@ jobs:
     name: Modus
     runs-on: ubuntu-latest
     timeout-minutes: 2
-    # liest nur die Läufe von nightly.yml und discover.yml (Plan 0062, E2)
+    # liest nur die Läufe von nightly.yml und discover.yml, für das Eval (Plan 0062, E2)
     permissions:
       actions: read
     outputs:
@@ -169,63 +174,55 @@ jobs:
           case "$modus" in trocken|live) ;; *) fehler "unbekannter Modus: $modus" ;; esac
           [[ "$modus" != live || "$REF" == refs/heads/main ]] || fehler "Modus live nur auf main ($REF)"
           case "$lauf" in
-            entdecken) budget="$BUDGET_ENTDECKEN" ;;
+            entdecken)
+              budget="$BUDGET_ENTDECKEN"
+              # Netz der Region wie networkOf (src/domain/regions.ts; Test: discover-workflow.test.ts)
+              [[ "$netz" == vgn ]] || fehler "netz gilt nur für die Pflege, das Entdecken nimmt region"
+              case "$INPUT_REGION" in
+                ""|nuernberg|fuerth) ;;
+                duesseldorf) netz=vrr ;;
+                oldenburg|potsdam) netz="$INPUT_REGION" ;;
+                *) fehler "unbekannte Region: $INPUT_REGION" ;;
+              esac ;;
             pflege) budget="$BUDGET_PFLEGE" ;;
             *) fehler "unbekannter Lauf: $lauf" ;;
           esac
           case "$netz" in vgn|vrr|oldenburg|potsdam) ;; *) fehler "unbekanntes Netz: $netz" ;; esac
-          [[ "$netz" == vgn || ( "$lauf" == pflege && -z "$INPUT_STICHPROBE" ) ]] \
-            || fehler "netz gilt nur für die Pflege und ohne stichprobe"
+          [[ "$netz" == vgn || -z "$INPUT_STICHPROBE" ]] || fehler "stichprobe nur mit netz=vgn"
           timeout=$((budget + 90))
-          # Sperre nach dem Zustand statt nach der Uhrzeit (Plan 0062, E2), für Zeitplan und Hand gleich. GitHub hält
-          # je Gruppe einen laufenden und einen wartenden Lauf; ein neu eingereihter verdrängt den wartenden.
-          #   Daten-Lauf (Gruppe daten): abgewiesen, wenn ein Nachtlauf wartet (D1), denn entdecken verdrängte ihn,
-          #     und wenn ein anderer Lauf von Entdecken aktiv ist (D2): Die Gruppe hält nur entdecken, ein zweiter
-          #     Lauf begänne vor dem Push des ersten auf altem Stand. Läuft der Nachtlauf, wartet entdecken hinter
-          #     ihm; kommt er später, wartet er hinter entdecken. Beides verdrängt nichts.
-          #   Eval (eigene Gruppe, läuft daneben und teilte das Kontingent, Plan 0050, E6): abgewiesen bei aktivem
-          #     Nachtlauf (V1) oder anderem aktivem Lauf von Entdecken (V2) und solange der fällige Nachtlauf (V3)
-          #     oder die fällige Pflege (V4, bis 24 Std. nach dem Termin) als Zeitplan-Lauf nicht kam.
+          # Sperre nach dem Zustand statt nach der Uhrzeit (Plan 0062, E2), nur für das Eval: Es läuft in eigener Gruppe
+          # neben den Daten-Läufen und teilte mit ihnen das Kontingent (Plan 0050, E6). Abgewiesen bei aktivem oder
+          # wartendem Nachtlauf (V1) oder Lauf von Entdecken (V2) und solange der fällige Nachtlauf (V3) oder die fällige
+          # Pflege (V4, bis 24 Std. nach dem Termin) als Zeitplan-Lauf nicht kam. Daten-Läufe weist niemand ab, sie warten
+          # in ihrer Gruppe (Plan 0104, E2).
           # Termine wie die Crons (Test: discover-workflow.test.ts); JETZT_UTC nur für den Test.
           TERMIN_NACHT="01:30"
           TERMIN_PFLEGE="05:10"
           TAGE_PFLEGE="3456" # Mittwoch bis Samstag, je Netz ein Tag
-          zustand() {
+          eval_frei() {
             local nacht entd jetzt heute t p n l treffer grund zuletzt
             nacht="$(gh api "repos/$REPO/actions/workflows/nightly.yml/runs?per_page=30")" \
-              || fehler "Zustand des Nachtlaufs nicht lesbar (gh api), $1 abgewiesen; später neu starten"
+              || fehler "Zustand des Nachtlaufs nicht lesbar (gh api), Eval abgewiesen; später neu starten"
             entd="$(gh api "repos/$REPO/actions/workflows/discover.yml/runs?per_page=30")" \
-              || fehler "Läufe von Entdecken nicht lesbar (gh api), $1 abgewiesen; später neu starten"
+              || fehler "Läufe von Entdecken nicht lesbar (gh api), Eval abgewiesen; später neu starten"
             for l in "$nacht" "$entd"; do
               jq -e '.workflow_runs | type == "array"' >/dev/null 2>&1 <<<"$l" \
-                || fehler "Antwort von gh api ohne workflow_runs, $1 abgewiesen; später neu starten"
+                || fehler "Antwort von gh api ohne workflow_runs, Eval abgewiesen; später neu starten"
             done
             jetzt="$(date -u -d "${JETZT_UTC:-now}" +%s)"
             heute="$(date -u -d "@$jetzt" +%F)"
             # jq-Fehler (etwa ein Feld null) weisen mit Grund ab, nicht stumm über set -e (Arch-Review m1)
             zuletzt="$(jq -r '.workflow_runs[0] // empty | "\(.id) vom \(.created_at) (\(.status))"' <<<"$nacht")" \
-              || fehler "Läufe des Nachtlaufs nicht auswertbar, $1 abgewiesen"
-            if [[ "$1" != Eval ]]; then
-              treffer="$(jq -r '[.workflow_runs[] | select(.status == "pending" or .status == "waiting"
-                or .status == "requested")][0] // empty | "\(.id) (\(.status))"' <<<"$nacht")" \
-                || fehler "Läufe des Nachtlaufs nicht auswertbar, $1 abgewiesen"
-              grund="$1 abgewiesen: Der Nachtlauf $treffer wartet auf die Gruppe daten, $1 würde ihn verdrängen"
-              [[ -z "$treffer" ]] || fehler "$grund (GitHub hält nur einen wartenden Lauf). Nach dem Nachtlauf neu starten."
-            else
-              treffer="$(jq -r '[.workflow_runs[] | select(.status != "completed")][0] // empty
-                | "\(.id) (\(.status))"' <<<"$nacht")" || fehler "Läufe des Nachtlaufs nicht auswertbar, Eval abgewiesen"
-              [[ -z "$treffer" ]] || fehler "Eval abgewiesen: Nachtlauf $treffer ist aktiv; beide teilten das Kontingent."
-            fi
-            # D2 und V2: höchstens ein Lauf von Entdecken zugleich, außer dem eigenen
+              || fehler "Läufe des Nachtlaufs nicht auswertbar, Eval abgewiesen"
+            treffer="$(jq -r '[.workflow_runs[] | select(.status != "completed")][0] // empty
+              | "\(.id) (\(.status))"' <<<"$nacht")" || fehler "Läufe des Nachtlaufs nicht auswertbar, Eval abgewiesen"
+            [[ -z "$treffer" ]] || fehler "Eval abgewiesen: Nachtlauf $treffer ist aktiv; beide teilten das Kontingent."
+            # V2: der eigene Lauf zählt nicht
             treffer="$(jq -r --argjson self "$RUN_ID" '[.workflow_runs[] | select(.status != "completed"
               and .id != $self)][0] // empty | "\(.id) (\(.status))"' <<<"$entd")" \
-              || fehler "Läufe von Entdecken nicht auswertbar, $1 abgewiesen"
-            grund="$1 abgewiesen: Lauf $treffer von Entdecken (Pflege, Entdecken oder Eval) ist aktiv"
+              || fehler "Läufe von Entdecken nicht auswertbar, Eval abgewiesen"
+            grund="Eval abgewiesen: Lauf $treffer von Entdecken (Pflege, Entdecken oder Eval) ist aktiv"
             [[ -z "$treffer" ]] || fehler "$grund; nach seinem Ende neu starten."
-            if [[ "$1" != Eval ]]; then
-              echo "Zustand: kein wartender Nachtlauf; zuletzt ${zuletzt:-keiner}" >> "$GITHUB_STEP_SUMMARY"
-              return
-            fi
             # Zeitplan-Läufe eines Workflows seit dem Termin $2 (Epoch-Sekunden)
             seit() { jq --argjson t "$2" '[.workflow_runs[] | select(.event == "schedule"
               and (.created_at | fromdateiso8601) >= $t)] | length' <<<"$1"; }
@@ -268,18 +265,15 @@ jobs:
             [[ -z "$INPUT_ONLY" || "$INPUT_ONLY" =~ $re_only ]] || fehler "only: Komma-Liste von Anbieter-IDs erwartet"
             re_seed='^[0-9]+$'
             [[ -z "$INPUT_STICHPROBE" || "$INPUT_STICHPROBE" =~ $re_seed ]] || fehler "stichprobe: Ziffern erwartet"
-            zustand Pflege
           else
             [[ -z "$INPUT_ONLY$INPUT_STICHPROBE" ]] || fehler "only und stichprobe nur mit lauf=pflege"
             if [[ "$INPUT_EVAL" == true ]]; then
               [[ "$modus" == trocken ]] || fehler "eval nur im Modus trocken"
               # vor der Einrichtung ablehnen statt erst in der CLI (Arch-Review S2, m5)
               [[ -z "$INPUT_REGION" ]] || fehler "eval läuft immer für Nürnberg und Fürth, ohne region"
-              zustand Eval
+              eval_frei
             elif [[ -n "$INPUT_MODEL$INPUT_EFFORT" ]]; then
               fehler "model und effort nur mit eval"
-            else
-              zustand Entdecken
             fi
           fi
           { echo "modus=$modus"; echo "lauf=$lauf"; echo "timeout=$timeout"; echo "netz=$netz"; } >> "$GITHUB_OUTPUT"
@@ -291,14 +285,6 @@ jobs:
     name: ${{ needs.modus.outputs.lauf == 'pflege' && 'Pflege' || 'Entdecken' }} (${{ needs.modus.outputs.modus }})
     needs: modus
     runs-on: ubuntu-latest
-    # gemeinsam mit nightly.yml (Plan 0032, E6), am Job statt am Workflow (Plan 0062, E1); ein verdrängter wartender
-    # Job ist hinnehmbar (ampel wird rot). Ein Eval schreibt nichts und hat eine eigene Gruppe. Dass nie zwei Läufe
-    # von Entdecken zugleich laufen und keiner einen wartenden Nachtlauf verdrängt, prüft `modus`.
-    # veroeffentlichen bleibt ohne Gruppe: beim Ende von entdecken eingereiht, verdrängte es einen wartenden
-    # Nachtlauf; neben dem Nachtlauf schadet es nicht (pull --rebase, kosten.csv mit merge=union).
-    concurrency:
-      group: ${{ inputs.eval && 'entdecken-eval' || 'daten' }}
-      cancel-in-progress: false
     # Zeitbudget plus 90 Min. für Ertragsbeweis, Abschluss und Einrichtung: 330 fürs Entdecken (GitHub erlaubt 6 h,
     # Plan 0050, E8) und für die Pflege (Plan 0097, E4)
     timeout-minutes: ${{ fromJSON(needs.modus.outputs.timeout) }}
@@ -312,27 +298,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          # live der Stand beim Start, nicht der des Auslösens: Ein Lauf davor hat inzwischen gepusht (Plan 0104, E2)
+          ref: ${{ needs.modus.outputs.modus == 'live' && 'main' || github.sha }}
           # ganze Historie: das git-Bundle der Commits setzt den Commit des Laufs voraus
           fetch-depth: 0
-      # Ein wartender Lauf (concurrency `daten`) hat den Stand beim Auslösen. Ist main seither um Daten-Commits weiter
-      # (Nachtlauf, Entdecken), arbeitet der Lauf auf main; sonst kollidierten Katalog und Zustand beim Push. Neuer
-      # Code auf main: geordnet abbrechen, bevor das Modell läuft, denn veroeffentlichen prüft mit dem Code des
-      # Auslösens (Arch-Review S2, M1). `basis` ist der Stand, auf dem die Commits des Laufs aufbauen.
-      - name: Stand des Laufs (live)
-        id: stand
-        if: needs.modus.outputs.modus == 'live'
-        run: |
-          main="$(git rev-parse origin/main)"
-          if [[ "$main" != "$GITHUB_SHA" ]]; then
-            git merge-base --is-ancestor "$GITHUB_SHA" "$main" \
-              || { echo "::error::main enthält den Commit des Laufs nicht mehr"; exit 1; }
-            fremd="$(git diff --name-only "$GITHUB_SHA" "$main" | grep -v '^data/' || true)"
-            [[ -z "$fremd" ]] || { echo "::error::main hat seit dem Auslösen neuen Code, Lauf neu starten: $fremd"; exit 1; }
-            git checkout -q --detach "$main"
-            echo "Stand: main ist seit dem Auslösen um Daten-Commits weiter, der Lauf arbeitet auf ${main:0:7}" \
-              >> "$GITHUB_STEP_SUMMARY"
-          fi
-          echo "basis=$main" >> "$GITHUB_OUTPUT"
+      # Darauf bauen die Commits des Laufs auf; `veroeffentlichen` prüft ihn und nimmt denselben Code
+      - id: stand
+        run: echo "basis=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
@@ -458,7 +430,7 @@ jobs:
         env:
           RUN_DIR: ${{ steps.pflege.outputs.run_dir }}
           MODUS: ${{ needs.modus.outputs.modus }}
-          BASIS: ${{ steps.stand.outputs.basis || github.sha }}
+          BASIS: ${{ steps.stand.outputs.basis }}
           GIT_AUTHOR_NAME: github-actions[bot]
           GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
           GIT_COMMITTER_NAME: github-actions[bot]
@@ -506,12 +478,26 @@ jobs:
       contents: write
       actions: write
       issues: write
+    outputs:
+      only: ${{ steps.publish.outputs.only }}
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           persist-credentials: false
           # origin/main für `pull --rebase` und die Zahl eigener Commits
           fetch-depth: 0
+      # Stand des Laufs auf main legen, vor `pnpm install`: Die Pakete müssen zu ihm passen. Den Commit nennt der Job mit
+      # dem Modell, deshalb geprüft wie in nightly-netz.yml: Sonst wählte dort ein fremdes Programm den Code, der hier mit
+      # Schreibrecht läuft (Arch-Review S2, M1)
+      - name: Stand des Laufs
+        env:
+          SHA: ${{ needs.entdecken.outputs.basis }}
+        run: |
+          [[ "$SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::kein Commit: $SHA"; exit 1; }
+          git merge-base --is-ancestor "$SHA" origin/main || { echo "::error::$SHA liegt nicht auf main"; exit 1; }
+          git merge-base --is-ancestor "$GITHUB_SHA" "$SHA" || { echo "::error::$SHA baut nicht auf dem Auslösen auf"; exit 1; }
+          git checkout -q -B main "$SHA"
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
@@ -526,22 +512,16 @@ jobs:
         with:
           name: ${{ needs.modus.outputs.lauf }}-${{ github.run_id }}
           path: runs/
-      # Commits des Laufs auf main legen; `discover-publish` holt fremde Commits per `pull --rebase` nach. Vorher
-      # prüfen, mit dem Code dieses Commits: Das Bundle kommt aus dem Job mit dem Modell und darf nur Daten des Laufs
-      # ändern (die Pflege nie data/raw), linear (G2 prüft `discover-publish`; sonst liefe fremder Code hier mit
-      # Schreib-Token; Arch-Review S4, B1). Die Basis kommt aus demselben Job: Sie muss auf main liegen
-      # und sich vom Commit des Auslösens nur in data/ unterscheiden (Arch-Review S2, M1).
+      # Commits des Laufs auf seinen Stand legen; `discover-publish` holt fremde Commits per `pull --rebase` nach. Vorher
+      # prüfen: Das Bundle kommt aus dem Job mit dem Modell und darf nur Daten des Laufs ändern (die Pflege nie data/raw),
+      # linear (G2 prüft `discover-publish`; sonst liefe fremder Code hier mit Schreib-Token; Arch-Review S4, B1).
       - name: Commits des Laufs prüfen und übernehmen
         env:
           LAUF: ${{ needs.modus.outputs.lauf }}
-          BASIS: ${{ needs.entdecken.outputs.basis }}
         run: |
           fehler() { echo "::error::$1"; exit 1; }
-          [[ "$BASIS" =~ ^[0-9a-f]{40}$ ]] || fehler "Basis des Laufs fehlt oder ist keine Commit-ID"
-          git merge-base --is-ancestor "$GITHUB_SHA" "$BASIS" || fehler "Basis baut nicht auf dem Auslösen auf"
-          git merge-base --is-ancestor "$BASIS" origin/main || fehler "Basis liegt nicht auf main"
-          fremd="$(git diff --name-only "$GITHUB_SHA" "$BASIS" | grep -v '^data/' || true)"
-          [[ -z "$fremd" ]] || fehler "Basis mit fremdem Code: $fremd"
+          # im Schritt „Stand des Laufs“ geprüft
+          BASIS="$(git rev-parse HEAD)"
           git fetch -q ./entdecken.bundle HEAD
           rm entdecken.bundle
           git merge-base --is-ancestor "$BASIS" FETCH_HEAD || fehler "Bundle baut nicht auf dem Lauf auf"
@@ -585,6 +565,27 @@ jobs:
           TITLE: ${{ steps.publish.outputs.issue_title }}
           FILE: ${{ steps.publish.outputs.issue_file }}
         run: gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body-file "$FILE"
+
+  # ── kurzer Nachtlauf für die geänderten Anbieter (Plan 0104, E4) ───────────────────────────────────────────────
+  # Die Pflege ergänzt nur Seiten im Katalog, die Angebote legt der Nachtlauf an; bis zum nächsten wären es bis zu 24 Std.
+  # Gleich hier statt per `gh workflow run`: Der käme hinter jedem Lauf dran, der schon wartet. Ist er rot, wird der
+  # ganze Lauf rot, was gepusht ist, bleibt.
+  nachtlauf:
+    name: Kurzer Nachtlauf
+    needs: [modus, veroeffentlichen]
+    if: needs.veroeffentlichen.outputs.only != '' && vars.NACHTLAUF_MODUS == 'live'
+    # Obergrenze für die Jobs dort; jeder nimmt sich nur, was er braucht
+    permissions:
+      contents: write
+      actions: write
+      issues: write
+    uses: ./.github/workflows/nightly-netz.yml
+    with:
+      netz: ${{ needs.modus.outputs.netz }}
+      modus: live
+      only: ${{ needs.veroeffentlichen.outputs.only }}
+    secrets:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
 
   # ── Ampel: rot bei Abbruch, Bremse, Zeitbudget (Pflege: nach 21 Tagen), Budget, Fehler im Lauf oder beim Push (Entdecken und Pflege) ──────
   ampel:

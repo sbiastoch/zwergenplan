@@ -451,32 +451,37 @@ exit 0
 });
 
 /** Kette von der Messung in ci.yml bis zum Wächter (Plan 0067, E5) */
-describe("nightly.yml: letzte Messung der CI", () => {
-  const modus = workflow.jobs["modus"];
-  const messung = modus?.steps.find((s) => s.name === "Letzte Messung der CI");
+describe("nightly-netz.yml: letzte Messung der CI", () => {
+  // in der Kette, damit auch der kurze Nachtlauf nach der Pflege sie hat (Plan 0104, E4)
+  const job = netz.jobs["messung"];
+  const messung = job?.steps.find((s) => s.name === "Letzte Messung der CI");
   const ci: { jobs: Record<string, { name?: string }> } = parse(
     readFileSync(new URL("../../.github/workflows/ci.yml", import.meta.url), "utf8"),
   );
 
-  it("Ausgabe von modus mit Rückfallwert, Umgebung und Option des Berichts", () => {
+  it("Ausgabe des Jobs mit Rückfallwert, Umgebung und Option des Berichts", () => {
     expect(messung?.id).toBe("messung");
     // keine Antwort heißt nicht „grün“: Sonst schlösse der Wächter das Issue, obwohl niemand nachgesehen hat
-    expect(modus?.outputs?.["messung"]).toBe("${{ steps.messung.outputs.messung || 'unbekannt' }}");
-    expect(workflow.jobs["nacht"]?.with?.["messung"]).toBe("${{ needs.modus.outputs.messung }}");
+    expect(job?.outputs?.["messung"]).toBe("${{ steps.messung.outputs.messung || 'unbekannt' }}");
     const report = nachtlauf?.steps.find((s) => s.name === "Bericht");
     expect(report?.env?.["MESSUNG"]).toBe(
       // sie gilt der ganzen Website und steht nur im Issue von vgn
-      "${{ inputs.netz == 'vgn' && inputs.messung || 'gruen' }}",
+      "${{ inputs.netz == 'vgn' && (needs.messung.outputs.messung || 'unbekannt') || 'gruen' }}",
     );
     expect(report?.run).toMatch(/^pnpm pipeline status .* --messung "\$MESSUNG" .*--waechter$/);
   });
 
   it("nur Leserecht auf Läufe, kurzes Zeitlimit, ein Fehler hält die Nacht nicht auf", () => {
-    // ohne modus läuft keine Nacht, und der Job hat nur zwei Minuten
-    expect(modus?.permissions).toEqual({ actions: "read" });
-    expect(modus?.["timeout-minutes"]).toBe(2);
+    expect(job?.permissions).toEqual({ actions: "read" });
+    expect(job?.["timeout-minutes"]).toBe(2);
     expect(messung).toMatchObject({ "timeout-minutes": 1, "continue-on-error": true });
-    expect(modus?.steps[0]?.id).toBe("m");
+    // Der Job läuft für jedes Netz: Nach einem übersprungenen ließe GitHub auch `veroeffentlichen` aus
+    expect(messung?.if).toBe("inputs.netz == 'vgn'");
+    expect(job?.if).toBeUndefined();
+    expect(nachtlauf).toMatchObject({ needs: "messung", if: "${{ !cancelled() }}" });
+    expect(netz.jobs["veroeffentlichen"]?.if).toBe(
+      "${{ !cancelled() && inputs.modus == 'live' && needs.nachtlauf.result == 'success' }}",
+    );
   });
 
   it("sucht den Job unter dem Namen, den er in ci.yml hat", () => {

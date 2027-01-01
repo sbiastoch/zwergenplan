@@ -1,5 +1,5 @@
-# Nachtlauf eines Netzes (Plan 0078, E6), aufgerufen von nightly.yml je Netz: Lauf mit Modell, Veröffentlichen, Wächter,
-# Ampel. Jedes Netz hat so eigene Bremsen, ein eigenes Zeitbudget, eine eigene Ampel und ein eigenes Wächter-Issue.
+# Nachtlauf eines Netzes (Plan 0078, E6), aufgerufen von nightly.yml je Netz und von discover.yml für die Anbieter, die
+# ein Lauf geändert hat (Plan 0104, E4): Lauf mit Modell, Veröffentlichen, Wächter, Ampel. Jedes Netz hat so eigene Bremsen, ein eigenes Zeitbudget, eine eigene Ampel und ein eigenes Wächter-Issue.
 # Was die Modi und Eingaben bedeuten, steht in nightly.yml. Die Reihenfolge und die Gruppe `daten` hält der Aufrufer.
 name: Nachtlauf (Netz)
 
@@ -8,7 +8,6 @@ on:
     inputs:
       netz: { type: string, required: true }
       modus: { type: string, required: true } # trocken | live
-      messung: { type: string, required: true }
       # beim Zeitplan leer, dann gelten die Standards der Pipeline
       max_calls: { type: string, default: "" }
       max_tokens: { type: string, default: "" }
@@ -40,9 +39,48 @@ env:
   LUECKEN: ${{ vars.LUECKEN }}
 
 jobs:
+  # Gilt der ganzen Website und steht nur im Issue von vgn. Der Job läuft trotzdem je Netz: GitHub überspränge nach einem
+  # übersprungenen auch alle, die an seinen Nachfolgern hängen
+  messung:
+    name: Messung
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      actions: read
+    outputs:
+      # keine Antwort heißt nicht „grün“: Der Wächter meldet dann `ungemessen` (Plan 0067, E5)
+      messung: ${{ steps.messung.outputs.messung || 'unbekannt' }}
+    steps:
+      # Ein reiner Datenstand geht auch mit roter Messung live (ADR 0045). Damit der Befund nicht untergeht, trägt ihn der
+      # Wächter ins Issue. Hier nur die Abfrage, mit eigenem Leserecht; der Job mit dem Modell bekommt nur das Ergebnis:
+      # `gruen` oder die Nummer des Laufs. Es zählt der neueste Lauf auf main, in dem der Job wirklich lief. Pull Requests
+      # nicht: Der Branch eines Forks kann main heißen. Ein Fehler oder Hänger hält die Nacht nicht auf.
+      - name: Letzte Messung der CI
+        id: messung
+        if: inputs.netz == 'vgn'
+        timeout-minutes: 1
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JOB: "Messungen (Ladezeit, Layout, Größe)" # Name des Jobs `vitals` in ci.yml, ein Test vergleicht beide
+        run: |
+          laeufe="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?branch=main&status=completed&per_page=20" --jq '.workflow_runs[] | select(.event != "pull_request") | .id')"
+          for lauf in $laeufe; do
+            ergebnis="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$lauf/jobs?per_page=100" --jq '.jobs[] | select(.name == env.JOB and (.steps | length) > 0) | .conclusion')"
+            [[ -n "$ergebnis" ]] || continue
+            if [[ "$ergebnis" == success ]]; then messung=gruen; else messung="$lauf"; fi
+            echo "messung=$messung" >> "$GITHUB_OUTPUT"
+            echo "Letzte Messung der CI: **$messung** (Lauf $lauf)" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          done
+          echo "::warning::keine Messung in den letzten 20 Läufen von ci.yml auf main"
+
   # ── trocken und live: Lauf mit Modell, nur Leserecht ───────────────────────────────────────────────────────────
   nachtlauf:
     name: Nachtlauf (${{ inputs.modus }})
+    needs: messung
+    # ein Fehler bei der Messung hält die Nacht nicht auf
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     # beim Zeitplan sind die Eingaben leer, dann gilt 170 (Plan 0048, E7)
     timeout-minutes: ${{ fromJSON(inputs.timeout || '170') }}
@@ -136,8 +174,7 @@ jobs:
           RUN_DIR: ${{ steps.nightly.outputs.run_dir }}
           GATES: ${{ steps.gates.outcome }}
           ROHSEITEN: ${{ steps.rohseiten.outcome }}
-          # Die Messung gilt der ganzen Website: Sie steht nur im Issue von vgn, sonst je Netz einmal
-          MESSUNG: ${{ inputs.netz == 'vgn' && inputs.messung || 'gruen' }}
+          MESSUNG: ${{ inputs.netz == 'vgn' && (needs.messung.outputs.messung || 'unbekannt') || 'gruen' }}
         run: pnpm pipeline status "$RUN_DIR" --gates "$GATES" --rohseiten-upload "$ROHSEITEN" --messung "$MESSUNG" --report-only --waechter
       # Text des Wächter-Issues (Plan 0048, E10); leer heißt nichts offen. Der Job `waechter` hat keinen Checkout.
       - name: Wächter sichern
@@ -176,7 +213,8 @@ jobs:
   veroeffentlichen:
     name: Veröffentlichen
     needs: nachtlauf
-    if: inputs.modus == 'live' && needs.nachtlauf.result == 'success'
+    # ohne `!cancelled()` verlangte GitHub auch den Erfolg von `messung`
+    if: ${{ !cancelled() && inputs.modus == 'live' && needs.nachtlauf.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:

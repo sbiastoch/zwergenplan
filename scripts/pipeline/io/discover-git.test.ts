@@ -207,7 +207,7 @@ describe("publishDiscover (E7.9)", () => {
     });
     let validated = 0;
     const r = publishDiscover({ git: run, validate: () => validated++ });
-    expect(r.pushed).toBe(true);
+    expect(r).toMatchObject({ pushed: true, changed: ["neu"] });
     expect(validated).toBe(1);
     expect(subjects(origin, "main")).toEqual(["data: neuer Anbieter neu (nuernberg)", "fremd", "start"]);
     expect(r.commits).toEqual([
@@ -239,7 +239,10 @@ describe("publishDiscover (E7.9)", () => {
     const ok = setup({ catalog: ANBIETER });
     write(ok.work.dir, "data/providers.yaml", appended);
     ok.work.git("commit", "-qam", "data: Programmseite für alt (1)");
-    expect(publishDiscover({ git: ok.run, validate: () => {}, lauf: "pflege" }).pushed).toBe(true);
+    expect(publishDiscover({ git: ok.run, validate: () => {}, lauf: "pflege" })).toMatchObject({
+      pushed: true,
+      changed: ["alt"],
+    });
     // ohne lauf (Entdecken) ist ein Anhang eine Änderung an einem bestehenden Eintrag
     const entdecken = setup({ catalog: ANBIETER });
     write(entdecken.work.dir, "data/providers.yaml", appended);
@@ -274,13 +277,17 @@ describe("publishDiscover (E7.9)", () => {
     origin.git("checkout", "-q", "parken");
     write(work.dir, "data/kosten.csv", "kopf\npflege\n");
     work.git("commit", "-qam", "data: Pflege 2026-10-06 (0 Seiten angehängt)");
-    expect(publishDiscover({ git: run, validate: () => {}, lauf: "pflege" }).pushed).toBe(true);
+    // nur der Zustand: Der kurze Nachtlauf hat nichts zu tun (Plan 0104, E4)
+    expect(publishDiscover({ git: run, validate: () => {}, lauf: "pflege" })).toMatchObject({
+      pushed: true,
+      changed: [],
+    });
     expect(origin.git("show", "main:data/kosten.csv")).toBe("kopf\nnacht\npflege\n");
   });
 
   it("ohne eigene Commits kein Push", () => {
     const { run } = setup();
-    expect(publishDiscover({ git: run, validate: () => {} })).toEqual({ pushed: false, commits: [] });
+    expect(publishDiscover({ git: run, validate: () => {} })).toEqual({ pushed: false, commits: [], changed: [] });
   });
 
   it("nur auf main", () => {

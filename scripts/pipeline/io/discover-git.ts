@@ -130,12 +130,15 @@ export interface PushedCommit {
 export function publishDiscover(o: { git: Git; validate: () => void; lauf?: "entdecken" | "pflege" }): {
   pushed: boolean;
   commits: PushedCommit[];
+  /** Anbieter mit neuem Eintrag oder neuer Seite, für den kurzen Nachtlauf danach (Plan 0104, E4) */
+  changed: string[];
 } {
   const { git } = o;
   const lauf = o.lauf ?? "entdecken";
   if (git(["rev-parse", "--abbrev-ref", "HEAD"]) !== "main") throw new Error("publish nur auf main (ADR 0002)");
   onlyPaths(git, []);
-  if (Number(git(["rev-list", "--count", "origin/main..HEAD"])) === 0) return { pushed: false, commits: [] };
+  if (Number(git(["rev-list", "--count", "origin/main..HEAD"])) === 0)
+    return { pushed: false, commits: [], changed: [] };
   // Die Commits kommen aus dem Job mit dem Modell: nur Daten des Entdeckens, keine Merges (Arch-Review S4, B1;
   // der Workflow prüft dasselbe schon vor dem Checkout)
   if (git(["rev-list", "--merges", "origin/main..HEAD"]) !== "")
@@ -169,5 +172,5 @@ export function publishDiscover(o: { git: Git; validate: () => void; lauf?: "ent
       });
     o.validate();
   });
-  return { pushed: true, commits };
+  return { pushed: true, commits, changed: [...d.added, ...d.appended.map((a) => a.id)] };
 }

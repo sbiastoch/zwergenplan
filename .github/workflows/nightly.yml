@@ -60,10 +60,11 @@ permissions:
   contents: read
 
 concurrency:
-  # gemeinsam mit dem Job `entdecken` von discover.yml (Stufe 4; dort am Job, Plan 0062, E1); ein verworfener
-  # wartender Lauf ist hinnehmbar (E6). Dass kein Lauf von Entdecken einen wartenden Nachtlauf verdrängt, prüft
-  # dort der Job `modus`.
+  # gemeinsam mit discover.yml: Alle Daten-Läufe gehen nacheinander, denn jeder baut auf dem Push des vorigen auf.
+  # `queue: max` lässt sie in der Reihenfolge ihrer Ankunft warten; ohne die Zeile verwürfe GitHub alle wartenden bis
+  # auf den letzten (Plan 0104, E2)
   group: daten
+  queue: max
   cancel-in-progress: false
 
 jobs:
@@ -72,11 +73,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 2
     permissions:
-      actions: read # Läufe von ci.yml für „Letzte Messung der CI“, Artefakt eines früheren Laufs (`stand`)
+      actions: read # Artefakt eines früheren Laufs (`stand`)
     outputs:
       modus: ${{ steps.m.outputs.modus }}
-      # keine Antwort heißt nicht „grün“: Der Wächter meldet dann `ungemessen` (Plan 0067, E5)
-      messung: ${{ steps.messung.outputs.messung || 'unbekannt' }}
     steps:
       - id: m
         env:
@@ -117,28 +116,6 @@ jobs:
           path: stand/
           retention-days: 14
           if-no-files-found: error
-      # Ein reiner Datenstand geht auch mit roter Messung live (ADR 0045). Damit der Befund nicht untergeht, trägt ihn der
-      # Wächter ins Issue. Hier nur die Abfrage, mit eigenem Leserecht; der Job mit dem Modell bekommt nur das Ergebnis:
-      # `gruen` oder die Nummer des Laufs. Es zählt der neueste Lauf auf main, in dem der Job wirklich lief. Pull Requests
-      # nicht: Der Branch eines Forks kann main heißen. Ein Fehler oder Hänger hält die Nacht nicht auf.
-      - name: Letzte Messung der CI
-        id: messung
-        timeout-minutes: 1
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-          JOB: "Messungen (Ladezeit, Layout, Größe)" # Name des Jobs `vitals` in ci.yml, ein Test vergleicht beide
-        run: |
-          laeufe="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?branch=main&status=completed&per_page=20" --jq '.workflow_runs[] | select(.event != "pull_request") | .id')"
-          for lauf in $laeufe; do
-            ergebnis="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$lauf/jobs?per_page=100" --jq '.jobs[] | select(.name == env.JOB and (.steps | length) > 0) | .conclusion')"
-            [[ -n "$ergebnis" ]] || continue
-            if [[ "$ergebnis" == success ]]; then messung=gruen; else messung="$lauf"; fi
-            echo "messung=$messung" >> "$GITHUB_OUTPUT"
-            echo "Letzte Messung der CI: **$messung** (Lauf $lauf)" >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          done
-          echo "::warning::keine Messung in den letzten 20 Läufen von ci.yml auf main"
 
   # ── messen (S1.2; dazu die Rohseiten, Plan 0066) ───────────────────────────────────────────────────────────────
   fetch:
@@ -243,7 +220,7 @@ jobs:
         run: node scripts/nightly-networks.ts --netz "$NETZ" --only "$ONLY"
 
   # Nacheinander: Der Geocoder erlaubt vier Anfragen je Minute über alle zusammen, und jeder Lauf muss die neuen IDs des
-  # vorigen kennen. Getrennte Zeitpläne in einer Gruppe gingen nicht, GitHub verwirft dort alle wartenden bis auf einen
+  # vorigen kennen
   nacht:
     name: ${{ matrix.netz }}
     needs: [modus, netze]
@@ -261,7 +238,6 @@ jobs:
     with:
       netz: ${{ matrix.netz }}
       modus: ${{ needs.modus.outputs.modus }}
-      messung: ${{ needs.modus.outputs.messung }}
       max_calls: ${{ inputs.max_calls }}
       max_tokens: ${{ inputs.max_tokens }}
       budget_min: ${{ inputs.budget_min }}
