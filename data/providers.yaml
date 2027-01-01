@@ -4384,7 +4384,11 @@
     - url: http://www.yogakitchen-duesseldorf.de/praeventionskurs-anmeldung.php
       kind: html
       use: termine
-      hint: Nur den Abschnitt 'Kurse für junge Mütter' (Babymassage, Babygymnastik) aufnehmen; Pilates, Prävention, Yoga und Livestream weglassen
+      hint: Nur den Abschnitt 'Kurse für junge Mütter' (Babymassage, Babygymnastik); Bodyfit nach der Schwangerschaft steht auf eigener Seite. Pilates, übrige Prävention, Yoga, Livestream weglassen
+    - url: http://www.yogakitchen-duesseldorf.de/praeventionskurse-bodyfit-nach-der-schwangerschaft.php
+      kind: html
+      use: termine
+      hint: Bodyfit nach der Schwangerschaft, hier kommt das Baby mit, je Wochentag, Uhrzeit und Kursblock ein Angebot. Die Babykurse am Rand stehen auf der Anmeldeseite, hier weglassen
     - url: https://www.yogakitchen-duesseldorf.de/mutter-und-kind-yoga-kurse.php
       kind: html
       use: info
@@ -4399,7 +4403,7 @@
   verified: 2026-10-24
   notes:
     - Die Mum+Baby-Yoga-Kurse (8 x 75 Min., 120 Euro, Baby 6 bis 12 Monate) haben auf keiner abgerufenen Seite Termine; nur die Beschreibung. Der Kursplan nennt wöchentliche Baby-Massage- und Baby-Gymnastik-Slots, ebenfalls ohne Datum.
-    - Weitere Seiten des Studios (Rückbildung mit Baby, Postnatal-Yoga) nicht abgerufen.
+    - Der Kurs Bodyfit nach der Schwangerschaft findet laut Seite „gemeinsam mit den Babies“ statt. Postnatal-Yoga nicht abgerufen.
   venues:
     - id: yogakitchen-duesseldorf
       name: YogaKitchen Düsseldorf (Oberkassel)
@@ -4695,7 +4699,7 @@
       kind: html
       render: browser
       use: termine
-      hint: Nur Kurse nach der Geburt (baby in balance, mini & me, maxi & me, Rückbildung mit Baby, mum & yoga); Waldspielgruppe und Kurse vor der Geburt weglassen
+      hint: Nur Kurse nach der Geburt (baby in balance, mini & me, maxi & me, Rückbildung mit Baby, mum & yoga, Waldspielgruppe maxi & explore); Kurse vor der Geburt weglassen
     - url: https://www.herzundsinn.de/kursuebersicht
       kind: html
       use: info
@@ -4712,7 +4716,7 @@
   notes:
     - "NICHT GEPRÜFT: Das Yolawo-Widget ist eine Angular-App und braucht JavaScript (fetch-page liefert nur den Titel 'Yolawo Widgets'). render: browser ist eine Annahme; die CLI kennt keine --render-Option, der Browser-Abruf des Nachtlaufs wurde nicht probiert."
     - mini & me (fortlaufender Babykurs in vier Kursblöcken, neue Termine etwa sechs Wochen vor Beginn), baby in balance (Babymassage), maxi & me (Spielgruppe ab 12 Monate), mum & yoga, back to me I und II (Rückbildung mit Baby).
-    - Die Waldspielgruppe maxi & explore (1,5 bis 3 Jahre) trifft sich im Aaper Wald an der Wilhelm-Unger-Straße Ecke Sandsteig; keine PLZ von einer Anbieterseite, deshalb nicht als Ort aufgenommen.
+    - Die Waldspielgruppe maxi & explore (1,5 bis 3 Jahre) trifft sich im Aaper Wald an der Wilhelm-Unger-Straße Ecke Sandsteig; am 2027-01-01 stand sie nicht in der Buchungsliste. Den Ort legt der Nachtlauf selbst an.
     - Squarespace-Standard-robots.txt sperrt anthropic-ai und andere KI-Crawler; die Yolawo-Seite trägt meta robots noindex.
   venues:
     - id: herz-und-sinn
@@ -5990,7 +5994,8 @@
       hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
     - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-benrath/veranstaltungen-fz-benrath
       kind: html
-      use: info
+      use: termine
+      detail: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-benrath/veranstaltungen-fz-benrath/
       hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
     - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-daimlerstrasse/veranstaltungen-fz-daimlerstrasse
       kind: html
@@ -6030,7 +6035,8 @@
       hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
     - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-oberkassel/veranstaltungen-fz-oberkassel
       kind: html
-      use: info
+      use: termine
+      detail: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-oberkassel/veranstaltungen-fz-oberkassel/
       hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
     - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-oberrather-strasse/veranstaltungen-fz-oberrather-strasse
       kind: html
@@ -6052,47 +6058,14 @@
       kind: html
       use: info
       hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
-    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-benrath/veranstaltungen-fz-benrath
-      kind: html
-      render: browser
-      use: termine
-      auto: 2027-01-01
-    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-oberkassel/veranstaltungen-fz-oberkassel
-      kind: html
-      render: browser
-      use: termine
-      auto: 2027-01-01
-    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-unterrath-lichtenbroich
-      kind: html
-      use: termine
-      auto: 2027-01-01
-    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-holthausen
-      kind: html
-      use: termine
-      auto: 2027-01-01
-    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-kreuzkirche
-      kind: html
-      use: termine
-      auto: 2027-01-01
-    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-am-hackenbruch
-      kind: html
-      use: termine
-      auto: 2027-01-01
-    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-daimlerstrasse
-      kind: html
-      use: termine
-      auto: 2027-01-01
-    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-wersten
-      kind: html
-      use: termine
-      auto: 2027-01-01
   availability:
     shown: nein
     how: Anmeldung telefonisch oder per E-Mail beim Familienzentrum
     system: keins
   verified: 2027-01-01
   notes:
-    - Die meisten Kurse der Familienzentren veranstaltet die efa (eigener Anbieter). Eigene Angebote für Kinder unter 3 haben derzeit Holthausen, Niederrheinstraße und Hellerhof; die übrigen Zentren stehen als info da, damit die Pflege neue eigene Angebote findet.
+    - Die meisten Kurse der Familienzentren veranstaltet die efa (eigener Anbieter). Eigene Angebote für Kinder unter 3 haben derzeit Holthausen, Niederrheinstraße und Hellerhof; die übrigen Zentren stehen als info da, damit die Pflege neue eigene Angebote findet. Benrath und Oberkassel werden gelesen, zeigen aber derzeit nur Kurse der efa.
+    - Die Übersichtsseiten der Zentren (…/familienzentrum-<name>) wiederholen die Kurse, ohne die efa als Veranstalter zu nennen. Maßgeblich sind die Seiten veranstaltungen-fz-<name>.
     - Die Krabbelgruppen in Unterrath gehören zur Kirchengemeinde (ev-kg-unterrath-lichtenbroich-krabbelgruppen).
   venues:
     - id: ev-familienzentren-diakonie-duesseldorf
@@ -6888,6 +6861,10 @@
       kind: html
       use: termine
       hint: Nur „Krabbelgruppe 0 bis 2 Jahre“ und die Gruppen „1 bis 3 Jahre“; Gruppen ab 3 Jahren und Gesundheitssport weglassen. Wochenregel ausrollen.
+    - url: https://gvo-oldenburg.de/fitness/
+      kind: html
+      use: termine
+      hint: Nur Kurse, zu denen Kinder unter 3 Jahren mitkommen können. Wochenregel ausrollen
   availability:
     shown: nein
     how: Keine Platzanzeige; Anmeldung telefonisch
@@ -7464,55 +7441,8 @@
     - url: https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html
       kind: html
       use: termine
-      hint: Nur die Babykonzerte (bis 12 Monate, 35 Minuten). Ort laut Zeile Foyer im Nikolaisaal oder Bürgerhaus am Schlaatz, je Ort ein Angebot mit allen Terminen.
-    - url: https://www.nikolaisaal.de/programm/veranstaltung/ab-in-den-wald-1.html
-      kind: html
-      use: termine
-      auto: 2027-01-01
-    - url: https://www.nikolaisaal.de/programm/veranstaltung/ab-in-den-wald-2.html
-      kind: html
-      use: termine
-      auto: 2027-01-01
-    - url: https://www.nikolaisaal.de/programm/veranstaltung/ab-in-den-wald-3.html
-      kind: html
-      use: termine
-      auto: 2027-01-01
-    - url: https://www.nikolaisaal.de/programm/veranstaltung/ab-in-den-wald.html
-      kind: html
-      use: termine
-      auto: 2027-01-01
-    - url: https://www.nikolaisaal.de/programm/veranstaltung/babykonzert-charly-coconut-12.html
-      kind: html
-      use: termine
-      auto: 2027-01-01
-    - url: https://www.nikolaisaal.de/programm/veranstaltung/babykonzert-charly-coconut-13.html
-      kind: html
-      use: termine
-      auto: 2027-01-01
-    - url: https://www.nikolaisaal.de/programm/veranstaltung/babykonzert-charly-coconut-14.html
-      kind: html
-      use: termine
-      auto: 2027-01-01
-    - url: https://www.nikolaisaal.de/programm/veranstaltung/babykonzert-charly-coconut-15.html
-      kind: html
-      use: termine
-      auto: 2027-01-01
-    - url: https://www.nikolaisaal.de/programm/veranstaltung/flirrende-farben-1.html
-      kind: html
-      use: termine
-      auto: 2027-01-01
-    - url: https://www.nikolaisaal.de/programm/veranstaltung/flirrende-farben-2.html
-      kind: html
-      use: termine
-      auto: 2027-01-01
-    - url: https://www.nikolaisaal.de/programm/veranstaltung/flirrende-farben.html
-      kind: html
-      use: termine
-      auto: 2027-01-01
-    - url: https://www.nikolaisaal.de/programm/veranstaltung/im-rhythmus-der-jahreszeiten-3.html
-      kind: html
-      use: termine
-      auto: 2027-01-01
+      detail: https://www.nikolaisaal.de/programm/veranstaltung/
+      hint: Babykonzerte und andere Konzerte für Kinder unter 3 Jahren. Das Alter steht auf der Seite des Konzerts, auch ein Kleinkindkonzert kann erst ab 5 Jahren sein. Ort laut Zeile, Foyer oder Schlaatz.
   availability:
     shown: ja
     how: „Tickets“ heißt frei, „Derzeit ausverkauft“ heißt ausgebucht
@@ -7896,10 +7826,6 @@
     - url: https://www.evangelisch-in-potsdam.de/gemeinden/pfingstberg/kindergottesdienste
       kind: html
       use: termine
-    - url: https://www.evangelisch-in-potsdam.de/gemeinden/pfingstberg?tx_evangtermine_list%5Baction%5D=list&tx_evangtermine_list%5Bcontroller%5D=Eventcontainer&tx_evangtermine_list%5Bdate%5D=&tx_evangtermine_list%5Beventtype%5D=all&tx_evangtermine_list%5BhideOngoingEvents%5D=0&tx_evangtermine_list%5Bhighlight%5D=all&tx_evangtermine_list%5BitemsPerPage%5D=5&tx_evangtermine_list%5BpageID%5D=16&tx_evangtermine_list%5Bpeople%5D=0&tx_evangtermine_list%5Bplace%5D=&tx_evangtermine_list%5BpluginUid%5D=81082&tx_evangtermine_list%5Bq%5D=none&tx_evangtermine_list%5Bradius%5D=0&tx_evangtermine_list%5Bredirect%5D=1&tx_evangtermine_list%5Bregion%5D=all&tx_evangtermine_list%5Bzip%5D=&cHash=5f94a0bb3d6f2fa66a5465af038ca351
-      kind: html
-      use: termine
-      auto: 2027-01-01
   availability:
     shown: unbekannt
   verified: 2027-01-01
@@ -7925,18 +7851,6 @@
       kind: html
       use: info
       hint: Beim Baby-Kirchen-Lieder-Singen gelten Wochentag und Termine aus dem Kalender (montags), nicht freitags wie auf dieser Seite
-    - url: https://www.kirche-gross-glienicke.de/wir/fuer-uns-kinder
-      kind: html
-      use: termine
-      auto: 2027-01-01
-    - url: https://www.kirche-gross-glienicke.de/wir/fuer-uns-kinder?tx_evangtermine_list%5Baction%5D=list&tx_evangtermine_list%5Bcontroller%5D=Eventcontainer&tx_evangtermine_list%5Bdate%5D=&tx_evangtermine_list%5Beventtype%5D=all&tx_evangtermine_list%5BhideOngoingEvents%5D=0&tx_evangtermine_list%5Bhighlight%5D=all&tx_evangtermine_list%5BitemsPerPage%5D=20&tx_evangtermine_list%5BpageID%5D=3&tx_evangtermine_list%5Bpeople%5D=5%2C40%2C10%2C20%2C22&tx_evangtermine_list%5Bplace%5D=&tx_evangtermine_list%5BpluginUid%5D=269659&tx_evangtermine_list%5Bq%5D=none&tx_evangtermine_list%5Bradius%5D=0&tx_evangtermine_list%5Bredirect%5D=1&tx_evangtermine_list%5Bregion%5D=all&tx_evangtermine_list%5Bzip%5D=&cHash=82ddfa9f3e25fd6172f50bd1e613df4d
-      kind: html
-      use: termine
-      auto: 2027-01-01
-    - url: https://www.kirche-gross-glienicke.de/wir/fuer-uns-kinder?tx_evangtermine_list%5Baction%5D=list&tx_evangtermine_list%5Bcontroller%5D=Eventcontainer&tx_evangtermine_list%5Bdate%5D=&tx_evangtermine_list%5Beventtype%5D=all&tx_evangtermine_list%5BhideOngoingEvents%5D=0&tx_evangtermine_list%5Bhighlight%5D=all&tx_evangtermine_list%5BitemsPerPage%5D=20&tx_evangtermine_list%5BpageID%5D=4&tx_evangtermine_list%5Bpeople%5D=5%2C40%2C10%2C20%2C22&tx_evangtermine_list%5Bplace%5D=&tx_evangtermine_list%5BpluginUid%5D=269659&tx_evangtermine_list%5Bq%5D=none&tx_evangtermine_list%5Bradius%5D=0&tx_evangtermine_list%5Bredirect%5D=1&tx_evangtermine_list%5Bregion%5D=all&tx_evangtermine_list%5Bzip%5D=&cHash=80c4ca3e821932d2dcd5b48e22456933
-      kind: html
-      use: termine
-      auto: 2027-01-01
   availability:
     shown: nein
   verified: 2027-01-01
