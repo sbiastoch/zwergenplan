@@ -113,6 +113,13 @@ test("Filter: Der Umschalter wirkt auf die Grenze, bei „Beides“ reicht eine 
   await expect(card(page, "Musikgarten")).toHaveCount(0);
   const sheet = await openFilter(page);
   await expect(sheet.getByRole("heading", { name: "Wegzeit ab Gostenhof" })).toBeVisible();
+  // Die Chips kleben nicht am Umschalter: `fieldset.plain` überstimmte den Abstand, es waren 0 px
+  const gap = async () => {
+    const above = await toggle(sheet).boundingBox();
+    const below = await sheet.getByRole("button", { name: "bis 10 Min." }).boundingBox();
+    return above && below ? below.y - (above.y + above.height) : 0;
+  };
+  await expect.poll(gap).toBeGreaterThanOrEqual(8);
   const show = sheet.getByRole("button", { name: /Angebote zeigen$/ });
   const before = Number.parseInt((await show.textContent()) ?? "", 10);
   await toggle(sheet).getByRole("button", { name: "Auto" }).click();
