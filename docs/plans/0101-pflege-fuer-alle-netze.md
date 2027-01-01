@@ -70,6 +70,8 @@ Es gilt `pnpm verify`. E2E entfällt (Workflow, Pipeline, Doku), ebenso `/browse
 | 53049278362 (2026-12-31) | vgn | 74 von 74 Anbietern | 11 Seiten | 258 Min., Ende „zeit“, 28 Websites noch nicht zu Ende erkundet |
 | 53072817318 (2027-01-01) | oldenburg, Etappe 1 | 13 von 13 Anbietern | 1 Seite | 83 Min., 10.047 Abrufe, 6 Websites offen |
 | 53072808683 (2027-01-01) | potsdam, Etappe 1 | 17 von 17 Anbietern | 2 Seiten | 83 Min., 7.749 Abrufe, 3 Websites offen |
+| 53076996418 (2027-01-01) | vrr, Etappe 1 | 41 Anbieter | 10 Seiten | 91 Min., 13.242 Abrufe, 18 Websites offen |
+| 53084414533 (2027-01-01) | potsdam, Etappe 2 | 3 Anbieter mit offenen Websites | 1 Seite | 84 Min., dieselben 3 Websites offen |
 
 Der Lauf brachte nichts. Eine Gemeinde verlinkt einen Download ohne Dateiendung (`?sdm_process_download=1`), dahinter liegt ein PDF mit 3,7 MB. Der Seitenfinder zerlegte es als HTML, und das hielt den ganzen Prozess an, über drei Stunden ohne eine Zeile im Log. Seit `a66a9745` erkennt er Dateien am Inhalt: Ein PDF wird gelesen, alles andere übergangen. Zur Kontrolle liefen die 13 Websites, die damals offen waren, noch einmal: gut 1.200 Seiten in 400 Sekunden, kein Stillstand.
 
@@ -99,6 +101,21 @@ Beide falschen stammen aus einer älteren Ausgabe, obwohl es eine neuere gab. Di
 | treffpunkt-freizeit | Winterspielplatz, sonntags | richtig |
 
 Bestand danach 155 → 156 und 118 → 121, keine ID verloren.
+
+**Pflege `vrr`, Etappe 1, und `potsdam`, Etappe 2**, ebenso geprüft:
+
+| Anbieter | Neu | Urteil |
+|---|---|---|
+| aqua-gym-duesseldorf | Bambini-Kurse, sechs Gruppen montags, samstags und sonntags | richtig; galt seit der Abschaltung des alten Buchungssystems als nicht lesbar |
+| baeder-duesseldorf | Baby-Spa im Düsselstrand, dienstags | richtig |
+| yogakitchen-duesseldorf | Babygymnastik, montags und donnerstags | richtig |
+| ksv-kaiserswerth-eltern-kind | Kursplan mit Eltern-Kind-Turnen sonntags und Krabbelgruppe freitags | richtig, und neuer als die Seite im Katalog, die freitags 15 Uhr eine andere Gruppe nennt; jetzt gilt allein der Kursplan |
+| schauspielhaus-junges-schauspiel | „ZUSAMMEN.BAUEN“ ab 2 Jahren, sechs Termine im März | richtig; die Seite zeigt nur einen Monat, spätere muss die Pflege wieder finden |
+| mama-macht (3 Seiten), herz-und-sinn | sieben Kurse ab Januar und März | Buchungsseiten, die nur ein Browser lesen kann; passend zu den bekannten Kursen, nicht einzeln gegengelesen |
+| die-agb-duesseldorf | griffbereitMINI, drei Termine im Januar | **falsche Seite** (Seniorenprogramm mit eingeblendeter Terminliste), zurückgenommen |
+| pinguin-schwimmschule-sc-potsdam | acht Gruppen Eltern-Kind-Sport | richtig |
+
+Bestand danach 822 → 855 und 121 → 129, keine ID verloren. Die Januartermine der AGB standen auch auf ihrer bekannten Seite; der Nachtlauf hatte sie in derselben Nacht verloren (Plan 0103, Nachtrag 1). In Potsdam fand die Pflege außerdem eine Krabbelgruppe der Kirchengemeinde am Pfingstberg, die noch kein Anbieter war.
 
 **Dabei gefunden:** Eigene Seiten mit `use: info` galten als bekannt, obwohl der Nachtlauf sie nicht liest. Von 82 zeigten 20 Termine mit Kleinkindbezug, auf dreien fehlten Angebote in der App. Die Pflege prüft jetzt auch sie und hängt sie als Terminseite an. Der erste Stand davon (`903ba6c0`) verwarf eine solche Seite beim Push wieder, weil `appendAgain` den Info-Eintrag für dieselbe Seite hielt; das fand der Architektur-Review, bevor er live ging. Zwei Seiten, die laut Katalognotiz nur wiederholen, was anderswo steht, sind abgelehnt (Sternenhaus, Musikzwerge beim Mutherstudio). „Winterspielplatz“ und „Indoorspielplatz“ gelten jetzt als Kleinkindbezug (`relevance.ts`). Das wirkt auch im Nachtlauf: Solche Termine aus Sammelkalendern kommen nun bis zum Modell, das sie prüft. Gemessen ist diese Wirkung nicht.
 
