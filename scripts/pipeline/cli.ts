@@ -734,7 +734,7 @@ const gateEnv = () =>
     Object.entries(withoutGitEnv()).filter(([k]) => k !== "CLAUDE_CODE_OAUTH_TOKEN" && k !== "ANTHROPIC_API_KEY"),
   );
 
-/** G1 (E7.8): `data:validate` und `check:fast` grün; sonst Fehler mit den letzten Zeilen der Ausgabe */
+/** G1 (E7.8): `data:validate` und `check:fast` grün; sonst Fehler mit dem roten Schritt und Test, ersatzweise dem Ende */
 function discoverGates(): void {
   for (const script of ["data:validate", "check:fast"]) {
     try {
@@ -742,12 +742,10 @@ function discoverGates(): void {
     } catch (e) {
       const out = `${(e as { stdout?: string }).stdout ?? ""}\n${(e as { stderr?: string }).stderr ?? ""}`;
       console.error(out);
-      const tail = out
-        .split("\n")
-        .filter((l) => l.trim() !== "")
-        .slice(-3)
-        .join(" / ");
-      throw new Error(`${script} rot: ${tail}`);
+      const lines = out.split("\n").flatMap((l) => l.trim() || []);
+      // Vitest endet mit Hinweisen zur Laufzeit: Was scheiterte, steht weiter oben
+      const red = [...new Set(lines.filter((l) => /^(✗|FAIL )/.test(l)))];
+      throw new Error(`${script} rot: ${(red.length > 0 ? red.slice(0, 3) : lines.slice(-3)).join(" / ")}`);
     }
   }
 }
