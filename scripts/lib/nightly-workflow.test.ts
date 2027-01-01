@@ -301,7 +301,7 @@ describe("Nachtlauf je Netz (Plan 0078, E6)", () => {
 
   it("die Kette hat keine eigene Gruppe: Mit der des Aufrufers wartete sie auf sich selbst", () => {
     expect(netz).not.toHaveProperty("concurrency");
-    expect(workflow).toHaveProperty("concurrency.group", "daten-probe");
+    expect(workflow).toHaveProperty("concurrency.group", "daten");
   });
 });
 

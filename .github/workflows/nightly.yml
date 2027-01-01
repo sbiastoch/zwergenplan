@@ -63,7 +63,7 @@ concurrency:
   # gemeinsam mit discover.yml: Alle Daten-Läufe gehen nacheinander, denn jeder baut auf dem Push des vorigen auf.
   # `queue: max` lässt sie in der Reihenfolge ihrer Ankunft warten; ohne die Zeile verwürfe GitHub alle wartenden bis
   # auf den letzten (Plan 0104, E2)
-  group: daten-probe
+  group: daten
   queue: max
   cancel-in-progress: false
 

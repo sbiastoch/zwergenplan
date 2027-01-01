@@ -97,7 +97,7 @@ permissions:
 # Lauf beginnt auf ihrem Stand. `queue: max` lässt alle warten, verdrängt wird keiner (Plan 0104, E2). Ein Eval schreibt
 # nichts und hat eine eigene Gruppe.
 concurrency:
-  group: ${{ inputs.eval && 'entdecken-eval' || 'daten-probe' }}
+  group: ${{ inputs.eval && 'entdecken-eval' || 'daten' }}
   queue: max
   cancel-in-progress: false
 
