@@ -68,6 +68,8 @@ Es gilt `pnpm verify`. E2E entfällt (Workflow, Pipeline, Doku), ebenso `/browse
 |---|---|---|---|---|
 | 53000676573 (2026-12-31) | vgn | 14 von 74 Anbietern | 0 Seiten | 302 Min., Ende „zeit“ |
 | 53049278362 (2026-12-31) | vgn | 74 von 74 Anbietern | 11 Seiten | 258 Min., Ende „zeit“, 28 Websites noch nicht zu Ende erkundet |
+| 53072817318 (2027-01-01) | oldenburg, Etappe 1 | 13 von 13 Anbietern | 1 Seite | 83 Min., 10.047 Abrufe, 6 Websites offen |
+| 53072808683 (2027-01-01) | potsdam, Etappe 1 | 17 von 17 Anbietern | 2 Seiten | 83 Min., 7.749 Abrufe, 3 Websites offen |
 
 Der Lauf brachte nichts. Eine Gemeinde verlinkt einen Download ohne Dateiendung (`?sdm_process_download=1`), dahinter liegt ein PDF mit 3,7 MB. Der Seitenfinder zerlegte es als HTML, und das hielt den ganzen Prozess an, über drei Stunden ohne eine Zeile im Log. Seit `a66a9745` erkennt er Dateien am Inhalt: Ein PDF wird gelesen, alles andere übergangen. Zur Kontrolle liefen die 13 Websites, die damals offen waren, noch einmal: gut 1.200 Seiten in 400 Sekunden, kein Stillstand.
 
@@ -84,7 +86,21 @@ Der Lauf brachte nichts. Eine Gemeinde verlinkt einen Download ohne Dateiendung 
 | ev-langwasser-miniclubs | Krabbelgruppe im Eck-Café (Heft Aug.) | **falsch**: Ihre Leiterin wurde im Juli verabschiedet, die Hefte ab Oktober nennen die Gruppe nicht mehr |
 | ev-emmaus-gartenstadt | Maxi-Club (Heft Juli bis Sept.) | **falsch**: Das Heft Okt./Nov. nennt ihn nicht mehr |
 
+Nachtlauf danach (53080744276): 426 → 442 Angebote, keine ID verloren, der Kurs in Altdorf blieb von selbst draußen. Die zwei falschen Seiten sind am 1.1.2027 zurückgenommen und stehen unter `abgelehnt`.
+
 Beide falschen stammen aus einer älteren Ausgabe, obwohl es eine neuere gab. Die von Langwasser hatte eine frühere Pflege am selben Tag schon gelesen; die von Emmaus stand noch in der Warteschlange. Ursache und Vorschlag: `docs/ideas.md`, „Von einer Heftreihe zählt die neueste Ausgabe“.
+
+**Pflege `oldenburg` und `potsdam`, Etappe 1**, ebenso geprüft:
+
+| Anbieter | Neu | Urteil |
+|---|---|---|
+| btb-oldenburg | „Mama moves“, freitags ab 15.1. | richtig |
+| hebamme-potsdam | Rückbildung, donnerstags und freitags, Baby darf mit | richtig |
+| treffpunkt-freizeit | Winterspielplatz, sonntags | richtig |
+
+Bestand danach 155 → 156 und 118 → 121, keine ID verloren.
+
+**Dabei gefunden:** Eigene Seiten mit `use: info` galten als bekannt, obwohl der Nachtlauf sie nicht liest. Von 82 zeigten 20 Termine mit Kleinkindbezug, auf dreien fehlten Angebote in der App. Seit `903ba6c0` prüft die Pflege auch sie.
 
 ## Review (2026-12-31) – Verdict: Freigabe mit Änderungen
 

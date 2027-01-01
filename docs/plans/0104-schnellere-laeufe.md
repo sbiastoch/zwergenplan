@@ -308,6 +308,7 @@ Jede Stufe geht für sich live. Es gilt `pnpm verify` und `/arch-review`; E2E lo
    - *Ergebnis (1.1.2027, Gruppe `daten-probe`):* wie erwartet. Die Läufe 53060567277 (Nacht `oldenburg`), 53060580566 (Nacht `potsdam`), 53060593387 (Pflege `oldenburg`) und 53060606621 (Nacht `vgn`) starteten binnen 20 s. Drei warteten zugleich, keiner wurde verdrängt. Jeder begann wenige Sekunden nach dem Ende des vorigen, in der Reihenfolge des Auslösens.
 4. E2 und E4 zusammen: Gruppe am Workflow, `main` beim Start, `only` aus `discover-publish`, Job `nachtlauf`, Job `messung`.
 5. Live: Pflege für Potsdam. Der kurze Nachtlauf muss von selbst folgen, falls sie etwas anhängt; sonst mit dem nächsten Lauf eines anderen Netzes prüfen.
+   - *Ergebnis (1.1.2027):* Der kurze Nachtlauf folgte in beiden Netzen von selbst und las nur die Anbieter mit neuen Seiten. `potsdam` 53072808683: Pflege fertig 03:39:51, Nachtlauf 03:40:26 bis 03:47:45 UTC. `oldenburg` 53072817318: Pflege fertig 03:40:20, Nachtlauf 03:41:17 bis 03:44:37, auf `main` 03:45:21.
 
 **Stufe 2:** Matrix und Test ändern, drei Läufe auf `main` messen. Die Stufe kann auch vor oder neben Stufe 1 gehen.
 
@@ -327,6 +328,7 @@ Jede Stufe geht für sich live. Es gilt `pnpm verify` und `/arch-review`; E2E lo
 **Stufe 4**
 
 1. Budget und Zahl der Etappen an den Läufen prüfen, die bis dahin mit Plan 0102 gelaufen sind.
+   - *Ergebnis (1.1.2027):* Die letzte Pflege ohne Etappen (`vgn` 53049278362) brauchte 258 Min. für 74 Anbieter, und 28 Websites waren danach nicht fertig. Die ersten Etappen mit Budget 80 endeten nach je 83 Min. mit 6 (`oldenburg`, 53072817318) und 3 offenen Websites (`potsdam`, 53072808683). Die nächste Etappe startete beide Male von selbst nach dem kurzen Nachtlauf (53084099484, 53084414533). Das Budget bleibt bei 80.
 2. Eingaben `seit` und `beendet`, Ausgabe `weiter`, Job `naechste_etappe`, Budget 80, Zeitlimit des Jobs 170 Min. (Budget plus 90 wie bisher).
 3. Live: Pflege `vgn`, so viele Etappen, wie sie braucht, ohne Eingriff.
 
