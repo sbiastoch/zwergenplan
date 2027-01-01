@@ -6460,6 +6460,10 @@
     - url: https://www.treffpunktfreizeit.de/angebote/tanzparcours-fuer-kinder-iii/
       kind: html
       use: termine
+    - url: https://www.treffpunktfreizeit.de/kalender/30-tage-vorschau/
+      kind: html
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: unbekannt
   verified: 2026-12-30
