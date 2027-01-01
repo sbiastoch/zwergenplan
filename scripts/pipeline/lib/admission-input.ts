@@ -5,9 +5,12 @@ import type { Anbieter, Offer, Provider } from "../../../src/domain/schema.ts";
 import { berlinIsoDate } from "../../../src/domain/time.ts";
 import type { AdmissionInput, ShownOffer } from "./admission.ts";
 import { viewOf } from "./quality-stand.ts";
-import type { UnitState } from "./raw.ts";
+import type { RawEvent, UnitState } from "./raw.ts";
+import { sameCoreTitle } from "./similar.ts";
 import { sessionsOf, type VerdictWindow } from "./verdicts.ts";
 import { asRead } from "./wording.ts";
+
+type Venue = MergedAnbieter["venues"][number];
 
 /** Orte anderer Anbieter in diesem Umkreis zählen als Nachbarn (Plan 0049, E2) */
 const NEIGHBOR_RADIUS_M = 100;
@@ -21,6 +24,37 @@ export function neighborIds(provider: Anbieter, catalog: readonly Provider[]): S
       out.add(p.id);
   }
   return out;
+}
+
+/**
+ * Derselbe Kurs bei anderen Anbietern? Gleicher Kerntitel und ein gleicher Beginn, außer beide Orte haben eine Lage und
+ * liegen auseinander. Bieten zwei Häuser einen Kurs gemeinsam an, stünde er sonst doppelt in der App. Ob es derselbe
+ * ist, entscheidet der Richter (Plan 0101, Nachtrag 3)
+ */
+export function twinsOf(o: {
+  providerId: string;
+  events: readonly RawEvent[];
+  offers: readonly Offer[];
+  /** samt gefundener Orte */
+  venues: ReadonlyArray<Pick<Venue, "id" | "geo">>;
+  window: VerdictWindow;
+}): Offer[] {
+  const geoOf = new Map(o.venues.map((v) => [v.id, v.geo]));
+  const isElsewhere = (a: string, b: string) => {
+    const [from, to] = [geoOf.get(a), geoOf.get(b)];
+    return from !== undefined && to !== undefined && haversineMeters(from, to) > NEIGHBOR_RADIUS_M;
+  };
+  const read = o.events.map((e) => ({ ...e, starts: new Set(sessionsOf(e, o.window).map((s) => s.start)) }));
+  return o.offers.filter(
+    (x) =>
+      x.providerId !== o.providerId &&
+      read.some(
+        (e) =>
+          sameCoreTitle(e.title, x.title) &&
+          x.sessions.some((s) => e.starts.has(s.start)) &&
+          !isElsewhere(e.venueId, x.venueId),
+      ),
+  );
 }
 
 /** Hinweise an den Terminseiten: Sie sagen oft, was von diesem Anbieter nicht in die App gehört */
@@ -53,8 +87,12 @@ export function admissionInputOf(o: {
   offers: readonly Offer[];
   /** Angebote der Nachbarn (`neighborIds`) */
   neighbors: readonly Offer[];
-  /** Katalog samt gefundener Orte, für Namen und Anschriften */
-  venues: ReadonlyArray<{ id: string; name: string; address?: string | undefined }>;
+  /** was die App von den übrigen Anbietern des Netzes zeigt */
+  others?: readonly Offer[] | undefined;
+  /** Events, die schon in der App stehen: Wer zuerst da war, weicht keinem Zwilling */
+  shown?: readonly number[] | undefined;
+  /** Katalog samt gefundener Orte */
+  venues: ReadonlyArray<Pick<Venue, "id" | "name" | "address" | "geo">>;
   /** Text der Seite, wie der Leser ihn sah */
   text: string;
   /** Text ihrer Detailseiten */
@@ -75,6 +113,14 @@ export function admissionInputOf(o: {
         { title, summary, format, age, place: places.get(e.venueId) ?? e.venueId, sessions: sessionsOf(e, o.window) },
       ];
     });
+  const twins = twinsOf({
+    providerId: o.provider.id,
+    events: o.indexes.flatMap((i) => (o.shown?.includes(i) ? [] : (o.unit.events[i] ?? []))),
+    offers: o.others ?? [],
+    venues: o.venues,
+    window: o.window,
+  });
+  const ofOther = (x: Offer) => ({ ...shownOffer(x, today, places), provider: x.providerId });
   return {
     providerId: o.provider.id,
     unit: o.unitId,
@@ -84,7 +130,8 @@ export function admissionInputOf(o: {
     hints: termineHints(o.provider),
     candidates: o.indexes.flatMap((i) => eventsAt([i]).map((e) => ({ ...e, lines: view?.at[i] }))),
     known: o.offers.map(asRead).map((x) => shownOffer(x, today, places)),
-    neighbors: o.neighbors.map((x) => ({ ...shownOffer(x, today, places), provider: x.providerId })),
+    neighbors: o.neighbors.filter((x) => !twins.some((t) => t.id === x.id)).map(ofOther),
+    twins: twins.map(ofOther),
     own: eventsAt(o.own ?? []),
     text: [o.text, o.details].filter(Boolean).join("\n"),
   };

@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { afterAll, afterEach, describe, expect, it } from "vitest";
 import { parse, stringify } from "yaml";
 import { shortId } from "../../../src/domain/ids.ts";
-import type { Anbieter, Provider } from "../../../src/domain/schema.ts";
+import type { Anbieter, OffersFile, Provider } from "../../../src/domain/schema.ts";
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
 import { type TempRepo, tempRepo } from "../../lib/temp-repo.ts";
 import type { AdmissionKind } from "../lib/admission.ts";
@@ -208,7 +208,7 @@ function judges(answers: Record<string, Answer> = {}, second: Record<string, Rul
       const same = (x: { sessions: ReadonlyArray<{ start: string }> }) =>
         x.sessions.some((s) => s.start === c.sessions[0]?.start);
       const known = input.known.findIndex(same);
-      const auto = known >= 0 ? "vorhanden" : input.neighbors.some(same) ? "fremd" : "neu";
+      const auto = known >= 0 ? "vorhanden" : [...input.neighbors, ...(input.twins ?? [])].some(same) ? "fremd" : "neu";
       return { kind: (given[i] ?? auto) as AdmissionKind, reason: "Test", ...(known >= 0 ? { known } : {}) };
     });
     return { outcome: { kind: "ok", admissions }, calls };
@@ -239,6 +239,7 @@ let runs = 0;
 async function pflege(o: {
   pages: Record<string, string>;
   raws?: Record<string, ProviderRaw>;
+  previous?: OffersFile;
   state?: DiscoverState;
   catalog?: Provider[];
   today?: string;
@@ -266,7 +267,7 @@ async function pflege(o: {
     catalog: o.catalog ?? catalog,
     participants: o.participants ?? [P],
     raws: o.raws ?? { [P]: raw({ [A]: unit([event()]) }) },
-    previous: undefined,
+    previous: o.previous,
     states: { nuernberg: o.state ?? emptyState("nuernberg") },
     today: o.today ?? TODAY,
     now: () => NOW,
@@ -1674,6 +1675,27 @@ describe("Urteile im Pflegelauf (Plan 0098, P4)", () => {
         expect(JSON.parse(readFileSync(join(runDir, beweis), "utf8")).places).toEqual([
           expect.objectContaining({ id: a, reason: "kein-treffer" }),
         ]);
+    });
+
+    it("denselben Kurs eines anderen Anbieters sieht der Richter, solange der Ort offen ist (Nachtrag 3)", async () => {
+      const first = await pflege({ pages: TWO, extract: atHall });
+      const [offer] = first.run.append[0]?.neu ?? [];
+      const other = catalog.find((p): p is Anbieter => p.role === "anbieter" && p.id !== P);
+      const venueId = other?.venues[0]?.id;
+      if (!offer || !other || !venueId) throw new Error("Fixture fehlt");
+      const previous: OffersFile = {
+        generatedAt: NOW,
+        horizon: { from: TODAY, to: "2026-12-31" },
+        offers: [{ ...offer, id: "anderswo", title: "Babymassage (freitags)", providerId: other.id, venueId }],
+      };
+      const titles = async (geocoder: Parameters<typeof pflege>[0]["geocoder"]) => {
+        const { run } = await pflege({ pages: TWO, extract: atHall, previous, ...(geocoder ? { geocoder } : {}) });
+        return run.append.map((x) => x.neu[0]?.title);
+      };
+      expect(await titles(undefined)).toEqual(["Musikgarten"]);
+      const geo = { lat: 49.47, lon: 11.12, display: HALL.address, municipality: "Nürnberg" };
+      const hit = { kind: "treffer", stufe: 1, geo } as const;
+      expect(await titles({ geocodeExact: async () => hit })).toEqual(["Babymassage am Freitag", "Musikgarten"]);
     });
 
     it("eine einmal vergebene Nummer eines unklaren Orts kommt nicht wieder, auch ohne Ort im Zustand (ADR 0057)", async () => {

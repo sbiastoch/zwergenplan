@@ -51,6 +51,8 @@ export interface AdmissionInput {
   own?: readonly ShownOffer[] | undefined;
   /** Angebote anderer Anbieter in der Nähe */
   neighbors: ReadonlyArray<ShownOffer & { provider: string }>;
+  /** Angebote anderer Anbieter, die dasselbe sein können (`twinsOf`) */
+  twins?: ReadonlyArray<ShownOffer & { provider: string }> | undefined;
   text: string;
 }
 
@@ -166,6 +168,10 @@ function pageOf(input: AdmissionInput, maxChars: number): Page {
   return { lines, shown: kept };
 }
 
+/** Nur, wenn es solche gibt: Alle anderen Nachrichten bleiben so, wie sie gemessen sind */
+const TWINS = `## Gleicher Titel und gleicher Beginn bei anderen Anbietern
+Das zeigt die App schon. Ist eines davon dasselbe Angebot, ist das gelesene \`fremd\`, auch wenn die Seite keinen anderen Veranstalter nennt: Sonst stünde es doppelt in der App. Findet es an einem anderen Ort statt, ist es ein eigenes Angebot, denn viele Vereine bieten zur selben Zeit das Gleiche an.`;
+
 export function admissionMessage(input: AdmissionInput, maxChars = MAX_TEXT): string {
   const { lines, shown } = pageOf(input, maxChars);
   const page: string[] = [];
@@ -175,12 +181,14 @@ export function admissionMessage(input: AdmissionInput, maxChars = MAX_TEXT): st
   });
   const list = (items: string[]) => items.join("\n") || "(keine)";
   const neighbors = input.neighbors.filter((n) => input.candidates.some((c) => isParallel(c, n)));
+  const twins = (input.twins ?? []).map((o, i) => entryText(`Z${i + 1}`, o));
   return [
     `Heute ist ${WEEKDAYS[isoWeekday(input.today) - 1]}, der ${formatGermanDate(input.today)}.`,
     `## Anbieter\n${jsonLine({ name: input.provider, orte: input.places, hinweise: input.hints })}`,
     `## Angebote der neuen Seite\n${list(input.candidates.map((o, i) => entryText(`A${i + 1}`, o)))}`,
     `## Bestand des Anbieters\n${list(input.known.map((o, i) => entryText(`B${i + 1}`, o)))}`,
     `## Andere Anbieter in der Nähe, zur selben Zeit\n${list(neighbors.map((o, i) => entryText(`N${i + 1}`, o)))}`,
+    ...(twins.length > 0 ? [`${TWINS}\n${list(twins)}`] : []),
     `## Text der neuen Seite\n${page.join("\n")}`,
   ].join("\n\n");
 }

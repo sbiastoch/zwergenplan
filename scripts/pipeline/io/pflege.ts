@@ -255,6 +255,8 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
   // ihre Einheit steht im Vergleich (`fremder-anbieter`); so zeigt der Trockenlauf, was live entstünde
   let comparison: Readonly<Record<string, ProviderRaw>> = comparisonRaws(o.raws, o.catalog, o.today);
   let catalog: readonly Provider[] = o.catalog;
+  /** was dieser Lauf anhängte; der Vorstand kennt es noch nicht */
+  const attached: Offer[] = [];
   const added = new Set<string>();
   const rejected = rejectedUrls(Object.values(o.states).filter((s) => s !== undefined));
   const umbrellas = umbrellaHosts(o.catalog);
@@ -419,6 +421,7 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
       cand,
       crawl,
       comparison,
+      attached,
       beilagen: v.beilagen,
       n,
       mayAsk: () => !isPast(1),
@@ -469,6 +472,7 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
       v.mine.push({ proof, cand: reported });
       catalog = catalog.map((p) => (p.id === v.id ? withCandidate(provider, proof.page) : p));
       comparison = { ...comparison, [v.id]: proof.raw };
+      attached.push(...proof.neu);
       added.add(seiteKey(url));
     }
     o.log(`  ${v.id}: ${proof.ergebnis} ${url}${proof.grund ? ` (${proof.grund})` : ""}`);
@@ -927,6 +931,8 @@ async function prove(
     cand: Candidate;
     crawl: CrawlResult;
     comparison: Readonly<Record<string, ProviderRaw>>;
+    /** Angebote, die der Lauf schon anhängte */
+    attached: readonly Offer[];
     beilagen: () => Promise<Map<number, PageOutcome>>;
     n: number;
     /** Reicht die Zeit für einen Richter? */
@@ -1060,6 +1066,7 @@ async function prove(
       unit: state,
       offers: sim.own.filter(isFuture),
       neighbors: sim.neighbors.filter(isFuture),
+      others: [...(o.previous?.offers ?? []), ...c.attached].filter(isFuture),
       venues: merged.flatMap((p) => (p.role === "anbieter" ? p.venues : [])),
       text: unit?.text ?? text,
       details: unit?.detailText,

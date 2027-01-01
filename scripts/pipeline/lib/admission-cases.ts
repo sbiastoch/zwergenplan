@@ -40,6 +40,8 @@ export const AdmissionCase = z.strictObject({
   hinweise: z.array(z.string()).default([]),
   bestand: z.array(CaseOffer).default([]),
   nachbarn: z.array(CaseOffer.safeExtend({ anbieter: z.string() })).default([]),
+  /** gleicher Titel und Beginn bei anderen Anbietern (`twinsOf`) */
+  zwillinge: z.array(CaseOffer.safeExtend({ anbieter: z.string() })).default([]),
   /** was der Leser auf der Seite fand, samt seinen Fehlern */
   angebote: z
     .array(
@@ -88,6 +90,7 @@ export const caseInput = (name: string, c: AdmissionCase): AdmissionInput => ({
   candidates: c.angebote.map(shownOf),
   known: c.bestand.map(shownOf),
   neighbors: c.nachbarn.map((n) => ({ ...shownOf(n), provider: n.anbieter })),
+  twins: c.zwillinge.map((n) => ({ ...shownOf(n), provider: n.anbieter })),
   text: c.seite.trimEnd(),
 });
 
