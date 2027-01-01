@@ -5012,6 +5012,16 @@
       render: browser
       use: termine
       auto: 2027-01-01
+    - url: https://kikudoo.com/mama-macht-1/courses/EPG1Xe?ref=pblc
+      kind: html
+      render: browser
+      use: termine
+      auto: 2027-01-01
+    - url: https://kikudoo.com/mama-macht-1/courses/EB6VlE?ref=pblc
+      kind: html
+      render: browser
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: ja
     how: Kikudoo zeigt 'Place Left' bzw. 'Places Left' je Kurs; Kurse ohne Zusatz und 'Flex'-Einträge sind Interessentenlisten
