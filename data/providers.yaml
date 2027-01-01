@@ -3666,11 +3666,20 @@
       use: termine
       detail: https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/
       hint: "Liste nennt je Kurs nur den ersten Termin: nur diesen übernehmen, keine Reihe ableiten. Nur Kurse mit Kind bis 3 J.; Rückbildung ohne Baby, Beckenboden, Erste Hilfe, Babysitter weglassen"
+    - url: https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154
+      kind: html
+      use: termine
+      detail: https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kurs/Kleine-Klangentdecker
+      hint: "Nur Kurse mit Kindern unter 3 Jahren; Musikalische Früherziehung ab 4 Jahren weglassen"
+    - url: https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/mittendrin-in-kaiserswerth
+      kind: html
+      use: termine
+      hint: "Nur das Milchcafé: je Altersgruppe ein Angebot mit allen Terminen. Nähen, Stricken, Spieletreff, Denken und Bewegen, Sternenkinder weglassen"
   availability:
     shown: ja
     how: Ampel je Kurs in der Liste; "Anmeldung auf Warteliste" heißt ausgebucht, "fast ausgebucht" wenige Plätze
     system: Kufer (KuferWeb)
-  verified: 2026-10-24
+  verified: 2027-01-01
   notes:
     - Kategorie 10 "Das Baby ist da!" enthält die Teilkategorien Eltern-Kind-Angebote (130), Sport mit Baby (148), Elternstart NRW (149) und Junge Eltern (131) sowie Rückbildung (52). Kat. 10 gewählt, weil sie zusätzlich die Beratungen mit Baby (Baby satt und zufrieden, Trageberatung, Schlaf gut Baby) abdeckt, die in 130/148/149 fehlen; 4 Seiten, 24 640 Zeichen.
     - Die Liste nennt nur den Kursbeginn. Kurse haben laut Detailseite 1 bis 6 Termine, meist wöchentlich (PEKiP 6 Termine mit Lücke in den Herbstferien, Klangentdecker 5, Mama Yoga 6, Trageberatung 1).
@@ -3720,11 +3729,16 @@
       use: termine
       detail: https://www.drk-bildung-duesseldorf.de/kurse/familienbildung/kurs/
       hint: Nur Eltern-Kind-Schwimmen (EKiS); Interessentenlisten sind keine Termine
+    - url: https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/137
+      kind: html
+      use: termine
+      detail: https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/
+      hint: "Nur Angebote, deren Alter unter 3 Jahren beginnt (etwa 2–4 oder 2–5 Jahre); ab 3 Jahren und ohne Altersangabe weglassen"
   availability:
     shown: ja
     how: "Ampel je Kurs im Text der Liste: 'Dieser Kurs ist buchbar' = frei, 'schon voll, Warteliste ist aber möglich' = warteliste; Detailseite nennt freie Plätze"
     system: Kufer (KuferWeb)
-  verified: 2026-10-24
+  verified: 2027-01-01
   notes:
     - "Kufer-Kursliste: 25 Kurse je Seite, Folgeseiten per browse=forward (6 Kategorien, 8 Seiten, rund 31 000 Zeichen)."
     - "Die Liste nennt nur den Kursbeginn. Detailseiten (Stichprobe 2026-10-24): ElBa 26-1246 Beginn 04.08., Ende 22.12., 17 Termine; Turnlöwen Mini 26-1554 Beginn 01.09., Ende 29.12., 16 Termine; Elternstart NRW 26-1085 Beginn 30.10., Ende 27.11., 5 Termine. Kurse laufen wöchentlich bis Jahresende, auch wenn der Beginn vor heute liegt."
@@ -5407,6 +5421,127 @@
       address: Florastraße 55, 40217 Düsseldorf
       district: Unterbilk
       geo: { lat: 51.211803, lon: 6.77156 }
+- id: ev-familienzentren-diakonie-duesseldorf
+  publicId: 0c4elsp4
+  role: anbieter
+  region: duesseldorf
+  name: Evangelische Familienzentren der Diakonie Düsseldorf
+  url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren
+  age:
+    minMonths: 0
+    maxMonths: 36
+  programme:
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-holthausen/veranstaltungen-fz-holthausen
+      kind: html
+      use: termine
+      detail: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-holthausen/veranstaltungen-fz-holthausen/
+      hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-niederrheinstrasse/veranstaltungen-fz-niederrheinstrasse
+      kind: html
+      use: termine
+      detail: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-niederrheinstrasse/veranstaltungen-fz-niederrheinstrasse/
+      hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-hellerhof/veranstaltungen-fz-hellerhof
+      kind: html
+      use: termine
+      detail: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-hellerhof/veranstaltungen-fz-hellerhof/
+      hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-am-hackenbruch/veranstaltungen-fz-am-hackenbruch
+      kind: html
+      use: info
+      hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-am-schabernack/veranstaltungen-fz-am-schabernack
+      kind: html
+      use: info
+      hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-benrath/veranstaltungen-fz-benrath
+      kind: html
+      use: info
+      hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-daimlerstrasse/veranstaltungen-fz-daimlerstrasse
+      kind: html
+      use: info
+      hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-fluegelstrasse/veranstaltungen-fz-fluegelstrasse
+      kind: html
+      use: info
+      hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-fuerstenwall/veranstaltungen-fz-fuerstenwall
+      kind: html
+      use: info
+      hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-gelsenkirchener-strasse/veranstaltungen-fz-gelsenkirchener-strasse
+      kind: html
+      use: info
+      hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-gottfried-hoetzel-strasse/veranstaltungen-fz-gottfried-hoetzel-strasse
+      kind: html
+      use: info
+      hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-grafenberger-allee/veranstaltungen-fz-grafenberger-allee
+      kind: html
+      use: info
+      hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-hassels/veranstaltungen-fz-hassels
+      kind: html
+      use: info
+      hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-kopernikusstrasse/veranstaltungen-fz-kopernikusstrasse
+      kind: html
+      use: info
+      hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-kreuzkirche/veranstaltungen-fz-kreuzkirche
+      kind: html
+      use: info
+      hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-oberkassel/veranstaltungen-fz-oberkassel
+      kind: html
+      use: info
+      hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-oberrather-strasse/veranstaltungen-fz-oberrather-strasse
+      kind: html
+      use: info
+      hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-tersteegenstrasse/veranstaltungen-fz-tersteegenstrasse
+      kind: html
+      use: info
+      hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-urdenbach/veranstaltungen-fz-urdenbach
+      kind: html
+      use: info
+      hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-vereinsstrasse/veranstaltungen-fz-vereinsstrasse
+      kind: html
+      use: info
+      hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-wersten/veranstaltungen-fz-wersten
+      kind: html
+      use: info
+      hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
+  availability:
+    shown: nein
+    how: Anmeldung telefonisch oder per E-Mail beim Familienzentrum
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Die meisten Kurse der Familienzentren veranstaltet die efa (eigener Anbieter). Eigene Angebote für Kinder unter 3 haben derzeit Holthausen, Niederrheinstraße und Hellerhof; die übrigen Zentren stehen als info da, damit die Pflege neue eigene Angebote findet.
+    - Die Krabbelgruppen in Unterrath gehören zur Kirchengemeinde (ev-kg-unterrath-lichtenbroich-krabbelgruppen).
+  venues:
+    - id: ev-familienzentren-diakonie-duesseldorf
+      name: Familienzentrum Holthausen
+      address: Oberlinplatz 2, 40589 Düsseldorf
+      district: Holthausen
+      geo: { lat: 51.172435, lon: 6.826619 }
+    - id: ev-familienzentren-diakonie-duesseldorf-niederrheinstrasse
+      name: Familienzentrum Niederrheinstraße
+      address: Niederrheinstraße 128, 40474 Düsseldorf
+      district: Lohausen
+      geo: { lat: 51.277538, lon: 6.741564 }
+    - id: ev-familienzentren-diakonie-duesseldorf-dresdener-strasse
+      name: Familienzentrum Hellerhof, städtische Kita
+      address: Dresdener Straße 59, 40595 Düsseldorf
+      district: Hellerhof
+      geo: { lat: 51.134247, lon: 6.910065 }
 - id: ev-kg-unterrath-lichtenbroich-krabbelgruppen
   publicId: tcy0uzzf
   role: anbieter
@@ -5415,21 +5550,22 @@
   url: https://unterrath-lichtenbroich.ekir.de/inhalt/krabbelgruppe-unterrath/
   age:
     minMonths: 6
-    maxMonths: 18
+    maxMonths: 36
   programme:
     - url: https://unterrath-lichtenbroich.ekir.de/inhalt/krabbelgruppe-unterrath/
       kind: html
       use: info
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-unterrath-lichtenbroich/veranstaltungen-fz-unterrath-lichtenbroich/krabbelgruppe-fuer-eltern-und-kinder
+      kind: html
+      use: termine
+      hint: Je Wochentag eine eigene Gruppe mit eigenem Namen
   availability:
     shown: nein
     how: Anmeldung per E-Mail bei der Gruppenleitung; Beitrag 10 Euro pro Monat und Familie
     system: keins
-  verified: 2026-10-24
-  skipCrawl:
-    reason: keine Termine und kein Wochenplan online, nur Beschreibung und Kontakt
-    since: 2026-10-24
+  verified: 2027-01-01
   notes:
-    - "[unterrath-lichtenbroich.ekir.de/inhalt/krabbelgruppe-unterrath] Krabbelgruppen für 6–18 Monate, vormittags im Gemeindehaus. Plan 0042 nannte fünf Gruppen an allen Wochentagen; die Seite nennt weder Tage noch Zeiten."
+    - "Die Seite der Gemeinde nennt 6 bis 18 Monate, aber weder Tage noch Zeiten; die fünf Gruppen mit Wochentag und Uhrzeit (1 bis 3 Jahre) stehen beim Familienzentrum der Diakonie."
   venues:
     - id: ev-kg-unterrath-lichtenbroich-krabbelgruppen
       name: Gemeindehaus Am Röttchen
@@ -5496,11 +5632,35 @@
       use: termine
       detail: https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/japanische-spanische-italienische-spielgruppen/kurs/
       hint: Nur Kurse für Kinder bis 3 Jahre; Kurse ab 3 Jahren weglassen
+    - url: https://www.efa-duesseldorf.de/kurse/familie-werden/elternstart-nrw
+      kind: html
+      use: termine
+      detail: https://www.efa-duesseldorf.de/kurse/familie-werden/elternstart-nrw/kurs/
+    - url: https://www.efa-duesseldorf.de/kurse/familie-werden/schwangerschaft-geburtsvorbereitung-rueckbildung
+      kind: html
+      use: termine
+      detail: https://www.efa-duesseldorf.de/kurse/familie-werden/schwangerschaft-geburtsvorbereitung-rueckbildung/kurs/
+      hint: "Nur Kurse, zu denen das Baby mitkommt; Geburtsvorbereitung und Kurse ohne Kind weglassen"
+    - url: https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern
+      kind: html
+      use: termine
+      detail: https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/
+      hint: "Nur Kurse für Kinder bis 3 Jahre; Kurse ab 3 Jahren weglassen"
+    - url: https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/gemeinsam-unterwegs-mit-kindern-natur-und-stadt-erkunden
+      kind: html
+      use: termine
+      detail: https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/gemeinsam-unterwegs-mit-kindern-natur-und-stadt-erkunden/kurs/
+      hint: "Nur Kurse für Kinder bis 3 Jahre; Kurse ab 3 Jahren weglassen; Reisen und Ferienfreizeiten weglassen"
+    - url: https://www.efa-duesseldorf.de/kurse/alltag-gestalten/alleine-erziehen
+      kind: html
+      use: termine
+      detail: https://www.efa-duesseldorf.de/kurse/alltag-gestalten/alleine-erziehen/kurs/
+      hint: "Nur Treffs, zu denen Kinder unter 3 Jahren mitkommen; Ponyhof und Wochenendfahrten weglassen"
   availability:
     shown: ja
     how: "Ampel je Kurs in der Liste: grün = frei, gelb = wenige Plätze, rot = ausgebucht (Warteliste möglich); Anmeldung im Warenkorb auf der Website"
     system: Kufer
-  verified: 2026-10-24
+  verified: 2027-01-01
   notes:
     - Kufer-Kursliste (25 Kurse je Seite, Folgeseiten per browse=forward); die Liste nennt Beginn, Uhrzeit und Zahl der Termine ("15 Termine"). Jeden Termin samt Ausfällen und das Entgelt nennen nur die Kursseiten (detail, 2026-12-30).
     - Messung 2026-10-24, sieben Kategorien, 9 Seiten, 53 443 Zeichen; Kategorien 'Treffen für Mütter und Väter mit Babys' und 'Wasserspaß' haben je eine Seite.
@@ -5647,11 +5807,16 @@
       use: termine
       detail: https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=
       hint: Liste nennt Kursbeginn. Nur Kurse, die ab Kindern unter 3 Jahren offen sind; Kurse für Kinder ab 3 Jahren und Schulkinder weglassen
+    - url: https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=86&katname=Schwimmen&katvaterid=48&cHash=f211ca2aa68af321b84817258e759566
+      kind: html
+      use: termine
+      detail: https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=86&knr=
+      hint: "Liste nennt Kursbeginn. Nur Schwimmen für Kinder unter 3 Jahren (1–2 und 2–3 Jahre); ab 3 Jahren und Lehrschwimmen weglassen"
   availability:
     shown: ja
     how: Ampel je Kurs in der Liste (Anmeldung möglich, wenig Teilnehmer, fast ausgebucht, Warteliste); Anmeldung über Warenkorb oder Direktbuchung im Kursportal
     system: Kufer (KuferWeb)
-  verified: 2026-10-24
+  verified: 2027-01-01
   notes:
     - Kursportal Kufer; Kat. 25 (Eltern mit Babys, 23 Kurse) und Kat. 27 (Eltern mit Kleinkindern bis Grundschule, ≈ 62 Kurse) liegen je auf einer Seite, keine Blätterung.
     - Die Liste nennt nur Kursbeginn und Stadtteil. Die Detailseite zeigt Zeitraum, Wochentag, Uhrzeit, Zahl der Termine und die Adresse.
@@ -5746,12 +5911,32 @@
       use: termine
       detail: https://www.asg-bildungsforum.de/kurse/familie/elterncafes-offene-treffs/kurs/
       hint: Nur Treffs für Eltern mit Kindern bis 3 Jahre; Treffs für Tagespflegepersonen, Sprachcafés und Gärtnern weglassen
+    - url: https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-kreativangebote
+      kind: html
+      use: termine
+      detail: https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-kreativangebote/kurs/
+      hint: "Nur Kurse, deren Alter unter 3 Jahren beginnt (etwa 2 bis 4 Jahre); Kurse ab 3 Jahren weglassen"
+    - url: https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-natur-erleben
+      kind: html
+      use: termine
+      detail: https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-natur-erleben/kurs/
+      hint: "Nur Kurse, deren Alter unter 3 Jahren beginnt (etwa 2 bis 4 Jahre); Kurse ab 3 Jahren weglassen"
+    - url: https://www.asg-bildungsforum.de/kurse/familie/schwangerschaft-baby
+      kind: html
+      use: termine
+      detail: https://www.asg-bildungsforum.de/kurse/familie/schwangerschaft-baby/kurs/
+      hint: "Nur Kurse, zu denen das Baby mitkommt; Geburtsvorbereitung, Stillvorbereitung und MamaZeit ohne Baby weglassen"
+    - url: https://www.asg-bildungsforum.de/kurse/familie/angebote-im-familientreff/familientreff-flingern
+      kind: html
+      use: termine
+      detail: https://www.asg-bildungsforum.de/kurse/familie/angebote-im-familientreff/familientreff-flingern/kurs/
+      hint: "Nur Kurse für Kinder bis 3 Jahre; Treffs für Tagespflegepersonen und Kurse ab 3 Jahren weglassen"
   availability:
     shown: ja
     how: Ampel je Kurs in der Liste (grün frei, gelb wenige, rot Warteliste); die Liste nennt nur Kursbeginn, Uhrzeit und Zahl der Termine, jeden Termin nennt die Kursseite
     system: Kufer (KuferWeb)
   # kleiner als bei den anderen Kufer-Trägern: 4 400 Zeichen brachen ab (Plan 0042, S2)
-  verified: 2026-10-24
+  verified: 2027-01-01
   notes:
     - Kursliste je Kategorie 7 Kurse pro Seite, Folgeseiten per browse=forward (Plan 0042, E2). Jeden Termin, Entgelt und Alter nennen nur die Kursseiten (`detail`, 2026-12-30).
     - Familientreff Flingern liegt im Bildungsforum (Gerresheimer Straße 90). Online-Termine (Kursort 'Online / Digital') und Rheinufer Oberkassel (Wodanstraße, Freifläche ohne Hausnummer) nicht als Ort aufgenommen.
