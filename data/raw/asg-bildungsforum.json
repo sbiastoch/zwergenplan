@@ -3367,7 +3367,7 @@
    "inputHash": "aa0f2ff31116a1d97041ba8a5107ca8eeb04f044989efda13892f2113d04078c",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T09:31:03+01:00",
+   "checkedAt": "2027-01-01T11:22:44+01:00",
    "changedAt": "2027-01-01T09:31:03+01:00",
    "read": {
     "whole": "2027-01-01T09:31:03+01:00",
@@ -4621,7 +4621,7 @@
    "inputHash": "ca134d53411b7eb991f03ebe29013ee655aa87e2e16af92f2d6ddbfcc1d82a9c",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T09:31:03+01:00",
+   "checkedAt": "2027-01-01T11:22:44+01:00",
    "changedAt": "2027-01-01T09:31:03+01:00",
    "read": {
     "whole": "2027-01-01T09:31:03+01:00",
@@ -5155,6 +5155,10 @@
      "price": "72,00 € (Geschwisterkind 36,00 €)",
      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Turnwichtel-von-1-bis-3-Jahren/2702621019",
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
      "availability": {
       "status": "wenige",
       "note": "Nur noch wenige freie Plätze"
@@ -5213,6 +5217,7 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
+     "price": "90,00 € (Geschwistergebühr 45,00 €)",
      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Spiel-und-Bewegung-von-1-bis-2-Jahren/2702621022",
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
      "age": {
@@ -5246,6 +5251,7 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
+     "price": "80,00 €",
      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Bewegung-und-Spiel-Fuer-Eltern-und-Kinder-von-1-bis-25-Jahren/2702621031",
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
      "age": {
@@ -5279,6 +5285,7 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
+     "price": "200,00 €",
      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Bewegung-und-Spiel-Fuer-Eltern-und-Kinder-von-2-bis-4-Jahren/2702621003",
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
      "age": {
@@ -5408,6 +5415,7 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
+     "price": "80,00 €",
      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Bewegung-und-Spiel-Fuer-Eltern-und-Kinder-von-1-bis-25-Jahren/2702621032",
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
      "age": {
@@ -5441,6 +5449,7 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
+     "price": "200,00 €",
      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Bewegung-und-Spiel-Fuer-Eltern-und-Kinder-von-2-bis-4-Jahren/2702621005",
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
      "age": {
@@ -5570,6 +5579,7 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
+     "price": "80,00 €",
      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Bewegung-und-Spiel-Fuer-Eltern-und-Kinder-von-1-bis-25-Jahren/2702621026",
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
      "age": {
@@ -5603,6 +5613,7 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
+     "price": "100,00 € (Geschwisterkind 50,00 €)",
      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-fuer-Eltern-und-Kinder-von-15-bis-25-Jahren/2702621020",
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
      "age": {
@@ -5636,6 +5647,7 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
+     "price": "80,00 €",
      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Bewegung-und-Spiel-Fuer-Eltern-und-Kinder-von-1-bis-25-Jahren/2702621027",
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
      "age": {
@@ -5669,6 +5681,7 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
+     "price": "100,00 € (Geschwisterkind 50,00 €)",
      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-fuer-Eltern-und-Kinder-von-15-bis-25-Jahren/2702621021",
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
      "age": {
@@ -5702,6 +5715,7 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
+     "price": "80,00 € (Geschwisterkind 40,00 €)",
      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-von-15-bis-25-Jahren/2702621016",
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
      "age": {
@@ -5735,6 +5749,7 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
+     "price": "80,00 € (Geschwisterkind 40,00 €)",
      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-von-15-bis-25-Jahren/2702621017",
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
      "age": {
@@ -5768,6 +5783,7 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
+     "price": "77,00 € (Geschwistergebühr 42,50 €)",
      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Turnwichtel-fuer-Eltern-und-Kinder-von-2-bis-6-Jahren/2702621033",
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
      "age": {
@@ -5801,6 +5817,7 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
+     "price": "77,00 € (Geschwistergebühr 42,50 €)",
      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Turnwichtel-fuer-Eltern-und-Kinder-von-2-bis-6-Jahren/2702621034",
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
      "age": {
@@ -5833,6 +5850,7 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
+     "price": "96,00 € (Geschwistergebühr 48,00 €)",
      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Spiel-und-Bewegung-in-Orientierung-an-Emmi-Pikler/2702621211",
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
      "age": {
@@ -5865,6 +5883,7 @@
      "format": "einmalig",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
+     "price": "15,00 €",
      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
      "age": {
@@ -5888,7 +5907,8 @@
         "start": "2027-03-24T15:00"
        },
        {
-        "start": "2027-03-25T15:00"
+        "start": "2027-03-25T15:00",
+        "end": "2027-03-25T17:00"
        }
       ]
      }
@@ -5906,8 +5926,13 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
+     "price": "112,00 € (Geschwisterkind 56,00 €)",
      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Turnwichtel-von-1-bis-3-Jahren/2702622018",
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
      "availability": {
       "status": "frei",
       "note": "Anmeldung möglich"
@@ -5918,8 +5943,14 @@
        "MO"
       ],
       "start": "16:00",
+      "end": "17:00",
       "from": "2027-04-05",
-      "count": 14
+      "until": "2027-07-12",
+      "count": 14,
+      "skipHolidays": false,
+      "except": [
+       "2027-05-17"
+      ]
      }
     },
     {
@@ -5935,20 +5966,61 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
+     "price": "100,00 € (Geschwisterkind 50,00 €)",
      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-von-15-bis-25-Jahren/2702622016",
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 30
+     },
      "availability": {
       "status": "frei",
       "note": "Anmeldung möglich"
      },
      "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "TU"
-      ],
-      "start": "15:30",
-      "from": "2027-04-06",
-      "count": 10
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-06T15:30",
+        "end": "2027-04-06T16:30"
+       },
+       {
+        "start": "2027-04-13T15:30",
+        "end": "2027-04-13T16:30"
+       },
+       {
+        "start": "2027-04-20T15:30",
+        "end": "2027-04-20T16:30"
+       },
+       {
+        "start": "2027-04-27T15:30",
+        "end": "2027-04-27T16:30"
+       },
+       {
+        "start": "2027-05-04T15:30",
+        "end": "2027-05-04T16:30"
+       },
+       {
+        "start": "2027-05-11T15:30",
+        "end": "2027-05-11T16:30"
+       },
+       {
+        "start": "2027-05-25T15:30",
+        "end": "2027-05-25T16:30"
+       },
+       {
+        "start": "2027-06-01T15:30",
+        "end": "2027-06-01T16:30"
+       },
+       {
+        "start": "2027-06-08T15:30",
+        "end": "2027-06-08T16:30"
+       },
+       {
+        "start": "2027-06-15T15:30",
+        "end": "2027-06-15T16:30"
+       }
+      ]
      }
     },
     {
@@ -5964,20 +6036,61 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
+     "price": "100,00 € (Geschwisterkind 50,00 €)",
      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-von-15-bis-25-Jahren/2702622017",
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 30
+     },
      "availability": {
       "status": "frei",
       "note": "Anmeldung möglich"
      },
      "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "TU"
-      ],
-      "start": "16:30",
-      "from": "2027-04-06",
-      "count": 10
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-06T16:30",
+        "end": "2027-04-06T17:30"
+       },
+       {
+        "start": "2027-04-13T16:30",
+        "end": "2027-04-13T17:30"
+       },
+       {
+        "start": "2027-04-20T16:30",
+        "end": "2027-04-20T17:30"
+       },
+       {
+        "start": "2027-04-27T16:30",
+        "end": "2027-04-27T17:30"
+       },
+       {
+        "start": "2027-05-04T16:30",
+        "end": "2027-05-04T17:30"
+       },
+       {
+        "start": "2027-05-11T16:30",
+        "end": "2027-05-11T17:30"
+       },
+       {
+        "start": "2027-05-25T16:30",
+        "end": "2027-05-25T17:30"
+       },
+       {
+        "start": "2027-06-01T16:30",
+        "end": "2027-06-01T17:30"
+       },
+       {
+        "start": "2027-06-08T16:30",
+        "end": "2027-06-08T17:30"
+       },
+       {
+        "start": "2027-06-15T16:30",
+        "end": "2027-06-15T17:30"
+       }
+      ]
      }
     },
     {
@@ -5993,8 +6106,13 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
+     "price": "120,00 € (Geschwistergebühr 60,00 €)",
      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-fuer-Eltern-und-Kinder-von-15-bis-25-Jahren/2702622020",
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 30
+     },
      "availability": {
       "status": "frei",
       "note": "Anmeldung möglich"
@@ -6021,6 +6139,7 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
+     "price": "120,00 € (Geschwistergebühr 60,00 €)",
      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-fuer-Eltern-und-Kinder-von-15-bis-25-Jahren/2702622021",
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
      "age": {
@@ -6054,6 +6173,7 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
+     "price": "102,00 € (Geschwistergebühr 51,00 €)",
      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Turnwichtel-fuer-Eltern-und-Kinder-von-2-bis-6-Jahren/2702622033",
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
      "age": {
@@ -6131,6 +6251,7 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
+     "price": "102,00 € (Geschwistergebühr 51,00 €)",
      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Turnwichtel-fuer-Eltern-und-Kinder-von-2-bis-6-Jahren/2702622034",
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
      "age": {
@@ -6208,6 +6329,7 @@
      "format": "einmalig",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
+     "price": "15,00 € (ab dem 2. Kind 7,50 €)",
      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
      "availability": {
@@ -6218,7 +6340,8 @@
       "kind": "dates",
       "dates": [
        {
-        "start": "2027-07-21T15:30"
+        "start": "2027-07-21T15:30",
+        "end": "2027-07-21T17:30"
        },
        {
         "start": "2027-07-23T15:30"
@@ -6275,8 +6398,13 @@
      "format": "einmalig",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
+     "price": "5,00 €",
      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
      "availability": {
       "status": "frei",
       "note": "Anmeldung möglich"
@@ -6302,8 +6430,13 @@
      "format": "einmalig",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
+     "price": "5,00 €",
      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
      "availability": {
       "status": "frei",
       "note": "Anmeldung möglich"
@@ -6362,6 +6495,7 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
+     "price": "112,00 € (Geschwisterkind 56,00 €)",
      "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Turnwichtel-von-1-bis-3-Jahren/2702622019",
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
      "age": {
@@ -6401,7 +6535,8 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
+     "price": "208,00 €",
+     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Bewegung-und-Spiel-Fuer-Eltern-und-Kinder-von-3-bis-4-Jahren/2702621009",
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
      "availability": {
       "status": "frei",
@@ -6413,613 +6548,144 @@
        "FR"
       ],
       "start": "15:30",
+      "end": "16:30",
       "from": "2027-01-08",
-      "count": 26
-     }
-    },
-    {
-     "providerId": "asg-bildungsforum",
-     "venueId": "asg-bildungsforum-zum-heiligen-kreuz",
-     "title": "Mutig und sicher bewegen und spielen (Mo 17:15, ab 11.01.)",
-     "summary": "Eltern-Kind-Bewegungskurs, in dem Kinder klettern, springen und spielen und Eltern dabei sind.",
-     "category": "bewegung",
-     "topics": [
-      "bewegung",
-      "eltern-kind-turnen"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
-     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
-     "availability": {
-      "status": "frei",
-      "note": "Anmeldung möglich"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "MO"
-      ],
-      "start": "17:15",
-      "from": "2027-01-11",
-      "count": 23
-     }
-    },
-    {
-     "providerId": "asg-bildungsforum",
-     "venueId": "asg-bildungsforum-katharinenstrasse",
-     "title": "Kinderturnen mit Elternimpulsen (Di 9:00, ab 12.01.)",
-     "summary": "Turnen für Kleinkinder; Eltern erhalten Anregungen, wie sie Bewegung im Alltag mit ihrem Kind umsetzen.",
-     "category": "bewegung",
-     "topics": [
-      "bewegung",
-      "eltern-kind-turnen"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
-     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
-     "availability": {
-      "status": "frei",
-      "note": "Anmeldung möglich"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "TU"
-      ],
-      "start": "09:00",
-      "from": "2027-01-12",
-      "count": 10
-     }
-    },
-    {
-     "providerId": "asg-bildungsforum",
-     "venueId": "asg-bildungsforum-sporthalle",
-     "title": "Konzentrationstraining mit Bewegung und Spiel (Di 16:30, ab 12.01.)",
-     "summary": "Eltern-Kind-Kurs, der Bewegung, Spiel und Konzentrationsübungen verbindet.",
-     "category": "bewegung",
-     "topics": [
-      "bewegung",
-      "eltern-kind-turnen"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
-     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
-     "availability": {
-      "status": "wenige",
-      "note": "Nur noch wenige freie Plätze"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "TU"
-      ],
-      "start": "16:30",
-      "from": "2027-01-12",
-      "count": 25
-     }
-    },
-    {
-     "providerId": "asg-bildungsforum",
-     "venueId": "asg-bildungsforum-sporthalle",
-     "title": "Konzentrationstraining mit Bewegung und Spiel (Mi 16:30, ab 13.01.)",
-     "summary": "Eltern-Kind-Kurs, der Bewegung, Spiel und Konzentrationsübungen verbindet.",
-     "category": "bewegung",
-     "topics": [
-      "bewegung",
-      "eltern-kind-turnen"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
-     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
-     "availability": {
-      "status": "warteliste",
-      "note": "Alle freien Plätze belegt, Warteliste"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "WE"
-      ],
-      "start": "16:30",
-      "from": "2027-01-13",
-      "count": 25
-     }
-    },
-    {
-     "providerId": "asg-bildungsforum",
-     "venueId": "asg-bildungsforum-katharinenstrasse",
-     "title": "Kinderturnen mit Elternimpulsen (Di 9:00, ab 06.04.)",
-     "summary": "Turnen für Kleinkinder; Eltern erhalten Anregungen, wie sie Bewegung im Alltag mit ihrem Kind umsetzen.",
-     "category": "bewegung",
-     "topics": [
-      "bewegung",
-      "eltern-kind-turnen"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
-     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
-     "availability": {
-      "status": "frei",
-      "note": "Anmeldung möglich"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "TU"
-      ],
-      "start": "09:00",
-      "from": "2027-04-06",
-      "count": 10
-     }
-    },
-    {
-     "providerId": "asg-bildungsforum",
-     "venueId": "asg-bildungsforum-oberkassel",
-     "title": "Kreativer Tanz (Fr 15:45, ab 22.01.)",
-     "summary": "Tanzen und kreatives Bewegen von Eltern und Kind in einer festen Kursreihe.",
-     "category": "bewegung",
-     "topics": [
-      "tanz",
-      "bewegung"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
-     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
-     "availability": {
-      "status": "wenige",
-      "note": "Nur noch wenige freie Plätze"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "FR"
-      ],
-      "start": "15:45",
-      "from": "2027-01-22",
-      "count": 9
-     }
-    },
-    {
-     "providerId": "asg-bildungsforum",
-     "venueId": "asg-bildungsforum-oberkassel",
-     "title": "Kreativer Tanz (Fr 15:45, ab 16.04.)",
-     "summary": "Tanzen und kreatives Bewegen von Eltern und Kind in einer festen Kursreihe.",
-     "category": "bewegung",
-     "topics": [
-      "tanz",
-      "bewegung"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
-     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
-     "availability": {
-      "status": "frei",
-      "note": "Anmeldung möglich"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "FR"
-      ],
-      "start": "15:45",
-      "from": "2027-04-16",
-      "count": 11
-     }
-    },
-    {
-     "providerId": "asg-bildungsforum",
-     "venueId": "asg-bildungsforum",
-     "title": "Brasilianisches Jiu-Jitsu für Mütter und Kinder (So 11:15, ab 07.02.)",
-     "summary": "Selbstverteidigungskurs für Mütter gemeinsam mit ihren Kindern.",
-     "category": "bewegung",
-     "topics": [
-      "bewegung"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
-     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
-     "availability": {
-      "status": "warteliste",
-      "note": "Alle freien Plätze belegt, Warteliste"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "SU"
-      ],
-      "start": "11:15",
-      "from": "2027-02-07",
-      "count": 5
-     }
-    },
-    {
-     "providerId": "asg-bildungsforum",
-     "venueId": "asg-bildungsforum",
-     "title": "Brasilianisches Jiu-Jitsu für Mütter und Kinder (So 11:15, ab 18.04.)",
-     "summary": "Selbstverteidigungskurs für Mütter gemeinsam mit ihren Kindern.",
-     "category": "bewegung",
-     "topics": [
-      "bewegung"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
-     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
-     "availability": {
-      "status": "wenige",
-      "note": "Nur noch wenige freie Plätze"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "SU"
-      ],
-      "start": "11:15",
-      "from": "2027-04-18",
-      "count": 7
-     }
-    },
-    {
-     "providerId": "asg-bildungsforum",
-     "venueId": "asg-bildungsforum-skfm-metzer-strasse",
-     "title": "Eltern-Kind-Bewegungsworkshop: Bewegung, Spiel und Entspannung",
-     "summary": "Einmaliger Bewegungs- und Entspannungsworkshop für Eltern mit Kind.",
-     "category": "bewegung",
-     "topics": [
-      "bewegung"
-     ],
-     "format": "einmalig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
-     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
-     "availability": {
-      "status": "frei",
-      "note": "Anmeldung möglich"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-03-06T11:00"
-       }
+      "until": "2027-07-16",
+      "count": 26,
+      "skipHolidays": false,
+      "except": [
+       "2027-03-26",
+       "2027-04-02"
       ]
-     }
-    },
-    {
-     "providerId": "asg-bildungsforum",
-     "venueId": "asg-bildungsforum-st-margareta",
-     "title": "Selbstbehauptungs- und Resilienzkurs (Mi 9:15, ab 14.04.)",
-     "summary": "Kurs für Eltern mit Kind zur Selbstbehauptung und Stärkung, sechs Termine.",
-     "category": "krabbel-spielgruppen",
-     "topics": [
-      "eltern-kind-gruppe"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
-     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
-     "availability": {
-      "status": "frei",
-      "note": "Anmeldung möglich"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "WE"
-      ],
-      "start": "09:15",
-      "from": "2027-04-14",
-      "count": 6
-     }
-    },
-    {
-     "providerId": "asg-bildungsforum",
-     "venueId": "asg-bildungsforum-st-margareta",
-     "title": "Selbstbehauptungs- und Resilienzkurs (Mi 10:15, ab 14.04.)",
-     "summary": "Kurs für Eltern mit Kind zur Selbstbehauptung und Stärkung, sechs Termine.",
-     "category": "krabbel-spielgruppen",
-     "topics": [
-      "eltern-kind-gruppe"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
-     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
-     "availability": {
-      "status": "frei",
-      "note": "Anmeldung möglich"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "WE"
-      ],
-      "start": "10:15",
-      "from": "2027-04-14",
-      "count": 6
-     }
-    },
-    {
-     "providerId": "asg-bildungsforum",
-     "venueId": "asg-bildungsforum-florensstrasse-28",
-     "title": "Eltern-Kind-Bewegungsworkshop: Kunterbunte Blumenwiese",
-     "summary": "Einmaliger Mitmach-Workshop mit Bewegung für Eltern und Kinder.",
-     "category": "bewegung",
-     "topics": [
-      "bewegung"
-     ],
-     "format": "einmalig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
-     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
-     "availability": {
-      "status": "frei",
-      "note": "Anmeldung möglich"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-04-09T14:30"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "asg-bildungsforum",
-     "venueId": "asg-bildungsforum-corneliusplatz-wiese-am-brunnen",
-     "title": "Kleine Stadterkundungstour",
-     "summary": "Erkundungsgang draußen in der Stadt für Eltern mit Kindern, zwei Termine.",
-     "category": "bewegung",
-     "topics": [
-      "bewegung"
-     ],
-     "format": "einmalig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
-     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
-     "availability": {
-      "status": "frei",
-      "note": "Anmeldung möglich"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-04-24T10:00"
-       },
-       {
-        "start": "2027-05-08T10:00"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "asg-bildungsforum",
-     "venueId": "asg-bildungsforum-huelsmeyerstrasse-28",
-     "title": "Familienaktion: Ballkönig und Ballkönigin",
-     "summary": "Einmalige Familienaktion mit Ball- und Bewegungsspielen für Eltern mit Kindern.",
-     "category": "bewegung",
-     "topics": [
-      "bewegung"
-     ],
-     "format": "einmalig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
-     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
-     "availability": {
-      "status": "frei",
-      "note": "Anmeldung möglich"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-05-22T10:00"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "asg-bildungsforum",
-     "venueId": "asg-bildungsforum-katharinenstrasse",
-     "title": "Kinderturnen mit Elternimpulsen (Di 9:00, ab 14.09.)",
-     "summary": "Turnangebot für Kinder mit Elternimpulsen zur Bewegungsentwicklung; die Eltern sind an jedem Termin dabei.",
-     "category": "bewegung",
-     "topics": [
-      "bewegung",
-      "eltern-kind-turnen"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
-     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
-     "availability": {
-      "status": "unbekannt",
-      "note": "Keine Platzangabe in der Liste; Anmeldung über die Kursseite bzw. beim Anbieter"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "TU"
-      ],
-      "start": "09:00",
-      "from": "2027-09-14",
-      "count": 10
      }
     }
    ],
-   "inputHash": "38bc1a54f746d1819c3e90739a2b948a2b7567b2f4116f8042a8add06afc118b",
+   "inputHash": "2ab9f6a148bfcac44345a0bd8addf1e4ba8cc7acb5cfc4271f9a65240d4a1c7e",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T09:31:03+01:00",
-   "changedAt": "2027-01-01T09:31:03+01:00",
+   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "changedAt": "2027-01-01T11:22:44+01:00",
    "read": {
-    "whole": "2027-01-01T09:31:03+01:00",
+    "whole": "2027-01-01T11:22:44+01:00",
     "until": "2028-01-01",
     "excerpt": "207b258ef6e270ed",
     "lines": "7fUVfDwB7KFTd78SWMdM3b7v4E0kxSnKknuyRzJP4Sgb50RRe2Jn5tRzJP4Sgb50RRe2Jn5te2Jn5tRzJP4Sgb50RRe2Jn5tyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnOKqdIWQ6edm03rzIDQWZQzAiVZLRQHWXeR8G7K8G-6Oy_ZaR3jaGt4cfZF1HOKqdIWQ6edm0zwvoCGWZQzAiVZLRQHbTDqEq7K8G-6Oy_ZaRrL7qOIcfZF1HYmOCrvt2oGthFeN-IvWpRMjBJLc_Tbou5qjzKYtt7FRCka7BfgscROYmOCrvt2oGth3rzIDQWpRMjBJLc_TbWXeR8GGA3HoFOy_ZaRH2-J_HcfZF1HOKqdIWQ6edm0zwvoCGWpRMjBJLc_TbbTDqEqGA3HoFOy_ZaRbQqB_1cfZF1HOKqdIWQ6edm0qZk3RzaJkhc7FLJMdbb95VUpO-CXHFOy_ZaRvAdYflcfZF1HdJ8DN6wJkfblPnFmLAaJkhc7FLJMdbo5UNjxO-CXHFOy_ZaRV-L-fDcfZF1H23VoWnexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnJHoWFpwB7KFTd78SWMdM3b7v4E0kxSnKknuyRzJP4Sgb50RRe2Jn5tRzJP4Sgb50RRe2Jn5te2Jn5tRzJP4Sgb50RRe2Jn5tyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGthPGL4AqaJkhc7FLJMdbVBE0P6aXIxUcwerXmx5N5QeYcfZF1HYmOCrvt2oGthK2KBRBaJkhc7FLJMdbC5W8sOaXIxUcwerXmxkL3e-UcfZF1HdJ8DN6wJkfblEQ8AKnaJkhc7FLJMdbBaa_eUaXIxUcwerXmx61cOBfcfZF1HOKqdIWQ6edm03rzIDQ55JwR9etdE2cWXeR8Grd4SUSOy_ZaRXXQGkkcfZF1HdJ8DN6wJkfbly3nbAb55JwR9etdE2cD49jeaVuCj0Jn4pmNYckrpd6cfZF1HdJ8DN6wJkfblzwvoCG55JwR9etdE2cbTDqEqrd4SUSOy_ZaRHOrLpPcfZF1HOKqdIWQ6edm0y3nbAb55JwR9etdE2cJDTl8fVuCj0Jn4pmNYIpCqZecfZF1HxUor0GexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnhPzELTwB7KFTd78SWMdM3b7v4E0kxSnKknuyRzJP4Sgb50RRe2Jn5tRzJP4Sgb50RRe2Jn5te2Jn5tRzJP4Sgb50RRe2Jn5tyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGtho-bS6d55JwR9etdE2ciQCBxvrd4SUSqk3Asnv5VQoDYmOCrvt2oGthFeN-IvPSqbxptGKjskb95VUpKYtt7F368T733rI1L5YmOCrvt2oGth6mO-xtPSqbxptGKjskou5qjzKYtt7FNkH7WWL4AU8scfZF1HdJ8DN6wJkfbl3rzIDQPSqbxptGKjskHnnLsUKYtt7F9dmX1vWa5Ba8cfZF1HdJ8DN6wJkfbl3rzIDQPSqbxptGKjskWXeR8Gk2WZEqOy_ZaRG2vmH_cfZF1HdJ8DN6wJkfbl3rzIDQPSqbxptGKjskD49jeaKYtt7F9dmX1voH0RGdcfZF1HOKqdIWQ6edm0zwvoCGPSqbxptGKjskbTDqEqk2WZEqOy_ZaRmLn36RcfZF1HX3s7BsexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnGj2SvTwB7KFTd78SWMdM3b7v4E0kxSnKknuyRzJP4Sgb50RRe2Jn5tRzJP4Sgb50RRe2Jn5te2Jn5tRzJP4Sgb50RRe2Jn5tyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNndJ8DN6wJkfbl3rzIDQ9tMBMpAjHyEoWXeR8Gk2WZEqOy_ZaRUUBglmcfZF1HOKqdIWQ6edm03rzIDQ9tMBMpAjHyEoWXeR8GKYtt7F9dmX1v3kIMZLcfZF1HdJ8DN6wJkfblzwvoCG9tMBMpAjHyEobTDqEqk2WZEqOy_ZaRnAYAyycfZF1HdJ8DN6wJkfblavFBH49tMBMpAjHyEobTDqEqKYtt7FNkH7WWRHoGZXcfZF1HdJ8DN6wJkfbl3rzIDQ9tMBMpAjHyEobTDqEqKYtt7F9dmX1vZNF24ScfZF1HYmOCrvt2oGthavFBH49tMBMpAjHyEouw-vYGKYtt7FNkH7WWJe6pfdcfZF1HdJ8DN6wJkfblj3LAJ1PSqbxpIl6V2jWXeR8Gbf_tATn4pmNY7ow6gwcfZF1HWruQT2exGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn2EN0iVwB7KFTd78SWMdM3b7v4E0kxSnKknuyRzJP4Sgb50RRe2Jn5tRzJP4Sgb50RRe2Jn5te2Jn5tRzJP4Sgb50RRe2Jn5tyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNndJ8DN6wJkfblj3LAJ1PSqbxpIl6V2jbTDqEqbf_tATn4pmNY48EOB_cfZF1HYmOCrvt2oGthy3nbAbWZQzAijxquEID49jeaVuCj0Jau6GrupgHAVBcfZF1HYmOCrvt2oGthy3nbAbWZQzAijxquEIJDTl8fVuCj0Jau6GrurexgkscfZF1HOKqdIWQ6edm0fYkU8gWpRMjBjU8jWy7MEdFEVuCj0Jn4pmNYNDCEmecfZF1HYmOCrvt2oGthKdxppcaJkhc75zQO9mPMoAw6UOrxE3vgjx6B3OdNyTYmOCrvt2oGthP-OPw5aJkhc75zQO9mPMoAw6UOrxE3vvqBDacxjKNCcfZF1HOKqdIWQ6edm0LC22sK9tMBMp6sIBuGWXeR8Gbf_tATpY2xIsOe-Hd2JWaNDcexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn754H3GwB7KFTd78SWMdM3b7v4E0kxSnKknuyRzJP4Sgb50RRe2Jn5tRzJP4Sgb50RRe2Jn5te2Jn5tRzJP4Sgb50RRe2Jn5tyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGthvfrNW_aJkhc7mMWJpcPMoAw6UOrxE3gFAy7kBd8FSzdJ8DN6wJkfblwJebeCEphGNzLp6ZMXiYa80UT-VpKTpY2xIs55fWiKcfZF1HOKqdIWQ6edm0pPlqY8WpRMjBgzsgyE1R1-n4UOrxE32OM46r7-7AaQcfZF1HYmOCrvt2oGthmJCB_baJkhc70PI9LIjWlQrzUOrxE3xW5RtXo_CRa8YmOCrvt2oGth-B9EzY55JwR9uUZENJHnnLsUUOrxE3pY2xIsON0vOvcfZF1HYmOCrvt2oGth-B9EzYPSqbxp_t-JoEHnnLsUUOrxE3pY2xIsTPhdcScfZF1HYmOCrvt2oGth-B9EzY9tMBMpsseZ1JHnnLsUUOrxE3pY2xIs8zbkmbcfZF1HHzVZgwexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnZDL9PCwB7KFTd78SWMdM3b7v4E0kxSnKknuyRzJP4Sgb50RRe2Jn5tRzJP4Sgb50RRe2Jn5te2Jn5tRzJP4Sgb50RRe2Jn5tyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGth-B9EzYWZQzAiOxv5cTHnnLsUUOrxE3pY2xIsjL2RJRcfZF1HYmOCrvt2oGthy3nbAb55JwR9huGJjVD49jeaSpvAuen4pmNY3IftPrcfZF1HYmOCrvt2oGthy3nbAb55JwR9huGJjVJDTl8fSpvAuen4pmNY9ndYdacfZF1HYmOCrvt2oGthFeN-IvPSqbxpgCq8Qeb95VUpKYtt7F368T73S7LcYmYmOCrvt2oGthj3LAJ1PSqbxpgCq8QeWXeR8GKYtt7Fn4pmNY8tOQ0jcfZF1HYmOCrvt2oGthj3LAJ1PSqbxpgCq8QebTDqEqKYtt7Fn4pmNYwAYmQNcfZF1HYmOCrvt2oGthavFBH49tMBMprKRcJcbTDqEqFUCTGjNkH7WWnRzc3QcfZF1H5jG4ZDexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn69DDgmwB7KFTd78SWMdM3b7v4E0kxSnKknuyRzJP4Sgb50RRe2Jn5tRzJP4Sgb50RRe2Jn5te2Jn5tRzJP4Sgb50RRe2Jn5tyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGthavFBH49tMBMprKRcJcuw-vYGFUCTGjNkH7WWtq1K11cfZF1HYmOCrvt2oGthy3nbAbWZQzAikOrIzXD49jeaFUCTGjau6GrucS_lX4cfZF1HYmOCrvt2oGthy3nbAbWZQzAikOrIzXJDTl8fFUCTGjau6Gru4IqNu1cfZF1HYmOCrvt2oGthZaKQMsWpRMjBGzE5IO1R1-n4UOrxE32OM46r6j3y9TcfZF1HYmOCrvt2oGth7oWy7q9tMBMpXO6xB_VImOzB_6zMVyNkH7WWxXYwngYmOCrvt2oGth7oWy7q9tMBMpXO6xB_Vfd4yS_6zMVyNkH7WW1MKpPHYmOCrvt2oGthfYkU8gWpRMjBAeE6e67MEdFEaXIxUcn4pmNYglpHw6cfZF1Hwy31HRexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnMQ17xQwB7KFTd78SWMdM3b7v4E0kxSnKknuyRzJP4Sgb50RRe2Jn5tRzJP4Sgb50RRe2Jn5te2Jn5tRzJP4Sgb50RRe2Jn5tyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGthrj3vyRaJkhc7Ubq-FAPMoAw6UOrxE3BGM49ZBkCV59cfZF1HOKqdIWQ6edm0wJebeCEphGNzVTIW3viYa80UvjP0fCpY2xIs9lyS7DcfZF1HYmOCrvt2oGthAi1ocNaJkhc7jBrr9fPMoAw6UOrxE3Ty_QBqLX1AaIcfZF1HYmOCrvt2oGthAi1ocNaJkhc7oIY8KwPMoAw6UOrxE3Ty_QBqR9OPEVcfZF1HYmOCrvt2oGth-XoPMZaJkhc7i9pbqFPMoAw6UOrxE3gFAy7klby5ZOYmOCrvt2oGthWu5AyhaJkhc7q7Srp1PMoAw6UOrxE3BGM49ZvwlNarcfZF1HYmOCrvt2oGthdLa77N9tMBMprPMh0AWXeR8GUOrxE3pY2xIscZhl2NcfZF1HrXOjWqexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnqHI9kcwB7KFTd78SWMdM3b7v4E0kxSnKknuyRzJP4Sgb50RRe2Jn5tRzJP4Sgb50RRe2Jn5te2Jn5tRzJP4Sgb50RRe2Jn5tyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGthdLa77NWpRMjBF8me1BWXeR8GUOrxE3pY2xIsdmFs7jcfZF1HYmOCrvt2oGthdLa77N55JwR96UqCBbPMoAw6UOrxE3pY2xIsVND38KcfZF1HYmOCrvt2oGthdLa77N9tMBMp0TCd19WXeR8GUOrxE3pY2xIsfM1nkCcfZF1HYmOCrvt2oGthdLa77NWZQzAiL8qVnIWXeR8GUOrxE3pY2xIsqaRnoWcfZF1HYmOCrvt2oGthFeN-IvPSqbxpMw5hB9b95VUpKYtt7F368T73ipWBuNy9jLmmexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
     "days": "28,38,48,57,67,77,87,136,146,156,166,176,186,196,245,254,263,273,283,293,303,352,362,372,382,392,402,412,461,471,481,491,501,510,520,568,577,587,597,606,616,626,675,685,695,705,714,724,734,783,793,803,813,823,832,841,890,900,910,920,930,939,949,998,1008,1018,1028,1038",
     "at": [
-     "25-33",
+     "25-34",
      "45-53",
-     "133-141",
-     "143-151",
-     "163-171",
-     "173-181",
-     "193-201",
+     "133-142",
+     "143-152",
+     "163-172",
+     "173-182",
+     "193-202",
      "260-268",
      "269-278",
      "279-288",
      "289-298",
      "349-357",
-     "358-367",
-     "378-387",
-     "388-397",
-     "398-407",
-     "408-417",
+     "359-367",
+     "379-387",
+     "389-397",
+     "399-407",
+     "409-417",
      "458-466",
-     "467-476",
-     "477-486",
-     "516-525",
-     "603-631,672-680",
-     "681-690",
-     "711-719",
-     "720-729",
-     "730-739",
-     "780-788",
-     "789-798",
-     "799-808",
-     "945-954,995-1034",
+     "468-476",
+     "478-486",
+     "517-525",
+     "603-631,672-681",
+     "682-691",
+     "711-720",
+     "721-730",
+     "731-740",
+     "780-789",
+     "790-799",
+     "800-809",
+     "945-955,995-1034",
      "583-592",
      "887-895",
      "936-944",
      "565-573",
-     "691-700",
-     "54-62",
-     "242-250",
-     "251-259",
-     "299-308",
-     "368-377",
-     "701-710",
-     "487-496",
-     "838-846",
-     "574-582",
-     "896-905",
-     "593-602",
-     "819-828",
-     "829-837",
-     "809-818",
-     "906-925",
-     "926-935",
-     "1035-1043"
+     "692-701",
+     "54-63"
     ],
     "other": {
-     "ab-3": "35-44,64-93,153-162,183-192,497-515"
+     "ab-3": "35-44,64-93,153-162,183-192,242-259,299-308,369-378,488-516,574-582,593-602,702-710,810-847,896-935,1035-1043"
     },
     "details": {
      "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Bewegung-und-Spiel-Fuer-Eltern-und-Kinder-von-2-bis-4-Jahren/2702621007": "8Ia-WdTM",
      "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Konzentrationstraining-Fuer-Eltern-und-Kinder-von-4-bis-6-Jahren/2702621008": "VFg5DWd8",
      "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Kinderturnen-mit-Elternimpulsen-fuer-Eltern-und-Kinder/2702621038": "v_t-U-Ez",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Bewegung-und-Spiel-Fuer-Eltern-und-Kinder-von-3-bis-4-Jahren/2702621009": "K7juqQAr",
      "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Konzentrationstraining-Fuer-Eltern-und-Kinder-von-4-bis-5-Jahren/2702621010": "wx9JknfW",
      "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Familienbande-Bewegung-und-Spiel-Fuer-Eltern-und-Kinder-ab-3-Jahre-2022-24/2702621011": "NbrUiJtZ",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Familienbande-Konzentrationstraining-Fuer-Eltern-und-Kinder-ab-ca-4-Jahre/2702621012": "YduqAMas",
      "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Schwimmen-ab-15-Jahren/2702621028": "mTGjVY6J",
      "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Schwimmen-ab-25-Jahren/2702621029": "BcpiimR8",
      "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Schwimmen-ab-35-Jahren/2702621030": "y9EQHWgj",
      "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Bewegung-und-Spiel-Fuer-Eltern-und-Kinder-von-2-bis-4-Jahren/2702621001": "gBp6AOz1",
      "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Turnwichtel-von-1-bis-3-Jahren/2702621018": "KEkXyuJT",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Bewegung-und-Spiel-Fuer-Eltern-und-Kinder-von-3-bis-4-Jahren/2702621009": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Familienbande-Konzentrationstraining-Fuer-Eltern-und-Kinder-ab-ca-4-Jahre/2702621012": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Konzentrationstraining-Fuer-Eltern-und-Kinder-von-4-bis-5-Jahren/2702621002": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Turnwichtel-von-1-bis-3-Jahren/2702621019": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Vater--Kind-Kurs-Mutig-und-sicher-bewegen-und-spielen/2702621239": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Kinderturnen-mit-Elternimpulsen-fuer-Eltern-und-Kinder-von-4-bis-5-Jahren/2702621024": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Spiel-und-Bewegung-von-1-bis-2-Jahren/2702621022": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Bewegung-und-Spiel-Fuer-Eltern-und-Kinder-von-1-bis-25-Jahren/2702621031": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Bewegung-und-Spiel-Fuer-Eltern-und-Kinder-von-2-bis-4-Jahren/2702621003": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Bewegung-und-Spiel-Fuer-Eltern-und-Kinder-von-1-bis-25-Jahren/2702621032": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Konzentrationstraining-Fuer-Eltern-und-Kinder-von-4-bis-5-Jahren/2702621004": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Bewegung-und-Spiel-Fuer-Eltern-und-Kinder-von-2-bis-4-Jahren/2702621005": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Bewegung-und-Spiel-Fuer-Eltern-und-Kinder-von-1-bis-25-Jahren/2702621026": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Konzentrationstraining-Fuer-Eltern-und-Kinder-von-4-bis-5-Jahren/2702621006": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-fuer-Eltern-und-Kinder-von-15-bis-25-Jahren/2702621020": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Bewegung-und-Spiel-Fuer-Eltern-und-Kinder-von-1-bis-25-Jahren/2702621027": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-fuer-Eltern-und-Kinder-von-15-bis-25-Jahren/2702621021": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-von-15-bis-25-Jahren/2702621016": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-von-15-bis-25-Jahren/2702621017": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Turnwichtel-fuer-Eltern-und-Kinder-von-2-bis-6-Jahren/2702621033": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Turnwichtel-fuer-Eltern-und-Kinder-von-2-bis-6-Jahren/2702621034": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Kreativer-Tanz-von-3-bis-5-Jahren/2702621015": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Musikworkshop-Obstsalat-Fuer-Eltern-und-Kinder-von-3-bis-6-Jahren/2702621301": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Workshop-Elmar-anders-sein-ist-wunderbar/2702621333": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Spiel-und-Bewegung-in-Orientierung-an-Emmi-Pikler/2702621211": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Familienaktion-Fuego-sucht-sein-Feuer-Fuer-Eltern-und-Kinder-von-2-5-3-Jahren/2702621303": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Mutter-Kind-Kurs-Brasilianisches-Jiu-Jitsu-fuer-Muetter-und-Kinder/2702621250": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Bewegungsworkshop-Freddy-das-Feuerwehrauto/2702621307": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Bewegungsworkshop-Bewegung-Spiel-und-Entspannung/2702621344": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Sandkueche-Fuer-Eltern-und-Kinder-ab-ca-15-bis-ca-10-Jahren/2702622337": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Sandkueche-Fuer-Eltern-und-Kinder-ab-ca-15-bis-ca-10-Jahren/2702622338": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Sandkueche-Fuer-Eltern-und-Kinder-ab-ca-15-bis-ca-10-Jahren/2702622339": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Sandkueche-Fuer-Eltern-und-Kinder-ab-ca-15-bis-ca-10-Jahren/2702622340": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Turnwichtel-von-1-bis-3-Jahren/2702622018": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Turnwichtel-von-1-bis-3-Jahren/2702622019": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Kinderturnen-mit-Elternimpulsen-fuer-Eltern-und-Kinder-von-4-bis-5-Jahren/2702622024": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-von-15-bis-25-Jahren/2702622016": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-von-15-bis-25-Jahren/2702622017": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-fuer-Eltern-und-Kinder-von-15-bis-25-Jahren/2702622020": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-fuer-Eltern-und-Kinder-von-15-bis-25-Jahren/2702622021": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Turnwichtel-fuer-Eltern-und-Kinder-von-2-bis-6-Jahren/2702622033": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Turnwichtel-fuer-Eltern-und-Kinder-von-2-bis-6-Jahren/2702622034": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Bewegungsworkshop-Kunterbunte-Blumenwiese/2702622301": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Selbstbehauptungs--und-Resilienzkurs-fuer-Kinder-ab-5-Jahren/2702622001": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Selbstbehauptungs--und-Resilienzkurs-fuer-Kinder-ab-5-Jahren/2702622002": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Kreativer-Tanz-von-3-bis-5-Jahren/2702622015": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Familienaktion-Fuego-sucht-sein-Feuer-Fuer-Eltern-und-Kinder-von-25-4-Jahren/2702622327": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Mutter-Kind-Kurs-Brasilianisches-Jiu-Jitsu-fuer-Muetter-und-Kinder/2702622250": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Workshop-Kleine-Stadterkundungstour-fuer-Eltern-und-Kinder-5-bis-10/2702622313": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Workshop-Kleine-Stadterkundungstour-fuer-Eltern-und-Kinder-5-bis-10/2702622317": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Familienaktion-Ballkoenig-und-Ballkoenigin-Fuer-Eltern-und-Kinder-von-3-bis-4/2702622302": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Familienaktion-Im-Dschungel-ist-was-los-von-2-bis-3-Jahren/2702622328": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Sommerferien-Spielen-Matschen-und-Bewegen-fuer-Familien-mit-Kindern/2702623334": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Sommerferien-Spielen-Matschen-und-Bewegen-fuer-Familien-mit-Kindern/2702623335": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Sommerferien-Spielen-Matschen-und-Bewegen-fuer-Familien-mit-Kindern/2702623336": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Sommerferien-Spielen-Matschen-und-Bewegen-fuer-Familien-mit-Kindern/2702623337": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Sommerferien-Spielen-Matschen-und-Bewegen-fuer-Familien-mit-Kindern/2702623338": "fehlt",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Kinderturnen-mit-Elternimpulsen-fuer-Eltern-und-Kinder-von-4-bis-5-Jahren/2702623024": "fehlt"
-    },
-    "doubts": 4
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Konzentrationstraining-Fuer-Eltern-und-Kinder-von-4-bis-5-Jahren/2702621002": "tRfyeruF",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Turnwichtel-von-1-bis-3-Jahren/2702621019": "RtZq40RB",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Vater--Kind-Kurs-Mutig-und-sicher-bewegen-und-spielen/2702621239": "IIo4C_CX",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Kinderturnen-mit-Elternimpulsen-fuer-Eltern-und-Kinder-von-4-bis-5-Jahren/2702621024": "Ah55HkP4",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Spiel-und-Bewegung-von-1-bis-2-Jahren/2702621022": "t_oTEa-F",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Bewegung-und-Spiel-Fuer-Eltern-und-Kinder-von-1-bis-25-Jahren/2702621031": "0Rx7HwoE",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Bewegung-und-Spiel-Fuer-Eltern-und-Kinder-von-2-bis-4-Jahren/2702621003": "ZKSZc3NT",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Bewegung-und-Spiel-Fuer-Eltern-und-Kinder-von-1-bis-25-Jahren/2702621032": "ye0dQO1g",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Konzentrationstraining-Fuer-Eltern-und-Kinder-von-4-bis-5-Jahren/2702621004": "mkUjjWAM",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Bewegung-und-Spiel-Fuer-Eltern-und-Kinder-von-2-bis-4-Jahren/2702621005": "iNXV8jiz",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Bewegung-und-Spiel-Fuer-Eltern-und-Kinder-von-1-bis-25-Jahren/2702621026": "uVDEDzfR",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Konzentrationstraining-Fuer-Eltern-und-Kinder-von-4-bis-5-Jahren/2702621006": "H0YGQ1Su",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-fuer-Eltern-und-Kinder-von-15-bis-25-Jahren/2702621020": "KSF32dbd",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Bewegung-und-Spiel-Fuer-Eltern-und-Kinder-von-1-bis-25-Jahren/2702621027": "H8suEPUL",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-fuer-Eltern-und-Kinder-von-15-bis-25-Jahren/2702621021": "x2P-8hXU",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-von-15-bis-25-Jahren/2702621016": "huB_Z0-H",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-von-15-bis-25-Jahren/2702621017": "RLsyRkmE",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Turnwichtel-fuer-Eltern-und-Kinder-von-2-bis-6-Jahren/2702621033": "mPeLO5mk",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Turnwichtel-fuer-Eltern-und-Kinder-von-2-bis-6-Jahren/2702621034": "x631cVkN",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Kreativer-Tanz-von-3-bis-5-Jahren/2702621015": "xTJ7NmXo",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Musikworkshop-Obstsalat-Fuer-Eltern-und-Kinder-von-3-bis-6-Jahren/2702621301": "uPe1VBTb",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Workshop-Elmar-anders-sein-ist-wunderbar/2702621333": "uPe1VBTb",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Spiel-und-Bewegung-in-Orientierung-an-Emmi-Pikler/2702621211": "rM9igpRJ",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Familienaktion-Fuego-sucht-sein-Feuer-Fuer-Eltern-und-Kinder-von-2-5-3-Jahren/2702621303": "J6cg6xG9",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Mutter-Kind-Kurs-Brasilianisches-Jiu-Jitsu-fuer-Muetter-und-Kinder/2702621250": "DEwzH4pD",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Bewegungsworkshop-Freddy-das-Feuerwehrauto/2702621307": "Tz_dwgya",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Bewegungsworkshop-Bewegung-Spiel-und-Entspannung/2702621344": "0ioQrpY1",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Sandkueche-Fuer-Eltern-und-Kinder-ab-ca-15-bis-ca-10-Jahren/2702622337": "unT_EgIb",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Sandkueche-Fuer-Eltern-und-Kinder-ab-ca-15-bis-ca-10-Jahren/2702622338": "0ocRPRtU",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Sandkueche-Fuer-Eltern-und-Kinder-ab-ca-15-bis-ca-10-Jahren/2702622339": "vI_IAgBY",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Sandkueche-Fuer-Eltern-und-Kinder-ab-ca-15-bis-ca-10-Jahren/2702622340": "Nhzchtjs",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Turnwichtel-von-1-bis-3-Jahren/2702622018": "K0rjomUo",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Turnwichtel-von-1-bis-3-Jahren/2702622019": "cfpuSjL1",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Kinderturnen-mit-Elternimpulsen-fuer-Eltern-und-Kinder-von-4-bis-5-Jahren/2702622024": "uiWAIzdm",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-von-15-bis-25-Jahren/2702622016": "kI8LqMu4",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-von-15-bis-25-Jahren/2702622017": "QHsVC5iZ",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-fuer-Eltern-und-Kinder-von-15-bis-25-Jahren/2702622020": "FrDz8gpx",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-fuer-Eltern-und-Kinder-von-15-bis-25-Jahren/2702622021": "8yaXfYjy",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Turnwichtel-fuer-Eltern-und-Kinder-von-2-bis-6-Jahren/2702622033": "-gKwuwHP",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Turnwichtel-fuer-Eltern-und-Kinder-von-2-bis-6-Jahren/2702622034": "bolNLCHQ",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Bewegungsworkshop-Kunterbunte-Blumenwiese/2702622301": "LLps-DL1",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Selbstbehauptungs--und-Resilienzkurs-fuer-Kinder-ab-5-Jahren/2702622001": "_2J3iHsT",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Selbstbehauptungs--und-Resilienzkurs-fuer-Kinder-ab-5-Jahren/2702622002": "ojIGaH1Z",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Kreativer-Tanz-von-3-bis-5-Jahren/2702622015": "VbcG3td5",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Familienaktion-Fuego-sucht-sein-Feuer-Fuer-Eltern-und-Kinder-von-25-4-Jahren/2702622327": "41Ffucbj",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Mutter-Kind-Kurs-Brasilianisches-Jiu-Jitsu-fuer-Muetter-und-Kinder/2702622250": "Sx43yXso",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Workshop-Kleine-Stadterkundungstour-fuer-Eltern-und-Kinder-5-bis-10/2702622313": "GZstRF3l",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Workshop-Kleine-Stadterkundungstour-fuer-Eltern-und-Kinder-5-bis-10/2702622317": "9kNpGJrz",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Familienaktion-Ballkoenig-und-Ballkoenigin-Fuer-Eltern-und-Kinder-von-3-bis-4/2702622302": "WVFw6V3x",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Familienaktion-Im-Dschungel-ist-was-los-von-2-bis-3-Jahren/2702622328": "zWfg3Tg5",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Sommerferien-Spielen-Matschen-und-Bewegen-fuer-Familien-mit-Kindern/2702623334": "6RtiQvug",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Sommerferien-Spielen-Matschen-und-Bewegen-fuer-Familien-mit-Kindern/2702623335": "Z2fwvuUz",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Sommerferien-Spielen-Matschen-und-Bewegen-fuer-Familien-mit-Kindern/2702623336": "ifZ8sMFn",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Sommerferien-Spielen-Matschen-und-Bewegen-fuer-Familien-mit-Kindern/2702623337": "9UfUQ-SS",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Sommerferien-Spielen-Matschen-und-Bewegen-fuer-Familien-mit-Kindern/2702623338": "PJC8IBlv",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Kinderturnen-mit-Elternimpulsen-fuer-Eltern-und-Kinder-von-4-bis-5-Jahren/2702623024": "LgqhuOKv"
+    }
    },
    "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
    "list": {
     "pages": 10
-   },
-   "detailsFailing": {
-    "reason": "Detailseite https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Bewegung-und-Spiel-Fuer-Eltern-und-Kinder-von-3-bis-4-Jahren/2702621009 fehlt (fetch failed (UND_ERR_CONNECT_TIMEOUT)) – und 57 weitere",
-    "since": "2027-01-01T09:31:03+01:00"
    }
   },
   "seite:https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383": {
@@ -7655,7 +7321,7 @@
    "inputHash": "a33d15cc6d397ef56b785547e750f6fa9a087fe45d94e951f3d9e1d80b50af2f",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T09:31:03+01:00",
+   "checkedAt": "2027-01-01T11:22:44+01:00",
    "changedAt": "2026-12-31T09:55:34+01:00",
    "read": {
     "whole": "2027-01-01T09:31:03+01:00",
@@ -8778,7 +8444,7 @@
    "inputHash": "d4545d1802c439c341d41487be7e5408cb3fba4c384a4140cd9380e415f607bd",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T09:31:03+01:00",
+   "checkedAt": "2027-01-01T11:22:44+01:00",
    "changedAt": "2027-01-01T09:31:03+01:00",
    "read": {
     "whole": "2027-01-01T09:31:03+01:00",
@@ -9335,7 +9001,7 @@
    "inputHash": "4b65e174642fd158cefeb5a098e2e0728a0fa0bc5981dda215b52c5e9935309c",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T09:31:03+01:00",
+   "checkedAt": "2027-01-01T11:22:44+01:00",
    "changedAt": "2027-01-01T09:31:03+01:00",
    "read": {
     "whole": "2027-01-01T09:31:03+01:00",
@@ -9501,7 +9167,7 @@
    "inputHash": "7d90431f37f1dbe0233ae22f209d422664215bcfee11391e658a807178e3fea9",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T09:31:03+01:00",
+   "checkedAt": "2027-01-01T11:22:44+01:00",
    "changedAt": "2027-01-01T09:31:03+01:00",
    "read": {
     "whole": "2027-01-01T09:31:03+01:00",
@@ -10757,7 +10423,7 @@
    "inputHash": "a34c3ad985b5a30cbf48bfec9cfd0298ba53feda2f115425d0f39f7259551db2",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T09:31:03+01:00",
+   "checkedAt": "2027-01-01T11:22:44+01:00",
    "changedAt": "2027-01-01T09:31:03+01:00",
    "read": {
     "whole": "2027-01-01T09:31:03+01:00",
@@ -11431,7 +11097,7 @@
    "inputHash": "e674e8ad6815c365c42fba04c78b603bff1e97cc23dfadc7e4a6a3a4cd66511b",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T09:31:03+01:00",
+   "checkedAt": "2027-01-01T11:22:44+01:00",
    "changedAt": "2027-01-01T09:31:03+01:00",
    "read": {
     "whole": "2027-01-01T09:31:03+01:00",
@@ -11627,111 +11293,7 @@
      "YmOCrvt2oGthZsGcrKPSqbxpgCq8Qe"
     ],
     "on": "2027-01-01",
-    "confirmedAt": "2027-01-01T11:11:14+01:00"
-   }
-  },
-  "lh0fuz84": {
-   "price": {
-    "value": {
-     "price": "5,00 € (Geschwistergebühr 5,00 €)"
-    },
-    "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Familienaktion-Im-Dschungel-ist-was-los-von-2-bis-3-Jahren/2702622328",
-    "keys": [
-     "Wu5Ayh",
-     "CFblvo"
-    ],
-    "on": "2027-01-01",
-    "confirmedAt": "2027-01-01T03:20:08+01:00",
-    "pageMissing": "2027-01-01"
-   },
-   "age": {
-    "value": {
-     "minMonths": 24,
-     "maxMonths": 36
-    },
-    "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Familienaktion-Im-Dschungel-ist-was-los-von-2-bis-3-Jahren/2702622328",
-    "keys": [
-     "vDEBWG"
-    ],
-    "on": "2027-01-01",
-    "confirmedAt": "2027-01-01T03:20:08+01:00",
-    "pageMissing": "2027-01-01"
-   }
-  },
-  "m66tx4xd": {
-   "price": {
-    "value": {
-     "price": "5,00 € (Geschwistergebühr 5,00 €)"
-    },
-    "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Familienaktion-Fuego-sucht-sein-Feuer-Fuer-Eltern-und-Kinder-von-25-4-Jahren/2702622327",
-    "keys": [
-     "PzEgKfoRBMbL",
-     "CFblvoDzN5c8"
-    ],
-    "on": "2027-01-01",
-    "confirmedAt": "2027-01-01T03:20:08+01:00",
-    "pageMissing": "2027-01-01"
-   }
-  },
-  "1vn5xic2": {
-   "price": {
-    "value": {
-     "price": "120,00 € (Geschwistergebühr 60,00 €)"
-    },
-    "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-fuer-Eltern-und-Kinder-von-15-bis-25-Jahren/2702622020",
-    "keys": [
-     "j9uAETM7ndGv",
-     "QTw7VBZBA0gu"
-    ],
-    "on": "2027-01-01",
-    "confirmedAt": "2027-01-01T03:20:08+01:00",
-    "pageMissing": "2027-01-01"
-   },
-   "age": {
-    "value": {
-     "minMonths": 18,
-     "maxMonths": 30
-    },
-    "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-fuer-Eltern-und-Kinder-von-15-bis-25-Jahren/2702622020",
-    "keys": [
-     "8ENy2c",
-     "j9uAETM7ndGv"
-    ],
-    "on": "2027-01-01",
-    "confirmedAt": "2027-01-01T03:20:08+01:00",
-    "pageMissing": "2027-01-01"
-   }
-  },
-  "3w9ju56w": {
-   "price": {
-    "value": {
-     "price": "112,00 € (Geschwisterkind 56,00 €)"
-    },
-    "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Turnwichtel-von-1-bis-3-Jahren/2702622018",
-    "keys": [
-     "34aXqEdojcr0",
-     "nUkYyd4FrENJ"
-    ],
-    "on": "2027-01-01",
-    "confirmedAt": "2027-01-01T03:20:08+01:00",
-    "pageMissing": "2027-01-01"
-   }
-  },
-  "dz547nap": {
-   "age": {
-    "value": {
-     "minMonths": 12,
-     "maxMonths": 36
-    },
-    "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Turnwichtel-von-1-bis-3-Jahren/2702621019",
-    "keys": [
-     "Wsf6e0",
-     "_--fKo",
-     "55JwR9GJyiBSrWs-Tl"
-    ],
-    "on": "2027-01-01",
-    "confirmedAt": "2027-01-01T03:20:08+01:00",
-    "pageMissing": "2027-01-01"
+    "confirmedAt": "2027-01-01T12:03:48+01:00"
    }
   },
   "5zsws60n": {
@@ -11745,8 +11307,7 @@
      "wf_orp"
     ],
     "on": "2027-01-01",
-    "confirmedAt": "2027-01-01T03:20:08+01:00",
-    "pageMissing": "2027-01-01"
+    "confirmedAt": "2027-01-01T03:20:08+01:00"
    },
    "age": {
     "value": {
@@ -11759,66 +11320,7 @@
      "eu6vkKBTwu41"
     ],
     "on": "2027-01-01",
-    "confirmedAt": "2027-01-01T03:20:08+01:00",
-    "pageMissing": "2027-01-01"
-   }
-  },
-  "xodbyjd1": {
-   "price": {
-    "value": {
-     "price": "100,00 € (Geschwisterkind 50,00 €)"
-    },
-    "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-von-15-bis-25-Jahren/2702622016",
-    "keys": [
-     "rM_tvScxYQQv",
-     "zJM9vmZTGp_1"
-    ],
-    "on": "2027-01-01",
-    "confirmedAt": "2027-01-01T03:20:08+01:00",
-    "pageMissing": "2027-01-01"
-   },
-   "age": {
-    "value": {
-     "minMonths": 18,
-     "maxMonths": 30
-    },
-    "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-von-15-bis-25-Jahren/2702622016",
-    "keys": [
-     "8ENy2c",
-     "rM_tvScxYQQv"
-    ],
-    "on": "2027-01-01",
-    "confirmedAt": "2027-01-01T03:20:08+01:00",
-    "pageMissing": "2027-01-01"
-   }
-  },
-  "gz8yatey": {
-   "price": {
-    "value": {
-     "price": "100,00 € (Geschwisterkind 50,00 €)"
-    },
-    "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-von-15-bis-25-Jahren/2702622017",
-    "keys": [
-     "rM_tvSM7ndGv",
-     "zJM9vmZTGp_1"
-    ],
-    "on": "2027-01-01",
-    "confirmedAt": "2027-01-01T03:20:08+01:00",
-    "pageMissing": "2027-01-01"
-   },
-   "age": {
-    "value": {
-     "minMonths": 18,
-     "maxMonths": 30
-    },
-    "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-von-15-bis-25-Jahren/2702622017",
-    "keys": [
-     "8ENy2c",
-     "rM_tvSM7ndGv"
-    ],
-    "on": "2027-01-01",
-    "confirmedAt": "2027-01-01T03:20:08+01:00",
-    "pageMissing": "2027-01-01"
+    "confirmedAt": "2027-01-01T03:20:08+01:00"
    }
   },
   "lm4atf3n": {

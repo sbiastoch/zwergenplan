@@ -436,7 +436,7 @@
    "inputHash": "0b572f9bc638d98c39aca3a5815941a9321aeaabdb594bb2dd479b6ef4f58fcb",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T03:02:20+01:00",
+   "checkedAt": "2027-01-01T11:22:45+01:00",
    "changedAt": "2026-12-29T03:29:32+01:00",
    "read": {
     "whole": "2026-12-29T03:29:32+01:00",
@@ -504,7 +504,7 @@
    "inputHash": "5720d3b772fb7bd157c337ae70ab51d7c0e653b68e48b56e4b23ddf40995915f",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T03:02:20+01:00",
+   "checkedAt": "2027-01-01T11:22:45+01:00",
    "changedAt": "2026-12-29T03:29:32+01:00",
    "read": {
     "whole": "2026-12-29T03:29:32+01:00",
@@ -556,7 +556,7 @@
    "inputHash": "579d6300ead62ac03c18d72d8b008d3cff723e01c82d48d9766461d1c03fb772",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T03:02:20+01:00",
+   "checkedAt": "2027-01-01T11:22:45+01:00",
    "changedAt": "2026-12-28T23:04:11+01:00",
    "read": {
     "whole": "2026-12-29T03:29:32+01:00",
@@ -583,6 +583,148 @@
    "foundOn": "2026-12-28"
   }
  ],
+ "added": {
+  "3doaepfi": {
+   "price": {
+    "value": {
+     "price": "Kind 8,50 €, Elternteil 13 € im Monat",
+     "membershipFee": true
+    },
+    "url": "https://www.gtv-sport.de/unser-verein/mitgliedschaft/",
+    "keys": [
+     "COpQC61cqI6eVra50XJDnF0Q"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T12:03:48+01:00"
+   }
+  },
+  "vrz3r0ql": {
+   "price": {
+    "value": {
+     "price": "Kind 8,50 €, Elternteil 13 € im Monat",
+     "membershipFee": true
+    },
+    "url": "https://www.gtv-sport.de/unser-verein/mitgliedschaft/",
+    "keys": [
+     "COpQC61cqI6eVra50XJDnF0Q"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T12:03:48+01:00"
+   }
+  },
+  "4bvurthn": {
+   "price": {
+    "value": {
+     "price": "Kind 8,50 €, Elternteil 13 € im Monat",
+     "membershipFee": true
+    },
+    "url": "https://www.gtv-sport.de/unser-verein/mitgliedschaft/",
+    "keys": [
+     "COpQC61cqI6eVra50XJDnF0Q"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T12:03:48+01:00"
+   }
+  },
+  "2ztgn27k": {
+   "price": {
+    "value": {
+     "price": "Kind 8,50 €, Elternteil 13 € im Monat",
+     "membershipFee": true
+    },
+    "url": "https://www.gtv-sport.de/unser-verein/mitgliedschaft/",
+    "keys": [
+     "COpQC61cqI6eVra50XJDnF0Q"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T12:03:48+01:00"
+   }
+  },
+  "axzu99ie": {
+   "price": {
+    "value": {
+     "price": "Kind 8,50 €, Elternteil 13 € im Monat",
+     "membershipFee": true
+    },
+    "url": "https://www.gtv-sport.de/unser-verein/mitgliedschaft/",
+    "keys": [
+     "COpQC61cqI6eVra50XJDnF0Q"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T12:03:48+01:00"
+   }
+  },
+  "y936eazi": {
+   "price": {
+    "value": {
+     "price": "Kind 8,50 €, Elternteil 13 € im Monat",
+     "membershipFee": true
+    },
+    "url": "https://www.gtv-sport.de/unser-verein/mitgliedschaft/",
+    "keys": [
+     "COpQC61cqI6eVra50XJDnF0Q"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T12:03:48+01:00"
+   }
+  },
+  "0aaevkq4": {
+   "price": {
+    "value": {
+     "price": "Kind 8,50 €, Elternteil 13 € im Monat",
+     "membershipFee": true
+    },
+    "url": "https://www.gtv-sport.de/unser-verein/mitgliedschaft/",
+    "keys": [
+     "COpQC61cqI6eVra50XJDnF0Q"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T12:03:48+01:00"
+   }
+  },
+  "sjbl3zbu": {
+   "price": {
+    "value": {
+     "price": "Kind 8,50 €, Elternteil 13 € im Monat",
+     "membershipFee": true
+    },
+    "url": "https://www.gtv-sport.de/unser-verein/mitgliedschaft/",
+    "keys": [
+     "COpQC61cqI6eVra50XJDnF0Q"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T12:03:48+01:00"
+   }
+  },
+  "6qsatgj8": {
+   "price": {
+    "value": {
+     "price": "Kind 8,50 €, Elternteil 13 € im Monat",
+     "membershipFee": true
+    },
+    "url": "https://www.gtv-sport.de/unser-verein/mitgliedschaft/",
+    "keys": [
+     "COpQC61cqI6eVra50XJDnF0Q"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T12:03:48+01:00"
+   }
+  },
+  "l0d4ider": {
+   "price": {
+    "value": {
+     "price": "Kind 8,50 €, Elternteil 13 € im Monat",
+     "membershipFee": true
+    },
+    "url": "https://www.gtv-sport.de/unser-verein/mitgliedschaft/",
+    "keys": [
+     "COpQC61cqI6eVra50XJDnF0Q"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T12:03:48+01:00"
+   }
+  }
+ },
  "asked": {
   "0tpxazi2": {
    "age": {
@@ -712,5 +854,17 @@
     "text": "y2rnfoJNpE3C"
    }
   }
+ },
+ "factPages": [
+  {
+   "url": "https://www.gtv-sport.de/unser-verein/mitgliedschaft/",
+   "kind": "html",
+   "since": "2027-01-01",
+   "used": "2027-01-01"
+  }
+ ],
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "gefunden"
  }
 }
