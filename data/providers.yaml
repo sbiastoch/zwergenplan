@@ -1498,6 +1498,10 @@
       kind: html
       render: browser
       use: info
+    - url: https://www.melanchthonkirche-ziegelstein.de/wp-content/uploads/2026/12/dez-2026-feb-2027.pdf
+      kind: pdf
+      use: termine
+      auto: 2026-12-31
   availability:
     shown: nein
     system: evangelische-termine.de
