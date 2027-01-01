@@ -6,7 +6,7 @@
 import type { Provider } from "../../../src/domain/schema.ts";
 import { knownLabel, type PlaceFinding, type PlacesBefore, type ReadAnswer, readAnswer } from "./answer.ts";
 import { checkOffers } from "./check-offers.ts";
-import { complaintsOf, placeFinding } from "./complaints.ts";
+import { complaintsOf, mayLoseOffer, placeFinding } from "./complaints.ts";
 import { type ComposeContext, type Composed, compose, type Placed } from "./compose.ts";
 import { detailsAt, placeDetails, shownIn, withDetailSize } from "./details.ts";
 import { type CallRecord, callRecordOf, type ExtractOutcome, type ExtractResult, type ModelReply } from "./extract.ts";
@@ -59,6 +59,8 @@ const leavesMore = (a: Judged, b: Judged) =>
   a.complaints.length === b.complaints.length
     ? questionsOf(a).length > questionsOf(b).length
     : a.complaints.length > b.complaints.length;
+
+const lostIn = (judged: Judged | undefined) => judged?.complaints.filter(mayLoseOffer).length ?? 0;
 
 const TOO_LARGE: Stop = { kind: "fehler", reason: "Ein Eintrag ist mit seinen Detailseiten zu groß" };
 /** Eine Detailseite, deren Kurs auf der Liste niemand erkennt, geht mit jedem Teil mit; da hilft kein Aufteilen */
@@ -163,7 +165,10 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
     };
   };
 
-  /** Ein Teil: eine Antwort, höchstens eine Nachbesserung, dann das Fallback-Modell */
+  /**
+   * Ein Teil: eine Antwort, höchstens eine Nachbesserung, dann das Fallback-Modell. Das liest auch, wenn eine gültige
+   * Antwort ein Angebot für unter Dreijährige aussortiert (Plan 0101, Nachtrag 4).
+   */
   const askPart = async (
     question: Question,
     user: string,
@@ -218,11 +223,12 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
       // Gelten beide Antworten, zählt die, nach der weniger offen ist, sonst die zweite
       if (last.valid && !(best?.judged && last.judged && leavesMore(last.judged, best.judged))) best = last;
     }
-    if (!best && p.fallbackModel !== p.model) {
+    const lost = lostIn(best?.judged);
+    if ((!best || lost > 0) && p.fallbackModel !== p.model) {
       last = await attempt("fallback", p.fallbackModel, user);
       stop = stopOf(last);
-      if (stop) return stop;
-      if (last.valid) best = last;
+      if (stop && (stop.kind === "abort" || !best)) return stop;
+      if (last.valid && (!best || lostIn(last.judged) < lost)) best = last;
     }
     if (best?.judged?.answer) {
       models.add(best.model);

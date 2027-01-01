@@ -78,6 +78,13 @@ const SORTING: ReadonlySet<OtherReason | undefined> = new Set([
 /** So weit stehen Name, Tag und Uhrzeit eines Angebots höchstens auseinander */
 const ENTRY = 5;
 
+const NAMES_UNDER_THREE = "aber die Zeile nennt ein Alter unter 3 Jahren";
+/**
+ * Bleibt dieser Einwand offen, fehlt wahrscheinlich ein Angebot, und zwar auf Dauer: Unverändertes liest niemand neu.
+ * Die übrigen sind meist falscher Alarm („Babysitter-Führerschein“, „Miniclubraum“).
+ */
+export const mayLoseOffer = (complaint: string): boolean => complaint.endsWith(NAMES_UNDER_THREE);
+
 /**
  * Zeile mit seiner Uhrzeit, bei der auch sein Wochentag und mehr als die Hälfte der Wörter seines Titels stehen; eines
  * allein ist oft der Ort („Führung im Opernhaus“). Nennt die Zeile selbst keinen Wochentag, zählt die nächste, die es tut;
@@ -320,7 +327,7 @@ export function complaintsOf(answered: Answered): string[] {
       out.push(`${whereOf([row])}: ${reason}, aber die Zeile nennt etwas für kleine Kinder`);
     // Wörter wie „Baby“ stehen auch bei Säuglingspflege und Erster Hilfe, eine Altersspanne nicht (Plan 0097, E8)
     if ((reason === "ohne-kind" || reason === "ab-3") && namesUnderThree(row.text))
-      out.push(`${whereOf([row])}: ${reason}, aber die Zeile nennt ein Alter unter 3 Jahren`);
+      out.push(`${whereOf([row])}: ${reason}, ${NAMES_UNDER_THREE}`);
   }
   return out;
 }

@@ -79,6 +79,7 @@ Es gilt `pnpm verify`. E2E entfällt (Workflow, Pipeline, Doku), ebenso `/browse
 | 53114490370 (2027-01-01) | potsdam, Etappe 5 | Anbieter mit offenen Websites und drei neue | 16 Seiten, alle wieder entfernt | 90 Min. |
 | 53159058662 (2027-01-01) | potsdam, Etappe 7 | 2 Anbieter mit offenen Websites | 0 Seiten | 80 Min., 1.546 Abrufe, 2 Websites offen |
 | 53145497946 (2027-01-01) | oldenburg, Termin nach Zeitplan | 21 von 21 Anbietern | 1 Seite | 83 Min., 9.040 Abrufe, 6 Websites offen |
+| 53159044168 (2027-01-01) | vrr, Etappe 3 | 50 Anbieter | 4 Seiten | 87 Min., 14.008 Abrufe, 19 Websites offen |
 
 Der Lauf brachte nichts. Eine Gemeinde verlinkt einen Download ohne Dateiendung (`?sdm_process_download=1`), dahinter liegt ein PDF mit 3,7 MB. Der Seitenfinder zerlegte es als HTML, und das hielt den ganzen Prozess an, über drei Stunden ohne eine Zeile im Log. Seit `a66a9745` erkennt er Dateien am Inhalt: Ein PDF wird gelesen, alles andere übergangen. Zur Kontrolle liefen die 13 Websites, die damals offen waren, noch einmal: gut 1.200 Seiten in 400 Sekunden, kein Stillstand.
 
@@ -162,6 +163,19 @@ Bei nappydancers blieben trotz der Regel zu den Plattformen 342 Adressen offen, 
 **Pflege `vrr` vom 1.1.2027** (53125470167): 51 Anbieter, acht Seiten angehängt, alle bei den Familienzentren der Diakonie, 934 → 947 Angebote. **Alle 13 neuen waren Dubletten** von Kursen der efa. Sechs Übersichtsseiten nennen die efa nicht als Veranstalterin und stehen jetzt unter `abgelehnt`, Benrath und Oberkassel lesen ihre Kursseiten mit dem Hinweis auf die efa. Nach dem kurzen Nachtlauf (53145455680) sind zehn der 13 weg. Die letzten drei hält der Einbruchschutz eine Nacht zurück, danach fallen sie von selbst weg. Derselbe Nachtlauf brachte sechs Kurse mit Baby bei YogaKitchen, 945 Angebote. Ursache und Abhilfe: Nachtrag 3.
 
 Drei weitere Anhänge lehnte G1 ab, obwohl sie in Ordnung waren: Ein Unit-Test (`heavy.test.ts`) fiel auf dem ausgelasteten Runner um. Betroffen waren zwei Seiten der SFD ’75 („Fit mit Baby“, „Bambinis in Action“) und eine des ASG-Bildungsforums („Saturday Family Time“). Der Test ist seit `9b7b17f8` ohne Wettlauf. Die nächste Etappe prüft die Seiten erneut.
+
+**Pflege `vrr`, Etappe 3** (53159044168): vier Seiten angehängt, 945 → 947 Angebote.
+
+| Angebot | Stand |
+|---|---|
+| „Fit mit Baby“, SFD ’75 | neu in der App, stimmt mit der Website überein |
+| „Spiel und Bewegung (2,5–5 Jahre)“, SFD ’75 | neu, kam beim erneuten Lesen der bekannten Turnseite dazu |
+| „Bambinis in Action (2–4 Jahre)“, SFD ’75 | Seite angehängt, der Nachtlauf las den Kurs aber als `ohne-kind`: Nachtrag 4 |
+| „Bastelspaß“ dienstags, ASG | Die Pflege hielt ihn für neu, der Nachtlauf ließ ihn als `unklar` weg. Der Nachtlauf hatte recht: Die Kursseite nennt 3–4 Jahre |
+| „Saturday Family Time“ 11:45 Uhr, ASG | `unklar`, fehlt zu Recht: Die Kursseite nennt 3–5 Jahre. Der Kurs um 10 Uhr (1–2 Jahre) steht in der App |
+| „Krabbelgruppe (verschiedene Gruppen)“, Familienzentrum Unterrath | Seite angehängt, aber kein Angebot daraus. Die fünf Gruppen stehen schon bei der Kirchengemeinde |
+
+Bei der AWO brachten sieben Kategorien nichts. Abgeglichen über die Kursnummern von sechs davon: Alle Kurse für Kinder unter 3 stehen in der App, der Rest ist für Ältere oder ohne Kind. Offen ist nur der „Sonntagstreff für Alleinerziehende“ mit Kinderprogramm, dessen Kursseite kein Alter nennt (`docs/ideas.md`, „Angaben nur auf der Detailseite“).
 
 **Was die Pflege nicht finden kann, am 1.1.2027 von Hand geschlossen.** Die Pflege sucht nur auf Websites, die der Katalog kennt. Ein Vergleich mit Verzeichnissen zeigte drei Lücken davor:
 
@@ -435,6 +449,18 @@ Die Nachricht an den Richter blieb dabei gleich, die Messung (unten) gilt weiter
 ### Ergebnis der Messung (2027-01-01)
 
 Lauf 53149838899, dritte Fassung, zwei Durchgänge je Satz. Nichts falsch aufgenommen: `uebung` 0 von 30, `pruefung` 0 von 73, `zweite-unklar` 0 von 103. Übersehen 0 von 20, 2 von 38 und 2 von 58, und das sind dieselben beiden wie vorher („Seesternchen“, „Seepferdchen“). Alle neuen Fälle stimmen. Für den Lese-Prompt (`extraktion`, Lauf 53148062504) steht die Zeile in `evals/results.md`, im Rahmen der früheren Läufe.
+
+## Nachtrag 4: Aussortiert trotz Alter unter 3 (2027-01-01)
+
+**Anlass.** „Bambinis in Action“ steht im Stundenplan der SFD ’75 dreimal mit „Für Kids von 2 bis 4 Jahren“. Der Nachtlauf sortierte alle drei Stellen als `ohne-kind` aus und blieb auch nach der Rückfrage dabei (Plan 0097, E8). Damit wäre der Kurs für immer weg gewesen: Die Seite steht im Katalog, also prüft die Pflege sie nicht mehr, und Unverändertes liest der Nachtlauf nicht neu (ADR 0049).
+
+**Regel.** Bleibt nach der Rückfrage ein `ohne-kind` oder `ab-3` stehen, obwohl die Zeile ein Alter unter 3 nennt, liest das Fallback-Modell (Sonnet) die Seite noch einmal. Seine Antwort zählt, wenn danach weniger solche Stellen offen sind. Sonst bleibt alles wie bisher, und der Einwand steht im Bericht.
+
+**Warum nur bei diesem Einwand.** In den 79 Laufberichten, die vorlagen, blieb er bei drei Anbietern offen: beim Puppentheater Helmholtzstraße und bei der SFD fehlten wirklich Angebote, beim Schauspielhaus stand das Stück schon im Bestand. Die übrigen Einwände sind fast immer falscher Alarm („Babysitter-Führerschein“, „Miniclubraum“) und lösen keinen dritten Aufruf aus. Das hält die Mehrkosten klein.
+
+**Umsetzung:** `mayLoseOffer` (`lib/complaints.ts`), `askPart` (`lib/run-reading.ts`). Tests in `lib/run-reading.test.ts`: gefunden, bestätigt, gescheitert, Limit, und kein dritter Aufruf bei anderen Einwänden.
+
+**Abnahme:** ein Nachtlauf für die SFD ’75 mit `neu_lesen`. „Bambinis in Action“ steht danach in der App.
 
 ## Architektur-Review zu beiden Nachträgen (2027-01-01) – Verdict: Nacharbeit nötig, kein Blocker
 

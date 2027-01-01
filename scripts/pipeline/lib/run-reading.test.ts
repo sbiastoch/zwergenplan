@@ -196,6 +196,42 @@ describe("runReading: eine Antwort", () => {
     expect((await read(fake(invalid, invalid, reply({ abort: "limit" })))).outcome.kind).toBe("abort");
   });
 
+  describe("bleibt ein Kurs für unter Dreijährige aussortiert (Plan 0101, Nachtrag 4)", () => {
+    const over = {
+      reading: firstReading([...HEAD, "Turnen für Kids von 2 bis 4 Jahren", "mittwochs 10 bis 11.30 Uhr"]),
+    };
+    const dropped = says([], [], [{ lines: "3-4", reason: "ohne-kind" }]);
+    const course = says([newOffer("Turnen", "3-4")]);
+
+    it("liest das Fallback-Modell die Seite; findet es ihn, zählt seine Antwort", async () => {
+      const f = fake(dropped, dropped, course);
+      const r = await read(f, over);
+      expect(r.outcome).toMatchObject({ kind: "ok", events: [{ title: "Turnen" }], model: "sonnet" });
+      expect(r.outcome).not.toHaveProperty("doubts");
+      expect(steps(r)).toEqual([
+        ["extract", "haiku", "ok"],
+        ["extract", "haiku", "ok"],
+        ["fallback", "sonnet", "ok"],
+      ]);
+      expect(f.seen[2]?.user).toBe(f.seen[0]?.user);
+    });
+
+    it("bestätigt es das Urteil oder scheitert es, bleibt die Antwort, und der Einwand steht im Bericht", async () => {
+      for (const third of [dropped, invalid, truncated, reply({ error: "Zeitüberschreitung" })]) {
+        const r = await read(fake(dropped, dropped, third), over);
+        expect(r.outcome).toMatchObject({ kind: "ok", events: [], model: "haiku", doubts: 1 });
+        expect(r.outcome).toMatchObject({ warnings: [expect.stringContaining("nennt ein Alter unter 3 Jahren")] });
+      }
+      const limit = await read(fake(dropped, dropped, reply({ abort: "limit" })), over);
+      expect(limit.outcome).toEqual({ kind: "abort", abort: "limit" });
+    });
+
+    it("lenkt schon die Nachbesserung ein oder ist nur anderes offen, fragt niemand weiter", async () => {
+      expect((await read(fake(dropped, course), over)).calls).toHaveLength(2);
+      expect((await read(fake(incomplete, incomplete))).calls).toHaveLength(2);
+    });
+  });
+
   it("ist das Fallback-Modell dasselbe, gibt es keinen dritten Aufruf", async () => {
     const r = await read(fake(invalid, invalid), { fallbackModel: "haiku" });
     expect(r.outcome.kind).toBe("fehler");
