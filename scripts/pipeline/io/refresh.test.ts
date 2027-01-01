@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import type { Anbieter } from "../../../src/domain/schema.ts";
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
+import type { Candidate } from "../lib/candidate.ts";
 import type { CallRecord, ExtractInput, ExtractOutcome, Extractor } from "../lib/extract.ts";
 import type { FetchedProvider, FetchedUnit } from "../lib/fetch.ts";
 import { type ProviderRaw, RawEvent, type UnitState } from "../lib/raw.ts";
@@ -328,6 +329,31 @@ describe("refreshProvider je Einheit (Plan 0048, E1, E5, E7)", () => {
     expect(good.r).toMatchObject({ kind: "done", result: "extrahiert", dropped: [unitId(0)] });
     expect(good.u(0)).toBeUndefined();
     expect(good.u(5)?.inputHash).toBeDefined();
+  });
+
+  it("coveredBy: Die Kandidaten ersetzen die Lesung der Kalenderseite aus dem Entdecken (Plan 0101, Nachtrag 1)", async () => {
+    const prev: ProviderRaw = { version: 2, units: { [unitId(0)]: state(1) } };
+    const covered = { ...provider, coveredBy: "kalender" };
+    const candidate: Candidate = {
+      source: "evtermine",
+      sourceId: "1",
+      title: "Krabbelgruppe",
+      description: "",
+      detailUrl: pageUrl(0),
+      cancelled: false,
+      soldOut: false,
+      waitlist: false,
+      weekly: true,
+      occurrences: [{ start: "2026-10-20T10:00" }],
+    };
+    const kandidaten = unit(0, { id: "kandidaten", pages: [], candidates: [candidate], text: `${unit(0).text}\nEnde` });
+    const { r, raw } = await run(
+      fake(ok(1, "haiku"), ok(1, "sonnet")),
+      { provider: covered, fetched: fetchedWith([kandidaten]) },
+      prev,
+    );
+    expect(r).toMatchObject({ kind: "done", result: "extrahiert", dropped: [unitId(0)] });
+    expect(Object.keys(raw?.units ?? {})).toEqual(["kandidaten"]);
   });
 
   describe("geänderte URL, mehrere Läufe an einem Tag: Der Einbruch gilt erst am nächsten (Plan 0104, E3)", () => {

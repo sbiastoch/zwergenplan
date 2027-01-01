@@ -2,11 +2,12 @@ import { describe, expect, it } from "vitest";
 import { shortId } from "../../../src/domain/ids.ts";
 import type { Anbieter, Provider } from "../../../src/domain/schema.ts";
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
-import { neighborIds, termineHints } from "./admission-input.ts";
+import { chainsOf, neighborIds, termineHints, twinsOf } from "./admission-input.ts";
 import type { DiscoverState, Seite } from "./discover-state.ts";
 import { resumeOf } from "./exploration.ts";
 import {
   careOrder,
+  careParticipants,
   comparisonRaws,
   durableUnitIds,
   explorationAfter,
@@ -33,6 +34,7 @@ import {
 } from "./pflege.ts";
 import { type ProviderRaw, RawEvent, type UnitState } from "./raw.ts";
 import { normalizeUrl } from "./url.ts";
+import { asRead } from "./wording.ts";
 
 const TODAY = "2026-10-06";
 const NOW = "2026-10-06T03:00:00+02:00";
@@ -234,6 +236,65 @@ describe("Stand, Nachbarn, Hinweise", () => {
     expect([...neighborIds(familientreff, [...catalog, near])]).toEqual(["hebamme-beispiel"]);
   });
 
+  it("twinsOf: gleicher Titel und Beginn bei anderen, außer beide Orte liegen bekannt auseinander", () => {
+    const AT = "https://example.org/hebamme/kurse";
+    const [theirs] = simulateNight({
+      comparison: {
+        [near.id]: raw({
+          [`seite:${AT}`]: unit([{ ...babymassage(AT), providerId: near.id, venueId: "hebamme-beispiel-raum" }]),
+        }),
+      },
+      catalog: [familientreff, near],
+      entry: familientreff,
+      unitId: C,
+      unit: unit([event()]),
+      previous: undefined,
+      today: TODAY,
+      freeDays: {},
+      now: NOW,
+      neighbors: new Set([near.id]),
+    }).neighbors;
+    if (!theirs) throw new Error("Angebot fehlt");
+    const far = { lat: 49.5, lon: 11.2 };
+    const seen = (e: RawEvent, here?: typeof far, there?: typeof far) =>
+      twinsOf({
+        providerId: P,
+        event: { ...e, venueId: "hier" },
+        offers: [theirs, { ...theirs, id: "eigenes", providerId: P }].map(asRead),
+        venues: [
+          { id: "hier", ...(here ? { geo: here } : {}) },
+          { id: theirs.venueId, ...(there ? { geo: there } : {}) },
+        ],
+        window: { from: TODAY, to: "2026-12-31", freeDays: {} },
+      }).map((x) => x.id);
+    const course = babymassage();
+    expect(seen(course)).toEqual([theirs.id]);
+    expect(seen(course, homeVenue.geo)).toEqual([theirs.id]);
+    expect(seen(course, undefined, far)).toEqual([theirs.id]);
+    expect(seen(course, far, far)).toEqual([theirs.id]);
+    expect(seen(course, homeVenue.geo, far)).toEqual([]);
+    expect(seen({ ...course, title: "Babymassage (Kurs 2)" })).toEqual([theirs.id]);
+    expect(seen({ ...course, title: "Musikgarten" })).toEqual([]);
+    expect(seen({ ...event(), title: course.title })).toEqual([]);
+  });
+
+  it("chainsOf: Wer denselben Kurs vor dem Richter hat, ist über alle Ecken in einer Kette", () => {
+    const at = (title: string) => ({ ...babymassage(), title, venueId: "ohne-lage" });
+    // a–b–c, d–e und erst danach b–e; f und g sind allein
+    const asked = new Map([
+      ["b", [at("Musikgarten"), at("Babymassage"), at("Turnzwerge")]],
+      ["a", [at("Musikgarten")]],
+      ["d", [at("Singkreis")]],
+      ["e", [at("Singkreis"), at("Turnzwerge")]],
+      ["c", [at("Babymassage")]],
+      ["f", [at("Matschbande")]],
+      ["g", []],
+    ]);
+    const chains = chainsOf({ asked, venues: [], window: { from: TODAY, to: "2026-12-31", freeDays: {} } });
+    expect(new Set(["a", "b", "c", "d", "e"].map((id) => chains.get(id))).size).toBe(1);
+    expect(new Set(["a", "f", "g"].map((id) => chains.get(id))).size).toBe(3);
+  });
+
   it("simulateNight mit Nachbar: Seine Angebote stehen getrennt daneben", () => {
     const list = [...catalog, near];
     const theirs = {
@@ -277,6 +338,30 @@ describe("Stand, Nachbarn, Hinweise", () => {
     ]);
     expect(termineHints(hinted)).toEqual(["nur Kurse mit Baby"]);
     expect(termineHints(familientreff)).toEqual([]);
+  });
+});
+
+describe("careParticipants (Plan 0101)", () => {
+  const skipped: Anbieter = {
+    ...near,
+    id: "pausiert-beispiel",
+    skipCrawl: { reason: "Saisonpause", since: "2026-09-01" },
+  };
+  const covered: Anbieter = { ...near, id: "gedeckt-beispiel", coveredBy: "kalender-beispiel" };
+  const list = [familientreff, near, skipped, covered];
+
+  it("nur gelesene Anbieter; einen neuen prüft die Pflege erst nach seinem ersten Nachtlauf", () => {
+    const raws = { [P]: raw({ [A]: unit([event()]) }) };
+    expect(careParticipants(list, raws)).toEqual({ ids: [P], unread: [near.id] });
+  });
+
+  it("eine leere Lesung zählt als gelesen, ein Zustand ohne Einheit und eine gestörte erste Nacht nicht", () => {
+    const raws = { [P]: raw({ [A]: unit([]) }), [near.id]: raw({}) };
+    expect(careParticipants(list, raws)).toEqual({ ids: [P], unread: [near.id] });
+    const { inputHash: _, ...failed } = unit([], { status: "fehler", reason: "HTTP 503" });
+    const broken = (klasse?: "dauerhaft") => ({ [P]: raw({ [A]: { ...failed, ...(klasse ? { klasse } : {}) } }) });
+    expect(careParticipants([familientreff], broken())).toEqual({ ids: [], unread: [P] });
+    expect(careParticipants([familientreff], broken("dauerhaft"))).toEqual({ ids: [P], unread: [] });
   });
 });
 

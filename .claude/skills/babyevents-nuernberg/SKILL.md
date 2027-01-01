@@ -155,6 +155,8 @@ gh workflow run discover.yml -f lauf=pflege -f modus=trocken -f stichprobe=49 # 
 - Modell wie der Nachtlauf (Haiku high). Bericht im Job-Summary, im Artefakt `pflege-<run_id>` `report.md`, `anhaengen.json`, `lauf.json` und `wuerde-anhaengen.json`. Das Budget wird auch im Trockenlauf gemessen, verworfen wird dabei nichts. Rot ist die Ampel bei Abbruch (Anmeldung, Limit), bei G1 rot an einem Anbieter, bei rotem Budget und wenn ein Anbieter über 21 Tage nicht dran war. Reichen Zeit oder Bremse nicht für alle, bleibt sie sonst grün; der Rest steht im nächsten Lauf vorn.
 - `stichprobe` zieht mit dem Seed 10 Anbieter, entfernt je eine Seite aus einer Kopie des Katalogs und prüft, ob die Pflege sie wiederfindet (`pnpm pipeline pflege-stichprobe`, `pflege-ziel1`). Die Zeile für `evals/results.md` steht in `ziel1.md`.
 
+**Trockenlauf mit ausgeblendeten Anbietern** (Plan 0101, Nachtrag 2): `gh workflow run discover.yml -f region=<region> -f ausblenden=<id,id>` zeigt, welche bekannten Anbieter das Entdecken heute selbst fände. Alles andere läuft wie echt, auch zurückgestellte und Klärfälle. Ein Lauf streut stark, also mindestens zwei; „nicht gefunden“ immer auch nach Namen in den Listen des Berichts suchen.
+
 **Entdecken-Eval** (Plan 0050, E6): misst, ob das Entdecken die 20 Anbieter der festen Stichprobe in `evals/discover.json` wiederfindet, etwa nach einer Änderung an Quellen, Suchbegriffen oder Prompts von `prompt/discover-*.md`.
 
 ```

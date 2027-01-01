@@ -72,7 +72,7 @@
  *                                               auf main (Plan 0067, E5), `gruen` oder die Nummer des roten Laufs;
  *                                               alles andere, auch leer oder ohne Option, meldet er als `ungemessen`.
  *   discover [--region <id>] [--dry-run] [--terms a,b] [--eval] [--run-dir <pfad>]
- *            [--model <name>] [--effort <stufe>]
+ *            [--ausblenden a,b] [--model <name>] [--effort <stufe>]
  *                                               Entdecken neuer Anbieter (Plan 0032, E7) je Region, ohne --region die des Netzes vgn:
  *                                               Sammelkalender, Verzeichnisse, Websuche → Vorfilter → Bewerten →
  *                                               Geocodieren → Ertragsbeweis (refreshProvider) → je Anbieter ein Commit
@@ -87,6 +87,9 @@
  *                                               evals/discover-urteile.json und der Zeile für evals/results.md.
  *                                               Eigenes Laufverzeichnis (-2, -3 …) oder --run-dir. Modell: Opus high
  *                                               für alle fünf LLM_*-Variablen, soweit nicht gesetzt.
+ *                                               --ausblenden (nur mit --dry-run, ohne --eval): diese Anbieter gelten als
+ *                                               unbekannt, sonst läuft alles wie echt, auch zurückgestellte und
+ *                                               Klärfälle; der Bericht sagt, welche der Lauf wiederfand.
  *                                               --model/--effort: Suche und Bewerten (vor LLM_*_DISCOVER).
  *   pflege [--region <id> | --netz <netz>] [--only a,b] [--dry-run] [--katalog <datei>] [--run-dir <pfad>]
  *          [--seit <tag> [--beendet a.de,b.de]]
@@ -290,7 +293,14 @@ import { fitSummary } from "./lib/github-text.ts";
 import { renderFetchReport } from "./lib/html-extract.ts";
 import { Calendars, diffInputs, InputFile, inputFile, renderInputDiff } from "./lib/input-diff.ts";
 import { budgetStateMessage } from "./lib/katalog-budget.ts";
-import { AnhaengenFile, PflegeLauf, pflegeAmpel, pflegeIssue, pflegeStateMessage } from "./lib/pflege.ts";
+import {
+  AnhaengenFile,
+  careParticipants,
+  PflegeLauf,
+  pflegeAmpel,
+  pflegeIssue,
+  pflegeStateMessage,
+} from "./lib/pflege.ts";
 import {
   drawSample,
   Gemessen,
@@ -310,6 +320,7 @@ import { fillPlaceholders } from "./lib/placeholders.ts";
 import { GAP_SAMPLE, OFFER_SAMPLE } from "./lib/quality.ts";
 import { qualityRow } from "./lib/quality-report.ts";
 import { acceptanceFor, type ProviderRaw, rawsOf } from "./lib/raw.ts";
+import { redLines } from "./lib/red-lines.ts";
 import { renderReplay, replayNights, replayReport } from "./lib/replay.ts";
 import {
   assessRun,
@@ -345,6 +356,7 @@ const { positionals, values } = parseArgs({
     region: { type: "string" },
     terms: { type: "string" },
     eval: { type: "boolean", default: false },
+    ausblenden: { type: "string" },
     "run-dir": { type: "string" },
     model: { type: "string" },
     effort: { type: "string" },
@@ -723,7 +735,7 @@ const gateEnv = () =>
     Object.entries(withoutGitEnv()).filter(([k]) => k !== "CLAUDE_CODE_OAUTH_TOKEN" && k !== "ANTHROPIC_API_KEY"),
   );
 
-/** G1 (E7.8): `data:validate` und `check:fast` grün; sonst Fehler mit den letzten Zeilen der Ausgabe */
+/** G1 (E7.8): `data:validate` und `check:fast` grün; sonst Fehler mit dem roten Schritt und Test, ersatzweise dem Ende */
 function discoverGates(): void {
   for (const script of ["data:validate", "check:fast"]) {
     try {
@@ -731,12 +743,7 @@ function discoverGates(): void {
     } catch (e) {
       const out = `${(e as { stdout?: string }).stdout ?? ""}\n${(e as { stderr?: string }).stderr ?? ""}`;
       console.error(out);
-      const tail = out
-        .split("\n")
-        .filter((l) => l.trim() !== "")
-        .slice(-3)
-        .join(" / ");
-      throw new Error(`${script} rot: ${tail}`);
+      throw new Error(`${script} rot: ${redLines(out).join(" / ")}`);
     }
   }
 }
@@ -790,6 +797,12 @@ async function discoverCmd() {
   const dryRun = values["dry-run"];
   const isEval = values.eval;
   if (isEval && !dryRun) fail("--eval nur mit --dry-run (Entdecken-Eval)");
+  const hide = values.ausblenden
+    ?.split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (hide && (!dryRun || isEval)) fail("--ausblenden nur mit --dry-run und ohne --eval");
+  if (hide?.length === 0) fail("--ausblenden ohne Katalog-ID");
   // die Stichprobe enthält Fürther Anbieter: --eval läuft immer für Nürnberg und Fürth zusammen (Plan 0050, E6)
   if (isEval && values.region) fail("--eval läuft immer für Nürnberg und Fürth zusammen, ohne --region");
   if (values.effort && !EFFORTS.some((e) => e === values.effort))
@@ -805,7 +818,7 @@ async function discoverCmd() {
     }),
   );
   const base = join(ROOT, "runs", date, "discover");
-  const runDir = values["run-dir"] ? resolve(values["run-dir"]) : isEval ? freshRunDir(base, existsSync) : base;
+  const runDir = values["run-dir"] ? resolve(values["run-dir"]) : isEval || hide ? freshRunDir(base, existsSync) : base;
   actionsOutput("run_dir", runDir);
   if (values.netz) fail("discover kennt --region, nicht --netz");
   const regions: RegionId[] = isEval
@@ -863,7 +876,15 @@ async function discoverCmd() {
             urteile: UrteileSchema.parse(readJson(DISCOVER_URTEILE)).urteile,
           },
         }
-      : {}),
+      : hide
+        ? {
+            eval: {
+              ids: hide,
+              keepState: true,
+              urteile: UrteileSchema.parse(readJson(DISCOVER_URTEILE)).urteile,
+            },
+          }
+        : {}),
     brakes: brakes.brakes,
     budgetMin,
     keyParts: { ...EXTRACT_KEY_PARTS, model: modelKey(model, effort) },
@@ -1135,10 +1156,13 @@ async function pflegeCmd() {
       fail(`--only: ${id} nimmt nicht teil (kein Anbieter, coveredBy oder skipCrawl)`);
     if (!regions.includes(p.region)) fail(`--only: ${id} liegt nicht in ${regions.join(", ")}`);
   }
-  const participants = catalog
-    .filter((p) => p.role === "anbieter" && !p.coveredBy && !p.skipCrawl && regions.includes(p.region))
-    .filter((p) => !only || only.includes(p.id))
-    .map((p) => p.id);
+  const raws = rawsOf(catalog, network, readRawDir(join(ROOT, "data", "raw")));
+  const { ids: participants, unread } = careParticipants(
+    catalog.filter((p) => p.role === "anbieter" && regions.includes(p.region) && (!only || only.includes(p.id))),
+    raws,
+  );
+  const notes = unread.length > 0 ? [`Noch von keinem Nachtlauf gelesen, erst danach dran: ${unread.join(", ")}`] : [];
+  for (const note of notes) print(note);
   const budgetMin = Number(process.env["PFLEGE_BUDGET_MIN"] || (dryRun ? PFLEGE_DRY_BUDGET_MIN : PFLEGE_BUDGET_MIN));
   if (!(budgetMin > 0)) fail(`PFLEGE_BUDGET_MIN ungültig: ${process.env["PFLEGE_BUDGET_MIN"]}`);
   // dasselbe Modell und derselbe Schlüssel wie der Nachtlauf (M2): Ziel 2 misst, was live entstünde
@@ -1177,7 +1201,7 @@ async function pflegeCmd() {
     const r = await runPflege({
       catalog,
       participants,
-      raws: rawsOf(catalog, network, readRawDir(join(ROOT, "data", "raw"))),
+      raws,
       previous: readPreviousOffers(stockFile(network)),
       states: Object.fromEntries(states.map((s) => [s.region, s] as const)),
       today: date,
@@ -1191,6 +1215,7 @@ async function pflegeCmd() {
       signal: controller.signal,
       log: print,
       modell: `${model}/${effort || "Standard"}`,
+      notes,
       ...(dryRun
         ? {}
         : {

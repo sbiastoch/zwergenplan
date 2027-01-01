@@ -118,6 +118,7 @@ const runModus = (env: Record<string, string>) => {
       INPUT_SEIT: "",
       INPUT_BEENDET: "",
       INPUT_TERMS: "",
+      INPUT_AUSBLENDEN: "",
       INPUT_EVAL: "false",
       INPUT_MODEL: "",
       INPUT_EFFORT: "",
@@ -279,8 +280,17 @@ describe("discover.yml: Eval per workflow_dispatch (Plan 0050, S2)", () => {
     expect(runModus({ INPUT_EVAL: "true" }).output).toContain("modus=trocken");
   });
 
-  it("Lauf gibt --eval, --model und --effort nur bei gesetzter Eingabe weiter", () => {
+  it("ausblenden nur trocken, ohne eval und pflege, als Liste von IDs", () => {
+    expect(runModus({ INPUT_AUSBLENDEN: "tsv-a,sofa-b" }).status).toBe(0);
+    expect(runModus({ INPUT_AUSBLENDEN: "tsv-a", INPUT_MODUS: "live" }).status).toBe(1);
+    expect(runModus({ INPUT_AUSBLENDEN: "tsv-a", INPUT_EVAL: "true" }).status).toBe(1);
+    expect(runModus({ INPUT_AUSBLENDEN: "tsv-a", INPUT_LAUF: "pflege" }).status).toBe(1);
+    expect(runModus({ INPUT_AUSBLENDEN: "tsv a; ls" }).status).toBe(1);
+  });
+
+  it("Lauf gibt --eval, --model, --effort und --ausblenden nur bei gesetzter Eingabe weiter", () => {
     const run = steps.find((s) => s.name === "Entdecken")?.run ?? "";
+    expect(run).toContain('[[ -n "$AUSBLENDEN" ]] && args+=(--ausblenden "$AUSBLENDEN")');
     expect(run).toContain('[[ "$EVAL" == true ]] && args+=(--eval)');
     expect(run).toContain('[[ -n "$MODEL" ]] && args+=(--model "$MODEL")');
     expect(run).toContain('[[ -n "$EFFORT" ]] && args+=(--effort "$EFFORT")');

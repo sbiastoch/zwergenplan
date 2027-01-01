@@ -1,0 +1,150 @@
+{
+ "version": 2,
+ "units": {
+  "kandidaten": {
+   "events": [
+    {
+     "providerId": "ev-heilig-geist-fuerth",
+     "venueId": "ev-heilig-geist-fuerth",
+     "title": "Krabbelgruppe, mittwochs 10 Uhr",
+     "summary": "Regelmäßiges Treffen der Kirchengemeinde für Eltern mit Kindern im Krabbelalter im Gemeindezentrum Heilig Geist. Kein Anmeldeverfahren im Kalender genannt.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "krabbelgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8089617",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8089617",
+     "age": {
+      "minMonths": 6,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Keine Platzangabe im Kalender"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-06T10:00"
+       },
+       {
+        "start": "2027-01-13T10:00"
+       },
+       {
+        "start": "2027-01-20T10:00"
+       },
+       {
+        "start": "2027-01-27T10:00"
+       },
+       {
+        "start": "2027-02-03T10:00"
+       },
+       {
+        "start": "2027-02-10T10:00"
+       },
+       {
+        "start": "2027-02-17T10:00"
+       },
+       {
+        "start": "2027-02-24T10:00"
+       },
+       {
+        "start": "2027-03-03T10:00"
+       },
+       {
+        "start": "2027-03-10T10:00"
+       },
+       {
+        "start": "2027-03-17T10:00"
+       },
+       {
+        "start": "2027-03-24T10:00"
+       },
+       {
+        "start": "2027-03-31T10:00"
+       },
+       {
+        "start": "2027-04-07T10:00"
+       },
+       {
+        "start": "2027-04-14T10:00"
+       },
+       {
+        "start": "2027-04-21T10:00"
+       },
+       {
+        "start": "2027-04-28T10:00"
+       },
+       {
+        "start": "2027-05-05T10:00"
+       },
+       {
+        "start": "2027-05-12T10:00"
+       },
+       {
+        "start": "2027-05-19T10:00"
+       },
+       {
+        "start": "2027-05-26T10:00"
+       },
+       {
+        "start": "2027-06-02T10:00"
+       },
+       {
+        "start": "2027-06-09T10:00"
+       },
+       {
+        "start": "2027-06-16T10:00"
+       },
+       {
+        "start": "2027-06-23T10:00"
+       },
+       {
+        "start": "2027-06-30T10:00"
+       },
+       {
+        "start": "2027-07-07T10:00"
+       },
+       {
+        "start": "2027-07-14T10:00"
+       },
+       {
+        "start": "2027-07-21T10:00"
+       },
+       {
+        "start": "2027-07-28T10:00"
+       },
+       {
+        "start": "2027-08-04T10:00"
+       }
+      ]
+     },
+     "via": "evtermine"
+    }
+   ],
+   "inputHash": "9b80d7a0be80c09fe91b8a5d53b9bc668d2669473be809966f213921fca35745",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T17:08:12+01:00",
+   "changedAt": "2027-01-01T17:08:12+01:00",
+   "sources": [
+    "evtermine"
+   ],
+   "read": {
+    "whole": "2027-01-01T17:08:12+01:00",
+    "until": "2028-01-01",
+    "excerpt": "df355200576e2e7f",
+    "lines": "amNtw779ZLx8_DTa0BNtHBIUdwMtO-eadJGJDOYdMRhzxfw7JJKuxqF9T6qtVQgAr-PFkCHQdRxtgp2IOs04xCYR5I6c8Va4D6mEIWMeJxis5ysRI4j50tgY1QXy8nNA1UrA8KRRDYI45sQxTgCDtbTPEeV5Cp14kK2Qh-BKfzZjXY-PpkVYw2MDN5l6Ei_9w8KsH7",
+    "at": [
+     "2-33"
+    ]
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ }
+}

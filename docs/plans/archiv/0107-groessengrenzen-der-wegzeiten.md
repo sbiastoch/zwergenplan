@@ -1,6 +1,6 @@
 # Plan 0107 – Größengrenzen der Wegzeiten passen zur Zahl der Orte
 
-Status: in Umsetzung
+Status: abgeschlossen, live seit cf1de7cf (2027-01-01)
 
 ## Anlass
 
@@ -55,3 +55,4 @@ Kein neues Dateiformat, keine Änderung an der App, kein Limit je Region.
 
 - `pnpm build && pnpm size` mit den Daten vom 2027-01-01 (`8417316f`): Die Werte stehen oben in der Tabelle. Byte je Zelle (roh): `vgn` 0,594, `vrr` 0,605, `oldenburg` 0,551, `potsdam` 0,582.
 - `pnpm e2e:local --affected --smoke`: grün.
+- CI 53121694547 auf `main`: grün samt „Messungen“, `meta.json` zeigt `cf1de7c`, `auto.json` kommt live auf 82 kB.

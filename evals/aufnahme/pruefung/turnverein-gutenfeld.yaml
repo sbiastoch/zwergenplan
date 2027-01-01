@@ -1,0 +1,20 @@
+anlass: "Viele Vereine bieten zur selben Zeit Eltern-Kind-Turnen an, der Ort des neuen ist noch ohne Lage"
+heute: 2027-01-07
+anbieter: TV Gutenfeld
+orte: ["Geschäftsstelle TV Gutenfeld, Marktplatz 2, 00013 Gutenfeld"]
+zwillinge:
+  - {zu: [1], anbieter: sv-steinach, titel: "Eltern-Kind-Turnen", beschreibung: "Turnen für Kinder von 1 bis 3 Jahren mit einem Elternteil", art: regelmaessig, woechentlich: [2027-01-12, 2027-07-20], von: "16:00", bis: "17:00", alter: [12, 47], ort: "Sporthalle Steinach, Am Bach 4, 00014 Steinach"}
+  - {zu: [2], anbieter: tsv-moorbach, titel: "Eltern-Kind-Turnen", beschreibung: "Klettern, Schaukeln, Singen", art: regelmaessig, woechentlich: [2027-01-14, 2027-07-22], von: "16:30", bis: "17:30", alter: [18, 47], ort: "Turnhalle Moorbach, Schulgasse 1, 00011 Moorbach"}
+angebote:
+  - {titel: "Eltern-Kind-Turnen", beschreibung: "Turnen für Kinder von 1 bis 3 Jahren mit Begleitung", art: regelmaessig, woechentlich: [2027-01-12, 2027-07-20], von: "16:00", bis: "17:00", alter: [12, 47], ort: "Turnhalle der Grundschule Gutenfeld", erwartet: neu, weil: "anderer Verein, andere Halle"}
+  - {titel: "Eltern-Kind-Turnen", beschreibung: "Zweite Gruppe", art: regelmaessig, woechentlich: [2027-01-14, 2027-07-22], von: "16:30", bis: "17:30", alter: [12, 47], ort: "Ort beim Anbieter nachsehen", erwartet: neu, weil: "anderer Verein; die Seite nennt als Ort die Halle Nord in Gutenfeld"}
+seite: |
+  ## TEXT
+  TV Gutenfeld 1902
+  Turnen für die Kleinsten
+  Eltern-Kind-Turnen für Kinder von 1 bis 3 Jahren mit Mama, Papa, Oma oder Opa
+  Dienstag 16.00 - 17.00 Uhr, Turnhalle der Grundschule Gutenfeld
+  Donnerstag 16.30 - 17.30 Uhr, Halle Nord
+  Übungsleitung: Frau Muster
+  Einstieg jederzeit möglich, zwei Mal schnuppern ist kostenlos.
+  TV Gutenfeld, Marktplatz 2, 00013 Gutenfeld

@@ -188,6 +188,12 @@ describe("dueEvents", () => {
     expect(due({ ...v, on: "2026-10-01" }, { present: ["bbbbbbbb"] })).toBeUndefined();
     expect(due({ ...v, kind: "widerspruch", on: "2026-10-01" }, { present: ["bbbbbbbb"] })).toBe("frist");
   });
+  it("wenn der andere Anbieter den Kurs nicht mehr hat, dessentwegen es draußen blieb", () => {
+    const v: Verdict = { kind: "fremd", on: "2026-11-01", against: "bbbbbbbb" };
+    expect(due(v, { present: ["bbbbbbbb"] })).toBeUndefined();
+    expect(due(v)).toBe("gegenstueck");
+    expect(due({ ...v, on: "2026-08-12" }, { present: ["bbbbbbbb"] })).toBe("frist");
+  });
   it("wenn es neben dem Angebot seitdem ein anderes zur selben Zeit gibt", () => {
     expect(due(neu, { offers: [offer({})] })).toBe("zwilling");
     expect(due(neu, { offers: [offer({ listedAt: "2026-10-05T03:00:00+02:00" })] })).toBeUndefined();
@@ -252,6 +258,14 @@ describe("settle", () => {
     expect(settle({ ...base, first, ruling: { ...first, right: "alt" } })).toMatchObject({ kind: "vorhanden" });
     expect(settle({ ...base, first, ruling: { ...first, right: "neu" } })).toMatchObject({ kind: "widerspruch" });
     expect(settle({ ...base, first: { kind: "neu", reason: "" } })).toEqual({ kind: "neu", on: TODAY, since: TODAY });
+    const o = { ...base, twins: ["cccccccc"] };
+    expect(settle({ ...o, first: { kind: "fremd", reason: "", twin: "dddddddd" } }).against).toBe("dddddddd");
+    expect(settle({ ...o, first: { kind: "fremd", reason: "" } }).against).toBe("cccccccc");
+    // welches von mehreren, sagt nur die Antwort
+    const two = { ...base, twins: ["cccccccc", "eeeeeeee"] };
+    expect(settle({ ...two, first: { kind: "fremd", reason: "" } }).against).toBeUndefined();
+    expect(settle({ ...o, first: { kind: "falsch", reason: "" } }).against).toBeUndefined();
+    expect(settle({ ...o, first: { kind: "neu", reason: "" } })).toEqual({ kind: "neu", on: TODAY, since: TODAY });
   });
 });
 

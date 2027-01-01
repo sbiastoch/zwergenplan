@@ -10,6 +10,7 @@ import {
   aggregatorFinds,
   assessResponseSchema,
   catalogId,
+  coveredByCalendar,
   directoryFinds,
   dryRunCatalogIssues,
   entryFromAssessment,
@@ -61,6 +62,18 @@ describe("normalizeUrl", () => {
 });
 
 describe("prefilter (E7.3)", () => {
+  it("Gemeinden teilen sich den Kalender: gleicher Kirchenname ist dort keine Dublette", () => {
+    const calendar = "https://www.evangelische-termine.de";
+    const [parish] = catalog.flatMap((p) => (p.role === "anbieter" ? [p] : []));
+    if (!parish) throw new Error("Fixture ohne Anbieter");
+    const known = { ...parish, name: "Ev. St. Beispiel", url: `${calendar}/ical?vid=1` };
+    const twin = find({ name: "St. Beispiel", url: `${calendar}/veranstaltungen?vid=2` });
+    const same = find({ name: "Gemeinde Beispiel", url: `${calendar}/veranstaltungen?vid=1&itemsPerPage=100` });
+    const r = prefilter([twin, same], { catalog: [known], state: emptyState("fuerth"), today });
+    expect(r.keep).toEqual([twin]);
+    expect(r.dropped).toEqual([{ find: same, grund: expect.stringContaining(known.id), bekannt: true }]);
+  });
+
   it("lässt unbekannte durch und fasst gleiche URLs im Lauf zusammen", () => {
     const r = prefilter([find(), find({ url: "https://krabbelzwerge.example.net/kurse/", quelle: "x" })], {
       catalog,
@@ -190,13 +203,40 @@ const candidate = (over: Partial<Candidate> = {}): Candidate => ({
 });
 
 describe("aggregatorFinds (E7.1)", () => {
-  it("Veranstalter ohne Katalog-Treffer mit eigener Website und Babybezug", () => {
-    const r = aggregatorFinds([candidate(), candidate({ sourceId: "2" })], catalog);
+  const home = { region: "nuernberg", isHome: true } as const;
+
+  it("jede Region bekommt ihre Funde, was keine Postleitzahl nennt, die Region des Kalenders", () => {
+    const { address: _, ...bare } = candidate();
+    const at = (name: string, where: { address?: string; town?: string } = {}) => ({
+      ...bare,
+      organizerUrl: `https://${name}.example.net`,
+      organizer: name,
+      ...where,
+    });
+    const all = [
+      at("stadt", { address: "Irgendwo 5, 90443 Nürnberg" }),
+      at("land", { town: "90579 Langenzenn" }),
+      // Straße ohne Postleitzahl: Dann entscheidet der Sitz
+      at("strasse", { address: "Hauptstraße 1", town: "90579 Langenzenn" }),
+      at("ohne"),
+    ];
+    const names = (o: Parameters<typeof aggregatorFinds>[2]) =>
+      aggregatorFinds(all, catalog, o).finds.map((f) => f.name);
+    expect(names(home)).toEqual(["stadt", "ohne"]);
+    expect(names({ region: "fuerth", isHome: false })).toEqual(["land", "strasse"]);
+    const street = aggregatorFinds(all, catalog, { region: "fuerth", isHome: false }).finds[1];
+    expect(street?.warum).toMatch(/Hauptstraße 1 90579 Langenzenn$/);
+  });
+
+  it("Veranstalter ohne Katalog-Treffer mit eigener Website und Babybezug; die Begründung nennt Ort und Anschrift", () => {
+    const there = { location: "Gemeindehaus" };
+    const r = aggregatorFinds([candidate(there), candidate({ ...there, sourceId: "2" })], catalog, home);
     expect(r.finds).toEqual([
       {
         name: "Hebammenpraxis Morgenrot",
         url: "https://morgenrot.example.net",
-        warum: "Termin „Babymassage für Eltern mit Baby“ im Sammelkalender frankenkids",
+        warum:
+          "Termin „Babymassage für Eltern mit Baby“ im Sammelkalender frankenkids, Gemeindehaus, Irgendwo 5, 90443 Nürnberg",
         quelle: "sammelkalender:frankenkids",
       },
     ]);
@@ -204,7 +244,26 @@ describe("aggregatorFinds (E7.1)", () => {
 
   it("ohne Website oder ohne Babybezug kein Kandidat", () => {
     const { organizerUrl: _, ...noUrl } = candidate();
-    expect(aggregatorFinds([noUrl, candidate({ title: "Lesung für Erwachsene" })], catalog).finds).toEqual([]);
+    expect(aggregatorFinds([noUrl, candidate({ title: "Lesung für Erwachsene" })], catalog, home).finds).toEqual([]);
+  });
+
+  it("Gemeinde ohne eigene Website: ihre Seite im Kalender; eine bekannte gibt keinen Hinweis", () => {
+    const { organizerUrl: _, ...noUrl } = candidate({ source: "evtermine", organizerId: "821" });
+    const calendarPage = "https://www.evangelische-termine.de/veranstaltungen?vid=821&itemsPerPage=100";
+    const urls = (c: Candidate) => aggregatorFinds([c], catalog, home).finds.map((f) => f.url);
+    expect(urls(noUrl)).toEqual([calendarPage]);
+    // keine brauchbare Adresse: ohne Schema, leer oder nur in einem Netzwerk
+    for (const organizerUrl of ["www.gemeinde.example.net", "http://", "https://www.facebook.com/gemeinde"])
+      expect(urls({ ...noUrl, organizerUrl })).toEqual([calendarPage]);
+    expect(urls({ ...noUrl, organizerUrl: "https://gemeinde.example.net/" })).toEqual([
+      "https://gemeinde.example.net/",
+    ]);
+    const known = {
+      ...noUrl,
+      organizer: "Familientreff Beispielhof (fiktiv)",
+      address: "Beispielstraße 1, 90402 Nürnberg",
+    };
+    expect(aggregatorFinds([known], catalog, home)).toEqual({ finds: [], hints: [] });
   });
 
   it("bekannter Anbieter mit unbekannter Seite auf seinem Host: Hinweis ohne Aktion", () => {
@@ -214,12 +273,53 @@ describe("aggregatorFinds (E7.1)", () => {
       address: "Beispielstraße 1, 90402 Nürnberg",
     });
     // die Startseite des bekannten Hosts ist kein Hinweis
-    const home = { ...known, sourceId: "9", organizerUrl: "https://www.example.org/" };
-    const r = aggregatorFinds([known, home], catalog);
+    const start = { ...known, sourceId: "9", organizerUrl: "https://www.example.org/" };
+    const r = aggregatorFinds([known, start], catalog, home);
     expect(r.finds).toEqual([]);
     expect(r.hints).toEqual([
       "familientreff-beispiel: neue Programmseite? https://example.org/familientreff/herbst (aus frankenkids)",
     ]);
+  });
+});
+
+describe("coveredByCalendar (Plan 0101, Nachtrag 1)", () => {
+  const calendar = catalog.find((p) => p.role === "aggregator");
+  const [parish] = catalog.flatMap((p) => (p.role === "anbieter" && p.region === "nuernberg" ? [p] : []));
+  if (!calendar || !parish) throw new Error("Fixture unvollständig");
+  const withCalendar: Provider[] = [{ ...calendar, adapter: "evtermine" }];
+  const pages = (...urls: string[]) => ({
+    ...parish,
+    programme: urls.map((url) => ({ url, kind: "html" as const, use: "termine" as const })),
+  });
+  const own = "https://www.evangelische-termine.de/veranstaltungen?vid=821&itemsPerPage=100";
+
+  const event = candidate({ source: "evtermine", organizerId: "821", address: parish.venues[0]?.address ?? "" });
+
+  it("nur im Kalender der Gemeinden: Die Termine holt der Adapter", () => {
+    expect(coveredByCalendar(pages(own), withCalendar, [event]).coveredBy).toBe(calendar.id);
+  });
+  it("auch wenn ein Termin keinen Ort des Eintrags findet; ohne Termine oder mit geteilter vid liest er die Seite", () => {
+    const second = {
+      id: "zweites-haus",
+      name: "Zweites Haus",
+      address: "Weitweg 7, 90402 Nürnberg",
+      geo: { lat: 49.4, lon: 11 },
+    };
+    const two = { ...pages(own), venues: [...parish.venues, second] };
+    expect(coveredByCalendar(two, withCalendar, [event]).coveredBy).toBe(calendar.id);
+    const lost = { ...event, address: "Unbekannter Weg 3, 90402 Nürnberg" };
+    expect(coveredByCalendar(two, withCalendar, [event, lost]).coveredBy).toBe(calendar.id);
+    expect(coveredByCalendar(two, withCalendar, [])).toBe(two);
+    const shared = [...withCalendar, { ...two, id: "zweiter-eintrag" }];
+    expect(coveredByCalendar(two, shared, [lost])).toBe(two);
+  });
+  it("mit eigener Terminseite, ohne Kalender im Netz oder in einem anderen Netz: unverändert", () => {
+    const both = pages(own, "https://gemeinde.example.net/gruppen");
+    expect(coveredByCalendar(both, withCalendar, [event])).toBe(both);
+    const alone = pages(own);
+    expect(coveredByCalendar(alone, [calendar], [event])).toBe(alone);
+    const elsewhere = { ...alone, region: "duesseldorf" as const };
+    expect(coveredByCalendar(elsewhere, withCalendar, [event])).toBe(elsewhere);
   });
 });
 
@@ -788,6 +888,13 @@ describe("samePageOwner (Plan 0050, E4.6; Arch-Review S3, M1)", () => {
     expect(samePageOwner({ programme: [{ url: "https://neu.example.net/kurse" }, { url: variant }] }, catalog)).toBe(
       known?.id,
     );
+  });
+  it("im Kalender der Gemeinden zählt die Gemeinde, nicht der Pfad", () => {
+    const calendar = "https://www.evangelische-termine.de";
+    const parish = { ...known, programme: [{ url: `${calendar}/ical?vid=566`, kind: "ical", use: "termine" }] };
+    const own = (vid: number) => ({ programme: [{ url: `${calendar}/veranstaltungen?vid=${vid}&itemsPerPage=100` }] });
+    expect(samePageOwner(own(566), [parish as Provider])).toBe(known?.id);
+    expect(samePageOwner(own(567), [parish as Provider])).toBeUndefined();
   });
   it("nur fremde Seiten: keine Dublette", () => {
     expect(samePageOwner({ programme: [{ url: "https://neu.example.net/kurse" }] }, catalog)).toBeUndefined();

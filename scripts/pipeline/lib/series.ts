@@ -94,8 +94,8 @@ export function icalSeries(events: readonly IcalEvent[]): string {
 
 const lines = (dates: readonly string[]) => [...new Set(dates)].filter((l) => l !== "");
 
-/** Text eines Kandidaten: seine Angaben, darunter seine Termine */
-export function candidateSeries({ occurrences, ...head }: Candidate): string {
+/** Text eines Kandidaten: seine Angaben, darunter seine Termine; ohne `town`, das nur das Entdecken braucht */
+export function candidateSeries({ occurrences, town: _town, ...head }: Candidate): string {
   const sorted = [...occurrences].sort((a, b) => a.start.localeCompare(b.start));
   return [JSON.stringify(head), ...lines(sorted.map(dateLine))].join("\n");
 }

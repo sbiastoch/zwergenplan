@@ -1,0 +1,164 @@
+{
+ "version": 2,
+ "units": {
+  "kandidaten": {
+   "events": [
+    {
+     "providerId": "ev-st-michael-fuerth",
+     "venueId": "ev-st-michael-fuerth",
+     "title": "Miniclub für Kinder von 0–3 Jahren (donnerstags)",
+     "summary": "Spiel- und Begegnungstreff für Kleinkinder bis 3 Jahre mit ihren Eltern im Gemeindehaus, bei schönem Wetter oft am Spielplatz. Vor dem ersten Besuch Kontakt aufnehmen, dann kommt der genaue Treffpunkt per WhatsApp.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "krabbelgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8087541",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8087541",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Vorher Kontakt aufnehmen (Treffpunkt per WhatsApp)"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-14T09:30",
+        "end": "2027-01-14T11:00"
+       },
+       {
+        "start": "2027-01-21T09:30",
+        "end": "2027-01-21T11:00"
+       },
+       {
+        "start": "2027-01-28T09:30",
+        "end": "2027-01-28T11:00"
+       },
+       {
+        "start": "2027-02-04T09:30",
+        "end": "2027-02-04T11:00"
+       },
+       {
+        "start": "2027-02-18T09:30",
+        "end": "2027-02-18T11:00"
+       },
+       {
+        "start": "2027-02-25T09:30",
+        "end": "2027-02-25T11:00"
+       },
+       {
+        "start": "2027-03-04T09:30",
+        "end": "2027-03-04T11:00"
+       },
+       {
+        "start": "2027-03-11T09:30",
+        "end": "2027-03-11T11:00"
+       },
+       {
+        "start": "2027-03-18T09:30",
+        "end": "2027-03-18T11:00"
+       },
+       {
+        "start": "2027-04-08T09:30",
+        "end": "2027-04-08T11:00"
+       },
+       {
+        "start": "2027-04-15T09:30",
+        "end": "2027-04-15T11:00"
+       },
+       {
+        "start": "2027-04-22T09:30",
+        "end": "2027-04-22T11:00"
+       },
+       {
+        "start": "2027-04-29T09:30",
+        "end": "2027-04-29T11:00"
+       },
+       {
+        "start": "2027-05-06T09:30",
+        "end": "2027-05-06T11:00"
+       },
+       {
+        "start": "2027-05-13T09:30",
+        "end": "2027-05-13T11:00"
+       },
+       {
+        "start": "2027-06-03T09:30",
+        "end": "2027-06-03T11:00"
+       },
+       {
+        "start": "2027-06-10T09:30",
+        "end": "2027-06-10T11:00"
+       },
+       {
+        "start": "2027-06-17T09:30",
+        "end": "2027-06-17T11:00"
+       },
+       {
+        "start": "2027-06-24T09:30",
+        "end": "2027-06-24T11:00"
+       },
+       {
+        "start": "2027-07-01T09:30",
+        "end": "2027-07-01T11:00"
+       },
+       {
+        "start": "2027-07-08T09:30",
+        "end": "2027-07-08T11:00"
+       },
+       {
+        "start": "2027-07-15T09:30",
+        "end": "2027-07-15T11:00"
+       },
+       {
+        "start": "2027-07-22T09:30",
+        "end": "2027-07-22T11:00"
+       },
+       {
+        "start": "2027-07-29T09:30",
+        "end": "2027-07-29T11:00"
+       }
+      ]
+     },
+     "via": "evtermine"
+    }
+   ],
+   "inputHash": "eda4f612c9af0c73ee9f16e7aa2d4099d0f4e79f132d4dea321e7bda7a68a337",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T17:08:12+01:00",
+   "changedAt": "2027-01-01T17:08:12+01:00",
+   "sources": [
+    "evtermine"
+   ],
+   "read": {
+    "whole": "2027-01-01T17:08:12+01:00",
+    "until": "2028-01-01",
+    "excerpt": "15ea42adcf3e1b66",
+    "lines": "miyykarRYz99RYQXy2XPOukMWvrj8tDMKokY_Uvsiw-oC_ZANi8OA3GIwZx_ANFtZ0nPvpl1CQ8Z4FWX8TyNt5lf4VYzTCmCj-Nsk_3K64J5TzOvXS-idon4HaVTvkFnsmWNOtVKpZDXQjIvWWE-qwLf7sq7WVTnmD2-znYezkDdAFJJK-wl",
+    "at": [
+     "2-26"
+    ],
+    "other": {
+     "fremd": "27-30"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ },
+ "asked": {
+  "5de723ld": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "hyMild5_qoT2"
+   }
+  }
+ }
+}

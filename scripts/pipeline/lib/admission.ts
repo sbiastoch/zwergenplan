@@ -34,6 +34,9 @@ export interface ShownOffer {
   place: string;
 }
 
+/** Angebot eines anderen Anbieters */
+export type OtherOffer = ShownOffer & { id: string; provider: string };
+
 export interface AdmissionInput {
   providerId: string;
   /** Kennung der Einheit (`lib/units.ts`), für die Kosten */
@@ -44,13 +47,19 @@ export interface AdmissionInput {
   /** `hint` der Terminseiten des Anbieters */
   hints: readonly string[];
   /** von der neuen Seite gelesen; `lines` ist die Fundstelle des Lesers */
-  candidates: ReadonlyArray<ShownOffer & { lines?: readonly number[] | undefined }>;
+  candidates: ReadonlyArray<
+    ShownOffer & {
+      lines?: readonly number[] | undefined;
+      /** dasselbe Angebot bei anderen Anbietern? (`twinsOf`) */
+      twins?: readonly OtherOffer[];
+    }
+  >;
   /** alles, was die App von diesem Anbieter ohne die neue Seite zeigt */
   known: readonly ShownOffer[];
   /** was dieselbe Seite schon beisteuert: Es steht in der Nachricht hinter `known` */
   own?: readonly ShownOffer[] | undefined;
   /** Angebote anderer Anbieter in der Nähe */
-  neighbors: ReadonlyArray<ShownOffer & { provider: string }>;
+  neighbors: readonly OtherOffer[];
   text: string;
 }
 
@@ -62,13 +71,15 @@ export interface Admission {
   reason: string;
   /** bei `vorhanden` und `widerspruch`: Index in `known` oder ein Angebot derselben Seite */
   known?: number | typeof SAME_PAGE;
+  /** bei `fremd`: ID des gleichen Angebots bei einem anderen Anbieter */
+  twin?: string;
 }
 
 export const AdmissionVerdict = z.strictObject({
   /** „A1“ */
   nr: z.string(),
   urteil: AdmissionKind,
-  /** „B3“ */
+  /** „B3“, bei `fremd` „Z1“ oder „N1“ */
   gegen: z.string().optional(),
   /** Zeilenbereiche wie „12,31-33“ */
   zeilen_tag: z.string().optional(),
@@ -113,9 +124,10 @@ export const withoutBreaks = (text: string) => text.replace(/[\u2028\u2029]/g, "
 export const jsonLine = (value: object) => withoutBreaks(JSON.stringify(value));
 
 /** Eine Zeile JSON: Titel und Beschreibung stammen von fremden Seiten und dürfen keinen Abschnitt vortäuschen */
-const entryText = (nr: string, o: ShownOffer & { provider?: string }) =>
+const entryText = (nr: string, o: ShownOffer & { provider?: string }, zu?: readonly string[]) =>
   jsonLine({
     nr,
+    ...(zu ? { zu } : {}),
     ...(o.provider ? { anbieter: o.provider } : {}),
     titel: o.title,
     beschreibung: o.summary,
@@ -166,6 +178,26 @@ function pageOf(input: AdmissionInput, maxChars: number): Page {
   return { lines, shown: kept };
 }
 
+/** Nur, wenn es solche gibt: Alle anderen Nachrichten bleiben so, wie sie gemessen sind */
+const TWINS = `## Gleicher Titel und gleicher Beginn bei anderen Anbietern
+Das zeigt die App schon; \`zu\` nennt die gelesenen Angebote, denen es gleicht. Ist es dasselbe Angebot, ist das gelesene \`fremd\` mit \`gegen\` (etwa „Z1“), auch wenn die Seite keinen anderen Veranstalter nennt: Sonst stünde es doppelt in der App. Findet es an einem anderen Ort statt, ist es ein eigenes Angebot, denn viele Vereine bieten zur selben Zeit das Gleiche an. Über Angebote, die unter keinem \`zu\` stehen, sagt dieser Abschnitt nichts.`;
+
+/** jeder einmal, in der Reihenfolge der Nummern Z1, Z2 … */
+const twinsIn = (candidates: AdmissionInput["candidates"]): OtherOffer[] => [
+  ...new Map(candidates.flatMap((c) => (c.twins ?? []).map((t) => [t.id, t] as const))).values(),
+];
+
+function twinLines(candidates: AdmissionInput["candidates"]): string[] {
+  return twinsIn(candidates).map((t, n) => {
+    const to = candidates.flatMap((c, i) => (c.twins?.some((x) => x.id === t.id) ? [`A${i + 1}`] : []));
+    return entryText(`Z${n + 1}`, t, to);
+  });
+}
+
+/** in der Reihenfolge der Nummern N1, N2 … */
+const neighborsIn = ({ neighbors, candidates }: AdmissionInput): OtherOffer[] =>
+  neighbors.filter((n) => candidates.some((c) => isParallel(c, n)));
+
 export function admissionMessage(input: AdmissionInput, maxChars = MAX_TEXT): string {
   const { lines, shown } = pageOf(input, maxChars);
   const page: string[] = [];
@@ -174,18 +206,22 @@ export function admissionMessage(input: AdmissionInput, maxChars = MAX_TEXT): st
     else if (page.at(-1) !== "[…]") page.push("[…]");
   });
   const list = (items: string[]) => items.join("\n") || "(keine)";
-  const neighbors = input.neighbors.filter((n) => input.candidates.some((c) => isParallel(c, n)));
+  const twins = twinLines(input.candidates);
   return [
     `Heute ist ${WEEKDAYS[isoWeekday(input.today) - 1]}, der ${formatGermanDate(input.today)}.`,
     `## Anbieter\n${jsonLine({ name: input.provider, orte: input.places, hinweise: input.hints })}`,
     `## Angebote der neuen Seite\n${list(input.candidates.map((o, i) => entryText(`A${i + 1}`, o)))}`,
     `## Bestand des Anbieters\n${list(input.known.map((o, i) => entryText(`B${i + 1}`, o)))}`,
-    `## Andere Anbieter in der Nähe, zur selben Zeit\n${list(neighbors.map((o, i) => entryText(`N${i + 1}`, o)))}`,
+    `## Andere Anbieter in der Nähe, zur selben Zeit\n${list(neighborsIn(input).map((o, i) => entryText(`N${i + 1}`, o)))}`,
+    ...(twins.length > 0 ? [`${TWINS}\n${list(twins)}`] : []),
     `## Text der neuen Seite\n${page.join("\n")}`,
   ].join("\n\n");
 }
 
-/** Steigt, wenn sich Nachricht oder Belegprüfung ändern; steckt im Hash der Messzeilen (`evals/aufnahme.md`) */
+/**
+ * Steigt, wenn sich Nachricht oder Belegprüfung ändern; steckt im Hash der Messzeilen (`evals/aufnahme.md`). Der Abschnitt
+ * `TWINS` zählt nicht: Fragen ohne ihn blieben gleich, und die mit ihm sind eigene Fälle
+ */
 export const ADMISSION_EPOCH = 1;
 
 /** Mehr Zeilen belegen nichts Bestimmtes mehr */
@@ -245,12 +281,22 @@ export function readAdmissions(input: AdmissionInput, response: unknown, maxChar
   const outer = Outer.safeParse(response);
   const items = outer.success ? outer.data.urteile : [];
   const page = pageOf(input, maxChars);
+  const lists: Readonly<Record<string, readonly OtherOffer[]>> = {
+    Z: twinsIn(input.candidates),
+    N: neighborsIn(input),
+  };
+  const otherAt = (nr = "") =>
+    /^[ZN][1-9]\d*$/.test(nr) ? lists[nr.slice(0, 1)]?.[Number(nr.slice(1)) - 1] : undefined;
   return input.candidates.map((offer, i): Admission => {
     const mine = items.filter((x) => numberOf(x) === `A${i + 1}`);
     if (mine.length !== 1) return unclear(mine.length === 0 ? "kein Urteil" : `${mine.length} Urteile`);
     const parsed = AdmissionVerdict.safeParse(mine[0]);
     if (!parsed.success) return unclear("Urteil ungültig");
     const v = parsed.data;
+    const twin = otherAt(v.gegen);
+    // „vorhanden“ bei einem anderen Anbieter heißt hier `fremd`
+    const isElsewhere = v.urteil === "vorhanden" && offer.twins?.some((t) => t.id === twin?.id);
+    if (twin && (v.urteil === "fremd" || isElsewhere)) return { kind: "fremd", reason: v.grund, twin: twin.id };
     if (v.urteil === "vorhanden" || v.urteil === "widerspruch") {
       const known = /^B[1-9]\d*$/.test(v.gegen ?? "") ? Number(v.gegen?.slice(1)) - 1 : -1;
       if (!input.known[known]) return unclear(`${v.urteil}: ${v.gegen ?? "nichts"} steht nicht im Bestand`);

@@ -68,6 +68,66 @@
     {
      "providerId": "vhs-zirndorf",
      "venueId": "vhs-zirndorf-volkhardtstrasse-3",
+     "title": "Kleine Schätze selbst gemacht – eigene Bernsteinkette (Groß-/Eltern-Kind)",
+     "summary": "Eltern oder Großeltern und Kind fertigen gemeinsam eine individuelle Bernsteinkette als Unikat. Die Materialkosten werden im Kurs abgerechnet.",
+     "category": "buehne",
+     "topics": [
+      "kreativ"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "Materialkosten 12 € pro Kette",
+     "url": "https://www.vhs-zirndorf.de/p/junge-vhs-familie",
+     "sourceUrl": "https://www.vhs-zirndorf.de/p/junge-vhs-familie",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung im Online-Warenkorb"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-06T14:00",
+        "end": "2027-03-06T15:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "vhs-zirndorf",
+     "venueId": "vhs-zirndorf-volkhardtstrasse-3",
+     "title": "Für einen Lieblingsmenschen – Kreativzeit mit Mama oder Papa",
+     "summary": "Gemeinsamer Eltern-Kind-Workshop zum Vater- oder Muttertag: Zusammen basteln und gestalten, jedes Team nimmt sein Werk mit nach Hause.",
+     "category": "buehne",
+     "topics": [
+      "kreativ",
+      "vaeter",
+      "muetter"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "26 € pro Elternteil-Kind-Paar; jedes weitere Kind 12 € (inkl. Material)",
+     "url": "https://www.vhs-zirndorf.de/p/junge-vhs-familie",
+     "sourceUrl": "https://www.vhs-zirndorf.de/p/junge-vhs-familie",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung über den Warenkorb"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-24T10:00",
+        "end": "2027-04-24T11:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "vhs-zirndorf",
+     "venueId": "vhs-zirndorf-volkhardtstrasse-3",
      "title": "(Groß-)Eltern-Kind-Kurs: Mosaikspaß für Groß und Klein",
      "summary": "Eltern oder Großeltern und Kind gestalten gemeinsam ein Mosaikbild und einen Gartenstecker; Vorkenntnisse sind nicht nötig. Materialkosten werden bar an die Kursleitung gezahlt.",
      "category": "buehne",
@@ -92,118 +152,51 @@
        }
       ]
      }
-    },
-    {
-     "providerId": "vhs-zirndorf",
-     "venueId": "vhs-zirndorf-volkhardtstrasse-3",
-     "title": "Kleine Schätze selbst gemacht – eigene Bernsteinkette (Groß-/Eltern-Kind)",
-     "summary": "Eltern oder Großeltern und Kind fertigen gemeinsam eine individuelle Bernsteinkette als Unikat. Die Materialkosten werden im Kurs abgerechnet.",
-     "category": "buehne",
-     "topics": [
-      "kreativ"
-     ],
-     "format": "einmalig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "price": "Materialkosten 12 € pro Kette",
-     "url": "https://www.vhs-zirndorf.de/p/junge-vhs-familie",
-     "sourceUrl": "https://www.vhs-zirndorf.de/p/junge-vhs-familie",
-     "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung im Online-Warenkorb"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-03-06T14:00"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "vhs-zirndorf",
-     "venueId": "vhs-zirndorf-volkhardtstrasse-3",
-     "title": "Kunterbunte Ostereier – filzen (für Groß-/Eltern und Kinder)",
-     "summary": "Eltern und Kinder filzen Styroporeier mit bunter Filzwolle und verzieren sie mit Pailletten. Die Materialkosten für ein Kind und einen Erwachsenen sind im Preis enthalten.",
-     "category": "buehne",
-     "topics": [
-      "kreativ"
-     ],
-     "format": "einmalig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "price": "28 € (1 Kind und 1 Erwachsener); jedes weitere Kind 15 €",
-     "url": "https://www.vhs-zirndorf.de/p/junge-vhs-familie",
-     "sourceUrl": "https://www.vhs-zirndorf.de/p/junge-vhs-familie",
-     "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung im Online-Warenkorb"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-03-12T15:30"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "vhs-zirndorf",
-     "venueId": "vhs-zirndorf-volkhardtstrasse-3",
-     "title": "Für einen Lieblingsmenschen – Kreativzeit mit Mama oder Papa",
-     "summary": "Gemeinsamer Eltern-Kind-Workshop zum Vater- oder Muttertag: Zusammen basteln und gestalten, jedes Team nimmt sein Werk mit nach Hause.",
-     "category": "buehne",
-     "topics": [
-      "kreativ",
-      "vaeter",
-      "muetter"
-     ],
-     "format": "einmalig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.vhs-zirndorf.de/p/junge-vhs-familie",
-     "sourceUrl": "https://www.vhs-zirndorf.de/p/junge-vhs-familie",
-     "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-04-24T10:00"
-       }
-      ]
-     }
     }
    ],
-   "inputHash": "5283352b5186fbd95a2efc6b451875401416a3f89aca794d48f6bb7de248dd03",
+   "inputHash": "738e6b64e9b53e8467b299bf35788f1ce8d4b4874ba318c074dd016c1d27f574",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
-   "changedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-01T17:08:12+01:00",
+   "changedAt": "2027-01-01T17:08:12+01:00",
    "read": {
-    "whole": "2027-01-01T10:01:45+01:00",
+    "whole": "2027-01-01T17:08:12+01:00",
     "until": "2028-01-01",
-    "excerpt": "3187a1e272f4d0c3",
+    "excerpt": "f316dfd218a84eaa",
     "lines": "gj_Jt0wB7KFTtcVVHj1HBzraoxS9C1J8Ya4AJ8Ya4Ab0tmEhnKknuyR9KlFebWzsKT32JajCmDYKWUR9KlFeY44kn0xyz7h2b0tmEhul7FHQE6-Zd22yIm35F7i1d08m2anWTWSMZumKcqsByFWHbWQgDkHe-4CB742BNPC2WZQzAiACFeZDX2YlnsQiG5uAYXxsb_tFU6a8-zHyPhB-d1Uc2_SQWbvle5ArsxSdV5adkcyQ-8YPx04yY0GkkoSXQIkoSXQIoYtEQt_dS6ZO8uwQTetQXKZ4WpRMjB287xiV-0UGIQQiG5uATqvhj1k4EKY0ewtN958jUw84sE0XdoFVdliGcmmd-Vp9n4wOKMw4NUXRjV9b-8YPx064v8X5koSXQIkoSXQIoYtEQt_dS6ZOMvWl5Mb5UjxVPSqbxp20feu_XStha4QiG5uATqvhj1AIlQMs3HKx9nEFWqBuIb_UPlEdCF3ILKAT3xiNxl3QXewrUufIOTDF1Vs_cr-8YPx0uSEf-1koSXQIkoSXQIoYtEQt_dS6ZOI9C4fa89GqfLWZQzAi-jpVFbXStha4QiG5uA4r3llbbEpoLLrf89w7Au8VtydNSCmv_IPmEe14XD3lAHhtq5YjWOZM73JBJMe8WTSpoi8JzGjTWofwkNekB6-8YPx0c2BWpHkoSXQIkoSXQIoYtEQt_dS6ZOTom-hv0GavaSaJkhc7cFnTeh-0UGIQQiG5uAI5OBRa62_dZl0Y08Q4TV0psyQXCo_i-8YPx0Rs4aJUkoSXQIkoSXQIoYtEQt_dS6ZOR4iP_PnYAb_HaJkhc7yf6e72-0UGIQQiG5uAIr1fEqc78KXhS2emVRyYvf8hpJdpT-MWmYLfWAuY1uzso-NThEXf7_4MV0dZBs_a-C-8YPx0UTiLfxkoSXQIkoSXQIoYtEQt_dS6ZO0V1FlZue-be3aJkhc7e60bFakOEGLxQiG5uAI5OBRauTjm7SOIdBFVNO2wKV3vS9PbjohSdIVGzkP0VJ1ttWZm4acg2kpxYCa5814YtKpuWe3kfmfT-8YPx0EOAQZHkoSXQIkoSXQIoYtEQt_dS6ZOiyMJNgIpaWWaaJkhc7U3vbfE-0UGIQQiG5uAI5OBRabsAQPyVbcUTT0f8zyfpvWRJC-8YPx0xNcrYEkoSXQIkoSXQIoYtEQt_dS6ZOR4iP_PnYAb_HaJkhc7U3vbfE-0UGIQQiG5uAIr1fEqc78KXhS2emVRyYvf8hpJdpT-MWmYLfWAuY1uzso-NThEXf7_4MV0dZTmd9ql-8YPx0UTiLfxkoSXQIkoSXQIoYtEQt_dS6ZOu-_cO2F_rBQKWpRMjBkt6hwsyONWnuQiG5uAI5OBRajuXyomjVFfevLNDTdSU5nWbkAst9DU--u2Vl_q55Syx6PhtS-8YPx0EOuwg-koSXQIkoSXQIoYtEQt_dS6ZO2cIIfoHVlx4faJkhc7CEajMQkOEGLxQiG5uAQFdjQZChHXf91OHiMbfpjLIN9U3Iy42RiGk3RmY1wOT6pRUHJWs5rtOWuiVCvc0otFDomvMc-8YPx0dhHvFXkoSXQIkoSXQIoYtEQt_dS6ZOgWGWQeMe8AheWZQzAipkpHxdz10RJPQiG5uAYYVlIrNelcSAcLjUxHcByFDDUEvxzaeaOA55BNhI3BDi3Hu8Nb6TyB-8YPx0Cr8yRPkoSXQIkoSXQIoYtEQt_dS6ZOHV6L5uMaB2zDaJkhc7Zs1ZSX-0UGIQQiG5uA8UWObQb0hN33seX0pRg18qJ1lF73_DAEQEIoJyG4jKo-8mOjWq-xXMReQwLRgVVuXtjyRwnK7b1FQbszBQsoh1SaR3UcWKxTj8Ean1jh6-jAdM19WlajGxutkwN1ptgM53s4NBxLXr-8YPx0tGRsztkoSXQIkoSXQIoYtEQt_dS6ZOMvWl5Mb5UjxVPSqbxpgpfurvXStha4QiG5uATqvhj1AIlQMs3HKx9nEFWqBuIb_UPlEdCF3ILKAT3xiNxl3QXewrUufIOTDFJuCfTw-8YPx0uSEf-1koSXQIkoSXQIoYtEQt_dS6ZOI9C4fa89GqfLWZQzAiVnjd8NXStha4QiG5uA4r3llbbEpoLLrf89w7Au8VtydNSCmv_IPmEe14XD3lAHhtq5YjWOZM73JBJMe8WTSpoi8JzGjTWofwjr2l13-8YPx0c2BWpHkoSXQIkoSXQIoYtEQt_dS6ZOqc3ds8xwLP8QaJkhc7-6KzcG8GfVQrQiG5uATcqh_o0GH-PRSE1hlukTGULXzLAvQz2idajLz80ygK593zMNp2BUSBJFxi0rSZivym-8YPx0Lz_63MkoSXQIkoSXQIoYtEQt_dS6ZOIjC6C3mRI3XdWpRMjBmO7AZPX2YlnsQiG5uA6BExZ6QyC33ecagrP5BTDtsMo7GfFy8jlMATwotuEaqC_3Ef-8YPx09lLybskoSXQIkoSXQIoYtEQt_dS6ZOH4GSktyhjoUNaJkhc70rp_tmkOEGLxQiG5uAI5OBRa3XXhbkSlcsBlbuFMPApDTgm9ShSgSt-8YPx0jLSa9LkoSXQIkoSXQIoYtEQt_dS6ZO8uwQTetQXKZ4WpRMjB44jtxw-0UGIQQiG5uATqvhj1moVaA_ewtN958jUw84sE0XdoFVdliGcmmd-Vp9n4wOKMw4NUNjlJiv-8YPx064v8X5koSXQIkoSXQIoYtEQt_dS6ZO_pPjLaozdZ3UWZQzAiiZ06KAyONWnuQiG5uATqvhj1ka0ABQ346gVtbMrq7NNv8OGeSVuT-jazgo5xfi0lodtVaStxXWyh3LstSUzL1t_C-lWej1Nz-8YPx0mR9CVkkoSXQIkoSXQIoYtEQt_dS6ZOj1vBMb1aUpRn",
     "days": "29,49,71,94,120,137,160,185,202,225,246,270,291,326,349,375,398,418,436,458",
     "at": [
-     "27-46",
-     "158-182",
+     "27-45",
      "183-199",
-     "223-243",
-     "416-433"
+     "416-433",
+     "158-182"
     ],
     "other": {
-     "ab-3": "69-157,200-222,244-415,456-480",
+     "ab-3": "69-157,200-415,456-480",
      "ohne-kind": "47-68,434-455",
-     "kein-kinderangebot": "481-482"
+     "kein-kinderangebot": "482"
     },
     "details": {
-     "https://www.vhs-zirndorf.de/kurs/junge-vhs-familie/kinderturnen-fuer-unsere-kleinsten-von-2-5-jahren-mit-einem-eltern-grosselternteil/kleine-entdecker-ganz-gross-in-bewegung/27F%206101%20Z": "862gMgiI"
+     "https://www.vhs-zirndorf.de/kurs/junge-vhs-familie/kinderturnen-fuer-unsere-kleinsten-von-2-5-jahren-mit-einem-eltern-grosselternteil/kleine-entdecker-ganz-gross-in-bewegung/27F%206101%20Z": "862gMgiI",
+     "https://www.vhs-zirndorf.de/kurs/junge-vhs-familie/fit-durch-die-schwangerschaft-sanfte-fitness-fuer-werdende-muetter/bleiben-sie-aktiv-waehrend-der-schwangerschaft-mit-gezielten-uebungen-fuer-mehr-beweglichkeit-und-wohlbefinden-ideal-zur-vorbereitung-auf-die-geburt/27F%201412%20Z": "ECI-13nh",
+     "https://www.vhs-zirndorf.de/kurs/junge-vhs-familie/freies-bewegungsspiel-entdecken-austoben-mit-einfachen-materialien-im-offenen-raum/ohne-druck-dafuer-mit-viel-freude-fuer-kinder-von-3-bis-5-jahren/27F%206110%20Z": "o3ve-cZ7",
+     "https://www.vhs-zirndorf.de/kurs/junge-vhs-familie/selbstverteidigung-fuer-mehr-sicherheit-und-selbstbewusstsein-fuer-kinder-von-8-bis-12-jahren/mit-wing-tsun-und-kickboxen-lernen-die-kinder-sich-selbst-zu-verteidigen-und-staerken-gleichzeitig-ihre-persoenlichkeit-spiel-und-spass-kommen-dabei-nicht-zu-kurz/27F%206134%20Z": "g1qDUMIk",
+     "https://www.vhs-zirndorf.de/kurs/junge-vhs-familie/kunterbunt-durch-die-faschingszeit-kreativwerkstatt-fuer-kinder/fuer-kinder-ab-8-jahren/27F%206211%20Z": "Txowv4Ft",
+     "https://www.vhs-zirndorf.de/kurs/junge-vhs-familie/toepfern-grosseltern-elterntag-mit-kindern-ab-4-jahren-gemeinsam-kreativ-sein/erleben-sie-gemeinsam-mit-ihrem-kind-oder-enkelkind-einen-kreativen-tag-in-der-toepferei/27F%202323%20Z": "HZeSzNFY",
+     "https://www.vhs-zirndorf.de/kurs/junge-vhs-familie/gross-eltern-kind-kurs-mosaikspass-fuer-gross-und-klein/gemeinsam-wunderschoene-kunstwerke-gestalten-dabei-kreative-familienzeit-erleben/27F%202121%20Z": "9ocY-1cM",
+     "https://www.vhs-zirndorf.de/kurs/junge-vhs-familie/kleine-schaetze-selbst-gemacht-unsere-eigene-bernsteinkette/gross-eltern-kind-workshop/27F%202132%20Z": "TqpzGDAX",
+     "https://www.vhs-zirndorf.de/kurs/junge-vhs-familie/toepfern-grosseltern-elterntag-mit-kindern-ab-4-jahren-gemeinsam-kreativ-sein/erleben-sie-gemeinsam-mit-ihrem-kind-oder-enkelkind-einen-kreativen-tag-in-der-toepferei/27F%202324%20Z": "QG_P49aC",
+     "https://www.vhs-zirndorf.de/kurs/junge-vhs-familie/kunterbunte-ostereier-filzen-und-verzaubern/kreativer-osterbastelspass-fuer-gross-eltern-und-kinder/27F%206220%20Z": "_E7XasZe",
+     "https://www.vhs-zirndorf.de/kurs/junge-vhs-familie/rettungshundestaffel-zirndorf-ein-blick-hinter-die-kulissen/echte-teamarbeit-faszinierende-einblicke-fuer-erwachsene-und-kinder-ab-5-jahren-in-begleitung-eines-erwachsenen/27S%207305%20Z": "xkH9Swe-",
+     "https://www.vhs-zirndorf.de/kurs/junge-vhs-familie/mehr-als-ein-spiel-das-stadion-wie-es-sonst-niemand-sieht/faszination-sportpark-ronhof-ein-exklusiver-blick-hinter-die-kulissen-und-ein-besonderes-erlebnis-nicht-nur-fuer-fussballfans/27F%207302%20Z": "wVkZ8EtT",
+     "https://www.vhs-zirndorf.de/kurs/junge-vhs-familie/kleine-helfer-ganz-gross-workshop/erste-hilfe-fuer-kinder-von-7-13-jahren-spielerisch-lernen-mutig-handeln-und-echte-alltagshelden-werden/27S%206100%20Z": "FZquPejw",
+     "https://www.vhs-zirndorf.de/kurs/junge-vhs-familie/freies-bewegungsspiel-entdecken-austoben-mit-einfachen-materialien-im-offenen-raum/ohne-druck-dafuer-mit-viel-freude-fuer-kinder-von-3-bis-5-jahren/27S%206112%20Z": "ec_UjuvA",
+     "https://www.vhs-zirndorf.de/kurs/junge-vhs-familie/selbstverteidigung-fuer-mehr-sicherheit-und-selbstbewusstsein-fuer-kinder-von-8-bis-12-jahren/mit-wing-tsun-und-kickboxen-lernen-die-kinder-sich-selbst-zu-verteidigen-und-staerken-gleichzeitig-ihre-persoenlichkeit-spiel-und-spass-kommen-dabei-nicht-zu-kurz/27S%206134%20Z": "rvBHTW_Y",
+     "https://www.vhs-zirndorf.de/kurs/junge-vhs-familie/erlebnisbauernhof-engelhardt-ein-blick-hinter-die-kulissen/ein-aufregender-eltern-kind-nachmittag-auf-dem-bauernhof-fuer-kinder-im-kindergartenalter-3-6-jahre-und-einem-eltern-oder-grosselternteil/27S%207301%20Z": "FMLzstUf",
+     "https://www.vhs-zirndorf.de/kurs/junge-vhs-familie/farbe-trifft-schrift-aquarellkunst-und-kreative-schriftzuege-fuer-gross-eltern-und-kinder-ab-8-jahren/gestalte-gemeinsam-mit-aquarellfarben-und-brushos-kleine-meisterwerke/27S%206224%20Z": "-jKVPHa3",
+     "https://www.vhs-zirndorf.de/kurs/junge-vhs-familie/fuer-einen-lieblingsmenschen-kreativzeit-mit-mama-oder-papa/papa-mama-kind-workshop-zum-vater-oder-muttertag/27S%202131%20Z": "-iWV-0k_",
+     "https://www.vhs-zirndorf.de/kurs/junge-vhs-familie/fit-durch-die-schwangerschaft-sanfte-fitness-fuer-werdende-muetter/bleiben-sie-aktiv-waehrend-der-schwangerschaft-mit-gezielten-uebungen-fuer-mehr-beweglichkeit-und-wohlbefinden-ideal-zur-vorbereitung-auf-die-geburt/27S%201412%20Z": "ylGswvpf",
+     "https://www.vhs-zirndorf.de/kurs/junge-vhs-familie/hawaiianischer-tanz-hula-fuer-kinder-von-6-bis-10-jahren-tanzen-wie-auf-hawaii-mit-viel-freude-und-fantasie/mit-froehlicher-musik-und-erzaehlenden-handgesten-tauchen-wir-ein-in-eine-bunte-welt-voller-rhythmus-und-lebensfreude/27S%206110%20Z": "Y5IEnVCw"
     }
    },
    "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
@@ -273,5 +266,9 @@
     "text": "04OW0gRbzoa8"
    }
   }
+ },
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "nirgends"
  }
 }

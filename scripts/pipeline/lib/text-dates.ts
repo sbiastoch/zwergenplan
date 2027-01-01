@@ -423,7 +423,8 @@ const WEEKDAY_NAMES = [
 }));
 const WEEKDAY_SPAN =
   /(?<!\p{L})((?:mo|di|mi|do|fr|sa|so)\p{L}*)\.?\s*(?:[-–—]|bis)\s*((?:mo|di|mi|do|fr|sa|so)\p{L}*)/giu;
-const DAILY = /(?<!\p{L})(?:täglich|werktags|wochentags|jeden tag)(?!\p{L})/iu;
+const DAILY =
+  /(?<!\p{L})(?:täglich|werktags|wochentags|(?:alle|jede)\p{L}*\s+(?:wochen|werk|arbeits)?tage?n?)(?!\p{L})/iu;
 
 /** Wochentage, die mit Namen dastehen (1 = Montag): ausgeschrieben, als Kürzel, in „Mo–Fr“ */
 export function namedWeekdays(text: string): Set<number> {

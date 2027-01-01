@@ -72,6 +72,11 @@ Es gilt `pnpm verify`. E2E entfällt (Workflow, Pipeline, Doku), ebenso `/browse
 | 53072808683 (2027-01-01) | potsdam, Etappe 1 | 17 von 17 Anbietern | 2 Seiten | 83 Min., 7.749 Abrufe, 3 Websites offen |
 | 53076996418 (2027-01-01) | vrr, Etappe 1 | 41 Anbieter | 10 Seiten | 91 Min., 13.242 Abrufe, 18 Websites offen |
 | 53084414533 (2027-01-01) | potsdam, Etappe 2 | 3 Anbieter mit offenen Websites | 1 Seite | 84 Min., dieselben 3 Websites offen |
+| 53105875734 (2027-01-01) | oldenburg, Etappe 3 | 3 Anbieter mit offenen Websites | 0 Seiten | 84 Min., 889 Abrufe, 2 Websites offen |
+| 53118592926 (2027-01-01) | oldenburg, Etappe 4 | 10 Anbieter | 0 Seiten | 93 Min., 4.197 Abrufe, 5 Websites offen |
+| 53127824088 (2027-01-01) | potsdam, Etappe 6 | 4 Anbieter mit offenen Websites | 0 | 85 Min., 3.245 Abrufe, 2 Websites offen |
+| 53131552959 (2027-01-01) | oldenburg, Etappe 5 | 5 Anbieter mit offenen Websites | 1 Seite | 85 Min., 1.367 Abrufe, 4 Websites offen |
+| 53114490370 (2027-01-01) | potsdam, Etappe 5 | Anbieter mit offenen Websites und drei neue | 16 Seiten, alle wieder entfernt | 90 Min. |
 
 Der Lauf brachte nichts. Eine Gemeinde verlinkt einen Download ohne Dateiendung (`?sdm_process_download=1`), dahinter liegt ein PDF mit 3,7 MB. Der Seitenfinder zerlegte es als HTML, und das hielt den ganzen Prozess an, über drei Stunden ohne eine Zeile im Log. Seit `a66a9745` erkennt er Dateien am Inhalt: Ein PDF wird gelesen, alles andere übergangen. Zur Kontrolle liefen die 13 Websites, die damals offen waren, noch einmal: gut 1.200 Seiten in 400 Sekunden, kein Stillstand.
 
@@ -102,6 +107,12 @@ Beide falschen stammen aus einer älteren Ausgabe, obwohl es eine neuere gab. Di
 
 Bestand danach 155 → 156 und 118 → 121, keine ID verloren.
 
+**Pflege `potsdam`, Etappe 5:** Alle 16 Seiten gehörten zu drei Anbietern, die kurz vorher in den Katalog kamen und noch von keinem Nachtlauf gelesen waren (Nikolaisaal, Groß Glienicke, Pfingstberg). Ohne Vergleichsstand sah jede Seite ihrer Website neu aus, beim Nikolaisaal jedes einzelne Konzert. Der Nachtlauf danach zeigt 129 → 153 Angebote, und jedes davon stammt von den Programmseiten aus dem Katalog. Die 16 Seiten sind deshalb wieder draußen, ohne Eintrag unter `abgelehnt`: Was der Anbieter schon zeigt, schlägt die Pflege nicht wieder vor. Seitdem wartet ein neuer Anbieter mit der Pflege, bis ihn ein Nachtlauf gelesen hat (`careParticipants`). Geprüft sind die 24 neuen Angebote gegen die Websites. Eines stimmt nicht: „Malanka“ heißt Kleinkindkonzert, empfohlen ist es ab 5 Jahren. Das steht nur auf der Seite des Konzerts, der Katalog nennt sie jetzt als `detail`.
+
+**Pflege `oldenburg`, Etappe 4:** Nichts angehängt, aber „Mama + Baby Workout“ beim GVO Oldenburg verworfen, weil unser eigener Hinweis im Katalog nur die Krabbel- und Turngruppen zuließ. In allen Berichten der Pflege seit dem 31.12. nach demselben Grund gesucht: Bei YogaKitchen Düsseldorf fehlten so sechs Kurse „Bodyfit nach der Schwangerschaft“, zu denen laut Website das Baby mitkommt. Beide Seiten stehen jetzt mit passendem Hinweis im Katalog. Zu Recht verworfen sind das Café für Alleinerziehende und das Familienfrühstück der AGB, die Seite nennt dort keine kleinen Kinder. Die allgemeine Ursache steht in `docs/ideas.md`, „Hinweise im Katalog verwerfen passende Kurse“.
+
+**Nachtläufe `vrr` danach** (53111464287 und 53115137160): 870 → 949 → 934 Angebote. Im ersten fehlten 58 Kursseiten des ASG-Bildungsforums, weil die Website nicht antwortete. Kurse für Ältere standen dadurch ohne Alter in der App. Der zweite las sie nach und nahm 17 Kurse heraus. Alle sind laut Website ab 3 Jahren oder älter.
+
 **Pflege `vrr`, Etappe 1, und `potsdam`, Etappe 2**, ebenso geprüft:
 
 | Anbieter | Neu | Urteil |
@@ -117,7 +128,32 @@ Bestand danach 155 → 156 und 118 → 121, keine ID verloren.
 
 Bestand danach 822 → 855 und 121 → 129, keine ID verloren. Die Januartermine der AGB standen auch auf ihrer bekannten Seite; der Nachtlauf hatte sie in derselben Nacht verloren (Plan 0103, Nachtrag 1). In Potsdam fand die Pflege außerdem eine Krabbelgruppe der Kirchengemeinde am Pfingstberg, die noch kein Anbieter war.
 
+**Pflege `oldenburg`, Etappe 2**, ebenso geprüft:
+
+| Anbieter | Neu | Urteil |
+|---|---|---|
+| stadtteiltreff-kreyenbrueck-gemeinwesenarbeit (3 Seiten) | „Griffbereit“ an fünf Orten, Stillcafé, „Spiel, Spaß und Bewegung“, Café mit Kinderwagen an weiteren Orten | richtig; von der Liste der Cafés fehlten zuerst die Orte anderer Träger, seit `87b28f2c` verlangt ein Hinweis alle |
+| olantis-schwimmschule (2 Seiten) | Babyschwimmen mittwochs 9:15, 11:00, 15:15 und 16:00, Familiensauna | richtig; die Buchungsseite nennt nur den Kurs am Freitag |
+| evangelische-familien-bildungsstaette-oldenburg (2 Seiten) | Café Kinderwagen unterwegs; dazu vier Treffs von einer Seite, die der Katalog schon kannte | richtig, bis auf das Ende des Frühstückstreffs (12 statt 11 Uhr, `docs/ideas.md`) |
+| dsc-oldenburg-e-v | nichts Neues | dieselbe Gruppe wie auf der bekannten Seite, ohne Dublette |
+
+Bestand danach 156 → 177, keine ID verloren.
+
+**Pflege `potsdam`, Etappe 6:** Nichts angehängt, und das stimmt. 101 Kandidaten, davon 63 deckungsgleich: fast alles Einzeltermine von „Baby-Kirchen-Lieder-Singen“ in Groß Glienicke und der Krabbelgruppe am Pfingstberg, die beide in der App stehen. Die übrigen sind Konzerte, Christenlehre und Amtliches. Der Richter wurde für jeden Einzeltermin neu gefragt. Offen sind Groß Glienicke (145 Adressen) und die Städtische Musikschule (3.063): Ihr gehört nur ein Teil von potsdam.de, gelesen wird die ganze Website, samt Abfallkalender und Amtsblatt (`docs/ideas.md`).
+
+**Pflege `oldenburg`, Etappe 5:** Eine Seite angehängt, „Offenes Café für Groß und Klein“ im Stadtteiltreff Dietrichsfeld (dienstags 14:30 bis 16:30 Uhr, Kinderbetreuung für die Kleinsten). Auf der Website so bestätigt, im Bestand ohne Dublette, 221 → 222 Angebote. Zu Recht abgelehnt ist die Gruppe des Oldenburger Turnerbunds, die nur das Jahresheft 2021 nennt.
+
+Dabei fiel auf: Für nappydancers las der Lauf 486 Seiten **fremder** Anbieter auf kikudoo.com, und 1.209 Adressen waren noch offen. Liegt ein Profil direkt unter der Wurzel einer Buchungsplattform, hielt `inScope` (`lib/site-scope.ts`) die ganze Plattform für seine Website. Seit `35627d25` zählt dort nur das Profil und was darunter liegt. Das gilt auch im Entdecken (`findScope`). Ob es bauchherzfamilie in Fürth traf, wie der Commit-Text behauptet, ist nicht belegt: Welche 41 Adressen dort offen blieben, hält der Bericht nicht fest, und gescheitert ist sie an Seiten, die nur den Cookie-Hinweis zeigten (Plan 0106).
+
+Der erste Stand warf beim Fortsetzen zu viel weg, darunter das eigene Profil von mama-macht und 26 Seiten der Potsdamer Dachseite. Seit dem Folge-Commit entfällt nur, was auf einer Plattform neben dem Profil liegt: 1.197 Adressen bei nappydancers, sonst keine. Mit dem ersten Stand lief keine Pflege.
+
+**Oldenburg nach Etappe 3 und dem Nachtlauf 53111294067:** 119 weitere Seiten der EFB, des Stadtteiltreffs Kreyenbrück und von nappydancers brachten nichts Neues, 56 davon zeigten bekannte Angebote, 61 keine für kleine Kinder. Der Bestand liegt bei 221 Angeboten von 20 Anbietern. Darin stehen die acht neuen Sportvereine und der btb mit allen Gruppen und Café mit Kinderwagen oder Bobbycar an elf Orten.
+
 **Dabei gefunden:** Eigene Seiten mit `use: info` galten als bekannt, obwohl der Nachtlauf sie nicht liest. Von 82 zeigten 20 Termine mit Kleinkindbezug, auf dreien fehlten Angebote in der App. Die Pflege prüft jetzt auch sie und hängt sie als Terminseite an. Der erste Stand davon (`903ba6c0`) verwarf eine solche Seite beim Push wieder, weil `appendAgain` den Info-Eintrag für dieselbe Seite hielt; das fand der Architektur-Review, bevor er live ging. Zwei Seiten, die laut Katalognotiz nur wiederholen, was anderswo steht, sind abgelehnt (Sternenhaus, Musikzwerge beim Mutherstudio). „Winterspielplatz“ und „Indoorspielplatz“ gelten jetzt als Kleinkindbezug (`relevance.ts`). Das wirkt auch im Nachtlauf: Solche Termine aus Sammelkalendern kommen nun bis zum Modell, das sie prüft. Gemessen ist diese Wirkung nicht.
+
+**Pflege `vrr` vom 1.1.2027** (53125470167): 51 Anbieter, acht Seiten angehängt, alle bei den Familienzentren der Diakonie, 934 → 947 Angebote. **Alle 13 neuen waren Dubletten** von Kursen der efa. Sechs Übersichtsseiten nennen die efa nicht als Veranstalterin und stehen jetzt unter `abgelehnt`, Benrath und Oberkassel lesen ihre Kursseiten mit dem Hinweis auf die efa. Nach dem kurzen Nachtlauf (53145455680) sind zehn der 13 weg. Die letzten drei hält der Einbruchschutz eine Nacht zurück, danach fallen sie von selbst weg. Derselbe Nachtlauf brachte sechs Kurse mit Baby bei YogaKitchen, 945 Angebote. Ursache und Abhilfe: Nachtrag 3.
+
+Drei weitere Anhänge lehnte G1 ab, obwohl sie in Ordnung waren: Ein Unit-Test (`heavy.test.ts`) fiel auf dem ausgelasteten Runner um. Betroffen waren zwei Seiten der SFD ’75 („Fit mit Baby“, „Bambinis in Action“) und eine des ASG-Bildungsforums („Saturday Family Time“). Der Test ist seit `9b7b17f8` ohne Wettlauf. Die nächste Etappe prüft die Seiten erneut.
 
 **Was die Pflege nicht finden kann, am 1.1.2027 von Hand geschlossen.** Die Pflege sucht nur auf Websites, die der Katalog kennt. Ein Vergleich mit Verzeichnissen zeigte drei Lücken davor:
 
@@ -134,6 +170,112 @@ In Fürth kam dazu, dass das Entdecken zuletzt im Oktober 2026 live lief: 16 zur
 
 Nicht übernommen: Treffs, deren Zeiten nur im Familien-Navigator stehen (städtische Familienzentren in Düsseldorf). Dessen Texte und Termine nutzen wir nicht (Plan 0042, N1 und N2).
 
+## Nachtrag 1 (2027-01-01): Kirchengemeinden aller Dekanate
+
+**Befund.** Die meisten evangelischen Gemeinden tragen ihre Krabbelgruppen in evangelische-termine.de ein. Der Adapter `evtermine` fragt dort je Stichwort nur das Dekanat Nürnberg ab (`region: 507`). Ein Abgleich aller Kleinkindtermine dort mit dem Katalog ergab:
+
+- Die Stadt und der Landkreis Fürth haben ein eigenes Dekanat (503). Dreizehn Gemeinden mit Krabbel- und Eltern-Kind-Gruppen oder Minigottesdiensten fehlen ganz. Keine ev. Gemeinde in Fürth steht im Katalog.
+- Auch drei Gemeinden der Stadt Nürnberg fehlen: Großgründlach gehört zum Dekanat Erlangen (502), Katzwang und Kornburg zu Schwabach (509).
+- Je Stichwort holt der Adapter höchstens 1000 Termine und blättert nicht. „eltern-kind“ und „mutter-kind“ liefern über diese Dekanate mehr als 2500, denn die Suche findet auch jedes „Kind“. Was danach kommt, fehlt ohne Meldung.
+- Das Entdecken fragt nur Sammelkalender der eigenen Region. Alle drei stehen unter `nuernberg`, also bekam Fürth nie einen Fund aus ihnen.
+- Gemeinden ohne Website im Kalender übergeht das Entdecken. In Fürth sind das Maria Magdalena, St. Johannis, Oberasbach, Langenzenn und Puschendorf.
+
+**Entscheidungen**
+
+- **E7 – Vier Dekanate:** Die Stichwort-Abfragen gehen mit `region=507,503,502,509`. Wilhermsdorf gehört zu einem fünften (506, Neustadt an der Aisch), liegt aber außerhalb der bbox. Die Kommaliste hat der Dienst im Test angenommen: Die Antwort enthält Termine aller genannten Dekanate. Die Abfragen je bekannter Gemeinde (`vid`) laufen ohne `region`, sonst fände der Nachtlauf eine Gemeinde eines anderen Dekanats nicht.
+- **E8 – Blättern bis zum Ende:** `pageID` zählt hoch, bis eine Seite nichts Neues mehr bringt. Eine kürzere Seite beendet es nicht, denn liefert der Dienst eines Tages höchstens 500 je Seite, fehlte der Rest wieder ohne Meldung. Der Preis ist eine Abfrage mehr je Stichwort. Eine weitere Obergrenze gibt es nicht (Plan 0102).
+- **E9 – Ort oder Sitz:** Die Dekanate reichen über unser Gebiet hinaus. Gefiltert wird wie bisher nach dem Ort des Termins (`isInOurArea`). Fehlt er, zählt jetzt der Sitz der Gemeinde (`_user_CITY`, `_user_ZIP`); bisher kam ein Termin ohne Ort immer durch, was bei einem Dekanat kaum schadete. Nennt der Kalender eine Stadt ohne Postleitzahl, gilt die Ortsliste `OUR_TOWNS`. Postleitzahl und Ort bekommt das Entdecken in einem eigenen Feld (`town`). In die Anschrift kommen sie ohne Straße nicht: Sie stünde sonst in der Eingabe des Modells, und der Nachtlauf läse die Gruppen neu.
+- **E10 – Sammelkalender des ganzen Netzes:** Das Entdecken einer Region fragt alle Sammelkalender ihres Netzes und bekommt daraus nur, was nach der Postleitzahl bei ihr stattfindet (`regionOfCode`). Was keine nennt, geht an die Region, bei der ein Kalender im Katalog steht. So bewertet Fürth nicht noch einmal, was Nürnberg gehört. Die Region des Eintrags folgt wie bisher aus seinen Orten (`entryRegion`).
+- **E11 – Gemeinde ohne Website:** Fund-Adresse ist dann ihre Seite im Kalender, `https://www.evangelische-termine.de/veranstaltungen?vid=<vid>&itemsPerPage=100`; von selbst zeigte sie nur 20 Termine. Die Seite nennt keine Anschrift, deshalb stehen Ort und Anschrift des Termins in der Begründung des Funds, die das Bewerten liest. Im Kalender erkennt das Entdecken eine Gemeinde allein an ihrer `vid` (`urlIdentity`): gleiche `vid` heißt bekannt, auch mit anderem Pfad (`ical?vid=…`), und die Regel „gleicher Host, ähnlicher Name“ gilt dort nicht. Sonst hielte es St. Johannis in Fürth für St. Johannis in Nürnberg. Das gilt für Katalog, `abgelehnt`, zurückgestellte und Klärfälle.
+- **E12 – Die Gemeinden kommen gleich von Hand in den Katalog**, elf davon mit `coveredBy: et-dekanat-nuernberg`. Ihre Termine liefert dann allein der Adapter, der ihre `vid` ganz abfragt. Ganz abgefragt werden auch die beiden anderen: Ihr Kalender steht als Info-Seite im Katalog, und die 13 Stichwörter träfen nicht jede Gruppe („Familiencafé“).
+  - *Verworfen: zusätzlich die Website der Gemeinde als Terminseite.* Zwei Quellen für dieselbe Gruppe ergeben im Bestand doppelte Angebote (Melanchthonkirche, CVJM Gostenhof, St. Jobst und St. Johannis, geprüft am 1.1.2027). Die Websites von elf Gemeinden nennen keine Gruppe im Gebiet, die nicht auch im Kalender steht.
+  - *Zwei Ausnahmen ohne `coveredBy`:* In Obermichelbach stehen Mini-Club und Entdecker-Club nur auf der Website, in Oberasbach der Eltern-Kind-Treff von St. Lorenz und eine Krabbelgruppe von St. Stephanus nur im Gemeindebrief. Diese Seiten werden gelesen. In Obermichelbach sind sie auf die Gruppen begrenzt, die im Kalender fehlen. In Oberasbach kommt auch die Gruppe am Mittwochvormittag aus dem Heft, denn der Kalender nennt sie nur bis Anfang Februar; bis dahin steht sie doppelt da. Die Kalenderseite steht als `use: info` im Katalog: Über ihre `vid` ordnet der Nachtlauf die übrigen Gruppen weiter zu, ohne sie doppelt zu lesen.
+  - *Zwei Einträge brauchen einen Hinweis ans Modell:* In Zirndorf steht eine Gruppe im Kalender, die nur für Bewohner einer Unterkunft ist, in Ammerndorf die Gruppen aus Großhabersdorf. Der `hint` einer Programmseite erreichte das Modell bei `coveredBy` bisher nie, denn für Kandidaten strich `unitExcerpt` alle Seitenhinweise. Bei `coveredBy` sind die Kandidaten die einzige Quelle, also gelten dort jetzt die Hinweise der Kalenderseite. Kein früherer Eintrag mit `coveredBy` hat einen, deshalb liest die Änderung nichts neu. *Verworfen: `availability.how` oder der `hint` eines Orts.* Beides käme an, beschreibt aber etwas anderes.
+  - *Folge:* An der Pflege nimmt ein Anbieter mit `coveredBy` nicht teil. Eine Gruppe, die eine Gemeinde künftig nur auf ihrer Website nennt, fehlt dann. Das gilt schon für die heutigen Einträge und steht in `docs/ideas.md`.
+- **E13 – Auch das Entdecken setzt `coveredBy`:** Stehen alle Terminseiten eines neuen Anbieters im Kalender der Gemeinden, trägt der Eintrag bei der Aufnahme `coveredBy` auf den evtermine-Kalender seines Netzes (`coveredByCalendar`). Sonst läse der Nachtlauf die Kalenderseite und bekäme dieselben Termine noch einmal als Kandidaten. Bewiesen wird der Ertrag vorher an der Kalenderseite. Der erste Nachtlauf ersetzt deren Lesung durch die Kandidaten.
+- **E14 – Ausfälle stehen im Bericht:** Der Bericht des Entdeckens nennt unter „Hinweise“, welcher Kalender oder welche Abfrage ausfiel. Die Regionen eines Netzes teilen sich einen Abruf.
+
+| Gemeinde | `vid` | Im Katalog |
+|---|---|---|
+| Großgründlach, St. Laurentius | 1141 | `ev-grossgruendlach` |
+| Katzwang | 996 | `ev-katzwang` |
+| Kornburg | 995 | `ev-kornburg` |
+| Ammerndorf und Großhabersdorf | 820 | `ev-ammerndorf-grosshabersdorf`, nur Ammerndorf |
+| Oberasbach | 3338 | `ev-oberasbach`, dazu der Gemeindebrief |
+| Fürth, Heilig Geist | 803 | `ev-heilig-geist-fuerth` |
+| Fürth, St. Johannis (Burgfarrnbach) | 813 | `ev-st-johannis-burgfarrnbach` |
+| Fürth, St. Michael | 796 | `ev-st-michael-fuerth` |
+| Fürth, St. Paul | 817 | `ev-st-paul-fuerth` |
+| Obermichelbach | 829 | `ev-obermichelbach`, dazu die Website |
+| Stein, Martin Luther | 832 | `ev-stein-martin-luther` |
+| Veitsbronn | 828 | `ev-veitsbronn` |
+| Zirndorf, St. Rochus | 830 | `ev-zirndorf-st-rochus` |
+| Langenzenn | 821 | nein: außerhalb von `FUERTH_BBOX` (ADR 0029) |
+| Puschendorf | 825 | nein: außerhalb von `FUERTH_BBOX` (ADR 0029) |
+| Fürth, Maria Magdalena | 802 | nein: Der Kalender nennt jeden Freitag eine Krabbelgruppe, auch an Neujahr, die Website sagt, dass zurzeit keine stattfindet. Gesperrt in `data/discover/fuerth.json` (`abgelehnt`, nur diese Adresse) |
+
+Den Westen des Landkreises aufzunehmen braucht eine größere bbox und ein neues ADR (`docs/ideas.md`, „Westlichen Landkreis Fürth aufnehmen“). Mit Langenzenn, Puschendorf und Großhabersdorf gibt es dafür jetzt drei Gemeinden mit laufenden Gruppen.
+
+**Andere Städte.** Drei weitere Landeskirchen betreiben dieselbe Software unter eigener Adresse. Geprüft am 1.1.2027 mit denselben Stichwörtern:
+
+- Düsseldorf (`termine.ekir.de`): keine Gruppe für Kinder unter 3.
+- Potsdam (`www.ekbo-termine.de`): die Krabbelgruppe am Pfingstberg, die der Katalog hat, und das Baby-Kirchen-Lieder-Singen in Groß Glienicke, das fehlt und von Hand dazukommt.
+- Oldenburg (`termine.kirche-oldenburg.de`): vor allem die Kurse der Ev. Familien-Bildungsstätte, die der Nachtlauf von deren Website liest.
+
+Den Adapter dafür auf mehrere Adressen zu erweitern lohnt sich für ein einziges fehlendes Angebot nicht.
+
+**Umsetzung:** `scripts/pipeline/lib/sources/evtermine.ts` (`evtermineQueries`, `allPages`, `parishCalendar`), `io/sources.ts`, `lib/our-area.ts` (`regionOfCode`), `lib/units.ts` (`unitExcerpt`), `lib/url.ts` (`urlIdentity`), `lib/klaerfall.ts`, `lib/discover.ts` (`isTwin`, `aggregatorFinds`, `coveredByCalendar`, `prefilter`, `matchesProvider`), `io/discover.ts`. Tests: Blättern samt Wiederholung, Abfragen, Sitz statt Ort, Fund ohne Website, gleicher Kirchenname, gleiche `vid` mit anderem Pfad, Kalender des Netzes und nur ein Abruf, Ausfälle im Bericht, Zuteilung nach Postleitzahl, `coveredBy` bei der Aufnahme, Hinweis der Kalenderseite. Dazu die dreizehn Katalogeinträge aus der Tabelle, die Sperre für `vid` 802 und Name und Notiz des Sammelkalenders (die ID bleibt).
+
+**Gemessen** mit dem neuen Code (damals noch mit dem Dekanat 506) gegen den Dienst am 1.1.2027: 103 Sekunden für 49 Abfragen, keine Warnung, 97 Kandidaten. Alle dreizehn Gemeinden bekommen ihre Termine. Übrig bleiben neun Funde: drei für Nürnberg, sechs für Fürth, keiner doppelt. Darunter sind Häuser ohne Gruppe für Kleinkinder (Kino, Stadtakademie); die verwirft wie bisher das Bewerten. Langenzenn, Puschendorf und Roßtal liegen außerhalb der bbox, Maria Magdalena fällt als Fund des Kalenders über `abgelehnt` weg; ihre Website findet die Websuche trotzdem (Nachtrag 2).
+
+**Risiko.** Mehr Abfragen und mehr Seiten heißt: Öfter scheitert eine davon. Der Adapter gilt dann als teilweise ausgefallen, und alle Anbieter, die an ihm hängen, behalten in dieser Nacht ihren Stand (`adapterFailure`). Verloren geht nichts, nur kommen ihre neuen Termine eine Nacht später. Die nächste Nacht fragt neu.
+
+**Abnahme**
+
+1. `pnpm verify` grün, `/arch-review` ohne Blocker, CI auf dem Branch grün. Geräte-Specs trifft die Änderung keine (`node scripts/e2e-select.ts`); die beiden Smoke-Specs, die `data/discover/` auswählt, fährt die CI.
+2. Die Änderung trifft den Abruf (`lib/sources/`). Nach Plan 0104, Stufe 5, Schritt (d) bekommt sie vor `main` beides, auf dem Branch für `vgn`: den Abrufvergleich (`modus=vergleich`) und den vollen Schattenlauf (`modus=trocken`, `neu_lesen=alle`). Erwartet: Im Vergleich ändert sich nur die Einheit `kandidaten`, und der Schattenlauf verliert keine ID, deren Ursache diese Änderung ist. Im Schattenlauf fehlen die nicht öffentliche Spielgruppe in Zirndorf und die Gruppen in Großhabersdorf (E12).
+3. Ein Trockenlauf des Entdeckens für Fürth auf dem Branch: Kein Fund aus Nürnberg wird bewertet, keine der dreizehn Gemeinden und nicht Maria Magdalena. Das Ergebnis kommt hierher.
+4. Nach `main`: Nachtlauf `vgn` mit `only` auf die dreizehn Gemeinden. Jede zeigt mindestens ein Angebot, und keine andere ID geht verloren. `montessori-kita-fuerth-krabbelgruppe` läuft mit: Sie hat dieselbe Anschrift wie Maria Magdalena und darf deren Freitagsgruppe nicht bekommen. Jedes neue Angebot wird einmal mit dem Kalender verglichen: Ort, Tag, Uhrzeit, Alter und ob es öffentlich ist. Umgekehrt steht jede öffentliche Gruppe für unter Dreijährige, die der Kalender unter den dreizehn `vid`s nennt, in der App. Die Tabelle dazu kommt hierher.
+
+**Stand der Abnahme (2027-01-01):** Der Abrufvergleich (Lauf 53117288029, Commit `6d3b2768`) fand 50 von 300 Einheiten nicht gleich. Auf diese Änderung gehen nur solche vom Typ `kandidaten` und die neuen Seiten von Oberasbach und Obermichelbach zurück. Der Rest sind andere Katalogänderungen dieses Tages, eine Störung und die gesperrte Seite in Vach. Der anschließende Schattenlauf der 37 betroffenen Anbieter verlor keine ID. Alle dreizehn Gemeinden zeigen Angebote, und jede öffentliche Gruppe des Kalenders steht mit Tag und Uhrzeit darunter. Es fehlen wie gewollt die Spielgruppe der Unterkunft in Zirndorf, die Gruppe in Großhabersdorf und der Gottesdienst eines Kindergartens. Daraus korrigiert: Im Gemeindebrief Oberasbach steht für St. Stephanus eine Krabbelgruppe am Mittwochnachmittag, die der Kalender nicht kennt. Der Hinweis hätte sie ausgeschlossen, jetzt nennt er alle drei Gruppen des Hefts. Der Nachtlauf aus Abnahme 4 nimmt die drei später korrigierten Einträge `vhs-zirndorf`, `vhs-suedlicher-landkreis-fuerth` und `asv-veitsbronn-siegelsdorf` gleich mit, ein eigener Lauf dafür entfällt.
+
+**Voller Schattenlauf (53127048142, Commit `09ab06d4`, 284 Seiten ganz gelesen, 79 Min.):** 538 → 567 Angebote, 12.526 → 13.321 Termine. Alle dreizehn Gemeinden zeigen Angebote (28 zusammen), dazu kommen ASV Veitsbronn mittwochs 15:45 Uhr und der Nachhaltigkeitstreff im Mütterzentrum Fürth. Spielgruppe der Unterkunft und Großhabersdorf fehlen wie gewollt. Eine ID fällt weg: `i937le1l`, Ostereier filzen der vhs Zirndorf, laut Kursseite für 5 bis 16 Jahre. Ursache ist der engere Hinweis im Katalog, nicht diese Änderung. Abnahme 2 ist damit erfüllt.
+
+Zwei Angebote kamen zu Unrecht dazu oder blieben. Für beide ist danach ein Hinweis im Katalog geschärft; ob er wirkt, prüft der Nachtlauf aus Abnahme 4:
+- Der Minigottesdienst des Kindergartens Sonnenschein (St. Michael, montags 10:30 Uhr) stand diesmal doch darin, unter einem Titel ohne den Kindergarten. Dass er nur für dessen Gruppen ist, sagt der Kalender nicht ausdrücklich. Im Zweifel kommt nichts Neues dazu.
+- Der Mosaikkurs der vhs Zirndorf blieb, obwohl seine Kursseite „3 bis 99 Jahre“ nennt.
+
+**Abnahme 4, Nachtlauf auf `main` (53162327958, 2027-01-01): erfüllt.** 538 → 563 Angebote, 12.526 → 13.352 Termine. Alle dreizehn Gemeinden zeigen Angebote, zusammen 25. Die Montessori-Kita hat nur ihre eigene Gruppe. Einzige verlorene ID ist wie im Schattenlauf `i937le1l` (Ostereier). Der Kindergarten-Gottesdienst ist weg. Zum Vergleich wurde der Kalender der Gemeinden ohne Vorauswahl abgefragt, 5.132 Termine:
+
+- **App gegen Kalender:** Tag, Uhrzeit, Ort und Zahl der Termine stimmen bei jedem Angebot aus dem Kalender. Weniger sind es nur, wo der Kalender über den Horizont hinausreicht.
+- **Kalender gegen App:** Wie gewollt fehlen die Spielgruppe der Unterkunft in Zirndorf, die Krabbelgruppe in Großhabersdorf, der Minigottesdienst von Katzwang (er ist in Schwabach) und Familiengottesdienste ohne Alter. **Zu Unrecht fehlte „Kirche Kunterbunt“ in Großgründlach** (viermal im Jahr, „Kinder von 0-12 und deren Begleitpersonen“): Die Vorauswahl verlangte hinter der Spanne das Wort „Jahre“. Hinter „Kinder von“ geht es jetzt ohne (`UNDER_THREE`, `lib/relevance.ts`). Unter 9.070 Terminen aller 37 Gemeinden kommen dadurch genau zwei Reihen dazu, diese und ein ökumenischer Kindergottesdienst für 0 bis 10 Jahre. Ob sie in die App gehören, entscheidet das Lesen in der nächsten Nacht.
+- **Offen:** Die Mittwochsgruppe in Oberasbach steht doppelt da, aus Kalender und Gemeindebrief (`docs/ideas.md`, „Dieselbe Gruppe aus Kalender und eigener Seite“). Der Mosaikkurs der vhs Zirndorf blieb trotz Hinweis. Seine Kursseite nennt „3 bis 99 Jahre“; der Schritt „Lücken“ las das, verwarf die Angabe als „erst ab 36 Monaten“ und ließ den Kurs stehen (`docs/ideas.md`).
+
+**Rückweg:** Code und Katalog gehen zusammen zurück. Ohne die Abfragen dieses Nachtrags bekämen die Gemeinden außerhalb des Dekanats Nürnberg keine Termine mehr, und die Hinweise aus E12 kämen nicht an. `id` und `publicId` der dreizehn Einträge kommen dann nach `abgelehnt`, damit sie nie neu vergeben werden.
+
+### Review zu Nachtrag 1, Runde 1 (2027-01-01) – Verdict: Überarbeiten
+
+- **B1, übernommen:** Maria Magdalena wäre über ihre Kalenderseite wieder aufgenommen worden. Gesperrt über `abgelehnt`.
+- **M1, übernommen:** Die Kalenderseite zeigte nur 20 Termine und keine Anschrift (E11). Dazu ein Trockenlauf des Entdeckens (Abnahme 3).
+- **M2, abgelehnt:** Gemeinden mit eigener Website sollten deren Seite statt `coveredBy` bekommen. Zwei Quellen für dieselbe Gruppe haben im Bestand nachweislich doppelte Angebote erzeugt, und nur zwei der Gemeinden nennen auf der Website oder im Gemeindebrief eine zusätzliche Gruppe; die werden dort gelesen (E12). Übernommen ist die Tabelle der Gemeinden.
+- **M3, M4, M5, übernommen:** Vergleich über die `vid` (E11), Zuteilung nach Postleitzahl (E10), Abrufvergleich und Schattenlauf (Abnahme 2).
+- **Minor, alle übernommen:** Ende des Blätterns (E8), Ortsliste ohne Postleitzahl (E9), Risiko, `matchesProvider` mit derselben Regel, Doku.
+
+### Review zu Nachtrag 1, Runde 2 (2027-01-01) – Verdict: Überarbeiten
+
+- **B1, übernommen:** Die Hinweise an den Kalenderseiten von Zirndorf und Ammerndorf erreichten das Modell nicht. Behoben in `unitExcerpt`, belegt wird es im Schattenlauf (E12, Abnahme 2).
+- **M1, übernommen:** Vom Entdecken aufgenommene Gemeinden ohne Website wären doppelt gelesen worden (E13).
+- **M2, übernommen:** Jedes neue Angebot wird mit dem Kalender verglichen (Abnahme 4).
+- **M3, übernommen:** Der Rückweg widersprach sich.
+- **Minor, alle übernommen:** Ausfälle im Bericht und ein Abruf je Netz (E14), Dekanat 506 gestrichen (E7), Ende der Sperre für `vid` 802 als Restpunkt in `docs/ideas.md`, „dreizehn Einträge“ klargestellt, Auswahl der E2E-Specs genannt (Abnahme 1).
+
+### Architektur-Review zu Nachtrag 1 (2027-01-01) – Verdict: Nacharbeit nötig, kein Blocker
+
+- **M1, behoben:** Ohne Straße stand neu „90579 Langenzenn“ in der Anschrift und damit in der Eingabe des Modells, ohne dass `INPUT_EPOCH` stieg. Der Ort steht jetzt in `town`, das nur das Entdecken liest. Die Eingabe bleibt wie bisher.
+- **M2, geprüft:** Die gesperrte Gemeinde Maria Magdalena wird im Nachtlauf keinem Anbieter zugeordnet, auch nicht der Montessori-Kita im selben Haus. Der Kalender nennt für ihre Termine weder Straße noch Koordinate (`matchCandidate` gegen den Katalog dieses Stands). Abnahme 4 prüft es live.
+- **M3, behoben:** Die Turnhalle Sack liegt laut fuerth.de in der Sacker Hauptstraße 42, eingetragen war das Vereinsgelände. Beim CVJM Zirndorf nennt die Gruppenseite den Gruppenraum des Vereins, das Vereinshaus steht auf der Startseite.
+- **Minor, alle behoben:** dieselbe Regel für die `vid` an allen Stellen, 506 auch im Katalog gestrichen, Tests für Aufnahme, folgende Nacht und ausgefallenen Kalender, Doku.
+
 ## Review (2026-12-31) – Verdict: Freigabe mit Änderungen
 
 Keine Blocker.
@@ -147,3 +289,152 @@ Keine Blocker.
 ## Architektur-Review (2026-12-31) – Verdict: OK
 
 Keine Blocker, kein Major. Behoben: Der Zähler unklarer Orte geht auch ohne Orte in den Beweis (1), Treffer des Geocoders stehen im Zustand der Region, damit der Nachtlauf nicht noch einmal fragt (2), Test für die Orte im Messbuild (3), `docs/architecture.md` (5). Punkt 4, ein Kurs an einem unklaren Ort, der schon auf einer anderen Seite steht, liegt in `docs/ideas.md`.
+
+## Nachtrag 2: Trockenlauf des Entdeckens mit ausgeblendeten Anbietern (2027-01-01)
+
+**Anlass.** In Fürth fehlten 21 Anbieter, die von Hand recherchiert und mit `dd4e728d` aufgenommen wurden. Der Nutzer will wissen, welche davon das heutige Entdecken selbst findet, wenn sie im Katalog fehlen. Alte Trockenläufe geben einen Teil der Antwort: Acht Läufe vom 18.10. bis 12.12.2026 hätten zusammen 16 der 21 aufgenommen, nie aber `koki-landkreis-fuerth`, `tsv-sack-eltern-kind-turnen`, `bauchherzfamilie`, `ev-st-katharina-seukendorf` und `ev-st-matthaeus-vach`. Die Läufe streuen stark, `vhs-zirndorf` und `cvjm-zirndorf-eltern-kind-gruppe` kamen je nur in einem vor. Seither sind Quellen und Grenzen anders (kikudoo, Plan 0102, Wegweiser der Stadt Fürth, alle Dekanate), ein Lauf damit fehlt.
+
+Das vorhandene Entdecken-Eval (`--eval`, Plan 0050, E6) kann es nicht: Es läuft immer für Nürnberg und Fürth mit seiner festen Stichprobe. Außerdem leert es vorher `zurueckgestellt` und `klaerfaelle`. Das macht heute keinen Unterschied, weil alle 16 Zurückgestellten in Fürth wieder fällig sind, würde eine spätere Messung aber verfälschen.
+
+**Änderung.** `pipeline discover` bekommt `--ausblenden <id,id>`, der Workflow `discover.yml` die gleichnamige Eingabe.
+
+- Erlaubt nur mit `--dry-run` (Modus `trocken`), ohne `--eval` und nicht mit `lauf=pflege`. Die Werte sind eine Komma-Liste von Katalog-IDs, geprüft per Muster im Job `modus`, in der CLI gegen den Katalog.
+- Im Lauf gelten diese Anbieter als unbekannt, mit derselben Mechanik wie im Eval (`hideProviders`). Suchbegriffe, Quellen und Zustand sind die eines echten Laufs (`eval.keepState`).
+- Der Bericht ist der des Evals: je ausgeblendetem Anbieter Ausgang, Stufe und Quelle, dazu alles, was der Lauf zusätzlich aufnähme. Er heißt „Trockenlauf“ und bietet keine Zeile für `evals/results.md` an, denn die Zahlen sind nicht vergleichbar.
+- Der Lauf wartet wie jeder Lauf des Entdeckens in der Spur seines Netzes (ADR 0068) und schreibt nichts nach `data/`. Die Eval-Gruppe nutzt er nicht, denn deren Sperre wiese ihn neben einem Nachtlauf ab. Er belegt die Spur bis zu 330 Minuten, startet also erst nach dem Nachtlauf des Tages.
+
+**Start** (zweimal, weil ein Lauf allein stark streut; der erste belegt zugleich Abnahme 3 aus Nachtrag 1):
+
+Der zweite Lauf startet erst nach dem Nachtlauf aus Nachtrag 1, Abnahme 4, und nach den Messungen zu Plan 0098, die dieselben Websites abfragen. So hält er weder den Schattenlauf noch `main` noch den Monatslauf auf. Er läuft noch ohne Änderungen aus Plan 0106.
+
+```
+gh workflow run discover.yml --ref <branch> -f lauf=entdecken -f modus=trocken -f region=fuerth \
+  -f ausblenden=sofa-stein,koki-landkreis-fuerth,familienzentrum-zirndorf,vhs-zirndorf,vhs-suedlicher-landkreis-fuerth,vhs-veitsbronn,musikschule-zirndorf,bibertbad-babyschwimmen,asv-fuerth-eltern-kind-turnen,tsv-stein-1875,tsv-sack-eltern-kind-turnen,asv-veitsbronn-siegelsdorf,cvjm-zirndorf-eltern-kind-gruppe,kath-st-johannes-oberasbach,kath-christkoenig-fuerth,montessori-kita-fuerth-krabbelgruppe,diakonie-fuerth,bella-und-familie,bauchherzfamilie,ev-st-katharina-seukendorf,ev-st-matthaeus-vach
+```
+
+**Nicht-Ziele.** Keine neue Quelle, kein anderer Suchbegriff, keine Änderung am Live-Lauf. Ob daraus eine regelmäßige Messung wird, entscheidet der eigene Plan zur Vollständigkeit. Ein echter Lauf ohne `region` durchsucht auch Nürnberg; was die Nürnberger Suche in Stein oder Oberasbach fände, fehlt in diesem Trockenlauf.
+
+**Dateien.** `scripts/pipeline/cli.ts`, `scripts/pipeline/io/discover.ts`, `scripts/pipeline/lib/discover.ts`, `.github/workflows/discover.yml`, dazu Tests, `docs/architecture.md` und der Skill `babyevents-nuernberg`.
+
+**Abnahme.**
+1. Test: Mit `keepState` bleibt ein zurückgestellter Kandidat draußen und ein offener Klärfall ist Quelle, ohne wird der Zurückgestellte geprüft; der ausgeblendete Anbieter steht im Bericht, die Zeile für `evals/results.md` nicht.
+2. Test: Der Workflow weist `ausblenden` mit `live`, mit `eval`, mit `pflege` und mit ungültigen Zeichen ab.
+3. `pnpm verify` und die Branch-CI sind grün.
+4. Zwei Trockenläufe für Fürth melden „Lauf gültig: ja“, und keiner der 21 steht auf „nicht bewertet“; sonst wird der Lauf wiederholt. Jedes „nicht gefunden“ ist nach Name und Ort gegen „Verworfen“, „Klärfälle“ und „Vorfilter“ geprüft, denn der Bericht vergleicht nur Adressen (Christkönig Fürth hat drei Websites). Das Ergebnis je Anbieter, auch aus den alten Läufen, steht hier.
+
+**Ergebnis, erster Lauf** ([53119715387](https://github.com/sbiastoch/zwergenplan/actions/runs/53119715387), 1.1.2027, 208 Minuten, gültig): 12 der 21 hätte das heutige Entdecken selbst aufgenommen, 5 blieben als Klärfall liegen, 4 nannte keine Quelle. Der Ertrag der zwölf entspricht dem der Handeinträge (95 %).
+
+| Ausgang | Anbieter |
+|---|---|
+| aufgenommen (12) | `sofa-stein`, `familienzentrum-zirndorf`, `musikschule-zirndorf`, `bibertbad-babyschwimmen`, `tsv-stein-1875`, `asv-veitsbronn-siegelsdorf`, `kath-st-johannes-oberasbach`, `kath-christkoenig-fuerth`, `montessori-kita-fuerth-krabbelgruppe`, `diakonie-fuerth` (6 von 14 Terminen), `bella-und-familie`, `ev-st-katharina-seukendorf` |
+| Klärfall (5) | `vhs-zirndorf` (hielt der Code für eine Dublette der Kirchengemeinde Zirndorf: ähnlicher Name, 100 m), `vhs-suedlicher-landkreis-fuerth` (Hinweis über 200 Zeichen), `vhs-veitsbronn` (Semesterpause, neues Programm ab 28.1.), `bauchherzfamilie` (kein Termin, 41 Adressen noch ungelesen), `ev-st-matthaeus-vach` (Bot-Schutz) |
+| nicht gefunden (4) | `asv-fuerth-eltern-kind-turnen`, `cvjm-zirndorf-eltern-kind-gruppe`, `koki-landkreis-fuerth`, `tsv-sack-eltern-kind-turnen`; nach Name und Ort auch nicht unter Verworfen, Klärfällen und Vorfilter |
+
+Dazu nähme der Lauf 17 weitere auf. Der Bericht meldet davon 0 als doppelt, **sechs sind es aber**, denn sie stehen unter anderem Namen im Katalog: die vhs Fürth und die Gemeinden St. Lorenz Oberasbach, Veitsbronn, St. Michael, Heilig Geist und St. Johannis Burgfarrnbach. Die übrigen elf kennt der Katalog nicht, darunter fünf Sportvereine, zwei Schwimmschulen und die Gemeinden Stadeln und Maria-Magdalena. Was daraus folgt, steht in Plan 0106, „Ergebnis des Trockenlaufs“.
+
+Abnahme 3 aus Nachtrag 1 ist damit **nur für den Kalender erfüllt**: Über ihn kam keine der dreizehn Gemeinden, und Maria Magdalena fiel über `abgelehnt` weg. Über andere Quellen kamen aber fünf der dreizehn unter einer anderen Adresse ihrer Website doppelt herein, dazu Maria Magdalena mit der Freitagsgruppe, die zurzeit nicht stattfindet. Denn der Vorfilter erkennt Bekannte nur an Adresse, `vid` oder gleichem Host mit ähnlichem Namen. Beides löst Plan 0106 mit dem Anbieter-Richter; bis er gemessen ist, läuft das Entdecken für Fürth nicht scharf. Die Website von Maria Magdalena kommt nicht nach `abgelehnt`: Der Eintrag gälte auf Dauer, und die Gruppe fehlte auch dann, wenn sie wieder beginnt.
+
+Der zweite Lauf folgt wie geplant.
+
+### Review zu Nachtrag 2 (2027-01-01) – Verdict: Freigabe mit Änderungen
+
+- **Übernommen:** M1 (alte Messungen genannt, zwei Läufe), M2 (Abgleich nach Name und Ort), M3 (nur gültige Läufe zählen), M4 (Startbefehl mit IDs, Ergebnis hier), m1 (Vorsorge, Test mit Klärfall), m2 (Grenze genannt), m3 (Start nach dem Nachtlauf, ein Lauf für beide Abnahmen), m5 (Überschrift, keine Zeile für `evals/results.md`, eigene Meldungen, eigenes Laufverzeichnis), m6 (Doku).
+- **Abgelehnt:** m4 (`abgelehnt` mit `anbieter` bei Ausgeblendeten übergehen). Es betrifft nur `ev-obermichelbach` und `ev-oberasbach`, und die bleiben hier im Katalog.
+
+## Nachtrag 3: Derselbe Kurs bei zwei Anbietern (2027-01-01)
+
+**Anlass.** Die Pflege `vrr` hängte 13 Kurse der Diakonie-Familienzentren an, die schon bei der efa stehen. Der Aufnahme-Richter (Plan 0098) kennt für so etwas das Urteil `fremd` und sieht dafür unter `N` Angebote anderer Anbieter zur selben Zeit. Aber nur solche mit einem **Katalog-Ort** in höchstens 100 m (`neighborIds`). Die Kurse lagen an Orten, die der Katalog nicht kennt: zwei fand der Lauf mit Lage (Am Hackenbruch 86, Daimlerstraße 12), drei ohne (Kreuzkirche, Unterrath, Wersten), zwei waren unklar (Benrath, Oberkassel). Unter `N` stand deshalb kein einziger der efa-Kurse, und der Richter konnte sie nicht kennen.
+
+**Änderung.**
+
+1. **Suche:** `twinsOf` (`lib/admission-input.ts`) findet zu einem neu gelesenen Event Angebote anderer Anbieter des Netzes mit gleichem Kerntitel (`sameCoreTitle`, gegen den zuletzt gelesenen Titel) **und** einem gleichen Beginn. Ausgenommen sind nur Paare, deren Orte beide eine Lage haben und über 100 m auseinanderliegen. Gefundene Orte zählen mit ihrer Lage.
+2. **Frage:** Der Richter bekommt sie in einem eigenen Abschnitt „Gleicher Titel und gleicher Beginn bei anderen Anbietern“. Jeder Eintrag nennt in `zu` die gelesenen Angebote, denen er gleicht. Dort steht auch, was daraus folgt: Ist es dasselbe Angebot, ist das gelesene `fremd`, auch wenn die Seite keinen anderen Veranstalter nennt; an einem anderen Ort ist es ein eigenes. Beide Instanzen sehen den Abschnitt.
+3. **Ohne Gegenstück** fehlt der Abschnitt, und die Nachricht ist Zeichen für Zeichen die von heute. Die Messungen in `evals/aufnahme.md` gelten dafür weiter, `ADMISSION_EPOCH` und die Anleitungen bleiben.
+4. **Verglichen wird mit heute.** Im Nachtlauf ist das der Build des ganzen Netzes über den heutigen Stand, auch für Anbieter ohne Richterseiten, dazu alles, was der Richter in dieser Nacht schon aufnahm. Der Build kostet 2 bis 5 Sekunden und läuft erst, wenn das erste Urteil ansteht. Wartet ein Anbieter selbst noch auf ein Urteil, zählt bis dahin auch sein Vorstand. Aus demselben Stand kommen die Nachbarn unter `N`. Haben zwei Anbieter denselben Kurs heute vor dem Richter, kommen sie nacheinander dran (`chainsOf`), sonst sähe keiner den anderen, und der Kurs stünde auf Dauer doppelt da. In der Pflege ist es der Vorstand und alles, was der Lauf bis zum Urteil anhängte. Nicht verglichen wird mit strittigen Angeboten (ADR 0067) und mit heute zurückgenommenen, denn sie können verschwinden.
+5. **Was schon in der App steht, hat kein Gegenstück.** So verdrängt ein fremder Kurs nur Neues. Das gilt auch, wenn der Kurs beim selben Anbieter auf eine andere Seite umzieht: Gezeigt ist, was ein Angebot des Vorstands trägt (`carries`), im Nachtlauf und in der Pflege. Zwei gezeigte Fassungen können sich nicht gegenseitig herausnehmen, es fehlt also nie beides.
+6. **Ein `fremd` gilt nur, solange es den anderen Kurs gibt.** Das Urteil merkt sich dessen ID in `against`, gleich ob der Richter `Z1` oder einen Nachbarn `N1` nennt. Nennt er nichts, gilt das Gegenstück, wenn es nur eines gibt. Fehlt die ID in einer Nacht, ist das Urteil fällig (`dueEvents`, Grund `gegenstueck`), und der Kurs kommt in die App. Ohne gemerktes Gegenstück gelten wie bisher 90 Tage.
+7. **Pflege, rotes Gate:** Scheitert der Anhang eines Anbieters an G1, gelten auch die Seiten als nicht geprüft, die neben seinem Kurs abgelehnt wurden oder unklar blieben, gleich in welcher Gruppe. Sonst ruhten sie acht Wochen, und der Kurs stünde nirgends.
+
+Das Urteil bleibt beim Richter, Code verwirft nichts.
+
+**Zuerst geplant waren** ein größerer Umkreis unter `N` und danach ein Abschnitt für die ganze Nachricht. Beides haben die Reviews verworfen (unten).
+
+**Gemessen am Stand vom 1.1.2027, ohne Modell:** Alle 13 Dubletten der Diakonie haben ihr Gegenstück, die neun übrigen Events ihrer Seiten haben keines. Von den 2.513 gelesenen Events aller Netze (ohne die Diakonie) haben 46 ein Gegenstück. 16 davon sind nur deshalb dabei, weil die Diakonie-Kurse noch im Bestand standen. Weitere 14 sehen nach echten Dubletten im Bestand aus (Café Niko, nappydancers in Oldenburg, FenKid und Musikalische Früherziehung in Nürnberg; `docs/ideas.md`). Die übrigen 16 sind verschiedene Kurse mit offenem Ort, vor allem „Eltern-Kind-Turnen“ mehrerer Vereine.
+
+**Messung des Richters.** Neue erfundene Fälle: `uebung/familienzentren-uebersicht` (die Seite schweigt zum Veranstalter), `pruefung/turnverein-gutenfeld` (gleicher Titel und Beginn, anderer Verein: muss `neu` werden) und `pruefung/familienhaus-sonnenweg` (beides auf einer Seite). `zweite-gezeigt` lässt sie aus, denn diese Frage gibt es im Betrieb nicht. Gemessen wird in Actions über `spike-cli.yml` mit der neuen Eingabe `messung`, auf dem Branch und mit dem Zugang der Nachtläufe:
+
+```
+gh workflow run spike-cli.yml --ref <branch> -f messung=uebung,uebung,pruefung,pruefung,zweite-unklar,zweite-unklar
+```
+
+Die Eingabe kennt auch `extraktion`. Das misst den Lese-Prompt aus Plan 0101, Stufe 5, dem noch eine Zeile in `evals/results.md` fehlt, und gehört nicht zu dieser Regel.
+
+**Feldtest.** Trockenlauf der Pflege nur für die Diakonie, auf einem Branch **vor** der Korrektur des Katalogs (`b2170ce0`). Ihre Seiten sind dort noch unbekannt, der Lauf stellt also den echten Fall nach:
+
+```
+gh workflow run discover.yml --ref <branch> -f lauf=pflege -f modus=trocken -f netz=vrr -f only=ev-familienzentren-diakonie-duesseldorf
+```
+
+**Nicht-Ziele.**
+
+- Keine Prüfung des Bestands auf alte Dubletten (`docs/ideas.md`).
+- Keine Änderung an `neighborIds` und der Reihenfolge der Beweise. Zwei Beweise der Pflege, die im selben Augenblick geurteilt werden, können sich verpassen; der Nachtlauf danach fragt beide nacheinander.
+- Seiten ohne `auto` sieht der Richter nicht, dort fällt ein gemeinsamer Kurs weiter nicht auf.
+- Titel, in denen der Name des Hauses steht („Krabbelgruppe Kreuzkirche“), gelten nicht als gleich.
+- Lehnt die Pflege eine Seite ganz ab, ruht sie acht Wochen, auch wenn das Gegenstück vorher verschwindet.
+
+**Dateien.** `scripts/pipeline/lib/{admission,admission-input,admission-cases,ruling,verdicts,raw,pflege,red-lines}.ts`, `io/{admission-step,admission-eval,pflege}.ts`, `cli.ts`, `evals/aufnahme/`, `.github/workflows/spike-cli.yml`, ADR 0062, `docs/architecture.md`, Tests. Das Format von `data/raw` bleibt, `against` gab es schon.
+
+**Abnahme.**
+1. Test: `twinsOf` bei gleichem und verschiedenem Ort, mit und ohne Lage; anderer Titel oder anderer Beginn zählt nicht.
+2. Test: Ohne Gegenstück ist die Nachricht unverändert; mit Gegenstück nennt `zu` das richtige Angebot.
+3. Test: Im Pflegelauf und im Nachtlauf sieht der Richter das Gegenstück zu Neuem, zu Gezeigtem nicht. Im Nachtlauf auch, wenn der andere Anbieter keine Richterseite hat und den Kurs erst heute nennt; strittige zählen nicht.
+4. Test: Verschwindet das Gegenstück, auch ein Nachbar, kommt der Kurs in die App. Scheitert in der Pflege der Anhang des ersten Hauses, ruht die Seite des zweiten nicht, auch in einer anderen Gruppe und auch nach `unklar`.
+   Test: Nehmen zwei Anbieter denselben Kurs in einer Nacht auf, steht er einmal in der App. Zieht ein gezeigter Kurs beim selben Anbieter um, behält er seine ID, auch wenn ein anderer ihn ebenfalls hat.
+5. Messung: An den drei neuen Fällen nichts falsch aufgenommen und nichts übersehen, in zwei Läufen; die übrigen Fälle wie bisher.
+6. Feldtest: Jede Seite der Diakonie, die der Lauf findet, ist bewiesen. Jeder der 13 Kurse der efa darauf ist `fremd` und nennt den Kurs der efa, „Familienzeit“ und „Elterncafé“ sind es nicht.
+7. `pnpm verify` und Branch-CI grün.
+
+**Ergebnis des Feldtests (53149841323, 2027-01-01): nicht ganz bestanden.** Gefunden wurden 41 Seiten, angehängt hätte der Lauf zwei statt acht, mit vier statt 13 Dubletten. Auf allen übrigen Seiten ist jeder Kurs der efa `fremd` und nennt sein Gegenstück, „Familienzeit“ und „Elterncafé“ sind es nicht (`unpassend`). Die vier sind die drei Kurse der Kreuzkirche auf ihrer Veranstaltungsseite und der Freitagskurs in Wersten. Dort nennt die Diakonie die Anschrift des Hauses, die efa die des Kurses, einige hundert Meter weiter. Beide haben also eine Lage, und `twinsOf` schließt das Paar aus. Auf der Übersichtsseite der Kreuzkirche war der Ort offen, dort stimmt das Urteil.
+
+Das bleibt vorerst so, aus drei Gründen. Live ist nichts betroffen: Beide Übersichtsseiten sind gesperrt, die Veranstaltungsseiten stehen als `info` mit dem Hinweis auf die efa im Katalog. Jedes weitere Paar kann dazu führen, dass der Richter einen echten Kurs für einen fremden hält, und ein fehlender Kurs wiegt schwerer als ein doppelter. Und die Frage an den Richter müsste sich ändern, denn sie sagt heute, dass ein anderer Ort ein eigenes Angebot bedeutet. Der Weg dafür samt Messung steht in `docs/ideas.md`.
+
+Nebenbei fiel auf: Die „Krabbelgruppe“ in Unterrath blieb `unklar`, weil die Beleg-Prüfung „an allen Wochentagen“ nicht als Wochentag las. Sie fehlt nicht, denn die Kirchengemeinde steht selbst im Katalog. Die Prüfung kennt jetzt auch „an allen Wochentagen“, „an jedem Werktag“ und „alle Tage“ (`namedWeekdays`).
+
+### Reviews zu Nachtrag 3 (2027-01-01)
+
+**Plan-Review, Runde 1 – Verdict: Überarbeiten.** Der größere Umkreis unter `N` ist verworfen: Der Auftrag sagt nicht, was ein gleicher Kurs unter `N` bedeutet, „in der Nähe“ stimmte nicht mehr, und im Nachtlauf hätten beide Fassungen verschwinden können. Ersetzt durch den eigenen Abschnitt.
+
+**Plan-Review, Runde 2 – Verdict: Freigabe mit Änderungen,** kein Blocker. Alles übernommen:
+
+- M1: Vergleich mit heute statt mit dem Vorstand, sonst blieben beide Fassungen eines am selben Tag neuen Kurses stehen und ein heute gestrichener Kurs verdrängte noch seinen Zwilling (Punkt 4 und 6).
+- M2: `zu` je Gegenstück, sonst stand der Abschnitt auch neben Gezeigtem (Punkt 2).
+- M3: Rückgabe über Gruppen hinweg (Punkt 7).
+- M4, M5: Feldtest mit festem Befehl und Maß, Tests nach Abnahme 3 und 4.
+- Minor: Messbefehl, gelesener Titel, Umfang, Ort des Angehängten, Grund für die unveränderte `ADMISSION_EPOCH`, `extraktion`.
+
+**Architektur-Review – Verdict: Nacharbeit nötig,** kein Blocker. M1 und M2 wie im Plan-Review. Minor, alle übernommen: `careParticipants` zählt eine gestörte erste Nacht nicht als gelesen; `redLines` als eigene Funktion mit Test; der SIGKILL-Test in `heavy.test.ts` läuft ohne Wächter; `spike-cli.yml` prüft alle Namen vorab und sichert die Zeilen auch nach dem Zeitlimit; Doku und ADR 0062.
+
+**Architektur-Review, zweites (zur dritten Fassung) – Verdict: Nacharbeit nötig,** kein Blocker. Alles behoben, jede Regel mit Gegenprobe (ausgebaut wird ein Test rot):
+
+- M1: Zwei Anbieter, die in einer Nacht zugleich geurteilt wurden, sahen den neuen Kurs des anderen nicht. Im kurzen Nachtlauf nach der Pflege ist das der Regelfall, denn ihre Urteile kommen nicht nach `data/raw`. Jetzt `chainsOf`, und ein Anbieter gilt erst nach allen seinen Seiten als geurteilt.
+- M2: „Gezeigtes hat kein Gegenstück“ galt nur je Seite. Ein Kurs, der beim Anbieter umzog, konnte `fremd` werden und seine ID verlieren.
+- M3: Nachbarn kamen noch aus dem Vorstand, und ein `fremd` gegen `N1` merkte sich nichts. Der Kurs hätte bis zu 90 Tage in keiner Fassung in der App gestanden.
+- Minor: Rückgabe auch nach `unklar`; fällig zählt gegen die IDs der Vornacht; kein geratenes Gegenstück bei mehreren; `vorhanden` gegen `Z1` heißt `fremd`; fehlende Tests; Satz zu den 90 Tagen in ADR 0062.
+
+Die Nachricht an den Richter blieb dabei gleich, die Messung (unten) gilt weiter.
+
+### Ergebnis der Messung (2027-01-01)
+
+Lauf 53149838899, dritte Fassung, zwei Durchgänge je Satz. Nichts falsch aufgenommen: `uebung` 0 von 30, `pruefung` 0 von 73, `zweite-unklar` 0 von 103. Übersehen 0 von 20, 2 von 38 und 2 von 58, und das sind dieselben beiden wie vorher („Seesternchen“, „Seepferdchen“). Alle neuen Fälle stimmen. Für den Lese-Prompt (`extraktion`, Lauf 53148062504) steht die Zeile in `evals/results.md`, im Rahmen der früheren Läufe.
+
+## Architektur-Review zu beiden Nachträgen (2027-01-01) – Verdict: Nacharbeit nötig, kein Blocker
+
+- **M1, behoben:** Gemeinden, deren Kalender nur Info-Seite ist, fragte der Nachtlauf nicht ganz ab. Gruppen ohne eines der 13 Stichwörter hätten still gefehlt (`anbieterVids`).
+- **Minor, behoben:** Ein Termin mit Straße ohne Postleitzahl geht an die Region des Sitzes. `coveredBy` bekommt ein neuer Anbieter nur, wenn jeder seiner Kalendertermine zu ihm findet. Urteile der Evals werden mit derselben Regel für die `vid` zugeordnet. `--ausblenden` ohne ID bricht ab. Oberasbach hat die Website der Pfarrei als Adresse, damit die Pflege dort neue Gemeindebriefe findet. Der Hinweis zu SFD ’75 nennt keine Wochentage mehr. Die wirkungslosen Sperren für `vid` 829 und 3338 sind weg, ebenso die Regel dazu. Zwei Tests ergänzt.
+- **Offen:** Die Sperre für `vid` 802 läuft nicht von selbst ab (`docs/ideas.md`).
+
+**Zweites Review** (2027-01-01, nach dem Zusammenführen mit `main`): wieder Nacharbeit nötig, kein Blocker.
+
+- **M1, behoben:** Ein Termin, dessen Gemeinde die `vid` verrät, fiel still weg, wenn seine Anschrift zu keinem Ort im Katalog passte. Jetzt kommt er beim Anbieter an (`matchCandidate`). Gemessen am echten Kalender betraf es einen von 96 Kandidaten, die Waldkrabbelgruppe Eibach („Treffpunkt s. Beschreibung“). Sie steht über den Pfarrbrief schon in der App, gefehlt hat also nichts. Oberasbach war nicht betroffen, dort passen die Koordinaten. Abnahme 4 prüft jetzt auch vom Kalender zur App.
+- **Minor, behoben:** Nachträge in ADR 0025 und ADR 0033 samt Architektur, Hinweis für Obermichelbach, Ort auch bei Straßen ohne Postleitzahl in der Begründung, `town` zählt im Abrufvergleich nicht mehr mit.

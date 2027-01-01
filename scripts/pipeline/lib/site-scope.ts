@@ -133,14 +133,21 @@ export function crawlScope(
   return { providerId: provider.id, starts, anchors, known, aggregatorPrefixes, browserHosts, umbrellas };
 }
 
-/** Auf einer geteilten Website: nur unterhalb des Pfads einer Startseite, mit denselben Query-Parametern (Mandant) */
-function underAnchor(url: string, anchor: string): boolean {
+/**
+ * Auf einer geteilten Website: nur neben und unter einer Startseite, mit denselben Query-Parametern (Mandant). Auf dem
+ * Host einer Plattform liegen neben einem Profil die der anderen (`kikudoo.com/<anbieter>`, `eversports.de/s/<anbieter>`):
+ * Dort zählt nur, was darunter liegt; der Rest ist `daneben`
+ */
+function placeAt(url: string, anchor: string): "drin" | "daneben" | undefined {
   const u = parseUrl(url);
   const a = parseUrl(anchor);
-  if (!u || !a || hostOf(url) !== hostOf(anchor)) return false;
+  if (!u || !a || hostOf(url) !== hostOf(anchor)) return undefined;
   const dir = a.pathname.endsWith("/") ? a.pathname : a.pathname.replace(/[^/]*$/, "");
-  if (!u.pathname.startsWith(dir)) return false;
-  return [...a.searchParams].every(([k, v]) => u.searchParams.get(k) === v);
+  if (!u.pathname.startsWith(dir) || ![...a.searchParams].every(([k, v]) => u.searchParams.get(k) === v))
+    return undefined;
+  const isProfile = SHARED_HOSTS.some((p) => p === hostOf(anchor)) && dir.split("/").length < 4;
+  const own = a.pathname.replace(/\/$/, "");
+  return !isProfile || `${u.pathname}/`.startsWith(`${own}/`) ? "drin" : "daneben";
 }
 
 /**
@@ -149,9 +156,13 @@ function underAnchor(url: string, anchor: string): boolean {
  * Subdomain der Dachseite (`bad.nuernberg.de`) nicht die ganze Dachseite.
  */
 export function inScope(url: string, scope: CrawlScope): boolean {
-  if (isShared(url, scope.umbrellas)) return scope.anchors.some((a) => underAnchor(url, a.url));
+  if (isShared(url, scope.umbrellas)) return scope.anchors.some((a) => placeAt(url, a.url) === "drin");
   return scope.anchors.some((a) => !a.shared && sameSite(url, a.url));
 }
+
+/** Auf einer Plattform neben dem eigenen Profil, also meist das eines anderen Anbieters */
+export const isBesideProfile = (url: string, scope: CrawlScope): boolean =>
+  !inScope(url, scope) && scope.anchors.some((a) => placeAt(url, a.url) === "daneben");
 
 /** Plattform-Seite außerhalb des Bereichs: ein Sprung von der eigenen Website, nicht weiter erkundet (auch Ziel 1) */
 export const isPlatform = (url: string): boolean => {

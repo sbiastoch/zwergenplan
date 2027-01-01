@@ -12,6 +12,7 @@ import { validateDataset } from "../../../src/domain/dataset.ts";
 import { haversineMeters, inBounds } from "../../../src/domain/geo.ts";
 import { nextPublicId, SHORT_ID_PATTERN, slug } from "../../../src/domain/ids.ts";
 import {
+  inNetwork,
   networkOf,
   REGIONS,
   type RegionId,
@@ -21,6 +22,7 @@ import {
 } from "../../../src/domain/regions.ts";
 import { type Anbieter, type Offer, type Provider, Provider as ProviderSchema } from "../../../src/domain/schema.ts";
 import { addDays, berlinIsoDate, formatGermanDate } from "../../../src/domain/time.ts";
+import { vidsIn } from "../../../src/domain/vid.ts";
 import { normalizeAddress } from "./address.ts";
 import type { Candidate } from "./candidate.ts";
 import { catalogDiff } from "./catalog-diff.ts";
@@ -43,11 +45,13 @@ import {
 import type { CallRecord } from "./extract.ts";
 import { fitIssueList } from "./github-text.ts";
 import { matchCandidate } from "./match.ts";
+import { regionOfCode } from "./our-area.ts";
 import { isRelevant, joinWordBreaks } from "./relevance.ts";
 import { costSection } from "./report.ts";
 import { geocoderLine } from "./shared-hosts.ts";
 import { ratio } from "./similar.ts";
-import { hostOf, normalizeUrl, parseUrl } from "./url.ts";
+import { parishCalendar } from "./sources/evtermine.ts";
+import { hostOf, normalizeUrl, parseUrl, urlIdentity } from "./url.ts";
 
 /** Wiedervorlage eines Kandidaten ohne Ertrag (E7.6): 8 Wochen */
 const WIEDERVORLAGE_DAYS = 56;
@@ -69,6 +73,13 @@ export interface Find {
 }
 
 const urlsOf = (p: Provider): string[] => [p.url, ...p.programme.map((g) => g.url)];
+
+/** Gleicher Host und ähnlicher Name. Im Kalender der Gemeinden nicht: St. Johannis gibt es in Nürnberg und in Fürth */
+const isTwin = (find: Pick<Find, "name" | "url">, p: Provider): boolean => {
+  const host = hostOf(find.url);
+  if (host === undefined || vidsIn([find.url]).length > 0) return false;
+  return urlsOf(p).some((u) => hostOf(u) === host) && similarName(find.name, p.name);
+};
 
 /** gleicher oder ähnlicher Name (einer enthält den anderen, oder Ähnlichkeit ≥ NAME_RATIO) */
 export function similarName(a: string, b: string): boolean {
@@ -102,17 +113,14 @@ export function prefilter(
 ): { keep: Find[]; dropped: Array<{ find: Find; grund: string; bekannt?: true }> } {
   const abgelehnt = ctx.abgelehnt ?? ctx.state.abgelehnt;
   const byUrl = new Map<string, string>();
-  const byHost = new Map<string, Provider[]>();
   for (const p of ctx.catalog)
     for (const url of urlsOf(p)) {
-      const n = normalizeUrl(url);
+      const n = urlIdentity(url);
       if (n && !byUrl.has(n)) byUrl.set(n, p.id);
-      const h = hostOf(url);
-      if (h) byHost.set(h, [...new Set([...(byHost.get(h) ?? []), p])]);
     }
   const rejectedUrls = new Map(
     abgelehnt.flatMap((a) => {
-      const n = a.url ? normalizeUrl(a.url) : undefined;
+      const n = a.url ? urlIdentity(a.url) : undefined;
       return n ? [[n, a.grund] as const] : [];
     }),
   );
@@ -124,14 +132,14 @@ export function prefilter(
   );
   const postponed = new Map(
     ctx.state.zurueckgestellt.flatMap((z) => {
-      const n = normalizeUrl(z.url);
+      const n = urlIdentity(z.url);
       return n ? [[n, z] as const] : [];
     }),
   );
 
   const suspended = new Map(
     ctx.state.klaerfaelle.flatMap((k) => {
-      const n = normalizeUrl(k.url);
+      const n = urlIdentity(k.url);
       return n && k.aussetzenBis !== undefined && k.aussetzenBis > ctx.today ? [[n, k.aussetzenBis] as const] : [];
     }),
   );
@@ -140,7 +148,7 @@ export function prefilter(
   const dropped: Array<{ find: Find; grund: string; bekannt?: true }> = [];
   const seen = new Set<string>();
   for (const find of finds) {
-    const n = normalizeUrl(find.url);
+    const n = urlIdentity(find.url);
     const host = hostOf(find.url);
     if (!n || !host) {
       dropped.push({ find, grund: "keine gültige Web-Adresse" });
@@ -152,7 +160,7 @@ export function prefilter(
     // bekannt: ein offener Klärfall mit dieser URL endet damit (Plan 0050, E5)
     const dropKnown = (grund: string) => dropped.push({ find, grund, bekannt: true });
     const known = byUrl.get(n);
-    const twin = (byHost.get(host) ?? []).find((p) => similarName(find.name, p.name));
+    const twin = ctx.catalog.find((p) => isTwin(find, p));
     // ein abgelehnter Host gilt auch für seine Subdomains
     const rejected = rejectedUrls.get(n) ?? [...rejectedHosts].find(([h]) => host === h || host.endsWith(`.${h}`))?.[1];
     const waiting = postponed.get(n);
@@ -171,11 +179,11 @@ export function prefilter(
 
 /** Kandidat ohne Ertrag oder mit verworfener Bewertung: Wiedervorlage nach 8 Wochen (E7.6); ersetzt ältere Einträge. */
 export function postpone(state: DiscoverState, find: Find, grund: string, today: string): DiscoverState {
-  const n = normalizeUrl(find.url);
+  const n = urlIdentity(find.url);
   return {
     ...state,
     zurueckgestellt: [
-      ...state.zurueckgestellt.filter((z) => normalizeUrl(z.url) !== n),
+      ...state.zurueckgestellt.filter((z) => urlIdentity(z.url) !== n),
       { url: find.url, name: find.name, grund, datum: today, wiedervorlage: addDays(today, WIEDERVORLAGE_DAYS) },
     ],
   };
@@ -183,19 +191,32 @@ export function postpone(state: DiscoverState, find: Find, grund: string, today:
 
 /**
  * Sammelkalender (E7.1): Veranstalter ohne Katalog-Treffer (`lib/match.ts`) mit eigener Website und Baby- oder
- * Kleinkindbezug im Termin. Ohne Website gibt es nichts abzurufen, die Websuche findet sie gegebenenfalls.
+ * Kleinkindbezug im Termin. Ohne Website zählt bei Gemeinden ihre Seite im Kalender (`parishCalendar`); die übrigen
+ * findet gegebenenfalls die Websuche.
  * Hinweise ohne Aktion: Seiten bekannter Anbieter auf deren Host, die der Katalog nicht kennt.
+ *
+ * Ein Kalender reicht über seine Region hinaus: `region` bekommt, was nach der Postleitzahl bei ihr stattfindet. Was
+ * keine nennt, geht an die Region des Kalenders (`isHome`), denn über sie entscheiden am Ende die Orte des Eintrags.
  */
 export function aggregatorFinds(
   candidates: readonly Candidate[],
   catalog: readonly Provider[],
+  { region, isHome }: { region: RegionId; isHome: boolean },
 ): { finds: Find[]; hints: string[] } {
   const finds = new Map<string, Find>();
   const hints = new Set<string>();
   const byId = new Map(catalog.map((p) => [p.id, p] as const));
   for (const c of candidates) {
-    if (c.cancelled || !c.organizerUrl) continue;
-    const n = normalizeUrl(c.organizerUrl);
+    const site = hostOf(c.organizerUrl ?? "");
+    const calendar = c.source === "evtermine" && c.organizerId ? parishCalendar(c.organizerId) : undefined;
+    // eine Gemeinde trägt ihre Website selbst ein: auch ohne `https://` oder nur ihre Seite in einem Netzwerk
+    const url = site && !FOREIGN_HOSTS.test(site) ? c.organizerUrl : (calendar ?? c.organizerUrl);
+    if (c.cancelled || !url) continue;
+    // nennt die Anschrift nur die Straße, sagt der Sitz, in welchem Ort
+    const where = /\b\d{5}\b/.test(c.address ?? "") ? c.address : [c.address, c.town].filter(Boolean).join(" ");
+    const there = regionOfCode(/\b\d{5}\b/.exec(where ?? "")?.[0] ?? "");
+    if (there ? there !== region : !isHome) continue;
+    const n = normalizeUrl(url);
     if (!n) continue;
     const m = matchCandidate(c, catalog);
     if (m.kind === "ok" || m.providerId !== undefined) {
@@ -203,7 +224,7 @@ export function aggregatorFinds(
       if (!p || (p.role === "anbieter" && p.coveredBy)) continue;
       const known = new Set(urlsOf(p).flatMap((u) => normalizeUrl(u) ?? []));
       const hosts = new Set(urlsOf(p).flatMap((u) => hostOf(u) ?? []));
-      const host = hostOf(c.organizerUrl);
+      const host = c.organizerUrl && hostOf(c.organizerUrl);
       // nur Unterseiten: die Startseite eines bekannten Anbieters ist keine neue Programmseite
       if (!known.has(n) && host && hosts.has(host) && n !== host)
         hints.add(`${p.id}: neue Programmseite? ${c.organizerUrl} (aus ${c.source})`);
@@ -212,12 +233,37 @@ export function aggregatorFinds(
     if (finds.has(n) || !isRelevant(c.title, c.subtitle, c.description)) continue;
     finds.set(n, {
       name: c.organizer ?? c.location ?? c.title,
-      url: c.organizerUrl,
-      warum: `Termin „${c.title}“ im Sammelkalender ${c.source}`,
+      url,
+      warum: [`Termin „${c.title}“ im Sammelkalender ${c.source}`, c.location, where].filter(Boolean).join(", "),
       quelle: `sammelkalender:${c.source}`,
     });
   }
   return { finds: [...finds.values()], hints: [...hints] };
+}
+
+/**
+ * Stehen alle Terminseiten eines neuen Anbieters im Kalender der Gemeinden, holt sie der Nachtlauf über dessen Adapter.
+ * Ohne `coveredBy` läse er die Kalenderseite und bekäme dieselben Termine als Kandidaten noch einmal. Gehört einer der
+ * Termine (`candidates`) im Katalog nicht eindeutig zum Eintrag, bleibt es trotzdem dabei, denn sonst fiele er weg.
+ */
+export function coveredByCalendar(
+  entry: Anbieter,
+  catalog: readonly Provider[],
+  candidates: readonly Candidate[],
+): Anbieter {
+  const pages = entry.programme.filter((g) => g.use === "termine").map((g) => g.url);
+  const vids = vidsIn(pages);
+  if (vids.length < pages.length) return entry;
+  const mine = candidates.filter((c) => c.source === "evtermine" && vids.includes(c.organizerId ?? ""));
+  const belongs = (c: Candidate) => {
+    const m = matchCandidate(c, [...catalog.filter((p) => p.id !== entry.id), entry]);
+    return m.kind === "ok" && m.providerId === entry.id;
+  };
+  if (mine.length === 0 || mine.some((c) => !belongs(c))) return entry;
+  const calendar = inNetwork(catalog, networkOf(entry.region)).find(
+    (p) => p.role === "aggregator" && p.adapter === "evtermine",
+  );
+  return calendar ? { ...entry, coveredBy: calendar.id } : entry;
 }
 
 /** Website eines Hosts: die letzten zwei Teile (`st-georg.stadtkirche-nuernberg.de` → `stadtkirche-nuernberg.de`) */
@@ -591,15 +637,15 @@ export function entryFromAssessment(
 
 /**
  * Dublette über die Programmseite (Plan 0050, E4.6): ID des Katalog-Anbieters, dem eine Seite des Eintrags schon gehört
- * (Vergleichsform `normalizeUrl`). Auch bei der Aufnahme geprüft, denn parallel geprüfte Kandidaten und die zweite Runde
+ * (`urlIdentity`). Auch bei der Aufnahme geprüft, denn parallel geprüfte Kandidaten und die zweite Runde
  * wählen ihre Seiten nach dem Eintrag (Arch-Review S3, M1).
  */
 export function samePageOwner(
   entry: { programme: ReadonlyArray<{ url: string }> },
   catalog: readonly Provider[],
 ): string | undefined {
-  const mine = new Set(entry.programme.flatMap((g) => normalizeUrl(g.url) ?? []));
-  return catalog.find((p) => p.programme.some((g) => mine.has(normalizeUrl(g.url) ?? "")))?.id;
+  const mine = new Set(entry.programme.flatMap((g) => urlIdentity(g.url) ?? []));
+  return catalog.find((p) => p.programme.some((g) => mine.has(urlIdentity(g.url) ?? "")))?.id;
 }
 
 /** Umkreis, in dem ein Ort mit ähnlichem Anbieternamen eine mögliche Dublette ist (Plan 0050, E4.6) */
@@ -707,6 +753,8 @@ export interface HiddenEval {
   extra: Array<Adopted & { urteil?: Urteile[string] }>;
   /** zweite Aufnahme eines schon zugeordneten Anbieters: zählt als falsch (Ziel 3) */
   doppelt: Adopted[];
+  /** `--ausblenden`: eigene Auswahl, Zustand wie echt; nicht mit den Evals vergleichbar, also ohne Zeile für results.md */
+  keepState?: true;
 }
 
 /**
@@ -734,10 +782,8 @@ export function hideProviders(
 
 /** Kandidat passt zu einem Anbieter: gleiche URL oder gleicher Host mit ähnlichem Namen (wie der Vorfilter) */
 function matchesProvider(find: Find, p: Provider): boolean {
-  const n = normalizeUrl(find.url);
-  const host = hostOf(find.url);
-  if (n && urlsOf(p).some((u) => normalizeUrl(u) === n)) return true;
-  return host !== undefined && urlsOf(p).some((u) => hostOf(u) === host) && similarName(find.name, p.name);
+  const n = urlIdentity(find.url);
+  return (n !== undefined && urlsOf(p).some((u) => urlIdentity(u) === n)) || isTwin(find, p);
 }
 
 /** Aufnahme passt über den Fund oder über den Namen des Eintrags (Funde aus Verzeichnissen heißen oft nur „Kinder & Familie“) */
@@ -752,8 +798,8 @@ const adoptedMatches = (a: Adopted, p: Provider): boolean =>
  * und Namen wie „Volkshochschule Fürth gGmbH“ und „vhs Fürth“ gelten nicht als ähnlich (Eval-Lauf 2, 2026-10-29).
  */
 function matchScore(a: Adopted, p: Provider): number {
-  const n = normalizeUrl(a.find.url);
-  if (n && urlsOf(p).some((u) => normalizeUrl(u) === n)) return 3;
+  const n = urlIdentity(a.find.url);
+  if (n && urlsOf(p).some((u) => urlIdentity(u) === n)) return 3;
   if (adoptedMatches(a, p)) return 2;
   if (!samePlace(a.orte, p)) return 0;
   if (sameHost(a.find, p)) return 2;
@@ -856,13 +902,13 @@ export function hiddenEval(
     if (d) return { ...base, ergebnis: "vorfilter", url: d.find.url, grund: d.grund };
     return { ...base, ergebnis: "nicht gefunden" };
   });
-  const urteile = new Map(Object.entries(o.urteile ?? {}).map(([url, u]) => [normalizeUrl(url) ?? url, u]));
+  const urteile = new Map(Object.entries(o.urteile ?? {}).map(([url, u]) => [urlIdentity(url) ?? url, u]));
   const free = adopted.filter((_, ai) => !assigned.has(ai));
   const doppelt = free.filter((a) => sorted.some((p) => matchScore(a, p) > 0));
   const extra = free
     .filter((a) => !doppelt.includes(a))
     .map((a) => {
-      const urteil = urteile.get(normalizeUrl(a.find.url) ?? a.find.url);
+      const urteil = urteile.get(urlIdentity(a.find.url) ?? a.find.url);
       return urteil ? { ...a, urteil } : a;
     });
   return { outcomes, extra, doppelt };
@@ -1016,11 +1062,10 @@ function hiddenSection(r: DiscoverReport, h: HiddenEval): string[] {
   const urteil = (u: string) => h.extra.filter((a) => a.urteil?.urteil === u);
   const falschUrteil = [...urteil("falsch"), ...urteil("dublette")];
   const unbeurteilt = h.extra.filter((a) => !a.urteil);
-  const klaer = r.regions.flatMap((x) => x.klaerfaelle);
   const quellen = quellenZahlen(h.outcomes);
   const pct = (x: number | undefined) => (x === undefined ? "–" : `${Math.round(x * 100)} %`);
   return [
-    `## Eval: ausgeblendete Anbieter (${back} von ${h.outcomes.length} wiedergefunden, ${found} gefunden)`,
+    `## ${h.keepState ? "Trockenlauf" : "Eval"}: ausgeblendete Anbieter (${back} von ${h.outcomes.length} wiedergefunden, ${found} gefunden)`,
     "",
     `Lauf gültig: ${validity(r)}${r.modelle ? `; Modelle: ${r.modelle}` : ""}`,
     "",
@@ -1051,29 +1096,31 @@ function hiddenSection(r: DiscoverReport, h: HiddenEval): string[] {
       `${falschUrteil.length} nach Urteil), ${unbeurteilt.length} unbeurteilt` +
       (unbeurteilt.length > 0 ? " – Urteil je URL in evals/discover-urteile.json" : ""),
     "",
-    "Zeile für `evals/results.md`:",
-    "",
-    "```",
-    resultsRow({
-      date: r.date,
-      modelle: r.modelle ?? "–",
-      gueltig: validity(r) === "ja",
-      kennzahlen: k,
-      quellen,
-      klaerfaelle: klaer.length,
-      dubletten: klaer.filter((x) => x.dublette).length,
-      falsch: h.doppelt.length + falschUrteil.length,
-      unbeurteilt: unbeurteilt.length,
-      neu: urteil("passend").map((a) => a.id),
-      aufrufe: r.calls.length,
-      kostenUsd: summarizeCosts(r.calls, { cached: 0 }).total.costUsd,
-      dauerMin: Math.round(r.durationMs / 60_000),
-      jeAnbieter: h.outcomes
-        .map((o) => `${o.id} ${o.ergebnis}${o.grund ? ` (${o.grund.replace(/\s+/g, " ").slice(0, 80)})` : ""}`)
-        .join("; "),
-    }),
-    "```",
+    ...(h.keepState ? [] : ["Zeile für `evals/results.md`:", "", "```", evalRow(r, h, k), "```"]),
   ];
+}
+/** Zeile für `evals/results.md` */
+function evalRow(r: DiscoverReport, h: HiddenEval, k: ReturnType<typeof kennzahlen>): string {
+  const urteil = (u: string) => h.extra.filter((a) => a.urteil?.urteil === u);
+  const klaer = r.regions.flatMap((x) => x.klaerfaelle);
+  return resultsRow({
+    date: r.date,
+    modelle: r.modelle ?? "–",
+    gueltig: validity(r) === "ja",
+    kennzahlen: k,
+    quellen: quellenZahlen(h.outcomes),
+    klaerfaelle: klaer.length,
+    dubletten: klaer.filter((x) => x.dublette).length,
+    falsch: h.doppelt.length + urteil("falsch").length + urteil("dublette").length,
+    unbeurteilt: h.extra.filter((a) => !a.urteil).length,
+    neu: urteil("passend").map((a) => a.id),
+    aufrufe: r.calls.length,
+    kostenUsd: summarizeCosts(r.calls, { cached: 0 }).total.costUsd,
+    dauerMin: Math.round(r.durationMs / 60_000),
+    jeAnbieter: h.outcomes
+      .map((o) => `${o.id} ${o.ergebnis}${o.grund ? ` (${o.grund.replace(/\s+/g, " ").slice(0, 80)})` : ""}`)
+      .join("; "),
+  });
 }
 
 const NEW_PROVIDER_SUBJECT = /^data: neuer Anbieter (\S+) \((\S+)\)$/;

@@ -59,7 +59,7 @@ export const Verdict = z.strictObject({
   kind: z.enum(ADMISSION_KINDS),
   /** Tag des letzten Urteils, auch wenn es das alte bestätigt */
   on: z.iso.date(),
-  /** bei `vorhanden` und `widerspruch`: ID des anderen Angebots oder `SAME_PAGE` */
+  /** ID des anderen Angebots oder `SAME_PAGE`; bei `fremd` das eines anderen Anbieters (`twinsOf`) */
   against: z.string().min(1).optional(),
   /** Seit wann es in der App steht; bleibt nach einer Rücknahme stehen */
   since: z.iso.date().optional(),

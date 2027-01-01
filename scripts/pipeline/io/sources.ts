@@ -1,6 +1,12 @@
 /** Abruf der drei Sammelkalender (Paginierung, Stichwörter, Parallelität). Auswertung: lib/sources/*. */
 import type { Candidate, Source } from "../lib/candidate.ts";
-import { EVTERMINE_API, EVTERMINE_KEYWORDS, EvtermineResponse, normalizeEvtermine } from "../lib/sources/evtermine.ts";
+import {
+  allPages,
+  EVTERMINE_API,
+  EvtermineResponse,
+  evtermineQueries,
+  normalizeEvtermine,
+} from "../lib/sources/evtermine.ts";
 import { FRANKENKIDS_API, FrankenkidsPage, normalizeFrankenkids } from "../lib/sources/frankenkids.ts";
 import {
   normalizeStadtVk,
@@ -84,16 +90,13 @@ async function frankenkids(from: string, to: string, until: Until): Promise<Sour
 
 async function evtermine(from: string, to: string, vids: readonly string[], until: Until): Promise<SourceResult> {
   const warnings: string[] = [];
-  const queries: Array<Record<string, string>> = [
-    ...EVTERMINE_KEYWORDS.map((q) => ({ q })),
-    ...vids.map((vid) => ({ vid })),
-  ];
+  const queries = evtermineQueries(vids);
   const results = await pool(queries, 5, async (q) => {
     try {
-      const url = withParams(EVTERMINE_API, { region: 507, highlight: "all", itemsPerPage: 1000, ...q });
-      return EvtermineResponse.parse(await fetchJson(url, { timeoutMs: 60_000, ...until })).flatMap((x) =>
-        x.Veranstaltung ? [x.Veranstaltung] : [],
-      );
+      return await allPages(async (page) => {
+        const url = withParams(EVTERMINE_API, { highlight: "all", ...page, ...q });
+        return EvtermineResponse.parse(await fetchJson(url, { timeoutMs: 60_000, ...until }));
+      });
     } catch (e) {
       warnings.push(`evtermine ${JSON.stringify(q)}: ${shortError(e)}`);
       return [];

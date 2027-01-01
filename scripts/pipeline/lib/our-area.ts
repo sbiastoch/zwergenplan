@@ -2,7 +2,7 @@
  * Unser Gebiet, wie es in einer Anschrift steht (Plan 0086, E1; ADR 0057), für Texte ohne Geocoder. Hier und nicht in
  * `src/domain/regions.ts`, denn die App braucht es nicht und lüde es beim Start mit.
  */
-import { REGIONS, type RegionId } from "../../../src/domain/regions.ts";
+import { REGION_IDS, REGIONS, type RegionId } from "../../../src/domain/regions.ts";
 
 /** Gemeinden eines Landkreises, der zum Gebiet zählt (`territory.counties`): alle 14 des Landkreises Fürth (09573) */
 export const COUNTY_TOWNS: Partial<Record<RegionId, readonly string[]>> = {
@@ -42,5 +42,6 @@ const POSTCODES: Record<RegionId, ReadonlyArray<readonly [number, number]>> = {
   oldenburg: [[26121, 26135]],
   potsdam: [[14467, 14482]],
 };
-export const isOurCode = (code: string) =>
-  Object.values(POSTCODES).some((ranges) => ranges.some(([from, to]) => Number(code) >= from && Number(code) <= to));
+export const regionOfCode = (code: string): RegionId | undefined =>
+  REGION_IDS.find((id) => POSTCODES[id].some(([from, to]) => Number(code) >= from && Number(code) <= to));
+export const isOurCode = (code: string) => regionOfCode(code) !== undefined;

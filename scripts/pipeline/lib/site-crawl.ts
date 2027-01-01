@@ -8,7 +8,16 @@ import { addDays } from "../../../src/domain/time.ts";
 import type { PageExtract } from "./html-extract.ts";
 import { siteMemory } from "./novelty.ts";
 import { isRelevant, joinWordBreaks } from "./relevance.ts";
-import { type Catalog, type CrawlScope, inScope, isPlatform, isShared, rootOf, umbrellaHosts } from "./site-scope.ts";
+import {
+  type Catalog,
+  type CrawlScope,
+  inScope,
+  isBesideProfile,
+  isPlatform,
+  isShared,
+  rootOf,
+  umbrellaHosts,
+} from "./site-scope.ts";
 import { textDates } from "./text-dates.ts";
 import { hostOf, normalizeUrl, parseUrl, sameSite, withoutSort } from "./url.ts";
 
@@ -651,6 +660,8 @@ export async function exploreSite(
   for (const { url: was, score } of resume?.open ?? []) {
     const url = withoutSort(was);
     if (url !== was && resume?.isVisited(normalizeUrl(url) ?? url)) continue;
+    // offen aus der Zeit, als die ganze Plattform zum Bereich zählte
+    if (isBesideProfile(url, scope)) continue;
     enqueue({ url, score, depth: 1, leaf: !inScope(url, scope), isStale: false });
   }
   for (const [i, url] of scope.starts.entries()) {

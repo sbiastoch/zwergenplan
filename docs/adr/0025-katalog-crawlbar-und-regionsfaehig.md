@@ -1,6 +1,6 @@
 # ADR 0025 – Katalog crawlbar und regionsfähig
 
-Status: angenommen (2026-10-10), mit Plan 0031. Ergänzt ADR 0003 (Geo-Prüfung je Region statt fester bbox), ADR 0006 (Katalogformat) und ADR 0024 (`notes` ist Protokoll; `adapter` wird für `aggregator` Pflicht). **Ergänzt durch ADR 0029 (Plan 0036):** zweite Region Fürth, Feld `kreis`, Reihenfolge des Entdeckens (Nachtrag unten). **Ergänzt durch ADR 0048 (2026-12-26, Plan 0070):** Feld `detail` an der Programmseite (Nachtrag unten).
+Status: angenommen (2026-10-10), mit Plan 0031. Ergänzt ADR 0003 (Geo-Prüfung je Region statt fester bbox), ADR 0006 (Katalogformat) und ADR 0024 (`notes` ist Protokoll; `adapter` wird für `aggregator` Pflicht). **Ergänzt durch ADR 0029 (Plan 0036):** zweite Region Fürth, Feld `kreis`, Reihenfolge des Entdeckens (Nachtrag unten). **Ergänzt durch ADR 0048 (2026-12-26, Plan 0070):** Feld `detail` an der Programmseite (Nachtrag unten). **Nachtrag am 2027-01-01 (Plan 0101):** Kalender der Gemeinde als Info-Seite, Termine ohne erkannten Ort.
 
 ## Kontext
 
@@ -47,3 +47,8 @@ Status: angenommen (2026-10-10), mit Plan 0031. Ergänzt ADR 0003 (Geo-Prüfung 
 ## Nachtrag (2026-12-26, Plan 0070, ADR 0048): `detail`
 
 Eine Terminseite kann mit `detail` den Anfang der Adressen nennen, unter denen sie ihre Kurse einzeln beschreibt (`https://beispiel.de/kurs/`). Der Nachtlauf liest dann die verlinkten Seiten mit. Erlaubt ist das nur bei `kind: html` und `use: termine`, auf derselben Website und mit Pfad oder Query; die bloße Startseite träfe jeden Link. Der Auszug für die anderen Seiten des Anbieters nennt das Feld nicht, eine Änderung liest also nur diese eine Seite neu.
+
+## Nachtrag (2027-01-01, Plan 0101): Gemeinden im Kalender evangelische-termine.de
+
+- **Zu Punkt 7:** Hat ein Anbieter eine eigene Terminseite und steht sein Kalender mit `vid` nur als `use: info` daneben, fragt der Adapter diese `vid` trotzdem ganz ab (`anbieterVids`), wie bei `coveredBy` nach Punkt 6. Die 13 Stichwörter des Adapters treffen nicht jede Gruppe („Familiencafé“), und was fehlte, meldete niemand. Mit `blocked` unterbleibt es.
+- **Ein Termin der eigenen `vid` gehört dem Anbieter auch ohne erkannten Ort** (`matchCandidate`). Bisher fiel er still weg, wenn der Kalender die Anschrift anders schreibt als der Katalog. Den Ort klärt der Leser nach ADR 0057. Führen zwei Einträge dieselbe `vid`, entscheidet weiter der Ort.

@@ -1,0 +1,177 @@
+{
+ "version": 2,
+ "units": {
+  "kandidaten": {
+   "events": [
+    {
+     "providerId": "ev-katzwang",
+     "venueId": "ev-katzwang",
+     "title": "Krabbel-Gruppe Katzwang (dienstags 9:30–11:00)",
+     "summary": "Wöchentlicher Treffpunkt für Kleinkinder mit ihren Eltern im Gemeindehaus Katzwang, Saal 2.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "krabbelgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8160239",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8160239",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Treffpunkt ohne Anmeldung laut Quelle nicht genannt, Verfügbarkeit wird nicht angezeigt"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-05T09:30",
+        "end": "2027-01-05T11:00"
+       },
+       {
+        "start": "2027-01-12T09:30",
+        "end": "2027-01-12T11:00"
+       },
+       {
+        "start": "2027-01-19T09:30",
+        "end": "2027-01-19T11:00"
+       },
+       {
+        "start": "2027-01-26T09:30",
+        "end": "2027-01-26T11:00"
+       },
+       {
+        "start": "2027-02-02T09:30",
+        "end": "2027-02-02T11:00"
+       },
+       {
+        "start": "2027-02-09T09:30",
+        "end": "2027-02-09T11:00"
+       },
+       {
+        "start": "2027-02-16T09:30",
+        "end": "2027-02-16T11:00"
+       },
+       {
+        "start": "2027-02-23T09:30",
+        "end": "2027-02-23T11:00"
+       },
+       {
+        "start": "2027-03-02T09:30",
+        "end": "2027-03-02T11:00"
+       },
+       {
+        "start": "2027-03-09T09:30",
+        "end": "2027-03-09T11:00"
+       },
+       {
+        "start": "2027-03-16T09:30",
+        "end": "2027-03-16T11:00"
+       },
+       {
+        "start": "2027-03-23T09:30",
+        "end": "2027-03-23T11:00"
+       },
+       {
+        "start": "2027-03-30T09:30",
+        "end": "2027-03-30T11:00"
+       },
+       {
+        "start": "2027-04-06T09:30",
+        "end": "2027-04-06T11:00"
+       },
+       {
+        "start": "2027-04-13T09:30",
+        "end": "2027-04-13T11:00"
+       },
+       {
+        "start": "2027-04-20T09:30",
+        "end": "2027-04-20T11:00"
+       },
+       {
+        "start": "2027-04-27T09:30",
+        "end": "2027-04-27T11:00"
+       },
+       {
+        "start": "2027-05-04T09:30",
+        "end": "2027-05-04T11:00"
+       },
+       {
+        "start": "2027-05-11T09:30",
+        "end": "2027-05-11T11:00"
+       },
+       {
+        "start": "2027-05-18T09:30",
+        "end": "2027-05-18T11:00"
+       },
+       {
+        "start": "2027-05-25T09:30",
+        "end": "2027-05-25T11:00"
+       },
+       {
+        "start": "2027-06-01T09:30",
+        "end": "2027-06-01T11:00"
+       },
+       {
+        "start": "2027-06-08T09:30",
+        "end": "2027-06-08T11:00"
+       },
+       {
+        "start": "2027-06-15T09:30",
+        "end": "2027-06-15T11:00"
+       },
+       {
+        "start": "2027-06-22T09:30",
+        "end": "2027-06-22T11:00"
+       },
+       {
+        "start": "2027-06-29T09:30",
+        "end": "2027-06-29T11:00"
+       },
+       {
+        "start": "2027-07-06T09:30",
+        "end": "2027-07-06T11:00"
+       },
+       {
+        "start": "2027-07-13T09:30",
+        "end": "2027-07-13T11:00"
+       },
+       {
+        "start": "2027-07-20T09:30",
+        "end": "2027-07-20T11:00"
+       },
+       {
+        "start": "2027-07-27T09:30",
+        "end": "2027-07-27T11:00"
+       }
+      ]
+     },
+     "via": "evtermine"
+    }
+   ],
+   "inputHash": "3ffbcdfef252c794893cab44aa3c4c7a316081353d00b18d9161f8164230409f",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T17:08:12+01:00",
+   "changedAt": "2027-01-01T17:08:12+01:00",
+   "sources": [
+    "evtermine"
+   ],
+   "read": {
+    "whole": "2027-01-01T17:08:12+01:00",
+    "until": "2028-01-01",
+    "excerpt": "70fbfa18bec8cacf",
+    "lines": "amNtw7GS9HSjhLI5aG4UeXSfr-RVYQ5DFULlZUJlwDyFIenNXXrGRhd89wVIaIxbXj8uxhUhUcnnW6EtA1zF4-ICJ48AFGYyQzFRIJcyvgJ5al3IFyk9IMztJeGHp5vZxZknji1dXh0VfJVMMka_GNzbXEUPINafwxAGqmB7FNSLLT-1Hxu83Wprx3hs1C4d",
+    "at": [
+     "2-32"
+    ]
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ }
+}
