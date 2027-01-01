@@ -228,6 +228,10 @@ describe("Nachtlauf je Netz (Plan 0078, E6)", () => {
     const list = workflow.jobs["netze"]?.steps.find((s) => s.id === "netze");
     expect(list?.env?.["NETZ"]).toBe("${{ inputs.netz || (inputs.stand != '' && 'vgn' || '') }}");
     expect(list?.run).toBe('node scripts/nightly-networks.ts --netz "$NETZ" --only "$ONLY"');
+    // derselbe Stand wie der Lauf: Wartete er hinter einem Entdecken, steht dessen neuer Anbieter schon auf main
+    expect(workflow.jobs["netze"]?.steps[0]?.with?.["ref"]).toBe(
+      "${{ needs.modus.outputs.modus == 'live' && 'main' || github.sha }}",
+    );
     expect(step?.run).toContain('args=(--netz "$NETZ")');
   });
 

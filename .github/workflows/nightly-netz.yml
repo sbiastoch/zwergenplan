@@ -39,8 +39,8 @@ env:
   LUECKEN: ${{ vars.LUECKEN }}
 
 jobs:
-  # Gilt der ganzen Website und steht nur im Issue von vgn. Der Job läuft trotzdem je Netz: GitHub überspränge nach einem
-  # übersprungenen auch alle, die an seinen Nachfolgern hängen
+  # Gilt der ganzen Website und steht nur im Issue von vgn. Der Job läuft trotzdem je Netz: Nach einem übersprungenen
+  # ließe GitHub jeden späteren Job aus, der kein `!cancelled()` oder `always()` trägt
   messung:
     name: Messung
     runs-on: ubuntu-latest

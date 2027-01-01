@@ -198,7 +198,7 @@ jobs:
 
   # Messungen mit echten Daten am eigenen Build, allein auf dem Runner (Plan 0067, E3): LCP, CLS und Schrift-Swap
   # (Etikett @vitals), dazu die Dateigrößen. Bei Code sperrt der Job den Deploy wie jedes Gate. Im Datenweg meldet er
-  # nur: gates lässt ihn rot sein, und der nächste Nachtlauf trägt es ins Wächter-Issue (nightly.yml, „Letzte Messung
+  # nur: gates lässt ihn rot sein, und der nächste Nachtlauf trägt es ins Wächter-Issue (nightly-netz.yml, „Letzte Messung
   # der CI“ sucht diesen Job über seinen Namen). Kein continue-on-error, der Befund stünde sonst in einem grünen Lauf.
   # Auf Branches misst er bei jeder Auswahl, auch wenn sie keine Smoke-Specs nennt: Eine langsamere Oberfläche fiele
   # sonst erst auf main auf und hielte dort auch die Daten auf.

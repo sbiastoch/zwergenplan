@@ -587,15 +587,28 @@ describe("discover.yml: Stand des Laufs und Prüfung des Bundles (Arch-Review S2
     expect(check(r.commit("scripts/boese.ts", "x\n")).stdout).toContain("liegt nicht auf main");
   });
 
+  it("Artefakte liegen nie über dem Checkout: Was darin steckt, liefe sonst mit Schreibrecht", () => {
+    const paths = publishSteps.flatMap((s) =>
+      s.uses?.startsWith("actions/download-artifact@") ? [s.with?.["path"]] : [],
+    );
+    expect(paths).toEqual(["${{ runner.temp }}/bundle", "runs/"]);
+    expect(check?.env?.["BASIS"]).toBe("${{ needs.entdecken.outputs.basis }}");
+  });
+
+  const bundleIn = (r: ReturnType<typeof runnerRepo>, ...revs: string[]) => {
+    mkdirSync(join(r.repo.dir, "bundle"));
+    r.repo.git("bundle", "create", "-q", join(r.repo.dir, "bundle", "entdecken.bundle"), ...revs);
+  };
+
   /** Bundle mit einem Commit auf dem Stand des Laufs, der `path` ändert; Prüfschritt mit LAUF auf diesem Stand */
   const checkBundle = (o: { lauf: string; path: string }) => {
     const r = runnerRepo();
     const basis = r.sha();
     r.repo.git("update-ref", "refs/remotes/origin/main", basis);
     r.commit(o.path, "neu\n");
-    r.repo.git("bundle", "create", "-q", join(r.repo.dir, "entdecken.bundle"), "HEAD", `^${basis}`);
+    bundleIn(r, "HEAD", `^${basis}`);
     r.repo.git("checkout", "-q", "--detach", basis);
-    const res = r.run(check?.run ?? "exit 99", { LAUF: o.lauf });
+    const res = r.run(check?.run ?? "exit 99", { LAUF: o.lauf, BASIS: basis, RUNNER_TEMP: r.repo.dir });
     return { ...res, onMain: existsSync(join(r.repo.dir, o.path)) };
   };
 
@@ -613,10 +626,10 @@ describe("discover.yml: Stand des Laufs und Prüfung des Bundles (Arch-Review S2
     const r = runnerRepo();
     const basis = r.sha();
     r.commit("data/providers.yaml", "neu\n");
-    r.repo.git("bundle", "create", "-q", join(r.repo.dir, "entdecken.bundle"), "HEAD");
+    bundleIn(r, "HEAD");
     r.repo.git("checkout", "-q", "--detach", basis);
     r.commit("data/kosten.csv", "anderer Stand\n");
-    const res = r.run(check?.run ?? "exit 99", { LAUF: "pflege" });
+    const res = r.run(check?.run ?? "exit 99", { LAUF: "pflege", BASIS: r.sha(), RUNNER_TEMP: r.repo.dir });
     expect(res.status).toBe(1);
     expect(res.stdout).toContain("Bundle baut nicht auf dem Lauf auf");
   });
@@ -628,7 +641,8 @@ describe("discover.yml: kurzer Nachtlauf nach Pflege und Entdecken (Plan 0104, E
   it("nach dem Push, nur für geänderte Anbieter und nur, wenn der Nachtlauf live ist", () => {
     expect(job).toMatchObject({
       needs: ["modus", "veroeffentlichen"],
-      if: "needs.veroeffentlichen.outputs.only != '' && vars.NACHTLAUF_MODUS == 'live'",
+      // auch wenn nach dem Push das Issue oder der Start der CI scheiterte: Ein neuer Versuch fände keine Commits mehr
+      if: "${{ !cancelled() && needs.veroeffentlichen.outputs.only != '' && vars.NACHTLAUF_MODUS == 'live' }}",
       uses: "./.github/workflows/nightly-netz.yml",
       with: {
         netz: "${{ needs.modus.outputs.netz }}",

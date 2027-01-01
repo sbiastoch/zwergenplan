@@ -34,7 +34,7 @@ on:
   schedule:
     # Pflege bekannter Anbieter (Plan 0049, E5, N2), je Netz ein eigener Tag (Plan 0101): 05:10 UTC, nach dem Cron des
     # Nachtlaufs (01:30); nicht zur vollen Stunde. GitHub startet Zeitpläne Stunden zu spät; den Abstand zum Nachtlauf
-    # hält nicht die Uhrzeit, sondern die Gruppe `daten`. Welcher Tag zu welchem Netz gehört, steht dort;
+    # hält nicht die Uhrzeit, sondern die Gruppe `daten`. Welcher Tag zu welchem Netz gehört, steht im Job `modus`;
     # Termin auch in TERMIN_PFLEGE und TAGE_PFLEGE.
     - cron: "10 5 * * 3"
     - cron: "10 5 * * 4"
@@ -507,7 +507,8 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: entdecken-bundle-${{ github.run_id }}
-          path: .
+          # neben dem Checkout: Was sonst im Artefakt läge, überschriebe Code, der hier mit Schreibrecht läuft
+          path: ${{ runner.temp }}/bundle
       - uses: actions/download-artifact@v4
         with:
           name: ${{ needs.modus.outputs.lauf }}-${{ github.run_id }}
@@ -518,12 +519,11 @@ jobs:
       - name: Commits des Laufs prüfen und übernehmen
         env:
           LAUF: ${{ needs.modus.outputs.lauf }}
+          # im Schritt „Stand des Laufs“ geprüft
+          BASIS: ${{ needs.entdecken.outputs.basis }}
         run: |
           fehler() { echo "::error::$1"; exit 1; }
-          # im Schritt „Stand des Laufs“ geprüft
-          BASIS="$(git rev-parse HEAD)"
-          git fetch -q ./entdecken.bundle HEAD
-          rm entdecken.bundle
+          git fetch -q "$RUNNER_TEMP/bundle/entdecken.bundle" HEAD
           git merge-base --is-ancestor "$BASIS" FETCH_HEAD || fehler "Bundle baut nicht auf dem Lauf auf"
           [[ -z "$(git rev-list --merges "$BASIS"..FETCH_HEAD)" ]] || fehler "Merge-Commit im Bundle"
           case "$LAUF" in
@@ -569,11 +569,11 @@ jobs:
   # ── kurzer Nachtlauf für die geänderten Anbieter (Plan 0104, E4) ───────────────────────────────────────────────
   # Die Pflege ergänzt nur Seiten im Katalog, die Angebote legt der Nachtlauf an; bis zum nächsten wären es bis zu 24 Std.
   # Gleich hier statt per `gh workflow run`: Der käme hinter jedem Lauf dran, der schon wartet. Ist er rot, wird der
-  # ganze Lauf rot, was gepusht ist, bleibt.
+  # ganze Lauf rot, was gepusht ist, bleibt. Er läuft auch, wenn nach dem Push noch ein Schritt scheiterte (Issue, CI).
   nachtlauf:
     name: Kurzer Nachtlauf
     needs: [modus, veroeffentlichen]
-    if: needs.veroeffentlichen.outputs.only != '' && vars.NACHTLAUF_MODUS == 'live'
+    if: ${{ !cancelled() && needs.veroeffentlichen.outputs.only != '' && vars.NACHTLAUF_MODUS == 'live' }}
     # Obergrenze für die Jobs dort; jeder nimmt sich nur, was er braucht
     permissions:
       contents: write

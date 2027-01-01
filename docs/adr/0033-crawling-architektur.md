@@ -304,7 +304,7 @@ Baut eine Website ihren Inhalt erst im Browser auf, liefert der einfache Abruf n
 
 ## Nachtrag 16 (2026-12-31, Plan 0101): die Pflege läuft in allen Netzen
 
-- **Nachtrag 14, „im Zeitplan weiter nur für `vgn`“, gilt nicht mehr.** Jedes Netz hat einen festen Tag um 05:10 UTC: Mittwoch `vgn`, Donnerstag `vrr`, Freitag `oldenburg`, Samstag `potsdam`. Zwei Läufe an einem Tag gingen nicht, denn die Sperre weist den zweiten ab (Plan 0062).
+- **Nachtrag 14, „im Zeitplan weiter nur für `vgn`“, gilt nicht mehr.** Jedes Netz hat einen festen Tag um 05:10 UTC: Mittwoch `vgn`, Donnerstag `vrr`, Freitag `oldenburg`, Samstag `potsdam`. Zwei Läufe an einem Tag gingen nicht, denn die Sperre weist den zweiten ab (Plan 0062). Seit Plan 0104, E2 wartet der zweite stattdessen.
 - **Auch dort hängt sie selbst an** (ADR 0062). Die Messung dazu lief über alle vier Netze.
 
 ## Nachtrag 17 (2026-12-31, ADR 0063): keine festen Zahlen beim Abruf

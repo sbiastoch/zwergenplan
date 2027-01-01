@@ -133,7 +133,7 @@ nachtlauf:
   secrets: { CLAUDE_CODE_OAUTH_TOKEN: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}" }
 ```
 
-- `nightly-netz.yml` checkt live ohnehin `main` aus und sieht so die neuen Seiten. Es ruft nur diese Anbieter ab, baut aber das ganze Netz, und der Wächter liest immer alle Rohdaten; sein Issue bleibt also richtig. Eine eigene Gruppe hat es nicht, sonst wartete der Lauf auf sich selbst. Die Namen der Artefakte überschneiden sich nicht.
+- `nightly-netz.yml` checkt live ohnehin `main` aus und sieht so die neuen Seiten. Es ruft nur diese Anbieter ab, baut aber das ganze Netz, und der Wächter liest immer alle Rohdaten; sein Issue bleibt also richtig, nur `sprung` und `rohseiten` gelten je Lauf und stehen danach nicht mehr darin. Eine eigene Gruppe hat es nicht, sonst wartete der Lauf auf sich selbst. Die Namen der Artefakte überschneiden sich nicht.
 - *Netz:* `modus` nennt heute für jedes Entdecken `vgn`, auch für andere Regionen. Es leitet das Netz künftig aus der Region ab, wie `networkOf`.
 - *Messung der CI:* Den Schritt „Letzte Messung der CI“ hat bisher nur `nightly.yml`. Er zieht als Job `messung` (`actions: read`, nur bei `vgn`) nach `nightly-netz.yml`, und die Eingabe `messung` entfällt. Ohne ihn meldete der kurze Nachtlauf „ungemessen“ oder schlösse einen offenen Befund.
 - Dasselbe gilt nach einem Entdecken im Modus `live`. Ist der kurze Nachtlauf rot, wird der ganze Lauf rot; was die Pflege gepusht hat, bleibt.

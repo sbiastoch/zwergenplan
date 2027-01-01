@@ -207,6 +207,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # wie der Lauf selbst: Ein wartender kennt so den Anbieter, den der Lauf vor ihm aufnahm
+          ref: ${{ needs.modus.outputs.modus == 'live' && 'main' || github.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
