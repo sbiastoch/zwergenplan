@@ -70,10 +70,10 @@
    "inputHash": "b4097bd47216ec93b4d6b04e54248001ad0ddc9562406554d8d808e466040ba7",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T06:20:12+01:00",
+   "checkedAt": "2027-01-01T11:22:44+01:00",
    "changedAt": "2026-12-28T23:04:11+01:00",
    "read": {
-    "whole": "2026-12-28T23:04:11+01:00",
+    "whole": "2027-01-01T11:22:44+01:00",
     "until": "2028-01-01",
     "excerpt": "c887216cfdda2752",
     "lines": "3gS5tjwB7KFTsVV-iK_JDkU6sFfrjbFDvaetC6i9oOpio_9fw-_YIzJ1tN3EXWE9MDUh1ar53PZXbJJ2-IbMeBmOer_kp1eL3PZXbJ-eIObCeBmOer_kp1eLdi-oeOTOceO-W99oee--MQdGNJeffPuN8ljuNexhlZgR7fZTU5tPn1R8ijCIXKHeWDNJeffPuN8lju2IDjAl1MbOk58GpoTF1nEq_cI5Qce-CYIG5vKc8xtpMD0k9UCYIG5vKc8xtpuVjSytO2OmwG09yaEj77sUxVKc8xtpMD0k9UO2OmwG09yaEj77sUxVKc8xtpuVjSyt4pzEz9dwzHAexYa_u4m8H2sQJ_7AXmQOm4swO2OmwGCV9i-U77sUxVWIArG5p5c3Psl5DXp0NhAiKwxYa_u4WIArG5PcrTi4xYa_u4WIArG5OeUV8UHmLl06WIArG5EVuR63hkU3O8WIArG5PcrTi4hkU3O8WIArG5OeUV8UVqxLLECYIG5vWIArG5DqLpAkrXjQbXWIArG5v7jL8kNZnxENWIArG5r17dNMNZnxENWIArG5w9ycmXB88hAUxYa_u4WIArG56WfUSwxYa_u4WIArG5hkU9TLl523MzIlp07wprGbFdzQi_QVM561uUQPyKjNMUKRAkkCTBl9CUT69bLrEzVMHtnUlbsS0mqxPxlnY0PxlnY0OnhpU4t0lesuC5RCLeWYUDnxWYUDnxMja5b7_EIKus_EIKus_kp1eLM3UJEVLOHSOrsJD9JIlEoniJfQf2DKRqIY7449nZN4zIMkJ-zIMkJ-pVu84FUQ_jcyV0eP-t6Y2zQtmbHTDImbHTDI8Kw_kO2PbApq2PbApq5NSx4RlEoniJ8gRAIh8gRAIhlEoniJppOkNbppOkNb_kp1eLM3UJEVlEoniJtNB2jytNB2jygTmkLJJcuZhFJcuZhFfdzRLzIh_abS0t-iIyhc0dGhdmEcSIt9KtydZSKICZa7YYDgNzKms5nYZoeSV5clyrE-xyJsE-xyJsewNsDDiPztY7-hBB1XV5clyrwgrke6wgrke6LY7Iarid60TVZQhUSmV5clyrFTVL2cFTVL2cZQhUSm6TpcYGTKJ04vV5clyr5BaqbvM561uUMTmbDQ9hda779hda775NzsLLySnJftZltsBzHpbqp6Hpbqp6NJeffPboIiKBNJeffPMfRquMNJeffPxA58fL40Gms240Gms2I0IRmI0psdAT5-avUmOJBBpUOJBBpUNJeffPXtJ9qRNJeffPpqNJBRNJeffPYTUGXONJeffPY5usH1NJeffPqPMMv3NJeffPTYX1mJNJeffPBCCIq0NJeffP47Og6BNJeffPpmk6gkNJeffPn1ukrbNJeffPALGizUNJeffPToLNAsNJeffPADhd2DNJeffP7RGnmHNJeffPOwuKBWNJeffPZeKU8CqfWYs7qfWYs7NJeffP0VGeUp6b6cec6b6cecq26l25",
@@ -82,15 +82,11 @@
      "55,60-65"
     ],
     "other": {
-     "ohne-kind": "12-21,37-54,66-102,126,152",
-     "kein-kinderangebot": "22-36,198,200,202,211-234,236,238,240,242"
+     "ohne-kind": "12-20,37-54,66-102",
+     "kein-kinderangebot": "21-36,212-242"
     }
    },
-   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
-   "rereadFor": {
-    "against": "xxdyhd2b",
-    "on": "2027-01-01"
-   }
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
   },
   "seite:http://www.yogakitchen-duesseldorf.de/sandra-hecklinger.php": {
    "events": [
@@ -300,7 +296,7 @@
    "inputHash": "4cc0b227e80f50b4e34b40731e34858696890dac352e88c1ca00443fa63c946f",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T06:20:12+01:00",
+   "checkedAt": "2027-01-01T11:22:44+01:00",
    "changedAt": "2027-01-01T06:20:12+01:00",
    "read": {
     "whole": "2027-01-01T06:20:12+01:00",

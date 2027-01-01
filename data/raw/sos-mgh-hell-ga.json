@@ -385,7 +385,7 @@
    "inputHash": "45248ff35ed37a009c2dc67400e7212ddea5d119b784d05e236e04d35ba21730",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T03:02:19+01:00",
+   "checkedAt": "2027-01-01T11:22:44+01:00",
    "changedAt": "2026-12-28T23:04:11+01:00",
    "read": {
     "whole": "2026-12-28T23:04:11+01:00",
@@ -416,6 +416,37 @@
     "doubts": 7
    },
    "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+  }
+ },
+ "added": {
+  "mg1gecd4": {
+   "age": {
+    "value": {
+     "minMonths": 3,
+     "maxMonths": 36
+    },
+    "url": "https://www.sos-kinderdorf.de/kinderdorf-duesseldorf/angebote/fruehe-hilfen",
+    "keys": [
+     "LatSpm"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T12:03:48+01:00"
+   }
+  },
+  "r0357cb3": {
+   "age": {
+    "value": {
+     "minMonths": 0,
+     "maxMonths": 3
+    },
+    "url": "https://www.sos-kinderdorf.de/kinderdorf-duesseldorf/angebote/fruehe-hilfen",
+    "keys": [
+     "ML7bey",
+     "DAKwEL"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T12:03:48+01:00"
+   }
   }
  },
  "asked": {
@@ -491,5 +522,17 @@
     "text": "QLWjHDbfS29z"
    }
   }
+ },
+ "factPages": [
+  {
+   "url": "https://www.sos-kinderdorf.de/kinderdorf-duesseldorf/angebote/fruehe-hilfen",
+   "kind": "html",
+   "since": "2027-01-01",
+   "used": "2027-01-01"
+  }
+ ],
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "gefunden"
  }
 }

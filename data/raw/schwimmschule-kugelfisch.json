@@ -157,7 +157,7 @@
    "inputHash": "45aa86f7edd1706e5005c4ce7d36d527e13d4e9eac1b6756f6488870479af981",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T03:01:09+01:00",
+   "checkedAt": "2027-01-01T11:50:48+01:00",
    "changedAt": "2026-12-30T12:05:18+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",
@@ -180,7 +180,7 @@
  "beilagen": {
   "seite:https://www.schwimmschule-kugelfisch.de/": {
    "status": "ok",
-   "checkedAt": "2027-01-01T03:01:09+01:00"
+   "checkedAt": "2027-01-01T11:50:48+01:00"
   }
  },
  "asked": {
