@@ -211,16 +211,73 @@ describe("runReading: eine Antwort", () => {
       expect(steps(r)).toEqual([
         ["extract", "haiku", "ok"],
         ["extract", "haiku", "ok"],
-        ["fallback", "sonnet", "ok"],
+        ["recheck", "sonnet", "ok"],
       ]);
       expect(f.seen[2]?.user).toBe(f.seen[0]?.user);
     });
 
-    it("bestätigt es das Urteil oder scheitert es, bleibt die Antwort, und der Einwand steht im Bericht", async () => {
-      for (const third of [dropped, invalid, truncated, reply({ error: "Zeitüberschreitung" })]) {
+    it("sortiert es ihn nur mit einem anderen Grund aus, bleibt es bei der ersten Antwort samt Einwand", async () => {
+      for (const reason of ["fremd", "kein-kinderangebot", "ohne-termin"]) {
+        const r = await read(fake(dropped, dropped, says([], [], [{ lines: "3-4", reason }])), over);
+        expect(r.outcome).toMatchObject({ events: [], model: "haiku", doubts: 1 });
+      }
+    });
+
+    it("findet es ihn, verliert aber ein bekanntes Angebot, bleibt es bei der ersten Antwort", async () => {
+      const page = [
+        ...HEAD,
+        "Turnen für Kids von 2 bis 4 Jahren",
+        "mittwochs 10 bis 11.30 Uhr",
+        "PEKiP freitags 9 Uhr",
+      ];
+      const known = { reading: { ...firstReading(page), events: [rawEvent("PEKiP")], asked: new Set([0]) } };
+      const same = { key: "K1", state: "gleich", lines: "5" };
+      const first = says([], [same], [{ lines: "3-4", reason: "ohne-kind" }]);
+      const titles = async (third: ModelReply) => {
+        const { outcome } = await read(fake(first, first, third), known);
+        return outcome.kind === "ok" ? outcome.events.map((e) => e.title).sort() : [];
+      };
+      expect(await titles(says([newOffer("Turnen", "3-4")], [{ key: "K1", state: "weg" }]))).toEqual(["PEKiP"]);
+      expect(await titles(says([newOffer("Turnen", "3-4")], [same]))).toEqual(["PEKiP", "Turnen"]);
+    });
+
+    it("findet es ihn, sortiert aber ein neues Angebot der ersten Antwort aus, bleibt es bei ihr", async () => {
+      const page = [
+        ...HEAD,
+        "Turnen für Kids von 2 bis 4 Jahren",
+        "mittwochs 10 bis 11.30 Uhr",
+        "PEKiP freitags 9 Uhr",
+      ];
+      const [turnen, pekip] = [newOffer("Turnen", "3-4"), newOffer("PEKiP", "5")];
+      const first = says([pekip], [], [{ lines: "3-4", reason: "ohne-kind" }]);
+      const look = async (third: ModelReply) => {
+        const { outcome } = await read(fake(first, first, third), { reading: firstReading(page) });
+        if (outcome.kind !== "ok") throw new Error("ok erwartet");
+        return { titles: outcome.events.map((e) => e.title).sort(), last: outcome.warnings?.at(-1) };
+      };
+      expect(await look(says([turnen], [], [{ lines: "5", reason: "ohne-kind" }]))).toEqual({
+        titles: ["PEKiP"],
+        last: "Zweiter Blick (sonnet): gefunden, aber ein anderes Angebot verloren, zählt nicht",
+      });
+      expect(await look(says([turnen, pekip]))).toEqual({
+        titles: ["PEKiP", "Turnen"],
+        last: "Zweiter Blick (sonnet): Angebot gefunden",
+      });
+    });
+
+    it("bestätigt es das Urteil oder scheitert es, bleibt die Antwort, und beides steht im Bericht", async () => {
+      const failed = "ohne gültige Antwort";
+      for (const [third, said] of [
+        [dropped, "bestätigt, dass die Zeile kein Angebot für uns ist"],
+        [invalid, failed],
+        [truncated, failed],
+        [reply({ error: "Zeitüberschreitung" }), failed],
+      ] as const) {
         const r = await read(fake(dropped, dropped, third), over);
         expect(r.outcome).toMatchObject({ kind: "ok", events: [], model: "haiku", doubts: 1 });
-        expect(r.outcome).toMatchObject({ warnings: [expect.stringContaining("nennt ein Alter unter 3 Jahren")] });
+        expect(r.outcome).toMatchObject({
+          warnings: [expect.stringContaining("nennt ein Alter unter 3 Jahren"), `Zweiter Blick (sonnet): ${said}`],
+        });
       }
       const limit = await read(fake(dropped, dropped, reply({ abort: "limit" })), over);
       expect(limit.outcome).toEqual({ kind: "abort", abort: "limit" });

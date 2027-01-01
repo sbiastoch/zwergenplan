@@ -286,6 +286,10 @@ export const unreadOf = (e: Erkundung): Erkundung => ({
   offen: e.offen.filter((x) => x.score !== CANDIDATE_SCORE && x.score !== READ_OVERVIEW_SCORE),
 });
 
+/** Ist nach der Etappe weniger ungelesen als davor? Gelesene Übersichten und Kandidaten zählen nicht mit */
+export const hasLessUnread = (before: Erkundung, after: Erkundung | undefined): boolean =>
+  (after ? unreadOf(after).offen.length : 0) < unreadOf(before).offen.length;
+
 const pageKey = (url: string) => normalizeUrl(url) ?? url;
 
 /** Kandidaten, deren Beweis fehlt, jede Liste einmal (`withoutSort`) */

@@ -1,6 +1,7 @@
 /**
  * Einwände gegen eine Antwort, die der Form nach stimmt (Plan 0071, E7), rein: Sie vergleichen, was das Modell sagt, mit
  * den Zeilen, auf die es sich beruft. Das Modell bekommt sie einmal zurück; was dann noch offen ist, steht im Bericht.
+ * Fehlt danach vielleicht ein Angebot, liest das Fallback-Modell die Seite noch einmal (`droppedLines`).
  */
 import { daysBetween } from "../../../src/domain/time.ts";
 import type { PlaceFinding, PlacesBefore } from "./answer.ts";
@@ -77,13 +78,6 @@ const SORTING: ReadonlySet<OtherReason | undefined> = new Set([
 ]);
 /** So weit stehen Name, Tag und Uhrzeit eines Angebots höchstens auseinander */
 const ENTRY = 5;
-
-const NAMES_UNDER_THREE = "aber die Zeile nennt ein Alter unter 3 Jahren";
-/**
- * Bleibt dieser Einwand offen, fehlt wahrscheinlich ein Angebot, und zwar auf Dauer: Unverändertes liest niemand neu.
- * Die übrigen sind meist falscher Alarm („Babysitter-Führerschein“, „Miniclubraum“).
- */
-export const mayLoseOffer = (complaint: string): boolean => complaint.endsWith(NAMES_UNDER_THREE);
 
 /**
  * Zeile mit seiner Uhrzeit, bei der auch sein Wochentag und mehr als die Hälfte der Wörter seines Titels stehen; eines
@@ -220,18 +214,37 @@ function againstPage({ label, event }: Placed, text: string, other: ReturnType<t
   return said.length > 0 ? [`${label}: seine Detailseite ${said.join("; sie ")}`] : [];
 }
 
-export function complaintsOf(answered: Answered): string[] {
-  const { offers, gone, reasons, details, freeDays } = answered;
-  const { from: today, to: horizonEnd } = answered.horizon;
-  // Im Seitenverzeichnis steht in der Zeile nur die Adresse; geprüft wird sie mit dem Text ihrer Seite, und die Zeile
-  // daneben gehört zu einer anderen (Plan 0097)
-  const isListed = isAddressList(answered.page.map((l) => l.text));
-  const [entry, remarks] = isListed ? [0, 0] : [ENTRY, REMARK];
+/**
+ * Im Seitenverzeichnis steht in der Zeile nur die Adresse; geprüft wird sie mit dem Text ihrer Seite, und die Zeile
+ * daneben gehört zu einer anderen (Plan 0097)
+ */
+function withPages({ rows, page, details }: Pick<Answered, "rows" | "page" | "details">) {
+  const isListed = isAddressList(page.map((l) => l.text));
   const withPage = <T extends { text: string }>(row: T): T => {
     const shown = isListed ? detailOf(details, row.text) : undefined;
     return shown === undefined ? row : { ...row, text: `${row.text}\n${shown}` };
   };
-  const [rows, page] = [answered.rows.map(withPage), answered.page.map(withPage)];
+  return { isListed, rows: rows.map(withPage), page: page.map(withPage) };
+}
+
+/** Wörter wie „Baby“ stehen auch bei Säuglingspflege und Erster Hilfe, eine Altersspanne nicht (Plan 0097, E8) */
+const isDropped = ({ n, hot, text }: Row, reasons: Answered["reasons"]) => {
+  const reason = hot ? reasons.get(n) : undefined;
+  return (reason === "ohne-kind" || reason === "ab-3") && namesUnderThree(text);
+};
+/**
+ * Zeilen, die die Antwort aussortiert, obwohl sie ein Alter unter 3 nennen. Bleibt es dabei, fehlt wahrscheinlich ein
+ * Angebot, und zwar auf Dauer: Unverändertes liest niemand neu. Die übrigen Einwände gegen einen Grund sind meist
+ * falscher Alarm („Babysitter-Führerschein“, „Miniclubraum“).
+ */
+export const droppedLines = (answered: Pick<Answered, "rows" | "page" | "details" | "reasons">): number[] =>
+  withPages(answered).rows.flatMap((row) => (isDropped(row, answered.reasons) ? [row.n] : []));
+
+export function complaintsOf(answered: Answered): string[] {
+  const { offers, gone, reasons, details, freeDays } = answered;
+  const { from: today, to: horizonEnd } = answered.horizon;
+  const { isListed, rows, page } = withPages(answered);
+  const [entry, remarks] = isListed ? [0, 0] : [ENTRY, REMARK];
   const owned = new Set(offers.flatMap((o) => o.lines));
   const isExplained = (n: number) => owned.has(n) || reasons.has(n);
   const out = unexplained(rows, isExplained, reasons).map(
@@ -325,9 +338,8 @@ export function complaintsOf(answered: Answered): string[] {
     }
     if (reason === "kein-kinderangebot" && namesChildren(row.text))
       out.push(`${whereOf([row])}: ${reason}, aber die Zeile nennt etwas für kleine Kinder`);
-    // Wörter wie „Baby“ stehen auch bei Säuglingspflege und Erster Hilfe, eine Altersspanne nicht (Plan 0097, E8)
-    if ((reason === "ohne-kind" || reason === "ab-3") && namesUnderThree(row.text))
-      out.push(`${whereOf([row])}: ${reason}, ${NAMES_UNDER_THREE}`);
+    if (isDropped(row, reasons))
+      out.push(`${whereOf([row])}: ${reason}, aber die Zeile nennt ein Alter unter 3 Jahren`);
   }
   return out;
 }

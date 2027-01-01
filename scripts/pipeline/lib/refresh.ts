@@ -10,9 +10,10 @@
  */
 import { createHash } from "node:crypto";
 import type { Anbieter } from "../../../src/domain/schema.ts";
-import { addDays, addMonths, berlinIsoDate } from "../../../src/domain/time.ts";
+import { addDays, addMonths, berlinIsoDate, daysBetween } from "../../../src/domain/time.ts";
 import { HORIZON_MONTHS } from "./build-offers.ts";
 import type { Candidate, Source } from "./candidate.ts";
+import { droppedLines } from "./complaints.ts";
 import { linksOf } from "./compose.ts";
 import {
   changedPages,
@@ -97,6 +98,12 @@ export type RefreshResult =
 
 /** So viele Tage versucht der Lauf eine verlangte ganze Lesung (`rereadFor`) */
 export const REREAD_DAYS = 3;
+
+/**
+ * Nennt eine aussortierte Zeile ein Alter unter 3 (`droppedLines`), liest der Lauf die Seite so viele Tage nach der
+ * letzten ganzen Lesung wieder ganz, auch unverändert (Plan 0101, Nachtrag 4). Kein Urteil dazu gilt für immer
+ */
+const SECOND_LOOK_DAYS = 28;
 
 const OF_TODAY: ReadonlySet<string> = new Set<RefreshResult>([
   "unveraendert",
@@ -633,16 +640,32 @@ function settled(ctx: RefreshContext, prev: UnitState, page: Page): RefreshPlan 
   return undefined;
 }
 
-export function planRefresh(ctx: RefreshContext): RefreshPlan {
-  const { prev, unit } = ctx;
+/** Steht heute der spätere Versuch an (`SECOND_LOOK_DAYS`)? Worüber noch eine andere Nacht entscheidet, das geht vor */
+function isSecondLookDue({ prev, today, ...ctx }: RefreshContext, page: Page): boolean {
+  const { read, held, pending } = prev ?? {};
+  if (!prev || !read?.other || !read.doubts || held || pending) return false;
+  const age = daysBetween(berlinIsoDate(new Date(read.whole)), today);
+  // Wie `REREAD_DAYS`: Scheitert die ganze Lesung jede Nacht, käme sonst nie mehr etwas Neues von dieser Seite an
+  if (age < SECOND_LOOK_DAYS || age % SECOND_LOOK_DAYS >= REREAD_DAYS) return false;
+  const comparison = comparisonWith(prev, page, { ...ctx, prev, today });
+  if (!comparison) return false;
+  const before = { old: unpackKeys(read.lines), reasons: reasonsFrom(read.other) };
+  const rows = page.lines.map(({ text }, i) => ({ n: i + 1, text, hot: true }));
+  const reasons = carryReasons(before, page.lines, comparison);
+  return droppedLines({ rows, page: page.lines, details: page.details?.text ?? "", reasons }).length > 0;
+}
+
+export function planRefresh(given: RefreshContext): RefreshPlan {
+  const { prev, unit } = given;
   if (unit.status === "fehler") {
-    const next = failed(ctx, unit.reason ?? "Abruf fehlgeschlagen", unit.klasse ?? "voruebergehend");
-    const gone = removed(ctx, next);
-    return gone ? keep(ctx, gone, "entfernt") : keep(ctx, next, "ausgefallen");
+    const next = failed(given, unit.reason ?? "Abruf fehlgeschlagen", unit.klasse ?? "voruebergehend");
+    const gone = removed(given, next);
+    return gone ? keep(given, gone, "entfernt") : keep(given, next, "ausgefallen");
   }
-  const down = adapterFailure(ctx);
-  if (down) return keep(ctx, failed(ctx, down), "ausgefallen");
-  const page = pageOf(ctx);
+  const down = adapterFailure(given);
+  if (down) return keep(given, failed(given, down), "ausgefallen");
+  const page = pageOf(given);
+  const ctx = !given.reread && isSecondLookDue(given, page) ? { ...given, reread: true } : given;
   const plan = prev && !ctx.reread ? settled(ctx, prev, page) : undefined;
   if (plan) return plan;
 
@@ -715,7 +738,8 @@ export function applyOutcome(
 /**
  * Zweiter Versuch mit dem Fallback-Modell (Plan 0032, „Einbruch → ein Versuch mit dem Fallback-Modell“): nach jedem
  * Einbruch, an dem das Fallback-Modell nicht beteiligt war, auch wenn es das Hauptmodell ist (Plan 0048, E5: die
- * Streuung zwischen zwei Läufen ist groß, ein zweiter Versuch fängt einen Teil davon).
+ * Streuung zwischen zwei Läufen ist groß, ein zweiter Versuch fängt einen Teil davon). Sein zweiter Blick auf eine
+ * gültige Antwort (`recheck`) zählt nicht: Meist gilt danach weiter die erste, und die hätte niemand bestätigt.
  */
 export function needsStrongRetry(applied: RefreshApplied, calls: readonly CallRecord[]): boolean {
   return applied.kind === "write" && applied.result === "einbruch" && !calls.some((c) => c.step === "fallback");

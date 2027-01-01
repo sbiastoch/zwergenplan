@@ -1331,7 +1331,7 @@ describe("Etappen (Plan 0104, E10)", () => {
       const { repo, live } = liveRepo();
       const out: Array<{ weiter: boolean; offen: number; bewiesen: number }> = [];
       let state: DiscoverState | undefined;
-      for (const _ of [1, 2]) {
+      for (const _ of [1, 2, 3]) {
         let min = 0;
         const { run, seen } = await pflege({
           pages,
@@ -1360,11 +1360,13 @@ describe("Etappen (Plan 0104, E10)", () => {
     });
     it("wenn weniger offen ist als davor", async () => {
       const r = await stages(siteOf(numbers.slice(0, 200), () => []));
-      expect(r.map((x) => x.weiter)).toEqual([true, true]);
+      expect(r.slice(0, 2).map((x) => x.weiter)).toEqual([true, true]);
     });
-    it("wenn sie einen Kandidaten fand, auch ohne Zeit für den Beweis", async () => {
-      const [, second] = await stages({ ...portal, [node(80)]: MASSAGE }, node(80));
-      expect(second).toMatchObject({ weiter: true, bewiesen: 0 });
+    it("wenn sie einen Kandidaten fand oder wieder holte, auch ohne Zeit für den Beweis", async () => {
+      const [, found, fetched] = await stages({ ...portal, [node(80)]: MASSAGE }, node(80));
+      expect(found).toMatchObject({ weiter: true, bewiesen: 0 });
+      expect(fetched).toMatchObject({ weiter: true, bewiesen: 0 });
+      expect(fetched?.offen).toBeGreaterThan(found?.offen ?? 0);
     });
   });
 

@@ -457,13 +457,33 @@ Lauf 53149838899, dritte Fassung, zwei Durchgänge je Satz. Nichts falsch aufgen
 
 **Anlass.** „Bambinis in Action“ steht im Stundenplan der SFD ’75 dreimal mit „Für Kids von 2 bis 4 Jahren“. Der Nachtlauf sortierte alle drei Stellen als `ohne-kind` aus und blieb auch nach der Rückfrage dabei (Plan 0097, E8). Damit wäre der Kurs für immer weg gewesen: Die Seite steht im Katalog, also prüft die Pflege sie nicht mehr, und Unverändertes liest der Nachtlauf nicht neu (ADR 0049).
 
-**Regel.** Bleibt nach der Rückfrage ein `ohne-kind` oder `ab-3` stehen, obwohl die Zeile ein Alter unter 3 nennt, liest das Fallback-Modell (Sonnet) die Seite noch einmal. Seine Antwort zählt, wenn danach weniger solche Stellen offen sind. Sonst bleibt alles wie bisher, und der Einwand steht im Bericht.
+**Regel.** Bleibt nach der Rückfrage ein `ohne-kind` oder `ab-3` stehen, obwohl die Zeile ein Alter unter 3 nennt, liest das Fallback-Modell (Sonnet) die Seite noch einmal. Seine Antwort zählt nur, wenn
+
+- eine dieser Zeilen darin zu einem Angebot gehört,
+- jedes Angebot der ersten Antwort, neu oder bekannt, weiter dasteht (mindestens eine seiner eigenen Zeilen gehört wieder zu einem Angebot), auch auf Seiten in Teilen, und
+- nicht mehr offen bleibt als vorher.
+
+Sonst bleibt es bei der ersten Antwort samt Einwand. Der Bericht nennt den Ausgang: „Zweiter Blick (sonnet): …“. Ausnahme: Ist das Limit erreicht oder die Anmeldung weg, endet die Lesung ohne Ergebnis wie bei jedem anderen Aufruf, und die nächste Nacht liest die Seite neu. Der Aufruf heißt in der Kostentabelle `recheck`. Er ersetzt nicht den zweiten Versuch nach einem Einbruch (`needsStrongRetry`).
+
+**Späterer Versuch.** Bleibt der Einwand offen, weil Sonnet das Urteil bestätigte oder der Aufruf scheiterte, liest der Nachtlauf die Seite 28 Tage nach ihrer letzten ganzen Lesung wieder ganz, auch wenn sie unverändert ist (`isSecondLookDue`, `lib/refresh.ts`). Scheitert das drei Nächte lang, ruht es wieder vier Wochen, denn solange eine ganze Lesung verlangt ist, kommt auch Neues von der Seite nicht an. So kommen auch ältere Fälle nach spätestens vier Wochen an die Reihe.
 
 **Warum nur bei diesem Einwand.** In den 79 Laufberichten, die vorlagen, blieb er bei drei Anbietern offen: beim Puppentheater Helmholtzstraße und bei der SFD fehlten wirklich Angebote, beim Schauspielhaus stand das Stück schon im Bestand. Die übrigen Einwände sind fast immer falscher Alarm („Babysitter-Führerschein“, „Miniclubraum“) und lösen keinen dritten Aufruf aus. Das hält die Mehrkosten klein.
 
-**Umsetzung:** `mayLoseOffer` (`lib/complaints.ts`), `askPart` (`lib/run-reading.ts`). Tests in `lib/run-reading.test.ts`: gefunden, bestätigt, gescheitert, Limit, und kein dritter Aufruf bei anderen Einwänden.
+**Umsetzung:** `droppedLines` (`lib/complaints.ts`), `findsDropped` und `askPart` (`lib/run-reading.ts`). Tests in `lib/run-reading.test.ts`: gefunden, bestätigt, gescheitert, Limit, nur anders aussortiert, ein bekanntes und ein neues Angebot verloren, und kein dritter Aufruf bei anderen Einwänden. In `lib/refresh.test.ts`: Der zweite Versuch nach einem Einbruch bleibt; der spätere Versuch kommt nach 28 Tagen, ruht nach drei Nächten und kommt nicht bei anderen Einwänden. `pnpm verify` grün, E2E entfällt (nur Pipeline).
 
-**Abnahme:** ein Nachtlauf für die SFD ’75 mit `neu_lesen`. „Bambinis in Action“ steht danach in der App.
+**Messung vor dem Livegang:** ein Trockenlauf auf dem Branch über die drei Anbieter, bei denen der Einwand offen blieb:
+
+```
+gh workflow run nightly.yml --ref <branch> -f modus=trocken -f netz=vrr \
+  -f only=sfd-75-duesseldorf-sued,puppentheater-helmholtzstrasse,schauspielhaus-junges-schauspiel \
+  -f neu_lesen=sfd-75-duesseldorf-sued,puppentheater-helmholtzstrasse,schauspielhaus-junges-schauspiel
+```
+
+Bestanden ist sie, wenn der zweite Blick mindestens einmal lief, „Bambinis in Action“ dasteht, durch ihn kein Angebot ohne Kind entsteht und keines verloren geht. Lief er gar nicht, weil Haiku die Zeilen diesmal selbst richtig las, wird der Lauf einmal wiederholt.
+
+**Ergebnis der Messung:** steht noch aus.
+
+**Abnahme:** ein Nachtlauf live für die SFD ’75 und das Puppentheater Helmholtzstraße mit `neu_lesen`. „Bambinis in Action“ steht danach in der App, beim Puppentheater fehlt kein Stück, das die Seite ab einem Alter unter 3 nennt.
 
 ## Nachtrag 5: Gleich weiter nur, wenn die Etappe etwas brachte (2027-01-01)
 
@@ -471,18 +491,36 @@ Lauf 53149838899, dritte Fassung, zwei Durchgänge je Satz. Nichts falsch aufgen
 
 **Regel.** Gleich weiter geht es, wenn die Etappe bei mindestens einem Anbieter etwas brachte:
 
-- sie fand oder prüfte einen Kandidaten,
+- sie fand, holte oder prüfte einen Kandidaten,
 - sie begann eine Website von vorn,
-- danach ist weniger offen als davor, oder
+- danach ist weniger ungelesen als davor (`hasLessUnread`; gelesene Übersichten und Kandidaten zählen nicht), oder
 - jemand kam noch gar nicht dran.
 
-Sonst macht der nächste Termin des Netzes an derselben Stelle weiter. Es geht also nichts verloren, und eine feste Grenze gibt es nicht. Von den Etappen, deren Berichte vorlagen, hätte nur Potsdam 9 die Kette beendet.
+Sonst macht der nächste Termin des Netzes an derselben Stelle weiter. Eine feste Grenze gibt es nicht. Der Preis: Ein Portal, dessen Liste nur wächst, bekommt je Termin mindestens zwei Etappen (die erste beginnt fertige Websites von vorn und bringt damit immer etwas) und mehr nur, solange andere Anbieter vorankommen. Nach acht Wochen beginnt es von vorn (`openExploration`). Wahrscheinlich wird es so nie ganz gelesen; ob die alte Kette es in sieben Tagen geschafft hätte, ist nicht gemessen. Die drei Messpunkte oben sprechen dagegen. Was nach Kursen klingt, liest jede Etappe zuerst (ADR 0063, Nachtrag). Von den Etappen, deren Berichte vorlagen, hätte nur Potsdam 9 die Kette beendet.
 
 **Verworfen: auf Stadtportalen nur die Ecke des Anbieters lesen.** Gebaut und an den gespeicherten Ständen gemessen: In Potsdam entfielen 3.628 von 3.630 offenen Adressen, in Oldenburg 577 von 582. Es kostet aber echte Angebote. „Offenes Café für Groß und Klein“ im Stadtteiltreff Dietrichsfeld hat die Pflege am 1.1.2027 in einer anderen Rubrik von `oldenburg.de` gefunden, und die hätte sie dann nicht gelesen. Auch nur Links zu folgen, die nach Kindern oder Kursen klingen, hätte nicht gereicht: Die Übersicht dieses Treffs hat Rang 0.
 
 **Umsetzung:** `isAhead` in `runPflege` (`io/pflege.ts`), `hasNextStage` (`lib/pflege.ts`). Tests in `io/pflege.test.ts`, je einer für jede der vier Bedingungen und für das Ende.
 
-## Architektur-Review zu beiden Nachträgen (2027-01-01) – Verdict: Nacharbeit nötig, kein Blocker
+**Abnahme:** In der nächsten Pflege für Potsdam folgt auf eine Etappe ohne Kandidaten und mit längerer Liste keine weitere, und die Erkundung der Musikschule bleibt in `data/discover/potsdam.json` erhalten. `pnpm verify` grün, E2E entfällt.
+
+## Review zu den Nachträgen 4 und 5 (2027-01-01) – Verdict: Freigabe mit Änderungen
+
+Kein Blocker. Davor hatte das Architektur-Review zum selben Stand drei Major gefunden: Der dritte Aufruf schaltete den zweiten Versuch nach einem Einbruch ab, eine nur anders begründete Absage zählte als Antwort, und ADR 0063 fehlte der Nachtrag. Alle drei sind behoben.
+
+Übernommen:
+
+- **M1:** Die zweite Antwort konnte ein neues Angebot der ersten still verlieren, auf Seiten in Teilen auch ein bekanntes. Jetzt muss jedes weiter dastehen.
+- **M2:** Es gab keinen späteren Versuch. Jetzt nach 28 Tagen. Nach einem technischen Fehler schon in der nächsten Nacht neu zu lesen ist abgelehnt: Dafür bräuchte der gespeicherte Stand ein neues Feld, und der Nutzen ist klein, denn der Fall setzt voraus, dass Haiku zweimal irrt und Sonnet danach ausfällt.
+- **M3:** Befehl, Anbieter und Maßstab der Messung stehen im Plan, und der Bericht nennt den Ausgang des zweiten Blicks.
+- **m1, m2, m3, m4, m5, m6, m7:** Abnahme auch für das Puppentheater, Verhalten am Limit, „mindestens zwei Etappen je Termin“, „nie ganz gelesen“ als Annahme, Vergleich nur nach Ungelesenem, Abnahme für Nachtrag 5, Kopf von ADR 0049.
+
+Abgelehnt:
+
+- **Gegenbeispiel in der Messung** (Kurs für Erwachsene mit Betreuung ab 1 Jahr): Ein Treffer des zweiten Blicks durchläuft dieselben Prüfungen wie jedes neue Angebot, darunter den Hinweis auf das Kind in den eigenen Zeilen. Ob dabei etwas Falsches entsteht, zeigt der Bericht je Fall.
+- **Sonnets Antwort vor dem Zählen nachbessern lassen:** ein vierter Aufruf für einen Fall, der in der Messung erst auftreten müsste. Der Bericht nennt ihn jetzt („mehr Einwände offen“), und der spätere Versuch folgt.
+
+## Architektur-Review zu den Nachträgen 1 und 2 (2027-01-01) – Verdict: Nacharbeit nötig, kein Blocker
 
 - **M1, behoben:** Gemeinden, deren Kalender nur Info-Seite ist, fragte der Nachtlauf nicht ganz ab. Gruppen ohne eines der 13 Stichwörter hätten still gefehlt (`anbieterVids`).
 - **Minor, behoben:** Ein Termin mit Straße ohne Postleitzahl geht an die Region des Sitzes. `coveredBy` bekommt ein neuer Anbieter nur, wenn jeder seiner Kalendertermine zu ihm findet. Urteile der Evals werden mit derselben Regel für die `vid` zugeordnet. `--ausblenden` ohne ID bricht ab. Oberasbach hat die Website der Pfarrei als Adresse, damit die Pflege dort neue Gemeindebriefe findet. Der Hinweis zu SFD ’75 nennt keine Wochentage mehr. Die wirkungslosen Sperren für `vid` 829 und 3338 sind weg, ebenso die Regel dazu. Zwei Tests ergänzt.

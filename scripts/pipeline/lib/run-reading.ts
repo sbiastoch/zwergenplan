@@ -6,7 +6,7 @@
 import type { Provider } from "../../../src/domain/schema.ts";
 import { knownLabel, type PlaceFinding, type PlacesBefore, type ReadAnswer, readAnswer } from "./answer.ts";
 import { checkOffers } from "./check-offers.ts";
-import { complaintsOf, mayLoseOffer, placeFinding } from "./complaints.ts";
+import { complaintsOf, droppedLines, placeFinding } from "./complaints.ts";
 import { type ComposeContext, type Composed, compose, type Placed } from "./compose.ts";
 import { detailsAt, placeDetails, shownIn, withDetailSize } from "./details.ts";
 import { type CallRecord, callRecordOf, type ExtractOutcome, type ExtractResult, type ModelReply } from "./extract.ts";
@@ -50,6 +50,12 @@ interface Judged {
   /** Was am Ort auffällt: Einwände, die auch unter `complaints` stehen, und Fragen */
   places: PlaceFinding[];
   notes: string[];
+  /** Zeilen je Angebot, neu oder bekannt */
+  offers: Array<readonly number[]>;
+  /** gefragte Angebote, die sie nicht wiederfindet (`knownLabel`) */
+  gone: string[];
+  /** `droppedLines` */
+  dropped: number[];
   answer?: ReadAnswer;
 }
 
@@ -60,7 +66,25 @@ const leavesMore = (a: Judged, b: Judged) =>
     ? questionsOf(a).length > questionsOf(b).length
     : a.complaints.length > b.complaints.length;
 
-const lostIn = (judged: Judged | undefined) => judged?.complaints.filter(mayLoseOffer).length ?? 0;
+const FOUND = "Angebot gefunden";
+/**
+ * Was der zweite Blick `b` auf die Zeilen ergab, die `a` aussortierte; nur bei `FOUND` zählt seine Antwort. Ein anderer
+ * Grund genügt nicht, und kein Angebot von `a` darf fehlen: Zu manchen Gründen gibt es keinen Einwand, und es fehlte still
+ */
+function secondLook(a: Judged, b: Judged | undefined): string {
+  if (!b || b.errors.length > 0) return "ohne gültige Antwort";
+  const owned = new Set(b.offers.flat());
+  if (!a.dropped.some((n) => owned.has(n))) return "bestätigt, dass die Zeile kein Angebot für uns ist";
+  const isShared = (n: number) => a.offers.filter((lines) => lines.includes(n)).length > 1;
+  const isThere = (lines: readonly number[]) => {
+    // Eine gemeinsame Überschrift beweist nicht, welches der Angebote noch da ist
+    const own = lines.filter((n) => !isShared(n));
+    return (own.length > 0 ? own : lines).some((n) => owned.has(n));
+  };
+  if (!a.offers.every(isThere) || b.gone.some((label) => !a.gone.includes(label)))
+    return "gefunden, aber ein anderes Angebot verloren, zählt nicht";
+  return leavesMore(b, a) ? "gefunden, aber mehr Einwände offen, zählt nicht" : FOUND;
+}
 
 const TOO_LARGE: Stop = { kind: "fehler", reason: "Ein Eintrag ist mit seinen Detailseiten zu groß" };
 /** Eine Detailseite, deren Kurs auf der Liste niemand erkennt, geht mit jedem Teil mit; da hilft kein Aufteilen */
@@ -133,7 +157,8 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
   ): Promise<Judged> => {
     const shown = { numbers: new Set(rows.map((r) => r.n)), titles: reading.events.map((e) => e.title), required };
     const read = readAnswer(output, shown);
-    if (!read.ok) return { errors: read.errors, complaints: [], places: [], notes: [] };
+    if (!read.ok)
+      return { errors: read.errors, complaints: [], places: [], notes: [], offers: [], gone: [], dropped: [] };
     const known = before ? { before } : {};
     const placed = await settlePlaces(read.answer, reading, p.details ?? "", p.places);
     const answer = { ...placed.answer, ...known };
@@ -162,6 +187,9 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
       complaints: complaintsOf(answered),
       places: state.offers.flatMap((o) => placeFinding(o, answered) ?? []),
       notes: state.notes,
+      offers: state.offers.map((o) => o.lines),
+      gone: gone.map((g) => g.label),
+      dropped: droppedLines(answered),
     };
   };
 
@@ -175,7 +203,12 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
     required: ReadonlySet<number>,
   ): Promise<ReadAnswer | Stop> => {
     const part = question.part && `${question.part.index}/${question.part.count}`;
-    const attempt = async (step: "extract" | "fallback", model: string, message: string, before?: PlacesBefore) => {
+    const attempt = async (
+      step: "extract" | "fallback" | "recheck",
+      model: string,
+      message: string,
+      before?: PlacesBefore,
+    ) => {
       const reply = await p.call(model, message);
       const judged =
         reply.abort || reply.truncated || reply.output == null
@@ -223,17 +256,22 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
       // Gelten beide Antworten, zählt die, nach der weniger offen ist, sonst die zweite
       if (last.valid && !(best?.judged && last.judged && leavesMore(last.judged, best.judged))) best = last;
     }
-    const lost = lostIn(best?.judged);
-    if ((!best || lost > 0) && p.fallbackModel !== p.model) {
-      last = await attempt("fallback", p.fallbackModel, user);
+    let look: string | undefined;
+    if ((!best || best.judged?.dropped.length) && p.fallbackModel !== p.model) {
+      last = await attempt(best ? "recheck" : "fallback", p.fallbackModel, user);
       stop = stopOf(last);
       if (stop && (stop.kind === "abort" || !best)) return stop;
-      if (last.valid && (!best || lostIn(last.judged) < lost)) best = last;
+      look = best?.judged && secondLook(best.judged, last.judged);
+      if (look === undefined ? last.valid : look === FOUND) best = last;
     }
     if (best?.judged?.answer) {
       models.add(best.model);
       doubts += best.judged.complaints.length;
-      const open = [...best.judged.complaints, ...questionsOf(best.judged)];
+      const open = [
+        ...best.judged.complaints,
+        ...questionsOf(best.judged),
+        ...(look === undefined ? [] : [`Zweiter Blick (${p.fallbackModel}): ${look}`]),
+      ];
       notes.push(...open.map((c) => (part ? `Teil ${part}: ${c}` : c)));
       return best.judged.answer;
     }

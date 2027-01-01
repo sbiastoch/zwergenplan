@@ -49,3 +49,9 @@ Zu Punkt 3: In der Pflege ist der nächste Lauf nicht mehr der der nächsten Woc
 ## Nachtrag 2027-01-01: Eine Liste, egal wie sortiert (Plan 0102)
 
 Ein Buchungssystem verlinkt dieselbe Liste nach jeder Spalte auf- und absteigend sortiert. Der Seitenfinder (Pflege und Entdecken) hielt jede Fassung für eine eigene Seite. Adressen, die sich nur in Parametern der Sortierung unterscheiden, sind jetzt eine (`withoutSort` in `scripts/pipeline/lib/url.ts`). Übersichten holt weiter jeder Termin wieder, jede einmal.
+
+## Nachtrag 2027-01-01: Eine Etappe muss etwas bringen (Plan 0101, Nachtrag 5)
+
+Ändert den Nachtrag zu den Etappen. Als Fortschritt galt dort schon eine neu gelesene Seite. Auf dem Portal einer Stadt führt aber jede Seite zu neuen, und die Kette wäre jedes Mal sieben Tage lang gelaufen. Jetzt folgt gleich eine Etappe, wenn die letzte einen Kandidaten fand oder prüfte, eine Website von vorn begann, danach weniger ungelesen ist oder jemand noch nicht dran war. Sonst macht der nächste Termin weiter.
+
+**Folge:** Eine Website, deren Liste immer länger wird und auf der sich nichts findet, bekommt je Termin nur noch zwei Etappen und mehr nur, solange andere Anbieter des Netzes vorankommen. Nach acht Wochen beginnt sie von vorn. Wahrscheinlich wird sie so nie ganz gelesen. Dass es in sieben Tagen gelungen wäre, ist nicht gemessen und unwahrscheinlich: Auf `potsdam.de` wuchs die Liste bei rund 600 gelesenen Seiten je Etappe von 3.330 über 3.466 auf 3.630. Zuerst kommt immer, was nach Kursen klingt (`linkScore`), und jeder Termin liest Startseiten und Übersichten neu. „Nach Tagen ganz gelesen“ gilt für Websites, auf denen die Etappen etwas bringen. Betroffen war am 1.1.2027 eine einzige.

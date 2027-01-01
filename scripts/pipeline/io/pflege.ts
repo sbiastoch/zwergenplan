@@ -32,6 +32,7 @@ import {
   comparisonRaws,
   durableUnitIds,
   explorationAfter,
+  hasLessUnread,
   hasNextStage,
   inRest,
   type Judged,
@@ -678,8 +679,9 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
     if (rest) unfinished.push(rest);
     // `besucht` ist leer, wenn die Website in diesem Termin von vorn beginnt: Dann wird die Liste erst einmal länger
     isAhead ||=
-      (v.before?.besucht ? (rest?.offen.length ?? 0) < v.before.offen.length : v.crawl.visited.length > 0) ||
+      (v.before?.besucht ? hasLessUnread(v.before, rest) : v.crawl.visited.length > 0) ||
       fresh.length > 0 ||
+      v.waiting.some(isCut) ||
       v.checked.some((c) => c.seite.ergebnis !== "fehler") ||
       [...v.fetched.values()].some((cand) => cand === undefined);
     const ended = [...new Set([...v.crawl.ended, ...(v.late?.ended ?? [])])];
