@@ -3205,7 +3205,7 @@
     - url: https://svlaufamholz.de/assets/downloads/w7e490714262b000d17cc8f942931bcd/sportprogramm_kinder_10-2026a.pdf
       kind: pdf
       use: termine
-      hint: Nur „Eltern & Kind Sport“ I bis IV (ab 1 Jahr, mit Begleitperson); Kindersport, Einrad und Akrobatik weglassen. Wochenregel ausrollen.
+      hint: Nur „Eltern & Kind Sport“ (ab 1 Jahr), wöchentlich. Der Text verliert die Tagesspalten. I und II sind montags, III dienstags (Schulturnhalle), IV donnerstags (SVL Halle).
   availability:
     shown: nein
     how: Keine Platzanzeige; vor der Teilnahme per E-Mail anfragen
@@ -3213,12 +3213,18 @@
   verified: 2027-01-01
   notes:
     - Gefunden über die Bewegungsbroschüre „kids aktiv“ der Stadt Nürnberg, am 2027-01-01 gegen die Website geprüft.
+    - Der Plan nennt nur „Schulturnhalle“, ohne Anschrift. Angenommen ist die Grundschule Laufamholz.
   venues:
     - id: sv-laufamholz
       name: SVL Halle
       address: Schupfer Straße 81, 90482 Nürnberg
       district: Laufamholz
       geo: { lat: 49.4663198, lon: 11.1721692 }
+    - id: sv-laufamholz-schulturnhalle
+      name: Schulturnhalle (Grundschule Laufamholz)
+      address: Moritzbergstraße 21, 90482 Nürnberg
+      district: Laufamholz
+      geo: { lat: 49.4670152, lon: 11.159769 }
 - id: tv-fuerth-1860
   publicId: r2wepz56
   role: anbieter
@@ -3232,7 +3238,7 @@
     - url: https://tv-fuerth-1860.de/abteilungssport/turnen/freizeitsport/
       kind: html
       use: termine
-      hint: Nur „Eltern-Kind-Turnen (ab Laufalter bis 3-4 Jahre)“; Kleinkindturnen ab 3 Jahren, Kinder- und Erwachsenengruppen weglassen. Wochenregel ausrollen.
+      hint: Nur „Eltern-Kind-Turnen (ab Laufalter bis 3-4 Jahre)“, Alter ab 12 Monaten; Kleinkindturnen ab 3 Jahren, Kinder- und Erwachsenengruppen weglassen. Wochenregel ausrollen.
     - url: https://tv-fuerth-1860.de/kursangebote/
       kind: html
       use: termine
