@@ -15,7 +15,7 @@ Die eine Gruppe sorgte bisher auch dafür, dass kein älterer Stand nach einem n
 
 1. **Ausweichspur.** `ci.yml` nimmt bei `workflow_dispatch` eine `spur` an, die an die Gruppe des Workflows und an `pages` gehängt wird. Ohne sie ist alles wie bisher.
 2. **Die Daten-Läufe weichen selbst aus.** Nachtlauf, Pflege, Entdecken und Fahrplan starten die CI über `.github/start-ci.sh`. Wartet ein Lauf auf `main` seit mindestens 2 Minuten, nimmt das Skript dessen ID als Spur. Jeder Fehler dabei führt zum normalen Start.
-3. **Kein Rückschritt.** An die Stelle der einen Gruppe tritt eine Prüfung in `gates`, direkt vor `deploy`: Ist der eigene Commit ein echter Vorfahre des Live-Commits, liefert der Lauf nicht aus. Er bleibt grün, denn sein Inhalt ist schon live.
+3. **Kein Rückschritt.** An die Stelle der einen Gruppe tritt eine Prüfung: Ist der eigene Commit ein echter Vorfahre des Live-Commits, liefert der Lauf nicht aus. `gates` prüft das vor `deploy`; der Lauf bleibt dann grün, denn sein Inhalt ist schon live. `deploy` prüft es als ersten Schritt noch einmal und endet rot. Das fängt einen Job ab, der lange gehangen hat oder von Hand wiederholt wird. Steht der Live-Commit nicht fest, liefert der Lauf aus wie bisher.
 4. **Wartende Deployments zählen nicht als Live-Stand.** Ein Deployment, dessen letzter Status `waiting` ist, war nie live. `scope` und `gates` nehmen dann das nächstältere. Für jeden anderen Status außer `success` bleibt der Live-Stand unbekannt, und die volle Suite läuft.
 
 Kein Gate wird schwächer: Was ausgeliefert wird, hat dieselben Prüfungen bestanden wie bisher. Nr. 3 kommt dazu.
@@ -28,7 +28,7 @@ Kein Gate wird schwächer: Was ausgeliefert wird, hat dieselben Prüfungen besta
 
 ## Konsequenzen
 
-- Hängt ein Lauf, ist der nächste Datenstand trotzdem live, spätestens in der folgenden Nacht. Pushes von Code warten weiter in der normalen Gruppe und gehen mit ihm live.
-- Wacht der hängende Job später auf, liefert er seinen alten Stand aus, denn `gates` hat er hinter sich. Der nächste Datenstand behebt das.
+- Hängt ein Lauf, geht der nächste Datenstand, der danach eintrifft, trotzdem live, spätestens in der folgenden Nacht. Wer schon dahinter wartet, kommt mit ihm. Pushes von Code warten weiter in der normalen Gruppe und gehen mit ihm live.
+- Der Job `deploy` bekommt zusätzlich `contents: read` und `deployments: read`. Er hat weiter kein Checkout und führt keinen Code aus dem Repo aus.
 - Zwei Auslieferungen können zusammentreffen. Lehnt GitHub Pages eine ab, ist ihr Lauf rot, und der nächste Stand liefert neu aus.
 - `scope` fragt je wartendem Deployment einmal mehr nach. Sonst bleibt es bei zwei Abfragen je Lauf (ADR 0021, Nr. 8).

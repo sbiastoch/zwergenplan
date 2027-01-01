@@ -94,7 +94,7 @@ Nach jedem voll geprüften Deploy auf `main` läuft der Worker mit dem Code von 
 ```
 
 - **Wann**: nur auf `main` nach einem voll geprüften Pages-Deploy. Auf dem Doku-Pfad wird `deploy` übersprungen, damit auch `push-worker` (Nutzerentscheid 2026-10-18). Die Regel aus ADR 0021, Nr. 9 („bei `full=false` … ohne Deploy“) gilt also ohne Ausnahme.
-- **Reihenfolge**: Die Concurrency `ci-${{ github.ref }}` auf Workflow-Ebene reiht die Läufe auf `main` nacheinander ein. Ein älterer Lauf deployt also nicht nach einem neueren.
+- **Reihenfolge**: Die Concurrency `ci-${{ github.ref }}` auf Workflow-Ebene reiht die Läufe auf `main` nacheinander ein. Ein älterer Lauf deployt also nicht nach einem neueren. (Seit ADR 0069 gibt es daneben Ausweichspuren; die Zusage hält dort die Prüfung „Schon überholt?“ in `gates`, an der dieser Job über `deploy` hängt.)
 - **Keine Statusfunktion im `if`**: Ohne `always()`/`!cancelled()` gilt `success()`. Der Job läuft also nur, wenn `deploy` grün war, und nicht nach einem Abbruch.
 - **Folge**: Ist der Job rot und kommt danach nur Doku, bleibt der nächste Lauf grün, und der Worker bleibt alt, bis der nächste Code-Commit auf `main` ihn deployt. Das nehmen wir hin. Sichtbar bleibt es durch den roten Lauf selbst und die Warnung „Push-Worker läuft mit …“ in jedem Lauf der Wochen-Nachricht. Notfalls hilft `pnpm push:deploy` von Hand.
 - **Kein Gate für die Website**: Der Job läuft nach dem Pages-Deploy, ein Fehler bei Cloudflare hält die Website also nicht auf. Der Lauf wird aber rot. Das ist gewollt: „Fertig“ heißt laut CLAUDE.md CI grün, und ein Worker mit veraltetem Code soll auffallen statt nur zu warnen. `ci-gates.ts` bleibt unverändert.

@@ -5,12 +5,16 @@ on:
     branches: ["**"] # jeder Branch wird geprüft, deployt wird nur main
   pull_request:
   workflow_dispatch:
+    inputs:
+      spur:
+        description: "Eigene Schlange neben einem hängenden Lauf: dessen ID (ADR 0069); setzt .github/start-ci.sh"
+        default: ""
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.ref }}${{ inputs.spur && format('-{0}', inputs.spur) }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
@@ -261,7 +265,9 @@ jobs:
     timeout-minutes: 3
     permissions:
       contents: read
-      deployments: read # nur für den Schritt „Datenweg“
+      deployments: read # für die Schritte „Schon überholt?“ und „Datenweg“
+    outputs:
+      veraltet: ${{ steps.ueberholt.outputs.veraltet }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -285,22 +291,52 @@ jobs:
           R_E2E: ${{ needs.e2e.result }}
           R_SMOKE: ${{ needs.smoke.result }}
           R_VITALS: ${{ needs.vitals.result }}
+      # Kein Rückschritt (Plan 0105, ADR 0069): Seit es Ausweichspuren gibt, kann ein neuerer Stand schon live sein. Dann
+      # entfallen „Datenweg“ und deploy, und der Lauf bleibt grün. Nie rot: Steht der Live-Stand nicht fest, gilt der
+      # Lauf als nicht überholt. Derselbe Text steht im Job deploy, scripts/lib/start-ci.test.ts vergleicht beide.
+      - name: Schon überholt?
+        id: ueberholt
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          api="repos/$GITHUB_REPOSITORY"
+          live=""
+          liste="$(timeout 30 gh api "$api/deployments?environment=github-pages&per_page=10" --jq 'sort_by(-.id)[] | "\(.id) \(.sha)"')" || liste=""
+          while read -r id sha; do
+            [[ "$id" =~ ^[0-9]+$ && "$sha" =~ ^[0-9a-f]{40}$ ]] || break
+            status="$(timeout 30 gh api "$api/deployments/$id/statuses?per_page=100" --jq 'max_by(.id).state')" || break
+            # wartende waren nie live; das eigene läuft gerade oder scheiterte beim ersten Mal
+            if [[ "$status" == waiting || ( "$sha" == "$GITHUB_SHA" && "$status" != success ) ]]; then continue; fi
+            if [[ "$status" == success ]]; then live="$sha"; fi
+            break
+          done <<< "$liste"
+          if [[ -z "$live" ]]; then echo "Live-Stand unbekannt, gilt als nicht überholt"; exit 0; fi
+          stand="$(timeout 30 gh api "$api/compare/$GITHUB_SHA...$live" --jq .status)" || stand="unbekannt"
+          echo "Live ist $live, gegenüber diesem Commit: $stand"
+          if [[ "$stand" == ahead ]]; then
+            echo "::warning::Überholt: Live ist schon $live, dieser Stand wird nicht ausgeliefert (ADR 0069)"
+            echo "veraltet=true" >> "$GITHUB_OUTPUT"
+          fi
       # Zweite Prüfung, unabhängig von scope und seinem Code (Plan 0067, E4; ADR 0045): Ein Fehler in der Positivliste
       # lieferte sonst ungeprüften Code aus. Eigenes Muster, eigener Abruf des Live-Commits. Das schließt auch „Re-run
       # failed jobs“ auf einem älteren Lauf aus, der sonst einen alten Stand über den neueren legte. Jeder Fehler ist rot.
       # Muster und scripts/lib/change-class.ts gleicht scripts/lib/ci-workflow.test.ts ab.
       - name: "Datenweg: seit dem Live-Stand wirklich nur Daten und Doku"
-        if: needs.scope.outputs.data == 'true'
+        if: needs.scope.outputs.data == 'true' && steps.ueberholt.outputs.veraltet != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           ERLAUBT: '^(?:data/(?:offers|ruhend)\.json|data/netze/[a-z]+/(?:offers|ruhend|fahrplan|strassen)\.json|data/oepnv/(?:fahrplan|strassen)\.json|data/(?:raw|discover)/[^/]+\.json|data/kosten\.csv|data/(?:providers|id-hinnehmen)\.yaml|docs/(?!design/).+\.md|[^/]+\.md|\.claude/skills/.+\.md|\.claude/agents/[^/]+\.md)$'
         run: |
           fehler() { echo "::error::Datenweg: $1"; exit 1; }
           api="repos/$GITHUB_REPOSITORY/deployments"
-          neuestes="$(gh api "$api?environment=github-pages&per_page=10" --jq 'max_by(.id) | "\(.id) \(.sha)"')" || fehler "Deployments nicht abrufbar"
-          read -r id live <<< "$neuestes"
-          [[ "$id" =~ ^[0-9]+$ && "$live" =~ ^[0-9a-f]{40}$ ]] || fehler "kein gültiges Deployment: $neuestes"
-          status="$(gh api "$api/$id/statuses?per_page=100" --jq 'max_by(.id).state')" || fehler "Status von Deployment $id nicht abrufbar"
+          liste="$(gh api "$api?environment=github-pages&per_page=10" --jq 'sort_by(-.id)[] | "\(.id) \(.sha)"')" || fehler "Deployments nicht abrufbar"
+          # Das neueste zählt. Eines, das noch auf seinen Start wartet, war nie live (ADR 0069)
+          status=waiting
+          while [[ "$status" == waiting ]] && read -r id live; do
+            [[ "$id" =~ ^[0-9]+$ && "$live" =~ ^[0-9a-f]{40}$ ]] || fehler "kein gültiges Deployment: $id $live"
+            status="$(gh api "$api/$id/statuses?per_page=100" --jq 'max_by(.id).state')" || fehler "Status von Deployment $id nicht abrufbar"
+          done <<< "$liste"
           [[ "$status" == success ]] || fehler "letztes Deployment $id ist $status"
           git merge-base --is-ancestor "$live" "$GITHUB_SHA" || fehler "Live-Stand $live ist kein Vorfahre dieses Commits"
           pfade="$RUNNER_TEMP/datenweg-pfade.txt"
@@ -322,19 +358,49 @@ jobs:
     # vollen Suite (e2e=full), zusätzlich zu gates (Plan 0029, B5; ADR 0023, Nr. 7), oder im Datenweg (Plan 0067, E4).
     # !cancelled() muss dabei sein: Ohne Statusfunktion überspringt GitHub den Job, sobald irgendein Job der Kette rot oder
     # übersprungen ist, im Datenweg also immer (Probe P1, 2026-12-26). Dafür stehen die Ergebnisse von scope und gates
-    # ausdrücklich in der Bedingung.
-    if: ${{ !cancelled() && needs.scope.result == 'success' && needs.gates.result == 'success' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.scope.outputs.full == 'true' && (needs.scope.outputs.e2e == 'full' || needs.scope.outputs.data == 'true') }}
+    # ausdrücklich in der Bedingung. Ein überholter Stand (`veraltet`) wird nicht ausgeliefert (ADR 0069).
+    if: ${{ !cancelled() && needs.scope.result == 'success' && needs.gates.result == 'success' && needs.gates.outputs.veraltet != 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.scope.outputs.full == 'true' && (needs.scope.outputs.e2e == 'full' || needs.scope.outputs.data == 'true') }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
+      contents: read # Vergleich in „Schon überholt?“, ohne Checkout
+      deployments: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     concurrency:
-      group: pages
+      group: pages${{ inputs.spur && format('-{0}', inputs.spur) }}
       cancel-in-progress: false
     steps:
+      # Noch einmal kurz vor der Auslieferung: Der Job kann lange gehangen haben oder von Hand wiederholt sein. Hier rot
+      # statt grün, sonst trüge ein Deployment „success“, das nie live war
+      - name: Schon überholt?
+        id: ueberholt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          api="repos/$GITHUB_REPOSITORY"
+          live=""
+          liste="$(timeout 30 gh api "$api/deployments?environment=github-pages&per_page=10" --jq 'sort_by(-.id)[] | "\(.id) \(.sha)"')" || liste=""
+          while read -r id sha; do
+            [[ "$id" =~ ^[0-9]+$ && "$sha" =~ ^[0-9a-f]{40}$ ]] || break
+            status="$(timeout 30 gh api "$api/deployments/$id/statuses?per_page=100" --jq 'max_by(.id).state')" || break
+            # wartende waren nie live; das eigene läuft gerade oder scheiterte beim ersten Mal
+            if [[ "$status" == waiting || ( "$sha" == "$GITHUB_SHA" && "$status" != success ) ]]; then continue; fi
+            if [[ "$status" == success ]]; then live="$sha"; fi
+            break
+          done <<< "$liste"
+          if [[ -z "$live" ]]; then echo "Live-Stand unbekannt, gilt als nicht überholt"; exit 0; fi
+          stand="$(timeout 30 gh api "$api/compare/$GITHUB_SHA...$live" --jq .status)" || stand="unbekannt"
+          echo "Live ist $live, gegenüber diesem Commit: $stand"
+          if [[ "$stand" == ahead ]]; then
+            echo "::warning::Überholt: Live ist schon $live, dieser Stand wird nicht ausgeliefert (ADR 0069)"
+            echo "veraltet=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Überholten Stand nicht ausliefern
+        if: steps.ueberholt.outputs.veraltet == 'true'
+        run: exit 1
       - id: deployment
         uses: actions/deploy-pages@v4

@@ -276,7 +276,7 @@ jobs:
         if: steps.publish.outputs.pushed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run ci.yml --ref main --repo "$GITHUB_REPOSITORY"
+        run: .github/start-ci.sh
 
   # ── Wächter (Plan 0048, E10): ein Issue mit allen offenen Befunden, geschlossen, wenn nichts offen ist ──────────
   # Nach `veroeffentlichen`, kann den Push also nicht verhindern; ohne continue-on-error: Scheitert er, wird der Lauf

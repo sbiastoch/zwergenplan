@@ -146,6 +146,24 @@ describe("main: Vergleich mit dem live ausgelieferten Commit (Deployments-API)",
     expect(calls).toHaveLength(2);
   });
 
+  it("ein Deployment, das noch auf seinen Start wartet, war nie live: Es gilt das davor (ADR 0069)", async () => {
+    const { io, calls } = fake({
+      api: {
+        "deployments?": deployments({ id: 10, sha: BEFORE }, { id: 9, sha: LIVE }),
+        "deployments/10/statuses": statuses("waiting"),
+        "deployments/9/statuses": statuses("waiting", "queued", "in_progress", "success"),
+      },
+      changed: DATA,
+    });
+    expect(await decideScope(mainDispatch, io)).toMatchObject({ full: true, data: true });
+    expect(calls).toHaveLength(3);
+  });
+
+  it("warten alle, ist der Live-Stand unbekannt → volle Suite", async () => {
+    const api = { "deployments?": deployments({ id: 10, sha: LIVE }), "deployments/10/statuses": statuses("waiting") };
+    expect(await decideScope(mainDispatch, fake({ api, changed: DATA }).io)).toMatchObject({ full: true, data: false });
+  });
+
   it("Live-Commit unbekannt im Checkout (git wirft) → full=true", async () => {
     const { io } = fake({ api: liveApi(), ancestor: () => throwing("fatal: Not a valid commit name") });
     expect((await decideScope(mainPush, io)).full).toBe(true);
@@ -578,7 +596,7 @@ describe("ci.yml: Bedingungen von scope, e2e, smoke, vitals, gates und deploy (P
   it("deploy: nur auf main, nach grünem gates und nur nach der vollen Suite oder im Datenweg", () => {
     expect(job("deploy")).toContain(
       `if: ${gh(
-        "!cancelled() && needs.scope.result == 'success' && needs.gates.result == 'success' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.scope.outputs.full == 'true' && (needs.scope.outputs.e2e == 'full' || needs.scope.outputs.data == 'true')",
+        "!cancelled() && needs.scope.result == 'success' && needs.gates.result == 'success' && needs.gates.outputs.veraltet != 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.scope.outputs.full == 'true' && (needs.scope.outputs.e2e == 'full' || needs.scope.outputs.data == 'true')",
       )}\n`,
     );
     expect(job("deploy")).toContain("needs: [gates, scope]\n");
