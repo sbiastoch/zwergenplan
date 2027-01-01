@@ -21,6 +21,7 @@ import { appendProgramme } from "../lib/catalog-yaml.ts";
 import { appendCsvRow, costJsonl, summarizeCosts } from "../lib/cost.ts";
 import { readDetails } from "../lib/details.ts";
 import { DiscoverState, type Erkundung, type PflegeErgebnis, type Seite } from "../lib/discover-state.ts";
+import { disputedIn } from "../lib/disputed.ts";
 import { resumeOf } from "../lib/exploration.ts";
 import type { CallRecord, ExtractKeyParts, Extractor } from "../lib/extract.ts";
 import { type PageOutcome, programmeText, runLimited } from "../lib/fetch.ts";
@@ -134,6 +135,8 @@ export interface PflegeOptions {
   signal: AbortSignal;
   log: (line: string) => void;
   modell: string;
+  /** Hinweise des Aufrufers für den Bericht */
+  notes?: readonly string[];
   /**
    * Live (S2): Katalog `data/providers.yaml`, Verzeichnis `data/` für Zustand und `kosten.csv`, Netz bzw. Region für
    * `kosten.csv` und der Commit je Anbieter (`commitProgrammePages`: G2, G1, G4; G1 rot wirft `GateError`).
@@ -237,7 +240,7 @@ interface Visit {
   kandidaten: ReportCandidate[];
   /** bewiesene Seiten, die an den Katalog kommen */
   mine: Array<{ proof: Proof; cand: ReportCandidate }>;
-  checked: Array<{ seite: Seite; cand: ReportCandidate }>;
+  checked: Array<{ seite: Seite; cand: ReportCandidate; against: readonly string[] }>;
   /** Kandidaten mit Ergebnis, auch `fehler` (`seiteKey`) */
   proven: Set<string>;
 }
@@ -256,7 +259,7 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
   let comparison: Readonly<Record<string, ProviderRaw>> = comparisonRaws(o.raws, o.catalog, o.today);
   let catalog: readonly Provider[] = o.catalog;
   /** was dieser Lauf anhängte; der Vorstand kennt es noch nicht */
-  const attached: Offer[] = [];
+  let attached: readonly Offer[] = [];
   const added = new Set<string>();
   const rejected = rejectedUrls(Object.values(o.states).filter((s) => s !== undefined));
   const umbrellas = umbrellaHosts(o.catalog);
@@ -291,7 +294,7 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
   const visits = new Map<string, Visit>();
   const failedRows = new Map<string, ReportRow>();
   const pagesOf = new Map<string, PflegeLauf["anbieter"][number]["seiten"]>();
-  const runNotes: string[] = [];
+  const runNotes: string[] = [...(o.notes ?? [])];
   let abort: Stop | undefined;
   const isStopped = () => {
     if (o.signal.aborted) abort ??= "abgebrochen";
@@ -421,7 +424,7 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
       cand,
       crawl,
       comparison,
-      attached,
+      latest: () => ({ attached, comparison }),
       beilagen: v.beilagen,
       n,
       mayAsk: () => !isPast(1),
@@ -467,12 +470,12 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
       ...(proof.urteile ? { urteile: proof.urteile } : {}),
     };
     v.kandidaten.push(reported);
-    v.checked.push({ seite, cand: reported });
+    v.checked.push({ seite, cand: reported, against: proof.against ?? [] });
     if (proof.ergebnis === "anhaengen" && proof.raw) {
       v.mine.push({ proof, cand: reported });
       catalog = catalog.map((p) => (p.id === v.id ? withCandidate(provider, proof.page) : p));
       comparison = { ...comparison, [v.id]: proof.raw };
-      attached.push(...proof.neu);
+      attached = [...attached, ...proof.neu];
       added.add(seiteKey(url));
     }
     o.log(`  ${v.id}: ${proof.ergebnis} ${url}${proof.grund ? ` (${proof.grund})` : ""}`);
@@ -565,27 +568,27 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
   const gateErrors: string[] = [];
   /**
    * Bewiesene Seiten, die doch nicht in den Katalog kommen: im nächsten Lauf wieder, nicht 8 Wochen Ruhe. Dasselbe gilt
-   * für alles, was in der Gruppe gegen sie verglichen und deshalb abgelehnt wurde. Fehlte nur die Zeit, gelten sie als
-   * nicht geprüft und kommen zuerst
+   * für alles, was gegen sie verglichen und deshalb abgelehnt wurde: in der Gruppe, und überall, wo der Richter ein
+   * Angebot des Anbieters als gleichen Kurs sah. Fehlte nur die Zeit, gelten sie als nicht geprüft und kommen zuerst
    */
   const giveBack = (v: Visit, pages: Visit["mine"], grund: string, isLate = false) => {
     const group = groups.get(v.id);
     const back = new Set(pages.map((p) => p.cand));
     for (const w of visits.values())
-      if (groups.get(w.id) === group)
-        for (const c of w.checked)
-          if (COMPARED.has(c.seite.ergebnis) || back.has(c.cand)) {
-            c.seite.ergebnis = "fehler";
-            c.seite.grund = grund.slice(0, 300);
-            c.cand.ergebnis = "fehler";
-            c.cand.grund = grund;
-            if (!isLate) continue;
-            const key = seiteKey(c.seite.url);
-            added.delete(key);
-            w.proven.delete(key);
-            // als `fehler` im Zustand ruhte sie bis zum nächsten Termin
-            w.checked = w.checked.filter((x) => x !== c);
-          }
+      for (const c of w.checked) {
+        const isCompared = COMPARED.has(c.seite.ergebnis) && (groups.get(w.id) === group || c.against.includes(v.id));
+        if (!isCompared && !back.has(c.cand)) continue;
+        c.seite.ergebnis = "fehler";
+        c.seite.grund = grund.slice(0, 300);
+        c.cand.ergebnis = "fehler";
+        c.cand.grund = grund;
+        if (!isLate) continue;
+        const key = seiteKey(c.seite.url);
+        added.delete(key);
+        w.proven.delete(key);
+        // als `fehler` im Zustand ruhte sie bis zum nächsten Termin
+        w.checked = w.checked.filter((x) => x !== c);
+      }
   };
   /** Hängt Seiten eines Anbieters an und liefert, was drin ist. Ist G1 rot, halbiert er, bis die falsche Seite allein ist */
   const appendTo = (live: NonNullable<PflegeOptions["live"]>, v: Visit, pages: Visit["mine"]): Visit["mine"] => {
@@ -914,6 +917,8 @@ interface Proof {
   /** Rohdatei des Beweises relativ zu `runDir` (`angehaengt.json`, katalog-budget) */
   beweis?: string;
   urteile?: Judged[];
+  /** Anbieter, deren Anhang aus diesem Lauf der Richter als gleichen Kurs sah */
+  against?: string[];
 }
 
 /**
@@ -931,8 +936,11 @@ async function prove(
     cand: Candidate;
     crawl: CrawlResult;
     comparison: Readonly<Record<string, ProviderRaw>>;
-    /** Angebote, die der Lauf schon anhängte */
-    attached: readonly Offer[];
+    /**
+     * Was der Lauf bis jetzt anhängte, samt Stand (dort stehen die Orte): Andere Gruppen hängen auch während dieses
+     * Beweises an
+     */
+    latest: () => { attached: readonly Offer[]; comparison: Readonly<Record<string, ProviderRaw>> };
     beilagen: () => Promise<Map<number, PageOutcome>>;
     n: number;
     /** Reicht die Zeit für einen Richter? */
@@ -1051,13 +1059,16 @@ async function prove(
     return done("ohne-ertrag", "kein Kleinkindbezug im Text", { calls: r.calls, hinweise });
 
   const isFuture = (x: Offer) => x.sessions.some((s) => berlinIsoDate(s.start) >= o.today);
+  const { attached, comparison } = c.latest();
   const merged = withFoundVenues(
     c.catalog,
-    venuesFrom({ ...c.comparison, [provider.id]: mergeProofUnit(known, unitId, state, raw) }),
+    venuesFrom({ ...comparison, [provider.id]: mergeProofUnit(known, unitId, state, raw) }),
   );
   const self = merged.find((p) => p.id === provider.id);
   if (self?.role !== "anbieter") return done("fehler", "Anbieter fehlt im Katalog", { calls: r.calls, hinweise });
   const calls = [...r.calls];
+  // Ein strittiges Angebot kann bald gehen (ADR 0067)
+  const disputed = disputedIn(o.raws);
   const decision = await decideUnit({
     due,
     unit: {
@@ -1066,7 +1077,7 @@ async function prove(
       unit: state,
       offers: sim.own.filter(isFuture),
       neighbors: sim.neighbors.filter(isFuture),
-      others: [...(o.previous?.offers ?? []), ...c.attached].filter(isFuture),
+      others: [...(o.previous?.offers ?? []), ...attached].filter((x) => isFuture(x) && !disputed.has(x.id)),
       venues: merged.flatMap((p) => (p.role === "anbieter" ? p.venues : [])),
       text: unit?.text ?? text,
       details: unit?.detailText,
@@ -1098,7 +1109,9 @@ async function prove(
     };
   });
   const { ergebnis, grund } = outcomeOf(urteile);
-  if (ergebnis !== "anhaengen") return done(ergebnis, grund, { calls, hinweise, urteile });
+  const twins = new Set(decision.decided.flatMap((d) => d.twins));
+  const against = attached.flatMap((x) => (twins.has(x.id) ? [x.providerId] : []));
+  if (ergebnis !== "anhaengen") return done(ergebnis, grund, { calls, hinweise, urteile, against });
   // Was die nächste Nacht von der Seite zeigte; der Beweis trägt die Urteile, sonst mäße `katalog-budget` falsch
   const night = nightWith(page, judged);
   if (night.errors.length > 0) return done("fehler", `Build: ${night.errors.join("; ")}`, { calls, hinweise, urteile });

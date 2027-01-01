@@ -27,6 +27,8 @@ export function settle(o: {
   today: string;
   /** ID eines Gegenstücks im Bestand */
   idOf: (known: number) => string | undefined;
+  /** ID eines gleichen Angebots bei einem anderen Anbieter, falls die Antwort keines nennt */
+  twin?: string | undefined;
 }): Verdict {
   const { first, ruling, today, before } = o;
   const asked = { isShown: o.shown !== undefined, wasWithdrawn: o.wasWithdrawn ?? false };
@@ -41,7 +43,8 @@ export function settle(o: {
   if (!last) return before ?? { kind: "unklar", on: today, open: true };
   if (last.kind === "neu" && isMissing) return { ...(before ?? { kind: "unklar", on: today }), open: true };
   if (last.kind === "neu") return { kind: "neu", on: today, since: today };
-  const against = typeof last.known === "number" ? o.idOf(last.known) : last.known;
+  const known = typeof last.known === "number" ? o.idOf(last.known) : last.known;
+  const against = last.kind === "fremd" ? (last.twin ?? o.twin) : known;
   // Hat die alte Seite recht, ist es dasselbe Angebot, nur falsch gelesen
   const kind = last.kind === "widerspruch" && ruling?.right === "alt" ? "vorhanden" : last.kind;
   return {

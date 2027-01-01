@@ -5,8 +5,8 @@ orte: ["Familienhaus Sonnenweg, Sonnenweg 18, 00015 Hochstett"]
 bestand:
   - {titel: "Offener Spieltreff", beschreibung: "Spielen für Kinder bis 3 Jahre", art: regelmaessig, woechentlich: [2027-02-05, 2027-07-23], von: "09:30", bis: "11:00", alter: [0, 36], ort: "Familienhaus Sonnenweg"}
 zwillinge:
-  - {anbieter: fbs-hochstett, titel: "Babymassage", beschreibung: "Kurs für Babys von 6 Wochen bis 6 Monaten", art: kurs, woechentlich: [2027-02-16, 2027-03-16], von: "10:00", bis: "11:00", alter: [1, 6], ort: "Familienhaus Sonnenweg, Sonnenweg 18, 00015 Hochstett"}
-  - {anbieter: hebammenpraxis-talgrund, titel: "Krabbelgruppe", beschreibung: "Offene Gruppe für Babys ab 6 Monaten", art: regelmaessig, woechentlich: [2027-02-18, 2027-07-22], von: "10:00", bis: "11:30", alter: [6, 18], ort: "Hebammenpraxis Talgrund, Talgrund 2, 00016 Talgrund"}
+  - {zu: [1], anbieter: fbs-hochstett, titel: "Babymassage", beschreibung: "Kurs für Babys von 6 Wochen bis 6 Monaten", art: kurs, woechentlich: [2027-02-16, 2027-03-16], von: "10:00", bis: "11:00", alter: [1, 6], ort: "Familienhaus Sonnenweg, Sonnenweg 18, 00015 Hochstett"}
+  - {zu: [2], anbieter: hebammenpraxis-talgrund, titel: "Krabbelgruppe", beschreibung: "Offene Gruppe für Babys ab 6 Monaten", art: regelmaessig, woechentlich: [2027-02-18, 2027-07-22], von: "10:00", bis: "11:30", alter: [6, 18], ort: "Hebammenpraxis Talgrund, Talgrund 2, 00016 Talgrund"}
 angebote:
   - {titel: "Babymassage", beschreibung: "Fünf Vormittage Massage und Austausch", art: kurs, tage: [2027-02-16], von: "10:00", alter: [1, 6], ort: "Kursraum", erwartet: fremd, weil: "steht mit allen Terminen im selben Haus schon bei der Familienbildungsstätte"}
   - {titel: "Krabbelgruppe", beschreibung: "Treffen für Eltern mit Babys im Krabbelalter", art: regelmaessig, woechentlich: [2027-02-18, 2027-07-22], von: "10:00", bis: "11:30", alter: [6, 18], ort: "Saal im Erdgeschoss", erwartet: neu, weil: "Gruppe im eigenen Haus, die andere trifft sich in einer Praxis im Nachbarort"}

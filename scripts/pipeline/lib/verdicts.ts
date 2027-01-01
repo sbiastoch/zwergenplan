@@ -180,7 +180,7 @@ const slotOf = (start: string) => {
 export function dueEvents(o: {
   events: readonly RawEvent[];
   offers: readonly Offer[];
-  /** IDs, die es in der Vornacht oder heute gibt */
+  /** IDs, die es in der Vornacht oder heute gibt, auch die der anderen Anbieter */
   present: ReadonlySet<string>;
   window: VerdictWindow;
   /** Seine eigene Seite fehlt heute: Ein Urteil behält es dann, und fällig ist es, sobald sie wieder da ist */
@@ -200,12 +200,13 @@ export function dueEvents(o: {
       if (o.offers.some(isTwin)) return "zwilling";
       return days >= RECHECK_DAYS ? "nachpruefung" : undefined;
     }
+    // Auch ein `fremd` gilt nur, solange der andere Anbieter den Kurs hat: Sonst fehlte er, sobald der ihn streicht
+    const other = v.kind === "unklar" || v.against === SAME_PAGE ? undefined : v.against;
+    if (other !== undefined && !o.present.has(other)) return "gegenstueck";
     if (v.kind !== "unklar" && v.kind !== "vorhanden" && v.kind !== "widerspruch")
       return days >= REFUSED_DAYS ? "frist" : undefined;
-    const isGone = v.kind !== "unklar" && v.against !== undefined && v.against !== SAME_PAGE;
-    if (isGone && !o.present.has(v.against ?? "")) return "gegenstueck";
     // `vorhanden` gilt, solange es sein Gegenstück gibt; auf derselben Seite weiß das niemand
-    return days >= RETRY_DAYS && !(v.kind === "vorhanden" && isGone) ? "frist" : undefined;
+    return days >= RETRY_DAYS && !(v.kind === "vorhanden" && other !== undefined) ? "frist" : undefined;
   };
   return o.events.flatMap((e, index) => {
     const starts = startsOf(e, o.window);

@@ -2,6 +2,7 @@
 # Misst je Aufruf Exit-Code, Dauer, Usage, costUsd und die Erkennung von Auth-Fehler und Abschneiden, dazu das
 # Nutzungsfenster vor und nach den Aufrufen. Die Aufrufzeile steht in .github/spike/call.sh (nach E2).
 # Öffentliches Repo: Log und Zusammenfassung bekommen nur Metadaten, Modellantworten und rohe JSONs nur das Artefakt.
+# Ausnahme ist der Job `messen`: Seine Fälle sind erfunden, und das Log nennt den Grund jedes falschen Urteils.
 # Jeder Aufruf-Schritt endet mit 0 (call.sh), damit alle Messungen entstehen; den Exit-Code der CLI nennt der Bericht.
 #
 # Mit `messung` läuft stattdessen der Job `messen`: die Evals des Aufnahme-Richters und der Extraktion an ihren erfundenen
@@ -133,23 +134,29 @@ jobs:
           MESSUNG: ${{ inputs.messung }}
         run: |
           IFS=, read -ra saetze <<< "${MESSUNG// /}"
+          # erst alle Namen prüfen: Ein Tippfehler soll kein Nutzungsfenster kosten
+          [[ ${#saetze[@]} -gt 0 ]] || { echo "::error::keine Messung genannt"; exit 1; }
+          for satz in "${saetze[@]}"; do
+            [[ "$satz" =~ ^(uebung|pruefung|zweite|zweite-unklar|zweite-gezeigt|extraktion)$ ]] || { echo "::error::unbekannte Messung: $satz"; exit 1; }
+          done
           for satz in "${saetze[@]}"; do
             echo "== $satz"
-            case "$satz" in
-              uebung | pruefung | zweite | zweite-unklar | zweite-gezeigt) pnpm -s pipeline aufnahme "$satz" ;;
-              # Modell und Stufe wie im Nachtlauf (nightly-netz.yml)
-              extraktion) pnpm -s eval --model haiku --effort high ;;
-              *) echo "::error::unbekannte Messung: $satz"; exit 1 ;;
-            esac
+            # Modell und Stufe wie im Nachtlauf (nightly-netz.yml)
+            if [[ "$satz" == extraktion ]]; then pnpm -s eval --model haiku --effort high
+            else pnpm -s pipeline aufnahme "$satz"; fi
           done
       - name: Zeilen für evals/
-        if: ${{ !cancelled() }}
-        run: git diff -U0 -- evals | grep '^+|' | cut -c2- | tee -a "$GITHUB_STEP_SUMMARY" || echo "keine Zeile"
+        # auch nach dem Zeitlimit: Was fertig ist, zählt
+        if: always()
+        run: |
+          zeilen="$(git diff -U0 -- evals | grep '^+|' | cut -c2- || true)"
+          echo "${zeilen:-keine Zeile}" | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() }}
+        if: always()
         with:
           name: messung-${{ github.run_id }}
           path: |
             evals/aufnahme.md
             evals/results.md
+            runs/eval-*/
           retention-days: 14

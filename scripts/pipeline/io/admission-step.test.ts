@@ -3,16 +3,15 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { parse, stringify } from "yaml";
-import type { Offer } from "../../../src/domain/schema.ts";
 import { addDays } from "../../../src/domain/time.ts";
 import type { AdmissionKind } from "../lib/admission.ts";
 import type { AppealInput, Ruling } from "../lib/appeal.ts";
 import type { CallRecord, Extractor } from "../lib/extract.ts";
 import type { Judge, JudgeInput } from "../lib/judge.ts";
-import { RawEvent } from "../lib/raw.ts";
+import { ProviderRaw, RawEvent } from "../lib/raw.ts";
 import { okOutcome, unitOfInput } from "../lib/test-events.ts";
 import type { Admit, Appeal } from "./admission.ts";
-import { readPreviousOffers, readRaw } from "./files.ts";
+import { readPreviousOffers, readRaw, writeRaw } from "./files.ts";
 import { runNightly } from "./nightly.ts";
 import { fakeFetch } from "./test-fetch.ts";
 
@@ -121,7 +120,7 @@ function world(...more: string[]) {
     const asked: string[][] = [];
     const appealed: AppealInput[] = [];
     const own: string[][] = [];
-    const twins: string[][] = [];
+    const twins: string[] = [];
     const read: string[] = [];
     const gate: JudgeInput[] = [];
     const extractor: Extractor = async (input) => {
@@ -135,7 +134,7 @@ function world(...more: string[]) {
     const admit: Admit = async (input) => {
       asked.push(input.candidates.map((c) => c.title));
       own.push((input.own ?? []).map((c) => c.title));
-      twins.push((input.twins ?? []).map((c) => c.title));
+      twins.push(...input.candidates.flatMap((c) => (c.twins ?? []).map((t) => `${c.title} = ${t.provider}`)));
       if (o.first === "fehler")
         return { outcome: { kind: "fehler", reason: "kaputt" }, calls: [call("admission", "error")] };
       if (o.first === "limit")
@@ -187,22 +186,19 @@ function world(...more: string[]) {
       admission: { admit, appeal },
     });
     expect(report.build.errors).toEqual([]);
-    const offers =
-      readPreviousOffers(join(dataDir, "offers.json"))?.offers.filter((x) => x.providerId === PROVIDER) ?? [];
+    const at = (id: string) =>
+      readPreviousOffers(join(dataDir, "offers.json"))?.offers.filter((x) => x.providerId === id) ?? [];
+    const offers = at(PROVIDER);
     const units = readRaw(join(dataDir, "raw"), PROVIDER)?.units ?? {};
     const verdicts = Object.fromEntries(units[UNIT_AUTO]?.events.map((e) => [e.title, e.verdict]) ?? []);
     const ids = Object.fromEntries(offers.map((x) => [x.title, x.id]));
     const costs = readFileSync(join(dataDir, "kosten.csv"), "utf8").trimEnd().split("\n");
     const titles = Object.keys(ids).sort();
-    return { costs, report, ids, offers, titles, units, verdicts, asked, own, twins, appealed, read, gate };
+    return { costs, report, ids, at, titles, units, verdicts, asked, own, twins, appealed, read, gate };
   }
-  /** Angebote anderer Anbieter, die die App schon zeigt */
-  function show(offers: readonly Offer[]) {
-    const file = join(dataDir, "offers.json");
-    const previous = readPreviousOffers(file);
-    writeFileSync(file, JSON.stringify({ ...previous, offers: [...(previous?.offers ?? []), ...offers] }));
-  }
-  return { night, show };
+  /** Stand eines anderen Anbieters, den dieser Lauf nicht abruft */
+  const others = (id: string, raw: ProviderRaw) => writeRaw(join(dataDir, "raw"), id, raw);
+  return { night, others };
 }
 
 describe("Aufnahme im Nachtlauf (Plan 0098, P3)", () => {
@@ -226,23 +222,71 @@ describe("Aufnahme im Nachtlauf (Plan 0098, P3)", () => {
     expect(two.titles).toContain("Matschbande");
   });
 
-  it("zeigt zu Neuem denselben Kurs anderer Anbieter; was schon in der App steht, weicht ihm nicht", async () => {
-    const { night, show } = world();
-    const one = await night({ day: 0, auto: [matsch] });
-    const own = one.offers.find((x) => x.title === "Matschbande");
-    if (!own) throw new Error("Angebot fehlt");
-    const other = { ...own, providerId: "stadtbibliothek-beispiel", venueId: "stadtbibliothek-beispiel-offen" };
-    const at = (iso: string) => iso.replace("T16:", "T14:");
-    const sessions = own.sessions.map((s) => ({ ...s, start: at(s.start), ...(s.end ? { end: at(s.end) } : {}) }));
-    show([
-      { ...other, id: "zwillin1" },
-      { ...other, id: "zwillin2", title: "Klangwiese", sessions },
-    ]);
-    const older = { ...matsch, age: { minMonths: 12, maxMonths: 36 } };
-    const two = await night({ day: 1, version: "2", auto: [older, klang], first: { Klangwiese: "fremd" } });
-    expect(two.asked).toEqual([["Matschbande", "Klangwiese"]]);
-    expect(two.twins).toEqual([["Klangwiese"]]);
-    expect(two.titles).toEqual(["Matschbande", "Offener Krabbeltreff"]);
+  describe("Derselbe Kurs bei einem anderen Anbieter (Plan 0101, Nachtrag 3)", () => {
+    const LIBRARY = "stadtbibliothek-beispiel";
+    /** Kurse der Bibliothek an einem Ort ohne Lage, von einer Seite ohne `auto`: Dort urteilt kein Richter */
+    const atLibrary = (...events: RawEvent[]): ProviderRaw => {
+      const page = "https://example.org/bibliothek/termine";
+      const venueId = `${LIBRARY}-ort-haus`;
+      const own = { providerId: LIBRARY, venueId, url: page, sourceUrl: page };
+      return ProviderRaw.parse({
+        version: 2,
+        units: {
+          [`seite:${page}`]: {
+            events: events.map((e) => ({ ...e, ...own })),
+            inputHash: "h",
+            model: "haiku",
+            status: "ok",
+            checkedAt: `${START}T03:00:00+02:00`,
+            changedAt: `${START}T03:00:00+02:00`,
+          },
+        },
+        places: [
+          { id: venueId, name: "Haus", address: "Nebenweg 1", since: START, reason: "kein-treffer", lastTry: START },
+        ],
+      });
+    };
+
+    it("sieht der Richter auch, wenn ihn der andere erst heute nennt, und nur an dem Angebot, dem er gleicht", async () => {
+      const { night, others } = world();
+      await night({ day: 0, auto: [matsch] });
+      others(LIBRARY, atLibrary(klang, matsch));
+      // das gezeigte Angebot ist auch fällig, weicht dem fremden aber nicht
+      const older = { ...matsch, age: { minMonths: 12, maxMonths: 36 } };
+      const two = await night({ day: 1, version: "2", auto: [older, klang], first: { Klangwiese: "fremd" } });
+      expect(two.asked).toEqual([["Matschbande", "Klangwiese"]]);
+      expect(two.twins).toEqual([`Klangwiese = ${LIBRARY}`]);
+      expect(two.titles).toEqual(["Matschbande", "Offener Krabbeltreff"]);
+    });
+
+    it("kommt in die App, sobald der andere ihn nicht mehr hat", async () => {
+      const { night, others } = world();
+      others(LIBRARY, atLibrary(klang));
+      const one = await night({ day: 0, first: { Klangwiese: "fremd" } });
+      expect([one.twins, one.titles]).toEqual([[`Klangwiese = ${LIBRARY}`], ["Offener Krabbeltreff"]]);
+      expect(one.verdicts["Klangwiese"]?.against).toBe(one.at(LIBRARY)[0]?.id);
+      expect((await night({ day: 1 })).asked).toEqual([]);
+      others(LIBRARY, atLibrary());
+      // die erste Nacht ohne ihn zählt den Vorstand noch mit
+      await night({ day: 2 });
+      const four = await night({ day: 3 });
+      expect([four.asked, four.twins]).toEqual([[["Klangwiese"]], []]);
+      expect(four.titles).toContain("Klangwiese");
+    });
+
+    it("strittige Angebote zählen nicht: Sie können bald gehen", async () => {
+      const { night, others } = world();
+      others(LIBRARY, atLibrary(klang));
+      const [there] = (await night({ day: 0, auto: [matsch] })).at(LIBRARY);
+      if (!there) throw new Error("Angebot fehlt");
+      const since = `${START}T03:00:00+02:00`;
+      const unit = `seite:${there.sourceUrl}`;
+      const disputed = [{ id: there.id, unit, venueId: there.venueId, since, older: [], tries: 0, askedOn: START }];
+      others(LIBRARY, { ...atLibrary(), disputed });
+      const two = await night({ day: 1, version: "2", auto: [matsch, klang] });
+      expect(two.at(LIBRARY).map((x) => x.id)).toEqual([there.id]);
+      expect([two.asked, two.twins]).toEqual([[["Klangwiese"]], []]);
+    });
   });
 
   it("ohne Richter: Die neue Seite wartet, eine bekannte bleibt beim Stand der Vornacht", async () => {

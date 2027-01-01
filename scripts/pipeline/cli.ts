@@ -317,6 +317,7 @@ import { fillPlaceholders } from "./lib/placeholders.ts";
 import { GAP_SAMPLE, OFFER_SAMPLE } from "./lib/quality.ts";
 import { qualityRow } from "./lib/quality-report.ts";
 import { acceptanceFor, type ProviderRaw, rawsOf } from "./lib/raw.ts";
+import { redLines } from "./lib/red-lines.ts";
 import { renderReplay, replayNights, replayReport } from "./lib/replay.ts";
 import {
   assessRun,
@@ -738,10 +739,7 @@ function discoverGates(): void {
     } catch (e) {
       const out = `${(e as { stdout?: string }).stdout ?? ""}\n${(e as { stderr?: string }).stderr ?? ""}`;
       console.error(out);
-      const lines = out.split("\n").flatMap((l) => l.trim() || []);
-      // Vitest endet mit Hinweisen zur Laufzeit: Was scheiterte, steht weiter oben
-      const red = [...new Set(lines.filter((l) => /^(✗|FAIL )/.test(l)))];
-      throw new Error(`${script} rot: ${(red.length > 0 ? red.slice(0, 3) : lines.slice(-3)).join(" / ")}`);
+      throw new Error(`${script} rot: ${redLines(out).join(" / ")}`);
     }
   }
 }
@@ -1145,7 +1143,8 @@ async function pflegeCmd() {
     catalog.filter((p) => p.role === "anbieter" && regions.includes(p.region) && (!only || only.includes(p.id))),
     raws,
   );
-  if (unread.length > 0) print(`Noch von keinem Nachtlauf gelesen, erst danach dran: ${unread.join(", ")}`);
+  const notes = unread.length > 0 ? [`Noch von keinem Nachtlauf gelesen, erst danach dran: ${unread.join(", ")}`] : [];
+  for (const note of notes) print(note);
   const budgetMin = Number(process.env["PFLEGE_BUDGET_MIN"] || (dryRun ? PFLEGE_DRY_BUDGET_MIN : PFLEGE_BUDGET_MIN));
   if (!(budgetMin > 0)) fail(`PFLEGE_BUDGET_MIN ungültig: ${process.env["PFLEGE_BUDGET_MIN"]}`);
   // dasselbe Modell und derselbe Schlüssel wie der Nachtlauf (M2): Ziel 2 misst, was live entstünde
@@ -1198,6 +1197,7 @@ async function pflegeCmd() {
       signal: controller.signal,
       log: print,
       modell: `${model}/${effort || "Standard"}`,
+      notes,
       ...(dryRun
         ? {}
         : {

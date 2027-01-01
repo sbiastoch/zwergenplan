@@ -14,7 +14,7 @@ import type { DiscoverState, Erkundung, PflegeErgebnis, Seite } from "./discover
 import { visitedAfter } from "./exploration.ts";
 import { fitIssueList } from "./github-text.ts";
 import { mergeProofUnit } from "./katalog-budget.ts";
-import type { ProviderRaw, UnitState, Verdict } from "./raw.ts";
+import { type ProviderRaw, rawExtracted, type UnitState, type Verdict } from "./raw.ts";
 import type { CrawlResult } from "./site-crawl.ts";
 import { unitsOf } from "./units.ts";
 import { canonicalUrl, normalizeUrl, withoutSort } from "./url.ts";
@@ -41,14 +41,20 @@ type Programm = Anbieter["programme"][number];
 /**
  * Wer an der Pflege teilnimmt: jeder gelesene Anbieter außer `coveredBy` und `skipCrawl`. Wen noch kein Nachtlauf las
  * (`unread`), der wartet: Ohne Vergleichsstand sähe jede Seite der Website neu aus, auch was die Programmseiten längst
- * nennen (Plan 0101: 16 überflüssige Seiten bei drei neuen Anbietern).
+ * nennen (Plan 0101: 16 überflüssige Seiten bei drei neuen Anbietern). Eine gestörte erste Nacht zählt nicht als
+ * gelesen; scheitern alle Seiten dauerhaft, gibt es nichts zu vergleichen, und die Pflege sucht Ersatz.
  */
 export function careParticipants(
   providers: readonly Provider[],
   raws: Readonly<Record<string, ProviderRaw>>,
 ): { ids: string[]; unread: string[] } {
   const all = providers.filter((p) => p.role === "anbieter" && !p.coveredBy && !p.skipCrawl).map((p) => p.id);
-  const isRead = (id: string) => Object.keys(raws[id]?.units ?? {}).length > 0;
+  const isRead = (id: string) => {
+    const raw = raws[id];
+    const units = Object.values(raw?.units ?? {});
+    if (!raw || units.length === 0) return false;
+    return rawExtracted(raw) || units.every((u) => u.klasse === "dauerhaft");
+  };
   return { ids: all.filter(isRead), unread: all.filter((id) => !isRead(id)) };
 }
 

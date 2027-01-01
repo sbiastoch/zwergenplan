@@ -208,7 +208,7 @@ function judges(answers: Record<string, Answer> = {}, second: Record<string, Rul
       const same = (x: { sessions: ReadonlyArray<{ start: string }> }) =>
         x.sessions.some((s) => s.start === c.sessions[0]?.start);
       const known = input.known.findIndex(same);
-      const auto = known >= 0 ? "vorhanden" : [...input.neighbors, ...(input.twins ?? [])].some(same) ? "fremd" : "neu";
+      const auto = known >= 0 ? "vorhanden" : [...input.neighbors, ...(c.twins ?? [])].some(same) ? "fremd" : "neu";
       return { kind: (given[i] ?? auto) as AdmissionKind, reason: "Test", ...(known >= 0 ? { known } : {}) };
     });
     return { outcome: { kind: "ok", admissions }, calls };
@@ -1553,6 +1553,63 @@ describe("Viele Seiten und zweite Fassung im selben Lauf (Plan 0049, E3)", () =>
     };
     const { run } = await pflege({ pages, catalog: list, participants: two.map((p) => p.id), raws: {} });
     expect(run.append.map((a) => a.page.url)).toEqual([neu]);
+  });
+
+  it("denselben Kurs zweier Häuser sieht der Richter auch im selben Lauf; scheitert der erste, ruht der zweite nicht", async () => {
+    // Weder Website noch Nachbarschaft verbindet sie: zwei Gruppen. Der Kurs steht an einem Ort ohne Lage
+    const [k1, k2] = clones.slice(0, 2).map((k): Anbieter => {
+      const url = `https://${k.id}.example`;
+      return { ...k, url, programme: [{ url: `${url}/programm`, kind: "html", use: "termine" }] };
+    }) as [Anbieter, Anbieter];
+    const list = [...catalog, k1, k2];
+    const pages = Object.fromEntries(
+      [k1, k2].flatMap((k) => [
+        [k.url, html(`<a href="${k.url}/schwimmen">Babyschwimmen Kurs</a>`)],
+        [`${k.url}/programm`, KRABBEL],
+        [`${k.url}/schwimmen`, course("Babyschwimmen")],
+      ]),
+    );
+    const both = async (live?: ReturnType<typeof liveRepo>["live"]) => {
+      const j = judges();
+      let release = () => {};
+      const isFirstJudged = new Promise<void>((resolve) => {
+        release = resolve;
+      });
+      const admit: Admit = async (input, signal) => {
+        const answer = await j.admit(input, signal);
+        if (input.providerId === k1.id) release();
+        return answer;
+      };
+      return pflege({
+        pages,
+        catalog: list,
+        participants: [k1.id, k2.id],
+        raws: {},
+        judges: { ...j, admit },
+        ...(live ? { live } : {}),
+        // der zweite Beweis beginnt vor dem Anhang des ersten und wird erst danach beurteilt
+        extract: (fake) => async (input, signal) => {
+          const r = await fake(input, signal);
+          if (input.provider.id === k2.id) await isFirstJudged.then(() => new Promise((next) => setImmediate(next)));
+          const at = await input.places?.place({ name: "Schwimmhalle", address: "Musterweg 7, 90402 Nürnberg" });
+          if (r.outcome.kind !== "ok" || !at || !("venueId" in at)) return r;
+          return { ...r, outcome: okOutcome(r.outcome.events.map((e) => ({ ...e, venueId: at.venueId }))) };
+        },
+      });
+    };
+    const results = ({ run }: Awaited<ReturnType<typeof both>>) =>
+      run.states.nuernberg?.seiten.map((x) => [x.anbieter, x.ergebnis]);
+    expect(results(await both())).toEqual([
+      [k1.id, "anhaengen"],
+      [k2.id, "fremder-anbieter"],
+    ]);
+    const { live } = liveRepo(() => {
+      throw new Error("rot");
+    }, stringify(list));
+    expect(results(await both(live))).toEqual([
+      [k1.id, "fehler"],
+      [k2.id, "fehler"],
+    ]);
   });
 
   it("Trockenlauf wie live: angehängte Seite bei späteren Anbietern bekannt, ihre Einheit im Vergleich (Arch-Review S2, Minor 1)", async () => {
