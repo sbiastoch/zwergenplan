@@ -10,6 +10,7 @@ describe("withoutSort (Plan 0102, Nachtrag)", () => {
         "https://e.org/kurse/506?knr=271-2548&browse=forward",
       ],
       ["https://e.org/kurse?sort=datum&sort_order=desc&seite=2", "https://e.org/kurse?seite=2"],
+      ["https://e.org/kurse?kat=40&sort_field=date_from&sort_order=asc", "https://e.org/kurse?kat=40"],
       // Latin-1 und Leerzeichen bleiben, wie die Seite sie schreibt
       ["https://e.org/kurse?name=B%FCrger&sort=datum&ort=a%20b", "https://e.org/kurse?name=B%FCrger&ort=a%20b"],
     ] as const)

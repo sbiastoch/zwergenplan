@@ -245,6 +245,28 @@ describe("directoryFinds (E7.1)", () => {
       },
     ]);
   });
+
+  it("ein Link, der nur seine Adresse nennt, und Häuser ohne das Wort Familie (Plan 0101)", () => {
+    if (!dir) throw new Error("Fixture ohne Sammelkalender");
+    const labels = (links: Array<[string, string]>) =>
+      directoryFinds(
+        dir,
+        links.map(([label, url]) => ({ label, url })),
+      ).map((f) => f.name);
+    const named: Array<[string, string]> = [
+      ["anna-beispiel.example", "https://www.anna-beispiel.example/angebote/"],
+      ["www.b.example.net/mit-kind", "https://b.example.net/mit-kind/"],
+      ["Stadtteilladen Musterviertel", "https://viertel.example.net/"],
+      ["Spielraumzeit", "https://spielraum.example.net/"],
+    ];
+    expect(labels(named)).toEqual(named.map(([label]) => label));
+    expect(
+      labels([
+        ["Datenschutz", "https://c.example.net/"],
+        ["d.example.net", "https://e.example.net/"],
+      ]),
+    ).toEqual([]);
+  });
 });
 
 describe("sameSite", () => {

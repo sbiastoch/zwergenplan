@@ -17,7 +17,7 @@
 import { z } from "zod";
 import { type BBox, inBounds } from "../../../../../src/domain/geo.ts";
 import type { Find } from "../../discover.ts";
-import { normalizeUrl, parseUrl } from "../../url.ts";
+import { hostOf, normalizeUrl, parseUrl } from "../../url.ts";
 
 /** Womit der erste Abruf fragt; Düsseldorf hatte am 2026-12-13 2509 Angebote */
 export const NAVIGATOR_LIMIT = 3000;
@@ -69,8 +69,9 @@ const coord = (v: string | number | null | undefined): number | undefined => {
 /**
  * Kandidaten aus den Angeboten für 0–3, in der Reihenfolge der Antwort; `treffer` für die Zeile im Bericht. Website und
  * Name kommen immer vom selben (Anbieter oder Träger): Ein Träger-Name an der Anbieter-Website täuschte sonst
- * `knownAsHints` und die Zuordnung im Eval (Arch-Review S4, Minor 2). Hat die Antwort Angebote, aber keines mit Alter
- * und Namen, warnt sie, statt still null Funde zu liefern (M1).
+ * `knownAsHints` und die Zuordnung im Eval (Arch-Review S4, Minor 2). Nennt keiner von beiden eine Website, gilt die des
+ * Angebots, je Host und Name einmal, denn oft hat jede Gruppe eines Vereins ihre Unterseite. Hat die Antwort Angebote,
+ * aber keines mit Alter und Namen, warnt sie, statt still null Funde zu liefern (M1).
  */
 export function navigatorFinds(
   response: NavigatorResponse,
@@ -79,6 +80,7 @@ export function navigatorFinds(
   const quelle = `navigator:${ctx.einrichtungId}`;
   const byUrl = new Map<string, { name: string; url: string; count: number; first: string }>();
   let usable = 0;
+  let medical = 0;
   for (const a of response.data) {
     const anbieterName = a.AnbieterName?.trim() || undefined;
     const traegerName = a.TraegerName?.trim() || undefined;
@@ -89,7 +91,9 @@ export function navigatorFinds(
     if (lat !== undefined && lon !== undefined && !inBounds({ lat, lon }, ctx.bbox)) continue;
     const anbieter = website(a.AnbieterUrl);
     const traeger = website(a.TraegerUrl);
-    const angebot = a.AngebotForm?.trim() === MEDICAL ? undefined : website(a.AngebotUrl);
+    const isMedical = a.AngebotForm?.trim() === MEDICAL;
+    const angebot = isMedical ? undefined : website(a.AngebotUrl);
+    if (isMedical && !anbieter && !traeger && website(a.AngebotUrl)) medical++;
     const anyName = anbieterName ?? traegerName;
     const pick =
       anbieter && anbieterName
@@ -99,7 +103,7 @@ export function navigatorFinds(
           : angebot && anyName && !anbieter && !traeger
             ? { url: angebot, name: anyName }
             : undefined;
-    const key = pick ? normalizeUrl(pick.url) : undefined;
+    const key = pick && (pick.url === angebot ? `${hostOf(pick.url)} ${pick.name}` : normalizeUrl(pick.url));
     if (!pick || !key) continue;
     const { name } = pick;
     const seen = byUrl.get(key);
@@ -128,6 +132,9 @@ export function navigatorFinds(
       : []),
     ...(treffer > 0 && usable === 0
       ? [`${quelle}: ${treffer} Angebote, keines verwertbar – Aufbau der Antwort geändert?`]
+      : []),
+    ...(medical > 0
+      ? [`${quelle}: ${medical}-mal medizinische Versorgung ohne Website des Anbieters, übergangen`]
       : []),
   ];
   return { finds, treffer, warnings };

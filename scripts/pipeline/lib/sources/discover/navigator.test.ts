@@ -103,6 +103,21 @@ describe("Familien-Navigator (Plan 0050, E2)", () => {
     // Wer eine eigene Website nennt, bleibt ein Fund: Hebammenpraxen stufen auch ihre Babymassage so ein
     const praxis = { AnbieterUrl: "https://praxis.example.net/", AngebotForm: "Medizinische Versorgung" };
     expect(urls(praxis)).toHaveLength(1);
+    const skipped = navigatorFinds(one({ AnbieterName: "Praxis", AngebotUrl, AngebotForm: praxis.AngebotForm }), ctx);
+    expect(skipped.warnings).toContain(
+      "navigator:39: 1-mal medizinische Versorgung ohne Website des Anbieters, übergangen",
+    );
+  });
+
+  it("mehrere Angebotsseiten eines Anbieters sind ein Fund, die eines anderen auf demselben Host nicht", () => {
+    const at = (AnbieterName: string, page: string) =>
+      one({ AnbieterName, AngebotUrl: `https://verein.example.net/${page}` }).data;
+    const data = [...at("SV Beispiel", "turnen"), ...at("SV Beispiel", "krabbeln"), ...at("TV Muster", "turnen")];
+    const { finds } = navigatorFinds({ data, totalcount: 3 }, ctx);
+    expect(finds.map((f) => [f.name, f.url])).toEqual([
+      ["SV Beispiel", "https://verein.example.net/turnen"],
+      ["TV Muster", "https://verein.example.net/turnen"],
+    ]);
   });
 
   it("Website und Name gehören zusammen: Anbieter-URL ohne Anbieternamen nimmt den Träger (Arch-Review S4, Minor 2)", () => {

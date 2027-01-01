@@ -48,4 +48,4 @@ Zu Punkt 3: In der Pflege ist der nächste Lauf nicht mehr der der nächsten Woc
 
 ## Nachtrag 2027-01-01: Eine Liste, egal wie sortiert (Plan 0102)
 
-Ein Buchungssystem verlinkt dieselbe Liste nach jeder Spalte auf- und absteigend sortiert. Die Pflege hielt jede Fassung für eine eigene Seite. Adressen, die sich nur in Parametern der Sortierung unterscheiden, sind jetzt eine (`withoutSort` in `scripts/pipeline/lib/url.ts`). Übersichten holt weiter jeder Termin wieder, jede einmal.
+Ein Buchungssystem verlinkt dieselbe Liste nach jeder Spalte auf- und absteigend sortiert. Der Seitenfinder (Pflege und Entdecken) hielt jede Fassung für eine eigene Seite. Adressen, die sich nur in Parametern der Sortierung unterscheiden, sind jetzt eine (`withoutSort` in `scripts/pipeline/lib/url.ts`). Übersichten holt weiter jeder Termin wieder, jede einmal.

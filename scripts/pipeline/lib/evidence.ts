@@ -6,8 +6,8 @@
 import { weekdayName } from "../../../src/domain/labels.ts";
 import { addDays, daysBetween, isoWeekday } from "../../../src/domain/time.ts";
 import type { RawEvent } from "./raw.ts";
-import { calledOff, type ExpandWindow, expandSchedule, WEEKDAYS } from "./schedule.ts";
-import { clausesOf, clausesOff, namesPause, pausesOf } from "./text-breaks.ts";
+import { calledOff, type ExpandWindow, expandSchedule, freeDaysIn, WEEKDAYS } from "./schedule.ts";
+import { clausesOf, clausesOff, namesHolidays, namesPause, pausesOf } from "./text-breaks.ts";
 import {
   inBerlinTime,
   inStatedSpan,
@@ -175,36 +175,64 @@ export function earlierDays(e: Pick<RawEvent, "schedule" | "format">, source: st
 }
 
 type Dates = Extract<RawEvent["schedule"], { kind: "dates" }>["dates"];
-const CALLED_OFF = /abgesagt|verschoben|verlegt|storniert|ausgefallen/iu;
-/** Weiter weg von ihrem Tag gehören Uhrzeit und Absage zu etwas anderem */
-const BESIDE = 5;
+const CALLED_OFF = /abgesagt|(?<!\p{L})absage(?!\p{L})|verschoben|verlegt|storniert|ausf[aä]ll|ausgefallen/iu;
+const isOffText = (text: string) => CALLED_OFF.test(text) || namesPause(text);
 
-/** Sagt ein Satzteil diesen Tag ab, egal wo er sonst noch steht („Am 19.10. entfällt die Babyrunde“)? */
-function saysOff(text: string): (day: string) => boolean {
+/** Sagt ein Satzteil diesen Tag ab, egal wo der sonst noch steht („Am 19.10. entfällt die Babyrunde“)? */
+export function saysOff(text: string): (day: string) => boolean {
   const isOff = calledOff(text);
   const moved = clausesOf(text).flatMap((part) => (CALLED_OFF.test(part) ? [statedDays(part)] : []));
   return (day) => isOff(day) || moved.some((days) => namesDate(days, day));
 }
 
+/** Weiter weg von ihrem Tag gehören Uhrzeit und Absage zu etwas anderem */
+const BESIDE = 5;
+/** „Entfällt!“, „fällt leider aus“, „Dieser Termin ist abgesagt“: nur der daneben. „Im Mai entfallen alle Termine“ nicht */
+const isBrief = (part: string) =>
+  /(?<!\p{L})diese[rn] termin/iu.test(part) || (part.match(/\p{L}+/gu) ?? []).length <= 3;
+
 /**
- * Welche dieser Termine nennen die Zeilen noch, mit Tag und Beginn? Was zu einem Tag gehört, reicht bis zur nächsten
- * Zeile, die einen nennt. Eine Absage geht vor, auch wenn sie in `fresh` steht, den neuen Zeilen der Seite (ADR 0049)
+ * Welche dieser Termine nennen die Zeilen noch, mit Tag und Beginn? Der Beginn steht beim Tag oder darunter, sonst über
+ * der ganzen Liste. Eine Absage geht vor (ADR 0049): mit Tag überall auf der Seite (`isOff`), ohne Tag in den Zeilen
+ * selbst. Spricht sie von Ferien, gilt sie für deren Tage, „Entfällt!“ für den Termin daneben, alles andere für alle
  */
-export function stillListed(dates: Dates, rows: readonly string[], fresh: readonly string[] = []): Dates {
+export function stillListed(
+  dates: Dates,
+  rows: readonly string[],
+  { isOff, freeDays }: { isOff: (day: string) => boolean; freeDays: ExpandWindow["freeDays"] },
+): Dates {
   const lines = rows.map(inBerlinTime);
-  const isOff = saysOff([...lines, ...fresh].join("\n"));
+  const own = lines.join("\n");
+  const undated = clausesOf(own).filter((part) => isOffText(part) && statedDays(part).size === 0);
+  const [holidays, others] = [undated.filter(namesHolidays), undated.filter((part) => !namesHolidays(part))];
+  if (!others.every(isBrief)) return [];
+  const { isMeant } = freeDaysIn(holidays.join("\n"), freeDays);
+  const isOwnOff = saysOff(own);
+  const offDays = dates.map((d) => d.start.slice(0, 10)).filter(isOwnOff);
+
   const days = lines.map(statedDays);
-  const isFree = (i: number) => days[i]?.size === 0;
-  const beside = (at: number) => {
-    let [from, to] = [at, at];
-    while (at - from < BESIDE && isFree(from - 1)) from--;
-    while (to - at < BESIDE && isFree(to + 1)) to++;
-    return lines.slice(from, to + 1).join("\n");
+  const top = lines.slice(
+    0,
+    days.findIndex((d) => d.size > 0),
+  );
+  /** Die Zeilen ohne Tag darüber (-1) oder darunter (1) */
+  const beside = (at: number, step: 1 | -1) => {
+    const near: string[] = [];
+    for (let i = at + step; near.length < BESIDE && days[i]?.size === 0; i += step) near.push(lines[i] ?? "");
+    return near;
   };
   return dates.filter(({ start }) => {
     const [day, clock] = [start.slice(0, 10), start.slice(11, 16)];
-    const places = days.flatMap((stated, i) => (namesDate(stated, day) ? [beside(i)] : []));
-    return !isOff(day) && places.some((t) => statedBegins(t).has(clock) && !CALLED_OFF.test(t) && !namesPause(t));
+    if (isOff(day) || isOwnOff(day) || isMeant(day)) return false;
+    return days.some((stated, i) => {
+      if (!namesDate(stated, day)) return false;
+      const [line = "", below] = [lines[i], beside(i, 1)];
+      if ([...beside(i, -1), ...below].some((l) => isOffText(l) && !namesHolidays(l))) return false;
+      // „12.1., 19.1. (entfällt), 26.1.“: Sagt die Zeile etwas ab, und es ist unklar, welchen Tag, belegt sie keinen
+      if (isOffText(line) && !offDays.some((d) => namesDate(stated, d))) return false;
+      const begins = [[line, ...below], top].map((l) => statedBegins(l.join("\n"))).find((b) => b.size > 0);
+      return begins?.has(clock) ?? false;
+    });
   });
 }
 

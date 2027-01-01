@@ -221,9 +221,9 @@ Abgelehnt:
 
 Im ersten Nachtlauf mit Folgeseiten verlor „griffbereitMINI“ der AGB Düsseldorf die Termine vom 11.1. bis 22.2. Sie standen weiter auf der ersten Seite. Auf den neuen Seiten kam ein Block ab März dazu, das Modell ordnete ihn dem bekannten Angebot zu und nannte nur dessen Termine, und der Code ersetzte die bekannten.
 
-Seitdem behält eine neue Terminliste jeden bekannten Termin, den die Zeilen des Angebots noch mit Tag und Uhrzeit nennen und nicht absagen (`stillListed`, `lib/evidence.ts`; `withKept`, `lib/compose.ts`). Liest der Lauf die Seite auf Verlangen neu, zählt allein die Antwort. Ein Vergleich aller Stände seit dem 29.12. in allen vier Netzen fand keinen zweiten Anbieter mit diesem Verlust.
+Seitdem gilt: Kennt die Antwort keinen einzigen der kommenden Termine, hat sie nur den neuen Block gelesen. Dann bleibt jeder bekannte Termin, den die Zeilen des Angebots noch mit Tag und Beginn nennen und nicht absagen (`stillListed`, `lib/evidence.ts`; `withKept`, `lib/compose.ts`). Liest der Lauf die Seite auf Verlangen neu, zählt allein die Antwort. Ein Vergleich aller Stände seit dem 29.12. in allen vier Netzen fand keinen zweiten Anbieter mit diesem Verlust.
 
-**Architektur-Review (2027-01-01), ein Blocker, behoben:** Die erste Fassung prüfte eine Absage nur neben dem Termin selbst. Nannte sie ihren Tag („Am 19.10. entfällt die Babyrunde“), kam der abgesagte Termin zurück. Jetzt geht jede Absage vor, die den Tag nennt: in den Zeilen des Angebots, auf seiner Detailseite und in jeder neuen Zeile der Seite. Dazu belegt nur noch ein Beginn die Uhrzeit, nicht das Ende einer Spanne, und Zeitpunkte in UTC zählen in Berliner Zeit.
+**Architektur-Review (2027-01-01), zwei Durchgänge, je ein Blocker, behoben:** Die ersten Fassungen griffen bei jeder Terminliste ein und holten abgesagte Termine zurück („Am 19.10. entfällt die Babyrunde“, „In den Herbstferien findet sie nicht statt“). Statt jede Schreibweise zu erkennen, greift die Regel jetzt nur noch im gemessenen Fall, wenn die Antwort keinen kommenden Termin kennt. Auch dann geht eine Absage vor: mit Tag überall auf der Seite, ohne Tag in den Zeilen des Angebots. Der heutige Termin bleibt nur, wenn er weder abgesagt ist noch eine andere Uhrzeit hat.
 
 ## Risiken
 

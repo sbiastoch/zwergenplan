@@ -220,15 +220,18 @@ const OVERVIEW_SCORE = 98;
 /** Übersichten, die schon eine Etappe dieses Termins las */
 const READ_OVERVIEW_SCORE = 97;
 
-/** Jede Übersicht einmal, ohne ihre Sortierung (`withoutSort`): Sonst gälte die sortierte Adresse nie als gelesen */
-function unsortedOverviews(offen: Erkundung["offen"]): Erkundung["offen"] {
-  const isOverview = (score: number) => score === OVERVIEW_SCORE || score === READ_OVERVIEW_SCORE;
-  const seen = new Set<string>();
-  return offen.flatMap((x) => {
-    if (!isOverview(x.score)) return [x];
+/**
+ * Jede offene Seite einmal, ohne ihre Sortierung (`withoutSort`): Sonst gälte die sortierte Adresse nie als gelesen und
+ * die Website nie als zu Ende. Mehrfach stehen bleibt nur ein Kandidat, der zugleich Übersicht ist
+ */
+function unsorted(offen: Erkundung["offen"]): Erkundung["offen"] {
+  const out = new Map<string, Erkundung["offen"][number]>();
+  for (const x of offen) {
     const url = withoutSort(x.url);
-    return seen.has(pageKey(url)) ? [] : (seen.add(pageKey(url)), [{ ...x, url }]);
-  });
+    const key = `${x.score === CANDIDATE_SCORE} ${pageKey(url)}`;
+    if (!out.has(key)) out.set(key, { ...x, url });
+  }
+  return [...out.values()];
 }
 
 /**
@@ -243,7 +246,7 @@ export function openExploration(
   o: { today: string; isAgain: boolean; starts: readonly string[] },
 ): Erkundung | undefined {
   const last = state?.erkundung.find((x) => x.anbieter === id && daysBetween(x.seit, o.today) < REST_DAYS);
-  const e = last && { ...last, offen: unsortedOverviews(last.offen) };
+  const e = last && { ...last, offen: unsorted(last.offen) };
   if (!e || o.isAgain) return e;
   const starts = new Set(o.starts.map(pageKey));
   const offen = e.offen.map((x) => (x.score === READ_OVERVIEW_SCORE ? { ...x, score: OVERVIEW_SCORE } : x));
@@ -336,7 +339,8 @@ export function inRest(
   return daysBetween(seite.geprueft, o.today) < (REST[seite.ergebnis] ?? 0);
 }
 
-const keyOf = (url: string) => normalizeUrl(canonicalUrl(url) ?? url) ?? url;
+/** Ohne Sortierung wie im Seitenfinder: Sonst fände er eine Ruhe oder Ablehnung unter der sortierten Adresse nicht */
+const keyOf = (url: string) => normalizeUrl(withoutSort(canonicalUrl(url) ?? url)) ?? url;
 
 /** Vergleichsschlüssel einer Kandidaten-URL im Zustand */
 export const seiteKey = keyOf;

@@ -6,7 +6,7 @@
 import { slug } from "../../../src/domain/ids.ts";
 import { type SaidChanges as Changes, knownLabel, newLabel, type ReadAnswer } from "./answer.ts";
 import { type AbsentDetails, detailOf, detailsWhere, pageBeside, placeDetails } from "./details.ts";
-import { describesCourse, namesSlot, slotsOf, stillListed } from "./evidence.ts";
+import { describesCourse, namesSlot, saysOff, slotsOf, stillListed } from "./evidence.ts";
 import { ADDRESS, isAddressList } from "./lines.ts";
 import { markOf, marksOfDates, ownAvailability } from "./list-status.ts";
 import { datesUntil } from "./passages.ts";
@@ -135,23 +135,27 @@ const mergeChanges = (list: readonly Changes[]): Changes => Object.assign({}, ..
 type DateList = Extract<RawEvent["schedule"], { kind: "dates" }>["dates"];
 /**
  * Was eine neue Terminliste vom Bekannten behält: bis heute alles, wenn es dieselbe ist, also mindestens einen Termin
- * teilt, denn manche Seite streicht den heutigen schon am Morgen (gemessen: bei 3 von 19 geänderten). Danach, was noch
- * dasteht (`listed`): Kommt ein Block dazu, nennt die Antwort manchmal nur den (gemessen: sieben Termine weg, die weiter
- * dastanden). Nennt sie den Tag mit anderer Uhrzeit, gilt sie
+ * teilt, denn manche Seite streicht den heutigen schon am Morgen (gemessen: bei 3 von 19 geänderten), außer er ist
+ * abgesagt (`isOff`) oder hat eine andere Uhrzeit. Was danach kommt, sagt die Antwort. Nur wenn sie davon keinen einzigen
+ * kennt, bleibt, was noch dasteht (`listed`): Dann hat sie bloß den neuen Block der Liste gelesen (gemessen: sieben
+ * Termine weg, die weiter dastanden)
  */
 function withKept(
   next: Changes["schedule"],
   before: RawEvent["schedule"],
-  listed: (dates: DateList) => DateList,
+  { listed, isOff }: { listed: (dates: DateList) => DateList; isOff: (day: string) => boolean },
   today: string,
 ) {
   if (next?.kind !== "dates" || before.kind !== "dates") return undefined;
   const starts = new Set(next.dates.map((d) => d.start));
   const days = new Set([...starts].map((start) => start.slice(0, 10)));
-  const isSame = before.dates.some((d) => starts.has(d.start));
-  const past = isSame ? datesUntil(before, today).filter((d) => !starts.has(d.start)) : [];
-  const others = before.dates.filter((d) => !past.includes(d) && !days.has(d.start.slice(0, 10)));
-  const dates = [...past, ...listed(others), ...next.dates];
+  const shared = before.dates.filter((d) => starts.has(d.start));
+  const dayOf = (d: { start: string }) => d.start.slice(0, 10);
+  const isReplaced = (day: string) => day === today && (days.has(day) || isOff(day));
+  const past = datesUntil(before, today).filter((d) => !starts.has(d.start) && !isReplaced(dayOf(d)));
+  const open = before.dates.filter((d) => dayOf(d) > today && !days.has(dayOf(d)));
+  const knowsOpen = shared.some((d) => dayOf(d) > today);
+  const dates = [...(shared.length > 0 ? past : []), ...(knowsOpen ? [] : listed(open)), ...next.dates];
   return { kind: next.kind, dates: dates.sort((a, b) => a.start.localeCompare(b.start)) };
 }
 
@@ -507,11 +511,14 @@ export function compose(given: readonly ReadAnswer[], reading: Reading, ctx: Com
     const minutes = statedMinutes(all) ?? (known && minutesOf(known));
     return { schedule: lasting(counted, minutes), isUnstated, taken: takenOver(said, whole) };
   };
-  const freshTexts = texts.filter((_, i) => isFresh(i + 1));
-  /** Liest der Lauf die Seite auf Verlangen neu, zählt nur, was die Antwort nennt */
+  /** Nennt die Seite einen Tag als abgesagt? Ohne letzte Lesung zählt jede Zeile als neu */
+  const isOff = saysOff((since ? texts.filter((_, i) => isFresh(i + 1)) : texts).join("\n"));
+  /** Liest der Lauf die Seite auf Verlangen neu, zählt für die Tage nach heute nur, was die Antwort nennt */
   const keep = (before: RawEvent, { schedule, url = before.url }: Changes, lines: readonly number[]) => {
-    const rows = reading.isReread ? [] : ownTexts(lines, url).join("\n").split("\n");
-    return withKept(schedule, before.schedule, (dates) => stillListed(dates, rows, freshTexts), today);
+    const rows = ownTexts(lines, url).join("\n").split("\n");
+    const listed = (dates: DateList) =>
+      reading.isReread ? [] : stillListed(dates, rows, { isOff, freeDays: ctx.freeDays });
+    return withKept(schedule, before.schedule, { listed, isOff }, today);
   };
   /** Termine aus einem Kalender gelten, wie sie dort stehen; was die Seite davon schon weglässt, bleibt am Angebot */
   const withDates = (offer: Fields, changes: Changes, lines: readonly number[], before?: RawEvent): Changes => {

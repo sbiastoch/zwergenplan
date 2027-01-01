@@ -1632,6 +1632,34 @@ describe("compose: Die Liste bekommt neue Termine, die bekannten stehen weiter d
     }
   });
 
+  it("kennt die Antwort einen davon, gilt sie, denn dann hat sie die ganze Liste gelesen", () => {
+    const said = days("10-12T09:00", "10-26T09:00");
+    const reading = followUp(PAGE, [...PAGE, ...more], [{ event, at: [[3, 8]] }]);
+    const r = run(reading, answer({ known: { 0: changed("3-14", { schedule: said }) } }));
+    expect(r.offers[0]?.event.schedule).toEqual(said);
+  });
+
+  it("ohne letzte Lesung zählt eine Absage in jeder Zeile der Seite", () => {
+    const off = "Die Babyrunde am 19.10. ist abgesagt";
+    const reading = { ...firstReading([...PAGE, ...more, "Unser Haus", off]), events: [event] };
+    const r = run(reading, answer({ known: { 0: changed("3-14", { schedule: NEW }) } }));
+    expect(r.offers[0]?.event.schedule).toEqual(days("10-12T09:00", "10-26T09:00", "11-02T09:00"));
+  });
+
+  it("der heutige bleibt, außer er ist abgesagt oder beginnt zu einer anderen Zeit", () => {
+    const known = rawEvent("Babyrunde", { schedule: days("10-05T09:00", "10-12T09:00") });
+    const page = [...HEAD, ...entry("5.10."), ...entry("12.10.")];
+    const resultOf = (extra: string[], said: RawEvent["schedule"], lines = "3-9") => {
+      const reading = followUp(page, [...page, ...extra], [{ event: known, at: [[3, 8]] }]);
+      return run(reading, answer({ known: { 0: changed(lines, { schedule: said }) } })).offers[0]?.event.schedule;
+    };
+    const rest = days("10-12T09:00", "10-19T09:00");
+    expect(resultOf(entry("19.10."), rest, "3-11")).toEqual(days("10-05T09:00", "10-12T09:00", "10-19T09:00"));
+    expect(resultOf(["Am 5.10. entfällt die Babyrunde"], days("10-12T09:00"))).toEqual(days("10-12T09:00"));
+    const later = days("10-05T11:00", "10-12T09:00");
+    expect(resultOf(["Am 5.10.26 beginnen wir erst um 11 Uhr"], later)).toEqual(later);
+  });
+
   it("außer die Uhrzeit ist eine andere, oder die Seite wird ganz neu gelesen", () => {
     const later = [...PAGE, ...more].map((l) => l.replace("9 Uhr", "11 Uhr"));
     expect(datesAfter(later, "3-14")).toEqual(NEW);

@@ -41,12 +41,12 @@ export function normalizeUrl(url: string): string | undefined {
   return `${bareHost(u)}${path}${params.length > 0 ? `?${params.join("&")}` : ""}`;
 }
 
-/** Sortierung einer Liste: `orderby`, `orderbyasc`, `sort`, `sort_order` */
-const SORT_PARAM = /^(?:order|sort)(?:_?(?:by|asc|dir|direction|order|ierung))*$/i;
+/** Sortierung einer Liste: `orderby`, `orderbyasc`, `sort`, `sort_order`, `sort_field` */
+const SORT_PARAM = /^(?:order|sort)(?:_?(?:by|asc|dir|direction|order|ierung|field|column|col|key))*$/i;
 
 /**
  * Dieselbe Liste ohne ihre Sortierung (Plan 0102, Nachtrag): Anders sortiert zeigt sie nichts, was nicht auch dort oder auf
- * ihren Folgeseiten steht. Mit Prüfwert (`cHash`, TYPO3) bleibt die Adresse, denn der gilt nur für genau diese Parameter.
+ * ihren Folgeseiten steht, auch beim Blättern von Kurs zu Kurs (`browse=forward`). Mit Prüfwert (`cHash`, TYPO3) bleibt die Adresse, denn der gilt nur für genau diese Parameter.
  */
 export function withoutSort(url: string): string {
   const u = parseUrl(url);

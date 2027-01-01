@@ -24,6 +24,7 @@ import {
   pflegeStateMessage,
   programmeCommitMessage,
   rejectedUrls,
+  seiteKey,
   simulateNight,
   standOf,
   unreadOf,
@@ -551,7 +552,17 @@ describe("Angefangene Erkundung (Plan 0102, E3)", () => {
     ];
     const state = { erkundung: [{ anbieter: P, seit: TODAY, offen, besucht: "" }] };
     const open = openExploration(state, P, { today: TODAY, isAgain: false, starts: [] });
-    expect(open?.offen).toEqual([{ url: url("kurse"), score: 98 }, offen[2]]);
+    expect(open?.offen).toEqual([
+      { url: url("kurse"), score: 98 },
+      { url: url("neu"), score: 20 },
+    ]);
+  });
+
+  it("eine Ruhe oder Ablehnung unter der sortierten Adresse gilt für die Liste", () => {
+    const sorted = "https://example.org/kurse?kat=40&sort_field=ort&sort_order=asc";
+    expect(seiteKey(sorted)).toBe(seiteKey("https://example.org/kurse?kat=40"));
+    const grund = { grund: "Dublette", datum: TODAY };
+    expect(rejectedUrls([{ abgelehnt: [{ url: sorted, ...grund }] }])("https://example.org/kurse?kat=40")).toBe(true);
   });
 
   it("gelesene Übersichten holt erst der nächste Termin wieder, ungelesene schon die nächste Etappe (Plan 0104, E10)", () => {

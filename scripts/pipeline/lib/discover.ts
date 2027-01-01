@@ -225,7 +225,13 @@ const siteOf = (host: string) => host.split(".").slice(-2).join(".");
 
 /** Linktext, der nach einem Veranstalter klingt (Verzeichnisse nennen Pfarreien, Vereine, Praxen) */
 const PROVIDER_WORDS =
-  /pfarr|gemeinde|kirche|\bst\.|sankt|famili|zentrum|verein|e\. ?v\.|praxis|hebamm|kita|krippe|musikschule|schwimm|turn|sport|bildung|treff|caf[eé]/i;
+  /pfarr|gemeinde|kirche|\bst\.|sankt|famili|zentrum|verein|e\. ?v\.|praxis|hebamm|kita|krippe|musikschule|schwimm|turn|sport|bildung|treff|caf[eé]|stadtteil|nachbarschaft|spiel/i;
+/** Ein Linktext, der nur die Adresse nennt („beispiel.de/kurse“), gehört zum Eintrag und nie zur Navigation */
+const namesHost = (label: string, host: string): boolean =>
+  label
+    .toLowerCase()
+    .replace(/^(?:https?:\/\/)?(?:www\.)?/, "")
+    .split("/")[0] === host;
 
 /**
  * Verzeichnisse (E7.1): Links auf andere Websites, deren Text nach einem Veranstalter oder nach Babys klingt; ob
@@ -241,7 +247,7 @@ export function directoryFinds(dir: Provider, links: ReadonlyArray<{ label: stri
     // Navigation (Impressum, Presse, Ticketshop) und Seiten derselben Website kosten nur Bewertungen: Der
     // Trockenlauf vom 2026-10-11 verwarf 35 von 45 solcher Links (Plan 0032, „Stufe 4 – Umsetzung“)
     if (!host || !n || own.has(siteOf(host)) || FOREIGN_HOSTS.test(host) || out.has(n)) continue;
-    if (!(isRelevant(label) || PROVIDER_WORDS.test(label))) continue;
+    if (!(isRelevant(label) || PROVIDER_WORDS.test(label) || namesHost(label, host))) continue;
     out.set(n, {
       name: label,
       url: l.url,
