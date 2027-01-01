@@ -7417,6 +7417,38 @@
   verified: 2027-01-01
   notes:
     - Wegweiser der Stadt zu Treffs und Kursen. Das Entdecken liest nur die Links auf die Anbieter. Eigene Angebote der Stadt stehen unter dem Familienstützpunkt.
+- id: nikolaisaal-potsdam-babykonzerte
+  publicId: vk0m7i5h
+  role: anbieter
+  region: potsdam
+  name: Nikolaisaal Potsdam – Babykonzerte
+  url: https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html
+  age:
+    minMonths: 0
+    maxMonths: 12
+  programme:
+    - url: https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html
+      kind: html
+      use: termine
+      hint: Nur die Babykonzerte (bis 12 Monate, 35 Minuten). Ort laut Zeile Foyer im Nikolaisaal oder Bürgerhaus am Schlaatz, je Ort ein Angebot mit allen Terminen.
+  availability:
+    shown: ja
+    how: „Tickets“ heißt frei, „Derzeit ausverkauft“ heißt ausgebucht
+    system: eigenes Ticketsystem
+  verified: 2027-01-01
+  notes:
+    - Gefunden über die Listen des POLA Magazins. Reihe der Musikfestspiele Sanssouci und des Nikolaisaals mit dem Bürgerhaus am Schlaatz.
+  venues:
+    - id: nikolaisaal-potsdam-babykonzerte
+      name: Nikolaisaal Potsdam
+      address: Wilhelm-Staab-Straße 10, 14467 Potsdam
+      district: Historische Innenstadt
+      geo: { lat: 52.3981414, lon: 13.0559384 }
+    - id: nikolaisaal-potsdam-babykonzerte-schlaatz
+      name: Bürgerhaus am Schlaatz
+      address: Schilfhof 28, 14478 Potsdam
+      district: Schlaatz
+      geo: { lat: 52.3774558, lon: 13.0972953 }
 - id: awo-familientreff-krabbelkaefer-babelsberg
   publicId: zqj1yd1q
   role: anbieter
