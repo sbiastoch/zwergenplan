@@ -2100,7 +2100,7 @@
    "inputHash": "d4f727b311613c25046b3653afa97901e828a5fd85c62d1e69c5d0799c152018",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:09:29+01:00",
+   "checkedAt": "2027-01-01T03:02:19+01:00",
    "changedAt": "2026-12-31T08:56:35+01:00",
    "read": {
     "whole": "2026-12-31T08:56:35+01:00",
@@ -2721,7 +2721,7 @@
    "inputHash": "c042a195c201ce938ad24c2bd4522fbc89ff436e14bf68bd578d89d0745ac80e",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:09:29+01:00",
+   "checkedAt": "2027-01-01T03:02:19+01:00",
    "changedAt": "2026-12-28T23:04:11+01:00",
    "read": {
     "whole": "2026-12-31T08:56:35+01:00",
@@ -5069,7 +5069,7 @@
    "inputHash": "3305a580503f52e8defa0da72febfdc55ec357d21943b3115b7adb6136a576c0",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:09:29+01:00",
+   "checkedAt": "2027-01-01T03:02:19+01:00",
    "changedAt": "2026-12-31T23:09:29+01:00",
    "read": {
     "whole": "2026-12-31T08:56:35+01:00",
@@ -5579,7 +5579,7 @@
    "inputHash": "5fcf91e3bffe022d2ac057c23925d6bf0065e829605ac5fee0c6bdd58b214b36",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:09:29+01:00",
+   "checkedAt": "2027-01-01T03:02:19+01:00",
    "changedAt": "2026-12-30T09:47:04+01:00",
    "read": {
     "whole": "2026-12-31T08:56:35+01:00",
@@ -6432,17 +6432,17 @@
      }
     }
    ],
-   "inputHash": "adfd5e55b245968e5ae2b1985fe7b2c9ee56a03c15d256e371558889ae08f9be",
+   "inputHash": "9f439ad67eacc6f957c1e674853b72207ed8afe342d2c32a6c2826cb8f95cab5",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:09:29+01:00",
+   "checkedAt": "2027-01-01T03:02:19+01:00",
    "changedAt": "2026-12-31T08:56:35+01:00",
    "read": {
     "whole": "2026-12-31T08:56:35+01:00",
-    "until": "2027-12-31",
+    "until": "2028-01-01",
     "excerpt": "b93ed3376d9d9dd9",
-    "lines": "_dBuWRwB7KFTqk10nAdM3b7v4E0kxSnKknuyEaX8w-ZTsYQTEaX8w-qk10nAZTsYQTEaX8w-qk10nAyRWR9jVIYRzlqk10nA2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSAkO8Am-G87WZOYrIzbS9tMBMpXtFFWzb95VUpXD0EpJnh2waNkO8Am-G87WZOiFyMWC9tMBMpXtFFWzHnnLsUWNBp2ZtMGEONkO8Am-G87WZOhv4LSDWpRMjBJLc_Tbq3ugtNsAxoz3QPTS0QkO8Am-G87WZODDNng_aJkhc7FLJMdbPMoAw6XD0EpJzGVCz4kO8Am-G87WZOYrIzbS9tMBMpAjHyEoq3ugtN3P_5GVJTPK2i9rg6Nwn2mOrXiFyMWC9tMBMpAjHyEoAy4hsz9QsUzrlTgyfDkO8Am-G87WZOVVFjy49tMBMpzNGJRzq3ugtNXD0EpJPO3odBkO8Am-G87WZO7ImqEQaJkhc75zQO9mPMoAw6XD0EpJlIvDxgkO8Am-G87WZOSaz98W55JwR9FpFW2BjWlQrz9VBXuhFYyjiTkO8Am-G87WZONGyZ3455JwR9FpFW2BbTDqEq9VBXuhz9Z9xCkO8Am-G87WZORvjyen9tMBMplLCn1Vb95VUpXD0EpJWxb_dykO8Am-G87WZO7ImqEQaJkhc73gEotdPMoAw6XD0EpJ6GEVIikO8Am-G87WZOiLBs_DWpRMjBxZg3uzPMoAw6sAxoz3eJPlI9kO8Am-G87WZOZT49F0WpRMjBxZg3uzL68GqNXD0EpJ_LVKdfkO8Am-G87WZOVVFjy4WpRMjB1FZlfkq3ugtNsAxoz3W_0JokkO8Am-G87WZO7ImqEQaJkhc7tOIdhfPMoAw6XD0EpJjnyQUxkO8Am-G87WZO0tkmHf9tMBMpXO6xB_q3ugtNXD0EpJ73QBzNkO8Am-G87WZOg068dgWpRMjBAeE6e6q3ugtNsAxoz3GQOdJikO8Am-G87WZO7ImqEQaJkhc7Ubq-FAPMoAw6XD0EpJfSkppp9rg6Nwn2mOrXxq2bcRaJkhc7jBrr9fPMoAw6UTlYuWAA1nU7kO8Am-G87WZO7ILMl09tMBMprePJ5qq3ugtN3P_5GVb303AwkO8Am-G87WZO7ImqEQaJkhc7i9pbqFPMoAw6WNBp2ZAzPVJwkO8Am-G87WZO7ImqEQaJkhc7ZFtT1SPMoAw6XD0EpJWpwEYqmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
-    "days": "26,34,42,50,58,66,74,82,90,98,106,114,122,130,138,146,154,162,170,178,186,194,202",
+    "lines": "_dBuWRwB7KFTqk10nAdM3b7v4E0kxSnKknuyEaX8w-ZTsYQTEaX8w-qk10nAZTsYQTEaX8w-qk10nAyRWR9jVIYRzlqk10nA2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSAkO8Am-G87WZOYrIzbS9tMBMpXtFFWzb95VUpXD0EpJnh2waNkO8Am-G87WZOiFyMWC9tMBMpXtFFWzHnnLsUWNBp2ZtMGEONkO8Am-G87WZOhv4LSDWpRMjBJLc_Tbq3ugtNsAxoz3QPTS0QkO8Am-G87WZODDNng_aJkhc7FLJMdbPMoAw6XD0EpJzGVCz4kO8Am-G87WZOYrIzbS9tMBMpAjHyEoq3ugtN3P_5GVJTPK2i9rg6Nwn2mOrXiFyMWC9tMBMpAjHyEoAy4hsz9QsUzrlTgyfDkO8Am-G87WZOVVFjy49tMBMpzNGJRzq3ugtNXD0EpJPO3odBkO8Am-G87WZO7ImqEQaJkhc75zQO9mPMoAw6XD0EpJlIvDxgkO8Am-G87WZOSaz98W55JwR9FpFW2BjWlQrz9VBXuhFYyjiTkO8Am-G87WZONGyZ3455JwR9FpFW2BbTDqEq9VBXuhz9Z9xCkO8Am-G87WZORvjyen9tMBMplLCn1Vb95VUpXD0EpJWxb_dykO8Am-G87WZO7ImqEQaJkhc73gEotdPMoAw6XD0EpJ6GEVIikO8Am-G87WZOiLBs_DWpRMjBxZg3uzPMoAw6sAxoz3eJPlI9kO8Am-G87WZOZT49F0WpRMjBxZg3uzL68GqNXD0EpJ_LVKdfkO8Am-G87WZOVVFjy4WpRMjB1FZlfkq3ugtNsAxoz3W_0JokkO8Am-G87WZO7ImqEQaJkhc7tOIdhfPMoAw6XD0EpJjnyQUxkO8Am-G87WZO0tkmHf9tMBMpXO6xB_q3ugtNXD0EpJ73QBzNkO8Am-G87WZOg068dgWpRMjBAeE6e6q3ugtNsAxoz3GQOdJikO8Am-G87WZO7ImqEQaJkhc7Ubq-FAPMoAw6XD0EpJfSkpppkO8Am-G87WZOzqT1vS9tMBMpGWGxdiq3ugtN3P_5GVfiMHKQ9rg6Nwn2mOrXxq2bcRaJkhc7jBrr9fPMoAw6UTlYuWAA1nU7kO8Am-G87WZO7ILMl09tMBMprePJ5qq3ugtN3P_5GVb303AwkO8Am-G87WZO7ImqEQaJkhc7i9pbqFPMoAw6WNBp2ZAzPVJwkO8Am-G87WZO7ImqEQaJkhc7ZFtT1SPMoAw6XD0EpJWpwEYqmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
+    "days": "26,34,42,50,58,66,74,82,90,98,106,114,122,130,138,146,154,162,170,178,186,194,202,210",
     "at": [
      "23-30",
      "31-38",
@@ -6451,11 +6451,11 @@
      "55-62",
      "63-70",
      "87-94",
-     "79-86,111-118,145-152,169-176,193-206",
-     "176-183"
+     "79-86,111-118,145-152,169-176,201-214",
+     "184-191"
     ],
     "other": {
-     "ohne-kind": "71-78,95-110,119-126,129-144,153-168,185-192"
+     "ohne-kind": "71-78,95-110,119-144,153-168,177-183,193-200"
     },
     "details": {
      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW-Offener-Treff-Elterncaf/27-1005": "2dFCZaWm",
@@ -6477,6 +6477,7 @@
      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Themenfruehstueck-Babyschlaf/27-1809": "yVnA75Iv",
      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Themenfruehstueck-Gesunde-Fruehstuecksalternativen/27-1748": "IDC7Dr0Z",
      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Vaeter-im-Viertel-Offener-Treff-fuer-Vaeter-und-Kinder-bis-zu-3-Jahren/27-1814": "BXjONbWO",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Themenfruehstueck-Rund-ums-Thema-Beikost/27-1956": "rH9SBKCh",
      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Waldscouts/27-2268": "l55ibZhf",
      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Themenfruehstueck-Zurueck-in-den-Job/27-1955": "VxpeyWrz",
      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Vaeter-im-Viertel-Offener-Treff-fuer-Vaeter-und-Kinder-bis-zu-3-Jahren/27-1814.1": "3UtvQZw2",
@@ -6484,7 +6485,7 @@
     },
     "doubts": 1
    },
-   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
   },
   "seite:https://www.drk-bildung-duesseldorf.de/kurse/familienbildung/kategorie/142": {
    "events": [
@@ -6736,7 +6737,7 @@
    "inputHash": "a90069a5671b6968dcdac0ff41861f30434e1992c1a42cd71e108a7bbbc63adc",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:09:29+01:00",
+   "checkedAt": "2027-01-01T03:02:19+01:00",
    "changedAt": "2026-12-30T17:05:58+01:00",
    "read": {
     "whole": "2026-12-31T08:56:35+01:00",
@@ -6792,5 +6793,191 @@
    "since": "2026-12-28",
    "foundOn": "2026-12-28"
   }
- ]
+ ],
+ "added": {
+  "gjtu19x9": {
+   "age": {
+    "value": {
+     "minMonths": 1,
+     "maxMonths": 12
+    },
+    "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-Baby-Zeit/27-1184",
+    "keys": [
+     "4WZo4n",
+     "PSqbxpQp2cdlKw4oLv"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T03:20:08+01:00"
+   }
+  },
+  "8jx7rda5": {
+   "age": {
+    "value": {
+     "minMonths": 1,
+     "maxMonths": 12
+    },
+    "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-Baby-Zeit/27-1183",
+    "keys": [
+     "4WZo4n",
+     "PSqbxpQp2cdlgLX0xF"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T03:20:08+01:00"
+   }
+  },
+  "50tcuxcy": {
+   "age": {
+    "value": {
+     "minMonths": 1,
+     "maxMonths": 4
+    },
+    "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW--Kurs-mit-Babymassage/27-1041",
+    "keys": [
+     "q0qXi_",
+     "55JwR9l7zp05Q-MzQC"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T03:20:08+01:00"
+   }
+  },
+  "4sxh65bf": {
+   "age": {
+    "value": {
+     "minMonths": 1,
+     "maxMonths": 4
+    },
+    "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW--Kurs-mit-Babymassage/27-1008",
+    "keys": [
+     "q0qXi_",
+     "9tMBMpoTJzwSUGGrT0"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T03:20:08+01:00"
+   }
+  },
+  "w1xp6nwn": {
+   "age": {
+    "value": {
+     "minMonths": 1,
+     "maxMonths": 4
+    },
+    "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW--Kurs-mit-Babymassage/27-1066",
+    "keys": [
+     "q0qXi_",
+     "aJkhc7KhVVTjyM3hFR"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T03:20:08+01:00"
+   }
+  },
+  "gyfh342b": {
+   "age": {
+    "value": {
+     "minMonths": 1,
+     "maxMonths": 4
+    },
+    "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW--Kurs-mit-Babymassage/27-1035",
+    "keys": [
+     "q0qXi_",
+     "55JwR9nDaDnsoekSqq"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T03:20:08+01:00"
+   }
+  },
+  "crwxwusu": {
+   "age": {
+    "value": {
+     "minMonths": 0,
+     "maxMonths": 2
+    },
+    "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW--Kurs-Babys-geb-November-Dezember-2026/27-1022",
+    "keys": [
+     "-rEI4N"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T03:20:08+01:00"
+   }
+  }
+ },
+ "asked": {
+  "3gcbci87": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "4FHidkI4AsOJ"
+   }
+  },
+  "7fmcxon6": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "xlsoAQsyG1zL"
+   }
+  },
+  "8b7vus84": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "Hfql_jLRx2Gc"
+   }
+  },
+  "arsev68g": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "Hfql_jLRx2Gc"
+   }
+  },
+  "ip4mh828": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "Iw-h6tzYMQ69"
+   }
+  },
+  "gjtu19x9": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "Iw-h6tzYMQ69"
+   }
+  },
+  "8jx7rda5": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "Iw-h6tzYMQ69"
+   }
+  },
+  "50tcuxcy": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "Iw-h6tzYMQ69"
+   }
+  },
+  "4sxh65bf": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "Iw-h6tzYMQ69"
+   }
+  },
+  "w1xp6nwn": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "Iw-h6tzYMQ69"
+   }
+  },
+  "gyfh342b": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "Iw-h6tzYMQ69"
+   }
+  },
+  "crwxwusu": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "Iw-h6tzYMQ69"
+   }
+  },
+  "t0zzfowg": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "Iw-h6tzYMQ69"
+   }
+  }
+ }
 }

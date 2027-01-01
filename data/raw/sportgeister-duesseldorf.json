@@ -271,7 +271,7 @@
    "inputHash": "8ef6e54b3f2b5154d6a55f97cac2ec7da7e62376b2957fc871ab6b8a362ad2e9",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:09:29+01:00",
+   "checkedAt": "2027-01-01T03:02:19+01:00",
    "changedAt": "2026-12-31T09:55:34+01:00",
    "read": {
     "whole": "2026-12-31T09:55:34+01:00",
@@ -307,5 +307,55 @@
    "lastTry": "2026-12-30"
   }
  ],
- "unclearIssued": 1
+ "unclearIssued": 1,
+ "asked": {
+  "sueazjak": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "UPEcxSg3B7Jp"
+   }
+  },
+  "nnea24ev": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "UPEcxSg3B7Jp"
+   }
+  },
+  "vmac2ov3": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "UPEcxSg3B7Jp"
+   }
+  },
+  "0q90dqqz": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "UPEcxSg3B7Jp"
+   }
+  },
+  "otqws3pi": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "UPEcxSg3B7Jp"
+   }
+  },
+  "ognjkuna": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "UPEcxSg3B7Jp"
+   }
+  },
+  "4o6a3asc": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "UPEcxSg3B7Jp"
+   }
+  },
+  "k6457gpk": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "UPEcxSg3B7Jp"
+   }
+  }
+ }
 }

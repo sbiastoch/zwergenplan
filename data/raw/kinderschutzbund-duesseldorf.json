@@ -116,7 +116,7 @@
    "inputHash": "42569a0895dc40ab9910d7c5f18183cf0b1612400ecaab6ed54c102aa2a5c3a6",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:09:29+01:00",
+   "checkedAt": "2027-01-01T03:02:20+01:00",
    "changedAt": "2026-12-28T23:04:11+01:00",
    "read": {
     "whole": "2026-12-28T23:04:11+01:00",
@@ -305,7 +305,7 @@
    "inputHash": "6df80d1265c8cb595d48fee6cf3955c0a46fe4ab9c49843ae53d32228eb43569",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:09:29+01:00",
+   "checkedAt": "2027-01-01T03:02:20+01:00",
    "changedAt": "2026-12-28T23:04:11+01:00",
    "read": {
     "whole": "2026-12-28T23:04:11+01:00",
@@ -498,7 +498,7 @@
    "inputHash": "01c057c28330ae2c5dea6e9ceb8f41e49e06002d4dfaac9e2af411818d21fdb8",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:09:29+01:00",
+   "checkedAt": "2027-01-01T03:02:20+01:00",
    "changedAt": "2026-12-28T23:04:11+01:00",
    "read": {
     "whole": "2026-12-28T23:04:11+01:00",
@@ -518,6 +518,48 @@
     }
    },
    "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+  }
+ },
+ "asked": {
+  "2ejzwt30": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "-flJlCErwTq1"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "-flJlCErwTq1"
+   }
+  },
+  "1v96y1e4": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "-flJlCErwTq1"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "-flJlCErwTq1"
+   }
+  },
+  "do6nw94e": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "wDTM3voAgIJU"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "wDTM3voAgIJU"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "wDTM3voAgIJU"
+   }
+  },
+  "skvhvo7s": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "wDTM3voAgIJU"
+   }
   }
  }
 }
