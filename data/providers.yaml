@@ -3578,7 +3578,7 @@
     - url: https://www.oberasbach-evangelisch.de/system/files/dateien/oa_gb_8_web.pdf
       kind: pdf
       use: termine
-      hint: Gemeindebrief, nur der Eltern Kind Treff von St. Lorenz am Freitag in der Bachstraße 8. Die Gruppen von St. Markus und St. Stephanus stehen im Kalender der Gemeinde.
+      hint: Gemeindebrief, drei Gruppen, Eltern Kind Treff am Freitag in St. Lorenz, Krabbelgruppe am Mittwochvormittag in St. Markus, Krabbelgruppe am Mittwochnachmittag in St. Stephanus (dritte Spalte)
     - url: https://www.evangelische-termine.de/ical?vid=3338
       kind: ical
       use: info
@@ -3587,19 +3587,19 @@
     system: evangelische-termine.de
   verified: 2027-01-01
   notes:
-    - Der Eltern Kind Treff steht nur im Gemeindebrief (Ausgabe Oktober und November 2026, im Januar 2027 noch der neueste), die übrigen Gruppen liefert der Sammelkalender
-    - Dekanat Fürth; der Kalender nennt das Gemeindehaus St. Stephanus auch mit der Anschrift Friedhofstraße 4
+    - Nur im Gemeindebrief stehen der Eltern Kind Treff und die Krabbelgruppe am Mittwochnachmittag (Ausgabe Oktober und November 2026, im Januar 2027 noch die neueste). Die Gruppe am Donnerstag nennt nur der Kalender, den Mittwochvormittag nennen beide, der Kalender bis Anfang Februar
+    - Dekanat Fürth; der Kalender nennt das Gemeindehaus St. Stephanus auch mit der Anschrift Friedhofstraße 4, der Gemeindebrief mit St.-Stephanus-Straße 4
   venues:
     - id: ev-oberasbach
       name: Gemeindehaus St. Markus
       address: Markusweg 2, 90522 Oberasbach
       geo: { lat: 49.432774, lon: 10.970701 }
-      hint: Krabbelgruppe mittwochs
+      hint: Krabbelgruppe mittwochs am Vormittag
     - id: ev-oberasbach-st-stephanus
       name: Gemeindehaus St. Stephanus
       address: St.-Stephanus-Straße 2, 90522 Oberasbach
       geo: { lat: 49.421545, lon: 10.984845 }
-      hint: Eltern-Kind-Gruppe donnerstags im großen Saal, Krabbelgottesdienst
+      hint: Krabbelgruppe mittwochs am Nachmittag, Eltern-Kind-Gruppe donnerstags im großen Saal, Krabbelgottesdienst; im Kalender auch mit der Anschrift Friedhofstraße 4, das ist dasselbe Haus
     - id: ev-oberasbach-st-lorenz
       name: Gemeindehaus St. Lorenz
       address: Bachstraße 8, 90522 Oberasbach
