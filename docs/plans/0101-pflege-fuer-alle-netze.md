@@ -74,6 +74,7 @@ Es gilt `pnpm verify`. E2E entfällt (Workflow, Pipeline, Doku), ebenso `/browse
 | 53084414533 (2027-01-01) | potsdam, Etappe 2 | 3 Anbieter mit offenen Websites | 1 Seite | 84 Min., dieselben 3 Websites offen |
 | 53105875734 (2027-01-01) | oldenburg, Etappe 3 | 3 Anbieter mit offenen Websites | 0 Seiten | 84 Min., 889 Abrufe, 2 Websites offen |
 | 53118592926 (2027-01-01) | oldenburg, Etappe 4 | 10 Anbieter | 0 Seiten | 93 Min., 4.197 Abrufe, 5 Websites offen |
+| 53131552959 (2027-01-01) | oldenburg, Etappe 5 | 5 Anbieter mit offenen Websites | 1 Seite | 85 Min., 1.367 Abrufe, 4 Websites offen |
 | 53114490370 (2027-01-01) | potsdam, Etappe 5 | Anbieter mit offenen Websites und drei neue | 16 Seiten, alle wieder entfernt | 90 Min. |
 
 Der Lauf brachte nichts. Eine Gemeinde verlinkt einen Download ohne Dateiendung (`?sdm_process_download=1`), dahinter liegt ein PDF mit 3,7 MB. Der Seitenfinder zerlegte es als HTML, und das hielt den ganzen Prozess an, über drei Stunden ohne eine Zeile im Log. Seit `a66a9745` erkennt er Dateien am Inhalt: Ein PDF wird gelesen, alles andere übergangen. Zur Kontrolle liefen die 13 Websites, die damals offen waren, noch einmal: gut 1.200 Seiten in 400 Sekunden, kein Stillstand.
@@ -136,6 +137,12 @@ Bestand danach 822 → 855 und 121 → 129, keine ID verloren. Die Januartermine
 | dsc-oldenburg-e-v | nichts Neues | dieselbe Gruppe wie auf der bekannten Seite, ohne Dublette |
 
 Bestand danach 156 → 177, keine ID verloren.
+
+**Pflege `oldenburg`, Etappe 5:** Eine Seite angehängt, „Offenes Café für Groß und Klein“ im Stadtteiltreff Dietrichsfeld (dienstags 14:30 bis 16:30 Uhr, Kinderbetreuung für die Kleinsten). Auf der Website so bestätigt, im Bestand ohne Dublette, 221 → 222 Angebote. Zu Recht abgelehnt ist die Gruppe des Oldenburger Turnerbunds, die nur das Jahresheft 2021 nennt.
+
+Dabei fiel auf: Für nappydancers las der Lauf 486 Seiten **fremder** Anbieter auf kikudoo.com, und 1.209 Adressen waren noch offen. Liegt ein Profil direkt unter der Wurzel einer Buchungsplattform, hielt `inScope` (`lib/site-scope.ts`) die ganze Plattform für seine Website. Seit `35627d25` zählt dort nur das Profil und was darunter liegt. Das gilt auch im Entdecken (`findScope`). Ob es bauchherzfamilie in Fürth traf, wie der Commit-Text behauptet, ist nicht belegt: Welche 41 Adressen dort offen blieben, hält der Bericht nicht fest, und gescheitert ist sie an Seiten, die nur den Cookie-Hinweis zeigten (Plan 0106).
+
+Der erste Stand warf beim Fortsetzen zu viel weg, darunter das eigene Profil von mama-macht und 26 Seiten der Potsdamer Dachseite. Seit dem Folge-Commit entfällt nur, was auf einer Plattform neben dem Profil liegt: 1.197 Adressen bei nappydancers, sonst keine. Mit dem ersten Stand lief keine Pflege.
 
 **Oldenburg nach Etappe 3 und dem Nachtlauf 53111294067:** 119 weitere Seiten der EFB, des Stadtteiltreffs Kreyenbrück und von nappydancers brachten nichts Neues, 56 davon zeigten bekannte Angebote, 61 keine für kleine Kinder. Der Bestand liegt bei 221 Angeboten von 20 Anbietern. Darin stehen die acht neuen Sportvereine und der btb mit allen Gruppen und Café mit Kinderwagen oder Bobbycar an elf Orten.
 
