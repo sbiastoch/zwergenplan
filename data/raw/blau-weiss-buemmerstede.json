@@ -1,0 +1,308 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://bwbuemmerstede.de/turnen-gesundheit/": {
+   "events": [
+    {
+     "providerId": "blau-weiss-buemmerstede",
+     "venueId": "blau-weiss-buemmerstede",
+     "title": "Eltern- und Kind Turnen, Mittwoch 16:50 Uhr",
+     "summary": "Gemeinsames Turnen für die Allerkleinsten mit ihren Eltern in der Sporthalle der Grundschule Bümmerstede.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://bwbuemmerstede.de/turnen-gesundheit/",
+     "sourceUrl": "https://bwbuemmerstede.de/turnen-gesundheit/",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Anmeldung telefonisch"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "16:50",
+      "end": "17:50",
+      "from": "2027-01-06"
+     }
+    },
+    {
+     "providerId": "blau-weiss-buemmerstede",
+     "venueId": "blau-weiss-buemmerstede",
+     "title": "Eltern- und Kind Turnen, Freitag 16:00 Uhr",
+     "summary": "Gemeinsames Turnen für die Allerkleinsten mit ihren Eltern in der Sporthalle der Grundschule Bümmerstede.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://bwbuemmerstede.de/turnen-gesundheit/",
+     "sourceUrl": "https://bwbuemmerstede.de/turnen-gesundheit/",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Anmeldung telefonisch"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "16:00",
+      "end": "17:00",
+      "from": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "blau-weiss-buemmerstede",
+     "venueId": "blau-weiss-buemmerstede",
+     "title": "Eltern- und Kind Turnen, Donnerstag 16:15 Uhr",
+     "summary": "Gemeinsames Turnen für die Allerkleinsten mit ihren Eltern in der Sporthalle der Grundschule Bümmerstede. Anmeldung laut Ausschreibung telefonisch.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://bwbuemmerstede.de/turnen-gesundheit/",
+     "sourceUrl": "https://bwbuemmerstede.de/turnen-gesundheit/",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Anmeldung telefonisch"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "16:15",
+      "end": "17:30",
+      "from": "2027-01-07"
+     }
+    },
+    {
+     "providerId": "blau-weiss-buemmerstede",
+     "venueId": "blau-weiss-buemmerstede",
+     "title": "Kleinkinder Turnen (bis 3 Jahre), Freitag 17:00 Uhr",
+     "summary": "Turnstunde für Kleinkinder bis 3 Jahre in der Sporthalle der Grundschule Bümmerstede, Eltern sind dabei.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://bwbuemmerstede.de/turnen-gesundheit/",
+     "sourceUrl": "https://bwbuemmerstede.de/turnen-gesundheit/",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Anmeldung telefonisch"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "17:00",
+      "end": "18:00",
+      "from": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "blau-weiss-buemmerstede",
+     "venueId": "blau-weiss-buemmerstede",
+     "title": "Kleinkinder Turnen, Mittwoch 16:00 Uhr",
+     "summary": "Turnstunde für Kleinkinder in der Sporthalle der Grundschule Bümmerstede, Eltern sind dabei.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://bwbuemmerstede.de/turnen-gesundheit/",
+     "sourceUrl": "https://bwbuemmerstede.de/turnen-gesundheit/",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Anmeldung telefonisch"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "16:00",
+      "end": "16:50",
+      "from": "2027-01-06"
+     }
+    }
+   ],
+   "inputHash": "7f3479b0350c875cbb1ae2daacdd046d95cf53ae55b38094d364ff00b475614b",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T10:41:55+01:00",
+   "changedAt": "2027-01-01T10:22:59+01:00",
+   "read": {
+    "whole": "2027-01-01T10:22:59+01:00",
+    "until": "2028-01-01",
+    "excerpt": "b7b3f1b551010489",
+    "lines": "ALb_iTwB7KFTWyL_7ceC-zoV0z9JCbGAjtTry_iqMDuVkkGtKNDs6xA9tP1bKNDs6xVgHHy6VKkJez-RWT9bMlM1S_ykba4a-Xt6oOdPJJMfMPslkS_s8bbwFxjzXQFs3w9t1axF7YVmzXUKVdPrwa1axF7YVmzXUKP6-r4N1axF7YVmzXUKO74IWmATKK9J1axF7YgKCw6OBdz9u_hDpKKK1axF7YQRKSy4jrbfFV1axF7YTb9gxqWslHMQbiM54Z3RAgl4I5Qce-Ik5X5DPIGf6qZ_73YhhBfAdvmWDQCOPIGf6qZ_73YhhBfAdvxcdFdn_itxkuYhF9pQuZgxppmbxg6v1axF7YyQ5D4Zwx37TUPIGf6qkReukz26-DCF_itxkullr9mG1oBJoS1EzxmHiSVSVGo9KMB4J7OM3fvT3ZjBI5Qce-YZSBOSD7OcMdXLNnPGyyjJr20Fq3xPQlPvv1LjkncPSGLaGVYZSBOSI5Qce-vT3ZjBKVVJaOZ7Kg8Yp55pnlIkycJGtjWejX5qpsQCQdJwbs1WBaV-uHLh8eimJ4nAcSmsOGeCGgPo2Qzikt1DKTMXLmR_jhT4hlq-vT3ZjBkY6HVOT4hlq-yF0acBJRAhWLT4hlq-I5Qce-y-ZdFgbHilgoOTS_NH5jl8M_dAS2suyj7Qxt2qebeQQvQ8ybZrlqkGK1hyV9nqE41QWVSoClPYiVmX4NfSCdVgHHy6-PaB5NEFmmk_OomRLJGhaPPthYEH-_wykJ80uKYFGS9iT88N------------pv8etzMl7s-d1nwTi9PHKABWJgAPdwk1U9WgjpVOsfZI7mqKXa-mrKYKVrgroec1Nv4E0kxSMl7s-dkiAW8H",
+    "at": [
+     "24-26,67-68",
+     "27-29,67-68",
+     "30-33,67-68",
+     "34-37",
+     "38-40"
+    ],
+    "other": {
+     "ohne-kind": "20-23,41-65,117-123",
+     "kein-kinderangebot": "8,137-138"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ },
+ "added": {
+  "18l98vf0": {
+   "price": {
+    "value": {
+     "price": "Mutter-Kind-Turnen 8,50 € im Monat",
+     "membershipFee": true
+    },
+    "url": "https://bwbuemmerstede.de/wp-content/uploads/2025/08/Aufnahmeantrag_BWB_08_2025.pdf",
+    "keys": [
+     "1AUV0y",
+     "kVSiXS"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T10:34:51+01:00"
+   }
+  },
+  "iefshvq5": {
+   "price": {
+    "value": {
+     "price": "Mutter-Kind-Turnen 8,50 € im Monat",
+     "membershipFee": true
+    },
+    "url": "https://bwbuemmerstede.de/wp-content/uploads/2025/08/Aufnahmeantrag_BWB_08_2025.pdf",
+    "keys": [
+     "1AUV0y",
+     "kVSiXS"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T10:34:51+01:00"
+   }
+  },
+  "mo2klhvt": {
+   "price": {
+    "value": {
+     "price": "Mutter-Kind-Turnen 8,50 € im Monat",
+     "membershipFee": true
+    },
+    "url": "https://bwbuemmerstede.de/wp-content/uploads/2025/08/Aufnahmeantrag_BWB_08_2025.pdf",
+    "keys": [
+     "1AUV0y",
+     "kVSiXS"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T10:34:51+01:00"
+   }
+  }
+ },
+ "asked": {
+  "18l98vf0": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "rSuiNvC1cx5X"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "rSuiNvC1cx5X"
+   }
+  },
+  "iefshvq5": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "rSuiNvC1cx5X"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "rSuiNvC1cx5X"
+   }
+  },
+  "mo2klhvt": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "rSuiNvC1cx5X"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "rSuiNvC1cx5X"
+   }
+  },
+  "sw4wbppn": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "rSuiNvC1cx5X"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "rSuiNvC1cx5X"
+   }
+  },
+  "qmhhwoxa": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "rSuiNvC1cx5X"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "rSuiNvC1cx5X"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "rSuiNvC1cx5X"
+   }
+  }
+ },
+ "factPages": [
+  {
+   "url": "https://bwbuemmerstede.de/wp-content/uploads/2025/08/Aufnahmeantrag_BWB_08_2025.pdf",
+   "kind": "pdf",
+   "since": "2027-01-01",
+   "used": "2027-01-01"
+  }
+ ],
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "gefunden"
+ }
+}

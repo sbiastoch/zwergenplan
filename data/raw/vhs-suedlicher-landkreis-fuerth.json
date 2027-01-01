@@ -1,0 +1,1115 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung": {
+   "events": [
+    {
+     "providerId": "vhs-suedlicher-landkreis-fuerth",
+     "venueId": "vhs-suedlicher-landkreis-fuerth-sichersdorfer-strasse-7a",
+     "title": "FenKid MINI (geb. April–Aug. 2026)",
+     "summary": "Eltern-Kind-Begleitung in der Gruppe: Die Kinder bewegen sich in vorbereiteter Umgebung, dazu Gespräche über Bindung, Entwicklung und Alltag. Bitte eine Decke mitbringen.",
+     "category": "babykurse",
+     "topics": [
+      "fenkid"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "132,00 € (8 Termine)",
+     "url": "https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung/kurs/FenKid-MINI-FenKid-Fruehe-Entwicklung-von-Kindern-begleiten/27-2901",
+     "sourceUrl": "https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung",
+     "age": {
+      "minMonths": 5,
+      "maxMonths": 9
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Nicht online buchbar, Anmeldung über die vhs"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-14T09:00",
+        "end": "2027-01-14T10:00"
+       },
+       {
+        "start": "2027-01-21T09:00",
+        "end": "2027-01-21T10:00"
+       },
+       {
+        "start": "2027-01-28T09:00",
+        "end": "2027-01-28T10:00"
+       },
+       {
+        "start": "2027-02-04T09:00",
+        "end": "2027-02-04T10:00"
+       },
+       {
+        "start": "2027-02-18T09:00",
+        "end": "2027-02-18T10:00"
+       },
+       {
+        "start": "2027-03-04T09:00",
+        "end": "2027-03-04T10:00"
+       },
+       {
+        "start": "2027-03-11T09:00",
+        "end": "2027-03-11T10:00"
+       },
+       {
+        "start": "2027-03-18T09:00",
+        "end": "2027-03-18T10:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "vhs-suedlicher-landkreis-fuerth",
+     "venueId": "vhs-suedlicher-landkreis-fuerth-sichersdorfer-strasse-7a",
+     "title": "FenKid MIDI (geb. Jan.–Juni 2026)",
+     "summary": "Eltern-Kind-Begleitung in der Gruppe für Krabbelkinder: Bewegung, Entdecken und Gespräche über Bindung und Alltagsfragen. Bitte eine Decke mitbringen.",
+     "category": "babykurse",
+     "topics": [
+      "fenkid"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "132,00 € (8 Termine)",
+     "url": "https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung/kurs/FenKid-MIDI-FenKid-Fruehe-Entwicklung-von-Kindern-begleiten/27-2902",
+     "sourceUrl": "https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung",
+     "age": {
+      "minMonths": 7,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Online buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-14T10:30",
+        "end": "2027-01-14T11:30"
+       },
+       {
+        "start": "2027-01-21T10:30",
+        "end": "2027-01-21T11:30"
+       },
+       {
+        "start": "2027-01-28T10:30",
+        "end": "2027-01-28T11:30"
+       },
+       {
+        "start": "2027-02-04T10:30",
+        "end": "2027-02-04T11:30"
+       },
+       {
+        "start": "2027-02-18T10:30",
+        "end": "2027-02-18T11:30"
+       },
+       {
+        "start": "2027-03-04T10:30",
+        "end": "2027-03-04T11:30"
+       },
+       {
+        "start": "2027-03-11T10:30",
+        "end": "2027-03-11T11:30"
+       },
+       {
+        "start": "2027-03-18T10:30",
+        "end": "2027-03-18T11:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "vhs-suedlicher-landkreis-fuerth",
+     "venueId": "vhs-suedlicher-landkreis-fuerth",
+     "title": "Eltern-Kind-Musik-Kurs I (Babys geb. März–Aug. 2026)",
+     "summary": "Gemeinsames Singen, Fingerspiele, Schaukellieder und erstes Ausprobieren von Instrumenten für Eltern und Baby. Eine Einheit dauert 45 Minuten, dazu Zeit zum Austausch. Das Entgelt gilt für ein Kind und ein Elternteil.",
+     "category": "musik",
+     "topics": [
+      "musik",
+      "singen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "90,00 € (15 Termine)",
+     "url": "https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung/kurs/Eltern-Kind-Musik-Kurs-I/27-2904",
+     "sourceUrl": "https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung",
+     "age": {
+      "minMonths": 7,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Online buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-05T08:45",
+        "end": "2027-03-05T09:30"
+       },
+       {
+        "start": "2027-03-12T08:45",
+        "end": "2027-03-12T09:30"
+       },
+       {
+        "start": "2027-03-19T08:45",
+        "end": "2027-03-19T09:30"
+       },
+       {
+        "start": "2027-04-09T08:45",
+        "end": "2027-04-09T09:30"
+       },
+       {
+        "start": "2027-04-16T08:45",
+        "end": "2027-04-16T09:30"
+       },
+       {
+        "start": "2027-04-23T08:45",
+        "end": "2027-04-23T09:30"
+       },
+       {
+        "start": "2027-04-30T08:45",
+        "end": "2027-04-30T09:30"
+       },
+       {
+        "start": "2027-05-07T08:45",
+        "end": "2027-05-07T09:30"
+       },
+       {
+        "start": "2027-05-14T08:45",
+        "end": "2027-05-14T09:30"
+       },
+       {
+        "start": "2027-06-04T08:45",
+        "end": "2027-06-04T09:30"
+       },
+       {
+        "start": "2027-06-11T08:45",
+        "end": "2027-06-11T09:30"
+       },
+       {
+        "start": "2027-06-18T08:45",
+        "end": "2027-06-18T09:30"
+       },
+       {
+        "start": "2027-06-25T08:45",
+        "end": "2027-06-25T09:30"
+       },
+       {
+        "start": "2027-07-02T08:45",
+        "end": "2027-07-02T09:30"
+       },
+       {
+        "start": "2027-07-09T08:45",
+        "end": "2027-07-09T09:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "vhs-suedlicher-landkreis-fuerth",
+     "venueId": "vhs-suedlicher-landkreis-fuerth",
+     "title": "Eltern-Kind-Musik-Kurs II (Kleinkinder geb. Aug. 2025–Feb. 2026)",
+     "summary": "Gemeinsames Singen, Fingerspiele, Schaukellieder und erstes Ausprobieren von Instrumenten für Eltern und Kleinkind. Eine Einheit dauert 45 Minuten, dazu Zeit zum Austausch. Das Entgelt gilt für ein Kind und ein Elternteil.",
+     "category": "musik",
+     "topics": [
+      "musik",
+      "singen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "90,00 € (15 Termine)",
+     "url": "https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung/kurs/Eltern-Kind-Musik-Kurs-II/27-2905",
+     "sourceUrl": "https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung",
+     "age": {
+      "minMonths": 13,
+      "maxMonths": 19
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Online buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-05T09:45",
+        "end": "2027-03-05T10:30"
+       },
+       {
+        "start": "2027-03-12T09:45",
+        "end": "2027-03-12T10:30"
+       },
+       {
+        "start": "2027-03-19T09:45",
+        "end": "2027-03-19T10:30"
+       },
+       {
+        "start": "2027-04-09T09:45",
+        "end": "2027-04-09T10:30"
+       },
+       {
+        "start": "2027-04-16T09:45",
+        "end": "2027-04-16T10:30"
+       },
+       {
+        "start": "2027-04-23T09:45",
+        "end": "2027-04-23T10:30"
+       },
+       {
+        "start": "2027-04-30T09:45",
+        "end": "2027-04-30T10:30"
+       },
+       {
+        "start": "2027-05-07T09:45",
+        "end": "2027-05-07T10:30"
+       },
+       {
+        "start": "2027-05-14T09:45",
+        "end": "2027-05-14T10:30"
+       },
+       {
+        "start": "2027-06-04T09:45",
+        "end": "2027-06-04T10:30"
+       },
+       {
+        "start": "2027-06-11T09:45",
+        "end": "2027-06-11T10:30"
+       },
+       {
+        "start": "2027-06-18T09:45",
+        "end": "2027-06-18T10:30"
+       },
+       {
+        "start": "2027-06-25T09:45",
+        "end": "2027-06-25T10:30"
+       },
+       {
+        "start": "2027-07-02T09:45",
+        "end": "2027-07-02T10:30"
+       },
+       {
+        "start": "2027-07-09T09:45",
+        "end": "2027-07-09T10:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "vhs-suedlicher-landkreis-fuerth",
+     "venueId": "vhs-suedlicher-landkreis-fuerth-sichersdorfer-strasse-7a",
+     "title": "FenKid MINI (geb. Nov. 2026–Jan. 2027)",
+     "summary": "Eltern-Kind-Begleitung in der Gruppe: Die Kinder bewegen sich in vorbereiteter Umgebung, dazu Gespräche über Bindung, Entwicklung und Alltag. Bitte eine Decke mitbringen.",
+     "category": "babykurse",
+     "topics": [
+      "fenkid"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "115,50 € (7 Termine)",
+     "url": "https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung/kurs/FenKid-MINI-FenKid-Fruehe-Entwicklung-von-Kindern-begleiten/27-2907",
+     "sourceUrl": "https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung",
+     "age": {
+      "minMonths": 3,
+      "maxMonths": 5
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Nicht online buchbar, Anmeldung über die vhs"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-08T09:00",
+        "end": "2027-04-08T10:00"
+       },
+       {
+        "start": "2027-04-15T09:00",
+        "end": "2027-04-15T10:00"
+       },
+       {
+        "start": "2027-04-22T09:00",
+        "end": "2027-04-22T10:00"
+       },
+       {
+        "start": "2027-04-29T09:00",
+        "end": "2027-04-29T10:00"
+       },
+       {
+        "start": "2027-05-13T09:00",
+        "end": "2027-05-13T10:00"
+       },
+       {
+        "start": "2027-06-03T09:00",
+        "end": "2027-06-03T10:00"
+       },
+       {
+        "start": "2027-06-10T09:00",
+        "end": "2027-06-10T10:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "vhs-suedlicher-landkreis-fuerth",
+     "venueId": "vhs-suedlicher-landkreis-fuerth-rangaustrasse-10",
+     "title": "Babymassagekurs (6 Wochen bis 8 Monate)",
+     "summary": "Sanfte Massage mit Griffen aus mehreren Babymassage-Traditionen und Yogaübungen für Eltern und Baby, danach Zeit für Austausch. Bitte eine Decke und eine Unterlage mitbringen.",
+     "category": "babykurse",
+     "topics": [
+      "babymassage"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "60,00 € (5 Termine)",
+     "url": "https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung/kurs/Babymassagekurs-von-6-Wochen-bis-zum-Krabbelalter-bis-8-Monate/27-2906",
+     "sourceUrl": "https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung",
+     "age": {
+      "minMonths": 1,
+      "maxMonths": 8
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Online buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-14T09:30",
+        "end": "2027-04-14T11:00"
+       },
+       {
+        "start": "2027-04-21T09:30",
+        "end": "2027-04-21T11:00"
+       },
+       {
+        "start": "2027-04-28T09:30",
+        "end": "2027-04-28T11:00"
+       },
+       {
+        "start": "2027-05-05T09:30",
+        "end": "2027-05-05T11:00"
+       },
+       {
+        "start": "2027-05-12T09:30",
+        "end": "2027-05-12T11:00"
+       }
+      ]
+     }
+    }
+   ],
+   "inputHash": "dc63a5c78684dbc6c57059d76268ad96439e3d7110e7c0f8cdf1db7b722e2600",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "changedAt": "2027-01-01T10:01:45+01:00",
+   "read": {
+    "whole": "2027-01-01T10:01:45+01:00",
+    "until": "2028-01-01",
+    "excerpt": "e45c77473d85fa2d",
+    "lines": "T0rZ_IwB7KFTZTsYQTdM3b7v4E0kxSnKknuyCuF4QpZTsYQTExX94iZTsYQTyRWR9jZTsYQTRfEx2iH4UOmr2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSAG87WZOvceZsnPSqbxptGKjskL68GqNGRtXrACk6sgigDABslL3Oa7_VPAmX0WZQzAiDTBkKBb95VUpaEt6YvePVAwqG87WZOJZZXoiVPAmX0WZQzAiDTBkKBo5UNjxaEt6Yvqml_ITG87WZOU8ZvzEPSqbxphVvtyCQzJ5-FDreUattj0_DWCoEmuC7EwyDAyvGj5b9tMBMpllUwcVD49jeaw_AnBXw8qZ29G87WZO7d_Qd6MwGrea9tMBMpEda95oHnnLsUrdLxBkJYEMVmG87WZOvfucgjGfY-FYWpRMjBmWsuf7uPtHUFlgqYBUMrP5QhG87WZOHWrXSh8EhZNkWpRMjBmWsuf7Ay4hszlgqYBUCefZWDCoEmuCKKjLb5yvGj5b9tMBMpHutlImD49jeaw_AnBXf9D8hgG87WZOhwFKQDb8dDIhPSqbxpxoaoivq3ugtNIXPj2TG1OXDrgDABslkryal8VPAmX0WZQzAikOrIzXb95VUpaEt6YvGrZ6HQG87WZOH6f94ZGqAQZ3aJkhc7FpRSF1PMoAw6lgqYBUeG2lvMG87WZObb_mpUZKqL4X9tMBMpXO6xB_q3ugtN2eO0tDAMAb6cG87WZOAOdCD-vbTQ-RaJkhc7Ubq-FAjWlQrzJAqsJpbQC_IEG87WZOLDGcMIhaOYOy9tMBMpGWGxdiD49jeaVeRLhicCDEpyG87WZOvYcrmPyvGj5b9tMBMpGWGxdiD49jeaw_AnBXt7Qj6dG87WZOH_OhAdyvGj5b9tMBMprePJ5qD49jeaw_AnBXJcYT8AG87WZO1U8A2dyvGj5b9tMBMpMhp6IlD49jeaw_AnBXJYyxbjCoEmuCch5gOzyvGj5b9tMBMprPMh0AD49jeaw_AnBX2oT1tdG87WZOK4iNBmcFiKYtPSqbxpteRUoWpP8LT_FYVp54_vX4hJmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
+    "days": "23,31,39,46,54,62,70,78,86,94,102,110,118,126,134,142,150,158,166,174",
+    "at": [
+     "28-35",
+     "36-43",
+     "67-74",
+     "75-82",
+     "99-106",
+     "115-122"
+    ],
+    "other": {
+     "ab-3": "51-66,83-98,107-114,124-171",
+     "ohne-kind": "21-27,44-50",
+     "fremd": "172-178"
+    },
+    "details": {
+     "https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung/kurs/Mein-Kind-wird-volljaehrig-Finanzen-fuer-Eltern/27-23001K": "q483ZZ-1",
+     "https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung/kurs/FenKid-MINI-FenKid-Fruehe-Entwicklung-von-Kindern-begleiten/27-2901": "HkXY9Tx9",
+     "https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung/kurs/FenKid-MIDI-FenKid-Fruehe-Entwicklung-von-Kindern-begleiten/27-2902": "q36E8E3H",
+     "https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung/kurs/Taschengeld-20-Wie-Sie-die-Finanzkompetenz-Ihrer-Kinder-zukunftsfaehig-foerdern/27-23002K": "55_u3FyS",
+     "https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung/kurs/Raketen-Fruehes-Forschen-fuer-Kinder-von-7-bis-12-Jahren/27-2931": "BW4EBbkb",
+     "https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung/kurs/Kinderkurs-Sicher-in-der-digitalen-Welt/27-2402": "d-FuLjLC",
+     "https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung/kurs/Eltern-Kind-Musik-Kurs-I/27-2904": "0Edar8-l",
+     "https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung/kurs/Eltern-Kind-Musik-Kurs-II/27-2905": "lCQwrokB",
+     "https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung/kurs/Detektiv-Techniken-Fruehes-Forschen-fuer-Kinder-von-7-bis-12-Jahren/27-2932": "qvdL0k4p",
+     "https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung/kurs/Kinderkochschule-in-den-Osterferien/27-7932": "PsL2fZxo",
+     "https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung/kurs/FenKid-MINI-FenKid-Fruehe-Entwicklung-von-Kindern-begleiten/27-2907": "cp134WNo",
+     "https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung/kurs/Selbstbehauptungs--und-Selbstverteidigungs-Workshop-fuer-Maedchen/27-2921": "VAgCfRHu",
+     "https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung/kurs/Babymassagekurs-von-6-Wochen-bis-zum-Krabbelalter-bis-8-Monate/27-2906": "oScneFMb",
+     "https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung/kurs/Wie-lernt-mein-Kind-wirklich-Entspannte-Hausaufgaben/27-2922": "_76ndQv3",
+     "https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung/kurs/Lernen-gemeinsam-erleben-Eltern-und-Kinder/27-2923": "SOVA5Kzr",
+     "https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung/kurs/Luft-und-Druck-Fruehes-Forschen-fuer-Kinder-von-7-bis-12-Jahren/27-2933": "mb2D8o-r",
+     "https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung/kurs/Tiere-und-ihre-Spuren-Fruehes-Forschen-fuer-Kinder-von-7-bis-12-Jahren/27-2934": "-cL3s2Vy",
+     "https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung/kurs/Fossilien-Fruehes-Forschen-fuer-Kinder-von-7-bis-12-Jahren/27-2935": "hSrTISgK",
+     "https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung/kurs/Leben-im-Meer-Fruehes-Forschen-fuer-Kinder-von-7-bis-12-Jahren/27-2936": "UR1PyccR",
+     "https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung/kurs/Online-Kindersicherung-Tipps-fuer-Eltern-Sicheres-Smartphone-fuer-Ihre-Kinder/27-2924K": "YQjMeZOZ"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  },
+  "seite:https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung": {
+   "events": [
+    {
+     "providerId": "vhs-suedlicher-landkreis-fuerth",
+     "venueId": "vhs-suedlicher-landkreis-fuerth-pestalozzi-mittelschule",
+     "title": "Eltern-Kind-Turnen für die Kleinsten (Oberasbach, Di)",
+     "summary": "Bewegungsparcours mit Klein- und Großgeräten für Kleinkinder mit einer Begleitperson, zum Kursende eine Turn-Olympiade. Der Kurs ist derzeit voll.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "140,50 €",
+     "url": "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/Eltern-Kind-Turnen-fuer-die-Kleinsten/26-7958",
+     "sourceUrl": "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "Eintrag in die Warteliste möglich"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-09-22T15:00",
+        "end": "2026-09-22T16:00"
+       },
+       {
+        "start": "2026-09-29T15:00",
+        "end": "2026-09-29T16:00"
+       },
+       {
+        "start": "2026-10-06T15:00",
+        "end": "2026-10-06T16:00"
+       },
+       {
+        "start": "2026-10-13T15:00",
+        "end": "2026-10-13T16:00"
+       },
+       {
+        "start": "2026-10-20T15:00",
+        "end": "2026-10-20T16:00"
+       },
+       {
+        "start": "2026-10-27T15:00",
+        "end": "2026-10-27T16:00"
+       },
+       {
+        "start": "2026-11-10T15:00",
+        "end": "2026-11-10T16:00"
+       },
+       {
+        "start": "2026-11-17T15:00",
+        "end": "2026-11-17T16:00"
+       },
+       {
+        "start": "2026-11-24T15:00",
+        "end": "2026-11-24T16:00"
+       },
+       {
+        "start": "2026-12-01T15:00",
+        "end": "2026-12-01T16:00"
+       },
+       {
+        "start": "2026-12-08T15:00",
+        "end": "2026-12-08T16:00"
+       },
+       {
+        "start": "2026-12-15T15:00",
+        "end": "2026-12-15T16:00"
+       },
+       {
+        "start": "2027-01-12T15:00",
+        "end": "2027-01-12T16:00"
+       },
+       {
+        "start": "2027-01-19T15:00",
+        "end": "2027-01-19T16:00"
+       },
+       {
+        "start": "2027-01-26T15:00",
+        "end": "2027-01-26T16:00"
+       },
+       {
+        "start": "2027-02-02T15:00",
+        "end": "2027-02-02T16:00"
+       },
+       {
+        "start": "2027-02-16T15:00",
+        "end": "2027-02-16T16:00"
+       },
+       {
+        "start": "2027-02-23T15:00",
+        "end": "2027-02-23T16:00"
+       },
+       {
+        "start": "2027-03-02T15:00",
+        "end": "2027-03-02T16:00"
+       },
+       {
+        "start": "2027-03-09T15:00",
+        "end": "2027-03-09T16:00"
+       },
+       {
+        "start": "2027-03-16T15:00",
+        "end": "2027-03-16T16:00"
+       },
+       {
+        "start": "2027-04-06T15:00",
+        "end": "2027-04-06T16:00"
+       },
+       {
+        "start": "2027-04-13T15:00",
+        "end": "2027-04-13T16:00"
+       },
+       {
+        "start": "2027-04-20T15:00",
+        "end": "2027-04-20T16:00"
+       },
+       {
+        "start": "2027-04-27T15:00",
+        "end": "2027-04-27T16:00"
+       },
+       {
+        "start": "2027-05-04T15:00",
+        "end": "2027-05-04T16:00"
+       },
+       {
+        "start": "2027-05-11T15:00",
+        "end": "2027-05-11T16:00"
+       },
+       {
+        "start": "2027-06-01T15:00",
+        "end": "2027-06-01T16:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "vhs-suedlicher-landkreis-fuerth",
+     "venueId": "vhs-suedlicher-landkreis-fuerth-schulstrasse-20",
+     "title": "Eltern-Kind-Turnen für die Kleinsten (Roßtal, Mo)",
+     "summary": "Bewegungsparcours mit Klein- und Großgeräten für Kleinkinder mit einer Begleitperson, zum Kursende eine Turn-Olympiade. Der Kurs ist derzeit voll.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "150,00 €",
+     "url": "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/Eltern-Kind-Turnen-fuer-die-Kleinsten/26-7957",
+     "sourceUrl": "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "Eintrag in die Warteliste möglich"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-09-28T15:00",
+        "end": "2026-09-28T16:00"
+       },
+       {
+        "start": "2026-10-05T15:00",
+        "end": "2026-10-05T16:00"
+       },
+       {
+        "start": "2026-10-12T15:00",
+        "end": "2026-10-12T16:00"
+       },
+       {
+        "start": "2026-10-19T15:00",
+        "end": "2026-10-19T16:00"
+       },
+       {
+        "start": "2026-10-26T15:00",
+        "end": "2026-10-26T16:00"
+       },
+       {
+        "start": "2026-11-16T15:00",
+        "end": "2026-11-16T16:00"
+       },
+       {
+        "start": "2026-11-23T15:00",
+        "end": "2026-11-23T16:00"
+       },
+       {
+        "start": "2026-11-30T15:00",
+        "end": "2026-11-30T16:00"
+       },
+       {
+        "start": "2026-12-07T15:00",
+        "end": "2026-12-07T16:00"
+       },
+       {
+        "start": "2026-12-14T15:00",
+        "end": "2026-12-14T16:00"
+       },
+       {
+        "start": "2026-12-21T15:00",
+        "end": "2026-12-21T16:00"
+       },
+       {
+        "start": "2027-01-11T15:00",
+        "end": "2027-01-11T16:00"
+       },
+       {
+        "start": "2027-01-18T15:00",
+        "end": "2027-01-18T16:00"
+       },
+       {
+        "start": "2027-01-25T15:00",
+        "end": "2027-01-25T16:00"
+       },
+       {
+        "start": "2027-02-15T15:00",
+        "end": "2027-02-15T16:00"
+       },
+       {
+        "start": "2027-02-22T15:00",
+        "end": "2027-02-22T16:00"
+       },
+       {
+        "start": "2027-03-01T15:00",
+        "end": "2027-03-01T16:00"
+       },
+       {
+        "start": "2027-03-08T15:00",
+        "end": "2027-03-08T16:00"
+       },
+       {
+        "start": "2027-03-15T15:00",
+        "end": "2027-03-15T16:00"
+       },
+       {
+        "start": "2027-04-05T15:00",
+        "end": "2027-04-05T16:00"
+       },
+       {
+        "start": "2027-04-12T15:00",
+        "end": "2027-04-12T16:00"
+       },
+       {
+        "start": "2027-04-19T15:00",
+        "end": "2027-04-19T16:00"
+       },
+       {
+        "start": "2027-04-26T15:00",
+        "end": "2027-04-26T16:00"
+       },
+       {
+        "start": "2027-05-03T15:00",
+        "end": "2027-05-03T16:00"
+       },
+       {
+        "start": "2027-05-10T15:00",
+        "end": "2027-05-10T16:00"
+       },
+       {
+        "start": "2027-05-31T15:00",
+        "end": "2027-05-31T16:00"
+       },
+       {
+        "start": "2027-06-07T15:00",
+        "end": "2027-06-07T16:00"
+       },
+       {
+        "start": "2027-06-14T15:00",
+        "end": "2027-06-14T16:00"
+       },
+       {
+        "start": "2027-06-21T15:00",
+        "end": "2027-06-21T16:00"
+       },
+       {
+        "start": "2027-06-28T15:00",
+        "end": "2027-06-28T16:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "vhs-suedlicher-landkreis-fuerth",
+     "venueId": "vhs-suedlicher-landkreis-fuerth",
+     "title": "Eltern-Kind-Turnen für die Kleinsten (Mages, Mo)",
+     "summary": "Wöchentlich neu aufgebauter Parcours mit Groß- und Kleingeräten zum Klettern, Krabbeln und Balancieren, mit einer Begleitperson. Koordination und Gleichgewicht werden spielerisch gefördert.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "57,00 €",
+     "url": "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/Eltern-Kind-Turnen-fuer-die-Kleinsten-Mages/27-7914",
+     "sourceUrl": "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Dieser Kurs ist buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-18T15:00",
+        "end": "2027-01-18T16:00"
+       },
+       {
+        "start": "2027-01-25T15:00",
+        "end": "2027-01-25T16:00"
+       },
+       {
+        "start": "2027-02-01T15:00",
+        "end": "2027-02-01T16:00"
+       },
+       {
+        "start": "2027-02-15T15:00",
+        "end": "2027-02-15T16:00"
+       },
+       {
+        "start": "2027-02-22T15:00",
+        "end": "2027-02-22T16:00"
+       },
+       {
+        "start": "2027-03-01T15:00",
+        "end": "2027-03-01T16:00"
+       },
+       {
+        "start": "2027-03-08T15:00",
+        "end": "2027-03-08T16:00"
+       },
+       {
+        "start": "2027-03-15T15:00",
+        "end": "2027-03-15T16:00"
+       },
+       {
+        "start": "2027-04-05T15:00",
+        "end": "2027-04-05T16:00"
+       },
+       {
+        "start": "2027-04-12T15:00",
+        "end": "2027-04-12T16:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "vhs-suedlicher-landkreis-fuerth",
+     "venueId": "vhs-suedlicher-landkreis-fuerth-hans-reif-sportzentrum",
+     "title": "Mama Balance – Ganzkörpertraining mit Baby",
+     "summary": "Ganzkörper-Training für Eltern zusammen mit ihrem Baby, mit Schwerpunkt auf Fitness, Beweglichkeit und Bindung.",
+     "category": "bewegung",
+     "topics": [
+      "fitness-mit-baby"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung",
+     "sourceUrl": "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung",
+     "availability": {
+      "status": "frei",
+      "note": "Dieser Kurs ist buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-13T09:45"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "vhs-suedlicher-landkreis-fuerth",
+     "venueId": "vhs-suedlicher-landkreis-fuerth-sichersdorfer-strasse-7a",
+     "title": "FenKid MINI (Babys geb. Apr.–Aug. 2026)",
+     "summary": "FenKid-Kurs zur frühen Entwicklung von Babys mit einer erwachsenen Begleitperson. Die Online-Buchung ist nicht möglich, die Kursinfo gibt Auskunft.",
+     "category": "babykurse",
+     "topics": [
+      "fenkid"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung",
+     "sourceUrl": "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung",
+     "age": {
+      "minMonths": 4,
+      "maxMonths": 9
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Online nicht buchbar, Kursinfo beachten"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-14T09:00"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "vhs-suedlicher-landkreis-fuerth",
+     "venueId": "vhs-suedlicher-landkreis-fuerth-sichersdorfer-strasse-7a",
+     "title": "FenKid MIDI (Babys geb. Jan.–Juni 2026)",
+     "summary": "FenKid-Kurs zur frühen Entwicklung von Babys mit einer erwachsenen Begleitperson, für etwas ältere Babys als im MINI-Kurs.",
+     "category": "babykurse",
+     "topics": [
+      "fenkid"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung",
+     "sourceUrl": "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung",
+     "age": {
+      "minMonths": 6,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Dieser Kurs ist buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-14T10:30"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "vhs-suedlicher-landkreis-fuerth",
+     "venueId": "vhs-suedlicher-landkreis-fuerth-sichersdorfer-strasse-7a",
+     "title": "FenKid MINI (Babys geb. Nov. 2026–Jan. 2027)",
+     "summary": "FenKid-Kurs zur frühen Entwicklung von Babys mit einer erwachsenen Begleitperson. Die Online-Buchung ist nicht möglich, die Kursinfo gibt Auskunft.",
+     "category": "babykurse",
+     "topics": [
+      "fenkid"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung",
+     "sourceUrl": "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung",
+     "age": {
+      "minMonths": 2,
+      "maxMonths": 5
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Online nicht buchbar, Kursinfo beachten"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-08T09:00"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "vhs-suedlicher-landkreis-fuerth",
+     "venueId": "vhs-suedlicher-landkreis-fuerth-rangaustrasse-10",
+     "title": "Babymassagekurs (6 Wochen bis 8 Monate)",
+     "summary": "Sanfte Massage für Babys vom Neugeborenenalter bis zum Krabbelalter, gemeinsam mit den Eltern.",
+     "category": "babykurse",
+     "topics": [
+      "babymassage"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung",
+     "sourceUrl": "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung",
+     "age": {
+      "minMonths": 1,
+      "maxMonths": 8
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Dieser Kurs ist buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-14T09:30"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "vhs-suedlicher-landkreis-fuerth",
+     "venueId": "vhs-suedlicher-landkreis-fuerth",
+     "title": "Familien-Yoga (Altenberg, Sa)",
+     "summary": "Gemeinsames Yoga für Familien mit Kindern aller Altersgruppen; Eltern und Kind üben miteinander.",
+     "category": "bewegung",
+     "topics": [
+      "bewegung",
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung",
+     "sourceUrl": "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung",
+     "availability": {
+      "status": "frei",
+      "note": "Beide Termine buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-30T10:00"
+       },
+       {
+        "start": "2027-02-27T10:00"
+       }
+      ]
+     }
+    }
+   ],
+   "inputHash": "cd3625937ba20ae2d472667124fefc5c16f52ae5faab0048e1212f47f52a48f4",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "changedAt": "2027-01-01T10:01:45+01:00",
+   "read": {
+    "whole": "2027-01-01T10:01:45+01:00",
+    "until": "2028-01-01",
+    "excerpt": "df54b07c5674c383",
+    "lines": "QPujZvwB7KFTZTsYQTdM3b7v4E0kxSnKknuyHH8vGdZTsYQTRDVLW-ZTsYQTyRWR9jZTsYQTRfEx2iH4UOmr2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSACoEmuC8nZBHiqUGmXFPSqbxpPC3_F4uPtHUFY6OtlLy42OW-CoEmuC7xPjHQFftVJxPSqbxpPC3_F4q3ugtNY6OtlL5mbG1VCoEmuC_deimrSBV0kLPSqbxpPC3_F4HnnLsU7kEyBB31pH8jCoEmuCo1OxJvBtxSVkdGNFQFPSqbxpPC3_F4WXeR8GbM4LpZM-2BHaCoEmuCcHKx1OnhfNz7PSqbxpPC3_F4D49jea7kEyBBWjNWE2CoEmuCcHKx1O6CqeyAPSqbxpPC3_F4JDTl8f7kEyBBnCSOXVG87WZOubsDJzRNzfNL9tMBMpA8NaeFJDTl8fxQ0QaIzLEfPnCoEmuC_deimrSBV0kL55JwR9u43_2aHnnLsUIGGY9tILOHkkCoEmuCcHKx1OnhfNz755JwR9u43_2aD49jeaIGGY9tKD1gijCoEmuCXOsk8dBtxSVkdGNFQFPSqbxpUcFVMRWXeR8GbM4LpZ4ck44JG87WZOX5G95mT6SkHo55JwR9etdE2cHnnLsUUr3QkfK7PCwrG87WZOKYCWhIt1Vr_09tMBMpAjHyEoAy4hszgUxXVt9__H3rgDABslL3Oa7_VPAmX0WZQzAiDTBkKBb95VUpaEt6YvePVAwqG87WZOJZZXoiVPAmX0WZQzAiDTBkKBo5UNjxaEt6Yvqml_ITCoEmuCZL_UMVRNzfNLaJkhc7ezT93DPMoAw6WtPvBHKp4HUHG87WZO_deimrSBV0kL55JwR99gpjbBHnnLsUxQ0QaI_xIoqvCoEmuC8nZBHiqUGmXFPSqbxptqqpltuPtHUFY6OtlLRJOL_bG87WZO7xPjHQUQtfqSPSqbxptqqpltq3ugtNY6OtlLK434IwG87WZOHdC5j80gnjFSaJkhc7mMWJpcPMoAw6lgqYBUyZYN6hG87WZO7aUHzFPSqbxpY0469kHnnLsUxQ0QaIrRYdUAG87WZOcHKx1OvrziYePSqbxpY0469kHnnLsUUr3Qkf4a7-rbCoEmuCo1OxJvBtxSVkdGNFQFPSqbxpY0469kWXeR8GbM4LpZAuniFAG87WZOHdC5j80gnjFSaJkhc7wwSbxvPMoAw6lgqYBUvVXclLG87WZOJoFioc3m1-IjWpRMjBmWsuf7HnnLsUGgasUTpkpI_iG87WZOhwFKQDb8dDIhPSqbxpxoaoivq3ugtNIXPj2TG1OXDrBqPUIXmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnJHoWFpwB7KFTZTsYQTdM3b7v4E0kxSnKknuyHH8vGdZTsYQTRDVLW-ZTsYQTRDVLW-ZTsYQTyRWR9jZTsYQTRfEx2iH4UOmr2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSAG87WZOX5G95mT6SkHo55JwR9huGJjVHnnLsUUr3Qkfo2BrWogDABslkryal8VPAmX0WZQzAikOrIzXb95VUpaEt6YvGrZ6HQG87WZOT6Hwwu3m1-IjWpRMjBGzE5IOHnnLsUGgasUTy03cP-G87WZObb_mpUZKqL4X9tMBMpXO6xB_q3ugtN2eO0tDAMAb6cG87WZONbRwqYu1KVeeaJkhc7jBrr9fPMoAw6GgasUTy7ahoVG87WZOpMLlhNu1KVeeaJkhc7m6Hz4pq3ugtNGgasUTVejp-jG87WZOPpYH_53Q1MAMaJkhc7m6Hz4pPMoAw6UyzS7SlzVibDIDF89bmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
+    "days": "24,32,40,49,57,65,73,81,89,98,106,114,122,130,138,146,154,162,170,177,185,194,202,210,218,258,266,274,282,290,298,306",
+    "at": [
+     "37-44",
+     "78-85",
+     "143-150",
+     "111-118",
+     "119-126",
+     "127-134",
+     "263-270",
+     "279-286",
+     "167-174,199-206"
+    ],
+    "other": {
+     "ab-3": "21-28,45-77,86-110,135-142,151-158,175-198,207-222,255-262,271-278,287-310",
+     "fremd": "29-36,159-166"
+    },
+    "details": {
+     "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/Eltern-Kind-Turnen-fuer-die-Kleinsten/26-7958": "sPx6bKAW",
+     "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/Eltern-Kind-Turnen-fuer-die-Kleinsten/26-7957": "WH384vTQ",
+     "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/Eltern-Kind-Turnen-fuer-die-Kleinsten-Mages/27-7914": "AqovmdpA"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "list": {
+    "pages": 2
+   },
+   "detailsFailing": {
+    "reason": "Kurs ohne Ende trotz Detailseiten: „Mama Balance – Ganzkörpertraining mit Baby“ – und 4 weitere",
+    "since": "2027-01-01T10:01:45+01:00"
+   }
+  }
+ },
+ "places": [
+  {
+   "id": "vhs-suedlicher-landkreis-fuerth-sichersdorfer-strasse-7a",
+   "name": "Familienraum Kind & Mensch sein",
+   "address": "Sichersdorfer Straße 7a, Roßtal",
+   "since": "2027-01-01",
+   "reason": "kein-treffer",
+   "lastTry": "2027-01-01"
+  },
+  {
+   "id": "vhs-suedlicher-landkreis-fuerth-rangaustrasse-10",
+   "name": "Rangauhaus Dachgeschoss",
+   "address": "Rangaustraße 10, Großhabersdorf",
+   "since": "2027-01-01",
+   "reason": "kein-treffer",
+   "lastTry": "2027-01-01"
+  },
+  {
+   "id": "vhs-suedlicher-landkreis-fuerth-schulstrasse-20",
+   "name": "Grundschule (GSR), Turnhalle",
+   "address": "Schulstraße 20, Roßtal",
+   "since": "2027-01-01",
+   "reason": "kein-treffer",
+   "lastTry": "2027-01-01"
+  }
+ ],
+ "asked": {
+  "ytji9ipb": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "tszpDMCabgXX"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "tszpDMCabgXX"
+   }
+  },
+  "yx6zak64": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "tszpDMCabgXX"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "tszpDMCabgXX"
+   }
+  },
+  "gz1kklac": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "-y3o4gO9tmiM"
+   }
+  },
+  "cm0yuzxl": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "-y3o4gO9tmiM"
+   }
+  }
+ }
+}

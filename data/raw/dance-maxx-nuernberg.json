@@ -93,13 +93,9 @@
    ],
    "inputHash": "007ab6fc815b60321296156138a57a89c50b4aa46c52b7d15b2edeee918f5a75",
    "model": "haiku",
-   "status": "fehler",
-   "reason": "https://www.dance-maxx.de/tanzschule-nuernberg/tanzkurse/: robots.txt nicht erreichbar (fetch failed (UND_ERR_SOCKET)), die Seite auch nicht (fetch failed (UND_ERR_SOCKET))",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "status": "ok",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
    "changedAt": "2026-12-28T14:14:22+01:00",
-   "failingSince": "2027-01-01T04:28:24+01:00",
-   "klasse": "voruebergehend",
-   "klasseSince": "2027-01-01T04:28:24+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
     "excerpt": "40a5272a5fca80f2",
@@ -122,13 +118,9 @@
    "events": [],
    "inputHash": "3adf9dd5a19342289b63be586fc153e393bc408a6204f56f3ee49927d0d7b7f9",
    "model": "haiku",
-   "status": "fehler",
-   "reason": "https://www.dance-maxx.de/kursplan/fit-dank-baby-mini/: robots.txt nicht erreichbar (fetch failed (UND_ERR_SOCKET)), die Seite auch nicht (fetch failed (UND_ERR_SOCKET))",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "status": "keine-termine",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
-   "failingSince": "2027-01-01T04:28:24+01:00",
-   "klasse": "voruebergehend",
-   "klasseSince": "2027-01-01T04:28:24+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
     "excerpt": "40a5272a5fca80f2",
@@ -145,13 +137,9 @@
    "events": [],
    "inputHash": "d865e829bd810876683211d3172e85a7a1ae371a82bfc43b5931c9b2f084e83f",
    "model": "haiku",
-   "status": "fehler",
-   "reason": "https://www.dance-maxx.de/kursplan/eltern-kind-tanz/: robots.txt nicht erreichbar (fetch failed (UND_ERR_SOCKET)), die Seite auch nicht (fetch failed (UND_ERR_SOCKET))",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "status": "keine-termine",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
-   "failingSince": "2027-01-01T04:28:24+01:00",
-   "klasse": "voruebergehend",
-   "klasseSince": "2027-01-01T04:28:24+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
     "excerpt": "40a5272a5fca80f2",
@@ -168,13 +156,9 @@
    "events": [],
    "inputHash": "f23ec395827f206569bfbb92af267cf0bae28430d1edb037dd8bd2c6c9a5cf7c",
    "model": "haiku",
-   "status": "fehler",
-   "reason": "https://dance-maxx.de/kursplan/fit-dank-baby-maxi/: robots.txt nicht erreichbar (fetch failed (UND_ERR_SOCKET)), die Seite auch nicht (fetch failed (UND_ERR_SOCKET))",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "status": "keine-termine",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
-   "failingSince": "2027-01-01T04:28:24+01:00",
-   "klasse": "voruebergehend",
-   "klasseSince": "2027-01-01T04:28:24+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
     "excerpt": "40a5272a5fca80f2",
@@ -188,13 +172,63 @@
    "partsHash": "ed811b1c929faa0e636e5db9d52179a71fa3c0e0fbee87b0a6fb17548f8af0d3"
   },
   "seite:https://www.dance-maxx.de/tanzschule-altdorf/": {
-   "events": [],
-   "status": "fehler",
-   "reason": "https://www.dance-maxx.de/tanzschule-altdorf/: robots.txt nicht erreichbar (fetch failed (UND_ERR_SOCKET)), die Seite auch nicht (fetch failed (UND_ERR_SOCKET))",
-   "checkedAt": "2027-01-01T04:28:24+01:00",
-   "failingSince": "2027-01-01T04:28:24+01:00",
-   "klasse": "voruebergehend",
-   "klasseSince": "2027-01-01T04:28:24+01:00",
+   "events": [
+    {
+     "providerId": "dance-maxx-nuernberg",
+     "venueId": "dance-maxx-nuernberg-weidentalstrasse-9",
+     "title": "Eltern-Kind Tanz in Altdorf (dienstags)",
+     "summary": "Gemeinsames Tanzen für Kleinkinder zusammen mit einer Begleitperson im Studio in Altdorf. Wöchentlich, ohne festes Ende.",
+     "category": "bewegung",
+     "topics": [
+      "tanz",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.dance-maxx.de/tanzschule-altdorf/",
+     "sourceUrl": "https://www.dance-maxx.de/tanzschule-altdorf/",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine öffentliche Platzanzeige; Anmeldung über Kundenlogin oder Kontakt"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "15:10",
+      "end": "15:55",
+      "from": "2027-01-05"
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    }
+   ],
+   "inputHash": "c497e042ee7070f31fccf7cd1ba119bf4d091c01d330998edefed50858ee904b",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "changedAt": "2027-01-01T10:01:45+01:00",
+   "read": {
+    "whole": "2027-01-01T10:01:45+01:00",
+    "until": "2028-01-01",
+    "excerpt": "7a78e20b37bdbe73",
+    "lines": "-wgZaPwB7KFT5h4TjaAiP9SDNgAn2pmIOmFjYD1LkWnKknuy3He0CM_3qYHhaS_Slt-YZhfZOBInZLs0yZJNs0yZJNqSIftGwk9Uiyxj9FrzEwo0ZcDlzJlFs-r76Ts0yZJNqSIftGwk9Uiyxj9FrzEwo0ZcDlzJlFs-r76TtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFkl2BRd4XdICVwSaZMrFNQ7iia2naHxkOtL7GfWBW6hAuR8p5YO0mzgQ01_kYCLQ7iia20QTL8lp9N3_vXisdKb6ijhzQkqinTe07uZKOQ7iia2te7oRk07uZKOQ7iia23qPSLX07uZKOQ7iia220eUtrWiwsy5tlfZZbvzVgSEYhasXUQZfU-ZQ7iia2Rpdmb37wP5O7BFisYyx-cSjfqRIeS0jiWiGLOPrdlwrpUQGymccw5l2b16-l_OQwmBznWArkgRThAqrErQhL3teVzbQ7iia2a5lBQ3N1FJjLQ7iia2iL0Rc6FTjdukfGEU139eaTCaVwOj8atwP8aurErQhLQ7iia2HsWpXCOXPgIuh8tvJ0wuECyhdICVwSQ7iia2IpOMtfOXPgIusIH2knkqinTeQ7iia2X7eoqfOXPgIuz10RJP7wP5O7BFisYy7TBD6VOXPgIumP6M4adsk60Vte7oRkQ7iia2X7eoqfOXPgIuz10RJPsVxNqo0mzgQ0Q7iia2XStha4OXPgIuX7eoqf3qPSLXQ7iia2X7eoqfOXPgIuz10RJPYhasXUQ7iia2z10RJPOXPgIu3AC5RSrpUQGy3AC5RSOXPgIuHsWpXCa5lBQ3Q7iia2HsWpXCOXPgIuGaoUbjEsF0petwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFklRpdmb37wP5O7BFisYyx-cSjfqRIeS0jiWiGLOPrdlw2b16-l_OQwmBznWArkgRThAqa5lBQ3N1FJjLQ7iia2iL0Rc6FTjdukfGEU139eaTCaVwOj8awuECyh7wP5O7BFisYy7TBD6VOXPgIumP6M4asVxNqoa5lBQ3Q7iia2HsWpXCOXPgIuGaoUbj2g9JCY2g9JCYg1jHjctwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFklR8p5YO0mzgQ01_kYCLQ7iia20QTL8lp9N3_vXisdKb6ijhzQkqinTe07uZKOQ7iia2te7oRk07uZKOQ7iia23qPSLX07uZKOQ7iia220eUtrWiwsy5tlfZZbwuECyhkqinTeQ7iia2X7eoqfOXPgIuz10RJPdsk60Vte7oRkQ7iia2X7eoqfOXPgIuz10RJPsVxNqo0mzgQ0Q7iia2XStha4OXPgIuX7eoqf3qPSLXQ7iia2X7eoqfOXPgIuz10RJPtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFkl2BRd4XdICVwSaZMrFNQ7iia2naHxkOtL7GfWBW6hAuwuECyhdICVwSQ7iia2IpOMtfOXPgIusIH2kntwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFklR8p5YO0mzgQ01_kYCLQ7iia20QTL8lp9N3_vXisdKb6ijhzQkqinTe07uZKOQ7iia2te7oRk07uZKOQ7iia23qPSLX07uZKOQ7iia220eUtrWiwsy5tlfZZbvzVgSEYhasXUQZfU-ZQ7iia2Rpdmb3qRIeS0jiWiGLOPrdlwrpUQGymccw5l2b16-l_OQwmBznWArkgRThAqrErQhL3teVzbQ7iia2iL0Rc6FTjdukfGEU13twP8aurErQhLQ7iia2HsWpXCOXPgIuh8tvJ0wuECyhkqinTeQ7iia2X7eoqfOXPgIuz10RJPdsk60Vte7oRkQ7iia2X7eoqfOXPgIuz10RJPsVxNqo0mzgQ0Q7iia2XStha4OXPgIuX7eoqf3qPSLXQ7iia2X7eoqfOXPgIuz10RJPYhasXUQ7iia2z10RJPOXPgIu3AC5RSrpUQGy3AC5RSOXPgIuHsWpXCIa62oJVeRFLLC6LsdhvO33ZopTyyiah17hQLwEaTYcsXyyq3YD1LkWqSIftGyiQLeJirVQRzsXyyq3YD1LkWVdDTJGNvBXqwsXyyq3YD1LkWvzWt9XkmfzQhcSfVTVNcXJPOsXyyq3YD1LkWDlzJlFdICVwSKm_iyfsXyyq3YD1LkWwk9Uiyrwz7rXsGRE88sXyyq3YD1LkWkrqqInt_CJAYsXyyq32UO4N_Y5GB_W_fpK0ERfBZVlgb9K8m1amtt4kGavolp6k_0Z1f4p_daVkjqtMi3g5NUfONG8kGavol-3rM__1f4p_daVkjqtMi3g5NUfONG83513sNHXW85wYjPc8YaVkjqtMi3g5NUfONG8sGCN4cwB7KFTJRTh-EyK2BAv97jdXs8bj-78jVRURA9JJrPJG4lgB9uOcIsfEo37ooXKNitRCWOKOcoSNe-84pNGSf8RJDUQkTpEat-x3xok0j6GfjFqtyh02PM6E6MAlOC-7tj5AWqVHvx56x4z6Ka4ayc_1HNeOiTgdAhWSyJ3d97y0Sfe5_bAEXeQJpm-LGJCMsGVgeJ9SkTcFTT8grJqa1HUMdP9ujXwhSeoke5in6ZZsX720ZRSNUDxTslZn8lADxsh9co490b0tmEheF8-x-U1-jDXwjVgaet6Voc8X5xKsIZwZxzZWeGXBta4ayc_1HNeOiTgdAhWSyJ3d97y0Sfe5_bAEXAFB7I6qtTizNlDE9kS-------dSc6FzbTuKu------e-dc7XS64Tf3fU0JkVPWT-2GEKiBP83ZT5Ip6OmKn2HEu8Onrw90EUHxM8f7Jc9lx27AMBoY7AMBoYHU6ZU1Jc9lx2uVnB57uVnB57OdQrO2Jc9lx2z7f8xgz7f8xg5GYirKJc9lx25faeqFg7EsIhfuGguKGsqA6LMeOS0cGXZu1s034M0AVE-rbXfuGguKGsqA6LfuGguKGsqA6LfuGguKGsqA6L------lm-tN2",
+    "days": "29-35,91,97,113,119,145-151,171,177,186-192,213,219,225,236-242,250,256-262,303,309,315,321,419-425",
+    "at": [
+     "11,29-43,97-102,243-255,365-366"
+    ],
+    "other": {
+     "ab-3": "44-66,71-79,103-107,113-138,186-242,256-296,309-340",
+     "ohne-kind": "67-70,80-96,108-112,139-143,145-182,297-308",
+     "ohne-termin": "408-463"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
    "auto": {
     "checks": []
    }
@@ -203,7 +237,161 @@
  "beilagen": {
   "seite:https://calendly.com/dance-maxx-info/kostenlose-probestunde-fitdankbaby-in-nurnberg": {
    "status": "ok",
-   "checkedAt": "2027-01-01T04:28:24+01:00"
+   "checkedAt": "2027-01-01T10:01:45+01:00"
   }
+ },
+ "places": [
+  {
+   "id": "dance-maxx-nuernberg-weidentalstrasse-9",
+   "name": "Kesselhaus der Fa. Baumgart",
+   "address": "Weidentalstraße 9, Altdorf",
+   "since": "2027-01-01",
+   "reason": "kein-treffer",
+   "lastTry": "2027-01-01"
+  }
+ ],
+ "added": {
+  "4i8tuss3": {
+   "age": {
+    "value": {
+     "minMonths": 24,
+     "maxMonths": 36
+    },
+    "url": "https://www.dance-maxx.de/kursplan/eltern-kind-tanz/",
+    "keys": [
+     "jmKGQK",
+     "Rld4_P"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T10:21:00+01:00"
+   }
+  },
+  "4wirupu1": {
+   "age": {
+    "value": {
+     "minMonths": 8,
+     "maxMonths": 14
+    },
+    "url": "https://www.dance-maxx.de/tanzkurse/fit-mit-baby-fitdankbaby/",
+    "keys": [
+     "YhgOMi",
+     "QcA5SU"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T10:21:00+01:00"
+   }
+  },
+  "fs5m7ri9": {
+   "age": {
+    "value": {
+     "minMonths": 3,
+     "maxMonths": 7
+    },
+    "url": "https://www.dance-maxx.de/tanzkurse/fit-mit-baby-fitdankbaby/",
+    "keys": [
+     "YhgOMi",
+     "1zCbW6"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T10:21:00+01:00"
+   }
+  },
+  "mtw6vzl8": {
+   "age": {
+    "value": {
+     "minMonths": 24,
+     "maxMonths": 36
+    },
+    "url": "https://www.dance-maxx.de/kursplan/eltern-kind-tanz-2/",
+    "keys": [
+     "jmKGQK",
+     "tsbc9F"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T10:21:00+01:00"
+   }
+  }
+ },
+ "asked": {
+  "mtw6vzl8": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "g-WvEDXTkjnN"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "g-WvEDXTkjnN"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "g-WvEDXTkjnN"
+   }
+  },
+  "4i8tuss3": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "7UuOC9M8chu5"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "7UuOC9M8chu5"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "7UuOC9M8chu5"
+   }
+  },
+  "4wirupu1": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "7UuOC9M8chu5"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "7UuOC9M8chu5"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "7UuOC9M8chu5"
+   }
+  },
+  "fs5m7ri9": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "7UuOC9M8chu5"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "7UuOC9M8chu5"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "7UuOC9M8chu5"
+   }
+  }
+ },
+ "factPages": [
+  {
+   "url": "https://www.dance-maxx.de/kursplan/eltern-kind-tanz-2/",
+   "kind": "html",
+   "since": "2027-01-01",
+   "used": "2027-01-01"
+  },
+  {
+   "url": "https://www.dance-maxx.de/kursplan/eltern-kind-tanz/",
+   "kind": "html",
+   "since": "2027-01-01",
+   "used": "2027-01-01"
+  },
+  {
+   "url": "https://www.dance-maxx.de/tanzkurse/fit-mit-baby-fitdankbaby/",
+   "kind": "html",
+   "since": "2027-01-01",
+   "used": "2027-01-01"
+  }
+ ],
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "gefunden"
  }
 }

@@ -1,0 +1,69 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.seukendorf-evangelisch.de/gemeinde/gruppen-und-kreise/st-katharina-minis": {
+   "events": [
+    {
+     "providerId": "ev-st-katharina-seukendorf",
+     "venueId": "ev-st-katharina-seukendorf",
+     "title": "Krabbelgruppe donnerstags (Kinder 0–3 Jahre)",
+     "summary": "Regelmäßige Krabbelgruppe der Kirchengemeinde für Kinder von 0 bis 3 Jahren, mit Spielen, Singen und Austausch für Eltern. Interessierte melden sich vorab bei der Gemeinde.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "krabbelgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenlos; 1 € pro Treffen und Familie als Beitrag zu Heizkosten, wenn Räume oder Material genutzt werden",
+     "url": "https://www.seukendorf-evangelisch.de/gemeinde/gruppen-und-kreise/st-katharina-minis",
+     "sourceUrl": "https://www.seukendorf-evangelisch.de/gemeinde/gruppen-und-kreise/st-katharina-minis",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung nach Interesse per Telefon oder E-Mail an die Gemeinde"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "15:00",
+      "end": "16:30",
+      "from": "2027-01-07"
+     }
+    }
+   ],
+   "inputHash": "efa96ef177b0246c7292eb421b1674b8d0a1e9cdef4efa6db80c47876f31f18a",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "changedAt": "2027-01-01T10:01:45+01:00",
+   "read": {
+    "whole": "2027-01-01T10:01:45+01:00",
+    "until": "2028-01-01",
+    "excerpt": "32d732133079507b",
+    "lines": "35ZyIXwB7KFTMTaWaNk4NyrGW04Ceo5alAt7ilHSRkEllUeZ4E0kxSWmsnnm5x6bHi9jjYFF9jjYFFpfCkr2LhzuZhTNqodO1Urdu0Vfy_KvnknZaZbPqzihmJEZqdnW2b9n3ig-_vUDD6_PtO2KQv-ST1NwAuIMkIqvmzo7wdbGXWvYDq-AJFNr2Si0eE6STNqodOzbTuKu-v85BY",
+    "at": [
+     "14-17,30"
+    ],
+    "other": {
+     "kein-kinderangebot": "8"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ },
+ "asked": {
+  "xietlk8h": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "q3L9LzA22npS"
+   }
+  }
+ }
+}

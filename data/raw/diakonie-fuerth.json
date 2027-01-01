@@ -1,0 +1,122 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.diakonie-fuerth.de/teilhaben-und-begegnen/koordiniertes-stadtteilnetzwerk-ronhof/kronach/": {
+   "events": [
+    {
+     "providerId": "diakonie-fuerth",
+     "venueId": "diakonie-fuerth-loehekirche",
+     "title": "Krabbeltreff (0–3 Jahre), dienstags",
+     "summary": "Zwangloser Treff für Eltern mit Kindern von 0 bis 3 Jahren zum Kennenlernen und Austausch bei Kaffee und Tee. Snacks werden mitgebracht.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "krabbelgruppe",
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.diakonie-fuerth.de/teilhaben-und-begegnen/koordiniertes-stadtteilnetzwerk-ronhof/kronach/",
+     "sourceUrl": "https://www.diakonie-fuerth.de/teilhaben-und-begegnen/koordiniertes-stadtteilnetzwerk-ronhof/kronach/",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Offener Treff, keine Anmeldung nötig"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "10:00",
+      "end": "12:00",
+      "from": "2027-01-05"
+     }
+    }
+   ],
+   "inputHash": "cf19beefedea229d59888a74dd6f20cf4ba8ef81a79e0e0db333c5cc63487b88",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "changedAt": "2027-01-01T10:01:45+01:00",
+   "read": {
+    "whole": "2027-01-01T10:01:45+01:00",
+    "until": "2028-01-01",
+    "excerpt": "9f4e329b5f2732cd",
+    "lines": "Vc4o_ewB7KFTzaW4Xt7FnL6owbltoJkimyRcHYQdaZYZnupRBIbmo1ZpbmNOdpMDwCnTQzbBD8v39ma-4T3_GuVmOKmh8ujeCc7DkZnc6GiYTakAI8qvyZTpntKVgMoZu5Rcoc4gF_OSXCq3Bxox61YwPEOsIunFXVYGbHgj_M-LlyAIH88szbTuKu73zZkiUmpbdBnTQzbBirFlJ5_k7rizXzhXsrsZHopuDe1La9flVfpI4lwSmUTmmOwbzfJtu-s9hgw0Z6FMjH6VUfmaJdW9TddXxtqL47xDvMOxyJVizZ-gGnRuFn-siueps77zTZPza-uEwizfJtu-KWRFe1m_gmJzTb0CzsJdW9TdMPBsXNK7B9lYp1ijCz7zTZPzl1GvkChe0rGgkdSEiYbdcPvsk7m7J9gFdTsNcQAaPPvY_MgHFdhRK5sLh-S-5KC39dKAPvw-f7TE1cfafMz_9XUKXXwXdMooOeltPI5Gi5xEgsk61KOeltPI5Gi5xEcCfslLOeltPI5Gi5xEqWz89YxEqpVhVlM5vE",
+    "at": [
+     "32-33"
+    ],
+    "other": {
+     "ohne-kind": "20-22",
+     "kein-kinderangebot": "13-16,27-31"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  },
+  "seite:https://www.diakonie-fuerth.de/fileadmin/Bilder/7.0_Unterstuetzen/7.2_Eltern-Kind-Gruppen/Postkarte_SSB_Spiel_Zeit_Raum_04_02_25.pdf": {
+   "events": [
+    {
+     "providerId": "diakonie-fuerth",
+     "venueId": "diakonie-fuerth",
+     "title": "Spiel, Zeit und Raum – Babys im ersten Lebensjahr",
+     "summary": "Gemeinsames Spielen für Babys im ersten Lebensjahr mit ihren Eltern, mit Begrüßungsritual, freiem Spiel und Austausch. Zwischendurch gibt es Expertenvorträge und Zeit für Fragen.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "eltern-kind-gruppe",
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.diakonie-fuerth.de/fileadmin/Bilder/7.0_Unterstuetzen/7.2_Eltern-Kind-Gruppen/Postkarte_SSB_Spiel_Zeit_Raum_04_02_25.pdf",
+     "sourceUrl": "https://www.diakonie-fuerth.de/fileadmin/Bilder/7.0_Unterstuetzen/7.2_Eltern-Kind-Gruppen/Postkarte_SSB_Spiel_Zeit_Raum_04_02_25.pdf",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 11
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung wird erbeten (Telefon oder E-Mail an die Beratungsstelle)"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "10:00",
+      "end": "11:30",
+      "from": "2027-01-07",
+      "skipHolidays": true
+     }
+    }
+   ],
+   "inputHash": "4f7e43802cd4e03f383b7791abfb34538f10c0d4685369646031c42e4aeda517",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "changedAt": "2027-01-01T10:01:45+01:00",
+   "read": {
+    "whole": "2027-01-01T10:01:45+01:00",
+    "until": "2028-01-01",
+    "excerpt": "1ed0d903fd0167ee",
+    "lines": "eWzOR5h7Y19keZPl0TOvEyQiXQnUg8Gxax31OsHsvSlZpF1EhWzJnYrunNRp04oVZSEhgyj6mzbE8EhJYj7nouR_DhTrVKyibdcPvssp3SbmrBrd2_T4hlq-T4hlq-hyyq-loldkxqJdW9TdI6zJWtJ1K7RBMPBsXNK7B9lYhyyq-loldkxqNHkwXaNyENVIteWdFC_ZgFkP",
+    "at": [
+     "2-23"
+    ]
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ },
+ "asked": {
+  "qmjjnfjh": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "qFB_Ea2Fm2YW"
+   }
+  }
+ }
+}

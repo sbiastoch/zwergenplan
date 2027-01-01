@@ -1,0 +1,121 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://tus-eversten.de/sportangebote/kinder-und-jugendsport/": {
+   "events": [
+    {
+     "providerId": "tus-eversten",
+     "venueId": "tus-eversten",
+     "title": "Eltern-Kind-Turnen 1–3 Jahre, Mittwoch 16:00 Uhr",
+     "summary": "Eltern turnen mit ihrem Kind in der Halle an Parcours und Spielgeräten, gemeinsam klettern, balancieren und toben. Feste Einstiegs- und Ausstiegsrituale geben Struktur.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://tus-eversten.de/sportangebote/kinder-und-jugendsport/",
+     "sourceUrl": "https://tus-eversten.de/sportangebote/kinder-und-jugendsport/",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Anmeldung über das Anmeldeformular der Seite"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "16:00",
+      "end": "17:00",
+      "from": "2027-01-06"
+     }
+    },
+    {
+     "providerId": "tus-eversten",
+     "venueId": "tus-eversten",
+     "title": "Eltern-Kind-Turnen 1–3 Jahre, Mittwoch 17:00 Uhr",
+     "summary": "Eltern turnen mit ihrem Kind in der Halle an Parcours und Spielgeräten, gemeinsam klettern, balancieren und toben. Feste Einstiegs- und Ausstiegsrituale geben Struktur.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://tus-eversten.de/sportangebote/kinder-und-jugendsport/",
+     "sourceUrl": "https://tus-eversten.de/sportangebote/kinder-und-jugendsport/",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Anmeldung über das Anmeldeformular der Seite"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "17:00",
+      "end": "18:00",
+      "from": "2027-01-06"
+     }
+    }
+   ],
+   "inputHash": "792888c41af02a0503320011bbd9a6e6ecdcc206e0c9301e681d8b8f51000c1f",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T10:41:55+01:00",
+   "changedAt": "2027-01-01T10:22:59+01:00",
+   "read": {
+    "whole": "2027-01-01T10:22:59+01:00",
+    "until": "2028-01-01",
+    "excerpt": "ea5384cacdbe41d0",
+    "lines": "zZyxBAwB7KFTv2pMErAiP9SDuJuM255PCTQIVmF_tw3iG2V91aUpRnVmF_twsqDzyhYCpuh1Gowpij7szvGs1_o4j-H1yAwzL9EB7SqFhm4ostzMj4mbn4wu5pWaYW9RpqLLPnHXv2kMdO3fl1rND0PI5regllf6XfxpSnwioVLxtydMGJHhaJKo30oGp0ZCQ98KPZUPDLAh4lTUz3xz1WRpNd1uG3MWOehy-oG4OMm3orm3P3Q3E2G5wM3u1UpGKPgI2FlGbuThs30o0T9C10Rg3lTBuDk_K-byWD2TPpwLDFc6ATB-6p1s0jG_xce2xGr-hqYwK7v9nQRnNd1uG3y3EpkOMDhwB0Qb5h8Gh8PNecyOqQZEuFGRZbR7v8jsh8PNecyOqQZEuFGRZb_T9i7Ih8PNecUEkHeY88gx3bnqVd4rwtH2_6lLvLgnG7WtVuadz3G7lLvLgnG7WtVucHKx1OsLdDBfjecXw143dit5bsaAGIEgKmlbn3EPaqN7TKdfxqqinyN3XMmWxv144DZGH5ernfZhXPdblo5dhr68P6SwcD8iGhPaQsNd1uG3X6VmX4MDhwB0PEJOUth8PNecCvDWvCnEaegsSjhpYfh8PNecCvDWvCnEaegsnqVd4rvqwI5qlLvLgnG7WtVuxLJZFrdMD714w9GE5qAXGT3KL_Y2ow1aUpRnSU29svy-XP33Ba3rZrOc09MmR_UG24L_Y2ow1aUpRniP1EXFy-XP33eKg1-SOc09MmpLYdiZL_Y2ow1aUpRnLm-jgAy-XP335hWDi1Oc09Mm36XPWO7RZSer",
+    "at": [
+     "79-102,111-112",
+     "79-97,103-106,111-112"
+    ],
+    "other": {
+     "ab-3": "59-78",
+     "kein-kinderangebot": "9,39-58,113-135"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ },
+ "asked": {
+  "e950ybtg": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "MDyAe8Cz6Onj"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "MDyAe8Cz6Onj"
+   }
+  },
+  "5d8qoh4n": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "MDyAe8Cz6Onj"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "MDyAe8Cz6Onj"
+   }
+  }
+ },
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "nirgends"
+ }
+}

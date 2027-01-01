@@ -1,0 +1,61 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.cvjm-zirndorf.de/gruppen/": {
+   "events": [
+    {
+     "providerId": "cvjm-zirndorf-eltern-kind-gruppe",
+     "venueId": "cvjm-zirndorf-eltern-kind-gruppe",
+     "title": "Eltern-Kind-Gruppe (Dienstag, 9–11 Uhr)",
+     "summary": "Spielen, Bewegen und Kennenlernen im Kindergarten des CVJM, dazu Austausch für die Eltern bei Kaffee. Die Gruppe läuft während des Schuljahrs, nicht in den Schulferien.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.cvjm-zirndorf.de/gruppen/",
+     "sourceUrl": "https://www.cvjm-zirndorf.de/gruppen/",
+     "age": {
+      "minMonths": 6,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Es sind noch Plätze frei; Anmeldung per E-Mail"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "09:00",
+      "end": "11:00",
+      "from": "2027-01-05",
+      "skipHolidays": true
+     }
+    }
+   ],
+   "inputHash": "ffabf4ee545d97de3999beb7debe61bf4b2572f451292e0191c45d4f6ac37a5b",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T10:28:44+01:00",
+   "changedAt": "2027-01-01T10:01:45+01:00",
+   "read": {
+    "whole": "2027-01-01T10:01:45+01:00",
+    "until": "2028-01-01",
+    "excerpt": "2552e9d48018cc9a",
+    "lines": "1uX4S1wB7KFTinqSkZAiP9SD5ckNOCaGPY9kAO56GZSuJaNA7xSGBhOO8fP_eQchR8YIqJLn6_ZBX3Pyj6Ld9e8XN4ntoEphXOkVyLnerYvik37mJDpBBzCIK1Cwv0HCZz7Z5vDl7kxQ5ajvEXet_toJRNCp-bQTH6jr2vkRyEX-DCwvhet2zRrhVNVkKrcttJIbIXCJahR-vIJTlMGNXSSBwFd1xPSHAOFv3WGIf_enM2hQNOplKqsEdlnHj9J2yMb0klA0Ml7s-d",
+    "days": "13",
+    "at": [
+     "26-31"
+    ],
+    "other": {
+     "ohne-kind": "6-25,32-34"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ }
+}

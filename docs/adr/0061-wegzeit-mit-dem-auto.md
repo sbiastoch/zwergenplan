@@ -5,7 +5,7 @@ Status: **angenommen** (2026-12-30, mit Plan 0096). Nutzerentscheide vom selben 
 - **Ergänzt** ADR 0011: Die Wegzeit gibt es nicht mehr nur mit Bus & Bahn. Punkt 6 (Laden) gilt für eine dritte Datei.
 - **Ergänzt** ADR 0015: Neben `linien.json` lädt nach der Tabelle auch `auto.json`.
 - **Ändert** ADR 0045, Punkt 1: `strassen.json` zählt als Datendatei.
-- **Ändert** ADR 0012: Budget `Onboarding JS (lazy)` 7,7 statt 7,3 kB, neues Budget `Auto-Daten` 80 kB.
+- **Ändert** ADR 0012: Budget `Onboarding JS (lazy)` 7,7 statt 7,3 kB, neues Budget `Auto-Daten` 80 kB (seit Plan 0107: 145 kB).
 
 ## Kontext
 
@@ -41,7 +41,7 @@ Gemessen mit `pnpm build && pnpm size` am 2026-12-30, echte Daten:
 
 Das Onboarding wächst um das zweite Bild (Auto statt Tram) und zwei weitere Texte. Beides gehört zum freigegebenen Mockup. Der Chunk lädt nur beim ersten Öffnen und nie im Start.
 
-`auto.json` kommt in allen Netzen auf 0,63 bis 0,65 Byte je Zelle (gzip); über 0,82 bricht der Build ab. Ebenso bei mehr als 5 % Zellen ohne Zeit oder wenn die Datei die Prüfung des Browsers nicht besteht: Neue Straßendaten gehen über den Datenweg live (ADR 0045), dort prüfen nur Build und Smoke-Test.
+`auto.json` kommt in allen Netzen auf 0,55 bis 0,63 Byte je Zelle (rohe Werte, gzip); über 0,78 bricht der Build ab. Bis Plan 0107 (2027-01-01) galt 0,82 für den Base64-Text. Dort schwankte der Wert mit der Zahl der Orte, und `vrr` lag mit 0,817 knapp davor, die Auslieferung aller Netze anzuhalten. Das Budget `Auto-Daten` ist seither 145 kB, gerechnet für 250 Orte. Ebenso bei mehr als 5 % Zellen ohne Zeit oder wenn die Datei die Prüfung des Browsers nicht besteht: Neue Straßendaten gehen über den Datenweg live (ADR 0045), dort prüfen nur Build und Smoke-Test.
 
 ## Konsequenzen
 

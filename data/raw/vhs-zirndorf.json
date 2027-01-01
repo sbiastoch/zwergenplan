@@ -1,0 +1,277 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.vhs-zirndorf.de/p/junge-vhs-familie": {
+   "events": [
+    {
+     "providerId": "vhs-zirndorf",
+     "venueId": "vhs-zirndorf",
+     "title": "Kinderturnen für unsere Kleinsten (2–4 Jahre) mit Eltern- oder Großelternteil",
+     "summary": "Eltern-Kind-Turnen mit Bewegungslandschaften, Bällen, Reifen und Seilen, jeder Sprössling im eigenen Tempo. Ein Geschwisterkind kann gegen Aufpreis mitmachen.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "55,00 € (Geschwisterkind zusätzlich 25 €)",
+     "url": "https://www.vhs-zirndorf.de/kurs/junge-vhs-familie/kinderturnen-fuer-unsere-kleinsten-von-2-5-jahren-mit-einem-eltern-grosselternteil/kleine-entdecker-ganz-gross-in-bewegung/27F%206101%20Z",
+     "sourceUrl": "https://www.vhs-zirndorf.de/p/junge-vhs-familie",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung im Online-Warenkorb"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-14T15:00",
+        "end": "2027-01-14T15:45"
+       },
+       {
+        "start": "2027-01-21T15:00",
+        "end": "2027-01-21T15:45"
+       },
+       {
+        "start": "2027-01-28T15:00",
+        "end": "2027-01-28T15:45"
+       },
+       {
+        "start": "2027-02-04T15:00",
+        "end": "2027-02-04T15:45"
+       },
+       {
+        "start": "2027-02-18T15:00",
+        "end": "2027-02-18T15:45"
+       },
+       {
+        "start": "2027-02-25T15:00",
+        "end": "2027-02-25T15:45"
+       },
+       {
+        "start": "2027-03-04T15:00",
+        "end": "2027-03-04T15:45"
+       },
+       {
+        "start": "2027-03-11T15:00",
+        "end": "2027-03-11T15:45"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "vhs-zirndorf",
+     "venueId": "vhs-zirndorf-volkhardtstrasse-3",
+     "title": "(Groß-)Eltern-Kind-Kurs: Mosaikspaß für Groß und Klein",
+     "summary": "Eltern oder Großeltern und Kind gestalten gemeinsam ein Mosaikbild und einen Gartenstecker; Vorkenntnisse sind nicht nötig. Materialkosten werden bar an die Kursleitung gezahlt.",
+     "category": "buehne",
+     "topics": [
+      "kreativ"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "Kurspreis für 1 Erwachsenen und 1 Kind enthalten; weiteres Kind 8 €; Material ca. 10–15 € bar",
+     "url": "https://www.vhs-zirndorf.de/p/junge-vhs-familie",
+     "sourceUrl": "https://www.vhs-zirndorf.de/p/junge-vhs-familie",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung im Online-Warenkorb"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-27T10:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "vhs-zirndorf",
+     "venueId": "vhs-zirndorf-volkhardtstrasse-3",
+     "title": "Kleine Schätze selbst gemacht – eigene Bernsteinkette (Groß-/Eltern-Kind)",
+     "summary": "Eltern oder Großeltern und Kind fertigen gemeinsam eine individuelle Bernsteinkette als Unikat. Die Materialkosten werden im Kurs abgerechnet.",
+     "category": "buehne",
+     "topics": [
+      "kreativ"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "Materialkosten 12 € pro Kette",
+     "url": "https://www.vhs-zirndorf.de/p/junge-vhs-familie",
+     "sourceUrl": "https://www.vhs-zirndorf.de/p/junge-vhs-familie",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung im Online-Warenkorb"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-06T14:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "vhs-zirndorf",
+     "venueId": "vhs-zirndorf-volkhardtstrasse-3",
+     "title": "Kunterbunte Ostereier – filzen (für Groß-/Eltern und Kinder)",
+     "summary": "Eltern und Kinder filzen Styroporeier mit bunter Filzwolle und verzieren sie mit Pailletten. Die Materialkosten für ein Kind und einen Erwachsenen sind im Preis enthalten.",
+     "category": "buehne",
+     "topics": [
+      "kreativ"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "28 € (1 Kind und 1 Erwachsener); jedes weitere Kind 15 €",
+     "url": "https://www.vhs-zirndorf.de/p/junge-vhs-familie",
+     "sourceUrl": "https://www.vhs-zirndorf.de/p/junge-vhs-familie",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung im Online-Warenkorb"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-12T15:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "vhs-zirndorf",
+     "venueId": "vhs-zirndorf-volkhardtstrasse-3",
+     "title": "Für einen Lieblingsmenschen – Kreativzeit mit Mama oder Papa",
+     "summary": "Gemeinsamer Eltern-Kind-Workshop zum Vater- oder Muttertag: Zusammen basteln und gestalten, jedes Team nimmt sein Werk mit nach Hause.",
+     "category": "buehne",
+     "topics": [
+      "kreativ",
+      "vaeter",
+      "muetter"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.vhs-zirndorf.de/p/junge-vhs-familie",
+     "sourceUrl": "https://www.vhs-zirndorf.de/p/junge-vhs-familie",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung über den Warenkorb"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-24T10:00"
+       }
+      ]
+     }
+    }
+   ],
+   "inputHash": "5283352b5186fbd95a2efc6b451875401416a3f89aca794d48f6bb7de248dd03",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "changedAt": "2027-01-01T10:01:45+01:00",
+   "read": {
+    "whole": "2027-01-01T10:01:45+01:00",
+    "until": "2028-01-01",
+    "excerpt": "3187a1e272f4d0c3",
+    "lines": "gj_Jt0wB7KFTtcVVHj1HBzraoxS9C1J8Ya4AJ8Ya4Ab0tmEhnKknuyR9KlFebWzsKT32JajCmDYKWUR9KlFeY44kn0xyz7h2b0tmEhul7FHQE6-Zd22yIm35F7i1d08m2anWTWSMZumKcqsByFWHbWQgDkHe-4CB742BNPC2WZQzAiACFeZDX2YlnsQiG5uAYXxsb_tFU6a8-zHyPhB-d1Uc2_SQWbvle5ArsxSdV5adkcyQ-8YPx04yY0GkkoSXQIkoSXQIoYtEQt_dS6ZO8uwQTetQXKZ4WpRMjB287xiV-0UGIQQiG5uATqvhj1k4EKY0ewtN958jUw84sE0XdoFVdliGcmmd-Vp9n4wOKMw4NUXRjV9b-8YPx064v8X5koSXQIkoSXQIoYtEQt_dS6ZOMvWl5Mb5UjxVPSqbxp20feu_XStha4QiG5uATqvhj1AIlQMs3HKx9nEFWqBuIb_UPlEdCF3ILKAT3xiNxl3QXewrUufIOTDF1Vs_cr-8YPx0uSEf-1koSXQIkoSXQIoYtEQt_dS6ZOI9C4fa89GqfLWZQzAi-jpVFbXStha4QiG5uA4r3llbbEpoLLrf89w7Au8VtydNSCmv_IPmEe14XD3lAHhtq5YjWOZM73JBJMe8WTSpoi8JzGjTWofwkNekB6-8YPx0c2BWpHkoSXQIkoSXQIoYtEQt_dS6ZOTom-hv0GavaSaJkhc7cFnTeh-0UGIQQiG5uAI5OBRa62_dZl0Y08Q4TV0psyQXCo_i-8YPx0Rs4aJUkoSXQIkoSXQIoYtEQt_dS6ZOR4iP_PnYAb_HaJkhc7yf6e72-0UGIQQiG5uAIr1fEqc78KXhS2emVRyYvf8hpJdpT-MWmYLfWAuY1uzso-NThEXf7_4MV0dZBs_a-C-8YPx0UTiLfxkoSXQIkoSXQIoYtEQt_dS6ZO0V1FlZue-be3aJkhc7e60bFakOEGLxQiG5uAI5OBRauTjm7SOIdBFVNO2wKV3vS9PbjohSdIVGzkP0VJ1ttWZm4acg2kpxYCa5814YtKpuWe3kfmfT-8YPx0EOAQZHkoSXQIkoSXQIoYtEQt_dS6ZOiyMJNgIpaWWaaJkhc7U3vbfE-0UGIQQiG5uAI5OBRabsAQPyVbcUTT0f8zyfpvWRJC-8YPx0xNcrYEkoSXQIkoSXQIoYtEQt_dS6ZOR4iP_PnYAb_HaJkhc7U3vbfE-0UGIQQiG5uAIr1fEqc78KXhS2emVRyYvf8hpJdpT-MWmYLfWAuY1uzso-NThEXf7_4MV0dZTmd9ql-8YPx0UTiLfxkoSXQIkoSXQIoYtEQt_dS6ZOu-_cO2F_rBQKWpRMjBkt6hwsyONWnuQiG5uAI5OBRajuXyomjVFfevLNDTdSU5nWbkAst9DU--u2Vl_q55Syx6PhtS-8YPx0EOuwg-koSXQIkoSXQIoYtEQt_dS6ZO2cIIfoHVlx4faJkhc7CEajMQkOEGLxQiG5uAQFdjQZChHXf91OHiMbfpjLIN9U3Iy42RiGk3RmY1wOT6pRUHJWs5rtOWuiVCvc0otFDomvMc-8YPx0dhHvFXkoSXQIkoSXQIoYtEQt_dS6ZOgWGWQeMe8AheWZQzAipkpHxdz10RJPQiG5uAYYVlIrNelcSAcLjUxHcByFDDUEvxzaeaOA55BNhI3BDi3Hu8Nb6TyB-8YPx0Cr8yRPkoSXQIkoSXQIoYtEQt_dS6ZOHV6L5uMaB2zDaJkhc7Zs1ZSX-0UGIQQiG5uA8UWObQb0hN33seX0pRg18qJ1lF73_DAEQEIoJyG4jKo-8mOjWq-xXMReQwLRgVVuXtjyRwnK7b1FQbszBQsoh1SaR3UcWKxTj8Ean1jh6-jAdM19WlajGxutkwN1ptgM53s4NBxLXr-8YPx0tGRsztkoSXQIkoSXQIoYtEQt_dS6ZOMvWl5Mb5UjxVPSqbxpgpfurvXStha4QiG5uATqvhj1AIlQMs3HKx9nEFWqBuIb_UPlEdCF3ILKAT3xiNxl3QXewrUufIOTDFJuCfTw-8YPx0uSEf-1koSXQIkoSXQIoYtEQt_dS6ZOI9C4fa89GqfLWZQzAiVnjd8NXStha4QiG5uA4r3llbbEpoLLrf89w7Au8VtydNSCmv_IPmEe14XD3lAHhtq5YjWOZM73JBJMe8WTSpoi8JzGjTWofwjr2l13-8YPx0c2BWpHkoSXQIkoSXQIoYtEQt_dS6ZOqc3ds8xwLP8QaJkhc7-6KzcG8GfVQrQiG5uATcqh_o0GH-PRSE1hlukTGULXzLAvQz2idajLz80ygK593zMNp2BUSBJFxi0rSZivym-8YPx0Lz_63MkoSXQIkoSXQIoYtEQt_dS6ZOIjC6C3mRI3XdWpRMjBmO7AZPX2YlnsQiG5uA6BExZ6QyC33ecagrP5BTDtsMo7GfFy8jlMATwotuEaqC_3Ef-8YPx09lLybskoSXQIkoSXQIoYtEQt_dS6ZOH4GSktyhjoUNaJkhc70rp_tmkOEGLxQiG5uAI5OBRa3XXhbkSlcsBlbuFMPApDTgm9ShSgSt-8YPx0jLSa9LkoSXQIkoSXQIoYtEQt_dS6ZO8uwQTetQXKZ4WpRMjB44jtxw-0UGIQQiG5uATqvhj1moVaA_ewtN958jUw84sE0XdoFVdliGcmmd-Vp9n4wOKMw4NUNjlJiv-8YPx064v8X5koSXQIkoSXQIoYtEQt_dS6ZO_pPjLaozdZ3UWZQzAiiZ06KAyONWnuQiG5uATqvhj1ka0ABQ346gVtbMrq7NNv8OGeSVuT-jazgo5xfi0lodtVaStxXWyh3LstSUzL1t_C-lWej1Nz-8YPx0mR9CVkkoSXQIkoSXQIoYtEQt_dS6ZOj1vBMb1aUpRn",
+    "days": "29,49,71,94,120,137,160,185,202,225,246,270,291,326,349,375,398,418,436,458",
+    "at": [
+     "27-46",
+     "158-182",
+     "183-199",
+     "223-243",
+     "416-433"
+    ],
+    "other": {
+     "ab-3": "69-157,200-222,244-415,456-480",
+     "ohne-kind": "47-68,434-455",
+     "kein-kinderangebot": "481-482"
+    },
+    "details": {
+     "https://www.vhs-zirndorf.de/kurs/junge-vhs-familie/kinderturnen-fuer-unsere-kleinsten-von-2-5-jahren-mit-einem-eltern-grosselternteil/kleine-entdecker-ganz-gross-in-bewegung/27F%206101%20Z": "862gMgiI"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ },
+ "places": [
+  {
+   "id": "vhs-zirndorf-volkhardtstrasse-3",
+   "name": "vhs kreativ",
+   "address": "Volkhardtstraße 3, 90513 Zirndorf",
+   "geo": {
+    "lat": 49.4401231,
+    "lon": 10.9555364
+   },
+   "since": "2027-01-01",
+   "foundOn": "2027-01-01"
+  }
+ ],
+ "asked": {
+  "cojx6pf9": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "04OW0gRbzoa8"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "04OW0gRbzoa8"
+   }
+  },
+  "wjfel7c4": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "04OW0gRbzoa8"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "04OW0gRbzoa8"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "04OW0gRbzoa8"
+   }
+  },
+  "p0m3ljac": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "04OW0gRbzoa8"
+   }
+  },
+  "fl7lft1t": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "04OW0gRbzoa8"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "04OW0gRbzoa8"
+   }
+  },
+  "i937le1l": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "04OW0gRbzoa8"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "04OW0gRbzoa8"
+   }
+  }
+ }
+}

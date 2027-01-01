@@ -1,0 +1,123 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.sv-eintracht-oldenburg.de/seite/827622/kinderturnen-yoga-reha-und-ballsport.html": {
+   "events": [
+    {
+     "providerId": "sv-eintracht-oldenburg",
+     "venueId": "sv-eintracht-oldenburg-etzhorn",
+     "title": "Eltern-Kind-Turnen ab 1 Jahr (Montag, Grundschule Etzhorn)",
+     "summary": "Gemeinsames Turnen und Bewegungsspiele für Kleinkinder ab einem Jahr mit einem Elternteil. Schnuppern ist nach Absprache mit der Übungsleitung möglich.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.sv-eintracht-oldenburg.de/seite/827622/kinderturnen-yoga-reha-und-ballsport.html",
+     "sourceUrl": "https://www.sv-eintracht-oldenburg.de/seite/827622/kinderturnen-yoga-reha-und-ballsport.html",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Schnuppern nach Absprache mit der Übungsleitung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "16:30",
+      "end": "18:00",
+      "from": "2027-01-04"
+     }
+    },
+    {
+     "providerId": "sv-eintracht-oldenburg",
+     "venueId": "sv-eintracht-oldenburg",
+     "title": "Eltern-Kind-Turnen ab 1 Jahr (Donnerstag, Sportraum Hellmskamp)",
+     "summary": "Gemeinsames Turnen und Bewegungsspiele für Kleinkinder ab einem Jahr mit einem Elternteil. Schnuppern ist nach Absprache mit der Übungsleitung möglich.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.sv-eintracht-oldenburg.de/seite/827622/kinderturnen-yoga-reha-und-ballsport.html",
+     "sourceUrl": "https://www.sv-eintracht-oldenburg.de/seite/827622/kinderturnen-yoga-reha-und-ballsport.html",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Schnuppern nach Absprache mit der Übungsleitung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "15:30",
+      "end": "17:30",
+      "from": "2027-01-07"
+     }
+    }
+   ],
+   "inputHash": "56ec514f34a2e911d02447e14dcc05729c01c143766efc28905304d8ec7a403b",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T10:41:55+01:00",
+   "changedAt": "2027-01-01T10:22:59+01:00",
+   "read": {
+    "whole": "2027-01-01T10:22:59+01:00",
+    "until": "2028-01-01",
+    "excerpt": "d461b0cd72c984db",
+    "lines": "feFHolwB7KFTxjQkLx5OEzKJn3FMVsiH_8TitwP8auyR-tFu9Q6pnoJFtPuNwuECyh2193cGLBuG7Vdsk60VXDUFpzwvaFgLJeyMa8DimGJpsVxNqoZ0fjh-wcUbuNCCe2-ZMQtpEYjgSHVGmDYKWUB5vvTiAFLollkbQeSFtvrX97xJCt49LbWsrjAY3XSRzpU6DrHEUylbANjT8R4dKKRawQakPJwt1nunbbhHgL_-f80sbds-Fc",
+    "days": "7,11,14,19",
+    "at": [
+     "7-8",
+     "19,21"
+    ],
+    "other": {
+     "ab-3": "17-18",
+     "kein-kinderangebot": "9-16,20,22"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ },
+ "asked": {
+  "n7uy7dvl": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "-lqYo-5FbxOG"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "-lqYo-5FbxOG"
+   }
+  },
+  "mkwj4s2v": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "-lqYo-5FbxOG"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "-lqYo-5FbxOG"
+   }
+  }
+ },
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "fehler",
+  "fails": 1
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.kirchevach.de/treffpunkte/familien-und-kinder/": {
+   "events": [],
+   "status": "fehler",
+   "reason": "https://www.kirchevach.de/treffpunkte/familien-und-kinder/: Bot-Schutz (Cloudflare), HTTP 403",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "failingSince": "2027-01-01T10:01:45+01:00",
+   "klasse": "voruebergehend",
+   "klasseSince": "2027-01-01T10:01:45+01:00"
+  }
+ }
+}

@@ -6,7 +6,7 @@
    "inputHash": "2bf2e3ba41825b625eeb7e6ee8b08411f4a2184fc96c55880ee5c65a383ebfab",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2027-01-01T04:19:14+01:00",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
@@ -25,7 +25,7 @@
    "inputHash": "fff24bc072dba66bf95d7cb53ae952da0ecb78f4ef2b57aab452e6ae26c4fabf",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2027-01-01T04:19:14+01:00",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
@@ -47,7 +47,7 @@
    "inputHash": "ff4866e02d9922db461aa9397ed5f39c65d5013ef6a4420b3fdc9be66b4d43f0",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2027-01-01T04:19:14+01:00",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
@@ -66,7 +66,7 @@
    "inputHash": "734946d0924259a0efdf18fc9851fe99de8a2a8add8b8014239ca2ec3b8f5370",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2027-01-01T04:19:14+01:00",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
@@ -85,7 +85,7 @@
    "inputHash": "7bf31b11d48db8e90174bd68642747b528bcfa52de5ea2169e972f71c84f5ece",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2027-01-01T04:19:14+01:00",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
    "changedAt": "2026-12-28T10:23:17+01:00",
    "emptySince": "2026-12-28T10:23:17+01:00",
    "read": {
@@ -105,7 +105,7 @@
    "inputHash": "e60fa19f4705b584ccc653b512c23f6ebb0b7d7ef59bef8bc24901b5ffa03c67",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2027-01-01T04:19:14+01:00",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
@@ -124,7 +124,7 @@
    "inputHash": "6d102e54e84f2cee6784da56cbffccf07adb6674f66f71f8bc92101671915744",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2027-01-01T04:19:14+01:00",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
@@ -238,7 +238,7 @@
    "inputHash": "8c283ed033d5b5342ddaefa4531a635ef7d8bef5335b343e7003d5c86e4648eb",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T04:19:14+01:00",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
    "changedAt": "2027-01-01T04:19:14+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
@@ -492,7 +492,7 @@
    "inputHash": "622aaa92fae68be85ccb7b8ddf67c0c774558a649d6f36b1128aacdb74190200",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T04:19:14+01:00",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
    "changedAt": "2027-01-01T04:19:14+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
@@ -675,7 +675,7 @@
    "inputHash": "2ac4ab4fb828413eafd097a869033883bca56ca3999bc4bf0846a9bcbf956971",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T04:19:14+01:00",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
    "changedAt": "2027-01-01T04:19:14+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
@@ -775,7 +775,7 @@
    "inputHash": "d5a5e4dc9df73062d1a489e1eee53e0b6a7c4217c07fcf01ff197cc372c97575",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T04:19:14+01:00",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
    "changedAt": "2027-01-01T04:19:14+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
@@ -878,7 +878,7 @@
    "inputHash": "b4b5ddd62597d37d0e7d28e3185321b56db6cd95f3c677c9c8ed55aa73b69526",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T04:19:14+01:00",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
    "changedAt": "2026-12-31T09:33:27+01:00",
    "sources": [
     "frankenkids",

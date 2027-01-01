@@ -32,20 +32,40 @@
      }
     }
    ],
-   "inputHash": "157d0e6e3926b3e7647a41928c5baa9e6b36b41b56ca45859a37f27ee77fa8d1",
+   "inputHash": "0b1111a519e3a6a815262d6bb073e1cf213ceb8914291ced491309550121898b",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T03:01:51+01:00",
+   "checkedAt": "2027-01-01T10:41:55+01:00",
    "changedAt": "2026-12-29T21:25:58+01:00",
    "read": {
-    "whole": "2026-12-29T21:25:58+01:00",
-    "excerpt": "fa973d7bbf893e27",
+    "whole": "2027-01-01T10:22:59+01:00",
+    "until": "2028-01-01",
+    "excerpt": "b055585bdd7ddcdb",
     "lines": "5zjffnwB7KFTDM1PL5hkVUsJb9Ocz5Ml7s-dtdLF5M_KkEVsoymjImHtFpO583Zlf0CUhxobgrWHWlyeLMsFLVTQcP",
     "at": [
      "3-5"
     ]
    },
-   "partsHash": "da9d3a86366471fd2c28f1fcd8eea34cec0654e2d38dac7bbe38c99f92a0d074"
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  },
+  "seite:https://kreuzkirche-oldenburg.de/dabeisein-mitmachen/winterspielplatz": {
+   "events": [],
+   "inputHash": "fe5b9d20b66d6dfae0ca44dfed1a0bf2f3cd16e1c0979633c9ce0068cf82038a",
+   "model": "haiku",
+   "status": "keine-termine",
+   "checkedAt": "2027-01-01T10:41:55+01:00",
+   "changedAt": "2027-01-01T10:22:59+01:00",
+   "read": {
+    "whole": "2027-01-01T10:22:59+01:00",
+    "until": "2028-01-01",
+    "excerpt": "b055585bdd7ddcdb",
+    "lines": "oyTPg3wB7KFTTwo3jl1ryEbxeni9o3uppeaFm9nPIZe1zs2L-63WlHzGSaohi9f4pPQfEtJd60G9g1Qm3_pnWBTDcaoymjImHtFpO583Zlf0CUhxobgrWHWlyeLMsFLVTQcP",
+    "at": [],
+    "other": {
+     "ohne-kind": "3-11"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
   }
  },
  "asked": {

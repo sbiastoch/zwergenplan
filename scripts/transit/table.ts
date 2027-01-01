@@ -166,6 +166,26 @@ export interface TransitBuildStats {
   cells: number;
 }
 
+/** rund 1 m: weit genug für einen eigenen Schlüssel, nah genug für dieselben Werte */
+const FILL_DEGREES = 0.00001;
+
+/**
+ * Die Orte ohne Doppelte, aufgefüllt auf ein Vielfaches von 3 (Plan 0107). Die Werte stehen zeilenweise als Base64 in den
+ * Dateien, und Base64 fasst je 3 Bytes zusammen. Nur bei einer durch 3 teilbaren Zahl beginnt jede Zeile an derselben
+ * Stelle einer Gruppe, und gzip findet die ähnliche Zeile davor: `linien.json` braucht sonst die Hälfte mehr. Die
+ * Füllspalten sind Nachbarn des letzten Orts, kein Angebot fragt sie ab.
+ */
+export function alignedPlaces(places: readonly GeoPoint[]): GeoPoint[] {
+  const byKey = new Map<string, GeoPoint>();
+  for (const p of places) if (!byKey.has(placeKey(p))) byKey.set(placeKey(p), p);
+  const last = [...byKey.values()].at(-1);
+  for (let i = 1; last && byKey.size % 3 !== 0; i++) {
+    const fill = { lat: last.lat + i * FILL_DEGREES, lon: last.lon };
+    if (!byKey.has(placeKey(fill))) byKey.set(placeKey(fill), fill);
+  }
+  return [...byKey.values()];
+}
+
 /**
  * Rechnet Tabelle und Linien (E4–E7). `places` sind die Orte der Angebote in `site.json`-Reihenfolge, Doppelte
  * zählen einmal; `prefixes` wählt die Zeilen (`tableRows`). `egressMeters` und `penaltySeconds` dienen Tests und Vergleichen.

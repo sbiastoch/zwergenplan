@@ -1,0 +1,811 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://sofa-stein.de/angebote/geburt-und-babys/pekip/": {
+   "events": [
+    {
+     "providerId": "sofa-stein",
+     "venueId": "sofa-stein",
+     "title": "PEKiP Di 9:00 – Babys geb. März–Mai 2026",
+     "summary": "PEKiP-Kurs mit Bewegungs- und Spielangeboten im warmen Raum für Babys, dazu Kontakte zu Gleichaltrigen und Austausch für Eltern. Späterer Einstieg nach Absprache möglich.",
+     "category": "babykurse",
+     "topics": [
+      "pekip"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://sofa-stein.de/angebote/geburt-und-babys/pekip/",
+     "sourceUrl": "https://sofa-stein.de/angebote/geburt-und-babys/pekip/",
+     "age": {
+      "minMonths": 7,
+      "maxMonths": 10
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung per Telefon, E-Mail oder Formular"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "09:00",
+      "end": "10:30",
+      "from": "2027-01-19",
+      "until": "2027-03-16",
+      "count": 8,
+      "skipHolidays": false,
+      "except": [
+       "2027-02-09"
+      ]
+     }
+    },
+    {
+     "providerId": "sofa-stein",
+     "venueId": "sofa-stein",
+     "title": "PEKiP Di 10:45 – Babys geb. Aug.–Okt. 2026",
+     "summary": "PEKiP-Kurs mit Bewegungs- und Spielangeboten im warmen Raum für Babys, dazu Kontakte zu Gleichaltrigen und Austausch für Eltern. Späterer Einstieg nach Absprache möglich.",
+     "category": "babykurse",
+     "topics": [
+      "pekip"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://sofa-stein.de/angebote/geburt-und-babys/pekip/",
+     "sourceUrl": "https://sofa-stein.de/angebote/geburt-und-babys/pekip/",
+     "age": {
+      "minMonths": 2,
+      "maxMonths": 5
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung per Telefon, E-Mail oder Formular"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "10:45",
+      "end": "12:15",
+      "from": "2027-01-19",
+      "until": "2027-03-16",
+      "count": 8,
+      "skipHolidays": false,
+      "except": [
+       "2027-02-09"
+      ]
+     }
+    },
+    {
+     "providerId": "sofa-stein",
+     "venueId": "sofa-stein",
+     "title": "PEKiP Mi 9:00 – Babys geb. Juni–Aug. 2026",
+     "summary": "PEKiP-Kurs mit Bewegungs- und Spielangeboten im warmen Raum für Babys, dazu Kontakte zu Gleichaltrigen und Austausch für Eltern. Späterer Einstieg nach Absprache möglich.",
+     "category": "babykurse",
+     "topics": [
+      "pekip"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://sofa-stein.de/angebote/geburt-und-babys/pekip/",
+     "sourceUrl": "https://sofa-stein.de/angebote/geburt-und-babys/pekip/",
+     "age": {
+      "minMonths": 4,
+      "maxMonths": 7
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung per Telefon, E-Mail oder Formular"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "09:00",
+      "end": "10:30",
+      "from": "2027-01-20",
+      "until": "2027-03-17",
+      "count": 8,
+      "skipHolidays": false,
+      "except": [
+       "2027-02-10"
+      ]
+     }
+    },
+    {
+     "providerId": "sofa-stein",
+     "venueId": "sofa-stein",
+     "title": "PEKiP Mi 10:45 – Babys geb. Juni–Aug. 2026",
+     "summary": "PEKiP-Kurs mit Bewegungs- und Spielangeboten im warmen Raum für Babys, dazu Kontakte zu Gleichaltrigen und Austausch für Eltern. Späterer Einstieg nach Absprache möglich.",
+     "category": "babykurse",
+     "topics": [
+      "pekip"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://sofa-stein.de/angebote/geburt-und-babys/pekip/",
+     "sourceUrl": "https://sofa-stein.de/angebote/geburt-und-babys/pekip/",
+     "age": {
+      "minMonths": 4,
+      "maxMonths": 7
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung per Telefon, E-Mail oder Formular"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "10:45",
+      "end": "12:15",
+      "from": "2027-01-20",
+      "until": "2027-03-17",
+      "count": 8,
+      "skipHolidays": false,
+      "except": [
+       "2027-02-10"
+      ]
+     }
+    },
+    {
+     "providerId": "sofa-stein",
+     "venueId": "sofa-stein",
+     "title": "PEKiP „Kleine Weltentdecker“ Do 9:00 – ab 12 Monaten",
+     "summary": "PEKiP-Angebot für größere Kinder ab etwa einem Jahr, um ihre Entwicklung weiter zu begleiten, mit Spiel- und Bewegungsanregungen. Späterer Einstieg nach Absprache möglich.",
+     "category": "babykurse",
+     "topics": [
+      "pekip"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://sofa-stein.de/angebote/geburt-und-babys/pekip/",
+     "sourceUrl": "https://sofa-stein.de/angebote/geburt-und-babys/pekip/",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung per Telefon, E-Mail oder Formular"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "09:00",
+      "end": "10:30",
+      "from": "2027-01-21",
+      "until": "2027-03-18",
+      "count": 8,
+      "skipHolidays": false,
+      "except": [
+       "2027-02-11"
+      ]
+     }
+    },
+    {
+     "providerId": "sofa-stein",
+     "venueId": "sofa-stein",
+     "title": "PEKiP Do 10:45 – Babys geb. Jan.–März 2026",
+     "summary": "PEKiP-Kurs mit Bewegungs- und Spielangeboten im warmen Raum für Babys, dazu Kontakte zu Gleichaltrigen und Austausch für Eltern. Späterer Einstieg nach Absprache möglich.",
+     "category": "babykurse",
+     "topics": [
+      "pekip"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://sofa-stein.de/angebote/geburt-und-babys/pekip/",
+     "sourceUrl": "https://sofa-stein.de/angebote/geburt-und-babys/pekip/",
+     "age": {
+      "minMonths": 9,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung per Telefon, E-Mail oder Formular"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "10:45",
+      "end": "12:15",
+      "from": "2027-01-21",
+      "until": "2027-03-18",
+      "count": 8,
+      "skipHolidays": false,
+      "except": [
+       "2027-02-11"
+      ]
+     }
+    }
+   ],
+   "inputHash": "255dc856e9869cc30d8c701bac5c4dbece28703c5cd70f4a16a52303cb4dfd46",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "changedAt": "2027-01-01T10:01:45+01:00",
+   "read": {
+    "whole": "2027-01-01T10:01:45+01:00",
+    "until": "2028-01-01",
+    "excerpt": "ad34da9df1dc626a",
+    "lines": "EGvHjwwB7KFTqOCWlPAiP9SDqOCWlPPMRlWS0jiQ-OSX206-N_aDS49YV9mK4tqOJy-JNz9r1RsEU_mA1zXkMt32rgipPXzy7zTZPzGAbIMGx5j1Fk0aeQKBzbTuKusEdlnHjHSuSgtsd0gMwuECyhlADxshcpNa5SHvY3TDfoDzpx56wHhmSlqwwF7xAaJA0oTvBuBIR_jCgNx3vPwuECyhlADxshcpNa5SHvY3TDfoDzpx56wHhm4YVoQDyk1Rpvo1ka0bBIR_jCgNx3vPdsk60V9co490cpNa5SmCzXVZ-Pi3mX56wHhmJyl1R8J42q_MulYZh8BIR_jCgNx3vPdsk60V9co490cpNa5SmCzXVZ-Pi3mX56wHhmy1ZElVJpNrAq21uzYMBIR_jCgNx3vPsVxNqob0tmEhcpNa5SsdjDtt3Fbj_756wHhm9ccBALMUs_ehjSGngONshKOkgNx3vPsVxNqob0tmEhcpNa5SsdjDtt3Fbj_756wHhm1Qp84AoA79isWisB-3BIR_jCgNx3vP8ZCFPC",
+    "days": "25,36,47,58,69,80",
+    "at": [
+     "7,15-35",
+     "7,15-24,36-46",
+     "7,15-24,47-57",
+     "7,15-24,58-68",
+     "7,15-24,69-79",
+     "7,15-24,80-90"
+    ]
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  },
+  "seite:https://sofa-stein.de/angebote/geburt-und-babys/babymassage/": {
+   "events": [
+    {
+     "providerId": "sofa-stein",
+     "venueId": "sofa-stein",
+     "title": "Babymassage (Babys 6 Wochen bis 6 Monate)",
+     "summary": "Sanfte Massage für Babys, bei der Eltern die Griffe unter Anleitung lernen und Bindung und Entspannung gefördert werden. Kursleitung ist Trageberaterin. Ein späterer Einstieg ist nicht möglich.",
+     "category": "babykurse",
+     "topics": [
+      "babymassage"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "78 € (6 x 90 Min., inkl. Skript und Öl)",
+     "url": "https://sofa-stein.de/angebote/geburt-und-babys/babymassage/",
+     "sourceUrl": "https://sofa-stein.de/angebote/geburt-und-babys/babymassage/",
+     "age": {
+      "minMonths": 1,
+      "maxMonths": 6
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Platzangabe nicht genannt; Teilnehmerzahl auf max. 8 begrenzt"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "09:00",
+      "end": "10:30",
+      "from": "2027-01-21",
+      "until": "2027-03-04",
+      "count": 6,
+      "skipHolidays": false,
+      "except": [
+       "2027-02-11"
+      ]
+     }
+    }
+   ],
+   "inputHash": "9a5a4546bf0c7937d120464df634f7933ddf7d25ccdd2814d3dc808538cb5a92",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "changedAt": "2027-01-01T10:01:45+01:00",
+   "read": {
+    "whole": "2027-01-01T10:01:45+01:00",
+    "until": "2028-01-01",
+    "excerpt": "ad34da9df1dc626a",
+    "lines": "66zNAawB7KFTYkU5-OAiP9SDYkU5-OBBIlfKYkU5-OPMRlWSE6hBrJco7US8Mm2lWjIMPfZvyFsdptD_vfX-kPgDDQDv3SXNoRXgeqKEW6kW1RsEU_TIXssHuChQtpBAOyQmJW-N6FDOr2eP3v2YkwOH_peSsEdlnHsVxNqob0tmEhcpNa5SsdjDtt0xibW556wHhmYkU5-OFVDYjPPMRlWSsRF5spgNx3vP8ZCFPC",
+    "days": "28",
+    "at": [
+     "3-35"
+    ]
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  },
+  "seite:https://sofa-stein.de/angebote/geburt-und-babys/yoga-fuer-babys/": {
+   "events": [],
+   "inputHash": "4def6b85794d1040331faeeb9dfe554479c9d8a3ff7f5fb8294256c5959c2b46",
+   "model": "haiku",
+   "status": "keine-termine",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "changedAt": "2027-01-01T10:01:45+01:00",
+   "read": {
+    "whole": "2027-01-01T10:01:45+01:00",
+    "until": "2028-01-01",
+    "excerpt": "82a0e81eef3c26bd",
+    "lines": "oRvbPUwB7KFTOL2ztbAiP9SDsoshydPMRlWSGtGgVNQPsbRQwWK9_T7F-8uFbITFHYc6j5rtQn7pfVjdZL91wqqUoMUNKMle342TJJ1RsEU_Frv52wXDexcZMlZ3PvpVnrgrDOr2ePvf4BDF8ZCFPC",
+    "at": [],
+    "other": {
+     "ohne-termin": "5-25"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  },
+  "seite:https://sofa-stein.de/angebote/sportkurse/MamaBabyFit/": {
+   "events": [
+    {
+     "providerId": "sofa-stein",
+     "venueId": "sofa-stein",
+     "title": "MamaBabyFit – Fitness mit Baby (donnerstags 10:45)",
+     "summary": "Bewegungstraining für Mütter mit ihrem Baby, das beim Training getragen wird. Schwerpunkte sind Beckenboden, Körperhaltung und Bauchmuskulatur. Auch als Anschluss nach der Rückbildung geeignet; Online-Teilnahme ist möglich.",
+     "category": "bewegung",
+     "topics": [
+      "fitness-mit-baby"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://sofa-stein.de/angebote/sportkurse/MamaBabyFit/",
+     "sourceUrl": "https://sofa-stein.de/angebote/sportkurse/MamaBabyFit/",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Angabe zu Plätzen auf der Seite"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "10:45",
+      "end": "11:45",
+      "from": "2027-01-21",
+      "until": "2027-04-15",
+      "count": 10,
+      "skipHolidays": false,
+      "except": [
+       "2027-02-11",
+       "2027-03-25",
+       "2027-04-01"
+      ]
+     }
+    }
+   ],
+   "inputHash": "3016f30ef5a6b33f86123a67efa43682c37f2d95e6392f6991372b31bc25e7dc",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "changedAt": "2027-01-01T10:01:45+01:00",
+   "read": {
+    "whole": "2027-01-01T10:01:45+01:00",
+    "until": "2028-01-01",
+    "excerpt": "ad34da9df1dc626a",
+    "lines": "9F7aVVwB7KFTgVYTPrAiP9SDgVYTPrqdNUp42aqpkryQp90ngVYTPrh1hXu2PMRlWSSZVJ-ToDBaLf_MAmsXvOVmOGlco1wTE1baPb4eSwaxHsBD2l_0MBqu89inri1RsEU_XUKU8EPNnzBUtzdn5xXh8FHJAgY_2bMlZ3PvKo4lNjsEdlnHsVxNqob0tmEhcpNa5SsdjDttmp213I56wHhmgVYTPrGiYKBGXiMxKjPMRlWS5l3LmvgNx3vP8ZCFPC",
+    "days": "31",
+    "at": [
+     "3-39"
+    ]
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  },
+  "seite:https://sofa-stein.de/angebote/kinderkurse/kinderturnen/aeffchenbande/": {
+   "events": [
+    {
+     "providerId": "sofa-stein",
+     "venueId": "sofa-stein",
+     "title": "Äffchenbande I (18–24 Monate) – Block Jan./Feb. 2027",
+     "summary": "Bewegungsstunde für Kleinkinder, die bereits sicher laufen, mit Musik, Fingerspielen und ersten Bewegungsaufgaben. Ein Erwachsener macht mit dem Kind mit.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://sofa-stein.de/angebote/kinderkurse/kinderturnen/aeffchenbande/",
+     "sourceUrl": "https://sofa-stein.de/angebote/kinderkurse/kinderturnen/aeffchenbande/",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 24
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzangabe auf der Seite"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "14:30",
+      "end": "15:30",
+      "from": "2027-01-07",
+      "until": "2027-02-04",
+      "count": 5,
+      "skipHolidays": false
+     }
+    },
+    {
+     "providerId": "sofa-stein",
+     "venueId": "sofa-stein",
+     "title": "Äffchenbande II (24–30 Monate) – Block Jan./Feb. 2027",
+     "summary": "Bewegungsstunde für Kleinkinder, die bereits sicher laufen, mit Musik, Fingerspielen und ersten Bewegungsaufgaben. Ein Erwachsener macht mit dem Kind mit.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://sofa-stein.de/angebote/kinderkurse/kinderturnen/aeffchenbande/",
+     "sourceUrl": "https://sofa-stein.de/angebote/kinderkurse/kinderturnen/aeffchenbande/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 30
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzangabe auf der Seite"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "15:40",
+      "end": "16:40",
+      "from": "2027-01-07",
+      "until": "2027-02-04",
+      "count": 5,
+      "skipHolidays": false
+     }
+    },
+    {
+     "providerId": "sofa-stein",
+     "venueId": "sofa-stein",
+     "title": "Äffchenbande I (18–24 Monate) – Block ab März 2027",
+     "summary": "Bewegungsstunde für Kleinkinder, die bereits sicher laufen, mit Musik, Fingerspielen und ersten Bewegungsaufgaben. Ein Erwachsener macht mit dem Kind mit.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://sofa-stein.de/angebote/kinderkurse/kinderturnen/aeffchenbande/",
+     "sourceUrl": "https://sofa-stein.de/angebote/kinderkurse/kinderturnen/aeffchenbande/",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 24
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzangabe auf der Seite"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "14:30",
+      "end": "15:30",
+      "from": "2027-03-04",
+      "until": "2027-05-13",
+      "count": 10,
+      "skipHolidays": false,
+      "except": [
+       "2027-05-06"
+      ]
+     }
+    },
+    {
+     "providerId": "sofa-stein",
+     "venueId": "sofa-stein",
+     "title": "Äffchenbande II (24–30 Monate) – Block ab März 2027",
+     "summary": "Bewegungsstunde für Kleinkinder, die bereits sicher laufen, mit Musik, Fingerspielen und ersten Bewegungsaufgaben. Ein Erwachsener macht mit dem Kind mit.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://sofa-stein.de/angebote/kinderkurse/kinderturnen/aeffchenbande/",
+     "sourceUrl": "https://sofa-stein.de/angebote/kinderkurse/kinderturnen/aeffchenbande/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 30
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzangabe auf der Seite"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "15:40",
+      "end": "16:40",
+      "from": "2027-03-04",
+      "until": "2027-05-13",
+      "count": 10,
+      "skipHolidays": false,
+      "except": [
+       "2027-05-06"
+      ]
+     }
+    }
+   ],
+   "inputHash": "f990bc3101c596bdabba3d776197586588e2a798c3aa6c2bb4f2a29f6e0f146a",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "changedAt": "2027-01-01T10:01:45+01:00",
+   "read": {
+    "whole": "2027-01-01T10:01:45+01:00",
+    "until": "2028-01-01",
+    "excerpt": "ad34da9df1dc626a",
+    "lines": "MDkLzOwB7KFTonAOp1AiP9SDN16agFPMRlWST9VvmRSFNShWLrIpsp_TbPJrL0pDrl1RsEU_1Ew0HLMlZ3PvQ5U3gHArFXxxjWZMuvjdspm6sEdlnHsVxNqoeQJpm-cpNa5SEC4o4iHtZ0S356wHhmg00NpU3JHSe6PMRlWSiputklN2XGY6gNx3vPsVxNqoeQJpm-cpNa5SEC4o4iHtZ0S356wHhmLowkLG_vjGDdPMRlWSNXDXaON2XGY6gNx3vPsVxNqoSyJ3d9hLEyV3xk6jahLR-8if56wHhmg00NpUCWnuALPMRlWSiputklN2XGY6gNx3vPsVxNqoSyJ3d9hLEyV3xk6jahLR-8if56wHhmLowkLGyeJxDbPMRlWSNXDXaON2XGY6gNx3vP8ZCFPC",
+    "days": "20,32,44,56",
+    "at": [
+     "7-11,15-16,20-31",
+     "7-11,17-18,32-43",
+     "7-11,15-16,44-55",
+     "7-11,17-18,56-67"
+    ]
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  },
+  "seite:https://sofa-stein.de/angebote/kinderkurse/Eltern-Kind-Gruppen/Maximaeuse/": {
+   "events": [],
+   "inputHash": "95319db209897b924c7b007a09ba09d0e171d17ba306edc9dadd6a7d2fecec7c",
+   "model": "haiku",
+   "status": "keine-termine",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "changedAt": "2027-01-01T10:01:45+01:00",
+   "read": {
+    "whole": "2027-01-01T10:01:45+01:00",
+    "until": "2028-01-01",
+    "excerpt": "e3dfc009e0955ed8",
+    "lines": "5lIG-awB7KFTpCsN5bAiP9SDMI2HygaIGvW5yzXaRDEoui_GkuGYSfK-cn6rPMRlWSKw1gFP1RsEU_qMGH25MlZ3PvDb6WE2sEdlnH8ZCFPC",
+    "at": [],
+    "other": {
+     "vorbei": "3-18"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  },
+  "seite:https://sofa-stein.de/angebote/kinderkurse/Eltern-Kind-Gruppen/Minimaeuse/": {
+   "events": [],
+   "inputHash": "bdcdb30fc976264459ee692dc6234c1520a62adc232f70b1204c8cc2d19fc876",
+   "model": "haiku",
+   "status": "keine-termine",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "changedAt": "2027-01-01T10:01:45+01:00",
+   "read": {
+    "whole": "2027-01-01T10:01:45+01:00",
+    "until": "2028-01-01",
+    "excerpt": "12a89e8f3fbab1ed",
+    "lines": "3L3iFLwB7KFT05Sd_JAiP9SDSCjrnEveEZZmyzXaRDHvQa-wkuGYSfK-cn6rEf26e1Kw1gFP1RsEU_qMGH25MlZ3Pv7-YVsesEdlnH8ZCFPC",
+    "at": [],
+    "other": {
+     "ohne-termin": "16-18"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ },
+ "added": {
+  "kw31nken": {
+   "price": {
+    "value": {
+     "price": "40,00 € (5 x 60 Min.)"
+    },
+    "url": "https://sofa-stein.de/angebote/alle-angebote/m-event/Kinderturnen-Aeffchenbande-I-2027.01.07/?instancedate=1799328600000",
+    "keys": [
+     "z0A2Iu",
+     "OHcMAF"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T10:21:00+01:00"
+   }
+  },
+  "pz89t8u3": {
+   "places": {
+    "value": "frei",
+    "url": "https://sofa-stein.de/angebote/alle-angebote/m-event/Babymassage-2027.01.21/?instancedate=1800518400000",
+    "keys": [
+     "EuN7Ww",
+     "V8ih5P"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T10:21:00+01:00"
+   }
+  },
+  "8a25ah12": {
+   "price": {
+    "value": {
+     "price": "100,00 € (10 x 60 Min.)"
+    },
+    "url": "https://sofa-stein.de/angebote/alle-angebote/m-event/MamaBabyFit-2027.01.21/?instancedate=1800524700000",
+    "keys": [
+     "OpCzk1",
+     "zJM9vm"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T10:21:00+01:00"
+   }
+  },
+  "5qgcgupi": {
+   "price": {
+    "value": {
+     "price": "112,00 € (8 x 90 Min.)"
+    },
+    "url": "https://sofa-stein.de/angebote/alle-angebote/m-event/PEKiP-92-2027.01.19/?instancedate=1800345600000",
+    "keys": [
+     "Vcureg",
+     "nUkYyd"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T10:21:00+01:00"
+   }
+  }
+ },
+ "asked": {
+  "3ivxfzb5": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "PvofTNBHC6SU"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "PvofTNBHC6SU"
+   }
+  },
+  "kw31nken": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "PvofTNBHC6SU"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "PvofTNBHC6SU"
+   }
+  },
+  "k23vmkvx": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "PvofTNBHC6SU"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "PvofTNBHC6SU"
+   }
+  },
+  "unb4hojl": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "PvofTNBHC6SU"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "PvofTNBHC6SU"
+   }
+  },
+  "pz89t8u3": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "32bYg27-pnpN"
+   }
+  },
+  "8a25ah12": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "_GnhCWOGVdnN"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "_GnhCWOGVdnN"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "_GnhCWOGVdnN"
+   }
+  },
+  "cka74vhn": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "4x3EwZr9UslU"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "4x3EwZr9UslU"
+   }
+  },
+  "wx20leny": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "4x3EwZr9UslU"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "4x3EwZr9UslU"
+   }
+  },
+  "5qgcgupi": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "4x3EwZr9UslU"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "4x3EwZr9UslU"
+   }
+  },
+  "4o0ijxbj": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "4x3EwZr9UslU"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "4x3EwZr9UslU"
+   }
+  },
+  "h7nfff12": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "4x3EwZr9UslU"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "4x3EwZr9UslU"
+   }
+  },
+  "66uswtxc": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "4x3EwZr9UslU"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "4x3EwZr9UslU"
+   }
+  }
+ },
+ "factPages": [
+  {
+   "url": "https://sofa-stein.de/angebote/alle-angebote/m-event/Babymassage-2027.01.21/?instancedate=1800518400000",
+   "kind": "html",
+   "since": "2027-01-01",
+   "used": "2027-01-01"
+  },
+  {
+   "url": "https://sofa-stein.de/angebote/alle-angebote/m-event/Kinderturnen-Aeffchenbande-I-2027.01.07/?instancedate=1799328600000",
+   "kind": "html",
+   "since": "2027-01-01",
+   "used": "2027-01-01"
+  },
+  {
+   "url": "https://sofa-stein.de/angebote/alle-angebote/m-event/MamaBabyFit-2027.01.21/?instancedate=1800524700000",
+   "kind": "html",
+   "since": "2027-01-01",
+   "used": "2027-01-01"
+  },
+  {
+   "url": "https://sofa-stein.de/angebote/alle-angebote/m-event/PEKiP-92-2027.01.19/?instancedate=1800345600000",
+   "kind": "html",
+   "since": "2027-01-01",
+   "used": "2027-01-01"
+  }
+ ],
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "gefunden"
+ }
+}
