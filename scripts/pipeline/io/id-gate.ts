@@ -2,16 +2,17 @@
  * ID-Gate im Nachtlauf (ADR 0041, ADR 0067): nach dem Bearbeiten aller Anbieter und vor dem Build. Baut (a) und (b),
  * bestimmt die Verluste je gated Einheit (`lib/id-gate.ts`) und lässt den Richter urteilen: `gleich` vererbt die ID
  * (`keepIds`), `fehlerhaft` und `entfallen` lassen das alte Angebot gehen, `unklar` stellt es strittig, und es bleibt
- * neben den neuen stehen. Lief der Richter nicht, hält das Gate die Einheit beim alten Stand (`holdUnit`, Grund
- * `grenze`), und die nächste Nacht versucht es wieder. Danach prüft ein dritter Build das Ergebnis aller Entscheidungen
- * gegen (b) (`recheck`). Zuletzt sind die strittigen Angebote früherer Nächte dran (`io/id-gate-disputes.ts`). Gibt die
- * geänderten Zustände zurück; schreiben tut der Nachtlauf.
+ * neben den neuen stehen. Was nur aus einem gestrichenen Sammelkalender kam, geht ohne Urteil (`retiredSources`). Lief
+ * der Richter nicht, hält das Gate die Einheit beim alten Stand (`holdUnit`, Grund `grenze`), und die nächste Nacht
+ * versucht es wieder. Danach prüft ein dritter Build das Ergebnis aller Entscheidungen gegen (b) (`recheck`). Zuletzt
+ * sind die strittigen Angebote früherer Nächte dran (`io/id-gate-disputes.ts`). Gibt die geänderten Zustände zurück;
+ * schreiben tut der Nachtlauf.
  */
 import type { OffersFile } from "../../../src/domain/schema.ts";
 import { disputedIn, isDue } from "../lib/disputed.ts";
 import type { CallRecord } from "../lib/extract.ts";
-import { expiredOf, gatedUnits, heldBack, type UnitLoss, unitLosses } from "../lib/id-gate.ts";
-import { decide } from "../lib/judge.ts";
+import { expiredOf, gatedUnits, heldBack, retiredSources, type UnitLoss, unitLosses } from "../lib/id-gate.ts";
+import { decide, type Verdict } from "../lib/judge.ts";
 import { holdUnit, isGated } from "../lib/refresh.ts";
 import type { IdGateEntry } from "../lib/report.ts";
 import {
@@ -161,6 +162,18 @@ async function judgeLosses(g: GateContext, gated: ReturnType<typeof gatedUnits>)
     for (const x of expiredOf(all, state, window)) allowed.add(x.id);
     const loss: UnitLoss = { ...rest, lost: all.filter((x) => !allowed.has(x.id)) };
     if (loss.lost.length === 0) continue;
+    const retired = retiredSources(o.prev[providerId]?.units[unit], state, o.catalog);
+    if (retired.length > 0 && !loss.crossUnit) {
+      const reason = `Sammelkalender nicht mehr im Katalog: ${retired.join(", ")}`;
+      // wie ein `entfallen` des Richters: Bis ein Build gelingt, bleiben die IDs gesperrt (`barredIn`)
+      for (const x of loss.lost) {
+        allowed.add(x.id);
+        dispute(g, loss, x, { askedOn: o.today, ended: "entfallen" });
+      }
+      const gone = loss.lost.map(({ id }): Verdict => ({ id, kind: "entfallen", reason }));
+      report(g, loss, { outcome: "uebernommen", ids: titled(loss.lost, gone) });
+      continue;
+    }
     if (loss.crossUnit) {
       for (const x of loss.lost) dispute(g, loss, x);
       const note = "Verlust über eine andere Einheit (vereinigt), heute kein Urteil möglich";

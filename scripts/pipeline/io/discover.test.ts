@@ -463,7 +463,7 @@ describe("runDiscover (Plan 0032, E7)", () => {
     const d = tempData();
     const file = join(d.dataDir, "providers.yaml");
     writeFileSync(file, readFileSync(file, "utf8").replace("adapter: frankenkids", "adapter: evtermine"));
-    const url = "https://www.evangelische-termine.de/veranstaltungen?vid=821&itemsPerPage=100";
+    const url = "https://www.evangelische-termine.de/veranstaltungen?vid=821&itemsPerPage=10000";
     const parish = assessOk("Gemeinde Gostenhof");
     const fakes: Fakes = {
       assess: {

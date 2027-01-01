@@ -69,7 +69,7 @@ import {
   kindOf,
   pageSignals,
 } from "../lib/site-crawl.ts";
-import { type CrawlScope, crawlScope, startsOf, umbrellaHosts } from "../lib/site-scope.ts";
+import { type CrawlScope, crawlScope, isBesideProfile, startsOf, umbrellaHosts } from "../lib/site-scope.ts";
 import { slots } from "../lib/slots.ts";
 import { PART_MAX_CHARS, splitInput } from "../lib/split.ts";
 import { adoptedOn, pageOfUnit, unitIdOf } from "../lib/units.ts";
@@ -363,7 +363,10 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
         .flatMap((p) => [p.url, ...(p.result.ok ? [p.result.finalUrl] : [])])
         .map(seiteKey),
     );
-    const old = (resume ? waitingOf(resume) : []).filter((url) => !settled.has(seiteKey(url)));
+    // neben dem Profil auf einer Plattform holt `exploreSite` nichts; ohne den Filter blieben sie für immer offen
+    const old = (resume ? waitingOf(resume) : []).filter(
+      (url) => !settled.has(seiteKey(url)) && !isBesideProfile(url, scope),
+    );
     const waiting = old.filter((url) => !skip(url));
     pagesOf.set(
       id,

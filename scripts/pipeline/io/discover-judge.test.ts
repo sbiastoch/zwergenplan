@@ -196,8 +196,8 @@ it("relatedIds: Nachbarn und Anbieter mit einer gemeinsamen Seite", () => {
   expect([...relatedIds(entry, [far, near, sharing])].sort()).toEqual(["gleiche-seite", "nebenan"]);
   // Im Kalender der Gemeinden zählt die Gemeinde, nicht der Pfad
   const at = (path: string) => [{ url: `https://www.evangelische-termine.de/${path}`, kind: "html", use: "termine" }];
-  const parish = { ...entry, programme: at("veranstaltungen?vid=566&itemsPerPage=100") } as typeof entry;
-  const [same, other] = ["ical?vid=566", "veranstaltungen?vid=567&itemsPerPage=100"].map(
+  const parish = { ...entry, programme: at("veranstaltungen?vid=566&itemsPerPage=10000") } as typeof entry;
+  const [same, other] = ["ical?vid=566", "veranstaltungen?vid=567&itemsPerPage=10000"].map(
     (path) => ({ ...far, id: path, programme: at(path) }) as typeof far,
   );
   expect([

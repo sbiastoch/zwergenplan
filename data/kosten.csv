@@ -177,3 +177,7 @@ datum,lauf,region,aufrufe,tokens_ein,tokens_aus,usd_schaetzung,abbruch,neue_anbi
 2027-01-01,nacht,oldenburg,4,79757,20149,0.1212,,0,1
 2027-01-01,pflege,potsdam,262,5703944,627122,2.5148,zeit,0,0
 2027-01-01,nacht,alle,64,1607982,268506,1.7602,,0,16
+2027-01-01,pflege,potsdam,359,7171836,1033181,10.7489,zeit,0,0
+2027-01-01,pflege,oldenburg,717,21909290,1734261,3.5998,zeit,0,1
+2027-01-01,nacht,oldenburg,3,31256,7275,0.0360,,0,1
+2027-01-01,pflege,potsdam,101,2076208,355138,3.9255,,0,0

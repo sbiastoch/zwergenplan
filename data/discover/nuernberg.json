@@ -36,6 +36,13 @@
    "anbieter": "musikfuechse",
    "grund": "Spiegelseite: Der Raumgeber nennt die Kraftshof-Kurse, die schon auf musikfuechse.com stehen.",
    "datum": "2027-01-01"
+  },
+  {
+   "id": "frankenkids-eventkalender",
+   "host": "frankenkids.de",
+   "name": "frankenkids",
+   "grund": "Kalender eines Verlags, wird nicht ausgelesen (Plan 0108)",
+   "datum": "2027-01-01"
   }
  ],
  "zurueckgestellt": [],

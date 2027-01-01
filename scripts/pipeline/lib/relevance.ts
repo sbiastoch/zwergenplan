@@ -14,6 +14,8 @@ const UNDER_THREE = new RegExp(
     String.raw`(?<![\d.,])[0-3]?\d\s*(?:[-–]\s*bis|[-–]|bis|und)\s*(?:ca\.\s*)?\d+[\s-]*monat`,
     String.raw`(?:bis|unter)\s*(?:zu\s*)?(?:ca\.\s*)?[1-3][\s-]*(?:jahr|jähr|j\.)`,
     String.raw`(?<!\p{L})ab\s*(?:ca\.\s*)?[012](?:[.,]\d)?[\s-]*(?:jahr|jähr|j\.)`,
+    // ohne Einheit nur direkt hinter den Kindern: „Kinder von 0-12 und deren Begleitpersonen“
+    String.raw`(?<!\p{L})kinder\p{L}*\s+(?:im\s+alter\s+)?(?:von|zwischen)\s*[012](?:[.,]5)?\s*(?:[-–]|bis|und)\s*\d+(?![\d.:])`,
   ].join("|"),
   "iu",
 );

@@ -1067,7 +1067,7 @@ describe("fetchInputs: mehrere Sammelkalender", () => {
   });
 
   it("ein Termin einer selbst aufgenommenen Gemeinde geht an niemanden, auch nicht ans Haus nebenan (Plan 0098, D1)", async () => {
-    const url = "https://www.evangelische-termine.de/veranstaltungen?vid=124&itemsPerPage=100";
+    const url = "https://www.evangelische-termine.de/veranstaltungen?vid=124&itemsPerPage=10000";
     const parish: Provider = {
       ...base,
       id: "gemeinde",

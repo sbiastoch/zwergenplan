@@ -1,6 +1,6 @@
 # ADR 0049 – Fundstellen statt Sondercode je Website
 
-Status: **angenommen** (2026-12-27, mit Plan 0071). Anlass ist der Einwand des Nutzers vom selben Tag: Eigener Code für einen Anbieter trägt nicht, wenn 20 bis 30 Städte dazukommen. Nachträge am selben Tag: Punkt 9, verschiedene Anzahl; Punkte 5 und 6, falscher Ort. Nachträge vom 2026-12-28: Punkt 5, ein Schuljahr begrenzt; Punkte 5 bis 7, fehlende und umgezogene Detailseiten. Nachtrag vom 2026-12-30: Punkt 5, die Kursseite prüft die Antwort. Nachträge vom 2026-12-31: Kurse hinter dem Horizont; ein Einbruch gilt erst an einem späteren Tag (Plan 0104). Nachtrag vom 2027-01-01: Punkt 5, fehlen bekannte Termine, fragt der Lauf nach (Plan 0103). Ergänzt durch ADR 0062 (2026-12-31, Plan 0098): Ein bestätigtes Urteil nimmt ein Angebot heraus, dessen Zeilen unverändert dastehen; `rereadFor` liest eine Seite von selbst einmal ganz neu. Geändert durch ADR 0065 (2026-12-31, Plan 0100): Fehlen Preis, Alter oder Plätze, fragt der Nachtlauf gezielt nach, ohne die Seite neu zu lesen.
+Status: **angenommen** (2026-12-27, mit Plan 0071). Anlass ist der Einwand des Nutzers vom selben Tag: Eigener Code für einen Anbieter trägt nicht, wenn 20 bis 30 Städte dazukommen. Nachträge am selben Tag: Punkt 9, verschiedene Anzahl; Punkte 5 und 6, falscher Ort. Nachträge vom 2026-12-28: Punkt 5, ein Schuljahr begrenzt; Punkte 5 bis 7, fehlende und umgezogene Detailseiten. Nachtrag vom 2026-12-30: Punkt 5, die Kursseite prüft die Antwort. Nachträge vom 2026-12-31: Kurse hinter dem Horizont; ein Einbruch gilt erst an einem späteren Tag (Plan 0104). Nachtrag vom 2027-01-01: Punkt 5, fehlen bekannte Termine, fragt der Lauf nach (Plan 0103); Punkt 1, Frankenkids entfällt (Plan 0108). Ergänzt durch ADR 0062 (2026-12-31, Plan 0098): Ein bestätigtes Urteil nimmt ein Angebot heraus, dessen Zeilen unverändert dastehen; `rereadFor` liest eine Seite von selbst einmal ganz neu. Geändert durch ADR 0065 (2026-12-31, Plan 0100): Fehlen Preis, Alter oder Plätze, fragt der Nachtlauf gezielt nach, ohne die Seite neu zu lesen.
 
 - **Ersetzt** ADR 0047 (fester Leser und Schlüssel des Anbieters).
 - **Ändert** ADR 0026, Punkt 2 und Konsequenzen: Gelesen wird, wenn auf der Seite etwas Neues steht, nicht mehr bei jedem anderen Eingabe-Hash. Eine Änderung an Prompt, Schema oder Modell liest von selbst nichts neu.
@@ -123,3 +123,11 @@ Ergänzt „Was unverändert dasteht, liest niemand neu“. Eine Lesung nimmt nu
 ## Nachtrag (2027-01-01, Plan 0103): Fehlen bekannte Termine, fragt der Lauf nach
 
 Ergänzt Punkt 5. Kommt zu einer Terminliste ein Block dazu, nennt das Modell manchmal nur dessen Termine, und die bekannten gingen verloren. Nennen die Zeilen des Angebots solche Tage noch, ist das deshalb ein Einwand (`stillStated` in `scripts/pipeline/lib/complaints.ts`). Nach der Nachbesserung gilt die Antwort. Dass Code die Termine selbst behält, ist verworfen: Er müsste jede Absage erkennen, egal wie sie formuliert ist, und drei Prüfungen fanden jedes Mal neue Lücken.
+
+## Nachtrag (2027-01-01, Plan 0108): Frankenkids entfällt
+
+Ergänzt Punkt 1. Der Nutzer hat entschieden, den Kalender von frankenkids.de nicht mehr auszulesen. Der Betreiber ist ein Verlag, der nichts zum Auslesen sagt. Seine Terminsammlung kann als Datenbank geschützt sein (§§ 87a, 87b UrhG), und wir entnahmen ihr jede Nacht alle Nürnberger Termine.
+
+- Der Katalogeintrag ist weg, und `frankenkids.de` steht unter `abgelehnt` (`data/discover/nuernberg.json`). Den Adapter löscht der zweite Schritt von Plan 0108, sobald kein gespeicherter Stand ihn mehr nennt. Von den beiden alten Ausnahmen bleibt dann nur `stadt-vk.ts`.
+- Zurück kommt Frankenkids nur mit Erlaubnis des Verlags, auch nicht als gewöhnliche Programmseite.
+- Folge: 9 von 563 Angeboten im Netz Nürnberg/Fürth gehen, darunter zwei offene Cafés ohne andere lesbare Quelle.

@@ -1222,6 +1222,22 @@ describe("Etappen (Plan 0104, E10)", () => {
     expect((await at(html("<p>Zurzeit kein Kurs</p>"))).offen).toEqual([]);
   });
 
+  it("ein Wartender neben dem Profil auf einer Plattform entfällt, der eigene Kurs darunter nicht", async () => {
+    const profile = "https://www.kikudoo.com/beispiel";
+    const own = `${profile}/courses/a`;
+    const s = site({ [HOME]: html("<p>Nichts</p>"), [URL_A]: KRABBEL, [profile]: html("<p>Profil</p>") });
+    const offen = [own, "https://www.kikudoo.com/fremd/courses/b"].map((url) => ({ url, score: 99 }));
+    const { run } = await pflege({
+      pages: {},
+      live: liveRepo().live,
+      catalog: withProgramme([{ url: profile, kind: "html", use: "termine" }]),
+      state: { ...emptyState("nuernberg"), erkundung: [going({ seit: TODAY, offen })] },
+      crawlFetch: () => async (url: string) =>
+        url === own ? { ok: false, url, reason: "HTTP 503", cost: 1, isTemporary: true } : s.crawlFetch()(url),
+    });
+    expect(run.states.nuernberg?.erkundung.flatMap((e) => e.offen.map((x) => x.url))).toEqual([own]);
+  });
+
   it("was die Suche dieses Laufs schon entschied, wird nicht noch einmal geholt", async () => {
     const gone = `${HOME}/weg`;
     const link = (url: string) => `<a href="${url}">Babymassage</a>`;

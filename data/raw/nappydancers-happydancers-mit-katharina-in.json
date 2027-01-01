@@ -71,7 +71,7 @@
    "inputHash": "b372ceac0aeb3e682d3bef636d985c4036273daec9741e576ec241c7e50dc819",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:41:55+01:00",
+   "checkedAt": "2027-01-01T18:11:54+01:00",
    "changedAt": "2026-12-29T21:25:58+01:00",
    "read": {
     "whole": "2026-12-29T21:25:58+01:00",
@@ -86,6 +86,67 @@
     }
    },
    "partsHash": "da9d3a86366471fd2c28f1fcd8eea34cec0654e2d38dac7bbe38c99f92a0d074"
+  },
+  "seite:https://www.kikudoo.com/nappydancers-happydancers-mit-katharina-in-oldenburg": {
+   "events": [
+    {
+     "providerId": "nappydancers-happydancers-mit-katharina-in",
+     "venueId": "nappydancers-happydancers-mit-katharina-in",
+     "title": "nappydancers® – Tanzen mit Bezugsperson, Di & Mi 15:30",
+     "summary": "Kleinkinder tanzen gemeinsam mit ihrer Bezugsperson zu eigens komponierter Musik. Buchbar nur, wenn online ein Kurs angeboten wird; sonst Eintrag auf der Warteliste.",
+     "category": "bewegung",
+     "topics": [
+      "tanz",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "13 € pro Kurseinheit (zzgl. einmalig 8 € für Socken bei erster Teilnahme)",
+     "url": "https://www.kikudoo.com/nappydancers-happydancers-mit-katharina-in-oldenburg",
+     "sourceUrl": "https://www.kikudoo.com/nappydancers-happydancers-mit-katharina-in-oldenburg",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung online über kikudoo; ist gerade kein Kurs online, Warteliste"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU",
+       "WE"
+      ],
+      "start": "15:30",
+      "from": "2027-01-01"
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    }
+   ],
+   "inputHash": "7cdd4d643f672a165a4aa114494b08f1c95a6d841525d8083884a508f9ed49fd",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T18:11:54+01:00",
+   "changedAt": "2027-01-01T18:11:54+01:00",
+   "read": {
+    "whole": "2027-01-01T18:11:54+01:00",
+    "until": "2028-01-01",
+    "excerpt": "58518b82e76eb16b",
+    "lines": "cB_ebswB7KFT5IolHTicimm-Js0LJkKinbN36T31JNbuq0hLajLYnYknILRYMl7s-dHe1mKm-mkG12taGsF2-Gkce65IolHTjf28Lv1B9bSXutV-94jE8RfseeXPIN1BKXTwoYaHL6yeIW7l0-vnbogDHebl9J-ve37dZlbREdTytYFBOV6ztHvcHoaVkjqtluljEa------",
+    "at": [
+     "9-10"
+    ]
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
   }
  },
  "places": [
@@ -121,6 +182,12 @@
    "places": {
     "on": "2026-12-31",
     "text": "4pxEJGjck4NH"
+   }
+  },
+  "uy9erytx": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "FIjv22MZL1CS"
    }
   }
  },

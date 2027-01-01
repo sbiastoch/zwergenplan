@@ -166,7 +166,7 @@ describe("rivalsOf", () => {
     const at = (path: string) => `https://www.evangelische-termine.de/${path}`;
     const shared = Array.from({ length: 30 }, (_, i) => provider(`a${i}`, { page: at(`ical?vid=${i + 1}`) }));
     const catalog = [...shared, provider("gemeinde", { page: at("ical?vid=566") })];
-    const parish = { ...entry, programme: [{ url: at("veranstaltungen?vid=566&itemsPerPage=100") }] };
+    const parish = { ...entry, programme: [{ url: at("veranstaltungen?vid=566&itemsPerPage=10000") }] };
     expect(rivalsOf(parish, catalog, [])[0]?.id).toBe("gemeinde");
   });
 
