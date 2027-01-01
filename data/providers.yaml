@@ -7420,6 +7420,10 @@
       kind: pdf
       use: termine
       auto: 2027-01-01
+    - url: https://buchung.olantis.com/de/course_blocks/details/6456/
+      kind: html
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: teilweise
   verified: 2026-12-29
