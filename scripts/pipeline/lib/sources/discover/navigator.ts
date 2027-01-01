@@ -5,7 +5,9 @@
  * - Ein Abruf: alle Angebote der Einrichtung (`searchredesign`). Die Schnittstelle verlangt eine Zahl; meldet sie mehr
  *   Angebote, als sie lieferte, folgt ein zweiter mit der gemeldeten (`largerLimit`; Plan 0102, Stufe 3).
  * - Nur Angebote für 0–3 (`alter` „0 bis 1 Jahre“ oder „1 bis 3 Jahre“) mit Lage in der bbox oder ohne Lage.
- * - Fund ist die Website des Anbieters, ohne sie die des Trägers (`AnbieterUrl` bzw. `TraegerUrl`), je Website einmal.
+ * - Fund ist die Website des Anbieters, ohne sie die des Trägers (`AnbieterUrl` bzw. `TraegerUrl`), ohne beide die des
+ *   Angebots (`AngebotUrl`), je Website einmal. Sportvereine tragen ihre Website oft nur dort ein. Arztpraxen zählen
+ *   nicht (`AngebotForm` nur „Medizinische Versorgung“).
  *   Genutzt werden nur Name, Website und Zahl der Angebote (Nutzerentscheid N2); Texte und Termine nicht.
  * - Die Anbieterliste (`fhianbieter/public`) lädt ihre Einträge seit 2026-12 per Skript nach und liefert ohne Browser
  *   keine Namen. Sie fehlt deshalb (Plan 0050, S4 – Umsetzung).
@@ -22,9 +24,13 @@ export const NAVIGATOR_LIMIT = 3000;
 const API = "https://www.fruehehilfen-online.nrw.de/fhiangebot/searchredesign";
 const UNDER_THREE = new Set(["0 bis 1 Jahre", "1 bis 3 Jahre"]);
 
+const MEDICAL = "Medizinische Versorgung";
+
 const text = z.string().nullish().catch(null);
 const Angebot = z.looseObject({
   AngebotName: text,
+  AngebotForm: text,
+  AngebotUrl: text,
   AnbieterName: text,
   AnbieterUrl: text,
   TraegerName: text,
@@ -77,18 +83,22 @@ export function navigatorFinds(
     const anbieterName = a.AnbieterName?.trim() || undefined;
     const traegerName = a.TraegerName?.trim() || undefined;
     if (a.alter.length > 0 && (anbieterName || traegerName)) usable++;
-    if (!a.alter.some((x) => UNDER_THREE.has(x.trim()))) continue;
+    if (!a.alter.some((x) => UNDER_THREE.has(x.trim())) || a.AngebotForm?.trim() === MEDICAL) continue;
     const lat = coord(a.AdGeoLat);
     const lon = coord(a.AdGeoLng);
     if (lat !== undefined && lon !== undefined && !inBounds({ lat, lon }, ctx.bbox)) continue;
     const anbieter = website(a.AnbieterUrl);
     const traeger = website(a.TraegerUrl);
+    const angebot = website(a.AngebotUrl);
+    const anyName = anbieterName ?? traegerName;
     const pick =
       anbieter && anbieterName
         ? { url: anbieter, name: anbieterName }
         : traeger && traegerName
           ? { url: traeger, name: traegerName }
-          : undefined;
+          : angebot && anyName && !anbieter && !traeger
+            ? { url: angebot, name: anyName }
+            : undefined;
     const key = pick ? normalizeUrl(pick.url) : undefined;
     if (!pick || !key) continue;
     const { name } = pick;

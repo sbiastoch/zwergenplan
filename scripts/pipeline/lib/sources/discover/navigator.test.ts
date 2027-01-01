@@ -89,6 +89,19 @@ describe("Familien-Navigator (Plan 0050, E2)", () => {
     });
   });
 
+  it("ohne Website von Anbieter und Träger zählt die des Angebots, eine Arztpraxis nicht", () => {
+    const urls = (over: Record<string, unknown>) =>
+      navigatorFinds(one({ AnbieterName: "SV Beispiel", ...over }), ctx).finds.map((f) => [f.name, f.url]);
+    const AngebotUrl = "http://www.sv-beispiel.example.net";
+    expect(urls({ AngebotUrl })).toEqual([["SV Beispiel", AngebotUrl]]);
+    expect(urls({ AngebotUrl, AnbieterName: "", TraegerName: "Träger" })).toEqual([["Träger", AngebotUrl]]);
+    expect(urls({ AngebotUrl, AnbieterUrl: "https://verein.example.net/" })).toEqual([
+      ["SV Beispiel", "https://verein.example.net/"],
+    ]);
+    expect(urls({ AngebotUrl, AngebotForm: "Medizinische Versorgung" })).toEqual([]);
+    expect(urls({ AngebotUrl, AngebotForm: "Beratung, Medizinische Versorgung" })).toHaveLength(1);
+  });
+
   it("Website und Name gehören zusammen: Anbieter-URL ohne Anbieternamen nimmt den Träger (Arch-Review S4, Minor 2)", () => {
     const r = navigatorFinds(
       one({
