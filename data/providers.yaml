@@ -6724,6 +6724,10 @@
     - url: https://www.hebamme-potsdam.de/kurs/pekip/
       kind: html
       use: termine
+    - url: https://www.hebamme-potsdam.de/kurs/rueckbildungsgymnastik/
+      kind: html
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: unbekannt
   verified: 2026-12-30
