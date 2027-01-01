@@ -6,7 +6,7 @@
 import { slug } from "../../../src/domain/ids.ts";
 import { type SaidChanges as Changes, knownLabel, newLabel, type ReadAnswer } from "./answer.ts";
 import { type AbsentDetails, detailOf, detailsWhere, pageBeside, placeDetails } from "./details.ts";
-import { describesCourse, namesSlot, slotsOf } from "./evidence.ts";
+import { describesCourse, namesSlot, slotsOf, stillListed } from "./evidence.ts";
 import { ADDRESS, isAddressList } from "./lines.ts";
 import { markOf, marksOfDates, ownAvailability } from "./list-status.ts";
 import { datesUntil } from "./passages.ts";
@@ -133,15 +133,20 @@ const union = (lists: ReadonlyArray<readonly number[]>) => [...new Set(lists.fla
 const mergeChanges = (list: readonly Changes[]): Changes => Object.assign({}, ...[...list].reverse());
 
 /**
- * Manche Seite streicht den heutigen Termin schon am Morgen (gemessen: bei 3 von 19 geänderten Terminlisten). Dieselbe
- * Liste, also mindestens ein gemeinsamer Termin, behält deshalb, was bis heute bekannt war
+ * Was eine neue Terminliste vom Bekannten behält: bis heute alles, wenn es dieselbe ist, also mindestens einen Termin
+ * teilt, denn manche Seite streicht den heutigen schon am Morgen (gemessen: bei 3 von 19 geänderten). Danach, was die
+ * Zeilen des Angebots (`rows`) noch nennen: Kommt ein Block dazu, nennt die Antwort manchmal nur den (gemessen: sieben
+ * Termine weg, die weiter dastanden). Nennt sie den Tag mit anderer Uhrzeit, gilt sie
  */
-function withEarlier(next: Changes["schedule"], before: RawEvent["schedule"] | undefined, today: string) {
-  if (next?.kind !== "dates" || before?.kind !== "dates") return undefined;
+function withKept(next: Changes["schedule"], before: RawEvent["schedule"], rows: readonly string[], today: string) {
+  if (next?.kind !== "dates" || before.kind !== "dates") return undefined;
   const starts = new Set(next.dates.map((d) => d.start));
-  if (!before.dates.some((d) => starts.has(d.start))) return undefined;
-  const earlier = datesUntil(before, today).filter((d) => !starts.has(d.start));
-  return { kind: next.kind, dates: [...earlier, ...next.dates].sort((a, b) => a.start.localeCompare(b.start)) };
+  const days = new Set([...starts].map((start) => start.slice(0, 10)));
+  const isSame = before.dates.some((d) => starts.has(d.start));
+  const past = isSame ? datesUntil(before, today).filter((d) => !starts.has(d.start)) : [];
+  const others = before.dates.filter((d) => !past.includes(d) && !days.has(d.start.slice(0, 10)));
+  const dates = [...past, ...stillListed(others, rows), ...next.dates];
+  return { kind: next.kind, dates: dates.sort((a, b) => a.start.localeCompare(b.start)) };
 }
 
 /**
@@ -496,6 +501,9 @@ export function compose(given: readonly ReadAnswer[], reading: Reading, ctx: Com
     const minutes = statedMinutes(all) ?? (known && minutesOf(known));
     return { schedule: lasting(counted, minutes), isUnstated, taken: takenOver(said, whole) };
   };
+  /** Liest der Lauf die Seite auf Verlangen neu, zählt nur, was die Antwort nennt */
+  const keep = (before: RawEvent, { schedule, url = before.url }: Changes, lines: readonly number[]) =>
+    withKept(schedule, before.schedule, reading.isReread ? [] : ownTexts(lines, url).join("\n").split("\n"), today);
   /** Termine aus einem Kalender gelten, wie sie dort stehen; was die Seite davon schon weglässt, bleibt am Angebot */
   const withDates = (offer: Fields, changes: Changes, lines: readonly number[], before?: RawEvent): Changes => {
     const said = Object.assign({}, offer, changes);
@@ -506,7 +514,7 @@ export function compose(given: readonly ReadAnswer[], reading: Reading, ctx: Com
       return { ...changes, schedule: rule };
     const schedule = listed
       ? source.schedule(lines, before && datesUntil(before.schedule, today))
-      : withEarlier(changes.schedule, before?.schedule, today);
+      : before && keep(before, changes, lines);
     return schedule ? { ...changes, schedule } : changes;
   };
 
@@ -686,7 +694,9 @@ export function compose(given: readonly ReadAnswer[], reading: Reading, ctx: Com
       if (news.length > 0) {
         // Die neue Zeile gehört ab jetzt dazu: Sie belegt die Änderung, und fällt sie weg, fragt der Lauf wieder nach
         const lines = union([standsAt, ...news.map((r) => r.lines.filter(isFresh))]);
-        const changes = mergeChanges(news.map((r) => r.changes));
+        const said = mergeChanges(news.map((r) => r.changes));
+        const schedule = keep(event, said, lines);
+        const changes = schedule ? { ...said, schedule } : said;
         return place(label, lines, event, "bekannt", { ...at, ...changes }, farOff(news));
       }
       // Wendet die Antwort den Satz zu den Ferien an, nennt aber seine Zeile nicht, soll das Modell sie nachtragen

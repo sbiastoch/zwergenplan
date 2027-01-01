@@ -217,6 +217,12 @@ Abgelehnt:
 
 **Danach auf den neun Websites:** dieselben Listenenden und Textlängen wie vorher. Kunstpalast antwortete diesmal mit 403.
 
+## Nachtrag 1 (2027-01-01): Neue Folgeseiten verdrängten bekannte Termine
+
+Im ersten Nachtlauf mit Folgeseiten verlor „griffbereitMINI“ der AGB Düsseldorf die Termine vom 11.1. bis 22.2. Sie standen weiter auf der ersten Seite. Auf den neuen Seiten kam ein Block ab März dazu, das Modell ordnete ihn dem bekannten Angebot zu und nannte nur dessen Termine, und der Code ersetzte die bekannten.
+
+Seitdem behält eine neue Terminliste jeden bekannten Termin, den die Zeilen des Angebots noch mit Tag und Uhrzeit nennen und nicht absagen (`stillListed`, `lib/evidence.ts`; `withKept`, `lib/compose.ts`). Liest der Lauf die Seite auf Verlangen neu, zählt allein die Antwort. Ein Vergleich aller Stände seit dem 29.12. in allen vier Netzen fand keinen zweiten Anbieter mit diesem Verlust.
+
 ## Risiken
 
 - **Ein Klick löst etwas aus.** Gedrückt wird nur, was wie eine Blätterleiste oder „Weitere … laden“ beschriftet ist, nie ein Knopf, der ein Formular absendet (Ausnahme: Blätterleiste mit `get`).

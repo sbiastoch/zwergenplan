@@ -7,7 +7,7 @@ import { weekdayName } from "../../../src/domain/labels.ts";
 import { addDays, daysBetween, isoWeekday } from "../../../src/domain/time.ts";
 import type { RawEvent } from "./raw.ts";
 import { type ExpandWindow, expandSchedule, WEEKDAYS } from "./schedule.ts";
-import { clausesOff, pausesOf } from "./text-breaks.ts";
+import { clausesOff, namesPause, pausesOf } from "./text-breaks.ts";
 import {
   inBerlinTime,
   inStatedSpan,
@@ -171,6 +171,30 @@ export function earlierDays(e: Pick<RawEvent, "schedule" | "format">, source: st
   return [...statedDays(slots.join("\n"))]
     .filter((d) => d.length === 10 && d < today && daysBetween(d, today) <= YEAR)
     .sort();
+}
+
+type Dates = Extract<RawEvent["schedule"], { kind: "dates" }>["dates"];
+const CALLED_OFF = /abgesagt|verschoben|verlegt|storniert|ausgefallen/iu;
+/** Weiter weg von ihrem Tag gehören Uhrzeit und Absage zu etwas anderem */
+const BESIDE = 5;
+
+/**
+ * Welche dieser Termine nennen die Zeilen noch, mit Tag und Uhrzeit und ohne Absage? Was zu einem Tag gehört, reicht bis
+ * zur nächsten Zeile, die einen nennt
+ */
+export function stillListed(dates: Dates, rows: readonly string[]): Dates {
+  const days = rows.map(statedDays);
+  const isFree = (i: number) => days[i]?.size === 0;
+  const beside = (at: number) => {
+    let [from, to] = [at, at];
+    while (at - from < BESIDE && isFree(from - 1)) from--;
+    while (to - at < BESIDE && isFree(to + 1)) to++;
+    return rows.slice(from, to + 1).join("\n");
+  };
+  return dates.filter(({ start }) => {
+    const places = days.flatMap((stated, i) => (namesDate(stated, start.slice(0, 10)) ? [beside(i)] : []));
+    return places.some((t) => statedClocks(t).has(start.slice(11, 16)) && !CALLED_OFF.test(t) && !namesPause(t));
+  });
 }
 
 /** Länger zählt niemand die Termine einer Reihe */

@@ -1574,10 +1574,49 @@ describe("compose: Die Seite streicht den heutigen Termin schon am Morgen", () =
 
   it("ohne gemeinsamen Termin ist es eine andere Liste, und was danach fehlt, ist abgesagt", () => {
     expect(datesAfter(days("10-12T11:00"))).toEqual(days("10-12T11:00"));
-    const next = days("10-05T10:00", "10-12T10:00", "10-19T10:00");
+    const next = days("10-05T10:00", "10-14T10:00", "10-19T10:00");
     const reading = followUp(PAGE, now, [{ event: { ...event, schedule: next }, at: [[3, 4]] }]);
     const r = run(reading, answer({ known: { 0: changed("3-4", { schedule: days("10-19T10:00") }) } }));
     expect(r.offers[0]?.event.schedule).toEqual(days("10-05T10:00", "10-19T10:00"));
+  });
+});
+
+describe("compose: Die Liste bekommt neue Termine, die bekannten stehen weiter da", () => {
+  const days = (...starts: string[]): RawEvent["schedule"] => ({
+    kind: "dates",
+    dates: starts.map((start) => ({ start: `2026-${start}` })),
+  });
+  const entry = (day: string) => ["Babyrunde", `${day}26, 9 Uhr`, "Kostenfrei"];
+  const PAGE = [...HEAD, ...entry("12.10."), ...entry("19.10.")];
+  const event = rawEvent("Babyrunde", { schedule: days("10-12T09:00", "10-19T09:00") });
+  const NEW = days("10-26T09:00", "11-02T09:00");
+  const datesAfter = (now: readonly string[], lines: string, extra: Partial<Reading> = {}) => {
+    const reading = { ...followUp(PAGE, now, [{ event, at: [[3, 8]] }]), ...extra };
+    return run(reading, answer({ known: { 0: changed(lines, { schedule: NEW }) } })).offers[0]?.event.schedule;
+  };
+  const more = [...entry("26.10."), ...entry("2.11.")];
+
+  it("nennt die Antwort nur die neuen, bleiben die bekannten trotzdem", () => {
+    const all = days("10-12T09:00", "10-19T09:00", "10-26T09:00", "11-02T09:00");
+    expect(datesAfter([...PAGE, ...more], "3-14")).toEqual(all);
+    // Steht der neue Block weiter weg, gilt ihre Stelle als unverändert
+    const before = [...PAGE, "Unser Haus"];
+    const reading = followUp(before, [...before, ...more], [{ event, at: [[3, 8]] }]);
+    const r = run(reading, answer({ known: { 0: changed("10-15", { schedule: NEW }) } }));
+    expect(r.offers[0]).toMatchObject({ event: { schedule: all }, lines: [3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15] });
+  });
+
+  it("außer einer ist abgesagt oder steht nicht mehr da", () => {
+    const rest = days("10-12T09:00", "10-26T09:00", "11-02T09:00");
+    for (const off of ["Entfällt!", "Dieser Termin ist leider abgesagt"])
+      expect(datesAfter([...PAGE.slice(0, 7), off, ...more], "3-14")).toEqual(rest);
+    expect(datesAfter([...PAGE.slice(0, 5), ...more], "3-11")).toEqual(rest);
+  });
+
+  it("außer die Uhrzeit ist eine andere, oder die Seite wird ganz neu gelesen", () => {
+    const later = [...PAGE, ...more].map((l) => l.replace("9 Uhr", "11 Uhr"));
+    expect(datesAfter(later, "3-14")).toEqual(NEW);
+    expect(datesAfter([...PAGE, ...more], "3-14", { isReread: true })).toEqual(NEW);
   });
 });
 
