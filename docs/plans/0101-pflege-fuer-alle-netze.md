@@ -67,8 +67,24 @@ Es gilt `pnpm verify`. E2E entfällt (Workflow, Pipeline, Doku), ebenso `/browse
 | Lauf | Netz | Geprüft | Angehängt | Dauer |
 |---|---|---|---|---|
 | 53000676573 (2026-12-31) | vgn | 14 von 74 Anbietern | 0 Seiten | 302 Min., Ende „zeit“ |
+| 53049278362 (2026-12-31) | vgn | 74 von 74 Anbietern | 11 Seiten | 258 Min., Ende „zeit“, 28 Websites noch nicht zu Ende erkundet |
 
 Der Lauf brachte nichts. Eine Gemeinde verlinkt einen Download ohne Dateiendung (`?sdm_process_download=1`), dahinter liegt ein PDF mit 3,7 MB. Der Seitenfinder zerlegte es als HTML, und das hielt den ganzen Prozess an, über drei Stunden ohne eine Zeile im Log. Seit `a66a9745` erkennt er Dateien am Inhalt: Ein PDF wird gelesen, alles andere übergangen. Zur Kontrolle liefen die 13 Websites, die damals offen waren, noch einmal: gut 1.200 Seiten in 400 Sekunden, kein Stillstand.
+
+**Pflege `vgn` 53049278362**, jede angehängte Seite gegen die Website geprüft:
+
+| Anbieter | Neu | Urteil |
+|---|---|---|
+| atv-1873-frankonia (2 Seiten) | vier Gruppen Eltern-Kind-Turnen, 1 bis 3 Jahre | richtig |
+| ev-eibach | Café Eibach, Krabbelgottesdienst, Krabbelgruppe ab 1 Jahr (Heft Dez./Jan.) | richtig |
+| ev-melanchthon-ziegelstein | Miniclub mittwochs, im Heft als „NEU“, und Kinderfasching (Heft Dez. bis Feb.) | richtig |
+| ev-suedstadt-krabbelgruppen | Mutter/Vater-Kind-Gruppe freitags (Heft Aug./Sept.) | richtig, steht auch im Heft Dez./Jan. |
+| studio-herzschlag (3 Seiten) | Pilates mit Kleinkind, Carry Dance, Eltern-Kind-Tanz | richtig |
+| dance-maxx-nuernberg | Eltern-Kind-Tanz in Altdorf | steht so da, Altdorf liegt außerhalb des Gebiets |
+| ev-langwasser-miniclubs | Krabbelgruppe im Eck-Café (Heft Aug.) | **falsch**: Ihre Leiterin wurde im Juli verabschiedet, die Hefte ab Oktober nennen die Gruppe nicht mehr |
+| ev-emmaus-gartenstadt | Maxi-Club (Heft Juli bis Sept.) | **falsch**: Das Heft Okt./Nov. nennt ihn nicht mehr |
+
+Beide falschen stammen aus einer älteren Ausgabe, obwohl es eine neuere gab. Die von Langwasser hatte eine frühere Pflege am selben Tag schon gelesen; die von Emmaus stand noch in der Warteschlange. Ursache und Vorschlag: `docs/ideas.md`, „Von einer Heftreihe zählt die neueste Ausgabe“.
 
 ## Review (2026-12-31) – Verdict: Freigabe mit Änderungen
 
