@@ -126,8 +126,11 @@ Bestand danach 822 → 855 und 121 → 129, keine ID verloren. Die Januartermine
 | ganze Rubriken großer Häuser fehlten | Rubrikenlisten der Kursportale | efa (5), ASG (4), AWO (Schwimmen), DRK, Kaiserswerther, dazu ein eigener Anbieter für die Familienzentren der Diakonie |
 | Sportvereine mit Eltern-Kind-Turnen | Vereinssuche des Landessportbunds NRW, Broschüre „kids aktiv“ der Stadt Nürnberg, Vereinskompass Oldenburg, Vereine in Stadt und Landkreis Fürth | 7 in Düsseldorf, 6 in Nürnberg, 5 in Fürth, 8 in Oldenburg |
 | Einträge im Familien-Navigator ohne eigene Website | Feld `AngebotUrl` | die Quelle `navigator` nutzt es seit `980babae` |
+| Treffs, die nur eine Sammelseite nennt | Oldenburger Liste der Elterncafés, Potsdamer Familienmagazin POLA, Familieninfo der Stadt Fürth, Familienportal des Landkreises Fürth | Oldenburg: Cafés an sieben weiteren Orten beim Stadtteiltreff Kreyenbrück; Potsdam: POLA als Verzeichnis, Babykonzerte des Nikolaisaals; Fürth: Familieninfo als Verzeichnis, Anbieter in Arbeit |
 
 Die Websuche des Entdeckens kennt den Begriff „Eltern-Kind-Turnen“ und fand diese Vereine trotzdem nicht: Ihre Trefferliste nennt vor allem Portale. Vorschlag für die Dauer: `docs/ideas.md`, „Vereinsverzeichnisse als Quelle des Entdeckens“.
+
+In Fürth kam dazu, dass das Entdecken zuletzt im Oktober 2026 live lief: 16 zurückgestellte Funde waren seit dem 7.12.2026 wieder fällig, und niemand prüfte sie. Einen Zeitplan hat nur die Pflege; der Monatslauf des Entdeckens ist Teil von Plan 0098. Ein eng benannter Anbieter verliert außerdem die Gruppen anderer Träger, die auf seiner Sammelseite stehen.
 
 Nicht übernommen: Treffs, deren Zeiten nur im Familien-Navigator stehen (städtische Familienzentren in Düsseldorf). Dessen Texte und Termine nutzen wir nicht (Plan 0042, N1 und N2).
 
