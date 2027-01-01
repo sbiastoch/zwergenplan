@@ -7004,6 +7004,11 @@
     - url: https://www.kikudoo.com/nappydancers-happydancers-mit-katharina-in-oldenburg
       kind: html
       use: info
+    - url: https://www.kikudoo.com/nappydancers-happydancers-mit-katharina-in-oldenburg
+      kind: html
+      render: browser
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: teilweise
   verified: 2026-12-29
