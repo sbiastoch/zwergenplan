@@ -382,10 +382,14 @@ export async function runAdmissions(o: AdmissionsOptions): Promise<AdmissionsRes
         const unitOfOffer = (x: Offer) => stock.unitOf[stock.report.origins[x.id] ?? ""];
         const judgedOn = (x: Offer) =>
           eventsIn(units[unitOfOffer(x) ?? ""]).find((e) => isAdmitted(e) && carries(e, x, window))?.verdict?.on;
+        const present = new Set([...known, ...stock.ids]);
+        // Ein neuer Anbieter steht noch nicht in der Vornacht, sein Kurs aber heute: kein Grund, neu zu fragen
+        if (state.events.some((e) => e.verdict?.against !== undefined && !present.has(e.verdict.against)))
+          for (const x of network.offers(id)) present.add(x.id);
         const due = dueEvents({
           events: state.events,
           offers,
-          present: new Set([...known, ...stock.ids]),
+          present,
           window,
           judgedOn,
           isUnseen: (e) => o.isUnseen(id, unitId, e),

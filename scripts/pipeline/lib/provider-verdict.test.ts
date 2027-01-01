@@ -155,6 +155,11 @@ describe("rivalsOf", () => {
     const ids = rivalsOf(both, catalog, []).map((r) => r.id);
     expect(ids.slice(0, 4)).toEqual(["website", "x-name", "x-ort", "a0"]);
     expect(ids).toHaveLength(20);
+    // fünf auf einem Host sind noch eine Spur, sechs nicht mehr
+    const order = (n: number) =>
+      rivalsOf(both, [...shared.slice(0, n), provider("x-name", { name: "Tonleiter" })], []).map((r) => r.id);
+    expect(order(5).at(-1)).toBe("x-name");
+    expect(order(6)[0]).toBe("x-name");
   });
 
   it("ordnet nach Programmseite, Host, Name und Ort und lässt Fremde weg", () => {

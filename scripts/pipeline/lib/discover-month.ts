@@ -49,8 +49,12 @@ export function withDoneOf(s: DiscoverState, before: DiscoverState | undefined):
   return { ...rest, ...(before?.entdeckt ? { entdeckt: before.entdeckt } : {}) };
 }
 
+/** So nennt eine Ablehnung, wer denselben Kurs schon hat */
+export const alsoAt = (providerId: string) => `(auch bei ${providerId})`;
+
 /**
- * Aufnahmen, die das Größenbudget verwarf, warten als Klärfall des Laufs, ebenso was heute als Dublette von ihnen ruht.
+ * Aufnahmen, die das Größenbudget verwarf, warten als Klärfall des Laufs, ebenso was heute ihretwegen ruht: als Dublette
+ * oder weil sie denselben Kurs hatten.
  * `s` selbst, wenn die Region davon nichts hat
  */
 export function withoutAdopted(
@@ -60,7 +64,8 @@ export function withoutAdopted(
   today: string,
 ): DiscoverState {
   const isFreed = (z: DiscoverState["zurueckgestellt"][number]) =>
-    z.datum === today && adopted.some((a) => z.grund.startsWith(`Dublette von ${a.id} (`));
+    z.datum === today &&
+    adopted.some((a) => z.grund.startsWith(`Dublette von ${a.id} (`) || z.grund.includes(alsoAt(a.id)));
   const freed = s.zurueckgestellt.filter(isFreed);
   const finds = [
     ...adopted.filter((a) => a.region === s.region).map((a) => a.find),

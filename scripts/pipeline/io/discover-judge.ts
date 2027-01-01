@@ -8,6 +8,8 @@ import type { Anbieter, Offer, Provider } from "../../../src/domain/schema.ts";
 import { berlinIsoDate } from "../../../src/domain/time.ts";
 import { neighborIds, placeText, shownOffer, twinsOf } from "../lib/admission-input.ts";
 import { buildFromState, nightlyWindow } from "../lib/build-offers.ts";
+import { alsoAt } from "../lib/discover-month.ts";
+import { disputedIn } from "../lib/disputed.ts";
 import type { CallRecord } from "../lib/extract.ts";
 import type { FetchedProvider } from "../lib/fetch.ts";
 import { type ProviderInput, rivalsOf } from "../lib/provider-verdict.ts";
@@ -47,6 +49,16 @@ interface JudgeContext {
   /** „Jetzt“ mit Offset */
   now: string;
   freeDays: Readonly<Record<string, string>>;
+}
+
+/** Bestand zum Vergleich; ohne strittige Angebote (ADR 0067), denn sie können bald gehen, und ohne Ausgeblendete */
+export function stockOf(
+  offers: readonly Offer[],
+  raws: Readonly<Record<string, ProviderRaw>>,
+  hidden: ReadonlySet<string>,
+): Offer[] {
+  const disputed = disputedIn(raws);
+  return offers.filter((x) => !hidden.has(x.providerId) && !disputed.has(x.id));
 }
 
 /** Der gemerkte Auszug zum heutigen Eintrag: Sonst läse die nächste Nacht jede Seite neu, und ihre Urteile wären weg */
@@ -146,6 +158,7 @@ export async function judgeEntry(
   const units: Record<string, UnitState> = {};
   const notes: string[] = [];
   const reasons: string[] = [];
+  const rivals = new Set<string>();
   // Auch eine heute gestörte Seite ist eine offene Frage: Allein trägt sie den Anbieter nicht
   let [isWaiting, isOpen] = [false, o.keep.size > 0];
   for (const g of entry.programme.filter((x) => x.use === "termine")) {
@@ -203,8 +216,14 @@ export async function judgeEntry(
     if (isWanted || (isUnfinished && decision.left === "wartet")) {
       if (!isWanted) isWaiting = true;
       kept.add(g.url);
-      units[unitId] = { ...withVerdicts(state, decided), auto: autoOf(undefined, today) };
+      const open = { on: today, ...(decision.left === "gescheitert" ? { failed: true as const } : {}) };
+      const auto = { ...autoOf(undefined, today), ...(decision.left ? { open } : {}) };
+      units[unitId] = { ...withVerdicts(state, decided), auto };
       continue;
+    }
+    for (const { verdict } of decided) {
+      const other = verdict.kind === "fremd" ? o.stock.find((x) => x.id === verdict.against) : undefined;
+      if (other) rivals.add(other.providerId);
     }
     const why = decided.map((d) => {
       const { title } = state.events[d.index] ?? { title: "" };
@@ -223,7 +242,8 @@ export async function judgeEntry(
     const raw = withExcerpts(final, { ...o.raw, units });
     return { kind: "ja", entry: final, raw, offers, notes, ...(open ? { open } : {}) };
   }
-  const grund = `kein Angebot aufgenommen: ${reasons.slice(0, 5).join("; ") || "keine Seite beurteilt"}`;
+  const why = reasons.slice(0, 5).join("; ") || "keine Seite beurteilt";
+  const grund = [`kein Angebot aufgenommen: ${why}`, ...[...rivals].map(alsoAt)].join(" ");
   return { kind: "nein", grund, ...(open ? { klaer: open } : {}) };
 }
 

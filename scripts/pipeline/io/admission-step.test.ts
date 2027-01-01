@@ -213,7 +213,14 @@ function world(...more: string[]) {
   }
   /** Stand eines anderen Anbieters, den dieser Lauf nicht abruft */
   const others = (id: string, raw: ProviderRaw) => writeRaw(join(dataDir, "raw"), id, raw);
-  return { night, others };
+  /** der Stand gleich nach der Aufnahme dieses Anbieters: Seine Lesung liegt vor, gebaut ist sie noch nicht */
+  const unbuilt = (id: string) => {
+    const path = join(dataDir, "offers.json");
+    const file = JSON.parse(readFileSync(path, "utf8"));
+    const offers = file.offers.filter((x: { providerId: string }) => x.providerId !== id);
+    writeFileSync(path, JSON.stringify({ ...file, offers }));
+  };
+  return { night, others, unbuilt };
 }
 
 describe("Aufnahme im Nachtlauf (Plan 0098, P3)", () => {
@@ -286,6 +293,16 @@ describe("Aufnahme im Nachtlauf (Plan 0098, P3)", () => {
       const four = await night({ day: 3 });
       expect([four.asked, four.twins]).toEqual([[["Klangwiese"]], []]);
       expect(four.titles).toContain("Klangwiese");
+    });
+
+    it("fragt nicht neu, wenn der andere gerade erst aufgenommen und noch nicht gebaut ist", async () => {
+      const { night, others, unbuilt } = world();
+      others(LIBRARY, atLibrary(klang));
+      const one = await night({ day: 0, first: { Klangwiese: "fremd" } });
+      unbuilt(LIBRARY);
+      const two = await night({ day: 1 });
+      expect([two.asked, two.titles]).toEqual([[], ["Offener Krabbeltreff"]]);
+      expect(two.at(LIBRARY)[0]?.id).toBe(one.verdicts["Klangwiese"]?.against);
     });
 
     /** derselbe Kurs, von der angehängten Seite der Bibliothek gelesen */

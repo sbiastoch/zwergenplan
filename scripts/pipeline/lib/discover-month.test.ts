@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { byAge, isDone, unfinishedRed, withDoneOf, withoutAdopted } from "./discover-month.ts";
+import { alsoAt, byAge, isDone, unfinishedRed, withDoneOf, withoutAdopted } from "./discover-month.ts";
 import { type DiscoverState, emptyState } from "./discover-state.ts";
 
 const TODAY = "2027-03-04";
@@ -70,16 +70,24 @@ describe("Monatslauf (Plan 0098, D4)", () => {
       rest("a", "Dublette von zwerge-fuerth (gleiche Programmseiten)"),
       rest("b", "Dublette von zwerge (gleicher Name)", "2027-02-01"),
       rest("c", "nur Erwachsene"),
+      rest("e", `kein Angebot aufgenommen: … ${alsoAt("zwerge-fuerth")}`),
     ];
     const out = withoutAdopted(
-      { ...at(), zurueckgestellt: [...keep, rest("d", "Dublette von zwerge (gleicher Name)")] },
+      {
+        ...at(),
+        zurueckgestellt: [
+          ...keep,
+          rest("d", "Dublette von zwerge (gleicher Name)"),
+          rest("f", `kein Angebot ${alsoAt("zwerge")}`),
+        ],
+      },
       adopted,
       "Budget rot",
       TODAY,
     );
     expect(out.zurueckgestellt).toEqual(keep);
     // die Aufnahme selbst gehört der anderen Region
-    expect(out.klaerfaelle.map((k) => k.url)).toEqual(["https://d.example.net/"]);
+    expect(out.klaerfaelle.map((k) => k.url)).toEqual(["https://d.example.net/", "https://f.example.net/"]);
     const other = { ...at(), zurueckgestellt: keep };
     expect(withoutAdopted(other, adopted, "Budget rot", TODAY)).toBe(other);
   });

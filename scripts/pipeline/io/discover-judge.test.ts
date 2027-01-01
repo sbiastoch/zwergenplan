@@ -8,7 +8,7 @@ import type { FetchedProvider } from "../lib/fetch.ts";
 import type { ProviderRaw, UnitState } from "../lib/raw.ts";
 import { rawEvent } from "../lib/test-events.ts";
 import type { Instances } from "./admission-step.ts";
-import { isAffectedBy, judgeEntry, relatedIds } from "./discover-judge.ts";
+import { isAffectedBy, judgeEntry, relatedIds, stockOf } from "./discover-judge.ts";
 
 const catalog = ProvidersFile.parse(
   parse(readFileSync(new URL("../../../tests/fixtures/providers.yaml", import.meta.url), "utf8")),
@@ -45,6 +45,7 @@ async function judge(
     admit?: (title: string) => Answer;
     appeal?: (title: string) => Ruling;
     left?: number;
+    mayAppeal?: boolean;
     keep?: string[];
     stock?: Offer[];
   } = {},
@@ -65,7 +66,7 @@ async function judge(
     },
     signal: new AbortController().signal,
     mayAdmit: () => left-- > 0,
-    mayAppeal: () => true,
+    mayAppeal: () => o.mayAppeal ?? true,
   };
   const result = await judgeEntry({
     entry,
@@ -139,6 +140,18 @@ describe("judgeEntry (Plan 0098, D1)", () => {
     expect(seen[0]?.candidates[0]?.twins?.map((t) => t.id)).toEqual([same.id]);
     expect(seen[1]?.candidates[0]?.twins).toBeUndefined();
     expect(pagesOf(result)).toEqual([B]);
+    const { result: none } = await judge({ stock: [same], admit: (t) => (t === "PEKiP" ? wrong() : foreign()) });
+    expect(none).toMatchObject({ kind: "nein", grund: expect.stringMatching(/ \(auch bei anderswo\)$/) });
+  });
+
+  it("fehlt nur die zweite Instanz, wartet die Seite ab heute auf sie", async () => {
+    const { result } = await judge({
+      mayAppeal: false,
+      admit: (t) => (t === "PEKiP" ? unsure() : { kind: "neu", reason: "" }),
+    });
+    if (result.kind !== "ja") throw new Error("nicht aufgenommen");
+    expect(result.raw.units[`seite:${A}`]?.auto?.open).toBeUndefined();
+    expect(result.raw.units[`seite:${B}`]?.auto?.open).toEqual({ on: "2026-10-11" });
   });
 
   it("Limit beendet den Lauf", async () => {
@@ -158,11 +171,22 @@ it("isAffectedBy: auch derselbe Kurs einer fernen Aufnahme, sonst nur Nachbarn",
   const geo = { lat: 49.3, lon: 11.2 };
   const far = { ...first, id: "anderswo", programme: [], venues: first.venues.map((v) => ({ ...v, geo })) };
   const same = await elsewhere("PEKiP");
-  const check = (stock: Offer[]) =>
-    isAffectedBy([far], { entry, raw, raws: {}, catalog: [], stock, today: "2026-10-11", freeDays: {} });
+  const check = (stock: Offer[], catalog: (typeof far)[] = []) =>
+    isAffectedBy([far], { entry, raw, raws: {}, catalog, stock, today: "2026-10-11", freeDays: {} });
   expect(check([same])).toBe(true);
   expect(check([{ ...same, title: "Babymassage", readTitle: undefined } as Offer])).toBe(false);
   expect(check([{ ...same, providerId: "schon-vorher-da" }])).toBe(false);
+  // mit Lage, aber weit weg: ein anderer Kurs
+  const there = { ...far, venues: far.venues.map((v, i) => ({ ...v, id: `anderswo-${i}` })) };
+  expect(check([{ ...same, venueId: "anderswo-0" }], [there])).toBe(false);
+});
+
+it("stockOf: ohne Ausgeblendete und ohne strittige Angebote (ADR 0067)", async () => {
+  const offer = await elsewhere("PEKiP");
+  const offers = ["a", "b", "c"].map((id) => ({ ...offer, id, providerId: `bei-${id}` }));
+  const disputed = [{ id: "b", unit: "seite:x", venueId: offer.venueId, since: NOW, older: [], tries: 0 }];
+  const raws = { "bei-b": { ...raw, disputed } };
+  expect(stockOf(offers, raws, new Set(["bei-c"])).map((x) => x.id)).toEqual(["a"]);
 });
 
 it("relatedIds: Nachbarn und Anbieter mit einer gemeinsamen Seite", () => {

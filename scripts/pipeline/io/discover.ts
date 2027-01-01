@@ -14,7 +14,7 @@ import { parse } from "yaml";
 import { dataPath } from "../../../src/domain/data-path.ts";
 import { withFoundVenues } from "../../../src/domain/found-venues.ts";
 import { networkOf, REGIONS, type RegionId, regionsOf } from "../../../src/domain/regions.ts";
-import type { Anbieter, Offer, Provider } from "../../../src/domain/schema.ts";
+import type { Anbieter, Provider } from "../../../src/domain/schema.ts";
 import { addMonths, toBerlinIso } from "../../../src/domain/time.ts";
 import { HORIZON_MONTHS } from "../lib/build-offers.ts";
 import type { Candidate } from "../lib/candidate.ts";
@@ -98,7 +98,7 @@ import { isAppendPaused } from "../lib/verdicts.ts";
 import type { Admit, Appeal } from "./admission.ts";
 import type { Instances } from "./admission-step.ts";
 import { CatalogError, GateError } from "./discover-git.ts";
-import { isAffectedBy, judgeEntry, providerInputOf, withExcerpts } from "./discover-judge.ts";
+import { isAffectedBy, judgeEntry, providerInputOf, stockOf, withExcerpts } from "./discover-judge.ts";
 import { GONE, type Proof, type ProofContext, proveEntry, rebuildEntry } from "./discover-proof.ts";
 import type { PlatformResult } from "./discover-sources.ts";
 import { effortOf } from "./extract.ts";
@@ -417,12 +417,11 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
   };
   // Angebote der App und der Aufnahmen dieses Laufs: für Nachbarn und Vergleichsanbieter. Ausgeblendete fehlen auch hier
   const hiddenIds = new Set(hidden?.map((p) => p.id));
-  const stock: Offer[] = (
-    readPreviousOffers(join(o.dataDir, dataPath(networkOf(o.regions[0] ?? "nuernberg"), "offers.json")))?.offers ?? []
-  ).filter((x) => !hiddenIds.has(x.providerId));
+  const shownNow = readPreviousOffers(join(o.dataDir, dataPath(networkOf(o.regions[0] ?? "nuernberg"), "offers.json")));
   /** Rohdaten dazu, für die Orte, die der Nachtlauf fand (ADR 0052) */
   const rawFiles = readRawDir(join(o.dataDir, "raw"));
   const raws = Object.fromEntries(Object.entries(rawFiles).filter(([id]) => !hiddenIds.has(id)));
+  const stock = stockOf(shownNow?.offers ?? [], rawFiles, hiddenIds);
   const instances: Instances = {
     admit: o.deps.admit,
     appeal: o.deps.appeal,
