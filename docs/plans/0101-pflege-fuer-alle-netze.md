@@ -74,6 +74,7 @@ Es gilt `pnpm verify`. E2E entfällt (Workflow, Pipeline, Doku), ebenso `/browse
 | 53084414533 (2027-01-01) | potsdam, Etappe 2 | 3 Anbieter mit offenen Websites | 1 Seite | 84 Min., dieselben 3 Websites offen |
 | 53105875734 (2027-01-01) | oldenburg, Etappe 3 | 3 Anbieter mit offenen Websites | 0 Seiten | 84 Min., 889 Abrufe, 2 Websites offen |
 | 53118592926 (2027-01-01) | oldenburg, Etappe 4 | 10 Anbieter | 0 Seiten | 93 Min., 4.197 Abrufe, 5 Websites offen |
+| 53127824088 (2027-01-01) | potsdam, Etappe 6 | 4 Anbieter mit offenen Websites | 0 | 85 Min., 3.245 Abrufe, 2 Websites offen |
 | 53131552959 (2027-01-01) | oldenburg, Etappe 5 | 5 Anbieter mit offenen Websites | 1 Seite | 85 Min., 1.367 Abrufe, 4 Websites offen |
 | 53114490370 (2027-01-01) | potsdam, Etappe 5 | Anbieter mit offenen Websites und drei neue | 16 Seiten, alle wieder entfernt | 90 Min. |
 
@@ -137,6 +138,8 @@ Bestand danach 822 → 855 und 121 → 129, keine ID verloren. Die Januartermine
 | dsc-oldenburg-e-v | nichts Neues | dieselbe Gruppe wie auf der bekannten Seite, ohne Dublette |
 
 Bestand danach 156 → 177, keine ID verloren.
+
+**Pflege `potsdam`, Etappe 6:** Nichts angehängt, und das stimmt. 101 Kandidaten, davon 63 deckungsgleich: fast alles Einzeltermine von „Baby-Kirchen-Lieder-Singen“ in Groß Glienicke und der Krabbelgruppe am Pfingstberg, die beide in der App stehen. Die übrigen sind Konzerte, Christenlehre und Amtliches. Der Richter wurde für jeden Einzeltermin neu gefragt. Offen sind Groß Glienicke (145 Adressen) und die Städtische Musikschule (3.063): Ihr gehört nur ein Teil von potsdam.de, gelesen wird die ganze Website, samt Abfallkalender und Amtsblatt (`docs/ideas.md`).
 
 **Pflege `oldenburg`, Etappe 5:** Eine Seite angehängt, „Offenes Café für Groß und Klein“ im Stadtteiltreff Dietrichsfeld (dienstags 14:30 bis 16:30 Uhr, Kinderbetreuung für die Kleinsten). Auf der Website so bestätigt, im Bestand ohne Dublette, 221 → 222 Angebote. Zu Recht abgelehnt ist die Gruppe des Oldenburger Turnerbunds, die nur das Jahresheft 2021 nennt.
 
