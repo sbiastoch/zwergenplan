@@ -328,8 +328,9 @@ export async function fetchInputs(
   const { von, bis } = placeholderWindow(today);
   const adapters: Record<string, AdapterOutcome> = {};
   const byProvider = new Map<string, Candidate[]>();
-  await Promise.all(
+  const found = await Promise.all(
     plan.adapters.map(async ({ id, adapter }) => {
+      const own: Array<[provider: string, c: Candidate]> = [];
       try {
         const r = await fetchSource(adapter, von, bis, { vids: anbieterVids(catalog, id), ...opts.until });
         let matched = 0;
@@ -337,14 +338,17 @@ export async function fetchInputs(
           const m = matchCandidate(c, catalog);
           if (m.kind !== "ok") continue;
           matched++;
-          byProvider.set(m.providerId, [...(byProvider.get(m.providerId) ?? []), c]);
+          own.push([m.providerId, c]);
         }
         adapters[adapter] = { status: "ok", candidates: r.candidates.length, matched, warnings: r.warnings };
       } catch (e) {
         adapters[adapter] = { status: "fehler", reason: reasonOf(e), candidates: 0, matched: 0, warnings: [] };
       }
+      return own;
     }),
   );
+  // In der Reihenfolge des Plans: Welcher Kalender zuerst antwortet, ist Zufall und soll keinen Text ändern (Plan 0104)
+  for (const [provider, c] of found.flat()) byProvider.set(provider, [...(byProvider.get(provider) ?? []), c]);
 
   const browser = browserSession();
   const tasks = plan.providers.flatMap((p) => p.pages.map((task) => ({ provider: p.id, task })));

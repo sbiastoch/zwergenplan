@@ -1,4 +1,6 @@
+import type { Anbieter } from "../../../src/domain/schema.ts";
 import type { PageOutcome } from "../lib/fetch.ts";
+import { unitIdOf } from "../lib/units.ts";
 import type { BrowserSession } from "./browser.ts";
 import type { fetchDetail } from "./fetch-inputs.ts";
 
@@ -8,6 +10,10 @@ export type DetailFetch = (
   keep: Parameters<typeof fetchDetail>[1],
   inBrowser: boolean,
 ) => Promise<PageOutcome>;
+
+/** Braucht die Terminseite dieser Einheit einen Browser? */
+export const needsBrowser = ({ programme }: Pick<Anbieter, "programme">, unit: string): boolean =>
+  programme.some((g) => g.render === "browser" && unitIdOf(g) === unit);
 
 interface Deps {
   open: () => Promise<BrowserSession>;

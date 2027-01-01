@@ -2,11 +2,24 @@
  * Recherche-Pipeline (Plan 0002). Aufruf: `pnpm pipeline <befehl> …`
  *
  *   fetch-page URL [--links] [--max-chars N]    Programmseite als Text (Katalogpflege)
- *   fetch [--only a,b] [--out DIR] [--compare HASHES_JSON]
+ *   fetch [--netz <netz>] [--only a,b] [--out DIR] [--compare HASHES_JSON] [--details]
  *                                               Abruf aller Eingaben nach Katalog, normalisiert und gehasht (Plan 0032,
  *                                               E3, S1.2): DIR (Standard runs/<heute>/fetch/) bekommt <id>.txt,
  *                                               hashes.json und report.md; --compare = hashes.json der Vornacht.
+ *                                               --netz: nur dessen Anbieter, sonst alle. --details: dazu die Kursseiten
+ *                                               wie der Nachtlauf beim Lesen und je Einheit ein Eintrag in
+ *                                               einheiten.json, für `abruf-vergleich` (Plan 0104, E11).
  *                                               Kein Modell, nichts nach data/.
+ *   --mitschnitt ORDNER                         für `fetch` und `nightly --dry-run` (Plan 0104, E11): legt jede gelungene
+ *                                               Antwort in ORDNER ab, außerhalb des Repos, und nimmt sie beim nächsten
+ *                                               Mal von dort, ohne Anfrage und ohne Warten. Live ein Fehler.
+ *   abruf-vergleich ALT NEU [--out DIR]         Zwei Ausgaben von `fetch --details` (Ordner) mit demselben Mitschnitt: Was
+ *                                               sieht das Modell mit dem neuen Code anders (Plan 0104, E11)? Je Einheit
+ *                                               gleich, mehr, anders oder fehlt; Bericht abruf-vergleich.md und
+ *                                               abruf-vergleich.json nach DIR (Standard NEU) und nach
+ *                                               $GITHUB_STEP_SUMMARY, `only=` und `neu_lesen=` (Anbieter für den
+ *                                               Schattenlauf) nach $GITHUB_OUTPUT. Exit 1 nur, wenn eine Datei fehlt
+ *                                               oder leer ist.
  *   --rohseiten DATEI                           für `fetch` und `nightly` (Plan 0066, E3): jede Programmseite ungekürzt
  *                                               (bei `render: browser` das gerenderte Dokument), verschlüsselt nach
  *                                               DATEI. Ein Fehler dabei steht im Bericht und beendet den Lauf nicht.
@@ -177,11 +190,14 @@ import {
   type RegionId,
   regionsOf,
 } from "../../src/domain/regions.ts";
+import type { Provider } from "../../src/domain/schema.ts";
 import { berlinDate, berlinIsoDate, toBerlinIso } from "../../src/domain/time.ts";
 import { withoutGitEnv } from "../lib/git-env.ts";
+import { localChanges, resolveBase } from "../lib/import-graph-io.ts";
 import { createAdmission, createAppeal } from "./io/admission.ts";
 import { ADMISSION_SETS, admissionDefault, measureAdmission } from "./io/admission-eval.ts";
 import { browserSession } from "./io/browser.ts";
+import { detailFetcher } from "./io/detail-fetcher.ts";
 import { createDiscoverModel, DISCOVER_CONCURRENCY, fetchAggregatorCandidates, runDiscover } from "./io/discover.ts";
 import {
   commitNewProvider,
@@ -201,6 +217,7 @@ import {
   extractModelOf,
   modelKey,
 } from "./io/extract.ts";
+import { fetchDetails } from "./io/fetch-details.ts";
 import { fetchInputs, fetchOutcome } from "./io/fetch-inputs.ts";
 import {
   DISCOVER_EVAL,
@@ -242,12 +259,14 @@ import { EXPLORE_SHARE, hostsOf, pflegeArgsError, restateVerworfen, runPflege } 
 import { publishNightly } from "./io/publish.ts";
 import { addQualityRow, calibrate, runQuality, type Selection, type Stop } from "./io/quality.ts";
 import { extractRawPages, type RawPage, saveRawPages } from "./io/raw-pages.ts";
+import { mayRecord, startRecording } from "./io/recording.ts";
 import { renderGateReplay, replayWithGate } from "./io/replay-gate.ts";
 import { crawlFetcher } from "./io/site-crawl.ts";
 import { readCurrentStreets, refreshStreets, writeStreets } from "./io/streets.ts";
 import { refreshTimetables } from "./io/timetables.ts";
 import { nightlyWindow } from "./lib/build-offers.ts";
 import { removeProgrammePages } from "./lib/catalog-yaml.ts";
+import { renderOtherChecks } from "./lib/change-checks.ts";
 import {
   DISCOVER_BRAKES,
   DISCOVER_BUDGET_MIN,
@@ -264,6 +283,7 @@ import { compareHashes, HashesFile, renderFetchMarkdown } from "./lib/fetch.ts";
 import { gapsOf, gapsSection } from "./lib/gaps.ts";
 import { fitSummary } from "./lib/github-text.ts";
 import { renderFetchReport } from "./lib/html-extract.ts";
+import { diffInputs, InputFile, inputFile, renderInputDiff } from "./lib/input-diff.ts";
 import { budgetStateMessage } from "./lib/katalog-budget.ts";
 import { AnhaengenFile, PflegeLauf, pflegeAmpel, pflegeIssue, pflegeStateMessage } from "./lib/pflege.ts";
 import {
@@ -343,6 +363,8 @@ const { positionals, values } = parseArgs({
     "nur-messen": { type: "boolean", default: false },
     meiden: { type: "boolean", default: false },
     rohseiten: { type: "string" },
+    details: { type: "boolean", default: false },
+    mitschnitt: { type: "string" },
     "rohseiten-upload": { type: "string" },
     messung: { type: "string" },
     schluessel: { type: "string" },
@@ -388,9 +410,11 @@ async function fetchCmd() {
   const started = performance.now();
   const date = today();
   const out = values.out ?? join(ROOT, "runs", date, "fetch");
-  const catalog = readCatalog();
-  setRobotsExceptions(catalog);
-  const only = values.only?.split(",").filter(Boolean);
+  const all = readCatalog();
+  setRobotsExceptions(all);
+  const catalog = values.netz ? inNetwork(all, networkOption()) : all;
+  const only = idsIn("only", all, catalog);
+  if (only?.length === 0) fail("--only: kein Anbieter dieses Netzes");
   const plan = planFetch(catalog, { today: date, ...(only ? { only } : {}) });
   // Eine unlesbare Vornacht (fehlt, altes Format) heißt nur „kein Vergleich“; sonst bliebe der Cache für immer alt.
   const parsed =
@@ -409,6 +433,13 @@ async function fetchCmd() {
     ? saveRawPages(kept, { file: resolve(values.rohseiten), fetchedAt: toBerlinIso(new Date()) })
     : undefined;
   mkdirSync(out, { recursive: true });
+  if (values.details) {
+    // wie im Nachtlauf: Kursseiten haben bis zum Ende des Zeitbudgets Zeit (Plan 0102, E4)
+    setHttpDeadline(httpTimeIn(DEFAULT_BUDGET_MIN * 60_000 - (performance.now() - started)));
+    const pages = detailFetcher();
+    const details = await fetchDetails(catalog, result.inputs, pages.fetch).finally(pages.close);
+    writeJson(join(out, "einheiten.json"), inputFile(result.inputs, details));
+  }
   for (const [id, text] of Object.entries(result.texts)) writeFileSync(join(out, `${id}.txt`), `${text}\n`);
   writeJson(join(out, "hashes.json"), result.providers);
   const report = renderFetchMarkdown({
@@ -424,6 +455,37 @@ async function fetchCmd() {
   const full = [report, rawPages ? `- ${rawPagesLine(rawPages)}\n` : ""].filter((x) => x !== "").join("\n");
   writeFileSync(join(out, "report.md"), full);
   print(full);
+  print(`✓ ${out}`);
+}
+
+/** Was `fetch --details` in diesen Ordner schrieb */
+function readInputs(dir: string): InputFile {
+  const file = join(dir, "einheiten.json");
+  const parsed = existsSync(file) ? InputFile.safeParse(readJson(file)) : undefined;
+  // Zwei leere Abrufe hießen sonst „alles gleich“
+  if (!parsed?.success || Object.keys(parsed.data).length === 0)
+    fail(`${file} fehlt, ist leer oder passt nicht zum Format von \`fetch --details\``);
+  return parsed.data;
+}
+
+/** Abrufvergleich (Plan 0104, E11): `alt` mit dem Code von `main`, `neu` mit dem dieses Stands */
+function abrufVergleichCmd(alt: string, neu: string) {
+  const diff = diffInputs(readInputs(alt), readInputs(neu));
+  const out = values.out ?? neu;
+  const base = resolveBase(ROOT, undefined);
+  const others =
+    "error" in base
+      ? `Hinweis: ${base.error}; geänderte Dateien nicht geprüft.\n`
+      : renderOtherChecks(localChanges(ROOT, base.base));
+  const report = [renderInputDiff(diff), ...(others === "" ? [] : [others])].join("\n");
+  mkdirSync(out, { recursive: true });
+  writeFileSync(join(out, "abruf-vergleich.md"), report);
+  writeJson(join(out, "abruf-vergleich.json"), diff);
+  const summary = process.env["GITHUB_STEP_SUMMARY"];
+  if (summary) appendFileSync(summary, fitSummary(report));
+  actionsOutput("only", diff.only.join(","));
+  actionsOutput("neu_lesen", diff.reread.join(","));
+  print(report);
   print(`✓ ${out}`);
 }
 
@@ -540,6 +602,14 @@ function actionsOutput(name: string, value: string): void {
   if (file) appendFileSync(file, `${name}=${value}\n`);
 }
 
+/** Genannte Anbieter dieses Netzes; die der anderen übernimmt deren Lauf (Matrix in nightly.yml, Plan 0078, E6) */
+function idsIn(option: "only" | "neu-lesen", all: readonly Provider[], network: readonly Provider[]) {
+  const ids = values[option]?.split(",").filter(Boolean);
+  const unknown = ids?.find((id) => !all.some((p) => p.id === id));
+  if (unknown !== undefined) fail(`--${option}: unbekannter Anbieter ${unknown}`);
+  return ids?.filter((id) => network.some((p) => p.id === id));
+}
+
 /**
  * Nachtlauf (Plan 0032, E6). Rot (Exit 1) nur, wenn der Build scheitert: Abbruch, Zeitbudget und Bremse beenden den
  * Lauf geordnet, Fertiges wird gesichert und darf nach grünen Gates gepusht werden (E6); die Ampel rechnet `status`.
@@ -562,16 +632,9 @@ async function nightly() {
   const dryRun = values["dry-run"];
   const catalog = readCatalog();
   setRobotsExceptions(catalog);
-  const own = new Set(inNetwork(catalog, network).map((p) => p.id));
-  /** Genannte Anbieter dieses Netzes; die der anderen übernimmt deren Lauf (Matrix in nightly.yml, Plan 0078, E6) */
-  const providersOf = (option: "only" | "neu-lesen") => {
-    const ids = values[option]?.split(",").filter(Boolean);
-    const unknown = ids?.find((id) => !catalog.some((p) => p.id === id));
-    if (unknown !== undefined) fail(`--${option}: unbekannter Anbieter ${unknown}`);
-    return ids?.filter((id) => own.has(id));
-  };
-  const reread = values["neu-lesen"] === "alle" ? [...own] : providersOf("neu-lesen");
-  const only = providersOf("only");
+  const own = inNetwork(catalog, network);
+  const reread = values["neu-lesen"] === "alle" ? own.map((p) => p.id) : idsIn("neu-lesen", catalog, own);
+  const only = idsIn("only", catalog, own);
   if (only?.length === 0) fail(`--only: kein Anbieter im Netz ${network}`);
   // Modell und Effort gehören in die Fassung (N3): Nach einem Wechsel prüft das ID-Gate, was neu gelesen wird
   const { model, effort } = extractModelOf(process.env);
@@ -1417,6 +1480,16 @@ async function gueteCmd() {
   if (r.report.decisions) addQualityRow(qualityRow(r.report));
 }
 
+if (values.mitschnitt !== undefined) {
+  if (!mayRecord(command, { dryRun: values["dry-run"], buildOnly: values["build-only"] }))
+    fail("--mitschnitt geht nur mit `fetch` und `nightly --dry-run`");
+  try {
+    startRecording(need(values.mitschnitt, "--mitschnitt"));
+  } catch (e) {
+    fail(e instanceof Error ? e.message : String(e));
+  }
+}
+
 switch (command) {
   case "guete":
     await gueteCmd();
@@ -1426,6 +1499,9 @@ switch (command) {
     break;
   case "fetch":
     await fetchCmd();
+    break;
+  case "abruf-vergleich":
+    abrufVergleichCmd(need(args[0], "ALT"), need(args[1], "NEU"));
     break;
   case "rohseiten":
     rohseitenCmd(need(args[0], "DATEI"));

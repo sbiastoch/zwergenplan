@@ -22,6 +22,7 @@ import { sharedHosts } from "../lib/shared-hosts.ts";
 import { hostOf } from "../lib/url.ts";
 import { type Clock, realClock } from "./clock.ts";
 import { HOST_GAP_MS } from "./host-queue.ts";
+import { hostEnds, recordedHttp } from "./recording.ts";
 import { bothUnreachable, LateError, type RobotsCache, robotsCache } from "./robots.ts";
 
 /** User-Agent jedes Abrufs: Token `zwergenplan` für robots.txt und Kontakt (Plan 0048, E8) */
@@ -195,7 +196,7 @@ async function untilOrAborted(p: Promise<void>, signal: AbortSignal | undefined)
  */
 function hostPacer(c: Clock) {
   const tail = new Map<string, Promise<void>>();
-  const lastEnd = new Map<string, number>();
+  const lastEnd = hostEnds();
   const known = new Map<string, number>();
   const inSlot = new AsyncLocalStorage<string>();
   const requests = new Map<string, number>();
@@ -470,7 +471,20 @@ async function fetchFollowing(
     const delayMs = await checkRobots(current, opts);
     const at = current;
     const sent = { headers, method, body };
-    const step = await pacer.run(at, delayMs, opts, async () => {
+    const hopOf = (res: Pick<Response, "status" | "headers">) =>
+      nextHop({
+        url: at,
+        status: res.status,
+        location: res.headers.get("location"),
+        method: sent.method,
+        hops,
+        isRepeat: (verb, target) => asked.has(requestOf(verb, new URL(target).href)),
+      });
+    const tape = recordedHttp({ ...sent, url: at, timeoutMs: budgetMs, retries: opts.retries ?? 2, readBody });
+    const taped = tape?.answer && { res: tape.answer, hop: hopOf(tape.answer), bytes: tape.answer.bytes };
+    // ohne Inhalt gilt der Mitschnitt nur, wo ihn auch diese Fassung nicht liest
+    const old = taped?.bytes || taped?.hop.kind !== "fertig" || !readBody ? taped : undefined;
+    const request = async () => {
       const started = clock.now();
       const timeout = timeoutAfter(budgetMs - usedMs);
       const signal = opts.signal ? AbortSignal.any([timeout.signal, opts.signal]) : timeout.signal;
@@ -481,24 +495,19 @@ async function fetchFollowing(
           redirect: "manual",
           ...(sent.method === "POST" ? { method: sent.method, body: sent.body ?? "" } : {}),
         });
-        const hop = nextHop({
-          url: at,
-          status: res.status,
-          location: res.headers.get("location"),
-          method: sent.method,
-          hops,
-          isRepeat: (verb, target) => asked.has(requestOf(verb, new URL(target).href)),
-        });
+        const hop = hopOf(res);
         if (hop.kind === "fertig" && readBody) return { res, hop, bytes: await readBodyOf(res, signal) };
         await res.body?.cancel().catch(() => undefined);
-        return { res, hop, bytes: new Uint8Array() };
+        return { res, hop, bytes: undefined };
       } catch (e) {
         throw opts.robots === false || opts.signal?.aborted ? e : pageError(at, e);
       } finally {
         usedMs += clock.now() - started;
         timeout.clear();
       }
-    });
+    };
+    const step = old ?? (await pacer.run(at, delayMs, opts, request));
+    if (!old) tape?.keep(step.res, step.bytes);
     const { res, hop } = step;
     if (hop.kind === "fertig")
       return {
@@ -506,7 +515,7 @@ async function fetchFollowing(
         headers: res.headers,
         finalUrl: at,
         redirects: hops,
-        bytes: step.bytes,
+        bytes: step.bytes ?? new Uint8Array(),
         answerMs: usedMs,
       };
     if (hop.kind === "fehler") throw new RedirectError(hop.reason);

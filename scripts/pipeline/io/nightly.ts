@@ -49,7 +49,7 @@ import { planFetch } from "../lib/select.ts";
 import { unitIdOf } from "../lib/units.ts";
 import type { Admit, Appeal } from "./admission.ts";
 import { runAdmissions } from "./admission-step.ts";
-import { type DetailFetch, detailFetcher } from "./detail-fetcher.ts";
+import { type DetailFetch, detailFetcher, needsBrowser } from "./detail-fetcher.ts";
 import { type FactFetcher, factFetcher, type KeepFact } from "./fact-pages.ts";
 import type { FetchResult, fetchInputs } from "./fetch-inputs.ts";
 import {
@@ -338,7 +338,7 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
             fetchOne(
               url,
               (page) => kept.push({ provider: provider.id, unit, url, art: "html", ...page }),
-              provider.programme.some((g) => g.render === "browser" && unitIdOf(g) === unit),
+              needsBrowser(provider, unit),
             ),
           // dieselben Grenzen wie vor jedem Anbieter, jetzt vor jeder Einheit und vor dem zweiten Versuch
           mayContinue: mayGo,

@@ -1,7 +1,8 @@
 import { generateKeyPairSync } from "node:crypto";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { Anbieter } from "../../../src/domain/schema.ts";
+import type { Anbieter, Provider } from "../../../src/domain/schema.ts";
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
+import type { Candidate } from "../lib/candidate.ts";
 import { type PageOutcome, programmeText } from "../lib/fetch.ts";
 import type { FetchedPage } from "../lib/html-extract.ts";
 import { type PageTask, planFetch } from "../lib/select.ts";
@@ -20,6 +21,9 @@ import { hostQueue } from "./host-queue.ts";
 import { httpTimeIn, RobotsError, resetHttp, setHttpDeadline } from "./http.ts";
 import { drive, manualClock } from "./manual-clock.ts";
 import { openArchive, packPages, type RawPage, sealArchive, unpackPages } from "./raw-pages.ts";
+import { fetchSource } from "./sources.ts";
+
+vi.mock("./sources.ts", { spy: true });
 
 const base = loadFixtures().providers.find((p) => p.id === "familientreff-beispiel");
 if (base?.role !== "anbieter") throw new Error("Fixture fehlt");
@@ -998,5 +1002,52 @@ describe("in zwei Lieferungen, jede Anfrage mit eigener Frist (Plan 0104, E12)",
     };
     expect((await run())?.ended).toEqual({ pages: 2, end: "gestoert", reason: "Seite 3 der Liste: abgebrochen" });
     expect(log).toEqual(["open", "turn", "close"]);
+  });
+});
+
+describe("fetchInputs: mehrere Sammelkalender", () => {
+  afterEach(() => {
+    vi.mocked(fetchSource).mockReset();
+  });
+  const kalender = (id: string, adapter: "frankenkids" | "stadt-vk"): Provider => ({
+    id,
+    role: "aggregator",
+    region: "nuernberg",
+    adapter,
+    name: id,
+    url: `https://example.org/${id}`,
+    programme: [{ url: `https://example.org/${id}`, kind: "json-api", use: "termine" }],
+    availability: { shown: "nein" },
+    verified: "2026-10-04",
+  });
+  const venue = base.venues[0];
+  const candidate = (source: Candidate["source"]): Candidate => ({
+    source,
+    sourceId: "1",
+    title: `Kurs aus ${source}`,
+    description: "",
+    organizer: base.name,
+    ...(venue ? { geo: venue.geo } : {}),
+    detailUrl: "https://example.org/kurs",
+    cancelled: false,
+    soldOut: false,
+    waitlist: false,
+    weekly: false,
+    occurrences: [{ start: "2027-01-12T10:00" }],
+  });
+
+  it("die Kandidaten stehen in der Reihenfolge des Katalogs, egal wer zuerst antwortet (Plan 0104, E11)", async () => {
+    const catalog = [{ ...base, programme: [] }, kalender("erster", "frankenkids"), kalender("zweiter", "stadt-vk")];
+    const titles = async (slow: string) => {
+      vi.mocked(fetchSource).mockImplementation(async (source) => {
+        if (source === slow) await new Promise((done) => setTimeout(done, 20));
+        return { candidates: [candidate(source)], warnings: [] };
+      });
+      const r = await fetchInputs(planFetch(catalog, { today: "2027-01-04" }), catalog, "2027-01-04");
+      return r.inputs[base.id]?.units.flatMap((u) => u.candidates.map((c) => c.title));
+    };
+    const order = ["Kurs aus frankenkids", "Kurs aus stadt-vk"];
+    expect(await titles("frankenkids")).toEqual(order);
+    expect(await titles("stadt-vk")).toEqual(order);
   });
 });

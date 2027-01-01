@@ -22,6 +22,7 @@ import {
   type Until,
   withHostSlot,
 } from "./http.ts";
+import { recordedList, recordedPage } from "./recording.ts";
 import { LateError } from "./robots.ts";
 
 interface RenderLimits {
@@ -244,15 +245,21 @@ export function browserSession(deps: Partial<BrowserDeps> = {}): BrowserSession 
     // Cloudflare-Sperrseite (Probe 2026-10-11: 9 von 17 Browser-Abrufen); mit UA kommen die Kurse.
     return (await browser).newContext({ locale: "de-DE", timezoneId: "Europe/Berlin", userAgent: BOT_UA, ...over });
   };
-  const once = async (url: string, timeout: number, until: Until): Promise<FetchedPage> => {
+  const once = async (url: string, limits: RenderLimits, until: Until): Promise<FetchedPage> => {
     // `page.route` sieht nur die erste Anfrage, Weiterleitungen folgt der Browser selbst: `http.ts` löst
     // die Kette vorher auf und prüft jede Station gegen robots.txt (Plan 0048, E8)
     const target = await resolve(url, until);
+    const tape = recordedPage({ target, userAgent: BOT_UA, ...limits });
+    if (tape?.answer) {
+      await checkLanding(target, tape.answer.finalUrl, check);
+      return tape.answer;
+    }
     const context = await contextOf();
     // Laden bis Inhalt im Platz des Taktgebers: das Dokument ist eine Anfrage an den Host (Plan 0063, E2)
     try {
-      const page = await slot(target, async () => load(await context.newPage(), target, timeout), until);
+      const page = await slot(target, async () => load(await context.newPage(), target, limits.timeoutMs), until);
       refuseServerError(target, page.status);
+      tape?.keep(page);
       return page;
     } finally {
       await context.close();
@@ -260,6 +267,11 @@ export function browserSession(deps: Partial<BrowserDeps> = {}): BrowserSession 
   };
   const openOnce = async (url: string, place: { number: number; first: string }, until: Until): Promise<OpenedList> => {
     const target = await resolve(url, until);
+    const tape = recordedList({ target, ...place });
+    if (tape?.answer) {
+      await checkLanding(target, tape.answer.page.finalUrl, check);
+      return tape.answer;
+    }
     // Ein Service Worker beantwortete Anfragen an `route` vorbei
     const context = await contextOf({ serviceWorkers: "block" });
     const close = () => context.close().catch(() => undefined);
@@ -273,7 +285,8 @@ export function browserSession(deps: Partial<BrowserDeps> = {}): BrowserSession 
           const live = livePage(page, await watchRequests(context, page, check));
           const html = await live.marked();
           const turn = turner({ live, html, ...place, slot: (at, fn) => slot(at, fn, until), check });
-          return { page: { ...loaded, finalUrl: live.url(), body: withoutMarks(html) }, turn, close };
+          const list = { page: { ...loaded, finalUrl: live.url(), body: withoutMarks(html) }, turn, close };
+          return tape?.record(list) ?? list;
         },
         until,
       );
@@ -317,8 +330,7 @@ export function browserSession(deps: Partial<BrowserDeps> = {}): BrowserSession 
     }
   };
   return {
-    render: (url, { timeoutMs, retries } = PAGE_LIMITS, until = {}) =>
-      retried(retries, until, () => once(url, timeoutMs, until)),
+    render: (url, limits = PAGE_LIMITS, until = {}) => retried(limits.retries, until, () => once(url, limits, until)),
     open: (url, place, until = {}) => retried(PAGE_LIMITS.retries, until, () => openOnce(url, place, until)),
     async close() {
       if (browser) await (await browser).close();
