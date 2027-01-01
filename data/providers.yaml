@@ -1417,7 +1417,7 @@
     - url: https://pfar-rer.de/wp-content/uploads/sites/19/2026/11/Pfarreibrief-Dezember26-Januar27.pdf
       kind: pdf
       use: termine
-      hint: Der Gemeindesaal in der Stuttgarter Straße ist der Saal der Nikodemuskirche. Café Niko gehört unter other mit Grund fremd, denn es ist ein eigener Anbieter
+      hint: Der Gemeindesaal in der Stuttgarter Straße ist der Saal der Nikodemuskirche; dort findet auch das Café Niko statt
       auto: 2026-12-31
   availability:
     shown: nein

@@ -78,7 +78,7 @@ Der Lauf brachte nichts. Eine Gemeinde verlinkt einen Download ohne Dateiendung 
 | Anbieter | Neu | Urteil |
 |---|---|---|
 | atv-1873-frankonia (2 Seiten) | vier Gruppen Eltern-Kind-Turnen, 1 bis 3 Jahre | richtig |
-| ev-eibach | Café Eibach, Krabbelgottesdienst, Krabbelgruppe ab 1 Jahr, Café Niko (Heft Dez./Jan.) | richtig; Café Niko stand aber schon bei ev-nikodemus-roethenbach, ein Hinweis nimmt es hier heraus |
+| ev-eibach | Café Eibach, Krabbelgottesdienst, Krabbelgruppe ab 1 Jahr, Café Niko (Heft Dez./Jan.) | richtig; Café Niko stand aber schon bei ev-nikodemus-roethenbach und steht jetzt doppelt (ein Termin, `docs/ideas.md`) |
 | ev-melanchthon-ziegelstein | Miniclub mittwochs, im Heft als „NEU“, und Kinderfasching (Heft Dez. bis Feb.) | richtig |
 | ev-suedstadt-krabbelgruppen | Mutter/Vater-Kind-Gruppe freitags (Heft Aug./Sept.) | richtig, steht auch im Heft Dez./Jan. |
 | studio-herzschlag (3 Seiten) | Pilates mit Kleinkind, Carry Dance, Eltern-Kind-Tanz | richtig |
