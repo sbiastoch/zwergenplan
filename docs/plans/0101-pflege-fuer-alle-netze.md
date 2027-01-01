@@ -245,6 +245,12 @@ Zwei Angebote kamen zu Unrecht dazu oder blieben. Für beide ist danach ein Hinw
 - Der Minigottesdienst des Kindergartens Sonnenschein (St. Michael, montags 10:30 Uhr) stand diesmal doch darin, unter einem Titel ohne den Kindergarten. Dass er nur für dessen Gruppen ist, sagt der Kalender nicht ausdrücklich. Im Zweifel kommt nichts Neues dazu.
 - Der Mosaikkurs der vhs Zirndorf blieb, obwohl seine Kursseite „3 bis 99 Jahre“ nennt.
 
+**Abnahme 4, Nachtlauf auf `main` (53162327958, 2027-01-01): erfüllt.** 538 → 563 Angebote, 12.526 → 13.352 Termine. Alle dreizehn Gemeinden zeigen Angebote, zusammen 25. Die Montessori-Kita hat nur ihre eigene Gruppe. Einzige verlorene ID ist wie im Schattenlauf `i937le1l` (Ostereier). Der Kindergarten-Gottesdienst ist weg. Zum Vergleich wurde der Kalender der Gemeinden ohne Vorauswahl abgefragt, 5.132 Termine:
+
+- **App gegen Kalender:** Tag, Uhrzeit, Ort und Zahl der Termine stimmen bei jedem Angebot aus dem Kalender. Weniger sind es nur, wo der Kalender über den Horizont hinausreicht.
+- **Kalender gegen App:** Wie gewollt fehlen die Spielgruppe der Unterkunft in Zirndorf, die Krabbelgruppe in Großhabersdorf, der Minigottesdienst von Katzwang (er ist in Schwabach) und Familiengottesdienste ohne Alter. **Zu Unrecht fehlte „Kirche Kunterbunt“ in Großgründlach** (viermal im Jahr, „Kinder von 0-12 und deren Begleitpersonen“): Die Vorauswahl verlangte hinter der Spanne das Wort „Jahre“. Hinter „Kinder von“ geht es jetzt ohne (`UNDER_THREE`, `lib/relevance.ts`). Unter 9.070 Terminen aller 37 Gemeinden kommen dadurch genau zwei Reihen dazu, diese und ein ökumenischer Kindergottesdienst für 0 bis 10 Jahre. Ob sie in die App gehören, entscheidet das Lesen in der nächsten Nacht.
+- **Offen:** Die Mittwochsgruppe in Oberasbach steht doppelt da, aus Kalender und Gemeindebrief (`docs/ideas.md`, „Dieselbe Gruppe aus Kalender und eigener Seite“). Der Mosaikkurs der vhs Zirndorf blieb trotz Hinweis. Seine Kursseite nennt „3 bis 99 Jahre“; der Schritt „Lücken“ las das, verwarf die Angabe als „erst ab 36 Monaten“ und ließ den Kurs stehen (`docs/ideas.md`).
+
 **Rückweg:** Code und Katalog gehen zusammen zurück. Ohne die Abfragen dieses Nachtrags bekämen die Gemeinden außerhalb des Dekanats Nürnberg keine Termine mehr, und die Hinweise aus E12 kämen nicht an. `id` und `publicId` der dreizehn Einträge kommen dann nach `abgelehnt`, damit sie nie neu vergeben werden.
 
 ### Review zu Nachtrag 1, Runde 1 (2027-01-01) – Verdict: Überarbeiten
