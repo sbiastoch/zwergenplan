@@ -1,0 +1,276 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.tsvaltenfurt.de/turnen/trainingsplan/": {
+   "events": [
+    {
+     "providerId": "tsv-altenfurt",
+     "venueId": "tsv-altenfurt",
+     "title": "Eltern und Kind ab 2 Jahre – Dienstag 16:00–17:00",
+     "summary": "Turnen für Eltern mit Kleinkindern ab 2 Jahren in der Schulturnhalle. Zum Schnuppern vorab bei der Übungsleitung melden.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.tsvaltenfurt.de/turnen/eltern-und-kind/",
+     "sourceUrl": "https://www.tsvaltenfurt.de/turnen/trainingsplan/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Schnuppern nach Absprache mit der Übungsleitung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "16:00",
+      "end": "17:00",
+      "from": "2027-01-05"
+     }
+    },
+    {
+     "providerId": "tsv-altenfurt",
+     "venueId": "tsv-altenfurt",
+     "title": "Eltern und Kind ab 2 Jahre – Dienstag 17:00–18:00",
+     "summary": "Turnen für Eltern mit Kleinkindern ab 2 Jahren in der Schulturnhalle. Zum Schnuppern vorab bei der Übungsleitung melden.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.tsvaltenfurt.de/turnen/eltern-und-kind/",
+     "sourceUrl": "https://www.tsvaltenfurt.de/turnen/trainingsplan/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Schnuppern nach Absprache mit der Übungsleitung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "17:00",
+      "end": "18:00",
+      "from": "2027-01-05"
+     }
+    },
+    {
+     "providerId": "tsv-altenfurt",
+     "venueId": "tsv-altenfurt",
+     "title": "Eltern und Kind ab 2 Jahre – Freitag 15:45–16:30",
+     "summary": "Turnen für Eltern mit Kleinkindern ab 2 Jahren in der Schulturnhalle. Zum Schnuppern vorab bei der Übungsleitung melden.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.tsvaltenfurt.de/turnen/eltern-und-kind/",
+     "sourceUrl": "https://www.tsvaltenfurt.de/turnen/trainingsplan/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Schnuppern nach Absprache mit der Übungsleitung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "15:45",
+      "end": "16:30",
+      "from": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "tsv-altenfurt",
+     "venueId": "tsv-altenfurt",
+     "title": "Eltern und Kind ab 2 Jahre – Freitag 16:30–17:20",
+     "summary": "Turnen für Eltern mit Kleinkindern ab 2 Jahren in der Schulturnhalle. Zum Schnuppern vorab bei der Übungsleitung melden.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.tsvaltenfurt.de/turnen/eltern-und-kind/",
+     "sourceUrl": "https://www.tsvaltenfurt.de/turnen/trainingsplan/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Schnuppern nach Absprache mit der Übungsleitung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "16:30",
+      "end": "17:20",
+      "from": "2027-01-01"
+     }
+    }
+   ],
+   "inputHash": "af35e88f94156cbbbd3fe4b78e9ae2b8c3ba635d56892e398e07429fdbbd0a3d",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T09:08:02+01:00",
+   "changedAt": "2027-01-01T09:08:02+01:00",
+   "read": {
+    "whole": "2027-01-01T09:08:02+01:00",
+    "until": "2028-01-01",
+    "excerpt": "26f0019d50884da9",
+    "lines": "i8i8fjwB7KFTQqbH_92LjXQUaXUvIxsEdlnHOsNmCH-uYzzKjo34EpoS7mCUYHvoFwE2xmGVbDi51FHBCxT6I5Qce-gicYusvT3ZjBuUotKk1c1V8d34zImnkhXNBsf_FHePmb11XJ0E7pGgySC1QKxWucXzH_ToXHBRPAPij1q9kmMnRhCT0NxjZbjnhEUlt95LxBoKVxmx7xSGBhE0xQxWSpLRALzfd-E234zImnFQORaiMX8KaeDNpI-OZfWlVmFao0WyMl7s-dtwP8auIrAledazvYGRdJ_EpcRLs8yS4ejz1BKqI-_hvT3ZjBH3zeAHCUm-qdztENhEe7LlNPvT3ZjBH3zeAHCUm-qdztENhEN48Ga5AbmxY2dJ_EpcAcpbyExDIoqYbEbJ7IvT3ZjBhxPecy5H1DXfSjaaLpqCDGNN__0mUxhxPecyqtcowNXNxxkX1QQ90fGcPUU5hxPecyqtcowNXNxxkXwuECyhih65H3HBCxT6dJ_EpceqT8oWNbmbBSLdE_WHHBCxT6dJ_EpceqT8oWNbmbBS1_kYCLbxnMvchxPecyZepLqJLzdqv107uZKObxnMvchxPecyZepLqJLzdqv1mccw5ljo34EpdJ_Epca0ObZzPLJcqhdsk60VAlIeUrvT3ZjBH3zeAHAnYc5MCOHNhBTCYJefAbmxY2dJ_EpceqT8oWNbmbBSE6o_XYAbmxY2dJ_EpceqT8oWNbmbBSvgleVdt9xuPvhxPecyKwEavs7xrm96yO4Be9nNj7YDP6yw85vT3ZjBhxPecy5H1DXfSjaaLpQZfU-Z-1dVvbdJ_EpcqtcowN3b-iZbsVxNqoAaHbs-Z_xibRdJ_EpcZepLqJLzdqv1e7LlNPI5Qce-H3zeAHZepLqJLzdqv1WBXd8fnjRa93bxnMvchxPecyZepLqJLzdqv1DMRIJEbxnMvchxPecyZepLqJLzdqv1dwFqI3kLtj4YhxPecya0ObZzPLJcqhqiPmhm29y_ZKhxPecya0ObZzPLJcqhwXLAkTS0LKpZ5NradauKYFGS9iT88N",
+    "days": "46,82,108,141,152",
+    "at": [
+     "82,93-97",
+     "82,98-102",
+     "152-157",
+     "152,158-162"
+    ],
+    "other": {
+     "ab-3": "124-130,163-172",
+     "ohne-kind": "46-81,83-92,103-123,131-151"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ },
+ "added": {
+  "wflvivts": {
+   "price": {
+    "value": {
+     "price": "Kind 36 € pro Jahr, Elternteil 144 € pro Jahr",
+     "membershipFee": true
+    },
+    "url": "https://www.tsvaltenfurt.de/turnen/eltern-und-kind/",
+    "keys": [
+     "I6ggq0rdp2qLs_44vK"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T09:16:34+01:00"
+   }
+  },
+  "bdw90j0w": {
+   "price": {
+    "value": {
+     "price": "Kind 36 € pro Jahr, Elternteil 144 € pro Jahr",
+     "membershipFee": true
+    },
+    "url": "https://www.tsvaltenfurt.de/turnen/eltern-und-kind/",
+    "keys": [
+     "I6ggq0rdp2qLs_44vK"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T09:16:34+01:00"
+   }
+  },
+  "im8veygp": {
+   "price": {
+    "value": {
+     "price": "Kind 36 € pro Jahr, Elternteil 144 € pro Jahr",
+     "membershipFee": true
+    },
+    "url": "https://www.tsvaltenfurt.de/turnen/eltern-und-kind/",
+    "keys": [
+     "I6ggq0rdp2qLs_44vK"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T09:16:34+01:00"
+   }
+  },
+  "y91xeh2r": {
+   "price": {
+    "value": {
+     "price": "Kind 36 € pro Jahr, Elternteil 144 € pro Jahr",
+     "membershipFee": true
+    },
+    "url": "https://www.tsvaltenfurt.de/turnen/eltern-und-kind/",
+    "keys": [
+     "I6ggq0rdp2qLs_44vK"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T09:16:34+01:00"
+   }
+  }
+ },
+ "asked": {
+  "wflvivts": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "wKL1Q0tyVhgg"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "wKL1Q0tyVhgg"
+   }
+  },
+  "bdw90j0w": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "wKL1Q0tyVhgg"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "wKL1Q0tyVhgg"
+   }
+  },
+  "im8veygp": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "wKL1Q0tyVhgg"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "wKL1Q0tyVhgg"
+   }
+  },
+  "y91xeh2r": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "wKL1Q0tyVhgg"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "wKL1Q0tyVhgg"
+   }
+  }
+ },
+ "factPages": [
+  {
+   "url": "https://www.tsvaltenfurt.de/turnen/eltern-und-kind/",
+   "kind": "html",
+   "since": "2027-01-01",
+   "used": "2027-01-01"
+  }
+ ],
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "gefunden"
+ }
+}

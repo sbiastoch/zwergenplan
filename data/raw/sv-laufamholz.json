@@ -1,0 +1,209 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://svlaufamholz.de/assets/downloads/w7e490714262b000d17cc8f942931bcd/sportprogramm_kinder_10-2026a.pdf": {
+   "events": [
+    {
+     "providerId": "sv-laufamholz",
+     "venueId": "sv-laufamholz",
+     "title": "Eltern & Kind Sport I – Montag 15:30–16:15",
+     "summary": "Wöchentliche Bewegungsstunde für Eltern mit Kindern ab 1 Jahr in der SVL-Halle. Eine Schnupperstunde ist nach vorheriger Anfrage möglich; angemeldet wird das Kind nur für eine Stunde der passenden Altersgruppe.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://svlaufamholz.de/content/sportangebot/fitness-kids/sportuebersicht-turnen--einrad/",
+     "sourceUrl": "https://svlaufamholz.de/assets/downloads/w7e490714262b000d17cc8f942931bcd/sportprogramm_kinder_10-2026a.pdf",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; vorab per E-Mail anfragen"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "15:30",
+      "end": "16:15",
+      "from": "2027-01-04"
+     }
+    },
+    {
+     "providerId": "sv-laufamholz",
+     "venueId": "sv-laufamholz",
+     "title": "Eltern & Kind Sport II – Montag 16:20–17:10",
+     "summary": "Wöchentliche Bewegungsstunde für Eltern mit Kindern ab 1 Jahr in der SVL-Halle. Eine Schnupperstunde ist nach vorheriger Anfrage möglich; angemeldet wird das Kind nur für eine Stunde der passenden Altersgruppe.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://svlaufamholz.de/content/sportangebot/fitness-kids/sportuebersicht-turnen--einrad/",
+     "sourceUrl": "https://svlaufamholz.de/assets/downloads/w7e490714262b000d17cc8f942931bcd/sportprogramm_kinder_10-2026a.pdf",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; vorab per E-Mail anfragen"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "16:20",
+      "end": "17:10",
+      "from": "2027-01-04"
+     }
+    },
+    {
+     "providerId": "sv-laufamholz",
+     "venueId": "sv-laufamholz-schulturnhalle",
+     "title": "Eltern & Kind Sport III – Dienstag 15:45–16:30",
+     "summary": "Wöchentliche Bewegungsstunde für Eltern mit Kindern ab 1 Jahr in der Schulturnhalle Laufamholz. Eine Schnupperstunde ist nach vorheriger Anfrage möglich; angemeldet wird das Kind nur für eine Stunde der passenden Altersgruppe.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://svlaufamholz.de/content/sportangebot/fitness-kids/sportuebersicht-turnen--einrad/",
+     "sourceUrl": "https://svlaufamholz.de/assets/downloads/w7e490714262b000d17cc8f942931bcd/sportprogramm_kinder_10-2026a.pdf",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; vorab per E-Mail anfragen"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "15:45",
+      "end": "16:30",
+      "from": "2027-01-05"
+     }
+    },
+    {
+     "providerId": "sv-laufamholz",
+     "venueId": "sv-laufamholz",
+     "title": "Eltern & Kind Sport IV – Donnerstag 10:00–10:45",
+     "summary": "Wöchentliche Bewegungsstunde für Eltern mit Kindern ab 1 Jahr in der SVL-Halle. Eine Schnupperstunde ist nach vorheriger Anfrage möglich; angemeldet wird das Kind nur für eine Stunde der passenden Altersgruppe.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://svlaufamholz.de/content/sportangebot/fitness-kids/sportuebersicht-turnen--einrad/",
+     "sourceUrl": "https://svlaufamholz.de/assets/downloads/w7e490714262b000d17cc8f942931bcd/sportprogramm_kinder_10-2026a.pdf",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; vorab per E-Mail anfragen"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "10:00",
+      "end": "10:45",
+      "from": "2027-01-07"
+     }
+    }
+   ],
+   "inputHash": "f9b4800d9316ede33a3e4e6887f8b2ec3ef1b979d4e0c93b7550485be333b174",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T09:08:02+01:00",
+   "changedAt": "2027-01-01T09:08:02+01:00",
+   "read": {
+    "whole": "2027-01-01T09:08:02+01:00",
+    "until": "2028-01-01",
+    "excerpt": "42ee2643f9168294",
+    "lines": "DlaBhL0LOGrF6qGuv9CrTD_J7hexZXQvDBVpnXmo4rQvDBVpxWrVJvQvDBVprUQGiJQvDBVp0Q-CteQvDBVp0eOJ4wCfD8AT0BkmrfhxPecyhxPecya2dX3prz7ycG6LpKd4H6VoLAqkUaloiH6F6JA6L8qHgBl3aToLCilEborUS4WadS9Q3XlF2fqL_K5fuiJkjMR4_y0mhxPecyFdJjpJhxPecypwVTr8y650orPDWGZDXippYj4jLjcmDiC_-xfIoPzBHksWwbyOoz6tkXDkT8lDddaP2dwyQChxPecyNDmMZ5AXjFCj0tOQWfJhHMmSDPgCK7XURHiwpqgOUamUwv51hdF56sl6DUUqN-dwLliBDt62jszXPtBY681b56wHhmgxCyrXP3m7e08qpmiYRxkeFyzrWPlGOcRM0LRxkeFy7ewdXkieZ3Awq3ry98lFdyc-OiPtKpYG46_h_xBNJVY2Z2Gy5aaMgZf3dT1S",
+    "days": "5,7,9,11,13",
+    "at": [
+     "5-6,23-25,52-67,77",
+     "5-6,26-28,52-67,77",
+     "7-8,32-35,52-67,77",
+     "11-12,15-17,52-67,77"
+    ],
+    "other": {
+     "ab-3": "9-10,13-14,20-22,29-31,38-50,68-76"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ },
+ "asked": {
+  "fn5cwpt1": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "6kiSxS3wtsQC"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "6kiSxS3wtsQC"
+   }
+  },
+  "3uw8j2sl": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "6kiSxS3wtsQC"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "6kiSxS3wtsQC"
+   }
+  },
+  "nt1s0ryi": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "6kiSxS3wtsQC"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "6kiSxS3wtsQC"
+   }
+  },
+  "tvapghxi": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "6kiSxS3wtsQC"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "6kiSxS3wtsQC"
+   }
+  }
+ },
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "nirgends"
+ }
+}

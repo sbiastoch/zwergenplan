@@ -1,0 +1,116 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://tv-eibach03.de/sportangebot/kinderturnen": {
+   "events": [
+    {
+     "providerId": "tv-eibach-03",
+     "venueId": "tv-eibach-03",
+     "title": "Eltern-Kind-Turnen „Laufminis“ (Dienstag)",
+     "summary": "Bewegungsstunde für laufende Kleinkinder gemeinsam mit einem Elternteil. Schnuppern nach Absprache mit der Übungsleitung.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://tv-eibach03.de/sportangebot/kinderturnen",
+     "sourceUrl": "https://tv-eibach03.de/sportangebot/kinderturnen",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 48
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Schnuppern nach Absprache mit der Übungsleitung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "15:30",
+      "end": "16:30",
+      "from": "2027-01-05"
+     }
+    },
+    {
+     "providerId": "tv-eibach-03",
+     "venueId": "tv-eibach-03",
+     "title": "Kleinkinderturnen 1–3 Jahre mit Eltern (Mittwoch)",
+     "summary": "Turnstunde für Kleinkinder von 1 bis 3 Jahren gemeinsam mit einem Elternteil. Schnuppern nach Absprache mit der Übungsleitung.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://tv-eibach03.de/sportangebot/kinderturnen",
+     "sourceUrl": "https://tv-eibach03.de/sportangebot/kinderturnen",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Schnuppern nach Absprache mit der Übungsleitung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "15:15",
+      "end": "16:30",
+      "from": "2027-01-06"
+     }
+    }
+   ],
+   "inputHash": "1b2c8e9fac7f692693d7fe9de63e8bccb39ad05e4f8a6a5a9926659e80c2f163",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T09:08:02+01:00",
+   "changedAt": "2027-01-01T09:08:02+01:00",
+   "read": {
+    "whole": "2027-01-01T09:08:02+01:00",
+    "until": "2028-01-01",
+    "excerpt": "401177807c81d34e",
+    "lines": "N7uPmfwB7KFTXlKMNgVIYRzlow_H0PAxmD9mL4FBB3qeT-ab2NNgih9VoIc3Uguw7_fOibIa7zTZPz5Jdp-CMhCItiXXmQL9iH_8TiHAHkf0lhhFi7-212M8Fwwml9lhhFi7D3xsWFTL2VVIpY2tjRvJnDhG_Iw-sSiqJpW6xWYAOIFxHmiqsCk_9EdG9L1jsaTYyfkrRmJ9irwAtNGgJugPx19mTN8uxW2XdSqQmL6YJ5wrx4jp6vCmVt533KOtkcNko-x9dCmFi23KOtkclozzU97aQoYk3KOtkcM4AlhYroEB8rFHEXhdfqvN_cC3titKvtBF6fbhmIpuow_H0Pml6ckjaoqAeawFzZEihOmW-ZebHmPkDdfnU7slfJhpV_5SomMl7s-duKYFGSoSNe-8",
+    "at": [
+     "24-26",
+     "27-29"
+    ],
+    "other": {
+     "ab-3": "18-23,30-63"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ },
+ "asked": {
+  "gauy9aeh": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "SqaQsnlY1m_p"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "SqaQsnlY1m_p"
+   }
+  },
+  "9py91rpu": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "SqaQsnlY1m_p"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "SqaQsnlY1m_p"
+   }
+  }
+ }
+}

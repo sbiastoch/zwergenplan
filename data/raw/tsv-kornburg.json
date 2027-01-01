@@ -1,0 +1,126 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.tsv-kornburg.de/gymnastik/kinderturnen/": {
+   "events": [
+    {
+     "providerId": "tsv-kornburg",
+     "venueId": "tsv-kornburg",
+     "title": "Eltern-Kind-Turnen bis 3 Jahre (Montag)",
+     "summary": "Gemeinsames Turnen für Eltern und kleine Kinder in der Vereinsturnhalle. Schnuppern ist nach Absprache mit der Übungsleitung möglich.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.tsv-kornburg.de/gymnastik/kinderturnen/",
+     "sourceUrl": "https://www.tsv-kornburg.de/gymnastik/kinderturnen/",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Schnuppern nach Absprache mit der Übungsleitung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "15:30",
+      "end": "16:15",
+      "from": "2027-01-04"
+     }
+    },
+    {
+     "providerId": "tsv-kornburg",
+     "venueId": "tsv-kornburg-schulturnhalle",
+     "title": "Eltern-Kind-Turnen 2–5 Jahre (Freitag)",
+     "summary": "Gemeinsames Turnen für Eltern und Kinder ab 2 Jahren in der Schulturnhalle. Schnuppern ist nach Absprache mit der Übungsleitung möglich.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.tsv-kornburg.de/gymnastik/kinderturnen/",
+     "sourceUrl": "https://www.tsv-kornburg.de/gymnastik/kinderturnen/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Schnuppern nach Absprache mit der Übungsleitung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "15:00",
+      "end": "16:00",
+      "from": "2027-01-01"
+     }
+    }
+   ],
+   "inputHash": "4414d40a67c3ee43a47d1158f09aadceb631e96b0475847e8edd7d8ef7ca6cc1",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T09:08:02+01:00",
+   "changedAt": "2027-01-01T09:08:02+01:00",
+   "read": {
+    "whole": "2027-01-01T09:08:02+01:00",
+    "until": "2028-01-01",
+    "excerpt": "6b424c95997cd634",
+    "lines": "BWfIXMwB7KFTcIOyUiAiP9SDoxS9C1uAj26Xow_H0PushWcWIgsyxOBsEQrIvS3DAZiLZPH6nuy-qHs4YQ21QfEtJdZRpIhYVssNymIgsyxO4gBvQwvS3DAZ6DTXmRnuy-qHhxPecyQfEtJdZ6nOrau8Rtt6IgsyxOVqj2JYvS3DAZ9yYHi_nuy-qHJ6LqA9QfEtJd066CUBSaOg6nIgsyxOoQQuZlvS3DAZPonU_Ynuy-qHhxPecyQfEtJdSnJm_Nk87qv0ipMIJuIgsyxOGO1dxVvS3DAZvE615Gnuy-qHhxPecyQfEtJdY3mValAhat6HTsNPHO8R_TM58R_TM5rw90EUDRbil3Gm_5yNGm_5yNLAV4LhwMIPplwMIPpliq2-MOuZ3TTn9ZBM969ZBM96r8fX5wQYgPyba1iz1HbtM_pqGNMNl5xnwEdae-dc7XutVQoFM3ly3GutVQoF143jZn143jZn143jZnAhat6H",
+    "at": [
+     "8-16",
+     "44-53"
+    ],
+    "other": {
+     "ab-3": "17-43"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ },
+ "places": [
+  {
+   "id": "tsv-kornburg-schulturnhalle",
+   "name": "Schulturnhalle",
+   "address": "Schulturnhalle",
+   "since": "2027-01-01",
+   "reason": "kein-treffer",
+   "lastTry": "2027-01-01"
+  }
+ ],
+ "asked": {
+  "vcg5lth1": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "QF6xDgijxkAy"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "QF6xDgijxkAy"
+   }
+  },
+  "mlg8e2ml": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "QF6xDgijxkAy"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "QF6xDgijxkAy"
+   }
+  }
+ }
+}

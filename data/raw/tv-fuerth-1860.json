@@ -1,0 +1,790 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://tv-fuerth-1860.de/abteilungssport/turnen/freizeitsport/": {
+   "events": [
+    {
+     "providerId": "tv-fuerth-1860",
+     "venueId": "tv-fuerth-1860",
+     "title": "Eltern-Kind-Turnen Dienstag (ab Laufalter bis 3–4 J.)",
+     "summary": "Bewegung und Spiel für Kleinkinder, die sicher laufen können, gemeinsam mit einem Elternteil. Zum Schnuppern vorher per E-Mail anfragen; Einstieg, wenn ein Platz frei ist, sonst Warteliste.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "Mitgliedsbeitrag plus einmalige Anmeldegebühr, Zahlung pro Quartal",
+     "url": "https://tv-fuerth-1860.de/abteilungssport/turnen/freizeitsport/",
+     "sourceUrl": "https://tv-fuerth-1860.de/abteilungssport/turnen/freizeitsport/",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 48
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Schnupperstunde per E-Mail anfragen, danach Online-Anmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "15:30",
+      "end": "16:30",
+      "from": "2027-01-05",
+      "skipHolidays": true
+     }
+    },
+    {
+     "providerId": "tv-fuerth-1860",
+     "venueId": "tv-fuerth-1860",
+     "title": "Eltern-Kind-Turnen Mittwoch (ab Laufalter bis 3–4 J.)",
+     "summary": "Bewegung und Spiel für Kleinkinder, die sicher laufen können, gemeinsam mit einem Elternteil. Zum Schnuppern vorher per E-Mail anfragen; Einstieg, wenn ein Platz frei ist, sonst Warteliste.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "Mitgliedsbeitrag plus einmalige Anmeldegebühr, Zahlung pro Quartal",
+     "url": "https://tv-fuerth-1860.de/abteilungssport/turnen/freizeitsport/",
+     "sourceUrl": "https://tv-fuerth-1860.de/abteilungssport/turnen/freizeitsport/",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 48
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Schnupperstunde per E-Mail anfragen, danach Online-Anmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "09:00",
+      "end": "10:00",
+      "from": "2027-01-06",
+      "skipHolidays": true
+     }
+    },
+    {
+     "providerId": "tv-fuerth-1860",
+     "venueId": "tv-fuerth-1860-jakob-wassermann",
+     "title": "Eltern-Kind-Turnen Donnerstag (ab Laufalter bis 3–4 J.)",
+     "summary": "Bewegung und Spiel für Kleinkinder, die sicher laufen können, gemeinsam mit einem Elternteil. Zum Schnuppern vorher per E-Mail anfragen; Einstieg, wenn ein Platz frei ist, sonst Warteliste.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "Mitgliedsbeitrag plus einmalige Anmeldegebühr, Zahlung pro Quartal",
+     "url": "https://tv-fuerth-1860.de/abteilungssport/turnen/freizeitsport/",
+     "sourceUrl": "https://tv-fuerth-1860.de/abteilungssport/turnen/freizeitsport/",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 48
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Schnupperstunde per E-Mail anfragen, danach Online-Anmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "15:00",
+      "end": "16:00",
+      "from": "2027-01-07",
+      "skipHolidays": true
+     }
+    }
+   ],
+   "inputHash": "1fff56e7b937e3f825decd9903c97cb1ca8163167b3dc45df4fe5e6edbc813a6",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T09:08:02+01:00",
+   "changedAt": "2027-01-01T09:08:02+01:00",
+   "read": {
+    "whole": "2027-01-01T09:08:02+01:00",
+    "until": "2028-01-01",
+    "excerpt": "3eb59f081d047fa6",
+    "lines": "2b97dywB7KFTwLVXAte9xqTZ1eU2gkwLVXAt_yvhADppm3EQwHV7GpvCMvP3aXUvIxsEdlnHMl7s-dmFa3QzSwNoqqW9NuRetBJTUG88hHAH_yvhADh6S09AJXeg9FwLVXAtyvw5TJ3hsb1c800bE1K5_JjE3UaKOZFzuiJCZ83I1wAvjqKdLh6YKOsJIhKi7cjmZfM5H19zwxTxgZABhSpEP5C2FjiH_8TiFQORaidPJJMfnwhe6VMPslkSwuECyhUxMwbI9P3tCvRDEwgcdsk60VdyH5L1OsVPrRRDEwgcsVxNqoYRz1YZA6AacVxT_i5NER0T6441g81vP5C2FjiH_8TiFQORaidPJJMftMAiZYnwhe6VMPslkSwuECyhmBSQrd1H7F6Gwhkw0vXz2ylssVxNqoodZBQP1H7F6GmkdINkXz2ylsWBXd8fCAqe1CUxMwbIl62hBJ2YU10Dr8WdYKCAqe1CZJBgPS_dJCtCNJJV_HUhgmvMP5C2FjiH_8TiFQORaidPJJMftMAiZYnwhe6VMPslkSwuECyhkn9lmPdmbVUiN4ocrrxT_i5NwuECyhCAqe1C1-IiK2dPZnWLzJ_fo9Xz2ylswuECyhCAqe1COdiTDmWohSppzJ_fo9Xz2ylsWBXd8fCAqe1CYUIXn-dmbVUimkdINkXz2ylsWBXd8fCAqe1CYUIXn-cDKlLhmuS8DjXz2ylsWBXd8fCAqe1CSwzMu9dmbVUiw8tPZwr8WdYKWBXd8fCAqe1CntXILzdmbVUi2YU10Dr8WdYKWBXd8fntXILzcDKlLhw8tPZwr8WdYKCAqe1CZJBgPS7NbwKkRddUr_iH_8TiFQORaidPJJMftMAiZYnwhe6VMPslkSsVxNqor2d_1v5EePGBXfz57xRDEwgcCAqe1CZJBgPSobxaWxBFvPVgFQORaiMX8KaeMPslkSnwhe6VoVYVxOtwP8autUIBy2fI7zqsL-NbkSIy_XVewuECyh73nrmMRDEwgcNQtu4v3TjQCawuECyhSV79_PRDEwgcJrgaHkym_-eTAuJmuUdsk60V-O01fhwbLUEYkKm38_Q47ld9dsk60VyeXJaO_TNAB1dOw1XmcAKOKdWBXd8fi6Sc9EfI7zqsLdwvOUC4XufXWBXd8f-O01fhRDEwgcqjmIAwQ47ld90kXvihncPda7fJcbI0n15dvNQ85gIryeXJaOpvZZmUmwWrYhPWhHG_ivqWatA62Wad4LktIcFENrxdntYvoPrXWrdNfJcbI0TcysUyQ85gIri6Sc9EpvZZmUfI7zqspWEByfivqWatC4XufXF2WWiEfJcbI0TcysUyQ85gIr-O01fhpvZZmURDEwgcpWEByfivqWatAdKrfR3fdsvSLW8UdDH8SaKAs10HvAdmby8pF9IqTqFqyKt7lCyg9f2pqp_WIvqv9WMbm7yOQeynD2YjzQiaCJ0xKZ5qd1zyOKZeDAW9ELlCcWuVjkEgvyc4sbSGZZgFzooX3l6IBlKR5BZ1x7JX_x4jjncWjDhPl2psCz9XMl7s-dMl7s-dib8kLbFzuiJCPeo44iEliFxpBpT0A_Lh6YKOZ83I1wAvjqKdMl7s-d-BhYYBe9xqTZ7zTZPz3FZmhsvY_MgHFdhRK5sLh-S-5KC39dKAPvw-f7TE1cfafMz_9XUKXXiYI7OghpxMOZwXdMooOeltPI5Gi5xEgsk61KOeltPI5Gi5xEcCfslLOeltPI5Gi5xEqWz89YxEqpVhVlM5vE",
+    "days": "43,47,51,64,69,74,92,97,103,109,115,121,127,133,148,162,167,172,178,183,188,193,201,214,224",
+    "at": [
+     "34-46,233-254",
+     "34-42,47-50,233-254",
+     "34-42,51-54,233-254"
+    ],
+    "other": {
+     "ab-3": "55-154",
+     "kein-kinderangebot": "155-230"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  },
+  "seite:https://tv-fuerth-1860.de/kursangebote/": {
+   "events": [
+    {
+     "providerId": "tv-fuerth-1860",
+     "venueId": "tv-fuerth-1860",
+     "title": "Babysport (ab 16. Lebenswoche)",
+     "summary": "Bewegungs- und Wahrnehmungsspiele für Babys im ersten Lebensjahr, dazu Austausch für Eltern. Einstieg jederzeit möglich; danach Wechsel in Little Athletes.",
+     "category": "babykurse",
+     "topics": [
+      "bewegung",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "60,00 € (Mitglieder), 110,00 € (Nichtmitglieder)",
+     "url": "https://tv-fuerth-1860.de/kursangebote/",
+     "sourceUrl": "https://tv-fuerth-1860.de/kursangebote/",
+     "age": {
+      "minMonths": 3,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "10:30",
+      "end": "11:30",
+      "from": "2027-01-05",
+      "skipHolidays": true,
+      "except": [
+       "2028-10-03"
+      ]
+     }
+    },
+    {
+     "providerId": "tv-fuerth-1860",
+     "venueId": "tv-fuerth-1860",
+     "title": "Little Athletes (Kleinkinder, Laufalter)",
+     "summary": "Bewegungsgruppe für Kleinkinder nach dem Babysport, mit Parkour-ähnlichen Hindernissen, Bällen und Spielen für Geschicklichkeit und Kraft. Vorbereitung auf BaKiBa.",
+     "category": "bewegung",
+     "topics": [
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "60,00 € (Mitglieder), 110,00 € (Nichtmitglieder)",
+     "url": "https://tv-fuerth-1860.de/kursangebote/",
+     "sourceUrl": "https://tv-fuerth-1860.de/kursangebote/",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "16:15",
+      "end": "17:15",
+      "from": "2027-01-08",
+      "skipHolidays": true
+     }
+    },
+    {
+     "providerId": "tv-fuerth-1860",
+     "venueId": "tv-fuerth-1860",
+     "title": "Mama-Fit (Mütter mit Baby ab 3 Monaten)",
+     "summary": "Ganzkörper-Workout für Mütter mit Baby, mit Fokus auf Beckenboden, Kraft und Kondition. Voraussetzung: abgeschlossener Beckenbodenkurs; das Baby sollte mindestens drei Monate alt sein.",
+     "category": "bewegung",
+     "topics": [
+      "fitness-mit-baby",
+      "muetter"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "60,00 € (Mitglieder), 110,00 € (Nichtmitglieder)",
+     "url": "https://tv-fuerth-1860.de/kursangebote/",
+     "sourceUrl": "https://tv-fuerth-1860.de/kursangebote/",
+     "age": {
+      "minMonths": 3,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "09:30",
+      "end": "10:30",
+      "from": "2027-01-07",
+      "skipHolidays": true,
+      "except": [
+       "2027-05-06",
+       "2028-05-25"
+      ]
+     }
+    }
+   ],
+   "inputHash": "a0bcb2ddc6852af4192791cd7448292d785e0ad8a5fbc065398f96d1989d8f21",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T09:08:02+01:00",
+   "changedAt": "2027-01-01T09:08:02+01:00",
+   "read": {
+    "whole": "2027-01-01T09:08:02+01:00",
+    "until": "2028-01-01",
+    "excerpt": "e4cb70c6aacb7aff",
+    "lines": "Gi067swB7KFT958a7re9xqTZwsi-MOrkNaX8USmEKunHl9u7-QAp4ExAUf0DZSFvhBkPDnCU7DI3-7hCTl4-vVXi3CBVuPm5j_0A-1pXSKQzSfaIWdqKouiJJ0_MVfZXVF9dJVAePRjX3xLuIhmKaT0JqNUrcCWJjOs6qz34bGQObf7eE8yXd2k9Z7uYeF6rm6iP7PI5Qce-lTcFScKun5aD94HSr-8HKiymt95LxBk0i9yMVpgpfAz2k1pAI5Qce-nOpa7SI5Qce-OwzTXuUecu-DsIVufnvWSvE0DUGWQW0Y9ROir7dcc7FPNjyGVoUJwYmjtrtYVpHgPTcCWJjOnOpa7SFJPS_DnZ93JqsIVufnvWSvE0DUGWQWW7i258QSclSlFPNjyGp21mAJzo43dmsIVufnvWSvE0DUGWQWW7i258FIkEsgFPNjyGp21mAJmjtrtYVpHgPTGfieKFnOpa7S2mkQ-iQlY3F3sIVufnvWSvE0oLmeswXl4NOeqD8BPEFPNjyGiVIfvOmjtrtYVpHgPTpXSKQzRf1fXECmXjy2VzjVZDsIVufnvWSvE0DUGWQW_Wl3MqosaYcKHJZViZVoUJwYmjtrtYVpHgPT8HKiymRf1fXEcgs5zPUcMoFwatfs-VBxqIk65-Qh0zwR5p-kRhN-J5FPNjyGlyZrPcoymjImVpHgPTSfaIWdRf1fXEg6uQ_bGOKyRGsuRAlGyzV2M94t-XeURVlVT_DUGWQW0OoroXt8NFCSFPNjyGVoUJwYoymjImVpHgPTs6qz34Rf1fXEs6qz34CD4eO8nLzbyl3a8N2VCoGqls5-Qh0zrmJf0rfSZP1kFPNjyGlyZrPcTCdeHgatfs-VBxqIk65-Qh0zrmJf0rWPXVkpFPNjyGlyZrPcoymjImVpHgPTR7_fceRf1fXEWO8R6h5e1YikDukx4LJeyhRDI-MyrOFUDSCJ3a8N2VCoGqlsoLmeswRDMpWTA-bDlzFPNjyGT-SKdMmjtrtYVpHgPTZXVF9dRf1fXEYsIRLhySgYvM3a8N2VCoGqlsoLmeswXQlHoJ2TBr7nFPNjyGiVIfvOmjtrtYVpHgPTVpgpfARf1fXESEAlQX0qB6Xg3a8N2VCoGqls5-Qh0zrmJf0r8QwsjgFPNjyGlyZrPc6gNovU3a8N2VCoGqls5-Qh0zrmJf0riq1TMfFPNjyGlyZrPcmjtrtYVpHgPTd2k9Z7Rf1fXEet0ZXf_equ3f2G7g_6a5cEsGSVA5gMf8VPGxvGg6q-FPNjyGJ04ScymjtrtYVpHgPTqKouiJRf1fXEB2qsy9q1MHJnVhLz-3tRjXYIshTLqdrffAFq2G7g_6a5cEsGSVA5gMz6dJTjAH0WmIFPNjyGJ04ScymjtrtYVpHgPT7eE8yXRf1fXE3ljquewlC4z2RivUpzZq4QIiVpHgPToBMR182G7g_6a5cEsGSVA5gM6HkR1IUatYsaFPNjyGJ04ScymjtrtYVpHgPT5-zU1lLWc18qGhIMJ89dMXiQUtYBdgRVlVT_oLmeswEwU253m2DIenX135omT2HCxwmjtrtYVpHgPTlTcFScLWc18qL555jawx-ZC34t-XeURVlVT_5-Qh0zbyUMNQmUFIoCECKEXT6Z73nPmjtrtYVpHgPTmjtWskLWc18q7LK01mgOCX0KUtYBdgRVlVT_oLmeswEwU2535bMDgoFPNjyGO8UVNXFzSdfaUtYBdgRVlVT_oLmeswEwU253Z9PE6pFPNjyGO8UVNXmjtrtYVpHgPTK8CGmeLWc18qTSRvi4F03gWo3a8N2VCoGqlsoLmeswgLeeVPILbx-lECKEXTO8UVNXmjtrtYVpHgPT94HSr-LWc18q3QVSq-lNJBFKatfs-VBxqIk6oLmeswpUTFwINGbHGONBpX1RuL8MxymjtrtYVpHgPTnqpJJlLWc18qi3B1DyUEKjuqatfs-VBxqIk6oLmeswgP-FsEKntlzCFPNjyGO8UVNXmjtrtYVpHgPT2YjsN5tp8vtFuwc9yWrE9zeuOX5cyPMl7s-d-BhYYBe9xqTZ7zTZPz3FZmhsvY_MgHFdhRK5sLh-S-5KC39dKAPvw-f7TE1cfafMz_9XUKXXiYI7OghpxMOZwXdMooOeltPI5Gi5xEgsk61KOeltPI5Gi5xEcCfslLOeltPI5Gi5xEqWz89YxEqpVhVlM5vE",
+    "days": "23-26,154",
+    "at": [
+     "6,13,218-234",
+     "6,13,235-251",
+     "6,13,205-217"
+    ],
+    "other": {
+     "kein-kinderangebot": "23-26,43-204,252-337"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  },
+  "seite:https://tv-fuerth-1860.de/kinder-sport-ballschule/bakiba/": {
+   "events": [
+    {
+     "providerId": "tv-fuerth-1860",
+     "venueId": "tv-fuerth-1860-unterfarrnbach",
+     "title": "BaKiBa Montag 14:30 – Grundschule Unterfarrnbach",
+     "summary": "Sportstunde für Kinder von 2 bis 4 Jahren, ein Elternteil begleitet in der Halle: spielerische Grundlagen wie Laufen, Springen, Werfen und erste Ballspiele. Vereinsmitgliedschaft nötig; Schnuppern vorab möglich.",
+     "category": "bewegung",
+     "topics": [
+      "bewegung",
+      "eltern-kind-turnen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "29,50 € Monatsbeitrag (Hauptverein + Kindersportschule), einmalige Aufnahmegebühr 22,00 €",
+     "url": "https://tv-fuerth-1860.de/kinder-sport-ballschule/bakiba/",
+     "sourceUrl": "https://tv-fuerth-1860.de/kinder-sport-ballschule/bakiba/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 48
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Anmeldung per Online-Antrag, Schnuppern nach Anfrage"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "14:30",
+      "end": "15:30",
+      "from": "2027-01-04",
+      "skipHolidays": true,
+      "except": [
+       "2027-05-17",
+       "2027-11-01",
+       "2028-05-01",
+       "2028-06-05",
+       "2029-01-01"
+      ]
+     }
+    },
+    {
+     "providerId": "tv-fuerth-1860",
+     "venueId": "tv-fuerth-1860-jakob-wassermann",
+     "title": "BaKiBa Montag 15:00 – Förderzentrum Süd (Jakob-Wassermann-Schule)",
+     "summary": "Sportstunde für Kinder von 2 bis 4 Jahren, ein Elternteil begleitet in der Halle: spielerische Grundlagen wie Laufen, Springen, Werfen und erste Ballspiele. Vereinsmitgliedschaft nötig; Schnuppern vorab möglich.",
+     "category": "bewegung",
+     "topics": [
+      "bewegung",
+      "eltern-kind-turnen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "29,50 € Monatsbeitrag (Hauptverein + Kindersportschule), einmalige Aufnahmegebühr 22,00 €",
+     "url": "https://tv-fuerth-1860.de/kinder-sport-ballschule/bakiba/",
+     "sourceUrl": "https://tv-fuerth-1860.de/kinder-sport-ballschule/bakiba/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 48
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Anmeldung per Online-Antrag, Schnuppern nach Anfrage"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "15:00",
+      "end": "16:00",
+      "from": "2027-01-04",
+      "skipHolidays": true,
+      "except": [
+       "2027-05-17",
+       "2027-11-01",
+       "2028-05-01",
+       "2028-06-05",
+       "2029-01-01"
+      ]
+     }
+    },
+    {
+     "providerId": "tv-fuerth-1860",
+     "venueId": "tv-fuerth-1860-unterfarrnbach",
+     "title": "BaKiBa Montag 15:30 – Grundschule Unterfarrnbach",
+     "summary": "Sportstunde für Kinder von 2 bis 4 Jahren, ein Elternteil begleitet in der Halle: spielerische Grundlagen wie Laufen, Springen, Werfen und erste Ballspiele. Vereinsmitgliedschaft nötig; Schnuppern vorab möglich.",
+     "category": "bewegung",
+     "topics": [
+      "bewegung",
+      "eltern-kind-turnen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "29,50 € Monatsbeitrag (Hauptverein + Kindersportschule), einmalige Aufnahmegebühr 22,00 €",
+     "url": "https://tv-fuerth-1860.de/kinder-sport-ballschule/bakiba/",
+     "sourceUrl": "https://tv-fuerth-1860.de/kinder-sport-ballschule/bakiba/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 48
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Anmeldung per Online-Antrag, Schnuppern nach Anfrage"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "15:30",
+      "end": "16:30",
+      "from": "2027-01-04",
+      "skipHolidays": true,
+      "except": [
+       "2027-05-17",
+       "2027-11-01",
+       "2028-05-01",
+       "2028-06-05",
+       "2029-01-01"
+      ]
+     }
+    },
+    {
+     "providerId": "tv-fuerth-1860",
+     "venueId": "tv-fuerth-1860-unterfarrnbach",
+     "title": "BaKiBa Dienstag 15:00 – Grundschule Unterfarrnbach",
+     "summary": "Sportstunde für Kinder von 2 bis 4 Jahren, ein Elternteil begleitet in der Halle: spielerische Grundlagen wie Laufen, Springen, Werfen und erste Ballspiele. Vereinsmitgliedschaft nötig; Schnuppern vorab möglich.",
+     "category": "bewegung",
+     "topics": [
+      "bewegung",
+      "eltern-kind-turnen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "29,50 € Monatsbeitrag (Hauptverein + Kindersportschule), einmalige Aufnahmegebühr 22,00 €",
+     "url": "https://tv-fuerth-1860.de/kinder-sport-ballschule/bakiba/",
+     "sourceUrl": "https://tv-fuerth-1860.de/kinder-sport-ballschule/bakiba/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 48
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Anmeldung per Online-Antrag, Schnuppern nach Anfrage"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "15:00",
+      "end": "16:00",
+      "from": "2027-01-05",
+      "skipHolidays": true,
+      "except": [
+       "2028-10-03"
+      ]
+     }
+    },
+    {
+     "providerId": "tv-fuerth-1860",
+     "venueId": "tv-fuerth-1860-adalbert-stifter",
+     "title": "BaKiBa Dienstag 15:30 – Adalbert-Stifter-Schule",
+     "summary": "Sportstunde für Kinder von 2 bis 4 Jahren, ein Elternteil begleitet in der Halle: spielerische Grundlagen wie Laufen, Springen, Werfen und erste Ballspiele. Vereinsmitgliedschaft nötig; Schnuppern vorab möglich.",
+     "category": "bewegung",
+     "topics": [
+      "bewegung",
+      "eltern-kind-turnen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "29,50 € Monatsbeitrag (Hauptverein + Kindersportschule), einmalige Aufnahmegebühr 22,00 €",
+     "url": "https://tv-fuerth-1860.de/kinder-sport-ballschule/bakiba/",
+     "sourceUrl": "https://tv-fuerth-1860.de/kinder-sport-ballschule/bakiba/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 48
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Anmeldung per Online-Antrag, Schnuppern nach Anfrage"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "15:30",
+      "end": "16:30",
+      "from": "2027-01-05",
+      "skipHolidays": true,
+      "except": [
+       "2028-10-03"
+      ]
+     }
+    },
+    {
+     "providerId": "tv-fuerth-1860",
+     "venueId": "tv-fuerth-1860-soldnerhalle",
+     "title": "BaKiBa Dienstag 16:00 – Soldnerhalle",
+     "summary": "Sportstunde für Kinder von 2 bis 4 Jahren, ein Elternteil begleitet in der Halle: spielerische Grundlagen wie Laufen, Springen, Werfen und erste Ballspiele. Vereinsmitgliedschaft nötig; Schnuppern vorab möglich.",
+     "category": "bewegung",
+     "topics": [
+      "bewegung",
+      "eltern-kind-turnen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "29,50 € Monatsbeitrag (Hauptverein + Kindersportschule), einmalige Aufnahmegebühr 22,00 €",
+     "url": "https://tv-fuerth-1860.de/kinder-sport-ballschule/bakiba/",
+     "sourceUrl": "https://tv-fuerth-1860.de/kinder-sport-ballschule/bakiba/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 48
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Anmeldung per Online-Antrag, Schnuppern nach Anfrage"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "16:00",
+      "end": "17:00",
+      "from": "2027-01-05",
+      "skipHolidays": true,
+      "except": [
+       "2028-10-03"
+      ]
+     }
+    },
+    {
+     "providerId": "tv-fuerth-1860",
+     "venueId": "tv-fuerth-1860",
+     "title": "BaKiBa Freitag 14:30 – TV Fürth 1860 (Coubertinstraße)",
+     "summary": "Sportstunde für Kinder von 2 bis 4 Jahren, ein Elternteil begleitet in der Halle: spielerische Grundlagen wie Laufen, Springen, Werfen und erste Ballspiele. Vereinsmitgliedschaft nötig; Schnuppern vorab möglich.",
+     "category": "bewegung",
+     "topics": [
+      "bewegung",
+      "eltern-kind-turnen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "29,50 € Monatsbeitrag (Hauptverein + Kindersportschule), einmalige Aufnahmegebühr 22,00 €",
+     "url": "https://tv-fuerth-1860.de/kinder-sport-ballschule/bakiba/",
+     "sourceUrl": "https://tv-fuerth-1860.de/kinder-sport-ballschule/bakiba/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 48
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Anmeldung per Online-Antrag, Schnuppern nach Anfrage"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "14:30",
+      "end": "15:30",
+      "from": "2027-01-01",
+      "skipHolidays": true
+     }
+    },
+    {
+     "providerId": "tv-fuerth-1860",
+     "venueId": "tv-fuerth-1860-jakob-wassermann",
+     "title": "BaKiBa Freitag 15:00 – Förderzentrum Süd (Jakob-Wassermann-Schule)",
+     "summary": "Sportstunde für Kinder von 2 bis 4 Jahren, ein Elternteil begleitet in der Halle: spielerische Grundlagen wie Laufen, Springen, Werfen und erste Ballspiele. Vereinsmitgliedschaft nötig; Schnuppern vorab möglich.",
+     "category": "bewegung",
+     "topics": [
+      "bewegung",
+      "eltern-kind-turnen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "29,50 € Monatsbeitrag (Hauptverein + Kindersportschule), einmalige Aufnahmegebühr 22,00 €",
+     "url": "https://tv-fuerth-1860.de/kinder-sport-ballschule/bakiba/",
+     "sourceUrl": "https://tv-fuerth-1860.de/kinder-sport-ballschule/bakiba/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 48
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Anmeldung per Online-Antrag, Schnuppern nach Anfrage"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "15:00",
+      "end": "16:00",
+      "from": "2027-01-01",
+      "skipHolidays": true
+     }
+    },
+    {
+     "providerId": "tv-fuerth-1860",
+     "venueId": "tv-fuerth-1860-soldnerhalle",
+     "title": "BaKiBa Freitag 15:30 – Soldnerhalle",
+     "summary": "Sportstunde für Kinder von 2 bis 4 Jahren, ein Elternteil begleitet in der Halle: spielerische Grundlagen wie Laufen, Springen, Werfen und erste Ballspiele. Vereinsmitgliedschaft nötig; Schnuppern vorab möglich.",
+     "category": "bewegung",
+     "topics": [
+      "bewegung",
+      "eltern-kind-turnen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "29,50 € Monatsbeitrag (Hauptverein + Kindersportschule), einmalige Aufnahmegebühr 22,00 €",
+     "url": "https://tv-fuerth-1860.de/kinder-sport-ballschule/bakiba/",
+     "sourceUrl": "https://tv-fuerth-1860.de/kinder-sport-ballschule/bakiba/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 48
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Anmeldung per Online-Antrag, Schnuppern nach Anfrage"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "15:30",
+      "end": "16:30",
+      "from": "2027-01-01",
+      "skipHolidays": true
+     }
+    }
+   ],
+   "inputHash": "24ce467f07476d9763bed13cef691dc632d3d133d247a4f8aa4907865cdc4335",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T09:08:02+01:00",
+   "changedAt": "2027-01-01T09:08:02+01:00",
+   "read": {
+    "whole": "2027-01-01T09:08:02+01:00",
+    "until": "2028-01-01",
+    "excerpt": "4bd2b82d021e62bc",
+    "lines": "-WmHGQwB7KFTUeUVSbe9xqTZVo5u9XfBdu7OAvjqKdSBKZ1aQWzr8gO4EOLfN7IJsI77fvCDE7k1tPpJbHgIHT-zf2uxU-L_g6zype1d3ATLwceeKqC8EiV9vAyqeywXde0GlUWoYctf7FVhmKD2YAchVB75bDlFycsrzbe8jT3vvKgbJyxLc8RdHOAhO4ONurQthe3hxtOITcysUynLd7IkX8_NCEnLd7IklBbNgDLdOzHyX8_NCEuVfi_clBbNgDO2b9wsE_cdNvuVfi_clBbNgDnLd7IkE_cdNvrrSXWO1_kYCLrrSXWOE_cdNv5qQoZY9_P5olRdgR50RJojS5nLd7IkH2bqN0LdOzHyfoWC-_GQPKF_AmDy1Um4tc9ZEMPeIrpiuiOHAvjqKdQWzr8gAdKrfRIbbry8VUQc_2s9tXOnPXm1cIGIwWOXC6HB1oQ6GHkSh_bmlmZ2iWPSje44Q-eyxMV90-m4F1drUkCAyEbEqGOhmuAqRwGlD8j8KW5z-_lWXnNgrSiui0f_YDaaqg-lvNOMEEy9flKs4BeoaBHxCmivzbTuKuYh-QtWquEw6t3FZmhsBqLNlcjLAHKMalISU3alISU3alISU3Ml7s-d2JsKaO1lXZFXxVRnkElpOQH3FzuiJCEliFxpTueUvBVO_03vZ83I1wAvjqKdMl7s-d-BhYYBe9xqTZ7zTZPz3FZmhsvY_MgHFdhRK5sLh-S-5KC39dKAPvw-f7TE1cfafMz_9XUKXXiYI7OghpxMOZwXdMooOeltPI5Gi5xEgsk61KOeltPI5Gi5xEcCfslLOeltPI5Gi5xEqWz89YxEqpVhVlM5vE",
+    "days": "33-35",
+    "at": [
+     "10,12,17-19,26-28,32-33,36-37,70-71,75-76,78-79,81-83",
+     "10,12,17-19,26-28,32-33,42-43,70-71,75-76,78-79,81-83",
+     "10,12,17-19,26-28,32-33,48-49,70-71,75-76,78-79,81-83",
+     "10,12,17-19,26-28,32,34,38-39,70-71,75-76,78-79,81-83",
+     "10,12,17-19,26-28,32,34,44-45,70-71,75-76,78-79,81-83",
+     "10,12,17-19,26-28,32,34,50-51,70-71,75-76,78-79,81-83",
+     "10,12,17-19,26-28,32,35,40-41,70-71,75-76,78-79,81-83",
+     "10,12,17-19,26-28,32,35,46-47,70-71,75-76,78-79,81-83",
+     "10,12,17-19,26-28,32,35,52-53,70-71,75-76,78-79,81-83"
+    ],
+    "other": {
+     "kein-kinderangebot": "31,97",
+     "ohne-termin": "77"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ },
+ "added": {
+  "srtrvt14": {
+   "places": {
+    "value": "frei",
+    "url": "https://tv-fuerth-1860.de/vereins-news/aktuell-freie-plaetze-in-kinder-sportgruppen/",
+    "keys": [
+     "RC6R2dsiiqikT4hlq-70Kpw26QDc9U"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T09:16:34+01:00"
+   }
+  },
+  "oflpp8wg": {
+   "places": {
+    "value": "frei",
+    "url": "https://tv-fuerth-1860.de/vereins-news/aktuell-freie-plaetze-in-kinder-sportgruppen/",
+    "keys": [
+     "RC6R2d",
+     "QIkO1fSoQXO1"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T09:16:34+01:00"
+   }
+  },
+  "gtn0pppa": {
+   "places": {
+    "value": "frei",
+    "url": "https://tv-fuerth-1860.de/vereins-news/aktuell-freie-plaetze-in-kinder-sportgruppen/",
+    "keys": [
+     "RC6R2d",
+     "FZIeSNTC6AXj"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T09:16:34+01:00"
+   }
+  }
+ },
+ "asked": {
+  "srtrvt14": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "c5WUAXN2nKbM"
+   }
+  },
+  "oflpp8wg": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "c5WUAXN2nKbM"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "c5WUAXN2nKbM"
+   }
+  },
+  "vdhqhq1l": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "c5WUAXN2nKbM"
+   }
+  },
+  "3aei67ve": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "48Nx3GmBWQ3h"
+   }
+  },
+  "a0xnngng": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "48Nx3GmBWQ3h"
+   }
+  },
+  "p5b2rfri": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "48Nx3GmBWQ3h"
+   }
+  },
+  "3wjzy200": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "48Nx3GmBWQ3h"
+   }
+  },
+  "98m22wzl": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "48Nx3GmBWQ3h"
+   }
+  },
+  "njiwouwm": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "48Nx3GmBWQ3h"
+   }
+  },
+  "ux1bmqtj": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "48Nx3GmBWQ3h"
+   }
+  },
+  "pe7pp5ap": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "48Nx3GmBWQ3h"
+   }
+  },
+  "8le1obno": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "48Nx3GmBWQ3h"
+   }
+  },
+  "9o67xamd": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "j0pDAT4Tn390"
+   }
+  },
+  "oth2teve": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "j0pDAT4Tn390"
+   }
+  },
+  "gtn0pppa": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "j0pDAT4Tn390"
+   }
+  }
+ },
+ "factPages": [
+  {
+   "url": "https://tv-fuerth-1860.de/vereins-news/aktuell-freie-plaetze-in-kinder-sportgruppen/",
+   "kind": "html",
+   "since": "2027-01-01",
+   "used": "2027-01-01"
+  }
+ ],
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "gefunden"
+ }
+}
