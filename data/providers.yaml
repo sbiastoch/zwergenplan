@@ -7431,6 +7431,54 @@
       kind: html
       use: termine
       hint: Nur die Babykonzerte (bis 12 Monate, 35 Minuten). Ort laut Zeile Foyer im Nikolaisaal oder Bürgerhaus am Schlaatz, je Ort ein Angebot mit allen Terminen.
+    - url: https://www.nikolaisaal.de/programm/veranstaltung/ab-in-den-wald-1.html
+      kind: html
+      use: termine
+      auto: 2027-01-01
+    - url: https://www.nikolaisaal.de/programm/veranstaltung/ab-in-den-wald-2.html
+      kind: html
+      use: termine
+      auto: 2027-01-01
+    - url: https://www.nikolaisaal.de/programm/veranstaltung/ab-in-den-wald-3.html
+      kind: html
+      use: termine
+      auto: 2027-01-01
+    - url: https://www.nikolaisaal.de/programm/veranstaltung/ab-in-den-wald.html
+      kind: html
+      use: termine
+      auto: 2027-01-01
+    - url: https://www.nikolaisaal.de/programm/veranstaltung/babykonzert-charly-coconut-12.html
+      kind: html
+      use: termine
+      auto: 2027-01-01
+    - url: https://www.nikolaisaal.de/programm/veranstaltung/babykonzert-charly-coconut-13.html
+      kind: html
+      use: termine
+      auto: 2027-01-01
+    - url: https://www.nikolaisaal.de/programm/veranstaltung/babykonzert-charly-coconut-14.html
+      kind: html
+      use: termine
+      auto: 2027-01-01
+    - url: https://www.nikolaisaal.de/programm/veranstaltung/babykonzert-charly-coconut-15.html
+      kind: html
+      use: termine
+      auto: 2027-01-01
+    - url: https://www.nikolaisaal.de/programm/veranstaltung/flirrende-farben-1.html
+      kind: html
+      use: termine
+      auto: 2027-01-01
+    - url: https://www.nikolaisaal.de/programm/veranstaltung/flirrende-farben-2.html
+      kind: html
+      use: termine
+      auto: 2027-01-01
+    - url: https://www.nikolaisaal.de/programm/veranstaltung/flirrende-farben.html
+      kind: html
+      use: termine
+      auto: 2027-01-01
+    - url: https://www.nikolaisaal.de/programm/veranstaltung/im-rhythmus-der-jahreszeiten-3.html
+      kind: html
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: ja
     how: „Tickets“ heißt frei, „Derzeit ausverkauft“ heißt ausgebucht
