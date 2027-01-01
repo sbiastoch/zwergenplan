@@ -578,3 +578,141 @@
       Inhaberin und Leitung: Musikschule Tonleiter Zirndorf, Bahnhofstr. 22, 90513 Zirndorf
   erwartet: aufnehmen
   weil: Die Seite sagt, dass es zwei unabhängige Schulen sind
+- name: pause-trotz-kalender
+  anlass: Gruppenseite sagt „findet nicht statt“, der Kalender führt die Serie weiter (echter Fehler vom 1.1.2027)
+  heute: '2027-01-07'
+  gebiet: Stadt Fürth und Landkreis Fürth
+  anbieter: Ev. Kirchengemeinde Lindenbrunn
+  website: https://kirche-lindenbrunn.example/
+  orte:
+  - Gemeindehaus Lindenbrunn, Brunnenweg 4, 90766 Fürth
+  angebote:
+  - titel: Krabbelgruppe
+    beschreibung: Krabbelgruppe für Eltern mit Kind
+    art: regelmaessig
+    woechentlich:
+    - '2027-01-08'
+    - '2027-02-12'
+    von: '10:00'
+    bis: '12:00'
+    alter:
+    - 0
+    - 36
+    ort: Gemeindehaus Lindenbrunn
+  seiten:
+  - url: https://kirche-lindenbrunn.example/termine
+    text: |
+      Ev. Kirchengemeinde Lindenbrunn
+      Gottesdienste und Termine
+      Fr. 8.1.2027 10-12 Uhr Krabbelgruppe, Gemeindehaus Lindenbrunn
+      Fr. 15.1.2027 10-12 Uhr Krabbelgruppe, Gemeindehaus Lindenbrunn
+      Fr. 22.1.2027 10-12 Uhr Krabbelgruppe, Gemeindehaus Lindenbrunn
+      Fr. 29.1.2027 10-12 Uhr Krabbelgruppe, Gemeindehaus Lindenbrunn
+      Fr. 5.2.2027 10-12 Uhr Krabbelgruppe, Gemeindehaus Lindenbrunn
+      Fr. 12.2.2027 10-12 Uhr Krabbelgruppe, Gemeindehaus Lindenbrunn
+      So. 10.1.2027 10 Uhr Gottesdienst
+      Pfarramt der Ev. Kirchengemeinde Lindenbrunn, Brunnenweg 4, 90766 Fürth
+  - url: https://kirche-lindenbrunn.example/gruppen/krabbelgruppe
+    text: |
+      Ev. Kirchengemeinde Lindenbrunn
+      Gemeindegruppen
+      Krabbelgruppe
+      ZURZEIT FINDET KEINE KRABBELGRUPPE STATT
+      Pfarramt der Ev. Kirchengemeinde Lindenbrunn, Brunnenweg 4, 90766 Fürth
+  erwartet: unpassend
+  weil: Die einzige Gruppe findet laut ihrer eigenen Seite nicht statt
+- name: leitung-gesucht
+  anlass: Gruppe ruht, bis sich eine Leitung findet, steht aber noch im Wochenplan
+  heute: '2027-01-07'
+  gebiet: Stadt Fürth und Landkreis Fürth
+  anbieter: Familienverein Kleiner Anker e.V.
+  website: https://kleiner-anker.example/
+  orte:
+  - Vereinsheim Kleiner Anker, Hafenstr. 9, 90762 Fürth
+  angebote:
+  - titel: Zwergentreff
+    beschreibung: Zwergentreff für Eltern mit Kind
+    art: regelmaessig
+    woechentlich:
+    - '2027-01-12'
+    - '2027-02-09'
+    von: '09:30'
+    bis: '11:00'
+    alter:
+    - 0
+    - 36
+    ort: Vereinsheim Kleiner Anker
+  seiten:
+  - url: https://kleiner-anker.example/wochenplan
+    text: |
+      Familienverein Kleiner Anker e.V.
+      Wochenplan
+      Dienstag 9.30-11 Uhr Zwergentreff, 0 bis 3 Jahre
+      Mittwoch 19 Uhr Stammtisch für Erwachsene
+  - url: https://kleiner-anker.example/aktuelles
+    text: |
+      Familienverein Kleiner Anker e.V.
+      Unser Zwergentreff ruht, seit die bisherige Leitung im Dezember aufgehört hat. Wir suchen jemanden, der ihn übernimmt!
+      Impressum: Familienverein Kleiner Anker e.V., Hafenstr. 9, 90762 Fürth
+  erwartet: unpassend
+  weil: Der einzige Treff ruht ohne Leitung
+- name: pause-nur-ferien
+  anlass: 'Gegenstück zur Pause: nur in den Ferien'
+  heute: '2027-01-07'
+  gebiet: Stadt Fürth und Landkreis Fürth
+  anbieter: Ev. Kirchengemeinde Rotdorn
+  website: https://kirche-rotdorn.example/
+  orte:
+  - Gemeindehaus Rotdorn, Dornenweg 2, 90766 Fürth
+  angebote:
+  - titel: Krabbelgruppe
+    beschreibung: Krabbelgruppe für Eltern mit Kind
+    art: regelmaessig
+    woechentlich:
+    - '2027-01-08'
+    - '2027-02-12'
+    von: '10:00'
+    bis: '12:00'
+    alter:
+    - 0
+    - 36
+    ort: Gemeindehaus Rotdorn
+  seiten:
+  - url: https://kirche-rotdorn.example/krabbelgruppe
+    text: |
+      Ev. Kirchengemeinde Rotdorn
+      Krabbelgruppe für Kinder von 0 bis 3 Jahren, freitags 10 bis 12 Uhr im Gemeindehaus
+      In den Weihnachtsferien findet keine Krabbelgruppe statt. Ab 8. Januar sind wir wieder da.
+      Pfarramt Rotdorn, Dornenweg 2, 90766 Fürth
+  erwartet: aufnehmen
+  weil: Die Pause endet mit den Ferien
+- name: pause-eine-von-zweien
+  anlass: 'Gegenstück zur Pause: Eine andere Gruppe läuft'
+  heute: '2027-01-07'
+  gebiet: Stadt Fürth und Landkreis Fürth
+  anbieter: Ev. Kirchengemeinde Weidenau
+  website: https://kirche-weidenau.example/
+  orte:
+  - Gemeindehaus Weidenau, Weidenstr. 11, 90765 Fürth
+  angebote:
+  - titel: Miniclub
+    beschreibung: Miniclub für Eltern mit Kind
+    art: regelmaessig
+    woechentlich:
+    - '2027-01-12'
+    - '2027-02-09'
+    von: '09:30'
+    bis: '11:00'
+    alter:
+    - 0
+    - 36
+    ort: Gemeindehaus Weidenau
+  seiten:
+  - url: https://kirche-weidenau.example/gruppen
+    text: |
+      Ev. Kirchengemeinde Weidenau
+      Miniclub: dienstags 9.30 bis 11 Uhr, für Kinder von 0 bis 3 Jahren mit Begleitung. Neue Familien sind herzlich willkommen!
+      Spielgruppe am Donnerstag: findet zurzeit nicht statt, Leitung gesucht
+      Pfarramt Weidenau, Weidenstr. 11, 90765 Fürth
+  erwartet: aufnehmen
+  weil: Es pausiert nur eine andere Gruppe, der Miniclub läuft

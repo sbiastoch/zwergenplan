@@ -6,7 +6,7 @@ Frage dich zuerst: Wer führt diese Angebote durch, bei wem melden sich Eltern a
 
 1. `vermittler`: Der Eintrag beschreibt nicht den Veranstalter, sondern jemanden, der Angebote anderer sammelt: Dachverband, Dekanat, Bildungswerk oder Stadt mit den Gruppen ihrer Mitglieder oder fremder Träger, Veranstaltungskalender, Portal, Buchungsplattform. Führt der Verband die Gruppen selbst durch, ist er kein Vermittler. Ist es gemischt, zählt, von wem die Angebote `A` sind.
 2. `dublette`: Einer unter `K` ist derselbe Veranstalter. Nenne ihn unter `gegen`. Auch dann, wenn er dort anders heißt, eine andere Website angegeben ist oder nur eine Abteilung, Zweigstelle oder Einrichtung desselben Trägers mit denselben Angeboten gemeint ist.
-3. `unpassend`: Kinder unter 3 Jahren können an keinem der Angebote teilnehmen, oder keiner der Orte liegt im genannten Gebiet.
+3. `unpassend`: Kinder unter 3 Jahren können an keinem der Angebote teilnehmen, oder keiner der Orte liegt im genannten Gebiet. Ebenso, wenn eine Seite des Veranstalters sagt, dass es die Gruppen hinter allen Angeboten `A` zurzeit nicht gibt („aktuell findet keine Krabbelgruppe statt“, „pausiert“, „Leitung gesucht“). Das gilt auch, wenn ein Kalender weiter Termine nennt: Serien laufen dort oft von selbst weiter. Eine Pause nur in den Ferien oder eine, die laut Seite schon vorbei ist, zählt nicht.
 4. `aufnehmen`: Er führt die Angebote selbst durch und fehlt im Katalog.
 5. `unklar`: wenn du zwischen `aufnehmen` und etwas anderem nicht sicher entscheiden kannst. Ein fehlender Anbieter schadet weniger als ein falscher.
 

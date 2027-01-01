@@ -97,3 +97,7 @@ Zeilen mit `497b5a597991` gehören zur ersten Fassung. Mit `363563f7396d` sieht 
 | 2027-01-01 | pruefung | `501edce38fd6` | opus (low) | 2.1.358 | 0 von 73 | 2 von 38 | 0 | bestanden | 0.34 $ | 16 s |
 | 2027-01-01 | zweite-unklar | `ed9dfe96e180` | opus (high) | 2.1.358 | 0 von 103 | 2 von 58 | 0 | bestanden | 0.66 $ | 33 s |
 | 2027-01-01 | zweite-unklar | `ed9dfe96e180` | opus (high) | 2.1.358 | 0 von 103 | 2 von 58 | 0 | bestanden | 0.62 $ | 31 s |
+| 2027-01-01 | anbieter-pruefung | `439b3b166549` | opus (high) | 2.1.358 | 0 von 19 | 0 von 11 | 0 | bestanden | 0.64 $ | 11 s |
+| 2027-01-01 | anbieter-pruefung | `439b3b166549` | opus (high) | 2.1.358 | 0 von 19 | 0 von 11 | 0 | bestanden | 0.23 $ | 11 s |
+| 2027-01-01 | anbieter-uebung | `439b3b166549` | opus (high) | 2.1.358 | 0 von 11 | 0 von 7 | 0 | bestanden | 0.26 $ | 7 s |
+| 2027-01-01 | anbieter-uebung | `439b3b166549` | opus (high) | 2.1.358 | 0 von 11 | 0 von 7 | 0 | bestanden | 0.13 $ | 7 s |
