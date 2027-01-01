@@ -171,7 +171,7 @@
    "inputHash": "830ebc1793ee24b729669d49d60badfafcb00b4db9a61a26f153c779520dffd5",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T03:01:09+01:00",
+   "checkedAt": "2027-01-01T11:50:48+01:00",
    "changedAt": "2027-01-01T03:01:09+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",
@@ -366,7 +366,7 @@
    "inputHash": "1bc7627a542153094b60692850a3216b161733b04a462648c2a3e25531d0d8d0",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T03:01:09+01:00",
+   "checkedAt": "2027-01-01T11:50:48+01:00",
    "changedAt": "2027-01-01T03:01:09+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",
@@ -387,6 +387,23 @@
     }
    },
    "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ },
+ "added": {
+  "pxj6xnzw": {
+   "price": {
+    "value": {
+     "price": "40 € im Monat",
+     "membershipFee": true
+    },
+    "url": "https://www.bornimer-sc.de/beitraege/",
+    "keys": [
+     "HYZwCYdwhH28MhQMCF",
+     "O-1YLH"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T11:51:34+01:00"
+   }
   }
  },
  "asked": {
@@ -420,5 +437,17 @@
     "text": "0ScGWE2zlXpl"
    }
   }
+ },
+ "factPages": [
+  {
+   "url": "https://www.bornimer-sc.de/beitraege/",
+   "kind": "html",
+   "since": "2027-01-01",
+   "used": "2027-01-01"
+  }
+ ],
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "gefunden"
  }
 }
