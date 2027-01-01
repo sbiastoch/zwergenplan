@@ -531,6 +531,17 @@ describe("Angefangene Erkundung (Plan 0102, E3)", () => {
     expect([isRead(true), isRead(false)]).toEqual([true, false]);
   });
 
+  it("wartende Kandidaten, die sich nur in der Sortierung unterscheiden, sind einer (Plan 0102, Nachtrag)", () => {
+    const offen = ["kurse", "kurse?orderby=ort", "musik?orderby=nr&orderbyasc=1"].map((x) => ({
+      url: `https://example.org/${x}`,
+      score: 99,
+    }));
+    expect(waitingOf({ anbieter: P, seit: TODAY, offen, besucht: "" })).toEqual([
+      "https://example.org/kurse",
+      "https://example.org/musik",
+    ]);
+  });
+
   it("gelesene Übersichten holt erst der nächste Termin wieder, ungelesene schon die nächste Etappe (Plan 0104, E10)", () => {
     const [read, unread] = ["https://example.org/kurse", "https://example.org/termine"];
     const visited = [normalizeUrl(read) ?? ""];

@@ -41,6 +41,21 @@ export function normalizeUrl(url: string): string | undefined {
   return `${bareHost(u)}${path}${params.length > 0 ? `?${params.join("&")}` : ""}`;
 }
 
+/** Sortierung einer Liste: `orderby`, `orderbyasc`, `sort`, `sort_order` */
+const SORT_PARAM = /^(?:order|sort)(?:_?(?:by|asc|dir|direction|order|ierung))*$/i;
+
+/**
+ * Dieselbe Liste ohne ihre Sortierung (Plan 0102, Nachtrag): Anders sortiert zeigt sie nichts, was nicht auch dort oder auf
+ * ihren Folgeseiten steht. Mit Prüfwert (`cHash`, TYPO3) bleibt die Adresse, denn der gilt nur für genau diese Parameter.
+ */
+export function withoutSort(url: string): string {
+  const u = parseUrl(url);
+  const sorts = [...(u?.searchParams.keys() ?? [])].filter((k) => SORT_PARAM.test(k));
+  if (!u || sorts.length === 0 || u.searchParams.has("cHash")) return url;
+  for (const k of sorts) u.searchParams.delete(k);
+  return u.href;
+}
+
 /** Dieselbe Seite: gleiche Vergleichsform (`normalizeUrl`); eine ungültige URL ist nur sich selbst gleich */
 export const samePage = (a: string, b: string): boolean => (normalizeUrl(a) ?? a) === (normalizeUrl(b) ?? b);
 

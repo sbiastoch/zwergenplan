@@ -17,7 +17,7 @@ import { mergeProofUnit } from "./katalog-budget.ts";
 import type { ProviderRaw, UnitState, Verdict } from "./raw.ts";
 import type { CrawlResult } from "./site-crawl.ts";
 import { unitsOf } from "./units.ts";
-import { canonicalUrl, normalizeUrl } from "./url.ts";
+import { canonicalUrl, normalizeUrl, withoutSort } from "./url.ts";
 import { asRead } from "./wording.ts";
 
 /** Eine Einheit fällt aus dem Vergleichsstand, wenn sie seit so vielen Kalendertagen `dauerhaft` scheitert (E2, Ziel 3) */
@@ -251,11 +251,13 @@ export const unreadOf = (e: Erkundung): Erkundung => ({
   offen: e.offen.filter((x) => x.score !== CANDIDATE_SCORE && x.score !== READ_OVERVIEW_SCORE),
 });
 
-/** Kandidaten, deren Beweis fehlt */
-export const waitingOf = (e: Erkundung): string[] =>
-  e.offen.filter((x) => x.score === CANDIDATE_SCORE).map((x) => x.url);
-
 const pageKey = (url: string) => normalizeUrl(url) ?? url;
+
+/** Kandidaten, deren Beweis fehlt, jede Liste einmal (`withoutSort`) */
+export const waitingOf = (e: Erkundung): string[] => {
+  const urls = e.offen.filter((x) => x.score === CANDIDATE_SCORE).map((x) => withoutSort(x.url));
+  return [...new Map(urls.map((url) => [pageKey(url), url])).values()];
+};
 
 /**
  * Was der nächste Lauf fortsetzt, oder nichts, wenn dieser überall hinkam: Dann beginnt er von vorn und findet auch einen

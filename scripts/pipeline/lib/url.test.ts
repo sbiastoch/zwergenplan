@@ -1,5 +1,29 @@
 import { describe, expect, it } from "vitest";
-import { canonicalUrl, differentCourses, sameCourse } from "./url.ts";
+import { canonicalUrl, differentCourses, sameCourse, withoutSort } from "./url.ts";
+
+describe("withoutSort (Plan 0102, Nachtrag)", () => {
+  it("dieselbe Liste ohne ihre Sortierung, übrige Parameter bleiben", () => {
+    for (const [url, want] of [
+      ["https://e.org/kurse/506?orderby=ort&orderbyasc=1", "https://e.org/kurse/506"],
+      [
+        "https://e.org/kurse/506?knr=271-2548&orderby=nr&orderbyasc=0&browse=forward",
+        "https://e.org/kurse/506?knr=271-2548&browse=forward",
+      ],
+      ["https://e.org/kurse?sort=datum&sort_order=desc&seite=2", "https://e.org/kurse?seite=2"],
+    ] as const)
+      expect(withoutSort(url)).toBe(want);
+  });
+
+  it("ohne Sortierung, mit Prüfwert oder mit ähnlichem Namen unverändert", () => {
+    for (const url of [
+      "https://e.org/kurse?ort=Mitte&kategorie=baby%20kurs",
+      "https://e.org/kurse?orderby=ort&cHash=3bcd0a53",
+      "https://e.org/kurse?sorte=2&ordernr=7",
+      "webcal://e.org/kurse?sort=datum",
+    ])
+      expect(withoutSort(url)).toBe(url);
+  });
+});
 
 describe("canonicalUrl (Plan 0049, E2)", () => {
   it("ohne Fragment und ohne Sitzungs- und Tracking-Parameter, übrige Parameter in ihrer Reihenfolge", () => {

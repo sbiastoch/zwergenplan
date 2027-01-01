@@ -541,6 +541,28 @@ describe("Zeit vorbei und Fortsetzung (Plan 0102, E3)", () => {
     expect(two.open).toEqual([]);
   });
 
+  it("anders sortiert ist es dieselbe Liste: einmal geholt, auch aus dem offenen Rest (Plan 0102, Nachtrag)", async () => {
+    const s = site({
+      "https://s.de/": html(
+        '<a href="/kurse">Kurse</a><a href="/kurse?orderby=ort">Ort</a><a href="/kurse?orderby=ort&seite=2">2</a>',
+      ),
+      "https://s.de/kurse": html("<p>Massage</p>"),
+      "https://s.de/kurse?seite=2": html("<p>Musik</p>"),
+      "https://s.de/alt": html("<p>Garten</p>"),
+    });
+    const open = ["/kurse?sort=titel", "/alt?sort=titel", "/gelesen?sort=titel"].map((x) => ({
+      url: `https://s.de${x}`,
+      score: 1,
+    }));
+    await exploreSite(scope, s.fetchOne, { resume: { open, isVisited: (key) => key === "s.de/gelesen" } });
+    expect([...s.log].sort()).toEqual([
+      "https://s.de/",
+      "https://s.de/alt",
+      "https://s.de/kurse",
+      "https://s.de/kurse?seite=2",
+    ]);
+  });
+
   it("eine schon besuchte Seite unter `open` (Kandidat ohne Beweis) wird wieder geholt", async () => {
     const s = site(pages);
     await exploreSite(scope, s.fetchOne, {
