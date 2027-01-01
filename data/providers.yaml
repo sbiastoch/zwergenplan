@@ -6302,6 +6302,14 @@
     - url: https://www.efb-oldenburg.de/fazo/offene-angebote
       kind: html
       use: termine
+    - url: https://www.efb-oldenburg.de/kurssuche/kurs/FAZO-Caf-mit-Kinderwagen/V05201
+      kind: html
+      use: termine
+      auto: 2027-01-01
+    - url: https://www.efb-oldenburg.de/kurssuche/kurs/FAZO-Caf-Kinderwagen-unterwegs-in-Osternburg/V05215
+      kind: html
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: ja
   verified: 2027-01-01
