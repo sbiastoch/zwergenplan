@@ -4348,6 +4348,11 @@
     - url: https://www.herzundsinn.de/kursuebersicht
       kind: html
       use: info
+    - url: https://widgets.yolawo.de/w/63a53281103b064ebbca8930
+      kind: html
+      render: browser
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: ja
     how: Yolawo-Buchungssystem mit Plätzen und Warteliste je Kurs (nur im Browser lesbar)
