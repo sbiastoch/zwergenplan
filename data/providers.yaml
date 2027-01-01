@@ -6695,6 +6695,27 @@
       address: Schulstraße 8c, 14482 Potsdam
       district: Babelsberg Süd
       geo: { lat: 52.3904552, lon: 13.0914082 }
+- id: evangelische-kirchengemeinde-am-pfingstberg
+  publicId: ekgaux2k
+  role: anbieter
+  region: potsdam
+  name: Evangelische Kirchengemeinde am Pfingstberg
+  url: https://www.evangelisch-in-potsdam.de/gemeinden/pfingstberg
+  programme:
+    - url: https://www.evangelisch-in-potsdam.de/gemeinden/pfingstberg/kindergottesdienste
+      kind: html
+      use: termine
+  availability:
+    shown: unbekannt
+  verified: 2027-01-01
+  notes:
+    - "Gefunden 2027-01-01 in der Pflege von Babelsberg (gemeinsame Website des Kirchenkreises). Krabbelgruppe mit Babykirchenliedersingen donnerstags 10 Uhr; die Terminliste der Gemeinde zeigt je Termin eine eigene Seite, dieselbe Gruppe."
+  venues:
+    - id: evangelische-kirchengemeinde-am-pfingstberg
+      name: Evangelische Pfingstkirche
+      address: Große Weinmeisterstraße 49b, 14469 Potsdam
+      district: Nauener Vorstadt
+      geo: { lat: 52.4154147, lon: 13.0622603 }
 - id: buergerhaus-bornim
   publicId: 536azl8f
   role: anbieter
