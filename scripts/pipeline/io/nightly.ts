@@ -3,7 +3,8 @@
  * `build` aus `data/raw`. Zeitbudget, Bremsen (E8) und erster `abort` beenden den Lauf geordnet: Was nicht bearbeitet
  * wurde, bleibt unverändert, `build` läuft trotzdem (Fertiges wird gesichert). Kosten je Aufruf nach
  * `runs/<datum>/kosten.jsonl`, eine Zeile je Lauf nach `data/kosten.csv` (im Trockenlauf `runs/<datum>/kosten.csv`).
- * Die Ampel rechnet `pipeline status` aus dem Bericht (lib/report.ts).
+ * Die Ampel rechnet `pipeline status` aus dem Bericht (lib/report.ts). Gelesen wird, sobald die Hosts ohne großen
+ * Abstand fertig sind; die Anbieter der langsamen kommen dazu, wenn ihre Seiten da sind (Plan 0104, E12).
  */
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -50,7 +51,7 @@ import type { Admit, Appeal } from "./admission.ts";
 import { runAdmissions } from "./admission-step.ts";
 import { type DetailFetch, detailFetcher } from "./detail-fetcher.ts";
 import { type FactFetcher, factFetcher, type KeepFact } from "./fact-pages.ts";
-import type { fetchInputs } from "./fetch-inputs.ts";
+import type { FetchResult, fetchInputs } from "./fetch-inputs.ts";
 import {
   readCatalog,
   readDiscoverStates,
@@ -146,9 +147,10 @@ const FETCH_SHARE = 0.5;
  * danach noch Zeit zum Fragen. Was nicht hineinpasst, gilt als gestört, und das Ergänzte bleibt (ADR 0065, Punkt 7)
  */
 const FACTS_SHARE = 0.25;
-/** Frist für das Abrufen der Seiten: ihr Anteil am Zeitbudget, auch für Läufe von Hand (Plan 0102, E4) */
-export const startFetchDeadline = (budgetMin = DEFAULT_BUDGET_MIN): void =>
-  setHttpDeadline(httpTimeIn(FETCH_SHARE * budgetMin * 60_000));
+/** Frist für Seiten und Listen auf der Uhr der Abrufe */
+const fetchUntil = (budgetMin: number): number => httpTimeIn(FETCH_SHARE * budgetMin * 60_000);
+/** Dieselbe Frist für Läufe von Hand, dort für jede Anfrage (Plan 0102, E4) */
+export const startFetchDeadline = (): void => setHttpDeadline(fetchUntil(DEFAULT_BUDGET_MIN));
 
 export type { NightlyReport } from "../lib/report.ts";
 
@@ -173,40 +175,51 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
   const fetchAll = o.fetch ?? (await import("./fetch-inputs.ts")).fetchInputs;
   const detailPages = detailFetcher();
   const fetchOne = o.fetchDetail ?? detailPages.fetch;
+  /** Seiten und Listen; dahinter steht im Archiv, was beim Lesen dazukam (`kept`) */
+  const listed: RawPage[] = [];
   const kept: RawPage[] = [];
-  startFetchDeadline(o.budgetMin);
-  const fetched = await fetchAll(plan, catalog, o.today, o.rawPagesFile ? { keep: (page) => kept.push(page) } : {});
+  // Seiten und Listen tragen ihre engere Frist selbst (`untilMs`), denn Kursseiten holt der Lauf zur selben Zeit
   setHttpDeadline(httpTimeIn((o.budgetMin - elapsedMin()) * 60_000));
-  const fetchedAt = o.now();
-  // gleich nach dem Abruf: Das Archiv liegt so auch vor, wenn später das Modell oder der Build scheitert (Plan 0066, E3)
-  const archive = () => (o.rawPagesFile ? saveRawPages(kept, { file: o.rawPagesFile, fetchedAt }) : undefined);
-  let rawPages = archive();
-  const listed = kept.length;
+  const delivered = (r: FetchResult) => ({ ...r, fetchedAt: o.now() });
+  type Delivery = ReturnType<typeof delivered>;
+  const archive = ({ fetchedAt }: Delivery) =>
+    o.rawPagesFile ? saveRawPages([...listed, ...kept], { file: o.rawPagesFile, fetchedAt }) : undefined;
+  let rawPages: ReturnType<typeof archive>;
+  let archived = 0;
   const inputDir = join(o.runDir, "fetch");
-  mkdirSync(inputDir, { recursive: true });
-  // neben dem Bericht, nicht bei den Daten: `veroeffentlichen` legte ihn sonst über data/ (Plan 0075, E1)
-  copyFileSync(join(o.dataDir, "providers.yaml"), join(o.runDir, "providers.yaml"));
-  for (const [id, text] of Object.entries(fetched.texts)) writeFileSync(join(inputDir, `${id}.txt`), `${text}\n`);
-  writeJson(join(inputDir, "hashes.json"), fetched.providers);
-  writeFileSync(
-    join(inputDir, "report.md"),
-    renderFetchMarkdown({
-      date: o.today,
-      durationMs: performance.now() - started,
-      providers: fetched.providers,
-      adapters: fetched.adapters,
-      skipped: plan.skipped,
-      comparison: undefined,
-      // Statistik des Taktgebers nach dem Abruf (Plan 0063, E6)
-      crawlDelay: crawlDelayStats(),
-      robotsExceptions: robotsExceptionStats(),
-    }),
-  );
+  /** Archiv, Eingaben und Bericht, sobald alle Seiten da sind */
+  const saveFetched = (fetched: Delivery): Delivery => {
+    // gleich nach dem Abruf: Das Archiv liegt so auch vor, wenn später das Modell oder der Build scheitert (Plan 0066, E3)
+    rawPages = archive(fetched);
+    archived = kept.length;
+    mkdirSync(inputDir, { recursive: true });
+    // neben dem Bericht, nicht bei den Daten: `veroeffentlichen` legte ihn sonst über data/ (Plan 0075, E1)
+    copyFileSync(join(o.dataDir, "providers.yaml"), join(o.runDir, "providers.yaml"));
+    for (const [id, text] of Object.entries(fetched.texts)) writeFileSync(join(inputDir, `${id}.txt`), `${text}\n`);
+    writeJson(join(inputDir, "hashes.json"), fetched.providers);
+    writeFileSync(
+      join(inputDir, "report.md"),
+      renderFetchMarkdown({
+        date: o.today,
+        durationMs: performance.now() - started,
+        providers: fetched.providers,
+        adapters: fetched.adapters,
+        skipped: plan.skipped,
+        comparison: undefined,
+        // Statistik des Taktgebers nach dem Abruf (Plan 0063, E6)
+        crawlDelay: crawlDelayStats(),
+        robotsExceptions: robotsExceptionStats(),
+      }),
+    );
+    return fetched;
+  };
 
   const results: Record<string, ProviderState> = {};
   const calls: CallRecord[] = [];
   const warnings: Record<string, string[]> = {};
   const controller = new AbortController();
+  /** Zeitbudget oder Bremse: Was die langsamen Hosts noch brächten, läse niemand mehr */
+  const readingOver = new AbortController();
   let abort: NightlyReport["abort"];
   let budgetHit = false;
   let brake: BrakeKind | undefined;
@@ -220,23 +233,23 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
   // vor den Einheiten geladen: `hasFuture` (E5) braucht sie, der Build danach dieselben
   const freeDays = await (o.freeDays ?? freeDaysIn(network))(span.from, span.to);
   const reread = new Set(o.reread ?? []);
-  const work = plan.providers.flatMap((p) => {
-    const provider = byId.get(p.id);
-    const input = fetched.inputs[p.id];
-    return provider?.role === "anbieter" && input ? [{ provider, input }] : [];
-  });
-  // Seiten, die die Pflege gerade erst fand, zuletzt: Reicht der Lauf nicht für alle, warten sie und nicht der Bestand
-  const hasNewPage = ({ provider }: (typeof work)[number]) =>
+  const workOf = ({ inputs, fetchedAt }: Delivery) =>
+    plan.providers.flatMap((p) => {
+      const provider = byId.get(p.id);
+      const input = inputs[p.id];
+      return provider?.role === "anbieter" && input ? [{ provider, input, fetchedAt }] : [];
+    });
+  // Seiten, die die Pflege gerade erst fand, zuletzt, auch nach den langsamen Hosts: Reicht der Lauf nicht für alle,
+  // warten sie und nicht der Bestand
+  const hasNewPage = ({ provider }: ReturnType<typeof workOf>[number]) =>
     provider.programme.some((g) => g.auto !== undefined && !before[provider.id]?.units[unitIdOf(g)]);
-  work.sort((a, b) => Number(hasNewPage(a)) - Number(hasNewPage(b)));
   /** Zeitbudget und Bremse; geprüft vor jedem Anbieter und vor jeder Einheit (E9) */
   const mayGo = (own: readonly CallRecord[]) => {
-    if (elapsedMin() >= o.budgetMin) {
-      budgetHit = true;
-      return false;
-    }
-    brake ??= brakeHit([...calls, ...own], brakes);
-    return brake === undefined;
+    if (elapsedMin() >= o.budgetMin) budgetHit = true;
+    else brake ??= brakeHit([...calls, ...own], brakes);
+    const isOver = budgetHit || brake !== undefined;
+    if (isOver) readingOver.abort();
+    return !isOver;
   };
   const states = o.geocoder ? readDiscoverStates(o.dataDir) : [];
   const geocoder = o.geocoder?.({
@@ -247,11 +260,42 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
     mayRequest: () => elapsedMin() < o.budgetMin,
   });
   const concurrency = o.concurrency ?? CONCURRENCY;
+  /** Anbieter ohne langsamen Host: Sie liest der Lauf schon, während er auf die übrigen wartet */
+  let early: Delivery | undefined;
+  let deliver = (_: Delivery) => {};
+  const first = new Promise<Delivery>((resolve) => {
+    deliver = resolve;
+  });
+  const fetching = fetchAll(plan, catalog, o.today, {
+    untilMs: fetchUntil(o.budgetMin),
+    signal: AbortSignal.any([controller.signal, readingOver.signal]),
+    ready: (part) => {
+      early = delivered(part);
+      deliver(early);
+    },
+    ...(o.rawPagesFile ? { keep: (page: RawPage) => listed.push(page) } : {}),
+  })
+    .then(delivered)
+    .catch((e: unknown) => {
+      // Programmfehler bei den langsamen Hosts: Ihre Anbieter behalten ihren Stand, die übrigen werden gelesen
+      if (!early) throw e;
+      console.error(`✗ Abruf der langsamen Hosts: ${e instanceof Error ? e.message : String(e)}`);
+      for (const { id } of plan.providers) if (!early.inputs[id]) results[id] = "fehler";
+      return early;
+    })
+    .then(saveFetched);
+  const work = workOf(await Promise.race([first, fetching])).filter((w) => !hasNewPage(w));
+  const begun = new Set(work.map((w) => w.provider.id));
+  const later = fetching.then((all) =>
+    workOf(all)
+      .filter((w) => !begun.has(w.provider.id))
+      .sort((a, b) => Number(hasNewPage(a)) - Number(hasNewPage(b))),
+  );
   await runLimited(
     work,
     { total: concurrency, perKey: concurrency },
     () => "alle",
-    async ({ provider, input }) => {
+    async ({ provider, input, fetchedAt }) => {
       if (controller.signal.aborted) {
         results[provider.id] = "offen";
         return;
@@ -318,12 +362,14 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
         console.error(`✗ ${provider.id}: ${(e as Error).message}`);
       }
     },
+    later,
   );
+  const fetched = await fetching;
   await detailPages.close();
   // Für die Güteprüfung (Plan 0075, E1): was der Leser je Einheit vor sich hatte. Erst jetzt sind die Detailseiten da
   writeJson(join(inputDir, "einheiten.json"), unitTexts(fetched.inputs, details));
   // Detailseiten kamen erst beim Lesen dazu (Plan 0070, E2)
-  if (kept.length > listed) rawPages = archive();
+  if (kept.length > archived) rawPages = archive(fetched);
   // Auch die zuletzt laufenden Anbieter können die Grenze reißen (E8: erreicht → rot)
   brake ??= brakeHit(calls, brakes);
 
@@ -392,7 +438,7 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
       previous,
       resting: resting.resting,
       today: o.today,
-      now: fetchedAt,
+      now: fetched.fetchedAt,
       generatedAt,
       freeDays,
       sources,
@@ -418,7 +464,7 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
     const { signal, inTime } = untilMin(o.budgetMin);
     const own: CallRecord[] = [];
     const facts = o.pageSearch && { choose: o.pageSearch.choose, fetcher: o.pageSearch.fetcher ?? factFetcher() };
-    const archived = kept.length;
+    archived = kept.length;
     const deadlineAt = (share: number) => setHttpDeadline(httpTimeIn(share * (o.budgetMin - elapsedMin()) * 60_000));
     if (facts) deadlineAt(FACTS_SHARE);
     try {
@@ -471,7 +517,7 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
       calls.push(...own);
       if (facts) deadlineAt(1);
       await facts?.fetcher.close();
-      if (kept.length > archived) rawPages = archive();
+      if (kept.length > archived) rawPages = archive(fetched);
     }
   };
   const { removed, build, gaps } = await buildFromRaw({

@@ -9,6 +9,7 @@ import { unitIdOf } from "../lib/units.ts";
 import type { Turned } from "./browser-turn.ts";
 import {
   type FetchInputsOptions,
+  type FetchResult,
   fetchDetail,
   fetchInputs,
   fetchOutcome,
@@ -370,8 +371,8 @@ describe("Detailseiten (Plan 0070, E1 und E2)", () => {
       art: "browser",
       text: expect.stringContaining("10:00 und 11:30 Uhr"),
     });
-    // auch dort mit den kürzeren Grenzen der Detailseiten
-    expect(render.mock.calls).toEqual([[`${DETAIL}7`, { timeoutMs: 20_000, retries: 1 }]]);
+    // auch dort mit den kürzeren Grenzen der Detailseiten; es gilt die Frist des Laufs
+    expect(render.mock.calls).toEqual([[`${DETAIL}7`, { timeoutMs: 20_000, retries: 1 }, undefined]]);
   });
 
   it("hängt sie, ist nach 42 s Schluss (zwei Versuche zu 20 s), nicht nach drei Minuten", async () => {
@@ -770,5 +771,155 @@ describe("Folgeseiten einer Liste (Plan 0073, E2)", () => {
     // ohne eigene Gruppe hätte die Liste auf den langsamen Host gewartet
     expect(askedAt["https://langsam.example/2"]).toBe(60_000);
     expect(askedAt[`${A}?page=3`]).toBeLessThan(60_000);
+  });
+});
+
+describe("in zwei Lieferungen, jede Anfrage mit eigener Frist (Plan 0104, E12)", () => {
+  const TODAY = "2027-01-04";
+  const kurs = (name: string) => `<p>${name}, 14.01.2027, 10:00 Uhr</p>`;
+  const html = (body: string) => new Response(`<html><body><main>${PROSE}${body}</main></body></html>`);
+  const pager = (n: number) => `<ul class="pagination"><li><a href="?page=${n}">${n}</a></li></ul>`;
+  const BUTTON = `<ul class="pagination"><li><button>›</button></li></ul>`;
+  const SLOW = "https://langsam.example";
+  const pagesOf = (...urls: string[]) => urls.map((url) => ({ url, kind: "html" as const, use: "termine" as const }));
+  const slow: Anbieter = { ...owner, id: "langsam", programme: pagesOf(`${SLOW}/1`, `${SLOW}/2`) };
+  const fast: Anbieter = { ...owner, programme: pagesOf(A, B) };
+  const catalog = [slow, fast];
+  const plan = (of: Anbieter[] = catalog) => planFetch(of, { today: TODAY });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    resetHttp();
+  });
+  /** Antworten je Adresse, sonst eine Seite mit einem Kurs; der langsame Host verlangt 60 s */
+  const serve = (pages: Record<string, () => Response> = {}) => {
+    const m = manualClock();
+    resetHttp(m.clock);
+    const askedAt: Record<string, number> = {};
+    vi.stubGlobal("fetch", async (url: unknown) => {
+      const u = String(url);
+      askedAt[u] = m.now();
+      if (u === `${SLOW}/robots.txt`) return new Response("User-agent: *\nCrawl-delay: 60\n");
+      if (u.endsWith("/robots.txt")) return new Response("", { status: 404 });
+      return pages[u]?.() ?? html(kurs("Baden"));
+    });
+    return { m, askedAt };
+  };
+
+  it("gibt die schnelle Gruppe samt ihrer Listen weiter, bevor der langsame Host fertig ist; am Ende stehen alle da", async () => {
+    const pages = {
+      [A]: () => html(kurs("Turnen") + pager(2)),
+      [`${A}?page=2`]: () => html(kurs("Singen")),
+    };
+    const { m } = serve(pages);
+    const parts: Array<{ at: number; part: FetchResult }> = [];
+    const ready = (part: FetchResult) => parts.push({ at: m.now(), part });
+    const r = await drive(m, fetchInputs(plan(), catalog, TODAY, { ready }));
+    expect(m.now()).toBe(120_000);
+    expect(parts.map(({ at }) => at)).toEqual([0]);
+    const part = parts[0]?.part;
+    expect([part?.providers, part?.texts, part?.inputs].map((x) => Object.keys(x ?? {}))).toEqual(
+      [1, 2, 3].map(() => [fast.id]),
+    );
+    expect(part?.inputs[fast.id]?.units[0]?.ended).toEqual({ pages: 2, end: "ende" });
+    // Reihenfolge des Katalogs, nicht der Lieferung
+    expect([r.providers, r.texts, r.inputs].map((x) => Object.keys(x))).toEqual(
+      [1, 2, 3].map(() => [slow.id, fast.id]),
+    );
+    expect(r.inputs[fast.id]).toEqual(part?.inputs[fast.id]);
+    expect(r.inputs[slow.id]?.units.map((u) => u.status)).toEqual(["ok", "ok", "leer"]);
+  });
+
+  it("nach der Frist der Seiten beginnt keine Seite und keine Liste mehr, eine Kursseite schon", async () => {
+    const { m, askedAt } = serve({ [`${SLOW}/1`]: () => html(kurs("Turnen") + pager(2)) });
+    const only = { ...slow, programme: pagesOf(`${SLOW}/1`) };
+    const r = await drive(m, fetchInputs(plan([only]), [only], TODAY, { untilMs: httpTimeIn(100_000) }));
+    expect(r.inputs[slow.id]?.units[0]).toMatchObject({ status: "ok", ended: { pages: 1, end: "gestoert" } });
+    expect(r.inputs[slow.id]?.units[0]?.ended?.reason).toContain("Zeit des Laufs reicht nicht");
+    const course = `${SLOW}/kurs?id=7`;
+    expect(await drive(m, fetchDetail(course))).toMatchObject({ ok: true });
+    expect([askedAt[`${SLOW}/1?page=2`], askedAt[course]]).toEqual([undefined, 120_000]);
+  });
+
+  it("auch robots.txt, Sammelkalender und PDF tragen die Frist", async () => {
+    const { m, askedAt } = serve();
+    const calendar = loadFixtures().providers.filter((p) => p.role === "aggregator");
+    const pdf: Anbieter = { ...fast, programme: [{ url: `${A}.pdf`, kind: "pdf", use: "termine" }] };
+    const all = [pdf, slow, ...calendar];
+    const late = planFetch(all, { today: TODAY });
+    const r = await drive(m, fetchInputs(late, all, TODAY, { untilMs: httpTimeIn(0) }));
+    expect(askedAt).toEqual({});
+    const reason = expect.stringContaining("Zeit des Laufs reicht nicht");
+    expect(Object.values(r.adapters)).toEqual([expect.objectContaining({ status: "fehler", reason })]);
+    for (const id of [pdf.id, slow.id])
+      expect(r.inputs[id]?.units[0]).toMatchObject({ status: "fehler", klasse: "voruebergehend", reason });
+  });
+
+  it("auch der Browser bekommt sie, beim Laden und beim Blättern", async () => {
+    const render = vi.fn(async () => ({
+      status: 200,
+      finalUrl: A,
+      contentType: "text/html",
+      body: `<html><body>${PROSE}</body></html>`,
+    }));
+    await fetchOutcome({ url: A, kind: "html", render: "browser" }, { render }, undefined, undefined, { untilMs: 5 });
+    expect(render.mock.calls).toEqual([[A, undefined, 5]]);
+    const { m } = serve({ [A]: () => html(kurs("Turnen") + BUTTON) });
+    const open = vi.fn(() => Promise.reject(new Error("Chromium fehlt")));
+    await drive(m, fetchInputs(plan([fast]), [fast], TODAY, { untilMs: 7_000, session: { open } }));
+    expect(open.mock.calls).toEqual([[A, { number: 1, first: A }, 7_000]]);
+  });
+
+  it("nach dem Abbruch endet die langsame Gruppe: Eine Anfrage läuft aus, keine beginnt", async () => {
+    const { m, askedAt } = serve({ [`${SLOW}/1`]: () => html(kurs("Turnen") + pager(2)) });
+    const controller = new AbortController();
+    const r = await drive(
+      m,
+      fetchInputs(plan(), catalog, TODAY, { signal: controller.signal, ready: () => controller.abort() }),
+    );
+    expect(m.now()).toBe(60_000);
+    expect(Object.keys(askedAt).filter((u) => u.startsWith(SLOW))).toEqual([`${SLOW}/robots.txt`, `${SLOW}/1`]);
+    expect(r.inputs[slow.id]?.units.map((u) => [u.status, u.ended?.end])).toEqual([
+      ["ok", "gestoert"],
+      ["fehler", undefined],
+      ["leer", undefined],
+    ]);
+    expect(r.inputs[slow.id]?.units[1]?.reason).toContain("abgebrochen");
+    expect(r.inputs[fast.id]?.status).toBe("ok");
+  });
+
+  it("nach dem Abbruch drückt auch der Browser keinen Knopf mehr", async () => {
+    const list = { ...fast, programme: pagesOf(A) };
+    const controller = new AbortController();
+    const log: string[] = [];
+    const shown = (name: string) => ({
+      status: 200,
+      finalUrl: A,
+      contentType: "text/html",
+      body: `<html><body><main>${PROSE}${kurs(name)}</main></body></html>`,
+    });
+    const open: NonNullable<FetchInputsOptions["session"]>["open"] = async () => {
+      log.push("open");
+      return {
+        page: shown("Turnen"),
+        turn: async () => {
+          if (log.push("turn") > 3) return { kind: "fertig" };
+          controller.abort();
+          return { kind: "seite", page: shown("Singen") };
+        },
+        close: async () => {
+          log.push("close");
+        },
+      };
+    };
+    const run = async () => {
+      const { m } = serve({ [A]: () => html(kurs("Turnen") + BUTTON) });
+      const r = await drive(
+        m,
+        fetchInputs(plan([list]), [list], TODAY, { signal: controller.signal, session: { open } }),
+      );
+      return r.inputs[list.id]?.units[0];
+    };
+    expect((await run())?.ended).toEqual({ pages: 2, end: "gestoert", reason: "Seite 3 der Liste: abgebrochen" });
+    expect(log).toEqual(["open", "turn", "close"]);
   });
 });

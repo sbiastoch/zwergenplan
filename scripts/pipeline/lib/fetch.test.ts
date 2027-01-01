@@ -319,6 +319,59 @@ describe("runLimited (Höflichkeit: 4 parallel, 2 je Host)", () => {
     expect(maxPerHost).toBe(2);
   });
 
+  it("was später dazukommt, stellt sich hinten an und teilt sich die Plätze (Plan 0104, E12)", async () => {
+    const started: string[] = [];
+    const ends: Array<() => void> = [];
+    let deliver = (_: string[]) => {};
+    const later = new Promise<string[]>((r) => {
+      deliver = r;
+    });
+    const all = runLimited(
+      ["a", "b", "c"],
+      { total: 2, perKey: 2 },
+      () => "alle",
+      (x) => {
+        started.push(x);
+        return new Promise<string>((end) => ends.push(() => end(x)));
+      },
+      later,
+    );
+    const tick = () => new Promise((r) => setTimeout(r, 0));
+    deliver(["d", "e"]);
+    await tick();
+    expect(started).toEqual(["a", "b"]);
+    for (const [n, next] of ["c", "d", "e"].entries()) {
+      ends[n]?.();
+      await tick();
+      expect(started.at(-1)).toBe(next);
+    }
+    for (const end of ends) end();
+    expect(await all).toEqual(["a", "b", "c", "d", "e"]);
+  });
+
+  it("wartet auf die spätere Lieferung, auch ohne offene Einträge; scheitert sie, scheitert es", async () => {
+    let deliver = (_: number[]) => {};
+    const later = new Promise<number[]>((r) => {
+      deliver = r;
+    });
+    const seen: number[] = [];
+    const fn = async (x: number) => {
+      seen.push(x);
+      return x;
+    };
+    const limits = { total: 2, perKey: 2 };
+    let isDone = false;
+    const all = runLimited([1], limits, () => "alle", fn, later).finally(() => {
+      isDone = true;
+    });
+    await new Promise((r) => setTimeout(r, 0));
+    expect([seen, isDone]).toEqual([[1], false]);
+    deliver([]);
+    expect(await all).toEqual([1]);
+    const failed = runLimited([], limits, () => "alle", fn, Promise.reject(new Error("weg")));
+    await expect(failed).rejects.toThrow("weg");
+  });
+
   it("mit `yields` gilt `perKey` nur, solange andere warten", async () => {
     const started: string[] = [];
     const ends: Array<() => void> = [];
