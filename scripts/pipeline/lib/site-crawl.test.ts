@@ -590,6 +590,21 @@ describe("Zeit vorbei und Fortsetzung (Plan 0102, E3)", () => {
     expect(s.log.sort()).toEqual([urls[2], profile, urls[0]]);
   });
 
+  it("holt nach, was nicht neben einem Profil liegt: das eigene über einer Kursseite, andere Seiten der Dachseite", async () => {
+    const start = "https://www.mama.de/";
+    const course = "https://kikudoo.com/mama/courses/a";
+    const scope = crawlScope(anbieter("mama", start, [{ url: course }, { url: "https://stadt.de/mitte/" }]), [
+      anbieter("nord", "https://stadt.de/nord/", []),
+      anbieter("mitte", "https://stadt.de/mitte/", []),
+    ]);
+    const s = site({ [start]: html("") });
+    const urls = ["https://kikudoo.com/mama", "https://stadt.de/nord/babysingen"];
+    await exploreSite(scope, s.fetchOne, {
+      resume: { open: urls.map((url) => ({ url, score: 99 })), isVisited: () => false },
+    });
+    expect(s.log).toEqual(expect.arrayContaining(urls));
+  });
+
   it("eine schon besuchte Seite unter `open` (Kandidat ohne Beweis) wird wieder geholt", async () => {
     const s = site(pages);
     await exploreSite(scope, s.fetchOne, {
