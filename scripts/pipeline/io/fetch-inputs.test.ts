@@ -1065,4 +1065,32 @@ describe("fetchInputs: mehrere Sammelkalender", () => {
     const r = await fetchInputs(planFetch(catalog, { today: "2027-01-04" }), catalog, "2027-01-04");
     expect(r.inputs[base.id]?.units.flatMap((u) => u.candidates)).toEqual([event]);
   });
+
+  it("ein Termin einer selbst aufgenommenen Gemeinde geht an niemanden, auch nicht ans Haus nebenan (Plan 0098, D1)", async () => {
+    const url = "https://www.evangelische-termine.de/veranstaltungen?vid=124&itemsPerPage=100";
+    const parish: Provider = {
+      ...base,
+      id: "gemeinde",
+      programme: [{ url, kind: "html", use: "termine", auto: "2027-01-02" }],
+    };
+    const house: Provider = { ...base, programme: [] };
+    const event = { ...candidate("evtermine"), organizerId: "124" };
+    vi.mocked(fetchSource).mockResolvedValue({ candidates: [event], warnings: [] });
+    const titles = async (catalog: Provider[]) => {
+      const fetchOne = async (task: { url: string }): Promise<PageOutcome> => ({
+        url: task.url,
+        art: "html",
+        ok: true,
+        text: "Krabbelgruppe dienstags",
+        ms: 1,
+      });
+      const r = await fetchInputs(planFetch(catalog, { today: "2027-01-04" }), catalog, "2027-01-04", { fetchOne });
+      return Object.values(r.inputs).flatMap((p) => p.units.flatMap((u) => u.candidates.map((c) => c.title)));
+    };
+    const calendar = kalender("gemeinden", "evtermine");
+    expect(await titles([parish, house, calendar])).toEqual([]);
+    // Führt ein Eintrag von Hand dieselbe Gemeinde, bekommt er ihn
+    const byHand: Provider = { ...house, programme: [{ url, kind: "html", use: "info" }] };
+    expect(await titles([parish, byHand, calendar])).toEqual([event.title]);
+  });
 });

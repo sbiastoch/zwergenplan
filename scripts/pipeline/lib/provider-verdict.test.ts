@@ -162,6 +162,14 @@ describe("rivalsOf", () => {
     expect(order(6)[0]).toBe("x-name");
   });
 
+  it("dieselbe Gemeinde im Kalender steht vorn, auch mit anderem Pfad", () => {
+    const at = (path: string) => `https://www.evangelische-termine.de/${path}`;
+    const shared = Array.from({ length: 30 }, (_, i) => provider(`a${i}`, { page: at(`ical?vid=${i + 1}`) }));
+    const catalog = [...shared, provider("gemeinde", { page: at("ical?vid=566") })];
+    const parish = { ...entry, programme: [{ url: at("veranstaltungen?vid=566&itemsPerPage=100") }] };
+    expect(rivalsOf(parish, catalog, [])[0]?.id).toBe("gemeinde");
+  });
+
   it("ordnet nach Programmseite, Host, Name und Ort und lässt Fremde weg", () => {
     const catalog = [
       provider("fremd", {}),

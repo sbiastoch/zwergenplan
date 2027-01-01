@@ -197,6 +197,15 @@ describe("anbieterVids", () => {
     // die Terminseite liest der Nachtlauf selbst, ein anderes Netz hat seinen eigenen Kalender
     expect(vids(of("fuerth", "termine"))).toEqual([]);
     expect(vids(of("duesseldorf", "info"))).toEqual([]);
+    // selbst aufgenommen: Ein Kandidat käme dort nie an
+    const adopted = of("fuerth", "info");
+    const own = {
+      url: "https://gemeinde.example.net/",
+      kind: "html" as const,
+      use: "termine" as const,
+      auto: "2027-01-02",
+    };
+    expect(vids({ ...adopted, programme: [own, ...adopted.programme] })).toEqual([]);
     expect(vids(of("fuerth", "info"), { ...calendar, adapter: "frankenkids" as const })).toEqual([]);
   });
 });

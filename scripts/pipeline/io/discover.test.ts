@@ -459,7 +459,7 @@ describe("runDiscover (Plan 0032, E7)", () => {
     expect(r.warnings.join()).toMatch(/frankenkids.*403/);
   });
 
-  it("Gemeinde ohne Website: aufgenommen mit ihrer Seite im Kalender, die der Nachtlauf selbst liest und beurteilt", async () => {
+  it("Gemeinde ohne Website: aufgenommen mit ihrer Seite im Kalender, ohne `coveredBy`", async () => {
     const d = tempData();
     const file = join(d.dataDir, "providers.yaml");
     writeFileSync(file, readFileSync(file, "utf8").replace("adapter: frankenkids", "adapter: evtermine"));

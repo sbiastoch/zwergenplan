@@ -331,7 +331,7 @@ describe("refreshProvider je Einheit (Plan 0048, E1, E5, E7)", () => {
     expect(good.u(5)?.inputHash).toBeDefined();
   });
 
-  it("coveredBy: Die Kandidaten ersetzen die Lesung der Kalenderseite aus dem Entdecken (Plan 0101, Nachtrag 1)", async () => {
+  it("coveredBy: Die Kandidaten ersetzen eine frühere Lesung der Kalenderseite", async () => {
     const prev: ProviderRaw = { version: 2, units: { [unitId(0)]: state(1) } };
     const covered = { ...provider, coveredBy: "kalender" };
     const candidate: Candidate = {

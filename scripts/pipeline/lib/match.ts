@@ -10,6 +10,7 @@ import type { Anbieter, Provider, Venue } from "../../../src/domain/schema.ts";
 import { vidsIn } from "../../../src/domain/vid.ts";
 import type { Candidate } from "./candidate.ts";
 import { ratio } from "./similar.ts";
+import { adoptedOn } from "./units.ts";
 
 export type Match =
   | { kind: "ok"; providerId: string; venueId?: string; via: string }
@@ -47,7 +48,7 @@ const vidOf = (p: Provider): string[] => vidsIn(p.programme.map((g) => g.url));
 /**
  * vids der Anbieter, deren Termine über diesen Sammelkalender kommen: Der Adapter fragt sie gezielt ab, denn seine
  * Stichwörter treffen nicht jede Gruppe („Familiencafé“). Das sind die mit `coveredBy` und die mit eigener Terminseite,
- * deren Kalender nur als Info-Seite im Katalog steht (Plan 0101, E12).
+ * deren Kalender nur als Info-Seite im Katalog steht (Plan 0101, E12). Selbst aufgenommene bekommen keine Kandidaten.
  */
 export function anbieterVids(catalog: readonly Provider[], aggregatorId: string): string[] {
   const calendar = catalog.find((p) => p.id === aggregatorId);
@@ -56,7 +57,7 @@ export function anbieterVids(catalog: readonly Provider[], aggregatorId: string)
   return catalog.flatMap((p) => {
     if (p.role !== "anbieter") return [];
     if (p.coveredBy) return p.coveredBy === aggregatorId ? vidOf(p) : [];
-    if (networkOf(p.region) !== network) return [];
+    if (networkOf(p.region) !== network || adoptedOn(p) !== undefined) return [];
     return vidsIn(p.programme.flatMap((g) => (g.use === "info" && !g.blocked ? [g.url] : [])));
   });
 }

@@ -7,6 +7,7 @@
 import { execFile } from "node:child_process";
 import type { Anbieter, Provider } from "../../../src/domain/schema.ts";
 import { addMonths } from "../../../src/domain/time.ts";
+import { vidsIn } from "../../../src/domain/vid.ts";
 import { HORIZON_MONTHS } from "../lib/build-offers.ts";
 import { type Candidate, isSource } from "../lib/candidate.ts";
 import { detailLinks, isDirectory } from "../lib/details.ts";
@@ -331,6 +332,10 @@ export async function fetchInputs(
   // Kandidaten haben keine Seite, die `auto` trüge: Bei einem selbst aufgenommenen Anbieter erschienen sie ungeprüft, und
   // ein Gast nähme dem Haus seine Termine (Plan 0098, D1)
   const matchable = catalog.filter((p) => adoptedOn(p) === undefined);
+  // Ihre eigenen gehen an niemanden: Ohne Treffer an der `vid` bekäme sie das Haus nebenan, auch ungeprüft
+  const vidsOf = (providers: readonly Provider[]) => vidsIn(providers.flatMap((p) => p.programme.map((g) => g.url)));
+  const byHand = new Set(vidsOf(matchable));
+  const adoptedVids = new Set(vidsOf(catalog.filter((p) => adoptedOn(p) !== undefined)).filter((v) => !byHand.has(v)));
   const found = await Promise.all(
     plan.adapters.map(async ({ id, adapter }) => {
       const own: Array<[provider: string, c: Candidate]> = [];
@@ -338,6 +343,7 @@ export async function fetchInputs(
         const r = await fetchSource(adapter, von, bis, { vids: anbieterVids(catalog, id), ...opts.until });
         let matched = 0;
         for (const c of r.candidates) {
+          if (c.source === "evtermine" && adoptedVids.has(c.organizerId ?? "")) continue;
           const m = matchCandidate(c, matchable);
           if (m.kind !== "ok") continue;
           matched++;
