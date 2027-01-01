@@ -67,23 +67,400 @@
      }
     }
    ],
-   "inputHash": "b4097bd47216ec93b4d6b04e54248001ad0ddc9562406554d8d808e466040ba7",
+   "inputHash": "67ca9959b0f7e60a439c2f4fa8e04aa4787c596638f4f6485f20af57144cbfc3",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "checkedAt": "2027-01-01T14:32:53+01:00",
    "changedAt": "2026-12-28T23:04:11+01:00",
    "read": {
-    "whole": "2027-01-01T11:22:44+01:00",
+    "whole": "2027-01-01T14:32:53+01:00",
     "until": "2028-01-01",
-    "excerpt": "c887216cfdda2752",
+    "excerpt": "95c7fe5e73b7d0ed",
     "lines": "3gS5tjwB7KFTsVV-iK_JDkU6sFfrjbFDvaetC6i9oOpio_9fw-_YIzJ1tN3EXWE9MDUh1ar53PZXbJJ2-IbMeBmOer_kp1eL3PZXbJ-eIObCeBmOer_kp1eLdi-oeOTOceO-W99oee--MQdGNJeffPuN8ljuNexhlZgR7fZTU5tPn1R8ijCIXKHeWDNJeffPuN8lju2IDjAl1MbOk58GpoTF1nEq_cI5Qce-CYIG5vKc8xtpMD0k9UCYIG5vKc8xtpuVjSytO2OmwG09yaEj77sUxVKc8xtpMD0k9UO2OmwG09yaEj77sUxVKc8xtpuVjSyt4pzEz9dwzHAexYa_u4m8H2sQJ_7AXmQOm4swO2OmwGCV9i-U77sUxVWIArG5p5c3Psl5DXp0NhAiKwxYa_u4WIArG5PcrTi4xYa_u4WIArG5OeUV8UHmLl06WIArG5EVuR63hkU3O8WIArG5PcrTi4hkU3O8WIArG5OeUV8UVqxLLECYIG5vWIArG5DqLpAkrXjQbXWIArG5v7jL8kNZnxENWIArG5r17dNMNZnxENWIArG5w9ycmXB88hAUxYa_u4WIArG56WfUSwxYa_u4WIArG5hkU9TLl523MzIlp07wprGbFdzQi_QVM561uUQPyKjNMUKRAkkCTBl9CUT69bLrEzVMHtnUlbsS0mqxPxlnY0PxlnY0OnhpU4t0lesuC5RCLeWYUDnxWYUDnxMja5b7_EIKus_EIKus_kp1eLM3UJEVLOHSOrsJD9JIlEoniJfQf2DKRqIY7449nZN4zIMkJ-zIMkJ-pVu84FUQ_jcyV0eP-t6Y2zQtmbHTDImbHTDI8Kw_kO2PbApq2PbApq5NSx4RlEoniJ8gRAIh8gRAIhlEoniJppOkNbppOkNb_kp1eLM3UJEVlEoniJtNB2jytNB2jygTmkLJJcuZhFJcuZhFfdzRLzIh_abS0t-iIyhc0dGhdmEcSIt9KtydZSKICZa7YYDgNzKms5nYZoeSV5clyrE-xyJsE-xyJsewNsDDiPztY7-hBB1XV5clyrwgrke6wgrke6LY7Iarid60TVZQhUSmV5clyrFTVL2cFTVL2cZQhUSm6TpcYGTKJ04vV5clyr5BaqbvM561uUMTmbDQ9hda779hda775NzsLLySnJftZltsBzHpbqp6Hpbqp6NJeffPboIiKBNJeffPMfRquMNJeffPxA58fL40Gms240Gms2I0IRmI0psdAT5-avUmOJBBpUOJBBpUNJeffPXtJ9qRNJeffPpqNJBRNJeffPYTUGXONJeffPY5usH1NJeffPqPMMv3NJeffPTYX1mJNJeffPBCCIq0NJeffP47Og6BNJeffPpmk6gkNJeffPn1ukrbNJeffPALGizUNJeffPToLNAsNJeffPADhd2DNJeffP7RGnmHNJeffPOwuKBWNJeffPZeKU8CqfWYs7qfWYs7NJeffP0VGeUp6b6cec6b6cecq26l25",
     "at": [
      "55-59",
      "55,60-65"
     ],
     "other": {
-     "ohne-kind": "12-20,37-54,66-102",
-     "kein-kinderangebot": "21-36,212-242"
+     "ohne-kind": "12-24,37-54,66-102",
+     "kein-kinderangebot": "25-36,211-242"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  },
+  "seite:http://www.yogakitchen-duesseldorf.de/praeventionskurse-bodyfit-nach-der-schwangerschaft.php": {
+   "events": [
+    {
+     "providerId": "yogakitchen-duesseldorf",
+     "venueId": "yogakitchen-duesseldorf",
+     "title": "Bodyfit nach der Schwangerschaft – Di 10:30 (Start 05.01.27)",
+     "summary": "Postnatales Training für Bauch-, Rücken- und Beckenboden in der Gruppe, maximal 15 Teilnehmerinnen. Das Baby ist dabei und wird in die Übungen einbezogen. Die Krankenkassen bezuschussen den Kurs meist.",
+     "category": "bewegung",
+     "topics": [
+      "rueckbildung",
+      "fitness-mit-baby"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "144,00 € Kursgebühr",
+     "url": "http://www.yogakitchen-duesseldorf.de/praeventionskurse-bodyfit-nach-der-schwangerschaft.php",
+     "sourceUrl": "http://www.yogakitchen-duesseldorf.de/praeventionskurse-bodyfit-nach-der-schwangerschaft.php",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Online-Anmeldung über die Anmeldeseite"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-05T10:30",
+        "end": "2027-01-05T11:45"
+       },
+       {
+        "start": "2027-01-12T10:30",
+        "end": "2027-01-12T11:45"
+       },
+       {
+        "start": "2027-01-19T10:30",
+        "end": "2027-01-19T11:45"
+       },
+       {
+        "start": "2027-01-26T10:30",
+        "end": "2027-01-26T11:45"
+       },
+       {
+        "start": "2027-02-02T10:30",
+        "end": "2027-02-02T11:45"
+       },
+       {
+        "start": "2027-02-09T10:30",
+        "end": "2027-02-09T11:45"
+       },
+       {
+        "start": "2027-02-16T10:30",
+        "end": "2027-02-16T11:45"
+       },
+       {
+        "start": "2027-02-23T10:30",
+        "end": "2027-02-23T11:45"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "yogakitchen-duesseldorf",
+     "venueId": "yogakitchen-duesseldorf",
+     "title": "Bodyfit nach der Schwangerschaft – Di 12:00 (Start 05.01.27)",
+     "summary": "Postnatales Training für Bauch-, Rücken- und Beckenboden in der Gruppe, maximal 15 Teilnehmerinnen. Das Baby ist dabei und wird in die Übungen einbezogen. Die Krankenkassen bezuschussen den Kurs meist.",
+     "category": "bewegung",
+     "topics": [
+      "rueckbildung",
+      "fitness-mit-baby"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "144,00 € Kursgebühr",
+     "url": "http://www.yogakitchen-duesseldorf.de/praeventionskurse-bodyfit-nach-der-schwangerschaft.php",
+     "sourceUrl": "http://www.yogakitchen-duesseldorf.de/praeventionskurse-bodyfit-nach-der-schwangerschaft.php",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Online-Anmeldung über die Anmeldeseite"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-05T12:00",
+        "end": "2027-01-05T13:15"
+       },
+       {
+        "start": "2027-01-12T12:00",
+        "end": "2027-01-12T13:15"
+       },
+       {
+        "start": "2027-01-19T12:00",
+        "end": "2027-01-19T13:15"
+       },
+       {
+        "start": "2027-01-26T12:00",
+        "end": "2027-01-26T13:15"
+       },
+       {
+        "start": "2027-02-02T12:00",
+        "end": "2027-02-02T13:15"
+       },
+       {
+        "start": "2027-02-09T12:00",
+        "end": "2027-02-09T13:15"
+       },
+       {
+        "start": "2027-02-16T12:00",
+        "end": "2027-02-16T13:15"
+       },
+       {
+        "start": "2027-02-23T12:00",
+        "end": "2027-02-23T13:15"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "yogakitchen-duesseldorf",
+     "venueId": "yogakitchen-duesseldorf",
+     "title": "Bodyfit nach der Schwangerschaft – Do 09:30 (Start 07.01.27)",
+     "summary": "Postnatales Training für Bauch-, Rücken- und Beckenboden in der Gruppe, maximal 15 Teilnehmerinnen. Das Baby ist dabei und wird in die Übungen einbezogen. Die Krankenkassen bezuschussen den Kurs meist.",
+     "category": "bewegung",
+     "topics": [
+      "rueckbildung",
+      "fitness-mit-baby"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "144,00 € Kursgebühr",
+     "url": "http://www.yogakitchen-duesseldorf.de/praeventionskurse-bodyfit-nach-der-schwangerschaft.php",
+     "sourceUrl": "http://www.yogakitchen-duesseldorf.de/praeventionskurse-bodyfit-nach-der-schwangerschaft.php",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Online-Anmeldung über die Anmeldeseite"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-07T09:30",
+        "end": "2027-01-07T10:45"
+       },
+       {
+        "start": "2027-01-14T09:30",
+        "end": "2027-01-14T10:45"
+       },
+       {
+        "start": "2027-01-21T09:30",
+        "end": "2027-01-21T10:45"
+       },
+       {
+        "start": "2027-01-28T09:30",
+        "end": "2027-01-28T10:45"
+       },
+       {
+        "start": "2027-02-04T09:30",
+        "end": "2027-02-04T10:45"
+       },
+       {
+        "start": "2027-02-11T09:30",
+        "end": "2027-02-11T10:45"
+       },
+       {
+        "start": "2027-02-18T09:30",
+        "end": "2027-02-18T10:45"
+       },
+       {
+        "start": "2027-02-25T09:30",
+        "end": "2027-02-25T10:45"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "yogakitchen-duesseldorf",
+     "venueId": "yogakitchen-duesseldorf",
+     "title": "Bodyfit nach der Schwangerschaft – Di 10:30 (Start 02.03.27)",
+     "summary": "Postnatales Training für Bauch-, Rücken- und Beckenboden in der Gruppe, maximal 15 Teilnehmerinnen. Das Baby ist dabei und wird in die Übungen einbezogen. Die Krankenkassen bezuschussen den Kurs meist.",
+     "category": "bewegung",
+     "topics": [
+      "rueckbildung",
+      "fitness-mit-baby"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "144,00 € Kursgebühr",
+     "url": "http://www.yogakitchen-duesseldorf.de/praeventionskurse-bodyfit-nach-der-schwangerschaft.php",
+     "sourceUrl": "http://www.yogakitchen-duesseldorf.de/praeventionskurse-bodyfit-nach-der-schwangerschaft.php",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Online-Anmeldung über die Anmeldeseite"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-02T10:30",
+        "end": "2027-03-02T11:45"
+       },
+       {
+        "start": "2027-03-09T10:30",
+        "end": "2027-03-09T11:45"
+       },
+       {
+        "start": "2027-03-16T10:30",
+        "end": "2027-03-16T11:45"
+       },
+       {
+        "start": "2027-04-06T10:30",
+        "end": "2027-04-06T11:45"
+       },
+       {
+        "start": "2027-04-13T10:30",
+        "end": "2027-04-13T11:45"
+       },
+       {
+        "start": "2027-04-20T10:30",
+        "end": "2027-04-20T11:45"
+       },
+       {
+        "start": "2027-04-27T10:30",
+        "end": "2027-04-27T11:45"
+       },
+       {
+        "start": "2027-05-04T10:30",
+        "end": "2027-05-04T11:45"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "yogakitchen-duesseldorf",
+     "venueId": "yogakitchen-duesseldorf",
+     "title": "Bodyfit nach der Schwangerschaft – Di 12:00 (Start 02.03.27)",
+     "summary": "Postnatales Training für Bauch-, Rücken- und Beckenboden in der Gruppe, maximal 15 Teilnehmerinnen. Das Baby ist dabei und wird in die Übungen einbezogen. Die Krankenkassen bezuschussen den Kurs meist.",
+     "category": "bewegung",
+     "topics": [
+      "rueckbildung",
+      "fitness-mit-baby"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "144,00 € Kursgebühr",
+     "url": "http://www.yogakitchen-duesseldorf.de/praeventionskurse-bodyfit-nach-der-schwangerschaft.php",
+     "sourceUrl": "http://www.yogakitchen-duesseldorf.de/praeventionskurse-bodyfit-nach-der-schwangerschaft.php",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Online-Anmeldung über die Anmeldeseite"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-02T12:00",
+        "end": "2027-03-02T13:15"
+       },
+       {
+        "start": "2027-03-09T12:00",
+        "end": "2027-03-09T13:15"
+       },
+       {
+        "start": "2027-03-16T12:00",
+        "end": "2027-03-16T13:15"
+       },
+       {
+        "start": "2027-04-06T12:00",
+        "end": "2027-04-06T13:15"
+       },
+       {
+        "start": "2027-04-13T12:00",
+        "end": "2027-04-13T13:15"
+       },
+       {
+        "start": "2027-04-20T12:00",
+        "end": "2027-04-20T13:15"
+       },
+       {
+        "start": "2027-04-27T12:00",
+        "end": "2027-04-27T13:15"
+       },
+       {
+        "start": "2027-05-04T12:00",
+        "end": "2027-05-04T13:15"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "yogakitchen-duesseldorf",
+     "venueId": "yogakitchen-duesseldorf",
+     "title": "Bodyfit nach der Schwangerschaft – Do 09:30 (Start 04.03.27)",
+     "summary": "Postnatales Training für Bauch-, Rücken- und Beckenboden in der Gruppe, maximal 15 Teilnehmerinnen. Das Baby ist dabei und wird in die Übungen einbezogen. Die Krankenkassen bezuschussen den Kurs meist.",
+     "category": "bewegung",
+     "topics": [
+      "rueckbildung",
+      "fitness-mit-baby"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "144,00 € Kursgebühr",
+     "url": "http://www.yogakitchen-duesseldorf.de/praeventionskurse-bodyfit-nach-der-schwangerschaft.php",
+     "sourceUrl": "http://www.yogakitchen-duesseldorf.de/praeventionskurse-bodyfit-nach-der-schwangerschaft.php",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Online-Anmeldung über die Anmeldeseite"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-04T09:30",
+        "end": "2027-03-04T10:45"
+       },
+       {
+        "start": "2027-03-11T09:30",
+        "end": "2027-03-11T10:45"
+       },
+       {
+        "start": "2027-03-18T09:30",
+        "end": "2027-03-18T10:45"
+       },
+       {
+        "start": "2027-04-08T09:30",
+        "end": "2027-04-08T10:45"
+       },
+       {
+        "start": "2027-04-15T09:30",
+        "end": "2027-04-15T10:45"
+       },
+       {
+        "start": "2027-04-22T09:30",
+        "end": "2027-04-22T10:45"
+       },
+       {
+        "start": "2027-04-29T09:30",
+        "end": "2027-04-29T10:45"
+       },
+       {
+        "start": "2027-05-13T09:30",
+        "end": "2027-05-13T10:45"
+       }
+      ]
+     }
+    }
+   ],
+   "inputHash": "358ac4a03ef75d6226a27fcf5c6ad408a3209d5612fd6d45bb009f6c61ea2f91",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T14:32:53+01:00",
+   "changedAt": "2027-01-01T14:32:53+01:00",
+   "read": {
+    "whole": "2027-01-01T14:32:53+01:00",
+    "until": "2028-01-01",
+    "excerpt": "b1f1c2f696edcf04",
+    "lines": "aQ-2EgwB7KFTnHXbnkyHdIiiQDKxUK3UdAX3DTQsL_Ugz92f9VL10xjdgsmrOJyY8YqJUZeidWhxaHTGmtzyVb6v6zHlUeNU9Ygj8cl9712ny6udm6pm8FDb6QIXTTkx_U2d8k8YwEfmBojpijMf3eXbY_MbAcE6EXTvgSnvv6rTpsJ5c4hsvuS_adBfe3A0Icyw9e9lr80FTszrv2dNjs6LKl1RbJxYa_u4WIArG5PcrTi4enOa5qxYa_u4WIArG5OeUV8UenOa5qHmLl06WIArG5EVuR63MSXgr0hkU3O8WIArG5PcrTi4b0uPx5hkU3O8WIArG5OeUV8Ub0uPx5PGjHlvWIArG5EVuR63xPxdtnXYfL2405ebtUbOsA8Zq7HsUqVuCVScGsYyrMQfkLIuaozZakY4QT5VRAEN2svQrfH4ETCU9tG3a0uepvZZmUPxlnY0Me7fh1QjLSML1NLCawWClnU0Me7fh1Muuxq8TKZ5WLJXPfnzLKY2tv6CXIBrH0biva7VTetFKj3rZmoFEFTP3d4RctwAihQ16s_QDCv6LQivlJyaYoMf3z8wQZ5j0aEiwEFALSIKQJUh1ar53PZXbJJ2-IbMeBmOer_kp1eL3PZXbJ-eIObCeBmOer_kp1eLdi-oeOTOceO-W99oee--MQdGNJeffPuN8ljuNexhlZgR7fZTU5tPn1R8ijCIXKHeWDNJeffPuN8lju2IDjAl1MbOk58GpoTF1nEq_cI5Qce-CYIG5vKc8xtpMD0k9UCYIG5vKc8xtpuVjSytO2OmwG09yaEj77sUxVKc8xtpMD0k9UO2OmwG09yaEj77sUxVKc8xtpuVjSyt4pzEz9dwzHAexYa_u4m8H2sQJ_7AXmQOm4swO2OmwGCV9i-U77sUxVWIArG5p5c3Psl5DXp0NhAiKwxYa_u4WIArG5PcrTi4xYa_u4WIArG5OeUV8UHmLl06WIArG5EVuR63hkU3O8WIArG5PcrTi4hkU3O8WIArG5OeUV8UVqxLLECYIG5vWIArG5DqLpAkrXjQbXWIArG5v7jL8kNZnxENWIArG5r17dNMNZnxENWIArG5w9ycmXB88hAUxYa_u4WIArG56WfUSwxYa_u4WIArG5hkU9TLl523MzIlp07wprGbFdzQi_QVM561uUQPyKjNMUKRAkkCTBl9CUT69bLrEzVMHtnUlbsS0mqxPxlnY0PxlnY0OnhpU4t0lesuC5RCLeWYUDnxWYUDnxMja5b7_EIKus_EIKus_kp1eLM3UJEVLOHSOrsJD9JIlEoniJfQf2DKRqIY7449nZN4zIMkJ-zIMkJ-pVu84FUQ_jcyV0eP-t6Y2zQtmbHTDImbHTDI8Kw_kO2PbApq2PbApq5NSx4RlEoniJ8gRAIh8gRAIhlEoniJppOkNbppOkNb_kp1eLM3UJEVlEoniJtNB2jytNB2jygTmkLJJcuZhFJcuZhFfdzRLzIh_abS0t-iIyhc0dGhdmEcSIt9KtydZSKICZa7YYDgNzKms5nYZoeSV5clyrE-xyJsE-xyJsewNsDDiPztY7-hBB1XV5clyrwgrke6wgrke6LY7Iarid60TVZQhUSmV5clyrFTVL2cFTVL2cZQhUSm6TpcYGTKJ04vV5clyr5BaqbvM561uUMTmbDQ9hda779hda775NzsLLySnJftZltsBzHpbqp6Hpbqp6NJeffPboIiKBNJeffPMfRquMNJeffPxA58fL40Gms240Gms2I0IRmI0psdAT5-avUmOJBBpUOJBBpUNJeffPXtJ9qRNJeffPpqNJBRNJeffPYTUGXONJeffPY5usH1NJeffPqPMMv3NJeffPTYX1mJNJeffPBCCIq0NJeffP47Og6BNJeffPpmk6gkNJeffPn1ukrbNJeffPALGizUNJeffPToLNAsNJeffPADhd2DNJeffP7RGnmHNJeffPOwuKBWNJeffPZeKU8CqfWYs7qfWYs7NJeffP0VGeUp6b6cec6b6cecq26l25",
+    "at": [
+     "5,19-20,38-41,67,155-158",
+     "5,19-20,42-45,67,159-161",
+     "5,19-20,46-49,67,162-164",
+     "5,19-20,50-53,67,165-167",
+     "5,19-20,54-57,67,168-170",
+     "5,19-20,58-61,67"
+    ],
+    "other": {
+     "ohne-kind": "100-109,125-142,171-190",
+     "fremd": "143-153",
+     "kein-kinderangebot": "110-114,120-121,299-330"
     }
    },
    "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
@@ -293,24 +670,24 @@
      }
     }
    ],
-   "inputHash": "4cc0b227e80f50b4e34b40731e34858696890dac352e88c1ca00443fa63c946f",
+   "inputHash": "00386b1180beb53d5545a576db71b704dd58d0ce56d1114893b55df071f157a4",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:22:44+01:00",
-   "changedAt": "2027-01-01T06:20:12+01:00",
+   "checkedAt": "2027-01-01T14:32:53+01:00",
+   "changedAt": "2027-01-01T14:32:53+01:00",
    "read": {
-    "whole": "2027-01-01T06:20:12+01:00",
+    "whole": "2027-01-01T14:32:53+01:00",
     "until": "2028-01-01",
-    "excerpt": "dda0671c93eba5a6",
+    "excerpt": "099d4c5748ef73b8",
     "lines": "pFoOrOwB7KFTsgAUfcXv88AtlEoniJzsjaiFNQEvdMWTVwwJ05kPpsUiEqwOIqWfoSlpfjJwY4KdCVuYaS2wRr6gIU_X4y4-juxuNO8iO6otAUQsjTcDVfwLInoRi8ZJQokRInoRi8NONgFdA0pzooAMUYAKekzoPVbDEvxtPZmQQ8I5Qce-PZmQQ8WhVP2lF2gLbkI5Qce-F2gLbkWhVP2ljcxprjYkU5-OvVBDwepGIGiRvVBDweHxP8lO0uDxntpGIGiR0uDxntGnrbAg1HwHlQcGbUZ61HwHlQ7Xjxd0bhVpq_cGbUZ6bhVpq_7Xjxd06TigAFxYa_u4WIArG56WfUSwenOa5qxYa_u4WIArG5hkU9TLenOa5q9v4-KQCYIG5vWIArG5DqLpAkM62A_7UGRsMFxYa_u4WIArG5PcrTi4enOa5qxYa_u4WIArG5OeUV8UenOa5qHmLl06WIArG5EVuR63MSXgr0hkU3O8WIArG5PcrTi4b0uPx5hkU3O8WIArG5OeUV8Ub0uPx5PGjHlvWIArG5EVuR63xPxdtntVeCIRCYIG5vKc8xtpMD0k9UM62A_7CYIG5vKc8xtpuVjSytM62A_7O2OmwG09yaEj77sUxVKc8xtpMD0k9UM62A_7O2OmwG09yaEj77sUxVKc8xtpuVjSytM62A_7GGR7uAxYa_u4m8H2sQJ_7AXmenOa5qlz8ZW-O2OmwGKBgbSW77sUxV3qdXxlkEJWwmM62A_7O2OmwGCV9i-U77sUxVWIArG5p5c3PsM62A_7Jwx0H6CV9i-UnDGL57osnqMDWIArG5eTZYEaMSXgr0Mf3z8wYXX3r4D5-afgXKxPr1cXj60TUh1ar53PZXbJJ2-IbMeBmOer_kp1eL3PZXbJ-eIObCeBmOer_kp1eLdi-oeOTOceO-W99oee--MQdGNJeffPuN8ljuNexhlZgR7fZTU5tPn1R8ijCIXKHeWDNJeffPuN8lju2IDjAl1MbOk58GpoTF1nEq_cI5Qce-CYIG5vKc8xtpMD0k9UCYIG5vKc8xtpuVjSytO2OmwG09yaEj77sUxVKc8xtpMD0k9UO2OmwG09yaEj77sUxVKc8xtpuVjSyt4pzEz9dwzHAexYa_u4m8H2sQJ_7AXmQOm4swO2OmwGCV9i-U77sUxVWIArG5p5c3Psl5DXp0NhAiKwxYa_u4WIArG5PcrTi4xYa_u4WIArG5OeUV8UHmLl06WIArG5EVuR63hkU3O8WIArG5PcrTi4hkU3O8WIArG5OeUV8UVqxLLECYIG5vWIArG5DqLpAkrXjQbXWIArG5v7jL8kNZnxENWIArG5r17dNMNZnxENWIArG5w9ycmXB88hAUxYa_u4WIArG56WfUSwxYa_u4WIArG5hkU9TLl523MzIlp07wprGbFdzQi_QVM561uUQPyKjNMUKRAkkCTBl9CUT69bLrEzVMHtnUlbsS0mqxPxlnY0PxlnY0OnhpU4t0lesuC5RCLeWYUDnxWYUDnxMja5b7_EIKus_EIKus_kp1eLM3UJEVLOHSOrsJD9JIlEoniJfQf2DKRqIY7449nZN4zIMkJ-zIMkJ-pVu84FUQ_jcyV0eP-t6Y2zQtmbHTDImbHTDI8Kw_kO2PbApq2PbApq5NSx4RlEoniJ8gRAIh8gRAIhlEoniJppOkNbppOkNb_kp1eLM3UJEVlEoniJtNB2jytNB2jygTmkLJJcuZhFJcuZhFfdzRLzIh_abS0t-iIyhc0dGhdmEcSIt9KtydZSKICZa7YYDgNzKms5nYZoeSV5clyrE-xyJsE-xyJsewNsDDiPztY7-hBB1XV5clyrwgrke6wgrke6LY7Iarid60TVZQhUSmV5clyrFTVL2cFTVL2cZQhUSm6TpcYGTKJ04vV5clyr5BaqbvM561uUMTmbDQ9hda779hda775NzsLLySnJftZltsBzHpbqp6Hpbqp6NJeffPboIiKBNJeffPMfRquMNJeffPxA58fL40Gms240Gms2I0IRmI0psdAT5-avUmOJBBpUOJBBpUNJeffPXtJ9qRNJeffPpqNJBRNJeffPYTUGXONJeffPY5usH1NJeffPqPMMv3NJeffPTYX1mJNJeffPBCCIq0NJeffP47Og6BNJeffPpmk6gkNJeffPn1ukrbNJeffPALGizUNJeffPToLNAsNJeffPADhd2DNJeffP7RGnmHNJeffPOwuKBWNJeffPZeKU8CqfWYs7qfWYs7NJeffP0VGeUp6b6cec6b6cecq26l25",
     "at": [
-     "37-38,115-119,189-192,305,308",
-     "25-26,120-126,306,308",
-     "27-28,127-132,193-198,307-308",
+     "37-38,115-119,189-192",
+     "25-26,120-126",
+     "27-28,127-132,193-198",
      "133-139"
     ],
     "other": {
-     "ohne-kind": "21-24,29-36,39-114,145-154,170-187,199-235",
+     "ohne-kind": "21-24,29-36,39-114,146-154,170-187,199-235",
      "kein-kinderangebot": "155-169,342-375"
     }
    },
@@ -405,6 +782,66 @@
    "price": {
     "on": "2027-01-01",
     "text": "o_Df7vtsREx2"
+   }
+  },
+  "3lakkfie": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "wylLEanD7VH3"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "wylLEanD7VH3"
+   }
+  },
+  "uj7zyxpb": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "wylLEanD7VH3"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "wylLEanD7VH3"
+   }
+  },
+  "izgnkhzz": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "wylLEanD7VH3"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "wylLEanD7VH3"
+   }
+  },
+  "9tgbaved": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "wylLEanD7VH3"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "wylLEanD7VH3"
+   }
+  },
+  "q2cbruyi": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "wylLEanD7VH3"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "wylLEanD7VH3"
+   }
+  },
+  "n1cia1c1": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "wylLEanD7VH3"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "wylLEanD7VH3"
    }
   }
  },
