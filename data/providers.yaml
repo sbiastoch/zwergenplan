@@ -8409,14 +8409,14 @@
     system: keins
   verified: 2027-01-01
   notes:
-    - Die Seite nennt als Ort nur die „Sacker Turnhalle“ ohne Anschrift. Anschrift und Lage hier sind die des Vereins laut Impressum, nicht belegt die der Halle.
+    - Die Seite nennt als Ort nur die „Sacker Turnhalle“. Ihre Anschrift steht auf fuerth.de unter „Sportstätten mieten“, Turnhalle Sack.
     - Die Seite ist undatiert („Aktuelle Kurszeiten“) und nennt kein Höchstalter.
   venues:
     - id: tsv-sack-eltern-kind-turnen
       name: Sacker Turnhalle
-      address: Boxdorfer Straße 51, 90765 Fürth
+      address: Sacker Hauptstraße 42, 90765 Fürth
       district: Nord-Ost
-      geo: { lat: 49.5090095, lon: 11.0206357 }
+      geo: { lat: 49.5011322, lon: 11.015503 }
 - id: asv-veitsbronn-siegelsdorf
   publicId: h2ozwo9d
   role: anbieter
@@ -8459,7 +8459,7 @@
     system: keins
   verified: 2027-01-01
   notes:
-    - Läuft seit dem 2026-09-22. Die Seite nennt keinen Ort; Anschrift aus dem Impressum (Vereinshaus mit Gruppenraum).
+    - Läuft seit dem 2026-09-22. Die Seite nennt einen „hellen Gruppenraum“ des CVJM und keinen anderen Ort; die Anschrift ist die des Vereinshauses laut Startseite.
   venues:
     - id: cvjm-zirndorf-eltern-kind-gruppe
       name: CVJM Zirndorf
