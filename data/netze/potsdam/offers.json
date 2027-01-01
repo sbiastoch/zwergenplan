@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T08:11:46+01:00",
+  "generatedAt": "2027-01-01T11:42:30+01:00",
   "horizon": {
     "from": "2027-01-01",
     "to": "2028-01-01"
@@ -5526,6 +5526,442 @@
       }
     },
     {
+      "id": "o16u4q33",
+      "providerId": "ev-kirchengemeinde-gross-glienicke",
+      "venueId": "ev-kirchengemeinde-gross-glienicke",
+      "title": "Baby-Kirchen-Lieder-Singen (0–18 Monate, montags 10 Uhr)",
+      "summary": "Gemeinsames Singen alter und neuer Kirchenlieder mit Babys bis etwa 18 Monate nach einem Konzept für Babys. Keine Vorkenntnisse nötig.",
+      "category": "musik",
+      "topics": [
+        "singen",
+        "musik"
+      ],
+      "format": "regelmaessig",
+      "registration": "ohne-anmeldung",
+      "cost": "kostenlos",
+      "availability": {
+        "status": "ohne-anmeldung",
+        "checkedAt": "2027-01-01T11:31:13+01:00"
+      },
+      "url": "https://www.ekbo-termine.de/veranstaltungen?vid=2609&itemsPerPage=100&q=Baby-Kirchen-Lieder",
+      "sourceUrl": "https://www.ekbo-termine.de/veranstaltungen?vid=2609&itemsPerPage=100&q=Baby-Kirchen-Lieder",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 18
+      },
+      "sessions": [
+        {
+          "start": "2027-01-11T10:00:00+01:00",
+          "end": "2027-01-11T11:00:00+01:00"
+        },
+        {
+          "start": "2027-01-18T10:00:00+01:00",
+          "end": "2027-01-18T11:00:00+01:00"
+        },
+        {
+          "start": "2027-01-25T10:00:00+01:00",
+          "end": "2027-01-25T11:00:00+01:00"
+        },
+        {
+          "start": "2027-02-08T10:00:00+01:00",
+          "end": "2027-02-08T11:00:00+01:00"
+        },
+        {
+          "start": "2027-02-15T10:00:00+01:00",
+          "end": "2027-02-15T11:00:00+01:00"
+        },
+        {
+          "start": "2027-02-22T10:00:00+01:00",
+          "end": "2027-02-22T11:00:00+01:00"
+        },
+        {
+          "start": "2027-03-01T10:00:00+01:00",
+          "end": "2027-03-01T11:00:00+01:00"
+        },
+        {
+          "start": "2027-03-08T10:00:00+01:00",
+          "end": "2027-03-08T11:00:00+01:00"
+        },
+        {
+          "start": "2027-03-15T10:00:00+01:00",
+          "end": "2027-03-15T11:00:00+01:00"
+        },
+        {
+          "start": "2027-04-05T10:00:00+02:00",
+          "end": "2027-04-05T11:00:00+02:00"
+        },
+        {
+          "start": "2027-04-12T10:00:00+02:00",
+          "end": "2027-04-12T11:00:00+02:00"
+        },
+        {
+          "start": "2027-04-19T10:00:00+02:00",
+          "end": "2027-04-19T11:00:00+02:00"
+        },
+        {
+          "start": "2027-04-26T10:00:00+02:00",
+          "end": "2027-04-26T11:00:00+02:00"
+        },
+        {
+          "start": "2027-05-03T10:00:00+02:00",
+          "end": "2027-05-03T11:00:00+02:00"
+        },
+        {
+          "start": "2027-05-10T10:00:00+02:00",
+          "end": "2027-05-10T11:00:00+02:00"
+        },
+        {
+          "start": "2027-05-17T10:00:00+02:00",
+          "end": "2027-05-17T11:00:00+02:00"
+        },
+        {
+          "start": "2027-05-24T10:00:00+02:00",
+          "end": "2027-05-24T11:00:00+02:00"
+        },
+        {
+          "start": "2027-05-31T10:00:00+02:00",
+          "end": "2027-05-31T11:00:00+02:00"
+        },
+        {
+          "start": "2027-06-07T10:00:00+02:00",
+          "end": "2027-06-07T11:00:00+02:00"
+        },
+        {
+          "start": "2027-06-14T10:00:00+02:00",
+          "end": "2027-06-14T11:00:00+02:00"
+        },
+        {
+          "start": "2027-06-21T10:00:00+02:00",
+          "end": "2027-06-21T11:00:00+02:00"
+        },
+        {
+          "start": "2027-06-28T10:00:00+02:00",
+          "end": "2027-06-28T11:00:00+02:00"
+        },
+        {
+          "start": "2027-08-16T10:00:00+02:00",
+          "end": "2027-08-16T11:00:00+02:00"
+        },
+        {
+          "start": "2027-08-23T10:00:00+02:00",
+          "end": "2027-08-23T11:00:00+02:00"
+        },
+        {
+          "start": "2027-08-30T10:00:00+02:00",
+          "end": "2027-08-30T11:00:00+02:00"
+        },
+        {
+          "start": "2027-09-06T10:00:00+02:00",
+          "end": "2027-09-06T11:00:00+02:00"
+        },
+        {
+          "start": "2027-09-13T10:00:00+02:00",
+          "end": "2027-09-13T11:00:00+02:00"
+        },
+        {
+          "start": "2027-09-20T10:00:00+02:00",
+          "end": "2027-09-20T11:00:00+02:00"
+        },
+        {
+          "start": "2027-09-27T10:00:00+02:00",
+          "end": "2027-09-27T11:00:00+02:00"
+        },
+        {
+          "start": "2027-10-04T10:00:00+02:00",
+          "end": "2027-10-04T11:00:00+02:00"
+        },
+        {
+          "start": "2027-10-25T10:00:00+02:00",
+          "end": "2027-10-25T11:00:00+02:00"
+        },
+        {
+          "start": "2027-11-01T10:00:00+01:00",
+          "end": "2027-11-01T11:00:00+01:00"
+        },
+        {
+          "start": "2027-11-08T10:00:00+01:00",
+          "end": "2027-11-08T11:00:00+01:00"
+        },
+        {
+          "start": "2027-11-15T10:00:00+01:00",
+          "end": "2027-11-15T11:00:00+01:00"
+        },
+        {
+          "start": "2027-11-22T10:00:00+01:00",
+          "end": "2027-11-22T11:00:00+01:00"
+        },
+        {
+          "start": "2027-11-29T10:00:00+01:00",
+          "end": "2027-11-29T11:00:00+01:00"
+        },
+        {
+          "start": "2027-12-06T10:00:00+01:00",
+          "end": "2027-12-06T11:00:00+01:00"
+        },
+        {
+          "start": "2027-12-13T10:00:00+01:00",
+          "end": "2027-12-13T11:00:00+01:00"
+        },
+        {
+          "start": "2027-12-20T10:00:00+01:00",
+          "end": "2027-12-20T11:00:00+01:00"
+        }
+      ],
+      "listedAt": "2027-01-01T11:42:30+01:00"
+    },
+    {
+      "id": "vke83a1b",
+      "providerId": "evangelische-kirchengemeinde-am-pfingstberg",
+      "venueId": "evangelische-kirchengemeinde-am-pfingstberg",
+      "title": "Krabbelgruppe mit Babykirchenliedersingen (0–18 Monate)",
+      "summary": "Gemeinsames Singen von Babykirchenliedern für Babys bis etwa 18 Monate mit ihren Eltern in der Pfingstkirche. Die Gemeinde sucht Interessierte, die den Treff weiterführen möchten.",
+      "category": "krabbel-spielgruppen",
+      "topics": [
+        "krabbelgruppe",
+        "singen"
+      ],
+      "format": "regelmaessig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenlos",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Anmeldung per E-Mail an die Gemeinde",
+        "checkedAt": "2027-01-01T11:31:13+01:00"
+      },
+      "url": "https://www.evangelisch-in-potsdam.de/gemeinden/pfingstberg/kindergottesdienste",
+      "sourceUrl": "https://www.evangelisch-in-potsdam.de/gemeinden/pfingstberg/kindergottesdienste",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 18
+      },
+      "sessions": [
+        {
+          "start": "2027-01-07T10:00:00+01:00",
+          "end": "2027-01-07T10:30:00+01:00"
+        },
+        {
+          "start": "2027-01-14T10:00:00+01:00",
+          "end": "2027-01-14T10:30:00+01:00"
+        },
+        {
+          "start": "2027-01-21T10:00:00+01:00",
+          "end": "2027-01-21T10:30:00+01:00"
+        },
+        {
+          "start": "2027-01-28T10:00:00+01:00",
+          "end": "2027-01-28T10:30:00+01:00"
+        },
+        {
+          "start": "2027-02-04T10:00:00+01:00",
+          "end": "2027-02-04T10:30:00+01:00",
+          "maybeOff": "Winterferien"
+        },
+        {
+          "start": "2027-02-11T10:00:00+01:00",
+          "end": "2027-02-11T10:30:00+01:00"
+        },
+        {
+          "start": "2027-02-18T10:00:00+01:00",
+          "end": "2027-02-18T10:30:00+01:00"
+        },
+        {
+          "start": "2027-02-25T10:00:00+01:00",
+          "end": "2027-02-25T10:30:00+01:00"
+        },
+        {
+          "start": "2027-03-04T10:00:00+01:00",
+          "end": "2027-03-04T10:30:00+01:00"
+        },
+        {
+          "start": "2027-03-11T10:00:00+01:00",
+          "end": "2027-03-11T10:30:00+01:00"
+        },
+        {
+          "start": "2027-03-18T10:00:00+01:00",
+          "end": "2027-03-18T10:30:00+01:00"
+        },
+        {
+          "start": "2027-03-25T10:00:00+01:00",
+          "end": "2027-03-25T10:30:00+01:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-04-01T10:00:00+02:00",
+          "end": "2027-04-01T10:30:00+02:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-04-08T10:00:00+02:00",
+          "end": "2027-04-08T10:30:00+02:00"
+        },
+        {
+          "start": "2027-04-15T10:00:00+02:00",
+          "end": "2027-04-15T10:30:00+02:00"
+        },
+        {
+          "start": "2027-04-22T10:00:00+02:00",
+          "end": "2027-04-22T10:30:00+02:00"
+        },
+        {
+          "start": "2027-04-29T10:00:00+02:00",
+          "end": "2027-04-29T10:30:00+02:00"
+        },
+        {
+          "start": "2027-05-06T10:00:00+02:00",
+          "end": "2027-05-06T10:30:00+02:00",
+          "maybeOff": "Christi Himmelfahrt"
+        },
+        {
+          "start": "2027-05-13T10:00:00+02:00",
+          "end": "2027-05-13T10:30:00+02:00"
+        },
+        {
+          "start": "2027-05-20T10:00:00+02:00",
+          "end": "2027-05-20T10:30:00+02:00"
+        },
+        {
+          "start": "2027-05-27T10:00:00+02:00",
+          "end": "2027-05-27T10:30:00+02:00"
+        },
+        {
+          "start": "2027-06-03T10:00:00+02:00",
+          "end": "2027-06-03T10:30:00+02:00"
+        },
+        {
+          "start": "2027-06-10T10:00:00+02:00",
+          "end": "2027-06-10T10:30:00+02:00"
+        },
+        {
+          "start": "2027-06-17T10:00:00+02:00",
+          "end": "2027-06-17T10:30:00+02:00"
+        },
+        {
+          "start": "2027-06-24T10:00:00+02:00",
+          "end": "2027-06-24T10:30:00+02:00"
+        },
+        {
+          "start": "2027-07-01T10:00:00+02:00",
+          "end": "2027-07-01T10:30:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-08T10:00:00+02:00",
+          "end": "2027-07-08T10:30:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-15T10:00:00+02:00",
+          "end": "2027-07-15T10:30:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-22T10:00:00+02:00",
+          "end": "2027-07-22T10:30:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-29T10:00:00+02:00",
+          "end": "2027-07-29T10:30:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-05T10:00:00+02:00",
+          "end": "2027-08-05T10:30:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-12T10:00:00+02:00",
+          "end": "2027-08-12T10:30:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-19T10:00:00+02:00",
+          "end": "2027-08-19T10:30:00+02:00"
+        },
+        {
+          "start": "2027-08-26T10:00:00+02:00",
+          "end": "2027-08-26T10:30:00+02:00"
+        },
+        {
+          "start": "2027-09-02T10:00:00+02:00",
+          "end": "2027-09-02T10:30:00+02:00"
+        },
+        {
+          "start": "2027-09-09T10:00:00+02:00",
+          "end": "2027-09-09T10:30:00+02:00"
+        },
+        {
+          "start": "2027-09-16T10:00:00+02:00",
+          "end": "2027-09-16T10:30:00+02:00"
+        },
+        {
+          "start": "2027-09-23T10:00:00+02:00",
+          "end": "2027-09-23T10:30:00+02:00"
+        },
+        {
+          "start": "2027-09-30T10:00:00+02:00",
+          "end": "2027-09-30T10:30:00+02:00"
+        },
+        {
+          "start": "2027-10-07T10:00:00+02:00",
+          "end": "2027-10-07T10:30:00+02:00"
+        },
+        {
+          "start": "2027-10-14T10:00:00+02:00",
+          "end": "2027-10-14T10:30:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-10-21T10:00:00+02:00",
+          "end": "2027-10-21T10:30:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-10-28T10:00:00+02:00",
+          "end": "2027-10-28T10:30:00+02:00"
+        },
+        {
+          "start": "2027-11-04T10:00:00+01:00",
+          "end": "2027-11-04T10:30:00+01:00"
+        },
+        {
+          "start": "2027-11-11T10:00:00+01:00",
+          "end": "2027-11-11T10:30:00+01:00"
+        },
+        {
+          "start": "2027-11-18T10:00:00+01:00",
+          "end": "2027-11-18T10:30:00+01:00"
+        },
+        {
+          "start": "2027-11-25T10:00:00+01:00",
+          "end": "2027-11-25T10:30:00+01:00"
+        },
+        {
+          "start": "2027-12-02T10:00:00+01:00",
+          "end": "2027-12-02T10:30:00+01:00"
+        },
+        {
+          "start": "2027-12-09T10:00:00+01:00",
+          "end": "2027-12-09T10:30:00+01:00"
+        },
+        {
+          "start": "2027-12-16T10:00:00+01:00",
+          "end": "2027-12-16T10:30:00+01:00"
+        },
+        {
+          "start": "2027-12-23T10:00:00+01:00",
+          "end": "2027-12-23T10:30:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2027-12-30T10:00:00+01:00",
+          "end": "2027-12-30T10:30:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        }
+      ],
+      "listedAt": "2027-01-01T11:42:30+01:00"
+    },
+    {
       "id": "akamlhoj",
       "providerId": "evangelische-kirchengemeinde-babelsberg",
       "venueId": "evangelische-kirchengemeinde-babelsberg-bethlehemsaal",
@@ -5545,10 +5981,6 @@
       },
       "url": "https://www.evangelisch-in-potsdam.de/gemeinden/babelsberg/gemeindeleben/kinder-und-jugendliche",
       "sourceUrl": "https://www.evangelisch-in-potsdam.de/gemeinden/babelsberg/gemeindeleben/kinder-und-jugendliche",
-      "age": {
-        "minMonths": 0,
-        "maxMonths": 18
-      },
       "sessions": [
         {
           "start": "2027-01-01T09:30:00+01:00",
@@ -5779,7 +6211,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2026-12-30T12:17:19+01:00"
+      "listedAt": "2026-12-30T12:17:19+01:00",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 18
+      }
     },
     {
       "id": "lzw9y3oj",
@@ -11629,6 +12065,692 @@
       ],
       "listedAt": "2027-01-01T04:45:35+01:00",
       "price": "125 €"
+    },
+    {
+      "id": "0vhx0ja6",
+      "providerId": "nikolaisaal-potsdam-babykonzerte",
+      "venueId": "nikolaisaal-potsdam-babykonzerte",
+      "title": "BABYKONZERT: AB IN DEN WALD!",
+      "summary": "Babykonzert mit phantasievollen Klangwelten aus dem Wald zum Zuhören und Zuschauen.",
+      "category": "buehne",
+      "topics": [
+        "konzert",
+        "musik"
+      ],
+      "format": "einmalig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "10 €",
+      "availability": {
+        "status": "ausgebucht",
+        "note": "Derzeit ausverkauft",
+        "checkedAt": "2027-01-01T11:31:13+01:00"
+      },
+      "url": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+      "sourceUrl": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+      "sessions": [
+        {
+          "start": "2027-01-28T09:15:00+01:00",
+          "end": "2027-01-28T10:15:00+01:00"
+        }
+      ],
+      "listedAt": "2027-01-01T11:42:30+01:00"
+    },
+    {
+      "id": "z68u8oub",
+      "providerId": "nikolaisaal-potsdam-babykonzerte",
+      "venueId": "nikolaisaal-potsdam-babykonzerte",
+      "title": "BABYKONZERT: AB IN DEN WALD!",
+      "summary": "Babykonzert mit phantasievollen Klangwelten aus dem Wald zum Zuhören und Zuschauen.",
+      "category": "buehne",
+      "topics": [
+        "konzert",
+        "musik"
+      ],
+      "format": "einmalig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "10 €",
+      "availability": {
+        "status": "ausgebucht",
+        "note": "Derzeit ausverkauft",
+        "checkedAt": "2027-01-01T11:31:13+01:00"
+      },
+      "url": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+      "sourceUrl": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+      "sessions": [
+        {
+          "start": "2027-01-28T10:30:00+01:00",
+          "end": "2027-01-28T11:30:00+01:00"
+        }
+      ],
+      "listedAt": "2027-01-01T11:42:30+01:00"
+    },
+    {
+      "id": "jgfophwj",
+      "providerId": "nikolaisaal-potsdam-babykonzerte",
+      "venueId": "nikolaisaal-potsdam-babykonzerte-schlaatz",
+      "title": "BABYKONZERT: AB IN DEN WALD!",
+      "summary": "Babykonzert mit phantasievollen Klangwelten aus dem Wald zum Zuhören und Zuschauen.",
+      "category": "buehne",
+      "topics": [
+        "konzert",
+        "musik"
+      ],
+      "format": "einmalig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "10 €",
+      "availability": {
+        "status": "frei",
+        "note": "Tickets buchbar",
+        "checkedAt": "2027-01-01T11:31:13+01:00"
+      },
+      "url": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+      "sourceUrl": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+      "sessions": [
+        {
+          "start": "2027-01-28T14:30:00+01:00",
+          "end": "2027-01-28T15:30:00+01:00"
+        }
+      ],
+      "listedAt": "2027-01-01T11:42:30+01:00"
+    },
+    {
+      "id": "rhdqtba1",
+      "providerId": "nikolaisaal-potsdam-babykonzerte",
+      "venueId": "nikolaisaal-potsdam-babykonzerte-schlaatz",
+      "title": "BABYKONZERT: AB IN DEN WALD!",
+      "summary": "Babykonzert mit phantasievollen Klangwelten aus dem Wald zum Zuhören und Zuschauen.",
+      "category": "buehne",
+      "topics": [
+        "konzert",
+        "musik"
+      ],
+      "format": "einmalig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "10 €",
+      "availability": {
+        "status": "frei",
+        "note": "Tickets buchbar",
+        "checkedAt": "2027-01-01T11:31:13+01:00"
+      },
+      "url": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+      "sourceUrl": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+      "sessions": [
+        {
+          "start": "2027-01-28T15:45:00+01:00",
+          "end": "2027-01-28T16:45:00+01:00"
+        }
+      ],
+      "listedAt": "2027-01-01T11:42:30+01:00"
+    },
+    {
+      "id": "1f5x2q3j",
+      "providerId": "nikolaisaal-potsdam-babykonzerte",
+      "venueId": "nikolaisaal-potsdam-babykonzerte",
+      "title": "BABYKONZERT: Charly Coconut",
+      "summary": "Babykonzert mit phantasievollen Klangwelten zum Zuhören und Zuschauen.",
+      "category": "buehne",
+      "topics": [
+        "konzert",
+        "musik"
+      ],
+      "format": "einmalig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "10 €",
+      "availability": {
+        "status": "frei",
+        "note": "Tickets buchbar",
+        "checkedAt": "2027-01-01T11:31:13+01:00"
+      },
+      "url": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+      "sourceUrl": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+      "sessions": [
+        {
+          "start": "2027-02-18T09:15:00+01:00",
+          "end": "2027-02-18T10:15:00+01:00"
+        }
+      ],
+      "listedAt": "2027-01-01T11:42:30+01:00"
+    },
+    {
+      "id": "1w9ydtty",
+      "providerId": "nikolaisaal-potsdam-babykonzerte",
+      "venueId": "nikolaisaal-potsdam-babykonzerte",
+      "title": "BABYKONZERT: Charly Coconut",
+      "summary": "Babykonzert mit phantasievollen Klangwelten zum Zuhören und Zuschauen.",
+      "category": "buehne",
+      "topics": [
+        "konzert",
+        "musik"
+      ],
+      "format": "einmalig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "10 €",
+      "availability": {
+        "status": "frei",
+        "note": "Tickets buchbar",
+        "checkedAt": "2027-01-01T11:31:13+01:00"
+      },
+      "url": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+      "sourceUrl": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+      "sessions": [
+        {
+          "start": "2027-02-18T10:30:00+01:00",
+          "end": "2027-02-18T11:30:00+01:00"
+        }
+      ],
+      "listedAt": "2027-01-01T11:42:30+01:00"
+    },
+    {
+      "id": "o2y1mwr5",
+      "providerId": "nikolaisaal-potsdam-babykonzerte",
+      "venueId": "nikolaisaal-potsdam-babykonzerte-schlaatz",
+      "title": "BABYKONZERT: Charly Coconut",
+      "summary": "Babykonzert mit phantasievollen Klangwelten zum Zuhören und Zuschauen.",
+      "category": "buehne",
+      "topics": [
+        "konzert",
+        "musik"
+      ],
+      "format": "einmalig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "10 €",
+      "availability": {
+        "status": "frei",
+        "note": "Tickets buchbar",
+        "checkedAt": "2027-01-01T11:31:13+01:00"
+      },
+      "url": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+      "sourceUrl": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+      "sessions": [
+        {
+          "start": "2027-02-18T14:30:00+01:00",
+          "end": "2027-02-18T15:30:00+01:00"
+        }
+      ],
+      "listedAt": "2027-01-01T11:42:30+01:00"
+    },
+    {
+      "id": "hl2sy6ak",
+      "providerId": "nikolaisaal-potsdam-babykonzerte",
+      "venueId": "nikolaisaal-potsdam-babykonzerte-schlaatz",
+      "title": "BABYKONZERT: Charly Coconut",
+      "summary": "Babykonzert mit phantasievollen Klangwelten zum Zuhören und Zuschauen.",
+      "category": "buehne",
+      "topics": [
+        "konzert",
+        "musik"
+      ],
+      "format": "einmalig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "10 €",
+      "availability": {
+        "status": "frei",
+        "note": "Tickets buchbar",
+        "checkedAt": "2027-01-01T11:31:13+01:00"
+      },
+      "url": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+      "sourceUrl": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+      "sessions": [
+        {
+          "start": "2027-02-18T15:45:00+01:00",
+          "end": "2027-02-18T16:45:00+01:00"
+        }
+      ],
+      "listedAt": "2027-01-01T11:42:30+01:00"
+    },
+    {
+      "id": "0havsxgm",
+      "providerId": "nikolaisaal-potsdam-babykonzerte",
+      "venueId": "nikolaisaal-potsdam-babykonzerte",
+      "title": "BABYKONZERT: FLIRRENDE FARBEN",
+      "summary": "Babykonzert mit phantasievollen Klangwelten zum Zuhören und Zuschauen.",
+      "category": "buehne",
+      "topics": [
+        "konzert",
+        "musik"
+      ],
+      "format": "einmalig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "10 €",
+      "availability": {
+        "status": "frei",
+        "note": "Tickets buchbar",
+        "checkedAt": "2027-01-01T11:31:13+01:00"
+      },
+      "url": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+      "sourceUrl": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+      "sessions": [
+        {
+          "start": "2027-04-15T09:15:00+02:00",
+          "end": "2027-04-15T10:15:00+02:00"
+        }
+      ],
+      "listedAt": "2027-01-01T11:42:30+01:00"
+    },
+    {
+      "id": "tjewnuau",
+      "providerId": "nikolaisaal-potsdam-babykonzerte",
+      "venueId": "nikolaisaal-potsdam-babykonzerte",
+      "title": "BABYKONZERT: FLIRRENDE FARBEN",
+      "summary": "Babykonzert mit phantasievollen Klangwelten zum Zuhören und Zuschauen.",
+      "category": "buehne",
+      "topics": [
+        "konzert",
+        "musik"
+      ],
+      "format": "einmalig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "10 €",
+      "availability": {
+        "status": "frei",
+        "note": "Tickets buchbar",
+        "checkedAt": "2027-01-01T11:31:13+01:00"
+      },
+      "url": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+      "sourceUrl": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+      "sessions": [
+        {
+          "start": "2027-04-15T10:30:00+02:00",
+          "end": "2027-04-15T11:30:00+02:00"
+        }
+      ],
+      "listedAt": "2027-01-01T11:42:30+01:00"
+    },
+    {
+      "id": "g5ba0s4j",
+      "providerId": "nikolaisaal-potsdam-babykonzerte",
+      "venueId": "nikolaisaal-potsdam-babykonzerte-schlaatz",
+      "title": "BABYKONZERT: FLIRRENDE FARBEN",
+      "summary": "Babykonzert mit phantasievollen Klangwelten zum Zuhören und Zuschauen.",
+      "category": "buehne",
+      "topics": [
+        "konzert",
+        "musik"
+      ],
+      "format": "einmalig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "10 €",
+      "availability": {
+        "status": "frei",
+        "note": "Tickets buchbar",
+        "checkedAt": "2027-01-01T11:31:13+01:00"
+      },
+      "url": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+      "sourceUrl": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+      "sessions": [
+        {
+          "start": "2027-04-15T14:30:00+02:00",
+          "end": "2027-04-15T15:30:00+02:00"
+        }
+      ],
+      "listedAt": "2027-01-01T11:42:30+01:00"
+    },
+    {
+      "id": "jgt28k5n",
+      "providerId": "nikolaisaal-potsdam-babykonzerte",
+      "venueId": "nikolaisaal-potsdam-babykonzerte",
+      "title": "BABYKONZERT: FLIRRENDE FARBEN",
+      "summary": "Babykonzert mit phantasievollen Klangwelten zum Zuhören und Zuschauen.",
+      "category": "buehne",
+      "topics": [
+        "konzert",
+        "musik"
+      ],
+      "format": "einmalig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "10 €",
+      "availability": {
+        "status": "frei",
+        "note": "Tickets buchbar",
+        "checkedAt": "2027-01-01T11:31:13+01:00"
+      },
+      "url": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+      "sourceUrl": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+      "sessions": [
+        {
+          "start": "2027-04-15T15:45:00+02:00",
+          "end": "2027-04-15T16:45:00+02:00"
+        }
+      ],
+      "listedAt": "2027-01-01T11:42:30+01:00",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 12
+      }
+    },
+    {
+      "id": "te1r2qmr",
+      "providerId": "nikolaisaal-potsdam-babykonzerte",
+      "venueId": "nikolaisaal-potsdam-babykonzerte",
+      "title": "BABYKONZERT: IM RHYTHMUS DER JAHRESZEITEN",
+      "summary": "Babykonzert mit phantasievollen Klangwelten zum Zuhören und Zuschauen.",
+      "category": "buehne",
+      "topics": [
+        "konzert",
+        "musik"
+      ],
+      "format": "einmalig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "10 €",
+      "availability": {
+        "status": "frei",
+        "note": "Tickets buchbar",
+        "checkedAt": "2027-01-01T11:31:13+01:00"
+      },
+      "url": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+      "sourceUrl": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+      "sessions": [
+        {
+          "start": "2027-05-13T09:15:00+02:00",
+          "end": "2027-05-13T10:15:00+02:00"
+        }
+      ],
+      "listedAt": "2027-01-01T11:42:30+01:00",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 12
+      }
+    },
+    {
+      "id": "1f7z8vx1",
+      "providerId": "nikolaisaal-potsdam-babykonzerte",
+      "venueId": "nikolaisaal-potsdam-babykonzerte",
+      "title": "BABYKONZERT: IM RHYTHMUS DER JAHRESZEITEN",
+      "summary": "Babykonzert mit phantasievollen Klangwelten zum Zuhören und Zuschauen.",
+      "category": "buehne",
+      "topics": [
+        "konzert",
+        "musik"
+      ],
+      "format": "einmalig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "10 €",
+      "availability": {
+        "status": "frei",
+        "note": "Tickets buchbar",
+        "checkedAt": "2027-01-01T11:31:13+01:00"
+      },
+      "url": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+      "sourceUrl": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+      "sessions": [
+        {
+          "start": "2027-05-13T10:30:00+02:00",
+          "end": "2027-05-13T11:30:00+02:00"
+        }
+      ],
+      "listedAt": "2027-01-01T11:42:30+01:00"
+    },
+    {
+      "id": "cxrknr7j",
+      "providerId": "nikolaisaal-potsdam-babykonzerte",
+      "venueId": "nikolaisaal-potsdam-babykonzerte-schlaatz",
+      "title": "BABYKONZERT: IM RHYTHMUS DER JAHRESZEITEN",
+      "summary": "Babykonzert mit phantasievollen Klangwelten zum Zuhören und Zuschauen.",
+      "category": "buehne",
+      "topics": [
+        "konzert",
+        "musik"
+      ],
+      "format": "einmalig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "10 €",
+      "availability": {
+        "status": "frei",
+        "note": "Tickets buchbar",
+        "checkedAt": "2027-01-01T11:31:13+01:00"
+      },
+      "url": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+      "sourceUrl": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+      "sessions": [
+        {
+          "start": "2027-05-13T14:30:00+02:00",
+          "end": "2027-05-13T15:30:00+02:00"
+        }
+      ],
+      "listedAt": "2027-01-01T11:42:30+01:00"
+    },
+    {
+      "id": "r9tg6dbh",
+      "providerId": "nikolaisaal-potsdam-babykonzerte",
+      "venueId": "nikolaisaal-potsdam-babykonzerte-schlaatz",
+      "title": "BABYKONZERT: IM RHYTHMUS DER JAHRESZEITEN",
+      "summary": "Babykonzert mit phantasievollen Klangwelten zum Zuhören und Zuschauen.",
+      "category": "buehne",
+      "topics": [
+        "konzert",
+        "musik"
+      ],
+      "format": "einmalig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "10 €",
+      "availability": {
+        "status": "frei",
+        "note": "Tickets buchbar",
+        "checkedAt": "2027-01-01T11:31:13+01:00"
+      },
+      "url": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+      "sourceUrl": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+      "sessions": [
+        {
+          "start": "2027-05-13T15:45:00+02:00",
+          "end": "2027-05-13T16:45:00+02:00"
+        }
+      ],
+      "listedAt": "2027-01-01T11:42:30+01:00"
+    },
+    {
+      "id": "lfueunis",
+      "providerId": "nikolaisaal-potsdam-babykonzerte",
+      "venueId": "nikolaisaal-potsdam-babykonzerte",
+      "title": "BUBBLES (ab 2 Jahren)",
+      "summary": "Wässrig-musikalische Performance zum Zuschauen für Kinder ab 2 Jahren.",
+      "category": "buehne",
+      "topics": [
+        "theater"
+      ],
+      "format": "einmalig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "10 €",
+      "availability": {
+        "status": "ausgebucht",
+        "note": "Derzeit ausverkauft",
+        "checkedAt": "2027-01-01T11:31:13+01:00"
+      },
+      "url": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+      "sourceUrl": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      },
+      "sessions": [
+        {
+          "start": "2027-04-02T15:00:00+02:00",
+          "end": "2027-04-02T16:00:00+02:00"
+        }
+      ],
+      "listedAt": "2027-01-01T11:42:30+01:00"
+    },
+    {
+      "id": "inrxokba",
+      "providerId": "nikolaisaal-potsdam-babykonzerte",
+      "venueId": "nikolaisaal-potsdam-babykonzerte",
+      "title": "BUBBLES (ab 2 Jahren)",
+      "summary": "Wässrig-musikalische Performance zum Zuschauen für Kinder ab 2 Jahren.",
+      "category": "buehne",
+      "topics": [
+        "theater"
+      ],
+      "format": "einmalig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "10 €",
+      "availability": {
+        "status": "ausgebucht",
+        "note": "Derzeit ausverkauft",
+        "checkedAt": "2027-01-01T11:31:13+01:00"
+      },
+      "url": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+      "sourceUrl": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      },
+      "sessions": [
+        {
+          "start": "2027-04-03T11:00:00+02:00",
+          "end": "2027-04-03T12:00:00+02:00"
+        }
+      ],
+      "listedAt": "2027-01-01T11:42:30+01:00"
+    },
+    {
+      "id": "30oso23w",
+      "providerId": "nikolaisaal-potsdam-babykonzerte",
+      "venueId": "nikolaisaal-potsdam-babykonzerte",
+      "title": "KLEINKINDKONZERT: MALANKA",
+      "summary": "Zweisprachige deutsch-ukrainische Erzählung für die Kleinsten über die Suche nach dem Frühling.",
+      "category": "buehne",
+      "topics": [
+        "konzert",
+        "mehrsprachig"
+      ],
+      "format": "einmalig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "10 €",
+      "availability": {
+        "status": "frei",
+        "note": "Tickets buchbar",
+        "checkedAt": "2027-01-01T11:31:13+01:00"
+      },
+      "url": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+      "sourceUrl": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+      "sessions": [
+        {
+          "start": "2027-04-12T16:00:00+02:00",
+          "end": "2027-04-12T17:00:00+02:00"
+        }
+      ],
+      "listedAt": "2027-01-01T11:42:30+01:00"
+    },
+    {
+      "id": "ck7qlib2",
+      "providerId": "nikolaisaal-potsdam-babykonzerte",
+      "venueId": "nikolaisaal-potsdam-babykonzerte",
+      "title": "KOMM, SING MIT! (ab 2 Jahren)",
+      "summary": "Konzert zum Mitsingen für Kinder ab 2 Jahren.",
+      "category": "musik",
+      "topics": [
+        "singen",
+        "musik"
+      ],
+      "format": "einmalig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "10 €",
+      "availability": {
+        "status": "ausgebucht",
+        "note": "Derzeit ausverkauft",
+        "checkedAt": "2027-01-01T11:31:13+01:00"
+      },
+      "url": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+      "sourceUrl": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      },
+      "sessions": [
+        {
+          "start": "2027-01-28T16:45:00+01:00",
+          "end": "2027-01-28T17:45:00+01:00"
+        }
+      ],
+      "listedAt": "2027-01-01T11:42:30+01:00"
+    },
+    {
+      "id": "n6af1gav",
+      "providerId": "nikolaisaal-potsdam-babykonzerte",
+      "venueId": "nikolaisaal-potsdam-babykonzerte",
+      "title": "KOMM, SING MIT! (ab 2 Jahren)",
+      "summary": "Konzert zum Mitsingen für Kinder ab 2 Jahren.",
+      "category": "musik",
+      "topics": [
+        "singen",
+        "musik"
+      ],
+      "format": "einmalig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "10 €",
+      "availability": {
+        "status": "ausgebucht",
+        "note": "Derzeit ausverkauft",
+        "checkedAt": "2027-01-01T11:31:13+01:00"
+      },
+      "url": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+      "sourceUrl": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      },
+      "sessions": [
+        {
+          "start": "2027-02-18T16:45:00+01:00",
+          "end": "2027-02-18T17:45:00+01:00"
+        }
+      ],
+      "listedAt": "2027-01-01T11:42:30+01:00"
+    },
+    {
+      "id": "62rvvs0v",
+      "providerId": "nikolaisaal-potsdam-babykonzerte",
+      "venueId": "nikolaisaal-potsdam-babykonzerte",
+      "title": "KOMM, SING MIT! (ab 2 Jahren)",
+      "summary": "Konzert zum Mitsingen für Kinder ab 2 Jahren.",
+      "category": "musik",
+      "topics": [
+        "singen",
+        "musik"
+      ],
+      "format": "einmalig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "10 €",
+      "availability": {
+        "status": "ausgebucht",
+        "note": "Derzeit ausverkauft",
+        "checkedAt": "2027-01-01T11:31:13+01:00"
+      },
+      "url": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+      "sourceUrl": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      },
+      "sessions": [
+        {
+          "start": "2027-04-15T16:45:00+02:00",
+          "end": "2027-04-15T17:45:00+02:00"
+        }
+      ],
+      "listedAt": "2027-01-01T11:42:30+01:00"
     },
     {
       "id": "sca23sri",

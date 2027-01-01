@@ -1,0 +1,662 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.ekbo-termine.de/veranstaltungen?vid=2609&itemsPerPage=100&q=Baby-Kirchen-Lieder": {
+   "events": [
+    {
+     "providerId": "ev-kirchengemeinde-gross-glienicke",
+     "venueId": "ev-kirchengemeinde-gross-glienicke",
+     "title": "Baby-Kirchen-Lieder-Singen (0–18 Monate, montags 10 Uhr)",
+     "summary": "Gemeinsames Singen alter und neuer Kirchenlieder mit Babys bis etwa 18 Monate nach einem Konzept für Babys. Keine Vorkenntnisse nötig.",
+     "category": "musik",
+     "topics": [
+      "singen",
+      "musik"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.ekbo-termine.de/veranstaltungen?vid=2609&itemsPerPage=100&q=Baby-Kirchen-Lieder",
+     "sourceUrl": "https://www.ekbo-termine.de/veranstaltungen?vid=2609&itemsPerPage=100&q=Baby-Kirchen-Lieder",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 18
+     },
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-11T10:00"
+       },
+       {
+        "start": "2027-01-18T10:00"
+       },
+       {
+        "start": "2027-01-25T10:00"
+       },
+       {
+        "start": "2027-02-08T10:00"
+       },
+       {
+        "start": "2027-02-15T10:00"
+       },
+       {
+        "start": "2027-02-22T10:00"
+       },
+       {
+        "start": "2027-03-01T10:00"
+       },
+       {
+        "start": "2027-03-08T10:00"
+       },
+       {
+        "start": "2027-03-15T10:00"
+       },
+       {
+        "start": "2027-04-05T10:00"
+       },
+       {
+        "start": "2027-04-12T10:00"
+       },
+       {
+        "start": "2027-04-19T10:00"
+       },
+       {
+        "start": "2027-04-26T10:00"
+       },
+       {
+        "start": "2027-05-03T10:00"
+       },
+       {
+        "start": "2027-05-10T10:00"
+       },
+       {
+        "start": "2027-05-17T10:00"
+       },
+       {
+        "start": "2027-05-24T10:00"
+       },
+       {
+        "start": "2027-05-31T10:00"
+       },
+       {
+        "start": "2027-06-07T10:00"
+       },
+       {
+        "start": "2027-06-14T10:00"
+       },
+       {
+        "start": "2027-06-21T10:00"
+       },
+       {
+        "start": "2027-06-28T10:00"
+       },
+       {
+        "start": "2027-08-16T10:00"
+       },
+       {
+        "start": "2027-08-23T10:00"
+       },
+       {
+        "start": "2027-08-30T10:00"
+       },
+       {
+        "start": "2027-09-06T10:00"
+       },
+       {
+        "start": "2027-09-13T10:00"
+       },
+       {
+        "start": "2027-09-20T10:00"
+       },
+       {
+        "start": "2027-09-27T10:00"
+       },
+       {
+        "start": "2027-10-04T10:00"
+       },
+       {
+        "start": "2027-10-25T10:00"
+       },
+       {
+        "start": "2027-11-01T10:00"
+       },
+       {
+        "start": "2027-11-08T10:00"
+       },
+       {
+        "start": "2027-11-15T10:00"
+       },
+       {
+        "start": "2027-11-22T10:00"
+       },
+       {
+        "start": "2027-11-29T10:00"
+       },
+       {
+        "start": "2027-12-06T10:00"
+       },
+       {
+        "start": "2027-12-13T10:00"
+       },
+       {
+        "start": "2027-12-20T10:00"
+       }
+      ]
+     }
+    }
+   ],
+   "inputHash": "24ddf471b5927e10cd50f2e7c81b27b57ce82ddc72345f6856218fdb0c74f5ef",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T11:31:13+01:00",
+   "changedAt": "2027-01-01T11:31:13+01:00",
+   "read": {
+    "whole": "2027-01-01T11:31:13+01:00",
+    "until": "2028-01-01",
+    "excerpt": "432dbad5cccaa507",
+    "lines": "fE_7ABwB7KFTAz8NC0v6K7zGm2SlO-TSJ-fUCho51Ewjd8Mi56wHhmBBCeCjfHOBc0lpi4T6PH7515vSY83k2fCkTFCho51Ewjd8Mi56wHhmBBCeCjfHOBc0lpi4T6PH7515vSY83k13EP13cCQu2krcB4tUkamDa8lpi4T6jcEg6svSY83k7QHFlGCho51Ewjd8MifHOBc0lpi4T6PH7515vSY83k8RJDUQWvaJgQCho51Ewjd8MifHOBc0lpi4T6PH7515vSY83kHkr6reCho51Ewjd8MifHOBc0lpi4T6PH7515vSY83k024XqJCho51Ewjd8MifHOBc0lpi4T6PH7515vSY83khLEyV3x6Fr0ACho51Ewjd8MifHOBc0lpi4T6PH7515vSY83knXkjkfCho51Ewjd8MifHOBc0lpi4T6PH7515vSY83kGaSg5yCho51Ewjd8MifHOBc0lpi4T6PH7515vSY83kzvnyZReiYpgGCho51Ewjd8MifHOBc0lpi4T6PH7515vSY83kQmoXJjCho51Ewjd8MifHOBc0lpi4T6PH7515vSY83k7vuIEgCho51Ewjd8MifHOBc0lpi4T6PH7515vSY83kAU611pCho51Ewjd8MifHOBc0lpi4T6PH7515vSY83kF4KRJHvATxLcCho51Ewjd8MifHOBc0lpi4T6PH7515vSY83kNRzgPnCho51Ewjd8MifHOBc0lpi4T6PH7515vSY83k2hmN-uCho51Ewjd8MifHOBc0lpi4T6PH7515vSY83ksqs2FZCho51Ewjd8MifHOBc0lpi4T6PH7515vSY83kxnlh9dCho51Ewjd8MifHOBc0lpi4T6PH7515vSY83kWJiiP_tnxHMZCho51Ewjd8MifHOBc0lpi4T6PH7515vSY83k77wpGOCho51Ewjd8MifHOBc0lpi4T6PH7515vSY83kMYKhSDCho51Ewjd8MifHOBc0lpi4T6PH7515vSY83kxTq2tPCho51Ewjd8MifHOBc0lpi4T6PH7515vSY83koMgFHT5ELCxYCho51Ewjd8MifHOBc0lpi4T6PH7515vSY83kBFhBI-Cho51Ewjd8MifHOBc0lpi4T6PH7515vSY83k6ptaFkCho51Ewjd8MifHOBc0lpi4T6PH7515vSY83kPRsx6I2ITdzpCho51Ewjd8MifHOBc0lpi4T6PH7515vSY83kHFiOy_Cho51Ewjd8MifHOBc0lpi4T6PH7515vSY83kzUoEYHCho51Ewjd8MifHOBc0lpi4T6PH7515vSY83kJmPHQQCho51Ewjd8MifHOBc0lpi4T6PH7515vSY83kkJtcllOnmB-XCho51Ewjd8MifHOBc0lpi4T6PH7515vSY83k_3b6McCho51Ewjd8MifHOBc0lpi4T6PH7515vSY83k63dxJ2tD6AotCho51Ewjd8MifHOBc0lpi4T6PH7515vSY83kma9q0aCho51Ewjd8MifHOBc0lpi4T6PH7515vSY83kcBWUCQCho51Ewjd8MifHOBc0lpi4T6PH7515vSY83kgjS84ACho51Ewjd8MifHOBc0lpi4T6PH7515vSY83ksiS2ILCho51Ewjd8MifHOBc0lpi4T6PH7515vSY83kunARzignUJVPCho51Ewjd8MifHOBc0lpi4T6PH7515vSY83kOvcuYWCho51Ewjd8MifHOBc0lpi4T6PH7515vSY83kkwjJCOCho51Ewjd8MifHOBc0lpi4T6PH7515vSY83kCnmwymr1lQkc",
+    "at": [
+     "6-23,31-37,39-59,61-81,83-110,112-146,148-175,177-197,199-226,228-241,243-277,279-299"
+    ],
+    "other": {
+     "ohne-kind": "24-30"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  },
+  "seite:https://www.kirche-gross-glienicke.de/wir/fuer-uns-kinder": {
+   "events": [
+    {
+     "providerId": "ev-kirchengemeinde-gross-glienicke",
+     "venueId": "ev-kirchengemeinde-gross-glienicke",
+     "title": "Baby-Kirchen-Lieder-Singen (Babys 0–18 Monate)",
+     "summary": "Gemeinsames Singen alter und neuer Kirchenlieder mit Babys, dazu Bewegung, Seifenblasen und Kuscheln, danach gemeinsames Frühstück. Keine Vorkenntnisse nötig; eine Decke fürs Baby mitbringen.",
+     "category": "musik",
+     "topics": [
+      "singen",
+      "musik"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenlos",
+     "url": "https://www.kirche-gross-glienicke.de/wir/fuer-uns-kinder",
+     "sourceUrl": "https://www.kirche-gross-glienicke.de/wir/fuer-uns-kinder",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 18
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung per E-Mail oder Telefon bei der Gemeindepädagogik"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-11T10:00",
+        "end": "2027-01-11T10:30"
+       },
+       {
+        "start": "2027-01-18T10:00",
+        "end": "2027-01-18T10:30"
+       },
+       {
+        "start": "2027-01-25T10:00",
+        "end": "2027-01-25T10:30"
+       },
+       {
+        "start": "2027-02-08T10:00",
+        "end": "2027-02-08T10:30"
+       },
+       {
+        "start": "2027-02-15T10:00",
+        "end": "2027-02-15T10:30"
+       },
+       {
+        "start": "2027-02-22T10:00",
+        "end": "2027-02-22T10:30"
+       },
+       {
+        "start": "2027-03-01T10:00",
+        "end": "2027-03-01T10:30"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "o16u4q33"
+     }
+    },
+    {
+     "providerId": "ev-kirchengemeinde-gross-glienicke",
+     "venueId": "ev-kirchengemeinde-gross-glienicke",
+     "title": "Baby-Kirchen-Lieder-Singen (0–18 Monate)",
+     "summary": "Eltern singen mit ihrem Baby alte und neue Kirchenlieder, dazu Bewegung und sanfte Sinnesreize. Der Ablauf bleibt über mehrere Wochen gleich. Danach gibt es gemeinsam Frühstück zum Kennenlernen.",
+     "category": "musik",
+     "topics": [
+      "singen",
+      "musik"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenlos",
+     "url": "https://www.kirche-gross-glienicke.de/wir/fuer-uns-kinder",
+     "sourceUrl": "https://www.kirche-gross-glienicke.de/wir/fuer-uns-kinder",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 18
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung per E-Mail oder Telefon"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-08T10:00",
+        "end": "2027-03-08T10:30"
+       },
+       {
+        "start": "2027-03-15T10:00",
+        "end": "2027-03-15T10:30"
+       },
+       {
+        "start": "2027-04-05T10:00",
+        "end": "2027-04-05T10:30"
+       },
+       {
+        "start": "2027-04-12T10:00",
+        "end": "2027-04-12T10:30"
+       },
+       {
+        "start": "2027-04-19T10:00",
+        "end": "2027-04-19T10:30"
+       },
+       {
+        "start": "2027-04-26T10:00",
+        "end": "2027-04-26T10:30"
+       },
+       {
+        "start": "2027-05-03T10:00",
+        "end": "2027-05-03T10:30"
+       },
+       {
+        "start": "2027-05-10T10:00",
+        "end": "2027-05-10T10:30"
+       },
+       {
+        "start": "2027-05-17T10:00",
+        "end": "2027-05-17T10:30"
+       },
+       {
+        "start": "2027-05-24T10:00",
+        "end": "2027-05-24T10:30"
+       },
+       {
+        "start": "2027-05-31T10:00",
+        "end": "2027-05-31T10:30"
+       },
+       {
+        "start": "2027-06-07T10:00",
+        "end": "2027-06-07T10:30"
+       },
+       {
+        "start": "2027-06-14T10:00",
+        "end": "2027-06-14T10:30"
+       },
+       {
+        "start": "2027-06-21T10:00",
+        "end": "2027-06-21T10:30"
+       },
+       {
+        "start": "2027-06-28T10:00",
+        "end": "2027-06-28T10:30"
+       },
+       {
+        "start": "2027-08-16T10:00",
+        "end": "2027-08-16T10:30"
+       },
+       {
+        "start": "2027-08-23T10:00",
+        "end": "2027-08-23T10:30"
+       },
+       {
+        "start": "2027-08-30T10:00",
+        "end": "2027-08-30T10:30"
+       },
+       {
+        "start": "2027-09-06T10:00",
+        "end": "2027-09-06T10:30"
+       },
+       {
+        "start": "2027-09-13T10:00",
+        "end": "2027-09-13T10:30"
+       },
+       {
+        "start": "2027-09-20T10:00",
+        "end": "2027-09-20T10:30"
+       },
+       {
+        "start": "2027-09-27T10:00",
+        "end": "2027-09-27T10:30"
+       },
+       {
+        "start": "2027-10-04T10:00",
+        "end": "2027-10-04T10:30"
+       },
+       {
+        "start": "2027-10-25T10:00",
+        "end": "2027-10-25T10:30"
+       },
+       {
+        "start": "2027-11-01T10:00",
+        "end": "2027-11-01T10:30"
+       },
+       {
+        "start": "2027-11-08T10:00",
+        "end": "2027-11-08T10:30"
+       },
+       {
+        "start": "2027-11-15T10:00",
+        "end": "2027-11-15T10:30"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "o16u4q33"
+     }
+    },
+    {
+     "providerId": "ev-kirchengemeinde-gross-glienicke",
+     "venueId": "ev-kirchengemeinde-gross-glienicke",
+     "title": "Baby-Kirchen-Lieder-Singen (0–18 Monate)",
+     "summary": "Gemeinsames Singen alter und neuer Kirchenlieder für Babys bis 18 Monate, Begleitpersonen singen mit. Der Ablauf bleibt über mehrere Wochen gleich. Danach gemeinsames Frühstück mit freiwilligem Beitrag. Der Text nennt Freitage, die Kalendertermine sind Montage.",
+     "category": "musik",
+     "topics": [
+      "singen",
+      "musik"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenlos (Frühstück freiwilliger Beitrag)",
+     "url": "https://www.kirche-gross-glienicke.de/wir/fuer-uns-kinder",
+     "sourceUrl": "https://www.kirche-gross-glienicke.de/wir/fuer-uns-kinder",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 18
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung per Mail oder Telefon"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-11-22T10:00",
+        "end": "2027-11-22T10:30"
+       },
+       {
+        "start": "2027-11-29T10:00",
+        "end": "2027-11-29T10:30"
+       },
+       {
+        "start": "2027-12-06T10:00",
+        "end": "2027-12-06T10:30"
+       },
+       {
+        "start": "2027-12-13T10:00",
+        "end": "2027-12-13T10:30"
+       },
+       {
+        "start": "2027-12-20T10:00",
+        "end": "2027-12-20T10:30"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "o16u4q33"
+     }
+    }
+   ],
+   "inputHash": "22269ad627d6a1e8c0845a3504a27aca94a4cb07d8ab0a58bc97abcd331cd6b9",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T11:31:13+01:00",
+   "changedAt": "2027-01-01T11:31:13+01:00",
+   "read": {
+    "whole": "2027-01-01T11:31:13+01:00",
+    "until": "2028-01-01",
+    "excerpt": "d00d0d56bf6b2ac1",
+    "lines": "bX3f4iwB7KFTMjAG7yx44C3xa2M_kyI8c4S4MlFzS3iPs_gsjElrAh6ShIKHJklabg54uH-e9MM2T-xCbZHeaCBtRKUVVcmt13zCO784gBQYVkGLkX4zMDVG9nyUIDjse-ZKvSY83kUb92KqYDE0JgDN50mx-foTnH4D53x0WHhHO1Hc9Nlx6ouXGiw2QfhU3dl6skZ7litL7qZHC8HTuDQwZFjn7k3nFWAo-4awlGzlcTpi-CFpDAI9sWtNK7gnwwOjnSUV1r_FtoHHBW3X9wPUkQYttBWyNR4sivkRI0gDT1rv-jwjd8Mi6RN39Oa5HHe0To0ruLzuE8i4H3lkWTZq1aXoid3gFMch7M7IxpAB_JjhCTPqBqIXfBrV8BKYB0pO8VMebNkVCWuATBdRwGeQmAUPzsGlCPiMMW5zjwS_NOAxHvklSpzbTuKuQbUJ3vVRk44boFS9M8WHhHO1NR4siv4D53x0sj4jV6uQAp4DLb_NNK67jCrbTrVKyiKfXyH6-zCXC1hJYj7nmqGcStB9TvVd9AB60hpPxtdWOdwYD-Wp3eDsz3YxNzF1Jpis0Gf1ePnboEeA6ouXGiw2QfhU3dl6skozDOgMcTDN0OVd9eXYEGzNnlnwQwmPNA9fl9lo0eoFcalbOUQ85gIrUq0TKYVEtOAe7maYQ3zbTuKuyLdsrIILus6JPc7mBqCUXjGW7EeGAjEtUgCJGh0Q4DQgrHz_gQvm1uvSY83kUb92KqYDE0JgDN50mx-foTnH4D53x0WHhHO1Hc9Nlx6ouXGiw2QfhU3dl6skZ7litLxbGXvrybpBTS7qZHC8y3UFJIIVMDO4UmOxDPcNl6cXoRNfkv-HQBlBbTQzxXcNl6cXwjd8MiBBCeCjfHOBc0-vg794UmOxDPcNl6cX7qZHC8y3UFJIv0SZBSUmOxDPcNl6cXwjd8MiBBCeCjfHOBc0k-x0w8UmOxDPcNl6cX7qZHC8y3UFJIyepzwkUmOxDPcNl6cXrcB4tUkamDa890DsZv1XeMxEcNl6cXIei22Z6FlEPP3uNjO_cNl6cXwjd8MifHOBc0L-HttnUmOxDPcNl6cX7qZHC8y3UFJIh5zp-HUmOxDPcNl6cXHDZ6pTkA8JD6BogXsZBwAi7ncNl6cXwjd8MifHOBc0T3zAzUUmOxDPcNl6cX7qZHC8y3UFJIKRytM3UmOxDPcNl6cXwjd8MifHOBc0HqWmSiUmOxDPcNl6cX7qZHC8y3UFJIbEDtLZUmOxDPcNl6cXwjd8MifHOBc087iKZ2UmOxDPcNl6cX7qZHC8y3UFJI13t4hXUmOxDPcNl6cXIei22ZrxjMJr3uNjO_cNl6cXwjd8MifHOBc0aQxaYSUmOxDPcNl6cX7qZHC8y3UFJIbYJuWtUmOxDPcNl6cXVS0JYqkWZN1xyR2i4CMuuxq8Ur2uo47U4nOkpNgsP1a13r_XyR2VcIMLJV_-88W2WkoD-fUq28sVUm3qeTMhKP2ujeoaWTbTQDxeLY3qeTMhKP2ujeoaWTbTqBdYA93qeTMhKP2ujeoaWTbT-Ffju03qeTMhKP2ujeoaWTbTNS-MRQ-rtXaKYxNMKqv9BwKNPznVw0OXPgIua4ayc_oxjCQholUTx-uoPmySSugVcvOXPgIua4ayc_oxjCQh_LX0DfRsvwHho2yxEbMI3a72or57wuhCB0IWCPJxiHL2P1q_5jK3CVwBbr3_ayPA1fc6YOIQ9nqxCt93RkxMyR2i4CMuuxq81XR70JhR9OXtGwWsmr0RbPnLyR2i4CMuuxq8659EcNrFX7mclYpBC2j3N8BayR2i4CMuuxq883-rt_CPOR6DcevCqQH6stkWyR2i4CMuuxq866nVkgP9augo9w6SuoMqtvM4yR2i4CMuuxq8-Ha2TxMqtvM4wDW3LRCxmp1qVZrq0IhCB0IWCPJxiHL2P1q_5jK3CVwBbr3_ayPA1fc6YOIQ9nqxCtwWf65VolUTx-wJba5cPznVw04sIVqd_LX0DfPFSHRQSugVcvlVWklawg5icT1XR70JrFX7mcwg5icT659EcNCPOR6Dwg5icT83-rt_RsvwHhwg5icT66nVkgfsGwrjwg5icT-Ha2Tx7U4nOkwg5icTUr2uo4JHoWFpwB7KFTMjAG7yx44C3xa2M_kyI8c4S4MlFzS3iPs_gsjElrAh6ShIKHJklabg54uH-e9MM2T-xCbZHeaCBtRKUVVcmt13zCO784gBQYVkGLkX4zMDVG9nyUIDjse-ZKvSY83kUb92KqYDE0JgDN50mx-foTnH4D53x0WHhHO1Hc9Nlx6ouXGiw2QfhU3dl6skZ7litL7qZHC8HTuDQwZFjn7k3nFWAo-4awlGzlcTpi-CFpDAI9sWtNK7gnwwOjnSUV1r_FtoHHBW3X9wPUkQYttBWyNR4sivkRI0gDT1rv-jwjd8Mi6RN39Oa5HHe0To0ruLzuE8i4H3lkWTZq1aXoid3gFMch7M7IxpAB_JjhCTPqBqIXfBrV8BKYB0pO8VMebNkVCWuATBdRwGeQmAUPzsGlCPiMMW5zjwS_NOAxHvklSpzbTuKuQbUJ3vVRk44boFS9M8WHhHO1NR4siv4D53x0sj4jV6uQAp4DLb_NNK67jCrbTrVKyiKfXyH6-zCXC1hJYj7nmqGcStB9TvVd9AB60hpPxtdWOdwYD-Wp3eDsz3YxNzF1Jpis0Gf1ePnboEeA6ouXGiw2QfhU3dl6skozDOgMcTDN0OVd9eXYEGzNnlnwQwmPNA9fl9lo0eoFcalbOUQ85gIrUq0TKYVEtOAe7maYQ3zbTuKuyLdsrIILus6JPc7mBqCUXjGW7EeGAjEtUgCJGh0Q4DQgrHz_gQvm1uvSY83kUb92KqYDE0JgDN50mx-foTnH4D53x0WHhHO1Hc9Nlx6ouXGiw2QfhU3dl6skZ7litLxbGXvrybpBTSwjd8MifHOBc0uho9UrUmOxDPcNl6cX7qZHC8y3UFJIAXLRlsUmOxDPcNl6cXwjd8MifHOBc00qt3uSUmOxDPcNl6cX7qZHC8y3UFJIP7ZNvzUmOxDPcNl6cXKoTNaVQszjwGP--P_HfkCivacNl6cXwjd8MifHOBc0XPpyspUmOxDPcNl6cX7qZHC8y3UFJIZYxPUJUmOxDPcNl6cXwjd8MifHOBc0QNp_SwUmOxDPcNl6cX7qZHC8y3UFJIh8nr8_UmOxDPcNl6cXwjd8MifHOBc0RK27dUUmOxDPcNl6cX7qZHC8y3UFJIN4GBwKUmOxDPcNl6cXIei22Z3LxiZS3uNjO_cNl6cXwjd8MifHOBc0XGKQU4UmOxDPcNl6cX7qZHC8y3UFJI-hrN1RUmOxDPcNl6cXwjd8MifHOBc0_OOETgUmOxDPcNl6cX7qZHC8y3UFJIRmBJbYapIyOCUmOxDPcNl6cXwjd8MifHOBc08XmxuIUmOxDPcNl6cX7qZHC8y3UFJI2mph4fUmOxDPcNl6cXwjd8MifHOBc00ArFZL2W530dUmOxDPcNl6cX7qZHC8y3UFJIkRhCPaUmOxDPcNl6cXVS0JYqkWZN1xyR2i4CMuuxq8Ur2uo47U4nOkpNgsP1a13r_XyR2VcIMLJV_-88W2WkoD-fUq28sVUm3qeTMhKP2ujeoaWTbTQDxeLY3qeTMhKP2ujeoaWTbTqBdYA93qeTMhKP2ujeoaWTbT-Ffju03qeTMhKP2ujeoaWTbTNS-MRQ-rtXaKYxNMKqv9BwKNPznVw0OXPgIua4ayc_oxjCQholUTx-uoPmySSugVcvOXPgIua4ayc_oxjCQh_LX0DfRsvwHho2yxEbMI3a72or57wuhCB0IWCPJxiHL2P1q_5jK3CVwBbr3_ayPA1fc6YOIQ9nqxCt93RkxMyR2i4CMuuxq81XR70JhR9OXtGwWsmr0RbPnLyR2i4CMuuxq8659EcNrFX7mclYpBC2j3N8BayR2i4CMuuxq883-rt_CPOR6DcevCqQH6stkWyR2i4CMuuxq866nVkgP9augo9w6SuoMqtvM4yR2i4CMuuxq8-Ha2TxMqtvM4wDW3LRCxmp1qVZrq0IhCB0IWCPJxiHL2P1q_5jK3CVwBbr3_ayPA1fc6YOIQ9nqxCtwWf65VolUTx-wJba5cPznVw04sIVqd_LX0DfPFSHRQSugVcvlVWklawg5icT1XR70JrFX7mcwg5icT659EcNCPOR6Dwg5icT83-rt_RsvwHhwg5icT66nVkgfsGwrjwg5icT-Ha2Tx7U4nOkwg5icTUr2uo4hPzELTwB7KFTMjAG7yx44C3xa2M_kyI8c4S4MlFzS3iPs_gsjElrAh6ShIKHJklabg54uH-e9MM2T-xCbZHeaCBtRKUVVcmt13zCO784gBQYVkGLkX4zMDVG9nyUIDjse-ZKvSY83kUb92KqYDE0JgDN50mx-foTnH4D53x0WHhHO1Hc9Nlx6ouXGiw2QfhU3dl6skZ7litL7qZHC8HTuDQwZFjn7k3nFWAo-4awlGzlcTpi-CFpDAI9sWtNK7gnwwOjnSUV1r_FtoHHBW3X9wPUkQYttBWyNR4sivkRI0gDT1rv-jwjd8Mi6RN39Oa5HHe0To0ruLzuE8i4H3lkWTZq1aXoid3gFMch7M7IxpAB_JjhCTPqBqIXfBrV8BKYB0pO8VMebNkVCWuATBdRwGeQmAUPzsGlCPiMMW5zjwS_NOAxHvklSpzbTuKuQbUJ3vVRk44boFS9M8WHhHO1NR4siv4D53x0sj4jV6uQAp4DLb_NNK67jCrbTrVKyiKfXyH6-zCXC1hJYj7nmqGcStB9TvVd9AB60hpPxtdWOdwYD-Wp3eDsz3YxNzF1Jpis0Gf1ePnboEeA6ouXGiw2QfhU3dl6skozDOgMcTDN0OVd9eXYEGzNnlnwQwmPNA9fl9lo0eoFcalbOUQ85gIrUq0TKYVEtOAe7maYQ3zbTuKuyLdsrIILus6JPc7mBqCUXjGW7EeGAjEtUgCJGh0Q4DQgrHz_gQvm1uvSY83kUb92KqYDE0JgDN50mx-foTnH4D53x0WHhHO1Hc9Nlx6ouXGiw2QfhU3dl6skZ7litLxbGXvrybpBTSwjd8MifHOBc07IM3U7UmOxDPcNl6cX7qZHC8y3UFJIXEHywQUmOxDPcNl6cXwjd8MifHOBc0G8dr7MUmOxDPcNl6cX7qZHC8y3UFJIPRIEaYUmOxDPcNl6cXwjd8MifHOBc0jHWlomUmOxDPcNl6cX7qZHC8y3UFJIzUpDnYUmOxDPcNl6cXwjd8MifHOBc0eHZiGEUmOxDPcNl6cX7qZHC8y3UFJI--XF9YUmOxDPcNl6cXRQlU7DCL91TlV3Kd12fkCivacNl6cXwjd8MifHOBc0ioz7R4UmOxDPcNl6cX7qZHC8y3UFJIw1iW_5YumJvzUmOxDPcNl6cXIei22ZT2nKnw3uNjO_cNl6cXwjd8MifHOBc0iejn9rUmOxDPcNl6cXwjd8MifHOBc0eZhNvXUmOxDPcNl6cX7qZHC8y3UFJIbUc0EbUmOxDPcNl6cXwjd8MifHOBc0OI2UzyUmOxDPcNl6cX7qZHC8y3UFJIuj3F0OUmOxDPcNl6cXIei22Z2x_BB93uNjO_cNl6cXwjd8MifHOBc0Cau5Q8UmOxDPcNl6cX7qZHC8y3UFJI3KkxItUmOxDPcNl6cXVS0JYqkWZN1xyR2i4CMuuxq8Ur2uo47U4nOkpNgsP1a13r_XyR2VcIMLJV_-88W2WkoD-fUq28sVUm3qeTMhKP2ujeoaWTbTQDxeLY3qeTMhKP2ujeoaWTbTqBdYA93qeTMhKP2ujeoaWTbT-Ffju03qeTMhKP2ujeoaWTbTNS-MRQ-rtXaKYxNMKqv9BwKNPznVw0OXPgIua4ayc_oxjCQholUTx-uoPmySSugVcvOXPgIua4ayc_oxjCQh_LX0DfRsvwHho2yxEbMI3a72or57wuhCB0IWCPJxiHL2P1q_5jK3CVwBbr3_ayPA1fc6YOIQ9nqxCt93RkxMyR2i4CMuuxq81XR70JhR9OXtGwWsmr0RbPnLyR2i4CMuuxq8659EcNrFX7mclYpBC2j3N8BayR2i4CMuuxq883-rt_CPOR6DcevCqQH6stkWyR2i4CMuuxq866nVkgP9augo9w6SuoMqtvM4yR2i4CMuuxq8-Ha2TxMqtvM4wDW3LRCxmp1qVZrq0IhCB0IWCPJxiHL2P1q_5jK3CVwBbr3_ayPA1fc6YOIQ9nqxCtwWf65VolUTx-wJba5cPznVw04sIVqd_LX0DfPFSHRQSugVcvlVWklawg5icT1XR70JrFX7mcwg5icT659EcNCPOR6Dwg5icT83-rt_RsvwHhwg5icT66nVkgfsGwrjwg5icT-Ha2Tx7U4nOkwg5icTUr2uo4Gj2SvTwB7KFTMjAG7yx44C3xa2M_kyI8c4S4MlFzS3iPs_gsjElrAh6ShIKHJklabg54uH-e9MM2T-xCbZHeaCBtRKUVVcmt13zCO784gBQYVkGLkX4zMDVG9nyUIDjse-ZKvSY83kUb92KqYDE0JgDN50mx-foTnH4D53x0WHhHO1Hc9Nlx6ouXGiw2QfhU3dl6skZ7litL7qZHC8HTuDQwZFjn7k3nFWAo-4awlGzlcTpi-CFpDAI9sWtNK7gnwwOjnSUV1r_FtoHHBW3X9wPUkQYttBWyNR4sivkRI0gDT1rv-jwjd8Mi6RN39Oa5HHe0To0ruLzuE8i4H3lkWTZq1aXoid3gFMch7M7IxpAB_JjhCTPqBqIXfBrV8BKYB0pO8VMebNkVCWuATBdRwGeQmAUPzsGlCPiMMW5zjwS_NOAxHvklSpzbTuKuQbUJ3vVRk44boFS9M8WHhHO1NR4siv4D53x0sj4jV6uQAp4DLb_NNK67jCrbTrVKyiKfXyH6-zCXC1hJYj7nmqGcStB9TvVd9AB60hpPxtdWOdwYD-Wp3eDsz3YxNzF1Jpis0Gf1ePnboEeA6ouXGiw2QfhU3dl6skozDOgMcTDN0OVd9eXYEGzNnlnwQwmPNA9fl9lo0eoFcalbOUQ85gIrUq0TKYVEtOAe7maYQ3zbTuKuyLdsrIILus6JPc7mBqCUXjGW7EeGAjEtUgCJGh0Q4DQgrHz_gQvm1uvSY83kUb92KqYDE0JgDN50mx-foTnH4D53x0WHhHO1Hc9Nlx6ouXGiw2QfhU3dl6skZ7litLxbGXvrybpBTSwjd8MifHOBc04wmc3WUmOxDPcNl6cX7qZHC8y3UFJIOKBpSuUmOxDPcNl6cXwjd8MifHOBc0DoiPP4UmOxDPcNl6cX7qZHC8y3UFJIqFodfpUmOxDPcNl6cXwjd8MifHOBc0TVCWkRUmOxDPcNl6cX7qZHC8y3UFJIzCl3HkUmOxDPcNl6cXwjd8MifHOBc0vs8RTaUmOxDPcNl6cX7qZHC8y3UFJImtKdvgUmOxDPcNl6cXwjd8MifHOBc0440YuTUmOxDPcNl6cX7qZHC8y3UFJI2qjDUPUmOxDPcNl6cXwjd8MifHOBc0_cRR-zUmOxDPcNl6cX7qZHC8y3UFJIA1tIsGUmOxDPcNl6cXIei22ZApY3JH3uNjO_cNl6cXwjd8MifHOBc0dBsrsMUmOxDPcNl6cX7qZHC8y3UFJIaCyEhpUmOxDPcNl6cXwjd8MifHOBc0aVPSvaUmOxDPcNl6cX7qZHC8y3UFJIyQXL40TcT4QnUmOxDPcNl6cXwjd8MifHOBc08kAHKPUmOxDPcNl6cX_-Vr6Tbhszvq1XeMxEcNl6cX7qZHC8y3UFJIE2tkM_UmOxDPcNl6cXVS0JYqkWZN1xyR2i4CMuuxq8Ur2uo47U4nOkpNgsP1a13r_XyR2VcIMLJV_-88W2WkoD-fUq28sVUm3qeTMhKP2ujeoaWTbTQDxeLY3qeTMhKP2ujeoaWTbTqBdYA93qeTMhKP2ujeoaWTbT-Ffju03qeTMhKP2ujeoaWTbTNS-MRQ-rtXaKYxNMKqv9BwKNPznVw0OXPgIua4ayc_oxjCQholUTx-uoPmySSugVcvOXPgIua4ayc_oxjCQh_LX0DfRsvwHho2yxEbMI3a72or57wuhCB0IWCPJxiHL2P1q_5jK3CVwBbr3_ayPA1fc6YOIQ9nqxCt93RkxMyR2i4CMuuxq81XR70JhR9OXtGwWsmr0RbPnLyR2i4CMuuxq8659EcNrFX7mclYpBC2j3N8BayR2i4CMuuxq883-rt_CPOR6DcevCqQH6stkWyR2i4CMuuxq866nVkgP9augo9w6SuoMqtvM4yR2i4CMuuxq8-Ha2TxMqtvM4wDW3LRCxmp1qVZrq0IhCB0IWCPJxiHL2P1q_5jK3CVwBbr3_ayPA1fc6YOIQ9nqxCtwWf65VolUTx-wJba5cPznVw04sIVqd_LX0DfPFSHRQSugVcvlVWklawg5icT1XR70JrFX7mcwg5icT659EcNCPOR6Dwg5icT83-rt_RsvwHhwg5icT66nVkgfsGwrjwg5icT-Ha2Tx7U4nOkwg5icTUr2uo42EN0iVwB7KFTMjAG7yx44C3xa2M_kyI8c4S4MlFzS3iPs_gsjElrAh6ShIKHJklabg54uH-e9MM2T-xCbZHeaCBtRKUVVcmt13zCO784gBQYVkGLkX4zMDVG9nyUIDjse-ZKvSY83kUb92KqYDE0JgDN50mx-foTnH4D53x0WHhHO1Hc9Nlx6ouXGiw2QfhU3dl6skZ7litL7qZHC8HTuDQwZFjn7k3nFWAo-4awlGzlcTpi-CFpDAI9sWtNK7gnwwOjnSUV1r_FtoHHBW3X9wPUkQYttBWyNR4sivkRI0gDT1rv-jwjd8Mi6RN39Oa5HHe0To0ruLzuE8i4H3lkWTZq1aXoid3gFMch7M7IxpAB_JjhCTPqBqIXfBrV8BKYB0pO8VMebNkVCWuATBdRwGeQmAUPzsGlCPiMMW5zjwS_NOAxHvklSpzbTuKuQbUJ3vVRk44boFS9M8WHhHO1NR4siv4D53x0sj4jV6uQAp4DLb_NNK67jCrbTrVKyiKfXyH6-zCXC1hJYj7nmqGcStB9TvVd9AB60hpPxtdWOdwYD-Wp3eDsz3YxNzF1Jpis0Gf1ePnboEeA6ouXGiw2QfhU3dl6skozDOgMcTDN0OVd9eXYEGzNnlnwQwmPNA9fl9lo0eoFcalbOUQ85gIrUq0TKYVEtOAe7maYQ3zbTuKuyLdsrIILus6JPc7mBqCUXjGW7EeGAjEtUgCJGh0Q4DQgrHz_gQvm1uvSY83kUb92KqYDE0JgDN50mx-foTnH4D53x0WHhHO1Hc9Nlx6ouXGiw2QfhU3dl6skZ7litLxbGXvrybpBTSwjd8MifHOBc083PLdAUmOxDPcNl6cX_-Vr6TYCCJRq1XeMxEcNl6cX7qZHC8y3UFJIeWJKH2UmOxDPcNl6cXIei22Z1cy1MW3uNjO_cNl6cXwjd8MifHOBc0LLUUOTUmOxDPcNl6cX_-Vr6T59Agc_1XeMxEcNl6cX7qZHC8y3UFJIrYsIyBUmOxDPcNl6cXwjd8MifHOBc0NQNI41h-DpuVUmOxDPcNl6cX_-Vr6Tj-nfDw1XeMxEcNl6cX7qZHC8y3UFJINrtqKtUmOxDPcNl6cXiIfCVVwluSCSUCjJsIqpcujI3uNjO_cNl6cXwjd8MifHOBc02lV1NaUmOxDPcNl6cX_-Vr6TlAra4g1XeMxEcNl6cX7qZHC8y3UFJImSfj8gUmOxDPcNl6cXwjd8MifHOBc0f1o0ZGUmOxDPcNl6cX_-Vr6TrqlIqm1XeMxEcNl6cXVS0JYqkWZN1xyR2i4CMuuxq8Ur2uo47U4nOkpNgsP1a13r_XyR2VcIMLJV_-88W2WkoD-fUq28sVUm3qeTMhKP2ujeoaWTbTQDxeLY3qeTMhKP2ujeoaWTbTqBdYA93qeTMhKP2ujeoaWTbT-Ffju03qeTMhKP2ujeoaWTbTNS-MRQ-rtXaKYxNMKqv9BwKNPznVw0OXPgIua4ayc_oxjCQholUTx-uoPmySSugVcvOXPgIua4ayc_oxjCQh_LX0DfRsvwHho2yxEbMI3a72or57wuhCB0IWCPJxiHL2P1q_5jK3CVwBbr3_ayPA1fc6YOIQ9nqxCt93RkxMyR2i4CMuuxq81XR70JhR9OXtGwWsmr0RbPnLyR2i4CMuuxq8659EcNrFX7mclYpBC2j3N8BayR2i4CMuuxq883-rt_CPOR6DcevCqQH6stkWyR2i4CMuuxq866nVkgP9augo9w6SuoMqtvM4yR2i4CMuuxq8-Ha2TxMqtvM4wDW3LRCxmp1qVZrq0IhCB0IWCPJxiHL2P1q_5jK3CVwBbr3_ayPA1fc6YOIQ9nqxCtwWf65VolUTx-wJba5cPznVw04sIVqd_LX0DfPFSHRQSugVcvlVWklawg5icT1XR70JrFX7mcwg5icT659EcNCPOR6Dwg5icT83-rt_RsvwHhwg5icT66nVkgfsGwrjwg5icT-Ha2Tx7U4nOkwg5icTUr2uo4",
+    "days": "109,174,223,466,550,825,910,939,1182,1271,1539,1582",
+    "at": [
+     "52-58,72-76,147-152,158-163,178-182,193-197,203-207,213-217,227-231",
+     "409-437,495-499,505-509,520-524,530-534,540-544,554-558,564-568,575-579,585-590,768-796,854-858,864-868,874-878,884-888,899-903,914-923,929-933,943-947,1125-1153,1211-1214,1221-1224,1231-1234,1241-1244,1251-1254,1261-1264,1275-1278,1285-1288,1296-1299",
+     "1482-1510,1568-1572,1586-1590,1600-1605,1621-1625,1635-1639"
+    ],
+    "other": {
+     "ab-3": "5-22,35-45,103-135,138-142,153-157,164-173,183-187,198-202,208-212,218-222,232-236,360-408,460-479,500-504,510-514,525-529,535-539,545-549,559-563,569-574,580-584,591-595,719-767,797-851,859-863,869-873,879-883,889-898,904-913,924-928,934-942,948-952,1077-1124,1176-1195,1216-1220,1226-1230,1236-1240,1246-1250,1256-1260,1266-1274,1280-1284,1290-1295,1301-1309,1433-1481,1533-1565,1573-1581,1591-1599,1606-1614,1626-1634,1640-1643",
+     "ohne-kind": "188-192",
+     "fremd": "143-146,174-177,223-226,515-519,550-553,1582-1585,1615-1620",
+     "kein-kinderangebot": "81-101,438-459,1154-1175,1511-1532"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "list": {
+    "pages": 5
+   },
+   "auto": {
+    "checks": []
+   }
+  },
+  "seite:https://www.kirche-gross-glienicke.de/wir/fuer-uns-kinder?tx_evangtermine_list%5Baction%5D=list&tx_evangtermine_list%5Bcontroller%5D=Eventcontainer&tx_evangtermine_list%5Bdate%5D=&tx_evangtermine_list%5Beventtype%5D=all&tx_evangtermine_list%5BhideOngoingEvents%5D=0&tx_evangtermine_list%5Bhighlight%5D=all&tx_evangtermine_list%5BitemsPerPage%5D=20&tx_evangtermine_list%5BpageID%5D=3&tx_evangtermine_list%5Bpeople%5D=5%2C40%2C10%2C20%2C22&tx_evangtermine_list%5Bplace%5D=&tx_evangtermine_list%5BpluginUid%5D=269659&tx_evangtermine_list%5Bq%5D=none&tx_evangtermine_list%5Bradius%5D=0&tx_evangtermine_list%5Bredirect%5D=1&tx_evangtermine_list%5Bregion%5D=all&tx_evangtermine_list%5Bzip%5D=&cHash=82ddfa9f3e25fd6172f50bd1e613df4d": {
+   "events": [
+    {
+     "providerId": "ev-kirchengemeinde-gross-glienicke",
+     "venueId": "ev-kirchengemeinde-gross-glienicke",
+     "title": "Baby-Kirchen-Lieder-Singen (0–18 Monate)",
+     "summary": "Gemeinsames Singen alter und neuer Kirchenlieder, dazu Bewegung und Wiegen für Babys bis 18 Monate. Der Ablauf ist ritualisiert, keine Vorkenntnisse nötig. Danach gemeinsames Frühstück.",
+     "category": "musik",
+     "topics": [
+      "singen",
+      "musik"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenlos, Frühstück gegen freiwilligen Beitrag",
+     "url": "https://www.kirche-gross-glienicke.de/wir/fuer-uns-kinder",
+     "sourceUrl": "https://www.kirche-gross-glienicke.de/wir/fuer-uns-kinder?tx_evangtermine_list%5Baction%5D=list&tx_evangtermine_list%5Bcontroller%5D=Eventcontainer&tx_evangtermine_list%5Bdate%5D=&tx_evangtermine_list%5Beventtype%5D=all&tx_evangtermine_list%5BhideOngoingEvents%5D=0&tx_evangtermine_list%5Bhighlight%5D=all&tx_evangtermine_list%5BitemsPerPage%5D=20&tx_evangtermine_list%5BpageID%5D=3&tx_evangtermine_list%5Bpeople%5D=5%2C40%2C10%2C20%2C22&tx_evangtermine_list%5Bplace%5D=&tx_evangtermine_list%5BpluginUid%5D=269659&tx_evangtermine_list%5Bq%5D=none&tx_evangtermine_list%5Bradius%5D=0&tx_evangtermine_list%5Bredirect%5D=1&tx_evangtermine_list%5Bregion%5D=all&tx_evangtermine_list%5Bzip%5D=&cHash=82ddfa9f3e25fd6172f50bd1e613df4d",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 18
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung per E-Mail oder Telefon"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-05-24T10:00",
+        "end": "2027-05-24T10:30"
+       },
+       {
+        "start": "2027-05-31T10:00",
+        "end": "2027-05-31T10:30"
+       },
+       {
+        "start": "2027-06-07T10:00",
+        "end": "2027-06-07T10:30"
+       },
+       {
+        "start": "2027-06-14T10:00",
+        "end": "2027-06-14T10:30"
+       },
+       {
+        "start": "2027-06-21T10:00",
+        "end": "2027-06-21T10:30"
+       },
+       {
+        "start": "2027-06-28T10:00",
+        "end": "2027-06-28T10:30"
+       },
+       {
+        "start": "2027-08-16T10:00",
+        "end": "2027-08-16T10:30"
+       },
+       {
+        "start": "2027-08-23T10:00",
+        "end": "2027-08-23T10:30"
+       },
+       {
+        "start": "2027-08-30T10:00",
+        "end": "2027-08-30T10:30"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "o16u4q33"
+     }
+    }
+   ],
+   "inputHash": "3108b32ccd755f5fb0c8d5f9ce21944feb3cbec794d99256e2d72ed0ab275452",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T11:31:13+01:00",
+   "changedAt": "2027-01-01T11:31:13+01:00",
+   "read": {
+    "whole": "2027-01-01T11:31:13+01:00",
+    "until": "2028-01-01",
+    "excerpt": "9d35119f948ffcd8",
+    "lines": "W-sHHhwB7KFTMjAG7yx44C3xa2M_kyI8c4S4MlFzS3iPs_gsjElrAh6ShIKHJklabg54uH-e9MM2T-xCbZHeaCBtRKUVVcmt13zCO784gBQYVkGLkX4zMDVG9nyUIDjse-ZKvSY83kUb92KqYDE0JgDN50mx-foTnH4D53x0WHhHO1Hc9Nlx6ouXGiw2QfhU3dl6skZ7litL7qZHC8HTuDQwZFjn7k3nFWAo-4awlGzlcTpi-CFpDAI9sWtNK7gnwwOjnSUV1r_FtoHHBW3X9wPUkQYttBWyNR4sivkRI0gDT1rv-jwjd8Mi6RN39Oa5HHe0To0ruLzuE8i4H3lkWTZq1aXoid3gFMch7M7IxpAB_JjhCTPqBqIXfBrV8BKYB0pO8VMebNkVCWuATBdRwGeQmAUPzsGlCPiMMW5zjwS_NOAxHvklSpzbTuKuQbUJ3vVRk44boFS9M8WHhHO1NR4siv4D53x0sj4jV6uQAp4DLb_NNK67jCrbTrVKyiKfXyH6-zCXC1hJYj7nmqGcStB9TvVd9AB60hpPxtdWOdwYD-Wp3eDsz3YxNzF1Jpis0Gf1ePnboEeA6ouXGiw2QfhU3dl6skozDOgMcTDN0OVd9eXYEGzNnlnwQwmPNA9fl9lo0eoFcalbOUQ85gIrUq0TKYVEtOAe7maYQ3zbTuKuyLdsrIILus6JPc7mBqCUXjGW7EeGAjEtUgCJGh0Q4DQgrHz_gQvm1uvSY83kUb92KqYDE0JgDN50mx-foTnH4D53x0WHhHO1Hc9Nlx6ouXGiw2QfhU3dl6skZ7litLxbGXvrybpBTSwjd8MifHOBc07IM3U7UmOxDPcNl6cX7qZHC8y3UFJIXEHywQUmOxDPcNl6cXwjd8MifHOBc0G8dr7MUmOxDPcNl6cX7qZHC8y3UFJIPRIEaYUmOxDPcNl6cXwjd8MifHOBc0jHWlomUmOxDPcNl6cX7qZHC8y3UFJIzUpDnYUmOxDPcNl6cXwjd8MifHOBc0eHZiGEUmOxDPcNl6cX7qZHC8y3UFJI--XF9YUmOxDPcNl6cXRQlU7DCL91TlV3Kd12fkCivacNl6cXwjd8MifHOBc0ioz7R4UmOxDPcNl6cX7qZHC8y3UFJIw1iW_5YumJvzUmOxDPcNl6cXIei22ZT2nKnw3uNjO_cNl6cXwjd8MifHOBc0iejn9rUmOxDPcNl6cXwjd8MifHOBc0eZhNvXUmOxDPcNl6cX7qZHC8y3UFJIbUc0EbUmOxDPcNl6cXwjd8MifHOBc0OI2UzyUmOxDPcNl6cX7qZHC8y3UFJIuj3F0OUmOxDPcNl6cXIei22Z2x_BB93uNjO_cNl6cXwjd8MifHOBc0Cau5Q8UmOxDPcNl6cX7qZHC8y3UFJI3KkxItUmOxDPcNl6cXVS0JYqkWZN1xyR2i4CMuuxq8Ur2uo47U4nOkpNgsP1a13r_XyR2VcIMLJV_-88W2WkoD-fUq28sVUm3qeTMhKP2ujeoaWTbTQDxeLY3qeTMhKP2ujeoaWTbTqBdYA93qeTMhKP2ujeoaWTbT-Ffju03qeTMhKP2ujeoaWTbTNS-MRQ-rtXaKYxNMKqv9BwKNPznVw0OXPgIua4ayc_oxjCQholUTx-uoPmySSugVcvOXPgIua4ayc_oxjCQh_LX0DfRsvwHho2yxEbMI3a72or57wuhCB0IWCPJxiHL2P1q_5jK3CVwBbr3_ayPA1fc6YOIQ9nqxCt93RkxMyR2i4CMuuxq81XR70JhR9OXtGwWsmr0RbPnLyR2i4CMuuxq8659EcNrFX7mclYpBC2j3N8BayR2i4CMuuxq883-rt_CPOR6DcevCqQH6stkWyR2i4CMuuxq866nVkgP9augo9w6SuoMqtvM4yR2i4CMuuxq8-Ha2TxMqtvM4wDW3LRCxmp1qVZrq0IhCB0IWCPJxiHL2P1q_5jK3CVwBbr3_ayPA1fc6YOIQ9nqxCtwWf65VolUTx-wJba5cPznVw04sIVqd_LX0DfPFSHRQSugVcvlVWklawg5icT1XR70JrFX7mcwg5icT659EcNCPOR6Dwg5icT83-rt_RsvwHhwg5icT66nVkgfsGwrjwg5icT-Ha2Tx7U4nOkwg5icTUr2uo4",
+    "days": "109,194,223",
+    "at": [
+     "52-58,71-80,138-142,148-152,158-162,168-172,183-187,198-207,213-217,227-231"
+    ],
+    "other": {
+     "ab-3": "3-22,35-45,81-93,103-122,143-147,153-157,163-167,173-182,188-197,208-212,218-226,232-236"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
+  },
+  "seite:https://www.kirche-gross-glienicke.de/wir/fuer-uns-kinder?tx_evangtermine_list%5Baction%5D=list&tx_evangtermine_list%5Bcontroller%5D=Eventcontainer&tx_evangtermine_list%5Bdate%5D=&tx_evangtermine_list%5Beventtype%5D=all&tx_evangtermine_list%5BhideOngoingEvents%5D=0&tx_evangtermine_list%5Bhighlight%5D=all&tx_evangtermine_list%5BitemsPerPage%5D=20&tx_evangtermine_list%5BpageID%5D=4&tx_evangtermine_list%5Bpeople%5D=5%2C40%2C10%2C20%2C22&tx_evangtermine_list%5Bplace%5D=&tx_evangtermine_list%5BpluginUid%5D=269659&tx_evangtermine_list%5Bq%5D=none&tx_evangtermine_list%5Bradius%5D=0&tx_evangtermine_list%5Bredirect%5D=1&tx_evangtermine_list%5Bregion%5D=all&tx_evangtermine_list%5Bzip%5D=&cHash=80c4ca3e821932d2dcd5b48e22456933": {
+   "events": [
+    {
+     "providerId": "ev-kirchengemeinde-gross-glienicke",
+     "venueId": "ev-kirchengemeinde-gross-glienicke",
+     "title": "Baby-Kirchen-Lieder-Singen (0–18 Monate)",
+     "summary": "Gemeinsames Singen alter und neuer Kirchenlieder mit Babys, dazu Bewegung, Seifenblasen und Wiegen. Eine Decke für das Baby mitbringen. Danach gemeinsames Frühstück mit freiwilligem Beitrag.",
+     "category": "musik",
+     "topics": [
+      "singen",
+      "musik"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenlos",
+     "url": "https://www.kirche-gross-glienicke.de/wir/fuer-uns-kinder?tx_evangtermine_list%5Baction%5D=list&tx_evangtermine_list%5Bcontroller%5D=Eventcontainer&tx_evangtermine_list%5Bdate%5D=&tx_evangtermine_list%5Beventtype%5D=all&tx_evangtermine_list%5BhideOngoingEvents%5D=0&tx_evangtermine_list%5Bhighlight%5D=all&tx_evangtermine_list%5BitemsPerPage%5D=20&tx_evangtermine_list%5BpageID%5D=4&tx_evangtermine_list%5Bpeople%5D=5%2C40%2C10%2C20%2C22&tx_evangtermine_list%5Bplace%5D=&tx_evangtermine_list%5BpluginUid%5D=269659&tx_evangtermine_list%5Bq%5D=none&tx_evangtermine_list%5Bradius%5D=0&tx_evangtermine_list%5Bredirect%5D=1&tx_evangtermine_list%5Bregion%5D=all&tx_evangtermine_list%5Bzip%5D=&cHash=80c4ca3e821932d2dcd5b48e22456933",
+     "sourceUrl": "https://www.kirche-gross-glienicke.de/wir/fuer-uns-kinder?tx_evangtermine_list%5Baction%5D=list&tx_evangtermine_list%5Bcontroller%5D=Eventcontainer&tx_evangtermine_list%5Bdate%5D=&tx_evangtermine_list%5Beventtype%5D=all&tx_evangtermine_list%5BhideOngoingEvents%5D=0&tx_evangtermine_list%5Bhighlight%5D=all&tx_evangtermine_list%5BitemsPerPage%5D=20&tx_evangtermine_list%5BpageID%5D=4&tx_evangtermine_list%5Bpeople%5D=5%2C40%2C10%2C20%2C22&tx_evangtermine_list%5Bplace%5D=&tx_evangtermine_list%5BpluginUid%5D=269659&tx_evangtermine_list%5Bq%5D=none&tx_evangtermine_list%5Bradius%5D=0&tx_evangtermine_list%5Bredirect%5D=1&tx_evangtermine_list%5Bregion%5D=all&tx_evangtermine_list%5Bzip%5D=&cHash=80c4ca3e821932d2dcd5b48e22456933",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 18
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung per Mail oder Telefon bei der Gemeindepädagogin"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-09-06T10:00",
+        "end": "2027-09-06T10:30"
+       },
+       {
+        "start": "2027-09-13T10:00",
+        "end": "2027-09-13T10:30"
+       },
+       {
+        "start": "2027-09-20T10:00",
+        "end": "2027-09-20T10:30"
+       },
+       {
+        "start": "2027-09-27T10:00",
+        "end": "2027-09-27T10:30"
+       },
+       {
+        "start": "2027-10-04T10:00",
+        "end": "2027-10-04T10:30"
+       },
+       {
+        "start": "2027-10-25T10:00",
+        "end": "2027-10-25T10:30"
+       },
+       {
+        "start": "2027-11-01T10:00",
+        "end": "2027-11-01T10:30"
+       },
+       {
+        "start": "2027-11-08T10:00",
+        "end": "2027-11-08T10:30"
+       },
+       {
+        "start": "2027-11-15T10:00",
+        "end": "2027-11-15T10:30"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "o16u4q33"
+     }
+    }
+   ],
+   "inputHash": "216d93033b4aacce63ff5e70a762a8c19c36f8d54cd8c9c4185cdaca2c29c7bb",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T11:31:13+01:00",
+   "changedAt": "2027-01-01T11:31:13+01:00",
+   "read": {
+    "whole": "2027-01-01T11:31:13+01:00",
+    "until": "2028-01-01",
+    "excerpt": "325bbbb0a9d9434b",
+    "lines": "LnFZJVwB7KFTMjAG7yx44C3xa2M_kyI8c4S4MlFzS3iPs_gsjElrAh6ShIKHJklabg54uH-e9MM2T-xCbZHeaCBtRKUVVcmt13zCO784gBQYVkGLkX4zMDVG9nyUIDjse-ZKvSY83kUb92KqYDE0JgDN50mx-foTnH4D53x0WHhHO1Hc9Nlx6ouXGiw2QfhU3dl6skZ7litL7qZHC8HTuDQwZFjn7k3nFWAo-4awlGzlcTpi-CFpDAI9sWtNK7gnwwOjnSUV1r_FtoHHBW3X9wPUkQYttBWyNR4sivkRI0gDT1rv-jwjd8Mi6RN39Oa5HHe0To0ruLzuE8i4H3lkWTZq1aXoid3gFMch7M7IxpAB_JjhCTPqBqIXfBrV8BKYB0pO8VMebNkVCWuATBdRwGeQmAUPzsGlCPiMMW5zjwS_NOAxHvklSpzbTuKuQbUJ3vVRk44boFS9M8WHhHO1NR4siv4D53x0sj4jV6uQAp4DLb_NNK67jCrbTrVKyiKfXyH6-zCXC1hJYj7nmqGcStB9TvVd9AB60hpPxtdWOdwYD-Wp3eDsz3YxNzF1Jpis0Gf1ePnboEeA6ouXGiw2QfhU3dl6skozDOgMcTDN0OVd9eXYEGzNnlnwQwmPNA9fl9lo0eoFcalbOUQ85gIrUq0TKYVEtOAe7maYQ3zbTuKuyLdsrIILus6JPc7mBqCUXjGW7EeGAjEtUgCJGh0Q4DQgrHz_gQvm1uvSY83kUb92KqYDE0JgDN50mx-foTnH4D53x0WHhHO1Hc9Nlx6ouXGiw2QfhU3dl6skZ7litLxbGXvrybpBTSwjd8MifHOBc04wmc3WUmOxDPcNl6cX7qZHC8y3UFJIOKBpSuUmOxDPcNl6cXwjd8MifHOBc0DoiPP4UmOxDPcNl6cX7qZHC8y3UFJIqFodfpUmOxDPcNl6cXwjd8MifHOBc0TVCWkRUmOxDPcNl6cX7qZHC8y3UFJIzCl3HkUmOxDPcNl6cXwjd8MifHOBc0vs8RTaUmOxDPcNl6cX7qZHC8y3UFJImtKdvgUmOxDPcNl6cXwjd8MifHOBc0440YuTUmOxDPcNl6cX7qZHC8y3UFJI2qjDUPUmOxDPcNl6cXwjd8MifHOBc0_cRR-zUmOxDPcNl6cX7qZHC8y3UFJIA1tIsGUmOxDPcNl6cXIei22ZApY3JH3uNjO_cNl6cXwjd8MifHOBc0dBsrsMUmOxDPcNl6cX7qZHC8y3UFJIaCyEhpUmOxDPcNl6cXwjd8MifHOBc0aVPSvaUmOxDPcNl6cX7qZHC8y3UFJIyQXL40TcT4QnUmOxDPcNl6cXwjd8MifHOBc08kAHKPUmOxDPcNl6cX_-Vr6Tbhszvq1XeMxEcNl6cX7qZHC8y3UFJIE2tkM_UmOxDPcNl6cXVS0JYqkWZN1xyR2i4CMuuxq8Ur2uo47U4nOkpNgsP1a13r_XyR2VcIMLJV_-88W2WkoD-fUq28sVUm3qeTMhKP2ujeoaWTbTQDxeLY3qeTMhKP2ujeoaWTbTqBdYA93qeTMhKP2ujeoaWTbT-Ffju03qeTMhKP2ujeoaWTbTNS-MRQ-rtXaKYxNMKqv9BwKNPznVw0OXPgIua4ayc_oxjCQholUTx-uoPmySSugVcvOXPgIua4ayc_oxjCQh_LX0DfRsvwHho2yxEbMI3a72or57wuhCB0IWCPJxiHL2P1q_5jK3CVwBbr3_ayPA1fc6YOIQ9nqxCt93RkxMyR2i4CMuuxq81XR70JhR9OXtGwWsmr0RbPnLyR2i4CMuuxq8659EcNrFX7mclYpBC2j3N8BayR2i4CMuuxq883-rt_CPOR6DcevCqQH6stkWyR2i4CMuuxq866nVkgP9augo9w6SuoMqtvM4yR2i4CMuuxq8-Ha2TxMqtvM4wDW3LRCxmp1qVZrq0IhCB0IWCPJxiHL2P1q_5jK3CVwBbr3_ayPA1fc6YOIQ9nqxCtwWf65VolUTx-wJba5cPznVw04sIVqd_LX0DfPFSHRQSugVcvlVWklawg5icT1XR70JrFX7mcwg5icT659EcNCPOR6Dwg5icT83-rt_RsvwHhwg5icT66nVkgfsGwrjwg5icT-Ha2Tx7U4nOkwg5icTUr2uo4",
+    "days": "109,198",
+    "at": [
+     "52-80,138-141,148-151,158-161,168-171,178-181,188-191,202-205,212-215,223-226"
+    ],
+    "other": {
+     "ab-3": "3-51,81-101,103-122,143-147,153-157,163-167,173-177,183-187,193-197,207-211,217-221,228-236",
+     "fremd": "198-201"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
+  }
+ }
+}

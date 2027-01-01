@@ -1,0 +1,133 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.evangelisch-in-potsdam.de/gemeinden/pfingstberg/kindergottesdienste": {
+   "events": [
+    {
+     "providerId": "evangelische-kirchengemeinde-am-pfingstberg",
+     "venueId": "evangelische-kirchengemeinde-am-pfingstberg",
+     "title": "Krabbelgruppe mit Babykirchenliedersingen (0–18 Monate)",
+     "summary": "Gemeinsames Singen von Babykirchenliedern für Babys bis etwa 18 Monate mit ihren Eltern in der Pfingstkirche. Die Gemeinde sucht Interessierte, die den Treff weiterführen möchten.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "krabbelgruppe",
+      "singen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelisch-in-potsdam.de/gemeinden/pfingstberg/kindergottesdienste",
+     "sourceUrl": "https://www.evangelisch-in-potsdam.de/gemeinden/pfingstberg/kindergottesdienste",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 18
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung per E-Mail an die Gemeinde"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "10:00",
+      "end": "10:30",
+      "from": "2027-01-07"
+     }
+    }
+   ],
+   "inputHash": "c11b804d3e76e78d55b4fb6a9606efff73f46c3935cda41675deaaac6126ca54",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T11:31:13+01:00",
+   "changedAt": "2027-01-01T11:31:13+01:00",
+   "read": {
+    "whole": "2027-01-01T11:31:13+01:00",
+    "until": "2028-01-01",
+    "excerpt": "98782f8f5a367af2",
+    "lines": "p0jdZ1wB7KFT3nhPcSrBb-smY4ZK3_2ZmG3urlpC0dfU3_EmtEOL0003ajIXr0mUGLLSuupD4E0kxSdqACxOvc0NZN_9COo083Zlf0frw_jcQIXUuwAz8NC0q2iBapP5aGA8_w_MjQSiWu0OQwKlZYq2iBapwYwR0kJJ7QFOwzXxYTNp3UNZyTpLn3V3_SZc6ouXGiw2QfhU3dl6skQ9QdsRaO24WLcigYzDFc_p92vmDH2_Qw0_d99GhwPRdBKyEfLSuupD4E0kxSdqACxOvc0NZN_9COo083Zlf0frw_jcQIXUuwAz8NC0q2iBapP5aGA8_w_MjQSiWu0OQwKlZYqO_g04jR1OCl5NzMjZZHaIJ23E6kKl34jtWTLLMGgSxssj1FgfmJnivz65sAiwOyzPoTfxehbb-5Z-6ouXGiw2QfhU3dl6sk3zr7OiVS0JYqkWZN1xyR2i4CMuuxq8Ur2uo47U4nOkpNgsP1a13r_XyR2VcIMLJV_-88W2WkoD-fUq28sVUm3qeTMhKP2ujeoaWTbTQDxeLY3qeTMhKP2ujeoaWTbTqBdYA93qeTMhKP2ujeoaWTbT-Ffju03qeTMhKP2ujeoaWTbTNS-MRQ-rtXaKYxNMKqv9BwKNPznVw0OXPgIua4ayc_oxjCQholUTx-uoPmySSugVcvOXPgIua4ayc_oxjCQh_LX0DfRsvwHho2yxEbMI3a72or57wuhCB0IWCPJxiHL2P1q_5jK3CVwBbr3_ayPA1fc6YOIQ9nqxCt93RkxMyR2i4CMuuxq81XR70JhR9OXtGwWsmr0RbPnLyR2i4CMuuxq8659EcNrFX7mclYpBC2j3N8BayR2i4CMuuxq883-rt_CPOR6DcevCqQH6stkWyR2i4CMuuxq866nVkgP9augo9w6SuoMqtvM4yR2i4CMuuxq8-Ha2TxMqtvM4wDW3LRCxmp1qVZrq0IhCB0IWCPJxiHL2P1q_5jK3CVwBbr3_ayPA1fc6YOIQ9nqxCtwWf65VolUTx-wJba5cPznVw04sIVqd_LX0DfPFSHRQSugVcvlVWklawg5icT1XR70JrFX7mcwg5icT659EcNCPOR6Dwg5icT83-rt_RsvwHhwg5icT66nVkgfsGwrjwg5icT-Ha2Tx7U4nOkwg5icTUr2uo4",
+    "at": [
+     "30-37"
+    ],
+    "other": {
+     "kein-kinderangebot": "29",
+     "ohne-termin": "38"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  },
+  "seite:https://www.evangelisch-in-potsdam.de/gemeinden/pfingstberg?tx_evangtermine_list%5Baction%5D=list&tx_evangtermine_list%5Bcontroller%5D=Eventcontainer&tx_evangtermine_list%5Bdate%5D=&tx_evangtermine_list%5Beventtype%5D=all&tx_evangtermine_list%5BhideOngoingEvents%5D=0&tx_evangtermine_list%5Bhighlight%5D=all&tx_evangtermine_list%5BitemsPerPage%5D=5&tx_evangtermine_list%5BpageID%5D=16&tx_evangtermine_list%5Bpeople%5D=0&tx_evangtermine_list%5Bplace%5D=&tx_evangtermine_list%5BpluginUid%5D=81082&tx_evangtermine_list%5Bq%5D=none&tx_evangtermine_list%5Bradius%5D=0&tx_evangtermine_list%5Bredirect%5D=1&tx_evangtermine_list%5Bregion%5D=all&tx_evangtermine_list%5Bzip%5D=&cHash=5f94a0bb3d6f2fa66a5465af038ca351": {
+   "events": [
+    {
+     "providerId": "evangelische-kirchengemeinde-am-pfingstberg",
+     "venueId": "evangelische-kirchengemeinde-am-pfingstberg",
+     "title": "Krabbelgruppe Babysingen",
+     "summary": "Gemeinsames Singen für Babys und Krabbelkinder mit ihren Eltern in der Pfingstkirche. Im Programm steht bisher nur dieser Termin; eine feste Reihe ist nicht angegeben.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "krabbelgruppe",
+      "singen",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelisch-in-potsdam.de/gemeinden/pfingstberg?tx_evangtermine_list%5Baction%5D=list&tx_evangtermine_list%5Bcontroller%5D=Eventcontainer&tx_evangtermine_list%5Bdate%5D=&tx_evangtermine_list%5Beventtype%5D=all&tx_evangtermine_list%5BhideOngoingEvents%5D=0&tx_evangtermine_list%5Bhighlight%5D=all&tx_evangtermine_list%5BitemsPerPage%5D=5&tx_evangtermine_list%5BpageID%5D=16&tx_evangtermine_list%5Bpeople%5D=0&tx_evangtermine_list%5Bplace%5D=&tx_evangtermine_list%5BpluginUid%5D=81082&tx_evangtermine_list%5Bq%5D=none&tx_evangtermine_list%5Bradius%5D=0&tx_evangtermine_list%5Bredirect%5D=1&tx_evangtermine_list%5Bregion%5D=all&tx_evangtermine_list%5Bzip%5D=&cHash=5f94a0bb3d6f2fa66a5465af038ca351",
+     "sourceUrl": "https://www.evangelisch-in-potsdam.de/gemeinden/pfingstberg?tx_evangtermine_list%5Baction%5D=list&tx_evangtermine_list%5Bcontroller%5D=Eventcontainer&tx_evangtermine_list%5Bdate%5D=&tx_evangtermine_list%5Beventtype%5D=all&tx_evangtermine_list%5BhideOngoingEvents%5D=0&tx_evangtermine_list%5Bhighlight%5D=all&tx_evangtermine_list%5BitemsPerPage%5D=5&tx_evangtermine_list%5BpageID%5D=16&tx_evangtermine_list%5Bpeople%5D=0&tx_evangtermine_list%5Bplace%5D=&tx_evangtermine_list%5BpluginUid%5D=81082&tx_evangtermine_list%5Bq%5D=none&tx_evangtermine_list%5Bradius%5D=0&tx_evangtermine_list%5Bredirect%5D=1&tx_evangtermine_list%5Bregion%5D=all&tx_evangtermine_list%5Bzip%5D=&cHash=5f94a0bb3d6f2fa66a5465af038ca351",
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-29T10:00",
+        "end": "2027-04-29T10:30"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "vke83a1b"
+     }
+    }
+   ],
+   "inputHash": "f21b846cc1c0ea3fdb87ffb3d7063d88d7b70e862021bad4413ec9013169628e",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T11:31:13+01:00",
+   "changedAt": "2027-01-01T11:31:13+01:00",
+   "read": {
+    "whole": "2027-01-01T11:31:13+01:00",
+    "until": "2028-01-01",
+    "excerpt": "234fc47dbac8ebd7",
+    "lines": "RCnqWWwB7KFT5gBwTdrBb-smY4ZK3_2ZmG3urlpC0dfU3_EmtEOL0003ajIXr0mUGLLSuupD4E0kxSdqACxOvc0NZN_9COo083Zlf0frw_jcQIXUuwAz8NC0q2iBapP5aGA8_w_MjQSiWu0OQwKlZYsvFW3IFT6JEgtjCC3U3ROjg7QzMF2vzbTuKuK6Dr5WgPDFvezbTuKu-FFOvZHKPGIr6ouXGiw2QfhU3dl6skNY4qqtFJQm3xj7v2WH6ouXGiw2QfhU3dl6sk3zr7OifMq0cXwRQEf6v1B3miuaoBdeVt2Jg_sJoof_aP2BWTzbTuKuKl1RbJyDADT_Wzgx7xkyKC3RcNl6cXjinAAWeAMwEmoWk5dacNl6cXJ82ahoyzAJygoWk5dacNl6cX-AmHiusF7Mn_XYIY1EwA6Ad5cNl6cXyDADT_3G-kyIkyKC3RcNl6cXLSuupD4E0kxSdqACxOvc0NZN_9COo083Zlf0frw_jcQIXUuwAz8NC0q2iBapP5aGA8_w_MjQSiWu0OQwKlZYvc0NZNaIdvufSEtaQIcvnJllmh8ujeMuq4L_NPR1jTdjguPl7-VYP5amyVhysKmbgXBG0-D4S2O_p2SEtaQIjlAfYFm3mwsC0hakpkBKRZqqZQIqjoS2O_p2TTGueDx3mXB-vz65sAiwOyzPoTfxehbb-5Z-6ouXGiw2QfhU3dl6sk3zr7OiVS0JYqkWZN1xyR2i4CMuuxq8Ur2uo47U4nOkpNgsP1a13r_XyR2VcIMLJV_-88W2WkoD-fUq28sVUm3qeTMhKP2ujeoaWTbTQDxeLY3qeTMhKP2ujeoaWTbTqBdYA93qeTMhKP2ujeoaWTbT-Ffju03qeTMhKP2ujeoaWTbTNS-MRQ-rtXaKYxNMKqv9BwKNPznVw0OXPgIua4ayc_oxjCQholUTx-uoPmySSugVcvOXPgIua4ayc_oxjCQh_LX0DfRsvwHho2yxEbMI3a72or57wuhCB0IWCPJxiHL2P1q_5jK3CVwBbr3_ayPA1fc6YOIQ9nqxCt93RkxMyR2i4CMuuxq81XR70JhR9OXtGwWsmr0RbPnLyR2i4CMuuxq8659EcNrFX7mclYpBC2j3N8BayR2i4CMuuxq883-rt_CPOR6DcevCqQH6stkWyR2i4CMuuxq866nVkgP9augo9w6SuoMqtvM4yR2i4CMuuxq8-Ha2TxMqtvM4wDW3LRCxmp1qVZrq0IhCB0IWCPJxiHL2P1q_5jK3CVwBbr3_ayPA1fc6YOIQ9nqxCtwWf65VolUTx-wJba5cPznVw04sIVqd_LX0DfPFSHRQSugVcvlVWklawg5icT1XR70JrFX7mcwg5icT659EcNCPOR6Dwg5icT83-rt_RsvwHhwg5icT66nVkgfsGwrjwg5icT-Ha2Tx7U4nOkwg5icTUr2uo4",
+    "at": [
+     "64-67"
+    ],
+    "other": {
+     "ab-3": "68-72",
+     "kein-kinderangebot": "32,56-63,73-76,93-107"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
+  }
+ },
+ "asked": {
+  "vke83a1b": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "_KXBko48pGcs"
+   }
+  }
+ },
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "nirgends"
+ }
+}

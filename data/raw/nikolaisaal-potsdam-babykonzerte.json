@@ -1,0 +1,1672 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html": {
+   "events": [
+    {
+     "providerId": "nikolaisaal-potsdam-babykonzerte",
+     "venueId": "nikolaisaal-potsdam-babykonzerte",
+     "title": "BABYKONZERT: AB IN DEN WALD!",
+     "summary": "Babykonzert mit phantasievollen Klangwelten aus dem Wald zum Zuhören und Zuschauen.",
+     "category": "buehne",
+     "topics": [
+      "konzert",
+      "musik"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "10 €",
+     "url": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+     "sourceUrl": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+     "availability": {
+      "status": "ausgebucht",
+      "note": "Derzeit ausverkauft"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-28T09:15"
+       },
+       {
+        "start": "2027-01-28T10:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "nikolaisaal-potsdam-babykonzerte",
+     "venueId": "nikolaisaal-potsdam-babykonzerte-schlaatz",
+     "title": "BABYKONZERT: AB IN DEN WALD!",
+     "summary": "Babykonzert mit phantasievollen Klangwelten aus dem Wald zum Zuhören und Zuschauen.",
+     "category": "buehne",
+     "topics": [
+      "konzert",
+      "musik"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "10 €",
+     "url": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+     "sourceUrl": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+     "availability": {
+      "status": "frei",
+      "note": "Tickets buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-28T14:30"
+       },
+       {
+        "start": "2027-01-28T15:45"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "nikolaisaal-potsdam-babykonzerte",
+     "venueId": "nikolaisaal-potsdam-babykonzerte",
+     "title": "KOMM, SING MIT! (ab 2 Jahren)",
+     "summary": "Konzert zum Mitsingen für Kinder ab 2 Jahren.",
+     "category": "musik",
+     "topics": [
+      "singen",
+      "musik"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "10 €",
+     "url": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+     "sourceUrl": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ausgebucht",
+      "note": "Derzeit ausverkauft"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-28T16:45"
+       },
+       {
+        "start": "2027-02-18T16:45"
+       },
+       {
+        "start": "2027-04-15T16:45"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "nikolaisaal-potsdam-babykonzerte",
+     "venueId": "nikolaisaal-potsdam-babykonzerte",
+     "title": "BABYKONZERT: Charly Coconut",
+     "summary": "Babykonzert mit phantasievollen Klangwelten zum Zuhören und Zuschauen.",
+     "category": "buehne",
+     "topics": [
+      "konzert",
+      "musik"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "10 €",
+     "url": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+     "sourceUrl": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+     "availability": {
+      "status": "frei",
+      "note": "Tickets buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-18T09:15"
+       },
+       {
+        "start": "2027-02-18T10:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "nikolaisaal-potsdam-babykonzerte",
+     "venueId": "nikolaisaal-potsdam-babykonzerte-schlaatz",
+     "title": "BABYKONZERT: Charly Coconut",
+     "summary": "Babykonzert mit phantasievollen Klangwelten zum Zuhören und Zuschauen.",
+     "category": "buehne",
+     "topics": [
+      "konzert",
+      "musik"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "10 €",
+     "url": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+     "sourceUrl": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+     "availability": {
+      "status": "frei",
+      "note": "Tickets buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-18T14:30"
+       },
+       {
+        "start": "2027-02-18T15:45"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "nikolaisaal-potsdam-babykonzerte",
+     "venueId": "nikolaisaal-potsdam-babykonzerte",
+     "title": "BUBBLES (ab 2 Jahren)",
+     "summary": "Wässrig-musikalische Performance zum Zuschauen für Kinder ab 2 Jahren.",
+     "category": "buehne",
+     "topics": [
+      "theater"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "10 €",
+     "url": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+     "sourceUrl": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ausgebucht",
+      "note": "Derzeit ausverkauft"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-02T15:00"
+       },
+       {
+        "start": "2027-04-03T11:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "nikolaisaal-potsdam-babykonzerte",
+     "venueId": "nikolaisaal-potsdam-babykonzerte",
+     "title": "KLEINKINDKONZERT: MALANKA",
+     "summary": "Zweisprachige deutsch-ukrainische Erzählung für die Kleinsten über die Suche nach dem Frühling.",
+     "category": "buehne",
+     "topics": [
+      "konzert",
+      "mehrsprachig"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "10 €",
+     "url": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+     "sourceUrl": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+     "availability": {
+      "status": "frei",
+      "note": "Tickets buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-12T16:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "nikolaisaal-potsdam-babykonzerte",
+     "venueId": "nikolaisaal-potsdam-babykonzerte",
+     "title": "BABYKONZERT: FLIRRENDE FARBEN",
+     "summary": "Babykonzert mit phantasievollen Klangwelten zum Zuhören und Zuschauen.",
+     "category": "buehne",
+     "topics": [
+      "konzert",
+      "musik"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "10 €",
+     "url": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+     "sourceUrl": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+     "availability": {
+      "status": "frei",
+      "note": "Tickets buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-15T09:15"
+       },
+       {
+        "start": "2027-04-15T10:30"
+       },
+       {
+        "start": "2027-04-15T15:45"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "nikolaisaal-potsdam-babykonzerte",
+     "venueId": "nikolaisaal-potsdam-babykonzerte-schlaatz",
+     "title": "BABYKONZERT: FLIRRENDE FARBEN",
+     "summary": "Babykonzert mit phantasievollen Klangwelten zum Zuhören und Zuschauen.",
+     "category": "buehne",
+     "topics": [
+      "konzert",
+      "musik"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "10 €",
+     "url": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+     "sourceUrl": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+     "availability": {
+      "status": "frei",
+      "note": "Tickets buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-15T14:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "nikolaisaal-potsdam-babykonzerte",
+     "venueId": "nikolaisaal-potsdam-babykonzerte",
+     "title": "BABYKONZERT: IM RHYTHMUS DER JAHRESZEITEN",
+     "summary": "Babykonzert mit phantasievollen Klangwelten zum Zuhören und Zuschauen.",
+     "category": "buehne",
+     "topics": [
+      "konzert",
+      "musik"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "10 €",
+     "url": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+     "sourceUrl": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+     "availability": {
+      "status": "frei",
+      "note": "Tickets buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-05-13T09:15"
+       },
+       {
+        "start": "2027-05-13T10:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "nikolaisaal-potsdam-babykonzerte",
+     "venueId": "nikolaisaal-potsdam-babykonzerte-schlaatz",
+     "title": "BABYKONZERT: IM RHYTHMUS DER JAHRESZEITEN",
+     "summary": "Babykonzert mit phantasievollen Klangwelten zum Zuhören und Zuschauen.",
+     "category": "buehne",
+     "topics": [
+      "konzert",
+      "musik"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "10 €",
+     "url": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+     "sourceUrl": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+     "availability": {
+      "status": "frei",
+      "note": "Tickets buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-05-13T14:30"
+       },
+       {
+        "start": "2027-05-13T15:45"
+       }
+      ]
+     }
+    }
+   ],
+   "inputHash": "4de981b1d0f6fe4253df6fea977ad012240ecd46329b40ef5c3a4bf930cef224",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T11:31:13+01:00",
+   "changedAt": "2027-01-01T11:31:13+01:00",
+   "read": {
+    "whole": "2027-01-01T11:31:13+01:00",
+    "until": "2028-01-01",
+    "excerpt": "c48ae96e1768ecab",
+    "lines": "YE_9KewB7KFTna1oWaDX6fqgY44kn0kTWILT3Ql-d9Y44kn0c-pHyV9Ia7FnjiTuW_baeVqGIuuv2KlQgHANlQgHANCqT1k1RXjxCFgNdVFhZ8FfhWx5aDeLStX1_HZyFahw6NZd3wfu8utpRzJP4S635fT7_EqXIqvnhco0kTWILT3Ql-d9fN3TZHk4jUM14-FEp18Ici_BAI5UX4PRMTaLzcNuHnqVPwmhqVHvx5tN56vNofYiF3icxM0e8Ici_BicxM0eH04hv9PRMTaLgNx3vP8Ici_BAI5UX4PRMTaLzcNuHnC476Wj-x3xokAoRS5CicxM0e8Ici_BicxM0eH04hv9PRMTaLgNx3vP8Ici_BAI5UX4PRMTaLzcNuHnC476Wj-x3xoktN56vNofYiF3icxM0e8Ici_BicxM0eH04hv9PRMTaLgNx3vPhg7VtdukFpmMPRMTaLzcNuHnsX720ZqVHvx56ZurZA635fT7ofYiF3hg7VtdxK_Mj6PRMTaLgNx3vPIT3HNWeZTcq8kwFGgAzcNuHnWeGXBtMAlOC-ZUyxoc6NZd3w9SLqW_IT3HNWQuD3J5kwFGgAgNx3vPIT3HNWeZTcq8kwFGgAzcNuHnWeGXBtMAlOC-633-wR6NZd3w9SLqW_IT3HNWQuD3J5kwFGgAgNx3vPIT3HNWeZTcq8PRMTaLzcNuHnWeGXBtMAlOC-CSzzWV6NZd3wIesJTGIT3HNWQuD3J5PRMTaLgNx3vPKLSFlTkR3nvCkwFGgAzcNuHnWeGXBtMAlOC-O7NgeD6NZd3w9SLqW_KLSFlTQuD3J5kwFGgAgNx3vPIT3HNWeZTcq8PRMTaLzcNuHnWeGXBtMAlOC-zgtyCQ6NZd3wIesJTGIT3HNWQuD3J5PRMTaLgNx3vPRfo2c6IDMxV-kwFGgAzcNuHnWeGXBtMAlOC-2Gv0aH6NZd3w9SLqW_Rfo2c6QuD3J5kwFGgAgNx3vPOcoYelNXfxXRPRMTaLzcNuHn6x4z6K-x3xok6ZurZAfu8utprXY3LiOcoYelwgJj_4PRMTaLgNx3vPdC0lfXa3dbzseZTcq8PRMTaLzcNuHnTslZn8MAlOC-ZUyxoc6NZd3w9SLqW_a3dbzsQuD3J5PRMTaLgNx3vPa3dbzseZTcq8PRMTaLzcNuHnTslZn8MAlOC-633-wR6NZd3w9SLqW_a3dbzsQuD3J5PRMTaLgNx3vPa3dbzseZTcq8PRMTaLzcNuHnTslZn8MAlOC-CSzzWV6NZd3wIesJTGa3dbzsQuD3J5PRMTaLgNx3vPKLSFlTkR3nvCPRMTaLzcNuHnTslZn8MAlOC-O7NgeD6NZd3w9SLqW_KLSFlTQuD3J5PRMTaLgNx3vPa3dbzseZTcq8PRMTaLzcNuHnTslZn8MAlOC-zgtyCQ6NZd3wIesJTGa3dbzsQuD3J5PRMTaLgNx3vPRfo2c6IDMxV-kwFGgAzcNuHnTslZn8MAlOC-2Gv0aH6NZd3w9SLqW_Rfo2c6QuD3J5kwFGgAgNx3vPpFQQvpwkT4_pPRMTaLzcNuHnlADxsh7tj5AWCSzzWVofYiF3EHXKuipFQQvpEHXKuiSJ1ou3PRMTaLgNx3vPOcoYeljVfyjEPRMTaLzcNuHnWeGXBt-x3xok6ZurZAfu8utprXY3LiOcoYelwgJj_4PRMTaLgNx3vPhqxNZ2KD7InubxH8jCkwFGgAzcNuHnP9ujXwqVHvx5F9ZGZvfu8utpofYiF3Ec5aSeKD7InuEc5aSexK_Mj6kwFGgAgNx3vPOcoYeljVfyjEPRMTaLzcNuHnb0tmEh-x3xok6ZurZAfu8utprXY3LiOcoYelwgJj_4PRMTaLgNx3vPSv5uoVfSSnnu7YvWEckwFGgAzcNuHnqVPwmh7tj5AWtN56vN6NZd3w9SLqW_fSSnnuQuD3J5kwFGgAgNx3vPfSSnnu7YvWEckwFGgAzcNuHnC476WjqVHvx5AoRS5C6NZd3w9SLqW_fSSnnuQuD3J5kwFGgAgNx3vP5tDigya92ILFPRMTaLzcNuHna1HUMd0j6Gfj6ZurZA6NZd3w9SLqW_5tDigyQuD3J5PRMTaLgNx3vPWOznHPeZTcq8PRMTaLzcNuHn5in6ZZMAlOC-ZUyxoc6NZd3w9SLqW_WOznHPQuD3J5PRMTaLgNx3vPWOznHPeZTcq8PRMTaLzcNuHn5in6ZZMAlOC-633-wR6NZd3w9SLqW_WOznHPQuD3J5PRMTaLgNx3vPWOznHPeZTcq8PRMTaLzcNuHn5in6ZZMAlOC-CSzzWV6NZd3wIesJTGWOznHPQuD3J5PRMTaLgNx3vPKLSFlT01NjWukwFGgAzcNuHn5in6ZZMAlOC-O7NgeD6NZd3w9SLqW_KLSFlTQuD3J5kwFGgAgNx3vPWOznHPeZTcq8PRMTaLzcNuHn5in6ZZMAlOC-zgtyCQ6NZd3wofYiF3WOznHPQuD3J5PRMTaLgNx3vPRfo2c6IDMxV-kwFGgAzcNuHn5in6ZZMAlOC-2Gv0aH6NZd3w9SLqW_Rfo2c6QuD3J5kwFGgAgNx3vPHJ50rv-BV-qLPRMTaLzcNuHnwjVgaeqVHvx5Lmfv8d6NZd3w9SLqW_HJ50rvQuD3J5PRMTaLgNx3vPHJ50rv-BV-qLPRMTaLzcNuHnwjVgaeqVHvx5AoRS5C6NZd3w9SLqW_HJ50rvQuD3J5PRMTaLgNx3vPR5cTbbOYeNuLPRMTaLzcNuHnwjVgaeqVHvx56ZurZA635fT7ofYiF3R5cTbbxK_Mj6PRMTaLgNx3vP13tr0IfL0ZAgeZTcq8PRMTaLzcNuHnP9ujXwMAlOC-ZUyxoc6NZd3w9SLqW_fL0ZAgQuD3J5PRMTaLgNx3vPfL0ZAgeZTcq8PRMTaLzcNuHnP9ujXwMAlOC-633-wR6NZd3w9SLqW_fL0ZAgQuD3J5PRMTaLgNx3vPfL0ZAgeZTcq8PRMTaLzcNuHnP9ujXwMAlOC-CSzzWV6NZd3wIesJTGfL0ZAgQuD3J5PRMTaLgNx3vPKLSFlTkR3nvCPRMTaLzcNuHnP9ujXwMAlOC-O7NgeD6NZd3w9SLqW_KLSFlTQuD3J5PRMTaLgNx3vPfL0ZAgeZTcq8PRMTaLzcNuHnP9ujXwMAlOC-zgtyCQ6NZd3wIesJTGfL0ZAgQuD3J5PRMTaLgNx3vPcWalCNBksft6PRMTaLzcNuHneF8-x-qVHvx56ZurZA635fT7ofYiF3Ec5aSecWalCNEc5aSexK_Mj6PRMTaLgNx3vPVrLfa2kR3nvCPRMTaLzcNuHnwjVgae0j6Gfj6ZurZAZyFahw9SLqW_VrLfa2QuD3J5PRMTaLgNx3vPVrLfa2kR3nvCPRMTaLzcNuHnt6Voc8Fqtyh06ZurZAZyFahw9SLqW_VrLfa2QuD3J5PRMTaLgNx3vPVrLfa2kR3nvCPRMTaLzcNuHnX5xKsI2PM6E66ZurZAZyFahw9SLqW_VrLfa2QuD3J5PRMTaLgNx3vPOLOfIDszSaAOcWCSTazcNuHnWeGXBt7tj5AWk8Q_pwRzJP4SvRzDFiOLOfIDgNx3vPThBWv-7YNCd_5fJ_ITPRMTaLzcNuHnb0tmEhMAlOC-qQ9F9KofYiF3EHXKui7YNCd_EHXKuig7bAwcPRMTaLgNx3vPdC0lfXZ4O4cPXlLGHZk-qTzsPRMTaLzcNuHn9co490-x3xokv6tO17ofYiF3qD_hSZZ4O4cPqD_hSZSxPT5-PRMTaLgNx3vPTprBVfNWBfq3ac38SMBWFr8259YziLuKYFGSzbTuKu9XUKXXBW-UQD9rL_Of------",
+    "days": "39,53,66,80,93,106,119,132,145,158,166,171,175,185,198,211,224,237,250,263,272,277,281,291,301,306,310,320,333,346,359,372,385,398,411,424,437,450,463,477,490,503,516,529,542,557,570,583,596,608,624",
+    "at": [
+     "33,88-113",
+     "33,114-126,140-152",
+     "33,153-165,179,245-257,314,419-431",
+     "179-205",
+     "179,206-218,232-244",
+     "314-340",
+     "314,341-353",
+     "314,354-379,406-418",
+     "314,380-392",
+     "471-497",
+     "471,498-510,524-536"
+    ],
+    "other": {
+     "ab-3": "34-87,127-139,166-178,219-231,258-313,393-405,432-470,511-523,537-616",
+     "vorbei": "617-632"
+    },
+    "doubts": 11
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  },
+  "seite:https://www.nikolaisaal.de/programm/veranstaltung/ab-in-den-wald-1.html": {
+   "events": [
+    {
+     "providerId": "nikolaisaal-potsdam-babykonzerte",
+     "venueId": "nikolaisaal-potsdam-babykonzerte-schlaatz",
+     "title": "Babykonzert: Ab in den Wald!",
+     "summary": "Konzert mit Violine und Klarinette für Babys bis 12 Monate, die gemeinsam mit Mama oder Papa zuhören und auf einer Kissenlandschaft liegen oder sitzen. Dauer etwa 35 Minuten.",
+     "category": "buehne",
+     "topics": [
+      "konzert"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "10 € pro Baby inkl. 1 Erwachsener",
+     "url": "https://www.nikolaisaal.de/programm/veranstaltung/ab-in-den-wald-1.html",
+     "sourceUrl": "https://www.nikolaisaal.de/programm/veranstaltung/ab-in-den-wald-1.html",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Tickets verfügbar (Ticket-Hotline des Nikolaisaals)"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-28T14:30",
+        "end": "2027-01-28T15:05"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "jgfophwj"
+     }
+    },
+    {
+     "providerId": "nikolaisaal-potsdam-babykonzerte",
+     "venueId": "nikolaisaal-potsdam-babykonzerte",
+     "title": "BABYKONZERT: Charly Coconut",
+     "summary": "Babykonzert mit phantasievollen Klangwelten zum Eintauchen und Wegträumen. Die Karten gibt es über die Seite des Nikolaisaals.",
+     "category": "buehne",
+     "topics": [
+      "konzert"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.nikolaisaal.de/programm/veranstaltung/ab-in-den-wald-1.html",
+     "sourceUrl": "https://www.nikolaisaal.de/programm/veranstaltung/ab-in-den-wald-1.html",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Tickets über die Seite des Nikolaisaals"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-18T09:15"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "1f5x2q3j"
+     }
+    }
+   ],
+   "inputHash": "f58ad3e84254c120b6befb88ee98a98d12a62345966b1870830c3ce855d91e9a",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T11:31:13+01:00",
+   "changedAt": "2027-01-01T11:31:13+01:00",
+   "read": {
+    "whole": "2027-01-01T11:31:13+01:00",
+    "until": "2028-01-01",
+    "excerpt": "eb4078fd111930c8",
+    "lines": "I8DafAwB7KFTb9qS07DX6fqgTSuzaPRr_w9tMAlOC-CSzzWVcSQIbt6NZd3wxMyQ7TSkTcFTqiDasFPRMTaLC4xNAFRZHtBmIT3HNWygDJ5MN8W799ygDJ5MN8W799ygDJ5MN8W799ygDJ5MN8W799ygDJ5MN8W799NvFQT1TzxeOAsNEOSrOBWYfRTDt4Zy6HfPCuox0RefWYaGwhu1IXD2lFynQw6NZd3wZotlkEa3dbzsMAlOC-ZUyxoceZTcq8pmeHEyNWBfq3ac38SMBWFr8259YziLuKYFGSzbTuKu9XUKXXBW-UQD9rL_Of------",
+    "days": "7,41",
+    "at": [
+     "6-36",
+     "39-44"
+    ]
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
+  },
+  "seite:https://www.nikolaisaal.de/programm/veranstaltung/ab-in-den-wald-2.html": {
+   "events": [
+    {
+     "providerId": "nikolaisaal-potsdam-babykonzerte",
+     "venueId": "nikolaisaal-potsdam-babykonzerte",
+     "title": "Babykonzert: Ab in den Wald!",
+     "summary": "Klangkonzert für Babys bis 12 Monate mit Musikerinnen und Musikern in kleiner Besetzung. Eltern sitzen mit dem Baby auf einer Kissenlandschaft. Dauer etwa 35 Minuten.",
+     "category": "buehne",
+     "topics": [
+      "konzert",
+      "musik"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "10 € pro Baby inkl. 1 Erwachsener",
+     "url": "https://www.nikolaisaal.de/programm/veranstaltung/ab-in-den-wald-2.html",
+     "sourceUrl": "https://www.nikolaisaal.de/programm/veranstaltung/ab-in-den-wald-2.html",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "ausgebucht",
+      "note": "Derzeit ausverkauft"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-28T10:30",
+        "end": "2027-01-28T11:05"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "z68u8oub"
+     }
+    },
+    {
+     "providerId": "nikolaisaal-potsdam-babykonzerte",
+     "venueId": "nikolaisaal-potsdam-babykonzerte-schlaatz",
+     "title": "Babykonzert: Charly Coconut",
+     "summary": "Babykonzert mit phantasievollen Klangwelten zum Zuhören und Wegträumen für Babys und Kleinkinder. Eltern sind dabei.",
+     "category": "buehne",
+     "topics": [
+      "konzert",
+      "musik"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.nikolaisaal.de/programm/veranstaltung/ab-in-den-wald-2.html",
+     "sourceUrl": "https://www.nikolaisaal.de/programm/veranstaltung/ab-in-den-wald-2.html",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Details und Tickets über „Zur Veranstaltung“"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-18T14:30"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "o2y1mwr5"
+     }
+    }
+   ],
+   "inputHash": "bf859c42c553f887211c206cf78b1d4f2c012a1b86e7514901d4fb812cef3ab0",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T11:31:13+01:00",
+   "changedAt": "2027-01-01T11:31:13+01:00",
+   "read": {
+    "whole": "2027-01-01T11:31:13+01:00",
+    "until": "2028-01-01",
+    "excerpt": "98242eda215e6596",
+    "lines": "_ECjQOwB7KFTb9qS07DX6fqgTSuzaPRr_w9tMAlOC-633-wRlJMD9p6NZd3wxMyQ7TSkTcFTqiDasFkwFGgAIT3HNWygDJ5MN8W799ygDJ5MN8W799ygDJ5MN8W799ygDJ5MN8W799ygDJ5MN8W799NvFQT1TzxeOAsNEOSrOBWYfRTDt4Zy6HfPCucwVFuHra4ricox0RefWYaGwhu1IXD2lFynQw6NZd3wZotlkEa3dbzsMAlOC-CSzzWVeZTcq8pmeHEyNWBfq3ac38SMBWFr8259YziLuKYFGSzbTuKu9XUKXXBW-UQD9rL_Of------",
+    "days": "7,41",
+    "at": [
+     "6-15,29-31",
+     "33,38-44"
+    ]
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
+  },
+  "seite:https://www.nikolaisaal.de/programm/veranstaltung/ab-in-den-wald-3.html": {
+   "events": [
+    {
+     "providerId": "nikolaisaal-potsdam-babykonzerte",
+     "venueId": "nikolaisaal-potsdam-babykonzerte-schlaatz",
+     "title": "BABYKONZERT: Ab in den Wald!",
+     "summary": "Kurzes Konzert für Babys bis 12 Monate zum Lauschen und Mitbewegen. Eltern sitzen mit im Kissenbereich und sind dabei.",
+     "category": "buehne",
+     "topics": [
+      "konzert",
+      "musik"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "10 € pro Baby inkl. 1 Erwachsener",
+     "url": "https://www.nikolaisaal.de/programm/veranstaltung/ab-in-den-wald-3.html",
+     "sourceUrl": "https://www.nikolaisaal.de/programm/veranstaltung/ab-in-den-wald-3.html",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Tickets online buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-28T15:45",
+        "end": "2027-01-28T16:20"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "rhdqtba1"
+     }
+    },
+    {
+     "providerId": "nikolaisaal-potsdam-babykonzerte",
+     "venueId": "nikolaisaal-potsdam-babykonzerte",
+     "title": "BABYKONZERT: Charly Coconut",
+     "summary": "Babykonzert für die Allerkleinsten mit phantasievollen Klangwelten, gemeinsam mit Mama oder Papa zum Zuhören und Mitbewegen.",
+     "category": "buehne",
+     "topics": [
+      "konzert",
+      "musik"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.nikolaisaal.de/programm/veranstaltung/ab-in-den-wald-3.html",
+     "sourceUrl": "https://www.nikolaisaal.de/programm/veranstaltung/ab-in-den-wald-3.html",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Tickets über das Ticketsystem des Nikolaisaals"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-18T15:45"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "falsch",
+      "on": "2027-01-01"
+     }
+    }
+   ],
+   "inputHash": "9f1d7118abba70f6061fbda2397996c75a15c9ac116b3371075fa4a6a2da9679",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T11:31:13+01:00",
+   "changedAt": "2027-01-01T11:31:13+01:00",
+   "read": {
+    "whole": "2027-01-01T11:31:13+01:00",
+    "until": "2028-01-01",
+    "excerpt": "ab746a2463dd225c",
+    "lines": "wK_HkuwB7KFTb9qS07DX6fqgTSuzaPRr_w9tMAlOC-zgtyCQcSQIbt6NZd3wxMyQ7TSkTcFTqiDasFPRMTaLC4xNAFRZHtBmIT3HNWygDJ5MN8W799ygDJ5MN8W799ygDJ5MN8W799ygDJ5MN8W799ygDJ5MN8W799NvFQT1TzxeOAsNEOSrOBWYfRTDt4Zy6HfPCuox0RefWYaGwhu1IXD2lFynQw6NZd3wZotlkEa3dbzsMAlOC-zgtyCQeZTcq8pmeHEyNWBfq3ac38SMBWFr8259YziLuKYFGSzbTuKu9XUKXXBW-UQD9rL_Of------",
+    "days": "7,41",
+    "at": [
+     "6-17,29-34",
+     "39-44"
+    ]
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
+  },
+  "seite:https://www.nikolaisaal.de/programm/veranstaltung/ab-in-den-wald.html": {
+   "events": [
+    {
+     "providerId": "nikolaisaal-potsdam-babykonzerte",
+     "venueId": "nikolaisaal-potsdam-babykonzerte",
+     "title": "Babykonzert: Ab in den Wald!",
+     "summary": "Ein Konzert für Babys bis 12 Monate mit Violine und Klarinette, das Eltern mit ihrem Baby im Sitzen und Liegen auf einer Kissenlandschaft erleben. Dauer etwa 35 Minuten.",
+     "category": "buehne",
+     "topics": [
+      "konzert",
+      "musik"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "10 € pro Baby inkl. 1 Erwachsener",
+     "url": "https://www.nikolaisaal.de/programm/veranstaltung/ab-in-den-wald.html",
+     "sourceUrl": "https://www.nikolaisaal.de/programm/veranstaltung/ab-in-den-wald.html",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "ausgebucht",
+      "note": "Derzeit ausverkauft"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-28T09:15",
+        "end": "2027-01-28T09:50"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "0vhx0ja6"
+     }
+    },
+    {
+     "providerId": "nikolaisaal-potsdam-babykonzerte",
+     "venueId": "nikolaisaal-potsdam-babykonzerte",
+     "title": "Babykonzert: Charly Coconut",
+     "summary": "Ein Babykonzert mit ruhigen Klangwelten, das Eltern gemeinsam mit ihrem Baby besuchen. Weitere Angaben stehen auf der Veranstaltungsseite.",
+     "category": "buehne",
+     "topics": [
+      "konzert",
+      "musik"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.nikolaisaal.de/programm/veranstaltung/ab-in-den-wald.html",
+     "sourceUrl": "https://www.nikolaisaal.de/programm/veranstaltung/ab-in-den-wald.html",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Verfügbarkeit auf der Seite nicht angegeben; Tickets über die Veranstaltungsseite"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-18T10:30"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "1w9ydtty"
+     }
+    }
+   ],
+   "inputHash": "ddb6bbbb5d24c9365e0f54675bd4f2c6b20227bc80e780de499ee8250173358b",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T11:31:13+01:00",
+   "changedAt": "2027-01-01T11:31:13+01:00",
+   "read": {
+    "whole": "2027-01-01T11:31:13+01:00",
+    "until": "2028-01-01",
+    "excerpt": "9c9f3d48338268b4",
+    "lines": "0cfMdOwB7KFTb9qS07DX6fqgTSuzaPRr_w9tMAlOC-ZUyxoclJMD9p6NZd3wxMyQ7TSkTcFTqiDasFkwFGgAIT3HNWygDJ5MN8W799ygDJ5MN8W799ygDJ5MN8W799ygDJ5MN8W799ygDJ5MN8W799NvFQT1TzxeOAsNEOSrOBWYfRTDt4Zy6HfPCucwVFuHra4ricox0RefWYaGwhu1IXD2lFynQw6NZd3wZotlkEa3dbzsMAlOC-633-wReZTcq8pmeHEyNWBfq3ac38SMBWFr8259YziLuKYFGSzbTuKu9XUKXXBW-UQD9rL_Of------",
+    "days": "7,41",
+    "at": [
+     "6-31",
+     "37-44"
+    ],
+    "other": {
+     "ohne-termin": "32-34"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
+  },
+  "seite:https://www.nikolaisaal.de/programm/veranstaltung/babykonzert-charly-coconut-12.html": {
+   "events": [
+    {
+     "providerId": "nikolaisaal-potsdam-babykonzerte",
+     "venueId": "nikolaisaal-potsdam-babykonzerte",
+     "title": "Babykonzert: Charly Coconut",
+     "summary": "Konzert mit Kontrabass und Saxofon für Babys bis 12 Monate, zusammen mit Mama oder Papa auf einer Kissenlandschaft. Dauer etwa 35 Minuten.",
+     "category": "buehne",
+     "topics": [
+      "konzert",
+      "musik"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "10 € pro Baby inkl. 1 Erwachsener",
+     "url": "https://www.nikolaisaal.de/programm/veranstaltung/babykonzert-charly-coconut-12.html",
+     "sourceUrl": "https://www.nikolaisaal.de/programm/veranstaltung/babykonzert-charly-coconut-12.html",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Tickets verfügbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-18T10:30",
+        "end": "2027-02-18T11:05"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "1w9ydtty"
+     }
+    },
+    {
+     "providerId": "nikolaisaal-potsdam-babykonzerte",
+     "venueId": "nikolaisaal-potsdam-babykonzerte-schlaatz",
+     "title": "Babykonzert: Flirrende Farben",
+     "summary": "Babykonzert mit phantasievollen Klangwelten zum Zuhören und Eintauchen, im Rahmen der Babykonzertreihe.",
+     "category": "buehne",
+     "topics": [
+      "konzert",
+      "musik"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.nikolaisaal.de/programm/veranstaltung/babykonzert-charly-coconut-12.html",
+     "sourceUrl": "https://www.nikolaisaal.de/programm/veranstaltung/babykonzert-charly-coconut-12.html",
+     "availability": {
+      "status": "unbekannt"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-15T14:30"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "g5ba0s4j"
+     }
+    }
+   ],
+   "inputHash": "5a9e885df818c9d219bb02c0d70a5f8c4a11c5f668c5ab74cce70432e08190d1",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T11:31:13+01:00",
+   "changedAt": "2027-01-01T11:31:13+01:00",
+   "read": {
+    "whole": "2027-01-01T11:31:13+01:00",
+    "until": "2028-01-01",
+    "excerpt": "6fbadca52e327c4a",
+    "lines": "qtKNXlwB7KFTb9qS07DX6fqgTSuzaPZotlkEMAlOC-633-wRlJMD9p6NZd3wxMyQ7TSkTcFTqiDasFPRMTaLC4xNAFRZHtBma3dbzsygDJ5MN8W799ygDJ5MN8W799ygDJ5MN8W799ygDJ5MN8W799ygDJ5MN8W799NvFQT1KzoLzBJdabn2OBWYfRTDt4Zy6HfPCucwVFuHra4ricox0RefWYaGwhu1IXD2lFynQw6NZd3wVnjd8NWOznHPMAlOC-CSzzWVeZTcq8pmeHEyNWBfq3ac38SMBWFr8259YziLuKYFGSzbTuKu9XUKXXBW-UQD9rL_Of------",
+    "days": "7,43",
+    "at": [
+     "6-17,31-36",
+     "35,41-45"
+    ],
+    "doubts": 1
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
+  },
+  "seite:https://www.nikolaisaal.de/programm/veranstaltung/babykonzert-charly-coconut-13.html": {
+   "events": [
+    {
+     "providerId": "nikolaisaal-potsdam-babykonzerte",
+     "venueId": "nikolaisaal-potsdam-babykonzerte",
+     "title": "BABYKONZERT: Charly Coconut",
+     "summary": "Konzert mit Kontrabass und Saxofon für Babys bis 12 Monate, gemeinsam mit einem Elternteil auf einer Kissenlandschaft. Dauert etwa 35 Minuten.",
+     "category": "buehne",
+     "topics": [
+      "konzert"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "10 € pro Baby inkl. 1 Erwachsener",
+     "url": "https://www.nikolaisaal.de/programm/veranstaltung/babykonzert-charly-coconut-13.html",
+     "sourceUrl": "https://www.nikolaisaal.de/programm/veranstaltung/babykonzert-charly-coconut-13.html",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Tickets buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-18T09:15",
+        "end": "2027-02-18T09:50"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "1f5x2q3j"
+     }
+    },
+    {
+     "providerId": "nikolaisaal-potsdam-babykonzerte",
+     "venueId": "nikolaisaal-potsdam-babykonzerte",
+     "title": "BABYKONZERT: Flirrende Farben",
+     "summary": "Konzert mit klanglichen Bildern für Babys. Einzelheiten stehen auf der Veranstaltungsseite.",
+     "category": "buehne",
+     "topics": [
+      "konzert"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.nikolaisaal.de/programm/veranstaltung/babykonzert-charly-coconut-13.html",
+     "sourceUrl": "https://www.nikolaisaal.de/programm/veranstaltung/babykonzert-charly-coconut-13.html",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Tickets über die Veranstaltungsseite"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-15T09:15"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "0havsxgm"
+     }
+    }
+   ],
+   "inputHash": "9551bce50366417506a9f39a000b0074fb5e0a277de46a1a9d61f198ea39df09",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T11:31:13+01:00",
+   "changedAt": "2027-01-01T11:31:13+01:00",
+   "read": {
+    "whole": "2027-01-01T11:31:13+01:00",
+    "until": "2028-01-01",
+    "excerpt": "7e319b591cf8c99f",
+    "lines": "HfQY7jwB7KFTb9qS07DX6fqgTSuzaPZotlkEMAlOC-ZUyxoclJMD9p6NZd3wxMyQ7TSkTcFTqiDasFPRMTaLC4xNAFRZHtBma3dbzsygDJ5MN8W799ygDJ5MN8W799ygDJ5MN8W799ygDJ5MN8W799ygDJ5MN8W799NvFQT1KzoLzBJdabn2OBWYfRTDt4Zy6HfPCucwVFuHra4ricox0RefWYaGwhu1IXD2lFynQw6NZd3wVnjd8NWOznHPMAlOC-ZUyxoceZTcq8pmeHEyNWBfq3ac38SMBWFr8259YziLuKYFGSzbTuKu9XUKXXBW-UQD9rL_Of------",
+    "days": "7,43",
+    "at": [
+     "6-17,31-33",
+     "40-46"
+    ],
+    "other": {
+     "ohne-termin": "34-36"
+    },
+    "doubts": 1
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
+  },
+  "seite:https://www.nikolaisaal.de/programm/veranstaltung/babykonzert-charly-coconut-14.html": {
+   "events": [
+    {
+     "providerId": "nikolaisaal-potsdam-babykonzerte",
+     "venueId": "nikolaisaal-potsdam-babykonzerte-schlaatz",
+     "title": "Babykonzert: Charly Coconut (Bürgerhaus am Schlaatz)",
+     "summary": "Konzert mit Kontrabass und Saxofon für Babys bis 12 Monate, die gemeinsam mit Mama oder Papa zuhören. Dauer etwa 35 Minuten.",
+     "category": "buehne",
+     "topics": [
+      "konzert",
+      "musik"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "10 € pro Baby inkl. 1 Erwachsener",
+     "url": "https://www.nikolaisaal.de/programm/veranstaltung/babykonzert-charly-coconut-14.html",
+     "sourceUrl": "https://www.nikolaisaal.de/programm/veranstaltung/babykonzert-charly-coconut-14.html",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Tickets verfügbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-18T14:30",
+        "end": "2027-02-18T15:05"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "o2y1mwr5"
+     }
+    },
+    {
+     "providerId": "nikolaisaal-potsdam-babykonzerte",
+     "venueId": "nikolaisaal-potsdam-babykonzerte",
+     "title": "Babykonzert: Flirrende Farben",
+     "summary": "Babykonzert aus derselben Reihe mit Klangwelten zum Eintauchen und Wegträumen. Alter und Preis stehen auf dieser Seite nicht.",
+     "category": "buehne",
+     "topics": [
+      "konzert",
+      "musik"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.nikolaisaal.de/programm/veranstaltung/babykonzert-charly-coconut-14.html",
+     "sourceUrl": "https://www.nikolaisaal.de/programm/veranstaltung/babykonzert-charly-coconut-14.html",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Details auf der Veranstaltungsseite"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-15T10:30"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "tjewnuau"
+     }
+    }
+   ],
+   "inputHash": "73fbe2c9966373f67584919aa35cea148147d855e375763718a55a7585452390",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T11:31:13+01:00",
+   "changedAt": "2027-01-01T11:31:13+01:00",
+   "read": {
+    "whole": "2027-01-01T11:31:13+01:00",
+    "until": "2028-01-01",
+    "excerpt": "45d0203e568840f0",
+    "lines": "-IEI7JwB7KFTb9qS07DX6fqgTSuzaPZotlkEMAlOC-CSzzWVcSQIbt6NZd3wxMyQ7TSkTcFTqiDasFPRMTaLC4xNAFRZHtBma3dbzsygDJ5MN8W799ygDJ5MN8W799ygDJ5MN8W799ygDJ5MN8W799ygDJ5MN8W799NvFQT1KzoLzBJdabn2OBWYfRTDt4Zy6HfPCuUO3S7kWYaGwhu1IXD2lFynQw6NZd3wVnjd8NWOznHPMAlOC-633-wReZTcq8pmeHEyNWBfq3ac38SMBWFr8259YziLuKYFGSzbTuKu9XUKXXBW-UQD9rL_Of------",
+    "days": "7,41",
+    "at": [
+     "6-17,29-34",
+     "38-44"
+    ]
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
+  },
+  "seite:https://www.nikolaisaal.de/programm/veranstaltung/babykonzert-charly-coconut-15.html": {
+   "events": [
+    {
+     "providerId": "nikolaisaal-potsdam-babykonzerte",
+     "venueId": "nikolaisaal-potsdam-babykonzerte-schlaatz",
+     "title": "BABYKONZERT: Charly Coconut",
+     "summary": "Musikerinnen spielen in kleiner Besetzung für Babys bis 12 Monate, die mit Mama oder Papa auf einer Kissenlandschaft dabei sind. Dauer etwa 35 Minuten.",
+     "category": "buehne",
+     "topics": [
+      "konzert"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "10 € pro Baby inkl. 1 Erwachsener",
+     "url": "https://www.nikolaisaal.de/programm/veranstaltung/babykonzert-charly-coconut-15.html",
+     "sourceUrl": "https://www.nikolaisaal.de/programm/veranstaltung/babykonzert-charly-coconut-15.html",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Tickets verfügbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-18T15:45",
+        "end": "2027-02-18T16:20"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "hl2sy6ak"
+     }
+    },
+    {
+     "providerId": "nikolaisaal-potsdam-babykonzerte",
+     "venueId": "nikolaisaal-potsdam-babykonzerte",
+     "title": "BABYKONZERT: Flirrende Farben",
+     "summary": "Babykonzert mit phantasievollen Klangwelten zum Eintauchen, bei dem Babys mit Begleitperson dabei sind. Karten über das Ticketsystem des Nikolaisaals.",
+     "category": "buehne",
+     "topics": [
+      "konzert"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html",
+     "sourceUrl": "https://www.nikolaisaal.de/programm/veranstaltung/babykonzert-charly-coconut-15.html",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Tickets über das Ticketsystem des Nikolaisaals"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-15T15:45"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "jgt28k5n"
+     }
+    }
+   ],
+   "inputHash": "4c2e4904158e7072e261c51e57e3841c2bea3646db109e4292afad2036a0c1a0",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T11:31:13+01:00",
+   "changedAt": "2027-01-01T11:31:13+01:00",
+   "read": {
+    "whole": "2027-01-01T11:31:13+01:00",
+    "until": "2028-01-01",
+    "excerpt": "0f736536f290754b",
+    "lines": "CPJrDPwB7KFTb9qS07DX6fqgTSuzaPZotlkEMAlOC-zgtyCQcSQIbt6NZd3wxMyQ7TSkTcFTqiDasFPRMTaLC4xNAFRZHtBma3dbzsygDJ5MN8W799ygDJ5MN8W799ygDJ5MN8W799ygDJ5MN8W799ygDJ5MN8W799NvFQT1KzoLzBJdabn2OBWYfRTDt4Zy6HfPCuox0RefWYaGwhu1IXD2lFynQw6NZd3wVnjd8NWOznHPMAlOC-zgtyCQeZTcq8pmeHEyNWBfq3ac38SMBWFr8259YziLuKYFGSzbTuKu9XUKXXBW-UQD9rL_Of------",
+    "days": "7,41",
+    "at": [
+     "6-34",
+     "39-44"
+    ]
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
+  },
+  "seite:https://www.nikolaisaal.de/programm/veranstaltung/flirrende-farben-1.html": {
+   "events": [
+    {
+     "providerId": "nikolaisaal-potsdam-babykonzerte",
+     "venueId": "nikolaisaal-potsdam-babykonzerte",
+     "title": "Babykonzert „Flirrende Farben“ (Babys bis 12 Monate)",
+     "summary": "Babykonzert mit Violine und Kontrabass auf einer bunten Kissenlandschaft. Babys erleben die Musik gemeinsam mit Mama oder Papa, die Dauer beträgt etwa 35 Minuten.",
+     "category": "buehne",
+     "topics": [
+      "konzert"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "10 € pro Baby inkl. 1 Erwachsener",
+     "url": "https://www.nikolaisaal.de/programm/veranstaltung/flirrende-farben-1.html",
+     "sourceUrl": "https://www.nikolaisaal.de/programm/veranstaltung/flirrende-farben-1.html",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Tickets verfügbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-15T09:15",
+        "end": "2027-04-15T09:50"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "0havsxgm"
+     }
+    },
+    {
+     "providerId": "nikolaisaal-potsdam-babykonzerte",
+     "venueId": "nikolaisaal-potsdam-babykonzerte",
+     "title": "Babykonzert „Im Rhythmus der Jahreszeiten“",
+     "summary": "Babykonzert mit phantasievollen Klangwelten zum Eintauchen für Babys. Tickets über die Veranstaltungsseite.",
+     "category": "buehne",
+     "topics": [
+      "konzert"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.nikolaisaal.de/programm/veranstaltung/flirrende-farben-1.html",
+     "sourceUrl": "https://www.nikolaisaal.de/programm/veranstaltung/flirrende-farben-1.html",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Tickets über die Veranstaltungsseite"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-05-13T10:30"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "1f7z8vx1"
+     }
+    }
+   ],
+   "inputHash": "d2462b932ce042b5e6266418c021698a1d661b5e1b3100af26e75d4baf922962",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T11:31:13+01:00",
+   "changedAt": "2027-01-01T11:31:13+01:00",
+   "read": {
+    "whole": "2027-01-01T11:31:13+01:00",
+    "until": "2028-01-01",
+    "excerpt": "745bdff4e7d9b71e",
+    "lines": "KsnyOYwB7KFTb9qS07DX6fqgTSuzaPVnjd8NMAlOC-ZUyxoclJMD9p6NZd3wxMyQ7TSkTcFTqiDasFPRMTaLC4xNAFRZHtBmWOznHPygDJ5MECpTF_ygDJ5MECpTF_ygDJ5MECpTF_ygDJ5MECpTF_ygDJ5MECpTF_NvFQT13-uLG8PZmlkZOBWYfRTDt4Zy6HfPCucwVFuHra4ricox0RefWYaGwhu1IXD2lFynQw6NZd3wnQfG8TfL0ZAgMAlOC-633-wReZTcq8pmeHEyNWBfq3ac38SMBWFr8259YziLuKYFGSzbTuKu9XUKXXBW-UQD9rL_Of------",
+    "days": "7,43",
+    "at": [
+     "6-17,29-33",
+     "40-45"
+    ],
+    "other": {
+     "ohne-termin": "34-35"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
+  },
+  "seite:https://www.nikolaisaal.de/programm/veranstaltung/flirrende-farben-2.html": {
+   "events": [
+    {
+     "providerId": "nikolaisaal-potsdam-babykonzerte",
+     "venueId": "nikolaisaal-potsdam-babykonzerte",
+     "title": "Babykonzert „Flirrende Farben“ (Babys bis 12 Monate)",
+     "summary": "Kurzes Konzert für die Allerkleinsten, gemeinsam mit Mama oder Papa, in einer Kissenlandschaft im Foyer. Dauer etwa 35 Minuten.",
+     "category": "buehne",
+     "topics": [
+      "konzert",
+      "musik"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "10 € pro Baby inkl. 1 Erwachsener",
+     "url": "https://www.nikolaisaal.de/programm/veranstaltung/flirrende-farben-2.html",
+     "sourceUrl": "https://www.nikolaisaal.de/programm/veranstaltung/flirrende-farben-2.html",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Tickets über das Ticketsystem"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-15T10:30",
+        "end": "2027-04-15T11:05"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "tjewnuau"
+     }
+    },
+    {
+     "providerId": "nikolaisaal-potsdam-babykonzerte",
+     "venueId": "nikolaisaal-potsdam-babykonzerte-schlaatz",
+     "title": "Babykonzert „Im Rhythmus der Jahreszeiten“",
+     "summary": "Konzert für die Allerkleinsten mit phantasievollen Klangwelten zum Zuhören und Mitwiegen. Babykonzerte dieser Saison finden im Bürgerhaus am Schlaatz statt.",
+     "category": "buehne",
+     "topics": [
+      "konzert",
+      "musik"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.nikolaisaal.de/programm/veranstaltung/flirrende-farben-2.html",
+     "sourceUrl": "https://www.nikolaisaal.de/programm/veranstaltung/flirrende-farben-2.html",
+     "availability": {
+      "status": "unbekannt"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-05-13T14:30"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "cxrknr7j"
+     }
+    }
+   ],
+   "inputHash": "2d2f9b2613061a71926b0ac53f22118f526306dc2956a2ca2f57e6f77f969518",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T11:31:13+01:00",
+   "changedAt": "2027-01-01T11:31:13+01:00",
+   "read": {
+    "whole": "2027-01-01T11:31:13+01:00",
+    "until": "2028-01-01",
+    "excerpt": "a1038fb940cdb8ab",
+    "lines": "GG3hMfwB7KFTb9qS07DX6fqgTSuzaPVnjd8NMAlOC-633-wRlJMD9p6NZd3wxMyQ7TSkTcFTqiDasFPRMTaLC4xNAFRZHtBmWOznHPygDJ5MN8W799ygDJ5MN8W799ygDJ5MN8W799ygDJ5MN8W799ygDJ5MN8W799NvFQT13-uLG8PZmlkZOBWYfRTDt4Zy6HfPCucwVFuHra4ricox0RefWYaGwhu1IXD2lFynQw6NZd3wnQfG8TfL0ZAgMAlOC-CSzzWVeZTcq8pmeHEyNWBfq3ac38SMBWFr8259YziLuKYFGSzbTuKu9XUKXXBW-UQD9rL_Of------",
+    "days": "7,43",
+    "at": [
+     "6-33",
+     "35,40-45"
+    ]
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
+  },
+  "seite:https://www.nikolaisaal.de/programm/veranstaltung/flirrende-farben.html": {
+   "events": [
+    {
+     "providerId": "nikolaisaal-potsdam-babykonzerte",
+     "venueId": "nikolaisaal-potsdam-babykonzerte-schlaatz",
+     "title": "Babykonzert „Flirrende Farben“ (Babys bis 12 Monate)",
+     "summary": "Kurzes Konzert mit Violine und Kontrabass für die Allerkleinsten, gemeinsam mit Mama oder Papa in einer bunten Kissenlandschaft.",
+     "category": "buehne",
+     "topics": [
+      "konzert"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "10 € pro Baby inkl. 1 Erwachsener",
+     "url": "https://www.nikolaisaal.de/programm/veranstaltung/flirrende-farben.html",
+     "sourceUrl": "https://www.nikolaisaal.de/programm/veranstaltung/flirrende-farben.html",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Tickets über den Ticket-Button buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-15T14:30",
+        "end": "2027-04-15T15:05"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "g5ba0s4j"
+     }
+    },
+    {
+     "providerId": "nikolaisaal-potsdam-babykonzerte",
+     "venueId": "nikolaisaal-potsdam-babykonzerte",
+     "title": "Babykonzert „Im Rhythmus der Jahreszeiten“",
+     "summary": "Babykonzert mit phantasievollen Klangwelten zum Eintauchen und Wegträumen. Tickets über die Veranstaltungsseite.",
+     "category": "buehne",
+     "topics": [
+      "konzert"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.nikolaisaal.de/programm/veranstaltung/flirrende-farben.html",
+     "sourceUrl": "https://www.nikolaisaal.de/programm/veranstaltung/flirrende-farben.html",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Tickets über die Veranstaltungsseite"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-05-13T09:15"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "te1r2qmr"
+     }
+    }
+   ],
+   "inputHash": "357655e463b8cbf3612445655374fc794ffeda7a2a4abdaab241d610315d50c6",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T11:31:13+01:00",
+   "changedAt": "2027-01-01T11:31:13+01:00",
+   "read": {
+    "whole": "2027-01-01T11:31:13+01:00",
+    "until": "2028-01-01",
+    "excerpt": "72c44cb8954b3262",
+    "lines": "BdxItKwB7KFTb9qS07DX6fqgTSuzaPVnjd8NMAlOC-CSzzWVcSQIbt6NZd3wxMyQ7TSkTcFTqiDasFPRMTaLC4xNAFRZHtBmWOznHPygDJ5MN8W799ygDJ5MN8W799ygDJ5MN8W799ygDJ5MN8W799ygDJ5MN8W799NvFQT13-uLG8PZmlkZOBWYfRTDt4Zy6HfPCuUO3S7kWYaGwhu1IXD2lFynQw6NZd3wnQfG8TfL0ZAgMAlOC-ZUyxoceZTcq8pmeHEyNWBfq3ac38SMBWFr8259YziLuKYFGSzbTuKu9XUKXXBW-UQD9rL_Of------",
+    "days": "7,41",
+    "at": [
+     "6-17,31-36",
+     "39-43"
+    ]
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
+  },
+  "seite:https://www.nikolaisaal.de/programm/veranstaltung/im-rhythmus-der-jahreszeiten-3.html": {
+   "events": [
+    {
+     "providerId": "nikolaisaal-potsdam-babykonzerte",
+     "venueId": "nikolaisaal-potsdam-babykonzerte-schlaatz",
+     "title": "Babykonzert: Im Rhythmus der Jahreszeiten",
+     "summary": "Konzert für Babys bis 12 Monate mit Saxofon und Schlagwerk in einer Kissenlandschaft. Eltern sitzen mit dabei, Dauer etwa 35 Minuten.",
+     "category": "buehne",
+     "topics": [
+      "konzert"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "10 € pro Baby inkl. 1 Erwachsener",
+     "url": "https://www.nikolaisaal.de/programm/veranstaltung/im-rhythmus-der-jahreszeiten-3.html",
+     "sourceUrl": "https://www.nikolaisaal.de/programm/veranstaltung/im-rhythmus-der-jahreszeiten-3.html",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Tickets über Online-Ticketing buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-05-13T15:45",
+        "end": "2027-05-13T16:20"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "r9tg6dbh"
+     }
+    }
+   ],
+   "inputHash": "9829c501228cc6d085160f73484a71800af711529e5be6f162e4d26a62c55307",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T11:31:13+01:00",
+   "changedAt": "2027-01-01T11:31:13+01:00",
+   "read": {
+    "whole": "2027-01-01T11:31:13+01:00",
+    "until": "2028-01-01",
+    "excerpt": "dbd51119b7fc88c8",
+    "lines": "Z6q5OxwB7KFTb9qS07DX6fqgTSuzaPnQfG8TMAlOC-zgtyCQcSQIbt6NZd3wxMyQ7TSkTcFTQnuwKQPRMTaLC4xNAFRZHtBmfL0ZAgygDJ5MN8W799ygDJ5MN8W799ygDJ5MN8W799ygDJ5MN8W799ygDJ5MN8W799NvFQT1Jdabn2hqHd6QOBWYfRTDt4Zy6HfPCuox0RefWYaGwhu1IXD2lFynQwNWBfq3ac38SMBWFr8259YziLuKYFGSzbTuKu9XUKXXBW-UQD9rL_Of------",
+    "days": "7",
+    "at": [
+     "6-17,31-33"
+    ]
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
+  }
+ },
+ "added": {
+  "jgt28k5n": {
+   "age": {
+    "value": {
+     "minMonths": 0,
+     "maxMonths": 12
+    },
+    "url": "https://www.nikolaisaal.de/programm/veranstaltung/flirrende-farben-3.html",
+    "keys": [
+     "Vnjd8N",
+     "zgtyCQ",
+     "WOznHP",
+     "OBWYfR"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T11:42:30+01:00"
+   }
+  },
+  "te1r2qmr": {
+   "age": {
+    "value": {
+     "minMonths": 0,
+     "maxMonths": 12
+    },
+    "url": "https://www.nikolaisaal.de/programm/veranstaltung/im-rhythmus-der-jahreszeiten.html",
+    "keys": [
+     "nQfG8T",
+     "ZUyxoc",
+     "fL0ZAg",
+     "OBWYfR"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T11:42:30+01:00"
+   }
+  }
+ },
+ "asked": {
+  "0vhx0ja6": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "Tg1PAkjKWt-h"
+   }
+  },
+  "z68u8oub": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "Tg1PAkjKWt-h"
+   }
+  },
+  "jgfophwj": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "Tg1PAkjKWt-h"
+   }
+  },
+  "rhdqtba1": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "Tg1PAkjKWt-h"
+   }
+  },
+  "1f5x2q3j": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "Tg1PAkjKWt-h"
+   }
+  },
+  "1w9ydtty": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "Tg1PAkjKWt-h"
+   }
+  },
+  "o2y1mwr5": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "Tg1PAkjKWt-h"
+   }
+  },
+  "hl2sy6ak": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "Tg1PAkjKWt-h"
+   }
+  },
+  "0havsxgm": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "Tg1PAkjKWt-h"
+   }
+  },
+  "tjewnuau": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "Tg1PAkjKWt-h"
+   }
+  },
+  "jgt28k5n": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "Tg1PAkjKWt-h"
+   }
+  },
+  "g5ba0s4j": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "Tg1PAkjKWt-h"
+   }
+  },
+  "te1r2qmr": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "Tg1PAkjKWt-h"
+   }
+  },
+  "1f7z8vx1": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "Tg1PAkjKWt-h"
+   }
+  },
+  "cxrknr7j": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "Tg1PAkjKWt-h"
+   }
+  },
+  "r9tg6dbh": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "Tg1PAkjKWt-h"
+   }
+  },
+  "30oso23w": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "Tg1PAkjKWt-h"
+   }
+  }
+ },
+ "factPages": [
+  {
+   "url": "https://www.nikolaisaal.de/programm/veranstaltung/flirrende-farben-3.html",
+   "kind": "html",
+   "since": "2027-01-01",
+   "used": "2027-01-01"
+  },
+  {
+   "url": "https://www.nikolaisaal.de/programm/veranstaltung/im-rhythmus-der-jahreszeiten.html",
+   "kind": "html",
+   "since": "2027-01-01",
+   "used": "2027-01-01"
+  }
+ ],
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "gefunden"
+ }
+}
