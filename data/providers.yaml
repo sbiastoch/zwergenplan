@@ -3871,6 +3871,11 @@
       kind: html
       use: termine
       hint: Babygruppen ab 12. Lebenswoche; Kursstart und Wochentag je Kurs, 3 Kurseinheiten
+    - url: https://www.die-agb.de/event_listing_category/aktiv-60-plus/
+      kind: html
+      render: browser
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: nein
     how: Anmeldung über Formular; keine Platzangabe
