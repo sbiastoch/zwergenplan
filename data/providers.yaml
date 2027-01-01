@@ -3871,6 +3871,11 @@
       kind: html
       use: termine
       hint: Babygruppen ab 12. Lebenswoche; Kursstart und Wochentag je Kurs, 3 Kurseinheiten
+    - url: https://www.die-agb.de/event_listing_category/aktiv-60-plus/
+      kind: html
+      render: browser
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: nein
     how: Anmeldung über Formular; keine Platzangabe
@@ -4051,6 +4056,10 @@
     - url: https://www.yogakitchen-duesseldorf.de/mutter-und-kind-yoga-kurse.php
       kind: html
       use: info
+    - url: http://www.yogakitchen-duesseldorf.de/sandra-hecklinger.php
+      kind: html
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: teilweise
     how: Auf der Anmeldeseite steht bei ausgebuchten Kursen 'Warteliste'; ohne Zusatz buchbar
@@ -4310,6 +4319,21 @@
     - url: https://www.mamamacht.de/kurse-f%C3%BCr-kinder/krabbelgruppe/
       kind: html
       use: info
+    - url: https://kikudoo.com/mama-macht-1/courses/EaygpE
+      kind: html
+      render: browser
+      use: termine
+      auto: 2027-01-01
+    - url: https://kikudoo.com/mama-macht-1/courses/Qo83oW
+      kind: html
+      render: browser
+      use: termine
+      auto: 2027-01-01
+    - url: https://kikudoo.com/mama-macht-1/courses/QXyVbW
+      kind: html
+      render: browser
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: ja
     how: Kikudoo zeigt 'Place Left' bzw. 'Places Left' je Kurs; Kurse ohne Zusatz und 'Flex'-Einträge sind Interessentenlisten
@@ -4343,6 +4367,11 @@
     - url: https://www.herzundsinn.de/kursuebersicht
       kind: html
       use: info
+    - url: https://widgets.yolawo.de/w/63a53281103b064ebbca8930
+      kind: html
+      render: browser
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: ja
     how: Yolawo-Buchungssystem mit Plätzen und Warteliste je Kurs (nur im Browser lesbar)
@@ -4435,6 +4464,10 @@
       kind: html
       use: termine
       hint: Wochenplan je Bad, Offener Kurs ohne Voranmeldung. Wochenregel ausrollen; entfällt an Feiertagen, im Düsselstrand auch in den Ferien.
+    - url: https://www.baeder-duesseldorf.de/
+      kind: html
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: nein
     how: Offener Kurs, Anmeldung nur vor Kursbeginn an der Schwimmbadkasse; keine Onlineanmeldung
@@ -4538,6 +4571,10 @@
       render: browser
       use: termine
       hint: BABY III (17–23 Monate); Einzeltermine buchbar
+    - url: https://aquagym-duesseldorf.de/Bambini-Kurse/
+      kind: html
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: unbekannt
     how: Buchung über fitogram-Widget bzw. Eversports (Cloudflare 403 für Skripte)
@@ -4999,6 +5036,10 @@
       kind: html
       use: termine
       hint: Krabbel- und Lauflerngruppe 1–2 Jahre, Eltern-Kind-Turnen 2–4 Jahre. Wochenregel ausrollen. Kinderturnen ab 4 Jahren weglassen.
+    - url: https://ksv-duesseldorf.de/de/pages/sportprogramm-neu
+      kind: html
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: nein
     how: Anmeldung über Kursanmeldung auf der Website, große Nachfrage mit Regeln für das Kinderprogramm
@@ -5249,6 +5290,10 @@
       kind: html
       use: termine
       hint: Nur Stücke mit "ab 2 Jahren" (derzeit "Bin gleich fertig!"); alle mit höherer Altersangabe und Studiotermine weglassen
+    - url: https://www.dhaus.de/programm/spielplan/2027-03/
+      kind: html
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: unbekannt
     how: Link "Karten" je Vorstellung, Platzangabe im Spielplan nicht sichtbar
@@ -6433,6 +6478,10 @@
     - url: https://www.sc-potsdam.de/schwimmschule/2026/08/10/jetzt-neu-voranmeldung-schwimmkurs-online/
       kind: html
       use: info
+    - url: https://www.sc-potsdam.de/kindersport/session/eltern-kind-sport/
+      kind: html
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: unbekannt
   verified: 2026-12-30
