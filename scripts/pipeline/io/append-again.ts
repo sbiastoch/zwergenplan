@@ -13,6 +13,7 @@ import { catalogDiff, isAppendable } from "../lib/catalog-diff.ts";
 import { appendEntries, appendProgramme } from "../lib/catalog-yaml.ts";
 import { reservedIds } from "../lib/discover.ts";
 import { DiscoverState } from "../lib/discover-state.ts";
+import { addKlaerfall } from "../lib/klaerfall.ts";
 import { messageWithPages, rejectedUrls, seiteKey, stateMessageWithCount } from "../lib/pflege.ts";
 import { writeJson } from "./files.ts";
 import { commitWith, type Git } from "./publish.ts";
@@ -25,8 +26,9 @@ const Entries = z.array(
   z.looseObject({
     id: z.string(),
     publicId: z.string().optional(),
+    name: z.string().optional(),
     url: z.string().optional(),
-    programme: z.array(z.looseObject({ url: z.string() })).optional(),
+    programme: z.array(z.looseObject({ url: z.string(), auto: z.string().optional() })).optional(),
   }),
 );
 type Entries = z.infer<typeof Entries>;
@@ -97,7 +99,8 @@ function readCommits(git: Git, base: string, head: string): RunCommits {
  * Setzt den Lauf `base..head` auf `FETCH_HEAD` neu auf, wenn es sein muss; der Arbeitsbaum steht dabei auf dem Ergebnis
  * des Nachholens. Ohne Konflikt ist das nur nötig, wenn `main` etwas davon nicht mehr will: abgelehnt, inzwischen selbst
  * im Katalog (eine Seite bei welchem Anbieter auch immer), oder der Anbieter wird nicht mehr gecrawlt. Ein neuer
- * Anbieter, von dem eine Seite inzwischen dort steht, ist derselbe noch einmal und entfällt ganz.
+ * Anbieter, von dem eine Seite inzwischen dort steht, ist derselbe noch einmal und entfällt ganz. Ist nur seine ID
+ * vergeben, wartet er als Klärfall: Der nächste Lauf prüft ihn wieder und gibt ihm eine freie.
  */
 export function appendAgain(o: { git: Git; root: string; base: string; head: string; isConflict: boolean }): void {
   const { git, root } = o;
@@ -113,14 +116,16 @@ export function appendAgain(o: { git: Git; root: string; base: string; head: str
     !pagesOf(catalog, id).some((g) => seiteKey(g.url) === seiteKey(url)) &&
     catalog.some((p) => p.id === id && isAppendable(p));
   const reserved = reservedIds([...rejections.values()]);
-  const isNew = ({ id, publicId, url, programme = [] }: Entries[number]) =>
-    !catalog.some((p) => p.id === id || (publicId !== undefined && p.publicId === publicId)) &&
+  const isTaken = ({ id, publicId }: Entries[number]) =>
+    catalog.some((p) => p.id === id || (publicId !== undefined && p.publicId === publicId));
+  const isOther = ({ id, publicId, url, programme = [] }: Entries[number]) =>
     !reserved.ids.has(id) &&
     !(publicId !== undefined && reserved.publicIds.has(publicId)) &&
     !(url !== undefined && isRejected(url)) &&
     programme.every((g) => isFree(g.url));
   const run = readCommits(git, o.base, o.head);
-  const news = run.news.filter(({ entry }) => isNew(entry));
+  const others = run.news.filter(({ entry }) => isOther(entry));
+  const news = others.filter(({ entry }) => !isTaken(entry));
   const isSettled =
     news.length === run.news.length && run.appends.every(({ id, pages }) => pages.every((g) => isWanted(id, g)));
   if (!o.isConflict && isSettled) return;
@@ -145,8 +150,22 @@ export function appendAgain(o: { git: Git; root: string; base: string; head: str
   }
   if (!run.state) return;
   // `abgelehnt` pflegt ein Mensch: Es gilt immer der Stand von `main`, der Lauf kennt nur den von seinem Beginn
-  for (const [path, state] of run.state.files)
-    writeJson(join(root, path), { ...state, abgelehnt: rejections.get(path)?.abgelehnt ?? state.abgelehnt });
+  const waiting = others.filter(({ entry }) => isTaken(entry));
+  const first = [...run.state.files.keys()][0];
+  for (const [path, state] of run.state.files) {
+    const own = waiting.filter(({ message }) => {
+      const region = `data/discover/${/^data: neuer Anbieter \S+ \((\S+)\)/.exec(message)?.[1]}.json`;
+      return (run.state?.files.has(region) ? region : first) === path;
+    });
+    const next = own.reduce((s, { entry, message }) => {
+      const url = /^Fund-URL: (\S+)$/m.exec(message)?.[1] ?? entry.url;
+      const day = entry.programme?.find((g) => g.auto)?.auto;
+      if (!url || !day) return s;
+      const find = { name: entry.name ?? entry.id, url, warum: "schon einmal geprüft", quelle: "klaerfall" };
+      return addKlaerfall(s, find, `ID ${entry.id} inzwischen vergeben`, "lauf", day);
+    }, state);
+    writeJson(join(root, path), { ...next, abgelehnt: rejections.get(path)?.abgelehnt ?? state.abgelehnt });
+  }
   const costs = join(root, COST_PATH);
   const old = readFileSync(costs, "utf8");
   if (run.state.costs.length > 0)

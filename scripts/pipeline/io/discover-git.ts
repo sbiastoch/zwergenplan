@@ -65,8 +65,16 @@ function checkCatalog(
 /**
  * G4: Commit eines neuen Anbieters (Katalog und `data/raw/<id>.json`). Scheitert G1 (`GateError`) oder G2
  * (`CatalogError`), nimmt es beide Änderungen zurück; fremde Änderungen werfen einen gewöhnlichen Fehler (Abbruch).
+ * `gate` läuft nebenher: G1 dauert über eine Minute, und solange der Prozess darauf wartete, liefen die Abrufe der
+ * übrigen Websites in ihre Zeitgrenze.
  */
-export function commitNewProvider(o: { git: Git; root: string; id: string; message: string; gate: () => void }): void {
+export async function commitNewProvider(o: {
+  git: Git;
+  root: string;
+  id: string;
+  message: string;
+  gate: () => void | Promise<void>;
+}): Promise<void> {
   const raw = `data/raw/${o.id}.json`;
   // ein neuer Anbieter kommt immer mit dem Zustand seines Ertragsbeweises (E1: ein Extraktionsweg)
   if (!existsSync(join(o.root, raw))) throw new Error(`${raw} fehlt`);
@@ -82,7 +90,7 @@ export function commitNewProvider(o: { git: Git; root: string; id: string; messa
     throw e;
   }
   try {
-    o.gate();
+    await o.gate();
   } catch (e) {
     undo();
     throw new GateError(`G1 rot: ${(e as Error).message.split("\n")[0]}`);

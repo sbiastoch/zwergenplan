@@ -6,7 +6,6 @@
  * Die Ampel rechnet `pipeline status` aus dem Bericht (lib/report.ts). Gelesen wird, sobald die Hosts ohne großen
  * Abstand fertig sind; die Anbieter der langsamen kommen dazu, wenn ihre Seiten da sind (Plan 0104, E12).
  */
-
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { dataPath } from "../../../src/domain/data-path.ts";
@@ -420,10 +419,9 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
   if (o.admission) {
     const { signal, inTime } = untilMin(o.budgetMin + JUDGE_BUDGET_MIN - GATE_RESERVE_MIN);
     const isStopped = (own: readonly CallRecord[]) => own.some((c) => c.result === "abort");
-    const next = readNext();
     const r = await runAdmissions({
       prev: before,
-      next,
+      next: readNext(),
       catalog,
       previous,
       resting: resting.resting,

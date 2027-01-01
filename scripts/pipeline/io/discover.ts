@@ -212,7 +212,7 @@ export interface DiscoverOptions {
    * Modus live (nicht im Trockenlauf): Commit eines neuen Anbieters nach G2 und G1. Wirft `GateError` (G1 rot: nicht
    * aufgenommen, Lauf geht weiter), `CatalogError` (G2: Lauf endet geordnet) oder einen anderen Fehler (bricht ab).
    */
-  commit?: (id: string, message: string) => void;
+  commit?: (id: string, message: string) => void | Promise<void>;
   /**
    * Entdecken-Eval (Plan 0050, E6): `ids` gelten im Lauf als unbekannt; der Bericht sagt, welche wiedergefunden
    * wurden, und misst den Ertrag gegen den Ertragsbeweis ihres Handeintrags. Ohne `zurueckgestellt` und Klärfälle.
@@ -1024,7 +1024,7 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
             throw e;
           }
           try {
-            o.commit?.(entry.id, newProviderCommitMessage(adopted));
+            await o.commit?.(entry.id, newProviderCommitMessage(adopted));
           } catch (e) {
             // beide nehmen ihre Änderungen zurück
             if (e instanceof CatalogError) broken = e.message;

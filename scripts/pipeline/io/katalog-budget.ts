@@ -128,9 +128,11 @@ export function katalogBudget(o: {
     return dir;
   };
   let result: Omit<BudgetResult, "verworfen">;
+  let istGroesse = false;
   try {
     log(`Stand vor dem Lauf (${o.base.slice(0, 7)})`);
     const before = firstRed(o.run, worktree("vorher", o.base), BUILD);
+    istGroesse = before?.step === "size";
     if (before)
       result = { ergebnis: "vorher-rot", grund: `Budget vor dem Lauf rot (${before.step}): ${tail(before.output)}` };
     else {
@@ -142,6 +144,7 @@ export function katalogBudget(o: {
       }
       for (const a of appended) addProofUnit(dir, o.runDir, a);
       const after = firstRed(o.run, dir, BUILD);
+      istGroesse = after?.step === "size";
       result = !after
         ? { ergebnis: "gruen", grund: "Budget mit den Anhängen grün" }
         : after.step === "size"
@@ -171,6 +174,7 @@ export function katalogBudget(o: {
   ];
   const v: Verworfen = {
     ergebnis: result.ergebnis === "budget" ? "budget" : "fehler",
+    istGroesse,
     grund: result.grund,
     seiten: verworfen,
   };

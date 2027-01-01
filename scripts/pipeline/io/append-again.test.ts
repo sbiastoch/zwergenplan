@@ -332,6 +332,19 @@ describe("appendAgain nach dem Entdecken (Plan 0104, E7)", () => {
     expect(s.subjects().at(-1)).toBe("data: Entdecken 2026-11-01 (duesseldorf: 1 neu)");
   });
 
+  it("ist nur die ID inzwischen vergeben, wartet der Anbieter als Klärfall", () => {
+    const s = discover([
+      { region: "duesseldorf", id: "drei" },
+      { region: "duesseldorf", id: "vier" },
+    ]);
+    const other = yaml(provider("drei", ["ganz-anders"]));
+    s.onMain("data/providers.yaml", START + other);
+    expect(s.publish[0]?.().changed).toEqual(["vier"]);
+    expect(s.show("data/providers.yaml")).toBe(START + other + yaml(found({ region: "duesseldorf", id: "vier" })));
+    const { klaerfaelle } = DiscoverState.parse(JSON.parse(s.show("data/discover/duesseldorf.json")));
+    expect(klaerfaelle).toMatchObject([{ url: url("drei", "start"), grund: "ID drei inzwischen vergeben", anzahl: 0 }]);
+  });
+
   it.each([
     ["URL", { url: url("drei", "start") }],
     ["ID", { url: "https://anders.example.org/", id: "drei" }],

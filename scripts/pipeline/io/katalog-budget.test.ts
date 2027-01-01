@@ -212,7 +212,12 @@ describe("katalogBudget (Plan 0049, E3)", () => {
     expect(stateOf(s).seiten).toMatchObject([{ url: NEW, ergebnis: "budget", grund: r.grund }]);
     expect(stateOf(s).gepflegt).toEqual([{ anbieter: P, datum: "2026-10-06" }]);
     const verworfen = JSON.parse(readFileSync(join(s.runDir, "budget-verworfen.json"), "utf8"));
-    expect(verworfen).toEqual({ ergebnis: "budget", grund: r.grund, seiten: [{ anbieter: P, url: NEW }] });
+    expect(verworfen).toEqual({
+      ergebnis: "budget",
+      istGroesse: true,
+      grund: r.grund,
+      seiten: [{ anbieter: P, url: NEW }],
+    });
     expect(s.git(["status", "--porcelain"])).toBe("");
   });
 
@@ -362,9 +367,9 @@ describe("katalogBudget nach dem Entdecken (Plan 0098, D4)", () => {
       runDir,
       run,
       restate: (v) => {
+        expect(v.istGroesse).toBe(true);
         const old: DiscoverState = JSON.parse(readFileSync(file, "utf8"));
-        const finds = adopted.map((a) => a.find);
-        writeFileSync(file, json(withoutAdopted(old, finds, v.grund, "2026-10-06")));
+        writeFileSync(file, json(withoutAdopted(old, adopted, v.grund, "2026-10-06")));
       },
       gate: () => {},
       stateMessage: (v) => budgetStateMessage("2026-10-06", v, "Entdecken"),

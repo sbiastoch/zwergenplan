@@ -46,17 +46,20 @@ function setup(o: { catalog?: string; files?: Record<string, string> } = {}) {
 const subjects = (r: TempRepo, ref = "HEAD") => r.git("log", "--format=%s", ref).trim().split("\n");
 
 describe("commitNewProvider (Plan 0032, E7 G1/G2/G4)", () => {
-  it("committet Katalog und Rohdaten des neuen Anbieters mit dem Text", () => {
+  it("committet Katalog und Rohdaten des neuen Anbieters mit dem Text", async () => {
     const { work, run } = setup();
     write(work.dir, "data/providers.yaml", WITH_NEW);
     write(work.dir, "data/raw/neu.json", "{}\n");
     let gates = 0;
-    commitNewProvider({
+    await commitNewProvider({
       git: run,
       root: work.dir,
       id: "neu",
       message: "data: neuer Anbieter neu (nuernberg)",
-      gate: () => gates++,
+      gate: async () => {
+        await Promise.resolve();
+        gates++;
+      },
     });
     expect(gates).toBe(1);
     expect(subjects(work)).toEqual(["data: neuer Anbieter neu (nuernberg)", "start"]);
@@ -66,47 +69,49 @@ describe("commitNewProvider (Plan 0032, E7 G1/G2/G4)", () => {
     ]);
   });
 
-  it("G2: Änderung an einem bestehenden Eintrag: CatalogError, Arbeitsbaum wie vorher", () => {
+  it("G2: Änderung an einem bestehenden Eintrag: CatalogError, Arbeitsbaum wie vorher", async () => {
     const { work, run } = setup();
     write(work.dir, "data/providers.yaml", WITH_NEW.replace("erste", "geändert"));
     write(work.dir, "data/raw/neu.json", "{}\n");
-    expect(() => commitNewProvider({ git: run, root: work.dir, id: "neu", message: "x", gate: () => {} })).toThrow(
-      CatalogError,
-    );
+    await expect(
+      commitNewProvider({ git: run, root: work.dir, id: "neu", message: "x", gate: () => {} }),
+    ).rejects.toThrow(CatalogError);
     expect(subjects(work)).toEqual(["start"]);
     expect(work.git("status", "--porcelain")).toBe("");
   });
 
-  it("G2: ein anderer neuer Eintrag als erwartet bricht ab", () => {
+  it("G2: ein anderer neuer Eintrag als erwartet bricht ab", async () => {
     const { work, run } = setup();
     write(work.dir, "data/providers.yaml", WITH_NEW);
     write(work.dir, "data/raw/anders.json", "{}\n");
-    expect(() => commitNewProvider({ git: run, root: work.dir, id: "anders", message: "x", gate: () => {} })).toThrow(
-      /G2: neue Katalogeinträge neu, erwartet anders/,
-    );
+    await expect(
+      commitNewProvider({ git: run, root: work.dir, id: "anders", message: "x", gate: () => {} }),
+    ).rejects.toThrow(/G2: neue Katalogeinträge neu, erwartet anders/);
   });
 
-  it("G1 rot: Änderungen zurückgenommen, GateError, kein Commit", () => {
+  it("G1 rot: Änderungen zurückgenommen, GateError, kein Commit", async () => {
     const { work, run } = setup();
     write(work.dir, "data/providers.yaml", WITH_NEW);
     write(work.dir, "data/raw/neu.json", "{}\n");
-    const gate = () => {
+    const gate = async () => {
       throw new Error("check:fast rot\nDetails");
     };
-    expect(() => commitNewProvider({ git: run, root: work.dir, id: "neu", message: "x", gate })).toThrow(GateError);
+    await expect(commitNewProvider({ git: run, root: work.dir, id: "neu", message: "x", gate })).rejects.toThrow(
+      GateError,
+    );
     expect(readFileSync(join(work.dir, "data/providers.yaml"), "utf8")).toBe(CATALOG);
     expect(existsSync(join(work.dir, "data/raw/neu.json"))).toBe(false);
     expect(subjects(work)).toEqual(["start"]);
   });
 
-  it("fremde Änderung im Arbeitsbaum bricht ab", () => {
+  it("fremde Änderung im Arbeitsbaum bricht ab", async () => {
     const { work, run } = setup();
     write(work.dir, "data/providers.yaml", WITH_NEW);
     write(work.dir, "data/raw/neu.json", "{}\n");
     write(work.dir, "data/offers.json", "{}\n");
-    expect(() => commitNewProvider({ git: run, root: work.dir, id: "neu", message: "x", gate: () => {} })).toThrow(
-      /data\/offers\.json/,
-    );
+    await expect(
+      commitNewProvider({ git: run, root: work.dir, id: "neu", message: "x", gate: () => {} }),
+    ).rejects.toThrow(/data\/offers\.json/);
   });
 });
 
@@ -197,7 +202,7 @@ describe("commitRunState", () => {
 });
 
 describe("publishDiscover (E7.9)", () => {
-  it("holt fremde Commits nach, pusht und liefert die Commits mit den SHAs auf main", () => {
+  it("holt fremde Commits nach, pusht und liefert die Commits mit den SHAs auf main", async () => {
     const { origin, work, run } = setup();
     origin.git("checkout", "-q", "main");
     write(origin.dir, "README", "fremd\n");
@@ -206,7 +211,7 @@ describe("publishDiscover (E7.9)", () => {
     origin.git("checkout", "-q", "parken");
     write(work.dir, "data/providers.yaml", WITH_NEW);
     write(work.dir, "data/raw/neu.json", "{}\n");
-    commitNewProvider({
+    await commitNewProvider({
       git: run,
       root: work.dir,
       id: "neu",

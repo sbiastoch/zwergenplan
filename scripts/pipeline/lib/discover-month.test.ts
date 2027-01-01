@@ -51,7 +51,36 @@ describe("Monatslauf (Plan 0098, D4)", () => {
 
   it("was das Größenbudget verwirft, wartet als Klärfall des Laufs", () => {
     const find = { name: "Zwerge", url: "https://zwerge.example.net/", warum: "0–3", quelle: "suche:x" };
-    const { klaerfaelle } = withoutAdopted(at(), [find], "Budget rot", TODAY);
+    const adopted = [{ id: "zwerge", region: "fuerth", find }];
+    const { klaerfaelle } = withoutAdopted(at(), adopted, "Budget rot", TODAY);
     expect(klaerfaelle).toMatchObject([{ url: find.url, grund: "Budget rot", anzahl: 0 }]);
+  });
+
+  it("auch wer heute als Dublette einer verworfenen Aufnahme ruht, kommt wieder dran, sonst niemand", () => {
+    const find = { name: "Zwerge", url: "https://zwerge.example.net/", warum: "0–3", quelle: "suche:x" };
+    const adopted = [{ id: "zwerge", region: "nuernberg", find }];
+    const rest = (url: string, grund: string, datum = TODAY) => ({
+      url: `https://${url}.example.net/`,
+      name: url,
+      grund,
+      datum,
+      wiedervorlage: "2027-09-01",
+    });
+    const keep = [
+      rest("a", "Dublette von zwerge-fuerth (gleiche Programmseiten)"),
+      rest("b", "Dublette von zwerge (gleicher Name)", "2027-02-01"),
+      rest("c", "nur Erwachsene"),
+    ];
+    const out = withoutAdopted(
+      { ...at(), zurueckgestellt: [...keep, rest("d", "Dublette von zwerge (gleicher Name)")] },
+      adopted,
+      "Budget rot",
+      TODAY,
+    );
+    expect(out.zurueckgestellt).toEqual(keep);
+    // die Aufnahme selbst gehört der anderen Region
+    expect(out.klaerfaelle.map((k) => k.url)).toEqual(["https://d.example.net/"]);
+    const other = { ...at(), zurueckgestellt: keep };
+    expect(withoutAdopted(other, adopted, "Budget rot", TODAY)).toBe(other);
   });
 });

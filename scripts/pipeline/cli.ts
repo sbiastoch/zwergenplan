@@ -179,11 +179,11 @@
  *                                               ohne --netz für alle Netze (Plan 0096). Exit 1 wie bei oepnv; --force
  *                                               nimmt auch einen deutlich dünneren Auszug an
  */
-import { execFileSync, spawnSync } from "node:child_process";
+import { execFile, execFileSync, spawnSync } from "node:child_process";
 import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { parseArgs } from "node:util";
+import { parseArgs, promisify } from "node:util";
 import type { z } from "zod";
 import { dataPath } from "../../src/domain/data-path.ts";
 import {
@@ -732,19 +732,41 @@ const gateEnv = () =>
   );
 
 /** G1 (E7.8): `data:validate` und `check:fast` grün; sonst Fehler mit den letzten Zeilen der Ausgabe */
+const GATE_SCRIPTS = ["data:validate", "check:fast"] as const;
+
+function gateFailed(script: string, e: unknown): Error {
+  const out = `${(e as { stdout?: string }).stdout ?? ""}\n${(e as { stderr?: string }).stderr ?? ""}`;
+  console.error(out);
+  const tail = out
+    .split("\n")
+    .filter((l) => l.trim() !== "")
+    .slice(-3)
+    .join(" / ");
+  return new Error(`${script} rot: ${tail}`);
+}
+
 function discoverGates(): void {
-  for (const script of ["data:validate", "check:fast"]) {
+  for (const script of GATE_SCRIPTS) {
     try {
       execFileSync("pnpm", [script], { cwd: ROOT, env: gateEnv(), encoding: "utf8", stdio: "pipe" });
     } catch (e) {
-      const out = `${(e as { stdout?: string }).stdout ?? ""}\n${(e as { stderr?: string }).stderr ?? ""}`;
-      console.error(out);
-      const tail = out
-        .split("\n")
-        .filter((l) => l.trim() !== "")
-        .slice(-3)
-        .join(" / ");
-      throw new Error(`${script} rot: ${tail}`);
+      throw gateFailed(script, e);
+    }
+  }
+}
+
+/** Dasselbe, ohne den Prozess anzuhalten: Beim Entdecken laufen daneben Abrufe mit 15 s Zeitgrenze */
+async function discoverGatesAside(): Promise<void> {
+  for (const script of GATE_SCRIPTS) {
+    try {
+      await promisify(execFile)("pnpm", [script], {
+        cwd: ROOT,
+        env: gateEnv(),
+        encoding: "utf8",
+        maxBuffer: 64 * 1024 * 1024,
+      });
+    } catch (e) {
+      throw gateFailed(script, e);
     }
   }
 }
@@ -916,7 +938,7 @@ async function discoverCmd() {
       ? {}
       : {
           commit: (id: string, message: string) =>
-            commitNewProvider({ git, root: ROOT, id, message, gate: discoverGates }),
+            commitNewProvider({ git, root: ROOT, id, message, gate: discoverGatesAside }),
         }),
   }).finally(() => browser.close().catch(() => undefined));
   const added = r.regions.reduce((n, x) => n + x.adopted.length, 0);
@@ -1277,13 +1299,15 @@ async function pflegeCmd() {
 
 function restateAdopted(adopted: AufgenommenFile, v: Verworfen, base: string) {
   const dataDir = join(ROOT, "data");
-  for (const region of new Set(adopted.map((a) => a.region))) {
-    const finds = adopted.filter((a) => a.region === region).map((a) => a.find);
-    const state = withoutAdopted(readDiscoverState(dataDir, region), finds, v.grund.slice(0, 300), today());
+  for (const region of REGION_IDS) {
     const path = `data/discover/${region}.json`;
+    if (!existsSync(join(ROOT, path))) continue;
+    const old = readDiscoverState(dataDir, region);
+    const state = withoutAdopted(old, adopted, v.grund.slice(0, 300), today());
+    if (state === old) continue;
     const hadState = git(["ls-tree", "--name-only", base, path]) !== "";
     const before = hadState ? DiscoverState.parse(JSON.parse(git(["show", `${base}:${path}`]))) : undefined;
-    writeJson(join(ROOT, path), v.ergebnis === "fehler" ? withDoneOf(state, before) : state);
+    writeJson(join(ROOT, path), v.istGroesse ? state : withDoneOf(state, before));
   }
 }
 

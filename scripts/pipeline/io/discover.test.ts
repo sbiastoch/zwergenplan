@@ -548,7 +548,7 @@ describe("runDiscover (Plan 0032, E7)", () => {
         search: kandidaten({ name: "Krabbelzwerge Gostenhof", url: SITE }),
         assess: { [SITE]: assessOk("Krabbelzwerge Gostenhof") },
       },
-      { dryRun: false, commit: (id, message) => commits.push({ id, subject: message.split("\n")[0] ?? "" }) },
+      { dryRun: false, commit: (id, message) => void commits.push({ id, subject: message.split("\n")[0] ?? "" }) },
     );
     expect(r.regions[0]?.adopted).toHaveLength(1);
     expect(commits).toEqual([
@@ -601,7 +601,9 @@ describe("runDiscover (Plan 0032, E7)", () => {
       },
       {
         dryRun: false,
-        commit: () => {
+        // G1 läuft nebenher: Erst wenn es durch ist, gilt der Anbieter als aufgenommen
+        commit: async () => {
+          await Promise.resolve();
           throw new GateError("G1 rot: check:fast");
         },
       },

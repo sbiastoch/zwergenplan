@@ -77,6 +77,7 @@ describe("budgetStateMessage (Arch-Review S2, Minor 3)", () => {
   it("nennt die verworfenen Seiten statt „angehängt“", () => {
     const m = budgetStateMessage("2026-10-06", {
       ergebnis: "budget",
+      istGroesse: true,
       grund: "Budget: Daten (site.json) 251 kB > 250 kB",
       seiten: [{ anbieter: "a", url: "u" }],
     });
@@ -85,6 +86,7 @@ describe("budgetStateMessage (Arch-Review S2, Minor 3)", () => {
     expect(m).toMatch(/Plan 0049, E3 \(pnpm pipeline katalog-budget\)$/);
     const zwei = budgetStateMessage("2026-10-06", {
       ergebnis: "fehler",
+      istGroesse: false,
       grund: "Build rot",
       seiten: [
         { anbieter: "a", url: "u" },

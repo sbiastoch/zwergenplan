@@ -1,6 +1,6 @@
 /**
- * Regeln des Monatslaufs (Plan 0098, D4), rein: welche Region dran ist, wann ein unvollständiger Lauf rot ist. `discover.yml` rechnet `isDone` im Job `modus` nach, bevor es
- * etwas einrichtet.
+ * Regeln des Monatslaufs (Plan 0098, D4), rein: welche Region dran ist, wann ein unvollständiger Lauf rot ist.
+ * `discover.yml` rechnet `isDone` im Job `modus` nach, bevor es etwas einrichtet.
  */
 import { addDays } from "../../../src/domain/time.ts";
 import { abortOf, type DiscoverReport, type Find } from "./discover.ts";
@@ -43,12 +43,32 @@ export const byAge = <R extends string>(
   return [...regions].sort((a, b) => on(a).localeCompare(on(b)));
 };
 
-/** Der Build scheiterte, nicht das Budget: Nichts wurde veröffentlicht, also gilt wieder der letzte vollständige Lauf */
+/** Der Build scheiterte, nicht die Größe: Nichts wurde veröffentlicht, also gilt wieder der letzte vollständige Lauf */
 export function withDoneOf(s: DiscoverState, before: DiscoverState | undefined): DiscoverState {
   const { entdeckt: _, ...rest } = s;
   return { ...rest, ...(before?.entdeckt ? { entdeckt: before.entdeckt } : {}) };
 }
 
-/** Aufnahmen, die das Größenbudget verwarf: Sie warten als Klärfall des Laufs */
-export const withoutAdopted = (s: DiscoverState, finds: readonly Find[], grund: string, today: string): DiscoverState =>
-  finds.reduce((state, find) => addKlaerfall(state, find, grund, "lauf", today), s);
+/**
+ * Aufnahmen, die das Größenbudget verwarf, warten als Klärfall des Laufs, ebenso was heute als Dublette von ihnen ruht.
+ * `s` selbst, wenn die Region davon nichts hat
+ */
+export function withoutAdopted(
+  s: DiscoverState,
+  adopted: ReadonlyArray<{ id: string; region: string; find: Find }>,
+  grund: string,
+  today: string,
+): DiscoverState {
+  const isFreed = (z: DiscoverState["zurueckgestellt"][number]) =>
+    z.datum === today && adopted.some((a) => z.grund.startsWith(`Dublette von ${a.id} (`));
+  const freed = s.zurueckgestellt.filter(isFreed);
+  const finds = [
+    ...adopted.filter((a) => a.region === s.region).map((a) => a.find),
+    ...freed.map((z) => ({ name: z.name, url: z.url, warum: z.grund, quelle: "klaerfall" })),
+  ];
+  if (finds.length === 0) return s;
+  return finds.reduce((state, find) => addKlaerfall(state, find, grund, "lauf", today), {
+    ...s,
+    zurueckgestellt: s.zurueckgestellt.filter((z) => !isFreed(z)),
+  });
+}

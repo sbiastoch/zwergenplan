@@ -53,6 +53,8 @@ export type AufgenommenFile = z.infer<typeof AufgenommenFile>;
 export interface Verworfen {
   /** `budget`: nur `size` mit den Anhängen rot (8 Wochen Ruhe); sonst `fehler` (nächster Lauf) */
   ergebnis: "budget" | "fehler";
+  /** `size` war rot, mit den Anhängen oder schon vorher: Ein neuer Lauf in den nächsten Tagen änderte daran nichts */
+  istGroesse: boolean;
   grund: string;
   seiten: Array<{ anbieter: string; url: string }>;
 }

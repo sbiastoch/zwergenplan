@@ -4,7 +4,7 @@ Status: **vorgeschlagen** (2026-12-31, mit Plan 0098, Etappe 3); angenommen, sob
 
 - **Ändert** ADR 0033: Über einen neuen Anbieter entscheidet ein eigener Richter, und über seine Angebote der Aufnahme-Richter aus ADR 0062. Bisher zählte der Ertrag allein.
 - **Ändert** ADR 0051, Punkt 2 und 5, für neue Anbieter in Städten, die schon in der App sind: Kein Mensch sieht sie vorher. Eine neue Stadt durchläuft weiter die Güteprüfung.
-- **Ergänzt** ADR 0062, Punkt 2 und 5, und ADR 0060 (dort je ein Nachtrag).
+- **Ergänzt** ADR 0062, Punkt 2 und 5, ADR 0060 und ADR 0063, Punkt 8 (dort je ein Nachtrag).
 
 ## Kontext
 
@@ -16,7 +16,7 @@ Das Entdecken lief nur von Hand und meist trocken, weil einzelne neue Anbieter f
 2. **Danach prüft der Anbieter-Richter den ganzen Eintrag:** Bietet er selbst an, fehlt er im Katalog, passt er in unser Gebiet? Er sieht den Eintrag, die gelesenen Seiten und ähnliche Einträge des Katalogs. Im Zweifel nimmt er nicht auf.
 3. **Der Monatslauf startet selbst,** an einem Tag vom 1. bis 7. jedes Monats, und endet, sobald jede Region einmal vollständig lief. Wie viele Anbieter er aufnimmt, begrenzt nur die Zeit (ADR 0063).
 4. **Rot wird er erst, wenn eine Region 70 Tage lang nicht vollständig war,** oder bei fehlender Anmeldung und erschöpftem Kontingent. Andere Daten-Läufe für Nürnberg und Fürth wartet er ab (ADR 0068).
-5. **Drei Halte ohne Menschen:** Die Notbremse aus ADR 0062 hält auch das Entdecken an. Reißt ein neuer Anbieter ein Größenbudget, wird er vor dem Push verworfen und im nächsten Monat neu versucht. Was offen bleibt, wird ein Klärfall und im nächsten Monat neu geprüft.
+5. **Drei Halte ohne Menschen:** Die Notbremse aus ADR 0062 hält auch das Entdecken an. Reißt das Größenbudget mit den neuen Anbietern eines Laufs, werden sie alle vor dem Push verworfen und im nächsten Monat neu versucht. Ist es schon vorher rot, gilt dasselbe. Was offen bleibt, wird ein Klärfall und im nächsten Monat neu geprüft.
 6. **Wie viele der bekannten Anbieter das Entdecken wiederfindet, sperrt den Start nicht.** Plan 0050 verlangte 90 %. Ein übersehener Anbieter schadet niemandem und kann im nächsten Monat gefunden werden, ein falscher steht in der App.
 
 `ENTDECKEN_MODUS=trocken` (Repo-Variable) hält den Monatslauf an.
