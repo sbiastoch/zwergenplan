@@ -101,9 +101,9 @@ export function navigatorFinds(
         : traeger && traegerName
           ? { url: traeger, name: traegerName }
           : angebot && anyName && !anbieter && !traeger
-            ? { url: angebot, name: anyName }
+            ? { url: angebot, name: anyName, isOffer: true }
             : undefined;
-    const key = pick && (pick.url === angebot ? `${hostOf(pick.url)} ${pick.name}` : normalizeUrl(pick.url));
+    const key = pick && ("isOffer" in pick ? `${hostOf(pick.url)} ${pick.name}` : normalizeUrl(pick.url));
     if (!pick || !key) continue;
     const { name } = pick;
     const seen = byUrl.get(key);

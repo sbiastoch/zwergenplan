@@ -221,9 +221,9 @@ Abgelehnt:
 
 Im ersten Nachtlauf mit Folgeseiten verlor „griffbereitMINI“ der AGB Düsseldorf die Termine vom 11.1. bis 22.2. Sie standen weiter auf der ersten Seite. Auf den neuen Seiten kam ein Block ab März dazu, das Modell ordnete ihn dem bekannten Angebot zu und nannte nur dessen Termine, und der Code ersetzte die bekannten.
 
-Seitdem gilt: Kennt die Antwort keinen einzigen der kommenden Termine, hat sie nur den neuen Block gelesen. Dann bleibt jeder bekannte Termin, den die Zeilen des Angebots noch mit Tag und Beginn nennen und nicht absagen (`stillListed`, `lib/evidence.ts`; `withKept`, `lib/compose.ts`). Liest der Lauf die Seite auf Verlangen neu, zählt allein die Antwort. Ein Vergleich aller Stände seit dem 29.12. in allen vier Netzen fand keinen zweiten Anbieter mit diesem Verlust.
+Seitdem fragt der Lauf nach: Fehlen der neuen Terminliste bekannte Termine nach heute, deren Tage die Zeilen des Angebots noch nennen, bekommt das Modell das als Einwand zurück (`omitted` in `lib/compose.ts`, `stillStated` in `lib/complaints.ts`). Ob sie weiter stattfinden oder abgesagt sind, entscheidet es selbst, und danach gilt wie bisher seine Antwort. Ein Vergleich aller Stände seit dem 29.12. in allen vier Netzen fand keinen zweiten Anbieter mit diesem Verlust.
 
-**Architektur-Review (2027-01-01), zwei Durchgänge, je ein Blocker, behoben:** Die ersten Fassungen griffen bei jeder Terminliste ein und holten abgesagte Termine zurück („Am 19.10. entfällt die Babyrunde“, „In den Herbstferien findet sie nicht statt“). Statt jede Schreibweise zu erkennen, greift die Regel jetzt nur noch im gemessenen Fall, wenn die Antwort keinen kommenden Termin kennt. Auch dann geht eine Absage vor: mit Tag überall auf der Seite, ohne Tag in den Zeilen des Angebots. Der heutige Termin bleibt nur, wenn er weder abgesagt ist noch eine andere Uhrzeit hat.
+**Architektur-Review (2027-01-01), drei Durchgänge, je mindestens ein Blocker:** Die ersten Fassungen behielten die Termine im Code und brauchten dafür eine Regel, was eine Absage ist. Jeder Durchgang fand Schreibweisen, die sie nicht kannte („Am 19.10. keine Babyrunde“, „pausiert bis 31.10.“), und jede holte einen abgesagten Termin zurück. Die Regel ist deshalb ganz entfernt und durch die Rückfrage ersetzt. `compose.ts` ändert am Ergebnis nichts mehr.
 
 ## Risiken
 

@@ -19,10 +19,12 @@ import { coreWords, kindWords } from "./similar.ts";
 import { clausesOff, namesBreak, namesHolidays, namesPause } from "./text-breaks.ts";
 import {
   namesClock,
+  namesDate,
   namesDay,
   printedDays,
   saysUnscheduled,
   statedClocks,
+  statedDays,
   statedWeekdays,
   yearSlips,
 } from "./text-dates.ts";
@@ -179,6 +181,16 @@ export function placeFinding(offer: Placed, source: PlaceSource): PlaceFinding |
   return { label, title, kind, text: `${label}: seine Zeilen nennen ${found}${wanted}`, lines };
 }
 
+/**
+ * Bekannte Termine, die der Antwort fehlen und in den Zeilen des Angebots noch stehen. Kommt zu einer Liste ein Block
+ * dazu, nennt das Modell manchmal nur dessen Termine (Plan 0103, Nachtrag 1). Ob einer abgesagt ist, entscheidet es
+ * selbst; nur wo es eindeutig dasteht, fragt der Lauf gar nicht erst
+ */
+function stillStated(omitted: readonly string[], text: string): string[] {
+  const [stated, off] = [statedDays(text), statedDays(clausesOff(text).join("\n"))];
+  return omitted.filter((start) => namesDate(stated, start.slice(0, 10)) && !namesDate(off, start.slice(0, 10)));
+}
+
 function withoutUntil(s: RawEvent["schedule"]): RawEvent["schedule"] {
   if (s.kind === "dates") return s;
   const { until: _, ...open } = s;
@@ -234,6 +246,11 @@ export function complaintsOf(answered: Answered): string[] {
     if (earlier.length > 0)
       out.push(
         `${label}: läuft schon, seine Zeilen nennen auch den ${earlier.join(", ")}; diese Termine gehören mit in dates, auch wenn sonst alles gleich ist`,
+      );
+    const left = stillStated(offer.omitted ?? [], passageOf(lines, page));
+    if (left.length > 0)
+      out.push(
+        `${label}: hatte bisher auch ${left.map((start) => start.replace("T", " ")).join(", ")}, seine Zeilen nennen diese Tage noch; finden die Termine weiter statt, gehören sie mit in dates, sonst bleibt es dabei`,
       );
     const outdated = unstatedInTitle(event.title, text, today);
     if (outdated.length > 0) out.push(`${label}: sein Titel nennt ${outdated.join(", ")}, seine Zeilen nicht`);

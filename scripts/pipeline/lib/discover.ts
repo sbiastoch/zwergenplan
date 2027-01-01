@@ -225,7 +225,7 @@ const siteOf = (host: string) => host.split(".").slice(-2).join(".");
 
 /** Linktext, der nach einem Veranstalter klingt (Verzeichnisse nennen Pfarreien, Vereine, Praxen) */
 const PROVIDER_WORDS =
-  /pfarr|gemeinde|kirche|\bst\.|sankt|famili|zentrum|verein|e\. ?v\.|praxis|hebamm|kita|krippe|musikschule|schwimm|turn|sport|bildung|treff|caf[eé]|stadtteil|nachbarschaft|spiel/i;
+  /pfarr|gemeinde|kirche|\bst\.|sankt|famili|zentrum|verein|e\. ?v\.|praxis|hebamm|kita|krippe|musikschule|schwimm|turn|sport|bildung|treff|caf[eé]|stadtteil|nachbarschaft|(?<!bei|gewinn|schau)spiel/i;
 /** Ein Linktext, der nur die Adresse nennt („beispiel.de/kurse“), gehört zum Eintrag und nie zur Navigation */
 const namesHost = (label: string, host: string): boolean =>
   label

@@ -1,14 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  describesCourse,
-  labelledPrice,
-  namesSlot,
-  otherEnd,
-  saysOff,
-  stillListed,
-  unstated,
-  unstatedInTitle,
-} from "./evidence.ts";
+import { describesCourse, labelledPrice, namesSlot, otherEnd, unstated, unstatedInTitle } from "./evidence.ts";
 import type { RawEvent } from "./raw.ts";
 
 const TODAY = "2026-12-26";
@@ -284,55 +275,5 @@ describe("otherEnd: Der Text nennt den Beginn und ein anderes Ende als die Antwo
     const own = { lines: "15.01.2027 bis 23.04.2027" };
     expect(ask(rule, own)).toBeUndefined();
     expect(ask({ kind: "dates", dates: [{ start: "2027-01-15T10:45" }] }, own)).toBeUndefined();
-  });
-});
-
-describe("stillListed: Was die Zeilen noch nennen (Plan 0103, Nachtrag 1)", () => {
-  const HOLIDAYS = { "2027-01-18": "Winterferien", "2027-01-19": "Winterferien", "2027-01-20": "Winterferien" };
-  const kept = (starts: string[], rows: string[], page = "") =>
-    stillListed(
-      starts.map((start) => ({ start: `2027-${start}` })),
-      rows,
-      { isOff: saysOff(page), freeDays: HOLIDAYS },
-    ).map((d) => d.start.slice(5));
-  const THREE = ["01-12T09:00", "01-19T09:00", "01-26T09:00"];
-  const WITHOUT_SECOND = ["01-12T09:00", "01-26T09:00"];
-  const LIST = ["12.1.2027, 9 Uhr", "19.1.2027, 9 Uhr", "26.1.2027, 9 Uhr"];
-
-  it("der Beginn steht beim Tag, darunter oder über der ganzen Liste, auch als Zeitpunkt in UTC", () => {
-    expect(kept(THREE, LIST)).toEqual(THREE);
-    expect(kept(THREE, ["Baby", "12.1.", "9 Uhr", "19.1.", "9 Uhr", "26.1.", "9 Uhr"])).toEqual(THREE);
-    expect(kept(THREE, ["Babyrunde, dienstags 9 Uhr", "12.1.", "19.1.", "26.1."])).toEqual(THREE);
-    expect(kept(["01-19T16:30"], ['"start": "2027-01-19T15:30:00Z"'])).toEqual(["01-19T16:30"]);
-  });
-
-  it("das Ende einer Spanne, die Uhrzeit des Nachbarn und ein anderer Tag belegen nichts", () => {
-    expect(kept(["01-12T10:00", "01-13T09:00"], ["12.1.2027, 9–10 Uhr"])).toEqual([]);
-    expect(kept(THREE, ["12.1.", "9 Uhr", "19.1.", "11 Uhr", "26.1.", "9 Uhr"])).toEqual(WITHOUT_SECOND);
-  });
-
-  it("eine Absage mit Tag geht vor, in seinen Zeilen und überall auf der Seite", () => {
-    for (const off of [
-      "19.1. entfällt",
-      "Der 19.1. ist verschoben",
-      "Kein Kurs am 19.1.",
-      "Pause 18.1.–22.1.",
-      "Am 19.1. muss die Babyrunde leider ausfallen",
-      "Ausfall am 19.1.",
-      "Absage: 19.1.",
-    ]) {
-      expect(kept(THREE, [...LIST, off]), off).toEqual(WITHOUT_SECOND);
-      expect(kept(THREE, LIST, off), off).toEqual(WITHOUT_SECOND);
-    }
-    expect(kept(THREE, LIST, "Kein Kurs am 2.2.")).toEqual(THREE);
-    // Welcher Tag gemeint ist, bleibt hier offen: Dann gilt die Antwort allein
-    expect(kept(THREE, ["12.1., 19.1. (entfällt), 26.1.2027, 9 Uhr"])).toEqual([]);
-  });
-
-  it("ohne Tag gilt sie für den Termin daneben, für die Ferien, die sie nennt, oder für alle", () => {
-    for (const off of ["Entfällt!", "fällt leider aus", "Dieser Termin ist leider abgesagt"])
-      expect(kept(THREE, ["12.1.2027, 9 Uhr", "Babyrunde", "19.1.2027, 9 Uhr", off]), off).toEqual(["01-12T09:00"]);
-    expect(kept(THREE, [...LIST, "In den Winterferien findet die Babyrunde nicht statt"])).toEqual(WITHOUT_SECOND);
-    expect(kept(THREE, [...LIST, "Im Januar entfallen alle Termine"])).toEqual([]);
   });
 });
