@@ -18,6 +18,366 @@
    "failingSince": "2026-12-28T23:04:11+01:00",
    "klasse": "voruebergehend",
    "klasseSince": "2026-12-28T23:04:11+01:00"
+  },
+  "seite:https://aquagym-duesseldorf.de/Bambini-Kurse/": {
+   "events": [
+    {
+     "providerId": "aqua-gym-duesseldorf",
+     "venueId": "aqua-gym-duesseldorf",
+     "title": "Bambini-Kurs Mo 16:15 (ab 20 Monaten)",
+     "summary": "Gemeinsames Wassererlebnis für Eltern und Kleinkinder ab etwa 20 Monaten in rund 31 °C warmem Wasser. Schwimmwindel, Badebekleidung und Handtuch mitbringen, etwa 10–15 Minuten vorher da sein.",
+     "category": "wasser",
+     "topics": [
+      "kleinkindschwimmen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://aquagym-duesseldorf.de/Bambini-Kurse/",
+     "sourceUrl": "https://aquagym-duesseldorf.de/Bambini-Kurse/",
+     "age": {
+      "minMonths": 20,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung über den Buchungskalender"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "16:15",
+      "from": "2027-01-11"
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "aqua-gym-duesseldorf",
+     "venueId": "aqua-gym-duesseldorf",
+     "title": "Bambini-Kurs Mo 17:00 (ab 20 Monaten)",
+     "summary": "Gemeinsames Wassererlebnis für Eltern und Kleinkinder ab etwa 20 Monaten in rund 31 °C warmem Wasser. Schwimmwindel, Badebekleidung und Handtuch mitbringen, etwa 10–15 Minuten vorher da sein.",
+     "category": "wasser",
+     "topics": [
+      "kleinkindschwimmen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://aquagym-duesseldorf.de/Bambini-Kurse/",
+     "sourceUrl": "https://aquagym-duesseldorf.de/Bambini-Kurse/",
+     "age": {
+      "minMonths": 20,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung über den Buchungskalender"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "17:00",
+      "from": "2027-01-11"
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "aqua-gym-duesseldorf",
+     "venueId": "aqua-gym-duesseldorf",
+     "title": "Bambini-Kurs So 9:00 (ab 20 Monaten)",
+     "summary": "Gemeinsames Wassererlebnis für Eltern und Kleinkinder ab etwa 20 Monaten in rund 31 °C warmem Wasser. Schwimmwindel, Badebekleidung und Handtuch mitbringen, etwa 10–15 Minuten vorher da sein.",
+     "category": "wasser",
+     "topics": [
+      "kleinkindschwimmen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://aquagym-duesseldorf.de/Bambini-Kurse/",
+     "sourceUrl": "https://aquagym-duesseldorf.de/Bambini-Kurse/",
+     "age": {
+      "minMonths": 20,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung über den Buchungskalender"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "SU"
+      ],
+      "start": "09:00",
+      "from": "2027-01-10"
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "aqua-gym-duesseldorf",
+     "venueId": "aqua-gym-duesseldorf",
+     "title": "Bambini-Kurs So 10:00 (ab 20 Monaten)",
+     "summary": "Gemeinsames Wassererlebnis für Eltern und Kleinkinder ab etwa 20 Monaten in rund 31 °C warmem Wasser. Schwimmwindel, Badebekleidung und Handtuch mitbringen, etwa 10–15 Minuten vorher da sein.",
+     "category": "wasser",
+     "topics": [
+      "kleinkindschwimmen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://aquagym-duesseldorf.de/Bambini-Kurse/",
+     "sourceUrl": "https://aquagym-duesseldorf.de/Bambini-Kurse/",
+     "age": {
+      "minMonths": 20,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung über den Buchungskalender"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "SU"
+      ],
+      "start": "10:00",
+      "from": "2027-01-10"
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "aqua-gym-duesseldorf",
+     "venueId": "aqua-gym-duesseldorf",
+     "title": "AQUA SPAß mit PAPA Sa 8:15",
+     "summary": "Gemeinsames Wasserspiel für Papa und Kleinkind in rund 31 °C warmem Wasser. Schwimmwindel, Badebekleidung und Handtuch mitbringen, etwa 10–15 Minuten vorher da sein.",
+     "category": "wasser",
+     "topics": [
+      "kleinkindschwimmen",
+      "vaeter"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://aquagym-duesseldorf.de/Bambini-Kurse/",
+     "sourceUrl": "https://aquagym-duesseldorf.de/Bambini-Kurse/",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung über den Buchungskalender"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "SA"
+      ],
+      "start": "08:15",
+      "from": "2027-01-09"
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "aqua-gym-duesseldorf",
+     "venueId": "aqua-gym-duesseldorf",
+     "title": "AQUA SPAß mit PAPA Sa 9:00",
+     "summary": "Gemeinsames Wasserspiel für Papa und Kleinkind in rund 31 °C warmem Wasser. Schwimmwindel, Badebekleidung und Handtuch mitbringen, etwa 10–15 Minuten vorher da sein.",
+     "category": "wasser",
+     "topics": [
+      "kleinkindschwimmen",
+      "vaeter"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://aquagym-duesseldorf.de/Bambini-Kurse/",
+     "sourceUrl": "https://aquagym-duesseldorf.de/Bambini-Kurse/",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung über den Buchungskalender"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "SA"
+      ],
+      "start": "09:00",
+      "from": "2027-01-09"
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "aqua-gym-duesseldorf",
+     "venueId": "aqua-gym-duesseldorf",
+     "title": "AQUA SPAß mit PAPA Sa 10:00",
+     "summary": "Gemeinsames Wasserspiel für Papa und Kleinkind in rund 31 °C warmem Wasser. Schwimmwindel, Badebekleidung und Handtuch mitbringen, etwa 10–15 Minuten vorher da sein.",
+     "category": "wasser",
+     "topics": [
+      "kleinkindschwimmen",
+      "vaeter"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://aquagym-duesseldorf.de/Bambini-Kurse/",
+     "sourceUrl": "https://aquagym-duesseldorf.de/Bambini-Kurse/",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung über den Buchungskalender"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "SA"
+      ],
+      "start": "10:00",
+      "from": "2027-01-09"
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    }
+   ],
+   "inputHash": "2118f7d75fc58e347395ef75a6f35ffcaf12acb02e0941fc356403d421d0bf03",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T06:20:12+01:00",
+   "changedAt": "2027-01-01T06:20:12+01:00",
+   "read": {
+    "whole": "2027-01-01T06:20:12+01:00",
+    "until": "2028-01-01",
+    "excerpt": "ef5d413c04b8d4da",
+    "lines": "3nOhIlwB7KFTLKbwV1ICSNfvpzXG3jiCKzJnXU33L-G79Ft4F9ZGZvNF-DMmYyLDGwpKYbei9RL7BKpVrwgwotW9LkH5nwG54ylOl-VDljOyJUdv_VBQiaqBDMoBufU0YR4ThfrUjTWzPuZqLoWCKtjbTc0heQWWBKtwP8auSkTcFT56wHhmYktgxY1PhdNnsX720Z56wHhmYktgxYwuECyhSkTcFT56wHhmYktgxY1PhdNnsX720Z56wHhmYktgxYdsk60VSkTcFT56wHhmYktgxY1PhdNnsX720Z56wHhmYktgxYsVxNqoa1HUMd56wHhmYktgxY1PhdNnsX720Z56wHhmYktgxYWBXd8fSkTcFT56wHhmYktgxY1PhdNn5in6ZZ56wHhm8VNDkii9xlbh0Ho0rwsEdlnHTNT4caeQWWBK8EAL2YcNl6cXKHXza1yfQueKDMoBufU0YR4T-BhYYBjIGC0rF1B9z4N2InUtbppcjTuKYFGS9iT88Nhq5PHvczFJKOZdFX2mMl7s-dmFa3Qz-1gH-XJWortK------U4O958p0QjkttfcYUY------------ifGU2eo7i3m6mW2qu8E8_uY5p0QjkttfcYUYe-dc7X------9rL_OfL65vswqih9ttNqjEmUqrK4he1B9bSXutV-94",
+    "days": "28,36,44,52,60",
+    "at": [
+     "4-6,13-18,26",
+     "4-6,13-18,26",
+     "4-5,7-9,13-18,26",
+     "4-5,7-9,13-18,26",
+     "4,10-11,13-18,26",
+     "4,10-11,13-18,26",
+     "4,10-11,13-18,26"
+    ],
+    "other": {
+     "kein-kinderangebot": "25,27-74",
+     "ohne-termin": "19"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
+  }
+ },
+ "asked": {
+  "6pjm65a0": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "fD-mrikWUEui"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "fD-mrikWUEui"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "fD-mrikWUEui"
+   }
+  },
+  "6y9irwyk": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "fD-mrikWUEui"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "fD-mrikWUEui"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "fD-mrikWUEui"
+   }
+  },
+  "w1cg9exe": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "fD-mrikWUEui"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "fD-mrikWUEui"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "fD-mrikWUEui"
+   }
+  },
+  "d2hk0jns": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "fD-mrikWUEui"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "fD-mrikWUEui"
+   }
+  },
+  "2r023x3c": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "fD-mrikWUEui"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "fD-mrikWUEui"
+   }
+  },
+  "fn9bj7g9": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "fD-mrikWUEui"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "fD-mrikWUEui"
+   }
+  },
+  "fe5tbyzs": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "fD-mrikWUEui"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "fD-mrikWUEui"
+   }
   }
  }
 }

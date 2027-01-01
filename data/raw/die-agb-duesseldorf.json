@@ -194,7 +194,7 @@
    "inputHash": "72f68fb356cd6e34141c56ab3bebfa9dddea32954b9388b6c431f6eb2d2b7007",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T03:02:19+01:00",
+   "checkedAt": "2027-01-01T06:20:12+01:00",
    "changedAt": "2027-01-01T03:02:19+01:00",
    "read": {
     "whole": "2026-12-29T03:29:32+01:00",
@@ -643,7 +643,7 @@
    "inputHash": "821ea645f29d91da3745d82b2619f4bdeec1763ddaacda7501c19c08ced97212",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T03:02:19+01:00",
+   "checkedAt": "2027-01-01T06:20:12+01:00",
    "changedAt": "2026-12-29T03:29:32+01:00",
    "read": {
     "whole": "2026-12-29T03:29:32+01:00",
@@ -669,6 +669,147 @@
     }
    },
    "partsHash": "da9d3a86366471fd2c28f1fcd8eea34cec0654e2d38dac7bbe38c99f92a0d074"
+  },
+  "seite:https://www.die-agb.de/event_listing_category/aktiv-60-plus/": {
+   "events": [
+    {
+     "providerId": "die-agb-duesseldorf",
+     "venueId": "die-agb-duesseldorf",
+     "title": "Café für Alleinerziehende",
+     "summary": "Offener Treffpunkt für alleinerziehende Mütter und Väter zum Austausch und zur Auszeit. Angaben zum Alter der Kinder fehlen.",
+     "category": "treffs-cafes",
+     "topics": [
+      "elterncafe",
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.die-agb.de/event_listing_category/aktiv-60-plus/",
+     "sourceUrl": "https://www.die-agb.de/event_listing_category/aktiv-60-plus/",
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Ohne Anmeldung"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-07T10:00",
+        "end": "2027-01-07T12:00"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "unpassend",
+      "on": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "die-agb-duesseldorf",
+     "venueId": "die-agb-duesseldorf",
+     "title": "Familienfrühstück",
+     "summary": "Gemeinsames Frühstück mit Buffet und Livemusik für Familien, Raum für Begegnung und Austausch.",
+     "category": "treffs-cafes",
+     "topics": [
+      "elterncafe",
+      "elterntreff"
+     ],
+     "format": "einmalig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.die-agb.de/event_listing_category/aktiv-60-plus/",
+     "sourceUrl": "https://www.die-agb.de/event_listing_category/aktiv-60-plus/",
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Ohne Anmeldung angegeben nicht, Anmeldung bei Bedarf prüfen"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-10T10:30",
+        "end": "2027-01-10T13:30"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "unpassend",
+      "on": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "die-agb-duesseldorf",
+     "venueId": "die-agb-duesseldorf",
+     "title": "griffbereitMINI Sprachbildung (Babys im ersten Lebensjahr)",
+     "summary": "Impulse zu alltagsintegrierter Sprachbildung und Mehrsprachigkeit für Familien mit Babys, mit Begleitung beim Übergang in eine Griffbereit-Gruppe.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "eltern-kind-gruppe",
+      "mehrsprachig"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.die-agb.de/event_listing_category/aktiv-60-plus/",
+     "sourceUrl": "https://www.die-agb.de/event_listing_category/aktiv-60-plus/",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung über Formular"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-11T09:00",
+        "end": "2027-01-11T10:30"
+       },
+       {
+        "start": "2027-01-18T09:00",
+        "end": "2027-01-18T10:30"
+       },
+       {
+        "start": "2027-01-25T09:00",
+        "end": "2027-01-25T10:30"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    }
+   ],
+   "inputHash": "9b3cdeee8e06ab0b3d0944a5fc904ddda20c3109f3d053d250bc5419dd5396a9",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T06:20:12+01:00",
+   "changedAt": "2027-01-01T06:20:12+01:00",
+   "read": {
+    "whole": "2027-01-01T06:20:12+01:00",
+    "until": "2028-01-01",
+    "excerpt": "84058b287920cad7",
+    "lines": "ZC-JL0wB7KFTWPX0euAiP9SDCX3AiWCX3AiWzbTuKuOuuzHGCX3AiWZhXrUbk424yfw6e25Rk424yfw6e25RCX3AiWfx-yJ-mtmnAurY-0xzUfffQYTeIy6aZhXrUbk424yfw6e25RCX3AiW6JHh-n4doqCqmtmnAuTeIy6ajr961sCtb2srrY-0xzUfffQYtwP8au55JwR9wuECyhPSqbxpdsk60V9tMBMpsVxNqoWZQzAiWBXd8fWpRMjBfCKq2CaJkhc7pZhFklEphGNza4ayc_velfpN1HNeOiTgdAhWSyJ3d97y0Sfe5_bAEXCX3AiWCX3AiWIzvQd7mtmnAuCtb2sreQJpm-dwN7xfdwN7xfAkXk2ZJonn-PuO3l-CLGJCMsGVgeJ9SkTcFTmTyT7ymTyT7y0OA0AomtmnAuTXTLyPT8grJqeFrHldeFrHldkkSBlakYBc2i3PehETa1HUMdP9ujXwhSeoke5in6ZZsX720ZRSNUDxTslZn8eFrHldeFrHldXKDdT4kYBc2i3PehETlADxsh9co490b0tmEhMT8OZMMT8OZMXdGJw2kYBc2iz4Mmu4eF8-x-U1-jDXwjVgaet6Voc8eFrHldeFrHldry4PqIkYBc2i3PehETX5xKsIZwZxzZWeGXBtNRNaqmYktgxY6x4z6Kjbce0ojbce0oXqoGQo36XPWO",
+    "days": "33-46",
+    "at": [
+     "59-64",
+     "68-72",
+     "74-78,86-90,103-107"
+    ],
+    "other": {
+     "ab-3": "94-98",
+     "kein-kinderangebot": "3-58"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
   }
  },
  "asked": {
@@ -755,6 +896,20 @@
     "on": "2027-01-01",
     "text": "OqbTpCbJkPtX"
    }
+  },
+  "l5l23u68": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "QDXBbUGK6do9"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "QDXBbUGK6do9"
+   }
   }
+ },
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "nirgends"
  }
 }

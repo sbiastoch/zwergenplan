@@ -253,7 +253,7 @@
    "inputHash": "bad5604cde710cb3b92f195fa8c0d8bc30a9eb9cb43c9c2379b42b201251caf6",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T03:02:19+01:00",
+   "checkedAt": "2027-01-01T06:20:12+01:00",
    "changedAt": "2026-12-28T23:04:11+01:00",
    "read": {
     "whole": "2026-12-28T23:04:11+01:00",
@@ -271,6 +271,294 @@
     ]
    },
    "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+  },
+  "seite:https://www.baeder-duesseldorf.de/": {
+   "events": [
+    {
+     "providerId": "baeder-duesseldorf",
+     "venueId": "baeder-duesseldorf",
+     "title": "Baby-Spa in der Strand-Sauna (Düsselstrand)",
+     "summary": "Vormittägliches Baby-Spa in der Strand-Sauna des Freizeitbads Düsselstrand. Die Startseite nennt weder eine Altersangabe noch Anmeldedetails.",
+     "category": "wasser",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.baeder-duesseldorf.de/",
+     "sourceUrl": "https://www.baeder-duesseldorf.de/",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung oder Buchung ist auf der Startseite nicht beschrieben"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-19T10:30",
+        "end": "2027-01-19T13:00"
+       },
+       {
+        "start": "2027-02-02T10:30",
+        "end": "2027-02-02T13:00"
+       },
+       {
+        "start": "2027-02-16T10:30",
+        "end": "2027-02-16T13:00"
+       },
+       {
+        "start": "2027-03-02T10:30",
+        "end": "2027-03-02T13:00"
+       },
+       {
+        "start": "2027-03-16T10:30",
+        "end": "2027-03-16T13:00"
+       },
+       {
+        "start": "2027-04-06T10:30",
+        "end": "2027-04-06T13:00"
+       },
+       {
+        "start": "2027-04-20T10:30",
+        "end": "2027-04-20T13:00"
+       },
+       {
+        "start": "2027-05-04T10:30",
+        "end": "2027-05-04T13:00"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    }
+   ],
+   "inputHash": "6fc9785b2091372375c49c5f030c466a5e5263c9ce1232597471369fc0671750",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T06:20:12+01:00",
+   "changedAt": "2027-01-01T06:20:12+01:00",
+   "read": {
+    "whole": "2027-01-01T06:20:12+01:00",
+    "until": "2028-01-01",
+    "excerpt": "d4c54c945e9b0719",
+    "lines": "yP4g4UwB7KFTBaWQJiejXd4NINqA_Bm8KwkIz_Jgy5qF4Y0UCIbxBW-Vv32bqF4Y0UnGCuKiv7huFXqF4Y0U_YJ9KJmrL6RgkH2_1QxRBQKWFuuAprwegEDYt5GlaGS-8r_MLZEsQLg0QeKL2nMdNJt5GlaGKcbSTJg0QeKL2nMdNJt5GlaGyomhI4g0QeKL2nMdNJt5GlaGxmKnhZg0QeKL2nMdNJt5GlaGoFMWC9g0QeKL2nMdNJt5GlaGVIyzaOg0QeKL2nMdNJt5GlaGggdMNMg0QeKL2nMdNJt5GlaGrEzgkmg0QeKL2nMdNJt5GlaGLe93MEg0QeKL2nMdNJt5GlaG8BixvRg0QeKL2nMdNJt5GlaG2bHhPz0uPFXvoLN9AJ5ZPPJ64lnYsKTejmoMtwMpzOLtMkncs9bYuCLtMknckH2_1QS-8r_MyomhI4xmKnhZoFMWC9rEzgkmLe93ME8BixvRvhPBO1XELfw-t0ipGaKCAhaIbXdTfnQyiAyK4ro_vg42ouVa9w6k0PzIgzj64ro_vgZzdRDIqF4Y0URHRbFABILHVp8Trt5E4KP5vVE3BzIhLJPLQeOD7zaSyUagE1eAC6IPAz8NC0F366Xh_CeOP-qF4Y0UsTfZ75T0IFZMqF4Y0UCeFMM58Xh6CIqF4Y0UObOdIOqcgjW0qF4Y0Uk9qRJ9k35WADqF4Y0U9hSIjSx3BXjZqF4Y0UCeFMM5GB4PX2qF4Y0U9hSIjSCMmbeMqF4Y0UsTfZ75F5f5O6qF4Y0UF366XhB_IAQTqF4Y0Uk9qRJ9f_620IqF4Y0U9hSIjSekhHVpqF4Y0UCeFMM53yLKx1qF4Y0U9hSIjS8j-CxSqF4Y0UsTfZ75MQvL36qF4Y0UF366XhHGAcpLqF4Y0UObOdIO5_3fJhqF4Y0Uk9qRJ9OkcYhSqF4Y0U9hSIjS19BxBKqF4Y0U9hSIjSy39-x3qF4Y0UF366XhY3WXeyqF4Y0UsTfZ756DjMsVqF4Y0Uk9qRJ9x3dLakqF4Y0U9hSIjSKxLJ1IqF4Y0U9hSIjSIzjzqOqF4Y0UF366XhQcUNcmqF4Y0Uk9qRJ9INygd9qF4Y0Uk9qRJ9SXEUWxqF4Y0UJz4hQo",
+    "at": [
+     "119-121,125-127,137-139,143-145,158-163,173-178"
+    ],
+    "other": {
+     "kein-kinderangebot": "9-11,15-93,104-118,122-124,128-136,140-142,146-157,164-172,179-187"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
+  }
+ },
+ "added": {
+  "mo83qyp2": {
+   "price": {
+    "value": {
+     "price": "20,00 € pro Begleitperson (inkl. Baby), Tickets vor Ort an der Kasse buchbar"
+    },
+    "url": "https://www.baeder-duesseldorf.de/veranstaltungen/baby-spa/",
+    "keys": [
+     "Sm8Nji"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T06:25:27+01:00"
+   },
+   "age": {
+    "value": {
+     "minMonths": 4,
+     "maxMonths": 24
+    },
+    "url": "https://www.baeder-duesseldorf.de/veranstaltungen/baby-spa/",
+    "keys": [
+     "srSPvT"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T06:25:27+01:00"
+   }
+  },
+  "5qimgubo": {
+   "price": {
+    "value": {
+     "price": "20,00 € pro Begleitperson (inkl. Baby), Tickets vor Ort an der Kasse buchbar"
+    },
+    "url": "https://www.baeder-duesseldorf.de/veranstaltungen/baby-spa/",
+    "keys": [
+     "Sm8Nji"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T06:25:27+01:00"
+   },
+   "age": {
+    "value": {
+     "minMonths": 4,
+     "maxMonths": 24
+    },
+    "url": "https://www.baeder-duesseldorf.de/veranstaltungen/baby-spa/",
+    "keys": [
+     "srSPvT"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T06:25:27+01:00"
+   }
+  },
+  "1awanq4j": {
+   "price": {
+    "value": {
+     "price": "20,00 € pro Begleitperson (inkl. Baby), Tickets vor Ort an der Kasse buchbar"
+    },
+    "url": "https://www.baeder-duesseldorf.de/veranstaltungen/baby-spa/",
+    "keys": [
+     "Sm8Nji"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T06:25:27+01:00"
+   },
+   "age": {
+    "value": {
+     "minMonths": 4,
+     "maxMonths": 24
+    },
+    "url": "https://www.baeder-duesseldorf.de/veranstaltungen/baby-spa/",
+    "keys": [
+     "srSPvT"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T06:25:27+01:00"
+   }
+  },
+  "h04d3vlp": {
+   "price": {
+    "value": {
+     "price": "20,00 € pro Begleitperson (inkl. Baby), Tickets vor Ort an der Kasse buchbar"
+    },
+    "url": "https://www.baeder-duesseldorf.de/veranstaltungen/baby-spa/",
+    "keys": [
+     "Sm8Nji"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T06:25:27+01:00"
+   },
+   "age": {
+    "value": {
+     "minMonths": 4,
+     "maxMonths": 24
+    },
+    "url": "https://www.baeder-duesseldorf.de/veranstaltungen/baby-spa/",
+    "keys": [
+     "srSPvT"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T06:25:27+01:00"
+   }
+  },
+  "bcd1mn1d": {
+   "price": {
+    "value": {
+     "price": "20,00 € pro Begleitperson (inkl. Baby), Tickets vor Ort an der Kasse buchbar"
+    },
+    "url": "https://www.baeder-duesseldorf.de/veranstaltungen/baby-spa/",
+    "keys": [
+     "Sm8Nji"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T06:25:27+01:00"
+   },
+   "age": {
+    "value": {
+     "minMonths": 4,
+     "maxMonths": 24
+    },
+    "url": "https://www.baeder-duesseldorf.de/veranstaltungen/baby-spa/",
+    "keys": [
+     "srSPvT"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T06:25:27+01:00"
+   }
+  },
+  "2vfspxyt": {
+   "price": {
+    "value": {
+     "price": "20,00 € pro Begleitperson (inkl. Baby), Tickets vor Ort an der Kasse buchbar"
+    },
+    "url": "https://www.baeder-duesseldorf.de/veranstaltungen/baby-spa/",
+    "keys": [
+     "Sm8Nji"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T06:25:27+01:00"
+   },
+   "age": {
+    "value": {
+     "minMonths": 4,
+     "maxMonths": 24
+    },
+    "url": "https://www.baeder-duesseldorf.de/veranstaltungen/baby-spa/",
+    "keys": [
+     "srSPvT"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T06:25:27+01:00"
+   }
+  },
+  "ewxe5c68": {
+   "price": {
+    "value": {
+     "price": "20,00 € pro Begleitperson (inkl. Baby), Tickets vor Ort an der Kasse buchbar"
+    },
+    "url": "https://www.baeder-duesseldorf.de/veranstaltungen/baby-spa/",
+    "keys": [
+     "Sm8Nji"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T06:25:27+01:00"
+   },
+   "age": {
+    "value": {
+     "minMonths": 4,
+     "maxMonths": 24
+    },
+    "url": "https://www.baeder-duesseldorf.de/veranstaltungen/baby-spa/",
+    "keys": [
+     "srSPvT"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T06:25:27+01:00"
+   }
+  },
+  "g9vv3bpc": {
+   "price": {
+    "value": {
+     "price": "20,00 € pro Begleitperson (inkl. Baby), Tickets vor Ort an der Kasse buchbar"
+    },
+    "url": "https://www.baeder-duesseldorf.de/veranstaltungen/baby-spa/",
+    "keys": [
+     "Sm8Nji"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T06:25:27+01:00"
+   },
+   "age": {
+    "value": {
+     "minMonths": 4,
+     "maxMonths": 24
+    },
+    "url": "https://www.baeder-duesseldorf.de/veranstaltungen/baby-spa/",
+    "keys": [
+     "srSPvT"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T06:25:27+01:00"
+   }
   }
  },
  "asked": {
@@ -315,6 +603,130 @@
     "on": "2027-01-01",
     "text": "_hpWHwCo4Tyt"
    }
+  },
+  "mo83qyp2": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "gwux22uQ1iPh"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "gwux22uQ1iPh"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "gwux22uQ1iPh"
+   }
+  },
+  "5qimgubo": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "gwux22uQ1iPh"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "gwux22uQ1iPh"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "gwux22uQ1iPh"
+   }
+  },
+  "1awanq4j": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "gwux22uQ1iPh"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "gwux22uQ1iPh"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "gwux22uQ1iPh"
+   }
+  },
+  "h04d3vlp": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "gwux22uQ1iPh"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "gwux22uQ1iPh"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "gwux22uQ1iPh"
+   }
+  },
+  "bcd1mn1d": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "gwux22uQ1iPh"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "gwux22uQ1iPh"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "gwux22uQ1iPh"
+   }
+  },
+  "2vfspxyt": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "gwux22uQ1iPh"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "gwux22uQ1iPh"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "gwux22uQ1iPh"
+   }
+  },
+  "ewxe5c68": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "gwux22uQ1iPh"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "gwux22uQ1iPh"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "gwux22uQ1iPh"
+   }
+  },
+  "g9vv3bpc": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "gwux22uQ1iPh"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "gwux22uQ1iPh"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "gwux22uQ1iPh"
+   }
   }
+ },
+ "factPages": [
+  {
+   "url": "https://www.baeder-duesseldorf.de/veranstaltungen/baby-spa/",
+   "kind": "html",
+   "since": "2027-01-01",
+   "used": "2027-01-01"
+  }
+ ],
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "gefunden"
  }
 }
