@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T18:12:21+01:00",
+  "generatedAt": "2027-01-01T21:32:37+01:00",
   "horizon": {
     "from": "2027-01-01",
     "to": "2028-01-01"
@@ -14766,7 +14766,6 @@
       "format": "regelmaessig",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "13 € pro Kurseinheit (zzgl. einmalig 8 € für Socken bei erster Teilnahme)",
       "availability": {
         "status": "unbekannt",
         "note": "Buchung online über kikudoo; ist gerade kein Kurs online, Warteliste",
@@ -14774,10 +14773,6 @@
       },
       "url": "https://www.kikudoo.com/nappydancers-happydancers-mit-katharina-in-oldenburg",
       "sourceUrl": "https://www.kikudoo.com/nappydancers-happydancers-mit-katharina-in-oldenburg",
-      "age": {
-        "minMonths": 18,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-05T15:30:00+01:00",
@@ -15222,7 +15217,12 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2027-01-01T18:12:21+01:00"
+      "listedAt": "2027-01-01T18:12:21+01:00",
+      "price": "13 € pro Kurseinheit (zzgl. einmalig 8 € für Socken bei erster Teilnahme)",
+      "age": {
+        "minMonths": 18,
+        "maxMonths": 36
+      }
     },
     {
       "id": "kvjbe4zk",
@@ -15351,6 +15351,79 @@
       }
     },
     {
+      "id": "2kpo10rl",
+      "providerId": "olantis-schwimmschule-olantis-huntebad-sportwelt",
+      "venueId": "olantis-schwimmschule-olantis-huntebad-sportwelt",
+      "title": "Babyschwimmen Fr 11:00, Start 19.03. (4–12 Monate)",
+      "summary": "Wassergewöhnung für Babys von 4 bis 12 Monaten zusammen mit einem Elternteil im extra erwärmten Becken. Die Einheiten dauern 45 Minuten.",
+      "category": "wasser",
+      "topics": [
+        "babyschwimmen"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "116,00 € (inkl. Eintrittspreis)",
+      "registrationWindow": {
+        "opens": "2027-01-22T10:00:00+01:00"
+      },
+      "availability": {
+        "status": "frei",
+        "note": "15 freie Plätze",
+        "checkedAt": "2027-01-01T21:28:38+01:00"
+      },
+      "url": "https://buchung.olantis.com/de/course_blocks/details/6456/",
+      "sourceUrl": "https://buchung.olantis.com/de/bookings/block_list/course_id/19/",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 12
+      },
+      "sessions": [
+        {
+          "start": "2027-03-19T11:00:00+01:00",
+          "end": "2027-03-19T11:45:00+01:00"
+        },
+        {
+          "start": "2027-04-02T11:00:00+02:00",
+          "end": "2027-04-02T11:45:00+02:00"
+        },
+        {
+          "start": "2027-04-09T11:00:00+02:00",
+          "end": "2027-04-09T11:45:00+02:00"
+        },
+        {
+          "start": "2027-04-16T11:00:00+02:00",
+          "end": "2027-04-16T11:45:00+02:00"
+        },
+        {
+          "start": "2027-04-23T11:00:00+02:00",
+          "end": "2027-04-23T11:45:00+02:00"
+        },
+        {
+          "start": "2027-04-30T11:00:00+02:00",
+          "end": "2027-04-30T11:45:00+02:00"
+        },
+        {
+          "start": "2027-05-07T11:00:00+02:00",
+          "end": "2027-05-07T11:45:00+02:00"
+        },
+        {
+          "start": "2027-05-14T11:00:00+02:00",
+          "end": "2027-05-14T11:45:00+02:00"
+        },
+        {
+          "start": "2027-05-21T11:00:00+02:00",
+          "end": "2027-05-21T11:45:00+02:00"
+        },
+        {
+          "start": "2027-05-28T11:00:00+02:00",
+          "end": "2027-05-28T11:45:00+02:00"
+        }
+      ],
+      "endKnown": true,
+      "listedAt": "2027-01-01T21:32:37+01:00"
+    },
+    {
       "id": "3t4ni451",
       "providerId": "olantis-schwimmschule-olantis-huntebad-sportwelt",
       "venueId": "olantis-schwimmschule-olantis-huntebad-sportwelt",
@@ -15366,7 +15439,7 @@
       "availability": {
         "status": "warteliste",
         "note": "0 freie Plätze, Eintrag in die Warteliste möglich",
-        "checkedAt": "2027-01-01T10:41:55+01:00"
+        "checkedAt": "2027-01-01T21:28:38+01:00"
       },
       "url": "https://buchung.olantis.com/de/course_blocks/details/6099/",
       "sourceUrl": "https://buchung.olantis.com/de/bookings/block_list/course_id/19/",
@@ -15437,7 +15510,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung online",
-        "checkedAt": "2027-01-01T10:41:55+01:00"
+        "checkedAt": "2027-01-01T21:28:38+01:00"
       },
       "url": "https://olantis.com/sportwelt-schwimmen-lernen-familie/",
       "sourceUrl": "https://olantis.com/sportwelt-schwimmen-lernen-familie/",
@@ -15489,13 +15562,11 @@
         },
         {
           "start": "2027-03-24T09:15:00+01:00",
-          "end": "2027-03-24T10:00:00+01:00",
-          "maybeOff": "Osterferien"
+          "end": "2027-03-24T10:00:00+01:00"
         },
         {
           "start": "2027-03-31T09:15:00+02:00",
-          "end": "2027-03-31T10:00:00+02:00",
-          "maybeOff": "Osterferien"
+          "end": "2027-03-31T10:00:00+02:00"
         },
         {
           "start": "2027-04-07T09:15:00+02:00",
@@ -15686,7 +15757,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung online",
-        "checkedAt": "2027-01-01T10:41:55+01:00"
+        "checkedAt": "2027-01-01T21:28:38+01:00"
       },
       "url": "https://olantis.com/sportwelt-schwimmen-lernen-familie/",
       "sourceUrl": "https://olantis.com/sportwelt-schwimmen-lernen-familie/",
@@ -15738,13 +15809,11 @@
         },
         {
           "start": "2027-03-24T11:00:00+01:00",
-          "end": "2027-03-24T11:45:00+01:00",
-          "maybeOff": "Osterferien"
+          "end": "2027-03-24T11:45:00+01:00"
         },
         {
           "start": "2027-03-31T11:00:00+02:00",
-          "end": "2027-03-31T11:45:00+02:00",
-          "maybeOff": "Osterferien"
+          "end": "2027-03-31T11:45:00+02:00"
         },
         {
           "start": "2027-04-07T11:00:00+02:00",
@@ -15935,7 +16004,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung online",
-        "checkedAt": "2027-01-01T10:41:55+01:00"
+        "checkedAt": "2027-01-01T21:28:38+01:00"
       },
       "url": "https://olantis.com/sportwelt-schwimmen-lernen-familie/",
       "sourceUrl": "https://olantis.com/sportwelt-schwimmen-lernen-familie/",
@@ -15987,13 +16056,11 @@
         },
         {
           "start": "2027-03-24T15:15:00+01:00",
-          "end": "2027-03-24T16:00:00+01:00",
-          "maybeOff": "Osterferien"
+          "end": "2027-03-24T16:00:00+01:00"
         },
         {
           "start": "2027-03-31T15:15:00+02:00",
-          "end": "2027-03-31T16:00:00+02:00",
-          "maybeOff": "Osterferien"
+          "end": "2027-03-31T16:00:00+02:00"
         },
         {
           "start": "2027-04-07T15:15:00+02:00",
@@ -16184,7 +16251,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung online",
-        "checkedAt": "2027-01-01T10:41:55+01:00"
+        "checkedAt": "2027-01-01T21:28:38+01:00"
       },
       "url": "https://olantis.com/sportwelt-schwimmen-lernen-familie/",
       "sourceUrl": "https://olantis.com/sportwelt-schwimmen-lernen-familie/",
@@ -16236,13 +16303,11 @@
         },
         {
           "start": "2027-03-24T16:00:00+01:00",
-          "end": "2027-03-24T16:45:00+01:00",
-          "maybeOff": "Osterferien"
+          "end": "2027-03-24T16:45:00+01:00"
         },
         {
           "start": "2027-03-31T16:00:00+02:00",
-          "end": "2027-03-31T16:45:00+02:00",
-          "maybeOff": "Osterferien"
+          "end": "2027-03-31T16:45:00+02:00"
         },
         {
           "start": "2027-04-07T16:00:00+02:00",
@@ -16436,7 +16501,7 @@
       "availability": {
         "status": "frei",
         "note": "15 freie Plätze; Buchung ab 07.01.2027, 10:00",
-        "checkedAt": "2027-01-01T10:41:55+01:00"
+        "checkedAt": "2027-01-01T21:28:38+01:00"
       },
       "url": "https://buchung.olantis.com/de/course_blocks/details/6810/",
       "sourceUrl": "https://buchung.olantis.com/de/bookings/block_list/course_id/28/",
@@ -16506,7 +16571,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "ohne-anmeldung",
-        "checkedAt": "2027-01-01T10:41:55+01:00"
+        "checkedAt": "2027-01-01T21:28:38+01:00"
       },
       "url": "https://olantis.com/wp-content/uploads/2026/08/OLantis_Imagebroschur_48S_A5_11-2025_WEB.pdf",
       "sourceUrl": "https://olantis.com/wp-content/uploads/2026/08/OLantis_Imagebroschur_48S_A5_11-2025_WEB.pdf",

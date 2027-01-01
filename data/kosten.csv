@@ -184,3 +184,5 @@ datum,lauf,region,aufrufe,tokens_ein,tokens_aus,usd_schaetzung,abbruch,neue_anbi
 2027-01-01,pflege,vrr,398,10306638,2108623,14.8603,zeit,0,3
 2027-01-01,nacht,vrr,24,655277,162760,1.0847,,0,2
 2027-01-01,pflege,potsdam,0,0,0,0.0000,,0,0
+2027-01-01,pflege,oldenburg,860,28650231,848078,3.0792,zeit,0,1
+2027-01-01,nacht,oldenburg,5,122595,46969,0.0829,,0,1
