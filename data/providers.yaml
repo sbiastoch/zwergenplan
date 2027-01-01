@@ -3368,6 +3368,7 @@
   verified: 2027-01-01
   notes:
     - Gefunden bei der Durchsicht der Sportvereine im Landkreis Fürth, am 2027-01-01 gegen die Website geprüft.
+    - Die Website nennt keine Hausnummer der Sporthalle; die Lage ist die Mitte der Langenzenner Straße.
   venues:
     - id: sv-seukendorf
       name: Sporthalle SV Seukendorf
@@ -5491,7 +5492,7 @@
   notes:
     - Gefunden über die Vereinssuche des Landessportbunds NRW (Sportart Turnen), am 2027-01-01 gegen die Website geprüft.
   venues:
-    - id: hellerhofer-sv-ricarda-huch-strasse
+    - id: hellerhofer-sv
       name: Turnhalle Ricarda-Huch-Straße
       address: Ricarda-Huch-Straße 1, 40595 Düsseldorf
       district: Garath
@@ -5518,7 +5519,7 @@
   notes:
     - Gefunden über die Vereinssuche des Landessportbunds NRW (Sportart Turnen), am 2027-01-01 gegen die Website geprüft.
   venues:
-    - id: tsv-urdenbach-halle
+    - id: tsv-urdenbach-kidsclub
       name: TSV-Halle
       address: Kammerrathsfeldstraße 82, 40593 Düsseldorf
       district: Urdenbach
@@ -5546,7 +5547,7 @@
     - Gefunden über die Vereinssuche des Landessportbunds NRW (Sportart Turnen), am 2027-01-01 gegen die Website geprüft.
     - Alter laut Seite 0 bis 3 Jahre, sobald die Kinder sicher laufen, höchstens etwa 4 Jahre.
   venues:
-    - id: dsd-duesseldorf-sportanlage
+    - id: dsd-duesseldorf-eltern-kind-turnen
       name: Sportanlage des DSD
       address: Walter-Eucken-Straße 22, 40235 Düsseldorf
       district: Grafenberg
@@ -5559,7 +5560,7 @@
   url: https://www.garathersv.de/seite/387972/kinderturnen.html
   age:
     minMonths: 12
-    maxMonths: 72
+    maxMonths: 48
   programme:
     - url: https://www.garathersv.de/seite/387972/kinderturnen.html
       kind: html
@@ -5572,9 +5573,9 @@
   verified: 2027-01-01
   notes:
     - Gefunden über die Vereinssuche des Landessportbunds NRW (Sportart Turnen), am 2027-01-01 gegen die Website geprüft.
-    - Die Seite nennt zum Mutter- und Kindturnen kein Alter.
+    - Die Seite nennt zum Mutter- und Kindturnen kein Alter; 1 bis 4 Jahre ist eine Annahme nach vergleichbaren Gruppen.
   venues:
-    - id: garather-sv-stettiner-strasse
+    - id: garather-sv
       name: Turnhalle Stettiner Straße
       address: Stettiner Straße 98, 40595 Düsseldorf
       district: Garath
@@ -5601,7 +5602,7 @@
   notes:
     - Gefunden über die Vereinssuche des Landessportbunds NRW (Sportart Turnen), am 2027-01-01 gegen die Website geprüft.
   venues:
-    - id: tus-derendorf-essener-strasse
+    - id: tus-derendorf
       name: Turnhalle der KGS Essener Straße
       address: Essener Straße 1, 40476 Düsseldorf
       district: Derendorf
@@ -5632,7 +5633,7 @@
   notes:
     - Gefunden über die Vereinssuche des Landessportbunds NRW (Sportart Turnen), am 2027-01-01 gegen die Website geprüft.
   venues:
-    - id: tv-angermund-walter-rettinghausen-halle
+    - id: tv-angermund
       name: Walter-Rettinghausen-Halle
       address: Freiheitshagen 31, 40489 Düsseldorf
       district: Angermund
@@ -5660,7 +5661,7 @@
   notes:
     - Gefunden über die Vereinssuche des Landessportbunds NRW (Sportart Turnen), am 2027-01-01 gegen die Website geprüft.
   venues:
-    - id: sfd-75-itterschule
+    - id: sfd-75-duesseldorf-sued
       name: Turnhalle Itterschule
       address: Itterstraße 16, 40589 Düsseldorf
       district: Holthausen
@@ -7290,8 +7291,8 @@
   publicId: jb5maf50
   role: anbieter
   region: oldenburg
-  name: Stadtteiltreff Kreyenbrück (Gemeinwesenarbeit Stadt Oldenburg)
-  url: https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/51_Amt_fuer_Jugend_und_Familie/512_Jugend_Gemeinwesenarbeit/Gemeinwesenarbeit/Kreyenbrueck/Flyer_GWA_Kreyenbrueck_b.2026.pdf
+  name: Stadt Oldenburg – Café mit Kinderwagen, Griffbereit und Stadtteiltreff Kreyenbrück
+  url: https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html
   programme:
     - url: https://www.oldenburg.de/startseite/kultur/veranstaltungen/was-ist-los-in-oldenburg.html
       kind: html
@@ -7313,18 +7314,61 @@
     - url: https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html
       kind: html
       use: termine
+      hint: Alle Orte der Seite aufnehmen, auch die anderer Träger, je Ort und Wochentag ein Angebot. Nur was im Familienzentrum Osternburg (Gorch-Fock-Straße) stattfindet, weglassen.
       auto: 2027-01-01
   availability:
     shown: unbekannt
-  verified: 2026-12-29
+  verified: 2027-01-01
   notes:
     - "Entdeckt 2026-12-29 über suche:Familienbildungsstätte: https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/51_Amt_fuer_Jugend_und_Familie/512_Jugend_Gemeinwesenarbeit/Gemeinwesenarbeit/Kreyenbrueck/Flyer_GWA_Kreyenbrueck_b.2026.pdf – Der Stadtteiltreff Kreyenbrück veranstaltet selbst das „Café mit Kinderwagen“ für Eltern mit Kindern im ersten Lebensjahr und Eltern-Kind-Gruppen im Alter Postweg 1 in Oldenburg; die Termine stehen im städtischen Veranstaltungskalender."
+    - Die Cafés sind ein Angebot der Stadt an rund einem Dutzend Orten, oft mit einem Träger vor Ort. Die im Familienzentrum Osternburg stehen bei der Evangelischen Familien-Bildungsstätte.
+    - Die Lage am Kinderschutzbund (171 b) und am Dietrich-Bonhoeffer-Haus (163) ist die der Straße, der Geocoder kennt die Hausnummer nicht.
   venues:
     - id: stadtteiltreff-kreyenbrueck-gemeinwesenarbeit
       name: Stadtteiltreff Kreyenbrück
       address: Alter Postweg 1, 26133 Oldenburg
       district: Kreyenbrück
       geo: { lat: 53.0998245, lon: 8.2082212 }
+    - id: stadtteiltreff-kreyenbrueck-gemeinwesenarbeit-pfarrgemeindehaus-st-josef
+      name: Pfarrgemeindehaus St. Josef
+      address: Westerholtsweg, 26133 Oldenburg
+      district: Bümmerstede
+      geo: { lat: 53.0868512, lon: 8.2257232 }
+    - id: stadtteiltreff-kreyenbrueck-gemeinwesenarbeit-wehdestrasse-48
+      name: Jugendhilfezentrum Wehdestraße
+      address: Wehdestraße 48, 26123 Oldenburg
+      district: Donnerschwee
+      geo: { lat: 53.1487773, lon: 8.2406291 }
+    - id: stadtteiltreff-kreyenbrueck-gemeinwesenarbeit-kinderschutzbund
+      name: Kinderschutzbund Oldenburg
+      address: Donnerschweer Straße 171b, 26123 Oldenburg
+      district: Donnerschwee
+      geo: { lat: 53.1494829, lon: 8.229377 }
+    - id: stadtteiltreff-kreyenbrueck-gemeinwesenarbeit-dietrichsfeld
+      name: Stadtteiltreff Dietrichsfeld
+      address: Alexanderstraße 331, 26127 Oldenburg
+      district: Bürgerfelde
+      geo: { lat: 53.1694892, lon: 8.1975592 }
+    - id: stadtteiltreff-kreyenbrueck-gemeinwesenarbeit-dietrich-bonhoeffer-haus
+      name: Dietrich-Bonhoeffer-Haus (Kirchengemeinde Ofenerdiek)
+      address: Am Alexanderhaus 163, 26127 Oldenburg
+      district: Alexandersfeld
+      geo: { lat: 53.1857556, lon: 8.1998634 }
+    - id: stadtteiltreff-kreyenbrueck-gemeinwesenarbeit-freizeitstaette-osternburg
+      name: Freizeitstätte Osternburg
+      address: Kampstraße 22, 26135 Oldenburg
+      district: Osternburg
+      geo: { lat: 53.1323998, lon: 8.2323011 }
+    - id: stadtteiltreff-kreyenbrueck-gemeinwesenarbeit-maedchenhaus
+      name: Mädchenhaus Oldenburg
+      address: Alexanderstraße 65, 26121 Oldenburg
+      district: Ziegelhof
+      geo: { lat: 53.1525451, lon: 8.2108698 }
+    - id: stadtteiltreff-kreyenbrueck-gemeinwesenarbeit-kreativ-labor
+      name: "Kreativ:LABOR"
+      address: Bahnhofstraße 11, 26122 Oldenburg
+      district: Bahnhofsviertel
+      geo: { lat: 53.1425287, lon: 8.21985 }
 - id: awo-familientreff-krabbelkaefer-babelsberg
   publicId: zqj1yd1q
   role: anbieter
