@@ -12,6 +12,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { parse, stringify } from "yaml";
+import { z } from "zod";
 import { validateDataset } from "../../../src/domain/dataset.ts";
 import { shortId } from "../../../src/domain/ids.ts";
 import { inNetwork } from "../../../src/domain/regions.ts";
@@ -24,14 +25,17 @@ import { emptyState } from "../lib/discover-state.ts";
 import type { CallRecord, ExtractOutcome, Extractor, ExtractResult } from "../lib/extract.ts";
 import type { Judge, JudgeInput, JudgeResult, Verdict } from "../lib/judge.ts";
 import { type ProviderRaw, providerStatus, RawEvent } from "../lib/raw.ts";
-import { nightlyCommitMessage } from "../lib/report.ts";
+import { assessRun, nightlyCommitMessage } from "../lib/report.ts";
 import { RestingFile } from "../lib/resting.ts";
 import { planFetch } from "../lib/select.ts";
 import { okOutcome, unitOfInput } from "../lib/test-events.ts";
 import { watchFindings } from "../lib/watch.ts";
+import { fetchInputs } from "./fetch-inputs.ts";
 import { readCatalog, readPreviousOffers, readRaw, readRawDir } from "./files.ts";
 import type { AskGaps } from "./gaps.ts";
 import type { GeoOutcome } from "./geocode.ts";
+import { resetHttp } from "./http.ts";
+import { drive, manualClock } from "./manual-clock.ts";
 import { type NightlyReport, runBuildOnly, runNightly } from "./nightly.ts";
 import { fakeFetch } from "./test-fetch.ts";
 
@@ -431,6 +435,287 @@ describe("runNightly (Plan 0032, E5/E6)", () => {
     const r = await runNightly({ ...options(dirsOf, extractor), only: ["familientreff-beispiel"] });
     expect(Object.keys(r.results)).toEqual(["familientreff-beispiel"]);
     expect(seen).toEqual(["familientreff-beispiel"]);
+  });
+});
+
+describe("runNightly liest, sobald die schnellen Hosts fertig sind (Plan 0104, E12)", () => {
+  type Fetch = NonNullable<Parameters<typeof runNightly>[0]["fetch"]>;
+  type FetchOptions = NonNullable<Parameters<Fetch>[3]>;
+  const TREFF = "familientreff-beispiel";
+  /** Anbieter des Netzes in der Reihenfolge des Katalogs */
+  const idsIn = (dataDir: string) =>
+    planFetch(inNetwork(readCatalog(join(dataDir, "providers.yaml")), "vgn"), { today: TODAY }).providers.map(
+      (p) => p.id,
+    );
+
+  /**
+   * Abruf in zwei Lieferungen: Was `slow` heißt, kommt erst nach `finish` oder einem Abbruch. `last`: wie der Abruf dann
+   * ausgeht, sonst mit allen Seiten
+   */
+  const twoParts = (slow: readonly string[], last: (...args: Parameters<Fetch>) => ReturnType<Fetch> = fakeFetch()) => {
+    let finish = () => {};
+    const isDue = new Promise<void>((r) => {
+      finish = r;
+    });
+    const state: { opts?: FetchOptions } = {};
+    const keepAll = (plan: Parameters<Fetch>[0], opts: FetchOptions | undefined, isSlow: boolean) => {
+      for (const p of plan.providers.filter((x) => slow.includes(x.id) === isSlow))
+        for (const { url, unit } of p.pages)
+          opts?.keep?.({ provider: p.id, unit, url, art: "html", status: 200, finalUrl: url, body: "x" });
+    };
+    const fetch: Fetch = async (plan, catalog, today, opts) => {
+      if (opts) state.opts = opts;
+      keepAll(plan, opts, false);
+      const part = { ...plan, providers: plan.providers.filter((p) => !slow.includes(p.id)) };
+      opts?.ready?.(await fakeFetch()(part, catalog));
+      const over = opts?.until?.signal;
+      await Promise.race([isDue, new Promise((r) => over?.addEventListener("abort", r, { once: true }))]);
+      if (!over?.aborted) keepAll(plan, opts, true);
+      return over?.aborted ? fakeFetch(slow)(plan, catalog) : last(plan, catalog, today, opts);
+    };
+    return { fetch, state, finish: () => finish() };
+  };
+  const readJson = (file: string): unknown => JSON.parse(readFileSync(file, "utf8"));
+  const redOf = (r: NightlyReport) => assessRun(r, { live: { kind: "aktuell", commit: "abc1234" } }).red;
+  const offersOf = (dataDir: string, id: string) =>
+    (readPreviousOffers(join(dataDir, "offers.json"))?.offers ?? []).filter((x) => x.providerId === id);
+
+  it("die langsamen kommen dazu, wenn sie da sind; am Ende stehen alle in Bericht, Eingaben und Archiv", async () => {
+    const dirsOf = tempData();
+    const ids = idsIn(dirsOf.dataDir);
+    expect(ids[0]).toBe(TREFF);
+    const { extractor, seen } = fakeExtractor();
+    const parts = twoParts([TREFF]);
+    const rawPagesFile = join(dirsOf.dataDir, "..", "rohseiten", "seiten.zpr");
+    const fetchedFiles: boolean[] = [];
+    const r = await runNightly({
+      ...options(dirsOf, (input, signal) => {
+        fetchedFiles.push(existsSync(join(dirsOf.runDir, "fetch", "hashes.json")) && existsSync(rawPagesFile));
+        // erst wenn alle übrigen gelesen sind: Wartete der Lauf auf beide, käme er nie hierher
+        if (seen.length === ids.length - 2) parts.finish();
+        return extractor(input, signal);
+      }),
+      fetch: parts.fetch,
+      rawPagesFile,
+    });
+    expect(seen).toEqual([...ids.slice(1), TREFF]);
+    expect(Object.keys(r.results).sort()).toEqual([...ids].sort());
+    expect(new Set(Object.values(r.results))).toEqual(new Set(["extrahiert"]));
+    expect(offersOf(dirsOf.dataDir, TREFF).filter((x) => x.title.startsWith(treff.title))).toHaveLength(3);
+    for (const file of ["hashes.json", "einheiten.json"])
+      expect(
+        Object.keys(z.record(z.string(), z.unknown()).parse(readJson(join(dirsOf.runDir, "fetch", file)))),
+      ).toEqual(ids);
+    // Archiv und Bericht des Abrufs entstehen mit der zweiten Lieferung, vor dem Lesen der langsamen
+    expect(fetchedFiles).toEqual(ids.map((_, i) => i === ids.length - 1));
+    expect(r.rawPages).toMatchObject({ pages: ids.length });
+  });
+
+  it("beide teilen sich die Plätze; wer schon wartet, ist vor den langsamen dran", async () => {
+    const dirsOf = tempData();
+    const ids = idsIn(dirsOf.dataDir);
+    const parts = twoParts([TREFF]);
+    const { extractor, seen } = fakeExtractor();
+    let active = 0;
+    let most = 0;
+    await runNightly({
+      ...options(dirsOf, async (input, signal) => {
+        parts.finish();
+        most = Math.max(most, ++active);
+        await new Promise((r) => setTimeout(r, 5));
+        active--;
+        return extractor(input, signal);
+      }),
+      concurrency: 2,
+      fetch: parts.fetch,
+    });
+    expect(most).toBe(2);
+    expect(seen.at(-1)).toBe(TREFF);
+    expect(seen).toHaveLength(ids.length);
+  });
+
+  it("eine gerade angehängte Seite wartet auch auf den Bestand der langsamen Hosts", async () => {
+    const dirsOf = tempData();
+    const ids = idsIn(dirsOf.dataDir);
+    const file = join(dirsOf.dataDir, "providers.yaml");
+    const fresh = ids[1] ?? "";
+    const page = { url: "https://example.org/neu", kind: "html", use: "termine", auto: "2026-10-05" } as const;
+    writeFileSync(file, appendProgramme(readFileSync(file, "utf8"), fresh, [page]));
+    const { extractor, seen } = fakeExtractor();
+    const parts = twoParts([TREFF]);
+    await runNightly({
+      ...options(dirsOf, (input, signal) => {
+        // Der letzte mit Bestand liest: Ein freier Platz danach gehört noch nicht der neuen Seite
+        if (seen.length === ids.length - 3) setTimeout(parts.finish, 20);
+        return extractor(input, signal);
+      }),
+      fetch: parts.fetch,
+    });
+    expect([...new Set(seen)]).toEqual([...ids.slice(2), TREFF, fresh]);
+  });
+
+  it("scheitern die langsamen Hosts, gilt für ihre Anbieter der alte Stand samt IDs", async () => {
+    const dirsOf = tempData();
+    await runNightly(options(dirsOf, fakeExtractor().extractor));
+    const before = offersOf(dirsOf.dataDir, TREFF).map((x) => x.id);
+    expect(before.length).toBeGreaterThan(0);
+    const parts = twoParts([TREFF], fakeFetch([TREFF]));
+    parts.finish();
+    const r = await runNightly({ ...options(dirsOf, fakeExtractor().extractor), fetch: parts.fetch });
+    expect(r.results[TREFF]).toBe("ausgefallen");
+    expect(offersOf(dirsOf.dataDir, TREFF).map((x) => x.id)).toEqual(before);
+  });
+
+  it.each<[string, Fetch, { error: string; warnings: NightlyReport["warnings"] }]>([
+    [
+      "nach der ersten Lieferung ganz",
+      () => Promise.reject(new Error("2 Abrufe für 3 Seiten im Katalog")),
+      { error: "Abruf der langsamen Hosts: 2 Abrufe für 3 Seiten im Katalog", warnings: {} },
+    ],
+    [
+      "an einem einzigen Anbieter",
+      (plan, catalog, _today, opts) => {
+        opts?.providerFailed?.(TREFF, "2 Abrufe für 3 Seiten im Katalog");
+        return fakeFetch()({ ...plan, providers: plan.providers.filter((p) => p.id !== TREFF) }, catalog);
+      },
+      {
+        error: `Abruf von ${TREFF}: 2 Abrufe für 3 Seiten im Katalog`,
+        warnings: { [TREFF]: ["Abruf gescheitert: 2 Abrufe für 3 Seiten im Katalog"] },
+      },
+    ],
+  ])(
+    "scheitert der Abruf selbst %s, bleibt deren Stand, der Rest wird gelesen, und der Lauf ist rot",
+    async (_, last, expected) => {
+      const dirsOf = tempData();
+      await runNightly(options(dirsOf, fakeExtractor().extractor));
+      const before = offersOf(dirsOf.dataDir, TREFF).map((x) => x.id);
+      const said = vi.spyOn(console, "error").mockImplementation(() => undefined);
+      const parts = twoParts([TREFF], last);
+      parts.finish();
+      const rawPagesFile = join(dirsOf.dataDir, "..", "rohseiten", "seiten.zpr");
+      const r = await runNightly({ ...options(dirsOf, fakeExtractor().extractor), fetch: parts.fetch, rawPagesFile });
+      expect(r.results[TREFF]).toBe("fehler");
+      expect(new Set(Object.values(r.results))).toEqual(new Set(["fehler", "unveraendert"]));
+      expect(r.errors).toEqual([expected.error]);
+      expect(r.warnings).toEqual(expected.warnings);
+      expect(redOf(r)).toContain(`Fehler im Lauf: ${expected.error}`);
+      expect(said.mock.calls.flat().join("\n")).toContain(expected.error);
+      expect(r.build.written).toBeDefined();
+      expect(offersOf(dirsOf.dataDir, TREFF).map((x) => x.id)).toEqual(before);
+      expect(existsSync(rawPagesFile)).toBe(true);
+    },
+  );
+
+  it("scheitert die Ablage, liest und baut der Lauf zu Ende, schreibt seine Kosten und ist rot", async () => {
+    const dirsOf = tempData();
+    const ids = idsIn(dirsOf.dataDir);
+    // wo der Ordner der Eingaben hingehört, liegt eine Datei
+    mkdirSync(dirsOf.runDir, { recursive: true });
+    writeFileSync(join(dirsOf.runDir, "fetch"), "");
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const parts = twoParts([TREFF]);
+    const { extractor, seen } = fakeExtractor();
+    const r = await runNightly({
+      ...options(dirsOf, (input, signal) => {
+        parts.finish();
+        return extractor(input, signal);
+      }),
+      fetch: parts.fetch,
+    });
+    expect(seen).toEqual([...ids.slice(1), TREFF]);
+    expect(r.build.written).toBeDefined();
+    expect(readFileSync(join(dirsOf.dataDir, "kosten.csv"), "utf8")).toContain(`${TODAY},nacht,`);
+    expect(r.errors?.map((e) => e.split(":")[0])).toEqual(["Ablage des Abrufs", "Ablage der Einheiten"]);
+    expect(redOf(r)).toEqual([`Fehler im Lauf: ${r.errors?.join("; ")}`]);
+  });
+
+  it("wirft er schon vorher, scheitert der Lauf wie bisher", async () => {
+    const fetch = () => Promise.reject(new Error("kein Netz"));
+    await expect(runNightly({ ...options(tempData(), fakeExtractor().extractor), fetch })).rejects.toThrow("kein Netz");
+  });
+
+  it.each<[string, Partial<Parameters<typeof runNightly>[0]>, Partial<NightlyReport>]>([
+    ["limit", {}, { abort: "limit" }],
+    ["auth", {}, { abort: "auth" }],
+    ["Bremse", { brakes: { maxCalls: 1, maxTokens: 1_000_000 } }, { brake: "aufrufe" }],
+    ["Zeit", { budgetMin: 0 }, { budgetHit: true }],
+  ])("endet das Lesen vorher (%s), endet auch der Abruf; die langsamen bleiben offen", async (_, over, expected) => {
+    const dirsOf = tempData();
+    const ids = idsIn(dirsOf.dataDir);
+    const { extractor } = fakeExtractor(() =>
+      expected.abort === undefined ? undefined : { kind: "abort", abort: expected.abort },
+    );
+    const coming = offersOf(dirsOf.dataDir, TREFF).filter((x) => x.sessions.some((s) => s.start >= TODAY));
+    expect(coming.length).toBeGreaterThan(0);
+    // `finish` bleibt aus: Ohne Abbruch des Abrufs endete der Lauf nie
+    const parts = twoParts([TREFF]);
+    const r = await runNightly({ ...options(dirsOf, extractor), ...over, fetch: parts.fetch });
+    expect(r).toMatchObject(expected);
+    expect(parts.state.opts?.until?.signal?.aborted).toBe(true);
+    expect(r.results[TREFF]).toBe("offen");
+    expect(Object.keys(r.results).sort()).toEqual([...ids].sort());
+    expect(r.build.written).toBeDefined();
+    expect(offersOf(dirsOf.dataDir, TREFF).map((x) => x.id)).toEqual(coming.map((x) => x.id));
+    expect(existsSync(join(dirsOf.runDir, "fetch", "report.md"))).toBe(true);
+  });
+
+  it("ganzer Weg mit gestellter Uhr: 60 s Abstand halten niemanden auf, nach der Halbzeit kommen nur noch Kursseiten", async () => {
+    const dirsOf = tempData();
+    const file = join(dirsOf.dataDir, "providers.yaml");
+    const SLOW = "https://langsam.example";
+    const entries: Array<{ id: string; role: string; programme: object[] }> = parse(readFileSync(file, "utf8"));
+    const wanted = [TREFF, "musikschule-beispiel"];
+    const catalog = entries.filter((p) => wanted.includes(p.id));
+    const [slowOne] = catalog;
+    if (slowOne)
+      slowOne.programme = [1, 2, 3].map((n) => ({
+        url: `${SLOW}/${n}`,
+        kind: "html",
+        use: "termine",
+        detail: `${SLOW}/kurs`,
+      }));
+    writeFileSync(file, stringify(catalog));
+    const m = manualClock();
+    resetHttp(m.clock);
+    const askedAt: Record<string, number> = {};
+    vi.stubGlobal("fetch", async (url: unknown) => {
+      const u = String(url);
+      askedAt[u] = m.now();
+      if (u === `${SLOW}/robots.txt`) return new Response("User-agent: *\nCrawl-delay: 60\n");
+      if (u.endsWith("/robots.txt")) return new Response("", { status: 404 });
+      const body = `<p>Krabbeln, mittwochs 10 Uhr</p><p>${"Wir freuen uns auf euch. ".repeat(10)}</p>`;
+      const link = u === `${SLOW}/1` ? `<a href="/kurs?id=7">Krabbeln</a>` : "";
+      return new Response(`<html><body><main>${body}${link}</main></body></html>`);
+    });
+    const readAt: Array<[string, number]> = [];
+    const { extractor } = fakeExtractor();
+    try {
+      const r = await drive(
+        m,
+        runNightly({
+          ...options(dirsOf, (input, signal) => {
+            readAt.push([input.provider.id, m.now()]);
+            return extractor(input, signal);
+          }),
+          // Halbzeit nach 150 s: Die dritte Seite wäre bei 180 s dran
+          budgetMin: 5,
+          fetch: (...args) => fetchInputs(...args),
+        }),
+      );
+      expect(readAt[0]).toEqual(["musikschule-beispiel", 0]);
+      expect(readAt.slice(1).every(([id, at]) => id === TREFF && at >= 120_000)).toBe(true);
+      expect(Object.entries(askedAt).filter(([u]) => u.startsWith(SLOW))).toEqual([
+        [`${SLOW}/robots.txt`, 0],
+        [`${SLOW}/1`, 60_000],
+        [`${SLOW}/2`, 120_000],
+        [`${SLOW}/kurs?id=7`, 180_000],
+      ]);
+      expect(Object.keys(r.results)).toEqual(["musikschule-beispiel", TREFF]);
+      expect(r.build.errors).toEqual([]);
+    } finally {
+      vi.unstubAllGlobals();
+      resetHttp();
+    }
   });
 });
 
@@ -1832,9 +2117,13 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
     ["abort", (): JudgeResult["outcome"] => ({ kind: "abort", abort: "limit" })],
   ] as const)(
     "Richter liefert %s: gehalten mit grenze; nächste Nacht ohne Extraktion erneut gerichtet",
-    async (_, outcome) => {
+    async (kind, outcome) => {
       const { dirsOf, ids } = await baseline();
       const { r } = await gateNight(dirsOf, { judge: fakeJudge(outcome).judge });
+      // ein Limit des Richters steht in kosten.csv, rot wird der Lauf davon nicht (Plan 0104, E9)
+      expect([r.stepAbort, r.abort]).toEqual([kind === "abort" ? "limit" : undefined, undefined]);
+      const costs = readFileSync(join(dirsOf.dataDir, "kosten.csv"), "utf8").trimEnd().split("\n").at(-1);
+      expect(costs?.includes(",limit,")).toBe(kind === "abort");
       expect(idsByTitle(dirsOf)).toEqual(ids);
       expect(rawUnit(dirsOf)?.held?.reason).toBe("grenze");
       expect(r.idGate).toEqual([expect.objectContaining({ outcome: "gehalten", held: "grenze" })]);
@@ -2284,11 +2573,13 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
     const beforeA = rawUnit(dirsOf, UNIT_A);
     // Richter fällt aus → Halten wirft → Fehlerpfad hält alle → wirft wieder → revertAll (Einträge nach Einheit sortiert)
     holdHook.fail = true;
-    const j = fakeJudge(BROKEN);
+    const j = fakeJudge(() => ({ kind: "abort", abort: "limit" }));
     const { r, seen } = await gateNight(dirsOf, {
       judge: j.judge,
       events: (u) => (u === UNIT_B ? [massage] : renamed),
     });
+    // der Grund des Richters geht auch hier nicht verloren (Plan 0104, E9)
+    expect(r.stepAbort).toBe("limit");
     expect(seen).toEqual([UNIT_A, UNIT_B]);
     expect(j.seen.map((x) => x.unit)).toEqual([UNIT_A]);
     expect(r.build.errors).toEqual([]);
@@ -2570,6 +2861,21 @@ describe("Nachtlauf je Netz (Plan 0078, E3 und E6)", () => {
     expect(again.removed).toEqual([]);
     expect(again.build.notes.join()).not.toContain(RHEIN);
     expect(read(dirsOf, `raw/${RHEIN}.json`)).toBe(raw);
+  });
+
+  it("zwei Netze zugleich, jedes auf dem Stand vor dem anderen, ergeben dasselbe wie nacheinander, samt IDs (Plan 0104, E6)", async () => {
+    const files = ["offers.json", "ruhend.json", "netze/vrr/offers.json", "netze/vrr/ruhend.json"];
+    const inTurn = twoNetworks();
+    await runNightly(options(inTurn, extractor));
+    await runNightly({ ...options(inTurn, extractor), network: "vrr" });
+    const [vgn, vrr] = [twoNetworks(), twoNetworks()];
+    await Promise.all([
+      runNightly(options(vgn, extractor)),
+      runNightly({ ...options(vrr, extractor), network: "vrr" }),
+    ]);
+    const together = files.map((n) => read(n.startsWith("netze/") ? vrr : vgn, n));
+    expect(together).toEqual(files.map((n) => read(inTurn, n)));
+    for (const text of [together[0], together[2]]) expect(text).toContain("Offener Krabbeltreff 1");
   });
 
   it("eine neue ID meidet vergebene und ruhende IDs der anderen Netze", async () => {

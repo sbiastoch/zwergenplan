@@ -1,8 +1,8 @@
 /**
  * Abruf aller Eingaben des Nachtlaufs nach Plan (Plan 0032, E3; Stufe 1 / S1.2 misst damit Hash-Rauschen und
  * Fehler). Erst die Sammelkalender (eigene Paginierung, `io/sources.ts`), dann alle Programmseiten mit höchstens
- * 4 Abrufen parallel und 2 je Host; Hosts mit großem Abstand warten daneben für sich (Plan 0102, E4). Kein
- * Modellaufruf, nichts nach `data/`.
+ * 4 Abrufen parallel und 2 je Host; Hosts mit großem Abstand warten daneben für sich (Plan 0102, E4), und was ohne sie
+ * fertig ist, geht schon weiter (Plan 0104, E12). Kein Modellaufruf, nichts nach `data/`.
  */
 import { execFile } from "node:child_process";
 import type { Anbieter, Provider } from "../../../src/domain/schema.ts";
@@ -39,7 +39,7 @@ import { namesClock, namesDay, saysUnscheduled } from "../lib/text-dates.ts";
 import { adoptedOn, KANDIDATEN, unitIdOf, unitsOf } from "../lib/units.ts";
 import { type BrowserSession, browserSession, type OpenedList } from "./browser.ts";
 import { ROBOTS_LIMITS, SLOW_HOST_MS, SLOW_LIMITS } from "./host-queue.ts";
-import { checkPageUrl, fetchBytes, fetchPage, RobotsError } from "./http.ts";
+import { checkPageUrl, fetchBytes, fetchPage, RobotsError, type Until } from "./http.ts";
 import type { RawPage } from "./raw-pages.ts";
 import { fetchSource } from "./sources.ts";
 
@@ -101,9 +101,11 @@ class HttpError extends Error {
  */
 type Keep = (answer: Pick<RawPage, "status" | "finalUrl" | "body"> & { art?: "browser" }) => void;
 
+const ABORTED = "abgebrochen";
+
 /** PDF abrufen und über `pdftotext` lesen; HTTP ≥ 400 und leeres PDF sind Fehler. Auch fürs Bewerten (Entdecken). */
-async function fetchPdf(url: string, keep: Keep): Promise<{ text: string; finalUrl: string }> {
-  const res = await fetchBytes(url);
+async function fetchPdf(url: string, keep: Keep, until: Until): Promise<{ text: string; finalUrl: string }> {
+  const res = await fetchBytes(url, until);
   keep({ status: res.status, finalUrl: res.finalUrl, body: res.bytes });
   if (res.status >= 400) throw new HttpError(res.status, `HTTP ${res.status}`);
   const text = await pdftotext(res.bytes);
@@ -126,6 +128,7 @@ async function fetchTask(
   keep: Keep,
   /** die wievielte Seite einer Liste; die Adresse der ersten sagt, was sie auswählt */
   place: { number: number; first?: string } = { number: 1 },
+  until: Until = {},
 ): Promise<
   Pick<Extract<PageOutcome, { ok: true }>, "text" | "details" | "list" | "isRendered"> & { finalUrl: string }
 > {
@@ -145,7 +148,7 @@ async function fetchTask(
     };
   };
   const rendered = async ({ render }: NonNullable<typeof browser>) => {
-    const page = await render(task.url, task.limits);
+    const page = await render(task.url, task.limits, until);
     keep({ ...page, art: "browser" });
     const text = checked(page.status, programmeText("html", page.body, page.finalUrl));
     // Eine leere Seite belegt nicht, dass nichts mehr läuft. Als Fehler bleibt der Bestand, und der Bericht nennt sie
@@ -153,7 +156,7 @@ async function fetchTask(
     return { text, finalUrl: page.finalUrl, isRendered: true as const, ...linked(page, true) };
   };
   if (task.render === "browser" && browser) return rendered(browser);
-  if (task.kind === "pdf") return fetchPdf(task.url, keep);
+  if (task.kind === "pdf") return fetchPdf(task.url, keep, until);
   const headers =
     task.kind === "json-api"
       ? {
@@ -163,7 +166,7 @@ async function fetchTask(
         }
       : {};
   const post = task.request ? { post: task.request.body } : {};
-  const page = await fetchPage(task.url, { headers, ...post, ...task.limits });
+  const page = await fetchPage(task.url, { headers, ...post, ...task.limits, ...until });
   keep(page);
   if (task.kind === "html" && isFile(page.body)) throw new Error(NOT_A_PAGE);
   const text = checked(page.status, programmeText(task.kind, page.body, page.finalUrl), page.answerMs);
@@ -184,11 +187,12 @@ export async function fetchOutcome(
   browser: Pick<BrowserSession, "render"> | undefined,
   keep: Keep = () => undefined,
   place?: { number: number; first: string },
+  until?: Until,
 ): Promise<PageOutcome> {
   const started = performance.now();
   const ms = () => Math.round(performance.now() - started);
   try {
-    const { text, finalUrl, details, list, isRendered } = await fetchTask(task, browser, keep, place);
+    const { text, finalUrl, details, list, isRendered } = await fetchTask(task, browser, keep, place, until);
     return {
       url: task.url,
       art: artOf(task),
@@ -202,7 +206,8 @@ export async function fetchOutcome(
     };
   } catch (e) {
     const klasse = e instanceof RobotsError ? e.klasse : failureClassOf(e instanceof HttpError ? e.status : undefined);
-    return { url: task.url, art: artOf(task), ok: false, reason: reasonOf(e), ms: ms(), klasse };
+    const reason = until?.signal?.aborted ? ABORTED : reasonOf(e);
+    return { url: task.url, art: artOf(task), ok: false, reason, ms: ms(), klasse };
   }
 }
 
@@ -249,8 +254,20 @@ export interface FetchInputsOptions {
    * nicht gleichzeitig ab (ADR 0033, Punkt 1; Arch-Review S3, Minor 2)
    */
   queue?: PerHost;
-  /** Abbruch des Laufs: keine weitere Anfrage; was noch fehlt, scheitert */
+  /** Abbruch des Laufs: keine weitere Seite; die laufende endet noch, und was fehlt, scheitert */
   signal?: AbortSignal;
+  /** Frist und Abbruch jeder Anfrage dieses Abrufs: Er beendet auch die laufende und ihr Warten (Plan 0104, E12) */
+  until?: Until;
+  /**
+   * bekommt die Anbieter ohne langsamen Host, sobald ihre Seiten und Listen da sind (Plan 0104, E12). Das Ergebnis des
+   * Aufrufs enthält danach alle
+   */
+  ready?: (part: FetchResult) => void;
+  /**
+   * bekommt jeden Anbieter, an dem der Abruf selbst scheitert: ein Programmfehler, keine gestörte Seite. Er fehlt dann
+   * in den Eingaben, die übrigen bleiben. Ohne Empfänger wirft der ganze Abruf
+   */
+  providerFailed?: (provider: string, reason: string) => void;
   /** bekommt jede Antwort einer Programmseite ungekürzt, für das Archiv der Rohseiten (Plan 0066, E1) */
   keep?: (page: RawPage) => void;
   /** So viele Seiten einer Liste liest der Lauf, ohne Angabe alle: nur der Rückweg aus ADR 0050 (1 heißt aus) */
@@ -265,19 +282,23 @@ export interface FetchInputsOptions {
   delayOf?: (url: string) => Promise<number | undefined>;
 }
 
-/** Abruf einer Seite, solange der Lauf nicht abgebrochen ist */
+const isAborted = ({ signal, until }: FetchInputsOptions) =>
+  signal?.aborted === true || until?.signal?.aborted === true;
+
+/** Abruf einer Seite mit der Frist des Abrufs, solange der Lauf nicht abgebrochen ist */
 const fetchOneOf = (opts: FetchInputsOptions): typeof fetchOutcome => {
   const fetchOne = opts.fetchOne ?? fetchOutcome;
-  return async (task, ...rest) =>
-    opts.signal?.aborted
-      ? { url: task.url, art: artOf(task), ok: false, reason: "abgebrochen", ms: 0, klasse: "voruebergehend" }
-      : fetchOne(task, ...rest);
+  return async (task, browser, keep, place) =>
+    isAborted(opts)
+      ? { url: task.url, art: artOf(task), ok: false, reason: ABORTED, ms: 0, klasse: "voruebergehend" }
+      : fetchOne(task, browser, keep, place, opts.until);
 };
 
 /** Hosts, die einen großen Abstand verlangen. Was die robots.txt sperrt, scheitert danach beim Abruf mit Grund */
 async function slowHosts(urls: readonly string[], opts: FetchInputsOptions): Promise<Set<string>> {
   const delayOf =
-    opts.delayOf ?? (opts.fetchOne ? async () => undefined : (url: string) => checkPageUrl(url, { isProbe: true }));
+    opts.delayOf ??
+    (opts.fetchOne ? async () => undefined : (url: string) => checkPageUrl(url, { isProbe: true, ...opts.until }));
   const slow = new Set<string>();
   const byHost = new Map<string, string[]>();
   for (const url of new Set(urls)) byHost.set(hostOf(url), [...(byHost.get(hostOf(url)) ?? []), url]);
@@ -310,23 +331,27 @@ export async function fetchInputs(
   // Kandidaten haben keine Seite, die `auto` trüge: Bei einem selbst aufgenommenen Anbieter erschienen sie ungeprüft, und
   // ein Gast nähme dem Haus seine Termine (Plan 0098, D1)
   const matchable = catalog.filter((p) => adoptedOn(p) === undefined);
-  await Promise.all(
+  const found = await Promise.all(
     plan.adapters.map(async ({ id, adapter }) => {
+      const own: Array<[provider: string, c: Candidate]> = [];
       try {
-        const r = await fetchSource(adapter, von, bis, { vids: anbieterVids(catalog, id) });
+        const r = await fetchSource(adapter, von, bis, { vids: anbieterVids(catalog, id), ...opts.until });
         let matched = 0;
         for (const c of r.candidates) {
           const m = matchCandidate(c, matchable);
           if (m.kind !== "ok") continue;
           matched++;
-          byProvider.set(m.providerId, [...(byProvider.get(m.providerId) ?? []), c]);
+          own.push([m.providerId, c]);
         }
         adapters[adapter] = { status: "ok", candidates: r.candidates.length, matched, warnings: r.warnings };
       } catch (e) {
         adapters[adapter] = { status: "fehler", reason: reasonOf(e), candidates: 0, matched: 0, warnings: [] };
       }
+      return own;
     }),
   );
+  // In der Reihenfolge des Plans: Welcher Kalender zuerst antwortet, ist Zufall und soll keinen Text ändern (Plan 0104)
+  for (const [provider, c] of found.flat()) byProvider.set(provider, [...(byProvider.get(provider) ?? []), c]);
 
   const browser = browserSession();
   const tasks = plan.providers.flatMap((p) => p.pages.map((task) => ({ provider: p.id, task })));
@@ -336,6 +361,24 @@ export async function fetchInputs(
   );
   // Je Anbieter ganz, denn seine Listen brauchen seine Beilagen
   const waiting = new Set(tasks.flatMap((t) => (slow.has(hostOf(t.task.url)) ? [t.provider] : [])));
+  const read = new Map<(typeof tasks)[number], PageOutcome>();
+  const broken: Broken = new Map();
+  const giveUp: GiveUp = (provider, e) => {
+    if (!opts.providerFailed) throw e;
+    if (broken.has(provider)) return;
+    broken.set(provider, reasonOf(e));
+    opts.providerFailed(provider, reasonOf(e));
+  };
+  const resultOf = (providers: FetchPlan["providers"]) =>
+    assembleResult({
+      providers,
+      catalog,
+      adapters,
+      candidatesOf: (id) => byProvider.get(id) ?? [],
+      pagesOf: (id) => tasks.flatMap((t) => (t.provider === id ? (read.get(t) ?? []) : [])),
+      broken,
+      giveUp,
+    });
   const fetchGroup = async (isSlow: boolean) => {
     const group = tasks.filter((t) => waiting.has(t.provider) === isSlow);
     const pages = await runLimited(
@@ -357,42 +400,71 @@ export async function fetchInputs(
     );
     // Erst wenn alle Seiten der Gruppe da sind, damit die Zeit eines Hosts zuerst an sie geht
     const limits = isSlow ? SLOW_LIMITS : LIST_LIMITS;
-    const read = await withFollowing({ tasks: group, outcomes: pages, browser, catalog, today, opts, limits });
-    return group.map((t, i) => [t, read[i]] as const);
+    const lists = await withFollowing({ tasks: group, outcomes: pages, browser, catalog, today, opts, limits, giveUp });
+    group.forEach((t, i) => {
+      const outcome = lists[i];
+      if (outcome) read.set(t, outcome);
+    });
+    if (!isSlow) opts.ready?.(resultOf(plan.providers.filter((p) => !waiting.has(p.id))));
   };
-  let outcomes: Array<PageOutcome | undefined>;
   try {
-    const read = new Map((await Promise.all([fetchGroup(false), fetchGroup(true)])).flat());
-    outcomes = tasks.map((t) => read.get(t));
+    const slowGroup = fetchGroup(true);
+    // Scheitert sie zuerst, kommen die schnellen trotzdem noch; geworfen wird ihr Fehler danach
+    slowGroup.catch(() => undefined);
+    await fetchGroup(false);
+    await slowGroup;
   } finally {
     // ein gescheiterter Browserstart kostet nur die Browser-Seiten, nicht den Lauf (Arch-Review S1.2, Minor 4)
     await browser.close().catch(() => undefined);
   }
+  return resultOf(plan.providers);
+}
 
+/** Anbieter, an denen der Abruf selbst scheiterte (`providerFailed`), mit Grund */
+type Broken = Map<string, string>;
+type GiveUp = (provider: string, e: unknown) => void;
+
+/** Ausfälle der Sammelkalender bewertet die Regel je Anbieter (lib/refresh.ts), nicht der Abruf (Arch-Review S2, B1) */
+export function adapterIssuesOf(adapters: FetchResult["adapters"]): FetchedProvider["adapterIssues"] {
+  const issues: FetchedProvider["adapterIssues"] = {};
+  for (const [name, a] of Object.entries(adapters)) {
+    if (!isSource(name)) continue;
+    if (a.status === "fehler") issues[name] = a.reason ?? "Fehler";
+    else if (a.warnings.length > 0) issues[name] = `Teilausfall (${a.warnings.length} Warnungen): ${a.warnings[0]}`;
+  }
+  return issues;
+}
+
+/** Ergebnis der genannten Anbieter, in ihrer Reihenfolge und nicht in der, in der ihre Seiten kamen */
+function assembleResult(o: {
+  providers: FetchPlan["providers"];
+  catalog: readonly Provider[];
+  adapters: FetchResult["adapters"];
+  candidatesOf: (provider: string) => Candidate[];
+  pagesOf: (provider: string) => PageOutcome[];
+  broken: Readonly<Pick<Broken, "get" | "has">>;
+  giveUp: GiveUp;
+}): FetchResult {
+  const { adapters } = o;
   const providers: HashesFile = {};
   const texts: Record<string, string> = {};
   const inputs: Record<string, FetchedProvider> = {};
-  // Ausfälle der Sammelkalender bewertet die Regel je Anbieter (lib/refresh.ts), nicht der Abruf (Arch-Review S2, B1)
-  const adapterIssues: FetchedProvider["adapterIssues"] = {};
-  for (const [name, a] of Object.entries(adapters)) {
-    if (!isSource(name)) continue;
-    if (a.status === "fehler") adapterIssues[name] = a.reason ?? "Fehler";
-    else if (a.warnings.length > 0)
-      adapterIssues[name] = `Teilausfall (${a.warnings.length} Warnungen): ${a.warnings[0]}`;
-  }
-  const byId = new Map(catalog.map((c) => [c.id, c] as const));
-  for (const p of plan.providers) {
-    const pages = outcomes.flatMap((x, i) => (x && tasks[i]?.provider === p.id ? [x] : []));
+  const adapterIssues = adapterIssuesOf(adapters);
+  const byId = new Map(o.catalog.map((c) => [c.id, c] as const));
+  const add = (p: (typeof o.providers)[number]) => {
+    const pages = o.pagesOf(p.id);
     const adapterFailure = adapterFailureFor(p.via, adapters);
-    const candidates = byProvider.get(p.id) ?? [];
+    const candidates = o.candidatesOf(p.id);
     const r = assembleProvider({ pages, candidates, ...(adapterFailure ? { adapterFailure } : {}) });
-    providers[p.id] = r.entry;
-    if (r.text) texts[p.id] = r.text;
-    // Status ohne Adapter-Ausfall (der zählt oben im Messbericht für alle Kandidaten-Anbieter)
+    // Status ohne Adapter-Ausfall (der zählt unten im Messbericht für alle Kandidaten-Anbieter)
     const own = adapterFailure ? assembleProvider({ pages, candidates }) : r;
     const owner = byId.get(p.id);
-    const cover = owner?.role === "anbieter" && owner.coveredBy ? byId.get(owner.coveredBy) : undefined;
-    if (owner?.role !== "anbieter") continue;
+    // vor dem ersten Eintrag, denn es kann werfen
+    const units = owner?.role === "anbieter" ? unitInputs(owner, pages, candidates) : undefined;
+    providers[p.id] = r.entry;
+    if (r.text) texts[p.id] = r.text;
+    if (owner?.role !== "anbieter" || !units) return;
+    const cover = owner.coveredBy ? byId.get(owner.coveredBy) : undefined;
     inputs[p.id] = {
       status: own.entry.status,
       ...(own.entry.reason ? { reason: own.entry.reason } : {}),
@@ -402,8 +474,17 @@ export async function fetchInputs(
       via: p.via,
       ...(cover?.role === "aggregator" ? { ownAdapter: cover.adapter } : {}),
       adapterIssues,
-      ...unitInputs(owner, pages, candidates),
+      ...units,
     };
+  };
+  for (const p of o.providers) {
+    try {
+      if (!o.broken.has(p.id)) add(p);
+    } catch (e) {
+      o.giveUp(p.id, e);
+    }
+    const reason = o.broken.get(p.id);
+    if (reason !== undefined) providers[p.id] = { status: "fehler", reason, chars: 0, candidates: 0, pages: [] };
   }
   return { providers, texts, adapters, inputs };
 }
@@ -415,11 +496,13 @@ export async function fetchInputs(
  */
 function pressable(o: {
   session: Pick<BrowserSession, "open">;
-  queued: PerHost;
+  opts: FetchInputsOptions;
   detail: string | undefined;
   keep: (page: FetchedPage, url: string) => void;
 }) {
   let opened: OpenedList | undefined;
+  const queued: PerHost = o.opts.queue ?? ((_, fn) => fn());
+  const why = (e: unknown) => (isAborted(o.opts) ? ABORTED : reasonOf(e));
   const standOf = (page: FetchedPage, url: string): OpenList["page"] => {
     o.keep(page, url);
     const { finalUrl, body } = page;
@@ -429,23 +512,25 @@ function pressable(o: {
   };
   return {
     async open(url: string, number: number, first: string): Promise<OpenList | { ok: false; reason: string }> {
+      if (isAborted(o.opts)) return { ok: false, reason: ABORTED };
       try {
-        const list = await o.queued(url, () => o.session.open(url, { number, first }));
+        const list = await queued(url, () => o.session.open(url, { number, first }, o.opts.until));
         opened = list;
         const page = standOf(list.page, url);
         if (isBlank(page.text, url)) throw blankError(page.text, " im Browser");
         const turn: OpenList["turn"] = async (nextBar) => {
+          if (isAborted(o.opts)) return { kind: "gestoert", reason: ABORTED };
           try {
-            const r = await o.queued(url, () => list.turn(nextBar));
+            const r = await queued(url, () => list.turn(nextBar));
             return r.kind === "seite" ? { kind: r.kind, page: standOf(r.page, url) } : r;
           } catch (e) {
             const isBanned = e instanceof RobotsError && e.klasse === "gesperrt";
-            return { kind: isBanned ? "gesperrt" : "gestoert", reason: reasonOf(e) };
+            return { kind: isBanned ? "gesperrt" : "gestoert", reason: why(e) };
           }
         };
         return { ok: true, page, turn };
       } catch (e) {
-        return { ok: false, reason: reasonOf(e) };
+        return { ok: false, reason: why(e) };
       }
     },
     close: async () => opened?.close().catch(() => undefined),
@@ -461,6 +546,7 @@ async function withFollowing(o: {
   today: string;
   opts: FetchInputsOptions;
   limits: Parameters<typeof runLimited>[1];
+  giveUp: GiveUp;
 }): Promise<PageOutcome[]> {
   const { tasks, opts, today } = o;
   const fetchOne = fetchOneOf(opts);
@@ -485,7 +571,7 @@ async function withFollowing(o: {
         session && opts.turnsLists !== false
           ? pressable({
               session,
-              queued: opts.queue ?? ((_, fn) => fn()),
+              opts,
               detail: task.detail,
               keep: ({ status, finalUrl, body }, url) =>
                 opts.keep?.({ provider, unit: task.unit, url, art: "browser", status, finalUrl, body }),
@@ -514,7 +600,11 @@ async function withFollowing(o: {
             );
           return opts.queue ? opts.queue(url, one) : one();
         },
-      }).finally(() => pressed?.close());
+      })
+        // Ein Programmfehler trifft nur diesen Anbieter; gestörte Folgeseiten meldet das Ergebnis
+        .catch((e: unknown) => o.giveUp(provider, e))
+        .finally(() => pressed?.close());
+      if (!r) return outcome;
       const { text, details, ended, more } = r;
       return {
         ...first,

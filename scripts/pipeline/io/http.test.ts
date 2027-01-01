@@ -16,8 +16,8 @@ import {
   robotsCached,
   robotsExceptionStats,
   robotsUnreachable,
+  setCatalogHosts,
   setHttpDeadline,
-  setKnownBans,
   setRobotsExceptions,
   withHostSlot,
 } from "./http.ts";
@@ -60,7 +60,7 @@ function fakeFetch(routes: Record<string, () => Response>) {
 
 beforeEach(() => {
   resetHttp();
-  setKnownBans([]);
+  setCatalogHosts([]);
 });
 
 const redirect = (status: number, location: string) => () => new Response(null, { status, headers: { location } });
@@ -318,7 +318,7 @@ describe("User-Agent und robots.txt (Plan 0048, E8)", () => {
     });
 
     it("im Katalog als gesperrt bekannt: nicht abgerufen, andere Adressen schon", async () => {
-      setKnownBans([
+      setCatalogHosts([
         {
           programme: [
             {
@@ -358,7 +358,7 @@ describe("User-Agent und robots.txt (Plan 0048, E8)", () => {
     });
 
     it("Sperrliste nie gesetzt: alles zu", async () => {
-      setKnownBans(undefined);
+      setCatalogHosts(undefined);
       const r = await run({ [`${A}/robots.txt`]: status(503) });
       expect(r.results[0]).toMatchObject({ klasse: "voruebergehend" });
     });
@@ -516,6 +516,58 @@ describe("Crawl-delay: Abstand je Host (Plan 0063, E2, E3)", () => {
     ]);
     expect(crawlDelayStats()).toEqual([
       { host: "a.example.net", delayS: 60, requests: 3, waitedMs: 120_000, refused: [] },
+    ]);
+  });
+
+  it("ein Host, den zwei Netze nennen: doppelter Abstand, auch ohne Crawl-delay; ein anderer bleibt (Plan 0104, E8)", async () => {
+    const m = manualClock();
+    resetHttp(m.clock);
+    // Cast: nur die Felder, aus denen die Hosts kommen
+    setCatalogHosts([
+      { region: "duesseldorf", url: "https://www.geteilt.example.net/", programme: [] },
+      {
+        region: "oldenburg",
+        url: "https://langsam.example.net/",
+        programme: [],
+        venue: "https://geteilt.example.net/x",
+      },
+      { region: "nuernberg", url: "https://langsam.example.net/a", programme: [] },
+      { region: "potsdam", url: "https://beide.example.net/", programme: [] },
+      { region: "nuernberg", url: "https://www.beide.example.net/", programme: [] },
+      { region: "fuerth", url: "https://eigen.example.net/", programme: [] },
+      { region: "nuernberg", url: "https://eigen.example.net/", programme: [] },
+    ] as unknown as Parameters<typeof setCatalogHosts>[0]);
+    const f = timedFetch(m, {
+      "https://geteilt.example.net/robots.txt": robotsTxt(""),
+      "https://langsam.example.net/robots.txt": robotsTxt("User-agent: *\nCrawl-delay: 10\n"),
+      "https://eigen.example.net/robots.txt": robotsTxt("User-agent: *\nCrawl-delay: 10\n"),
+      "https://beide.example.net/robots.txt": robotsTxt(""),
+      "https://www.beide.example.net/robots.txt": robotsTxt(""),
+      "https://beide.example.net/1": ok("x"),
+      "https://www.beide.example.net/2": ok("x"),
+      ...Object.fromEntries(
+        ["geteilt", "langsam", "eigen"].flatMap((h) => [1, 2].map((n) => [`https://${h}.example.net/${n}`, ok("x")])),
+      ),
+    });
+    const times = async (host: string) => {
+      const from = m.now();
+      const urls = [1, 2].map((n) => `https://${host}.example.net/${n}`);
+      await drive(m, Promise.all(urls.map((u) => fetchPage(u, { fetchImpl: f.impl }))));
+      return urls.flatMap((u) => f.at(u)).map((t) => t - from);
+    };
+    expect(await times("geteilt")).toEqual([2000, 4000]);
+    expect(await times("langsam")).toEqual([20_000, 40_000]);
+    expect(await times("eigen")).toEqual([10_000, 20_000]);
+    // mit und ohne `www.` ist es derselbe Host: nacheinander, nicht zugleich
+    const both = ["https://beide.example.net/1", "https://www.beide.example.net/2"];
+    await drive(m, Promise.all(both.map((u) => fetchPage(u, { fetchImpl: f.impl }))));
+    const [first = 0, second = 0] = both.flatMap((u) => f.at(u));
+    expect(Math.abs(second - first)).toBe(2000);
+    expect(crawlDelayStats().map((s) => [s.host, s.delayS, s.networks])).toEqual([
+      ["geteilt.example.net", 2, 2],
+      ["langsam.example.net", 20, 2],
+      ["eigen.example.net", 10, undefined],
+      ["beide.example.net", 2, 2],
     ]);
   });
 

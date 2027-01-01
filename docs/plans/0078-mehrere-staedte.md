@@ -123,6 +123,8 @@ Im Onboarding wechselt erst „Weiter“, nicht das Antippen der Kachel. Ein Mer
 
 ### E6 – Ein Lauf je Netz, nacheinander
 
+*Stand 1.1.2027: Die Netze laufen nebeneinander, jedes in seiner Spur (ADR 0068). „Nacheinander“ gilt hier nicht mehr, alles Übrige schon.*
+
 **Ein Zeitplan, eine Matrix** mit `max-parallel: 1` und `fail-fast: false`. Jeder Lauf checkt `main` nach dem Push des vorigen aus, nicht den Commit des Auslösens, sonst kennt er dessen neue IDs nicht. Sie ruft je Netz einen wiederverwendbaren Workflow auf (`workflow_call`, Eingabe `netz`), in dem die ganze heutige Kette steht: Lauf, Veröffentlichen, Wächter, Ampel. Eine Matrix nur am Job `nachtlauf` genügt nicht: Scheiterte ein Netz, veröffentlichte keines mehr, und die Ausgaben und Artefakte überschrieben einander. Das Netz steht in jedem Artefaktnamen. So hat jedes eigene Bremsen, eigenes Budget und eigene Ampel und veröffentlicht für sich.
 
 **Es laufen die Netze, die Anbieter im Katalog haben;** von Hand geht jedes einzeln (`netz`). Ein Netz ohne Anbieter ergäbe einen leeren Bestand, und der ist rot. Die Liste liefert ein eigener Job `netze` aus dem Katalog; `modus` behält so sein einziges Recht (Läufe lesen) und seine zwei Minuten.  Getrennte Zeitpläne in einer `concurrency`-Gruppe gehen nicht: GitHub hält dort nur einen wartenden Lauf und verwirft die übrigen. Nacheinander müssen sie laufen, weil der Geocoder vier Anfragen je Minute über alle zusammen erlaubt.

@@ -42,6 +42,8 @@ interface Night {
   /** Abruf der ersten Seite scheitert */
   failed?: boolean;
   sameDay?: boolean;
+  /** Uhrzeit des Laufs, sonst 3 Uhr */
+  at?: string;
 }
 
 function list(first: RawEvent[][], linesOf = twoLines) {
@@ -80,7 +82,7 @@ function list(first: RawEvent[][], linesOf = twoLines) {
       prev: state,
       keyParts: { prompt: "p", schema: "{}", model: "haiku" },
       today: day,
-      now: `${day}T03:00:00+02:00`,
+      now: `${day}T${n.at ?? "03:00:00"}+02:00`,
       freeDays: {},
       ...(n.reread ? { reread: true } : {}),
     };
@@ -463,6 +465,16 @@ describe("Einbruchschutz", () => {
     expect([broken.result, broken.shown.length]).toEqual(["einbruch", 6]);
     expect(night({ pages: [[a], []] }).shown).toEqual(["Turnen"]);
   });
+
+  it("ein zweiter Lauf am selben Tag bestätigt das nicht (Plan 0104, E3)", () => {
+    const { night } = list([[a], many]);
+    night({ pages: [[a]], end: DOWN });
+    const first = night({ pages: [[a], []] });
+    const again = night({ pages: [[a], []], sameDay: true });
+    expect([again.result, again.shown.length]).toEqual(["einbruch", 6]);
+    expect(again.state.pending).toEqual(first.state.pending);
+    expect(night({ pages: [[a], []] }).shown).toEqual(["Turnen"]);
+  });
 });
 
 describe("die Liste ist unklar", () => {
@@ -474,6 +486,14 @@ describe("die Liste ist unklar", () => {
     expect(night(n).kept).toEqual(["Malen"]);
     expect(night(n).lost).toEqual(["Malen"]);
     expect(night(n).state.list?.failing).toBeUndefined();
+  });
+
+  it("zwei Läufe um Mitternacht sind keine zwei Nächte (Plan 0104, E3)", () => {
+    const { night } = list([[a, b], [c]]);
+    const short: Night = { pages: [[a, b]] };
+    expect(night({ ...short, at: "22:56:00" }).kept).toEqual(["Malen"]);
+    expect(night({ ...short, at: "01:19:00" }).kept).toEqual(["Malen"]);
+    expect(night({ ...short, at: "07:30:00", sameDay: true }).lost).toEqual(["Malen"]);
   });
 
   it("eine umgebaute Leiste gilt als gestört, wenn vorher mehr Seiten da waren: 14 Nächte, nicht zwei", () => {

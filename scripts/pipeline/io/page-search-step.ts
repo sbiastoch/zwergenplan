@@ -49,7 +49,7 @@ export async function loadFactPages(o: {
   raws: Readonly<Record<string, Pick<ProviderRaw, "factPages">>>;
   /** Anbieter, die dieser Lauf holt */
   inputs: Readonly<Record<string, unknown>>;
-  source: FactSource;
+  source: Pick<FactSource, "fetcher" | "keep" | "loaded">;
   signal: AbortSignal;
 }): Promise<Map<string, Array<{ page: FactPage; result: FactFetch }>>> {
   const out = new Map<string, Array<{ page: FactPage; result: FactFetch }>>();

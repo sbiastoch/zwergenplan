@@ -118,6 +118,23 @@ describe("assessRun (E6: Ampel)", () => {
     expect(assessRun(noBuild, { live }).red).toEqual(["Build abgebrochen: kaputt"]);
   });
 
+  it("rot bei Fehlern, mit denen der Lauf zu Ende lief, auch wenn kaum ein Anbieter betroffen ist (Plan 0104, E12)", () => {
+    const errors = ["Abruf von a: 1 Abrufe für 2 Seiten im Katalog", "Ablage der Einheiten: ENOSPC"];
+    const fine = {
+      b: "unveraendert",
+      c: "unveraendert",
+      d: "unveraendert",
+      e: "unveraendert",
+      f: "extrahiert",
+    } as const;
+    const r = report({ errors, results: { a: "fehler", ...fine } });
+    const line = `Fehler im Lauf: ${errors.join("; ")}`;
+    expect(assessRun(r, { live })).toEqual({ light: "rot", red: [line], yellow: ["1 Anbieter mit Fehler"] });
+    expect(renderStatus({ report: r, verdict: assessRun(r, { live }), live, raws: {} })).toContain(
+      `- **rot:** ${line}`,
+    );
+  });
+
   it("ohne Bericht rot", () => {
     expect(assessRun(undefined, { live }).red).toEqual(["kein Bericht (nightly.json fehlt)"]);
   });
@@ -276,6 +293,13 @@ describe("renderStatus (E10)", () => {
     expect(md).toContain("Live-Stand: aktuell (abc1234)");
     expect(md).toContain("<details><summary>Abruf</summary>");
     expect(md).toContain("# Abruf 2026-10-12");
+  });
+
+  it("Anfragen an den Geocoder und ihre Wartezeit (Plan 0104, E8)", () => {
+    const geocoder = { requests: 12, waitMs: 11 * 60_000 };
+    expect(
+      renderStatus({ report: report({ geocoder }), raws: {}, live, verdict: { light: "gruen", red: [], yellow: [] } }),
+    ).toContain("- Geocoder: 12 Anfragen an Nominatim, 11 Min. Wartezeit");
   });
 
   it("Archiv der Rohseiten: Zahl und Größe, sonst der Fehler in einer Zeile; ohne Archiv nichts (Plan 0066, E3)", () => {

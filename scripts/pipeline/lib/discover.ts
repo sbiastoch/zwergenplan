@@ -45,6 +45,7 @@ import { fitIssueList } from "./github-text.ts";
 import { matchCandidate } from "./match.ts";
 import { isRelevant, joinWordBreaks } from "./relevance.ts";
 import { costSection } from "./report.ts";
+import { geocoderLine } from "./shared-hosts.ts";
 import { ratio } from "./similar.ts";
 import { hostOf, normalizeUrl, parseUrl } from "./url.ts";
 
@@ -340,7 +341,10 @@ export function parseAssessment(
  * Zurückgenommene Anbieter (`abgelehnt` mit `id`/`publicId`, alle Regionen): Ihre IDs werden nie neu vergeben (ADR
  * 0022: eine `publicId` in alten Links und Merklisten darf nie auf einen anderen Anbieter zeigen).
  */
-export function reservedIds(states: readonly DiscoverState[]): { ids: Set<string>; publicIds: Set<string> } {
+export function reservedIds(states: ReadonlyArray<Pick<DiscoverState, "abgelehnt">>): {
+  ids: Set<string>;
+  publicIds: Set<string>;
+} {
   const entries = states.flatMap((s) => s.abgelehnt);
   return {
     ids: new Set(entries.flatMap((a) => (a.id ? [a.id] : []))),
@@ -915,11 +919,7 @@ export function renderDiscoverReport(r: DiscoverReport): string {
     "",
     `- Dauer ${Math.round(r.durationMs / 60_000)} Min.`,
     ...(r.paused ? ["- Notbremse: Die Nachprüfung nahm zuletzt zu viel zurück, heute wird nichts gesucht"] : []),
-    ...(r.geocoder
-      ? [
-          `- Geocoder: ${r.geocoder.requests} Anfragen an Nominatim, ${Math.round(r.geocoder.waitMs / 60_000)} Min. Wartezeit`,
-        ]
-      : []),
+    ...(r.geocoder ? [`- ${geocoderLine(r.geocoder)}`] : []),
     ...(r.gateErrors ?? []).map((e) => `- **rot:** ${cell(e)}`),
   ];
   const results: Record<string, string> = {};

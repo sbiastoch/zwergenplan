@@ -213,30 +213,60 @@ export function careOrder(
     .map((p) => p.id);
 }
 
+/** Rang der Kandidaten in `offen`, deren Beweis fehlt: Der nächste Lauf holt jeden erst, wenn er ihn beweist */
+const CANDIDATE_SCORE = 99;
+/** Rang der Übersichten in `offen`: vor jeder Seite, die noch niemand gelesen hat */
+const OVERVIEW_SCORE = 98;
+/** Übersichten, die schon eine Etappe dieses Termins las */
+const READ_OVERVIEW_SCORE = 97;
+
 /**
  * Wo der letzte Lauf bei diesem Anbieter aufhörte (Plan 0102, E3). Nach acht Wochen beginnt er von vorn, sonst sähe er auf
- * einer Website, die nie zu Ende geht, neue Seiten vorn nicht mehr.
+ * einer Website, die nie zu Ende geht, neue Seiten vorn nicht mehr. Ein neuer Termin holt alle Übersichten wieder, und
+ * ist sie zu Ende gelesen (offen sind nur Beweise oder ohnehin Wiederholtes), liest er sie ganz neu, denn seither ist
+ * eine Woche vergangen. War der Anbieter in diesem Termin schon dran (`isAgain`), geht es ohne beides weiter.
  */
-export const openExploration = (
+export function openExploration(
   state: Pick<DiscoverState, "erkundung"> | undefined,
   id: string,
-  today: string,
-): Erkundung | undefined => state?.erkundung.find((e) => e.anbieter === id && daysBetween(e.seit, today) < REST_DAYS);
+  o: { today: string; isAgain: boolean; starts: readonly string[] },
+): Erkundung | undefined {
+  const e = state?.erkundung.find((x) => x.anbieter === id && daysBetween(x.seit, o.today) < REST_DAYS);
+  if (!e || o.isAgain) return e;
+  const starts = new Set(o.starts.map(pageKey));
+  const offen = e.offen.map((x) => (x.score === READ_OVERVIEW_SCORE ? { ...x, score: OVERVIEW_SCORE } : x));
+  const isRead = offen.every(
+    (x) => x.score === CANDIDATE_SCORE || x.score === OVERVIEW_SCORE || starts.has(pageKey(x.url)),
+  );
+  return { ...e, offen, ...(isRead ? { besucht: "" } : {}) };
+}
 
-/** Rang der Kandidaten in `offen`: vor jeder Seite, die noch niemand gelesen hat */
-const CANDIDATE_SCORE = 99;
-/** Rang der Übersichten in `offen`: gleich danach */
-const OVERVIEW_SCORE = 98;
+/**
+ * Was der Seitenfinder davon fortsetzt: ohne die Kandidaten (`waitingOf`) und ohne die Übersichten, die eine Etappe
+ * davor gerade erst las (Plan 0104, E10). Startseiten holt er immer, denn am Text der Katalogseiten, auch der eben
+ * angehängten, erkennt er deren Kopien (`classifyPages`).
+ */
+export const unreadOf = (e: Erkundung): Erkundung => ({
+  ...e,
+  offen: e.offen.filter((x) => x.score !== CANDIDATE_SCORE && x.score !== READ_OVERVIEW_SCORE),
+});
+
+/** Kandidaten, deren Beweis fehlt */
+export const waitingOf = (e: Erkundung): string[] =>
+  e.offen.filter((x) => x.score === CANDIDATE_SCORE).map((x) => x.url);
+
+const pageKey = (url: string) => normalizeUrl(url) ?? url;
 
 /**
  * Was der nächste Lauf fortsetzt, oder nichts, wenn dieser überall hinkam: Dann beginnt er von vorn und findet auch einen
- * Kandidaten wieder, dessen Beweis scheiterte (`fehler` ruht nicht). Übersichten, die zu Kandidaten führten, holt jede
- * Fortsetzung wieder: Ein neuer Kurs erscheint meist dort, und der Rest einer großen Website braucht Wochen.
+ * Kandidaten wieder, dessen Beweis scheiterte (`fehler` ruht nur bis zum nächsten Termin). Übersichten, die zu Kandidaten
+ * führten, holt jeder Termin wieder: Ein neuer Kurs erscheint meist dort, und der Rest einer großen Website kann auch
+ * mit mehreren Etappen Wochen brauchen.
  */
 export function explorationAfter(o: {
   before: Erkundung | undefined;
   anbieter: string;
-  crawl: Pick<CrawlResult, "open" | "visited" | "pages">;
+  crawl: Pick<CrawlResult, "open" | "visited">;
   /** Seiten, die zu einem Kandidaten führten */
   overviews: readonly string[];
   /** Kandidaten, zu deren Beweis der Lauf nicht kam */
@@ -245,14 +275,8 @@ export function explorationAfter(o: {
   failed: readonly string[];
   today: string;
 }): Erkundung | undefined {
-  const { anbieter, before, crawl } = o;
-  // Kandidaten des letzten Laufs, die heute nur vorübergehend nicht kamen: Sonst gälten sie als gelesen
-  const waiting = new Set(before?.offen.filter((x) => x.score === CANDIDATE_SCORE).map((x) => x.url));
-  const missed = crawl.pages.flatMap(({ url, result: r }) =>
-    !r.ok && (r.isTemporary || r.endsHost) && waiting.has(url) ? [url] : [],
-  );
-  const unproven = [...o.unproven, ...missed];
-  // Die Website ist zu Ende gelesen, nur Beweise fehlen: Die kommen im nächsten Lauf zuerst, und er liest neu
+  const { anbieter, before, crawl, unproven } = o;
+  // Die Website ist zu Ende gelesen, nur Beweise fehlen
   if (crawl.open.length === 0)
     return unproven.length === 0
       ? undefined
@@ -260,12 +284,17 @@ export function explorationAfter(o: {
           anbieter,
           seit: before?.seit ?? o.today,
           offen: unproven.map((url) => ({ url, score: CANDIDATE_SCORE })),
-          besucht: "",
+          besucht: visitedAfter(before, crawl.visited),
         };
-  const known = (before?.offen ?? []).filter((x) => x.score === OVERVIEW_SCORE);
+  const read = new Set(crawl.visited);
+  // gelesen heißt: in diesem Termin. Wozu die Zeit nicht reichte, das holt schon die nächste Etappe
+  const known = (before?.offen ?? [])
+    .filter((x) => x.score === OVERVIEW_SCORE || x.score === READ_OVERVIEW_SCORE)
+    .map((x) => [x.url, read.has(pageKey(x.url)) ? READ_OVERVIEW_SCORE : x.score] as const);
   const offen = new Map([
     ...crawl.open.map((x) => [x.url, x.score] as const),
-    ...[...known.map((x) => x.url), ...o.overviews].map((url) => [url, OVERVIEW_SCORE] as const),
+    ...known,
+    ...o.overviews.map((url) => [url, READ_OVERVIEW_SCORE] as const),
     ...[...unproven, ...o.failed].map((url) => [url, CANDIDATE_SCORE] as const),
   ]);
   return {
@@ -279,10 +308,17 @@ export function explorationAfter(o: {
 /**
  * Ruht der Kandidat (E4)? Je Ergebnis unterschiedlich lange (`REST`), außer der Stand hat sich geändert oder der
  * Anbieter steht in Gruppe 1 (Ersatz nach einem Relaunch, Ziel 3). `anhaengen` ruht nicht, denn nach einem Abbruch
- * live steht die Seite nicht im Katalog.
+ * live steht die Seite nicht im Katalog. Was eine frühere Etappe (ab `since`) prüfte, ruht in jedem Fall bis zum
+ * nächsten Termin, auch ein gescheiterter Beweis: Ihr eigener Anhang ändert den Stand und machte sonst jede Prüfung davor
+ * ungültig (Plan 0104, E10).
  */
-export function inRest(seite: Seite | undefined, o: { stand: string; durable: boolean; today: string }): boolean {
-  if (!seite || o.durable || seite.stand !== o.stand) return false;
+export function inRest(
+  seite: Seite | undefined,
+  o: { stand: string; durable: boolean; today: string; since?: string | undefined },
+): boolean {
+  if (!seite) return false;
+  if (o.since !== undefined && seite.geprueft >= o.since) return seite.ergebnis !== "anhaengen";
+  if (o.durable || seite.stand !== o.stand) return false;
   return daysBetween(seite.geprueft, o.today) < (REST[seite.ergebnis] ?? 0);
 }
 
@@ -458,13 +494,35 @@ export function pflegeReport(r: {
   return `${lines.join("\n").trimEnd()}\n`;
 }
 
+/** So lange folgt Etappe auf Etappe. Danach macht der nächste Termin des Netzes dort weiter */
+const CHAIN_DAYS = 7;
+
+/**
+ * Folgt auf diesen Pflegelauf gleich eine Etappe (Plan 0104, E10)? Ja, solange nur die Zeit fehlte und er vorankam. Eine
+ * Höchstzahl gibt es nicht: Jede Etappe liest Neues oder beweist etwas, und jede Seite ist je Lauf einmal dran.
+ */
+export function hasNextStage(o: {
+  abort: string | undefined;
+  /** Jemand kam nicht dran, oder auf einer Website blieb aus Zeitmangel etwas offen */
+  isShort: boolean;
+  /** eine neue Seite gelesen oder einen Kandidaten geprüft */
+  isAhead: boolean;
+  /** Tag der ersten Etappe */
+  since: string;
+  today: string;
+}): boolean {
+  if (o.abort !== undefined && o.abort !== "zeit") return false;
+  return o.isShort && o.isAhead && daysBetween(o.since, o.today) < CHAIN_DAYS;
+}
+
 /** So lange darf ein Anbieter ungepflegt bleiben, bevor ein zu kurzer Lauf auffällt */
 const CARE_DAYS = 21;
 
 /**
  * Ampel des Pflegelaufs: Reicht die Zeit oder das Kontingent des Modells nicht für alle, ist das in Ordnung, solange jeder Anbieter in den
  * letzten `CARE_DAYS` Tagen dran war (Plan 0098, P5). Das gilt auch für einen Lauf, der zu Ende kam: Scheitert die
- * Erkundung eines Anbieters jede Woche, fällt es so auf. Wer noch nie dran war, steht im nächsten Lauf vorn.
+ * Erkundung eines Anbieters jede Woche, fällt es so auf. Wer noch nie dran war, steht im nächsten Lauf vorn. Folgt noch
+ * eine Etappe (`weiter`), urteilt erst die letzte.
  */
 export function pflegeAmpel(o: {
   abort: string | undefined;
@@ -472,8 +530,10 @@ export function pflegeAmpel(o: {
   /** Zustand nach dem Lauf */
   gepflegt: ReadonlyArray<{ anbieter: string; datum: string }>;
   today: string;
+  weiter: boolean;
 }): "rot" | "gruen" {
   if (o.abort && !["zeit", "limit"].includes(o.abort)) return "rot";
+  if (o.weiter) return "gruen";
   const ids = new Set(o.participants);
   const isLate = o.gepflegt.some((g) => ids.has(g.anbieter) && daysBetween(g.datum, o.today) > CARE_DAYS);
   return isLate ? "rot" : "gruen";
@@ -555,6 +615,28 @@ const PFLEGE_SUBJECT = /^data: Programmseite für (\S+) \((\d+)\)$/;
 /** Text des Zustands-Commits eines Live-Laufs */
 export const pflegeStateMessage = (date: string, appended: number): string =>
   [`data: Pflege ${date} (${appended} Seiten angehängt)`, "", "Plan 0049, E5 (pnpm pipeline pflege)"].join("\n");
+
+/**
+ * Der Text des Zustands-Commits von Pflege oder Entdecken, wenn beim Push weniger Seiten oder Anbieter blieben, als der
+ * Lauf anhängte (Plan 0104, E7)
+ */
+export const stateMessageWithCount = (message: string, appended: number): string =>
+  message
+    .replace(/\(\d+ Seiten angehängt\)/, `(${appended} Seiten angehängt)`)
+    .replace(/: \d+ neu\)/, `: ${appended} neu)`);
+
+/** Der Text eines Anhang-Commits nur noch mit diesen Seiten und ihren Zeilen (Plan 0104, E7) */
+export function messageWithPages(message: string, urls: ReadonlySet<string>): string {
+  let isKept = true;
+  const lines = message.split("\n").filter((l) => {
+    const url = /^Seite: (\S+) \(/.exec(l)?.[1];
+    if (url !== undefined) isKept = urls.has(url);
+    else if (!/^(Neu|Urteil|Hinweis): /.test(l)) isKept = true;
+    return isKept;
+  });
+  return lines.join("\n").replace(/^(data: Programmseite für \S+) \(\d+\)/, `$1 (${urls.size})`);
+}
+
 const pageLine = (g: Programm) => `${g.url} (${g.kind}${g.render === "browser" ? ", Browser" : ""})`;
 
 /**
@@ -611,7 +693,7 @@ export function pflegeIssue(
   return {
     title: `Pflege ${o.date}: ${pages} ${pages === 1 ? "Seite" : "Seiten"} angehängt`,
     body: [
-      `Die Pflege bekannter Anbieter hat ${pages} ${what} an den Katalog angehängt. Die nächste Nacht liest sie und zeigt, was der Richter aufnimmt; später prüft sie es von selbst nach (Plan 0098). Hier ist nichts zu tun.`,
+      `Die Pflege bekannter Anbieter hat ${pages} ${what} an den Katalog angehängt. Ein kurzer Nachtlauf liest sie gleich danach und zeigt, was der Richter aufnimmt; später prüft sie es von selbst nach (Plan 0098). Hier ist nichts zu tun.`,
       "",
       ...fitIssueList(lines),
       "",

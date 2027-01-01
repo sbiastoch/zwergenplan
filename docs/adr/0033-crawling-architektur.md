@@ -264,7 +264,7 @@ Richtig gerechnet schadet der Anteil, weil er sich an der Länge der eigenen Fas
 
 - **Punkt 2, Cache-Schlüssel:** Statt eines Schlüssels merkt sich jede Einheit ihre letzte Lesung: je Zeile eine Prüfsumme und je Angebot seine Zeilen (`read`). Was unverändert dasteht, bleibt wörtlich, und nur das Neue geht ans Modell. Den Katalogauszug hält die Lesung ebenfalls fest; ändert er sich, wird die Seite ganz gelesen.
 - **Punkt 2 und 3, Detailseiten** (ändert Nachtrag 9): Der Lauf holt sie jede Nacht, und die Lesung merkt sich je Adresse eine Prüfsumme (`read.details`). Ändert sich eine, fragt er nach dem Kurs, der auf sie verlinkt; fehlt eine, bleibt ihr Kurs, wie er war. `detailsFailing` entsteht deshalb jede Nacht neu aus dem, was der Abruf ergab.
-- **Punkt 2, Einbruch:** Der zweite Einbruch hintereinander gilt jetzt immer, auch wenn sich die Seite dazwischen geändert hat, außer es fehlen Detailseiten. Vorher musste sie gleich geblieben sein. Die Kurse der vhs standen deshalb ab dem 16.12. auf altem Stand, denn ihre Seite nennt die Uhrzeit des Abrufs.
+- **Punkt 2, Einbruch:** Der zweite Einbruch hintereinander gilt jetzt immer, auch wenn sich die Seite dazwischen geändert hat, außer es fehlen Detailseiten. (Seit 2026-12-31 muss er an einem späteren Tag kommen: ADR 0049, letzter Nachtrag.) Vorher musste sie gleich geblieben sein. Die Kurse der vhs standen deshalb ab dem 16.12. auf altem Stand, denn ihre Seite nennt die Uhrzeit des Abrufs.
 - **Punkt 2, Lücken:** Der zweite Versuch, wenn der Antwort bekannte Angebote fehlten (Plan 0048, E13), entfällt. Zu jedem Angebot, nach dem gefragt wird, braucht es jetzt eine Antwort.
 - **Punkt 2, Dubletten** (ergänzt Nachtrag 1): Der Abgleich zwischen Einheiten kennt jetzt die Zeilen, an denen ein Angebot steht. Stehen zwei an derselben Stelle, genügt ein ähnlicher Titel, auch wenn Format oder Alter verschieden gelesen wurden (das Alter muss verträglich sein). Zeigt der Bestand beide als zwei Angebote, bleiben beide. Und eine ID, die der Richter einer der beiden Fassungen zugesprochen hat, geht auf die über, die bleibt.
 
@@ -304,12 +304,12 @@ Baut eine Website ihren Inhalt erst im Browser auf, liefert der einfache Abruf n
 
 ## Nachtrag 16 (2026-12-31, Plan 0101): die Pflege läuft in allen Netzen
 
-- **Nachtrag 14, „im Zeitplan weiter nur für `vgn`“, gilt nicht mehr.** Jedes Netz hat einen festen Tag um 05:10 UTC: Mittwoch `vgn`, Donnerstag `vrr`, Freitag `oldenburg`, Samstag `potsdam`. Zwei Läufe an einem Tag gingen nicht, denn die Sperre weist den zweiten ab (Plan 0062).
+- **Nachtrag 14, „im Zeitplan weiter nur für `vgn`“, gilt nicht mehr.** Jedes Netz hat einen festen Tag um 05:10 UTC: Mittwoch `vgn`, Donnerstag `vrr`, Freitag `oldenburg`, Samstag `potsdam`. Zwei Läufe an einem Tag gingen nicht, denn die Sperre weist den zweiten ab (Plan 0062). Seit Plan 0104, E2 wartet der zweite stattdessen.
 - **Auch dort hängt sie selbst an** (ADR 0062). Die Messung dazu lief über alle vier Netze.
 
 ## Nachtrag 17 (2026-12-31, ADR 0063): keine festen Zahlen beim Abruf
 
 - **Punkt 4, Nachtrag 2 und „unverändert“ in Nachtrag 14:** Die Grenzen von 30 Abrufen und zwei Klicks je Anbieter entfallen. Der Seitenfinder liest die ganze Website und endet, wenn nichts Neues mehr kommt; reicht die Zeit nicht, macht der nächste Lauf dort weiter. G3 entfällt.
-- **Punkt 7, Nachtrag 14:** Die Bremse der Pflege entfällt, das Zeitbudget von 240 Minuten bleibt.
+- **Punkt 7, Nachtrag 14:** Die Bremse der Pflege entfällt, das Zeitbudget von 240 Minuten bleibt (seit 2027-01-01 live 80 Minuten je Etappe, die nächste folgt von selbst; ADR 0063, Nachtrag).
 - **Nachtrag 4:** Die Obergrenzen für `Crawl-delay` (10 s im Seitenfinder, 120 s und 15 Minuten im Nachtlauf) entfallen. Gewartet wird bis zur Frist des Laufs; was nicht hineinpasst, gilt als vorübergehend gestört.
 - **Das Entdecken** hat ebenfalls keine Höchstzahlen mehr: weder 20 Abrufe je Fund noch 10 neue Anbieter je Region (`--bootstrap` entfällt).

@@ -8,6 +8,7 @@ import { existsSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "yaml";
 import { catalogDiff } from "../lib/catalog-diff.ts";
+import { appendAgain } from "./append-again.ts";
 import { changedPaths, commitWith, type Git, rebaseAndPush } from "./publish.ts";
 
 const CATALOG_PATH = "data/providers.yaml";
@@ -136,51 +137,76 @@ export interface PushedCommit {
 }
 
 /**
- * Push der Commits des Laufs nach `main` (E7.9) wie der Nachtlauf (`rebaseAndPush`). Liefert die Commits nach dem
- * Rebase (für das Issue mit Commit-Links, E7.10); ohne eigene Commits kein Push. Vorher prüft es die Pfade je `lauf`
- * und G2 über alle Commits (Pflege: nur Anhänge an `programme`).
+ * Die Commits `from..HEAD` kommen aus dem Job mit dem Modell: nur Daten des Laufs, keine Merges (Arch-Review S4, B1; der
+ * Workflow prüft dasselbe schon vor dem Checkout), und G2 über alle zusammen (Pflege: nur Anhänge an `programme`).
  */
-export function publishDiscover(o: { git: Git; validate: () => void; lauf?: "entdecken" | "pflege" }): {
-  pushed: boolean;
-  commits: PushedCommit[];
-} {
-  const { git } = o;
-  const lauf = o.lauf ?? "entdecken";
-  if (git(["rev-parse", "--abbrev-ref", "HEAD"]) !== "main") throw new Error("publish nur auf main (ADR 0002)");
-  onlyPaths(git, []);
-  if (Number(git(["rev-list", "--count", "origin/main..HEAD"])) === 0) return { pushed: false, commits: [] };
-  // Die Commits kommen aus dem Job mit dem Modell: nur Daten des Entdeckens, keine Merges (Arch-Review S4, B1;
-  // der Workflow prüft dasselbe schon vor dem Checkout)
-  if (git(["rev-list", "--merges", "origin/main..HEAD"]) !== "")
+function checkCommits(git: Git, from: string, lauf: "entdecken" | "pflege") {
+  if (git(["rev-list", "--merges", `${from}..HEAD`]) !== "")
     throw new Error("Merge-Commit unter den Commits des Entdeckens, nichts gepusht");
-  const touched = [...new Set(git(["log", "--name-only", "--format=", "origin/main..HEAD"]).split("\n"))].filter(
-    Boolean,
-  );
+  const touched = [...new Set(git(["log", "--name-only", "--format=", `${from}..HEAD`]).split("\n"))].filter(Boolean);
   const foreign = touched.filter((p) => !within(p, PUBLISH_PATHS[lauf]));
   if (foreign.length > 0)
     throw new Error(`Commits des Entdeckens ändern fremde Pfade, nichts gepusht:\n  ${foreign.join("\n  ")}`);
-  // G2 noch einmal über alle Commits, mit dem Code dieses Jobs (Arch-Review S2, Minor 5): gegen den Stand, auf dem der
-  // Lauf aufbaut, nicht gegen ein inzwischen weiteres main
-  const base = git(["merge-base", "origin/main", "HEAD"]);
-  const d = catalogDiff(parse(git(["show", `${base}:${CATALOG_PATH}`])), parse(git(["show", `HEAD:${CATALOG_PATH}`])), {
+  const d = catalogDiff(parse(git(["show", `${from}:${CATALOG_PATH}`])), parse(git(["show", `HEAD:${CATALOG_PATH}`])), {
     allowProgrammeAppend: lauf === "pflege",
   });
   if (!d.ok)
     throw new Error(`G2: Änderung an bestehenden Katalogeinträgen, nichts gepusht:\n  ${d.errors.join("\n  ")}`);
   if (lauf === "pflege" && d.added.length > 0)
     throw new Error(`G2: Die Pflege nimmt keine Anbieter auf (${d.added.join(", ")}), nichts gepusht`);
+  return d;
+}
+
+/**
+ * Push der Commits des Laufs nach `main` (E7.9) wie der Nachtlauf (`rebaseAndPush`). Liefert die Commits nach dem
+ * Rebase (für das Issue mit Commit-Links, E7.10); ohne eigene Commits kein Push. Ein Konflikt kostet nur die
+ * betroffene Seite oder den betroffenen Anbieter (`append-again.ts`).
+ */
+export function publishDiscover(o: {
+  git: Git;
+  root: string;
+  validate: () => void;
+  lauf?: "entdecken" | "pflege";
+  /** für Tests */
+  wait?: (ms: number) => void;
+}): {
+  pushed: boolean;
+  commits: PushedCommit[];
+  /** Anbieter mit neuem Eintrag oder neuer Seite, für den kurzen Nachtlauf danach (Plan 0104, E4) */
+  changed: string[];
+} {
+  const { git, root } = o;
+  const lauf = o.lauf ?? "entdecken";
+  if (git(["rev-parse", "--abbrev-ref", "HEAD"]) !== "main") throw new Error("publish nur auf main (ADR 0002)");
+  onlyPaths(git, []);
+  if (Number(git(["rev-list", "--count", "origin/main..HEAD"])) === 0)
+    return { pushed: false, commits: [], changed: [] };
+  // gegen den Stand, auf dem der Lauf aufbaut, nicht gegen ein inzwischen weiteres main (Arch-Review S2, Minor 5)
+  const base = git(["merge-base", "origin/main", "HEAD"]);
+  const head = git(["rev-parse", "HEAD"]);
+  checkCommits(git, base, lauf);
   let commits: PushedCommit[] = [];
-  rebaseAndPush(git, () => {
-    // nach dem Rebase (FETCH_HEAD = origin/main) und vor dem Push: so tragen die Links die SHAs auf main
-    commits = git(["log", "--reverse", "--format=%H%x1f%B%x1e", "FETCH_HEAD..HEAD"])
-      .split("\x1e")
-      .map((c) => c.trim())
-      .filter(Boolean)
-      .map((c) => {
-        const [sha = "", message = ""] = c.split("\x1f");
-        return { sha, message: message.trim() };
-      });
-    o.validate();
-  });
-  return { pushed: true, commits };
+  let changed: string[] = [];
+  rebaseAndPush(
+    git,
+    () => {
+      // nach dem Rebase (FETCH_HEAD = origin/main) und vor dem Push: so tragen die Links die SHAs auf main
+      const d = checkCommits(git, "FETCH_HEAD", lauf);
+      changed = [...d.added, ...d.appended.map((a) => a.id)];
+      commits = git(["log", "--reverse", "--format=%H%x1f%B%x1e", "FETCH_HEAD..HEAD"])
+        .split("\x1e")
+        .map((c) => c.trim())
+        .filter(Boolean)
+        .map((c) => {
+          const [sha = "", message = ""] = c.split("\x1f");
+          return { sha, message: message.trim() };
+        });
+      o.validate();
+    },
+    {
+      settle: (isConflict: boolean) => appendAgain({ git, root, base, head, isConflict }),
+      ...(o.wait ? { wait: o.wait } : {}),
+    },
+  );
+  return { pushed: commits.length > 0, commits, changed };
 }

@@ -214,8 +214,8 @@ describe("publishDiscover (E7.9)", () => {
       gate: () => {},
     });
     let validated = 0;
-    const r = publishDiscover({ git: run, validate: () => validated++ });
-    expect(r.pushed).toBe(true);
+    const r = publishDiscover({ git: run, root: work.dir, validate: () => validated++ });
+    expect(r).toMatchObject({ pushed: true, changed: ["neu"] });
     expect(validated).toBe(1);
     expect(subjects(origin, "main")).toEqual(["data: neuer Anbieter neu (nuernberg)", "fremd", "start"]);
     expect(r.commits).toEqual([
@@ -229,7 +229,7 @@ describe("publishDiscover (E7.9)", () => {
     write(work.dir, "scripts/boese.ts", "x\n");
     work.git("add", "scripts/boese.ts");
     work.git("commit", "-qm", "data: Entdecken");
-    expect(() => publishDiscover({ git: run, validate: () => {} })).toThrow(/scripts\/boese\.ts/);
+    expect(() => publishDiscover({ git: run, root: work.dir, validate: () => {} })).toThrow(/scripts\/boese\.ts/);
     expect(origin.git("rev-parse", "main").trim()).toBe(before);
   });
 
@@ -238,7 +238,7 @@ describe("publishDiscover (E7.9)", () => {
     const before = origin.git("rev-parse", "main").trim();
     write(work.dir, "data/providers.yaml", CATALOG.replace("Alt", "Anders"));
     work.git("commit", "-qam", "data: neuer Anbieter x (nuernberg)");
-    expect(() => publishDiscover({ git: run, validate: () => {} })).toThrow(/G2/);
+    expect(() => publishDiscover({ git: run, root: work.dir, validate: () => {} })).toThrow(/G2/);
     expect(origin.git("rev-parse", "main").trim()).toBe(before);
   });
 
@@ -247,21 +247,28 @@ describe("publishDiscover (E7.9)", () => {
     const ok = setup({ catalog: ANBIETER });
     write(ok.work.dir, "data/providers.yaml", appended);
     ok.work.git("commit", "-qam", "data: Programmseite für alt (1)");
-    expect(publishDiscover({ git: ok.run, validate: () => {}, lauf: "pflege" }).pushed).toBe(true);
+    expect(publishDiscover({ git: ok.run, root: ok.work.dir, validate: () => {}, lauf: "pflege" })).toMatchObject({
+      pushed: true,
+      changed: ["alt"],
+    });
     // ohne lauf (Entdecken) ist ein Anhang eine Änderung an einem bestehenden Eintrag
     const entdecken = setup({ catalog: ANBIETER });
     write(entdecken.work.dir, "data/providers.yaml", appended);
     entdecken.work.git("commit", "-qam", "data: Programmseite für alt (1)");
-    expect(() => publishDiscover({ git: entdecken.run, validate: () => {} })).toThrow(/G2/);
+    expect(() => publishDiscover({ git: entdecken.run, root: entdecken.work.dir, validate: () => {} })).toThrow(/G2/);
     const neu = setup({ catalog: ANBIETER });
     write(neu.work.dir, "data/providers.yaml", `${ANBIETER}- id: neu\n  name: Neu\n`);
     neu.work.git("commit", "-qam", "data: Programmseite für alt (1)");
-    expect(() => publishDiscover({ git: neu.run, validate: () => {}, lauf: "pflege" })).toThrow(/neu/);
+    expect(() => publishDiscover({ git: neu.run, root: neu.work.dir, validate: () => {}, lauf: "pflege" })).toThrow(
+      /neu/,
+    );
     const raw = setup({ catalog: ANBIETER });
     write(raw.work.dir, "data/raw/alt.json", "{}\n");
     raw.work.git("add", "-A");
     raw.work.git("commit", "-qm", "data: Pflege");
-    expect(() => publishDiscover({ git: raw.run, validate: () => {}, lauf: "pflege" })).toThrow(/data\/raw\/alt\.json/);
+    expect(() => publishDiscover({ git: raw.run, root: raw.work.dir, validate: () => {}, lauf: "pflege" })).toThrow(
+      /data\/raw\/alt\.json/,
+    );
   });
 
   it("Pflege: beliebig viele Seiten (Plan 0102, E5)", () => {
@@ -269,7 +276,7 @@ describe("publishDiscover (E7.9)", () => {
     const s = setup({ catalog: ANBIETER });
     write(s.work.dir, "data/providers.yaml", ANBIETER + pages);
     s.work.git("commit", "-qam", "data: Programmseite für alt (60)");
-    expect(publishDiscover({ git: s.run, validate: () => {}, lauf: "pflege" }).pushed).toBe(true);
+    expect(publishDiscover({ git: s.run, root: s.work.dir, validate: () => {}, lauf: "pflege" }).pushed).toBe(true);
   });
 
   it("kosten.csv: Zeilen beider Seiten bleiben beim Rebase, ohne Konflikt (.gitattributes, Arch-Review S2, M1)", () => {
@@ -282,18 +289,26 @@ describe("publishDiscover (E7.9)", () => {
     origin.git("checkout", "-q", "parken");
     write(work.dir, "data/kosten.csv", "kopf\npflege\n");
     work.git("commit", "-qam", "data: Pflege 2026-10-06 (0 Seiten angehängt)");
-    expect(publishDiscover({ git: run, validate: () => {}, lauf: "pflege" }).pushed).toBe(true);
+    // nur der Zustand: Der kurze Nachtlauf hat nichts zu tun (Plan 0104, E4)
+    expect(publishDiscover({ git: run, root: work.dir, validate: () => {}, lauf: "pflege" })).toMatchObject({
+      pushed: true,
+      changed: [],
+    });
     expect(origin.git("show", "main:data/kosten.csv")).toBe("kopf\nnacht\npflege\n");
   });
 
   it("ohne eigene Commits kein Push", () => {
-    const { run } = setup();
-    expect(publishDiscover({ git: run, validate: () => {} })).toEqual({ pushed: false, commits: [] });
+    const { work, run } = setup();
+    expect(publishDiscover({ git: run, root: work.dir, validate: () => {} })).toEqual({
+      pushed: false,
+      commits: [],
+      changed: [],
+    });
   });
 
   it("nur auf main", () => {
     const { work, run } = setup();
     work.git("checkout", "-q", "-b", "anders");
-    expect(() => publishDiscover({ git: run, validate: () => {} })).toThrow(/main/);
+    expect(() => publishDiscover({ git: run, root: work.dir, validate: () => {} })).toThrow(/main/);
   });
 });

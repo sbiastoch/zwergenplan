@@ -629,16 +629,20 @@ describe("Zeit vorbei und Fortsetzung (Plan 0102, E3)", () => {
     expect(r.gesperrt).toEqual([]);
   });
 
-  it.each([
-    [{}, ["s.de"]],
-    [{ hasOwnDeadline: true as const }, []],
-  ])("läuft die Frist ab, endet der Host für alle nur, wenn sie für alle gilt (%o)", async (rules, ended) => {
+  it("läuft die Frist ab, bekommt der Host keine Anfrage mehr, beendet ist er nicht", async () => {
     const endedHosts = new Map<string, string>();
+    const lateHosts = new Map<string, string>();
     const s = many(5, () => ({ reason: "Frist", cost: 0, ohneAbruf: true, endsHost: true, isLate: true }));
-    const r = await exploreSite(scope, s.fetchOne, { endedHosts, ...rules });
+    const r = await exploreSite(scope, s.fetchOne, { endedHosts, lateHosts });
     expect(s.asked.filter((u) => u.startsWith("https://s.de/k"))).toHaveLength(1);
     expect(r).toMatchObject({ ended: ["s.de: Frist"], open: { length: 5 } });
-    expect([...endedHosts.keys()]).toEqual(ended);
+    expect([...endedHosts.keys()]).toEqual([]);
+    // dort fehlte nur Zeit: Das holt die nächste Etappe (Plan 0104, E10)
+    expect([r.isShort, r.silent, [...lateHosts]]).toEqual([true, [], [["s.de", "Frist"]]]);
+    // die übrigen Websites auf dem Host fragen auch nicht mehr
+    const next = many(3, () => undefined);
+    await exploreSite(scope, next.fetchOne, { endedHosts, lateHosts });
+    expect(next.asked).toEqual([]);
   });
 
   it("wehrt der Server ab, hört die Suche dort auf; das Gescheiterte steht hinten", async () => {
@@ -663,6 +667,21 @@ describe("Zeit vorbei und Fortsetzung (Plan 0102, E3)", () => {
       ["07", "08", "09", "02", "03", "04", "05", "06"].map((n) => `https://s.de/k${n}`),
     );
     expect(r.ended).toEqual(["s.de: HTTP 503"]);
+    expect(r.isShort).toBe(false);
+  });
+
+  it("sagt, ob nur die Zeit fehlte; was auf einem beendeten Host offen ist, zählt nicht (Plan 0104, E10)", async () => {
+    let asked = 0;
+    const short = many(5, () => undefined);
+    const stopAt = (n: number) => () => ++asked > n;
+    expect(await exploreSite(scope, short.fetchOne, { isOver: stopAt(3) })).toMatchObject({ isShort: true });
+    asked = 0;
+    const ended = many(5, () => ({ reason: "HTTP 429", endsHost: true }));
+    const r = await exploreSite(scope, ended.fetchOne, { isOver: stopAt(3) });
+    expect(r.open.length).toBeGreaterThan(0);
+    expect(r.open.every((x) => x.url.startsWith("https://s.de/"))).toBe(true);
+    expect(r.isShort).toBe(false);
+    expect(await exploreSite(scope, many(5, () => undefined).fetchOne)).toMatchObject({ open: [], isShort: false });
   });
 
   it("ein beendeter Host bekommt auch vom nächsten Anbieter keine Anfrage; scheiterte nur dessen Teil, schon", async () => {
@@ -1146,7 +1165,9 @@ describe("Nachtrag 5: gleicher Text (K), regelmäßige Zeile (H2), Blätter- und
     fetches: pages.length,
     startFetches: 0,
     open: [],
+    isShort: false,
     ended: [],
+    silent: [],
     visited: [],
     gesperrt: [],
   });

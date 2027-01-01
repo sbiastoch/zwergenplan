@@ -10,6 +10,7 @@
 
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
+import { z } from "zod";
 import { withFoundVenues } from "../../../src/domain/found-venues.ts";
 import { REGION_IDS, type RegionId } from "../../../src/domain/regions.ts";
 import type { Anbieter, Offer, OffersFile, Provider } from "../../../src/domain/schema.ts";
@@ -30,6 +31,7 @@ import {
   comparisonRaws,
   durableUnitIds,
   explorationAfter,
+  hasNextStage,
   inRest,
   type Judged,
   listPages,
@@ -46,14 +48,18 @@ import {
   seiteKey,
   simulateNight,
   standOf,
+  unreadOf,
+  waitingOf,
   withCandidate,
 } from "../lib/pflege.ts";
 import { type ProviderRaw, type UnitState, venuesFrom } from "../lib/raw.ts";
 import { isRelevant, joinWordBreaks } from "../lib/relevance.ts";
 import { type PageTask, pageTask } from "../lib/select.ts";
+import { geocoderLine } from "../lib/shared-hosts.ts";
 import {
   type Candidate,
   type CrawlFetch,
+  type CrawlPage,
   type CrawlResult,
   candidatesOf,
   classifyPages,
@@ -62,11 +68,11 @@ import {
   kindOf,
   pageSignals,
 } from "../lib/site-crawl.ts";
-import { type CrawlScope, crawlScope, umbrellaHosts } from "../lib/site-scope.ts";
+import { type CrawlScope, crawlScope, startsOf, umbrellaHosts } from "../lib/site-scope.ts";
 import { slots } from "../lib/slots.ts";
 import { PART_MAX_CHARS, splitInput } from "../lib/split.ts";
 import { adoptedOn, unitIdOf } from "../lib/units.ts";
-import { canonicalUrl, normalizeUrl } from "../lib/url.ts";
+import { canonicalUrl, hostOf, normalizeUrl } from "../lib/url.ts";
 import { dueEvents, isAppendPaused } from "../lib/verdicts.ts";
 import type { Admit, Appeal } from "./admission.ts";
 import { decideUnit, withVerdicts } from "./admission-step.ts";
@@ -80,14 +86,18 @@ import { PARALLEL_SITES } from "./site-crawl.ts";
 interface PflegeDeps {
   /**
    * Abruf der Erkundung je Anbieter (`crawlFetcher` mit gemeinsamer Warteschlange je Host); `endedHosts` bekommt im
-   * Lauf keine Anfrage mehr
+   * Lauf keine Anfrage mehr. `bis`: Frist der Suche (`EXPLORE_SHARE`) oder des ganzen Laufs
    */
-  crawlFetch: (scope: CrawlScope, endedHosts: ReadonlyMap<string, string>) => (url: string) => Promise<CrawlFetch>;
+  crawlFetch: (
+    scope: CrawlScope,
+    endedHosts: ReadonlyMap<string, string>,
+    bis: "suche" | "ende",
+  ) => (url: string) => Promise<CrawlFetch>;
   /** eine Beilage abrufen wie der Nachtlauf (`fetchOutcome` über die Warteschlange je Host, M5) */
   fetchTask: (task: PageTask) => Promise<PageOutcome>;
   extractor: Extractor;
   /** Lage der Orte, die der Katalog nicht kennt, wie im Nachtlauf (ADR 0052, 0057; Plan 0101, E6) */
-  geocoder: Pick<Geocoder, "geocodeExact" | "geocodeName" | "newOrte">;
+  geocoder: Pick<Geocoder, "geocodeExact" | "geocodeName" | "newOrte" | "stats">;
   admit: Admit;
   appeal: Appeal;
 }
@@ -113,6 +123,11 @@ export interface PflegeOptions {
   runDir: string;
   /** `--katalog`: Weder Ruhezeiten (E4) noch angefangene Erkundungen gelten */
   ignoreRest: boolean;
+  /**
+   * Nur ab der zweiten Etappe (Plan 0104, E10): Tag der ersten und die Hosts, die seither beendet sind. Dran ist, wer
+   * noch nicht dran war, und jede Website, mit der die Etappen davor nicht fertig wurden
+   */
+  stage?: { since: string; endedHosts: readonly string[] };
   budgetMin: number;
   /** Uhr in ms (Zeitbudget), nur für Tests */
   clock?: () => number;
@@ -164,24 +179,57 @@ export interface PflegeRun {
   /** G1 rot je Anbieter (live): Anhang zurückgenommen, der Lauf ging weiter */
   gateErrors: string[];
   abort?: "auth" | "limit" | "zeit" | "abgebrochen";
+  /** Gleich die nächste Etappe starten (`hasNextStage`); ein Trockenlauf hat keine, sein Zustand bleibt nirgends stehen */
+  weiter: boolean;
+  /** Hosts, die keine Anfrage mehr bekommen sollen, auch nicht in der nächsten Etappe */
+  beendet: string[];
   report: string;
 }
 
 type Stop = NonNullable<PflegeRun["abort"]>;
 
-/** Argumente von `pipeline pflege` (E6): `--katalog` nur im Trockenlauf. Fehlertext oder undefined. */
-export function pflegeArgsError(a: { dryRun: boolean; katalog?: string | undefined }): string | undefined {
+/**
+ * Argumente von `pipeline pflege` (E6): `--katalog` nur im Trockenlauf, `--seit` und `--beendet` nur live ab der zweiten
+ * Etappe (Plan 0104, E10). Fehlertext oder undefined.
+ */
+export function pflegeArgsError(a: {
+  dryRun: boolean;
+  katalog?: string | undefined;
+  seit?: string | undefined;
+  beendet?: string | undefined;
+  today: string;
+}): string | undefined {
   if (a.katalog !== undefined && !a.dryRun) return "--katalog nur mit --dry-run (E6)";
-  return undefined;
+  if (a.beendet !== undefined && a.seit === undefined) return "--beendet nur mit --seit";
+  if (a.seit === undefined) return undefined;
+  if (a.dryRun) return "--seit nicht mit --dry-run: Ein Trockenlauf hat keine zweite Etappe";
+  if (!z.iso.date().safeParse(a.seit).success || a.seit > a.today) return `--seit: kein Datum bis heute: ${a.seit}`;
+  const wrong = hostsOf(a.beendet).filter((h) => !HOST.test(h));
+  return wrong.length > 0 ? `--beendet: kein Host: ${wrong.join(", ")}` : undefined;
 }
+
+/** Was `--beendet` annimmt, und deshalb auch alles, was der Lauf dafür ausgibt */
+const HOST = /^[a-z0-9-]+(\.[a-z0-9-]+)+$/;
+/** Komma-Liste von `--beendet` */
+export const hostsOf = (beendet: string | undefined): string[] => beendet?.split(",").filter(Boolean) ?? [];
 
 /** Erkundeter Anbieter mit allem, was seine Beweise brauchen */
 interface Visit {
   id: string;
   region: RegionId;
+  scope: CrawlScope;
   crawl: CrawlResult;
   before: Erkundung | undefined;
   candidates: Candidate[];
+  /** Kandidaten früherer Läufe ohne Beweis: Jeden holt erst sein Beweis (Plan 0104, E10) */
+  waiting: readonly string[];
+  /** davon die geholten, mit der Adresse des Kandidaten; ohne, wenn die Seite keiner mehr ist oder dauerhaft fehlt */
+  fetched: Map<string, string | undefined>;
+  /** Abrufe der wartenden */
+  late?: CrawlResult;
+  /** früher in diesem Termin gescheitert: erst beim nächsten wieder */
+  parked: readonly string[];
+  skip: (url: string) => boolean;
   resting: ReadonlySet<string>;
   stand: string;
   beilagen: () => Promise<Map<number, PageOutcome>>;
@@ -190,7 +238,7 @@ interface Visit {
   /** bewiesene Seiten, die an den Katalog kommen */
   mine: Array<{ proof: Proof; cand: ReportCandidate }>;
   checked: Array<{ seite: Seite; cand: ReportCandidate }>;
-  /** Kandidaten mit Ergebnis, auch `fehler` */
+  /** Kandidaten mit Ergebnis, auch `fehler` (`seiteKey`) */
   proven: Set<string>;
 }
 
@@ -211,16 +259,25 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
   const rejected = rejectedUrls(Object.values(o.states).filter((s) => s !== undefined));
   const umbrellas = umbrellaHosts(o.catalog);
   const byId = new Map(o.catalog.map((p) => [p.id, p] as const));
+  const gepflegt = Object.values(o.states).flatMap((s) => s?.gepflegt ?? []);
+  /** in einer früheren Etappe schon dran */
+  const isAgain = (id: string) =>
+    o.stage !== undefined && gepflegt.some((g) => g.anbieter === id && g.datum >= (o.stage?.since ?? ""));
+  const explorationOf = (p: Anbieter) =>
+    o.ignoreRest
+      ? undefined
+      : openExploration(o.states[p.region], p.id, {
+          today: o.today,
+          isAgain: isAgain(p.id),
+          starts: startsOf(p, umbrellas),
+        });
   const participants = o.participants.flatMap((id) => {
     const p = byId.get(id);
     // Eine Seite mit dem Tag der Aufnahme gälte als mit dem Anbieter gekommen (`unitExcerpt`)
-    return p?.role === "anbieter" && adoptedOn(p) !== o.today ? [p] : [];
+    return p?.role === "anbieter" && adoptedOn(p) !== o.today && (!isAgain(id) || explorationOf(p)) ? [p] : [];
   });
   const durable = new Map(participants.map((p) => [p.id, durableUnitIds(p, o.raws[p.id], o.today)] as const));
-  const before = new Map(
-    participants.map((p) => [p.id, o.ignoreRest ? undefined : openExploration(o.states[p.region], p.id, o.today)]),
-  );
-  const gepflegt = Object.values(o.states).flatMap((s) => s?.gepflegt ?? []);
+  const before = new Map(participants.map((p) => [p.id, explorationOf(p)]));
   const order = careOrder(
     participants.map(({ id }) => ({
       id,
@@ -240,7 +297,10 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
     return abort !== undefined;
   };
   /** beendete Hosts, für alle Websites des Laufs */
-  const endedHosts = new Map<string, string>();
+  const endedHosts = new Map<string, string>(
+    (o.stage?.endedHosts ?? []).map((host) => [host, "in einer früheren Etappe beendet"]),
+  );
+  const lateHosts = new Map<string, string>();
   const isPast = (share: number) => isStopped() || clock() - started > share * o.budgetMin * 60_000;
 
   // Notbremse (Plan 0098, P5): Der Nachtlauf prüft weiter nach, und unter der Grenze hängt der nächste Lauf wieder an
@@ -260,8 +320,8 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
     const resting = new Set<string>();
     const skip = (url: string) => {
       if (rejected(url)) return true;
-      if (o.ignoreRest || !inRest(prior.get(seiteKey(url)), { stand, durable: isDurable, today: o.today }))
-        return false;
+      const rest = { stand, durable: isDurable, today: o.today, since: o.stage?.since };
+      if (o.ignoreRest || !inRest(prior.get(seiteKey(url)), rest)) return false;
       resting.add(url);
       return true;
     };
@@ -272,16 +332,17 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
     const kept = new Set<string>();
     let crawl: CrawlResult;
     try {
-      crawl = await exploreSite(scope, o.deps.crawlFetch(scope, endedHosts), {
+      crawl = await exploreSite(scope, o.deps.crawlFetch(scope, endedHosts, "suche"), {
         isOver: () => isPast(EXPLORE_SHARE),
         endedHosts,
+        lateHosts,
         keeps: (r) => {
           const isKept =
             pageSignals(r.page, o.today).candidate || scope.known.has(normalizeUrl(r.finalUrl) ?? r.finalUrl);
           if (isKept) kept.add(r.finalUrl);
           return { html: isKept, links: isKept };
         },
-        ...(resume ? { resume: resumeOf(resume) } : {}),
+        ...(resume ? { resume: resumeOf(unreadOf(resume)) } : {}),
       });
     } catch (e) {
       const fehler = e instanceof Error ? e.message : String(e);
@@ -290,36 +351,38 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
     }
     const candidates = candidatesOf(crawl, scope, o.today, skip);
     const verdicts = classifyPages(crawl, scope, o.today, skip);
+    // was die Suche heute schon las oder dauerhaft nicht fand, ist entschieden
+    const settled = new Set(
+      crawl.pages
+        .filter((p) => p.result.ok || !isPassing(p.result))
+        .flatMap((p) => [p.url, ...(p.result.ok ? [p.result.finalUrl] : [])])
+        .map(seiteKey),
+    );
+    const old = (resume ? waitingOf(resume) : []).filter((url) => !settled.has(seiteKey(url)));
+    const waiting = old.filter((url) => !skip(url));
     pagesOf.set(
       id,
-      crawl.pages.map((p, i) => ({
-        url: p.url,
-        ...(p.result.ok && p.result.finalUrl !== p.url ? { finalUrl: p.result.finalUrl } : {}),
-        tiefe: p.depth,
-        start: p.depth === 0,
-        ok: p.result.ok,
-        // ohne Abruf (robots.txt) 0, sonst wie in der Erkundung (Nachtrag 4, A)
-        kosten: costOf(p.result),
-        kandidat: verdicts[i]?.kandidat ?? false,
-        grund: verdicts[i]?.grund ?? "",
-        ...(p.score === undefined ? {} : { score: p.score }),
-        ...(p.naehe === undefined ? {} : { naehe: p.naehe }),
-      })),
+      crawl.pages.map((p, i) => pageRow(p, verdicts[i])),
     );
     // Zwölf große Websites zugleich: Den Text der übrigen Seiten braucht nach der Auswahl niemand mehr
     for (const p of crawl.pages)
       if (p.result.ok && p.depth > 0 && !kept.has(p.result.finalUrl))
         p.result = { ...p.result, page: { ...p.result.page, text: "" } };
     o.log(
-      `${id}: ${crawl.fetches} Abrufe, ${candidates.length} Kandidaten, ${resting.size} in Ruhe` +
+      `${id}: ${crawl.fetches} Abrufe, ${candidates.length} Kandidaten, ${waiting.length} von früher, ${resting.size} in Ruhe` +
         (crawl.open.length > 0 ? `, noch ${crawl.open.length} Adressen offen` : ""),
     );
     return {
       id,
       region: provider.region,
+      scope,
       crawl,
       before: resume,
       candidates,
+      waiting,
+      fetched: new Map(),
+      parked: old.filter((url) => resting.has(url) && prior.get(seiteKey(url))?.ergebnis === "fehler"),
+      skip,
       resting,
       stand,
       beilagen: beilagenOf(o, provider),
@@ -343,9 +406,11 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
     };
   };
 
-  const proveOne = async (v: Visit, cand: Candidate, n: number): Promise<void> => {
-    // inzwischen bei einem anderen Anbieter derselben Website bewiesen
-    if (isPast(1) || added.has(seiteKey(cand.url))) return;
+  const isUnproven = (v: Visit, url: string) => !v.proven.has(seiteKey(url)) && !added.has(seiteKey(url));
+
+  const proveOne = async (v: Visit, cand: Candidate, crawl: CrawlResult, n: number): Promise<void> => {
+    // inzwischen bei einem anderen Anbieter derselben Website bewiesen, oder ein Link davor leitete schon hierher
+    if (isPast(1) || !isUnproven(v, cand.url)) return;
     // der Eintrag mit den Seiten, die dieser Lauf schon bewies: Eine zweite Fassung ist dann deckungsgleich
     const provider = catalog.find((p) => p.id === v.id);
     if (provider?.role !== "anbieter") return;
@@ -353,7 +418,7 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
       provider,
       catalog,
       cand,
-      crawl: v.crawl,
+      crawl,
       comparison,
       beilagen: v.beilagen,
       n,
@@ -375,7 +440,7 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
     }
     // mitten im Beweis lief die Zeit ab: Der nächste Lauf beweist die Seite noch einmal
     if (proof.ergebnis === "fehler" && isPast(1)) return;
-    v.proven.add(cand.url);
+    v.proven.add(seiteKey(cand.url));
     const url = proof.page.url;
     const seite: Seite = {
       url,
@@ -418,12 +483,61 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
   const proveAll = async (v: Visit) => {
     const lock = inGroup.get(groups.get(v.id) ?? "");
     if (!lock) return;
-    for (const [n, cand] of v.candidates.entries()) {
+    let n = 0;
+    const proveNext = async (cand: Candidate, crawl: CrawlResult) => {
       // dieselbe Seite auch über Gruppen hinweg nur einmal: Der Zweite sieht dann, dass sie schon angehängt ist
       const key = seiteKey(cand.url);
       const single = perPage.get(key) ?? slots(1);
       perPage.set(key, single);
-      await lock(() => single(() => inProof(() => proveOne(v, cand, n))));
+      await lock(() => single(() => inProof(() => proveOne(v, cand, crawl, n++))));
+    };
+    if (v.waiting.length > 0) await proveWaiting(v, proveNext);
+    for (const cand of v.candidates) await proveNext(cand, v.crawl);
+  };
+  /**
+   * Kandidaten früherer Läufe: jeden holen und gleich beweisen, bis die Zeit um ist. Holte die Suche sie alle vorab,
+   * fragte jede Etappe dieselben Seiten noch einmal (Plan 0104, E10). Wann ein Host endet, regelt auch hier `exploreSite`
+   */
+  const proveWaiting = async (v: Visit, proveNext: (cand: Candidate, crawl: CrawlResult) => Promise<void>) => {
+    const fetchOne = o.deps.crawlFetch(v.scope, endedHosts, "ende");
+    const byKey = new Map(v.waiting.map((url) => [seiteKey(url), url] as const));
+    // am Text der Katalogseiten und dessen, was dieser Lauf anhängt, erkennt `candidatesOf` eine Kopie
+    const known = new Set(v.scope.known);
+    const base = v.crawl.pages.filter((p) => p.depth === 0);
+    const appended: CrawlPage[] = [];
+    const take = async (url: string): Promise<CrawlFetch> => {
+      const result = await fetchOne(url);
+      // die Probe, ob der Host noch antwortet, ist kein Wartender; ein schon geholter kann es sein
+      if (!byKey.has(seiteKey(url)) || v.fetched.has(url)) return result;
+      const page: CrawlPage = { url, depth: 1, result };
+      const seen = { ...v.crawl, pages: [...base, ...appended, page] };
+      const scope = { ...v.scope, known };
+      pagesOf.get(v.id)?.push(pageRow(page, classifyPages(seen, scope, o.today, v.skip).at(-1)));
+      if (!result.ok) {
+        if (!isPassing(result) && !isStopped()) v.fetched.set(url, undefined);
+        return result;
+      }
+      const cand = candidatesOf(seen, scope, o.today, v.skip).find((c) => c.url === result.finalUrl);
+      // leitet sie auf einen anderen Wartenden weiter, ist auch der geholt
+      for (const at of [url, byKey.get(seiteKey(result.finalUrl))]) if (at) v.fetched.set(at, cand?.url);
+      if (cand) await proveNext(cand, { ...v.crawl, pages: [...v.crawl.pages, ...appended, page] });
+      if (cand && added.has(seiteKey(cand.url))) {
+        appended.push(page);
+        known.add(normalizeUrl(cand.url) ?? cand.url);
+      }
+      return { ...result, html: "", page: { ...result.page, text: "", links: [] } };
+    };
+    try {
+      v.late = await exploreSite({ ...v.scope, starts: [] }, take, {
+        isOver: () => isPast(1),
+        endedHosts,
+        working: new Map(v.crawl.pages.flatMap((p) => (p.result.ok ? [[hostOf(p.url) ?? "", p.url] as const] : []))),
+        // in der Reihenfolge, in der sie gefunden wurden
+        resume: { open: v.waiting.map((url, i, { length }) => ({ url, score: length - i })), isVisited: () => true },
+      });
+    } catch (e) {
+      // die übrigen bleiben offen, der Lauf geht weiter
+      runNotes.push(`${v.id}: Ausnahme beim Holen der Kandidaten: ${e instanceof Error ? e.message : String(e)}`);
     }
   };
   const proofs: Array<Promise<void>> = [];
@@ -448,9 +562,10 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
   const gateErrors: string[] = [];
   /**
    * Bewiesene Seiten, die doch nicht in den Katalog kommen: im nächsten Lauf wieder, nicht 8 Wochen Ruhe. Dasselbe gilt
-   * für alles, was in der Gruppe gegen sie verglichen und deshalb abgelehnt wurde
+   * für alles, was in der Gruppe gegen sie verglichen und deshalb abgelehnt wurde. Fehlte nur die Zeit, gelten sie als
+   * nicht geprüft und kommen zuerst
    */
-  const giveBack = (v: Visit, pages: Visit["mine"], grund: string) => {
+  const giveBack = (v: Visit, pages: Visit["mine"], grund: string, isLate = false) => {
     const group = groups.get(v.id);
     const back = new Set(pages.map((p) => p.cand));
     for (const w of visits.values())
@@ -461,13 +576,19 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
             c.seite.grund = grund.slice(0, 300);
             c.cand.ergebnis = "fehler";
             c.cand.grund = grund;
+            if (!isLate) continue;
+            const key = seiteKey(c.seite.url);
+            added.delete(key);
+            w.proven.delete(key);
+            // als `fehler` im Zustand ruhte sie bis zum nächsten Termin
+            w.checked = w.checked.filter((x) => x !== c);
           }
   };
   /** Hängt Seiten eines Anbieters an und liefert, was drin ist. Ist G1 rot, halbiert er, bis die falsche Seite allein ist */
   const appendTo = (live: NonNullable<PflegeOptions["live"]>, v: Visit, pages: Visit["mine"]): Visit["mine"] => {
     if (clock() - started > (o.budgetMin + COMMIT_MIN) * 60_000) {
       abort ??= "zeit";
-      giveBack(v, pages, "Zeit reichte nicht zum Anhängen");
+      giveBack(v, pages, "Zeit reichte nicht zum Anhängen", true);
       return [];
     }
     try {
@@ -513,32 +634,66 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
       else isShort ||= !isPaused || !o.live;
       continue;
     }
-    const unproven = v.candidates.map((c) => c.url).filter((u) => !v.proven.has(u) && !added.has(seiteKey(u)));
-    isShort ||= unproven.length > 0;
+    const fresh = v.candidates.map((c) => c.url).filter((url) => isUnproven(v, url));
+    /** geholt, aber die Zeit reichte nicht zum Beweis */
+    const isCut = (url: string) => {
+      const cand = v.fetched.get(url);
+      return cand !== undefined && isUnproven(v, cand);
+    };
+    const waiting = v.waiting.filter((url) => isUnproven(v, url) && (!v.fetched.has(url) || isCut(url)));
+    // was heute nicht kam, steht hinten: Sonst hielte es beim nächsten Mal wieder die übrigen auf
+    const missed = new Set(v.late?.pages.flatMap((p) => (p.result.ok ? [] : [p.url])));
+    const late = new Set(v.late?.visited);
+    // wer nur vorübergehend nicht kam, bleibt offen, verlangt aber keine nächste Etappe
+    isShort ||= fresh.length > 0 || v.waiting.some(isCut) || v.late?.isShort === true;
     const rest = explorationAfter({
       before: v.before,
       anbieter: id,
-      crawl: v.crawl,
+      crawl: {
+        open: v.crawl.open.filter((x) => !late.has(normalizeUrl(x.url) ?? x.url)),
+        visited: [...v.crawl.visited, ...late],
+      },
       overviews: overviewsOf(v),
-      unproven,
-      failed: v.kandidaten.filter((k) => k.ergebnis === "fehler").map((k) => k.url),
+      unproven: [...waiting.filter((url) => !missed.has(url)), ...fresh, ...waiting.filter((url) => missed.has(url))],
+      failed: [...v.parked, ...v.kandidaten.filter((k) => k.ergebnis === "fehler").map((k) => k.url)],
       today: o.today,
     });
     if (rest) unfinished.push(rest);
+    const ended = [...new Set([...v.crawl.ended, ...(v.late?.ended ?? [])])];
     rows.push({
       id,
-      fetches: v.crawl.fetches,
+      fetches: v.crawl.fetches + (v.late?.fetches ?? 0),
       startAbrufe: v.crawl.startFetches,
-      gesperrt: v.crawl.gesperrt,
+      gesperrt: [...v.crawl.gesperrt, ...(v.late?.gesperrt ?? [])],
       ...(rest ? { offen: rest.offen.length } : {}),
-      ...(v.crawl.ended.length > 0 ? { beendet: v.crawl.ended } : {}),
+      ...(ended.length > 0 ? { beendet: ended } : {}),
       kandidaten: v.kandidaten,
       ...(v.ersatzFuer.length > 0 ? { ersatzFuer: v.ersatzFuer } : {}),
     });
   }
   if (isShort) abort ??= "zeit";
+  const isNew = (v: Visit) => {
+    const seen = v.before && resumeOf(v.before);
+    return v.crawl.visited.some((key) => !seen?.isVisited(key));
+  };
+  const weiter =
+    o.live !== undefined &&
+    hasNextStage({
+      abort,
+      isShort: isShort || [...visits.values()].some((v) => v.crawl.isShort),
+      isAhead: [...visits.values()].some(
+        (v) =>
+          isNew(v) ||
+          v.checked.some((c) => c.seite.ergebnis !== "fehler") ||
+          [...v.fetched.values()].some((cand) => cand === undefined),
+      ),
+      since: o.stage?.since ?? o.today,
+      today: o.today,
+    });
   if (unfinished.length > 0)
-    runNotes.push(`${unfinished.length} Websites noch nicht zu Ende erkundet, der nächste Lauf macht dort weiter`);
+    runNotes.push(
+      `${unfinished.length} Websites noch nicht zu Ende erkundet, der nächste Lauf macht dort weiter${weiter ? ", die nächste Etappe folgt gleich" : ""}`,
+    );
 
   const states: Partial<Record<RegionId, DiscoverState>> = {};
   for (const regionId of REGION_IDS) {
@@ -567,7 +722,7 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
     abort,
     kosten: `${costs.total.calls} Aufrufe, ${costs.total.costUsd.toFixed(2)} $ (Schätzung zum API-Gegenwert)`,
     rows,
-    hinweise: [...runNotes, ...gateErrors.map((e) => `**rot:** ${e}`)],
+    hinweise: [geocoderLine(o.deps.geocoder.stats()), ...runNotes, ...gateErrors.map((e) => `**rot:** ${e}`)],
   });
   mkdirSync(o.runDir, { recursive: true });
   writeFileSync(join(o.runDir, "report.md"), report);
@@ -627,7 +782,15 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
     })),
   };
   writeFileSync(join(o.runDir, "lauf.json"), `${JSON.stringify(lauf, null, 2)}\n`);
-  return { rows, states, calls, append, gateErrors, report, ...(abort ? { abort } : {}) };
+  // auch wer von der ersten Anfrage an abwehrte: Sonst fragte ihn jede Etappe wieder. Gelang auf dem Host einer anderen
+  // Website etwas, liegt es nicht an ihm; wessen Website dort noch nicht dran war, der versucht es selbst
+  const crawls = [...visits.values()].flatMap((v) => [v.crawl, ...(v.late ? [v.late] : [])]);
+  const answering = new Set(crawls.flatMap((c) => c.pages.flatMap((p) => (p.result.ok ? (hostOf(p.url) ?? []) : []))));
+  const due = participants.filter((p) => !visits.get(p.id)?.crawl.pages.length).flatMap((p) => startsOf(p, umbrellas));
+  for (const url of due) answering.add(hostOf(url) ?? "");
+  const silent = crawls.flatMap((c) => c.silent).filter((host) => !answering.has(host));
+  const beendet = [...new Set([...endedHosts.keys(), ...silent])].filter((host) => HOST.test(host)).sort();
+  return { rows, states, calls, append, gateErrors, report, weiter, beendet, ...(abort ? { abort } : {}) };
 }
 
 /**
@@ -642,6 +805,27 @@ export function restateVerworfen(dataDir: string, v: Verworfen): void {
     writeJson(file, markVerworfen(state, v));
   }
 }
+
+/** Scheiterte der Abruf nur heute? Sonst fehlt die Seite oder ist gesperrt */
+const isPassing = (r: Extract<CrawlFetch, { ok: false }>) => r.isTemporary === true || r.endsHost === true;
+
+/** Seite in `lauf.json` */
+const pageRow = (
+  p: CrawlPage,
+  verdict: ReturnType<typeof classifyPages>[number] | undefined,
+): PflegeLauf["anbieter"][number]["seiten"][number] => ({
+  url: p.url,
+  ...(p.result.ok && p.result.finalUrl !== p.url ? { finalUrl: p.result.finalUrl } : {}),
+  tiefe: p.depth,
+  start: p.depth === 0,
+  ok: p.result.ok,
+  // ohne Abruf (robots.txt) 0, sonst wie in der Erkundung (Nachtrag 4, A)
+  kosten: costOf(p.result),
+  kandidat: verdict?.kandidat ?? false,
+  grund: verdict?.grund ?? "",
+  ...(p.score === undefined ? {} : { score: p.score }),
+  ...(p.naehe === undefined ? {} : { naehe: p.naehe }),
+});
 
 /** Seiten, auf denen die Kandidaten verlinkt waren, auch die ruhenden */
 function overviewsOf(v: Visit): string[] {
@@ -893,8 +1077,9 @@ async function prove(
     },
     onCalls: (more) => calls.push(...more),
   });
-  if (decision.kind === "fehlt")
-    return done("fehler", decision.reason, { calls, hinweise, ...(decision.abort ? { abort: decision.abort } : {}) });
+  // Brach erst die zweite Instanz ab, fehlt ihr Urteil: Der nächste Lauf beweist die Seite noch einmal
+  if (decision.abort) return done("fehler", `Abbruch (${decision.abort})`, { calls, hinweise, abort: decision.abort });
+  if (decision.kind === "fehlt") return done("fehler", decision.reason, { calls, hinweise });
 
   const judged = withVerdicts(state, decision.decided);
   const urteile = decision.decided.map(({ index, verdict, first, ruling }): Judged => {

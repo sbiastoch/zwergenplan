@@ -7,7 +7,7 @@ Status: **ersetzt durch ADR 0049** (2026-12-27, Plan 0071). Kein Anbieter hat de
 - **Ändert** ADR 0026: Auf Seiten mit Leser entstehen die Events aus Code. Von Hand geändert werden in `data/raw/` nur Antworten zu Kurstexten, und nur mit `pnpm pipeline antwort`.
 - **Ändert** ADR 0030 und ADR 0043: Für diese Seiten steht die Regel für die Kategorie in `scripts/pipeline/prompt/describe.md` und nennt gleich die sieben Kategorien. Eine falsche Antwort wird einzeln berichtigt.
 - **Ergänzt** ADR 0031: Zwei Angebote mit verschiedenen Nummern sind nie Dubletten.
-- **Ergänzt** ADR 0033, Punkte 2, 3 und 5: Seiten mit Leser entstehen jede Nacht neu, ihr Einbruch gilt in der zweiten Nacht, und offene Kurse stehen in den Rohdaten und im Wächter-Issue. **Ändert** dessen Nachtrag 1: Im Abgleich zwischen den Seiten entscheidet zuerst die Nummer (unten, Punkte 6 und 8).
+- **Ergänzt** ADR 0033, Punkte 2, 3 und 5: Seiten mit Leser entstehen jede Nacht neu, ihr Einbruch gilt in der zweiten Nacht (seit 2026-12-31 wörtlich: ADR 0049, letzter Nachtrag), und offene Kurse stehen in den Rohdaten und im Wächter-Issue. **Ändert** dessen Nachtrag 1: Im Abgleich zwischen den Seiten entscheidet zuerst die Nummer (unten, Punkte 6 und 8).
 - **Ergänzt** ADR 0041, Punkt 1: Die Version des Lesers gehört zur Fassung.
 - **Ergänzt** ADR 0044, Punkt 6, und ADR 0046, Punkt 2 (unten, Punkte 4 und 7). **Ändert** ADR 0046, Punkt 5: Auf diesen Seiten gilt immer der gelesene Wortlaut (unten, Punkt 10).
 

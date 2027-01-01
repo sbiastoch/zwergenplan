@@ -9,7 +9,7 @@ import {
   STADT_VK_KEYWORDS,
   StadtVkResponse,
 } from "../lib/sources/stadt-vk.ts";
-import { fetchJson, withParams } from "./http.ts";
+import { fetchJson, type Until, withParams } from "./http.ts";
 
 /** Eine Zeile je Fehler – Zod-Fehler sonst über Dutzende Zeilen. */
 function shortError(e: unknown): string {
@@ -36,7 +36,7 @@ async function pool<T, R>(items: readonly T[], size: number, fn: (item: T) => Pr
   return out;
 }
 
-async function stadtVk(from: string, to: string): Promise<SourceResult> {
+async function stadtVk(from: string, to: string, until: Until): Promise<SourceResult> {
   const warnings: string[] = [];
   const pages = await pool(STADT_VK_KEYWORDS, 4, async (kw) => {
     try {
@@ -51,7 +51,8 @@ async function stadtVk(from: string, to: string): Promise<SourceResult> {
       });
       // Die API antwortet teils erst nach ~30 s und liefert UTF-8 mit falschem charset-Header.
       return (
-        StadtVkResponse.parse(await fetchJson(url, { timeoutMs: 120_000, charset: "utf-8" })).VERANSTALTUNGEN ?? []
+        StadtVkResponse.parse(await fetchJson(url, { timeoutMs: 120_000, charset: "utf-8", ...until }))
+          .VERANSTALTUNGEN ?? []
       );
     } catch (e) {
       warnings.push(`stadt-vk „${kw}“: ${shortError(e)}`);
@@ -62,7 +63,7 @@ async function stadtVk(from: string, to: string): Promise<SourceResult> {
   return { candidates: normalizeStadtVk(pages.flat(), from, to), warnings };
 }
 
-async function frankenkids(from: string, to: string): Promise<SourceResult> {
+async function frankenkids(from: string, to: string, until: Until): Promise<SourceResult> {
   const events = [];
   for (let page = 1; page <= 40; page++) {
     const url = withParams(FRANKENKIDS_API, {
@@ -72,7 +73,7 @@ async function frankenkids(from: string, to: string): Promise<SourceResult> {
       tags: "nuernberg",
       page,
     });
-    const raw = await fetchJson(url, { timeoutMs: 60_000 });
+    const raw = await fetchJson(url, { timeoutMs: 60_000, ...until });
     if (raw === undefined) break; // hinter der letzten Seite: 404
     const parsed = FrankenkidsPage.parse(raw);
     events.push(...parsed.events);
@@ -81,7 +82,7 @@ async function frankenkids(from: string, to: string): Promise<SourceResult> {
   return { candidates: normalizeFrankenkids(events), warnings: [] };
 }
 
-async function evtermine(from: string, to: string, vids: readonly string[]): Promise<SourceResult> {
+async function evtermine(from: string, to: string, vids: readonly string[], until: Until): Promise<SourceResult> {
   const warnings: string[] = [];
   const queries: Array<Record<string, string>> = [
     ...EVTERMINE_KEYWORDS.map((q) => ({ q })),
@@ -90,7 +91,7 @@ async function evtermine(from: string, to: string, vids: readonly string[]): Pro
   const results = await pool(queries, 5, async (q) => {
     try {
       const url = withParams(EVTERMINE_API, { region: 507, highlight: "all", itemsPerPage: 1000, ...q });
-      return EvtermineResponse.parse(await fetchJson(url, { timeoutMs: 60_000 })).flatMap((x) =>
+      return EvtermineResponse.parse(await fetchJson(url, { timeoutMs: 60_000, ...until })).flatMap((x) =>
         x.Veranstaltung ? [x.Veranstaltung] : [],
       );
     } catch (e) {
@@ -102,13 +103,18 @@ async function evtermine(from: string, to: string, vids: readonly string[]): Pro
   return { candidates: normalizeEvtermine(results.flat(), from, to), warnings };
 }
 
-export function fetchSource(source: Source, from: string, to: string, opts: { vids: readonly string[] }) {
+export function fetchSource(
+  source: Source,
+  from: string,
+  to: string,
+  { vids, ...until }: { vids: readonly string[] } & Until,
+) {
   switch (source) {
     case "stadt-vk":
-      return stadtVk(from, to);
+      return stadtVk(from, to, until);
     case "frankenkids":
-      return frankenkids(from, to);
+      return frankenkids(from, to, until);
     case "evtermine":
-      return evtermine(from, to, opts.vids);
+      return evtermine(from, to, vids, until);
   }
 }

@@ -11,6 +11,7 @@ import { CALL_STEPS, type CallRecord } from "./extract.ts";
 import { GapStep, Gaps, gapStepLines, gapsSection } from "./gaps.ts";
 import { ADMISSION_KINDS, CATEGORY_CONFLICT, type ProviderRaw, providerStatus, rawEvents } from "./raw.ts";
 import type { ProviderResult } from "./refresh.ts";
+import { geocoderLine } from "./shared-hosts.ts";
 
 const REFRESH_RESULTS = [
   "unveraendert",
@@ -160,9 +161,20 @@ export const NightlyReport = z.object({
   calls: z.array(CallRecordSchema),
   /** Hinweise der Prüfung je Anbieter mit neuer Antwort (`validateRaw`, Teile), nur Anbieter mit Hinweisen */
   warnings: z.record(z.string(), z.array(z.string())),
+  /**
+   * Fehler, nach denen der Lauf trotzdem zu Ende las und baute (Plan 0104, E12): im Programm des Abrufs (ganz oder an
+   * einem Anbieter; dessen Stand bleibt) oder in der Ablage daneben. Rot, denn jede Nacht derselbe Fehler ließe Termine
+   * still auslaufen. Fehlt ohne
+   */
+  errors: z.array(z.string()).optional(),
   /** durch den Cache gesparte Aufrufe (E8) */
   cached: z.number(),
   abort: z.enum(["auth", "limit"]).optional(),
+  /**
+   * Abbruch in einem Schritt nach dem Lesen (Aufnahme-Richter, ID-Gate, Lücken): Was sie nicht schafften, kommt in der
+   * nächsten Nacht dran, die Ampel bleibt. In `kosten.csv` zählt er wie `abort` (Plan 0104, E9)
+   */
+  stepAbort: z.enum(["auth", "limit"]).optional(),
   budgetHit: z.boolean(),
   /** erreichte Bremse (E8) */
   brake: z.enum(["aufrufe", "tokens"]).optional(),
@@ -194,6 +206,8 @@ export const NightlyReport = z.object({
   idGate: z.array(IdGateEntry).optional(),
   /** Urteile der Nacht; fehlt, wenn nichts fällig war */
   admissions: z.array(AdmissionEntry).optional(),
+  /** Anfragen an Nominatim und Wartezeit dazwischen (Plan 0104, E8); fehlt ohne Geocoder und in älteren Berichten */
+  geocoder: z.object({ requests: z.number(), waitMs: z.number() }).optional(),
   /** Archiv der Rohseiten (Plan 0066, E3): Zahl der Seiten und Größe oder der Fehler; fehlt ohne `--rohseiten` */
   rawPages: z.union([z.object({ pages: z.number(), bytes: z.number() }), z.object({ error: z.string() })]).optional(),
 });
@@ -279,7 +293,10 @@ export interface Verdict {
   yellow: string[];
 }
 
-/** Ampel nach E6. Rot: Abbruch, Bremse, Zeitbudget, Build, > 20 % fehler, Gates, Push, Live-Stand > 1 Tag hinter. */
+/**
+ * Ampel nach E6. Rot: Abbruch, Bremse, Zeitbudget, Fehler im Lauf, Build, > 20 % fehler, Gates, Push, Live-Stand > 1 Tag
+ * hinter.
+ */
 export function assessRun(
   r: NightlyReport | undefined,
   ctx: { live: LiveStatus; gates?: StepOutcome; push?: StepOutcome },
@@ -291,6 +308,7 @@ export function assessRun(
     if (r.abort) red.push(`Abbruch: ${r.abort} (Auth oder Nutzungslimit)`);
     if (r.brake) red.push(`Bremse erreicht: ${r.brake} (E8)`);
     if (r.budgetHit) red.push("Zeitbudget erreicht (RUN_BUDGET_MIN)");
+    if (r.errors?.length) red.push(`Fehler im Lauf: ${r.errors.join("; ")}`);
     if (!r.build.written) red.push(`Build abgebrochen: ${r.build.errors.join("; ")}`);
     const total = Object.keys(r.results).length;
     const failed = countOf(r, FAILED);
@@ -476,6 +494,7 @@ export function renderStatus(s: StatusInput): string {
         .join(", "),
     ...(r.readings ? [`- ${readingLine(r.readings)}`] : []),
     ...(r.rawPages ? [`- ${rawPagesLine(r.rawPages)}`] : []),
+    ...(r.geocoder ? [`- ${geocoderLine(r.geocoder)}`] : []),
     ...(r.build.jumps?.length ? [`- ${jumpsLine(r.build.jumps)}`] : []),
     ...(r.build.outside?.length ? [`- ${outsideLine(r.build.outside)}`] : []),
     "",

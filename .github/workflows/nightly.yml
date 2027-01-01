@@ -1,17 +1,21 @@
-# Nachtlauf (Plan 0032, E6). Drei Modi, Schalter für den Zeitplan ist die Repo-Variable NACHTLAUF_MODUS (leer = messen):
+# Nachtlauf (Plan 0032, E6). Vier Modi, Schalter für den Zeitplan ist die Repo-Variable NACHTLAUF_MODUS (leer = messen):
 #
 #   messen   Stufe 1 / S1.2: NUR Messung – Abruf aller Eingaben nach Katalog, normalisiert und gehasht
 #            (`pnpm pipeline fetch`), Vergleich mit der Vornacht. Kein Modell, kein Schreiben nach data/, kein Push.
 #   trocken  S3.2: voller Lauf mit Modell (`pnpm pipeline nightly`, schreibt data/ nur im Runner), Gates, Bericht,
 #            Artefakte (runs/<datum>/ und data/ des Laufs). Kein Push.
-#   live     S3.4: wie trocken, danach `pipeline publish` (Commit nach main, `pull --rebase`, Konflikt → rot ohne
+#   live     S3.4: wie trocken, danach `pipeline publish` (Commit nach main, Rebase, Konflikt → rot ohne
 #            Push) und CI per workflow_dispatch (ein Push mit GITHUB_TOKEN startet sonst keine CI). Nur auf main.
 #            Erst einschalten, wenn ADR 0026 (Abweichung von ADR 0002: Push aus Actions) mindestens vorgeschlagen ist.
+#   vergleich  Plan 0104, E11: derselbe Abruf mit dem Code des Branches und mit dem von main, ohne Modell. Nur für
+#            Anbieter, deren Seiten der neue Code anders liest, folgt ein Schattenlauf; max_calls, max_tokens und
+#            budget_min gelten ihm. Nur von Hand, kein Push.
 #
-# Alle drei heben die abgerufenen Programmseiten verschlüsselt 90 Tage auf (Artefakt rohseiten-<run_id>, je Netz mit -<netz>, Plan 0066).
+# Die ersten drei heben die abgerufenen Programmseiten verschlüsselt 90 Tage auf (Artefakt rohseiten-<run_id>, je Netz mit -<netz>, Plan 0066).
 #
 # Je Netz läuft die ganze Kette für sich (Lauf, Veröffentlichen, Wächter, Ampel; Plan 0078, E6): Sie steht in
-# nightly-netz.yml, hier ruft eine Matrix sie nacheinander auf. Scheitert ein Netz, laufen die anderen weiter. Die Netze
+# nightly-netz.yml, hier ruft eine Matrix sie nebeneinander auf, jedes Netz in seiner Spur (Gruppe `daten-<netz>`, gemeinsam
+# mit discover.yml; Plan 0104, E6, ADR 0068). Scheitert ein Netz, laufen die anderen weiter. Die Netze
 # sind die mit Anbietern im Katalog (scripts/nightly-networks.ts), von Hand auch eins allein (`netz`).
 #
 # Der Job mit dem Modell hat nur `contents: read`; Schreibrecht und Token hat allein der Job `veroeffentlichen`, und
@@ -27,9 +31,9 @@ on:
   workflow_dispatch:
     inputs:
       modus:
-        description: "messen | trocken | live"
+        description: "messen | trocken | live | vergleich"
         type: choice
-        options: [trocken, messen, live]
+        options: [trocken, messen, live, vergleich]
         default: trocken
       max_calls:
         description: "Bremse MAX_CALLS (E8)"
@@ -59,24 +63,15 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  # gemeinsam mit dem Job `entdecken` von discover.yml (Stufe 4; dort am Job, Plan 0062, E1); ein verworfener
-  # wartender Lauf ist hinnehmbar (E6). Dass kein Lauf von Entdecken einen wartenden Nachtlauf verdrängt, prüft
-  # dort der Job `modus`.
-  group: daten
-  cancel-in-progress: false
-
 jobs:
   modus:
     name: Modus
     runs-on: ubuntu-latest
     timeout-minutes: 2
     permissions:
-      actions: read # Läufe von ci.yml für „Letzte Messung der CI“, Artefakt eines früheren Laufs (`stand`)
+      actions: read # Artefakt eines früheren Laufs (`stand`), aktive Läufe (`messen`)
     outputs:
       modus: ${{ steps.m.outputs.modus }}
-      # keine Antwort heißt nicht „grün“: Der Wächter meldet dann `ungemessen` (Plan 0067, E5)
-      messung: ${{ steps.messung.outputs.messung || 'unbekannt' }}
     steps:
       - id: m
         env:
@@ -85,10 +80,14 @@ jobs:
           INPUT_MODUS: ${{ inputs.modus }}
           STAND: ${{ inputs.stand }}
           NETZ: ${{ inputs.netz }}
+          NEU_LESEN: ${{ inputs.neu_lesen }}
           REF: ${{ github.ref }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
         run: |
           if [[ "$EVENT" == schedule ]]; then modus="${VAR_MODUS:-messen}"; else modus="${INPUT_MODUS:-trocken}"; fi
-          case "$modus" in messen|trocken|live) ;; *) echo "::error::unbekannter Modus: $modus"; exit 1 ;; esac
+          case "$modus" in messen|trocken|live|vergleich) ;; *) echo "::error::unbekannter Modus: $modus"; exit 1 ;; esac
           if [[ "$modus" == live && "$REF" != refs/heads/main ]]; then
             echo "::error::Modus live nur auf main ($REF)"; exit 1
           fi
@@ -97,6 +96,17 @@ jobs:
             [[ "$modus" == trocken ]] || { echo "::error::stand gibt es nur im Trockenlauf"; exit 1; }
           fi
           [[ "$modus" != messen || -z "$NETZ" ]] || { echo "::error::netz gibt es nicht bei messen"; exit 1; }
+          [[ "$modus" != vergleich || -z "$NEU_LESEN" ]] || { echo "::error::neu_lesen bestimmt der Vergleich selbst"; exit 1; }
+          # `messen` ruft alle Netze ab und passt in keine Spur: nicht neben einem Lauf, der dieselben Websites liest. Er
+          # schreibt nichts, niemand wartet auf ihn (Plan 0104, E6)
+          if [[ "$modus" == messen ]]; then
+            for datei in nightly.yml discover.yml; do
+              aktiv="$(gh api "repos/$REPO/actions/workflows/$datei/runs?per_page=30" --jq ".workflow_runs[]
+                | select(.status != \"completed\" and .id != $RUN_ID) | .id")" \
+                || { echo "::error::messen abgewiesen: aktive Läufe nicht lesbar (gh api)"; exit 1; }
+              [[ -z "$aktiv" ]] || { echo "::error::messen abgewiesen: Lauf ${aktiv%%$'\n'*} ($datei) ist aktiv"; exit 1; }
+            done
+          fi
           echo "modus=$modus" >> "$GITHUB_OUTPUT"
           echo "Modus: **$modus** ($EVENT)" >> "$GITHUB_STEP_SUMMARY"
       # Zweite Nacht prüfen, bevor die erste live ist (Plan 0071, E13): Die Daten des früheren Laufs gehen als Artefakt
@@ -117,28 +127,6 @@ jobs:
           path: stand/
           retention-days: 14
           if-no-files-found: error
-      # Ein reiner Datenstand geht auch mit roter Messung live (ADR 0045). Damit der Befund nicht untergeht, trägt ihn der
-      # Wächter ins Issue. Hier nur die Abfrage, mit eigenem Leserecht; der Job mit dem Modell bekommt nur das Ergebnis:
-      # `gruen` oder die Nummer des Laufs. Es zählt der neueste Lauf auf main, in dem der Job wirklich lief. Pull Requests
-      # nicht: Der Branch eines Forks kann main heißen. Ein Fehler oder Hänger hält die Nacht nicht auf.
-      - name: Letzte Messung der CI
-        id: messung
-        timeout-minutes: 1
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-          JOB: "Messungen (Ladezeit, Layout, Größe)" # Name des Jobs `vitals` in ci.yml, ein Test vergleicht beide
-        run: |
-          laeufe="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?branch=main&status=completed&per_page=20" --jq '.workflow_runs[] | select(.event != "pull_request") | .id')"
-          for lauf in $laeufe; do
-            ergebnis="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$lauf/jobs?per_page=100" --jq '.jobs[] | select(.name == env.JOB and (.steps | length) > 0) | .conclusion')"
-            [[ -n "$ergebnis" ]] || continue
-            if [[ "$ergebnis" == success ]]; then messung=gruen; else messung="$lauf"; fi
-            echo "messung=$messung" >> "$GITHUB_OUTPUT"
-            echo "Letzte Messung der CI: **$messung** (Lauf $lauf)" >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          done
-          echo "::warning::keine Messung in den letzten 20 Läufen von ci.yml auf main"
 
   # ── messen (S1.2; dazu die Rohseiten, Plan 0066) ───────────────────────────────────────────────────────────────
   fetch:
@@ -222,7 +210,7 @@ jobs:
   netze:
     name: Netze
     needs: modus
-    if: needs.modus.outputs.modus == 'trocken' || needs.modus.outputs.modus == 'live'
+    if: needs.modus.outputs.modus == 'trocken' || needs.modus.outputs.modus == 'live' || needs.modus.outputs.modus == 'vergleich'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -230,6 +218,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # wie der Lauf selbst. Dieser Job wartet in keiner Spur: Was ein Lauf davor gerade erst aufnimmt, kennt er nicht
+          ref: ${{ needs.modus.outputs.modus == 'live' && 'main' || github.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -242,16 +232,22 @@ jobs:
           ONLY: ${{ inputs.only }}
         run: node scripts/nightly-networks.ts --netz "$NETZ" --only "$ONLY"
 
-  # Nacheinander: Der Geocoder erlaubt vier Anfragen je Minute über alle zusammen, und jeder Lauf muss die neuen IDs des
-  # vorigen kennen. Getrennte Zeitpläne in einer Gruppe gingen nicht, GitHub verwirft dort alle wartenden bis auf einen
+  # Nebeneinander, jedes Netz in seiner Spur (Plan 0104, E6, ADR 0068). Was die Läufe teilen, regelt der Code: Abstand des
+  # Geocoders und gemeinsamer Hosts (`lib/shared-hosts.ts`), abgelehnter Push (`io/publish.ts`), doppelte IDs
+  # (`data:validate` vor jedem Push)
   nacht:
     name: ${{ matrix.netz }}
     needs: [modus, netze]
     strategy:
-      max-parallel: 1
       fail-fast: false
       matrix:
         netz: ${{ fromJSON(needs.netze.outputs.netze) }}
+    # Lauf, Push, Wächter und Ampel eines Netzes zusammen. `queue: max` lässt in der Reihenfolge der Ankunft warten; ohne
+    # die Zeile verwürfe GitHub alle wartenden bis auf den letzten
+    concurrency:
+      group: daten-${{ matrix.netz }}
+      queue: max
+      cancel-in-progress: false
     # Obergrenze für die Jobs dort; jeder nimmt sich nur, was er braucht
     permissions:
       contents: write
@@ -261,7 +257,6 @@ jobs:
     with:
       netz: ${{ matrix.netz }}
       modus: ${{ needs.modus.outputs.modus }}
-      messung: ${{ needs.modus.outputs.messung }}
       max_calls: ${{ inputs.max_calls }}
       max_tokens: ${{ inputs.max_tokens }}
       budget_min: ${{ inputs.budget_min }}

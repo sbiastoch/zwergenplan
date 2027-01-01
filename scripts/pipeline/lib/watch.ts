@@ -48,7 +48,7 @@ export interface WatchFinding {
 export type Measurement = { state: "gruen" } | { state: "unbekannt" } | { state: "rot"; run: string };
 
 /**
- * Option `--messung` von `pipeline status`: `gruen` oder die Nummer des roten Laufs (nightly.yml, „Letzte Messung der
+ * Option `--messung` von `pipeline status`: `gruen` oder die Nummer des roten Laufs (nightly-netz.yml, „Letzte Messung der
  * CI“). Alles andere heißt `unbekannt`, auch eine fehlende oder leere Option: Keine Antwort ist nicht „grün“.
  */
 export function measurementOf(value: string | undefined): Measurement {

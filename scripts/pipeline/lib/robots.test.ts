@@ -209,6 +209,11 @@ describe("renderCrawlDelay (Plan 0063, E6)", () => {
     expect(md).not.toContain("Ohne lesbare robots.txt");
   });
 
+  it("nennt, wenn sich mehrere Netze den Host teilen (Plan 0104, E8)", () => {
+    const shared = { host: "kurse.example", delayS: 2, requests: 3, waitedMs: 0, refused: [], networks: 2 };
+    expect(renderCrawlDelay([shared])).toContain("| kurse.example (2 Netze) | 2 s | 3 |");
+  });
+
   it("Host ohne lesbare robots.txt: eigener Abschnitt, nicht als Crawl-delay (ADR 0060)", () => {
     const reason = "robots.txt nicht erreichbar (HTTP 503)";
     const no = { url: "https://still.example/a", reason: "Wartezeit" };

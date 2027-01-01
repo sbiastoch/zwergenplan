@@ -51,6 +51,8 @@ export interface IdGateResult {
   calls: CallRecord[];
   /** Einheiten, die gehalten wurden (Ergebnis `gehalten` im Bericht) */
   held: Record<string, string[]>;
+  /** Grund, aus dem der Richter abbrach, für `kosten.csv` (Plan 0104, E9) */
+  abort?: "auth" | "limit";
 }
 
 /** Inkonsistenter Zustand im Gate: nie still durchlassen (Arch-Review m1), sondern über `runIdGate` halten. */
@@ -126,6 +128,7 @@ export function gateContext(o: IdGateOptions, out: IdGateResult): GateContext {
     out.calls.push(...r.calls);
     if (r.outcome.kind === "abort") {
       isStopped = true;
+      out.abort ??= r.outcome.abort;
       return { kind: "fehlt", reason: `Richter: ${r.outcome.abort}` };
     }
     if (r.outcome.kind === "fehler") return { kind: "fehlt", reason: r.outcome.reason };

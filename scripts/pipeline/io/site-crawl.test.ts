@@ -4,7 +4,7 @@ import { exploreSite } from "../lib/site-crawl.ts";
 import { crawlScope } from "../lib/site-scope.ts";
 import type { Clock } from "./clock.ts";
 import { HOST_GAP_MS, hostQueue } from "./host-queue.ts";
-import { crawlDelayStats, resetHttp, robotsCached, setKnownBans } from "./http.ts";
+import { crawlDelayStats, resetHttp, robotsCached, setCatalogHosts } from "./http.ts";
 import { drive, manualClock } from "./manual-clock.ts";
 import { crawlFetcher } from "./site-crawl.ts";
 
@@ -45,7 +45,7 @@ function fakeFetch(routes: Record<string, () => Response>) {
 const html = (body: string) => () =>
   new Response(`<html><body>${body}</body></html>`, { status: 200, headers: { "content-type": "text/html" } });
 
-beforeEach(() => setKnownBans([]));
+beforeEach(() => setCatalogHosts([]));
 afterEach(() => resetHttp());
 
 describe("hostQueue (Plan 0049, Ziel 4)", () => {
@@ -534,7 +534,7 @@ describe("crawlFetcher: Crawl-delay (Plan 0063, E4)", () => {
     const p = provider("s", "https://s.de/");
     const banned = [{ url: "https://s.de/zu", kind: "html", use: "termine", blocked: "robots.txt sperrt" }];
     // Cast: Testfixtur wie `provider`
-    setKnownBans([{ ...p, programme: banned }] as unknown as Parameters<typeof setKnownBans>[0]);
+    setCatalogHosts([{ ...p, programme: banned }] as unknown as Parameters<typeof setCatalogHosts>[0]);
     const one = crawlFetcher(crawlScope(p, [p]), { queue: hostQueue(m.clock), browser, fetchImpl: f.impl });
     const zu = await drive(m, one("https://s.de/zu"));
     expect(zu).toMatchObject({ ok: false, gesperrt: true, ohneAbruf: true });

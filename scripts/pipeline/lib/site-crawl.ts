@@ -26,8 +26,13 @@ export interface CrawlRules {
   keeps?: (result: Extract<CrawlFetch, { ok: true }>) => { html: boolean; links: boolean };
   /** Hosts, die keine Anfrage mehr bekommen, mit Grund; je Lauf eine Liste, denn mehrere Anbieter teilen sich Hosts */
   endedHosts?: Map<string, string>;
-  /** Die Frist gilt nur für diese Website, nicht für den Lauf: Läuft sie ab, bleiben ihre Hosts den anderen offen */
-  hasOwnDeadline?: true;
+  /**
+   * Hosts, deren Frist um ist, mit Grund. Getrennt von `endedHosts`, denn später bekommen sie wieder Anfragen: im Beweis
+   * (Plan 0104, E10), und im Entdecken hat jede Website ihre eigene Frist
+   */
+  lateHosts?: Map<string, string>;
+  /** Je Host eine Adresse, die in diesem Lauf schon gelang: für die Probe, ob nur ein paar Links kaputt sind */
+  working?: ReadonlyMap<string, string>;
   /** Fortsetzung eines Laufs, dem die Zeit fehlte */
   resume?: {
     open: readonly OpenPage[];
@@ -387,7 +392,7 @@ const FAILED_SCORE = -1;
 /** Abrufe, die ein Ergebnis zählt: 0 ohne Abruf, sonst mindestens 1 (Nachtrag 4, A) */
 export const costOf = (r: CrawlFetch): number => (!r.ok && r.ohneAbruf ? 0 : Math.max(1, r.cost));
 
-interface CrawlPage {
+export interface CrawlPage {
   url: string;
   depth: number;
   result: CrawlFetch;
@@ -410,8 +415,12 @@ export interface CrawlResult {
   gesperrt: string[];
   /** Seiten, zu denen der Lauf nicht kam, das Beste zuerst; leer heißt: Die ganze Website ist erkundet */
   open: OpenPage[];
+  /** Die Zeit fehlte: Etwas in `open` liegt auf einem Host, der noch Anfragen bekäme (Plan 0104, E10) */
+  isShort: boolean;
   /** Hosts, die keine Anfrage mehr bekamen, mit Grund */
   ended: string[];
+  /** davon die, auf denen hier nichts gelang; ob sie andere bedienen, zeigt diese Website nicht */
+  silent: string[];
   /** normalisierte URLs aller besuchten Seiten */
   visited: string[];
 }
@@ -502,25 +511,35 @@ export async function exploreSite(
   /** ohne Versuch geblieben oder am Ende ihres Hosts gescheitert */
   const left: OpenPage[] = [];
   const endedHosts = rules.endedHosts ?? new Map<string, string>();
+  const lateHosts = rules.lateHosts ?? new Map<string, string>();
   /** nur für diese Website: Alles scheiterte, aber nichts zeigt, dass der Host andere bedient */
   const endedHere = new Map<string, string>();
   /** Hosts, deretwegen hier etwas offen blieb */
   const ended = new Map<string, string>();
   const failures = new Map<string, string[]>();
   /** je Host die zuletzt gelungene Adresse */
-  const working = new Map<string, string>();
+  const working = new Map(rules.working);
   let fetches = 0;
   let startFetches = 0;
   const isOver = () => rules.isOver?.() ?? false;
-  const done = (more: readonly string[] = []): CrawlResult => ({
-    pages,
-    fetches,
-    startFetches,
-    gesperrt,
-    open: openOf([...more.map((url) => ({ url, score: 0 })), ...queue.values(), ...left]),
-    ended: [...ended].map(([host, why]) => `${host}: ${why}`),
-    visited: [...visited],
-  });
+  const isAnswering = ({ url }: OpenPage) => {
+    const host = hostOf(url) ?? "";
+    return lateHosts.has(host) || !(endedHosts.has(host) || endedHere.has(host));
+  };
+  const done = (more: readonly string[] = []): CrawlResult => {
+    const open = openOf([...more.map((url) => ({ url, score: 0 })), ...queue.values(), ...left]);
+    return {
+      pages,
+      fetches,
+      startFetches,
+      gesperrt,
+      open,
+      isShort: open.some(isAnswering),
+      ended: [...ended].map(([host, why]) => `${host}: ${why}`),
+      silent: [...endedHere.keys()],
+      visited: [...visited],
+    };
+  };
   /** Links einer Seite in die Warteschlange; über mehrere Links zählt der beste Eintrag */
   const enqueue = (q: Queued) => {
     const key = normalizeUrl(q.url);
@@ -558,7 +577,7 @@ export async function exploreSite(
     const key = normalizeUrl(q.url);
     if (!key || visited.has(key)) return;
     const host = hostOf(q.url) ?? "";
-    const why = endedHosts.get(host) ?? endedHere.get(host);
+    const why = endedHosts.get(host) ?? lateHosts.get(host) ?? endedHere.get(host);
     if (why !== undefined) {
       ended.set(host, why);
       left.push(q);
@@ -570,7 +589,7 @@ export async function exploreSite(
     const result = await fetchOne(q.url);
     if (isStart) startFetches += costOf(result);
     else fetches += costOf(result);
-    const since = endedHosts.get(host);
+    const since = endedHosts.get(host) ?? lateHosts.get(host);
     if (!result.ok && result.endsHost && result.ohneAbruf && since !== undefined) {
       // endete für alle, während die Anfrage wartete: offen wie jede andere Seite, nicht gescheitert
       visited.delete(key);
@@ -602,8 +621,8 @@ export async function exploreSite(
           return;
         }
       }
-      const isForAll = result.isLate ? !rules.hasOwnDeadline : result.endsHost || known !== undefined;
-      (isForAll ? endedHosts : endedHere).set(host, result.reason);
+      const isForAll = result.endsHost || known !== undefined;
+      (result.isLate ? lateHosts : isForAll ? endedHosts : endedHere).set(host, result.reason);
       ended.set(host, result.reason);
       for (const url of row) {
         visited.delete(normalizeUrl(url) ?? url);

@@ -14,6 +14,7 @@ const workflow: {
     string,
     {
       permissions?: Record<string, string>;
+      strategy?: { matrix: { include: Array<{ engine: string; shard: number; total: number }> } };
       steps: Array<{ name?: string; if?: string; run?: string; uses?: string; env?: Record<string, string> }>;
     }
   >;
@@ -26,6 +27,15 @@ const tracked = () =>
   execFileSync("git", ["ls-files", "-z"], { encoding: "utf8", env: withoutGitEnv() })
     .split("\0")
     .filter((f) => f !== "");
+
+describe("ci.yml: Shards der E2E-Suite (Plan 0104, E5)", () => {
+  it("sechs für Chromium, drei für WebKit; jeder Teil läuft genau einmal, sonst fehlten Tests", () => {
+    const { include } = workflow.jobs["e2e"]?.strategy?.matrix ?? { include: [] };
+    const parts = (engine: string, total: number) =>
+      Array.from({ length: total }, (_, i) => ({ engine, shard: i + 1, total }));
+    expect(include).toEqual([...parts("chromium", 6), ...parts("webkit", 3)]);
+  });
+});
 
 describe("ci.yml: gates prüft den Datenweg ein zweites Mal (Plan 0067, E4)", () => {
   it("nur im Datenweg, nach den Ergebnissen, mit Leserechten; das Token bekommt nur dieser Schritt", () => {

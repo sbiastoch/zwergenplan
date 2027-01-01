@@ -12,7 +12,17 @@ import { BUTTONS } from "../lib/next-page.ts";
 import type { SeenRequest } from "../lib/turn-requests.ts";
 import { KEY, MARK } from "../lib/turn-targets.ts";
 import { type LivePage, SETTLE_TICK_MS, SETTLE_TIMEOUT_MS, type Turned, turner, withoutMarks } from "./browser-turn.ts";
-import { BOT_UA, checkPageUrl, RobotsError, refuseServerError, resolvePageUrl, withHostSlot } from "./http.ts";
+import { realClock } from "./clock.ts";
+import {
+  BOT_UA,
+  checkPageUrl,
+  RobotsError,
+  refuseServerError,
+  resolvePageUrl,
+  type Until,
+  withHostSlot,
+} from "./http.ts";
+import { recordedList, recordedPage } from "./recording.ts";
 import { LateError } from "./robots.ts";
 
 interface RenderLimits {
@@ -25,12 +35,11 @@ const PAGE_LIMITS: RenderLimits = { timeoutMs: 45_000, retries: 2 };
 /** Aufrufe ohne eigenes Zeitlimit: Eine Seite, die im Kreis rechnet, antwortet sonst nie und hält den Platz des Hosts */
 const PAGE_CALL_MS = 15_000;
 
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const isTimeout = (e: unknown) => e instanceof Error && e.name === "TimeoutError";
 
-async function resolveFirst(url: string, untilMs: number | undefined): Promise<string> {
+async function resolveFirst(url: string, until: Until): Promise<string> {
   try {
-    return await resolvePageUrl(url, untilMs === undefined ? {} : { untilMs });
+    return await resolvePageUrl(url, until);
   } catch (e) {
     if (e instanceof RobotsError || e instanceof LateError) throw e;
     throw new Error(`${RESOLVE_PREFIX}${e instanceof Error ? e.message : String(e)}`, { cause: e });
@@ -51,12 +60,12 @@ export interface OpenedList {
 
 export interface BrowserSession {
   /**
-   * Seite rendern; Wiederholungen nur bei Zeitüberschreitung, andere Fehler werfen sofort. `untilMs`: Frist auf der Uhr
-   * von `httpTimeIn`, enger als die des Laufs
+   * Seite rendern; Wiederholungen nur bei Zeitüberschreitung, andere Fehler werfen sofort. Nach dem Abbruch in `until`
+   * beginnt nichts mehr; was der Browser gerade lädt, endet noch
    */
-  render(url: string, limits?: RenderLimits, untilMs?: number): Promise<FetchedPage>;
+  render(url: string, limits?: RenderLimits, until?: Until): Promise<FetchedPage>;
   /** Lädt wie `render` und lässt die Seite offen; `place`: die wievielte einer Liste sie ist, und wo diese beginnt */
-  open(url: string, place: { number: number; first: string }, untilMs?: number): Promise<OpenedList>;
+  open(url: string, place: { number: number; first: string }, until?: Until): Promise<OpenedList>;
   close(): Promise<void>;
 }
 
@@ -66,7 +75,7 @@ interface BrowserDeps {
   /** Platz beim Taktgeber */
   slot: typeof withHostSlot;
   /** Adresse nach allen Weiterleitungen, jede Station geprüft */
-  resolve: (url: string, untilMs: number | undefined) => Promise<string>;
+  resolve: (url: string, until: Until) => Promise<string>;
   /** robots.txt einer einzelnen Adresse */
   check: (url: string) => Promise<unknown>;
 }
@@ -236,26 +245,33 @@ export function browserSession(deps: Partial<BrowserDeps> = {}): BrowserSession 
     // Cloudflare-Sperrseite (Probe 2026-10-11: 9 von 17 Browser-Abrufen); mit UA kommen die Kurse.
     return (await browser).newContext({ locale: "de-DE", timezoneId: "Europe/Berlin", userAgent: BOT_UA, ...over });
   };
-  const once = async (url: string, timeout: number, untilMs?: number): Promise<FetchedPage> => {
+  const once = async (url: string, limits: RenderLimits, until: Until): Promise<FetchedPage> => {
     // `page.route` sieht nur die erste Anfrage, Weiterleitungen folgt der Browser selbst: `http.ts` löst
     // die Kette vorher auf und prüft jede Station gegen robots.txt (Plan 0048, E8)
-    const target = await resolve(url, untilMs);
+    const target = await resolve(url, until);
+    const tape = recordedPage({ target, userAgent: BOT_UA, ...limits });
+    if (tape?.answer) {
+      await checkLanding(target, tape.answer.finalUrl, check);
+      return tape.answer;
+    }
     const context = await contextOf();
     // Laden bis Inhalt im Platz des Taktgebers: das Dokument ist eine Anfrage an den Host (Plan 0063, E2)
     try {
-      const page = await slot(target, async () => load(await context.newPage(), target, timeout), untilMs);
+      const page = await slot(target, async () => load(await context.newPage(), target, limits.timeoutMs), until);
       refuseServerError(target, page.status);
+      tape?.keep(page);
       return page;
     } finally {
       await context.close();
     }
   };
-  const openOnce = async (
-    url: string,
-    place: { number: number; first: string },
-    untilMs?: number,
-  ): Promise<OpenedList> => {
-    const target = await resolve(url, untilMs);
+  const openOnce = async (url: string, place: { number: number; first: string }, until: Until): Promise<OpenedList> => {
+    const target = await resolve(url, until);
+    const tape = recordedList({ target, ...place });
+    if (tape?.answer) {
+      await checkLanding(target, tape.answer.page.finalUrl, check);
+      return tape.answer;
+    }
     // Ein Service Worker beantwortete Anfragen an `route` vorbei
     const context = await contextOf({ serviceWorkers: "block" });
     const close = () => context.close().catch(() => undefined);
@@ -268,10 +284,11 @@ export function browserSession(deps: Partial<BrowserDeps> = {}): BrowserSession 
           refuseServerError(target, loaded.status);
           const live = livePage(page, await watchRequests(context, page, check));
           const html = await live.marked();
-          const turn = turner({ live, html, ...place, slot: (at, fn) => slot(at, fn, untilMs), check });
-          return { page: { ...loaded, finalUrl: live.url(), body: withoutMarks(html) }, turn, close };
+          const turn = turner({ live, html, ...place, slot: (at, fn) => slot(at, fn, until), check });
+          const list = { page: { ...loaded, finalUrl: live.url(), body: withoutMarks(html) }, turn, close };
+          return tape?.record(list) ?? list;
         },
-        untilMs,
+        until,
       );
     } catch (e) {
       await close();
@@ -302,20 +319,19 @@ export function browserSession(deps: Partial<BrowserDeps> = {}): BrowserSession 
       body: await within(page, page.content()),
     };
   };
-  const retried = async <T>(retries: number, fn: () => Promise<T>): Promise<T> => {
+  const retried = async <T>(retries: number, { signal }: Until, fn: () => Promise<T>): Promise<T> => {
     for (let attempt = 0; ; attempt++) {
       try {
         return await fn();
       } catch (e) {
-        if (!isTimeout(e) || attempt >= retries) throw e;
-        await sleep(2000 * (attempt + 1));
+        if (!isTimeout(e) || signal?.aborted || attempt >= retries) throw e;
+        await realClock.sleep(2000 * (attempt + 1), signal);
       }
     }
   };
   return {
-    render: (url, { timeoutMs, retries } = PAGE_LIMITS, untilMs) =>
-      retried(retries, () => once(url, timeoutMs, untilMs)),
-    open: (url, place, untilMs) => retried(PAGE_LIMITS.retries, () => openOnce(url, place, untilMs)),
+    render: (url, limits = PAGE_LIMITS, until = {}) => retried(limits.retries, until, () => once(url, limits, until)),
+    open: (url, place, until = {}) => retried(PAGE_LIMITS.retries, until, () => openOnce(url, place, until)),
     async close() {
       if (browser) await (await browser).close();
     },

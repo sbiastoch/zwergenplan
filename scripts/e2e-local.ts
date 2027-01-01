@@ -5,7 +5,7 @@
  *   pnpm e2e:local e2e/detail.spec.ts [weitere Specs …] [-- <playwright-args>]   gezielt, Standard pixel-7
  *   pnpm e2e:local e2e/theme.spec.ts -- --project=iphone-15
  *   pnpm e2e [-- <playwright-args>]                                              alles (= e2e-local --all)
- *   PW_SUITE=webkit pnpm e2e -- --shard=1/2                                      einen CI-Job nachstellen
+ *   PW_SUITE=webkit pnpm e2e -- --shard=1/3                                      einen CI-Job nachstellen
  *
  * Ablauf: Sperre nehmen (scripts/heavy.ts), freies Portpaar suchen (PW_PORT, PW_PORT + 1), bauen, dann
  * `playwright test`. Gezielt: nur `build:e2e` und PW_SUITE der Engine des Projekts (nur der Fixture-Server).

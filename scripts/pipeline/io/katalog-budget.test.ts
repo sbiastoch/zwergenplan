@@ -7,6 +7,7 @@ import { withoutAdopted } from "../lib/discover-month.ts";
 import { type DiscoverState, emptyState } from "../lib/discover-state.ts";
 import { budgetStateMessage } from "../lib/katalog-budget.ts";
 import type { ProviderRaw, UnitState } from "../lib/raw.ts";
+import { publishDiscover } from "./discover-git.ts";
 import { type BudgetRunner, katalogBudget } from "./katalog-budget.ts";
 import { restateVerworfen } from "./pflege.ts";
 
@@ -213,6 +214,26 @@ describe("katalogBudget (Plan 0049, E3)", () => {
     const verworfen = JSON.parse(readFileSync(join(s.runDir, "budget-verworfen.json"), "utf8"));
     expect(verworfen).toEqual({ ergebnis: "budget", grund: r.grund, seiten: [{ anbieter: P, url: NEW }] });
     expect(s.git(["status", "--porcelain"])).toBe("");
+  });
+
+  it("der Push hängt Verworfenes auch dann nicht an, wenn er wegen eines Konflikts neu aufsetzt (Plan 0104, E7)", () => {
+    const s = setup();
+    const origin = tempRepo("zp-katalog-budget-origin-");
+    cleanup.push(origin.remove);
+    origin.git("fetch", "-q", s.repo.dir, `${s.base}:refs/heads/main`);
+    origin.git("checkout", "-q", "main");
+    const theirs = { ...emptyState("nuernberg"), gepflegt: [{ anbieter: "anderer", datum: "2026-10-05" }] };
+    write(origin.dir, "data/discover/nuernberg.json", json(theirs));
+    origin.git("commit", "-qam", "fremd");
+    origin.git("checkout", "-q", "--detach");
+    s.git(["branch", "-M", "main"]);
+    s.git(["remote", "add", "origin", origin.dir]);
+    s.git(["fetch", "-q", "origin"]);
+    budget(s, runner({ grossUnit: `seite:${NEW}` }).run);
+    const r = publishDiscover({ git: s.git, root: s.repo.dir, lauf: "pflege", validate: () => {} });
+    expect([r.pushed, r.changed]).toEqual([true, []]);
+    expect(origin.git("show", "main:data/providers.yaml")).not.toContain(NEW);
+    expect(origin.git("show", "main:data/discover/nuernberg.json")).toContain('"budget"');
   });
 
   it("Stand vor dem Lauf rot: nichts angehängt, Seiten fehler für den nächsten Lauf, kein zweiter Build", () => {

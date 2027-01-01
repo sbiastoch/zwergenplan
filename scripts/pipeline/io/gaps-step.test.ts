@@ -374,6 +374,20 @@ describe("Schritt „Lücken“", () => {
     expect(raw(dirsOf)?.asked?.[id]?.price).not.toHaveProperty("tries");
   });
 
+  it("mehrere Läufe an einem Tag zählen als eine Nacht ohne Beleg (Plan 0104, E3)", async () => {
+    const dirsOf = tempData();
+    await night(dirsOf, 0, { askGaps: fakeGaps().askGaps });
+    const text = TEXT.map((l) => l.replace("Kosten: 12 €", "Kosten: siehe Aushang"));
+    const triesAfter = async (day: number) => {
+      await night(dirsOf, day, { text, askGaps: fakeGaps().askGaps });
+      return raw(dirsOf)?.asked?.[shown(dirsOf).id]?.price?.tries;
+    };
+    expect([await triesAfter(1), await triesAfter(1), await triesAfter(1)]).toEqual([1, 1, 1]);
+    expect(shown(dirsOf).price).toBe("12 €");
+    expect([await triesAfter(2), await triesAfter(3)]).toEqual([2, undefined]);
+    expect(shown(dirsOf).price).toBeUndefined();
+  });
+
   it("nennt der Leser das Alter selbst, geht das ergänzte", async () => {
     const dirsOf = tempData();
     await night(dirsOf, 0, { askGaps: fakeGaps().askGaps });
@@ -389,6 +403,9 @@ describe("Schritt „Lücken“", () => {
     const dirsOf = tempData();
     const r = await night(dirsOf, 0, { askGaps: fakeGaps(ANSWERS, { abort: "limit" }).askGaps });
     expect(r.gapStep).toMatchObject({ asked: 0, waiting: 3 });
+    // das Limit steht in kosten.csv (Plan 0104, E9), der Lauf gilt nicht als abgebrochen
+    expect([r.stepAbort, r.abort]).toEqual(["limit", undefined]);
+    expect(readFileSync(join(dirsOf.dataDir, "kosten.csv"), "utf8")).toMatch(/,limit,/);
     const { asked, askGaps } = fakeGaps();
     await night(dirsOf, 1, { askGaps });
     expect(asked).toHaveLength(3);

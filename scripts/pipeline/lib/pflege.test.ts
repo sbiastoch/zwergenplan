@@ -10,6 +10,7 @@ import {
   comparisonRaws,
   durableUnitIds,
   explorationAfter,
+  hasNextStage,
   inRest,
   type Judged,
   listPages,
@@ -25,9 +26,12 @@ import {
   rejectedUrls,
   simulateNight,
   standOf,
+  unreadOf,
+  waitingOf,
   withCandidate,
 } from "./pflege.ts";
 import { type ProviderRaw, RawEvent, type UnitState } from "./raw.ts";
+import { normalizeUrl } from "./url.ts";
 
 const TODAY = "2026-10-06";
 const NOW = "2026-10-06T03:00:00+02:00";
@@ -336,6 +340,17 @@ describe("Reihenfolge und Ruhezeit (E4, E5)", () => {
     expect(inRest(undefined, { stand: "s1", durable: false, today: "2026-10-01" })).toBe(false);
   });
 
+  it("was eine frühere Etappe prüfte, ruht trotz neuen Stands, außer es soll wiederkommen (Plan 0104, E10)", () => {
+    const now = (over: Partial<Seite>, since = TODAY) =>
+      inRest(seite({ geprueft: TODAY, ...over }), { stand: "s2", durable: true, today: TODAY, since });
+    expect(now({ ergebnis: "deckungsgleich" })).toBe(true);
+    // ein gescheiterter Beweis kommt erst beim nächsten Termin wieder, sonst kostete er in jeder Etappe Modellaufrufe
+    expect(now({ ergebnis: "fehler" })).toBe(true);
+    expect(now({ ergebnis: "anhaengen" })).toBe(false);
+    // vor der ersten Etappe geprüft: wie sonst
+    expect(now({ geprueft: "2026-10-05" })).toBe(false);
+  });
+
   it("nextState: geprüfte Seiten ersetzen alte; abgelaufene, nicht mehr gesehene eines gepflegten Anbieters entfallen", () => {
     const old = [
       seite({ url: "https://example.org/familientreff/alt", geprueft: "2026-07-01" }),
@@ -452,7 +467,7 @@ describe("Angefangene Erkundung (Plan 0102, E3)", () => {
     explorationAfter({
       before: undefined,
       anbieter: P,
-      crawl: { open: [{ url: URL_B, score: 3 }], visited: ["https://example.org/a"], pages: [] },
+      crawl: { open: [{ url: URL_B, score: 3 }], visited: ["https://example.org/a"] },
       overviews: ["https://example.org/kurse"],
       unproven: [URL_C],
       failed: [],
@@ -467,7 +482,7 @@ describe("Angefangene Erkundung (Plan 0102, E3)", () => {
       seit: TODAY,
       offen: [
         { url: URL_C, score: 99 },
-        { url: "https://example.org/kurse", score: 98 },
+        { url: "https://example.org/kurse", score: 97 },
         { url: URL_B, score: 3 },
       ],
     });
@@ -476,7 +491,6 @@ describe("Angefangene Erkundung (Plan 0102, E3)", () => {
       crawl: {
         open: [{ url: URL_B, score: 3 }],
         visited: ["https://example.org/a", "https://example.org/b"],
-        pages: [],
       },
       overviews: [],
       unproven: [],
@@ -484,7 +498,7 @@ describe("Angefangene Erkundung (Plan 0102, E3)", () => {
       today: "2026-10-13",
     });
     expect(second?.seit).toBe(TODAY);
-    // die Übersicht holt jede Fortsetzung wieder, ein neuer Kurs stünde dort
+    // die Übersicht holt jeder Termin wieder, ein neuer Kurs stünde dort
     expect(second?.offen.map((x) => x.url)).toEqual([URL_A, "https://example.org/kurse", URL_B]);
     expect(second?.besucht).toHaveLength(16);
     if (!second) throw new Error("fehlt");
@@ -493,44 +507,79 @@ describe("Angefangene Erkundung (Plan 0102, E3)", () => {
     expect(["a", "b", "c"].map((x) => isVisited(`https://example.org/${x}`))).toEqual([true, true, false]);
   });
 
-  it("ein Kandidat ohne Beweis, der heute nur vorübergehend nicht kam, wartet weiter", () => {
-    const before = leftOver();
-    const failed = (more: object) => [
-      { url: URL_C, depth: 1, result: { ok: false as const, url: URL_C, reason: "weg", cost: 1, ...more } },
-    ];
-    const rest = { before, unproven: [], overviews: [] };
-    const crawl = { open: [{ url: URL_B, score: 3 }], visited: [URL_C] };
-    const temporary = leftOver({ ...rest, crawl: { ...crawl, pages: failed({ isTemporary: true }) } });
-    expect(temporary?.offen[0]).toEqual({ url: URL_C, score: 99 });
-    expect(leftOver({ ...rest, crawl: { ...crawl, open: [], pages: failed({ isTemporary: true }) } })).toMatchObject({
-      offen: [{ url: URL_C, score: 99 }],
-      besucht: "",
-    });
-    const gone = leftOver({ ...rest, crawl: { ...crawl, pages: failed({}) } });
-    expect(gone?.offen.map((x) => x.url)).not.toContain(URL_C);
-  });
-
   it("kam der Lauf überall hin, beginnt der nächste von vorn, auch wenn ein Beweis scheiterte", () => {
-    expect(leftOver({ crawl: { open: [], visited: [], pages: [] }, unproven: [], failed: [URL_C] })).toBeUndefined();
+    expect(leftOver({ crawl: { open: [], visited: [] }, unproven: [], failed: [URL_C] })).toBeUndefined();
   });
 
-  it("ist die Website zu Ende gelesen und fehlen nur Beweise, kommen sie zuerst, und sonst beginnt er von vorn", () => {
+  it("ist die Website zu Ende gelesen und fehlen nur Beweise, kommen sie zuerst; neu liest sie erst die nächste Woche", () => {
     const e = leftOver({
       before: leftOver(),
-      crawl: { open: [], visited: ["https://example.org/a"], pages: [] },
+      crawl: { open: [], visited: ["https://example.org/a"] },
       today: "2026-10-13",
     });
     // die acht Wochen zählen weiter, sonst liefe ein Kandidat, der nie mehr kommt, nicht ab
-    expect(e).toEqual({ anbieter: P, seit: TODAY, offen: [{ url: URL_C, score: 99 }], besucht: "" });
+    expect(e).toMatchObject({ anbieter: P, seit: TODAY, offen: [{ url: URL_C, score: 99 }] });
+    if (!e) throw new Error("fehlt");
+    const state = { erkundung: [e] };
+    const isRead = (isAgain: boolean) => {
+      const open = openExploration(state, P, { today: "2026-10-20", isAgain, starts: [] });
+      if (!open) throw new Error("fehlt");
+      expect(open.offen).toEqual(e.offen);
+      return resumeOf(open).isVisited("https://example.org/a");
+    };
+    // eine Stunde später nicht noch einmal (Plan 0104, E10)
+    expect([isRead(true), isRead(false)]).toEqual([true, false]);
+  });
+
+  it("gelesene Übersichten holt erst der nächste Termin wieder, ungelesene schon die nächste Etappe (Plan 0104, E10)", () => {
+    const [read, unread] = ["https://example.org/kurse", "https://example.org/termine"];
+    const visited = [normalizeUrl(read) ?? ""];
+    const before = {
+      anbieter: P,
+      seit: TODAY,
+      offen: [read, unread].map((url) => ({ url, score: 98 })),
+      besucht: "",
+    };
+    const e = leftOver({ before, crawl: { open: [{ url: unread, score: 98 }], visited }, overviews: [] });
+    if (!e) throw new Error("fehlt");
+    const open = (isAgain: boolean) => {
+      const x = openExploration({ erkundung: [e] }, P, { today: "2026-10-13", isAgain, starts: [] });
+      if (!x) throw new Error("fehlt");
+      expect(waitingOf(x)).toEqual([URL_C]);
+      return unreadOf(x).offen.map((y) => y.url);
+    };
+    expect([open(true), open(false)]).toEqual([[unread], [unread, read]]);
+    // auch die Etappe danach weiß noch, welche schon gelesen ist
+    const later = leftOver({ before: e, crawl: { open: [{ url: URL_B, score: 3 }], visited: [] }, overviews: [] });
+    expect(later?.offen.map((x) => [x.url, x.score])).toEqual([
+      [URL_C, 99],
+      [unread, 98],
+      [read, 97],
+      [URL_B, 3],
+    ]);
+  });
+
+  it("sind außer Beweisen nur Startseiten und Übersichten offen, liest der nächste Termin die Website neu", () => {
+    const at = (url: string, score: number) => {
+      const offen = [
+        { url: URL_C, score: 99 },
+        { url: "https://example.org/kurse", score: 97 },
+        { url, score },
+      ];
+      const erkundung = [{ anbieter: P, seit: TODAY, offen, besucht: "0123abcd" }];
+      return openExploration({ erkundung }, P, { today: "2026-10-13", isAgain: false, starts: [URL_A] })?.besucht;
+    };
+    expect([at(URL_A, 0), at(URL_A, -1), at(URL_B, -1)]).toEqual(["", "", "0123abcd"]);
   });
 
   it("gilt acht Wochen; ein gepflegter Anbieter ohne neuen Eintrag verliert ihn", () => {
     const e = leftOver();
     if (!e) throw new Error("fehlt");
     const state = { seiten: [], gepflegt: [], erkundung: [e] };
-    expect(openExploration(state, P, "2026-11-30")).toEqual(e);
-    expect(openExploration(state, P, "2026-12-01")).toBeUndefined();
-    expect(openExploration(state, "andere", TODAY)).toBeUndefined();
+    const at = (id: string, today: string) => openExploration(state, id, { today, isAgain: true, starts: [] });
+    expect(at(P, "2026-11-30")).toEqual(e);
+    expect(at(P, "2026-12-01")).toBeUndefined();
+    expect(at("andere", TODAY)).toBeUndefined();
     const next = (cared: string[], today: string) =>
       nextState(state, { cared, unfinished: [], checked: [], seen: new Map(), today }).erkundung;
     expect([next([], TODAY), next([], "2026-12-01"), next([P], TODAY)]).toEqual([[e], [], []]);
@@ -542,8 +591,8 @@ describe("Angefangene Erkundung (Plan 0102, E3)", () => {
 });
 
 describe("pflegeAmpel (Plan 0098, P5)", () => {
-  const ampel = (abort: string | undefined, datum = "2026-09-15") =>
-    pflegeAmpel({ abort, participants: ["a", "neu"], gepflegt: [{ anbieter: "a", datum }], today: TODAY });
+  const ampel = (abort: string | undefined, datum = "2026-09-15", weiter = false) =>
+    pflegeAmpel({ abort, participants: ["a", "neu"], gepflegt: [{ anbieter: "a", datum }], today: TODAY, weiter });
 
   it("zu wenig Zeit oder Kontingent ist in Ordnung, solange jeder in den letzten 21 Tagen dran war", () => {
     for (const abort of ["zeit", "limit"]) {
@@ -551,7 +600,7 @@ describe("pflegeAmpel (Plan 0098, P5)", () => {
       expect(ampel(abort, "2026-09-14")).toBe("rot");
     }
     const other = { abort: "zeit", participants: ["b"], gepflegt: [{ anbieter: "a", datum: "2026-01-01" }] };
-    expect(pflegeAmpel({ ...other, today: TODAY })).toBe("gruen");
+    expect(pflegeAmpel({ ...other, today: TODAY, weiter: false })).toBe("gruen");
   });
   it("auch ein Lauf bis zum Ende ist rot, wenn ein Anbieter über 21 Tage nicht dran war", () => {
     expect(ampel(undefined)).toBe("gruen");
@@ -559,6 +608,28 @@ describe("pflegeAmpel (Plan 0098, P5)", () => {
   });
   it("jedes andere vorzeitige Ende ist rot", () => {
     for (const abort of ["abgebrochen", "auth"]) expect(ampel(abort)).toBe("rot");
+  });
+  it("folgt noch eine Etappe, urteilt erst die letzte (Plan 0104, E10)", () => {
+    expect(ampel("zeit", "2026-09-14", true)).toBe("gruen");
+    expect(ampel("auth", "2026-09-14", true)).toBe("rot");
+  });
+});
+
+describe("hasNextStage (Plan 0104, E10)", () => {
+  const next = (over: Partial<Parameters<typeof hasNextStage>[0]> = {}) =>
+    hasNextStage({ abort: undefined, isShort: true, isAhead: true, since: TODAY, today: TODAY, ...over });
+
+  it("ja, wenn nur die Zeit fehlte und der Lauf vorankam", () => {
+    expect(next()).toBe(true);
+    expect(next({ abort: "zeit" })).toBe(true);
+    expect(next({ isShort: false })).toBe(false);
+    expect(next({ isAhead: false })).toBe(false);
+  });
+  it("nein bei jedem anderen Ende", () => {
+    for (const abort of ["limit", "auth", "abgebrochen"]) expect(next({ abort })).toBe(false);
+  });
+  it("nach sieben Tagen macht der nächste Termin weiter", () => {
+    expect([next({ today: "2026-10-12" }), next({ today: "2026-10-13" })]).toEqual([true, false]);
   });
 });
 

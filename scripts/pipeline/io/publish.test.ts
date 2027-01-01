@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { type TempRepo, tempRepo } from "../../lib/temp-repo.ts";
@@ -141,5 +141,116 @@ describe("publishNightly (Plan 0032, E6)", () => {
   it("ohne Änderung kein Commit und kein Push", () => {
     const { run } = setup();
     expect(publishNightly({ git: run, message: "x", validate: () => {} })).toEqual({ pushed: false });
+  });
+});
+
+describe("rebaseAndPush: ein anderer Lauf ist schneller (Plan 0104, E7)", () => {
+  /** Ein fremder Commit auf main, mitten im eigenen Push */
+  const foreign = (origin: TempRepo, n: number) => {
+    origin.git("checkout", "-q", "main");
+    write(origin.dir, "data/raw/fremd.json", `${n}\n`);
+    origin.git("add", "-A");
+    origin.git("commit", "-qm", `fremd ${n}`);
+    origin.git("checkout", "-q", "parken");
+  };
+
+  it("zwei Läufe vom selben Stand kommen beide an, kosten.csv hat beide Zeilen", () => {
+    const { origin, work, run } = setup();
+    const attributes = readFileSync(new URL("../../../.gitattributes", import.meta.url), "utf8");
+    origin.git("checkout", "-q", "main");
+    write(origin.dir, ".gitattributes", attributes);
+    write(origin.dir, "data/kosten.csv", "kopf\n");
+    origin.git("add", "-A");
+    origin.git("commit", "-qm", "kosten");
+    origin.git("checkout", "-q", "parken");
+    const second = tempRepo("zp-publish-zwei-");
+    repos.push(second);
+    second.git("remote", "add", "origin", origin.dir);
+    for (const r of [work, second]) {
+      r.git("fetch", "-q", "origin");
+      r.git("checkout", "-q", "-B", "main", "origin/main");
+    }
+    write(work.dir, "data/kosten.csv", "kopf\nvgn\n");
+    write(second.dir, "data/kosten.csv", "kopf\nvrr\n");
+    publishNightly({ git: run, message: "data: Nachtlauf", validate: () => {} });
+    publishNightly({ git: (args) => second.git(...args).trim(), message: "data: Nachtlauf vrr", validate: () => {} });
+    expect(origin.git("show", "main:data/kosten.csv")).toBe("kopf\nvgn\nvrr\n");
+  });
+
+  it("Push zwischen Nachholen und Push: wartet kurz, holt nach, prüft und pusht noch einmal", () => {
+    const { origin, work, run } = setup();
+    write(work.dir, "data/kosten.csv", "kopf\n");
+    const waits: number[] = [];
+    let n = 0;
+    // die Prüfung vor dem Commit ist die erste, die nach dem Nachholen die zweite
+    const validate = () => {
+      if (++n === 2) foreign(origin, n);
+    };
+    expect(publishNightly({ git: run, message: "data: Nachtlauf", validate, wait: (ms) => waits.push(ms) })).toEqual({
+      pushed: true,
+    });
+    expect(n).toBe(3);
+    expect(waits).toHaveLength(1);
+    expect(waits[0]).toBeGreaterThanOrEqual(2000);
+    expect(waits[0]).toBeLessThanOrEqual(10_000);
+    expect(origin.git("log", "--format=%s", "main").trim().split("\n")).toEqual([
+      "data: Nachtlauf",
+      "fremd 2",
+      "start",
+    ]);
+  });
+
+  it("nach fünf Versuchen rot, auf main steht nichts Halbes", () => {
+    const { origin, work, run } = setup();
+    write(work.dir, "data/kosten.csv", "kopf\n");
+    let n = 0;
+    const validate = () => {
+      if (++n > 1) foreign(origin, n);
+    };
+    expect(() => publishNightly({ git: run, message: "data: Nachtlauf", validate, wait: () => {} })).toThrow(
+      /Push gescheitert \(5\. Versuch\)/,
+    );
+    expect(n).toBe(6);
+    expect(origin.git("log", "-1", "--format=%s", "main").trim()).toBe("fremd 6");
+  });
+
+  it("kam der Push an und nur die Antwort ging verloren, gilt er", () => {
+    const { origin, work, run } = setup();
+    write(work.dir, "data/kosten.csv", "kopf\n");
+    const git = (args: string[]) => {
+      const out = run(args);
+      if (args[0] === "push") throw new Error("Verbindung abgebrochen");
+      return out;
+    };
+    expect(publishNightly({ git, message: "data: Nachtlauf", validate: () => {} })).toEqual({ pushed: true });
+    expect(origin.git("log", "-1", "--format=%s", "main").trim()).toBe("data: Nachtlauf");
+  });
+
+  it("fällt nach dem Push auch das Nachsehen aus, nennt der Fehler den Push", () => {
+    const { work, run } = setup();
+    write(work.dir, "data/kosten.csv", "kopf\n");
+    let isPushed = false;
+    const git = (args: string[]) => {
+      if (args[0] === "push") {
+        isPushed = true;
+        throw new Error("Zeitüberschreitung beim Push");
+      }
+      if (args[0] === "fetch" && isPushed) throw new Error("kein Netz");
+      return run(args);
+    };
+    expect(() => publishNightly({ git, message: "x", validate: () => {} })).toThrow(/Zeitüberschreitung beim Push/);
+  });
+
+  it("ein Push, der aus anderem Grund scheitert, wird nicht wiederholt", () => {
+    const { work, run } = setup();
+    write(work.dir, "data/kosten.csv", "kopf\n");
+    const git = (args: string[]) => {
+      if (args[0] === "push") throw new Error("keine Berechtigung");
+      return run(args);
+    };
+    const wait = () => {
+      throw new Error("gewartet");
+    };
+    expect(() => publishNightly({ git, message: "x", validate: () => {}, wait })).toThrow(/keine Berechtigung/);
   });
 });

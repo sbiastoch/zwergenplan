@@ -66,6 +66,7 @@ function fake(route: (p: URLSearchParams) => Hit[] | number) {
 function geocoder(f: ReturnType<typeof fake>, o: Partial<GeocoderOptions> = {}) {
   return createGeocoder({
     today: "2026-10-29",
+    networks: 1,
     cacheDir: tempDir(),
     fetchImpl: f.fetchImpl,
     clock: f.clock,
@@ -346,6 +347,15 @@ describe("Policy: Rate und Caches", () => {
     for (let i = 1; i < at.length; i++) expect((at[i] ?? 0) - (at[i - 1] ?? 0)).toBeGreaterThanOrEqual(15_000);
     expect(g.stats().requests).toBe(f.calls.length);
     expect(g.stats().waitMs).toBeGreaterThan(0);
+  });
+
+  it("vier Netze: viermal der Abstand, zusammen bleibt es bei 4 Anfragen pro Minute (Plan 0104, E8)", async () => {
+    const f = fake(() => []);
+    const g = geocoder(f, { networks: 4 });
+    for (const a of ["A-Weg 1, Nürnberg", "B-Weg 2, Nürnberg"]) await g.geocode(a, q);
+    const at = f.calls.map((c) => c.at);
+    expect(at.length).toBeGreaterThanOrEqual(2);
+    for (let i = 1; i < at.length; i++) expect((at[i] ?? 0) - (at[i - 1] ?? 0)).toBeGreaterThanOrEqual(60_000);
   });
 
   it("Abstand ≥ 15 s auch bei parallelen Kandidaten (Plan 0050, E4.7)", async () => {

@@ -79,6 +79,23 @@ export const rootOf = (url: string) => {
   return u ? `${u.origin}/` : undefined;
 };
 
+/** Startseiten eines Anbieters: seine Website und die Katalogseiten, die der Lauf abrufen darf */
+export function startsOf(provider: Pick<Provider, "url" | "programme">, umbrellas: ReadonlySet<string>): string[] {
+  const fetchable = provider.programme.filter(
+    (g) => !g.blocked && !g.despiteRobots && !g.request && !hasPlaceholder(g.url),
+  );
+  const candidates = [provider.url, rootOf(provider.url), ...fetchable.map((g) => g.url)].flatMap((u) =>
+    u && !(u === rootOf(provider.url) && isShared(u, umbrellas)) ? [u] : [],
+  );
+  const seen = new Set<string>();
+  return candidates.filter((u) => {
+    const n = normalizeUrl(u);
+    if (!n || seen.has(n)) return false;
+    seen.add(n);
+    return true;
+  });
+}
+
 /**
  * Bereich und Startseiten eines Anbieters (E1): `url`, die Wurzel ihrer Website und die Programmseiten ohne
  * `blocked` und `despiteRobots` (robots.txt gilt hier ohne Ausnahme, Plan 0083, E2), ohne `{von}`/`{bis}` und ohne `request`. Gesperrte Seiten legen nur den Bereich fest. Auf einer geteilten
@@ -91,19 +108,7 @@ export function crawlScope(
   /** Kursseiten, die der Nachtlauf über `detail` schon liest: bekannt wie eine Katalogseite (Plan 0102, E2) */
   readPages: Iterable<string> = [],
 ): CrawlScope {
-  const fetchable = provider.programme.filter(
-    (g) => !g.blocked && !g.despiteRobots && !g.request && !hasPlaceholder(g.url),
-  );
-  const candidates = [provider.url, rootOf(provider.url), ...fetchable.map((g) => g.url)].flatMap((u) =>
-    u && !(u === rootOf(provider.url) && isShared(u, umbrellas)) ? [u] : [],
-  );
-  const seen = new Set<string>();
-  const starts = candidates.filter((u) => {
-    const n = normalizeUrl(u);
-    if (!n || seen.has(n)) return false;
-    seen.add(n);
-    return true;
-  });
+  const starts = startsOf(provider, umbrellas);
   const anchors = [...starts, ...provider.programme.filter((g) => g.blocked || g.despiteRobots).map((g) => g.url)].map(
     (url) => ({
       url,

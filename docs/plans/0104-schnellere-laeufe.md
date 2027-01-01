@@ -1,9 +1,9 @@
 # Plan 0104 – Verbesserungen an der Datenpipeline schneller live
 
-Status: Review eingearbeitet
+Status: in Umsetzung
 Datum: 2026-12-31
 
-Beauftragt ist nur dieser Plan. Die Umsetzung ist noch nicht freigegeben. Stufe 7 lockert eine Prüfung vor dem Deploy und braucht dafür eine eigene Freigabe des Nutzers; die Stufen 1 bis 6 lockern keine. Review 1 vom selben Tag ist eingearbeitet, das Protokoll steht am Ende.
+Der Nutzer hat die Stufen 1 bis 6 am 2026-12-31 freigegeben. Sie lockern keine Prüfung vor dem Deploy. Stufe 7 lockert eine und ist nicht freigegeben. Review 1 vom selben Tag ist eingearbeitet, das Protokoll steht am Ende.
 
 ## Anlass
 
@@ -74,7 +74,7 @@ Der größte Posten sind also Läufe, die aufeinander warten. Die E2E-Suite kost
 | `data/offers.json`, `data/ruhend.json` | Nachtlauf `vgn` | getrennt |
 | `data/netze/<netz>/offers.json`, `ruhend.json` | Nachtlauf des Netzes | getrennt |
 | `data/discover/<region>.json` | Pflege, Entdecken; `abgelehnt` pflegt ein Mensch | Jede Region gehört zu genau einem Netz: getrennt. Kommt während eines Laufs ein `abgelehnt` dazu, gilt das (E7) |
-| `data/providers.yaml` | Pflege, Entdecken | **geteilt.** Jeder Lauf hängt nur bei seinen Anbietern an, git führt das zusammen. Einen Konflikt gibt es nur, wenn zwei dieselbe Stelle ändern, etwa eine Katalogpflege von Hand (E7) |
+| `data/providers.yaml` | Pflege, Entdecken | **geteilt.** Die Pflege hängt nur bei ihren Anbietern an, das führt git zusammen. Neue Anbieter stehen dagegen alle am Dateiende: Zwei Entdecken nebeneinander stoßen immer zusammen (E7) |
 | `data/kosten.csv` | alle | **geteilt**, `merge=union` in `.gitattributes`: beide Zeilen bleiben |
 | `public/data/`, `public/ics/` | niemand in der Pipeline | entstehen im Build und stehen nicht im Repo |
 | neue Angebots-IDs | Nachtlauf | **geteilt.** Ein Lauf kennt die IDs nicht, die ein anderer gerade vergibt (E7) |
@@ -115,7 +115,7 @@ Dazu eine zweite Regel: Ändert ein Plan Pipeline **und** Oberfläche oder Build
 **E3 – Ein Einbruch zählt erst am nächsten Tag, auch wenn mehrere Läufe dazwischenliegen.** Vor E4 nötig, weil Läufe damit dichter aufeinanderfolgen (B10).
 
 - `pending` in `data/raw/<anbieter>.json` bekommt `since`, den Zeitpunkt, zu dem der Einbruch zum ersten Mal zurückgehalten wurde. Übernommen wird er frühestens an einem **späteren Berliner Tag und mindestens sechs Stunden danach**.
-- Das gilt an beiden Stellen in `scripts/pipeline/lib/refresh.ts`: in `settled` (die Seite sieht aus wie beim zurückgehaltenen Stand) und in `adopt` (sie bricht noch einmal ein). Vorher bleibt der Bestand, das Ergebnis heißt `einbruch`, und `since` bleibt beim ersten Zeitpunkt, sonst schöben häufige Läufe die Frist vor sich her. Auch die Stelle in `settled`, die selbst ein `pending` anlegt, setzt `since`.
+- Das gilt an drei Stellen in `scripts/pipeline/lib/refresh.ts`: zweimal in `settled` (die Seite sieht aus wie beim zurückgehaltenen Stand; oder sie kam nach einer Störung ohne ihre Angebote zurück, gefunden beim Umsetzen) und in `adopt` (sie bricht noch einmal ein). Vorher bleibt der Bestand, das Ergebnis heißt `einbruch`, und `since` bleibt beim ersten Zeitpunkt, sonst schöben häufige Läufe die Frist vor sich her. Auch die Stelle in `settled`, die selbst ein `pending` anlegt, setzt `since`.
 - Fehlt `since`, zählt der heutige Lauf als erster. Im Bestand vom 31.12. steht kein einziges `pending`.
 - Das Feld ist optional im Schema (`scripts/pipeline/lib/raw.ts`), der Export nach `schema/` entsteht mit `pnpm schema:export`. Regel und Grund kommen als Nachtrag in ADR 0049 mit Verweis in ADR 0047.
 - *Folge:* Wer eine Katalog-Adresse ändert und den Anbieter zweimal am selben Tag laufen lässt, sieht einen Einbruch erst am nächsten Tag bestätigt. Das ist die Regel, die ADR 0047 beschreibt.
@@ -133,7 +133,7 @@ nachtlauf:
   secrets: { CLAUDE_CODE_OAUTH_TOKEN: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}" }
 ```
 
-- `nightly-netz.yml` checkt live ohnehin `main` aus und sieht so die neuen Seiten. Es ruft nur diese Anbieter ab, baut aber das ganze Netz, und der Wächter liest immer alle Rohdaten; sein Issue bleibt also richtig. Eine eigene Gruppe hat es nicht, sonst wartete der Lauf auf sich selbst. Die Namen der Artefakte überschneiden sich nicht.
+- `nightly-netz.yml` checkt live ohnehin `main` aus und sieht so die neuen Seiten. Es ruft nur diese Anbieter ab, baut aber das ganze Netz, und der Wächter liest immer alle Rohdaten; sein Issue bleibt also richtig, nur `sprung` und `rohseiten` gelten je Lauf und stehen danach nicht mehr darin. Eine eigene Gruppe hat es nicht, sonst wartete der Lauf auf sich selbst. Die Namen der Artefakte überschneiden sich nicht.
 - *Netz:* `modus` nennt heute für jedes Entdecken `vgn`, auch für andere Regionen. Es leitet das Netz künftig aus der Region ab, wie `networkOf`.
 - *Messung der CI:* Den Schritt „Letzte Messung der CI“ hat bisher nur `nightly.yml`. Er zieht als Job `messung` (`actions: read`, nur bei `vgn`) nach `nightly-netz.yml`, und die Eingabe `messung` entfällt. Ohne ihn meldete der kurze Nachtlauf „ungemessen“ oder schlösse einen offenen Befund.
 - Dasselbe gilt nach einem Entdecken im Modus `live`. Ist der kurze Nachtlauf rot, wird der ganze Lauf rot; was die Pflege gepusht hat, bleibt.
@@ -158,7 +158,7 @@ nachtlauf:
 - *Verworfen: getrennte Spuren für Pflege und Nachtlauf desselben Netzes.* Beide riefen dieselben Websites zugleich ab, jeder mit seinem eigenen Taktgeber. `Crawl-delay` und die Regel „eine Anfrage je Sekunde“ gälten nicht mehr.
 - *Rückfall, falls die Probe in Schritt 3.1 scheitert:* `nightly.yml` ohne `netz` startet sich je Netz selbst per `workflow_dispatch`, und die Gruppe steht wie in `discover.yml` am Workflow.
 
-**E7 – Ein abgelehnter Push wird wiederholt, ein Konflikt kostet nur die betroffene Seite.** `rebaseAndPush` versucht es bis zu fünfmal: nachholen, prüfen, pushen, bei „abgelehnt, weil `main` weiter ist“ nach 2 bis 10 s (zufällig) von vorn. Dieselbe Schleife bekommt der Schritt „Committen und pushen“ in `fahrplan.yml`, der heute ebenfalls nur einmal pusht.
+**E7 – Ein abgelehnter Push wird wiederholt, ein Konflikt kostet nur die betroffene Seite oder den betroffenen Anbieter.** `rebaseAndPush` versucht es bis zu fünfmal: nachholen, prüfen, pushen, bei „abgelehnt, weil `main` weiter ist“ nach 2 bis 10 s (zufällig) von vorn. Dieselbe Schleife bekommt der Schritt „Committen und pushen“ in `fahrplan.yml`, der heute ebenfalls nur einmal pusht.
 
 - *Nachtlauf mit Konflikt:* wie heute rot, ohne Push. In getrennten Spuren entsteht er praktisch nur, wenn jemand Datendateien von Hand ändert.
 - *Pflege mit Konflikt:* Der Schritt setzt auf dem neuen `origin/main` auf und hängt die Seiten neu an, einen Commit je Anbieter mit dem alten Commit-Text.
@@ -166,6 +166,7 @@ nachtlauf:
   - Eine Seite, die schon im Katalog steht, deren Anbieter fehlt oder die inzwischen abgelehnt ist, fällt weg. `anhaengen` ruht nicht (`REST` in `scripts/pipeline/lib/pflege.ts`); der nächste Lauf findet sie wieder oder überspringt sie als abgelehnt.
   - Der Zustand der Region stammt aus dem Lauf, **`abgelehnt` aber immer aus `origin/main`**: Diesen Teil pflegt ein Mensch, und der Lauf kennt nur den Stand vom Start. `kosten.csv` behält beide Zeilen.
 - *Pflege ohne Konflikt:* Auch dann prüft der Schritt die angehängten Seiten gegen `abgelehnt` von `origin/main`. Wurde eine während des Laufs abgelehnt, geht er denselben Weg. Sonst stünde sie in beiden Dateien, und dann gilt der Katalog.
+- *Entdecken* (Nachtrag aus dem Arch-Review zu Stufe 3): genauso, denn es hängt neue Anbieter immer am Dateiende an, und der zweite von zwei Läufen verlöre sonst bis zu vier Stunden Arbeit. Je neuem Anbieter kommen Eintrag und `data/raw/<id>.json` neu auf `origin/main`, mit dem alten Commit-Text. Ein Anbieter entfällt ganz, wenn dort inzwischen seine ID, seine `publicId` oder eine seiner Programmseiten steht oder er abgelehnt ist.
 - Danach gelten Pfadprüfung, G2 und `data:validate` wie sonst.
 - *Prüfung nach dem Nachholen rot:* nichts gepusht, der alte Bestand bleibt, die nächste Nacht versucht es neu. Das ist auch die Antwort auf doppelte IDs: Zwei Läufe müssten dieselbe Kennung aus 36^8 (rund 2,8 Billionen) vergeben, `idIssues` in `scripts/validate-data.ts` prüft über alle Netze, und in der nächsten Nacht kennt der Build die andere ID. Verloren geht dabei keine.
 
@@ -182,22 +183,31 @@ nachtlauf:
 
 - *Kein Stillstand:* Jeder Lauf nimmt erst die Spur, dann den Platz, und der kurze Nachtlauf hält keinen Platz mehr. Im Kreis warten können Läufe so nicht.
 - *Sichere Vorgabe:* Steht in `data/kosten.csv` in den letzten sieben Tagen ein Abbruch `limit`, vergibt `modus` allen Netzen Platz 1. Nach sieben Tagen ohne `limit` gilt wieder die Regel mit zwei Plätzen. Niemand muss etwas umstellen.
-- *Damit `limit` dort ankommt:* Der Nachtlauf trägt heute nur einen Abbruch beim Lesen ein. Endet der Aufnahme-Richter oder das ID-Gate am Limit, bleibt die Spalte leer. `runAdmissions` und `runIdGate` geben den Grund deshalb zurück, und `appendCostRow` (`scripts/pipeline/io/nightly.ts`) schreibt ihn mit. Trockenläufe stehen nicht in der Datei.
+- *Damit `limit` dort ankommt:* Der Nachtlauf trägt heute nur einen Abbruch beim Lesen ein. Endet der Aufnahme-Richter oder das ID-Gate am Limit, bleibt die Spalte leer. `runAdmissions` und `runIdGate` geben den Grund deshalb zurück, und `appendCostRow` (`scripts/pipeline/io/nightly.ts`) schreibt ihn mit. Dasselbe gilt für den Schritt „Lücken“ (`runGaps`, ADR 0065). Trockenläufe stehen nicht in der Datei.
+- *Pflege, Limit erst in der zweiten Instanz:* Bisher galten dann die Urteile der ersten, und der Lauf fragte weiter. Jetzt endet er, und die Seite bleibt offen und kommt im nächsten Lauf wieder. Ohne das zweite Urteil hängt er sie nicht an.
 - *Was bei `limit` geschieht, bleibt wie heute:* Der Lauf endet geordnet, Gelesenes und Bewiesenes wird gesichert, der Bestand samt IDs bleibt, der Rest steht in `erkundung` oder kommt in der nächsten Nacht dran.
 - *Verworfen: vier Plätze von Anfang an.* `vrr` ist nicht gemessen und bringt sehr viele Kandidaten mit (Messung in Plan 0102: 808 beim ASG, 572 bei der efa). Vier volle Läufe könnten den höchsten bisher beobachteten Verbrauch erreichen (Schätzung).
 
 ### Stufe 4 – Die Pflege liefert in Etappen
 
-**E10 – Eine Etappe dauert 80 statt 240 Minuten, bis zu drei folgen von selbst.** Das Zeitbudget je Lauf sinkt auf 80 Min., 60 davon für die Suche. Zusammen ist das dieselbe Zeit wie heute. Was nach der dritten noch offen ist, holt wie bisher der Lauf der nächsten Woche.
+**E10 – Eine Etappe dauert 80 statt 240 Minuten, die nächste folgt von selbst.** Das Zeitbudget je Lauf sinkt auf 80 Min., 60 davon für die Suche. Solange nur die Zeit fehlte und eine Etappe vorankam, geht es gleich weiter, höchstens sieben Tage lang. Dann übernimmt der nächste Termin des Netzes.
 
-- *Reihenfolge:* Der letzte Job des Laufs, `naechste_etappe`, startet die nächste (`gh workflow run discover.yml --ref main`). Er hängt an `veroeffentlichen` **und** am kurzen Nachtlauf aus E4 und läuft auch, wenn dieser rot war oder entfiel. Die Funde einer Etappe werden so immer gelesen, bevor die nächste beginnt.
-- *Eingaben:* Er übergibt die aufgelösten Werte aus den Ausgaben von `modus` (`netz`, `only`, `etappe`), nicht `inputs`. Beim Zeitplan sind die leer.
-- *Wann es weitergeht:* `cli.ts` meldet `weiter=true` nur, wenn die **Zeit** der Grund war: Der Lauf endete mit `zeit`, oder bei einer Website sind Adressen offen, deren Host noch antwortete. Offenes auf einem Host, den der Lauf beendet hat (HTTP 429, tot, gesperrt), zählt nicht, ebenso wenig gescheiterte Beweise. Bei `limit`, `auth`, Notbremse oder rotem Größenbudget folgt keine Etappe.
-- *Beendete Hosts ruhen bis zur nächsten Woche:* `naechste_etappe` gibt sie als neue Eingabe `beendet` weiter (Komma-Liste von Hosts, streng geprüft). `runPflege` füllt damit `endedHosts` vor und schickt ihnen keine Anfrage.
-- *Fertige Websites werden nicht noch einmal gelesen:* Ist eine Website zu Ende gelesen und fehlen nur Beweise, beginnt die Fortsetzung heute von vorn (`besucht: ""` in `explorationAfter`). Für die nächste Woche ist das richtig, eine Stunde später nicht. `besucht` bleibt deshalb stehen; erst ein Lauf mit `etappe` 1 beginnt eine Website neu, bei der nur Kandidaten offen sind.
+*Geändert bei der Umsetzung (2027-01-01):* Der Plan sah höchstens drei Etappen vor, gezählt in der Eingabe `etappe`. Das wäre wieder eine Zahl gewesen, hinter der Kurse liegen bleiben (ADR 0063). Statt der Nummer trägt die Kette den Tag ihrer ersten Etappe (`seit`). Dass sie endet, sichern vier Dinge: Jede Etappe muss eine neue Seite gelesen oder einen Kandidaten geprüft haben, was sie prüfte, ruht für den Rest der Kette, beendete Hosts zählen nicht, und nach sieben Tagen ist Schluss.
+
+- *Reihenfolge:* Der letzte Job des Laufs, `naechste_etappe`, startet die nächste (`gh workflow run discover.yml --ref main`). Er hängt an `veroeffentlichen` **und** am kurzen Nachtlauf aus E4 und läuft auch, wenn dieser rot war oder entfiel. Die Funde einer Etappe werden so immer gelesen, bevor die nächste beginnt. Ohne Push geht es nicht weiter, denn die nächste Etappe begänne sonst, wo diese begann.
+- *Eingaben:* Er übergibt `netz` aus der Ausgabe von `modus` und `seit` aus der des Laufs, nicht aus `inputs`. Beim Zeitplan sind die leer.
+- *Wann es weitergeht:* `cli.ts` meldet `weiter=true` nur, wenn die **Zeit** der Grund war: Der Lauf endete mit `zeit`, oder bei einer Website sind Adressen offen, deren Host noch antwortete. Offenes auf einem Host, den der Lauf beendet hat (HTTP 429, tot, gesperrt), zählt nicht, ebenso wenig gescheiterte Beweise. Bei `limit`, `auth`, Notbremse oder rotem Größenbudget folgt keine Etappe (`hasNextStage`, `lib/pflege.ts`).
+- *Wer drankommt:* ab der zweiten Etappe nur, wer seit `seit` nicht dran war oder eine angefangene Website hat. Was die Kette schon geprüft hat, ruht, auch wenn der Anbieter inzwischen neue Seiten im Katalog hat; auch ein gescheiterter Beweis, sonst kostete er in jeder Etappe Modellaufrufe. Nur Seiten, zu deren Beweis oder Anhang die Zeit fehlte, kommen gleich wieder. Wer in dieser Kette noch nicht dran war, beginnt wie an jedem Termin, auch wenn es schon die dritte Etappe ist.
+- *Beendete Hosts ruhen bis zur nächsten Woche:* `naechste_etappe` gibt sie als neue Eingabe `beendet` weiter (Komma-Liste von Hosts, streng geprüft). `runPflege` füllt damit `endedHosts` vor und schickt ihnen keine Anfrage. Dazu zählt auch ein Host, auf dem von der ersten Anfrage an nichts gelang, außer eine andere Website des Laufs bekam dort Antwort oder war noch nicht dran.
+- *Gelesenes wird in derselben Kette nicht noch einmal geholt:* Ist eine Website zu Ende gelesen und fehlen nur Beweise, las die Fortsetzung sie bisher von vorn. Für die nächste Woche ist das richtig, eine Stunde später nicht. `besucht` bleibt deshalb stehen; erst der nächste Termin beginnt eine Website neu, bei der nur Kandidaten offen sind. Auch eine Übersicht, die eine Etappe schon las, holt die nächste nicht noch einmal; sie hat im Zustand einen eigenen Rang (`unreadOf`). Startseiten schon, denn am Text der Katalogseiten, auch der eben angehängten, erkennt sie deren Kopien.
+- *Kandidaten holt erst ihr Beweis:* Der Text eines Kandidaten steht nirgends, also muss ihn der Lauf für den Beweis noch einmal holen. Bisher geschah das vorab für alle. Bei einer Website mit Hunderten Kandidaten hätte jede Etappe Hunderte Seiten geholt und ein paar Dutzend bewiesen. Jetzt holt sie jeden Wartenden einzeln und beweist ihn sofort, bis die Zeit um ist (`proveWaiting`). Jeder Kandidat kommt so in der Regel höchstens zweimal: wenn er gefunden und wenn er bewiesen wird. Ein drittes Mal kommt nur, was die Etappe holte, aber nicht mehr bewies, höchstens eine Seite je Website und Etappe. Auch der erste Lauf eines Termins macht es so. Wer nicht kam, steht danach hinten, und ob der Host noch antwortet, prüft der Lauf an einer Startseite: Ein paar kaputte Seiten vorn halten die übrigen nicht auf.
+- *Trocken am Stück:* Der Zustand eines Trockenlaufs landet nirgends, eine zweite Etappe begänne von vorn. Er behält 240 Min. (`PFLEGE_DRY_BUDGET_MIN`).
+- *Ampel:* Folgt noch eine Etappe, macht ein Anbieter, der lange nicht dran war, den Lauf nicht rot; das sagt erst die letzte.
 - Voraussetzung ist die Fortsetzung über `erkundung` (Plan 0102, E3). Sie ist gebaut und getestet.
-- Jede Etappe hat eigenen Bericht, eigene Ampel und, wenn sie etwas anhängte, ein eigenes Issue. Ein Absturz kostet höchstens eine Etappe statt eines ganzen Laufs. Weil sich zwei Netze einen Platz teilen, wechseln sie sich zwischen den Etappen ab.
-- *Verworfen: 60 Minuten oder weniger.* Jede Fortsetzung holt Startseiten und Übersichten noch einmal. Bei 60 s Abstand sind das leicht 10 bis 20 Min., und in 45 Min. Suche bliebe kaum Neues. Dazu kommen je Etappe etwa 5 Min. für Einrichten, Budget und Übergabe.
+- Jede Etappe hat eigenen Bericht, eigene Ampel und, wenn sie etwas anhängte, ein eigenes Issue. Ein Absturz kostet die Arbeit einer Etappe statt eines ganzen Laufs. Die Kette endet dann, und der nächste Termin macht weiter. Weil sich zwei Netze einen Platz teilen, wechseln sie sich zwischen den Etappen ab.
+- *Bekannte Grenze:* War der kurze Nachtlauf rot oder abgeschaltet, kennt die nächste Etappe die Angebote der eben angehängten Seiten noch nicht und könnte eine zweite Seite mit denselben Angeboten für neu halten. Dann führt sie der Build des nächsten Nachtlaufs zusammen, und der Richter der Aufnahme prüft nach (ADR 0062).
+- *`messen` und das Eval* weist `modus` ab, solange ein Lauf von `discover.yml` aktiv ist, also während einer ganzen Kette. Wer sie braucht, startet sie nach dem letzten Lauf. Kein Ablauf wartet darauf.
+- *Verworfen: 60 Minuten oder weniger.* Jede Fortsetzung holt die Startseiten noch einmal. Dazu kommen je Etappe etwa 5 Min. für Einrichten, Budget und Übergabe, 10 für den kurzen Nachtlauf und 5 für die CI. In 45 Min. Suche käme bei 60 s Abstand zu wenig zusammen, das diesen Weg lohnt.
 - *Verworfen: aus dem laufenden Job heraus pushen.* Der Job mit dem Modell hat bewusst kein Schreibrecht (ADR 0026).
 - *Verworfen: G1 während der Suche.* Es läuft als eigener Prozess und hielte jede Erkundung an (Plan 0102, E5).
 
@@ -207,23 +217,27 @@ nachtlauf:
 
 Ablauf im neuen Modus `vergleich` von `nightly.yml`, je Netz in seiner Spur:
 
-1. `pipeline fetch --netz <netz> --details --mitschnitt <ordner>` mit dem Code des Branches. `--mitschnitt` legt jede gelungene Antwort (HTTP je Sprung einer Weiterleitung, Browser je Seite) im Runner ab; liegt sie schon da, kommt sie von dort, ohne Anfrage und ohne Warten. `--details` holt die Kursseiten so, wie der Nachtlauf es beim Lesen tut.
+1. `pipeline fetch --netz <netz> --details --mitschnitt <ordner>` mit dem Code des Branches. `--mitschnitt` legt jede gelungene Antwort (HTTP je Sprung einer Weiterleitung, Browser je Seite, geblätterte Listen ganz oder gar nicht) im Runner ab; liegt sie schon da, kommt sie von dort, ohne Anfrage und ohne Warten. Sperrseiten eines Bot-Schutzes zählen auch mit HTTP 200 nicht als gelungen. `--details` holt die Kursseiten so, wie der Nachtlauf es beim Lesen tut, und die gemerkten Seiten des Schritts „Lücken“ (`factPages`, ADR 0065).
 2. Derselbe Abruf mit dem Code von `main` in einem zweiten Arbeitsbaum (eigenes `pnpm install`) und demselben Mitschnitt. Beide sehen so dieselben Seiten, und die Hosts bekommen keine doppelte Last.
-   - *Schlüssel des Mitschnitts:* Methode, Adresse, Header, Body und die Prüfsumme der Datei, die abruft (`io/http.ts` bzw. `io/browser.ts`). Ändert der Branch die Anfrage oder das Rendern, passt der Schlüssel nicht, und `main` holt selbst. Sonst bekäme der alte Code die Antwort auf die neue Anfrage, und das Ergebnis hieße fälschlich `gleich`.
+   - *Schlüssel des Mitschnitts:* Methode, Adresse, Header, Body, Zeitlimit und Zahl der Versuche, dazu die Prüfsumme des Codes, der abruft: bei HTTP `io/http.ts`; bei einer Seite im Browser `io/browser.ts`, `io/browser-turn.ts` und `pnpm-lock.yaml` (Playwright und Chromium); bei einer geblätterten Liste auch alles, was diese Dateien laden, denn dort entscheidet viel Code, welcher Knopf dran ist. `io/recording.ts` zählt immer mit. Die Frist des Laufs (`until`) steht nicht darin: Sie ist eine Uhrzeit, und der Mitschnitt träfe nie. Ändert der Branch die Anfrage oder das Rendern, passt der Schlüssel nicht, und `main` holt selbst. Sonst bekäme der alte Code die Antwort auf die neue Anfrage, und das Ergebnis hieße fälschlich `gleich`.
    - Holt `main` selbst, fragt er die Hosts ein zweites Mal, nacheinander und im selben Abstand. Hat sich eine Seite dazwischen geändert, heißt sie `anders` und wird gelesen: mehr Aufwand, kein übersehener Verlust.
-3. `pipeline abruf-vergleich <alt> <neu>` stellt die beiden `einheiten.json` gegenüber und ordnet jede Einheit ein: `gleich`; `mehr` (alle alten Zeilen stehen noch da, neue kamen dazu); `anders` (alte Zeilen fehlen oder lauten anders); `fehlt` (nur auf einer Seite vorhanden oder gestört).
-4. Gibt es `mehr`, `anders` oder `fehlt`, folgt im selben Job der Schattenlauf nur für diese Anbieter: `nightly --dry-run --only <ids>` mit demselben Mitschnitt, dazu `--neu-lesen <ids mit „anders“>`. Das ID-Gate läuft mit und zählt wie bisher.
+   - Antwortet ein Host mit HTTP 429, fragen ihn die folgenden Abrufe des Jobs nicht mehr (ADR 0060, Punkt 4). Was dort noch fehlt, heißt gestört, nie `gleich`.
+3. `pipeline abruf-vergleich <alt> <neu>` stellt die beiden `einheiten.json` gegenüber und ordnet jede Einheit ein: `gleich`; `mehr` (alle alten Zeilen stehen noch da, neue kamen dazu); `anders` (alte Zeilen fehlen oder lauten anders); `fehlt` (nur auf einer Seite vorhanden oder gestört). Ein gestörter Sammelkalender zählt nur bei Anbietern, bei denen ihn auch der Nachtlauf zählt, und steht einmal im Kopf des Berichts.
+4. Gibt es `mehr`, `anders` oder `fehlt`, folgt im selben Job der Schattenlauf nur für diese Anbieter: `nightly --dry-run --only <ids>` mit demselben Mitschnitt, dazu `--neu-lesen <ids mit „anders“>`. Eine gemerkte Seite, die `anders` ist, zählt dafür nicht: Der Leser sieht sie nie, und der Schritt „Lücken“ prüft seine Belege selbst. Das ID-Gate läuft mit und zählt wie bisher.
 
 Bericht im Job-Summary, das Ergebnis kommt in den Commit der Umstellung. Live gilt dieselbe Liste: `neu_lesen` nur für die Anbieter mit `anders`.
+
+Nicht im Vergleich sind Seiten, die der Schritt „Lücken“ neu sucht, denn ihre Adressen wählt das Modell. Der Bericht sagt das immer dazu.
 
 **Wann der Vergleich genügt und wann nicht:**
 
 | Änderung | Prüfung vor `main` |
 |---|---|
-| Abruf und Aufbereitung: `io/http.ts`, `io/browser.ts`, `io/robots.ts`, `io/fetch-inputs.ts`, `lib/list-pages.ts`, `lib/next-page.ts`, `lib/html-extract.ts`, `lib/normalize.ts`, `lib/ical.ts`, `lib/redirect.ts`, `lib/sources/`, Auswahl der Kursseiten in `lib/details.ts`, auch wenn `INPUT_EPOCH` steigt | Vergleich, dann Schattenlauf nur für geänderte Einheiten |
+| Abruf und Aufbereitung: `io/http.ts`, `io/browser.ts`, `io/robots.ts`, `io/fetch-inputs.ts`, `lib/list-pages.ts`, `lib/next-page.ts`, `lib/html-extract.ts`, `lib/normalize.ts`, `lib/ical.ts`, `lib/redirect.ts`, `lib/shared-hosts.ts`, `lib/sources/`, gemerkte Seiten (`io/fact-pages.ts`), Auswahl der Kursseiten in `lib/details.ts`, auch wenn `INPUT_EPOCH` steigt | Vergleich, dann Schattenlauf nur für geänderte Einheiten |
 | Prompt, Antwortschema, Modell, Effort | Schattenlauf mit `--neu-lesen alle` wie bisher, aber je Netz parallel in Actions |
 | Nachricht an das Modell (`message.ts`), Teilung (`split.ts`, `PART_MAX_CHARS`), der Satz vor den Kursseiten | wie beim Prompt: Der Seitentext bleibt gleich, das Modell sieht trotzdem etwas anderes |
 | Verarbeitung der Antworten (`compose.ts`, `schedule.ts`, `stated-start.ts`, Belege) | nicht der Vergleich, sondern `pipeline nachspielen` und die Eval-Fälle |
+| außerhalb der Pipeline, aber mit Wirkung auf sie: `src/domain/`, `nightly.yml`, `nightly-netz.yml`, `discover.yml`, `.nvmrc` | im Zweifel wie beim Prompt; der Bericht nennt die Dateien, der Lauf warnt |
 | mehreres davon | die strengere Zeile |
 
 Im Zweifel gilt die strengere Zeile. Die Zuordnung prüft ein Test: Jede Datei unter `scripts/pipeline/`, die in den Seitentext eingeht, steht in genau einer Zeile; eine neue Datei ohne Zeile gilt als „wie beim Prompt“.
@@ -273,7 +287,7 @@ Im Zweifel gilt die strengere Zeile. Die Zuordnung prüft ein Test: Jede Datei u
 | 2 | `.github/workflows/ci.yml`, `scripts/lib/ci-workflow.test.ts`; `CLAUDE.md` (das Beispiel `--shard=1/2` für WebKit wird `1/3`) |
 | 3 | `nightly.yml`, `discover.yml`, `.github/workflows/fahrplan.yml` und ihre Tests (`scripts/lib/timetable-workflow.test.ts`); `scripts/pipeline/io/publish.ts`, `io/discover-git.ts`, `io/geocode.ts`, `io/http.ts`, `io/site-crawl.ts`, `io/fetch-inputs.ts`, `io/nightly.ts`, `io/admission-step.ts` und der Schritt des ID-Gates, `cli.ts`; neues Modul `shared-hosts.ts` unter `scripts/pipeline/lib/` (Faktor je Host und Zahl der Netze, rein); `docs/architecture.md` (Punkte „Nachtlauf“ und „Entdecken“), Skill (Sperre, Probeläufe); neues ADR |
 | 4 | `discover.yml` und Test; `scripts/pipeline/lib/cost.ts`, `scripts/pipeline/lib/pflege.ts`, `scripts/pipeline/io/pflege.ts`, `scripts/pipeline/cli.ts`; `docs/architecture.md` (Punkte „Pflege trocken“ und „Pflege live“: 240 Minuten), Skill; Nachtrag zu ADR 0063 |
-| 5 | `nightly.yml` und `nightly-netz.yml`; `io/http.ts`, `io/browser.ts`, `cli.ts`; neue Module `recording.ts` unter `scripts/pipeline/io/` (Mitschnitt) und `input-diff.ts` unter `scripts/pipeline/lib/` (Vergleich, rein); Skill, Abschnitt 5; Nachtrag zu ADR 0041, Punkt 9; letzter Satz des Punkts „Fundstellen“ in `docs/architecture.md` |
+| 5 | `nightly.yml` und `nightly-netz.yml` mit `scripts/lib/nightly-workflow.test.ts`; `io/http.ts`, `io/browser.ts`, `io/detail-fetcher.ts`, `io/fetch-inputs.ts` (Kandidaten in der Reihenfolge des Plans), `io/page-search-step.ts`, `io/nightly.ts`, `io/refresh.ts`, `lib/refresh.ts` (Regel für Sammelkalender, gemeinsam mit dem Vergleich), `lib/fetch.ts`, `cli.ts`; neue Module `recording.ts` (Mitschnitt) und `fetch-details.ts` (Kursseiten ohne Modell) unter `scripts/pipeline/io/`, `input-diff.ts` (Vergleich, rein) und `change-checks.ts` (Tabelle aus E11, rein) unter `scripts/pipeline/lib/`; Skill, Abschnitt 5; Nachtrag zu ADR 0041, Punkt 9, erst nach der Eichung; letzter Satz des Punkts „Fundstellen“ in `docs/architecture.md` |
 | 6 | `scripts/pipeline/io/fetch-inputs.ts`, `scripts/pipeline/io/nightly.ts`, `scripts/pipeline/io/http.ts`; `docs/architecture.md` (Punkt „Nachtlauf“) |
 | 7 | `scripts/lib/change-class.ts`, `scripts/lib/ci-scope.ts`, `scripts/lib/ci-gates.ts` mit Tests, `.github/workflows/ci.yml`, `.dependency-cruiser.cjs`, `CLAUDE.md`; neues ADR (ändert ADR 0021 Nr. 10, ADR 0023 Nr. 7, ADR 0045 Punkt 6) |
 
@@ -290,6 +304,7 @@ Jede Stufe geht für sich live. Es gilt `pnpm verify` und `/arch-review`; E2E lo
 1. Regel E1 in `CLAUDE.md` und im Skill. Das geht als Doku-Stand sofort und allein.
 2. E3, test-first, als eigener Commit live, bevor irgendetwas Läufe dichter macht.
 3. Probe auf dem Branch mit `queue: max`: drei Trockenläufe von `nightly.yml` mit `only` auf je einen kleinen Anbieter kurz nacheinander, dazu eine Pflege im Trockenlauf. Erwartet: Alle warten, keiner wird verdrängt, die Reihenfolge stimmt. Lehnt GitHub `queue` ab, bleiben Gruppe am Job, D1 und D2, und der kurze Nachtlauf läuft nur, wenn kein anderer wartet (der läse die neuen Seiten ohnehin).
+   - *Ergebnis (1.1.2027, Gruppe `daten-probe`):* wie erwartet. Die Läufe 53060567277 (Nacht `oldenburg`), 53060580566 (Nacht `potsdam`), 53060593387 (Pflege `oldenburg`) und 53060606621 (Nacht `vgn`) starteten binnen 20 s. Drei warteten zugleich, keiner wurde verdrängt. Jeder begann wenige Sekunden nach dem Ende des vorigen, in der Reihenfolge des Auslösens.
 4. E2 und E4 zusammen: Gruppe am Workflow, `main` beim Start, `only` aus `discover-publish`, Job `nachtlauf`, Job `messung`.
 5. Live: Pflege für Potsdam. Der kurze Nachtlauf muss von selbst folgen, falls sie etwas anhängt; sonst mit dem nächsten Lauf eines anderen Netzes prüfen.
 
@@ -306,14 +321,14 @@ Jede Stufe geht für sich live. Es gilt `pnpm verify` und `/arch-review`; E2E lo
 **Stufe 4**
 
 1. Budget und Zahl der Etappen an den Läufen prüfen, die bis dahin mit Plan 0102 gelaufen sind.
-2. Eingaben `etappe` und `beendet`, Ausgabe `weiter`, Job `naechste_etappe`, Budget 80, Zeitlimit des Jobs 170 Min. (Budget plus 90 wie bisher).
-3. Live: Pflege `vgn`, drei Etappen ohne Eingriff.
+2. Eingaben `seit` und `beendet`, Ausgabe `weiter`, Job `naechste_etappe`, Budget 80, Zeitlimit des Jobs 170 Min. (Budget plus 90 wie bisher).
+3. Live: Pflege `vgn`, so viele Etappen, wie sie braucht, ohne Eingriff.
 
 **Stufe 5**
 
 1. Mitschnitt in `io/http.ts` und `io/browser.ts`, dann `--details`, dann `abruf-vergleich`, dann der Modus im Workflow.
 2. Eichung, bevor der Vergleich einen Schattenlauf ersetzt:
-   - (a) Ein Branch ohne Änderung am Abruf ergibt über alle Netze nur `gleich`.
+   - (a) Ein Branch ohne Änderung am Abruf ergibt über alle Netze nur `gleich` oder „in beiden Fassungen gestört“.
    - (b) Eine absichtliche Änderung an `html-extract.ts` ergibt genau die erwarteten Einheiten.
    - (c) Eine absichtliche Änderung an einem Header und eine an der Wartezeit in `io/browser.ts` kommen nicht aus dem Mitschnitt: `main` fragt selbst an, und Seiten, die darauf reagieren, sind nicht `gleich`.
    - (d) Die nächste echte Änderung am Abruf bekommt beides, Vergleich und vollen Schattenlauf. Der volle findet keinen Verlust außerhalb der gemeldeten Einheiten, den nicht auch ein zweiter Lauf ohne Änderung zeigt.
@@ -341,12 +356,15 @@ Test-first, je Stufe:
   - Takt: Host in zwei Netzen bekommt den doppelten Abstand, ein anderer den einfachen; vier Netze heißen 60 s für den Geocoder (gestellte Uhr).
   - Plätze: `limit` vor sechs Tagen ergibt einen Platz, vor acht Tagen zwei. Ein `limit` im Aufnahme-Richter und eines im ID-Gate stehen in `kosten.csv`. Ein Entdecken bekommt den Platz seines Netzes.
 - **4:**
-  - Drei Etappen über eine Website mit 200 Seiten lesen zusammen dieselben Seiten wie ein langer Lauf und beweisen nichts doppelt. Eine Website, bei der nur Beweise fehlen, wird in der nächsten Etappe nicht neu gelesen, in der nächsten Woche schon.
+  - Mehrere Etappen über eine Website mit 200 Seiten lesen zusammen dieselben Seiten wie ein langer Lauf, nur Startseiten mehrmals, und beweisen nichts doppelt. Eine Kopie einer Seite, die eine frühere Etappe anhängte, gilt als doppelt. Eine Website, bei der nur Beweise fehlen, wird in der nächsten Etappe nicht neu gelesen, in der nächsten Woche schon.
   - Reihenfolge im Workflow: `naechste_etappe` braucht `veroeffentlichen` und `nachtlauf` und läuft auch, wenn `nachtlauf` rot oder übersprungen ist.
   - Mit `event=schedule` startet die nächste Etappe eine Pflege im Modus `live` für das Netz des Crons, nicht die Standards der Eingaben.
-  - `weiter` ist wahr bei `zeit` und bei offenen Adressen auf einem antwortenden Host. Es ist falsch, wenn nur Adressen auf einem Host mit 429 offen sind, nur Beweise scheiterten, bei `limit`, `auth`, Notbremse, rotem Budget und nach Etappe 3. Ein Host aus `beendet` bekommt keine Anfrage.
+  - `weiter` ist wahr bei `zeit` und bei offenen Adressen auf einem antwortenden Host. Es ist falsch, wenn nur Adressen auf einem Host mit 429 offen sind, nur Beweise scheiterten, bei `limit`, `auth`, Notbremse, rotem Budget, ohne Fortschritt und sieben Tage nach der ersten Etappe. Ein Host aus `beendet` bekommt keine Anfrage.
+  - Endet die Zeit mitten in den Übersichten, liest die nächste Etappe die übrigen und keine zweimal. Wer erst in der zweiten Etappe drankommt, beginnt wie an jedem Termin von vorn.
+  - Ein Kandidat, dessen Beweis fehlt, wird noch einmal geholt, wenn er an der Reihe ist, sonst nicht. Kommt er nicht mehr dran, geht es weiter; antwortet seine Seite nur vorübergehend nicht, bleibt er offen, verlangt aber keine Etappe.
+  - Ein Host, der von der ersten Anfrage an abwehrt, steht in `beendet`, außer er bediente eine andere Website.
   - Budget, Zeitlimit und `BUDGET_PFLEGE` passen zusammen.
-- **5:** Zweiter Abruf mit Mitschnitt stellt keine Anfrage und liefert denselben Text; fehlt eine Adresse, holt er sie. Anderer Header, Body oder andere Prüfsumme der abrufenden Datei: eigene Anfrage. Ein gescheiterter Abruf wird nicht mitgeschnitten. Jede der vier Klassen an einem Beispiel, auch eine Änderung nur auf einer Kursseite. Fehler auf einer Seite wird nie `gleich`. Jede Datei, die in den Seitentext eingeht, hat eine Zeile in der Tabelle.
+- **5:** Zweiter Abruf mit Mitschnitt stellt keine Anfrage und liefert denselben Text; fehlt eine Adresse, holt er sie. Anderer Header, Body oder andere Prüfsumme der abrufenden Datei: eigene Anfrage. Ein gescheiterter Abruf wird nicht mitgeschnitten, eine Sperrseite mit HTTP 200 auch nicht. Nach einer 429 fragt der nächste Prozess den Host nicht mehr. Jede der vier Klassen an einem Beispiel, auch eine Änderung nur auf einer Kursseite und nur auf einer gemerkten Preisseite. Ein gestörter Sammelkalender macht nur die Anbieter zu `fehlt`, die an ihm hängen. Fehler auf einer Seite wird nie `gleich`. Jede Datei, die in den Seitentext eingeht, hat eine Zeile in der Tabelle.
 - **6:** Ein Host mit 60 s Abstand hält kein Lesen der übrigen auf (gestellte Uhr). Ergebnis und Reihenfolge der angehängten Seiten bleiben gleich. Nach der Halbzeit wird keine Liste mehr begonnen, Kursseiten schon.
 - **7:** Jede Datei der Positivliste einzeln und zusammen mit Daten ergibt den Pipeline-Weg. Zusammen mit je einer Datei aus `src/`, `schema/`, `tests/fixtures/`, `package.json` oder `scripts/lib/share-pages.ts` ergibt sie die volle Suite. `gates` wird rot, wenn `scope` den Weg fälschlich meldet, und bei roter Messung. Die Architekturregel wird rot, wenn `build-data.ts` ein Modul der Pipeline importiert.
 
@@ -360,8 +378,8 @@ Test-first, je Stufe:
 | Eine Pflege wartet auf ihren Platz und hält so lange die Spur ihres Netzes; dessen Nachtlauf wartet mit | im Zeitplan hat jedes Netz seinen Tag; ab Stufe 4 dauert das höchstens eine Etappe | mehr Plätze, wenn die Messung es erlaubt |
 | Zwei Läufe stoßen beim Push zusammen | Wiederholung, neu anhängen, sonst alter Stand und nächste Nacht (E7) | Gruppe wieder `daten`; E7 bleibt |
 | `queue` oder die Gruppe am aufrufenden Job verhält sich anders als beschrieben | Proben vor dem Livegang; Rückfall in Schritt 1.3 und E6 | Commit zurücknehmen, D1 und D2 gelten wieder |
-| Etappen hören nicht auf | `etappe` höchstens 3, `weiter` nur bei Zeit (E10) | `PFLEGE_MODUS=trocken` hält den Zeitplan an |
-| Etappen fragen einen Host, der gebremst hat, am selben Tag wieder | Eingabe `beendet` (E10) | Budget 240, `etappe` 1 |
+| Etappen hören nicht auf | `weiter` nur bei Zeit und mit Fortschritt, Geprüftes ruht, Ende nach sieben Tagen (E10) | `PFLEGE_MODUS=trocken` hält Zeitplan und Kette an |
+| Etappen fragen einen Host, der gebremst hat, am selben Tag wieder | Eingabe `beendet` (E10) | Budget 240, Job `naechste_etappe` entfernen |
 | Ein Host, der nicht im Katalog steht (Widget, Weiterleitung), wird aus zwei Spuren angefragt | jede Spur hält ihren Abstand; schlimmstenfalls doppelte Rate an wenigen Seiten | den Host im Katalog nennen |
 | Eine Daten-Änderung läuft mit Code, dessen CI auf `main` noch rot wird (E1) | `check` war auf dem Branch grün, die Gates laufen im Lauf; die Daten gehen erst live, wenn der Code grün ist | wie heute nach einem roten `main` |
 | Der Vergleich übersieht etwas, das ein voller Schattenlauf gefunden hätte | Eichung vor der Umstellung, strengere Zeile im Zweifel, ID-Gate in jeder Nacht | voller Schattenlauf bleibt als Befehl erhalten |
@@ -392,7 +410,7 @@ Die Reihenfolge folgt dem Gewinn je Aufwand. Stufe 3 setzt `queue` und die Grupp
 1. **Stufe 1:** Ein fertiger Pflegelauf mit neuen Seiten zieht ohne Zutun einen Nachtlauf nach sich, und die Angebote stehen höchstens 30 Min. nach seinem Push auf der Website. In zwei Wochen wird kein Daten-Lauf verdrängt oder abgewiesen, keiner bricht wegen eines fremden Commits ab, und kein Einbruch wird am selben Tag übernommen.
 2. **Stufe 2:** Median dreier Läufe auf `main` höchstens 15 Min., keine zusätzlichen flackernden Tests.
 3. **Stufe 3:** Der Nachtlauf aller Netze dauert so lange wie sein längstes Netz plus höchstens 5 Min. Keine Angebots-ID geht verloren (`waechter` ohne Befund `ids`, der nicht auch ohne Spuren entstünde), kein Lauf scheitert am Push, höchstens vier Anfragen je Minute an Nominatim über alle Läufe.
-4. **Stufe 4:** Erste Funde eines großen Netzes nach höchstens 2 Std. in der App, und die nächste Etappe beginnt nie vor deren Nachtlauf. Nach drei Etappen sind mindestens so viele Seiten gelesen wie im Lauf mit 240 Min. (Vergleich: `lauf.json` von 53000676573).
+4. **Stufe 4:** Erste Funde eines großen Netzes nach höchstens 2 Std. in der App, und die nächste Etappe beginnt nie vor deren Nachtlauf. Alle Etappen zusammen lesen mindestens so viele Seiten wie der Lauf mit 240 Min. (Vergleich: `lauf.json` von 53000676573).
 5. **Stufe 5:** Eichung (a) bis (d) erfüllt.
 6. **Stufe 6:** Bestand gleich wie ohne die Änderung, bis auf die Schwankung des Modells; `vgn` mindestens 8 Min. schneller in einer Nacht mit über 80 Aufrufen.
 7. **Stufe 7:** Ein reiner Pipeline-Commit ist in höchstens 7 Min. live; ein gemischter fährt die volle Suite.
@@ -409,8 +427,8 @@ Was sich vor der Umsetzung nicht belegen ließ:
 
 ## Entscheidungen des Nutzers
 
-1. Freigabe der Stufen 1 bis 6. Sie lockern keine Prüfung vor dem Deploy; Stufe 1 verschärft den Einbruchschutz.
-2. **Stufe 7 ja oder nein.** Sie lockert die Garantie „Jeder ausgelieferte Code ist voll geprüft“ für reine Pipeline-Änderungen. Ohne Antwort gilt nein.
+1. Freigabe der Stufen 1 bis 6: **erteilt am 2026-12-31.** Sie lockern keine Prüfung vor dem Deploy; Stufe 1 verschärft den Einbruchschutz.
+2. **Stufe 7 ja oder nein.** Am 2026-12-31 nicht freigegeben, gilt also nicht. Sie lockert die Garantie „Jeder ausgelieferte Code ist voll geprüft“ für reine Pipeline-Änderungen. Ohne Antwort gilt nein.
 3. Ob zwei Pflegeläufe zugleich in Ordnung sind, obwohl sie sich das Nutzungsfenster mit der Arbeit am Rechner teilen. Ohne Antwort gilt ja, mit der Rückstufung auf einen nach dem ersten `limit`.
 
 ## Review 1 (2026-12-31) – Verdict: Freigabe mit Änderungen

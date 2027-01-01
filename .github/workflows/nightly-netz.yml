@@ -1,14 +1,13 @@
-# Nachtlauf eines Netzes (Plan 0078, E6), aufgerufen von nightly.yml je Netz: Lauf mit Modell, Veröffentlichen, Wächter,
-# Ampel. Jedes Netz hat so eigene Bremsen, ein eigenes Zeitbudget, eine eigene Ampel und ein eigenes Wächter-Issue.
-# Was die Modi und Eingaben bedeuten, steht in nightly.yml. Die Reihenfolge und die Gruppe `daten` hält der Aufrufer.
+# Nachtlauf eines Netzes (Plan 0078, E6), aufgerufen von nightly.yml je Netz und von discover.yml für die Anbieter, die
+# ein Lauf geändert hat (Plan 0104, E4): Lauf mit Modell, Veröffentlichen, Wächter, Ampel. Jedes Netz hat so eigene Bremsen, ein eigenes Zeitbudget, eine eigene Ampel und ein eigenes Wächter-Issue.
+# Was die Modi und Eingaben bedeuten, steht in nightly.yml. Die Gruppe `daten-<netz>` hält der Aufrufer.
 name: Nachtlauf (Netz)
 
 on:
   workflow_call:
     inputs:
       netz: { type: string, required: true }
-      modus: { type: string, required: true } # trocken | live
-      messung: { type: string, required: true }
+      modus: { type: string, required: true } # trocken | live | vergleich
       # beim Zeitplan leer, dann gelten die Standards der Pipeline
       max_calls: { type: string, default: "" }
       max_tokens: { type: string, default: "" }
@@ -40,9 +39,49 @@ env:
   LUECKEN: ${{ vars.LUECKEN }}
 
 jobs:
+  # Gilt der ganzen Website und steht nur im Issue von vgn. Der Job läuft trotzdem je Netz: Nach einem übersprungenen
+  # ließe GitHub jeden späteren Job aus, der kein `!cancelled()` oder `always()` trägt. Im Modus `vergleich` folgt keiner
+  messung:
+    name: Messung
+    if: inputs.modus != 'vergleich'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      actions: read
+    outputs:
+      # keine Antwort heißt nicht „grün“: Der Wächter meldet dann `ungemessen` (Plan 0067, E5)
+      messung: ${{ steps.messung.outputs.messung || 'unbekannt' }}
+    steps:
+      # Ein reiner Datenstand geht auch mit roter Messung live (ADR 0045). Damit der Befund nicht untergeht, trägt ihn der
+      # Wächter ins Issue. Hier nur die Abfrage, mit eigenem Leserecht; der Job mit dem Modell bekommt nur das Ergebnis:
+      # `gruen` oder die Nummer des Laufs. Es zählt der neueste Lauf auf main, in dem der Job wirklich lief. Pull Requests
+      # nicht: Der Branch eines Forks kann main heißen. Ein Fehler oder Hänger hält die Nacht nicht auf.
+      - name: Letzte Messung der CI
+        id: messung
+        if: inputs.netz == 'vgn'
+        timeout-minutes: 1
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JOB: "Messungen (Ladezeit, Layout, Größe)" # Name des Jobs `vitals` in ci.yml, ein Test vergleicht beide
+        run: |
+          laeufe="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?branch=main&status=completed&per_page=20" --jq '.workflow_runs[] | select(.event != "pull_request") | .id')"
+          for lauf in $laeufe; do
+            ergebnis="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$lauf/jobs?per_page=100" --jq '.jobs[] | select(.name == env.JOB and (.steps | length) > 0) | .conclusion')"
+            [[ -n "$ergebnis" ]] || continue
+            if [[ "$ergebnis" == success ]]; then messung=gruen; else messung="$lauf"; fi
+            echo "messung=$messung" >> "$GITHUB_OUTPUT"
+            echo "Letzte Messung der CI: **$messung** (Lauf $lauf)" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          done
+          echo "::warning::keine Messung in den letzten 20 Läufen von ci.yml auf main"
+
   # ── trocken und live: Lauf mit Modell, nur Leserecht ───────────────────────────────────────────────────────────
   nachtlauf:
     name: Nachtlauf (${{ inputs.modus }})
+    needs: messung
+    # ein Fehler bei der Messung hält die Nacht nicht auf
+    if: ${{ !cancelled() && inputs.modus != 'vergleich' }}
     runs-on: ubuntu-latest
     # beim Zeitplan sind die Eingaben leer, dann gilt 170 (Plan 0048, E7)
     timeout-minutes: ${{ fromJSON(inputs.timeout || '170') }}
@@ -56,7 +95,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          # live nicht der Commit des Auslösens: Ein Netz davor hat inzwischen neue IDs auf main gebracht
+          # live nicht der Commit des Auslösens: Ein anderer Lauf hat inzwischen neue Seiten oder IDs auf main gebracht
           ref: ${{ inputs.modus == 'live' && 'main' || github.sha }}
           persist-credentials: false
           # ganze Historie: Live-Stand gegen origin/main (Commits seit dem ausgelieferten, E6)
@@ -136,8 +175,7 @@ jobs:
           RUN_DIR: ${{ steps.nightly.outputs.run_dir }}
           GATES: ${{ steps.gates.outcome }}
           ROHSEITEN: ${{ steps.rohseiten.outcome }}
-          # Die Messung gilt der ganzen Website: Sie steht nur im Issue von vgn, sonst je Netz einmal
-          MESSUNG: ${{ inputs.netz == 'vgn' && inputs.messung || 'gruen' }}
+          MESSUNG: ${{ inputs.netz == 'vgn' && (needs.messung.outputs.messung || 'unbekannt') || 'gruen' }}
         run: pnpm pipeline status "$RUN_DIR" --gates "$GATES" --rohseiten-upload "$ROHSEITEN" --messung "$MESSUNG" --report-only --waechter
       # Text des Wächter-Issues (Plan 0048, E10); leer heißt nichts offen. Der Job `waechter` hat keinen Checkout.
       - name: Wächter sichern
@@ -176,7 +214,8 @@ jobs:
   veroeffentlichen:
     name: Veröffentlichen
     needs: nachtlauf
-    if: inputs.modus == 'live' && needs.nachtlauf.result == 'success'
+    # ohne `!cancelled()` verlangte GitHub auch den Erfolg von `messung`
+    if: ${{ !cancelled() && inputs.modus == 'live' && needs.nachtlauf.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -190,7 +229,7 @@ jobs:
           fetch-depth: 0
       # Stand des Laufs auf main legen, vor `pnpm install`: Die Pakete müssen zu ihm passen. Den Commit nennt der Job mit
       # dem Modell, deshalb geprüft wie in discover.yml: Sonst wählte dort ein fremdes Programm den Code, der hier mit
-      # Schreibrecht läuft. `publish` holt fremde Commits danach per `pull --rebase` nach (Konflikt → rot)
+      # Schreibrecht läuft. `publish` holt fremde Commits danach per Rebase nach (Konflikt → rot)
       - name: Stand des Laufs
         env:
           SHA: ${{ needs.nachtlauf.outputs.sha }}
@@ -303,7 +342,7 @@ jobs:
   ampel:
     name: Ampel
     needs: [nachtlauf, veroeffentlichen]
-    if: always()
+    if: always() && inputs.modus != 'vergleich'
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
@@ -319,3 +358,123 @@ jobs:
           [[ "$LAUF" != success ]] && rot=1
           [[ "$MODUS" == live && "$PUSH" != success ]] && rot=1
           exit "$rot"
+
+  # ── vergleich (Plan 0104, E11): Was liest der neue Abruf-Code anders als der von main? ─────────────────────────
+  # Der Mitschnitt gibt beiden dieselben Antworten und fragt jeden Host nur einmal. Er und beide Abrufe enthalten Seiten
+  # Dritter: Sie liegen in RUNNER_TEMP und kommen in kein Artefakt.
+  vergleich:
+    name: Abrufvergleich
+    if: inputs.modus == 'vergleich'
+    runs-on: ubuntu-latest
+    # zwei Abrufe und ein Schattenlauf; nach 360 Minuten beendet GitHub jeden Job
+    timeout-minutes: 350
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          # auch origin/main
+          fetch-depth: 0
+      # Vor dem ersten Abruf: Ohne Mitschnitt sähe main andere Antworten, und der Vergleich sagte nichts über den Code
+      - name: Kennt main den Vergleich?
+        run: |
+          git grep -qF 'mitschnitt: {' origin/main -- scripts/pipeline/cli.ts || { echo "::error::main kennt den Mitschnitt noch nicht. Der Vergleich geht erst, wenn Plan 0104, Stufe 5 auf main ist"; exit 1; }
+          git merge-base --is-ancestor origin/main HEAD || echo "::warning::Der Branch baut nicht auf dem neuesten main auf. Was main seitdem änderte, steht mit im Vergleich"
+      # Ein Timeout nach Stunden verwürfe alles. 40 Minuten wie im Job `nachtlauf`. Der Abruf davor darf so lange dauern wie
+      # ein ganzer Nachtlauf (`DEFAULT_BUDGET_MIN`); der von main kommt fast ganz aus dem Mitschnitt
+      - name: Passt das Zeitbudget?
+        env:
+          RUN_BUDGET_MIN: ${{ inputs.budget_min }}
+          TIMEOUT: "350" # wie `timeout-minutes` oben, ein Test vergleicht beide
+          FETCH_MIN: "130"
+        run: |
+          [[ "${RUN_BUDGET_MIN:-130}" =~ ^[0-9]+$ ]] || { echo "::error::budget_min muss eine Zahl sein"; exit 1; }
+          if (( FETCH_MIN + ${RUN_BUDGET_MIN:-130} + 40 > TIMEOUT )); then
+            echo "::error::budget_min (${RUN_BUDGET_MIN:-130}) + 40 + Abruf ($FETCH_MIN) > Zeitlimit des Jobs ($TIMEOUT)"; exit 1
+          fi
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Playwright-Chromium (render browser)
+        timeout-minutes: 9
+        run: .github/install-browsers.sh chromium
+      - name: pdftotext (poppler-utils)
+        timeout-minutes: 3
+        run: sudo apt-get install -y --no-install-recommends poppler-utils
+      - name: Abruf mit dem neuen Code
+        env:
+          NETZ: ${{ inputs.netz }}
+          ONLY: ${{ inputs.only }}
+        run: |
+          [[ "$NETZ" =~ ^[a-z]+$ ]] || { echo "::error::netz enthält unerlaubte Zeichen"; exit 1; }
+          [[ "$ONLY" =~ ^[a-z0-9,-]*$ ]] || { echo "::error::only enthält unerlaubte Zeichen"; exit 1; }
+          args=(--netz "$NETZ")
+          [[ -n "$ONLY" ]] && args+=(--only "$ONLY")
+          pnpm pipeline fetch "${args[@]}" --details --mitschnitt "$RUNNER_TEMP/mitschnitt" --out "$RUNNER_TEMP/neu"
+      # eigene Pakete und eigener Browser: Auch ein Update von beiden kann den Text ändern
+      - name: main in einem zweiten Arbeitsbaum
+        timeout-minutes: 15
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/main" origin/main
+          cd "$RUNNER_TEMP/main"
+          pnpm install --frozen-lockfile
+          .github/install-browsers.sh chromium
+      - name: Derselbe Abruf mit dem Code von main
+        env:
+          NETZ: ${{ inputs.netz }}
+          ONLY: ${{ inputs.only }}
+        run: |
+          cd "$RUNNER_TEMP/main"
+          args=(--netz "$NETZ")
+          [[ -n "$ONLY" ]] && args+=(--only "$ONLY")
+          pnpm pipeline fetch "${args[@]}" --details --mitschnitt "$RUNNER_TEMP/mitschnitt" --out "$RUNNER_TEMP/alt"
+      - name: Vergleich
+        id: vergleich
+        run: pnpm pipeline abruf-vergleich "$RUNNER_TEMP/alt" "$RUNNER_TEMP/neu" --out runs/abruf-vergleich
+      # ── Schattenlauf nur für das, was sich änderte; ist alles gleich, entfällt er ──
+      - name: claude-code CLI (gepinnt)
+        if: steps.vergleich.outputs.only != ''
+        run: npm i -g "@anthropic-ai/claude-code@${CLI_VERSION}"
+      - name: Schattenlauf der geänderten Anbieter
+        id: nightly
+        if: steps.vergleich.outputs.only != ''
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          MAX_CALLS: ${{ inputs.max_calls }}
+          MAX_TOKENS: ${{ inputs.max_tokens }}
+          RUN_BUDGET_MIN: ${{ inputs.budget_min }}
+          NETZ: ${{ inputs.netz }}
+          ONLY: ${{ steps.vergleich.outputs.only }}
+          NEU_LESEN: ${{ steps.vergleich.outputs.neu_lesen }}
+        run: |
+          args=(--only "$ONLY")
+          [[ -n "$NEU_LESEN" ]] && args+=(--neu-lesen "$NEU_LESEN")
+          pnpm pipeline nightly --netz "$NETZ" --dry-run --mitschnitt "$RUNNER_TEMP/mitschnitt" "${args[@]}"
+      - name: Bericht des Schattenlaufs
+        if: ${{ !cancelled() && steps.vergleich.outputs.only != '' }}
+        env:
+          RUN_DIR: ${{ steps.nightly.outputs.run_dir }}
+        run: pnpm pipeline status "$RUN_DIR" --report-only
+      # Nicht die Ampel: Sie wird auch rot, wenn die Website hinter main liegt
+      - name: Schattenlauf vollständig?
+        if: steps.vergleich.outputs.only != ''
+        env:
+          RUN_DIR: ${{ steps.nightly.outputs.run_dir }}
+        run: |
+          jq -e '.abort == null and .stepAbort == null and .brake == null and .budgetHit == false and .errors == null and .build.written != null' "$RUN_DIR/nightly.json" > /dev/null \
+            || { echo "::error::Der Schattenlauf ist nicht vollständig (Limit, Bremse, Zeitbudget, Fehler im Lauf oder Build). Über die übrigen Anbieter sagt er nichts"; exit 1; }
+      - name: Berichte sichern
+        if: always()
+        timeout-minutes: 5
+        uses: actions/upload-artifact@v4
+        with:
+          name: vergleich-${{ github.run_id }}-${{ inputs.netz }}
+          # ohne die Seiten, die der Schattenlauf las: Die Berichte brauchen sie nicht
+          path: |
+            runs/
+            !runs/*/fetch/**
+          retention-days: 14

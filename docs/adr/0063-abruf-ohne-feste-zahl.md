@@ -37,7 +37,11 @@ Der volle Pflegelauf für Nürnberg und Fürth endete am 31.12. bei 62 von 74 An
 
 ## Konsequenzen
 
-- **Fremde Server bekommen mehr Anfragen,** aber nicht schneller: in der Pflege höchstens eine je Sekunde, einmal in der Woche. Ein kleiner Anbieter bekommt statt 30 vielleicht 100, eine Stadtseite einige Tausend über ein bis zwei Stunden. Hosts ohne lesbare robots.txt besucht der Lauf mit 5 s Abstand und nur, solange sie antworten. Das Impressum sagt, dass wöchentlich ganze Websites gelesen werden und wie man das abstellt.
+- **Fremde Server bekommen mehr Anfragen,** aber nicht schneller: in der Pflege höchstens eine je Sekunde, jede Website einmal in der Woche (seit 2027-01-01 auf mehrere Etappen verteilt, siehe Nachtrag). Ein kleiner Anbieter bekommt statt 30 vielleicht 100, eine Stadtseite einige Tausend über ein bis zwei Stunden. Hosts ohne lesbare robots.txt besucht der Lauf mit 5 s Abstand und nur, solange sie antworten. Das Impressum sagt, dass wöchentlich ganze Websites gelesen werden und wie man das abstellt.
 - **Der erste Lauf braucht viel mehr Modellaufrufe,** danach ruhen geprüfte Seiten acht Wochen.
-- **Eine sehr große Website ist erst nach einigen Wochen ganz gelesen.** Der Bericht nennt, wie viel offen ist.
+- **Eine sehr große Website ist erst nach einigen Wochen ganz gelesen** (seit 2027-01-01 nach Tagen, siehe Nachtrag). Der Bericht nennt, wie viel offen ist.
 - **Zurück:** `PFLEGE_MODUS=trocken` hält das Anhängen an. Wer den Code zurücknimmt, lässt `erkundung` im Schema des Zustands stehen, auch an den Klärfällen, sonst sind die Dateien ungültig.
+
+## Nachtrag 2027-01-01: Die Pflege läuft in Etappen (Plan 0104, E10)
+
+Zu Punkt 3: In der Pflege ist der nächste Lauf nicht mehr der der nächsten Woche. Fehlte nur die Zeit, folgt gleich die nächste Etappe, bis alles gelesen und geprüft ist. Eine Höchstzahl gibt es auch hier nicht. Die Kette endet, wenn eine Etappe nicht vorankam, und nach sieben Tagen, denn dann beginnt ohnehin der nächste Termin. Innerhalb der Kette liest sie außer Startseiten nichts noch einmal. Nur ein Kandidat, zu dessen Beweis die Zeit fehlte, kommt noch einmal, wenn er bewiesen wird. Ein Host, der sich wehrte, bekommt bis zum nächsten Termin keine Anfrage. Große Websites sind damit nach Tagen ganz gelesen statt nach Wochen, im selben Tempo je Host.

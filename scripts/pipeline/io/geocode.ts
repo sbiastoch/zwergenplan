@@ -60,6 +60,11 @@ interface GeocodeQuery {
 export interface GeocoderOptions {
   /** YYYY-MM-DD, für Alter der Cache-Einträge und `datum` neuer Orte */
   today: string;
+  /**
+   * Zahl der Netze mit Anbietern (`networkCount`): So viele Läufe können zugleich fragen, und jeder hält das Vielfache
+   * des Abstands (Plan 0104, E8). Von Hand 1
+   */
+  networks: number;
   /** Orte des Katalogs im Lauf je Region, Schlüssel `normalizeAddress(adresse).text` (im Eval nach dem Ausblenden) */
   known?: ReadonlyMap<string, readonly GeoResult[]>;
   /** `orte` aus `data/discover/<region>.json`, auch im Trockenlauf und im Eval gelesen */
@@ -85,7 +90,7 @@ export interface Geocoder {
   stats(): { requests: number; waitMs: number };
 }
 
-/** Policy: regelmäßig laufende Skripte höchstens 4 Anfragen pro Minute */
+/** Policy: regelmäßig laufende Skripte höchstens 4 Anfragen pro Minute, und zwar alle zusammen (`networks`) */
 export const MIN_GAP_MS = 15_000;
 const HIT_DAYS = 365;
 const MISS_DAYS = 30;
@@ -287,7 +292,7 @@ export function createGeocoder(o: GeocoderOptions): Geocoder {
   async function request(params: Record<string, string | number>): Promise<Hit[]> {
     if (isBlocked) throw new Error("Geocoder hat diesen Lauf gesperrt");
     if (o.mayRequest?.(requests) === false) throw new Error("keine Anfrage mehr in diesem Lauf");
-    const wait = last + MIN_GAP_MS - clock.now();
+    const wait = last + MIN_GAP_MS * o.networks - clock.now();
     if (wait > 0) {
       waitMs += wait;
       await untilAbort(clock.sleep(wait), o.signal);

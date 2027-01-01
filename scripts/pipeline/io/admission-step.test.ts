@@ -81,8 +81,8 @@ interface Night {
   hand?: RawEvent[];
   auto?: RawEvent[];
   /** Urteil der ersten Instanz je Titel, ohne Angabe `neu`; `fehler`: sie antwortet nicht */
-  first?: Record<string, Answer> | "fehler";
-  second?: Record<string, Ruling> | "fehler";
+  first?: Record<string, Answer> | "fehler" | "limit";
+  second?: Record<string, Ruling> | "fehler" | "limit";
   /** Text der Seiten; ein anderer lässt sie neu lesen */
   version?: string;
   handVersion?: string;
@@ -135,6 +135,8 @@ function world(...more: string[]) {
       own.push((input.own ?? []).map((c) => c.title));
       if (o.first === "fehler")
         return { outcome: { kind: "fehler", reason: "kaputt" }, calls: [call("admission", "error")] };
+      if (o.first === "limit")
+        return { outcome: { kind: "abort", abort: "limit" }, calls: [call("admission", "abort")] };
       const { first = {} } = o;
       const admissions = input.candidates.map((c) => {
         const a = first[c.title] ?? "neu";
@@ -146,6 +148,7 @@ function world(...more: string[]) {
       appealed.push(input);
       if (o.second === "fehler")
         return { outcome: { kind: "fehler", reason: "kaputt" }, calls: [call("appeal", "error")] };
+      if (o.second === "limit") return { outcome: { kind: "abort", abort: "limit" }, calls: [call("appeal", "abort")] };
       const { second = {} } = o;
       const rulings = input.candidates.map((c): Ruling => second[c.title] ?? { kind: "neu", reason: "Test" });
       return { outcome: { kind: "ok", rulings }, calls: [call("appeal")] };
@@ -186,7 +189,8 @@ function world(...more: string[]) {
     const units = readRaw(join(dataDir, "raw"), PROVIDER)?.units ?? {};
     const verdicts = Object.fromEntries(units[UNIT_AUTO]?.events.map((e) => [e.title, e.verdict]) ?? []);
     const ids = Object.fromEntries(offers.map((x) => [x.title, x.id]));
-    return { report, ids, titles: Object.keys(ids).sort(), units, verdicts, asked, own, appealed, read, gate };
+    const costs = readFileSync(join(dataDir, "kosten.csv"), "utf8").trimEnd().split("\n");
+    return { costs, report, ids, titles: Object.keys(ids).sort(), units, verdicts, asked, own, appealed, read, gate };
   }
   return { night };
 }
@@ -410,6 +414,18 @@ describe("Aufnahme im Nachtlauf (Plan 0098, P3)", () => {
       const two = await night({ day: 1, version: "2", auto, first: { Klangwiese: "unklar" }, second: "fehler" });
       expect([two.ids, days(two)]).toEqual([one.ids, ["neu", "unklar"]]);
     });
+  });
+
+  it("endet eine Instanz am Limit, steht es in kosten.csv, und die Ampel bleibt (Plan 0104, E9)", async () => {
+    for (const change of [{ first: "limit" }, { first: { Klangwiese: "unklar" }, second: "limit" }] as const) {
+      const { night } = world();
+      await night({ day: 0, auto: [] });
+      const two = await night({ day: 1, version: "2", ...change });
+      expect([two.report.stepAbort, two.report.abort]).toEqual(["limit", undefined]);
+      expect(two.titles).toEqual(["Offener Krabbeltreff"]);
+      expect(two.costs.at(-1)).toMatch(/,limit,/);
+      expect(two.costs.at(-2)).not.toMatch(/,limit,/);
+    }
   });
 
   it("Zurückgenommenes nimmt nach der Frist nur die zweite Instanz wieder auf", async () => {

@@ -2,11 +2,26 @@
  * Recherche-Pipeline (Plan 0002). Aufruf: `pnpm pipeline <befehl> …`
  *
  *   fetch-page URL [--links] [--max-chars N]    Programmseite als Text (Katalogpflege)
- *   fetch [--only a,b] [--out DIR] [--compare HASHES_JSON]
+ *   fetch [--netz <netz>] [--only a,b] [--out DIR] [--compare HASHES_JSON] [--details]
  *                                               Abruf aller Eingaben nach Katalog, normalisiert und gehasht (Plan 0032,
  *                                               E3, S1.2): DIR (Standard runs/<heute>/fetch/) bekommt <id>.txt,
  *                                               hashes.json und report.md; --compare = hashes.json der Vornacht.
- *                                               Kein Modell, nichts nach data/.
+ *                                               --netz: nur dessen Anbieter, sonst alle. --details: dazu die Kursseiten
+ *                                               wie der Nachtlauf beim Lesen und die gemerkten Seiten des Schritts
+ *                                               „Lücken“, für `abruf-vergleich` (Plan 0104, E11): je Einheit und Seite
+ *                                               ein Eintrag in einheiten.json, gestörte Kalender in
+ *                                               sammelkalender.json. Kein Modell, nichts nach data/.
+ *   --mitschnitt ORDNER                         für `fetch` und `nightly --dry-run` (Plan 0104, E11): legt jede gelungene
+ *                                               Antwort in ORDNER ab, außerhalb des Repos, und nimmt sie beim nächsten
+ *                                               Mal von dort, ohne Anfrage und ohne Warten. Einen Host, der einem
+ *                                               früheren Lauf mit HTTP 429 antwortete, fragt er nicht. Live ein Fehler.
+ *   abruf-vergleich ALT NEU [--out DIR]         Zwei Ausgaben von `fetch --details` (Ordner) mit demselben Mitschnitt: Was
+ *                                               sieht das Modell mit dem neuen Code anders (Plan 0104, E11)? Je Einheit
+ *                                               gleich, mehr, anders oder fehlt; Bericht abruf-vergleich.md und
+ *                                               abruf-vergleich.json nach DIR (Standard NEU) und nach
+ *                                               $GITHUB_STEP_SUMMARY, `only=` und `neu_lesen=` (Anbieter für den
+ *                                               Schattenlauf) nach $GITHUB_OUTPUT. Exit 1 nur, wenn eine Datei fehlt
+ *                                               oder leer ist.
  *   --rohseiten DATEI                           für `fetch` und `nightly` (Plan 0066, E3): jede Programmseite ungekürzt
  *                                               (bei `render: browser` das gerenderte Dokument), verschlüsselt nach
  *                                               DATEI. Ein Fehler dabei steht im Bericht und beendet den Lauf nicht.
@@ -76,6 +91,7 @@
  *                                               für alle fünf LLM_*-Variablen, soweit nicht gesetzt.
  *                                               --model/--effort: Suche und Bewerten (vor LLM_*_DISCOVER).
  *   pflege [--region <id> | --netz <netz>] [--only a,b] [--dry-run] [--katalog <datei>] [--run-dir <pfad>]
+ *          [--seit <tag> [--beendet a.de,b.de]]
  *                                               Pflege bekannter Anbieter (Plan 0049, E5): Website erkunden, jede
  *                                               Kandidatenseite per Ertragsbeweis prüfen (Modell wie der
  *                                               Nachtlauf, LLM_MODEL_EXTRACT/LLM_EFFORT_EXTRACT), Bericht nach
@@ -85,8 +101,12 @@
  *                                               kosten.csv als Commit; angehaengt.json für katalog-budget. --katalog
  *                                               (nur mit --dry-run) ersetzt data/providers.yaml (Messung Ziel 1) und
  *                                               ignoriert Ruhezeiten und angefangene Erkundungen. Zeitbudget
- *                                               PFLEGE_BUDGET_MIN (240), bis drei Viertel sucht er Seiten; was offen
- *                                               bleibt, macht der nächste Lauf (ADR 0063). In Actions: Bericht nach
+ *                                               PFLEGE_BUDGET_MIN (80, mit --dry-run 240), bis drei Viertel sucht er
+ *                                               Seiten; was offen bleibt, macht der nächste Lauf (ADR 0063). Live folgt,
+ *                                               solange nur die Zeit fehlte, gleich die nächste Etappe (Plan 0104, E10):
+ *                                               --seit nennt den Tag der ersten, --beendet die Hosts, die seither keine
+ *                                               Anfrage mehr bekommen; die Werte dafür stehen in `weiter=`, `seit=` und
+ *                                               `beendet=`. In Actions: Bericht nach
  *                                               $GITHUB_STEP_SUMMARY, `ampel=` (rot bei Abbruch, bei G1 rot und wenn ein
  *                                               Anbieter über 21 Tage nicht dran war), `run_dir=` und `seiten=` (Seiten für katalog-budget) nach
  *                                               $GITHUB_OUTPUT; Exit 0 auch bei rot, Exit 1 bei G2. Im Trockenlauf
@@ -119,7 +139,7 @@
  *                                               evals/pflege-ziel1-gemessen.json mit den Seiten dieses Laufs (Nachtrag
  *                                               4). Misst nur: Exit 0, außer gemessen.json ließ sich nicht schreiben.
  *   discover-publish RUN_DIR [entdecken|pflege] Commits des Entdeckens bzw. der Pflege nach main (Pfade und G2 je
- *                                               Lauf, pull --rebase, validate-data, push); schreibt RUN_DIR/issue.md,
+ *                                               Lauf, Rebase, validate-data, push); schreibt RUN_DIR/issue.md,
  *                                               wenn ein Anbieter neu (E7.10) oder eine Seite angehängt ist (Plan
  *                                               0049, E5).
  *   holidays FROM TO [--netz <netz>]           freie Tage im Land des Netzes (sonst Bayern)
@@ -151,7 +171,7 @@
  *                                               Unit-Tests nach geocode-aufnahmen.json. Exit 1 bei Abweichung.
  *   publish RUN_DIR                             Nachtlauf veröffentlichen (E6, aus RUN_DIR/nightly.json): nur auf main,
  *                                               nur data/raw, data/offers.json, data/ruhend.json, data/kosten.csv,
- *                                               Commit-Text mit Kurzbericht, `pull --rebase` vor dem Push.
+ *                                               Commit-Text mit Kurzbericht, Rebase vor dem Push.
  *   oepnv [--netz <netz>] [--force]            Fahrplanauszüge (`dataPath`) aus den GTFS-Feeds, ohne --netz für
  *                                               alle Netze; jede Quelle wird einmal gelesen (Plan 0085). Monatlich in
  *                                               fahrplan.yml. Exit 1, wenn ein Netz scheiterte (alter Auszug bleibt)
@@ -164,6 +184,7 @@ import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, write
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
+import type { z } from "zod";
 import { dataPath } from "../../src/domain/data-path.ts";
 import {
   inNetwork,
@@ -174,11 +195,14 @@ import {
   type RegionId,
   regionsOf,
 } from "../../src/domain/regions.ts";
+import type { Provider } from "../../src/domain/schema.ts";
 import { berlinDate, berlinIsoDate, toBerlinIso } from "../../src/domain/time.ts";
 import { withoutGitEnv } from "../lib/git-env.ts";
+import { localChanges, resolveBase } from "../lib/import-graph-io.ts";
 import { ADMISSION_DEFAULT, APPEAL_DEFAULT, createAdmission, createAppeal } from "./io/admission.ts";
 import { ADMISSION_SETS, admissionDefault, measureAdmission } from "./io/admission-eval.ts";
 import { browserSession } from "./io/browser.ts";
+import { detailFetcher } from "./io/detail-fetcher.ts";
 import { createDiscoverModel, DISCOVER_CONCURRENCY, fetchAggregatorCandidates, runDiscover } from "./io/discover.ts";
 import {
   commitNewProvider,
@@ -198,7 +222,9 @@ import {
   extractModelOf,
   modelKey,
 } from "./io/extract.ts";
-import { fetchInputs, fetchOutcome } from "./io/fetch-inputs.ts";
+import { factFetcher } from "./io/fact-pages.ts";
+import { fetchDetails } from "./io/fetch-details.ts";
+import { adapterIssuesOf, fetchInputs, fetchOutcome } from "./io/fetch-inputs.ts";
 import {
   DISCOVER_EVAL,
   DISCOVER_URTEILE,
@@ -227,8 +253,8 @@ import {
   robotsBlockedKnown,
   robotsExceptionStats,
   robotsUnreachable,
+  setCatalogHosts,
   setHttpDeadline,
-  setKnownBans,
   setRobotsExceptions,
 } from "./io/http.ts";
 import { createJudge } from "./io/judge.ts";
@@ -236,19 +262,29 @@ import { katalogBudget } from "./io/katalog-budget.ts";
 import { liveStatus } from "./io/live.ts";
 import { EFFORTS, type Effort } from "./io/llm.ts";
 import { DEFAULT_BUDGET_MIN, runBuildOnly, runNightly, startFetchDeadline } from "./io/nightly.ts";
-import { EXPLORE_SHARE, pflegeArgsError, restateVerworfen, runPflege } from "./io/pflege.ts";
+import { loadFactPages } from "./io/page-search-step.ts";
+import { EXPLORE_SHARE, hostsOf, pflegeArgsError, restateVerworfen, runPflege } from "./io/pflege.ts";
 import { measureProviders, PROVIDER_SETS } from "./io/provider-eval.ts";
 import { createProviderJudge, PROVIDER_DEFAULT } from "./io/provider-verdict.ts";
 import { publishNightly } from "./io/publish.ts";
 import { addQualityRow, calibrate, runQuality, type Selection, type Stop } from "./io/quality.ts";
 import { extractRawPages, type RawPage, saveRawPages } from "./io/raw-pages.ts";
+import { mayRecord, startRecording } from "./io/recording.ts";
 import { renderGateReplay, replayWithGate } from "./io/replay-gate.ts";
 import { crawlFetcher } from "./io/site-crawl.ts";
 import { readCurrentStreets, refreshStreets, writeStreets } from "./io/streets.ts";
 import { refreshTimetables } from "./io/timetables.ts";
 import { nightlyWindow } from "./lib/build-offers.ts";
 import { removeProgrammePages } from "./lib/catalog-yaml.ts";
-import { DISCOVER_BRAKES, DISCOVER_BUDGET_MIN, PFLEGE_BUDGET_MIN, parseBrakes, QUALITY_BRAKES } from "./lib/cost.ts";
+import { renderOtherChecks } from "./lib/change-checks.ts";
+import {
+  DISCOVER_BRAKES,
+  DISCOVER_BUDGET_MIN,
+  PFLEGE_BUDGET_MIN,
+  PFLEGE_DRY_BUDGET_MIN,
+  parseBrakes,
+  QUALITY_BRAKES,
+} from "./lib/cost.ts";
 import { newProvidersIssue, renderDiscoverReport } from "./lib/discover.ts";
 import { isDone, unfinishedRed, withDoneOf, withoutAdopted } from "./lib/discover-month.ts";
 import { DiscoverState } from "./lib/discover-state.ts";
@@ -259,6 +295,7 @@ import { compareHashes, HashesFile, renderFetchMarkdown } from "./lib/fetch.ts";
 import { gapsOf, gapsSection } from "./lib/gaps.ts";
 import { fitSummary } from "./lib/github-text.ts";
 import { renderFetchReport } from "./lib/html-extract.ts";
+import { Calendars, diffInputs, InputFile, inputFile, renderInputDiff } from "./lib/input-diff.ts";
 import { AufgenommenFile, budgetStateMessage, type Verworfen } from "./lib/katalog-budget.ts";
 import { AnhaengenFile, PflegeLauf, pflegeAmpel, pflegeIssue, pflegeStateMessage } from "./lib/pflege.ts";
 import {
@@ -292,6 +329,7 @@ import {
 } from "./lib/report.ts";
 import { renderCrawlDelay } from "./lib/robots.ts";
 import { planFetch } from "./lib/select.ts";
+import { networkCount } from "./lib/shared-hosts.ts";
 import { crawlScope } from "./lib/site-scope.ts";
 import { measurementOf, watchFindings, watchIssue } from "./lib/watch.ts";
 
@@ -324,6 +362,7 @@ const { positionals, values } = parseArgs({
     faelle: { type: "boolean", default: false },
     aufzeichnen: { type: "boolean", default: false },
     katalog: { type: "string" },
+    beendet: { type: "string" },
     netz: { type: "string" },
     seed: { type: "string" },
     anzahl: { type: "string" },
@@ -337,6 +376,8 @@ const { positionals, values } = parseArgs({
     "nur-messen": { type: "boolean", default: false },
     meiden: { type: "boolean", default: false },
     rohseiten: { type: "string" },
+    details: { type: "boolean", default: false },
+    mitschnitt: { type: "string" },
     "rohseiten-upload": { type: "string" },
     messung: { type: "string" },
     schluessel: { type: "string" },
@@ -364,7 +405,7 @@ async function fetchPageCmd() {
   // Katalog-URLs mit {von}/{bis} direkt abrufbar (Plan 0031, E3)
   const url = fillPlaceholders(need(args[0], "URL"), today());
   try {
-    setKnownBans(readCatalog());
+    setCatalogHosts(readCatalog());
   } catch {
     // während der Pflege ist der Katalog oft kurz ungültig; ohne Sperrliste bleibt ohne lesbare robots.txt alles zu
     console.error("Hinweis: Katalog ungültig, bekannte Sperren nicht geladen (pnpm data:validate)");
@@ -382,9 +423,11 @@ async function fetchCmd() {
   const started = performance.now();
   const date = today();
   const out = values.out ?? join(ROOT, "runs", date, "fetch");
-  const catalog = readCatalog();
-  setRobotsExceptions(catalog);
-  const only = values.only?.split(",").filter(Boolean);
+  const all = readCatalog();
+  setRobotsExceptions(all);
+  const catalog = values.netz ? inNetwork(all, networkOption()) : all;
+  const only = idsIn("only", all, catalog);
+  if (only?.length === 0) fail("--only: kein Anbieter dieses Netzes");
   const plan = planFetch(catalog, { today: date, ...(only ? { only } : {}) });
   // Eine unlesbare Vornacht (fehlt, altes Format) heißt nur „kein Vergleich“; sonst bliebe der Cache für immer alt.
   const parsed =
@@ -403,6 +446,20 @@ async function fetchCmd() {
     ? saveRawPages(kept, { file: resolve(values.rohseiten), fetchedAt: toBerlinIso(new Date()) })
     : undefined;
   mkdirSync(out, { recursive: true });
+  if (values.details) {
+    // wie im Nachtlauf: Kursseiten haben bis zum Ende des Zeitbudgets Zeit (Plan 0102, E4)
+    setHttpDeadline(httpTimeIn(DEFAULT_BUDGET_MIN * 60_000 - (performance.now() - started)));
+    const { inputs } = result;
+    const pages = detailFetcher();
+    const details = await fetchDetails(catalog, inputs, pages.fetch).finally(pages.close);
+    const raws = readRawDir(join(ROOT, "data", "raw"));
+    const fetcher = factFetcher();
+    const source = { fetcher, keep: () => undefined };
+    const { signal } = new AbortController();
+    const facts = await loadFactPages({ raws, inputs, source, signal }).finally(fetcher.close);
+    writeJson(join(out, "einheiten.json"), inputFile({ inputs, details, raws, facts }));
+    writeJson(join(out, "sammelkalender.json"), adapterIssuesOf(result.adapters));
+  }
   for (const [id, text] of Object.entries(result.texts)) writeFileSync(join(out, `${id}.txt`), `${text}\n`);
   writeJson(join(out, "hashes.json"), result.providers);
   const report = renderFetchMarkdown({
@@ -418,6 +475,44 @@ async function fetchCmd() {
   const full = [report, rawPages ? `- ${rawPagesLine(rawPages)}\n` : ""].filter((x) => x !== "").join("\n");
   writeFileSync(join(out, "report.md"), full);
   print(full);
+  print(`✓ ${out}`);
+}
+
+/** Was `fetch --details` in diesen Ordner schrieb */
+function readInputs(dir: string) {
+  const read = <T>(schema: z.ZodType<T>, name: string): T => {
+    const file = join(dir, name);
+    const parsed = existsSync(file) ? schema.safeParse(readJson(file)) : undefined;
+    if (!parsed?.success) fail(`${file} fehlt oder passt nicht zum Format von \`fetch --details\``);
+    return parsed.data;
+  };
+  const units = read(InputFile, "einheiten.json");
+  // Zwei leere Abrufe hießen sonst „alles gleich“
+  if (Object.keys(units).length === 0) fail(`${dir}: kein Anbieter abgerufen`);
+  return { units, calendars: read(Calendars, "sammelkalender.json") };
+}
+
+/** Abrufvergleich (Plan 0104, E11): `alt` mit dem Code von `main`, `neu` mit dem dieses Stands */
+function abrufVergleichCmd(alt: string, neu: string) {
+  const [old, now] = [readInputs(alt), readInputs(neu)];
+  const diff = diffInputs(old.units, now.units, { old: old.calendars, now: now.calendars });
+  const out = values.out ?? neu;
+  const base = resolveBase(ROOT, undefined);
+  const others =
+    "error" in base
+      ? `Hinweis: ${base.error}; geänderte Dateien nicht geprüft.\n`
+      : renderOtherChecks(localChanges(ROOT, base.base));
+  const report = [renderInputDiff(diff), ...(others === "" ? [] : [others])].join("\n");
+  mkdirSync(out, { recursive: true });
+  writeFileSync(join(out, "abruf-vergleich.md"), report);
+  writeJson(join(out, "abruf-vergleich.json"), diff);
+  const summary = process.env["GITHUB_STEP_SUMMARY"];
+  if (summary) appendFileSync(summary, fitSummary(report));
+  actionsOutput("only", diff.only.join(","));
+  actionsOutput("neu_lesen", diff.reread.join(","));
+  print(report);
+  // Der Job ist sonst grün, und niemand läse nach
+  if (others !== "") print("::warning::Der Vergleich allein genügt für diesen Stand nicht, siehe Ende des Berichts");
   print(`✓ ${out}`);
 }
 
@@ -534,6 +629,14 @@ function actionsOutput(name: string, value: string): void {
   if (file) appendFileSync(file, `${name}=${value}\n`);
 }
 
+/** Genannte Anbieter dieses Netzes; die der anderen übernimmt deren Lauf (Matrix in nightly.yml, Plan 0078, E6) */
+function idsIn(option: "only" | "neu-lesen", all: readonly Provider[], network: readonly Provider[]) {
+  const ids = values[option]?.split(",").filter(Boolean);
+  const unknown = ids?.find((id) => !all.some((p) => p.id === id));
+  if (unknown !== undefined) fail(`--${option}: unbekannter Anbieter ${unknown}`);
+  return ids?.filter((id) => network.some((p) => p.id === id));
+}
+
 /**
  * Nachtlauf (Plan 0032, E6). Rot (Exit 1) nur, wenn der Build scheitert: Abbruch, Zeitbudget und Bremse beenden den
  * Lauf geordnet, Fertiges wird gesichert und darf nach grünen Gates gepusht werden (E6); die Ampel rechnet `status`.
@@ -556,16 +659,9 @@ async function nightly() {
   const dryRun = values["dry-run"];
   const catalog = readCatalog();
   setRobotsExceptions(catalog);
-  const own = new Set(inNetwork(catalog, network).map((p) => p.id));
-  /** Genannte Anbieter dieses Netzes; die der anderen übernimmt deren Lauf (Matrix in nightly.yml, Plan 0078, E6) */
-  const providersOf = (option: "only" | "neu-lesen") => {
-    const ids = values[option]?.split(",").filter(Boolean);
-    const unknown = ids?.find((id) => !catalog.some((p) => p.id === id));
-    if (unknown !== undefined) fail(`--${option}: unbekannter Anbieter ${unknown}`);
-    return ids?.filter((id) => own.has(id));
-  };
-  const reread = values["neu-lesen"] === "alle" ? [...own] : providersOf("neu-lesen");
-  const only = providersOf("only");
+  const own = inNetwork(catalog, network);
+  const reread = values["neu-lesen"] === "alle" ? own.map((p) => p.id) : idsIn("neu-lesen", catalog, own);
+  const only = idsIn("only", catalog, own);
   if (only?.length === 0) fail(`--only: kein Anbieter im Netz ${network}`);
   // Modell und Effort gehören in die Fassung (N3): Nach einem Wechsel prüft das ID-Gate, was neu gelesen wird
   const { model, effort } = extractModelOf(process.env);
@@ -576,7 +672,7 @@ async function nightly() {
     network,
     extractor: createExtractor({ model }),
     keyParts: { ...EXTRACT_KEY_PARTS, model: modelKey(model, effort) },
-    geocoder: (init) => createGeocoder({ today: date, ...init }),
+    geocoder: (init) => createGeocoder({ today: date, networks: networkCount(catalog), ...init }),
     // immer, auch bei gleichem Fallback-Modell (Plan 0048, E5)
     strongRetry: true,
     // ID-Gate (ADR 0041): Richter mit LLM_MODEL_JUDGE (Standard opus), Hinnehmen aus data/id-hinnehmen.yaml
@@ -663,7 +759,7 @@ const regionOf = (value: string | undefined): RegionId =>
  */
 async function geocodeCmd() {
   if (!values.faelle) {
-    const g = createGeocoder({ today: today() });
+    const g = createGeocoder({ today: today(), networks: 1 });
     const r = await g.geocode(need(args[0], "Adresse"), {
       region: regionOf(values.region ?? "nuernberg"),
       ...(values.venue ? { venueName: values.venue } : {}),
@@ -680,7 +776,12 @@ async function geocodeCmd() {
     recorded[recordingKey(String(input))] = await res.clone().json();
     return res;
   };
-  const g = createGeocoder({ today: today(), cacheDir: mkdtempSync(join(tmpdir(), "geocode-faelle-")), fetchImpl });
+  const g = createGeocoder({
+    today: today(),
+    networks: 1,
+    cacheDir: mkdtempSync(join(tmpdir(), "geocode-faelle-")),
+    fetchImpl,
+  });
   const results = await checkFaelle(file, g);
   for (const r of results)
     print(`${r.ok ? "✓" : "✗"} ${r.eingabe}: ${r.outcome.kind}${r.abstandM === undefined ? "" : ` ${r.abstandM} m`}`);
@@ -691,7 +792,8 @@ async function geocodeCmd() {
 
 /** Entdecken (Plan 0032, E7). Exit 1 nur bei G2 oder Programmfehler; Abbruch und Bremse enden geordnet (Ampel rot). */
 async function discoverCmd() {
-  setKnownBans(readCatalog());
+  const catalog = readCatalog();
+  setCatalogHosts(catalog);
   const date = today();
   const dryRun = values["dry-run"];
   const isEval = values.eval;
@@ -799,7 +901,7 @@ async function discoverCmd() {
         }),
       robotsBlocked: robotsBlockedKnown,
       robotsUnreachable,
-      geocoder: (init) => createGeocoder({ today: date, ...init }),
+      geocoder: (init) => createGeocoder({ today: date, networks: networkCount(catalog), ...init }),
       extractor: createExtractor({ model }),
       admit: createAdmission(),
       appeal: createAppeal(),
@@ -861,11 +963,13 @@ function discoverPublish(runDir: string, laufArg: string | undefined) {
   try {
     const r = publishDiscover({
       git,
+      root: ROOT,
       lauf,
       validate: () =>
         execFileSync("node", ["scripts/validate-data.ts"], { cwd: ROOT, stdio: "inherit", env: gateEnv() }),
     });
     actionsOutput("pushed", String(r.pushed));
+    actionsOutput("only", r.changed.join(","));
     const repoUrl = `${process.env["GITHUB_SERVER_URL"] ?? "https://github.com"}/${process.env["GITHUB_REPOSITORY"] ?? ""}`;
     // Entdecken oder Pflege: die Betreffe schließen sich aus (Plan 0049, S2)
     const issue =
@@ -953,7 +1057,7 @@ async function status() {
   if (verdict.light === "rot" && !values["report-only"]) process.exit(1);
 }
 
-/** Nach dem Nachtlauf (E6): nur dessen Daten, Kurzbericht im Commit-Text, `pull --rebase` vor dem Push. */
+/** Nach dem Nachtlauf (E6): nur dessen Daten, Kurzbericht im Commit-Text, Rebase vor dem Push. */
 function publishAfterNightly(runDir: string) {
   const { report, raws } = readNightly(runDir);
   if (!report) fail(`${join(runDir, "nightly.json")} fehlt oder ist ungültig`);
@@ -1033,7 +1137,8 @@ async function strassen() {
 async function pflegeCmd() {
   const date = today();
   const dryRun = values["dry-run"];
-  const argError = pflegeArgsError({ dryRun, katalog: values.katalog });
+  const { seit, beendet } = values;
+  const argError = pflegeArgsError({ dryRun, katalog: values.katalog, seit, beendet, today: date });
   if (argError) fail(argError);
   if (values.region && values.netz) fail("--region oder --netz, nicht beides");
   const regions: RegionId[] = values.region
@@ -1041,7 +1146,7 @@ async function pflegeCmd() {
     : regionsOf(networkOption());
   const network = networkOf(regions[0] ?? "nuernberg");
   const catalog = values.katalog ? readCatalog(resolve(values.katalog)) : readCatalog();
-  setKnownBans(catalog);
+  setCatalogHosts(catalog);
   const only = values.only?.split(",").filter(Boolean);
   for (const id of only ?? []) if (!catalog.some((p) => p.id === id)) fail(`--only: unbekannter Anbieter ${id}`);
   for (const id of only ?? []) {
@@ -1054,7 +1159,7 @@ async function pflegeCmd() {
     .filter((p) => p.role === "anbieter" && !p.coveredBy && !p.skipCrawl && regions.includes(p.region))
     .filter((p) => !only || only.includes(p.id))
     .map((p) => p.id);
-  const budgetMin = Number(process.env["PFLEGE_BUDGET_MIN"] || PFLEGE_BUDGET_MIN);
+  const budgetMin = Number(process.env["PFLEGE_BUDGET_MIN"] || (dryRun ? PFLEGE_DRY_BUDGET_MIN : PFLEGE_BUDGET_MIN));
   if (!(budgetMin > 0)) fail(`PFLEGE_BUDGET_MIN ungültig: ${process.env["PFLEGE_BUDGET_MIN"]}`);
   // dasselbe Modell und derselbe Schlüssel wie der Nachtlauf (M2): Ziel 2 misst, was live entstünde
   const { model, effort } = extractModelOf(process.env);
@@ -1082,6 +1187,7 @@ async function pflegeCmd() {
   const exploreUntil = httpTimeIn(EXPLORE_SHARE * budgetMin * 60_000);
   const geocoder = createGeocoder({
     today: date,
+    networks: networkCount(catalog),
     known: knownPlaces(catalog),
     orte: Object.fromEntries(states.map((s) => [s.region, s.orte])),
     signal: controller.signal,
@@ -1100,6 +1206,7 @@ async function pflegeCmd() {
       keyParts: { ...EXTRACT_KEY_PARTS, model: modelKey(model, effort) },
       runDir,
       ignoreRest: values.katalog !== undefined,
+      ...(seit ? { stage: { since: seit, endedHosts: hostsOf(beendet) } } : {}),
       budgetMin,
       signal: controller.signal,
       log: print,
@@ -1116,7 +1223,9 @@ async function pflegeCmd() {
             },
           }),
       deps: {
-        crawlFetch: (scope, endedHosts) => crawlFetcher(scope, { queue, browser, untilMs: exploreUntil, endedHosts }),
+        // die Frist des ganzen Laufs gilt ohnehin für jeden Abruf (`setHttpDeadline`)
+        crawlFetch: (scope, endedHosts, bis) =>
+          crawlFetcher(scope, { queue, browser, endedHosts, ...(bis === "suche" ? { untilMs: exploreUntil } : {}) }),
         fetchTask: (task) => queue(task.url, () => fetchOutcome(task, browser)),
         extractor: createExtractor({ model }),
         geocoder,
@@ -1152,8 +1261,13 @@ async function pflegeCmd() {
     if (summary)
       appendFileSync(summary, fitSummary(`${extra.join("")}${extra.length > 0 ? "\n" : ""}${r.report}\n${crawlDelay}`));
     const gepflegt = Object.values(r.states).flatMap((x) => x?.gepflegt ?? []);
-    const ampel = pflegeAmpel({ abort: r.abort, participants, gepflegt, today: date });
+    // ohne den Zustand auf `main` begänne die nächste Etappe, wo diese begann
+    const weiter = r.weiter && red.length === r.gateErrors.length;
+    const ampel = pflegeAmpel({ abort: r.abort, participants, gepflegt, today: date, weiter });
     actionsOutput("ampel", red.length > 0 ? "rot" : ampel);
+    actionsOutput("weiter", String(weiter));
+    actionsOutput("seit", seit ?? date);
+    actionsOutput("beendet", r.beendet.join(","));
     // Seiten für katalog-budget: live angehängt, im Trockenlauf würde angehängt (--nur-messen, Arch-Review S2, M2)
     actionsOutput("seiten", String(r.append.length));
   } finally {
@@ -1226,7 +1340,7 @@ async function pflegeStichprobeCmd() {
   const outDir = values.out ? resolve(values.out) : join(ROOT, "runs", date, `stichprobe-${seed}`);
   const catalogFile = join(ROOT, "data", "providers.yaml");
   const catalog = readCatalog(catalogFile);
-  setKnownBans(catalog);
+  setCatalogHosts(catalog);
   startFetchDeadline();
   // M4: Ist eine Plattform-Seite von einer eigenen Startseite verlinkt? data/raw hat keinen Seitentext, also abrufen,
   // wie der Seitenfinder (robots.txt, Warteschlange je Host)
@@ -1421,6 +1535,16 @@ async function gueteCmd() {
   if (r.report.decisions) addQualityRow(qualityRow(r.report));
 }
 
+if (values.mitschnitt !== undefined) {
+  if (!mayRecord(command, { dryRun: values["dry-run"], buildOnly: values["build-only"] }))
+    fail("--mitschnitt geht nur mit `fetch` und `nightly --dry-run`");
+  try {
+    startRecording(need(values.mitschnitt, "--mitschnitt"));
+  } catch (e) {
+    fail(e instanceof Error ? e.message : String(e));
+  }
+}
+
 switch (command) {
   case "guete":
     await gueteCmd();
@@ -1430,6 +1554,9 @@ switch (command) {
     break;
   case "fetch":
     await fetchCmd();
+    break;
+  case "abruf-vergleich":
+    abrufVergleichCmd(need(args[0], "ALT"), need(args[1], "NEU"));
     break;
   case "rohseiten":
     rohseitenCmd(need(args[0], "DATEI"));

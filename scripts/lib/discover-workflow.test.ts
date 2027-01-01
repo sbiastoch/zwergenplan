@@ -2,11 +2,16 @@ import { spawnSync } from "node:child_process";
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { runInNewContext } from "node:vm";
 import { afterAll, describe, expect, it } from "vitest";
 import { parse } from "yaml";
-import { NETWORK_IDS, regionsOf } from "../../src/domain/regions.ts";
-import { DISCOVER_BUDGET_MIN, PFLEGE_BUDGET_MIN } from "../pipeline/lib/cost.ts";
-import { FRESH_DAYS } from "../pipeline/lib/discover-month.ts";
+import { NETWORK_IDS, networkOf, REGION_IDS, regionsOf } from "../../src/domain/regions.ts";
+import {
+  COST_CSV_HEADER,
+  DISCOVER_BUDGET_MIN,
+  PFLEGE_BUDGET_MIN,
+  PFLEGE_DRY_BUDGET_MIN,
+} from "../pipeline/lib/cost.ts";
 import { type TempRepo, tempRepo } from "./temp-repo.ts";
 
 interface Step {
@@ -26,14 +31,18 @@ interface Workflow {
   };
   permissions?: Record<string, string>;
   env: Record<string, string>;
-  concurrency?: { group: string };
+  concurrency?: { group: string; queue?: string; "cancel-in-progress": boolean };
   jobs: Record<
     string,
     {
       name?: string;
       "timeout-minutes": unknown;
       if?: string;
-      concurrency?: { group: string; "cancel-in-progress": boolean };
+      concurrency?: unknown;
+      needs?: string | string[];
+      uses?: string;
+      with?: Record<string, string>;
+      secrets?: Record<string, string>;
       permissions?: Record<string, string>;
       outputs?: Record<string, string>;
       steps: Step[];
@@ -68,7 +77,11 @@ const SELF = 4711;
 const nachtFertig: Run = { id: 900, event: "schedule", status: "completed", created_at: "2026-12-14T08:00:00Z" };
 const eigenerLauf: Run = { id: SELF, event: "workflow_dispatch", status: "in_progress", created_at: JETZT };
 
-/** `gh` im PATH von runModus: gibt je Workflow die Liste aus FAKE_NIGHTLY bzw. FAKE_DISCOVER aus (ab der zweiten Frage FAKE_LATER) */
+/** `data/kosten.csv` mit einer Nacht ohne Abbruch, dahinter je Eintrag eine Zeile */
+const kosten = (...rows: Array<{ datum: string; abbruch: string }>) =>
+  `${COST_CSV_HEADER}\n${[{ datum: "2026-12-14", abbruch: "" }, ...rows].map((r) => `${r.datum},nacht,vgn,1,1,1,0.1,${r.abbruch},0,0`).join("\n")}\n`;
+
+/** `gh` im PATH von runModus: gibt je Workflow die Liste aus FAKE_NIGHTLY bzw. FAKE_DISCOVER aus */
 const ghBin = join(tmp, "gh-bin");
 mkdirSync(ghBin, { recursive: true });
 writeFileSync(
@@ -77,11 +90,10 @@ writeFileSync(
 [ -n "$FAKE_GH_FAIL" ] && { echo "HTTP 502" >&2; exit 1; }
 case "$*" in
   *"repos/$REPO/actions/workflows/nightly.yml/runs"*) printf '%s' "$FAKE_NIGHTLY" ;;
-  *"repos/$REPO/actions/workflows/discover.yml/runs"*)
-    if [ -n "$FAKE_LATER" ] && [ -e "$GITHUB_OUTPUT.asked" ]; then printf '%s' "$FAKE_LATER"
-    else printf '%s' "$FAKE_DISCOVER"; touch "$GITHUB_OUTPUT.asked"; fi ;;
+  *"repos/$REPO/actions/workflows/discover.yml/runs"*) printf '%s' "$FAKE_DISCOVER" ;;
   *"repos/$REPO/contents/data/discover/fuerth.json?ref=main"*) printf '%s' "$FAKE_FUERTH" ;;
   *"repos/$REPO/contents/data/discover/nuernberg.json?ref=main"*) printf '%s' "$FAKE_NUERNBERG" ;;
+  *"repos/$REPO/contents/data/kosten.csv?ref=main"*) printf '%s' "$FAKE_KOSTEN" ;;
   *) echo "unerwartet: $*" >&2; exit 2 ;;
 esac
 `,
@@ -106,6 +118,8 @@ const runModus = (env: Record<string, string>) => {
       INPUT_STICHPROBE: "",
       INPUT_NETZ: "",
       INPUT_MEIDEN: "false",
+      INPUT_SEIT: "",
+      INPUT_BEENDET: "",
       INPUT_TERMS: "",
       INPUT_EVAL: "false",
       INPUT_MODEL: "",
@@ -116,6 +130,7 @@ const runModus = (env: Record<string, string>) => {
       VAR_PFLEGE_MODUS: "",
       BUDGET_ENTDECKEN: modus?.env?.["BUDGET_ENTDECKEN"] ?? "",
       BUDGET_PFLEGE: modus?.env?.["BUDGET_PFLEGE"] ?? "",
+      BUDGET_PFLEGE_TROCKEN: modus?.env?.["BUDGET_PFLEGE_TROCKEN"] ?? "",
       INPUT_MAX_CALLS: String(workflow.on.workflow_dispatch.inputs["max_calls"]?.default ?? ""),
       INPUT_MAX_TOKENS: String(workflow.on.workflow_dispatch.inputs["max_tokens"]?.default ?? ""),
       REPO: "beispiel/zwergenplan",
@@ -125,6 +140,7 @@ const runModus = (env: Record<string, string>) => {
       JETZT_UTC: JETZT,
       FAKE_NIGHTLY: runs(nachtFertig),
       FAKE_DISCOVER: runs(eigenerLauf),
+      FAKE_KOSTEN: kosten(),
       ...env,
     },
     encoding: "utf8",
@@ -211,9 +227,12 @@ describe("discover.yml (Plan 0050, S1)", () => {
   it("timeout-minutes aus dem Job modus, höchstens 330 (GitHub erlaubt 6 Stunden, E8)", () => {
     expect(entdecken?.["timeout-minutes"]).toBe("${{ fromJSON(needs.modus.outputs.timeout) }}");
     expect(outputOf({}, "timeout")).toBe("330");
+    // die Pflege trocken am Stück, live eine Etappe (Plan 0104, E10)
     expect(outputOf({ INPUT_LAUF: "pflege" }, "timeout")).toBe("330");
+    expect(outputOf({ INPUT_LAUF: "pflege", INPUT_MODUS: "live" }, "timeout")).toBe("170");
     expect(Number(modus?.env?.["BUDGET_ENTDECKEN"])).toBe(DISCOVER_BUDGET_MIN);
     expect(Number(modus?.env?.["BUDGET_PFLEGE"])).toBe(PFLEGE_BUDGET_MIN);
+    expect(Number(modus?.env?.["BUDGET_PFLEGE_TROCKEN"])).toBe(PFLEGE_DRY_BUDGET_MIN);
     expect(modus?.env?.["TIMEOUT_MIN"]).toBeUndefined();
   });
 
@@ -239,10 +258,10 @@ describe("discover.yml (Plan 0050, S1)", () => {
     for (const i of [restore, save]) {
       expect(steps[i]?.with).toMatchObject({
         path: "~/.cache/zwergenplan/geocode-v3.json",
-        key: "geocode-${{ github.run_id }}",
+        key: "geocode-${{ needs.modus.outputs.netz }}-${{ github.run_id }}",
       });
     }
-    expect(steps[restore]?.with?.["restore-keys"]).toBe("geocode-");
+    expect(steps[restore]?.with?.["restore-keys"]).toBe("geocode-${{ needs.modus.outputs.netz }}-\ngeocode-\n");
   });
 });
 
@@ -419,8 +438,14 @@ describe("discover.yml: lauf=pflege (Plan 0049, Nachtrag 3, Schritt B; S2)", () 
       { INPUT_LAUF: "pflege", INPUT_NETZ: "vrr", INPUT_MODUS: "live", REF: "refs/heads/x" },
       { INPUT_LAUF: "pflege", INPUT_NETZ: "vrr", INPUT_STICHPROBE: "49" },
       { INPUT_LAUF: "entdecken", INPUT_NETZ: "vrr" },
+      { INPUT_LAUF: "entdecken", INPUT_REGION: "muenchen" },
     ])
       expect(runModus(env).status).toBe(1);
+  });
+
+  it("Entdecken: das Netz der Region wie networkOf, ohne Region vgn (Plan 0104, E4)", () => {
+    for (const region of REGION_IDS) expect(outputOf({ INPUT_REGION: region }, "netz")).toBe(networkOf(region));
+    expect(outputOf({ INPUT_REGION: "" }, "netz")).toBe("vgn");
   });
 
   it("Ampel nennt den Lauf", () => {
@@ -430,11 +455,12 @@ describe("discover.yml: lauf=pflege (Plan 0049, Nachtrag 3, Schritt B; S2)", () 
     expect(step?.run).not.toContain("Entdecken ${LAUF}");
   });
 
-  it("Rechte: nur veroeffentlichen schreibt, modus liest Läufe (Plan 0062), alle anderen erben contents: read", () => {
+  it("Rechte: nur veroeffentlichen und der kurze Nachtlauf schreiben, modus liest Läufe (Plan 0062), alle anderen erben contents: read", () => {
     expect(workflow.permissions).toEqual({ contents: "read" });
     for (const [id, job] of Object.entries(workflow.jobs)) {
-      if (id === "veroeffentlichen") expect(job.permissions?.["contents"]).toBe("write");
+      if (id === "veroeffentlichen" || id === "nachtlauf") expect(job.permissions?.["contents"]).toBe("write");
       else if (id === "modus") expect(job.permissions).toEqual({ actions: "read", contents: "read" });
+      else if (id === "naechste_etappe") expect(job.permissions).toEqual({ actions: "write" });
       else expect(job.permissions).toBeUndefined();
     }
   });
@@ -456,7 +482,8 @@ describe("discover.yml: Zeitplan und Budget der Pflege (Plan 0049, S2, Teil C)",
     expect(outputOf(weekly, "lauf")).toBe("pflege");
     expect(outputOf(weekly, "modus")).toBe("live");
     expect(outputOf({ ...weekly, VAR_PFLEGE_MODUS: "trocken" }, "modus")).toBe("trocken");
-    expect(outputOf(weekly, "timeout")).toBe("330");
+    expect(outputOf(weekly, "timeout")).toBe("170");
+    expect(outputOf({ ...weekly, VAR_PFLEGE_MODUS: "trocken" }, "timeout")).toBe("330");
     expect(outputOf({ ...weekly, VAR_PFLEGE_MODUS: "live" }, "modus")).toBe("live");
     expect(runModus({ ...weekly, VAR_PFLEGE_MODUS: "live", REF: "refs/heads/x" }).status).toBe(1);
     expect(runModus({ ...weekly, VAR_PFLEGE_MODUS: "laut" }).status).toBe(1);
@@ -496,15 +523,16 @@ describe("discover.yml: Zeitplan und Budget der Pflege (Plan 0049, S2, Teil C)",
     expect(budget?.env).toMatchObject({
       RUN_DIR: "${{ steps.discover.outputs.run_dir || steps.pflege.outputs.run_dir }}",
       MODUS: "${{ needs.modus.outputs.modus }}",
-      BASIS: "${{ steps.stand.outputs.basis || github.sha }}",
+      BASIS: "${{ steps.stand.outputs.basis }}",
       LEFTHOOK: "0",
     });
     const args = (MODUS: string) => runWithFakePnpm(budget?.run ?? "exit 99", { MODUS, RUN_DIR: "/r", BASIS: "b" });
     expect(args("trocken")).toBe("pipeline katalog-budget --lauf /r --basis b --nur-messen");
     expect(args("live")).toBe("pipeline katalog-budget --lauf /r --basis b");
     expect(entdecken?.outputs?.["budget"]).toBe("${{ steps.budget.outputs.budget }}");
-    // Job-Zeitlimit deckt den Budgetschritt: 330 = 240 Budget + 90 > 30
-    expect(Number(outputOf({ INPUT_LAUF: "pflege" }, "timeout")) - PFLEGE_BUDGET_MIN).toBeGreaterThan(30);
+    // Job-Zeitlimit deckt den Budgetschritt: 170 = 80 Budget + 90 > 30
+    const live = { INPUT_LAUF: "pflege", INPUT_MODUS: "live" };
+    expect(Number(outputOf(live, "timeout")) - PFLEGE_BUDGET_MIN).toBeGreaterThan(30);
   });
 
   it("ampel liest budget und wird bei budget=rot rot", () => {
@@ -543,59 +571,69 @@ describe("discover.yml: Zeitplan und Budget der Pflege (Plan 0049, S2, Teil C)",
 });
 
 describe("discover.yml: Stand des Laufs und Prüfung des Bundles (Arch-Review S2, M1, Minor 5)", () => {
-  const stand = steps.find((s) => s.name === "Stand des Laufs (live)");
-  const check = (workflow.jobs["veroeffentlichen"]?.steps ?? []).find(
-    (s) => s.name === "Commits des Laufs prüfen und übernehmen",
-  );
+  const publishSteps = workflow.jobs["veroeffentlichen"]?.steps ?? [];
+  const stand = publishSteps.find((s) => s.name === "Stand des Laufs");
+  const check = publishSteps.find((s) => s.name === "Commits des Laufs prüfen und übernehmen");
 
-  it("Schritt direkt nach dem Checkout, nur live; Bundle und Ausgabe nehmen seine Basis", () => {
-    expect(steps.findIndex((s) => s.name === "Stand des Laufs (live)")).toBe(1);
-    expect(stand).toMatchObject({ id: "stand", if: "needs.modus.outputs.modus == 'live'" });
+  it("live beim Start main, nicht der Commit des Auslösens; Bundle und veroeffentlichen nehmen genau diesen Stand (Plan 0104, E2)", () => {
+    expect(steps[0]?.with?.["ref"]).toBe("${{ needs.modus.outputs.modus == 'live' && 'main' || github.sha }}");
+    expect(steps[1]).toMatchObject({ id: "stand", run: 'echo "basis=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"' });
     expect(entdecken?.outputs?.["basis"]).toBe("${{ steps.stand.outputs.basis }}");
     const bundle = steps.find((s) => s.name === "Commits sichern (live)");
     expect(bundle?.env?.["BASIS"]).toBe("${{ steps.stand.outputs.basis }}");
     expect(bundle?.run).toContain('git bundle create entdecken.bundle HEAD "^$BASIS"');
-    expect(bundle?.run).not.toContain("GITHUB_SHA");
-    expect(check?.env).toMatchObject({
-      LAUF: "${{ needs.modus.outputs.lauf }}",
-      BASIS: "${{ needs.entdecken.outputs.basis }}",
-    });
+    expect(publishSteps[0]?.with?.["ref"]).toBe("main");
+    expect(stand?.env).toEqual({ SHA: "${{ needs.entdecken.outputs.basis }}" });
+    // vor den Paketen: Sie müssen zum Stand des Laufs passen; danach erst das Bundle
+    const names = publishSteps.map((s) => s.name ?? s.run ?? s.uses);
+    expect(names.indexOf("Stand des Laufs")).toBe(1);
+    expect(names.indexOf("pnpm install --frozen-lockfile")).toBeLessThan(
+      names.indexOf("Commits des Laufs prüfen und übernehmen"),
+    );
   });
 
-  it("main wie beim Auslösen: Basis ist der Commit; um Daten weiter: auf main; neuer Code: Abbruch", () => {
+  it("Code und Doku, die während des Wartens nach main kamen, brechen nichts ab; geprüft wird wie im Nachtlauf", () => {
+    const nightly = readWorkflow("nightly-netz.yml").jobs["veroeffentlichen"]?.steps;
+    const wie = nightly?.find((s) => s.name === "Stand des Laufs")?.run?.replace("rm -rf data/raw\n", "");
+    expect(stand?.run).toBe(wie);
     const r = runnerRepo();
-    const start = r.sha();
-    r.repo.git("update-ref", "refs/remotes/origin/main", start);
-    expect(r.run(stand?.run ?? "exit 99", { GITHUB_SHA: start }).output).toBe(`basis=${start}\n`);
-    // ein Nachtlauf kam dazwischen
-    const nacht = r.commit("data/kosten.csv", "kopf\nnacht\n");
-    r.repo.git("checkout", "-q", "--detach", start);
-    r.repo.git("update-ref", "refs/remotes/origin/main", nacht);
-    const data = r.run(stand?.run ?? "exit 99", { GITHUB_SHA: start });
-    expect(data).toMatchObject({ status: 0, output: `basis=${nacht}\n` });
-    expect(r.sha()).toBe(nacht);
-    // neuer Code auf main
-    r.repo.git("checkout", "-q", "--detach", start);
-    const code = r.commit("scripts/code.ts", "export const x = 1;\n");
-    r.repo.git("checkout", "-q", "--detach", start);
-    r.repo.git("update-ref", "refs/remotes/origin/main", code);
-    const red = r.run(stand?.run ?? "exit 99", { GITHUB_SHA: start });
-    expect(red.status).toBe(1);
-    expect(red.stdout).toContain("main hat seit dem Auslösen neuen Code, Lauf neu starten: scripts/code.ts");
-    expect(red.output).toBe("");
+    const old = r.sha();
+    const start = r.commit("data/kosten.csv", "kopf\n");
+    r.commit("scripts/code.ts", "export const x = 1;\n");
+    const basis = r.commit("docs/notiz.md", "neu\n");
+    const later = r.commit("scripts/code.ts", "export const x = 2;\n");
+    r.repo.git("update-ref", "refs/remotes/origin/main", later);
+    const check = (sha: string) => r.run(stand?.run ?? "exit 99", { GITHUB_SHA: start, SHA: sha });
+    expect(check(basis).status).toBe(0);
+    expect(r.sha()).toBe(basis);
+    expect(check(old).stdout).toContain("baut nicht auf dem Auslösen auf");
+    expect(check("main").stdout).toContain("kein Commit");
+    r.repo.git("checkout", "-q", "--detach", later);
+    expect(check(r.commit("scripts/boese.ts", "x\n")).stdout).toContain("liegt nicht auf main");
   });
 
-  /** Bundle mit einem Commit auf `basis`, der `path` ändert; Prüfschritt mit LAUF und BASIS */
-  const checkBundle = (o: { lauf: string; path: string; basis?: (r: ReturnType<typeof runnerRepo>) => string }) => {
+  it("Artefakte liegen nie über dem Checkout: Was darin steckt, liefe sonst mit Schreibrecht", () => {
+    const paths = publishSteps.flatMap((s) =>
+      s.uses?.startsWith("actions/download-artifact@") ? [s.with?.["path"]] : [],
+    );
+    expect(paths).toEqual(["${{ runner.temp }}/bundle", "runs/"]);
+    expect(check?.env?.["BASIS"]).toBe("${{ needs.entdecken.outputs.basis }}");
+  });
+
+  const bundleIn = (r: ReturnType<typeof runnerRepo>, ...revs: string[]) => {
+    mkdirSync(join(r.repo.dir, "bundle"));
+    r.repo.git("bundle", "create", "-q", join(r.repo.dir, "bundle", "entdecken.bundle"), ...revs);
+  };
+
+  /** Bundle mit einem Commit auf dem Stand des Laufs, der `path` ändert; Prüfschritt mit LAUF auf diesem Stand */
+  const checkBundle = (o: { lauf: string; path: string }) => {
     const r = runnerRepo();
-    const start = r.sha();
-    const basis = o.basis?.(r) ?? start;
-    r.repo.git("checkout", "-q", "--detach", basis);
+    const basis = r.sha();
     r.repo.git("update-ref", "refs/remotes/origin/main", basis);
     r.commit(o.path, "neu\n");
-    r.repo.git("bundle", "create", "-q", join(r.repo.dir, "entdecken.bundle"), "HEAD", `^${basis}`);
-    r.repo.git("checkout", "-q", "--detach", start);
-    const res = r.run(check?.run ?? "exit 99", { GITHUB_SHA: start, LAUF: o.lauf, BASIS: basis });
+    bundleIn(r, "HEAD", `^${basis}`);
+    r.repo.git("checkout", "-q", "--detach", basis);
+    const res = r.run(check?.run ?? "exit 99", { LAUF: o.lauf, BASIS: basis, RUNNER_TEMP: r.repo.dir });
     return { ...res, onMain: existsSync(join(r.repo.dir, o.path)) };
   };
 
@@ -609,29 +647,153 @@ describe("discover.yml: Stand des Laufs und Prüfung des Bundles (Arch-Review S2
     expect(checkBundle({ lauf: "anders", path: "data/providers.yaml" }).status).toBe(1);
   });
 
-  it("Basis: auf main, nur um Daten weiter als das Auslösen, sonst kein Checkout", () => {
-    // um einen Nachtlauf weiter: geht
-    const data = checkBundle({
-      lauf: "pflege",
-      path: "data/providers.yaml",
-      basis: (r) => r.commit("data/kosten.csv", "n\n"),
-    });
-    expect(data).toMatchObject({ status: 0, onMain: true });
-    const code = checkBundle({
-      lauf: "pflege",
-      path: "data/providers.yaml",
-      basis: (r) => r.commit("scripts/x.ts", "x\n"),
-    });
-    expect(code.status).toBe(1);
-    expect(code.stdout).toContain("Basis mit fremdem Code: scripts/x.ts");
-    const kaputt = runnerRepo();
-    const res = kaputt.run(check?.run ?? "exit 99", { GITHUB_SHA: kaputt.sha(), LAUF: "pflege", BASIS: "main" });
+  it("ein Bundle, das nicht auf dem Stand des Laufs aufbaut: kein Checkout", () => {
+    const r = runnerRepo();
+    const basis = r.sha();
+    r.commit("data/providers.yaml", "neu\n");
+    bundleIn(r, "HEAD");
+    r.repo.git("checkout", "-q", "--detach", basis);
+    r.commit("data/kosten.csv", "anderer Stand\n");
+    const res = r.run(check?.run ?? "exit 99", { LAUF: "pflege", BASIS: r.sha(), RUNNER_TEMP: r.repo.dir });
     expect(res.status).toBe(1);
-    expect(res.stdout).toContain("Basis des Laufs fehlt oder ist keine Commit-ID");
+    expect(res.stdout).toContain("Bundle baut nicht auf dem Lauf auf");
   });
 });
 
-describe("discover.yml: Sperre nach dem Zustand des Nachtlaufs (Plan 0062)", () => {
+describe("discover.yml: kurzer Nachtlauf nach Pflege und Entdecken (Plan 0104, E4)", () => {
+  const job = workflow.jobs["nachtlauf"];
+
+  it("nach dem Push, nur für geänderte Anbieter und nur, wenn der Nachtlauf live ist", () => {
+    expect(job).toMatchObject({
+      needs: ["modus", "veroeffentlichen"],
+      // auch wenn nach dem Push das Issue oder der Start der CI scheiterte: Ein neuer Versuch fände keine Commits mehr
+      if: "${{ !cancelled() && needs.veroeffentlichen.outputs.only != '' && vars.NACHTLAUF_MODUS == 'live' }}",
+      uses: "./.github/workflows/nightly-netz.yml",
+      with: {
+        netz: "${{ needs.modus.outputs.netz }}",
+        modus: "live",
+        only: "${{ needs.veroeffentlichen.outputs.only }}",
+      },
+    });
+    expect(workflow.jobs["veroeffentlichen"]?.outputs).toMatchObject({ only: "${{ steps.publish.outputs.only }}" });
+  });
+
+  it("Rechte und Schlüssel wie beim Aufruf aus nightly.yml", () => {
+    const nacht = readWorkflow("nightly.yml").jobs["nacht"];
+    expect(job?.permissions).toEqual(nacht?.permissions);
+    expect(job?.secrets).toEqual(nacht?.secrets);
+  });
+
+  it("die Artefakte beider Workflows überschneiden sich nicht", () => {
+    const names = (file: string) =>
+      Object.values(readWorkflow(file).jobs).flatMap((j) =>
+        (j.steps ?? []).flatMap((s) =>
+          s.uses?.startsWith("actions/upload-artifact@") ? [s.with?.["name"] ?? ""] : [],
+        ),
+      );
+    // die Namen hier beginnen mit `pflege-` oder `entdecken-`, die der Kette mit etwas anderem
+    expect(names("discover.yml")).toEqual([
+      "${{ needs.modus.outputs.lauf }}-${{ github.run_id }}",
+      "entdecken-bundle-${{ github.run_id }}",
+    ]);
+    for (const n of names("nightly-netz.yml")) expect(n).not.toMatch(/^(?:pflege|entdecken|\$)/);
+  });
+});
+
+describe("discover.yml: Etappen der Pflege (Plan 0104, E10)", () => {
+  const job = workflow.jobs["naechste_etappe"];
+  const live = { INPUT_LAUF: "pflege", INPUT_MODUS: "live" };
+
+  it("seit und beendet nur mit lauf=pflege, live und in gültiger Form", () => {
+    const status = (env: Record<string, string>) => runModus({ ...live, ...env }).status;
+    expect(status({ INPUT_SEIT: "2026-12-14" })).toBe(0);
+    expect(status({ INPUT_SEIT: "2026-12-14", INPUT_BEENDET: "a.de,b-c.example.org" })).toBe(0);
+    expect(status({ INPUT_BEENDET: "a.de" })).toBe(1);
+    expect(status({ INPUT_SEIT: "2026-12-14", INPUT_MODUS: "trocken" })).toBe(1);
+    expect(runModus({ INPUT_SEIT: "2026-12-14" }).status).toBe(1);
+    for (const seit of ["gestern", "14.12.2026", "2026-12-14;id"]) expect(status({ INPUT_SEIT: seit })).toBe(1);
+    for (const beendet of ["https://a.de", "a.de b.de", "a.de,", "$(id)"])
+      expect(status({ INPUT_SEIT: "2026-12-14", INPUT_BEENDET: beendet })).toBe(1);
+    // im Zeitplan fehlen beide: die erste Etappe
+    expect(runModus({ EVENT: "schedule", SCHEDULE: "10 5 * * 3" }).status).toBe(0);
+  });
+
+  it("die Pflege bekommt beide, wenn gesetzt, und meldet, ob und wie es weitergeht", () => {
+    const step = steps.find((s) => s.name === "Pflege");
+    expect(step?.env).toMatchObject({ SEIT: "${{ inputs.seit }}", BEENDET: "${{ inputs.beendet }}" });
+    const args = (env: Record<string, string>) =>
+      runWithFakePnpm(step?.run ?? "exit 99", {
+        ...{ NETZ: "vrr", MODUS: "live", ONLY: "", KATALOG: "", SEIT: "", BEENDET: "" },
+        ...env,
+      });
+    expect(args({ SEIT: "2026-12-14", BEENDET: "a.de,b.de" })).toBe(
+      "pipeline pflege --netz vrr --seit 2026-12-14 --beendet a.de,b.de",
+    );
+    expect(args({})).toBe("pipeline pflege --netz vrr");
+    for (const name of ["weiter", "seit", "beendet"])
+      expect(entdecken?.outputs?.[name]).toBe(`\${{ steps.pflege.outputs.${name} }}`);
+  });
+
+  it("nach Push und kurzem Nachtlauf, auch wenn der rot ist oder entfällt; PFLEGE_MODUS=trocken hält die Kette an", () => {
+    expect(job?.needs).toEqual(["modus", "entdecken", "veroeffentlichen", "nachtlauf"]);
+    const expr = /^\$\{\{([\s\S]*)\}\}$/.exec(job?.if ?? "")?.[1] ?? "";
+    const goesOn = (o: { weiter?: string; budget?: string; pushed?: string; mode?: string; isCancelled?: boolean }) =>
+      runInNewContext(expr, {
+        cancelled: () => o.isCancelled ?? false,
+        needs: {
+          entdecken: { outputs: { weiter: o.weiter ?? "true", budget: o.budget ?? "gruen" } },
+          veroeffentlichen: { outputs: { pushed: o.pushed ?? "true" } },
+        },
+        vars: { PFLEGE_MODUS: o.mode ?? "" },
+      });
+    expect([goesOn({}), goesOn({ budget: "" }), goesOn({ mode: "live" })]).toEqual([true, true, true]);
+    for (const o of [
+      { weiter: "false" },
+      // das Entdecken und ein gescheiterter Lauf melden nichts
+      { weiter: "" },
+      { budget: "rot" },
+      { pushed: "" },
+      { mode: "trocken" },
+      { isCancelled: true },
+    ])
+      expect(goesOn(o)).toBe(false);
+    expect(workflow.jobs["veroeffentlichen"]?.outputs?.["pushed"]).toBe("${{ steps.publish.outputs.pushed }}");
+  });
+
+  it("startet genau den nächsten Lauf, den `modus` annimmt", () => {
+    const step = job?.steps[0];
+    expect(step?.env).toEqual({
+      GH_TOKEN: "${{ github.token }}",
+      NETZ: "${{ needs.modus.outputs.netz }}",
+      ONLY: "${{ inputs.only }}",
+      SEIT: "${{ needs.entdecken.outputs.seit }}",
+      BEENDET: "${{ needs.entdecken.outputs.beendet }}",
+    });
+    const bin = join(tmp, "bin-etappe");
+    mkdirSync(bin, { recursive: true });
+    writeFileSync(join(bin, "gh"), '#!/bin/sh\nfor a in "$@"; do echo "$a"; done\n');
+    chmodSync(join(bin, "gh"), 0o755);
+    const r = spawnSync("bash", ["-e", "-c", step?.run ?? "exit 99"], {
+      env: {
+        PATH: `${bin}:${process.env["PATH"] ?? ""}`,
+        GITHUB_REPOSITORY: "beispiel/zwergenplan",
+        GITHUB_STEP_SUMMARY: join(tmp, "etappe"),
+        ...{ NETZ: "vrr", ONLY: "a,b", SEIT: "2026-12-14", BEENDET: "" },
+      },
+      encoding: "utf8",
+    });
+    const args = r.stdout.trim().split("\n");
+    expect(args.slice(0, 7)).toEqual([
+      ...["workflow", "run", "discover.yml", "--ref", "main", "--repo", "beispiel/zwergenplan"],
+    ]);
+    const given = args.filter((a) => a.includes("=")).map((a) => a.split("=", 2) as [string, string]);
+    expect(Object.keys(workflow.on.workflow_dispatch.inputs)).toEqual(expect.arrayContaining(given.map(([k]) => k)));
+    const env = Object.fromEntries(given.map(([k, v]) => [`INPUT_${k.toUpperCase()}`, v]));
+    expect([outputOf(env, "lauf"), outputOf(env, "modus"), outputOf(env, "netz")]).toEqual(["pflege", "live", "vrr"]);
+  });
+});
+
+describe("discover.yml: Warteschlange und Sperre des Evals (Plan 0062, Plan 0104, E2)", () => {
   const nacht = (status: string, extra: Partial<Run> = {}): Run => ({
     id: 901,
     event: "schedule",
@@ -641,17 +803,70 @@ describe("discover.yml: Sperre nach dem Zustand des Nachtlaufs (Plan 0062)", () 
   });
   const pflege = { INPUT_LAUF: "pflege" };
   const evalLauf = { INPUT_EVAL: "true" };
-  const weekly = { EVENT: "schedule", SCHEDULE: "10 5 * * 3", JETZT_UTC: "2026-12-16T15:10:00Z" };
+  const datenLaeufe = [{}, pflege, { EVENT: "schedule", SCHEDULE: "10 5 * * 3" }];
 
-  it("Gruppe am Job entdecken statt am Workflow; modus liest nur Läufe (E1)", () => {
-    expect(workflow.concurrency).toBeUndefined();
-    expect(entdecken?.concurrency).toEqual({
-      group: "${{ inputs.eval && 'entdecken-eval' || 'daten' }}",
-      "cancel-in-progress": false,
-    });
-    // veroeffentlichen ohne Gruppe: eingereiht beim Ende von entdecken verdrängte es einen wartenden Nachtlauf
-    for (const job of ["modus", "veroeffentlichen", "ampel"]) expect(workflow.jobs[job]?.concurrency).toBeUndefined();
-    expect(workflow.jobs["modus"]?.permissions).toEqual({ actions: "read", contents: "read" });
+  const wartend = { queue: "max", "cancel-in-progress": false };
+  /** Gruppe des Laufs, ausgerechnet wie in Actions: Die Ausdrücke dort sind bis auf die Funktionen auch JavaScript */
+  const gruppe = (inputs: Record<string, unknown>, schedule?: string): unknown => {
+    const expr = /^\$\{\{([\s\S]*)\}\}$/.exec(workflow.concurrency?.group ?? "")?.[1] ?? "";
+    const format = (text: string, arg: string) => text.replace("{0}", arg);
+    return runInNewContext(expr, { inputs, github: { event: { schedule } }, fromJSON: JSON.parse, format });
+  };
+  /** Eingaben eines Starts von Hand ohne Angaben */
+  const standard = Object.fromEntries(
+    Object.entries(workflow.on.workflow_dispatch.inputs).map(([name, i]) => [name, i.default]),
+  );
+
+  it("jeder Lauf wartet in der Spur seines Netzes, dem aus dem Job modus; das Eval hat eine eigene (Plan 0104, E6)", () => {
+    expect(workflow.concurrency).toMatchObject(wartend);
+    const crons = workflow.on.schedule?.map((s) => s.cron) ?? [];
+    // ein neues Netz ohne Termin im Zeitplan fällt hier auf
+    expect(crons.map((c) => gruppe({}, c))).toEqual(NETWORK_IDS.map((n) => `daten-${n}`));
+    for (const c of crons)
+      expect(gruppe({}, c)).toBe(`daten-${outputOf({ EVENT: "schedule", SCHEDULE: c, INPUT_NETZ: "" }, "netz")}`);
+    for (const netz of NETWORK_IDS) expect(gruppe({ ...standard, lauf: "pflege", netz })).toBe(`daten-${netz}`);
+    for (const region of REGION_IDS) expect(gruppe({ ...standard, region })).toBe(`daten-${networkOf(region)}`);
+    expect(gruppe(standard)).toBe("daten-vgn");
+    expect(gruppe({ ...standard, eval: true })).toBe("entdecken-eval");
+  });
+
+  it("der Nachtlauf wartet je Netz in derselben Spur, alle Netze nebeneinander (Plan 0104, E6)", () => {
+    const nightly = readWorkflow("nightly.yml");
+    expect(nightly.concurrency).toBeUndefined();
+    expect(nightly.jobs["nacht"]?.concurrency).toEqual({ group: "daten-${{ matrix.netz }}", ...wartend });
+    // mit der Gruppe des Aufrufers wartete die Kette auf sich selbst
+    const chain = readWorkflow("nightly-netz.yml");
+    expect(chain.concurrency).toBeUndefined();
+    for (const job of Object.values(chain.jobs)) expect(job.concurrency).toBeUndefined();
+  });
+
+  it("Pflege und Entdecken teilen sich zwei Plätze, nur der Job mit dem Modell hält einen (Plan 0104, E9)", () => {
+    for (const [id, job] of Object.entries(workflow.jobs))
+      expect(job.concurrency).toEqual(
+        id === "entdecken" ? { group: "pflege-platz-${{ needs.modus.outputs.platz }}", ...wartend } : undefined,
+      );
+    expect(workflow.jobs["modus"]?.outputs?.["platz"]).toBe("${{ steps.m.outputs.platz }}");
+    const platz = (env: Record<string, string>) => outputOf(env, "platz");
+    expect(NETWORK_IDS.map((n) => platz({ ...pflege, INPUT_NETZ: n }))).toEqual(
+      NETWORK_IDS.map((n) => (n === "vrr" || n === "oldenburg" ? "2" : "1")),
+    );
+    for (const region of REGION_IDS)
+      expect(platz({ INPUT_REGION: region })).toBe(platz({ ...pflege, INPUT_NETZ: networkOf(region) }));
+    expect(platz({ EVENT: "schedule", SCHEDULE: "10 5 * * 5" })).toBe("2");
+    expect(platz(evalLauf)).toBe("eval");
+  });
+
+  it("nach einem Abbruch am Limit haben alle sieben Tage lang einen Platz, ebenso ohne lesbare Zeitreihe", () => {
+    const platz = (env: Record<string, string>) => outputOf({ ...pflege, INPUT_NETZ: "vrr", ...env }, "platz");
+    // heute ist der 14.12.
+    expect(platz({ FAKE_KOSTEN: kosten({ datum: "2026-12-08", abbruch: "limit" }) })).toBe("1");
+    expect(platz({ FAKE_KOSTEN: kosten({ datum: "2026-12-06", abbruch: "limit" }) })).toBe("2");
+    expect(platz({ FAKE_KOSTEN: kosten({ datum: "2026-12-13", abbruch: "zeit" }) })).toBe("2");
+    expect(platz({ FAKE_KOSTEN: "umgebaut,ohne,Spalten\n" })).toBe("1");
+    expect(platz({ FAKE_GH_FAIL: "1" })).toBe("1");
+  });
+
+  it("modus liest Läufe und Zeitreihe mit eigenem Token", () => {
     expect(modus?.env).toMatchObject({
       GH_TOKEN: "${{ github.token }}",
       REPO: "${{ github.repository }}",
@@ -662,55 +877,24 @@ describe("discover.yml: Sperre nach dem Zustand des Nachtlaufs (Plan 0062)", () 
   it("Termine im Skript wie die Crons von nightly.yml und der Pflege", () => {
     const nightly = readWorkflow("nightly.yml");
     expect(nightly.on.schedule?.map((s) => s.cron)).toEqual(["30 1 * * *"]);
-    expect(nightly.concurrency?.group).toBe("daten");
     expect(modus?.run).toContain('TERMIN_NACHT="01:30"');
     expect(modus?.run).toContain('TERMIN_PFLEGE="05:10"');
     for (const cron of Object.keys(PFLEGE_CRONS)) expect(cron).toMatch(/^10 5 \* \* [3-6]$/);
     expect(modus?.run).toContain('TAGE_PFLEGE="3456"');
   });
 
-  it("D1: Daten-Lauf abgewiesen, wenn ein Nachtlauf auf die Gruppe wartet", () => {
-    for (const art of [{}, pflege, weekly]) {
-      for (const status of ["pending", "waiting", "requested"]) {
-        const r = runModus({ ...art, FAKE_NIGHTLY: runs(nacht(status), nachtFertig) });
-        expect(r.status).toBe(1);
-        expect(r.stdout).toContain("::error::");
-        expect(r.stdout).toContain("901");
-        expect(r.output).toBe("");
+  it("kein anderer Lauf weist einen Daten-Lauf ab, auch kein wartender, und er fragt niemanden", () => {
+    const anderer = (status: string): Run => ({ id: 78, event: "workflow_dispatch", status, created_at: JETZT });
+    for (const art of datenLaeufe) {
+      for (const status of ["pending", "waiting", "requested", "queued", "in_progress"]) {
+        const env = { FAKE_NIGHTLY: runs(nacht(status)), FAKE_DISCOVER: runs(eigenerLauf, anderer(status)) };
+        expect(runModus({ ...art, ...env }).status).toBe(0);
       }
-    }
-  });
-
-  it("D1: laufender Nachtlauf und offener Nachtlauf weisen keinen Daten-Lauf ab", () => {
-    for (const art of [{}, pflege, weekly]) {
-      for (const status of ["queued", "in_progress"]) {
-        expect(runModus({ ...art, FAKE_NIGHTLY: runs(nacht(status), nachtFertig) }).status).toBe(0);
-      }
-      // heute noch kein Nachtlauf: er wartet höchstens hinter der Pflege
-      expect(runModus({ ...art, FAKE_NIGHTLY: runs() }).status).toBe(0);
-    }
-    // früher abgewiesen: Pflege um 22:00 und 02:00 UTC
-    expect(runModus({ ...weekly, JETZT_UTC: "2026-12-16T22:00:00Z" }).status).toBe(0);
-    expect(runModus({ ...weekly, JETZT_UTC: "2026-12-17T02:00:00Z" }).status).toBe(0);
-  });
-
-  it("D2: Daten-Lauf abgewiesen, solange ein anderer Lauf von Entdecken aktiv ist (Arch-Review 2, M1)", () => {
-    for (const art of [{}, pflege, weekly]) {
-      for (const status of ["pending", "queued", "in_progress"]) {
-        const anderer: Run = { id: 78, event: "workflow_dispatch", status, created_at: JETZT };
-        const r = runModus({ ...art, FAKE_DISCOVER: runs(eigenerLauf, anderer) });
-        expect(r.status).toBe(1);
-        expect(r.stdout).toContain("78");
-      }
-      const fertig: Run = { id: 78, event: "workflow_dispatch", status: "completed", created_at: JETZT };
-      expect(runModus({ ...art, FAKE_DISCOVER: runs(eigenerLauf, fertig) }).status).toBe(0);
+      expect(runModus({ ...art, FAKE_GH_FAIL: "1" }).status).toBe(0);
     }
   });
 
   it("Zeile Zustand im Job-Summary nennt den letzten Nachtlauf", () => {
-    expect(runModus(pflege).summary).toContain(
-      "Zustand: kein wartender Nachtlauf; zuletzt 900 vom 2026-12-14T08:00:00Z",
-    );
     expect(runModus(evalLauf).summary).toContain("Zustand: kein aktiver Lauf; Nachtlauf zuletzt 900");
   });
 
@@ -781,16 +965,12 @@ describe("discover.yml: Sperre nach dem Zustand des Nachtlaufs (Plan 0062)", () 
     expect(at("2026-12-20T06:00:00Z", nachtSo, eigenerLauf).status).toBe(0);
     // Donnerstag ist das nächste Netz dran; der Lauf vom Mittwoch zählt nicht dafür
     expect(at("2026-12-17T06:00:00Z", nachtDo, eigenerLauf, pflegeLauf).status).toBe(1);
-    // die Pflege selbst prüft keine fällige Pflege
-    expect(runModus({ ...pflege, JETZT_UTC: "2026-12-16T06:00:00Z", FAKE_NIGHTLY: runs(nachtMi) }).status).toBe(0);
   });
 
-  it("Abruf gescheitert: abgewiesen, Daten-Lauf wie Eval", () => {
-    for (const art of [{}, pflege, weekly, evalLauf]) {
-      const r = runModus({ ...art, FAKE_GH_FAIL: "1" });
-      expect(r.status).toBe(1);
-      expect(r.stdout).toContain("::error::");
-    }
+  it("Abruf gescheitert: Eval abgewiesen", () => {
+    const r = runModus({ ...evalLauf, FAKE_GH_FAIL: "1" });
+    expect(r.status).toBe(1);
+    expect(r.stdout).toContain("::error::");
   });
 
   it("created_at nicht lesbar: Eval abgewiesen mit Meldung (Review m1)", () => {
@@ -804,11 +984,9 @@ describe("discover.yml: Sperre nach dem Zustand des Nachtlaufs (Plan 0062)", () 
   });
 
   it("Antwort ohne workflow_runs: abgewiesen mit Meldung", () => {
-    for (const art of [{}, evalLauf]) {
-      const r = runModus({ ...art, FAKE_NIGHTLY: "{}" });
-      expect(r.status).toBe(1);
-      expect(r.stdout).toContain("ohne workflow_runs");
-    }
+    const r = runModus({ ...evalLauf, FAKE_NIGHTLY: "{}" });
+    expect(r.status).toBe(1);
+    expect(r.stdout).toContain("ohne workflow_runs");
   });
 
   it("Eingabefehler vor dem Abruf: kein gh-Aufruf nötig", () => {
@@ -819,7 +997,7 @@ describe("discover.yml: Sperre nach dem Zustand des Nachtlaufs (Plan 0062)", () 
 
 describe("discover.yml: Monatslauf (Plan 0098, D4)", () => {
   const state = (entdeckt?: string) => JSON.stringify({ region: "x", ...(entdeckt ? { entdeckt } : {}) });
-  /** Montag, 4. Januar, ohne Pflege: Der Nachtlauf ist durch, beide Regionen liefen zuletzt im Dezember vollständig */
+  /** Montag, 4. Januar: Beide Regionen liefen zuletzt im Dezember vollständig */
   const monthly = {
     EVENT: "schedule",
     SCHEDULE: "30 8 1-7 * *",
@@ -829,10 +1007,6 @@ describe("discover.yml: Monatslauf (Plan 0098, D4)", () => {
     FAKE_FUERTH: state("2026-12-02"),
     FAKE_NUERNBERG: state("2026-12-01"),
   };
-  const waiting = { FAKE_NIGHTLY: runs({ ...nachtFertig, id: 901, status: "pending" }) };
-  const old = { FAKE_NUERNBERG: state("2026-10-25") };
-  const run = (id: number, over: Partial<Run> = {}): Run => ({ ...eigenerLauf, id, status: "in_progress", ...over });
-
   it("Cron setzt entdecken und live; mit ENTDECKEN_MODUS=trocken startet nichts", () => {
     const r = runModus(monthly);
     expect(r.status).toBe(0);
@@ -842,85 +1016,38 @@ describe("discover.yml: Monatslauf (Plan 0098, D4)", () => {
     expect(runModus({ ...monthly, VAR_ENTDECKEN_MODUS: "laut" }).status).toBe(1);
   });
 
-  it("fertiger Monat endet grün, noch vor den Sperren; eine offene Region genügt für einen Lauf", () => {
+  it("fertiger Monat endet grün; eine offene Region genügt für einen Lauf, ebenso ein fehlender Stand", () => {
     const done = { FAKE_FUERTH: state("2027-01-01"), FAKE_NUERNBERG: state("2027-01-01") };
-    expect(runModus({ ...monthly, ...done, ...waiting })).toMatchObject({ status: 0, output: "starten=false\n" });
+    expect(runModus({ ...monthly, ...done })).toMatchObject({ status: 0, output: "starten=false\n" });
     expect(runModus({ ...monthly, ...done, FAKE_FUERTH: state("2026-12-02") }).output).toContain("starten=true");
+    for (const broken of [state(), "", "{"])
+      expect(runModus({ ...monthly, ...done, FAKE_FUERTH: broken }).output).toContain("starten=true");
   });
 
-  it("abgewiesen: grün mit Hinweis bis 70 Tage nach dem letzten vollständigen Lauf, danach rot", () => {
-    const r = runModus({ ...monthly, ...waiting });
-    expect(r).toMatchObject({ status: 0, output: "starten=false\n" });
-    expect(r.stdout).toContain("::notice::Monatslauf abgewiesen");
-    // 26.10. ist 70 Tage her, 25.10. 71
-    expect(runModus({ ...monthly, ...waiting, FAKE_NUERNBERG: state("2026-10-26") }).status).toBe(0);
-    expect(runModus({ ...monthly, ...waiting, ...old })).toMatchObject({ status: 1, output: "" });
-    expect(modus?.run).toContain(`- ${FRESH_DAYS} days`);
-    // von Hand bleibt eine Abweisung rot
-    expect(runModus({ ...waiting }).status).toBe(1);
+  it("wartet in der Spur von vgn, auf Platz 1", () => {
+    expect(outputOf(monthly, "netz")).toBe("vgn");
+    expect(outputOf(monthly, "platz")).toBe("1");
+    // kein eigener Eintrag in der Tabelle der Crons: Der Rückfall ist vgn
+    expect(workflow.concurrency?.group).toContain("|| 'vgn')");
+    expect(workflow.concurrency?.group).not.toContain("30 8 1-7");
   });
 
-  it("fehlt entdeckt oder ist der Zustand nicht lesbar, ist eine Abweisung rot; ohne Sperre läuft er", () => {
-    for (const broken of [state(), "", "{"]) {
-      expect(runModus({ ...monthly, ...waiting, FAKE_FUERTH: broken }).status).toBe(1);
-      expect(runModus({ ...monthly, FAKE_FUERTH: broken }).output).toContain("starten=true");
-    }
-  });
-
-  it("von zwei gleichzeitigen Läufen läuft genau einer: Der jüngere weicht, ein wiederholter jedem", () => {
-    expect(runModus({ ...monthly, FAKE_DISCOVER: runs(eigenerLauf, run(SELF - 1)) }).output).toBe("starten=false\n");
-    const hand = { FAKE_DISCOVER: runs(run(SELF + 1), eigenerLauf) };
-    expect(runModus(hand).output).toContain("starten=true");
-    // der Monatslauf weicht auch einem jüngeren; der wartet und weist sich erst ab, wenn er bleibt
-    expect(runModus({ ...monthly, ...hand }).output).toBe("starten=false\n");
-    const month = run(SELF - 1, { display_title: "Entdecken (Monatslauf)" });
-    const wait = { WARTEN_S: "0", FAKE_DISCOVER: runs(eigenerLauf, month) };
-    expect(runModus(wait)).toMatchObject({ status: 1, output: "" });
-    expect(runModus({ ...wait, FAKE_LATER: runs(eigenerLauf) }).output).toContain("starten=true");
-    const again = { ...hand, RUN_ATTEMPT: "2", FAKE_DISCOVER: runs(run(SELF + 1), eigenerLauf) };
-    expect(runModus(again).status).toBe(1);
-  });
-
-  it("an ihren vier Tagen hat die Pflege Vorrang, auch wenn sie erst in seine Laufzeit fiele", () => {
-    const wednesday = { ...monthly, JETZT_UTC: "2027-02-03T12:00:00Z", FAKE_NUERNBERG: state("2027-01-02") };
-    const due = "2027-02-03T07:00:00Z";
-    const pflege = run(4000, { event: "schedule", status: "completed", created_at: due });
-    expect(runModus({ ...wednesday, FAKE_DISCOVER: runs(eigenerLauf) }).output).toBe("starten=false\n");
-    expect(runModus({ ...wednesday, FAKE_DISCOVER: runs(eigenerLauf, pflege) }).output).toContain("starten=true");
-    // ein früherer Monatslauf desselben Tages ist keine Pflege
-    const other = { ...pflege, display_title: "Entdecken (Monatslauf)" };
-    expect(runModus({ ...wednesday, FAKE_DISCOVER: runs(eigenerLauf, other) }).output).toBe("starten=false\n");
-    const at = (JETZT_UTC: string) => runModus({ ...wednesday, JETZT_UTC }).output;
-    expect(at("2027-02-02T20:00:00Z")).toContain("starten=true");
-    expect(at("2027-02-02T23:30:00Z")).toBe("starten=false\n");
-    // Do bis Sa pflegt je ein weiteres Netz (Plan 0101), sonntags keines
-    for (const tag of ["04", "05", "06"]) expect(at(`2027-02-${tag}T12:00:00Z`)).toBe("starten=false\n");
-    expect(at("2027-02-07T12:00:00Z")).toContain("starten=true");
-    // Ist die Pflege des Tages durch, zählt der nächste Termin: mittwochs der am Donnerstag, samstags der am Mittwoch
-    const nach = (tag: string, zeit: string) => {
-      const kam = { ...pflege, created_at: `2027-02-${tag}T07:00:00Z` };
-      const JETZT_UTC = `2027-02-${tag}T${zeit}:00Z`;
-      return runModus({ ...wednesday, JETZT_UTC, FAKE_DISCOVER: runs(eigenerLauf, kam) }).output;
+  it("zählt beim Eval nicht als die Pflege des Tages", () => {
+    const wednesday = {
+      INPUT_EVAL: "true",
+      JETZT_UTC: "2027-02-03T12:00:00Z",
+      FAKE_NIGHTLY: runs({ ...nachtFertig, created_at: "2027-02-03T03:00:00Z" }),
     };
-    expect(nach("03", "23:30")).toBe("starten=false\n");
-    expect(nach("06", "23:30")).toContain("starten=true");
-  });
-
-  it("jeder Monat hat mindestens zwei Tage ohne Pflege im Fenster", () => {
-    const tage = /TAGE_PFLEGE="(\d+)"/.exec(modus?.run ?? "")?.[1] ?? "";
-    expect(tage).toBe(
-      Object.keys(PFLEGE_CRONS)
-        .map((c) => c.slice(-1))
-        .join(""),
-    );
-    const fenster = /"30 8 1-(\d) \* \*"/.exec(modus?.run ?? "");
-    const bis = Number(fenster?.[1]);
-    for (let erster = 0; erster < 7; erster++) {
-      const frei = Array.from({ length: bis }, (_, i) => ((erster + i) % 7) + 1).filter(
-        (t) => !tage.includes(String(t)),
-      );
-      expect(frei.length).toBeGreaterThanOrEqual(2);
-    }
+    const pflege = {
+      ...eigenerLauf,
+      id: 4000,
+      event: "schedule",
+      status: "completed",
+      created_at: "2027-02-03T09:00:00Z",
+    };
+    expect(runModus({ ...wednesday, FAKE_DISCOVER: runs(eigenerLauf, pflege) }).status).toBe(0);
+    const month = { ...pflege, display_title: "Entdecken (Monatslauf)" };
+    expect(runModus({ ...wednesday, FAKE_DISCOVER: runs(eigenerLauf, month) }).status).toBe(1);
   });
 
   it("Name des Laufs: Daran erkennt modus den Monatslauf", () => {

@@ -47,7 +47,7 @@ export interface Decided {
 
 /** `left`: Urteile fehlen, weil die Instanz nicht drankam (`wartet`) oder scheiterte */
 type Decision =
-  | { kind: "ok"; decided: Decided[]; left?: "wartet" | "gescheitert" }
+  | { kind: "ok"; decided: Decided[]; left?: "wartet" | "gescheitert"; abort?: "auth" | "limit" }
   | { kind: "fehlt"; reason: string; left: "wartet" | "gescheitert"; abort?: "auth" | "limit" };
 
 /** Ohne die erste Instanz gibt es kein Urteil; fehlt nur die zweite, bleibt offen, was sie entschieden hätte */
@@ -88,6 +88,7 @@ export async function decideUnit(o: {
     const first = firsts.get(index);
     return !first || needsAppeal(first, { isShown: o.shown.has(index), wasWithdrawn: isKnownWrong(index) });
   });
+  let abort: "auth" | "limit" | undefined;
   let left: "wartet" | "gescheitert" | undefined = asked.length > 0 ? "wartet" : undefined;
   const rulings = new Map<number, Ruling>();
   if (asked.length > 0 && instances.mayAppeal()) {
@@ -102,6 +103,7 @@ export async function decideUnit(o: {
     const { outcome, calls } = await instances.appeal({ ...inputFor(indexes, admitted), questions }, instances.signal);
     o.onCalls(calls);
     left = outcome.kind === "ok" ? undefined : outcome.kind === "abort" ? "wartet" : failure();
+    if (outcome.kind === "abort") abort = outcome.abort;
     if (outcome.kind === "ok")
       indexes.forEach((index, i) => {
         const ruling = outcome.rulings[i];
@@ -122,7 +124,7 @@ export async function decideUnit(o: {
     });
     return { index, verdict, ...(first ? { first } : {}), ...(ruling ? { ruling } : {}) };
   });
-  return { kind: "ok", decided, ...(left ? { left } : {}) };
+  return { kind: "ok", decided, ...(left ? { left } : {}), ...(abort ? { abort } : {}) };
 }
 
 /** Die Einheit mit den neuen Urteilen */
@@ -190,6 +192,8 @@ export interface AdmissionsResult {
   prev: Record<string, ProviderRaw>;
   entries: AdmissionEntry[];
   calls: CallRecord[];
+  /** Grund, aus dem eine Instanz abbrach, für `kosten.csv` (Plan 0104, E9) */
+  abort?: "auth" | "limit";
 }
 
 const CONCURRENCY = 3;
@@ -401,6 +405,7 @@ export async function runAdmissions(o: AdmissionsOptions): Promise<AdmissionsRes
           instances,
           onCalls: (calls) => out.calls.push(...calls),
         });
+        if (decision.abort) out.abort ??= decision.abort;
         if (decision.kind === "fehlt") {
           const isReverted = was !== undefined && admittedIn(was) && state.events.some((e) => !e.verdict);
           units[unitId] = {

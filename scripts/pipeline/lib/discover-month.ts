@@ -1,5 +1,5 @@
 /**
- * Regeln des Monatslaufs (Plan 0098, D4), rein: welche Region dran ist, wann ein unvollständiger Lauf rot ist. `discover.yml` rechnet `isDone` und `FRESH_DAYS` im Job `modus` nach, bevor es
+ * Regeln des Monatslaufs (Plan 0098, D4), rein: welche Region dran ist, wann ein unvollständiger Lauf rot ist. `discover.yml` rechnet `isDone` im Job `modus` nach, bevor es
  * etwas einrichtet.
  */
 import { addDays } from "../../../src/domain/time.ts";
@@ -8,7 +8,7 @@ import type { DiscoverState } from "./discover-state.ts";
 import { addKlaerfall } from "./klaerfall.ts";
 
 /** Zwei Monatsläufe dürfen ausfallen, bevor es jemand erfährt */
-export const FRESH_DAYS = 70;
+const FRESH_DAYS = 70;
 
 const monthOf = (day: string) => day.slice(0, 7);
 

@@ -49,7 +49,7 @@ export async function runIdGate(o: IdGateOptions): Promise<IdGateResult> {
     } catch {
       // auch das Halten scheitert (Arch-Review 2, m2): die gated Einheiten auf den Vorstand zurück, ohne `held`. Die
       // nächste Nacht beginnt wieder beim alten Stand; keine ID geht verloren
-      return revertAll(o, calls, why);
+      return { ...revertAll(o, calls, why), ...(g.out.abort ? { abort: g.out.abort } : {}) };
     }
   }
 }

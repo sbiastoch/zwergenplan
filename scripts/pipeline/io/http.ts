@@ -18,7 +18,11 @@ import {
   llmsFromResponse,
   type RobotsException,
 } from "../lib/robots-exceptions.ts";
+import { sharedHosts } from "../lib/shared-hosts.ts";
+import { hostOf } from "../lib/url.ts";
 import { type Clock, realClock } from "./clock.ts";
+import { HOST_GAP_MS } from "./host-queue.ts";
+import { hostEnds, recordedHttp, wantsPause } from "./recording.ts";
 import { bothUnreachable, LateError, type RobotsCache, robotsCache } from "./robots.ts";
 
 /** User-Agent jedes Abrufs: Token `zwergenplan` für robots.txt und Kontakt (Plan 0048, E8) */
@@ -55,20 +59,29 @@ let untilMs = Number.POSITIVE_INFINITY;
  * Entdecken und Pflege suchen Seiten und steuern nichts Gesperrtes an. Einstellung, kein Zustand: `resetHttp` lässt sie
  * stehen.
  */
-export function setRobotsExceptions(catalog: Parameters<typeof exceptionsOf>[0]): void {
+export function setRobotsExceptions(catalog: CatalogHosts): void {
   exceptions = exceptionsOf(catalog);
-  setKnownBans(catalog);
+  setCatalogHosts(catalog);
 }
 let exceptions: readonly RobotsException[] = [];
 
+type CatalogHosts = ReadonlyArray<
+  Parameters<typeof exceptionsOf>[0][number] & Parameters<typeof sharedHosts>[0][number]
+>;
+
 /**
- * Adressen, von denen der Katalog weiß, dass sie gesperrt sind (`blocked`, `despiteRobots`): Ist die robots.txt nicht
- * zu lesen, gibt es dort keinen Zweifel, und sie bleiben für den Lauf zu (ADR 0060, Punkt 5). Jeder Lauf setzt sie;
- * vergisst es einer, bleibt ohne lesbare robots.txt alles zu.
+ * Was der Katalog über Hosts weiß. Jeder Lauf setzt es:
+ * - Adressen, die gesperrt sind (`blocked`, `despiteRobots`): Ist die robots.txt nicht zu lesen, gibt es dort keinen
+ *   Zweifel, und sie bleiben für den Lauf zu (ADR 0060, Punkt 5). Vergisst es ein Lauf, bleibt ohne lesbare robots.txt
+ *   alles zu.
+ * - Hosts, die mehrere Netze nennen: Dort hält jeder Lauf einen mehrfachen Abstand, denn die Läufe zweier Netze können
+ *   sie zugleich lesen (Plan 0104, E8).
  */
-export function setKnownBans(catalog: Parameters<typeof exceptionsOf>[0] | undefined): void {
+export function setCatalogHosts(catalog: CatalogHosts | undefined): void {
   knownBans = catalog && knownBansOf(catalog);
+  shared = sharedHosts(catalog ?? []);
 }
+let shared: ReadonlyMap<string, number> = new Map();
 let knownBans: ReadonlyArray<{ prefix: string }> | undefined;
 const llmsByOrigin = new Map<string, Promise<LlmsState>>();
 const exceptionStats = new Map<string, ExceptionStat>();
@@ -134,7 +147,10 @@ export class RobotsError extends Error {
   readonly klasse: "gesperrt" | "voruebergehend";
   /** Nur diese Adresse bleibt zu, der übrige Host nicht (bekannte Sperre bei nicht lesbarer robots.txt; ADR 0060) */
   readonly isKnownBan: boolean;
-  /** Dieser Host antwortete schon auf die robots.txt mit HTTP 429: Er will in diesem Lauf keine Anfrage mehr */
+  /**
+   * Dieser Host antwortete schon auf die robots.txt mit HTTP 429 oder einem früheren Lauf mit demselben Mitschnitt: Er
+   * will in diesem Lauf keine Anfrage mehr
+   */
   readonly throttledHost: string | undefined;
   constructor(
     reason: string,
@@ -148,8 +164,14 @@ export class RobotsError extends Error {
   }
 }
 
-/** Schlüssel des Taktgebers: der Host ohne Schema, damit auch `http:` → `https:` den Abstand hält (Review, M4) */
-const hostKey = (url: string): string => new URL(url).host;
+/**
+ * Schlüssel des Taktgebers: der Host ohne Schema, damit auch `http:` → `https:` den Abstand hält (Review, M4). Ein Host,
+ * den mehrere Netze nennen, hat mit und ohne `www.` nur einen Platz, denn so zählt ihn auch `sharedHosts`
+ */
+const hostKey = (url: string): string => {
+  const bare = hostOf(url);
+  return bare !== undefined && shared.has(bare) ? bare : new URL(url).host;
+};
 
 /** Wartet, bis `p` erledigt ist; bricht `signal` ab, endet das Warten sofort (Arch-Review Minor 5) */
 async function untilOrAborted(p: Promise<void>, signal: AbortSignal | undefined): Promise<void> {
@@ -177,7 +199,7 @@ async function untilOrAborted(p: Promise<void>, signal: AbortSignal | undefined)
  */
 function hostPacer(c: Clock) {
   const tail = new Map<string, Promise<void>>();
-  const lastEnd = new Map<string, number>();
+  const lastEnd = hostEnds();
   const known = new Map<string, number>();
   const inSlot = new AsyncLocalStorage<string>();
   const requests = new Map<string, number>();
@@ -208,6 +230,10 @@ function hostPacer(c: Clock) {
     ) {
       const { origin } = new URL(url);
       const host = hostKey(url);
+      if (wantsPause(url))
+        throw new RobotsError("HTTP 429 in einem früheren Lauf mit diesem Mitschnitt", "voruebergehend", {
+          throttledHost: host,
+        });
       if (own) known.set(host, Math.max(known.get(host) ?? 0, own));
       const delayMs = own ?? known.get(host);
       if (inSlot.getStore() === host) return timed(host, fn);
@@ -267,12 +293,22 @@ function hostPacer(c: Clock) {
 /** Statistik des Taktgebers dieses Laufs: Hosts mit `Crawl-delay` (Plan 0063, E6) */
 export const crawlDelayStats = (): CrawlDelayStat[] =>
   pacer.stats().map((s) => {
-    const ohneRobots = robots.unreachable(`https://${s.host}`) ?? robots.unreachable(`http://${s.host}`);
-    return ohneRobots ? { ...s, ohneRobots } : s;
+    const ohneRobots = ["https://", "http://", "https://www."].flatMap((p) => robots.unreachable(p + s.host) ?? [])[0];
+    const networks = networksAt(`https://${s.host}`);
+    return { ...s, ...(ohneRobots ? { ohneRobots } : {}), ...(networks > 1 ? { networks } : {}) };
   });
 
-/** robots.txt prüfen; liefert den Abstand des Origins (`Crawl-delay` in ms) oder `undefined` */
+const networksAt = (url: string): number => shared.get(hostOf(url) ?? "") ?? 1;
+
+/** robots.txt prüfen; liefert den Abstand des Hosts in ms (`Crawl-delay`, geteilte Hosts: mal der Netze) oder nichts */
 async function checkRobots(url: string, opts: RequestOptions): Promise<number | undefined> {
+  const delayMs = await ownDelay(url, opts);
+  const networks = networksAt(url);
+  // die robots.txt selbst kommt ohne Abstand: Mit ihr beginnt der Lauf
+  return networks === 1 || opts.robots === false ? delayMs : Math.max(HOST_GAP_MS, delayMs ?? 0) * networks;
+}
+
+async function ownDelay(url: string, opts: RequestOptions): Promise<number | undefined> {
   if (opts.robots === false) return opts.ownDelayMs;
   if (ROBOTS_EXEMPT_HOSTS.includes(new URL(url).hostname)) return undefined;
   const verdict = await robots.check(
@@ -393,6 +429,9 @@ interface RequestOptions {
   isProbe?: true;
 }
 
+/** Engere Frist einer Anfrage und ihr Abbruch, der auch das Warten beendet; ohne gilt nur die Frist des Laufs */
+export type Until = Pick<RequestOptions, "untilMs" | "signal">;
+
 const BODY_HEADERS = new Set(["content-type", "content-length", "content-encoding", "content-language"]);
 
 /** Weiterleitung abgelehnt (intern, zu viele Sprünge): kein Netzfehler, also keine Wiederholung */
@@ -439,7 +478,20 @@ async function fetchFollowing(
     const delayMs = await checkRobots(current, opts);
     const at = current;
     const sent = { headers, method, body };
-    const step = await pacer.run(at, delayMs, opts, async () => {
+    const hopOf = (res: Pick<Response, "status" | "headers">) =>
+      nextHop({
+        url: at,
+        status: res.status,
+        location: res.headers.get("location"),
+        method: sent.method,
+        hops,
+        isRepeat: (verb, target) => asked.has(requestOf(verb, new URL(target).href)),
+      });
+    const tape = recordedHttp({ ...sent, url: at, timeoutMs: budgetMs, retries: opts.retries ?? 2, readBody });
+    const taped = tape?.answer && { res: tape.answer, hop: hopOf(tape.answer), bytes: tape.answer.bytes };
+    // ohne Inhalt gilt der Mitschnitt nur, wo ihn auch diese Fassung nicht liest
+    const old = taped?.bytes || taped?.hop.kind !== "fertig" || !readBody ? taped : undefined;
+    const request = async () => {
       const started = clock.now();
       const timeout = timeoutAfter(budgetMs - usedMs);
       const signal = opts.signal ? AbortSignal.any([timeout.signal, opts.signal]) : timeout.signal;
@@ -450,24 +502,22 @@ async function fetchFollowing(
           redirect: "manual",
           ...(sent.method === "POST" ? { method: sent.method, body: sent.body ?? "" } : {}),
         });
-        const hop = nextHop({
-          url: at,
-          status: res.status,
-          location: res.headers.get("location"),
-          method: sent.method,
-          hops,
-          isRepeat: (verb, target) => asked.has(requestOf(verb, new URL(target).href)),
-        });
+        const hop = hopOf(res);
         if (hop.kind === "fertig" && readBody) return { res, hop, bytes: await readBodyOf(res, signal) };
         await res.body?.cancel().catch(() => undefined);
-        return { res, hop, bytes: new Uint8Array() };
+        return { res, hop, bytes: undefined };
       } catch (e) {
         throw opts.robots === false || opts.signal?.aborted ? e : pageError(at, e);
       } finally {
         usedMs += clock.now() - started;
         timeout.clear();
       }
-    });
+    };
+    const step = old ?? (await pacer.run(at, delayMs, opts, request));
+    if (!old) {
+      const { res, bytes } = step;
+      tape?.keep(res, bytes && { bytes, text: decodeBody(bytes, res.headers.get("content-type") ?? "") });
+    }
     const { res, hop } = step;
     if (hop.kind === "fertig")
       return {
@@ -475,7 +525,7 @@ async function fetchFollowing(
         headers: res.headers,
         finalUrl: at,
         redirects: hops,
-        bytes: step.bytes,
+        bytes: step.bytes ?? new Uint8Array(),
         answerMs: usedMs,
       };
     if (hop.kind === "fehler") throw new RedirectError(hop.reason);
@@ -556,7 +606,7 @@ export async function fetchJson(url: string, opts: Parameters<typeof fetchPage>[
  */
 export async function resolvePageUrl(
   url: string,
-  opts: Pick<RequestOptions, "fetchImpl" | "untilMs"> = {},
+  opts: Pick<RequestOptions, "fetchImpl"> & Until = {},
 ): Promise<string> {
   // ohne Body: er gehört dem Browser, der die Seite gleich selbst lädt (Review, M1)
   const { finalUrl } = await fetchFollowing(url, { timeoutMs: 30_000, ...opts }, false);
@@ -567,10 +617,9 @@ export async function resolvePageUrl(
  * `fn` im Platz des Taktgebers für `url` (Browser: `page.goto` bis `page.content()`, Plan 0063, E2). Prüft robots.txt
  * wie ein Sprung.
  */
-export async function withHostSlot<T>(url: string, fn: () => Promise<T>, untilMs?: number): Promise<T> {
-  const opts = untilMs === undefined ? {} : { untilMs };
-  const delayMs = await checkRobots(url, opts);
-  return pacer.run(url, delayMs, opts, () =>
+export async function withHostSlot<T>(url: string, fn: () => Promise<T>, until: Until = {}): Promise<T> {
+  const delayMs = await checkRobots(url, until);
+  return pacer.run(url, delayMs, until, () =>
     fn().catch((e: unknown) => {
       // nur Fehler der Verbindung, nicht jeder Fehler des Browsers; ein `RobotsError` meint evtl. einen anderen Host
       throw !(e instanceof RobotsError) && isConnectionError(e) ? pageError(url, e) : e;

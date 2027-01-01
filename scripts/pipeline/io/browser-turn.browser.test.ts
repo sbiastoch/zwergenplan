@@ -1,5 +1,8 @@
+import { mkdtempSync, rmSync } from "node:fs";
 import { createServer, type IncomingMessage } from "node:http";
 import type { AddressInfo } from "node:net";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Anbieter } from "../../../src/domain/schema.ts";
 import { programmeText } from "../lib/fetch.ts";
@@ -7,6 +10,7 @@ import { planFetch } from "../lib/select.ts";
 import { browserSession } from "./browser.ts";
 import { fetchInputs } from "./fetch-inputs.ts";
 import { RobotsError } from "./http.ts";
+import { startRecording, stopRecording } from "./recording.ts";
 
 /**
  * Listen hinter einem Knopf mit echtem Chromium (Plan 0103, E9, Test 7): Sichtbarkeit, Klick, Abwarten und Sperren lassen
@@ -425,5 +429,23 @@ describe.concurrent("Listen hinter einem Knopf, mit Chromium (Plan 0103, E9)", (
     expect(slots.filter((p) => p === "/platz")).toHaveLength(4);
     expect(r.kept).toHaveLength(3);
     expect(r.kept.join()).not.toContain("data-zp");
+  });
+});
+
+// Für sich allein: Der Mitschnitt gilt für den ganzen Prozess
+describe("Mitschnitt (Plan 0104, E11)", () => {
+  it("noch einmal gelesen kommt dieselbe Liste ohne eine Anfrage, samt jedem Klick", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "zp-mitschnitt-"));
+    startRecording(dir);
+    try {
+      const first = await read("/ersetzen");
+      expect(first.courses).toEqual(NAMES.slice(0, 3));
+      const asked = seen.length;
+      expect(await read("/ersetzen")).toEqual(first);
+      expect(seen).toHaveLength(asked);
+    } finally {
+      stopRecording();
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 });

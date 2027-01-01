@@ -353,8 +353,9 @@ describe("planRefresh: was das Modell gefragt wird", () => {
     const held = UnitState.parse(holdUnit(raw(), candidate, { since: NOW, lost: ["abc12345"] }));
     const pending = nextOf(run(ctx({ fetched: changed }), ok(changed, [])));
     expect(run(ctx({ prev: held }))).toMatchObject({ called: false, result: "gehalten-uebernommen" });
-    expect(run(ctx({ prev: pending, fetched: changed }))).toMatchObject({ result: "pending-uebernommen" });
-    for (const over of [{ prev: held }, { prev: pending, fetched: changed }]) {
+    const next = { prev: pending, fetched: changed, ...TOMORROW };
+    expect(run(ctx(next))).toMatchObject({ result: "pending-uebernommen" });
+    for (const over of [{ prev: held }, next]) {
       const { known } = planOf(ctx({ ...over, excerpt }));
       expect(known.since).toBeUndefined();
       expect(known.events).toEqual(raw().events);
@@ -553,6 +554,56 @@ describe("Einbruch: Der Bestand bleibt, bis eine zweite Nacht dasselbe sagt", ()
     const second = run(ctx({ prev: first, fetched: other, ...TOMORROW }), ok(other, []));
     expect(second).toMatchObject({ called: true, result: "extrahiert" });
     expect(nextOf(second)).toMatchObject({ events: [], status: "keine-termine" });
+  });
+
+  describe("ein zweiter Lauf am selben Tag ist keine zweite Nacht (Plan 0104, E3)", () => {
+    const at = (now: string) => ({ today: now.slice(0, 10), now });
+    const EVENING = at("2026-10-12T22:56:00+02:00");
+    const MIDNIGHT = at("2026-10-13T01:19:00+02:00");
+    const MORNING = at("2026-10-13T04:56:00+02:00");
+    const other = fetched(["Neues Programm folgt", "Stand 13.10."]);
+    const first = nextOf(run(ctx({ fetched: changed, ...EVENING }), ok(changed, events(["Neu 1"]))));
+
+    it("gleiche Seite: Der Bestand bleibt bis zu einem späteren Tag, mindestens sechs Stunden danach", () => {
+      expect(first.pending?.since).toBe(EVENING.now);
+      let prev = first;
+      for (const when of [at("2026-10-12T23:30:00+02:00"), MIDNIGHT, at("2026-10-13T04:55:59+02:00")]) {
+        const r = run(ctx({ prev, fetched: changed, ...when }));
+        expect(r).toMatchObject({ called: false, result: "einbruch" });
+        prev = nextOf(r);
+        expect(prev).toEqual(first);
+      }
+      const due = run(ctx({ prev, fetched: changed, ...MORNING }));
+      expect(due).toMatchObject({ called: false, result: "pending-uebernommen" });
+      expect(nextOf(due).events.map((e) => e.title)).toEqual(["Neu 1"]);
+    });
+
+    it("am Tag selbst genügen sechs Stunden nicht", () => {
+      const early = nextOf(run(ctx({ fetched: changed }), ok(changed, [])));
+      const late = run(ctx({ prev: early, fetched: changed, ...at("2026-10-12T23:59:00+02:00") }));
+      expect(late).toMatchObject({ called: false, result: "einbruch" });
+    });
+
+    it("weiter geänderte Seite: neues Ergebnis, aber die Frist läuft ab dem ersten Einbruch", () => {
+      const second = run(ctx({ prev: first, fetched: other, ...MIDNIGHT }), ok(other, []));
+      expect(second).toMatchObject({ called: true, result: "einbruch" });
+      expect(nextOf(second)).toMatchObject({ events: first.events, pending: { events: [], since: EVENING.now } });
+      const third = run(ctx({ prev: nextOf(second), fetched: other, ...MORNING }));
+      expect(third).toMatchObject({ called: false, result: "pending-uebernommen" });
+    });
+
+    it("kehren die Angebote zurück, fällt pending weg", () => {
+      const back = run(ctx({ prev: first, ...MIDNIGHT }));
+      expect(back).toMatchObject({ called: false, result: "unveraendert" });
+      expect(nextOf(back)).not.toHaveProperty("pending");
+    });
+
+    it("pending ohne Zeitpunkt (Stand von früher): Der heutige Lauf zählt als erster", () => {
+      const { since: _s, ...pending } = first.pending ?? { events: [], inputHash: "", model: "" };
+      const r = run(ctx({ prev: { ...first, pending }, fetched: changed, ...MORNING }));
+      expect(r).toMatchObject({ called: false, result: "einbruch" });
+      expect(nextOf(r).pending?.since).toBe(MORNING.now);
+    });
   });
 
   it("die Seite ist wieder wie vorher: alte Events, pending verworfen", () => {
@@ -952,7 +1003,8 @@ describe("emptySince: hatte künftige Termine und hat keine mehr (ADR 0033)", ()
 
   it("gesetzt nach übernommenem Einbruch auf []; nicht bei einer Einheit, die nie Events hatte", () => {
     const collapsed = nextOf(run(ctx({ fetched: changed }), ok(changed, [])));
-    expect(nextOf(run(ctx({ prev: collapsed, fetched: changed }))).emptySince).toBe(NOW);
+    const adopted = nextOf(run(ctx({ prev: collapsed, fetched: changed, ...TOMORROW })));
+    expect(adopted.emptySince).toBe(TOMORROW.now);
     const never = nextOf(run(ctx({ prev: raw(four, []), fetched: changed }), ok(changed, [])));
     expect(never).not.toHaveProperty("emptySince");
   });

@@ -15,7 +15,7 @@ Das Entdecken lief nur von Hand und meist trocken, weil einzelne neue Anbieter f
 1. **Bei jedem Kandidaten mit Ertrag urteilt der Aufnahme-Richter je Angebot.** Mindestens eines muss `neu` sein. Seine Terminseiten tragen `auto`, der Build zeigt von ihnen nur, was `neu` ist, und der Nachtlauf prüft sie alle 30 Tage nach.
 2. **Danach prüft der Anbieter-Richter den ganzen Eintrag:** Bietet er selbst an, fehlt er im Katalog, passt er in unser Gebiet? Er sieht den Eintrag, die gelesenen Seiten und ähnliche Einträge des Katalogs. Im Zweifel nimmt er nicht auf.
 3. **Der Monatslauf startet selbst,** an einem Tag vom 1. bis 7. jedes Monats, und endet, sobald jede Region einmal vollständig lief. Wie viele Anbieter er aufnimmt, begrenzt nur die Zeit (ADR 0063).
-4. **Rot wird er erst, wenn eine Region 70 Tage lang nicht vollständig war,** oder bei fehlender Anmeldung und erschöpftem Kontingent. Ein Tag, der wegen eines wartenden Nachtlaufs ausfällt, ist grün.
+4. **Rot wird er erst, wenn eine Region 70 Tage lang nicht vollständig war,** oder bei fehlender Anmeldung und erschöpftem Kontingent. Andere Daten-Läufe für Nürnberg und Fürth wartet er ab (ADR 0068).
 5. **Drei Halte ohne Menschen:** Die Notbremse aus ADR 0062 hält auch das Entdecken an. Reißt ein neuer Anbieter ein Größenbudget, wird er vor dem Push verworfen und im nächsten Monat neu versucht. Was offen bleibt, wird ein Klärfall und im nächsten Monat neu geprüft.
 6. **Wie viele der bekannten Anbieter das Entdecken wiederfindet, sperrt den Start nicht.** Plan 0050 verlangte 90 %. Ein übersehener Anbieter schadet niemandem und kann im nächsten Monat gefunden werden, ein falscher steht in der App.
 

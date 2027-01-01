@@ -15,16 +15,17 @@ import type { CallRecord, ExtractInput, Extractor } from "../lib/extract.ts";
 import type { PageOutcome } from "../lib/fetch.ts";
 import { extractPage } from "../lib/html-extract.ts";
 import { AngehaengtFile } from "../lib/katalog-budget.ts";
-import { AnhaengenFile, PflegeLauf } from "../lib/pflege.ts";
+import { AnhaengenFile, explorationAfter, PflegeLauf } from "../lib/pflege.ts";
 import { type ProviderRaw, RawEvent, type UnitState } from "../lib/raw.ts";
 import type { CrawlFetch } from "../lib/site-crawl.ts";
 import { okOutcome, unitOfInput } from "../lib/test-events.ts";
+import { normalizeUrl } from "../lib/url.ts";
 import type { Admit, Appeal } from "./admission.ts";
 import { commitProgrammePages, GateError } from "./discover-git.ts";
 import { hostQueue } from "./host-queue.ts";
 import { resetHttp } from "./http.ts";
 import { pflegeArgsError, runPflege } from "./pflege.ts";
-import { crawlFetcher } from "./site-crawl.ts";
+import { crawlFetcher, PARALLEL_SITES } from "./site-crawl.ts";
 
 const scratch = mkdtempSync(join(tmpdir(), "zp-pflege-test-"));
 afterAll(() => rmSync(scratch, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }));
@@ -194,7 +195,7 @@ function extractor() {
 
 type Answer = AdmissionKind | "fehler" | "limit";
 /** Fake-Richter: Was der Bestand oder ein Nachbar zur selben Zeit zeigt, ist nicht neu; `answers` je Titel geht vor */
-function judges(answers: Record<string, Answer> = {}, second: Record<string, Ruling | "fehler"> = {}) {
+function judges(answers: Record<string, Answer> = {}, second: Record<string, Ruling | "fehler" | "limit"> = {}) {
   const asked: string[][] = [];
   const appealed: Array<Parameters<Appeal>[0]> = [];
   const admit: Admit = async (input) => {
@@ -216,8 +217,9 @@ function judges(answers: Record<string, Answer> = {}, second: Record<string, Rul
     appealed.push(input);
     const calls = [{ ...call, step: "appeal" as const }];
     const rulings = input.candidates.map((c) => second[c.title] ?? { kind: "unklar" as const, reason: "auch unklar" });
+    if (rulings.includes("limit")) return { outcome: { kind: "abort", abort: "limit" }, calls };
     if (rulings.includes("fehler")) return { outcome: { kind: "fehler", reason: "kaputt" }, calls };
-    return { outcome: { kind: "ok", rulings: rulings.filter((r) => r !== "fehler") }, calls };
+    return { outcome: { kind: "ok", rulings: rulings.filter((r) => typeof r !== "string") }, calls };
   };
   return { admit, appeal, asked, appealed };
 }
@@ -251,6 +253,8 @@ async function pflege(o: {
   onFetch?: () => void;
   judges?: ReturnType<typeof judges>;
   geocoder?: Partial<Parameters<typeof runPflege>[0]["deps"]["geocoder"]>;
+  budgetMin?: number;
+  stage?: Parameters<typeof runPflege>[0]["stage"];
   crawlFetch?: Parameters<typeof runPflege>[0]["deps"]["crawlFetch"];
 }) {
   const s = site(o.pages, o.blocked, o.onFetch);
@@ -270,7 +274,8 @@ async function pflege(o: {
     keyParts: { prompt: "P", schema: "{}", model: "haiku" },
     runDir,
     ignoreRest: o.ignoreRest ?? false,
-    budgetMin: 120,
+    budgetMin: o.budgetMin ?? 120,
+    ...(o.stage ? { stage: o.stage } : {}),
     ...(o.clock ? { clock: o.clock } : {}),
     signal: new AbortController().signal,
     log: () => undefined,
@@ -289,6 +294,7 @@ async function pflege(o: {
         geocodeExact: async () => ({ kind: "kein-treffer" }),
         geocodeName: async () => ({ kind: "kein-treffer" }),
         newOrte: () => ({}),
+        stats: () => ({ requests: 2, waitMs: 120_000 }),
         ...o.geocoder,
       },
       admit: j.admit,
@@ -631,9 +637,21 @@ describe("Nachtrag 5 im Pflegelauf (Plan 0049)", () => {
 
 describe("pflegeArgsError (E6)", () => {
   it("--katalog nur mit --dry-run; live erlaubt (S2)", () => {
-    expect(pflegeArgsError({ dryRun: false, katalog: "k.yaml" })).toMatch(/--katalog nur mit --dry-run/);
-    expect(pflegeArgsError({ dryRun: false })).toBeUndefined();
-    expect(pflegeArgsError({ dryRun: true, katalog: "k.yaml" })).toBeUndefined();
+    expect(pflegeArgsError({ dryRun: false, katalog: "k.yaml", today: TODAY })).toMatch(/--katalog nur mit --dry-run/);
+    expect(pflegeArgsError({ dryRun: false, today: TODAY })).toBeUndefined();
+    expect(pflegeArgsError({ dryRun: true, katalog: "k.yaml", today: TODAY })).toBeUndefined();
+  });
+
+  it("--seit und --beendet nur live und in gültiger Form (Plan 0104, E10)", () => {
+    const error = (a: { seit?: string; beendet?: string; dryRun?: boolean }) =>
+      pflegeArgsError({ dryRun: false, today: TODAY, ...a });
+    expect(error({ seit: TODAY, beendet: "a.de,b-c.example.org" })).toBeUndefined();
+    expect(error({ seit: TODAY })).toBeUndefined();
+    expect(error({ seit: TODAY, dryRun: true })).toMatch(/--seit nicht mit --dry-run/);
+    expect(error({ beendet: "a.de" })).toMatch(/--beendet nur mit --seit/);
+    for (const seit of ["gestern", "2026-13-01", "2026-10-07"]) expect(error({ seit })).toMatch(/--seit: kein Datum/);
+    for (const beendet of ["https://a.de", "a.de;b.de", "localhost", "$(id).de"])
+      expect(error({ seit: TODAY, beendet })).toMatch(/--beendet: kein Host/);
   });
 });
 
@@ -764,9 +782,10 @@ describe("runPflege live (Plan 0049, S2): Anhängen mit G1–G4", () => {
     });
     expect(subjects()).toEqual(["start"]);
     expect([run.abort, run.append]).toEqual(["zeit", []]);
-    expect(run.states.nuernberg?.seiten).toMatchObject([
-      { url: URL_C, ergebnis: "fehler", grund: "Zeit reichte nicht zum Anhängen" },
-    ]);
+    expect(run.rows[0]?.kandidaten).toMatchObject([{ ergebnis: "fehler", grund: "Zeit reichte nicht zum Anhängen" }]);
+    // nicht im Zustand: Als gescheitert käme sie in diesem Termin nicht wieder (Plan 0104, E10)
+    expect(run.states.nuernberg?.seiten).toEqual([]);
+    expect(run.states.nuernberg?.erkundung[0]?.offen.map((x) => x.score)).toEqual([99]);
   });
 
   it("ein anderer Fehler beim Commit (G2) bricht den Lauf ab", async () => {
@@ -855,11 +874,449 @@ describe("runPflege live (Plan 0049, S2): Anhängen mit G1–G4", () => {
   });
 });
 
+describe("Etappen (Plan 0104, E10)", () => {
+  const MIN = 60_000;
+  /** 200 Seiten: neun Übersichten mit je 20 Seiten, darunter fünf mit einem neuen Kurs, und was von dort weitergeht */
+  const big = () => {
+    const [one = HOME, ...more] = Array.from({ length: 9 }, (_, i) => `${HOME}/thema-${i}`);
+    const offers = [...Object.keys(COURSES).map((n) => course(n as keyof typeof COURSES)), MASSAGE];
+    const pages: Record<string, string> = {
+      [HOME]: html([one, ...more].map((u) => `<a href="${u}">Thema</a>`).join(" ")),
+      [URL_A]: KRABBEL,
+    };
+    for (const [i, top] of [one, ...more].entries()) {
+      const links = Array.from({ length: 20 }, (_, n) => `${top}/seite-${n}`);
+      pages[top] = html(`<p>Thema ${i}</p>${links.map((u) => `<a href="${u}">Seite</a>`).join(" ")}`);
+      for (const [n, u] of links.entries()) pages[u] = html(`<p>Seite ${n} zu Thema ${i}</p>`);
+    }
+    for (const [i, text] of offers.entries()) pages[`${HOME}/thema-${i}/seite-7`] = text;
+    // Kopie der ersten, in einer späteren Etappe erreicht: Sie gilt auch dann als doppelt
+    pages[`${HOME}/thema-7/seite-7`] = offers[0] ?? "";
+    // Worte statt Zahlen: Gleiche Texte hielte der Seitenfinder für Kopien und folgte ihnen nicht
+    for (const [n, word] of ["Anton", "Berta", "Cäsar", "Dora", "Emil", "Frida", "Gustav", "Helga", "Ida"].entries()) {
+      pages[`${HOME}/thema-8/seite-${n}`] = html(`<p>Weiter zu ${word}</p><a href="${HOME}/ende-${n}">x</a>`);
+      pages[`${HOME}/ende-${n}`] = html(`<p>Ende ${word}</p>`);
+    }
+    return pages;
+  };
+
+  /** Kette wie in Actions: Jede Etappe beginnt auf dem Stand, den die davor hinterließ; eine Seite dauert eine Minute */
+  async function chain(budgetMin: number, o: { proofMin?: number; max?: number } = {}) {
+    const { repo, live, catalogNow } = liveRepo();
+    const pages = big();
+    const stages: Array<Awaited<ReturnType<typeof pflege>>> = [];
+    let state: DiscoverState | undefined;
+    let beendet: string[] = [];
+    for (let n = 0; n < (o.max ?? 20); n++) {
+      let min = 0;
+      const given = judges();
+      const stage = await pflege({
+        pages,
+        ...(state ? { state, stage: { since: TODAY, endedHosts: beendet } } : {}),
+        catalog: catalogNow(),
+        live,
+        budgetMin,
+        clock: () => min * MIN,
+        onFetch: () => min++,
+        judges: {
+          ...given,
+          admit: async (input, signal) => {
+            min += o.proofMin ?? 0;
+            return given.admit(input, signal);
+          },
+        },
+      });
+      stages.push(stage);
+      state = stage.run.states.nuernberg;
+      beendet = stage.run.beendet;
+      repo.git("add", "-A");
+      repo.git("commit", "-qm", "data: Pflege");
+      if (!stage.run.weiter) break;
+    }
+    return {
+      stages,
+      state,
+      crawled: stages.flatMap((s) => s.crawled),
+      proven: stages.flatMap((s) => s.seen.map((x) => x.pageUrls[0])),
+      pages: programmeOf(catalogNow(), P),
+    };
+  }
+
+  it("lesen zusammen dieselben Seiten wie ein langer Lauf, hängen dasselbe an und beweisen nichts doppelt", async () => {
+    const whole = await chain(10_000);
+    expect(whole.stages).toHaveLength(1);
+    expect(whole.crawled).toHaveLength(200);
+    // die bekannte und vier der fünf Kurse: Das Krabbelturnen liegt zur Zeit des bekannten Treffs, also nichts Neues
+    expect(whole.pages).toHaveLength(5);
+    const parts = await chain(80);
+    // 60 Minuten Suche je Etappe
+    expect(parts.stages.map((s) => s.run.weiter)).toEqual([true, true, true, false]);
+    expect(new Set(parts.crawled)).toEqual(new Set(whole.crawled));
+    expect(parts.pages.toSorted()).toEqual(whole.pages.toSorted());
+    expect(parts.proven.toSorted()).toEqual(whole.proven.toSorted());
+    // mehrmals holt die Kette nur Startseiten (auch die eben angehängten), nicht die Übersichten
+    const twice = parts.crawled.filter((u, i) => parts.crawled.indexOf(u) !== i);
+    expect(whole.pages).toEqual(expect.arrayContaining(twice.filter((u) => u !== HOME)));
+    expect(parts.state?.erkundung).toEqual([]);
+  });
+
+  it("fehlen nur Beweise, liest die nächste Etappe die Website nicht noch einmal", async () => {
+    const r = await chain(280, { proofMin: 45 });
+    expect(r.stages.length).toBeGreaterThan(1);
+    const [first, second] = r.stages;
+    expect(first?.crawled).toHaveLength(200);
+    expect(second?.crawled.length).toBeLessThan(10);
+    expect(r.pages).toHaveLength(5);
+    expect(new Set(r.proven).size).toBe(r.proven.length);
+  });
+
+  it("wer auf seinen Beweis wartet, wird erst dafür geholt, nicht in jeder Etappe wieder", async () => {
+    const r = await chain(120, { proofMin: 35 });
+    expect(r.stages.length).toBeGreaterThan(2);
+    expect(r.pages).toHaveLength(5);
+    const known = new Set([HOME, URL_A]);
+    const read = new Set<string>();
+    let late = 0;
+    for (const { crawled, seen, run } of r.stages) {
+      const again = crawled.filter((u) => read.has(u) && !known.has(u));
+      // noch einmal geholt ist nur, was diese Etappe auch bewies
+      expect(seen.map((x) => x.pageUrls[0])).toEqual(expect.arrayContaining(again));
+      late += again.length;
+      for (const u of crawled) read.add(u);
+      for (const a of run.append) known.add(a.page.url);
+    }
+    expect(late).toBeGreaterThan(0);
+  });
+
+  const LAST_WEEK = "2026-09-29";
+  const going = (over: Partial<DiscoverState["erkundung"][number]>) => ({
+    anbieter: P,
+    seit: LAST_WEEK,
+    offen: [],
+    besucht: "",
+    ...over,
+  });
+
+  it("reicht die Zeit nicht für alle Übersichten, liest die nächste Etappe die übrigen, jede einmal", async () => {
+    const tops = Array.from({ length: 9 }, (_, i) => `${HOME}/thema-${i}`);
+    const offen = [{ url: `${HOME}/ende-0`, score: 3 }, ...tops.map((url) => ({ url, score: 98 }))];
+    const stages: string[][] = [];
+    let state: DiscoverState = {
+      ...emptyState("nuernberg"),
+      gepflegt: [{ anbieter: P, datum: LAST_WEEK }],
+      erkundung: [going({ offen })],
+    };
+    for (const n of [1, 2]) {
+      let min = 0;
+      const { run, crawled } = await pflege({
+        pages: big(),
+        state,
+        ...(n > 1 ? { stage: { since: TODAY, endedHosts: [] } } : {}),
+        budgetMin: 8,
+        clock: () => min * MIN,
+        onFetch: () => min++,
+      });
+      stages.push(crawled.filter((u) => tops.includes(u)));
+      state = run.states.nuernberg ?? state;
+    }
+    const [first = [], second = []] = stages;
+    expect(first.length).toBeGreaterThan(0);
+    expect(second.length).toBeGreaterThan(0);
+    expect(first.filter((u) => second.includes(u))).toEqual([]);
+  });
+
+  it("wer in diesem Termin noch nicht dran war, beginnt auch in der zweiten Etappe von vorn", async () => {
+    const neu = `${HOME}/neu`;
+    const pages = { ...PAGES, [HOME]: html(`<a href="${neu}">Babymassage</a>`), [neu]: MASSAGE };
+    // letzte Woche war die Website zu Ende gelesen, samt Startseite und der Adresse, unter der heute ein Kurs steht
+    const before = explorationAfter({
+      before: undefined,
+      anbieter: P,
+      crawl: { open: [], visited: [HOME, neu].map((u) => normalizeUrl(u) ?? "") },
+      overviews: [],
+      unproven: [`${HOME}/weg`],
+      failed: [],
+      today: LAST_WEEK,
+    });
+    if (!before) throw new Error("fehlt");
+    const at = async (datum: string) =>
+      (
+        await pflege({
+          pages,
+          state: { ...emptyState("nuernberg"), gepflegt: [{ anbieter: P, datum }], erkundung: [before] },
+          stage: { since: TODAY, endedHosts: [] },
+        })
+      ).crawled.includes(neu);
+    expect([await at(LAST_WEEK), await at(TODAY)]).toEqual([true, false]);
+  });
+
+  it("ein Host, der von der ersten Anfrage an abwehrt, bekommt in der nächsten Etappe keine mehr", async () => {
+    const refusing = async (answers: string) => {
+      const { live } = liveRepo();
+      const crawlFetch = () => async (url: string) =>
+        url === answers
+          ? site({ [url]: html("<p>Ja</p>") }).crawlFetch()(url)
+          : ({ ok: false, url, reason: "HTTP 403", cost: 1, isTemporary: true } as const);
+      const offen = [1, 2, 3, 4, 5, 6].map((n) => ({ url: `${HOME}/x-${n}`, score: 3 }));
+      const state = { ...emptyState("nuernberg"), erkundung: [going({ offen })] };
+      return (await pflege({ pages: {}, live, state, crawlFetch })).run.beendet;
+    };
+    // gelang dort etwas, war es nicht der Host: Er endet nur, weil danach auch die Probe scheitert
+    expect([await refusing(""), await refusing(HOME)]).toEqual([["example.org"], []]);
+  });
+
+  it("kommt ein Wartender nicht mehr dran, geht es in der nächsten Etappe weiter", async () => {
+    const neu2 = `${HOME}/neu2`;
+    const state = {
+      ...emptyState("nuernberg"),
+      erkundung: [going({ seit: TODAY, offen: [URL_C, neu2].map((url) => ({ url, score: 99 })) })],
+    };
+    const { live } = liveRepo();
+    let min = 0;
+    const given = judges();
+    const { run, crawled } = await pflege({
+      pages: { [HOME]: html("<p>Nichts</p>"), [URL_A]: KRABBEL, [URL_C]: MASSAGE, [neu2]: course("Musikgarten") },
+      live,
+      state,
+      clock: () => min * MIN,
+      judges: {
+        ...given,
+        admit: async (input, signal) => {
+          min = 125;
+          return given.admit(input, signal);
+        },
+      },
+    });
+    expect(crawled).not.toContain(neu2);
+    expect(run.append.map((a) => a.page.url)).toEqual([URL_C]);
+    expect([run.weiter, run.abort]).toEqual([true, "zeit"]);
+    expect(run.states.nuernberg?.erkundung[0]?.offen).toEqual([{ url: neu2, score: 99 }]);
+  });
+
+  it("ein Wartender, der nur vorübergehend nicht kommt, bleibt offen und verlangt keine weitere Etappe", async () => {
+    const waiting = { url: URL_C, score: 99 };
+    const state = { ...emptyState("nuernberg"), erkundung: [going({ seit: TODAY, offen: [waiting] })] };
+    const at = async (fail: Partial<Extract<CrawlFetch, { ok: false }>>) => {
+      const { live } = liveRepo();
+      const pages = { [HOME]: html("<p>Nichts</p>"), [URL_A]: KRABBEL };
+      const crawlFetch = () => async (url: string) =>
+        url === URL_C ? ({ ok: false, url, reason: "weg", cost: 1, ...fail } as const) : site(pages).crawlFetch()(url);
+      const { run } = await pflege({ pages, live, state, crawlFetch });
+      return [run.weiter, run.abort, run.states.nuernberg?.erkundung.flatMap((e) => e.offen)];
+    };
+    expect(await at({ isTemporary: true })).toEqual([false, undefined, [waiting]]);
+    expect(await at({})).toEqual([false, undefined, []]);
+  });
+
+  /** Ein Lauf mit wartenden Kandidaten; `special` antwortet statt der Website, eine Seite dauert eine Minute */
+  async function waiters(o: {
+    waiting: string[];
+    pages?: Record<string, string>;
+    special?: Record<string, () => Partial<Extract<CrawlFetch, { ok: false }>> | string>;
+    budgetMin?: number;
+    proofMin?: number;
+  }) {
+    const { live } = liveRepo();
+    const pages = { [HOME]: html("<p>Nichts</p>"), [URL_A]: KRABBEL, ...o.pages };
+    const state = {
+      ...emptyState("nuernberg"),
+      erkundung: [going({ seit: TODAY, offen: o.waiting.map((url) => ({ url, score: 99 })) })],
+    };
+    const asked: string[] = [];
+    let min = 0;
+    const given = judges();
+    const crawlFetch =
+      () =>
+      async (url: string): Promise<CrawlFetch> => {
+        asked.push(url);
+        min++;
+        const answer = o.special?.[url]?.() ?? url;
+        if (typeof answer === "string") return { ...(await site(pages).crawlFetch()(answer)), url };
+        return { ok: false, url, reason: "HTTP 503", cost: 1, isTemporary: true, ...answer };
+      };
+    const r = await pflege({
+      pages,
+      live,
+      state,
+      crawlFetch,
+      clock: () => min * MIN,
+      ...(o.budgetMin ? { budgetMin: o.budgetMin } : {}),
+      judges: {
+        ...given,
+        admit: async (input, signal) => {
+          min += o.proofMin ?? 0;
+          return given.admit(input, signal);
+        },
+      },
+    });
+    const offen = r.run.states.nuernberg?.erkundung.flatMap((e) => e.offen.map((x) => x.url)) ?? [];
+    return { ...r, asked, offen };
+  }
+  const rowsOf = (runDir: string) =>
+    PflegeLauf.parse(JSON.parse(readFileSync(join(runDir, "lauf.json"), "utf8"))).anbieter.flatMap((a) => a.seiten);
+  const broken = [1, 2, 3, 4, 5].map((n) => `${HOME}/kaputt-${n}`);
+  const down = Object.fromEntries(broken.map((url) => [url, () => ({})]));
+
+  it("fünf gestörte Wartende halten die übrigen nicht auf und stehen danach hinten", async () => {
+    const last = `${HOME}/neu2`;
+    const { run, asked, offen, runDir } = await waiters({
+      waiting: [...broken, URL_C, last],
+      pages: { [URL_C]: MASSAGE, [last]: course("Musikgarten") },
+      special: down,
+      proofMin: 120,
+    });
+    expect(run.append.map((a) => a.page.url)).toEqual([URL_C]);
+    expect(asked).not.toContain(last);
+    expect(offen).toEqual([last, ...broken]);
+    expect(run.beendet).toEqual([]);
+    // die Startseite kam als Probe noch einmal und zählt nicht als Kandidat
+    expect(asked.length).toBe(new Set(asked).size + 1);
+    expect(rowsOf(runDir)).toHaveLength(new Set(asked).size);
+  });
+
+  it("wehrt der Host erst bei den Wartenden ab, bekommt er in der nächsten Etappe keine Anfrage mehr", async () => {
+    let times = 0;
+    const { run, asked, offen } = await waiters({
+      waiting: [...broken, URL_C],
+      pages: { [URL_C]: MASSAGE },
+      // beide Startseiten antworten einmal, danach nichts mehr
+      special: {
+        ...down,
+        [HOME]: () => (times++ === 0 ? HOME : {}),
+        [URL_A]: () => (times++ <= 1 ? URL_A : {}),
+      },
+    });
+    expect(asked).not.toContain(URL_C);
+    expect([run.beendet, run.weiter]).toEqual([["example.org"], false]);
+    expect(offen.toSorted()).toEqual([URL_C, ...broken].toSorted());
+  });
+
+  it("leiten mehrere Wartende auf dieselbe Seite weiter, wird sie einmal bewiesen und ist dann erledigt", async () => {
+    const old = [`${HOME}/alt-1`, `${HOME}/alt-2`];
+    const to = (url: string) => () => url;
+    const at = (text: string) =>
+      waiters({
+        waiting: [...old, URL_C],
+        pages: { [URL_C]: text },
+        special: Object.fromEntries(old.map((url) => [url, to(URL_C)])),
+      });
+    // Zeit und Ort des bekannten Treffs: nichts Neues, also steht die Seite danach auch nicht im Katalog
+    const r = await at(course("Krabbelturnen"));
+    expect(r.seen.map((x) => x.pageUrls[0])).toEqual([URL_C]);
+    expect(r.run.rows.flatMap((row) => row.kandidaten.map((k) => [k.url, k.ergebnis]))).toEqual([
+      [URL_C, "deckungsgleich"],
+    ]);
+    expect([r.offen, r.run.weiter]).toEqual([[], false]);
+    // auch wenn dort kein Kurs mehr steht
+    expect((await at(html("<p>Zurzeit kein Kurs</p>"))).offen).toEqual([]);
+  });
+
+  it("was die Suche dieses Laufs schon entschied, wird nicht noch einmal geholt", async () => {
+    const gone = `${HOME}/weg`;
+    const link = (url: string) => `<a href="${url}">Babymassage</a>`;
+    const { asked, offen } = await waiters({ waiting: [gone], pages: { [HOME]: html(link(gone)) } });
+    expect(asked.filter((url) => url === gone)).toHaveLength(1);
+    expect(offen).toEqual([]);
+  });
+
+  it("ein bewiesener Wartender steht auch dann nicht mehr offen, wenn die Suche nur seinen Link sah", async () => {
+    const others = Array.from({ length: 12 }, (_, n) => `${HOME}/babymassage-${n}`);
+    const quiet = `${HOME}/x`;
+    const r = await waiters({
+      waiting: [quiet],
+      pages: {
+        [HOME]: html(
+          `${others.map((u) => `<a href="${u}">Babymassage</a>`).join(" ")} <a href="${quiet}">Sonstiges</a>`,
+        ),
+        ...Object.fromEntries(others.map((u, n) => [u, html(`<p>Seite ${"abcdefghijkl"[n]}</p>`)])),
+        [quiet]: MASSAGE,
+      },
+      budgetMin: 10,
+    });
+    expect(r.run.append.map((a) => a.page.url)).toEqual([quiet]);
+    expect(r.offen.length).toBeGreaterThan(0);
+    expect(r.offen).not.toContain(quiet);
+  });
+
+  it("eine Kopie dessen, was ein Wartender davor anhängte, wird nicht bewiesen; der Bericht nennt sie", async () => {
+    const copy = `${HOME}/kopie`;
+    const gone = `${HOME}/weg`;
+    const r = await waiters({ waiting: [URL_C, copy, gone], pages: { [URL_C]: MASSAGE, [copy]: MASSAGE } });
+    expect(r.seen.map((x) => x.pageUrls[0])).toEqual([URL_C]);
+    expect(rowsOf(r.runDir).filter((s) => [copy, gone].includes(s.url))).toEqual([
+      expect.objectContaining({ url: copy, ok: true, kandidat: false, grund: expect.stringContaining("doppelt") }),
+      expect.objectContaining({ url: gone, ok: false, kandidat: false }),
+    ]);
+  });
+
+  it("eine Ausnahme beim Holen eines Wartenden beendet nicht den Lauf", async () => {
+    const r = await waiters({
+      waiting: [URL_C],
+      special: {
+        [URL_C]: () => {
+          throw new Error("kaputt");
+        },
+      },
+    });
+    expect(r.offen).toEqual([URL_C]);
+    expect(r.run.report).toContain("Ausnahme beim Holen der Kandidaten: kaputt");
+  });
+
+  it("wer fertig ist, ist in der nächsten Etappe nicht dran, auch nicht nach einem eigenen Anhang", async () => {
+    const r = await chain(10_000);
+    const { live } = liveRepo();
+    const again = await pflege({
+      pages: big(),
+      ...(r.state ? { state: r.state } : {}),
+      stage: { since: TODAY, endedHosts: [] },
+      live,
+    });
+    expect([again.crawled, again.run.rows, again.run.weiter]).toEqual([[], [], false]);
+  });
+
+  it("was eine frühere Etappe prüfte, ruht, auch wenn ihr eigener Anhang den Stand des Anbieters änderte", async () => {
+    const state: DiscoverState = {
+      ...emptyState("nuernberg"),
+      seiten: [{ url: URL_C, anbieter: P, geprueft: TODAY, ergebnis: "deckungsgleich", stand: "davor" }],
+      gepflegt: [{ anbieter: P, datum: TODAY }],
+      // über eine andere Adresse noch einmal erreichbar
+      erkundung: [{ anbieter: P, seit: TODAY, offen: [{ url: URL_C, score: 3 }], besucht: "" }],
+    };
+    const proven = async (stage?: { since: string; endedHosts: string[] }) =>
+      (await pflege({ pages: PAGES, state, ...(stage ? { stage } : {}) })).seen.length;
+    expect([await proven({ since: TODAY, endedHosts: [] }), await proven()]).toEqual([0, 1]);
+  });
+
+  it("ein Host, den eine frühere Etappe beendete, bekommt keine Anfrage und verlangt keine weitere Etappe", async () => {
+    const { live } = liveRepo();
+    const { crawled, run } = await pflege({
+      pages: PAGES,
+      live,
+      stage: { since: TODAY, endedHosts: ["example.org"] },
+    });
+    expect([crawled, run.weiter, run.beendet]).toEqual([[], false, ["example.org"]]);
+    expect(run.states.nuernberg?.gepflegt).toEqual([]);
+  });
+
+  it("keine nächste Etappe im Trockenlauf, am Limit des Modells und ohne Fortschritt", async () => {
+    const late = { pages: PAGES, clock: () => 0, budgetMin: 0.000001 };
+    let t = 0;
+    const clock = () => (t += MIN);
+    const { live } = liveRepo();
+    // niemand kam dran: Es fehlte Zeit, aber voran ging nichts
+    expect((await pflege({ ...late, clock, live })).run).toMatchObject({ abort: "zeit", weiter: false });
+    const dry = await pflege({ pages: big(), onFetch: () => (t += MIN), clock: () => t, budgetMin: 20 });
+    expect([dry.run.states.nuernberg?.erkundung.length, dry.run.weiter]).toEqual([1, false]);
+    const limit = await pflege({ pages: PAGES, live, judges: judges({ "Babymassage am Freitag": "limit" }) });
+    expect(limit.run).toMatchObject({ abort: "limit", weiter: false });
+  });
+});
+
 describe("Viele Seiten und zweite Fassung im selben Lauf (Plan 0049, E3)", () => {
   /** Anbieter p1 … p8 auf example.org, je mit vier neuen Kursseiten; Orte über 100 m auseinander */
   const home = catalog.find((p): p is Anbieter => p.id === P && p.role === "anbieter");
   if (!home) throw new Error("Fixture fehlt");
-  const clones = Array.from({ length: 8 }, (_, i): Anbieter => {
+  const clone = (i: number): Anbieter => {
     const id = `pflege-klon-${i + 1}`;
     const base = `https://example.org/${id}`;
     return {
@@ -870,7 +1327,8 @@ describe("Viele Seiten und zweite Fassung im selben Lauf (Plan 0049, E3)", () =>
       venues: home.venues.map((v) => ({ ...v, id: `${id}-haus`, geo: { lat: v.geo.lat + i * 0.01, lon: v.geo.lon } })),
       programme: [{ url: `${base}/programm`, kind: "html", use: "termine" }],
     };
-  });
+  };
+  const clones = Array.from({ length: 8 }, (_, i) => clone(i));
   const sitePages = Object.fromEntries(
     clones.flatMap((c) => {
       const names = Object.keys(COURSES) as Array<keyof typeof COURSES>;
@@ -962,6 +1420,69 @@ describe("Viele Seiten und zweite Fassung im selben Lauf (Plan 0049, E3)", () =>
       offen: [{ score: 99 }, { score: 0 }, { score: 0 }],
     });
     expect(run.rows.map((r) => r.beendet)).toEqual([["example.org: HTTP 429"], ["example.org: HTTP 429"]]);
+  });
+
+  it("wehrt ein Host eine Website ab und bedient eine andere, bekommt er auch in der nächsten Etappe Anfragen", async () => {
+    const [one, two] = clones as [Anbieter, Anbieter];
+    const offen = [1, 2, 3, 4, 5].map((n) => ({ url: `${one.url}/x-${n}`, score: 3 }));
+    const given = site(sitePages).crawlFetch();
+    const beendetFor = async (participants: string[]) =>
+      (
+        await pflege({
+          pages: {},
+          catalog: [...catalog, one, two],
+          participants,
+          raws: {},
+          state: {
+            ...emptyState("nuernberg"),
+            erkundung: [{ anbieter: one.id, seit: "2026-10-01", offen, besucht: "" }],
+          },
+          crawlFetch: () => async (url) =>
+            url.startsWith(one.url) ? { ok: false, url, reason: "HTTP 403", cost: 1, isTemporary: true } : given(url),
+        })
+      ).run.beendet;
+    expect(await beendetFor([one.id])).toEqual(["example.org"]);
+    expect(await beendetFor([one.id, two.id])).toEqual([]);
+  });
+
+  it("wehrt ein Host alle ab, endet er erst für die nächste Etappe, wenn jede Website dort dran war", async () => {
+    // nicht die erste: Deren Adresse ist auch der Anfang von `pflege-klon-10`
+    const first = clone(1);
+    // einer mehr als Plätze: Der letzte käme erst dran, wenn die Zeit schon um ist
+    const many = Array.from({ length: PARALLEL_SITES + 1 }, (_, i) => clone(i));
+    const offen = [1, 2, 3, 4, 5].map((n) => ({ url: `${first.url}/x-${n}`, score: 3 }));
+    const beendetFor = async (participants: string[]) => {
+      let asked = 0;
+      let isOver = false;
+      let release = () => {};
+      const timeUp = new Promise<void>((resolve) => {
+        release = resolve;
+      });
+      const { run } = await pflege({
+        pages: {},
+        catalog: [...catalog, ...many],
+        participants,
+        raws: {},
+        state: {
+          ...emptyState("nuernberg"),
+          erkundung: [{ anbieter: first.id, seit: "2026-10-01", offen, besucht: "" }],
+        },
+        clock: () => (isOver ? 1000 * 60_000 : 0),
+        // die erste Website scheitert fünfmal, dann ist die Zeit um; so lange belegen die übrigen ihre Plätze
+        crawlFetch: () => async (url) => {
+          if (!url.startsWith(first.url)) await timeUp;
+          else if (++asked === 5) {
+            isOver = true;
+            release();
+          }
+          return { ok: false, url, reason: "HTTP 403", cost: 1, isTemporary: true };
+        },
+      });
+      return [run.rows.length, run.beendet];
+    };
+    const ids = many.map((c) => c.id);
+    expect(await beendetFor(ids.slice(0, -1))).toEqual([PARALLEL_SITES, ["example.org"]]);
+    expect(await beendetFor(ids)).toEqual([PARALLEL_SITES, []]);
   });
 
   it("Angefangene belegen höchstens sechs Plätze, solange andere warten", async () => {
@@ -1227,6 +1748,15 @@ describe("Urteile im Pflegelauf (Plan 0098, P4)", () => {
     const limit = await pflege({ pages, judges: judges({ Musikgarten: "limit" }) });
     expect(limit.run.abort).toBe("limit");
     expect(limit.run.states.nuernberg?.erkundung).toMatchObject([
+      { anbieter: P, offen: [{ url: expect.stringContaining(URL_C), score: 99 }] },
+    ]);
+  });
+
+  it("auch am Limit der zweiten Instanz endet der Lauf; ohne ihr Urteil hängt er die Seite nicht an", async () => {
+    const half = judges({ [MASSAGE_TITLE]: "unklar" }, { [MASSAGE_TITLE]: "limit" });
+    const { run } = await pflege({ pages, judges: half });
+    expect([run.abort, run.append]).toEqual(["limit", []]);
+    expect(run.states.nuernberg?.erkundung).toMatchObject([
       { anbieter: P, offen: [{ url: expect.stringContaining(URL_C), score: 99 }] },
     ]);
   });

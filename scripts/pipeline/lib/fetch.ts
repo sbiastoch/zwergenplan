@@ -477,23 +477,33 @@ export function renderFetchMarkdown(input: {
 export const RESOLVE_PREFIX = "Vorab-Auflösung: ";
 
 /**
+ * So viele Anbieter bearbeitet der Nachtlauf gleichzeitig (Modellaufrufe und Kursseiten; der Abruf hat eigene Grenzen).
+ * Ein Tempo, keine Bremse, deshalb beim Setzen der Grenzen nicht verdoppelt: Mehr gleichzeitige Aufrufe belasten das
+ * Nutzungsfenster des Abos.
+ */
+export const PROVIDERS_AT_ONCE = 3;
+
+/**
  * Führt `fn` für alle Einträge aus, höchstens `total` gleichzeitig und `perKey` je Schlüssel (Host). Ergebnisse in
  * Eingabereihenfolge. Rein bis auf die Nebenläufigkeit; `fn` darf nicht werfen (Fehler als Ergebnis liefern). Mit
- * `yields` gilt `perKey` nur, solange Einträge mit anderem Schlüssel warten.
+ * `yields` gilt `perKey` nur, solange Einträge mit anderem Schlüssel warten. Was `later` bringt, stellt sich hinten an;
+ * bis dahin belegt es keinen Platz (Plan 0104, E12).
  */
 export function runLimited<T, R>(
   items: readonly T[],
   limits: { total: number; perKey: number; yields?: true },
   keyOf: (item: T) => string,
   fn: (item: T) => Promise<R>,
+  later?: Promise<readonly T[]>,
 ): Promise<R[]> {
   const out: R[] = new Array(items.length);
   const waiting = items.map((item, i) => ({ item, i, key: keyOf(item) }));
   const active = new Map<string, number>();
   let running = 0;
+  let isComplete = later === undefined;
   return new Promise((resolve, reject) => {
     const pump = () => {
-      if (waiting.length === 0 && running === 0) {
+      if (isComplete && waiting.length === 0 && running === 0) {
         resolve(out);
         return;
       }
@@ -513,6 +523,13 @@ export function runLimited<T, R>(
         }, reject);
       }
     };
+    later
+      ?.then((more) => {
+        waiting.push(...more.map((item, n) => ({ item, i: items.length + n, key: keyOf(item) })));
+        isComplete = true;
+        pump();
+      })
+      .catch(reject);
     pump();
   });
 }
