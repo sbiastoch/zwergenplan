@@ -4435,6 +4435,10 @@
       kind: html
       use: termine
       hint: Wochenplan je Bad, Offener Kurs ohne Voranmeldung. Wochenregel ausrollen; entfällt an Feiertagen, im Düsselstrand auch in den Ferien.
+    - url: https://www.baeder-duesseldorf.de/
+      kind: html
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: nein
     how: Offener Kurs, Anmeldung nur vor Kursbeginn an der Schwimmbadkasse; keine Onlineanmeldung
