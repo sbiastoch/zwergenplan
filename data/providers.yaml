@@ -6206,6 +6206,11 @@
     - url: https://www.dsc-ol.de/sportstaetten
       kind: html
       use: info
+    - url: https://www.dsc-ol.de/?view=article&id=101:trainingszeit-kindersport&catid=83
+      kind: html
+      render: browser
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: unbekannt
   verified: 2026-12-29
