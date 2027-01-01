@@ -521,6 +521,10 @@
     - url: https://dance-maxx.de/kursplan/fit-dank-baby-maxi/
       kind: html
       use: termine
+    - url: https://www.dance-maxx.de/tanzschule-altdorf/
+      kind: html
+      use: termine
+      auto: 2026-12-31
   availability:
     shown: nein
     how: Anmeldung über Nimbuscloud-Login (dancemaxx.nimbuscloud.at) bzw. Kontakt; keine öffentliche Platzanzeige, nur Calendly-Probestunden-Slots
