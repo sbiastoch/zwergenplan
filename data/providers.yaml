@@ -2848,6 +2848,18 @@
     - url: https://studioherzschlag.de/angebot/eltern-kind-turnen/
       kind: html
       use: termine
+    - url: https://studioherzschlag.de/kurse-ab-november-%e2%9d%84%ef%b8%8f/
+      kind: html
+      use: termine
+      auto: 2026-12-31
+    - url: https://studioherzschlag.de/angebot/carry-dance-tanzen-mit-baby-in-der-trage/
+      kind: html
+      use: termine
+      auto: 2026-12-31
+    - url: https://studioherzschlag.de/angebot/eltern-kind-tanz-mit-bianca/
+      kind: html
+      use: termine
+      auto: 2026-12-31
   availability:
     shown: teilweise
     how: "Eigene Kurse: Eversports mit Platzanzeige (JS); externe Partnerkurse (mit * markiert): Terminliste ohne Platzanzeige, Buchung per Formular/Warteliste"
