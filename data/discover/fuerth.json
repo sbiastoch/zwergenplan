@@ -239,6 +239,14 @@
    "stand": "929ef375bea58daf"
   },
   {
+   "url": "https://www.muetterzentrum-fuerth.de/kleinkinderspielgruppen.html",
+   "anbieter": "muetterzentrum-fuerth",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "929ef375bea58daf"
+  },
+  {
    "url": "https://www.muetterzentrum-fuerth.de/lernen-fuer-kinder.html",
    "anbieter": "muetterzentrum-fuerth",
    "geprueft": "2026-12-31",
@@ -271,6 +279,22 @@
    "stand": "929ef375bea58daf"
   },
   {
+   "url": "https://www.muetterzentrum-fuerth.de/mehrgenerationenhaus_muetterzentrum_fuerth_preswespiegel.html",
+   "anbieter": "muetterzentrum-fuerth",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "929ef375bea58daf"
+  },
+  {
+   "url": "https://www.muetterzentrum-fuerth.de/mehrgenerationenhaus_muetterzentrum_fuerth_treffs.html",
+   "anbieter": "muetterzentrum-fuerth",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "929ef375bea58daf"
+  },
+  {
    "url": "https://www.musikschule-fuerth.de/unterricht/angebote-fuer-erwachsene-und-senioren-unterricht-ensembles/",
    "anbieter": "musikschule-fuerth",
    "geprueft": "2026-12-31",
@@ -295,6 +319,38 @@
    "stand": "ee8b63a3b8f8a259"
   },
   {
+   "url": "https://www.vhs-fuerth.de/fileadmin/vhs-fuerth/PDF-Dateien/Programmhefte/Programmheft_262_comp.pdf",
+   "anbieter": "vhs-fuerth",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "kein neues Angebot",
+   "stand": "ee8b63a3b8f8a259"
+  },
+  {
+   "url": "https://www.vhs-fuerth.de/kurs/gesellschaft-junge-vhs/eltern-kind-turnen-alter-112-bis-212-jahre/262-16301",
+   "anbieter": "vhs-fuerth",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "ee8b63a3b8f8a259"
+  },
+  {
+   "url": "https://www.vhs-fuerth.de/kurs/gesellschaft-junge-vhs/eltern-kind-turnen-alter-2-bis-3-jahre/262-16303",
+   "anbieter": "vhs-fuerth",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "ee8b63a3b8f8a259"
+  },
+  {
+   "url": "https://www.vhs-fuerth.de/kurs/gesellschaft-junge-vhs/eltern-kind-turnen-alter-3-bis-4-jahre/262-16302",
+   "anbieter": "vhs-fuerth",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "ee8b63a3b8f8a259"
+  },
+  {
    "url": "https://www.vhs-fuerth.de/kurs/gesellschaft-junge-vhs/junge-vhs/eltern-kind-turnen-alter-112-bis-212-jahre/262-16301",
    "anbieter": "vhs-fuerth",
    "geprueft": "2026-12-31",
@@ -312,6 +368,22 @@
   },
   {
    "url": "https://www.vhs-fuerth.de/kurs/gesellschaft-junge-vhs/junge-vhs/eltern-kind-turnen-alter-3-bis-4-jahre/262-16302",
+   "anbieter": "vhs-fuerth",
+   "geprueft": "2026-12-31",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "ee8b63a3b8f8a259"
+  },
+  {
+   "url": "https://www.vhs-fuerth.de/kurs/gesellschaft-junge-vhs/junge-vhs/miteinander-in-bewegung/eltern-kind-turnen-alter-112-bis-212-jahre/262-16301",
+   "anbieter": "vhs-fuerth",
+   "geprueft": "2026-12-31",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "ee8b63a3b8f8a259"
+  },
+  {
+   "url": "https://www.vhs-fuerth.de/kurs/gesellschaft-junge-vhs/junge-vhs/miteinander-in-bewegung/eltern-kind-turnen-alter-3-bis-4-jahre/262-16302",
    "anbieter": "vhs-fuerth",
    "geprueft": "2026-12-31",
    "ergebnis": "ohne-ertrag",
@@ -353,5 +425,2579 @@
    "datum": "2026-12-31"
   }
  ],
- "erkundung": []
+ "erkundung": [
+  {
+   "anbieter": "famalie-fuerth-familienzentrum",
+   "seit": "2026-12-31",
+   "offen": [
+    {
+     "url": "https://www.bindungsorientierte-familienbegleitung.de/famalie",
+     "score": 98
+    },
+    {
+     "url": "https://www.bindungsorientierte-familienbegleitung.de/kursbedingungen",
+     "score": 1
+    },
+    {
+     "url": "https://www.bindungsorientierte-familienbegleitung.de/stillvorbereitungskurs",
+     "score": 1
+    },
+    {
+     "url": "https://www.bindungsorientierte-familienbegleitung.de/stillvorbereitungskurs-online",
+     "score": 1
+    },
+    {
+     "url": "https://www.bindungsorientierte-familienbegleitung.de/abenteuerland",
+     "score": 0
+    },
+    {
+     "url": "https://www.bindungsorientierte-familienbegleitung.de/abschied-von-der-windel",
+     "score": 0
+    },
+    {
+     "url": "https://www.bindungsorientierte-familienbegleitung.de/autonomie",
+     "score": 0
+    },
+    {
+     "url": "https://www.bindungsorientierte-familienbegleitung.de/beikostworkshop",
+     "score": 0
+    },
+    {
+     "url": "https://www.bindungsorientierte-familienbegleitung.de/datenschutzerkl%C3%A4rung",
+     "score": 0
+    },
+    {
+     "url": "https://www.bindungsorientierte-familienbegleitung.de/einzelberatung",
+     "score": 0
+    },
+    {
+     "url": "https://www.bindungsorientierte-familienbegleitung.de/empowerment-yoga",
+     "score": 0
+    },
+    {
+     "url": "https://www.bindungsorientierte-familienbegleitung.de/faires-raufen",
+     "score": 0
+    },
+    {
+     "url": "https://www.bindungsorientierte-familienbegleitung.de/gutscheine",
+     "score": 0
+    },
+    {
+     "url": "https://www.bindungsorientierte-familienbegleitung.de/hatha-yoga",
+     "score": 0
+    },
+    {
+     "url": "https://www.bindungsorientierte-familienbegleitung.de/kooperationspartner-innen",
+     "score": 0
+    },
+    {
+     "url": "https://www.bindungsorientierte-familienbegleitung.de/mawiba",
+     "score": 0
+    },
+    {
+     "url": "https://www.bindungsorientierte-familienbegleitung.de/mein-konzept",
+     "score": 0
+    },
+    {
+     "url": "https://www.bindungsorientierte-familienbegleitung.de/stoffwindelworkshop",
+     "score": 0
+    },
+    {
+     "url": "https://www.bindungsorientierte-familienbegleitung.de/trageworkshop",
+     "score": 0
+    },
+    {
+     "url": "https://www.bindungsorientierte-familienbegleitung.de/vermietung",
+     "score": 0
+    },
+    {
+     "url": "https://www.bindungsorientierte-familienbegleitung.de/workshop-digital-detectives",
+     "score": 0
+    },
+    {
+     "url": "https://www.bindungsorientierte-familienbegleitung.de/workshop-digitale-vorsaetze",
+     "score": 0
+    },
+    {
+     "url": "https://www.bindungsorientierte-familienbegleitung.de/workshops",
+     "score": 0
+    },
+    {
+     "url": "https://www.bindungsorientierte-familienbegleitung.de/zentangle",
+     "score": 0
+    },
+    {
+     "url": "https://www.bindungsorientierte-familienbegleitung.de/geschwisterkurs",
+     "score": -1
+    }
+   ],
+   "besucht": "02e7a90f071e0ed7144da017459aee0b5867ac355c14afbd6c8e89046f5b7a9676d513c17e5d598889539411993df45ba3217513a4a7c001b6bb69bbc770ec4fd13dbc4c"
+  },
+  {
+   "anbieter": "musikschule-fuerth",
+   "seit": "2026-12-31",
+   "offen": [
+    {
+     "url": "https://www.musikschule-fuerth.de/unterricht/eltern-kind-kurse/",
+     "score": 98
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/",
+     "score": 98
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/spielraum-maerz/",
+     "score": 2
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/unterricht/alle-unterrichtsangebote-und-der-richtige-einstieg?type=2026",
+     "score": 2
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/unterricht/angebote-fuer-erwachsene-und-senioren-unterricht-ensembles?type=2026",
+     "score": 2
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/unterricht/angebote-fuer-menschen-mit-behinderung-unterricht-ensembles?type=2026",
+     "score": 2
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/unterricht/blechblasinstrumente?type=2026",
+     "score": 2
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/unterricht/die-projekte?type=2026",
+     "score": 2
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/unterricht/einfach-trommeln?type=2026",
+     "score": 2
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/unterricht/einstiegsfaecher-fuer-schulkinder/max-einfach-spiel-gemeinsam/",
+     "score": 2
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/unterricht/einstiegsfaecher-fuer-schulkinder/musikalische-grundausbildung/",
+     "score": 2
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/unterricht/fuerther-jazz-workshop/",
+     "score": 2
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/unterricht/gesang-choere/",
+     "score": 2
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/unterricht/holzblasinstrumente/",
+     "score": 2
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/unterricht/instrumental-und-vokalunterricht/",
+     "score": 2
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/unterricht/musikalische-frueherziehung/",
+     "score": 2
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/unterricht/streichinstrumente/",
+     "score": 2
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/unterricht/tasteninstrumente/",
+     "score": 2
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/unterricht/unsere-kooperationen/",
+     "score": 2
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/unterricht/zupfinstrumente/",
+     "score": 2
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/aktuelles/advent-und-weihnachten-in-der-stadt/",
+     "score": 1
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/aktuelles/adventskalender-2026?type=2026",
+     "score": 1
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/aktuelles/fuerther-jazzworkshop-2027/",
+     "score": 1
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/aktuelles/kulturpreis-des-fuerther-stadtrates/",
+     "score": 1
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/aktuelles/seminartag-der-menschenrechte/",
+     "score": 1
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/aktuelles/weihnachten-2025/",
+     "score": 1
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/aktuelles/weihnachtsbrief-2026/",
+     "score": 1
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/aktuelles/weihnachtskonzert-fuer-seniorinnen/",
+     "score": 1
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/anmeldeschluss-fuer-das-schuljahr-2027/2028/",
+     "score": 1
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/anmeldung-infos/anmeldung/",
+     "score": 1
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/anmeldung-infos/entgelt/",
+     "score": 1
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/anmeldung-infos/frage-antworten/",
+     "score": 1
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/anmeldung-infos/kontakt-oeffnungszeiten-anfahrt?type=2026",
+     "score": 1
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/anmeldung-infos/kontakt-oeffnungszeiten-anfahrt.captcha",
+     "score": 1
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/anmeldung-infos/newsletter-abonnieren/",
+     "score": 1
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/anmeldung-infos/schulordnung/",
+     "score": 1
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/anmeldung-infos/veraenderung-des-schriftgrads/",
+     "score": 1
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/termine/april-scherzo/",
+     "score": 1
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/termine/ferien-unterrichtsfreie-tage/",
+     "score": 1
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/termine/fuerther-inklusives-soundfestival-fis/",
+     "score": 1
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/termine/highlights/",
+     "score": 1
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/termine/jahreskonzert/",
+     "score": 1
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/termine/rueckblick/",
+     "score": 1
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/?type=2026",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/36-fuerther-jazz-workshop-abschlusskonzert-der-teilnehmerinnen/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/36-fuerther-jazz-workshop-jazz-session/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/36-fuerther-jazz-workshop-new-orleans-soul-brothers/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/37-fuerther-jazz-workshop-eroeffnungskonzert-der-dozentinnen/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/37-fuerther-jazz-workshop/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/aktuelles/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/aktuelles/blog-data/kategorie/neuigkeiten/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/aktuelles/blog-data/kategorie/rueckblicke/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/all-you-can-sing-3/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/andrea-bieber/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/andreas-schmitt/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/berufung-musikerin-das-projekt/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/britta-lezius/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/carolin-heuser/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/christian-tournay/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/christoph-mueller/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/dina-rachmetow/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/ensembles/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/ensembles/alle-neune/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/ensembles/fuerther-sambistas/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/ensembles/musikschul-chor-be-major/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/ensembles/patchwork/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/ensembles/vollgas-combo/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/ensembles/vollgas-connected/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/ensembles/vollgas-die-musikschulgang/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/eva-frey/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/funkn-stein-in-der-kofferfabrik/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/hochschulpraktika-in-der-musikschule-fuerth/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/impro-werkstatt/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/inklusionsbeauftragte/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/inklusionscamp/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/inklusionspreis-der-lebenshilfe-fuerth/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/inklusive-konzertreise/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/jan-hembacher/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/jazz-session-1/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/jazz-session-4/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/jens-liebau/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/julia-gruensteidel/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/klassenvorspiel-afrikanisch-trommeln/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/klassenvorspiel-akkordeon-steirische-harmonika-klavier/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/klassenvorspiel-akkordeon-steirische-harmonika/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/klassenvorspiel-bass-klavier/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/klassenvorspiel-blockfloete-gitarre/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/klassenvorspiel-gesang-1/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/klassenvorspiel-gesang/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/klassenvorspiel-gitarre-3-1/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/klassenvorspiel-gitarre-3/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/klassenvorspiel-gitarre-schlagzeug/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/klassenvorspiel-gitarre/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/klassenvorspiel-klarinette-saxofon-3/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/klassenvorspiel-klarinette-saxofon-4/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/klassenvorspiel-klarinette-saxofon/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/klassenvorspiel-klarinette/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/klassenvorspiel-klavier-12-1/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/klassenvorspiel-klavier-12/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/klassenvorspiel-klavier-2/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/klassenvorspiel-klavier-5/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/klassenvorspiel-klavier-6/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/klassenvorspiel-klavier-9/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/klassenvorspiel-klavier-gitarre/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/klassenvorspiel-klavier-schlagzeug-perkussion-gesang/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/klassenvorspiel-klavier/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/klassenvorspiel-querfloete-blockfloete-traversfloete/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/klassenvorspiel-querfloete-gitarre-1/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/klassenvorspiel-querfloete-gitarre/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/klassenvorspiel-saxofon/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/klassenvorspiel-schlagzeug-einfach-trommeln-1/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/klassenvorspiel-schlagzeug-einfach-trommeln/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/klassenvorspiel-trompete-posaune-euphonium-klavier-blockfloete-1/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/klassenvorspiel-trompete-posaune-euphonium-klavier-blockfloete/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/klassenvorspiel-violine-1/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/klassenvorspiel-violine-2/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/klassenvorspiel-violine-3/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/klassenvorspiel-violine/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/klassenvorspiel-violoncello/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/klassik-matinee-2/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/klassik-matinee-4/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/klassik-matinee-6/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/klassik-open-air-der-jungen-fuerther-streichhoelzer/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/kristina-otrosenko/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/lehrkraefte/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/los-salsalidos-koberger-platz-fest/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/luna-burkert/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/mercan-kumbolu/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/michael-schmidt/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/musikschule/bildungspartnerschaften/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/musikschule/stiftung-und-spenden/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/musikschule/traegerverein/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/open-air-die-schicken-swingschnitten-los-salsalidos/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/open-air-tune-up-big-band-funkn-stein/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/paedagogik-inklusion/inklusives-soundfestival-fis-chronik/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/paedagogik-inklusion/inklusives-soundfestival-fis/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/paedagogik-inklusion/lehrmethode-max-einfach/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/paedagogik-inklusion/perspektiven-und-erfahrungen/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/paedagogik-inklusion/veroeffentlichungen/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/paedagogik-inklusion/videos/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/paedagogik-inklusion/ziel-und-konzept/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/pop-session/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/popsession-2/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/popsession-4/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/protesttag-zur-gleichstellung-von-menschen-mit-behinderung/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/roland-horsak/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/sabrina-wierschin/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/schlaginstrumente/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/schnupperwochen/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/schule-leitbild-und-schutzkonzept-1/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/schulleitung-beirat/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/sonja-barth/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/sontakte-klarinettenladies-querplay-saxonauten/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/sontakte-saitenspruenge-patchwork-just-clarinets/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/sontakte-sax-sound-service-vollgas-connected/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/sontakte-saxerei-numira/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/sontakte-stolen-moments-inisheer/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/spielraum-april/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/spielraum-februar/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/spielraum-januar/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/spielraum-juni/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/tag-der-offenen-tuer/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/unsere-schule/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/uschi-dittus/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/verwaltung/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/wolfgang-kohlert/",
+     "score": 0
+    },
+    {
+     "url": "https://www.musikschule-fuerth.de/unterricht/einstiegsfaecher-fuer-schulkinder/afrikanische-rythmen/",
+     "score": -1
+    }
+   ],
+   "besucht": "0915df980f8860f711b002433b113357467ab34348f4c3ec6ced880875e53a987b16399a7cb4b52e95fcc5309c4fdfbaacd6f310c34c879dde744024eafba368"
+  },
+  {
+   "anbieter": "vhs-fuerth",
+   "seit": "2026-12-31",
+   "offen": [
+    {
+     "url": "https://www.vhs-fuerth.de/kurs/gesellschaft-junge-vhs/junge-vhs/miteinander-in-bewegung/eltern-kind-turnen-alter-2-bis-3-jahre/262-16303",
+     "score": 99
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/eltern-kind-angebote",
+     "score": 98
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesellschaft-junge-vhs",
+     "score": 98
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/informationen/programmheft",
+     "score": 98
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/kurs/beruf-neue-technologien/persoenlichkeitsbildung-im-beruf/workshopreihe-zeitgestaltung/2-zeit-fuer-reflexion/262-22033",
+     "score": 2
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/kurs/beruf-neue-technologien/persoenlichkeitsbildung-im-beruf/workshopreihe-zeitgestaltung/3-zeit-fuer-ein-vision-board/262-22035",
+     "score": 2
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/kurs/beruf-neue-technologien/persoenlichkeitsbildung-im-beruf/workshopreihe-zeitgestaltung/4-zeit-fuer-umsetzung/262-22037",
+     "score": 2
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen?tx_itemkgconnect_lecturers%5Baction%5D=list&tx_itemkgconnect_lecturers%5Bcontroller%5D=Lecturer&cHash=87e0c2404b6796fa188c406efe881b39",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/anke-rickertsen-125",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/anna-axtmann-2560",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/anna-bologna-962",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/anna-kiemer-3151",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/annie-gabsteiger-1674",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/anton-langer-1242",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/arantza-estefania-aguirre-818",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/arno-schimmelpfennig-2881",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/arpan-kalothia-2815",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/astrid-renter%C3%ADa-gonz%C3%A1lez-3004",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/barbara-ohm-68",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/beate-n%C3%A4hring-1662",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/benedikt-hofmeister-2085",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/benjamin-krauss-3126",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/bernd-becker-2269",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/bernd-maron-2558",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/bernd-strau%C3%9Fberger-2970",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/bernhard-r%C3%B6hrs-2132",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/bettina-breton-2626",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/bettina-emer-329",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/birgit-birchner-2362",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/brigitte-armbruster-181",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/brigitte-riemann-3044",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/carla-di-carlo-3052",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/caroline-gerngro%C3%9F-2073",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/cheongyun-seok-2229",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/christian-lange-3133",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/christian-neuberger-2936",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/christian-peter-3204",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/christiane-scheer-2152",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/christiane-schmidt-2667",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/christine-neidhardt-2800",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/christine-ulrich-1528",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/chrysi-katoudi-2527",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/claudia-alraum-3171",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/claudia-b%C3%B6schel-670",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/claudia-zinner-1544",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/claus-w-vogl-3138",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/cordelia-schuster-1135",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/cornelia-bergler-3043",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/damienne-malloyer-neeb-1891",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/daniela-weh-3168",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/daniela-wettlaufer-2953",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/david-sch%C3%BCtz-2663",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/denis-trohel-579",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/dittmar-adelhard-2924",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/donatella-renn-1764",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/doris-dittmer-2985",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/dorothea-willberg-2555",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/dr-rainer-poltz-2257",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/dvv-deutscher-volkshochschul-verband-3145",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/edna-havenga-2808",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/efmorfia-karalolou-2287",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/eike-s%C3%B6hnlein-1031",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/eirini-chaliasou-2835",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/elena-bogdanovic-3260",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/elena-sophia-hillen-2821",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/elisa-colombo-1205",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/elke-rosenow-schreiner-187",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/elke-rosenzweig-1128",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/enrico-pasquale-marino-2915",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/erin-litke-2554",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/ernst-dietrich-hollmann-29",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/ester-hadar-2506",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/etienne-pfannes-3245",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/eva-brucksch-2954",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/evgeniia-mekhova-3124",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/felix-baur-pantoulier-3116",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/florian-diener-3120",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/francisco-jos%C3%A9-mart%C3%ADnez-betanzos-3142",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/frank-hartmann-188",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/frank-heck-787",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/franziska-schmidt-3054",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/franziska-wendlandt-3236",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/friederike-friedberger-5",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/friederike-sp%C3%B6rl-springer-3158",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/g%C3%BClden-g%C3%BCler-3188",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/gabriele-casu-1911",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/gabriele-seeberg-3136",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/georg-escher-2425",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/gerhard-wallfahrer-2215",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/guang-ting-yang-2785",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/haluk-dokur-3057",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/hans-anderer-3253",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/harshi-wijekoon-3036",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/hartmut-nehme-2484",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/heidemarie-hann-2780",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/heike-grethlein-3180",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/helena-lebsack-1224",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/helga-balletta-164",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/helga-dollhofer-veleta-681",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/henriette-metschl-2310",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/herbert-bruder-3153",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/herbert-stahl-2843",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/ia-pleier-2261",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/ilse-bayer-1729",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/ingeborg-neubert-1300",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/ingrid-pickel-3179",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/ingrid-sondershaus-104",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/irma-seger-2860",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/ivana-thiel-23",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/j%C3%B6rg-gugel-3009",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/jana-st%C3%B6tzel-3250",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/janina-heaphy-3137",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/jeanette-fusch-672",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/jeanette-lienert-2781",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/joachim-pflaum-2997",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/johannes-bauer-3113",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/johannes-lutz-2960",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/john-jenkins-175",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/jonas-baumgartner-2680",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/joseph-raimond-25",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/jule-kohler-2811",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/julia-blahout-2930",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/julia-edelstein-milman-3187",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/julia-fixel-3115",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/julia-klaas-2995",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/julia-pohl-3173",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/julia-vitez-1129",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/jutta-hagel-zeder-194",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/karin-brenner-8",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/karin-wagner-2762",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/katharina-billmann-3121",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/katharina-neumann-2804",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/katharina-ostertag-3156",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/kathrin-b%C3%B6hm-1413",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/kerstin-anke-ulbrich-2035",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/kerstin-brunner-2870",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/klemens-wuttke-86",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/konstantinos-tzikas-3090",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/kordula-schneider-2102",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/kornelius-schlehlein-514",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/lara-jacob-3160",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/laura-paola-landau-echenique-3183",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/lea-richter-2474",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/liliane-wittenbeck-2230",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/lisa-martin-2279",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/lisa-popp-763",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/magdalena-meyer-2168",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/mar%C3%ADa-jos%C3%A9-rodriguez-mampaso-3177",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/mar%C3%ADa-pe%C3%B1o-2862",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/marc-joel-messou-2955",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/marc-olivier-talabardon-2374",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/marcus-schram-1449",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/margaretha-maria-mayr-904",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/maria-del-pilar-estrada-alvarez-1886",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/maria-filio-de-scherer-151",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/maria-mucickova-1328",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/marianne-oberhofer-550",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/marianne-weinbuch-566",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/marie-louise-monrad-m%C3%B8ller-3161",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/marina-pirrone-1889",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/marion-nagengast-schneider-1142",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/markus-klein-2118",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/marlena-milewski-2616",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/martin-amendt-1995",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/martin-haseneyer-2220",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/martin-scherer-2802",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/martina-br%C3%BCser-2611",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/martina-holzwarth-2682",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/martina-owolaju-39",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/martina-von-der-weth-2951",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/martina-wenzel-3014",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/mathias-weinert-2884",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/matthias-dahms-2478",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/matthias-gietl-2803",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/matthias-weller-3170",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/maud-chaumette-1270",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/maximilian-cerny-probst-2737",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/meltem-rudolph-1376",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/michael-braun-2984",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/michael-nothdurft-3242",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/michael-thoma-2817",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/miriam-mersch-2423",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/monica-aurelio-brinkmann-1519",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/monica-guglietta-915",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/monika-endres-3041",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/monika-kriete-2816",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/mostafa-hassanin-3255",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/mustafa-sevis-3006",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/myriam-spanu-2847",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/n-a-bayerische-landeszentrale-2453",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/n-a-bayerischer-volkshochschulverband-3176",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/n-a-dozent-in-noch-nicht-bekannt-0",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/n-a-dozent-innenteam-500",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/n-a-verbraucherzentrale-bayern-666",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/n-a-vhs-hechingen-3241",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/n-a-vhs-straubing-3067",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/n-a-vhs-tuebingen-3166",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/n-a-vhs-wissen-live-3163",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/nadja-birner-3130",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/nicole-m%C3%A4rz-2991",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/nicolina-tessitore-2839",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/norbert-gstrein-3159",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/norbert-luszczyk-2759",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/panteha-jalalvandi-motlagh-2844",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/pascale-cl%C3%A9ment-2666",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/paula-reinhard-3114",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/perminder-chattha-2736",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/peter-schadt-3148",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/petra-friemel-3128",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/petra-vetter-1745",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/petra-von-schwanenflug-634",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/philip-tr%C3%B6ger-2770",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/pia-klein-3238",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/pia-winkler-1714",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/pinar-cereb-roth-2990",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/rainer-buchholz-2879",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/ralph-weber-1941",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/regina-scholz-3028",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/reinhard-scheuerlein-2292",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/renate-brandel-motzel-2096",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/rita-sch%C3%B6n-1758",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/robert-baloiu-641",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/robin-weniger-2820",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/rohine-schneider-1481",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/roswitha-bradfield-1561",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/ruth-umhauer-123",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/sabine-m%C3%BCller-martin-2723",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/sabine-neubauer-1475",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/sabine-thiel-3197",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/sabine-v%C3%B6lker-3192",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/sandra-b%C3%B6hm-3174",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/sara-gioia-3139",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/sarah-brockhaus-2475",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/sarah-smaali-2829",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/sibylle-kirchg%C3%A4%C3%9Fner-159",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/sigrun-hassel-2469",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/silke-adam-hientz-197",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/simon-moritz-2204",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/simone-appoldt-2909",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/simone-bug-sengewald-2113",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/simone-s%C3%B6llner-537",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/steffi-dannhorn-463",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/stella-dereser-106",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/stephan-schwarzmann-3181",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/stergios-oikonomou-1373",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/steven-f%C3%B6rster-3129",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/susanne-falk-2982",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/susanne-galsterer-2419",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/susanne-habermann-1185",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/susanne-heumann-1606",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/susanne-ludwig-3167",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/suzana-argachof-3143",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/sybille-walz-3262",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/sylvia-gulz-2919",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/sylvie-lamotte-3196",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/tanja-kondert-1406",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/tatjana-van-de-weyer-2929",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/tatyana-sarasa-2931",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/tatyana-yakunina-1890",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/thomas-dettweiler-231",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/thomas-eckert-812",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/thomas-mohi-170",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/thorsten-bradt-2396",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/tobias-g%C3%B6tz-2165",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/tobias-stoll-2422",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/udo-drescher-1661",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/ulla-jugl-3162",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/ulrike-john-1368",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/ulrike-scholz-2071",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/ursula-fleischmann-3033",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/ursula-sperber-drescher-3",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/uschi-faltenbacher-11",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/valeria-kocak-701",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/vanessa-glaser-2891",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/vera-smitt-183",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/vy-pham-2765",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/werner-schwanfelder-3152",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/wolfgang-grimm-2032",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/wolfgang-kappenberger-3165",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/yana-laber-2473",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/dozentinnen/zhanna-mykhailyk-3022",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/eok",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/fileadmin/vhs-fuerth/PDF-Dateien/Android_KMA.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/fileadmin/vhs-fuerth/PDF-Dateien/Apple_KMA.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/fileadmin/vhs-fuerth/PDF-Dateien/Foerderverein_Infoflyer.pdf",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/informationen/kontakt?type=3413",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/informationen/kontakt?type=3414",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/beruf-neue-technologien",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/beruf-neue-technologien/berufliche-fortbildung",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/beruf-neue-technologien/berufliche-fortbildung?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/beruf-neue-technologien/berufsorientierung",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/beruf-neue-technologien/berufsorientierung?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/beruf-neue-technologien/betriebswirtschaft-unternehmensfuehrung",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/beruf-neue-technologien/betriebswirtschaft-unternehmensfuehrung?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/beruf-neue-technologien/betriebswirtschaft-unternehmensfuehrung/betriebswirtschaft",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/beruf-neue-technologien/betriebswirtschaft-unternehmensfuehrung/betriebswirtschaft?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/beruf-neue-technologien/betriebswirtschaft-unternehmensfuehrung/marketing-buero",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/beruf-neue-technologien/betriebswirtschaft-unternehmensfuehrung/marketing-buero?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/beruf-neue-technologien/betriebswirtschaft-unternehmensfuehrung/unternehmensfuehrung",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/beruf-neue-technologien/betriebswirtschaft-unternehmensfuehrung/unternehmensfuehrung?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/beruf-neue-technologien/digitale-medien",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/beruf-neue-technologien/digitale-medien?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/beruf-neue-technologien/digitale-medien/dabei-sein-dranbleiben",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/beruf-neue-technologien/digitale-medien/edv-anwendungen",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/beruf-neue-technologien/digitale-medien/internet",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/beruf-neue-technologien/digitale-medien/multimedia",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/beruf-neue-technologien/digitale-medien/smartphone-tablet",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/beruf-neue-technologien/fotografie",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/beruf-neue-technologien/fotografie?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/beruf-neue-technologien/kuenstliche-intelligenz",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/beruf-neue-technologien/kuenstliche-intelligenz?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/beruf-neue-technologien/persoenlichkeitsbildung-im-beruf",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/beruf-neue-technologien/persoenlichkeitsbildung-im-beruf?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesellschaft-junge-vhs/bne-bildung-nachhaltige-entwicklung/globale-zusammenhaenge-fairer-wandel",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesellschaft-junge-vhs/bne-bildung-nachhaltige-entwicklung/globale-zusammenhaenge-fairer-wandel?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesellschaft-junge-vhs/bne-bildung-nachhaltige-entwicklung/natur-erleben-verstehen",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesellschaft-junge-vhs/bne-bildung-nachhaltige-entwicklung/natur-erleben-verstehen?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesellschaft-junge-vhs/bne-bildung-nachhaltige-entwicklung/stadtnatur-nachhaltiges-leben-vor-ort",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesellschaft-junge-vhs/bne-bildung-nachhaltige-entwicklung/stadtnatur-nachhaltiges-leben-vor-ort?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesellschaft-junge-vhs/bne-bildung-nachhaltige-entwicklung/zukunft-gestalten-gesellschaft-im-wandel",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesellschaft-junge-vhs/bne-bildung-nachhaltige-entwicklung/zukunft-gestalten-gesellschaft-im-wandel?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesellschaft-junge-vhs/junge-vhs/angebote-fuer-teenies-und-twens",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesellschaft-junge-vhs/junge-vhs/miteinander-in-bewegung",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesellschaft-junge-vhs/politische-bildung/geschichte",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesellschaft-junge-vhs/politische-bildung/geschichte?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesellschaft-junge-vhs/politische-bildung/gesellschaft",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesellschaft-junge-vhs/politische-bildung/gesellschaft?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesellschaft-junge-vhs/politische-bildung/heimatgeschichte-stadtgeschichte",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesellschaft-junge-vhs/politische-bildung/heimatgeschichte-stadtgeschichte?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesellschaft-junge-vhs/politische-bildung/politik",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesellschaft-junge-vhs/politische-bildung/politik?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesellschaft-junge-vhs/politische-bildung/zeitgeschichte",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesellschaft-junge-vhs/politische-bildung/zeitgeschichte?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesellschaft-junge-vhs/vorsorge-recht-verbraucherfragen-finanzen-wohnen/finanzen",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesellschaft-junge-vhs/vorsorge-recht-verbraucherfragen-finanzen-wohnen/finanzen?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesellschaft-junge-vhs/vorsorge-recht-verbraucherfragen-finanzen-wohnen/verbraucherfragen",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesellschaft-junge-vhs/vorsorge-recht-verbraucherfragen-finanzen-wohnen/verbraucherfragen?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesellschaft-junge-vhs/vorsorge-recht-verbraucherfragen-finanzen-wohnen/vorsorge?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesellschaft-junge-vhs/vorsorge-recht-verbraucherfragen-finanzen-wohnen/wohnen-immobilien",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesellschaft-junge-vhs/vorsorge-recht-verbraucherfragen-finanzen-wohnen/wohnen-immobilien?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesundheit-ernaehrung",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesundheit-ernaehrung/der-fitte-montag",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesundheit-ernaehrung/der-fitte-montag?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesundheit-ernaehrung/entspannung-koerpererfahrung",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesundheit-ernaehrung/entspannung-koerpererfahrung?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesundheit-ernaehrung/entspannung-koerpererfahrung/autogenes-training-progressive-muskelentspannung-entspannung-mit-dem-atem",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesundheit-ernaehrung/entspannung-koerpererfahrung/weitere-methoden-der-entspannung-koerpererfahrung",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesundheit-ernaehrung/fernoestliche-gesundheitsverfahren",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesundheit-ernaehrung/fernoestliche-gesundheitsverfahren?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesundheit-ernaehrung/fernoestliche-gesundheitsverfahren/meditation",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesundheit-ernaehrung/fernoestliche-gesundheitsverfahren/qigong",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesundheit-ernaehrung/fernoestliche-gesundheitsverfahren/yoga",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesundheit-ernaehrung/fitness-bewegung",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesundheit-ernaehrung/fitness-bewegung?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesundheit-ernaehrung/fitness-bewegung/nordic-walking-nordic-fitness",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesundheit-ernaehrung/fitness-bewegung/pilates-training",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesundheit-ernaehrung/funktionelle-gymnastik",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesundheit-ernaehrung/funktionelle-gymnastik?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesundheit-ernaehrung/funktionelle-gymnastik/atem-und-bewegung",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesundheit-ernaehrung/funktionelle-gymnastik/beweglichkeit-und-ganzkoerpertraining",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesundheit-ernaehrung/funktionelle-gymnastik/ruecken-und-haltung",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesundheit-ernaehrung/funktionelle-gymnastik/spezifische-koerperarbeit",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesundheit-ernaehrung/gedaechtnistraining-bewegung-fuer-die-grauen-zellen",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesundheit-ernaehrung/gedaechtnistraining-bewegung-fuer-die-grauen-zellen?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesundheit-ernaehrung/gesundheitsbildung",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesundheit-ernaehrung/gesundheitsbildung?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesundheit-ernaehrung/gesundheitsbildung/ernaehrungswissen",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesundheit-ernaehrung/gesundheitsbildung/gesundheitswissen-praevention",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesundheit-ernaehrung/kueche-genuss",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesundheit-ernaehrung/kueche-genuss?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesundheit-ernaehrung/kueche-genuss/ernaehrungsvielfalt",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesundheit-ernaehrung/kueche-genuss/gesunde-vielfalt",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesundheit-ernaehrung/kueche-genuss/internationale-kueche",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesundheit-ernaehrung/tanz",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesundheit-ernaehrung/tanz?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesundheit-ernaehrung/tanz/ballett",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/gesundheit-ernaehrung/tanz/kreativer-tanz",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/grundbildung",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/grundbildung/einbuergerungen",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/grundbildung/einbuergerungen?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/grundbildung/einbuergerungen/einbuergerungstest-33-fragen",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/grundbildung/einbuergerungen/zertifikat-deutsch-b1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/grundbildung/erwerb-von-alltagskompetenzen",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/grundbildung/lesen-und-schreiben",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/grundbildung/lesen-und-schreiben?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/grundbildung/nachholen-von-schulabschluessen",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/grundbildung/nachholen-von-schulabschluessen?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/grundbildung/pruefungstraining-fuer-schueler-innen",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/grundbildung/pruefungstraining-fuer-schueler-innen?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/kunst-kultur-kreativitaet",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/kunst-kultur-kreativitaet/ausstellungen-vernissagen",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/kunst-kultur-kreativitaet/ausstellungen-vernissagen?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/kunst-kultur-kreativitaet/body-outfit",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/kunst-kultur-kreativitaet/body-outfit?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/kunst-kultur-kreativitaet/freizeit-aktiv-gestalten",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/kunst-kultur-kreativitaet/freizeit-aktiv-gestalten?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/kunst-kultur-kreativitaet/kuenstlerisches-gestalten",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/kunst-kultur-kreativitaet/kuenstlerisches-gestalten?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/kunst-kultur-kreativitaet/kuenstlerisches-gestalten/aquarell-und-acryl",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/kunst-kultur-kreativitaet/kuenstlerisches-gestalten/kalligraphie-handlettering-zentangle",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/kunst-kultur-kreativitaet/kuenstlerisches-gestalten/keramik",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/kunst-kultur-kreativitaet/kuenstlerisches-gestalten/kunsthandwerk",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/kunst-kultur-kreativitaet/kuenstlerisches-gestalten/malen-und-zeichnen",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/kunst-kultur-kreativitaet/kuenstlerisches-gestalten/schmuck",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/kunst-kultur-kreativitaet/kuenstlerisches-gestalten/textiles-gestalten",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/kunst-kultur-kreativitaet/kuenstlerisches-gestalten/verschiedene-techniken",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/kunst-kultur-kreativitaet/kunst-und-kulturgeschichte",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/kunst-kultur-kreativitaet/kunst-und-kulturgeschichte?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/kunst-kultur-kreativitaet/kunst-vor-ort",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/kunst-kultur-kreativitaet/kunst-vor-ort?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/kunst-kultur-kreativitaet/lesungen",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/kunst-kultur-kreativitaet/lesungen?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/kunst-kultur-kreativitaet/literatur-kreatives-schreiben",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/kunst-kultur-kreativitaet/literatur-kreatives-schreiben?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/kunst-kultur-kreativitaet/musik",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/kunst-kultur-kreativitaet/musik?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/kunst-kultur-kreativitaet/naturkosmetik-natuerliche-reinigungsmittel",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/kunst-kultur-kreativitaet/naturkosmetik-natuerliche-reinigungsmittel?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/kunst-kultur-kreativitaet/theater",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/kunst-kultur-kreativitaet/theater?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/sprachen-integration",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/sprachen-integration/deutsch-als-zweitsprache-daz",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/sprachen-integration/deutsch-als-zweitsprache-daz?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/sprachen-integration/deutsch-als-zweitsprache-daz/deutsch-als-zweitsprache-a1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/sprachen-integration/deutsch-als-zweitsprache-daz/deutsch-als-zweitsprache-a2",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/sprachen-integration/deutsch-als-zweitsprache-daz/deutsch-als-zweitsprache-b1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/sprachen-integration/englisch",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/sprachen-integration/englisch?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/sprachen-integration/englisch/englisch-a1-fuer-anfaenger-innen",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/sprachen-integration/englisch/englisch-a2",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/sprachen-integration/englisch/englisch-b1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/sprachen-integration/englisch/englisch-b1-b2",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/sprachen-integration/englisch/englisch-b2",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/sprachen-integration/englisch/englisch-b2-c1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/sprachen-integration/franzoesisch",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/sprachen-integration/franzoesisch?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/sprachen-integration/franzoesisch/franzoesisch-a2",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/sprachen-integration/italienisch",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/sprachen-integration/italienisch?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/sprachen-integration/italienisch/italienisch-a2",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/sprachen-integration/spanisch",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/sprachen-integration/spanisch?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/sprachen-integration/spanisch/spanisch-a1-fuer-anfaenger-innen",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/sprachen-integration/spanisch/spanisch-b2",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/sprachen-integration/weitere-fremdsprachen",
+     "score": 0
+    },
+    {
+     "url": "https://www.vhs-fuerth.de/p/sprachen-integration/weitere-fremdsprachen?tx_itemkgconnect_category%5BsearchString%5D=&cHash=a4416cacc9d784fab11239086cd21df1",
+     "score": 0
+    }
+   ],
+   "besucht": "00be155f00f74b82010cae2701d4f4b2027edba202a6a48802b42da202c8528b032cc1a503796eed045b80fa04682d6505079274058eb6b30598792e0601824806120a890669a9eb0684ad3306ba402906decb2306e4ec6d070300af071e04960738285e080f899c092ad380096962a609787cfa09c3f8050a2c81ae0a920b540a955af30aca8e2a0b14b9e70b158c130b8ed5010ba5c2b80c13d9e40c89df380ce237770e04b4220e8e4ffb0e92bb2a0ef12c120f5277d20f75d1b01030416810909e16109dfb3d10e371c010ff07c01136e47f117b15b511b5899e11b7cd0011e54e1a12147b1f128bc15312cc91251307d7fe135a8dca1374ece813a20d4a13daaac41448f44c144fbdcf14b8fb1715637984159833851607de95162b3d75169731dc16adce0c16dbacb9170dcffc1787dc281830cdf4187f08f818caad3b1993c383199543b419cc36331a9ab3091a9b55941ab303e81ab9d5d51ae2aebc1b00efe51b0b16281b1bdbd91b45de081b7f96f41c3562ca1cc518541d5077dc1d6523321d7302141e12776f1e68fbc11e733bb31ed506ea1fd930e31ff381ff202fe66a203d79c82057280720caa1832127c9b6217c0b7b219dc523224c660e22ae813c22f78c042375fc8a23a187462420b696245cdc6925147e4c253870c5255c2ff6258d385125cbe26025fdfe0f266d810126de23172721266b279d1e062839439a283a5ef4284f68e5286426e72913a3f62956274b29af507a2a7548a02ac3b4b12ad107042b0a853f2b34e5022b5883be2c0251772d0aa3dc2e11036a2e5d8a7e2e8e87402e9f024d2f5189222f6553742fbc301830404545305169323077021b30e9618d30f527f23105cdef311e9b3131e6d93731ef1ae33226e7f83289ba1c32a028d332ae022132ed6d91330472b0330efd56331188ef3356f6fa3387565f33d0dec934424ea7346687fa34a5ce2634d3326a353654be3537df1d356b674235f8ca8736218691366a508c368f773036c4d4da375256b9378a98a637d1ef7b37e31fbb37ed4b1138e0efbd39604f89396b272839989ec83a986e753ab62c643adbe5ee3b43a58f3b4a5df33b4f317d3b56b2533c3aa1773c7c71233c8564173cb950353cef405e3da014163dd2e1a33ded9e763efb7f753f21811e3f95db913f9e77bf4066df664069a94e4096413840a2a01240c1c5f74123cd9541356f25417ed8b94193bac6419449fa41b5299141b905ad41b9806341d820e4427b0a37428692a94292743c42b5212242deebec4324aede4395c32c43db69f84452239a4471356744942d3f449da0ee44b7110744c9520c45685a55458d08684615555146c594d446f4f3cf4729b7d6482f925548729d4748fc74044917cfe8495264bf495a4a2b498f8afc49b0828149e4ac6e4a97f8d84aa1f0614aa329034ae7e5874b31ad7c4b3753344ba5f0244bc550bb4bea8f464c3b22694c3ff10b4c5ee6964c80d0eb4ca586b74ca7e34f4d2d77514d3ab2ad4d4aee954dbd7a2a4dd333504def3fca4df712444e5ea6734e846e334ecda1ac4ed7e9d94f0951984f7aa3074f8b1eb74f928c3b4f9669d84fcb684f503442d7503b59eb50e6454d51ee8df051f7797d5206c7cf5222ed9a52a5530b52e4df6d5330e8c55332303b53fb91aa54225d92545dff5354a0fb7a54df35eb54f7b08b558e9aae55b0b9b855c8327e564a05a05661d8135692150956e9df705760aa2c578bde605807095f590c219a594ca96e59afb4645a82dfce5b3030685b7d835f5bbc0f335bec3da85c5afe675d9f74415dd6ff565e2153995e30ec9d5e333f765e7424a65e8378e05e9d33f35ed9fefe5f5377655f7f2cec5f8773235fc5fea96060b0786062439460fe0719611b95056334783763b9747564379711647aacd36491609b64b0b69d64d1e9336534442f6599812465c4807365dd8bd366200d3d663ebf1f6669549166d2ed2967462026688c19ed68e190186a5377e26a739d246a9bd5986b27122a6b72bd166b85199f6c5a808d6c8417716c92984a6ca3231b6cfae43f6d8a585e6da7cc9d6dc24f916e1f9e646f0d1ed86f3b06f06f55dbe96fe063c6706884b97080b66b70b73b5d70cecf1c70e4d10f7171ffe17194207871b2125f725b0bb9729f7dae72afa8e3731e9e937326a9a273bd3f2b73fe9082743789af752214ee75798f7875aacbf475d27cad7603f6b2760518667633e15e76f3a983770d464277500945777cb026778d582e77d5bb42782e4e0b789a93ca789eceb078bdbac9790f069879156c3d7924f1c6795a02f879ab8c307a1390c87b0290137bcac4687bf266d47c0e58d97c1cdf1b7c9345977cbc9bc37ce0413f7d902e857dbe91937dc8418f7eb2c2ab7eb975297fe460f97ff4c7ab80116841802e5bf180537c9d806c37e38077615a807e003780cbc9ce817f32f681c3a4f68268457182bec52882ed6a7883e812aa8401748184da734e84e1023584f73a58857ed190858f1243859fce7885a94c94860aec668677dee9870cd64f87c0463387cf315487db087487e022c787f2f79b8809ac0d88359bf6892e2c3b89a6dc7189b98d0a89ecf3668a377d6c8a7307bf8adfc2048b04b0518b54111e8be5ad838c6439ae8d2772d78d770cdc8da5574e8deab3fd8e29e0e78e4ede578efd8c6d8f10083c8f344a808fa8c1138fe3571e900b84dd90b958ca90d4ffca90e393be90e5aefa9114cacb91167da19145bc2891ec1cba921035bf924d55c1928d307a929d14b092d2d62a92e87ddd9311296893220ed5937e2dec938668c793c17cde9488f8d394e6b46294ff2c27951723339526b14495399890955087f895e7c77d9628d0279678b822969da2a996e96d44970bafae999de46599bc6be099d5321b99d58bf999fdbdc09a212fc29a3227cc9a40b9fc9a861af39ad4835f9ad677b49adbf0499afe7ecf9bd702739c023b719cc1617a9cdf138a9ce384349d2a63b79d307bf59d39df179d569c1b9db886529df1a4309e7a439b9eb165c69ef524b79ef7d6059f1a9e669f5e1f0e9f8ecee0a0058478a00c2ca1a0c14ae8a0d5a1e4a0e19228a150418fa19a0348a1a7cae7a30dbea4a344ec5ea352768fa38ca007a487d4ffa4cd28c6a4e2664ca5103756a644ea9da6ead09fa72d7c63a75cf593a7ea800ca7f92698a84a120ba87f8ca9a8d1b046a8e5fa01a8f479dba9867473a9b0206da9b13ad7a9ca8328a9ee3240a9f6b3e5aa34644aaa92032aaaa38817aac0762dab7ab42fab959784ac5038bbac607016ac7d0a3facee16bbae602931af10d296b01d1fe8b022c2e2b03e2ea5b05f26ecb07b4af4b08785bcb0fe50d9b15c5655b18f79e4b1e13431b22f52a4b2faeed1b4551c68b460f0bab46940ceb547c56db57dce3cb5a7906db61f4c0cb658e719b6cdec06b7ac3c60b7ce6587b80942e1b88b4db5b987e10cb99ad581b9d6c544ba790b09bb572610bb5ba37dbb837d6bbb98be1abc13d667bc1a9f13bc337954bc4bbfdebc7cfb4ebddc86d6bef85241bf457a81bf661d44bf824e82bfe4bd4cbff200a4c00537fdc05d5009c0c9798dc14c7537c16e1084c18f417fc1c16effc214b605c228156ec246484ec26cbacbc28c7391c2cb1a75c2cb844ec2ead10ec48a2705c5e2560fc60c6e2dc626b9afc6a83d83c73966cac77337d9c7d93e6bc7dfdd4cc7f19803c7f4bbe6c8101bfbc852349cc85c3b0ec917f77ec976b4bcc9796920c97c4df7c9a077b2ca79415bcacbcd73caf01b03cb132125cb38386ecb9405a3cba5d2aacca0658ecccc9138cdb8733bcde85376cdef310ece27ce43cf483839cf8442fdcf8453a8cf874f41cfd8bfbdcff56ddcd0247a38d024b177d06cf720d07e3bcbd08954d5d093ba27d0db41a6d1331839d1850151d211d098d21b262cd23376b5d32df22fd37bf924d397673ad3988559d3d0d0f7d3e68dc4d402544ed4128c67d44fdccad4a14909d4a81f89d516b06ed5738239d5d23dfad5de9b9ad6a3ea83d769b801d8202b14d8716d72d8e07e77d974b0fdd9a9bcdfd9f86310daa1722bdb125864db487af2dbdb146fdd40387add531c37dd8dc143dd9e1c56de6c9498de9f02dbdeca257ddef0f151df224588df6bc01adfcb10e6e000359fe084805be13a3a86e1b9a776e26669e6e29b83fbe2c1fe6ae2e3f162e336afefe348b1ece3505c0ee378d905e3795935e3c835cae3c8d803e3f7d7bee45d1b21e47521afe47ec4a3e4887c1ce524510ce5b197cbe5bd77c3e6848323e6a8eb8be73224fee7470e5fe77b0c05e7adc457e7e83e1be8253819e837fcbde8bb7c94e91a5b9be9e297e0ea0908bbea2bccd4ea6248f4ea9756ceeab0e215eacaaab7eb9e4043ebdb1870ec3979a8ec50773ded2bf5d4ed8b61fbed91d2b6edaa9acdede30db1ee2e78dbee3bef23eea804c5ef2bcdf7effe6b96f012d1b7f0a84390f12bc0e1f14d2f56f158eb3bf1794a4bf1bed3a4f22c9b18f2381f23f24d8c01f292ad3bf2ba6fd1f31688e2f39832c2f3ef2051f443362ff45b1c36f45bc950f45c57ccf4890e6ef54a2774f56d5ac8f597b9a9f5a60bc9f5b97c90f61b8a18f62dbb8ff6e63ea9f7af7eccf7bf8e7af7fab7eff850636df85b035af894e96cf94c7108f950f2f8f95a931bf960e84bf9fff8cdfa75c5bafa8281d0fa84f0c8fa8594c9fb4741c2fbbba9c5fc13deb6fcf9f322fd069823fd105612fd53c346fdc7577bfe14ded3fe76b1e8ff0f3039ff5040deff988957ffc34153ffde8945"
+  }
+ ]
 }

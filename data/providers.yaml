@@ -521,6 +521,10 @@
     - url: https://dance-maxx.de/kursplan/fit-dank-baby-maxi/
       kind: html
       use: termine
+    - url: https://www.dance-maxx.de/tanzschule-altdorf/
+      kind: html
+      use: termine
+      auto: 2026-12-31
   availability:
     shown: nein
     how: Anmeldung über Nimbuscloud-Login (dancemaxx.nimbuscloud.at) bzw. Kontakt; keine öffentliche Platzanzeige, nur Calendly-Probestunden-Slots
@@ -1124,6 +1128,14 @@
     - url: https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/individualsport/turnen-und-gymnastik/kinderturnen/
       kind: html
       use: termine
+    - url: https://www.atv1873frankonia.de/de/sportangebot/deinen-sport-finden/sportsuche/?Special_Club_SearchList108_page=12&search108=
+      kind: html
+      use: termine
+      auto: 2026-12-31
+    - url: https://www.atv1873frankonia.de/de/sportangebot/deinen-sport-finden/sportsuche/?Special_Club_SearchList108_page=13&search108=
+      kind: html
+      use: termine
+      auto: 2026-12-31
   availability:
     shown: teilweise
     how: Pauschaler Hinweis 'Unsere Kurse sind aktuell ausgebucht … Warteliste'
@@ -1316,6 +1328,10 @@
       kind: html
       use: termine
       hint: "Zwei Eltern-Kind-Gruppen, beide aufnehmen: Krabbelzwerge 0–2 Jahre, Flitzefüchse 1–5 Jahre (Kleinkinder, die schon laufen)"
+    - url: https://www.emmaus-nuernberg.de/files/content/dokumente/kirchenboten/2026%20Kirchenbote/2026-06%20KiBo%20Juli-Sep.pdf
+      kind: pdf
+      use: termine
+      auto: 2026-12-31
   availability:
     shown: nein
     system: evangelische-termine.de
@@ -1402,6 +1418,10 @@
     - url: https://pfar-rer.de/
       kind: html
       use: info
+    - url: https://pfar-rer.de/wp-content/uploads/sites/19/2026/11/Pfarreibrief-Dezember26-Januar27.pdf
+      kind: pdf
+      use: termine
+      auto: 2026-12-31
   availability:
     shown: nein
     system: evangelische-termine.de
@@ -1478,6 +1498,10 @@
       kind: html
       render: browser
       use: info
+    - url: https://www.melanchthonkirche-ziegelstein.de/wp-content/uploads/2026/12/dez-2026-feb-2027.pdf
+      kind: pdf
+      use: termine
+      auto: 2026-12-31
   availability:
     shown: nein
     system: evangelische-termine.de
@@ -1808,6 +1832,10 @@
     - url: https://www.evangelische-termine.de/ical?vid=590
       kind: ical
       use: termine
+    - url: https://www.evangelischimsueden-nuernberg.de/system/files/dateien/2026_evis_aug-sept_web.pdf
+      kind: pdf
+      use: termine
+      auto: 2026-12-31
   availability:
     shown: nein
     how: nur Wochentag/Uhrzeit + Kontakt
@@ -1849,6 +1877,10 @@
     - url: http://www.evangelisch-in-langwasser.de/bonhoeffer-gruppen.html
       kind: html
       use: termine
+    - url: http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief2026/EiL2608f%20web%20b.pdf
+      kind: pdf
+      use: termine
+      auto: 2026-12-31
   availability:
     shown: nein
     system: evangelische-termine.de
@@ -2816,6 +2848,18 @@
     - url: https://studioherzschlag.de/angebot/eltern-kind-turnen/
       kind: html
       use: termine
+    - url: https://studioherzschlag.de/kurse-ab-november-%e2%9d%84%ef%b8%8f/
+      kind: html
+      use: termine
+      auto: 2026-12-31
+    - url: https://studioherzschlag.de/angebot/carry-dance-tanzen-mit-baby-in-der-trage/
+      kind: html
+      use: termine
+      auto: 2026-12-31
+    - url: https://studioherzschlag.de/angebot/eltern-kind-tanz-mit-bianca/
+      kind: html
+      use: termine
+      auto: 2026-12-31
   availability:
     shown: teilweise
     how: "Eigene Kurse: Eversports mit Platzanzeige (JS); externe Partnerkurse (mit * markiert): Terminliste ohne Platzanzeige, Buchung per Formular/Warteliste"
