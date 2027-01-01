@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T06:32:29+01:00",
+  "generatedAt": "2027-01-01T08:11:46+01:00",
   "horizon": {
     "from": "2027-01-01",
     "to": "2028-01-01"
@@ -5528,9 +5528,9 @@
     {
       "id": "akamlhoj",
       "providerId": "evangelische-kirchengemeinde-babelsberg",
-      "venueId": "evangelische-kirchengemeinde-babelsberg",
+      "venueId": "evangelische-kirchengemeinde-babelsberg-bethlehemsaal",
       "title": "Baby-Kirchenliedersingen (Babys bis 18 Monate)",
-      "summary": "Gemeinsames Singen von Kirchenliedern mit Babys in der Friedrichskirche. Die Gruppe läuft wöchentlich und ist ohne Anmeldung offen.",
+      "summary": "Gemeinsames Singen von Kirchenliedern mit Babys im Bethlehemsaal des Gemeindehauses. Die Gruppe läuft wöchentlich und ist ohne Anmeldung offen.",
       "category": "musik",
       "topics": [
         "singen",
@@ -5541,10 +5541,14 @@
       "cost": "kostenlos",
       "availability": {
         "status": "ohne-anmeldung",
-        "checkedAt": "2027-01-01T03:01:09+01:00"
+        "checkedAt": "2027-01-01T08:10:53+01:00"
       },
       "url": "https://www.evangelisch-in-potsdam.de/gemeinden/babelsberg/gemeindeleben/kinder-und-jugendliche",
       "sourceUrl": "https://www.evangelisch-in-potsdam.de/gemeinden/babelsberg/gemeindeleben/kinder-und-jugendliche",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 18
+      },
       "sessions": [
         {
           "start": "2027-01-01T09:30:00+01:00",
@@ -5775,11 +5779,7 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2026-12-30T12:17:19+01:00",
-      "age": {
-        "minMonths": 0,
-        "maxMonths": 18
-      }
+      "listedAt": "2026-12-30T12:17:19+01:00"
     },
     {
       "id": "lzw9y3oj",
