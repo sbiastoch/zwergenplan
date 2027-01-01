@@ -89,6 +89,9 @@ jobs:
   # und drückten den LCP von pixel-7 auf 2044 ms (sonst ≈ 1430 ms, Budget damals 2500 ms).
   # Stand 2026-10-08 (Plan 0027, Ausgangslage): 2 422 statt 1 911 Tests, 9–10,6 Min. vom Push bis zum Deploy,
   # langsamster Job chromium 2/4 (pixel-7) mit 8,8 Min. – immer noch unter dem Timeout von 15 Min.
+  # Stand 2026-12-31 (Plan 0104, E5): 6 + 3 statt 4 + 2. Volle Läufe auf main dauerten im Median 20,4 Min., längster Job
+  # chromium 4/4 mit 18,6. Ein voller Lauf belegt 12 Jobs zugleich, 20 erlaubt GitHub im kleinsten Tarif; 8 + 4 brächten
+  # Branch und main zusammen auf 30 und ließen sie aufeinander warten.
   # Auswahl (Plan 0029, B5): Die Matrix bleibt statisch, Playwright shardet nach dem Spec-Filter, ein leerer Shard
   # endet grün, weil nur bei gesetzter Auswahl ${SPECS:+--pass-with-no-tests} dazukommt; die volle Suite auf main
   # bleibt ohne diese Option, ein leerer Lauf wäre dort rot (Arch-Review M1). Auf main läuft der Job bei jedem Stand mit
@@ -106,12 +109,15 @@ jobs:
       fail-fast: false # alle Fehler eines Laufs auf einmal sehen; gates sperrt den Deploy trotzdem
       matrix:
         include:
-          - { engine: chromium, shard: 1, total: 4 }
-          - { engine: chromium, shard: 2, total: 4 }
-          - { engine: chromium, shard: 3, total: 4 }
-          - { engine: chromium, shard: 4, total: 4 }
-          - { engine: webkit, shard: 1, total: 2 }
-          - { engine: webkit, shard: 2, total: 2 }
+          - { engine: chromium, shard: 1, total: 6 }
+          - { engine: chromium, shard: 2, total: 6 }
+          - { engine: chromium, shard: 3, total: 6 }
+          - { engine: chromium, shard: 4, total: 6 }
+          - { engine: chromium, shard: 5, total: 6 }
+          - { engine: chromium, shard: 6, total: 6 }
+          - { engine: webkit, shard: 1, total: 3 }
+          - { engine: webkit, shard: 2, total: 3 }
+          - { engine: webkit, shard: 3, total: 3 }
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4

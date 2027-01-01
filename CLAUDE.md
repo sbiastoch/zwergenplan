@@ -82,7 +82,7 @@ E2E läuft lokal **gezielt**. Die CI fährt auf Branches die gewählten Specs un
 - **git in Tests**: In Hooks setzt git `GIT_DIR` und `GIT_INDEX_FILE`, und ein Kindprozess mit fremdem `cwd` arbeitet dann auf dem echten Repo. Am 2026-10-08 hat so ein Test `core.bare = true` gesetzt. Tests nutzen git schreibend nur über `tempRepo()` (`scripts/lib/temp-repo.ts`), mit Identität per `-c`. Andere git-Aufrufe mit eigenem `cwd` nutzen `withoutGitEnv()` (`scripts/lib/git-env.ts`). Den Kanarienvogel dafür hält `scripts/lib/git-isolation.test.ts`.
 - Ein CPU-gebundener Unit-Test über 1 s bekommt ein eigenes Zeitlimit mit Begründung im Code, wie `REFERENCE_TIMEOUT_MS` in `scripts/transit/profile-csa.test.ts`. Unter der Last paralleler Sessions reißt er sonst die Standardgrenze von 5 s.
 - CI teilt E2E über `PW_SUITE` (`chromium`, `webkit`, `smoke`) in parallele Jobs und Shards (Plan 0013).
-  - Nur um einen roten CI-Job nachzustellen, läuft `pnpm e2e` mit `PW_SUITE` und Shard (unter der Sperre, freie Ports, `run_in_background`): `PW_SUITE=webkit pnpm e2e -- --shard=1/2`, für Smoke `PW_SUITE=smoke pnpm e2e`.
+  - Nur um einen roten CI-Job nachzustellen, läuft `pnpm e2e` mit `PW_SUITE` und Shard (unter der Sperre, freie Ports, `run_in_background`): `PW_SUITE=webkit pnpm e2e -- --shard=1/3`, für Smoke `PW_SUITE=smoke pnpm e2e`.
   - Ein Gerät mit neuer Engine oder mit `dependencies` lässt die Konfiguration beim Laden werfen.
 - WebKit lokal braucht die Systembibliothek `libavif16`. Fehlt sie, bleibt es bei `pixel-7`. CI testet WebKit immer.
 - `pnpm build` rendert die Kachelbilder (Plan 0026) mit Playwright und braucht lokal Chromium (`pnpm exec playwright install chromium`). Der Fixture-Build weicht ohne Chromium auf WebKit aus.
