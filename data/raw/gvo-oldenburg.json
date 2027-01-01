@@ -1,0 +1,440 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://gvo-oldenburg.de/turnen/": {
+   "events": [
+    {
+     "providerId": "gvo-oldenburg",
+     "venueId": "gvo-oldenburg",
+     "title": "Krabbelgruppe 0–2 Jahre (Mittwoch 9 Uhr)",
+     "summary": "Bewegungs- und Spielangebot für Krabbelkinder bis etwa zwei Jahre in Halle 1. Die Gruppe läuft laufend weiter.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "krabbelgruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://gvo-oldenburg.de/turnen/",
+     "sourceUrl": "https://gvo-oldenburg.de/turnen/",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 24
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Anmeldung telefonisch"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "09:00",
+      "end": "10:00",
+      "from": "2027-01-06"
+     }
+    },
+    {
+     "providerId": "gvo-oldenburg",
+     "venueId": "gvo-oldenburg",
+     "title": "Kinderturnen mit Eltern 1–3 J. (Mo 15:00)",
+     "summary": "Turnen und Bewegungsspiele für Kleinkinder von 1 bis 3 Jahren zusammen mit einem Elternteil. Anmeldung ist nötig.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://gvo-oldenburg.de/turnen/",
+     "sourceUrl": "https://gvo-oldenburg.de/turnen/",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Anmeldung telefonisch"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "15:00",
+      "end": "16:00",
+      "from": "2027-01-04"
+     }
+    },
+    {
+     "providerId": "gvo-oldenburg",
+     "venueId": "gvo-oldenburg",
+     "title": "Kinderturnen mit Eltern 1–3 J. (Mo 16:00)",
+     "summary": "Turnen und Bewegungsspiele für Kleinkinder von 1 bis 3 Jahren zusammen mit einem Elternteil. Anmeldung ist nötig.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://gvo-oldenburg.de/turnen/",
+     "sourceUrl": "https://gvo-oldenburg.de/turnen/",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Anmeldung telefonisch"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "16:00",
+      "end": "17:00",
+      "from": "2027-01-04"
+     }
+    },
+    {
+     "providerId": "gvo-oldenburg",
+     "venueId": "gvo-oldenburg",
+     "title": "Kinderturnen mit Eltern 1–3 J. (Di 10:00)",
+     "summary": "Turnen und Bewegungsspiele für Kleinkinder von 1 bis 3 Jahren zusammen mit einem Elternteil. Anmeldung ist nötig.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://gvo-oldenburg.de/turnen/",
+     "sourceUrl": "https://gvo-oldenburg.de/turnen/",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Anmeldung telefonisch"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "10:00",
+      "end": "11:00",
+      "from": "2027-01-05"
+     }
+    },
+    {
+     "providerId": "gvo-oldenburg",
+     "venueId": "gvo-oldenburg",
+     "title": "Kinderturnen mit Eltern 1–3 J. (Di 15:00)",
+     "summary": "Turnen und Bewegungsspiele für Kleinkinder von 1 bis 3 Jahren zusammen mit einem Elternteil. Anmeldung ist nötig.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://gvo-oldenburg.de/turnen/",
+     "sourceUrl": "https://gvo-oldenburg.de/turnen/",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Anmeldung telefonisch"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "15:00",
+      "end": "15:45",
+      "from": "2027-01-05"
+     }
+    },
+    {
+     "providerId": "gvo-oldenburg",
+     "venueId": "gvo-oldenburg",
+     "title": "Kinderturnen mit Eltern 1–3 J. (Do 09:00)",
+     "summary": "Turnen und Bewegungsspiele für Kleinkinder von 1 bis 3 Jahren zusammen mit einem Elternteil. Anmeldung ist nötig.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://gvo-oldenburg.de/turnen/",
+     "sourceUrl": "https://gvo-oldenburg.de/turnen/",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Anmeldung telefonisch"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "09:00",
+      "end": "10:00",
+      "from": "2027-01-07"
+     }
+    },
+    {
+     "providerId": "gvo-oldenburg",
+     "venueId": "gvo-oldenburg",
+     "title": "Kinderturnen mit Eltern 1–3 J. (Fr 16:00)",
+     "summary": "Turnen und Bewegungsspiele für Kleinkinder von 1 bis 3 Jahren zusammen mit einem Elternteil. Anmeldung ist nötig.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://gvo-oldenburg.de/turnen/",
+     "sourceUrl": "https://gvo-oldenburg.de/turnen/",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Anmeldung telefonisch"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "16:00",
+      "end": "17:00",
+      "from": "2027-01-08"
+     }
+    }
+   ],
+   "inputHash": "3847e70591f9263fc356244a20f984a77f391c5ecf4228b5eb1d13677d0c8f8f",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T10:22:59+01:00",
+   "changedAt": "2027-01-01T10:22:59+01:00",
+   "read": {
+    "whole": "2027-01-01T10:22:59+01:00",
+    "until": "2028-01-01",
+    "excerpt": "f52b48a3def323e1",
+    "lines": "FdVSPkwB7KFTOkTo9dfZ63rLnWMiwfiwcgHPOsUgGsPPVk3IT6nMJeHtFpO53wWb6kn42ofHLnnP7t2kbvH0BUXOgdfv9QYeTZ0xsAg6qL9eEjlbrRdw77eRI5Qce-q-2o96rqaqDm5w9Gl-MTBXt9FQX-6BF5PCFFvT3ZjB_bM3gxq0O9Baow_H0PJVeppjwnifVc2THsY_8zWsGJ2lRTiSWQCDlpzROHxNQVqzy_WQCDlpy12DRRWQCDlpRnvuniWQCDlpU1SEnNsFsGgRWQCDlpboW396CnuKJvWQCDlpD6IYj0WQCDlp3Q4q6KWQCDlpKn2H9hyFaGEVWQCDlpHlFHQa_98N1aWCv-Sh6UZSd_yF4CybIE4pRoQBBaL0h7Od0TcM3rwrqcGWdOiSCJFarnnNxc1L3kM_fO8qwp",
+    "at": [
+     "31-33,62",
+     "34-35,37",
+     "34,36-37",
+     "34,38,40",
+     "34,39-40",
+     "34,41-42",
+     "34,43-44"
+    ],
+    "other": {
+     "ab-3": "45-47,55-61,63-66",
+     "ohne-kind": "12-30,48-54"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ },
+ "added": {
+  "g70ric23": {
+   "price": {
+    "value": {
+     "price": "15,50 € im Monat (Kinder und Jugendliche)",
+     "membershipFee": true
+    },
+    "url": "https://gvo-oldenburg.de/beitraege/",
+    "keys": [
+     "puz8zb",
+     "vYseXR",
+     "OESsEi-pk1vE"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T10:34:51+01:00"
+   }
+  },
+  "c0wujtut": {
+   "price": {
+    "value": {
+     "price": "15,50 € im Monat (Kinder und Jugendliche)",
+     "membershipFee": true
+    },
+    "url": "https://gvo-oldenburg.de/beitraege/",
+    "keys": [
+     "puz8zb",
+     "vYseXR",
+     "OESsEi-pk1vE"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T10:34:51+01:00"
+   }
+  },
+  "q4njef9i": {
+   "price": {
+    "value": {
+     "price": "15,50 € im Monat (Kinder und Jugendliche)",
+     "membershipFee": true
+    },
+    "url": "https://gvo-oldenburg.de/beitraege/",
+    "keys": [
+     "puz8zb",
+     "vYseXR",
+     "OESsEi-pk1vE"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T10:34:51+01:00"
+   }
+  },
+  "1nc1qd3x": {
+   "price": {
+    "value": {
+     "price": "15,50 € im Monat (Kinder und Jugendliche)",
+     "membershipFee": true
+    },
+    "url": "https://gvo-oldenburg.de/beitraege/",
+    "keys": [
+     "puz8zb",
+     "vYseXR",
+     "OESsEi-pk1vE"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T10:34:51+01:00"
+   }
+  },
+  "0muhjnai": {
+   "price": {
+    "value": {
+     "price": "15,50 € im Monat (Kinder und Jugendliche)",
+     "membershipFee": true
+    },
+    "url": "https://gvo-oldenburg.de/beitraege/",
+    "keys": [
+     "puz8zb",
+     "vYseXR",
+     "OESsEi-pk1vE"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T10:34:51+01:00"
+   }
+  },
+  "cdzln8n2": {
+   "price": {
+    "value": {
+     "price": "15,50 € im Monat (Kinder und Jugendliche)",
+     "membershipFee": true
+    },
+    "url": "https://gvo-oldenburg.de/beitraege/",
+    "keys": [
+     "puz8zb",
+     "vYseXR",
+     "OESsEi-pk1vE"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T10:34:51+01:00"
+   }
+  }
+ },
+ "asked": {
+  "g70ric23": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "5armUD_aiJo2"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "5armUD_aiJo2"
+   }
+  },
+  "c0wujtut": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "5armUD_aiJo2"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "5armUD_aiJo2"
+   }
+  },
+  "q4njef9i": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "5armUD_aiJo2"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "5armUD_aiJo2"
+   }
+  },
+  "1nc1qd3x": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "5armUD_aiJo2"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "5armUD_aiJo2"
+   }
+  },
+  "0muhjnai": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "5armUD_aiJo2"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "5armUD_aiJo2"
+   }
+  },
+  "cdzln8n2": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "5armUD_aiJo2"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "5armUD_aiJo2"
+   }
+  },
+  "2p8w5iv2": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "5armUD_aiJo2"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "5armUD_aiJo2"
+   }
+  }
+ },
+ "factPages": [
+  {
+   "url": "https://gvo-oldenburg.de/beitraege/",
+   "kind": "html",
+   "since": "2027-01-01",
+   "used": "2027-01-01"
+  }
+ ],
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "gefunden"
+ }
+}

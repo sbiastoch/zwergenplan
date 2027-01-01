@@ -1,0 +1,129 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.tura76.de/wp-content/uploads/2025/09/Plakat-Kinderturnen-09.2025.pdf": {
+   "events": [
+    {
+     "providerId": "tura-76-oldenburg",
+     "venueId": "tura-76-oldenburg",
+     "title": "Familienturnen Montag, Gruppe 1 (1–4 Jahre)",
+     "summary": "Bewegungsstunde für Kleinkinder von 1 bis 4 Jahren in der Turnhalle des Vereins. Schnuppern nach Absprache mit der Übungsleitung.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.tura76.de/kinderturnen/",
+     "sourceUrl": "https://www.tura76.de/wp-content/uploads/2025/09/Plakat-Kinderturnen-09.2025.pdf",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Schnuppern nach Absprache mit der Übungsleitung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "14:30",
+      "end": "15:15",
+      "from": "2027-01-04"
+     }
+    },
+    {
+     "providerId": "tura-76-oldenburg",
+     "venueId": "tura-76-oldenburg",
+     "title": "Familienturnen Montag, Gruppe 2 (1–4 Jahre)",
+     "summary": "Bewegungsstunde für Kleinkinder von 1 bis 4 Jahren in der Turnhalle des Vereins. Schnuppern nach Absprache mit der Übungsleitung.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.tura76.de/kinderturnen/",
+     "sourceUrl": "https://www.tura76.de/wp-content/uploads/2025/09/Plakat-Kinderturnen-09.2025.pdf",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Schnuppern nach Absprache mit der Übungsleitung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "15:30",
+      "end": "16:15",
+      "from": "2027-01-04"
+     }
+    },
+    {
+     "providerId": "tura-76-oldenburg",
+     "venueId": "tura-76-oldenburg",
+     "title": "Familienturnen Donnerstag (1–4 Jahre)",
+     "summary": "Bewegungsstunde für Kleinkinder von 1 bis 4 Jahren in der Turnhalle des Vereins. Schnuppern nach Absprache mit der Übungsleitung.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.tura76.de/kinderturnen/",
+     "sourceUrl": "https://www.tura76.de/wp-content/uploads/2025/09/Plakat-Kinderturnen-09.2025.pdf",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Schnuppern nach Absprache mit der Übungsleitung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "14:00",
+      "end": "14:45",
+      "from": "2027-01-07"
+     }
+    }
+   ],
+   "inputHash": "5bd22bbdd7061a764aff57f0fdab45d206c5905466bfbb70e37ad0a0931fbd8b",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T10:22:59+01:00",
+   "changedAt": "2027-01-01T10:22:59+01:00",
+   "read": {
+    "whole": "2027-01-01T10:22:59+01:00",
+    "until": "2028-01-01",
+    "excerpt": "5b060c094390f427",
+    "lines": "3TJwfv5qMeYMHdo1aJnOStePtwP8aukVs_5lAnOVjYsVxNqoMgSvO1WCv-ShtwP8aukg70F5dDlr4RZO82f-6Ilqmn5HJeOJsVxNqo2VhAtWWCv-ShsVxNqokg70F5ZKJQJAyhOkQBBabwjCZO82f-IAOdps5QrQt1OOh6ZB",
+    "days": "5,8,11,17,20",
+    "at": [
+     "4-6,27-28",
+     "4-5,7,27-28",
+     "4,8-9,27-28"
+    ],
+    "other": {
+     "ab-3": "10-26"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ }
+}

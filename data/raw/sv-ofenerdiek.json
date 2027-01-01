@@ -1,0 +1,391 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://sv-ofenerdiek.de/sportangebot/eltern-kind-turnen/": {
+   "events": [
+    {
+     "providerId": "sv-ofenerdiek",
+     "venueId": "sv-ofenerdiek",
+     "title": "Krabbelmäuschen (8–24 Monate), Freitag 14:45",
+     "summary": "Turnen für Krabbelkinder mit Bewegungsspielen, zusammen mit Erwachsenen. Anmeldung vorab nötig.",
+     "category": "bewegung",
+     "topics": [
+      "krabbelgruppe",
+      "eltern-kind-turnen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://sv-ofenerdiek.de/sportangebot/eltern-kind-turnen/",
+     "sourceUrl": "https://sv-ofenerdiek.de/sportangebot/eltern-kind-turnen/",
+     "age": {
+      "minMonths": 8,
+      "maxMonths": 24
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Anmeldung vorab nötig"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "14:45",
+      "end": "15:30",
+      "from": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "sv-ofenerdiek",
+     "venueId": "sv-ofenerdiek",
+     "title": "Krabbelmäuschen (8–24 Monate), Freitag 15:45",
+     "summary": "Turnen für Krabbelkinder mit Bewegungsspielen, zusammen mit Erwachsenen. Anmeldung vorab nötig.",
+     "category": "bewegung",
+     "topics": [
+      "krabbelgruppe",
+      "eltern-kind-turnen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://sv-ofenerdiek.de/sportangebot/eltern-kind-turnen/",
+     "sourceUrl": "https://sv-ofenerdiek.de/sportangebot/eltern-kind-turnen/",
+     "age": {
+      "minMonths": 8,
+      "maxMonths": 24
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Anmeldung vorab nötig"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "15:45",
+      "end": "16:45",
+      "from": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "sv-ofenerdiek",
+     "venueId": "sv-ofenerdiek",
+     "title": "Krabbelmäuschen (8–36 Monate), Dienstag 9:30",
+     "summary": "Turnen für Kleinkinder mit Bewegungsspielen, zusammen mit Erwachsenen. Anmeldung vorab nötig.",
+     "category": "bewegung",
+     "topics": [
+      "krabbelgruppe",
+      "eltern-kind-turnen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://sv-ofenerdiek.de/sportangebot/eltern-kind-turnen/",
+     "sourceUrl": "https://sv-ofenerdiek.de/sportangebot/eltern-kind-turnen/",
+     "age": {
+      "minMonths": 8,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Anmeldung vorab nötig"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "09:30",
+      "end": "10:30",
+      "from": "2027-01-05"
+     }
+    },
+    {
+     "providerId": "sv-ofenerdiek",
+     "venueId": "sv-ofenerdiek",
+     "title": "Eltern-Kind-Turnen (2–4 Jahre), Dienstag 16:00",
+     "summary": "Turnen für Kinder von etwa 2 bis 4 Jahren, zusammen mit Erwachsenen. Anmeldung vorab nötig.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://sv-ofenerdiek.de/sportangebot/eltern-kind-turnen/",
+     "sourceUrl": "https://sv-ofenerdiek.de/sportangebot/eltern-kind-turnen/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Anmeldung vorab nötig"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "16:00",
+      "end": "16:55",
+      "from": "2027-01-05"
+     }
+    },
+    {
+     "providerId": "sv-ofenerdiek",
+     "venueId": "sv-ofenerdiek-spielhalle",
+     "title": "Eltern-Kind-Turnen (2–4 Jahre), Mittwoch 16:30",
+     "summary": "Turnen für Kinder von etwa 2 bis 4 Jahren, zusammen mit Erwachsenen. Anmeldung vorab nötig.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://sv-ofenerdiek.de/sportangebot/eltern-kind-turnen/",
+     "sourceUrl": "https://sv-ofenerdiek.de/sportangebot/eltern-kind-turnen/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Anmeldung vorab nötig"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "16:30",
+      "end": "17:30",
+      "from": "2027-01-06"
+     }
+    },
+    {
+     "providerId": "sv-ofenerdiek",
+     "venueId": "sv-ofenerdiek",
+     "title": "Eltern-Kind-Turnen (2–4 Jahre), Donnerstag 15:30",
+     "summary": "Turnen für Kinder von etwa 2 bis 4 Jahren, zusammen mit Erwachsenen. Anmeldung vorab nötig.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://sv-ofenerdiek.de/sportangebot/eltern-kind-turnen/",
+     "sourceUrl": "https://sv-ofenerdiek.de/sportangebot/eltern-kind-turnen/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Anmeldung vorab nötig"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "15:30",
+      "end": "16:30",
+      "from": "2027-01-07"
+     }
+    },
+    {
+     "providerId": "sv-ofenerdiek",
+     "venueId": "sv-ofenerdiek-spielhalle-2-schulzentrum-2",
+     "title": "Eltern-Kind-Turnen (2–4 Jahre), Dienstag 16:30",
+     "summary": "Turnen für Kinder von etwa 2 bis 4 Jahren, zusammen mit Erwachsenen. Anmeldung vorab nötig.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://sv-ofenerdiek.de/sportangebot/eltern-kind-turnen/",
+     "sourceUrl": "https://sv-ofenerdiek.de/sportangebot/eltern-kind-turnen/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Anmeldung vorab nötig"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "16:30",
+      "end": "17:30",
+      "from": "2027-01-05"
+     }
+    },
+    {
+     "providerId": "sv-ofenerdiek",
+     "venueId": "sv-ofenerdiek-spielhalle",
+     "title": "Eltern-Kind-Turnen (2–4 Jahre), Freitag 16:30",
+     "summary": "Turnen für Kinder von etwa 2 bis 4 Jahren, zusammen mit Erwachsenen. Anmeldung vorab nötig.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://sv-ofenerdiek.de/sportangebot/eltern-kind-turnen/",
+     "sourceUrl": "https://sv-ofenerdiek.de/sportangebot/eltern-kind-turnen/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Anmeldung vorab nötig"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "16:30",
+      "end": "17:30",
+      "from": "2027-01-01"
+     }
+    }
+   ],
+   "inputHash": "dc90b16b2c1c87ec7ec9fb37868f4f05f624fc58bc8d148d42fe54a6978422db",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T10:22:59+01:00",
+   "changedAt": "2027-01-01T10:22:59+01:00",
+   "read": {
+    "whole": "2027-01-01T10:22:59+01:00",
+    "until": "2028-01-01",
+    "excerpt": "17593437e66c4219",
+    "lines": "9NEVZNwB7KFTX-N90iAiP9SD9ufqDwil7asofipekZfipekZow_H0PZupkBKVdnVay2LjXQUfipekZK3_QTwEapS6_RvZf0pQB0BaEkhp3dkaofMHAkhp3dksZCd6n8OI1nJRvZf0pQB0BaEkhp3dkJ1w06Vf_txPVRvZf0pMV2LzQ7B5yuGkhp3dkubDHh7RvZf0pIcDeFpkhp3dkwiRHCwRvZf0ppv8ssPchGVHGkhp3dkuqXFejRvZf0pcxjGhVSFuH_rkhp3dkDEILJrRvZf0pT6TnAHTjaYKdkhp3dkYvrNcNUnYZkphrvMkoM1IPyyqOL6xo-seFBIadODlaPlHHs0wQlRBl0E7pGgZ8pgEEySC1QKn42ofHA7FdgWmmliFRpm-qgDYoHu0IFogsqF2LjXQUHtFpO5Ml7s-d",
+    "at": [
+     "14-19",
+     "14-17,20-21",
+     "14,22-26",
+     "14,27-32",
+     "14,27,33-36",
+     "14,27,37-41",
+     "14,27,42-46",
+     "14,27,47-51"
+    ]
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ },
+ "places": [
+  {
+   "id": "sv-ofenerdiek-spielhalle-2-schulzentrum-2",
+   "name": "Spielhalle 2 (Schulzentrum)",
+   "address": "Spielhalle 2 (Schulzentrum)",
+   "since": "2027-01-01",
+   "reason": "kein-treffer",
+   "lastTry": "2027-01-01"
+  }
+ ],
+ "asked": {
+  "t8zn7a6c": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "eh04SSCKWinq"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "eh04SSCKWinq"
+   }
+  },
+  "f1h9sxwo": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "eh04SSCKWinq"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "eh04SSCKWinq"
+   }
+  },
+  "n1pownmq": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "eh04SSCKWinq"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "eh04SSCKWinq"
+   }
+  },
+  "apudnmgt": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "eh04SSCKWinq"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "eh04SSCKWinq"
+   }
+  },
+  "8oqsq1st": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "eh04SSCKWinq"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "eh04SSCKWinq"
+   }
+  },
+  "ef6zm3qh": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "eh04SSCKWinq"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "eh04SSCKWinq"
+   }
+  },
+  "cnbi6v2h": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "eh04SSCKWinq"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "eh04SSCKWinq"
+   }
+  },
+  "5zazq1wt": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "eh04SSCKWinq"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "eh04SSCKWinq"
+   }
+  }
+ },
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "nirgends"
+ }
+}

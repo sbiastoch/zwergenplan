@@ -35,24 +35,23 @@
      }
     }
    ],
-   "inputHash": "569dd5ac554ff8faf222cfdecb658e245f2f1c080b07eaaddf857d0696543e46",
+   "inputHash": "73fc56aae8172453ef75510a0b1959f9b5e3778582890d1142345911dc5ebdc6",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T07:54:01+01:00",
+   "checkedAt": "2027-01-01T10:22:59+01:00",
    "changedAt": "2026-12-29T21:25:58+01:00",
    "read": {
-    "whole": "2026-12-30T07:59:40+01:00",
+    "whole": "2027-01-01T10:22:59+01:00",
     "until": "2028-01-01",
-    "excerpt": "9e1a41a26bb415be",
+    "excerpt": "eb56d509506cfbaa",
     "lines": "LaEXfjwB7KFTYOu7PIaBTvRvB5fyfJgBz-D6aBTvRvgBz-D6aTdLCbuhGL9_UBwmsl5JXVO5TgsQhw4O2NwrpPKSLiaBTvRvB5fyfJgBz-D6aBTvRvgBz-D6aTdLCbuhGL9_UBwmsl5JXVO55qV5qQom7eKlzOLnUTio3oI9zOLnUTu2zkE2NzklQGgo2wUcjHQ1SH43GzGHh8vo6yRxM3OSZ6j-iT0mApqCB0nl6QdT5wiIiYXufCGRmlYhqF4Y0UP2C1qggo2wUcR9737DvAA7IjDbX5D7tKppMfZ6j-iT66anmj9EeW683DBF0crRJTKPc4hpaGqF4Y0UP2C1qggo2wUcR9737DvAA7IjDbX5D7tKppMfZ6j-iTy59bxE9EeW683DBF0cJoq23wf6sx_BqF4Y0UlGlXqRgo2wUc966tjrfBryOTZ6j-iTSBAxHm9EeW68dT5wiIc3Y12lHlOaSJqF4Y0UQc5-06go2wUc966tjrfBryOTZ6j-iTNz41Kt9EeW68dT5wiIc3Y12ltg6uc6qF4Y0UJqJGGCgo2wUc966tjrfBryOTZ6j-iT3rdAnI9EeW68t2SfSgSl7P6aBXPeK_qF4Y0UlGlXqRgo2wUc966tjrfBryOTZ6j-iTSBAxHmttnBkedT5wiIc3Y12lHlOaSJqF4Y0UQc5-06go2wUc966tjrfBryOTZ6j-iTNz41KtttnBkedT5wiIc3Y12ltg6uc6qF4Y0UJqJGGCgo2wUc966tjrfBryOTZ6j-iT3rdAnIttnBket2SfSgSl7P6aBXPeK_qF4Y0UwTOW0mRlZBr4go2wUc966tjrfBryOTZ6j-iTW_Qi9jttnBket2SfSgc3Y12lSpjiCGqF4Y0UJqJGGCRlZBr4go2wUc966tjrfBryOTZ6j-iTPuKFbHttnBketUXRtuSl7P6aBXPeK_qF4Y0UoeZzyFgo2wUcfBryOTL-4w39Z6j-iTT_Dr8uVJAW91Abg7MZch0c_m1s3WG4qF4Y0U1zD-UIgo2wUcjHQ1SHRxM3OSwbvUnDZ6j-iTIVwKFWVJAW91h0wRLXiYXufCZMG-YhqF4Y0UP2C1qggo2wUcR9737DvAA7IjDbX5D7tKppMfZ6j-iT66anmjUvIaps3DBF0crRJTKPc4hpaGqF4Y0UP2C1qggo2wUcR9737DvAA7IjDbX5D7tKppMfZ6j-iTy59bxEUvIaps3DBF0cJoq23wf6sx_BqF4Y0UoeZzyFgo2wUcfBryOTL-4w39Z6j-iTT_Dr8uUvIapsAbg7MZch0c_m1s3WG4qF4Y0UlGlXqRgo2wUc966tjrfBryOTZ6j-iTSBAxHmUvIapsdT5wiIc3Y12lHlOaSJqF4Y0UQc5-06go2wUc966tjrfBryOTZ6j-iTNz41KtUvIapsdT5wiIc3Y12ltg6uc6qF4Y0UJqJGGCgo2wUc966tjrfBryOTZ6j-iT3rdAnIUvIaps3QkqM5Sl7P6aBXPeK_qF4Y0UP2C1qggo2wUcjHQ1SH0ixnXxBfCAWFUvIapso4i1GniYXufCeaQqBKqF4Y0U35hOtIIyDE-pE-gGiD1B9bSXakDt8f3YRCW3L65vswanUrRCkczJbqlbXfDp",
     "days": "11,23",
     "at": [
-     "31-43"
+     "32-43"
     ],
     "other": {
-     "ab-3": "136-137,139-140,142-146,148-149,151-152,154-155,157-158,164,176,184",
-     "ohne-kind": "82,85,91,173",
-     "kein-kinderangebot": "1-30,44-81,83-84,86-90,92-135,138,141,147,150,153,156,159-163,165-172,174-175,177-183,185-272"
+     "ab-3": "136-159",
+     "kein-kinderangebot": "11,23,44-135,160-262,272"
     }
    },
    "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
@@ -92,31 +91,28 @@
      }
     }
    ],
-   "inputHash": "82a476626de71322680d575c6879568cf4134983cd4c248212011d82e9df3bec",
+   "inputHash": "e5d5e20e4f6ec715ddc1dbb4d6a2346464a606b3e3230efe68494d42b9adaff4",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T07:54:01+01:00",
+   "checkedAt": "2027-01-01T10:22:59+01:00",
    "changedAt": "2026-12-29T21:25:58+01:00",
    "read": {
-    "whole": "2026-12-30T07:59:40+01:00",
+    "whole": "2027-01-01T10:22:59+01:00",
     "until": "2028-01-01",
-    "excerpt": "9e1a41a26bb415be",
+    "excerpt": "eb56d509506cfbaa",
     "lines": "nFY_rkwB7KFTYOu7PIaBTvRvB5fyfJgBz-D6aBTvRvgBz-D6aTdLCbuhGL9_UBwmsl5JXVO5TgsQhw4O2NwrpPKSLiaBTvRvB5fyfJgBz-D6aBTvRvgBz-D6aTdLCbuhGL9_UBwmsl5JXVO5UXRpySom7eKlzOLnUTio3oI90tVGFuNzklQGgo2wUcjHQ1SH43GzGHh8vo6yRxM3OSZ6j-iT0mApqCB0nl6QdT5wiIiYXufCGRmlYhqF4Y0U1zD-UIgo2wUcjHQ1SHRxM3OSwbvUnDZ6j-iTIVwKFWVJAW91h0wRLXiYXufCZMG-YhqF4Y0UP2C1qggo2wUcjHQ1SH0ixnXxBfCAWFUvIapso4i1GniYXufCeaQqBKqF4Y0UP2C1qggo2wUcjHQ1SHRxM3OSwbvUnDZ6j-iTlNazYyn1VSWW2LpAaC9gfENE2IGhPQqF4Y0UuIUkG5go2wUcOTvT9Z43GzGHh8vo6yxfeX0SZ6j-iTExmsqIn1VSWWKT9IzPlaTbkxHG5v37qF4Y0UP2C1qggo2wUcjHQ1SH0ixnXxBfCAWFpCCIoGo4i1GniYXufCeaQqBKqF4Y0U7IkYAMgo2wUcjHQ1SH0ixnXx71eTQVpCCIoGtUXRtuiYXufCY8z1tlqF4Y0UNzklQGgo2wUcjHQ1SH43GzGHh8vo6yRxM3OSZ6j-iT0mApqCytwFPwdT5wiIiYXufCGRmlYhqF4Y0UJqJGGCRlZBr4go2wUc966tjrfBryOT43GzGHh8vo6yc5Z1-MZ6j-iTkm07NHcPXtNnt2SfSgSl7P6aLb0uaYqF4Y0UoE0OoJgo2wUc4FTqqVWGFIXRZ6j-iToE0OoJcPXtNnZNzCJaz06GgmkrbEqZqF4Y0UTpyFfRgo2wUcKehIv0cxpqUfyzy0cZZ6j-iTEmG5Mg2VOjDZt2SfSglVx4WCwCOamHqF4Y0U1zD-UIgo2wUcjHQ1SHRxM3OSwbvUnDZ6j-iTIVwKFWfmJzg_h0wRLXiYXufCZMG-YhqF4Y0UP2C1qggo2wUcjHQ1SH0ixnXxBfCAWF97YJT4o4i1GniYXufCeaQqBKqF4Y0UPWFIh5go2wUcckSxvGxfeX0SKehIv0mlwmMMZ6j-iTPUid6697YJT4uu23lx6tdIiK7knwgyqF4Y0UWBN5kpgo2wUcOTvT9Z43GzGH3ZJtXkh8vo6yxfeX0Sc5Z1-MZ6j-iTQSNa1P97YJT4w07MW1DSG9UgeA08P9qF4Y0UP2C1qggo2wUcjHQ1SHRxM3OSwbvUnDZ6j-iTlNazYy0WLSbD2LpAaC9gfENE2IGhPQqF4Y0U3oJxIKgo2wUcZrUyfjDbX5D7xfeX0SgqJAJxRxM3OSZ6j-iTq55UfmLhg6zXdT5wiIiYXufCRCG43VqF4Y0UP2C1qggo2wUcjHQ1SH0ixnXxBfCAWFLhg6zXo4i1GniYXufCeaQqBKqF4Y0U7IkYAMgo2wUcjHQ1SH0ixnXx71eTQVLhg6zXtUXRtuiYXufCY8z1tlqF4Y0U5ctorvgo2wUcZrUyfjzNyi6MxfeX0SgqJAJxKehIv0Z6j-iTfSBh2jLhg6zXuu23lxaN4AcoTF7FxKqF4Y0U35hOtIIyDE-pE-gGiD1B9bSXakDt8f3YRCW3L65vswanUrRCkczJbqlbXfDp",
     "days": "11,23",
     "at": [
-     "30-42,110-122"
+     "37-42,117-122"
     ],
     "other": {
-     "ab-3": "123-124,126-130,132-136,142,149,151-153,155-159,162,166,172,184,195",
-     "ohne-kind": "44-48,54-55,71-75,77,79-88,101,109,125,131,137,163-165,173,217-221,229-230,257-269",
-     "kein-kinderangebot": "11,23,43,49-53,56-70,76,78,89-100,102-108,138-141,143-148,150,154,160-161,167-171,174-183,185-194,196-216,222-228,231-256,270-271,280"
+     "ab-3": "132-137,155-160",
+     "ohne-kind": "71-76,84-89,217-222",
+     "vorbei": "280",
+     "kein-kinderangebot": "11,23,49-54,59-64,94-99,104-109,143-148,167-172,177-182,190-195,205-210,231-236,241-246,251-256,265-270"
     }
    },
-   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
-   "rereadFor": {
-    "against": "ncgkkml0",
-    "on": "2027-01-01"
-   }
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
   },
   "seite:https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/51_Amt_fuer_Jugend_und_Familie/512_Jugend_Gemeinwesenarbeit/Gemeinwesenarbeit/Kreyenbrueck/Aktuell_November_2026_Barrierefrei.pdf": {
    "events": [
@@ -253,105 +249,12 @@
       "status": "ohne-anmeldung"
      },
      "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-01-04T09:00",
-        "end": "2027-01-04T11:00"
-       },
-       {
-        "start": "2027-01-18T09:00",
-        "end": "2027-01-18T11:00"
-       },
-       {
-        "start": "2027-02-01T09:00",
-        "end": "2027-02-01T11:00"
-       },
-       {
-        "start": "2027-02-15T09:00",
-        "end": "2027-02-15T11:00"
-       },
-       {
-        "start": "2027-03-01T09:00",
-        "end": "2027-03-01T11:00"
-       },
-       {
-        "start": "2027-03-15T09:00",
-        "end": "2027-03-15T11:00"
-       },
-       {
-        "start": "2027-04-05T09:00",
-        "end": "2027-04-05T11:00"
-       },
-       {
-        "start": "2027-04-19T09:00",
-        "end": "2027-04-19T11:00"
-       },
-       {
-        "start": "2027-05-03T09:00",
-        "end": "2027-05-03T11:00"
-       },
-       {
-        "start": "2027-05-17T09:00",
-        "end": "2027-05-17T11:00"
-       },
-       {
-        "start": "2027-06-07T09:00",
-        "end": "2027-06-07T11:00"
-       },
-       {
-        "start": "2027-06-21T09:00",
-        "end": "2027-06-21T11:00"
-       },
-       {
-        "start": "2027-07-05T09:00",
-        "end": "2027-07-05T11:00"
-       },
-       {
-        "start": "2027-07-19T09:00",
-        "end": "2027-07-19T11:00"
-       },
-       {
-        "start": "2027-08-02T09:00",
-        "end": "2027-08-02T11:00"
-       },
-       {
-        "start": "2027-08-16T09:00",
-        "end": "2027-08-16T11:00"
-       },
-       {
-        "start": "2027-09-06T09:00",
-        "end": "2027-09-06T11:00"
-       },
-       {
-        "start": "2027-09-20T09:00",
-        "end": "2027-09-20T11:00"
-       },
-       {
-        "start": "2027-10-04T09:00",
-        "end": "2027-10-04T11:00"
-       },
-       {
-        "start": "2027-10-18T09:00",
-        "end": "2027-10-18T11:00"
-       },
-       {
-        "start": "2027-11-01T09:00",
-        "end": "2027-11-01T11:00"
-       },
-       {
-        "start": "2027-11-15T09:00",
-        "end": "2027-11-15T11:00"
-       },
-       {
-        "start": "2027-12-06T09:00",
-        "end": "2027-12-06T11:00"
-       },
-       {
-        "start": "2027-12-20T09:00",
-        "end": "2027-12-20T11:00"
-       }
-      ]
+      "kind": "monthly",
+      "nth": 1,
+      "weekday": "MO",
+      "start": "09:00",
+      "end": "11:00",
+      "from": "2027-01-04"
      },
      "verdict": {
       "kind": "neu",
@@ -360,15 +263,15 @@
      }
     }
    ],
-   "inputHash": "7f62217cf6d352cfbd24e67fe2ffbca85f69b04e688922b62f88dad2e91ea179",
+   "inputHash": "624134556125a5a68dc4417eb56f24dedd8a71ec86c448c1f2ad79c045aab790",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T07:54:01+01:00",
-   "changedAt": "2027-01-01T07:54:01+01:00",
+   "checkedAt": "2027-01-01T10:22:59+01:00",
+   "changedAt": "2027-01-01T10:22:59+01:00",
    "read": {
-    "whole": "2027-01-01T07:54:01+01:00",
+    "whole": "2027-01-01T10:22:59+01:00",
     "until": "2028-01-01",
-    "excerpt": "1e1d10d1f14042de",
+    "excerpt": "e1d3fa2942911540",
     "lines": "VsRRbdtjXWMltvyDicFkGSVxh0MhH_PerNxI92Qnujsvf4XAP3m7e0C_6TXnb87I53l4MIXlVzDzQOjYLUFfa3gpSZtMMylXlyc9_ZzPJj0I54iT5b9RIPyEWClnU0eYyQJA1vN_qVV_6pg6h4Tu7Vn-EO3O7J183IdkfywQEgeOqywNTaUOiD6jQ3_bPggAnqgDKQ2Guy0oI5GrBPCebUzqOqOnxAwieNGfigIdZxdBDx0fWVWLoP40p0LTKbwYXBXUA-p4y3jzfYYNwDMulNFHbF3wFRTIb8E6HDXps4Vygun1DJ3wsqgjIhnNCJKfiQj825pZ4bYPnxLv4JVVaZ_LqoJwX6AbEZwLpM4FVLOrXFH2GG6hC82gSmLU4r7CF_HqC4Z-1rW9iEdMX5NGtLX6WvcsYrXvlnshTtXPgq-bHt63vIHah7g3r8J7IRHn_zVXa8lYtMavVop_xq3-CGP36FQcVFjIJ9FBNWH0_xbF8_1PHHFxsdMdM1FeE8GyNsT7aLqRmDeKFIfYAEfkk-p4GZvg2XjLDE1d_Hqgr3OOLFsNf6yCxSpIs9rsq_FTtv-iIx-8phNcgRSDfW3wsqgjjvfoj7rbGPzR3wsqgjLCtjtiZVQEXkC96-7KPhE8hmbKuP4ey2EUFv2DivQYez6wHSyhKknmI_pfrgUWyF9A1MlaAE91Ip2dpH3lEF6pzJ1a4vQPXBmvX3Z3Tm7DJKuqW02NWUKHPQXxSTr-MIEJ1qHsVhK9s4hVuup5mAl_mxnOdKS_Y-8xioU33x4KVQeay3jzfY0VmeYCIxoEwDzFBSc5p5mAl_NisUj-fs2nls54f9p-HpryntxYXNE_MAaqRB9Xj-8djsXaaF_wklNAAz8NC0qoLJrxnyasdf3wsqgj18G9o64E370DLslH88vBWYqqaM8We1m_7QJr3wsqgj1aC-H35i91wUImvjv2gAtJmtyFgsXeNHxzRozV_DPfNTIopb",
     "days": "121,132,136",
     "at": [
@@ -379,12 +282,11 @@
     ],
     "other": {
      "ab-3": "38-40,49-52",
-     "ohne-kind": "46-48,54-77,80-91,95-103,106-122,139-141",
-     "vorbei": "92-94,104-105,124-128,148-157",
-     "kein-kinderangebot": "129-138,143-146",
-     "ohne-termin": "34-37,78-79"
-    },
-    "doubts": 1
+     "ohne-kind": "46-48,95-100,129-133,139-141",
+     "vorbei": "34-37,92-94,104-105,124-128,148-157",
+     "kein-kinderangebot": "54-77,80-91,101-103,106-122,134-138,143-146",
+     "ohne-termin": "78-79"
+    }
    },
    "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
    "auto": {
@@ -579,15 +481,15 @@
      }
     }
    ],
-   "inputHash": "cc0a338469c1020807842e77ddc1bb623f97f381004d0c5ede48619441e58868",
+   "inputHash": "6c042c5a9db7b512e29f8b0c57f4947884c62647de397b3a816864d44df7ff0b",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T07:54:01+01:00",
-   "changedAt": "2027-01-01T07:54:01+01:00",
+   "checkedAt": "2027-01-01T10:22:59+01:00",
+   "changedAt": "2027-01-01T10:22:59+01:00",
    "read": {
-    "whole": "2027-01-01T07:54:01+01:00",
+    "whole": "2027-01-01T10:22:59+01:00",
     "until": "2028-01-01",
-    "excerpt": "9dc899fbc62a5fd0",
+    "excerpt": "ef8481f94e49ddc7",
     "lines": "h7JGMYwB7KFTTmNAtcaBTvRvB5fyfJgBz-D6aBTvRvgBz-D6aTdLCbuhGL9_UBwmsl5JXVO5TgsQhw4O2NwrpPKSLiaBTvRvB5fyfJgBz-D6aBTvRvgBz-D6aTdLCbuhGL9_UBwmsl5JXVO5G4AKU47LHRRaKzNQZU7LHRRa5W40rXh1QRs4-BhYYBfytfAbx1yGPiv_BzFsrIPxzjORm9y-lhsyc8mksJiESZRAgMHDyrjGlCWB_MlT0qc7z_1leqynBtkPoua-U5dlJ7gbKF9KrS-BhYYBRBMx9ySmhPAEv_BzFsrIPxzj7R7baIPHHVeq-BhYYBc7eMZ417BeEiv_BzFsrIPxzjkTQg8dSbAxFSiOiaTIdBkSN4p4qCS6Ml7s-dPHHVeq-BhYYBc7eMZ417BeEiv_BzFsrIPxzjAoHmVRgv6LIxCqJH1jJwmt_KarU7zKoGG2TnWb8j0JN2w9kRiHbnt4snvnpvzOLnUTvMqOx7-BhYYBdcn5AV7gkbgOJ_DQPGm7_mumad74nrzOLnUT-BhYYBY4LuY8EuiqQCiYXufCtvyDicOvDf35snvnpvzOLnUT-BhYYBBzp9XDncSt3FwniXuxK2z1NiYt7LgpzOLnUT-BhYYBu5KvpfoKwF_0ywi8x71vPyedsnvnpvzOLnUT-BhYYBNxRXXyoKwF_0Ml7s-dcTgUGa-BhYYBlT3jQ6X4r7lmv_BzFsrIPxzjPHHVeq-BhYYBc7eMZ417BeEiv_BzFsrIPxzjIyDE-pE-gGiD1B9bSXakDt8f3YRCW3L65vswanUrRCkczJbqVWl3Wj",
     "days": "11,23",
     "at": [
@@ -598,9 +500,8 @@
      "36,72-77,109-115"
     ],
     "other": {
-     "ab-3": "53-59",
      "kein-kinderangebot": "11,23,137",
-     "ohne-termin": "39-52,60-71"
+     "ohne-termin": "39-46,60-64"
     }
    },
    "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
@@ -753,28 +654,324 @@
       "on": "2027-01-01",
       "since": "2027-01-01"
      }
+    },
+    {
+     "providerId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit",
+     "venueId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit-wehdestrasse-48",
+     "title": "Café mit Kinderwagen/Bobbycar – Jugendhilfezentrum Wehdestraße",
+     "summary": "Offener Treff für Eltern mit Babys und Kleinkindern: Die Kleinen spielen und treffen andere Kinder, die Eltern kommen bei Kaffee oder Tee ins Gespräch. Fachkräfte begleiten die Runde. Einfach vorbeikommen; in den Schulferien gelten andere Zeiten.",
+     "category": "treffs-cafes",
+     "topics": [
+      "elterncafe",
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenlos",
+     "url": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html",
+     "sourceUrl": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html",
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Einfach vorbeikommen"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "10:00",
+      "end": "11:30",
+      "from": "2027-01-04",
+      "skipHolidays": false
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit",
+     "venueId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit-kinderschutzbund",
+     "title": "Café mit Kinderwagen/Bobbycar – Kinderschutzbund Oldenburg",
+     "summary": "Offener Treff für Eltern mit Babys und Kleinkindern: Die Kleinen spielen und treffen andere Kinder, die Eltern kommen bei Kaffee oder Tee ins Gespräch. Fachkräfte begleiten die Runde. Einfach vorbeikommen; in den Schulferien gelten andere Zeiten.",
+     "category": "treffs-cafes",
+     "topics": [
+      "elterncafe",
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenlos",
+     "url": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html",
+     "sourceUrl": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html",
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Einfach vorbeikommen"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "10:00",
+      "end": "11:30",
+      "from": "2027-01-07",
+      "skipHolidays": false
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit",
+     "venueId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit-dietrichsfeld",
+     "title": "Café mit Kinderwagen/Bobbycar – Stadtteiltreff Dietrichsfeld",
+     "summary": "Offener Treff für Eltern mit Babys und Kleinkindern: Die Kleinen spielen und treffen andere Kinder, die Eltern kommen bei Kaffee oder Tee ins Gespräch. Fachkräfte begleiten die Runde. Einfach vorbeikommen; in den Schulferien gelten andere Zeiten.",
+     "category": "treffs-cafes",
+     "topics": [
+      "elterncafe",
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenlos",
+     "url": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html",
+     "sourceUrl": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html",
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Einfach vorbeikommen"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "09:30",
+      "end": "11:00",
+      "from": "2027-01-01",
+      "skipHolidays": false
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit",
+     "venueId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit-dietrich-bonhoeffer-haus",
+     "title": "Café mit Kinderwagen/Bobbycar – Dietrich-Bonhoeffer-Haus, Ofenerdiek",
+     "summary": "Offener Treff für Eltern mit Babys und Kleinkindern: Die Kleinen spielen und treffen andere Kinder, die Eltern kommen bei Kaffee oder Tee ins Gespräch. Fachkräfte begleiten die Runde. Einfach vorbeikommen; in den Schulferien gelten andere Zeiten.",
+     "category": "treffs-cafes",
+     "topics": [
+      "elterncafe",
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenlos",
+     "url": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html",
+     "sourceUrl": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html",
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Einfach vorbeikommen"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "10:30",
+      "end": "12:00",
+      "from": "2027-01-07",
+      "skipHolidays": false
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit",
+     "venueId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit-freizeitstaette-osternburg",
+     "title": "Dienstags: Café mit Kinderwagen/Bobbycar – Freizeitstätte Osternburg",
+     "summary": "Offener Treff für Eltern mit Babys und Kleinkindern: Die Kleinen spielen und treffen andere Kinder, die Eltern kommen bei Kaffee oder Tee ins Gespräch. Fachkräfte begleiten die Runde. Einfach vorbeikommen; in den Schulferien gelten andere Zeiten.",
+     "category": "treffs-cafes",
+     "topics": [
+      "elterncafe",
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenlos",
+     "url": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html",
+     "sourceUrl": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html",
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Einfach vorbeikommen"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "10:30",
+      "end": "12:00",
+      "from": "2027-01-05",
+      "skipHolidays": false
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit",
+     "venueId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit-freizeitstaette-osternburg",
+     "title": "Donnerstags: Café mit Kinderwagen/Bobbycar – Freizeitstätte Osternburg",
+     "summary": "Offener Treff für Eltern mit Babys und Kleinkindern: Die Kleinen spielen und treffen andere Kinder, die Eltern kommen bei Kaffee oder Tee ins Gespräch. Fachkräfte begleiten die Runde. Einfach vorbeikommen; in den Schulferien gelten andere Zeiten.",
+     "category": "treffs-cafes",
+     "topics": [
+      "elterncafe",
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenlos",
+     "url": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html",
+     "sourceUrl": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html",
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Einfach vorbeikommen"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "10:30",
+      "end": "12:00",
+      "from": "2027-01-07",
+      "skipHolidays": false
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit",
+     "venueId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit-maedchenhaus",
+     "title": "Café mit Kinderwagen für Mütter – Mädchenhaus Oldenburg",
+     "summary": "Offener Treff mit Schwerpunkt auf Müttern: Die Kleinen spielen, die Mütter kommen bei Kaffee oder Tee ins Gespräch. Fachkräfte begleiten die Runde. Einfach vorbeikommen; in den Schulferien gelten andere Zeiten.",
+     "category": "treffs-cafes",
+     "topics": [
+      "elterncafe",
+      "muetter"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenlos",
+     "url": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html",
+     "sourceUrl": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html",
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Einfach vorbeikommen"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "10:00",
+      "end": "12:00",
+      "from": "2027-01-07",
+      "skipHolidays": false
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit",
+     "venueId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit-kreativ-labor",
+     "title": "Café mit Kinderwagen für Neuoldenburgerinnen und Neuoldenburger – Kreativ:LABOR",
+     "summary": "Offener Treff für Eltern mit Babys und Kleinkindern: Die Kleinen spielen und treffen andere Kinder, die Eltern kommen bei Kaffee oder Tee ins Gespräch. Fachkräfte begleiten die Runde. Einfach vorbeikommen; in den Schulferien gelten andere Zeiten.",
+     "category": "treffs-cafes",
+     "topics": [
+      "elterncafe",
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenlos",
+     "url": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html",
+     "sourceUrl": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html",
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Einfach vorbeikommen"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "10:30",
+      "end": "12:00",
+      "from": "2027-01-06",
+      "skipHolidays": false
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
     }
    ],
-   "inputHash": "03539e72b7717261c64744a9155c2ea2a98aa2ac07b887a8b7d7a44c6d895f11",
+   "inputHash": "4ce7bed894a478596cbf59e6d9dc5faeb46529bdcf2641b0ab7988c30320c61e",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T07:54:01+01:00",
-   "changedAt": "2027-01-01T07:54:01+01:00",
+   "checkedAt": "2027-01-01T10:22:59+01:00",
+   "changedAt": "2027-01-01T10:22:59+01:00",
    "read": {
-    "whole": "2027-01-01T07:54:01+01:00",
+    "whole": "2027-01-01T10:22:59+01:00",
     "until": "2028-01-01",
-    "excerpt": "f88a9cae6ea75c96",
+    "excerpt": "bfedc6cdda0918ac",
     "lines": "pYVzk6wB7KFTb1BRV9aBTvRvB5fyfJgBz-D6aBTvRvgBz-D6aTdLCbuhGL9_UBwmsl5JXVO5TgsQhw4O2NwrpPKSLiaBTvRvB5fyfJgBz-D6aBTvRvgBz-D6aTdLCbuhGL9_UBwmsl5JXVO5IpNB2Qc4YS7AW3zNjNc4YS7AKCi_ChdLEf7Q-BhYYBdfCyUQahwTsp7kY2lCzbTuKutsapmT4Z8kgZ8qJJjEC2rlERc8YHSED3OXC20mApqCIpNB2QXWtbypOIF2DAkYmoH0zOLnUT-BhYYBkQAO1_tBP7qWdrOOtDA3Qg9tJAJ5kJkYmoH0zOLnUT-BhYYBUM5eI6LQLbVEJ_DQPGm7_mumad74nrzOLnUT-BhYYBY4LuY8hl_Rx8wniXuxK2z1NiYt7LgpzOLnUT-BhYYBsx6LXSWsSdJpywi8x71vPyedsnvnpvzOLnUT-BhYYBNxRXXyK88SW3iYXufCtvyDicOvDf35snvnpvzOLnUT-BhYYBBzp9XDoKwF_0c4YS7AQ71Fj_f9-m9ntvyDicBdFjddcxXGrUzOLnUT-BhYYBBmUfRBmnVM49OsUHIF-6yVLALURyuzcxXGrUzOLnUT-BhYYBkQAO1_hl_Rx84U1VWYtrBeJRvY0yfDzOLnUT-BhYYBH7m_47KO7duxTF1cYiU5Xj_ZzOLnUTgVazf6Bh-vWkscDxBJzOLnUT-BhYYBmWVPwEuB2Vk6izVdktcGppnLBBw-Dq9Zn6nR234s2OvY0yfDzOLnUT-BhYYBIjvchI56lr6t1cpD-q9Zn6nR234s2OvY0yfDzOLnUTvQCJc0Gf0wiKBBw-Dq9Zn6nR234s2OvY0yfDzOLnUT-BhYYBIjvchIQT0XLXkSjMcMInm9E0zOLnUTBBw-Dq9Zn6nR234s2OvY0yfDzOLnUT-BhYYBIjvchIQ0Pp1Eay3WZeBBw-Dq9Zn6nR234s2OvY0yfDzOLnUT-BhYYBIjvchIFcEz0cEMTKPnHJNwpNHG1NM3ZQipgQvWlIBezOLnUT-BhYYBaOMzIfE9JLy0IyDE-pE-gGiD1B9bSXakDt8f3YRCW3L65vswanUrRCkczJbqaK4HW8",
     "days": "11,23",
     "at": [
-     "36-40,80-87",
-     "36-40,59-65",
-     "36-40,66-72",
-     "36-40,73-79"
+     "36-41,80-87",
+     "36-41,59-65",
+     "36-41,66-72",
+     "36-41,73-79",
+     "36-41,44-50",
+     "36-41,51-58",
+     "36-41,90-97",
+     "36-41,98-105",
+     "36-41,106-112",
+     "36-41,106-112",
+     "36-41,113-124",
+     "36-41,168-176"
     ],
     "other": {
-     "fremd": "42-58,90-176",
-     "kein-kinderangebot": "11,23,185"
+     "fremd": "125-167",
+     "kein-kinderangebot": "11,23,184-185"
     }
    },
    "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
@@ -787,10 +984,14 @@
   {
    "id": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit-pfarrgemeindehaus-st-josef",
    "name": "Pfarrgemeindehaus St. Josef",
-   "address": "Pfarrgemeindehaus St. Josef, Westerholtsweg, 26133 Oldenburg",
+   "address": "Westerholtsweg, 26133 Oldenburg",
+   "district": "Bümmerstede",
+   "geo": {
+    "lat": 53.0868512,
+    "lon": 8.2257232
+   },
    "since": "2027-01-01",
-   "reason": "kein-treffer",
-   "lastTry": "2027-01-01"
+   "foundOn": "2027-01-01"
   },
   {
    "id": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit-kurlandallee-4",
@@ -858,6 +1059,54 @@
    "age": {
     "on": "2027-01-01",
     "text": "VzEoNyeOKnH7"
+   }
+  },
+  "4dz6nsya": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "ey51G_IGG5bm"
+   }
+  },
+  "1gyij3pl": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "ey51G_IGG5bm"
+   }
+  },
+  "kzu06pgd": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "ey51G_IGG5bm"
+   }
+  },
+  "u7j6q1kg": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "ey51G_IGG5bm"
+   }
+  },
+  "3m184vze": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "ey51G_IGG5bm"
+   }
+  },
+  "qjsamrxb": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "ey51G_IGG5bm"
+   }
+  },
+  "placmrlu": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "ey51G_IGG5bm"
+   }
+  },
+  "yp5wkrzx": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "ey51G_IGG5bm"
    }
   }
  },

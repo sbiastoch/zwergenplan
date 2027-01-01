@@ -95,14 +95,49 @@
       "note": "10 / 10 Plätze belegt"
      },
      "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "TU"
-      ],
-      "start": "15:40",
-      "end": "16:10",
-      "from": "2027-02-02",
-      "until": "2027-04-06"
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-02T15:40",
+        "end": "2027-02-02T16:10"
+       },
+       {
+        "start": "2027-02-09T15:40",
+        "end": "2027-02-09T16:10"
+       },
+       {
+        "start": "2027-02-16T15:40",
+        "end": "2027-02-16T16:10"
+       },
+       {
+        "start": "2027-02-23T15:40",
+        "end": "2027-02-23T16:10"
+       },
+       {
+        "start": "2027-03-02T15:40",
+        "end": "2027-03-02T16:10"
+       },
+       {
+        "start": "2027-03-09T15:40",
+        "end": "2027-03-09T16:10"
+       },
+       {
+        "start": "2027-03-16T15:40",
+        "end": "2027-03-16T16:10"
+       },
+       {
+        "start": "2027-03-23T15:40",
+        "end": "2027-03-23T16:10"
+       },
+       {
+        "start": "2027-03-30T15:40",
+        "end": "2027-03-30T16:10"
+       },
+       {
+        "start": "2027-04-06T15:40",
+        "end": "2027-04-06T16:10"
+       }
+      ]
      }
     },
     {
@@ -129,35 +164,71 @@
       "note": "8 / 8 Plätze belegt, Anmeldung auf der Warteliste möglich"
      },
      "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "TH"
-      ],
-      "start": "16:00",
-      "end": "16:30",
-      "from": "2027-02-04",
-      "until": "2027-04-08"
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-04T16:00",
+        "end": "2027-02-04T16:30"
+       },
+       {
+        "start": "2027-02-11T16:00",
+        "end": "2027-02-11T16:30"
+       },
+       {
+        "start": "2027-02-18T16:00",
+        "end": "2027-02-18T16:30"
+       },
+       {
+        "start": "2027-02-25T16:00",
+        "end": "2027-02-25T16:30"
+       },
+       {
+        "start": "2027-03-04T16:00",
+        "end": "2027-03-04T16:30"
+       },
+       {
+        "start": "2027-03-11T16:00",
+        "end": "2027-03-11T16:30"
+       },
+       {
+        "start": "2027-03-18T16:00",
+        "end": "2027-03-18T16:30"
+       },
+       {
+        "start": "2027-03-25T16:00",
+        "end": "2027-03-25T16:30"
+       },
+       {
+        "start": "2027-04-01T16:00",
+        "end": "2027-04-01T16:30"
+       },
+       {
+        "start": "2027-04-08T16:00",
+        "end": "2027-04-08T16:30"
+       }
+      ]
      }
     }
    ],
-   "inputHash": "72bbae023d6bc43f2bc6e93148b22ad3c27649769fa759f87f9ae7881f5799a3",
+   "inputHash": "6476bca9b3471a7cc6fdd691634fdd8d9e674928442b305cb4fa98cb45821ec3",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T04:42:10+01:00",
-   "changedAt": "2026-12-29T21:25:58+01:00",
+   "checkedAt": "2027-01-01T10:22:59+01:00",
+   "changedAt": "2027-01-01T10:22:59+01:00",
    "read": {
-    "whole": "2026-12-29T21:25:58+01:00",
-    "excerpt": "937888a685576e8a",
+    "whole": "2027-01-01T10:22:59+01:00",
+    "until": "2028-01-01",
+    "excerpt": "0f6eb116a626870b",
     "lines": "DhHiimwB7KFTZeoWrQz1Q2u4SFGcvy89AOSjFmFWpSViTA-2eD0UJrj8vA1ewuECyh9Qqf1SOXPgIuSg6thmCgNkapz1Q2u4sWIpFxp1zppkFmFWpSViTA-2eD0UJrj8vA1esVxNqoGEKr_nOXPgIupkpHxdULw1aXz1Q2u4sWIpFxCPA3fuFmFWpSViTA-2eD0UJrj8vA1ewuECyh9Qqf1SOXPgIuSg6thmDtfva1z1Q2u4sWIpFxn8P2ICFmFWpSViTA-2eD0UJrj8vA1esVxNqoGEKr_nOXPgIupkpHxdYJxCujz1Q2u4SFGcvycGf-yPFmFWpSViTA-2eD0UJrj8vA1esVxNqoGEKr_nOXPgIupkpHxdH99CLCglZTWySFGcvydqb_5SsWIpFx8RNssf",
     "days": "11,23,35,47,59",
     "at": [
-     "5-16",
-     "17-28",
-     "29-40",
+     "5-15",
+     "17-27",
+     "29-39",
      "53-63"
     ],
     "other": {
-     "ab-3": "41-52"
+     "ab-3": "41-51"
     },
     "details": {
      "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/course-details/?displayCourse=2013": "OgwiBkOI",
@@ -165,9 +236,10 @@
      "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/course-details/?displayCourse=2015": "sRqzaZap",
      "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/course-details/?displayCourse=2017": "ddOMtd4I",
      "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/course-details/?displayCourse=2016": "25CZLWb2"
-    }
+    },
+    "doubts": 2
    },
-   "partsHash": "da9d3a86366471fd2c28f1fcd8eea34cec0654e2d38dac7bbe38c99f92a0d074"
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
   },
   "seite:https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/": {
    "events": [
@@ -502,37 +574,36 @@
      }
     }
    ],
-   "inputHash": "f9b2da3d41caa66ce9711b9d86c7d96d623c1e4f27ca24941998d877031f8209",
+   "inputHash": "b54356472553fa375d19e5ad9f721d12ac044a9fb6c7da2c6476e084744b8f1e",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T04:42:10+01:00",
+   "checkedAt": "2027-01-01T10:22:59+01:00",
    "changedAt": "2026-12-29T22:23:22+01:00",
    "read": {
-    "whole": "2026-12-31T23:28:59+01:00",
-    "until": "2027-12-31",
-    "excerpt": "941d227b6fc5c33a",
+    "whole": "2027-01-01T10:22:59+01:00",
+    "until": "2028-01-01",
+    "excerpt": "e0f5e60584ba8f58",
     "lines": "_FSARswB7KFTbaJ1EMl3w_fAtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFklSUbQ7kfA6hIORl1JaPaV8SR1j8vA1eGpod6pSUbQ7kfA6hIOywENvytsEcaIj8vA1eGpod6pSUbQ7kfA6hIOIrAledaV8SR1j8vA1eGpod6pSUbQ7kiVIgyape1CF6aV8SR1j8vA1eGpod6pSUbQ7kokJ0azpe1CF6tsEcaIj8vA1eGpod6pSUbQ7kiVIgyaLdE_WHaV8SR1j8vA1eGpod6pSUbQ7kRKUzxJmWmAOotsEcaIj8vA1eGpod6pSUbQ7kNJiHb8mzCuT0tsEcaIj8vA1eGpod6pSUbQ7kwsEGbVmzCuT0aV8SR1j8vA1eGpod6pSUbQ7kRKUzxJm5oqMPaV8SR1j8vA1eGpod6pSUbQ7k0s5iFtNaFl40tsEcaIj8vA1eGpod6pSUbQ7ks3aslFE_cdNvtsEcaIj8vA1eGpod6pSUbQ7k91AI2YE_cdNvaV8SR1j8vA1eGpod6pSUbQ7ks3aslFaqIZmraV8SR1j8vA1eGpod6pSUbQ7kokJ0az1_kYCLtsEcaIj8vA1eGpod6pglZTWySUbQ7khJBLFl",
     "days": "5-11",
     "at": [
-     "13-17",
-     "19-23",
-     "25-29",
-     "31-35",
-     "37-41",
-     "43-47",
-     "79-83",
-     "85-89",
+     "4-17",
+     "4-11,18-23",
+     "4-11,24-29",
+     "4-11,30-35",
+     "4-11,36-41",
+     "4-11,42-47",
+     "4-11,78-83",
+     "4-11,84-89",
      "90-95",
      "96-101"
     ],
     "other": {
-     "ab-3": "49-77",
-     "vorbei": "4-11"
+     "ab-3": "48-77"
     },
     "details": {
      "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=249&date=182382": "Qc0GJ97C",
      "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=250&date=182409": "GkTJUzRJ",
-     "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=248&date=187956": "vPBkdb6L",
+     "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=248&date=187956": "oeUOc8oD",
      "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=253&date=181993": "0uN0mWK5",
      "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=254&date=182195": "UmdOjod7",
      "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=251&date=187891": "ob7v4SMw",
@@ -547,7 +618,62 @@
      "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=273&date=182121": "qSw2DfOl"
     }
    },
-   "partsHash": "ef5383899b89bd4b8fe6efe675ef5f179da0013be4d5f7930160f0dc86fd59eb"
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  },
+  "seite:https://www.btb-oldenburg.de/de/angebote/schwimmbad/": {
+   "events": [
+    {
+     "providerId": "btb-oldenburg",
+     "venueId": "btb-oldenburg",
+     "title": "Baby- & Kleinkindsauna mit Schwimmen (Sa, Bewegungsbad)",
+     "summary": "Offenes Schwimmen für Erwachsene mit Baby oder Kleinkind im Bewegungsbad, ein Mitarbeiter ist vor Ort und verleiht Schwimmhilfen und Spielzeug. Schwimmwindel oder Badehose mit Beinschluss mitbringen. Geschwister und weitere Familienangehörige sind willkommen.",
+     "category": "wasser",
+     "topics": [
+      "babyschwimmen",
+      "kleinkindschwimmen"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.btb-oldenburg.de/de/angebote/schwimmbad/",
+     "sourceUrl": "https://www.btb-oldenburg.de/de/angebote/schwimmbad/",
+     "age": {
+      "minMonths": 3,
+      "maxMonths": 24
+     },
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Offenes Angebot, keine Anmeldung genannt"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "SA"
+      ],
+      "start": "08:30",
+      "end": "13:00",
+      "from": "2027-01-02"
+     }
+    }
+   ],
+   "inputHash": "f35fb808bbf9de1ab8d74471bd1bed6d21af17ed96a0356e7e066eb9f66bae6d",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T10:22:59+01:00",
+   "changedAt": "2027-01-01T10:22:59+01:00",
+   "read": {
+    "whole": "2027-01-01T10:22:59+01:00",
+    "until": "2028-01-01",
+    "excerpt": "47e830e3c1a722d9",
+    "lines": "HLgoSYwB7KFT3Cy36pdM3b7vpPMupREbYhd3gHTUN8ffHupovnOg2uePzuOT3eHn-9EbYhd32IZnl7sKbyLuNnyaXE2IZnl7sKbyLuNnyaXEMzoAVpnVQPrHpCts5RpCts5Rk91qyGODP44PsuAHctpCts5Rk91qyGODP44PsuAHctlgu0n0G7tWVcLpoXF79Wyg78Yxn1VtBfPeG253uf3zpMGZ_Y8Lhbm1q5cerKpk9iAEoiBPnxQpnC93ZpUNzDcZtZFECgQ__9M0dykvMJeBKrk_EbGqMl7s-dylbjOggHTUN8fU3_EmffHupo2gZPgjvnOg2uutV-94ePzuOT1ur-gj3eHn-9VlM5vEYJ9Rq2oSNe-8zbTuKujbce0ofZ63rL",
+    "at": [
+     "30-32"
+    ],
+    "other": {
+     "kein-kinderangebot": "21-29"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
   },
   "seite:https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=2038&date=190176": {
    "events": [
@@ -607,19 +733,19 @@
      }
     }
    ],
-   "inputHash": "0b813dfff25ba2c53586a3977595b79ae1eb9d8b5fd00f33947c9ae5229f4641",
+   "inputHash": "b92f619d191b81e3ba8b132cc46bf66bd42b5138e2f595b5dfabd6dad9c8ac59",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T04:42:10+01:00",
-   "changedAt": "2027-01-01T04:42:10+01:00",
+   "checkedAt": "2027-01-01T10:22:59+01:00",
+   "changedAt": "2027-01-01T10:22:59+01:00",
    "read": {
-    "whole": "2027-01-01T04:42:10+01:00",
+    "whole": "2027-01-01T10:22:59+01:00",
     "until": "2028-01-01",
-    "excerpt": "c6c9f3db134f0c1d",
+    "excerpt": "9ba9a12770d5c838",
     "lines": "pCD3KcwB7KFTQ3oSUPupYloWhxm63YuHKAgPQ3oSUPESm8ySeVGDQv1cThEHYshKMKL96OwpR4FAK9sEdlnHPomxSag0Fnv3CmhpZ35_bAEXWBXd8fkOEGLxOXPgIuF-pHJIQiG5uAiLzSTTj8vA1eMt32rgQNXTaxmxoU_mmQPAxvhJBLFlpRWoSkybOmraY4xjP-jqz0eSUDGyNz5t39seSUbQ7kiTdIVc1zp3ySSUbQ7kI4C3Qc1zp3ySSUbQ7k67_NaK1zp3ySSUbQ7kFSCBas1zp3ySSUbQ7kl18oKL1zp3ySa4ayc_1HNeOig4Y7Pz1zp3ySQpnC93ZpUNzDr25WqsT4mkjN",
     "days": "19",
     "at": [
-     "3,7-51,54-57"
+     "3,7-57"
     ],
     "other": {
      "kein-kinderangebot": "5"
@@ -696,6 +822,12 @@
    "age": {
     "on": "2027-01-01",
     "text": "iXrbIRyZIWik"
+   }
+  },
+  "5pknz43l": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "V6debXLBN266"
    }
   }
  },

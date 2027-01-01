@@ -1,0 +1,370 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://otb.sportplan-online.de/?Sportart%5B%5D=Eltern-Kind-Turnen": {
+   "events": [
+    {
+     "providerId": "oldenburger-turnerbund",
+     "venueId": "oldenburger-turnerbund",
+     "title": "Eltern-Kind-Turnen 1,5–2,5 Jahre, montags 15:15",
+     "summary": "Gemeinsames Turnen für Kleinkinder mit einem Elternteil in der Sporthalle Haarenesch. Findet nicht in den Schulferien und an Brückentagen statt.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://otb.sportplan-online.de/?Sportart%5B%5D=Eltern-Kind-Turnen",
+     "sourceUrl": "https://otb.sportplan-online.de/?Sportart%5B%5D=Eltern-Kind-Turnen",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 30
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Platzampel nur im Bild, im Text nicht lesbar; Anmeldung nötig"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "15:15",
+      "end": "16:00",
+      "from": "2027-01-04",
+      "skipHolidays": true
+     }
+    },
+    {
+     "providerId": "oldenburger-turnerbund",
+     "venueId": "oldenburger-turnerbund",
+     "title": "Eltern-Kind-Turnen 2,5–3,5 Jahre, montags 16:00",
+     "summary": "Gemeinsames Turnen für Kleinkinder mit einem Elternteil in der Sporthalle Haarenesch. Findet nicht in den Schulferien und an Brückentagen statt.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://otb.sportplan-online.de/?Sportart%5B%5D=Eltern-Kind-Turnen",
+     "sourceUrl": "https://otb.sportplan-online.de/?Sportart%5B%5D=Eltern-Kind-Turnen",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Platzampel nur im Bild, im Text nicht lesbar; Anmeldung nötig"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "16:00",
+      "end": "16:45",
+      "from": "2027-01-04",
+      "skipHolidays": true
+     }
+    },
+    {
+     "providerId": "oldenburger-turnerbund",
+     "venueId": "oldenburger-turnerbund",
+     "title": "Eltern-Kind-Turnen 1,5–2,5 Jahre, mittwochs 15:00",
+     "summary": "Gemeinsames Turnen für Kleinkinder mit einem Elternteil in der Sporthalle Haarenesch. Findet nicht in den Schulferien und an Brückentagen statt.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://otb.sportplan-online.de/?Sportart%5B%5D=Eltern-Kind-Turnen",
+     "sourceUrl": "https://otb.sportplan-online.de/?Sportart%5B%5D=Eltern-Kind-Turnen",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 30
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Platzampel nur im Bild, im Text nicht lesbar; Anmeldung nötig"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "15:00",
+      "end": "15:45",
+      "from": "2027-01-06",
+      "skipHolidays": true
+     }
+    },
+    {
+     "providerId": "oldenburger-turnerbund",
+     "venueId": "oldenburger-turnerbund",
+     "title": "Eltern-Kind-Turnen 2,5–3,5 Jahre, mittwochs 15:45",
+     "summary": "Gemeinsames Turnen für Kleinkinder mit einem Elternteil in der Sporthalle Haarenesch. Findet nicht in den Schulferien und an Brückentagen statt.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://otb.sportplan-online.de/?Sportart%5B%5D=Eltern-Kind-Turnen",
+     "sourceUrl": "https://otb.sportplan-online.de/?Sportart%5B%5D=Eltern-Kind-Turnen",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Platzampel nur im Bild, im Text nicht lesbar; Anmeldung nötig"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "15:45",
+      "end": "16:30",
+      "from": "2027-01-06",
+      "skipHolidays": true
+     }
+    },
+    {
+     "providerId": "oldenburger-turnerbund",
+     "venueId": "oldenburger-turnerbund",
+     "title": "Eltern-Kind-Turnen 2,5–3,5 Jahre, mittwochs 16:30",
+     "summary": "Gemeinsames Turnen für Kleinkinder mit einem Elternteil in der Sporthalle Haarenesch. Findet nicht in den Schulferien und an Brückentagen statt.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://otb.sportplan-online.de/?Sportart%5B%5D=Eltern-Kind-Turnen",
+     "sourceUrl": "https://otb.sportplan-online.de/?Sportart%5B%5D=Eltern-Kind-Turnen",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Platzampel nur im Bild, im Text nicht lesbar; Anmeldung nötig"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "16:30",
+      "end": "17:15",
+      "from": "2027-01-06",
+      "skipHolidays": true
+     }
+    }
+   ],
+   "inputHash": "8e3bcf31cb95841d9689e9e37105e2264958fd427130fcd728b400f93ac86352",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T10:22:59+01:00",
+   "changedAt": "2027-01-01T10:22:59+01:00",
+   "read": {
+    "whole": "2027-01-01T10:22:59+01:00",
+    "until": "2028-01-01",
+    "excerpt": "a46ec3e843c1f8d2",
+    "lines": "xSSHk_wB7KFTJtB_BELRhNohkHD5hsUe5SS9glZTWybF7qq9mt7HAwkdi8qlslf0AgMTGy00cHKx1O-Ri421THRjDLoHB_JY1NDEHHiDBG6q77mkiSOrQ3COcHKx1ONuO3StPm5AMuMjOVGZsvo5DfiDBG6q77mkiSOrQ3COcHKx1OQ4TbISB4SjfOjSmLH41NDEHHiDBG6q77mkiSOrQ3COcHKx1O-Ri421THRjDLw7bLUITTUlOFiDBG6q77mkiSOrQ3COcHKx1ONuO3StPm5AMu8SAZBTTTUlOFiDBG6q77mkiSOrQ3COcHKx1ONuO3StPm5AMurOr9T9TTUlOFiDBG6q77mkiSOrQ3COURCrC54F22fvg8jVZ7",
+    "at": [
+     "7-20",
+     "7-12,21-28",
+     "7-12,37-44",
+     "7-12,45-52",
+     "7-12,53-60"
+    ],
+    "other": {
+     "ab-3": "29-36",
+     "kein-kinderangebot": "6,63"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  },
+  "seite:https://otb.sportplan-online.de/?Sportart%5B%5D=Kinderturnen": {
+   "events": [
+    {
+     "providerId": "oldenburger-turnerbund",
+     "venueId": "oldenburger-turnerbund-haarenufer",
+     "title": "Familienturnen 1–8 Jahre, Mo 15:15–16:00",
+     "summary": "Freies Turnen für Familien mit Kindern von 1 bis 8 Jahren, auch für Geschwister gedacht. In der Regel nicht in den Schulferien.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.oldenburger-turnerbund.de/de/kursangebote/",
+     "sourceUrl": "https://otb.sportplan-online.de/?Sportart%5B%5D=Kinderturnen",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Ampel im Text nicht lesbar; Anmeldung unter kursangebote-Seite des OTB"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "15:15",
+      "end": "16:00",
+      "from": "2027-01-04",
+      "skipHolidays": true
+     }
+    },
+    {
+     "providerId": "oldenburger-turnerbund",
+     "venueId": "oldenburger-turnerbund-haarenufer",
+     "title": "Familienturnen 1–8 Jahre, Mo 16:00–16:45",
+     "summary": "Freies Turnen für Familien mit Kindern von 1 bis 8 Jahren, auch für Geschwister gedacht. In der Regel nicht in den Schulferien.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.oldenburger-turnerbund.de/de/kursangebote/",
+     "sourceUrl": "https://otb.sportplan-online.de/?Sportart%5B%5D=Kinderturnen",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Ampel im Text nicht lesbar; Anmeldung unter kursangebote-Seite des OTB"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "16:00",
+      "end": "16:45",
+      "from": "2027-01-04",
+      "skipHolidays": true
+     }
+    }
+   ],
+   "inputHash": "d01e6e177fe90c1cad131d35c3dc325be45b20bad7ed8ba5c46f8cf1f852d7a1",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T10:22:59+01:00",
+   "changedAt": "2027-01-01T10:22:59+01:00",
+   "read": {
+    "whole": "2027-01-01T10:22:59+01:00",
+    "until": "2028-01-01",
+    "excerpt": "795c624c5ff719df",
+    "lines": "XdjcUMwB7KFTJtB_BELRhNohkHD5hsUe5SS9glZTWybF7qq9mt7HAwkdi8qlslf0AgMTGy00ow_H0P9tkcdIthT20loHB_JYJiHA62iDBG6qA2qH5uisXLGrvt3Jh5ogT4-qUl6VFBow_H0P9tkcdIthT20lMjOVGZJiHA62iDBG6qLw8KhHisXLGrvt3Jh5ogT4-qUl6VFBow_H0PvfIheQQyLsmdd08tQwWeGWFmiDBG6qAkDYc2gzrsaoUl6VFBow_H0PySmnYsD_I7eL0Qo_zH2hvXiTiDBG6qaoKe8VZflK4dfbviE6OrQ3COow_H0P_c2HlfKSAiJ57jJfVZ2hvXiTiDBG6qaoKe8VJna9QafbviE6OrQ3COow_H0Psf4KgrSTfjCzUcGlSw1NKxZziDBG6qaoKe8ViN90ynfbviE6MXbbu5ow_H0Pf-wfYp4GxhySNvg9UZKHyrX_iDBG6qaoKe8VKogaIkfbviE6MXbbu5URCrC54F22fvg8jVZ7",
+    "at": [
+     "6,12-23",
+     "6,12,24-34"
+    ],
+    "other": {
+     "ab-3": "35-83",
+     "kein-kinderangebot": "86"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ },
+ "asked": {
+  "zcbgbagq": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "CrJs2CDfda-7"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "CrJs2CDfda-7"
+   }
+  },
+  "93pwktp6": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "CrJs2CDfda-7"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "CrJs2CDfda-7"
+   }
+  },
+  "pwy728e2": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "rcNogzYh5Df6"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "rcNogzYh5Df6"
+   }
+  },
+  "9fmvcho6": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "rcNogzYh5Df6"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "rcNogzYh5Df6"
+   }
+  },
+  "p7favfli": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "rcNogzYh5Df6"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "rcNogzYh5Df6"
+   }
+  },
+  "b351wk6l": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "rcNogzYh5Df6"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "rcNogzYh5Df6"
+   }
+  },
+  "f25gqe78": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "rcNogzYh5Df6"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "rcNogzYh5Df6"
+   }
+  }
+ },
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "nirgends"
+ }
+}
