@@ -1,8 +1,8 @@
 # Plan 0106 – Entdecken findet Anbieter in allen Städten selbst und zeigt, was noch fehlt
 
-Status: Review eingearbeitet
+Status: freigegeben
 
-Umsetzung erst nach Freigabe durch den Nutzer.
+Freigabe durch den Nutzer am 2027-01-01, mit allen vier Stufen. Beginn, sobald die laufenden Arbeiten aus Plan 0101 und 0104 abgeschlossen sind und Plan 0098, Etappe 3 auf `main` ist.
 
 ## Auftrag
 
