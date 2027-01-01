@@ -248,7 +248,7 @@ describe("katalogBudget (Plan 0049, E3)", () => {
     expect(r.ergebnis).toBe("vorher-rot");
     expect(r.grund).toMatch(/^Budget vor dem Lauf rot \(size\)/);
     expect(steps.map((x) => x.args)).toHaveLength(4);
-    expect(subjects(s)).toEqual(["data: Pflege 2026-10-06 (Build rot, 1 Seite verworfen)", "start"]);
+    expect(subjects(s)).toEqual(["data: Pflege 2026-10-06 (Budget rot, 1 Seite verworfen)", "start"]);
     expect(stateOf(s).seiten).toMatchObject([{ url: NEW, ergebnis: "fehler" }]);
   });
 

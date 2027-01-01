@@ -87,7 +87,7 @@ export function budgetStateMessage(date: string, v: Verworfen, lauf: "Pflege" | 
   const n = v.seiten.length;
   const what = lauf === "Entdecken" ? "Anbieter" : n === 1 ? "Seite" : "Seiten";
   return [
-    `data: ${lauf} ${date} (${v.ergebnis === "budget" ? "Budget" : "Build"} rot, ${n} ${what} verworfen)`,
+    `data: ${lauf} ${date} (${v.istGroesse ? "Budget" : "Build"} rot, ${n} ${what} verworfen)`,
     "",
     `Grund: ${v.grund.replaceAll("\n", " ").slice(0, 300)}`,
     ...v.seiten.map((s) => `Verworfen: ${s.anbieter} ${s.url}`),

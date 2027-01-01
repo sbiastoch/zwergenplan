@@ -29,7 +29,14 @@ const Entries = z.array(
     name: z.string().optional(),
     url: z.string().optional(),
     programme: z
-      .array(z.looseObject({ url: z.string(), use: z.string().optional(), auto: z.string().optional() }))
+      .array(
+        z.looseObject({
+          url: z.string(),
+          use: z.string().optional(),
+          auto: z.string().optional(),
+          blocked: z.unknown().optional(),
+        }),
+      )
       .optional(),
   }),
 );
@@ -43,12 +50,12 @@ const catalogAt = (git: Git, ref: string): Entries => {
   return catalog;
 };
 const pagesOf = (catalog: Entries, id: string): Page[] => catalog.find((p) => p.id === id)?.programme ?? [];
-/** ohne die Info-Seiten von `id`: Eine davon hängt die Pflege noch einmal an, als Terminseite */
+/** wie `crawlScope`: Eine Info-Seite liest niemand, es sei denn, sie ist gesperrt; dann bleibt sie es */
+const isOpenInfo = (g: Page) => g.use === "info" && !g.blocked;
+/** ohne die offenen Info-Seiten von `id`: Eine davon hängt die Pflege noch einmal an, als Terminseite */
 const keysOf = (catalog: Entries, id?: string) =>
   new Set(
-    catalog.flatMap((p) =>
-      (p.programme ?? []).flatMap((g) => (p.id === id && g.use === "info" ? [] : [seiteKey(g.url)])),
-    ),
+    catalog.flatMap((p) => (p.programme ?? []).flatMap((g) => (p.id === id && isOpenInfo(g) ? [] : [seiteKey(g.url)]))),
   );
 
 const stateFiles = (git: Git, ref: string): string[] =>
@@ -121,7 +128,7 @@ export function appendAgain(o: { git: Git; root: string; base: string; head: str
     !isRejected(url) && (keysOf(start, id).has(seiteKey(url)) || !keysOf(catalog, id).has(seiteKey(url)));
   const isWanted = (id: string, { url }: Page) =>
     isFree(url, id) &&
-    !pagesOf(catalog, id).some((g) => g.use !== "info" && seiteKey(g.url) === seiteKey(url)) &&
+    !pagesOf(catalog, id).some((g) => !isOpenInfo(g) && seiteKey(g.url) === seiteKey(url)) &&
     catalog.some((p) => p.id === id && isAppendable(p));
   const reserved = reservedIds([...rejections.values()]);
   const isTaken = ({ id, publicId }: Entries[number]) =>

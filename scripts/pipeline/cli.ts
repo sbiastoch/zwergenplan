@@ -184,7 +184,7 @@ import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, write
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { parseArgs, promisify } from "node:util";
-import type { z } from "zod";
+import { z } from "zod";
 import { dataPath } from "../../src/domain/data-path.ts";
 import {
   inNetwork,
@@ -755,15 +755,23 @@ function discoverGates(): void {
   }
 }
 
-/** Dasselbe, ohne den Prozess anzuhalten: Beim Entdecken laufen daneben Abrufe mit 15 s Zeitgrenze */
+/**
+ * Dasselbe, ohne den Prozess anzuhalten: Beim Entdecken laufen daneben Abrufe mit 15 s Zeitgrenze. Neben ihnen kann ein
+ * Test an seiner Zeitgrenze scheitern, das läge nicht am Anbieter: Rot gilt erst beim zweiten Mal
+ */
 async function discoverGatesAside(): Promise<void> {
+  const run = (script: string) =>
+    promisify(execFile)("pnpm", [script], {
+      cwd: ROOT,
+      env: gateEnv(),
+      encoding: "utf8",
+      maxBuffer: 64 * 1024 * 1024,
+    });
   for (const script of GATE_SCRIPTS) {
     try {
-      await promisify(execFile)("pnpm", [script], {
-        cwd: ROOT,
-        env: gateEnv(),
-        encoding: "utf8",
-        maxBuffer: 64 * 1024 * 1024,
+      await run(script).catch((e: unknown) => {
+        print(`${gateFailed(script, e).message}; noch einmal`);
+        return run(script);
       });
     } catch (e) {
       throw gateFailed(script, e);
@@ -1297,13 +1305,14 @@ async function pflegeCmd() {
   }
 }
 
-function restateAdopted(adopted: AufgenommenFile, v: Verworfen, base: string) {
+/** `day`: Tag des Laufs, nicht der von heute, denn er kann über Mitternacht gehen */
+function restateAdopted(adopted: AufgenommenFile, v: Verworfen, base: string, day: string) {
   const dataDir = join(ROOT, "data");
   for (const region of REGION_IDS) {
     const path = `data/discover/${region}.json`;
     if (!existsSync(join(ROOT, path))) continue;
     const old = readDiscoverState(dataDir, region);
-    const state = withoutAdopted(old, adopted, v.grund.slice(0, 300), today());
+    const state = withoutAdopted(old, adopted, v.grund.slice(0, 300), day);
     if (state === old) continue;
     const hadState = git(["ls-tree", "--name-only", base, path]) !== "";
     const before = hadState ? DiscoverState.parse(JSON.parse(git(["show", `${base}:${path}`]))) : undefined;
@@ -1319,6 +1328,7 @@ function katalogBudgetCmd() {
   const runDir = resolve(need(values.lauf, "--lauf"));
   const adoptedFile = join(runDir, "aufgenommen.json");
   const adopted = existsSync(adoptedFile) ? AufgenommenFile.parse(readJson(adoptedFile)) : undefined;
+  const runDay = () => z.looseObject({ date: z.iso.date() }).parse(readJson(join(runDir, "report.json"))).date;
   const base = need(values.basis ?? process.env["GITHUB_SHA"], "--basis (oder GITHUB_SHA)");
   const r = katalogBudget({
     git,
@@ -1331,7 +1341,7 @@ function katalogBudgetCmd() {
       if (p.status !== 0) console.error(output);
       return { ok: p.status === 0, output };
     },
-    restate: (v) => (adopted ? restateAdopted(adopted, v, base) : restateVerworfen(join(ROOT, "data"), v)),
+    restate: (v) => (adopted ? restateAdopted(adopted, v, base, runDay()) : restateVerworfen(join(ROOT, "data"), v)),
     gate: discoverGates,
     stateMessage: (v) => budgetStateMessage(today(), v, adopted ? "Entdecken" : "Pflege"),
     nurMessen: values["nur-messen"],

@@ -218,6 +218,15 @@ describe("appendAgain (Plan 0104, E7)", () => {
       expect(s.publish().changed).toEqual(["eins"]);
     });
 
+    it("sperrte main sie inzwischen, bleibt sie gesperrt", () => {
+      const s = setup(start, info);
+      const closed = `    - { url: ${url("zwei", "b")}, kind: html, use: info, blocked: { reason: robots } }`;
+      const now = yaml(provider("eins", ["a"]), [...provider("zwei", ["a"]), closed]);
+      s.onMain({ "data/providers.yaml": now });
+      expect(s.publish().changed).toEqual(["eins"]);
+      expect(s.catalog()).not.toContain(yaml(appendedTo("zwei", "b")));
+    });
+
     it("nahm main sie inzwischen bei einem anderen Anbieter auf, auch nicht", () => {
       const s = setup(start, info);
       const other = [...provider("drei", ["a"]), `    - { url: ${url("zwei", "b")}, kind: html }`];
