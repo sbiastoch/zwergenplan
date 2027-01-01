@@ -6413,6 +6413,10 @@
       render: browser
       use: termine
       auto: 2027-01-01
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-urdenbach
+      kind: html
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: nein
     how: Anmeldung telefonisch oder per E-Mail beim Familienzentrum
