@@ -2,11 +2,12 @@ import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync,
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { parse } from "yaml";
 import type { Provider } from "../../../src/domain/schema.ts";
 import { ProvidersFile } from "../../../src/domain/schema.ts";
 import { normalizeAddress } from "../lib/address.ts";
+import type { Candidate } from "../lib/candidate.ts";
 import { DISCOVER_BRAKES } from "../lib/cost.ts";
 import { type Find, postpone } from "../lib/discover.ts";
 import { DiscoverState, emptyState } from "../lib/discover-state.ts";
@@ -23,11 +24,13 @@ import {
   createDiscoverModel,
   type DiscoverDeps,
   type DiscoverOptions,
+  fetchAggregatorCandidates,
   runDiscover,
   type StepReply,
 } from "./discover.ts";
 import { GateError } from "./discover-git.ts";
 import { type FetchResult, unitInputs } from "./fetch-inputs.ts";
+import { readCatalog } from "./files.ts";
 import type { GeoOutcome, GeoResult } from "./geocode.ts";
 
 const fixtureCatalog: Provider[] = ProvidersFile.parse(
@@ -410,6 +413,58 @@ describe("runDiscover (Plan 0032, E7)", () => {
     });
     expect(asked).toEqual([["sammelkalender-beispiel"], []]);
     expect(r.regions[0]?.hints).toContain("Sammelkalender unvollständig: evtermine: HTTP 500");
+  });
+
+  it("ein ausgefallener Sammelkalender kostet nur seine Kandidaten und steht in den Warnungen", async () => {
+    vi.stubGlobal("fetch", async () => new Response("", { status: 403 }));
+    const catalog = readCatalog(join(tempData().dataDir, "providers.yaml"));
+    const r = await fetchAggregatorCandidates(
+      catalog,
+      catalog.filter((p) => p.role === "aggregator"),
+      TODAY,
+    );
+    vi.unstubAllGlobals();
+    expect(r.candidates).toEqual([]);
+    expect(r.warnings.join()).toMatch(/frankenkids.*403/);
+  });
+
+  it("Gemeinde ohne Website: aufgenommen mit ihrer Seite im Kalender, ihre Termine holt danach dessen Adapter", async () => {
+    const d = tempData();
+    const file = join(d.dataDir, "providers.yaml");
+    writeFileSync(file, readFileSync(file, "utf8").replace("adapter: frankenkids", "adapter: evtermine"));
+    const url = "https://www.evangelische-termine.de/veranstaltungen?vid=821&itemsPerPage=100";
+    const parish = assessOk("Gemeinde Gostenhof");
+    const fakes: Fakes = {
+      assess: {
+        [url]: {
+          ...parish,
+          eintrag: { ...parish.eintrag, url, programme: [{ url, kind: "html", use: "termine" }] },
+        },
+      },
+    };
+    const candidate: Candidate = {
+      source: "evtermine",
+      sourceId: "1",
+      title: "Krabbelgruppe",
+      description: "",
+      organizer: "Gemeinde Gostenhof",
+      organizerId: "821",
+      town: "90429 Nürnberg",
+      detailUrl: url,
+      cancelled: false,
+      soldOut: false,
+      waitlist: false,
+      weekly: false,
+      occurrences: [{ start: "2026-10-20T10:00" }],
+    };
+    const r = await run(d, fakes, {
+      dryRun: false,
+      commit: () => undefined,
+      deps: { ...deps(fakes), aggregatorCandidates: async () => ({ candidates: [candidate], warnings: [] }) },
+    });
+    expect(r.regions[0]?.adopted.map((a) => a.id)).toEqual(["gemeinde-gostenhof"]);
+    const entry = readCatalog(file).find((p) => p.id === "gemeinde-gostenhof");
+    expect(entry).toMatchObject({ coveredBy: "sammelkalender-beispiel", programme: [{ url }] });
   });
 
   it("zwei Regionen: Fürth zuerst, keine Dublette, abgelehnt gilt über Regionen (Plan 0036, E2/E4)", async () => {

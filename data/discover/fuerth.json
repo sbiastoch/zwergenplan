@@ -6,6 +6,18 @@
    "name": "Ev. Maria-Magdalena-Kirche Fürth",
    "grund": "Der Kalender nennt jeden Freitag eine Krabbelgruppe, auch an Neujahr; die Website der Gemeinde sagt, dass zurzeit keine stattfindet",
    "datum": "2027-01-01"
+  },
+  {
+   "url": "https://www.evangelische-termine.de/ical?vid=829",
+   "anbieter": "ev-obermichelbach",
+   "grund": "Die Termine dieser Seite liefert der Sammelkalender, als Terminseite gäbe es sie doppelt",
+   "datum": "2027-01-01"
+  },
+  {
+   "url": "https://www.evangelische-termine.de/ical?vid=3338",
+   "anbieter": "ev-oberasbach",
+   "grund": "Die Termine dieser Seite liefert der Sammelkalender, als Terminseite gäbe es sie doppelt",
+   "datum": "2027-01-01"
   }
  ],
  "zurueckgestellt": [

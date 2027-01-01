@@ -161,8 +161,8 @@ export function normalizeEvtermine(
       ...opt("organizerId", v._user_ID),
       ...opt("organizerUrl", v._user_URL),
       ...opt("location", plainText(v._place_NAME)),
-      // ohne Straße wenigstens „90579 Langenzenn“: Daran erkennt das Entdecken die Region
-      ...opt("address", [street, `${v._place_ZIP ?? ""} ${city}`.trim()].filter(Boolean).join(", ")),
+      ...opt("address", street && `${street}, ${v._place_ZIP ?? ""} ${city}`.trim()),
+      ...opt("town", `${code ?? ""} ${town}`.trim()),
       ...(Number.isFinite(lat) && Number.isFinite(lon) ? { geo: { lat, lon } } : {}),
       detailUrl: v._event_LINK || `https://www.evangelische-termine.de/detail-bt?ID=${v.ID}`,
       cancelled: /abgesagt|entfällt|fällt aus/i.test(title),

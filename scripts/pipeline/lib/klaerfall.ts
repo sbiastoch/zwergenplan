@@ -6,7 +6,7 @@
 import { addDays } from "../../../src/domain/time.ts";
 import type { Find } from "./discover.ts";
 import type { DiscoverState, Fortschritt } from "./discover-state.ts";
-import { normalizeUrl } from "./url.ts";
+import { urlIdentity } from "./url.ts";
 
 /** Ab drei Klärfällen am Kandidaten setzt er einen Monatslauf aus */
 export const SUSPEND_DAYS = 35;
@@ -18,7 +18,7 @@ const SUSPEND_AFTER = 3;
  */
 export type KlaerfallArt = "kandidat" | "lauf";
 
-const sameUrl = (a: string, b: string) => (normalizeUrl(a) ?? a) === (normalizeUrl(b) ?? b);
+const sameUrl = (a: string, b: string) => (urlIdentity(a) ?? a) === (urlIdentity(b) ?? b);
 
 /** Wo der letzte Lauf auf der Website dieses Kandidaten aufhörte */
 export const progressOf = (state: DiscoverState, url: string): Fortschritt | undefined =>

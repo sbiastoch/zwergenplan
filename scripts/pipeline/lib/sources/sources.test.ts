@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { Candidate, plainText } from "../candidate.ts";
+import { candidateSeries } from "../series.ts";
 import { allPages, EvtermineResponse, evtermineQueries, normalizeEvtermine } from "./evtermine.ts";
 import { FrankenkidsPage, normalizeFrankenkids } from "./frankenkids.ts";
 import { normalizeStadtVk, StadtVkResponse } from "./stadt-vk.ts";
@@ -151,6 +152,17 @@ describe("evangelische-termine (Snapshot „krabbel“)", () => {
       TO,
     );
     expect(out.map((c) => c.title).sort()).toEqual(["Miniclub langenzenn", "Miniclub unbekannt"]);
+  });
+
+  it("ohne Straße bleibt die Anschrift leer; den Ort bekommt nur das Entdecken, nicht das Modell", () => {
+    const first = entries.find((e) => e.MODE !== "jeweils");
+    if (!first) throw new Error("Snapshot leer");
+    const here = { ...first, _place_STREET_NR: "", _place_ZIP: "90768", _place_CITY: "Fürth" };
+    const [c] = normalizeEvtermine([here], FROM, TO, { filter: false });
+    if (!c) throw new Error("Kandidat fehlt");
+    expect(c).not.toHaveProperty("address");
+    expect(c.town).toBe("90768 Fürth");
+    expect(candidateSeries(c)).not.toContain("90768");
   });
 
   it("fragt Stichwörter in allen Dekanaten unseres Gebiets ab, bekannte Gemeinden ohne Dekanat", () => {

@@ -207,13 +207,17 @@ describe("aggregatorFinds (E7.1)", () => {
 
   it("jede Region bekommt ihre Funde, was keine Postleitzahl nennt, die Region des Kalenders", () => {
     const { address: _, ...bare } = candidate();
-    const at = (name: string, address?: string) => ({
+    const at = (name: string, where: { address?: string; town?: string } = {}) => ({
       ...bare,
       organizerUrl: `https://${name}.example.net`,
       organizer: name,
-      ...(address ? { address } : {}),
+      ...where,
     });
-    const all = [at("stadt", "Irgendwo 5, 90443 Nürnberg"), at("land", "90579 Langenzenn"), at("ohne")];
+    const all = [
+      at("stadt", { address: "Irgendwo 5, 90443 Nürnberg" }),
+      at("land", { town: "90579 Langenzenn" }),
+      at("ohne"),
+    ];
     const names = (o: Parameters<typeof aggregatorFinds>[2]) =>
       aggregatorFinds(all, catalog, o).finds.map((f) => f.name);
     expect(names(home)).toEqual(["stadt", "ohne"]);
@@ -857,6 +861,13 @@ describe("samePageOwner (Plan 0050, E4.6; Arch-Review S3, M1)", () => {
     expect(samePageOwner({ programme: [{ url: "https://neu.example.net/kurse" }, { url: variant }] }, catalog)).toBe(
       known?.id,
     );
+  });
+  it("im Kalender der Gemeinden zählt die Gemeinde, nicht der Pfad", () => {
+    const calendar = "https://www.evangelische-termine.de";
+    const parish = { ...known, programme: [{ url: `${calendar}/ical?vid=566`, kind: "ical", use: "termine" }] };
+    const own = (vid: number) => ({ programme: [{ url: `${calendar}/veranstaltungen?vid=${vid}&itemsPerPage=100` }] });
+    expect(samePageOwner(own(566), [parish as Provider])).toBe(known?.id);
+    expect(samePageOwner(own(567), [parish as Provider])).toBeUndefined();
   });
   it("nur fremde Seiten: keine Dublette", () => {
     expect(samePageOwner({ programme: [{ url: "https://neu.example.net/kurse" }] }, catalog)).toBeUndefined();

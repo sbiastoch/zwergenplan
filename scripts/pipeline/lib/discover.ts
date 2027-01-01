@@ -51,7 +51,7 @@ import { costSection } from "./report.ts";
 import { geocoderLine } from "./shared-hosts.ts";
 import { ratio } from "./similar.ts";
 import { parishCalendar } from "./sources/evtermine.ts";
-import { hostOf, normalizeUrl, parseUrl } from "./url.ts";
+import { hostOf, normalizeUrl, parseUrl, urlIdentity } from "./url.ts";
 
 /** Wiedervorlage eines Kandidaten ohne Ertrag (E7.6): 8 Wochen */
 const WIEDERVORLAGE_DAYS = 56;
@@ -74,14 +74,6 @@ export interface Find {
 
 const urlsOf = (p: Provider): string[] => [p.url, ...p.programme.map((g) => g.url)];
 
-/**
- * Woran eine Adresse wiedererkannt wird. Im Kalender der Gemeinden zählt allein die Gemeinde: `ical?vid=566` und
- * `veranstaltungen?vid=566` sind dieselbe, und den Host teilen sich alle
- */
-const identityOf = (url: string): string | undefined => {
-  const [vid] = vidsIn([url]);
-  return vid === undefined ? normalizeUrl(url) : `vid=${vid}`;
-};
 /** Gleicher Host und ähnlicher Name. Im Kalender der Gemeinden nicht: St. Johannis gibt es in Nürnberg und in Fürth */
 const isTwin = (find: Pick<Find, "name" | "url">, p: Provider): boolean => {
   const host = hostOf(find.url);
@@ -123,12 +115,12 @@ export function prefilter(
   const byUrl = new Map<string, string>();
   for (const p of ctx.catalog)
     for (const url of urlsOf(p)) {
-      const n = identityOf(url);
+      const n = urlIdentity(url);
       if (n && !byUrl.has(n)) byUrl.set(n, p.id);
     }
   const rejectedUrls = new Map(
     abgelehnt.flatMap((a) => {
-      const n = a.url ? identityOf(a.url) : undefined;
+      const n = a.url ? urlIdentity(a.url) : undefined;
       return n ? [[n, a.grund] as const] : [];
     }),
   );
@@ -140,14 +132,14 @@ export function prefilter(
   );
   const postponed = new Map(
     ctx.state.zurueckgestellt.flatMap((z) => {
-      const n = identityOf(z.url);
+      const n = urlIdentity(z.url);
       return n ? [[n, z] as const] : [];
     }),
   );
 
   const suspended = new Map(
     ctx.state.klaerfaelle.flatMap((k) => {
-      const n = identityOf(k.url);
+      const n = urlIdentity(k.url);
       return n && k.aussetzenBis !== undefined && k.aussetzenBis > ctx.today ? [[n, k.aussetzenBis] as const] : [];
     }),
   );
@@ -156,7 +148,7 @@ export function prefilter(
   const dropped: Array<{ find: Find; grund: string; bekannt?: true }> = [];
   const seen = new Set<string>();
   for (const find of finds) {
-    const n = identityOf(find.url);
+    const n = urlIdentity(find.url);
     const host = hostOf(find.url);
     if (!n || !host) {
       dropped.push({ find, grund: "keine gültige Web-Adresse" });
@@ -187,11 +179,11 @@ export function prefilter(
 
 /** Kandidat ohne Ertrag oder mit verworfener Bewertung: Wiedervorlage nach 8 Wochen (E7.6); ersetzt ältere Einträge. */
 export function postpone(state: DiscoverState, find: Find, grund: string, today: string): DiscoverState {
-  const n = normalizeUrl(find.url);
+  const n = urlIdentity(find.url);
   return {
     ...state,
     zurueckgestellt: [
-      ...state.zurueckgestellt.filter((z) => normalizeUrl(z.url) !== n),
+      ...state.zurueckgestellt.filter((z) => urlIdentity(z.url) !== n),
       { url: find.url, name: find.name, grund, datum: today, wiedervorlage: addDays(today, WIEDERVORLAGE_DAYS) },
     ],
   };
@@ -217,7 +209,8 @@ export function aggregatorFinds(
   for (const c of candidates) {
     const url = c.organizerUrl || (c.source === "evtermine" && c.organizerId && parishCalendar(c.organizerId));
     if (c.cancelled || !url) continue;
-    const there = regionOfCode(/\b\d{5}\b/.exec(c.address ?? "")?.[0] ?? "");
+    const where = c.address ?? c.town;
+    const there = regionOfCode(/\b\d{5}\b/.exec(where ?? "")?.[0] ?? "");
     if (there ? there !== region : !isHome) continue;
     const n = normalizeUrl(url);
     if (!n) continue;
@@ -237,7 +230,7 @@ export function aggregatorFinds(
     finds.set(n, {
       name: c.organizer ?? c.location ?? c.title,
       url,
-      warum: [`Termin „${c.title}“ im Sammelkalender ${c.source}`, c.location, c.address].filter(Boolean).join(", "),
+      warum: [`Termin „${c.title}“ im Sammelkalender ${c.source}`, c.location, where].filter(Boolean).join(", "),
       quelle: `sammelkalender:${c.source}`,
     });
   }
@@ -628,15 +621,15 @@ export function entryFromAssessment(
 
 /**
  * Dublette über die Programmseite (Plan 0050, E4.6): ID des Katalog-Anbieters, dem eine Seite des Eintrags schon gehört
- * (Vergleichsform `normalizeUrl`). Auch bei der Aufnahme geprüft, denn parallel geprüfte Kandidaten und die zweite Runde
+ * (`urlIdentity`). Auch bei der Aufnahme geprüft, denn parallel geprüfte Kandidaten und die zweite Runde
  * wählen ihre Seiten nach dem Eintrag (Arch-Review S3, M1).
  */
 export function samePageOwner(
   entry: { programme: ReadonlyArray<{ url: string }> },
   catalog: readonly Provider[],
 ): string | undefined {
-  const mine = new Set(entry.programme.flatMap((g) => normalizeUrl(g.url) ?? []));
-  return catalog.find((p) => p.programme.some((g) => mine.has(normalizeUrl(g.url) ?? "")))?.id;
+  const mine = new Set(entry.programme.flatMap((g) => urlIdentity(g.url) ?? []));
+  return catalog.find((p) => p.programme.some((g) => mine.has(urlIdentity(g.url) ?? "")))?.id;
 }
 
 /** Umkreis, in dem ein Ort mit ähnlichem Anbieternamen eine mögliche Dublette ist (Plan 0050, E4.6) */
@@ -771,8 +764,8 @@ export function hideProviders(
 
 /** Kandidat passt zu einem Anbieter: gleiche URL oder gleicher Host mit ähnlichem Namen (wie der Vorfilter) */
 function matchesProvider(find: Find, p: Provider): boolean {
-  const n = identityOf(find.url);
-  return (n !== undefined && urlsOf(p).some((u) => identityOf(u) === n)) || isTwin(find, p);
+  const n = urlIdentity(find.url);
+  return (n !== undefined && urlsOf(p).some((u) => urlIdentity(u) === n)) || isTwin(find, p);
 }
 
 /** Aufnahme passt über den Fund oder über den Namen des Eintrags (Funde aus Verzeichnissen heißen oft nur „Kinder & Familie“) */
@@ -787,8 +780,8 @@ const adoptedMatches = (a: Adopted, p: Provider): boolean =>
  * und Namen wie „Volkshochschule Fürth gGmbH“ und „vhs Fürth“ gelten nicht als ähnlich (Eval-Lauf 2, 2026-10-29).
  */
 function matchScore(a: Adopted, p: Provider): number {
-  const n = normalizeUrl(a.find.url);
-  if (n && urlsOf(p).some((u) => normalizeUrl(u) === n)) return 3;
+  const n = urlIdentity(a.find.url);
+  if (n && urlsOf(p).some((u) => urlIdentity(u) === n)) return 3;
   if (adoptedMatches(a, p)) return 2;
   if (!samePlace(a.orte, p)) return 0;
   if (sameHost(a.find, p)) return 2;
