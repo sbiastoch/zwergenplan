@@ -271,7 +271,7 @@ Das vorhandene Entdecken-Eval (`--eval`, Plan 0050, E6) kann es nicht: Es läuft
 
 **Start** (zweimal, weil ein Lauf allein stark streut; der erste belegt zugleich Abnahme 3 aus Nachtrag 1):
 
-Der zweite Lauf startet erst nach dem Nachtlauf aus Nachtrag 1, Abnahme 4. So hält er weder den Schattenlauf noch `main` auf.
+Der zweite Lauf startet erst nach dem Nachtlauf aus Nachtrag 1, Abnahme 4, und nach den Messungen zu Plan 0098, die dieselben Websites abfragen. So hält er weder den Schattenlauf noch `main` noch den Monatslauf auf. Er läuft noch ohne Änderungen aus Plan 0106.
 
 ```
 gh workflow run discover.yml --ref <branch> -f lauf=entdecken -f modus=trocken -f region=fuerth \
