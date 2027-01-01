@@ -5153,6 +5153,202 @@
       address: Sonnenstraße 10, 40227 Düsseldorf
       district: Oberbilk
       geo: { lat: 51.212859, lon: 6.791707 }
+- id: hellerhofer-sv
+  publicId: a217o0tf
+  role: anbieter
+  region: duesseldorf
+  name: Hellerhofer Sportverein – Eltern-Kind-Turnen
+  url: https://hellerhofer-sportverein.de/fit-und-fun/kinderturnen/
+  age:
+    minMonths: 24
+    maxMonths: 48
+  programme:
+    - url: https://hellerhofer-sportverein.de/fit-und-fun/kinderturnen/
+      kind: html
+      use: termine
+      hint: Nur das Eltern-Kind-Turnen (2–3 Jahre); Kinderturnen ab 4 Jahren weglassen. Wochenregel ausrollen, nicht in den Schulferien.
+  availability:
+    shown: nein
+    how: Probetraining vorher mit dem Trainer absprechen
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden über die Vereinssuche des Landessportbunds NRW (Sportart Turnen), am 2027-01-01 gegen die Website geprüft.
+  venues:
+    - id: hellerhofer-sv-ricarda-huch-strasse
+      name: Turnhalle Ricarda-Huch-Straße
+      address: Ricarda-Huch-Straße 1, 40595 Düsseldorf
+      district: Garath
+      geo: { lat: 51.13761, lon: 6.898252 }
+- id: tsv-urdenbach-kidsclub
+  publicId: od4junrs
+  role: anbieter
+  region: duesseldorf
+  name: TSV Urdenbach 1894 – KidsClub, Eltern-Kind-Turnen
+  url: https://tsvurdenbach.de/abteilungen/kidsclub/
+  age:
+    minMonths: 24
+    maxMonths: 48
+  programme:
+    - url: https://tsvurdenbach.de/abteilungen/kidsclub/
+      kind: html
+      use: termine
+      hint: Nur Eltern-Kind-Turnen I (2–3 Jahre); Eltern-Kind-Turnen II ab 3 Jahren sowie Sport- und Ballschule weglassen. Wochenregel ausrollen.
+  availability:
+    shown: ja
+    how: Je Kurs „Offen für Neu-Mitglieder“; Schnuppertraining über Clubway
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden über die Vereinssuche des Landessportbunds NRW (Sportart Turnen), am 2027-01-01 gegen die Website geprüft.
+  venues:
+    - id: tsv-urdenbach-halle
+      name: TSV-Halle
+      address: Kammerrathsfeldstraße 82, 40593 Düsseldorf
+      district: Urdenbach
+      geo: { lat: 51.150114, lon: 6.876759 }
+- id: dsd-duesseldorf-eltern-kind-turnen
+  publicId: rpl7gom1
+  role: anbieter
+  region: duesseldorf
+  name: Deutscher Sportklub Düsseldorf – Eltern- und Kindturnen
+  url: https://dsd-online.de/fitness/
+  age:
+    minMonths: 12
+    maxMonths: 48
+  programme:
+    - url: https://dsd-online.de/fitness/
+      kind: html
+      use: termine
+      hint: Nur das Eltern- und Kindturnen freitags, drei Gruppen mit eigener Uhrzeit; der Kursplan des Gymnastikstudios ist für Erwachsene. Wochenregel ausrollen.
+  availability:
+    shown: ja
+    how: Lange Nachrückliste, Anfrage per E-Mail an die Geschäftsstelle
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden über die Vereinssuche des Landessportbunds NRW (Sportart Turnen), am 2027-01-01 gegen die Website geprüft.
+    - Alter laut Seite 0 bis 3 Jahre, sobald die Kinder sicher laufen, höchstens etwa 4 Jahre.
+  venues:
+    - id: dsd-duesseldorf-sportanlage
+      name: Sportanlage des DSD
+      address: Walter-Eucken-Straße 22, 40235 Düsseldorf
+      district: Grafenberg
+      geo: { lat: 51.237573, lon: 6.824874 }
+- id: garather-sv
+  publicId: lxt72cak
+  role: anbieter
+  region: duesseldorf
+  name: Garather Sportverein 1966 – Mutter-Kind-Turnen
+  url: https://www.garathersv.de/seite/387972/kinderturnen.html
+  age:
+    minMonths: 12
+    maxMonths: 72
+  programme:
+    - url: https://www.garathersv.de/seite/387972/kinderturnen.html
+      kind: html
+      use: termine
+      hint: Nur „Mutter- und Kindturnen“; alle anderen Gruppen weglassen. Wochenregel ausrollen.
+  availability:
+    shown: nein
+    how: Anfrage beim Verein
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden über die Vereinssuche des Landessportbunds NRW (Sportart Turnen), am 2027-01-01 gegen die Website geprüft.
+    - Die Seite nennt zum Mutter- und Kindturnen kein Alter.
+  venues:
+    - id: garather-sv-stettiner-strasse
+      name: Turnhalle Stettiner Straße
+      address: Stettiner Straße 98, 40595 Düsseldorf
+      district: Garath
+      geo: { lat: 51.147118, lon: 6.901997 }
+- id: tus-derendorf
+  publicId: nintotug
+  role: anbieter
+  region: duesseldorf
+  name: TuS Derendorf 1919 – Eltern-Kind-Turnen
+  url: https://tusderendorf.de/turnen/
+  age:
+    minMonths: 12
+    maxMonths: 48
+  programme:
+    - url: https://tusderendorf.de/turnen/
+      kind: html
+      use: termine
+      hint: Nur das Eltern-Kind-Turnen (bis 4 Jahre); alle Gruppen ab 4 Jahren weglassen. Wochenregel ausrollen.
+  availability:
+    shown: ja
+    how: Die Seite nennt einen Aufnahmestopp; Anfrage bei der Ansprechpartnerin
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden über die Vereinssuche des Landessportbunds NRW (Sportart Turnen), am 2027-01-01 gegen die Website geprüft.
+  venues:
+    - id: tus-derendorf-essener-strasse
+      name: Turnhalle der KGS Essener Straße
+      address: Essener Straße 1, 40476 Düsseldorf
+      district: Derendorf
+      geo: { lat: 51.244123, lon: 6.784527 }
+- id: tv-angermund
+  publicId: 92xu6c4l
+  role: anbieter
+  region: duesseldorf
+  name: TV Angermund 1909 – Krabbelgruppe und Eltern-Kind-Turnen
+  url: https://www.tv-angermund.de/sportangebote/turnen-tanzen-fitness-yoga/eltern-kind-turnen/
+  age:
+    minMonths: 0
+    maxMonths: 48
+  programme:
+    - url: https://www.tv-angermund.de/sportangebote/turnen-tanzen-fitness-yoga/krabbel-und-spielgruppe-u1/
+      kind: html
+      use: termine
+      hint: Krabbelgruppe für Babys im ersten Lebensjahr. Wochenregel ausrollen.
+    - url: https://www.tv-angermund.de/sportangebote/turnen-tanzen-fitness-yoga/eltern-kind-turnen/
+      kind: html
+      use: termine
+      hint: Nur die Gruppe 1–2 Jahre; die Gruppe 3–5 Jahre weglassen. Wochenregel ausrollen.
+  availability:
+    shown: nein
+    how: Anfrage bei der Turnwartin
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden über die Vereinssuche des Landessportbunds NRW (Sportart Turnen), am 2027-01-01 gegen die Website geprüft.
+  venues:
+    - id: tv-angermund-walter-rettinghausen-halle
+      name: Walter-Rettinghausen-Halle
+      address: Freiheitshagen 31, 40489 Düsseldorf
+      district: Angermund
+      geo: { lat: 51.330885, lon: 6.795964 }
+      hint: auf den Seiten „Handballhalle“ oder „Gymnastikraum“
+- id: sfd-75-duesseldorf-sued
+  publicId: jbv1vkx1
+  role: anbieter
+  region: duesseldorf
+  name: SFD ’75 Düsseldorf-Süd – Eltern-Kind-Turnen
+  url: https://www.sfd.de/vereinssport/turnen/
+  age:
+    minMonths: 24
+    maxMonths: 60
+  programme:
+    - url: https://www.sfd.de/vereinssport/turnen/
+      kind: html
+      use: termine
+      hint: Nur Gruppen, an denen Kinder unter 3 teilnehmen, also Eltern-Kind-Turnen (2–4 Jahre) und Spiel und Bewegung (2,5–5 Jahre). Alle anderen weglassen. Wochenregel ausrollen.
+  availability:
+    shown: nein
+    how: Anmeldung beim Verein, ein Elternteil muss Mitglied sein
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden über die Vereinssuche des Landessportbunds NRW (Sportart Turnen), am 2027-01-01 gegen die Website geprüft.
+  venues:
+    - id: sfd-75-itterschule
+      name: Turnhalle Itterschule
+      address: Itterstraße 16, 40589 Düsseldorf
+      district: Holthausen
+      geo: { lat: 51.175014, lon: 6.83081 }
 - id: sportgeister-duesseldorf
   publicId: y031na3y
   role: anbieter
