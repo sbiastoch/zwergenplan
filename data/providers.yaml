@@ -1869,6 +1869,10 @@
     - url: http://www.evangelisch-in-langwasser.de/bonhoeffer-gruppen.html
       kind: html
       use: termine
+    - url: http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief2026/EiL2608f%20web%20b.pdf
+      kind: pdf
+      use: termine
+      auto: 2026-12-31
   availability:
     shown: nein
     system: evangelische-termine.de
