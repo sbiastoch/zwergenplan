@@ -70,6 +70,22 @@ describe("Geteilte Websites (Plan 0049, E1)", () => {
     // Wurzel einer geteilten Website ist keine Startseite
     expect(scope.starts).toEqual(["https://www.eversports.de/s/studio?venueId=7"]);
   });
+
+  it.each([
+    [
+      "https://www.kikudoo.com/katharina",
+      "https://www.kikudoo.com/katharina/courses/a",
+      "https://www.kikudoo.com/anna",
+    ],
+    ["https://www.kikudoo.com/eva/", "https://www.kikudoo.com/eva/courses/a", "https://www.kikudoo.com/eva-maria"],
+    ["https://kikudoo.com/eva/courses/a", "https://kikudoo.com/eva/courses/b", "https://kikudoo.com/anna/courses/c"],
+    ["https://www.eversports.de/s/studio", "https://www.eversports.de/s/studio", "https://www.eversports.de/s/anderes"],
+    // die Subdomain gehört dem Anbieter
+    ["https://eva.hebamio.de/kursliste", "https://eva.hebamio.de/kursliste/10", "https://anna.hebamio.de/kursliste"],
+  ])("neben dem Profil %s liegen auf einer Plattform die der anderen", (url, own, foreign) => {
+    const scope = crawlScope(anbieter("studio", url, []), []);
+    expect([url, own, foreign].map((u) => inScope(u, scope))).toEqual([true, true, false]);
+  });
 });
 
 describe("Dachseite über Subdomain (Arch-Review S1, M1)", () => {
@@ -561,6 +577,17 @@ describe("Zeit vorbei und Fortsetzung (Plan 0102, E3)", () => {
       "https://s.de/kurse",
       "https://s.de/kurse?seite=2",
     ]);
+  });
+
+  it("holt nicht mehr nach, was auf einer Plattform neben dem eigenen Profil liegt; Sprünge auf andere schon", async () => {
+    const profile = "https://www.kikudoo.com/katharina";
+    const scope = crawlScope(anbieter("katharina", profile, []), []);
+    const s = site({ [profile]: html("") });
+    const urls = [`${profile}/courses/a`, "https://www.kikudoo.com/anna", "https://www.eversports.de/s/katharina"];
+    await exploreSite(scope, s.fetchOne, {
+      resume: { open: urls.map((url) => ({ url, score: 99 })), isVisited: () => false },
+    });
+    expect(s.log.sort()).toEqual([urls[2], profile, urls[0]]);
   });
 
   it("eine schon besuchte Seite unter `open` (Kandidat ohne Beweis) wird wieder geholt", async () => {

@@ -651,7 +651,10 @@ export async function exploreSite(
   for (const { url: was, score } of resume?.open ?? []) {
     const url = withoutSort(was);
     if (url !== was && resume?.isVisited(normalizeUrl(url) ?? url)) continue;
-    enqueue({ url, score, depth: 1, leaf: !inScope(url, scope), isStale: false });
+    const leaf = !inScope(url, scope);
+    // gehörte zum Bereich, als er weiter gefasst war: auf einer Plattform das Profil eines anderen Anbieters
+    if (leaf && scope.anchors.some((a) => hostOf(a.url) === hostOf(url))) continue;
+    enqueue({ url, score, depth: 1, leaf, isStale: false });
   }
   for (const [i, url] of scope.starts.entries()) {
     if (isOver()) return done(scope.starts.slice(i));

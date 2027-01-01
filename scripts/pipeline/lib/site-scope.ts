@@ -133,13 +133,19 @@ export function crawlScope(
   return { providerId: provider.id, starts, anchors, known, aggregatorPrefixes, browserHosts, umbrellas };
 }
 
-/** Auf einer geteilten Website: nur unterhalb des Pfads einer Startseite, mit denselben Query-Parametern (Mandant) */
+/**
+ * Auf einer geteilten Website: nur neben und unter einer Startseite, mit denselben Query-Parametern (Mandant). Auf dem
+ * Host einer Plattform liegen neben einem Profil die der anderen (`kikudoo.com/<anbieter>`, `eversports.de/s/<anbieter>`):
+ * Dort zählt nur, was darunter liegt
+ */
 function underAnchor(url: string, anchor: string): boolean {
   const u = parseUrl(url);
   const a = parseUrl(anchor);
   if (!u || !a || hostOf(url) !== hostOf(anchor)) return false;
   const dir = a.pathname.endsWith("/") ? a.pathname : a.pathname.replace(/[^/]*$/, "");
-  if (!u.pathname.startsWith(dir)) return false;
+  const isProfile = SHARED_HOSTS.some((p) => p === hostOf(anchor)) && dir.split("/").length < 4;
+  const own = a.pathname.replace(/\/$/, "");
+  if (!(isProfile ? `${u.pathname}/`.startsWith(`${own}/`) : u.pathname.startsWith(dir))) return false;
   return [...a.searchParams].every(([k, v]) => u.searchParams.get(k) === v);
 }
 
