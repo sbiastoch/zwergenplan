@@ -37,9 +37,12 @@ const EVTERMINE_KEYWORDS = [
  */
 const REGIONS = "507,503,502,509";
 const PAGE_SIZE = 1000;
-/** Seite mit den Terminen einer Gemeinde; viele nennen im Kalender keine eigene Website. Von selbst zeigt sie nur 20 */
+/**
+ * Seite mit allen Terminen einer Gemeinde; viele nennen im Kalender keine eigene Website. Von selbst zeigt sie nur 20, und
+ * blättern lässt sie sich nicht: Die Links nennen statt der Gemeinde eine Sitzung (St. Paul Fürth hat 927 Termine)
+ */
 export const parishCalendar = (vid: string) =>
-  `https://www.evangelische-termine.de/veranstaltungen?vid=${vid}&itemsPerPage=100`;
+  `https://www.evangelische-termine.de/veranstaltungen?vid=${vid}&itemsPerPage=10000`;
 
 /** Abfragen: je Stichwort über alle Dekanate, je bekannter Gemeinde alle ihre Termine, egal in welchem Dekanat */
 export const evtermineQueries = (vids: readonly string[]): Array<Record<string, string>> => [

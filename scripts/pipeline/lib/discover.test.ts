@@ -68,7 +68,7 @@ describe("prefilter (E7.3)", () => {
     if (!parish) throw new Error("Fixture ohne Anbieter");
     const known = { ...parish, name: "Ev. St. Beispiel", url: `${calendar}/ical?vid=1` };
     const twin = find({ name: "St. Beispiel", url: `${calendar}/veranstaltungen?vid=2` });
-    const same = find({ name: "Gemeinde Beispiel", url: `${calendar}/veranstaltungen?vid=1&itemsPerPage=100` });
+    const same = find({ name: "Gemeinde Beispiel", url: `${calendar}/veranstaltungen?vid=1&itemsPerPage=10000` });
     const r = prefilter([twin, same], { catalog: [known], state: emptyState("fuerth"), today });
     expect(r.keep).toEqual([twin]);
     expect(r.dropped).toEqual([{ find: same, grund: expect.stringContaining(known.id), bekannt: true }]);
@@ -249,7 +249,7 @@ describe("aggregatorFinds (E7.1)", () => {
 
   it("Gemeinde ohne eigene Website: ihre Seite im Kalender; eine bekannte gibt keinen Hinweis", () => {
     const { organizerUrl: _, ...noUrl } = candidate({ source: "evtermine", organizerId: "821" });
-    const calendarPage = "https://www.evangelische-termine.de/veranstaltungen?vid=821&itemsPerPage=100";
+    const calendarPage = "https://www.evangelische-termine.de/veranstaltungen?vid=821&itemsPerPage=10000";
     const urls = (c: Candidate) => aggregatorFinds([c], catalog, home).finds.map((f) => f.url);
     expect(urls(noUrl)).toEqual([calendarPage]);
     // keine brauchbare Adresse: ohne Schema, leer oder nur in einem Netzwerk
@@ -291,7 +291,7 @@ describe("coveredByCalendar (Plan 0101, Nachtrag 1)", () => {
     ...parish,
     programme: urls.map((url) => ({ url, kind: "html" as const, use: "termine" as const })),
   });
-  const own = "https://www.evangelische-termine.de/veranstaltungen?vid=821&itemsPerPage=100";
+  const own = "https://www.evangelische-termine.de/veranstaltungen?vid=821&itemsPerPage=10000";
 
   const event = candidate({ source: "evtermine", organizerId: "821", address: parish.venues[0]?.address ?? "" });
 
@@ -892,7 +892,9 @@ describe("samePageOwner (Plan 0050, E4.6; Arch-Review S3, M1)", () => {
   it("im Kalender der Gemeinden zählt die Gemeinde, nicht der Pfad", () => {
     const calendar = "https://www.evangelische-termine.de";
     const parish = { ...known, programme: [{ url: `${calendar}/ical?vid=566`, kind: "ical", use: "termine" }] };
-    const own = (vid: number) => ({ programme: [{ url: `${calendar}/veranstaltungen?vid=${vid}&itemsPerPage=100` }] });
+    const own = (vid: number) => ({
+      programme: [{ url: `${calendar}/veranstaltungen?vid=${vid}&itemsPerPage=10000` }],
+    });
     expect(samePageOwner(own(566), [parish as Provider])).toBe(known?.id);
     expect(samePageOwner(own(567), [parish as Provider])).toBeUndefined();
   });
