@@ -163,6 +163,15 @@ describe("Nachricht", () => {
     expect(text).toContain("2027-01-19");
     expect(text).not.toContain("2027-01-13");
   });
+  it("nennt Zwillinge in einem eigenen Abschnitt; ohne sie bleibt die Nachricht, wie sie gemessen ist", () => {
+    const twins = [{ ...offer(), provider: "anderswo" }];
+    const text = admissionMessage(input({ twins }));
+    expect(text).toMatch(
+      /## Gleicher Titel und gleicher Beginn bei anderen Anbietern\n.*\n\{"nr":"Z1","anbieter":"anderswo"/,
+    );
+    expect(admissionMessage(input({ twins: [] }))).toBe(admissionMessage(input()));
+    expect(admissionMessage(input())).not.toContain("Gleicher Titel");
+  });
   it("kürzt sichtbar, behält Überschriften und glaubt keiner fehlenden Zeile", () => {
     const filler = Array.from({ length: 60 }, (_, i) => `Absatz ${i} ${"x".repeat(80)}`);
     const text = [...filler, "Dienstag", ...filler, "9.30 Uhr Krabbeltreff", "bis 3 Jahre"].join("\n");

@@ -3,6 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { parse, stringify } from "yaml";
+import type { Offer } from "../../../src/domain/schema.ts";
 import { addDays } from "../../../src/domain/time.ts";
 import type { AdmissionKind } from "../lib/admission.ts";
 import type { AppealInput, Ruling } from "../lib/appeal.ts";
@@ -120,6 +121,7 @@ function world(...more: string[]) {
     const asked: string[][] = [];
     const appealed: AppealInput[] = [];
     const own: string[][] = [];
+    const twins: string[][] = [];
     const read: string[] = [];
     const gate: JudgeInput[] = [];
     const extractor: Extractor = async (input) => {
@@ -133,6 +135,7 @@ function world(...more: string[]) {
     const admit: Admit = async (input) => {
       asked.push(input.candidates.map((c) => c.title));
       own.push((input.own ?? []).map((c) => c.title));
+      twins.push((input.twins ?? []).map((c) => c.title));
       if (o.first === "fehler")
         return { outcome: { kind: "fehler", reason: "kaputt" }, calls: [call("admission", "error")] };
       if (o.first === "limit")
@@ -190,9 +193,16 @@ function world(...more: string[]) {
     const verdicts = Object.fromEntries(units[UNIT_AUTO]?.events.map((e) => [e.title, e.verdict]) ?? []);
     const ids = Object.fromEntries(offers.map((x) => [x.title, x.id]));
     const costs = readFileSync(join(dataDir, "kosten.csv"), "utf8").trimEnd().split("\n");
-    return { costs, report, ids, titles: Object.keys(ids).sort(), units, verdicts, asked, own, appealed, read, gate };
+    const titles = Object.keys(ids).sort();
+    return { costs, report, ids, offers, titles, units, verdicts, asked, own, twins, appealed, read, gate };
   }
-  return { night };
+  /** Angebote anderer Anbieter, die die App schon zeigt */
+  function show(offers: readonly Offer[]) {
+    const file = join(dataDir, "offers.json");
+    const previous = readPreviousOffers(file);
+    writeFileSync(file, JSON.stringify({ ...previous, offers: [...(previous?.offers ?? []), ...offers] }));
+  }
+  return { night, show };
 }
 
 describe("Aufnahme im Nachtlauf (Plan 0098, P3)", () => {
@@ -214,6 +224,25 @@ describe("Aufnahme im Nachtlauf (Plan 0098, P3)", () => {
     expect(two.asked).toEqual([["Matschbande"]]);
     expect(two.ids["Klangwiese"]).toBe(one.ids["Klangwiese"]);
     expect(two.titles).toContain("Matschbande");
+  });
+
+  it("zeigt zu Neuem denselben Kurs anderer Anbieter; was schon in der App steht, weicht ihm nicht", async () => {
+    const { night, show } = world();
+    const one = await night({ day: 0, auto: [matsch] });
+    const own = one.offers.find((x) => x.title === "Matschbande");
+    if (!own) throw new Error("Angebot fehlt");
+    const other = { ...own, providerId: "stadtbibliothek-beispiel", venueId: "stadtbibliothek-beispiel-offen" };
+    const at = (iso: string) => iso.replace("T16:", "T14:");
+    const sessions = own.sessions.map((s) => ({ ...s, start: at(s.start), ...(s.end ? { end: at(s.end) } : {}) }));
+    show([
+      { ...other, id: "zwillin1" },
+      { ...other, id: "zwillin2", title: "Klangwiese", sessions },
+    ]);
+    const older = { ...matsch, age: { minMonths: 12, maxMonths: 36 } };
+    const two = await night({ day: 1, version: "2", auto: [older, klang], first: { Klangwiese: "fremd" } });
+    expect(two.asked).toEqual([["Matschbande", "Klangwiese"]]);
+    expect(two.twins).toEqual([["Klangwiese"]]);
+    expect(two.titles).toEqual(["Matschbande", "Offener Krabbeltreff"]);
   });
 
   it("ohne Richter: Die neue Seite wartet, eine bekannte bleibt beim Stand der Vornacht", async () => {

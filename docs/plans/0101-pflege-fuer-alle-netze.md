@@ -141,6 +141,10 @@ Bestand danach 156 → 177, keine ID verloren.
 
 **Dabei gefunden:** Eigene Seiten mit `use: info` galten als bekannt, obwohl der Nachtlauf sie nicht liest. Von 82 zeigten 20 Termine mit Kleinkindbezug, auf dreien fehlten Angebote in der App. Die Pflege prüft jetzt auch sie und hängt sie als Terminseite an. Der erste Stand davon (`903ba6c0`) verwarf eine solche Seite beim Push wieder, weil `appendAgain` den Info-Eintrag für dieselbe Seite hielt; das fand der Architektur-Review, bevor er live ging. Zwei Seiten, die laut Katalognotiz nur wiederholen, was anderswo steht, sind abgelehnt (Sternenhaus, Musikzwerge beim Mutherstudio). „Winterspielplatz“ und „Indoorspielplatz“ gelten jetzt als Kleinkindbezug (`relevance.ts`). Das wirkt auch im Nachtlauf: Solche Termine aus Sammelkalendern kommen nun bis zum Modell, das sie prüft. Gemessen ist diese Wirkung nicht.
 
+**Pflege `vrr` vom 1.1.2027** (53125470167): 51 Anbieter, acht Seiten angehängt, alle bei den Familienzentren der Diakonie, 934 → 947 Angebote. **Alle 13 neuen waren Dubletten** von Kursen der efa. Sechs Übersichtsseiten nennen die efa nicht als Veranstalterin und stehen jetzt unter `abgelehnt`, Benrath und Oberkassel lesen ihre Kursseiten mit dem Hinweis auf die efa. Nach dem kurzen Nachtlauf (53145455680) sind zehn der 13 weg. Die letzten drei hält der Einbruchschutz eine Nacht zurück, danach fallen sie von selbst weg. Derselbe Nachtlauf brachte sechs Kurse mit Baby bei YogaKitchen, 945 Angebote. Ursache und Abhilfe: Nachtrag 3.
+
+Drei weitere Anhänge lehnte G1 ab, obwohl sie in Ordnung waren: Ein Unit-Test (`heavy.test.ts`) fiel auf dem ausgelasteten Runner um. Betroffen waren zwei Seiten der SFD ’75 („Fit mit Baby“, „Bambinis in Action“) und eine des ASG-Bildungsforums („Saturday Family Time“). Der Test ist seit `9b7b17f8` ohne Wettlauf. Die nächste Etappe prüft die Seiten erneut.
+
 **Was die Pflege nicht finden kann, am 1.1.2027 von Hand geschlossen.** Die Pflege sucht nur auf Websites, die der Katalog kennt. Ein Vergleich mit Verzeichnissen zeigte drei Lücken davor:
 
 | Lücke | Gefunden über | Aufgenommen |
@@ -300,6 +304,44 @@ gh workflow run discover.yml --ref <branch> -f lauf=entdecken -f modus=trocken -
 
 - **Übernommen:** M1 (alte Messungen genannt, zwei Läufe), M2 (Abgleich nach Name und Ort), M3 (nur gültige Läufe zählen), M4 (Startbefehl mit IDs, Ergebnis hier), m1 (Vorsorge, Test mit Klärfall), m2 (Grenze genannt), m3 (Start nach dem Nachtlauf, ein Lauf für beide Abnahmen), m5 (Überschrift, keine Zeile für `evals/results.md`, eigene Meldungen, eigenes Laufverzeichnis), m6 (Doku).
 - **Abgelehnt:** m4 (`abgelehnt` mit `anbieter` bei Ausgeblendeten übergehen). Es betrifft nur `ev-obermichelbach` und `ev-oberasbach`, und die bleiben hier im Katalog.
+
+## Nachtrag 3: Derselbe Kurs bei zwei Anbietern (2027-01-01)
+
+**Anlass.** Die Pflege `vrr` hängte 13 Kurse der Diakonie-Familienzentren an, die schon bei der efa stehen. Der Aufnahme-Richter (Plan 0098) kennt für so etwas das Urteil `fremd` und sieht dafür unter `N` Angebote anderer Anbieter zur selben Zeit. Aber nur solche mit einem **Katalog-Ort** in höchstens 100 m (`neighborIds`). Die Kurse lagen an Orten, die der Katalog nicht kennt: zwei fand der Lauf mit Lage (Am Hackenbruch 86, Daimlerstraße 12), drei ohne (Kreuzkirche, Unterrath, Wersten), zwei waren unklar (Benrath, Oberkassel). Unter `N` stand deshalb kein einziger der efa-Kurse, und der Richter konnte sie nicht kennen.
+
+**Änderung.**
+
+1. `twinsOf` (`lib/admission-input.ts`) sucht zu jedem neu gelesenen Event Angebote anderer Anbieter des Netzes mit gleichem Kerntitel (`sameCoreTitle`) **und** einem gleichen Beginn. Ausgenommen sind nur Paare, deren Orte beide eine Lage haben und über 100 m auseinanderliegen. Gefundene Orte zählen mit ihrer Lage.
+2. Der Richter bekommt sie in einem eigenen Abschnitt „Gleicher Titel und gleicher Beginn bei anderen Anbietern“. Dort steht auch, was daraus folgt: Ist es dasselbe Angebot, ist das gelesene `fremd`, auch wenn die Seite keinen anderen Veranstalter nennt; an einem anderen Ort ist es ein eigenes. Beide Instanzen sehen ihn.
+3. Ohne solche Gegenstücke fehlt der Abschnitt, und die Nachricht ist Zeichen für Zeichen die von heute. Die Messungen in `evals/aufnahme.md` gelten dafür weiter, `ADMISSION_EPOCH` und die Anleitungen bleiben.
+4. Verglichen wird mit dem Vorstand **und** mit dem, was derselbe Lauf bei anderen Anbietern schon aufnahm (Pflege: angehängt, Nachtlauf: neu). Zwei Beweise, die im selben Augenblick laufen, können sich verpassen; das bleibt.
+5. **Was schon in der App steht, bekommt den Abschnitt nicht.** So verdrängt ein Gegenstück nur Neues. Zwei gezeigte Fassungen desselben Kurses können sich nicht gegenseitig herausnehmen, es fehlt also nie beides.
+
+Das Urteil bleibt beim Richter, Code verwirft nichts. Ein `fremd` gilt wie bisher 90 Tage, dann fragt der Lauf neu (`REFUSED_DAYS`). Verschwindet die andere Fassung vorher, fehlt der Kurs bis dahin. Meist ist er dann auch wirklich abgesagt.
+
+**Zuerst geplant war** ein größerer Umkreis unter `N` samt der gefundenen Orte. Das Review fand darin drei Fehler: Der Auftrag sagt nicht, was ein gleicher Kurs unter `N` bedeutet, „in der Nähe“ stimmte nicht mehr, und im Nachtlauf hätten beide Fassungen verschwinden können.
+
+**Gemessen am Stand vom 1.1.2027, ohne Modell:** Alle 13 Dubletten der Diakonie haben ihr Gegenstück, die neun übrigen Events ihrer Seiten haben keines. Von den 2.513 gelesenen Events aller Netze (ohne die Diakonie) haben 46 ein Gegenstück. 16 davon sind nur deshalb dabei, weil die Diakonie-Kurse noch im Bestand standen. Weitere 14 sehen nach echten Dubletten im Bestand aus (Café Niko, nappydancers in Oldenburg, FenKid und Musikalische Früherziehung in Nürnberg; `docs/ideas.md`). Die übrigen 16 sind verschiedene Kurse mit offenem Ort, vor allem „Eltern-Kind-Turnen“ mehrerer Vereine.
+
+**Messung des Richters.** Neue erfundene Fälle: `uebung/familienzentren-uebersicht` (die Seite schweigt zum Veranstalter), `pruefung/turnverein-gutenfeld` (gleicher Titel und Beginn, anderer Verein: muss `neu` werden) und `pruefung/familienhaus-sonnenweg` (beides auf einer Seite). `zweite-gezeigt` lässt sie aus, denn diese Frage gibt es im Betrieb nicht. Gemessen wird in Actions über `spike-cli.yml` mit der neuen Eingabe `messung`, auf dem Branch und mit dem Zugang der Nachtläufe:
+
+```
+gh workflow run spike-cli.yml --ref <branch> -f messung=uebung,pruefung,pruefung,zweite-unklar
+```
+
+Dazu ein Trockenlauf der Pflege nur für die Diakonie, mit dem Katalogstand vor der Korrektur: Die acht Seiten sind dort noch unbekannt, der Lauf stellt also den echten Fall nach.
+
+**Nicht-Ziele.** Keine Prüfung des Bestands auf alte Dubletten (`docs/ideas.md`). Keine Änderung an `neighborIds` und der Reihenfolge der Beweise.
+
+**Dateien.** `scripts/pipeline/lib/admission.ts`, `lib/admission-input.ts`, `lib/admission-cases.ts`, `io/admission-step.ts`, `io/admission-eval.ts`, `io/pflege.ts`, `evals/aufnahme/`, `.github/workflows/spike-cli.yml`, `docs/architecture.md`, Tests.
+
+**Abnahme.**
+1. Test: `twinsOf` bei gleichem und verschiedenem Ort, mit und ohne Lage; anderer Titel oder anderer Beginn zählt nicht.
+2. Test: Ohne Gegenstück ist die Nachricht unverändert.
+3. Test: Im Pflegelauf und im Nachtlauf sieht der Richter das Gegenstück zu Neuem, zu Gezeigtem nicht.
+4. Messung: An den drei neuen Fällen nichts falsch aufgenommen und nichts übersehen, in zwei Läufen; die übrigen Fälle wie bisher.
+5. Trockenlauf: Keiner der 13 Kurse der efa würde angehängt, „Familienzeit“ und „Elterncafé“ sind nicht als `fremd` abgelehnt.
+6. `pnpm verify` und Branch-CI grün.
 
 ## Architektur-Review zu beiden Nachträgen (2027-01-01) – Verdict: Nacharbeit nötig, kein Blocker
 

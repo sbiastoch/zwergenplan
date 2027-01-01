@@ -53,7 +53,7 @@ type Decision =
 /** Ohne die erste Instanz gibt es kein Urteil; fehlt nur die zweite, bleibt offen, was sie entschieden hätte */
 export async function decideUnit(o: {
   due: readonly Due[];
-  unit: Omit<Parameters<typeof admissionInputOf>[0], "indexes">;
+  unit: Omit<Parameters<typeof admissionInputOf>[0], "indexes" | "shown">;
   /** was von `due` in der App steht */
   shown: ReadonlyMap<number, { ids: readonly string[]; since: string }>;
   /** Text der Seite, von der ein Angebot im Bestand stammt */
@@ -63,7 +63,7 @@ export async function decideUnit(o: {
 }): Promise<Decision> {
   const { instances, unit } = o;
   const inputFor = (indexes: readonly number[], admitted: readonly number[] = []) =>
-    admissionInputOf({ ...unit, indexes, own: [...(unit.own ?? []), ...admitted] });
+    admissionInputOf({ ...unit, indexes, shown: [...o.shown.keys()], own: [...(unit.own ?? []), ...admitted] });
   /** Endet nur die Zeit des Laufs, liegt es nicht an der Seite */
   const failure = () => (instances.signal.aborted ? "wartet" : "gescheitert");
   const firsts = new Map<number, Admission>();
@@ -213,6 +213,8 @@ export async function runAdmissions(o: AdmissionsOptions): Promise<AdmissionsRes
     mayAppeal: () => o.mayAppeal(out.calls),
   };
   const isFuture = (x: Offer) => x.sessions.some((s) => berlinIsoDate(s.start) >= o.today);
+  /** was dieser Lauf je Anbieter neu aufnahm: Der Vorstand kennt es noch nicht */
+  const tonight = new Map<string, readonly Offer[]>();
 
   const inputFor = (provider: string, unit: string) => {
     const input = o.isCurrent(provider, unit) ? o.inputs[provider]?.units.find((u) => u.id === unit) : undefined;
@@ -391,6 +393,7 @@ export async function runAdmissions(o: AdmissionsOptions): Promise<AdmissionsRes
             unit: state,
             offers,
             neighbors: (o.previous?.offers ?? []).filter((x) => near.has(x.providerId) && isFuture(x)),
+            others: [...(o.previous?.offers ?? []), ...[...tonight.values()].flat()].filter(isFuture),
             venues,
             text: input.text,
             details: input.detailText,
@@ -418,7 +421,12 @@ export async function runAdmissions(o: AdmissionsOptions): Promise<AdmissionsRes
         const checked = decision.decided.flatMap(({ index, verdict, ruling }) =>
           ruling && shown.has(index) && unchanged.has(index) ? [verdict.kind === "neu"] : [],
         );
-        const after = build({ ...raw, units }, { [unitId]: withVerdicts(state, decision.decided) }).ids;
+        const built = build({ ...raw, units }, { [unitId]: withVerdicts(state, decision.decided) });
+        const after = built.ids;
+        tonight.set(
+          id,
+          built.offers.filter((x) => !old.has(x.id)),
+        );
         /** Bleibt ein Angebot mit seinen übrigen Wochentagen stehen, ist es nicht zurückgenommen */
         const decided = decision.decided.map((d): Decided => {
           if (!d.verdict.ids) return d;

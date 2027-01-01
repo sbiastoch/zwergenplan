@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { shortId } from "../../../src/domain/ids.ts";
 import type { Anbieter, Provider } from "../../../src/domain/schema.ts";
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
-import { neighborIds, termineHints } from "./admission-input.ts";
+import { neighborIds, termineHints, twinsOf } from "./admission-input.ts";
 import type { DiscoverState, Seite } from "./discover-state.ts";
 import { resumeOf } from "./exploration.ts";
 import {
@@ -233,6 +233,48 @@ describe("Stand, Nachbarn, Hinweise", () => {
 
   it("neighborIds: andere Anbieter mit einem Ort in höchstens 100 m", () => {
     expect([...neighborIds(familientreff, [...catalog, near])]).toEqual(["hebamme-beispiel"]);
+  });
+
+  it("twinsOf: gleicher Titel und Beginn bei anderen, außer beide Orte liegen bekannt auseinander", () => {
+    const AT = "https://example.org/hebamme/kurse";
+    const [theirs] = simulateNight({
+      comparison: {
+        [near.id]: raw({
+          [`seite:${AT}`]: unit([{ ...babymassage(AT), providerId: near.id, venueId: "hebamme-beispiel-raum" }]),
+        }),
+      },
+      catalog: [familientreff, near],
+      entry: familientreff,
+      unitId: C,
+      unit: unit([event()]),
+      previous: undefined,
+      today: TODAY,
+      freeDays: {},
+      now: NOW,
+      neighbors: new Set([near.id]),
+    }).neighbors;
+    if (!theirs) throw new Error("Angebot fehlt");
+    const far = { lat: 49.5, lon: 11.2 };
+    const seen = (e: RawEvent, here?: typeof far, there?: typeof far) =>
+      twinsOf({
+        providerId: P,
+        events: [{ ...e, venueId: "hier" }],
+        offers: [theirs, { ...theirs, id: "eigenes", providerId: P }],
+        venues: [
+          { id: "hier", ...(here ? { geo: here } : {}) },
+          { id: theirs.venueId, ...(there ? { geo: there } : {}) },
+        ],
+        window: { from: TODAY, to: "2026-12-31", freeDays: {} },
+      }).map((x) => x.id);
+    const course = babymassage();
+    expect(seen(course)).toEqual([theirs.id]);
+    expect(seen(course, homeVenue.geo)).toEqual([theirs.id]);
+    expect(seen(course, undefined, far)).toEqual([theirs.id]);
+    expect(seen(course, far, far)).toEqual([theirs.id]);
+    expect(seen(course, homeVenue.geo, far)).toEqual([]);
+    expect(seen({ ...course, title: "Babymassage (Kurs 2)" })).toEqual([theirs.id]);
+    expect(seen({ ...course, title: "Musikgarten" })).toEqual([]);
+    expect(seen({ ...event(), title: course.title })).toEqual([]);
   });
 
   it("simulateNight mit Nachbar: Seine Angebote stehen getrennt daneben", () => {
