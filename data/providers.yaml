@@ -7333,6 +7333,10 @@
       use: termine
       hint: Alle Orte der Seite aufnehmen, auch die anderer Träger, je Ort und Wochentag ein Angebot. Nur was im Familienzentrum Osternburg (Gorch-Fock-Straße) stattfindet, weglassen.
       auto: 2027-01-01
+    - url: https://www.oldenburg.de/startseite/leben-in-oldenburg/sport-freizeit/stadtteilangebote/stadtteiltreff-dietrichsfeld/vielfaeltige-angebote-im-stadtteiltreff-dietrichsfeld.html
+      kind: html
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: unbekannt
   verified: 2027-01-01
