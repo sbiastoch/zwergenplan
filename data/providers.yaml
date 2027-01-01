@@ -8396,3 +8396,662 @@
       address: Galileistraße 6, 14480 Potsdam
       district: Stern
       geo: { lat: 52.376029, lon: 13.1343927 }
+- id: sofa-stein
+  publicId: ioz0y3yo
+  role: anbieter
+  region: fuerth
+  name: SoFa Stein – Sozial- und Familienzentrum (Caritas)
+  url: https://sofa-stein.de/
+  age:
+    minMonths: 0
+    maxMonths: 36
+  programme:
+    - url: https://sofa-stein.de/angebote/geburt-und-babys/pekip/
+      kind: html
+      use: termine
+    - url: https://sofa-stein.de/angebote/geburt-und-babys/babymassage/
+      kind: html
+      use: termine
+    - url: https://sofa-stein.de/angebote/geburt-und-babys/yoga-fuer-babys/
+      kind: html
+      use: termine
+      hint: Nur Termine aus der Liste der Seite; steht dort „Keine Ergebnisse gefunden“, läuft der Kurs gerade nicht.
+    - url: https://sofa-stein.de/angebote/sportkurse/MamaBabyFit/
+      kind: html
+      use: termine
+    - url: https://sofa-stein.de/angebote/kinderkurse/kinderturnen/aeffchenbande/
+      kind: html
+      use: termine
+    - url: https://sofa-stein.de/angebote/kinderkurse/Eltern-Kind-Gruppen/Maximaeuse/
+      kind: html
+      use: termine
+      hint: Nur Termine aus der Liste der Seite; steht dort „Keine Ergebnisse gefunden“, läuft die Gruppe gerade nicht.
+    - url: https://sofa-stein.de/angebote/kinderkurse/Eltern-Kind-Gruppen/Minimaeuse/
+      kind: html
+      use: termine
+      hint: Nur Termine aus der Liste der Seite; steht dort „Keine Ergebnisse gefunden“, läuft die Gruppe gerade nicht.
+  availability:
+    shown: unbekannt
+  verified: 2027-01-01
+  notes:
+    - Das Café Kinderwagen freitags in diesem Haus veranstaltet die KoKi des Landkreises und steht bei koki-landkreis-fuerth.
+    - Die Gesamtliste /angebote/alle-angebote/ zeigt nur die nächsten rund zehn Termine, deshalb die Einzelseiten.
+    - Yoga für Babys, Maximäuse und Minimäuse hatten bei der Prüfung keine Termine; Springmäuse, Musikgarten und Stillberatung werden gerade nicht angeboten.
+  venues:
+    - id: sofa-stein
+      name: SoFa Stein
+      address: Goethestraße 1, 90547 Stein
+      geo: { lat: 49.4006844, lon: 11.0151778 }
+- id: koki-landkreis-fuerth
+  publicId: qzjs9rcg
+  role: anbieter
+  region: fuerth
+  name: KoKi Landkreis Fürth – Café Kinderwagen
+  url: https://familie-landkreis-fuerth.de/veranstaltungen/cafe-kinderwagen-in-oberasbach
+  age:
+    minMonths: 0
+    maxMonths: 36
+  programme:
+    - url: https://familie-landkreis-fuerth.de/veranstaltungen/cafe-kinderwagen-in-oberasbach/kalender.ics
+      kind: ical
+      use: termine
+    - url: https://familie-landkreis-fuerth.de/veranstaltungen/cafe-kinderwagen-in-zirndorf-36a91220-3a51-494a-ab13-51bb89afe7c0/kalender.ics
+      kind: ical
+      use: termine
+    - url: https://familie-landkreis-fuerth.de/veranstaltungen/cafe-kinderwagen-in-stein-9de6c342-711f-42cd-9197-4290ee6aee42/kalender.ics
+      kind: ical
+      use: termine
+  availability:
+    shown: nein
+    how: Offener Treff ohne Anmeldung, kostenlos; nicht in den Schulferien und an Feiertagen
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Koordinationsstelle Frühe Hilfen des Landratsamts; die FamilienAPP ist die eigene Seite des Landkreises, sonst Sammelkalender.
+    - Die Kalenderdateien nennen jeden Termin einzeln, bis Juli 2027.
+    - Der vierte Standort Langenzenn (Bürgerhaus, dienstags) liegt außerhalb der heutigen bbox und fehlt hier deshalb.
+    - Die Seiten nennen kein Höchstalter, nur „Baby oder Kleinkind“; die Spanne 0 bis 36 Monate ist eine Einschätzung.
+  venues:
+    - id: koki-landkreis-fuerth
+      name: Treffpunkt Alte Post
+      address: Am Rathaus 6, 90522 Oberasbach
+      geo: { lat: 49.4311249, lon: 10.9691517 }
+      hint: Café Kinderwagen montags
+    - id: koki-landkreis-fuerth-zirndorf
+      name: Familienzentrum Zirndorf
+      address: Bahnhofstraße 35, 90513 Zirndorf
+      geo: { lat: 49.4432712, lon: 10.9599597 }
+      hint: Café Kinderwagen donnerstags
+    - id: koki-landkreis-fuerth-stein
+      name: SoFa Stein
+      address: Goethestraße 1, 90547 Stein
+      geo: { lat: 49.4006844, lon: 11.0151778 }
+      hint: Café Kinderwagen freitags
+- id: familienzentrum-zirndorf
+  publicId: xi7wsj66
+  role: anbieter
+  region: fuerth
+  name: Familienzentrum Zirndorf
+  url: https://www.familienzentrum-zirndorf.de/
+  age:
+    minMonths: 0
+    maxMonths: 36
+  programme:
+    - url: https://www.familienzentrum-zirndorf.de/krabbelgruppen
+      kind: html
+      use: termine
+      hint: Nur die Montagskrabbler. Die Gruppe am Donnerstag ist das Café Kinderwagen der KoKi und wird weggelassen. Wochenregel ausrollen.
+    - url: https://www.familienzentrum-zirndorf.de/kopie-home
+      kind: html
+      use: termine
+      hint: Aktuelle Termine und Schließzeiten; das Café Kinderwagen der KoKi weglassen, ebenso Angebote nur für Erwachsene.
+    - url: https://www.familienzentrum-zirndorf.de/StillCaf%C3%A9
+      kind: html
+      use: termine
+      hint: Erster Mittwoch im Monat; fällt er auf einen Feiertag, nennt die Seite den Ersatztermin.
+  availability:
+    shown: nein
+    how: Keine Platzanzeige; die Seiten nennen keine Anmeldung
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Das StillCafé beginnt laut eigener Seite um 9 Uhr, laut Landkreisportal und an einer Stelle der eigenen Seite um 9.30 Uhr.
+    - /kurse/events antwortet mit 403 und ist nicht abrufbar.
+  venues:
+    - id: familienzentrum-zirndorf
+      name: Familienzentrum Zirndorf
+      address: Bahnhofstraße 35, 90513 Zirndorf
+      geo: { lat: 49.4432712, lon: 10.9599597 }
+- id: vhs-zirndorf
+  publicId: ilsvvx3w
+  role: anbieter
+  region: fuerth
+  name: vhs Zirndorf
+  url: https://www.vhs-zirndorf.de/p/junge-vhs-familie
+  age:
+    minMonths: 24
+    maxMonths: 60
+  programme:
+    - url: https://www.vhs-zirndorf.de/p/junge-vhs-familie
+      kind: html
+      use: termine
+      detail: https://www.vhs-zirndorf.de/kurs/junge-vhs-familie/kinderturnen-fuer-unsere-kleinsten-
+      hint: Nur Kurse, an denen Kinder unter 3 Jahren teilnehmen können; Kurse ab 3 Jahren und für ältere Kinder weglassen.
+  availability:
+    shown: unbekannt
+  verified: 2027-01-01
+  notes:
+    - Die Kursseite des Kinderturnens nennt im Text zehn Termine und 2 bis 5 Jahre, in der Liste acht Termine und 2 bis 4 Jahre.
+    - Das Landkreisportal nennt für den ersten Tag zusätzlich 9 bis 11 Uhr; die vhs selbst nennt nur 15 Uhr.
+  venues:
+    - id: vhs-zirndorf
+      name: Schulturnhalle Wintersdorf
+      address: Frankenstraße 8, 90513 Zirndorf
+      geo: { lat: 49.4294037, lon: 10.9127229 }
+- id: vhs-suedlicher-landkreis-fuerth
+  publicId: zjria6pm
+  role: anbieter
+  region: fuerth
+  name: vhs Südlicher Landkreis Fürth (Oberasbach, Roßtal, Großhabersdorf)
+  url: https://www.vhs-sl-fuerth.de/
+  age:
+    minMonths: 1
+    maxMonths: 48
+  programme:
+    - url: https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung
+      kind: html
+      use: termine
+      detail: https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung/kurs/
+      hint: Nur Kurse, an denen Kinder unter 3 Jahren teilnehmen; Vorträge für Eltern und Kurse für ältere Kinder weglassen.
+    - url: https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung
+      kind: html
+      use: termine
+      detail: https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/Eltern-Kind-Turnen-fuer-die-Kleinsten
+      hint: Nur Kurse mit Kindern unter 3 Jahren (Turnen für die Kleinsten, Mama Balance mit Baby). FenKid und Babymassage stehen schon im Bereich Gesellschaft.
+  availability:
+    shown: ja
+    how: Die Kursseite nennt „Dieser Kurs ist buchbar“, „leider schon voll, Eintrag in die Warteliste möglich“ oder „online nicht buchbar“
+    system: Kufer
+  verified: 2027-01-01
+  notes:
+    - Die Kurse in Roßtal (FenKid, Turnen) und Großhabersdorf (Babymassage) liegen außerhalb der heutigen bbox; ihre Orte fehlen hier deshalb.
+    - Auch in den beiden Listen stehen viele Kurse für ältere Kinder; die erste Seite verlinkt rund 20 Kursseiten.
+  venues:
+    - id: vhs-suedlicher-landkreis-fuerth
+      name: Grundschule Altenberg
+      address: Kirchenweg 47, 90522 Oberasbach
+      geo: { lat: 49.4310298, lon: 10.9759044 }
+      hint: Eltern-Kind-Turnen montags (Turnhalle), Eltern-Kind-Musik-Kurse freitags (Nebengebäude)
+    - id: vhs-suedlicher-landkreis-fuerth-pestalozzi-mittelschule
+      name: Pestalozzi-Mittelschule, Turnhalle
+      address: Schulstraße 2, 90522 Oberasbach
+      geo: { lat: 49.4276168, lon: 10.9712567 }
+      hint: Eltern-Kind-Turnen für die Kleinsten dienstags
+    - id: vhs-suedlicher-landkreis-fuerth-hans-reif-sportzentrum
+      name: Hans-Reif-Sportzentrum
+      address: Jahnstraße 16, 90522 Oberasbach
+      geo: { lat: 49.4200393, lon: 10.9693023 }
+      hint: Mama Balance mit Baby mittwochs (Asbachhalle, Mehrzweckraum)
+- id: vhs-veitsbronn
+  publicId: 1jdcl33f
+  role: anbieter
+  region: fuerth
+  name: vhs Veitsbronn
+  url: https://www.vhs-veitsbronn.de/kurse/junge-vhs
+  age:
+    minMonths: 2
+    maxMonths: 60
+  programme:
+    - url: https://www.vhs-veitsbronn.de/kurse/junge-vhs
+      kind: html
+      use: termine
+      detail: https://www.vhs-veitsbronn.de/kurse/junge-vhs/kurs/
+      hint: Nur Kurse, an denen Kinder unter 3 Jahren teilnehmen (Rasselbande, Eltern-Kind-Tanz, Babymassage); Nachhilfe und Kurse ab 3 Jahren weglassen.
+  availability:
+    shown: ja
+    how: Die Kursseite nennt den Buchungsstand, etwa „Dieser Kurs ist bereits abgeschlossen“
+    system: Kufer
+  verified: 2027-01-01
+  notes:
+    - Semesterpause, bei der Prüfung ohne künftige Termine. Die Herbstkurse endeten im Dezember 2026, das neue Programm wird am 2027-01-28 ab 8 Uhr freigeschaltet (Startseite).
+    - Im Herbst 2026 liefen Baby-Rasselbande (4 Monate bis 1 Jahr) und Rasselbande (1 bis 3 Jahre) mittwochs, Eltern-Kind-Tanz (2 bis 4 Jahre) mittwochs, Babymassage montags in Seukendorf.
+    - Lage der Zenngrundhalle und des Gemeindehauses Seukendorf ist die Straßenmitte, die Hausnummern fand der Geocoder nicht.
+  venues:
+    - id: vhs-veitsbronn
+      name: Haus der Diakonie
+      address: Waldstraße 2f, 90587 Veitsbronn
+      geo: { lat: 49.5089407, lon: 10.8762552 }
+      hint: Rasselbande und Baby-Rasselbande
+    - id: vhs-veitsbronn-zenngrundhalle
+      name: Zenngrundhalle
+      address: Nürnberger Straße 2, 90587 Veitsbronn
+      geo: { lat: 49.510799, lon: 10.88483 }
+      hint: Eltern-Kind-Tanz
+    - id: vhs-veitsbronn-gemeindehaus-seukendorf
+      name: Gemeindehaus Seukendorf
+      address: Langenzenner Straße 4, 90556 Seukendorf
+      geo: { lat: 49.4875004, lon: 10.8731883 }
+      hint: Babymassage
+- id: musikschule-zirndorf
+  publicId: 948g4458
+  role: anbieter
+  region: fuerth
+  name: Sing- und Musikschule Zirndorf
+  url: https://musikschule.zirndorf.de/unsere-angebote/unterrichtsangebote
+  age:
+    minMonths: 0
+    maxMonths: 48
+  programme:
+    - url: https://musikschule.zirndorf.de/unsere-angebote/unterrichtsangebote
+      kind: html
+      use: termine
+      hint: Nur Musikkäfer, Musikmäuse und Musikzwerge; Früherziehung und Instrumente weglassen. Gilt für das genannte Schuljahr, nicht in den Schulferien.
+  availability:
+    shown: unbekannt
+  verified: 2027-01-01
+  notes:
+    - Die Seite nennt die Zeiten für das Schuljahr 2026/2027, aber keine einzelnen Termine und keinen Raum.
+    - Musikzwerge gelten „ab dem 3. Lebensjahr“; gemeint sein kann ab dem 2. oder ab dem 3. Geburtstag.
+  venues:
+    - id: musikschule-zirndorf
+      name: Sing- und Musikschule Zirndorf
+      address: Homburger Straße 1, 90513 Zirndorf
+      geo: { lat: 49.4448506, lon: 10.959628 }
+- id: bibertbad-babyschwimmen
+  publicId: 3hzlj88c
+  role: anbieter
+  region: fuerth
+  name: Babyschwimmen im Bibert Bad Zirndorf
+  url: https://bibertbad.de/babyschwimmen/
+  age:
+    minMonths: 3
+    maxMonths: 24
+  programme:
+    - url: https://bibertbad.de/babyschwimmen/
+      kind: html
+      use: termine
+      hint: Vier Gruppen am Donnerstagvormittag, die Kursleitung teilt nach Alter ein. Wochenregel ausrollen, nicht in den Schulferien und an Feiertagen.
+  availability:
+    shown: nein
+    how: Keine Platzanzeige; Anmeldung per E-Mail bei der Kursleiterin
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Die Seite ist undatiert, sagt aber „Derzeit findet Babyschwimmen statt“. Kursbeginn nennt sie keinen; zehn Einheiten, fortlaufende Teilnahme möglich.
+    - Ein Höchstalter nennt die Seite nicht, nur „Baby- und Kleinkinderschwimmen“ ab dem 4. Lebensmonat; 24 Monate sind eine Einschätzung.
+  venues:
+    - id: bibertbad-babyschwimmen
+      name: Bibert Bad
+      address: Neptunstraße 8, 90513 Zirndorf
+      geo: { lat: 49.4358849, lon: 10.9582271 }
+- id: asv-fuerth-eltern-kind-turnen
+  publicId: 2pf026a9
+  role: anbieter
+  region: fuerth
+  name: ASV Fürth – Eltern-Kind-Turnen
+  url: https://asvfuerth.de/eltern-kind-turnen/
+  age:
+    minMonths: 18
+    maxMonths: 48
+  programme:
+    - url: https://asvfuerth.de/eltern-kind-turnen/
+      kind: html
+      use: termine
+      hint: Zwei Gruppen am Dienstag. Wochenregel ausrollen.
+  availability:
+    shown: unbekannt
+  verified: 2027-01-01
+  notes:
+    - Die Seite ist undatiert und nennt nur das Mindestalter von anderthalb Jahren; das Höchstalter ist eine Einschätzung.
+  venues:
+    - id: asv-fuerth-eltern-kind-turnen
+      name: Turnhalle der Jakob-Wassermann-Schule
+      address: John-F.-Kennedy-Straße 15, 90763 Fürth
+      district: Süd
+      geo: { lat: 49.455845, lon: 10.992915 }
+- id: tsv-stein-1875
+  publicId: 01zwfcii
+  role: anbieter
+  region: fuerth
+  name: TSV Stein 1875 – Eltern-Kind-Turnen
+  url: https://www.tsv-stein-1875.de/sportarten/turnabteilung/eltern-kind-turnen/
+  age:
+    minMonths: 24
+    maxMonths: 48
+  programme:
+    - url: https://www.tsv-stein-1875.de/sportarten/turnabteilung/eltern-kind-turnen/
+      kind: html
+      use: termine
+      hint: Gruppen am Montag und am Donnerstag. Wochenregel ausrollen.
+  availability:
+    shown: ja
+    how: Die Seite schreibt „ausgebucht“ an die Gruppe und verweist auf eine Warteliste
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Beide Gruppen waren bei der Prüfung ausgebucht.
+  venues:
+    - id: tsv-stein-1875
+      name: Schulturnhalle Neuwerker Weg
+      address: Neuwerker Weg 29, 90547 Stein
+      geo: { lat: 49.4030377, lon: 11.0140879 }
+      hint: Eltern-Kind-Turnen donnerstags
+    - id: tsv-stein-1875-muehlstrasse
+      name: Schulturnhalle Mühlstraße
+      address: Mühlstraße 29, 90547 Stein
+      geo: { lat: 49.4163488, lon: 11.0120049 }
+      hint: Eltern-Kind-Turnen montags
+- id: tsv-sack-eltern-kind-turnen
+  publicId: 6b0x0d5n
+  role: anbieter
+  region: fuerth
+  name: TSV Sack – Eltern-und-Kind-Turnen
+  url: https://tsvsack.de/turnen/
+  age:
+    minMonths: 24
+    maxMonths: 48
+  programme:
+    - url: https://tsvsack.de/turnen/
+      kind: html
+      use: termine
+      hint: Nur „Eltern-und-Kind-Turnen für Kinder ab 2 Jahren“ am Freitag; die übrigen Kurse weglassen. Wochenregel ausrollen.
+  availability:
+    shown: nein
+    how: Keine Platzanzeige; Auskunft telefonisch bei der Übungsleitung
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Die Seite nennt als Ort nur die „Sacker Turnhalle“ ohne Anschrift. Anschrift und Lage hier sind die des Vereins laut Impressum, nicht belegt die der Halle.
+    - Die Seite ist undatiert („Aktuelle Kurszeiten“) und nennt kein Höchstalter.
+  venues:
+    - id: tsv-sack-eltern-kind-turnen
+      name: Sacker Turnhalle
+      address: Boxdorfer Straße 51, 90765 Fürth
+      district: Nord-Ost
+      geo: { lat: 49.5090095, lon: 11.0206357 }
+- id: asv-veitsbronn-siegelsdorf
+  publicId: h2ozwo9d
+  role: anbieter
+  region: fuerth
+  name: ASV Veitsbronn-Siegelsdorf – Eltern-Kind-Turnen
+  url: https://www.asv-veitsbronn-siegelsdorf.de/sportangebot/turnen
+  programme:
+    - url: https://www.asv-veitsbronn-siegelsdorf.de/sportangebot/turnen
+      kind: html
+      use: termine
+      hint: Nur „Eltern-Kind-Turnen“ am Mittwoch; die Gruppen ab 4 Jahren und alle übrigen weglassen. Wochenregel ausrollen.
+  availability:
+    shown: unbekannt
+  verified: 2027-01-01
+  notes:
+    - Die Seite nennt für das Eltern-Kind-Turnen kein Alter, nur „Kinder und ihre Eltern oder Großeltern“; die nächste Gruppe beginnt mit 4 Jahren. Dass Kinder unter 3 mitmachen, ist daraus geschlossen.
+    - Die Turnseite trägt an einer anderen Gruppe den Stand September 2026.
+  venues:
+    - id: asv-veitsbronn-siegelsdorf
+      name: Turnhalle der ehemaligen Mittelschule
+      address: Siegelsdorfer Straße 24, 90587 Veitsbronn
+      geo: { lat: 49.5112552, lon: 10.8794009 }
+- id: cvjm-zirndorf-eltern-kind-gruppe
+  publicId: 2ea0haha
+  role: anbieter
+  region: fuerth
+  name: CVJM Zirndorf – Eltern-Kind-Gruppe
+  url: https://www.cvjm-zirndorf.de/gruppen/
+  age:
+    minMonths: 6
+    maxMonths: 36
+  programme:
+    - url: https://www.cvjm-zirndorf.de/gruppen/
+      kind: html
+      use: termine
+      hint: Nur die Eltern-Kind-Gruppe am Dienstag. Wochenregel ausrollen, nicht in den Schulferien.
+  availability:
+    shown: ja
+    how: Die Seite schreibt „Es sind noch Plätze frei“; Anmeldung per E-Mail
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Läuft seit dem 2026-09-22. Die Seite nennt keinen Ort; Anschrift aus dem Impressum (Vereinshaus mit Gruppenraum).
+  venues:
+    - id: cvjm-zirndorf-eltern-kind-gruppe
+      name: CVJM Zirndorf
+      address: Eichendorffstraße 29, 90513 Zirndorf
+      geo: { lat: 49.4476383, lon: 10.9648174 }
+- id: kath-st-johannes-oberasbach
+  publicId: t0ddzd5z
+  role: anbieter
+  region: fuerth
+  name: Katholische Gemeinde St. Johannes Oberasbach – Krabbelnest
+  url: https://st-johannes-oberasbach.de/was-wir-tun/gruppierungen/kinder/krabbelgruppe/
+  age:
+    minMonths: 0
+    maxMonths: 24
+  programme:
+    - url: https://st-johannes-oberasbach.de/was-wir-tun/gruppierungen/kinder/krabbelgruppe/
+      kind: html
+      use: termine
+      hint: Dienstags außer in den Schulferien. Wochenregel ausrollen.
+  availability:
+    shown: nein
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Läuft seit dem 2026-11-10, kostenlos.
+  venues:
+    - id: kath-st-johannes-oberasbach
+      name: Gemeindezentrum St. Johannes, Raum Sebald
+      address: St.-Johannes-Straße 2, 90522 Oberasbach
+      geo: { lat: 49.4283966, lon: 10.9723464 }
+- id: kath-christkoenig-fuerth
+  publicId: 86q3j5si
+  role: anbieter
+  region: fuerth
+  name: Katholische Pfarrei Christkönig Fürth – Krabbelgruppe
+  url: https://gkg-fuerth.de/informationen/Aktuelles-aus-den-KiTas/nachricht-im-detail/Einladung-zur-Krabbelgruppe-Christkoenig/
+  age:
+    minMonths: 0
+    maxMonths: 36
+  programme:
+    - url: https://gkg-fuerth.de/export/sites/kindergaerten/fuerth/gkg-fuerth/.galleries/downloads/krabbelgruppe-plakat-jan-24.pdf
+      kind: pdf
+      use: termine
+      hint: Krabbelgruppe am Mittwochvormittag. Wochenregel ausrollen.
+    - url: https://gkg-fuerth.de/informationen/Aktuelles-aus-den-KiTas/nachricht-im-detail/Einladung-zur-Krabbelgruppe-Christkoenig/
+      kind: html
+      use: info
+  availability:
+    shown: nein
+    how: Keine Platzanzeige; kostenlos, um Anmeldung wird gebeten
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Das Plakat ist vom Januar 2024, die Nachricht vom 2026-03-05 lädt mit ihm weiter ein. Die Kita Montessori nennt die Gruppe ebenfalls, mit Ende 11.30 statt 11 Uhr.
+    - Die Seite der Pfarrei (christkoenig-fuerth.de) war am Prüftag nicht erreichbar. Die Seiten nennen kein Alter.
+  venues:
+    - id: kath-christkoenig-fuerth
+      name: Gruppenraum Christkönig (Keller, Zugang gegenüber dem Turm)
+      address: Friedrich-Ebert-Straße 5, 90766 Fürth
+      district: West
+      geo: { lat: 49.4823957, lon: 10.9689526 }
+- id: montessori-kita-fuerth-krabbelgruppe
+  publicId: 4ei1r6lh
+  role: anbieter
+  region: fuerth
+  name: Montessori-Kita St. Heinrich Fürth – Krabbelgruppe
+  url: https://montessori-kita-fuerth.de/familienstuetzpunkt/Krabbelgruppe/index.html
+  age:
+    minMonths: 0
+    maxMonths: 36
+  programme:
+    - url: https://montessori-kita-fuerth.de/familienstuetzpunkt/Krabbelgruppe/index.html
+      kind: html
+      use: termine
+      hint: Nur die Krabbelgruppe der Einrichtung am Montag; die beiden anderen auf der Seite gehören Christkönig und Maria Magdalena. Wochenregel ausrollen.
+  availability:
+    shown: ja
+    how: Die Seite schreibt „Es gibt wieder freie Plätze“; Kontakt per E-Mail
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Die Seite ist undatiert und nennt kein Alter. Ort ist das Ökumenische Zentrum (Horträume); Kita und Pfarramt Maria Magdalena haben dieselbe Anschrift.
+  venues:
+    - id: montessori-kita-fuerth-krabbelgruppe
+      name: Ökumenisches Zentrum, Horträume
+      address: Gerhart-Hauptmann-Straße 21, 90763 Fürth
+      district: Süd
+      geo: { lat: 49.453998, lon: 10.9945309 }
+- id: diakonie-fuerth
+  publicId: pz6kiweu
+  role: anbieter
+  region: fuerth
+  name: Diakonie Fürth – Eltern-Kind-Gruppen
+  url: https://www.diakonie-fuerth.de/unterstuetzen/eltern-kind-gruppen/
+  age:
+    minMonths: 0
+    maxMonths: 36
+  programme:
+    - url: https://www.diakonie-fuerth.de/teilhaben-und-begegnen/koordiniertes-stadtteilnetzwerk-ronhof/kronach/
+      kind: html
+      use: termine
+      hint: Nur der Krabbeltreff am Dienstag. Wochenregel ausrollen, nicht an Feiertagen.
+    - url: https://www.diakonie-fuerth.de/fileadmin/Bilder/7.0_Unterstuetzen/7.2_Eltern-Kind-Gruppen/Postkarte_SSB_Spiel_Zeit_Raum_04_02_25.pdf
+      kind: pdf
+      use: termine
+      hint: Gruppe „Spiel, Zeit und Raum“ am Donnerstag im ersten Lebensjahr. Wochenregel ausrollen, nicht in den Schulferien.
+    - url: https://www.diakonie-fuerth.de/unterstuetzen/eltern-kind-gruppen/
+      kind: html
+      use: info
+  availability:
+    shown: nein
+    how: Keine Platzanzeige; kostenlos, „Spiel, Zeit und Raum“ bittet um Anmeldung
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Den Krabbeltreff bestätigt auch die Wilhelm-Löhe-Gedächtniskirche (loehekirche.de/kinder).
+    - Die Postkarte zu „Spiel, Zeit und Raum“ trägt den Stand Februar 2025; die Übersichtsseite verlinkt sie weiter.
+    - Die PEKiP-Gruppe für Alleinerziehende (mittwochs 15 bis 16.30 Uhr, Postkarte vom August 2023) fehlt absichtlich; ihr Hinweis auf einen Neustart ist von der Seite verschwunden.
+  venues:
+    - id: diakonie-fuerth
+      name: Haus der Diakonie
+      address: Königswarterstraße 56, 90762 Fürth
+      district: Süd
+      geo: { lat: 49.469629, lon: 10.9974198 }
+      hint: Spiel, Zeit und Raum donnerstags
+    - id: diakonie-fuerth-loehekirche
+      name: Gemeindehaus der Wilhelm-Löhe-Gedächtniskirche
+      address: Kronacher Straße 27, 90765 Fürth
+      district: Nord-Ost
+      geo: { lat: 49.4910711, lon: 10.9941842 }
+      hint: Krabbeltreff dienstags
+- id: bella-und-familie
+  publicId: s2xcyhja
+  role: anbieter
+  region: fuerth
+  name: Bella & Familie – Hebammenpraxis Burgfarrnbach
+  url: https://bella-familie.de/
+  age:
+    minMonths: 1
+    maxMonths: 42
+  programme:
+    - url: https://bella-familie.de/baby-und-kinderkurse/
+      kind: html
+      use: termine
+      hint: Kursblöcke mit Beginn und Ende; Kurse ohne künftigen Block weglassen. Babyfitness I und III tauschen laut Seite ihre Uhrzeit.
+    - url: https://bella-familie.de/bewegungskurse/
+      kind: html
+      use: termine
+      hint: Nur Rückbildung mit Baby; Kurse ohne Kind weglassen.
+  availability:
+    shown: unbekannt
+  verified: 2027-01-01
+  notes:
+    - Vom Entdecken am 2026-10-12 zurückgestellt, weil künftige Termine fehlten; jetzt stehen Blöcke bis Juli 2027 auf der Seite.
+    - Abenteuerland, Kinderturnen und Kindertanzen hatten bei der Prüfung keine künftigen Termine.
+  venues:
+    - id: bella-und-familie
+      name: Bella & Familie
+      address: Würzburger Straße 592, 90768 Fürth
+      district: West
+      geo: { lat: 49.4893799, lon: 10.916862 }
+- id: bauchherzfamilie
+  publicId: sewmqki3
+  role: anbieter
+  region: fuerth
+  name: BauchHerzFamilie (Tamara Joußen)
+  url: https://www.kikudoo.com/bauchherzfamilie
+  age:
+    minMonths: 2
+    maxMonths: 12
+  programme:
+    - url: https://www.kikudoo.com/bauchherzfamilie
+      kind: html
+      render: browser
+      use: termine
+      detail: https://www.kikudoo.com/bauchherzfamilie/courses/
+      hint: Nur Kurse mit künftigen Terminen, an denen das Baby teilnimmt; Kurse in der Schwangerschaft weglassen.
+  availability:
+    shown: ja
+    how: Die Kursseite zeigt, ob der Kurs buchbar ist
+    system: Kikudoo
+  verified: 2027-01-01
+  notes:
+    - Vom Entdecken zurückgestellt, weil die Seite ohne Browser leer ist. Im Browser steht ein Kurs, Fitness mit dem Baby, mittwochs 10.15 Uhr.
+    - Die Kursleiterin schreibt, sie gebe keine Babykurse mehr. Das Alter steht nicht fest auf der Seite, die Spanne ist eine Einschätzung.
+  venues:
+    - id: bauchherzfamilie
+      name: WACHSTUMSFUGE
+      address: Königswarterstraße 58, 90762 Fürth
+      district: Süd
+      geo: { lat: 49.4695513, lon: 10.997662 }
+- id: ev-st-katharina-seukendorf
+  publicId: viuzbd2j
+  role: anbieter
+  region: fuerth
+  name: Evangelische Gemeinde St. Katharina Seukendorf – Minis
+  url: https://www.seukendorf-evangelisch.de/gemeinde/gruppen-und-kreise/st-katharina-minis
+  age:
+    minMonths: 0
+    maxMonths: 36
+  programme:
+    - url: https://www.seukendorf-evangelisch.de/gemeinde/gruppen-und-kreise/st-katharina-minis
+      kind: html
+      use: termine
+      hint: Gruppe am Donnerstagnachmittag. Wochenregel ausrollen.
+  availability:
+    shown: nein
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Die Seite ist undatiert, auf evangelische-termine.de steht die Gruppe nicht; das Landkreisportal führt sie. Ob sie noch läuft, ist nur dadurch belegt.
+    - Die Lage ist die Mitte der Langenzenner Straße, die Hausnummer fand der Geocoder nicht.
+  venues:
+    - id: ev-st-katharina-seukendorf
+      name: Evangelisches Gemeindehaus
+      address: Langenzenner Straße 4, 90556 Seukendorf
+      geo: { lat: 49.4875004, lon: 10.8731883 }
+- id: ev-st-matthaeus-vach
+  publicId: kj9stsrr
+  role: anbieter
+  region: fuerth
+  name: Evangelische Gemeinde St. Matthäus Vach – Eltern-Kind-Gruppe
+  url: https://www.kirchevach.de/treffpunkte/familien-und-kinder/
+  age:
+    minMonths: 0
+    maxMonths: 36
+  programme:
+    - url: https://www.kirchevach.de/treffpunkte/familien-und-kinder/
+      kind: html
+      use: termine
+      hint: Nur die Eltern-Kind-Gruppe am Freitag. Wochenregel ausrollen.
+  availability:
+    shown: nein
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Die Seite wurde zuletzt am 2026-07-13 bearbeitet; einen zweiten Beleg für das laufende Schuljahr gibt es nicht.
+  venues:
+    - id: ev-st-matthaeus-vach
+      name: Evangelisches Gemeindehaus Vach
+      address: Brückenstraße 5, 90768 Fürth
+      district: Nord-Ost
+      geo: { lat: 49.5267437, lon: 10.9684756 }
