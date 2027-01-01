@@ -10,7 +10,7 @@ import { siteMemory } from "./novelty.ts";
 import { isRelevant, joinWordBreaks } from "./relevance.ts";
 import { type Catalog, type CrawlScope, inScope, isPlatform, isShared, rootOf, umbrellaHosts } from "./site-scope.ts";
 import { textDates } from "./text-dates.ts";
-import { hostOf, normalizeUrl, parseUrl, sameSite } from "./url.ts";
+import { hostOf, normalizeUrl, parseUrl, sameSite, withoutSort } from "./url.ts";
 
 /** Adresse, die noch offen ist, mit ihrem Rang in der Warteschlange */
 interface OpenPage {
@@ -560,12 +560,13 @@ export async function exploreSite(
       ...iframeLinks(result.html, result.finalUrl).map((url) => ({ url, label: "iframe" })),
     ];
     for (const l of links) {
-      const key = normalizeUrl(l.url);
-      if (!key || resume?.isVisited(key) || neverVisit(l.url, l.label)) continue;
-      const own = inScope(l.url, scope);
+      const url = withoutSort(l.url);
+      const key = normalizeUrl(url);
+      if (!key || resume?.isVisited(key) || neverVisit(url, l.label)) continue;
+      const own = inScope(url, scope);
       // ein Sprung auf eine Plattform nur von der eigenen Website
-      const leaf = !own && isPlatform(l.url) && inScope(result.finalUrl, scope);
-      if (own || leaf) enqueue({ ...rated(l.url, l.label), depth: depth + 1, leaf, from: result.finalUrl, isStale });
+      const leaf = !own && isPlatform(url) && inScope(result.finalUrl, scope);
+      if (own || leaf) enqueue({ ...rated(url, l.label), depth: depth + 1, leaf, from: result.finalUrl, isStale });
     }
   };
   const rated = (url: string, label: string) => {
@@ -647,8 +648,11 @@ export async function exploreSite(
   };
 
   // zuerst in die Warteschlange: Ist die Zeit schon bei den Startseiten um, bleibt es so offen
-  for (const { url, score } of resume?.open ?? [])
+  for (const { url: was, score } of resume?.open ?? []) {
+    const url = withoutSort(was);
+    if (url !== was && resume?.isVisited(normalizeUrl(url) ?? url)) continue;
     enqueue({ url, score, depth: 1, leaf: !inScope(url, scope), isStale: false });
+  }
   for (const [i, url] of scope.starts.entries()) {
     if (isOver()) return done(scope.starts.slice(i));
     await visit({ url, depth: 0, score: 0, leaf: false, isStale: false });

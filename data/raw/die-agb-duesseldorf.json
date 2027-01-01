@@ -31,6 +31,34 @@
       "kind": "dates",
       "dates": [
        {
+        "start": "2027-01-11T09:00",
+        "end": "2027-01-11T10:30"
+       },
+       {
+        "start": "2027-01-18T09:00",
+        "end": "2027-01-18T10:30"
+       },
+       {
+        "start": "2027-01-25T09:00",
+        "end": "2027-01-25T10:30"
+       },
+       {
+        "start": "2027-02-01T09:00",
+        "end": "2027-02-01T10:30"
+       },
+       {
+        "start": "2027-02-08T09:00",
+        "end": "2027-02-08T10:30"
+       },
+       {
+        "start": "2027-02-15T09:00",
+        "end": "2027-02-15T10:30"
+       },
+       {
+        "start": "2027-02-22T09:00",
+        "end": "2027-02-22T10:30"
+       },
+       {
         "start": "2027-03-01T09:00",
         "end": "2027-03-01T10:30"
        },
@@ -97,40 +125,7 @@
        {
         "start": "2027-07-12T09:00",
         "end": "2027-07-12T10:30"
-       }
-      ]
-     },
-     "keepIds": {
-      "2027-03-01T09:00:00+01:00": "m3khukaq"
-     }
-    },
-    {
-     "providerId": "die-agb-duesseldorf",
-     "venueId": "die-agb-duesseldorf",
-     "title": "griffbereitMINI Sprachbildung (Babys bis 1 Jahr)",
-     "summary": "Alltagsnahe Anregungen zu Sprache und Mehrsprachigkeit für Familien mit Babys im ersten Lebensjahr; der Wechsel in eine Griffbereit-Gruppe wird begleitet.",
-     "category": "krabbel-spielgruppen",
-     "topics": [
-      "eltern-kind-gruppe",
-      "mehrsprachig"
-     ],
-     "format": "regelmaessig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenlos",
-     "price": "Kostenfrei",
-     "url": "https://www.die-agb.de/termine/",
-     "sourceUrl": "https://www.die-agb.de/termine/",
-     "age": {
-      "minMonths": 0,
-      "maxMonths": 12
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über Formular; keine Platzangabe"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
+       },
        {
         "start": "2027-09-06T09:00",
         "end": "2027-09-06T10:30"
@@ -188,28 +183,100 @@
         "end": "2027-12-20T10:30"
        }
       ]
+     },
+     "keepIds": {
+      "2027-03-01T09:00:00+01:00": "m3khukaq"
+     }
+    },
+    {
+     "providerId": "die-agb-duesseldorf",
+     "venueId": "die-agb-duesseldorf",
+     "title": "Familienfrühstück im Bürgerhaus Salzmannbau",
+     "summary": "Gemeinsames Frühstück für Familien mit Kinder-Spielecke und Livemusik an Sonntagen. Zeit für Begegnung und Austausch.",
+     "category": "treffs-cafes",
+     "topics": [
+      "elterncafe",
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "Erwachsene 10 €, mit Düsselpass 8 €, ab 13 Jahren 6 €, Kinder unter 13 Jahren frei",
+     "url": "https://www.die-agb.de/termine/",
+     "sourceUrl": "https://www.die-agb.de/termine/",
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-10T10:30",
+        "end": "2027-01-10T13:30"
+       },
+       {
+        "start": "2027-02-14T10:30",
+        "end": "2027-02-14T13:30"
+       },
+       {
+        "start": "2027-03-07T10:30",
+        "end": "2027-03-07T13:30"
+       },
+       {
+        "start": "2027-04-04T10:30",
+        "end": "2027-04-04T13:30"
+       },
+       {
+        "start": "2027-05-02T10:30",
+        "end": "2027-05-02T13:30"
+       },
+       {
+        "start": "2027-06-06T10:30",
+        "end": "2027-06-06T13:30"
+       },
+       {
+        "start": "2027-07-04T10:30",
+        "end": "2027-07-04T13:30"
+       },
+       {
+        "start": "2027-08-29T10:30",
+        "end": "2027-08-29T13:30"
+       },
+       {
+        "start": "2027-10-10T10:30",
+        "end": "2027-10-10T13:30"
+       },
+       {
+        "start": "2027-11-07T10:30",
+        "end": "2027-11-07T13:30"
+       },
+       {
+        "start": "2027-12-05T10:30",
+        "end": "2027-12-05T13:30"
+       }
+      ]
      }
     }
    ],
    "inputHash": "72f68fb356cd6e34141c56ab3bebfa9dddea32954b9388b6c431f6eb2d2b7007",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T06:20:12+01:00",
-   "changedAt": "2027-01-01T03:02:19+01:00",
+   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "changedAt": "2027-01-01T09:13:17+01:00",
    "read": {
-    "whole": "2026-12-29T03:29:32+01:00",
+    "whole": "2027-01-01T09:13:17+01:00",
     "until": "2028-01-01",
     "excerpt": "0f82a220dc043739",
     "lines": "wfbTk3wB7KFT35VrjJAiP9SDsEdlnHibm18v1aUpRnsEdlnHZhXrUbqs2DS1w6e25Rqs2DS1w6e25RCX3AiWIzvQd7mtmnAurY-0xzUfffQYTeIy6aZhXrUbqs2DS1w6e25RCX3AiW8sH1-oWlY7UmmtmnAuTeIy6ajr961sCtb2srrY-0xzUfffQYZhXrUbGbEAq3w6e25RGbEAq3w6e25RdwN7xfAkXk2ZJonn-PAPBJiK7C4sB0xpSB7jZhXrUbGbEAq3w6e25RdwN7xfnc8KYZvG3QyvJonn-PxpSB7jjr961suO3l-C-vAkkgSkTcFTw6e25RSkTcFTw6e25RmTyT7y0OA0AomtmnAujZku5ewuKFC20lP52wSkTcFTw6e25RmTyT7yZaKIDnMAL9RumtmnAu0lP52wjr961sTXTLyP1MbJ0rU-VkVbit2X6IfDeucwZhXrUbT8grJqw6e25RT8grJqw6e25ReFrHldkkSBlakYBc2i5BmAyFb285APiLBBdCZhXrUbT8grJqw6e25ReFrHldVkdRERf8Qu1lkYBc2iCUK-JHjr961s3PehETcesBSyZhXrUbTslZn8w6e25RTslZn8w6e25ReFrHldXKDdT4kYBc2i5BmAyFb285APiLBBdCZhXrUbTslZn8w6e25ReFrHldEdT8uUf8Qu1lkYBc2iCUK-JHjr961s3PehETcesBSyb0tmEhw6e25Rb0tmEhw6e25RMT8OZMXdGJw2kYBc2iDJdWBYicI0AXnM2Sfj6qGuv9b0tmEhw6e25RMT8OZMqFVZKFqMgvxgkYBc2i6qGuv9jr961sz4Mmu4_XIAwxHmCcPBZhXrUbt6Voc8w6e25Rt6Voc8w6e25ReFrHldry4PqIkYBc2i5BmAyFb285APiLBBdCZhXrUbt6Voc8w6e25ReFrHldunv_nvf8Qu1lkYBc2iCUK-JHjr961s3PehETcesBSyZhXrUbk424yfpllFtqk424yfpllFtqeFrHldLX8mlCkYBc2i5BmAyFb285APiLBBdCZhXrUbk424yfpllFtqeFrHldQZWrgnf8Qu1lkYBc2iCUK-JHjr961s3PehETcesBSyZhXrUbC476WjpllFtqC476WjpllFtqCX3AiWJ4A-BbmtmnAurY-0xzUfffQYTeIy6aZhXrUbC476WjpllFtqCX3AiWpY4eK0WlY7UmmtmnAuTeIy6ajr961sCtb2srrY-0xzUfffQYZhXrUbbNW25RpllFtqbNW25RpllFtqdwN7xfNboLctJonn-PAPBJiK7C4sB0xpSB7jZhXrUbbNW25RpllFtqdwN7xfMg-8mGvG3QyvJonn-PxpSB7jjr961suO3l-C-vAkkgZhXrUbMjeDvppllFtqMjeDvppllFtqeFrHld-kXkf7kYBc2i5BmAyFb285APiLBBdCZhXrUbMjeDvppllFtqeFrHld5sKdgrf8Qu1lkYBc2iCUK-JHjr961s3PehETcesBSyhSeokepllFtqhSeokepllFtqmTyT7yIXo3hamtmnAujZku5ewuKFC20lP52whSeokepllFtqmTyT7yNqif-EMAL9RumtmnAu0lP52wjr961sTXTLyP1MbJ0rU-VkVbit2X6IfDeucwZhXrUb5in6ZZpllFtq5in6ZZpllFtqeFrHld3jPrQbkYBc2i5BmAyFb285APiLBBdCZhXrUb5in6ZZpllFtqeFrHldbbN0DPf8Qu1lkYBc2iCUK-JHjr961s3PehETcesBSyTslZn8pllFtqTslZn8pllFtqMT8OZMVZy4TykYBc2iDJdWBYicI0AXnM2Sfj6qGuv9TslZn8pllFtqMT8OZMY0XMcSqMgvxgkYBc2i6qGuv9jr961sz4Mmu4_XIAwxHmCcPBZhXrUbeF8-x-pllFtqeF8-x-pllFtqeFrHldAI4dL4kYBc2i5BmAyFb285APiLBBdCZhXrUbeF8-x-pllFtqeFrHldou6w9Pf8Qu1lkYBc2iCUK-JHjr961s3PehETcesBSyZhXrUbk424yfhqxNZ2k424yfhqxNZ2eFrHldT3lrX_kYBc2i5BmAyFb285APiLBBdCZhXrUbk424yfhqxNZ2eFrHld5TK5YVf8Qu1lkYBc2iCUK-JHjr961s3PehETcesBSy_ySp-S36XPWOJHoWFpkYBc2iCUK-JHjr961s3PehETcesBSyZhXrUbC476WjhqxNZ2C476WjhqxNZ2CX3AiW9FC0Q6mtmnAurY-0xzUfffQYTeIy6aZhXrUbC476WjhqxNZ2CX3AiWQyZyYGWlY7UmmtmnAuTeIy6ajr961sCtb2srrY-0xzUfffQYZhXrUbbNW25RhqxNZ2bNW25RhqxNZ2dwN7xfr8DNdSJonn-PAPBJiK7C4sB0xpSB7jZhXrUbbNW25RhqxNZ2dwN7xfin5ZAEvG3QyvJonn-PxpSB7jjr961suO3l-C-vAkkgGbEAq3hqxNZ2GbEAq3hqxNZ2mTyT7yB9YUWDmtmnAujZku5ewuKFC20lP52wGbEAq3hqxNZ2mTyT7yC6wKc6MAL9RumtmnAu0lP52wjr961sTXTLyP1MbJ0rU-VkVbit2X6IfDeucwZhXrUbMjeDvphqxNZ2MjeDvphqxNZ2eFrHldDHfTbdkYBc2i5BmAyFb285APiLBBdCZhXrUbMjeDvphqxNZ2eFrHldKcUoIIf8Qu1lkYBc2iCUK-JHjr961s3PehETcesBSyZhXrUb5in6ZZhqxNZ25in6ZZhqxNZ2eFrHldlHc3vAkYBc2i5BmAyFb285APiLBBdCZhXrUb5in6ZZhqxNZ2eFrHldASICp_f8Qu1lkYBc2iCUK-JHjr961s3PehETcesBSyTslZn8hqxNZ2TslZn8hqxNZ2MT8OZMOBrDBSkYBc2iDJdWBYicI0AXnM2Sfj6qGuv9TslZn8hqxNZ2MT8OZMYTcwlFqMgvxgkYBc2i6qGuv9jr961sz4Mmu4_XIAwxHmCcPBZhXrUbk424yfHVenHjk424yfHVenHjdwN7xfSLvQvDJonn-PAPBJiK7C4sB0xpSB7jZhXrUbk424yfHVenHjdwN7xfCwXVXBvG3QyvJonn-PxpSB7jjr961suO3l-C-vAkkgbNW25RHVenHjbNW25RHVenHjmTyT7yvv0wwXmtmnAujZku5ewuKFC20lP52wbNW25RHVenHjmTyT7yH_8Y81MAL9RumtmnAu0lP52wjr961sTXTLyP1MbJ0rU-VkVbit2X6IfDeucwZhXrUbyXVQzoHVenHjyXVQzoHVenHjeFrHldPJ4chakYBc2i5BmAyFb285APiLBBdCZhXrUbyXVQzoHVenHjeFrHldZuO697f8Qu1lkYBc2iCUK-JHjr961s3PehETcesBSyZhXrUbGbEAq3HVenHjGbEAq3HVenHjCX3AiWPCqwXMmtmnAurY-0xzUfffQYTeIy6aZhXrUbGbEAq3HVenHjCX3AiWN5pINLWlY7UmmtmnAuTeIy6ajr961sCtb2srrY-0xzUfffQYZhXrUba1HUMdHVenHja1HUMdHVenHjeFrHldp5Xq2mkYBc2i5BmAyFb285APiLBBdCZhXrUba1HUMdHVenHjeFrHldM0BiSYf8Qu1lkYBc2iCUK-JHjr961s3PehETcesBSyZhXrUblADxshHVenHjlADxshHVenHjeFrHldizsGvJkYBc2i5BmAyFb285APiLBBdCZhXrUblADxshHVenHjeFrHldkCtYLTf8Qu1lkYBc2iCUK-JHjr961s3PehETcesBSyZhXrUbX5xKsIHVenHjX5xKsIHVenHjeFrHld2Sk-xqkYBc2i5BmAyFb285APiLBBdCZhXrUbX5xKsIHVenHjeFrHldJVCFdMf8Qu1lkYBc2iCUK-JHjr961s3PehETcesBSyqVPwmh13tr0IqVPwmh13tr0ImTyT7y1e6IC-mtmnAujZku5ewuKFC20lP52wqVPwmh13tr0ImTyT7yZCbKZxMAL9RumtmnAu0lP52wjr961sTXTLyP1MbJ0rU-VkVbit2X6IfDeucwZhXrUbC476Wj13tr0IC476Wj13tr0IeFrHldF-0uHbkYBc2i5BmAyFb285APiLBBdCZhXrUbC476Wj13tr0IeFrHld-NoUtnf8Qu1lkYBc2iCUK-JHjr961s3PehETcesBSyZhXrUbyXVQzo13tr0IyXVQzo13tr0ICX3AiWxoCnI2mtmnAurY-0xzUfffQYTeIy6aZhXrUbyXVQzo13tr0ICX3AiWtVoRKXWlY7UmmtmnAuTeIy6ajr961sCtb2srrY-0xzUfffQY_ySp-S36XPWOLjExKQ4-FEp1UxPlvx55JwR9hPzELTTeIy6ajr961sCtb2srrY-0xzUfffQYZhXrUbSkTcFT13tr0ISkTcFT13tr0IeFrHldnHzsbNkYBc2i5BmAyFb285APiLBBdCZhXrUbSkTcFT13tr0IeFrHldOUi9rQf8Qu1lkYBc2iCUK-JHjr961s3PehETcesBSyZhXrUbP9ujXw13tr0IP9ujXw13tr0IdwN7xf3trFcxJonn-PAPBJiK7C4sB0xpSB7jZhXrUbP9ujXw13tr0IdwN7xfCr_OsYvG3QyvJonn-PxpSB7jjr961suO3l-C-vAkkgZhXrUbwjVgae13tr0IwjVgae13tr0IeFrHldNU0IV8kYBc2i5BmAyFb285APiLBBdCZhXrUbwjVgae13tr0IeFrHldeeYNyPf8Qu1lkYBc2iCUK-JHjr961s3PehETcesBSyZhXrUb6x4z6K13tr0I6x4z6K13tr0IeFrHldxLMNWEkYBc2i5BmAyFb285APiLBBdCZhXrUb6x4z6K13tr0IeFrHldeY5KBdf8Qu1lkYBc2iCUK-JHjr961s3PehETcesBSyZhXrUbqVPwmhEw0KKAqVPwmhEw0KKACX3AiWH37bawmtmnAurY-0xzUfffQYTeIy6aZhXrUbqVPwmhEw0KKACX3AiWLgZleUWlY7UmmtmnAuTeIy6ajr961sCtb2srrY-0xzUfffQYZhXrUbC476WjEw0KKAC476WjEw0KKAdwN7xflx3jBxJonn-PAPBJiK7C4sB0xpSB7jZhXrUbC476WjEw0KKAdwN7xfjMDdtGvG3QyvJonn-PxpSB7jjr961suO3l-C-vAkkgqs2DS1Ew0KKAqs2DS1Ew0KKAmTyT7yRb1VstmtmnAujZku5ewuKFC20lP52wqs2DS1Ew0KKAmTyT7yIiYFRAMAL9RumtmnAu0lP52wjr961sTXTLyP1MbJ0rU-VkVbit2X6IfDeucwZhXrUbGbEAq3Ew0KKAGbEAq3Ew0KKAeFrHldUSzGM9kYBc2i5BmAyFb285APiLBBdCZhXrUbGbEAq3Ew0KKAeFrHld8ciIJrf8Qu1lkYBc2iCUK-JHjr961s3PehETcesBSyZhXrUbhSeokeEw0KKAhSeokeEw0KKAeFrHldecl2bGkYBc2i5BmAyFb285APiLBBdCZhXrUbhSeokeEw0KKAeFrHld2ia2Hgf8Qu1lkYBc2iCUK-JHjr961s3PehETcesBSyRSNUDxEw0KKARSNUDxEw0KKAMT8OZMuPrNSbkYBc2iDJdWBYicI0AXnM2Sfj6qGuv9RSNUDxEw0KKAMT8OZMM43zsdqMgvxgkYBc2i6qGuv9jr961sz4Mmu4_XIAwxHmCcPBZhXrUbb0tmEhEw0KKAb0tmEhEw0KKAeFrHldv6gVgXkYBc2i5BmAyFb285APiLBBdCZhXrUbb0tmEhEw0KKAeFrHldf1FrN3f8Qu1lkYBc2iCUK-JHjr961s3PehETcesBSyZhXrUbWeGXBtEw0KKAWeGXBtEw0KKAeFrHldHs4VGFkYBc2i5BmAyFb285APiLBBdCZhXrUbWeGXBtEw0KKAeFrHldB5gaLDf8Qu1lkYBc2iCUK-JHjr961s3PehETcesBSybNW25RFh8ycabNW25RFh8ycamTyT7yYU9hvVmtmnAujZku5ewuKFC20lP52wbNW25RFh8ycamTyT7yVAUuF7MAL9RumtmnAu0lP52wjr961sTXTLyP1MbJ0rU-VkVbit2X6IfDeucwZhXrUbyXVQzoFh8ycayXVQzoFh8ycaeFrHldxxysZWkYBc2i5BmAyFb285APiLBBdCZhXrUbyXVQzoFh8ycaeFrHldOpg_8rf8Qu1lkYBc2iCUK-JHjr961s3PehETcesBSyZhXrUba1HUMdFh8ycaa1HUMdFh8ycaeFrHldB6FitNkYBc2i5BmAyFb285APiLBBdCZhXrUba1HUMdFh8ycaeFrHldRRXUHjf8Qu1lkYBc2iCUK-JHjr961s3PehETcesBSyNRNaqmxYqzHnNRNaqmxYqzHnmTyT7yRXnMaumtmnAujZku5ewuKFC20lP52wNRNaqmxYqzHnmTyT7yWU_9w_MAL9RumtmnAu0lP52wjr961sTXTLyP1MbJ0rU-VkVbit2X6IfDeucw_ySp-S36XPWOLjExKQ4-FEp1UxPlvx55JwR9Gj2SvTTXTLyP1MbJ0rU-VkVbit2X6IfDeucwZhXrUbqs2DS1D2hivtqs2DS1D2hivteFrHldAW3YOZkYBc2i5BmAyFb285APiLBBdCZhXrUbqs2DS1D2hivteFrHldV7BX1jf8Qu1lkYBc2iCUK-JHjr961s3PehETcesBSyZhXrUbP9ujXwD2hivtP9ujXwD2hivteFrHldAZ9IjBkYBc2i5BmAyFb285APiLBBdCZhXrUbP9ujXwD2hivteFrHldq7V0Xrf8Qu1lkYBc2iCUK-JHjr961s3PehETcesBSysX720ZD2hivtsX720ZD2hivtMT8OZMqILYrTkYBc2iDJdWBYicI0AXnM2Sfj6qGuv9sX720ZD2hivtMT8OZMtIq0MEqMgvxgkYBc2i6qGuv9jr961sz4Mmu4_XIAwxHmCcPBZhXrUb9co490D2hivt9co490D2hivteFrHldXHUsZpkYBc2i5BmAyFb285APiLBBdCZhXrUb9co490D2hivteFrHldPLW6Nyf8Qu1lkYBc2iCUK-JHjr961s3PehETcesBSyZhXrUbZwZxzZD2hivtZwZxzZD2hivteFrHld7D3rzUkYBc2i5BmAyFb285APiLBBdCZhXrUbZwZxzZD2hivteFrHldXQ2yc9f8Qu1lkYBc2iCUK-JHjr961s3PehETcesBSyZhXrUbbNW25RJk0HrYbNW25RJk0HrYeFrHldwSCw13kYBc2i5BmAyFb285APiLBBdCZhXrUbbNW25RJk0HrYeFrHldOdNSY_f8Qu1lkYBc2iCUK-JHjr961s3PehETcesBSySkTcFTJk0HrYSkTcFTJk0HrYmTyT7y8SihjRmtmnAujZku5ewuKFC20lP52wSkTcFTJk0HrYmTyT7yhSAMoVMAL9RumtmnAu0lP52wjr961sTXTLyP1MbJ0rU-VkVbit2X6IfDeucwZhXrUbT8grJqJk0HrYT8grJqJk0HrYeFrHldhnf3_QkYBc2i5BmAyFb285APiLBBdCZhXrUbT8grJqJk0HrYeFrHldYvJa89f8Qu1lkYBc2iCUK-JHjr961s3PehETcesBSyZhXrUbTslZn8Jk0HrYTslZn8Jk0HrYeFrHldnWY-1bkYBc2i5BmAyFb285APiLBBdCZhXrUbTslZn8Jk0HrYeFrHldgvS8yuf8Qu1lkYBc2iCUK-JHjr961s3PehETcesBSyGbEAq3SupRBYGbEAq3SupRBYmTyT7yirPvlKmtmnAujZku5ewuKFC20lP52wGbEAq3SupRBYmTyT7yA0qWZeMAL9RumtmnAu0lP52wjr961sTXTLyP1MbJ0rU-VkVbit2X6IfDeucwZhXrUbMjeDvpSupRBYMjeDvpSupRBYeFrHldl6QxaHkYBc2i5BmAyFb285APiLBBdCZhXrUbMjeDvpSupRBYeFrHldmajfGKf8Qu1lkYBc2iCUK-JHjr961s3PehETcesBSyZhXrUb5in6ZZSupRBY5in6ZZSupRBYeFrHld4SBxjukYBc2i5BmAyFb285APiLBBdCZhXrUb5in6ZZSupRBYeFrHldCFbdH3f8Qu1lkYBc2iCUK-JHjr961s3PehETcesBSyTslZn8SupRBYTslZn8SupRBYMT8OZMkYOg2kkYBc2iDJdWBYicI0AXnM2Sfj6qGuv9TslZn8SupRBYMT8OZMGBXL6BqMgvxgkYBc2i6qGuv9jr961sz4Mmu4_XIAwxHmCcPBZhXrUbeF8-x-SupRBYeF8-x-SupRBYeFrHldLnfp7ykYBc2i5BmAyFb285APiLBBdCZhXrUbeF8-x-SupRBYeFrHld4rT9Lzf8Qu1lkYBc2iCUK-JHjr961s3PehETcesBSyZhXrUbNRNaqmSupRBYNRNaqmSupRBYeFrHldGsCwLmkYBc2i5BmAyFb285APiLBBdCZhXrUbNRNaqmSupRBYeFrHldr1I5r5f8Qu1lkYBc2iCUK-JHjr961s3PehETcesBSyyXVQzoOvO4qMyXVQzoOvO4qMmTyT7yHd_u4vmtmnAujZku5ewuKFC20lP52wyXVQzoOvO4qMmTyT7y-NXXFxMAL9RumtmnAu0lP52wjr961sTXTLyP1MbJ0rU-VkVbit2X6IfDeucw_ySp-S36XPWOLjExKQ4-FEp1UxPlvx55JwR92EN0iVTXTLyP1MbJ0rU-VkVbit2X6IfDeucwZhXrUbqs2DS1OvO4qMqs2DS1OvO4qMeFrHldIHNrFZkYBc2i5BmAyFb285APiLBBdCZhXrUbqs2DS1OvO4qMeFrHldhDsByDf8Qu1lkYBc2iCUK-JHjr961s3PehETcesBSyZhXrUbP9ujXwOvO4qMP9ujXwOvO4qMeFrHldAaBJ-jkYBc2i5BmAyFb285APiLBBdCZhXrUbP9ujXwOvO4qMeFrHlduCpGRvf8Qu1lkYBc2iCUK-JHjr961s3PehETcesBSysX720ZOvO4qMsX720ZOvO4qMMT8OZMqHXPyxkYBc2iDJdWBYicI0AXnM2Sfj6qGuv9sX720ZOvO4qMMT8OZM9La-30qMgvxgkYBc2i6qGuv9jr961sz4Mmu4_XIAwxHmCcPBZhXrUb9co490OvO4qM9co490OvO4qMeFrHldUFD9dtkYBc2i5BmAyFb285APiLBBdCZhXrUb9co490OvO4qMeFrHld_RpDQNf8Qu1lkYBc2iCUK-JHjr961s3PehETcesBSy_ySp-S36XPWOLjExKQ4-FEp1UxPlvx55JwR9",
     "days": "53,231,417,528,736,786,875,1104,1471,1571",
     "at": [
-     "78-120,144-187,233-253,278-298,322-364,368-373,442-484,553-574,598-662,687-708,744-765,788-831,900-942,966-1008,1033-1075",
-     "1112-1154,1178-1242,1267-1309,1334-1376,1400-1442,1479-1521,1545-1565"
+     "78-120,144-187,233-253,278-298,322-364,368-373,442-484,553-574,598-662,687-708,744-765,788-831,900-942,966-1008,1033-1075,1112-1154,1178-1242,1267-1309,1334-1376,1400-1442,1479-1521,1545-1565",
+     "54-77,254-277,418-441,529-552,663-686,876-899,1009-1032,1076-1098,1243-1266,1310-1333,1443-1465"
     ],
     "other": {
-     "ab-3": "54-77,121-143,254-277,299-321,485-507,943-965,1106-1111,1155-1177,1243-1266,1310-1333,1377-1399,1443-1465,1473-1478,1522-1544",
-     "ohne-kind": "33-53,211-232",
-     "kein-kinderangebot": "7,9-32,188-210,374-441,508-552,575-597,663-686,709-730,736,738-743,766-787,832-899,1009-1032,1076-1098,1104,1471,1571"
+     "ab-3": "121-143,299-321,485-507,943-965,1106-1111,1155-1177,1377-1399,1522-1544",
+     "ohne-kind": "33-53,211-232,397-417,508-528,766-787,855-875",
+     "kein-kinderangebot": "7,10-32,188-210,374-396,575-597,709-730,736,738-743,832-854,1104,1471-1478,1571"
     }
    },
    "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
@@ -643,173 +710,33 @@
    "inputHash": "821ea645f29d91da3745d82b2619f4bdeec1763ddaacda7501c19c08ced97212",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T06:20:12+01:00",
+   "checkedAt": "2027-01-01T11:22:44+01:00",
    "changedAt": "2026-12-29T03:29:32+01:00",
    "read": {
-    "whole": "2026-12-29T03:29:32+01:00",
+    "whole": "2027-01-01T09:13:17+01:00",
+    "until": "2028-01-01",
     "excerpt": "2dfa55f25dd76359",
     "lines": "a4AQmhwB7KFT25Qh8iAiP9SD2Lr1t8UqT6N92Lr1t8ys4kb91aUpRn-lBJM8mH6VaLRcqEVAYYJjwpPdeGHRZdD-38bTX2_5ig0-A7rpLl3qvc2xLe1WrAi761AVDduJuM25LAsaXyTb3JJt56wHhmys4kb9uOLsA4IUwW9ubX9miTmH6VaLnsZZqY-Zcs0BoihZEjmH6VaLrPuccmFzuiJCGccV6-GccV6-A06gira4ayc_rJvwrWg0csKzQ45FWWA06gira4ayc_fvdHLqAGHVi9XAjNYOA06gira4ayc_qNwd3NPJnsQdv-OAxsA06gira4ayc_2kNI8tIhRF9UROvLY-A06gira4ayc_6lYQATg0csKzB3ib0N1mXeOv1mXeOvA06gir1HNeOixR731PPJnsQd0Ysac6A06girTgdAhW-WztKKYTl4oQR3UdT2A06gir1HNeOirJvwrWIhRF9UQw3P0sA06girTgdAhWC22rU9PJnsQd0Ysac6A06gir1HNeOiG1uOyNg0csKzQ45FWWA06girTgdAhWG1uOyNIhRF9UQw3P0sA06gir1HNeOivM8LyvYTl4oQXAjNYOA06girTgdAhW2kNI8tg0csKzQ45FWWA06girTgdAhWSzLRMHYTl4oQXAjNYOA06gir1HNeOi0QiXtyPJnsQdv-OAxsA06gir1HNeOi6lYQATIhRF9UROvLY-MlZ3Pvzx6Wff436Eb-3k_rXMdKU-sg-GozGrbv47MpZ1lXRamIgprZORM1eH8hrYgRsbvudigZ9fhNbf_tATwC7Bd7XeQhmEqN3u6fhjnLNdiTQkyz_VMyMDGEy14LPeUJ-V8eiiu77o4iDF36XPWO",
     "at": [
-     "6,13-17,44-48,126,128-132,134-135,137-144",
-     "6,13-17,81-85,123,128-132,134-135,137-144",
-     "6,13-17,49-53,123,128-132,134-135,137-144",
-     "6,13-17,54-58,125,128-132,134-135,137-144",
-     "6,13-17,59-63,124,128-132,134-135,137-144",
-     "6,13-17,86-90,124,128-132,134-135,137-144",
-     "6,13-17,91-95,125,128-132,134-135,137-144",
-     "6,13-17,96-100,122,128-132,134-135,137-144",
-     "6,13-17,101-105,124,128-132,134-135,137-144",
-     "6,13-17,106-110,122,128-132,134-135,137-144",
-     "6,13-17,111-115,123,128-132,134-135,137-144",
-     "6,13-17,116-120,125,128-132,134-135,137-144"
+     "13-17,44-48,121,126,128-144",
+     "13-17,81-85,121,123,128-144",
+     "13-17,49-53,121,123,128-144",
+     "13-17,54-58,121,125,128-144",
+     "13-17,59-63,121,124,128-144",
+     "13-17,86-90,121,124,128-144",
+     "13-17,91-95,121,125,128-144",
+     "13-17,96-100,121-122,128-144",
+     "13-17,101-105,121,124,128-144",
+     "13-17,106-110,121-122,128-144",
+     "13-17,111-115,121,123,128-144",
+     "13-17,116-121,125,128-144"
     ],
     "other": {
      "vorbei": "39-43,66-80,127",
      "kein-kinderangebot": "9"
     }
    },
-   "partsHash": "da9d3a86366471fd2c28f1fcd8eea34cec0654e2d38dac7bbe38c99f92a0d074"
-  },
-  "seite:https://www.die-agb.de/event_listing_category/aktiv-60-plus/": {
-   "events": [
-    {
-     "providerId": "die-agb-duesseldorf",
-     "venueId": "die-agb-duesseldorf",
-     "title": "Café für Alleinerziehende",
-     "summary": "Offener Treffpunkt für alleinerziehende Mütter und Väter zum Austausch und zur Auszeit. Angaben zum Alter der Kinder fehlen.",
-     "category": "treffs-cafes",
-     "topics": [
-      "elterncafe",
-      "elterntreff"
-     ],
-     "format": "regelmaessig",
-     "registration": "ohne-anmeldung",
-     "cost": "kostenlos",
-     "url": "https://www.die-agb.de/event_listing_category/aktiv-60-plus/",
-     "sourceUrl": "https://www.die-agb.de/event_listing_category/aktiv-60-plus/",
-     "availability": {
-      "status": "ohne-anmeldung",
-      "note": "Ohne Anmeldung"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-01-07T10:00",
-        "end": "2027-01-07T12:00"
-       }
-      ]
-     },
-     "verdict": {
-      "kind": "unpassend",
-      "on": "2027-01-01"
-     }
-    },
-    {
-     "providerId": "die-agb-duesseldorf",
-     "venueId": "die-agb-duesseldorf",
-     "title": "Familienfrühstück",
-     "summary": "Gemeinsames Frühstück mit Buffet und Livemusik für Familien, Raum für Begegnung und Austausch.",
-     "category": "treffs-cafes",
-     "topics": [
-      "elterncafe",
-      "elterntreff"
-     ],
-     "format": "einmalig",
-     "registration": "ohne-anmeldung",
-     "cost": "kostenlos",
-     "url": "https://www.die-agb.de/event_listing_category/aktiv-60-plus/",
-     "sourceUrl": "https://www.die-agb.de/event_listing_category/aktiv-60-plus/",
-     "availability": {
-      "status": "ohne-anmeldung",
-      "note": "Ohne Anmeldung angegeben nicht, Anmeldung bei Bedarf prüfen"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-01-10T10:30",
-        "end": "2027-01-10T13:30"
-       }
-      ]
-     },
-     "verdict": {
-      "kind": "unpassend",
-      "on": "2027-01-01"
-     }
-    },
-    {
-     "providerId": "die-agb-duesseldorf",
-     "venueId": "die-agb-duesseldorf",
-     "title": "griffbereitMINI Sprachbildung (Babys im ersten Lebensjahr)",
-     "summary": "Impulse zu alltagsintegrierter Sprachbildung und Mehrsprachigkeit für Familien mit Babys, mit Begleitung beim Übergang in eine Griffbereit-Gruppe.",
-     "category": "krabbel-spielgruppen",
-     "topics": [
-      "eltern-kind-gruppe",
-      "mehrsprachig"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.die-agb.de/event_listing_category/aktiv-60-plus/",
-     "sourceUrl": "https://www.die-agb.de/event_listing_category/aktiv-60-plus/",
-     "age": {
-      "minMonths": 0,
-      "maxMonths": 12
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über Formular"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-01-11T09:00",
-        "end": "2027-01-11T10:30"
-       },
-       {
-        "start": "2027-01-18T09:00",
-        "end": "2027-01-18T10:30"
-       },
-       {
-        "start": "2027-01-25T09:00",
-        "end": "2027-01-25T10:30"
-       }
-      ]
-     },
-     "verdict": {
-      "kind": "neu",
-      "on": "2027-01-01",
-      "since": "2027-01-01"
-     }
-    }
-   ],
-   "inputHash": "9b3cdeee8e06ab0b3d0944a5fc904ddda20c3109f3d053d250bc5419dd5396a9",
-   "model": "haiku",
-   "status": "ok",
-   "checkedAt": "2027-01-01T06:20:12+01:00",
-   "changedAt": "2027-01-01T06:20:12+01:00",
-   "read": {
-    "whole": "2027-01-01T06:20:12+01:00",
-    "until": "2028-01-01",
-    "excerpt": "84058b287920cad7",
-    "lines": "ZC-JL0wB7KFTWPX0euAiP9SDCX3AiWCX3AiWzbTuKuOuuzHGCX3AiWZhXrUbk424yfw6e25Rk424yfw6e25RCX3AiWfx-yJ-mtmnAurY-0xzUfffQYTeIy6aZhXrUbk424yfw6e25RCX3AiW6JHh-n4doqCqmtmnAuTeIy6ajr961sCtb2srrY-0xzUfffQYtwP8au55JwR9wuECyhPSqbxpdsk60V9tMBMpsVxNqoWZQzAiWBXd8fWpRMjBfCKq2CaJkhc7pZhFklEphGNza4ayc_velfpN1HNeOiTgdAhWSyJ3d97y0Sfe5_bAEXCX3AiWCX3AiWIzvQd7mtmnAuCtb2sreQJpm-dwN7xfdwN7xfAkXk2ZJonn-PuO3l-CLGJCMsGVgeJ9SkTcFTmTyT7ymTyT7y0OA0AomtmnAuTXTLyPT8grJqeFrHldeFrHldkkSBlakYBc2i3PehETa1HUMdP9ujXwhSeoke5in6ZZsX720ZRSNUDxTslZn8eFrHldeFrHldXKDdT4kYBc2i3PehETlADxsh9co490b0tmEhMT8OZMMT8OZMXdGJw2kYBc2iz4Mmu4eF8-x-U1-jDXwjVgaet6Voc8eFrHldeFrHldry4PqIkYBc2i3PehETX5xKsIZwZxzZWeGXBtNRNaqmYktgxY6x4z6Kjbce0ojbce0oXqoGQo36XPWO",
-    "days": "33-46",
-    "at": [
-     "59-64",
-     "68-72",
-     "74-78,86-90,103-107"
-    ],
-    "other": {
-     "ab-3": "94-98",
-     "kein-kinderangebot": "3-58"
-    }
-   },
-   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
-   "auto": {
-    "checks": []
-   }
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
   }
  },
  "asked": {
@@ -906,10 +833,43 @@
     "on": "2027-01-01",
     "text": "QDXBbUGK6do9"
    }
+  },
+  "pwf9w81j": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "KDoyToD9mCNv"
+   }
   }
  },
  "pageSearch": {
   "on": "2027-01-01",
   "result": "nirgends"
- }
+ },
+ "disputed": [
+  {
+   "id": "6pjpzske",
+   "unit": "seite:https://www.die-agb.de/termine/",
+   "venueId": "die-agb-duesseldorf",
+   "since": "2027-01-01T09:23:26+01:00",
+   "older": [
+    "06q91wnn",
+    "1zmbyy2g",
+    "2q8bqp82",
+    "5gzbjcld",
+    "6pjpzske",
+    "8ujhmrb8",
+    "ayrnitln",
+    "c231hjw7",
+    "eaac4g4c",
+    "l5l23u68",
+    "la62niah",
+    "m3khukaq",
+    "myw9tcxp",
+    "xbl1eq54",
+    "yi11zlci"
+   ],
+   "askedOn": "2027-01-01",
+   "tries": 0
+  }
+ ]
 }

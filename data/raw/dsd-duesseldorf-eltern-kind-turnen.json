@@ -1,0 +1,166 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://dsd-online.de/fitness/": {
+   "events": [
+    {
+     "providerId": "dsd-duesseldorf-eltern-kind-turnen",
+     "venueId": "dsd-duesseldorf-eltern-kind-turnen-grafenberger-allee-384",
+     "title": "Eltern- und Kindturnen, Gruppe 1 (Fr 15:50–16:35 Uhr)",
+     "summary": "Bewegungsstunde für Kinder, die sicher laufen, bis etwa 4 Jahre, mit Eltern: Geräte-Parcours, erste Turnübungen und Ballspiele. Im Sommer manchmal auf der Platzanlage statt in der Halle.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://dsd-online.de/fitness/",
+     "sourceUrl": "https://dsd-online.de/fitness/",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 48
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "lange Nachrückliste, Anfrage per E-Mail an die Geschäftsstelle"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "15:50",
+      "end": "16:35",
+      "from": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "dsd-duesseldorf-eltern-kind-turnen",
+     "venueId": "dsd-duesseldorf-eltern-kind-turnen-grafenberger-allee-384",
+     "title": "Eltern- und Kindturnen, Gruppe 2 (Fr 16:35–17:15 Uhr)",
+     "summary": "Bewegungsstunde für Kinder, die sicher laufen, bis etwa 4 Jahre, mit Eltern: Geräte-Parcours, erste Turnübungen und Ballspiele. Im Sommer manchmal auf der Platzanlage statt in der Halle.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://dsd-online.de/fitness/",
+     "sourceUrl": "https://dsd-online.de/fitness/",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 48
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "lange Nachrückliste, Anfrage per E-Mail an die Geschäftsstelle"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "16:35",
+      "end": "17:15",
+      "from": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "dsd-duesseldorf-eltern-kind-turnen",
+     "venueId": "dsd-duesseldorf-eltern-kind-turnen-grafenberger-allee-384",
+     "title": "Eltern- und Kindturnen, Gruppe 3 (Fr 17:15–18:00 Uhr)",
+     "summary": "Bewegungsstunde für Kinder, die sicher laufen, bis etwa 4 Jahre, mit Eltern: Geräte-Parcours, erste Turnübungen und Ballspiele. Im Sommer manchmal auf der Platzanlage statt in der Halle.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://dsd-online.de/fitness/",
+     "sourceUrl": "https://dsd-online.de/fitness/",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 48
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "lange Nachrückliste, Anfrage per E-Mail an die Geschäftsstelle"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "17:15",
+      "end": "18:00",
+      "from": "2027-01-01"
+     }
+    }
+   ],
+   "inputHash": "2a7a98a477691a4925c38cc9fcf673516b842fc1035c7d8e973991a655e9a783",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "changedAt": "2027-01-01T09:13:17+01:00",
+   "read": {
+    "whole": "2027-01-01T09:13:17+01:00",
+    "until": "2028-01-01",
+    "excerpt": "924141f5470d4623",
+    "lines": "xlmSvuwB7KFTBKs6Mhkt-SHOd4DqbdiH_8TiQHeKvukd0E2w88EV99IQPdDFLfvTtZZ7f0HxuA8mjrDBLf6pZiSPU9Ly6qbYmmlN0UiBG_mU6QfNF8ndM-RFWafehopn0u6hl6Y-TGCKQ-kfJYJVrNTqn1QmVWRZPbzLgpkLmvZ67KcWdih7QjBbmEfBCLHf98hhYn-mkG12Vo1OX8uJtUnJZ7f0Hx-mkG12THhCZCoxS9C1------oSNe-8dxKOSt",
+    "at": [
+     "9-16,19-21",
+     "9-15,17,19-21",
+     "9-15,18-21"
+    ],
+    "other": {
+     "kein-kinderangebot": "6-8,22-30"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ },
+ "places": [
+  {
+   "id": "dsd-duesseldorf-eltern-kind-turnen-grafenberger-allee-384",
+   "name": "Turnhalle der Gutenbergschule",
+   "address": "Grafenberger Allee 384, 40235 Düsseldorf",
+   "district": "Grafenberg",
+   "geo": {
+    "lat": 51.2407668,
+    "lon": 6.824569
+   },
+   "since": "2027-01-01",
+   "foundOn": "2027-01-01"
+  }
+ ],
+ "asked": {
+  "h8s44xsh": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "K7YHnHsomxia"
+   }
+  },
+  "tsw1n39r": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "K7YHnHsomxia"
+   }
+  },
+  "2lobjrcr": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "K7YHnHsomxia"
+   }
+  }
+ },
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "nirgends"
+ }
+}

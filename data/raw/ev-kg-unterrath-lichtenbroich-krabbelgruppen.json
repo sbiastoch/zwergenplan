@@ -1,21 +1,251 @@
 {
  "version": 2,
  "units": {
+  "seite:https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-unterrath-lichtenbroich/veranstaltungen-fz-unterrath-lichtenbroich/krabbelgruppe-fuer-eltern-und-kinder": {
+   "events": [
+    {
+     "providerId": "ev-kg-unterrath-lichtenbroich-krabbelgruppen",
+     "venueId": "ev-kg-unterrath-lichtenbroich-krabbelgruppen",
+     "title": "Krabbelmäuse – Krabbelgruppe montags (1–3 Jahre)",
+     "summary": "Spiel- und Bewegungsgruppe für Kinder von 1 bis 3 Jahren mit ihren Eltern. Die Kinder knüpfen Kontakte zu Gleichaltrigen und probieren verschiedene Materialien und Spiele aus.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "krabbelgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenfrei",
+     "url": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-unterrath-lichtenbroich/veranstaltungen-fz-unterrath-lichtenbroich/krabbelgruppe-fuer-eltern-und-kinder",
+     "sourceUrl": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-unterrath-lichtenbroich/veranstaltungen-fz-unterrath-lichtenbroich/krabbelgruppe-fuer-eltern-und-kinder",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung per E-Mail bei der Ansprechpartnerin"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "09:30",
+      "end": "11:00",
+      "from": "2027-01-04"
+     }
+    },
+    {
+     "providerId": "ev-kg-unterrath-lichtenbroich-krabbelgruppen",
+     "venueId": "ev-kg-unterrath-lichtenbroich-krabbelgruppen",
+     "title": "Glücksbärchen – Krabbelgruppe dienstags (1–3 Jahre)",
+     "summary": "Spiel- und Bewegungsgruppe für Kinder von 1 bis 3 Jahren mit ihren Eltern. Die Kinder knüpfen Kontakte zu Gleichaltrigen und probieren verschiedene Materialien und Spiele aus.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "krabbelgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenfrei",
+     "url": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-unterrath-lichtenbroich/veranstaltungen-fz-unterrath-lichtenbroich/krabbelgruppe-fuer-eltern-und-kinder",
+     "sourceUrl": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-unterrath-lichtenbroich/veranstaltungen-fz-unterrath-lichtenbroich/krabbelgruppe-fuer-eltern-und-kinder",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung per E-Mail bei der Ansprechpartnerin"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "09:30",
+      "end": "11:00",
+      "from": "2027-01-05"
+     }
+    },
+    {
+     "providerId": "ev-kg-unterrath-lichtenbroich-krabbelgruppen",
+     "venueId": "ev-kg-unterrath-lichtenbroich-krabbelgruppen",
+     "title": "Marienkäfer – Krabbelgruppe mittwochs (1–3 Jahre)",
+     "summary": "Spiel- und Bewegungsgruppe für Kinder von 1 bis 3 Jahren mit ihren Eltern. Die Kinder knüpfen Kontakte zu Gleichaltrigen und probieren verschiedene Materialien und Spiele aus.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "krabbelgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenfrei",
+     "url": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-unterrath-lichtenbroich/veranstaltungen-fz-unterrath-lichtenbroich/krabbelgruppe-fuer-eltern-und-kinder",
+     "sourceUrl": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-unterrath-lichtenbroich/veranstaltungen-fz-unterrath-lichtenbroich/krabbelgruppe-fuer-eltern-und-kinder",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung per E-Mail bei der Ansprechpartnerin"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "09:30",
+      "end": "11:00",
+      "from": "2027-01-06"
+     }
+    },
+    {
+     "providerId": "ev-kg-unterrath-lichtenbroich-krabbelgruppen",
+     "venueId": "ev-kg-unterrath-lichtenbroich-krabbelgruppen",
+     "title": "Wirbelwinde – Krabbelgruppe donnerstags (1–3 Jahre)",
+     "summary": "Spiel- und Bewegungsgruppe für Kinder von 1 bis 3 Jahren mit ihren Eltern. Die Kinder knüpfen Kontakte zu Gleichaltrigen und probieren verschiedene Materialien und Spiele aus.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "krabbelgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenfrei",
+     "url": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-unterrath-lichtenbroich/veranstaltungen-fz-unterrath-lichtenbroich/krabbelgruppe-fuer-eltern-und-kinder",
+     "sourceUrl": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-unterrath-lichtenbroich/veranstaltungen-fz-unterrath-lichtenbroich/krabbelgruppe-fuer-eltern-und-kinder",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung per E-Mail bei der Ansprechpartnerin"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "09:30",
+      "end": "11:00",
+      "from": "2027-01-07"
+     }
+    },
+    {
+     "providerId": "ev-kg-unterrath-lichtenbroich-krabbelgruppen",
+     "venueId": "ev-kg-unterrath-lichtenbroich-krabbelgruppen",
+     "title": "Quatschfrösche – Krabbelgruppe freitags (1–3 Jahre)",
+     "summary": "Spiel- und Bewegungsgruppe für Kinder von 1 bis 3 Jahren mit ihren Eltern. Die Kinder knüpfen Kontakte zu Gleichaltrigen und probieren verschiedene Materialien und Spiele aus.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "krabbelgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenfrei",
+     "url": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-unterrath-lichtenbroich/veranstaltungen-fz-unterrath-lichtenbroich/krabbelgruppe-fuer-eltern-und-kinder",
+     "sourceUrl": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-unterrath-lichtenbroich/veranstaltungen-fz-unterrath-lichtenbroich/krabbelgruppe-fuer-eltern-und-kinder",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung per E-Mail bei der Ansprechpartnerin"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "09:30",
+      "end": "11:00",
+      "from": "2027-01-08"
+     }
+    }
+   ],
+   "inputHash": "6b6eeaf529464de1671b96e0003109e9ae9c261842c85cff19879bbd3798f18b",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "changedAt": "2027-01-01T09:31:03+01:00",
+   "read": {
+    "whole": "2027-01-01T09:31:03+01:00",
+    "until": "2028-01-01",
+    "excerpt": "19b0b0d2410a7923",
+    "lines": "nKc_8zwB7KFTLq63cMjX8n05pPKSLiuTQ3_vjWul0N2Vnuk8PbZfjCA1IMpI_cO-sdmRY3H4JqVNGdpV6meuvK4mNKXj9oPAXXWFJVU9z-xRqXG5-gFmFWpS85XzHS7Fk25mWTS5cEwTSTc2EMVG6_Ml7s-dnGG3HdetHAiAMSwh2K",
+    "at": [
+     "12-16,20-25",
+     "12-15,17,20-25",
+     "12-15,17,20-25",
+     "12-15,18,20-25",
+     "12-15,19-25"
+    ]
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  },
   "kandidaten": {
    "events": [],
-   "inputHash": "4d7c9063e75f3766ed1cfb50c3d994206ef03dea54a3ba6e23f032b779e98115",
+   "inputHash": "5dd3e6d4e8de5258680186026ccb3d3409c3b18581db89ebdc4d940cb62f3281",
    "model": "ohne-eingabe",
    "status": "keine-termine",
-   "checkedAt": "2027-01-01T03:02:19+01:00",
+   "checkedAt": "2027-01-01T11:22:44+01:00",
    "changedAt": "2026-12-28T23:04:11+01:00",
    "sources": [],
    "read": {
-    "whole": "2026-12-28T23:04:11+01:00",
-    "excerpt": "9a8e280f9441e565",
+    "whole": "2027-01-01T09:31:03+01:00",
+    "until": "2028-01-01",
+    "excerpt": "1c0f02a55b445b3d",
     "lines": "------",
     "at": []
    },
-   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
   }
+ },
+ "asked": {
+  "qrazz7yb": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "1d1GemuZzIxX"
+   }
+  },
+  "h6m63hnk": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "1d1GemuZzIxX"
+   }
+  },
+  "dvsr8cxt": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "1d1GemuZzIxX"
+   }
+  },
+  "s1bb0ufl": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "1d1GemuZzIxX"
+   }
+  },
+  "xrcccopq": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "1d1GemuZzIxX"
+   }
+  }
+ },
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "nirgends"
  }
 }

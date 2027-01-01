@@ -1,5 +1,5 @@
 import { type ChildProcess, spawn, spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -79,7 +79,13 @@ const isHeld = (dir: string) => existsSync(holderFile(dir)) && pgidOf(dir) > 0;
 /** Lebt die Gruppe noch? (process-group.ts: negative Zahl = Gruppe) */
 const alive = (pgid: number) => processAlive(-pgid);
 const watchdogFile = (dir: string, pgid: number) => join(dir, `heavy.watchdog.${pgid}`);
-const watchdogPid = (dir: string, pgid: number) => Number(readFileSync(watchdogFile(dir, pgid), "utf8"));
+/** Auch diese Datei gibt es vor ihrem Inhalt; die PID 0 daraus gälte für immer als lebendig */
+async function watchdogPid(dir: string, pgid: number): Promise<number> {
+  const file = watchdogFile(dir, pgid);
+  const pid = () => (existsSync(file) ? Number(readFileSync(file, "utf8")) : 0);
+  await until(() => pid() > 0);
+  return pid();
+}
 const tryLock = (dir: string) =>
   spawnSync("node", [HEAVY, "sh", "-c", "exit 0"], { env: env(dir, "0"), encoding: "utf8" });
 
@@ -147,8 +153,7 @@ describe("heavy.ts", () => {
     const h = holder(dir, "sleep 30 & wait");
     await until(() => isHeld(dir));
     const pgid = pgidOf(dir);
-    await until(() => existsSync(watchdogFile(dir, pgid)));
-    const watchdog = watchdogPid(dir, pgid);
+    const watchdog = await watchdogPid(dir, pgid);
     h.kill("SIGKILL");
     await until(() => !alive(pgid));
     expect(tryLock(dir).status).toBe(0);
@@ -158,17 +163,21 @@ describe("heavy.ts", () => {
 
   it("nach normalem Ende beendet sich der Wächter selbst (Review ef36c19, m4)", async () => {
     const dir = lockDir();
-    const h = holder(dir, "sleep 0.2");
+    // Der Lauf endet erst, wenn der Wächter da ist, und auf sein Ende hört der Test von Anfang an: Mit `sleep 0.2` war
+    // er auf einem ausgelasteten Rechner vorher vorbei, und der Test wartete vergeblich (Pflege, 2027-01-01)
+    const go = join(dir, "go");
+    const h = holder(dir, `until [ -f '${go}' ]; do sleep 0.05; done`);
+    const ended = new Promise((r) => h.on("exit", r));
     await until(() => isHeld(dir));
     const pgid = pgidOf(dir);
-    await until(() => existsSync(watchdogFile(dir, pgid)));
-    const watchdog = watchdogPid(dir, pgid);
-    await new Promise((r) => h.on("exit", r));
-    await until(() => !processAlive(watchdog));
+    const watchdog = await watchdogPid(dir, pgid);
+    writeFileSync(go, "");
+    await ended;
+    await until(() => !processAlive(watchdog), 10_000);
     expect(existsSync(watchdogFile(dir, pgid))).toBe(false);
     // wie der Fall darüber: Kindprozesse und Wächter brauchen unter der Last paralleler E2E-Läufe länger als 5 s
     // (Stop-Gate, 2026-10-31, Plan 0059)
-  }, 15_000);
+  }, 20_000);
 
   it("reicht Argumente an `sh -c` unverändert durch (Arch-Review Etappe 4, M1)", () => {
     const r = spawnSync("node", [HEAVY, "sh", "-c", 'printf "%s|" "$@"', "e2e", "--project=pixel-7", "a b"], {
@@ -180,14 +189,15 @@ describe("heavy.ts", () => {
 
   it("ignoriert die Gruppe SIGINT und SIGTERM: nach der Frist SIGKILL, danach ist die Gruppe leer (M2)", async () => {
     const dir = lockDir();
-    const h = holder(dir, 'trap "" INT TERM; sleep 30');
+    // ohne Wächter: Er räumte die Gruppe sonst auch dann ab, wenn `heavy.ts` selbst kein SIGKILL schickte
+    const h = holder(dir, 'trap "" INT TERM; sleep 30', { ZP_NO_WATCHDOG: "1" });
     await until(() => isHeld(dir));
     const pgid = pgidOf(dir);
     const exited = new Promise<number>((resolve) => h.on("exit", () => resolve(Date.now())));
     h.kill("SIGTERM");
     await exited;
-    // heavy.ts endet erst, wenn die Gruppe leer ist
-    expect(alive(pgid)).toBe(false);
+    // heavy.ts endet mit dem SIGKILL; bis der Kernel ihn zustellt, vergeht unter Last ein Moment
+    await until(() => !alive(pgid));
   }, 15_000);
 
   it("ein verschachtelter Aufruf unter der Sperre läuft direkt, ohne sich auszusperren (M3)", () => {

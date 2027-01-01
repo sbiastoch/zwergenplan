@@ -1,0 +1,168 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://hellerhofer-sportverein.de/fit-und-fun/kinderturnen/": {
+   "events": [
+    {
+     "providerId": "hellerhofer-sv",
+     "venueId": "hellerhofer-sv",
+     "title": "Eltern-Kind-Turnen (2–3 Jahre) – Dienstag 16–17 Uhr",
+     "summary": "Bewegungsspaß für Kinder von 2 bis 3 Jahren zusammen mit einem Elternteil, mit viel Körperkontakt und Bewegungsabläufen. Vorher Probetraining mit dem Trainer absprechen.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://hellerhofer-sportverein.de/fit-und-fun/kinderturnen/",
+     "sourceUrl": "https://hellerhofer-sportverein.de/fit-und-fun/kinderturnen/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Probetraining vorher mit dem Trainer absprechen"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "16:00",
+      "end": "17:00",
+      "from": "2027-01-05",
+      "skipHolidays": true
+     }
+    },
+    {
+     "providerId": "hellerhofer-sv",
+     "venueId": "hellerhofer-sv",
+     "title": "Eltern-Kind-Turnen (2–3 Jahre) – Mittwoch 17–18 Uhr",
+     "summary": "Bewegungsspaß für Kinder von 2 bis 3 Jahren zusammen mit einem Elternteil, mit viel Körperkontakt und Bewegungsabläufen. Vorher Probetraining mit dem Trainer absprechen.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://hellerhofer-sportverein.de/fit-und-fun/kinderturnen/",
+     "sourceUrl": "https://hellerhofer-sportverein.de/fit-und-fun/kinderturnen/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Probetraining vorher mit dem Trainer absprechen"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "17:00",
+      "end": "18:00",
+      "from": "2027-01-06",
+      "skipHolidays": true
+     }
+    },
+    {
+     "providerId": "hellerhofer-sv",
+     "venueId": "hellerhofer-sv",
+     "title": "Eltern-Kind-Turnen (2–3 Jahre) – Donnerstag 16–17 Uhr",
+     "summary": "Bewegungsspaß für Kinder von 2 bis 3 Jahren zusammen mit einem Elternteil, mit viel Körperkontakt und Bewegungsabläufen. Vorher Probetraining mit dem Trainer absprechen.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://hellerhofer-sportverein.de/fit-und-fun/kinderturnen/",
+     "sourceUrl": "https://hellerhofer-sportverein.de/fit-und-fun/kinderturnen/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Probetraining vorher mit dem Trainer absprechen"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "16:00",
+      "end": "17:00",
+      "from": "2027-01-07",
+      "skipHolidays": true
+     }
+    }
+   ],
+   "inputHash": "f3da830947c48eb1f7a65b19e153430145b0e7fcb3ad94a674db5e3588860384",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "changedAt": "2027-01-01T09:13:17+01:00",
+   "read": {
+    "whole": "2027-01-01T09:13:17+01:00",
+    "until": "2028-01-01",
+    "excerpt": "d17a0cf32402bb7c",
+    "lines": "r5NFLkwB7KFTn2IpgPow_H0P-tehfGkNcIbyM0AckSBkHybO31mI_vAqx10xiH_8Tivun4KnOxDyatVaPFmXfIaBA7MnU4BE8yV7mLfIaBA72QDFC_YTm2HtOxDyaty-M6O8TcWkGP2QDFC_HAHevTOxDyatfOkmHEKRTl6EOsNmCHMQtpEY7zTZPzJLtOajwRMq6EBkHybOAvySOW7zTZPzoRY88xK6J3cfBdG6v2ZYA0l12LjXQUzwPhiIFFARLOU60x2lqkj0h5FFARLOU60x2lVIYRzlHhS980cHKx1ODjEhJLjMHutMqxGHPNow_H0PxYMsx3pCJZdlfg7DGUow_H0PghvId1rsIXj3Wn-gy9ZNsFqMAGcv0w1-XsqkknJYS48qTlaZm3DYNi-NdQrEDd09DjMn2wsJPHkuoiWHhHO1zl_5ay9SLbkdzeTDLX3iPvrIPbZfjCwPNo55zfd-E2GlWp44rG_bUNoKVxmxmzKVDOOZk4uCjEXwhgs3Fi6q2uka7Tow_H0PHavVExtJ1-jeOJLhA083bAudVCPJsZMl7s-daXUvIx9iT88NuKYFGSELaV9agI0sRz",
+    "at": [
+     "6-9,12-15,19,50-53",
+     "6-9,12-13,16,19,50-53",
+     "6-9,12-13,17-19,50-53"
+    ],
+    "other": {
+     "ab-3": "20-28",
+     "kein-kinderangebot": "74-76"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ },
+ "asked": {
+  "29mdge1q": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "VkAL12PGZ7lP"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "VkAL12PGZ7lP"
+   }
+  },
+  "8s2tt3gp": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "VkAL12PGZ7lP"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "VkAL12PGZ7lP"
+   }
+  },
+  "q7uzt9nw": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "VkAL12PGZ7lP"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "VkAL12PGZ7lP"
+   }
+  }
+ },
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "nirgends"
+ }
+}

@@ -8,10 +8,10 @@ import type { AdmissionKind } from "../lib/admission.ts";
 import type { AppealInput, Ruling } from "../lib/appeal.ts";
 import type { CallRecord, Extractor } from "../lib/extract.ts";
 import type { Judge, JudgeInput } from "../lib/judge.ts";
-import { RawEvent } from "../lib/raw.ts";
+import { ProviderRaw, RawEvent } from "../lib/raw.ts";
 import { okOutcome, unitOfInput } from "../lib/test-events.ts";
 import type { Admit, Appeal } from "./admission.ts";
-import { readPreviousOffers, readRaw } from "./files.ts";
+import { readPreviousOffers, readRaw, writeRaw } from "./files.ts";
 import { runNightly } from "./nightly.ts";
 import { fakeFetch } from "./test-fetch.ts";
 
@@ -20,6 +20,8 @@ const PROVIDER = "familientreff-beispiel";
 const HAND = "https://example.org/familientreff/programm";
 const AUTO = "https://example.org/familientreff/neu";
 const AUTO_2 = "https://example.org/familientreff/neu-2";
+const LIBRARY = "stadtbibliothek-beispiel";
+const AUTO_LIBRARY = "https://example.org/bibliothek/neu";
 const DETAIL = "https://example.org/familientreff/kurs/1";
 const UNIT_HAND = `seite:${HAND}`;
 const UNIT_AUTO = `seite:${AUTO}`;
@@ -74,13 +76,13 @@ const call = (step: CallRecord["step"], result: CallRecord["result"] = "ok"): Ca
   result,
 });
 
-type Answer = AdmissionKind | { kind: AdmissionKind; known?: number };
+type Answer = AdmissionKind | { kind: AdmissionKind; known?: number; twin?: string };
 interface Night {
   /** Tage nach der ersten Nacht */
   day: number;
   hand?: RawEvent[];
   auto?: RawEvent[];
-  /** Urteil der ersten Instanz je Titel, ohne Angabe `neu`; `fehler`: sie antwortet nicht */
+  /** Urteil der ersten Instanz je Titel, ohne Angabe `neu`, mit Gegenstück `fremd`; `fehler`: sie antwortet nicht */
   first?: Record<string, Answer> | "fehler" | "limit";
   second?: Record<string, Ruling> | "fehler" | "limit";
   /** Text der Seiten; ein anderer lässt sie neu lesen */
@@ -89,6 +91,8 @@ interface Night {
   reread?: boolean;
   /** was die zweite angehängte Seite nennt (`world(AUTO_2)`) */
   auto2?: RawEvent[];
+  /** was die angehängte Seite der Bibliothek nennt (`world(AUTO_LIBRARY)`) */
+  library?: RawEvent[];
   /** beim Lesen dieser Seite ist das Nutzungslimit erreicht */
   limit?: string;
   /** eigene Seite, die `auto` je Angebot verlinkt; `gestoert`: heute 503 */
@@ -99,7 +103,10 @@ interface Night {
   unread?: string;
 }
 
-/** Ein Netz mit einer Seite von Hand und einer selbst angehängten; jede Nacht mit eigenen Attrappen */
+/**
+ * Ein Netz mit einer Seite von Hand und einer selbst angehängten, nebenan die Bibliothek; jede Nacht mit eigenen
+ * Attrappen
+ */
 function world(...more: string[]) {
   const root = mkdtempSync(join(tmpdir(), "zp-aufnahme-"));
   dirs.push(root);
@@ -108,10 +115,13 @@ function world(...more: string[]) {
   copyFileSync(new URL("offers.json", FIXTURES), join(dataDir, "offers.json"));
   const entries = parse(readFileSync(new URL("providers.yaml", FIXTURES), "utf8")) as Array<{
     id: string;
+    venues: Array<{ geo: object }>;
     programme: object[];
   }>;
-  const pages = [AUTO, ...more].map((url) => ({ url, kind: "html", use: "termine", auto: START }));
-  entries.find((p) => p.id === PROVIDER)?.programme.push(...pages);
+  const [home, library] = [PROVIDER, LIBRARY].map((id) => entries.find((p) => p.id === id));
+  for (const url of [AUTO, ...more])
+    (url === AUTO_LIBRARY ? library : home)?.programme.push({ url, kind: "html", use: "termine", auto: START });
+  for (const v of library?.venues ?? []) v.geo = home?.venues[0]?.geo ?? v.geo;
   writeFileSync(join(dataDir, "providers.yaml"), stringify(entries));
 
   async function night(o: Night) {
@@ -120,6 +130,8 @@ function world(...more: string[]) {
     const asked: string[][] = [];
     const appealed: AppealInput[] = [];
     const own: string[][] = [];
+    const twins: string[] = [];
+    const neighbors: string[] = [];
     const read: string[] = [];
     const gate: JudgeInput[] = [];
     const extractor: Extractor = async (input) => {
@@ -128,18 +140,22 @@ function world(...more: string[]) {
       if (unit === `seite:${o.unread}`) return { outcome: { kind: "fehler", reason: "kaputt" }, calls: [] };
       if (unit === `seite:${o.limit}`) return { outcome: { kind: "abort", abort: "limit" }, calls: [] };
       if (unit === `seite:${AUTO_2}`) return { outcome: okOutcome(o.auto2 ?? []), calls: [] };
+      if (input.provider.id === LIBRARY)
+        return { outcome: okOutcome(unit === `seite:${AUTO_LIBRARY}` ? (o.library ?? []) : []), calls: [] };
       return { outcome: okOutcome(unit === UNIT_AUTO ? (o.auto ?? [klang]) : (o.hand ?? [treff])), calls: [] };
     };
     const admit: Admit = async (input) => {
       asked.push(input.candidates.map((c) => c.title));
       own.push((input.own ?? []).map((c) => c.title));
+      twins.push(...input.candidates.flatMap((c) => (c.twins ?? []).map((t) => `${c.title} = ${t.provider}`)));
+      neighbors.push(...input.neighbors.map((n) => n.title));
       if (o.first === "fehler")
         return { outcome: { kind: "fehler", reason: "kaputt" }, calls: [call("admission", "error")] };
       if (o.first === "limit")
         return { outcome: { kind: "abort", abort: "limit" }, calls: [call("admission", "abort")] };
       const { first = {} } = o;
       const admissions = input.candidates.map((c) => {
-        const a = first[c.title] ?? "neu";
+        const a = first[c.title] ?? (c.twins ? "fremd" : "neu");
         return { reason: "Test", ...(typeof a === "string" ? { kind: a } : a) };
       });
       return { outcome: { kind: "ok", admissions }, calls: [call("admission")] };
@@ -178,21 +194,26 @@ function world(...more: string[]) {
           ? { url, art: "html", ok: true, text: "Klangwiese, mittwochs 14:00 Uhr", ms: 1 }
           : { url, art: "html", ok: false, reason: "HTTP 503", ms: 1, klasse: "voruebergehend" },
       freeDays: async () => ({}),
-      only: [PROVIDER],
+      only: more.includes(AUTO_LIBRARY) ? [PROVIDER, LIBRARY] : [PROVIDER],
       ...(o.reread ? { reread: [PROVIDER] } : {}),
       judge,
       admission: { admit, appeal },
     });
     expect(report.build.errors).toEqual([]);
-    const offers =
-      readPreviousOffers(join(dataDir, "offers.json"))?.offers.filter((x) => x.providerId === PROVIDER) ?? [];
+    const at = (id: string) =>
+      readPreviousOffers(join(dataDir, "offers.json"))?.offers.filter((x) => x.providerId === id) ?? [];
+    const offers = at(PROVIDER);
     const units = readRaw(join(dataDir, "raw"), PROVIDER)?.units ?? {};
     const verdicts = Object.fromEntries(units[UNIT_AUTO]?.events.map((e) => [e.title, e.verdict]) ?? []);
     const ids = Object.fromEntries(offers.map((x) => [x.title, x.id]));
     const costs = readFileSync(join(dataDir, "kosten.csv"), "utf8").trimEnd().split("\n");
-    return { costs, report, ids, titles: Object.keys(ids).sort(), units, verdicts, asked, own, appealed, read, gate };
+    const titles = Object.keys(ids).sort();
+    const raw = (id: string) => readRaw(join(dataDir, "raw"), id);
+    return { costs, report, ids, at, raw, titles, units, verdicts, asked, own, twins, neighbors, appealed, read, gate };
   }
-  return { night };
+  /** Stand eines anderen Anbieters, den dieser Lauf nicht abruft */
+  const others = (id: string, raw: ProviderRaw) => writeRaw(join(dataDir, "raw"), id, raw);
+  return { night, others };
 }
 
 describe("Aufnahme im Nachtlauf (Plan 0098, P3)", () => {
@@ -214,6 +235,132 @@ describe("Aufnahme im Nachtlauf (Plan 0098, P3)", () => {
     expect(two.asked).toEqual([["Matschbande"]]);
     expect(two.ids["Klangwiese"]).toBe(one.ids["Klangwiese"]);
     expect(two.titles).toContain("Matschbande");
+  });
+
+  describe("Derselbe Kurs bei einem anderen Anbieter (Plan 0101, Nachtrag 3)", () => {
+    /** Kurse der Bibliothek an einem Ort ohne Lage, von einer Seite ohne `auto`: Dort urteilt kein Richter */
+    const atLibrary = (...events: RawEvent[]): ProviderRaw => {
+      const page = "https://example.org/bibliothek/termine";
+      const venueId = `${LIBRARY}-ort-haus`;
+      const own = { providerId: LIBRARY, venueId, url: page, sourceUrl: page };
+      return ProviderRaw.parse({
+        version: 2,
+        units: {
+          [`seite:${page}`]: {
+            events: events.map((e) => ({ ...e, ...own })),
+            inputHash: "h",
+            model: "haiku",
+            status: "ok",
+            checkedAt: `${START}T03:00:00+02:00`,
+            changedAt: `${START}T03:00:00+02:00`,
+          },
+        },
+        places: [
+          { id: venueId, name: "Haus", address: "Nebenweg 1", since: START, reason: "kein-treffer", lastTry: START },
+        ],
+      });
+    };
+
+    it("sieht der Richter auch, wenn ihn der andere erst heute nennt, und nur an dem Angebot, dem er gleicht", async () => {
+      const { night, others } = world();
+      await night({ day: 0, auto: [matsch] });
+      others(LIBRARY, atLibrary(klang, matsch));
+      // das gezeigte Angebot ist auch fällig, weicht dem fremden aber nicht
+      const older = { ...matsch, age: { minMonths: 12, maxMonths: 36 } };
+      const two = await night({ day: 1, version: "2", auto: [older, klang], first: { Klangwiese: "fremd" } });
+      expect(two.asked).toEqual([["Matschbande", "Klangwiese"]]);
+      expect(two.twins).toEqual([`Klangwiese = ${LIBRARY}`]);
+      expect(two.titles).toEqual(["Matschbande", "Offener Krabbeltreff"]);
+    });
+
+    it("kommt in die App, sobald der andere ihn nicht mehr hat", async () => {
+      const { night, others } = world();
+      others(LIBRARY, atLibrary(klang));
+      const one = await night({ day: 0, first: { Klangwiese: "fremd" } });
+      expect([one.twins, one.titles]).toEqual([[`Klangwiese = ${LIBRARY}`], ["Offener Krabbeltreff"]]);
+      expect(one.verdicts["Klangwiese"]?.against).toBe(one.at(LIBRARY)[0]?.id);
+      expect((await night({ day: 1 })).asked).toEqual([]);
+      others(LIBRARY, atLibrary());
+      // die erste Nacht ohne ihn zählt den Vorstand noch mit
+      await night({ day: 2 });
+      const four = await night({ day: 3 });
+      expect([four.asked, four.twins]).toEqual([[["Klangwiese"]], []]);
+      expect(four.titles).toContain("Klangwiese");
+    });
+
+    /** derselbe Kurs, von der angehängten Seite der Bibliothek gelesen */
+    const fromLibrary = (e: RawEvent): RawEvent => {
+      const own = { providerId: LIBRARY, venueId: `${LIBRARY}-zentrum`, url: AUTO_LIBRARY, sourceUrl: AUTO_LIBRARY };
+      return { ...e, ...own };
+    };
+
+    it("nehmen ihn zwei in derselben Nacht auf, sieht der zweite den ersten", async () => {
+      const { night } = world(AUTO_LIBRARY);
+      const one = await night({ day: 0, library: [fromLibrary(klang)] });
+      expect([one.twins, one.titles]).toEqual([[`Klangwiese = ${PROVIDER}`], ["Klangwiese", "Offener Krabbeltreff"]]);
+      const [theirs] = one.raw(LIBRARY)?.units[`seite:${AUTO_LIBRARY}`]?.events ?? [];
+      expect(theirs?.verdict).toMatchObject({ kind: "fremd", against: one.ids["Klangwiese"] });
+    });
+
+    it("nennt ihn der erste heute nicht mehr, ist er für den zweiten neu", async () => {
+      const { night } = world(AUTO_LIBRARY);
+      await night({ day: 0 });
+      const library = [fromLibrary(klang), fromLibrary(matsch)];
+      const two = await night({ day: 1, version: "2", auto: [matsch], library });
+      expect(two.twins).toEqual([`Matschbande = ${PROVIDER}`]);
+      expect(two.at(LIBRARY).map((x) => x.title)).toEqual(["Klangwiese"]);
+    });
+
+    it("nimmt der Richter den einen heute zurück, steht er dem anderen nicht im Weg", async () => {
+      const { night } = world(AUTO_LIBRARY);
+      const one = await night({ day: 0 });
+      const again = fromLibrary({ ...klang, title: "Klangwiese (Kurs 2)" });
+      const second = { Klangwiese: { kind: "falsch", reason: "fällt aus" } as const };
+      // die Nachprüfung ist fällig, und weil die Seite Neues nennt, kommt sie vor der Bibliothek dran
+      const two = await night({ day: 31, version: "2", auto: [klang, matsch], library: [again], second });
+      expect(two.report.admissions?.flatMap((a) => a.withdrawn ?? [])).toEqual([one.ids["Klangwiese"]]);
+      expect([two.twins, two.at(LIBRARY).map((x) => x.title)]).toEqual([[], ["Klangwiese (Kurs 2)"]]);
+    });
+
+    it("zieht er beim selben Anbieter auf eine andere Seite um, hat er kein Gegenstück und behält seine ID", async () => {
+      const { night, others } = world();
+      others(LIBRARY, atLibrary(klang));
+      const byHand = event("Klangwiese", "14:00", HAND);
+      const one = await night({ day: 0, hand: [treff, byHand], auto: [matsch] });
+      const two = await night({ day: 1, handVersion: "2", version: "2", hand: [treff], auto: [matsch, klang] });
+      expect([two.asked, two.twins]).toEqual([[["Klangwiese"]], []]);
+      expect(two.ids["Klangwiese"]).toBe(one.ids["Klangwiese"]);
+    });
+
+    it("Nachbarn sind die von heute, und ein `fremd` gegen einen gilt, solange es ihn gibt", async () => {
+      const { night, others } = world();
+      const singkreis = event("Singkreis", "14:00", HAND);
+      others(LIBRARY, atLibrary(singkreis));
+      const one = await night({ day: 0, auto: [matsch] });
+      // nicht mehr der Vorstand der Bibliothek
+      expect(one.neighbors).toEqual(["Singkreis"]);
+      const against = one.at(LIBRARY)[0]?.id ?? "";
+      const first = { Klangwiese: { kind: "fremd", twin: against } } as const;
+      const two = await night({ day: 1, version: "2", auto: [matsch, klang], first });
+      expect(two.verdicts["Klangwiese"]?.against).toBe(against);
+      others(LIBRARY, atLibrary());
+      await night({ day: 2, version: "2", auto: [matsch, klang] });
+      expect((await night({ day: 3, version: "2", auto: [matsch, klang] })).titles).toContain("Klangwiese");
+    });
+
+    it("strittige Angebote zählen nicht: Sie können bald gehen", async () => {
+      const { night, others } = world();
+      others(LIBRARY, atLibrary(klang));
+      const [there] = (await night({ day: 0, auto: [matsch] })).at(LIBRARY);
+      if (!there) throw new Error("Angebot fehlt");
+      const since = `${START}T03:00:00+02:00`;
+      const unit = `seite:${there.sourceUrl}`;
+      const disputed = [{ id: there.id, unit, venueId: there.venueId, since, older: [], tries: 0, askedOn: START }];
+      others(LIBRARY, { ...atLibrary(), disputed });
+      const two = await night({ day: 1, version: "2", auto: [matsch, klang] });
+      expect(two.at(LIBRARY).map((x) => x.id)).toEqual([there.id]);
+      expect([two.asked, two.twins]).toEqual([[["Klangwiese"]], []]);
+    });
   });
 
   it("ohne Richter: Die neue Seite wartet, eine bekannte bleibt beim Stand der Vornacht", async () => {

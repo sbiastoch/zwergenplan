@@ -1,0 +1,293 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://bella-familie.de/baby-und-kinderkurse/": {
+   "events": [
+    {
+     "providerId": "bella-und-familie",
+     "venueId": "bella-und-familie",
+     "title": "Babymassage nach Leboyer (ca. 2–6 Monate), Freitag 9:00",
+     "summary": "Sanfte indische Babymassage, die Bindung und Entspannung unterstützt; Mama und Papa können abwechselnd massieren. Handtuch oder Babydecke, bequeme Kleidung und Massageöl mitbringen.",
+     "category": "babykurse",
+     "topics": [
+      "babymassage"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "95 €",
+     "url": "https://bella-familie.de/baby-und-kinderkurse/",
+     "sourceUrl": "https://bella-familie.de/baby-und-kinderkurse/",
+     "age": {
+      "minMonths": 2,
+      "maxMonths": 6
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung per E-Mail"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "09:00",
+      "end": "10:00",
+      "from": "2027-01-15",
+      "until": "2027-04-09",
+      "except": [
+       "2027-02-19",
+       "2027-03-26",
+       "2027-04-02"
+      ]
+     }
+    },
+    {
+     "providerId": "bella-und-familie",
+     "venueId": "bella-und-familie",
+     "title": "Babyfitness I (3.–5. Monat), Dienstag 12:00",
+     "summary": "Bewegungs- und Spielangebote für Babys, die Sinne und Motorik anregen; dazu Tipps zum Tragen, Drehen und Füttern und Austausch unter Eltern. Bequeme Kleidung und Wechselkleidung mitbringen.",
+     "category": "bewegung",
+     "topics": [
+      "fitness-mit-baby",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "je 130 €",
+     "url": "https://bella-familie.de/baby-und-kinderkurse/",
+     "sourceUrl": "https://bella-familie.de/baby-und-kinderkurse/",
+     "age": {
+      "minMonths": 3,
+      "maxMonths": 5
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung per E-Mail"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "12:00",
+      "end": "13:00",
+      "from": "2027-01-12",
+      "until": "2027-07-27",
+      "except": [
+       "2027-01-19",
+       "2027-02-09",
+       "2027-03-20",
+       "2027-03-23",
+       "2027-05-18",
+       "2027-05-25"
+      ]
+     }
+    },
+    {
+     "providerId": "bella-und-familie",
+     "venueId": "bella-und-familie",
+     "title": "Babyfitness II (6.–8. Monat), Dienstag 10:30",
+     "summary": "Bewegungs- und Spielangebote für Babys, die Sinne und Motorik anregen; dazu Tipps zum Tragen, Drehen und Füttern und Austausch unter Eltern. Bequeme Kleidung und Wechselkleidung mitbringen.",
+     "category": "bewegung",
+     "topics": [
+      "fitness-mit-baby",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "je 130 €",
+     "url": "https://bella-familie.de/baby-und-kinderkurse/",
+     "sourceUrl": "https://bella-familie.de/baby-und-kinderkurse/",
+     "age": {
+      "minMonths": 6,
+      "maxMonths": 8
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung per E-Mail"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "10:30",
+      "end": "11:30",
+      "from": "2027-01-12",
+      "until": "2027-07-27",
+      "except": [
+       "2027-01-19",
+       "2027-02-09",
+       "2027-03-20",
+       "2027-03-23",
+       "2027-05-18",
+       "2027-05-25"
+      ]
+     }
+    },
+    {
+     "providerId": "bella-und-familie",
+     "venueId": "bella-und-familie",
+     "title": "Babyfitness III (9.–11. Monat), Dienstag 09:00",
+     "summary": "Bewegungs- und Spielangebote für Babys, die Sinne und Motorik anregen; dazu Tipps zum Tragen, Drehen und Füttern und Austausch unter Eltern. Bequeme Kleidung und Wechselkleidung mitbringen.",
+     "category": "bewegung",
+     "topics": [
+      "fitness-mit-baby",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "je 130 €",
+     "url": "https://bella-familie.de/baby-und-kinderkurse/",
+     "sourceUrl": "https://bella-familie.de/baby-und-kinderkurse/",
+     "age": {
+      "minMonths": 9,
+      "maxMonths": 11
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung per E-Mail"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "09:00",
+      "end": "10:00",
+      "from": "2027-01-12",
+      "until": "2027-07-27",
+      "except": [
+       "2027-01-19",
+       "2027-02-09",
+       "2027-03-20",
+       "2027-03-23",
+       "2027-05-18",
+       "2027-05-25"
+      ]
+     }
+    }
+   ],
+   "inputHash": "9ae4c9e9129963d38e746a2da8764ffe111a7d7e2f041f1a6afbce2fb51446dc",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "changedAt": "2027-01-01T10:01:45+01:00",
+   "read": {
+    "whole": "2027-01-01T10:01:45+01:00",
+    "until": "2028-01-01",
+    "excerpt": "fe73bb1569a84484",
+    "lines": "INqk7QwB7KFTRPWblDuV6myI3_Dm1cBL5pQJbb9YLGUCk4jLYkU5-ObfoT1432er5YJ0Z4lpzCM4-jaMotfLlxd8MCcRFK5c8SRaTP-eI0_qhMgk8pS-8e7d3uA4gmh_prK9AVIxiuq-9QU1CjruO3tJvr_a0xkNtxBGdjavd3M8u60sloTGoSsV_Vkrj1Z72WOWTXAjOIi_Dv6pBW4WhkK-oK4GOCYAVSNZquCEdgAkdubV8hs2XLJqAuejnozDux0hbxX2_dVcy-mEn8brcJSq_0hMgk8pz7GH-Vh8LPMqi9KCqzwLyhiMzcn5jGMBrGrSwVXABZ0FdxaLq25sesGMNlyNq-9QU1QfdlBA0bApMQynDdi518mNqdOHDF_tGYKYXJVqCE2YGLFMSzSTmOg2oLujSW_ZGGpHjM_59W8sGjwzE-lOmB9hGfM2tV_n_72DrERrAjOIi_dsUWgZ4WhkK-i2by4AwTSTc2Bbo49MGhTVnxY_lycshxI2crKah1Z5zLdMRVJhphqlMlTVmCp0cmhSMTYOYtDEIiej8pf1tOZZI9OzHu4DNpwAhcBtoWgzA2bwIHS0gw3rPCb_6IlGbYZa9tl1MA0jmmPDlJBGdjavIk9rxP1rXqHzqLKtgFAjOIi_6RDOwr4WhkK-klKul3yXkANb2HiSqOL1xXJl8dO-aQ6IdGFnkBwNS7kWUPA9WYxV4v4ZBBsE1MHH4dexTiIZL1AcFEmd0hFp0DL7BZcnpLZ3aeJXamjPqswgA_X9nO5fBDY17bQefvOHDF_tfao4s2iHazFWXwQ4XKyZ2ZuFSoVwmftY7nzFnlAYpRHotD7mlimvmkB7MhphVVv3ik6y6EHda38ZPqBGpCx6AjOIi_NNApV6wTSTc20bAlXesyfVVA2ukb6G5uA-V-pWQXEaKKEoYuRLGKDg1TRlr6UVJmRrjyKZT4KcTqK5JnaAvUkplx2kknmLi6ioQQQvQdqX5ek3irKUOHDF_tBUwgx9F56IaUjM_59WiBAqBlAjOIi_N7xApw4WhkK-LJMKRTaMotfLE_EQZEg0OrRmoIjXwb95hK4lOHuBdQp12UmQnM9lbhJzm1dH2tFdtdhiY06I2hvsqUO3sF6vw3MB2ZTHZziOOHDF_teCW43yl4RU34YINXkqsySnZrdsP52RYINXkq_EVbSz5_bAEXa38ZPqQtJW_YAjOIi_NNApV6wTSTc20bAlXesyfVVAlxd8MCfGzkR59FJo5uyMykC850f6HnAjOIi_hkKCt2Y2DRgHtY7nzFrQktThgIfkWY2Ah1IurqfZcbXjXPpceAy1Z4Pf9FN9iFClB5oP2vy8AqfZW-8ssEfU_RBn2g8Avs5B0DUCxDqd1zWXzr0Ki470MKP59kEN-LbKdTI2s8FFb1cNl6cXWBLUBy0ou9BfcNl6cX0HcS7B6QTE34XLQZ0Q-PbZXDJyhmmB9I9OcvEHlFTFo6emZOJMj5bszCwEqMi4QC6_m6kSw9Y4qTrkUDzpSyi2-zImOHDF_tjbEo1HjM_59WtY7nzFAjOIi_18xHZE4WhkK-xEjjekHeUy6N19JoliMfE0TVS2irOEkGavol1B9bSX1f4p_daVkjqtMi3g5NUfONG8kGavolutV-941f4p_daVkjqtMi3g5NUfONG8kGavolS2irOE1f4p_daVkjqtMi3g5NUfONG83513sNHXW85wYjPc8YaVkjqtMi3g5NUfONG8kGavolKSN0D-1f4p_daVkjqtMi3g5NUfONG8kGavolKSN0D-1f4p_daVkjqtMi3g5NUfONG8",
+    "at": [
+     "17-39",
+     "40-82",
+     "40-82",
+     "40-82"
+    ],
+    "other": {
+     "vorbei": "105-106,133-135,142-144",
+     "ohne-termin": "107,136-141,167-171,191-197,214-215,255-258"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  },
+  "seite:https://bella-familie.de/bewegungskurse/": {
+   "events": [
+    {
+     "providerId": "bella-und-familie",
+     "venueId": "bella-und-familie",
+     "title": "Rückbildungskurs mit Baby (Mittwoch 9–10 Uhr)",
+     "summary": "Beckenbodenübungen und Rückbildungsgymnastik, das Baby ist dabei; eine Beschäftigung für das Baby mitbringen. Start frühestens 8 Wochen nach der Geburt, nach Kaiserschnitt 12 Wochen.",
+     "category": "bewegung",
+     "topics": [
+      "rueckbildung",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "Kassenleistung",
+     "url": "https://bella-familie.de/bewegungskurse/",
+     "sourceUrl": "https://bella-familie.de/bewegungskurse/",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung per E-Mail"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "09:00",
+      "end": "10:00",
+      "from": "2027-01-13",
+      "until": "2027-03-24",
+      "except": [
+       "2027-02-10"
+      ]
+     }
+    }
+   ],
+   "inputHash": "7eb3e90a33a77423cfb293998c936bea32cbb276cd158654809877c1a45f1b4a",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "changedAt": "2027-01-01T10:01:45+01:00",
+   "read": {
+    "whole": "2027-01-01T10:01:45+01:00",
+    "until": "2028-01-01",
+    "excerpt": "0b1a06016fb23e9c",
+    "lines": "lgbBgVwB7KFTHeVjNLyKIO4loXobgADpda8C5LuWLGThCV4gCbUPY1tqfS1dD2bElBLjJzW7cwfvcaI5Qce-NhHWM2cgMDSM3t_xiH7__mTR8cCsAHVT7zqYq-9QU1SwG_Jykf8zs1zC8Be6sFHdsWBGdjavm17T1_nkTYIE_TH4glXkiUp-07hCn8AZT0NQy0v_CNAjOIi_Dv6pBW4WhkK-NeegTmwTSTc2gicp-yleko1ApGgNwu7OmPXaUo9jYJq-9QU1IRmoobkf8zs1zC8Be6sFHdsW9YuH_9BGdjavIj2hZ0_TH4gl2PM6E6LwHB4PYhDOfMcziO2oYhDOfMarfWCHAjOIi_Dv6pBW4WhkK-NeegTmwTSTc2quCEdgsSCZzgrEOL14dzhkq2MWgzWS1_rbcweDjl9aIYtDHAq-9QU1SwG_Jykf8zs1eFHKIhBGdjav3ZVX-65bjxubAjOIi_TqJIl94WhkK-lE-YQcgw1sHWk8FidmwTSTc2TfnR64LjJzW7rpLBOhDoem1_5Dc4bEG44Y7Rack6GUq-9QU1kf8zs17nxJR1As9Juh-6sHk_jUzM7g_TH4glQRgPFMAjOIi_fEhQcp4WhkK-YzM1aoMCQcCbgRcFg6gw1sHWk8FidmwTSTc2nOKcXUrJWAMGZ7EFIucwfvca70-kv6D7KWdF2gXQU7ueDnCH51iv6b4Q3llVCGkxb8v_VNidhvhWgzGSaX_Tq_P6JSW5_wQ86ts4-T_nTRKzq-9QU1kf8zs1As9JuhBGdjavSwXV0w_TH4gligOi6xAjOIi_hHEweVDjiXEw7zLczucjMq99a1v_nx7r17rqACTvIpwTSTc249tXipd29JulhHEweV1Aucuig4AftvS2irOEkGavol1B9bSX1f4p_daVkjqtMi3g5NUfONG8kGavolutV-941f4p_daVkjqtMi3g5NUfONG8kGavolS2irOE1f4p_daVkjqtMi3g5NUfONG83513sNHXW85wYjPc8YaVkjqtMi3g5NUfONG8kGavolKSN0D-1f4p_daVkjqtMi3g5NUfONG8kGavolKSN0D-1f4p_daVkjqtMi3g5NUfONG8",
+    "days": "53,97",
+    "at": [
+     "40-54,59-64"
+    ],
+    "other": {
+     "ohne-kind": "15-39,65-86,113-148",
+     "vorbei": "55-58,87-112"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ },
+ "asked": {
+  "dyqhnris": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "H8UcOWZqgR33"
+   }
+  },
+  "nx5mq9pg": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "H8UcOWZqgR33"
+   }
+  },
+  "4jrp59ot": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "H8UcOWZqgR33"
+   }
+  },
+  "e8g8cv5p": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "H8UcOWZqgR33"
+   }
+  },
+  "7g9vt6is": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "uVr9_1K31vPq"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "uVr9_1K31vPq"
+   }
+  }
+ }
+}

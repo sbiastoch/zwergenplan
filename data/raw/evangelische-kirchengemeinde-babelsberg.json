@@ -5,9 +5,9 @@
    "events": [
     {
      "providerId": "evangelische-kirchengemeinde-babelsberg",
-     "venueId": "evangelische-kirchengemeinde-babelsberg",
+     "venueId": "evangelische-kirchengemeinde-babelsberg-bethlehemsaal",
      "title": "Baby-Kirchenliedersingen (Babys bis 18 Monate)",
-     "summary": "Gemeinsames Singen von Kirchenliedern mit Babys in der Friedrichskirche. Die Gruppe läuft wöchentlich und ist ohne Anmeldung offen.",
+     "summary": "Gemeinsames Singen von Kirchenliedern mit Babys im Bethlehemsaal des Gemeindehauses. Die Gruppe läuft wöchentlich und ist ohne Anmeldung offen.",
      "category": "musik",
      "topics": [
       "singen",
@@ -35,25 +35,27 @@
      }
     }
    ],
-   "inputHash": "14e44ad104f49385f46032b6a6036a456340f7c98e379fc76d126ae45665841c",
+   "inputHash": "5bf4d4de0a8072184e8612f8bb682990d446dfc794056cd8e5c2b51dc453a606",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T03:01:09+01:00",
-   "changedAt": "2026-12-30T12:05:18+01:00",
+   "checkedAt": "2027-01-01T11:50:48+01:00",
+   "changedAt": "2027-01-01T08:10:53+01:00",
    "read": {
-    "whole": "2026-12-30T12:05:18+01:00",
-    "excerpt": "6fbb1c843430ac7c",
+    "whole": "2027-01-01T08:10:53+01:00",
+    "until": "2028-01-01",
+    "excerpt": "f5419388a91ad787",
     "lines": "xpjOEHwB7KFTiTZ6NmrBb-smY4ZK3_2ZmG3urlpC0dfU3_EmtEOL0003ajIXBEz7rEw00Y2NpNWxbZn2OA-CiGRHx-Sevxmi7v0DqRz_ftnqTp-gAjxdmAUwbV3o1wLFxDYvNaMBLepW77qJQfEtJdZl7eYc6ouXGiw2QfhU3dl6sk3zr7Oi5wkyUyogOXaiMlP7U14GHqljh8Ox0nQfEtJdsfx7QX6ouXGiw2QfhU3dl6sk3zr7OifopCRg8wfTuboTfxeh_l3Etf6ouXGiw2QfhU3dl6sk3zr7OiVS0JYqkWZN1xyR2i4CMuuxq8Ur2uo47U4nOkpNgsP1a13r_XyR2VcIMLJV_-88W2WkoD-fUq28sVUm3qeTMhKP2ujeoaWTbTQDxeLY3qeTMhKP2ujeoaWTbTqBdYA93qeTMhKP2ujeoaWTbT-Ffju03qeTMhKP2ujeoaWTbTNS-MRQ-rtXaKYxNMKqv9BwKNPznVw0OXPgIua4ayc_oxjCQholUTx-uoPmySSugVcvOXPgIua4ayc_oxjCQh_LX0DfRsvwHho2yxEbMI3a72or57wuhCB0IWCPJxiHL2P1q_5jK3CVwBbr3_ayPA1fc6YOIQ9nqxCt93RkxMyR2i4CMuuxq81XR70JhR9OXtGwWsmr0RbPnLyR2i4CMuuxq8659EcNrFX7mclYpBC2j3N8BayR2i4CMuuxq883-rt_CPOR6DcevCqQH6stkWyR2i4CMuuxq866nVkgP9augo9w6SuoMqtvM4yR2i4CMuuxq8-Ha2TxMqtvM4wDW3LRCxmp1qVZrq0IhCB0IWCPJxiHL2P1q_5jK3CVwBbr3_ayPA1fc6YOIQ9nqxCtwWf65VolUTx-wJba5cPznVw04sIVqd_LX0DfPFSHRQSugVcvlVWklawg5icT1XR70JrFX7mcwg5icT659EcNCPOR6Dwg5icT83-rt_RsvwHhwg5icT66nVkgfsGwrjwg5icT-Ha2Tx7U4nOkwg5icTUr2uo4",
     "at": [
      "31-32"
     ],
     "other": {
      "ab-3": "20-24,33-35",
-     "ohne-kind": "14-15",
-     "ohne-termin": "16-18"
-    }
+     "ohne-kind": "13-15",
+     "ohne-termin": "16-19"
+    },
+    "doubts": 1
    },
-   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
   }
  }
 }

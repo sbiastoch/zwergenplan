@@ -1,0 +1,178 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.familienzentrum-zirndorf.de/krabbelgruppen": {
+   "events": [
+    {
+     "providerId": "familienzentrum-zirndorf",
+     "venueId": "familienzentrum-zirndorf",
+     "title": "Montagskrabbler (Krabbelgruppe, Montagvormittag)",
+     "summary": "Offene Spielrunde für Babys und Kleinkinder mit gemeinsamem Singen und Austausch für Eltern. Eltern bringen für ihr Kind Frühstücksbox und Kindergetränk mit.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "krabbelgruppe",
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "price": "Heißgetränke für Eltern gegen kleinen Unkostenbeitrag",
+     "url": "https://www.familienzentrum-zirndorf.de/krabbelgruppen",
+     "sourceUrl": "https://www.familienzentrum-zirndorf.de/krabbelgruppen",
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "09:00",
+      "end": "11:00",
+      "from": "2027-01-04"
+     }
+    }
+   ],
+   "inputHash": "775b8963dca5e587d4c2f50324d3f0cf15cbe2db34b428a3667d587762cc2ba1",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "changedAt": "2027-01-01T10:01:45+01:00",
+   "read": {
+    "whole": "2027-01-01T10:01:45+01:00",
+    "until": "2028-01-01",
+    "excerpt": "8c4ecb9fb80cb3f1",
+    "lines": "XxUQ0wwB7KFTrZzdtdMl7s-daQLbpVrZzdtd078oUJQdWqFa4I2NyzkG5UpBisnfqBgoLNl8XfkdLcA20CW7GFWxNzhVHJ8z4iMwuLnlQRAUd1AmbOcH6rDCd1AmbOkQkrBVcH6rDCd1AmbOkQkrBVcH6rDCd1AmbOkQkrBVcH6rDC__ocYnZhNg7m9iT88NuKYFGSnQBtwNz2Dopd",
+    "at": [
+     "7-11"
+    ],
+    "other": {
+     "fremd": "12-18"
+    },
+    "doubts": 1
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  },
+  "seite:https://www.familienzentrum-zirndorf.de/kopie-home": {
+   "events": [
+    {
+     "providerId": "familienzentrum-zirndorf",
+     "venueId": "familienzentrum-zirndorf",
+     "title": "Neues StillCafé (Mamas, Papas und Babys)",
+     "summary": "Gemütliche Runde für Mamas, Papas und ihre Babys zum Austausch untereinander. Ohne Anmeldung.",
+     "category": "treffs-cafes",
+     "topics": [
+      "stillcafe",
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.familienzentrum-zirndorf.de/kopie-home",
+     "sourceUrl": "https://www.familienzentrum-zirndorf.de/kopie-home",
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "monthly",
+      "nth": 1,
+      "weekday": "WE",
+      "start": "09:00",
+      "from": "2027-01-01",
+      "except": [
+       "2027-01-06"
+      ]
+     }
+    }
+   ],
+   "inputHash": "da736416d484195ff97a253c88c7c387dbae3098fde1ea4d7358dfdb97d806fe",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "changedAt": "2027-01-01T10:01:45+01:00",
+   "read": {
+    "whole": "2027-01-01T10:01:45+01:00",
+    "until": "2028-01-01",
+    "excerpt": "408fba10776655b8",
+    "lines": "IthvJ9wB7KFTPQ3qVUMl7s-daQLbpVjgCTGIbqDzCvc6Z61xxzfaB2rZzdtdWydwr15ypodTu3IIvJJ6N2AWHYSwyaQS8X54cq3W8H56wHhmiOAosju-fjY3nSRVyND8beYVkntYvz2ICwTeApjh9TC753gZI5O_jxfNpeURODHV9szbTuKu8zihVVS_H-L1Gdgx8paBDOfb9mZ3xwkywQc2MtZFs3cH6rDC5lcShTcH6rDCcH6rDCcH6rDCcH6rDC-28lt_cH6rDCcH6rDCcH6rDCcH6rDCcH6rDCutQFLuetHAiAOeXBueEvUo2L3-VvvLy5tORSRawO1bVn3aSf9iT88NuKYFGSnQBtwNz2Dopd",
+    "days": "11,21,26,36",
+    "at": [
+     "31-37"
+    ],
+    "other": {
+     "ohne-kind": "17-30",
+     "kein-kinderangebot": "7-8,14-16,55-57",
+     "ohne-termin": "9-13"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  },
+  "seite:https://www.familienzentrum-zirndorf.de/StillCaf%C3%A9": {
+   "events": [
+    {
+     "providerId": "familienzentrum-zirndorf",
+     "venueId": "familienzentrum-zirndorf",
+     "title": "StillCafé (1. Mittwoch im Monat)",
+     "summary": "Offener Treff mit Frühstück für werdende Eltern, stillende Mütter und Familien mit Babys und Kleinkindern. Dazu Stillberatung und kleine Impulse rund um die erste Zeit mit Kind. Einfach vorbeikommen.",
+     "category": "treffs-cafes",
+     "topics": [
+      "stillcafe",
+      "beratung"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "Frühstück zum kleinen Preis (Betrag nicht genannt)",
+     "url": "https://www.familienzentrum-zirndorf.de/StillCaf%C3%A9",
+     "sourceUrl": "https://www.familienzentrum-zirndorf.de/StillCaf%C3%A9",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Keine Anmeldung genannt, offener Treff"
+     },
+     "schedule": {
+      "kind": "monthly",
+      "nth": 1,
+      "weekday": "WE",
+      "start": "09:30",
+      "end": "11:00",
+      "from": "2027-01-06"
+     }
+    }
+   ],
+   "inputHash": "ac805c469ee2b4b7ff2e3f6e425834240c63beb82b7d1a41ceeb953251da06e1",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "changedAt": "2027-01-01T10:01:45+01:00",
+   "read": {
+    "whole": "2027-01-01T10:01:45+01:00",
+    "until": "2028-01-01",
+    "excerpt": "45958fc6ed257a45",
+    "lines": "VA6q9EwB7KFTfszxVYMl7s-daQLbpVfszxVYgP3rh31LNw8Fn-FTgL8YMZ7pSu7W2BEaWEbvAEM8gjhpe2nDGOHavjTVhJQcNteJZY3XVfNj5uSAM2rZVj_Dl_a_hAeEFVKB1apTlCApjh9TkywQc2guSOmrFmFWpSIOe2hDd1AmbOkQkrBVcH6rDCd1AmbOkQkrBVcH6rDCd1AmbOkQkrBVcH6rDCd1AmbOkQkrBVcH6rDCd1AmbOkQkrBVcH6rDCd1AmbOkQkrBVcH6rDC9iT88NuKYFGSnQBtwNz2Dopd",
+    "days": "25",
+    "at": [
+     "3,7-26"
+    ]
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ },
+ "asked": {
+  "di8qzhim": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "yEvnmA-iDNHE"
+   }
+  },
+  "bziqfd32": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "PzEYqAmMZW00"
+   }
+  }
+ }
+}

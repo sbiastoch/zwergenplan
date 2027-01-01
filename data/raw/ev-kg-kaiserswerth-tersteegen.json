@@ -1,0 +1,65 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-tersteegenstrasse/veranstaltungen-fz-tersteegenstrasse/ev-kirchengemeinde-kaiserswerth-tersteegen-minikirche-1": {
+   "events": [
+    {
+     "providerId": "ev-kg-kaiserswerth-tersteegen",
+     "venueId": "ev-kg-kaiserswerth-tersteegen",
+     "title": "MiniKirche – Gottesdienst für Familien mit Babys und kleinen Kindern",
+     "summary": "Kurzer kindgerechter Gottesdienst (ca. 30 Minuten) mit einfacher, wiederkehrender Liturgie, Liedern und Mitmach-Verkündigung. Keine Anmeldung nötig.",
+     "category": "treffs-cafes",
+     "topics": [
+      "krabbelgottesdienst"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenfrei",
+     "url": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-tersteegenstrasse/veranstaltungen-fz-tersteegenstrasse/ev-kirchengemeinde-kaiserswerth-tersteegen-minikirche-1",
+     "sourceUrl": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-tersteegenstrasse/veranstaltungen-fz-tersteegenstrasse/ev-kirchengemeinde-kaiserswerth-tersteegen-minikirche-1",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Keine Anmeldung erforderlich"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-15T16:00",
+        "end": "2027-01-15T16:30"
+       },
+       {
+        "start": "2027-02-19T16:00",
+        "end": "2027-02-19T16:30"
+       },
+       {
+        "start": "2027-03-12T16:00",
+        "end": "2027-03-12T16:30"
+       }
+      ]
+     }
+    }
+   ],
+   "inputHash": "e11953be6e620e0959644c9bfd64f043cad8225d67168838772a6172b92ba007",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "changedAt": "2027-01-01T09:13:17+01:00",
+   "read": {
+    "whole": "2027-01-01T09:13:17+01:00",
+    "until": "2028-01-01",
+    "excerpt": "86f5555f96f6a1e9",
+    "lines": "CqShqgwB7KFTGy1UOvjX8n05pPKSLiuTQ3_vjWul0N2Vnuk8PbZfjCA1IMpI4rSv1VRgIi9fGSb9vCS4xIUqdn6Y0_N7wQJBFmFWpSRw_A5D7Fk25mWTS5cEwTSTc2Wo252md3tcok8FR6gy1JI8bpMl7s-dnGG3HdetHAiAMSwh2K",
+    "at": [
+     "11-22"
+    ]
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ }
+}

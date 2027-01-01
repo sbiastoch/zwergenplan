@@ -1,0 +1,166 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.sgf1903.de/turnen/sportangebote/kinderkurse": {
+   "events": [
+    {
+     "providerId": "sg-fuerth-1903-turnen",
+     "venueId": "sg-fuerth-1903-turnen",
+     "title": "Eltern-Kind-Turnen (1–4 Jahre) Mo 16:15–17:15",
+     "summary": "Gemeinsames Turnen mit Begleitperson für Kinder von etwa einem bis etwa vier Jahren, mit Bewegungslandschaften und Kinderliedern. Montags dauert die Stunde 60 Minuten in beiden Hallen. Vereinsmitgliedschaft nötig; Kurswechsel sind dreimal im Jahr möglich.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.sgf1903.de/turnen/sportangebote/kinderkurse",
+     "sourceUrl": "https://www.sgf1903.de/turnen/sportangebote/kinderkurse",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Mitgliedschaft und Anmeldung nötig; keine Platzanzeige, Interessentenliste auf der Seite"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "16:15",
+      "end": "17:15",
+      "from": "2027-01-04"
+     }
+    },
+    {
+     "providerId": "sg-fuerth-1903-turnen",
+     "venueId": "sg-fuerth-1903-turnen",
+     "title": "Eltern-Kind-Turnen (1–4 Jahre) Mi 15:30–16:15",
+     "summary": "Gemeinsames Turnen mit Begleitperson für Kinder von etwa einem bis etwa vier Jahren, mit Bewegungslandschaften und Kinderliedern. Mittwochs dauert die Stunde 45 Minuten in der mittleren Halle. Vereinsmitgliedschaft nötig; Kurswechsel sind dreimal im Jahr möglich.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.sgf1903.de/turnen/sportangebote/kinderkurse",
+     "sourceUrl": "https://www.sgf1903.de/turnen/sportangebote/kinderkurse",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Mitgliedschaft und Anmeldung nötig; keine Platzanzeige, Interessentenliste auf der Seite"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "15:30",
+      "end": "16:15",
+      "from": "2027-01-06"
+     }
+    },
+    {
+     "providerId": "sg-fuerth-1903-turnen",
+     "venueId": "sg-fuerth-1903-turnen",
+     "title": "Eltern-Kind-Turnen (1–4 Jahre) Mi 16:30–17:15",
+     "summary": "Gemeinsames Turnen mit Begleitperson für Kinder von etwa einem bis etwa vier Jahren, mit Bewegungslandschaften und Kinderliedern. Mittwochs dauert die Stunde 45 Minuten in der mittleren Halle. Vereinsmitgliedschaft nötig; Kurswechsel sind dreimal im Jahr möglich.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.sgf1903.de/turnen/sportangebote/kinderkurse",
+     "sourceUrl": "https://www.sgf1903.de/turnen/sportangebote/kinderkurse",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Mitgliedschaft und Anmeldung nötig; keine Platzanzeige, Interessentenliste auf der Seite"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "16:30",
+      "end": "17:15",
+      "from": "2027-01-06"
+     }
+    }
+   ],
+   "inputHash": "9c7107e170bbcbb6804340fee2c2f34b8ff9b2c2bf42f8e71596e1c36b3282a8",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "changedAt": "2027-01-01T09:08:02+01:00",
+   "read": {
+    "whole": "2027-01-01T09:08:02+01:00",
+    "until": "2028-01-01",
+    "excerpt": "ed27a963c1cfcc5f",
+    "lines": "_tS1hnwB7KFT7V24qBeDixoABqFH4baKpp9lE85oYheXiLkqqMJSAePbbRaYoVU1ptacZasKY2DRgHFulQDsAd_1Zw1omqCoteh1v3wZh7fLHTjToCmCHSdjv5Al-BxLuqpOJ0gMBHCzna0oMl4NvZHmmqUO4Nk8DCE85oYhxoY8fm1YhFhOF5_TXbrbV2A2qgQMv7s-HqD-EiJRU5Jx3BhLY2DRgHS-boUcuB2Vk6d6QMWMFmFWpSg8hUBdeA_7WvJ-Jxzu3IYRhzeX52OhbDi51FK8w8IvJM-cwxE85oYhy5wt7UqKkp4dW5OPHJ0zuwWRDNojj9Y2DRgHGSkNjGuB2Vk6SfF6c4FmFWpSnt7m1Opow7tCJ-Jxzu3IYRhzwlpdRiglS6Js-RgLVzu1x42nDbQJ-EY2DRgHGSkNjGFmFWpSnt7m1O_lXKevGBwmdhPuOqnxweegL4X7oRRvV4rcwa5wNe1VD4wfhLd08day",
+    "days": "15",
+    "at": [
+     "5-24",
+     "5-24",
+     "5-24"
+    ],
+    "other": {
+     "ab-3": "25-74"
+    },
+    "doubts": 3
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ },
+ "asked": {
+  "dgteo5p5": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "dAUNxy2lsTJA"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "dAUNxy2lsTJA"
+   }
+  },
+  "3s5jvoak": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "dAUNxy2lsTJA"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "dAUNxy2lsTJA"
+   }
+  },
+  "vvh4tisg": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "dAUNxy2lsTJA"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "dAUNxy2lsTJA"
+   }
+  }
+ },
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "nirgends"
+ }
+}

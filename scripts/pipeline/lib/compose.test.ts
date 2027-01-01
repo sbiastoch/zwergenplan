@@ -1579,6 +1579,15 @@ describe("compose: Die Seite streicht den heutigen Termin schon am Morgen", () =
     const r = run(reading, answer({ known: { 0: changed("3-4", { schedule: days("10-19T10:00") }) } }));
     expect(r.offers[0]?.event.schedule).toEqual(days("10-05T10:00", "10-19T10:00"));
   });
+
+  it("welche bekannten Termine nach heute der Antwort fehlen, steht für die Rückfrage dabei", () => {
+    const omittedBy = (schedule: RawEvent["schedule"]) =>
+      run(followUp(PAGE, now, [{ event, at: [[3, 4]] }]), answer({ known: { 0: changed("3-4", { schedule }) } }))
+        .offers[0]?.omitted;
+    expect(omittedBy(days("10-19T10:00"))).toEqual(["2026-10-12T10:00"]);
+    // Eine andere Uhrzeit ist eine Änderung, und der heutige fehlt manchmal schon am Morgen
+    expect(omittedBy(days("10-12T11:00", "10-19T10:00"))).toBeUndefined();
+  });
 });
 
 describe("compose: Antworten aus mehreren Teilen", () => {

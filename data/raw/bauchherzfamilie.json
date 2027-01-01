@@ -1,0 +1,111 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.kikudoo.com/bauchherzfamilie": {
+   "events": [
+    {
+     "providerId": "bauchherzfamilie",
+     "venueId": "bauchherzfamilie",
+     "title": "BauchBeutelPo – Fitness mit dem Baby (Jan.–März 2027)",
+     "summary": "Kräftigungs- und Fitnesskurs für Mütter nach der Rückbildung. Das Baby ist dabei: es spielt bei den anderen Babys in der Mitte oder liegt in der Tragehilfe. Zertifizierter Präventionskurs, die Krankenkasse erstattet oft einen Teil.",
+     "category": "bewegung",
+     "topics": [
+      "fitness-mit-baby"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "145,00 €",
+     "url": "https://www.kikudoo.com/bauchherzfamilie/courses/ERv16E",
+     "sourceUrl": "https://www.kikudoo.com/bauchherzfamilie",
+     "availability": {
+      "status": "frei",
+      "note": "Buchen über die Kursseite"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-20T10:15",
+        "end": "2027-01-20T11:15"
+       },
+       {
+        "start": "2027-01-27T10:15",
+        "end": "2027-01-27T11:15"
+       },
+       {
+        "start": "2027-02-03T10:15",
+        "end": "2027-02-03T11:15"
+       },
+       {
+        "start": "2027-02-17T10:15",
+        "end": "2027-02-17T11:15"
+       },
+       {
+        "start": "2027-02-24T10:15",
+        "end": "2027-02-24T11:15"
+       },
+       {
+        "start": "2027-03-03T10:15",
+        "end": "2027-03-03T11:15"
+       },
+       {
+        "start": "2027-03-10T10:15",
+        "end": "2027-03-10T11:15"
+       },
+       {
+        "start": "2027-03-17T10:15",
+        "end": "2027-03-17T11:15"
+       }
+      ]
+     }
+    }
+   ],
+   "inputHash": "fea02e69ebfc46a2c82f4b167579720a22c92091bb45f5e668c3bc8de6cf3ae5",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "changedAt": "2027-01-01T10:01:45+01:00",
+   "read": {
+    "whole": "2027-01-01T10:01:45+01:00",
+    "until": "2028-01-01",
+    "excerpt": "585b3c1b436f6226",
+    "lines": "E_kymgwB7KFTZszNKvicimm-fieruFGf0P41vAxi1GSWUuEjjUU8i8m7_yDhbSft5PE5MT0tp_qXlnMU2rRJDO_CahIqAbDd7B2JX1G-RkzAPnYJJmHua6ChsGxQEZaSJ9KVbSft5PLWK_b-b7FZA-jUVencbSft5P6oh98db7FZA-4fh7qHvAxi1GsAFk1aFLNwaRaQMHbRJ4NcC581WquGt677zWvAxi1G0Bh9DEX7RccY8Mq4UfYkHtiyvAxi1G9yn7tSX7RccYFJQb4jsZnfq2_O7PP6oElOA8J4NcC5GlwePoA9egkOKgQmo3vAxi1G6sHJ9N_tVBsfvAxi1G4MmF7ZvzY9ERAeOLuPahEFXsvAxi1GDourvdvzY9ERJ4NcC585Mj56CR5EQWFJQb4j6oh98dCR5EQWJ4NcC5sZnfq2CR5EQWpnOs_VYkU5-OsZnfq2OZBNaRo0sstVJ4NcC58HFuU7FT5-lCJ4NcC5ZmVwmAFT5-lCJ4NcC5ceGGs0FT5-lCvAxi1GsMv-xq9kW-H9vAxi1GWTN6aQ9kW-H9FJQb4jdDE5WHaJkx8VZE3xXWaEXbI3Js0LJkMUGVfX6T31JNpXsIpIH_V6KdIAwxdGIHlD1jA6IPd6GpOpFOxz72pOcM89nvWqxLJP7SQjLjbeV3bSaGcvDTYkU5-OgxiMABlGzhs0-xyXDrXq7CiRe--qXN2c99PSuB2Vk6hJb6FK01p1qvKOYV6LHpbqp6ORnt8HMt0RMQ8OFb5auvn9VKjmbvkdYyy5VkMl7s-dHe1mKm-mkG12zss_SRjf28LvjE8RfseeXPINrDlJxGK7B9lY853IsX0-vnboWqdEiw9J-ve3pB1sPLEdTytYmQa1hPZF5_FO5y65kekwWOc8YkU5-OUlw3K--xyXDrXWEaSGkwWOc8YkU5-OUlw3K--xyXDrXWEaSGNafqLIhADOvMz38-GntzsWN36T7aH8mQa1hPnpFGeL5y65kekwWOc8hADOvMlZPleztzsWN3Z72js-kwWOc8hADOvMXgNNyORzJP4SvioAml-uzIbuOXPgIuz6M0BEY9QDUkI0_njc5y65kekwWOc8hADOvMXgNNyOjEXwhgI5Qce-QAskCRkwWOc8hADOvMtzsWN3RzJP4SmQa1hPgZXBHx5y65kehADOvMYkU5-OXWEaSGtzsWN3Z72js-mQa1hPZF5_FO5y65kemQa1hPgZXBHx5y65kehADOvMkwWOc8XgNNyOz38-GnHH8vGdkwWOc8hADOvMXgNNyOtzsWN36T7aH8Xtr-FbvzY9ER0DUCxDX7RccYY9QDUkI0_njc5y65keWEQKJKeQJpm-pPMupR5_bAEXpPMupR1HNeOipPMupRFBOV6ztHvcHoaVkjqtluljEa------",
+    "at": [
+     "46-48,68-70,94,173-183"
+    ],
+    "other": {
+     "ohne-kind": "6-9,14-21,30-45,49-67,71-73,78-91,160-167,189-196,213-224",
+     "vorbei": "93,96",
+     "ohne-termin": "10-13,22-29,74-77,150-159,168-172,184-188"
+    },
+    "details": {
+     "https://www.kikudoo.com/bauchherzfamilie/courses/E496VQ": "47DEQpj8",
+     "https://www.kikudoo.com/bauchherzfamilie/courses/E1oyKW": "47DEQpj8",
+     "https://www.kikudoo.com/bauchherzfamilie/courses/EnqVMe": "6cSmmepT",
+     "https://www.kikudoo.com/bauchherzfamilie/courses/W50AzQ": "LUZf2y0e",
+     "https://www.kikudoo.com/bauchherzfamilie/courses/eKBnbW": "5cNpeJeA",
+     "https://www.kikudoo.com/bauchherzfamilie/courses/W6q2XQ": "PY7763DX",
+     "https://www.kikudoo.com/bauchherzfamilie/courses/Q8zlme": "Ji9mseC7",
+     "https://www.kikudoo.com/bauchherzfamilie/courses/ERv16E": "9ihxuNtv",
+     "https://www.kikudoo.com/bauchherzfamilie/courses/E1LMve": "wFHg5eC4",
+     "https://www.kikudoo.com/bauchherzfamilie/courses/QoAV4e": "D70jUvwy",
+     "https://www.kikudoo.com/bauchherzfamilie/courses/eO61XW": "DjbYB88E",
+     "https://www.kikudoo.com/bauchherzfamilie/courses/er26ae": "47DEQpj8",
+     "https://www.kikudoo.com/bauchherzfamilie/courses/QXMgKW": "47DEQpj8",
+     "https://www.kikudoo.com/bauchherzfamilie/courses/Qo8woW": "-_cpE1gf",
+     "https://www.kikudoo.com/bauchherzfamilie/courses/Qw8dmW": "ojsi5ANk"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ },
+ "asked": {
+  "yqo7r6lv": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "PdO-TH4_XIJ9"
+   }
+  }
+ }
+}

@@ -14,10 +14,10 @@ import type { DiscoverState, Erkundung, PflegeErgebnis, Seite } from "./discover
 import { visitedAfter } from "./exploration.ts";
 import { fitIssueList } from "./github-text.ts";
 import { mergeProofUnit } from "./katalog-budget.ts";
-import type { ProviderRaw, UnitState, Verdict } from "./raw.ts";
+import { type ProviderRaw, rawExtracted, type UnitState, type Verdict } from "./raw.ts";
 import type { CrawlResult } from "./site-crawl.ts";
 import { unitsOf } from "./units.ts";
-import { canonicalUrl, normalizeUrl } from "./url.ts";
+import { canonicalUrl, normalizeUrl, withoutSort } from "./url.ts";
 import { asRead } from "./wording.ts";
 
 /** Eine Einheit fällt aus dem Vergleichsstand, wenn sie seit so vielen Kalendertagen `dauerhaft` scheitert (E2, Ziel 3) */
@@ -37,6 +37,26 @@ const REST: Readonly<Partial<Record<PflegeErgebnis, number>>> = {
 };
 
 type Programm = Anbieter["programme"][number];
+
+/**
+ * Wer an der Pflege teilnimmt: jeder gelesene Anbieter außer `coveredBy` und `skipCrawl`. Wen noch kein Nachtlauf las
+ * (`unread`), der wartet: Ohne Vergleichsstand sähe jede Seite der Website neu aus, auch was die Programmseiten längst
+ * nennen (Plan 0101: 16 überflüssige Seiten bei drei neuen Anbietern). Eine gestörte erste Nacht zählt nicht als
+ * gelesen; scheitern alle Seiten dauerhaft, gibt es nichts zu vergleichen, und die Pflege sucht Ersatz.
+ */
+export function careParticipants(
+  providers: readonly Provider[],
+  raws: Readonly<Record<string, ProviderRaw>>,
+): { ids: string[]; unread: string[] } {
+  const all = providers.filter((p) => p.role === "anbieter" && !p.coveredBy && !p.skipCrawl).map((p) => p.id);
+  const isRead = (id: string) => {
+    const raw = raws[id];
+    const units = Object.values(raw?.units ?? {});
+    if (!raw || units.length === 0) return false;
+    return rawExtracted(raw) || units.every((u) => u.klasse === "dauerhaft");
+  };
+  return { ids: all.filter(isRead), unread: all.filter((id) => !isRead(id)) };
+}
 
 /** Scheitert seit mindestens `DURABLE_MIN_DAYS` Kalendertagen (Europe/Berlin) dauerhaft */
 const durableLong = (u: Pick<UnitState, "klasse" | "klasseSince">, today: string): boolean =>
@@ -221,6 +241,20 @@ const OVERVIEW_SCORE = 98;
 const READ_OVERVIEW_SCORE = 97;
 
 /**
+ * Jede offene Seite einmal, ohne ihre Sortierung (`withoutSort`): Sonst gälte die sortierte Adresse nie als gelesen und
+ * die Website nie als zu Ende. Mehrfach stehen bleibt nur ein Kandidat, der zugleich Übersicht ist
+ */
+function unsorted(offen: Erkundung["offen"]): Erkundung["offen"] {
+  const out = new Map<string, Erkundung["offen"][number]>();
+  for (const x of offen) {
+    const url = withoutSort(x.url);
+    const key = `${x.score === CANDIDATE_SCORE} ${pageKey(url)}`;
+    if (!out.has(key)) out.set(key, { ...x, url });
+  }
+  return [...out.values()];
+}
+
+/**
  * Wo der letzte Lauf bei diesem Anbieter aufhörte (Plan 0102, E3). Nach acht Wochen beginnt er von vorn, sonst sähe er auf
  * einer Website, die nie zu Ende geht, neue Seiten vorn nicht mehr. Ein neuer Termin holt alle Übersichten wieder, und
  * ist sie zu Ende gelesen (offen sind nur Beweise oder ohnehin Wiederholtes), liest er sie ganz neu, denn seither ist
@@ -231,7 +265,8 @@ export function openExploration(
   id: string,
   o: { today: string; isAgain: boolean; starts: readonly string[] },
 ): Erkundung | undefined {
-  const e = state?.erkundung.find((x) => x.anbieter === id && daysBetween(x.seit, o.today) < REST_DAYS);
+  const last = state?.erkundung.find((x) => x.anbieter === id && daysBetween(x.seit, o.today) < REST_DAYS);
+  const e = last && { ...last, offen: unsorted(last.offen) };
   if (!e || o.isAgain) return e;
   const starts = new Set(o.starts.map(pageKey));
   const offen = e.offen.map((x) => (x.score === READ_OVERVIEW_SCORE ? { ...x, score: OVERVIEW_SCORE } : x));
@@ -251,11 +286,13 @@ export const unreadOf = (e: Erkundung): Erkundung => ({
   offen: e.offen.filter((x) => x.score !== CANDIDATE_SCORE && x.score !== READ_OVERVIEW_SCORE),
 });
 
-/** Kandidaten, deren Beweis fehlt */
-export const waitingOf = (e: Erkundung): string[] =>
-  e.offen.filter((x) => x.score === CANDIDATE_SCORE).map((x) => x.url);
-
 const pageKey = (url: string) => normalizeUrl(url) ?? url;
+
+/** Kandidaten, deren Beweis fehlt, jede Liste einmal (`withoutSort`) */
+export const waitingOf = (e: Erkundung): string[] => {
+  const urls = e.offen.filter((x) => x.score === CANDIDATE_SCORE).map((x) => withoutSort(x.url));
+  return [...new Map(urls.map((url) => [pageKey(url), url])).values()];
+};
 
 /**
  * Was der nächste Lauf fortsetzt, oder nichts, wenn dieser überall hinkam: Dann beginnt er von vorn und findet auch einen
@@ -322,7 +359,8 @@ export function inRest(
   return daysBetween(seite.geprueft, o.today) < (REST[seite.ergebnis] ?? 0);
 }
 
-const keyOf = (url: string) => normalizeUrl(canonicalUrl(url) ?? url) ?? url;
+/** Ohne Sortierung wie im Seitenfinder: Sonst fände er eine Ruhe oder Ablehnung unter der sortierten Adresse nicht */
+const keyOf = (url: string) => normalizeUrl(withoutSort(canonicalUrl(url) ?? url)) ?? url;
 
 /** Vergleichsschlüssel einer Kandidaten-URL im Zustand */
 export const seiteKey = keyOf;

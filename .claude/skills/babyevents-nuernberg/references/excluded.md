@@ -23,3 +23,7 @@ Bei der Pflege nicht erneut aufnehmen, außer die Lage hat sich geändert.
 | Ev. Erlöserkirchengemeinde Potsdam (Krabbelgruppe) | einzige Quelle ein Beitrag von 2022 über eine selbst organisierte Gruppe (2026-12-30) |
 | hebammen-potsdam.de (PEKiP) | robots.txt sperrt die Seite (2026-12-30) |
 | hebammeinpotsdam.de | HTTP 403 (2026-12-30) |
+| Musikschule Bertheau & Morgenstern, Potsdam (Babykurs, Musik mit Eltern und Kleinkindern) | nennt nur Preis und Dauer, weder Wochentag noch Uhrzeit (2027-01-01) |
+| Musikschule Klangkunst, Potsdam | Früherziehung ab 3 Jahren, derzeit nur in Berlin (2027-01-01) |
+| duesseldorfer-baby.de, Düsseldorf | nur noch Erste-Hilfe-Kurse und Pflasterpass, die Krabbelgruppen stehen nur im Seitentitel (2027-01-01) |
+| natalieclauss.de, Oldenburg | nur Einzelberatung zu Stillen, Tragen und Beikost (2027-01-01) |

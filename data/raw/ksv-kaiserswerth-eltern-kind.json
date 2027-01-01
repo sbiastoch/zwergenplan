@@ -1,298 +1,6 @@
 {
  "version": 2,
  "units": {
-  "seite:https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport": {
-   "events": [
-    {
-     "providerId": "ksv-kaiserswerth-eltern-kind",
-     "venueId": "ksv-kaiserswerth-eltern-kind",
-     "title": "Eltern-Kind-Turnen (2–4 Jahre), Mittwoch 16–17 Uhr",
-     "summary": "Kinder von 2 bis 4 Jahren turnen mit ihren Eltern an Stationen mit Bällen, Klettern und Springen; die Stunde beginnt und endet gemeinsam, mit Musik- und Spielritualen. Für das Kinderprogramm gelten Vereinsregeln, die man vor einer Mitgliedschaft lesen soll.",
-     "category": "bewegung",
-     "topics": [
-      "eltern-kind-turnen",
-      "bewegung"
-     ],
-     "format": "regelmaessig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
-     "sourceUrl": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
-     "age": {
-      "minMonths": 24,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über die Kursanmeldung auf der Website; Platzzahl nicht angegeben"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "WE"
-      ],
-      "start": "16:00",
-      "end": "17:00",
-      "from": "2026-12-30"
-     }
-    },
-    {
-     "providerId": "ksv-kaiserswerth-eltern-kind",
-     "venueId": "ksv-kaiserswerth-eltern-kind",
-     "title": "Eltern-Kind-Turnen (2–4 Jahre), Mittwoch 17–18 Uhr",
-     "summary": "Kinder von 2 bis 4 Jahren turnen mit ihren Eltern an Stationen mit Bällen, Klettern und Springen; die Stunde beginnt und endet gemeinsam, mit Musik- und Spielritualen. Für das Kinderprogramm gelten Vereinsregeln, die man vor einer Mitgliedschaft lesen soll.",
-     "category": "bewegung",
-     "topics": [
-      "eltern-kind-turnen",
-      "bewegung"
-     ],
-     "format": "regelmaessig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
-     "sourceUrl": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
-     "age": {
-      "minMonths": 24,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über die Kursanmeldung auf der Website; Platzzahl nicht angegeben"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "WE"
-      ],
-      "start": "17:00",
-      "end": "18:00",
-      "from": "2026-12-30"
-     }
-    },
-    {
-     "providerId": "ksv-kaiserswerth-eltern-kind",
-     "venueId": "ksv-kaiserswerth-eltern-kind-lohausen",
-     "title": "Eltern-Kind-Turnen (2–4 Jahre), Mittwoch 16–17 Uhr, Lohausen",
-     "summary": "Kinder von 2 bis 4 Jahren turnen mit ihren Eltern an Stationen mit Bällen, Klettern und Springen; die Stunde beginnt und endet gemeinsam, mit Musik- und Spielritualen. Für das Kinderprogramm gelten Vereinsregeln, die man vor einer Mitgliedschaft lesen soll.",
-     "category": "bewegung",
-     "topics": [
-      "eltern-kind-turnen",
-      "bewegung"
-     ],
-     "format": "regelmaessig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
-     "sourceUrl": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
-     "age": {
-      "minMonths": 24,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über die Kursanmeldung auf der Website; Platzzahl nicht angegeben"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "WE"
-      ],
-      "start": "16:00",
-      "end": "17:00",
-      "from": "2026-12-30"
-     }
-    },
-    {
-     "providerId": "ksv-kaiserswerth-eltern-kind",
-     "venueId": "ksv-kaiserswerth-eltern-kind-theodor-fliedner-gymnasium",
-     "title": "Eltern-Kind-Turnen (2–4 Jahre), Freitag 15–16 Uhr",
-     "summary": "Kinder von 2 bis 4 Jahren turnen mit ihren Eltern an Stationen mit Bällen, Klettern und Springen; die Stunde beginnt und endet gemeinsam, mit Musik- und Spielritualen. Für das Kinderprogramm gelten Vereinsregeln, die man vor einer Mitgliedschaft lesen soll.",
-     "category": "bewegung",
-     "topics": [
-      "eltern-kind-turnen",
-      "bewegung"
-     ],
-     "format": "regelmaessig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
-     "sourceUrl": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
-     "age": {
-      "minMonths": 24,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über die Kursanmeldung auf der Website; Platzzahl nicht angegeben"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "FR"
-      ],
-      "start": "15:00",
-      "end": "16:00",
-      "from": "2027-01-01"
-     }
-    },
-    {
-     "providerId": "ksv-kaiserswerth-eltern-kind",
-     "venueId": "ksv-kaiserswerth-eltern-kind-theodor-fliedner-gymnasium",
-     "title": "Eltern-Kind-Turnen (2–4 Jahre), Freitag 16–17 Uhr, Fliedner-Gymnasium",
-     "summary": "Kinder von 2 bis 4 Jahren turnen mit ihren Eltern an Stationen mit Bällen, Klettern und Springen; die Stunde beginnt und endet gemeinsam, mit Musik- und Spielritualen. Für das Kinderprogramm gelten Vereinsregeln, die man vor einer Mitgliedschaft lesen soll.",
-     "category": "bewegung",
-     "topics": [
-      "eltern-kind-turnen",
-      "bewegung"
-     ],
-     "format": "regelmaessig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
-     "sourceUrl": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
-     "age": {
-      "minMonths": 24,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über die Kursanmeldung auf der Website; Platzzahl nicht angegeben"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "FR"
-      ],
-      "start": "16:00",
-      "end": "17:00",
-      "from": "2027-01-01"
-     }
-    },
-    {
-     "providerId": "ksv-kaiserswerth-eltern-kind",
-     "venueId": "ksv-kaiserswerth-eltern-kind",
-     "title": "Eltern-Kind-Turnen (2–4 Jahre), Freitag 16–17 Uhr",
-     "summary": "Kinder von 2 bis 4 Jahren turnen mit ihren Eltern an Stationen mit Bällen, Klettern und Springen; die Stunde beginnt und endet gemeinsam, mit Musik- und Spielritualen. Für das Kinderprogramm gelten Vereinsregeln, die man vor einer Mitgliedschaft lesen soll.",
-     "category": "bewegung",
-     "topics": [
-      "eltern-kind-turnen",
-      "bewegung"
-     ],
-     "format": "regelmaessig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
-     "sourceUrl": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
-     "age": {
-      "minMonths": 24,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über die Kursanmeldung auf der Website; Platzzahl nicht angegeben"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "FR"
-      ],
-      "start": "16:00",
-      "end": "17:00",
-      "from": "2027-01-01"
-     }
-    },
-    {
-     "providerId": "ksv-kaiserswerth-eltern-kind",
-     "venueId": "ksv-kaiserswerth-eltern-kind",
-     "title": "Eltern-Kind-Turnen (2–4 Jahre), Freitag 17–18 Uhr",
-     "summary": "Kinder von 2 bis 4 Jahren turnen mit ihren Eltern an Stationen mit Bällen, Klettern und Springen; die Stunde beginnt und endet gemeinsam, mit Musik- und Spielritualen. Für das Kinderprogramm gelten Vereinsregeln, die man vor einer Mitgliedschaft lesen soll.",
-     "category": "bewegung",
-     "topics": [
-      "eltern-kind-turnen",
-      "bewegung"
-     ],
-     "format": "regelmaessig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
-     "sourceUrl": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
-     "age": {
-      "minMonths": 24,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über die Kursanmeldung auf der Website; Platzzahl nicht angegeben"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "FR"
-      ],
-      "start": "17:00",
-      "end": "18:00",
-      "from": "2027-01-01"
-     }
-    },
-    {
-     "providerId": "ksv-kaiserswerth-eltern-kind",
-     "venueId": "ksv-kaiserswerth-eltern-kind",
-     "title": "Krabbel- und Lauflerngruppe (1–2 Jahre), Montag 16–17 Uhr",
-     "summary": "Kinder von 1 bis 2 Jahren krabbeln und laufen im Bewegungsparcours und lernen behutsam den Umgang mit Gleichaltrigen. Vor einer Mitgliedschaft sind die Regeln des Kinderprogramms zu lesen.",
-     "category": "krabbel-spielgruppen",
-     "topics": [
-      "krabbelgruppe",
-      "eltern-kind-gruppe"
-     ],
-     "format": "regelmaessig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
-     "sourceUrl": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
-     "age": {
-      "minMonths": 12,
-      "maxMonths": 24
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über die Kursanmeldung auf der Website; Platzzahl nicht angegeben"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "MO"
-      ],
-      "start": "16:00",
-      "end": "17:00",
-      "from": "2027-01-04"
-     }
-    }
-   ],
-   "inputHash": "5df4c6b1a35408734934b5721fdc32bc769d3f929378c8102a847844ca4b8897",
-   "model": "haiku",
-   "status": "ok",
-   "checkedAt": "2027-01-01T06:20:12+01:00",
-   "changedAt": "2026-12-29T03:29:32+01:00",
-   "read": {
-    "whole": "2026-12-29T03:29:32+01:00",
-    "excerpt": "8179ecbcacd95b1c",
-    "lines": "7UP0N-wB7KFTvVX0RIVCPJsZ4mfTQ4PKxWs6nSdZ_Sgncln3bTYZt21ur-gj1c1V8dt4POTf9iT88NuKYFGSMbm7yOgnWdlDu2EiBVRo6oaSr2vaLF4p6fnItJ1-jeNTDRgGySC1QKdhi9w1riNJm10E7pGg3juXR1VpgpfAn42ofHovfrZDoadGtA0YGQ4LUjn8z9jEXwhg_avRFMuO-EedpLXvQ_VmF_twEuK4yXaiWGb3kXF_oT7xSGBhzfd-E2VpgpfAiFo5THK4NGOXOsNmCHySC1QKjEXwhgKbnFcfow_H0P4AcateNTDRgG7xSGBhzfd-E2HavVExtJ1-jeoadGtA1xvCm3I5Qce-_tZ4zbk3xi7nK4NGOXk_28IGVpgpfAeyeUeCzpEnaGMl7s-dPjR88pzSckw4-Eyi53_izGHXauPthaXMf2uGKfUJm5J-cZPJKfUJm5t3sfSvKfUJm5sdsB13KfUJm59nGEcGnlDsV4hJYj7nGyeN6PTrVKyi_VMiRRRvZf0p6aehOLhJYj7nZ9Ck-aTrVKyiLOGx75RvZf0pZ2Os3QhJYj7nJfoQwDTrVKyiQ3CoAsRvZf0pz6i-thhJYj7ncmJm4QTrVKyi_Rk_apRvZf0pZ2Os3QQw0_d9QgQd6CwuRPVYDqd30KOSEsFpBATLfihJYj7ng_pPQ5TrVKyi_VMiRRRvZf0podAZ8bQw0_d9QgQd6CwuRPVYDqd30KZ3AMJ4U-dTC1utQFLu5uUdwRzFYN31iElRf1BJdOikr0Vfrrw8kEXEGyuTsNQ6JYajVCPJsZ4mfTQ4PKxWs6nSdZ_Sgncln3bTYZt21ur-gj1c1V8dt4POTf9iT88NuKYFGSMbm7yOgnWdlDu2EiBVRo6oaSr2vaLF4p6fnItJ1-jeNTDRgGySC1QKdhi9w1riNJm10E7pGg3juXR1VpgpfAn42ofHovfrZDoadGtA0YGQ4LUjn8z9jEXwhg_avRFMuO-EedpLXvQ_VmF_twEuK4yXaiWGb3kXF_oT7xSGBhzfd-E2VpgpfAiFo5THK4NGOXOsNmCHySC1QKjEXwhgKbnFcfow_H0P4AcateNTDRgG7xSGBhzfd-E2HavVExtJ1-jeoadGtA1xvCm3I5Qce-_tZ4zbk3xi7nK4NGOXk_28IGVpgpfAeyeUeCzpEnaGMl7s-dPjR88pzSckw4-Eyi53_izGHXIajqEWsqINtjpoGyWcMr2D72oxjCQhOXPgIuYvDyjz8R_TM5HXW85woxjCQhOXPgIuPbFSZl------SlHJt6------hFEbEe",
-    "at": [
-     "82-87",
-     "82-87",
-     "82-83,90-93",
-     "82-83,96-99",
-     "82-83,96-99",
-     "82-83,102-105",
-     "82-83,102-105",
-     "112-117"
-    ],
-    "other": {
-     "kein-kinderangebot": "45,52,176,183"
-    }
-   },
-   "partsHash": "da9d3a86366471fd2c28f1fcd8eea34cec0654e2d38dac7bbe38c99f92a0d074"
-  },
   "seite:https://ksv-duesseldorf.de/de/pages/sportprogramm-neu": {
    "events": [
     {
@@ -310,6 +18,10 @@
      "cost": "kostenpflichtig",
      "url": "https://ksv-duesseldorf.de/de/pages/sportprogramm-neu",
      "sourceUrl": "https://ksv-duesseldorf.de/de/pages/sportprogramm-neu",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 24
+     },
      "availability": {
       "status": "unbekannt",
       "note": "Anmeldung über die Kursanmeldung auf der Website; Plätze nicht angegeben"
@@ -322,11 +34,6 @@
       "start": "16:00",
       "end": "17:00",
       "from": "2027-01-04"
-     },
-     "verdict": {
-      "kind": "vorhanden",
-      "on": "2027-01-01",
-      "against": "o3dkhzfv"
      }
     },
     {
@@ -360,11 +67,6 @@
       "start": "16:00",
       "end": "17:00",
       "from": "2027-01-06"
-     },
-     "verdict": {
-      "kind": "vorhanden",
-      "on": "2027-01-01",
-      "against": "pr6rdxh2"
      }
     },
     {
@@ -398,11 +100,6 @@
       "start": "17:00",
       "end": "18:00",
       "from": "2027-01-06"
-     },
-     "verdict": {
-      "kind": "vorhanden",
-      "on": "2027-01-01",
-      "against": "wks8tr6y"
      }
     },
     {
@@ -436,11 +133,6 @@
       "start": "16:00",
       "end": "17:00",
       "from": "2027-01-06"
-     },
-     "verdict": {
-      "kind": "vorhanden",
-      "on": "2027-01-01",
-      "against": "11tt39xr"
      }
     },
     {
@@ -474,11 +166,6 @@
       "start": "16:00",
       "end": "17:00",
       "from": "2027-01-01"
-     },
-     "verdict": {
-      "kind": "vorhanden",
-      "on": "2027-01-01",
-      "against": "0e14p69j"
      }
     },
     {
@@ -512,11 +199,6 @@
       "start": "17:00",
       "end": "18:00",
       "from": "2027-01-01"
-     },
-     "verdict": {
-      "kind": "vorhanden",
-      "on": "2027-01-01",
-      "against": "2klsbg5q"
      }
     },
     {
@@ -534,6 +216,10 @@
      "cost": "kostenpflichtig",
      "url": "https://ksv-duesseldorf.de/de/pages/sportprogramm-neu",
      "sourceUrl": "https://ksv-duesseldorf.de/de/pages/sportprogramm-neu",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 24
+     },
      "availability": {
       "status": "unbekannt",
       "note": "Anmeldung über die Kursanmeldung auf der Website; Plätze nicht angegeben"
@@ -546,11 +232,6 @@
       "start": "15:00",
       "end": "16:00",
       "from": "2027-01-01"
-     },
-     "verdict": {
-      "kind": "neu",
-      "on": "2027-01-01",
-      "since": "2027-01-01"
      }
     },
     {
@@ -584,11 +265,6 @@
       "start": "16:00",
       "end": "17:00",
       "from": "2027-01-01"
-     },
-     "verdict": {
-      "kind": "vorhanden",
-      "on": "2027-01-01",
-      "against": "7w4vf3q9"
      }
     },
     {
@@ -622,23 +298,18 @@
       "start": "10:00",
       "end": "11:00",
       "from": "2027-01-03"
-     },
-     "verdict": {
-      "kind": "neu",
-      "on": "2027-01-01",
-      "since": "2027-01-01"
      }
     }
    ],
-   "inputHash": "e02a820067a45ac5d1bfb39624a5a33603102eb8b9ae1687ae1b8493e52cf815",
+   "inputHash": "064d9fed43dc744700ee60e5e74a2f92c3e211fb1aeb168713040b635ba65287",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T06:20:12+01:00",
-   "changedAt": "2027-01-01T06:20:12+01:00",
+   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "changedAt": "2027-01-01T09:13:17+01:00",
    "read": {
-    "whole": "2027-01-01T06:20:12+01:00",
+    "whole": "2027-01-01T09:13:17+01:00",
     "until": "2028-01-01",
-    "excerpt": "6400bde3ece4403b",
+    "excerpt": "89fa759a87842c53",
     "lines": "fmg_orwB7KFTEfPVmEVCPJsZ4mfTQ4PKxWs6nSdZ_Sgncln3bTYZt21ur-gj1c1V8dt4POTf9iT88NuKYFGSMbm7yOgnWdlDu2EiBVRo6oaSr2vaLF4p6fnItJ1-jeNTDRgGySC1QKdhi9w1riNJm10E7pGg3juXR1VpgpfAn42ofHovfrZDoadGtA0YGQ4LUjn8z9jEXwhg_avRFMuO-EedpLXvQ_VmF_twEuK4yXaiWGb3kXF_oT7xSGBhzfd-E2VpgpfAiFo5THK4NGOXOsNmCHySC1QKjEXwhgKbnFcfow_H0P4AcateNTDRgG7xSGBhzfd-E2HavVExtJ1-jeoadGtA1xvCm3I5Qce-_tZ4zbk3xi7nK4NGOXk_28IGVpgpfAeyeUeCzpEnaGMl7s-dPjR88pzSckw4-Eyi53_izGHXauPthaXMf2uGKfUJm5J-cZPJKfUJm5t3sfSvKfUJm5sdsB13KfUJm56ML7R8PE_kKitwP8auVTkRUELsIWQqvPe25GQ674gYdOZVN2vPe25G6-wGnUfedXeQvPe25GwuECyhFbt_MnLsIWQq8IlbTb4jf0t2dOZVN28IlbTbMFEcYafedXeQ8IlbTbfUI1SceWtYblHtHUgcfzsV__CP59n6vPe25GCQ5MK7mBSQrdvPe25Gdsk60VMqPtXtLsIWQqvPe25GMqPtXtdOZVN2vPe25GMqPtXtLsIWQq8IlbTbFbt_MndOZVN28IlbTbmesMnjeEQ9FNea22WCP9-9gJUxJEeoea22WCTOc8lZAC_BPHea22WC7xSGBhHfFPXiKkHjK4sVxNqomesMnjLsIWQqea22WChT7Wv3dOZVN2JRaptF0t1iWl0GBzDrfcgshX8bdo8CK5locoJRaptFCf0SioAXkBjBJRaptFPN2O4DCP59n6OqT-TfK6bkH6Hrl2Ocea22WCZnU2Rooi7ce-JRaptFwuFLe-HfFPXi8IlbTb-OKb3OCP59n6HtHUgcQ674gYdOZVN2vPe25GXBUhI_fedXeQvPe25GWBXd8fVTkRUEYRz1YZb9NgglFbt_MnVaPRD78IlbTbMqPtXtLsIWQqea22WCFbt_MndOZVN2ea22WC4jf0t2LsIWQq8IlbTbFbt_MnLsIWQqa6KAndMqPtXtt7_-h0vPe25G4jf0t2LsIWQqa6KAndMqPtXtdOZVN2vPe25GMFEcYaPoahkb8IlbTbpZhFklVjbYfyjEgnvma6KAnd5HJ7YFCGfx5ha6KAndHs7_vRPE_kKitwP8aupLXvQ_1-IiK2a6KAndxl87zRHNlSy4a6KAndiFo5THJleepCvPe25GuO-EedbQT0aQKkHjK4wReuLU65_Tdra6KAndTgSEowM1dAm0JRaptFp2O4WVoEWR4K8IlbTbwuECyhmAqDh3zjeBzDKD3MZ09ko-8yvBSHZPyxgHqU--_ozCHrl2OcvPe25Gcewr8EOA17tva6KAndriNJm1bQT0aQdM7VB6udjF7IZZLT6jQCarMLVpgpfAm8DOf3HtHUgcdsk60VVhIGW6CP59n6HtHUgcVhIGW60GBzDrHtHUgccbCNsoddIn_MKkHjK4oNMIyhHrl2OcvPe25GUjn8z9a4Tuh_vPe25GJtDSR2_7X91Xa6KAndvgbHRsbZLfSdvPe25GxQChfUlxNRWSJRaptFp2O4WVoEWR4KdM7VB6sVxNqoNq9xK6mBSQrdMzZplzK4NGOXHrl2OcMzZplziFo5THeFzYOTvPe25GryAALjaorPF88IlbTbxGW_pFjzACTJHtHUgczsCUqwYY8rJOea22WCwDwmlHlxNRWSJRaptFyC0Oq5lxNRWSJRaptF32gGqxQzJ5-F261R6YfCKq2CI5Qce-gmcoSSea22WCbllVeUxcyq1Qa6KAndFiKBBP0Mw6E3a6KAndI5Qce-jEgnvmea22WCI5Qce-CGfx5hea22WCpZhFklp2jbH4ddIn_Ma6KAndZ3AMJ4U-dTC1utQFLu5uUdwRzFYN31iElRf1BJdOikr0Vfrrw8kEXEGyuTsNQ6JYajVCPJsZ4mfTQ4PKxWs6nSdZ_Sgncln3bTYZt21ur-gj1c1V8dt4POTf9iT88NuKYFGSMbm7yOgnWdlDu2EiBVRo6oaSr2vaLF4p6fnItJ1-jeNTDRgGySC1QKdhi9w1riNJm10E7pGg3juXR1VpgpfAn42ofHovfrZDoadGtA0YGQ4LUjn8z9jEXwhg_avRFMuO-EedpLXvQ_VmF_twEuK4yXaiWGb3kXF_oT7xSGBhzfd-E2VpgpfAiFo5THK4NGOXOsNmCHySC1QKjEXwhgKbnFcfow_H0P4AcateNTDRgG7xSGBhzfd-E2HavVExtJ1-jeoadGtA1xvCm3I5Qce-_tZ4zbk3xi7nK4NGOXk_28IGVpgpfAeyeUeCzpEnaGMl7s-dPjR88pzSckw4-Eyi53_izGHXIajqEWsqINtjpoGyWcMr2D72oxjCQhOXPgIuYvDyjz8R_TM5HXW85woxjCQhOXPgIuPbFSZl------SlHJt6------hFEbEe",
     "days": "84,94,113,138,175,206,215,237,259,287,315,331",
     "at": [
@@ -653,15 +324,12 @@
      "206-209"
     ],
     "other": {
-     "ab-3": "88-103,107-112,123-134,138-156,160-174,179-181,185-193,197-199,203-205,210-212",
-     "ohne-kind": "104-106,135-137,157-159",
-     "kein-kinderangebot": "45,52,213-334,387,394"
+     "ab-3": "88-112,123-174,179-181,185-193,197-199,203-205,210-212",
+     "ohne-kind": "213-334",
+     "kein-kinderangebot": "45,52,387,394"
     }
    },
-   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
-   "auto": {
-    "checks": []
-   }
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
   }
  },
  "places": [

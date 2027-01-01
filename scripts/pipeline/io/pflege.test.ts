@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { afterAll, afterEach, describe, expect, it } from "vitest";
 import { parse, stringify } from "yaml";
 import { shortId } from "../../../src/domain/ids.ts";
-import type { Anbieter, Provider } from "../../../src/domain/schema.ts";
+import type { Anbieter, OffersFile, Provider } from "../../../src/domain/schema.ts";
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
 import { type TempRepo, tempRepo } from "../../lib/temp-repo.ts";
 import type { AdmissionKind } from "../lib/admission.ts";
@@ -208,7 +208,7 @@ function judges(answers: Record<string, Answer> = {}, second: Record<string, Rul
       const same = (x: { sessions: ReadonlyArray<{ start: string }> }) =>
         x.sessions.some((s) => s.start === c.sessions[0]?.start);
       const known = input.known.findIndex(same);
-      const auto = known >= 0 ? "vorhanden" : input.neighbors.some(same) ? "fremd" : "neu";
+      const auto = known >= 0 ? "vorhanden" : [...input.neighbors, ...(c.twins ?? [])].some(same) ? "fremd" : "neu";
       return { kind: (given[i] ?? auto) as AdmissionKind, reason: "Test", ...(known >= 0 ? { known } : {}) };
     });
     return { outcome: { kind: "ok", admissions }, calls };
@@ -239,6 +239,7 @@ let runs = 0;
 async function pflege(o: {
   pages: Record<string, string>;
   raws?: Record<string, ProviderRaw>;
+  previous?: OffersFile;
   state?: DiscoverState;
   catalog?: Provider[];
   today?: string;
@@ -266,7 +267,7 @@ async function pflege(o: {
     catalog: o.catalog ?? catalog,
     participants: o.participants ?? [P],
     raws: o.raws ?? { [P]: raw({ [A]: unit([event()]) }) },
-    previous: undefined,
+    previous: o.previous,
     states: { nuernberg: o.state ?? emptyState("nuernberg") },
     today: o.today ?? TODAY,
     now: () => NOW,
@@ -1565,6 +1566,103 @@ describe("Viele Seiten und zweite Fassung im selben Lauf (Plan 0049, E3)", () =>
     expect(run.append.map((a) => a.page.url)).toEqual([neu]);
   });
 
+  it("denselben Kurs zweier Häuser sieht der Richter auch im selben Lauf; scheitert der erste, ruht der zweite nicht", async () => {
+    // Weder Website noch Nachbarschaft verbindet sie: zwei Gruppen. Der Kurs steht an einem Ort ohne Lage
+    const [k1, k2] = clones.slice(0, 2).map((k): Anbieter => {
+      const url = `https://${k.id}.example`;
+      return { ...k, url, programme: [{ url: `${url}/programm`, kind: "html", use: "termine" }] };
+    }) as [Anbieter, Anbieter];
+    const list = [...catalog, k1, k2];
+    const pages = Object.fromEntries(
+      [k1, k2].flatMap((k) => [
+        [k.url, html(`<a href="${k.url}/schwimmen">Babyschwimmen Kurs</a>`)],
+        [`${k.url}/programm`, KRABBEL],
+        [`${k.url}/schwimmen`, course("Babyschwimmen")],
+      ]),
+    );
+    const both = async (live?: ReturnType<typeof liveRepo>["live"], isSure = true) => {
+      const j = judges();
+      let release = () => {};
+      const isFirstJudged = new Promise<void>((resolve) => {
+        release = resolve;
+      });
+      const admit: Admit = async (input, signal) => {
+        const answer = await j.admit(input, signal);
+        if (input.providerId === k1.id) release();
+        if (isSure || input.providerId === k1.id || answer.outcome.kind !== "ok") return answer;
+        const admissions = input.candidates.map(() => ({ kind: "unklar" as const, reason: "Test" }));
+        return { ...answer, outcome: { kind: "ok", admissions } };
+      };
+      return pflege({
+        pages,
+        catalog: list,
+        participants: [k1.id, k2.id],
+        raws: {},
+        judges: { ...j, admit },
+        ...(live ? { live } : {}),
+        // der zweite Beweis beginnt vor dem Anhang des ersten und wird erst danach beurteilt
+        extract: (fake) => async (input, signal) => {
+          const r = await fake(input, signal);
+          if (input.provider.id === k2.id) await isFirstJudged.then(() => new Promise((next) => setImmediate(next)));
+          const at = await input.places?.place({ name: "Schwimmhalle", address: "Musterweg 7, 90402 Nürnberg" });
+          if (r.outcome.kind !== "ok" || !at || !("venueId" in at)) return r;
+          return { ...r, outcome: okOutcome(r.outcome.events.map((e) => ({ ...e, venueId: at.venueId }))) };
+        },
+      });
+    };
+    const results = ({ run }: Awaited<ReturnType<typeof both>>) =>
+      run.states.nuernberg?.seiten.map((x) => [x.anbieter, x.ergebnis]);
+    expect(results(await both())).toEqual([
+      [k1.id, "anhaengen"],
+      [k2.id, "fremder-anbieter"],
+    ]);
+    expect(results(await both(undefined, false))).toEqual([
+      [k1.id, "anhaengen"],
+      [k2.id, "unklar"],
+    ]);
+    // auch ein unsicheres Urteil kam aus dem Vergleich
+    for (const isSure of [true, false]) {
+      const { live } = liveRepo(() => {
+        throw new Error("rot");
+      }, stringify(list));
+      expect(results(await both(live, isSure))).toEqual([
+        [k1.id, "fehler"],
+        [k2.id, "fehler"],
+      ]);
+    }
+  });
+
+  it("ein Kurs, den der Anbieter schon zeigt, weicht auf seiner neuen Seite keinem anderen Haus", async () => {
+    const [k1] = clones as [Anbieter];
+    const neu = `${k1.url}/schwimmen`;
+    const pages = {
+      [k1.url]: html(`<a href="${neu}">Babyschwimmen Kurs</a>`),
+      [`${k1.url}/programm`]: KRABBEL,
+      [neu]: course("Babyschwimmen"),
+    };
+    const list = [...catalog, k1];
+    // auf der bekannten Seite steht er nicht mehr
+    const treff = event({ providerId: k1.id, venueId: k1.venues[0]?.id ?? "", sourceUrl: `${k1.url}/programm` });
+    const raws = { [k1.id]: raw({ [`seite:${k1.url}/programm`]: unit([treff]) }) };
+    const both = async (previous?: OffersFile) => {
+      const { run } = await pflege({
+        pages,
+        catalog: list,
+        participants: [k1.id],
+        raws,
+        ...(previous ? { previous } : {}),
+      });
+      return { append: run.append, ergebnis: run.states.nuernberg?.seiten.map((x) => x.ergebnis) };
+    };
+    const [own] = (await both()).append[0]?.neu ?? [];
+    if (!own) throw new Error("Angebot fehlt");
+    const theirs = { ...own, id: "anderswo", providerId: P, venueId: "ohne-lage" };
+    const horizon = { from: TODAY, to: "2026-12-31" };
+    const file = (offers: OffersFile["offers"]): OffersFile => ({ generatedAt: NOW, horizon, offers });
+    expect((await both(file([theirs]))).ergebnis).toEqual(["fremder-anbieter"]);
+    expect((await both(file([theirs, own]))).ergebnis).toEqual(["anhaengen"]);
+  });
+
   it("Trockenlauf wie live: angehängte Seite bei späteren Anbietern bekannt, ihre Einheit im Vergleich (Arch-Review S2, Minor 1)", async () => {
     // Klon 2 am selben Ort wie Klon 1; seine Website verlinkt die neue Seite von Klon 1 und eine eigene Fassung davon
     const [k1, k2] = clones as [Anbieter, Anbieter];
@@ -1685,6 +1783,27 @@ describe("Urteile im Pflegelauf (Plan 0098, P4)", () => {
         expect(JSON.parse(readFileSync(join(runDir, beweis), "utf8")).places).toEqual([
           expect.objectContaining({ id: a, reason: "kein-treffer" }),
         ]);
+    });
+
+    it("denselben Kurs eines anderen Anbieters sieht der Richter, solange der Ort offen ist (Nachtrag 3)", async () => {
+      const first = await pflege({ pages: TWO, extract: atHall });
+      const [offer] = first.run.append[0]?.neu ?? [];
+      const other = catalog.find((p): p is Anbieter => p.role === "anbieter" && p.id !== P);
+      const venueId = other?.venues[0]?.id;
+      if (!offer || !other || !venueId) throw new Error("Fixture fehlt");
+      const previous: OffersFile = {
+        generatedAt: NOW,
+        horizon: { from: TODAY, to: "2026-12-31" },
+        offers: [{ ...offer, id: "anderswo", title: "Babymassage (freitags)", providerId: other.id, venueId }],
+      };
+      const titles = async (geocoder: Parameters<typeof pflege>[0]["geocoder"]) => {
+        const { run } = await pflege({ pages: TWO, extract: atHall, previous, ...(geocoder ? { geocoder } : {}) });
+        return run.append.map((x) => x.neu[0]?.title);
+      };
+      expect(await titles(undefined)).toEqual(["Musikgarten"]);
+      const geo = { lat: 49.47, lon: 11.12, display: HALL.address, municipality: "Nürnberg" };
+      const hit = { kind: "treffer", stufe: 1, geo } as const;
+      expect(await titles({ geocodeExact: async () => hit })).toEqual(["Babymassage am Freitag", "Musikgarten"]);
     });
 
     it("eine einmal vergebene Nummer eines unklaren Orts kommt nicht wieder, auch ohne Ort im Zustand (ADR 0057)", async () => {

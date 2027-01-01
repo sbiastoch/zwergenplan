@@ -297,7 +297,14 @@ import { fitSummary } from "./lib/github-text.ts";
 import { renderFetchReport } from "./lib/html-extract.ts";
 import { Calendars, diffInputs, InputFile, inputFile, renderInputDiff } from "./lib/input-diff.ts";
 import { AufgenommenFile, budgetStateMessage, type Verworfen } from "./lib/katalog-budget.ts";
-import { AnhaengenFile, PflegeLauf, pflegeAmpel, pflegeIssue, pflegeStateMessage } from "./lib/pflege.ts";
+import {
+  AnhaengenFile,
+  careParticipants,
+  PflegeLauf,
+  pflegeAmpel,
+  pflegeIssue,
+  pflegeStateMessage,
+} from "./lib/pflege.ts";
 import {
   drawSample,
   Gemessen,
@@ -317,6 +324,7 @@ import { fillPlaceholders } from "./lib/placeholders.ts";
 import { GAP_SAMPLE, OFFER_SAMPLE } from "./lib/quality.ts";
 import { qualityRow } from "./lib/quality-report.ts";
 import { acceptanceFor, type ProviderRaw, rawsOf } from "./lib/raw.ts";
+import { redLines } from "./lib/red-lines.ts";
 import { renderReplay, replayNights, replayReport } from "./lib/replay.ts";
 import {
   assessRun,
@@ -731,18 +739,13 @@ const gateEnv = () =>
     Object.entries(withoutGitEnv()).filter(([k]) => k !== "CLAUDE_CODE_OAUTH_TOKEN" && k !== "ANTHROPIC_API_KEY"),
   );
 
-/** G1 (E7.8): `data:validate` und `check:fast` grün; sonst Fehler mit den letzten Zeilen der Ausgabe */
+/** G1 (E7.8): `data:validate` und `check:fast` grün; sonst Fehler mit dem roten Schritt und Test, ersatzweise dem Ende */
 const GATE_SCRIPTS = ["data:validate", "check:fast"] as const;
 
 function gateFailed(script: string, e: unknown): Error {
   const out = `${(e as { stdout?: string }).stdout ?? ""}\n${(e as { stderr?: string }).stderr ?? ""}`;
   console.error(out);
-  const tail = out
-    .split("\n")
-    .filter((l) => l.trim() !== "")
-    .slice(-3)
-    .join(" / ");
-  return new Error(`${script} rot: ${tail}`);
+  return new Error(`${script} rot: ${redLines(out).join(" / ")}`);
 }
 
 function discoverGates(): void {
@@ -1185,10 +1188,13 @@ async function pflegeCmd() {
       fail(`--only: ${id} nimmt nicht teil (kein Anbieter, coveredBy oder skipCrawl)`);
     if (!regions.includes(p.region)) fail(`--only: ${id} liegt nicht in ${regions.join(", ")}`);
   }
-  const participants = catalog
-    .filter((p) => p.role === "anbieter" && !p.coveredBy && !p.skipCrawl && regions.includes(p.region))
-    .filter((p) => !only || only.includes(p.id))
-    .map((p) => p.id);
+  const raws = rawsOf(catalog, network, readRawDir(join(ROOT, "data", "raw")));
+  const { ids: participants, unread } = careParticipants(
+    catalog.filter((p) => p.role === "anbieter" && regions.includes(p.region) && (!only || only.includes(p.id))),
+    raws,
+  );
+  const notes = unread.length > 0 ? [`Noch von keinem Nachtlauf gelesen, erst danach dran: ${unread.join(", ")}`] : [];
+  for (const note of notes) print(note);
   const budgetMin = Number(process.env["PFLEGE_BUDGET_MIN"] || (dryRun ? PFLEGE_DRY_BUDGET_MIN : PFLEGE_BUDGET_MIN));
   if (!(budgetMin > 0)) fail(`PFLEGE_BUDGET_MIN ungültig: ${process.env["PFLEGE_BUDGET_MIN"]}`);
   // dasselbe Modell und derselbe Schlüssel wie der Nachtlauf (M2): Ziel 2 misst, was live entstünde
@@ -1227,7 +1233,7 @@ async function pflegeCmd() {
     const r = await runPflege({
       catalog,
       participants,
-      raws: rawsOf(catalog, network, readRawDir(join(ROOT, "data", "raw"))),
+      raws,
       previous: readPreviousOffers(stockFile(network)),
       states: Object.fromEntries(states.map((s) => [s.region, s] as const)),
       today: date,
@@ -1241,6 +1247,7 @@ async function pflegeCmd() {
       signal: controller.signal,
       log: print,
       modell: `${model}/${effort || "Standard"}`,
+      notes,
       ...(dryRun
         ? {}
         : {

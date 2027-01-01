@@ -1,0 +1,138 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.tv-angermund.de/sportangebote/turnen-tanzen-fitness-yoga/krabbel-und-spielgruppe-u1/": {
+   "events": [
+    {
+     "providerId": "tv-angermund",
+     "venueId": "tv-angermund",
+     "title": "Krabbel- und Spielgruppe U1 (Babys im 1. Lebensjahr)",
+     "summary": "Krabbelgruppe für Babys im ersten Lebensjahr: Die Kinder knüpfen erste Kontakte, die Eltern tauschen sich aus, und es gibt erste Lieder und Reime. Einstieg auf Anfrage bei der Turnwartin.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "krabbelgruppe",
+      "spielgruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.tv-angermund.de/sportangebote/turnen-tanzen-fitness-yoga/krabbel-und-spielgruppe-u1/",
+     "sourceUrl": "https://www.tv-angermund.de/sportangebote/turnen-tanzen-fitness-yoga/krabbel-und-spielgruppe-u1/",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anfrage bei der Turnwartin"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "11:00",
+      "end": "12:00",
+      "from": "2027-01-01"
+     }
+    }
+   ],
+   "inputHash": "e54d85b16c174ee5f246ec2e2391dc9139bbbc26ddb5b5e7454ed92541474a52",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "changedAt": "2027-01-01T09:13:17+01:00",
+   "read": {
+    "whole": "2027-01-01T09:13:17+01:00",
+    "until": "2028-01-01",
+    "excerpt": "026e23f87853ca95",
+    "lines": "Eg0zBKwB7KFTHWCUD0FqIPYdIYN7HOXdLrm6tSpDin7DeJ4rb5nNCgibA4BLKsGEI7TGDuIyswvAX05jGLeonOe_dQ-wTSeNDVTGC5gRrk-MNTDRgGySC1QKxWucXzH_ToXHA7FdgWt95LxB7xSGBhXys9Q2AG67OVjH9sa7cHKx1OQt9U1IhX5nxntGzIJRwpLf-sXmN9zZow_H0PNYsfCYazePz-S8NxtlR_6JXK8Y5wKttJ1-jeVpgpfAutQFLu1t_DKgl96DF3-8d9DaXb9RNwJbqb1DMmH1f47zTZPzh11zYLM0aepq-Ia-fOa6dxK7boRoNWkblv0Xn1c-bSAh1Db0uedulqcQlhEcn2fMHC3CjjM9_tU7g7msfidYIVRiznvozyDSrIOJMPSYzymDeUZSi_f5Cd_a1d_9vsP58PQjrmQwXTZiYyfxMe7fh1ELaV9a",
+    "at": [
+     "3-16"
+    ]
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  },
+  "seite:https://www.tv-angermund.de/sportangebote/turnen-tanzen-fitness-yoga/eltern-kind-turnen/": {
+   "events": [
+    {
+     "providerId": "tv-angermund",
+     "venueId": "tv-angermund",
+     "title": "Eltern-Kind-Turnen 1–2 Jahre (donnerstags)",
+     "summary": "Bewegung, Singen und Spielen mit einer vertrauten Person für Kinder von 1–2 Jahren, etwa Laufen, Hüpfen und Schaukeln. Anfragen bei der Turnwartin.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.tv-angermund.de/sportangebote/turnen-tanzen-fitness-yoga/eltern-kind-turnen/",
+     "sourceUrl": "https://www.tv-angermund.de/sportangebote/turnen-tanzen-fitness-yoga/eltern-kind-turnen/",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 24
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anfrage bei der Turnwartin"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "14:45",
+      "end": "15:45",
+      "from": "2027-01-07"
+     }
+    }
+   ],
+   "inputHash": "d90f63ea86d680e2104f5ed81bf1527a257c0ba6de6b67883ae98b90385b97c2",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "changedAt": "2027-01-01T09:13:17+01:00",
+   "read": {
+    "whole": "2027-01-01T09:13:17+01:00",
+    "until": "2028-01-01",
+    "excerpt": "73afa51f170e9684",
+    "lines": "HCjS6AwB7KFTs2Lssp5JYXUAqNH5FoXxN_IW52Bil07DeJ4rswim0_lLwD8GU_pIE7LUbf0T766ym428eAGWX3rtqqKsGEI7cfVNqOy2Q2AX7zTZPz3aTa6bDVTGC5gRrk-MNTDRgGySC1QKxWucXzH_ToXHA7FdgWt95LxB7xSGBhXys9Q2AG67OVjH9sa7cHKx1OQt9U1IhX5nxntGzIJRwpLf-sXmN9zZow_H0PNYsfCYazePz-S8NxtlR_6JXK8Y5wKttJ1-jeVpgpfAutQFLu1t_DKgl96DF3-8d9DaXb9RNwJbqb1DMmH1f47zTZPzh11zYLM0aepq-Ia-fOa6dxK7boRoNWkblv0Xn1c-bSAh1Db0uedulqcQlhEcn2fMHC3CjjM9_tU7g7msfidYIVRiznvozyDSrIOJMPSYzymDeUZSi_f5Cd_a1d_9vsP58PQjrmQwXTZiYyfxMe7fh1ELaV9a",
+    "at": [
+     "3-9,12"
+    ],
+    "other": {
+     "ab-3": "10"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ },
+ "asked": {
+  "menti54d": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "xVFuutad97zQ"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "xVFuutad97zQ"
+   }
+  },
+  "r1winfsj": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "6gwJjqIVPAyc"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "6gwJjqIVPAyc"
+   }
+  }
+ },
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "nirgends"
+ }
+}

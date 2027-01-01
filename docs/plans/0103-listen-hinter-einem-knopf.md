@@ -217,6 +217,14 @@ Abgelehnt:
 
 **Danach auf den neun Websites:** dieselben Listenenden und Textlängen wie vorher. Kunstpalast antwortete diesmal mit 403.
 
+## Nachtrag 1 (2027-01-01): Neue Folgeseiten verdrängten bekannte Termine
+
+Im ersten Nachtlauf mit Folgeseiten verlor „griffbereitMINI“ der AGB Düsseldorf die Termine vom 11.1. bis 22.2. Sie standen weiter auf der ersten Seite. Auf den neuen Seiten kam ein Block ab März dazu, das Modell ordnete ihn dem bekannten Angebot zu und nannte nur dessen Termine, und der Code ersetzte die bekannten.
+
+Seitdem fragt der Lauf nach: Fehlen der neuen Terminliste bekannte Termine nach heute, deren Tage die Zeilen des Angebots noch nennen, bekommt das Modell das als Einwand zurück (`omitted` in `lib/compose.ts`, `stillStated` in `lib/complaints.ts`). Ob sie weiter stattfinden oder abgesagt sind, entscheidet es selbst, und danach gilt wie bisher seine Antwort. Ein Vergleich aller Stände seit dem 29.12. in allen vier Netzen fand keinen zweiten Anbieter mit diesem Verlust.
+
+**Architektur-Review (2027-01-01), drei Durchgänge, je mindestens ein Blocker:** Die ersten Fassungen behielten die Termine im Code und brauchten dafür eine Regel, was eine Absage ist. Jeder Durchgang fand Schreibweisen, die sie nicht kannte („Am 19.10. keine Babyrunde“, „pausiert bis 31.10.“), und jede holte einen abgesagten Termin zurück. Die Regel ist deshalb ganz entfernt und durch die Rückfrage ersetzt. `compose.ts` ändert am Ergebnis nichts mehr.
+
 ## Risiken
 
 - **Ein Klick löst etwas aus.** Gedrückt wird nur, was wie eine Blätterleiste oder „Weitere … laden“ beschriftet ist, nie ein Knopf, der ein Formular absendet (Ausnahme: Blätterleiste mit `get`).

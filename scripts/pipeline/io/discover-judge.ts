@@ -6,7 +6,7 @@ import { withFoundVenues } from "../../../src/domain/found-venues.ts";
 import { REGIONS } from "../../../src/domain/regions.ts";
 import type { Anbieter, Offer, Provider } from "../../../src/domain/schema.ts";
 import { berlinIsoDate } from "../../../src/domain/time.ts";
-import { neighborIds, placeText, shownOffer } from "../lib/admission-input.ts";
+import { neighborIds, placeText, shownOffer, twinsOf } from "../lib/admission-input.ts";
 import { buildFromState, nightlyWindow } from "../lib/build-offers.ts";
 import type { CallRecord } from "../lib/extract.ts";
 import type { FetchedProvider } from "../lib/fetch.ts";
@@ -16,6 +16,7 @@ import { excerptHash } from "../lib/refresh.ts";
 import { unitExcerpt, unitIdOf, unitsOf } from "../lib/units.ts";
 import { normalizeUrl } from "../lib/url.ts";
 import { autoOf, dueEvents } from "../lib/verdicts.ts";
+import { asRead } from "../lib/wording.ts";
 import { decideUnit, type Instances, withVerdicts } from "./admission-step.ts";
 
 /** Angebote, gegen die der Lauf vergleicht: die der App und die seiner Aufnahmen */
@@ -76,6 +77,30 @@ export function relatedIds(entry: Anbieter, catalog: readonly Provider[]): Set<s
 }
 
 /**
+ * Betrifft eine Aufnahme aus diesem Lauf (`late`) die Urteile über den Eintrag? Sie ist Nachbar, teilt eine Seite oder
+ * hat denselben Kurs, auch ohne Lage
+ */
+export function isAffectedBy(
+  late: readonly Provider[],
+  o: Pick<JudgeContext, "catalog" | "stock" | "today" | "freeDays"> & {
+    entry: Anbieter;
+    raw: ProviderRaw;
+    raws: Readonly<Record<string, ProviderRaw>>;
+  },
+): boolean {
+  const { entry, raw, today } = o;
+  if (relatedIds(entry, late).size > 0) return true;
+  const ids = new Set(late.map((p) => p.id));
+  const offers = o.stock.filter((x) => ids.has(x.providerId)).map(asRead);
+  const merged = withFoundVenues([...o.catalog, entry], venuesFrom({ ...o.raws, [entry.id]: raw }));
+  const venues = merged.flatMap((p) => (p.role === "anbieter" ? p.venues : []));
+  const window = { from: today, to: nightlyWindow(today).horizon.to, freeDays: o.freeDays };
+  return Object.values(raw.units).some((unit) =>
+    unit.events.some((event) => twinsOf({ providerId: entry.id, event, offers, venues, window }).length > 0),
+  );
+}
+
+/**
  * Urteilt über jede Terminseite in der Reihenfolge des Eintrags; Bestand ist, was die Seiten davor beitragen. Eine Seite
  * ohne neues Angebot fällt weg, außer sie war heute gestört (`keep`) oder der Richter kam nicht dran
  */
@@ -98,7 +123,9 @@ export async function judgeEntry(
   const merged = withFoundVenues([...o.catalog, entry], venuesFrom({ ...o.raws, [entry.id]: o.raw }));
   const provider = merged.find((p) => p.id === entry.id);
   if (provider?.role !== "anbieter") throw new Error(`${entry.id} fehlt im Katalog des Laufs`);
+  const venues = merged.flatMap((p) => (p.role === "anbieter" ? p.venues : []));
   const near = relatedIds(entry, o.catalog);
+  const others = o.stock.filter((x) => x.providerId !== entry.id && isFuture(x));
   const inputOf = (unitId: string) => o.fetched.units.find((u) => u.id === unitId);
   const build = (urls: ReadonlySet<string>, units: ProviderRaw["units"]) => {
     const built = buildFromState({
@@ -143,13 +170,15 @@ export async function judgeEntry(
         unitId,
         unit: state,
         offers: (before?.offers ?? []).filter(isFuture),
-        neighbors: o.stock.filter((x) => near.has(x.providerId) && isFuture(x)),
-        venues: merged.flatMap((p) => (p.role === "anbieter" ? p.venues : [])),
+        neighbors: others.filter((x) => near.has(x.providerId)),
+        others,
+        venues,
         text: input.text,
         details: input.detailText,
         window,
       },
       shown: new Map(),
+      previous: [],
       textOf: (x) => inputOf(before?.unitOf[before.report.origins[x.id] ?? ""] ?? "")?.text,
       instances: o.instances,
       onCalls: o.onCalls,

@@ -871,6 +871,10 @@
      "price": "91,00 € (weiteres Kind 90,00 €)",
      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-und-Babys-im-ersten-Lebensjahr-ElBa-Babys-geb-Mai-Juni-2026/27-1231",
      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 11
+     },
      "availability": {
       "status": "wenige",
       "note": "2 von 9 Plätzen frei"
@@ -936,6 +940,10 @@
      "price": "91,00 € (weiteres Kind 90,00 €)",
      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-und-Babys-im-ersten-Lebensjahr-ElBa-Babys-geb-Maerz-April-2026/27-1232",
      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 11
+     },
      "availability": {
       "status": "warteliste"
      },
@@ -1000,6 +1008,10 @@
      "price": "0,00 €",
      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW-Kurs-Babys-geb-September-November-26/27-1053",
      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+     "age": {
+      "minMonths": 1,
+      "maxMonths": 4
+     },
      "availability": {
       "status": "wenige",
       "note": "2 Plätze frei"
@@ -1032,6 +1044,10 @@
      "price": "91,00 €",
      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-und-Babys-im-ersten-Lebensjahr-ElBa-Babys-geb-Oktober-November-2026/27-1233",
      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+     "age": {
+      "minMonths": 1,
+      "maxMonths": 3
+     },
      "availability": {
       "status": "frei"
      },
@@ -1096,6 +1112,10 @@
      "price": "0,00 €",
      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW-Kurs-Babys-geb-November-Dezember-26/27-1054",
      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 2
+     },
      "availability": {
       "status": "frei"
      },
@@ -1127,6 +1147,10 @@
      "price": "91,00 € (weiteres Kind 90,00 €)",
      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-und-Babys-im-ersten-Lebensjahr-ElBa-Babys-geb-November-Dezember-2026/27-1234",
      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 2
+     },
      "availability": {
       "status": "frei"
      },
@@ -1191,6 +1215,10 @@
      "price": "46,00 €",
      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW--Kurs-mit-Babymassage/27-1066",
      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 4
+     },
      "availability": {
       "status": "frei"
      },
@@ -1222,6 +1250,10 @@
      "price": "0,00 €",
      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW--Kurs-mit-Babymassage/27-1035",
      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 4
+     },
      "availability": {
       "status": "frei"
      },
@@ -1253,6 +1285,10 @@
      "price": "91,00 € (weiteres Kind 90,00 €)",
      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-und-Babys-im-ersten-Lebensjahr-ElBa/27-1251",
      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 11
+     },
      "availability": {
       "status": "frei"
      },
@@ -1317,6 +1353,10 @@
      "price": "73,00 € (weiteres Kind 63,00 €)",
      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-Baby-Zeit-Babys-geb-August-Oktober-2026/27-1101",
      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+     "age": {
+      "minMonths": 3,
+      "maxMonths": 6
+     },
      "availability": {
       "status": "frei"
      },
@@ -1369,6 +1409,10 @@
      "price": "91,00 € (weiteres Kind 90,00 €)",
      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-Baby-Zeit/27-1183",
      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 11
+     },
      "availability": {
       "status": "frei"
      },
@@ -1433,6 +1477,10 @@
      "price": "91,00 € (weiteres Kind 90,00 €)",
      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-Baby-Zeit/27-1184",
      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 11
+     },
      "availability": {
       "status": "frei"
      },
@@ -1497,6 +1545,10 @@
      "price": "0,00 €",
      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW--Kurs-mit-Babymassage/27-1041",
      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 4
+     },
      "availability": {
       "status": "frei"
      },
@@ -1541,6 +1593,10 @@
      "price": "0,00 €",
      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW--Kurs-mit-Babymassage/27-1008",
      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 4
+     },
      "availability": {
       "status": "frei"
      },
@@ -2097,15 +2153,15 @@
      }
     }
    ],
-   "inputHash": "d4f727b311613c25046b3653afa97901e828a5fd85c62d1e69c5d0799c152018",
+   "inputHash": "a4bdda9fcefe513f444229d09187789a9c7d0e392fa78a1fb574a9245fc65f9e",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T03:02:19+01:00",
-   "changedAt": "2026-12-31T08:56:35+01:00",
+   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "changedAt": "2027-01-01T09:31:03+01:00",
    "read": {
-    "whole": "2026-12-31T08:56:35+01:00",
-    "until": "2027-12-31",
-    "excerpt": "b043c4f213d790e4",
+    "whole": "2027-01-01T09:31:03+01:00",
+    "until": "2028-01-01",
+    "excerpt": "a569b4d5f5dbf0cf",
     "lines": "Y64CQZwB7KFT9cnuWLdM3b7v4E0kxSnKknuyEaX8w-ZTsYQTEaX8w-9cnuWLZTsYQTEaX8w-9cnuWLyRWR9jVIYRzl9cnuWL2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSAkO8Am-G87WZO1L2LFL0DUCxDb95VUpsAxoz3Os8E6B3-W5Af5jJi7aiFyMWC9tMBMpJmyzR2uPtHUFyeGGg8r24YXlkO8Am-G87WZOiFyMWC9tMBMpXtFFWzHnnLsUWNBp2ZtMGEONkO8Am-G87WZOwTpZSWWpRMjBJLc_TbVImOzBWNBp2ZINR3z5kO8Am-G87WZOhv4LSDWpRMjBJLc_Tbq3ugtNsAxoz3QPTS0QkO8Am-G87WZOzvPLf2WpRMjBJLc_TbVfd4ySsAxoz3g7Whbu9rg6Nwn2mOrXhdYQ9mWpRMjBJLc_TbjWlQrzWNBp2Z-YRTVMkO8Am-G87WZOZjsUhZ55JwR9etdE2cVImOzBiE2yVx5a2wHmkO8Am-G87WZO3yG_Rk55JwR9etdE2cjWlQrz9QsUzr6g1Hlo9rg6Nwn2mOrXj04rixPSqbxptGKjskb95VUpiE2yVxqS8Kdf9rg6Nwn2mOrXFVxQrOPSqbxptGKjsksFCYQE9QsUzrTy_8pFkO8Am-G87WZOYf6aMH9tMBMpAjHyEob95VUpsAxoz3KRbS-w9rg6Nwn2mOrXiFyMWC9tMBMpAjHyEoAy4hsz9QsUzrlTgyfDkO8Am-G87WZOpg2YZ-WZQzAiDTBkKBZHyQrXsAxoz3_wA8CakO8Am-G87WZOnUcdZu55JwR99gpjbBb95VUpsAxoz3bqLv9K9rg6Nwn2mOrXMDNj8W55JwR99gpjbBsFCYQEsAxoz3T9ceXCkO8Am-G87WZOpg2YZ-55JwR99gpjbBVBE0P6WNBp2ZuTW7s7kO8Am-G87WZOtLM_fvPSqbxpIl6V2jq3ugtNsAxoz3DO1dlykO8Am-G87WZOmsiPI-PSqbxpIl6V2jiYa80UsAxoz3ESRe4bkO8Am-G87WZOpg2YZ-9tMBMpzNGJRzZHyQrX9QsUzrdX2mUu9rg6Nwn2mOrXpFax6K55JwR9FpFW2BVImOzB9VBXuh9BBybRkO8Am-G87WZOSaz98W55JwR9FpFW2BjWlQrz9VBXuhFYyjiTkO8Am-G87WZO-eDCTV55JwR9FpFW2BiYa80U9VBXuhbh5E-lkO8Am-G87WZO-iDHA7PSqbxptqqpltb95VUpWNBp2Z_yoRWy9rg6Nwn2mOrXcw3ebXPSqbxptqqpltsFCYQEWNBp2ZPnu4q7BqPUIXmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnJHoWFpwB7KFT9cnuWLdM3b7v4E0kxSnKknuyEaX8w-ZTsYQTEaX8w-9cnuWLZTsYQTEaX8w-9cnuWLyRWR9jVIYRzl9cnuWL2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSAkO8Am-G87WZO_A3mt99tMBMp6sIBuGb95VUpWNBp2ZmNt-pSkO8Am-G87WZOgx5ZKh9tMBMp6sIBuGb95VUpWNBp2ZA-eOLRkO8Am-G87WZOebefJ59tMBMp6sIBuGsFCYQEWNBp2ZHEJEivkO8Am-G87WZOKtkhMl9tMBMp6sIBuGsFCYQEWNBp2Z4x_YdNkO8Am-G87WZOpg2YZ-aJkhc7lb2RfRKMJf6vsAxoz3FaCH5AkO8Am-G87WZOpg2YZ-55JwR9GdPb-5-JkIMW9VBXuhIGh5HakO8Am-G87WZOoSCkjQ9tMBMpGfWx-Wb95VUpsAxoz39NpnUxkO8Am-G87WZOuRJu4E55JwR9r1n_tOVImOzB9QsUzrFcChyBkO8Am-G87WZOnUcdZuPSqbxpxqEffcq3ugtNsAxoz36t_bTQkO8Am-G87WZOnUcdZuPSqbxpxqEffciYa80UsAxoz3Fmecv_kO8Am-G87WZOpg2YZ-55JwR9J_XR3fVBE0P6WNBp2ZNo70QQkO8Am-G87WZOpg2YZ-9tMBMpEda95oZHyQrX9QsUzrl9BSIykO8Am-G87WZO_7ObI2WZQzAiOxv5cTb95VUpWNBp2Z9653uYkO8Am-G87WZO1L2LFLWpRMjBx8tfm6Vfd4ySsAxoz3WuiHHEkO8Am-G87WZO-rEI4N55JwR9psMes-jWlQrziE2yVxhF_VlOkO8Am-G87WZOpg2YZ-55JwR9psMes-VBE0P6WNBp2Z9MuacIkO8Am-G87WZOpg2YZ-9tMBMpGWGxdiZHyQrX9QsUzrmA_vHpkO8Am-G87WZOpg2YZ-WZQzAiwmy0AwZHyQrXsAxoz3dVsPf3kO8Am-G87WZO1L2LFL55JwR9gMS6aJsFCYQEsAxoz32A1pnekO8Am-G87WZO1L2LFLWpRMjBZDi3xkVfd4ySsAxoz3chN1wukO8Am-G87WZOpg2YZ-WZQzAiyaLqa7ZHyQrXsAxoz3nDdIulkO8Am-G87WZOpg2YZ-55JwR9YaNjlxVBE0P6WNBp2Z-dpHLxIDF89bmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
     "days": "33,41,49,57,65,73,81,89,97,105,113,121,129,137,145,153,161,169,177,185,193,201,209,217,257,265,273,281,289,297,305,313,321,329,337,345,353,361,369,377,385,393,401,409,417,425",
     "at": [
@@ -2133,18 +2189,18 @@
      "200-207",
      "208-215",
      "216-221",
-     "254-261",
-     "262-269",
-     "270-277",
-     "278-285",
-     "286-293",
-     "294-301",
-     "302-309",
-     "310-317",
-     "318-325",
-     "326-333",
-     "334-341",
-     "342-349",
+     "255-261",
+     "263-269",
+     "271-277",
+     "279-285",
+     "287-293",
+     "295-301",
+     "303-309",
+     "311-317",
+     "319-325",
+     "327-333",
+     "335-341",
+     "343-349",
      "351-358",
      "359-366",
      "367-374",
@@ -2154,7 +2210,7 @@
      "399-406",
      "407-414",
      "415-422",
-     "423-429"
+     "423-430"
     ],
     "other": {
      "vorbei": "30-37"
@@ -2209,7 +2265,7 @@
      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW--Kurs-mit-Babymassage/27-1043": "h--0ki0b"
     }
    },
-   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3",
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
    "list": {
     "pages": 2
    }
@@ -2718,15 +2774,15 @@
      }
     }
    ],
-   "inputHash": "c042a195c201ce938ad24c2bd4522fbc89ff436e14bf68bd578d89d0745ac80e",
+   "inputHash": "e4073ea27ce6d9ff1958d8afba2b7ca62e78274fe90ca15dc20b114cd3ebc9ba",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T03:02:19+01:00",
+   "checkedAt": "2027-01-01T11:22:44+01:00",
    "changedAt": "2026-12-28T23:04:11+01:00",
    "read": {
-    "whole": "2026-12-31T08:56:35+01:00",
-    "until": "2027-12-31",
-    "excerpt": "1f1857b8102c613d",
+    "whole": "2027-01-01T09:31:03+01:00",
+    "until": "2028-01-01",
+    "excerpt": "d2c93c9af79bb09b",
     "lines": "-QhnfUwB7KFTCN-wa5dM3b7v4E0kxSnKknuyEaX8w-ZTsYQTEaX8w-CN-wa5ZTsYQTEaX8w-CN-wa5yRWR9jVIYRzlCN-wa52zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSA9rg6Nwn2mOrX4BPRJNWZQzAiVZLRQHb95VUp9QsUzrKz7R1xkO8Am-G87WZO_DVSyuWZQzAiVZLRQHb95VUpXD0EpJR391yn9rg6Nwn2mOrX_DVSyuWZQzAiVZLRQHo5UNjxXD0EpJ9iv8Tp9rg6Nwn2mOrXjYYLts55JwR9etdE2cq3ugtN-UPHNoj5qCAY9rg6Nwn2mOrXjYYLts55JwR9etdE2cWXeR8G-UPHNoks9eACkO8Am-G87WZOn0ix4MPSqbxpIl6V2jsFCYQE9VBXuhGDAbnxkO8Am-G87WZOSajD2APSqbxpPiAwX5WXeR8G-UPHNo7O7u-LmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
     "days": "26,34,42,50,58,66,74",
     "at": [
@@ -2748,7 +2804,7 @@
      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Spiel-und-Bewegung-Kinder-15-3-Jahre/27-1338": "B9IUVBhi"
     }
    },
-   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
   },
   "seite:https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/134": {
    "events": [
@@ -2921,7 +2977,7 @@
       "maxMonths": 24
      },
      "availability": {
-      "status": "wenige",
+      "status": "frei",
       "note": "1 von 12 Plätzen frei"
      },
      "schedule": {
@@ -5066,15 +5122,15 @@
      }
     }
    ],
-   "inputHash": "3305a580503f52e8defa0da72febfdc55ec357d21943b3115b7adb6136a576c0",
+   "inputHash": "34f8f53a681e3d97aaca096f169d1fddf1bbd5af42458e5a025ec721059e4888",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T03:02:19+01:00",
-   "changedAt": "2026-12-31T23:09:29+01:00",
+   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "changedAt": "2027-01-01T09:31:03+01:00",
    "read": {
-    "whole": "2026-12-31T08:56:35+01:00",
-    "until": "2027-12-31",
-    "excerpt": "a1ac1bdb61571a04",
+    "whole": "2027-01-01T09:31:03+01:00",
+    "until": "2028-01-01",
+    "excerpt": "198d937e0317092b",
     "lines": "v8KGCSwB7KFTLcWNCmdM3b7v4E0kxSnKknuyEaX8w-ZTsYQTEaX8w-LcWNCmZTsYQTEaX8w-LcWNCmyRWR9jVIYRzlLcWNCm2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSA9rg6Nwn2mOrXLsvPp1PSqbxpILNIh9WXeR8GXD0EpJSIjz3T9rg6Nwn2mOrXGY7v5NPSqbxpILNIh9bTDqEqXD0EpJ7kPW2lkO8Am-G87WZO_DVSyuWZQzAiVZLRQHb95VUpXD0EpJR391yn9rg6Nwn2mOrX_DVSyuWZQzAiVZLRQHo5UNjxXD0EpJ9iv8Tp9rg6Nwn2mOrXXLU7PTWZQzAiVZLRQHWXeR8GXD0EpJLc0deC9rg6Nwn2mOrXB-Nr3MWZQzAiVZLRQHbTDqEqXD0EpJzp7ShO9rg6Nwn2mOrXunoODraJkhc7FLJMdbb95VUp9VBXuhRZA7t_9rg6Nwn2mOrX7wZPbJaJkhc7FLJMdbb95VUpsAxoz37uR1Nh9rg6Nwn2mOrXe_pEg3aJkhc7FLJMdbrxaNVi9VBXuh9BKBMQ9rg6Nwn2mOrXYzg_ygaJkhc7FLJMdbrxaNVisAxoz3IoPOVAkO8Am-G87WZOe_pEg3aJkhc7FLJMdbad98QA9VBXuh49rnukkO8Am-G87WZOFCFwp4aJkhc7FLJMdbad98QAsAxoz3kxpejg9rg6Nwn2mOrXjYYLts55JwR9etdE2cq3ugtN-UPHNoj5qCAY9rg6Nwn2mOrXjYYLts55JwR9etdE2cWXeR8G-UPHNoks9eAC9rg6Nwn2mOrXK7Viwy55JwR9etdE2cbTDqEq9VBXuhFNbD0vkO8Am-G87WZOFaKC-B55JwR9etdE2cq4hoRoWNBp2ZYLcoYBkO8Am-G87WZOe_pEg355JwR9etdE2cMjRkhm9VBXuheJqBf4kO8Am-G87WZOU9ptifPSqbxptGKjskbTDqEq3P_5GVdAIzzT9rg6Nwn2mOrXlT0FwL9tMBMpAjHyEob95VUp9VBXuhyDRSQskO8Am-G87WZOZOJJ3W9tMBMpAjHyEoxu8LyD9VBXuhVCOK7akO8Am-G87WZOeiN4cu9tMBMpAjHyEosFCYQEsAxoz3icssgE9rg6Nwn2mOrXCPLHED9tMBMpAjHyEokr8MN91IdGzPEv8J2D9rg6Nwn2mOrXCPLHED9tMBMpAjHyEobTDqEq1IdGzPHX9aX_9rg6Nwn2mOrXFaKC-B9tMBMpAjHyEoq4hoRoWNBp2ZC8uuHfkO8Am-G87WZOhVHBnUWpRMjBliVoN8WXeR8GXD0EpJkLuzFFBqPUIXmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnJHoWFpwB7KFTLcWNCmdM3b7v4E0kxSnKknuyEaX8w-ZTsYQTEaX8w-LcWNCmZTsYQTEaX8w-LcWNCmyRWR9jVIYRzlLcWNCm2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSAkO8Am-G87WZO6CP-TnWpRMjBliVoN8WXeR8GUTlYuWNXsdkGkO8Am-G87WZOCPLHEDWpRMjBliVoN8Ku5yQBsAxoz3haSs8m9rg6Nwn2mOrXU9ptifWpRMjBliVoN8EoxbrCXD0EpJ6Tbr9OkO8Am-G87WZOn0ix4MPSqbxpIl6V2jsFCYQE9VBXuhGDAbnxkO8Am-G87WZODAxIEzWZQzAijxquEIKu5yQBsAxoz3GMoCkYkO8Am-G87WZOmavva4WpRMjBjU8jWyHnnLsUqPX8TtKD7D5pkO8Am-G87WZOmavva4WpRMjBjU8jWy7MEdFEqPX8Tta6CbzMkO8Am-G87WZOSajD2APSqbxpPiAwX5WXeR8G-UPHNo7O7u-LkO8Am-G87WZOFaKC-BPSqbxpPiAwX5q4hoRo-UPHNo8IuCImkO8Am-G87WZONB-GvjWZQzAiDgraE1HnnLsUcGJje2O9pHGAkO8Am-G87WZOoIL1JuEphGNz_BOZrpBaa_eU3P_5GV4vZN0fkO8Am-G87WZOoIL1JuEphGNz_BOZrpWXeR8G3P_5GVgvL1tlkO8Am-G87WZO5UKSbgWZQzAiOylM9YHnnLsUcGJje2vAO_JqkO8Am-G87WZOPZVFLRWZQzAiyaLqa7WXeR8GDivhrxfJw2lUkO8Am-G87WZOV9WzKdPSqbxplGpTmaHnnLsUUTlYuWDYuYmXIDF89bmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
     "days": "26,34,42,50,58,66,74,82,90,98,106,114,122,130,138,146,154,162,170,178,186,194,202,210,218,258,266,274,282,290,298,306,314,322,330,338,346,354,362,370",
     "at": [
@@ -5106,8 +5162,8 @@
      "351-358"
     ],
     "other": {
-     "ab-3": "119,144-151,160-167,208-215,255-262,271-278,287-305,307-310,320-328,335,337-343,345-350,361-366",
-     "ohne-kind": "319,329-334,369-374"
+     "ab-3": "145-151,161-167,209-215,255-262,271-278,287-310,319-326,335-350,361-368",
+     "ohne-kind": "327-334,369-374"
     },
     "details": {
      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Turnloewen-Mini/27-1545": "_riNw9il",
@@ -5152,7 +5208,7 @@
      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternabend-Sauberkeitsentwicklung-Fruehkindliche-Sexualitaet/27-2269": "XDFbPZLW"
     }
    },
-   "partsHash": "ef5383899b89bd4b8fe6efe675ef5f179da0013be4d5f7930160f0dc86fd59eb",
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
    "list": {
     "pages": 2
    }
@@ -5576,15 +5632,15 @@
      }
     }
    ],
-   "inputHash": "5fcf91e3bffe022d2ac057c23925d6bf0065e829605ac5fee0c6bdd58b214b36",
+   "inputHash": "841947571efe1fb5211d4c389abcefeeb4115b114e7d587dd5fbb5d549b0e054",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T03:02:19+01:00",
+   "checkedAt": "2027-01-01T11:22:44+01:00",
    "changedAt": "2026-12-30T09:47:04+01:00",
    "read": {
-    "whole": "2026-12-31T08:56:35+01:00",
-    "until": "2027-12-31",
-    "excerpt": "c3e1bd853800a9af",
+    "whole": "2027-01-01T09:31:03+01:00",
+    "until": "2028-01-01",
+    "excerpt": "17c13786f8711364",
     "lines": "FtN_3dwB7KFTVsyZXwdM3b7v4E0kxSnKknuyEaX8w-ZTsYQTEaX8w-VsyZXwZTsYQTEaX8w-VsyZXwyRWR9jVIYRzlVsyZXw2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSA9rg6Nwn2mOrXxhi83UWpRMjBJLc_TbVImOzB9VBXuhVzIhx0kO8Am-G87WZO-POkzHWpRMjBJLc_TbPMoAw69VBXuhBSmlQu9rg6Nwn2mOrXQEDvWt55JwR9etdE2cq3ugtNWNBp2Z41GiPu9rg6Nwn2mOrX2Tqeqp55JwR9etdE2co5UNjxWNBp2ZJ-Zoh9mBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
     "days": "26,34,42,50",
     "at": [
@@ -5600,7 +5656,7 @@
      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Musikloewen-Kinder-1-2-Jahre/27-1471": "5t9jDcDg"
     }
    },
-   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
   },
   "seite:https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/143": {
    "events": [
@@ -5766,8 +5822,8 @@
       "maxMonths": 12
      },
      "availability": {
-      "status": "ohne-anmeldung",
-      "note": "8 Plätze laut Buchungsseite; keine Anmeldung nötig"
+      "status": "frei",
+      "note": "8 Plätze frei; keine Anmeldung nötig"
      },
      "schedule": {
       "kind": "dates",
@@ -6356,7 +6412,7 @@
      "providerId": "drk-familienbildung-duesseldorf",
      "venueId": "drk-familienbildung-duesseldorf-gerresheim",
      "title": "Väter im Viertel - Offener Treff für Väter und Kinder bis zu 3 Jahren",
-     "summary": "Monatlicher Offener Treff für Väter mit ihren Kindern bis 3 Jahre: Austausch über Erziehung, Vaterschaft und Familie sowie gemeinsames Spiel. Anmeldung bis Mittwoch 11 Uhr vor dem Termin.",
+     "summary": "Monatlicher Offener Treff für Väter mit ihren Kindern bis 3 Jahre: Austausch über Erziehung, Vaterschaft und Familie sowie gemeinsames Spiel mit Anregungen. Anmeldung vorab nötig, die Frist richtet sich nach dem Termin.",
      "category": "treffs-cafes",
      "topics": [
       "vaeter",
@@ -6432,15 +6488,15 @@
      }
     }
    ],
-   "inputHash": "9f439ad67eacc6f957c1e674853b72207ed8afe342d2c32a6c2826cb8f95cab5",
+   "inputHash": "2dd6d62a14d10280c545fa4a91282e0e1599cf3219f16824a5636b29faafaf17",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T03:02:19+01:00",
-   "changedAt": "2026-12-31T08:56:35+01:00",
+   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "changedAt": "2027-01-01T09:31:03+01:00",
    "read": {
-    "whole": "2026-12-31T08:56:35+01:00",
+    "whole": "2027-01-01T09:31:03+01:00",
     "until": "2028-01-01",
-    "excerpt": "b93ed3376d9d9dd9",
+    "excerpt": "e4a87e80ca16cf76",
     "lines": "_dBuWRwB7KFTqk10nAdM3b7v4E0kxSnKknuyEaX8w-ZTsYQTEaX8w-qk10nAZTsYQTEaX8w-qk10nAyRWR9jVIYRzlqk10nA2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSAkO8Am-G87WZOYrIzbS9tMBMpXtFFWzb95VUpXD0EpJnh2waNkO8Am-G87WZOiFyMWC9tMBMpXtFFWzHnnLsUWNBp2ZtMGEONkO8Am-G87WZOhv4LSDWpRMjBJLc_Tbq3ugtNsAxoz3QPTS0QkO8Am-G87WZODDNng_aJkhc7FLJMdbPMoAw6XD0EpJzGVCz4kO8Am-G87WZOYrIzbS9tMBMpAjHyEoq3ugtN3P_5GVJTPK2i9rg6Nwn2mOrXiFyMWC9tMBMpAjHyEoAy4hsz9QsUzrlTgyfDkO8Am-G87WZOVVFjy49tMBMpzNGJRzq3ugtNXD0EpJPO3odBkO8Am-G87WZO7ImqEQaJkhc75zQO9mPMoAw6XD0EpJlIvDxgkO8Am-G87WZOSaz98W55JwR9FpFW2BjWlQrz9VBXuhFYyjiTkO8Am-G87WZONGyZ3455JwR9FpFW2BbTDqEq9VBXuhz9Z9xCkO8Am-G87WZORvjyen9tMBMplLCn1Vb95VUpXD0EpJWxb_dykO8Am-G87WZO7ImqEQaJkhc73gEotdPMoAw6XD0EpJ6GEVIikO8Am-G87WZOiLBs_DWpRMjBxZg3uzPMoAw6sAxoz3eJPlI9kO8Am-G87WZOZT49F0WpRMjBxZg3uzL68GqNXD0EpJ_LVKdfkO8Am-G87WZOVVFjy4WpRMjB1FZlfkq3ugtNsAxoz3W_0JokkO8Am-G87WZO7ImqEQaJkhc7tOIdhfPMoAw6XD0EpJjnyQUxkO8Am-G87WZO0tkmHf9tMBMpXO6xB_q3ugtNXD0EpJ73QBzNkO8Am-G87WZOg068dgWpRMjBAeE6e6q3ugtNsAxoz3GQOdJikO8Am-G87WZO7ImqEQaJkhc7Ubq-FAPMoAw6XD0EpJfSkpppkO8Am-G87WZOzqT1vS9tMBMpGWGxdiq3ugtN3P_5GVfiMHKQ9rg6Nwn2mOrXxq2bcRaJkhc7jBrr9fPMoAw6UTlYuWAA1nU7kO8Am-G87WZO7ILMl09tMBMprePJ5qq3ugtN3P_5GVb303AwkO8Am-G87WZO7ImqEQaJkhc7i9pbqFPMoAw6WNBp2ZAzPVJwkO8Am-G87WZO7ImqEQaJkhc7ZFtT1SPMoAw6XD0EpJWpwEYqmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
     "days": "26,34,42,50,58,66,74,82,90,98,106,114,122,130,138,146,154,162,170,178,186,194,202,210",
     "at": [
@@ -6455,7 +6511,7 @@
      "184-191"
     ],
     "other": {
-     "ohne-kind": "71-78,95-110,119-144,153-168,177-183,193-200"
+     "ohne-kind": "71-78,95-110,119-126,129-144,153-168,177-183,193-200"
     },
     "details": {
      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW-Offener-Treff-Elterncaf/27-1005": "2dFCZaWm",
@@ -6482,8 +6538,7 @@
      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Themenfruehstueck-Zurueck-in-den-Job/27-1955": "VxpeyWrz",
      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Vaeter-im-Viertel-Offener-Treff-fuer-Vaeter-und-Kinder-bis-zu-3-Jahren/27-1814.1": "3UtvQZw2",
      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Vaeter-im-Viertel-Offener-Treff-fuer-Vaeter-und-Kinder-bis-zu-3-Jahren/27-1814.2": "k0CE0IaO"
-    },
-    "doubts": 1
+    }
    },
    "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
   },
@@ -6734,29 +6789,27 @@
      }
     }
    ],
-   "inputHash": "a90069a5671b6968dcdac0ff41861f30434e1992c1a42cd71e108a7bbbc63adc",
+   "inputHash": "e44053f83d3899f3b3b926e3f0cdd1f295c2c20de447247fa083bf5318da4ba7",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T03:02:19+01:00",
+   "checkedAt": "2027-01-01T11:22:44+01:00",
    "changedAt": "2026-12-30T17:05:58+01:00",
    "read": {
-    "whole": "2026-12-31T08:56:35+01:00",
-    "until": "2027-12-31",
-    "excerpt": "c9635a9e44eca7cf",
-    "lines": "14vHD4wB7KFTuhPhSpdM3b7v4E0kxSnKknuyZTsYQTZTsYQTquYvqbuhPhSpZTsYQTquYvqbuhPhSpyRWR9jVIYRzluhPhSp2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSA3-W5Af5jJi7abXrkRxWpRMjB0aqHzOE7Se1MvXFMwmXDckgR9rg6Nwn2mOrXbXrkRx9tMBMpXtFFWzQiG5uAtKhZnYO25IUz9rg6Nwn2mOrXbXrkRxWpRMjBJLc_TbQiG5uAq6muPqZJoyxtkO8Am-G87WZObXrkRxWpRMjBJLc_TbE7Se1MvXFMwmQXGE3h9rg6Nwn2mOrXdmJlXHWpRMjBJLc_Tbb95VUpvXFMwmI3pOykkO8Am-G87WZOdmJlXHWpRMjBJLc_Tbo5UNjxvXFMwmtBLwlPkO8Am-G87WZOlzIBFo9tMBMpAjHyEoKu5yQBtKhZnYSD5Z_BmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
-    "days": "26,34,42,50,58,66,74",
+    "whole": "2027-01-01T09:31:03+01:00",
+    "until": "2028-01-01",
+    "excerpt": "54fa461cebd93469",
+    "lines": "14vHD4wB7KFTuhPhSpdM3b7v4E0kxSnKknuyZTsYQTZTsYQTquYvqbuhPhSpZTsYQTquYvqbuhPhSpyRWR9jVIYRzluhPhSp2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSA9rg6Nwn2mOrXbXrkRx9tMBMpXtFFWzQiG5uAtKhZnYO25IUz9rg6Nwn2mOrXbXrkRxWpRMjBJLc_TbQiG5uAq6muPqZJoyxtkO8Am-G87WZObXrkRxWpRMjBJLc_TbE7Se1MvXFMwmQXGE3h9rg6Nwn2mOrXdmJlXHWpRMjBJLc_Tbb95VUpvXFMwmI3pOykkO8Am-G87WZOdmJlXHWpRMjBJLc_Tbo5UNjxvXFMwmtBLwlPkO8Am-G87WZOlzIBFo9tMBMpAjHyEoKu5yQBtKhZnYSD5Z_BmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
+    "days": "26,34,42,50,58,66",
     "at": [
-     "48-55",
-     "56-63",
-     "64-71",
-     "72-78"
+     "39-46",
+     "47-54",
+     "55-62",
+     "63-70"
     ],
     "other": {
-     "vorbei": "23-30",
-     "ohne-termin": "33-47"
+     "ohne-termin": "23-38"
     },
     "details": {
-     "https://www.drk-bildung-duesseldorf.de/kurse/familienbildung/kurs/Interessentenliste-Eltern-Kind-Schwimmen-EKiS/26-3067": "KBmjqx15",
      "https://www.drk-bildung-duesseldorf.de/kurse/familienbildung/kurs/Interessentenliste-Eltern-Kind-Schwimmen-EKiS/27-3000": "rfNzc-rs",
      "https://www.drk-bildung-duesseldorf.de/kurse/familienbildung/kurs/Interessentenliste-Eltern-Kind-Schwimmen-EKiS/27-3049": "xmUUZZCK",
      "https://www.drk-bildung-duesseldorf.de/kurse/familienbildung/kurs/Interessentenliste-Eltern-Kind-Schwimmen-EKiS/27-3067": "PDQfuHrt",
@@ -6765,7 +6818,238 @@
      "https://www.drk-bildung-duesseldorf.de/kurse/familienbildung/kurs/Eltern-Kind-Schwimmen-EKiS-15-25-Jahre/27-3002": "GOaqX_o-"
     }
    },
-   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  },
+  "seite:https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/137": {
+   "events": [
+    {
+     "providerId": "drk-familienbildung-duesseldorf",
+     "venueId": "drk-familienbildung-duesseldorf-gerresheim",
+     "title": "Kreativzeit: Schneegestöber",
+     "summary": "Gemeinsames Kreativangebot für Eltern und Kinder im Winter, bei dem gestaltet und ausprobiert wird. Ein einzelner Termin.",
+     "category": "buehne",
+     "topics": [
+      "kreativ"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "0,00 €",
+     "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Kreativzeit-Schneegestoeber/27-1820",
+     "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/137",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "3 Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-11T15:00",
+        "end": "2027-01-11T16:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "drk-familienbildung-duesseldorf",
+     "venueId": "drk-familienbildung-duesseldorf-pempelfort",
+     "title": "Kamishibai Erzähltheater: Heule Eule (2–5 Jahre)",
+     "summary": "Bilderbuchbetrachtung mit Kamishibai für kleine Kinder: Waldtiere wollen einer weinenden kleinen Eule helfen. Einzeltermin, Anmeldung nötig.",
+     "category": "buehne",
+     "topics": [
+      "vorlesen",
+      "theater"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "0,00 €",
+     "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Kamishibai-Erzaehltheater-Heule-Eule/27-1750",
+     "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/137",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "7 Plätze frei; Anmeldung per E-Mail oder telefonisch"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-11T15:00",
+        "end": "2027-02-11T16:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "drk-familienbildung-duesseldorf",
+     "venueId": "drk-familienbildung-duesseldorf-pempelfort",
+     "title": "Kamishibai Erzähltheater: Die drei kleinen Schweinchen",
+     "summary": "Bilderbuchbetrachtung mit Erzähltheater zur Geschichte der drei kleinen Schweinchen und dem Wolf, für Kinder von 2 bis 5 Jahren.",
+     "category": "buehne",
+     "topics": [
+      "vorlesen",
+      "theater"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "0,00 €",
+     "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Kamishibai-Erzaehltheater-Die-drei-kleinen-Schweinchen/27-1752",
+     "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/137",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "6 Plätze frei; Anmeldung per E-Mail oder telefonisch"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-05-20T15:00",
+        "end": "2027-05-20T16:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "drk-familienbildung-duesseldorf",
+     "venueId": "drk-familienbildung-duesseldorf-gerresheim",
+     "title": "Kamishibai Erzähltheater: Die fünf im Handschuh",
+     "summary": "Erzähltheater mit Bildern für Eltern und Kinder ab etwa anderthalb Jahren: Fünf Tiere machen es sich gemeinsam in einem Handschuh gemütlich. Die Kinder schauen und hören zu.",
+     "category": "buehne",
+     "topics": [
+      "vorlesen",
+      "theater"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "0,00 €",
+     "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Kamishibai-Erzaehltheater-Die-fuenf-im-Handschuh/27-1825",
+     "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/137",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "10 Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-06-07T15:00",
+        "end": "2027-06-07T16:30"
+       }
+      ]
+     }
+    }
+   ],
+   "inputHash": "f6d1baed3bf678136cc569fd0bd2a6df0c270bff6f898cc1c9a89a52e6c74d9b",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "changedAt": "2027-01-01T09:31:03+01:00",
+   "read": {
+    "whole": "2027-01-01T09:31:03+01:00",
+    "until": "2028-01-01",
+    "excerpt": "41fb147ef59c119e",
+    "lines": "e6NN26wB7KFTbFEfH8dM3b7v4E0kxSnKknuyEaX8w-ZTsYQTEaX8w-bFEfH8ZTsYQTEaX8w-bFEfH8yRWR9jVIYRzlbFEfH82zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSAkO8Am-G87WZOlPU4OJ55JwR9etdE2cHnnLsUXD0EpJ28UXqt9rg6Nwn2mOrX4pJjESWZQzAiDTBkKBbTDqEqrYOonaH8H8x3kO8Am-G87WZOdG2-AJaJkhc7ezT93DPMoAw6E69GwAKclwCPkO8Am-G87WZO48aDngaJkhc75zQO9mPMoAw63P_5GV3ilZFnkO8Am-G87WZOGgPvXsaJkhc75zQO9mPMoAw6E69GwAI6JyykkO8Am-G87WZObgOrddaJkhc75zQO9mPMoAw6Uc4SAF61cdceoC5RhxIFKdNdmeJKrNaJkhc75zQO9mPMoAw6C4uWhE-gBJWgkO8Am-G87WZOMkxFoOaJkhc75zQO9mGwCylm4zDtio7dsyaikO8Am-G87WZOHxDvkC55JwR9FpFW2BHnnLsU9zUOUw8ojz9e9rg6Nwn2mOrXaAou9raJkhc7mMWJpcq3ugtN5s-xpuuBShlmkO8Am-G87WZOOIwyBM55JwR90Bx-BuHnnLsUXD0EpJc6DZaP9rg6Nwn2mOrXjEaapZ9tMBMplLCn1VD49jeaE69GwA5kkz0okO8Am-G87WZOlRkoz0aJkhc7xcZGdqPMoAw63P_5GVJVPiL8kO8Am-G87WZO-HJT5LWZQzAivkdNisHnnLsUsAxoz3yrcudPkO8Am-G87WZOMkxFoOaJkhc73gEotdq3ugtNE69GwALlLaIo9rg6Nwn2mOrXMkxFoOaJkhc73gEotdGwCylm-WAKIsTxL8nv9rg6Nwn2mOrXBsJ2HkxioBqznvSh799tMBMpllUwcVbTDqEqE69GwA9zf17kkO8Am-G87WZO4Mc1vlaJkhc7wwSbxvPMoAw63fTlgUHxkYPFkO8Am-G87WZONiHh0m55JwR9J_XR3fHnnLsUXD0EpJaQNG6MkO8Am-G87WZOMkxFoOaJkhc70PI9LIq3ugtN3fTlgU2s4coS9rg6Nwn2mOrX7F6PExaJkhc70PI9LIPMoAw6YIIwfDGkaYqvkO8Am-G87WZOMkxFoOaJkhc70PI9LIGwCylm4zDtioF8pwMDkO8Am-G87WZOa3cf4qWZQzAivV7ltxHnnLsUsAxoz377aS1moC5RhxIFKdNdmqxJ6aWpRMjBxZg3uzHnnLsUC4uWhEznFhuzkO8Am-G87WZOMkxFoOaJkhc73wBbVuq3ugtN9zUOUwOW88-5SAqgYJmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnJHoWFpwB7KFTbFEfH8dM3b7v4E0kxSnKknuyEaX8w-ZTsYQTEaX8w-bFEfH8ZTsYQTEaX8w-bFEfH8yRWR9jVIYRzlbFEfH82zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSA9rg6Nwn2mOrX900flbaJkhc73wBbVuPMoAw6rYOonaXJ0tHpkO8Am-G87WZOMkxFoOaJkhc73wBbVuGwCylmDivhrxe6T2NZkO8Am-G87WZOoIL1JuEphGNz_BOZrpBaa_eU3P_5GV4vZN0fkO8Am-G87WZOMkxFoOaJkhc7tOIdhfGwCylmRPPHg2x4lj_qkO8Am-G87WZOPSvZYz55JwR9huGJjVHnnLsUXD0EpJhApQQTkO8Am-G87WZOBsJ2HkxioBqznvSh79WZQzAikOrIzXHnnLsUqPX8TtUgGS_39rg6Nwn2mOrXuSwCoYaJkhc7FpRSF1PMoAw6DivhrxMDGEtooC5RhxIFKdNdNc-PFSaJkhc7FpRSF1tjEBuVC4uWhEtTid0c9rg6Nwn2mOrX_zlKl9aJkhc7Ubq-FAPMoAw64zDtioDgZMyKkO8Am-G87WZO6FoW1-aJkhc7Ubq-FAPMoAw6E69GwAy2hMRH9rg6Nwn2mOrXti5Wa7aJkhc7Ubq-FAPMoAw69zUOUwK-K9y5kO8Am-G87WZOjHAytQaJkhc7Ubq-FAPMoAw65s-xpu3CU2PgkO8Am-G87WZO7F6PEx9tMBMpGWGxdiHnnLsUE69GwAn71GkhkO8Am-G87WZOdBLmERaJkhc7jBrr9fPMoAw6E69GwAThbvGikO8Am-G87WZOBMGE2paJkhc7jBrr9fPMoAw6qPX8TtRwquIYoC5RhxIFKdNdcL0f7xaJkhc7jBrr9ftjEBuVC4uWhEq2RqAa9rg6Nwn2mOrXuSwCoYaJkhc7jBrr9f1R1-n44zDtioS9pfr9kO8Am-G87WZO4Wn6cV55JwR9gMS6aJHnnLsUXD0EpJXCkTBE9rg6Nwn2mOrXjEaapZWpRMjBnT7BPdHnnLsU5s-xpuhnGGT-kO8Am-G87WZOId6_pBWZQzAipcuqFhq3ugtNE69GwADU7FCPkO8Am-G87WZOMCxPsxWZQzAipcuqFhHnnLsUsAxoz3re1E_39rg6Nwn2mOrXjEaapZWpRMjBEBb73sbTDqEq-WAKIs_q0aOF9rg6Nwn2mOrXSVNvbjaJkhc7i9pbqFPMoAw6E69GwAyWDGJXkO8Am-G87WZOqAg25qaJkhc7i9pbqFo5UNjxDivhrx9TJQVu9rg6Nwn2mOrXAfT1vwaJkhc7i9pbqFBaa_eUrYOona3vHHCnj3Q7WimBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnhPzELTwB7KFTbFEfH8dM3b7v4E0kxSnKknuyEaX8w-ZTsYQTEaX8w-bFEfH8ZTsYQTEaX8w-bFEfH8yRWR9jVIYRzlbFEfH82zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSAkO8Am-G87WZOAfT1vwWpRMjBZDi3xkD49jea3fTlgUY2btXDkO8Am-G87WZOjEaapZaJkhc7m6Hz4ptjEBuV4zDtioiIx8Uc9rg6Nwn2mOrXuSwCoYaJkhc7m6Hz4p1R1-n49zUOUwrECAt7kO8Am-G87WZOK9PMOF55JwR9njDctjHnnLsUXD0EpJ1oLGIlkO8Am-G87WZObgOrddaJkhc7q7Srp1PMoAw64zDtioBLyeyZ9rg6Nwn2mOrXVdeu-YaJkhc7q7Srp1PMoAw6E69GwAsfprKlkO8Am-G87WZOuSwCoYaJkhc7ZFtT1SPMoAw6-WAKIs3q4VRKkO8Am-G87WZOtq8GYSWpRMjBhZ5-T0PMoAw6E69GwAk9QY6_9rg6Nwn2mOrX2K6hN2aJkhc7CvsF0WPMoAw6rYOonaFjnbF2kO8Am-G87WZOjEaapZaJkhc7lvdfG9Baa_eUqPX8TtOA8PV-kO8Am-G87WZOmHTsdh55JwR9LjY6KIHnnLsUXD0EpJKRikUVkO8Am-G87WZOu7URjYaJkhc7hwt_-APMoAw63fTlgUUgZiVF9rg6Nwn2mOrXjEaapZaJkhc7hwt_-Aodr1nB9zUOUwoR5eIIkO8Am-G87WZO4Mc1vlaJkhc7hwt_-A1R1-n4qPX8TtPoTU6BCKgb5-mBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
+    "days": "26,34,42,50,58,66,74,82,90,98,106,114,122,130,138,146,156,164,172,180,188,196,204,212,220,260,268,276,284,292,302,310,318,326,334,342,350,358,366,374,382,390,398,406,414,422,430,438,446,454,494,502,510,518,526,534,542,550,558,566,574,582,590,598",
+    "at": [
+     "23-30",
+     "129-136",
+     "421-428",
+     "515-522"
+    ],
+    "other": {
+     "ab-3": "31-118,121-128,137-224,257-420,429-458,491-514,523-586,591-602",
+     "ohne-termin": "587-590"
+    },
+    "details": {
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Kreativzeit-Schneegestoeber/27-1820": "2_-bzdQV",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Kleine-Forscher-Wir-experimentieren-mit-Alltagsmaterialien/27-2007": "86tJx_8_",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Kreativtag-Wir-bauen-Schrottroboter/27-2131": "jntp1smp",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Kreatives-Gestalten-mit-Papierkugeln-fuer-Eltern-und-Kinder-ab-3-Jahren/27-1965": "tVFK-jXY",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Kochen-Die-schnelle-gesunde-Familienkueche/27-2132": "It65iQmp",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Trommelworkshop-Der-Klang-der-Trommeln/27-2261": "O0sc9J3s",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Feuerwerkstatt/27-2731": "MdFl4DTk",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Familienklettern-in-der-Kletterhalle/27-2100": "bZqYlVq6",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Abenteuersporthalle/27-2301": "InDaXsgk",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Familienklettern/27-2794": "BDvV_q8-",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Kamishibai-Erzaehltheater-Die-dumme-Augustine/27-1821": "9ZHudwb4",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Ponyzeit-Hallo-kleines-Pony/27-2133": "TwpYXaQY",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Kamishibai-Erzaehltheater-Als-die-Raben-noch-bunt-waren/27-1970": "kQMskxIx",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Kamishibai-Erzaehltheater-Heule-Eule/27-1750": "HFiN1k-w",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Familienklettern-in-der-Kletterhalle/27-2134": "ji7y7wPc",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Familienklettern-in-der-Kletterhalle/27-2181": "O36HExSy",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eine-Welt-voller-Eigenarten-der-Forscherkurs-Alter-4-6-Jahre/27-2135": "PiNho_N6",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Scratch-Jr/27-2362": "9s6E5Sow",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Kreativzeit-Kunterbunter-Osterspass/27-1822": "oiSOJ_Wl",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Familienklettern-in-der-Kletterhalle/27-2363": "JqCV1BP0",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Der-fahrende-Bauernhof/27-2201": "OFDFtT-k",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Familienklettern-in-der-Kletterhalle/27-2102": "sj25_zxU",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Kamishibai-Erzaehltheater-Der-groesste-Schatz-der-Welt/27-1751": "uG8KcYNU",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Fahrender-Bauernhof/27-2736": "tSxRKSLr",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Familienklettern-in-der-Kletterhalle/27-2302": "DSuFPGi4",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Ab-in-die-Werkstatt-Wir-bauen-ein-Igelhaus-fuer-den-Kitagarten/27-2009": "2bqNpKiO",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Familienklettern-in-der-Kletterhalle/27-2170": "oTpmk0W4",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Kreativer-Tanz-Workshop-fuer-Eltern-und-Kinder-ab-3-Jahre/27-1931": "2skqX2HI",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Familienklettern-in-der-Kletterhalle/27-2631": "6e93mwEs",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Kamishibai-Erzaehltheater-Die-Raupe-Nimmersatt/27-1823": "RX7qehmc",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eine-Welt-voller-Eigenarten-der-Forscherkurs-Alter-4-6-Jahre/27-2404": "PrHoIr80",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Kinderbauernhof-Niederheid/27-2172": "1OfSrnka",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Experimente-Thema-Magnetismus/27-2751": "0OuiocJr",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Waldexperte/27-2103": "JLpj3kZI",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Wir-schnitzen/27-2136": "gmOtq98t",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Wildnis-Training/27-2303": "JLpj3kZI",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Ab-in-die-Werkstatt-Insektenhotels-bauen-Ein-Zuhause-fuer-kleine-Nuetzlinge/27-2790": "gn3XQ55y",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Der-fahrende-Bauernhof/27-2137": "6qqqV4Kd",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Trommelworkshop-Klang-der-Trommeln/27-2138": "NKgdHr0L",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/UEberleben-beGreifen-Vater-Kind-Waldlager/27-2405": "GZstRF3l",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Kraeuterwanderung-und-Seifenherstellung/27-2733": "NKZlMqbK",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Kinderbauernhof-Niederheid/27-2105": "wFshX5xH",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Kreativzeit-Fruehlingszauber/27-1824": "JUj4vXSE",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Ponyzeit-Hallo-kleines-Pony/27-2784": "N0tSEom1",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Bienenprojekt/27-2139": "vEBg_172",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Kamishibai-Erzaehltheater-Die-drei-kleinen-Schweinchen/27-1752": "bQhmaZbZ",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Ponyzeit-Hallo-kleines-Pony/27-2183": "kEBUEtzR",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Kleine-Forscher-Experimente-mit-Wasser/27-2140": "i9noJTxn",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Niedrigseilgarten/27-2173": "fr7ZINUl",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Ponyzeit--Hallo-kleines-Pony/27-2008": "BTt6Xdwg",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Ponyzeit--Hallo-kleines-Pony/27-2365": "iOBz6p8y",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Ponyzeit-Hallo-kleines-Pony/27-2106": "RunoD-QZ",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Kinderbauernhof-Niederheid/27-2304": "bHmB063i",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Kamishibai-Erzaehltheater-Die-fuenf-im-Handschuh/27-1825": "La8FsX_v",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Trommelworkshop-Der-Klang-der-Trommeln/27-2107": "Xz5_bhfh",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eselwanderung-fuer-die-ganze-Familie/27-2141": "Xz5_bhfh",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Kinderbauernhof-Niederheid/27-2184": "kHH6u8Pd",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eselwanderung-fuer-MA/27-2142": "pt3cZ4nd",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Schatzsuche/27-2004": "hKYjWipM",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Ponyzeit-Hallo-kleines-Pony/27-2406": "ytmndXXK",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Kreativzeit-Sommer-Bastel-Sause/27-1826": "A6b2tn7g",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eselwanderung-fuer-die-gesamte-Familie/27-2366": "mXdbcUS_",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Ponyzeit-Hallo-kleines-Pony/27-2305": "qWUCrVKw",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Scratch-Jr/27-2407": "Oh5I0duO"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "list": {
+    "pages": 3
+   }
   }
  },
  "places": [
@@ -6794,112 +7078,6 @@
    "foundOn": "2026-12-28"
   }
  ],
- "added": {
-  "gjtu19x9": {
-   "age": {
-    "value": {
-     "minMonths": 1,
-     "maxMonths": 12
-    },
-    "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-Baby-Zeit/27-1184",
-    "keys": [
-     "4WZo4n",
-     "PSqbxpQp2cdlKw4oLv"
-    ],
-    "on": "2027-01-01",
-    "confirmedAt": "2027-01-01T03:20:08+01:00"
-   }
-  },
-  "8jx7rda5": {
-   "age": {
-    "value": {
-     "minMonths": 1,
-     "maxMonths": 12
-    },
-    "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-Baby-Zeit/27-1183",
-    "keys": [
-     "4WZo4n",
-     "PSqbxpQp2cdlgLX0xF"
-    ],
-    "on": "2027-01-01",
-    "confirmedAt": "2027-01-01T03:20:08+01:00"
-   }
-  },
-  "50tcuxcy": {
-   "age": {
-    "value": {
-     "minMonths": 1,
-     "maxMonths": 4
-    },
-    "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW--Kurs-mit-Babymassage/27-1041",
-    "keys": [
-     "q0qXi_",
-     "55JwR9l7zp05Q-MzQC"
-    ],
-    "on": "2027-01-01",
-    "confirmedAt": "2027-01-01T03:20:08+01:00"
-   }
-  },
-  "4sxh65bf": {
-   "age": {
-    "value": {
-     "minMonths": 1,
-     "maxMonths": 4
-    },
-    "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW--Kurs-mit-Babymassage/27-1008",
-    "keys": [
-     "q0qXi_",
-     "9tMBMpoTJzwSUGGrT0"
-    ],
-    "on": "2027-01-01",
-    "confirmedAt": "2027-01-01T03:20:08+01:00"
-   }
-  },
-  "w1xp6nwn": {
-   "age": {
-    "value": {
-     "minMonths": 1,
-     "maxMonths": 4
-    },
-    "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW--Kurs-mit-Babymassage/27-1066",
-    "keys": [
-     "q0qXi_",
-     "aJkhc7KhVVTjyM3hFR"
-    ],
-    "on": "2027-01-01",
-    "confirmedAt": "2027-01-01T03:20:08+01:00"
-   }
-  },
-  "gyfh342b": {
-   "age": {
-    "value": {
-     "minMonths": 1,
-     "maxMonths": 4
-    },
-    "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW--Kurs-mit-Babymassage/27-1035",
-    "keys": [
-     "q0qXi_",
-     "55JwR9nDaDnsoekSqq"
-    ],
-    "on": "2027-01-01",
-    "confirmedAt": "2027-01-01T03:20:08+01:00"
-   }
-  },
-  "crwxwusu": {
-   "age": {
-    "value": {
-     "minMonths": 0,
-     "maxMonths": 2
-    },
-    "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW--Kurs-Babys-geb-November-Dezember-2026/27-1022",
-    "keys": [
-     "-rEI4N"
-    ],
-    "on": "2027-01-01",
-    "confirmedAt": "2027-01-01T03:20:08+01:00"
-   }
-  }
- },
  "asked": {
   "3gcbci87": {
    "age": {
@@ -6979,5 +7157,9 @@
     "text": "Iw-h6tzYMQ69"
    }
   }
+ },
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "nirgends"
  }
 }

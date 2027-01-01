@@ -65,7 +65,7 @@ ADR 0005 legte fest, dass die Wegzeit aus einer statischen GTFS-Matrix entsteht:
 - Die Wegzeit ist eine ehrliche Schätzung aus Soll-Daten: keine Verspätungen, eher pessimistisch (Wartezeit, ein Fußweg je Umstieg, 1 Min. Puffer).
 - `data:build` rechnet die Tabelle bei jedem Build. Gemessen wurden ca. 7 s unter Last; ein Cache über einen Hash ist der Ausweg.
 - Der Auszug muss mit dem Fahrplanwechsel erneuert werden. Der Skill prüft das bei jedem Lauf, CI warnt kurz vor dem Ablauf und danach, wird aber nie rot.
-- Die Tabelle wächst linear mit der Zahl der Orte (≈ 0,5 kB gzip je Ort), Budget 64 kB. **Geändert durch Plan 0051 (2026-10-27): Budget 120 kB**, gemessen ≈ 0,7 kB je Ort; Nachtrag unten.
+- Die Tabelle wächst linear mit der Zahl der Orte (≈ 0,5 kB gzip je Ort), Budget 64 kB. **Geändert durch Plan 0051 (2026-10-27): Budget 120 kB, seit Plan 0107 180 kB**, gemessen ≈ 0,7 kB je Ort; Nachtrag unten.
 - ADR 0005 gilt weiter als Ziel („Öffi-Wegzeit statt Luftlinie, offline, ohne Drittanbieter“), mit den Abweichungen oben. ADR 0003: `nearestStops` gestrichen. ADR 0010 bleibt unverändert, denn `src/data/transit.ts` lädt nur und importiert nichts aus `src/domain`.
 
 ## Nachtrag (2026-10-06): Wochen-Push (Plan 0017, ADR 0014)
@@ -79,3 +79,7 @@ Nutzerentscheid vom 2026-10-27: „Wähle auch Größenbudgets, die Sinn ergeben
 ## Nachtrag (2026-12-26, Plan 0066): `fflate` auch zum Packen
 
 Punkt 10 erlaubt `fflate` in `scripts/pipeline/io` zum Entpacken des Feeds. Das Archiv der Rohseiten (`io/raw-pages.ts`, ADR 0026, Nachtrag) packt damit auch. Der Ort bleibt derselbe, eine neue Abhängigkeit kommt nicht dazu.
+
+## Nachtrag (2027-01-01, Plan 0107): Spalten auffüllen, Budget 180 kB
+
+Der Build füllt die Spalten auf ein Vielfaches von 3 auf (`alignedPlaces`), weil Base64 je 3 Bytes zusammenfasst und gzip die Ähnlichkeit der Zeilen sonst nicht findet. Eine Füllspalte liegt rund 1 m neben einem echten Ort, das Format bleibt. `Wegzeit-Daten` bekommt 180 statt 120 kB, gerechnet für 250 Orte. Gemessen bei 146 Orten: 101,5 kB.

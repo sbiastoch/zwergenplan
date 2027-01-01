@@ -98,7 +98,7 @@ import { isAppendPaused } from "../lib/verdicts.ts";
 import type { Admit, Appeal } from "./admission.ts";
 import type { Instances } from "./admission-step.ts";
 import { CatalogError, GateError } from "./discover-git.ts";
-import { judgeEntry, providerInputOf, relatedIds, withExcerpts } from "./discover-judge.ts";
+import { isAffectedBy, judgeEntry, providerInputOf, withExcerpts } from "./discover-judge.ts";
 import { GONE, type Proof, type ProofContext, proveEntry, rebuildEntry } from "./discover-proof.ts";
 import type { PlatformResult } from "./discover-sources.ts";
 import { effortOf } from "./extract.ts";
@@ -969,9 +969,19 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
             reject(find, `Dublette von ${id} (${why})`, "beweis", orte, { dublette: true });
           const owner = pagesOwner(entry, catalog);
           if (owner) return duplicate(owner, "gleiche Programmseiten");
-          // Kam inzwischen ein Nachbar dazu, kannte der Aufnahme-Richter dessen Angebote nicht: noch einmal
+          // Kam inzwischen ein Nachbar oder derselbe Kurs dazu, kannte ihn der Aufnahme-Richter nicht: noch einmal
           const late = catalog.filter((p) => !before.has(p.id));
-          const judged = relatedIds(proven, late).size > 0 ? await judgeNow() : first;
+          const judged = isAffectedBy(late, {
+            entry: proven,
+            raw: read,
+            raws,
+            catalog,
+            stock,
+            today: o.today,
+            freeDays,
+          })
+            ? await judgeNow()
+            : first;
           if (!judged) return;
           entry = judged.entry;
           let { raw } = judged;

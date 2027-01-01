@@ -1,0 +1,72 @@
+{
+ "version": 2,
+ "units": {
+  "seite:http://moegeldorf2000.de/kinderturnen/top-themen/programm.html": {
+   "events": [
+    {
+     "providerId": "spvgg-moegeldorf-2000",
+     "venueId": "spvgg-moegeldorf-2000",
+     "title": "Mutter-Kind-Turnen (18 Monate bis 2 Jahre)",
+     "summary": "Gemeinsames Turnen für Kleinkinder ab 18 Monaten mit Begleitperson in der Vereinshalle. Schnuppern ist nach Absprache mit der Übungsleitung möglich.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "http://moegeldorf2000.de/kinderturnen/top-themen/programm.html",
+     "sourceUrl": "http://moegeldorf2000.de/kinderturnen/top-themen/programm.html",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 24
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Schnuppern nach Absprache mit der Übungsleitung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "15:45",
+      "end": "16:45",
+      "from": "2027-01-05"
+     }
+    }
+   ],
+   "inputHash": "773155465bd7bfcb62c597587f3a7ff3d0f4a8f08207cf3d1ceca11406076dbb",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "changedAt": "2027-01-01T09:08:02+01:00",
+   "read": {
+    "whole": "2027-01-01T09:08:02+01:00",
+    "until": "2028-01-01",
+    "excerpt": "64718d8ef37cfc05",
+    "lines": "bl1D1iwB7KFTB1p0LTVIYRzlHhS9805LufHsPL5wrFow_H0PGWizslloe3-IODJOx1vS3DAZVIAS0cNUcr2IC-8dk-77urBkvS3DAZg7W-d_NUcr2IaWtqi5ow_H0P_SCVQyn6rJRPWdkmMkNUcr2IMbm7yOgncln3qcGWdOn0o44dFPz28ovNGOrV1B9bSXnmDe7mHJGa8e4E0kxS7RZSerB-1sz2Y9zriA",
+    "at": [
+     "10-14"
+    ],
+    "other": {
+     "ab-3": "15-25"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ },
+ "asked": {
+  "da5v493f": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "ghNu9ZEBFriG"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "ghNu9ZEBFriG"
+   }
+  }
+ }
+}

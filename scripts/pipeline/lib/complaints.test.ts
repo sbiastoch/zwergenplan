@@ -59,6 +59,27 @@ describe("complaintsOf: Titel", () => {
   });
 });
 
+describe("complaintsOf: Bekannte Termine, die der Antwort fehlen", () => {
+  const entry = (day: string) => ["Babyrunde", `${day}2026, 9 Uhr`];
+  const page = [...entry("12.10."), ...entry("19.10."), ...entry("26.10.")];
+  const round = (omitted: string[], lines = [3, 4, 5, 6, 7, 8]) => ({
+    ...offer("Babyrunde", lines, { schedule: { kind: "dates", dates: [{ start: "2026-10-26T09:00" }] } }),
+    omitted,
+  });
+
+  it("stehen sie noch in seinen Zeilen, fragt der Lauf, ob sie weiter gelten", () => {
+    expect(complaints(page, [round(["2026-10-12T09:00", "2026-10-19T09:00", "2026-11-02T09:00"])])).toEqual([
+      "events.0 („Babyrunde“): hatte bisher auch 2026-10-12 09:00, 2026-10-19 09:00, seine Zeilen nennen diese Tage noch; finden die Termine weiter statt, gehören sie mit in dates, sonst bleibt es dabei",
+    ]);
+    expect(complaints(page, [round(["2026-10-12T09:00"], [5, 6, 7, 8])], { 3: "abgesagt", 4: "abgesagt" })).toEqual([]);
+  });
+
+  it("sagt die Liste den Tag ab, fragt niemand", () => {
+    const off = [...page.slice(0, 3), "Am 19.10.2026 entfällt die Babyrunde", ...page.slice(4)];
+    expect(complaints(off, [round(["2026-10-19T09:00"])])).toEqual([]);
+  });
+});
+
 describe("complaintsOf: Zeilen ohne Erklärung", () => {
   const page = ["PEKiP", "mittwochs 10 Uhr", "Stillcafé", "freitags", "von 9 bis 11 Uhr", "Über uns"];
 

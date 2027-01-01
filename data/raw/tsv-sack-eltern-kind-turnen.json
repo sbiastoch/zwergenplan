@@ -1,0 +1,96 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://tsvsack.de/turnen/": {
+   "events": [
+    {
+     "providerId": "tsv-sack-eltern-kind-turnen",
+     "venueId": "tsv-sack-eltern-kind-turnen",
+     "title": "Eltern-und-Kind-Turnen für Kinder ab 2 Jahren (Freitag)",
+     "summary": "Gemeinsames Turnen von Eltern und Kleinkindern ab 2 Jahren in der Sacker Turnhalle, jeden Freitagnachmittag.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://tsvsack.de/turnen/",
+     "sourceUrl": "https://tsvsack.de/turnen/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Auskunft telefonisch bei der Übungsleitung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "15:30",
+      "end": "17:00",
+      "from": "2027-01-01"
+     }
+    }
+   ],
+   "inputHash": "4e638a3cc0d51a97f2055d9fac88b74221b8414d93c5a35654b8700789244f6d",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T10:28:44+01:00",
+   "changedAt": "2027-01-01T10:01:45+01:00",
+   "read": {
+    "whole": "2027-01-01T10:28:44+01:00",
+    "until": "2028-01-01",
+    "excerpt": "8902c81cc162da64",
+    "lines": "AX9xplwB7KFTceYUhCAiP9SDPWBqWvW8SB_OtJ1-jea8KOFSuna0EGFStnnGbDi51FqxvCGEjEXwhggIt8d6y-vM2LuI14nHIjQpzIhhWemaa2w2m5Ml7s-dwW5mI3q-w_CFQ6WElYhxuk41WTMM6VQKE-Qlll394Ck3kzH9",
+    "at": [
+     "16-17"
+    ],
+    "other": {
+     "ab-3": "8-11",
+     "ohne-kind": "6-7,12-15,18-19"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ },
+ "added": {
+  "5074i598": {
+   "price": {
+    "value": {
+     "price": "Kind 66 € im Jahr",
+     "membershipFee": true
+    },
+    "url": "http://tsvsack.de/wp-content/uploads/2026/11/BeitragserhoehungTSVSack2027.pdf",
+    "keys": [
+     "6qGuv9xzEt7W"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T10:28:55+01:00"
+   }
+  }
+ },
+ "asked": {
+  "5074i598": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "HyPe8Y2LM4t1"
+   }
+  }
+ },
+ "factPages": [
+  {
+   "url": "http://tsvsack.de/wp-content/uploads/2026/11/BeitragserhoehungTSVSack2027.pdf",
+   "kind": "pdf",
+   "since": "2027-01-01",
+   "used": "2027-01-01"
+  }
+ ],
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "gefunden"
+ }
+}

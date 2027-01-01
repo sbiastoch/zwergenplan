@@ -1,0 +1,164 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://tsvurdenbach.de/abteilungen/kidsclub/": {
+   "events": [
+    {
+     "providerId": "tsv-urdenbach-kidsclub",
+     "venueId": "tsv-urdenbach-kidsclub",
+     "title": "Eltern-Kind-Turnen I, Kurs 1 (montags, 2–3 Jahre)",
+     "summary": "Freies Turnangebot für Kinder von 2 bis 3 Jahren mit Elternbegleitung: Die Kinder erkunden selbständig verschiedene Turnstationen. Nach zwei Schnupperterminen ist eine TSV-Mitgliedschaft nötig.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://tsvurdenbach.de/abteilungen/kidsclub/",
+     "sourceUrl": "https://tsvurdenbach.de/abteilungen/kidsclub/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "„Offen für Neu-Mitglieder“; Schnuppertraining über Clubway buchen"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "15:00",
+      "end": "16:00",
+      "from": "2027-01-04"
+     }
+    },
+    {
+     "providerId": "tsv-urdenbach-kidsclub",
+     "venueId": "tsv-urdenbach-kidsclub",
+     "title": "Eltern-Kind-Turnen I, Kurs 2 (freitags, 2–3 Jahre)",
+     "summary": "Freies Turnangebot für Kinder von 2 bis 3 Jahren mit Elternbegleitung: Die Kinder erkunden selbständig verschiedene Turnstationen. Nach zwei Schnupperterminen ist eine TSV-Mitgliedschaft nötig.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://tsvurdenbach.de/abteilungen/kidsclub/",
+     "sourceUrl": "https://tsvurdenbach.de/abteilungen/kidsclub/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "„Offen für Neu-Mitglieder“; Schnuppertraining über Clubway buchen"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "15:00",
+      "end": "16:00",
+      "from": "2027-01-01"
+     }
+    }
+   ],
+   "inputHash": "5fad02d8517588e0acc8e14ade3ed81a5cab178bb5f54df8e46115af06e0f1b4",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "changedAt": "2027-01-01T09:13:17+01:00",
+   "read": {
+    "whole": "2027-01-01T09:13:17+01:00",
+    "until": "2028-01-01",
+    "excerpt": "3e8c3775aff1922b",
+    "lines": "K03TFVwB7KFTb82_2KAiP9SDbicErE2rVacKZMSrFBEZ24xof7XX_Apm8vOhIeFVvkfUc1bq1PTwEfJfPI94vy2H07MDNlCnTz0uunDtL4Gh3nGlgKEZJ7pD6AsmfTKPBsaOjD0Vko3nGlgKkLuFlE6AsmfTKPBsaOxqtIzeG0HcHNOOJomcZyoO3uhWV4zIkc25UiM720SeOOJomcevJDsN6AsmfTkc25Uio_Vg_S7f2IjlRF374fKeZ_luhWV4zIkc25Ui_pIVZRRF374fz9hJb-hWV4zIkc25UiC5PX5Dru3JQRXsuHQKDWpPYhhWV4zIkc25UigqDOsJXsuHQK_lFGV2hWV4zIkc25UiHwFrA5BRQI33HyOh7IqfUVZrHQS9pZzNSwWAsoHLjssr3RwQaX2sv5XdsgsYi0YCdIZYERpeep6357vLq3gwwnGGMjgEnEjBcHKx1O0-05n_l8D8Yjf90Z9MCPbxdXio3fyT",
+    "at": [
+     "9,12-15,17-22,77-78",
+     "9,12-15,17,23-27,77-78"
+    ],
+    "other": {
+     "ab-3": "28-60",
+     "kein-kinderangebot": "68-70,73-76",
+     "ohne-termin": "71-72"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ },
+ "added": {
+  "hocjrkhk": {
+   "price": {
+    "value": {
+     "price": "15,00 € pro Monat (KidsClub-Mitgliedsbeitrag)",
+     "membershipFee": true
+    },
+    "url": "https://tsvurdenbach.de/wp-content/uploads/2026/05/tsv1894-beitragsordnung-Stand-20.03.2026-1.pdf",
+    "keys": [
+     "qFhSLK",
+     "_ynCt4",
+     "hXgZ90"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T09:23:26+01:00"
+   }
+  },
+  "fe92mkrb": {
+   "price": {
+    "value": {
+     "price": "15,00 € pro Monat (KidsClub-Mitgliedsbeitrag)",
+     "membershipFee": true
+    },
+    "url": "https://tsvurdenbach.de/wp-content/uploads/2026/05/tsv1894-beitragsordnung-Stand-20.03.2026-1.pdf",
+    "keys": [
+     "qFhSLK",
+     "_ynCt4",
+     "hXgZ90"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T09:23:26+01:00"
+   }
+  }
+ },
+ "asked": {
+  "hocjrkhk": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "KWEhgRP4cN8C"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "KWEhgRP4cN8C"
+   }
+  },
+  "fe92mkrb": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "KWEhgRP4cN8C"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "KWEhgRP4cN8C"
+   }
+  }
+ },
+ "factPages": [
+  {
+   "url": "https://tsvurdenbach.de/wp-content/uploads/2026/05/tsv1894-beitragsordnung-Stand-20.03.2026-1.pdf",
+   "kind": "pdf",
+   "since": "2027-01-01",
+   "used": "2027-01-01"
+  }
+ ],
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "gefunden"
+ }
+}

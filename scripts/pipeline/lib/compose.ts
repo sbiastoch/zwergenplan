@@ -65,6 +65,8 @@ export interface Placed {
    * Antwort sagt es, aber seine Zeilen nicht; es gilt deshalb nicht. `offen`: Seine Zeilen nennen Ferien, die Antwort nicht.
    */
   pause?: "unbelegt" | "offen";
+  /** Bekannte Termine nach heute, deren Tag die neue Terminliste nicht mehr nennt (Plan 0103, Nachtrag 1) */
+  omitted?: string[];
 }
 
 export interface Composed {
@@ -142,6 +144,15 @@ function withEarlier(next: Changes["schedule"], before: RawEvent["schedule"] | u
   if (!before.dates.some((d) => starts.has(d.start))) return undefined;
   const earlier = datesUntil(before, today).filter((d) => !starts.has(d.start));
   return { kind: next.kind, dates: [...earlier, ...next.dates].sort((a, b) => a.start.localeCompare(b.start)) };
+}
+
+/** Beginn der bekannten Termine nach heute, deren Tag die neue Terminliste nicht nennt */
+function omittedDates(next: RawEvent["schedule"], before: RawEvent["schedule"], today: string): string[] {
+  if (next.kind !== "dates" || before.kind !== "dates") return [];
+  const days = new Set(next.dates.map((d) => d.start.slice(0, 10)));
+  return before.dates.flatMap(({ start }) =>
+    start.slice(0, 10) > today && !days.has(start.slice(0, 10)) ? [start] : [],
+  );
 }
 
 /**
@@ -646,6 +657,7 @@ export function compose(given: readonly ReadAnswer[], reading: Reading, ctx: Com
     }
     const pause = answer ? pauseOf(isUnstated, parsed.data.schedule, bounded, all) : {};
     const isPlaced = changes.venueId !== undefined || changes.movingTo !== undefined || venueId !== fields.venueId;
+    const omitted = before ? omittedDates(bounded, before, today) : [];
     return [
       {
         event,
@@ -657,6 +669,7 @@ export function compose(given: readonly ReadAnswer[], reading: Reading, ctx: Com
         ...(sure.has(label) ? { hasOwnPage: true as const } : {}),
         ...(bounded !== rule ? { isEndDerived: true as const } : {}),
         ...pause,
+        ...(omitted.length > 0 ? { omitted } : {}),
       },
     ];
   };

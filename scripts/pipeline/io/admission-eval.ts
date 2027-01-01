@@ -112,7 +112,10 @@ export async function measureAdmission(o: {
   const { appeal: mode } = measure;
   const started = performance.now();
   const cli = cliVersion(o.llm);
-  const cases = measure.dirs.flatMap(loadAdmissionCases).filter((c) => !o.only || o.only.includes(c.name));
+  const cases = measure.dirs
+    .flatMap(loadAdmissionCases)
+    // Gezeigtes wird nie mit Zwillingen verglichen (`admissionInputOf`), diese Frage gibt es also nicht
+    .filter((c) => (!o.only || o.only.includes(c.name)) && (mode !== "gezeigt" || c.data.zwillinge.length === 0));
   const options = { model: o.model, effort: o.effort, ...(o.llm ? { llm: o.llm } : {}) };
   const { signal } = new AbortController();
   const calls: CallRecord[] = [];

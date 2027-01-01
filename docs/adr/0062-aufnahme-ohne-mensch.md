@@ -50,3 +50,12 @@ Trockenlauf der Pflege am 2026-12-31 mit den Angeboten von 138 Anbietern in vier
 
 - **Punkt 2:** Auch die Terminseiten neuer Anbieter tragen `auto`. Ohne `auto` steht eine Seite nur noch im Katalog, wenn ein Mensch sie eingetragen hat oder sie älter ist als ADR 0066.
 - **Punkt 5:** Die Notbremse hält auch das Entdecken an. Eine eigene Höchstzahl für Nachprüfungen gibt es nicht (ADR 0063); reicht die Nacht nicht, kommt das älteste Urteil zuerst.
+
+## Nachtrag (2027-01-01, Plan 0101, Nachtrag 3): `fremd` heißt auch „steht schon bei einem anderen Anbieter“
+
+Bisher hieß `fremd`, dass die Seite einen anderen Veranstalter nennt. Die Pflege hängte so 13 Kurse eines Trägers an, die längst bei einem anderen standen, denn keine der Seiten verriet den zweiten. Jetzt sucht Code zu jedem neuen Angebot solche anderer Anbieter mit gleichem Titel und gleichem Beginn und legt sie dem Richter vor. Ist es derselbe Kurs, lautet das Urteil `fremd`.
+
+- Das gilt nur für Neues. Punkt 4 bleibt: Was die App zeigt, fällt nicht, weil ein anderer es auch anbietet, auch nicht, wenn es beim Anbieter auf eine andere Seite umzieht.
+- Haben zwei Anbieter denselben Kurs in derselben Nacht neu, bekommt ihn, wer zuerst dran ist. Sie kommen deshalb nacheinander vor den Richter.
+- So ein `fremd` hängt am anderen Kurs: Hat der andere Anbieter ihn nicht mehr, wird neu gefragt. Spätestens nach 90 Tagen fragt der Nachtlauf ohnehin wieder.
+- Code allein entscheidet nicht. „Eltern-Kind-Turnen“, mittwochs 16 Uhr, gibt es in mehreren Vereinen.

@@ -383,6 +383,8 @@ Neues ADR (Aufnahme von Anbietern ohne Mensch; ändert ADR 0033 und ADR 0051, Pu
 
 **Testfälle aus dem Trockenlauf Fürth vom 1.1.2027** (53119715387, noch ohne Anbieter-Richter; Plan 0101, Nachtrag 2): Sechs Aufnahmen standen unter anderem Namen schon im Katalog (`vhs-fuerth`, `ev-oberasbach`, `ev-veitsbronn`, `ev-st-michael-fuerth`, `ev-heilig-geist-fuerth`, `ev-st-johannis-burgfarrnbach`), und `vhs-zirndorf` galt wegen des Ortsnamens als Dublette der Kirchengemeinde. Nachgestellt ohne Modell: Nach dem Namen allein verwirft der Code nichts mehr. Fünf der sechs Gegenstücke bekam der Richter vorgelegt, `ev-veitsbronn` nicht: Über einen gemeinsamen Kalender-Host kamen 35 Anbieter in die Liste der 20. Ein Host mit mindestens sechs Anbietern zählt jetzt erst nach Name und Ort; danach stehen alle sechs auf Platz 1 bis 3. Ob der Richter sie erkennt, misst D5 mit diesen sieben Fällen.
 
+**Derselbe Kurs bei einem anderen Anbieter (2027-01-01, Plan 0101, Nachtrag 3):** Das Entdecken legt dem Aufnahme-Richter jetzt wie Pflege und Nachtlauf auch Angebote anderer Anbieter mit gleichem Titel und gleichem Beginn vor, selbst wenn deren Ort keine Lage hat. Kam ein solches erst während des Laufs dazu, urteilt er vor der Aufnahme noch einmal (`isAffectedBy`). Ein neuer Anbieter zeigt in der App noch nichts, `previous` und `shown` sind deshalb leer.
+
 ### Review Etappe 3 (2026-12-31) – Verdict: Überarbeiten, eingearbeitet
 
 Übernommen: B1 (Auszug und Reihenfolge um `auto`), M1 bis M9 und alle zehn kleineren Punkte. Abgelehnt: den besseren Namen auf später zu verschieben. Der Richter liest dafür nichts zusätzlich, und ein falscher Name fiele sonst niemandem auf.

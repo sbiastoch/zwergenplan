@@ -769,59 +769,6 @@
     {
      "providerId": "kaiserswerther-familienakademie",
      "venueId": "kaiserswerther-familienakademie",
-     "title": "Beckenbodentraining (Beckenboden als Kraftquelle), ab 14.01.27",
-     "summary": "Kräftigung des Beckenbodens, Haltung und Atemübungen für Frauen nach der Rückbildung oder mit Beckenbodenbeschwerden. Das Baby darf mitgebracht werden.",
-     "category": "bewegung",
-     "topics": [
-      "rueckbildung"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "price": "72,10 €",
-     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Beckenbodentraining-Beckenboden-als-Kraftquelle/27-8801",
-     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
-     "availability": {
-      "status": "frei",
-      "note": "Plätze frei"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-01-14T18:15",
-        "end": "2027-01-14T19:15"
-       },
-       {
-        "start": "2027-01-21T18:15",
-        "end": "2027-01-21T19:15"
-       },
-       {
-        "start": "2027-01-28T18:15",
-        "end": "2027-01-28T19:15"
-       },
-       {
-        "start": "2027-02-04T18:15",
-        "end": "2027-02-04T19:15"
-       },
-       {
-        "start": "2027-02-11T18:15",
-        "end": "2027-02-11T19:15"
-       },
-       {
-        "start": "2027-02-18T18:15",
-        "end": "2027-02-18T19:15"
-       },
-       {
-        "start": "2027-02-25T18:15",
-        "end": "2027-02-25T19:15"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "kaiserswerther-familienakademie",
-     "venueId": "kaiserswerther-familienakademie",
      "title": "Babymassage für Väter, ab 17.01.27",
      "summary": "Babymassage und Austausch für Väter mit Babys in den ersten Monaten, dazu erste Spiel- und Bewegungsangebote. Babyöl und Babydecke mitbringen.",
      "category": "babykurse",
@@ -1638,59 +1585,6 @@
     {
      "providerId": "kaiserswerther-familienakademie",
      "venueId": "kaiserswerther-familienakademie",
-     "title": "Beckenbodentraining (Beckenboden als Kraftquelle), ab 04.03.27",
-     "summary": "Kräftigung des Beckenbodens, Haltung und Atemübungen für Frauen nach der Rückbildung oder mit Beckenbodenbeschwerden. Das Baby darf mitgebracht werden.",
-     "category": "bewegung",
-     "topics": [
-      "rueckbildung"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "price": "72,10 €",
-     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Beckenbodentraining-Beckenboden-als-Kraftquelle/27-8802",
-     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
-     "availability": {
-      "status": "frei",
-      "note": "Plätze frei"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-03-04T18:15",
-        "end": "2027-03-04T19:15"
-       },
-       {
-        "start": "2027-03-11T18:15",
-        "end": "2027-03-11T19:15"
-       },
-       {
-        "start": "2027-03-18T18:15",
-        "end": "2027-03-18T19:15"
-       },
-       {
-        "start": "2027-04-08T18:15",
-        "end": "2027-04-08T19:15"
-       },
-       {
-        "start": "2027-04-15T18:15",
-        "end": "2027-04-15T19:15"
-       },
-       {
-        "start": "2027-04-22T18:15",
-        "end": "2027-04-22T19:15"
-       },
-       {
-        "start": "2027-04-29T18:15",
-        "end": "2027-04-29T19:15"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "kaiserswerther-familienakademie",
-     "venueId": "kaiserswerther-familienakademie",
      "title": "Elternstart NRW (Babys im 1. Lebensjahr), ab 10.03.27",
      "summary": "Kostenloser Treff mit einer Hebamme für Eltern mit Babys: Austausch über Stillen, Schlafen und die neue Familiensituation, dazu erste Spiel- und Bewegungsanregungen. Pro Kind einmal nutzbar.",
      "category": "babykurse",
@@ -2037,7 +1931,7 @@
      "registration": "mit-anmeldung",
      "cost": "kostenlos",
      "price": "kostenlos",
-     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kategorie/Das+Baby+ist+da/10",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
      "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
      "availability": {
       "status": "frei",
@@ -2091,7 +1985,7 @@
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
      "price": "99,00 €",
-     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Spiel-Bewegung-am-Vormittag-1-25-J/27-3303",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Spiel-Bewegung-am-Vormittag-1-25-J/27-3305",
      "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
      "age": {
       "minMonths": 12,
@@ -2109,32 +2003,32 @@
         "end": "2027-05-26T11:00"
        },
        {
-        "start": "2027-06-02T09:30",
-        "end": "2027-06-02T11:00"
-       },
-       {
-        "start": "2027-06-09T09:30",
-        "end": "2027-06-09T11:00"
-       },
-       {
-        "start": "2027-06-16T09:30",
-        "end": "2027-06-16T11:00"
-       },
-       {
-        "start": "2027-06-23T09:30",
-        "end": "2027-06-23T11:00"
-       },
-       {
-        "start": "2027-06-30T09:30",
-        "end": "2027-06-30T11:00"
-       },
-       {
-        "start": "2027-07-14T09:30",
-        "end": "2027-07-14T11:00"
-       },
-       {
         "start": "2027-09-29T09:30",
         "end": "2027-09-29T11:00"
+       },
+       {
+        "start": "2027-10-06T09:30",
+        "end": "2027-10-06T11:00"
+       },
+       {
+        "start": "2027-10-13T09:30",
+        "end": "2027-10-13T11:00"
+       },
+       {
+        "start": "2027-10-20T09:30",
+        "end": "2027-10-20T11:00"
+       },
+       {
+        "start": "2027-10-27T09:30",
+        "end": "2027-10-27T11:00"
+       },
+       {
+        "start": "2027-11-03T09:30",
+        "end": "2027-11-03T11:00"
+       },
+       {
+        "start": "2027-11-10T09:30",
+        "end": "2027-11-10T11:00"
        }
       ]
      }
@@ -2153,7 +2047,7 @@
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
      "price": "119,00 €",
-     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/MamaFit-BabyLove-Rueckbildungskurs-mit-Babymassage/27-2203",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/MamaFit-BabyLove-Rueckbildungskurs-mit-Babymassage/27-2205",
      "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
      "availability": {
       "status": "frei",
@@ -2167,32 +2061,32 @@
         "end": "2027-05-25T11:45"
        },
        {
-        "start": "2027-06-01T10:30",
-        "end": "2027-06-01T11:45"
-       },
-       {
-        "start": "2027-06-08T10:30",
-        "end": "2027-06-08T11:45"
-       },
-       {
-        "start": "2027-06-15T10:30",
-        "end": "2027-06-15T11:45"
-       },
-       {
-        "start": "2027-06-22T10:30",
-        "end": "2027-06-22T11:45"
-       },
-       {
-        "start": "2027-06-29T10:30",
-        "end": "2027-06-29T11:45"
-       },
-       {
-        "start": "2027-07-06T10:30",
-        "end": "2027-07-06T11:45"
-       },
-       {
         "start": "2027-11-09T10:30",
         "end": "2027-11-09T11:45"
+       },
+       {
+        "start": "2027-11-16T10:30",
+        "end": "2027-11-16T11:45"
+       },
+       {
+        "start": "2027-11-23T10:30",
+        "end": "2027-11-23T11:45"
+       },
+       {
+        "start": "2027-11-30T10:30",
+        "end": "2027-11-30T11:45"
+       },
+       {
+        "start": "2027-12-07T10:30",
+        "end": "2027-12-07T11:45"
+       },
+       {
+        "start": "2027-12-14T10:30",
+        "end": "2027-12-14T11:45"
+       },
+       {
+        "start": "2027-12-21T10:30",
+        "end": "2027-12-21T11:45"
        }
       ]
      }
@@ -2210,8 +2104,8 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "119,00 €",
-     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/MamaFit-BabyLove-Rueckbildungskurs-mit-Babymassage/27-2213",
+     "price": "102,00 €",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/MamaFit-BabyLove-Rueckbildungskurs-mit-Babymassage/27-2214",
      "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
      "availability": {
       "status": "frei",
@@ -2225,32 +2119,32 @@
         "end": "2027-05-13T12:30"
        },
        {
-        "start": "2027-05-20T11:15",
-        "end": "2027-05-20T12:30"
-       },
-       {
-        "start": "2027-06-03T11:15",
-        "end": "2027-06-03T12:30"
-       },
-       {
-        "start": "2027-06-10T11:15",
-        "end": "2027-06-10T12:30"
-       },
-       {
-        "start": "2027-06-17T11:15",
-        "end": "2027-06-17T12:30"
-       },
-       {
-        "start": "2027-06-24T11:15",
-        "end": "2027-06-24T12:30"
-       },
-       {
-        "start": "2027-07-01T11:15",
-        "end": "2027-07-01T12:30"
-       },
-       {
         "start": "2027-09-02T11:15",
         "end": "2027-09-02T12:30"
+       },
+       {
+        "start": "2027-09-09T11:15",
+        "end": "2027-09-09T12:30"
+       },
+       {
+        "start": "2027-09-16T11:15",
+        "end": "2027-09-16T12:30"
+       },
+       {
+        "start": "2027-09-30T11:15",
+        "end": "2027-09-30T12:30"
+       },
+       {
+        "start": "2027-10-07T11:15",
+        "end": "2027-10-07T12:30"
+       },
+       {
+        "start": "2027-10-14T11:15",
+        "end": "2027-10-14T12:30"
+       },
+       {
+        "start": "2027-10-21T11:15",
+        "end": "2027-10-21T12:30"
        },
        {
         "start": "2027-11-11T11:15",
@@ -2273,7 +2167,7 @@
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
      "price": "72,00 €",
-     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Mama-Yoga-mit-Baby/27-2503",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Mama-Yoga-mit-Baby/27-2504",
      "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
      "age": {
       "minMonths": 0,
@@ -2291,28 +2185,28 @@
         "end": "2027-05-20T14:00"
        },
        {
-        "start": "2027-06-03T12:45",
-        "end": "2027-06-03T14:00"
-       },
-       {
-        "start": "2027-06-10T12:45",
-        "end": "2027-06-10T14:00"
-       },
-       {
-        "start": "2027-06-17T12:45",
-        "end": "2027-06-17T14:00"
-       },
-       {
-        "start": "2027-06-24T12:45",
-        "end": "2027-06-24T14:00"
-       },
-       {
-        "start": "2027-07-01T12:45",
-        "end": "2027-07-01T14:00"
-       },
-       {
         "start": "2027-09-02T12:45",
         "end": "2027-09-02T14:00"
+       },
+       {
+        "start": "2027-09-09T12:45",
+        "end": "2027-09-09T14:00"
+       },
+       {
+        "start": "2027-09-16T12:45",
+        "end": "2027-09-16T14:00"
+       },
+       {
+        "start": "2027-09-30T12:45",
+        "end": "2027-09-30T14:00"
+       },
+       {
+        "start": "2027-10-07T12:45",
+        "end": "2027-10-07T14:00"
+       },
+       {
+        "start": "2027-10-14T12:45",
+        "end": "2027-10-14T14:00"
        },
        {
         "start": "2027-11-11T12:45",
@@ -2334,7 +2228,7 @@
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
      "price": "72,10 €",
-     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Beckenbodentraining-Beckenboden-als-Kraftquelle/27-8803",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Beckenbodentraining-Beckenboden-als-Kraftquelle/27-8804",
      "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
      "availability": {
       "status": "frei",
@@ -2344,40 +2238,250 @@
       "kind": "dates",
       "dates": [
        {
-        "start": "2027-05-13T18:15",
-        "end": "2027-05-13T19:15"
-       },
-       {
-        "start": "2027-05-20T18:15",
-        "end": "2027-05-20T19:15"
-       },
-       {
-        "start": "2027-06-03T18:15",
-        "end": "2027-06-03T19:15"
-       },
-       {
-        "start": "2027-06-10T18:15",
-        "end": "2027-06-10T19:15"
-       },
-       {
-        "start": "2027-06-17T18:15",
-        "end": "2027-06-17T19:15"
-       },
-       {
-        "start": "2027-06-24T18:15",
-        "end": "2027-06-24T19:15"
-       },
-       {
-        "start": "2027-07-01T18:15",
-        "end": "2027-07-01T19:15"
-       },
-       {
         "start": "2027-09-02T18:15",
         "end": "2027-09-02T19:15"
        },
        {
-        "start": "2027-11-11T18:15",
-        "end": "2027-11-11T19:15"
+        "start": "2027-09-09T18:15",
+        "end": "2027-09-09T19:15"
+       },
+       {
+        "start": "2027-09-16T18:15",
+        "end": "2027-09-16T19:15"
+       },
+       {
+        "start": "2027-09-30T18:15",
+        "end": "2027-09-30T19:15"
+       },
+       {
+        "start": "2027-10-07T18:15",
+        "end": "2027-10-07T19:15"
+       },
+       {
+        "start": "2027-10-14T18:15",
+        "end": "2027-10-14T19:15"
+       },
+       {
+        "start": "2027-10-21T18:15",
+        "end": "2027-10-21T19:15"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Spiel & Bewegung am Vormittag (1–2,5 J.), Start 21.07.27",
+     "summary": "Spiel-, Bewegungs- und Singangebote für Eltern mit Kindern von 1 bis 2,5 Jahren, mit Raum für freies Spiel und Austausch unter den Eltern.",
+     "category": "bewegung",
+     "topics": [
+      "bewegung",
+      "spielgruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "99,00 €",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Spiel-Bewegung-am-Vormittag-1-25-J/27-3304",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 30
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-07-21T09:30",
+        "end": "2027-07-21T11:00"
+       },
+       {
+        "start": "2027-07-28T09:30",
+        "end": "2027-07-28T11:00"
+       },
+       {
+        "start": "2027-08-04T09:30",
+        "end": "2027-08-04T11:00"
+       },
+       {
+        "start": "2027-08-11T09:30",
+        "end": "2027-08-11T11:00"
+       },
+       {
+        "start": "2027-08-18T09:30",
+        "end": "2027-08-18T11:00"
+       },
+       {
+        "start": "2027-08-25T09:30",
+        "end": "2027-08-25T11:00"
+       },
+       {
+        "start": "2027-09-01T09:30",
+        "end": "2027-09-01T11:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "MamaFit & BabyLove, Rückbildung mit Babymassage (Aug.–Okt. 2027)",
+     "summary": "Rückbildungsgymnastik für Mütter mindestens 6 Wochen nach der Geburt, danach Babymassage gemeinsam mit dem Baby. Großes Handtuch und Babyöl mitbringen.",
+     "category": "bewegung",
+     "topics": [
+      "rueckbildung",
+      "babymassage"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "119,00 €",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/MamaFit-BabyLove-Rueckbildungskurs-mit-Babymassage/27-2204",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "availability": {
+      "status": "frei",
+      "note": "Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-08-31T10:30",
+        "end": "2027-08-31T11:45"
+       },
+       {
+        "start": "2027-09-07T10:30",
+        "end": "2027-09-07T11:45"
+       },
+       {
+        "start": "2027-09-14T10:30",
+        "end": "2027-09-14T11:45"
+       },
+       {
+        "start": "2027-09-21T10:30",
+        "end": "2027-09-21T11:45"
+       },
+       {
+        "start": "2027-09-28T10:30",
+        "end": "2027-09-28T11:45"
+       },
+       {
+        "start": "2027-10-05T10:30",
+        "end": "2027-10-05T11:45"
+       },
+       {
+        "start": "2027-10-12T10:30",
+        "end": "2027-10-12T11:45"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Beckenbodentraining (Beckenboden als Kraftquelle), ab 14.01.27",
+     "summary": "Kräftigung des Beckenbodens, Haltung und Atemübungen für Frauen nach der Rückbildung oder mit Beckenbodenbeschwerden. Das Baby darf mitgebracht werden.",
+     "category": "bewegung",
+     "topics": [
+      "rueckbildung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "72,10 €",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Beckenbodentraining-Beckenboden-als-Kraftquelle/27-8801",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "availability": {
+      "status": "frei",
+      "note": "Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-14T18:15",
+        "end": "2027-01-14T19:15"
+       },
+       {
+        "start": "2027-01-21T18:15",
+        "end": "2027-01-21T19:15"
+       },
+       {
+        "start": "2027-01-28T18:15",
+        "end": "2027-01-28T19:15"
+       },
+       {
+        "start": "2027-02-04T18:15",
+        "end": "2027-02-04T19:15"
+       },
+       {
+        "start": "2027-02-11T18:15",
+        "end": "2027-02-11T19:15"
+       },
+       {
+        "start": "2027-02-18T18:15",
+        "end": "2027-02-18T19:15"
+       },
+       {
+        "start": "2027-02-25T18:15",
+        "end": "2027-02-25T19:15"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Beckenbodentraining (Beckenboden als Kraftquelle), ab 04.03.27",
+     "summary": "Kräftigung des Beckenbodens, Haltung und Atemübungen für Frauen nach der Rückbildung oder mit Beckenbodenbeschwerden. Das Baby darf mitgebracht werden.",
+     "category": "bewegung",
+     "topics": [
+      "rueckbildung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "72,10 €",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Beckenbodentraining-Beckenboden-als-Kraftquelle/27-8802",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "availability": {
+      "status": "frei",
+      "note": "Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-04T18:15",
+        "end": "2027-03-04T19:15"
+       },
+       {
+        "start": "2027-03-11T18:15",
+        "end": "2027-03-11T19:15"
+       },
+       {
+        "start": "2027-03-18T18:15",
+        "end": "2027-03-18T19:15"
+       },
+       {
+        "start": "2027-04-08T18:15",
+        "end": "2027-04-08T19:15"
+       },
+       {
+        "start": "2027-04-15T18:15",
+        "end": "2027-04-15T19:15"
+       },
+       {
+        "start": "2027-04-22T18:15",
+        "end": "2027-04-22T19:15"
+       },
+       {
+        "start": "2027-04-29T18:15",
+        "end": "2027-04-29T19:15"
        }
       ]
      }
@@ -2513,23 +2617,18 @@
     {
      "providerId": "kaiserswerther-familienakademie",
      "venueId": "kaiserswerther-familienakademie",
-     "title": "Spiel & Bewegung am Vormittag (1–2,5 J.), Start 21.07.27",
-     "summary": "Spiel-, Bewegungs- und Singangebote für Eltern mit Kindern von 1 bis 2,5 Jahren, mit Raum für freies Spiel und Austausch unter den Eltern.",
+     "title": "Beckenbodentraining (Beckenboden als Kraftquelle), ab 13.05.27",
+     "summary": "Beckenbodenkräftigung, Haltung und Atemübungen für Frauen nach der Rückbildung oder mit Beschwerden. Das Baby darf mitgebracht werden.",
      "category": "bewegung",
      "topics": [
-      "bewegung",
-      "spielgruppe"
+      "rueckbildung"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "99,00 €",
-     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Spiel-Bewegung-am-Vormittag-1-25-J/27-3304",
+     "price": "72,10 €",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Beckenbodentraining-Beckenboden-als-Kraftquelle/27-8803",
      "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
-     "age": {
-      "minMonths": 12,
-      "maxMonths": 30
-     },
      "availability": {
       "status": "frei",
       "note": "Plätze frei"
@@ -2538,32 +2637,32 @@
       "kind": "dates",
       "dates": [
        {
-        "start": "2027-07-21T09:30",
-        "end": "2027-07-21T11:00"
+        "start": "2027-05-13T18:15",
+        "end": "2027-05-13T19:15"
        },
        {
-        "start": "2027-07-28T09:30",
-        "end": "2027-07-28T11:00"
+        "start": "2027-05-20T18:15",
+        "end": "2027-05-20T19:15"
        },
        {
-        "start": "2027-08-04T09:30",
-        "end": "2027-08-04T11:00"
+        "start": "2027-06-03T18:15",
+        "end": "2027-06-03T19:15"
        },
        {
-        "start": "2027-08-11T09:30",
-        "end": "2027-08-11T11:00"
+        "start": "2027-06-10T18:15",
+        "end": "2027-06-10T19:15"
        },
        {
-        "start": "2027-08-18T09:30",
-        "end": "2027-08-18T11:00"
+        "start": "2027-06-17T18:15",
+        "end": "2027-06-17T19:15"
        },
        {
-        "start": "2027-08-25T09:30",
-        "end": "2027-08-25T11:00"
+        "start": "2027-06-24T18:15",
+        "end": "2027-06-24T19:15"
        },
        {
-        "start": "2027-09-01T09:30",
-        "end": "2027-09-01T11:00"
+        "start": "2027-07-01T18:15",
+        "end": "2027-07-01T19:15"
        }
       ]
      }
@@ -2571,18 +2670,17 @@
     {
      "providerId": "kaiserswerther-familienakademie",
      "venueId": "kaiserswerther-familienakademie",
-     "title": "MamaFit & BabyLove, Rückbildung mit Babymassage (Aug.–Okt. 2027)",
-     "summary": "Rückbildungsgymnastik für Mütter mindestens 6 Wochen nach der Geburt, danach Babymassage gemeinsam mit dem Baby. Großes Handtuch und Babyöl mitbringen.",
+     "title": "Beckenbodentraining (Beckenboden als Kraftquelle), ab 11.11.27",
+     "summary": "Kräftigung des Beckenbodens, Haltung und Atemübungen für Frauen nach der Rückbildung oder mit Beckenbodenbeschwerden. Babys dürfen gern mitgebracht werden.",
      "category": "bewegung",
      "topics": [
-      "rueckbildung",
-      "babymassage"
+      "rueckbildung"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "119,00 €",
-     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/MamaFit-BabyLove-Rueckbildungskurs-mit-Babymassage/27-2204",
+     "price": "61,80 €",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Beckenbodentraining-Beckenboden-als-Kraftquelle/27-8805",
      "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
      "availability": {
       "status": "frei",
@@ -2592,45 +2690,42 @@
       "kind": "dates",
       "dates": [
        {
-        "start": "2027-08-31T10:30",
-        "end": "2027-08-31T11:45"
+        "start": "2027-11-11T18:15",
+        "end": "2027-11-11T19:15"
        },
        {
-        "start": "2027-09-07T10:30",
-        "end": "2027-09-07T11:45"
+        "start": "2027-11-18T18:15",
+        "end": "2027-11-18T19:15"
        },
        {
-        "start": "2027-09-14T10:30",
-        "end": "2027-09-14T11:45"
+        "start": "2027-11-25T18:15",
+        "end": "2027-11-25T19:15"
        },
        {
-        "start": "2027-09-21T10:30",
-        "end": "2027-09-21T11:45"
+        "start": "2027-12-02T18:15",
+        "end": "2027-12-02T19:15"
        },
        {
-        "start": "2027-09-28T10:30",
-        "end": "2027-09-28T11:45"
+        "start": "2027-12-09T18:15",
+        "end": "2027-12-09T19:15"
        },
        {
-        "start": "2027-10-05T10:30",
-        "end": "2027-10-05T11:45"
-       },
-       {
-        "start": "2027-10-12T10:30",
-        "end": "2027-10-12T11:45"
+        "start": "2027-12-16T18:15",
+        "end": "2027-12-16T19:15"
        }
       ]
      }
     }
    ],
-   "inputHash": "f1a54fd54180e415cc685c978c988a48b9db7c94795aca79e58aa31187534606",
+   "inputHash": "b992aa56d5176e8e7c54585b1f36400c1d6c15eb1f7a581b20c67396293939ef",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T03:02:19+01:00",
-   "changedAt": "2026-12-31T00:56:07+01:00",
+   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "changedAt": "2027-01-01T11:22:44+01:00",
    "read": {
-    "whole": "2026-12-31T00:56:07+01:00",
-    "excerpt": "79432dd9b5678d67",
+    "whole": "2027-01-01T11:22:44+01:00",
+    "until": "2028-01-01",
+    "excerpt": "bd02ef34deafb441",
     "lines": "KiRBx5wB7KFT174Q76SKASwgil7asonsX2sLSKASwgil7asosH7YuiyRWR9jsH7YuihrhoVEywcSj-dA69KnyI_7OzIJEIfa4k9qn0-h1YptEaX8w-LaJ9ZbSHT60iOYXsvyFeH6p5IBn7rfa4ayc_1HNeOiTgdAhWSyJ3d9IUagKa_yhnmXvSG6FscUqWfTq8r8gtkTWILTMPslkSMYylSAXf2IY_PTZK5pHp1OBi55JwR9J2FHX5nuy-qH4rjDBpQ1iNy73Nez8edVyLKp0cwP4l_bfhV5_KpXFVHp1OBi55JwR9ZFAVl8nuy-qH4rjDBpQ1iNy7XO0GXRdVyLKpROlto99o07IhjXx1KIHp1OBiPSqbxpKliHYYnuy-qHXnKj25Q1iNy78gpD7UdVyLKp0cwP4l_bfhV5gAD1UHHp1OBi55JwR9EG65cSnuy-qH4rjDBpQ1iNy7dIuFrddVyLKpROlto99o07IhgAD1UHHp1OBi55JwR9P9eDHgnuy-qH4rjDBpQ1iNy7v2tHjHdVyLKp5n90sL9o07Ih_4SH99Hp1OBiPSqbxpamgVXAnuy-qH4rjDBpQ1iNy7-VMxXDdVyLKp0cwP4l_bfhV50jDz8LHp1OBiPSqbxpemTr7wnuy-qHXnKj25Q1iNy7T0k2ILdVyLKpROlto99o07IhC-WpuiHp1OBi9tMBMp2hbZ-2nuy-qH4rjDBpQ1iNy7CUifq_dVyLKpROlto99o07IhQNMB_hHp1OBiWZQzAijaeAOYnuy-qHXnKj25Q1iNy7HrqFkEdVyLKpROlto99o07IhkztdnhHp1OBiWZQzAiLRWueGnuy-qH4rjDBpQ1iNy7SBSeO8dVyLKp0cwP4l_bfhV5nU4KsYHp1OBiWZQzAiB5PVsSnuy-qH4rjDBpQ1iNy7eZp2DidVyLKpROlto99o07IhkbgVvhHp1OBiWZQzAiMrc_a8nuy-qH4rjDBpQ1iNy71dyd75dVyLKp0cwP4l_bfhV5QNMB_hHp1OBiPSqbxpDB7PSmnuy-qHXnKj25Q1iNy7GkaYqvdVyLKpROlto99o07IhYuDtx3Hp1OBi9tMBMp7QcmbSnuy-qH4rjDBpQ1iNy7xkX4fpdVyLKp0cwP4l_bfhV5Ws5yI_Hp1OBiWZQzAiChAl5Snuy-qHXnKj25Q1iNy7vpyRF4dVyLKp0cwP4l_bfhV5AldkQIHp1OBiWZQzAi8M7ktxnuy-qH4rjDBpQ1iNy7pmXHcgdVyLKpBg7q9I9o07IhufUaYRHp1OBiEphGNzlcdiUUnuy-qH4rjDBpQ1iNy7Uhr6kodVyLKpROlto99o07IhlD5HoQHp1OBiEphGNz5iHzYJnuy-qH4rjDBpQ1iNy7cRa-mxdVyLKpROlto99o07IhC-WpuiHp1OBi9tMBMpZeCWcxnuy-qH4rjDBpQ1iNy7G-3jjIdVyLKpROlto99o07IhsVkb7RHp1OBi9tMBMpYylqSDnuy-qHXnKj25Q1iNy7d95VrtdVyLKpROlto99o07IhmlFcRZHp1OBiPSqbxpmt5msGnuy-qHXnKj25Q1iNy7dW9_JDdVyLKp0cwP4l_bfhV5sVkb7RHp1OBi9tMBMpcacLgjnuy-qHXnKj25Q1iNy7jWvza_dVyLKpBg7q9I9o07IhPTZK5pHp1OBi55JwR9YXWb3Nnuy-qH4rjDBpQ1iNy7B8rUiZdVyLKpBg7q9I9o07Ih_KpXFVHp1OBi55JwR9qzJkwxnuy-qH4rjDBpQ1iNy7Bdqce8dVyLKpBg7q9I9o07Ihh-GEtPHp1OBiPSqbxpoIMfz6nuy-qHzE1IzeQ1iNy7D5sm3sdVyLKpROlto99o07IhFeH6p5IBn7rfa4ayc_1HNeOiTgdAhWSyJ3d9gXDYELoRgt9ZeLIuHbK8eGm08ApnQ6K8eGm09_8ReKHhS980JHoWFpwB7KFT174Q76SKASwgil7asonsX2sLSKASwgil7asosH7YuiyRWR9jsH7YuihrhoVEywcSj-dA69KnyI_7OzIJEIfa4k9qn0-h1YptEaX8w-LaJ9ZbSHT60iOYXsvy6ugiiMIBn7rfa4ayc_1HNeOiTgdAhWSyJ3d9IUagKa_yhnmXvSG6FscUqWfTq8r8gtkTWILTMPslkSMYylSAXf2IY_sVkb7RHp1OBi9tMBMpN_byWpnuy-qH4rjDBpQ1iNy7VFfmhEdVyLKpBg7q9I9o07IhjXx1KIHp1OBiPSqbxpSgvvnfnuy-qH4rjDBpQ1iNy78ojz9edVyLKp0cwP4l_bfhV5gAD1UHHp1OBi55JwR9Rwqyvwnuy-qH4rjDBpQ1iNy7MI2JM_dVyLKp0cwP4l_bfhV5mlFcRZHp1OBiPSqbxpib6_PDnuy-qHXnKj25Q1iNy7EQTGOrdVyLKpROlto99o07Ih_4SH99Hp1OBiPSqbxpD9jr5enuy-qH4rjDBpQ1iNy7Guh5w5dVyLKpBg7q9I9o07IhsVkb7RHp1OBi9tMBMpRvCCHxnuy-qHXnKj25Q1iNy7HUk1VudVyLKpBg7q9I9o07IhsVkb7RHp1OBi9tMBMp3LvD-8nuy-qHXnKj25Q1iNy76tJQO8dVyLKpBg7q9I9o07IhQNMB_hHp1OBiWZQzAiBpcVatnuy-qHXnKj25Q1iNy7Y70fdTdVyLKpBg7q9I9o07IhQNMB_hHp1OBiPSqbxpLfE3PAnuy-qHXnKj25Q1iNy7yB6oDWdVyLKpBg7q9I9o07Ihh-GEtPHp1OBiPSqbxpmnCAEanuy-qHzE1IzeQ1iNy7je8YuOdVyLKpBg7q9I9o07IhWs5yI_Hp1OBiWZQzAiAz5ytZnuy-qH4rjDBpQ1iNy7sg9-dJdVyLKpBg7q9I9o07IhkztdnhHp1OBiWZQzAiFsXhGZnuy-qH4rjDBpQ1iNy7YUOdNzdVyLKp0cwP4l_bfhV5nU4KsYHp1OBiWZQzAim9HjPGnuy-qH4rjDBpQ1iNy7eyh2rfdVyLKpBg7q9I9o07IhkbgVvhHp1OBiWZQzAi6_D3P9nuy-qH4rjDBpQ1iNy7bTzVYqdVyLKp0cwP4l_bfhV5AldkQIHp1OBiWZQzAiOVOgrSnuy-qH4rjDBpQ1iNy7y-rfWXdVyLKpBg7q9I9o07IhC-WpuiHp1OBi9tMBMpsjYUqUnuy-qH4rjDBpQ1iNy7mpRVXHdVyLKpBg7q9I9o07IhmlFcRZHp1OBiPSqbxpcUZDgsnuy-qHXnKj25Q1iNy7he637adVyLKpBg7q9I9o07IhYuDtx3Hp1OBi9tMBMpLrbO1Znuy-qH4rjDBpQ1iNy7QdTTbgdVyLKpBg7q9I9o07IhjXx1KIHp1OBiPSqbxpp2L2psnuy-qH4rjDBpQ1iNy7OW88-5dVyLKpBg7q9I9o07IhM4BXEAHp1OBiWZQzAiTagqK2nuy-qHXnKj25Q1iNy7Io3k3bdVyLKpBg7q9I9o07Ih2EZh43Hp1OBiPSqbxpvLlDwhnuy-qH4rjDBpQ1iNy7SD5Z_BdVyLKpBg7q9I9o07Ihh-GEtPHp1OBiPSqbxp3z9h64nuy-qHzE1IzeQ1iNy7fqVl_ydVyLKpBg7q9I9o07IhmlFcRZHp1OBiPSqbxpxoeujNnuy-qHXnKj25Q1iNy7gKs5vbdVyLKpBg7q9I9o07IhufUaYRHp1OBiaJkhc7L9gAi3nuy-qH4rjDBpQ1iNy7ubjrC4dVyLKpBg7q9I9o07IhlD5HoQHp1OBiaJkhc7IymhgRnuy-qH4rjDBpQ1iNy7VP7mnMdVyLKpBg7q9I9o07Ih6ugiiMIBn7rfa4ayc_1HNeOiTgdAhWSyJ3d9gXDYELoRgt9ZeLIuHbK8eGm08ApnQ6K8eGm09_8ReKHhS980hPzELTwB7KFT174Q76SKASwgil7asonsX2sLSKASwgil7asosH7YuiyRWR9jsH7YuihrhoVEywcSj-dA69KnyI_7OzIJEIfa4k9qn0-h1YptEaX8w-LaJ9ZbSHT60iOYXsvyRq4hW3IBn7rfa4ayc_1HNeOiTgdAhWSyJ3d9IUagKa_yhnmXvSG6FscUqWfTq8r8gtkTWILTMPslkSMYylSAXf2IY_gAD1UHHp1OBi55JwR9KEoUqqnuy-qH4rjDBpQ1iNy78s6DhgdVyLKpBg7q9I9o07IhmlFcRZHp1OBiPSqbxpU5lEEnnuy-qHXnKj25Q1iNy76ZXqHPdVyLKpBg7q9I9o07Ihh-GEtPHp1OBiPSqbxpieA3pLnuy-qHzE1IzeQ1iNy7CJS-ibdVyLKpBg7q9I9o07IhQNMB_hHp1OBiWZQzAiV-LOyxnuy-qHXnKj25Q1iNy7vc6IJsdVyLKpBg7q9I9o07IhAldkQIHp1OBiWZQzAi_VbDPdnuy-qH4rjDBpQ1iNy7oeuqukdVyLKpBg7q9I9o07IhWs5yI_Hp1OBiWZQzAi--1Capnuy-qH4rjDBpQ1iNy7bw3O-fdVyLKpBg7q9I9o07IhQNMB_hHp1OBiPSqbxpOY_3alnuy-qHXnKj25Q1iNy7PnaF9CdVyLKpBg7q9I9o07IhYuDtx3Hp1OBi9tMBMpSb5Eywnuy-qH4rjDBpQ1iNy7NOWqhGdVyLKpBg7q9I9o07IhmlFcRZHp1OBiPSqbxpAaIWG9nuy-qHXnKj25Q1iNy7W0dvkwdVyLKpBg7q9I9o07IhjXx1KIHp1OBiPSqbxp5jFq3Fnuy-qH4rjDBpQ1iNy7K-K9y5dVyLKpBg7q9I9o07IhmlFcRZHp1OBiPSqbxpGmO6trnuy-qHXnKj25Q1iNy7HUs80bdVyLKpBg7q9I9o07Ihh-GEtPHp1OBiPSqbxpk6xA6mnuy-qHzE1IzeQ1iNy7Sq5MSBdVyLKpBg7q9I9o07IhYuDtx3Hp1OBi9tMBMpfI2DbOnuy-qH4rjDBpQ1iNy7OFVcbzdVyLKpBg7q9I9o07Ihh-GEtPHp1OBiPSqbxpHztdYDnuy-qHzE1IzeQ1iNy7Ofl525dVyLKpBg7q9I9o07IhjXx1KIHp1OBiPSqbxpkw56XQnuy-qH4rjDBpQ1iNy7rECAt7dVyLKpBg7q9I9o07IhQNMB_hHp1OBiPSqbxpgIPBzNnuy-qHXnKj25Q1iNy7Z6ZWgbdVyLKpBg7q9I9o07IhQNMB_hHp1OBiWZQzAi-N52Vjnuy-qHXnKj25Q1iNy7X_WutAdVyLKpBg7q9I9o07IhWs5yI_Hp1OBiWZQzAiZhTsT2nuy-qH4rjDBpQ1iNy7s4nv2SdVyLKpBg7q9I9o07IhAldkQIHp1OBiWZQzAilSTg_Onuy-qH4rjDBpQ1iNy7YSXWMBdVyLKpBg7q9I9o07Ihh-GEtPHp1OBiPSqbxpUHn5k7nuy-qHzE1IzeQ1iNy7yum9UZdVyLKpBg7q9I9o07IhYuDtx3Hp1OBi9tMBMpsuChOjnuy-qH4rjDBpQ1iNy7Gu3-bPdVyLKpBg7q9I9o07Ihh-GEtPHp1OBiPSqbxpMQkdLZnuy-qHzE1IzeQ1iNy7pislvXdVyLKpBg7q9I9o07IhM4BXEAHp1OBiWZQzAiEnD8Pbnuy-qHXnKj25Q1iNy7zXdFFsdVyLKpBg7q9I9o07Ihh-GEtPHp1OBiPSqbxpnEWTC9nuy-qHzE1IzeQ1iNy7U05XXVdVyLKpBg7q9I9o07IhQNMB_hHp1OBiPSqbxpi7_f3Snuy-qHXnKj25Q1iNy7Q3CZ0HdVyLKpBg7q9I9o07IhRq4hW3IBn7rfa4ayc_1HNeOiTgdAhWSyJ3d9gXDYELoRgt9ZeLIuHbK8eGm08ApnQ6K8eGm09_8ReKHhS980Gj2SvTwB7KFT174Q76SKASwgil7asonsX2sLSKASwgil7asosH7YuiyRWR9jsH7YuihrhoVEywcSj-dA69KnyI_7OzIJEIfa4k9qn0-h1YptEaX8w-LaJ9ZbSHT60iOYXsvyVIcZUsIBn7rfa4ayc_1HNeOiTgdAhWSyJ3d9IUagKa_yhnmXvSG6FscUqWfTq8r8gtkTWILTMPslkSMYylSAXf2IY_QNMB_hHp1OBiWZQzAi13miCTnuy-qHXnKj25Q1iNy7En_wdOdVyLKpBg7q9I9o07IhWs5yI_Hp1OBiWZQzAiDSCPfOnuy-qH4rjDBpQ1iNy7UQ4gBhdVyLKpBg7q9I9o07IhAldkQIHp1OBiWZQzAiKcYH9ynuy-qH4rjDBpQ1iNy7Fc5LKjdVyLKpBg7q9I9o07IhjXx1KIHp1OBiPSqbxpNLFQFTnuy-qH4rjDBpQ1iNy7oR5eIIdVyLKpBg7q9I9o07Ihh-GEtPHp1OBiPSqbxp0Sy9uJnuy-qHzE1IzeQ1iNy7HwP0CAdVyLKpBg7q9I9o07IhVIcZUsIBn7rfa4ayc_1HNeOiTgdAhWSyJ3d9gXDYELoRgt9ZeLIuHbK8eGm08ApnQ6K8eGm09_8ReKHhS980",
     "days": "40,51,62,73,84,95,106,117,128,139,150,161,172,183,194,205,216,227,238,249,260,271,282,293,304,366,377,388,399,410,421,432,443,454,465,476,487,498,509,520,531,542,553,564,575,586,597,608,619,630,692,703,714,725,736,747,758,769,780,791,802,813,824,835,846,857,868,879,890,901,912,923,934,945,956,1018,1029,1040,1051,1062",
     "at": [
@@ -2648,44 +2743,47 @@
      "170-179",
      "181-190",
      "192-201",
-     "203-212",
      "214-223",
      "225-234",
      "236-245",
      "247-256,269-278,364-374,419-440",
-     "280-290",
+     "280-289",
      "291-300",
-     "302-312,463-473,594-604",
+     "302-311,463-473,594-604",
      "386-396",
      "408-418",
      "441-451",
      "452-462",
      "474-484",
      "485-495",
-     "496-504",
+     "496-505",
      "506-516",
-     "517-527",
      "528-538",
      "550-560",
      "583-593",
      "616-626",
      "627-637",
-     "690-700",
-     "712-722,811-821,833-843,899-909,921-931,943-953,1060-1069",
+     "690-699",
+     "712-722,811-821,833-843,899-909,921-931,943-953,1060-1070",
      "767-777,910-920",
      "756-766,954-964",
-     "723-733,866-876,1016-1025",
-     "745-755,877-887,1027-1036",
-     "734-744,888-898,1038-1047",
-     "258-267",
-     "397-407",
-     "539-549,605-615",
-     "701-711,778-788,800-810",
+     "723-733,866-876,1016-1026",
+     "745-755,877-887,1027-1037",
+     "888-898",
      "822-832",
-     "855-865"
+     "855-865",
+     "203-213",
+     "518-527",
+     "258-268",
+     "397-407",
+     "540-549,606-615",
+     "701-711,778-788,800-810",
+     "734-744",
+     "1038-1048"
     ],
     "other": {
-     "ohne-kind": "60-70,375-385,561-582,789-799,844-854,932-942,1049-1058"
+     "ohne-kind": "60-70,375-385,517,539,561-572,605,789-799,844-854,1049-1059",
+     "kein-kinderangebot": "573-582,932-942"
     },
     "details": {
      "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Kleine-Klangentdecker-I-10-17-M/26-3516": "7sIFHrxv",
@@ -2741,11 +2839,11 @@
      "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Gut-durchs-erste-Lebensjahr-Babys-geb-Juni-Aug-26/27-3012": "i2iScWvc",
      "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Erste-Hilfe-fuer-Saeuglinge-und-Kleinkinder-Praxis/27-1605": "4vLaTzdH",
      "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Baby-satt-zufrieden-kostenlose-Beratung-zu-Stillen-Flasche-und-Beikost/27-B-0005": "cPRZvHNM",
-     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/MamaFit-BabyLove-Rueckbildungskurs-mit-Babymassage/27-2213": "x4mYTZOv",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/MamaFit-BabyLove-Rueckbildungskurs-mit-Babymassage/27-2213": "c6IDlQFm",
      "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Beckenbodentraining-Beckenboden-als-Kraftquelle/27-8803": "iP37GR0q",
-     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Mama-Yoga-mit-Baby/27-2503": "woDLnmyk",
-     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/MamaFit-BabyLove-Rueckbildungskurs-mit-Babymassage/27-2203": "1T8aSjZ2",
-     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Spiel-Bewegung-am-Vormittag-1-25-J/27-3303": "YvudwbFz",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Mama-Yoga-mit-Baby/27-2503": "7mh_-xTb",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/MamaFit-BabyLove-Rueckbildungskurs-mit-Babymassage/27-2203": "mqzAQqLp",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Spiel-Bewegung-am-Vormittag-1-25-J/27-3303": "ev0MSvit",
      "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Erste-Hilfe-fuer-Saeuglinge-und-Kleinkinder-Praxis/27-1606": "BCkolBGh",
      "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Rueckbildung-am-Abend/27-2303": "mYuPu6g8",
      "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Erste-Hilfe-fuer-Saeuglinge-und-Kleinkinder-Praxis/27-1607": "b_lYkQv9",
@@ -2754,25 +2852,1473 @@
      "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Baby-satt-zufrieden-kostenlose-Beratung-zu-Stillen-Flasche-und-Beikost/27-B-0008": "eF3xf2kf",
      "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Rueckbildung-am-Abend/27-2304": "_vjGYmg7",
      "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/MamaFit-BabyLove-Rueckbildungskurs-mit-Babymassage/27-2204": "A8UU3nfw",
-     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/MamaFit-BabyLove-Rueckbildungskurs-mit-Babymassage/27-2214": "_5uoN23h",
-     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Mama-Yoga-mit-Baby/27-2504": "wy5b-jvI",
-     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Beckenbodentraining-Beckenboden-als-Kraftquelle/27-8804": "TdDavihR",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/MamaFit-BabyLove-Rueckbildungskurs-mit-Babymassage/27-2214": "chEjXVWD",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Mama-Yoga-mit-Baby/27-2504": "zN3swvAX",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Beckenbodentraining-Beckenboden-als-Kraftquelle/27-8804": "_iHEk8SY",
      "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Baby-satt-zufrieden-kostenlose-Beratung-zu-Stillen-Flasche-und-Beikost/27-B-0009": "b5jsFfgb",
-     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Spiel-Bewegung-am-Vormittag-1-25-J/27-3305": "ZBAd2Ect",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Spiel-Bewegung-am-Vormittag-1-25-J/27-3305": "wXKgfrFE",
      "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Baby-satt-zufrieden-kostenlose-Beratung-zu-Stillen-Flasche-und-Beikost/27-B-0010": "XZTFd0lr",
      "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Babysitter-Fuehrerschein/27-5203": "DUr-61_E",
      "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Baby-satt-zufrieden-kostenlose-Beratung-zu-Stillen-Flasche-und-Beikost/27-B-0011": "pAmn_gry",
-     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/MamaFit-BabyLove-Rueckbildungskurs-mit-Babymassage/27-2205": "NFolWB_e",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/MamaFit-BabyLove-Rueckbildungskurs-mit-Babymassage/27-2205": "AvSetppx",
      "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/MamaFit-BabyLove-Rueckbildungskurs-mit-Babymassage/27-2215": "Zq-TlQKY",
      "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Mama-Yoga-mit-Baby/27-2505": "5GgNH_hG",
-     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Beckenbodentraining-Beckenboden-als-Kraftquelle/27-8805": "qDTgfxnr",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Beckenbodentraining-Beckenboden-als-Kraftquelle/27-8805": "2Aa_TYPo",
      "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Rueckbildung-am-Abend/27-2305": "ts0K_1oL",
      "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Baby-satt-zufrieden-kostenlose-Beratung-zu-Stillen-Flasche-und-Beikost/27-B-0012": "8yaAkZbq"
-    }
+    },
+    "doubts": 2
    },
-   "partsHash": "896d9f027dc96aff2fa416bad1ed416f9d0959627be7c2399f6b144e4bca3434",
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
    "list": {
     "pages": 4
+   }
+  },
+  "seite:https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154": {
+   "events": [
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Kleine Klangentdecker I (10–17 Monate), Start 09.11.2026",
+     "summary": "Musik und Singen mit Rasseln, Trommeln und Kniereiterspielen für Eltern mit ihrem Kind. Der Kurs ist laut Liste ausgebucht, es gibt nur eine Warteliste.",
+     "category": "musik",
+     "topics": [
+      "musik",
+      "singen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "43,00 €",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kurs/Kleine-Klangentdecker-I-10-17-M/26-3516",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154",
+     "age": {
+      "minMonths": 10,
+      "maxMonths": 17
+     },
+     "availability": {
+      "status": "ausgebucht",
+      "note": "Anmeldung auf Warteliste"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-11-09T14:45",
+        "end": "2026-11-09T15:45"
+       },
+       {
+        "start": "2026-12-07T14:45",
+        "end": "2026-12-07T15:45"
+       },
+       {
+        "start": "2027-01-18T14:45",
+        "end": "2027-01-18T15:45"
+       },
+       {
+        "start": "2027-01-25T14:45",
+        "end": "2027-01-25T15:45"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Kleine Klangentdecker II (1,5–2,5 Jahre), Start 09.11.2026",
+     "summary": "Musik und Singen mit einfachen Instrumenten, Liedern und Bewegungsspielen für Eltern mit ihrem Kind. Einstieg nach Plan der Kurstermine.",
+     "category": "musik",
+     "topics": [
+      "musik",
+      "singen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "43,00 €",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kurs/Kleine-Klangentdecker-II-15-25-J/26-3526",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 30
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung möglich"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-11-09T15:45",
+        "end": "2026-11-09T16:45"
+       },
+       {
+        "start": "2026-12-07T15:45",
+        "end": "2026-12-07T16:45"
+       },
+       {
+        "start": "2027-01-18T15:45",
+        "end": "2027-01-18T16:45"
+       },
+       {
+        "start": "2027-01-25T15:45",
+        "end": "2027-01-25T16:45"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "PEKiP, Start Do 07.01.2027 9:00 (Babys geb. Mai–Juli 2026)",
+     "summary": "Bewegungs- und Spielanregungen für Babys im ersten Lebensjahr, Austausch für Eltern.",
+     "category": "babykurse",
+     "topics": [
+      "pekip"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154",
+     "age": {
+      "minMonths": 5,
+      "maxMonths": 8
+     },
+     "availability": {
+      "status": "ausgebucht",
+      "note": "Anmeldung auf Warteliste"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-07T09:00"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "PEKiP, Start Do 07.01.2027 10:30 (Babys geb. Okt.–Dez. 2026)",
+     "summary": "Bewegungs- und Spielanregungen für Babys im ersten Lebensjahr, Austausch für Eltern.",
+     "category": "babykurse",
+     "topics": [
+      "pekip"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 3
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung möglich"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-07T10:30"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "PEKiP, Start Do 07.01.2027 12:15 (Babys geb. Sept.–Nov. 2026)",
+     "summary": "Bewegungs- und Spielanregungen für Babys im ersten Lebensjahr, Austausch für Eltern.",
+     "category": "babykurse",
+     "topics": [
+      "pekip"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154",
+     "age": {
+      "minMonths": 1,
+      "maxMonths": 4
+     },
+     "availability": {
+      "status": "ausgebucht",
+      "note": "Anmeldung auf Warteliste"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-07T12:15"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Kleine Klangentdecker III (2,5–4,5 Jahre), Start 12.01.2027",
+     "summary": "Musik und Singen mit Instrumenten, Liedern und Spielen für Eltern mit ihrem Kind.",
+     "category": "musik",
+     "topics": [
+      "musik",
+      "singen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "85,00 €",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kurs/Kleine-Klangentdecker-III-25--45-J/27-3531",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung möglich"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-12T16:30",
+        "end": "2027-01-12T17:30"
+       },
+       {
+        "start": "2027-01-19T16:30",
+        "end": "2027-01-19T17:30"
+       },
+       {
+        "start": "2027-02-02T16:30",
+        "end": "2027-02-02T17:30"
+       },
+       {
+        "start": "2027-02-09T16:30",
+        "end": "2027-02-09T17:30"
+       },
+       {
+        "start": "2027-02-16T16:30",
+        "end": "2027-02-16T17:30"
+       },
+       {
+        "start": "2027-03-02T16:30",
+        "end": "2027-03-02T17:30"
+       },
+       {
+        "start": "2027-03-09T16:30",
+        "end": "2027-03-09T17:30"
+       },
+       {
+        "start": "2027-03-16T16:30",
+        "end": "2027-03-16T17:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Spiel & Bewegung (1–2,5 Jahre), Start Mi 13.01.2027",
+     "summary": "Spielen und Bewegen am Vormittag gemeinsam mit den Eltern, für die Kleinen in ihrem ersten Lebensjahr bis zu den ersten Schritten und darüber.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "spielgruppe",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 30
+     },
+     "availability": {
+      "status": "ausgebucht",
+      "note": "Anmeldung auf Warteliste"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-13T09:30"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Vater-Kind-Turnen (1–2,5 Jahre), Start So 17.01.2027",
+     "summary": "Turnen und Bewegungsspiele für Väter mit ihren Kindern.",
+     "category": "bewegung",
+     "topics": [
+      "bewegung",
+      "vaeter"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 30
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung möglich"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-17T15:15"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Elternstart NRW (Babys im 1. Lebensjahr), Start Mi 20.01.2027",
+     "summary": "Kurs für Mütter und Väter mit Babys im ersten Lebensjahr, mit Austausch untereinander.",
+     "category": "babykurse",
+     "topics": [
+      "elterntreff",
+      "beratung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung möglich"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-20T11:30"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Kleine Klangentdecker I (10–17 Monate), Start 01.02.2027",
+     "summary": "Musik und Singen mit Rasseln, Trommeln und Kniereiterspielen für Eltern mit ihrem Kind.",
+     "category": "musik",
+     "topics": [
+      "musik",
+      "singen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "85,00 €",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kurs/Kleine-Klangentdecker-I-10-17-M/27-3511",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154",
+     "age": {
+      "minMonths": 10,
+      "maxMonths": 17
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-01T14:45",
+        "end": "2027-02-01T15:45"
+       },
+       {
+        "start": "2027-02-08T14:45",
+        "end": "2027-02-08T15:45"
+       },
+       {
+        "start": "2027-02-15T14:45",
+        "end": "2027-02-15T15:45"
+       },
+       {
+        "start": "2027-02-22T14:45",
+        "end": "2027-02-22T15:45"
+       },
+       {
+        "start": "2027-03-01T14:45",
+        "end": "2027-03-01T15:45"
+       },
+       {
+        "start": "2027-03-08T14:45",
+        "end": "2027-03-08T15:45"
+       },
+       {
+        "start": "2027-03-15T14:45",
+        "end": "2027-03-15T15:45"
+       },
+       {
+        "start": "2027-03-22T14:45",
+        "end": "2027-03-22T15:45"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Kleine Klangentdecker II (1,5–2,5 Jahre), Start 01.02.2027",
+     "summary": "Musik und Singen mit einfachen Instrumenten, Liedern und Bewegungsspielen für Eltern mit ihrem Kind.",
+     "category": "musik",
+     "topics": [
+      "musik",
+      "singen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "85,00 €",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kurs/Kleine-Klangentdecker-II-15-25-J/27-3521",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 30
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-01T15:45",
+        "end": "2027-02-01T16:45"
+       },
+       {
+        "start": "2027-02-08T15:45",
+        "end": "2027-02-08T16:45"
+       },
+       {
+        "start": "2027-02-15T15:45",
+        "end": "2027-02-15T16:45"
+       },
+       {
+        "start": "2027-02-22T15:45",
+        "end": "2027-02-22T16:45"
+       },
+       {
+        "start": "2027-03-01T15:45",
+        "end": "2027-03-01T16:45"
+       },
+       {
+        "start": "2027-03-08T15:45",
+        "end": "2027-03-08T16:45"
+       },
+       {
+        "start": "2027-03-15T15:45",
+        "end": "2027-03-15T16:45"
+       },
+       {
+        "start": "2027-03-22T15:45",
+        "end": "2027-03-22T16:45"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Gut durch's erste Lebensjahr, Start Mo 15.02.2027 (Babys Juni–Aug. 2026)",
+     "summary": "Begleitung für Eltern mit Babys im ersten Lebensjahr, mit Austausch untereinander.",
+     "category": "babykurse",
+     "topics": [
+      "beratung",
+      "elterntreff"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154",
+     "age": {
+      "minMonths": 5,
+      "maxMonths": 8
+     },
+     "availability": {
+      "status": "ausgebucht",
+      "note": "Anmeldung auf Warteliste"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-15T11:45"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Gut durch's erste Lebensjahr, Start Di 16.02.2027 (Babys März–Mai 2026)",
+     "summary": "Begleitung für Eltern mit Babys im ersten Lebensjahr, mit Austausch untereinander.",
+     "category": "babykurse",
+     "topics": [
+      "beratung",
+      "elterntreff"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154",
+     "age": {
+      "minMonths": 8,
+      "maxMonths": 11
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-16T13:30"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "PEKiP, Start Do 04.03.2027 9:00 (Babys geb. Mai–Juli 2026)",
+     "summary": "Bewegungs- und Spielanregungen für Babys im ersten Lebensjahr, Austausch für Eltern.",
+     "category": "babykurse",
+     "topics": [
+      "pekip"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154",
+     "age": {
+      "minMonths": 7,
+      "maxMonths": 10
+     },
+     "availability": {
+      "status": "ausgebucht",
+      "note": "Anmeldung auf Warteliste"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-04T09:00"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "PEKiP, Start Do 04.03.2027 10:30 (Babys geb. Okt.–Dez. 2026)",
+     "summary": "Bewegungs- und Spielanregungen für Babys im ersten Lebensjahr, Austausch für Eltern.",
+     "category": "babykurse",
+     "topics": [
+      "pekip"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154",
+     "age": {
+      "minMonths": 2,
+      "maxMonths": 5
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-04T10:30"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "PEKiP, Start Do 04.03.2027 12:15 (Babys geb. Sept.–Nov. 2026)",
+     "summary": "Bewegungs- und Spielanregungen für Babys im ersten Lebensjahr, Austausch für Eltern.",
+     "category": "babykurse",
+     "topics": [
+      "pekip"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154",
+     "age": {
+      "minMonths": 3,
+      "maxMonths": 6
+     },
+     "availability": {
+      "status": "ausgebucht",
+      "note": "Anmeldung auf Warteliste"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-04T12:15"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Elternstart NRW (Babys im 1. Lebensjahr), Start Mi 10.03.2027",
+     "summary": "Kurs für Mütter und Väter mit Babys im ersten Lebensjahr, mit Austausch untereinander.",
+     "category": "babykurse",
+     "topics": [
+      "elterntreff",
+      "beratung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-10T11:30"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Kleine Klangentdecker III (2,5–4,5 Jahre), Start 23.03.2027",
+     "summary": "Musik und Singen mit Instrumenten, Liedern und Spielen für Eltern mit ihrem Kind.",
+     "category": "musik",
+     "topics": [
+      "musik",
+      "singen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "85,00 €",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kurs/Kleine-Klangentdecker-III-25--45-J/27-3532",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-23T16:30",
+        "end": "2027-03-23T17:30"
+       },
+       {
+        "start": "2027-03-30T16:30",
+        "end": "2027-03-30T17:30"
+       },
+       {
+        "start": "2027-04-06T16:30",
+        "end": "2027-04-06T17:30"
+       },
+       {
+        "start": "2027-04-13T16:30",
+        "end": "2027-04-13T17:30"
+       },
+       {
+        "start": "2027-04-20T16:30",
+        "end": "2027-04-20T17:30"
+       },
+       {
+        "start": "2027-04-27T16:30",
+        "end": "2027-04-27T17:30"
+       },
+       {
+        "start": "2027-05-04T16:30",
+        "end": "2027-05-04T17:30"
+       },
+       {
+        "start": "2027-05-11T16:30",
+        "end": "2027-05-11T17:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Spiel & Bewegung (1–2,5 Jahre), Start Mi 24.03.2027",
+     "summary": "Spielen und Bewegen am Vormittag gemeinsam mit den Eltern, für die Kleinen in ihrem ersten Lebensjahr bis zu den ersten Schritten und darüber.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "spielgruppe",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 30
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-24T09:30"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Gut durch's erste Lebensjahr, Start Di 06.04.2027 (Babys Okt.–Dez. 2026)",
+     "summary": "Begleitung für Eltern mit Babys im ersten Lebensjahr, mit Austausch untereinander.",
+     "category": "babykurse",
+     "topics": [
+      "beratung",
+      "elterntreff"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154",
+     "age": {
+      "minMonths": 3,
+      "maxMonths": 6
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-06T13:30"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Vater-Kind-Turnen (1–2,5 Jahre), Start Sa 17.04.2027",
+     "summary": "Turnen und Bewegungsspiele für Väter mit ihren Kindern.",
+     "category": "bewegung",
+     "topics": [
+      "bewegung",
+      "vaeter"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 30
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-17T15:15"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Gut durch's erste Lebensjahr, Start Mo 19.04.2027 (Babys Juni–Aug. 2026)",
+     "summary": "Begleitung für Eltern mit Babys im ersten Lebensjahr, mit Austausch untereinander.",
+     "category": "babykurse",
+     "topics": [
+      "beratung",
+      "elterntreff"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154",
+     "age": {
+      "minMonths": 7,
+      "maxMonths": 10
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-19T11:45"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Spiel & Bewegung (1–2,5 Jahre), Start Mi 26.05.2027",
+     "summary": "Spielen und Bewegen am Vormittag gemeinsam mit den Eltern, für die Kleinen in ihrem ersten Lebensjahr bis zu den ersten Schritten und darüber.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "spielgruppe",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 30
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-05-26T09:30"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Spiel & Bewegung (1–2,5 Jahre), Start Mi 21.07.2027",
+     "summary": "Spielen und Bewegen am Vormittag gemeinsam mit den Eltern, für die Kleinen in ihrem ersten Lebensjahr bis zu den ersten Schritten und darüber.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "spielgruppe",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 30
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-07-21T09:30"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Spiel & Bewegung (1–2,5 Jahre), Start Mi 29.09.2027",
+     "summary": "Spielen und Bewegen am Vormittag gemeinsam mit den Eltern, für die Kleinen in ihrem ersten Lebensjahr bis zu den ersten Schritten und darüber.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "spielgruppe",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 30
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-09-29T09:30"
+       }
+      ]
+     },
+     "openEnd": true
+    }
+   ],
+   "inputHash": "7b923f979e4355d5b6d7dc3b7b62b8191d612e65edb192f3c7a86e4e5b065aae",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "changedAt": "2027-01-01T09:31:03+01:00",
+   "read": {
+    "whole": "2027-01-01T09:31:03+01:00",
+    "until": "2028-01-01",
+    "excerpt": "362f3014bf002125",
+    "lines": "ayMYkhwB7KFTk2ccnmSKASwgil7asonsX2sLSKASwgil7asohd-lKXil7asoEaX8w-yRWR9jEaX8w-ychZZsQ1G8B2lDBlC_WZ7X0DBqPUIXIBn7rfa4ayc_1HNeOiIUagKa_yhnmXvSG6FscUqWfTq8r8gtkTWILTMPslkSMYylSAXf2IY_PTZK5pHp1OBi55JwR9J2FHX5nuy-qH4rjDBpQ1iNy73Nez8edVyLKp0cwP4l_bfhV5_KpXFVHp1OBi55JwR9ZFAVl8nuy-qH4rjDBpQ1iNy7XO0GXRdVyLKpROlto99o07IhgAD1UHHp1OBi55JwR9EG65cSnuy-qH4rjDBpQ1iNy7dIuFrddVyLKpROlto99o07IhgAD1UHHp1OBi55JwR9P9eDHgnuy-qH4rjDBpQ1iNy7v2tHjHdVyLKp5n90sL9o07Ih_4SH99Hp1OBiPSqbxpamgVXAnuy-qH4rjDBpQ1iNy7-VMxXDdVyLKp0cwP4l_bfhV5C-WpuiHp1OBi9tMBMp2hbZ-2nuy-qH4rjDBpQ1iNy7CUifq_dVyLKpROlto99o07IhkztdnhHp1OBiWZQzAiLRWueGnuy-qH4rjDBpQ1iNy7SBSeO8dVyLKp0cwP4l_bfhV5nU4KsYHp1OBiWZQzAiB5PVsSnuy-qH4rjDBpQ1iNy7eZp2DidVyLKpROlto99o07IhkbgVvhHp1OBiWZQzAiMrc_a8nuy-qH4rjDBpQ1iNy71dyd75dVyLKp0cwP4l_bfhV5kIDhpwHp1OBiPSqbxpXwHJXCnuy-qH4rjDBpQ1iNy7WoXRzRdVyLKpROlto99o07IhOd5ElvHp1OBiPSqbxpPKF1q6nuy-qH4rjDBpQ1iNy73bcn3ndVyLKp5n90sL9o07IhYuDtx3Hp1OBi9tMBMp7QcmbSnuy-qH4rjDBpQ1iNy7xkX4fpdVyLKp0cwP4l_bfhV5lD5HoQHp1OBiEphGNz5iHzYJnuy-qH4rjDBpQ1iNy7cRa-mxdVyLKpROlto99o07IhC-WpuiHp1OBi9tMBMpZeCWcxnuy-qH4rjDBpQ1iNy7G-3jjIdVyLKpROlto99o07IhPTZK5pHp1OBi55JwR9YXWb3Nnuy-qH4rjDBpQ1iNy7B8rUiZdVyLKpBg7q9I9o07Ih_KpXFVHp1OBi55JwR9qzJkwxnuy-qH4rjDBpQ1iNy7Bdqce8dVyLKpBg7q9I9o07IhgAD1UHHp1OBi55JwR9Rwqyvwnuy-qH4rjDBpQ1iNy7MI2JM_dVyLKp0cwP4l_bfhV5_4SH99Hp1OBiPSqbxpD9jr5enuy-qH4rjDBpQ1iNy7Guh5w5dVyLKpBg7q9I9o07IhkztdnhHp1OBiWZQzAiFsXhGZnuy-qH4rjDBpQ1iNy7YUOdNzdVyLKp0cwP4l_bfhV5nU4KsYHp1OBiWZQzAim9HjPGnuy-qH4rjDBpQ1iNy7eyh2rfdVyLKpBg7q9I9o07IhkbgVvhHp1OBiWZQzAi6_D3P9nuy-qH4rjDBpQ1iNy7bTzVYqdVyLKp0cwP4l_bfhV5C-WpuiHp1OBi9tMBMpsjYUqUnuy-qH4rjDBpQ1iNy7mpRVXHdVyLKpBg7q9I9o07IhkIDhpwHp1OBiPSqbxp--iGXjnuy-qH4rjDBpQ1iNy7iRYUgkdVyLKpBg7q9I9o07IhOd5ElvHp1OBiPSqbxp8664h8nuy-qH4rjDBpQ1iNy7lPjplsdVyLKpBg7q9I9o07IhYuDtx3Hp1OBi9tMBMpLrbO1Znuy-qH4rjDBpQ1iNy7QdTTbgdVyLKpBg7q9I9o07IhBqPUIXIBn7rfa4ayc_1HNeOigXDYELoRgt9ZeLIuHbK8eGm08ApnQ6K8eGm09_8ReKHhS980JHoWFpwB7KFTk2ccnmSKASwgil7asonsX2sLSKASwgil7asohd-lKXil7asoEaX8w-yRWR9jEaX8w-ychZZsQ1G8B2lDBlC_WZ7X0DIDF89bIBn7rfa4ayc_1HNeOiIUagKa_yhnmXvSG6FscUqWfTq8r8gtkTWILTMPslkSMYylSAXf2IY_2EZh43Hp1OBiPSqbxpvLlDwhnuy-qH4rjDBpQ1iNy7SD5Z_BdVyLKpBg7q9I9o07IhlD5HoQHp1OBiaJkhc7IymhgRnuy-qH4rjDBpQ1iNy7VP7mnMdVyLKpBg7q9I9o07IhgAD1UHHp1OBi55JwR9KEoUqqnuy-qH4rjDBpQ1iNy78s6DhgdVyLKpBg7q9I9o07IhYuDtx3Hp1OBi9tMBMpSb5Eywnuy-qH4rjDBpQ1iNy7NOWqhGdVyLKpBg7q9I9o07IhYuDtx3Hp1OBi9tMBMpfI2DbOnuy-qH4rjDBpQ1iNy7OFVcbzdVyLKpBg7q9I9o07IhYuDtx3Hp1OBi9tMBMpsuChOjnuy-qH4rjDBpQ1iNy7Gu3-bPdVyLKpBg7q9I9o07IhIDF89bIBn7rfa4ayc_1HNeOigXDYELoRgt9ZeLIuHbK8eGm08ApnQ6K8eGm09_8ReKHhS980",
+    "days": "33,44,55,66,77,88,99,110,121,132,143,154,165,176,187,198,209,220,231,242,253,264,275,286,297,350,361,372,383,394,405",
+    "at": [
+     "31-41",
+     "42-52",
+     "97-107",
+     "108-118",
+     "119-129",
+     "130-140",
+     "152-162",
+     "163-173",
+     "174-184",
+     "185-195",
+     "196-206",
+     "207-217",
+     "218-228",
+     "229-239",
+     "240-250",
+     "251-261",
+     "262-272",
+     "273-283",
+     "295-305",
+     "348-358",
+     "359-369",
+     "370-380",
+     "381-391",
+     "392-402",
+     "403-413"
+    ],
+    "other": {
+     "ab-3": "141-151,284-294",
+     "vorbei": "53-96"
+    },
+    "details": {
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kurs/Kleine-Klangentdecker-I-10-17-M/26-3516": "7sIFHrxv",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kurs/Kleine-Klangentdecker-II-15-25-J/26-3526": "vc3l3LcX",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kurs/Kleine-Klangentdecker-III-25--45-J/27-3531": "zLox2XK5",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kurs/Kleine-Klangentdecker-I-10-17-M/27-3511": "p7un2k0b",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kurs/Kleine-Klangentdecker-II-15-25-J/27-3521": "a4SatK-f",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kurs/Kleine-Klangentdecker-III-25--45-J/27-3532": "VOLb-YoE"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "list": {
+    "pages": 2
+   },
+   "detailsFailing": {
+    "reason": "Kurs ohne Ende trotz Detailseiten: „PEKiP, Start Do 07.01.2027 9:00 (Babys geb. Mai–Juli 2026)“ – und 18 weitere",
+    "since": "2027-01-01T09:31:03+01:00"
+   }
+  },
+  "seite:https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/mittendrin-in-kaiserswerth": {
+   "events": [
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Milchcafé (Babys 0–6 Monate)",
+     "summary": "Offenes Café im Stadtteiltreff für Eltern mit Babys von 0 bis 6 Monaten. Einfach vorbeikommen, Termine jeweils dienstags.",
+     "category": "treffs-cafes",
+     "topics": [
+      "elterncafe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/mittendrin-in-kaiserswerth",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/mittendrin-in-kaiserswerth",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 6
+     },
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Keine Anmeldung möglich (laut Kursliste)"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-12T10:00"
+       },
+       {
+        "start": "2027-01-19T10:00"
+       },
+       {
+        "start": "2027-01-26T10:00"
+       },
+       {
+        "start": "2027-02-02T10:00"
+       },
+       {
+        "start": "2027-02-09T10:00"
+       },
+       {
+        "start": "2027-02-16T10:00"
+       },
+       {
+        "start": "2027-02-23T10:00"
+       },
+       {
+        "start": "2027-03-02T10:00"
+       },
+       {
+        "start": "2027-03-09T10:00"
+       },
+       {
+        "start": "2027-03-16T10:00"
+       },
+       {
+        "start": "2027-03-23T10:00"
+       },
+       {
+        "start": "2027-03-30T10:00"
+       },
+       {
+        "start": "2027-04-06T10:00"
+       },
+       {
+        "start": "2027-04-13T10:00"
+       },
+       {
+        "start": "2027-04-20T10:00"
+       },
+       {
+        "start": "2027-04-27T10:00"
+       },
+       {
+        "start": "2027-05-04T10:00"
+       },
+       {
+        "start": "2027-05-11T10:00"
+       },
+       {
+        "start": "2027-05-18T10:00"
+       },
+       {
+        "start": "2027-05-25T10:00"
+       },
+       {
+        "start": "2027-06-01T10:00"
+       },
+       {
+        "start": "2027-06-08T10:00"
+       },
+       {
+        "start": "2027-06-15T10:00"
+       },
+       {
+        "start": "2027-06-22T10:00"
+       },
+       {
+        "start": "2027-06-29T10:00"
+       },
+       {
+        "start": "2027-07-06T10:00"
+       },
+       {
+        "start": "2027-07-13T10:00"
+       },
+       {
+        "start": "2027-07-20T10:00"
+       },
+       {
+        "start": "2027-07-27T10:00"
+       },
+       {
+        "start": "2027-08-03T10:00"
+       },
+       {
+        "start": "2027-08-10T10:00"
+       },
+       {
+        "start": "2027-08-17T10:00"
+       },
+       {
+        "start": "2027-08-24T10:00"
+       },
+       {
+        "start": "2027-08-31T10:00"
+       },
+       {
+        "start": "2027-09-14T10:00"
+       },
+       {
+        "start": "2027-09-21T10:00"
+       },
+       {
+        "start": "2027-09-28T10:00"
+       },
+       {
+        "start": "2027-10-05T10:00"
+       },
+       {
+        "start": "2027-10-12T10:00"
+       },
+       {
+        "start": "2027-10-19T10:00"
+       },
+       {
+        "start": "2027-10-26T10:00"
+       },
+       {
+        "start": "2027-11-02T10:00"
+       },
+       {
+        "start": "2027-11-09T10:00"
+       },
+       {
+        "start": "2027-11-16T10:00"
+       },
+       {
+        "start": "2027-11-23T10:00"
+       },
+       {
+        "start": "2027-11-30T10:00"
+       },
+       {
+        "start": "2027-12-07T10:00"
+       },
+       {
+        "start": "2027-12-14T10:00"
+       },
+       {
+        "start": "2027-12-21T10:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Milchcafé (Babys 7–12 Monate)",
+     "summary": "Offenes Café im Stadtteiltreff für Eltern mit Babys von 7 bis 12 Monaten. Einfach vorbeikommen, Termine jeweils dienstags.",
+     "category": "treffs-cafes",
+     "topics": [
+      "elterncafe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/mittendrin-in-kaiserswerth",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/mittendrin-in-kaiserswerth",
+     "age": {
+      "minMonths": 7,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Keine Anmeldung möglich (laut Kursliste)"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-12T11:45"
+       },
+       {
+        "start": "2027-01-19T11:45"
+       },
+       {
+        "start": "2027-01-26T11:45"
+       },
+       {
+        "start": "2027-02-02T11:45"
+       },
+       {
+        "start": "2027-02-09T11:45"
+       },
+       {
+        "start": "2027-02-16T11:45"
+       },
+       {
+        "start": "2027-02-23T11:45"
+       },
+       {
+        "start": "2027-03-02T11:45"
+       },
+       {
+        "start": "2027-03-09T11:45"
+       },
+       {
+        "start": "2027-03-16T11:45"
+       },
+       {
+        "start": "2027-03-23T11:45"
+       },
+       {
+        "start": "2027-03-30T11:45"
+       },
+       {
+        "start": "2027-04-06T11:45"
+       },
+       {
+        "start": "2027-04-13T11:45"
+       },
+       {
+        "start": "2027-04-20T11:45"
+       },
+       {
+        "start": "2027-04-27T11:45"
+       },
+       {
+        "start": "2027-05-04T11:45"
+       },
+       {
+        "start": "2027-05-11T11:45"
+       },
+       {
+        "start": "2027-05-18T11:45"
+       },
+       {
+        "start": "2027-05-25T11:45"
+       },
+       {
+        "start": "2027-06-01T11:45"
+       },
+       {
+        "start": "2027-06-08T11:45"
+       },
+       {
+        "start": "2027-06-15T11:45"
+       },
+       {
+        "start": "2027-06-22T11:45"
+       },
+       {
+        "start": "2027-06-29T11:45"
+       },
+       {
+        "start": "2027-07-06T11:45"
+       },
+       {
+        "start": "2027-07-13T11:45"
+       },
+       {
+        "start": "2027-07-20T11:45"
+       },
+       {
+        "start": "2027-07-27T11:45"
+       },
+       {
+        "start": "2027-08-03T11:45"
+       },
+       {
+        "start": "2027-08-10T11:45"
+       },
+       {
+        "start": "2027-08-17T11:45"
+       },
+       {
+        "start": "2027-08-24T11:45"
+       },
+       {
+        "start": "2027-08-31T11:45"
+       },
+       {
+        "start": "2027-09-14T11:45"
+       },
+       {
+        "start": "2027-09-21T11:45"
+       },
+       {
+        "start": "2027-09-28T11:45"
+       },
+       {
+        "start": "2027-10-05T11:45"
+       },
+       {
+        "start": "2027-10-12T11:45"
+       },
+       {
+        "start": "2027-10-19T11:45"
+       },
+       {
+        "start": "2027-10-26T11:45"
+       },
+       {
+        "start": "2027-11-02T11:45"
+       },
+       {
+        "start": "2027-11-09T11:45"
+       },
+       {
+        "start": "2027-11-16T11:45"
+       },
+       {
+        "start": "2027-11-23T11:45"
+       },
+       {
+        "start": "2027-11-30T11:45"
+       },
+       {
+        "start": "2027-12-07T11:45"
+       },
+       {
+        "start": "2027-12-14T11:45"
+       },
+       {
+        "start": "2027-12-21T11:45"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Offener Eltern-Kind-Treff (Babys im 1. Lebensjahr)",
+     "summary": "Offener Treff im Stadtteiltreff für Eltern mit Babys im ersten Lebensjahr, mit Austausch und Zeit miteinander.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "eltern-kind-gruppe",
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/mittendrin-in-kaiserswerth",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/mittendrin-in-kaiserswerth",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Plätze frei, Anmeldung möglich"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-20T13:15"
+       },
+       {
+        "start": "2027-01-27T13:15"
+       },
+       {
+        "start": "2027-02-03T13:15"
+       },
+       {
+        "start": "2027-02-17T13:15"
+       },
+       {
+        "start": "2027-02-24T13:15"
+       }
+      ]
+     }
+    }
+   ],
+   "inputHash": "ac30a2fc01f63e389a9201a3cffd76fa41f453d86f1cdb656ab6793bb8bb8786",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "changedAt": "2027-01-01T09:31:03+01:00",
+   "read": {
+    "whole": "2027-01-01T09:31:03+01:00",
+    "until": "2028-01-01",
+    "excerpt": "0904f9b2e8b9f74f",
+    "lines": "nfJ1LswB7KFTOBjlYMSKASwgil7asonsX2sLSKASwgil7asowrIvWfyRWR9jwrIvWfPbYLwEaEUI72mCIy_ucxHI04FXY6OEIBn7rfa4ayc_1HNeOiTgdAhWSyJ3d97y0Sfe5_bAEXeQJpm-IUagKa_yhnmXvSG6FscUqWfTq8r8gtkTWILTMPslkSMYylSAXf2IY_6FIQm0Hp1OBiWpRMjBGj8C8Bnuy-qH7Lh8R3Q1iNy7Hdh545dVyLKpROlto99o07IhQbB1NxHp1OBiaJkhc7RqnuYgnuy-qH4rjDBpQ1iNy7ypitH_dVyLKpROlto99o07IhjZ9YlIHp1OBiPSqbxpDlB74Tnuy-qH0YaffeQ1iNy7nwdVqQdVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxpGtJnzHnuy-qH4rjDBpQ1iNy71yo69wdVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxpwUPJ41nuy-qH4rjDBpQ1iNy70jkvWudVyLKppB47wonwCvIx9Oi5NKHp1OBi9tMBMpByVMMunuy-qH0YaffeQ1iNy7rPOAytdVyLKpROlto99o07IhlA6WRpHp1OBiWpRMjBCWFP6-nuy-qH0YaffeQ1iNy7WN2IXVdVyLKpROlto99o07IhmYGVgPHp1OBiPSqbxpsM3LTinuy-qH0YaffeQ1iNy7GI_Gk0dVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxp8YOAzznuy-qH4rjDBpQ1iNy7ImkmNUdVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxpX9sVYtnuy-qH4rjDBpQ1iNy7yTAXoPdVyLKppB47wonwCvIxsVkb7RHp1OBi9tMBMpYylqSDnuy-qHXnKj25Q1iNy7d95VrtdVyLKpROlto99o07IhjZ9YlIHp1OBiPSqbxp0SPOHcnuy-qH0YaffeQ1iNy7EpdKF2dVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxpJ-Jt4Enuy-qH4rjDBpQ1iNy7gxmWU1dVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxpGcVgA4nuy-qH4rjDBpQ1iNy73TZn84dVyLKppB47wonwCvIxsVkb7RHp1OBi9tMBMpcacLgjnuy-qHXnKj25Q1iNy7jWvza_dVyLKpBg7q9I9o07IhKiTrSLHp1OBiWZQzAibLkOEtnuy-qHXnKj25Q1iNy74GZSbOdVyLKppB47wonwCvIxmYGVgPHp1OBiPSqbxpSXaCpenuy-qH0YaffeQ1iNy7mmAAqbdVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxpHguU9lnuy-qH4rjDBpQ1iNy7ec_dA7dVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxpfG48ZPnuy-qH4rjDBpQ1iNy7vS67h-dVyLKppB47wonwCvIx9Oi5NKHp1OBi9tMBMp8ioU5dnuy-qH0YaffeQ1iNy7r000P6dVyLKpROlto99o07IhsVkb7RHp1OBi9tMBMpN_byWpnuy-qH4rjDBpQ1iNy7VFfmhEdVyLKpBg7q9I9o07IhjZ9YlIHp1OBiPSqbxperrDkknuy-qH0YaffeQ1iNy7EQ11TkdVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxpxMLUvdnuy-qH4rjDBpQ1iNy7IVJrfDdVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxpvIkc7Xnuy-qH4rjDBpQ1iNy7t6TgHgdVyLKppB47wonwCvIxmYGVgPHp1OBiPSqbxpGz2Refnuy-qH0YaffeQ1iNy7Z5KlSmdVyLKppB47wonwCvIxFXY6OEIBn7rfa4ayc_1HNeOiTgdAhWSyJ3d97y0Sfe5_bAEXeQJpm-gXDYELoRgt9ZeLIuHbK8eGm08ApnQ6K8eGm09_8ReKHhS980JHoWFpwB7KFTOBjlYMSKASwgil7asonsX2sLSKASwgil7asowrIvWfyRWR9jwrIvWfPbYLwEaEUI72mCIy_ucxHI04bl5VsGIBn7rfa4ayc_1HNeOiTgdAhWSyJ3d97y0Sfe5_bAEXeQJpm-IUagKa_yhnmXvSG6FscUqWfTq8r8gtkTWILTMPslkSMYylSAXf2IY_4biC5JHp1OBiPSqbxpndNsY4nuy-qH4rjDBpQ1iNy7OoRaT1dVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxp6gQYrfnuy-qH4rjDBpQ1iNy7t2e-x5dVyLKppB47wonwCvIxsVkb7RHp1OBi9tMBMpRvCCHxnuy-qHXnKj25Q1iNy7HUk1VudVyLKpBg7q9I9o07IhKiTrSLHp1OBiWZQzAi7mCvqenuy-qHXnKj25Q1iNy7KkIl0NdVyLKppB47wonwCvIxZdcSMGHp1OBiEphGNz418dfLnuy-qHuKN7KPQ1iNy7cRt4kcdVyLKpROlto99o07IhjZ9YlIHp1OBiPSqbxpbjyTpsnuy-qH0YaffeQ1iNy793wstZdVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxpyc-H1tnuy-qH4rjDBpQ1iNy7nyz08cdVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxpJ3W9FXnuy-qH4rjDBpQ1iNy7m8BuOrdVyLKppB47wonwCvIxsVkb7RHp1OBi9tMBMp3LvD-8nuy-qHXnKj25Q1iNy76tJQO8dVyLKpBg7q9I9o07IhmYGVgPHp1OBiPSqbxp8Iwxr3nuy-qH0YaffeQ1iNy79e-7ATdVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxpC8FOx4nuy-qH4rjDBpQ1iNy7_1A_d9dVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxpaAPzGonuy-qH4rjDBpQ1iNy7hcMT6jdVyLKppB47wonwCvIx9Oi5NKHp1OBi9tMBMpFURpCPnuy-qH0YaffeQ1iNy7lEK4lsdVyLKpROlto99o07IhjZ9YlIHp1OBiPSqbxpWNasOUnuy-qH0YaffeQ1iNy7rgA-I_dVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxpVTTjsvnuy-qH4rjDBpQ1iNy7yuKcyedVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxpL7DfA9nuy-qH4rjDBpQ1iNy7mJXVYDdVyLKppB47wonwCvIxmYGVgPHp1OBiPSqbxpYT77Qpnuy-qH0YaffeQ1iNy7YsbsXBdVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxpOaCZJsnuy-qH4rjDBpQ1iNy7Tgre22dVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxpZeujyQnuy-qH4rjDBpQ1iNy77iJQjNdVyLKppB47wonwCvIxKiTrSLHp1OBiWZQzAidDJA5wnuy-qHXnKj25Q1iNy7BK_nlpdVyLKppB47wonwCvIxjZ9YlIHp1OBiPSqbxpTknyBqnuy-qH0YaffeQ1iNy7fs8MXXdVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxp8JRzhdnuy-qH4rjDBpQ1iNy78I64GfdVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxpYfObqcnuy-qH4rjDBpQ1iNy7d59aBzdVyLKppB47wonwCvIxjZ9YlIHp1OBiPSqbxppzDuUcnuy-qH0YaffeQ1iNy7gzlE14dVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxp0s_C8-nuy-qH4rjDBpQ1iNy7kXcDJ7dVyLKppB47wonwCvIxbl5VsGIBn7rfa4ayc_1HNeOiTgdAhWSyJ3d97y0Sfe5_bAEXeQJpm-gXDYELoRgt9ZeLIuHbK8eGm08ApnQ6K8eGm09_8ReKHhS980hPzELTwB7KFTOBjlYMSKASwgil7asonsX2sLSKASwgil7asowrIvWfyRWR9jwrIvWfPbYLwEaEUI72mCIy_ucxHI04McC7VnIBn7rfa4ayc_1HNeOiTgdAhWSyJ3d97y0Sfe5_bAEXeQJpm-IUagKa_yhnmXvSG6FscUqWfTq8r8gtkTWILTMPslkSMYylSAXf2IY_WnKkHhHp1OBiPSqbxpCfJ_pmnuy-qH4rjDBpQ1iNy7N9oR_6dVyLKppB47wonwCvIxmYGVgPHp1OBiPSqbxpYUaljOnuy-qH0YaffeQ1iNy7Jx2-3AdVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxphv2QUGnuy-qH4rjDBpQ1iNy7uaF-R3dVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxpG6VNH-nuy-qH4rjDBpQ1iNy72tpTTIdVyLKppB47wonwCvIx9Oi5NKHp1OBi9tMBMpSKdrbxnuy-qH0YaffeQ1iNy7usZSUydVyLKpROlto99o07IhjZ9YlIHp1OBiPSqbxpvn-Flcnuy-qH0YaffeQ1iNy72JdhZHdVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxpZpQNmunuy-qH4rjDBpQ1iNy7n76_T-dVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxpVrlIRinuy-qH4rjDBpQ1iNy7C5x8c4dVyLKppB47wonwCvIxmYGVgPHp1OBiPSqbxpJhxYrjnuy-qH0YaffeQ1iNy7jdZMm0dVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxpYmzVp7nuy-qH4rjDBpQ1iNy7KBhvHSdVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxpG-HMWnnuy-qH4rjDBpQ1iNy7YxDazKdVyLKppB47wonwCvIxKiTrSLHp1OBiWZQzAiWAWaMdnuy-qHXnKj25Q1iNy7F7Z4bMdVyLKppB47wonwCvIxjZ9YlIHp1OBiPSqbxpf3Kvzunuy-qH0YaffeQ1iNy7OfTV3OdVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxpX3dF5Vnuy-qH4rjDBpQ1iNy7WPLOR1dVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxpInlkRqnuy-qH4rjDBpQ1iNy77rzwSudVyLKppB47wonwCvIxmYGVgPHp1OBiPSqbxp_LrVOInuy-qH0YaffeQ1iNy7qiU_urdVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxpmiXbVpnuy-qH4rjDBpQ1iNy78cKT2FdVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxpLU_-L_nuy-qH4rjDBpQ1iNy7SJJAujdVyLKppB47wonwCvIx9Oi5NKHp1OBi9tMBMpbjnPUinuy-qH0YaffeQ1iNy7qXzfxjdVyLKpROlto99o07IhjZ9YlIHp1OBiPSqbxpMZpp_Nnuy-qH0YaffeQ1iNy7Vgwva_dVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxpG7zXHhnuy-qH4rjDBpQ1iNy7Qw7NdydVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxpigUt1Rnuy-qH4rjDBpQ1iNy7D8GdrEdVyLKppB47wonwCvIxmYGVgPHp1OBiPSqbxpTH7VUXnuy-qH0YaffeQ1iNy74eGN0rdVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxp-c4m3xnuy-qH4rjDBpQ1iNy7g2jAC2dVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxp4ITT6Xnuy-qH4rjDBpQ1iNy73nseG9dVyLKppB47wonwCvIxMcC7VnIBn7rfa4ayc_1HNeOiTgdAhWSyJ3d97y0Sfe5_bAEXeQJpm-gXDYELoRgt9ZeLIuHbK8eGm08ApnQ6K8eGm09_8ReKHhS980Gj2SvTwB7KFTOBjlYMSKASwgil7asonsX2sLSKASwgil7asowrIvWfyRWR9jwrIvWfPbYLwEaEUI72mCIy_ucxHI04t6C4ghIBn7rfa4ayc_1HNeOiTgdAhWSyJ3d97y0Sfe5_bAEXeQJpm-IUagKa_yhnmXvSG6FscUqWfTq8r8gtkTWILTMPslkSMYylSAXf2IY_jZ9YlIHp1OBiPSqbxpHOvB-enuy-qH0YaffeQ1iNy78M-nyfdVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxpXH3GVNnuy-qH4rjDBpQ1iNy7soQuIndVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxppKXJplnuy-qH4rjDBpQ1iNy7xFLed8dVyLKppB47wonwCvIxmYGVgPHp1OBiPSqbxp4ULYGVnuy-qH0YaffeQ1iNy7xoDpwKdVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxpCVSZOtnuy-qH4rjDBpQ1iNy7pFv_GGdVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxpm7DRT6nuy-qH4rjDBpQ1iNy7zSzlHHdVyLKppB47wonwCvIx9Oi5NKHp1OBi9tMBMpoCKVfsnuy-qH0YaffeQ1iNy7iQ3ITRdVyLKpROlto99o07IhjZ9YlIHp1OBiPSqbxpx4ZDSInuy-qH0YaffeQ1iNy7yDWSN1dVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxpXEvhxInuy-qH4rjDBpQ1iNy7YurO83dVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxpdbanpHnuy-qH4rjDBpQ1iNy7nCh9ckdVyLKppB47wonwCvIxmYGVgPHp1OBiPSqbxp2he-cbnuy-qH0YaffeQ1iNy7ADEbACdVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxp_2VfR1nuy-qH4rjDBpQ1iNy7_dzA13dVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxpVadj8jnuy-qH4rjDBpQ1iNy7-xGjsadVyLKppB47wonwCvIxjZ9YlIHp1OBiPSqbxpywlkoSnuy-qH0YaffeQ1iNy7wq0pmrdVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxpMOq0dHnuy-qH4rjDBpQ1iNy7sOxRvydVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxpF_Vbjnnuy-qH4rjDBpQ1iNy7H7OIAjdVyLKppB47wonwCvIxjZ9YlIHp1OBiPSqbxpaRLzHQnuy-qH0YaffeQ1iNy7JetKCddVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxpzlACs1nuy-qH4rjDBpQ1iNy7yPgaDQdVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxpbYK6acnuy-qH4rjDBpQ1iNy73nzxIudVyLKppB47wonwCvIxmYGVgPHp1OBiPSqbxpfwcblpnuy-qH0YaffeQ1iNy7jGebAGdVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxpu2B_GYnuy-qH4rjDBpQ1iNy7-Z6EntdVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxpOLFWQMnuy-qH4rjDBpQ1iNy7xh7P2ydVyLKppB47wonwCvIx9Oi5NKHp1OBi9tMBMp9-m-Vonuy-qH0YaffeQ1iNy7ESj0zydVyLKpROlto99o07IhjZ9YlIHp1OBiPSqbxpguWebKnuy-qH0YaffeQ1iNy7eVGtqDdVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxp1-nxKFnuy-qH4rjDBpQ1iNy7Ducz7PdVyLKppB47wonwCvIxt6C4ghIBn7rfa4ayc_1HNeOiTgdAhWSyJ3d97y0Sfe5_bAEXeQJpm-gXDYELoRgt9ZeLIuHbK8eGm08ApnQ6K8eGm09_8ReKHhS9802EN0iVwB7KFTOBjlYMSKASwgil7asonsX2sLSKASwgil7asowrIvWfyRWR9jwrIvWfPbYLwEaEUI72mCIy_ucxHI04ZZQHCAIBn7rfa4ayc_1HNeOiTgdAhWSyJ3d97y0Sfe5_bAEXeQJpm-IUagKa_yhnmXvSG6FscUqWfTq8r8gtkTWILTMPslkSMYylSAXf2IY_WnKkHhHp1OBiPSqbxpATutiWnuy-qH4rjDBpQ1iNy7HwNos-dVyLKppB47wonwCvIxmYGVgPHp1OBiPSqbxp5ezWxcnuy-qH0YaffeQ1iNy7TuyIkndVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxpXc06OUnuy-qH4rjDBpQ1iNy7044UqZdVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxpDFefjcnuy-qH4rjDBpQ1iNy7MZ1INzdVyLKppB47wonwCvIxjZ9YlIHp1OBiPSqbxp4ZsEwxnuy-qH0YaffeQ1iNy70sTpF-dVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxpCPUrHFnuy-qH4rjDBpQ1iNy7NPNWcvdVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxplEn7VKnuy-qH4rjDBpQ1iNy76Ptk4edVyLKppB47wonwCvIxmYGVgPHp1OBiPSqbxp8GkzvXnuy-qH0YaffeQ1iNy7mxe4FedVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxp0O8qOWnuy-qH4rjDBpQ1iNy7mv8v8ydVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxpmvFLF4nuy-qH4rjDBpQ1iNy7rJ7ZhYdVyLKppB47wonwCvIx9Oi5NKHp1OBi9tMBMpO_-6gUnuy-qH0YaffeQ1iNy7w9bsondVyLKpROlto99o07IhjZ9YlIHp1OBiPSqbxpUGsdDhnuy-qH0YaffeQ1iNy70oUNnSdVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxpk3sJcRnuy-qH4rjDBpQ1iNy7PO9LUtdVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxpE0ZvNCnuy-qH4rjDBpQ1iNy7xYk1ukdVyLKppB47wonwCvIxmYGVgPHp1OBiPSqbxp0tsqKLnuy-qH0YaffeQ1iNy7l25bL0dVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxpi69iu_nuy-qH4rjDBpQ1iNy7y_qWMLdVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxpFDgn-knuy-qH4rjDBpQ1iNy7BU6_uFdVyLKppB47wonwCvIxjZ9YlIHp1OBiPSqbxp1uVa4bnuy-qH0YaffeQ1iNy7uWR3Q5dVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxpsnFK_2nuy-qH4rjDBpQ1iNy7CzGb9vdVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxpi5TCKUnuy-qH4rjDBpQ1iNy7L9dyPHdVyLKppB47wonwCvIxjZ9YlIHp1OBiPSqbxpNB5G9_nuy-qH0YaffeQ1iNy7FJ-JxDdVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxpgoYVYinuy-qH4rjDBpQ1iNy7Q3S-0ddVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxps9L7vUnuy-qH4rjDBpQ1iNy7VIYEjGdVyLKppB47wonwCvIx9Oi5NKHp1OBi9tMBMpPXObnFnuy-qH0YaffeQ1iNy7JUQZ1cdVyLKpROlto99o07IhmYGVgPHp1OBiPSqbxpJAHmm7nuy-qH0YaffeQ1iNy7wn6gQFdVyLKppB47wonwCvIxZZQHCAIBn7rfa4ayc_1HNeOiTgdAhWSyJ3d97y0Sfe5_bAEXeQJpm-gXDYELoRgt9ZeLIuHbK8eGm08ApnQ6K8eGm09_8ReKHhS980754H3GwB7KFTOBjlYMSKASwgil7asonsX2sLSKASwgil7asowrIvWfyRWR9jwrIvWfPbYLwEaEUI72mCIy_ucxHI04R7fhAwIBn7rfa4ayc_1HNeOiTgdAhWSyJ3d97y0Sfe5_bAEXeQJpm-IUagKa_yhnmXvSG6FscUqWfTq8r8gtkTWILTMPslkSMYylSAXf2IY_jZ9YlIHp1OBiPSqbxp-buhUsnuy-qH0YaffeQ1iNy7gNp3tAdVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxppDF4Lcnuy-qH4rjDBpQ1iNy7s3CQLYdVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxp0Dda0tnuy-qH4rjDBpQ1iNy7SaQbe1dVyLKppB47wonwCvIxmYGVgPHp1OBiPSqbxplkszgsnuy-qH0YaffeQ1iNy7-_4ztQdVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxpszGQMlnuy-qH4rjDBpQ1iNy7q-CRYgdVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxp8PF3-7nuy-qH4rjDBpQ1iNy7G-lb9wdVyLKppB47wonwCvIxjZ9YlIHp1OBiPSqbxpMYqkeknuy-qH0YaffeQ1iNy7yMSNjZdVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxp30p2bGnuy-qH4rjDBpQ1iNy7hblbgEdVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxpCelSQnnuy-qH4rjDBpQ1iNy7tnI5XydVyLKppB47wonwCvIxmYGVgPHp1OBiPSqbxp_Z802bnuy-qH0YaffeQ1iNy7qoZ_d9dVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxprEc2EMnuy-qH4rjDBpQ1iNy77xG3bqdVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxp21XrcUnuy-qH4rjDBpQ1iNy7o9x1XHdVyLKppB47wonwCvIx9Oi5NKHp1OBi9tMBMp_NsOXmnuy-qH0YaffeQ1iNy7Pkz9tMdVyLKpROlto99o07IhjZ9YlIHp1OBiPSqbxpbDyiG7nuy-qH0YaffeQ1iNy7dRhX4ZdVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxpvCTc5lnuy-qH4rjDBpQ1iNy70YfwOZdVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxptb_b-Onuy-qH4rjDBpQ1iNy7O8y_HrdVyLKppB47wonwCvIxmYGVgPHp1OBiPSqbxpeY2TAtnuy-qH0YaffeQ1iNy7iNKJ0XdVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxpFBRuofnuy-qH4rjDBpQ1iNy7Tm5qnWdVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxpC4o0m6nuy-qH4rjDBpQ1iNy7CBXeS5dVyLKppB47wonwCvIxjZ9YlIHp1OBiPSqbxp5dS_ainuy-qH0YaffeQ1iNy72BxNuBdVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxpooGK_dnuy-qH4rjDBpQ1iNy7arNKzedVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxpIYE5ZAnuy-qH4rjDBpQ1iNy7q8WiAMdVyLKppB47wonwCvIxmYGVgPHp1OBiPSqbxp2lV_GUnuy-qH0YaffeQ1iNy7DBQqNHdVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxp7PK8yknuy-qH4rjDBpQ1iNy77bx53AdVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxpLodKzpnuy-qH4rjDBpQ1iNy7ZUIdkNdVyLKppB47wonwCvIxR7fhAwIBn7rfa4ayc_1HNeOiTgdAhWSyJ3d97y0Sfe5_bAEXeQJpm-gXDYELoRgt9ZeLIuHbK8eGm08ApnQ6K8eGm09_8ReKHhS980ZDL9PCwB7KFTOBjlYMSKASwgil7asonsX2sLSKASwgil7asowrIvWfyRWR9jwrIvWfPbYLwEaEUI72mCIy_ucxHI04RgAVVvIBn7rfa4ayc_1HNeOiTgdAhWSyJ3d97y0Sfe5_bAEXeQJpm-IUagKa_yhnmXvSG6FscUqWfTq8r8gtkTWILTMPslkSMYylSAXf2IY_9Oi5NKHp1OBi9tMBMpuo-Crwnuy-qH0YaffeQ1iNy7BPdQCWdVyLKpROlto99o07IhjZ9YlIHp1OBiPSqbxpC6uVW-nuy-qH0YaffeQ1iNy7w8ZVaFdVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxpcD-yI3nuy-qH4rjDBpQ1iNy74Swp0vdVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxpu_yIh9nuy-qH4rjDBpQ1iNy7SpUkYtdVyLKppB47wonwCvIxmYGVgPHp1OBiPSqbxpajWCWEnuy-qH0YaffeQ1iNy7pR3I2LdVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxpusm6MHnuy-qH4rjDBpQ1iNy7q9qWI3dVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxp0glhU4nuy-qH4rjDBpQ1iNy7ruuf0NdVyLKppB47wonwCvIxjZ9YlIHp1OBiPSqbxpnsFoQYnuy-qH0YaffeQ1iNy7dVgQKvdVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxpSyPiv-nuy-qH4rjDBpQ1iNy78j0Im9dVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxp32LEiqnuy-qH4rjDBpQ1iNy7Vm2zBZdVyLKppB47wonwCvIxjZ9YlIHp1OBiPSqbxpIfj_8mnuy-qH0YaffeQ1iNy7JLNKN4dVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxp8Cba83nuy-qH4rjDBpQ1iNy7lS9YlMdVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxpi7DCzBnuy-qH4rjDBpQ1iNy7vFXAoudVyLKppB47wonwCvIxmYGVgPHp1OBiPSqbxpd3gMrnnuy-qH0YaffeQ1iNy7LJ2X8MdVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxpstCiuGnuy-qH4rjDBpQ1iNy7L9y7bIdVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxp0v8pAfnuy-qH4rjDBpQ1iNy7ur-D4kdVyLKppB47wonwCvIxjZ9YlIHp1OBiPSqbxpC8BK7Onuy-qH0YaffeQ1iNy7X9f65ZdVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxpYvAGa1nuy-qH4rjDBpQ1iNy7JCUULodVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxpvSc1NTnuy-qH4rjDBpQ1iNy7EqkKobdVyLKppB47wonwCvIxmYGVgPHp1OBiPSqbxpzEaQnZnuy-qH0YaffeQ1iNy7lirarddVyLKppB47wonwCvIx4biC5JHp1OBiPSqbxpgVMO8pnuy-qH4rjDBpQ1iNy74yMPcsdVyLKppB47wonwCvIxWnKkHhHp1OBiPSqbxpPMhaqnnuy-qH4rjDBpQ1iNy7EUxYmwdVyLKppB47wonwCvIxRgAVVvIBn7rfa4ayc_1HNeOiTgdAhWSyJ3d97y0Sfe5_bAEXeQJpm-gXDYELoRgt9ZeLIuHbK8eGm08ApnQ6K8eGm09_8ReKHhS980",
+    "days": "36,47,58,69,80,91,102,113,124,135,146,157,168,179,190,201,212,223,234,245,256,267,278,289,300,361,372,383,394,405,416,427,438,449,460,471,482,493,504,515,526,537,548,559,570,581,592,603,614,625,686,697,708,719,730,741,752,763,774,785,796,807,818,829,840,851,862,873,884,895,906,917,928,939,950,1011,1022,1033,1044,1055,1066,1077,1088,1099,1110,1121,1132,1143,1154,1165,1176,1187,1198,1209,1220,1231,1242,1253,1264,1275,1336,1347,1358,1369,1380,1391,1402,1413,1424,1435,1446,1457,1468,1479,1490,1501,1512,1523,1534,1545,1556,1567,1578,1589,1600,1661,1672,1683,1694,1705,1716,1727,1738,1749,1760,1771,1782,1793,1804,1815,1826,1837,1848,1859,1870,1881,1892,1903,1914,1925,1986,1997,2008,2019,2030,2041,2052,2063,2074,2085,2096,2107,2118,2129,2140,2151,2162,2173,2184,2195,2206,2217",
+    "at": [
+     "67-77,122-132,166-176,221-231,276-286,359-369,425-435,469-479,513-523,546-556,590-600,623-633,706-716,750-760,783-793,827-837,860-870,904-914,937-947,1020-1030,1053-1063,1097-1107,1130-1140,1163-1173,1196-1206,1229-1239,1273-1283,1356-1366,1389-1399,1422-1432,1466-1476,1499-1509,1532-1542,1565-1575,1670-1680,1703-1713,1736-1746,1769-1779,1813-1823,1846-1856,1879-1889,1912-1922,2006-2016,2039-2049,2072-2082,2105-2115,2138-2148,2171-2181,2204-2214",
+     "78-88,133-143,177-187,232-242,287-297,370-380,436-446,480-490,524-534,557-567,601-611,684-694,717-727,761-771,794-804,838-848,871-881,915-925,948-958,1031-1041,1064-1074,1108-1118,1141-1151,1174-1184,1207-1217,1240-1250,1334-1344,1367-1377,1400-1410,1433-1443,1477-1487,1510-1520,1543-1553,1576-1586,1681-1691,1714-1724,1747-1757,1780-1790,1824-1834,1857-1867,1890-1900,1923-1933,2017-2027,2050-2060,2083-2093,2116-2126,2149-2159,2182-2192,2215-2225",
+     "144-154,188-198,254-264,381-391,447-457"
+    ],
+    "other": {
+     "ohne-kind": "199-209,392-402,568-578,805-815",
+     "kein-kinderangebot": "34-66,89-121,155-165,210-220,243-253,265-275,298-308,403-424,458-468,491-512,535-545,579-589,612-622,695-705,728-749,772-782,816-826,849-859,882-903,926-936,1009-1019,1042-1052,1075-1096,1119-1129,1152-1162,1185-1195,1218-1228,1251-1272,1345-1355,1378-1388,1411-1421,1444-1465,1488-1498,1521-1531,1554-1564,1587-1608,1659-1669,1692-1702,1725-1735,1758-1768,1791-1812,1835-1845,1868-1878,1901-1911,1984-2005,2028-2038,2061-2071,2094-2104,2127-2137,2160-2170,2193-2203"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "list": {
+    "pages": 7
    }
   }
  },
@@ -2940,6 +4486,24 @@
    }
   },
   "jvu1klqz": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "da3iKx_pmDZh"
+   }
+  },
+  "s3lbjvjo": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "DtfJbRw8LGAa"
+   }
+  },
+  "mfcn1suy": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "da3iKx_pmDZh"
+   }
+  },
+  "tohmdx30": {
    "age": {
     "on": "2027-01-01",
     "text": "da3iKx_pmDZh"

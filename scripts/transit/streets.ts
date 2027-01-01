@@ -288,8 +288,11 @@ export function buildDriveTable(
   };
 }
 
-/** Obergrenze je Zelle wie `maxBytesPerCell`: gemessen 0,63 bis 0,65 Byte in allen Netzen, plus rund 25 % (E5) */
-const MAX_BYTES_PER_CELL = 0.82;
+/**
+ * Obergrenze je Zelle wie `maxBytesPerCell`, für die rohen Bytes gepackt: gemessen 0,58 bis 0,63 Byte in allen Netzen
+ * (2027-01-01), plus rund 25 %. Bis Plan 0107 galt 0,82 für den Base64-Text, und `vrr` lag mit 0,817 knapp darunter.
+ */
+const MAX_BYTES_PER_CELL = 0.78;
 
 /**
  * So viele Zellen dürfen ohne Zeit sein. Innerhalb eines Netzes ist jeder Ort in 2 Std. erreichbar (gemessen 0 % in allen
@@ -314,9 +317,7 @@ export function driveGates(input: {
   const perCell = cells === 0 ? 0 : gzipMinutes / cells;
   const errors: string[] = [];
   if (perCell > MAX_BYTES_PER_CELL)
-    errors.push(
-      `Autozeit ${network}: ${fmt(perCell)} Byte je Zelle, erlaubt ${fmt(MAX_BYTES_PER_CELL)} (Plan 0096, E5)`,
-    );
+    errors.push(`Autozeit ${network}: ${fmt(perCell)} Byte je Zelle, erlaubt ${fmt(MAX_BYTES_PER_CELL)} (Plan 0107)`);
   if (empty > cells * MAX_EMPTY_SHARE)
     errors.push(
       `Autozeit ${network}: ${fmt((100 * empty) / cells)} % der Zellen ohne Zeit, erlaubt ${MAX_EMPTY_SHARE * 100} %`,

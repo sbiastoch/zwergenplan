@@ -1,0 +1,123 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.tsv-altenberg.de/sportangebot/turnen": {
+   "events": [
+    {
+     "providerId": "tsv-altenberg",
+     "venueId": "tsv-altenberg",
+     "title": "Eltern-Kind-Turnen Gruppe A (ab 2 Jahren, Mittwoch 15:00)",
+     "summary": "Spielerisches Turnen für Kleinkinder ab 2 Jahren mit einem Elternteil oder einer Begleitperson; Geräte und Parcours werden gemeinsam aufgebaut. Voraussetzung ist, dass ein Elternteil oder Großelternteil dem Verein beitritt. Schnuppern ist nach Absprache möglich.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.tsv-altenberg.de/sportangebot/turnen",
+     "sourceUrl": "https://www.tsv-altenberg.de/sportangebot/turnen",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Schnuppern nach Absprache mit der Übungsleitung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "15:00",
+      "end": "15:45",
+      "from": "2027-01-06"
+     }
+    },
+    {
+     "providerId": "tsv-altenberg",
+     "venueId": "tsv-altenberg",
+     "title": "Eltern-Kind-Turnen Gruppe B (ab 2 Jahren, Mittwoch 16:00)",
+     "summary": "Spielerisches Turnen für Kleinkinder ab 2 Jahren mit einem Elternteil oder einer Begleitperson; Geräte und Parcours werden gemeinsam aufgebaut. Voraussetzung ist, dass ein Elternteil oder Großelternteil dem Verein beitritt. Schnuppern ist nach Absprache möglich.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.tsv-altenberg.de/sportangebot/turnen",
+     "sourceUrl": "https://www.tsv-altenberg.de/sportangebot/turnen",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Schnuppern nach Absprache mit der Übungsleitung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "16:00",
+      "end": "16:45",
+      "from": "2027-01-06"
+     }
+    }
+   ],
+   "inputHash": "1cf4f1526d36557f70cb87c801e67d0b2836536fc0a16df849f0b45cdc428fba",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "changedAt": "2027-01-01T09:08:02+01:00",
+   "read": {
+    "whole": "2027-01-01T09:08:02+01:00",
+    "until": "2028-01-01",
+    "excerpt": "9f6536103ba42cdc",
+    "lines": "SwJU5wwB7KFTr9HM-BDX6fqgY2kVLUMQtpEYnwhe6V2tVFntMl7s-dyMOqVa0eXL9wMXpSbQjtI_IPf2Dze_tpilDekHp2dKJ817MwMQtpEYXhJ8gy8qfFIn7zTZPzxtTFkoEPVs_Vzg2tgwwJZ5myFOOJGn7zTZPzxtTFkoGHq2GjVmUuCLMtSCeGw-t5CJ7zTZPzxtTFko77-S7uw-t5CJmXpq1Uow_H0P7zTZPzxtTFkoi3Io-SrX4A8A7zTZPzxtTFkoU9o1KFfd2N7_7zTZPzxtTFkoTraCm0-EAKNz7zTZPzxtTFkogLStaN3IWy5A7zTZPzxtTFkoI39IEj-EAKNz7zTZPzxtTFko3AULDADsdzE8VF1sLkW8Ejs912C_h_BEftZZ7zTZPzxtTFkoRNoDlNjo34EpSQ4nqb8qfFIncILoSA7zTZPzxtTFko5f_da94HDv93AbuPauzdXff1HdglYZAbuPauLVAf_8A-NAMfaUWp3R-EAKNzSxSbfFw-t5CJctkB8sHdglYZWlBvnM_7_7sDKV5SaT-LtZhvLbG5usxtTFkodUDsIfn6rJRPCklEGVwZQJFC3Mt0q3WO6E264I5cWn4HDv93AbuPauvTUIRNAbuPautgW9SbatdkPfv1k6LraFWqS871-2IXo-mh_ZZfWlVmxQ_Z6usA4nTc0OikJD12C_h_LVAf_8vTUIRNBkVpKLCANkdfQx2piAmUrZ6X654nZI71-2IXo-mh_ZZfWlVmxQ_Z6usA4nTc0OikJDi3Io-SA-NAMflusdJEysSj26tZ1T0WRqfcsd71-2IXHotD7mZfWlVmxQ_Z6usA4nTc0OikJDgLStaNaUWp3RVaQYj1g2PCD84H4Xf1zbTuKu9bW7m7oIqbqE71-2IXHotD7mZfWlVmxQ_Z6usA4nTc0OikJD12C_h_-EAKNz9KztmhmlFWGA52wZGWt1t-sKlun8Km71-2IXkpeIilZfWlVmxQ_Z6usA4nTcVmUuCL6NTM8DSxSbfFRRhjtpEnshSrkkDklkY10ptx71-2IXQRyWCrZfWlVmxQ_Z6usA4nTc0OikJDU9o1KFw-t5CJhjiPF3G1Ke0dSfhFEp47Lz6vbOCmnmYov3CX71-2IXkpeIilZfWlVmxQ_Z6usA4nTc_lWP5IWZR372ctkB8sKgffY-eBo4xQ4AbNt0DsC5SVutV-94xJzMvK356vsBeFZMWI71-2IXr06PoGZfWlVmxQ_Z6usA4nTc0OikJDi3Io-SgkWU4-cHKx1Oow_H0Pjo34Ep6acCJQgicYusW-y-f6cHKx1O3m4HJdjoUyf92Cb04u5G7L92qxoWRQYSq6i52_2Mxk_JAeaikgL5R4VgMLGXRuF4-tdsk60VoTVdZULyyQFvZfWlVmCe0B91WO6E26ul7FHQ0OikJD6IU0oKow_H0PIQEBaPbPhHoslOi3avg-SJo7GCxzeuApCCwFQfpI5DiheMYale4K_yZfWlVmCe0B91WO6E26ul7FHQ0OikJDmXpq1Ujo34EpOtkdIxTRkv8QQNXDAP71-2IXQRyWCrZfWlVm0Gtwer0OikJDRNoDlN6acCJQsT8uR5ZZT6FtvyooQs1pohqhgicYusn8HMSkosRC8j-xJLivFteZg6Kft68yX5Did_xcuiXAZfWlVmCe0B91WO6E26ul7FHQ0OikJD6IU0oKW-y-f6MzaS7ahfo6ps71-2IXQ5lxYfZfWlVmxQ_Z6uW2kCbWul7FHQNgFWTd8qfFInJo4FHU-BhYYB5f_da9xuukpC7zTZPzxtTFko0xns7k5KhyEz44OqFUxC1bQx",
+    "days": "232",
+    "at": [
+     "220-240",
+     "220-240"
+    ],
+    "other": {
+     "ab-3": "90-170,241-256",
+     "ohne-kind": "171-212,257-271",
+     "kein-kinderangebot": "64,272-296"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ },
+ "asked": {
+  "xgj0r29s": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "HXqVxBXBmQ-7"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "HXqVxBXBmQ-7"
+   }
+  },
+  "iagnesdk": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "HXqVxBXBmQ-7"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "HXqVxBXBmQ-7"
+   }
+  }
+ },
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "nirgends"
+ }
+}

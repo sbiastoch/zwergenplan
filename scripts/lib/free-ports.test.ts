@@ -44,9 +44,15 @@ describe("free-ports (Plan 0027, E4)", () => {
   it("überspringt ein Paar, dessen zweiter Port belegt ist", async () => {
     const p = await findFreePortPair();
     await occupy(p + 1);
-    // eine Folge von Kandidaten, deren erster belegt ist: dann muss der nächste kommen
-    const candidates = [p, p + 10];
-    const next = await findFreePortPair(() => candidates.shift() ?? p + 20);
-    expect(next).toBe(p + 10);
+    // Der erste Kandidat ist belegt: dann muss ein späterer kommen, und zwar der zuletzt angebotene. Welcher das ist,
+    // steht nicht fest, denn parallele Tests belegen selbst zufällige Ports (rot in der CI am 2027-01-01).
+    const offered: number[] = [];
+    const next = await findFreePortPair(() => {
+      offered.push(p + 10 * offered.length);
+      return offered.at(-1) ?? p;
+    });
+    expect(offered.length).toBeGreaterThan(1);
+    expect(next).toBe(offered.at(-1));
+    expect(next).not.toBe(p);
   });
 });

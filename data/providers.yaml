@@ -1417,7 +1417,7 @@
     - url: https://pfar-rer.de/wp-content/uploads/sites/19/2026/11/Pfarreibrief-Dezember26-Januar27.pdf
       kind: pdf
       use: termine
-      hint: Die Räume von Nikodemus sind in der Nikodemuskirche; Café Niko weglassen (eigener Anbieter ev-nikodemus-roethenbach)
+      hint: Der Gemeindesaal in der Stuttgarter Straße ist der Saal der Nikodemuskirche; dort findet auch das Café Niko statt
       auto: 2026-12-31
   availability:
     shown: nein
@@ -3057,6 +3057,329 @@
       address: Am Wegfeld 41, 90427 Nürnberg
       district: Buch
       geo: { lat: 49.491718, lon: 11.044007 }
+- id: tsv-altenfurt
+  publicId: bumqwt68
+  role: anbieter
+  region: nuernberg
+  name: TSV Altenfurt – Eltern-Kind-Turnen
+  url: https://www.tsvaltenfurt.de/turnen/eltern-und-kind/
+  age:
+    minMonths: 24
+    maxMonths: 48
+  programme:
+    - url: https://www.tsvaltenfurt.de/turnen/trainingsplan/
+      kind: html
+      use: termine
+      hint: Nur „Eltern und Kind ab 2 Jahre“ (vier Gruppen, Dienstag und Freitag); Kleinkinderturnen ab 4 Jahren und Erwachsenensport weglassen. Wochenregel ausrollen.
+  availability:
+    shown: nein
+    how: Keine Platzanzeige; Schnuppern nach Absprache mit der Übungsleitung
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden über die Bewegungsbroschüre „kids aktiv“ der Stadt Nürnberg, am 2027-01-01 gegen die Website geprüft.
+  venues:
+    - id: tsv-altenfurt
+      name: Schulturnhalle
+      address: Hermann-Kolb-Straße 53, 90475 Nürnberg
+      district: Altenfurt
+      geo: { lat: 49.3996137, lon: 11.1777773 }
+- id: spvgg-moegeldorf-2000
+  publicId: 8b87t612
+  role: anbieter
+  region: nuernberg
+  name: SpVgg Mögeldorf 2000 – Mutter-Kind-Turnen
+  url: http://moegeldorf2000.de/kinderturnen.html
+  age:
+    minMonths: 18
+    maxMonths: 36
+  programme:
+    - url: http://moegeldorf2000.de/kinderturnen/top-themen/programm.html
+      kind: html
+      use: termine
+      hint: Nur das Mutter-Kind-Turnen (ab 18 Monaten bis 2 Jahre) in der Halle des Vereins; Turnen ab 3 Jahren weglassen. Wochenregel ausrollen.
+  availability:
+    shown: nein
+    how: Keine Platzanzeige; Schnuppern nach Absprache mit der Übungsleitung
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden über die Bewegungsbroschüre „kids aktiv“ der Stadt Nürnberg, am 2027-01-01 gegen die Website geprüft.
+  venues:
+    - id: spvgg-moegeldorf-2000
+      name: Halle SpVgg Mögeldorf
+      address: Dientzenhoferstraße 26, 90480 Nürnberg
+      district: Mögeldorf
+      geo: { lat: 49.4519196, lon: 11.1269606 }
+- id: tsv-kornburg
+  publicId: mvurk6xc
+  role: anbieter
+  region: nuernberg
+  name: TSV Kornburg – Eltern-Kind-Turnen
+  url: https://www.tsv-kornburg.de/gymnastik/kinderturnen/
+  age:
+    minMonths: 12
+    maxMonths: 60
+  programme:
+    - url: https://www.tsv-kornburg.de/gymnastik/kinderturnen/
+      kind: html
+      use: termine
+      hint: Nur die zwei Gruppen „Eltern / Kinderturnen“ (bis 3 Jahre und 2–5 Jahre); Kinderturnen ab 3 und ab 5 Jahren weglassen. Wochenregel ausrollen.
+  availability:
+    shown: nein
+    how: Keine Platzanzeige; Schnuppern nach Absprache mit der Übungsleitung
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden bei der Durchsicht der Sportvereine der Stadt, am 2027-01-01 gegen die Website geprüft.
+  venues:
+    - id: tsv-kornburg
+      name: Vereinsturnhalle TSV Kornburg
+      address: Kellermannstraße 24, 90455 Nürnberg
+      district: Kornburg
+      geo: { lat: 49.35928, lon: 11.1090323 }
+- id: tsv-fischbach
+  publicId: t60s746q
+  role: anbieter
+  region: nuernberg
+  name: TSV Fischbach Nürnberg – Eltern-Kind-Turnen
+  url: https://w4vh900lk.hier-im-netz.de/web/?page_id=215
+  age:
+    minMonths: 24
+    maxMonths: 48
+  programme:
+    - url: https://w4vh900lk.hier-im-netz.de/web/?page_id=215
+      kind: html
+      use: termine
+      hint: Eltern-Kind-Turnen für 2–4 Jahre in der Schulturnhalle Fischbach; nur diese Gruppe, keine Vereinsnachrichten. Wochenregel ausrollen.
+  availability:
+    shown: nein
+    how: Keine Platzanzeige; Schnuppern nach Absprache mit der Übungsleitung
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden bei der Durchsicht der Sportvereine der Stadt, am 2027-01-01 gegen die Website geprüft.
+  venues:
+    - id: tsv-fischbach
+      name: Schulturnhalle Fischbach
+      address: Fischbacher Hauptstraße 118, 90475 Nürnberg
+      district: Fischbach
+      geo: { lat: 49.4177515, lon: 11.185721 }
+- id: tv-eibach-03
+  publicId: nphiwk50
+  role: anbieter
+  region: nuernberg
+  name: TV Eibach 03 – Eltern-Kind-Turnen
+  url: https://tv-eibach03.de/sportangebot/kinderturnen
+  age:
+    minMonths: 12
+    maxMonths: 48
+  programme:
+    - url: https://tv-eibach03.de/sportangebot/kinderturnen
+      kind: html
+      use: termine
+      hint: Nur „Eltern-Kind-Turnen 1“ (Laufminis) und das Eltern-Kind-Turnen für 1–3 Jahre; Gruppen ab 4 Jahren, Capoeira und Parcours weglassen. Wochenregel ausrollen.
+  availability:
+    shown: nein
+    how: Keine Platzanzeige; Schnuppern nach Absprache mit der Übungsleitung
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden bei der Durchsicht der Sportvereine der Stadt, am 2027-01-01 gegen die Website geprüft.
+  venues:
+    - id: tv-eibach-03
+      name: Turnhalle TV03
+      address: Hopfengartenweg 66, 90451 Nürnberg
+      district: Eibach
+      geo: { lat: 49.4029628, lon: 11.0283093 }
+- id: sv-laufamholz
+  publicId: 0zcg8n0t
+  role: anbieter
+  region: nuernberg
+  name: SV Nürnberg-Laufamholz – Eltern-Kind-Sport
+  url: https://svlaufamholz.de/content/sportangebot/fitness-kids/sportuebersicht-turnen--einrad/
+  age:
+    minMonths: 12
+    maxMonths: 48
+  programme:
+    - url: https://svlaufamholz.de/assets/downloads/w7e490714262b000d17cc8f942931bcd/sportprogramm_kinder_10-2026a.pdf
+      kind: pdf
+      use: termine
+      hint: Nur „Eltern & Kind Sport“ (ab 1 Jahr), wöchentlich. Der Text verliert die Tagesspalten. I und II sind montags, III dienstags (Schulturnhalle), IV donnerstags (SVL Halle).
+  availability:
+    shown: nein
+    how: Keine Platzanzeige; vor der Teilnahme per E-Mail anfragen
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden über die Bewegungsbroschüre „kids aktiv“ der Stadt Nürnberg, am 2027-01-01 gegen die Website geprüft.
+    - Der Plan nennt nur „Schulturnhalle“, ohne Anschrift. Angenommen ist die Grundschule Laufamholz.
+  venues:
+    - id: sv-laufamholz
+      name: SVL Halle
+      address: Schupfer Straße 81, 90482 Nürnberg
+      district: Laufamholz
+      geo: { lat: 49.4663198, lon: 11.1721692 }
+    - id: sv-laufamholz-schulturnhalle
+      name: Schulturnhalle (Grundschule Laufamholz)
+      address: Moritzbergstraße 21, 90482 Nürnberg
+      district: Laufamholz
+      geo: { lat: 49.4670152, lon: 11.159769 }
+- id: tv-fuerth-1860
+  publicId: r2wepz56
+  role: anbieter
+  region: fuerth
+  name: TV Fürth 1860 – Eltern-Kind-Turnen, Babysport, BaKiBa
+  url: https://tv-fuerth-1860.de/
+  age:
+    minMonths: 4
+    maxMonths: 48
+  programme:
+    - url: https://tv-fuerth-1860.de/abteilungssport/turnen/freizeitsport/
+      kind: html
+      use: termine
+      hint: Nur „Eltern-Kind-Turnen (ab Laufalter bis 3-4 Jahre)“, Alter ab 12 Monaten; Kleinkindturnen ab 3 Jahren, Kinder- und Erwachsenengruppen weglassen. Wochenregel ausrollen.
+    - url: https://tv-fuerth-1860.de/kursangebote/
+      kind: html
+      use: termine
+      hint: Nur Babysport, Little Athletes und Mama-Fit (mit Baby); alle anderen Kurse sind für Erwachsene oder ältere Kinder. Laufende Kurse, wöchentlich.
+    - url: https://tv-fuerth-1860.de/kinder-sport-ballschule/bakiba/
+      kind: html
+      use: termine
+      hint: BaKiBa für 2–4 Jahre mit Elternteil. Die Tabelle hat drei Spalten (Montag, Dienstag, Freitag), je Zelle Ort und Zeit. Keine Stunden in den Schulferien.
+  availability:
+    shown: nein
+    how: Keine Platzanzeige; Schnupperstunde nach Anfrage, Kurse online anmelden
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden bei der Durchsicht der Sportvereine der Stadt, am 2027-01-01 gegen die Website geprüft.
+  venues:
+    - id: tv-fuerth-1860
+      name: TV Fürth 1860 e.V.
+      address: Coubertinstraße 9–11, 90768 Fürth
+      geo: { lat: 49.4637322, lon: 10.9557519 }
+    - id: tv-fuerth-1860-jakob-wassermann
+      name: Jakob-Wassermann-Schule (FÖZ Süd)
+      address: Jakob-Wassermann-Straße 14, 90763 Fürth
+      geo: { lat: 49.4555586, lon: 10.9902261 }
+    - id: tv-fuerth-1860-unterfarrnbach
+      name: Grundschule Unterfarrnbach
+      address: Ligusterweg 10, 90766 Fürth
+      geo: { lat: 49.4906627, lon: 10.949077 }
+    - id: tv-fuerth-1860-soldnerhalle
+      name: Soldnerhalle
+      address: Soldnerstraße 60, 90766 Fürth
+      geo: { lat: 49.4785868, lon: 10.9552672 }
+    - id: tv-fuerth-1860-adalbert-stifter
+      name: Adalbert-Stifter-Schule
+      address: Oberfürberger Straße 46, 90768 Fürth
+      geo: { lat: 49.4704322, lon: 10.9381791 }
+- id: sg-fuerth-1903-turnen
+  publicId: 9ccmwk9f
+  role: anbieter
+  region: fuerth
+  name: SpVgg Greuther Fürth 1903, Turnabteilung – Babyturnen
+  url: https://www.sgf1903.de/turnen
+  age:
+    minMonths: 12
+    maxMonths: 48
+  programme:
+    - url: https://www.sgf1903.de/turnen/sportangebote/kinderkurse
+      kind: html
+      use: termine
+      hint: Nur „Eltern-Kind-Turnen / Babyturnen 1-4 Jahre“; Kleinkindturnen ab 4 und ältere Gruppen weglassen. Montag 60, Mittwoch je 45 Minuten. Wochenregel ausrollen.
+  availability:
+    shown: nein
+    how: Keine Platzanzeige; Mitgliedschaft und Anmeldung nötig, Interessentenliste auf der Seite
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden bei der Durchsicht der Sportvereine der Stadt, am 2027-01-01 gegen die Website geprüft.
+  venues:
+    - id: sg-fuerth-1903-turnen
+      name: Charly-Mai-Turnhalle
+      address: Carlo-Schmid-Straße 39, 90765 Fürth
+      geo: { lat: 49.4938712, lon: 10.9963846 }
+- id: tsv-altenberg
+  publicId: rlltj86s
+  role: anbieter
+  region: fuerth
+  name: TSV Altenberg – Eltern-Kind-Turnen
+  url: https://www.tsv-altenberg.de/sportangebot/turnen
+  age:
+    minMonths: 24
+    maxMonths: 48
+  programme:
+    - url: https://www.tsv-altenberg.de/sportangebot/turnen
+      kind: html
+      use: termine
+      hint: Nur das Eltern-Kind-Turnen (ab 2 Jahren, Gruppe A und B); Kinderturnen ab 4 Jahren und Erwachsenensport weglassen. Wochenregel ausrollen.
+  availability:
+    shown: nein
+    how: Keine Platzanzeige; Schnuppern nach Absprache mit der Übungsleitung
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden bei der Durchsicht der Sportvereine im Landkreis Fürth, am 2027-01-01 gegen die Website geprüft.
+  venues:
+    - id: tsv-altenberg
+      name: Altenberger Grundschule
+      address: Kirchenweg 47, 90522 Oberasbach
+      geo: { lat: 49.4310298, lon: 10.9759044 }
+- id: tsv-zirndorf
+  publicId: oxvf6lj7
+  role: anbieter
+  region: fuerth
+  name: TSV Zirndorf – Kinderturnen für Kleinkinder
+  url: https://www.tsv-zirndorf.de/abteilungen
+  age:
+    minMonths: 24
+    maxMonths: 60
+  programme:
+    - url: https://www.tsv-zirndorf.de/abteilungen
+      kind: html
+      use: termine
+      hint: Nur „Kinderturnen (Für Kleinkinder, 2-5 Jahre)“; alle anderen Abteilungen weglassen. Wochenregel ausrollen.
+  availability:
+    shown: nein
+    how: Keine Platzanzeige; Schnuppern nach Absprache mit der Übungsleitung
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden bei der Durchsicht der Sportvereine im Landkreis Fürth, am 2027-01-01 gegen die Website geprüft.
+  venues:
+    - id: tsv-zirndorf
+      name: Kleine Jahnturnhalle
+      address: Jahnstraße 2, 90513 Zirndorf
+      geo: { lat: 49.4413028, lon: 10.9671378 }
+- id: sv-seukendorf
+  publicId: ko88b4kb
+  role: anbieter
+  region: fuerth
+  name: SV Seukendorf – Eltern-Kind-Turnen
+  url: https://sv-seukendorf.de/turnen/
+  age:
+    minMonths: 12
+    maxMonths: 42
+  programme:
+    - url: https://sv-seukendorf.de/turnen/
+      kind: html
+      use: termine
+      hint: Nur „Eltern-Kind-Turnen I (bis 3,5 Jahre)“; Gruppe II und Kinderaktivsport weglassen. Wochenregel ausrollen.
+  availability:
+    shown: nein
+    how: Keine Platzanzeige; Schnuppern nach Absprache mit der Übungsleitung
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden bei der Durchsicht der Sportvereine im Landkreis Fürth, am 2027-01-01 gegen die Website geprüft.
+    - Die Website nennt keine Hausnummer der Sporthalle; die Lage ist die Mitte der Langenzenner Straße.
+  venues:
+    - id: sv-seukendorf
+      name: Sporthalle SV Seukendorf
+      address: Langenzenner Straße, 90556 Seukendorf
+      geo: { lat: 49.4875004, lon: 10.8731883 }
 - id: tb-johannis-1888
   publicId: nhwz37ls
   role: anbieter
@@ -3666,11 +3989,20 @@
       use: termine
       detail: https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/
       hint: "Liste nennt je Kurs nur den ersten Termin: nur diesen übernehmen, keine Reihe ableiten. Nur Kurse mit Kind bis 3 J.; Rückbildung ohne Baby, Beckenboden, Erste Hilfe, Babysitter weglassen"
+    - url: https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154
+      kind: html
+      use: termine
+      detail: https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kurs/Kleine-Klangentdecker
+      hint: "Nur Kurse mit Kindern unter 3 Jahren; Musikalische Früherziehung ab 4 Jahren weglassen"
+    - url: https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/mittendrin-in-kaiserswerth
+      kind: html
+      use: termine
+      hint: "Nur das Milchcafé: je Altersgruppe ein Angebot mit allen Terminen. Nähen, Stricken, Spieletreff, Denken und Bewegen, Sternenkinder weglassen"
   availability:
     shown: ja
     how: Ampel je Kurs in der Liste; "Anmeldung auf Warteliste" heißt ausgebucht, "fast ausgebucht" wenige Plätze
     system: Kufer (KuferWeb)
-  verified: 2026-10-24
+  verified: 2027-01-01
   notes:
     - Kategorie 10 "Das Baby ist da!" enthält die Teilkategorien Eltern-Kind-Angebote (130), Sport mit Baby (148), Elternstart NRW (149) und Junge Eltern (131) sowie Rückbildung (52). Kat. 10 gewählt, weil sie zusätzlich die Beratungen mit Baby (Baby satt und zufrieden, Trageberatung, Schlaf gut Baby) abdeckt, die in 130/148/149 fehlen; 4 Seiten, 24 640 Zeichen.
     - Die Liste nennt nur den Kursbeginn. Kurse haben laut Detailseite 1 bis 6 Termine, meist wöchentlich (PEKiP 6 Termine mit Lücke in den Herbstferien, Klangentdecker 5, Mama Yoga 6, Trageberatung 1).
@@ -3720,11 +4052,16 @@
       use: termine
       detail: https://www.drk-bildung-duesseldorf.de/kurse/familienbildung/kurs/
       hint: Nur Eltern-Kind-Schwimmen (EKiS); Interessentenlisten sind keine Termine
+    - url: https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/137
+      kind: html
+      use: termine
+      detail: https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/
+      hint: "Nur Angebote, deren Alter unter 3 Jahren beginnt (etwa 2–4 oder 2–5 Jahre); ab 3 Jahren und ohne Altersangabe weglassen"
   availability:
     shown: ja
     how: "Ampel je Kurs im Text der Liste: 'Dieser Kurs ist buchbar' = frei, 'schon voll, Warteliste ist aber möglich' = warteliste; Detailseite nennt freie Plätze"
     system: Kufer (KuferWeb)
-  verified: 2026-10-24
+  verified: 2027-01-01
   notes:
     - "Kufer-Kursliste: 25 Kurse je Seite, Folgeseiten per browse=forward (6 Kategorien, 8 Seiten, rund 31 000 Zeichen)."
     - "Die Liste nennt nur den Kursbeginn. Detailseiten (Stichprobe 2026-10-24): ElBa 26-1246 Beginn 04.08., Ende 22.12., 17 Termine; Turnlöwen Mini 26-1554 Beginn 01.09., Ende 29.12., 16 Termine; Elternstart NRW 26-1085 Beginn 30.10., Ende 27.11., 5 Termine. Kurse laufen wöchentlich bis Jahresende, auch wenn der Beginn vor heute liegt."
@@ -3871,11 +4208,6 @@
       kind: html
       use: termine
       hint: Babygruppen ab 12. Lebenswoche; Kursstart und Wochentag je Kurs, 3 Kurseinheiten
-    - url: https://www.die-agb.de/event_listing_category/aktiv-60-plus/
-      kind: html
-      render: browser
-      use: termine
-      auto: 2027-01-01
   availability:
     shown: nein
     how: Anmeldung über Formular; keine Platzangabe
@@ -4052,7 +4384,11 @@
     - url: http://www.yogakitchen-duesseldorf.de/praeventionskurs-anmeldung.php
       kind: html
       use: termine
-      hint: Nur den Abschnitt 'Kurse für junge Mütter' (Babymassage, Babygymnastik) aufnehmen; Pilates, Prävention, Yoga und Livestream weglassen
+      hint: Nur den Abschnitt 'Kurse für junge Mütter' (Babymassage, Babygymnastik); Bodyfit nach der Schwangerschaft steht auf eigener Seite. Pilates, übrige Prävention, Yoga, Livestream weglassen
+    - url: http://www.yogakitchen-duesseldorf.de/praeventionskurse-bodyfit-nach-der-schwangerschaft.php
+      kind: html
+      use: termine
+      hint: Bodyfit nach der Schwangerschaft, hier kommt das Baby mit, je Wochentag, Uhrzeit und Kursblock ein Angebot. Die Babykurse am Rand stehen auf der Anmeldeseite, hier weglassen
     - url: https://www.yogakitchen-duesseldorf.de/mutter-und-kind-yoga-kurse.php
       kind: html
       use: info
@@ -4067,7 +4403,7 @@
   verified: 2026-10-24
   notes:
     - Die Mum+Baby-Yoga-Kurse (8 x 75 Min., 120 Euro, Baby 6 bis 12 Monate) haben auf keiner abgerufenen Seite Termine; nur die Beschreibung. Der Kursplan nennt wöchentliche Baby-Massage- und Baby-Gymnastik-Slots, ebenfalls ohne Datum.
-    - Weitere Seiten des Studios (Rückbildung mit Baby, Postnatal-Yoga) nicht abgerufen.
+    - Der Kurs Bodyfit nach der Schwangerschaft findet laut Seite „gemeinsam mit den Babies“ statt. Postnatal-Yoga nicht abgerufen.
   venues:
     - id: yogakitchen-duesseldorf
       name: YogaKitchen Düsseldorf (Oberkassel)
@@ -4363,7 +4699,7 @@
       kind: html
       render: browser
       use: termine
-      hint: Nur Kurse nach der Geburt (baby in balance, mini & me, maxi & me, Rückbildung mit Baby, mum & yoga); Waldspielgruppe und Kurse vor der Geburt weglassen
+      hint: Nur Kurse nach der Geburt (baby in balance, mini & me, maxi & me, Rückbildung mit Baby, mum & yoga, Waldspielgruppe maxi & explore); Kurse vor der Geburt weglassen
     - url: https://www.herzundsinn.de/kursuebersicht
       kind: html
       use: info
@@ -4380,7 +4716,7 @@
   notes:
     - "NICHT GEPRÜFT: Das Yolawo-Widget ist eine Angular-App und braucht JavaScript (fetch-page liefert nur den Titel 'Yolawo Widgets'). render: browser ist eine Annahme; die CLI kennt keine --render-Option, der Browser-Abruf des Nachtlaufs wurde nicht probiert."
     - mini & me (fortlaufender Babykurs in vier Kursblöcken, neue Termine etwa sechs Wochen vor Beginn), baby in balance (Babymassage), maxi & me (Spielgruppe ab 12 Monate), mum & yoga, back to me I und II (Rückbildung mit Baby).
-    - Die Waldspielgruppe maxi & explore (1,5 bis 3 Jahre) trifft sich im Aaper Wald an der Wilhelm-Unger-Straße Ecke Sandsteig; keine PLZ von einer Anbieterseite, deshalb nicht als Ort aufgenommen.
+    - Die Waldspielgruppe maxi & explore (1,5 bis 3 Jahre) trifft sich im Aaper Wald an der Wilhelm-Unger-Straße Ecke Sandsteig; am 2027-01-01 stand sie nicht in der Buchungsliste. Den Ort legt der Nachtlauf selbst an.
     - Squarespace-Standard-robots.txt sperrt anthropic-ai und andere KI-Crawler; die Yolawo-Seite trägt meta robots noindex.
   venues:
     - id: herz-und-sinn
@@ -4561,28 +4897,17 @@
     - url: https://aquagym-duesseldorf.de/Babyschwimmen/
       kind: html
       use: info
-    - url: https://widget.fitogram.pro/aqua-gym-dusseldorf/?w=/event/3b89012c-9078-4eef-8324-052283cbcf85
-      kind: html
-      render: browser
-      use: termine
-      hint: BABY II (8–16 Monate); Einzeltermine buchbar
-    - url: https://widget.fitogram.pro/aqua-gym-dusseldorf/?w=/event/5e01a2a2-cf4c-4470-932e-cf2d6bb9697f
-      kind: html
-      render: browser
-      use: termine
-      hint: BABY III (17–23 Monate); Einzeltermine buchbar
     - url: https://aquagym-duesseldorf.de/Bambini-Kurse/
       kind: html
       use: termine
       auto: 2027-01-01
   availability:
     shown: unbekannt
-    how: Buchung über fitogram-Widget bzw. Eversports (Cloudflare 403 für Skripte)
-    system: fitogram, Eversports
-  verified: 2026-10-24
+    how: Buchung über Eversports (Cloudflare 403 für Skripte)
+    system: Eversports
+  verified: 2027-01-01
   notes:
-    - "UNGEPRÜFT: Die fitogram-Seiten sind ohne Browser leer (7 KB Gerüst). Ob render: browser Termine liefert, zeigt erst ein Trockenlauf. Fällt er leer aus, auf skipCrawl umstellen."
-    - BABY I (2,5–8 Monate) hat auf der Seite keinen Widget-Link; Eversports-Kalender www.eversports.de/s/aqua-gym-duesseldorf liefert 403.
+    - Die fitogram-Widgets für BABY II und III gibt es nicht mehr (2027-01-01, auch im Browser leer). Die Babykurse haben auf der Seite keine Termine, www.eversports.de/s/aqua-gym-duesseldorf liefert 403; Zeiten nennt nur die Seite der Bambini-Kurse.
     - Eltern-Kind-Schwimmkurs (aquagym-duesseldorf.de/Schwimmschule/ELTERN-KIND-Schwimmkurs/) ohne Altersangabe und ohne Termine, nicht aufgenommen.
     - "[aquagym-duesseldorf.de/Babyschwimmen] Kursbeschreibung BABY I bis III, aktive Zeit 30 bis 35 Minuten"
   venues:
@@ -5027,26 +5352,23 @@
   role: anbieter
   region: duesseldorf
   name: Kaiserswerther Sportverein 1966 – Krabbelgruppe und Eltern-Kind-Turnen
-  url: https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport
+  url: https://ksv-duesseldorf.de/de/pages/sportprogramm-neu
   age:
     minMonths: 12
     maxMonths: 48
   programme:
-    - url: https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport
-      kind: html
-      use: termine
-      hint: Krabbel- und Lauflerngruppe 1–2 Jahre, Eltern-Kind-Turnen 2–4 Jahre. Wochenregel ausrollen. Kinderturnen ab 4 Jahren weglassen.
     - url: https://ksv-duesseldorf.de/de/pages/sportprogramm-neu
       kind: html
       use: termine
-      auto: 2027-01-01
+      hint: Nur „Krabbelgruppe“ (1–2 Jahre) und „Eltern-Kind-T.“, jede Woche zur genannten Zeit. GGS = Grundschule, SH = Sporthalle, TFG = Theodor-Fliedner-Gymnasium, kl. = kleine Halle
   availability:
     shown: nein
     how: Anmeldung über Kursanmeldung auf der Website, große Nachfrage mit Regeln für das Kinderprogramm
     system: keins
-  verified: 2026-10-24
+  verified: 2027-01-01
   notes:
-    - Krabbelgruppe Montag; Eltern-Kind-Turnen Mittwoch und Freitag an mehreren Hallen.
+    - Krabbelgruppe Montag und Freitag; Eltern-Kind-Turnen Mittwoch, Freitag und Sonntag an mehreren Hallen.
+    - "2027-01-01: Die Seite kinder-und-jugendsport nennt freitags 15 Uhr noch Eltern-Kind-Turnen, der Kursplan (Dezember 2026) dort die Krabbelgruppe. Es gilt der Kursplan, er nennt alle Gruppen."
     - "[ksv-duesseldorf.de/de/pages/sportstatten] Hallenadressen der Sportstätten"
   venues:
     - id: ksv-kaiserswerth-eltern-kind
@@ -5158,6 +5480,202 @@
       address: Sonnenstraße 10, 40227 Düsseldorf
       district: Oberbilk
       geo: { lat: 51.212859, lon: 6.791707 }
+- id: hellerhofer-sv
+  publicId: a217o0tf
+  role: anbieter
+  region: duesseldorf
+  name: Hellerhofer Sportverein – Eltern-Kind-Turnen
+  url: https://hellerhofer-sportverein.de/fit-und-fun/kinderturnen/
+  age:
+    minMonths: 24
+    maxMonths: 48
+  programme:
+    - url: https://hellerhofer-sportverein.de/fit-und-fun/kinderturnen/
+      kind: html
+      use: termine
+      hint: Nur das Eltern-Kind-Turnen (2–3 Jahre); Kinderturnen ab 4 Jahren weglassen. Wochenregel ausrollen, nicht in den Schulferien.
+  availability:
+    shown: nein
+    how: Probetraining vorher mit dem Trainer absprechen
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden über die Vereinssuche des Landessportbunds NRW (Sportart Turnen), am 2027-01-01 gegen die Website geprüft.
+  venues:
+    - id: hellerhofer-sv
+      name: Turnhalle Ricarda-Huch-Straße
+      address: Ricarda-Huch-Straße 1, 40595 Düsseldorf
+      district: Garath
+      geo: { lat: 51.13761, lon: 6.898252 }
+- id: tsv-urdenbach-kidsclub
+  publicId: od4junrs
+  role: anbieter
+  region: duesseldorf
+  name: TSV Urdenbach 1894 – KidsClub, Eltern-Kind-Turnen
+  url: https://tsvurdenbach.de/abteilungen/kidsclub/
+  age:
+    minMonths: 24
+    maxMonths: 48
+  programme:
+    - url: https://tsvurdenbach.de/abteilungen/kidsclub/
+      kind: html
+      use: termine
+      hint: Nur Eltern-Kind-Turnen I (2–3 Jahre); Eltern-Kind-Turnen II ab 3 Jahren sowie Sport- und Ballschule weglassen. Wochenregel ausrollen.
+  availability:
+    shown: ja
+    how: Je Kurs „Offen für Neu-Mitglieder“; Schnuppertraining über Clubway
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden über die Vereinssuche des Landessportbunds NRW (Sportart Turnen), am 2027-01-01 gegen die Website geprüft.
+  venues:
+    - id: tsv-urdenbach-kidsclub
+      name: TSV-Halle
+      address: Kammerrathsfeldstraße 82, 40593 Düsseldorf
+      district: Urdenbach
+      geo: { lat: 51.150114, lon: 6.876759 }
+- id: dsd-duesseldorf-eltern-kind-turnen
+  publicId: rpl7gom1
+  role: anbieter
+  region: duesseldorf
+  name: Deutscher Sportklub Düsseldorf – Eltern- und Kindturnen
+  url: https://dsd-online.de/fitness/
+  age:
+    minMonths: 12
+    maxMonths: 48
+  programme:
+    - url: https://dsd-online.de/fitness/
+      kind: html
+      use: termine
+      hint: Nur das Eltern- und Kindturnen freitags, drei Gruppen mit eigener Uhrzeit; der Kursplan des Gymnastikstudios ist für Erwachsene. Wochenregel ausrollen.
+  availability:
+    shown: ja
+    how: Lange Nachrückliste, Anfrage per E-Mail an die Geschäftsstelle
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden über die Vereinssuche des Landessportbunds NRW (Sportart Turnen), am 2027-01-01 gegen die Website geprüft.
+    - Alter laut Seite 0 bis 3 Jahre, sobald die Kinder sicher laufen, höchstens etwa 4 Jahre.
+  venues:
+    - id: dsd-duesseldorf-eltern-kind-turnen
+      name: Sportanlage des DSD
+      address: Walter-Eucken-Straße 22, 40235 Düsseldorf
+      district: Grafenberg
+      geo: { lat: 51.237573, lon: 6.824874 }
+- id: garather-sv
+  publicId: lxt72cak
+  role: anbieter
+  region: duesseldorf
+  name: Garather Sportverein 1966 – Mutter-Kind-Turnen
+  url: https://www.garathersv.de/seite/387972/kinderturnen.html
+  age:
+    minMonths: 12
+    maxMonths: 48
+  programme:
+    - url: https://www.garathersv.de/seite/387972/kinderturnen.html
+      kind: html
+      use: termine
+      hint: Nur „Mutter- und Kindturnen“; alle anderen Gruppen weglassen. Wochenregel ausrollen.
+  availability:
+    shown: nein
+    how: Anfrage beim Verein
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden über die Vereinssuche des Landessportbunds NRW (Sportart Turnen), am 2027-01-01 gegen die Website geprüft.
+    - Die Seite nennt zum Mutter- und Kindturnen kein Alter; 1 bis 4 Jahre ist eine Annahme nach vergleichbaren Gruppen.
+  venues:
+    - id: garather-sv
+      name: Turnhalle Stettiner Straße
+      address: Stettiner Straße 98, 40595 Düsseldorf
+      district: Garath
+      geo: { lat: 51.147118, lon: 6.901997 }
+- id: tus-derendorf
+  publicId: nintotug
+  role: anbieter
+  region: duesseldorf
+  name: TuS Derendorf 1919 – Eltern-Kind-Turnen
+  url: https://tusderendorf.de/turnen/
+  age:
+    minMonths: 12
+    maxMonths: 48
+  programme:
+    - url: https://tusderendorf.de/turnen/
+      kind: html
+      use: termine
+      hint: Nur das Eltern-Kind-Turnen (bis 4 Jahre); alle Gruppen ab 4 Jahren weglassen. Wochenregel ausrollen.
+  availability:
+    shown: ja
+    how: Die Seite nennt einen Aufnahmestopp; Anfrage bei der Ansprechpartnerin
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden über die Vereinssuche des Landessportbunds NRW (Sportart Turnen), am 2027-01-01 gegen die Website geprüft.
+  venues:
+    - id: tus-derendorf
+      name: Turnhalle der KGS Essener Straße
+      address: Essener Straße 1, 40476 Düsseldorf
+      district: Derendorf
+      geo: { lat: 51.244123, lon: 6.784527 }
+- id: tv-angermund
+  publicId: 92xu6c4l
+  role: anbieter
+  region: duesseldorf
+  name: TV Angermund 1909 – Krabbelgruppe und Eltern-Kind-Turnen
+  url: https://www.tv-angermund.de/sportangebote/turnen-tanzen-fitness-yoga/eltern-kind-turnen/
+  age:
+    minMonths: 0
+    maxMonths: 48
+  programme:
+    - url: https://www.tv-angermund.de/sportangebote/turnen-tanzen-fitness-yoga/krabbel-und-spielgruppe-u1/
+      kind: html
+      use: termine
+      hint: Krabbelgruppe für Babys im ersten Lebensjahr. Wochenregel ausrollen.
+    - url: https://www.tv-angermund.de/sportangebote/turnen-tanzen-fitness-yoga/eltern-kind-turnen/
+      kind: html
+      use: termine
+      hint: Nur die Gruppe 1–2 Jahre; die Gruppe 3–5 Jahre weglassen. Wochenregel ausrollen.
+  availability:
+    shown: nein
+    how: Anfrage bei der Turnwartin
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden über die Vereinssuche des Landessportbunds NRW (Sportart Turnen), am 2027-01-01 gegen die Website geprüft.
+  venues:
+    - id: tv-angermund
+      name: Walter-Rettinghausen-Halle
+      address: Freiheitshagen 31, 40489 Düsseldorf
+      district: Angermund
+      geo: { lat: 51.330885, lon: 6.795964 }
+      hint: auf den Seiten „Handballhalle“ oder „Gymnastikraum“
+- id: sfd-75-duesseldorf-sued
+  publicId: jbv1vkx1
+  role: anbieter
+  region: duesseldorf
+  name: SFD ’75 Düsseldorf-Süd – Eltern-Kind-Turnen
+  url: https://www.sfd.de/vereinssport/turnen/
+  age:
+    minMonths: 24
+    maxMonths: 60
+  programme:
+    - url: https://www.sfd.de/vereinssport/turnen/
+      kind: html
+      use: termine
+      hint: Nur Gruppen, an denen Kinder unter 3 teilnehmen, also Eltern-Kind-Turnen (2–4 Jahre) und Spiel und Bewegung (2,5–5 Jahre). Alle anderen weglassen. Wochenregel ausrollen.
+  availability:
+    shown: nein
+    how: Anmeldung beim Verein, ein Elternteil muss Mitglied sein
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden über die Vereinssuche des Landessportbunds NRW (Sportart Turnen), am 2027-01-01 gegen die Website geprüft.
+  venues:
+    - id: sfd-75-duesseldorf-sued
+      name: Turnhalle Itterschule
+      address: Itterstraße 16, 40589 Düsseldorf
+      district: Holthausen
+      geo: { lat: 51.175014, lon: 6.83081 }
 - id: sportgeister-duesseldorf
   publicId: y031na3y
   role: anbieter
@@ -5339,6 +5857,32 @@
       address: Helmholtzstraße 38, 40215 Düsseldorf
       district: Friedrichstadt
       geo: { lat: 51.214131, lon: 6.786808 }
+- id: ev-kg-kaiserswerth-tersteegen
+  publicId: a9m6gpf5
+  role: anbieter
+  region: duesseldorf
+  name: Ev. Kirchengemeinde Kaiserswerth-Tersteegen – MiniKirche
+  url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-tersteegenstrasse/veranstaltungen-fz-tersteegenstrasse/ev-kirchengemeinde-kaiserswerth-tersteegen-minikirche-1
+  age:
+    minMonths: 0
+    maxMonths: 72
+  programme:
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-tersteegenstrasse/veranstaltungen-fz-tersteegenstrasse/ev-kirchengemeinde-kaiserswerth-tersteegen-minikirche-1
+      kind: html
+      use: termine
+  availability:
+    shown: nein
+    how: ohne Anmeldung
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gottesdienst für Familien mit Babys und kleinen Kindern (0 bis etwa 6 Jahre), einmal im Monat freitags; die Termine nennt die Seite des Familienzentrums der Diakonie. Die Gemeinde hat im Kalender des Kirchenkreises (evdus.de, ChurchDesk) keine Angebote für Kinder unter 3 (2027-01-01).
+  venues:
+    - id: ev-kg-kaiserswerth-tersteegen
+      name: Jonakirche
+      address: Niederrheinstraße 128, 40474 Düsseldorf
+      district: Lohausen
+      geo: { lat: 51.277538, lon: 6.741564 }
 - id: ev-kg-linksrheinisch
   publicId: apc4pkr1
   role: anbieter
@@ -5415,6 +5959,130 @@
       address: Florastraße 55, 40217 Düsseldorf
       district: Unterbilk
       geo: { lat: 51.211803, lon: 6.77156 }
+- id: ev-familienzentren-diakonie-duesseldorf
+  publicId: 0c4elsp4
+  role: anbieter
+  region: duesseldorf
+  name: Evangelische Familienzentren der Diakonie Düsseldorf
+  url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren
+  age:
+    minMonths: 0
+    maxMonths: 36
+  programme:
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-holthausen/veranstaltungen-fz-holthausen
+      kind: html
+      use: termine
+      detail: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-holthausen/veranstaltungen-fz-holthausen/
+      hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-niederrheinstrasse/veranstaltungen-fz-niederrheinstrasse
+      kind: html
+      use: termine
+      detail: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-niederrheinstrasse/veranstaltungen-fz-niederrheinstrasse/
+      hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-hellerhof/veranstaltungen-fz-hellerhof
+      kind: html
+      use: termine
+      detail: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-hellerhof/veranstaltungen-fz-hellerhof/
+      hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-am-hackenbruch/veranstaltungen-fz-am-hackenbruch
+      kind: html
+      use: info
+      hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-am-schabernack/veranstaltungen-fz-am-schabernack
+      kind: html
+      use: info
+      hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-benrath/veranstaltungen-fz-benrath
+      kind: html
+      use: termine
+      detail: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-benrath/veranstaltungen-fz-benrath/
+      hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-daimlerstrasse/veranstaltungen-fz-daimlerstrasse
+      kind: html
+      use: info
+      hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-fluegelstrasse/veranstaltungen-fz-fluegelstrasse
+      kind: html
+      use: info
+      hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-fuerstenwall/veranstaltungen-fz-fuerstenwall
+      kind: html
+      use: info
+      hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-gelsenkirchener-strasse/veranstaltungen-fz-gelsenkirchener-strasse
+      kind: html
+      use: info
+      hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-gottfried-hoetzel-strasse/veranstaltungen-fz-gottfried-hoetzel-strasse
+      kind: html
+      use: info
+      hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-grafenberger-allee/veranstaltungen-fz-grafenberger-allee
+      kind: html
+      use: info
+      hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-hassels/veranstaltungen-fz-hassels
+      kind: html
+      use: info
+      hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-kopernikusstrasse/veranstaltungen-fz-kopernikusstrasse
+      kind: html
+      use: info
+      hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-kreuzkirche/veranstaltungen-fz-kreuzkirche
+      kind: html
+      use: info
+      hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-oberkassel/veranstaltungen-fz-oberkassel
+      kind: html
+      use: termine
+      detail: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-oberkassel/veranstaltungen-fz-oberkassel/
+      hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-oberrather-strasse/veranstaltungen-fz-oberrather-strasse
+      kind: html
+      use: info
+      hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-tersteegenstrasse/veranstaltungen-fz-tersteegenstrasse
+      kind: html
+      use: info
+      hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-urdenbach/veranstaltungen-fz-urdenbach
+      kind: html
+      use: info
+      hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-vereinsstrasse/veranstaltungen-fz-vereinsstrasse
+      kind: html
+      use: info
+      hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-wersten/veranstaltungen-fz-wersten
+      kind: html
+      use: info
+      hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
+  availability:
+    shown: nein
+    how: Anmeldung telefonisch oder per E-Mail beim Familienzentrum
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Die meisten Kurse der Familienzentren veranstaltet die efa (eigener Anbieter). Eigene Angebote für Kinder unter 3 haben derzeit Holthausen, Niederrheinstraße und Hellerhof; die übrigen Zentren stehen als info da, damit die Pflege neue eigene Angebote findet. Benrath und Oberkassel werden gelesen, zeigen aber derzeit nur Kurse der efa.
+    - Die Übersichtsseiten der Zentren (…/familienzentrum-<name>) wiederholen die Kurse, ohne die efa als Veranstalter zu nennen. Maßgeblich sind die Seiten veranstaltungen-fz-<name>.
+    - Die Krabbelgruppen in Unterrath gehören zur Kirchengemeinde (ev-kg-unterrath-lichtenbroich-krabbelgruppen).
+  venues:
+    - id: ev-familienzentren-diakonie-duesseldorf
+      name: Familienzentrum Holthausen
+      address: Oberlinplatz 2, 40589 Düsseldorf
+      district: Holthausen
+      geo: { lat: 51.172435, lon: 6.826619 }
+    - id: ev-familienzentren-diakonie-duesseldorf-niederrheinstrasse
+      name: Familienzentrum Niederrheinstraße
+      address: Niederrheinstraße 128, 40474 Düsseldorf
+      district: Lohausen
+      geo: { lat: 51.277538, lon: 6.741564 }
+    - id: ev-familienzentren-diakonie-duesseldorf-dresdener-strasse
+      name: Familienzentrum Hellerhof, städtische Kita
+      address: Dresdener Straße 59, 40595 Düsseldorf
+      district: Hellerhof
+      geo: { lat: 51.134247, lon: 6.910065 }
 - id: ev-kg-unterrath-lichtenbroich-krabbelgruppen
   publicId: tcy0uzzf
   role: anbieter
@@ -5423,21 +6091,22 @@
   url: https://unterrath-lichtenbroich.ekir.de/inhalt/krabbelgruppe-unterrath/
   age:
     minMonths: 6
-    maxMonths: 18
+    maxMonths: 36
   programme:
     - url: https://unterrath-lichtenbroich.ekir.de/inhalt/krabbelgruppe-unterrath/
       kind: html
       use: info
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-unterrath-lichtenbroich/veranstaltungen-fz-unterrath-lichtenbroich/krabbelgruppe-fuer-eltern-und-kinder
+      kind: html
+      use: termine
+      hint: Je Wochentag eine eigene Gruppe mit eigenem Namen
   availability:
     shown: nein
     how: Anmeldung per E-Mail bei der Gruppenleitung; Beitrag 10 Euro pro Monat und Familie
     system: keins
-  verified: 2026-10-24
-  skipCrawl:
-    reason: keine Termine und kein Wochenplan online, nur Beschreibung und Kontakt
-    since: 2026-10-24
+  verified: 2027-01-01
   notes:
-    - "[unterrath-lichtenbroich.ekir.de/inhalt/krabbelgruppe-unterrath] Krabbelgruppen für 6–18 Monate, vormittags im Gemeindehaus. Plan 0042 nannte fünf Gruppen an allen Wochentagen; die Seite nennt weder Tage noch Zeiten."
+    - "Die Seite der Gemeinde nennt 6 bis 18 Monate, aber weder Tage noch Zeiten; die fünf Gruppen mit Wochentag und Uhrzeit (1 bis 3 Jahre) stehen beim Familienzentrum der Diakonie."
   venues:
     - id: ev-kg-unterrath-lichtenbroich-krabbelgruppen
       name: Gemeindehaus Am Röttchen
@@ -5504,11 +6173,35 @@
       use: termine
       detail: https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/japanische-spanische-italienische-spielgruppen/kurs/
       hint: Nur Kurse für Kinder bis 3 Jahre; Kurse ab 3 Jahren weglassen
+    - url: https://www.efa-duesseldorf.de/kurse/familie-werden/elternstart-nrw
+      kind: html
+      use: termine
+      detail: https://www.efa-duesseldorf.de/kurse/familie-werden/elternstart-nrw/kurs/
+    - url: https://www.efa-duesseldorf.de/kurse/familie-werden/schwangerschaft-geburtsvorbereitung-rueckbildung
+      kind: html
+      use: termine
+      detail: https://www.efa-duesseldorf.de/kurse/familie-werden/schwangerschaft-geburtsvorbereitung-rueckbildung/kurs/
+      hint: "Nur Kurse, zu denen das Baby mitkommt; Geburtsvorbereitung und Kurse ohne Kind weglassen"
+    - url: https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern
+      kind: html
+      use: termine
+      detail: https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/
+      hint: "Nur Kurse für Kinder bis 3 Jahre; Kurse ab 3 Jahren weglassen"
+    - url: https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/gemeinsam-unterwegs-mit-kindern-natur-und-stadt-erkunden
+      kind: html
+      use: termine
+      detail: https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/gemeinsam-unterwegs-mit-kindern-natur-und-stadt-erkunden/kurs/
+      hint: "Nur Kurse für Kinder bis 3 Jahre; Kurse ab 3 Jahren weglassen; Reisen und Ferienfreizeiten weglassen"
+    - url: https://www.efa-duesseldorf.de/kurse/alltag-gestalten/alleine-erziehen
+      kind: html
+      use: termine
+      detail: https://www.efa-duesseldorf.de/kurse/alltag-gestalten/alleine-erziehen/kurs/
+      hint: "Nur Treffs, zu denen Kinder unter 3 Jahren mitkommen; Ponyhof und Wochenendfahrten weglassen"
   availability:
     shown: ja
     how: "Ampel je Kurs in der Liste: grün = frei, gelb = wenige Plätze, rot = ausgebucht (Warteliste möglich); Anmeldung im Warenkorb auf der Website"
     system: Kufer
-  verified: 2026-10-24
+  verified: 2027-01-01
   notes:
     - Kufer-Kursliste (25 Kurse je Seite, Folgeseiten per browse=forward); die Liste nennt Beginn, Uhrzeit und Zahl der Termine ("15 Termine"). Jeden Termin samt Ausfällen und das Entgelt nennen nur die Kursseiten (detail, 2026-12-30).
     - Messung 2026-10-24, sieben Kategorien, 9 Seiten, 53 443 Zeichen; Kategorien 'Treffen für Mütter und Väter mit Babys' und 'Wasserspaß' haben je eine Seite.
@@ -5655,11 +6348,16 @@
       use: termine
       detail: https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=
       hint: Liste nennt Kursbeginn. Nur Kurse, die ab Kindern unter 3 Jahren offen sind; Kurse für Kinder ab 3 Jahren und Schulkinder weglassen
+    - url: https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=86&katname=Schwimmen&katvaterid=48&cHash=f211ca2aa68af321b84817258e759566
+      kind: html
+      use: termine
+      detail: https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=86&knr=
+      hint: "Liste nennt Kursbeginn. Nur Schwimmen für Kinder unter 3 Jahren (1–2 und 2–3 Jahre); ab 3 Jahren und Lehrschwimmen weglassen"
   availability:
     shown: ja
     how: Ampel je Kurs in der Liste (Anmeldung möglich, wenig Teilnehmer, fast ausgebucht, Warteliste); Anmeldung über Warenkorb oder Direktbuchung im Kursportal
     system: Kufer (KuferWeb)
-  verified: 2026-10-24
+  verified: 2027-01-01
   notes:
     - Kursportal Kufer; Kat. 25 (Eltern mit Babys, 23 Kurse) und Kat. 27 (Eltern mit Kleinkindern bis Grundschule, ≈ 62 Kurse) liegen je auf einer Seite, keine Blätterung.
     - Die Liste nennt nur Kursbeginn und Stadtteil. Die Detailseite zeigt Zeitraum, Wochentag, Uhrzeit, Zahl der Termine und die Adresse.
@@ -5754,12 +6452,32 @@
       use: termine
       detail: https://www.asg-bildungsforum.de/kurse/familie/elterncafes-offene-treffs/kurs/
       hint: Nur Treffs für Eltern mit Kindern bis 3 Jahre; Treffs für Tagespflegepersonen, Sprachcafés und Gärtnern weglassen
+    - url: https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-kreativangebote
+      kind: html
+      use: termine
+      detail: https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-kreativangebote/kurs/
+      hint: "Nur Kurse, deren Alter unter 3 Jahren beginnt (etwa 2 bis 4 Jahre); Kurse ab 3 Jahren weglassen"
+    - url: https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-natur-erleben
+      kind: html
+      use: termine
+      detail: https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-natur-erleben/kurs/
+      hint: "Nur Kurse, deren Alter unter 3 Jahren beginnt (etwa 2 bis 4 Jahre); Kurse ab 3 Jahren weglassen"
+    - url: https://www.asg-bildungsforum.de/kurse/familie/schwangerschaft-baby
+      kind: html
+      use: termine
+      detail: https://www.asg-bildungsforum.de/kurse/familie/schwangerschaft-baby/kurs/
+      hint: "Nur Kurse, zu denen das Baby mitkommt; Geburtsvorbereitung, Stillvorbereitung und MamaZeit ohne Baby weglassen"
+    - url: https://www.asg-bildungsforum.de/kurse/familie/angebote-im-familientreff/familientreff-flingern
+      kind: html
+      use: termine
+      detail: https://www.asg-bildungsforum.de/kurse/familie/angebote-im-familientreff/familientreff-flingern/kurs/
+      hint: "Nur Kurse für Kinder bis 3 Jahre; Treffs für Tagespflegepersonen und Kurse ab 3 Jahren weglassen"
   availability:
     shown: ja
     how: Ampel je Kurs in der Liste (grün frei, gelb wenige, rot Warteliste); die Liste nennt nur Kursbeginn, Uhrzeit und Zahl der Termine, jeden Termin nennt die Kursseite
     system: Kufer (KuferWeb)
   # kleiner als bei den anderen Kufer-Trägern: 4 400 Zeichen brachen ab (Plan 0042, S2)
-  verified: 2026-10-24
+  verified: 2027-01-01
   notes:
     - Kursliste je Kategorie 7 Kurse pro Seite, Folgeseiten per browse=forward (Plan 0042, E2). Jeden Termin, Entgelt und Alter nennen nur die Kursseiten (`detail`, 2026-12-30).
     - Familientreff Flingern liegt im Bildungsforum (Gerresheimer Straße 90). Online-Termine (Kursort 'Online / Digital') und Rheinufer Oberkassel (Wodanstraße, Freifläche ohne Hausnummer) nicht als Ort aufgenommen.
@@ -6032,6 +6750,10 @@
       use: termine
       detail: https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/
       hint: Alter aus dem Gruppennamen („ab 9 Monate“, „1,5-3 Jahre“), Krabbelgruppe 9–15 Monate; das Feld „Alter“ ist nur gerundet. Nur Gruppen unter 3. „Winterpause“ gilt nur für die gezeigte Woche.
+    - url: https://www.btb-oldenburg.de/de/angebote/schwimmbad/
+      kind: html
+      use: termine
+      hint: Nur die „Öffentliche Baby- & Kleinkindsauna mit Schwimmen“ (3 Monate bis 2 Jahre) am Samstagvormittag im Bewegungsbad; übrige Schwimmzeiten und Kurse weglassen. Wochenregel ausrollen.
     - url: https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=2038&date=190176
       kind: html
       use: termine
@@ -6057,6 +6779,246 @@
       address: Alexanderstr. 191, 26121 Oldenburg
       district: Ehnernviertel
       geo: { lat: 53.1606592, lon: 8.2072422 }
+- id: oldenburger-turnerbund
+  publicId: wqe1mb6z
+  role: anbieter
+  region: oldenburg
+  name: Oldenburger Turnerbund (OTB) – Eltern-Kind-Turnen
+  url: https://www.oldenburger-turnerbund.de/de/sportangebote/turnen/kinderturnen/
+  age:
+    minMonths: 12
+    maxMonths: 48
+  programme:
+    - url: https://otb.sportplan-online.de/?Sportart%5B%5D=Eltern-Kind-Turnen
+      kind: html
+      use: termine
+      hint: Nur Gruppen unter 3 Jahren (1,5–2,5 und 2,5–3,5). Die genannte Woche zeigt nur das Muster, ihr Datum stimmt nicht; ab sofort wöchentlich, nicht in den Schulferien.
+    - url: https://otb.sportplan-online.de/?Sportart%5B%5D=Kinderturnen
+      kind: html
+      use: termine
+      hint: Nur das Familienturnen (1–8 Jahre, zwei Termine). Die genannte Woche zeigt nur das Muster, ihr Datum stimmt nicht; ab sofort wöchentlich, nicht in den Schulferien.
+  availability:
+    shown: ja
+    how: Je Gruppe Ampel (freie Plätze, nur mit Anmeldung, voll) in der Angebotsübersicht; Schnupperstunde per Formular
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden über den Vereinskompass Oldenburg des Stadtsportbunds, am 2027-01-01 gegen die Website geprüft.
+  venues:
+    - id: oldenburger-turnerbund
+      name: OTB Sporthalle Haarenesch
+      address: Haareneschstraße 70, 26121 Oldenburg
+      district: Haarenesch
+      geo: { lat: 53.1444304, lon: 8.1964215 }
+    - id: oldenburger-turnerbund-haarenufer
+      name: OTB Sporthalle Haarenufer
+      address: Haarenufer 9, 26122 Oldenburg
+      district: Dobbenviertel
+      geo: { lat: 53.1412637, lon: 8.2038423 }
+- id: sv-ofenerdiek
+  publicId: v16y2rcr
+  role: anbieter
+  region: oldenburg
+  name: SV Ofenerdiek – Krabbelmäuschen und Eltern-Kind-Turnen
+  url: https://sv-ofenerdiek.de/sportangebot/eltern-kind-turnen/
+  age:
+    minMonths: 8
+    maxMonths: 48
+  programme:
+    - url: https://sv-ofenerdiek.de/sportangebot/eltern-kind-turnen/
+      kind: html
+      use: termine
+      hint: Alle Gruppen dieser Seite (Krabbelmäuschen 8–24 und 8–36 Monate, Eltern-Kind-Turnen 2–4 Jahre). Wochenregel ausrollen.
+  availability:
+    shown: nein
+    how: Keine Platzanzeige; alle Gruppen nur mit Anmeldung
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden über den Vereinskompass Oldenburg des Stadtsportbunds, am 2027-01-01 gegen die Website geprüft.
+  venues:
+    - id: sv-ofenerdiek
+      name: Franz-Faas-Halle
+      address: Lagerstraße 32, 26125 Oldenburg
+      district: Ofenerdiek
+      geo: { lat: 53.1903434, lon: 8.209087 }
+    - id: sv-ofenerdiek-spielhalle
+      name: Spielhalle 3 (Schulzentrum)
+      address: Lagerstraße 32, 26125 Oldenburg
+      district: Ofenerdiek
+      geo: { lat: 53.1903434, lon: 8.209087 }
+- id: gvo-oldenburg
+  publicId: ilxxk69u
+  role: anbieter
+  region: oldenburg
+  name: GVO Oldenburg – Krabbelgruppe und Kinderturnen mit Eltern
+  url: https://gvo-oldenburg.de/turnen/
+  age:
+    minMonths: 0
+    maxMonths: 48
+  programme:
+    - url: https://gvo-oldenburg.de/turnen/
+      kind: html
+      use: termine
+      hint: Nur „Krabbelgruppe 0 bis 2 Jahre“ und die Gruppen „1 bis 3 Jahre“; Gruppen ab 3 Jahren und Gesundheitssport weglassen. Wochenregel ausrollen.
+    - url: https://gvo-oldenburg.de/fitness/
+      kind: html
+      use: termine
+      hint: Nur Kurse, zu denen Kinder unter 3 Jahren mitkommen können. Wochenregel ausrollen
+  availability:
+    shown: nein
+    how: Keine Platzanzeige; Anmeldung telefonisch
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden über den Vereinskompass Oldenburg des Stadtsportbunds, am 2027-01-01 gegen die Website geprüft.
+  venues:
+    - id: gvo-oldenburg
+      name: Halle 1
+      address: Uhlenweg 6, 26135 Oldenburg
+      district: Drielaker Moor
+      geo: { lat: 53.1246788, lon: 8.2432479 }
+- id: tus-eversten
+  publicId: ad0o0crn
+  role: anbieter
+  region: oldenburg
+  name: TuS Eversten – Eltern-Kind-Turnen
+  url: https://tus-eversten.de/sportangebote/kinder-und-jugendsport/
+  age:
+    minMonths: 12
+    maxMonths: 48
+  programme:
+    - url: https://tus-eversten.de/sportangebote/kinder-und-jugendsport/
+      kind: html
+      use: termine
+      hint: Nur das Eltern-Kind-Turnen (1–3 Jahre, zwei Gruppen am Mittwoch); alles ab 4 Jahren und Vereinsnachrichten weglassen. Wochenregel ausrollen.
+  availability:
+    shown: nein
+    how: Keine Platzanzeige; Schnuppern nach Absprache mit der Übungsleitung
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden über den Vereinskompass Oldenburg des Stadtsportbunds, am 2027-01-01 gegen die Website geprüft.
+  venues:
+    - id: tus-eversten
+      name: 2Feldporthalle Sportpark Eversten
+      address: Tegelkamp 32, 26131 Oldenburg
+      district: Eversten
+      geo: { lat: 53.1193729, lon: 8.1930477 }
+- id: blau-weiss-buemmerstede
+  publicId: s20xaqya
+  role: anbieter
+  region: oldenburg
+  name: Blau-Weiß Bümmerstede – Eltern-Kind-Turnen
+  url: https://bwbuemmerstede.de/turnen-gesundheit/
+  age:
+    minMonths: 12
+    maxMonths: 48
+  programme:
+    - url: https://bwbuemmerstede.de/turnen-gesundheit/
+      kind: html
+      use: termine
+      hint: Nur „Eltern- und Kind Turnen“ (ab 1 Jahr) und „Kleinkinder Turnen“, Mittwoch bis Freitag; Erwachsenen- und Gesundheitssport weglassen. Wochenregel ausrollen.
+  availability:
+    shown: nein
+    how: Keine Platzanzeige; Anmeldung telefonisch
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden über den Vereinskompass Oldenburg des Stadtsportbunds, am 2027-01-01 gegen die Website geprüft.
+  venues:
+    - id: blau-weiss-buemmerstede
+      name: Sporthalle der Grundschule Bümmerstede
+      address: Bümmersteder Tredde 110, 26133 Oldenburg
+      district: Bümmerstede
+      geo: { lat: 53.0943501, lon: 8.2245027 }
+- id: sv-eintracht-oldenburg
+  publicId: zhtkpjae
+  role: anbieter
+  region: oldenburg
+  name: SV Eintracht Oldenburg – Eltern-Kind-Turnen
+  url: https://www.sv-eintracht-oldenburg.de/seite/827622/kinderturnen-yoga-reha-und-ballsport.html
+  age:
+    minMonths: 12
+    maxMonths: 48
+  programme:
+    - url: https://www.sv-eintracht-oldenburg.de/seite/827622/kinderturnen-yoga-reha-und-ballsport.html
+      kind: html
+      use: termine
+      hint: Nur „Eltern Kind Turnen ab 1 Jahr“ (Montag und Donnerstag); Kinderturnen ab 4 Jahren und Erwachsenensport weglassen. Wochenregel ausrollen.
+  availability:
+    shown: nein
+    how: Keine Platzanzeige; Schnuppern nach Absprache mit der Übungsleitung
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden über den Vereinskompass Oldenburg des Stadtsportbunds, am 2027-01-01 gegen die Website geprüft.
+  venues:
+    - id: sv-eintracht-oldenburg
+      name: Sportraum am Hellmskamp
+      address: Hellmskamp 65, 26125 Oldenburg
+      district: Etzhorn
+      geo: { lat: 53.1851329, lon: 8.2501445 }
+    - id: sv-eintracht-oldenburg-etzhorn
+      name: Grundschule Etzhorn
+      address: Butjadinger Straße 355, 26125 Oldenburg
+      district: Etzhorn
+      geo: { lat: 53.1878858, lon: 8.2424564 }
+- id: tura-76-oldenburg
+  publicId: g1hpzozr
+  role: anbieter
+  region: oldenburg
+  name: TuRa 76 Oldenburg – Familienturnen
+  url: https://www.tura76.de/kinderturnen/
+  age:
+    minMonths: 12
+    maxMonths: 48
+  programme:
+    - url: https://www.tura76.de/wp-content/uploads/2025/09/Plakat-Kinderturnen-09.2025.pdf
+      kind: pdf
+      use: termine
+      hint: Nur das Familienturnen (Kinder 1–4 Jahre, Montag zwei Gruppen, Donnerstag eine); Vorschulkinder und Geräteturnen weglassen. Wochenregel ausrollen.
+  availability:
+    shown: nein
+    how: Keine Platzanzeige; Schnuppern nach Absprache mit der Übungsleitung
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden über den Vereinskompass Oldenburg des Stadtsportbunds, am 2027-01-01 gegen die Website geprüft.
+  venues:
+    - id: tura-76-oldenburg
+      name: Turnhalle TuRa 76
+      address: Ekkardstraße 5, 26135 Oldenburg
+      district: Osternburg
+      geo: { lat: 53.1294832, lon: 8.2240969 }
+- id: post-sv-oldenburg
+  publicId: tkfccr6b
+  role: anbieter
+  region: oldenburg
+  name: Post SV Oldenburg – Eltern-Kind-Turnen
+  url: https://www.postsv-oldenburg.de/sections/12
+  age:
+    minMonths: 12
+    maxMonths: 48
+  programme:
+    - url: https://www.postsv-oldenburg.de/sections/12
+      kind: html
+      render: browser
+      use: termine
+      hint: Abteilung Eltern-Kind-Turnen für Kinder ab 1 Jahr mit Begleitung. Die Trainingszeit der Seite gehört dazu, auch wenn dort weder Titel noch Kind steht. Wochenregel ausrollen.
+  availability:
+    shown: nein
+    how: Keine Platzanzeige; Schnuppern nach Absprache mit der Übungsleitung
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden über den Vereinskompass Oldenburg des Stadtsportbunds, am 2027-01-01 gegen die Website geprüft.
+  venues:
+    - id: post-sv-oldenburg
+      name: Halle Alexandersfeld
+      address: Alexanderstraße 500, 26127 Oldenburg
+      district: Alexandersfeld
+      geo: { lat: 53.1835706, lon: 8.1805664 }
 - id: olantis-schwimmschule-olantis-huntebad-sportwelt
   publicId: ip026gxj
   role: anbieter
@@ -6086,6 +7048,14 @@
     - url: https://olantis.com/sportwelt-schwimmen-lernen-familie/
       kind: html
       use: info
+    - url: https://olantis.com/sportwelt-schwimmen-lernen-familie/
+      kind: html
+      use: termine
+      auto: 2027-01-01
+    - url: https://olantis.com/wp-content/uploads/2026/08/OLantis_Imagebroschur_48S_A5_11-2025_WEB.pdf
+      kind: pdf
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: teilweise
   verified: 2026-12-29
@@ -6206,6 +7176,11 @@
     - url: https://www.dsc-ol.de/sportstaetten
       kind: html
       use: info
+    - url: https://www.dsc-ol.de/?view=article&id=101:trainingszeit-kindersport&catid=83
+      kind: html
+      render: browser
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: unbekannt
   verified: 2026-12-29
@@ -6297,6 +7272,14 @@
     - url: https://www.efb-oldenburg.de/fazo/offene-angebote
       kind: html
       use: termine
+    - url: https://www.efb-oldenburg.de/kurssuche/kurs/FAZO-Caf-mit-Kinderwagen/V05201
+      kind: html
+      use: termine
+      auto: 2027-01-01
+    - url: https://www.efb-oldenburg.de/kurssuche/kurs/FAZO-Caf-Kinderwagen-unterwegs-in-Osternburg/V05215
+      kind: html
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: ja
   verified: 2027-01-01
@@ -6325,8 +7308,8 @@
   publicId: jb5maf50
   role: anbieter
   region: oldenburg
-  name: Stadtteiltreff Kreyenbrück (Gemeinwesenarbeit Stadt Oldenburg)
-  url: https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/51_Amt_fuer_Jugend_und_Familie/512_Jugend_Gemeinwesenarbeit/Gemeinwesenarbeit/Kreyenbrueck/Flyer_GWA_Kreyenbrueck_b.2026.pdf
+  name: Stadt Oldenburg – Café mit Kinderwagen, Griffbereit und Stadtteiltreff Kreyenbrück
+  url: https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html
   programme:
     - url: https://www.oldenburg.de/startseite/kultur/veranstaltungen/was-ist-los-in-oldenburg.html
       kind: html
@@ -6337,17 +7320,151 @@
     - url: https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/51_Amt_fuer_Jugend_und_Familie/512_Jugend_Gemeinwesenarbeit/Gemeinwesenarbeit/Kreyenbrueck/Flyer_GWA_Kreyenbrueck_b.2026.pdf
       kind: pdf
       use: info
+    - url: https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/51_Amt_fuer_Jugend_und_Familie/512_Jugend_Gemeinwesenarbeit/Gemeinwesenarbeit/Kreyenbrueck/Aktuell_November_2026_Barrierefrei.pdf
+      kind: pdf
+      use: termine
+      auto: 2027-01-01
+    - url: https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/angebote-der-fruehen-hilfen.html
+      kind: html
+      use: termine
+      auto: 2027-01-01
+    - url: https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html
+      kind: html
+      use: termine
+      hint: Alle Orte der Seite aufnehmen, auch die anderer Träger, je Ort und Wochentag ein Angebot. Nur was im Familienzentrum Osternburg (Gorch-Fock-Straße) stattfindet, weglassen.
+      auto: 2027-01-01
+    - url: https://www.oldenburg.de/startseite/leben-in-oldenburg/sport-freizeit/stadtteilangebote/stadtteiltreff-dietrichsfeld/vielfaeltige-angebote-im-stadtteiltreff-dietrichsfeld.html
+      kind: html
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: unbekannt
-  verified: 2026-12-29
+  verified: 2027-01-01
   notes:
     - "Entdeckt 2026-12-29 über suche:Familienbildungsstätte: https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/51_Amt_fuer_Jugend_und_Familie/512_Jugend_Gemeinwesenarbeit/Gemeinwesenarbeit/Kreyenbrueck/Flyer_GWA_Kreyenbrueck_b.2026.pdf – Der Stadtteiltreff Kreyenbrück veranstaltet selbst das „Café mit Kinderwagen“ für Eltern mit Kindern im ersten Lebensjahr und Eltern-Kind-Gruppen im Alter Postweg 1 in Oldenburg; die Termine stehen im städtischen Veranstaltungskalender."
+    - Die Cafés sind ein Angebot der Stadt an rund einem Dutzend Orten, oft mit einem Träger vor Ort. Die im Familienzentrum Osternburg stehen bei der Evangelischen Familien-Bildungsstätte.
+    - Die Lage am Kinderschutzbund (171 b) und am Dietrich-Bonhoeffer-Haus (163) ist die der Straße, der Geocoder kennt die Hausnummer nicht.
   venues:
     - id: stadtteiltreff-kreyenbrueck-gemeinwesenarbeit
       name: Stadtteiltreff Kreyenbrück
       address: Alter Postweg 1, 26133 Oldenburg
       district: Kreyenbrück
       geo: { lat: 53.0998245, lon: 8.2082212 }
+    - id: stadtteiltreff-kreyenbrueck-gemeinwesenarbeit-pfarrgemeindehaus-st-josef
+      name: Pfarrgemeindehaus St. Josef
+      address: Westerholtsweg, 26133 Oldenburg
+      district: Bümmerstede
+      geo: { lat: 53.0868512, lon: 8.2257232 }
+    - id: stadtteiltreff-kreyenbrueck-gemeinwesenarbeit-wehdestrasse-48
+      name: Jugendhilfezentrum Wehdestraße
+      address: Wehdestraße 48, 26123 Oldenburg
+      district: Donnerschwee
+      geo: { lat: 53.1487773, lon: 8.2406291 }
+    - id: stadtteiltreff-kreyenbrueck-gemeinwesenarbeit-kinderschutzbund
+      name: Kinderschutzbund Oldenburg
+      address: Donnerschweer Straße 171b, 26123 Oldenburg
+      district: Donnerschwee
+      geo: { lat: 53.1494829, lon: 8.229377 }
+    - id: stadtteiltreff-kreyenbrueck-gemeinwesenarbeit-dietrichsfeld
+      name: Stadtteiltreff Dietrichsfeld
+      address: Alexanderstraße 331, 26127 Oldenburg
+      district: Bürgerfelde
+      geo: { lat: 53.1694892, lon: 8.1975592 }
+    - id: stadtteiltreff-kreyenbrueck-gemeinwesenarbeit-dietrich-bonhoeffer-haus
+      name: Dietrich-Bonhoeffer-Haus (Kirchengemeinde Ofenerdiek)
+      address: Am Alexanderhaus 163, 26127 Oldenburg
+      district: Alexandersfeld
+      geo: { lat: 53.1857556, lon: 8.1998634 }
+    - id: stadtteiltreff-kreyenbrueck-gemeinwesenarbeit-freizeitstaette-osternburg
+      name: Freizeitstätte Osternburg
+      address: Kampstraße 22, 26135 Oldenburg
+      district: Osternburg
+      geo: { lat: 53.1323998, lon: 8.2323011 }
+    - id: stadtteiltreff-kreyenbrueck-gemeinwesenarbeit-maedchenhaus
+      name: Mädchenhaus Oldenburg
+      address: Alexanderstraße 65, 26121 Oldenburg
+      district: Ziegelhof
+      geo: { lat: 53.1525451, lon: 8.2108698 }
+    - id: stadtteiltreff-kreyenbrueck-gemeinwesenarbeit-kreativ-labor
+      name: "Kreativ:LABOR"
+      address: Bahnhofstraße 11, 26122 Oldenburg
+      district: Bahnhofsviertel
+      geo: { lat: 53.1425287, lon: 8.21985 }
+- id: pola-magazin-potsdam-mit-baby
+  role: verzeichnis
+  region: potsdam
+  name: POLA Magazin – Eltern-Kind-Gruppen, Kurse mit Baby und Schwimmschulen in Potsdam
+  url: https://pola-magazin.de/eltern-kind-gruppe-krabbelgruppe-babygruppe-potsdam/
+  programme:
+    - url: https://pola-magazin.de/eltern-kind-gruppe-krabbelgruppe-babygruppe-potsdam/
+      kind: html
+      use: termine
+    - url: https://pola-magazin.de/angebote-fuer-eltern-baby-in-potsdam/
+      kind: html
+      use: termine
+    - url: https://pola-magazin.de/schwimmschulen-fuer-baby-kind-in-potsdam/
+      kind: html
+      use: termine
+  availability:
+    shown: nein
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Listen eines Potsdamer Familienmagazins nach Stadtteilen, Stand März 2026. Das Entdecken liest nur die Links auf die Anbieter. Termine, Zeiten und Texte kommen von deren Websites.
+- id: familieninfo-fuerth-wegweiser
+  role: verzeichnis
+  region: fuerth
+  name: Familieninfo Fürth – Wegweiser zu Eltern-Kind-Treffs und Kursen
+  url: https://www.familieninfo-fuerth.de/betreuung-und-bildung/eltern-kind-treffs/
+  programme:
+    - url: https://www.familieninfo-fuerth.de/betreuung-und-bildung/eltern-kind-treffs/
+      kind: html
+      use: termine
+    - url: https://www.familieninfo-fuerth.de/betreuung-und-bildung/kurse/
+      kind: html
+      use: termine
+    - url: https://www.familieninfo-fuerth.de/betreuung-und-bildung/elternkurse/
+      kind: html
+      use: termine
+  availability:
+    shown: nein
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Wegweiser der Stadt zu Treffs und Kursen. Das Entdecken liest nur die Links auf die Anbieter. Eigene Angebote der Stadt stehen unter dem Familienstützpunkt.
+- id: nikolaisaal-potsdam-babykonzerte
+  publicId: vk0m7i5h
+  role: anbieter
+  region: potsdam
+  name: Nikolaisaal Potsdam – Babykonzerte
+  url: https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html
+  age:
+    minMonths: 0
+    maxMonths: 12
+  programme:
+    - url: https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html
+      kind: html
+      use: termine
+      detail: https://www.nikolaisaal.de/programm/veranstaltung/
+      hint: Babykonzerte und andere Konzerte für Kinder unter 3 Jahren. Das Alter steht auf der Seite des Konzerts, auch ein Kleinkindkonzert kann erst ab 5 Jahren sein. Ort laut Zeile, Foyer oder Schlaatz.
+  availability:
+    shown: ja
+    how: „Tickets“ heißt frei, „Derzeit ausverkauft“ heißt ausgebucht
+    system: eigenes Ticketsystem
+  verified: 2027-01-01
+  notes:
+    - Gefunden über die Listen des POLA Magazins. Reihe der Musikfestspiele Sanssouci und des Nikolaisaals mit dem Bürgerhaus am Schlaatz.
+  venues:
+    - id: nikolaisaal-potsdam-babykonzerte
+      name: Nikolaisaal Potsdam
+      address: Wilhelm-Staab-Straße 10, 14467 Potsdam
+      district: Historische Innenstadt
+      geo: { lat: 52.3981414, lon: 13.0559384 }
+    - id: nikolaisaal-potsdam-babykonzerte-schlaatz
+      name: Bürgerhaus am Schlaatz
+      address: Schilfhof 28, 14478 Potsdam
+      district: Schlaatz
+      geo: { lat: 52.3774558, lon: 13.0972953 }
 - id: awo-familientreff-krabbelkaefer-babelsberg
   publicId: zqj1yd1q
   role: anbieter
@@ -6703,6 +7820,55 @@
       address: Schulstraße 8c, 14482 Potsdam
       district: Babelsberg Süd
       geo: { lat: 52.3904552, lon: 13.0914082 }
+- id: evangelische-kirchengemeinde-am-pfingstberg
+  publicId: ekgaux2k
+  role: anbieter
+  region: potsdam
+  name: Evangelische Kirchengemeinde am Pfingstberg
+  url: https://www.evangelisch-in-potsdam.de/gemeinden/pfingstberg
+  programme:
+    - url: https://www.evangelisch-in-potsdam.de/gemeinden/pfingstberg/kindergottesdienste
+      kind: html
+      use: termine
+  availability:
+    shown: unbekannt
+  verified: 2027-01-01
+  notes:
+    - "Gefunden 2027-01-01 in der Pflege von Babelsberg (gemeinsame Website des Kirchenkreises). Krabbelgruppe mit Babykirchenliedersingen donnerstags 10 Uhr; die Terminliste der Gemeinde zeigt je Termin eine eigene Seite, dieselbe Gruppe."
+  venues:
+    - id: evangelische-kirchengemeinde-am-pfingstberg
+      name: Evangelische Pfingstkirche
+      address: Große Weinmeisterstraße 49b, 14469 Potsdam
+      district: Nauener Vorstadt
+      geo: { lat: 52.4154147, lon: 13.0622603 }
+- id: ev-kirchengemeinde-gross-glienicke
+  publicId: ncw99xhl
+  role: anbieter
+  region: potsdam
+  name: Ev. Kirchengemeinde Groß Glienicke – Baby-Kirchen-Lieder-Singen
+  url: https://www.kirche-gross-glienicke.de/wir/fuer-uns-kinder
+  programme:
+    - url: https://www.ekbo-termine.de/veranstaltungen?vid=2609&itemsPerPage=100&q=Baby-Kirchen-Lieder
+      kind: html
+      use: termine
+    - url: https://www.kirche-gross-glienicke.de/wir/fuer-uns-kinder
+      kind: html
+      use: info
+      hint: Beim Baby-Kirchen-Lieder-Singen gelten Wochentag und Termine aus dem Kalender (montags), nicht freitags wie auf dieser Seite
+  availability:
+    shown: nein
+  verified: 2027-01-01
+  notes:
+    - Von Hand aufgenommen beim Abgleich mit dem Kalender der Landeskirche. Die Website nennt noch freitags, der Kalender ab 11. Januar 2027 jeden Montag mit Ferienpausen.
+  age:
+    minMonths: 0
+    maxMonths: 18
+  venues:
+    - id: ev-kirchengemeinde-gross-glienicke
+      name: Ev. Gemeindezentrum Groß Glienicke
+      address: Glienicker Dorfstraße 12, 14476 Potsdam
+      district: Groß Glienicke
+      geo: { lat: 52.469221, lon: 13.108273 }
 - id: buergerhaus-bornim
   publicId: 536azl8f
   role: anbieter
@@ -6894,3 +8060,662 @@
       address: Galileistraße 6, 14480 Potsdam
       district: Stern
       geo: { lat: 52.376029, lon: 13.1343927 }
+- id: sofa-stein
+  publicId: ioz0y3yo
+  role: anbieter
+  region: fuerth
+  name: SoFa Stein – Sozial- und Familienzentrum (Caritas)
+  url: https://sofa-stein.de/
+  age:
+    minMonths: 0
+    maxMonths: 36
+  programme:
+    - url: https://sofa-stein.de/angebote/geburt-und-babys/pekip/
+      kind: html
+      use: termine
+    - url: https://sofa-stein.de/angebote/geburt-und-babys/babymassage/
+      kind: html
+      use: termine
+    - url: https://sofa-stein.de/angebote/geburt-und-babys/yoga-fuer-babys/
+      kind: html
+      use: termine
+      hint: Nur Termine aus der Liste der Seite; steht dort „Keine Ergebnisse gefunden“, läuft der Kurs gerade nicht.
+    - url: https://sofa-stein.de/angebote/sportkurse/MamaBabyFit/
+      kind: html
+      use: termine
+    - url: https://sofa-stein.de/angebote/kinderkurse/kinderturnen/aeffchenbande/
+      kind: html
+      use: termine
+    - url: https://sofa-stein.de/angebote/kinderkurse/Eltern-Kind-Gruppen/Maximaeuse/
+      kind: html
+      use: termine
+      hint: Nur Termine aus der Liste der Seite; steht dort „Keine Ergebnisse gefunden“, läuft die Gruppe gerade nicht.
+    - url: https://sofa-stein.de/angebote/kinderkurse/Eltern-Kind-Gruppen/Minimaeuse/
+      kind: html
+      use: termine
+      hint: Nur Termine aus der Liste der Seite; steht dort „Keine Ergebnisse gefunden“, läuft die Gruppe gerade nicht.
+  availability:
+    shown: unbekannt
+  verified: 2027-01-01
+  notes:
+    - Das Café Kinderwagen freitags in diesem Haus veranstaltet die KoKi des Landkreises und steht bei koki-landkreis-fuerth.
+    - Die Gesamtliste /angebote/alle-angebote/ zeigt nur die nächsten rund zehn Termine, deshalb die Einzelseiten.
+    - Yoga für Babys, Maximäuse und Minimäuse hatten bei der Prüfung keine Termine; Springmäuse, Musikgarten und Stillberatung werden gerade nicht angeboten.
+  venues:
+    - id: sofa-stein
+      name: SoFa Stein
+      address: Goethestraße 1, 90547 Stein
+      geo: { lat: 49.4006844, lon: 11.0151778 }
+- id: koki-landkreis-fuerth
+  publicId: qzjs9rcg
+  role: anbieter
+  region: fuerth
+  name: KoKi Landkreis Fürth – Café Kinderwagen
+  url: https://familie-landkreis-fuerth.de/veranstaltungen/cafe-kinderwagen-in-oberasbach
+  age:
+    minMonths: 0
+    maxMonths: 36
+  programme:
+    - url: https://familie-landkreis-fuerth.de/veranstaltungen/cafe-kinderwagen-in-oberasbach/kalender.ics
+      kind: ical
+      use: termine
+    - url: https://familie-landkreis-fuerth.de/veranstaltungen/cafe-kinderwagen-in-zirndorf-36a91220-3a51-494a-ab13-51bb89afe7c0/kalender.ics
+      kind: ical
+      use: termine
+    - url: https://familie-landkreis-fuerth.de/veranstaltungen/cafe-kinderwagen-in-stein-9de6c342-711f-42cd-9197-4290ee6aee42/kalender.ics
+      kind: ical
+      use: termine
+  availability:
+    shown: nein
+    how: Offener Treff ohne Anmeldung, kostenlos; nicht in den Schulferien und an Feiertagen
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Koordinationsstelle Frühe Hilfen des Landratsamts; die FamilienAPP ist die eigene Seite des Landkreises, sonst Sammelkalender.
+    - Die Kalenderdateien nennen jeden Termin einzeln, bis Juli 2027.
+    - Der vierte Standort Langenzenn (Bürgerhaus, dienstags) liegt außerhalb der heutigen bbox und fehlt hier deshalb.
+    - Die Seiten nennen kein Höchstalter, nur „Baby oder Kleinkind“; die Spanne 0 bis 36 Monate ist eine Einschätzung.
+  venues:
+    - id: koki-landkreis-fuerth
+      name: Treffpunkt Alte Post
+      address: Am Rathaus 6, 90522 Oberasbach
+      geo: { lat: 49.4311249, lon: 10.9691517 }
+      hint: Café Kinderwagen montags
+    - id: koki-landkreis-fuerth-zirndorf
+      name: Familienzentrum Zirndorf
+      address: Bahnhofstraße 35, 90513 Zirndorf
+      geo: { lat: 49.4432712, lon: 10.9599597 }
+      hint: Café Kinderwagen donnerstags
+    - id: koki-landkreis-fuerth-stein
+      name: SoFa Stein
+      address: Goethestraße 1, 90547 Stein
+      geo: { lat: 49.4006844, lon: 11.0151778 }
+      hint: Café Kinderwagen freitags
+- id: familienzentrum-zirndorf
+  publicId: xi7wsj66
+  role: anbieter
+  region: fuerth
+  name: Familienzentrum Zirndorf
+  url: https://www.familienzentrum-zirndorf.de/
+  age:
+    minMonths: 0
+    maxMonths: 36
+  programme:
+    - url: https://www.familienzentrum-zirndorf.de/krabbelgruppen
+      kind: html
+      use: termine
+      hint: Nur die Montagskrabbler. Die Gruppe am Donnerstag ist das Café Kinderwagen der KoKi und wird weggelassen. Wochenregel ausrollen.
+    - url: https://www.familienzentrum-zirndorf.de/kopie-home
+      kind: html
+      use: termine
+      hint: Aktuelle Termine und Schließzeiten; das Café Kinderwagen der KoKi weglassen, ebenso Angebote nur für Erwachsene.
+    - url: https://www.familienzentrum-zirndorf.de/StillCaf%C3%A9
+      kind: html
+      use: termine
+      hint: Erster Mittwoch im Monat; fällt er auf einen Feiertag, nennt die Seite den Ersatztermin.
+  availability:
+    shown: nein
+    how: Keine Platzanzeige; die Seiten nennen keine Anmeldung
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Das StillCafé beginnt laut eigener Seite um 9 Uhr, laut Landkreisportal und an einer Stelle der eigenen Seite um 9.30 Uhr.
+    - /kurse/events antwortet mit 403 und ist nicht abrufbar.
+  venues:
+    - id: familienzentrum-zirndorf
+      name: Familienzentrum Zirndorf
+      address: Bahnhofstraße 35, 90513 Zirndorf
+      geo: { lat: 49.4432712, lon: 10.9599597 }
+- id: vhs-zirndorf
+  publicId: ilsvvx3w
+  role: anbieter
+  region: fuerth
+  name: vhs Zirndorf
+  url: https://www.vhs-zirndorf.de/p/junge-vhs-familie
+  age:
+    minMonths: 24
+    maxMonths: 60
+  programme:
+    - url: https://www.vhs-zirndorf.de/p/junge-vhs-familie
+      kind: html
+      use: termine
+      detail: https://www.vhs-zirndorf.de/kurs/junge-vhs-familie/
+      hint: Nur Kurse, an denen Kinder unter 3 Jahren teilnehmen können; Kurse ab 3 Jahren und für ältere Kinder weglassen.
+  availability:
+    shown: unbekannt
+  verified: 2027-01-01
+  notes:
+    - Die Kursseite des Kinderturnens nennt im Text zehn Termine und 2 bis 5 Jahre, in der Liste acht Termine und 2 bis 4 Jahre.
+    - Das Landkreisportal nennt für den ersten Tag zusätzlich 9 bis 11 Uhr; die vhs selbst nennt nur 15 Uhr.
+  venues:
+    - id: vhs-zirndorf
+      name: Schulturnhalle Wintersdorf
+      address: Frankenstraße 8, 90513 Zirndorf
+      geo: { lat: 49.4294037, lon: 10.9127229 }
+- id: vhs-suedlicher-landkreis-fuerth
+  publicId: zjria6pm
+  role: anbieter
+  region: fuerth
+  name: vhs Südlicher Landkreis Fürth (Oberasbach, Roßtal, Großhabersdorf)
+  url: https://www.vhs-sl-fuerth.de/
+  age:
+    minMonths: 1
+    maxMonths: 48
+  programme:
+    - url: https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung
+      kind: html
+      use: termine
+      detail: https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung/kurs/
+      hint: Nur Kurse, an denen Kinder unter 3 Jahren teilnehmen; Vorträge für Eltern und Kurse für ältere Kinder weglassen.
+    - url: https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung
+      kind: html
+      use: termine
+      detail: https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/
+      hint: Nur Kurse mit Kindern unter 3 Jahren (Turnen für die Kleinsten, Mama Balance mit Baby). FenKid und Babymassage stehen schon im Bereich Gesellschaft.
+  availability:
+    shown: ja
+    how: Die Kursseite nennt „Dieser Kurs ist buchbar“, „leider schon voll, Eintrag in die Warteliste möglich“ oder „online nicht buchbar“
+    system: Kufer
+  verified: 2027-01-01
+  notes:
+    - Die Kurse in Roßtal (FenKid, Turnen) und Großhabersdorf (Babymassage) liegen außerhalb der heutigen bbox; ihre Orte fehlen hier deshalb.
+    - Auch in den beiden Listen stehen viele Kurse für ältere Kinder; die erste Seite verlinkt rund 20 Kursseiten.
+  venues:
+    - id: vhs-suedlicher-landkreis-fuerth
+      name: Grundschule Altenberg
+      address: Kirchenweg 47, 90522 Oberasbach
+      geo: { lat: 49.4310298, lon: 10.9759044 }
+      hint: Eltern-Kind-Turnen montags (Turnhalle), Eltern-Kind-Musik-Kurse freitags (Nebengebäude)
+    - id: vhs-suedlicher-landkreis-fuerth-pestalozzi-mittelschule
+      name: Pestalozzi-Mittelschule, Turnhalle
+      address: Schulstraße 2, 90522 Oberasbach
+      geo: { lat: 49.4276168, lon: 10.9712567 }
+      hint: Eltern-Kind-Turnen für die Kleinsten dienstags
+    - id: vhs-suedlicher-landkreis-fuerth-hans-reif-sportzentrum
+      name: Hans-Reif-Sportzentrum
+      address: Jahnstraße 16, 90522 Oberasbach
+      geo: { lat: 49.4200393, lon: 10.9693023 }
+      hint: Mama Balance mit Baby mittwochs (Asbachhalle, Mehrzweckraum)
+- id: vhs-veitsbronn
+  publicId: 1jdcl33f
+  role: anbieter
+  region: fuerth
+  name: vhs Veitsbronn
+  url: https://www.vhs-veitsbronn.de/kurse/junge-vhs
+  age:
+    minMonths: 2
+    maxMonths: 60
+  programme:
+    - url: https://www.vhs-veitsbronn.de/kurse/junge-vhs
+      kind: html
+      use: termine
+      detail: https://www.vhs-veitsbronn.de/kurse/junge-vhs/kurs/
+      hint: Nur Kurse, an denen Kinder unter 3 Jahren teilnehmen (Rasselbande, Eltern-Kind-Tanz, Babymassage); Nachhilfe und Kurse ab 3 Jahren weglassen.
+  availability:
+    shown: ja
+    how: Die Kursseite nennt den Buchungsstand, etwa „Dieser Kurs ist bereits abgeschlossen“
+    system: Kufer
+  verified: 2027-01-01
+  notes:
+    - Semesterpause, bei der Prüfung ohne künftige Termine. Die Herbstkurse endeten im Dezember 2026, das neue Programm wird am 2027-01-28 ab 8 Uhr freigeschaltet (Startseite).
+    - Im Herbst 2026 liefen Baby-Rasselbande (4 Monate bis 1 Jahr) und Rasselbande (1 bis 3 Jahre) mittwochs, Eltern-Kind-Tanz (2 bis 4 Jahre) mittwochs, Babymassage montags in Seukendorf.
+    - Lage der Zenngrundhalle und des Gemeindehauses Seukendorf ist die Straßenmitte, die Hausnummern fand der Geocoder nicht.
+  venues:
+    - id: vhs-veitsbronn
+      name: Haus der Diakonie
+      address: Waldstraße 2f, 90587 Veitsbronn
+      geo: { lat: 49.5089407, lon: 10.8762552 }
+      hint: Rasselbande und Baby-Rasselbande
+    - id: vhs-veitsbronn-zenngrundhalle
+      name: Zenngrundhalle
+      address: Nürnberger Straße 2, 90587 Veitsbronn
+      geo: { lat: 49.510799, lon: 10.88483 }
+      hint: Eltern-Kind-Tanz
+    - id: vhs-veitsbronn-gemeindehaus-seukendorf
+      name: Gemeindehaus Seukendorf
+      address: Langenzenner Straße 4, 90556 Seukendorf
+      geo: { lat: 49.4875004, lon: 10.8731883 }
+      hint: Babymassage
+- id: musikschule-zirndorf
+  publicId: 948g4458
+  role: anbieter
+  region: fuerth
+  name: Sing- und Musikschule Zirndorf
+  url: https://musikschule.zirndorf.de/unsere-angebote/unterrichtsangebote
+  age:
+    minMonths: 0
+    maxMonths: 48
+  programme:
+    - url: https://musikschule.zirndorf.de/unsere-angebote/unterrichtsangebote
+      kind: html
+      use: termine
+      hint: Nur Musikkäfer, Musikmäuse und Musikzwerge; Früherziehung und Instrumente weglassen. Gilt für das genannte Schuljahr, nicht in den Schulferien.
+  availability:
+    shown: unbekannt
+  verified: 2027-01-01
+  notes:
+    - Die Seite nennt die Zeiten für das Schuljahr 2026/2027, aber keine einzelnen Termine und keinen Raum.
+    - Musikzwerge gelten „ab dem 3. Lebensjahr“; gemeint sein kann ab dem 2. oder ab dem 3. Geburtstag.
+  venues:
+    - id: musikschule-zirndorf
+      name: Sing- und Musikschule Zirndorf
+      address: Homburger Straße 1, 90513 Zirndorf
+      geo: { lat: 49.4448506, lon: 10.959628 }
+- id: bibertbad-babyschwimmen
+  publicId: 3hzlj88c
+  role: anbieter
+  region: fuerth
+  name: Babyschwimmen im Bibert Bad Zirndorf
+  url: https://bibertbad.de/babyschwimmen/
+  age:
+    minMonths: 3
+    maxMonths: 24
+  programme:
+    - url: https://bibertbad.de/babyschwimmen/
+      kind: html
+      use: termine
+      hint: Vier Gruppen am Donnerstagvormittag, die Kursleitung teilt nach Alter ein. Wochenregel ausrollen, nicht in den Schulferien und an Feiertagen.
+  availability:
+    shown: nein
+    how: Keine Platzanzeige; Anmeldung per E-Mail bei der Kursleiterin
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Die Seite ist undatiert, sagt aber „Derzeit findet Babyschwimmen statt“. Kursbeginn nennt sie keinen; zehn Einheiten, fortlaufende Teilnahme möglich.
+    - Ein Höchstalter nennt die Seite nicht, nur „Baby- und Kleinkinderschwimmen“ ab dem 4. Lebensmonat; 24 Monate sind eine Einschätzung.
+  venues:
+    - id: bibertbad-babyschwimmen
+      name: Bibert Bad
+      address: Neptunstraße 8, 90513 Zirndorf
+      geo: { lat: 49.4358849, lon: 10.9582271 }
+- id: asv-fuerth-eltern-kind-turnen
+  publicId: 2pf026a9
+  role: anbieter
+  region: fuerth
+  name: ASV Fürth – Eltern-Kind-Turnen
+  url: https://asvfuerth.de/eltern-kind-turnen/
+  age:
+    minMonths: 18
+    maxMonths: 48
+  programme:
+    - url: https://asvfuerth.de/eltern-kind-turnen/
+      kind: html
+      use: termine
+      hint: Zwei Gruppen am Dienstag. Wochenregel ausrollen.
+  availability:
+    shown: unbekannt
+  verified: 2027-01-01
+  notes:
+    - Die Seite ist undatiert und nennt nur das Mindestalter von anderthalb Jahren; das Höchstalter ist eine Einschätzung.
+  venues:
+    - id: asv-fuerth-eltern-kind-turnen
+      name: Turnhalle der Jakob-Wassermann-Schule
+      address: John-F.-Kennedy-Straße 15, 90763 Fürth
+      district: Süd
+      geo: { lat: 49.455845, lon: 10.992915 }
+- id: tsv-stein-1875
+  publicId: 01zwfcii
+  role: anbieter
+  region: fuerth
+  name: TSV Stein 1875 – Eltern-Kind-Turnen
+  url: https://www.tsv-stein-1875.de/sportarten/turnabteilung/eltern-kind-turnen/
+  age:
+    minMonths: 24
+    maxMonths: 48
+  programme:
+    - url: https://www.tsv-stein-1875.de/sportarten/turnabteilung/eltern-kind-turnen/
+      kind: html
+      use: termine
+      hint: Gruppen am Montag und am Donnerstag. Wochenregel ausrollen.
+  availability:
+    shown: ja
+    how: Die Seite schreibt „ausgebucht“ an die Gruppe und verweist auf eine Warteliste
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Beide Gruppen waren bei der Prüfung ausgebucht.
+  venues:
+    - id: tsv-stein-1875
+      name: Schulturnhalle Neuwerker Weg
+      address: Neuwerker Weg 29, 90547 Stein
+      geo: { lat: 49.4030377, lon: 11.0140879 }
+      hint: Eltern-Kind-Turnen donnerstags
+    - id: tsv-stein-1875-muehlstrasse
+      name: Schulturnhalle Mühlstraße
+      address: Mühlstraße 29, 90547 Stein
+      geo: { lat: 49.4163488, lon: 11.0120049 }
+      hint: Eltern-Kind-Turnen montags
+- id: tsv-sack-eltern-kind-turnen
+  publicId: 6b0x0d5n
+  role: anbieter
+  region: fuerth
+  name: TSV Sack – Eltern-und-Kind-Turnen
+  url: https://tsvsack.de/turnen/
+  age:
+    minMonths: 24
+    maxMonths: 48
+  programme:
+    - url: https://tsvsack.de/turnen/
+      kind: html
+      use: termine
+      hint: Nur „Eltern-und-Kind-Turnen für Kinder ab 2 Jahren“ am Freitag; die übrigen Kurse weglassen. Wochenregel ausrollen.
+  availability:
+    shown: nein
+    how: Keine Platzanzeige; Auskunft telefonisch bei der Übungsleitung
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Die Seite nennt als Ort nur die „Sacker Turnhalle“. Ihre Anschrift steht auf fuerth.de unter „Sportstätten mieten“, Turnhalle Sack.
+    - Die Seite ist undatiert („Aktuelle Kurszeiten“) und nennt kein Höchstalter.
+  venues:
+    - id: tsv-sack-eltern-kind-turnen
+      name: Sacker Turnhalle
+      address: Sacker Hauptstraße 42, 90765 Fürth
+      district: Nord-Ost
+      geo: { lat: 49.5011322, lon: 11.015503 }
+- id: asv-veitsbronn-siegelsdorf
+  publicId: h2ozwo9d
+  role: anbieter
+  region: fuerth
+  name: ASV Veitsbronn-Siegelsdorf – Eltern-Kind-Turnen
+  url: https://www.asv-veitsbronn-siegelsdorf.de/sportangebot/turnen
+  programme:
+    - url: https://www.asv-veitsbronn-siegelsdorf.de/sportangebot/turnen/trainingsgruppen-turnen
+      kind: html
+      use: termine
+      hint: Nur „Eltern-Kind-Turnen“ am Mittwoch; die Gruppen ab 4 Jahren und alle übrigen weglassen. Wochenregel ausrollen.
+  availability:
+    shown: unbekannt
+  verified: 2027-01-01
+  notes:
+    - Die Seite nennt für das Eltern-Kind-Turnen kein Alter, nur „Kinder und ihre Eltern oder Großeltern“; die nächste Gruppe beginnt mit 4 Jahren. Dass Kinder unter 3 mitmachen, ist daraus geschlossen.
+    - Die Turnseite trägt an einer anderen Gruppe den Stand September 2026.
+  venues:
+    - id: asv-veitsbronn-siegelsdorf
+      name: Turnhalle der ehemaligen Mittelschule
+      address: Siegelsdorfer Straße 24, 90587 Veitsbronn
+      geo: { lat: 49.5112552, lon: 10.8794009 }
+- id: cvjm-zirndorf-eltern-kind-gruppe
+  publicId: 2ea0haha
+  role: anbieter
+  region: fuerth
+  name: CVJM Zirndorf – Eltern-Kind-Gruppe
+  url: https://www.cvjm-zirndorf.de/gruppen/
+  age:
+    minMonths: 6
+    maxMonths: 36
+  programme:
+    - url: https://www.cvjm-zirndorf.de/gruppen/
+      kind: html
+      use: termine
+      hint: Nur die Eltern-Kind-Gruppe am Dienstag. Wochenregel ausrollen, nicht in den Schulferien.
+  availability:
+    shown: ja
+    how: Die Seite schreibt „Es sind noch Plätze frei“; Anmeldung per E-Mail
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Läuft seit dem 2026-09-22. Die Seite nennt einen „hellen Gruppenraum“ des CVJM und keinen anderen Ort; die Anschrift ist die des Vereinshauses laut Startseite.
+  venues:
+    - id: cvjm-zirndorf-eltern-kind-gruppe
+      name: CVJM Zirndorf
+      address: Eichendorffstraße 29, 90513 Zirndorf
+      geo: { lat: 49.4476383, lon: 10.9648174 }
+- id: kath-st-johannes-oberasbach
+  publicId: t0ddzd5z
+  role: anbieter
+  region: fuerth
+  name: Katholische Gemeinde St. Johannes Oberasbach – Krabbelnest
+  url: https://st-johannes-oberasbach.de/was-wir-tun/gruppierungen/kinder/krabbelgruppe/
+  age:
+    minMonths: 0
+    maxMonths: 24
+  programme:
+    - url: https://st-johannes-oberasbach.de/was-wir-tun/gruppierungen/kinder/krabbelgruppe/
+      kind: html
+      use: termine
+      hint: Dienstags außer in den Schulferien. Wochenregel ausrollen.
+  availability:
+    shown: nein
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Läuft seit dem 2026-11-10, kostenlos.
+  venues:
+    - id: kath-st-johannes-oberasbach
+      name: Gemeindezentrum St. Johannes, Raum Sebald
+      address: St.-Johannes-Straße 2, 90522 Oberasbach
+      geo: { lat: 49.4283966, lon: 10.9723464 }
+- id: kath-christkoenig-fuerth
+  publicId: 86q3j5si
+  role: anbieter
+  region: fuerth
+  name: Katholische Pfarrei Christkönig Fürth – Krabbelgruppe
+  url: https://gkg-fuerth.de/informationen/Aktuelles-aus-den-KiTas/nachricht-im-detail/Einladung-zur-Krabbelgruppe-Christkoenig/
+  age:
+    minMonths: 0
+    maxMonths: 36
+  programme:
+    - url: https://gkg-fuerth.de/export/sites/kindergaerten/fuerth/gkg-fuerth/.galleries/downloads/krabbelgruppe-plakat-jan-24.pdf
+      kind: pdf
+      use: termine
+      hint: Krabbelgruppe am Mittwochvormittag. Wochenregel ausrollen.
+    - url: https://gkg-fuerth.de/informationen/Aktuelles-aus-den-KiTas/nachricht-im-detail/Einladung-zur-Krabbelgruppe-Christkoenig/
+      kind: html
+      use: info
+  availability:
+    shown: nein
+    how: Keine Platzanzeige; kostenlos, um Anmeldung wird gebeten
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Das Plakat ist vom Januar 2024, die Nachricht vom 2026-03-05 lädt mit ihm weiter ein. Die Kita Montessori nennt die Gruppe ebenfalls, mit Ende 11.30 statt 11 Uhr.
+    - Die Seite der Pfarrei (christkoenig-fuerth.de) war am Prüftag nicht erreichbar. Die Seiten nennen kein Alter.
+  venues:
+    - id: kath-christkoenig-fuerth
+      name: Gruppenraum Christkönig (Keller, Zugang gegenüber dem Turm)
+      address: Friedrich-Ebert-Straße 5, 90766 Fürth
+      district: West
+      geo: { lat: 49.4823957, lon: 10.9689526 }
+- id: montessori-kita-fuerth-krabbelgruppe
+  publicId: 4ei1r6lh
+  role: anbieter
+  region: fuerth
+  name: Montessori-Kita St. Heinrich Fürth – Krabbelgruppe
+  url: https://montessori-kita-fuerth.de/familienstuetzpunkt/Krabbelgruppe/index.html
+  age:
+    minMonths: 0
+    maxMonths: 36
+  programme:
+    - url: https://montessori-kita-fuerth.de/familienstuetzpunkt/Krabbelgruppe/index.html
+      kind: html
+      use: termine
+      hint: Nur die Krabbelgruppe der Einrichtung am Montag; die beiden anderen auf der Seite gehören Christkönig und Maria Magdalena. Wochenregel ausrollen.
+  availability:
+    shown: ja
+    how: Die Seite schreibt „Es gibt wieder freie Plätze“; Kontakt per E-Mail
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Die Seite ist undatiert und nennt kein Alter. Ort ist das Ökumenische Zentrum (Horträume); Kita und Pfarramt Maria Magdalena haben dieselbe Anschrift.
+  venues:
+    - id: montessori-kita-fuerth-krabbelgruppe
+      name: Ökumenisches Zentrum, Horträume
+      address: Gerhart-Hauptmann-Straße 21, 90763 Fürth
+      district: Süd
+      geo: { lat: 49.453998, lon: 10.9945309 }
+- id: diakonie-fuerth
+  publicId: pz6kiweu
+  role: anbieter
+  region: fuerth
+  name: Diakonie Fürth – Eltern-Kind-Gruppen
+  url: https://www.diakonie-fuerth.de/unterstuetzen/eltern-kind-gruppen/
+  age:
+    minMonths: 0
+    maxMonths: 36
+  programme:
+    - url: https://www.diakonie-fuerth.de/teilhaben-und-begegnen/koordiniertes-stadtteilnetzwerk-ronhof/kronach/
+      kind: html
+      use: termine
+      hint: Nur der Krabbeltreff am Dienstag. Wochenregel ausrollen, nicht an Feiertagen.
+    - url: https://www.diakonie-fuerth.de/fileadmin/Bilder/7.0_Unterstuetzen/7.2_Eltern-Kind-Gruppen/Postkarte_SSB_Spiel_Zeit_Raum_04_02_25.pdf
+      kind: pdf
+      use: termine
+      hint: Gruppe „Spiel, Zeit und Raum“ am Donnerstag im ersten Lebensjahr. Wochenregel ausrollen, nicht in den Schulferien.
+    - url: https://www.diakonie-fuerth.de/unterstuetzen/eltern-kind-gruppen/
+      kind: html
+      use: info
+  availability:
+    shown: nein
+    how: Keine Platzanzeige; kostenlos, „Spiel, Zeit und Raum“ bittet um Anmeldung
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Den Krabbeltreff bestätigt auch die Wilhelm-Löhe-Gedächtniskirche (loehekirche.de/kinder).
+    - Die Postkarte zu „Spiel, Zeit und Raum“ trägt den Stand Februar 2025; die Übersichtsseite verlinkt sie weiter.
+    - Die PEKiP-Gruppe für Alleinerziehende (mittwochs 15 bis 16.30 Uhr, Postkarte vom August 2023) fehlt absichtlich; ihr Hinweis auf einen Neustart ist von der Seite verschwunden.
+  venues:
+    - id: diakonie-fuerth
+      name: Haus der Diakonie
+      address: Königswarterstraße 56, 90762 Fürth
+      district: Süd
+      geo: { lat: 49.469629, lon: 10.9974198 }
+      hint: Spiel, Zeit und Raum donnerstags
+    - id: diakonie-fuerth-loehekirche
+      name: Gemeindehaus der Wilhelm-Löhe-Gedächtniskirche
+      address: Kronacher Straße 27, 90765 Fürth
+      district: Nord-Ost
+      geo: { lat: 49.4910711, lon: 10.9941842 }
+      hint: Krabbeltreff dienstags
+- id: bella-und-familie
+  publicId: s2xcyhja
+  role: anbieter
+  region: fuerth
+  name: Bella & Familie – Hebammenpraxis Burgfarrnbach
+  url: https://bella-familie.de/
+  age:
+    minMonths: 1
+    maxMonths: 42
+  programme:
+    - url: https://bella-familie.de/baby-und-kinderkurse/
+      kind: html
+      use: termine
+      hint: Kursblöcke mit Beginn und Ende; Kurse ohne künftigen Block weglassen. Babyfitness I und III tauschen laut Seite ihre Uhrzeit.
+    - url: https://bella-familie.de/bewegungskurse/
+      kind: html
+      use: termine
+      hint: Nur Rückbildung mit Baby; Kurse ohne Kind weglassen.
+  availability:
+    shown: unbekannt
+  verified: 2027-01-01
+  notes:
+    - Vom Entdecken am 2026-10-12 zurückgestellt, weil künftige Termine fehlten; jetzt stehen Blöcke bis Juli 2027 auf der Seite.
+    - Abenteuerland, Kinderturnen und Kindertanzen hatten bei der Prüfung keine künftigen Termine.
+  venues:
+    - id: bella-und-familie
+      name: Bella & Familie
+      address: Würzburger Straße 592, 90768 Fürth
+      district: West
+      geo: { lat: 49.4893799, lon: 10.916862 }
+- id: bauchherzfamilie
+  publicId: sewmqki3
+  role: anbieter
+  region: fuerth
+  name: BauchHerzFamilie (Tamara Joußen)
+  url: https://www.kikudoo.com/bauchherzfamilie
+  age:
+    minMonths: 2
+    maxMonths: 12
+  programme:
+    - url: https://www.kikudoo.com/bauchherzfamilie
+      kind: html
+      render: browser
+      use: termine
+      detail: https://www.kikudoo.com/bauchherzfamilie/courses/
+      hint: Nur Kurse mit künftigen Terminen, an denen das Baby teilnimmt; Kurse in der Schwangerschaft weglassen.
+  availability:
+    shown: ja
+    how: Die Kursseite zeigt, ob der Kurs buchbar ist
+    system: Kikudoo
+  verified: 2027-01-01
+  notes:
+    - Vom Entdecken zurückgestellt, weil die Seite ohne Browser leer ist. Im Browser steht ein Kurs, Fitness mit dem Baby, mittwochs 10.15 Uhr.
+    - Die Kursleiterin schreibt, sie gebe keine Babykurse mehr. Das Alter steht nicht fest auf der Seite, die Spanne ist eine Einschätzung.
+  venues:
+    - id: bauchherzfamilie
+      name: WACHSTUMSFUGE
+      address: Königswarterstraße 58, 90762 Fürth
+      district: Süd
+      geo: { lat: 49.4695513, lon: 10.997662 }
+- id: ev-st-katharina-seukendorf
+  publicId: viuzbd2j
+  role: anbieter
+  region: fuerth
+  name: Evangelische Gemeinde St. Katharina Seukendorf – Minis
+  url: https://www.seukendorf-evangelisch.de/gemeinde/gruppen-und-kreise/st-katharina-minis
+  age:
+    minMonths: 0
+    maxMonths: 36
+  programme:
+    - url: https://www.seukendorf-evangelisch.de/gemeinde/gruppen-und-kreise/st-katharina-minis
+      kind: html
+      use: termine
+      hint: Gruppe am Donnerstagnachmittag. Wochenregel ausrollen.
+  availability:
+    shown: nein
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Die Seite ist undatiert, auf evangelische-termine.de steht die Gruppe nicht; das Landkreisportal führt sie. Ob sie noch läuft, ist nur dadurch belegt.
+    - Die Lage ist die Mitte der Langenzenner Straße, die Hausnummer fand der Geocoder nicht.
+  venues:
+    - id: ev-st-katharina-seukendorf
+      name: Evangelisches Gemeindehaus
+      address: Langenzenner Straße 4, 90556 Seukendorf
+      geo: { lat: 49.4875004, lon: 10.8731883 }
+- id: ev-st-matthaeus-vach
+  publicId: kj9stsrr
+  role: anbieter
+  region: fuerth
+  name: Evangelische Gemeinde St. Matthäus Vach – Eltern-Kind-Gruppe
+  url: https://www.kirchevach.de/treffpunkte/familien-und-kinder/
+  age:
+    minMonths: 0
+    maxMonths: 36
+  programme:
+    - url: https://www.kirchevach.de/treffpunkte/familien-und-kinder/
+      kind: html
+      use: termine
+      hint: Nur die Eltern-Kind-Gruppe am Freitag. Wochenregel ausrollen.
+  availability:
+    shown: nein
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Die Seite wurde zuletzt am 2026-07-13 bearbeitet; einen zweiten Beleg für das laufende Schuljahr gibt es nicht.
+  venues:
+    - id: ev-st-matthaeus-vach
+      name: Evangelisches Gemeindehaus Vach
+      address: Brückenstraße 5, 90768 Fürth
+      district: Nord-Ost
+      geo: { lat: 49.5267437, lon: 10.9684756 }

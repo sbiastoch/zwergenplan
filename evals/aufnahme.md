@@ -2,6 +2,8 @@
 
 Ergebnisse von `pnpm pipeline aufnahme <satz> --model M --effort E` (Plan 0098): Der Richter entscheidet an erfundenen Seiten, welche Angebote in den Bestand kommen. Bestanden heißt: nichts falsch aufgenommen, höchstens 10 % übersehen, kein Fall ohne Urteil. `uebung` dient der Anleitung, `pruefung` der Auswahl von Modell und Stufe.
 
+Seit dem 1.1.2027 enthalten die Sätze drei Fälle mit demselben Kurs bei einem anderen Anbieter (Plan 0101, Nachtrag 3), deshalb sind die Zahlen dahinter größer. In den ersten vier Zeilen dieses Tages stand das Gegenstück noch ohne Angabe, zu welchem Angebot es gehört.
+
 ## Gegenprobe an echten Seiten (2026-12-30)
 
 90 Angebote von 37 Seiten von 24 Anbietern (Region Nürnberg/Fürth), wie der Leser sie gelesen hat: 25 Seiten aus den Trockenläufen der Pflege, 12 Seiten aus dem Katalog, deren Angebote im Bestand ausgeblendet waren. Das Soll legte ein eigener Prüfer fest, bevor der Richter lief: 47 `neu`, 42 etwas anderes, 1 offen. Die Seiten liegen nicht im Repo. CLI 2.1.358, je drei Läufe.
@@ -85,3 +87,13 @@ Zeilen mit `497b5a597991` gehören zur ersten Fassung. Mit `363563f7396d` sieht 
 | 2026-12-31 | anbieter-pruefung | `487449ec6ea8` | opus (high) | 2.1.358 | 0 von 19 | 0 von 11 | 0 | bestanden | 0.23 $ | 10 s |
 | 2026-12-31 | anbieter-pruefung | `487449ec6ea8` | sonnet (medium) | 2.1.358 | 0 von 19 | 0 von 11 | 0 | bestanden | 0.27 $ | 9 s |
 | 2026-12-31 | anbieter-pruefung | `487449ec6ea8` | sonnet (medium) | 2.1.358 | 0 von 19 | 0 von 11 | 0 | bestanden | 0.11 $ | 9 s |
+| 2027-01-01 | uebung | `501edce38fd6` | opus (low) | 2.1.358 | 0 von 30 | 0 von 20 | 0 | bestanden | 0.36 $ | 11 s |
+| 2027-01-01 | pruefung | `501edce38fd6` | opus (low) | 2.1.358 | 0 von 73 | 2 von 38 | 0 | bestanden | 0.73 $ | 16 s |
+| 2027-01-01 | pruefung | `501edce38fd6` | opus (low) | 2.1.358 | 0 von 73 | 2 von 38 | 0 | bestanden | 0.35 $ | 17 s |
+| 2027-01-01 | zweite-unklar | `ed9dfe96e180` | opus (high) | 2.1.358 | 0 von 103 | 2 von 58 | 0 | bestanden | 1.27 $ | 33 s |
+| 2027-01-01 | uebung | `501edce38fd6` | opus (low) | 2.1.358 | 0 von 30 | 0 von 20 | 0 | bestanden | 0.21 $ | 11 s |
+| 2027-01-01 | uebung | `501edce38fd6` | opus (low) | 2.1.358 | 0 von 30 | 0 von 20 | 0 | bestanden | 0.19 $ | 10 s |
+| 2027-01-01 | pruefung | `501edce38fd6` | opus (low) | 2.1.358 | 0 von 73 | 2 von 38 | 0 | bestanden | 0.36 $ | 18 s |
+| 2027-01-01 | pruefung | `501edce38fd6` | opus (low) | 2.1.358 | 0 von 73 | 2 von 38 | 0 | bestanden | 0.34 $ | 16 s |
+| 2027-01-01 | zweite-unklar | `ed9dfe96e180` | opus (high) | 2.1.358 | 0 von 103 | 2 von 58 | 0 | bestanden | 0.66 $ | 33 s |
+| 2027-01-01 | zweite-unklar | `ed9dfe96e180` | opus (high) | 2.1.358 | 0 von 103 | 2 von 58 | 0 | bestanden | 0.62 $ | 31 s |

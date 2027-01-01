@@ -1,0 +1,74 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.postsv-oldenburg.de/sections/12": {
+   "events": [
+    {
+     "providerId": "post-sv-oldenburg",
+     "venueId": "post-sv-oldenburg",
+     "title": "Eltern-Kind-Turnen, donnerstags (ab 1 Jahr mit Begleitung)",
+     "summary": "Turnen für Kinder ab 1 Jahr zusammen mit einer Begleitperson in der Abteilung des Vereins. Schnuppern ist nach Absprache mit der Übungsleitung möglich.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.postsv-oldenburg.de/sections/12",
+     "sourceUrl": "https://www.postsv-oldenburg.de/sections/12",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Schnuppern nach Absprache mit der Übungsleitung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "16:30",
+      "end": "17:30",
+      "from": "2027-01-07"
+     }
+    }
+   ],
+   "inputHash": "ea6692cc5657b056e72444b5c17630af0c01fbeebb8acf038c5ad4f9e9fbe85e",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T10:41:55+01:00",
+   "changedAt": "2027-01-01T10:22:59+01:00",
+   "read": {
+    "whole": "2027-01-01T10:22:59+01:00",
+    "until": "2028-01-01",
+    "excerpt": "ce02adcd2cc934d2",
+    "lines": "KHglYvwB7KFTZ2P8Cm5LufHsPL5wrFH50pJFAGcv0wH50pJFt977-cH50pJFxI2-aFx95pHCaBTvRvQoghNQnWMiwfOsNmCHQPlA_yNsx36HRVadpXRuAjzkiH_8TiX3IAXonc3Tyggd9jWAXfpJADMlOS6N_RFwxoMbm7yOUDGyNzhFT4aWNYrqmS7pPNsC0eZoi7hFT4aWsSN6wLyAWgVnrq2LOyhFT4aW",
+    "at": [
+     "21-25"
+    ],
+    "doubts": 1
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ },
+ "asked": {
+  "z9rbokwl": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "6LXxA4mXC56T"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "6LXxA4mXC56T"
+   }
+  }
+ },
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "nirgends"
+ }
+}

@@ -1,14 +1,14 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
-import { ProvidersFile } from "../../../src/domain/schema.ts";
+import { type Offer, ProvidersFile } from "../../../src/domain/schema.ts";
 import type { Admission, AdmissionInput } from "../lib/admission.ts";
 import type { Ruling } from "../lib/appeal.ts";
 import type { FetchedProvider } from "../lib/fetch.ts";
 import type { ProviderRaw, UnitState } from "../lib/raw.ts";
 import { rawEvent } from "../lib/test-events.ts";
 import type { Instances } from "./admission-step.ts";
-import { judgeEntry, relatedIds } from "./discover-judge.ts";
+import { isAffectedBy, judgeEntry, relatedIds } from "./discover-judge.ts";
 
 const catalog = ProvidersFile.parse(
   parse(readFileSync(new URL("../../../tests/fixtures/providers.yaml", import.meta.url), "utf8")),
@@ -41,7 +41,13 @@ const fetched = {
 type Answer = Admission | "fehler" | "abbruch";
 /** `admit` und `appeal` antworten je Titel; `left` zählt, wie oft der Aufnahme-Richter noch darf */
 async function judge(
-  o: { admit?: (title: string) => Answer; appeal?: (title: string) => Ruling; left?: number; keep?: string[] } = {},
+  o: {
+    admit?: (title: string) => Answer;
+    appeal?: (title: string) => Ruling;
+    left?: number;
+    keep?: string[];
+    stock?: Offer[];
+  } = {},
 ) {
   const seen: AdmissionInput[] = [];
   let left = o.left ?? 99;
@@ -68,7 +74,7 @@ async function judge(
     fetched,
     keep: new Set(o.keep),
     catalog: catalog.filter((p) => p.id !== entry.id),
-    stock: [],
+    stock: o.stock ?? [],
     today: "2026-10-11",
     now: NOW,
     freeDays: {},
@@ -123,9 +129,40 @@ describe("judgeEntry (Plan 0098, D1)", () => {
     expect((await judge({ keep: [B], admit: wrong })).result).toMatchObject({ kind: "nein", klaer: "kandidat" });
   });
 
+  it("derselbe Kurs bei einem Anbieter ohne Lage steht dem Richter vor Augen und wird als fremd vermerkt", async () => {
+    const same = await elsewhere("Krabbelgruppe");
+    const foreign = (): Admission => ({ kind: "fremd", reason: "derselbe Kurs" });
+    const { result, seen } = await judge({
+      stock: [same],
+      admit: (t) => (t === "PEKiP" ? { kind: "neu", reason: "fehlt" } : foreign()),
+    });
+    expect(seen[0]?.candidates[0]?.twins?.map((t) => t.id)).toEqual([same.id]);
+    expect(seen[1]?.candidates[0]?.twins).toBeUndefined();
+    expect(pagesOf(result)).toEqual([B]);
+  });
+
   it("Limit beendet den Lauf", async () => {
     expect((await judge({ admit: () => "abbruch" })).result).toEqual({ kind: "abort", abort: "limit" });
   });
+});
+
+/** Ein Angebot aus dem eigenen Build, beim Anbieter `anderswo` an einem Ort ohne Lage */
+async function elsewhere(title: string): Promise<Offer> {
+  const { result } = await judge();
+  const offer = result.kind === "ja" ? result.offers.find((x) => x.title === title) : undefined;
+  if (!offer) throw new Error("kein Angebot im Build");
+  return { ...offer, id: "o-anderswo", providerId: "anderswo", venueId: "ort-ohne-lage" };
+}
+
+it("isAffectedBy: auch derselbe Kurs einer fernen Aufnahme, sonst nur Nachbarn", async () => {
+  const geo = { lat: 49.3, lon: 11.2 };
+  const far = { ...first, id: "anderswo", programme: [], venues: first.venues.map((v) => ({ ...v, geo })) };
+  const same = await elsewhere("PEKiP");
+  const check = (stock: Offer[]) =>
+    isAffectedBy([far], { entry, raw, raws: {}, catalog: [], stock, today: "2026-10-11", freeDays: {} });
+  expect(check([same])).toBe(true);
+  expect(check([{ ...same, title: "Babymassage", readTitle: undefined } as Offer])).toBe(false);
+  expect(check([{ ...same, providerId: "schon-vorher-da" }])).toBe(false);
 });
 
 it("relatedIds: Nachbarn und Anbieter mit einer gemeinsamen Seite", () => {

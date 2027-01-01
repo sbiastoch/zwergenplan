@@ -1,0 +1,156 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.sfd.de/vereinssport/turnen/": {
+   "events": [
+    {
+     "providerId": "sfd-75-duesseldorf-sued",
+     "venueId": "sfd-75-duesseldorf-sued",
+     "title": "Eltern-Kind-Turnen (2–4 Jahre), Dienstag 16:15",
+     "summary": "Gemeinsames Turnen für Eltern und Kinder von 2 bis 4 Jahren in der Turnhalle Itterschule, geleitet von Marion. Ein Elternteil muss Vereinsmitglied sein.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "10 € pro Monat (1. Kind), 6,50 € (2. Kind), 3. Kind kostenfrei; Erwachsene 16 € pro Monat; einmalige Aufnahmegebühr 15 €",
+     "url": "https://www.sfd.de/vereinssport/turnen/",
+     "sourceUrl": "https://www.sfd.de/vereinssport/turnen/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung beim Verein; ein Elternteil muss Mitglied sein"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "16:15",
+      "end": "17:15",
+      "from": "2027-01-05"
+     }
+    },
+    {
+     "providerId": "sfd-75-duesseldorf-sued",
+     "venueId": "sfd-75-duesseldorf-sued",
+     "title": "Eltern-Kind-Turnen (2–4 Jahre), Dienstag 17:15",
+     "summary": "Gemeinsames Turnen für Eltern und Kinder von 2 bis 4 Jahren in der Turnhalle Itterschule, geleitet von Marion. Ein Elternteil muss Vereinsmitglied sein.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "10 € pro Monat (1. Kind), 6,50 € (2. Kind), 3. Kind kostenfrei; Erwachsene 16 € pro Monat; einmalige Aufnahmegebühr 15 €",
+     "url": "https://www.sfd.de/vereinssport/turnen/",
+     "sourceUrl": "https://www.sfd.de/vereinssport/turnen/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung beim Verein; ein Elternteil muss Mitglied sein"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "17:15",
+      "end": "18:15",
+      "from": "2027-01-05"
+     }
+    },
+    {
+     "providerId": "sfd-75-duesseldorf-sued",
+     "venueId": "sfd-75-duesseldorf-sued",
+     "title": "Eltern-Kind-Turnen (2–4 Jahre), Mittwoch 16:15",
+     "summary": "Gemeinsames Turnen für Eltern und Kinder von 2 bis 4 Jahren in der Turnhalle Itterschule, geleitet von Marion. Ein Elternteil muss Vereinsmitglied sein.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "10 € pro Monat (1. Kind), 6,50 € (2. Kind), 3. Kind kostenfrei; Erwachsene 16 € pro Monat; einmalige Aufnahmegebühr 15 €",
+     "url": "https://www.sfd.de/vereinssport/turnen/",
+     "sourceUrl": "https://www.sfd.de/vereinssport/turnen/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung beim Verein; ein Elternteil muss Mitglied sein"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "16:15",
+      "end": "17:15",
+      "from": "2027-01-06"
+     }
+    }
+   ],
+   "inputHash": "868c720a0e2b81c154ec0b13acab8ba41912dcff8253e1b4533a50a55ba86a66",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "changedAt": "2027-01-01T09:13:17+01:00",
+   "read": {
+    "whole": "2027-01-01T09:13:17+01:00",
+    "until": "2028-01-01",
+    "excerpt": "0f5efe7299586ae0",
+    "lines": "_Y6nIOwB7KFTgXMx9oAiP9SD2LjXQU8yLCxD1aUpRnuWNnRJaaso8wCBdEZJtbfkqs1TafKViH_8TiVtaghKGP8q-Uow_H0PhZbsrKip6UfHow_H0PtwP8auCP59n6x7B6yhPhlgM5Eo35htkt8S4xv1-OSimBSQrds7Iw6YPhlgM5wuECyhvhp0zlDNnRpvPhlgM513BXJdDNnRpvPhlgM5dsk60Vvhp0zlDNnRpvPhlgM5iWP4lR8Wo9C7PhlgM5MXLDI_ScETHNB02OrybhkDkHggr2IMB02OrysVxNqoUxMwbIXC4rtiB02OryntXILzPd9RT2B02OryWBXd8fCP59n6t4s8_LPhlgM5mBSQrdDIg6vkPhlgM5OdiTDmarOCV9PhlgM5hZbsrKwuECyhjkNbBdOW7ZK2B02OryYhWdWRB-ZocSbwI9MgsVxNqoPqGmR-OPp4Y-B02Ory8sOnpGB-ZocSbwI9MgWBXd8fW9j5WZ9zmKrLB02Oryip6UfHtwP8au33rSTdT4XMIFPhlgM5Rt0Q9fff36vQPhlgM5wuECyhp5hsKUrurI-uB02OryHTU25yrurI-uB02OryIK2kwbc9rxnArYmibzuT9Hv4o2uKn4PhlgM5r2Ds0JwLylI1PhlgM5dsk60V7dBEoODHUTujB02OryLMQ-DUDHUTujB02OryDZMbeNiC_vioPhlgM5sVxNqogxxNCBeGTwvsPhlgM5uT9Hv4iV5GKoPhlgM5WBXd8f1lp2Kej9olxpPhlgM5mTnKOTgp0YRd5_ELr3UY3a_bT9_esTAGBO_rp-2oDeJF_sPrDLigIWpPSX8XnSoq0WF1uNzp8yLCxD1aUpRn8yLCxD1aUpRnAJAK5vy-XP33aqKAguSi2JaC4cqKt68yLCxD1aUpRn8yLCxD1aUpRnVVlYkqy-XP33aqKAguXO8dFzNFUXuk8yLCxD1aUpRn8yLCxD1aUpRnRntWJiy-XP33aqKAguKD2yE23juxx17u7NtG50mYM-36XPWO7RZSer",
+    "days": "20,30,37,50,57,68,75,82,87,94,110,120,127",
+    "at": [
+     "30-33,132-139",
+     "30,34-36,132-139",
+     "37-40,132-139"
+    ],
+    "other": {
+     "ab-3": "24-29,41-85",
+     "ohne-kind": "20-23,86-130",
+     "vorbei": "151-159",
+     "kein-kinderangebot": "7,142-150,160-168"
+    },
+    "doubts": 1
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ },
+ "asked": {
+  "r0n27mkn": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "oizd8691P6WN"
+   }
+  },
+  "h0zbb69e": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "oizd8691P6WN"
+   }
+  },
+  "v6uiu7kj": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "oizd8691P6WN"
+   }
+  }
+ }
+}

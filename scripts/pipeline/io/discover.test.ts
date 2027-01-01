@@ -1344,9 +1344,11 @@ describe("Härte: Orte und Klärfälle (Plan 0050, E5)", () => {
         },
       },
       geocode: async () => GOSTENHOF,
-      // Erst wer das Angebot des Nachbarn vor sich hat, erkennt es wieder
+      // Erst wer das Angebot des Nachbarn vor sich hat, erkennt es wieder: derselbe Kurs, also unter `twins`
       admit: (_title, input) =>
-        input.neighbors.length > 0 ? { kind: "unpassend", reason: "steht beim Nachbarn" } : { kind: "neu", reason: "" },
+        input.candidates.some((c) => c.twins)
+          ? { kind: "fremd", reason: "steht beim Nachbarn" }
+          : { kind: "neu", reason: "" },
     });
     const site = (home: string, link: string) => page(home, HOME.replace(KURSE, link));
     const crawlFetch = crawlVia(async (url) => (url.startsWith(guest) ? site(url, guestPage) : page(url, HOME)));

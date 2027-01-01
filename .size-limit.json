@@ -15,7 +15,7 @@
   { "name": "Daten (angebote.json)", "path": "dist/data/angebote.json", "limit": "150 kB", "gzip": true },
   { "name": "Daten (site.json)", "path": "dist/data/site.json", "limit": "250 kB", "gzip": true },
   { "name": "Daten (anbieter.json)", "path": "dist/data/anbieter.json", "limit": "15 kB", "gzip": true },
-  { "name": "Wegzeit-Daten", "path": "dist/data/wegzeit.json", "limit": "120 kB", "gzip": true },
-  { "name": "Linien-Daten", "path": "dist/data/linien.json", "limit": "72 kB", "gzip": true },
-  { "name": "Auto-Daten", "path": "dist/data/auto.json", "limit": "80 kB", "gzip": true }
+  { "name": "Wegzeit-Daten", "path": "dist/data/wegzeit.json", "limit": "180 kB", "gzip": true },
+  { "name": "Linien-Daten", "path": "dist/data/linien.json", "limit": "100 kB", "gzip": true },
+  { "name": "Auto-Daten", "path": "dist/data/auto.json", "limit": "145 kB", "gzip": true }
 ]

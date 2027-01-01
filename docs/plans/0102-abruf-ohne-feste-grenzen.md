@@ -298,3 +298,9 @@ Zweite Runde: kein Blocker, fünf Major, sieben Minor. Alle übernommen:
 - **M3, M4** (Klärfälle an beendeten Hosts; die Frist eines Kandidaten beendete den Host für alle): Klärfall des Laufs mit Grund, Frist nur für die eigene Website.
 - **M5** (eine große Website begann jeden Monat von vorn): Fortschritt am Klärfall.
 - **Minor:** Zeitende vor dem ersten Abruf des Beweises, Bremse und Abbruch während der Erkundung und im Abruf, halbe Nachricht, fremde Weiterleitungen, doppelte Links, Erklärung im Prompt, Verweis in Plan 0050.
+
+## Nachtrag (2027-01-01): Dieselbe Liste, nur anders sortiert
+
+Die erste Etappe der Pflege für Düsseldorf machte 13.325 Abrufe, 1.308 davon auf Adressen mit `orderby`. Bei der efa waren nach rund 1.900 Abrufen die fehlenden Rubriken gefunden („Elternstart NRW“, „Matschen, werkeln, gestalten“), aber nicht mehr geprüft. Von 2.300 wartenden Kandidaten in Düsseldorf unterscheiden sich 670 nur in der Sortierung von einer anderen Seite, in Oldenburg 44 von 388.
+
+Anders sortiert zeigt eine Liste nichts, was nicht auch unsortiert oder auf ihren Folgeseiten steht. Die Pflege streicht die Sortierung deshalb aus jeder Adresse, bevor sie ihr folgt (`withoutSort`, `lib/url.ts`), auch bei dem, was eine frühere Etappe offen ließ. Gestrichen werden nur Namen, die aus `order` oder `sort` und Zusätzen wie `by`, `asc` oder `dir` bestehen. Trägt die Adresse einen Prüfwert über ihre Parameter (`cHash`), bleibt sie, wie sie ist, denn ohne den Parameter wäre sie ungültig. Der Nachtlauf ist nicht betroffen, er folgt nur Folgeseiten und `detail`. Dieselbe Regel gilt im Entdecken, im Gemerkten (Ruhe, Ablehnung) und für den offenen Rest einer früheren Etappe. Offen: Zehn Adressen in Nürnberg tragen die Sortierung im Pfad (`/sort_field/date_from/sort_order/desc/`), die erkennt sie nicht.
