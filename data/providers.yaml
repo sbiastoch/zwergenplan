@@ -1124,6 +1124,14 @@
     - url: https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/individualsport/turnen-und-gymnastik/kinderturnen/
       kind: html
       use: termine
+    - url: https://www.atv1873frankonia.de/de/sportangebot/deinen-sport-finden/sportsuche/?Special_Club_SearchList108_page=12&search108=
+      kind: html
+      use: termine
+      auto: 2026-12-31
+    - url: https://www.atv1873frankonia.de/de/sportangebot/deinen-sport-finden/sportsuche/?Special_Club_SearchList108_page=13&search108=
+      kind: html
+      use: termine
+      auto: 2026-12-31
   availability:
     shown: teilweise
     how: Pauschaler Hinweis 'Unsere Kurse sind aktuell ausgebucht … Warteliste'
