@@ -7797,55 +7797,8 @@
     - url: https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html
       kind: html
       use: termine
-      hint: Nur die Babykonzerte (bis 12 Monate, 35 Minuten). Ort laut Zeile Foyer im Nikolaisaal oder Bürgerhaus am Schlaatz, je Ort ein Angebot mit allen Terminen.
-    - url: https://www.nikolaisaal.de/programm/veranstaltung/ab-in-den-wald-1.html
-      kind: html
-      use: termine
-      auto: 2027-01-01
-    - url: https://www.nikolaisaal.de/programm/veranstaltung/ab-in-den-wald-2.html
-      kind: html
-      use: termine
-      auto: 2027-01-01
-    - url: https://www.nikolaisaal.de/programm/veranstaltung/ab-in-den-wald-3.html
-      kind: html
-      use: termine
-      auto: 2027-01-01
-    - url: https://www.nikolaisaal.de/programm/veranstaltung/ab-in-den-wald.html
-      kind: html
-      use: termine
-      auto: 2027-01-01
-    - url: https://www.nikolaisaal.de/programm/veranstaltung/babykonzert-charly-coconut-12.html
-      kind: html
-      use: termine
-      auto: 2027-01-01
-    - url: https://www.nikolaisaal.de/programm/veranstaltung/babykonzert-charly-coconut-13.html
-      kind: html
-      use: termine
-      auto: 2027-01-01
-    - url: https://www.nikolaisaal.de/programm/veranstaltung/babykonzert-charly-coconut-14.html
-      kind: html
-      use: termine
-      auto: 2027-01-01
-    - url: https://www.nikolaisaal.de/programm/veranstaltung/babykonzert-charly-coconut-15.html
-      kind: html
-      use: termine
-      auto: 2027-01-01
-    - url: https://www.nikolaisaal.de/programm/veranstaltung/flirrende-farben-1.html
-      kind: html
-      use: termine
-      auto: 2027-01-01
-    - url: https://www.nikolaisaal.de/programm/veranstaltung/flirrende-farben-2.html
-      kind: html
-      use: termine
-      auto: 2027-01-01
-    - url: https://www.nikolaisaal.de/programm/veranstaltung/flirrende-farben.html
-      kind: html
-      use: termine
-      auto: 2027-01-01
-    - url: https://www.nikolaisaal.de/programm/veranstaltung/im-rhythmus-der-jahreszeiten-3.html
-      kind: html
-      use: termine
-      auto: 2027-01-01
+      detail: https://www.nikolaisaal.de/programm/veranstaltung/
+      hint: Babykonzerte und andere Konzerte für Kinder unter 3 Jahren. Das Alter steht auf der Seite des Konzerts, auch ein Kleinkindkonzert kann erst ab 5 Jahren sein. Ort laut Zeile, Foyer oder Schlaatz.
   availability:
     shown: ja
     how: „Tickets“ heißt frei, „Derzeit ausverkauft“ heißt ausgebucht
@@ -8229,10 +8182,6 @@
     - url: https://www.evangelisch-in-potsdam.de/gemeinden/pfingstberg/kindergottesdienste
       kind: html
       use: termine
-    - url: https://www.evangelisch-in-potsdam.de/gemeinden/pfingstberg?tx_evangtermine_list%5Baction%5D=list&tx_evangtermine_list%5Bcontroller%5D=Eventcontainer&tx_evangtermine_list%5Bdate%5D=&tx_evangtermine_list%5Beventtype%5D=all&tx_evangtermine_list%5BhideOngoingEvents%5D=0&tx_evangtermine_list%5Bhighlight%5D=all&tx_evangtermine_list%5BitemsPerPage%5D=5&tx_evangtermine_list%5BpageID%5D=16&tx_evangtermine_list%5Bpeople%5D=0&tx_evangtermine_list%5Bplace%5D=&tx_evangtermine_list%5BpluginUid%5D=81082&tx_evangtermine_list%5Bq%5D=none&tx_evangtermine_list%5Bradius%5D=0&tx_evangtermine_list%5Bredirect%5D=1&tx_evangtermine_list%5Bregion%5D=all&tx_evangtermine_list%5Bzip%5D=&cHash=5f94a0bb3d6f2fa66a5465af038ca351
-      kind: html
-      use: termine
-      auto: 2027-01-01
   availability:
     shown: unbekannt
   verified: 2027-01-01
@@ -8258,18 +8207,6 @@
       kind: html
       use: info
       hint: Beim Baby-Kirchen-Lieder-Singen gelten Wochentag und Termine aus dem Kalender (montags), nicht freitags wie auf dieser Seite
-    - url: https://www.kirche-gross-glienicke.de/wir/fuer-uns-kinder
-      kind: html
-      use: termine
-      auto: 2027-01-01
-    - url: https://www.kirche-gross-glienicke.de/wir/fuer-uns-kinder?tx_evangtermine_list%5Baction%5D=list&tx_evangtermine_list%5Bcontroller%5D=Eventcontainer&tx_evangtermine_list%5Bdate%5D=&tx_evangtermine_list%5Beventtype%5D=all&tx_evangtermine_list%5BhideOngoingEvents%5D=0&tx_evangtermine_list%5Bhighlight%5D=all&tx_evangtermine_list%5BitemsPerPage%5D=20&tx_evangtermine_list%5BpageID%5D=3&tx_evangtermine_list%5Bpeople%5D=5%2C40%2C10%2C20%2C22&tx_evangtermine_list%5Bplace%5D=&tx_evangtermine_list%5BpluginUid%5D=269659&tx_evangtermine_list%5Bq%5D=none&tx_evangtermine_list%5Bradius%5D=0&tx_evangtermine_list%5Bredirect%5D=1&tx_evangtermine_list%5Bregion%5D=all&tx_evangtermine_list%5Bzip%5D=&cHash=82ddfa9f3e25fd6172f50bd1e613df4d
-      kind: html
-      use: termine
-      auto: 2027-01-01
-    - url: https://www.kirche-gross-glienicke.de/wir/fuer-uns-kinder?tx_evangtermine_list%5Baction%5D=list&tx_evangtermine_list%5Bcontroller%5D=Eventcontainer&tx_evangtermine_list%5Bdate%5D=&tx_evangtermine_list%5Beventtype%5D=all&tx_evangtermine_list%5BhideOngoingEvents%5D=0&tx_evangtermine_list%5Bhighlight%5D=all&tx_evangtermine_list%5BitemsPerPage%5D=20&tx_evangtermine_list%5BpageID%5D=4&tx_evangtermine_list%5Bpeople%5D=5%2C40%2C10%2C20%2C22&tx_evangtermine_list%5Bplace%5D=&tx_evangtermine_list%5BpluginUid%5D=269659&tx_evangtermine_list%5Bq%5D=none&tx_evangtermine_list%5Bradius%5D=0&tx_evangtermine_list%5Bredirect%5D=1&tx_evangtermine_list%5Bregion%5D=all&tx_evangtermine_list%5Bzip%5D=&cHash=80c4ca3e821932d2dcd5b48e22456933
-      kind: html
-      use: termine
-      auto: 2027-01-01
   availability:
     shown: nein
   verified: 2027-01-01

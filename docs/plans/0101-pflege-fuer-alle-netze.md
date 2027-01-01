@@ -73,6 +73,7 @@ Es gilt `pnpm verify`. E2E entfällt (Workflow, Pipeline, Doku), ebenso `/browse
 | 53076996418 (2027-01-01) | vrr, Etappe 1 | 41 Anbieter | 10 Seiten | 91 Min., 13.242 Abrufe, 18 Websites offen |
 | 53084414533 (2027-01-01) | potsdam, Etappe 2 | 3 Anbieter mit offenen Websites | 1 Seite | 84 Min., dieselben 3 Websites offen |
 | 53105875734 (2027-01-01) | oldenburg, Etappe 3 | 3 Anbieter mit offenen Websites | 0 Seiten | 84 Min., 889 Abrufe, 2 Websites offen |
+| 53114490370 (2027-01-01) | potsdam, Etappe 5 | Anbieter mit offenen Websites und drei neue | 16 Seiten, alle wieder entfernt | 90 Min. |
 
 Der Lauf brachte nichts. Eine Gemeinde verlinkt einen Download ohne Dateiendung (`?sdm_process_download=1`), dahinter liegt ein PDF mit 3,7 MB. Der Seitenfinder zerlegte es als HTML, und das hielt den ganzen Prozess an, über drei Stunden ohne eine Zeile im Log. Seit `a66a9745` erkennt er Dateien am Inhalt: Ein PDF wird gelesen, alles andere übergangen. Zur Kontrolle liefen die 13 Websites, die damals offen waren, noch einmal: gut 1.200 Seiten in 400 Sekunden, kein Stillstand.
 
@@ -102,6 +103,10 @@ Beide falschen stammen aus einer älteren Ausgabe, obwohl es eine neuere gab. Di
 | treffpunkt-freizeit | Winterspielplatz, sonntags | richtig |
 
 Bestand danach 155 → 156 und 118 → 121, keine ID verloren.
+
+**Pflege `potsdam`, Etappe 5:** Alle 16 Seiten gehörten zu drei Anbietern, die kurz vorher in den Katalog kamen und noch von keinem Nachtlauf gelesen waren (Nikolaisaal, Groß Glienicke, Pfingstberg). Ohne Vergleichsstand sah jede Seite ihrer Website neu aus, beim Nikolaisaal jedes einzelne Konzert. Der Nachtlauf danach zeigt 129 → 153 Angebote, und jedes davon stammt von den Programmseiten aus dem Katalog. Die 16 Seiten sind deshalb wieder draußen, ohne Eintrag unter `abgelehnt`: Was der Anbieter schon zeigt, schlägt die Pflege nicht wieder vor. Seitdem wartet ein neuer Anbieter mit der Pflege, bis ihn ein Nachtlauf gelesen hat (`careParticipants`). Geprüft sind die 24 neuen Angebote gegen die Websites. Eines stimmt nicht: „Malanka“ heißt Kleinkindkonzert, empfohlen ist es ab 5 Jahren. Das steht nur auf der Seite des Konzerts, der Katalog nennt sie jetzt als `detail`.
+
+**Nachtläufe `vrr` danach** (53111464287 und 53115137160): 870 → 949 → 934 Angebote. Im ersten fehlten 58 Kursseiten des ASG-Bildungsforums, weil die Website nicht antwortete. Kurse für Ältere standen dadurch ohne Alter in der App. Der zweite las sie nach und nahm 17 Kurse heraus. Alle sind laut Website ab 3 Jahren oder älter.
 
 **Pflege `vrr`, Etappe 1, und `potsdam`, Etappe 2**, ebenso geprüft:
 
