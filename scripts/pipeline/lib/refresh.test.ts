@@ -488,6 +488,16 @@ describe("applyOutcome: Lesung wird Zustand", () => {
     const down = nextOf(run(ctx({ prev: both, fetched: { ...f, adapterIssues: { "stadt-vk": "HTTP 500" } } })));
     expect(down).toMatchObject({ status: "fehler", sources: both.sources });
   });
+
+  it("gestrichener Kalender: sources übersteht die Einbruchsnacht und geht erst mit den Angeboten (Plan 0108)", () => {
+    const empty = fetched([], { id: KANDIDATEN, status: "leer", pages: [], text: "" });
+    const first = run(ctx({ prev: { ...raw(), sources: ["stadt-vk"] }, fetched: empty }));
+    expect(first).toMatchObject({ called: false, result: "einbruch" });
+    expect(nextOf(first)).toMatchObject({ sources: ["stadt-vk"], events: raw().events });
+    const second = run(ctx({ ...TOMORROW, prev: nextOf(first), fetched: empty }));
+    expect(second).toMatchObject({ called: false, result: "pending-uebernommen" });
+    expect(nextOf(second)).toMatchObject({ sources: [], events: [] });
+  });
 });
 
 describe("Offene Einwände (Plan 0071, E7)", () => {

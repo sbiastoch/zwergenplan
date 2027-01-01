@@ -71,22 +71,22 @@ describe("runIdGate: gestrichener Sammelkalender (ADR 0067, Nachtrag; Plan 0108)
       accepted: () => undefined,
     });
     expect(previous.offers).toHaveLength(1);
-    return { asked: asked.length, disputed: r.raws[P]?.disputed?.length ?? 0, entries: r.entries };
+    return { asked: asked.length, ended: (r.raws[P]?.disputed ?? []).map((d) => d.ended), entries: r.entries };
   }
 
   it("nur aus gestrichenen Kalendern: geht ohne Richter und steht im Bericht", async () => {
     const r = await gate({ sources: [RETIRED] });
-    expect(r).toMatchObject({ asked: 0, disputed: 0 });
-    expect(r.entries).toMatchObject([{ provider: P, unit: KANDIDATEN, outcome: "hingenommen", ids: [{}] }]);
-    expect(r.entries[0]?.note).toContain(RETIRED);
+    expect(r).toMatchObject({ asked: 0, ended: ["entfallen"] });
+    const ids = [{ kind: "entfallen", reason: expect.stringContaining(RETIRED) }];
+    expect(r.entries).toMatchObject([{ provider: P, unit: KANDIDATEN, outcome: "uebernommen", ids }]);
   });
 
   it("der Kalender steht im Katalog und ist heute leer: der Richter urteilt", async () => {
-    expect(await gate({ sources: [ACTIVE] })).toMatchObject({ asked: 1, disputed: 1 });
+    expect(await gate({ sources: [ACTIVE] })).toMatchObject({ asked: 1, ended: [undefined] });
   });
 
   it("zwei Kalender, einer gestrichen: der Richter urteilt", async () => {
-    expect(await gate({ sources: [RETIRED, ACTIVE] })).toMatchObject({ asked: 1, disputed: 1 });
+    expect(await gate({ sources: [RETIRED, ACTIVE] })).toMatchObject({ asked: 1, ended: [undefined] });
   });
 
   it("heute steht dort etwas anderes, das die ID erben könnte: der Richter urteilt", async () => {
@@ -96,6 +96,6 @@ describe("runIdGate: gestrichener Sammelkalender (ADR 0067, Nachtrag; Plan 0108)
   });
 
   it("eine gewöhnliche Seite: der Richter urteilt", async () => {
-    expect(await gate({ unit: `seite:${old.sourceUrl}` })).toMatchObject({ asked: 1, disputed: 1 });
+    expect(await gate({ unit: `seite:${old.sourceUrl}` })).toMatchObject({ asked: 1, ended: [undefined] });
   });
 });
