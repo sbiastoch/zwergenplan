@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T03:07:02+01:00",
+  "generatedAt": "2027-01-01T04:42:46+01:00",
   "horizon": {
     "from": "2027-01-01",
     "to": "2028-01-01"
@@ -21,7 +21,7 @@
       "availability": {
         "status": "warteliste",
         "note": "10 / 10 Plätze belegt, Anmeldung auf der Warteliste möglich",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T04:42:10+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/course-details/?displayCourse=2013",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/",
@@ -93,7 +93,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "10 / 10 Plätze belegt",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T04:42:10+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/course-details/?displayCourse=2014",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/",
@@ -165,7 +165,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "10 / 10 Plätze belegt",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T04:42:10+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/course-details/?displayCourse=2015",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/",
@@ -238,7 +238,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T04:42:10+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=271&date=181648",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -489,7 +489,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T04:42:10+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=274&date=181573",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -740,7 +740,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T04:42:10+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=777&date=187943",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -991,7 +991,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T04:42:10+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=253&date=181993",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -1242,7 +1242,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T04:42:10+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=251&date=187891",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -1493,7 +1493,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T04:42:10+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=254&date=182195",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -1742,7 +1742,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T04:42:10+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=273&date=182121",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -1991,7 +1991,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T04:42:10+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=249&date=182382",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -2242,7 +2242,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T04:42:10+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=248&date=187956",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -2493,7 +2493,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T04:42:10+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=250&date=182409",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -2726,6 +2726,57 @@
       }
     },
     {
+      "id": "s086yl9k",
+      "providerId": "btb-oldenburg",
+      "venueId": "btb-oldenburg",
+      "title": "Mama moves – Tanz-Workout mit Baby",
+      "summary": "Tanz-Workout zu Pop, Dance, Hip-Hop und lateinamerikanischer Musik, das Baby wird im Tuch oder in der Tragehilfe getragen. Eigene Tragehilfe mitbringen, nur wenige stehen zum Verleih. Nicht im Wochenbett (8 Wochen nach der Geburt).",
+      "category": "bewegung",
+      "topics": [
+        "tanz",
+        "fitness-mit-baby"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "48,00 € (Nichtmitglieder), 12,00 € (Vereinsmitglieder)",
+      "availability": {
+        "status": "frei",
+        "note": "0 von 10 Plätzen belegt, Anmeldung online",
+        "checkedAt": "2027-01-01T04:42:10+01:00"
+      },
+      "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=2038&date=190176",
+      "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=2038&date=190176",
+      "sessions": [
+        {
+          "start": "2027-01-15T10:00:00+01:00",
+          "end": "2027-01-15T11:00:00+01:00"
+        },
+        {
+          "start": "2027-01-22T10:00:00+01:00",
+          "end": "2027-01-22T11:00:00+01:00"
+        },
+        {
+          "start": "2027-02-05T10:00:00+01:00",
+          "end": "2027-02-05T11:00:00+01:00"
+        },
+        {
+          "start": "2027-02-12T10:00:00+01:00",
+          "end": "2027-02-12T11:00:00+01:00"
+        },
+        {
+          "start": "2027-02-26T10:00:00+01:00",
+          "end": "2027-02-26T11:00:00+01:00"
+        },
+        {
+          "start": "2027-03-05T10:00:00+01:00",
+          "end": "2027-03-05T11:00:00+01:00"
+        }
+      ],
+      "endKnown": true,
+      "listedAt": "2027-01-01T04:42:46+01:00"
+    },
+    {
       "id": "ughlxrxj",
       "providerId": "btb-oldenburg",
       "venueId": "btb-oldenburg",
@@ -2741,7 +2792,7 @@
       "availability": {
         "status": "warteliste",
         "note": "8 / 8 Plätze belegt, Anmeldung auf der Warteliste möglich",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T04:42:10+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/course-details/?displayCourse=2016",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/",
@@ -11195,7 +11246,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
       "availability": {
         "status": "unbekannt",
         "note": "Buchung online über „Jetzt buchen“",
@@ -11203,10 +11253,6 @@
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-      "age": {
-        "minMonths": 4,
-        "maxMonths": 8
-      },
       "sessions": [
         {
           "start": "2027-06-08T09:00:00+02:00",
@@ -11256,7 +11302,12 @@
       ],
       "endKnown": true,
       "listedAt": "2027-01-01T03:07:02+01:00",
-      "endMayShift": true
+      "endMayShift": true,
+      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 8
+      }
     },
     {
       "id": "swoeal41",
@@ -11272,7 +11323,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
       "availability": {
         "status": "unbekannt",
         "note": "Buchung online über „Jetzt buchen“",
@@ -11280,10 +11330,6 @@
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-      "age": {
-        "minMonths": 4,
-        "maxMonths": 8
-      },
       "sessions": [
         {
           "start": "2027-09-14T09:00:00+02:00",
@@ -11330,7 +11376,12 @@
       ],
       "endKnown": true,
       "listedAt": "2027-01-01T03:07:02+01:00",
-      "endMayShift": true
+      "endMayShift": true,
+      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 8
+      }
     },
     {
       "id": "po50tkmu",
@@ -11420,7 +11471,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
       "availability": {
         "status": "unbekannt",
         "note": "Buchung online über „Jetzt buchen“",
@@ -11428,10 +11478,6 @@
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-      "age": {
-        "minMonths": 4,
-        "maxMonths": 8
-      },
       "sessions": [
         {
           "start": "2027-05-11T09:00:00+02:00",
@@ -11478,7 +11524,12 @@
       ],
       "endKnown": true,
       "listedAt": "2027-01-01T03:07:02+01:00",
-      "endMayShift": true
+      "endMayShift": true,
+      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 8
+      }
     },
     {
       "id": "riarx05l",
@@ -11568,7 +11619,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
       "availability": {
         "status": "unbekannt",
         "note": "Buchung online über „Jetzt buchen“",
@@ -11576,10 +11626,6 @@
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-      "age": {
-        "minMonths": 4,
-        "maxMonths": 8
-      },
       "sessions": [
         {
           "start": "2027-08-24T09:00:00+02:00",
@@ -11626,7 +11672,12 @@
       ],
       "endKnown": true,
       "listedAt": "2027-01-01T03:07:02+01:00",
-      "endMayShift": true
+      "endMayShift": true,
+      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 8
+      }
     },
     {
       "id": "36qdu5pk",
@@ -11642,7 +11693,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 € (10 Termine), Epassi-Mitglieder 70 €",
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über „Jetzt buchen“, Platzangabe fehlt",
@@ -11650,10 +11700,6 @@
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-      "age": {
-        "minMonths": 4,
-        "maxMonths": 8
-      },
       "sessions": [
         {
           "start": "2027-11-30T09:00:00+01:00",
@@ -11701,7 +11747,12 @@
       ],
       "endKnown": true,
       "listedAt": "2027-01-01T03:07:02+01:00",
-      "endMayShift": true
+      "endMayShift": true,
+      "price": "195 € (10 Termine), Epassi-Mitglieder 70 €",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 8
+      }
     },
     {
       "id": "7c1pfebw",
@@ -11717,7 +11768,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 € (10 Termine), Epassi-Mitglieder 70 €",
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über „Jetzt buchen“, Platzangabe fehlt",
@@ -11725,10 +11775,6 @@
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-      "age": {
-        "minMonths": 4,
-        "maxMonths": 8
-      },
       "sessions": [
         {
           "start": "2027-11-09T09:00:00+01:00",
@@ -11775,7 +11821,12 @@
       ],
       "endKnown": true,
       "listedAt": "2027-01-01T03:07:02+01:00",
-      "endMayShift": true
+      "endMayShift": true,
+      "price": "195 € (10 Termine), Epassi-Mitglieder 70 €",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 8
+      }
     },
     {
       "id": "emicflo4",
@@ -11866,7 +11917,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
       "availability": {
         "status": "unbekannt",
         "note": "Buchung online über „Jetzt buchen“",
@@ -11874,10 +11924,6 @@
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-      "age": {
-        "minMonths": 4,
-        "maxMonths": 8
-      },
       "sessions": [
         {
           "start": "2027-08-27T09:00:00+02:00",
@@ -11924,7 +11970,12 @@
       ],
       "endKnown": true,
       "listedAt": "2027-01-01T03:07:02+01:00",
-      "endMayShift": true
+      "endMayShift": true,
+      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 8
+      }
     },
     {
       "id": "wy4eagec",
@@ -11940,7 +11991,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
       "availability": {
         "status": "unbekannt",
         "note": "Buchung online über „Jetzt buchen“",
@@ -11948,10 +11998,6 @@
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-      "age": {
-        "minMonths": 4,
-        "maxMonths": 8
-      },
       "sessions": [
         {
           "start": "2027-05-28T09:00:00+02:00",
@@ -12000,7 +12046,12 @@
       ],
       "endKnown": true,
       "listedAt": "2027-01-01T03:07:02+01:00",
-      "endMayShift": true
+      "endMayShift": true,
+      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 8
+      }
     },
     {
       "id": "w1xhasoz",
@@ -12016,7 +12067,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 € (10 Termine), Epassi-Mitglieder 70 €",
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über „Jetzt buchen“, Platzangabe fehlt",
@@ -12024,10 +12074,6 @@
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-      "age": {
-        "minMonths": 4,
-        "maxMonths": 8
-      },
       "sessions": [
         {
           "start": "2027-11-12T09:00:00+01:00",
@@ -12075,7 +12121,12 @@
       ],
       "endKnown": true,
       "listedAt": "2027-01-01T03:07:02+01:00",
-      "endMayShift": true
+      "endMayShift": true,
+      "price": "195 € (10 Termine), Epassi-Mitglieder 70 €",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 8
+      }
     },
     {
       "id": "rkh6lziu",
@@ -12162,7 +12213,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
       "availability": {
         "status": "unbekannt",
         "note": "Buchung online über „Jetzt buchen“",
@@ -12170,10 +12220,6 @@
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-      "age": {
-        "minMonths": 4,
-        "maxMonths": 8
-      },
       "sessions": [
         {
           "start": "2027-08-11T09:00:00+02:00",
@@ -12219,7 +12265,12 @@
       ],
       "endKnown": true,
       "listedAt": "2027-01-01T03:07:02+01:00",
-      "endMayShift": true
+      "endMayShift": true,
+      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 8
+      }
     },
     {
       "id": "c288siwb",
@@ -12308,7 +12359,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 € (10 Termine), Epassi-Mitglieder 70 €",
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über „Jetzt buchen“, Platzangabe fehlt",
@@ -12316,10 +12366,6 @@
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-      "age": {
-        "minMonths": 4,
-        "maxMonths": 8
-      },
       "sessions": [
         {
           "start": "2027-10-27T09:00:00+02:00",
@@ -12365,7 +12411,12 @@
       ],
       "endKnown": true,
       "listedAt": "2027-01-01T03:07:02+01:00",
-      "endMayShift": true
+      "endMayShift": true,
+      "price": "195 € (10 Termine), Epassi-Mitglieder 70 €",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 8
+      }
     },
     {
       "id": "e0ppjxvd",
@@ -12381,7 +12432,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
       "availability": {
         "status": "unbekannt",
         "note": "Buchung online über „Jetzt buchen“",
@@ -12389,10 +12439,6 @@
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-      "age": {
-        "minMonths": 4,
-        "maxMonths": 8
-      },
       "sessions": [
         {
           "start": "2027-10-04T09:00:00+02:00",
@@ -12439,7 +12485,12 @@
       ],
       "endKnown": true,
       "listedAt": "2027-01-01T03:07:02+01:00",
-      "endMayShift": true
+      "endMayShift": true,
+      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 8
+      }
     },
     {
       "id": "0i3765kx",
@@ -12601,7 +12652,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
       "availability": {
         "status": "unbekannt",
         "note": "Buchung online über „Jetzt buchen“",
@@ -12609,10 +12659,6 @@
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-      "age": {
-        "minMonths": 4,
-        "maxMonths": 8
-      },
       "sessions": [
         {
           "start": "2027-06-28T09:00:00+02:00",
@@ -12663,7 +12709,12 @@
       ],
       "endKnown": true,
       "listedAt": "2027-01-01T03:07:02+01:00",
-      "endMayShift": true
+      "endMayShift": true,
+      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 8
+      }
     },
     {
       "id": "8t91ota4",
@@ -12753,7 +12804,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
       "availability": {
         "status": "unbekannt",
         "note": "Buchung online über „Jetzt buchen“",
@@ -12761,10 +12811,6 @@
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-      "age": {
-        "minMonths": 8,
-        "maxMonths": 18
-      },
       "sessions": [
         {
           "start": "2027-06-08T10:30:00+02:00",
@@ -12814,7 +12860,12 @@
       ],
       "endKnown": true,
       "listedAt": "2027-01-01T03:07:02+01:00",
-      "endMayShift": true
+      "endMayShift": true,
+      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+      "age": {
+        "minMonths": 8,
+        "maxMonths": 18
+      }
     },
     {
       "id": "xtmyewqh",
@@ -12830,7 +12881,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
       "availability": {
         "status": "unbekannt",
         "note": "Buchung online über „Jetzt buchen“",
@@ -12838,10 +12888,6 @@
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-      "age": {
-        "minMonths": 8,
-        "maxMonths": 18
-      },
       "sessions": [
         {
           "start": "2027-09-14T10:30:00+02:00",
@@ -12888,7 +12934,12 @@
       ],
       "endKnown": true,
       "listedAt": "2027-01-01T03:07:02+01:00",
-      "endMayShift": true
+      "endMayShift": true,
+      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+      "age": {
+        "minMonths": 8,
+        "maxMonths": 18
+      }
     },
     {
       "id": "onuqn1fi",
@@ -12978,7 +13029,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 € (10 Termine), Epassi-Mitglieder 70 €",
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über „Jetzt buchen“, Platzangabe fehlt",
@@ -12986,10 +13036,6 @@
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-      "age": {
-        "minMonths": 8,
-        "maxMonths": 18
-      },
       "sessions": [
         {
           "start": "2027-11-30T10:30:00+01:00",
@@ -13037,7 +13083,12 @@
       ],
       "endKnown": true,
       "listedAt": "2027-01-01T03:07:02+01:00",
-      "endMayShift": true
+      "endMayShift": true,
+      "price": "195 € (10 Termine), Epassi-Mitglieder 70 €",
+      "age": {
+        "minMonths": 8,
+        "maxMonths": 18
+      }
     },
     {
       "id": "4up9138b",
@@ -13053,7 +13104,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
       "availability": {
         "status": "unbekannt",
         "note": "Buchung online über „Jetzt buchen“",
@@ -13061,10 +13111,6 @@
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-      "age": {
-        "minMonths": 8,
-        "maxMonths": 18
-      },
       "sessions": [
         {
           "start": "2027-05-11T10:30:00+02:00",
@@ -13111,7 +13157,12 @@
       ],
       "endKnown": true,
       "listedAt": "2027-01-01T03:07:02+01:00",
-      "endMayShift": true
+      "endMayShift": true,
+      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+      "age": {
+        "minMonths": 8,
+        "maxMonths": 18
+      }
     },
     {
       "id": "qzqnby6k",
@@ -13201,7 +13252,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
       "availability": {
         "status": "unbekannt",
         "note": "Buchung online über „Jetzt buchen“",
@@ -13209,10 +13259,6 @@
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-      "age": {
-        "minMonths": 8,
-        "maxMonths": 18
-      },
       "sessions": [
         {
           "start": "2027-08-24T10:30:00+02:00",
@@ -13259,7 +13305,12 @@
       ],
       "endKnown": true,
       "listedAt": "2027-01-01T03:07:02+01:00",
-      "endMayShift": true
+      "endMayShift": true,
+      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+      "age": {
+        "minMonths": 8,
+        "maxMonths": 18
+      }
     },
     {
       "id": "zd0kloxw",
@@ -13275,7 +13326,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 € (10 Termine), Epassi-Mitglieder 70 €",
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über „Jetzt buchen“, Platzangabe fehlt",
@@ -13283,10 +13333,6 @@
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-      "age": {
-        "minMonths": 8,
-        "maxMonths": 18
-      },
       "sessions": [
         {
           "start": "2027-11-09T10:30:00+01:00",
@@ -13333,7 +13379,12 @@
       ],
       "endKnown": true,
       "listedAt": "2027-01-01T03:07:02+01:00",
-      "endMayShift": true
+      "endMayShift": true,
+      "price": "195 € (10 Termine), Epassi-Mitglieder 70 €",
+      "age": {
+        "minMonths": 8,
+        "maxMonths": 18
+      }
     },
     {
       "id": "yfi8crha",
@@ -13424,7 +13475,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
       "availability": {
         "status": "unbekannt",
         "note": "Buchung online über „Jetzt buchen“",
@@ -13432,10 +13482,6 @@
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-      "age": {
-        "minMonths": 8,
-        "maxMonths": 18
-      },
       "sessions": [
         {
           "start": "2027-08-27T10:30:00+02:00",
@@ -13482,7 +13528,12 @@
       ],
       "endKnown": true,
       "listedAt": "2027-01-01T03:07:02+01:00",
-      "endMayShift": true
+      "endMayShift": true,
+      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+      "age": {
+        "minMonths": 8,
+        "maxMonths": 18
+      }
     },
     {
       "id": "l1y4e3j3",
@@ -13498,7 +13549,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
       "availability": {
         "status": "unbekannt",
         "note": "Buchung online über „Jetzt buchen“",
@@ -13506,10 +13556,6 @@
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-      "age": {
-        "minMonths": 8,
-        "maxMonths": 18
-      },
       "sessions": [
         {
           "start": "2027-05-28T10:30:00+02:00",
@@ -13558,7 +13604,12 @@
       ],
       "endKnown": true,
       "listedAt": "2027-01-01T03:07:02+01:00",
-      "endMayShift": true
+      "endMayShift": true,
+      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+      "age": {
+        "minMonths": 8,
+        "maxMonths": 18
+      }
     },
     {
       "id": "q2gjrbh2",
@@ -13574,7 +13625,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 € (10 Termine), Epassi-Mitglieder 70 €",
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über „Jetzt buchen“, Platzangabe fehlt",
@@ -13582,10 +13632,6 @@
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-      "age": {
-        "minMonths": 8,
-        "maxMonths": 18
-      },
       "sessions": [
         {
           "start": "2027-11-12T10:30:00+01:00",
@@ -13633,7 +13679,12 @@
       ],
       "endKnown": true,
       "listedAt": "2027-01-01T03:07:02+01:00",
-      "endMayShift": true
+      "endMayShift": true,
+      "price": "195 € (10 Termine), Epassi-Mitglieder 70 €",
+      "age": {
+        "minMonths": 8,
+        "maxMonths": 18
+      }
     },
     {
       "id": "klzykybx",
@@ -13720,7 +13771,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
       "availability": {
         "status": "unbekannt",
         "note": "Buchung online über „Jetzt buchen“",
@@ -13728,10 +13778,6 @@
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-      "age": {
-        "minMonths": 8,
-        "maxMonths": 18
-      },
       "sessions": [
         {
           "start": "2027-08-11T10:30:00+02:00",
@@ -13777,7 +13823,12 @@
       ],
       "endKnown": true,
       "listedAt": "2027-01-01T03:07:02+01:00",
-      "endMayShift": true
+      "endMayShift": true,
+      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+      "age": {
+        "minMonths": 8,
+        "maxMonths": 18
+      }
     },
     {
       "id": "mca7vtju",
@@ -13866,7 +13917,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 € (10 Termine), Epassi-Mitglieder 70 €",
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über „Jetzt buchen“, Platzangabe fehlt",
@@ -13874,10 +13924,6 @@
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-      "age": {
-        "minMonths": 8,
-        "maxMonths": 18
-      },
       "sessions": [
         {
           "start": "2027-10-27T10:30:00+02:00",
@@ -13923,7 +13969,12 @@
       ],
       "endKnown": true,
       "listedAt": "2027-01-01T03:07:02+01:00",
-      "endMayShift": true
+      "endMayShift": true,
+      "price": "195 € (10 Termine), Epassi-Mitglieder 70 €",
+      "age": {
+        "minMonths": 8,
+        "maxMonths": 18
+      }
     },
     {
       "id": "g7xnhlm9",
@@ -13939,7 +13990,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
       "availability": {
         "status": "unbekannt",
         "note": "Buchung online über „Jetzt buchen“",
@@ -13947,10 +13997,6 @@
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-      "age": {
-        "minMonths": 8,
-        "maxMonths": 18
-      },
       "sessions": [
         {
           "start": "2027-10-04T10:30:00+02:00",
@@ -13997,7 +14043,12 @@
       ],
       "endKnown": true,
       "listedAt": "2027-01-01T03:07:02+01:00",
-      "endMayShift": true
+      "endMayShift": true,
+      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+      "age": {
+        "minMonths": 8,
+        "maxMonths": 18
+      }
     },
     {
       "id": "hrztw8af",
@@ -14159,7 +14210,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
       "availability": {
         "status": "unbekannt",
         "note": "Buchung online über „Jetzt buchen“",
@@ -14167,10 +14217,6 @@
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-      "age": {
-        "minMonths": 8,
-        "maxMonths": 18
-      },
       "sessions": [
         {
           "start": "2027-06-28T10:30:00+02:00",
@@ -14221,7 +14267,12 @@
       ],
       "endKnown": true,
       "listedAt": "2027-01-01T03:07:02+01:00",
-      "endMayShift": true
+      "endMayShift": true,
+      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+      "age": {
+        "minMonths": 8,
+        "maxMonths": 18
+      }
     },
     {
       "id": "57ubkj08",
