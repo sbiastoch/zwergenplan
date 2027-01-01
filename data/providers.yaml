@@ -6552,6 +6552,10 @@
       use: termine
       detail: https://www.efa-duesseldorf.de/kurse/alltag-gestalten/alleine-erziehen/kurs/
       hint: "Nur Treffs, zu denen Kinder unter 3 Jahren mitkommen; Ponyhof und Wochenendfahrten weglassen"
+    - url: https://www.efa-duesseldorf.de/weitere/stadtteil-kurse/sonderkategorie/Garath+-+Hellerhof/172
+      kind: html
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: ja
     how: "Ampel je Kurs in der Liste: grün = frei, gelb = wenige Plätze, rot = ausgebucht (Warteliste möglich); Anmeldung im Warenkorb auf der Website"
