@@ -304,7 +304,7 @@
    "inputHash": "0b5b4c1d7dd2bd8d68d52c376c0244bef74381d90bfdefeed96cc4fb07a5588b",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T03:01:14+01:00",
+   "checkedAt": "2027-01-01T04:41:56+01:00",
    "changedAt": "2026-12-30T12:05:18+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",
@@ -323,6 +323,97 @@
     ]
    },
    "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
+  },
+  "seite:https://www.hebamme-potsdam.de/kurs/rueckbildungsgymnastik/": {
+   "events": [
+    {
+     "providerId": "hebamme-potsdam",
+     "venueId": "hebamme-potsdam",
+     "title": "Rückbildung & Beckenbodentraining Level 1 (donnerstags 12:15)",
+     "summary": "Modernes Beckenbodentraining nach der Geburt mit Kräftigung von Beckenboden und tiefer Bauchmuskulatur, 8 Einheiten à 60 Minuten. Das Baby darf mitkommen. Kostenerstattung durch die Krankenkasse ist möglich.",
+     "category": "bewegung",
+     "topics": [
+      "rueckbildung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "125 €",
+     "url": "https://www.hebamme-potsdam.de/kurs/rueckbildungsgymnastik/",
+     "sourceUrl": "https://www.hebamme-potsdam.de/kurs/rueckbildungsgymnastik/",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung über das Anmeldeformular auf der Seite"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "12:15",
+      "end": "13:15",
+      "from": "2027-01-01"
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "hebamme-potsdam",
+     "venueId": "hebamme-potsdam",
+     "title": "Rückbildung & Beckenbodentraining Level 1 (freitags 11:45)",
+     "summary": "Modernes Beckenbodentraining nach der Geburt mit Kräftigung von Beckenboden und tiefer Bauchmuskulatur, 8 Einheiten à 60 Minuten. Das Baby darf mitkommen. Kostenerstattung durch die Krankenkasse ist möglich.",
+     "category": "bewegung",
+     "topics": [
+      "rueckbildung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "125 €",
+     "url": "https://www.hebamme-potsdam.de/kurs/rueckbildungsgymnastik/",
+     "sourceUrl": "https://www.hebamme-potsdam.de/kurs/rueckbildungsgymnastik/",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung über das Anmeldeformular auf der Seite"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "11:45",
+      "end": "12:45",
+      "from": "2027-01-01"
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    }
+   ],
+   "inputHash": "4870e5c7a4becea9a0513265b1b076fde5039df8af625f271cf10e922ee2f0c4",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T04:41:56+01:00",
+   "changedAt": "2027-01-01T04:41:56+01:00",
+   "read": {
+    "whole": "2027-01-01T04:41:56+01:00",
+    "until": "2028-01-01",
+    "excerpt": "75ccb6960e1a517f",
+    "lines": "jpqhIiwB7KFTepNEW6q_fWKGEyOnfvA9K-5ytGnxqbla1m-iuhPEUzM3QLFtmiipOePPtfk61pvuSPbyL7oCF0xJxA8vnufP0aeQKBOqSfFtOqSfFtOqSfFtTL7rretnswKeJoPK1IF1B9z4fU88KLWcvLyna4ayc_1HNeOiTgdAhWSyJ3d97y0Sfe1oalfbepXflMFV-BbAGXZu1sK6PGyHQrS6o5oEPorwx810pdXzg1GAc1p5s4amPbyy_Kp5Wq9QjtF3X4aoUeUYqNShopgeTzOBTwFociXFkiUtcoUaSCyy3AaW035z7nVN9vMKADkptrMP3V7zTZPz4A4ulV",
+    "at": [
+     "3-16,37-46,48-57",
+     "3-16,37-45,47-57"
+    ]
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
   }
  },
  "asked": {
@@ -378,6 +469,26 @@
    "places": {
     "on": "2026-12-31",
     "text": "GBm9Qi73MPhe"
+   }
+  },
+  "o4b0eh4l": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "Sv6C-XDswily"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "Sv6C-XDswily"
+   }
+  },
+  "m133z598": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "Sv6C-XDswily"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "Sv6C-XDswily"
    }
   }
  },
