@@ -177,7 +177,13 @@ Je verfehltem Anbieter nennt der Bericht die Stelle, an der er hängen blieb.
 
 ## Ergebnis des Trockenlaufs
 
-Welche der 21 das heutige System ohne diesen Plan findet, steht nach zwei Läufen in Plan 0101, Nachtrag 2.
+Welche der 21 das heutige System ohne diesen Plan findet, steht in Plan 0101, Nachtrag 2. Der erste Lauf nahm 12 auf, ließ 5 als Klärfall liegen und nannte 4 nicht. Der Testfall verlangt 17 und 19. Die fehlenden sieben verteilen sich so:
+
+- **E3:** `asv-fuerth`, `cvjm-zirndorf`, `koki-landkreis-fuerth` und `tsv-sack` nannte keine Quelle.
+- **E2:** `vhs-suedlicher-landkreis-fuerth` (Hinweis über 200 Zeichen) und `bauchherzfamilie`.
+- **Neu, falsche Dublette:** `vhs-zirndorf` galt als Dublette von `ev-zirndorf-st-rochus`. `similarName` vergleicht Buchstaben, und in „vhs Zirndorf“ und „Ev. St. Rochus Zirndorf“ stellt der Ortsname die meisten.
+
+Das vierte Problem zeigen die Aufnahmen: **Sechs der 17 zusätzlichen stehen schon im Katalog,** nur unter anderem Namen (vhs Fürth, St. Lorenz Oberasbach, Veitsbronn, St. Michael, Heilig Geist, St. Johannis Burgfarrnbach). Bei vieren ist sogar der Host derselbe. Scharf gestellt stünden ihre Kurse doppelt in der App. Beides entscheidet künftig der Anbieter-Richter (Plan 0098, D2): Er bekommt Anbieter mit gleichem Host oder einem Ort in der Nähe vorgelegt, und der Code verwirft nach dem Namen allein nichts mehr. Die sieben Fälle gehören in seine Messung und in den Nachweis von Stufe 1. Solange er fehlt, läuft das Entdecken für Fürth nicht scharf.
 
 ## Review, Runde 1 (2027-01-01) – Verdict: Überarbeiten
 

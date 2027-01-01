@@ -2,6 +2,8 @@
 
 Ergebnisse von `pnpm pipeline aufnahme <satz> --model M --effort E` (Plan 0098): Der Richter entscheidet an erfundenen Seiten, welche Angebote in den Bestand kommen. Bestanden heißt: nichts falsch aufgenommen, höchstens 10 % übersehen, kein Fall ohne Urteil. `uebung` dient der Anleitung, `pruefung` der Auswahl von Modell und Stufe.
 
+Seit dem 1.1.2027 enthalten die Sätze drei Fälle mit demselben Kurs bei einem anderen Anbieter (Plan 0101, Nachtrag 3), deshalb sind die Zahlen dahinter größer. In den ersten vier Zeilen dieses Tages stand das Gegenstück noch ohne Angabe, zu welchem Angebot es gehört.
+
 ## Gegenprobe an echten Seiten (2026-12-30)
 
 90 Angebote von 37 Seiten von 24 Anbietern (Region Nürnberg/Fürth), wie der Leser sie gelesen hat: 25 Seiten aus den Trockenläufen der Pflege, 12 Seiten aus dem Katalog, deren Angebote im Bestand ausgeblendet waren. Das Soll legte ein eigener Prüfer fest, bevor der Richter lief: 47 `neu`, 42 etwas anderes, 1 offen. Die Seiten liegen nicht im Repo. CLI 2.1.358, je drei Läufe.

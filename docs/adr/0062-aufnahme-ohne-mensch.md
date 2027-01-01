@@ -45,3 +45,11 @@ Trockenlauf der Pflege am 2026-12-31 mit den Angeboten von 138 Anbietern in vier
 - Hat die Seite des Anbieters selbst eine veraltete Angabe, folgt ihr der Richter. Andere Quellen, die der Katalog nicht kennt, zieht er nicht heran.
 - Das Issue „Pflege …“ ist eine Nachricht, keine Aufgabe.
 - Das Entdecken neuer Anbieter bleibt vorerst beim Start von Hand (Plan 0098, Etappe 3).
+
+## Nachtrag (2027-01-01, Plan 0101, Nachtrag 3): `fremd` heißt auch „steht schon bei einem anderen Anbieter“
+
+Bisher hieß `fremd`, dass die Seite einen anderen Veranstalter nennt. Die Pflege hängte so 13 Kurse eines Trägers an, die längst bei einem anderen standen, denn keine der Seiten verriet den zweiten. Jetzt sucht Code zu jedem neuen Angebot solche anderer Anbieter mit gleichem Titel und gleichem Beginn und legt sie dem Richter vor. Ist es derselbe Kurs, lautet das Urteil `fremd`.
+
+- Das gilt nur für Neues. Punkt 4 bleibt: Was die App zeigt, fällt nicht, weil ein anderer es auch anbietet.
+- So ein `fremd` hängt am anderen Kurs, nicht an einer Frist: Hat der andere Anbieter ihn nicht mehr, wird neu gefragt.
+- Code allein entscheidet nicht. „Eltern-Kind-Turnen“, mittwochs 16 Uhr, gibt es in mehreren Vereinen.

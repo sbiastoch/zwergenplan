@@ -300,6 +300,18 @@ gh workflow run discover.yml --ref <branch> -f lauf=entdecken -f modus=trocken -
 3. `pnpm verify` und die Branch-CI sind grün.
 4. Zwei Trockenläufe für Fürth melden „Lauf gültig: ja“, und keiner der 21 steht auf „nicht bewertet“; sonst wird der Lauf wiederholt. Jedes „nicht gefunden“ ist nach Name und Ort gegen „Verworfen“, „Klärfälle“ und „Vorfilter“ geprüft, denn der Bericht vergleicht nur Adressen (Christkönig Fürth hat drei Websites). Das Ergebnis je Anbieter, auch aus den alten Läufen, steht hier.
 
+**Ergebnis, erster Lauf** ([53119715387](https://github.com/sbiastoch/zwergenplan/actions/runs/53119715387), 1.1.2027, 208 Minuten, gültig): 12 der 21 hätte das heutige Entdecken selbst aufgenommen, 5 blieben als Klärfall liegen, 4 nannte keine Quelle. Der Ertrag der zwölf entspricht dem der Handeinträge (95 %).
+
+| Ausgang | Anbieter |
+|---|---|
+| aufgenommen (12) | `sofa-stein`, `familienzentrum-zirndorf`, `musikschule-zirndorf`, `bibertbad-babyschwimmen`, `tsv-stein-1875`, `asv-veitsbronn-siegelsdorf`, `kath-st-johannes-oberasbach`, `kath-christkoenig-fuerth`, `montessori-kita-fuerth-krabbelgruppe`, `diakonie-fuerth` (6 von 14 Terminen), `bella-und-familie`, `ev-st-katharina-seukendorf` |
+| Klärfall (5) | `vhs-zirndorf` (hielt der Code für eine Dublette der Kirchengemeinde Zirndorf: ähnlicher Name, 100 m), `vhs-suedlicher-landkreis-fuerth` (Hinweis über 200 Zeichen), `vhs-veitsbronn` (Semesterpause, neues Programm ab 28.1.), `bauchherzfamilie` (kein Termin, 41 Adressen noch ungelesen), `ev-st-matthaeus-vach` (Bot-Schutz) |
+| nicht gefunden (4) | `asv-fuerth-eltern-kind-turnen`, `cvjm-zirndorf-eltern-kind-gruppe`, `koki-landkreis-fuerth`, `tsv-sack-eltern-kind-turnen`; nach Name und Ort auch nicht unter Verworfen, Klärfällen und Vorfilter |
+
+Dazu nähme der Lauf 17 weitere auf. Der Bericht meldet davon 0 als doppelt, **sechs sind es aber**, denn sie stehen unter anderem Namen im Katalog: die vhs Fürth und die Gemeinden St. Lorenz Oberasbach, Veitsbronn, St. Michael, Heilig Geist und St. Johannis Burgfarrnbach. Die übrigen elf kennt der Katalog nicht, darunter fünf Sportvereine, zwei Schwimmschulen und die Gemeinden Stadeln und Maria-Magdalena. Was daraus folgt, steht in Plan 0106, „Ergebnis des Trockenlaufs“.
+
+Der Lauf belegt auch Abnahme 3 aus Nachtrag 1. Der zweite folgt wie geplant.
+
 ### Review zu Nachtrag 2 (2027-01-01) – Verdict: Freigabe mit Änderungen
 
 - **Übernommen:** M1 (alte Messungen genannt, zwei Läufe), M2 (Abgleich nach Name und Ort), M3 (nur gültige Läufe zählen), M4 (Startbefehl mit IDs, Ergebnis hier), m1 (Vorsorge, Test mit Klärfall), m2 (Grenze genannt), m3 (Start nach dem Nachtlauf, ein Lauf für beide Abnahmen), m5 (Überschrift, keine Zeile für `evals/results.md`, eigene Meldungen, eigenes Laufverzeichnis), m6 (Doku).
@@ -311,37 +323,66 @@ gh workflow run discover.yml --ref <branch> -f lauf=entdecken -f modus=trocken -
 
 **Änderung.**
 
-1. `twinsOf` (`lib/admission-input.ts`) sucht zu jedem neu gelesenen Event Angebote anderer Anbieter des Netzes mit gleichem Kerntitel (`sameCoreTitle`) **und** einem gleichen Beginn. Ausgenommen sind nur Paare, deren Orte beide eine Lage haben und über 100 m auseinanderliegen. Gefundene Orte zählen mit ihrer Lage.
-2. Der Richter bekommt sie in einem eigenen Abschnitt „Gleicher Titel und gleicher Beginn bei anderen Anbietern“. Dort steht auch, was daraus folgt: Ist es dasselbe Angebot, ist das gelesene `fremd`, auch wenn die Seite keinen anderen Veranstalter nennt; an einem anderen Ort ist es ein eigenes. Beide Instanzen sehen ihn.
-3. Ohne solche Gegenstücke fehlt der Abschnitt, und die Nachricht ist Zeichen für Zeichen die von heute. Die Messungen in `evals/aufnahme.md` gelten dafür weiter, `ADMISSION_EPOCH` und die Anleitungen bleiben.
-4. Verglichen wird mit dem Vorstand **und** mit dem, was derselbe Lauf bei anderen Anbietern schon aufnahm (Pflege: angehängt, Nachtlauf: neu). Zwei Beweise, die im selben Augenblick laufen, können sich verpassen; das bleibt.
-5. **Was schon in der App steht, bekommt den Abschnitt nicht.** So verdrängt ein Gegenstück nur Neues. Zwei gezeigte Fassungen desselben Kurses können sich nicht gegenseitig herausnehmen, es fehlt also nie beides.
+1. **Suche:** `twinsOf` (`lib/admission-input.ts`) findet zu einem neu gelesenen Event Angebote anderer Anbieter des Netzes mit gleichem Kerntitel (`sameCoreTitle`, gegen den zuletzt gelesenen Titel) **und** einem gleichen Beginn. Ausgenommen sind nur Paare, deren Orte beide eine Lage haben und über 100 m auseinanderliegen. Gefundene Orte zählen mit ihrer Lage.
+2. **Frage:** Der Richter bekommt sie in einem eigenen Abschnitt „Gleicher Titel und gleicher Beginn bei anderen Anbietern“. Jeder Eintrag nennt in `zu` die gelesenen Angebote, denen er gleicht. Dort steht auch, was daraus folgt: Ist es dasselbe Angebot, ist das gelesene `fremd`, auch wenn die Seite keinen anderen Veranstalter nennt; an einem anderen Ort ist es ein eigenes. Beide Instanzen sehen den Abschnitt.
+3. **Ohne Gegenstück** fehlt der Abschnitt, und die Nachricht ist Zeichen für Zeichen die von heute. Die Messungen in `evals/aufnahme.md` gelten dafür weiter, `ADMISSION_EPOCH` und die Anleitungen bleiben.
+4. **Verglichen wird mit heute.** Im Nachtlauf ist das der Build des ganzen Netzes über den heutigen Stand, auch für Anbieter ohne Richterseiten, dazu alles, was der Richter in dieser Nacht schon aufnahm. Der Build kostet 2 bis 5 Sekunden und läuft nur, wenn ein Urteil fällig ist. Wartet ein Anbieter selbst noch auf ein Urteil, zählt auch sein Vorstand. In der Pflege ist es der Vorstand und alles, was der Lauf bis zum Urteil anhängte. Nicht verglichen wird mit strittigen Angeboten (ADR 0067) und mit heute zurückgenommenen, denn sie können verschwinden.
+5. **Was schon in der App steht, hat kein Gegenstück.** So verdrängt ein fremder Kurs nur Neues. Zwei gezeigte Fassungen können sich nicht gegenseitig herausnehmen, es fehlt also nie beides.
+6. **Ein `fremd` gilt nur, solange es den anderen Kurs gibt.** Das Urteil merkt sich dessen ID in `against`. Fehlt sie in einer Nacht, ist das Urteil fällig (`dueEvents`, Grund `gegenstueck`), und der Kurs kommt in die App. Ohne gemerktes Gegenstück gelten wie bisher 90 Tage.
+7. **Pflege, rotes Gate:** Scheitert der Anhang eines Anbieters an G1, gelten auch die Seiten als nicht geprüft, die seinetwegen abgelehnt wurden, gleich in welcher Gruppe. Sonst ruhten sie acht Wochen, und der Kurs stünde nirgends.
 
-Das Urteil bleibt beim Richter, Code verwirft nichts. Ein `fremd` gilt wie bisher 90 Tage, dann fragt der Lauf neu (`REFUSED_DAYS`). Verschwindet die andere Fassung vorher, fehlt der Kurs bis dahin. Meist ist er dann auch wirklich abgesagt.
+Das Urteil bleibt beim Richter, Code verwirft nichts.
 
-**Zuerst geplant war** ein größerer Umkreis unter `N` samt der gefundenen Orte. Das Review fand darin drei Fehler: Der Auftrag sagt nicht, was ein gleicher Kurs unter `N` bedeutet, „in der Nähe“ stimmte nicht mehr, und im Nachtlauf hätten beide Fassungen verschwinden können.
+**Zuerst geplant waren** ein größerer Umkreis unter `N` und danach ein Abschnitt für die ganze Nachricht. Beides haben die Reviews verworfen (unten).
 
 **Gemessen am Stand vom 1.1.2027, ohne Modell:** Alle 13 Dubletten der Diakonie haben ihr Gegenstück, die neun übrigen Events ihrer Seiten haben keines. Von den 2.513 gelesenen Events aller Netze (ohne die Diakonie) haben 46 ein Gegenstück. 16 davon sind nur deshalb dabei, weil die Diakonie-Kurse noch im Bestand standen. Weitere 14 sehen nach echten Dubletten im Bestand aus (Café Niko, nappydancers in Oldenburg, FenKid und Musikalische Früherziehung in Nürnberg; `docs/ideas.md`). Die übrigen 16 sind verschiedene Kurse mit offenem Ort, vor allem „Eltern-Kind-Turnen“ mehrerer Vereine.
 
 **Messung des Richters.** Neue erfundene Fälle: `uebung/familienzentren-uebersicht` (die Seite schweigt zum Veranstalter), `pruefung/turnverein-gutenfeld` (gleicher Titel und Beginn, anderer Verein: muss `neu` werden) und `pruefung/familienhaus-sonnenweg` (beides auf einer Seite). `zweite-gezeigt` lässt sie aus, denn diese Frage gibt es im Betrieb nicht. Gemessen wird in Actions über `spike-cli.yml` mit der neuen Eingabe `messung`, auf dem Branch und mit dem Zugang der Nachtläufe:
 
 ```
-gh workflow run spike-cli.yml --ref <branch> -f messung=uebung,pruefung,pruefung,zweite-unklar
+gh workflow run spike-cli.yml --ref <branch> -f messung=uebung,uebung,pruefung,pruefung,zweite-unklar,zweite-unklar
 ```
 
-Dazu ein Trockenlauf der Pflege nur für die Diakonie, mit dem Katalogstand vor der Korrektur: Die acht Seiten sind dort noch unbekannt, der Lauf stellt also den echten Fall nach.
+Die Eingabe kennt auch `extraktion`. Das misst den Lese-Prompt aus Plan 0101, Stufe 5, dem noch eine Zeile in `evals/results.md` fehlt, und gehört nicht zu dieser Regel.
 
-**Nicht-Ziele.** Keine Prüfung des Bestands auf alte Dubletten (`docs/ideas.md`). Keine Änderung an `neighborIds` und der Reihenfolge der Beweise.
+**Feldtest.** Trockenlauf der Pflege nur für die Diakonie, auf einem Branch **vor** der Korrektur des Katalogs (`b2170ce0`). Ihre Seiten sind dort noch unbekannt, der Lauf stellt also den echten Fall nach:
 
-**Dateien.** `scripts/pipeline/lib/admission.ts`, `lib/admission-input.ts`, `lib/admission-cases.ts`, `io/admission-step.ts`, `io/admission-eval.ts`, `io/pflege.ts`, `evals/aufnahme/`, `.github/workflows/spike-cli.yml`, `docs/architecture.md`, Tests.
+```
+gh workflow run discover.yml --ref <branch> -f lauf=pflege -f modus=trocken -f netz=vrr -f only=ev-familienzentren-diakonie-duesseldorf
+```
+
+**Nicht-Ziele.**
+
+- Keine Prüfung des Bestands auf alte Dubletten (`docs/ideas.md`).
+- Keine Änderung an `neighborIds` und der Reihenfolge der Beweise. Zwei Beweise, die im selben Augenblick geurteilt werden, können sich verpassen.
+- Seiten ohne `auto` sieht der Richter nicht, dort fällt ein gemeinsamer Kurs weiter nicht auf.
+- Titel, in denen der Name des Hauses steht („Krabbelgruppe Kreuzkirche“), gelten nicht als gleich.
+- Lehnt die Pflege eine Seite ganz ab, ruht sie acht Wochen, auch wenn das Gegenstück vorher verschwindet.
+
+**Dateien.** `scripts/pipeline/lib/{admission,admission-input,admission-cases,ruling,verdicts,raw,pflege,red-lines}.ts`, `io/{admission-step,admission-eval,pflege}.ts`, `cli.ts`, `evals/aufnahme/`, `.github/workflows/spike-cli.yml`, ADR 0062, `docs/architecture.md`, Tests. Das Format von `data/raw` bleibt, `against` gab es schon.
 
 **Abnahme.**
 1. Test: `twinsOf` bei gleichem und verschiedenem Ort, mit und ohne Lage; anderer Titel oder anderer Beginn zählt nicht.
-2. Test: Ohne Gegenstück ist die Nachricht unverändert.
-3. Test: Im Pflegelauf und im Nachtlauf sieht der Richter das Gegenstück zu Neuem, zu Gezeigtem nicht.
-4. Messung: An den drei neuen Fällen nichts falsch aufgenommen und nichts übersehen, in zwei Läufen; die übrigen Fälle wie bisher.
-5. Trockenlauf: Keiner der 13 Kurse der efa würde angehängt, „Familienzeit“ und „Elterncafé“ sind nicht als `fremd` abgelehnt.
-6. `pnpm verify` und Branch-CI grün.
+2. Test: Ohne Gegenstück ist die Nachricht unverändert; mit Gegenstück nennt `zu` das richtige Angebot.
+3. Test: Im Pflegelauf und im Nachtlauf sieht der Richter das Gegenstück zu Neuem, zu Gezeigtem nicht. Im Nachtlauf auch, wenn der andere Anbieter keine Richterseite hat und den Kurs erst heute nennt; strittige zählen nicht.
+4. Test: Verschwindet das Gegenstück, kommt der Kurs in die App. Scheitert in der Pflege der Anhang des ersten Hauses, ruht die Seite des zweiten nicht, auch in einer anderen Gruppe.
+5. Messung: An den drei neuen Fällen nichts falsch aufgenommen und nichts übersehen, in zwei Läufen; die übrigen Fälle wie bisher.
+6. Feldtest: Jede Seite der Diakonie, die der Lauf findet, ist bewiesen. Jeder der 13 Kurse der efa darauf ist `fremd` und nennt den Kurs der efa, „Familienzeit“ und „Elterncafé“ sind es nicht.
+7. `pnpm verify` und Branch-CI grün.
+
+### Reviews zu Nachtrag 3 (2027-01-01)
+
+**Plan-Review, Runde 1 – Verdict: Überarbeiten.** Der größere Umkreis unter `N` ist verworfen: Der Auftrag sagt nicht, was ein gleicher Kurs unter `N` bedeutet, „in der Nähe“ stimmte nicht mehr, und im Nachtlauf hätten beide Fassungen verschwinden können. Ersetzt durch den eigenen Abschnitt.
+
+**Plan-Review, Runde 2 – Verdict: Freigabe mit Änderungen,** kein Blocker. Alles übernommen:
+
+- M1: Vergleich mit heute statt mit dem Vorstand, sonst blieben beide Fassungen eines am selben Tag neuen Kurses stehen und ein heute gestrichener Kurs verdrängte noch seinen Zwilling (Punkt 4 und 6).
+- M2: `zu` je Gegenstück, sonst stand der Abschnitt auch neben Gezeigtem (Punkt 2).
+- M3: Rückgabe über Gruppen hinweg (Punkt 7).
+- M4, M5: Feldtest mit festem Befehl und Maß, Tests nach Abnahme 3 und 4.
+- Minor: Messbefehl, gelesener Titel, Umfang, Ort des Angehängten, Grund für die unveränderte `ADMISSION_EPOCH`, `extraktion`.
+
+**Architektur-Review – Verdict: Nacharbeit nötig,** kein Blocker. M1 und M2 wie im Plan-Review. Minor, alle übernommen: `careParticipants` zählt eine gestörte erste Nacht nicht als gelesen; `redLines` als eigene Funktion mit Test; der SIGKILL-Test in `heavy.test.ts` läuft ohne Wächter; `spike-cli.yml` prüft alle Namen vorab und sichert die Zeilen auch nach dem Zeitlimit; Doku und ADR 0062.
 
 ## Architektur-Review zu beiden Nachträgen (2027-01-01) – Verdict: Nacharbeit nötig, kein Blocker
 
