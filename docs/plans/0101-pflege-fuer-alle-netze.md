@@ -134,6 +134,90 @@ In Fürth kam dazu, dass das Entdecken zuletzt im Oktober 2026 live lief: 16 zur
 
 Nicht übernommen: Treffs, deren Zeiten nur im Familien-Navigator stehen (städtische Familienzentren in Düsseldorf). Dessen Texte und Termine nutzen wir nicht (Plan 0042, N1 und N2).
 
+## Nachtrag 1 (2027-01-01): Kirchengemeinden aller Dekanate
+
+**Befund.** Die meisten evangelischen Gemeinden tragen ihre Krabbelgruppen in evangelische-termine.de ein. Der Adapter `evtermine` fragt dort je Stichwort nur das Dekanat Nürnberg ab (`region: 507`). Ein Abgleich aller Kleinkindtermine dort mit dem Katalog ergab:
+
+- Die Stadt und der Landkreis Fürth haben ein eigenes Dekanat (503). Dreizehn Gemeinden mit Krabbel- und Eltern-Kind-Gruppen oder Minigottesdiensten fehlen ganz. Keine ev. Gemeinde in Fürth steht im Katalog.
+- Auch drei Gemeinden der Stadt Nürnberg fehlen: Großgründlach gehört zum Dekanat Erlangen (502), Katzwang und Kornburg zu Schwabach (509).
+- Je Stichwort holt der Adapter höchstens 1000 Termine und blättert nicht. „eltern-kind“ und „mutter-kind“ liefern über diese Dekanate mehr als 2500, denn die Suche findet auch jedes „Kind“. Was danach kommt, fehlt ohne Meldung.
+- Das Entdecken fragt nur Sammelkalender der eigenen Region. Alle drei stehen unter `nuernberg`, also bekam Fürth nie einen Fund aus ihnen.
+- Gemeinden ohne Website im Kalender übergeht das Entdecken. In Fürth sind das Maria Magdalena, St. Johannis, Oberasbach, Langenzenn und Puschendorf.
+
+**Entscheidungen**
+
+- **E7 – Vier Dekanate:** Die Stichwort-Abfragen gehen mit `region=507,503,502,509`. Wilhermsdorf gehört zu einem fünften (506, Neustadt an der Aisch), liegt aber außerhalb der bbox. Die Kommaliste hat der Dienst im Test angenommen: Die Antwort enthält Termine aller genannten Dekanate. Die Abfragen je bekannter Gemeinde (`vid`) laufen ohne `region`, sonst fände der Nachtlauf eine Gemeinde eines anderen Dekanats nicht.
+- **E8 – Blättern bis zum Ende:** `pageID` zählt hoch, bis eine Seite nichts Neues mehr bringt. Eine kürzere Seite beendet es nicht, denn liefert der Dienst eines Tages höchstens 500 je Seite, fehlte der Rest wieder ohne Meldung. Der Preis ist eine Abfrage mehr je Stichwort. Eine weitere Obergrenze gibt es nicht (Plan 0102).
+- **E9 – Ort oder Sitz:** Die Dekanate reichen über unser Gebiet hinaus. Gefiltert wird wie bisher nach dem Ort des Termins (`isInOurArea`). Fehlt er, zählt jetzt der Sitz der Gemeinde (`_user_CITY`, `_user_ZIP`); bisher kam ein Termin ohne Ort immer durch, was bei einem Dekanat kaum schadete. Nennt der Kalender eine Stadt ohne Postleitzahl, gilt die Ortsliste `OUR_TOWNS`. Die Anschrift eines Kandidaten nennt ohne Straße wenigstens Postleitzahl und Ort.
+- **E10 – Sammelkalender des ganzen Netzes:** Das Entdecken einer Region fragt alle Sammelkalender ihres Netzes und bekommt daraus nur, was nach der Postleitzahl bei ihr stattfindet (`regionOfCode`). Was keine nennt, geht an die Region, bei der ein Kalender im Katalog steht. So bewertet Fürth nicht noch einmal, was Nürnberg gehört. Die Region des Eintrags folgt wie bisher aus seinen Orten (`entryRegion`).
+- **E11 – Gemeinde ohne Website:** Fund-Adresse ist dann ihre Seite im Kalender, `https://www.evangelische-termine.de/veranstaltungen?vid=<vid>&itemsPerPage=100`; von selbst zeigte sie nur 20 Termine. Die Seite nennt keine Anschrift, deshalb stehen Ort und Anschrift des Termins in der Begründung des Funds, die das Bewerten liest. Im Kalender erkennt das Entdecken eine Gemeinde allein an ihrer `vid` (`identityOf`): gleiche `vid` heißt bekannt, auch mit anderem Pfad (`ical?vid=…`), und die Regel „gleicher Host, ähnlicher Name“ gilt dort nicht. Sonst hielte es St. Johannis in Fürth für St. Johannis in Nürnberg. Das gilt für Katalog, `abgelehnt`, zurückgestellte und Klärfälle.
+- **E12 – Die Gemeinden kommen gleich von Hand in den Katalog**, mit `coveredBy: et-dekanat-nuernberg`. Ihre Termine liefert dann allein der Adapter, der ihre `vid` ganz abfragt.
+  - *Verworfen: zusätzlich die Website der Gemeinde als Terminseite.* Zwei Quellen für dieselbe Gruppe ergeben im Bestand doppelte Angebote (Melanchthonkirche, CVJM Gostenhof, St. Jobst und St. Johannis, geprüft am 1.1.2027). Die Websites der dreizehn Gemeinden nennen keine Gruppe im Gebiet, die nicht auch im Kalender steht; gelesen wurden Katzwang, Kornburg, Großgründlach, St. Michael, Heilig Geist, St. Paul, Stein, Veitsbronn und Zirndorf, die übrigen haben keine oder antworteten nicht.
+  - *Zwei Einträge brauchen einen Hinweis ans Modell:* In Zirndorf steht eine Gruppe im Kalender, die nur für Bewohner einer Unterkunft ist, in Ammerndorf die Gruppen aus Großhabersdorf. Der `hint` einer Programmseite erreichte das Modell bei `coveredBy` bisher nie, denn für Kandidaten strich `unitExcerpt` alle Seitenhinweise. Bei `coveredBy` sind die Kandidaten die einzige Quelle, also gelten dort jetzt die Hinweise der Kalenderseite. Kein früherer Eintrag mit `coveredBy` hat einen, deshalb liest die Änderung nichts neu. *Verworfen: `availability.how` oder der `hint` eines Orts.* Beides käme an, beschreibt aber etwas anderes.
+  - *Folge:* An der Pflege nimmt ein Anbieter mit `coveredBy` nicht teil. Eine Gruppe, die eine Gemeinde künftig nur auf ihrer Website nennt, fehlt dann. Das gilt schon für die heutigen Einträge und steht in `docs/ideas.md`.
+- **E13 – Auch das Entdecken setzt `coveredBy`:** Stehen alle Terminseiten eines neuen Anbieters im Kalender der Gemeinden, trägt der Eintrag bei der Aufnahme `coveredBy` auf den evtermine-Kalender seines Netzes (`coveredByCalendar`). Sonst läse der Nachtlauf die Kalenderseite und bekäme dieselben Termine noch einmal als Kandidaten. Bewiesen wird der Ertrag vorher an der Kalenderseite. Der erste Nachtlauf ersetzt deren Lesung durch die Kandidaten.
+- **E14 – Ausfälle stehen im Bericht:** Der Bericht des Entdeckens nennt unter „Hinweise“, welcher Kalender oder welche Abfrage ausfiel. Die Regionen eines Netzes teilen sich einen Abruf.
+
+| Gemeinde | `vid` | Im Katalog |
+|---|---|---|
+| Großgründlach, St. Laurentius | 1141 | `ev-grossgruendlach` |
+| Katzwang | 996 | `ev-katzwang` |
+| Kornburg | 995 | `ev-kornburg` |
+| Ammerndorf und Großhabersdorf | 820 | `ev-ammerndorf-grosshabersdorf`, nur Ammerndorf |
+| Oberasbach | 3338 | `ev-oberasbach` |
+| Fürth, Heilig Geist | 803 | `ev-heilig-geist-fuerth` |
+| Fürth, St. Johannis (Burgfarrnbach) | 813 | `ev-st-johannis-burgfarrnbach` |
+| Fürth, St. Michael | 796 | `ev-st-michael-fuerth` |
+| Fürth, St. Paul | 817 | `ev-st-paul-fuerth` |
+| Obermichelbach | 829 | `ev-obermichelbach` |
+| Stein, Martin Luther | 832 | `ev-stein-martin-luther` |
+| Veitsbronn | 828 | `ev-veitsbronn` |
+| Zirndorf, St. Rochus | 830 | `ev-zirndorf-st-rochus` |
+| Langenzenn | 821 | nein: außerhalb von `FUERTH_BBOX` (ADR 0029) |
+| Puschendorf | 825 | nein: außerhalb von `FUERTH_BBOX` (ADR 0029) |
+| Fürth, Maria Magdalena | 802 | nein: Der Kalender nennt jeden Freitag eine Krabbelgruppe, auch an Neujahr, die Website sagt, dass zurzeit keine stattfindet. Gesperrt in `data/discover/fuerth.json` (`abgelehnt`, nur diese Adresse) |
+
+Den Westen des Landkreises aufzunehmen braucht eine größere bbox und ein neues ADR (`docs/ideas.md`, „Westlichen Landkreis Fürth aufnehmen“). Mit Langenzenn, Puschendorf und Großhabersdorf gibt es dafür jetzt drei Gemeinden mit laufenden Gruppen.
+
+**Andere Städte.** Drei weitere Landeskirchen betreiben dieselbe Software unter eigener Adresse. Geprüft am 1.1.2027 mit denselben Stichwörtern:
+
+- Düsseldorf (`termine.ekir.de`): keine Gruppe für Kinder unter 3.
+- Potsdam (`www.ekbo-termine.de`): die Krabbelgruppe am Pfingstberg, die der Katalog hat, und das Baby-Kirchen-Lieder-Singen in Groß Glienicke, das fehlt und von Hand dazukommt.
+- Oldenburg (`termine.kirche-oldenburg.de`): vor allem die Kurse der Ev. Familien-Bildungsstätte, die der Nachtlauf von deren Website liest.
+
+Den Adapter dafür auf mehrere Adressen zu erweitern lohnt sich für ein einziges fehlendes Angebot nicht.
+
+**Umsetzung:** `scripts/pipeline/lib/sources/evtermine.ts` (`evtermineQueries`, `allPages`, `parishCalendar`), `io/sources.ts`, `lib/our-area.ts` (`regionOfCode`), `lib/units.ts` (`unitExcerpt`), `lib/discover.ts` (`identityOf`, `isTwin`, `aggregatorFinds`, `coveredByCalendar`, `prefilter`, `matchesProvider`), `io/discover.ts`. Tests: Blättern samt Wiederholung, Abfragen, Sitz statt Ort, Fund ohne Website, gleicher Kirchenname, gleiche `vid` mit anderem Pfad, Kalender des Netzes und nur ein Abruf, Ausfälle im Bericht, Zuteilung nach Postleitzahl, `coveredBy` bei der Aufnahme, Hinweis der Kalenderseite. Dazu die dreizehn Katalogeinträge aus der Tabelle, die Sperre für `vid` 802 und Name und Notiz des Sammelkalenders (die ID bleibt).
+
+**Gemessen** mit dem neuen Code (damals noch mit dem Dekanat 506) gegen den Dienst am 1.1.2027: 103 Sekunden für 49 Abfragen, keine Warnung, 97 Kandidaten. Alle dreizehn Gemeinden bekommen ihre Termine. Übrig bleiben neun Funde: drei für Nürnberg, sechs für Fürth, keiner doppelt. Darunter sind Häuser ohne Gruppe für Kleinkinder (Kino, Stadtakademie); die verwirft wie bisher das Bewerten. Langenzenn, Puschendorf und Roßtal liegen außerhalb der bbox, Maria Magdalena fällt über `abgelehnt` weg.
+
+**Risiko.** Mehr Abfragen und mehr Seiten heißt: Öfter scheitert eine davon. Der Adapter gilt dann als teilweise ausgefallen, und alle Anbieter, die an ihm hängen, behalten in dieser Nacht ihren Stand (`adapterFailure`). Verloren geht nichts, nur kommen ihre neuen Termine eine Nacht später. Die nächste Nacht fragt neu.
+
+**Abnahme**
+
+1. `pnpm verify` grün, `/arch-review` ohne Blocker, CI auf dem Branch grün. Geräte-Specs trifft die Änderung keine (`node scripts/e2e-select.ts`); die beiden Smoke-Specs, die `data/discover/` auswählt, fährt die CI.
+2. Die Änderung trifft den Abruf (`lib/sources/`). Nach Plan 0104, Stufe 5, Schritt (d) bekommt sie vor `main` beides, auf dem Branch für `vgn`: den Abrufvergleich (`modus=vergleich`) und den vollen Schattenlauf (`modus=trocken`, `neu_lesen=alle`). Erwartet: Im Vergleich ändert sich nur die Einheit `kandidaten`, und der Schattenlauf verliert keine ID, deren Ursache diese Änderung ist. Im Schattenlauf fehlen die nicht öffentliche Spielgruppe in Zirndorf und die Gruppen in Großhabersdorf (E12).
+3. Ein Trockenlauf des Entdeckens für Fürth auf dem Branch: Kein Fund aus Nürnberg wird bewertet, keine der dreizehn Gemeinden und nicht Maria Magdalena. Das Ergebnis kommt hierher.
+4. Nach `main`: Nachtlauf `vgn` mit `only` auf die dreizehn Gemeinden. Jede zeigt mindestens ein Angebot, und keine andere ID geht verloren. Jedes neue Angebot wird einmal mit dem Kalender verglichen: Ort, Tag, Uhrzeit, Alter und ob es öffentlich ist. Die Tabelle dazu kommt hierher.
+
+**Rückweg:** Code und Katalog gehen zusammen zurück. Ohne die Abfragen dieses Nachtrags bekämen die Gemeinden außerhalb des Dekanats Nürnberg keine Termine mehr, und die Hinweise aus E12 kämen nicht an. `id` und `publicId` der dreizehn Einträge kommen dann nach `abgelehnt`, damit sie nie neu vergeben werden.
+
+### Review zu Nachtrag 1, Runde 1 (2027-01-01) – Verdict: Überarbeiten
+
+- **B1, übernommen:** Maria Magdalena wäre über ihre Kalenderseite wieder aufgenommen worden. Gesperrt über `abgelehnt`.
+- **M1, übernommen:** Die Kalenderseite zeigte nur 20 Termine und keine Anschrift (E11). Dazu ein Trockenlauf des Entdeckens (Abnahme 3).
+- **M2, abgelehnt:** Gemeinden mit eigener Website sollten deren Seite statt `coveredBy` bekommen. Zwei Quellen für dieselbe Gruppe haben im Bestand nachweislich doppelte Angebote erzeugt, und die gelesenen Websites nennen keine zusätzliche Gruppe im Gebiet (E12). Übernommen ist die Tabelle der Gemeinden.
+- **M3, M4, M5, übernommen:** Vergleich über die `vid` (E11), Zuteilung nach Postleitzahl (E10), Abrufvergleich und Schattenlauf (Abnahme 2).
+- **Minor, alle übernommen:** Ende des Blätterns (E8), Ortsliste ohne Postleitzahl (E9), Risiko, `matchesProvider` mit derselben Regel, Doku.
+
+### Review zu Nachtrag 1, Runde 2 (2027-01-01) – Verdict: Überarbeiten
+
+- **B1, übernommen:** Die Hinweise an den Kalenderseiten von Zirndorf und Ammerndorf erreichten das Modell nicht. Behoben in `unitExcerpt`, belegt wird es im Schattenlauf (E12, Abnahme 2).
+- **M1, übernommen:** Vom Entdecken aufgenommene Gemeinden ohne Website wären doppelt gelesen worden (E13).
+- **M2, übernommen:** Jedes neue Angebot wird mit dem Kalender verglichen (Abnahme 4).
+- **M3, übernommen:** Der Rückweg widersprach sich.
+- **Minor, alle übernommen:** Ausfälle im Bericht und ein Abruf je Netz (E14), Dekanat 506 gestrichen (E7), Ende der Sperre für `vid` 802 als Restpunkt in `docs/ideas.md`, „dreizehn Einträge“ klargestellt, Auswahl der E2E-Specs genannt (Abnahme 1).
+
 ## Review (2026-12-31) – Verdict: Freigabe mit Änderungen
 
 Keine Blocker.

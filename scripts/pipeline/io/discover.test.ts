@@ -234,7 +234,7 @@ function deps(f: Fakes): DiscoverDeps {
     geocoder: fakeGeocoder(f.geocode),
     extractor: fakeExtractor(f.empty),
     fetchInputs: fakeFetchInputs,
-    aggregatorCandidates: async () => [],
+    aggregatorCandidates: async () => ({ candidates: [], warnings: [] }),
     sourceFinds: f.sources ?? (async () => ({ finds: [], treffer: 0, hints: [] })),
     freeDays: async () => ({}),
   };
@@ -395,6 +395,21 @@ describe("runDiscover (Plan 0032, E7)", () => {
     });
     expect(r.regions[0]?.adopted.map((a) => a.id)).toEqual(["krabbelzwerge-gostenhof-2"]);
     expect(r.gateErrors).toBeUndefined();
+  });
+
+  it("die Regionen eines Netzes teilen sich die Sammelkalender, geholt werden sie einmal; der Bericht nennt Ausfälle", async () => {
+    const asked: string[][] = [];
+    const calendars: DiscoverDeps["aggregatorCandidates"] = async (_, aggregators) => {
+      asked.push(aggregators.map((a) => a.id));
+      return { candidates: [], warnings: ["evtermine: HTTP 500"] };
+    };
+    const fakes = { search: { finds: [] } };
+    const r = await run(tempData(), fakes, {
+      regions: ["fuerth", "nuernberg", "duesseldorf"],
+      deps: { ...deps(fakes), aggregatorCandidates: calendars },
+    });
+    expect(asked).toEqual([["sammelkalender-beispiel"], []]);
+    expect(r.regions[0]?.hints).toContain("Sammelkalender unvollständig: evtermine: HTTP 500");
   });
 
   it("zwei Regionen: Fürth zuerst, keine Dublette, abgelehnt gilt über Regionen (Plan 0036, E2/E4)", async () => {

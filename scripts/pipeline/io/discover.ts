@@ -11,7 +11,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
-import { REGIONS, type RegionId } from "../../../src/domain/regions.ts";
+import { inNetwork, type NetworkId, networkOf, REGIONS, type RegionId } from "../../../src/domain/regions.ts";
 import type { Anbieter, Provider } from "../../../src/domain/schema.ts";
 import { addMonths } from "../../../src/domain/time.ts";
 import { HORIZON_MONTHS } from "../lib/build-offers.ts";
@@ -23,6 +23,7 @@ import {
   abortOf,
   aggregatorFinds,
   assessResponseSchema,
+  coveredByCalendar,
   type DiscoverReport,
   directoryFinds,
   dryRunCatalogIssues,
@@ -136,12 +137,8 @@ export interface DiscoverDeps {
   }): Geocoder;
   extractor: Extractor;
   fetchInputs: typeof fetchInputs;
-  /** Kandidaten der Sammelkalender (Adapter) dieser Region */
-  aggregatorCandidates(
-    catalog: readonly Provider[],
-    aggregators: readonly Provider[],
-    today: string,
-  ): Promise<Candidate[]>;
+  /** Kandidaten der Sammelkalender (Adapter) eines Netzes */
+  aggregatorCandidates: typeof fetchAggregatorCandidates;
   /**
    * Plattform-Quelle der Region (`fetchPlatformSource` aus `io/discover-sources.ts`, Plan 0050, E2); wirft bei Ausfall.
    * `signal` bricht den Abruf ab (Arch-Review S4, Minor 7)
@@ -271,25 +268,28 @@ export function createDiscoverModel(
 }
 
 /**
- * Kandidaten der Sammelkalender einer Region über ihre Adapter (`io/sources.ts`, Fenster wie im Nachtlauf). Ein
- * ausgefallener Adapter kostet nur seine Kandidaten; der Grund steht im Log.
+ * Kandidaten der Sammelkalender über ihre Adapter (`io/sources.ts`, Fenster wie im Nachtlauf). Ein ausgefallener Adapter
+ * kostet nur seine Kandidaten, eine ausgefallene Abfrage nur ihre; `warnings` nennt beides.
  */
 export async function fetchAggregatorCandidates(
   catalog: readonly Provider[],
   aggregators: readonly Provider[],
   today: string,
-): Promise<Candidate[]> {
+): Promise<{ candidates: Candidate[]; warnings: string[] }> {
   const { von, bis } = placeholderWindow(today);
-  const results = await Promise.allSettled(
+  const results = await Promise.all(
     aggregators.flatMap((a) =>
-      a.role === "aggregator" ? [fetchSource(a.adapter, von, bis, { vids: anbieterVids(catalog, a.id) })] : [],
+      a.role === "aggregator"
+        ? [
+            fetchSource(a.adapter, von, bis, { vids: anbieterVids(catalog, a.id) }).catch((e: unknown) => ({
+              candidates: [],
+              warnings: [`${a.adapter}: ${reasonOf(e)}`],
+            })),
+          ]
+        : [],
     ),
   );
-  return results.flatMap((r) => {
-    if (r.status === "fulfilled") return r.value.candidates;
-    console.error(`✗ Sammelkalender: ${reasonOf(r.reason)}`);
-    return [];
-  });
+  return { candidates: results.flatMap((r) => r.candidates), warnings: results.flatMap((r) => r.warnings) };
 }
 
 const reasonOf = (e: unknown) => (e instanceof Error ? e.message.split("\n")[0] : String(e))?.slice(0, 200) ?? "";
@@ -387,6 +387,8 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
   const regions: RegionReport[] = [];
   const states: DiscoverState[] = [];
   const csvRows: Array<{ region: RegionId; calls: CallRecord[]; adopted: number }> = [];
+  /** je Netz nur einmal geholt: Die Regionen eines Netzes teilen sich die Kalender */
+  const fromCalendars = new Map<NetworkId, ReturnType<typeof fetchAggregatorCandidates>>();
 
   for (const [i, region] of o.regions.entries()) {
     // Jede Region bekommt gleich viel Zeit; was eine übrig lässt, kommt den nächsten zugute
@@ -435,16 +437,18 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
     const finds: Find[] = usesSource(region, "klaerfall") ? [...klaerfallFinds(state, o.today)] : [];
     if (usesSource(region, "sammelkalender"))
       try {
-        const fromAggregators = aggregatorFinds(
-          await o.deps.aggregatorCandidates(
-            catalog,
-            inRegion.filter((p) => p.role === "aggregator"),
-            o.today,
-          ),
-          catalog,
-        );
+        // die des ganzen Netzes: Der Kalender der Gemeinden steht bei Nürnberg und führt auch Fürth
+        const network = networkOf(region);
+        const calendars = inNetwork(catalog, network).filter((p) => p.role === "aggregator");
+        const fetched = fromCalendars.get(network) ?? o.deps.aggregatorCandidates(catalog, calendars, o.today);
+        fromCalendars.set(network, fetched);
+        const { candidates, warnings } = await fetched;
+        const fromAggregators = aggregatorFinds(candidates, catalog, {
+          region,
+          isHome: calendars.some((p) => p.region === region),
+        });
         finds.push(...fromAggregators.finds);
-        report.hints.push(...fromAggregators.hints);
+        report.hints.push(...fromAggregators.hints, ...warnings.map((w) => `Sammelkalender unvollständig: ${w}`));
       } catch (e) {
         report.hints.push(`Sammelkalender nicht abrufbar: ${reasonOf(e)}`);
       }
@@ -796,6 +800,7 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
           proof = final;
         }
         const ok = proof;
+        entry = coveredByCalendar(entry, catalog);
 
         // 8. seriell aufnehmen: Katalog, Rohdaten, im Modus live Commit (G1, G2, G4); vorher erneut Vorfilter und
         // Dublette, denn parallel geprüfte Kandidaten können inzwischen aufgenommen sein

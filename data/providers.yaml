@@ -3456,17 +3456,369 @@
     - Tagesansicht zeigt auch Folgetage – ein Aufruf je ~3 Tage genügt; Altersangaben fehlen meist (über Stadtkalender/Veranstalter gegenprüfen).
     - "[curt.de/termine/84/tag/2026-10-10/21] Tagesansicht: /termine/84/tag/YYYY-MM-DD/21/ (21 = Rubrik FAMILIE; ohne /21/ = alle). Ein Aufruf pro Tag; Detailseiten /termine/84/termin/<id>/"
     - Sammelkalender ohne Abfrage-Adapter, deshalb seit Plan 0031 ein Verzeichnis (Quelle für die Katalogpflege)
+- id: ev-grossgruendlach
+  publicId: t6scw82a
+  role: anbieter
+  region: nuernberg
+  name: Ev. St. Laurentius Großgründlach – Krabbelgruppe & PEKiP
+  url: https://www.grossgruendlach-evangelisch.de
+  age:
+    minMonths: 0
+    maxMonths: 36
+  programme:
+    - url: https://www.evangelische-termine.de/ical?vid=1141
+      kind: ical
+      use: termine
+  availability:
+    shown: nein
+    system: evangelische-termine.de
+  verified: 2027-01-01
+  coveredBy: et-dekanat-nuernberg
+  notes:
+    - Dekanat Erlangen; Krabbelgruppe montags, PEKiP freitags
+  venues:
+    - id: ev-grossgruendlach
+      name: Ev. Gemeindezentrum St. Laurentius
+      address: Großgründlacher Hauptstraße 35, 90427 Nürnberg
+      geo: { lat: 49.529469, lon: 11.010880 }
+      hint: Miniclub-Raum im 1. Obergeschoss
+
+- id: ev-katzwang
+  publicId: g1irao67
+  role: anbieter
+  region: nuernberg
+  name: Ev. Kirchengemeinde Katzwang – Krabbelgruppe
+  url: https://www.kadiwo-evangelisch.de
+  age:
+    minMonths: 0
+    maxMonths: 36
+  programme:
+    - url: https://www.evangelische-termine.de/ical?vid=996
+      kind: ical
+      use: termine
+  availability:
+    shown: nein
+    system: evangelische-termine.de
+  verified: 2027-01-01
+  coveredBy: et-dekanat-nuernberg
+  notes:
+    - Dekanat Schwabach; Krabbelgruppe dienstags
+  venues:
+    - id: ev-katzwang
+      name: Gemeindehaus Weiherhauser Straße
+      address: Weiherhauser Straße 13, 90455 Nürnberg
+      district: Katzwang
+      geo: { lat: 49.356089, lon: 11.056026 }
+      hint: Saal 2
+
+- id: ev-kornburg
+  publicId: rk15e3nj
+  role: anbieter
+  region: nuernberg
+  name: Ev. Kirchengemeinde Kornburg – Krabbelzwerge
+  url: http://www.kornburg.com
+  age:
+    minMonths: 0
+    maxMonths: 36
+  programme:
+    - url: https://www.evangelische-termine.de/ical?vid=995
+      kind: ical
+      use: termine
+  availability:
+    shown: nein
+    system: evangelische-termine.de
+  verified: 2027-01-01
+  coveredBy: et-dekanat-nuernberg
+  notes:
+    - Dekanat Schwabach; Krabbelzwerge mittwochs, nicht in den Ferien
+  venues:
+    - id: ev-kornburg
+      name: Ev. Gemeindehaus Kornburg
+      address: Am Schlossgraben 1, 90455 Nürnberg
+      geo: { lat: 49.355480, lon: 11.097880 }
+
+- id: ev-ammerndorf-grosshabersdorf
+  publicId: sqcg4tei
+  role: anbieter
+  region: fuerth
+  name: Ev. Kirchengemeinde Ammerndorf – Krabbelgruppe
+  url: https://www.ammerndorf-grosshabersdorf-evangelisch.de
+  age:
+    minMonths: 0
+    maxMonths: 36
+  programme:
+    - url: https://www.evangelische-termine.de/ical?vid=820
+      kind: ical
+      use: termine
+      hint: Termine in Großhabersdorf weglassen, der Ort liegt außerhalb des Gebiets der App
+  availability:
+    shown: nein
+    system: evangelische-termine.de
+  verified: 2027-01-01
+  coveredBy: et-dekanat-nuernberg
+  notes:
+    - Dekanat Fürth; Krabbelgruppe montags in Ammerndorf. Die Lage ist die der Straße, der Geocoder kennt die Hausnummer nicht
+  venues:
+    - id: ev-ammerndorf-grosshabersdorf
+      name: Gemeindezentrum Ammerndorf
+      address: Rothenburger Straße 41, 90614 Ammerndorf
+      geo: { lat: 49.421280, lon: 10.854963 }
+
+- id: ev-oberasbach
+  publicId: lfexi0rp
+  role: anbieter
+  region: fuerth
+  name: Ev. Pfarrei Oberasbach – Krabbel- & Eltern-Kind-Gruppe
+  url: https://www.evangelische-termine.de/veranstaltungen?vid=3338
+  age:
+    minMonths: 0
+    maxMonths: 36
+  programme:
+    - url: https://www.evangelische-termine.de/ical?vid=3338
+      kind: ical
+      use: termine
+  availability:
+    shown: nein
+    system: evangelische-termine.de
+  verified: 2027-01-01
+  coveredBy: et-dekanat-nuernberg
+  notes:
+    - Dekanat Fürth; der Kalender nennt das Gemeindehaus St. Stephanus auch mit der Anschrift Friedhofstraße 4
+  venues:
+    - id: ev-oberasbach
+      name: Gemeindehaus St. Markus
+      address: Markusweg 2, 90522 Oberasbach
+      geo: { lat: 49.432774, lon: 10.970701 }
+      hint: Krabbelgruppe mittwochs
+    - id: ev-oberasbach-st-stephanus
+      name: Gemeindehaus St. Stephanus
+      address: St.-Stephanus-Straße 2, 90522 Oberasbach
+      geo: { lat: 49.421545, lon: 10.984845 }
+      hint: Eltern-Kind-Gruppe donnerstags im großen Saal, Krabbelgottesdienst
+
+- id: ev-heilig-geist-fuerth
+  publicId: tjm9vusa
+  role: anbieter
+  region: fuerth
+  name: Ev. Heilig-Geist-Kirche Fürth – Krabbelgruppe
+  url: https://www.heilig-geist-fuerth.de/leben/kinder-und-familien
+  age:
+    minMonths: 6
+    maxMonths: 36
+  programme:
+    - url: https://www.evangelische-termine.de/ical?vid=803
+      kind: ical
+      use: termine
+  availability:
+    shown: nein
+    system: evangelische-termine.de
+  verified: 2027-01-01
+  coveredBy: et-dekanat-nuernberg
+  notes:
+    - Krabbelgruppe mittwochs für Kinder von 6 Monaten bis 3 Jahren, im Januar 2027 auf der Website der Gemeinde bestätigt
+  venues:
+    - id: ev-heilig-geist-fuerth
+      name: Gemeindezentrum Heilig Geist
+      address: Max-Planck-Straße 15, 90766 Fürth
+      geo: { lat: 49.479540, lon: 10.954620 }
+      hint: Kleiner Saal
+
+- id: ev-st-johannis-burgfarrnbach
+  publicId: 3vwn37mi
+  role: anbieter
+  region: fuerth
+  name: Ev. St. Johannis Burgfarrnbach – Krabbelgruppe & Minigottesdienst
+  url: https://www.evangelische-termine.de/veranstaltungen?vid=813
+  age:
+    minMonths: 0
+    maxMonths: 36
+  programme:
+    - url: https://www.evangelische-termine.de/ical?vid=813
+      kind: ical
+      use: termine
+  availability:
+    shown: nein
+    system: evangelische-termine.de
+  verified: 2027-01-01
+  coveredBy: et-dekanat-nuernberg
+  notes:
+    - Dekanat Fürth; Krabbelgruppe montags. Die Lage ist die des Nachbarhauses Nr. 474 (Mesnerhaus) laut Kalender
+  venues:
+    - id: ev-st-johannis-burgfarrnbach
+      name: Gemeindehaus St. Johannis
+      address: Würzburger Straße 472, 90768 Fürth
+      geo: { lat: 49.488118, lon: 10.926127 }
+
+- id: ev-st-michael-fuerth
+  publicId: 9ewlwukx
+  role: anbieter
+  region: fuerth
+  name: Ev. St. Michael Fürth – Miniclub & Minigottesdienst
+  url: https://www.stmichael-fuerth.de/miniclub
+  age:
+    minMonths: 0
+    maxMonths: 36
+  programme:
+    - url: https://www.evangelische-termine.de/ical?vid=796
+      kind: ical
+      use: termine
+  availability:
+    shown: nein
+    system: evangelische-termine.de
+  verified: 2027-01-01
+  coveredBy: et-dekanat-nuernberg
+  notes:
+    - Dekanat Fürth; die Website nennt für den Miniclub 9 bis 11 Uhr, der Kalender 9:30 bis 11 Uhr
+  venues:
+    - id: ev-st-michael-fuerth
+      name: Gemeindehaus „Grüne Scheune“
+      address: Kirchenplatz 7, 90762 Fürth
+      geo: { lat: 49.480059, lon: 10.988603 }
+      hint: Miniclub donnerstags, bei schönem Wetter auch am Spielplatz
+
+- id: ev-st-paul-fuerth
+  publicId: pharhmol
+  role: anbieter
+  region: fuerth
+  name: Ev. St. Paul Fürth – Eltern-Kind-Gruppe
+  url: https://www.sankt-paul.de/aktive-kirche-unsere-gruppen/kinder-jugend
+  age:
+    minMonths: 0
+    maxMonths: 36
+  programme:
+    - url: https://www.evangelische-termine.de/ical?vid=817
+      kind: ical
+      use: termine
+  availability:
+    shown: nein
+    system: evangelische-termine.de
+  verified: 2027-01-01
+  coveredBy: et-dekanat-nuernberg
+  notes:
+    - Dekanat Fürth; laut Kalender ab Ende Januar 2027 montags statt donnerstags
+  venues:
+    - id: ev-st-paul-fuerth
+      name: Gemeindehaus St. Paul
+      address: Dr.-Martin-Luther-Platz 1, 90763 Fürth
+      geo: { lat: 49.466455, lon: 10.991907 }
+      hint: Jugendraum
+
+- id: ev-obermichelbach
+  publicId: e87gm34e
+  role: anbieter
+  region: fuerth
+  name: Ev. Heilig-Geist-Kirche Obermichelbach – Minigottesdienst
+  url: http://www.obermichelbach.net
+  age:
+    minMonths: 0
+    maxMonths: 60
+  programme:
+    - url: https://www.evangelische-termine.de/ical?vid=829
+      kind: ical
+      use: termine
+  availability:
+    shown: nein
+    system: evangelische-termine.de
+  verified: 2027-01-01
+  coveredBy: et-dekanat-nuernberg
+  notes:
+    - Dekanat Fürth; drei Minigottesdienste im Jahr
+  venues:
+    - id: ev-obermichelbach
+      name: Ev. Heilig-Geist-Kirche
+      address: Burgstallstraße 12, 90587 Obermichelbach
+      geo: { lat: 49.531487, lon: 10.908568 }
+
+- id: ev-stein-martin-luther
+  publicId: iw6mfew4
+  role: anbieter
+  region: fuerth
+  name: Ev. Martin-Luther-Kirche Stein – Eltern-Kind-Gruppe
+  url: https://stein-martin-luther.net/krabbelgruppen/
+  age:
+    minMonths: 0
+    maxMonths: 36
+  programme:
+    - url: https://www.evangelische-termine.de/ical?vid=832
+      kind: ical
+      use: termine
+  availability:
+    shown: nein
+    system: evangelische-termine.de
+  verified: 2027-01-01
+  coveredBy: et-dekanat-nuernberg
+  notes:
+    - Dekanat Fürth; Eltern-Kind-Gruppe freitags
+  venues:
+    - id: ev-stein-martin-luther
+      name: Gemeindehaus Martin-Luther
+      address: Martin-Luther-Platz 3, 90547 Stein
+      geo: { lat: 49.414268, lon: 11.014731 }
+
+- id: ev-veitsbronn
+  publicId: ev0x3227
+  role: anbieter
+  region: fuerth
+  name: Ev. St. Veit Veitsbronn – Krabbelgruppe
+  url: https://veitsbronn-evangelisch.de
+  age:
+    minMonths: 0
+    maxMonths: 36
+  programme:
+    - url: https://www.evangelische-termine.de/ical?vid=828
+      kind: ical
+      use: termine
+  availability:
+    shown: nein
+    system: evangelische-termine.de
+  verified: 2027-01-01
+  coveredBy: et-dekanat-nuernberg
+  notes:
+    - Dekanat Fürth; Krabbelgruppe montags, auf der Website der Gemeinde bestätigt
+  venues:
+    - id: ev-veitsbronn
+      name: Ev. Gemeindehaus Veitsbronn
+      address: Am Schelmengraben 21a, 90587 Veitsbronn
+      geo: { lat: 49.512594, lon: 10.887784 }
+
+- id: ev-zirndorf-st-rochus
+  publicId: hx843i3g
+  role: anbieter
+  region: fuerth
+  name: Ev. St. Rochus Zirndorf – Turnen für Kinder ab 1
+  url: https://www.zirndorf-evangelisch.de
+  age:
+    minMonths: 12
+    maxMonths: 36
+  programme:
+    - url: https://www.evangelische-termine.de/ical?vid=830
+      kind: ical
+      use: termine
+      hint: Die Spielgruppe für Flüchtlingskinder in der ANKER-Einrichtung ist nicht öffentlich, weglassen
+  availability:
+    shown: nein
+    system: evangelische-termine.de
+  verified: 2027-01-01
+  coveredBy: et-dekanat-nuernberg
+  notes:
+    - Dekanat Fürth; Turnen donnerstags
+  venues:
+    - id: ev-zirndorf-st-rochus
+      name: Gemeindehaus Zirndorf
+      address: Pfarrhof 3, 90513 Zirndorf
+      geo: { lat: 49.442424, lon: 10.956008 }
+
 - id: et-dekanat-nuernberg
   role: aggregator
   region: nuernberg
-  name: Evangelische Termine – Dekanat Nürnberg (alle ev. Gemeinden, Aggregator)
+  name: Evangelische Termine – Dekanate Nürnberg, Fürth und Nachbarn (alle ev. Gemeinden, Aggregator)
   url: https://www.feb-nuernberg.de/service/veranstaltungskalender/eltern-kind-gruppen
   programme:
-    - url: https://www.evangelische-termine.de/json?region=507&highlight=all&itemsPerPage=2500&q=krabbel
+    - url: https://www.evangelische-termine.de/json?region=507,503,502,509,506&highlight=all&itemsPerPage=1000&q=krabbel
       kind: json-api
       use: termine
-      hint: enthält auch Röthenbach/Schwaig/Heroldsberg – nach _place_CITY filtern
-    - url: https://www.evangelische-termine.de/ical?region=507&highlight=all&q=krabbel
+      hint: enthält auch Orte außerhalb (Schwaig, Erlangen, Schwabach) – nach _place_CITY filtern
+    - url: https://www.evangelische-termine.de/ical?region=507,503,502,509,506&highlight=all&q=krabbel
       kind: ical
       use: termine
     - url: https://www.feb-nuernberg.de/service/veranstaltungskalender/eltern-kind-gruppen
@@ -3480,8 +3832,8 @@
   notes:
     - "Aggregator, kein Einzelanbieter. Für den Skill die effizienteste Quelle: ein JSON-Abruf deckt alle ev. Krabbel-/Miniclub-Gruppen der Stadt ab. Wöchentliche Gruppen sind als Einzeltermine je Woche eingetragen (inkl. Ferienpausen). Neues Tag 'krabbelgottesdienst' vorgeschlagen: Mini-/Krabbel-/Kleinkindergottesdienste (0-6 J. mit Eltern) sind ein typisches kirchliches Format, das in keine bestehende Kategorie passt."
     - "Sitz: eckstein, Burgstraße 1-3, 90403 Nürnberg"
-    - "[evangelische-termine.de/json?…] region=507 = Dekanat Nürnberg (enthält auch Röthenbach/Schwaig/Heroldsberg – nach _place_CITY filtern). highlight=all ist Pflicht, sonst nur Highlights. Max. ~2500-3000 Einträge pro Seite, pageID=2.. für mehr. q= ist ODER-Suche über Wörter (mehrwortige Suchen liefern zu viel) und durchsucht Titel+Beschreibung. Sinnvolle Einzel-Suchwörter: krabbel, miniclub, mini-club, mutter-kind, eltern-kind, musikzwerge, minigottesdienst, minikirche, familiencafé. Felder: START, END, _event_TITLE, SUBTITLE, _event_LONG_DESCRIPTION, _place_NAME/_place_STREET_NR/_place_ZIP/_place_CITY, _user_ID (=vid), _user_REALNAME, _user_URL, _event_LINK"
-    - "[evangelische-termine.de/ical?region=507&highlight=all&q=krabbel] gleicher Filter als iCal; per vid: https://www.evangelische-termine.de/ical?vid=<vid>"
+    - "[evangelische-termine.de/json?…] region: 507 Dekanat Nürnberg, 503 Fürth, 502 Erlangen (mit Großgründlach), 509 Schwabach (mit Katzwang, Kornburg), 506 Neustadt an der Aisch (mit Wilhermsdorf); mehrere mit Komma. Sie reichen über unser Gebiet hinaus, also nach _place_CITY filtern. highlight=all ist Pflicht, sonst nur Highlights. Max. ~2500-3000 Einträge pro Seite, pageID=2.. für mehr. q= ist ODER-Suche über Wörter (mehrwortige Suchen liefern zu viel) und durchsucht Titel+Beschreibung. Sinnvolle Einzel-Suchwörter: krabbel, miniclub, mini-club, mutter-kind, eltern-kind, musikzwerge, minigottesdienst, minikirche, familiencafé. Felder: START, END, _event_TITLE, SUBTITLE, _event_LONG_DESCRIPTION, _place_NAME/_place_STREET_NR/_place_ZIP/_place_CITY, _user_ID (=vid), _user_REALNAME, _user_URL, _event_LINK"
+    - "[evangelische-termine.de/ical?region=…&highlight=all&q=krabbel] gleicher Filter als iCal; per vid: https://www.evangelische-termine.de/ical?vid=<vid>"
     - "[feb-nuernberg.de/…/eltern-kind-gruppen] Übersicht aller Eltern-Kind-Gruppen ev. Gemeinden (Forum Erwachsenenbildung, speist sich aus ET), 2 Seiten (Pagination-Link 'nächste'), Wochentag/Uhrzeit/Ort/Kontakt"
   adapter: evtermine
 - id: frankenkids-eventkalender
@@ -5658,7 +6010,7 @@
     - url: https://www.sfd.de/vereinssport/turnen/
       kind: html
       use: termine
-      hint: Nur Gruppen, an denen Kinder unter 3 teilnehmen, also Eltern-Kind-Turnen (2–4 Jahre) und Spiel und Bewegung (2,5–5 Jahre). Alle anderen weglassen. Wochenregel ausrollen.
+      hint: Vier Gruppen aufnehmen – montags Spiel und Bewegung (2,5–5 Jahre), dienstags zweimal und mittwochs einmal Eltern-Kind-Turnen (2–4 Jahre). Alle Gruppen ab 3 Jahren weglassen. Wochenregel ausrollen
   availability:
     shown: nein
     how: Anmeldung beim Verein, ein Elternteil muss Mitglied sein

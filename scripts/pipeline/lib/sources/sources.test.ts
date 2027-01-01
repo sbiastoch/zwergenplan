@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { Candidate, plainText } from "../candidate.ts";
-import { EvtermineResponse, normalizeEvtermine } from "./evtermine.ts";
+import { allPages, EvtermineResponse, evtermineQueries, normalizeEvtermine } from "./evtermine.ts";
 import { FrankenkidsPage, normalizeFrankenkids } from "./frankenkids.ts";
 import { normalizeStadtVk, StadtVkResponse } from "./stadt-vk.ts";
 
@@ -131,6 +131,48 @@ describe("evangelische-termine (Snapshot „krabbel“)", () => {
       TO,
     );
     expect(out.map((c) => c.title).sort()).toEqual(["Miniclub boxdorf", "Miniclub feld", "Miniclub fuerth"]);
+  });
+
+  it("ohne Ort am Termin zählt der Sitz der Gemeinde", () => {
+    const first = entries.find((e) => e.MODE !== "jeweils");
+    if (!first) throw new Error("Snapshot leer");
+    const of = (ID: string, _user_CITY: string | null, _user_ZIP: string | null) => ({
+      ...first,
+      ID,
+      _event_TITLE: `Miniclub ${ID}`,
+      _place_CITY: "",
+      _place_ZIP: "",
+      _user_CITY,
+      _user_ZIP,
+    });
+    const out = normalizeEvtermine(
+      [of("langenzenn", "Langenzenn", "90579"), of("erlangen", "Erlangen", "91054"), of("unbekannt", null, null)],
+      FROM,
+      TO,
+    );
+    expect(out.map((c) => c.title).sort()).toEqual(["Miniclub langenzenn", "Miniclub unbekannt"]);
+  });
+
+  it("fragt Stichwörter in allen Dekanaten unseres Gebiets ab, bekannte Gemeinden ohne Dekanat", () => {
+    const queries = evtermineQueries(["995"]);
+    expect(queries.at(-1)).toEqual({ vid: "995" });
+    const regions = new Set(queries.slice(0, -1).map((q) => q["region"]));
+    expect(regions).toEqual(new Set(["507,503,502,509"]));
+  });
+
+  it("holt jede Ergebnisseite und endet, wenn der Server eine wiederholt", async () => {
+    const [entry] = entries;
+    if (!entry) throw new Error("Snapshot leer");
+    const all = Array.from({ length: 2300 }, (_, i) => ({ Veranstaltung: { ...entry, ID: String(i) } }));
+    const asked: number[] = [];
+    const paged = await allPages(async ({ itemsPerPage, pageID }) => {
+      asked.push(pageID);
+      return all.slice((pageID - 1) * itemsPerPage, pageID * itemsPerPage);
+    });
+    expect(paged).toHaveLength(2300);
+    expect(asked).toEqual([1, 2, 3, 4]);
+    const repeated = await allPages(async ({ itemsPerPage }) => all.slice(0, itemsPerPage));
+    expect(repeated).toHaveLength(1000);
   });
 
   it("filtert Orte außerhalb Nürnbergs, Warteliste und abschaltbaren Relevanzfilter", () => {

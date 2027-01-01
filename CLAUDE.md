@@ -46,7 +46,7 @@ Der Diff bestimmt die Stufe. `pnpm verify`, der pre-commit-Hook und das Stop-Gat
 - **Stufe C**: alles andere, auch Unbekanntes. Es läuft `check:fast` (Typen, Biome, Architektur, Daten, Vitest, knip, Schema-Drift, Doku), etwa 7 s.
 - Das Stop-Gate prüft einen Inhalt (Tree-ID) nur einmal: Ist er in den letzten 12 h grün geprüft, auch in einem anderen Worktree oder vor einem Commit, läuft nichts. Ein Zeitlimit zählt als Rot.
 
-E2E läuft lokal **gezielt**. Die CI fährt auf Branches die gewählten Specs und auf `main` vor jedem Deploy mit Code die volle Suite, etwa 10 Minuten (ADR 0023; reine Datenstände: ADR 0045):
+E2E läuft lokal **gezielt**. Die CI fährt auf Branches die gewählten Specs und auf `main` vor jedem Deploy mit Code die volle Suite, mit Deploy etwa 12 Minuten (ADR 0023; reine Datenstände: ADR 0045):
 
 | Änderung | E2E lokal |
 |---|---|

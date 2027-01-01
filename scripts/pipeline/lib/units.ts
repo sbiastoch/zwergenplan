@@ -82,11 +82,14 @@ export function unitsOf(
  * Katalogauszug einer Einheit für Nachricht und Vergleich (E3, Nachtrag 1): der Eintrag ohne `notes`; `programme` nennt
  * alle Seiten außer `use: info` und `blocked`, `hint` und `detail` aber nur bei den Seiten der Einheit (eigene Seite und
  * Beilagen), bei `kandidaten` bei keiner. So liest eine geänderte `hint` nur ihre Einheit neu; eine neue oder gestrichene
- * Seite ändert den Auszug aller Einheiten (bewusst, Review 3, M3).
+ * Seite ändert den Auszug aller Einheiten (bewusst, Review 3, M3). Bei `coveredBy` sind die Kandidaten die Quelle selbst:
+ * Ihre Hinweise stehen an der Kalenderseite und kämen sonst nirgends an (Plan 0101, Nachtrag 1).
  * Kein gültiger Katalogeintrag: Bei `coveredBy` kann `programme` leer sein. Geprüft wird gegen den vollen Eintrag.
  */
 export function unitExcerpt<P extends MergedAnbieter>(p: P, unit: UnitDef): Omit<P, "notes"> {
-  const own = new Set([...(unit.own === undefined ? [] : [unit.own]), ...unit.beilagen]);
+  const own = new Set(
+    p.coveredBy ? p.programme.keys() : [...(unit.own === undefined ? [] : [unit.own]), ...unit.beilagen],
+  );
   const { notes: _notes, ...rest } = p;
   const programme = p.programme.flatMap((g, i) => {
     if (!active(g)) return [];

@@ -12,6 +12,7 @@ import { validateDataset } from "../../../src/domain/dataset.ts";
 import { haversineMeters, inBounds } from "../../../src/domain/geo.ts";
 import { nextPublicId, SHORT_ID_PATTERN, slug } from "../../../src/domain/ids.ts";
 import {
+  inNetwork,
   networkOf,
   REGIONS,
   type RegionId,
@@ -21,6 +22,7 @@ import {
 } from "../../../src/domain/regions.ts";
 import { type Anbieter, type Offer, type Provider, Provider as ProviderSchema } from "../../../src/domain/schema.ts";
 import { addDays, berlinIsoDate, formatGermanDate } from "../../../src/domain/time.ts";
+import { vidsIn } from "../../../src/domain/vid.ts";
 import { normalizeAddress } from "./address.ts";
 import type { Candidate } from "./candidate.ts";
 import { catalogDiff } from "./catalog-diff.ts";
@@ -43,10 +45,12 @@ import {
 import type { CallRecord } from "./extract.ts";
 import { fitIssueList } from "./github-text.ts";
 import { matchCandidate } from "./match.ts";
+import { regionOfCode } from "./our-area.ts";
 import { isRelevant, joinWordBreaks } from "./relevance.ts";
 import { costSection } from "./report.ts";
 import { geocoderLine } from "./shared-hosts.ts";
 import { ratio } from "./similar.ts";
+import { parishCalendar } from "./sources/evtermine.ts";
 import { hostOf, normalizeUrl, parseUrl } from "./url.ts";
 
 /** Wiedervorlage eines Kandidaten ohne Ertrag (E7.6): 8 Wochen */
@@ -69,6 +73,21 @@ export interface Find {
 }
 
 const urlsOf = (p: Provider): string[] => [p.url, ...p.programme.map((g) => g.url)];
+
+/**
+ * Woran eine Adresse wiedererkannt wird. Im Kalender der Gemeinden zählt allein die Gemeinde: `ical?vid=566` und
+ * `veranstaltungen?vid=566` sind dieselbe, und den Host teilen sich alle
+ */
+const identityOf = (url: string): string | undefined => {
+  const [vid] = vidsIn([url]);
+  return vid === undefined ? normalizeUrl(url) : `vid=${vid}`;
+};
+/** Gleicher Host und ähnlicher Name. Im Kalender der Gemeinden nicht: St. Johannis gibt es in Nürnberg und in Fürth */
+const isTwin = (find: Pick<Find, "name" | "url">, p: Provider): boolean => {
+  const host = hostOf(find.url);
+  if (host === undefined || vidsIn([find.url]).length > 0) return false;
+  return urlsOf(p).some((u) => hostOf(u) === host) && similarName(find.name, p.name);
+};
 
 /** gleicher oder ähnlicher Name (einer enthält den anderen, oder Ähnlichkeit ≥ NAME_RATIO) */
 export function similarName(a: string, b: string): boolean {
@@ -102,17 +121,14 @@ export function prefilter(
 ): { keep: Find[]; dropped: Array<{ find: Find; grund: string; bekannt?: true }> } {
   const abgelehnt = ctx.abgelehnt ?? ctx.state.abgelehnt;
   const byUrl = new Map<string, string>();
-  const byHost = new Map<string, Provider[]>();
   for (const p of ctx.catalog)
     for (const url of urlsOf(p)) {
-      const n = normalizeUrl(url);
+      const n = identityOf(url);
       if (n && !byUrl.has(n)) byUrl.set(n, p.id);
-      const h = hostOf(url);
-      if (h) byHost.set(h, [...new Set([...(byHost.get(h) ?? []), p])]);
     }
   const rejectedUrls = new Map(
     abgelehnt.flatMap((a) => {
-      const n = a.url ? normalizeUrl(a.url) : undefined;
+      const n = a.url ? identityOf(a.url) : undefined;
       return n ? [[n, a.grund] as const] : [];
     }),
   );
@@ -124,14 +140,14 @@ export function prefilter(
   );
   const postponed = new Map(
     ctx.state.zurueckgestellt.flatMap((z) => {
-      const n = normalizeUrl(z.url);
+      const n = identityOf(z.url);
       return n ? [[n, z] as const] : [];
     }),
   );
 
   const suspended = new Map(
     ctx.state.klaerfaelle.flatMap((k) => {
-      const n = normalizeUrl(k.url);
+      const n = identityOf(k.url);
       return n && k.aussetzenBis !== undefined && k.aussetzenBis > ctx.today ? [[n, k.aussetzenBis] as const] : [];
     }),
   );
@@ -140,7 +156,7 @@ export function prefilter(
   const dropped: Array<{ find: Find; grund: string; bekannt?: true }> = [];
   const seen = new Set<string>();
   for (const find of finds) {
-    const n = normalizeUrl(find.url);
+    const n = identityOf(find.url);
     const host = hostOf(find.url);
     if (!n || !host) {
       dropped.push({ find, grund: "keine gültige Web-Adresse" });
@@ -152,7 +168,7 @@ export function prefilter(
     // bekannt: ein offener Klärfall mit dieser URL endet damit (Plan 0050, E5)
     const dropKnown = (grund: string) => dropped.push({ find, grund, bekannt: true });
     const known = byUrl.get(n);
-    const twin = (byHost.get(host) ?? []).find((p) => similarName(find.name, p.name));
+    const twin = ctx.catalog.find((p) => isTwin(find, p));
     // ein abgelehnter Host gilt auch für seine Subdomains
     const rejected = rejectedUrls.get(n) ?? [...rejectedHosts].find(([h]) => host === h || host.endsWith(`.${h}`))?.[1];
     const waiting = postponed.get(n);
@@ -183,19 +199,27 @@ export function postpone(state: DiscoverState, find: Find, grund: string, today:
 
 /**
  * Sammelkalender (E7.1): Veranstalter ohne Katalog-Treffer (`lib/match.ts`) mit eigener Website und Baby- oder
- * Kleinkindbezug im Termin. Ohne Website gibt es nichts abzurufen, die Websuche findet sie gegebenenfalls.
+ * Kleinkindbezug im Termin. Ohne Website zählt bei Gemeinden ihre Seite im Kalender (`parishCalendar`); die übrigen
+ * findet gegebenenfalls die Websuche.
  * Hinweise ohne Aktion: Seiten bekannter Anbieter auf deren Host, die der Katalog nicht kennt.
+ *
+ * Ein Kalender reicht über seine Region hinaus: `region` bekommt, was nach der Postleitzahl bei ihr stattfindet. Was
+ * keine nennt, geht an die Region des Kalenders (`isHome`), denn über sie entscheiden am Ende die Orte des Eintrags.
  */
 export function aggregatorFinds(
   candidates: readonly Candidate[],
   catalog: readonly Provider[],
+  { region, isHome }: { region: RegionId; isHome: boolean },
 ): { finds: Find[]; hints: string[] } {
   const finds = new Map<string, Find>();
   const hints = new Set<string>();
   const byId = new Map(catalog.map((p) => [p.id, p] as const));
   for (const c of candidates) {
-    if (c.cancelled || !c.organizerUrl) continue;
-    const n = normalizeUrl(c.organizerUrl);
+    const url = c.organizerUrl || (c.source === "evtermine" && c.organizerId && parishCalendar(c.organizerId));
+    if (c.cancelled || !url) continue;
+    const there = regionOfCode(/\b\d{5}\b/.exec(c.address ?? "")?.[0] ?? "");
+    if (there ? there !== region : !isHome) continue;
+    const n = normalizeUrl(url);
     if (!n) continue;
     const m = matchCandidate(c, catalog);
     if (m.kind === "ok" || m.providerId !== undefined) {
@@ -203,7 +227,7 @@ export function aggregatorFinds(
       if (!p || (p.role === "anbieter" && p.coveredBy)) continue;
       const known = new Set(urlsOf(p).flatMap((u) => normalizeUrl(u) ?? []));
       const hosts = new Set(urlsOf(p).flatMap((u) => hostOf(u) ?? []));
-      const host = hostOf(c.organizerUrl);
+      const host = c.organizerUrl && hostOf(c.organizerUrl);
       // nur Unterseiten: die Startseite eines bekannten Anbieters ist keine neue Programmseite
       if (!known.has(n) && host && hosts.has(host) && n !== host)
         hints.add(`${p.id}: neue Programmseite? ${c.organizerUrl} (aus ${c.source})`);
@@ -212,12 +236,25 @@ export function aggregatorFinds(
     if (finds.has(n) || !isRelevant(c.title, c.subtitle, c.description)) continue;
     finds.set(n, {
       name: c.organizer ?? c.location ?? c.title,
-      url: c.organizerUrl,
-      warum: `Termin „${c.title}“ im Sammelkalender ${c.source}`,
+      url,
+      warum: [`Termin „${c.title}“ im Sammelkalender ${c.source}`, c.location, c.address].filter(Boolean).join(", "),
       quelle: `sammelkalender:${c.source}`,
     });
   }
   return { finds: [...finds.values()], hints: [...hints] };
+}
+
+/**
+ * Stehen alle Terminseiten eines neuen Anbieters im Kalender der Gemeinden, holt sie der Nachtlauf über dessen Adapter.
+ * Ohne `coveredBy` läse er die Kalenderseite und bekäme dieselben Termine als Kandidaten noch einmal.
+ */
+export function coveredByCalendar(entry: Anbieter, catalog: readonly Provider[]): Anbieter {
+  const pages = entry.programme.filter((g) => g.use === "termine").map((g) => g.url);
+  if (vidsIn(pages).length < pages.length) return entry;
+  const calendar = inNetwork(catalog, networkOf(entry.region)).find(
+    (p) => p.role === "aggregator" && p.adapter === "evtermine",
+  );
+  return calendar ? { ...entry, coveredBy: calendar.id } : entry;
 }
 
 /** Website eines Hosts: die letzten zwei Teile (`st-georg.stadtkirche-nuernberg.de` → `stadtkirche-nuernberg.de`) */
@@ -734,10 +771,8 @@ export function hideProviders(
 
 /** Kandidat passt zu einem Anbieter: gleiche URL oder gleicher Host mit ähnlichem Namen (wie der Vorfilter) */
 function matchesProvider(find: Find, p: Provider): boolean {
-  const n = normalizeUrl(find.url);
-  const host = hostOf(find.url);
-  if (n && urlsOf(p).some((u) => normalizeUrl(u) === n)) return true;
-  return host !== undefined && urlsOf(p).some((u) => hostOf(u) === host) && similarName(find.name, p.name);
+  const n = identityOf(find.url);
+  return (n !== undefined && urlsOf(p).some((u) => identityOf(u) === n)) || isTwin(find, p);
 }
 
 /** Aufnahme passt über den Fund oder über den Namen des Eintrags (Funde aus Verzeichnissen heißen oft nur „Kinder & Familie“) */

@@ -172,6 +172,14 @@ describe("unitExcerpt (E3, Nachtrag 1)", () => {
     ]);
   });
 
+  it("coveredBy: Die Hinweise der Kalenderseite gelten für die Kandidaten, denn eine andere Einheit gibt es nicht", () => {
+    const covered = { ...p, coveredBy: "kalender" };
+    const [only, ...more] = unitsOf(covered, { candidates: true, hadKandidaten: false });
+    if (!only) throw new Error("Einheit fehlt");
+    expect(more).toEqual([]);
+    expect(hints(unitExcerpt(covered, only))[0]).toEqual(["a", "Hinweis A"]);
+  });
+
   it("geänderte hint einer anderen Seite ändert den Auszug nicht, eine neue Seite schon", () => {
     if (!a || !b) throw new Error("Einheiten fehlen");
     const changed = anbieter(programme.map((g) => (g.url.endsWith("/b") ? { ...g, hint: "neu" } : g)));
