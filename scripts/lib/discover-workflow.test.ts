@@ -675,8 +675,11 @@ describe("discover.yml: Warteschlange und Sperre des Evals (Plan 0062, Plan 0104
 
   it("alle Daten-Läufe warten in einer Gruppe am Workflow, keiner verdrängt einen anderen; das Eval hat eine eigene", () => {
     const wartend = { queue: "max", "cancel-in-progress": false };
-    expect(workflow.concurrency).toEqual({ group: "${{ inputs.eval && 'entdecken-eval' || 'daten' }}", ...wartend });
-    expect(readWorkflow("nightly.yml").concurrency).toEqual({ group: "daten", ...wartend });
+    expect(workflow.concurrency).toEqual({
+      group: "${{ inputs.eval && 'entdecken-eval' || 'daten-probe' }}",
+      ...wartend,
+    });
+    expect(readWorkflow("nightly.yml").concurrency).toEqual({ group: "daten-probe", ...wartend });
     // mit der Gruppe des Aufrufers wartete die Kette auf sich selbst
     expect(readWorkflow("nightly-netz.yml").concurrency).toBeUndefined();
     for (const job of Object.values(workflow.jobs)) expect(job.concurrency).toBeUndefined();
