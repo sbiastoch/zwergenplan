@@ -4570,28 +4570,17 @@
     - url: https://aquagym-duesseldorf.de/Babyschwimmen/
       kind: html
       use: info
-    - url: https://widget.fitogram.pro/aqua-gym-dusseldorf/?w=/event/3b89012c-9078-4eef-8324-052283cbcf85
-      kind: html
-      render: browser
-      use: termine
-      hint: BABY II (8–16 Monate); Einzeltermine buchbar
-    - url: https://widget.fitogram.pro/aqua-gym-dusseldorf/?w=/event/5e01a2a2-cf4c-4470-932e-cf2d6bb9697f
-      kind: html
-      render: browser
-      use: termine
-      hint: BABY III (17–23 Monate); Einzeltermine buchbar
     - url: https://aquagym-duesseldorf.de/Bambini-Kurse/
       kind: html
       use: termine
       auto: 2027-01-01
   availability:
     shown: unbekannt
-    how: Buchung über fitogram-Widget bzw. Eversports (Cloudflare 403 für Skripte)
-    system: fitogram, Eversports
-  verified: 2026-10-24
+    how: Buchung über Eversports (Cloudflare 403 für Skripte)
+    system: Eversports
+  verified: 2027-01-01
   notes:
-    - "UNGEPRÜFT: Die fitogram-Seiten sind ohne Browser leer (7 KB Gerüst). Ob render: browser Termine liefert, zeigt erst ein Trockenlauf. Fällt er leer aus, auf skipCrawl umstellen."
-    - BABY I (2,5–8 Monate) hat auf der Seite keinen Widget-Link; Eversports-Kalender www.eversports.de/s/aqua-gym-duesseldorf liefert 403.
+    - Die fitogram-Widgets für BABY II und III gibt es nicht mehr (2027-01-01, auch im Browser leer). Die Babykurse haben auf der Seite keine Termine, www.eversports.de/s/aqua-gym-duesseldorf liefert 403; Zeiten nennt nur die Seite der Bambini-Kurse.
     - Eltern-Kind-Schwimmkurs (aquagym-duesseldorf.de/Schwimmschule/ELTERN-KIND-Schwimmkurs/) ohne Altersangabe und ohne Termine, nicht aufgenommen.
     - "[aquagym-duesseldorf.de/Babyschwimmen] Kursbeschreibung BABY I bis III, aktive Zeit 30 bis 35 Minuten"
   venues:
