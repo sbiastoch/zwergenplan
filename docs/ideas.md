@@ -234,6 +234,8 @@ Restpunkte archivierter Pläne (Plan 0027, Etappe 6, Nutzerentscheid 3). Die Ein
   - Gemeindeseite und evangelische-termine.de: `ev-emmaus-gartenstadt` (kvaztgkz, 5hbwjyk6), `ev-st-johannis` (bht8gh03, j8y7grwt).
   - Zweimal aus demselben Gemeindebrief: `ev-st-jobst` (cb43s57n, vovr92z8).
   - Nicht sicher dieselbe Gruppe: `cvjm-gostenhof-miniclub` (d3xdblw2, iykn7j6u), `zoff-harmonie` (wpvpogma, kkef9diy).
+  - Bei zwei Anbietern (Stand 2027-01-01): nappydancers in Oldenburg, montags 15:30 und 16:30, einmal bei der EFB (v0033i0v, sw59rnoq) und einmal bei der Kursleiterin (kvjbe4zk, e0ibhl3v). Nicht sicher dieselbe: die Krabbelgruppe mittwochs in der Nikodemuskirche, 8:45 laut Pfarreibrief (dqt1v9gc) und 9:00 laut evangelische-termine.de (9bo6spmx).
+- **Kalendertage im `hint` erkennen** (Plan 0101): `DATE_LIKE` (`src/domain/schema.ts`) lässt „8. Januar 2027“ durch, obwohl Hinweise kein Datum nennen sollen. Das Muster um „Tag. Monatsname“ erweitern.
 - **Lesefehler, die beim Prüfen der Pflege auffielen** (Plan 0098, ADR 0062, „Messung“): Sie treffen alle Seiten, nicht nur selbst angehängte.
   - **Erfundene Endzeit:** Nennt die Seite nur Beginne (`aqua-gym-duesseldorf`), steht im Angebot trotzdem ein Ende eine Stunde später, auch wenn der nächste Kurs früher anfängt. Besser kein Ende.
   - **Angaben nur auf der Detailseite:** Alter, Preis und Belegung fehlen, wenn die Pflege eine Seite ohne `detail` anhängt (Baby-Spa der Bäder Düsseldorf, Ballschule des Post SV). Bei „Café Kinderwagen“ (`efa-duesseldorf`) nennt sie Beginn und Ende der Staffel, das Angebot läuft bei uns ohne Ende. Die Pflege könnte `detail` selbst setzen.

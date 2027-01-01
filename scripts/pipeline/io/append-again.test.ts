@@ -49,12 +49,12 @@ const message = (id: string, pages: readonly string[]) =>
   ].join("\n");
 
 /** Ein Pflegelauf: hängt zwei Seiten bei „eins“ und eine bei „zwei“ an, dazu Zustand und Kosten */
-function setup() {
+function setup(start = START, ...info: string[]) {
   const origin = tempRepo("zp-again-origin-");
   const work = tempRepo("zp-again-work-");
   repos.push(origin, work);
   write(origin.dir, ".gitattributes", readFileSync(new URL("../../../.gitattributes", import.meta.url), "utf8"));
-  write(origin.dir, "data/providers.yaml", START);
+  write(origin.dir, "data/providers.yaml", start);
   write(origin.dir, "data/kosten.csv", "kopf\nalt\n");
   write(origin.dir, STATE, stateText({}));
   origin.git("add", "-A");
@@ -65,9 +65,10 @@ function setup() {
   work.git("fetch", "-q", "origin");
   work.git("checkout", "-q", "-B", "main", "origin/main");
   const one = [...provider("eins", ["a"]), ...appendedTo("eins", "b"), ...appendedTo("eins", "c")];
-  write(work.dir, "data/providers.yaml", yaml(one, provider("zwei", ["a"])));
+  const two = [...provider("zwei", ["a"]), ...info];
+  write(work.dir, "data/providers.yaml", yaml(one, two));
   work.git("commit", "-qam", message("eins", ["b", "c"]));
-  write(work.dir, "data/providers.yaml", yaml(one, [...provider("zwei", ["a"]), ...appendedTo("zwei", "b")]));
+  write(work.dir, "data/providers.yaml", yaml(one, [...two, ...appendedTo("zwei", "b")]));
   work.git("commit", "-qam", message("zwei", ["b"]));
   write(work.dir, STATE, stateText({ gepflegt: [{ anbieter: "eins", datum: "2026-11-01" }] }));
   write(work.dir, "data/kosten.csv", "kopf\nalt\npflege\n");
@@ -193,6 +194,36 @@ describe("appendAgain (Plan 0104, E7)", () => {
     s.onMain({ "data/providers.yaml": yaml(other, provider("eins", ["a"]), provider("zwei", ["a"])) });
     expect(s.publish().changed).toEqual(["eins"]);
     expect(s.catalog().split(url("zwei", "b"))).toHaveLength(2);
+  });
+
+  describe("Seite, die der Anbieter schon als Info-Seite hat (Plan 0101)", () => {
+    const info = `    - { url: ${url("zwei", "b")}, kind: html, use: info }`;
+    const start = yaml(provider("eins", ["a"]), [...provider("zwei", ["a"]), info]);
+    const two = [...provider("zwei", ["a"]), info];
+
+    it.each([
+      ["ohne Konflikt", {}],
+      ["mit Konflikt", { "data/kosten.csv": "kopf\nalt\nnacht\n" }],
+    ])("kommt als Terminseite an, der Info-Eintrag bleibt (%s)", (_, files) => {
+      const s = setup(start, info);
+      s.onMain({ "docs/notiz.md": "neu\n", ...files });
+      expect(s.publish().changed).toEqual(["eins", "zwei"]);
+      expect(s.catalog()).toContain(yaml([...two, ...appendedTo("zwei", "b")]));
+    });
+
+    it("nahm main sie inzwischen selbst als Terminseite auf, kommt sie nicht doppelt hinein", () => {
+      const s = setup(start, info);
+      const byHand = `    - { url: ${url("zwei", "b")}, kind: html }`;
+      s.onMain({ "data/providers.yaml": yaml(provider("eins", ["a"]), [...two, byHand]) });
+      expect(s.publish().changed).toEqual(["eins"]);
+    });
+
+    it("nahm main sie inzwischen bei einem anderen Anbieter auf, auch nicht", () => {
+      const s = setup(start, info);
+      const other = [...provider("drei", ["a"]), `    - { url: ${url("zwei", "b")}, kind: html }`];
+      s.onMain({ "data/providers.yaml": yaml(other, provider("eins", ["a"]), two) });
+      expect(s.publish().changed).toEqual(["eins"]);
+    });
   });
 
   it("ein Feld im Zustand auf main, das der Code des Laufs nicht kennt, hält ihn nicht auf", () => {

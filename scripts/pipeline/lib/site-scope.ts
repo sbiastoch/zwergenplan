@@ -62,7 +62,7 @@ export interface CrawlScope {
   starts: string[];
   /** Seiten, die den Bereich festlegen (Startseiten und gesperrte Seiten), je mit „geteilt“ */
   anchors: ReadonlyArray<{ url: string; shared: boolean }>;
-  /** normalisierte URLs, die der Katalog schon nennt (alle Einträge) */
+  /** normalisierte URLs, die der Katalog schon nennt, ohne die eigenen Info-Seiten */
   known: ReadonlySet<string>;
   /** URL-Präfixe der Programmseiten von Sammelkalendern (`role: aggregator`), normalisiert */
   aggregatorPrefixes: readonly string[];

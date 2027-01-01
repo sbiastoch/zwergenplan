@@ -26,7 +26,7 @@ const Entries = z.array(
     id: z.string(),
     publicId: z.string().optional(),
     url: z.string().optional(),
-    programme: z.array(z.looseObject({ url: z.string() })).optional(),
+    programme: z.array(z.looseObject({ url: z.string(), use: z.string().optional() })).optional(),
   }),
 );
 type Entries = z.infer<typeof Entries>;
@@ -39,7 +39,13 @@ const catalogAt = (git: Git, ref: string): Entries => {
   return catalog;
 };
 const pagesOf = (catalog: Entries, id: string): Page[] => catalog.find((p) => p.id === id)?.programme ?? [];
-const keysOf = (catalog: Entries) => new Set(catalog.flatMap((p) => (p.programme ?? []).map((g) => seiteKey(g.url))));
+/** ohne die Info-Seiten von `id`: Eine davon hängt die Pflege noch einmal an, als Terminseite */
+const keysOf = (catalog: Entries, id?: string) =>
+  new Set(
+    catalog.flatMap((p) =>
+      (p.programme ?? []).flatMap((g) => (p.id === id && g.use === "info" ? [] : [seiteKey(g.url)])),
+    ),
+  );
 
 const stateFiles = (git: Git, ref: string): string[] =>
   git(["ls-tree", "--name-only", ref, "data/discover/"])
@@ -105,12 +111,12 @@ export function appendAgain(o: { git: Git; root: string; base: string; head: str
   const catalog = catalogAt(git, main);
   const rejections = rejectionsAt(git, main);
   const isRejected = rejectedUrls([...rejections.values()]);
-  const before = keysOf(catalogAt(git, o.base));
-  const now = keysOf(catalog);
-  const isFree = (url: string) => !isRejected(url) && (before.has(seiteKey(url)) || !now.has(seiteKey(url)));
+  const start = catalogAt(git, o.base);
+  const isFree = (url: string, id?: string) =>
+    !isRejected(url) && (keysOf(start, id).has(seiteKey(url)) || !keysOf(catalog, id).has(seiteKey(url)));
   const isWanted = (id: string, { url }: Page) =>
-    isFree(url) &&
-    !pagesOf(catalog, id).some((g) => seiteKey(g.url) === seiteKey(url)) &&
+    isFree(url, id) &&
+    !pagesOf(catalog, id).some((g) => g.use !== "info" && seiteKey(g.url) === seiteKey(url)) &&
     catalog.some((p) => p.id === id && isAppendable(p));
   const reserved = reservedIds([...rejections.values()]);
   const isNew = ({ id, publicId, url, programme = [] }: Entries[number]) =>

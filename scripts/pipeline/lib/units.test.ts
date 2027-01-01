@@ -12,6 +12,7 @@ import {
   duplicateUnitIds,
   KANDIDATEN,
   matchUnits,
+  pageOfUnit,
   type UnitEvents,
   unitExcerpt,
   unitIdOf,
@@ -91,6 +92,15 @@ describe("duplicateUnitIds (E1, data:validate)", () => {
     expect(duplicateUnitIds(dup)).toEqual(["seite:https://example.org/a"]);
     const info = anbieter([page("https://example.org/a"), page("https://example.org/a", { use: "info" })]);
     expect(duplicateUnitIds(info)).toEqual([]);
+  });
+});
+
+describe("pageOfUnit (Plan 0101)", () => {
+  it("findet die Terminseite mit `auto` und `hint`, auch hinter einer Info-Seite mit derselben Adresse", () => {
+    const url = "https://example.org/a";
+    const appended = page(url, { auto: "2026-10-06", hint: "nur mit Baby" });
+    expect(pageOfUnit([page(url, { use: "info" }), appended], `seite:${url}`)).toBe(appended);
+    expect(pageOfUnit([page(url, { use: "info" })], `seite:${url}`)).toBeUndefined();
   });
 });
 

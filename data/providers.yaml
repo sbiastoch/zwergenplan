@@ -1417,7 +1417,7 @@
     - url: https://pfar-rer.de/wp-content/uploads/sites/19/2026/11/Pfarreibrief-Dezember26-Januar27.pdf
       kind: pdf
       use: termine
-      hint: Der Gemeindesaal in der Stuttgarter Straße ist der Saal der Nikodemuskirche; dort findet auch das Café Niko statt
+      hint: Die Räume von Nikodemus sind in der Nikodemuskirche; Café Niko weglassen (eigener Anbieter ev-nikodemus-roethenbach)
       auto: 2026-12-31
   availability:
     shown: nein
@@ -1438,7 +1438,7 @@
     - id: ev-eibach-nikodemus
       name: Nikodemuskirche, Gemeindesaal
       address: Stuttgarter Straße 33, 90449 Nürnberg
-      district: Südwestliche Außenstadt
+      district: Röthenbach bei Schweinau
       geo: { lat: 49.416888, lon: 11.0310907 }
     - id: ev-eibach-waldkrabbelgruppe-bogen-an-der
       name: "Waldkrabbelgruppe: Bogen an der Weiherbrücke im Faberpark/-wald"
@@ -6636,7 +6636,7 @@
     - url: https://www.evangelisch-in-potsdam.de/gemeinden/babelsberg/gemeindeleben/kinder-und-jugendliche
       kind: html
       use: termine
-      hint: Baby-Kirchenliedersingen für Eltern mit Babys bis 18 Monate, ab 8. Januar 2027 im Bethlehemsaal statt in der Friedrichskirche, nicht in den Schulferien
+      hint: Das Baby-Kirchenliedersingen ist für Eltern mit Babys bis 18 Monate und findet im Bethlehemsaal statt, auch wenn die Seite noch die Friedrichskirche nennt
   availability:
     shown: unbekannt
   verified: 2027-01-01

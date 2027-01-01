@@ -1771,7 +1771,8 @@ describe("batchesFromRaw je Einheit (Plan 0048, E6)", () => {
   const PAGE = "https://example.org/familientreff/programm";
   const url = (k: number) => `${PAGE}/${k}`;
   /** Katalog mit dem Fixture-Anbieter und `n` Terminseiten */
-  const catalogWith = (n: number): Provider[] =>
+  /** `last`: Verwendung der letzten Seite, wenn es mehrere sind */
+  const catalogWith = (n: number, last: "termine" | "info" = "termine"): Provider[] =>
     providers.map((p) =>
       p.id === ID && p.role === "anbieter"
         ? {
@@ -1779,7 +1780,7 @@ describe("batchesFromRaw je Einheit (Plan 0048, E6)", () => {
             programme: Array.from({ length: n }, (_, k) => ({
               url: url(k),
               kind: "html" as const,
-              use: "termine" as const,
+              use: k > 0 && k === n - 1 ? last : ("termine" as const),
             })),
           }
         : p,
@@ -1969,21 +1970,21 @@ describe("batchesFromRaw je Einheit (Plan 0048, E6)", () => {
     const raws = {
       [ID]: v2({ [`seite:${url(0)}`]: unit([ev()]), [`seite:${url(1)}`]: unit([ev({ title: "Falscher Verein" })]) }),
     };
-    const run = (pages: number, ...rejected: Array<{ anbieter: string; url: string }>) => {
+    const refused = { anbieter: ID, url: url(1) };
+    const run = (pages: number, rejection?: typeof refused, use: "termine" | "info" = "termine") => {
       const r = buildFromState({
         raws,
-        catalog: catalogWith(pages),
+        catalog: catalogWith(pages, use),
         previous: undefined,
         today: "2026-10-05",
         freeDays: {},
         generatedAt: "2026-10-05T06:00:00+02:00",
         sources: {},
-        rejected,
+        rejected: rejection ? [rejection] : [],
       });
       expect(r.report.errors).toEqual([]);
       return { titles: r.file?.offers.map((o) => o.title).sort(), notes: r.notes };
     };
-    const refused = { anbieter: ID, url: url(1) };
     // nur gestrichen: Die Lesung überbrückt, bis die neue Adresse gelesen ist
     expect(run(1).titles).toEqual(["Falscher Verein", "Offener Krabbeltreff"]);
     const r = run(1, refused);
@@ -1992,6 +1993,8 @@ describe("batchesFromRaw je Einheit (Plan 0048, E6)", () => {
     expect(run(1, { ...refused, anbieter: "anderer-anbieter" }).titles).toHaveLength(2);
     // steht sie wieder im Katalog, gilt der Katalog
     expect(run(2, refused).titles).toHaveLength(2);
+    // als Info-Seite liest sie niemand: Nach der Rücknahme bleibt dieser Eintrag übrig (Plan 0101)
+    expect(run(2, refused, "info").titles).toEqual(["Offener Krabbeltreff"]);
   });
 
   it("Einheit im Fehler: ihre alten Events bleiben, neue der anderen kommen, keine ID fehlt", () => {

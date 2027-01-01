@@ -98,7 +98,7 @@ export function neverVisit(url: string, label = ""): boolean {
  */
 const NOT_PROGRAMME = /(^|[_\-.])(gottesdienste?|kontakt|anfahrt)([_\-.]|$)/i;
 
-/** Nie Kandidat (E1): Sammelkalender, Seiten des Katalogs, Einzeltermin-`.ics`, Gottesdienst/Kontakt/Anfahrt */
+/** Nie Kandidat (E1): Sammelkalender, Seiten des Katalogs (`known`), Einzeltermin-`.ics`, Gottesdienst/Kontakt/Anfahrt */
 export function neverCandidate(url: string, scope: CrawlScope): boolean {
   const n = normalizeUrl(url);
   const h = hostOf(url);

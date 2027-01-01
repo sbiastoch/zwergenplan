@@ -78,7 +78,7 @@ Der Lauf brachte nichts. Eine Gemeinde verlinkt einen Download ohne Dateiendung 
 | Anbieter | Neu | Urteil |
 |---|---|---|
 | atv-1873-frankonia (2 Seiten) | vier Gruppen Eltern-Kind-Turnen, 1 bis 3 Jahre | richtig |
-| ev-eibach | Café Eibach, Krabbelgottesdienst, Krabbelgruppe ab 1 Jahr (Heft Dez./Jan.) | richtig |
+| ev-eibach | Café Eibach, Krabbelgottesdienst, Krabbelgruppe ab 1 Jahr, Café Niko (Heft Dez./Jan.) | richtig; Café Niko stand aber schon bei ev-nikodemus-roethenbach, ein Hinweis nimmt es hier heraus |
 | ev-melanchthon-ziegelstein | Miniclub mittwochs, im Heft als „NEU“, und Kinderfasching (Heft Dez. bis Feb.) | richtig |
 | ev-suedstadt-krabbelgruppen | Mutter/Vater-Kind-Gruppe freitags (Heft Aug./Sept.) | richtig, steht auch im Heft Dez./Jan. |
 | studio-herzschlag (3 Seiten) | Pilates mit Kleinkind, Carry Dance, Eltern-Kind-Tanz | richtig |
@@ -100,7 +100,7 @@ Beide falschen stammen aus einer älteren Ausgabe, obwohl es eine neuere gab. Di
 
 Bestand danach 155 → 156 und 118 → 121, keine ID verloren.
 
-**Dabei gefunden:** Eigene Seiten mit `use: info` galten als bekannt, obwohl der Nachtlauf sie nicht liest. Von 82 zeigten 20 Termine mit Kleinkindbezug, auf dreien fehlten Angebote in der App. Seit `903ba6c0` prüft die Pflege auch sie.
+**Dabei gefunden:** Eigene Seiten mit `use: info` galten als bekannt, obwohl der Nachtlauf sie nicht liest. Von 82 zeigten 20 Termine mit Kleinkindbezug, auf dreien fehlten Angebote in der App. Die Pflege prüft jetzt auch sie und hängt sie als Terminseite an. Der erste Stand davon (`903ba6c0`) verwarf eine solche Seite beim Push wieder, weil `appendAgain` den Info-Eintrag für dieselbe Seite hielt; das fand der Architektur-Review, bevor er live ging.
 
 ## Review (2026-12-31) – Verdict: Freigabe mit Änderungen
 
