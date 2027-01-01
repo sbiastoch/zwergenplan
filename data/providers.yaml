@@ -6478,6 +6478,10 @@
     - url: https://www.sc-potsdam.de/schwimmschule/2026/08/10/jetzt-neu-voranmeldung-schwimmkurs-online/
       kind: html
       use: info
+    - url: https://www.sc-potsdam.de/kindersport/session/eltern-kind-sport/
+      kind: html
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: unbekannt
   verified: 2026-12-30
