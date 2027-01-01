@@ -253,7 +253,7 @@
    "inputHash": "bad5604cde710cb3b92f195fa8c0d8bc30a9eb9cb43c9c2379b42b201251caf6",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:09:29+01:00",
+   "checkedAt": "2027-01-01T03:02:19+01:00",
    "changedAt": "2026-12-28T23:04:11+01:00",
    "read": {
     "whole": "2026-12-28T23:04:11+01:00",
@@ -271,6 +271,50 @@
     ]
    },
    "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+  }
+ },
+ "asked": {
+  "i7j440lg": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "_hpWHwCo4Tyt"
+   }
+  },
+  "xrva3gho": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "_hpWHwCo4Tyt"
+   }
+  },
+  "1llsx2ir": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "_hpWHwCo4Tyt"
+   }
+  },
+  "hbun05km": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "_hpWHwCo4Tyt"
+   }
+  },
+  "j28rh76y": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "_hpWHwCo4Tyt"
+   }
+  },
+  "8iu7aadx": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "_hpWHwCo4Tyt"
+   }
+  },
+  "pw8ijin7": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "_hpWHwCo4Tyt"
+   }
   }
  }
 }

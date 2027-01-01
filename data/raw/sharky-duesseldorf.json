@@ -233,15 +233,16 @@
      }
     }
    ],
-   "inputHash": "a44a0c8f538adf32ed468dcad45b4afa59ba7bee4460c72f101c8adf9c1bfde3",
+   "inputHash": "daee338115ddce811c5349b96a2763693035d3e141580d5f5327834bc497c000",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:09:29+01:00",
+   "checkedAt": "2027-01-01T03:02:19+01:00",
    "changedAt": "2026-12-28T23:04:11+01:00",
    "read": {
     "whole": "2026-12-28T23:04:11+01:00",
+    "until": "2028-01-01",
     "excerpt": "a2fd64f24dd77c9d",
-    "lines": "M2_iaH2_-xm2JFhDq-Ah-1ltvLfas_vFJwC_5Ws5eLNPRLuDrPDgHydDAgrtrwccZC5SoYE8Ah-1ltDSyE8tvFJwC_5Ws5eLNPRLuDrPDgHydDAgrtrwccZC5SoYE8Ah-1lt1R5gd4qWPIQ45Ws5eLNPRLuDrPDgHydDAgrtrwccZC5SoYE8Ah-1ltzs2RE1Fs1eFy5Ws5eLNPRLuDrPDgHydDAgrtA-ggUd5SoYE8Ah-1ltU6TGkKFs1eFy5Ws5eLNPRLuDrPDgHyjXzKCCA-ggUd5SoYE8Ah-1lt1AOMR3Fs1eFy5Ws5eLNPRLuDrPDgHyjXzKCCA-ggUd5SoYE8Ah-1ltTTJsYe7htKOq5Ws5eLNPRLuDrPDgHyjXzKCCA-ggUd5SoYE8Ah-1ltiFGQea7htKOq5Ws5eLNPRLuDrPDgHydDAgrtA-ggUd0Qs2qnz64NQkwB7KFT0eusLuXrwdQjQ83KnuoymjImpKu2nZVm_i0EaI2yWtQ2GweAc4PFMF1d-VJIxBzlvu6qGuv9HCdh_SiVZjCIdXaxD2GRN6L8otsoRdMY4kjt4c_6VHbDlFycqZ5JyGsc7Oa4vuZoeduh2kYvirblTUzvgIZLFKwov4c0c9zBt977-c_uRDDNUKqGokKQNeeELxeg-NMl7s-d0Aqua328RooU4E0kxSaI2yWtQ2GweAQ2GweAQ2GweAVhpkCA804s6qnf70hS9l6Jqnca-WlA4c5qd4Y44kn0s0yZJNeQceddp-ZC8b7PNMyJl9HmhSca-WlAZ3DDGfqw8v1bsEdlnHmIMpHmsEdlnHX4KX_F_0dhZuLuacD_ca52betwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFklaEiIwOCOvoVVB6KrzTTBd115poHehncTwM2vO_3RM7poHehncTwM2vLuacD_tAVyGJca52be5flhXM_0dhZutAVyGJ_L-ALgQgc2ZCELN3axdQl21nwBpho3LpmKUs9-0ePHUPXI7sjx09Q5O4B0nVWHhHO1xec6t1-BhYYBnfKIisA-D-HEy5tORS3H3Q9qtwP8au56wHhmLf6up9L4HinvojlpN3-T5QIvTP6WkjpZhFklt71SnUFn1lHN56wHhmERhpY_ANFDYfQXvwbQt1wXpVxPcp_SiJo-E4aXG4fRiy6xF9IJXDnAZ3AMJ4CFJqkPYuCjlRuKYFGSy-XP339iT88Ny-XP33aSjeiby-XP33mGZk-jy-XP33NKu_1J6OXzx-IfFxo7KsGQXMaBZOXazbTuKu",
+    "lines": "M2_iaH2_-xm2JFhDq-Ah-1ltvLfas_vFJwC_5Ws5eLNPRLuDrPDgHydDAgrtrwccZC5SoYE8Ah-1ltDSyE8tvFJwC_5Ws5eLNPRLuDrPDgHydDAgrtrwccZC5SoYE8Ah-1lt1R5gd4qWPIQ45Ws5eLNPRLuDrPDgHydDAgrtrwccZC5SoYE8Ah-1ltzs2RE1Fs1eFy5Ws5eLNPRLuDrPDgHydDAgrtA-ggUd5SoYE8Ah-1ltU6TGkKFs1eFy5Ws5eLNPRLuDrPDgHyjXzKCCA-ggUd5SoYE8Ah-1lt1AOMR3Fs1eFy5Ws5eLNPRLuDrPDgHyjXzKCCA-ggUd5SoYE8Ah-1ltTTJsYe7htKOq5Ws5eLNPRLuDrPDgHyjXzKCCA-ggUd5SoYE8Ah-1ltiFGQea7htKOq5Ws5eLNPRLuDrPDgHydDAgrtA-ggUd0Qs2qnz64NQkwB7KFT0eusLuXrwdQjQ83KnuoymjImpKu2nZVm_i0EaI2yWtQ2GweAc4PFMF1d-VJIxBzlvu6qGuv9HCdh_SiVZjCIdXaxD2GRN6L8otsoRdMY4kjt4c_6VHbDlFycqZ5JyGsc7Oa4vuZoeduh2kYvirblTUzvgIZLFKwov4c0c9zBt977-c_uRDDNUKqGokKQNeeELxeg-NMl7s-d0Aqua328RooU4E0kxSaI2yWtQ2GweAQ2GweAQ2GweAVhpkCA804s6qnf70hS9l6Jqnca-WlA4c5qd4Y44kn0s0yZJNeQceddp-ZC8b7PNMyJl9HmhSca-WlAZ3DDGfqw8v1bsEdlnHmIMpHmsEdlnHX4KX_F_0dhZuLuacD_ca52betwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFklaEiIwOCOvoVVB6KrzTTBd115poHehncTwM2vO_3RM7poHehncTwM2vLuacD_tAVyGJca52be5flhXM_0dhZutAVyGJ_L-ALgQgc2ZCELN3axdQl21nwBpho3LpmKUs9-0ePHUPXI7sjx09Q5O4B0nVWHhHO1xec6t1-BhYYBnfKIisA-D-HEy5tORS3H3Q9qtwP8au56wHhmLf6up9L4HinvojlpN3-T5QIvTP6WkjpZhFklt71SnUFn1lHN56wHhmERhpY_ANFDYfQXvwbQt1wXpVxPcp_SiJo-E4aXG4fRiy6xF9IJXDnAZ3AMJ4CFJqkPYuCjlRuKYFGSy-XP339iT88Ny-XP33aSjeiby-XP33mGZk-jy-XP33NKu_1JZwJiQDIfFxo7KsGQXMaBZOXazbTuKu",
     "days": "141-147,180,183,185,187",
     "at": [
      "4-12,119-120",
@@ -257,7 +258,7 @@
      "kein-kinderangebot": "97,141-147,177-191"
     }
    },
-   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
   },
   "seite:https://www.sharky-duesseldorf.de/kleinkinder-schwimmen-1-2-jahre/show/16885/": {
    "events": [
@@ -534,15 +535,16 @@
      }
     }
    ],
-   "inputHash": "78d2d4329da1fe3576efa45ff8d9fd7248921089d26bf225d68a78c8390f428d",
+   "inputHash": "c34f5e2f9a71f8c1f8539fde8ff351e222176d5ce45ac3ac78f1db4ec02eef68",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:09:29+01:00",
+   "checkedAt": "2027-01-01T03:02:19+01:00",
    "changedAt": "2026-12-28T23:04:11+01:00",
    "read": {
     "whole": "2026-12-28T23:04:11+01:00",
+    "until": "2028-01-01",
     "excerpt": "1f19f241c092367b",
-    "lines": "8x07ox2_-xm2JFhDq-Ah-1ltqI97dsvFJwC_5Ws5eLNPRLuDrPDgHydDAgrtrwccZC5SoYE8Ah-1ltI-idv-qWPIQ45Ws5eLNPRLuDrPDgHydDAgrtrwccZC5SoYE8Ah-1ltfCKOFHqWPIQ45Ws5eLNPRLuDrPDgHydDAgrtrwccZC5SoYE8Ah-1lt6vFRQgcOn1xZ5Ws5eLNPRLuDrPDgHyjXzKCCrwccZC5SoYE8Ah-1ltqdaCvyFs1eFy5Ws5eLNPRLuDrPDgHyjXzKCCA-ggUd5SoYE8Ah-1ltcIjrZ0Fs1eFy5Ws5eLNPRLuDrPDgHydDAgrtA-ggUd5SoYE8Ah-1ltOfxKtz7htKOq5Ws5eLNPRLuDrPDgHydDAgrtA-ggUd5SoYE8Ah-1ltjSqWgf7htKOq5Ws5eLNPRLuDrPDgHyjXzKCCA-ggUd0Qs2qnz64NQkwB7KFTfv0hBoXrwdQjQ83KnuoymjImpKu2nZVm_i0EaI2yWtQ2GweAc4PFMF1d-VJIxBzlvu6qGuv9HCdh_SiVZjCIdXaxD2GRN6L8otsoRdMY4kjt4c_6VHbDlFycqZ5JyGsc7Oa4vuZoeduh2kYvirblTUzvgIZLFKwov4c0c9zBt977-c_uRDDNUKqGokKQNeeELxeg-NMl7s-d0Aqua328RooU4E0kxSaI2yWtc4PFMFc4PFMFc4PFMF9Qq3jO804s6qnf70hS9l6Jqnca-WlA4c5qd4Y44kn0s0yZJNeQceddp-ZC8b7PNMyJl9HmhSZ3DDGfqw8v1bsEdlnHmIMpHmsEdlnHX4KX_FtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFklaEiIwOk2NkGHB6KrzTTBd115poHehncTwM2vO_3RM7poHehncTwM2vLuacD_tAVyGJca52be5flhXM2ddZ0-5flhXM_0dhZutAVyGJqX3t6cchlm6r_L-ALgQgc2ZCELN3axdQl21nwBpho3LpmKUs9-0ePHUPXI7sjx09Q5O4B0nVWHhHO1xec6t1-BhYYBnfKIisA-D-HEy5tORS3H3Q9qtwP8au56wHhmLf6up9L4HinvojlpN3-T5QIvTP6WkjpZhFklt71SnUFn1lHN56wHhmERhpY_ANFDYfQXvwbQt1wXpVxPcp_SiJo-E4aXG4fRiy6xF9IJXDnAZ3AMJ4CFJqkPYuCjlRuKYFGSy-XP339iT88Ny-XP33aSjeiby-XP33mGZk-jy-XP33NKu_1J6OXzx-IfFxo7KsGQXMaBZOXazbTuKu",
+    "lines": "8x07ox2_-xm2JFhDq-Ah-1ltqI97dsvFJwC_5Ws5eLNPRLuDrPDgHydDAgrtrwccZC5SoYE8Ah-1ltI-idv-qWPIQ45Ws5eLNPRLuDrPDgHydDAgrtrwccZC5SoYE8Ah-1ltfCKOFHqWPIQ45Ws5eLNPRLuDrPDgHydDAgrtrwccZC5SoYE8Ah-1lt6vFRQgcOn1xZ5Ws5eLNPRLuDrPDgHyjXzKCCrwccZC5SoYE8Ah-1ltqdaCvyFs1eFy5Ws5eLNPRLuDrPDgHyjXzKCCA-ggUd5SoYE8Ah-1ltcIjrZ0Fs1eFy5Ws5eLNPRLuDrPDgHydDAgrtA-ggUd5SoYE8Ah-1ltOfxKtz7htKOq5Ws5eLNPRLuDrPDgHydDAgrtA-ggUd5SoYE8Ah-1ltjSqWgf7htKOq5Ws5eLNPRLuDrPDgHyjXzKCCA-ggUd0Qs2qnz64NQkwB7KFTfv0hBoXrwdQjQ83KnuoymjImpKu2nZVm_i0EaI2yWtQ2GweAc4PFMF1d-VJIxBzlvu6qGuv9HCdh_SiVZjCIdXaxD2GRN6L8otsoRdMY4kjt4c_6VHbDlFycqZ5JyGsc7Oa4vuZoeduh2kYvirblTUzvgIZLFKwov4c0c9zBt977-c_uRDDNUKqGokKQNeeELxeg-NMl7s-d0Aqua328RooU4E0kxSaI2yWtc4PFMFc4PFMFc4PFMF9Qq3jO804s6qnf70hS9l6Jqnca-WlA4c5qd4Y44kn0s0yZJNeQceddp-ZC8b7PNMyJl9HmhSZ3DDGfqw8v1bsEdlnHmIMpHmsEdlnHX4KX_FtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFklaEiIwOk2NkGHB6KrzTTBd115poHehncTwM2vO_3RM7poHehncTwM2vLuacD_tAVyGJca52be5flhXM2ddZ0-5flhXM_0dhZutAVyGJqX3t6cchlm6r_L-ALgQgc2ZCELN3axdQl21nwBpho3LpmKUs9-0ePHUPXI7sjx09Q5O4B0nVWHhHO1xec6t1-BhYYBnfKIisA-D-HEy5tORS3H3Q9qtwP8au56wHhmLf6up9L4HinvojlpN3-T5QIvTP6WkjpZhFklt71SnUFn1lHN56wHhmERhpY_ANFDYfQXvwbQt1wXpVxPcp_SiJo-E4aXG4fRiy6xF9IJXDnAZ3AMJ4CFJqkPYuCjlRuKYFGSy-XP339iT88Ny-XP33aSjeiby-XP33mGZk-jy-XP33NKu_1JZwJiQDIfFxo7KsGQXMaBZOXazbTuKu",
     "days": "137-143,180,183,185,187",
     "at": [
      "4-12,116,119-120,145",
@@ -558,7 +560,7 @@
      "kein-kinderangebot": "97,137-143,177-191"
     }
    },
-   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
   },
   "seite:https://www.sharky-duesseldorf.de/kleinkinder-schwimmen-2-3-jahre/show/16886/": {
    "events": [
@@ -794,15 +796,16 @@
      }
     }
    ],
-   "inputHash": "4a38680c1879d3214b17ee63a081d3dc63e8cc051805390e1a64eeb50ea42a6f",
+   "inputHash": "36186746ab1e862a678c98ef548cf04381cbf0a40f57bfbd385a352b6bddd42c",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:09:29+01:00",
+   "checkedAt": "2027-01-01T03:02:19+01:00",
    "changedAt": "2026-12-29T00:27:45+01:00",
    "read": {
     "whole": "2026-12-28T23:04:11+01:00",
+    "until": "2028-01-01",
     "excerpt": "f5690ddfd32f98e2",
-    "lines": "MHgFpp2_-xm2JFhDq-Ah-1ltM0HS8QvFJwC_5Ws5eLNPRLuDrPDgHydDAgrtrwccZC5SoYE8Ah-1ltPLH3PyqWPIQ45Ws5eLNPRLuDrPDgHyjXzKCCrwccZC5SoYE8Ah-1lts4NcriqWPIQ45Ws5eLNPRLuDrPDgHyjXzKCCrwccZC5SoYE8Ah-1ltghwyg-cOn1xZ5Ws5eLNPRLuDrPDgHyjXzKCCrwccZC5SoYE8Ah-1ltbfLv5PcOn1xZ5Ws5eLNPRLuDrPDgHyjXzKCCrwccZC5SoYE8Ah-1lttl4_MJnPLGG35Ws5eLNPRLuDrPDgHyjXzKCCrwccZC5SoYE8Ah-1ltZSwulwnPLGG35Ws5eLNPRLuDrPDgHyjXzKCCrwccZC0Qs2qnz64NQkwB7KFT2gwYYiXrwdQjQ83KnuoymjImpKu2nZVm_i0EaI2yWtQ2GweAc4PFMF1d-VJIxBzlvu6qGuv9HCdh_SiVZjCIdXaxD2GRN6L8otsoRdMY4kjt4c_6VHbDlFycqZ5JyGsc7Oa4vuZoeduh2kYvirblTUzvgIZLFKwov4c0c9zBt977-c_uRDDNUKqGokKQNeeELxeg-NMl7s-d0Aqua328RooU4E0kxSaI2yWt1d-VJI1d-VJI1d-VJIGdVoBX804s6qnf70hS9l6Jqnca-WlA4c5qd4Y44kn0s0yZJNeQceddp-ZC8b7PNMyJl9HmhSca-WlAZ3DDGfqw8v1bsEdlnHmIMpHmsEdlnHX4KX_F_0dhZu2ddZ0-qX3t6cYTKdyrtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFklaEiIwOk2NkGHB6KrzTTBd115poHehncTwM2vO_3RM7poHehncTwM2vYTKdyr5flhXM2ddZ0-5flhXM_0dhZutAVyGJqX3t6cchlm6r_L-ALgQgc2ZCELN3axdQl21nwBpho3LpmKUs9-0ePHUPXI7sjx09Q5O4B0nVWHhHO1xec6t1-BhYYBnfKIisA-D-HEy5tORS3H3Q9qtwP8au56wHhmLf6up9L4HinvojlpN3-T5QIvTP6WkjpZhFklt71SnUFn1lHN56wHhmERhpY_ANFDYfQXvwbQt1wXpVxPcp_SiJo-E4aXG4fRiy6xF9IJXDnAZ3AMJ4CFJqkPYuCjlRuKYFGSy-XP339iT88Ny-XP33aSjeiby-XP33mGZk-jy-XP33NKu_1J6OXzx-IfFxo7KsGQXMaBZOXazbTuKu",
+    "lines": "MHgFpp2_-xm2JFhDq-Ah-1ltM0HS8QvFJwC_5Ws5eLNPRLuDrPDgHydDAgrtrwccZC5SoYE8Ah-1ltPLH3PyqWPIQ45Ws5eLNPRLuDrPDgHyjXzKCCrwccZC5SoYE8Ah-1lts4NcriqWPIQ45Ws5eLNPRLuDrPDgHyjXzKCCrwccZC5SoYE8Ah-1ltghwyg-cOn1xZ5Ws5eLNPRLuDrPDgHyjXzKCCrwccZC5SoYE8Ah-1ltbfLv5PcOn1xZ5Ws5eLNPRLuDrPDgHyjXzKCCrwccZC5SoYE8Ah-1lttl4_MJnPLGG35Ws5eLNPRLuDrPDgHyjXzKCCrwccZC5SoYE8Ah-1ltZSwulwnPLGG35Ws5eLNPRLuDrPDgHyjXzKCCrwccZC0Qs2qnz64NQkwB7KFT2gwYYiXrwdQjQ83KnuoymjImpKu2nZVm_i0EaI2yWtQ2GweAc4PFMF1d-VJIxBzlvu6qGuv9HCdh_SiVZjCIdXaxD2GRN6L8otsoRdMY4kjt4c_6VHbDlFycqZ5JyGsc7Oa4vuZoeduh2kYvirblTUzvgIZLFKwov4c0c9zBt977-c_uRDDNUKqGokKQNeeELxeg-NMl7s-d0Aqua328RooU4E0kxSaI2yWt1d-VJI1d-VJI1d-VJIGdVoBX804s6qnf70hS9l6Jqnca-WlA4c5qd4Y44kn0s0yZJNeQceddp-ZC8b7PNMyJl9HmhSca-WlAZ3DDGfqw8v1bsEdlnHmIMpHmsEdlnHX4KX_F_0dhZu2ddZ0-qX3t6cYTKdyrtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFklaEiIwOk2NkGHB6KrzTTBd115poHehncTwM2vO_3RM7poHehncTwM2vYTKdyr5flhXM2ddZ0-5flhXM_0dhZutAVyGJqX3t6cchlm6r_L-ALgQgc2ZCELN3axdQl21nwBpho3LpmKUs9-0ePHUPXI7sjx09Q5O4B0nVWHhHO1xec6t1-BhYYBnfKIisA-D-HEy5tORS3H3Q9qtwP8au56wHhmLf6up9L4HinvojlpN3-T5QIvTP6WkjpZhFklt71SnUFn1lHN56wHhmERhpY_ANFDYfQXvwbQt1wXpVxPcp_SiJo-E4aXG4fRiy6xF9IJXDnAZ3AMJ4CFJqkPYuCjlRuKYFGSy-XP339iT88Ny-XP33aSjeiby-XP33mGZk-jy-XP33NKu_1JZwJiQDIfFxo7KsGQXMaBZOXazbTuKu",
     "days": "133-139,174,177,179,181",
     "at": [
      "4-12,107-111",
@@ -817,7 +820,57 @@
      "kein-kinderangebot": "88,133-139,171-185"
     }
    },
-   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ },
+ "asked": {
+  "1430pcc7": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "W99KsODtn9k-"
+   }
+  },
+  "daadikg9": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "W99KsODtn9k-"
+   }
+  },
+  "efa66j4d": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "W99KsODtn9k-"
+   }
+  },
+  "wmlau3ai": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "W99KsODtn9k-"
+   }
+  },
+  "f99hj9g7": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "W99KsODtn9k-"
+   }
+  },
+  "lti2lfid": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "W99KsODtn9k-"
+   }
+  },
+  "dlgbshvc": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "W99KsODtn9k-"
+   }
+  },
+  "d98s0ntb": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "W99KsODtn9k-"
+   }
   }
  }
 }
