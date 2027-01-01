@@ -328,7 +328,10 @@ export function parseAssessment(
  * Zurückgenommene Anbieter (`abgelehnt` mit `id`/`publicId`, alle Regionen): Ihre IDs werden nie neu vergeben (ADR
  * 0022: eine `publicId` in alten Links und Merklisten darf nie auf einen anderen Anbieter zeigen).
  */
-export function reservedIds(states: readonly DiscoverState[]): { ids: Set<string>; publicIds: Set<string> } {
+export function reservedIds(states: ReadonlyArray<Pick<DiscoverState, "abgelehnt">>): {
+  ids: Set<string>;
+  publicIds: Set<string>;
+} {
   const entries = states.flatMap((s) => s.abgelehnt);
   return {
     ids: new Set(entries.flatMap((a) => (a.id ? [a.id] : []))),

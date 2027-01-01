@@ -74,7 +74,7 @@ Der größte Posten sind also Läufe, die aufeinander warten. Die E2E-Suite kost
 | `data/offers.json`, `data/ruhend.json` | Nachtlauf `vgn` | getrennt |
 | `data/netze/<netz>/offers.json`, `ruhend.json` | Nachtlauf des Netzes | getrennt |
 | `data/discover/<region>.json` | Pflege, Entdecken; `abgelehnt` pflegt ein Mensch | Jede Region gehört zu genau einem Netz: getrennt. Kommt während eines Laufs ein `abgelehnt` dazu, gilt das (E7) |
-| `data/providers.yaml` | Pflege, Entdecken | **geteilt.** Jeder Lauf hängt nur bei seinen Anbietern an, git führt das zusammen. Einen Konflikt gibt es nur, wenn zwei dieselbe Stelle ändern, etwa eine Katalogpflege von Hand (E7) |
+| `data/providers.yaml` | Pflege, Entdecken | **geteilt.** Die Pflege hängt nur bei ihren Anbietern an, das führt git zusammen. Neue Anbieter stehen dagegen alle am Dateiende: Zwei Entdecken nebeneinander stoßen immer zusammen (E7) |
 | `data/kosten.csv` | alle | **geteilt**, `merge=union` in `.gitattributes`: beide Zeilen bleiben |
 | `public/data/`, `public/ics/` | niemand in der Pipeline | entstehen im Build und stehen nicht im Repo |
 | neue Angebots-IDs | Nachtlauf | **geteilt.** Ein Lauf kennt die IDs nicht, die ein anderer gerade vergibt (E7) |
@@ -158,7 +158,7 @@ nachtlauf:
 - *Verworfen: getrennte Spuren für Pflege und Nachtlauf desselben Netzes.* Beide riefen dieselben Websites zugleich ab, jeder mit seinem eigenen Taktgeber. `Crawl-delay` und die Regel „eine Anfrage je Sekunde“ gälten nicht mehr.
 - *Rückfall, falls die Probe in Schritt 3.1 scheitert:* `nightly.yml` ohne `netz` startet sich je Netz selbst per `workflow_dispatch`, und die Gruppe steht wie in `discover.yml` am Workflow.
 
-**E7 – Ein abgelehnter Push wird wiederholt, ein Konflikt kostet nur die betroffene Seite.** `rebaseAndPush` versucht es bis zu fünfmal: nachholen, prüfen, pushen, bei „abgelehnt, weil `main` weiter ist“ nach 2 bis 10 s (zufällig) von vorn. Dieselbe Schleife bekommt der Schritt „Committen und pushen“ in `fahrplan.yml`, der heute ebenfalls nur einmal pusht.
+**E7 – Ein abgelehnter Push wird wiederholt, ein Konflikt kostet nur die betroffene Seite oder den betroffenen Anbieter.** `rebaseAndPush` versucht es bis zu fünfmal: nachholen, prüfen, pushen, bei „abgelehnt, weil `main` weiter ist“ nach 2 bis 10 s (zufällig) von vorn. Dieselbe Schleife bekommt der Schritt „Committen und pushen“ in `fahrplan.yml`, der heute ebenfalls nur einmal pusht.
 
 - *Nachtlauf mit Konflikt:* wie heute rot, ohne Push. In getrennten Spuren entsteht er praktisch nur, wenn jemand Datendateien von Hand ändert.
 - *Pflege mit Konflikt:* Der Schritt setzt auf dem neuen `origin/main` auf und hängt die Seiten neu an, einen Commit je Anbieter mit dem alten Commit-Text.
@@ -166,6 +166,7 @@ nachtlauf:
   - Eine Seite, die schon im Katalog steht, deren Anbieter fehlt oder die inzwischen abgelehnt ist, fällt weg. `anhaengen` ruht nicht (`REST` in `scripts/pipeline/lib/pflege.ts`); der nächste Lauf findet sie wieder oder überspringt sie als abgelehnt.
   - Der Zustand der Region stammt aus dem Lauf, **`abgelehnt` aber immer aus `origin/main`**: Diesen Teil pflegt ein Mensch, und der Lauf kennt nur den Stand vom Start. `kosten.csv` behält beide Zeilen.
 - *Pflege ohne Konflikt:* Auch dann prüft der Schritt die angehängten Seiten gegen `abgelehnt` von `origin/main`. Wurde eine während des Laufs abgelehnt, geht er denselben Weg. Sonst stünde sie in beiden Dateien, und dann gilt der Katalog.
+- *Entdecken* (Nachtrag aus dem Arch-Review zu Stufe 3): genauso, denn es hängt neue Anbieter immer am Dateiende an, und der zweite von zwei Läufen verlöre sonst bis zu vier Stunden Arbeit. Je neuem Anbieter kommen Eintrag und `data/raw/<id>.json` neu auf `origin/main`, mit dem alten Commit-Text. Ein Anbieter entfällt ganz, wenn dort inzwischen seine ID, seine `publicId` oder eine seiner Programmseiten steht oder er abgelehnt ist.
 - Danach gelten Pfadprüfung, G2 und `data:validate` wie sonst.
 - *Prüfung nach dem Nachholen rot:* nichts gepusht, der alte Bestand bleibt, die nächste Nacht versucht es neu. Das ist auch die Antwort auf doppelte IDs: Zwei Läufe müssten dieselbe Kennung aus 36^8 (rund 2,8 Billionen) vergeben, `idIssues` in `scripts/validate-data.ts` prüft über alle Netze, und in der nächsten Nacht kennt der Build die andere ID. Verloren geht dabei keine.
 

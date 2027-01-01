@@ -146,8 +146,8 @@ function checkCommits(git: Git, from: string, lauf: "entdecken" | "pflege") {
 
 /**
  * Push der Commits des Laufs nach `main` (E7.9) wie der Nachtlauf (`rebaseAndPush`). Liefert die Commits nach dem
- * Rebase (für das Issue mit Commit-Links, E7.10); ohne eigene Commits kein Push. Ein Konflikt kostet eine Pflege nur die
- * betroffene Seite (`append-again.ts`), ein Entdecken endet damit rot.
+ * Rebase (für das Issue mit Commit-Links, E7.10); ohne eigene Commits kein Push. Ein Konflikt kostet nur die
+ * betroffene Seite oder den betroffenen Anbieter (`append-again.ts`).
  */
 export function publishDiscover(o: {
   git: Git;
@@ -191,9 +191,7 @@ export function publishDiscover(o: {
       o.validate();
     },
     {
-      ...(lauf === "pflege"
-        ? { settle: (isConflict: boolean) => appendAgain({ git, root, base, head, isConflict }) }
-        : {}),
+      settle: (isConflict: boolean) => appendAgain({ git, root, base, head, isConflict }),
       ...(o.wait ? { wait: o.wait } : {}),
     },
   );

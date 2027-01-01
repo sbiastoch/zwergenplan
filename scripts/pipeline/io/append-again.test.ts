@@ -223,3 +223,127 @@ describe("appendAgain (Plan 0104, E7)", () => {
     expect(s.origin.git("rev-parse", "main")).toBe(before);
   });
 });
+
+describe("appendAgain nach dem Entdecken (Plan 0104, E7)", () => {
+  interface Find {
+    region: "nuernberg" | "duesseldorf";
+    id: string;
+    page?: string;
+  }
+  const found = ({ id, page }: Find) => [
+    `- id: ${id}`,
+    `  publicId: ${id.padEnd(8, "0")}`,
+    "  role: anbieter",
+    `  url: ${url(id, "start")}`,
+    "  programme:",
+    `    - url: ${page ?? url(id, "kurse")}`,
+    "      kind: html",
+    "      use: termine",
+  ];
+  const rawText = (id: string) => `{\n  "version": 2,\n  "units": { "${id}": {} }\n}\n`;
+
+  /** Entdecken-Läufe vom selben Stand aus: je Fund ein Commit, am Ende Zustand und Kosten */
+  function discover(...runs: Find[][]) {
+    const origin = tempRepo("zp-discover-origin-");
+    repos.push(origin);
+    write(origin.dir, ".gitattributes", readFileSync(new URL("../../../.gitattributes", import.meta.url), "utf8"));
+    write(origin.dir, "data/providers.yaml", START);
+    write(origin.dir, "data/kosten.csv", "kopf\nalt\n");
+    write(origin.dir, STATE, stateText({}));
+    origin.git("add", "-A");
+    origin.git("commit", "-qm", "start");
+    origin.git("branch", "-M", "main");
+    origin.git("checkout", "-q", "-b", "parken");
+    const publish = runs.map((finds, n) => {
+      const work = tempRepo("zp-discover-work-");
+      repos.push(work);
+      work.git("remote", "add", "origin", origin.dir);
+      work.git("fetch", "-q", "origin");
+      work.git("checkout", "-q", "-B", "main", "origin/main");
+      for (const [i, f] of finds.entries()) {
+        write(work.dir, "data/providers.yaml", START + yaml(...finds.slice(0, i + 1).map(found)));
+        write(work.dir, `data/raw/${f.id}.json`, rawText(f.id));
+        work.git("add", "-A");
+        work.git("commit", "-qm", `data: neuer Anbieter ${f.id} (${f.region})`);
+      }
+      const region = finds[0]?.region ?? "nuernberg";
+      write(work.dir, `data/discover/${region}.json`, `${JSON.stringify(emptyState(region), null, 2)}\n`);
+      write(work.dir, "data/kosten.csv", `kopf\nalt\nlauf ${n}\n`);
+      work.git("add", "-A");
+      work.git("commit", "-qm", `data: Entdecken 2026-11-01 (${region}: ${finds.length} neu)`);
+      return () =>
+        publishDiscover({
+          git: (args) => work.git(...args).trim(),
+          root: work.dir,
+          validate: () => {},
+          wait: () => {},
+        });
+    });
+    const show = (path: string) => origin.git("show", `main:${path}`);
+    const onMain = (path: string, text: string) => {
+      origin.git("checkout", "-q", "main");
+      write(origin.dir, path, text);
+      origin.git("add", "-A");
+      origin.git("commit", "-qm", "von Hand");
+      origin.git("checkout", "-q", "parken");
+    };
+    const subjects = () => origin.git("log", "--reverse", "--format=%s", "main").trim().split("\n");
+    return { origin, publish, show, onMain, subjects };
+  }
+
+  it("zwei Netze zugleich: Beide hängen am Ende des Katalogs an, beide kommen ganz an", () => {
+    const first: Find[] = [
+      { region: "nuernberg", id: "drei" },
+      { region: "nuernberg", id: "vier" },
+    ];
+    const second: Find[] = [{ region: "duesseldorf", id: "fuenf" }];
+    const s = discover(first, second);
+    expect(s.publish.map((p) => p().changed)).toEqual([["drei", "vier"], ["fuenf"]]);
+    expect(s.show("data/providers.yaml")).toBe(START + yaml(...[...first, ...second].map(found)));
+    for (const { id } of [...first, ...second]) expect(s.show(`data/raw/${id}.json`)).toBe(rawText(id));
+    expect(s.show("data/kosten.csv")).toBe("kopf\nalt\nlauf 0\nlauf 1\n");
+    expect(s.show("data/discover/duesseldorf.json")).toContain("duesseldorf");
+    expect(s.subjects()).toEqual([
+      "start",
+      "data: neuer Anbieter drei (nuernberg)",
+      "data: neuer Anbieter vier (nuernberg)",
+      "data: Entdecken 2026-11-01 (nuernberg: 2 neu)",
+      "data: neuer Anbieter fuenf (duesseldorf)",
+      "data: Entdecken 2026-11-01 (duesseldorf: 1 neu)",
+    ]);
+  });
+
+  it.each([
+    ["dieselbe ID", { id: "drei" }],
+    ["dieselbe Programmseite", { id: "anders", page: url("drei", "kurse") }],
+  ])("fand ein anderer Lauf denselben Anbieter, zählt der erste: %s", (_, same) => {
+    const s = discover(
+      [{ region: "nuernberg", id: "drei" }],
+      [
+        { region: "duesseldorf", ...same },
+        { region: "duesseldorf", id: "vier" },
+      ],
+    );
+    expect(s.publish.map((p) => p().changed)).toEqual([["drei"], ["vier"]]);
+    expect(s.show("data/providers.yaml")).toBe(
+      START + yaml(...["drei", "vier"].map((id) => found({ region: "nuernberg", id }))),
+    );
+    expect(s.subjects().at(-1)).toBe("data: Entdecken 2026-11-01 (duesseldorf: 1 neu)");
+  });
+
+  it.each([
+    ["URL", { url: url("drei", "start") }],
+    ["ID", { url: "https://anders.example.org/", id: "drei" }],
+    ["publicId", { url: "https://anders.example.org/", publicId: "drei0000" }],
+  ])("während des Laufs abgelehnt, ohne Konflikt: %s", (_, what) => {
+    const s = discover([
+      { region: "duesseldorf", id: "drei" },
+      { region: "duesseldorf", id: "vier" },
+    ]);
+    const no = { ...what, name: "Drei", grund: "falsch", datum: "2026-11-01" };
+    s.onMain(STATE, stateText({ abgelehnt: [no] }));
+    expect(s.publish[0]?.().changed).toEqual(["vier"]);
+    expect(s.show("data/providers.yaml")).not.toContain("drei");
+    expect(() => s.show("data/raw/drei.json")).toThrow();
+  });
+});

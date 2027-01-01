@@ -556,9 +556,14 @@ const PFLEGE_SUBJECT = /^data: Programmseite für (\S+) \((\d+)\)$/;
 export const pflegeStateMessage = (date: string, appended: number): string =>
   [`data: Pflege ${date} (${appended} Seiten angehängt)`, "", "Plan 0049, E5 (pnpm pipeline pflege)"].join("\n");
 
-/** Der Text des Zustands-Commits, wenn beim Push weniger Seiten blieben, als der Lauf anhängte (Plan 0104, E7) */
+/**
+ * Der Text des Zustands-Commits von Pflege oder Entdecken, wenn beim Push weniger Seiten oder Anbieter blieben, als der
+ * Lauf anhängte (Plan 0104, E7)
+ */
 export const stateMessageWithCount = (message: string, appended: number): string =>
-  message.replace(/\(\d+ Seiten angehängt\)/, `(${appended} Seiten angehängt)`);
+  message
+    .replace(/\(\d+ Seiten angehängt\)/, `(${appended} Seiten angehängt)`)
+    .replace(/: \d+ neu\)/, `: ${appended} neu)`);
 
 /** Der Text eines Anhang-Commits nur noch mit diesen Seiten und ihren Zeilen (Plan 0104, E7) */
 export function messageWithPages(message: string, urls: ReadonlySet<string>): string {

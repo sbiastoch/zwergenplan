@@ -71,8 +71,8 @@ const sleepSync = (ms: number): void => {
 
 export interface PushOptions {
   /**
-   * Nach jedem Nachholen, vor der Prüfung: Die Pflege setzt ihre Anhänge damit neu auf `FETCH_HEAD` (`append-again.ts`).
-   * Ohne diese Angabe endet ein Konflikt rot
+   * Nach jedem Nachholen, vor der Prüfung: Pflege und Entdecken setzen ihre Anhänge damit neu auf `FETCH_HEAD`
+   * (`append-again.ts`). Ohne diese Angabe endet ein Konflikt rot
    */
   settle?: (isConflict: boolean) => void;
   /** für Tests */
