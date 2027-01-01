@@ -3871,11 +3871,6 @@
       kind: html
       use: termine
       hint: Babygruppen ab 12. Lebenswoche; Kursstart und Wochentag je Kurs, 3 Kurseinheiten
-    - url: https://www.die-agb.de/event_listing_category/aktiv-60-plus/
-      kind: html
-      render: browser
-      use: termine
-      auto: 2027-01-01
   availability:
     shown: nein
     how: Anmeldung über Formular; keine Platzangabe
@@ -5027,26 +5022,23 @@
   role: anbieter
   region: duesseldorf
   name: Kaiserswerther Sportverein 1966 – Krabbelgruppe und Eltern-Kind-Turnen
-  url: https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport
+  url: https://ksv-duesseldorf.de/de/pages/sportprogramm-neu
   age:
     minMonths: 12
     maxMonths: 48
   programme:
-    - url: https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport
-      kind: html
-      use: termine
-      hint: Krabbel- und Lauflerngruppe 1–2 Jahre, Eltern-Kind-Turnen 2–4 Jahre. Wochenregel ausrollen. Kinderturnen ab 4 Jahren weglassen.
     - url: https://ksv-duesseldorf.de/de/pages/sportprogramm-neu
       kind: html
       use: termine
-      auto: 2027-01-01
+      hint: Nur „Krabbelgruppe“ (1–2 Jahre) und „Eltern-Kind-T.“, jede Woche zur genannten Zeit. GGS = Grundschule, SH = Sporthalle, TFG = Theodor-Fliedner-Gymnasium, kl. = kleine Halle
   availability:
     shown: nein
     how: Anmeldung über Kursanmeldung auf der Website, große Nachfrage mit Regeln für das Kinderprogramm
     system: keins
-  verified: 2026-10-24
+  verified: 2027-01-01
   notes:
-    - Krabbelgruppe Montag; Eltern-Kind-Turnen Mittwoch und Freitag an mehreren Hallen.
+    - Krabbelgruppe Montag und Freitag; Eltern-Kind-Turnen Mittwoch, Freitag und Sonntag an mehreren Hallen.
+    - "2027-01-01: Die Seite kinder-und-jugendsport nennt freitags 15 Uhr noch Eltern-Kind-Turnen, der Kursplan (Dezember 2026) dort die Krabbelgruppe. Es gilt der Kursplan, er nennt alle Gruppen."
     - "[ksv-duesseldorf.de/de/pages/sportstatten] Hallenadressen der Sportstätten"
   venues:
     - id: ksv-kaiserswerth-eltern-kind
