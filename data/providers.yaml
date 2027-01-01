@@ -3057,6 +3057,322 @@
       address: Am Wegfeld 41, 90427 Nürnberg
       district: Buch
       geo: { lat: 49.491718, lon: 11.044007 }
+- id: tsv-altenfurt
+  publicId: bumqwt68
+  role: anbieter
+  region: nuernberg
+  name: TSV Altenfurt – Eltern-Kind-Turnen
+  url: https://www.tsvaltenfurt.de/turnen/eltern-und-kind/
+  age:
+    minMonths: 24
+    maxMonths: 48
+  programme:
+    - url: https://www.tsvaltenfurt.de/turnen/trainingsplan/
+      kind: html
+      use: termine
+      hint: Nur „Eltern und Kind ab 2 Jahre“ (vier Gruppen, Dienstag und Freitag); Kleinkinderturnen ab 4 Jahren und Erwachsenensport weglassen. Wochenregel ausrollen.
+  availability:
+    shown: nein
+    how: Keine Platzanzeige; Schnuppern nach Absprache mit der Übungsleitung
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden über die Bewegungsbroschüre „kids aktiv“ der Stadt Nürnberg, am 2027-01-01 gegen die Website geprüft.
+  venues:
+    - id: tsv-altenfurt
+      name: Schulturnhalle
+      address: Hermann-Kolb-Straße 53, 90475 Nürnberg
+      district: Altenfurt
+      geo: { lat: 49.3996137, lon: 11.1777773 }
+- id: spvgg-moegeldorf-2000
+  publicId: 8b87t612
+  role: anbieter
+  region: nuernberg
+  name: SpVgg Mögeldorf 2000 – Mutter-Kind-Turnen
+  url: http://moegeldorf2000.de/kinderturnen.html
+  age:
+    minMonths: 18
+    maxMonths: 36
+  programme:
+    - url: http://moegeldorf2000.de/kinderturnen/top-themen/programm.html
+      kind: html
+      use: termine
+      hint: Nur das Mutter-Kind-Turnen (ab 18 Monaten bis 2 Jahre) in der Halle des Vereins; Turnen ab 3 Jahren weglassen. Wochenregel ausrollen.
+  availability:
+    shown: nein
+    how: Keine Platzanzeige; Schnuppern nach Absprache mit der Übungsleitung
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden über die Bewegungsbroschüre „kids aktiv“ der Stadt Nürnberg, am 2027-01-01 gegen die Website geprüft.
+  venues:
+    - id: spvgg-moegeldorf-2000
+      name: Halle SpVgg Mögeldorf
+      address: Dientzenhoferstraße 26, 90480 Nürnberg
+      district: Mögeldorf
+      geo: { lat: 49.4519196, lon: 11.1269606 }
+- id: tsv-kornburg
+  publicId: mvurk6xc
+  role: anbieter
+  region: nuernberg
+  name: TSV Kornburg – Eltern-Kind-Turnen
+  url: https://www.tsv-kornburg.de/gymnastik/kinderturnen/
+  age:
+    minMonths: 12
+    maxMonths: 60
+  programme:
+    - url: https://www.tsv-kornburg.de/gymnastik/kinderturnen/
+      kind: html
+      use: termine
+      hint: Nur die zwei Gruppen „Eltern / Kinderturnen“ (bis 3 Jahre und 2–5 Jahre); Kinderturnen ab 3 und ab 5 Jahren weglassen. Wochenregel ausrollen.
+  availability:
+    shown: nein
+    how: Keine Platzanzeige; Schnuppern nach Absprache mit der Übungsleitung
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden bei der Durchsicht der Sportvereine der Stadt, am 2027-01-01 gegen die Website geprüft.
+  venues:
+    - id: tsv-kornburg
+      name: Vereinsturnhalle TSV Kornburg
+      address: Kellermannstraße 24, 90455 Nürnberg
+      district: Kornburg
+      geo: { lat: 49.35928, lon: 11.1090323 }
+- id: tsv-fischbach
+  publicId: t60s746q
+  role: anbieter
+  region: nuernberg
+  name: TSV Fischbach Nürnberg – Eltern-Kind-Turnen
+  url: https://w4vh900lk.hier-im-netz.de/web/?page_id=215
+  age:
+    minMonths: 24
+    maxMonths: 48
+  programme:
+    - url: https://w4vh900lk.hier-im-netz.de/web/?page_id=215
+      kind: html
+      use: termine
+      hint: Eltern-Kind-Turnen für 2–4 Jahre in der Schulturnhalle Fischbach; nur diese Gruppe, keine Vereinsnachrichten. Wochenregel ausrollen.
+  availability:
+    shown: nein
+    how: Keine Platzanzeige; Schnuppern nach Absprache mit der Übungsleitung
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden bei der Durchsicht der Sportvereine der Stadt, am 2027-01-01 gegen die Website geprüft.
+  venues:
+    - id: tsv-fischbach
+      name: Schulturnhalle Fischbach
+      address: Fischbacher Hauptstraße 118, 90475 Nürnberg
+      district: Fischbach
+      geo: { lat: 49.4177515, lon: 11.185721 }
+- id: tv-eibach-03
+  publicId: nphiwk50
+  role: anbieter
+  region: nuernberg
+  name: TV Eibach 03 – Eltern-Kind-Turnen
+  url: https://tv-eibach03.de/sportangebot/kinderturnen
+  age:
+    minMonths: 12
+    maxMonths: 48
+  programme:
+    - url: https://tv-eibach03.de/sportangebot/kinderturnen
+      kind: html
+      use: termine
+      hint: Nur „Eltern-Kind-Turnen 1“ (Laufminis) und das Eltern-Kind-Turnen für 1–3 Jahre; Gruppen ab 4 Jahren, Capoeira und Parcours weglassen. Wochenregel ausrollen.
+  availability:
+    shown: nein
+    how: Keine Platzanzeige; Schnuppern nach Absprache mit der Übungsleitung
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden bei der Durchsicht der Sportvereine der Stadt, am 2027-01-01 gegen die Website geprüft.
+  venues:
+    - id: tv-eibach-03
+      name: Turnhalle TV03
+      address: Hopfengartenweg 66, 90451 Nürnberg
+      district: Eibach
+      geo: { lat: 49.4029628, lon: 11.0283093 }
+- id: sv-laufamholz
+  publicId: 0zcg8n0t
+  role: anbieter
+  region: nuernberg
+  name: SV Nürnberg-Laufamholz – Eltern-Kind-Sport
+  url: https://svlaufamholz.de/content/sportangebot/fitness-kids/sportuebersicht-turnen--einrad/
+  age:
+    minMonths: 12
+    maxMonths: 48
+  programme:
+    - url: https://svlaufamholz.de/assets/downloads/w7e490714262b000d17cc8f942931bcd/sportprogramm_kinder_10-2026a.pdf
+      kind: pdf
+      use: termine
+      hint: Nur „Eltern & Kind Sport“ I bis IV (ab 1 Jahr, mit Begleitperson); Kindersport, Einrad und Akrobatik weglassen. Wochenregel ausrollen.
+  availability:
+    shown: nein
+    how: Keine Platzanzeige; vor der Teilnahme per E-Mail anfragen
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden über die Bewegungsbroschüre „kids aktiv“ der Stadt Nürnberg, am 2027-01-01 gegen die Website geprüft.
+  venues:
+    - id: sv-laufamholz
+      name: SVL Halle
+      address: Schupfer Straße 81, 90482 Nürnberg
+      district: Laufamholz
+      geo: { lat: 49.4663198, lon: 11.1721692 }
+- id: tv-fuerth-1860
+  publicId: r2wepz56
+  role: anbieter
+  region: fuerth
+  name: TV Fürth 1860 – Eltern-Kind-Turnen, Babysport, BaKiBa
+  url: https://tv-fuerth-1860.de/
+  age:
+    minMonths: 4
+    maxMonths: 48
+  programme:
+    - url: https://tv-fuerth-1860.de/abteilungssport/turnen/freizeitsport/
+      kind: html
+      use: termine
+      hint: Nur „Eltern-Kind-Turnen (ab Laufalter bis 3-4 Jahre)“; Kleinkindturnen ab 3 Jahren, Kinder- und Erwachsenengruppen weglassen. Wochenregel ausrollen.
+    - url: https://tv-fuerth-1860.de/kursangebote/
+      kind: html
+      use: termine
+      hint: Nur Babysport, Little Athletes und Mama-Fit (mit Baby); alle anderen Kurse sind für Erwachsene oder ältere Kinder. Laufende Kurse, wöchentlich.
+    - url: https://tv-fuerth-1860.de/kinder-sport-ballschule/bakiba/
+      kind: html
+      use: termine
+      hint: BaKiBa für 2–4 Jahre mit Elternteil. Die Tabelle hat drei Spalten (Montag, Dienstag, Freitag), je Zelle Ort und Zeit. Keine Stunden in den Schulferien.
+  availability:
+    shown: nein
+    how: Keine Platzanzeige; Schnupperstunde nach Anfrage, Kurse online anmelden
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden bei der Durchsicht der Sportvereine der Stadt, am 2027-01-01 gegen die Website geprüft.
+  venues:
+    - id: tv-fuerth-1860
+      name: TV Fürth 1860 e.V.
+      address: Coubertinstraße 9–11, 90768 Fürth
+      geo: { lat: 49.4637322, lon: 10.9557519 }
+    - id: tv-fuerth-1860-jakob-wassermann
+      name: Jakob-Wassermann-Schule (FÖZ Süd)
+      address: Jakob-Wassermann-Straße 14, 90763 Fürth
+      geo: { lat: 49.4555586, lon: 10.9902261 }
+    - id: tv-fuerth-1860-unterfarrnbach
+      name: Grundschule Unterfarrnbach
+      address: Ligusterweg 10, 90766 Fürth
+      geo: { lat: 49.4906627, lon: 10.949077 }
+    - id: tv-fuerth-1860-soldnerhalle
+      name: Soldnerhalle
+      address: Soldnerstraße 60, 90766 Fürth
+      geo: { lat: 49.4785868, lon: 10.9552672 }
+    - id: tv-fuerth-1860-adalbert-stifter
+      name: Adalbert-Stifter-Schule
+      address: Oberfürberger Straße 46, 90768 Fürth
+      geo: { lat: 49.4704322, lon: 10.9381791 }
+- id: sg-fuerth-1903-turnen
+  publicId: 9ccmwk9f
+  role: anbieter
+  region: fuerth
+  name: SpVgg Greuther Fürth 1903, Turnabteilung – Babyturnen
+  url: https://www.sgf1903.de/turnen
+  age:
+    minMonths: 12
+    maxMonths: 48
+  programme:
+    - url: https://www.sgf1903.de/turnen/sportangebote/kinderkurse
+      kind: html
+      use: termine
+      hint: Nur „Eltern-Kind-Turnen / Babyturnen 1-4 Jahre“; Kleinkindturnen ab 4 und ältere Gruppen weglassen. Montag 60, Mittwoch je 45 Minuten. Wochenregel ausrollen.
+  availability:
+    shown: nein
+    how: Keine Platzanzeige; Mitgliedschaft und Anmeldung nötig, Interessentenliste auf der Seite
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden bei der Durchsicht der Sportvereine der Stadt, am 2027-01-01 gegen die Website geprüft.
+  venues:
+    - id: sg-fuerth-1903-turnen
+      name: Charly-Mai-Turnhalle
+      address: Carlo-Schmid-Straße 39, 90765 Fürth
+      geo: { lat: 49.4938712, lon: 10.9963846 }
+- id: tsv-altenberg
+  publicId: rlltj86s
+  role: anbieter
+  region: fuerth
+  name: TSV Altenberg – Eltern-Kind-Turnen
+  url: https://www.tsv-altenberg.de/sportangebot/turnen
+  age:
+    minMonths: 24
+    maxMonths: 48
+  programme:
+    - url: https://www.tsv-altenberg.de/sportangebot/turnen
+      kind: html
+      use: termine
+      hint: Nur das Eltern-Kind-Turnen (ab 2 Jahren, Gruppe A und B); Kinderturnen ab 4 Jahren und Erwachsenensport weglassen. Wochenregel ausrollen.
+  availability:
+    shown: nein
+    how: Keine Platzanzeige; Schnuppern nach Absprache mit der Übungsleitung
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden bei der Durchsicht der Sportvereine im Landkreis Fürth, am 2027-01-01 gegen die Website geprüft.
+  venues:
+    - id: tsv-altenberg
+      name: Altenberger Grundschule
+      address: Kirchenweg 47, 90522 Oberasbach
+      geo: { lat: 49.4310298, lon: 10.9759044 }
+- id: tsv-zirndorf
+  publicId: oxvf6lj7
+  role: anbieter
+  region: fuerth
+  name: TSV Zirndorf – Kinderturnen für Kleinkinder
+  url: https://www.tsv-zirndorf.de/abteilungen
+  age:
+    minMonths: 24
+    maxMonths: 60
+  programme:
+    - url: https://www.tsv-zirndorf.de/abteilungen
+      kind: html
+      use: termine
+      hint: Nur „Kinderturnen (Für Kleinkinder, 2-5 Jahre)“; alle anderen Abteilungen weglassen. Wochenregel ausrollen.
+  availability:
+    shown: nein
+    how: Keine Platzanzeige; Schnuppern nach Absprache mit der Übungsleitung
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden bei der Durchsicht der Sportvereine im Landkreis Fürth, am 2027-01-01 gegen die Website geprüft.
+  venues:
+    - id: tsv-zirndorf
+      name: Kleine Jahnturnhalle
+      address: Jahnstraße 2, 90513 Zirndorf
+      geo: { lat: 49.4413028, lon: 10.9671378 }
+- id: sv-seukendorf
+  publicId: ko88b4kb
+  role: anbieter
+  region: fuerth
+  name: SV Seukendorf – Eltern-Kind-Turnen
+  url: https://sv-seukendorf.de/turnen/
+  age:
+    minMonths: 12
+    maxMonths: 42
+  programme:
+    - url: https://sv-seukendorf.de/turnen/
+      kind: html
+      use: termine
+      hint: Nur „Eltern-Kind-Turnen I (bis 3,5 Jahre)“; Gruppe II und Kinderaktivsport weglassen. Wochenregel ausrollen.
+  availability:
+    shown: nein
+    how: Keine Platzanzeige; Schnuppern nach Absprache mit der Übungsleitung
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden bei der Durchsicht der Sportvereine im Landkreis Fürth, am 2027-01-01 gegen die Website geprüft.
+  venues:
+    - id: sv-seukendorf
+      name: Sporthalle SV Seukendorf
+      address: Langenzenner Straße, 90556 Seukendorf
+      geo: { lat: 49.4875004, lon: 10.8731883 }
 - id: tb-johannis-1888
   publicId: nhwz37ls
   role: anbieter
@@ -6420,6 +6736,10 @@
       use: termine
       detail: https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/
       hint: Alter aus dem Gruppennamen („ab 9 Monate“, „1,5-3 Jahre“), Krabbelgruppe 9–15 Monate; das Feld „Alter“ ist nur gerundet. Nur Gruppen unter 3. „Winterpause“ gilt nur für die gezeigte Woche.
+    - url: https://www.btb-oldenburg.de/de/angebote/schwimmbad/
+      kind: html
+      use: termine
+      hint: Nur die „Öffentliche Baby- & Kleinkindsauna mit Schwimmen“ (3 Monate bis 2 Jahre) am Samstagvormittag im Bewegungsbad; übrige Schwimmzeiten und Kurse weglassen. Wochenregel ausrollen.
     - url: https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=2038&date=190176
       kind: html
       use: termine
@@ -6445,6 +6765,242 @@
       address: Alexanderstr. 191, 26121 Oldenburg
       district: Ehnernviertel
       geo: { lat: 53.1606592, lon: 8.2072422 }
+- id: oldenburger-turnerbund
+  publicId: wqe1mb6z
+  role: anbieter
+  region: oldenburg
+  name: Oldenburger Turnerbund (OTB) – Eltern-Kind-Turnen
+  url: https://www.oldenburger-turnerbund.de/de/sportangebote/turnen/kinderturnen/
+  age:
+    minMonths: 12
+    maxMonths: 48
+  programme:
+    - url: https://otb.sportplan-online.de/?Sportart%5B%5D=Eltern-Kind-Turnen
+      kind: html
+      use: termine
+      hint: Nur Gruppen unter 3 Jahren (1,5–2,5 und 2,5–3,5). Die genannte Woche zeigt nur das Muster, ihr Datum stimmt nicht; ab sofort wöchentlich, nicht in den Schulferien.
+    - url: https://otb.sportplan-online.de/?Sportart%5B%5D=Kinderturnen
+      kind: html
+      use: termine
+      hint: Nur das Familienturnen (1–8 Jahre, zwei Termine). Die genannte Woche zeigt nur das Muster, ihr Datum stimmt nicht; ab sofort wöchentlich, nicht in den Schulferien.
+  availability:
+    shown: ja
+    how: Je Gruppe Ampel (freie Plätze, nur mit Anmeldung, voll) in der Angebotsübersicht; Schnupperstunde per Formular
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden über den Vereinskompass Oldenburg des Stadtsportbunds, am 2027-01-01 gegen die Website geprüft.
+  venues:
+    - id: oldenburger-turnerbund
+      name: OTB Sporthalle Haarenesch
+      address: Haareneschstraße 70, 26121 Oldenburg
+      district: Haarenesch
+      geo: { lat: 53.1444304, lon: 8.1964215 }
+    - id: oldenburger-turnerbund-haarenufer
+      name: OTB Sporthalle Haarenufer
+      address: Haarenufer 9, 26122 Oldenburg
+      district: Dobbenviertel
+      geo: { lat: 53.1412637, lon: 8.2038423 }
+- id: sv-ofenerdiek
+  publicId: v16y2rcr
+  role: anbieter
+  region: oldenburg
+  name: SV Ofenerdiek – Krabbelmäuschen und Eltern-Kind-Turnen
+  url: https://sv-ofenerdiek.de/sportangebot/eltern-kind-turnen/
+  age:
+    minMonths: 8
+    maxMonths: 48
+  programme:
+    - url: https://sv-ofenerdiek.de/sportangebot/eltern-kind-turnen/
+      kind: html
+      use: termine
+      hint: Alle Gruppen dieser Seite (Krabbelmäuschen 8–24 und 8–36 Monate, Eltern-Kind-Turnen 2–4 Jahre). Wochenregel ausrollen.
+  availability:
+    shown: nein
+    how: Keine Platzanzeige; alle Gruppen nur mit Anmeldung
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden über den Vereinskompass Oldenburg des Stadtsportbunds, am 2027-01-01 gegen die Website geprüft.
+  venues:
+    - id: sv-ofenerdiek
+      name: Franz-Faas-Halle
+      address: Lagerstraße 32, 26125 Oldenburg
+      district: Ofenerdiek
+      geo: { lat: 53.1903434, lon: 8.209087 }
+    - id: sv-ofenerdiek-spielhalle
+      name: Spielhalle 3 (Schulzentrum)
+      address: Lagerstraße 32, 26125 Oldenburg
+      district: Ofenerdiek
+      geo: { lat: 53.1903434, lon: 8.209087 }
+- id: gvo-oldenburg
+  publicId: ilxxk69u
+  role: anbieter
+  region: oldenburg
+  name: GVO Oldenburg – Krabbelgruppe und Kinderturnen mit Eltern
+  url: https://gvo-oldenburg.de/turnen/
+  age:
+    minMonths: 0
+    maxMonths: 48
+  programme:
+    - url: https://gvo-oldenburg.de/turnen/
+      kind: html
+      use: termine
+      hint: Nur „Krabbelgruppe 0 bis 2 Jahre“ und die Gruppen „1 bis 3 Jahre“; Gruppen ab 3 Jahren und Gesundheitssport weglassen. Wochenregel ausrollen.
+  availability:
+    shown: nein
+    how: Keine Platzanzeige; Anmeldung telefonisch
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden über den Vereinskompass Oldenburg des Stadtsportbunds, am 2027-01-01 gegen die Website geprüft.
+  venues:
+    - id: gvo-oldenburg
+      name: Halle 1
+      address: Uhlenweg 6, 26135 Oldenburg
+      district: Drielaker Moor
+      geo: { lat: 53.1246788, lon: 8.2432479 }
+- id: tus-eversten
+  publicId: ad0o0crn
+  role: anbieter
+  region: oldenburg
+  name: TuS Eversten – Eltern-Kind-Turnen
+  url: https://tus-eversten.de/sportangebote/kinder-und-jugendsport/
+  age:
+    minMonths: 12
+    maxMonths: 48
+  programme:
+    - url: https://tus-eversten.de/sportangebote/kinder-und-jugendsport/
+      kind: html
+      use: termine
+      hint: Nur das Eltern-Kind-Turnen (1–3 Jahre, zwei Gruppen am Mittwoch); alles ab 4 Jahren und Vereinsnachrichten weglassen. Wochenregel ausrollen.
+  availability:
+    shown: nein
+    how: Keine Platzanzeige; Schnuppern nach Absprache mit der Übungsleitung
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden über den Vereinskompass Oldenburg des Stadtsportbunds, am 2027-01-01 gegen die Website geprüft.
+  venues:
+    - id: tus-eversten
+      name: 2Feldporthalle Sportpark Eversten
+      address: Tegelkamp 32, 26131 Oldenburg
+      district: Eversten
+      geo: { lat: 53.1193729, lon: 8.1930477 }
+- id: blau-weiss-buemmerstede
+  publicId: s20xaqya
+  role: anbieter
+  region: oldenburg
+  name: Blau-Weiß Bümmerstede – Eltern-Kind-Turnen
+  url: https://bwbuemmerstede.de/turnen-gesundheit/
+  age:
+    minMonths: 12
+    maxMonths: 48
+  programme:
+    - url: https://bwbuemmerstede.de/turnen-gesundheit/
+      kind: html
+      use: termine
+      hint: Nur „Eltern- und Kind Turnen“ (ab 1 Jahr) und „Kleinkinder Turnen“, Mittwoch bis Freitag; Erwachsenen- und Gesundheitssport weglassen. Wochenregel ausrollen.
+  availability:
+    shown: nein
+    how: Keine Platzanzeige; Anmeldung telefonisch
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden über den Vereinskompass Oldenburg des Stadtsportbunds, am 2027-01-01 gegen die Website geprüft.
+  venues:
+    - id: blau-weiss-buemmerstede
+      name: Sporthalle der Grundschule Bümmerstede
+      address: Bümmersteder Tredde 110, 26133 Oldenburg
+      district: Bümmerstede
+      geo: { lat: 53.0943501, lon: 8.2245027 }
+- id: sv-eintracht-oldenburg
+  publicId: zhtkpjae
+  role: anbieter
+  region: oldenburg
+  name: SV Eintracht Oldenburg – Eltern-Kind-Turnen
+  url: https://www.sv-eintracht-oldenburg.de/seite/827622/kinderturnen-yoga-reha-und-ballsport.html
+  age:
+    minMonths: 12
+    maxMonths: 48
+  programme:
+    - url: https://www.sv-eintracht-oldenburg.de/seite/827622/kinderturnen-yoga-reha-und-ballsport.html
+      kind: html
+      use: termine
+      hint: Nur „Eltern Kind Turnen ab 1 Jahr“ (Montag und Donnerstag); Kinderturnen ab 4 Jahren und Erwachsenensport weglassen. Wochenregel ausrollen.
+  availability:
+    shown: nein
+    how: Keine Platzanzeige; Schnuppern nach Absprache mit der Übungsleitung
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden über den Vereinskompass Oldenburg des Stadtsportbunds, am 2027-01-01 gegen die Website geprüft.
+  venues:
+    - id: sv-eintracht-oldenburg
+      name: Sportraum am Hellmskamp
+      address: Hellmskamp 65, 26125 Oldenburg
+      district: Etzhorn
+      geo: { lat: 53.1851329, lon: 8.2501445 }
+    - id: sv-eintracht-oldenburg-etzhorn
+      name: Grundschule Etzhorn
+      address: Butjadinger Straße 355, 26125 Oldenburg
+      district: Etzhorn
+      geo: { lat: 53.1878858, lon: 8.2424564 }
+- id: tura-76-oldenburg
+  publicId: g1hpzozr
+  role: anbieter
+  region: oldenburg
+  name: TuRa 76 Oldenburg – Familienturnen
+  url: https://www.tura76.de/kinderturnen/
+  age:
+    minMonths: 12
+    maxMonths: 48
+  programme:
+    - url: https://www.tura76.de/wp-content/uploads/2025/09/Plakat-Kinderturnen-09.2025.pdf
+      kind: pdf
+      use: termine
+      hint: Nur das Familienturnen (Kinder 1–4 Jahre, Montag zwei Gruppen, Donnerstag eine); Vorschulkinder und Geräteturnen weglassen. Wochenregel ausrollen.
+  availability:
+    shown: nein
+    how: Keine Platzanzeige; Schnuppern nach Absprache mit der Übungsleitung
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden über den Vereinskompass Oldenburg des Stadtsportbunds, am 2027-01-01 gegen die Website geprüft.
+  venues:
+    - id: tura-76-oldenburg
+      name: Turnhalle TuRa 76
+      address: Ekkardstraße 5, 26135 Oldenburg
+      district: Osternburg
+      geo: { lat: 53.1294832, lon: 8.2240969 }
+- id: post-sv-oldenburg
+  publicId: tkfccr6b
+  role: anbieter
+  region: oldenburg
+  name: Post SV Oldenburg – Eltern-Kind-Turnen
+  url: https://www.postsv-oldenburg.de/sections/12
+  age:
+    minMonths: 12
+    maxMonths: 48
+  programme:
+    - url: https://www.postsv-oldenburg.de/sections/12
+      kind: html
+      render: browser
+      use: termine
+      hint: Abteilung Eltern-Kind-Turnen, ein Termin je Woche; die Seite nennt den Titel nicht, nur Zeit und Halle. Wochenregel ausrollen.
+  availability:
+    shown: nein
+    how: Keine Platzanzeige; Schnuppern nach Absprache mit der Übungsleitung
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Gefunden über den Vereinskompass Oldenburg des Stadtsportbunds, am 2027-01-01 gegen die Website geprüft.
+  venues:
+    - id: post-sv-oldenburg
+      name: Halle Alexandersfeld
+      address: Alexanderstraße 500, 26127 Oldenburg
+      district: Alexandersfeld
+      geo: { lat: 53.1835706, lon: 8.1805664 }
 - id: olantis-schwimmschule-olantis-huntebad-sportwelt
   publicId: ip026gxj
   role: anbieter
