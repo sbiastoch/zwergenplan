@@ -349,9 +349,10 @@
   }
 
   /* Umschalter „Unterwegs mit“ (TravelToggle.tsx, Plan 0096, E10): Knöpfe so breit wie ihr Text, bei wenig Platz oder
-     großer Schrift untereinander. Der gewählte trägt die Fläche selbst, die Spalten sind ungleich breit. */
-  .travel {
-    margin: 0 5px 12px 0;
+     großer Schrift untereinander. Der gewählte trägt die Fläche selbst, die Spalten sind ungleich breit.
+     Abstand nach unten nur im Sheet, das Onboarding hat eigene Abstände. `.travel` allein unterläge `fieldset.plain`. */
+  .sheet .travel {
+    margin-bottom: 12px;
   }
   .travel .seg {
     display: flex;

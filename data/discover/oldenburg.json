@@ -59,6 +59,14 @@
    "stand": "5768cb192e512e83"
   },
   {
+   "url": "https://www.btb-oldenburg.de/de/infos/beitraege/",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "5768cb192e512e83"
+  },
+  {
    "url": "https://www.btb-oldenburg.de/de/infos/oeffnungszeiten/",
    "anbieter": "btb-oldenburg",
    "geprueft": "2027-01-01",
@@ -2942,11 +2950,35 @@
    "stand": "5768cb192e512e83"
   },
   {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?BookingSystem_Course_Details_489_page=2&displayCourse=2014",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "5768cb192e512e83"
+  },
+  {
    "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?BookingSystem_Course_Details_489_page=2&displayCourse=2015",
    "anbieter": "btb-oldenburg",
    "geprueft": "2027-01-01",
    "ergebnis": "deckungsgleich",
    "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?BookingSystem_Course_Details_489_page=2&displayCourse=2016",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?BookingSystem_Course_Details_489_page=2&displayCourse=2017",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
    "stand": "5768cb192e512e83"
   },
   {
@@ -3238,6 +3270,14 @@
    "stand": "5768cb192e512e83"
   },
   {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=1517&date=171478",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "5768cb192e512e83"
+  },
+  {
    "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=1893&date=184622",
    "anbieter": "btb-oldenburg",
    "geprueft": "2027-01-01",
@@ -3270,6 +3310,14 @@
    "stand": "5768cb192e512e83"
   },
   {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=274&date=187806",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "5768cb192e512e83"
+  },
+  {
    "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=271&date=187814",
    "anbieter": "btb-oldenburg",
    "geprueft": "2027-01-01",
@@ -3279,6 +3327,14 @@
   },
   {
    "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=271&date=187816",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=271&date=187819",
    "anbieter": "btb-oldenburg",
    "geprueft": "2027-01-01",
    "ergebnis": "deckungsgleich",
@@ -3302,6 +3358,14 @@
    "stand": "5768cb192e512e83"
   },
   {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=778&date=187832",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "5768cb192e512e83"
+  },
+  {
    "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=266&date=187840",
    "anbieter": "btb-oldenburg",
    "geprueft": "2027-01-01",
@@ -3311,6 +3375,14 @@
   },
   {
    "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=266&date=187842",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=266&date=187845",
    "anbieter": "btb-oldenburg",
    "geprueft": "2027-01-01",
    "ergebnis": "ohne-ertrag",
@@ -3334,6 +3406,14 @@
    "stand": "5768cb192e512e83"
   },
   {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=264&date=187857",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "5768cb192e512e83"
+  },
+  {
    "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=262&date=187865",
    "anbieter": "btb-oldenburg",
    "geprueft": "2027-01-01",
@@ -3343,6 +3423,14 @@
   },
   {
    "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=262&date=187867",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=262&date=187870",
    "anbieter": "btb-oldenburg",
    "geprueft": "2027-01-01",
    "ergebnis": "ohne-ertrag",
@@ -3366,6 +3454,14 @@
    "stand": "5768cb192e512e83"
   },
   {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=256&date=187883",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "5768cb192e512e83"
+  },
+  {
    "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=251&date=187891",
    "anbieter": "btb-oldenburg",
    "geprueft": "2027-01-01",
@@ -3375,6 +3471,14 @@
   },
   {
    "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=251&date=187894",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=251&date=187896",
    "anbieter": "btb-oldenburg",
    "geprueft": "2027-01-01",
    "ergebnis": "deckungsgleich",
@@ -3398,6 +3502,14 @@
    "stand": "5768cb192e512e83"
   },
   {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=253&date=187909",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "5768cb192e512e83"
+  },
+  {
    "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=273&date=187917",
    "anbieter": "btb-oldenburg",
    "geprueft": "2027-01-01",
@@ -3407,6 +3519,14 @@
   },
   {
    "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=273&date=187919",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=273&date=187922",
    "anbieter": "btb-oldenburg",
    "geprueft": "2027-01-01",
    "ergebnis": "deckungsgleich",
@@ -3430,6 +3550,14 @@
    "stand": "5768cb192e512e83"
   },
   {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=254&date=187935",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "5768cb192e512e83"
+  },
+  {
    "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=777&date=187943",
    "anbieter": "btb-oldenburg",
    "geprueft": "2027-01-01",
@@ -3439,6 +3567,14 @@
   },
   {
    "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=777&date=187946",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=777&date=187948",
    "anbieter": "btb-oldenburg",
    "geprueft": "2027-01-01",
    "ergebnis": "deckungsgleich",
@@ -3462,6 +3598,14 @@
    "stand": "5768cb192e512e83"
   },
   {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=248&date=187961",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "5768cb192e512e83"
+  },
+  {
    "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=249&date=187969",
    "anbieter": "btb-oldenburg",
    "geprueft": "2027-01-01",
@@ -3471,6 +3615,14 @@
   },
   {
    "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=249&date=187971",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "deckungsgleich",
+   "grund": "kein neues Angebot",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=249&date=187974",
    "anbieter": "btb-oldenburg",
    "geprueft": "2027-01-01",
    "ergebnis": "deckungsgleich",
@@ -3494,7 +3646,47 @@
    "stand": "5768cb192e512e83"
   },
   {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=250&date=187987",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "deckungsgleich",
+   "grund": "kein neues Angebot",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=2013&date=189936",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=2014&date=189945",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=2017&date=189955",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "5768cb192e512e83"
+  },
+  {
    "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=2015&date=189975",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=2015&date=189976",
    "anbieter": "btb-oldenburg",
    "geprueft": "2027-01-01",
    "ergebnis": "deckungsgleich",
@@ -3518,6 +3710,14 @@
    "stand": "5768cb192e512e83"
   },
   {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=2035&date=190144",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "5768cb192e512e83"
+  },
+  {
    "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=2038&date=190176",
    "anbieter": "btb-oldenburg",
    "geprueft": "2027-01-01",
@@ -3526,6 +3726,14 @@
   },
   {
    "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=2013",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=2016",
    "anbieter": "btb-oldenburg",
    "geprueft": "2027-01-01",
    "ergebnis": "deckungsgleich",
@@ -3981,6 +4189,326 @@
    "stand": "207d60015a7a5529"
   },
   {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-kurse/?BookingSystem_Course_Search_664course-table_page=2",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-kurse/course-details/?BookingSystem_Course_Details_665_page=2&displayCourse=2035",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-kurse/course-details/?displayCourse=1893",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-kurse/course-details/?displayCourse=2035",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-kurse/course-details/?displayCourse=2038",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=2&displayCourse=248",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=2&displayCourse=249",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "deckungsgleich",
+   "grund": "kein neues Angebot",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=2&displayCourse=250",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=2&displayCourse=251",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=2&displayCourse=253",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=2&displayCourse=254",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=2&displayCourse=256",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=2&displayCourse=262",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=2&displayCourse=264",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=2&displayCourse=266",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=2&displayCourse=271",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=2&displayCourse=273",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=2&displayCourse=274",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=2&displayCourse=777",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=2&displayCourse=778",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=3&displayCourse=249",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "deckungsgleich",
+   "grund": "kein neues Angebot",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=3&displayCourse=250",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=3&displayCourse=253",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=3&displayCourse=254",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=3&displayCourse=256",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?displayCourse=274&date=181573",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?displayCourse=271&date=181648",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?displayCourse=266&date=181736",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?displayCourse=264&date=181798",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?displayCourse=256&date=181888",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?displayCourse=262&date=181914",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?displayCourse=253&date=181993",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?displayCourse=273&date=182121",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?displayCourse=254&date=182195",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?displayCourse=249&date=182382",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "deckungsgleich",
+   "grund": "kein neues Angebot",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?displayCourse=250&date=182409",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "deckungsgleich",
+   "grund": "kein neues Angebot",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?displayCourse=778&date=187827",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?displayCourse=251&date=187891",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?displayCourse=777&date=187943",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "5768cb192e512e83"
+  },
+  {
+   "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?displayCourse=248&date=187956",
+   "anbieter": "btb-oldenburg",
+   "geprueft": "2027-01-01",
+   "ergebnis": "deckungsgleich",
+   "grund": "mit bestehenden Seiten vereinigt",
+   "stand": "5768cb192e512e83"
+  },
+  {
    "url": "https://nappydancers.de/kursleiterin-werden",
    "anbieter": "nappydancers-happydancers-mit-katharina-in",
    "geprueft": "2027-01-01",
@@ -4107,6 +4635,30 @@
    "stand": "28b050591ff3871e"
   },
   {
+   "url": "https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/20_Controlling_und_Finanzen/200_Finanzen/Archiv_Haushaltsplaene/Haushaltsplan_2017_-_Stadt_Oldenburg_Gesamt.pdf",
+   "anbieter": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit",
+   "geprueft": "2027-01-01",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "28b050591ff3871e"
+  },
+  {
+   "url": "https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/20_Controlling_und_Finanzen/200_Finanzen/Archiv_Haushaltsplaene/Haushaltsplan_2019_-_Stadt_Oldenburg_Gesamt.pdf",
+   "anbieter": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit",
+   "geprueft": "2027-01-01",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "28b050591ff3871e"
+  },
+  {
+   "url": "https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/20_Controlling_und_Finanzen/200_Finanzen/Archiv_Haushaltsplaene/Haushaltsplan_2020_-_Stadt_Oldenburg_Gesamt.pdf",
+   "anbieter": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit",
+   "geprueft": "2027-01-01",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "28b050591ff3871e"
+  },
+  {
    "url": "https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/20_Controlling_und_Finanzen/200_Finanzen/Archiv_Haushaltsplaene/Haushaltsplan_2021_-_Stadt_Oldenburg_Gesamt.pdf",
    "anbieter": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit",
    "geprueft": "2027-01-01",
@@ -4140,6 +4692,14 @@
   },
   {
    "url": "https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/20_Controlling_und_Finanzen/200_Finanzen/Archiv_Haushaltsplaene/Haushaltsplan_2025-_Stadt_Oldenburg-Gesamt.pdf",
+   "anbieter": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit",
+   "geprueft": "2027-01-01",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "28b050591ff3871e"
+  },
+  {
+   "url": "https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/20_Controlling_und_Finanzen/200_Finanzen/Archiv_Jahresabschluesse/Jahresabschluss_2022_-_Stadt_Oldenburg.pdf",
    "anbieter": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit",
    "geprueft": "2027-01-01",
    "ergebnis": "ohne-ertrag",
@@ -4251,6 +4811,22 @@
    "stand": "28b050591ff3871e"
   },
   {
+   "url": "https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/20_Controlling_und_Finanzen/200_Finanzen/Haushalt_2026/Genehmigung_Haushalt_2026/02_Haushaltsplan_2026_-_Vorbericht.pdf",
+   "anbieter": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit",
+   "geprueft": "2027-01-01",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "28b050591ff3871e"
+  },
+  {
+   "url": "https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/20_Controlling_und_Finanzen/200_Finanzen/Haushalt_2026/Haushalt_2026_WP/34_Haushaltsplan_2026_-_gesamt.pdf",
+   "anbieter": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit",
+   "geprueft": "2027-01-01",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "28b050591ff3871e"
+  },
+  {
    "url": "https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/20_Controlling_und_Finanzen/200_Finanzen/Haushalt_2027/2027_000a_Druck_Haushaltsplan_2027_Verwaltungsentwurf_-_digitale_Ansicht.pdf",
    "anbieter": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit",
    "geprueft": "2027-01-01",
@@ -4289,6 +4865,14 @@
    "ergebnis": "ohne-ertrag",
    "grund": "kein Angebot mit künftigem Termin",
    "stand": "3b9bf3ac696ee547"
+  },
+  {
+   "url": "https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/20_Controlling_und_Finanzen/200_Finanzen/Tautz_Ausarbeitung.pdf",
+   "anbieter": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit",
+   "geprueft": "2027-01-01",
+   "ergebnis": "ohne-ertrag",
+   "grund": "kein Angebot mit künftigem Termin",
+   "stand": "28b050591ff3871e"
   },
   {
    "url": "https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/20_Controlling_und_Finanzen/Beteiligungsbericht/Beteiligungsbericht_2020_inklusive_Verlinkungen.pdf",
@@ -5819,6 +6403,70 @@
    "seit": "2027-01-01",
    "offen": [
     {
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/?BookingSystem_Course_Search_488course-date-complete-table_page=74",
+     "score": 99
+    },
+    {
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/?BookingSystem_Course_Search_488course-date-complete-table_page=80",
+     "score": 99
+    },
+    {
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/?BookingSystem_Course_Search_488course-date-complete-table_page=84",
+     "score": 99
+    },
+    {
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=3&displayCourse=262",
+     "score": 99
+    },
+    {
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=3&displayCourse=266",
+     "score": 99
+    },
+    {
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=3&displayCourse=271",
+     "score": 99
+    },
+    {
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=3&displayCourse=273",
+     "score": 99
+    },
+    {
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/?BookingSystem_Course_Search_488course-date-complete-table_page=100",
+     "score": 99
+    },
+    {
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/?BookingSystem_Course_Search_488course-date-complete-table_page=90",
+     "score": 99
+    },
+    {
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-kurse/course-details/?BookingSystem_Course_Details_665_page=2&displayCourse=2038",
+     "score": 99
+    },
+    {
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=3&displayCourse=248",
+     "score": 99
+    },
+    {
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=3&displayCourse=251",
+     "score": 99
+    },
+    {
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=3&displayCourse=264",
+     "score": 99
+    },
+    {
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=3&displayCourse=274",
+     "score": 99
+    },
+    {
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=3&displayCourse=777",
+     "score": 99
+    },
+    {
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=3&displayCourse=778",
+     "score": 99
+    },
+    {
      "url": "https://www.btb-oldenburg.de/de/angebote/schwimmbad/",
      "score": 97
     },
@@ -6035,187 +6683,239 @@
      "score": 97
     },
     {
-     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=166&date=189320",
-     "score": 4
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/?BookingSystem_Course_Search_488course-date-complete-table_page=71",
+     "score": 97
     },
     {
-     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=175&date=187628",
-     "score": 4
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=2014&date=189945",
+     "score": 97
     },
     {
-     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=176&date=187182",
-     "score": 4
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=2017&date=189955",
+     "score": 97
     },
     {
-     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=1986&date=189682",
-     "score": 4
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=2016&date=189965",
+     "score": 97
     },
     {
-     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=1989&date=189712",
-     "score": 4
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/course-registration/?displayCourse=2016",
+     "score": 97
     },
     {
-     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=1993&date=189753",
-     "score": 4
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/?BookingSystem_Course_Search_488course-date-complete-table_page=75",
+     "score": 97
     },
     {
-     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=201&date=187220",
-     "score": 4
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/?BookingSystem_Course_Search_488course-date-complete-table_page=79",
+     "score": 97
     },
     {
-     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=205&date=187130",
-     "score": 4
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/?BookingSystem_Course_Search_488course-date-complete-table_page=81",
+     "score": 97
     },
     {
-     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=211&date=187246",
-     "score": 4
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/?BookingSystem_Course_Search_488course-date-complete-table_page=82",
+     "score": 97
     },
     {
-     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=240&date=189245",
-     "score": 4
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/?BookingSystem_Course_Search_488course-date-complete-table_page=85",
+     "score": 97
     },
     {
-     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=246&date=189232",
-     "score": 4
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/?BookingSystem_Course_Search_488course-date-complete-table_page=91",
+     "score": 97
     },
     {
-     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=310&date=186719",
-     "score": 4
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-kurse/",
+     "score": 97
     },
     {
-     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=332&date=186487",
-     "score": 4
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-kurse/course-details/?displayCourse=2038",
+     "score": 97
     },
     {
-     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=336&date=188721",
-     "score": 4
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-kurse/?BookingSystem_Course_Search_664course-table_page=2",
+     "score": 97
     },
     {
-     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=341&date=188746",
-     "score": 4
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-kurse/course-details/?displayCourse=2035",
+     "score": 97
     },
     {
-     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=361&date=188579",
-     "score": 4
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/",
+     "score": 97
     },
     {
-     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=672&date=187464",
-     "score": 4
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?displayCourse=248&date=187956",
+     "score": 97
     },
     {
-     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/?BookingSystem_Course_Search_488course-date-complete-table_page=71#moduleWrapper488",
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?displayCourse=249&date=182382",
+     "score": 97
+    },
+    {
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?displayCourse=250&date=182409",
+     "score": 97
+    },
+    {
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?displayCourse=251&date=187891",
+     "score": 97
+    },
+    {
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?displayCourse=253&date=181993",
+     "score": 97
+    },
+    {
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?displayCourse=254&date=182195",
+     "score": 97
+    },
+    {
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?displayCourse=256&date=181888",
+     "score": 97
+    },
+    {
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?displayCourse=262&date=181914",
+     "score": 97
+    },
+    {
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?displayCourse=264&date=181798",
+     "score": 97
+    },
+    {
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?displayCourse=266&date=181736",
+     "score": 97
+    },
+    {
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?displayCourse=271&date=181648",
+     "score": 97
+    },
+    {
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?displayCourse=273&date=182121",
+     "score": 97
+    },
+    {
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?displayCourse=274&date=181573",
+     "score": 97
+    },
+    {
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?displayCourse=777&date=187943",
+     "score": 97
+    },
+    {
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?displayCourse=778&date=187827",
+     "score": 97
+    },
+    {
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=8&displayCourse=1907#nextCourseDates",
      "score": 2
     },
     {
-     "url": "https://www.btb-oldenburg.de/de/angebote/Sportarten/Kursangebote/",
-     "score": 1
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=8&displayCourse=1908#nextCourseDates",
+     "score": 2
     },
     {
-     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/",
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=8&displayCourse=1909#nextCourseDates",
+     "score": 2
+    },
+    {
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=8&displayCourse=1910#nextCourseDates",
+     "score": 2
+    },
+    {
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=8&displayCourse=1911#nextCourseDates",
+     "score": 2
+    },
+    {
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=9&displayCourse=1664#nextCourseDates",
+     "score": 2
+    },
+    {
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=9&displayCourse=1902#nextCourseDates",
+     "score": 2
+    },
+    {
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=9&displayCourse=1903#nextCourseDates",
+     "score": 2
+    },
+    {
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=9&displayCourse=1904#nextCourseDates",
+     "score": 2
+    },
+    {
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=9&displayCourse=1905#nextCourseDates",
+     "score": 2
+    },
+    {
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=9&displayCourse=1906#nextCourseDates",
+     "score": 2
+    },
+    {
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=9&displayCourse=1907#nextCourseDates",
+     "score": 2
+    },
+    {
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=9&displayCourse=1908#nextCourseDates",
+     "score": 2
+    },
+    {
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=9&displayCourse=1909#nextCourseDates",
+     "score": 2
+    },
+    {
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=9&displayCourse=1910#nextCourseDates",
+     "score": 2
+    },
+    {
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=9&displayCourse=1911#nextCourseDates",
+     "score": 2
+    },
+    {
+     "url": "https://www.btb-oldenburg.de/de/infos/multimedia/?socialMediaFeed3118_page=10#moduleWrapper3118",
      "score": 0
     },
     {
-     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/reha-sport/",
+     "url": "https://www.btb-oldenburg.de/de/infos/multimedia/?socialMediaFeed3118_page=11#moduleWrapper3118",
      "score": 0
     },
     {
-     "url": "https://www.btb-oldenburg.de/",
+     "url": "https://www.btb-oldenburg.de/de/infos/multimedia/?socialMediaFeed3118_page=2#moduleWrapper3118",
      "score": 0
     },
     {
-     "url": "https://www.btb-oldenburg.de/_my_media/1/cms/Menuepunkt-Angebote--Abteilungen-und-Sportarten/schulischer-Ganztag/folder_btb_ganztag_web.pdf",
+     "url": "https://www.btb-oldenburg.de/de/infos/multimedia/?socialMediaFeed3118_page=3#moduleWrapper3118",
      "score": 0
     },
     {
-     "url": "https://www.btb-oldenburg.de/de/aktuelles/",
+     "url": "https://www.btb-oldenburg.de/de/infos/multimedia/?socialMediaFeed3118_page=37#moduleWrapper3118",
      "score": 0
     },
     {
-     "url": "https://www.btb-oldenburg.de/de/aktuelles/baustellen/",
+     "url": "https://www.btb-oldenburg.de/de/infos/multimedia/?socialMediaFeed3118_page=4#moduleWrapper3118",
      "score": 0
     },
     {
-     "url": "https://www.btb-oldenburg.de/de/aktuelles/beitragsanpassungen-2027/",
+     "url": "https://www.btb-oldenburg.de/de/infos/multimedia/?socialMediaFeed3118_page=5#moduleWrapper3118",
      "score": 0
     },
     {
-     "url": "https://www.btb-oldenburg.de/de/aktuelles/berichterstattungen/",
+     "url": "https://www.btb-oldenburg.de/de/infos/multimedia/?socialMediaFeed3118_page=6#moduleWrapper3118",
      "score": 0
     },
     {
-     "url": "https://www.btb-oldenburg.de/de/aktuelles/bindeglied/",
+     "url": "https://www.btb-oldenburg.de/de/infos/multimedia/?socialMediaFeed3118_page=7#moduleWrapper3118",
      "score": 0
     },
     {
-     "url": "https://www.btb-oldenburg.de/de/aktuelles/newsletter/",
+     "url": "https://www.btb-oldenburg.de/de/infos/multimedia/?socialMediaFeed3118_page=8#moduleWrapper3118",
      "score": 0
     },
     {
-     "url": "https://www.btb-oldenburg.de/de/angebote/",
+     "url": "https://www.btb-oldenburg.de/de/infos/multimedia/?socialMediaFeed3118_page=9#moduleWrapper3118",
      "score": 0
     },
     {
-     "url": "https://www.btb-oldenburg.de/de/angebote/bewegungsstudio-b2/bildergalerie-b2/",
-     "score": 0
-    },
-    {
-     "url": "https://www.btb-oldenburg.de/de/infos/",
-     "score": 0
-    },
-    {
-     "url": "https://www.btb-oldenburg.de/de/infos/beitraege/",
-     "score": 0
-    },
-    {
-     "url": "https://www.btb-oldenburg.de/de/infos/fragen--antworten/",
-     "score": 0
-    },
-    {
-     "url": "https://www.btb-oldenburg.de/de/infos/multimedia/",
-     "score": 0
-    },
-    {
-     "url": "https://www.btb-oldenburg.de/de/infos/suche/",
-     "score": 0
-    },
-    {
-     "url": "https://www.btb-oldenburg.de/de/news/Sportangebote/",
-     "score": 0
-    },
-    {
-     "url": "https://www.btb-oldenburg.de/de/unser-verein/",
-     "score": 0
-    },
-    {
-     "url": "https://www.btb-oldenburg.de/de/unser-verein/btb-2025/",
-     "score": 0
-    },
-    {
-     "url": "https://www.btb-oldenburg.de/de/unser-verein/geschichte/",
-     "score": 0
-    },
-    {
-     "url": "https://www.btb-oldenburg.de/de/unser-verein/organisation/",
-     "score": 0
-    },
-    {
-     "url": "https://www.btb-oldenburg.de/de/unser-verein/Partner--Sponsoren/",
-     "score": 0
-    },
-    {
-     "url": "https://www.btb-oldenburg.de/de/unser-verein/satzung/",
-     "score": 0
-    },
-    {
-     "url": "https://www.btb-oldenburg.de/de/unser-verein/schutzkonzept/",
-     "score": 0
-    },
-    {
-     "url": "https://www.btb-oldenburg.de/de/unser-verein/spenden/",
-     "score": 0
-    },
-    {
-     "url": "https://www.btb-oldenburg.de/de/unser-verein/sportstaetten/",
+     "url": "https://www.btb-oldenburg.de/de/news/vorlage-fuer-newsseiten/",
      "score": 0
     },
     {
@@ -6227,103 +6927,24 @@
      "score": -1
     },
     {
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/uebersicht/alle-sportangebote/course-details/?BookingSystem_Course_Details_630_page=8&displayCourse=1906#nextCourseDates",
+     "score": -1
+    },
+    {
      "url": "https://www.btb-oldenburg.de/de/aktuelles/termine/",
      "score": -1
-    }
-   ],
-   "besucht": "001bcd2300257fa20046fe6e0047ab0d0054fc410071ecaa007b2b6d0096452e00abdb7600b183f500c7ee2500e78b5e00f3b8000107858301222048012536e4012ee503012f7e150138f837013aaf58013bddee0141f82901498b3301530dce016a9a8201bdc807022d612a02464e56024d1ef5024d950802571a0f027967cb027e792d029963e702a4910702a7774702ab763e02cc315602e8809002f5ac27036077700379335f0382fd4d03833054039c395d03a66edf03be8d6403ce3dfc03daecfe03f5fb56040cd2c5040d94d2041313250414d8480421487f0423539b043af139043b029104664e54046655c80467624f0470c1930484c12c048f82d00497a466049e5e8704b5026004b69e8d04be2bcd054ecf760551ed79056e21de05818f9e05b8230305d64d8d05eb671b060328f50609f4200632f39f065364b2066c7bba0675beab06b4023c06be0f7c06c5d12f070cff37071ac9b5071afb76072cf2e6073ce9f6074dd18a0753e8e7075696fb076c4ba80777187f0781bed407821bae078d9ee2078ffb6707a60b3307b1c2e507eae5be07eb80e807f6970c07f72a6a07f79fae0801c137082cacdc082d042008560e280884320308953f5d08bde04708c757ad08ca1add08d271c708ea099808f51dae09241a3b0932d079093a1b63096fbb70097397ce0994ec9d09a5b58409abed3b09bb88c809c5c88609cfa84d09f4679f09fcbcaa0a0d2eba0a209d3d0a21fe2f0a2971420a2c6b2b0a40f9820a54c2390a5f14970a6571160a6863470a792f420a827d430a98a5340aa37d3e0ab7960e0acf30250b0937f80b234a740b3335a60b6bfa610b76a3fc0b8b220e0b8ba8aa0bc38a4b0bc48ede0bca25370bcb52ed0bd47aa90bd9c3280bfedada0c14f2cf0c2dad220c2e8a100c2eddd40c619f290c63f73a0c64be530c6e08470c79cac90c90ebed0c98ec370cba8c460cbeef070cbf916a0cc0eca90d3ffb5f0d4a07730d4ecbcf0d62d7330d6409690d6f3e760d8e185b0d9d7e9c0dab44050dcceb850e00faeb0e04a82f0e1be6520e33f88e0e46ea7c0e4761330e4a7b640e6ab4900e6adfc00e7442d50e79ccdd0e954e630e97d4c20ea1bdf30ebc14e50ee20b3f0ee31ede0f174fdb0f223d5d0f38b0b50f4be4c50f4eaff20f5f60df0f616f240f7635a00f7738150f7cf8c60f91fc320f9ff81e0fa966220fcc5c1b0fd3a8bc0fdb3dec100ae098100df07b10459d7110589dd81099374a10aa3db610ab337f10c020b310e3276e10f5f88f10f8e8e510fce30510fd80c1110d6e21112047091125df81114e02971164a24c116b839711b6eb6a11b9369e11c845eb11dc4ef411ece3da120241bb121a25f712201b911222d25e122fbaaa123a53cc123b736f1252010a125b8399128c7a6212fe14c0130f60bb13191c71131ba5fb13223b001325e3ab132e432a1332e9d51336cb7f13434f481348239e1358f7f6136c540e138a80f713959ac413a9c8eb13c5f1e813c95c1a13d7345613ec3f43143d70a3146903d51472acdd149977b8149a1b3b14dc4bb914de3c3114dfc38214ec9adc14edac5c14efcd2d14f04b7914fc7488151561dd15167f96152307c5154cc8ce1564f6d115714234157f3f25158deea2159538af159558a715a889d415a9ccd315bc0a0715d2097e161fef4216232f6a162578dc162edba61632f18a16411e24165853c51669ca39166c71e91687d8c416920e3316a7209a16bc100016d06c4716e345c516eea2a5173e810d173f3be6175b358b175c4705176406ca17740763177f5af71784c0a7178a80fe179f3a6717a090b417ab89f717cceb1017fcedff17fe95c01807cfd9180f514a1825997c186fa4a1187cf3e11881b4511890779418a139fc18be263018c01feb18e312e518f8f9021905226b191ca71019254b241953812b19584e42197dc792199896eb1a2cf6b41a41ab6f1a5680581a5746641a7f9ed11a8d8ad21a906f431a9164bd1aa22de31aa556911abdcdcb1ad9ee5d1ae17c791af943741b25738a1b2d667b1b37e39a1b4218231b4982fa1b4b6ffd1b4d54a21b634e151b636d941b9b4afc1bb577b11bc233c61bc69a8c1bccf9821bebdbba1bf201151bfd0bd01c0866fe1c10adb31c1d4c8c1c1e2bd71c3e95fd1c52801f1c8caf931ccd92ee1ccee2451cd5e1151ce3a1d21cea08b41cef29261d0ae41c1d1aabb91d38e3781d4f7f8e1d56f7b41d5b2a791d6ac6ab1d84999e1da8380e1db52da41db5ef991dba851f1dfff8561e0547101e175b331e3adac41e704f4b1e7993db1e890f981e9e3d091e9f81b71ea4c9431ebf69341ec31b721ee4e92c1f0c14221f106dda1f27770b1f3fe5801f4d30201f686b9e1f87402d1fad4d021fb928581fdf594e1feefcf51fef93141ff677061ffdced0200cbf9d20156761201e4e76202d3fce203aa4b32078c7d420940706209ddc09209e072320af585a20cd812b20e08ff020e54f5220ec3f1820eeda8b20f8ff462120b7f321254c0321379f3f21580e0a21672d31217608fe21b5450121db892d21eaedcc221dc9ff22280617223013c522761d7022b78af422bbd84e22c531b523078b40230813762313e62a231b33bd2340a803237e058c238dbb56239e7d9223b2131b23dc377823e25ce323fc2efc240e936e2411fc972424c2402431fd0a243401cb24c8fb6324daf79624dcff4324dfbb9f2503d2e6251e431c252fc5302546a4d5254708e82554ad6d256990d6257a98d02599b39c25eef8e3261d91312628f88e2647e734264e7ec026502eb8265be683265f47e1269c23b526a47e3226a8fbce26b407e926bfe74c26e3eef326edec5d26efed8526f2f3ea2700a3e427029aea27128864271922ab27420669274b00b5274e5c5e27559dac276811bb276c636e278fabaf27a76cd427ca011a27ce724627fe83a8280a1c00280e34a02819ca27281a03ce28382f5c285c25d6286b67a2288381f1288ae7e3288e3f1a2896ffe8289f077928a7bbb628ab4b9728b8266528d8bf1128e4b0e128f3b7102905165b2920281f2922ad29293379032934e46b2950dd902952cb84296302b4297a664f29831b76299cd97429b7226329c345c429c759cc29d3d96929e5d09d29f3be8a29f52a2129f6249e29f833672a1222572a14c17b2a2bc4cc2a2ca7f22a3eee762a5c68d72a6487602aa115b72aaa2baf2ac02b8a2ace30602ad4cf062afb853b2b0fbed82b6eaa8a2b766bf42b7f93b22ba0e34d2ba65bc92ba6d58e2bba1c832bdf75ec2c0ee13d2c1088b62c1469db2c1feaea2c261dbb2c5c4baa2c6c767f2c71efad2c89f1b92c8cc4f52c90651e2ca8b5152cb7deb22ce91e5f2ceb92ee2cf231512d0c09992d4b39bd2d7b37882d7f20a82d9524412da62a292daa6fd22dacec512e08af8d2e09d0492e21c6d32e3fd7ca2e4102082e46f58b2e506fae2e60ecf52e903fbc2e92d1922e95b2842eb4897b2ec6cd232ed24e662ed708f92eff492e2f0a58032f1c96312f24b8a42f4c6f712f4d2ccd2f69fbd72f6a45502f6ff7222f7537922f774ab12f7a78a92f96069f2f98c5c52fafbdf32fc9e4022fcebfd42fd3986c2fd98f5130104ab9303e4736304a9bca304ef54b3057b5843059c1de305c8e023065753b306d81d2309591f93095e3e6309b4cb030ac3daf30c8c74830d048b830ed7ed5310b26083119dd5f311b4b58312d523a313487d731799445317d871b317de43231ac0ce731dac2ff31daf28431e4998f31e8d7c231fe7be03204fae43216cc9b3223e80532294124323f1a1732505cf73265cfad328a1eaf328baec132c69b0a32ec54d332fb5171330bac0e3359620a335b2e0e3365ac49337a9f9833a14da933aa037133bdb5e133e490b533f7ccfe3406fb2a341fb541345015c13492c13834938fc4349c209d34a6279a34ab7ff234c3f44934cd554634d3379a34e5440a3519a8a33519ca5a3523bb97352d569d3538502135390b10354beeca356e179a358f810a35ae074135b9479b35bef1bf35cba41c35e8461035ef87df35f601d535f8154a361c9219363f43273646a6ae36476f10365fd354366f529e3676313c367c8e54369060cd36995e6136d1f7c4370871e83712979e372313e337372999373a65853742ab7a374dd8d5375259ac375a2817376078343773ffdb3779e509377c330e37899f473795ae3037a62d0037aad97537b89baf37cb233037ce87ca37d1806137d3a1e437dcf6c137e787d237f6ebc537fc52fa3861a1ab38655656386796ad3899a9ec38c1396638f5bd4638f9909439192b6a39245f39394f6eeb3972eac8397aa89d399119ea39b06d3f39e0b3dc3a0727df3a1847cb3a1f3d053a2d140e3a30cd383a71a9f63a7b2b0b3a7ddd993a8515a23abbb9e73ac579523ae779813af1eedd3afa329d3b24de913b253f063b2d6d6c3b303a733b35491f3b3a6aad3b8073df3bb7b0f63bc37e403bc467523bd207103be7ae643bf1b5823bfd7bbc3c09f5ed3c2c58eb3c42708c3c7219fe3c7df28a3c8cedf93cb9e6803cbecba73cc6889e3cd682693cfb4d7a3d1cdc623d23f4b13d24e9363d3c938a3d64c78a3d6d4f923d7998d03d9ab56d3da1ad5a3dd25e673df72ded3dfe01fd3e00fa973e05487b3e0aa2383e0ccdf93e0d3a633e1dac903e2aa63c3e48f1f43e7145a33ec4f20b3ee2d1043efec45f3f0832fc3f0fba7d3f1a19c43f29a9443f442ca03f6255f43f755ec93fcba09c3fccc1033fedcdcf3fee5caf3ffec48b4011e7ed40326cf74032a4e6403758f14054efeb4062207b4065b77340702183407b787d40a310f640a3f3d54102583741293ee6413a64c84160ab22416cd50941a7b0d441d2072141e5a7b441fbae84420d26ca420eb18c420f22a842133f91422283d04226ec2e422ae6e54245d8fe426471544299ed5c42a07c7f42a3c8c742d383bd42d3e35f42e1084c42ee196942f8e24142f8fdc042fa4e8542facebc42fe1d6f430058a443087de6431022f4431786a2431811ff431abafc4336a28f43420be5435281d44363ae8343692fee437a89aa437b69c643892f5f438a61f1438aceb7438fa175439dc98c439fba8a43b0689443c7425743da9be743ef9aa044009fd14402d83f44051e9e441be591442bff6544307812443fc21644a7e51444abc54644ad2bbf44db7dc844e0bc304520c8f54530e4de45375df3453c618d45673f4d4583c2bc45af5d3045bd690e45c42b7245cb827845cd7b1445e3106c4625cba8463103bf465f9fdc468aa3744698b0fd46e14fa646fe4ed046fe8e4347010ef34716ae4e4722b5e2474fe7aa4755ae6f475a1efd476f94b247850fdc4786d7f447a87ced47afbacc47c5ab1e47c86d4347d6819d47f74422480e24ad48237eed482a9ffb48513b36485b6b8848614ef948b00f8b48b0e68848e079ed48e1f8bc48f26dcd490cc8b349347946494779b649508eaa495db1ca495de84d49627e9249737eb9497f74ac498fa0254995e357499ca26c49abfa2949ed7d1249f9d5b04a00dad84a02a0154a0674074a0b248c4a5d1a4f4a799c5b4a7a15754aabf6274ad0f18c4ad13c0c4ae2ee864b2552924b2fe6274b31637b4b53a2d04b5d858f4b676e7f4b7633e34b9f1adc4ba8fab94bd026924bd763af4c200bbc4c3257e74c3391fa4c44662c4c4ef47f4c4f70de4c57b3fc4c841a2e4c9196104c9721434cdb8a614ce8d4c84cfe36ee4d11fcb84d1c73044d22c5b74d2df8d94d4117c24d4cc2784d4d3ec74d677b0e4d6fc6264d7e7e534d84e1ec4d98370e4d9a08fb4da6ae5c4daff8464db98e1d4dc914e64dd044244ded396a4e0342b64e1acd484e24cb494e4337dc4e4c2a364e55aea14e6926cf4eb77e5c4ed581234f03c6924f07a6544f093e5c4f0c69764f33dba14f3a5b044f3e65ad4f7120f94f84134f4f87cbfd4fa68b684fb8d93e4fcd436b4fd3005e4ff0eb5e4ffc852c501d6ec150567d6f5077126150add3b050d3b2ce50e7f7c050ee6413511b0ac35122253a512a74fd513534d9513a23825143d06e514910bf5157f722515cb71751604d0651733ddd5179153d51a863ff51c1775051c890c451d36dfe51dfd2b251eb200051f93c135248bd10525fb716526c49575286c65052928b9852aa5e3052df08d152f4a237530e4204530f96cf53312e9e5335a9dd536f3ca9538151bf53842e475398e5d553a8d54953b9604353c0319953cf5e5a53e7a2c253e8c48a541a031e542733b6542b27935435ddb1543a4c5a543ca04b54476dec547949c75488ad6954b00ef054c53f0c54cc678554f159e354fbb0a65533d2d5553b42b555723324559b9c9955b6058d55bde59355c9991f5613c0de56206262564344cf5644ca645674ae7c56798ab056b7738356c880a756dc051e56e1eb2e56f59d1a572b16c45732ced5573db92e574d3ef4576629e457674d1157770958577f137c578c2fbc57b6daf457c7340157c8728457d1114a57d3f5e057f36e4f57f3b1f0581e2e8d5820f7b65829923c582a5d7b582d53fb58c5f0b658cbedf058d35b4658e4808f58f2dbc358f4f573590b62e85924ae4a5940a4de5967d23b5982ad7c59894acc5989c2cf599bb100599efb1d59bbf2c959d2b7405a00a1f65a0b6c0a5a0b77155a2661335a3dc4ba5a76cc6a5a8b67ea5a9ca82f5aa492475acbf97a5ae126c45b1d62e25b2523115b2589415b46bf1b5b8c4fcf5b94fcf15ba9e1175baf44475bbb47a95bcb1b645c04ab605c1cde455c530d975c5520b05c6759ac5c7b52be5c7f24615c83cbdf5c9ac1f85c9b1e5b5ca688f25ca760ed5caf9f855cb39b0a5cc8d45a5cc9eb635cfc69005d15acb85d381ded5d43f53b5d4b02105d7c9bf15d8a14ed5d91de7f5d96f7a95d9f6f645da130075db03faa5dec4c8d5df754215df8d7ea5e0524b95e3c38955e4d1f3b5e53bae05e564aae5e6cc1b15e9396c95ec625595ed41f195ed5c5c45edcc34b5eee53155f14cfca5f7f41a45f9f606f5fb06e215fbb619a5fc4dff25fc8e5db5fd97b875fda45075fda9c6b5fe672bb5ff252765ff97d936019292e602024ab603d4328605ba02e6069991b60777199608649e460b5c4b860b7a61b60d1410c612dbe8261520dbf615385966160646a6181318c6199e12261b0938b61bc9d6c61c2f66d61c968c461d522b061fa145b6228faea623ff52f624908ad627f360862924fad629c353562ad137f62b2587362b5076562b6fd006301605f6303f5ac631f29c0631f63b96325b44e632b263f632d24a46335340163359ada633b1a5a63431488635dd1b2636e671b636e6b416381aafc63a602d763ba31da63bc82a5641087936417b2f7641bc064648bf176648e09e864917d76649e3a6864b4e14364c0066065046ad66518b952651ae87b657c8c89657f6fb46580bdd465834b77658a71266594936465bab74c65c0751565cd880465e2c3026607c8876617b72b663a606f663f697a66483051664fd1356650b59a6668c36766847ed4669fc67d66b1c9a966b8e8fe66c2970a66ebbbd766fbaa58671891746720e430672359d46731f1ab677bd8546786404167ae960567c31bcd67e8c9a667fda170681b86a66827ebb96835b2ad683792bb684a31ae684ae009685bcdda6861d98068a18b0e68c3a64d68d425d268dd9ba868f31ef968f7143369070acd690ac4ee691fe6aa69297e24694d112469631b3a697204fd6973478a69780da66990b81c69af52c569bc3b3369e6182b69e61b8569f2c7126a0931a66a0c22536a3ccab26a3ffd976a4361656a51b98e6a54619a6a5c1d156a6b18ab6a789b576a7b8dff6ab205b76abd59056aded62e6ae572df6aff451e6b1919e46b1d53ff6b22c63b6b2fd5fc6b3051ad6b534ea96b5d922b6b9330006b9e31536bad28076bb4d39d6bb6359d6bc26b516bfd86096c2f60b06c5401b46c578d226c68e8976c73dc486c8056156c9496006ca00a336cab52626caf3f676cafba846cba20fa6ccdd7a36cd6e1c26ce0e9866ce4bebb6d13392e6d38fcfc6d3de9906d4017136d455ac26d6b820d6d7a6bec6df8ee736e0032b66e09df116e1629106e181a4c6e1a8cc76e285dd26e3098726e3f4c286e7b03536e7c6e526ea3b7766ebe1d2f6ef0b3d26efb60d56f10aaa86f17e17a6f18715d6f222a9f6f24a8b56f24d8966f2ac7ec6f32e88d6f390b0c6f5e96f46f6058846f94099b6fa858d670092c957010d24170135a8270167ec87039a3e2704460ad7047ae3a705ca0257070200370ed368d70ffc376710c96c6712bdc66713d7e4471455fda7166b56d716bda9d7173f0f37175a2e57175d28a7177e98b71ba94a471c1d94671cb3cce71e6be2d71f5d6d0720cfa19721d329d72214ae872679b46729dcdc372c55fd072e1ffe672e7cdec7317d5e2731d07ab734fb52c7359146f73705e067372da867397076873a6c82673a7773e73b9b59f73c28d8873cd334173ed19cb74081c27740b02697437ac8c743c76747458085c745a575874770858748c5e46749b52ff74ba46d774c8bae774d2286374e33c5774fb709f750c2c0d75194e46751ea46f75217f00753c2142754b7caf75728ab875734bb3757eac2d75a4269b75d6aea775dd405f75efa0e175f5a9f175f5cd6675fd8b9a761217ef762d67cd7639f0bf767b11a07697ec8c76c9106f76d7e51b76f846777708475877166bb27718c081771aafba77256b197753f25777822dd877823ad8778258fb7788e0fa778deca7779d0e1d77a0a92b77b9536977c3740877d0bc8177f2aa6a782ac809782bd052783af9c978508922785103347855df187874d0a978866e2678a2bdcf78bbedec7905327779056987791a7a3c7948f7627949316c79507ff379639774796ff20579977d9179bf992379f19a4b7a13c6f57a14f5527a1b52697a31e7237a42804f7a4365d87a4938337a531c1b7a547f4c7a56d03f7a63e8cd7a779fcb7a9cde507ab83a137ab8f92b7ae24b127af812727b23dd8a7b24908a7b42e2047b4547547b6b82bf7b6fad787b754f1b7b82b15e7ba14c4b7ba97e197bb6a0e17bd33f2b7bd83c597c187da17c32dc897c37408f7c37ff407c681cad7c756a427cabfe6f7cc569597cc818ff7cd6d9727cdb12cb7cece4737cf06be37d0f17eb7d30f1727d44a6267d73360d7d8b26947d963bd07da6b5db7da9f9d27dd87c997de537c57e36a32a7e7d2b547e9ae59b7ea074097eadeb597ee187f17eeeea577f3fb96e7f9b80ef7f9dc6197f9e4b1d7fa8d18a7fac5f647fac7bf17fc03ab87fd89d6d7fea3a3c802c560e805e1d3780719797807727ae8086560780bb131d80bd369180c1768c80d01f6b80d9d9eb80f02f6a80f90dc681085f4e812c7aaf8140769881423261815a7bb481666ff5817474ed81806eb78189a70881a4386e81b0131b81b3746e81d16c63824a3ded82569609826d17158274dfa1828d695f828d6f7a82bf34a382e2975f82e3b86e831e0e87832126bc8334f0718341b32c835ae3c5836f7cdc8372aca083835fe4838ec1fc8398e22d83a68ebc83a8277383acd7a283bee60c83de9f968408f5898432b8d6843c3ebf8446908e84776abf847c5c718497f7a4849e7d0284a3ba7b84a9093484aac18e84aec2b384d9370684e4822184f8ede78531c1818551c93385564dcc855a3782857abb6d857d4f9e859f512285dd506985e6782285ebe97386507d71865dec4386670edf8668a8858679477e86a2fc3786b4d2fd86b66b1986ba51af86c3d5c486d27c9986dbfa7286e7791686fc1a5587147ba487432f07877242d58780828f8784d2ef878e88758794547c879d940887a0993887b5409d87c8f70e87dd1c7c87e1849987f21f2f880976488819ba7b8829cbe6883e0318883f1182884f180a8857591088675dab8870ef5a8870ef708877219788845a3e888b4c57889f873e88c80e2388d2e16088da634988f0658a896fbc9489772656898e74288998c8fe89a9b30d89b4ca6389b69b3289f1f59d8a0094fd8a14fea28a28437c8a3930dc8a5689a18a5cb5538aaf9f8c8ab24e6b8ab6f0a18ab7e3bc8abfcc168ad04fd78ad06cff8ad136808ae924848afad6d58b0674c28b1e126b8b1f98838b268fa38b3f8b3b8b43ccdf8b666e968b6a49b38ba0d48c8ba53ecf8bacfcbb8bcc21448bd32c288bd70b138bee1c2b8c1876e28c1b77938c3bf36c8c3c0b1f8c46b0098c4a495c8c573b888c7226e08ca492cc8ca928138cadea4d8cc132228cc335d48cce76988ce6acb98cf0f8588cf253238d354a698d4208068d50d26e8d51041f8d56a9598d7888cf8d7e29ba8d91510f8db7ee8b8db93a158dcd99338ddfd9b58dec343a8e10dbd78e20430e8e2dfa328e2f92228e32d74a8e3cd9468e546e758e5a836d8e5fdf648e649fc18e722aee8e973dad8e9e3ae58ea21fc78eadf5e38eae75158ebf75058ece3d608ed69c688f1089a28f19ba668f37a0408f47affc8f675b958f6b1a268fa0aef58fa928538faaffe48fc95d5e8fd6691d8fde28468fe2b0d08ff2b7b48ffe1fe090019721901fd4b19024abdc9025a444902db39a904061ec906a8ecc906aab13906f96149077870a908fc5e390908d7f9097b3a690b79e2c90c8f6a19113fa03912376d19145e2b79149822d9165d1ef917d4405917ff99b9185e2bb919d79c891a7cc7b91a80ed491a83e0a91e3d34791e68875921453aa921b8566922f1a8192651e89926d581e928127af92829892929cd6ac92ae25ef92b9fefd92d1167792eadfb5932884d8932fd80e934256d5934c7ecc9363c8bb93837fb2938a91ce938f48c6939a8530939cadd193c5fb4e93c86ec893fb2e4893fd04469406b6cf940a0b1894173ecf942167bd942379dd942541b79428e64f945c069f945e834b9466a6ab946ecd28947906e8948fcd6394ad38d894cdd22b94f1179b955e8b8c956a3a4595c25e3d95f2509e95f256399600668096068b7d96138746964365679647c27a9665f0bd9667e897966a250396729e649679e991967c5f97968b7a7a969e726196a5ed1e96b3ca1896bb82fc96cd68c896fc6e53970399d9972671f29741b9ba974fa4479763666f978705cd9797cc6197ac373097cf82a197e446ac97f3347c98170a339819ad66982006bf9830077d983de79198518269985811ed9864d70a9868c068986d5f5498c6298698d3c16298dbcc4898e6929398ec42ba99087b7f99107c7c9919e975991a8721993cdc3999774d1599830ac1999c1c9a99b4e26e99baa17499d0fe5d99d98fe299dc70f099df7d7599f6b5b799fd3fee9a07b5bf9a09fc239a0faea59a5046a59a51f8089a6a1bac9a97fdce9aa481cf9ab674659abff7de9acadf679ad991609ae80f239b03b8ba9b06c7179b1ff6699b3606269b43aa0c9b4fd86f9b577bb49b5ad4db9b68bafd9b6c31e99b7a90069bb430589bc06b199bde76b39becc3a09becf7bb9c13f3509c14d5539c1c2a289c29ba099c429c739c4b7b909cc0081c9ceb1b079cf8a56f9d0c611a9d2aab6e9d4eee4c9d599ef59d6aa8d29db63d4a9dbf108a9dc729a29dcc5c019dd903469e0013fc9e0b0d069e1cb6359e53f1e99e5afc549e5c4e039e64447c9e6533659e7a2f0a9e7d4d239eab96ee9ebee1509ec1b6f09ec24deb9ed214339ed3429a9edeca109ee60ac29f205cf29f2709e49f4f5f8a9f512b4b9f63522f9f9f71289fc6916e9fe785869ff24efba0079e4aa023df05a04c31baa0696dc6a06f0b1fa0999148a0ac26fca0cf2f8aa0ebd615a142520aa197eb55a1ae8a12a1bfae64a1ccacada1f27c96a21a5e1ba23d3f5aa24479c4a24e1beea2562cbfa257e661a290185ea2a8af12a2aa0cf5a2b3f42fa2bb6339a2bff7baa2cb540ba2f06002a3128aa0a351b5c0a3677e30a36e4c89a3892024a38cf8ffa3928870a3b2fe40a3b9595ca3cc0ebca3cd8ecca3dba9a6a3dc060fa3fc1368a42a44e5a448effda4541a90a470c94aa474445ba488851ea495f0d5a4ba26fea4d2cfeda4ef453ba4f35082a501be68a50c801ba513ce6ea54550d3a5517cd2a554112da55e7ca4a56cfecea5bbfa58a5db45d3a5f633f9a61bad8ca629cfc8a62f1391a6354b9ba6396ee7a64d5855a64fd1b9a6523d97a65f1a30a6612880a6672126a675ec5aa6801459a68de4eba6960406a69770ada6c54771a6cda14aa6e54a2ba6e7405ea6ea222ba7154a85a71b5ceda7355131a753f905a75c00b8a76e0afda7716959a784b10ea787af95a790a60ea7ad5644a7bd0e97a7d0904ea8029adaa819b136a823c41ca823d6ada825cf49a830119fa8324e3aa837728fa84d699fa855b116a8a33518a8d5f01fa8e15c79a8f973f6a8fc95c3a902dfc4a90a89f7a91e108ea92b0997a93bc746a9479bdaa94bb319a9547fc6a95d72c8a983315ba999a3d8a9a8a5dca9b1b588a9b41ab7a9e2a60ea9ea30b9a9ea8611aa17ef5aaa36751eaa4b37b1aa889d04aa8bf05caa91f471aa94e963aab43a3eaac0f64aaad8b7a0aae339cbaaea27d7ab05ce9dab076ad4ab0b9db5ab10065fab164f1eab1a8c5aab436bcfab45784bab49cdb3ab80d1a5aba051d3abc4c35fabc993f8abdffb76abe6aae1ac01c6e0ac31c0ebac34cbffac3a990eac684e44ac695d03ac8646a0ac883c5eac95c1b5acab44beacaba45eacabceb3acac3e8aacc96f08accddfc7acd29d64acdfd180acf2a48aacfe0220ad59790dad736e45ad8636d2adaf9118adb6ef4dadc8eb2eadcd46e9ae027f45ae0f7bd1ae1cf331ae225bacae38ee31ae42abe3ae46350aae511544ae5136caae709c81aeb00f0caebd5e79aec17badaed41466aed602f7aedb8ff7af27f98eaf46f508af55027caf605dc2af7dbb11afbfb72fafc1fdc5afc37c37afffbaa0b02d40abb030f950b03d84bab04849c1b04c10fdb06c9ab5b087e31eb0927e0fb09b851ab0ae69dfb0b43646b0c9cab2b0d01feab0e59b9db0f75281b0fae0dbb10a2cf4b10e1f3cb10f5ea5b1110f68b120e867b14d3786b17bfcbeb17c3df1b18ea491b1e41f31b1ed55f1b1fa3ddab212b4a1b21f1692b2493a2cb250a863b264380ab267c0f1b282f12db2892ddeb2903e4db29b044db29e14a6b2a1a933b2a968d4b2ab14d8b2b17f49b2e1add7b2ebea1cb2ec32f2b2f85904b31d8666b31f85cdb33c6e09b347802fb38a6203b39d3e72b3a9945bb3bd5181b3bf3d92b3c89129b3cb7c60b3ce40b6b3e95420b3f7cb35b3f82e1bb4430992b445fbefb46c9314b4702db9b4705b1cb481ebdbb489cf54b48ffd45b49c1b2bb4d793fdb4f4cfe7b534165db534c3a7b5350a40b54281aab546bacab546e4d7b5535d02b553d4e6b556ebafb557dea0b58dd720b59128ddb5b3672ab5baab77b5d85736b5ee1582b5ef6b51b5f5b35fb61a4671b633dabab635701cb64fa8adb6786629b67f32edb6878681b6898fdab69cecedb6ae1022b6b6a650b6bbf3d4b6d240fcb6dc79f2b71392f5b729ca8cb74cdc3eb75c3cacb75c5686b75d3023b7882a2cb7917c77b7a4fa2fb7b9652cb7e0dff1b8008c35b80b33c1b814c4b1b8238282b82df332b859f64fb8627a19b87864c0b87c56cdb8976d1db8a7d747b8d00ae8b8edad01b9099a6ab90d4c29b90e9789b91fbc94b9370169b93efbffb949aec4b959f3bdb969ed1ab97f2df5b99ed6a0b9ad020bb9da17b8ba1b47e0ba25e554ba3a56efba3bc712ba48baa1ba4c9899ba65a6e2ba709365ba78608cba7ec485ba8558d5ba916402ba91823ebaa3bf81bae930abbaead0c8bb03ce32bb13c4b7bb19972abb2d9042bb2ec275bb5144b5bb5524ccbb5d4fb2bb7869b1bb890a93bb8b34debba190febbe852debbeac83dbbeee213bc058106bc1a8b8abc1b2a7cbc2ebe60bc348ee2bc4fdc1dbc64c7afbc661ef0bc69da08bc7e0cb9bc8a84b1bca013e4bca707f0bcae4676bcb6eb8cbcdf9590bce7044dbce76e25bcfc0d44bd08b2e1bd321c51bd58d518bd70c29abd728b31bd7b3c9bbd7d524abd880dedbdb7f5cfbdb8e324bdbf197bbdbfa142bdc80107bdcd3fafbdd7b153bde59e72bde7c37abe00a19fbe1ef7dfbe217f10be2eea08be5518f7be55d81fbe58069bbe7a69c9be7b2e87be8009c1be8760afbe937437bea15415bec2e09ebed20442beea14cfbeea54c4befde0cebf05cc92bf13fc53bf21ba13bf309afcbf4957c8bf576f66bf5e8a85bf8f103abf92500bbfb1ef78bfba9e07bfbe1eafbfd1ca3bbfe4378cbffe2b00c00278a7c0300c38c04acc14c0515153c0608807c0694b93c06ab2e3c07d7419c0973c31c098983dc0b6fde9c0da2421c1081ae7c13d9b4ec13eaa95c1792333c187353ec1b3fe59c1b5d57cc1bfa2f0c1c80d15c1d8e47dc1e5630dc1f487e0c20705e3c22effccc265f560c26f3608c2804494c281cc19c28fbf6ec2948244c2a8ef9ac2a9f44bc2aeaf81c2b8c447c2c6aabec2cd1528c2d34804c2ffed2ac31f3835c337568ec33ee8b4c34d32b4c362d2b0c364ba8bc3731e2ac37b6ac2c38aaa38c3a6a6e9c3b29e19c3b4c769c3ee4791c427151dc43765a2c448e0f1c44c5bdac46d56c1c4834445c497171ac4a7b7e5c4a9367dc4b0528fc4bea6b8c4dd64abc4f35ab0c514578ac51a4812c51cd2bac522e903c532d5fdc537931ac53c835ac5409015c547d05dc54a5b34c56fa3b2c58c8e4fc59bb348c5aa8c0bc5c24703c5c2a06cc5d9375ac5ee9c37c60433d1c6079916c61860dcc6189ce5c61a6e7cc61c133fc629d38ec62d0f11c62ed28fc62fe93dc63aeb6bc63bc11ec6628710c66eeceac698569ac698fcf2c6a99417c6b40cc0c6d60816c6e3b667c6f019a1c74919f0c774272ec7781c03c7889396c7b309b7c7bcaa0bc7c6c39cc7d22d70c801bfc4c803f886c819392bc825fa98c826f77ec836bcfdc840af37c8bb1a62c8c186dac8d2698cc8d3c353c8f4ee56c9085959c924efe8c9341bd9c93dfa8dc93fb7bcc940c54cc95a2528c9606c1dc96221c6c982c5cbc98b4cf8c99f75c4c9a3f9b1c9b5193bc9b9e6d5c9c2b7ebc9e11683ca03266cca11ce97ca1eee80ca23891fca3910dcca4ccd4bca60246bca6cf54fca730217ca733d92ca75f945ca9a363cca9d6c18caac23c4caaf5d68caaff2a2cab6a251cabdcd05cac00d71cacc4227cb019bdacb02eaf6cb0ca651cb0d4188cb18d7fbcb248f32cb38dfd8cb496104cb4aa211cb55db34cb9036accb91f59ecbadb8dccbae2fa7cbb1a079cbcb0020cbcbf239cbe35fadcbf335b9cc157d93cc1b8086cc38ffeccc3aca75cc3e2777cc4055abcc688505cc71276ccc731dffcc7ca6fbcc833414cc868bcacca35353ccc4752dccc5c35fccccb82cccdea2b4ccf3f04fccfcee75cd30154ecd483a51cd554eedcd584918cd76da80cd86cfd1cd8eea27cd9bdb9ecde54172ce044050ce0cdb0fce1a38aece238431ce3831eace3fb427cee8b083cef8caa2cefa3131cf007310cf0e458acf11fb0acf638a8ccf75783dcf7c92f6cf9d8001cfe4b5a8d0165666d01c3992d037d674d04ee622d05ca52cd06d942fd0887e8dd08bc89cd08f976fd0915546d0d42207d0d8ee67d0de3fb4d10c50bdd132b89ed157a87dd164bd2ad164e9d4d1705adcd17b3fcbd17d2fead17dc927d1c68752d1dafdd3d1e59351d1e8652bd1ff161ad21ee591d2312919d25062ead250feb2d299948bd29b9cfad2a5650bd2b06a47d2c898b0d2cc15b6d2d6a635d2df4392d2e348a9d2f0ee51d2f162d9d304c05bd30af473d31266b6d32b0b57d3350d8ed3352fd0d3357d88d33d9148d3603805d3641795d37fd704d3a21b30d3ae8f92d3b349fdd3b81722d3d2d2a8d3d65148d3f707abd4173f50d4352202d44c5d63d47010e2d47fe6f4d48b66e7d4c0e13fd4dca77fd536ebe6d543ce0bd5518942d554109bd57caf20d5889ccfd5b699b4d5c1be07d5c3db2dd5c5538ed5c9f8b8d5d908fcd60f10dad60f7aa4d60f8005d6106980d62f0efbd637eb38d63cb27bd64a9038d64db6f1d6631bdad664731ed66959e5d67cb9b7d6900613d6949401d6beb5e6d6db9b3dd6e5869cd6f1b70ad70c8493d71e4861d736e576d74933d3d765e87ed77033e1d774f83cd77c73d7d7950661d7a548acd82ea1cfd8411f0ad8424689d862ef93d8aad6f0d8ab008ed8adb98fd8b3bbf7d8c9907ed8daf0c1d9492655d953eaf9d95feb37d966c2c6d96d9fcbd9984febd99b8177d9c3be98d9c8550ed9ec7244d9ee438ada11233ada30aca3da3ccde8da73cadcda882f76da98bda0daa579fbdab0a418dab97607dabf07d7dac9c199dacd4fb0dacf2bcadad4b8b9daea7551daee8ff9db107876db18f211db33f756db38641ddb394d1cdb6be657db735eb9db757360db7b23d4db8da2ffdb9e8215dbb2be42dbbd7e6edbd21bc8dbd7913bdbf84faddbfdce2cdc2d58d7dc2d65d1dc2f8e3cdc310cd6dc3eaef6dc43ff86dc500534dc85441bdc8c9de5dcaa535edcb98ac2dccd7c7cdcf37e01dd0329d6dd10b5fddd2d862cdd31169fdd3977f7dd4ed849dd60fee2dd7610b1dd7a0a09dd8a70b4dd9b7513dd9b8288dda3eefcddb1f2bfdde2d5fdddf3709dde0b1b9ade0ea84dde3a832bde3f04e0de40b8d2de534c17de866cc1de88c8c0de90d781de9be802dea3cd62dea9e8eddeb13af3dedd298fdee86d01df0fedcddf129f51df19c4a2df1f1f08df433e4cdf7d280ddf889d11df914e20dfaa23eadfcd7cb8dfe4cd4cdffd24d6e006f9efe0279a76e0353a7be04fab86e05138f9e05a4d4ae0658b40e071963de082e1b9e08d9556e0b2de0fe0bb6589e0ccc368e0e20e9be0efd75ce0f16b5ce104713de104fd7ae133a7e0e133c6b9e1469770e14cf34ee15b0799e1606214e161ea9ee1633815e168a353e181c219e187c87ae18eb021e19cdbc9e19f6a42e1aa47c0e1b1fa68e1b89521e1c03099e1cbfce3e1e02c38e1f5cf99e20f08dfe21900e1e2786f38e27ee334e2856bf4e2a9d212e2ac1874e2af8ba8e2c558f1e2d4f5fce2eed84fe2f7ff01e302bb7ee36fc537e36fcd04e372da4ee384d86ee38e000de3d5a553e3ea3d5ae402ee2ce41ce584e42356f3e434b0ade4484829e4523563e4588bb2e46a2aa1e47cc0a9e4a7a411e4b297dde4c80ebde4fb58fee4ff670ce50555e4e50a2684e52bb8e0e548c54be583fbcce58a2bc1e5a73f1ce5d08b55e5e5c1f2e6198328e642e3f4e65dc86ee66741cce67121ade677240de679e152e6817877e6893737e68d620ae68f22ece6ac9d53e6bff1f0e6d34995e71ec28de73a395be74dae44e750c5abe75a8cc6e7881080e78cf721e78de66ae79e24ece7b28984e7c5164ee7d396a4e8026ba7e8182779e82bd875e83b3af1e84fdd75e87efc33e87f8690e88de460e897e2d7e8d21444e8d8e84be8e0b304e8ecf888e8f8d7a5e9036971e9079f0be90c0cbee9124dd8e917d170e929717de9539fa2e95c836be963ff12e9914b41e9987e3de9b8eb65e9b93589e9c9b8d8e9ddbc79e9e4c507e9e786d2e9ea9118e9f3cdc5ea1bb66eea1ff774ea2be3ccea32adbdea3f8617ea4fac51ea76feafea7e9a78ea7fd302ea952e8deab5d270eae2b813eaed1911eb071185eb079e79eb5544abeb5a20aaeb5ac03ceb5ccfcfeb6a7e79eb74939feb78292beb96dc39eba17dcaeba87304ebb0dc20ebd14be2ebdeca56ebe08dcfebe5dc58ebf429f7ebffec3bec02a629ec0de952ec0df751ec13d5b4ec2f3552ec30bb75ec351961ec453a8bec50fbd2ec738258ec79c868eca17faceca419aeecc16997ecd1ea0aecd7885cecf4ea14ecf8d2eded06c28aed38866eed5ba2faed621bbeed7802d9ed96f33aedc39b2fede9803cedf20253edf697d3ee05f428ee0f2dd2ee1f2ecfee20a084ee2381bbee272979ee640e66ee9c0c7ceea220e8eebfd925eed9f57feeff5be2ef17d567ef1bb429ef22e911ef2ae21cef3ad7a3ef556084ef7bd189ef9c44fbeff1dd79f007e9d1f030dc6af03c623bf045e877f07658cdf08541b3f0ae3ef9f0aed701f0b1ab60f0d88fd2f0dd72dff0f52e4af11b8310f13014cef1306418f1344975f16627f0f18f2178f194ff0af19ea171f1a7c3d9f1ac8792f1b264f8f1b474c6f1bcd56ff1ca5f8af1caddbdf1dba504f20663abf23125fff23e0e61f23e3c92f24fb0b7f254e606f25578ccf2668e92f26a20c5f29b4ecaf2b79cc1f2bc3daff2c7c115f2db75caf2e2e3f3f3208d4ff378d340f3a59f34f3bb61b0f3ead453f41eca93f43c342af4964daef49bec67f49cb0b8f4a37876f4c97a08f4cc29ebf4f0f907f5254242f52b02adf555f96af568a0a7f57dcd9bf57e5ee7f583967cf59484fbf5ac97b4f5ad876ef5bff6b2f5c192aef5dbc975f5eec8b6f631ee6df67b976ff6990503f6c6501ff6cf9eb4f6e315b2f6e38756f70379c7f7070ba7f70b1ca2f710544af711c0c8f7210b15f729125cf742b8a1f750c854f775b6adf7763286f7c10e69f7c1d991f7c7be5df7ce0f68f7e35417f7f6fbb2f807aa87f80b0092f83bc3eef83e1accf8493672f87b77cef8992c17f8acaa9ef8b84563f8c3a453f8c8a5b8f8d0e8a9f8dbec67f8e34065f8ecead3f926cd0cf93a2984f967c8e9f98082e0f98ef175f9987c75f9abcf25f9cd97fbf9d86291f9f18e0ff9f37c17fa3cd5d8fa9d1cd1faaa654efaac3383fab28157fac47d5efac79216fac820cbfacf6737fadb46a8fae5aaeffae61723faef117cfb06561efb206c18fb3db798fb453359fb676366fb707d9afb83c167fba1f366fbb29023fbbd2691fbdbf8dafbf155a9fbf6cf4ffc0778b6fc568146fc62e7d0fc65ac86fc7a534cfc882314fccca5dffcd00083fcd6ec85fce6f1c3fcfeffbbfd356866fd422e26fd5267cafd614d19fd6da2d4fda08306fdb3954bfdb4cdf6fdba5bbefdc32144fdc37d9afdc8092efdc84d31fdd15145fde3decdfde98398fe3528a5fe6dd6a3fe869632feacbc9bfec6db82fec84a59fed74a72feeb83aeff26a1e9ff2da7b5ff515d1eff557a8cff5c4377ff6fad27ff8310c2ff835fb6ff8c848eff975fd9ff9797c5ff9e153bffb6ba9fffd00fe3ffe20df9ffe7ae77"
-  },
-  {
-   "anbieter": "dsc-oldenburg-e-v",
-   "seit": "2027-01-01",
-   "offen": [
-    {
-     "url": "https://www.dsc-ol.de/?view=article&id=696:nwz-berichte&catid=125",
-     "score": 0
     },
     {
-     "url": "https://www.dsc-ol.de/?view=category&id=115&start=10",
-     "score": 0
-    },
-    {
-     "url": "https://www.dsc-ol.de/?view=category&id=115&start=20",
-     "score": 0
-    },
-    {
-     "url": "https://www.dsc-ol.de/?view=category&id=116&start=10",
-     "score": 0
-    },
-    {
-     "url": "https://www.dsc-ol.de/?view=category&id=117&start=10",
-     "score": 0
-    },
-    {
-     "url": "https://www.dsc-ol.de/?view=category&id=120&start=10",
-     "score": 0
-    },
-    {
-     "url": "https://www.dsc-ol.de/?view=category&id=123&start=10",
-     "score": 0
-    },
-    {
-     "url": "https://www.dsc-ol.de/?view=category&id=123&start=20",
-     "score": 0
-    },
-    {
-     "url": "https://www.dsc-ol.de/athleten?view=category&id=90",
-     "score": 0
-    },
-    {
-     "url": "https://www.dsc-ol.de/athleten?view=category&id=92",
-     "score": 0
-    },
-    {
-     "url": "https://www.dsc-ol.de/athleten?view=category&id=94",
-     "score": 0
-    },
-    {
-     "url": "https://www.dsc-ol.de/athleten?view=category&id=95",
-     "score": 0
-    },
-    {
-     "url": "https://www.dsc-ol.de/archiv-leichtathletik/556-bilder-zum-sportfest-online",
+     "url": "https://www.btb-oldenburg.de/de/angebote/Sportarten/outdoorangebote/",
      "score": -1
     }
    ],
-   "besucht": "000745d1000f513c001dd3b0005d8ef8009f307a00a89f9900beceaf00c1bc160137ec970139cc0e01a533da01b73d3601cbec4601e0226c0209273b021c3cef023d1fd60270ffa4029aa9e402e95427031b3c8603aae02003b10f7d03c9fd4303d56c2303d7f8ec04d2624f052fcac4058018a805814a8405c47127066c46e80676f057067754fb068ea97b06e7a8d706f07a59070ce838072f8ca0073db0b2076cec3707c38d6f07c52de207d8363907df034207ed176508109d31088c92f608b673e708bd4aed08d646e608d8fbea08f7d2650906488b0906b9f30964538c096c960e097d1e42098c0d970a0c392a0a3350140a5779960a7559ec0aadd1300aafee9d0ae032f70af7d4250b0d58840b1bc16c0b29829a0b7382220b98aca10b9e12300bd6d9730bec146e0c1d36870cd68a700ce22fd40d28caa70d2c231a0d5643150decc3d40eafb6ff0ebeb8e00f077db10f1afcde0f7db2320f8cd8370fa4c6540fa9b0370ff79a9a1033da1410390f121078d5701084ed361090b42810a1375010b45ebe10cb68bf11019aeb1112b02a112979731146e1631155d2f0117c89ca11a894fa11aca97b11c8182411d59d4c1207cd97120f71f112667681128f5a5012efac8612f97051137a663613aa18ce13e19d5013f4c06514b23fc814e62ac614ee8f9b14fd63f2150471421593e5b815a8750915c95ba015d3d7f5162c502317106a0717224b3917d9c652180f5e3018588a211891a165191ab0581999030a19a1c8a419d6d9691a22021a1a93c4741ad8112b1ada4d261b2eb9c31b7a2b0c1bf62c611bfb7d6c1c24eeb91c7d62e11c99dbf01ca7ecee1cc0447c1d26ed9f1d27bdb11d51ee101d5671ca1d670f421e0771ee1e08adca1e7b225d1ee05ba01f3019441f8585821fadb6f21ff60cb020731783209aded920a0d88220a60b5620d5491120e6f3ff20fec56721521260219f246c21ab330d21ace6c7220e0e1b228d771422cd0a4022d59ec222dede2123229d42232b6e1c2343bf6d2378dbc5237e449823a86d5423dc33bd23f46170241466aa24d13e88250bac2b252e5b6f2581c5a625993f0225fcb2872635e6ec2637b78b2683b74926ecf93126ff0bc5270481bb271cbac12767185d278dbcee27b4f39a2823023129294cd6293d5d85294fb96b2979190a29d3aa7c29f8dad42a516ac72aa7baf72aea1ec02b2f41192b3df5812bc79db62c23db6c2c4283732c9bdacd2cb612812ccfc7072ce8c2f92d1a9e132dee578b2e34d8c92e411a782eca97d92ed7d6d62ee1c6a02f06f8f42f54d2a72fc65d2d2fd6ed4630329c1d303b5545304445c130830451308edb7630940bf230d0774430fdb357311146de3182f4b83190b419319e9778321447de3217a47f3228b27e32600636331bef2933d95d3633eac6e434161168343499af3484c87934feff243512b1a135387cdc355e507c35a367be35fce16b361880b1362d7ff8364921713655cf32365e8b60376f0b9137929734381131d3381deeff38fadcc439069cfc3915d89439265ffe396f591e397d1fcb39f4cbcb3a78ffb43ab4ce4f3ae369e73bfd4b913c2ca77d3c9cebfe3caa95bf3ced20a73dd390c73e4e1c323e79e51b3e7e6b2d3e9527b73f02dbab3f0ecb173f9b9adc4020c420406007824087f9c240bf9ccb40f91c134128cca5415937ed415bf66641657cd041683f2a418238d441dae7c54209c9794250ee2f4294eb8342a9ae9742b904e642e8cf64431d4c9b431e8436433e591843636b7e441db5d2442670a1442b7f3c44559ab844590b3e4466c587448372e4448b973144a7ea6244f08f704526b43245b8b76145cd29c24633cac6467fe6dd46a3a16a46d6b1b947299fa7475acb8f480d59a9481fe4c14847b62948600ed14877355349a36c4b4a25829e4a2e51084ac918f24af2f9ce4b1014e24b68ae4f4b7119cd4b75f8864bad5c074bee4e9c4cba973b4cf39b5e4d133bad4d172e2e4d370e024d86a1034dc0d9c84de174714df6b2e94e0d8caf4ed214714f08d0894f3fc79a4f51f3fa4f7782fe4fdfdc505005e5c5502a55d850389c17509d56fc50a009f550d5b3a050da91c4511fd1f3515bda9751613a6451dd0b7d52029906520937f35274ae43529bc34d52cb3e6452e8f57e52ec614652fd7bb3531ae2ab53fd927a54a5bccc54f2405e55098e445535169a5579b17a5593ca4d559c458455fc824c55ff2b6b561f741356711aa7567d506156a6ebe056ab548356b15fc356d4f27c5700220057093e6e5727307d573fc733576ea33f57a3bd3757edcff85862391258d5017e59047ce7591597ce5918596a593f983759475cb959477929596303ab59959b0559b6360c59ebc25959f0dbfa59fd001d5a7658775a804ac55abb16635add52a95adea95c5b43157c5b58ab585b58bd0d5bbe99155bf846175c7dd5515c8866e35ccf1c2f5cf93a715d08d05e5d0e50fb5d75f6615d860faf5dd641c85de77c1f5e3cd7975e765e9f5eecee8e5f2c099d5f5068415f5d8a855f7ffb8a5fcf43a5601b15dd6050ecd26069a7bf608684286144ed5061d1debd62004b2a6204606562b3a8ac62b7d6eb62f6f0856301a9546360bbc963b14fd763bc65eb645ab8c2645f4eee649343fa651285046517e068655a405a656ac9b0657fabb26591feec65c98c4e66230b4a66bb6dae66e5ceed66fe98ac67a6002a67b067ab67b568db67db436f6800f056682769f168420b98686492fd693198326995bd9e6a3c38316ac48d586b1e92ae6b800d706bb8c8e76c145c216c7bd9aa6d0cb1d56d0f98cf6da108196dc110f56dc3a8fe6e95a83a6ec81e736efd35fe6f04fb896fcb699e702e842170331a0a7098e25170c23b5f70dba5ca714ae9af71bf95ff71e7e91c725606ef727f6c9b7282ad33728946c6728e58da7291478872ae70e372bcb01672e8d6d67340145d7342c520737ee962742803f57433d43774ff6dc97530b600757ff66275a5258e75e254e375e32b047641be58765681567697cd74769e928876d3126876e727677778419877811f7277a2581977ad526b780c0bf178107d9d781526bf7849970178ef8c6778fc3d53790cedb9793bf68f79683887798863e5799fd36c7a4667837a5d4f977ab5d1eb7ac957fc7acb84d97b157ebd7b19829d7be56ab27be8b6877c4ca3cd7ce8e58a7cea7e237d56ad5d7d6c1fb97daba6867e0eab337e33fc087e5f64cf7e9461977ea6c9e77ead7e577ef36b807efa2d277f5470ba7fe413c57ff611ef800ca45a803a381880899ade80bf449080c1b5e280d2c931818c26b681abb61281aeaa6d81bad40481cc8e31820a08ba82918d8782aaf54783422e0b83537a998394461183c343188428c633842ec66e845293da84721cb7848daf2684cac50484ef3d05850d0e83858294f885a1abcb85b295d985daefec85dff6ce85fbcc5586b189db86c52334870b58c087358289873fee9c87576b64878db9ba87aae96987ccc5c487e97e5287e9f5c8880ed390884280768848444b88b8f16988d3585e88daeddc88f05cdd8944c4b7894c861d899e1c8d89cf6fea89d35b4189ea86c18a00575d8a02477c8a3972438a4c85f68a74333e8a838fef8ab2022e8b29eb228b7578df8b8902048bb3edc18bdb235f8c80bfd48c90d3f78cba6f8d8ce081918cfa1cdd8d076f908d9cbd798dd8c5c48e010c418e5511268e562de08e8504ee8f55ffb18f6d0cea8f7080718f89e8a88facc7788fafc8878ffedbbe9024aa7f9080f5a091079e33910f33e89129b298914c8753916e75fb91d297b491fe4a1a92196a2392afcaa392db8fa1933bc3fe93f4a6d09400fd65948be9eb94d3189b94dcc09e950ab0559528c1c09537094295636cc89648b8b896966403969eca0596ac06b796d1c79a970c29579725fd5e973b4818976b146e977557d4978b8c8797deb66e982aca3d98307dfa9841a8d8987f1ee398840a3698a9efca98cb72ce98cd62e69964c5e09973e9d79980acf29994a9e199fc37649a3ec2059aa67a2e9aabff329ad05a149af56e0d9b0327a89b0c9a889b3b102a9b5b72fc9b6c91f79bb5064a9bc182499bc92a229be093a39c1ac5eb9c327fd19c5a500c9ca562be9ceca7ed9cee50eb9d4d92d79d5cc3ea9d6f5e1c9d99f1f29dca9a249e3430919e8b67849e9a2b8d9eb662829eb9b1949eea582c9eed8b609f3532099f4bae0e9fa6d732a043314ca045bc73a0527b10a05f4e68a067387fa070db00a09e5d18a0abc2ada111f2dda1165441a119d38ea123daaea14972b6a1551d1ca1821b34a1a1484ca1bda526a257a004a26b0d14a28797afa294107ea2ccc965a2e51500a3118a3fa320ffe2a35949b5a3709d24a375f543a3e346e1a3e5b710a40a4ec0a48e9716a4c9bc4ba56e97b0a586d135a5ab789ba5d35dcfa61246dda65ad6fca6854c6ea6af52cba6d78c1ea7013461a74cf075a78ff779a8183f6ca878ad9fa8c42302a8c472d7a8de0b77a8de1d5aa8f0fd47a8fd37fea9333aa0a943b0faa9448420a9538872a95f6542a9816777a9dab1ffa9ef0eeaa9ffb985aa42a6e6aaa084abab1d7787ab2929beab47f9b7ab78987fab85fa08ab873ff3abdc861aabf0c601ac134ecfac185beaac30a9d9ac55efc7ac7e4aceac9b53e1ac9d8d53ace40017ace9db2bacf77c05ad312db4ad6c869bad873271adbb7607add81ae7adec31b3aeb45c43aeb88313aed9710aaf1231acaf401738af730330af90839aaf9e16f7afc7d9b0b012063ab03302e3b055aad9b0b76e35b0c2429eb1118cf7b12998e6b175ad9fb1958426b1a43e42b1bb12dfb1db544bb1feb112b2c68c52b2cd3d3fb2f308cab346ebebb355a8f3b3889575b39bac05b3c53bf0b4a8ca82b4af1454b4b627ffb4bab45bb4e2e206b4ef9b7eb54a657cb54adac2b551eeb8b55de669b5ca7274b6083868b67ca020b699e8e8b6d7e8b8b6db7c36b71d78c0b742c6d7b7631d66b7633702b76d5f4bb7bd4943b7dc9d8eb819d11eb81b3ea4b84daecfb855aeb0b8cb4b03b8ece93cb9484b6db99bb404ba2ee84dba5f9d7fba66a2d7bb0f6ba2bb608a42bb85b487bbc82de8bc1e3837bc1fbf09bc4df5f9bc5d65d4bc8bedd8bca94f5dbcbd7551bcdd6fe2bcf4403bbd3f96f3bd5b41e8bd735367bdb91b3abdeffb73bea2e63ebec308e6bef9ccbdbf11486ebf382fc5bf3aa37dbf4e3ec0bf5b7613bf627a89bf75b0e8bfac2571c0021274c09c103cc11a3ca9c11cee9bc139d3e7c160722bc1e90958c20b3c31c233e4aec2c9d0c4c2dc9c42c37e94b8c3a5c963c3a9af31c3c7373bc3eb8071c3fc83aec4238760c47e6f83c4957781c4b14017c4c0cea1c4cc6c5dc4d2b916c4d6ac2bc530de65c56382a5c5c523bbc60a79eec6fdcac0c7010bcac70d15d8c71b2b62c763f60ec7d639f7c8025589c8abf270c8be5958c8cde9c9c8cfc64dc8dd4f44c8fcb633c91815f2c9634cd4c97944ebc9c18006ca48889eca5458ceca8425f6caacbc11cae3f918cb16dc55cb39eb25cb4465decc4c4868ccd54e5ccd0564fecd228c35cd83663ccda6754dcdae867fcec25cb6cfcdb60dcffc7544d0453de8d0502ff7d08d33cdd0f2e87ad115cf99d14ca62bd14f855ed15b1bb8d1890ec1d2c96e93d3053ba8d315e057d36b070bd3e6046dd4e783aad5030a53d515d7fdd5dba6f1d689786cd6d03a98d6ee2637d718d40dd728d4aed793114fd7e37ffcd7fd4fb8d85d04cbd8b3305ed8d61e04d99f3ff1d9ac1b73d9b83a5dd9dd8ad2da06e7e0da13beafda690b7adb2a939ddb57fb98dc37ad62dc4698bddca8887fdcdba032dce5261edcf882f7dd0636d7dd0e7be5dd12aa33dd573262dd8e21d6ddbb680cde4249cbde76890dde79ddb5de812fb0de868491deb8a562dec876d4dec8b3f6def544a0df2d3463df38b914df79290edf8e2265dfa07fefdfd3680bdfe84de1dffbc104e0102f6ae04a8ec7e09b1a10e0a7fedbe0ca8665e0e2d2bee137eb2ce13abbbde15d1568e23d4a68e25f9ebae297cf66e2d43ca0e2dfea7de2fa09f5e30eb62ce33ffc0fe3a3c015e3c0bbf9e3d3ac8fe3f3978fe4566acee479e535e4952aaae49e1d83e49e5538e4a4a102e4c85b2de4d761a4e4d93bafe4f5dee1e5066326e58f1673e5d167dae5d3dc02e5d630d4e6250f95e62f69e4e64a544be678c312e67e4020e6835ffbe707ec8ee71722a0e73ce67ae798807de7acdfa6e7b46b0ae7bd988fe7c31f4de80274cfe803abcce804f319e81550a8e873d38ee88d97dee8964453e8b66849e90d3a8de946a7b9e97f3807e98e5d69e9b6cdf8e9b9b8d8e9e1b169ea12a2d6ea544683eac6e09feb230d98eb354faceb509c67ebd3376cec05c848ec3064c2eca11fa4ecec80c8ed22265fed39697fed71090aedc9e8f2edf85ec7ee0ab70dee0dba87ee3539f9ee99262eeeb6beaeeec5c832eed3d343eedb89b0eef6a238ef2cde75efae87b1efc969b2efd59b5ef02d3b0cf04ce509f056f517f057e0e5f0b934f7f0ba63aaf0d9b764f0f53170f1431778f1c9c0f5f1cfcb6bf1d54cfdf27b8c09f2a8ae08f2c2152bf35e5a5ef364056ff36e86b6f376f49bf3ad690df3b1ef67f3b5cdf2f4198dcff42b0511f43e1ee7f46e3debf48bdc83f495d68cf49ec6fff4ac3f07f528f38cf548bbd0f54b6126f5679687f5ca73fff5d32a2ef5d889f9f6457467f64956f1f6586b99f65bc802f66dc927f6931243f6cf7a34f7242e07f7907693f796233bf89f4c38f8af3835f8b4499af8bf0e67f8e06a80f8e6a74cf9720289f9899e2ff9e299a9f9e71abafa0006b7fa1e94fefa2d1dc3fa4aa621fa607013fa64f68efb1a7381fb1bd032fb2b8cdbfb805546fbbc9855fc34a0dbfc448a57fc959463fd64451dfe134f73fe20787cfe24bb16fe3be183fe5909ebff262687ff6b5284ffa1a139"
+   "besucht": "001bcd2300257fa2003f1a580046fe6e0047ab0d0054fc41005d94ef0070e26b0071ecaa007b2b6d008797ca0096452e009acdf200a39d6400abdb7600ae508a00b183f500c1fd5700c7ee2500ccc1ff00e78b5e00f3b8000107858301222048012536e4012949f7012ee503012f7e150138f837013aaf58013bddee0141f82901498b3301530dce016a9a82016e0c25017aa37e01bdc80701cd1c6c020a81b6022c9509022d612a02464e56024d1ef5024d950802571a0f027967cb027e792d0285770a029963e7029d2460029d48a902a4910702a7774702ab763e02c8c8f202cc315602e7de8102e8809002f5ac27036077700379335f0382fd4d03833054039c395d03a66edf03be8d6403ce3dfc03daecfe03e27b4c03f108f803f5fb56040cd2c5040d94d2041313250414d8480421487f0423539b043af139043b029104664e54046655c80467624f046b7c0d0470c193047261f90484c12c048918f2048f82d00497a466049e5e8704b5026004b69e8d04be2bcd04df2605054ecf760551ed79056e21de05818f9e0584047105aa12f405b8230305d64d8d05eb671b060328f50609f420060aa52b0632f39f065364b2066c7bba0674f9bf0675beab06b278a706b4023c06ba48bf06bb308206be0f7c06c5d12f06d8122d070cff37071ac9b5071afb76071e04d4072cf2e6073ce9f60743900c07454ce9074dd18a0753e8e7075696fb076c4ba80777187f0781bed407821bae078d9ee2078ffb670793265807a60b3307b1c2e507bbfc7007ddf3f907e9e89e07eae5be07eb80e807f6970c07f72a6a07f79fae0801c1370808ba980813af36082b8852082cacdc082d0420084d90d008560e280884320308953f5d08af003508bde04708c14d5508c757ad08ca1add08d271c708ea099808ecf7ae08f51dae090de11809241a3b0932d079093a1b6309665440096a10c0096fbb70097397ce098a0326098c1d7a0994ec9d09a5b58409abed3b09bb88c809c5c88609cea77f09cfa84d09f4679f09fcbcaa09ffe3730a0d2eba0a209d3d0a21fe2f0a2971420a2c6b2b0a3eb1470a40f9820a54c2390a5f14970a6571160a6863470a6b25e80a792f420a827d430a8498a40a98a5340aa37d3e0aa4a9400ab7960e0acf30250b02d8800b0937f80b1723d30b234a740b2dfd1e0b2fd4b80b3335a60b413f770b6bfa610b76a3fc0b89a8ac0b89df700b8b220e0b8ba8aa0ba4ad590bb0ee330bc38a4b0bc48ede0bca25370bcb52ed0bd0e1960bd202450bd47aa90bd9c3280bda2fe80bee793a0bfedada0c14f2cf0c2dad220c2e8a100c2eddd40c587e850c619f290c63f73a0c64be530c6e08470c79cac90c7a32c80c8152ce0c85a7830c90ebed0c93abe70c98ec370caa19a70cb345ac0cb4c48e0cba8c460cbeef070cbf916a0cc0eca90d13e4a30d3ffb5f0d4a07730d4ecbcf0d62d7330d6409690d6c11b90d6f3e760d742a380d8755390d8e185b0d9d7e9c0dab44050db01ef50dc0ac300dcceb850e00faeb0e04a82f0e1be6520e2beeb30e33f88e0e46ea7c0e4761330e4a7b640e6ab4900e6adfc00e7442d50e79ccdd0e954e630e97d4c20ea1bdf30ebc14e50ee037830ee20b3f0ee31ede0f0ec9db0f174fdb0f223d5d0f28bd310f2fd7de0f37ee300f38b0b50f4be4c50f4eaff20f582fd80f5f60df0f616f240f7635a00f7738150f7cf8c60f91fc320f9ff81e0fa966220fcc5c1b0fd3a8bc0fdb3dec0ff7bd390fffa70f100ae098100df07b10459d711051663410589dd81093c1ab1095259f1099374a10a39c5810aa3db610ab337f10c020b310c182f610c57fa810c7cd2510d0dcec10e3276e10f5f88f10f8e8e510fce30510fd80c1110d6e21111e00b8112047091125df81113a24a01148ad6f114e0297116088bd1164a24c116b83971190f30f1197640b11b6eb6a11b9369e11c845eb11dc4ef411ece3da11f2dc4a120241bb12055e81121a25f712201b911222d25e122ed917122fbaaa123a53cc123b736f1252010a125b8399126472eb1271493c128c7a62129df80c129facdd12accd2e12d70c1c12d8fb2f12fe14c0130f60bb1315fe1213191c71131ad719131ba5fb13223b001325e3ab132e432a1331b5b81332e9d51336cb7f13434f481348239e1358f7f6136c540e138a80f71394932a13959ac413a9c8eb13c5f1e813c95c1a13d7345613de6ab013ec3f43141c9a64143d70a3145cde4e146903d51472acdd1490022b149977b8149a1b3b14bb6ad214dc4bb914de3c3114dfc38214ec9adc14edac5c14efcd2d14f04b7914fc7488151561dd15167f96151ead1e152307c5152793a6152f411b154cc8ce155912621564f6d115714234157f3f25158deea2159538af159558a715a889d415a9ccd315bc0a0715d2097e15ff809c161fef4216232f6a162578dc162edba6162ee53c1632f18a163d57931640544d16411e24165853c51669ca39166c71e91687d8c416920e3316a14e4416a7209a16bc100016d06c4716e345c516eea2a516f6e3231705cd331713b105171580311715ebd9173e810d173f3be61744cbad175b358b175c4705176406ca17740763177f5af71784c0a7178a80fe179f3a6717a090b417ab89f717ac75de17cceb1017ccecc817d66a0917fcedff17fe95c01807cfd9180f514a180f766d1825997c182a27b7182cc496182ecbcd18374908184a6e22186fa4a1187cf3e11881b45118907794189bcc7118a139fc18be263018c01feb18e312e518f062b518f8f9021905226b190a733f1910dd52191ca7101924b1ed19254b241953812b19584e42196b557b1976d39f197dc792199896eb19b58d2819cc95a019fc84621a2cf6b41a384c561a3a461e1a41ab6f1a41f2401a5680581a5746641a7f9ed11a8d8ad21a906f431a9164bd1aa22de31aa556911ab99f911abdcdcb1ad9ee5d1ae17c791af943741afc24271b016de91b25738a1b2d667b1b37e39a1b4218231b4982fa1b4b6ffd1b4d54a21b634e151b636d941b6ea31a1b9b4afc1bb520401bb577b11bc233c61bc69a8c1bccf9821bebdbba1bebe0831befe9db1bf201151bfd0bd01c0866fe1c10adb31c1d4c8c1c1e2bd71c3792081c38b5401c3e95fd1c52801f1c8414b81c8caf931cbfa9261cc7b5da1ccd92ee1ccee2451cd5e1151ce3a1d21ce99a211cea08b41cef29261d0ae41c1d1aabb91d26c1611d2d91271d343a461d38e3781d401fcd1d4f7f8e1d56f7b41d5b2a791d696f511d6ac6ab1d717d941d730f251d7701081d848f991d84999e1da0df641da33cf21da4ee8e1da8380e1db52da41db5ef991dba851f1df0a7d01df485771dfff8561e0547101e175b331e3adac41e603d671e704f4b1e7993db1e890f981e9628471e9818121e9e3d091e9f81b71ea4c9431ebf69341ec31b721ecee4ae1ee4e92c1f07022b1f0c14221f106dda1f27770b1f3fe5801f4d30201f686b9e1f87402d1fad4d021fb419fa1fb928581fcb2d4f1fdf594e1feefcf51fef93141ff677061ffdced0200cbf9d200e1de62011646120156761201a1a98201e4e76202d3fce203aa4b32078c7d4208229fe2088384120940706209ddc09209e072320abbc2920af585a20c10c2f20cd812b20d8a72c20e08ff020e54f5220ec3f1820eeda8b20f8ff462120b7f321254c0321379f3f21535fe121580e0a21672d31217608fe2182381e218999ff21a8f81121b52d0121b5450121db892d21e6763f21eaedcc22071877221dc9ff22280617223013c522338075223a1a5a2258868422761d70229156b822b28ece22b4e59222b78af422bbd84e22c531b522d2ed5e22ec82e423078b40230813762313e62a231b33bd232fd9de232fddc3233110e52340a803237e058c238dbb562392113e239e7d9223b193fc23b2131b23ba5c6023d2f51523d4dca123dc377823e25ce323e89a0b23fc2efc2402561e240e4394240e936e24101d0f2411fc972424c2402427f31b2431fd0a243401cb247fac1124aeac9624af440a24c8fb6324daf79624dcff4324dfbb9f24eae76624eb12cb24f7ef592503d2e6250d4dbc251e431c252f861b252fc5302537b7252546a4d5254708e82554ad6d2563b4c5256990d6257a98d0258fa52a25933e5b2599b39c25aed27c25cf8c7825eef8e325f1835a26160f9c261d91312628f88e263f4e682647e734264e7ec026502eb826515059265be683265f47e1269c23b526a47e3226a8fbce26b407e926bbe03726bfe74c26c5bfc526d7cfb426e3eef326edec5d26efed8526f2f3ea26f8edfd2700a3e427029aea270df20b27128864271922ab27420669274b00b5274cacf0274e5c5e27530ccd27559dac276811bb276c636e276e4ceb2788f1d1278fabaf279d54ce27a76cd427ca011a27ce724627fe83a8280a1c00280e34a02819ca27281a03ce28382f5c285c25d6286b67a2288381f1288ae7e3288e3f1a2896ffe8289f077928a6ff8e28a7bbb628ab4b9728b8266528d7507128d8bf1128e4b0e128ed89f428f3b71028fa3ce82905165b2920281f2922ad29293379032934e46b2950dd902952cb84296302b4297a664f29831b7629851990299cd97429b7226329c345c429c759cc29d3d96929e066f929e3392c29e5d09d29efd8b329f3be8a29f52a2129f6249e29f6b84229f833672a01846e2a03f7f02a1222572a14c17b2a1f94ea2a2bc4cc2a2ca0072a2ca7f22a3eee762a5c68d72a6487602aa115b72aaa2baf2ac02b8a2ace30602ad4cf062afb853b2b0fbed82b6eaa8a2b766bf42b7f93b22ba0e34d2ba65bc92ba6d58e2bba1c832bdf75ec2c0ee13d2c1088b62c11dff52c1469db2c1feaea2c261dbb2c2edadb2c4ea3f52c5c375f2c5c4baa2c625b6f2c6c767f2c71efad2c89f1b92c8cc4f52c90651e2c917d852ca8b5152cb7deb22cbde6b42ce91e5f2ceb92ee2cf231512d0c09992d266bfb2d3568d82d42277b2d4b39bd2d63d8a32d7b37882d7f20a82d9402962d9524412da62a292daa6fd22dacec512dc80dad2dee5ea62def62082e08af8d2e09d0492e21c6d32e37c05e2e3fd7ca2e4102082e424dfe2e46f58b2e506fae2e60ecf52e6ca8602e903fbc2e92d1922e95b2842ea20a4a2eb4897b2ec6cd232ed24e662ed708f92ee432182ef6a4282eff492e2f0a58032f1c96312f24b8a42f4c6f712f4d2ccd2f694ab52f69fbd72f6a45502f6ff7222f7537922f774ab12f7a78a92f90f9302f96069f2f98c5c52fa2de7d2faef9292fafbdf32fc9e4022fcebfd42fd3986c2fd98f512fd9f2b830104ab9301f25f9303e4736304a9bca304ef54b3057b5843059c1de305c8e023060dfbe3065753b306d81d2306df7d1309591f93095e3e6309b364c309b4cb030a3d14e30ac3daf30ae30ba30bcb9a830c0289b30c8c74830d048b830ed7ed530f0806230fc8293310b26083119dd5f311b4b58311f8d1b312d523a313487d73143a0d5314671f531799445317d871b317de43231ac0ce731c075ae31cd717631dac2ff31daf28431e3936a31e4998f31e8d7c231f04c1931f9e3bc31fe7be03204fae432055085320aa3553216cc9b322301c43223e80532294124323f1a1732505cf73265cfad328a1eaf328baec132c69b0a32dbb1c032ec54d332fb5171330bac0e3322bd7b33287c0b332a407c3331df7333587fb23359620a335b2e0e3365ac49337a9f9833a14da933aa037133bdb5e133c734ea33da2cf233e490b533f7ccfe3406fb2a341dcafa341fb541343c50c5345015c13463bb1c346c43ff3492c13834938fc4349c209d34a6279a34ab7ff234b4806f34c3f44934ca0a1134cd554634d3379a34d4fe2c34e5440a3519a8a33519ca5a351a66f63523bb97352d569d3538502135390b1035410882354beeca356e179a358f810a35ae074135b9479b35bef1bf35cba41c35e8461035ef87df35f601d535f8154a361c921936374a4f363f43273646a6ae36476f10365c53b9365fd35436699fe9366f529e3676313c367c8e54369060cd36995e6136ceb2b336d1f7c437079168370871e83712979e371d8c66372313e337372999373a65853741ec5c3742ab7a374c5e7c374dd8d5375259ac375a2817376078343773ffdb3779e509377c330e37890fa637899f473795ae3037a62d0037aad97537b89baf37cb233037ce87ca37d1806137d3a1e437dcf6c137e787d237f6ebc537fc316237fc52fa3806e169381f6fce384ce2693861a1ab38655656386796ad386b45cb3871fbdf3899a9ec38b274d038b7997a38c1396638cb551238f5bd4638f9909438fddf8b3904c6d039192b6a391bdb2539245f39394713d0394f6eeb3953d78d3972eac8397aa89d399119ea39b06d3f39e0b3dc3a0727df3a1847cb3a1f3d053a2c46653a2d140e3a30cd383a48b7a73a71a9f63a7b2b0b3a7ddd993a8515a23a86b7383aa9ec1c3aab8f2c3abbb9e73ac579523ae779813af1eedd3afa329d3b24de913b253f063b2681b73b2d6d6c3b303a733b35491f3b3a6aad3b3ea9de3b43c3a83b8073df3bb7b0f63bc37e403bc467523bd207103be7ae643bf1b5823bfd4c0c3bfd7bbc3c09f5ed3c2720023c2ab8d83c2c58eb3c42708c3c51d66a3c568ea73c6d5a5a3c7219fe3c7df28a3c8cedf93cb9e6803cbecba73cc6889e3ccbe7423cd682693cf13e323cfb4d7a3d1cdc623d22daac3d23f4b13d24e9363d3c938a3d64c78a3d6bec183d6d4f923d7998d03d89e53b3d9ab56d3da1ad5a3db59b933db86cf13dc36f703dd25e673ddf674c3df72ded3dfe01fd3e00fa973e05487b3e0aa2383e0ccdf93e0d3a633e1dac903e2aa63c3e48f1f43e4a9f7f3e7145a33e825e023ec4f20b3ee2d1043ef070e93efa9c8f3efec45f3f0832fc3f0fba7d3f1a19c43f2349023f29a9443f34e7e13f442ca03f5ab9923f6255f43f755ec93f9a815f3fcb1d783fcba09c3fccc1033fedcdcf3fee5caf3ff10a8c3ff495343ffec48b40071c754011e7ed40326cf74032a4e6403758f14054efeb4061887d4062207b4065b77340702183407b787d40a310f640a3f3d540ad529440f4254f40f8be75410258374109953f41293ee6413a64c84160ab22416cd50941735778417eed8c41a7b0d441abc20c41b69db541d2072141dd379341e5a7b441fbae84420d26ca420eb18c420f22a842133f9142134389422283d04226ec2e422ae6e54245d8fe426471544299ed5c42a07c7f42a3c8c742d2ba0242d383bd42d3e35f42e1084c42ed69c642ee196942f8e24142f8fdc042fa4e8542facebc42fe1d6f430058a443087de6431022f44312808f431786a2431811ff431abafc4336a28f433b49be434127f643420be5435281d44363ae8343692fee43762eeb437a89aa437b69c64387095343892f5f438a61f1438a8b5d438aceb7438fa17543946fc243986905439dc98c439fba8a43b0689443b463c843c7425743d54bf843da9be743dbc32943de59da43e42ff343ef9aa044009fd14402d83f44051e9e440e088e441be5914428313c442bff65442c8e5444307812443a4f69443fc2164447003344959f2344a7e51444abc54644ad2bbf44af80ba44c2f1d944db7dc844e0bc304520c8f54530e4de45375df3453c618d45673f4d4579001e4583c2bc458fcac145af5d3045bd690e45c42b7245cb827845cd218045cd7b1445e3106c45f9337e4606c8174612dcaf4625cba8463103bf463297cc465672f3465f9fdc4670cf23468aa374468e03eb4698b0fd46a1903746bb800b46e14fa646fe4ed046fe8e4347010ef34716ae4e4722b5e2474fe7aa4755ae6f475a1efd476f94b2477c1c5547850fdc4786d7f4479e809347a87ced47afbacc47b973c047c5ab1e47c86d4347d6819d47f74422480e24ad48237eed4826c198482a9ffb4835d173484e27a648513b36485b6b8848614ef948afc15b48b00f8b48b0e68848b8deec48c1444c48e079ed48e1f8bc48f26dcd48fb8006490cc8b34934794649365935493e11e8493f007a494779b6494911ca49508eaa495db1ca495de84d49627e924967fd7349737eb9497f74ac498fa0254995e357499ca26c49abfa2949b82cee49c7b75049dd24ab49ed7d1249f9d5b04a00dad84a02a0154a0674074a0b248c4a1f3de54a34244b4a53aaac4a550f074a58119d4a5d1a4f4a6c024a4a7656a94a799c5b4a7a15754a99d4914a9e67374aa7099f4aabf6274ad072e24ad0f18c4ad13c0c4ae2ee864aece48f4b1b7a2e4b21ce614b240ee84b2552924b2fe6274b31637b4b4f63714b53a2d04b5d858f4b676e7f4b7633e34b9e9afd4b9f1adc4ba8fab94bb07c214bd026924bd763af4bd9fc254c200bbc4c3257e74c3391fa4c44662c4c44edda4c4ef47f4c4f70de4c57b3fc4c841a2e4c9196104c9721434ca1d17e4cdb8a614ce3e5824ce7b85b4ce8d4c84cf32c384cfe36ee4d106c724d11fcb84d1c081a4d1c73044d22c5b74d2df8d94d4117c24d43e8a44d4cc2784d4d3ec74d677b0e4d6fc6264d7e7e534d84e1ec4d8cd17b4d97e9034d98370e4d9a08fb4da6ae5c4daff8464db98e1d4dc914e64dd044244ded396a4e0342b64e1acd484e230d024e24cb494e4337dc4e4c2a364e55029c4e55aea14e6926cf4e93a1c94eb77e5c4ed581234ed812574ee5a7424ee96ed54f03529e4f03c6924f07a6544f093e5c4f0c69764f33dba14f3a5b044f3e65ad4f3e66174f7120f94f71f2484f84134f4f87cbfd4fa68b684fb8d93e4fc149124fcd436b4fd3005e4fdbb7c14ff0eb5e4ffc852c5019691b501d6ec15030287f5040723550567d6f507673b15077126150979f2450a55d9850add3b050d3b2ce50e2c13d50e7f7c050ee6413511b0ac35122253a512a74fd513534d9513a23825143d06e514910bf5157f722515cb71751604d06516bf94651733ddd5179153d51a863ff51c1775051c890c451d36dfe51dfd2b251e04b8a51eb200051f93c1351fcbe3b5211c4fe5248bd10525fb716526c49575286c65052928b9852aa2e9552aa5e3052df08d152e06e5052f4a23752f76d36530e4204530f96cf531be26853312e9e5335a9dd533f7b19536f3ca9536f50a7538151bf53842e4753963d8b5398e5d553a03d0e53a8d54953b9604353c0319953cdc5ce53cf5e5a53d4ce8953dc585953e001cc53e7a2c253e8c48a5403f8ea541a031e542733b6542b27935435ddb1543a4c5a543ca04b54476dec545a24eb5469e3df547949c75488ad6954b00ef054c53f0c54cc678554f159e354fbb0a65533d2d5553b42b5554fe5455555ee6f55571b1b5572332455822430559b9c9955acf96f55b6058d55bde59355c9991f55ee511555eed91b5613c0de562062625635f6a9564344cf5644ca645674ae7c56798ab05691248856b7738356bd51b656c880a756dc051e56e1eb2e56f59d1a5715f32157214bf5572b16c45732ced5573db92e574d3ef4576629e457674d115769157357770958577e15b2577f137c578186f4578c2fbc57a4936c57b6daf457b870e157bf489257c277e157c7340157c8728457d1114a57d3f5e057d8665457f36e4f57f3b1f0580c3947581e2e8d5820f7b65829923c582a5d7b582d53fb58378124588ae4d6589468f558c5f0b658cbedf058d35b4658d6841358e4808f58e6c86558ead73d58f2dbc358f4f57358fe30a8590141b75906c100590b62e85924ae4a5929c07e5940a4de5967d23b5982ad7c59894acc5989c2cf599bb100599efb1d59a64c7559b4616259bbf2c959be541559cccdca59d2b7405a00a1f65a0b6c0a5a0b77155a2661335a3dc4ba5a53483f5a5573d95a7277ab5a76cc6a5a798db65a8b67ea5a9ca82f5aa10fe85aa492475ac852de5acbf97a5ae126c45afe58fa5b1d62e25b24dd6e5b2523115b2589415b3340845b35161a5b46bf1b5b8c4fcf5b94fcf15ba9e1175badb0815baf44475bbb47a95bcb1b645bd781825c04ab605c1cde455c4ced355c530d975c5520b05c5b144a5c6759ac5c7b52be5c7f24615c83cbdf5c8b28455c9ac1f85c9b1e5b5ca688f25ca760ed5cac598d5caf9f855cb39b0a5cc8d45a5cc9eb635cfc69005d15acb85d32889e5d381ded5d43f53b5d4b02105d51ba885d7936155d7c9bf15d8a14ed5d8fc4465d91de7f5d96f7a95d9f6f645da130075db03faa5dec4c8d5df754215df8d7ea5e0524b95e2b92405e33f08c5e3c38955e45cca95e4d1f3b5e53bae05e564aae5e6b5e1f5e6cc1b15e9396c95ea9ac345ec625595ed41f195ed5c5c45edb01e05edcc34b5eee53155f14cfca5f2363fa5f40fa795f5ac6da5f7f41a45f9f606f5fb06e215fbb619a5fbccfce5fc4dff25fc8e5db5fd97b875fda45075fda9c6b5fe672bb5ff252765ff97d936019292e602024ab603d43286056eabb605ba02e6069991b60725b5b60777199608649e4608b98bd609124fb609701a460b5c4b860b7a61b60d1410c60e838c660f0cc0c61185191611d1213612dbe826133af4861520dbf6153859661556dbe6160646a6181318c6199e12261a60ce061b0938b61b5a7fe61bc9d6c61c2f66d61c968c461d522b061f287a861fa145b6202f15f6228faea623ff52f624908ad627ed0a9627f360862924fad629c353562ad137f62ad759362b2587362b5076562b6fd0062c1605e6301605f6303f5ac631f29c0631f63b96325b44e632b263f632d24a46335340163359ada633b1a5a63431488634351be635dd1b2636e671b636e6b416376e2216381aafc63a602d763ba31da63bc82a563e02f6d63e29acf63fc812e641087936417b2f7641bc0646449dc6d6487ad95648bf176648e09e864917d76649d2251649e3a6864a709ff64b4e14364c0066064f4844365046ad66518b952651ae87b6540531165423c42656aefc8657c8c89657f6fb46580bdd465834b77658a71266594936465bab74c65c0751565cd880465e2c30265f2aaab6607c8876617b72b663a606f663f697a6644994c66483051664fd1356650b59a666150ca66658d906668c36766847ed4669fc67d66b1c9a966b8e8fe66c2970a66ebbbd766ed8a7266fbaa58671891746720e430672359d46731f1ab674f17e667627815677bd8546786404167938eff67ae960567c31bcd67e8c9a667fda17067ff566a681b86a66827ebb96835b2ad683792bb68379441684a31ae684ae009685bcdda6861d9806870bcd468a18b0e68c3a64d68d425d268dd9ba868eaf73868f31ef968f7143369070acd690ac4ee691fe6aa69297e24692ff86a693e9273694743ee694d112469631b3a696e9ab9697204fd6973478a69780da66990b81c69af52c569bc3b3369cd9c2069dba3b369e4495c69e6182b69e61b8569f2c71269f7d09b6a0931a66a0c22536a28269e6a2f5d9e6a3312416a3ccab26a3ffd976a4361656a51b98e6a54619a6a54cce96a5c1d156a6b18ab6a714e366a789b576a7b8dff6a8e51846ab205b76ab25b8c6abd59056abde9746ac65e476ac95e4d6aded62e6ae572df6ae910806aff451e6b00474f6b1000a96b1371aa6b1919e46b1d53ff6b22c63b6b2fd5fc6b3051ad6b3a5d116b534ea96b5647206b5d922b6b8019b36b9330006b9e31536bad28076bb4d39d6bb6359d6bc26b516beec06e6bfd86096c02ed5a6c0a33126c142bd36c23f1956c2506906c2f60b06c310cec6c5401b46c578d226c68e8976c70f8b56c73dc486c8056156c8908106c9496006ca00a336cab52626caf3f676cafba846cba20fa6ccdd7a36ccee2066cd6e1c26ce0e9866ce4bebb6ce526716d13392e6d38fcfc6d3de9906d4017136d455ac26d6b820d6d7a6bec6d7b829d6daac69e6dc18e046dd526146dd5cdea6df8ee736e0032b66e004ffb6e09df116e15934a6e1629106e181a4c6e1a8cc76e285dd26e3098726e3f4c286e58bda66e6389296e7b03536e7c6e526e8bf4346e9ca9d46ea3b7766eb0a5e16eb371066ebe1d2f6edc378c6ef0b3d26efb60d56f0dc9c36f10aaa86f17e17a6f18715d6f222a9f6f24a8b56f24d8966f2ac7ec6f32e88d6f390b0c6f5e96f46f6058846f67385f6f94099b6fa858d66fb884936fedd02d6ff28d5270092c957010d24170135a8270167ec8702ffbab7039a3e2704460ad7047ae3a705ca025705e4463705e730c706202e27070200370c00da570e0273670ed368d70ffc376710c96c671142380711bd2ba712bdc667135f898713d7e4471455fda7166b56d716bda9d7173f0f37175a2e57175d28a7177e98b718542a671ba94a471c1d94671cb3cce71e6be2d71efd38871f5d6d0720cfa19721d329d72214ae8722a78647251154872679b4672706627729dcdc372c55fd072d33b4a72e1ffe672e7cdec7317d5e2731d07ab733dea02734fb52c7359146f73705e067372da867384a6cd738a5d22739203d9739707687397ff3473a6c82673a7773e73a8952d73b9b59f73bcbc5773c28d8873cb5edb73cd334173ed19cb73f3a4e274081c27740b02697437ac8c743c76747458085c7459a841745a57587466e02b746e33cd74770858748c5e467496d75d749b52ff74a82ff474ad524b74ba46d774c8bae774d2286374e33c5774ed2ea474fb709f750c2c0d75128b1a75194e46751ea46f751f94c975217f00753c2142754b7caf7569902975728ab875734bb3757eac2d7580e63e75a4269b75ac05e775b6f28e75d6aea775d6c63475dd405f75efa0e175f5a9f175f5cd6675fd8b9a7610a1dd761217ef762d67cd7639f0bf767b11a07697ec8c769a3d7a76c9106f76d7e51b76f8467776fdb143770847587713047877166bb27718c0817718ccda771aafba77256b197753f25777822dd877823ad8778258fb7788e0fa77892d85778deca7779d0e1d77a0a92b77b9536977c3740877d0bc8177ef00f377f2aa6a780c2d74782ac809782bd052783af9c978508922785103347852a2587855df1878606ecc7863f6e67867e53d7874d0a978866e26789b7cf378a1b03178a2bdcf78bbedec78d2b1367905327779056987791a7a3c7948f7627949316c79507ff379639774796ff20579977d91799961f079bf992379ddbfef79f19a4b7a0c94d77a13c6f57a14f5527a1b52697a31e7237a42804f7a4365d87a4938337a531c1b7a547f4c7a56d03f7a63e8cd7a779fcb7a824df37a8d80b27a9cde507ab83a137ab8f92b7ae24b127af812727b23dd8a7b24908a7b42e2047b4547547b5624187b665db17b6b82bf7b6c67bf7b6fad787b754f1b7b7688fd7b82b15e7b8f04cb7b9224b07ba14c4b7ba97e197bb33fb47bb6a0e17bb826757bd33f2b7bd83c597be629fc7c187da17c1983fe7c32dc897c37408f7c37ff407c66aa007c681cad7c6e7c947c756a427c8d10b37cabfe6f7cc569597cc818ff7cd6d9727cdb12cb7cece4737cf06be37cf794af7cfd5b417d02bfc27d0f17eb7d30f1727d44a6267d73360d7d8b26947d963bd07da6b5db7da9f9d27dd87c997de537c57df7f4847e36a32a7e46846e7e7d2b547e9ae59b7ea074097eadeb597ec75bb77ee187f17eeeea577f2e3a237f3fb96e7f4a4e987f6a0a347f9b80ef7f9dc6197f9e4b1d7fa8d18a7fac5f647fac7bf17fc03ab87fcc850a7fd89d6d7fea3a3c80118603802c560e8041198d805e1d3780719797807727ae8086560780b3c5a980bb131d80bd369180c1768c80d01f6b80d34e6d80d9d9eb80f02f6a80f90dc68103ec9981085f4e810abf13810da9b581152cb9812c7aaf8135576b8140769881423261814836c7815a7bb4815cb69681666ff5817474ed81806eb78189a708818dcf2181a30a8d81a4386e81af426081b0131b81b3746e81b68ed481d16c63820b8494821c820c823c4ee2824a3ded82569609826d17158274dfa1828d695f828d6f7a82bf34a382c456e082c82d8382c9c7e282e2975f82e3b86e82fa94b7830dd3e3831e0e87832126bc8334f0718341b32c834ac30f835ae3c5836f7cdc8372aca083835fe48385511c838b5809838ec1fc8398e22d83a27aee83a68ebc83a8277383acd7a283bee60c83d0ed5383de9f968408f5898432b8d6843c3ebf8446908e847639e784776abf847c5c718497f7a4849e7d0284a3ba7b84a9093484aac18e84aec2b384c8ee1b84d9370684ddc2ad84e4822184f8871184f8ede78510db438531c1818551c9338554143a8555276b85564dcc855a3782857abb6d857d4f9e859f512285a7a21685dd506985e6782285ebe973860da3e4863527b686507d71865dec4386670edf8668a8858679477e86a2fc3786b4d2fd86b66b1986ba51af86c3d5c486ce89ed86d27c9986dbfa7286e7791686fc1a5587147ba487432f0787459c1d874c821a874d84e88752e64d877242d58780828f8784d2ef87893976878e88758794547c879d940887a0993887b5409d87be43de87c662c487c8f70e87cf8f1c87dd1c7c87e1849987ed326c87f21f2f87f2e1e98803d258880976488819ba7b8829cbe6883bb22a883e0318883f1182884090b3884f180a8857591088675dab886f8ce98870ef5a8870ef708872b6428877219788845a3e888b4c57888c1027889f873e88c0b79288c80e2388d2e16088da634988dc511088eca19588f0658a8933e5328943834e8943aedb8946260d8963348e896fbc9489722e2c89772656898e74288998c8fe89a9b30d89b0ad9b89b4ca6389b69b3289b9711e89d4983c89f1f59d8a0094fd8a074ec18a14fea28a19531f8a1f3d398a28437c8a3930dc8a4aa45c8a5689a18a5cb5538a610e548a6f9c1b8aaf9f8c8aaffb448ab24e6b8ab6f0a18ab7e3bc8abfcc168ace6dd78ad04fd78ad06cff8ad136808ae7e5c98ae924848afad6d58b0674c28b1e126b8b1f98838b268fa38b3f8b3b8b43ccdf8b4a61518b666e968b6a49b38ba0d48c8ba53ecf8baa393a8bacfcbb8bcc21448bd32c288bd70b138be32e3b8bee1c2b8bf3bc968bf7407f8c03ee738c1876e28c1b77938c37a1f38c3bf36c8c3c0b1f8c46b0098c49996b8c4a495c8c4d3d568c5607b18c573b888c5c2e668c7226e08c885dcd8ca492cc8ca928138cadea4d8cc132228cc335d48cc4fe1a8cce76988ce6acb98ce898fb8cf0f8588cf253238d2eedc78d354a698d4208068d50d26e8d51041f8d56a9598d601df98d6bfb5e8d72c9e28d7888cf8d7e29ba8d91510f8db7ee8b8db93a158dbf54e48dcd99338ddfd9b58dea079a8dec343a8e10a4918e10dbd78e15191c8e20430e8e2b4d0c8e2dfa328e2f92228e32d74a8e3cd9468e546e758e5a836d8e5fdf648e649fc18e722aee8e973dad8e9e3ae58ea21fc78eadf5e38eae75158ebf75058ec5d79d8ece3d608ed69c688f01db9d8f1089a28f19ba668f3664f88f37a0408f47affc8f675b958f6b1a268f83a3cf8fa0aef58fa351728fa928538faaffe48fc95d5e8fd6691d8fde28468fe17f2d8fe2b0d08ff2b7b48ffa11208ffe1fe090019721901fd4b19024abdc9025a444902db39a904061ec904b0ef69055ff24906a8ecc906aab13906e4f67906f96149077870a908ae5b8908fc5e390908d7f9097b3a690aa630690b79e2c90bcfc7190be9cac90c8f6a190cf071b9113fa03912376d1912b450a9145e2b79149822d9165d1ef917d4405917ff99b9185e2bb919d79c891a7cc7b91a80ed491a83e0a91cbd8a591e3d34791e68875920f4517921453aa921b85669223a86c922a52d8922f1a8192651e89926d581e9275e69a927d992d928127af9282989292862223928908fb929cd6ac92ae25ef92b9fefd92c43a6692d1167792eadfb592f4460c93048bf8932884d8932fd80e934256d5934c7ecc9363c8bb936cfe5d93837fb2938a91ce938f48c6939a8530939cadd193c5fb4e93c86ec893e0ddaf93e1e87293e26e7a93e75e3f93fb2e4893fd04469406b6cf94083c3c940a0b1894173ecf942167bd942379dd942541b79428e64f942b6a9b9441adf5945c069f945e834b945f599b9466a6ab946ecd28947828fd947906e894869018948fcd639495376694ad38d894b285fe94cdd22b94f1179b95083678955e8b8c956a3a45956edebf957de76e9587fb9695c25e3d95e0961895f2509e95f256399600668096068b7d96138746964365679647c27a9665f0bd9667e897966a2503966d9e9a96729e649679e991967c5f97967f0e8a968b7a7a968c4a7c969e726196a5ed1e96aed47196b3ca1896bb82fc96c1952b96c7594f96cd68c896fc6e53970399d9970ab4b997127478971bb830972671f29741b9ba9745034097459ab49748f90f974fa4479761bdd49763666f978705cd9797cc6197ac373097cf82a197e446ac97ecd72097f3347c9810a13098170a339819ad66982006bf9830077d983de791984a276098518269985811ed9859ab49985a4f5e9864d70a9868c068986d5f549888b37298bea0a198c6298698d3c16298dbcc4898e6929398ec42ba98f51ab299087b7f99107c7c991478069919e975991a8721993cdc3999774d159977829899825f7099830ac1999c1c9a99b4e26e99baa17499d0fe5d99d809f299d98fe299dc70f099df7d7599f6b5b799fd3fee9a07b5bf9a09fc239a0faea59a5046a59a5094039a51b5e99a51f8089a6751269a6a1bac9a96675d9a97fdce9aa481cf9ab674659abff7de9acadf679ad42a249ad521099ad991609ae80f239aed8f729b000ef79b03b8ba9b06c7179b1ff6699b25198f9b357b259b3606269b43aa0c9b4fd86f9b577bb49b5ad4db9b5c1c649b6726589b68bafd9b6c31e99b6f560c9b7a90069b7f94b69b8b4cca9b8b89f59b9056c49b9c25ab9bb430589bc06b199bde76b39becc3a09becf7bb9c0bf0599c13f3509c14d5539c1c2a289c27dcaf9c29ba099c429c739c4b7b909c68d2019c8730449cc0081c9ceb1b079cf8a56f9d0c611a9d10565a9d2aab6e9d36b31e9d48030c9d4eee4c9d4f9cc79d53c1989d5769fd9d599ef59d6aa8d29d70b60d9d9a507c9db63d4a9dbf108a9dc392f39dc729a29dcc5c019dd903469ddf1b239df0571f9e0013fc9e0b0d069e1cb6359e437d2a9e53f1e99e5afc549e5c4e039e64447c9e6533659e7a2f0a9e7c84159e7d4d239e909ccb9ea2f2809eab96ee9eaf9c059ebee1509ec1b6f09ec24deb9ec56c6f9ed214339ed3429a9edeca109ee60ac29f205cf29f2709e49f3615419f4f5f8a9f512b4b9f6145d39f63522f9f9f71289fc3eee79fc6916e9fd9da669fe1329e9fe2e45c9fe785869ff24efba0079e4aa023df05a03743aca04c31baa0696dc6a06f0b1fa0807715a0999148a0ac26fca0b5cd2ba0c4d860a0cba7dda0cf2f8aa0ebd615a11ca5c6a142520aa14346f9a197eb55a1ae8a12a1bfae64a1ccacada1f27c96a215a3d1a21a5e1ba23d3f5aa24479c4a24e1beea2562cbfa257e661a27fdf4da2816d01a28cbc6da290185ea29b62e2a2a8af12a2aa0cf5a2b3f42fa2bb6339a2bff7baa2cb540ba2f06002a2f48b52a3128aa0a32b0e25a351b5c0a3677e30a3689ecba36e4c89a3892024a38cf8ffa3928870a3b2fe40a3b9595ca3cc0ebca3cd8ecca3dba9a6a3dc060fa3f56fe8a3fc1368a42a44e5a43864f0a448effda4541a90a470c94aa474445ba488851ea48f6cb6a495f0d5a4ad83a8a4ba26fea4d2cfeda4ef453ba4f35082a501be68a50c801ba513ce6ea51bb9c3a54550d3a5517cd2a554112da55e7ca4a56cfecea58c1ae3a59fa1d1a5bbfa58a5bc52eda5c04a86a5db45d3a5f633f9a61bad8ca629cfc8a62f1391a6354b9ba6396ee7a63e777da64544eda64d5855a64f2927a64fd1b9a6523d97a65f1a30a6612880a6672126a675ec5aa6801459a68de4eba6960406a69770ada6aead5ea6b03f56a6c54771a6cda14aa6cffea3a6d82bc4a6e54a2ba6e7405ea6ea222ba6eb1ba4a6ee771da7154a85a71b5ceda721f957a7355131a742f733a753f905a75c00b8a76e0afda7716959a784b10ea787af95a790a60ea7ad5644a7bd0e97a7c8a3e1a7d0904ea7ff8505a8029adaa819b136a823c41ca823d6ada825cf49a830119fa8324e3aa837728fa84d699fa85003b1a853fb6ca855b116a89fffb0a8a33518a8d5f01fa8e15c79a8e3d7c6a8e60c8fa8f973f6a8fc95c3a902dfc4a90a89f7a91e108ea92b0997a93bc746a9479bdaa94bb319a9547fc6a95d72c8a983315ba999a3d8a9a69ceba9a8a5dca9aafc4fa9b1b588a9b41ab7a9d34399a9e2a60ea9ea30b9a9ea8611aa17ef5aaa34f4edaa36751eaa4b37b1aa6fbb09aa889d04aa8bf05caa91f471aa94e963aaa5565daab43a3eaab7c848aabe0ff3aac0f64aaad8b7a0aae339cbaae81156aaea27d7aafb6bbaab05ce9dab076ad4ab0b9db5ab10065fab164f1eab1a8c5aab3d7646ab436bcfab45784bab49cdb3ab5382c4ab569402ab5bbfd0ab71cae0ab7f9616ab80d1a5aba051d3abb7777aabc4c35fabc993f8abdb66cbabdffb76abe6aae1ac01c6e0ac0c661fac13f1abac31c0ebac34cbffac3a990eac684e44ac695d03ac6d6073ac8646a0ac883c5eac95c1b5acab44beacaba45eacabceb3acac3e8aacc96f08accddfc7accf74feacd12e8aacd29d64acdfd180acf2a48aacfe0220ad07890dad4f3c26ad59790dad5bb116ad5bccf5ad736e45ad7a561aad84ef59ad8636d2adaf9118adb6ef4dadc8eb2eadcd46e9ae027f45ae0f7bd1ae11daebae1cf331ae225bacae2cd6feae38ee31ae40cf55ae4193d4ae42abe3ae46350aae511544ae5136caae709c81aeb00f0caebd5e79aec17badaed41466aed602f7aed8dc14aedb8ff7af04d078af2353a3af27f98eaf46f508af55027caf605dc2af785414af7dbb11afa1137dafbc41f2afbfb72fafc1fdc5afc37c37afd12eacafdf1f7eafffbaa0b02d40abb030f950b03d84bab04849c1b04c10fdb04f5c17b06c9ab5b0833222b087e31eb0927e0fb099f49ab09b851ab0ae69dfb0b43646b0c9cab2b0d01feab0e59b9db0edb20db0f75281b0fae0dbb10a2cf4b10e1f3cb10f5ea5b1110f68b120e867b14d3786b15f0bacb1672730b16e2959b173e9f7b17bfcbeb17c3df1b18ea491b1903a72b1ab08c5b1ba2ff3b1bd217bb1bd9a70b1e41f31b1ed55f1b1f1087db1fa3ddab20e4683b212b4a1b214894cb21600c5b21f1692b2493a2cb250a863b264380ab267c0f1b26e2892b2794248b282a18db282f12db2892ddeb2903e4db29b044db29dd534b29e14a6b2a1a933b2a617ffb2a968d4b2ab14d8b2b17f49b2e1add7b2ebea1cb2ec32f2b2f85904b31d8666b31f85cdb33332e5b33c6e09b347802fb34bf526b36a056ab36fb011b38a6203b39d3e72b39eef7eb3a9945bb3b11d82b3bd5181b3bf3d92b3c89129b3cb7c60b3ce40b6b3e95420b3f7cb35b3f82e1bb4430992b445fbefb44cf5c4b4520be3b46c9314b4702db9b4705b1cb481ebdbb489cf54b48ffd45b49c1b2bb4a1d32eb4d15bd8b4d31c98b4d793fdb4ec9f90b4f34559b4f47040b4f4cfe7b5282df5b534165db534c3a7b5350a40b538dfe4b53c1c6cb54281aab546bacab546e4d7b5535d02b553d4e6b556ebafb557dea0b55c5b2ab568b983b58dd720b59128ddb5a6b6eeb5b1c969b5b20556b5b3672ab5baab77b5cf5fe3b5d85736b5de1af0b5ec2373b5ee1582b5ef6b51b5f5b35fb61a4671b633dabab635701cb63c5b7ab641f866b64fa8adb655b6a0b65ee211b6786629b67f32edb6878681b6898fdab69cecedb6ae1022b6b6a650b6bbf3d4b6d240fcb6dc697fb6dc79f2b71392f5b721f880b729ca8cb74cdc3eb75c3cacb75c5686b75d3023b77b0667b7872c3db7882a2cb78d11d0b7917c77b79b41d3b7a4fa2fb7ae5594b7b26671b7b9652cb7dd92d0b7e0dff1b8008c35b80b33c1b814c4b1b81ba1ebb8234437b8238282b82df332b859f64fb8627a19b87864c0b87b94a7b87c56cdb881b6ccb8918777b8976d1db8a7d747b8b15dc0b8d00ae8b8edad01b9099a6ab90d4c29b90e9789b91fbc94b9370169b93efbffb94110e0b949aec4b959f3bdb969ed1ab97f2df5b9957203b99ad13cb99ed6a0b9a498bcb9ad020bb9da17b8b9f1cb0dba1115feba1b47e0ba25e554ba383419ba3a56efba3bc712ba48baa1ba4c9899ba583df2ba65a6e2ba709365ba78608cba7ec485ba8558d5ba916402ba91823ebaa3bf81baad5800bac81ee5badc0689bae930abbaead0c8baf7f134bb03ce32bb13c4b7bb19972abb2d9042bb2ec275bb31082dbb5144b5bb52c5e2bb5524ccbb5d4fb2bb6b2adebb7869b1bb890a93bb8b34debb96cb2abba190febbb87f25bbe852debbe8ecbdbbeac83dbbeee213bbef6b84bbfe3826bc02be82bc058106bc06b01fbc1a8b8abc1b2a7cbc2ebe60bc348ee2bc3841d8bc3a3820bc4fdc1dbc513ebfbc64c7afbc661ef0bc69da08bc7e0cb9bc8a84b1bc9aeb4bbca013e4bca707f0bcae40cdbcae4676bcb3d52bbcb6eb8cbcdf9590bce7044dbce76e25bcf68bb0bcf8c29dbcfc0d44bd08b2e1bd0a50aebd2000cebd321c51bd497598bd58d518bd70c29abd728b31bd7b3c9bbd7d524abd880dedbdb7f5cfbdb8e324bdbf197bbdbfa142bdc80107bdcd3fafbdd7b153bde59e72bde7c37abdf32e9cbe00a19fbe1d6b1bbe1ef7dfbe217f10be2eea08be48fef5be517705be5518f7be55d81fbe58069bbe7a69c9be7b2e87be8009c1be8760afbe937437bea15415bea9fb3bbec029e2bec1ee44bec2e09ebed20442bed9e553bee84ebfbeea14cfbeea54c4befde0cebf05cc92bf13fc53bf21ba13bf309afcbf346ce3bf379b12bf3979d3bf4957c8bf576f66bf5c80e6bf5e8a85bf8f103abf92500bbfb09bcabfb1ef78bfba9e07bfbe1eafbfd1ca3bbfe4378cbffe2b00c000dc54c00278a7c003cc5ec0250ac1c02bb411c0300c38c04acc14c0515153c0608807c0694b93c06ab2e3c0705f17c0783ad2c079ecfdc07d7419c0922c3bc0973c31c098983dc0a77c15c0b6fde9c0da2421c0f7add4c1081ae7c13d9b4ec13eaa95c141a320c152a039c1666036c1792333c187353ec1b3fe59c1b5d57cc1bf7ca7c1bfa2f0c1c80d15c1d8e47dc1e5630dc1f487e0c20705e3c20f57dbc22a5b1dc22d4715c22effccc241f8dfc24338d0c265f560c26f3608c2804494c281cc19c284a566c28a0005c28fbf6ec292f599c2948244c2a8ef9ac2a9f44bc2aeaf81c2b1d0ddc2b8385dc2b8c447c2c6aabec2cd1528c2d34804c2fb9d9fc2ffed2ac318afb8c319eda6c31f3835c329459ac337568ec33ee8b4c33f0f18c34d32b4c362d2b0c364ba8bc3731e2ac37b6ac2c38aaa38c3a6a6e9c3b29e19c3b4c769c3b8db7cc3c32b00c3ee4791c3f68004c427151dc42a2378c42ea63dc43765a2c448e0f1c44c5bdac45e3ba2c46d56c1c4834445c497171ac4a7b7e5c4a9367dc4b0528fc4bea6b8c4cb76bac4dd64abc4ec9d67c4f35ab0c514578ac51a4812c51cd2bac522e903c532d5fdc537931ac53c835ac53f5378c5409015c547d05dc54a5b34c558f8e3c567b9e4c56fa3b2c57a2266c58284eac58c8e4fc59770bcc59bb348c5a4cb8bc5aa8c0bc5bca8dfc5c24703c5c2a06cc5ce50d9c5d9375ac5de1b70c5ee9c37c60433d1c6079916c61860dcc6189ce5c61a6e7cc61c133fc61e73d6c6292604c629d38ec62a14c5c62d0f11c62ed28fc62fe93dc6383dd3c63aeb6bc63bc11ec660c549c6628710c66eeceac66f2b1bc68d4d43c698569ac698fcf2c6a37189c6a99417c6b40cc0c6d60816c6e3b667c6f019a1c71e2a5bc723389fc7479d4fc74919f0c774272ec7781c03c77e81aec7889396c79b79e3c7b309b7c7bcaa0bc7beba67c7c6c39cc7ceb17cc7d22d70c7e229d9c801bfc4c803f886c819392bc819d308c825fa98c826f77ec836bcfdc83afa95c83dccc2c840af37c84982bcc89a8a8fc8bb1a62c8bc59f6c8c186dac8d2698cc8d3c353c8ea5fb0c8f4ee56c9085959c9086497c91c884bc924efe8c9341bd9c93dfa8dc93fb7bcc940c54cc946715bc95a2528c9606c1dc96221c6c982c5cbc989d884c98b4cf8c99f75c4c9a3f9b1c9b5193bc9b9e6d5c9c2b7ebc9d50757c9e11683ca03266cca11ce97ca1eee80ca23891fca2c28b5ca3910dcca3e58e8ca4ccd4bca60246bca6cf54fca730217ca733d92ca75f945ca8e898dca9a363cca9d6c18ca9f1ca9caac23c4caaf5d68caaff2a2cab6a251cabdcd05cac00d71cac3888acacc4227cae20d86caf5cd03cb019bdacb02eaf6cb0ca651cb0d4188cb18d7fbcb248f32cb35f3eecb38dfd8cb410232cb496104cb4aa211cb55db34cb86fc8dcb9036accb91f59ecb96767bcbad852bcbadb8dccbae2fa7cbb1a079cbb5d950cbcb0020cbcbf239cbd0e5d5cbd2f4efcbe35fadcbf335b9cc0dba66cc157d93cc1b8086cc38ffeccc3aca75cc3e2777cc4055abcc550528cc66de91cc688505cc71276ccc731dffcc7ca6fbcc833414cc868bcacc90a9bccc9d4ca8cca35353ccbd9ad5ccbfa53dccc4752dccc5c35fccccb82cccdea2b4ccf3f04fccfcee75cd30154ecd3e6873cd483a51cd554eedcd584918cd598289cd76da80cd7c630fcd86cfd1cd8eea27cd9bdb9ecdc35abdcde54172cde853c8ce044050ce0cdb0fce1a38aece238431ce35bdedce3831eace38b301ce3fb427ce67a7eace7a5cc6ce816e3ece87beb9ce8d2a68ce9a88bdcecfe0a3cee4bcf6cee8b083cef8caa2cef9fb43cefa3131cefb819fcf007310cf0e458acf11fb0acf16995ccf638a8ccf75783dcf7c92f6cf8f09accf9d8001cfc1fb81cfcf6abdcfe4b5a8d0165666d01c3992d037d674d03c1774d04ee622d05ca52cd06d942fd07089cad0845123d0887e8dd08bc89cd08f976fd0915546d0a3ee76d0d42207d0d8ee67d0de3fb4d10c50bdd11ca718d130c843d132b89ed157a87dd15b0906d15cb995d164bd2ad164e9d4d1705adcd17b3fcbd17b5b75d17d2fead17dc927d194b2b8d1bbc11ad1c68752d1dafdd3d1e59351d1e8652bd1ff161ad21ee591d221dbf9d22f8b04d2312919d25062ead250feb2d2692c96d2855c1bd299948bd29b9cfad2a5650bd2b06a47d2c898b0d2cc15b6d2d6a635d2de26fcd2df4392d2e348a9d2f0ee51d2f162d9d2f6a4b2d304c05bd30af473d311c00dd31266b6d32b0b57d3350d8ed3352fd0d3357d88d33d9148d3603805d3641795d37fd704d3954ebbd3a21b30d3ae8f92d3b349fdd3b81722d3caeac7d3d2d2a8d3d65148d3f707abd4064bb8d40dccf3d4173f50d4352202d44c5d63d47010e2d47fe6f4d48b66e7d49fe5c6d4a5d932d4b41938d4c0e13fd4dca77fd4edbee0d5337730d536ebe6d543ce0bd5518942d554109bd57caf20d5889ccfd58b8eacd5b699b4d5c1be07d5c3db2dd5c5538ed5c9f8b8d5d908fcd60f10dad60f7aa4d60f8005d6106980d62f0efbd637eb38d63cb27bd64a9038d64db6f1d64dfb2bd6631bdad664731ed66959e5d669e30ad67cb9b7d68f65cbd6900613d6949401d6a21197d6b10d3ad6beb5e6d6c72232d6db9b3dd6dce719d6e5869cd6f1b70ad70c8493d71e4861d72bb0eed736e576d7380923d74933d3d74f46f8d765e87ed77033e1d774f83cd77c73d7d7950661d7a548acd800f596d8083b4ad81346cdd82ea1cfd83ad72fd83cec86d8411f0ad8424689d862ef93d8748ec0d8aad6f0d8ab008ed8ac340ad8adb98fd8b3bbf7d8bede93d8c3a1fad8c9907ed8daf0c1d90f98bad9216b0ad92e0e32d9492655d953eaf9d95feb37d966c2c6d96d9fcbd9719d67d982c45ed9984febd99b8177d9c3be98d9c8550ed9d9c385d9db883fd9ec7244d9ee438ada0f833fda11233ada24fd94da30aca3da364f7dda3ccde8da4218b9da73cadcda882f76da97b3e6da98bda0da9e5cffdaa579fbdab0a418dab97607dabf07d7dac9c199dacd4fb0dacf2bcadad4b8b9dad9e776dadebac4daea7551daee8ff9daff9cfadb00208edb0fff32db107876db18f211db33f756db38641ddb394d1cdb3a7ea0db6be657db735eb9db750c0bdb757360db7b23d4db8da2ffdb9e8215dbb2be42dbbd7e6edbd21bc8dbd7913bdbe08e43dbf84faddbfdce2cdc20a3dadc2d58d7dc2d65d1dc2f8e3cdc310cd6dc3eaef6dc43ff86dc500534dc5ac438dc85441bdc8c9de5dcaa535edcb5965bdcb98ac2dccd7c7cdcf37e01dcfe436add0329d6dd10b5fddd121d33dd2c8419dd2d862cdd31169fdd3977f7dd4ed849dd60fee2dd7610b1dd7a0a09dd8a70b4dd8f5ebadd9b7513dd9b8288dda3eefcddb1f2bfddb79632dde2d5fdddf3709dddf42432de0b1b9ade0b98e5de0ea84dde1afac5de3a832bde3f04e0de40b8d2de4dccb0de534c17de866cc1de88c8c0de90d781de928925de9be802de9e08d8dea3cd62dea9e8eddeb13af3deb3138adebe5e6cdecc6021dedd298fdee86d01defa6f62df0047c3df0fedcddf129f51df15dcbfdf19c4a2df1f1f08df3d186fdf433e4cdf5f32b0df674c39df78cb1edf7d280ddf889d11df914e20dfaa23eadfcd7cb8dfe3e8d2dfe4cd4cdffd24d6e006f9efe0279a76e0353a7be048891be04fab86e05138f9e05a4d4ae0614c57e0658b40e071963de082e1b9e08d9556e0a3d750e0b2de0fe0bb6589e0c3224de0c52db1e0ccc368e0e20e9be0efd75ce0f16b5ce104713de104fd7ae133a7e0e133c6b9e13edf6be1469770e14cf34ee15b0799e1606214e161ea9ee1633815e168a353e16c9608e16cd452e1788950e181c219e187c87ae18eb021e19cdbc9e19f6a42e1a6a70ce1aa47c0e1b1fa68e1b89521e1c03099e1cbfce3e1e02c38e1f5cf99e20dc460e20f08dfe21900e1e21cb8b6e2552336e256aad5e2786f38e27ee334e2856bf4e28f52a0e2a9d212e2ac1874e2af8ba8e2c558f1e2d4f5fce2eed84fe2f18ed7e2f7ff01e302bb7ee31898f9e32659f4e33aed10e35ad43de36fc537e36fcd04e372da4ee384d86ee38e000de3912f51e39fc425e3ac8fb4e3c67d81e3cf4e21e3d5a553e3dc92bbe3dff3ace3ea3d5ae3fe87a7e402ee2ce419089ae41ce584e42356f3e434b0ade43df4f9e4484829e448a153e4523563e4588bb2e46a2aa1e46c4bf3e47cc0a9e4a7a411e4b297dde4c80ebde4d2cec7e4d33701e4f86004e4fb58fee4ff670ce50555e4e50a2684e52bb8e0e548c54be56cf6aae57d7eeee57f05b4e582e72fe583fbcce58a2bc1e5a73f1ce5cdfac1e5d08b55e5e5c1f2e6198328e637b5f9e642e3f4e65dc86ee66741cce6695203e67121ade677240de679e152e6817877e6892d78e6893737e68bcb1fe68d620ae68f22ece6a2a852e6ab5172e6ac9d53e6bff1f0e6d34995e6f3749ae71ec28de73a395be7431417e74dae44e750c5abe7558c9be75a8cc6e7881080e78cf721e78de66ae79e24ece7aacac4e7b28984e7c0df52e7c5164ee7d396a4e7face48e8026ba7e8069e8ee8182779e826e24fe82bd875e83b3af1e83c210ee84fdd75e854b9efe87efc33e87f8690e88de460e897e2d7e8a69f13e8b29c99e8c464c2e8d21444e8d8e84be8dc67c1e8e0b304e8e201e3e8ecf888e8f8d7a5e9036971e9079f0be90c0cbee9124dd8e917d170e929717de9539fa2e95c836be963ff12e9914b41e9987e3de9b46679e9b8eb65e9b93589e9c9b8d8e9ddbc79e9e4c507e9e786d2e9ea9118e9f3cdc5ea1bb66eea1ff774ea2be3ccea32adbdea3c43f6ea3f8617ea4fac51ea53551dea747d82ea76feafea7e9a78ea7fd302ea952e8dea9a89d8eab5d270eab606bdeae2b813eae3c7d2eaed1911eb071185eb079e79eb0cfcbceb21e83deb5544abeb59d349eb5a20aaeb5ac03ceb5ccfcfeb6a7e79eb74939feb76522eeb78292beb96dc39eb998b04eb9ffd44eba17dcaeba87304ebb0dc20ebd14be2ebdeca56ebe08dcfebe5dc58ebf429f7ebffec3bec02a629ec0de952ec0df751ec13d5b4ec176beaec2d9974ec2f3552ec30bb75ec351961ec37b3b9ec453a8bec50fbd2ec738258ec79c868ec8e749eec9fda00eca17faceca419aeecc16997ecd1ea0aecd7885cecf4ea14ecf8d2eded06c28aed229f2fed38866eed5ba2faed621bbeed7802d9ed896611ed96f33aed9ab5e6edbd848cedc39b2fede1085eede9803cedf20253edf697d3ee05f428ee0f2dd2ee1f2ecfee20a084ee227c92ee2381bbee272979ee640e66ee702bfaee703db6ee9c0c7cee9f920deea220e8eeb562b4eebfd925eed94eb3eed9f57feeff5be2ef0b3b2def15b95bef17d567ef196bf3ef1bb429ef22e911ef2ae21cef2bd9beef3ad7a3ef556084ef613034ef7bd189ef9c44fbefb6969fefbd7b20efd644d8eff1dd79f007e9d1f0128b8df030dc6af03c623bf045e877f07658cdf08541b3f0ae3ef9f0aed701f0b1ab60f0b65913f0d83f10f0d88fd2f0dd72dff0e04ddcf0f52e4af108d8b7f1124d63f11b8310f11f840df1245f21f13014cef1306418f1344975f13a4036f16627f0f18bbc1af18f2178f194ff0af19ea171f1a7c3d9f1ac8792f1b264f8f1b474c6f1bcd56ff1ca5f8af1caddbdf1dba2cff1dba504f20663abf23125fff23e0e61f23e3c92f2412a35f24fb0b7f254e606f25578ccf2668e92f26792a4f26a20c5f29b4ecaf2b79cc1f2b94985f2bc3daff2c7c115f2d6a86ff2db75caf2e2e3f3f3208d4ff36089baf378d340f38f32b7f3a59f34f3a70e40f3bb61b0f3e8b637f3ead453f3fd990af41eca93f430b464f43c342af459f136f4888997f4964daef49bec67f49cb0b8f4a37876f4a45807f4a81ce7f4c97a08f4cc29ebf4f0f907f5254242f52b02adf555f96af55b9bbbf568a0a7f57dcd9bf57e5ee7f583967cf59484fbf5ac97b4f5ad876ef5bff6b2f5c192aef5dbc975f5eec8b6f5ff23f5f6083e0ef631ee6df6361cfff6421108f64466aef67b976ff6990503f6c52120f6c6501ff6cf9eb4f6e315b2f6e38756f70379c7f7070ba7f70b1ca2f70e9956f710544af711c0c8f7210b15f729125cf742b8a1f750c854f756a20ef775b6adf7763286f776c39ff7c02cb5f7c10e69f7c1d991f7c7be5df7ce0f68f7e35417f7f6fbb2f807aa87f80b0092f81ae14df81b1880f83bc3eef83e1accf8493672f87b77cef87ce257f88178faf8992c17f8a4207bf8acaa9ef8b84563f8c3a453f8c8a5b8f8d0e8a9f8dbec67f8e34065f8ecead3f8eebd02f90aac8ef926cd0cf93a2984f93cfd9ff9678735f967c8e9f98082e0f98ca682f98ef175f992b221f9987c75f9a72f6df9abcf25f9cd97fbf9d86291f9f18e0ff9f37c17fa06add0fa231dacfa2470fafa2dce1cfa3368b4fa3cd5d8fa52236dfa6b3f17fa849898fa9d1cd1faaa654efaac3383fab28157fabcbc3afac47d5efac79216fac820cbfacf6737facfb0b2fadb46a8fae5aaeffae61723faef117cfb06561efb173d35fb1d21e5fb206c18fb3befdafb3db798fb453359fb594a5cfb5d7eaffb676366fb707d9afb83c167fb95f5a7fba1f366fbb29023fbbd2691fbdbf8dafbf155a9fbf6cf4ffc0778b6fc1a428dfc2307f4fc568146fc62e7d0fc65ac86fc696ccafc76d7acfc7a534cfc882314fc8a8289fccca5dffcd00083fcd6ec85fce6f1c3fcefe40cfcfeffbbfd0c5136fd3311d0fd356866fd3f4a4dfd422e26fd5267cafd614d19fd6da2d4fd8d8d08fda08306fdb3954bfdb4cdf6fdba5bbefdbc1111fdc32144fdc37d9afdc8092efdc84d31fdd15145fddf37f0fde1f370fde3decdfde98398fdf57e31fdfdda9dfe197e17fe3528a5fe5ce00afe6cfd69fe6dd6a3fe869632fe91a54ffe960196feacbc9bfebfb000fec0c76bfec6db82fec84a59fed74a72feeb83aefeefc203fefaa71bff09d0edff0f4160ff13a5e1ff26a1e9ff2cee3dff2da7b5ff515d1eff557a8cff5c4377ff6fad27ff8310c2ff835fb6ff8c848eff975fd9ff9797c5ff9df224ff9e153bffa626a2ffb6ba9fffd00fe3ffe20df9ffe7ae77"
   },
   {
    "anbieter": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit",
    "seit": "2027-01-01",
    "offen": [
-    {
-     "url": "https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/20_Controlling_und_Finanzen/200_Finanzen/Archiv_Jahresabschluesse/Jahresabschluss_2022_-_Stadt_Oldenburg.pdf",
-     "score": 99
-    },
-    {
-     "url": "https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/20_Controlling_und_Finanzen/200_Finanzen/Haushalt_2026/Haushalt_2026_WP/34_Haushaltsplan_2026_-_gesamt.pdf",
-     "score": 99
-    },
-    {
-     "url": "https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/20_Controlling_und_Finanzen/200_Finanzen/Archiv_Haushaltsplaene/Haushaltsplan_2017_-_Stadt_Oldenburg_Gesamt.pdf",
-     "score": 99
-    },
-    {
-     "url": "https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/20_Controlling_und_Finanzen/200_Finanzen/Archiv_Haushaltsplaene/Haushaltsplan_2019_-_Stadt_Oldenburg_Gesamt.pdf",
-     "score": 99
-    },
-    {
-     "url": "https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/20_Controlling_und_Finanzen/200_Finanzen/Archiv_Haushaltsplaene/Haushaltsplan_2020_-_Stadt_Oldenburg_Gesamt.pdf",
-     "score": 99
-    },
-    {
-     "url": "https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/20_Controlling_und_Finanzen/200_Finanzen/Tautz_Ausarbeitung.pdf",
-     "score": 99
-    },
-    {
-     "url": "https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/20_Controlling_und_Finanzen/200_Finanzen/Haushalt_2026/Genehmigung_Haushalt_2026/02_Haushaltsplan_2026_-_Vorbericht.pdf",
-     "score": 99
-    },
     {
      "url": "https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/30_Amt_fuer_Kultur_und_Museen/307_Haus_fuer_Medienkunst/Witkowski_Tautz_Gutachten_Edith_Russ260121_b.pdf",
      "score": 99
