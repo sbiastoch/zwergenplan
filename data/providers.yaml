@@ -3672,6 +3672,7 @@
     - url: https://www.evangelische-termine.de/ical?vid=796
       kind: ical
       use: termine
+      hint: Die Minigottesdienste des Kindergartens Sonnenschein am Montagvormittag weglassen, sie gelten seinen Gruppen
   availability:
     shown: nein
     system: evangelische-termine.de
@@ -3679,6 +3680,7 @@
   coveredBy: et-dekanat-nuernberg
   notes:
     - Dekanat Fürth; die Website nennt für den Miniclub 9 bis 11 Uhr, der Kalender 9:30 bis 11 Uhr
+    - Dass der Minigottesdienst des Kindergartens nur dessen Gruppen gilt, ist eine Einschätzung (montags 10:30 Uhr); der Kalender sagt es nicht
   venues:
     - id: ev-st-michael-fuerth
       name: Gemeindehaus „Grüne Scheune“
@@ -8560,7 +8562,7 @@
       kind: html
       use: termine
       detail: https://www.vhs-zirndorf.de/kurs/junge-vhs-familie/
-      hint: Nur Kurse, an denen Kinder unter 3 Jahren teilnehmen können; Kurse ab 3 Jahren und für ältere Kinder weglassen.
+      hint: Nur Kurse, an denen Kinder unter 3 Jahren teilnehmen können. Das Mindestalter steht oft nur auf der Kursseite unter „Altersbeschränkung“; ab 3 Jahren weglassen.
   availability:
     shown: unbekannt
   verified: 2027-01-01
