@@ -8183,7 +8183,7 @@
     - url: https://www.vhs-zirndorf.de/p/junge-vhs-familie
       kind: html
       use: termine
-      detail: https://www.vhs-zirndorf.de/kurs/junge-vhs-familie/kinderturnen-fuer-unsere-kleinsten-
+      detail: https://www.vhs-zirndorf.de/kurs/junge-vhs-familie/
       hint: Nur Kurse, an denen Kinder unter 3 Jahren teilnehmen können; Kurse ab 3 Jahren und für ältere Kinder weglassen.
   availability:
     shown: unbekannt
@@ -8214,7 +8214,7 @@
     - url: https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung
       kind: html
       use: termine
-      detail: https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/Eltern-Kind-Turnen-fuer-die-Kleinsten
+      detail: https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/
       hint: Nur Kurse mit Kindern unter 3 Jahren (Turnen für die Kleinsten, Mama Balance mit Baby). FenKid und Babymassage stehen schon im Bereich Gesellschaft.
   availability:
     shown: ja
@@ -8424,7 +8424,7 @@
   name: ASV Veitsbronn-Siegelsdorf – Eltern-Kind-Turnen
   url: https://www.asv-veitsbronn-siegelsdorf.de/sportangebot/turnen
   programme:
-    - url: https://www.asv-veitsbronn-siegelsdorf.de/sportangebot/turnen
+    - url: https://www.asv-veitsbronn-siegelsdorf.de/sportangebot/turnen/trainingsgruppen-turnen
       kind: html
       use: termine
       hint: Nur „Eltern-Kind-Turnen“ am Mittwoch; die Gruppen ab 4 Jahren und alle übrigen weglassen. Wochenregel ausrollen.
