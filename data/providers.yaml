@@ -7375,6 +7375,27 @@
       address: Bahnhofstraße 11, 26122 Oldenburg
       district: Bahnhofsviertel
       geo: { lat: 53.1425287, lon: 8.21985 }
+- id: pola-magazin-potsdam-mit-baby
+  role: verzeichnis
+  region: potsdam
+  name: POLA Magazin – Eltern-Kind-Gruppen, Kurse mit Baby und Schwimmschulen in Potsdam
+  url: https://pola-magazin.de/eltern-kind-gruppe-krabbelgruppe-babygruppe-potsdam/
+  programme:
+    - url: https://pola-magazin.de/eltern-kind-gruppe-krabbelgruppe-babygruppe-potsdam/
+      kind: html
+      use: termine
+    - url: https://pola-magazin.de/angebote-fuer-eltern-baby-in-potsdam/
+      kind: html
+      use: termine
+    - url: https://pola-magazin.de/schwimmschulen-fuer-baby-kind-in-potsdam/
+      kind: html
+      use: termine
+  availability:
+    shown: nein
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Listen eines Potsdamer Familienmagazins nach Stadtteilen, Stand März 2026. Das Entdecken liest nur die Links auf die Anbieter. Termine, Zeiten und Texte kommen von deren Websites.
 - id: awo-familientreff-krabbelkaefer-babelsberg
   publicId: zqj1yd1q
   role: anbieter
