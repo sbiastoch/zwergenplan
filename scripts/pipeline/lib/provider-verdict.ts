@@ -219,10 +219,13 @@ export async function runProviderVerdict(p: {
 
 const MAX_RIVALS = 20;
 const MAX_TITLES = 12;
+/** Ab so vielen Anbietern auf einem Host (Kalender, Website eines Dekanats) sagt er wenig darüber, wer derselbe ist */
+const CROWDED_HOST = 6;
 
 /**
  * Wer aus dem Katalog derselbe Anbieter sein könnte: gleiche Programmseite, gleicher Host, ähnlicher Name, gleicher Ort
- * (≤ 100 m oder gleiche Adresse), in dieser Reihenfolge; bei Gleichstand zuerst, wessen Angebote zur selben Zeit beginnen
+ * (≤ 100 m oder gleiche Adresse), zuletzt ein Host, den sich viele teilen; bei Gleichstand zuerst, wessen Angebote zur
+ * selben Zeit beginnen
  */
 export function rivalsOf(
   entry: {
@@ -240,18 +243,24 @@ export function rivalsOf(
   const pages = new Set(entry.programme.flatMap((g) => normalizeUrl(g.url) ?? []));
   const hosts = new Set([entry.url, ...entry.programme.map((g) => g.url)].flatMap((u) => hostOf(u) ?? []));
   const instants = new Set([...entry.starts].map((s) => Date.parse(s)));
+  const sharedHosts = (p: Provider) =>
+    [...new Set([p.url, ...p.programme.map((g) => g.url)].flatMap((u) => hostOf(u) ?? []))].filter((h) => hosts.has(h));
+  const perHost = new Map<string, number>();
+  for (const h of catalog.flatMap(sharedHosts)) perHost.set(h, (perHost.get(h) ?? 0) + 1);
   const ranked = catalog.flatMap((p) => {
     if (p.role !== "anbieter" || p.id === entry.id) return [];
-    const urls = [p.url, ...p.programme.map((g) => g.url)];
+    const shared = sharedHosts(p);
     const rank = p.programme.some((g) => pages.has(normalizeUrl(g.url) ?? ""))
       ? 0
-      : urls.some((u) => hosts.has(hostOf(u) ?? ""))
+      : shared.some((h) => (perHost.get(h) ?? 0) < CROWDED_HOST)
         ? 1
         : similarName(entry.name, p.name)
           ? 2
           : samePlace(entry.orte, p)
             ? 3
-            : undefined;
+            : shared.length > 0
+              ? 4
+              : undefined;
     if (rank === undefined) return [];
     const mine = offers.filter((o) => o.providerId === p.id);
     const isParallel = mine.some((o) => o.sessions.some((s) => instants.has(Date.parse(s.start))));

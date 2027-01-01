@@ -142,6 +142,21 @@ describe("rivalsOf", () => {
     starts: new Set(["2027-01-12T09:30:00+01:00"]),
   };
 
+  it("ein Kalender, den sich viele teilen, verdrängt weder die eigene Website noch Name und Ort", () => {
+    const calendar = "https://kalender.example/";
+    const shared = Array.from({ length: 30 }, (_, i) => provider(`a${i}`, { page: `${calendar}${i}` }));
+    const catalog = [
+      ...shared,
+      provider("website", { url: "https://tonleiter.example/gruppen", page: `${calendar}w` }),
+      provider("x-name", { name: "Tonleiter" }),
+      provider("x-ort", { lat: 49.4804, page: `${calendar}o` }),
+    ];
+    const both = { ...entry, programme: [...entry.programme, { url: `${calendar}neu` }] };
+    const ids = rivalsOf(both, catalog, []).map((r) => r.id);
+    expect(ids.slice(0, 4)).toEqual(["website", "x-name", "x-ort", "a0"]);
+    expect(ids).toHaveLength(20);
+  });
+
   it("ordnet nach Programmseite, Host, Name und Ort und lässt Fremde weg", () => {
     const catalog = [
       provider("fremd", {}),
