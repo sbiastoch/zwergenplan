@@ -1,9 +1,9 @@
 # Plan 0104 – Verbesserungen an der Datenpipeline schneller live
 
-Status: Review eingearbeitet
+Status: in Umsetzung
 Datum: 2026-12-31
 
-Beauftragt ist nur dieser Plan. Die Umsetzung ist noch nicht freigegeben. Stufe 7 lockert eine Prüfung vor dem Deploy und braucht dafür eine eigene Freigabe des Nutzers; die Stufen 1 bis 6 lockern keine. Review 1 vom selben Tag ist eingearbeitet, das Protokoll steht am Ende.
+Der Nutzer hat die Stufen 1 bis 6 am 2026-12-31 freigegeben. Sie lockern keine Prüfung vor dem Deploy. Stufe 7 lockert eine und ist nicht freigegeben. Review 1 vom selben Tag ist eingearbeitet, das Protokoll steht am Ende.
 
 ## Anlass
 
@@ -115,7 +115,7 @@ Dazu eine zweite Regel: Ändert ein Plan Pipeline **und** Oberfläche oder Build
 **E3 – Ein Einbruch zählt erst am nächsten Tag, auch wenn mehrere Läufe dazwischenliegen.** Vor E4 nötig, weil Läufe damit dichter aufeinanderfolgen (B10).
 
 - `pending` in `data/raw/<anbieter>.json` bekommt `since`, den Zeitpunkt, zu dem der Einbruch zum ersten Mal zurückgehalten wurde. Übernommen wird er frühestens an einem **späteren Berliner Tag und mindestens sechs Stunden danach**.
-- Das gilt an beiden Stellen in `scripts/pipeline/lib/refresh.ts`: in `settled` (die Seite sieht aus wie beim zurückgehaltenen Stand) und in `adopt` (sie bricht noch einmal ein). Vorher bleibt der Bestand, das Ergebnis heißt `einbruch`, und `since` bleibt beim ersten Zeitpunkt, sonst schöben häufige Läufe die Frist vor sich her. Auch die Stelle in `settled`, die selbst ein `pending` anlegt, setzt `since`.
+- Das gilt an drei Stellen in `scripts/pipeline/lib/refresh.ts`: zweimal in `settled` (die Seite sieht aus wie beim zurückgehaltenen Stand; oder sie kam nach einer Störung ohne ihre Angebote zurück, gefunden beim Umsetzen) und in `adopt` (sie bricht noch einmal ein). Vorher bleibt der Bestand, das Ergebnis heißt `einbruch`, und `since` bleibt beim ersten Zeitpunkt, sonst schöben häufige Läufe die Frist vor sich her. Auch die Stelle in `settled`, die selbst ein `pending` anlegt, setzt `since`.
 - Fehlt `since`, zählt der heutige Lauf als erster. Im Bestand vom 31.12. steht kein einziges `pending`.
 - Das Feld ist optional im Schema (`scripts/pipeline/lib/raw.ts`), der Export nach `schema/` entsteht mit `pnpm schema:export`. Regel und Grund kommen als Nachtrag in ADR 0049 mit Verweis in ADR 0047.
 - *Folge:* Wer eine Katalog-Adresse ändert und den Anbieter zweimal am selben Tag laufen lässt, sieht einen Einbruch erst am nächsten Tag bestätigt. Das ist die Regel, die ADR 0047 beschreibt.
@@ -409,8 +409,8 @@ Was sich vor der Umsetzung nicht belegen ließ:
 
 ## Entscheidungen des Nutzers
 
-1. Freigabe der Stufen 1 bis 6. Sie lockern keine Prüfung vor dem Deploy; Stufe 1 verschärft den Einbruchschutz.
-2. **Stufe 7 ja oder nein.** Sie lockert die Garantie „Jeder ausgelieferte Code ist voll geprüft“ für reine Pipeline-Änderungen. Ohne Antwort gilt nein.
+1. Freigabe der Stufen 1 bis 6: **erteilt am 2026-12-31.** Sie lockern keine Prüfung vor dem Deploy; Stufe 1 verschärft den Einbruchschutz.
+2. **Stufe 7 ja oder nein.** Am 2026-12-31 nicht freigegeben, gilt also nicht. Sie lockert die Garantie „Jeder ausgelieferte Code ist voll geprüft“ für reine Pipeline-Änderungen. Ohne Antwort gilt nein.
 3. Ob zwei Pflegeläufe zugleich in Ordnung sind, obwohl sie sich das Nutzungsfenster mit der Arbeit am Rechner teilen. Ohne Antwort gilt ja, mit der Rückstufung auf einen nach dem ersten `limit`.
 
 ## Review 1 (2026-12-31) – Verdict: Freigabe mit Änderungen
