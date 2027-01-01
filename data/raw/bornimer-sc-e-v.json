@@ -16,6 +16,7 @@
      "format": "regelmaessig",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
+     "price": "Schnupperkurs 5 Wochen 40 € einmalig (25.01.–27.02.2027)",
      "url": "https://www.bornimer-sc.de/eltern-kind-sport/",
      "sourceUrl": "https://www.bornimer-sc.de/eltern-kind-sport/",
      "age": {
@@ -80,6 +81,7 @@
      "format": "regelmaessig",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
+     "price": "Schnupperkurs 5 Wochen 40 € einmalig (25.01.–27.02.2027)",
      "url": "https://www.bornimer-sc.de/eltern-kind-sport/",
      "sourceUrl": "https://www.bornimer-sc.de/eltern-kind-sport/",
      "age": {
@@ -96,7 +98,7 @@
        "WE"
       ],
       "start": "15:15",
-      "from": "2026-12-30"
+      "from": "2027-01-06"
      }
     },
     {
@@ -112,6 +114,7 @@
      "format": "regelmaessig",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
+     "price": "Schnupperkurs 5 Wochen 40 € einmalig (25.01.–27.02.2027)",
      "url": "https://www.bornimer-sc.de/eltern-kind-sport/",
      "sourceUrl": "https://www.bornimer-sc.de/eltern-kind-sport/",
      "age": {
@@ -128,7 +131,7 @@
        "TH"
       ],
       "start": "16:00",
-      "from": "2026-12-31"
+      "from": "2027-01-07"
      }
     },
     {
@@ -144,6 +147,7 @@
      "format": "regelmaessig",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
+     "price": "Schnupperkurs 5 Wochen 40 € einmalig (25.01.–27.02.2027)",
      "url": "https://www.bornimer-sc.de/eltern-kind-sport/",
      "sourceUrl": "https://www.bornimer-sc.de/eltern-kind-sport/",
      "age": {
@@ -164,29 +168,29 @@
      }
     }
    ],
-   "inputHash": "924819aba436ab83a8a7a01f45d1d75ff261d76b6a45bb5109e65c203c5b8d26",
+   "inputHash": "830ebc1793ee24b729669d49d60badfafcb00b4db9a61a26f153c779520dffd5",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:38:11+01:00",
-   "changedAt": "2026-12-31T10:29:29+01:00",
+   "checkedAt": "2027-01-01T03:01:09+01:00",
+   "changedAt": "2027-01-01T03:01:09+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",
-    "until": "2027-12-31",
+    "until": "2028-01-01",
     "excerpt": "340d8472b668d48a",
-    "lines": "JaMHpGwB7KFT57HkTYAiP9SDKMtJ6szHPGomwhv2AcO-1YLHuPv3wL0s4gef7f-F7rE3xf9q7gNbim-89Z7AqcLpNOCOJBKUCI14zfQJWFE_L_a4WZ-7AJm65fNfVMgiWMtftwP8audsk60VsVxNqofCKq2ClqVd0RHCr6uNNm0coQO-1YLHD8pso_-U7iT7VMZiIuT-VpKTGj0RZEtwP8au6ZurZAS28hGf-7AJm6Bg7q9IDS_5eAtwP8au6ZurZA9_DQ-iL_a4WZ7a4K8pXftbzWdsk60VAmrej4Fr-g1DQJWFE_Bg7q9IDS_5eAsVxNqo6ZurZAzo5XCoCI14zfBg7q9IDS_5eAfCKq2CLmfv8dFr-g1DQJWFE_Bg7q9IDS_5eAJjYIgBO-1YLH-U7iT7ovN0sMWM7RBphpNTh16CyXQkcGtuusLNZvc9LZW1OLMQNAUBGYa3mUWEuS-fS1xHN0xevnRpTq4PnZZPXlLWYF0gtpG5p3c4ba_hh4h5P7_UKMJcYVy-3Hz9NTUYPzx1I3-na743QhKkPIzYkoO2TIOZ5Y2QMbm7yO_PTZTixqtIL1PeCUrm1ATx2Xt2oNaUQ4hDa2sNhUQsOpGDKLjtYFyb2GKUjbPdSlWdI0m2-r5RiEioyTsmVxzHPGom16l19LjYciFLbRNu519i3N0LSorEqAJpONh3------3ZT5IpC_Ht2yXGfRyVuAj26X",
-    "days": "23-26,36,42,48,54,60",
+    "lines": "JaMHpGwB7KFT57HkTYAiP9SDKMtJ6szHPGomwhv2AcO-1YLHuPv3wL0s4gef7f-F7rE3xf9q7gNbim-89Z7AqcLpNOCOJBKUCI14zfQJWFE_L_a4WZ-7AJm65fNfVMgiWMtftwP8audsk60VsVxNqofCKq2ClqVd0RHCr6uNNm0coQL37Rac6uMkBbkoO2TIO-1YLHD8pso_-U7iT7VMZiIuT-VpKTGj0RZEtwP8au6ZurZAS28hGf-7AJm6Bg7q9IDS_5eAMZVRKhtwP8au6ZurZA9_DQ-iL_a4WZ7a4K8pXftbzWdsk60VAmrej4Fr-g1DQJWFE_Bg7q9IDS_5eAMZVRKhsVxNqo6ZurZAzo5XCoCI14zfBg7q9IDS_5eAMZVRKhfCKq2CLmfv8dFr-g1DQJWFE_Bg7q9IDS_5eAMZVRKhJjYIgBO-1YLH-U7iT7ovN0sMWM7RBphpNTh16CyXQkcGtuusLNZvc9LZW1OLMQNAUBGYa3mUWEuS-fS1xHN0xevnRpTq4PnZZPXlLWYF0gtpG5p3c4ba_hh4h5P7_UKMJcYVy-3Hz9a743QhMFalMmVav3gqkoO2TIOZ5Y2QMbm7yO_PTZTixqtIL1PeCUrm1ATx2Xt2oNaUQ4hDa2sNhUQsOpGDKLjtYFyb2GKUjbPdSlWdI0m2-r5RiEioyTsmVxzHPGom16l19LjYciFLbRNu519i3N0LSorEqAJpONh3------3ZT5IpC_Ht2yXGfRyVuAj26X",
+    "days": "23-26,39,46,52,59,66",
     "at": [
-     "23,30-41",
-     "23,30-35,42-47",
-     "24,30-35,48-53",
-     "25,30-35,54-59",
-     "26,30-35,60-65"
+     "30-31,33-35,39-45,97",
+     "33-35,46-51",
+     "30-31,33-35,52-58,97",
+     "30-31,33-35,59-65,97",
+     "30-31,33-35,66-72,97"
     ],
     "other": {
-     "ohne-termin": "92"
+     "kein-kinderangebot": "21-26"
     }
    },
-   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
   },
   "seite:https://www.bornimer-sc.de/schnupperkurse-potsdam/": {
    "events": [
@@ -212,10 +216,10 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Plätze frei; Anmeldung ab 01.01.2027 im Kursplan oder über Bornie"
+      "note": "Plätze frei; Anmeldung über „Anmelden“ im Kursplan"
      },
      "registrationWindow": {
-      "opens": "2027-01-01T00:00"
+      "deadline": "2027-02-07T23:59"
      },
      "schedule": {
       "kind": "weekly",
@@ -254,10 +258,10 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Plätze frei; Anmeldung ab 01.01.2027 im Kursplan oder über Bornie"
+      "note": "Plätze frei; Anmeldung über „Anmelden“ im Kursplan"
      },
      "registrationWindow": {
-      "opens": "2027-01-01T00:00"
+      "deadline": "2027-02-07T23:59"
      },
      "schedule": {
       "kind": "weekly",
@@ -296,10 +300,10 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Plätze frei; Anmeldung ab 01.01.2027 im Kursplan oder über Bornie"
+      "note": "Plätze frei; Anmeldung über „Anmelden“ im Kursplan"
      },
      "registrationWindow": {
-      "opens": "2027-01-01T00:00"
+      "deadline": "2027-02-07T23:59"
      },
      "schedule": {
       "kind": "weekly",
@@ -338,10 +342,10 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Plätze frei; Anmeldung ab 01.01.2027 im Kursplan oder über Bornie"
+      "note": "Plätze frei; Anmeldung über „Anmelden“ im Kursplan"
      },
      "registrationWindow": {
-      "opens": "2027-01-01T00:00"
+      "deadline": "2027-02-07T23:59"
      },
      "schedule": {
       "kind": "weekly",
@@ -359,28 +363,30 @@
      }
     }
    ],
-   "inputHash": "62bcaaddadd8c543b886c05cb66a62fd519b930b6d9c60efb7a0c6f412f5c032",
+   "inputHash": "1bc7627a542153094b60692850a3216b161733b04a462648c2a3e25531d0d8d0",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:38:11+01:00",
-   "changedAt": "2026-12-31T10:29:29+01:00",
+   "checkedAt": "2027-01-01T03:01:09+01:00",
+   "changedAt": "2027-01-01T03:01:09+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",
-    "until": "2027-12-31",
+    "until": "2028-01-01",
     "excerpt": "340d8472b668d48a",
-    "lines": "Sk-o9XwB7KFTrcQpE2AiP9SDKMtJ6szHPGomwhv2AcwUmsGXyirxDW2infpYH851qVIIy_hX8tXqBNxqtIL1OA3EjMklRnqMB0dxg7t85pKpa4ayc_h5P7_UTep-H-YdOEkK5w8WQ_1HNeOilYEF_IhAcV6GTgdAhWHWrUZU0k7kSNK6a8Z3SVUqomT4qYvqOAGjXFNdMn1aY_Q6jd9Th_m7Zqg_BeJps5G_9Qua-0xj9FrzgOJOe_zvgIZLt23qCtpqcCNdE1OtsMnsIUFuow2l1h71PEpeBRPAPiRxkeFyt95LxB2LjXQUQOrAh1qcLpNOCOJBKUCI14zfQJWFE_L_a4WZmuyaAC-7AJm66jPtII5fNfVMgiWMtftwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2ClqVd0RyZuRgir63J5aQ-xjktz5mz8iow2l1how2l1hZyxK8g3BT6MChdYnOBMc-QYhoSDOR0JTAht1tb31c7Bg7q9IwuECyhtd4Ru_PMq8gQL_a4WZoSDOR02bHhPzAlnyrgBg7q9IDS_5eAdsk60Vtd4Ru_Fr-g1DQJWFE_t23qCt2bHhPzBg7q9IDS_5eAsVxNqoo94QtLS28hGf-7AJm6t23qCt2bHhPzBg7q9IDS_5eAkLbZ3GIqNb_yoSDOR0L_a4WZUOrxE3Bg7q9ItwP8autd4Ru_9_DQ-iL_a4WZAlnyrgBg7q9IDS_5eAhrtgCF7o0lHQt23qCtQJWFE_JL4WNKBg7q9ItwP8auIpHe0u2YJqhzQJWFE_Bg7q9IDS_5eAwuECyhtd4Ru_Fr-g1DQJWFE_Bg7q9IDS_5eAbr5RVo21zT1gzkcUzAZV9DqTLCACjJBg7q9ItwP8autd4Ru_S28hGf-7AJm6zkcUzABg7q9IDS_5eAtwP8autd4Ru_2YJqhzQJWFE_zkcUzABg7q9IDS_5eAwuECyhtd4Ru_9_DQ-iL_a4WZ5CZyCFzkcUzABg7q9IDS_5eAdsk60VUwwOdP2YJqhzQJWFE_XA8TL7Bg7q9IDS_5eAezq_JPzYPU1doSDOR0NfAD69_6zMVyBg7q9ItwP8aubcsKk4EQOsziQJWFE_fZyPyFLGjy9ABg7q9IDS_5eAdsk60VEwP_39Fr-g1DQJWFE_5fegwjIQuZ-gBg7q9IDS_5eAdsk60Vtd4Ru_S28hGf-7AJm6wO4TjmyW9xKyBg7q9IDS_5eAdsk60Vo94QtLFr-g1DQJWFE_rKRMRJLm58vbBg7q9IDS_5eAdsk60Vo94QtLdJ8HXl6jPtIIGhNcx1yic2PTBg7q9IDS_5eAsVxNqoo94QtLFr-g1DQJWFE_vNsOWbBg7q9IDS_5eAF1ecXahdYnOBOYj3bgw7-SUbQSMqQ0tb31c7Bg7q9IwuECyhlDk4lJ2YJqhzQJWFE_2SzjvIBg7q9IDS_5eAsVxNqoKeTmSPPNcLDlCI14zf1t03yxBg7q9IDS_5eAsVxNqotd4Ru_Fr-g1DQJWFE_bpiMVS2bHhPzBg7q9IDS_5eA71PEpe71PEpeTLtnFxlw0Y2YhdYnOB0-pZeMDCsPZvQJWFE_tb31c7Bg7q9IwuECyh7UEkg3Fr-g1DQJWFE_Bg7q9IDS_5eAdsk60V7UEkg3Fr-g1DQJWFE_2bHhPzBg7q9IDS_5eAWBXd8f7UEkg3EQOsziQJWFE_Bg7q9IDS_5eABRPAPiBRPAPiknjqC2P4u37qhdYnOBEJ9DNBCV20x7QJWFE_UOrxE3Bg7q9ItwP8au6ZurZAFr-g1DQJWFE_2bHhPz_3xbumBg7q9IDS_5eA3rd3f6hdYnOB8Wr1UFoVrJABVMZiIuVuCj0J9z4cDjtwP8auUwwOdPFr-g1DQJWFE_1t03yx_3xbumBg7q9IDS_5eAtwP8autd4Ru_Fr-g1DQJWFE_oVrJABh7Od0TBg7q9IXftbzWwuECyhtN56vNPNcLDlCI14zfBSherT8kjmx8_3xbumBg7q9IDS_5eAwuECyh6ZurZAPNcLDlCI14zfOJvVFn1t03yx_3xbumBg7q9IDS_5eAdsk60V6ZurZA9_DQ-iL_a4WZXZ6DQe_3xbumBg7q9IDS_5eAdsk60VUwwOdP9_DQ-iL_a4WZDndKomh7Od0T7a4K8pXftbzWsVxNqoUwwOdPS28hGf-7AJm6DndKom_3xbumBg7q9IDS_5eAWBXd8f6ZurZA9_DQ-iL_a4WZDndKom2bHhPz_3xbumBg7q9IDS_5eAWBXd8fUwwOdP9_DQ-iL_a4WZDndKomh7Od0TBg7q9IXftbzW21QjZK6DH_NBNKEHOeUlmPajtb31c7Bg7q9Idsk60Vtd4Ru_9_DQ-iL_a4WZ_3xbumBg7q9IDS_5eAsVxNqotd4Ru_S28hGf-7AJm6_3xbumBg7q9IDS_5eAWBXd8ftd4Ru_9_DQ-iL_a4WZ_3xbumBg7q9IDS_5eApcnmVAhdYnOBqJUspKk98KJ-a5_pLOtb31c7Bg7q9ItwP8auo94QtLFr-g1DQJWFE_k98KJ-_3xbumBg7q9IDS_5eAdsk60Vo94QtL9_DQ-iL_a4WZoSDOR02bHhPz_3xbumBg7q9IDS_5eAWBXd8fo94QtL9_DQ-iL_a4WZoSDOR02bHhPz_3xbumBg7q9IDS_5eAuow95NA3V1Ps5EePGBL_a4WZJL4WNKBg7q9Idsk60Vtd4Ru_9_DQ-iL_a4WZWin7QFh7Od0TBg7q9IXftbzWWBXd8ftd4Ru_9_DQ-iL_a4WZ5EePGBh7Od0TBg7q9IXftbzWRxkeFyRxkeFyuMvVt9O-1YLHD8pso_-U7iT77YLotuLCACjJBg7q9ItwP8au6ZurZAS28hGf-7AJm6Bg7q9IDS_5eAdsk60VAmrej4Fr-g1DQJWFE_Bg7q9IDS_5eAsVxNqo6ZurZAzo5XCoCI14zfBg7q9IDS_5eAfCKq2CLmfv8dFr-g1DQJWFE_Bg7q9IDS_5eApZC9aPhdYnOBvOvM0M2WXfzTQJWFE_JL4WNKBg7q9Idsk60VtN56vNEQOsziQJWFE_moP7kd2bHhPzBg7q9IDS_5eAdsk60V6ZurZAEQOsziQJWFE_Q279652bHhPzBg7q9IDS_5eAkWf3XqYaCJ8kCV20x7YmIZoeFUCTGj72camMtwP8au6ZurZAPNcLDlCI14zfBg7q9IDS_5eAtwP8auUwwOdPPNcLDlCI14zfBg7q9IDS_5eAwuECyh6ZurZA9_DQ-iL_a4WZBg7q9IDS_5eAwuECyhUwwOdPS28hGf-7AJm6Bg7q9IDS_5eAdsk60VzgtyCQRTkxoimuyaACBg7q9IDS_5eAdsk60V6ZurZAdJ8HXl6jPtII7a4K8pXftbzWdsk60V6ZurZAFr-g1DQJWFE_Bg7q9IDS_5eAdsk60VUwwOdPFr-g1DQJWFE_AlnyrgBg7q9IDS_5eAsVxNqo6ZurZAFr-g1DQJWFE_Bg7q9IDS_5eAsVxNqoUwwOdPzo5XCoCI14zfBg7q9IDS_5eAWBXd8f6ZurZAFr-g1DQJWFE_Bg7q9IDS_5eAfCKq2C633-wRFr-g1DQJWFE_Bg7q9IDS_5eAzePfH2NR9-588kjmx8_eVyFtLCACjJBg7q9ItwP8auUwwOdP2YJqhzQJWFE_Bg7q9IDS_5eAdsk60VNYEjnrPNcLDlCI14zfBg7q9IDS_5eAdsk60V6ZurZA2YJqhzQJWFE_Bg7q9IDS_5eAdsk60VUwwOdPdJ8HXl6jPtIIBg7q9IDS_5eAZM7eDwM08LoMk9FyQbL_a4WZUOrxE3Bg7q9IsVxNqo6ZurZA9_DQ-iL_a4WZAlnyrgBg7q9IDS_5eAA7FdgWLXv2Hw8kjmx8C0NCpjJL4WNKZKwh49wuECyhUwwOdP9_DQ-iL_a4WZBg7q9IDS_5eAsVxNqofXUDL7PNcLDlCI14zf7a4K8pXftbzWOgcDiDunyGwBbKnyIpQJWFE_UOrxE3Bg7q9IsVxNqoUwwOdPFr-g1DQJWFE_Bg7q9IDS_5eAt95LxBt95LxBFOg8jwe5DMyVkNVBjkoaqbgfVMZiIu_6zMVyBg7q9ItwP8auUwwOdPEQOsziQJWFE_7dYkZ9Bg7q9IDS_5eAwuECyhUwwOdPFr-g1DQJWFE_7dYkZ9Bg7q9IDS_5eAdsk60VUwwOdPS28hGf-7AJm6Q27965Bg7q9IDS_5eAdsk60VlDk4lJzo5XCoCI14zfQ27965Bg7q9IDS_5eAWBXd8ffuPx2fdJ8HXl6jPtIIyml5QqbKnyIpBg7q9IDS_5eAWBXd8fCSzzWVdJ8HXl6jPtII6z8zZ01t03yxBg7q9IDS_5eA9tTtm2hcGEUbQ27965QJWFE_UOrxE3Bg7q9IwuECyh6ZurZAEQOsziQJWFE_Bg7q9IDS_5eAXmN9zZoOZY6EmoP7kdCI14zfUOrxE3Bg7q9Idsk60VqQ9F9Kzo5XCoCI14zfBg7q9IDS_5eAopJpXk1VTUSEJ6cg98QJWFE_JL4WNKBg7q9ItwP8au6ZurZAEQOsziQJWFE_Bg7q9IDS_5eAwuECyh6ZurZAFr-g1DQJWFE_Bg7q9IDS_5eAgT_VsbASsTV9U3gcY-QJWFE_tb31c7Bg7q9IsVxNqo6ZurZAEQOsziQJWFE_oqBONdQ27965Bg7q9IDS_5eAsVxNqoUwwOdPEQOsziQJWFE_oqBONdwDo2yxh7Od0TBg7q9IDS_5eAsVxNqotd4Ru_EQOsziQJWFE_oqBONdwDo2yx_3xbumBg7q9IDS_5eA2LjXQU2LjXQUTLtnFx3ly0MFhdYnOBw-E4Gp2WXfzTL_a4WZJL4WNKBg7q9IwuECyh6ZurZAPMq8gQL_a4WZmoP7kd2bHhPz_3xbumBg7q9IDS_5eAwuECyhUwwOdPPMq8gQL_a4WZQ279652bHhPz_3xbumBg7q9IDS_5eA6YR_n1PziGWJmoP7kdQJWFE_UOrxE3Bg7q9IsVxNqotN56vNFr-g1DQJWFE_-dR6TXBg7q9IDS_5eAQOrAh1QOrAh1TLtnFxw4vUonzdqhnKoSDOR0MYOAZBJL4WNKBg7q9IwuECyho94QtL9_DQ-iL_a4WZBg7q9IDS_5eAsVxNqotd4Ru_2YJqhzQJWFE_Bg7q9IDS_5eAiex_fHiZD095oSDOR0QJWFE_UOrxE3Bg7q9IsVxNqoUwwOdP2YJqhzQJWFE_Bg7q9IDS_5eANYlCrZRxBfwa3S3yNY8k8YwE1c1V8d-EjyApIL4KT-Fr-g1DFTaXfuKEGbRGIL4KT-EQOsziLI3Ff0KEGbRG2YJqhz3ILROsKEGbRG9_DQ-ifG81Gi7BZtB0KEGbRGS28hGfySeIb_KEGbRGdJ8HXlPpBhFKKEGbRGPNcLDliEzrJJKEGbRGPMq8gQVd35UfKEGbRGpf1nzplVi3cIKEGbRGRTkxoiCCgTgqKEGbRGZQKSPs3O9E_9KEGbRGPQK_cSuGtvNCKEGbRGyiaVkNOT2NaCFb18P71Z7O0dxMyQ7TSSNAUablPqmWKQyd2oKoabifgd9ZR1mopa0Nfv9pW2UXJo5GzZNFPpC0-UUwhXfhsGPKxWs67oRi_7Ba5oIT3SKH7ndATx3dhUG1N8CUsvE1uC8gBwgDmDFGpfSlU2VYHnLM1Z7O0dtoGtjVQSunAjX5-LCzV_QU2F2pmmB3Kc6qstxmRxXJ5q3MD9NtzX2TletcWsjveO24whv2AcfzGcesQw7K5JZjZk6j1Z7O0dn04ql7IbS1jYriUgUBldMwdWciGwzMqUqdOOuTfme21Z7O0dmkxg4ovLP9QSGZKEtynVQPrHzbTuKuUfANc1u9nuQljKRq-TOA3EjMdRjtKDwhv2AcbMxqwq16l19LjYciFLbRNu519i3N0LSorEqAJpONh3------3ZT5IpC_Ht2yXGfRyVuAj26X",
-    "days": "64-69,85,94,102,116,129,135,147,154,161,169,182,190,198,206,214,222,236,243,250,268,274,281,297,312,320,328,337,346,354,362,370,379,393,400,407,421,429,438,453,461,478,484,490,496,509,517,531,537,543,549,555,561,567,573,580,586,592,598,610,616,622,628,640,653,659,671,686,693,700,707,714,722,736,748,760,766,778,786,795,814,823,838,854,860,872",
+    "lines": "Sk-o9XwB7KFTrcQpE2AiP9SDKMtJ6szHPGomwhv2AcwUmsGXyirxDW2infpYH851qVk5OYpi8tXqBNhmWl_oaVcpD-klRnqMB0dxg7OhmutVa4ayc_h5P7_UTep-H-YdOEkK5w8WQ_1HNeOilYEF_IhAcV6GTgdAhWHWrUZU0k7kSNK6a8Z3SVUqomsXuB6IOAGjXFNdMn1aY_Q6jd9Th_m7Zqg_BeJps5G_9Qua-0xj9FrzgOJOe_zvgIZLt23qCtpqcCNdE1OtsMnsIUFuow2l1h71PEpeBRPAPiRxkeFyt95LxB2LjXQUQOrAh1qcLpNOCOJBKUCI14zfQJWFE_L_a4WZmuyaAC-7AJm66jPtII5fNfVMgiWMtftwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2ClqVd0RyZuRgir63J5aQ-xjktz5mz8iJ4clmekRmgyCow2l1how2l1hZyxK8g3BT6MChdYnOBMc-QYhoSDOR0JTAht1tb31c7Bg7q9IwuECyhtd4Ru_PMq8gQL_a4WZoSDOR02bHhPzAlnyrgBg7q9IoymjIm5UWbiXdsk60Vtd4Ru_Fr-g1DQJWFE_t23qCt2bHhPzBg7q9IoymjIm5UWbiXsVxNqoo94QtLS28hGf-7AJm6t23qCt2bHhPzBg7q9IoymjIm5UWbiXkLbZ3GIqNb_yoSDOR0L_a4WZUOrxE3Bg7q9ItwP8autd4Ru_9_DQ-iL_a4WZAlnyrgBg7q9IoymjImhrtgCF7o0lHQt23qCtQJWFE_JL4WNKBg7q9ItwP8auIpHe0u2YJqhzQJWFE_Bg7q9IoymjImwuECyhtd4Ru_Fr-g1DQJWFE_Bg7q9IoymjImbr5RVo21zT1gzkcUzAZV9DqTLCACjJBg7q9ItwP8autd4Ru_S28hGf-7AJm6zkcUzABg7q9IoymjImtwP8autd4Ru_2YJqhzQJWFE_zkcUzABg7q9IoymjImwuECyhtd4Ru_9_DQ-iL_a4WZ5CZyCFzkcUzABg7q9IoymjImdsk60VUwwOdP2YJqhzQJWFE_XA8TL7Bg7q9IoymjImezq_JPzYPU1doSDOR0NfAD69_6zMVyBg7q9ItwP8aubcsKk4EQOsziQJWFE_fZyPyFLGjy9ABg7q9IoymjImdsk60VEwP_39Fr-g1DQJWFE_5fegwjIQuZ-gBg7q9IoymjImdsk60Vtd4Ru_S28hGf-7AJm6wO4TjmyW9xKyBg7q9IoymjImdsk60Vo94QtLFr-g1DQJWFE_rKRMRJLm58vbBg7q9IoymjImdsk60Vo94QtLdJ8HXl6jPtIIGhNcx1yic2PTBg7q9IoymjImsVxNqoo94QtLFr-g1DQJWFE_vNsOWbBg7q9IoymjImF1ecXahdYnOBOYj3bgw7-SUbQSMqQ0tb31c7Bg7q9IwuECyhlDk4lJ2YJqhzQJWFE_2SzjvIBg7q9IoymjImsVxNqoKeTmSPPNcLDlCI14zf1t03yxBg7q9IoymjImsVxNqotd4Ru_Fr-g1DQJWFE_bpiMVS2bHhPzBg7q9IoymjIm5UWbiX71PEpe71PEpeTLtnFxlw0Y2YhdYnOB0-pZeMDCsPZvQJWFE_tb31c7Bg7q9IwuECyh7UEkg3Fr-g1DQJWFE_Bg7q9IoymjImdsk60V7UEkg3Fr-g1DQJWFE_2bHhPzBg7q9IoymjIm5UWbiXWBXd8f7UEkg3EQOsziQJWFE_Bg7q9IoymjImBRPAPiBRPAPiknjqC2P4u37qhdYnOBEJ9DNBCV20x7QJWFE_UOrxE3Bg7q9ItwP8au6ZurZAFr-g1DQJWFE_2bHhPz_3xbumBg7q9IoymjIm5UWbiX3rd3f6hdYnOB8Wr1UFoVrJABVMZiIuVuCj0J9z4cDjtwP8auUwwOdPFr-g1DQJWFE_1t03yx_3xbumBg7q9IoymjImtwP8autd4Ru_Fr-g1DQJWFE_oVrJABh7Od0TBg7q9IXftbzWwuECyhtN56vNPNcLDlCI14zfBSherT8kjmx8_3xbumBg7q9IoymjImwuECyh6ZurZAPNcLDlCI14zfOJvVFn1t03yx_3xbumBg7q9IoymjImdsk60V6ZurZA9_DQ-iL_a4WZXZ6DQe_3xbumBg7q9IoymjImdsk60VUwwOdP9_DQ-iL_a4WZDndKomh7Od0T7a4K8pXftbzWsVxNqoUwwOdPS28hGf-7AJm6DndKom_3xbumBg7q9IoymjImWBXd8f6ZurZA9_DQ-iL_a4WZDndKom2bHhPz_3xbumBg7q9IoymjIm5UWbiXWBXd8fUwwOdP9_DQ-iL_a4WZDndKomh7Od0TBg7q9IXftbzW21QjZK6DH_NBNKEHOeUlmPajtb31c7Bg7q9Idsk60Vtd4Ru_9_DQ-iL_a4WZ_3xbumBg7q9IoymjImsVxNqotd4Ru_S28hGf-7AJm6_3xbumBg7q9IoymjImWBXd8ftd4Ru_9_DQ-iL_a4WZ_3xbumBg7q9IoymjImpcnmVAhdYnOBqJUspKk98KJ-a5_pLOtb31c7Bg7q9ItwP8auo94QtLFr-g1DQJWFE_k98KJ-_3xbumBg7q9IoymjImdsk60Vo94QtL9_DQ-iL_a4WZoSDOR02bHhPz_3xbumBg7q9IoymjIm5UWbiXWBXd8fo94QtL9_DQ-iL_a4WZoSDOR02bHhPz_3xbumBg7q9IoymjIm5UWbiXuow95NA3V1Ps5EePGBL_a4WZJL4WNKBg7q9Idsk60Vtd4Ru_9_DQ-iL_a4WZWin7QFh7Od0TBg7q9IXftbzWWBXd8ftd4Ru_9_DQ-iL_a4WZ5EePGBh7Od0TBg7q9IXftbzWRxkeFyRxkeFyuMvVt9O-1YLHD8pso_-U7iT77YLotuLCACjJBg7q9ItwP8au6ZurZAS28hGf-7AJm6Bg7q9IoymjImdsk60VAmrej4Fr-g1DQJWFE_Bg7q9IoymjImsVxNqo6ZurZAzo5XCoCI14zfBg7q9IoymjImfCKq2CLmfv8dFr-g1DQJWFE_Bg7q9IoymjImpZC9aPhdYnOBvOvM0M2WXfzTQJWFE_JL4WNKBg7q9Idsk60VtN56vNEQOsziQJWFE_moP7kd2bHhPzBg7q9IoymjIm5UWbiXdsk60V6ZurZAEQOsziQJWFE_Q279652bHhPzBg7q9IoymjIm5UWbiXkWf3XqYaCJ8kCV20x7YmIZoeFUCTGj72camMtwP8au6ZurZAPNcLDlCI14zfBg7q9IoymjImtwP8auUwwOdPPNcLDlCI14zfBg7q9IoymjImwuECyh6ZurZA9_DQ-iL_a4WZBg7q9IoymjImwuECyhUwwOdPS28hGf-7AJm6Bg7q9IoymjImdsk60VzgtyCQRTkxoimuyaACBg7q9IoymjImdsk60V6ZurZAdJ8HXl6jPtII7a4K8pXftbzWdsk60V6ZurZAFr-g1DQJWFE_Bg7q9IoymjImdsk60VUwwOdPFr-g1DQJWFE_AlnyrgBg7q9IoymjImsVxNqo6ZurZAFr-g1DQJWFE_Bg7q9IoymjImsVxNqoUwwOdPzo5XCoCI14zfBg7q9IoymjImWBXd8f6ZurZAFr-g1DQJWFE_Bg7q9IoymjImfCKq2C633-wRFr-g1DQJWFE_Bg7q9IoymjImzePfH2NR9-588kjmx8_eVyFtLCACjJBg7q9ItwP8auUwwOdP2YJqhzQJWFE_Bg7q9IoymjImdsk60VNYEjnrPNcLDlCI14zfBg7q9IoymjImdsk60V6ZurZA2YJqhzQJWFE_Bg7q9IoymjImdsk60VUwwOdPdJ8HXl6jPtIIBg7q9IoymjImZM7eDwM08LoMk9FyQbL_a4WZUOrxE3Bg7q9IsVxNqo6ZurZA9_DQ-iL_a4WZAlnyrgBg7q9IoymjImA7FdgWLXv2Hw8kjmx8C0NCpjJL4WNKZKwh49wuECyhUwwOdP9_DQ-iL_a4WZBg7q9IoymjImsVxNqofXUDL7PNcLDlCI14zf7a4K8pXftbzWOgcDiDunyGwBbKnyIpQJWFE_UOrxE3Bg7q9IsVxNqoUwwOdPFr-g1DQJWFE_Bg7q9IoymjImt95LxBt95LxBFOg8jwe5DMyVkNVBjkoaqbgfVMZiIu_6zMVyBg7q9ItwP8auUwwOdPEQOsziQJWFE_7dYkZ9Bg7q9IoymjImwuECyhUwwOdPFr-g1DQJWFE_7dYkZ9Bg7q9IoymjImdsk60VUwwOdPS28hGf-7AJm6Q27965Bg7q9IoymjImdsk60VlDk4lJzo5XCoCI14zfQ27965Bg7q9IoymjImWBXd8ffuPx2fdJ8HXl6jPtIIyml5QqbKnyIpBg7q9IoymjImWBXd8fCSzzWVdJ8HXl6jPtII6z8zZ01t03yxBg7q9IoymjIm9tTtm2hcGEUbQ27965QJWFE_UOrxE3Bg7q9IwuECyh6ZurZAEQOsziQJWFE_Bg7q9IoymjImXmN9zZoOZY6EmoP7kdCI14zfUOrxE3Bg7q9Idsk60VqQ9F9Kzo5XCoCI14zfBg7q9IoymjImopJpXk1VTUSEJ6cg98QJWFE_JL4WNKBg7q9ItwP8au6ZurZAEQOsziQJWFE_Bg7q9IoymjImwuECyh6ZurZAFr-g1DQJWFE_Bg7q9IoymjImgT_VsbASsTV9U3gcY-QJWFE_tb31c7Bg7q9IsVxNqo6ZurZAEQOsziQJWFE_oqBONdQ27965Bg7q9IoymjImsVxNqoUwwOdPEQOsziQJWFE_oqBONdwDo2yxh7Od0TBg7q9IoymjImsVxNqotd4Ru_EQOsziQJWFE_oqBONdwDo2yx_3xbumBg7q9IoymjIm2LjXQU2LjXQUTLtnFx3ly0MFhdYnOBw-E4Gp2WXfzTL_a4WZJL4WNKBg7q9IwuECyh6ZurZAPMq8gQL_a4WZmoP7kd2bHhPz_3xbumBg7q9IoymjIm5UWbiXwuECyhUwwOdPPMq8gQL_a4WZQ279652bHhPz_3xbumBg7q9IoymjIm5UWbiX6YR_n1PziGWJmoP7kdQJWFE_UOrxE3Bg7q9IsVxNqotN56vNFr-g1DQJWFE_-dR6TXBg7q9IoymjImQOrAh1QOrAh1TLtnFxw4vUonzdqhnKoSDOR0MYOAZBJL4WNKBg7q9IwuECyho94QtL9_DQ-iL_a4WZBg7q9IoymjImsVxNqotd4Ru_2YJqhzQJWFE_Bg7q9IoymjImiex_fHiZD095oSDOR0QJWFE_UOrxE3Bg7q9IsVxNqoUwwOdP2YJqhzQJWFE_Bg7q9IoymjImjhwtx_TqUh6t3S3yNY8k8YwE1c1V8d-EjyApIL4KT-Fr-g1DFTaXfuKEGbRGIL4KT-EQOsziLI3Ff0KEGbRG2YJqhz3ILROsKEGbRG9_DQ-ifG81Gi7BZtB0KEGbRGS28hGfySeIb_KEGbRGdJ8HXlPpBhFKKEGbRGPNcLDliEzrJJKEGbRGPMq8gQVd35UfKEGbRGpf1nzplVi3cIKEGbRGRTkxoiCCgTgqKEGbRGZQKSPs3O9E_9KEGbRGPQK_cSuGtvNCKEGbRGyiaVkNOT2NaCFb18P71Z7O0dxMyQ7TSSNAUablPqmWKQyd2oKoabifgd9ZR1mopa0Nfv9pW2UXJo5GzZNFPpC0-UUwhXfhsGPKxWs67oRi_7Ba5oIT3SKH7ndATx3dhUG1N8CUsvE1uC8gBwgDmDFGpfSlU2VYHnLM1Z7O0dtoGtjVQSunAjAQFi6lV_QU2F2pmmB3mlkctaxmRxXJ5q3MD9NtzX2TletcWsjveO24whv2AcfzGcesQw7K5JZjZk6j1Z7O0dn04ql7IbS1jYriUgUBldMwdWciGwzMqUqdOOuTfme21Z7O0dmkxg4ovLP9QSGZKEtynVQPrHzbTuKuUfANc1u9nuQlUB0FuDhmWl_o3S3yNYdRjtKDwhv2AcbMxqwq16l19LjYciFLbRNu519i3N0LSorEqAJpONh3------3ZT5IpC_Ht2yXGfRyVuAj26X",
+    "days": "64-69,87,97,106,121,134,140,152,159,166,174,187,195,203,211,219,227,241,248,255,274,280,288,304,320,328,336,345,354,362,370,378,388,402,409,416,430,438,448,464,472,489,495,501,507,520,529,544,550,556,562,568,574,580,586,593,599,605,611,623,629,635,641,653,666,672,684,699,706,713,720,727,735,749,761,773,779,791,799,808,827,837,853,869,875,887",
     "at": [
-     "11-12,18,32,472-483,878,925-928,953-956,977,982",
-     "11-12,18,32,472-477,484-489,878,925-928,953-956,977,982",
-     "11-12,18,32,472-477,490-495,878,925-928,953-956,977,982",
-     "11-12,18,32,472-477,496-501,878,925-928,953-956,977,982"
+     "11-13,483-494,940-943,968,970-971,992",
+     "11-13,483-488,495-500,940-943,968,970-971,992",
+     "11-13,483-488,501-506,940-943,968,970-971,992",
+     "11-13,483-488,507-512,940-943,968,970-971,992"
     ],
     "other": {
-     "ohne-kind": "43,62-471,502-877"
+     "ab-3": "146-180,234-263,294-479,513-859",
+     "ohne-kind": "43,47-53,56-61,70-74,77-145,181-233,264-293,480,482,860-891",
+     "kein-kinderangebot": "62-69"
     }
    },
-   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
   }
  },
  "asked": {

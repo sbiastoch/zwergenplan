@@ -34,7 +34,7 @@
       ],
       "start": "09:30",
       "end": "11:00",
-      "from": "2026-12-31"
+      "from": "2027-01-07"
      }
     },
     {
@@ -220,32 +220,30 @@
      }
     }
    ],
-   "inputHash": "757337c1f62d0ab10ab381d7a449cbfb953ea3b42ccabaa7bf1d254279301ba6",
+   "inputHash": "d3b65cb27b789a94e8a9bcae9054b4eaac82f21edcc88475017d7a3dcb2d31f0",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:38:11+01:00",
-   "changedAt": "2026-12-30T12:05:18+01:00",
+   "checkedAt": "2027-01-01T03:01:09+01:00",
+   "changedAt": "2027-01-01T03:01:09+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",
-    "until": "2027-12-31",
+    "until": "2028-01-01",
     "excerpt": "daeb9f678153638b",
-    "lines": "pdQhqtwB7KFT_-DfO0EaX8w-nKknuyvxms3_7l0FUAy-XP33FGH80hP9TJO0hEFhAPvxms3_bFq3bGhxTKWIy-XP334nd6y6zVcLd5hEFhAPbFq3bGpJSwk_oEElEJy-XP33qLEgdPPaQI_ShEFhAPpJSwk_5pebMARq1_Aoy-XP335JSY9DFu_OIlhEFhAP5pebMAQHeH9Pxs-1Qty-XP336qGuv9rvLKtkhEFhAPQHeH9PkldvWXDzb2bYy-XP336qGuv9iR3unzhEFhAPkldvWXxbRUUmX1KkLky-XP33KdNRyND6pCm4hEFhAPxbRUUmcqfJv76flmUNy-XP334nd6y6E56CZohEFhAPcqfJv7rucQ_w_AzL7oy-XP336qGuv9pqtpAChEFhAPrucQ_wpker9zAgum_By-XP336qGuv9pqtpAChEFhAPpker9zD2YcfD7ktVLcy-XP33KdNRyNLp17SZDDv1MRhEFhAPD2YcfD38SBW-90vgEXy-XP33KdNRyNwpYDu9D0z4nphEFhAP38SBW-WKkWwCHfrqIjy-XP33KdNRyNL-xfpmlTWeXkhEFhAPWKkWwC",
+    "lines": "pdQhqtwB7KFT_-DfO0EaX8w-nKknuypJSwk_oEElEJy-XP33qLEgdPPaQI_ShEFhAPpJSwk_5pebMARq1_Aoy-XP335JSY9DFu_OIlhEFhAP5pebMAQHeH9Pxs-1Qty-XP336qGuv9rvLKtkhEFhAPQHeH9PkldvWXDzb2bYy-XP336qGuv9iR3unzhEFhAPkldvWXxbRUUmX1KkLky-XP33KdNRyND6pCm4hEFhAPxbRUUmcqfJv76flmUNy-XP334nd6y6E56CZohEFhAPcqfJv7rucQ_w_AzL7oy-XP336qGuv9pqtpAChEFhAPrucQ_wpker9zAgum_By-XP336qGuv9pqtpAChEFhAPpker9zvxms3_lOTGOdy-XP33FGH80hP9TJO0hEFhAPvxms3_bFq3bGFu4sVJy-XP334nd6y6zVcLd5hEFhAPbFq3bGD2YcfD7ktVLcy-XP33KdNRyNLp17SZDDv1MRhEFhAPD2YcfD38SBW-90vgEXy-XP33KdNRyNwpYDu9D0z4nphEFhAP38SBW-WKkWwCHfrqIjy-XP33KdNRyNL-xfpmlTWeXkhEFhAPWKkWwC",
     "at": [
+     "62-68",
      "6-11",
      "20-25",
-     "34-39",
+     "27-32",
      "41-46",
-     "55-60",
-     "55-60"
+     "41-46"
     ],
     "other": {
-     "ab-3": "13-14,16-17",
-     "ohne-kind": "48-54,76-99",
-     "fremd": "15,18,27-32,62-75"
+     "ab-3": "69-75",
+     "ohne-kind": "34-40,76-99",
+     "fremd": "13-18,48-61"
     },
     "details": {
-     "https://www.treffpunktfreizeit.de/angebote/eltern-kind-gruppe-wonneproppen/": "lNyUzPxA",
-     "https://www.treffpunktfreizeit.de/angebote/gefuehlskruemel-eine-gruppe-fuer-kinder-und-jugendliche/": "KKaK_QrN",
      "https://www.treffpunktfreizeit.de/angebote/mama-workout-2/": "Iqmfl5TY",
      "https://www.treffpunktfreizeit.de/angebote/minisport/": "62RoKmAm",
      "https://www.treffpunktfreizeit.de/angebote/geschwistersport/": "meJJ6Bs7",
@@ -254,13 +252,15 @@
      "https://www.treffpunktfreizeit.de/angebote/pekip-bindung-staerken-gemeinsam-wachsen/": "n1DiLrTs",
      "https://www.treffpunktfreizeit.de/angebote/kindersport/": "1iYZU4vy",
      "https://www.treffpunktfreizeit.de/angebote/kindersport-ii/": "TQGnFZU-",
+     "https://www.treffpunktfreizeit.de/angebote/eltern-kind-gruppe-wonneproppen/": "lNyUzPxA",
+     "https://www.treffpunktfreizeit.de/angebote/gefuehlskruemel-eine-gruppe-fuer-kinder-und-jugendliche/": "KKaK_QrN",
      "https://www.treffpunktfreizeit.de/angebote/schulvermeidung-schuldistanz-ihr-seid-damit-nicht-allein/": "GeyVYYeB",
      "https://www.treffpunktfreizeit.de/angebote/elternforum-stark-hart-dominant-wie-social-media-das-maennerbild-von-jungen-praegt/": "ei1JASxm",
      "https://www.treffpunktfreizeit.de/angebote/elternforum-zwischen-neugier-und-risiko-cannabis-vapes-co-im-jugendalter/": "JHjt08Sw"
     },
-    "doubts": 1
+    "doubts": 2
    },
-   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3",
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
    "detailsFailing": {
     "reason": "Kurs ohne Ende trotz Detailseiten: „GESCHWISTERsport (Kinder 1–2 Jahre + Geschwisterkind)“ – und 1 weitere",
     "since": "2026-12-30T12:05:18+01:00"
@@ -306,7 +306,7 @@
    "inputHash": "a9bc47432c5be2abd339c354fa67c2f82ee58b3dec14e3f870f3f62f763aaed3",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:38:11+01:00",
+   "checkedAt": "2027-01-01T03:01:09+01:00",
    "changedAt": "2026-12-30T12:05:18+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",
@@ -356,5 +356,9 @@
     "text": "4zfEEN_iVEJ1"
    }
   }
+ },
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "nirgends"
  }
 }
