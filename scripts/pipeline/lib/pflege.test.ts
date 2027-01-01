@@ -7,6 +7,7 @@ import type { DiscoverState, Seite } from "./discover-state.ts";
 import { resumeOf } from "./exploration.ts";
 import {
   careOrder,
+  careParticipants,
   comparisonRaws,
   durableUnitIds,
   explorationAfter,
@@ -277,6 +278,26 @@ describe("Stand, Nachbarn, Hinweise", () => {
     ]);
     expect(termineHints(hinted)).toEqual(["nur Kurse mit Baby"]);
     expect(termineHints(familientreff)).toEqual([]);
+  });
+});
+
+describe("careParticipants (Plan 0101)", () => {
+  const skipped: Anbieter = {
+    ...near,
+    id: "pausiert-beispiel",
+    skipCrawl: { reason: "Saisonpause", since: "2026-09-01" },
+  };
+  const covered: Anbieter = { ...near, id: "gedeckt-beispiel", coveredBy: "kalender-beispiel" };
+  const list = [familientreff, near, skipped, covered];
+
+  it("nur gelesene Anbieter; einen neuen prüft die Pflege erst nach seinem ersten Nachtlauf", () => {
+    const raws = { [P]: raw({ [A]: unit([event()]) }) };
+    expect(careParticipants(list, raws)).toEqual({ ids: [P], unread: [near.id] });
+  });
+
+  it("eine leere oder gescheiterte Lesung zählt als gelesen, ein Zustand ohne Einheit nicht", () => {
+    const raws = { [P]: raw({ [A]: unit([]) }), [near.id]: raw({}) };
+    expect(careParticipants(list, raws)).toEqual({ ids: [P], unread: [near.id] });
   });
 });
 
