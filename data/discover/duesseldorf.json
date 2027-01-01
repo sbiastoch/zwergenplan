@@ -145,8 +145,8 @@
    "anbieter": "asg-bildungsforum",
    "geprueft": "2027-01-01",
    "ergebnis": "fehler",
-   "stand": "1db6906fea0c1da2",
-   "grund": "G1 rot: check:fast rot:      Import  610 modules were evaluated 1784 times · 86.33s total, 28% of tracked time /              ~13.86s faster with isolate: false — shared modules are evaluated once per worker instead of once per file /              learn more: https://vitest.dev/guide/improving-perfo"
+   "grund": "G1 rot: check:fast rot:      Import  610 modules were evaluated 1784 times · 86.33s total, 28% of tracked time /              ~13.86s faster with isolate: false — shared modules are evaluated once per worker instead of once per file /              learn more: https://vitest.dev/guide/improving-perfo",
+   "stand": "1db6906fea0c1da2"
   },
   {
    "url": "https://www.asg-bildungsforum.de/kurse/familie/kurs/Milchbarcaf-Offener-Treff-fuer-Schwangere-Eltern-und-Babys/2702611050",
@@ -2290,8 +2290,8 @@
    "anbieter": "sfd-75-duesseldorf-sued",
    "geprueft": "2027-01-01",
    "ergebnis": "fehler",
-   "stand": "8d2fc72554c53dc6",
-   "grund": "G1 rot: check:fast rot:      Import  610 modules were evaluated 1824 times · 81.52s total, 27% of tracked time /              ~13.42s faster with isolate: false — shared modules are evaluated once per worker instead of once per file /              learn more: https://vitest.dev/guide/improving-perfo"
+   "grund": "G1 rot: check:fast rot:      Import  610 modules were evaluated 1824 times · 81.52s total, 27% of tracked time /              ~13.42s faster with isolate: false — shared modules are evaluated once per worker instead of once per file /              learn more: https://vitest.dev/guide/improving-perfo",
+   "stand": "8d2fc72554c53dc6"
   },
   {
    "url": "https://www.sfd.de/freie-plaetze-im-mutter-kind-kurs-fit-mit-baby/",
@@ -2370,8 +2370,8 @@
    "anbieter": "sfd-75-duesseldorf-sued",
    "geprueft": "2027-01-01",
    "ergebnis": "fehler",
-   "stand": "8d2fc72554c53dc6",
-   "grund": "G1 rot: check:fast rot:      Import  610 modules were evaluated 1780 times · 87.01s total, 29% of tracked time /              ~13.98s faster with isolate: false — shared modules are evaluated once per worker instead of once per file /              learn more: https://vitest.dev/guide/improving-perfo"
+   "grund": "G1 rot: check:fast rot:      Import  610 modules were evaluated 1780 times · 87.01s total, 29% of tracked time /              ~13.98s faster with isolate: false — shared modules are evaluated once per worker instead of once per file /              learn more: https://vitest.dev/guide/improving-perfo",
+   "stand": "8d2fc72554c53dc6"
   },
   {
    "url": "https://www.sfd.de/wp-content/uploads/2023/08/SFD75_Kursprogramm_Herbst.pdf",
