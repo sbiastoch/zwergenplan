@@ -4056,6 +4056,10 @@
     - url: https://www.yogakitchen-duesseldorf.de/mutter-und-kind-yoga-kurse.php
       kind: html
       use: info
+    - url: http://www.yogakitchen-duesseldorf.de/sandra-hecklinger.php
+      kind: html
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: teilweise
     how: Auf der Anmeldeseite steht bei ausgebuchten Kursen 'Warteliste'; ohne Zusatz buchbar
