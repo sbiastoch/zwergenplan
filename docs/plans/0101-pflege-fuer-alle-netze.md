@@ -117,6 +117,17 @@ Bestand danach 155 → 156 und 118 → 121, keine ID verloren.
 
 Bestand danach 822 → 855 und 121 → 129, keine ID verloren. Die Januartermine der AGB standen auch auf ihrer bekannten Seite; der Nachtlauf hatte sie in derselben Nacht verloren (Plan 0103, Nachtrag 1). In Potsdam fand die Pflege außerdem eine Krabbelgruppe der Kirchengemeinde am Pfingstberg, die noch kein Anbieter war.
 
+**Pflege `oldenburg`, Etappe 2**, ebenso geprüft:
+
+| Anbieter | Neu | Urteil |
+|---|---|---|
+| stadtteiltreff-kreyenbrueck-gemeinwesenarbeit (3 Seiten) | „Griffbereit“ an fünf Orten, Stillcafé, „Spiel, Spaß und Bewegung“, Café mit Kinderwagen an weiteren Orten | richtig; von der Liste der Cafés fehlten zuerst die Orte anderer Träger, seit `87b28f2c` verlangt ein Hinweis alle |
+| olantis-schwimmschule (2 Seiten) | Babyschwimmen mittwochs 9:15, 11:00, 15:15 und 16:00, Familiensauna | richtig; die Buchungsseite nennt nur den Kurs am Freitag |
+| evangelische-familien-bildungsstaette-oldenburg (2 Seiten) | Café Kinderwagen unterwegs; dazu vier Treffs von einer Seite, die der Katalog schon kannte | richtig, bis auf das Ende des Frühstückstreffs (12 statt 11 Uhr, `docs/ideas.md`) |
+| dsc-oldenburg-e-v | nichts Neues | dieselbe Gruppe wie auf der bekannten Seite, ohne Dublette |
+
+Bestand danach 156 → 177, keine ID verloren.
+
 **Dabei gefunden:** Eigene Seiten mit `use: info` galten als bekannt, obwohl der Nachtlauf sie nicht liest. Von 82 zeigten 20 Termine mit Kleinkindbezug, auf dreien fehlten Angebote in der App. Die Pflege prüft jetzt auch sie und hängt sie als Terminseite an. Der erste Stand davon (`903ba6c0`) verwarf eine solche Seite beim Push wieder, weil `appendAgain` den Info-Eintrag für dieselbe Seite hielt; das fand der Architektur-Review, bevor er live ging. Zwei Seiten, die laut Katalognotiz nur wiederholen, was anderswo steht, sind abgelehnt (Sternenhaus, Musikzwerge beim Mutherstudio). „Winterspielplatz“ und „Indoorspielplatz“ gelten jetzt als Kleinkindbezug (`relevance.ts`). Das wirkt auch im Nachtlauf: Solche Termine aus Sammelkalendern kommen nun bis zum Modell, das sie prüft. Gemessen ist diese Wirkung nicht.
 
 **Was die Pflege nicht finden kann, am 1.1.2027 von Hand geschlossen.** Die Pflege sucht nur auf Websites, die der Katalog kennt. Ein Vergleich mit Verzeichnissen zeigte drei Lücken davor:
