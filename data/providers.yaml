@@ -6474,6 +6474,14 @@
     - url: https://olantis.com/sportwelt-schwimmen-lernen-familie/
       kind: html
       use: info
+    - url: https://olantis.com/sportwelt-schwimmen-lernen-familie/
+      kind: html
+      use: termine
+      auto: 2027-01-01
+    - url: https://olantis.com/wp-content/uploads/2026/08/OLantis_Imagebroschur_48S_A5_11-2025_WEB.pdf
+      kind: pdf
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: teilweise
   verified: 2026-12-29
@@ -6594,6 +6602,11 @@
     - url: https://www.dsc-ol.de/sportstaetten
       kind: html
       use: info
+    - url: https://www.dsc-ol.de/?view=article&id=101:trainingszeit-kindersport&catid=83
+      kind: html
+      render: browser
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: unbekannt
   verified: 2026-12-29
@@ -6685,6 +6698,14 @@
     - url: https://www.efb-oldenburg.de/fazo/offene-angebote
       kind: html
       use: termine
+    - url: https://www.efb-oldenburg.de/kurssuche/kurs/FAZO-Caf-mit-Kinderwagen/V05201
+      kind: html
+      use: termine
+      auto: 2027-01-01
+    - url: https://www.efb-oldenburg.de/kurssuche/kurs/FAZO-Caf-Kinderwagen-unterwegs-in-Osternburg/V05215
+      kind: html
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: ja
   verified: 2027-01-01
@@ -6725,6 +6746,18 @@
     - url: https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/51_Amt_fuer_Jugend_und_Familie/512_Jugend_Gemeinwesenarbeit/Gemeinwesenarbeit/Kreyenbrueck/Flyer_GWA_Kreyenbrueck_b.2026.pdf
       kind: pdf
       use: info
+    - url: https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/51_Amt_fuer_Jugend_und_Familie/512_Jugend_Gemeinwesenarbeit/Gemeinwesenarbeit/Kreyenbrueck/Aktuell_November_2026_Barrierefrei.pdf
+      kind: pdf
+      use: termine
+      auto: 2027-01-01
+    - url: https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/angebote-der-fruehen-hilfen.html
+      kind: html
+      use: termine
+      auto: 2027-01-01
+    - url: https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html
+      kind: html
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: unbekannt
   verified: 2026-12-29
