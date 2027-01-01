@@ -237,10 +237,10 @@ describe("discover.yml (Plan 0050, S1)", () => {
     for (const i of [restore, save]) {
       expect(steps[i]?.with).toMatchObject({
         path: "~/.cache/zwergenplan/geocode-v3.json",
-        key: "geocode-${{ github.run_id }}",
+        key: "geocode-${{ needs.modus.outputs.netz }}-${{ github.run_id }}",
       });
     }
-    expect(steps[restore]?.with?.["restore-keys"]).toBe("geocode-");
+    expect(steps[restore]?.with?.["restore-keys"]).toBe("geocode-${{ needs.modus.outputs.netz }}-\ngeocode-\n");
   });
 });
 

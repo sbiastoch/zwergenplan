@@ -351,6 +351,7 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
   const inputs = Object.fromEntries(
     Object.entries(fetched.inputs).map(([id, input]) => [id, withDetails(input, details[id])]),
   );
+  let stepAbort: NightlyReport["stepAbort"];
   let withdrawn: ReadonlySet<string> = new Set();
   let prevForGate = before;
   if (o.admission) {
@@ -376,6 +377,7 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
     });
     calls.push(...r.calls);
     for (const [id, raw] of Object.entries(r.raws)) writeRaw(outDir, id, raw);
+    stepAbort ??= r.abort;
     withdrawn = r.withdrawn;
     prevForGate = { ...before, ...r.prev };
     if (r.entries.length > 0) admissions = r.entries;
@@ -402,6 +404,7 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
       withdrawn,
     });
     calls.push(...gate.calls);
+    stepAbort ??= gate.abort;
     for (const [id, raw] of Object.entries(gate.raws)) writeRaw(outDir, id, raw);
     for (const [id, list] of Object.entries(gate.held))
       for (const unit of list) units[id] = { ...units[id], [unit]: "gehalten" };
@@ -458,6 +461,7 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
       // Vollständig, auch mit der Wahl der Seiten; scheitert der Schritt, zählen die Nachfragen bis dahin
       own.splice(0, own.length, ...r.calls);
       gapStep = r.report;
+      stepAbort ??= r.abort;
       for (const [id, raw] of Object.entries(r.raws)) writeRaw(outDir, id, raw);
       return r.raws;
     } catch (e) {
@@ -497,6 +501,7 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
     warnings,
     cached,
     ...(abort ? { abort } : {}),
+    ...(stepAbort ? { stepAbort } : {}),
     budgetHit,
     ...(brake ? { brake } : {}),
     removed,
@@ -507,6 +512,7 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
     ...(admissions ? { admissions } : {}),
     ...(idGate ? { idGate } : {}),
     ...(rawPages ? { rawPages } : {}),
+    ...(geocoder ? { geocoder: geocoder.stats() } : {}),
     ...(previous
       ? {
           previous: {
@@ -682,7 +688,7 @@ function appendCostRow(file: string, r: NightlyReport): void {
       tokensIn: t.tokensIn,
       tokensOut: t.tokensOut,
       usd: t.costUsd,
-      abort: r.abort ?? r.brake ?? (r.budgetHit ? "zeit" : ""),
+      abort: r.abort ?? r.stepAbort ?? r.brake ?? (r.budgetHit ? "zeit" : ""),
       newProviders: 0,
       changedProviders: changedProviders(r),
     }),

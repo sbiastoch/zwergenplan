@@ -329,8 +329,10 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: ~/.cache/zwergenplan/geocode-v3.json
-          key: geocode-${{ github.run_id }}
-          restore-keys: geocode-
+          key: geocode-${{ needs.modus.outputs.netz }}-${{ github.run_id }}
+          restore-keys: |
+            geocode-${{ needs.modus.outputs.netz }}-
+            geocode-
       - name: Entdecken
         id: discover
         if: needs.modus.outputs.lauf == 'entdecken'
@@ -407,7 +409,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: ~/.cache/zwergenplan/geocode-v3.json
-          key: geocode-${{ github.run_id }}
+          key: geocode-${{ needs.modus.outputs.netz }}-${{ github.run_id }}
       # misst nur; Ergebnis in ziel1.md im Laufverzeichnis und im Job-Summary, dazu gemessen.json zum Übernehmen nach
       # evals/ (Plan 0049, Nachtrag 4); rot nur, wenn gemessen.json sich nicht schreiben ließ
       - name: Ziel 1 auswerten

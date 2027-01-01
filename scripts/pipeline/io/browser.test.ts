@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { browserSession, checkLanding } from "./browser.ts";
-import { resetHttp, setKnownBans } from "./http.ts";
+import { resetHttp, setCatalogHosts } from "./http.ts";
 import { drive, manualClock } from "./manual-clock.ts";
 
 describe("checkLanding (Plan 0048, E8; Abweichung in S3)", () => {
@@ -28,7 +28,7 @@ describe("browserSession: Laden im Platz des Taktgebers (Plan 0063, E2, Test 21)
   it("robots.txt nicht zu lesen und Seite 503: scheitert mit beiden Gründen (ADR 0060)", async () => {
     const m = manualClock();
     resetHttp(m.clock);
-    setKnownBans([]);
+    setCatalogHosts([]);
     const url = "https://b.example/kurse";
     vi.stubGlobal("fetch", async (u: string) => new Response("", { status: u.endsWith("/robots.txt") ? 503 : 200 }));
     const page = {

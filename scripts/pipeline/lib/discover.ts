@@ -45,6 +45,7 @@ import { fitIssueList } from "./github-text.ts";
 import { matchCandidate } from "./match.ts";
 import { isRelevant, joinWordBreaks } from "./relevance.ts";
 import { costSection } from "./report.ts";
+import { geocoderLine } from "./shared-hosts.ts";
 import { ratio } from "./similar.ts";
 import { hostOf, normalizeUrl, parseUrl } from "./url.ts";
 
@@ -913,11 +914,7 @@ export function renderDiscoverReport(r: DiscoverReport): string {
     `# Entdecken ${r.date}${r.dryRun ? " (Trockenlauf)" : ""}${stop ? ` – rot: vorzeitig beendet (${stop})` : ""}`,
     "",
     `- Dauer ${Math.round(r.durationMs / 60_000)} Min.`,
-    ...(r.geocoder
-      ? [
-          `- Geocoder: ${r.geocoder.requests} Anfragen an Nominatim, ${Math.round(r.geocoder.waitMs / 60_000)} Min. Wartezeit`,
-        ]
-      : []),
+    ...(r.geocoder ? [`- ${geocoderLine(r.geocoder)}`] : []),
     ...(r.gateErrors ?? []).map((e) => `- **rot:** ${cell(e)}`),
   ];
   const results: Record<string, string> = {};

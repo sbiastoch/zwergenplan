@@ -51,6 +51,7 @@ import {
 import { type ProviderRaw, type UnitState, venuesFrom } from "../lib/raw.ts";
 import { isRelevant, joinWordBreaks } from "../lib/relevance.ts";
 import { type PageTask, pageTask } from "../lib/select.ts";
+import { geocoderLine } from "../lib/shared-hosts.ts";
 import {
   type Candidate,
   type CrawlFetch,
@@ -87,7 +88,7 @@ interface PflegeDeps {
   fetchTask: (task: PageTask) => Promise<PageOutcome>;
   extractor: Extractor;
   /** Lage der Orte, die der Katalog nicht kennt, wie im Nachtlauf (ADR 0052, 0057; Plan 0101, E6) */
-  geocoder: Pick<Geocoder, "geocodeExact" | "geocodeName" | "newOrte">;
+  geocoder: Pick<Geocoder, "geocodeExact" | "geocodeName" | "newOrte" | "stats">;
   admit: Admit;
   appeal: Appeal;
 }
@@ -566,7 +567,7 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
     abort,
     kosten: `${costs.total.calls} Aufrufe, ${costs.total.costUsd.toFixed(2)} $ (Schätzung zum API-Gegenwert)`,
     rows,
-    hinweise: [...runNotes, ...gateErrors.map((e) => `**rot:** ${e}`)],
+    hinweise: [geocoderLine(o.deps.geocoder.stats()), ...runNotes, ...gateErrors.map((e) => `**rot:** ${e}`)],
   });
   mkdirSync(o.runDir, { recursive: true });
   writeFileSync(join(o.runDir, "report.md"), report);
@@ -892,8 +893,9 @@ async function prove(
     },
     onCalls: (more) => calls.push(...more),
   });
-  if (decision.kind === "fehlt")
-    return done("fehler", decision.reason, { calls, hinweise, ...(decision.abort ? { abort: decision.abort } : {}) });
+  // Brach erst die zweite Instanz ab, fehlt ihr Urteil: Der nächste Lauf beweist die Seite noch einmal
+  if (decision.abort) return done("fehler", `Abbruch (${decision.abort})`, { calls, hinweise, abort: decision.abort });
+  if (decision.kind === "fehlt") return done("fehler", decision.reason, { calls, hinweise });
 
   const judged = withVerdicts(state, decision.decided);
   const urteile = decision.decided.map(({ index, verdict, first, ruling }): Judged => {

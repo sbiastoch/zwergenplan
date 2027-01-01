@@ -1833,9 +1833,13 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
     ["abort", (): JudgeResult["outcome"] => ({ kind: "abort", abort: "limit" })],
   ] as const)(
     "Richter liefert %s: gehalten mit grenze; nächste Nacht ohne Extraktion erneut gerichtet",
-    async (_, outcome) => {
+    async (kind, outcome) => {
       const { dirsOf, ids } = await baseline();
       const { r } = await gateNight(dirsOf, { judge: fakeJudge(outcome).judge });
+      // ein Limit des Richters steht in kosten.csv, rot wird der Lauf davon nicht (Plan 0104, E9)
+      expect([r.stepAbort, r.abort]).toEqual([kind === "abort" ? "limit" : undefined, undefined]);
+      const costs = readFileSync(join(dirsOf.dataDir, "kosten.csv"), "utf8").trimEnd().split("\n").at(-1);
+      expect(costs?.includes(",limit,")).toBe(kind === "abort");
       expect(idsByTitle(dirsOf)).toEqual(ids);
       expect(rawUnit(dirsOf)?.held?.reason).toBe("grenze");
       expect(r.idGate).toEqual([expect.objectContaining({ outcome: "gehalten", held: "grenze" })]);

@@ -117,7 +117,7 @@
  *                                               evals/pflege-ziel1-gemessen.json mit den Seiten dieses Laufs (Nachtrag
  *                                               4). Misst nur: Exit 0, außer gemessen.json ließ sich nicht schreiben.
  *   discover-publish RUN_DIR [entdecken|pflege] Commits des Entdeckens bzw. der Pflege nach main (Pfade und G2 je
- *                                               Lauf, pull --rebase, validate-data, push); schreibt RUN_DIR/issue.md,
+ *                                               Lauf, Rebase, validate-data, push); schreibt RUN_DIR/issue.md,
  *                                               wenn ein Anbieter neu (E7.10) oder eine Seite angehängt ist (Plan
  *                                               0049, E5).
  *   holidays FROM TO [--netz <netz>]           freie Tage im Land des Netzes (sonst Bayern)
@@ -149,7 +149,7 @@
  *                                               Unit-Tests nach geocode-aufnahmen.json. Exit 1 bei Abweichung.
  *   publish RUN_DIR                             Nachtlauf veröffentlichen (E6, aus RUN_DIR/nightly.json): nur auf main,
  *                                               nur data/raw, data/offers.json, data/ruhend.json, data/kosten.csv,
- *                                               Commit-Text mit Kurzbericht, `pull --rebase` vor dem Push.
+ *                                               Commit-Text mit Kurzbericht, Rebase vor dem Push.
  *   oepnv [--netz <netz>] [--force]            Fahrplanauszüge (`dataPath`) aus den GTFS-Feeds, ohne --netz für
  *                                               alle Netze; jede Quelle wird einmal gelesen (Plan 0085). Monatlich in
  *                                               fahrplan.yml. Exit 1, wenn ein Netz scheiterte (alter Auszug bleibt)
@@ -224,8 +224,8 @@ import {
   robotsBlockedKnown,
   robotsExceptionStats,
   robotsUnreachable,
+  setCatalogHosts,
   setHttpDeadline,
-  setKnownBans,
   setRobotsExceptions,
 } from "./io/http.ts";
 import { createJudge } from "./io/judge.ts";
@@ -285,6 +285,7 @@ import {
 } from "./lib/report.ts";
 import { renderCrawlDelay } from "./lib/robots.ts";
 import { planFetch } from "./lib/select.ts";
+import { networkCount } from "./lib/shared-hosts.ts";
 import { crawlScope } from "./lib/site-scope.ts";
 import { measurementOf, watchFindings, watchIssue } from "./lib/watch.ts";
 
@@ -356,7 +357,7 @@ async function fetchPageCmd() {
   // Katalog-URLs mit {von}/{bis} direkt abrufbar (Plan 0031, E3)
   const url = fillPlaceholders(need(args[0], "URL"), today());
   try {
-    setKnownBans(readCatalog());
+    setCatalogHosts(readCatalog());
   } catch {
     // während der Pflege ist der Katalog oft kurz ungültig; ohne Sperrliste bleibt ohne lesbare robots.txt alles zu
     console.error("Hinweis: Katalog ungültig, bekannte Sperren nicht geladen (pnpm data:validate)");
@@ -568,7 +569,7 @@ async function nightly() {
     network,
     extractor: createExtractor({ model }),
     keyParts: { ...EXTRACT_KEY_PARTS, model: modelKey(model, effort) },
-    geocoder: (init) => createGeocoder({ today: date, ...init }),
+    geocoder: (init) => createGeocoder({ today: date, networks: networkCount(catalog), ...init }),
     // immer, auch bei gleichem Fallback-Modell (Plan 0048, E5)
     strongRetry: true,
     // ID-Gate (ADR 0041): Richter mit LLM_MODEL_JUDGE (Standard opus), Hinnehmen aus data/id-hinnehmen.yaml
@@ -655,7 +656,7 @@ const regionOf = (value: string | undefined): RegionId =>
  */
 async function geocodeCmd() {
   if (!values.faelle) {
-    const g = createGeocoder({ today: today() });
+    const g = createGeocoder({ today: today(), networks: 1 });
     const r = await g.geocode(need(args[0], "Adresse"), {
       region: regionOf(values.region ?? "nuernberg"),
       ...(values.venue ? { venueName: values.venue } : {}),
@@ -672,7 +673,12 @@ async function geocodeCmd() {
     recorded[recordingKey(String(input))] = await res.clone().json();
     return res;
   };
-  const g = createGeocoder({ today: today(), cacheDir: mkdtempSync(join(tmpdir(), "geocode-faelle-")), fetchImpl });
+  const g = createGeocoder({
+    today: today(),
+    networks: 1,
+    cacheDir: mkdtempSync(join(tmpdir(), "geocode-faelle-")),
+    fetchImpl,
+  });
   const results = await checkFaelle(file, g);
   for (const r of results)
     print(`${r.ok ? "✓" : "✗"} ${r.eingabe}: ${r.outcome.kind}${r.abstandM === undefined ? "" : ` ${r.abstandM} m`}`);
@@ -683,7 +689,8 @@ async function geocodeCmd() {
 
 /** Entdecken (Plan 0032, E7). Exit 1 nur bei G2 oder Programmfehler; Abbruch und Bremse enden geordnet (Ampel rot). */
 async function discoverCmd() {
-  setKnownBans(readCatalog());
+  const catalog = readCatalog();
+  setCatalogHosts(catalog);
   const date = today();
   const dryRun = values["dry-run"];
   const isEval = values.eval;
@@ -782,7 +789,7 @@ async function discoverCmd() {
         }),
       robotsBlocked: robotsBlockedKnown,
       robotsUnreachable,
-      geocoder: (init) => createGeocoder({ today: date, ...init }),
+      geocoder: (init) => createGeocoder({ today: date, networks: networkCount(catalog), ...init }),
       extractor: createExtractor({ model }),
       // dieselbe Warteschlange je Host wie der Seitenfinder (ADR 0033, Punkt 1; Arch-Review S3, Minor 2)
       fetchInputs: (plan, catalog, day, opts) => fetchInputs(plan, catalog, day, { ...opts, queue }),
@@ -839,6 +846,7 @@ function discoverPublish(runDir: string, laufArg: string | undefined) {
   try {
     const r = publishDiscover({
       git,
+      root: ROOT,
       lauf,
       validate: () =>
         execFileSync("node", ["scripts/validate-data.ts"], { cwd: ROOT, stdio: "inherit", env: gateEnv() }),
@@ -934,7 +942,7 @@ async function status() {
   if (verdict.light === "rot" && !values["report-only"]) process.exit(1);
 }
 
-/** Nach dem Nachtlauf (E6): nur dessen Daten, Kurzbericht im Commit-Text, `pull --rebase` vor dem Push. */
+/** Nach dem Nachtlauf (E6): nur dessen Daten, Kurzbericht im Commit-Text, Rebase vor dem Push. */
 function publishAfterNightly(runDir: string) {
   const { report, raws } = readNightly(runDir);
   if (!report) fail(`${join(runDir, "nightly.json")} fehlt oder ist ungültig`);
@@ -1022,7 +1030,7 @@ async function pflegeCmd() {
     : regionsOf(networkOption());
   const network = networkOf(regions[0] ?? "nuernberg");
   const catalog = values.katalog ? readCatalog(resolve(values.katalog)) : readCatalog();
-  setKnownBans(catalog);
+  setCatalogHosts(catalog);
   const only = values.only?.split(",").filter(Boolean);
   for (const id of only ?? []) if (!catalog.some((p) => p.id === id)) fail(`--only: unbekannter Anbieter ${id}`);
   for (const id of only ?? []) {
@@ -1063,6 +1071,7 @@ async function pflegeCmd() {
   const exploreUntil = httpTimeIn(EXPLORE_SHARE * budgetMin * 60_000);
   const geocoder = createGeocoder({
     today: date,
+    networks: networkCount(catalog),
     known: knownPlaces(catalog),
     orte: Object.fromEntries(states.map((s) => [s.region, s.orte])),
     signal: controller.signal,
@@ -1193,7 +1202,7 @@ async function pflegeStichprobeCmd() {
   const outDir = values.out ? resolve(values.out) : join(ROOT, "runs", date, `stichprobe-${seed}`);
   const catalogFile = join(ROOT, "data", "providers.yaml");
   const catalog = readCatalog(catalogFile);
-  setKnownBans(catalog);
+  setCatalogHosts(catalog);
   startFetchDeadline();
   // M4: Ist eine Plattform-Seite von einer eigenen Startseite verlinkt? data/raw hat keinen Seitentext, also abrufen,
   // wie der Seitenfinder (robots.txt, Warteschlange je Host)

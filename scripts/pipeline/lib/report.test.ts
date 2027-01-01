@@ -279,6 +279,10 @@ describe("renderStatus (E10)", () => {
   });
 
   it("Archiv der Rohseiten: Zahl und Größe, sonst der Fehler in einer Zeile; ohne Archiv nichts (Plan 0066, E3)", () => {
+    const geocoder = { requests: 12, waitMs: 11 * 60_000 };
+    expect(
+      renderStatus({ report: report({ geocoder }), raws: {}, live, verdict: { light: "gruen", red: [], yellow: [] } }),
+    ).toContain("- Geocoder: 12 Anfragen an Nominatim, 11 Min. Wartezeit");
     const line = (rawPages: NightlyReport["rawPages"]) => {
       const r = report({ ...(rawPages ? { rawPages } : {}) });
       return renderStatus({ report: r, verdict: assessRun(r, { live }), live, raws: {} })

@@ -64,8 +64,13 @@ jobs:
           echo "::add-mask::$auth"
           export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0="http.https://github.com/.extraheader"
           export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          # Ein Daten-Lauf kann zwischen Nachholen und Push schneller sein (Plan 0104, E7); ein Konflikt endet rot
+          for versuch in 1 2 3 4 5; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then break; fi
+            (( versuch < 5 )) || { echo "::error::Push nach fünf Versuchen gescheitert"; exit 1; }
+            sleep $((RANDOM % 9 + 2))
+          done
           echo "neu=true" >> "$GITHUB_OUTPUT"
           git show --stat --format=%s HEAD >> "$GITHUB_STEP_SUMMARY"
       - name: CI starten

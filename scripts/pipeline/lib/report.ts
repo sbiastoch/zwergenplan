@@ -11,6 +11,7 @@ import { CALL_STEPS, type CallRecord } from "./extract.ts";
 import { GapStep, Gaps, gapStepLines, gapsSection } from "./gaps.ts";
 import { ADMISSION_KINDS, CATEGORY_CONFLICT, type ProviderRaw, providerStatus, rawEvents } from "./raw.ts";
 import type { ProviderResult } from "./refresh.ts";
+import { geocoderLine } from "./shared-hosts.ts";
 
 const REFRESH_RESULTS = [
   "unveraendert",
@@ -163,6 +164,11 @@ export const NightlyReport = z.object({
   /** durch den Cache gesparte Aufrufe (E8) */
   cached: z.number(),
   abort: z.enum(["auth", "limit"]).optional(),
+  /**
+   * Abbruch in einem Schritt nach dem Lesen (Aufnahme-Richter, ID-Gate, Lücken): Was sie nicht schafften, kommt in der
+   * nächsten Nacht dran, die Ampel bleibt. In `kosten.csv` zählt er wie `abort` (Plan 0104, E9)
+   */
+  stepAbort: z.enum(["auth", "limit"]).optional(),
   budgetHit: z.boolean(),
   /** erreichte Bremse (E8) */
   brake: z.enum(["aufrufe", "tokens"]).optional(),
@@ -194,6 +200,8 @@ export const NightlyReport = z.object({
   idGate: z.array(IdGateEntry).optional(),
   /** Urteile der Nacht; fehlt, wenn nichts fällig war */
   admissions: z.array(AdmissionEntry).optional(),
+  /** Anfragen an Nominatim und Wartezeit dazwischen (Plan 0104, E8); fehlt ohne Geocoder und in älteren Berichten */
+  geocoder: z.object({ requests: z.number(), waitMs: z.number() }).optional(),
   /** Archiv der Rohseiten (Plan 0066, E3): Zahl der Seiten und Größe oder der Fehler; fehlt ohne `--rohseiten` */
   rawPages: z.union([z.object({ pages: z.number(), bytes: z.number() }), z.object({ error: z.string() })]).optional(),
 });
@@ -476,6 +484,7 @@ export function renderStatus(s: StatusInput): string {
         .join(", "),
     ...(r.readings ? [`- ${readingLine(r.readings)}`] : []),
     ...(r.rawPages ? [`- ${rawPagesLine(r.rawPages)}`] : []),
+    ...(r.geocoder ? [`- ${geocoderLine(r.geocoder)}`] : []),
     ...(r.build.jumps?.length ? [`- ${jumpsLine(r.build.jumps)}`] : []),
     ...(r.build.outside?.length ? [`- ${outsideLine(r.build.outside)}`] : []),
     "",

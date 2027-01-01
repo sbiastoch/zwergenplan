@@ -234,6 +234,8 @@ export interface CrawlDelayStat {
   refused: ReadonlyArray<{ url: string; reason: string }>;
   /** Warum die robots.txt nicht zu lesen war; der Abstand ist dann unserer (ADR 0060, Punkt 7) */
   ohneRobots?: string;
+  /** So viele Netze nennen den Host; der Abstand ist das entsprechend Vielfache (Plan 0104, E8) */
+  networks?: number;
 }
 
 /** Abschnitt „Crawl-delay“ für die Berichte von Nachtlauf, `fetch`, Pflege und Entdecken (Plan 0063, E6) */
@@ -260,7 +262,7 @@ function renderDelays(stats: readonly CrawlDelayStat[]): string {
     "|---|---|---|---|---|",
     ...rows.map(
       (r) =>
-        `| ${r.host} | ${seconds(r.delayS * 1000)} | ${r.requests} | ${min(r.waitedMs)} Min. | ${r.refused.length} |`,
+        `| ${r.host}${r.networks ? ` (${r.networks} Netze)` : ""} | ${seconds(r.delayS * 1000)} | ${r.requests} | ${min(r.waitedMs)} Min. | ${r.refused.length} |`,
     ),
     ...(refused.length > 0 ? ["", ...refused.map((x) => `- ${x.url}: ${x.reason}`)] : []),
     "",

@@ -1,0 +1,205 @@
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { afterEach, describe, expect, it } from "vitest";
+import { type TempRepo, tempRepo } from "../../lib/temp-repo.ts";
+import { DiscoverState, emptyState } from "../lib/discover-state.ts";
+import { publishDiscover } from "./discover-git.ts";
+
+const repos: TempRepo[] = [];
+afterEach(() => {
+  for (const r of repos.splice(0)) r.remove();
+});
+
+const write = (dir: string, path: string, text: string) => {
+  mkdirSync(join(dir, path, ".."), { recursive: true });
+  writeFileSync(join(dir, path), text);
+};
+
+const url = (id: string, page: string) => `https://${id}.example.org/${page}`;
+const provider = (id: string, pages: readonly string[]) => [
+  `- id: ${id}`,
+  "  role: anbieter",
+  "  programme:",
+  ...pages.map((p) => `    - { url: ${url(id, p)}, kind: html }`),
+];
+const appendedTo = (id: string, page: string) => [
+  `    - url: ${url(id, page)}`,
+  "      kind: html",
+  "      use: termine",
+  "      auto: 2026-11-01",
+];
+const yaml = (...blocks: string[][]) => `${blocks.flat().join("\n")}\n`;
+const START = yaml(provider("eins", ["a"]), provider("zwei", ["a"]));
+
+const STATE = "data/discover/nuernberg.json";
+const stateText = (o: Partial<DiscoverState>) => `${JSON.stringify({ ...emptyState("nuernberg"), ...o }, null, 1)}\n`;
+const rejected = (id: string, page: string) => ({
+  url: url(id, page),
+  anbieter: id,
+  grund: "falsche Gruppe",
+  datum: "2026-11-01",
+});
+const message = (id: string, pages: readonly string[]) =>
+  [
+    `data: Programmseite für ${id} (${pages.length})`,
+    "",
+    ...pages.flatMap((p) => [`Seite: ${url(id, p)} (html)`, `Neu: „Kurs ${p}“ ab 2. November 2026`]),
+    "",
+    "Plan 0049, E3 (pnpm pipeline pflege)",
+  ].join("\n");
+
+/** Ein Pflegelauf: hängt zwei Seiten bei „eins“ und eine bei „zwei“ an, dazu Zustand und Kosten */
+function setup() {
+  const origin = tempRepo("zp-again-origin-");
+  const work = tempRepo("zp-again-work-");
+  repos.push(origin, work);
+  write(origin.dir, ".gitattributes", readFileSync(new URL("../../../.gitattributes", import.meta.url), "utf8"));
+  write(origin.dir, "data/providers.yaml", START);
+  write(origin.dir, "data/kosten.csv", "kopf\nalt\n");
+  write(origin.dir, STATE, stateText({}));
+  origin.git("add", "-A");
+  origin.git("commit", "-qm", "start");
+  origin.git("branch", "-M", "main");
+  origin.git("checkout", "-q", "-b", "parken");
+  work.git("remote", "add", "origin", origin.dir);
+  work.git("fetch", "-q", "origin");
+  work.git("checkout", "-q", "-B", "main", "origin/main");
+  const one = [...provider("eins", ["a"]), ...appendedTo("eins", "b"), ...appendedTo("eins", "c")];
+  write(work.dir, "data/providers.yaml", yaml(one, provider("zwei", ["a"])));
+  work.git("commit", "-qam", message("eins", ["b", "c"]));
+  write(work.dir, "data/providers.yaml", yaml(one, [...provider("zwei", ["a"]), ...appendedTo("zwei", "b")]));
+  work.git("commit", "-qam", message("zwei", ["b"]));
+  write(work.dir, STATE, stateText({ gepflegt: [{ anbieter: "eins", datum: "2026-11-01" }] }));
+  write(work.dir, "data/kosten.csv", "kopf\nalt\npflege\n");
+  work.git("commit", "-qam", "data: Pflege 2026-11-01 (3 Seiten angehängt)");
+  const onMain = (files: Record<string, string>) => {
+    origin.git("checkout", "-q", "main");
+    for (const [path, text] of Object.entries(files)) write(origin.dir, path, text);
+    origin.git("add", "-A");
+    origin.git("commit", "-qm", "von Hand");
+    origin.git("checkout", "-q", "parken");
+  };
+  const publish = (o: { validate?: () => void } = {}) =>
+    publishDiscover({
+      git: (args) => work.git(...args).trim(),
+      root: work.dir,
+      lauf: "pflege",
+      validate: o.validate ?? (() => {}),
+      wait: () => {},
+    });
+  const catalog = () => origin.git("show", "main:data/providers.yaml");
+  const state = () => DiscoverState.parse(JSON.parse(origin.git("show", `main:${STATE}`)));
+  const texts = () =>
+    origin
+      .git("log", "--format=%B%x1e", "main")
+      .split("\x1e")
+      .map((t) => t.trim());
+  return { origin, work, onMain, publish, catalog, state, texts };
+}
+
+describe("appendAgain (Plan 0104, E7)", () => {
+  it("ohne Konflikt und ohne Einwand bleiben die Commits, wie sie sind", () => {
+    const s = setup();
+    s.onMain({ "docs/notiz.md": "neu\n" });
+    expect(s.publish().changed).toEqual(["eins", "zwei"]);
+    expect(s.texts().slice(0, 3)).toEqual([
+      "data: Pflege 2026-11-01 (3 Seiten angehängt)",
+      message("zwei", ["b"]),
+      message("eins", ["b", "c"]),
+    ]);
+  });
+
+  it("Konflikt an einem Anbieter: Die Seite, die schon dort steht, fällt weg, alle übrigen kommen an", () => {
+    const s = setup();
+    // dieselbe Seite von Hand, dazu ein Hinweis: git kann das nicht zusammenführen
+    const byHand = `    - { url: ${url("eins", "b")}, kind: html, hint: nur mit Baby }`;
+    s.onMain({
+      "data/providers.yaml": yaml([...provider("eins", ["a"]), byHand], provider("zwei", ["a"])),
+      "data/kosten.csv": "kopf\nalt\nnacht\n",
+    });
+    const r = s.publish();
+    expect(r).toMatchObject({ pushed: true, changed: ["eins", "zwei"] });
+    expect(s.catalog()).toBe(
+      yaml(
+        [...provider("eins", ["a"]), byHand, ...appendedTo("eins", "c")],
+        [...provider("zwei", ["a"]), ...appendedTo("zwei", "b")],
+      ),
+    );
+    expect(s.texts().slice(0, 4)).toEqual([
+      "data: Pflege 2026-11-01 (2 Seiten angehängt)",
+      message("zwei", ["b"]),
+      message("eins", ["c"]),
+      "von Hand",
+    ]);
+    expect(r.commits.map((c) => c.message)).toEqual(s.texts().slice(0, 3).reverse());
+    expect(s.origin.git("show", "main:data/kosten.csv")).toBe("kopf\nalt\nnacht\npflege\n");
+    expect(s.state().gepflegt).toEqual([{ anbieter: "eins", datum: "2026-11-01" }]);
+    expect(s.work.git("status", "--porcelain")).toBe("");
+  });
+
+  it("fehlt der Anbieter inzwischen, fallen nur seine Seiten weg", () => {
+    const s = setup();
+    s.onMain({ "data/providers.yaml": yaml(provider("zwei", ["a"])) });
+    expect(s.publish().changed).toEqual(["zwei"]);
+    expect(s.catalog()).toBe(yaml([...provider("zwei", ["a"]), ...appendedTo("zwei", "b")]));
+  });
+
+  it("während des Laufs abgelehnt: bleibt abgelehnt, und die Seite kommt nicht in den Katalog, ohne Konflikt", () => {
+    const s = setup();
+    s.onMain({ [STATE]: stateText({ abgelehnt: [rejected("eins", "c")] }) });
+    expect(s.publish().changed).toEqual(["eins", "zwei"]);
+    expect(s.catalog()).not.toContain(url("eins", "c"));
+    expect(s.catalog()).toContain(url("eins", "b"));
+    expect(s.state()).toMatchObject({
+      abgelehnt: [rejected("eins", "c")],
+      gepflegt: [{ anbieter: "eins", datum: "2026-11-01" }],
+    });
+  });
+
+  it("während des Laufs abgelehnt, mit Konflikt im Zustand", () => {
+    const s = setup();
+    s.onMain({
+      [STATE]: stateText({
+        abgelehnt: [rejected("zwei", "b")],
+        gepflegt: [{ anbieter: "zwei", datum: "2026-10-25" }],
+      }),
+    });
+    expect(s.publish().changed).toEqual(["eins"]);
+    expect(s.catalog()).not.toContain(url("zwei", "b"));
+    expect(s.state()).toMatchObject({
+      abgelehnt: [rejected("zwei", "b")],
+      gepflegt: [{ anbieter: "eins", datum: "2026-11-01" }],
+    });
+  });
+
+  it("eine Seite, die das Größenbudget verwarf, kommt nicht zurück: Gelesen werden nur die Commits", () => {
+    const s = setup();
+    write(s.work.dir, "runs/x/angehaengt.json", JSON.stringify([{ anbieter: "zwei", url: url("zwei", "verworfen") }]));
+    write(s.work.dir, ".git/info/exclude", "runs\n");
+    s.onMain({ [STATE]: stateText({ abgelehnt: [rejected("eins", "c")] }) });
+    s.publish();
+    expect(existsSync(join(s.work.dir, "runs/x/angehaengt.json"))).toBe(true);
+    expect(s.catalog()).not.toContain("verworfen");
+  });
+
+  it("ein Einwand, der erst vor dem zweiten Versuch kommt, zählt auch", () => {
+    const s = setup();
+    let n = 0;
+    const validate = () => {
+      if (++n === 1) s.onMain({ [STATE]: stateText({ abgelehnt: [rejected("eins", "b"), rejected("eins", "c")] }) });
+    };
+    expect(s.publish({ validate }).changed).toEqual(["zwei"]);
+    expect(n).toBe(2);
+    expect(s.catalog()).toBe(yaml(provider("eins", ["a"]), [...provider("zwei", ["a"]), ...appendedTo("zwei", "b")]));
+  });
+
+  it("Prüfung nach dem Nachholen rot (etwa eine ID, die schon ein anderes Netz vergab): nichts gepusht", () => {
+    const s = setup();
+    const before = s.origin.git("rev-parse", "main");
+    const validate = () => {
+      throw new Error("ID doppelt");
+    };
+    expect(() => s.publish({ validate })).toThrow(/ID doppelt/);
+    expect(s.origin.git("rev-parse", "main")).toBe(before);
+  });
+});

@@ -18,7 +18,10 @@ import {
   llmsFromResponse,
   type RobotsException,
 } from "../lib/robots-exceptions.ts";
+import { sharedHosts } from "../lib/shared-hosts.ts";
+import { hostOf } from "../lib/url.ts";
 import { type Clock, realClock } from "./clock.ts";
+import { HOST_GAP_MS } from "./host-queue.ts";
 import { bothUnreachable, LateError, type RobotsCache, robotsCache } from "./robots.ts";
 
 /** User-Agent jedes Abrufs: Token `zwergenplan` für robots.txt und Kontakt (Plan 0048, E8) */
@@ -55,20 +58,29 @@ let untilMs = Number.POSITIVE_INFINITY;
  * Entdecken und Pflege suchen Seiten und steuern nichts Gesperrtes an. Einstellung, kein Zustand: `resetHttp` lässt sie
  * stehen.
  */
-export function setRobotsExceptions(catalog: Parameters<typeof exceptionsOf>[0]): void {
+export function setRobotsExceptions(catalog: CatalogHosts): void {
   exceptions = exceptionsOf(catalog);
-  setKnownBans(catalog);
+  setCatalogHosts(catalog);
 }
 let exceptions: readonly RobotsException[] = [];
 
+type CatalogHosts = ReadonlyArray<
+  Parameters<typeof exceptionsOf>[0][number] & Parameters<typeof sharedHosts>[0][number]
+>;
+
 /**
- * Adressen, von denen der Katalog weiß, dass sie gesperrt sind (`blocked`, `despiteRobots`): Ist die robots.txt nicht
- * zu lesen, gibt es dort keinen Zweifel, und sie bleiben für den Lauf zu (ADR 0060, Punkt 5). Jeder Lauf setzt sie;
- * vergisst es einer, bleibt ohne lesbare robots.txt alles zu.
+ * Was der Katalog über Hosts weiß. Jeder Lauf setzt es:
+ * - Adressen, die gesperrt sind (`blocked`, `despiteRobots`): Ist die robots.txt nicht zu lesen, gibt es dort keinen
+ *   Zweifel, und sie bleiben für den Lauf zu (ADR 0060, Punkt 5). Vergisst es ein Lauf, bleibt ohne lesbare robots.txt
+ *   alles zu.
+ * - Hosts, die mehrere Netze nennen: Dort hält jeder Lauf einen mehrfachen Abstand, denn die Läufe zweier Netze können
+ *   sie zugleich lesen (Plan 0104, E8).
  */
-export function setKnownBans(catalog: Parameters<typeof exceptionsOf>[0] | undefined): void {
+export function setCatalogHosts(catalog: CatalogHosts | undefined): void {
   knownBans = catalog && knownBansOf(catalog);
+  shared = sharedHosts(catalog ?? []);
 }
+let shared: ReadonlyMap<string, number> = new Map();
 let knownBans: ReadonlyArray<{ prefix: string }> | undefined;
 const llmsByOrigin = new Map<string, Promise<LlmsState>>();
 const exceptionStats = new Map<string, ExceptionStat>();
@@ -268,11 +280,21 @@ function hostPacer(c: Clock) {
 export const crawlDelayStats = (): CrawlDelayStat[] =>
   pacer.stats().map((s) => {
     const ohneRobots = robots.unreachable(`https://${s.host}`) ?? robots.unreachable(`http://${s.host}`);
-    return ohneRobots ? { ...s, ohneRobots } : s;
+    const networks = networksAt(`https://${s.host}`);
+    return { ...s, ...(ohneRobots ? { ohneRobots } : {}), ...(networks > 1 ? { networks } : {}) };
   });
 
-/** robots.txt prüfen; liefert den Abstand des Origins (`Crawl-delay` in ms) oder `undefined` */
+const networksAt = (url: string): number => shared.get(hostOf(url) ?? "") ?? 1;
+
+/** robots.txt prüfen; liefert den Abstand des Hosts in ms (`Crawl-delay`, geteilte Hosts: mal der Netze) oder nichts */
 async function checkRobots(url: string, opts: RequestOptions): Promise<number | undefined> {
+  const delayMs = await ownDelay(url, opts);
+  const networks = networksAt(url);
+  // die robots.txt selbst kommt ohne Abstand: Mit ihr beginnt der Lauf
+  return networks === 1 || opts.robots === false ? delayMs : Math.max(HOST_GAP_MS, delayMs ?? 0) * networks;
+}
+
+async function ownDelay(url: string, opts: RequestOptions): Promise<number | undefined> {
   if (opts.robots === false) return opts.ownDelayMs;
   if (ROBOTS_EXEMPT_HOSTS.includes(new URL(url).hostname)) return undefined;
   const verdict = await robots.check(

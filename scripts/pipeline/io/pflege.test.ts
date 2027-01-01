@@ -289,6 +289,7 @@ async function pflege(o: {
         geocodeExact: async () => ({ kind: "kein-treffer" }),
         geocodeName: async () => ({ kind: "kein-treffer" }),
         newOrte: () => ({}),
+        stats: () => ({ requests: 2, waitMs: 120_000 }),
         ...o.geocoder,
       },
       admit: j.admit,

@@ -70,6 +70,8 @@ export interface GapsStepResult {
   report: GapStep;
   /** Text der Seiten außerhalb des Katalogs, auf denen heute etwas steht, für die Güteprüfung */
   factTexts: FactTexts;
+  /** Grund, aus dem der Schritt abbrach, für `kosten.csv` (Plan 0104, E9) */
+  abort?: "auth" | "limit";
 }
 
 const CONCURRENCY = 3;
@@ -259,16 +261,16 @@ export async function runGaps(o: GapsStepOptions): Promise<GapsStepResult> {
       o.inputs[id] ? withoutOldTries(raw.asked ?? {}, again) : { ...raw.asked },
     ]),
   );
-  let isStopped = false;
+  let abort: "auth" | "limit" | undefined;
   const stop = (reason: "auth" | "limit") => {
-    isStopped = true;
+    abort ??= reason;
     report.trouble ??= reason === "limit" ? "Nutzungslimit erreicht" : "Anmeldung ungültig";
   };
   const reject = (provider: string, { offerId: id, info }: Pick<GapAnswer, "offerId" | "info">, reason: string) => {
     const title = offers?.find((x) => x.id === id)?.title ?? id;
     report.unproven.push({ provider, id, title, info, reason });
   };
-  const mayCall = (own: readonly CallRecord[]) => !isStopped && !o.signal.aborted && o.mayAsk([...calls, ...own]);
+  const mayCall = (own: readonly CallRecord[]) => !abort && !o.signal.aborted && o.mayAsk([...calls, ...own]);
   await runLimited(
     work,
     { total: CONCURRENCY, perKey: CONCURRENCY },
@@ -400,5 +402,5 @@ export async function runGaps(o: GapsStepOptions): Promise<GapsStepResult> {
       return JSON.stringify(next) === JSON.stringify(o.raws[id]) ? [] : [[id, ProviderRaw.parse(next)] as const];
     }),
   );
-  return { raws, calls, report, factTexts };
+  return { raws, calls, report, factTexts, ...(abort ? { abort } : {}) };
 }

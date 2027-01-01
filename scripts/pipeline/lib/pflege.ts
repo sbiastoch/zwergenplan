@@ -555,6 +555,23 @@ const PFLEGE_SUBJECT = /^data: Programmseite für (\S+) \((\d+)\)$/;
 /** Text des Zustands-Commits eines Live-Laufs */
 export const pflegeStateMessage = (date: string, appended: number): string =>
   [`data: Pflege ${date} (${appended} Seiten angehängt)`, "", "Plan 0049, E5 (pnpm pipeline pflege)"].join("\n");
+
+/** Der Text des Zustands-Commits, wenn beim Push weniger Seiten blieben, als der Lauf anhängte (Plan 0104, E7) */
+export const stateMessageWithCount = (message: string, appended: number): string =>
+  message.replace(/\(\d+ Seiten angehängt\)/, `(${appended} Seiten angehängt)`);
+
+/** Der Text eines Anhang-Commits nur noch mit diesen Seiten und ihren Zeilen (Plan 0104, E7) */
+export function messageWithPages(message: string, urls: ReadonlySet<string>): string {
+  let isKept = true;
+  const lines = message.split("\n").filter((l) => {
+    const url = /^Seite: (\S+) \(/.exec(l)?.[1];
+    if (url !== undefined) isKept = urls.has(url);
+    else if (!/^(Neu|Urteil|Hinweis): /.test(l)) isKept = true;
+    return isKept;
+  });
+  return lines.join("\n").replace(/^(data: Programmseite für \S+) \(\d+\)/, `$1 (${urls.size})`);
+}
+
 const pageLine = (g: Programm) => `${g.url} (${g.kind}${g.render === "browser" ? ", Browser" : ""})`;
 
 /**
@@ -611,7 +628,7 @@ export function pflegeIssue(
   return {
     title: `Pflege ${o.date}: ${pages} ${pages === 1 ? "Seite" : "Seiten"} angehängt`,
     body: [
-      `Die Pflege bekannter Anbieter hat ${pages} ${what} an den Katalog angehängt. Die nächste Nacht liest sie und zeigt, was der Richter aufnimmt; später prüft sie es von selbst nach (Plan 0098). Hier ist nichts zu tun.`,
+      `Die Pflege bekannter Anbieter hat ${pages} ${what} an den Katalog angehängt. Ein kurzer Nachtlauf liest sie gleich danach und zeigt, was der Richter aufnimmt; später prüft sie es von selbst nach (Plan 0098). Hier ist nichts zu tun.`,
       "",
       ...fitIssueList(lines),
       "",
