@@ -190,16 +190,24 @@ nachtlauf:
 
 ### Stufe 4 – Die Pflege liefert in Etappen
 
-**E10 – Eine Etappe dauert 80 statt 240 Minuten, bis zu drei folgen von selbst.** Das Zeitbudget je Lauf sinkt auf 80 Min., 60 davon für die Suche. Zusammen ist das dieselbe Zeit wie heute. Was nach der dritten noch offen ist, holt wie bisher der Lauf der nächsten Woche.
+**E10 – Eine Etappe dauert 80 statt 240 Minuten, die nächste folgt von selbst.** Das Zeitbudget je Lauf sinkt auf 80 Min., 60 davon für die Suche. Solange nur die Zeit fehlte und eine Etappe vorankam, geht es gleich weiter, höchstens sieben Tage lang. Dann übernimmt der nächste Termin des Netzes.
 
-- *Reihenfolge:* Der letzte Job des Laufs, `naechste_etappe`, startet die nächste (`gh workflow run discover.yml --ref main`). Er hängt an `veroeffentlichen` **und** am kurzen Nachtlauf aus E4 und läuft auch, wenn dieser rot war oder entfiel. Die Funde einer Etappe werden so immer gelesen, bevor die nächste beginnt.
-- *Eingaben:* Er übergibt die aufgelösten Werte aus den Ausgaben von `modus` (`netz`, `only`, `etappe`), nicht `inputs`. Beim Zeitplan sind die leer.
-- *Wann es weitergeht:* `cli.ts` meldet `weiter=true` nur, wenn die **Zeit** der Grund war: Der Lauf endete mit `zeit`, oder bei einer Website sind Adressen offen, deren Host noch antwortete. Offenes auf einem Host, den der Lauf beendet hat (HTTP 429, tot, gesperrt), zählt nicht, ebenso wenig gescheiterte Beweise. Bei `limit`, `auth`, Notbremse oder rotem Größenbudget folgt keine Etappe.
-- *Beendete Hosts ruhen bis zur nächsten Woche:* `naechste_etappe` gibt sie als neue Eingabe `beendet` weiter (Komma-Liste von Hosts, streng geprüft). `runPflege` füllt damit `endedHosts` vor und schickt ihnen keine Anfrage.
-- *Fertige Websites werden nicht noch einmal gelesen:* Ist eine Website zu Ende gelesen und fehlen nur Beweise, beginnt die Fortsetzung heute von vorn (`besucht: ""` in `explorationAfter`). Für die nächste Woche ist das richtig, eine Stunde später nicht. `besucht` bleibt deshalb stehen; erst ein Lauf mit `etappe` 1 beginnt eine Website neu, bei der nur Kandidaten offen sind.
+*Geändert bei der Umsetzung (2027-01-01):* Der Plan sah höchstens drei Etappen vor, gezählt in der Eingabe `etappe`. Das wäre wieder eine Zahl gewesen, hinter der Kurse liegen bleiben (ADR 0063). Statt der Nummer trägt die Kette den Tag ihrer ersten Etappe (`seit`). Dass sie endet, sichern vier Dinge: Jede Etappe muss eine neue Seite gelesen oder einen Kandidaten geprüft haben, was sie prüfte, ruht für den Rest der Kette, beendete Hosts zählen nicht, und nach sieben Tagen ist Schluss.
+
+- *Reihenfolge:* Der letzte Job des Laufs, `naechste_etappe`, startet die nächste (`gh workflow run discover.yml --ref main`). Er hängt an `veroeffentlichen` **und** am kurzen Nachtlauf aus E4 und läuft auch, wenn dieser rot war oder entfiel. Die Funde einer Etappe werden so immer gelesen, bevor die nächste beginnt. Ohne Push geht es nicht weiter, denn die nächste Etappe begänne sonst, wo diese begann.
+- *Eingaben:* Er übergibt `netz` aus der Ausgabe von `modus` und `seit` aus der des Laufs, nicht aus `inputs`. Beim Zeitplan sind die leer.
+- *Wann es weitergeht:* `cli.ts` meldet `weiter=true` nur, wenn die **Zeit** der Grund war: Der Lauf endete mit `zeit`, oder bei einer Website sind Adressen offen, deren Host noch antwortete. Offenes auf einem Host, den der Lauf beendet hat (HTTP 429, tot, gesperrt), zählt nicht, ebenso wenig gescheiterte Beweise. Bei `limit`, `auth`, Notbremse oder rotem Größenbudget folgt keine Etappe (`hasNextStage`, `lib/pflege.ts`).
+- *Wer drankommt:* ab der zweiten Etappe nur, wer seit `seit` nicht dran war oder eine angefangene Website hat. Was die Kette schon geprüft hat, ruht, auch wenn der Anbieter inzwischen neue Seiten im Katalog hat; auch ein gescheiterter Beweis, sonst kostete er in jeder Etappe Modellaufrufe. Nur Seiten, zu deren Beweis oder Anhang die Zeit fehlte, kommen gleich wieder. Wer in dieser Kette noch nicht dran war, beginnt wie an jedem Termin, auch wenn es schon die dritte Etappe ist.
+- *Beendete Hosts ruhen bis zur nächsten Woche:* `naechste_etappe` gibt sie als neue Eingabe `beendet` weiter (Komma-Liste von Hosts, streng geprüft). `runPflege` füllt damit `endedHosts` vor und schickt ihnen keine Anfrage. Dazu zählt auch ein Host, auf dem von der ersten Anfrage an nichts gelang, außer eine andere Website des Laufs bekam dort Antwort.
+- *Gelesenes wird in derselben Kette nicht noch einmal geholt:* Ist eine Website zu Ende gelesen und fehlen nur Beweise, las die Fortsetzung sie bisher von vorn. Für die nächste Woche ist das richtig, eine Stunde später nicht. `besucht` bleibt deshalb stehen; erst der nächste Termin beginnt eine Website neu, bei der nur Kandidaten offen sind. Auch eine Übersicht, die eine Etappe schon las, holt die nächste nicht noch einmal; sie hat im Zustand einen eigenen Rang (`unreadOf`). Startseiten schon, denn am Text der Katalogseiten, auch der eben angehängten, erkennt sie deren Kopien.
+- *Kandidaten holt erst ihr Beweis:* Der Text eines Kandidaten steht nirgends, also muss ihn der Lauf für den Beweis noch einmal holen. Bisher geschah das vorab für alle. Bei einer Website mit Hunderten Kandidaten hätte jede Etappe Hunderte Seiten geholt und ein paar Dutzend bewiesen. Jetzt holt sie jeden Wartenden einzeln und beweist ihn sofort, bis die Zeit um ist (`proveWaiting`). Jeder Kandidat kommt so höchstens zweimal: wenn er gefunden und wenn er bewiesen wird. Auch der erste Lauf eines Termins macht es so.
+- *Trocken am Stück:* Der Zustand eines Trockenlaufs landet nirgends, eine zweite Etappe begänne von vorn. Er behält 240 Min. (`PFLEGE_DRY_BUDGET_MIN`).
+- *Ampel:* Folgt noch eine Etappe, macht ein Anbieter, der lange nicht dran war, den Lauf nicht rot; das sagt erst die letzte.
 - Voraussetzung ist die Fortsetzung über `erkundung` (Plan 0102, E3). Sie ist gebaut und getestet.
-- Jede Etappe hat eigenen Bericht, eigene Ampel und, wenn sie etwas anhängte, ein eigenes Issue. Ein Absturz kostet höchstens eine Etappe statt eines ganzen Laufs. Weil sich zwei Netze einen Platz teilen, wechseln sie sich zwischen den Etappen ab.
-- *Verworfen: 60 Minuten oder weniger.* Jede Fortsetzung holt Startseiten und Übersichten noch einmal. Bei 60 s Abstand sind das leicht 10 bis 20 Min., und in 45 Min. Suche bliebe kaum Neues. Dazu kommen je Etappe etwa 5 Min. für Einrichten, Budget und Übergabe.
+- Jede Etappe hat eigenen Bericht, eigene Ampel und, wenn sie etwas anhängte, ein eigenes Issue. Ein Absturz kostet die Arbeit einer Etappe statt eines ganzen Laufs. Die Kette endet dann, und der nächste Termin macht weiter. Weil sich zwei Netze einen Platz teilen, wechseln sie sich zwischen den Etappen ab.
+- *Bekannte Grenze:* War der kurze Nachtlauf rot oder abgeschaltet, kennt die nächste Etappe die Angebote der eben angehängten Seiten noch nicht und könnte eine zweite Seite mit denselben Angeboten für neu halten. Dann führt sie der Build des nächsten Nachtlaufs zusammen, und der Richter der Aufnahme prüft nach (ADR 0062).
+- *`messen` und das Eval* weist `modus` ab, solange ein Lauf von `discover.yml` aktiv ist, also während einer ganzen Kette. Wer sie braucht, startet sie nach dem letzten Lauf. Kein Ablauf wartet darauf.
+- *Verworfen: 60 Minuten oder weniger.* Jede Fortsetzung holt die Startseiten noch einmal. Dazu kommen je Etappe etwa 5 Min. für Einrichten, Budget und Übergabe, 10 für den kurzen Nachtlauf und 5 für die CI. In 45 Min. Suche käme bei 60 s Abstand zu wenig zusammen, das diesen Weg lohnt.
 - *Verworfen: aus dem laufenden Job heraus pushen.* Der Job mit dem Modell hat bewusst kein Schreibrecht (ADR 0026).
 - *Verworfen: G1 während der Suche.* Es läuft als eigener Prozess und hielte jede Erkundung an (Plan 0102, E5).
 
@@ -309,8 +317,8 @@ Jede Stufe geht für sich live. Es gilt `pnpm verify` und `/arch-review`; E2E lo
 **Stufe 4**
 
 1. Budget und Zahl der Etappen an den Läufen prüfen, die bis dahin mit Plan 0102 gelaufen sind.
-2. Eingaben `etappe` und `beendet`, Ausgabe `weiter`, Job `naechste_etappe`, Budget 80, Zeitlimit des Jobs 170 Min. (Budget plus 90 wie bisher).
-3. Live: Pflege `vgn`, drei Etappen ohne Eingriff.
+2. Eingaben `seit` und `beendet`, Ausgabe `weiter`, Job `naechste_etappe`, Budget 80, Zeitlimit des Jobs 170 Min. (Budget plus 90 wie bisher).
+3. Live: Pflege `vgn`, so viele Etappen, wie sie braucht, ohne Eingriff.
 
 **Stufe 5**
 
@@ -344,10 +352,13 @@ Test-first, je Stufe:
   - Takt: Host in zwei Netzen bekommt den doppelten Abstand, ein anderer den einfachen; vier Netze heißen 60 s für den Geocoder (gestellte Uhr).
   - Plätze: `limit` vor sechs Tagen ergibt einen Platz, vor acht Tagen zwei. Ein `limit` im Aufnahme-Richter und eines im ID-Gate stehen in `kosten.csv`. Ein Entdecken bekommt den Platz seines Netzes.
 - **4:**
-  - Drei Etappen über eine Website mit 200 Seiten lesen zusammen dieselben Seiten wie ein langer Lauf und beweisen nichts doppelt. Eine Website, bei der nur Beweise fehlen, wird in der nächsten Etappe nicht neu gelesen, in der nächsten Woche schon.
+  - Mehrere Etappen über eine Website mit 200 Seiten lesen zusammen dieselben Seiten wie ein langer Lauf, nur Startseiten mehrmals, und beweisen nichts doppelt. Eine Kopie einer Seite, die eine frühere Etappe anhängte, gilt als doppelt. Eine Website, bei der nur Beweise fehlen, wird in der nächsten Etappe nicht neu gelesen, in der nächsten Woche schon.
   - Reihenfolge im Workflow: `naechste_etappe` braucht `veroeffentlichen` und `nachtlauf` und läuft auch, wenn `nachtlauf` rot oder übersprungen ist.
   - Mit `event=schedule` startet die nächste Etappe eine Pflege im Modus `live` für das Netz des Crons, nicht die Standards der Eingaben.
-  - `weiter` ist wahr bei `zeit` und bei offenen Adressen auf einem antwortenden Host. Es ist falsch, wenn nur Adressen auf einem Host mit 429 offen sind, nur Beweise scheiterten, bei `limit`, `auth`, Notbremse, rotem Budget und nach Etappe 3. Ein Host aus `beendet` bekommt keine Anfrage.
+  - `weiter` ist wahr bei `zeit` und bei offenen Adressen auf einem antwortenden Host. Es ist falsch, wenn nur Adressen auf einem Host mit 429 offen sind, nur Beweise scheiterten, bei `limit`, `auth`, Notbremse, rotem Budget, ohne Fortschritt und sieben Tage nach der ersten Etappe. Ein Host aus `beendet` bekommt keine Anfrage.
+  - Endet die Zeit mitten in den Übersichten, liest die nächste Etappe die übrigen und keine zweimal. Wer erst in der zweiten Etappe drankommt, beginnt wie an jedem Termin von vorn.
+  - Ein Kandidat, dessen Beweis fehlt, wird noch einmal geholt, wenn er an der Reihe ist, sonst nicht. Kommt er nicht mehr dran, geht es weiter; antwortet seine Seite nur vorübergehend nicht, bleibt er offen, verlangt aber keine Etappe.
+  - Ein Host, der von der ersten Anfrage an abwehrt, steht in `beendet`, außer er bediente eine andere Website.
   - Budget, Zeitlimit und `BUDGET_PFLEGE` passen zusammen.
 - **5:** Zweiter Abruf mit Mitschnitt stellt keine Anfrage und liefert denselben Text; fehlt eine Adresse, holt er sie. Anderer Header, Body oder andere Prüfsumme der abrufenden Datei: eigene Anfrage. Ein gescheiterter Abruf wird nicht mitgeschnitten. Jede der vier Klassen an einem Beispiel, auch eine Änderung nur auf einer Kursseite. Fehler auf einer Seite wird nie `gleich`. Jede Datei, die in den Seitentext eingeht, hat eine Zeile in der Tabelle.
 - **6:** Ein Host mit 60 s Abstand hält kein Lesen der übrigen auf (gestellte Uhr). Ergebnis und Reihenfolge der angehängten Seiten bleiben gleich. Nach der Halbzeit wird keine Liste mehr begonnen, Kursseiten schon.
@@ -363,8 +374,8 @@ Test-first, je Stufe:
 | Eine Pflege wartet auf ihren Platz und hält so lange die Spur ihres Netzes; dessen Nachtlauf wartet mit | im Zeitplan hat jedes Netz seinen Tag; ab Stufe 4 dauert das höchstens eine Etappe | mehr Plätze, wenn die Messung es erlaubt |
 | Zwei Läufe stoßen beim Push zusammen | Wiederholung, neu anhängen, sonst alter Stand und nächste Nacht (E7) | Gruppe wieder `daten`; E7 bleibt |
 | `queue` oder die Gruppe am aufrufenden Job verhält sich anders als beschrieben | Proben vor dem Livegang; Rückfall in Schritt 1.3 und E6 | Commit zurücknehmen, D1 und D2 gelten wieder |
-| Etappen hören nicht auf | `etappe` höchstens 3, `weiter` nur bei Zeit (E10) | `PFLEGE_MODUS=trocken` hält den Zeitplan an |
-| Etappen fragen einen Host, der gebremst hat, am selben Tag wieder | Eingabe `beendet` (E10) | Budget 240, `etappe` 1 |
+| Etappen hören nicht auf | `weiter` nur bei Zeit und mit Fortschritt, Geprüftes ruht, Ende nach sieben Tagen (E10) | `PFLEGE_MODUS=trocken` hält Zeitplan und Kette an |
+| Etappen fragen einen Host, der gebremst hat, am selben Tag wieder | Eingabe `beendet` (E10) | Budget 240, Job `naechste_etappe` entfernen |
 | Ein Host, der nicht im Katalog steht (Widget, Weiterleitung), wird aus zwei Spuren angefragt | jede Spur hält ihren Abstand; schlimmstenfalls doppelte Rate an wenigen Seiten | den Host im Katalog nennen |
 | Eine Daten-Änderung läuft mit Code, dessen CI auf `main` noch rot wird (E1) | `check` war auf dem Branch grün, die Gates laufen im Lauf; die Daten gehen erst live, wenn der Code grün ist | wie heute nach einem roten `main` |
 | Der Vergleich übersieht etwas, das ein voller Schattenlauf gefunden hätte | Eichung vor der Umstellung, strengere Zeile im Zweifel, ID-Gate in jeder Nacht | voller Schattenlauf bleibt als Befehl erhalten |
@@ -395,7 +406,7 @@ Die Reihenfolge folgt dem Gewinn je Aufwand. Stufe 3 setzt `queue` und die Grupp
 1. **Stufe 1:** Ein fertiger Pflegelauf mit neuen Seiten zieht ohne Zutun einen Nachtlauf nach sich, und die Angebote stehen höchstens 30 Min. nach seinem Push auf der Website. In zwei Wochen wird kein Daten-Lauf verdrängt oder abgewiesen, keiner bricht wegen eines fremden Commits ab, und kein Einbruch wird am selben Tag übernommen.
 2. **Stufe 2:** Median dreier Läufe auf `main` höchstens 15 Min., keine zusätzlichen flackernden Tests.
 3. **Stufe 3:** Der Nachtlauf aller Netze dauert so lange wie sein längstes Netz plus höchstens 5 Min. Keine Angebots-ID geht verloren (`waechter` ohne Befund `ids`, der nicht auch ohne Spuren entstünde), kein Lauf scheitert am Push, höchstens vier Anfragen je Minute an Nominatim über alle Läufe.
-4. **Stufe 4:** Erste Funde eines großen Netzes nach höchstens 2 Std. in der App, und die nächste Etappe beginnt nie vor deren Nachtlauf. Nach drei Etappen sind mindestens so viele Seiten gelesen wie im Lauf mit 240 Min. (Vergleich: `lauf.json` von 53000676573).
+4. **Stufe 4:** Erste Funde eines großen Netzes nach höchstens 2 Std. in der App, und die nächste Etappe beginnt nie vor deren Nachtlauf. Alle Etappen zusammen lesen mindestens so viele Seiten wie der Lauf mit 240 Min. (Vergleich: `lauf.json` von 53000676573).
 5. **Stufe 5:** Eichung (a) bis (d) erfüllt.
 6. **Stufe 6:** Bestand gleich wie ohne die Änderung, bis auf die Schwankung des Modells; `vgn` mindestens 8 Min. schneller in einer Nacht mit über 80 Aufrufen.
 7. **Stufe 7:** Ein reiner Pipeline-Commit ist in höchstens 7 Min. live; ein gemischter fährt die volle Suite.

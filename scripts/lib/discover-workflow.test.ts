@@ -6,7 +6,12 @@ import { runInNewContext } from "node:vm";
 import { afterAll, describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import { NETWORK_IDS, networkOf, REGION_IDS } from "../../src/domain/regions.ts";
-import { COST_CSV_HEADER, DISCOVER_BUDGET_MIN, PFLEGE_BUDGET_MIN } from "../pipeline/lib/cost.ts";
+import {
+  COST_CSV_HEADER,
+  DISCOVER_BUDGET_MIN,
+  PFLEGE_BUDGET_MIN,
+  PFLEGE_DRY_BUDGET_MIN,
+} from "../pipeline/lib/cost.ts";
 import { type TempRepo, tempRepo } from "./temp-repo.ts";
 
 interface Step {
@@ -110,6 +115,8 @@ const runModus = (env: Record<string, string>) => {
       INPUT_STICHPROBE: "",
       INPUT_NETZ: "",
       INPUT_MEIDEN: "false",
+      INPUT_SEIT: "",
+      INPUT_BEENDET: "",
       INPUT_TERMS: "",
       INPUT_EVAL: "false",
       INPUT_MODEL: "",
@@ -120,6 +127,7 @@ const runModus = (env: Record<string, string>) => {
       VAR_PFLEGE_MODUS: "",
       BUDGET_ENTDECKEN: modus?.env?.["BUDGET_ENTDECKEN"] ?? "",
       BUDGET_PFLEGE: modus?.env?.["BUDGET_PFLEGE"] ?? "",
+      BUDGET_PFLEGE_TROCKEN: modus?.env?.["BUDGET_PFLEGE_TROCKEN"] ?? "",
       INPUT_MAX_CALLS: String(workflow.on.workflow_dispatch.inputs["max_calls"]?.default ?? ""),
       INPUT_MAX_TOKENS: String(workflow.on.workflow_dispatch.inputs["max_tokens"]?.default ?? ""),
       REPO: "beispiel/zwergenplan",
@@ -216,9 +224,12 @@ describe("discover.yml (Plan 0050, S1)", () => {
   it("timeout-minutes aus dem Job modus, höchstens 330 (GitHub erlaubt 6 Stunden, E8)", () => {
     expect(entdecken?.["timeout-minutes"]).toBe("${{ fromJSON(needs.modus.outputs.timeout) }}");
     expect(outputOf({}, "timeout")).toBe("330");
+    // die Pflege trocken am Stück, live eine Etappe (Plan 0104, E10)
     expect(outputOf({ INPUT_LAUF: "pflege" }, "timeout")).toBe("330");
+    expect(outputOf({ INPUT_LAUF: "pflege", INPUT_MODUS: "live" }, "timeout")).toBe("170");
     expect(Number(modus?.env?.["BUDGET_ENTDECKEN"])).toBe(DISCOVER_BUDGET_MIN);
     expect(Number(modus?.env?.["BUDGET_PFLEGE"])).toBe(PFLEGE_BUDGET_MIN);
+    expect(Number(modus?.env?.["BUDGET_PFLEGE_TROCKEN"])).toBe(PFLEGE_DRY_BUDGET_MIN);
     expect(modus?.env?.["TIMEOUT_MIN"]).toBeUndefined();
   });
 
@@ -446,6 +457,7 @@ describe("discover.yml: lauf=pflege (Plan 0049, Nachtrag 3, Schritt B; S2)", () 
     for (const [id, job] of Object.entries(workflow.jobs)) {
       if (id === "veroeffentlichen" || id === "nachtlauf") expect(job.permissions?.["contents"]).toBe("write");
       else if (id === "modus") expect(job.permissions).toEqual({ actions: "read", contents: "read" });
+      else if (id === "naechste_etappe") expect(job.permissions).toEqual({ actions: "write" });
       else expect(job.permissions).toBeUndefined();
     }
   });
@@ -467,7 +479,8 @@ describe("discover.yml: Zeitplan und Budget der Pflege (Plan 0049, S2, Teil C)",
     expect(outputOf(weekly, "lauf")).toBe("pflege");
     expect(outputOf(weekly, "modus")).toBe("live");
     expect(outputOf({ ...weekly, VAR_PFLEGE_MODUS: "trocken" }, "modus")).toBe("trocken");
-    expect(outputOf(weekly, "timeout")).toBe("330");
+    expect(outputOf(weekly, "timeout")).toBe("170");
+    expect(outputOf({ ...weekly, VAR_PFLEGE_MODUS: "trocken" }, "timeout")).toBe("330");
     expect(outputOf({ ...weekly, VAR_PFLEGE_MODUS: "live" }, "modus")).toBe("live");
     expect(runModus({ ...weekly, VAR_PFLEGE_MODUS: "live", REF: "refs/heads/x" }).status).toBe(1);
     expect(runModus({ ...weekly, VAR_PFLEGE_MODUS: "laut" }).status).toBe(1);
@@ -513,8 +526,9 @@ describe("discover.yml: Zeitplan und Budget der Pflege (Plan 0049, S2, Teil C)",
     expect(args("trocken")).toBe("pipeline katalog-budget --lauf /r --basis b --nur-messen");
     expect(args("live")).toBe("pipeline katalog-budget --lauf /r --basis b");
     expect(entdecken?.outputs?.["budget"]).toBe("${{ steps.budget.outputs.budget }}");
-    // Job-Zeitlimit deckt den Budgetschritt: 330 = 240 Budget + 90 > 30
-    expect(Number(outputOf({ INPUT_LAUF: "pflege" }, "timeout")) - PFLEGE_BUDGET_MIN).toBeGreaterThan(30);
+    // Job-Zeitlimit deckt den Budgetschritt: 170 = 80 Budget + 90 > 30
+    const live = { INPUT_LAUF: "pflege", INPUT_MODUS: "live" };
+    expect(Number(outputOf(live, "timeout")) - PFLEGE_BUDGET_MIN).toBeGreaterThan(30);
   });
 
   it("ampel liest budget und wird bei budget=rot rot", () => {
@@ -657,7 +671,7 @@ describe("discover.yml: kurzer Nachtlauf nach Pflege und Entdecken (Plan 0104, E
         only: "${{ needs.veroeffentlichen.outputs.only }}",
       },
     });
-    expect(workflow.jobs["veroeffentlichen"]?.outputs).toEqual({ only: "${{ steps.publish.outputs.only }}" });
+    expect(workflow.jobs["veroeffentlichen"]?.outputs).toMatchObject({ only: "${{ steps.publish.outputs.only }}" });
   });
 
   it("Rechte und Schlüssel wie beim Aufruf aus nightly.yml", () => {
@@ -679,6 +693,99 @@ describe("discover.yml: kurzer Nachtlauf nach Pflege und Entdecken (Plan 0104, E
       "entdecken-bundle-${{ github.run_id }}",
     ]);
     for (const n of names("nightly-netz.yml")) expect(n).not.toMatch(/^(?:pflege|entdecken|\$)/);
+  });
+});
+
+describe("discover.yml: Etappen der Pflege (Plan 0104, E10)", () => {
+  const job = workflow.jobs["naechste_etappe"];
+  const live = { INPUT_LAUF: "pflege", INPUT_MODUS: "live" };
+
+  it("seit und beendet nur mit lauf=pflege, live und in gültiger Form", () => {
+    const status = (env: Record<string, string>) => runModus({ ...live, ...env }).status;
+    expect(status({ INPUT_SEIT: "2026-12-14" })).toBe(0);
+    expect(status({ INPUT_SEIT: "2026-12-14", INPUT_BEENDET: "a.de,b-c.example.org" })).toBe(0);
+    expect(status({ INPUT_BEENDET: "a.de" })).toBe(1);
+    expect(status({ INPUT_SEIT: "2026-12-14", INPUT_MODUS: "trocken" })).toBe(1);
+    expect(runModus({ INPUT_SEIT: "2026-12-14" }).status).toBe(1);
+    for (const seit of ["gestern", "14.12.2026", "2026-12-14;id"]) expect(status({ INPUT_SEIT: seit })).toBe(1);
+    for (const beendet of ["https://a.de", "a.de b.de", "a.de,", "$(id)"])
+      expect(status({ INPUT_SEIT: "2026-12-14", INPUT_BEENDET: beendet })).toBe(1);
+    // im Zeitplan fehlen beide: die erste Etappe
+    expect(runModus({ EVENT: "schedule", SCHEDULE: "10 5 * * 3" }).status).toBe(0);
+  });
+
+  it("die Pflege bekommt beide, wenn gesetzt, und meldet, ob und wie es weitergeht", () => {
+    const step = steps.find((s) => s.name === "Pflege");
+    expect(step?.env).toMatchObject({ SEIT: "${{ inputs.seit }}", BEENDET: "${{ inputs.beendet }}" });
+    const args = (env: Record<string, string>) =>
+      runWithFakePnpm(step?.run ?? "exit 99", {
+        ...{ NETZ: "vrr", MODUS: "live", ONLY: "", KATALOG: "", SEIT: "", BEENDET: "" },
+        ...env,
+      });
+    expect(args({ SEIT: "2026-12-14", BEENDET: "a.de,b.de" })).toBe(
+      "pipeline pflege --netz vrr --seit 2026-12-14 --beendet a.de,b.de",
+    );
+    expect(args({})).toBe("pipeline pflege --netz vrr");
+    for (const name of ["weiter", "seit", "beendet"])
+      expect(entdecken?.outputs?.[name]).toBe(`\${{ steps.pflege.outputs.${name} }}`);
+  });
+
+  it("nach Push und kurzem Nachtlauf, auch wenn der rot ist oder entfällt; PFLEGE_MODUS=trocken hält die Kette an", () => {
+    expect(job?.needs).toEqual(["modus", "entdecken", "veroeffentlichen", "nachtlauf"]);
+    const expr = /^\$\{\{([\s\S]*)\}\}$/.exec(job?.if ?? "")?.[1] ?? "";
+    const goesOn = (o: { weiter?: string; budget?: string; pushed?: string; mode?: string; isCancelled?: boolean }) =>
+      runInNewContext(expr, {
+        cancelled: () => o.isCancelled ?? false,
+        needs: {
+          entdecken: { outputs: { weiter: o.weiter ?? "true", budget: o.budget ?? "gruen" } },
+          veroeffentlichen: { outputs: { pushed: o.pushed ?? "true" } },
+        },
+        vars: { PFLEGE_MODUS: o.mode ?? "" },
+      });
+    expect([goesOn({}), goesOn({ budget: "" }), goesOn({ mode: "live" })]).toEqual([true, true, true]);
+    for (const o of [
+      { weiter: "false" },
+      // das Entdecken und ein gescheiterter Lauf melden nichts
+      { weiter: "" },
+      { budget: "rot" },
+      { pushed: "" },
+      { mode: "trocken" },
+      { isCancelled: true },
+    ])
+      expect(goesOn(o)).toBe(false);
+    expect(workflow.jobs["veroeffentlichen"]?.outputs?.["pushed"]).toBe("${{ steps.publish.outputs.pushed }}");
+  });
+
+  it("startet genau den nächsten Lauf, den `modus` annimmt", () => {
+    const step = job?.steps[0];
+    expect(step?.env).toEqual({
+      GH_TOKEN: "${{ github.token }}",
+      NETZ: "${{ needs.modus.outputs.netz }}",
+      ONLY: "${{ inputs.only }}",
+      SEIT: "${{ inputs.seit || needs.entdecken.outputs.seit }}",
+      BEENDET: "${{ needs.entdecken.outputs.beendet }}",
+    });
+    const bin = join(tmp, "bin-etappe");
+    mkdirSync(bin, { recursive: true });
+    writeFileSync(join(bin, "gh"), '#!/bin/sh\nfor a in "$@"; do echo "$a"; done\n');
+    chmodSync(join(bin, "gh"), 0o755);
+    const r = spawnSync("bash", ["-e", "-c", step?.run ?? "exit 99"], {
+      env: {
+        PATH: `${bin}:${process.env["PATH"] ?? ""}`,
+        GITHUB_REPOSITORY: "beispiel/zwergenplan",
+        GITHUB_STEP_SUMMARY: join(tmp, "etappe"),
+        ...{ NETZ: "vrr", ONLY: "a,b", SEIT: "2026-12-14", BEENDET: "" },
+      },
+      encoding: "utf8",
+    });
+    const args = r.stdout.trim().split("\n");
+    expect(args.slice(0, 7)).toEqual([
+      ...["workflow", "run", "discover.yml", "--ref", "main", "--repo", "beispiel/zwergenplan"],
+    ]);
+    const given = args.filter((a) => a.includes("=")).map((a) => a.split("=", 2) as [string, string]);
+    expect(Object.keys(workflow.on.workflow_dispatch.inputs)).toEqual(expect.arrayContaining(given.map(([k]) => k)));
+    const env = Object.fromEntries(given.map(([k, v]) => [`INPUT_${k.toUpperCase()}`, v]));
+    expect([outputOf(env, "lauf"), outputOf(env, "modus"), outputOf(env, "netz")]).toEqual(["pflege", "live", "vrr"]);
   });
 });
 

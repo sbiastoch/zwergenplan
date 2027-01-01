@@ -114,11 +114,13 @@ export const NIGHT_BRAKES: Brakes = { maxCalls: 500, maxTokens: 3_200_000 };
 export const DISCOVER_BRAKES: Brakes = { maxCalls: 1500, maxTokens: 150_000_000 };
 
 /**
- * Zeitbudget der Pflege in Minuten (E5); der Job hat 90 Minuten mehr (`BUDGET_PFLEGE` in discover.yml), GitHub erlaubt
- * sechs Stunden. Es ist die einzige Grenze des Laufs: Jeder Kandidat bekommt genau einen Beweis, und was offen bleibt,
- * macht der nächste Lauf (ADR 0063).
+ * Zeitbudget einer Etappe der Pflege in Minuten (E5; Plan 0104, E10); der Job hat 90 Minuten mehr (`BUDGET_PFLEGE` in
+ * discover.yml). Jeder Kandidat bekommt genau einen Beweis, und was offen bleibt, macht gleich danach die nächste Etappe.
+ * So steht nach jeder Etappe schon etwas in der App. Kürzer lohnt nicht: Einrichten und Übergabe kosten jedes Mal Zeit.
  */
-export const PFLEGE_BUDGET_MIN = 240;
+export const PFLEGE_BUDGET_MIN = 80;
+/** Ein Trockenlauf hat keine zweite Etappe, denn sein Zustand landet nirgends: Er bekommt die Zeit am Stück */
+export const PFLEGE_DRY_BUDGET_MIN = 240;
 /**
  * Zeitbudget des Entdeckens in Minuten (`RUN_BUDGET_MIN`); der Job hat 90 Minuten mehr, 330 (Plan 0050, E8: der
  * Geocoder wartet nach der Policy 15 s je Anfrage, Qualität geht vor Laufzeit). Hier neben `PFLEGE_BUDGET_MIN`, damit

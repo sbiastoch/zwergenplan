@@ -573,7 +573,6 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
         {
           isOver: () => room.isFull() || isOver(),
           endedHosts,
-          hasOwnDeadline: true,
           keeps: (r) => {
             const text = r.page.text.trim();
             const isNew = !texts.has(text) && isUsable(r.url, r, scope);

@@ -13,8 +13,9 @@
 # Mit `lauf=pflege` (Plan 0049, E5) läuft statt des Entdeckens die Pflege bekannter Anbieter: `pnpm pipeline pflege`,
 # mit dem Modell des Nachtlaufs, je Netz an einem festen Tag um 05:10 UTC (Plan 0101), von Hand mit `netz`;
 # Modus aus der Repo-Variable PFLEGE_MODUS (leer = live, ADR 0062; ein Start von Hand bleibt ohne Angabe trocken).
-# Sie liest jede Website ohne Obergrenze und prüft jede Seite mit Terminsignal (Plan 0102, ADR 0063); was die Zeit nicht
-# hergibt, holt der nächste Lauf nach. Live hängt sie an, was der Aufnahme-Richter gutheißt (je Anbieter ein Commit
+# Sie liest jede Website ohne Obergrenze und prüft jede Seite mit Terminsignal (Plan 0102, ADR 0063). Live läuft sie in
+# Etappen von 80 Minuten (Plan 0104, E10): Nach jeder geht an, was gefunden ist, und solange nur die Zeit fehlte, startet
+# der Job `naechste_etappe` gleich die nächste, mit `seit` und `beendet`. Live hängt sie an, was der Aufnahme-Richter gutheißt (je Anbieter ein Commit
 # nach G1/G2, bei rotem G1 je Teil); vor der Übergabe misst `katalog-budget` das Größenbudget und verwirft bei Rot die Anhänge, im Trockenlauf
 # misst es nur (--nur-messen). Issue „Pflege <datum>: n Seiten angehängt“
 # (Nachtrag 6). `only` begrenzt die Anbieter, `stichprobe` misst Ziel 1 mit einem Seed (Nachtrag 3, Schritt C, nur
@@ -68,6 +69,12 @@ on:
         description: "nur mit stichprobe: schon gemessene Seiten meiden (evals/pflege-ziel1-gemessen.json, Plan 0049, Nachtrag 4)"
         type: boolean
         default: false
+      seit:
+        description: "setzt nur der Lauf selbst: Tag der ersten Etappe der Pflege (Plan 0104, E10; JJJJ-MM-TT)"
+        default: ""
+      beendet:
+        description: "setzt nur der Lauf selbst, mit seit: Hosts, die seither keine Anfrage mehr bekommen (Komma-Liste)"
+        default: ""
       region:
         description: "nur diese Region (leer = Nürnberg und Fürth)"
         default: ""
@@ -147,6 +154,8 @@ jobs:
           INPUT_STICHPROBE: ${{ inputs.stichprobe }}
           INPUT_NETZ: ${{ inputs.netz }}
           INPUT_MEIDEN: ${{ inputs.meiden }}
+          INPUT_SEIT: ${{ inputs.seit }}
+          INPUT_BEENDET: ${{ inputs.beendet }}
           INPUT_TERMS: ${{ inputs.terms }}
           INPUT_MAX_CALLS: ${{ inputs.max_calls }}
           INPUT_MAX_TOKENS: ${{ inputs.max_tokens }}
@@ -158,10 +167,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           RUN_ID: ${{ github.run_id }}
-          # Zeitbudgets in Minuten wie DISCOVER_BUDGET_MIN und PFLEGE_BUDGET_MIN (lib/cost.ts); der Job entdecken hat
-          # 90 Min. mehr für Ertragsbeweis, Abschluss und Einrichtung (Test: discover-workflow.test.ts)
+          # Zeitbudgets in Minuten wie DISCOVER_BUDGET_MIN, PFLEGE_BUDGET_MIN und PFLEGE_DRY_BUDGET_MIN (lib/cost.ts); der
+          # Job entdecken hat 90 Min. mehr für Ertragsbeweis, Abschluss und Einrichtung (Test: discover-workflow.test.ts)
           BUDGET_ENTDECKEN: "240"
-          BUDGET_PFLEGE: "240"
+          BUDGET_PFLEGE: "80"
+          BUDGET_PFLEGE_TROCKEN: "240"
         run: |
           fehler() { echo "::error::$1"; exit 1; }
           if [[ "$EVENT" == schedule ]]; then
@@ -193,7 +203,9 @@ jobs:
                 oldenburg|potsdam) netz="$INPUT_REGION" ;;
                 *) fehler "unbekannte Region: $INPUT_REGION" ;;
               esac ;;
-            pflege) budget="$BUDGET_PFLEGE" ;;
+            pflege)
+              budget="$BUDGET_PFLEGE"
+              if [[ "$modus" == trocken ]]; then budget="$BUDGET_PFLEGE_TROCKEN"; fi ;;
             *) fehler "unbekannter Lauf: $lauf" ;;
           esac
           case "$netz" in vgn|vrr|oldenburg|potsdam) ;; *) fehler "unbekanntes Netz: $netz" ;; esac
@@ -274,8 +286,16 @@ jobs:
             [[ -z "$INPUT_ONLY" || "$INPUT_ONLY" =~ $re_only ]] || fehler "only: Komma-Liste von Anbieter-IDs erwartet"
             re_seed='^[0-9]+$'
             [[ -z "$INPUT_STICHPROBE" || "$INPUT_STICHPROBE" =~ $re_seed ]] || fehler "stichprobe: Ziffern erwartet"
+            # Etappen gibt es nur live; Tag und Hosts prüft die CLI noch einmal genau
+            [[ -z "$INPUT_SEIT$INPUT_BEENDET" || "$modus" == live ]] || fehler "seit und beendet nur im Modus live"
+            re_tag='^20[0-9]{2}-[0-9]{2}-[0-9]{2}$'
+            [[ -z "$INPUT_SEIT" || "$INPUT_SEIT" =~ $re_tag ]] || fehler "seit: JJJJ-MM-TT erwartet"
+            re_hosts='^[a-z0-9.-]+(,[a-z0-9.-]+)*$'
+            [[ -z "$INPUT_BEENDET" || "$INPUT_BEENDET" =~ $re_hosts ]] || fehler "beendet: Komma-Liste von Hosts erwartet"
+            [[ -z "$INPUT_BEENDET" || -n "$INPUT_SEIT" ]] || fehler "beendet nur mit seit"
           else
-            [[ -z "$INPUT_ONLY$INPUT_STICHPROBE" ]] || fehler "only und stichprobe nur mit lauf=pflege"
+            [[ -z "$INPUT_ONLY$INPUT_STICHPROBE$INPUT_SEIT$INPUT_BEENDET" ]] \
+              || fehler "only, stichprobe, seit und beendet nur mit lauf=pflege"
             if [[ "$INPUT_EVAL" == true ]]; then
               [[ "$modus" == trocken ]] || fehler "eval nur im Modus trocken"
               # vor der Einrichtung ablehnen statt erst in der CLI (Arch-Review S2, m5)
@@ -316,7 +336,7 @@ jobs:
       queue: max
       cancel-in-progress: false
     # Zeitbudget plus 90 Min. für Ertragsbeweis, Abschluss und Einrichtung: 330 fürs Entdecken (GitHub erlaubt 6 h,
-    # Plan 0050, E8) und für die Pflege (Plan 0097, E4)
+    # Plan 0050, E8) und für die Pflege im Trockenlauf, 170 für eine Etappe der Pflege (Plan 0104, E10)
     timeout-minutes: ${{ fromJSON(needs.modus.outputs.timeout) }}
     outputs:
       ampel: ${{ steps.discover.outputs.ampel || steps.pflege.outputs.ampel }}
@@ -324,6 +344,9 @@ jobs:
       commits: ${{ steps.bundle.outputs.commits }}
       basis: ${{ steps.stand.outputs.basis }}
       budget: ${{ steps.budget.outputs.budget }}
+      weiter: ${{ steps.pflege.outputs.weiter }}
+      seit: ${{ steps.pflege.outputs.seit }}
+      beendet: ${{ steps.pflege.outputs.beendet }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -406,8 +429,8 @@ jobs:
           args=(--seed "$SEED")
           [[ "$MEIDEN" == true ]] && args+=(--meiden)
           pnpm pipeline pflege-stichprobe "${args[@]}"
-      # Pflege bekannter Anbieter (Plan 0049, E5); Zeitbudget aus lib/cost.ts (PFLEGE_BUDGET_MIN),
-      # max_calls und max_tokens gelten nur fürs Entdecken
+      # Pflege bekannter Anbieter (Plan 0049, E5); Zeitbudget aus lib/cost.ts (PFLEGE_BUDGET_MIN, trocken
+      # PFLEGE_DRY_BUDGET_MIN), max_calls und max_tokens gelten nur fürs Entdecken
       - name: Pflege
         id: pflege
         if: needs.modus.outputs.lauf == 'pflege'
@@ -417,6 +440,8 @@ jobs:
           ONLY: ${{ steps.stichprobe.outputs.only || inputs.only }}
           NETZ: ${{ needs.modus.outputs.netz }}
           KATALOG: ${{ steps.stichprobe.outputs.katalog }}
+          SEIT: ${{ inputs.seit }}
+          BEENDET: ${{ inputs.beendet }}
           # Modell wie nightly.yml (Plan 0049, M2): Ziel 2 misst, was live entstünde; überschreibt Opus von oben
           LLM_MODEL_EXTRACT: haiku
           LLM_MODEL_FALLBACK: haiku
@@ -433,6 +458,8 @@ jobs:
           [[ "$MODUS" == trocken ]] && args+=(--dry-run)
           [[ -n "$ONLY" ]] && args+=(--only "$ONLY")
           [[ -n "$KATALOG" ]] && args+=(--katalog "$KATALOG")
+          [[ -n "$SEIT" ]] && args+=(--seit "$SEIT")
+          [[ -n "$BEENDET" ]] && args+=(--beendet "$BEENDET")
           pnpm pipeline pflege "${args[@]}"
       - name: Geocoder-Cache sichern
         if: always()
@@ -512,6 +539,7 @@ jobs:
       issues: write
     outputs:
       only: ${{ steps.publish.outputs.only }}
+      pushed: ${{ steps.publish.outputs.pushed }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -618,6 +646,33 @@ jobs:
       only: ${{ needs.veroeffentlichen.outputs.only }}
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+
+  # ── nächste Etappe der Pflege (Plan 0104, E10) ─────────────────────────────────────────────────────────────────
+  # Fehlte nur die Zeit, macht gleich der nächste Lauf weiter, hinter allen, die in der Spur schon warten. Er baut auf dem
+  # Zustand auf, den dieser gepusht hat; ohne Push begänne er von vorn. Nach dem kurzen Nachtlauf, damit die Funde dieser
+  # Etappe zuerst in die App kommen, auch wenn er rot war. Ob es weitergeht, sagt `hasNextStage` (lib/pflege.ts).
+  naechste_etappe:
+    name: Nächste Etappe
+    needs: [modus, entdecken, veroeffentlichen, nachtlauf]
+    if: >-
+      ${{ !cancelled() && needs.entdecken.outputs.weiter == 'true' && needs.entdecken.outputs.budget != 'rot'
+      && needs.veroeffentlichen.outputs.pushed == 'true' && vars.PFLEGE_MODUS != 'trocken' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          NETZ: ${{ needs.modus.outputs.netz }}
+          ONLY: ${{ inputs.only }}
+          # der Tag der ersten Etappe bleibt, wie er war; beim Zeitplan ist die Eingabe leer
+          SEIT: ${{ inputs.seit || needs.entdecken.outputs.seit }}
+          BEENDET: ${{ needs.entdecken.outputs.beendet }}
+        run: |
+          gh workflow run discover.yml --ref main --repo "$GITHUB_REPOSITORY" -f lauf=pflege -f modus=live \
+            -f netz="$NETZ" -f only="$ONLY" -f seit="$SEIT" -f beendet="$BEENDET"
+          echo "Nächste Etappe gestartet: Netz $NETZ, seit $SEIT" >> "$GITHUB_STEP_SUMMARY"
 
   # ── Ampel: rot bei Abbruch, Bremse, Zeitbudget (Pflege: nach 21 Tagen), Budget, Fehler im Lauf oder beim Push (Entdecken und Pflege) ──────
   ampel:

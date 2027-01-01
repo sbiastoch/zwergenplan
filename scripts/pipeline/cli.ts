@@ -74,6 +74,7 @@
  *                                               für alle fünf LLM_*-Variablen, soweit nicht gesetzt.
  *                                               --model/--effort: Suche und Bewerten (vor LLM_*_DISCOVER).
  *   pflege [--region <id> | --netz <netz>] [--only a,b] [--dry-run] [--katalog <datei>] [--run-dir <pfad>]
+ *          [--seit <tag> [--beendet a.de,b.de]]
  *                                               Pflege bekannter Anbieter (Plan 0049, E5): Website erkunden, jede
  *                                               Kandidatenseite per Ertragsbeweis prüfen (Modell wie der
  *                                               Nachtlauf, LLM_MODEL_EXTRACT/LLM_EFFORT_EXTRACT), Bericht nach
@@ -83,8 +84,12 @@
  *                                               kosten.csv als Commit; angehaengt.json für katalog-budget. --katalog
  *                                               (nur mit --dry-run) ersetzt data/providers.yaml (Messung Ziel 1) und
  *                                               ignoriert Ruhezeiten und angefangene Erkundungen. Zeitbudget
- *                                               PFLEGE_BUDGET_MIN (240), bis drei Viertel sucht er Seiten; was offen
- *                                               bleibt, macht der nächste Lauf (ADR 0063). In Actions: Bericht nach
+ *                                               PFLEGE_BUDGET_MIN (80, mit --dry-run 240), bis drei Viertel sucht er
+ *                                               Seiten; was offen bleibt, macht der nächste Lauf (ADR 0063). Live folgt,
+ *                                               solange nur die Zeit fehlte, gleich die nächste Etappe (Plan 0104, E10):
+ *                                               --seit nennt den Tag der ersten, --beendet die Hosts, die seither keine
+ *                                               Anfrage mehr bekommen; die Werte dafür stehen in `weiter=`, `seit=` und
+ *                                               `beendet=`. In Actions: Bericht nach
  *                                               $GITHUB_STEP_SUMMARY, `ampel=` (rot bei Abbruch, bei G1 rot und wenn ein
  *                                               Anbieter über 21 Tage nicht dran war), `run_dir=` und `seiten=` (Seiten für katalog-budget) nach
  *                                               $GITHUB_OUTPUT; Exit 0 auch bei rot, Exit 1 bei G2. Im Trockenlauf
@@ -233,7 +238,7 @@ import { katalogBudget } from "./io/katalog-budget.ts";
 import { liveStatus } from "./io/live.ts";
 import { EFFORTS, type Effort } from "./io/llm.ts";
 import { DEFAULT_BUDGET_MIN, runBuildOnly, runNightly, startFetchDeadline } from "./io/nightly.ts";
-import { EXPLORE_SHARE, pflegeArgsError, restateVerworfen, runPflege } from "./io/pflege.ts";
+import { EXPLORE_SHARE, hostsOf, pflegeArgsError, restateVerworfen, runPflege } from "./io/pflege.ts";
 import { publishNightly } from "./io/publish.ts";
 import { addQualityRow, calibrate, runQuality, type Selection, type Stop } from "./io/quality.ts";
 import { extractRawPages, type RawPage, saveRawPages } from "./io/raw-pages.ts";
@@ -243,7 +248,14 @@ import { readCurrentStreets, refreshStreets, writeStreets } from "./io/streets.t
 import { refreshTimetables } from "./io/timetables.ts";
 import { nightlyWindow } from "./lib/build-offers.ts";
 import { removeProgrammePages } from "./lib/catalog-yaml.ts";
-import { DISCOVER_BRAKES, DISCOVER_BUDGET_MIN, PFLEGE_BUDGET_MIN, parseBrakes, QUALITY_BRAKES } from "./lib/cost.ts";
+import {
+  DISCOVER_BRAKES,
+  DISCOVER_BUDGET_MIN,
+  PFLEGE_BUDGET_MIN,
+  PFLEGE_DRY_BUDGET_MIN,
+  parseBrakes,
+  QUALITY_BRAKES,
+} from "./lib/cost.ts";
 import { abortOf, newProvidersIssue, renderDiscoverReport } from "./lib/discover.ts";
 import { selectTerms } from "./lib/discover-terms.ts";
 import { DiscoverEvalSchema, evalRegions, freshRunDir, modelEnv, UrteileSchema } from "./lib/eval-discover.ts";
@@ -317,6 +329,7 @@ const { positionals, values } = parseArgs({
     faelle: { type: "boolean", default: false },
     aufzeichnen: { type: "boolean", default: false },
     katalog: { type: "string" },
+    beendet: { type: "string" },
     netz: { type: "string" },
     seed: { type: "string" },
     anzahl: { type: "string" },
@@ -1022,7 +1035,8 @@ async function strassen() {
 async function pflegeCmd() {
   const date = today();
   const dryRun = values["dry-run"];
-  const argError = pflegeArgsError({ dryRun, katalog: values.katalog });
+  const { seit, beendet } = values;
+  const argError = pflegeArgsError({ dryRun, katalog: values.katalog, seit, beendet, today: date });
   if (argError) fail(argError);
   if (values.region && values.netz) fail("--region oder --netz, nicht beides");
   const regions: RegionId[] = values.region
@@ -1043,7 +1057,7 @@ async function pflegeCmd() {
     .filter((p) => p.role === "anbieter" && !p.coveredBy && !p.skipCrawl && regions.includes(p.region))
     .filter((p) => !only || only.includes(p.id))
     .map((p) => p.id);
-  const budgetMin = Number(process.env["PFLEGE_BUDGET_MIN"] || PFLEGE_BUDGET_MIN);
+  const budgetMin = Number(process.env["PFLEGE_BUDGET_MIN"] || (dryRun ? PFLEGE_DRY_BUDGET_MIN : PFLEGE_BUDGET_MIN));
   if (!(budgetMin > 0)) fail(`PFLEGE_BUDGET_MIN ungültig: ${process.env["PFLEGE_BUDGET_MIN"]}`);
   // dasselbe Modell und derselbe Schlüssel wie der Nachtlauf (M2): Ziel 2 misst, was live entstünde
   const { model, effort } = extractModelOf(process.env);
@@ -1090,6 +1104,7 @@ async function pflegeCmd() {
       keyParts: { ...EXTRACT_KEY_PARTS, model: modelKey(model, effort) },
       runDir,
       ignoreRest: values.katalog !== undefined,
+      ...(seit ? { stage: { since: seit, endedHosts: hostsOf(beendet) } } : {}),
       budgetMin,
       signal: controller.signal,
       log: print,
@@ -1106,7 +1121,9 @@ async function pflegeCmd() {
             },
           }),
       deps: {
-        crawlFetch: (scope, endedHosts) => crawlFetcher(scope, { queue, browser, untilMs: exploreUntil, endedHosts }),
+        // die Frist des ganzen Laufs gilt ohnehin für jeden Abruf (`setHttpDeadline`)
+        crawlFetch: (scope, endedHosts, bis) =>
+          crawlFetcher(scope, { queue, browser, endedHosts, ...(bis === "suche" ? { untilMs: exploreUntil } : {}) }),
         fetchTask: (task) => queue(task.url, () => fetchOutcome(task, browser)),
         extractor: createExtractor({ model }),
         geocoder,
@@ -1142,8 +1159,13 @@ async function pflegeCmd() {
     if (summary)
       appendFileSync(summary, fitSummary(`${extra.join("")}${extra.length > 0 ? "\n" : ""}${r.report}\n${crawlDelay}`));
     const gepflegt = Object.values(r.states).flatMap((x) => x?.gepflegt ?? []);
-    const ampel = pflegeAmpel({ abort: r.abort, participants, gepflegt, today: date });
+    // ohne den Zustand auf `main` begänne die nächste Etappe, wo diese begann
+    const weiter = r.weiter && red.length === r.gateErrors.length;
+    const ampel = pflegeAmpel({ abort: r.abort, participants, gepflegt, today: date, weiter });
     actionsOutput("ampel", red.length > 0 ? "rot" : ampel);
+    actionsOutput("weiter", String(weiter));
+    actionsOutput("seit", seit ?? date);
+    actionsOutput("beendet", r.beendet.join(","));
     // Seiten für katalog-budget: live angehängt, im Trockenlauf würde angehängt (--nur-messen, Arch-Review S2, M2)
     actionsOutput("seiten", String(r.append.length));
   } finally {

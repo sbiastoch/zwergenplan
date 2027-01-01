@@ -310,6 +310,6 @@ Baut eine Website ihren Inhalt erst im Browser auf, liefert der einfache Abruf n
 ## Nachtrag 17 (2026-12-31, ADR 0063): keine festen Zahlen beim Abruf
 
 - **Punkt 4, Nachtrag 2 und „unverändert“ in Nachtrag 14:** Die Grenzen von 30 Abrufen und zwei Klicks je Anbieter entfallen. Der Seitenfinder liest die ganze Website und endet, wenn nichts Neues mehr kommt; reicht die Zeit nicht, macht der nächste Lauf dort weiter. G3 entfällt.
-- **Punkt 7, Nachtrag 14:** Die Bremse der Pflege entfällt, das Zeitbudget von 240 Minuten bleibt.
+- **Punkt 7, Nachtrag 14:** Die Bremse der Pflege entfällt, das Zeitbudget von 240 Minuten bleibt (seit 2027-01-01 live 80 Minuten je Etappe, die nächste folgt von selbst; ADR 0063, Nachtrag).
 - **Nachtrag 4:** Die Obergrenzen für `Crawl-delay` (10 s im Seitenfinder, 120 s und 15 Minuten im Nachtlauf) entfallen. Gewartet wird bis zur Frist des Laufs; was nicht hineinpasst, gilt als vorübergehend gestört.
 - **Das Entdecken** hat ebenfalls keine Höchstzahlen mehr: weder 20 Abrufe je Fund noch 10 neue Anbieter je Region (`--bootstrap` entfällt).
