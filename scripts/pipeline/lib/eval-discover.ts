@@ -288,13 +288,17 @@ export function freshRunDir(base: string, exists: (path: string) => boolean): st
   return `${base}-${i}`;
 }
 
-/** Urteile von Hand über Aufnahmen ohne Gegenstück in der Stichprobe (Ziel 3), je normalisierter Fund-URL */
+/**
+ * Urteile über Aufnahmen ohne Gegenstück in der Stichprobe (Ziel 3), je normalisierter Fund-URL. Seit 2027 urteilt ein
+ * getrennter Prüfer (`von: modell`, Plan 0098, D5); ohne `von` stammt das Urteil von einem Menschen.
+ */
 export const UrteileSchema = z.strictObject({
   urteile: z.record(
     z.string().min(1),
     z.strictObject({
       urteil: z.enum(["passend", "falsch", "dublette"]),
       datum: z.iso.date(),
+      von: z.literal("modell").optional(),
       notiz: z.string().min(1).optional(),
     }),
   ),

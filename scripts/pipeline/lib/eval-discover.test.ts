@@ -253,7 +253,9 @@ describe("Auswertung des Entdecken-Evals (Plan 0050, E6)", () => {
 
   it("UrteileSchema: je URL passend, falsch oder Dublette mit Datum", () => {
     expect(
-      UrteileSchema.parse({ urteile: { "https://a.example/": { urteil: "passend", datum: "2026-10-29" } } }),
+      UrteileSchema.parse({
+        urteile: { "https://a.example/": { urteil: "passend", datum: "2026-10-29", von: "modell" } },
+      }),
     ).toBeTruthy();
     expect(() =>
       UrteileSchema.parse({ urteile: { "https://a.example/": { urteil: "vielleicht", datum: "2026-10-29" } } }),
