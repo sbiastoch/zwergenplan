@@ -105,7 +105,7 @@ interface PflegeDeps {
 export interface PflegeOptions {
   /** wirksamer Katalog (`data/providers.yaml` bzw. `--katalog`) */
   catalog: readonly Provider[];
-  /** Teilnehmer nach Region und `--only` (role anbieter ohne `coveredBy`/`skipCrawl`) */
+  /** Teilnehmer nach Region und `--only` (`careParticipants`) */
   participants: readonly string[];
   /** Zustand je Anbieter aus `data/raw` */
   raws: Readonly<Record<string, ProviderRaw>>;

@@ -38,6 +38,20 @@ const REST: Readonly<Partial<Record<PflegeErgebnis, number>>> = {
 
 type Programm = Anbieter["programme"][number];
 
+/**
+ * Wer an der Pflege teilnimmt: jeder gelesene Anbieter außer `coveredBy` und `skipCrawl`. Wen noch kein Nachtlauf las
+ * (`unread`), der wartet: Ohne Vergleichsstand sähe jede Seite der Website neu aus, auch was die Programmseiten längst
+ * nennen (Plan 0101: 16 überflüssige Seiten bei drei neuen Anbietern).
+ */
+export function careParticipants(
+  providers: readonly Provider[],
+  raws: Readonly<Record<string, ProviderRaw>>,
+): { ids: string[]; unread: string[] } {
+  const all = providers.filter((p) => p.role === "anbieter" && !p.coveredBy && !p.skipCrawl).map((p) => p.id);
+  const isRead = (id: string) => Object.keys(raws[id]?.units ?? {}).length > 0;
+  return { ids: all.filter(isRead), unread: all.filter((id) => !isRead(id)) };
+}
+
 /** Scheitert seit mindestens `DURABLE_MIN_DAYS` Kalendertagen (Europe/Berlin) dauerhaft */
 const durableLong = (u: Pick<UnitState, "klasse" | "klasseSince">, today: string): boolean =>
   u.klasse === "dauerhaft" &&

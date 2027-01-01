@@ -290,7 +290,14 @@ import { fitSummary } from "./lib/github-text.ts";
 import { renderFetchReport } from "./lib/html-extract.ts";
 import { Calendars, diffInputs, InputFile, inputFile, renderInputDiff } from "./lib/input-diff.ts";
 import { budgetStateMessage } from "./lib/katalog-budget.ts";
-import { AnhaengenFile, PflegeLauf, pflegeAmpel, pflegeIssue, pflegeStateMessage } from "./lib/pflege.ts";
+import {
+  AnhaengenFile,
+  careParticipants,
+  PflegeLauf,
+  pflegeAmpel,
+  pflegeIssue,
+  pflegeStateMessage,
+} from "./lib/pflege.ts";
 import {
   drawSample,
   Gemessen,
@@ -1135,10 +1142,12 @@ async function pflegeCmd() {
       fail(`--only: ${id} nimmt nicht teil (kein Anbieter, coveredBy oder skipCrawl)`);
     if (!regions.includes(p.region)) fail(`--only: ${id} liegt nicht in ${regions.join(", ")}`);
   }
-  const participants = catalog
-    .filter((p) => p.role === "anbieter" && !p.coveredBy && !p.skipCrawl && regions.includes(p.region))
-    .filter((p) => !only || only.includes(p.id))
-    .map((p) => p.id);
+  const raws = rawsOf(catalog, network, readRawDir(join(ROOT, "data", "raw")));
+  const { ids: participants, unread } = careParticipants(
+    catalog.filter((p) => p.role === "anbieter" && regions.includes(p.region) && (!only || only.includes(p.id))),
+    raws,
+  );
+  if (unread.length > 0) print(`Noch von keinem Nachtlauf gelesen, erst danach dran: ${unread.join(", ")}`);
   const budgetMin = Number(process.env["PFLEGE_BUDGET_MIN"] || (dryRun ? PFLEGE_DRY_BUDGET_MIN : PFLEGE_BUDGET_MIN));
   if (!(budgetMin > 0)) fail(`PFLEGE_BUDGET_MIN ungültig: ${process.env["PFLEGE_BUDGET_MIN"]}`);
   // dasselbe Modell und derselbe Schlüssel wie der Nachtlauf (M2): Ziel 2 misst, was live entstünde
@@ -1177,7 +1186,7 @@ async function pflegeCmd() {
     const r = await runPflege({
       catalog,
       participants,
-      raws: rawsOf(catalog, network, readRawDir(join(ROOT, "data", "raw"))),
+      raws,
       previous: readPreviousOffers(stockFile(network)),
       states: Object.fromEntries(states.map((s) => [s.region, s] as const)),
       today: date,
