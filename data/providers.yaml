@@ -6994,7 +6994,7 @@
       kind: html
       render: browser
       use: termine
-      hint: Abteilung Eltern-Kind-Turnen, ein Termin je Woche; die Seite nennt den Titel nicht, nur Zeit und Halle. Wochenregel ausrollen.
+      hint: Abteilung Eltern-Kind-Turnen für Kinder ab 1 Jahr mit Begleitung. Die Trainingszeit der Seite gehört dazu, auch wenn dort weder Titel noch Kind steht. Wochenregel ausrollen.
   availability:
     shown: nein
     how: Keine Platzanzeige; Schnuppern nach Absprache mit der Übungsleitung
@@ -7396,6 +7396,27 @@
   verified: 2027-01-01
   notes:
     - Listen eines Potsdamer Familienmagazins nach Stadtteilen, Stand März 2026. Das Entdecken liest nur die Links auf die Anbieter. Termine, Zeiten und Texte kommen von deren Websites.
+- id: familieninfo-fuerth-wegweiser
+  role: verzeichnis
+  region: fuerth
+  name: Familieninfo Fürth – Wegweiser zu Eltern-Kind-Treffs und Kursen
+  url: https://www.familieninfo-fuerth.de/betreuung-und-bildung/eltern-kind-treffs/
+  programme:
+    - url: https://www.familieninfo-fuerth.de/betreuung-und-bildung/eltern-kind-treffs/
+      kind: html
+      use: termine
+    - url: https://www.familieninfo-fuerth.de/betreuung-und-bildung/kurse/
+      kind: html
+      use: termine
+    - url: https://www.familieninfo-fuerth.de/betreuung-und-bildung/elternkurse/
+      kind: html
+      use: termine
+  availability:
+    shown: nein
+    system: keins
+  verified: 2027-01-01
+  notes:
+    - Wegweiser der Stadt zu Treffs und Kursen. Das Entdecken liest nur die Links auf die Anbieter. Eigene Angebote der Stadt stehen unter dem Familienstützpunkt.
 - id: awo-familientreff-krabbelkaefer-babelsberg
   publicId: zqj1yd1q
   role: anbieter
