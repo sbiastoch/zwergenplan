@@ -9,11 +9,13 @@
  * sich, holt jede Fassung ihre Antworten selbst. Im Zweifel steht eher zu viel darin, das kostet nur eine Anfrage.
  */
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { z } from "zod";
 import { importsOf } from "../../lib/import-graph.ts";
+import { botWall, isFile, programmeText } from "../lib/fetch.ts";
 import type { FetchedPage } from "../lib/html-extract.ts";
+import { hostOf } from "../lib/url.ts";
 import type { Turned } from "./browser-turn.ts";
 
 const REPO = resolve(import.meta.dirname, "../../..");
@@ -43,7 +45,15 @@ const CODE = {
 } satisfies Record<string, (root: string) => string[]>;
 
 // Zustand des Prozesses, also eines Laufs, wie in `io/http.ts`
-let tape: { dir: string; root: string; sums: Map<string, string> } | undefined;
+let tape:
+  | {
+      dir: string;
+      root: string;
+      sums: Map<string, string>;
+      /** Merkzettel der Hosts, die schon einen früheren Lauf mit HTTP 429 abwiesen */
+      paused: ReadonlySet<string>;
+    }
+  | undefined;
 
 /** Nur, was nichts veröffentlicht, darf Seiten aus einem Mitschnitt lesen: Sie können von gestern sein */
 export const mayRecord = (
@@ -58,7 +68,12 @@ export function startRecording(dir: string, root = REPO): void {
   if (fromRepo !== ".." && !fromRepo.startsWith("../"))
     throw new Error(`Der Mitschnitt enthält Seiten Dritter und darf nicht im Repo liegen: ${target}`);
   mkdirSync(target, { recursive: true });
-  tape = { dir: target, root, sums: new Map() };
+  tape = {
+    dir: target,
+    root,
+    sums: new Map(),
+    paused: new Set(readdirSync(target).filter((f) => f.startsWith(PAUSE))),
+  };
 }
 
 /** Nur für Tests */
@@ -67,6 +82,20 @@ export function stopRecording(): void {
 }
 
 const sha256 = (text: string) => createHash("sha256").update(text).digest("hex");
+
+const PAUSE = "pause-";
+const pauseFile = (url: string) => `${PAUSE}${sha256(hostOf(url) ?? url)}`;
+
+/** Ein Host bittet mit HTTP 429 um Pause: Die folgenden Läufe mit diesem Mitschnitt fragen ihn nicht mehr */
+function notePause(url: string, status: number): void {
+  if (tape && status === 429) writeFileSync(join(tape.dir, pauseFile(url)), "");
+}
+
+/**
+ * Bat dieser Host schon einen früheren Lauf um Pause? Dann beginnt hier keine Anfrage an ihn (ADR 0060, Punkt 4). Im
+ * selben Lauf entscheidet wie live, wer abruft; sonst sähe der Vergleich etwas anderes als die Nacht.
+ */
+export const wantsPause = (url: string): boolean => tape?.paused.has(pauseFile(url)) === true;
 
 /** Was nicht lesbar ist, gilt als nicht vorhanden, etwa nach einem Abbruch mitten im Schreiben */
 function read<T>(schema: z.ZodType<T>, file: string): T | undefined {
@@ -93,6 +122,10 @@ function slotFor<T>(kind: keyof typeof CODE, schema: z.ZodType<T>, question: unk
   const file = join(dir, `${sha256(JSON.stringify([kind, sum, question]))}.json`);
   return { answer: read(schema, file), keep: (answer) => writeFileSync(file, JSON.stringify(answer)) };
 }
+
+/** Sperrseite eines Bot-Schutzes, auch mit HTTP 200; gesucht wie beim Lesen. Die andere Fassung bekommt vielleicht die Seite */
+const isWall = (body: string, url: string): boolean =>
+  !isFile(body) && botWall(programmeText("html", body, url)) !== undefined;
 
 /** Steht die Antwort fest? 404 und 410 sagen auch beim nächsten Mal dasselbe, etwa bei einer robots.txt, die es nicht gibt */
 const isSettled = (status: number) => (status >= 200 && status < 400) || status === 404 || status === 410;
@@ -127,19 +160,29 @@ export function recordedHttp(question: HttpQuestion) {
       headers: new Headers(answer.headers),
       bytes: answer.body === undefined ? undefined : new Uint8Array(Buffer.from(answer.body, "base64")),
     },
-    /** `bytes`: nur, wenn der Abruf den Inhalt las */
-    keep({ status, headers }: Pick<Response, "status" | "headers">, bytes: Uint8Array | undefined): void {
+    /** `read`: nur, wenn der Abruf den Inhalt las */
+    keep(
+      { status, headers }: Pick<Response, "status" | "headers">,
+      read: { bytes: Uint8Array; text: string } | undefined,
+    ): void {
+      notePause(question.url, status);
       if (!isSettled(status) && (question.readBody || status === 429 || status >= 500)) return;
+      if (read && isWall(read.text, question.url)) return;
       slot.keep({
         status,
         headers: [...headers].filter(([name]) => name !== "set-cookie"),
-        ...(bytes ? { body: Buffer.from(bytes).toString("base64") } : {}),
+        ...(read ? { body: Buffer.from(read.bytes).toString("base64") } : {}),
       });
     },
   };
 }
 
 const Page = z.object({ status: z.number(), finalUrl: z.string(), contentType: z.string(), body: z.string() });
+/** Steht fest, was der Browser zeigte? Merkt nebenbei die Bitte um Pause */
+function isSettledPage({ status, finalUrl, body }: FetchedPage): boolean {
+  notePause(finalUrl, status);
+  return isSettled(status) && !isWall(body, finalUrl);
+}
 
 /** Eine Seite aus dem Browser; `question`: alles, was `io/browser.ts` ihm vorgibt */
 export function recordedPage(question: { target: string; userAgent: string; timeoutMs: number; retries: number }) {
@@ -148,7 +191,7 @@ export function recordedPage(question: { target: string; userAgent: string; time
     slot && {
       answer: slot.answer,
       keep: (page: FetchedPage): void => {
-        if (isSettled(page.status)) slot.keep(page);
+        if (isSettledPage(page)) slot.keep(page);
       },
     }
   );
@@ -189,13 +232,13 @@ export function recordedList(question: { target: string; number: number; first: 
     answer: answer && replayed(answer),
     record(list: Opened): Opened {
       const turns: z.infer<typeof List>["turns"] = [];
-      let isWhole = isSettled(list.page.status);
+      let isWhole = isSettledPage(list.page);
       return {
         page: list.page,
         turn: async (nextBar) => {
           try {
             const turned = await list.turn(nextBar);
-            if (turned.kind === "gestoert") isWhole = false;
+            if (turned.kind === "gestoert" || (turned.kind === "seite" && !isSettledPage(turned.page))) isWhole = false;
             else turns.push({ nextBar, turned });
             return turned;
           } catch (e) {

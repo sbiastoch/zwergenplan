@@ -22,7 +22,7 @@ import { sharedHosts } from "../lib/shared-hosts.ts";
 import { hostOf } from "../lib/url.ts";
 import { type Clock, realClock } from "./clock.ts";
 import { HOST_GAP_MS } from "./host-queue.ts";
-import { hostEnds, recordedHttp } from "./recording.ts";
+import { hostEnds, recordedHttp, wantsPause } from "./recording.ts";
 import { bothUnreachable, LateError, type RobotsCache, robotsCache } from "./robots.ts";
 
 /** User-Agent jedes Abrufs: Token `zwergenplan` für robots.txt und Kontakt (Plan 0048, E8) */
@@ -147,7 +147,10 @@ export class RobotsError extends Error {
   readonly klasse: "gesperrt" | "voruebergehend";
   /** Nur diese Adresse bleibt zu, der übrige Host nicht (bekannte Sperre bei nicht lesbarer robots.txt; ADR 0060) */
   readonly isKnownBan: boolean;
-  /** Dieser Host antwortete schon auf die robots.txt mit HTTP 429: Er will in diesem Lauf keine Anfrage mehr */
+  /**
+   * Dieser Host antwortete schon auf die robots.txt mit HTTP 429 oder einem früheren Lauf mit demselben Mitschnitt: Er
+   * will in diesem Lauf keine Anfrage mehr
+   */
   readonly throttledHost: string | undefined;
   constructor(
     reason: string,
@@ -227,6 +230,10 @@ function hostPacer(c: Clock) {
     ) {
       const { origin } = new URL(url);
       const host = hostKey(url);
+      if (wantsPause(url))
+        throw new RobotsError("HTTP 429 in einem früheren Lauf mit diesem Mitschnitt", "voruebergehend", {
+          throttledHost: host,
+        });
       if (own) known.set(host, Math.max(known.get(host) ?? 0, own));
       const delayMs = own ?? known.get(host);
       if (inSlot.getStore() === host) return timed(host, fn);
@@ -507,7 +514,10 @@ async function fetchFollowing(
       }
     };
     const step = old ?? (await pacer.run(at, delayMs, opts, request));
-    if (!old) tape?.keep(step.res, step.bytes);
+    if (!old) {
+      const { res, bytes } = step;
+      tape?.keep(res, bytes && { bytes, text: decodeBody(bytes, res.headers.get("content-type") ?? "") });
+    }
     const { res, hop } = step;
     if (hop.kind === "fertig")
       return {

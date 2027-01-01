@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { FetchedPage } from "../lib/html-extract.ts";
 import { browserSession, type OpenedList } from "./browser.ts";
 import type { Turned } from "./browser-turn.ts";
-import { fetchPage, RobotsError, resetHttp, resolvePageUrl, setCatalogHosts } from "./http.ts";
+import { fetchPage, RobotsError, resetHttp, resolvePageUrl, setCatalogHosts, withHostSlot } from "./http.ts";
 import { drive, manualClock } from "./manual-clock.ts";
 import { filesBehind, mayRecord, recordedList, startRecording, stopRecording } from "./recording.ts";
 
@@ -13,6 +13,8 @@ const A = "https://a.example.net/kurse";
 const html = { "content-type": "text/html; charset=utf-8" };
 const ok = (text: string) => () => new Response(text, { headers: html });
 const status = (code: number) => () => new Response("", { status: code });
+/** Cloudflare prüft erst den Besucher und antwortet dabei mit HTTP 200 */
+const WALL = "<html><head><title>Just a moment...</title></head><body><p>Just a moment...</p></body></html>";
 
 /** Server mit diesen Antworten; was er nicht kennt, auch eine robots.txt, gibt es nicht. `log`: jede Anfrage */
 function server(routes: Record<string, () => Response>) {
@@ -37,7 +39,42 @@ afterEach(() => {
   rmSync(dir, { recursive: true, force: true });
 });
 /** Die zweite Fassung ist ein neuer Prozess: Sie weiß nichts mehr von der ersten */
-const nextProcess = (clock = manualClock().clock) => resetHttp(clock);
+const nextProcess = (clock = manualClock().clock) => {
+  startRecording(dir);
+  resetHttp(clock);
+};
+
+const page = (over: Partial<FetchedPage> = {}): FetchedPage => ({
+  status: 200,
+  finalUrl: A,
+  contentType: "text/html",
+  body: "<p>Kurse</p>",
+  ...over,
+});
+/** Zählt die geladenen Seiten */
+function session(answer: FetchedPage, check: (url: string) => Promise<unknown> = async () => undefined) {
+  const loaded: string[] = [];
+  const live = {
+    goto: async (url: string) => {
+      loaded.push(url);
+      return { status: () => answer.status, headerValue: async () => answer.contentType };
+    },
+    url: () => answer.finalUrl,
+    waitForLoadState: async () => undefined,
+    waitForTimeout: async () => undefined,
+    evaluate: async () => "Kurse",
+    content: async () => answer.body,
+  };
+  const context = { newPage: async () => live, close: async () => undefined };
+  const s = browserSession({
+    // Cast: das Fake deckt nur die von io/browser.ts genutzten Methoden ab, nicht die ganze Playwright-API
+    launch: async () => ({ newContext: async () => context, close: async () => undefined }) as never,
+    slot: (_, fn) => fn(),
+    resolve: async (url) => url,
+    check,
+  });
+  return { ...s, loaded };
+}
 
 describe("Mitschnitt über HTTP (Plan 0104, E11)", () => {
   it("der zweite Abruf stellt keine Anfrage und liefert dasselbe, auch hinter Weiterleitungen und samt robots.txt", async () => {
@@ -111,6 +148,69 @@ describe("Mitschnitt über HTTP (Plan 0104, E11)", () => {
     const opts = { retries: 0, robots: false } as const;
     expect((await fetchPage(A, { ...server({ [A]: status(code) }), ...opts })).status).toBe(code);
     expect((await fetchPage(A, { ...server({ [A]: ok("wieder da") }), ...opts })).body).toBe("wieder da");
+  });
+
+  it("eine Sperrseite mit HTTP 200 auch nicht; eine lange Seite, die nur davon erzählt, schon", async () => {
+    const opts = { robots: false } as const;
+    await fetchPage(A, { ...server({ [A]: ok(WALL) }), ...opts });
+    expect((await fetchPage(A, { ...server({ [A]: ok("Babykurs") }), ...opts })).body).toBe("Babykurs");
+    const long = `${WALL}<p>${"Babykurs am Montag. ".repeat(500)}</p>`;
+    const other = `${A}/lang`;
+    await fetchPage(other, { ...server({ [other]: ok(long) }), ...opts });
+    expect((await fetchPage(other, { ...server({}), ...opts })).body).toBe(long);
+  });
+
+  describe("bittet ein Host mit HTTP 429 um Pause, fragen ihn die folgenden Läufe nicht mehr (ADR 0060, Punkt 4)", () => {
+    const robotsTxt = "https://a.example.net/robots.txt";
+    const other = "https://a.example.net/neu";
+
+    it("auch nicht unter www.; was schon im Mitschnitt liegt, gilt weiter, andere Hosts auch", async () => {
+      const first = server({ [A]: ok("Kurse"), [other]: status(429) });
+      await fetchPage(A, first);
+      expect((await fetchPage(other, first)).status).toBe(429);
+      // im selben Lauf wie live: Dort entscheidet, wer abruft
+      expect((await fetchPage(other, first)).status).toBe(429);
+      nextProcess();
+      const elsewhere = "https://b.example.net/kurse";
+      const second = server({ [other]: ok("wieder da"), [elsewhere]: ok("x") });
+      expect((await fetchPage(A, second)).body).toBe("Kurse");
+      for (const url of [other, "https://www.a.example.net/neu"])
+        await expect(fetchPage(url, second)).rejects.toMatchObject({
+          message: expect.stringContaining("HTTP 429"),
+          klasse: "voruebergehend",
+          throttledHost: expect.stringContaining("a.example.net"),
+        });
+      await fetchPage(elsewhere, second);
+      expect(second.log.filter((url) => url.includes("a.example.net"))).toEqual([]);
+    });
+
+    it("gleich, worauf er so antwortete: robots.txt, eine Weiterleitung oder nur die Adresse für den Browser", async () => {
+      const from = "https://b.example.net/kurse";
+      const toA = () => new Response(null, { status: 302, headers: { location: A } });
+      const ask = [
+        () => fetchPage(A, server({ [robotsTxt]: status(429) })),
+        () => fetchPage(from, server({ [from]: toA, [A]: status(429) })),
+        () => resolvePageUrl(A, server({ [A]: status(429) })),
+      ];
+      for (const one of ask) {
+        rmSync(dir, { recursive: true });
+        nextProcess();
+        await one().catch(() => undefined);
+        nextProcess();
+        const s = server({ [A]: ok("x") });
+        await expect(fetchPage(A, { ...s, robots: false })).rejects.toThrow("HTTP 429");
+        expect(s.log).toEqual([]);
+      }
+    });
+
+    it("auch im Browser; ohne Mitschnitt merkt sich niemand etwas", async () => {
+      await session(page({ status: 429 })).render(A);
+      nextProcess();
+      await expect(fetchPage(A, { ...server({ [A]: ok("x") }), robots: false })).rejects.toThrow("HTTP 429");
+      await expect(withHostSlot(A, async () => "geladen")).rejects.toThrow("HTTP 429");
+      stopRecording();
+      expect(await withHostSlot(A, async () => "geladen")).toBe("geladen");
+    });
   });
 
   it("ein Netzfehler auch nicht; 404 und 410 stehen fest", async () => {
@@ -197,38 +297,6 @@ it("nur `fetch` und der Trockenlauf der Nacht lesen aus einem Mitschnitt, live n
 });
 
 describe("Mitschnitt im Browser (Plan 0104, E11)", () => {
-  const page = (over: Partial<FetchedPage> = {}): FetchedPage => ({
-    status: 200,
-    finalUrl: A,
-    contentType: "text/html",
-    body: "<p>Kurse</p>",
-    ...over,
-  });
-  /** Zählt die geladenen Seiten */
-  function session(answer: FetchedPage, check: (url: string) => Promise<unknown> = async () => undefined) {
-    const loaded: string[] = [];
-    const live = {
-      goto: async (url: string) => {
-        loaded.push(url);
-        return { status: () => answer.status, headerValue: async () => answer.contentType };
-      },
-      url: () => answer.finalUrl,
-      waitForLoadState: async () => undefined,
-      waitForTimeout: async () => undefined,
-      evaluate: async () => "Kurse",
-      content: async () => answer.body,
-    };
-    const context = { newPage: async () => live, close: async () => undefined };
-    const s = browserSession({
-      // Cast: das Fake deckt nur die von io/browser.ts genutzten Methoden ab, nicht die ganze Playwright-API
-      launch: async () => ({ newContext: async () => context, close: async () => undefined }) as never,
-      slot: (_, fn) => fn(),
-      resolve: async (url) => url,
-      check,
-    });
-    return { ...s, loaded };
-  }
-
   it("dieselbe Seite kommt ohne Browser; andere Grenzen: neu geladen", async () => {
     const first = await session(page()).render(A);
     const s = session(page({ body: "später" }));
@@ -238,10 +306,13 @@ describe("Mitschnitt im Browser (Plan 0104, E11)", () => {
     expect(s.loaded).toEqual([A]);
   });
 
-  it("eine Fehlerseite steht nicht im Mitschnitt", async () => {
-    await session(page({ status: 403 })).render(A);
-    expect((await session(page()).render(A)).status).toBe(200);
-  });
+  it.each([{ status: 403 }, { body: WALL }])(
+    "eine Fehler- oder Sperrseite steht nicht im Mitschnitt: %o",
+    async (bad) => {
+      await session(page(bad)).render(A);
+      expect(await session(page()).render(A)).toEqual(page());
+    },
+  );
 
   it("landete der Browser woanders, prüft auch die zweite Fassung robots.txt dort", async () => {
     const elsewhere = "https://a.example.net/intern";
@@ -291,13 +362,14 @@ describe("Mitschnitt im Browser (Plan 0104, E11)", () => {
     expect((await turned(recordedList(place)?.answer, [false, false, true, false])).at(-1)).toBeInstanceOf(Error);
   });
 
-  it.each([{ kind: "gestoert", reason: "HTTP 500" } as const, new Error("Die Seite antwortet nicht mehr")])(
-    "scheiterte ein Klick, steht die Liste nicht im Mitschnitt: %o",
-    async (bad) => {
-      await turned(recordedList(place)?.record(opened([...turns.slice(0, 1), bad])), [false, false]);
-      expect(recordedList(place)?.answer).toBeUndefined();
-    },
-  );
+  it.each([
+    { kind: "gestoert", reason: "HTTP 500" } as const,
+    { kind: "seite", page: page({ body: WALL }) } as const,
+    new Error("Die Seite antwortet nicht mehr"),
+  ])("scheiterte ein Klick, steht die Liste nicht im Mitschnitt: %o", async (bad) => {
+    await turned(recordedList(place)?.record(opened([...turns.slice(0, 1), bad])), [false, false]);
+    expect(recordedList(place)?.answer).toBeUndefined();
+  });
 
   it("eine Liste hängt an allem Code, der über ihre Knöpfe entscheidet", () => {
     const files = filesBehind(["scripts/pipeline/io/browser.ts", "scripts/pipeline/lib/list-pages.ts"]);

@@ -9,9 +9,11 @@ import { diffInputs, type InputFile, inputFile } from "../lib/input-diff.ts";
 import { planFetch } from "../lib/select.ts";
 import { FRANKENKIDS_API } from "../lib/sources/frankenkids.ts";
 import { detailFetcher } from "./detail-fetcher.ts";
+import { factFetcher } from "./fact-pages.ts";
 import { fetchDetails } from "./fetch-details.ts";
 import { fetchInputs } from "./fetch-inputs.ts";
 import { resetHttp, setCatalogHosts } from "./http.ts";
+import { loadFactPages } from "./page-search-step.ts";
 import { startRecording, stopRecording } from "./recording.ts";
 
 const TODAY = "2027-01-04";
@@ -47,6 +49,14 @@ const catalog: Provider[] = [
   },
 ];
 
+const PREISE = `${SITE}/preise`;
+const RAWS = {
+  [base.id]: {
+    units: {},
+    factPages: [{ url: PREISE, kind: "html" as const, since: "2027-01-02", used: "2027-01-03" }],
+  },
+};
+
 const PROSE = `<p>${"Wir freuen uns auf euch und eure Babys. ".repeat(6)}</p>`;
 const list = (course: number, day: string, more = "") =>
   `<html><body>${PROSE}<a href="/kurse/${course}">Krabbelgruppe ${course}</a><p>${day}, 10:00 Uhr</p>${more}</body></html>`;
@@ -78,6 +88,7 @@ const ANSWERS: Readonly<Record<string, string>> = {
   [FEED]: ics("Babytreff"),
   [PDF]: "Freie Plätze: 3",
   [FRANKENKIDS_API]: events("Krabbelgruppe im Haus"),
+  [PREISE]: `<html><body>${PROSE}<p>Krabbelgruppe: 90 €</p></body></html>`,
 };
 const TYPES: Readonly<Record<string, string>> = {
   [API]: "application/json",
@@ -86,14 +97,15 @@ const TYPES: Readonly<Record<string, string>> = {
 };
 
 const asked: string[] = [];
-function serve(answers: Readonly<Record<string, string>>) {
+/** Eine Zahl ist ein Fehlerstatus */
+function serve(answers: Readonly<Record<string, string | number>>) {
   asked.length = 0;
   vi.stubGlobal("fetch", async (input: string | URL | Request) => {
     const url = String(input);
     asked.push(url);
     const key = url.startsWith(FRANKENKIDS_API) ? FRANKENKIDS_API : url;
     const body = answers[key];
-    if (body === undefined) return new Response("", { status: 404 });
+    if (typeof body !== "string") return new Response("", { status: body ?? 404 });
     return new Response(body, { headers: { "content-type": `${TYPES[key] ?? "text/html"}; charset=utf-8` } });
   });
 }
@@ -103,7 +115,10 @@ async function read(): Promise<InputFile> {
   resetHttp();
   const { inputs } = await fetchInputs(planFetch(catalog, { today: TODAY }), catalog, TODAY);
   const pages = detailFetcher();
-  return inputFile(inputs, await fetchDetails(catalog, inputs, pages.fetch));
+  const details = await fetchDetails(catalog, inputs, pages.fetch);
+  const source = { fetcher: factFetcher(), keep: () => undefined };
+  const facts = await loadFactPages({ raws: RAWS, inputs, source, signal: new AbortController().signal });
+  return inputFile({ inputs, details, raws: RAWS, facts });
 }
 
 let dir: string;
@@ -124,7 +139,8 @@ afterEach(() => {
   rmSync(dir, { recursive: true, force: true });
 });
 
-const ALL = [`seite:${KURSE}`, `seite:${API}`, `seite:${FEED}`, "kandidaten"];
+const FACT = `gemerkte Seite ${PREISE}`;
+const ALL = [`seite:${KURSE}`, `seite:${API}`, `seite:${FEED}`, "kandidaten", FACT];
 /** Kennung ohne die Prüfsumme des Bodys einer API */
 const plain = (unit: string) => unit.replace(/#[0-9a-f]{8}$/, "");
 
@@ -136,7 +152,13 @@ describe("Abruf mit Kursseiten und Mitschnitt (Plan 0104, E11)", () => {
     const units = first[base.id] ?? {};
     expect(Object.keys(units).map(plain)).toEqual(ALL);
     const all = Object.values(units).map((u) => [u.text, ...u.details.map((d) => d.text)].join("\n"));
-    for (const [i, words] of [["14.01.2027", "8 Termine, 75 €"], ["Rückbildung"], ["Babytreff"], ["im Haus"]].entries())
+    for (const [i, words] of [
+      ["14.01.2027", "8 Termine, 75 €"],
+      ["Rückbildung"],
+      ["Babytreff"],
+      ["im Haus"],
+      ["90 €"],
+    ].entries())
       for (const word of words) expect(all[i]).toContain(word);
     expect(all[0]).toContain("Freie Plätze: 3");
     expect(Object.values(units).flatMap((u) => u.disturbed)).toEqual([]);
@@ -145,7 +167,25 @@ describe("Abruf mit Kursseiten und Mitschnitt (Plan 0104, E11)", () => {
     const second = await read();
     expect(asked).toEqual([]);
     expect(second).toEqual(first);
-    expect(diffInputs(first, second).counts).toEqual({ gleich: 4, mehr: 0, anders: 0, fehlt: 0 });
+    expect(diffInputs(first, second).counts).toEqual({ gleich: 5, mehr: 0, anders: 0, fehlt: 0 });
+  });
+
+  it("bittet ein Host um Pause, ist in der zweiten Fassung gestört, was noch fehlt, auch wenn er wieder antwortet", async () => {
+    startRecording(join(dir, "mitschnitt"));
+    serve({ ...ANSWERS, [`${KURSE}/2`]: 429 });
+    const first = await read();
+    startRecording(join(dir, "mitschnitt"));
+    serve(ANSWERS);
+    const d = diffInputs(first, await read());
+    expect(asked).toEqual([]);
+    expect(d.units).toEqual([
+      {
+        provider: base.id,
+        unit: `seite:${KURSE}`,
+        kind: "fehlt",
+        findings: [{ kind: "fehlt", note: `in beiden Fassungen gestört: Kursseite ${KURSE}/2` }],
+      },
+    ]);
   });
 
   it.each([
@@ -161,12 +201,14 @@ describe("Abruf mit Kursseiten und Mitschnitt (Plan 0104, E11)", () => {
     ["ein Kandidat", { [FRANKENKIDS_API]: events("Krabbeln im Haus") }, ["kandidaten"], "anders"],
     ["der Sammelkalender ist gestört", { [FRANKENKIDS_API]: "{" }, ["kandidaten"], "anders"],
     ["die Seite selbst ist weg", { [API]: undefined }, [API], "fehlt"],
+    ["eine gemerkte Preisseite", { [PREISE]: `${PROSE}<p>Krabbelgruppe: 95 €</p>` }, [FACT], "anders"],
+    ["eine gemerkte Preisseite ist weg", { [PREISE]: undefined }, [FACT], "fehlt"],
   ])("ändert sich nur das, ist genau diese Einheit nicht gleich: %s", async (_, change, pages, kind) => {
     serve(ANSWERS);
     const old = await read();
     serve(Object.fromEntries(Object.entries({ ...ANSWERS, ...change }).flatMap(([k, v]) => (v ? [[k, v]] : []))));
     const { units } = diffInputs(old, await read());
-    const names = pages.map((p) => (p === "kandidaten" ? p : `seite:${p}`));
+    const names = pages.map((p) => (p.startsWith("https:") ? `seite:${p}` : p));
     expect(units.map((u) => [plain(u.unit), u.kind])).toEqual(names.map((n) => [n, kind]));
   });
 });

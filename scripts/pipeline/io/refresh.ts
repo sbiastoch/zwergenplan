@@ -28,9 +28,10 @@ import {
   summarize,
   type UnitReading,
   unconfirmedCollapse,
+  unitsToday,
 } from "../lib/refresh.ts";
 import type { ExpandWindow } from "../lib/schedule.ts";
-import { KANDIDATEN, type UnitDef, unitExcerpt, unitsOf } from "../lib/units.ts";
+import { type UnitDef, unitExcerpt, unitsOf } from "../lib/units.ts";
 import { RAW_DIR, readRaw, writeRaw } from "./files.ts";
 
 export interface RefreshOptions {
@@ -236,11 +237,7 @@ export async function refreshProvider(o: RefreshOptions): Promise<RefreshOutcome
   /** Steht jetzt die Lage eines Orts fest, erscheint etwas, auch wenn keine Seite zu lesen war */
   const hasNews = (last?.places ?? []).some((p) => !p.geo && news.ready.has(p.id));
   const prevUnits: Readonly<Record<string, UnitState>> = withMoves(lastUnits, news);
-  // `kandidaten` gibt es, wenn er nur über Kandidaten läuft, Kandidaten hat oder der Vorzustand sie hat (E1)
-  const hadKandidaten = prevUnits[KANDIDATEN] !== undefined;
-  const units = o.fetched.units.filter(
-    (u) => u.id !== KANDIDATEN || o.fetched.via === "kandidaten" || u.candidates.length > 0 || hadKandidaten,
-  );
+  const units = unitsToday(o.fetched, prevUnits);
   const defs = new Map(unitsOf(o.provider, { candidates: true, hadKandidaten: true }).map((d) => [d.id, d] as const));
   const ids = new Set(units.map((u) => u.id));
   // Geänderte URL (E1): Die verwaisten Einheiten bleiben, bis jede Seite eine Einheit mit `inputHash` hat; bis dahin wird

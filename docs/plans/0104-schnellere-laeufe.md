@@ -217,23 +217,27 @@ nachtlauf:
 
 Ablauf im neuen Modus `vergleich` von `nightly.yml`, je Netz in seiner Spur:
 
-1. `pipeline fetch --netz <netz> --details --mitschnitt <ordner>` mit dem Code des Branches. `--mitschnitt` legt jede gelungene Antwort (HTTP je Sprung einer Weiterleitung, Browser je Seite) im Runner ab; liegt sie schon da, kommt sie von dort, ohne Anfrage und ohne Warten. `--details` holt die Kursseiten so, wie der Nachtlauf es beim Lesen tut.
+1. `pipeline fetch --netz <netz> --details --mitschnitt <ordner>` mit dem Code des Branches. `--mitschnitt` legt jede gelungene Antwort (HTTP je Sprung einer Weiterleitung, Browser je Seite, geblätterte Listen ganz oder gar nicht) im Runner ab; liegt sie schon da, kommt sie von dort, ohne Anfrage und ohne Warten. Sperrseiten eines Bot-Schutzes zählen auch mit HTTP 200 nicht als gelungen. `--details` holt die Kursseiten so, wie der Nachtlauf es beim Lesen tut, und die gemerkten Seiten des Schritts „Lücken“ (`factPages`, ADR 0065).
 2. Derselbe Abruf mit dem Code von `main` in einem zweiten Arbeitsbaum (eigenes `pnpm install`) und demselben Mitschnitt. Beide sehen so dieselben Seiten, und die Hosts bekommen keine doppelte Last.
-   - *Schlüssel des Mitschnitts:* Methode, Adresse, Header, Body und die Prüfsumme der Datei, die abruft (`io/http.ts` bzw. `io/browser.ts`). Ändert der Branch die Anfrage oder das Rendern, passt der Schlüssel nicht, und `main` holt selbst. Sonst bekäme der alte Code die Antwort auf die neue Anfrage, und das Ergebnis hieße fälschlich `gleich`.
+   - *Schlüssel des Mitschnitts:* Methode, Adresse, Header, Body, Zeitlimit und Zahl der Versuche, dazu die Prüfsumme des Codes, der abruft: bei HTTP `io/http.ts`; bei einer Seite im Browser `io/browser.ts`, `io/browser-turn.ts` und `pnpm-lock.yaml` (Playwright und Chromium); bei einer geblätterten Liste auch alles, was diese Dateien laden, denn dort entscheidet viel Code, welcher Knopf dran ist. `io/recording.ts` zählt immer mit. Die Frist des Laufs (`until`) steht nicht darin: Sie ist eine Uhrzeit, und der Mitschnitt träfe nie. Ändert der Branch die Anfrage oder das Rendern, passt der Schlüssel nicht, und `main` holt selbst. Sonst bekäme der alte Code die Antwort auf die neue Anfrage, und das Ergebnis hieße fälschlich `gleich`.
    - Holt `main` selbst, fragt er die Hosts ein zweites Mal, nacheinander und im selben Abstand. Hat sich eine Seite dazwischen geändert, heißt sie `anders` und wird gelesen: mehr Aufwand, kein übersehener Verlust.
-3. `pipeline abruf-vergleich <alt> <neu>` stellt die beiden `einheiten.json` gegenüber und ordnet jede Einheit ein: `gleich`; `mehr` (alle alten Zeilen stehen noch da, neue kamen dazu); `anders` (alte Zeilen fehlen oder lauten anders); `fehlt` (nur auf einer Seite vorhanden oder gestört).
-4. Gibt es `mehr`, `anders` oder `fehlt`, folgt im selben Job der Schattenlauf nur für diese Anbieter: `nightly --dry-run --only <ids>` mit demselben Mitschnitt, dazu `--neu-lesen <ids mit „anders“>`. Das ID-Gate läuft mit und zählt wie bisher.
+   - Antwortet ein Host mit HTTP 429, fragen ihn die folgenden Abrufe des Jobs nicht mehr (ADR 0060, Punkt 4). Was dort noch fehlt, heißt gestört, nie `gleich`.
+3. `pipeline abruf-vergleich <alt> <neu>` stellt die beiden `einheiten.json` gegenüber und ordnet jede Einheit ein: `gleich`; `mehr` (alle alten Zeilen stehen noch da, neue kamen dazu); `anders` (alte Zeilen fehlen oder lauten anders); `fehlt` (nur auf einer Seite vorhanden oder gestört). Ein gestörter Sammelkalender zählt nur bei Anbietern, bei denen ihn auch der Nachtlauf zählt, und steht einmal im Kopf des Berichts.
+4. Gibt es `mehr`, `anders` oder `fehlt`, folgt im selben Job der Schattenlauf nur für diese Anbieter: `nightly --dry-run --only <ids>` mit demselben Mitschnitt, dazu `--neu-lesen <ids mit „anders“>`. Eine gemerkte Seite, die `anders` ist, zählt dafür nicht: Der Leser sieht sie nie, und der Schritt „Lücken“ prüft seine Belege selbst. Das ID-Gate läuft mit und zählt wie bisher.
 
 Bericht im Job-Summary, das Ergebnis kommt in den Commit der Umstellung. Live gilt dieselbe Liste: `neu_lesen` nur für die Anbieter mit `anders`.
+
+Nicht im Vergleich sind Seiten, die der Schritt „Lücken“ neu sucht, denn ihre Adressen wählt das Modell. Der Bericht sagt das immer dazu.
 
 **Wann der Vergleich genügt und wann nicht:**
 
 | Änderung | Prüfung vor `main` |
 |---|---|
-| Abruf und Aufbereitung: `io/http.ts`, `io/browser.ts`, `io/robots.ts`, `io/fetch-inputs.ts`, `lib/list-pages.ts`, `lib/next-page.ts`, `lib/html-extract.ts`, `lib/normalize.ts`, `lib/ical.ts`, `lib/redirect.ts`, `lib/sources/`, Auswahl der Kursseiten in `lib/details.ts`, auch wenn `INPUT_EPOCH` steigt | Vergleich, dann Schattenlauf nur für geänderte Einheiten |
+| Abruf und Aufbereitung: `io/http.ts`, `io/browser.ts`, `io/robots.ts`, `io/fetch-inputs.ts`, `lib/list-pages.ts`, `lib/next-page.ts`, `lib/html-extract.ts`, `lib/normalize.ts`, `lib/ical.ts`, `lib/redirect.ts`, `lib/shared-hosts.ts`, `lib/sources/`, gemerkte Seiten (`io/fact-pages.ts`), Auswahl der Kursseiten in `lib/details.ts`, auch wenn `INPUT_EPOCH` steigt | Vergleich, dann Schattenlauf nur für geänderte Einheiten |
 | Prompt, Antwortschema, Modell, Effort | Schattenlauf mit `--neu-lesen alle` wie bisher, aber je Netz parallel in Actions |
 | Nachricht an das Modell (`message.ts`), Teilung (`split.ts`, `PART_MAX_CHARS`), der Satz vor den Kursseiten | wie beim Prompt: Der Seitentext bleibt gleich, das Modell sieht trotzdem etwas anderes |
 | Verarbeitung der Antworten (`compose.ts`, `schedule.ts`, `stated-start.ts`, Belege) | nicht der Vergleich, sondern `pipeline nachspielen` und die Eval-Fälle |
+| außerhalb der Pipeline, aber mit Wirkung auf sie: `src/domain/`, `nightly.yml`, `nightly-netz.yml`, `discover.yml`, `.nvmrc` | im Zweifel wie beim Prompt; der Bericht nennt die Dateien, der Lauf warnt |
 | mehreres davon | die strengere Zeile |
 
 Im Zweifel gilt die strengere Zeile. Die Zuordnung prüft ein Test: Jede Datei unter `scripts/pipeline/`, die in den Seitentext eingeht, steht in genau einer Zeile; eine neue Datei ohne Zeile gilt als „wie beim Prompt“.
@@ -283,7 +287,7 @@ Im Zweifel gilt die strengere Zeile. Die Zuordnung prüft ein Test: Jede Datei u
 | 2 | `.github/workflows/ci.yml`, `scripts/lib/ci-workflow.test.ts`; `CLAUDE.md` (das Beispiel `--shard=1/2` für WebKit wird `1/3`) |
 | 3 | `nightly.yml`, `discover.yml`, `.github/workflows/fahrplan.yml` und ihre Tests (`scripts/lib/timetable-workflow.test.ts`); `scripts/pipeline/io/publish.ts`, `io/discover-git.ts`, `io/geocode.ts`, `io/http.ts`, `io/site-crawl.ts`, `io/fetch-inputs.ts`, `io/nightly.ts`, `io/admission-step.ts` und der Schritt des ID-Gates, `cli.ts`; neues Modul `shared-hosts.ts` unter `scripts/pipeline/lib/` (Faktor je Host und Zahl der Netze, rein); `docs/architecture.md` (Punkte „Nachtlauf“ und „Entdecken“), Skill (Sperre, Probeläufe); neues ADR |
 | 4 | `discover.yml` und Test; `scripts/pipeline/lib/cost.ts`, `scripts/pipeline/lib/pflege.ts`, `scripts/pipeline/io/pflege.ts`, `scripts/pipeline/cli.ts`; `docs/architecture.md` (Punkte „Pflege trocken“ und „Pflege live“: 240 Minuten), Skill; Nachtrag zu ADR 0063 |
-| 5 | `nightly.yml` und `nightly-netz.yml`; `io/http.ts`, `io/browser.ts`, `cli.ts`; neue Module `recording.ts` unter `scripts/pipeline/io/` (Mitschnitt) und `input-diff.ts` unter `scripts/pipeline/lib/` (Vergleich, rein); Skill, Abschnitt 5; Nachtrag zu ADR 0041, Punkt 9; letzter Satz des Punkts „Fundstellen“ in `docs/architecture.md` |
+| 5 | `nightly.yml` und `nightly-netz.yml` mit `scripts/lib/nightly-workflow.test.ts`; `io/http.ts`, `io/browser.ts`, `io/detail-fetcher.ts`, `io/fetch-inputs.ts` (Kandidaten in der Reihenfolge des Plans), `io/page-search-step.ts`, `io/nightly.ts`, `io/refresh.ts`, `lib/refresh.ts` (Regel für Sammelkalender, gemeinsam mit dem Vergleich), `lib/fetch.ts`, `cli.ts`; neue Module `recording.ts` (Mitschnitt) und `fetch-details.ts` (Kursseiten ohne Modell) unter `scripts/pipeline/io/`, `input-diff.ts` (Vergleich, rein) und `change-checks.ts` (Tabelle aus E11, rein) unter `scripts/pipeline/lib/`; Skill, Abschnitt 5; Nachtrag zu ADR 0041, Punkt 9, erst nach der Eichung; letzter Satz des Punkts „Fundstellen“ in `docs/architecture.md` |
 | 6 | `scripts/pipeline/io/fetch-inputs.ts`, `scripts/pipeline/io/nightly.ts`, `scripts/pipeline/io/http.ts`; `docs/architecture.md` (Punkt „Nachtlauf“) |
 | 7 | `scripts/lib/change-class.ts`, `scripts/lib/ci-scope.ts`, `scripts/lib/ci-gates.ts` mit Tests, `.github/workflows/ci.yml`, `.dependency-cruiser.cjs`, `CLAUDE.md`; neues ADR (ändert ADR 0021 Nr. 10, ADR 0023 Nr. 7, ADR 0045 Punkt 6) |
 
@@ -324,7 +328,7 @@ Jede Stufe geht für sich live. Es gilt `pnpm verify` und `/arch-review`; E2E lo
 
 1. Mitschnitt in `io/http.ts` und `io/browser.ts`, dann `--details`, dann `abruf-vergleich`, dann der Modus im Workflow.
 2. Eichung, bevor der Vergleich einen Schattenlauf ersetzt:
-   - (a) Ein Branch ohne Änderung am Abruf ergibt über alle Netze nur `gleich`.
+   - (a) Ein Branch ohne Änderung am Abruf ergibt über alle Netze nur `gleich` oder „in beiden Fassungen gestört“.
    - (b) Eine absichtliche Änderung an `html-extract.ts` ergibt genau die erwarteten Einheiten.
    - (c) Eine absichtliche Änderung an einem Header und eine an der Wartezeit in `io/browser.ts` kommen nicht aus dem Mitschnitt: `main` fragt selbst an, und Seiten, die darauf reagieren, sind nicht `gleich`.
    - (d) Die nächste echte Änderung am Abruf bekommt beides, Vergleich und vollen Schattenlauf. Der volle findet keinen Verlust außerhalb der gemeldeten Einheiten, den nicht auch ein zweiter Lauf ohne Änderung zeigt.
@@ -360,7 +364,7 @@ Test-first, je Stufe:
   - Ein Kandidat, dessen Beweis fehlt, wird noch einmal geholt, wenn er an der Reihe ist, sonst nicht. Kommt er nicht mehr dran, geht es weiter; antwortet seine Seite nur vorübergehend nicht, bleibt er offen, verlangt aber keine Etappe.
   - Ein Host, der von der ersten Anfrage an abwehrt, steht in `beendet`, außer er bediente eine andere Website.
   - Budget, Zeitlimit und `BUDGET_PFLEGE` passen zusammen.
-- **5:** Zweiter Abruf mit Mitschnitt stellt keine Anfrage und liefert denselben Text; fehlt eine Adresse, holt er sie. Anderer Header, Body oder andere Prüfsumme der abrufenden Datei: eigene Anfrage. Ein gescheiterter Abruf wird nicht mitgeschnitten. Jede der vier Klassen an einem Beispiel, auch eine Änderung nur auf einer Kursseite. Fehler auf einer Seite wird nie `gleich`. Jede Datei, die in den Seitentext eingeht, hat eine Zeile in der Tabelle.
+- **5:** Zweiter Abruf mit Mitschnitt stellt keine Anfrage und liefert denselben Text; fehlt eine Adresse, holt er sie. Anderer Header, Body oder andere Prüfsumme der abrufenden Datei: eigene Anfrage. Ein gescheiterter Abruf wird nicht mitgeschnitten, eine Sperrseite mit HTTP 200 auch nicht. Nach einer 429 fragt der nächste Prozess den Host nicht mehr. Jede der vier Klassen an einem Beispiel, auch eine Änderung nur auf einer Kursseite und nur auf einer gemerkten Preisseite. Ein gestörter Sammelkalender macht nur die Anbieter zu `fehlt`, die an ihm hängen. Fehler auf einer Seite wird nie `gleich`. Jede Datei, die in den Seitentext eingeht, hat eine Zeile in der Tabelle.
 - **6:** Ein Host mit 60 s Abstand hält kein Lesen der übrigen auf (gestellte Uhr). Ergebnis und Reihenfolge der angehängten Seiten bleiben gleich. Nach der Halbzeit wird keine Liste mehr begonnen, Kursseiten schon.
 - **7:** Jede Datei der Positivliste einzeln und zusammen mit Daten ergibt den Pipeline-Weg. Zusammen mit je einer Datei aus `src/`, `schema/`, `tests/fixtures/`, `package.json` oder `scripts/lib/share-pages.ts` ergibt sie die volle Suite. `gates` wird rot, wenn `scope` den Weg fälschlich meldet, und bei roter Messung. Die Architekturregel wird rot, wenn `build-data.ts` ein Modul der Pipeline importiert.
 

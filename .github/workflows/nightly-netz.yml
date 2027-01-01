@@ -40,9 +40,10 @@ env:
 
 jobs:
   # Gilt der ganzen Website und steht nur im Issue von vgn. Der Job läuft trotzdem je Netz: Nach einem übersprungenen
-  # ließe GitHub jeden späteren Job aus, der kein `!cancelled()` oder `always()` trägt
+  # ließe GitHub jeden späteren Job aus, der kein `!cancelled()` oder `always()` trägt. Im Modus `vergleich` folgt keiner
   messung:
     name: Messung
+    if: inputs.modus != 'vergleich'
     runs-on: ubuntu-latest
     timeout-minutes: 2
     permissions:
@@ -380,6 +381,18 @@ jobs:
         run: |
           git grep -qF 'mitschnitt: {' origin/main -- scripts/pipeline/cli.ts || { echo "::error::main kennt den Mitschnitt noch nicht. Der Vergleich geht erst, wenn Plan 0104, Stufe 5 auf main ist"; exit 1; }
           git merge-base --is-ancestor origin/main HEAD || echo "::warning::Der Branch baut nicht auf dem neuesten main auf. Was main seitdem änderte, steht mit im Vergleich"
+      # Ein Timeout nach Stunden verwürfe alles. 40 Minuten wie im Job `nachtlauf`. Der Abruf davor darf so lange dauern wie
+      # ein ganzer Nachtlauf (`DEFAULT_BUDGET_MIN`); der von main kommt fast ganz aus dem Mitschnitt
+      - name: Passt das Zeitbudget?
+        env:
+          RUN_BUDGET_MIN: ${{ inputs.budget_min }}
+          TIMEOUT: "350" # wie `timeout-minutes` oben, ein Test vergleicht beide
+          FETCH_MIN: "130"
+        run: |
+          [[ "${RUN_BUDGET_MIN:-130}" =~ ^[0-9]+$ ]] || { echo "::error::budget_min muss eine Zahl sein"; exit 1; }
+          if (( FETCH_MIN + ${RUN_BUDGET_MIN:-130} + 40 > TIMEOUT )); then
+            echo "::error::budget_min (${RUN_BUDGET_MIN:-130}) + 40 + Abruf ($FETCH_MIN) > Zeitlimit des Jobs ($TIMEOUT)"; exit 1
+          fi
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
@@ -452,13 +465,16 @@ jobs:
         env:
           RUN_DIR: ${{ steps.nightly.outputs.run_dir }}
         run: |
-          jq -e '.abort == null and .brake == null and .budgetHit == false and .build.written != null' "$RUN_DIR/nightly.json" > /dev/null \
-            || { echo "::error::Der Schattenlauf endete vorzeitig (Limit, Bremse, Zeitbudget oder Build). Über die übrigen Anbieter sagt er nichts"; exit 1; }
+          jq -e '.abort == null and .stepAbort == null and .brake == null and .budgetHit == false and .errors == null and .build.written != null' "$RUN_DIR/nightly.json" > /dev/null \
+            || { echo "::error::Der Schattenlauf ist nicht vollständig (Limit, Bremse, Zeitbudget, Fehler im Lauf oder Build). Über die übrigen Anbieter sagt er nichts"; exit 1; }
       - name: Berichte sichern
         if: always()
         timeout-minutes: 5
         uses: actions/upload-artifact@v4
         with:
           name: vergleich-${{ github.run_id }}-${{ inputs.netz }}
-          path: runs/
+          # ohne die Seiten, die der Schattenlauf las: Die Berichte brauchen sie nicht
+          path: |
+            runs/
+            !runs/*/fetch/**
           retention-days: 14

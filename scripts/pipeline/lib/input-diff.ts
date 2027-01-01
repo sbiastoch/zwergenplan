@@ -9,6 +9,9 @@ import { z } from "zod";
 import type { DetailPages } from "./details.ts";
 import type { FetchedProvider } from "./fetch.ts";
 import { lineKeys, packKeys } from "./lines.ts";
+import type { FactFetch } from "./page-search.ts";
+import type { ProviderRaw } from "./raw.ts";
+import { adapterFailure, unitsToday } from "./refresh.ts";
 import { KANDIDATEN } from "./units.ts";
 
 const Text = z.object({
@@ -37,19 +40,35 @@ type InputUnit = z.infer<typeof InputUnit>;
 
 /**
  * `einheiten.json` von `fetch --details`: je Anbieter und Einheit. Enthält alles aus `UnitTexts` (`lib/fetch.ts`), dazu
- * auch gescheiterte und leere Einheiten
+ * auch gescheiterte und leere Einheiten und die gemerkten Seiten (`FACTS`)
  */
 export const InputFile = z.record(z.string(), z.record(z.string(), InputUnit));
 export type InputFile = z.infer<typeof InputFile>;
 
+/** `sammelkalender.json` daneben: Kalender mit Ausfall oder Teilausfall, mit Grund */
+export const Calendars = z.record(z.string(), z.string());
+type Calendars = z.infer<typeof Calendars>;
+
+/**
+ * Seiten außerhalb des Katalogs, auf denen Belege für Ergänzungen stehen (`factPages`, ADR 0065). Der Leser sieht sie
+ * nie, aber der Schritt „Lücken“ prüft jede Nacht, ob die Belege noch dastehen. Hier sind sie eigene Einheiten
+ */
+const FACTS = "gemerkte Seite ";
+
 const withKeys = (text: string): Text => ({ text, keys: packKeys(lineKeys(text.split("\n"))) });
+
+/** Was der Nachtlauf von einem Anbieter vor dem Lesen hat */
+type Input = Pick<FetchedProvider, "units" | "via" | "ownAdapter" | "adapterIssues" | "beilagen">;
 
 function inputUnit(
   unit: FetchedProvider["units"][number],
-  { adapterIssues, beilagen }: Pick<FetchedProvider, "adapterIssues" | "beilagen">,
+  fetched: Input,
   linked: DetailPages | undefined,
+  prev: ProviderRaw["units"],
 ): InputUnit {
   const { status, reason, ended } = unit;
+  const isToday = unitsToday(fetched, prev).includes(unit);
+  const calendar = isToday ? adapterFailure({ unit, fetched, prev: prev[unit.id] }) : undefined;
   return {
     ...withKeys(unit.text),
     status,
@@ -62,24 +81,42 @@ function inputUnit(
       .digest("base64url"),
     disturbed: [
       ...(status === "fehler" ? [reason ?? "Fehler"] : []),
-      // Ob einer Einheit Kandidaten fehlen, weiß bei einem gestörten Kalender niemand
+      ...(calendar ? [`Sammelkalender ${calendar}`] : []),
       ...(unit.id === KANDIDATEN
-        ? Object.entries(adapterIssues).map(([source, why]) => `Sammelkalender ${source}: ${why}`)
-        : Object.entries(beilagen).flatMap(([id, b]) => (b.ok ? [] : [`Beilage ${id}: ${b.reason}`]))),
+        ? []
+        : Object.entries(fetched.beilagen).flatMap(([id, b]) => (b.ok ? [] : [`Beilage ${id}: ${b.reason}`]))),
       ...(ended?.end === "gestoert" ? [`Liste nach ${ended.pages} Seiten: ${ended.reason ?? "gestört"}`] : []),
       ...(linked?.missing ?? []).map((url) => `Kursseite ${url}`),
     ],
   };
 }
 
-export const inputFile = (
-  inputs: Readonly<Record<string, Pick<FetchedProvider, "units" | "adapterIssues" | "beilagen">>>,
-  details: Readonly<Record<string, Readonly<Record<string, DetailPages>>>>,
-): InputFile =>
+const factUnit = (r: FactFetch): InputUnit => ({
+  ...withKeys(r.ok ? r.text : ""),
+  status: r.ok ? "ok" : "fehler",
+  candidates: [],
+  ended: "",
+  details: [],
+  gone: [],
+  attached: "",
+  disturbed: r.ok ? [] : [r.reason],
+});
+
+export const inputFile = (o: {
+  inputs: Readonly<Record<string, Input>>;
+  details: Readonly<Record<string, Readonly<Record<string, DetailPages>>>>;
+  /** Vorzustand: Er sagt, welcher Kalender einen Anbieter nennt */
+  raws: Readonly<Record<string, Pick<ProviderRaw, "units">>>;
+  /** je Anbieter seine gemerkten Seiten, heute geholt */
+  facts: ReadonlyMap<string, ReadonlyArray<{ page: { url: string }; result: FactFetch }>>;
+}): InputFile =>
   Object.fromEntries(
-    Object.entries(inputs).map(([id, fetched]) => [
+    Object.entries(o.inputs).map(([id, fetched]) => [
       id,
-      Object.fromEntries(fetched.units.map((u) => [u.id, inputUnit(u, fetched, details[id]?.[u.id])])),
+      Object.fromEntries([
+        ...fetched.units.map((u) => [u.id, inputUnit(u, fetched, o.details[id]?.[u.id], o.raws[id]?.units ?? {})]),
+        ...(o.facts.get(id) ?? []).map(({ page, result }) => [FACTS + page.url, factUnit(result)]),
+      ]),
     ]),
   );
 
@@ -159,13 +196,30 @@ function detailFindings(old: InputUnit, now: InputUnit): Finding[] {
 }
 
 const SIDES = { old: "alte Fassung", now: "neue Fassung" } as const;
+/** Wo etwas gestört war */
+const disturbedIn = (inOld: boolean, inNow: boolean) =>
+  inOld && inNow ? "in beiden Fassungen gestört" : `${inOld ? SIDES.old : SIDES.now} gestört`;
+
+/** Je gestörtem Sammelkalender ein Satz. Was er gebracht hätte, weiß bei keinem Anbieter jemand */
+const calendarNotes = ({ old, now }: Record<"old" | "now", Calendars>): string[] =>
+  [...new Set([...Object.keys(old), ...Object.keys(now)])].sort().flatMap((name) => {
+    const reasons = [...new Set([old[name], now[name]])].filter((why) => why !== undefined);
+    return reasons.map((why) => {
+      const where = disturbedIn(old[name] === why, now[name] === why);
+      return `Sammelkalender ${name}, ${where}: ${why.replace(/\s+/g, " ")}`;
+    });
+  });
 
 /** Was an einer Einheit anders ist; nichts heißt gleich */
 function findingsOf(old: InputUnit | undefined, now: InputUnit | undefined): Finding[] {
   if (!old || !now) return [{ kind: "fehlt", note: `nur ${old ? SIDES.old : SIDES.now}` }];
+  if (old.status === "fehler" && now.status === "fehler") {
+    const [before, after] = [old.disturbed.join("; "), now.disturbed.join("; ")];
+    const what = before === after ? before : `alte ${before}, neue ${after}`;
+    return [{ kind: "fehlt", note: `${disturbedIn(true, true)}: ${what}` }];
+  }
   const broken = [...new Set([...old.disturbed, ...now.disturbed])].map((what): Finding => {
-    const [inOld, inNow] = [old.disturbed.includes(what), now.disturbed.includes(what)];
-    const where = inOld && inNow ? "in beiden Fassungen gestört" : `${inOld ? SIDES.old : SIDES.now} gestört`;
+    const where = disturbedIn(old.disturbed.includes(what), now.disturbed.includes(what));
     return { kind: "fehlt", note: `${where}: ${what}` };
   });
   // Ohne Text auf einer Seite ist nichts zu vergleichen
@@ -199,10 +253,12 @@ export interface InputDiff {
   reread: readonly string[];
   /** Anbieter, die es nur in der alten Fassung gibt: Der Schattenlauf der neuen kennt sie nicht */
   dropped: readonly string[];
+  /** gestörte Sammelkalender, je ein Satz */
+  calendars: readonly string[];
 }
 
-/** `old`: Abruf mit dem Code von `main`, `now`: mit dem neuen */
-export function diffInputs(old: InputFile, now: InputFile): InputDiff {
+/** `old`: Abruf mit dem Code von `main`, `now`: mit dem neuen; `calendars`: deren gestörte Sammelkalender */
+export function diffInputs(old: InputFile, now: InputFile, calendars = { old: {}, now: {} }): InputDiff {
   const counts = { gleich: 0, mehr: 0, anders: 0, fehlt: 0 };
   const units: Array<InputDiff["units"][number]> = [];
   const ids = [...new Set([...Object.keys(old), ...Object.keys(now)])].sort();
@@ -218,12 +274,15 @@ export function diffInputs(old: InputFile, now: InputFile): InputDiff {
     }
   }
   const touched = [...new Set(units.map((u) => u.provider))];
+  // Steht auf einer gemerkten Seite ein Beleg nicht mehr, fragt der Schritt „Lücken“ selbst neu; der Leser sieht sie nie
+  const isReread = (u: (typeof units)[number]) => u.kind === "anders" && !u.unit.startsWith(FACTS) && now[u.provider];
   return {
     counts,
     units,
     only: touched.filter((id) => now[id]),
-    reread: [...new Set(units.flatMap((u) => (u.kind === "anders" && now[u.provider] ? [u.provider] : [])))],
+    reread: [...new Set(units.filter(isReread).map((u) => u.provider))],
     dropped: touched.filter((id) => !now[id]),
+    calendars: calendarNotes(calendars),
   };
 }
 
@@ -240,6 +299,8 @@ export function renderInputDiff(d: InputDiff): string {
       ? `Alle ${all} Einheiten sind gleich.`
       : `${d.units.length} von ${all} Einheiten sind nicht gleich.`,
     "",
+    ...d.calendars.map((note) => `- ${note}`),
+    ...(d.calendars.length > 0 ? [""] : []),
     "| Einheiten | Zahl | Bedeutung |",
     "|---|---|---|",
     `| gleich | ${gleich} | Das Modell sähe dasselbe |`,
@@ -252,10 +313,12 @@ export function renderInputDiff(d: InputDiff): string {
   if (d.reread.length > 0) lines.push(`- davon ganz neu zu lesen: ${names(d.reread)}`);
   if (d.dropped.length > 0)
     lines.push(`- nur in der alten Fassung im Katalog, deshalb nicht im Schattenlauf: ${names(d.dropped)}`);
-  if (d.units.length > 0) lines.push("");
+  if (d.only.length + d.dropped.length > 0) lines.push("");
   for (const { provider, unit, kind, findings } of d.units) {
     lines.push(`- **${kind}** \`${provider}\`, ${unit}`);
     for (const { note, line } of findings) lines.push(`  - ${note}${line ? `: \`${line}\`` : ""}`);
   }
+  if (d.units.length > 0) lines.push("");
+  lines.push("Nicht geprüft: Seiten, die der Schritt „Lücken“ neu sucht. Die sieht nur ein Schattenlauf.");
   return `${lines.join("\n").trimEnd()}\n`;
 }

@@ -47,6 +47,7 @@ export const CHECKED_BY: Readonly<Record<Check, readonly string[]>> = {
     "io/browser.ts",
     "io/clock.ts",
     "io/detail-fetcher.ts",
+    "io/fact-pages.ts",
     "io/fetch-details.ts",
     "io/fetch-inputs.ts",
     "io/host-queue.ts",
@@ -95,23 +96,38 @@ export const CHECKED_BY: Readonly<Record<Check, readonly string[]>> = {
 };
 
 const ROOT = "scripts/pipeline/";
+/**
+ * Was außerhalb davon auf die Läufe wirkt; ohne Zeile oben, also `schattenlauf`. `pnpm-lock.yaml` fehlt: Andere Parser
+ * sieht schon der Vergleich, denn jede Fassung installiert ihre eigenen Pakete
+ */
+const OUTSIDE = [
+  "src/domain/",
+  ".github/workflows/nightly.yml",
+  ".github/workflows/nightly-netz.yml",
+  ".github/workflows/discover.yml",
+  ".nvmrc",
+];
 const covers = (entry: string, file: string) => (entry.endsWith("/") ? file.startsWith(entry) : file === entry);
 
 /** In welchen Zeilen eine Datei steht (Pfad im Repo); genau eine, oder keine */
 export const checksNaming = (path: string): Check[] =>
-  CHECKS.filter((check) => CHECKED_BY[check].some((entry) => covers(entry, path.slice(ROOT.length))));
+  path.startsWith(ROOT)
+    ? CHECKS.filter((check) => CHECKED_BY[check].some((entry) => covers(entry, path.slice(ROOT.length))))
+    : [];
 
 /** Was nicht zugeordnet ist, gilt wie eine Änderung am Prompt */
 export const checkFor = (path: string): Check => checksNaming(path)[0] ?? "schattenlauf";
 
 /** Ändert diese Datei etwas an der Pipeline? Tests und ihre Daten nicht */
 const isCode = (path: string) =>
-  path.startsWith(ROOT) && !/\.test\.ts$/.test(path) && !path.startsWith(`${ROOT}fixtures/`);
+  [ROOT, ...OUTSIDE].some((entry) => covers(entry, path)) &&
+  !/(?:\.test|\/test-fixtures)\.ts$/.test(path) &&
+  !path.startsWith(`${ROOT}fixtures/`);
 
 /** Abschnitt des Berichts: geänderte Dateien, für die der Vergleich allein nicht genügt; leer, wenn es keine gibt */
 export function renderOtherChecks(changed: readonly string[]): string {
   const files = changed.filter(isCode).sort();
-  const of = (check: Check) => files.filter((f) => checkFor(f) === check).map((f) => `\`${f.slice(ROOT.length)}\``);
+  const of = (check: Check) => files.filter((f) => checkFor(f) === check).map((f) => `\`${f}\``);
   const [full, replay] = [of("schattenlauf"), of("nachspielen")];
   if (full.length + replay.length === 0) return "";
   return [

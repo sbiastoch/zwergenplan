@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { parse } from "yaml";
+import { DEFAULT_BUDGET_MIN } from "../pipeline/io/nightly.ts";
 import { withoutGitEnv } from "./git-env.ts";
 import { tempRepo } from "./temp-repo.ts";
 
@@ -513,7 +514,7 @@ describe("nightly-netz.yml: letzte Messung der CI", () => {
     expect(messung).toMatchObject({ "timeout-minutes": 1, "continue-on-error": true });
     // Der Job läuft für jedes Netz: Nach einem übersprungenen ließe GitHub auch `veroeffentlichen` aus
     expect(messung?.if).toBe("inputs.netz == 'vgn'");
-    expect(job?.if).toBeUndefined();
+    expect(job?.if).toBe("inputs.modus != 'vergleich'");
     expect(nachtlauf).toMatchObject({
       needs: "messung",
       if: "${{ !cancelled() && inputs.modus != 'vergleich' }}",
@@ -694,9 +695,9 @@ describe("Modus vergleich (Plan 0104, E11)", () => {
     expect(steps[0]).toMatchObject({ with: { "persist-credentials": false, "fetch-depth": 0 } });
   });
 
-  it("Mitschnitt und Abrufe bleiben im Runner: Ins Artefakt kommt nur runs/", () => {
+  it("Mitschnitt und Abrufe bleiben im Runner: Ins Artefakt kommt nur runs/, ohne den Abruf des Schattenlaufs", () => {
     const uploads = steps.filter((s) => /upload-artifact|cache/.test(s.uses ?? ""));
-    expect(uploads.map((s) => s.with?.["path"])).toEqual(["runs/"]);
+    expect(uploads.map((s) => s.with?.["path"])).toEqual(["runs/\n!runs/*/fetch/**\n"]);
     const code = steps.map((s) => s.run ?? "").join("\n");
     expect(code.match(/--mitschnitt \S+/g)).toEqual(Array(3).fill('--mitschnitt "$RUNNER_TEMP/mitschnitt"'));
     for (const out of code.match(/--out \S+/g) ?? [])
@@ -731,6 +732,22 @@ describe("Modus vergleich (Plan 0104, E11)", () => {
     } finally {
       repo.remove();
     }
+  });
+
+  it("passt das Zeitbudget nicht in den Job, endet er vor dem ersten Abruf", () => {
+    const name = "Passt das Zeitbudget?";
+    const step = steps[indexOf(name)];
+    expect(indexOf(name)).toBe(2);
+    // Der Job kennt sein eigenes Zeitlimit nicht, und `fetch` nimmt sich so viel Zeit wie ein Nachtlauf
+    expect(step?.env).toEqual({
+      RUN_BUDGET_MIN: "${{ inputs.budget_min }}",
+      TIMEOUT: String(job?.["timeout-minutes"]),
+      FETCH_MIN: String(DEFAULT_BUDGET_MIN),
+    });
+    const check = (budget: string) => run(scriptOf(name), { TIMEOUT: "350", FETCH_MIN: "130", RUN_BUDGET_MIN: budget });
+    for (const fits of ["", "130", "180"]) expect(check(fits).ok, fits).toBe(true);
+    expect(check("181")).toMatchObject({ ok: false, text: expect.stringContaining("::error::budget_min (181)") });
+    expect(check("viel")).toMatchObject({ ok: false, text: expect.stringContaining("muss eine Zahl sein") });
   });
 
   it("erst der Branch, dann main in seinem eigenen Arbeitsbaum, beide mit demselben Mitschnitt", () => {
@@ -788,7 +805,14 @@ describe("Modus vergleich (Plan 0104, E11)", () => {
       return run(scriptOf("Schattenlauf vollständig?"), { RUN_DIR: dir }).ok;
     };
     expect(check(whole)).toBe(true);
-    for (const over of [{ abort: "limit" }, { brake: "tokens" }, { budgetHit: true }, { build: { errors: ["x"] } }])
+    for (const over of [
+      { abort: "limit" },
+      { stepAbort: "limit" },
+      { brake: "tokens" },
+      { budgetHit: true },
+      { errors: ["Abruf: x"] },
+      { build: { errors: ["x"] } },
+    ])
       expect(check({ ...whole, ...over }), JSON.stringify(over)).toBe(false);
     expect(check(undefined)).toBe(false);
   });

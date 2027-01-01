@@ -477,6 +477,13 @@ export function renderFetchMarkdown(input: {
 export const RESOLVE_PREFIX = "Vorab-Auflösung: ";
 
 /**
+ * So viele Anbieter bearbeitet der Nachtlauf gleichzeitig (Modellaufrufe und Kursseiten; der Abruf hat eigene Grenzen).
+ * Ein Tempo, keine Bremse, deshalb beim Setzen der Grenzen nicht verdoppelt: Mehr gleichzeitige Aufrufe belasten das
+ * Nutzungsfenster des Abos.
+ */
+export const PROVIDERS_AT_ONCE = 3;
+
+/**
  * Führt `fn` für alle Einträge aus, höchstens `total` gleichzeitig und `perKey` je Schlüssel (Host). Ergebnisse in
  * Eingabereihenfolge. Rein bis auf die Nebenläufigkeit; `fn` darf nicht werfen (Fehler als Ergebnis liefern). Mit
  * `yields` gilt `perKey` nur, solange Einträge mit anderem Schlüssel warten. Was `later` bringt, stellt sich hinten an;

@@ -172,12 +172,25 @@ export const eventUnits = (events: readonly RawEvent[], today: string) =>
   }, 0);
 
 /**
+ * Einheiten, die es heute gibt: `kandidaten` nur, wenn der Anbieter allein über Kandidaten läuft, welche hat oder der
+ * Vorzustand sie hat (E1)
+ */
+export const unitsToday = <U extends Pick<FetchedUnit, "id" | "candidates">>(
+  { units, via }: { units: readonly U[] } & Pick<FetchedProvider, "via">,
+  prevUnits: Readonly<Record<string, unknown>>,
+): U[] =>
+  units.filter(
+    (u) =>
+      u.id !== KANDIDATEN || via === "kandidaten" || u.candidates.length > 0 || prevUnits[KANDIDATEN] !== undefined,
+  );
+
+/**
  * Ausfall eines Sammelkalenders, der zur Einheit `kandidaten` beiträgt (E5: „Adapter ausgefallen, auch teilweise“).
  * Relevant sind der eigene Adapter (`coveredBy`), die Quellen der Vornacht (`sources`) und die dieses Laufs. Ohne
  * fehlende Kandidaten bemerkte das sonst niemand: Ihre Angebote fielen weg und bekämen bei der Rückkehr neue IDs
  * (Arch-Review S2, B1). Ein Anbieter nur mit Kandidaten, dessen Quellen noch unbekannt sind, hängt an jedem Adapter.
  */
-function adapterFailure(ctx: RefreshContext): string | undefined {
+export function adapterFailure(ctx: Pick<RefreshContext, "unit" | "fetched" | "prev">): string | undefined {
   if (ctx.unit.id !== KANDIDATEN) return undefined;
   const { fetched, prev } = ctx;
   const relevant = new Set<string>([

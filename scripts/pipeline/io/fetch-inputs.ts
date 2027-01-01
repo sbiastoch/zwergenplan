@@ -421,6 +421,17 @@ export async function fetchInputs(
 type Broken = Map<string, string>;
 type GiveUp = (provider: string, e: unknown) => void;
 
+/** Ausfälle der Sammelkalender bewertet die Regel je Anbieter (lib/refresh.ts), nicht der Abruf (Arch-Review S2, B1) */
+export function adapterIssuesOf(adapters: FetchResult["adapters"]): FetchedProvider["adapterIssues"] {
+  const issues: FetchedProvider["adapterIssues"] = {};
+  for (const [name, a] of Object.entries(adapters)) {
+    if (!isSource(name)) continue;
+    if (a.status === "fehler") issues[name] = a.reason ?? "Fehler";
+    else if (a.warnings.length > 0) issues[name] = `Teilausfall (${a.warnings.length} Warnungen): ${a.warnings[0]}`;
+  }
+  return issues;
+}
+
 /** Ergebnis der genannten Anbieter, in ihrer Reihenfolge und nicht in der, in der ihre Seiten kamen */
 function assembleResult(o: {
   providers: FetchPlan["providers"];
@@ -435,14 +446,7 @@ function assembleResult(o: {
   const providers: HashesFile = {};
   const texts: Record<string, string> = {};
   const inputs: Record<string, FetchedProvider> = {};
-  // Ausfälle der Sammelkalender bewertet die Regel je Anbieter (lib/refresh.ts), nicht der Abruf (Arch-Review S2, B1)
-  const adapterIssues: FetchedProvider["adapterIssues"] = {};
-  for (const [name, a] of Object.entries(adapters)) {
-    if (!isSource(name)) continue;
-    if (a.status === "fehler") adapterIssues[name] = a.reason ?? "Fehler";
-    else if (a.warnings.length > 0)
-      adapterIssues[name] = `Teilausfall (${a.warnings.length} Warnungen): ${a.warnings[0]}`;
-  }
+  const adapterIssues = adapterIssuesOf(adapters);
   const byId = new Map(o.catalog.map((c) => [c.id, c] as const));
   const add = (p: (typeof o.providers)[number]) => {
     const pages = o.pagesOf(p.id);

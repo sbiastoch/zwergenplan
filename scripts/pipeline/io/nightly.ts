@@ -35,7 +35,7 @@ import {
 import { type DetailPages, isUnseen, withDetails } from "../lib/details.ts";
 import { settleDisputes } from "../lib/disputed.ts";
 import type { CallRecord, ExtractKeyParts, Extractor } from "../lib/extract.ts";
-import { reasonOf, renderFetchMarkdown, runLimited, unitTexts } from "../lib/fetch.ts";
+import { PROVIDERS_AT_ONCE, reasonOf, renderFetchMarkdown, runLimited, unitTexts } from "../lib/fetch.ts";
 import { type Gaps, gapsOf } from "../lib/gaps.ts";
 import { rereadUnits } from "../lib/id-gate.ts";
 import type { Judge } from "../lib/judge.ts";
@@ -81,11 +81,6 @@ import { refreshProvider } from "./refresh.ts";
  * Nacht von `vrr` das Budget. Der Job braucht 40 Minuten mehr (`timeout` in `nightly.yml`).
  */
 export const DEFAULT_BUDGET_MIN = 130;
-/**
- * Anbieter gleichzeitig in Bearbeitung (Modellaufrufe; der Abruf hat eigene Grenzen). Ein Tempo, keine Bremse, deshalb
- * beim Setzen der Grenzen nicht verdoppelt: Mehr gleichzeitige Aufrufe belasten das Nutzungsfenster des Abos.
- */
-const CONCURRENCY = 3;
 
 export interface NightlyOptions {
   extractor: Extractor;
@@ -273,7 +268,7 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
     // Nach dem Zeitbudget gehört die Reserve des Jobs den laufenden Aufrufen und dem Build
     mayRequest: () => elapsedMin() < o.budgetMin,
   });
-  const concurrency = o.concurrency ?? CONCURRENCY;
+  const concurrency = o.concurrency ?? PROVIDERS_AT_ONCE;
   /** Anbieter ohne langsamen Host: Sie liest der Lauf schon, während er auf die übrigen wartet */
   let early: Delivery | undefined;
   let deliver = (_: Delivery) => {};

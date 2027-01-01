@@ -1,10 +1,7 @@
 import type { Provider } from "../../../src/domain/schema.ts";
 import { type DetailPages, loadDetails } from "../lib/details.ts";
-import { type FetchedProvider, runLimited } from "../lib/fetch.ts";
+import { type FetchedProvider, PROVIDERS_AT_ONCE, runLimited } from "../lib/fetch.ts";
 import { type DetailFetch, needsBrowser } from "./detail-fetcher.ts";
-
-/** So viele Anbieter zugleich wie beim Lesen im Nachtlauf */
-const LIMITS = { total: 3, perKey: 3 };
 
 /**
  * Kursseiten aller Einheiten, geholt wie im Nachtlauf beim Lesen, nur ohne Modell (`fetch --details`, Plan 0104, E11):
@@ -18,7 +15,7 @@ export async function fetchDetails(
   const out: Record<string, Record<string, DetailPages>> = {};
   await runLimited(
     catalog.flatMap((p) => (p.role === "anbieter" ? [p] : [])),
-    LIMITS,
+    { total: PROVIDERS_AT_ONCE, perKey: PROVIDERS_AT_ONCE },
     () => "alle",
     async (provider) => {
       for (const unit of inputs[provider.id]?.units ?? []) {

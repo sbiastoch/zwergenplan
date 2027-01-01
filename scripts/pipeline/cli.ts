@@ -7,12 +7,14 @@
  *                                               E3, S1.2): DIR (Standard runs/<heute>/fetch/) bekommt <id>.txt,
  *                                               hashes.json und report.md; --compare = hashes.json der Vornacht.
  *                                               --netz: nur dessen Anbieter, sonst alle. --details: dazu die Kursseiten
- *                                               wie der Nachtlauf beim Lesen und je Einheit ein Eintrag in
- *                                               einheiten.json, für `abruf-vergleich` (Plan 0104, E11).
- *                                               Kein Modell, nichts nach data/.
+ *                                               wie der Nachtlauf beim Lesen und die gemerkten Seiten des Schritts
+ *                                               „Lücken“, für `abruf-vergleich` (Plan 0104, E11): je Einheit und Seite
+ *                                               ein Eintrag in einheiten.json, gestörte Kalender in
+ *                                               sammelkalender.json. Kein Modell, nichts nach data/.
  *   --mitschnitt ORDNER                         für `fetch` und `nightly --dry-run` (Plan 0104, E11): legt jede gelungene
  *                                               Antwort in ORDNER ab, außerhalb des Repos, und nimmt sie beim nächsten
- *                                               Mal von dort, ohne Anfrage und ohne Warten. Live ein Fehler.
+ *                                               Mal von dort, ohne Anfrage und ohne Warten. Einen Host, der einem
+ *                                               früheren Lauf mit HTTP 429 antwortete, fragt er nicht. Live ein Fehler.
  *   abruf-vergleich ALT NEU [--out DIR]         Zwei Ausgaben von `fetch --details` (Ordner) mit demselben Mitschnitt: Was
  *                                               sieht das Modell mit dem neuen Code anders (Plan 0104, E11)? Je Einheit
  *                                               gleich, mehr, anders oder fehlt; Bericht abruf-vergleich.md und
@@ -180,6 +182,7 @@ import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, write
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
+import type { z } from "zod";
 import { dataPath } from "../../src/domain/data-path.ts";
 import {
   inNetwork,
@@ -217,8 +220,9 @@ import {
   extractModelOf,
   modelKey,
 } from "./io/extract.ts";
+import { factFetcher } from "./io/fact-pages.ts";
 import { fetchDetails } from "./io/fetch-details.ts";
-import { fetchInputs, fetchOutcome } from "./io/fetch-inputs.ts";
+import { adapterIssuesOf, fetchInputs, fetchOutcome } from "./io/fetch-inputs.ts";
 import {
   DISCOVER_EVAL,
   DISCOVER_URTEILE,
@@ -255,6 +259,7 @@ import { katalogBudget } from "./io/katalog-budget.ts";
 import { liveStatus } from "./io/live.ts";
 import { EFFORTS, type Effort } from "./io/llm.ts";
 import { DEFAULT_BUDGET_MIN, runBuildOnly, runNightly, startFetchDeadline } from "./io/nightly.ts";
+import { loadFactPages } from "./io/page-search-step.ts";
 import { EXPLORE_SHARE, hostsOf, pflegeArgsError, restateVerworfen, runPflege } from "./io/pflege.ts";
 import { publishNightly } from "./io/publish.ts";
 import { addQualityRow, calibrate, runQuality, type Selection, type Stop } from "./io/quality.ts";
@@ -283,7 +288,7 @@ import { compareHashes, HashesFile, renderFetchMarkdown } from "./lib/fetch.ts";
 import { gapsOf, gapsSection } from "./lib/gaps.ts";
 import { fitSummary } from "./lib/github-text.ts";
 import { renderFetchReport } from "./lib/html-extract.ts";
-import { diffInputs, InputFile, inputFile, renderInputDiff } from "./lib/input-diff.ts";
+import { Calendars, diffInputs, InputFile, inputFile, renderInputDiff } from "./lib/input-diff.ts";
 import { budgetStateMessage } from "./lib/katalog-budget.ts";
 import { AnhaengenFile, PflegeLauf, pflegeAmpel, pflegeIssue, pflegeStateMessage } from "./lib/pflege.ts";
 import {
@@ -436,9 +441,16 @@ async function fetchCmd() {
   if (values.details) {
     // wie im Nachtlauf: Kursseiten haben bis zum Ende des Zeitbudgets Zeit (Plan 0102, E4)
     setHttpDeadline(httpTimeIn(DEFAULT_BUDGET_MIN * 60_000 - (performance.now() - started)));
+    const { inputs } = result;
     const pages = detailFetcher();
-    const details = await fetchDetails(catalog, result.inputs, pages.fetch).finally(pages.close);
-    writeJson(join(out, "einheiten.json"), inputFile(result.inputs, details));
+    const details = await fetchDetails(catalog, inputs, pages.fetch).finally(pages.close);
+    const raws = readRawDir(join(ROOT, "data", "raw"));
+    const fetcher = factFetcher();
+    const source = { fetcher, keep: () => undefined };
+    const { signal } = new AbortController();
+    const facts = await loadFactPages({ raws, inputs, source, signal }).finally(fetcher.close);
+    writeJson(join(out, "einheiten.json"), inputFile({ inputs, details, raws, facts }));
+    writeJson(join(out, "sammelkalender.json"), adapterIssuesOf(result.adapters));
   }
   for (const [id, text] of Object.entries(result.texts)) writeFileSync(join(out, `${id}.txt`), `${text}\n`);
   writeJson(join(out, "hashes.json"), result.providers);
@@ -459,18 +471,23 @@ async function fetchCmd() {
 }
 
 /** Was `fetch --details` in diesen Ordner schrieb */
-function readInputs(dir: string): InputFile {
-  const file = join(dir, "einheiten.json");
-  const parsed = existsSync(file) ? InputFile.safeParse(readJson(file)) : undefined;
+function readInputs(dir: string) {
+  const read = <T>(schema: z.ZodType<T>, name: string): T => {
+    const file = join(dir, name);
+    const parsed = existsSync(file) ? schema.safeParse(readJson(file)) : undefined;
+    if (!parsed?.success) fail(`${file} fehlt oder passt nicht zum Format von \`fetch --details\``);
+    return parsed.data;
+  };
+  const units = read(InputFile, "einheiten.json");
   // Zwei leere Abrufe hießen sonst „alles gleich“
-  if (!parsed?.success || Object.keys(parsed.data).length === 0)
-    fail(`${file} fehlt, ist leer oder passt nicht zum Format von \`fetch --details\``);
-  return parsed.data;
+  if (Object.keys(units).length === 0) fail(`${dir}: kein Anbieter abgerufen`);
+  return { units, calendars: read(Calendars, "sammelkalender.json") };
 }
 
 /** Abrufvergleich (Plan 0104, E11): `alt` mit dem Code von `main`, `neu` mit dem dieses Stands */
 function abrufVergleichCmd(alt: string, neu: string) {
-  const diff = diffInputs(readInputs(alt), readInputs(neu));
+  const [old, now] = [readInputs(alt), readInputs(neu)];
+  const diff = diffInputs(old.units, now.units, { old: old.calendars, now: now.calendars });
   const out = values.out ?? neu;
   const base = resolveBase(ROOT, undefined);
   const others =
@@ -486,6 +503,8 @@ function abrufVergleichCmd(alt: string, neu: string) {
   actionsOutput("only", diff.only.join(","));
   actionsOutput("neu_lesen", diff.reread.join(","));
   print(report);
+  // Der Job ist sonst grün, und niemand läse nach
+  if (others !== "") print("::warning::Der Vergleich allein genügt für diesen Stand nicht, siehe Ende des Berichts");
   print(`✓ ${out}`);
 }
 

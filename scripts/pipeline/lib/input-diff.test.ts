@@ -3,6 +3,8 @@ import type { Candidate } from "./candidate.ts";
 import { type DetailPages, loadDetails } from "./details.ts";
 import { type FetchedProvider, type FetchedUnit, type PageOutcome, UnitTexts } from "./fetch.ts";
 import { diffInputs, InputFile, inputFile, renderInputDiff } from "./input-diff.ts";
+import type { FactFetch } from "./page-search.ts";
+import type { UnitState } from "./raw.ts";
 import { KANDIDATEN } from "./units.ts";
 
 const LIST = "https://example.org/kurse";
@@ -39,19 +41,34 @@ const kandidaten = (...candidates: Candidate[]): FetchedUnit => ({
   text: [`## Kandidaten (${candidates.length})`, ...candidates.map((c) => c.title)].join("\n"),
 });
 
-type Side = Partial<Pick<FetchedProvider, "adapterIssues" | "beilagen">> & {
+type Side = Partial<Pick<FetchedProvider, "adapterIssues" | "beilagen" | "via" | "ownAdapter">> & {
   units?: FetchedUnit[];
   details?: DetailPages;
+  /** Quellen der Einheit `kandidaten` im Vorzustand; ohne gab es sie dort nicht */
+  sources?: UnitState["sources"];
+  /** gemerkte Seiten des Schritts „Lücken“; eine Zahl ist ein Fehlerstatus */
+  facts?: Record<string, string | number>;
 };
+const fact = (url: string, page: string | number): { page: { url: string }; result: FactFetch } => ({
+  page: { url },
+  result:
+    typeof page === "string"
+      ? { ok: true, url, kind: "html", text: page, links: [] }
+      : { ok: false, url, reason: `HTTP ${page}`, klasse: "voruebergehend" },
+});
 /** Abruf eines Anbieters, wie `fetch --details` ihn schreibt und `abruf-vergleich` ihn liest */
-const side = ({ units = [seite(), none], details, ...over }: Side = {}): InputFile =>
+const side = ({ units = [seite(), none], details, sources, facts = {}, ...over }: Side = {}): InputFile =>
   InputFile.parse(
     JSON.parse(
       JSON.stringify(
-        inputFile(
-          { verein: { units, adapterIssues: {}, beilagen: {}, ...over } },
-          details ? { verein: { [SEITE]: details } } : {},
-        ),
+        inputFile({
+          inputs: { verein: { units, via: "seiten", adapterIssues: {}, beilagen: {}, ...over } },
+          details: details ? { verein: { [SEITE]: details } } : {},
+          raws: sources
+            ? { verein: { units: { [KANDIDATEN]: { events: [], status: "ok", checkedAt: "2027-01-03", sources } } } }
+            : {},
+          facts: new Map([["verein", Object.entries(facts).map(([url, page]) => fact(url, page))]]),
+        }),
       ),
     ),
   );
@@ -92,6 +109,7 @@ describe("diffInputs (Plan 0104, E11)", () => {
       only: [],
       reread: [],
       dropped: [],
+      calendars: [],
     });
     expect(renderInputDiff(d)).toContain("Alle 1 Einheiten sind gleich.");
   });
@@ -150,6 +168,13 @@ describe("diffInputs (Plan 0104, E11)", () => {
     expect(notesOf(broken, side())).toEqual(["fehlt: alte Fassung gestört: HTTP 503"]);
     expect(notesOf(broken, broken)).toEqual(["fehlt: in beiden Fassungen gestört: HTTP 503"]);
     expect(diffInputs(broken, broken)).toMatchObject({ only: ["verein"], reread: [] });
+    // auch mit verschiedenen Gründen ein Befund, damit die Eichung ihn erkennt
+    const late = side({
+      units: [seite({ status: "fehler", reason: "Zeitüberschreitung", text: "", pages: [] }), none],
+    });
+    expect(notesOf(late, broken)).toEqual([
+      "fehlt: in beiden Fassungen gestört: alte Zeitüberschreitung, neue HTTP 503",
+    ]);
   });
 
   it("fehlt: auch eine gestörte Beilage, Liste oder Kursseite und ein gestörter Sammelkalender", async () => {
@@ -164,7 +189,7 @@ describe("diffInputs (Plan 0104, E11)", () => {
         "Liste nach 2 Seiten: Seite 3: HTTP 500",
       ],
       [{ details: await details({ [D1]: 503 }) }, `Kursseite ${D1}`],
-      [{ adapterIssues: { evtermine: "Teilausfall" } }, "Sammelkalender evtermine: Teilausfall"],
+      [{ adapterIssues: { evtermine: "Teilausfall" }, via: "kandidaten" }, "Sammelkalender evtermine: Teilausfall"],
     ];
     for (const [one, what] of cases)
       expect(notesOf(side(one), side(one))).toEqual([`fehlt: in beiden Fassungen gestört: ${what}`]);
@@ -220,6 +245,63 @@ describe("Kursseiten und Kandidaten (Plan 0104, E11)", () => {
     expect(kindOf(of(a), side())).toEqual(["anders"]);
     const moved = { ...a, geo: { lat: 49.45, lon: 11.08 } };
     expect(notesOf(of(a), of(moved))).toEqual(["anders: ein Kandidat fehlt oder ist anders"]);
+  });
+});
+
+describe("gestörter Sammelkalender: Er zählt nur, wo ihn auch der Nachtlauf zählt (Plan 0104, E11)", () => {
+  const adapterIssues = { evtermine: "HTTP 503" };
+  const a = candidate("Krabbeln");
+
+  it.each<[string, Side, string[]]>([
+    ["ein Anbieter mit eigenen Seiten, den kein Kalender nennt", {}, []],
+    ["er läuft nur über Kandidaten", { via: "kandidaten" }, ["fehlt"]],
+    ["gerade dieser Kalender nennt ihn", { units: [seite(), kandidaten(a)] }, ["fehlt"]],
+    ["in der Nacht davor nannte er ihn", { sources: ["evtermine"] }, ["fehlt"]],
+    ["ihn nennt nur ein anderer", { sources: ["frankenkids"] }, []],
+  ])("%s", (_, over, kinds) => {
+    const broken = side({ ...over, adapterIssues });
+    expect(kindOf(broken, broken)).toEqual(kinds);
+  });
+
+  it("verschwanden dabei Kandidaten, steht es auch beim Anbieter", () => {
+    expect(kindOf(side({ units: [seite(), kandidaten(a)] }), side({ adapterIssues }))).toEqual(["anders"]);
+  });
+
+  it("der Bericht nennt ihn einmal im Kopf, auch wenn sonst alles gleich ist", () => {
+    const report = (old: object, now: object) =>
+      renderInputDiff(diffInputs(side({ adapterIssues }), side({ adapterIssues }), { old, now }));
+    const both = report(adapterIssues, adapterIssues);
+    expect(both.match(/evtermine/g)).toHaveLength(1);
+    expect(both).toContain("Sammelkalender evtermine, in beiden Fassungen gestört: HTTP 503");
+    expect(both.indexOf("evtermine")).toBeLessThan(both.indexOf("| Einheiten |"));
+    expect(report({}, adapterIssues)).toContain("Sammelkalender evtermine, neue Fassung gestört: HTTP 503");
+    expect(report(adapterIssues, { evtermine: "HTTP 500" })).toContain("neue Fassung gestört: HTTP 500");
+    expect(report({}, {})).not.toContain("Sammelkalender");
+    const long = { evtermine: "Teilausfall\n  (2 Warnungen)" };
+    expect(report(long, long)).toContain("in beiden Fassungen gestört: Teilausfall (2 Warnungen)\n");
+  });
+});
+
+describe("gemerkte Seiten des Schritts „Lücken“ (Plan 0104, E11; ADR 0065, Punkt 3)", () => {
+  const PREISE = "https://example.org/preise";
+  const of = (page?: string | number) => side(page === undefined ? {} : { facts: { [PREISE]: page } });
+
+  it("ändert sich nur der Text einer Preisseite, braucht der Anbieter den Schattenlauf, aber keine neue Lesung", () => {
+    const d = diffInputs(of("Kurs: 90 €"), of("Kurs: 95 €"));
+    expect(d).toMatchObject({ counts: { gleich: 1, anders: 1 }, only: ["verein"], reread: [] });
+    expect(renderInputDiff(d)).toContain(`- **anders** \`verein\`, gemerkte Seite ${PREISE}`);
+    expect(diffInputs(of("Kurs: 90 €"), of("Kurs: 90 €"))).toMatchObject({ counts: { gleich: 2 }, only: [] });
+  });
+
+  it("gestört oder nur in einer Fassung gemerkt: nie gleich", () => {
+    expect(notesOf(of("Kurs: 90 €"), of(503))).toEqual(["fehlt: neue Fassung gestört: HTTP 503"]);
+    expect(notesOf(of(503), of(503))).toEqual(["fehlt: in beiden Fassungen gestört: HTTP 503"]);
+    expect(notesOf(of("Kurs: 90 €"), of())).toEqual(["fehlt: nur alte Fassung"]);
+  });
+
+  it("was der Schritt neu sucht, sieht der Vergleich nicht; der Bericht sagt es immer", () => {
+    for (const now of [of(), of("Kurs: 90 €")])
+      expect(renderInputDiff(diffInputs(of(), now))).toMatch(/[^\n]\n\nNicht geprüft: [^\n]+\n$/);
   });
 });
 
