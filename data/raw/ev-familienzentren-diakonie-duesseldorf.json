@@ -75,7 +75,7 @@
    "inputHash": "0a2266ac263b5676e5e4ce00662695870ca6fc17a9277d6a92c4d3f018238760",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T14:32:53+01:00",
+   "checkedAt": "2027-01-01T19:47:27+01:00",
    "changedAt": "2027-01-01T09:31:03+01:00",
    "read": {
     "whole": "2027-01-01T14:32:53+01:00",
@@ -144,7 +144,7 @@
    "inputHash": "275d38b2ff1ca88c972963e0bc186eefcd5f7b0950f367d425a143b3b8b14d3e",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T14:32:53+01:00",
+   "checkedAt": "2027-01-01T19:47:27+01:00",
    "changedAt": "2027-01-01T09:31:03+01:00",
    "read": {
     "whole": "2027-01-01T14:32:53+01:00",
@@ -204,7 +204,7 @@
    "inputHash": "0badaf55c123d0bf4b502b2ced5e607b2d01ae3099a9aeb1f5dbc52a1895d6dd",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T14:32:53+01:00",
+   "checkedAt": "2027-01-01T19:47:27+01:00",
    "changedAt": "2027-01-01T09:31:03+01:00",
    "read": {
     "whole": "2027-01-01T14:32:53+01:00",
@@ -554,6 +554,71 @@
      "vorbei": "22-24"
     },
     "doubts": 2
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
+  },
+  "seite:https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-unterrath-lichtenbroich/veranstaltungen-fz-unterrath-lichtenbroich": {
+   "events": [
+    {
+     "providerId": "ev-familienzentren-diakonie-duesseldorf",
+     "venueId": "ev-familienzentren-diakonie-duesseldorf-evangelisches-familienzentrum-nrw-un",
+     "title": "Bewegungsspiele für Eltern und Kinder (2–4 Jahre)",
+     "summary": "Gemeinsame Bewegungsspiele für Eltern und Kinder im Alter von 2 bis 4 Jahren.",
+     "category": "bewegung",
+     "topics": [
+      "bewegung",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-unterrath-lichtenbroich/veranstaltungen-fz-unterrath-lichtenbroich",
+     "sourceUrl": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-unterrath-lichtenbroich/veranstaltungen-fz-unterrath-lichtenbroich",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung telefonisch oder per E-Mail beim Familienzentrum"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "16:30",
+      "end": "18:00",
+      "from": "2027-01-14"
+     },
+     "verdict": {
+      "kind": "fremd",
+      "on": "2027-01-01",
+      "against": "zsvcm5mq"
+     }
+    }
+   ],
+   "inputHash": "635d991998506a751a754630136cf4cafb8c7625f89553a13eb54585cb3ef676",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T19:47:27+01:00",
+   "changedAt": "2027-01-01T19:47:27+01:00",
+   "read": {
+    "whole": "2027-01-01T19:47:27+01:00",
+    "until": "2028-01-01",
+    "excerpt": "aa6eb172a1a4a2af",
+    "lines": "eOI26kwB7KFTDH3Pg7jX8n05pPKSLiuTQ3_vjWul0N2Vnuk8PbZfjCA1IMpI0VZWNHjX5gBn7P5Yl8PU1SDrOc09MmkA88TjLbtYLiOc09MmRj_CCOcedKGTOc09MmzqPFN1HofuICOc09Mm4DMlWUniTBtPOc09Mm-UDRqqy8esPQc334VPOc09Mm7zCOwZPkjeUPOc09Mm9_YKxguDxPD4Oc09MmMl7s-dnGG3HdetHAiAMSwh2K",
+    "at": [
+     "22-24"
+    ],
+    "other": {
+     "ab-3": "25-27",
+     "ohne-kind": "16-21,28-37",
+     "ohne-termin": "13-15"
+    }
    },
    "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
    "auto": {

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T14:36:58+01:00",
+  "generatedAt": "2027-01-01T20:00:34+01:00",
   "horizon": {
     "from": "2027-01-01",
     "to": "2028-01-01"
@@ -1738,7 +1738,7 @@
       "availability": {
         "status": "wenige",
         "note": "Nur noch wenige freie Plätze; einfach vorbeikommen",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-natur-erleben/kurs/Dreck-weg-in-Loerick-fuer-Gross-und-Klein-Fuer-Eltern-Kinder-und-andere/2702600001",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-natur-erleben",
@@ -1768,7 +1768,7 @@
       "availability": {
         "status": "frei",
         "note": "Freie Plätze verfügbar",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/elterncafes-offene-treffs/kurs/Babycaf-Offener-Treff-fuer-junge-Muetter-mit-ihren-Babys/2702613005",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/elterncafes-offene-treffs",
@@ -1858,7 +1858,7 @@
       "availability": {
         "status": "wenige",
         "note": "Nur noch wenige Plätze; Anmeldung über die Beratungsstelle esperanza, nicht online",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Babynest-leichter-Start-mit-Kind-Fuer-Eltern-und-Kinder-von-8-Wochen-bis-2-Jahre/2702621204",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -1912,7 +1912,7 @@
       "availability": {
         "status": "wenige",
         "note": "Nur noch wenige freie Plätze",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-kreativangebote/kurs/Eltern-Kind-Kurs-Bastelspass-Wenn-Schneeflocken-tanzen-2-4-Jahre/2702621231",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-kreativangebote",
@@ -1978,7 +1978,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
@@ -2011,7 +2011,7 @@
       "availability": {
         "status": "frei",
         "note": "Freie Plätze; Anmeldung über die Kita, nicht online",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/elterncafes-offene-treffs/kurs/Buddelbande/2702611045",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/elterncafes-offene-treffs",
@@ -2122,7 +2122,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Eltern-Kind-Kurs-Das-erste-Lebensjahr/2702622232",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -2209,7 +2209,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Eltern-Kind-Kurs-Das-erste-Lebensjahr/2702621232",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -2280,7 +2280,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Eltern-Kind-Kurs-Das-erste-Lebensjahr/2702622230",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -2363,7 +2363,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Eltern-Kind-Kurs-Das-erste-Lebensjahr/2702621230",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -2429,7 +2429,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Alle freien Plätze belegt, Warteliste möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Eltern-Kind-Kurs-Das-erste-zweite-dritte-Lebensjahr/2702622234",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -2515,7 +2515,7 @@
       "availability": {
         "status": "wenige",
         "note": "Nur noch wenige freie Plätze",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Eltern-Kind-Kurs-Das-erste-zweite-dritte-Lebensjahr/2702621234",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -2586,7 +2586,7 @@
       "availability": {
         "status": "frei",
         "note": "Buchung über den Warenkorb",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Turnwichtel-fuer-Eltern-und-Kinder-von-2-bis-6-Jahren/2702622033",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
@@ -2665,7 +2665,7 @@
       "availability": {
         "status": "frei",
         "note": "Buchung über den Warenkorb",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Turnwichtel-fuer-Eltern-und-Kinder-von-2-bis-6-Jahren/2702622034",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
@@ -2743,7 +2743,7 @@
       "availability": {
         "status": "frei",
         "note": "Freie Plätze verfügbar",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/schwangerschaft-baby/kurs/Eltern-online-Babysprechstunde-Jeden-letzten-Dienstag-im-Monat/2702611016",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/schwangerschaft-baby",
@@ -2813,7 +2813,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
@@ -2846,7 +2846,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Anmeldungen möglich, nur noch Warteliste (alle freien Plätze belegt)",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-kreativangebote/kurs/Eltern-Kind-Kurs-Bastelspass-Bluetenzauber-unter-Sommerhimmel-2-4Jahre/2702622238",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-kreativangebote",
@@ -2900,7 +2900,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Warteliste, alle freien Plätze belegt",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-kreativangebote/kurs/Eltern-Kind-Kurs-Bastelspass-Blumen-Bienen-Fruehlingsgruesse-2-4-Jahre/2702622231",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-kreativangebote",
@@ -2959,7 +2959,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Alle freien Plätze belegt, Warteliste",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Bewegung-und-Spiel-Fuer-Eltern-und-Kinder-von-1-bis-25-Jahren/2702621031",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
@@ -3030,7 +3030,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Alle freien Plätze belegt, Warteliste",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Bewegung-und-Spiel-Fuer-Eltern-und-Kinder-von-2-bis-4-Jahren/2702621003",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
@@ -3161,7 +3161,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Alle freien Plätze belegt, Warteliste",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Bewegung-und-Spiel-Fuer-Eltern-und-Kinder-von-1-bis-25-Jahren/2702621032",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
@@ -3232,7 +3232,7 @@
       "availability": {
         "status": "wenige",
         "note": "Nur noch wenige freie Plätze",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Bewegung-und-Spiel-Fuer-Eltern-und-Kinder-von-2-bis-4-Jahren/2702621007",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
@@ -3359,7 +3359,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Bewegung-und-Spiel-Fuer-Eltern-und-Kinder-von-3-bis-4-Jahren/2702621009",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
@@ -3490,7 +3490,7 @@
       "availability": {
         "status": "wenige",
         "note": "Nur noch wenige freie Plätze",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Bewegung-und-Spiel-Fuer-Eltern-und-Kinder-von-1-bis-25-Jahren/2702621026",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
@@ -3561,7 +3561,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Alle freien Plätze belegt, Warteliste",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Bewegung-und-Spiel-Fuer-Eltern-und-Kinder-von-2-bis-4-Jahren/2702621005",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
@@ -3692,7 +3692,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Alle freien Plätze belegt, Warteliste",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Bewegung-und-Spiel-Fuer-Eltern-und-Kinder-von-1-bis-25-Jahren/2702621027",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
@@ -3763,7 +3763,7 @@
       "availability": {
         "status": "wenige",
         "note": "Nur noch wenige freie Plätze",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Bewegung-und-Spiel-Fuer-Eltern-und-Kinder-von-2-bis-4-Jahren/2702621001",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
@@ -3881,7 +3881,7 @@
       "availability": {
         "status": "frei",
         "note": "Freie Plätze; laut Kursseite nicht online buchbar",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Eltern-Kind-Kurs-Quality--Time-nach-dem-Kindergarten/2702621238",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -3937,7 +3937,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Alle freien Plätze belegt, Warteliste möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Eltern-Kind-Kurs-Singen-spielen-kreativ-sein-Fuer-Eltern-und-Kinder-von-1--3-J/2702621221",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -4011,7 +4011,7 @@
       "availability": {
         "status": "wenige",
         "note": "Nur noch wenige Plätze laut Ampel; online nicht buchbar, Anmeldung laut Seite derzeit nicht möglich (lange Warteliste)",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Spiel-und-Bewegung-in-Orientierung-an-Emmi-Pikler/2702621211",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
@@ -4073,7 +4073,7 @@
       "availability": {
         "status": "frei",
         "note": "Buchung über den Warenkorb",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-fuer-Eltern-und-Kinder-von-15-bis-25-Jahren/2702622021",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
@@ -4152,7 +4152,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-fuer-Eltern-und-Kinder-von-15-bis-25-Jahren/2702622020",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
@@ -4231,7 +4231,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Alle freien Plätze belegt, Warteliste",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-fuer-Eltern-und-Kinder-von-15-bis-25-Jahren/2702621020",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
@@ -4302,7 +4302,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-fuer-Eltern-und-Kinder-von-15-bis-25-Jahren/2702621021",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
@@ -4373,7 +4373,7 @@
       "availability": {
         "status": "frei",
         "note": "Freie Plätze verfügbar",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Turnwichtel-von-1-bis-3-Jahren/2702622019",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
@@ -4460,7 +4460,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Turnwichtel-fuer-Eltern-und-Kinder-von-2-bis-6-Jahren/2702621033",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
@@ -4527,7 +4527,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Turnwichtel-fuer-Eltern-und-Kinder-von-2-bis-6-Jahren/2702621034",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
@@ -4594,7 +4594,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Turnwichtel-von-1-bis-3-Jahren/2702622018",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
@@ -4681,7 +4681,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Alle freien Plätze belegt, Warteliste",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Turnwichtel-von-1-bis-3-Jahren/2702621018",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
@@ -4748,7 +4748,7 @@
       "availability": {
         "status": "wenige",
         "note": "Nur noch wenige freie Plätze",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Turnwichtel-von-1-bis-3-Jahren/2702621019",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
@@ -4814,7 +4814,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Warteliste, alle freien Plätze belegt",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
@@ -4847,7 +4847,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Schwimmen-ab-15-Jahren/2702621028",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
@@ -4921,7 +4921,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Schwimmen-ab-25-Jahren/2702621029",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
@@ -4996,7 +4996,7 @@
       "availability": {
         "status": "wenige",
         "note": "Nur noch wenige freie Plätze",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
@@ -5029,7 +5029,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Anmeldungen möglich, alle freien Plätze belegt (Warteliste)",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-natur-erleben/kurs/Eltern-Kind-Workshop-Hallo-kleines-Pony-Von-2-bis-4-Jahren/2702621342",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-natur-erleben",
@@ -5062,7 +5062,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Warteliste, alle freien Plätze belegt",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-natur-erleben/kurs/Eltern-Kind-Workshop-Hallo-kleines-Pony-von-2-bis-4-Jahren/2702622306",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-natur-erleben",
@@ -5095,7 +5095,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
@@ -5129,7 +5129,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Familie-leben-Elternbildung-im-Bewegungs--und-Spielraum-fuer-Babys-in-Orientie/2702621036",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -5180,7 +5180,7 @@
       "availability": {
         "status": "wenige",
         "note": "Nur noch wenige freie Plätze",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Familie-leben-Elternbildung-im-Bewegungs--und-Spielraum-fuer-Babys-in-Orientie/2702621035",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -5231,7 +5231,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Ohne Anmeldung vorbeikommen; online nicht buchbar",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -5305,7 +5305,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Elternstart-NRW-mit-Elementen-aus-Babymassage-und-Baby-Yoga/2702655003",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -5360,7 +5360,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Elternstart-NRW-mit-Elementen-aus-Babymassage-und-Baby-Yoga/2702652001",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -5415,7 +5415,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Elternstart-NRW-mit-Elementen-aus-Babymassage-und-Baby-Yoga/2702654002",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -5470,7 +5470,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Elternstart-NRW-mit-Elementen-aus-Babymassage-und-Baby-Yoga/2702654001",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -5525,7 +5525,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Elternstart-NRW-mit-Elementen-aus-Babymassage-und-Baby-Yoga/2702653001",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -5580,7 +5580,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Elternstart-NRW-mit-Elementen-aus-Babymassage-und-Baby-Yoga/2702655002",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -5635,7 +5635,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Elternstart-NRW-mit-Elementen-aus-Babymassage-und-Baby-Yoga/2702653002",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -5690,7 +5690,7 @@
       "availability": {
         "status": "wenige",
         "note": "Nur noch wenige freie Plätze",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Elternstart-NRW-mit-Elementen-aus-Babymassage-und-Baby-Yoga/2702651002",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -5745,7 +5745,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Alle freien Plätze belegt, Warteliste möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Elternstart-NRW-mit-Elementen-aus-Babymassage-und-Baby-Yoga/2702652002",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -5800,7 +5800,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Alle freien Plätze belegt, Warteliste möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Elternstart-NRW-mit-Elementen-aus-Babymassage-und-Baby-Yoga/2702651001",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -5855,7 +5855,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung über den Warenkorb möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/elternstart-nrw/kurs/Elternstart-NRW-mit-Elementen-aus-Babymassage-und-Rueckbildung/2702654003",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/elternstart-nrw/kategorie/Elternstart+NRW/1380",
@@ -5906,7 +5906,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Alle freien Plätze belegt, Warteliste",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/elternstart-nrw/kurs/Elternstart-NRW-mit-Elementen-aus-Babymassage-und-Rueckbildung/2702651000",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/elternstart-nrw/kategorie/Elternstart+NRW/1380",
@@ -5957,7 +5957,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung über den Warenkorb möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/elternstart-nrw/kurs/Elternstart-NRW-mit-Elementen-aus-Babymassage-und-Rueckbildung/2702652003",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/elternstart-nrw/kategorie/Elternstart+NRW/1380",
@@ -6008,7 +6008,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung über den Warenkorb möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/elternstart-nrw/kurs/Elternstart-NRW-mit-Elementen-aus-Babymassage-und-Rueckbildung/2702653003",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/elternstart-nrw/kategorie/Elternstart+NRW/1380",
@@ -6057,9 +6057,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenlos",
       "availability": {
-        "status": "frei",
-        "note": "Anmeldung über den Warenkorb möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "status": "wenige",
+        "note": "Nur noch wenige freie Plätze",
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/elternstart-nrw/kurs/Elternstart-NRW-mit-Elementen-aus-Babymassage-und-Rueckbildung/2702651003",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/elternstart-nrw/kategorie/Elternstart+NRW/1380",
@@ -6110,7 +6110,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung über den Warenkorb möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/elternstart-nrw/kurs/Elternstart-NRW-mit-Elementen-aus-Babymassage-und-Rueckbildung/2702652004",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/elternstart-nrw/kategorie/Elternstart+NRW/1380",
@@ -6161,7 +6161,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Alle freien Plätze belegt, Warteliste",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/elternstart-nrw/kurs/Elternstart-NRW-mit-Elementen-aus-Babymassage-und-Rueckbildung/2702651005",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/elternstart-nrw/kategorie/Elternstart+NRW/1380",
@@ -6212,7 +6212,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung über den Warenkorb möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/elternstart-nrw/kurs/Elternstart-NRW-mit-Elementen-aus-Babymassage-und-Rueckbildung/2702652005",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/elternstart-nrw/kategorie/Elternstart+NRW/1380",
@@ -6263,7 +6263,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Warteliste, alle freien Plätze belegt",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/schwangerschaft-baby/kurs/Elternstart-NRW-mit-Elementen-aus-Babymassage-und-Rueckbildung/2702651006",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/schwangerschaft-baby",
@@ -6315,7 +6315,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung über den Warenkorb möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/elternstart-nrw/kurs/Elternstart-NRW-mit-Elementen-aus-Babymassage-und-Rueckbildung/2702652006",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/elternstart-nrw/kategorie/Elternstart+NRW/1380",
@@ -6366,7 +6366,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Ohne Anmeldung laut Kursseite",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Elternstart-NRW-Offener-Spielplatztreff-fuer-Eltern-und-Babys-im-1-Lebensjahr/2702622229",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -6489,7 +6489,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "ohne Anmeldung, einfach vorbeikommen",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/elternstart-nrw/kurs/Elternstart-NRW-Offener-Spieltreff-fuer-Eltern-und-Babys-im-1-Lebensjahr/2702621224",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/elternstart-nrw/kategorie/Elternstart+NRW/1380",
@@ -6557,7 +6557,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Elternstart-NRW-Offener-Spieltreff-fuer-Eltern-und-Babys-im-1-Lebensjahr/2702622220",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -6645,7 +6645,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Alle freien Plätze belegt, Warteliste möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Elternstart-NRW-Offener-Spieltreff-fuer-Eltern-und-Babys-im-1-Lebensjahr/2702621220",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -6712,7 +6712,7 @@
       "availability": {
         "status": "frei",
         "note": "Freie Plätze verfügbar, keine Anmeldung nötig",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/elterncafes-offene-treffs/kurs/Elternstart-NRW-Offener-Spieltreff-fuer-Eltern-und-Babys-im-1-Lebensjahr/2702623220",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/elterncafes-offene-treffs",
@@ -6792,7 +6792,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Eltern-Kind-Kurs-English-Baby-Group-for-2-Weeks-4-Months/2702623247",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -6847,7 +6847,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Eltern-Kind-Kurs-English-Baby-Group-for-48-Month-Olds/2702623248",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -6902,7 +6902,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Eltern-Kind-Kurs-English-Baby-Group-for-812-Month-Olds/2702623252",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -6957,7 +6957,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Eltern-Kind-Kurs-English-Baby-Group-for-2-Weeks-4-Months/2702622247",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -7012,7 +7012,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Alle freien Plätze belegt, Warteliste möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Eltern-Kind-Kurs-English-Baby-Group-for-38-Month-Olds/2702621248",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -7075,7 +7075,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Eltern-Kind-Kurs-English-Baby-Group-for-48-Month-Olds/2702622248",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -7130,7 +7130,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Eltern-Kind-Kurs-English-Baby-Group-for-812-Month-Olds/2702622252",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -7185,7 +7185,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Eltern-Kind-Kurs-English-Baby-Group-for-812-Month-Olds/2702621249",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -7247,7 +7247,7 @@
       "availability": {
         "status": "frei",
         "note": "Freie Plätze; nicht online buchbar, Anmeldung im Familienzentrum",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Familienaktion-Fuego-sucht-sein-Feuer-Fuer-Eltern-und-Kinder-von-2-5-3-Jahren/2702621303",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
@@ -7280,7 +7280,7 @@
       "availability": {
         "status": "frei",
         "note": "Freie Plätze verfügbar",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-kreativangebote/kurs/Hallo-Osterhase-Workshop-Osterbasteleien-15-3-Jahre/2702621236",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-kreativangebote",
@@ -7313,7 +7313,7 @@
       "availability": {
         "status": "frei",
         "note": "Freie Plätze verfügbar",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-kreativangebote/kurs/Hallo-Osterhase-Workshop-Osterbasteleien-15-3-Jahre/2702621236",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-kreativangebote",
@@ -7347,7 +7347,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Eltern-Kind-Kurs-International-Parent-Child-Group-children-aged-6-months-to-2/2702621215",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -7418,7 +7418,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Eltern-Kind-Kurs-International-Parent-Child-Group-children-aged-6-months-to-2/2702622215",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -7501,7 +7501,7 @@
       "availability": {
         "status": "frei",
         "note": "Freie Plätze; Anmeldung nur per E-Mail bei der Kursleiterin",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Eltern-Kind-Kurs-Japanische-Spielgruppe-6-Monate-bis-3-Jahre/2702624223",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -7556,7 +7556,7 @@
       "availability": {
         "status": "frei",
         "note": "Freie Plätze; nicht online buchbar, Anmeldung per E-Mail bei der Kursleitung",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Eltern-Kind-Kurs-Japanische-Spielgruppe-6-Monate-bis-3-Jahre/2702621223",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -7607,7 +7607,7 @@
       "availability": {
         "status": "frei",
         "note": "Freie Plätze; nicht online buchbar, Anmeldung per E-Mail bei der Kursleiterin",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Eltern-Kind-Kurs-Japanische-Spielgruppe-6-Monate-bis-3-Jahre/2702623223",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -7666,7 +7666,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung per E-Mail bei der Kursleitung (nicht online buchbar)",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Eltern-Kind-Kurs-Japanische-Spielgruppe-6-Monate-bis-3-Jahre/2702622223",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -7713,7 +7713,7 @@
       "availability": {
         "status": "frei",
         "note": "Freie Plätze; Anmeldung nur per E-Mail bei der Kursleiterin",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Eltern-Kind-Kurs-Japanische-Spielgruppe-6-Monate-bis-3-Jahre/2702624222",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -7768,7 +7768,7 @@
       "availability": {
         "status": "frei",
         "note": "Freie Plätze; nicht online buchbar, Anmeldung per E-Mail bei der Kursleiterin",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Eltern-Kind-Kurs-Japanische-Spielgruppe-6-Monate-bis-3-Jahre/2702621222",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -7819,7 +7819,7 @@
       "availability": {
         "status": "frei",
         "note": "Freie Plätze; nicht online buchbar, Anmeldung per E-Mail bei der Kursleiterin",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Eltern-Kind-Kurs-Japanische-Spielgruppe-6-Monate-bis-3-Jahre/2702623222",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -7878,7 +7878,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung per E-Mail bei der Kursleitung (nicht online buchbar)",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Eltern-Kind-Kurs-Japanische-Spielgruppe-6-Monate-bis-3-Jahre/2702622222",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -7925,7 +7925,7 @@
       "availability": {
         "status": "frei",
         "note": "Liste: Anmeldung möglich; Kursseite widersprüchlich (ausgebucht, nicht online buchbar), beim Anbieter nachfragen",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Kinderturnen-mit-Elternimpulsen-fuer-Eltern-und-Kinder/2702621038",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
@@ -7993,7 +7993,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Eltern-Kind-Kurs-Little-Explorers-English-Play-Music-13-Jahre/2702621237",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -8065,7 +8065,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Eltern-Kind-Kurs-Little-Explorers-English-Play-Music-13-Jahre/2702622237",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -8151,7 +8151,7 @@
       "availability": {
         "status": "frei",
         "note": "Freie Plätze verfügbar",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/schwangerschaft-baby/kurs/Mamafitness-Pilates-mit-Baby/2702652012",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/schwangerschaft-baby",
@@ -8201,7 +8201,7 @@
       "availability": {
         "status": "frei",
         "note": "Freie Plätze verfügbar, Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/schwangerschaft-baby/kurs/Mamafitness-Pilates-mit-Baby/2702653012",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/schwangerschaft-baby",
@@ -8251,7 +8251,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Anmeldung auf die Warteliste, alle freien Plätze belegt",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/schwangerschaft-baby/kurs/Mamafitness-Pilates-mit-Baby/2702651012",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/schwangerschaft-baby",
@@ -8302,7 +8302,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Keine Anmeldung nötig, einfach vorbeikommen",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/elterncafes-offene-treffs",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/elterncafes-offene-treffs",
@@ -8436,7 +8436,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Keine Anmeldung nötig, einfach vorbeikommen",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/elterncafes-offene-treffs",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/elterncafes-offene-treffs",
@@ -8569,7 +8569,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Musik-frei-entdecken-mit-Gitarre-kleinen-Instrumenten-7-18/2702622115",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
@@ -8639,7 +8639,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Warteliste, alle freien Plätze belegt",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Musik-frei-entdecken-mit-Gitarre-kleinen-Instrumenten-7-18/2702621115",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
@@ -8709,7 +8709,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Musik-frei-entdecken-mit-Gitarre-kleinen-Instrumenten-7-18/2702621116",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
@@ -8780,7 +8780,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Taller-de-msica-para-familias-nios-de-6-a-18-meses/2702622116",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
@@ -8851,7 +8851,7 @@
       "availability": {
         "status": "frei",
         "note": "Nicht online buchbar, Anmeldung im Familienzentrum per E-Mail oder Telefon",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
@@ -8884,7 +8884,7 @@
       "availability": {
         "status": "frei",
         "note": "Nicht online buchbar, Anmeldung im Familienzentrum per E-Mail oder Telefon",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
@@ -8917,7 +8917,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Warteliste, alle freien Plätze belegt",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-kreativangebote/kurs/Eltern-Kind-Kurs-Natuerlich-bunt-Malen-Matschen-mit-essbaren-Farben-15-2/2702621218",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-kreativangebote",
@@ -8967,7 +8967,7 @@
       "availability": {
         "status": "frei",
         "note": "Freie Plätze verfügbar",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-kreativangebote/kurs/Eltern-Kind-Kurs-Natuerlich-bunt-Malen-Matschen-mit-essbaren-Farben-15-2/2702622218",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-kreativangebote",
@@ -9017,7 +9017,7 @@
       "availability": {
         "status": "frei",
         "note": "Freie Plätze verfügbar",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-kreativangebote/kurs/Eltern-Kind-Kurs-Natuerlich-bunt-Malen-Matschen-mit-essbaren-Farben-15-2/2702623218",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-kreativangebote",
@@ -9068,7 +9068,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Freie Plätze, ohne Anmeldung",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -9194,7 +9194,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/Eltern-Kind-Kurs-Rasselbande-Sing--und-Musikkurs-von-8-bis-18-Monaten/2702622119",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
@@ -9272,7 +9272,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
@@ -9305,7 +9305,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
@@ -9338,7 +9338,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
@@ -9371,7 +9371,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
@@ -9405,7 +9405,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Saturday-Family-Time-Play-Connect-For-parents-and-children-aged-12/2702621227",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -9467,7 +9467,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Saturday-Family-Time-Play-Connect-For-parents-and-children-aged-12/2702622227",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -9545,7 +9545,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Saturday-Family-Time-Play-Connect-For-parents-and-children-aged-12/2702622228",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -9621,7 +9621,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Eltern-Kind-Kurs-Sing--und-Bewegungsspiele-fuer-Babys-Kleinkinder/2702621213",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -9689,7 +9689,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Eltern-Kind-Kurs-Sing--und-Bewegungsspiele-fuer-Babys/2702621212",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -9757,7 +9757,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Eltern-Kind-Kurs-Sing--und-Bewegungsspiele-fuer-Babys-6-bis-18-Monate/2702622217",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -9837,7 +9837,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Eltern-Kind-Kurs-Sing--und-Bewegungsspiele-fuer-Babys-6-bis-18-Monate/2702621217",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -9905,7 +9905,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Eltern-Kind-Kurs-Sing--und-Bewegungsspiele-fuer-Babys-12-bis-24-Monate/2702622216",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -9985,7 +9985,7 @@
       "availability": {
         "status": "wenige",
         "note": "Nur noch wenige freie Plätze",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Eltern-Kind-Kurs-Sing--und-Bewegungsspiele-fuer-Babys-12-bis-24-Monate/2702621216",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -10052,7 +10052,7 @@
       "availability": {
         "status": "frei",
         "note": "Buchung über den Warenkorb",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
@@ -10082,7 +10082,7 @@
       "availability": {
         "status": "frei",
         "note": "Buchung über den Warenkorb",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
@@ -10112,7 +10112,7 @@
       "availability": {
         "status": "frei",
         "note": "Buchung über den Warenkorb",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
@@ -10142,7 +10142,7 @@
       "availability": {
         "status": "frei",
         "note": "Buchung über den Warenkorb",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
@@ -10172,7 +10172,7 @@
       "availability": {
         "status": "frei",
         "note": "Buchung über den Warenkorb",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
@@ -10203,7 +10203,7 @@
       "availability": {
         "status": "frei",
         "note": "Freie Plätze; Anmeldung per E-Mail an den Verein, nicht online buchbar",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/angebote-im-familientreff/familientreff-flingern/kurs/Eltern-Kind-Kurs-Spanische-Spielgruppe-fuer-Eltern-und-Kinder-von-1-bis-3-Jahren/2702621201",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/angebote-im-familientreff/familientreff-flingern",
@@ -10326,7 +10326,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Eltern-Kind-Kurs-Spiel-und-Bewegung-von-1-bis-2-Jahren/2702621022",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -10397,7 +10397,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Eltern-Kind-Kurs-Spiel-und-Bewegung-in-Orientierung-an-Emmi-Pikler/2702621206",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -10456,7 +10456,7 @@
       "availability": {
         "status": "wenige",
         "note": "Nur noch wenige freie Plätze",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Eltern-Kind-Kurs-Spiel-und-Bewegung-in-Orientierung-an-Emmi-Pikler/2702621205",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -10515,7 +10515,7 @@
       "availability": {
         "status": "frei",
         "note": "Freie Plätze; online nicht buchbar, Info in der Unterkunft",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Eltern-Kind-Kurs-Fuer-Familien-mit-Fluchterfahrung/2702622244",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -10598,7 +10598,7 @@
       "availability": {
         "status": "frei",
         "note": "Freie Plätze; online nicht buchbar, Info in der Unterkunft",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Eltern-Kind-Kurs-Fuer-Familien-mit-Fluchterfahrung/2702621244",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -10666,7 +10666,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Eltern-Kind-Kurs-Spielgruppe-fuer-Eltern-mit-Zwillingen-3-18-Monate-bilingual/2702622226",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -10746,7 +10746,7 @@
       "availability": {
         "status": "wenige",
         "note": "Nur noch wenige freie Plätze",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Eltern-Kind-Kurs-Spielgruppe-fuer-Eltern-mit-Zwillingen-3--18-Monate-bilingual/2702621226",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -10812,7 +10812,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "ohne Anmeldung, unkompliziert vorbeikommen",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/elterncafes-offene-treffs/kurs/Elternstart-NRW-Offener-Spielplatztreff-fuer-Eltern-und-Babys-im-1-Lebensjahr/2702622229",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/elterncafes-offene-treffs",
@@ -10935,7 +10935,7 @@
       "availability": {
         "status": "frei",
         "note": "Freie Plätze verfügbar, keine Anmeldung nötig",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/elterncafes-offene-treffs/kurs/Elternstart-NRW-Offener-Spieltreff-fuer-Eltern-und-Babys-im-1-Lebensjahr/2702623224",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/elterncafes-offene-treffs",
@@ -11015,7 +11015,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "ohne Anmeldung, einfach vorbeikommen",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Elternstart-NRW-Offener-Spieltreff-fuer-Eltern-und-Babys-im-1-Lebensjahr/2702623220",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -11094,7 +11094,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-von-15-bis-25-Jahren/2702622016",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
@@ -11165,7 +11165,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Alle freien Plätze belegt, Warteliste",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-von-15-bis-25-Jahren/2702621016",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
@@ -11228,7 +11228,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-von-15-bis-25-Jahren/2702622017",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
@@ -11299,7 +11299,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Alle freien Plätze belegt, Warteliste",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-von-15-bis-25-Jahren/2702621017",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
@@ -11362,7 +11362,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Alle freien Plätze belegt, Warteliste möglich",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Vaeterinitiative-Zeit-mit-Papa-von-6-Monaten-bis-2-Jahren/2702621229",
       "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
@@ -37570,7 +37570,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung nur telefonisch beim Familienzentrum",
-        "checkedAt": "2027-01-01T14:32:53+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-niederrheinstrasse/veranstaltungen-fz-niederrheinstrasse/eltern-kind-turnen",
       "sourceUrl": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-niederrheinstrasse/veranstaltungen-fz-niederrheinstrasse",
@@ -38113,7 +38113,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung telefonisch oder per E-Mail bei der Kita-Leitung",
-        "checkedAt": "2027-01-01T14:32:53+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-hellerhof/veranstaltungen-fz-hellerhof/musikwerkstatt-fuer-minis",
       "sourceUrl": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-hellerhof/veranstaltungen-fz-hellerhof",
@@ -38147,7 +38147,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung telefonisch bei der Ansprechperson Eva El-Ali",
-        "checkedAt": "2027-01-01T14:32:53+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-holthausen/veranstaltungen-fz-holthausen/selbstorganisierte-eltern-baby-gruppe",
       "sourceUrl": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-holthausen/veranstaltungen-fz-holthausen",
@@ -38399,7 +38399,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung telefonisch bei der Ansprechperson Eva El-Ali",
-        "checkedAt": "2027-01-01T14:32:53+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-holthausen/veranstaltungen-fz-holthausen/selbstorganisierte-eltern-kind-gruppe",
       "sourceUrl": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-holthausen/veranstaltungen-fz-holthausen",
@@ -64495,7 +64495,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung beim Verein; ein Elternteil muss Mitglied sein",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.sfd.de/vereinssport/turnen/",
       "sourceUrl": "https://www.sfd.de/vereinssport/turnen/",
@@ -64747,7 +64747,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung beim Verein; ein Elternteil muss Mitglied sein",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.sfd.de/vereinssport/turnen/",
       "sourceUrl": "https://www.sfd.de/vereinssport/turnen/",
@@ -64999,7 +64999,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung beim Verein; ein Elternteil muss Mitglied sein",
-        "checkedAt": "2027-01-01T11:22:44+01:00"
+        "checkedAt": "2027-01-01T19:47:27+01:00"
       },
       "url": "https://www.sfd.de/vereinssport/turnen/",
       "sourceUrl": "https://www.sfd.de/vereinssport/turnen/",
@@ -65231,6 +65231,509 @@
         "minMonths": 24,
         "maxMonths": 36
       }
+    },
+    {
+      "id": "14r9i5kk",
+      "providerId": "sfd-75-duesseldorf-sued",
+      "venueId": "sfd-75-duesseldorf-sued-fitnesshalle-des-sfd-75-im-sportpark-niederheid",
+      "title": "Fit mit Baby (Mütter, Babys 8 Wochen bis 1 Jahr)",
+      "summary": "Bewegungs- und Fitnessprogramm für Mütter mit Babys, mit Beckenbodentraining und Übungen zur Rückbildung. Bei gutem Wetter draußen im Sportpark, sonst in der Halle. Einstieg jederzeit möglich.",
+      "category": "bewegung",
+      "topics": [
+        "fitness-mit-baby",
+        "rueckbildung",
+        "muetter"
+      ],
+      "format": "regelmaessig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "84 € pro Trimester; Nichtmitglieder zahlen zusätzlich 35 € Bearbeitungsgebühr je Trimester",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Anmeldung schriftlich oder per E-Mail, Kursnummer 401 angeben",
+        "checkedAt": "2027-01-01T19:47:27+01:00"
+      },
+      "url": "https://www.sfd.de/fit-mit-baby/",
+      "sourceUrl": "https://www.sfd.de/fit-mit-baby/",
+      "age": {
+        "minMonths": 1,
+        "maxMonths": 12
+      },
+      "sessions": [
+        {
+          "start": "2027-01-07T09:30:00+01:00",
+          "end": "2027-01-07T11:00:00+01:00"
+        },
+        {
+          "start": "2027-01-14T09:30:00+01:00",
+          "end": "2027-01-14T11:00:00+01:00"
+        },
+        {
+          "start": "2027-01-21T09:30:00+01:00",
+          "end": "2027-01-21T11:00:00+01:00"
+        },
+        {
+          "start": "2027-01-28T09:30:00+01:00",
+          "end": "2027-01-28T11:00:00+01:00"
+        },
+        {
+          "start": "2027-02-04T09:30:00+01:00",
+          "end": "2027-02-04T11:00:00+01:00"
+        },
+        {
+          "start": "2027-02-11T09:30:00+01:00",
+          "end": "2027-02-11T11:00:00+01:00"
+        },
+        {
+          "start": "2027-02-18T09:30:00+01:00",
+          "end": "2027-02-18T11:00:00+01:00"
+        },
+        {
+          "start": "2027-02-25T09:30:00+01:00",
+          "end": "2027-02-25T11:00:00+01:00"
+        },
+        {
+          "start": "2027-03-04T09:30:00+01:00",
+          "end": "2027-03-04T11:00:00+01:00"
+        },
+        {
+          "start": "2027-03-11T09:30:00+01:00",
+          "end": "2027-03-11T11:00:00+01:00"
+        },
+        {
+          "start": "2027-03-18T09:30:00+01:00",
+          "end": "2027-03-18T11:00:00+01:00"
+        },
+        {
+          "start": "2027-03-25T09:30:00+01:00",
+          "end": "2027-03-25T11:00:00+01:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-04-01T09:30:00+02:00",
+          "end": "2027-04-01T11:00:00+02:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-04-08T09:30:00+02:00",
+          "end": "2027-04-08T11:00:00+02:00"
+        },
+        {
+          "start": "2027-04-15T09:30:00+02:00",
+          "end": "2027-04-15T11:00:00+02:00"
+        },
+        {
+          "start": "2027-04-22T09:30:00+02:00",
+          "end": "2027-04-22T11:00:00+02:00"
+        },
+        {
+          "start": "2027-04-29T09:30:00+02:00",
+          "end": "2027-04-29T11:00:00+02:00"
+        },
+        {
+          "start": "2027-05-06T09:30:00+02:00",
+          "end": "2027-05-06T11:00:00+02:00",
+          "maybeOff": "Christi Himmelfahrt"
+        },
+        {
+          "start": "2027-05-13T09:30:00+02:00",
+          "end": "2027-05-13T11:00:00+02:00"
+        },
+        {
+          "start": "2027-05-20T09:30:00+02:00",
+          "end": "2027-05-20T11:00:00+02:00"
+        },
+        {
+          "start": "2027-05-27T09:30:00+02:00",
+          "end": "2027-05-27T11:00:00+02:00",
+          "maybeOff": "Fronleichnam"
+        },
+        {
+          "start": "2027-06-03T09:30:00+02:00",
+          "end": "2027-06-03T11:00:00+02:00"
+        },
+        {
+          "start": "2027-06-10T09:30:00+02:00",
+          "end": "2027-06-10T11:00:00+02:00"
+        },
+        {
+          "start": "2027-06-17T09:30:00+02:00",
+          "end": "2027-06-17T11:00:00+02:00"
+        },
+        {
+          "start": "2027-06-24T09:30:00+02:00",
+          "end": "2027-06-24T11:00:00+02:00"
+        },
+        {
+          "start": "2027-07-01T09:30:00+02:00",
+          "end": "2027-07-01T11:00:00+02:00"
+        },
+        {
+          "start": "2027-07-08T09:30:00+02:00",
+          "end": "2027-07-08T11:00:00+02:00"
+        },
+        {
+          "start": "2027-07-15T09:30:00+02:00",
+          "end": "2027-07-15T11:00:00+02:00"
+        },
+        {
+          "start": "2027-07-22T09:30:00+02:00",
+          "end": "2027-07-22T11:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-29T09:30:00+02:00",
+          "end": "2027-07-29T11:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-05T09:30:00+02:00",
+          "end": "2027-08-05T11:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-12T09:30:00+02:00",
+          "end": "2027-08-12T11:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-19T09:30:00+02:00",
+          "end": "2027-08-19T11:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-26T09:30:00+02:00",
+          "end": "2027-08-26T11:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-09-02T09:30:00+02:00",
+          "end": "2027-09-02T11:00:00+02:00"
+        },
+        {
+          "start": "2027-09-09T09:30:00+02:00",
+          "end": "2027-09-09T11:00:00+02:00"
+        },
+        {
+          "start": "2027-09-16T09:30:00+02:00",
+          "end": "2027-09-16T11:00:00+02:00"
+        },
+        {
+          "start": "2027-09-23T09:30:00+02:00",
+          "end": "2027-09-23T11:00:00+02:00"
+        },
+        {
+          "start": "2027-09-30T09:30:00+02:00",
+          "end": "2027-09-30T11:00:00+02:00"
+        },
+        {
+          "start": "2027-10-07T09:30:00+02:00",
+          "end": "2027-10-07T11:00:00+02:00"
+        },
+        {
+          "start": "2027-10-14T09:30:00+02:00",
+          "end": "2027-10-14T11:00:00+02:00"
+        },
+        {
+          "start": "2027-10-21T09:30:00+02:00",
+          "end": "2027-10-21T11:00:00+02:00"
+        },
+        {
+          "start": "2027-10-28T09:30:00+02:00",
+          "end": "2027-10-28T11:00:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-11-04T09:30:00+01:00",
+          "end": "2027-11-04T11:00:00+01:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-11-11T09:30:00+01:00",
+          "end": "2027-11-11T11:00:00+01:00"
+        },
+        {
+          "start": "2027-11-18T09:30:00+01:00",
+          "end": "2027-11-18T11:00:00+01:00"
+        },
+        {
+          "start": "2027-11-25T09:30:00+01:00",
+          "end": "2027-11-25T11:00:00+01:00"
+        },
+        {
+          "start": "2027-12-02T09:30:00+01:00",
+          "end": "2027-12-02T11:00:00+01:00"
+        },
+        {
+          "start": "2027-12-09T09:30:00+01:00",
+          "end": "2027-12-09T11:00:00+01:00"
+        },
+        {
+          "start": "2027-12-16T09:30:00+01:00",
+          "end": "2027-12-16T11:00:00+01:00"
+        },
+        {
+          "start": "2027-12-23T09:30:00+01:00",
+          "end": "2027-12-23T11:00:00+01:00"
+        },
+        {
+          "start": "2027-12-30T09:30:00+01:00",
+          "end": "2027-12-30T11:00:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        }
+      ],
+      "listedAt": "2027-01-01T20:00:34+01:00"
+    },
+    {
+      "id": "n966top8",
+      "providerId": "sfd-75-duesseldorf-sued",
+      "venueId": "sfd-75-duesseldorf-sued",
+      "title": "Spiel und Bewegung (2,5–5 Jahre), Montag 16:00",
+      "summary": "Spiel- und Bewegungsgruppe für Kinder von 2,5 bis 5 Jahren in der Turnhalle Itterschule, geleitet von Paulina.",
+      "category": "bewegung",
+      "topics": [
+        "bewegung"
+      ],
+      "format": "regelmaessig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "10 € pro Monat (1. Kind), 6,50 € (2. Kind), 3. Kind kostenfrei",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Anmeldung beim Verein",
+        "checkedAt": "2027-01-01T19:47:27+01:00"
+      },
+      "url": "https://www.sfd.de/vereinssport/turnen/",
+      "sourceUrl": "https://www.sfd.de/vereinssport/turnen/",
+      "age": {
+        "minMonths": 30,
+        "maxMonths": 36
+      },
+      "sessions": [
+        {
+          "start": "2027-01-04T16:00:00+01:00",
+          "end": "2027-01-04T17:00:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2027-01-11T16:00:00+01:00",
+          "end": "2027-01-11T17:00:00+01:00"
+        },
+        {
+          "start": "2027-01-18T16:00:00+01:00",
+          "end": "2027-01-18T17:00:00+01:00"
+        },
+        {
+          "start": "2027-01-25T16:00:00+01:00",
+          "end": "2027-01-25T17:00:00+01:00"
+        },
+        {
+          "start": "2027-02-01T16:00:00+01:00",
+          "end": "2027-02-01T17:00:00+01:00"
+        },
+        {
+          "start": "2027-02-08T16:00:00+01:00",
+          "end": "2027-02-08T17:00:00+01:00"
+        },
+        {
+          "start": "2027-02-15T16:00:00+01:00",
+          "end": "2027-02-15T17:00:00+01:00"
+        },
+        {
+          "start": "2027-02-22T16:00:00+01:00",
+          "end": "2027-02-22T17:00:00+01:00"
+        },
+        {
+          "start": "2027-03-01T16:00:00+01:00",
+          "end": "2027-03-01T17:00:00+01:00"
+        },
+        {
+          "start": "2027-03-08T16:00:00+01:00",
+          "end": "2027-03-08T17:00:00+01:00"
+        },
+        {
+          "start": "2027-03-15T16:00:00+01:00",
+          "end": "2027-03-15T17:00:00+01:00"
+        },
+        {
+          "start": "2027-03-22T16:00:00+01:00",
+          "end": "2027-03-22T17:00:00+01:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-03-29T16:00:00+02:00",
+          "end": "2027-03-29T17:00:00+02:00",
+          "maybeOff": "Ostermontag"
+        },
+        {
+          "start": "2027-04-05T16:00:00+02:00",
+          "end": "2027-04-05T17:00:00+02:00"
+        },
+        {
+          "start": "2027-04-12T16:00:00+02:00",
+          "end": "2027-04-12T17:00:00+02:00"
+        },
+        {
+          "start": "2027-04-19T16:00:00+02:00",
+          "end": "2027-04-19T17:00:00+02:00"
+        },
+        {
+          "start": "2027-04-26T16:00:00+02:00",
+          "end": "2027-04-26T17:00:00+02:00"
+        },
+        {
+          "start": "2027-05-03T16:00:00+02:00",
+          "end": "2027-05-03T17:00:00+02:00"
+        },
+        {
+          "start": "2027-05-10T16:00:00+02:00",
+          "end": "2027-05-10T17:00:00+02:00"
+        },
+        {
+          "start": "2027-05-17T16:00:00+02:00",
+          "end": "2027-05-17T17:00:00+02:00",
+          "maybeOff": "Pfingstmontag"
+        },
+        {
+          "start": "2027-05-24T16:00:00+02:00",
+          "end": "2027-05-24T17:00:00+02:00"
+        },
+        {
+          "start": "2027-05-31T16:00:00+02:00",
+          "end": "2027-05-31T17:00:00+02:00"
+        },
+        {
+          "start": "2027-06-07T16:00:00+02:00",
+          "end": "2027-06-07T17:00:00+02:00"
+        },
+        {
+          "start": "2027-06-14T16:00:00+02:00",
+          "end": "2027-06-14T17:00:00+02:00"
+        },
+        {
+          "start": "2027-06-21T16:00:00+02:00",
+          "end": "2027-06-21T17:00:00+02:00"
+        },
+        {
+          "start": "2027-06-28T16:00:00+02:00",
+          "end": "2027-06-28T17:00:00+02:00"
+        },
+        {
+          "start": "2027-07-05T16:00:00+02:00",
+          "end": "2027-07-05T17:00:00+02:00"
+        },
+        {
+          "start": "2027-07-12T16:00:00+02:00",
+          "end": "2027-07-12T17:00:00+02:00"
+        },
+        {
+          "start": "2027-07-19T16:00:00+02:00",
+          "end": "2027-07-19T17:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-26T16:00:00+02:00",
+          "end": "2027-07-26T17:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-02T16:00:00+02:00",
+          "end": "2027-08-02T17:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-09T16:00:00+02:00",
+          "end": "2027-08-09T17:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-16T16:00:00+02:00",
+          "end": "2027-08-16T17:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-23T16:00:00+02:00",
+          "end": "2027-08-23T17:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-30T16:00:00+02:00",
+          "end": "2027-08-30T17:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-09-06T16:00:00+02:00",
+          "end": "2027-09-06T17:00:00+02:00"
+        },
+        {
+          "start": "2027-09-13T16:00:00+02:00",
+          "end": "2027-09-13T17:00:00+02:00"
+        },
+        {
+          "start": "2027-09-20T16:00:00+02:00",
+          "end": "2027-09-20T17:00:00+02:00"
+        },
+        {
+          "start": "2027-09-27T16:00:00+02:00",
+          "end": "2027-09-27T17:00:00+02:00"
+        },
+        {
+          "start": "2027-10-04T16:00:00+02:00",
+          "end": "2027-10-04T17:00:00+02:00"
+        },
+        {
+          "start": "2027-10-11T16:00:00+02:00",
+          "end": "2027-10-11T17:00:00+02:00"
+        },
+        {
+          "start": "2027-10-18T16:00:00+02:00",
+          "end": "2027-10-18T17:00:00+02:00"
+        },
+        {
+          "start": "2027-10-25T16:00:00+02:00",
+          "end": "2027-10-25T17:00:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-11-01T16:00:00+01:00",
+          "end": "2027-11-01T17:00:00+01:00",
+          "maybeOff": "Allerheiligen"
+        },
+        {
+          "start": "2027-11-08T16:00:00+01:00",
+          "end": "2027-11-08T17:00:00+01:00"
+        },
+        {
+          "start": "2027-11-15T16:00:00+01:00",
+          "end": "2027-11-15T17:00:00+01:00"
+        },
+        {
+          "start": "2027-11-22T16:00:00+01:00",
+          "end": "2027-11-22T17:00:00+01:00"
+        },
+        {
+          "start": "2027-11-29T16:00:00+01:00",
+          "end": "2027-11-29T17:00:00+01:00"
+        },
+        {
+          "start": "2027-12-06T16:00:00+01:00",
+          "end": "2027-12-06T17:00:00+01:00"
+        },
+        {
+          "start": "2027-12-13T16:00:00+01:00",
+          "end": "2027-12-13T17:00:00+01:00"
+        },
+        {
+          "start": "2027-12-20T16:00:00+01:00",
+          "end": "2027-12-20T17:00:00+01:00"
+        },
+        {
+          "start": "2027-12-27T16:00:00+01:00",
+          "end": "2027-12-27T17:00:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        }
+      ],
+      "listedAt": "2027-01-01T20:00:34+01:00"
     },
     {
       "id": "1430pcc7",
@@ -79016,7 +79519,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "144,00 € Kursgebühr",
       "availability": {
         "status": "unbekannt",
         "note": "Online-Anmeldung über die Anmeldeseite",
@@ -79059,7 +79561,8 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2027-01-01T14:36:58+01:00"
+      "listedAt": "2027-01-01T14:36:58+01:00",
+      "price": "144,00 € Kursgebühr"
     },
     {
       "id": "uj7zyxpb",
@@ -79075,7 +79578,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "144,00 € Kursgebühr",
       "availability": {
         "status": "unbekannt",
         "note": "Online-Anmeldung über die Anmeldeseite",
@@ -79118,7 +79620,8 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2027-01-01T14:36:58+01:00"
+      "listedAt": "2027-01-01T14:36:58+01:00",
+      "price": "144,00 € Kursgebühr"
     },
     {
       "id": "izgnkhzz",
@@ -79134,7 +79637,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "144,00 € Kursgebühr",
       "availability": {
         "status": "unbekannt",
         "note": "Online-Anmeldung über die Anmeldeseite",
@@ -79177,7 +79679,8 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2027-01-01T14:36:58+01:00"
+      "listedAt": "2027-01-01T14:36:58+01:00",
+      "price": "144,00 € Kursgebühr"
     },
     {
       "id": "9tgbaved",
@@ -79193,7 +79696,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "144,00 € Kursgebühr",
       "availability": {
         "status": "unbekannt",
         "note": "Online-Anmeldung über die Anmeldeseite",
@@ -79236,7 +79738,8 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2027-01-01T14:36:58+01:00"
+      "listedAt": "2027-01-01T14:36:58+01:00",
+      "price": "144,00 € Kursgebühr"
     },
     {
       "id": "q2cbruyi",
@@ -79252,7 +79755,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "144,00 € Kursgebühr",
       "availability": {
         "status": "unbekannt",
         "note": "Online-Anmeldung über die Anmeldeseite",
@@ -79295,7 +79797,8 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2027-01-01T14:36:58+01:00"
+      "listedAt": "2027-01-01T14:36:58+01:00",
+      "price": "144,00 € Kursgebühr"
     },
     {
       "id": "n1cia1c1",
@@ -79311,7 +79814,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "144,00 € Kursgebühr",
       "availability": {
         "status": "unbekannt",
         "note": "Online-Anmeldung über die Anmeldeseite",
@@ -79354,7 +79856,8 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2027-01-01T14:36:58+01:00"
+      "listedAt": "2027-01-01T14:36:58+01:00",
+      "price": "144,00 € Kursgebühr"
     },
     {
       "id": "1y11clk3",
@@ -79894,6 +80397,12 @@
           "lat": 51.2407668,
           "lon": 6.824569
         }
+      }
+    ],
+    "sfd-75-duesseldorf-sued": [
+      {
+        "id": "sfd-75-duesseldorf-sued-fitnesshalle-des-sfd-75-im-sportpark-niederheid",
+        "name": "Fitnesshalle des SFD ’75 im Sportpark Niederheid"
       }
     ],
     "sportgeister-duesseldorf": [
