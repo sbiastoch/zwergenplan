@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T10:21:00+01:00",
+  "generatedAt": "2027-01-01T10:28:55+01:00",
   "horizon": {
     "from": "2027-01-01",
     "to": "2028-01-01"
@@ -16,7 +16,6 @@
       "format": "regelmaessig",
       "registration": "ohne-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "kein Abteilungsbeitrag, nur Vereinsbeitrag",
       "availability": {
         "status": "unbekannt",
         "note": "keine Angabe zu Plätzen; Anfrage über Nachricht an die Abteilungsleitung",
@@ -24,10 +23,6 @@
       },
       "url": "https://asvfuerth.de/eltern-kind-turnen/",
       "sourceUrl": "https://asvfuerth.de/eltern-kind-turnen/",
-      "age": {
-        "minMonths": 18,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-05T16:00:00+01:00",
@@ -252,7 +247,12 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "price": "kein Abteilungsbeitrag, nur Vereinsbeitrag",
+      "age": {
+        "minMonths": 18,
+        "maxMonths": 36
+      }
     },
     {
       "id": "730fwjuk",
@@ -265,7 +265,6 @@
       "format": "regelmaessig",
       "registration": "ohne-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "kein Abteilungsbeitrag, nur Vereinsbeitrag",
       "availability": {
         "status": "unbekannt",
         "note": "keine Angabe zu Plätzen; Anfrage über Nachricht an die Abteilungsleitung",
@@ -273,10 +272,6 @@
       },
       "url": "https://asvfuerth.de/eltern-kind-turnen/",
       "sourceUrl": "https://asvfuerth.de/eltern-kind-turnen/",
-      "age": {
-        "minMonths": 18,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-05T17:45:00+01:00",
@@ -501,7 +496,12 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "price": "kein Abteilungsbeitrag, nur Vereinsbeitrag",
+      "age": {
+        "minMonths": 18,
+        "maxMonths": 36
+      }
     },
     {
       "id": "q2f9f5yd",
@@ -1789,7 +1789,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "145,00 €",
       "availability": {
         "status": "frei",
         "note": "Buchen über die Kursseite",
@@ -1832,7 +1831,8 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "price": "145,00 €"
     },
     {
       "id": "dyqhnris",
@@ -1845,7 +1845,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "je 130 €",
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung per E-Mail",
@@ -1853,10 +1852,6 @@
       },
       "url": "https://bella-familie.de/baby-und-kinderkurse/",
       "sourceUrl": "https://bella-familie.de/baby-und-kinderkurse/",
-      "age": {
-        "minMonths": 3,
-        "maxMonths": 5
-      },
       "sessions": [
         {
           "start": "2027-01-12T12:00:00+01:00",
@@ -1957,7 +1952,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "price": "je 130 €",
+      "age": {
+        "minMonths": 3,
+        "maxMonths": 5
+      }
     },
     {
       "id": "nx5mq9pg",
@@ -1970,7 +1970,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "je 130 €",
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung per E-Mail",
@@ -1978,10 +1977,6 @@
       },
       "url": "https://bella-familie.de/baby-und-kinderkurse/",
       "sourceUrl": "https://bella-familie.de/baby-und-kinderkurse/",
-      "age": {
-        "minMonths": 6,
-        "maxMonths": 8
-      },
       "sessions": [
         {
           "start": "2027-01-12T10:30:00+01:00",
@@ -2082,7 +2077,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "price": "je 130 €",
+      "age": {
+        "minMonths": 6,
+        "maxMonths": 8
+      }
     },
     {
       "id": "4jrp59ot",
@@ -2095,7 +2095,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "je 130 €",
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung per E-Mail",
@@ -2103,10 +2102,6 @@
       },
       "url": "https://bella-familie.de/baby-und-kinderkurse/",
       "sourceUrl": "https://bella-familie.de/baby-und-kinderkurse/",
-      "age": {
-        "minMonths": 9,
-        "maxMonths": 11
-      },
       "sessions": [
         {
           "start": "2027-01-12T09:00:00+01:00",
@@ -2207,7 +2202,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "price": "je 130 €",
+      "age": {
+        "minMonths": 9,
+        "maxMonths": 11
+      }
     },
     {
       "id": "e8g8cv5p",
@@ -2220,7 +2220,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "95 €",
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung per E-Mail",
@@ -2228,10 +2227,6 @@
       },
       "url": "https://bella-familie.de/baby-und-kinderkurse/",
       "sourceUrl": "https://bella-familie.de/baby-und-kinderkurse/",
-      "age": {
-        "minMonths": 2,
-        "maxMonths": 6
-      },
       "sessions": [
         {
           "start": "2027-01-15T09:00:00+01:00",
@@ -2276,7 +2271,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "price": "95 €",
+      "age": {
+        "minMonths": 2,
+        "maxMonths": 6
+      }
     },
     {
       "id": "7g9vt6is",
@@ -2289,7 +2289,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenlos",
-      "price": "Kassenleistung",
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung per E-Mail",
@@ -2340,7 +2339,8 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "price": "Kassenleistung"
     },
     {
       "id": "dct7ap1a",
@@ -2353,7 +2353,6 @@
       "format": "regelmaessig",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "95 € für 10 Einheiten (Babys frei, Eintritt für die begleitende Person extra)",
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung per E-Mail bei der Kursleiterin",
@@ -2361,10 +2360,6 @@
       },
       "url": "https://bibertbad.de/babyschwimmen/",
       "sourceUrl": "https://bibertbad.de/babyschwimmen/",
-      "age": {
-        "minMonths": 3,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-14T10:00:00+01:00",
@@ -2515,7 +2510,12 @@
           "end": "2027-12-23T10:30:00+01:00"
         }
       ],
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "price": "95 € für 10 Einheiten (Babys frei, Eintritt für die begleitende Person extra)",
+      "age": {
+        "minMonths": 3,
+        "maxMonths": 36
+      }
     },
     {
       "id": "0j5dbmnv",
@@ -2528,7 +2528,6 @@
       "format": "regelmaessig",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "95 € für 10 Einheiten (Babys frei, Eintritt für die begleitende Person extra)",
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung per E-Mail bei der Kursleiterin",
@@ -2536,10 +2535,6 @@
       },
       "url": "https://bibertbad.de/babyschwimmen/",
       "sourceUrl": "https://bibertbad.de/babyschwimmen/",
-      "age": {
-        "minMonths": 3,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-14T10:30:00+01:00",
@@ -2690,7 +2685,12 @@
           "end": "2027-12-23T11:00:00+01:00"
         }
       ],
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "price": "95 € für 10 Einheiten (Babys frei, Eintritt für die begleitende Person extra)",
+      "age": {
+        "minMonths": 3,
+        "maxMonths": 36
+      }
     },
     {
       "id": "9lqjhd6s",
@@ -2703,7 +2703,6 @@
       "format": "regelmaessig",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "95 € für 10 Einheiten (Babys frei, Eintritt für die begleitende Person extra)",
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung per E-Mail bei der Kursleiterin",
@@ -2711,10 +2710,6 @@
       },
       "url": "https://bibertbad.de/babyschwimmen/",
       "sourceUrl": "https://bibertbad.de/babyschwimmen/",
-      "age": {
-        "minMonths": 3,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-14T09:00:00+01:00",
@@ -2865,7 +2860,12 @@
           "end": "2027-12-23T09:30:00+01:00"
         }
       ],
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "price": "95 € für 10 Einheiten (Babys frei, Eintritt für die begleitende Person extra)",
+      "age": {
+        "minMonths": 3,
+        "maxMonths": 36
+      }
     },
     {
       "id": "531h8gmy",
@@ -2878,7 +2878,6 @@
       "format": "regelmaessig",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "95 € für 10 Einheiten (Babys frei, Eintritt für die begleitende Person extra)",
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung per E-Mail bei der Kursleiterin",
@@ -2886,10 +2885,6 @@
       },
       "url": "https://bibertbad.de/babyschwimmen/",
       "sourceUrl": "https://bibertbad.de/babyschwimmen/",
-      "age": {
-        "minMonths": 3,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-14T09:30:00+01:00",
@@ -3040,7 +3035,12 @@
           "end": "2027-12-23T10:00:00+01:00"
         }
       ],
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "price": "95 € für 10 Einheiten (Babys frei, Eintritt für die begleitende Person extra)",
+      "age": {
+        "minMonths": 3,
+        "maxMonths": 36
+      }
     },
     {
       "id": "pw9kgva2",
@@ -4386,14 +4386,10 @@
       "availability": {
         "status": "frei",
         "note": "Es sind noch Plätze frei; Anmeldung per E-Mail",
-        "checkedAt": "2027-01-01T10:01:45+01:00"
+        "checkedAt": "2027-01-01T10:28:44+01:00"
       },
       "url": "https://www.cvjm-zirndorf.de/gruppen/",
       "sourceUrl": "https://www.cvjm-zirndorf.de/gruppen/",
-      "age": {
-        "minMonths": 6,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-12T09:00:00+01:00",
@@ -4548,7 +4544,11 @@
           "end": "2027-12-21T11:00:00+01:00"
         }
       ],
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "age": {
+        "minMonths": 6,
+        "maxMonths": 36
+      }
     },
     {
       "id": "4i8tuss3",
@@ -5560,10 +5560,6 @@
       },
       "url": "https://www.diakonie-fuerth.de/teilhaben-und-begegnen/koordiniertes-stadtteilnetzwerk-ronhof/kronach/",
       "sourceUrl": "https://www.diakonie-fuerth.de/teilhaben-und-begegnen/koordiniertes-stadtteilnetzwerk-ronhof/kronach/",
-      "age": {
-        "minMonths": 0,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-05T10:00:00+01:00",
@@ -5788,7 +5784,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 36
+      }
     },
     {
       "id": "qmjjnfjh",
@@ -5808,10 +5808,6 @@
       },
       "url": "https://www.diakonie-fuerth.de/fileadmin/Bilder/7.0_Unterstuetzen/7.2_Eltern-Kind-Gruppen/Postkarte_SSB_Spiel_Zeit_Raum_04_02_25.pdf",
       "sourceUrl": "https://www.diakonie-fuerth.de/fileadmin/Bilder/7.0_Unterstuetzen/7.2_Eltern-Kind-Gruppen/Postkarte_SSB_Spiel_Zeit_Raum_04_02_25.pdf",
-      "age": {
-        "minMonths": 0,
-        "maxMonths": 11
-      },
       "sessions": [
         {
           "start": "2027-01-14T10:00:00+01:00",
@@ -5967,7 +5963,11 @@
           "end": "2027-12-23T11:30:00+01:00"
         }
       ],
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 11
+      }
     },
     {
       "id": "j9onxbbk",
@@ -19019,7 +19019,6 @@
       "format": "regelmaessig",
       "registration": "mit-anmeldung",
       "cost": "kostenlos",
-      "price": "kostenlos; 1 € pro Treffen und Familie als Beitrag zu Heizkosten, wenn Räume oder Material genutzt werden",
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung nach Interesse per Telefon oder E-Mail an die Gemeinde",
@@ -19027,10 +19026,6 @@
       },
       "url": "https://www.seukendorf-evangelisch.de/gemeinde/gruppen-und-kreise/st-katharina-minis",
       "sourceUrl": "https://www.seukendorf-evangelisch.de/gemeinde/gruppen-und-kreise/st-katharina-minis",
-      "age": {
-        "minMonths": 0,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-07T15:00:00+01:00",
@@ -19256,7 +19251,12 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "price": "kostenlos; 1 € pro Treffen und Familie als Beitrag zu Heizkosten, wenn Räume oder Material genutzt werden",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 36
+      }
     },
     {
       "id": "x9r2wyfl",
@@ -24491,7 +24491,6 @@
       "format": "regelmaessig",
       "registration": "ohne-anmeldung",
       "cost": "kostenlos",
-      "price": "Heißgetränke für Eltern gegen kleinen Unkostenbeitrag",
       "availability": {
         "status": "ohne-anmeldung",
         "checkedAt": "2027-01-01T10:01:45+01:00"
@@ -24723,7 +24722,8 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "price": "Heißgetränke für Eltern gegen kleinen Unkostenbeitrag"
     },
     {
       "id": "bziqfd32",
@@ -24804,7 +24804,6 @@
       "format": "regelmaessig",
       "registration": "ohne-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "Frühstück zum kleinen Preis (Betrag nicht genannt)",
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Keine Anmeldung genannt, offener Treff",
@@ -24812,10 +24811,6 @@
       },
       "url": "https://www.familienzentrum-zirndorf.de/StillCaf%C3%A9",
       "sourceUrl": "https://www.familienzentrum-zirndorf.de/StillCaf%C3%A9",
-      "age": {
-        "minMonths": 0,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-06T09:30:00+01:00",
@@ -24870,7 +24865,12 @@
           "end": "2027-12-01T11:00:00+01:00"
         }
       ],
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "price": "Frühstück zum kleinen Preis (Betrag nicht genannt)",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 36
+      }
     },
     {
       "id": "jjfl78ou",
@@ -33154,7 +33154,6 @@
       "format": "regelmaessig",
       "registration": "mit-anmeldung",
       "cost": "kostenlos",
-      "price": "kostenlos (kein Beitrag)",
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige; Anmeldung per E-Mail erbeten",
@@ -33162,10 +33161,6 @@
       },
       "url": "https://gkg-fuerth.de/export/sites/kindergaerten/fuerth/gkg-fuerth/.galleries/downloads/krabbelgruppe-plakat-jan-24.pdf",
       "sourceUrl": "https://gkg-fuerth.de/export/sites/kindergaerten/fuerth/gkg-fuerth/.galleries/downloads/krabbelgruppe-plakat-jan-24.pdf",
-      "age": {
-        "minMonths": 0,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-06T09:30:00+01:00",
@@ -33391,7 +33386,12 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "price": "kostenlos (kein Beitrag)",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 36
+      }
     },
     {
       "id": "6vcooyfj",
@@ -33404,17 +33404,12 @@
       "format": "regelmaessig",
       "registration": "ohne-anmeldung",
       "cost": "kostenlos",
-      "price": "kostenlos",
       "availability": {
         "status": "ohne-anmeldung",
         "checkedAt": "2027-01-01T10:01:45+01:00"
       },
       "url": "https://st-johannes-oberasbach.de/was-wir-tun/gruppierungen/kinder/krabbelgruppe/",
       "sourceUrl": "https://st-johannes-oberasbach.de/was-wir-tun/gruppierungen/kinder/krabbelgruppe/",
-      "age": {
-        "minMonths": 0,
-        "maxMonths": 24
-      },
       "sessions": [
         {
           "start": "2027-01-12T10:00:00+01:00",
@@ -33569,7 +33564,12 @@
           "end": "2027-12-21T11:30:00+01:00"
         }
       ],
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "price": "kostenlos",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 24
+      }
     },
     {
       "id": "n7k7uopc",
@@ -34005,7 +34005,6 @@
       "format": "regelmaessig",
       "registration": "ohne-anmeldung",
       "cost": "kostenlos",
-      "price": "kostenlos",
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Offener Treff ohne Anmeldung, flexibles Kommen und Gehen",
@@ -34013,10 +34012,6 @@
       },
       "url": "https://familie-landkreis-fuerth.de/veranstaltungen/cafe-kinderwagen-in-oberasbach",
       "sourceUrl": "https://familie-landkreis-fuerth.de/veranstaltungen/cafe-kinderwagen-in-oberasbach/kalender.ics",
-      "age": {
-        "minMonths": 0,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-11T10:15:00+01:00",
@@ -34111,7 +34106,12 @@
           "end": "2027-07-19T11:45:00+02:00"
         }
       ],
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "price": "kostenlos",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 36
+      }
     },
     {
       "id": "ukka3tgt",
@@ -34124,7 +34124,6 @@
       "format": "regelmaessig",
       "registration": "ohne-anmeldung",
       "cost": "kostenlos",
-      "price": "kostenlos",
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Offener Treff ohne Anmeldung, kommen und gehen",
@@ -34132,10 +34131,6 @@
       },
       "url": "https://familie-landkreis-fuerth.de/veranstaltungen/cafe-kinderwagen-in-stein-9de6c342-711f-42cd-9197-4290ee6aee42",
       "sourceUrl": "https://familie-landkreis-fuerth.de/veranstaltungen/cafe-kinderwagen-in-stein-9de6c342-711f-42cd-9197-4290ee6aee42/kalender.ics",
-      "age": {
-        "minMonths": 0,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-15T10:00:00+01:00",
@@ -34230,7 +34225,12 @@
           "end": "2027-07-23T11:30:00+02:00"
         }
       ],
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "price": "kostenlos",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 36
+      }
     },
     {
       "id": "j6e5sawx",
@@ -34249,10 +34249,6 @@
       },
       "url": "https://familie-landkreis-fuerth.de/veranstaltungen/cafe-kinderwagen-in-zirndorf-36a91220-3a51-494a-ab13-51bb89afe7c0",
       "sourceUrl": "https://familie-landkreis-fuerth.de/veranstaltungen/cafe-kinderwagen-in-zirndorf-36a91220-3a51-494a-ab13-51bb89afe7c0/kalender.ics",
-      "age": {
-        "minMonths": 0,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-14T09:30:00+01:00",
@@ -34347,7 +34343,11 @@
           "end": "2027-07-22T11:00:00+02:00"
         }
       ],
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 36
+      }
     },
     {
       "id": "dzsh9qx8",
@@ -34592,10 +34592,6 @@
       },
       "url": "https://montessori-kita-fuerth.de/familienstuetzpunkt/Krabbelgruppe/index.html",
       "sourceUrl": "https://montessori-kita-fuerth.de/familienstuetzpunkt/Krabbelgruppe/index.html",
-      "age": {
-        "minMonths": 0,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-04T09:30:00+01:00",
@@ -34821,7 +34817,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 36
+      }
     },
     {
       "id": "4n4h5zix",
@@ -39761,10 +39761,6 @@
       },
       "url": "https://musikschule.zirndorf.de/unsere-angebote/unterrichtsangebote",
       "sourceUrl": "https://musikschule.zirndorf.de/unsere-angebote/unterrichtsangebote",
-      "age": {
-        "minMonths": 0,
-        "maxMonths": 18
-      },
       "sessions": [
         {
           "start": "2027-01-07T10:00:00+01:00",
@@ -39894,7 +39890,11 @@
           "end": "2027-07-29T10:45:00+02:00"
         }
       ],
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 18
+      }
     },
     {
       "id": "sjp643t0",
@@ -39914,10 +39914,6 @@
       },
       "url": "https://musikschule.zirndorf.de/unsere-angebote/unterrichtsangebote",
       "sourceUrl": "https://musikschule.zirndorf.de/unsere-angebote/unterrichtsangebote",
-      "age": {
-        "minMonths": 18,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-06T16:15:00+01:00",
@@ -40046,7 +40042,11 @@
           "end": "2027-07-28T17:00:00+02:00"
         }
       ],
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "age": {
+        "minMonths": 18,
+        "maxMonths": 36
+      }
     },
     {
       "id": "ycpq6n2c",
@@ -40066,10 +40066,6 @@
       },
       "url": "https://musikschule.zirndorf.de/unsere-angebote/unterrichtsangebote",
       "sourceUrl": "https://musikschule.zirndorf.de/unsere-angebote/unterrichtsangebote",
-      "age": {
-        "minMonths": 24,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-07T16:15:00+01:00",
@@ -40199,7 +40195,11 @@
           "end": "2027-07-29T17:00:00+02:00"
         }
       ],
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      }
     },
     {
       "id": "e54k4b49",
@@ -40219,10 +40219,6 @@
       },
       "url": "https://musikschule.zirndorf.de/unsere-angebote/unterrichtsangebote",
       "sourceUrl": "https://musikschule.zirndorf.de/unsere-angebote/unterrichtsangebote",
-      "age": {
-        "minMonths": 24,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-01T16:15:00+01:00",
@@ -40356,7 +40352,11 @@
           "end": "2027-07-30T17:00:00+02:00"
         }
       ],
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      }
     },
     {
       "id": "acq7qy1f",
@@ -49181,10 +49181,6 @@
       },
       "url": "https://sofa-stein.de/angebote/kinderkurse/kinderturnen/aeffchenbande/",
       "sourceUrl": "https://sofa-stein.de/angebote/kinderkurse/kinderturnen/aeffchenbande/",
-      "age": {
-        "minMonths": 18,
-        "maxMonths": 24
-      },
       "sessions": [
         {
           "start": "2027-03-04T14:30:00+01:00",
@@ -49228,7 +49224,11 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "age": {
+        "minMonths": 18,
+        "maxMonths": 24
+      }
     },
     {
       "id": "kw31nken",
@@ -49248,10 +49248,6 @@
       },
       "url": "https://sofa-stein.de/angebote/kinderkurse/kinderturnen/aeffchenbande/",
       "sourceUrl": "https://sofa-stein.de/angebote/kinderkurse/kinderturnen/aeffchenbande/",
-      "age": {
-        "minMonths": 18,
-        "maxMonths": 24
-      },
       "sessions": [
         {
           "start": "2027-01-07T14:30:00+01:00",
@@ -49276,7 +49272,11 @@
       ],
       "endKnown": true,
       "listedAt": "2027-01-01T10:21:00+01:00",
-      "price": "40,00 € (5 x 60 Min.)"
+      "price": "40,00 € (5 x 60 Min.)",
+      "age": {
+        "minMonths": 18,
+        "maxMonths": 24
+      }
     },
     {
       "id": "k23vmkvx",
@@ -49296,10 +49296,6 @@
       },
       "url": "https://sofa-stein.de/angebote/kinderkurse/kinderturnen/aeffchenbande/",
       "sourceUrl": "https://sofa-stein.de/angebote/kinderkurse/kinderturnen/aeffchenbande/",
-      "age": {
-        "minMonths": 24,
-        "maxMonths": 30
-      },
       "sessions": [
         {
           "start": "2027-03-04T15:40:00+01:00",
@@ -49343,7 +49339,11 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 30
+      }
     },
     {
       "id": "unb4hojl",
@@ -49363,10 +49363,6 @@
       },
       "url": "https://sofa-stein.de/angebote/kinderkurse/kinderturnen/aeffchenbande/",
       "sourceUrl": "https://sofa-stein.de/angebote/kinderkurse/kinderturnen/aeffchenbande/",
-      "age": {
-        "minMonths": 24,
-        "maxMonths": 30
-      },
       "sessions": [
         {
           "start": "2027-01-07T15:40:00+01:00",
@@ -49390,7 +49386,11 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 30
+      }
     },
     {
       "id": "pz89t8u3",
@@ -49403,7 +49403,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "78 € (6 x 90 Min., inkl. Skript und Öl)",
       "availability": {
         "status": "frei",
         "note": "Platzangabe nicht genannt; Teilnehmerzahl auf max. 8 begrenzt",
@@ -49411,10 +49410,6 @@
       },
       "url": "https://sofa-stein.de/angebote/geburt-und-babys/babymassage/",
       "sourceUrl": "https://sofa-stein.de/angebote/geburt-und-babys/babymassage/",
-      "age": {
-        "minMonths": 1,
-        "maxMonths": 6
-      },
       "sessions": [
         {
           "start": "2027-01-21T09:00:00+01:00",
@@ -49442,7 +49437,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "price": "78 € (6 x 90 Min., inkl. Skript und Öl)",
+      "age": {
+        "minMonths": 1,
+        "maxMonths": 6
+      }
     },
     {
       "id": "8a25ah12",
@@ -49526,10 +49526,6 @@
       },
       "url": "https://sofa-stein.de/angebote/geburt-und-babys/pekip/",
       "sourceUrl": "https://sofa-stein.de/angebote/geburt-und-babys/pekip/",
-      "age": {
-        "minMonths": 12,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-21T09:00:00+01:00",
@@ -49565,7 +49561,11 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 36
+      }
     },
     {
       "id": "wx20leny",
@@ -49585,10 +49585,6 @@
       },
       "url": "https://sofa-stein.de/angebote/geburt-und-babys/pekip/",
       "sourceUrl": "https://sofa-stein.de/angebote/geburt-und-babys/pekip/",
-      "age": {
-        "minMonths": 2,
-        "maxMonths": 5
-      },
       "sessions": [
         {
           "start": "2027-01-19T10:45:00+01:00",
@@ -49624,7 +49620,11 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "age": {
+        "minMonths": 2,
+        "maxMonths": 5
+      }
     },
     {
       "id": "5qgcgupi",
@@ -49644,10 +49644,6 @@
       },
       "url": "https://sofa-stein.de/angebote/geburt-und-babys/pekip/",
       "sourceUrl": "https://sofa-stein.de/angebote/geburt-und-babys/pekip/",
-      "age": {
-        "minMonths": 7,
-        "maxMonths": 10
-      },
       "sessions": [
         {
           "start": "2027-01-19T09:00:00+01:00",
@@ -49684,7 +49680,11 @@
       ],
       "endKnown": true,
       "listedAt": "2027-01-01T10:21:00+01:00",
-      "price": "112,00 € (8 x 90 Min.)"
+      "price": "112,00 € (8 x 90 Min.)",
+      "age": {
+        "minMonths": 7,
+        "maxMonths": 10
+      }
     },
     {
       "id": "4o0ijxbj",
@@ -49704,10 +49704,6 @@
       },
       "url": "https://sofa-stein.de/angebote/geburt-und-babys/pekip/",
       "sourceUrl": "https://sofa-stein.de/angebote/geburt-und-babys/pekip/",
-      "age": {
-        "minMonths": 9,
-        "maxMonths": 12
-      },
       "sessions": [
         {
           "start": "2027-01-21T10:45:00+01:00",
@@ -49743,7 +49739,11 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "age": {
+        "minMonths": 9,
+        "maxMonths": 12
+      }
     },
     {
       "id": "h7nfff12",
@@ -49763,10 +49763,6 @@
       },
       "url": "https://sofa-stein.de/angebote/geburt-und-babys/pekip/",
       "sourceUrl": "https://sofa-stein.de/angebote/geburt-und-babys/pekip/",
-      "age": {
-        "minMonths": 4,
-        "maxMonths": 7
-      },
       "sessions": [
         {
           "start": "2027-01-20T10:45:00+01:00",
@@ -49802,7 +49798,11 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 7
+      }
     },
     {
       "id": "66uswtxc",
@@ -49822,10 +49822,6 @@
       },
       "url": "https://sofa-stein.de/angebote/geburt-und-babys/pekip/",
       "sourceUrl": "https://sofa-stein.de/angebote/geburt-und-babys/pekip/",
-      "age": {
-        "minMonths": 4,
-        "maxMonths": 7
-      },
       "sessions": [
         {
           "start": "2027-01-20T09:00:00+01:00",
@@ -49861,7 +49857,11 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 7
+      }
     },
     {
       "id": "da5v493f",
@@ -59453,14 +59453,10 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige; Auskunft telefonisch bei der Übungsleitung",
-        "checkedAt": "2027-01-01T10:01:45+01:00"
+        "checkedAt": "2027-01-01T10:28:44+01:00"
       },
       "url": "https://tsvsack.de/turnen/",
       "sourceUrl": "https://tsvsack.de/turnen/",
-      "age": {
-        "minMonths": 24,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-01T15:30:00+01:00",
@@ -59691,7 +59687,13 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "price": "Kind 66 € im Jahr",
+      "membershipFee": true,
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      }
     },
     {
       "id": "4pie2o8b",
@@ -59711,10 +59713,6 @@
       },
       "url": "https://www.tsv-stein-1875.de/sportarten/turnabteilung/eltern-kind-turnen/",
       "sourceUrl": "https://www.tsv-stein-1875.de/sportarten/turnabteilung/eltern-kind-turnen/",
-      "age": {
-        "minMonths": 24,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-07T15:45:00+01:00",
@@ -59940,7 +59938,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      }
     },
     {
       "id": "xb3ctl07",
@@ -59960,10 +59962,6 @@
       },
       "url": "https://www.tsv-stein-1875.de/sportarten/turnabteilung/eltern-kind-turnen/",
       "sourceUrl": "https://www.tsv-stein-1875.de/sportarten/turnabteilung/eltern-kind-turnen/",
-      "age": {
-        "minMonths": 24,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-04T15:30:00+01:00",
@@ -60189,7 +60187,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      }
     },
     {
       "id": "ixo4rszj",
@@ -64049,7 +64051,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "60,00 € (5 Termine)",
       "availability": {
         "status": "frei",
         "note": "Online buchbar",
@@ -64057,10 +64058,6 @@
       },
       "url": "https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung/kurs/Babymassagekurs-von-6-Wochen-bis-zum-Krabbelalter-bis-8-Monate/27-2906",
       "sourceUrl": "https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung",
-      "age": {
-        "minMonths": 1,
-        "maxMonths": 8
-      },
       "sessions": [
         {
           "start": "2027-04-14T09:30:00+02:00",
@@ -64084,7 +64081,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "price": "60,00 € (5 Termine)",
+      "age": {
+        "minMonths": 1,
+        "maxMonths": 8
+      }
     },
     {
       "id": "wp15a3c0",
@@ -64097,7 +64099,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "90,00 € (15 Termine)",
       "availability": {
         "status": "frei",
         "note": "Online buchbar",
@@ -64105,10 +64106,6 @@
       },
       "url": "https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung/kurs/Eltern-Kind-Musik-Kurs-I/27-2904",
       "sourceUrl": "https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung",
-      "age": {
-        "minMonths": 6,
-        "maxMonths": 12
-      },
       "sessions": [
         {
           "start": "2027-03-05T08:45:00+01:00",
@@ -64172,7 +64169,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "price": "90,00 € (15 Termine)",
+      "age": {
+        "minMonths": 6,
+        "maxMonths": 12
+      }
     },
     {
       "id": "kh2ar5ml",
@@ -64185,7 +64187,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "90,00 € (15 Termine)",
       "availability": {
         "status": "frei",
         "note": "Online buchbar",
@@ -64193,10 +64194,6 @@
       },
       "url": "https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung/kurs/Eltern-Kind-Musik-Kurs-II/27-2905",
       "sourceUrl": "https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung",
-      "age": {
-        "minMonths": 12,
-        "maxMonths": 19
-      },
       "sessions": [
         {
           "start": "2027-03-05T09:45:00+01:00",
@@ -64260,7 +64257,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "price": "90,00 € (15 Termine)",
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 19
+      }
     },
     {
       "id": "kuo9g78i",
@@ -64273,7 +64275,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "57,00 €",
       "availability": {
         "status": "frei",
         "note": "Dieser Kurs ist buchbar",
@@ -64281,10 +64282,6 @@
       },
       "url": "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/Eltern-Kind-Turnen-fuer-die-Kleinsten-Mages/27-7914",
       "sourceUrl": "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung",
-      "age": {
-        "minMonths": 18,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-18T15:00:00+01:00",
@@ -64328,7 +64325,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "price": "57,00 €",
+      "age": {
+        "minMonths": 18,
+        "maxMonths": 36
+      }
     },
     {
       "id": "nm9vimtp",
@@ -64341,7 +64343,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "140,50 €",
       "availability": {
         "status": "warteliste",
         "note": "Eintrag in die Warteliste möglich",
@@ -64349,10 +64350,6 @@
       },
       "url": "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/Eltern-Kind-Turnen-fuer-die-Kleinsten/26-7958",
       "sourceUrl": "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung",
-      "age": {
-        "minMonths": 18,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2026-09-22T15:00:00+02:00",
@@ -64468,7 +64465,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "price": "140,50 €",
+      "age": {
+        "minMonths": 18,
+        "maxMonths": 36
+      }
     },
     {
       "id": "m1lzosst",
@@ -64481,7 +64483,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "150,00 €",
       "availability": {
         "status": "warteliste",
         "note": "Eintrag in die Warteliste möglich",
@@ -64489,10 +64490,6 @@
       },
       "url": "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung/kurs/Eltern-Kind-Turnen-fuer-die-Kleinsten/26-7957",
       "sourceUrl": "https://www.vhs-sl-fuerth.de/kurse/gesundheit/familienbildung",
-      "age": {
-        "minMonths": 18,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2026-09-28T15:00:00+02:00",
@@ -64616,7 +64613,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "price": "150,00 €",
+      "age": {
+        "minMonths": 18,
+        "maxMonths": 36
+      }
     },
     {
       "id": "ytji9ipb",
@@ -64660,7 +64662,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "132,00 € (8 Termine)",
       "availability": {
         "status": "frei",
         "note": "Online buchbar",
@@ -64668,10 +64669,6 @@
       },
       "url": "https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung/kurs/FenKid-MIDI-FenKid-Fruehe-Entwicklung-von-Kindern-begleiten/27-2902",
       "sourceUrl": "https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung",
-      "age": {
-        "minMonths": 6,
-        "maxMonths": 12
-      },
       "sessions": [
         {
           "start": "2027-01-14T10:30:00+01:00",
@@ -64707,7 +64704,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "price": "132,00 € (8 Termine)",
+      "age": {
+        "minMonths": 6,
+        "maxMonths": 12
+      }
     },
     {
       "id": "gz1kklac",
@@ -64720,7 +64722,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "132,00 € (8 Termine)",
       "availability": {
         "status": "unbekannt",
         "note": "Nicht online buchbar, Anmeldung über die vhs",
@@ -64728,10 +64729,6 @@
       },
       "url": "https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung/kurs/FenKid-MINI-FenKid-Fruehe-Entwicklung-von-Kindern-begleiten/27-2901",
       "sourceUrl": "https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung",
-      "age": {
-        "minMonths": 4,
-        "maxMonths": 9
-      },
       "sessions": [
         {
           "start": "2027-01-14T09:00:00+01:00",
@@ -64767,7 +64764,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "price": "132,00 € (8 Termine)",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 9
+      }
     },
     {
       "id": "cm0yuzxl",
@@ -64780,7 +64782,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "115,50 € (7 Termine)",
       "availability": {
         "status": "unbekannt",
         "note": "Nicht online buchbar, Anmeldung über die vhs",
@@ -64788,10 +64789,6 @@
       },
       "url": "https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung/kurs/FenKid-MINI-FenKid-Fruehe-Entwicklung-von-Kindern-begleiten/27-2907",
       "sourceUrl": "https://www.vhs-sl-fuerth.de/kurse/gesellschaft/familienbildung",
-      "age": {
-        "minMonths": 2,
-        "maxMonths": 5
-      },
       "sessions": [
         {
           "start": "2027-04-08T09:00:00+02:00",
@@ -64823,7 +64820,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "price": "115,50 € (7 Termine)",
+      "age": {
+        "minMonths": 2,
+        "maxMonths": 5
+      }
     },
     {
       "id": "yx6zak64",
@@ -64863,7 +64865,6 @@
       "format": "einmalig",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "Kurspreis für 1 Erwachsenen und 1 Kind enthalten; weiteres Kind 8 €; Material ca. 10–15 € bar",
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung im Online-Warenkorb",
@@ -64877,7 +64878,8 @@
           "end": "2027-02-27T11:00:00+01:00"
         }
       ],
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "price": "Kurspreis für 1 Erwachsenen und 1 Kind enthalten; weiteres Kind 8 €; Material ca. 10–15 € bar"
     },
     {
       "id": "wjfel7c4",
@@ -64916,7 +64918,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "55,00 € (Geschwisterkind zusätzlich 25 €)",
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung im Online-Warenkorb",
@@ -64924,10 +64925,6 @@
       },
       "url": "https://www.vhs-zirndorf.de/kurs/junge-vhs-familie/kinderturnen-fuer-unsere-kleinsten-von-2-5-jahren-mit-einem-eltern-grosselternteil/kleine-entdecker-ganz-gross-in-bewegung/27F%206101%20Z",
       "sourceUrl": "https://www.vhs-zirndorf.de/p/junge-vhs-familie",
-      "age": {
-        "minMonths": 24,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-14T15:00:00+01:00",
@@ -64963,7 +64960,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "price": "55,00 € (Geschwisterkind zusätzlich 25 €)",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      }
     },
     {
       "id": "fl7lft1t",
@@ -64976,7 +64978,6 @@
       "format": "einmalig",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "Materialkosten 12 € pro Kette",
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung im Online-Warenkorb",
@@ -64990,7 +64991,8 @@
           "end": "2027-03-06T15:00:00+01:00"
         }
       ],
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "price": "Materialkosten 12 € pro Kette"
     },
     {
       "id": "i937le1l",
@@ -65003,7 +65005,6 @@
       "format": "einmalig",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "28 € (1 Kind und 1 Erwachsener); jedes weitere Kind 15 €",
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung im Online-Warenkorb",
@@ -65017,7 +65018,8 @@
           "end": "2027-03-12T16:30:00+01:00"
         }
       ],
-      "listedAt": "2027-01-01T10:21:00+01:00"
+      "listedAt": "2027-01-01T10:21:00+01:00",
+      "price": "28 € (1 Kind und 1 Erwachsener); jedes weitere Kind 15 €"
     },
     {
       "id": "y1lew9gn",
