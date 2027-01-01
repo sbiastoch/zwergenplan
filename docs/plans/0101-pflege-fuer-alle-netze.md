@@ -389,6 +389,12 @@ gh workflow run discover.yml --ref <branch> -f lauf=pflege -f modus=trocken -f n
 6. Feldtest: Jede Seite der Diakonie, die der Lauf findet, ist bewiesen. Jeder der 13 Kurse der efa darauf ist `fremd` und nennt den Kurs der efa, „Familienzeit“ und „Elterncafé“ sind es nicht.
 7. `pnpm verify` und Branch-CI grün.
 
+**Ergebnis des Feldtests (53149841323, 2027-01-01): nicht ganz bestanden.** Gefunden wurden 41 Seiten, angehängt hätte der Lauf zwei statt acht, mit vier statt 13 Dubletten. Auf allen übrigen Seiten ist jeder Kurs der efa `fremd` und nennt sein Gegenstück, „Familienzeit“ und „Elterncafé“ sind es nicht (`unpassend`). Die vier sind die drei Kurse der Kreuzkirche auf ihrer Veranstaltungsseite und der Freitagskurs in Wersten. Dort nennt die Diakonie die Anschrift des Hauses, die efa die des Kurses, einige hundert Meter weiter. Beide haben also eine Lage, und `twinsOf` schließt das Paar aus. Auf der Übersichtsseite der Kreuzkirche war der Ort offen, dort stimmt das Urteil.
+
+Das bleibt vorerst so, aus drei Gründen. Live ist nichts betroffen: Beide Übersichtsseiten sind gesperrt, die Veranstaltungsseiten stehen als `info` mit dem Hinweis auf die efa im Katalog. Jedes weitere Paar kann dazu führen, dass der Richter einen echten Kurs für einen fremden hält, und ein fehlender Kurs wiegt schwerer als ein doppelter. Und die Frage an den Richter müsste sich ändern, denn sie sagt heute, dass ein anderer Ort ein eigenes Angebot bedeutet. Der Weg dafür samt Messung steht in `docs/ideas.md`.
+
+Nebenbei fiel auf: Die „Krabbelgruppe“ in Unterrath blieb `unklar`, weil die Beleg-Prüfung „an allen Wochentagen“ nicht als Wochentag las. Sie fehlt nicht, denn die Kirchengemeinde steht selbst im Katalog. Die Prüfung kennt jetzt auch „an allen Wochentagen“, „an jedem Werktag“ und „alle Tage“ (`namedWeekdays`).
+
 ### Reviews zu Nachtrag 3 (2027-01-01)
 
 **Plan-Review, Runde 1 – Verdict: Überarbeiten.** Der größere Umkreis unter `N` ist verworfen: Der Auftrag sagt nicht, was ein gleicher Kurs unter `N` bedeutet, „in der Nähe“ stimmte nicht mehr, und im Nachtlauf hätten beide Fassungen verschwinden können. Ersetzt durch den eigenen Abschnitt.
