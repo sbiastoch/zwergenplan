@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-31T23:31:36+01:00",
+  "generatedAt": "2027-01-01T03:07:02+01:00",
   "horizon": {
-    "from": "2026-12-31",
-    "to": "2027-12-31"
+    "from": "2027-01-01",
+    "to": "2028-01-01"
   },
   "offers": [
     {
@@ -21,7 +21,7 @@
       "availability": {
         "status": "warteliste",
         "note": "10 / 10 Plätze belegt, Anmeldung auf der Warteliste möglich",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/course-details/?displayCourse=2013",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/",
@@ -93,7 +93,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "10 / 10 Plätze belegt",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/course-details/?displayCourse=2014",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/",
@@ -165,7 +165,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "10 / 10 Plätze belegt",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/course-details/?displayCourse=2015",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/",
@@ -238,7 +238,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=271&date=181648",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -489,7 +489,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=274&date=181573",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -740,7 +740,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=777&date=187943",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -991,7 +991,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=253&date=181993",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -1242,7 +1242,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=251&date=187891",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -1493,7 +1493,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=254&date=182195",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -1742,7 +1742,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=273&date=182121",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -1991,7 +1991,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=249&date=182382",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -2242,7 +2242,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=248&date=187956",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -2493,7 +2493,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=250&date=182409",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -2741,7 +2741,7 @@
       "availability": {
         "status": "warteliste",
         "note": "8 / 8 Plätze belegt, Anmeldung auf der Warteliste möglich",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/course-details/?displayCourse=2016",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/",
@@ -2814,7 +2814,7 @@
       "availability": {
         "status": "wenige",
         "note": "Nur noch 2 Plätze frei; Anmeldung über den Buchen-Button",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.kikudoo.com/die-familienweggefahrtin/courses/QYzrXW",
       "sourceUrl": "https://www.kikudoo.com/die-familienweggefahrtin/courses/QYzrXW",
@@ -2861,7 +2861,7 @@
       "availability": {
         "status": "frei",
         "note": "Online buchbar über den Buchen-Button; keine Platzangabe",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.kikudoo.com/die-familienweggefahrtin/courses/QYzrXW",
       "sourceUrl": "https://www.kikudoo.com/die-familienweggefahrtin/courses/QYzrXW",
@@ -2908,16 +2908,11 @@
       "availability": {
         "status": "unbekannt",
         "note": "keine Angabe auf der Seite",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.donnerschweer-tv.de/sportangebote/sportangebot-halle-ohmstede/",
       "sourceUrl": "https://www.donnerschweer-tv.de/sportangebote/sportangebot-halle-ohmstede/",
       "sessions": [
-        {
-          "start": "2026-12-31T15:30:00+01:00",
-          "end": "2026-12-31T17:00:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
         {
           "start": "2027-01-07T15:30:00+01:00",
           "end": "2027-01-07T17:00:00+01:00",
@@ -3160,7 +3155,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzangabe auf der Seite",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.donnerschweer-tv.de/sportangebote/sportangebot-halle-donnerschwee/",
       "sourceUrl": "https://www.donnerschweer-tv.de/sportangebote/sportangebot-halle-donnerschwee/",
@@ -3407,7 +3402,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Einfach vorbeikommen",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.dsc-ol.de/sportarten-breitensport/kindersport",
       "sourceUrl": "https://www.dsc-ol.de/sportarten-breitensport/kindersport",
@@ -3656,7 +3651,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Einfach vorbeikommen",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.dsc-ol.de/sportarten-breitensport/kindersport",
       "sourceUrl": "https://www.dsc-ol.de/sportarten-breitensport/kindersport",
@@ -3905,7 +3900,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Babymassage-nach-Leboyer-fuer-Babys-von-2-6-Monaten/V14100",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -3955,7 +3950,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar online",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Babymassage-nach-Leboyer-fuer-Babys-von-2-6-Monaten/V14101",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -4005,7 +4000,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-April-2026-geborene-Kinder-2Teil/U14052",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -4095,7 +4090,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-April-2027-geborene-Kinder-1Teil/V14050",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -4185,7 +4180,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-April-2027-geborene-Kinder-1Teil/V14051",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -4274,7 +4269,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-April-2027-geborene-Kinder-2Teil/V14052",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -4363,7 +4358,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-April-2027-geborene-Kinder-2Teil/V14053",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -4453,7 +4448,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2026-geborene-Kinder-1Teil/U14074",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -4543,7 +4538,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2026-geborene-Kinder-1Teil/U14075",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -4633,7 +4628,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2026-geborene-Kinder-1Teil/U14076",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -4722,7 +4717,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2026-geborene-Kinder-2Teil/V14009",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -4811,7 +4806,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2026-geborene-Kinder-2Teil/V14010",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -4900,7 +4895,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2026-geborene-Kinder-2Teil/V14004",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -4978,7 +4973,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar online",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2027-geborene-Kinder-1Teil/V14077",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -5068,7 +5063,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar online",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2027-geborene-Kinder-1Teil/V14078",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -5158,7 +5153,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar online",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2027-geborene-Kinder-1Teil/V14079",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -5248,7 +5243,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Dezember-2025-bis-Maerz-2026-geborene-Kinder-2-Teil/U14056",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -5337,7 +5332,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Dezember-2026-geborene-Kinder-1Teil/V14027",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -5426,7 +5421,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Dezember-2026-geborene-Kinder-1Teil/V14026",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -5516,7 +5511,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Dezember-2026-geborene-Kinder-2Teil/V14031",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -5606,7 +5601,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Dezember-2026-geborene-Kinder-2Teil/V14030",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -5696,7 +5691,7 @@
       "availability": {
         "status": "frei",
         "note": "Kurs buchbar",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Februar-2026-geborene-Kinder-2Teil/U14036",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -5785,7 +5780,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Februar-2027-geborene-Kinder-1Teil/V14040",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -5875,7 +5870,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar online",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Februar-2027-geborene-Kinder-2Teil/V14041",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -5965,7 +5960,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Januar-2026-geborene-Kinder-2Teil/U14030",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -6034,7 +6029,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Januar-2027-geborene-Kinder-1Teil/V14034",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -6123,7 +6118,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Januar-2027-geborene-Kinder-1Teil/V14035",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -6213,7 +6208,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar online",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Januar-2027-geborene-Kinder-2Teil/V14036",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -6303,7 +6298,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Januar-2027-geborene-Kinder-2Teil/V14037",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -6393,7 +6388,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-JanuarFebruar-2026-geborene-Kinder-2Teil/U14903",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -6471,7 +6466,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juli-2026-geborene-Kinder-1Teil/U14072",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -6561,7 +6556,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juli-2026-geborene-Kinder-1Teil/U14073",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -6650,7 +6645,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juli-2026-geborene-Kinder-2Teil/V14007",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -6739,7 +6734,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juli-2026-geborene-Kinder-2Teil/V14008",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -6829,7 +6824,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar online",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juli-2027-geborene-Kinder-1Teil/V14075",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -6919,7 +6914,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar online",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juli-2027-geborene-Kinder-1Teil/V14076",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -7008,7 +7003,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juni-2026-geborene-Kinder-2Teil/V14005",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -7098,7 +7093,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juni-2026-geborene-Kinder-2Teil/V14006",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -7187,7 +7182,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juni-2026-geborene-Kinder-2Teil/V14003",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -7265,7 +7260,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar online",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juni-2027-geborene-Kinder-1Teil/V14065",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -7355,7 +7350,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar online",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juni-2027-geborene-Kinder-1Teil/V14066",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -7445,7 +7440,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juni-2027-geborene-Kinder-1Teil/V14064",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -7535,7 +7530,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Mai-2026-geborene-Kinder-2Teil/U14062",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -7613,7 +7608,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Mai-2026-geborene-Kinder-2Teil/U14063",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -7691,7 +7686,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Mai-2027-geborene-Kinder-1Teil/V14058",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -7769,7 +7764,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Mai-2027-geborene-Kinder-1Teil/V14059",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -7846,7 +7841,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Mai-2027-geborene-Kinder-2Teil/V14060",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -7923,7 +7918,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Mai-2027-geborene-Kinder-2Teil/V14061",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -8001,7 +7996,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Maerz-2026-geborene-Kinder-2Teil/U14040",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -8091,7 +8086,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Maerz-2027-geborene-Kinder-1Teil/V14043",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -8181,7 +8176,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Maerz-2027-geborene-Kinder-1Teil/V14044",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -8270,7 +8265,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Maerz-2027-geborene-Kinder-2Teil/V14045",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -8359,7 +8354,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Maerz-2027-geborene-Kinder-2Teil/V14046",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -8449,7 +8444,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-November-2026-geborene-Kinder-1Teil/V14019",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -8538,7 +8533,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-November-2026-geborene-Kinder-1Teil/V14020",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -8628,7 +8623,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-November-2026-geborene-Kinder-2Teil/V14021",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -8718,7 +8713,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-November-2026-geborene-Kinder-2Teil/V14022",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -8808,7 +8803,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Oktober-2026-geborene-Kinder-1Teil/V14014",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -8886,7 +8881,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Oktober-2026-geborene-Kinder-1Teil/V14015",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -8975,7 +8970,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Oktober-2026-geborene-Kinder-2Teil/V14016",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -9053,7 +9048,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Oktober-2026-geborene-Kinder-2Teil/V14017",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -9143,7 +9138,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-September-2026-geborene-Kinder-1Teil/U14080",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -9233,7 +9228,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-September-2026-geborene-Kinder-1Teil/U14081",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -9322,7 +9317,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-September-2026-geborene-Kinder-2Teil/V14011",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -9411,7 +9406,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-September-2026-geborene-Kinder-2Teil/V14013",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -9488,7 +9483,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-September-2027-geborene-Kinder-1Teil/V14080",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -9577,7 +9572,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-September-2027-geborene-Kinder-1Teil/V14081",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -9668,7 +9663,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar online",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Krabbel--und-Spieltreff-fuer-Eltern-und-Kinder-ab-9-Monaten/V14106",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -9739,7 +9734,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Krabbel--und-Spieltreff-fuer-Eltern-und-Kinder-ab-9-Monaten/V14105",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -9810,7 +9805,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/nappydancers-Eltern-Kind-Tanzen-15-bis-ca-35-Jahre/V14107",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -9873,7 +9868,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/nappydancers-Eltern-Kind-Tanzen-15-bis-ca-35-Jahre/V14108",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -9935,7 +9930,7 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -9965,7 +9960,7 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -9996,7 +9991,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -10026,7 +10021,7 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -10055,7 +10050,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -10084,7 +10079,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar online",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Wie-schoen-dass-Du-da-bist/V14110",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -10114,7 +10109,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Offener Treff, keine Anmeldung nötig",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.efg-ol.de/termine/489-krabbelgruppe",
       "sourceUrl": "https://www.efg-ol.de/termine/489-krabbelgruppe",
@@ -10359,7 +10354,7 @@
       "cost": "kostenlos",
       "availability": {
         "status": "ohne-anmeldung",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://kreuzkirche-oldenburg.de/dabeisein-mitmachen/krabbelgruppe",
       "sourceUrl": "https://kreuzkirche-oldenburg.de/dabeisein-mitmachen/krabbelgruppe",
@@ -10603,7 +10598,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über die Kursseite (Details und Buchung)",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://app.nappydancers.de/by/katharina-hammel",
       "sourceUrl": "https://app.nappydancers.de/by/katharina-hammel",
@@ -10666,7 +10661,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über die Kursseite (Details und Buchung)",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://app.nappydancers.de/by/katharina-hammel",
       "sourceUrl": "https://app.nappydancers.de/by/katharina-hammel",
@@ -10729,7 +10724,7 @@
       "availability": {
         "status": "warteliste",
         "note": "0 freie Plätze, Eintrag in die Warteliste möglich",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://buchung.olantis.com/de/course_blocks/details/6099/",
       "sourceUrl": "https://buchung.olantis.com/de/bookings/block_list/course_id/19/",
@@ -10803,7 +10798,7 @@
       "availability": {
         "status": "frei",
         "note": "15 freie Plätze; Buchung ab 07.01.2027, 10:00",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://buchung.olantis.com/de/course_blocks/details/6810/",
       "sourceUrl": "https://buchung.olantis.com/de/bookings/block_list/course_id/28/",
@@ -10874,7 +10869,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Offener Treff ohne Anmeldung",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/was-ist-los-in-oldenburg.html",
       "sourceUrl": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/was-ist-los-in-oldenburg.html",
@@ -11129,7 +11124,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -11187,6 +11182,157 @@
       }
     },
     {
+      "id": "etdfs3j6",
+      "providerId": "stephanie-wordtmann-babyfit",
+      "venueId": "stephanie-wordtmann-babyfit",
+      "title": "Babyfit 4–8 Monate, Di 09:00 (Bloherfelde, ab 08.06.2027)",
+      "summary": "Babykurs mit wechselnden Spielinseln, Bewegungs- und Wahrnehmungsanregungen und Austausch unter Eltern. Zwei bis drei kreative Stunden im Kurs.",
+      "category": "babykurse",
+      "topics": [
+        "eltern-kind-gruppe",
+        "spielgruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Buchung online über „Jetzt buchen“",
+        "checkedAt": "2027-01-01T03:01:51+01:00"
+      },
+      "url": "https://stephanie-wordtmann.de/babyfit/",
+      "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 8
+      },
+      "sessions": [
+        {
+          "start": "2027-06-08T09:00:00+02:00",
+          "end": "2027-06-08T10:00:00+02:00"
+        },
+        {
+          "start": "2027-06-15T09:00:00+02:00",
+          "end": "2027-06-15T10:00:00+02:00"
+        },
+        {
+          "start": "2027-06-22T09:00:00+02:00",
+          "end": "2027-06-22T10:00:00+02:00"
+        },
+        {
+          "start": "2027-06-29T09:00:00+02:00",
+          "end": "2027-06-29T10:00:00+02:00"
+        },
+        {
+          "start": "2027-07-06T09:00:00+02:00",
+          "end": "2027-07-06T10:00:00+02:00"
+        },
+        {
+          "start": "2027-07-13T09:00:00+02:00",
+          "end": "2027-07-13T10:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-20T09:00:00+02:00",
+          "end": "2027-07-20T10:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-27T09:00:00+02:00",
+          "end": "2027-07-27T10:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-03T09:00:00+02:00",
+          "end": "2027-08-03T10:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-10T09:00:00+02:00",
+          "end": "2027-08-10T10:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        }
+      ],
+      "endKnown": true,
+      "listedAt": "2027-01-01T03:07:02+01:00",
+      "endMayShift": true
+    },
+    {
+      "id": "swoeal41",
+      "providerId": "stephanie-wordtmann-babyfit",
+      "venueId": "stephanie-wordtmann-babyfit",
+      "title": "Babyfit 4–8 Monate, Di 09:00 (Bloherfelde, ab 14.09.2027)",
+      "summary": "Babykurs mit wechselnden Spielinseln, Bewegungs- und Wahrnehmungsanregungen und Austausch unter Eltern. Zwei bis drei kreative Stunden im Kurs.",
+      "category": "babykurse",
+      "topics": [
+        "eltern-kind-gruppe",
+        "spielgruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Buchung online über „Jetzt buchen“",
+        "checkedAt": "2027-01-01T03:01:51+01:00"
+      },
+      "url": "https://stephanie-wordtmann.de/babyfit/",
+      "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 8
+      },
+      "sessions": [
+        {
+          "start": "2027-09-14T09:00:00+02:00",
+          "end": "2027-09-14T10:00:00+02:00"
+        },
+        {
+          "start": "2027-09-21T09:00:00+02:00",
+          "end": "2027-09-21T10:00:00+02:00"
+        },
+        {
+          "start": "2027-09-28T09:00:00+02:00",
+          "end": "2027-09-28T10:00:00+02:00"
+        },
+        {
+          "start": "2027-10-05T09:00:00+02:00",
+          "end": "2027-10-05T10:00:00+02:00"
+        },
+        {
+          "start": "2027-10-12T09:00:00+02:00",
+          "end": "2027-10-12T10:00:00+02:00"
+        },
+        {
+          "start": "2027-10-19T09:00:00+02:00",
+          "end": "2027-10-19T10:00:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-10-26T09:00:00+02:00",
+          "end": "2027-10-26T10:00:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-11-02T09:00:00+01:00",
+          "end": "2027-11-02T10:00:00+01:00"
+        },
+        {
+          "start": "2027-11-09T09:00:00+01:00",
+          "end": "2027-11-09T10:00:00+01:00"
+        },
+        {
+          "start": "2027-11-16T09:00:00+01:00",
+          "end": "2027-11-16T10:00:00+01:00"
+        }
+      ],
+      "endKnown": true,
+      "listedAt": "2027-01-01T03:07:02+01:00",
+      "endMayShift": true
+    },
+    {
       "id": "po50tkmu",
       "providerId": "stephanie-wordtmann-babyfit",
       "venueId": "stephanie-wordtmann-babyfit",
@@ -11203,7 +11349,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -11261,6 +11407,80 @@
       }
     },
     {
+      "id": "hzs2ecsz",
+      "providerId": "stephanie-wordtmann-babyfit",
+      "venueId": "stephanie-wordtmann-babyfit-kleine-amalie-oldenburg",
+      "title": "Babyfit 4–8 Monate, Di 09:00 (Kleine Amalie, ab 11.05.2027)",
+      "summary": "Babykurs mit wechselnden Spielinseln, Bewegungs- und Wahrnehmungsanregungen und Austausch unter Eltern. Zwei bis drei kreative Stunden im Kurs.",
+      "category": "babykurse",
+      "topics": [
+        "eltern-kind-gruppe",
+        "spielgruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Buchung online über „Jetzt buchen“",
+        "checkedAt": "2027-01-01T03:01:51+01:00"
+      },
+      "url": "https://stephanie-wordtmann.de/babyfit/",
+      "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 8
+      },
+      "sessions": [
+        {
+          "start": "2027-05-11T09:00:00+02:00",
+          "end": "2027-05-11T10:00:00+02:00"
+        },
+        {
+          "start": "2027-05-18T09:00:00+02:00",
+          "end": "2027-05-18T10:00:00+02:00",
+          "maybeOff": "Pfingstferien"
+        },
+        {
+          "start": "2027-05-25T09:00:00+02:00",
+          "end": "2027-05-25T10:00:00+02:00"
+        },
+        {
+          "start": "2027-06-01T09:00:00+02:00",
+          "end": "2027-06-01T10:00:00+02:00"
+        },
+        {
+          "start": "2027-06-08T09:00:00+02:00",
+          "end": "2027-06-08T10:00:00+02:00"
+        },
+        {
+          "start": "2027-06-15T09:00:00+02:00",
+          "end": "2027-06-15T10:00:00+02:00"
+        },
+        {
+          "start": "2027-06-22T09:00:00+02:00",
+          "end": "2027-06-22T10:00:00+02:00"
+        },
+        {
+          "start": "2027-06-29T09:00:00+02:00",
+          "end": "2027-06-29T10:00:00+02:00"
+        },
+        {
+          "start": "2027-07-06T09:00:00+02:00",
+          "end": "2027-07-06T10:00:00+02:00"
+        },
+        {
+          "start": "2027-07-13T09:00:00+02:00",
+          "end": "2027-07-13T10:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        }
+      ],
+      "endKnown": true,
+      "listedAt": "2027-01-01T03:07:02+01:00",
+      "endMayShift": true
+    },
+    {
       "id": "riarx05l",
       "providerId": "stephanie-wordtmann-babyfit",
       "venueId": "stephanie-wordtmann-babyfit-kleine-amalie-oldenburg",
@@ -11277,7 +11497,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -11335,6 +11555,229 @@
       }
     },
     {
+      "id": "leo8zj9o",
+      "providerId": "stephanie-wordtmann-babyfit",
+      "venueId": "stephanie-wordtmann-babyfit-kleine-amalie-oldenburg",
+      "title": "Babyfit 4–8 Monate, Di 09:00 (Kleine Amalie, ab 24.08.2027)",
+      "summary": "Babykurs mit wechselnden Spielinseln, Bewegungs- und Wahrnehmungsanregungen und Austausch unter Eltern. Zwei bis drei kreative Stunden im Kurs.",
+      "category": "babykurse",
+      "topics": [
+        "eltern-kind-gruppe",
+        "spielgruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Buchung online über „Jetzt buchen“",
+        "checkedAt": "2027-01-01T03:01:51+01:00"
+      },
+      "url": "https://stephanie-wordtmann.de/babyfit/",
+      "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 8
+      },
+      "sessions": [
+        {
+          "start": "2027-08-24T09:00:00+02:00",
+          "end": "2027-08-24T10:00:00+02:00"
+        },
+        {
+          "start": "2027-08-31T09:00:00+02:00",
+          "end": "2027-08-31T10:00:00+02:00"
+        },
+        {
+          "start": "2027-09-07T09:00:00+02:00",
+          "end": "2027-09-07T10:00:00+02:00"
+        },
+        {
+          "start": "2027-09-14T09:00:00+02:00",
+          "end": "2027-09-14T10:00:00+02:00"
+        },
+        {
+          "start": "2027-09-21T09:00:00+02:00",
+          "end": "2027-09-21T10:00:00+02:00"
+        },
+        {
+          "start": "2027-09-28T09:00:00+02:00",
+          "end": "2027-09-28T10:00:00+02:00"
+        },
+        {
+          "start": "2027-10-05T09:00:00+02:00",
+          "end": "2027-10-05T10:00:00+02:00"
+        },
+        {
+          "start": "2027-10-12T09:00:00+02:00",
+          "end": "2027-10-12T10:00:00+02:00"
+        },
+        {
+          "start": "2027-10-19T09:00:00+02:00",
+          "end": "2027-10-19T10:00:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-10-26T09:00:00+02:00",
+          "end": "2027-10-26T10:00:00+02:00",
+          "maybeOff": "Herbstferien"
+        }
+      ],
+      "endKnown": true,
+      "listedAt": "2027-01-01T03:07:02+01:00",
+      "endMayShift": true
+    },
+    {
+      "id": "36qdu5pk",
+      "providerId": "stephanie-wordtmann-babyfit",
+      "venueId": "stephanie-wordtmann-babyfit",
+      "title": "Babyfit 4–8 Monate, Di 9:00 (Bloherfelde)",
+      "summary": "Babykurs mit wöchentlich wechselnden Spielinseln, Sinnes- und Bewegungsanregungen sowie Austausch zwischen den Eltern. Versäumte Einheiten werden nicht nachgeholt.",
+      "category": "babykurse",
+      "topics": [
+        "spielgruppe",
+        "eltern-kind-gruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "195 € (10 Termine), Epassi-Mitglieder 70 €",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Buchung über „Jetzt buchen“, Platzangabe fehlt",
+        "checkedAt": "2027-01-01T03:01:51+01:00"
+      },
+      "url": "https://stephanie-wordtmann.de/babyfit/",
+      "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 8
+      },
+      "sessions": [
+        {
+          "start": "2027-11-30T09:00:00+01:00",
+          "end": "2027-11-30T10:00:00+01:00"
+        },
+        {
+          "start": "2027-12-07T09:00:00+01:00",
+          "end": "2027-12-07T10:00:00+01:00"
+        },
+        {
+          "start": "2027-12-14T09:00:00+01:00",
+          "end": "2027-12-14T10:00:00+01:00"
+        },
+        {
+          "start": "2027-12-21T09:00:00+01:00",
+          "end": "2027-12-21T10:00:00+01:00"
+        },
+        {
+          "start": "2027-12-28T09:00:00+01:00",
+          "end": "2027-12-28T10:00:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2028-01-04T09:00:00+01:00",
+          "end": "2028-01-04T10:00:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2028-01-11T09:00:00+01:00",
+          "end": "2028-01-11T10:00:00+01:00"
+        },
+        {
+          "start": "2028-01-18T09:00:00+01:00",
+          "end": "2028-01-18T10:00:00+01:00"
+        },
+        {
+          "start": "2028-01-25T09:00:00+01:00",
+          "end": "2028-01-25T10:00:00+01:00"
+        },
+        {
+          "start": "2028-02-01T09:00:00+01:00",
+          "end": "2028-02-01T10:00:00+01:00",
+          "maybeOff": "Halbjahresferien"
+        }
+      ],
+      "endKnown": true,
+      "listedAt": "2027-01-01T03:07:02+01:00",
+      "endMayShift": true
+    },
+    {
+      "id": "7c1pfebw",
+      "providerId": "stephanie-wordtmann-babyfit",
+      "venueId": "stephanie-wordtmann-babyfit-kleine-amalie-oldenburg",
+      "title": "Babyfit 4–8 Monate, Di 9:00 (Kleine Amalie)",
+      "summary": "Babykurs mit wöchentlich wechselnden Spielinseln, Sinnes- und Bewegungsanregungen sowie Austausch zwischen den Eltern. Versäumte Einheiten werden nicht nachgeholt.",
+      "category": "babykurse",
+      "topics": [
+        "spielgruppe",
+        "eltern-kind-gruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "195 € (10 Termine), Epassi-Mitglieder 70 €",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Buchung über „Jetzt buchen“, Platzangabe fehlt",
+        "checkedAt": "2027-01-01T03:01:51+01:00"
+      },
+      "url": "https://stephanie-wordtmann.de/babyfit/",
+      "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 8
+      },
+      "sessions": [
+        {
+          "start": "2027-11-09T09:00:00+01:00",
+          "end": "2027-11-09T10:00:00+01:00"
+        },
+        {
+          "start": "2027-11-16T09:00:00+01:00",
+          "end": "2027-11-16T10:00:00+01:00"
+        },
+        {
+          "start": "2027-11-23T09:00:00+01:00",
+          "end": "2027-11-23T10:00:00+01:00"
+        },
+        {
+          "start": "2027-11-30T09:00:00+01:00",
+          "end": "2027-11-30T10:00:00+01:00"
+        },
+        {
+          "start": "2027-12-07T09:00:00+01:00",
+          "end": "2027-12-07T10:00:00+01:00"
+        },
+        {
+          "start": "2027-12-14T09:00:00+01:00",
+          "end": "2027-12-14T10:00:00+01:00"
+        },
+        {
+          "start": "2027-12-21T09:00:00+01:00",
+          "end": "2027-12-21T10:00:00+01:00"
+        },
+        {
+          "start": "2027-12-28T09:00:00+01:00",
+          "end": "2027-12-28T10:00:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2028-01-04T09:00:00+01:00",
+          "end": "2028-01-04T10:00:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2028-01-11T09:00:00+01:00",
+          "end": "2028-01-11T10:00:00+01:00"
+        }
+      ],
+      "endKnown": true,
+      "listedAt": "2027-01-01T03:07:02+01:00",
+      "endMayShift": true
+    },
+    {
       "id": "emicflo4",
       "providerId": "stephanie-wordtmann-babyfit",
       "venueId": "stephanie-wordtmann-babyfit-hebammenpraxis-he-y-oldenburg",
@@ -11351,7 +11794,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -11410,6 +11853,231 @@
       }
     },
     {
+      "id": "pglig6gm",
+      "providerId": "stephanie-wordtmann-babyfit",
+      "venueId": "stephanie-wordtmann-babyfit-hebammenpraxis-he-y-oldenburg",
+      "title": "Babyfit 4–8 Monate, Fr 09:00 (HE:Y Nadorst, ab 27.08.2027)",
+      "summary": "Babykurs mit wechselnden Spielinseln, Bewegungs- und Wahrnehmungsanregungen und Austausch unter Eltern. Zwei bis drei kreative Stunden im Kurs.",
+      "category": "babykurse",
+      "topics": [
+        "eltern-kind-gruppe",
+        "spielgruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Buchung online über „Jetzt buchen“",
+        "checkedAt": "2027-01-01T03:01:51+01:00"
+      },
+      "url": "https://stephanie-wordtmann.de/babyfit/",
+      "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 8
+      },
+      "sessions": [
+        {
+          "start": "2027-08-27T09:00:00+02:00",
+          "end": "2027-08-27T10:00:00+02:00"
+        },
+        {
+          "start": "2027-09-03T09:00:00+02:00",
+          "end": "2027-09-03T10:00:00+02:00"
+        },
+        {
+          "start": "2027-09-10T09:00:00+02:00",
+          "end": "2027-09-10T10:00:00+02:00"
+        },
+        {
+          "start": "2027-09-17T09:00:00+02:00",
+          "end": "2027-09-17T10:00:00+02:00"
+        },
+        {
+          "start": "2027-09-24T09:00:00+02:00",
+          "end": "2027-09-24T10:00:00+02:00"
+        },
+        {
+          "start": "2027-10-01T09:00:00+02:00",
+          "end": "2027-10-01T10:00:00+02:00"
+        },
+        {
+          "start": "2027-10-08T09:00:00+02:00",
+          "end": "2027-10-08T10:00:00+02:00"
+        },
+        {
+          "start": "2027-10-15T09:00:00+02:00",
+          "end": "2027-10-15T10:00:00+02:00"
+        },
+        {
+          "start": "2027-10-22T09:00:00+02:00",
+          "end": "2027-10-22T10:00:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-10-29T09:00:00+02:00",
+          "end": "2027-10-29T10:00:00+02:00",
+          "maybeOff": "Herbstferien"
+        }
+      ],
+      "endKnown": true,
+      "listedAt": "2027-01-01T03:07:02+01:00",
+      "endMayShift": true
+    },
+    {
+      "id": "wy4eagec",
+      "providerId": "stephanie-wordtmann-babyfit",
+      "venueId": "stephanie-wordtmann-babyfit-hebammenpraxis-he-y-oldenburg",
+      "title": "Babyfit 4–8 Monate, Fr 09:00 (HE:Y Nadorst, ab 28.05.2027)",
+      "summary": "Babykurs mit wechselnden Spielinseln, Bewegungs- und Wahrnehmungsanregungen und Austausch unter Eltern. Zwei bis drei kreative Stunden im Kurs.",
+      "category": "babykurse",
+      "topics": [
+        "eltern-kind-gruppe",
+        "spielgruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Buchung online über „Jetzt buchen“",
+        "checkedAt": "2027-01-01T03:01:51+01:00"
+      },
+      "url": "https://stephanie-wordtmann.de/babyfit/",
+      "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 8
+      },
+      "sessions": [
+        {
+          "start": "2027-05-28T09:00:00+02:00",
+          "end": "2027-05-28T10:00:00+02:00"
+        },
+        {
+          "start": "2027-06-04T09:00:00+02:00",
+          "end": "2027-06-04T10:00:00+02:00"
+        },
+        {
+          "start": "2027-06-11T09:00:00+02:00",
+          "end": "2027-06-11T10:00:00+02:00"
+        },
+        {
+          "start": "2027-06-18T09:00:00+02:00",
+          "end": "2027-06-18T10:00:00+02:00"
+        },
+        {
+          "start": "2027-06-25T09:00:00+02:00",
+          "end": "2027-06-25T10:00:00+02:00"
+        },
+        {
+          "start": "2027-07-02T09:00:00+02:00",
+          "end": "2027-07-02T10:00:00+02:00"
+        },
+        {
+          "start": "2027-07-09T09:00:00+02:00",
+          "end": "2027-07-09T10:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-16T09:00:00+02:00",
+          "end": "2027-07-16T10:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-23T09:00:00+02:00",
+          "end": "2027-07-23T10:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-30T09:00:00+02:00",
+          "end": "2027-07-30T10:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        }
+      ],
+      "endKnown": true,
+      "listedAt": "2027-01-01T03:07:02+01:00",
+      "endMayShift": true
+    },
+    {
+      "id": "w1xhasoz",
+      "providerId": "stephanie-wordtmann-babyfit",
+      "venueId": "stephanie-wordtmann-babyfit-hebammenpraxis-he-y-oldenburg",
+      "title": "Babyfit 4–8 Monate, Fr 9:00 (HE:Y)",
+      "summary": "Babykurs mit wöchentlich wechselnden Spielinseln, Sinnes- und Bewegungsanregungen sowie Austausch zwischen den Eltern. Versäumte Einheiten werden nicht nachgeholt.",
+      "category": "babykurse",
+      "topics": [
+        "spielgruppe",
+        "eltern-kind-gruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "195 € (10 Termine), Epassi-Mitglieder 70 €",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Buchung über „Jetzt buchen“, Platzangabe fehlt",
+        "checkedAt": "2027-01-01T03:01:51+01:00"
+      },
+      "url": "https://stephanie-wordtmann.de/babyfit/",
+      "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 8
+      },
+      "sessions": [
+        {
+          "start": "2027-11-12T09:00:00+01:00",
+          "end": "2027-11-12T10:00:00+01:00"
+        },
+        {
+          "start": "2027-11-19T09:00:00+01:00",
+          "end": "2027-11-19T10:00:00+01:00"
+        },
+        {
+          "start": "2027-11-26T09:00:00+01:00",
+          "end": "2027-11-26T10:00:00+01:00"
+        },
+        {
+          "start": "2027-12-03T09:00:00+01:00",
+          "end": "2027-12-03T10:00:00+01:00"
+        },
+        {
+          "start": "2027-12-10T09:00:00+01:00",
+          "end": "2027-12-10T10:00:00+01:00"
+        },
+        {
+          "start": "2027-12-17T09:00:00+01:00",
+          "end": "2027-12-17T10:00:00+01:00"
+        },
+        {
+          "start": "2027-12-24T09:00:00+01:00",
+          "end": "2027-12-24T10:00:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2027-12-31T09:00:00+01:00",
+          "end": "2027-12-31T10:00:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2028-01-07T09:00:00+01:00",
+          "end": "2028-01-07T10:00:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2028-01-14T09:00:00+01:00",
+          "end": "2028-01-14T10:00:00+01:00"
+        }
+      ],
+      "endKnown": true,
+      "listedAt": "2027-01-01T03:07:02+01:00",
+      "endMayShift": true
+    },
+    {
       "id": "rkh6lziu",
       "providerId": "stephanie-wordtmann-babyfit",
       "venueId": "stephanie-wordtmann-babyfit-2",
@@ -11426,7 +12094,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -11481,6 +12149,79 @@
       }
     },
     {
+      "id": "o0si9bgb",
+      "providerId": "stephanie-wordtmann-babyfit",
+      "venueId": "stephanie-wordtmann-babyfit-2",
+      "title": "Babyfit 4–8 Monate, Mi 09:00 (Tweelbäke, ab 11.08.2027)",
+      "summary": "Babykurs mit wechselnden Spielinseln, Bewegungs- und Wahrnehmungsanregungen und Austausch unter Eltern. Zwei bis drei kreative Stunden im Kurs.",
+      "category": "babykurse",
+      "topics": [
+        "eltern-kind-gruppe",
+        "spielgruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Buchung online über „Jetzt buchen“",
+        "checkedAt": "2027-01-01T03:01:51+01:00"
+      },
+      "url": "https://stephanie-wordtmann.de/babyfit/",
+      "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 8
+      },
+      "sessions": [
+        {
+          "start": "2027-08-11T09:00:00+02:00",
+          "end": "2027-08-11T10:00:00+02:00"
+        },
+        {
+          "start": "2027-08-18T09:00:00+02:00",
+          "end": "2027-08-18T10:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-25T09:00:00+02:00",
+          "end": "2027-08-25T10:00:00+02:00"
+        },
+        {
+          "start": "2027-09-01T09:00:00+02:00",
+          "end": "2027-09-01T10:00:00+02:00"
+        },
+        {
+          "start": "2027-09-08T09:00:00+02:00",
+          "end": "2027-09-08T10:00:00+02:00"
+        },
+        {
+          "start": "2027-09-15T09:00:00+02:00",
+          "end": "2027-09-15T10:00:00+02:00"
+        },
+        {
+          "start": "2027-09-22T09:00:00+02:00",
+          "end": "2027-09-22T10:00:00+02:00"
+        },
+        {
+          "start": "2027-09-29T09:00:00+02:00",
+          "end": "2027-09-29T10:00:00+02:00"
+        },
+        {
+          "start": "2027-10-06T09:00:00+02:00",
+          "end": "2027-10-06T10:00:00+02:00"
+        },
+        {
+          "start": "2027-10-13T09:00:00+02:00",
+          "end": "2027-10-13T10:00:00+02:00"
+        }
+      ],
+      "endKnown": true,
+      "listedAt": "2027-01-01T03:07:02+01:00",
+      "endMayShift": true
+    },
+    {
       "id": "c288siwb",
       "providerId": "stephanie-wordtmann-babyfit",
       "venueId": "stephanie-wordtmann-babyfit-2",
@@ -11497,7 +12238,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -11554,6 +12295,153 @@
       }
     },
     {
+      "id": "q8wskyep",
+      "providerId": "stephanie-wordtmann-babyfit",
+      "venueId": "stephanie-wordtmann-babyfit-2",
+      "title": "Babyfit 4–8 Monate, Mi 9:00 (Tweelbäke)",
+      "summary": "Babykurs mit wöchentlich wechselnden Spielinseln, Sinnes- und Bewegungsanregungen sowie Austausch zwischen den Eltern. Versäumte Einheiten werden nicht nachgeholt.",
+      "category": "babykurse",
+      "topics": [
+        "spielgruppe",
+        "eltern-kind-gruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "195 € (10 Termine), Epassi-Mitglieder 70 €",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Buchung über „Jetzt buchen“, Platzangabe fehlt",
+        "checkedAt": "2027-01-01T03:01:51+01:00"
+      },
+      "url": "https://stephanie-wordtmann.de/babyfit/",
+      "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 8
+      },
+      "sessions": [
+        {
+          "start": "2027-10-27T09:00:00+02:00",
+          "end": "2027-10-27T10:00:00+02:00"
+        },
+        {
+          "start": "2027-11-03T09:00:00+01:00",
+          "end": "2027-11-03T10:00:00+01:00"
+        },
+        {
+          "start": "2027-11-10T09:00:00+01:00",
+          "end": "2027-11-10T10:00:00+01:00"
+        },
+        {
+          "start": "2027-11-17T09:00:00+01:00",
+          "end": "2027-11-17T10:00:00+01:00"
+        },
+        {
+          "start": "2027-11-24T09:00:00+01:00",
+          "end": "2027-11-24T10:00:00+01:00"
+        },
+        {
+          "start": "2027-12-01T09:00:00+01:00",
+          "end": "2027-12-01T10:00:00+01:00"
+        },
+        {
+          "start": "2027-12-08T09:00:00+01:00",
+          "end": "2027-12-08T10:00:00+01:00"
+        },
+        {
+          "start": "2027-12-15T09:00:00+01:00",
+          "end": "2027-12-15T10:00:00+01:00"
+        },
+        {
+          "start": "2027-12-22T09:00:00+01:00",
+          "end": "2027-12-22T10:00:00+01:00"
+        },
+        {
+          "start": "2027-12-29T09:00:00+01:00",
+          "end": "2027-12-29T10:00:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        }
+      ],
+      "endKnown": true,
+      "listedAt": "2027-01-01T03:07:02+01:00",
+      "endMayShift": true
+    },
+    {
+      "id": "e0ppjxvd",
+      "providerId": "stephanie-wordtmann-babyfit",
+      "venueId": "stephanie-wordtmann-babyfit",
+      "title": "Babyfit 4–8 Monate, Mo 09:00 (Bloherfelde, ab 04.10.2027)",
+      "summary": "Babykurs mit wechselnden Spielinseln, Bewegungs- und Wahrnehmungsanregungen und Austausch unter Eltern. Zwei bis drei kreative Stunden im Kurs.",
+      "category": "babykurse",
+      "topics": [
+        "eltern-kind-gruppe",
+        "spielgruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Buchung online über „Jetzt buchen“",
+        "checkedAt": "2027-01-01T03:01:51+01:00"
+      },
+      "url": "https://stephanie-wordtmann.de/babyfit/",
+      "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 8
+      },
+      "sessions": [
+        {
+          "start": "2027-10-04T09:00:00+02:00",
+          "end": "2027-10-04T10:00:00+02:00"
+        },
+        {
+          "start": "2027-10-11T09:00:00+02:00",
+          "end": "2027-10-11T10:00:00+02:00"
+        },
+        {
+          "start": "2027-10-18T09:00:00+02:00",
+          "end": "2027-10-18T10:00:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-10-25T09:00:00+02:00",
+          "end": "2027-10-25T10:00:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-11-01T09:00:00+01:00",
+          "end": "2027-11-01T10:00:00+01:00"
+        },
+        {
+          "start": "2027-11-08T09:00:00+01:00",
+          "end": "2027-11-08T10:00:00+01:00"
+        },
+        {
+          "start": "2027-11-15T09:00:00+01:00",
+          "end": "2027-11-15T10:00:00+01:00"
+        },
+        {
+          "start": "2027-11-22T09:00:00+01:00",
+          "end": "2027-11-22T10:00:00+01:00"
+        },
+        {
+          "start": "2027-11-29T09:00:00+01:00",
+          "end": "2027-11-29T10:00:00+01:00"
+        },
+        {
+          "start": "2027-12-06T09:00:00+01:00",
+          "end": "2027-12-06T10:00:00+01:00"
+        }
+      ],
+      "endKnown": true,
+      "listedAt": "2027-01-01T03:07:02+01:00",
+      "endMayShift": true
+    },
+    {
       "id": "0i3765kx",
       "providerId": "stephanie-wordtmann-babyfit",
       "venueId": "stephanie-wordtmann-babyfit",
@@ -11570,7 +12458,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -11643,7 +12531,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -11700,6 +12588,84 @@
       }
     },
     {
+      "id": "nmyt4m4r",
+      "providerId": "stephanie-wordtmann-babyfit",
+      "venueId": "stephanie-wordtmann-babyfit",
+      "title": "Babyfit 4–8 Monate, Mo 09:00 (Bloherfelde, ab 28.06.2027)",
+      "summary": "Babykurs mit wechselnden Spielinseln, Bewegungs- und Wahrnehmungsanregungen und Austausch unter Eltern. Zwei bis drei kreative Stunden im Kurs.",
+      "category": "babykurse",
+      "topics": [
+        "eltern-kind-gruppe",
+        "spielgruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Buchung online über „Jetzt buchen“",
+        "checkedAt": "2027-01-01T03:01:51+01:00"
+      },
+      "url": "https://stephanie-wordtmann.de/babyfit/",
+      "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 8
+      },
+      "sessions": [
+        {
+          "start": "2027-06-28T09:00:00+02:00",
+          "end": "2027-06-28T10:00:00+02:00"
+        },
+        {
+          "start": "2027-07-05T09:00:00+02:00",
+          "end": "2027-07-05T10:00:00+02:00"
+        },
+        {
+          "start": "2027-07-12T09:00:00+02:00",
+          "end": "2027-07-12T10:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-19T09:00:00+02:00",
+          "end": "2027-07-19T10:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-26T09:00:00+02:00",
+          "end": "2027-07-26T10:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-02T09:00:00+02:00",
+          "end": "2027-08-02T10:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-09T09:00:00+02:00",
+          "end": "2027-08-09T10:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-16T09:00:00+02:00",
+          "end": "2027-08-16T10:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-23T09:00:00+02:00",
+          "end": "2027-08-23T10:00:00+02:00"
+        },
+        {
+          "start": "2027-08-30T09:00:00+02:00",
+          "end": "2027-08-30T10:00:00+02:00"
+        }
+      ],
+      "endKnown": true,
+      "listedAt": "2027-01-01T03:07:02+01:00",
+      "endMayShift": true
+    },
+    {
       "id": "8t91ota4",
       "providerId": "stephanie-wordtmann-babyfit",
       "venueId": "stephanie-wordtmann-babyfit",
@@ -11716,7 +12682,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -11774,6 +12740,157 @@
       }
     },
     {
+      "id": "jlef2koh",
+      "providerId": "stephanie-wordtmann-babyfit",
+      "venueId": "stephanie-wordtmann-babyfit",
+      "title": "Babyfit 8–18 Monate, Di 10:30 (Bloherfelde, ab 08.06.2027)",
+      "summary": "Babykurs mit wechselnden Spielinseln, Bewegungs- und Wahrnehmungsanregungen und Austausch unter Eltern. Zwei bis drei kreative Stunden im Kurs.",
+      "category": "babykurse",
+      "topics": [
+        "eltern-kind-gruppe",
+        "spielgruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Buchung online über „Jetzt buchen“",
+        "checkedAt": "2027-01-01T03:01:51+01:00"
+      },
+      "url": "https://stephanie-wordtmann.de/babyfit/",
+      "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+      "age": {
+        "minMonths": 8,
+        "maxMonths": 18
+      },
+      "sessions": [
+        {
+          "start": "2027-06-08T10:30:00+02:00",
+          "end": "2027-06-08T11:30:00+02:00"
+        },
+        {
+          "start": "2027-06-15T10:30:00+02:00",
+          "end": "2027-06-15T11:30:00+02:00"
+        },
+        {
+          "start": "2027-06-22T10:30:00+02:00",
+          "end": "2027-06-22T11:30:00+02:00"
+        },
+        {
+          "start": "2027-06-29T10:30:00+02:00",
+          "end": "2027-06-29T11:30:00+02:00"
+        },
+        {
+          "start": "2027-07-06T10:30:00+02:00",
+          "end": "2027-07-06T11:30:00+02:00"
+        },
+        {
+          "start": "2027-07-13T10:30:00+02:00",
+          "end": "2027-07-13T11:30:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-20T10:30:00+02:00",
+          "end": "2027-07-20T11:30:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-27T10:30:00+02:00",
+          "end": "2027-07-27T11:30:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-03T10:30:00+02:00",
+          "end": "2027-08-03T11:30:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-10T10:30:00+02:00",
+          "end": "2027-08-10T11:30:00+02:00",
+          "maybeOff": "Sommerferien"
+        }
+      ],
+      "endKnown": true,
+      "listedAt": "2027-01-01T03:07:02+01:00",
+      "endMayShift": true
+    },
+    {
+      "id": "xtmyewqh",
+      "providerId": "stephanie-wordtmann-babyfit",
+      "venueId": "stephanie-wordtmann-babyfit",
+      "title": "Babyfit 8–18 Monate, Di 10:30 (Bloherfelde, ab 14.09.2027)",
+      "summary": "Babykurs mit wechselnden Spielinseln, Bewegungs- und Wahrnehmungsanregungen und Austausch unter Eltern. Zwei bis drei kreative Stunden im Kurs.",
+      "category": "babykurse",
+      "topics": [
+        "eltern-kind-gruppe",
+        "spielgruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Buchung online über „Jetzt buchen“",
+        "checkedAt": "2027-01-01T03:01:51+01:00"
+      },
+      "url": "https://stephanie-wordtmann.de/babyfit/",
+      "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+      "age": {
+        "minMonths": 8,
+        "maxMonths": 18
+      },
+      "sessions": [
+        {
+          "start": "2027-09-14T10:30:00+02:00",
+          "end": "2027-09-14T11:30:00+02:00"
+        },
+        {
+          "start": "2027-09-21T10:30:00+02:00",
+          "end": "2027-09-21T11:30:00+02:00"
+        },
+        {
+          "start": "2027-09-28T10:30:00+02:00",
+          "end": "2027-09-28T11:30:00+02:00"
+        },
+        {
+          "start": "2027-10-05T10:30:00+02:00",
+          "end": "2027-10-05T11:30:00+02:00"
+        },
+        {
+          "start": "2027-10-12T10:30:00+02:00",
+          "end": "2027-10-12T11:30:00+02:00"
+        },
+        {
+          "start": "2027-10-19T10:30:00+02:00",
+          "end": "2027-10-19T11:30:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-10-26T10:30:00+02:00",
+          "end": "2027-10-26T11:30:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-11-02T10:30:00+01:00",
+          "end": "2027-11-02T11:30:00+01:00"
+        },
+        {
+          "start": "2027-11-09T10:30:00+01:00",
+          "end": "2027-11-09T11:30:00+01:00"
+        },
+        {
+          "start": "2027-11-16T10:30:00+01:00",
+          "end": "2027-11-16T11:30:00+01:00"
+        }
+      ],
+      "endKnown": true,
+      "listedAt": "2027-01-01T03:07:02+01:00",
+      "endMayShift": true
+    },
+    {
       "id": "onuqn1fi",
       "providerId": "stephanie-wordtmann-babyfit",
       "venueId": "stephanie-wordtmann-babyfit",
@@ -11790,7 +12907,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -11848,6 +12965,155 @@
       }
     },
     {
+      "id": "jcf0fo2q",
+      "providerId": "stephanie-wordtmann-babyfit",
+      "venueId": "stephanie-wordtmann-babyfit",
+      "title": "Babyfit 8–18 Monate, Di 10:30 (Bloherfelde)",
+      "summary": "Babykurs mit wöchentlich wechselnden Spielinseln, Sinnes- und Bewegungsanregungen sowie Austausch zwischen den Eltern. Versäumte Einheiten werden nicht nachgeholt.",
+      "category": "babykurse",
+      "topics": [
+        "spielgruppe",
+        "eltern-kind-gruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "195 € (10 Termine), Epassi-Mitglieder 70 €",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Buchung über „Jetzt buchen“, Platzangabe fehlt",
+        "checkedAt": "2027-01-01T03:01:51+01:00"
+      },
+      "url": "https://stephanie-wordtmann.de/babyfit/",
+      "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+      "age": {
+        "minMonths": 8,
+        "maxMonths": 18
+      },
+      "sessions": [
+        {
+          "start": "2027-11-30T10:30:00+01:00",
+          "end": "2027-11-30T11:30:00+01:00"
+        },
+        {
+          "start": "2027-12-07T10:30:00+01:00",
+          "end": "2027-12-07T11:30:00+01:00"
+        },
+        {
+          "start": "2027-12-14T10:30:00+01:00",
+          "end": "2027-12-14T11:30:00+01:00"
+        },
+        {
+          "start": "2027-12-21T10:30:00+01:00",
+          "end": "2027-12-21T11:30:00+01:00"
+        },
+        {
+          "start": "2027-12-28T10:30:00+01:00",
+          "end": "2027-12-28T11:30:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2028-01-04T10:30:00+01:00",
+          "end": "2028-01-04T11:30:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2028-01-11T10:30:00+01:00",
+          "end": "2028-01-11T11:30:00+01:00"
+        },
+        {
+          "start": "2028-01-18T10:30:00+01:00",
+          "end": "2028-01-18T11:30:00+01:00"
+        },
+        {
+          "start": "2028-01-25T10:30:00+01:00",
+          "end": "2028-01-25T11:30:00+01:00"
+        },
+        {
+          "start": "2028-02-01T10:30:00+01:00",
+          "end": "2028-02-01T11:30:00+01:00",
+          "maybeOff": "Halbjahresferien"
+        }
+      ],
+      "endKnown": true,
+      "listedAt": "2027-01-01T03:07:02+01:00",
+      "endMayShift": true
+    },
+    {
+      "id": "4up9138b",
+      "providerId": "stephanie-wordtmann-babyfit",
+      "venueId": "stephanie-wordtmann-babyfit-kleine-amalie-oldenburg",
+      "title": "Babyfit 8–18 Monate, Di 10:30 (Kleine Amalie, ab 11.05.2027)",
+      "summary": "Babykurs mit wechselnden Spielinseln, Bewegungs- und Wahrnehmungsanregungen und Austausch unter Eltern. Zwei bis drei kreative Stunden im Kurs.",
+      "category": "babykurse",
+      "topics": [
+        "eltern-kind-gruppe",
+        "spielgruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Buchung online über „Jetzt buchen“",
+        "checkedAt": "2027-01-01T03:01:51+01:00"
+      },
+      "url": "https://stephanie-wordtmann.de/babyfit/",
+      "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+      "age": {
+        "minMonths": 8,
+        "maxMonths": 18
+      },
+      "sessions": [
+        {
+          "start": "2027-05-11T10:30:00+02:00",
+          "end": "2027-05-11T11:30:00+02:00"
+        },
+        {
+          "start": "2027-05-18T10:30:00+02:00",
+          "end": "2027-05-18T11:30:00+02:00",
+          "maybeOff": "Pfingstferien"
+        },
+        {
+          "start": "2027-05-25T10:30:00+02:00",
+          "end": "2027-05-25T11:30:00+02:00"
+        },
+        {
+          "start": "2027-06-01T10:30:00+02:00",
+          "end": "2027-06-01T11:30:00+02:00"
+        },
+        {
+          "start": "2027-06-08T10:30:00+02:00",
+          "end": "2027-06-08T11:30:00+02:00"
+        },
+        {
+          "start": "2027-06-15T10:30:00+02:00",
+          "end": "2027-06-15T11:30:00+02:00"
+        },
+        {
+          "start": "2027-06-22T10:30:00+02:00",
+          "end": "2027-06-22T11:30:00+02:00"
+        },
+        {
+          "start": "2027-06-29T10:30:00+02:00",
+          "end": "2027-06-29T11:30:00+02:00"
+        },
+        {
+          "start": "2027-07-06T10:30:00+02:00",
+          "end": "2027-07-06T11:30:00+02:00"
+        },
+        {
+          "start": "2027-07-13T10:30:00+02:00",
+          "end": "2027-07-13T11:30:00+02:00",
+          "maybeOff": "Sommerferien"
+        }
+      ],
+      "endKnown": true,
+      "listedAt": "2027-01-01T03:07:02+01:00",
+      "endMayShift": true
+    },
+    {
       "id": "qzqnby6k",
       "providerId": "stephanie-wordtmann-babyfit",
       "venueId": "stephanie-wordtmann-babyfit-kleine-amalie-oldenburg",
@@ -11864,7 +13130,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -11922,6 +13188,154 @@
       }
     },
     {
+      "id": "ssvsy80z",
+      "providerId": "stephanie-wordtmann-babyfit",
+      "venueId": "stephanie-wordtmann-babyfit-kleine-amalie-oldenburg",
+      "title": "Babyfit 8–18 Monate, Di 10:30 (Kleine Amalie, ab 24.08.2027)",
+      "summary": "Babykurs mit wechselnden Spielinseln, Bewegungs- und Wahrnehmungsanregungen und Austausch unter Eltern. Zwei bis drei kreative Stunden im Kurs.",
+      "category": "babykurse",
+      "topics": [
+        "eltern-kind-gruppe",
+        "spielgruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Buchung online über „Jetzt buchen“",
+        "checkedAt": "2027-01-01T03:01:51+01:00"
+      },
+      "url": "https://stephanie-wordtmann.de/babyfit/",
+      "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+      "age": {
+        "minMonths": 8,
+        "maxMonths": 18
+      },
+      "sessions": [
+        {
+          "start": "2027-08-24T10:30:00+02:00",
+          "end": "2027-08-24T11:30:00+02:00"
+        },
+        {
+          "start": "2027-08-31T10:30:00+02:00",
+          "end": "2027-08-31T11:30:00+02:00"
+        },
+        {
+          "start": "2027-09-07T10:30:00+02:00",
+          "end": "2027-09-07T11:30:00+02:00"
+        },
+        {
+          "start": "2027-09-14T10:30:00+02:00",
+          "end": "2027-09-14T11:30:00+02:00"
+        },
+        {
+          "start": "2027-09-21T10:30:00+02:00",
+          "end": "2027-09-21T11:30:00+02:00"
+        },
+        {
+          "start": "2027-09-28T10:30:00+02:00",
+          "end": "2027-09-28T11:30:00+02:00"
+        },
+        {
+          "start": "2027-10-05T10:30:00+02:00",
+          "end": "2027-10-05T11:30:00+02:00"
+        },
+        {
+          "start": "2027-10-12T10:30:00+02:00",
+          "end": "2027-10-12T11:30:00+02:00"
+        },
+        {
+          "start": "2027-10-19T10:30:00+02:00",
+          "end": "2027-10-19T11:30:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-10-26T10:30:00+02:00",
+          "end": "2027-10-26T11:30:00+02:00",
+          "maybeOff": "Herbstferien"
+        }
+      ],
+      "endKnown": true,
+      "listedAt": "2027-01-01T03:07:02+01:00",
+      "endMayShift": true
+    },
+    {
+      "id": "zd0kloxw",
+      "providerId": "stephanie-wordtmann-babyfit",
+      "venueId": "stephanie-wordtmann-babyfit-kleine-amalie-oldenburg",
+      "title": "Babyfit 8–18 Monate, Di 10:30 (Kleine Amalie)",
+      "summary": "Babykurs mit wöchentlich wechselnden Spielinseln, Sinnes- und Bewegungsanregungen sowie Austausch zwischen den Eltern. Versäumte Einheiten werden nicht nachgeholt.",
+      "category": "babykurse",
+      "topics": [
+        "spielgruppe",
+        "eltern-kind-gruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "195 € (10 Termine), Epassi-Mitglieder 70 €",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Buchung über „Jetzt buchen“, Platzangabe fehlt",
+        "checkedAt": "2027-01-01T03:01:51+01:00"
+      },
+      "url": "https://stephanie-wordtmann.de/babyfit/",
+      "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+      "age": {
+        "minMonths": 8,
+        "maxMonths": 18
+      },
+      "sessions": [
+        {
+          "start": "2027-11-09T10:30:00+01:00",
+          "end": "2027-11-09T11:30:00+01:00"
+        },
+        {
+          "start": "2027-11-16T10:30:00+01:00",
+          "end": "2027-11-16T11:30:00+01:00"
+        },
+        {
+          "start": "2027-11-23T10:30:00+01:00",
+          "end": "2027-11-23T11:30:00+01:00"
+        },
+        {
+          "start": "2027-11-30T10:30:00+01:00",
+          "end": "2027-11-30T11:30:00+01:00"
+        },
+        {
+          "start": "2027-12-07T10:30:00+01:00",
+          "end": "2027-12-07T11:30:00+01:00"
+        },
+        {
+          "start": "2027-12-14T10:30:00+01:00",
+          "end": "2027-12-14T11:30:00+01:00"
+        },
+        {
+          "start": "2027-12-21T10:30:00+01:00",
+          "end": "2027-12-21T11:30:00+01:00"
+        },
+        {
+          "start": "2027-12-28T10:30:00+01:00",
+          "end": "2027-12-28T11:30:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2028-01-04T10:30:00+01:00",
+          "end": "2028-01-04T11:30:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2028-01-11T10:30:00+01:00",
+          "end": "2028-01-11T11:30:00+01:00"
+        }
+      ],
+      "endKnown": true,
+      "listedAt": "2027-01-01T03:07:02+01:00",
+      "endMayShift": true
+    },
+    {
       "id": "yfi8crha",
       "providerId": "stephanie-wordtmann-babyfit",
       "venueId": "stephanie-wordtmann-babyfit-hebammenpraxis-he-y-oldenburg",
@@ -11938,7 +13352,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -11997,6 +13411,231 @@
       }
     },
     {
+      "id": "8dp8mr3t",
+      "providerId": "stephanie-wordtmann-babyfit",
+      "venueId": "stephanie-wordtmann-babyfit-hebammenpraxis-he-y-oldenburg",
+      "title": "Babyfit 8–18 Monate, Fr 10:30 (HE:Y Nadorst, ab 27.08.2027)",
+      "summary": "Babykurs mit wechselnden Spielinseln, Bewegungs- und Wahrnehmungsanregungen und Austausch unter Eltern. Zwei bis drei kreative Stunden im Kurs.",
+      "category": "babykurse",
+      "topics": [
+        "eltern-kind-gruppe",
+        "spielgruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Buchung online über „Jetzt buchen“",
+        "checkedAt": "2027-01-01T03:01:51+01:00"
+      },
+      "url": "https://stephanie-wordtmann.de/babyfit/",
+      "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+      "age": {
+        "minMonths": 8,
+        "maxMonths": 18
+      },
+      "sessions": [
+        {
+          "start": "2027-08-27T10:30:00+02:00",
+          "end": "2027-08-27T11:30:00+02:00"
+        },
+        {
+          "start": "2027-09-03T10:30:00+02:00",
+          "end": "2027-09-03T11:30:00+02:00"
+        },
+        {
+          "start": "2027-09-10T10:30:00+02:00",
+          "end": "2027-09-10T11:30:00+02:00"
+        },
+        {
+          "start": "2027-09-17T10:30:00+02:00",
+          "end": "2027-09-17T11:30:00+02:00"
+        },
+        {
+          "start": "2027-09-24T10:30:00+02:00",
+          "end": "2027-09-24T11:30:00+02:00"
+        },
+        {
+          "start": "2027-10-01T10:30:00+02:00",
+          "end": "2027-10-01T11:30:00+02:00"
+        },
+        {
+          "start": "2027-10-08T10:30:00+02:00",
+          "end": "2027-10-08T11:30:00+02:00"
+        },
+        {
+          "start": "2027-10-15T10:30:00+02:00",
+          "end": "2027-10-15T11:30:00+02:00"
+        },
+        {
+          "start": "2027-10-22T10:30:00+02:00",
+          "end": "2027-10-22T11:30:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-10-29T10:30:00+02:00",
+          "end": "2027-10-29T11:30:00+02:00",
+          "maybeOff": "Herbstferien"
+        }
+      ],
+      "endKnown": true,
+      "listedAt": "2027-01-01T03:07:02+01:00",
+      "endMayShift": true
+    },
+    {
+      "id": "l1y4e3j3",
+      "providerId": "stephanie-wordtmann-babyfit",
+      "venueId": "stephanie-wordtmann-babyfit-hebammenpraxis-he-y-oldenburg",
+      "title": "Babyfit 8–18 Monate, Fr 10:30 (HE:Y Nadorst, ab 28.05.2027)",
+      "summary": "Babykurs mit wechselnden Spielinseln, Bewegungs- und Wahrnehmungsanregungen und Austausch unter Eltern. Zwei bis drei kreative Stunden im Kurs.",
+      "category": "babykurse",
+      "topics": [
+        "eltern-kind-gruppe",
+        "spielgruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Buchung online über „Jetzt buchen“",
+        "checkedAt": "2027-01-01T03:01:51+01:00"
+      },
+      "url": "https://stephanie-wordtmann.de/babyfit/",
+      "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+      "age": {
+        "minMonths": 8,
+        "maxMonths": 18
+      },
+      "sessions": [
+        {
+          "start": "2027-05-28T10:30:00+02:00",
+          "end": "2027-05-28T11:30:00+02:00"
+        },
+        {
+          "start": "2027-06-04T10:30:00+02:00",
+          "end": "2027-06-04T11:30:00+02:00"
+        },
+        {
+          "start": "2027-06-11T10:30:00+02:00",
+          "end": "2027-06-11T11:30:00+02:00"
+        },
+        {
+          "start": "2027-06-18T10:30:00+02:00",
+          "end": "2027-06-18T11:30:00+02:00"
+        },
+        {
+          "start": "2027-06-25T10:30:00+02:00",
+          "end": "2027-06-25T11:30:00+02:00"
+        },
+        {
+          "start": "2027-07-02T10:30:00+02:00",
+          "end": "2027-07-02T11:30:00+02:00"
+        },
+        {
+          "start": "2027-07-09T10:30:00+02:00",
+          "end": "2027-07-09T11:30:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-16T10:30:00+02:00",
+          "end": "2027-07-16T11:30:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-23T10:30:00+02:00",
+          "end": "2027-07-23T11:30:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-30T10:30:00+02:00",
+          "end": "2027-07-30T11:30:00+02:00",
+          "maybeOff": "Sommerferien"
+        }
+      ],
+      "endKnown": true,
+      "listedAt": "2027-01-01T03:07:02+01:00",
+      "endMayShift": true
+    },
+    {
+      "id": "q2gjrbh2",
+      "providerId": "stephanie-wordtmann-babyfit",
+      "venueId": "stephanie-wordtmann-babyfit-hebammenpraxis-he-y-oldenburg",
+      "title": "Babyfit 8–18 Monate, Fr 10:30 (HE:Y)",
+      "summary": "Babykurs mit wöchentlich wechselnden Spielinseln, Sinnes- und Bewegungsanregungen sowie Austausch zwischen den Eltern. Versäumte Einheiten werden nicht nachgeholt.",
+      "category": "babykurse",
+      "topics": [
+        "spielgruppe",
+        "eltern-kind-gruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "195 € (10 Termine), Epassi-Mitglieder 70 €",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Buchung über „Jetzt buchen“, Platzangabe fehlt",
+        "checkedAt": "2027-01-01T03:01:51+01:00"
+      },
+      "url": "https://stephanie-wordtmann.de/babyfit/",
+      "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+      "age": {
+        "minMonths": 8,
+        "maxMonths": 18
+      },
+      "sessions": [
+        {
+          "start": "2027-11-12T10:30:00+01:00",
+          "end": "2027-11-12T11:30:00+01:00"
+        },
+        {
+          "start": "2027-11-19T10:30:00+01:00",
+          "end": "2027-11-19T11:30:00+01:00"
+        },
+        {
+          "start": "2027-11-26T10:30:00+01:00",
+          "end": "2027-11-26T11:30:00+01:00"
+        },
+        {
+          "start": "2027-12-03T10:30:00+01:00",
+          "end": "2027-12-03T11:30:00+01:00"
+        },
+        {
+          "start": "2027-12-10T10:30:00+01:00",
+          "end": "2027-12-10T11:30:00+01:00"
+        },
+        {
+          "start": "2027-12-17T10:30:00+01:00",
+          "end": "2027-12-17T11:30:00+01:00"
+        },
+        {
+          "start": "2027-12-24T10:30:00+01:00",
+          "end": "2027-12-24T11:30:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2027-12-31T10:30:00+01:00",
+          "end": "2027-12-31T11:30:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2028-01-07T10:30:00+01:00",
+          "end": "2028-01-07T11:30:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2028-01-14T10:30:00+01:00",
+          "end": "2028-01-14T11:30:00+01:00"
+        }
+      ],
+      "endKnown": true,
+      "listedAt": "2027-01-01T03:07:02+01:00",
+      "endMayShift": true
+    },
+    {
       "id": "klzykybx",
       "providerId": "stephanie-wordtmann-babyfit",
       "venueId": "stephanie-wordtmann-babyfit-2",
@@ -12013,7 +13652,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -12068,6 +13707,79 @@
       }
     },
     {
+      "id": "at3k1r55",
+      "providerId": "stephanie-wordtmann-babyfit",
+      "venueId": "stephanie-wordtmann-babyfit-2",
+      "title": "Babyfit 8–18 Monate, Mi 10:30 (Tweelbäke, ab 11.08.2027)",
+      "summary": "Babykurs mit wechselnden Spielinseln, Bewegungs- und Wahrnehmungsanregungen und Austausch unter Eltern. Zwei bis drei kreative Stunden im Kurs.",
+      "category": "babykurse",
+      "topics": [
+        "eltern-kind-gruppe",
+        "spielgruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Buchung online über „Jetzt buchen“",
+        "checkedAt": "2027-01-01T03:01:51+01:00"
+      },
+      "url": "https://stephanie-wordtmann.de/babyfit/",
+      "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+      "age": {
+        "minMonths": 8,
+        "maxMonths": 18
+      },
+      "sessions": [
+        {
+          "start": "2027-08-11T10:30:00+02:00",
+          "end": "2027-08-11T11:30:00+02:00"
+        },
+        {
+          "start": "2027-08-18T10:30:00+02:00",
+          "end": "2027-08-18T11:30:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-25T10:30:00+02:00",
+          "end": "2027-08-25T11:30:00+02:00"
+        },
+        {
+          "start": "2027-09-01T10:30:00+02:00",
+          "end": "2027-09-01T11:30:00+02:00"
+        },
+        {
+          "start": "2027-09-08T10:30:00+02:00",
+          "end": "2027-09-08T11:30:00+02:00"
+        },
+        {
+          "start": "2027-09-15T10:30:00+02:00",
+          "end": "2027-09-15T11:30:00+02:00"
+        },
+        {
+          "start": "2027-09-22T10:30:00+02:00",
+          "end": "2027-09-22T11:30:00+02:00"
+        },
+        {
+          "start": "2027-09-29T10:30:00+02:00",
+          "end": "2027-09-29T11:30:00+02:00"
+        },
+        {
+          "start": "2027-10-06T10:30:00+02:00",
+          "end": "2027-10-06T11:30:00+02:00"
+        },
+        {
+          "start": "2027-10-13T10:30:00+02:00",
+          "end": "2027-10-13T11:30:00+02:00"
+        }
+      ],
+      "endKnown": true,
+      "listedAt": "2027-01-01T03:07:02+01:00",
+      "endMayShift": true
+    },
+    {
       "id": "mca7vtju",
       "providerId": "stephanie-wordtmann-babyfit",
       "venueId": "stephanie-wordtmann-babyfit-2",
@@ -12084,7 +13796,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -12141,6 +13853,153 @@
       }
     },
     {
+      "id": "xsejza9t",
+      "providerId": "stephanie-wordtmann-babyfit",
+      "venueId": "stephanie-wordtmann-babyfit-2",
+      "title": "Babyfit 8–18 Monate, Mi 10:30 (Tweelbäke)",
+      "summary": "Babykurs mit wöchentlich wechselnden Spielinseln, Sinnes- und Bewegungsanregungen sowie Austausch zwischen den Eltern. Versäumte Einheiten werden nicht nachgeholt.",
+      "category": "babykurse",
+      "topics": [
+        "spielgruppe",
+        "eltern-kind-gruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "195 € (10 Termine), Epassi-Mitglieder 70 €",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Buchung über „Jetzt buchen“, Platzangabe fehlt",
+        "checkedAt": "2027-01-01T03:01:51+01:00"
+      },
+      "url": "https://stephanie-wordtmann.de/babyfit/",
+      "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+      "age": {
+        "minMonths": 8,
+        "maxMonths": 18
+      },
+      "sessions": [
+        {
+          "start": "2027-10-27T10:30:00+02:00",
+          "end": "2027-10-27T11:30:00+02:00"
+        },
+        {
+          "start": "2027-11-03T10:30:00+01:00",
+          "end": "2027-11-03T11:30:00+01:00"
+        },
+        {
+          "start": "2027-11-10T10:30:00+01:00",
+          "end": "2027-11-10T11:30:00+01:00"
+        },
+        {
+          "start": "2027-11-17T10:30:00+01:00",
+          "end": "2027-11-17T11:30:00+01:00"
+        },
+        {
+          "start": "2027-11-24T10:30:00+01:00",
+          "end": "2027-11-24T11:30:00+01:00"
+        },
+        {
+          "start": "2027-12-01T10:30:00+01:00",
+          "end": "2027-12-01T11:30:00+01:00"
+        },
+        {
+          "start": "2027-12-08T10:30:00+01:00",
+          "end": "2027-12-08T11:30:00+01:00"
+        },
+        {
+          "start": "2027-12-15T10:30:00+01:00",
+          "end": "2027-12-15T11:30:00+01:00"
+        },
+        {
+          "start": "2027-12-22T10:30:00+01:00",
+          "end": "2027-12-22T11:30:00+01:00"
+        },
+        {
+          "start": "2027-12-29T10:30:00+01:00",
+          "end": "2027-12-29T11:30:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        }
+      ],
+      "endKnown": true,
+      "listedAt": "2027-01-01T03:07:02+01:00",
+      "endMayShift": true
+    },
+    {
+      "id": "g7xnhlm9",
+      "providerId": "stephanie-wordtmann-babyfit",
+      "venueId": "stephanie-wordtmann-babyfit",
+      "title": "Babyfit 8–18 Monate, Mo 10:30 (Bloherfelde, ab 04.10.2027)",
+      "summary": "Babykurs mit wechselnden Spielinseln, Bewegungs- und Wahrnehmungsanregungen und Austausch unter Eltern. Zwei bis drei kreative Stunden im Kurs.",
+      "category": "babykurse",
+      "topics": [
+        "eltern-kind-gruppe",
+        "spielgruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Buchung online über „Jetzt buchen“",
+        "checkedAt": "2027-01-01T03:01:51+01:00"
+      },
+      "url": "https://stephanie-wordtmann.de/babyfit/",
+      "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+      "age": {
+        "minMonths": 8,
+        "maxMonths": 18
+      },
+      "sessions": [
+        {
+          "start": "2027-10-04T10:30:00+02:00",
+          "end": "2027-10-04T11:30:00+02:00"
+        },
+        {
+          "start": "2027-10-11T10:30:00+02:00",
+          "end": "2027-10-11T11:30:00+02:00"
+        },
+        {
+          "start": "2027-10-18T10:30:00+02:00",
+          "end": "2027-10-18T11:30:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-10-25T10:30:00+02:00",
+          "end": "2027-10-25T11:30:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-11-01T10:30:00+01:00",
+          "end": "2027-11-01T11:30:00+01:00"
+        },
+        {
+          "start": "2027-11-08T10:30:00+01:00",
+          "end": "2027-11-08T11:30:00+01:00"
+        },
+        {
+          "start": "2027-11-15T10:30:00+01:00",
+          "end": "2027-11-15T11:30:00+01:00"
+        },
+        {
+          "start": "2027-11-22T10:30:00+01:00",
+          "end": "2027-11-22T11:30:00+01:00"
+        },
+        {
+          "start": "2027-11-29T10:30:00+01:00",
+          "end": "2027-11-29T11:30:00+01:00"
+        },
+        {
+          "start": "2027-12-06T10:30:00+01:00",
+          "end": "2027-12-06T11:30:00+01:00"
+        }
+      ],
+      "endKnown": true,
+      "listedAt": "2027-01-01T03:07:02+01:00",
+      "endMayShift": true
+    },
+    {
       "id": "hrztw8af",
       "providerId": "stephanie-wordtmann-babyfit",
       "venueId": "stephanie-wordtmann-babyfit",
@@ -12157,7 +14016,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -12230,7 +14089,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -12287,6 +14146,84 @@
       }
     },
     {
+      "id": "sg4qnm3c",
+      "providerId": "stephanie-wordtmann-babyfit",
+      "venueId": "stephanie-wordtmann-babyfit",
+      "title": "Babyfit 8–18 Monate, Mo 10:30 (Bloherfelde, ab 28.06.2027)",
+      "summary": "Babykurs mit wechselnden Spielinseln, Bewegungs- und Wahrnehmungsanregungen und Austausch unter Eltern. Zwei bis drei kreative Stunden im Kurs.",
+      "category": "babykurse",
+      "topics": [
+        "eltern-kind-gruppe",
+        "spielgruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Buchung online über „Jetzt buchen“",
+        "checkedAt": "2027-01-01T03:01:51+01:00"
+      },
+      "url": "https://stephanie-wordtmann.de/babyfit/",
+      "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+      "age": {
+        "minMonths": 8,
+        "maxMonths": 18
+      },
+      "sessions": [
+        {
+          "start": "2027-06-28T10:30:00+02:00",
+          "end": "2027-06-28T11:30:00+02:00"
+        },
+        {
+          "start": "2027-07-05T10:30:00+02:00",
+          "end": "2027-07-05T11:30:00+02:00"
+        },
+        {
+          "start": "2027-07-12T10:30:00+02:00",
+          "end": "2027-07-12T11:30:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-19T10:30:00+02:00",
+          "end": "2027-07-19T11:30:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-26T10:30:00+02:00",
+          "end": "2027-07-26T11:30:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-02T10:30:00+02:00",
+          "end": "2027-08-02T11:30:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-09T10:30:00+02:00",
+          "end": "2027-08-09T11:30:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-16T10:30:00+02:00",
+          "end": "2027-08-16T11:30:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-23T10:30:00+02:00",
+          "end": "2027-08-23T11:30:00+02:00"
+        },
+        {
+          "start": "2027-08-30T10:30:00+02:00",
+          "end": "2027-08-30T11:30:00+02:00"
+        }
+      ],
+      "endKnown": true,
+      "listedAt": "2027-01-01T03:07:02+01:00",
+      "endMayShift": true
+    },
+    {
       "id": "57ubkj08",
       "providerId": "stephanie-wordtmann-babyfit",
       "venueId": "stephanie-wordtmann-babyfit-2",
@@ -12303,16 +14240,11 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Formular auf der Seite",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babymassagekurs-meets-baby-yoga/",
       "sourceUrl": "https://stephanie-wordtmann.de/babymassagekurs-meets-baby-yoga/",
       "sessions": [
-        {
-          "start": "2026-12-31T09:00:00+01:00",
-          "end": "2026-12-31T09:45:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
         {
           "start": "2027-01-07T09:00:00+01:00",
           "end": "2027-01-07T09:45:00+01:00",
@@ -12560,7 +14492,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Formular auf der Seite",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babymassagekurs-meets-baby-yoga/",
       "sourceUrl": "https://stephanie-wordtmann.de/babymassagekurs-meets-baby-yoga/",
@@ -12812,7 +14744,7 @@
       "availability": {
         "status": "frei",
         "note": "Online buchbar (Jetzt buchen)",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://stephanie-wordtmann.de/kinderfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/kinderfit/",
@@ -12886,7 +14818,7 @@
       "availability": {
         "status": "frei",
         "note": "Online buchbar (Jetzt buchen)",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://stephanie-wordtmann.de/kinderfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/kinderfit/",
@@ -12961,7 +14893,7 @@
       "availability": {
         "status": "frei",
         "note": "Online buchbar (Jetzt buchen)",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://stephanie-wordtmann.de/kinderfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/kinderfit/",
@@ -13035,7 +14967,7 @@
       "availability": {
         "status": "frei",
         "note": "Online buchbar (Jetzt buchen)",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://stephanie-wordtmann.de/kinderfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/kinderfit/",
@@ -13109,7 +15041,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Nur noch Warteliste",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://stephanie-wordtmann.de/kinderfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/kinderfit/",
@@ -13182,16 +15114,11 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anfrage über den Kontakt auf der Seite",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://vfl-oldenburg.de/sportzwerge/",
       "sourceUrl": "https://vfl-oldenburg.de/sportzwerge/",
       "sessions": [
-        {
-          "start": "2026-12-31T15:30:00+01:00",
-          "end": "2026-12-31T16:30:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
         {
           "start": "2027-01-07T15:30:00+01:00",
           "end": "2027-01-07T16:30:00+01:00",
@@ -13438,7 +15365,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anfrage über den Kontakt auf der Seite",
-        "checkedAt": "2026-12-31T23:28:59+01:00"
+        "checkedAt": "2027-01-01T03:01:51+01:00"
       },
       "url": "https://vfl-oldenburg.de/sportzwerge/",
       "sourceUrl": "https://vfl-oldenburg.de/sportzwerge/",

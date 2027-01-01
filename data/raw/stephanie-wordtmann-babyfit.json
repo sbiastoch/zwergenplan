@@ -562,17 +562,928 @@
       "from": "2027-04-07",
       "count": 10
      }
+    },
+    {
+     "providerId": "stephanie-wordtmann-babyfit",
+     "venueId": "stephanie-wordtmann-babyfit-kleine-amalie-oldenburg",
+     "title": "Babyfit 4–8 Monate, Di 09:00 (Kleine Amalie, ab 11.05.2027)",
+     "summary": "Babykurs mit wechselnden Spielinseln, Bewegungs- und Wahrnehmungsanregungen und Austausch unter Eltern. Zwei bis drei kreative Stunden im Kurs.",
+     "category": "babykurse",
+     "topics": [
+      "eltern-kind-gruppe",
+      "spielgruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+     "url": "https://stephanie-wordtmann.de/babyfit/",
+     "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+     "age": {
+      "minMonths": 4,
+      "maxMonths": 8
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung online über „Jetzt buchen“"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "09:00",
+      "end": "10:00",
+      "from": "2027-05-11",
+      "count": 10
+     }
+    },
+    {
+     "providerId": "stephanie-wordtmann-babyfit",
+     "venueId": "stephanie-wordtmann-babyfit-kleine-amalie-oldenburg",
+     "title": "Babyfit 8–18 Monate, Di 10:30 (Kleine Amalie, ab 11.05.2027)",
+     "summary": "Babykurs mit wechselnden Spielinseln, Bewegungs- und Wahrnehmungsanregungen und Austausch unter Eltern. Zwei bis drei kreative Stunden im Kurs.",
+     "category": "babykurse",
+     "topics": [
+      "eltern-kind-gruppe",
+      "spielgruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+     "url": "https://stephanie-wordtmann.de/babyfit/",
+     "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+     "age": {
+      "minMonths": 8,
+      "maxMonths": 18
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung online über „Jetzt buchen“"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "10:30",
+      "end": "11:30",
+      "from": "2027-05-11",
+      "count": 10
+     }
+    },
+    {
+     "providerId": "stephanie-wordtmann-babyfit",
+     "venueId": "stephanie-wordtmann-babyfit-hebammenpraxis-he-y-oldenburg",
+     "title": "Babyfit 4–8 Monate, Fr 09:00 (HE:Y Nadorst, ab 28.05.2027)",
+     "summary": "Babykurs mit wechselnden Spielinseln, Bewegungs- und Wahrnehmungsanregungen und Austausch unter Eltern. Zwei bis drei kreative Stunden im Kurs.",
+     "category": "babykurse",
+     "topics": [
+      "eltern-kind-gruppe",
+      "spielgruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+     "url": "https://stephanie-wordtmann.de/babyfit/",
+     "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+     "age": {
+      "minMonths": 4,
+      "maxMonths": 8
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung online über „Jetzt buchen“"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "09:00",
+      "end": "10:00",
+      "from": "2027-05-28",
+      "count": 10
+     }
+    },
+    {
+     "providerId": "stephanie-wordtmann-babyfit",
+     "venueId": "stephanie-wordtmann-babyfit-hebammenpraxis-he-y-oldenburg",
+     "title": "Babyfit 8–18 Monate, Fr 10:30 (HE:Y Nadorst, ab 28.05.2027)",
+     "summary": "Babykurs mit wechselnden Spielinseln, Bewegungs- und Wahrnehmungsanregungen und Austausch unter Eltern. Zwei bis drei kreative Stunden im Kurs.",
+     "category": "babykurse",
+     "topics": [
+      "eltern-kind-gruppe",
+      "spielgruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+     "url": "https://stephanie-wordtmann.de/babyfit/",
+     "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+     "age": {
+      "minMonths": 8,
+      "maxMonths": 18
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung online über „Jetzt buchen“"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "10:30",
+      "end": "11:30",
+      "from": "2027-05-28",
+      "count": 10
+     }
+    },
+    {
+     "providerId": "stephanie-wordtmann-babyfit",
+     "venueId": "stephanie-wordtmann-babyfit",
+     "title": "Babyfit 4–8 Monate, Di 09:00 (Bloherfelde, ab 08.06.2027)",
+     "summary": "Babykurs mit wechselnden Spielinseln, Bewegungs- und Wahrnehmungsanregungen und Austausch unter Eltern. Zwei bis drei kreative Stunden im Kurs.",
+     "category": "babykurse",
+     "topics": [
+      "eltern-kind-gruppe",
+      "spielgruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+     "url": "https://stephanie-wordtmann.de/babyfit/",
+     "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+     "age": {
+      "minMonths": 4,
+      "maxMonths": 8
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung online über „Jetzt buchen“"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "09:00",
+      "end": "10:00",
+      "from": "2027-06-08",
+      "count": 10
+     }
+    },
+    {
+     "providerId": "stephanie-wordtmann-babyfit",
+     "venueId": "stephanie-wordtmann-babyfit",
+     "title": "Babyfit 8–18 Monate, Di 10:30 (Bloherfelde, ab 08.06.2027)",
+     "summary": "Babykurs mit wechselnden Spielinseln, Bewegungs- und Wahrnehmungsanregungen und Austausch unter Eltern. Zwei bis drei kreative Stunden im Kurs.",
+     "category": "babykurse",
+     "topics": [
+      "eltern-kind-gruppe",
+      "spielgruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+     "url": "https://stephanie-wordtmann.de/babyfit/",
+     "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+     "age": {
+      "minMonths": 8,
+      "maxMonths": 18
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung online über „Jetzt buchen“"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "10:30",
+      "end": "11:30",
+      "from": "2027-06-08",
+      "count": 10
+     }
+    },
+    {
+     "providerId": "stephanie-wordtmann-babyfit",
+     "venueId": "stephanie-wordtmann-babyfit",
+     "title": "Babyfit 4–8 Monate, Mo 09:00 (Bloherfelde, ab 28.06.2027)",
+     "summary": "Babykurs mit wechselnden Spielinseln, Bewegungs- und Wahrnehmungsanregungen und Austausch unter Eltern. Zwei bis drei kreative Stunden im Kurs.",
+     "category": "babykurse",
+     "topics": [
+      "eltern-kind-gruppe",
+      "spielgruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+     "url": "https://stephanie-wordtmann.de/babyfit/",
+     "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+     "age": {
+      "minMonths": 4,
+      "maxMonths": 8
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung online über „Jetzt buchen“"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "09:00",
+      "end": "10:00",
+      "from": "2027-06-28",
+      "count": 10
+     }
+    },
+    {
+     "providerId": "stephanie-wordtmann-babyfit",
+     "venueId": "stephanie-wordtmann-babyfit",
+     "title": "Babyfit 8–18 Monate, Mo 10:30 (Bloherfelde, ab 28.06.2027)",
+     "summary": "Babykurs mit wechselnden Spielinseln, Bewegungs- und Wahrnehmungsanregungen und Austausch unter Eltern. Zwei bis drei kreative Stunden im Kurs.",
+     "category": "babykurse",
+     "topics": [
+      "eltern-kind-gruppe",
+      "spielgruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+     "url": "https://stephanie-wordtmann.de/babyfit/",
+     "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+     "age": {
+      "minMonths": 8,
+      "maxMonths": 18
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung online über „Jetzt buchen“"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "10:30",
+      "end": "11:30",
+      "from": "2027-06-28",
+      "count": 10
+     }
+    },
+    {
+     "providerId": "stephanie-wordtmann-babyfit",
+     "venueId": "stephanie-wordtmann-babyfit-2",
+     "title": "Babyfit 4–8 Monate, Mi 09:00 (Tweelbäke, ab 11.08.2027)",
+     "summary": "Babykurs mit wechselnden Spielinseln, Bewegungs- und Wahrnehmungsanregungen und Austausch unter Eltern. Zwei bis drei kreative Stunden im Kurs.",
+     "category": "babykurse",
+     "topics": [
+      "eltern-kind-gruppe",
+      "spielgruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+     "url": "https://stephanie-wordtmann.de/babyfit/",
+     "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+     "age": {
+      "minMonths": 4,
+      "maxMonths": 8
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung online über „Jetzt buchen“"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "09:00",
+      "end": "10:00",
+      "from": "2027-08-11",
+      "count": 10
+     }
+    },
+    {
+     "providerId": "stephanie-wordtmann-babyfit",
+     "venueId": "stephanie-wordtmann-babyfit-2",
+     "title": "Babyfit 8–18 Monate, Mi 10:30 (Tweelbäke, ab 11.08.2027)",
+     "summary": "Babykurs mit wechselnden Spielinseln, Bewegungs- und Wahrnehmungsanregungen und Austausch unter Eltern. Zwei bis drei kreative Stunden im Kurs.",
+     "category": "babykurse",
+     "topics": [
+      "eltern-kind-gruppe",
+      "spielgruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+     "url": "https://stephanie-wordtmann.de/babyfit/",
+     "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+     "age": {
+      "minMonths": 8,
+      "maxMonths": 18
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung online über „Jetzt buchen“"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "10:30",
+      "end": "11:30",
+      "from": "2027-08-11",
+      "count": 10
+     }
+    },
+    {
+     "providerId": "stephanie-wordtmann-babyfit",
+     "venueId": "stephanie-wordtmann-babyfit-kleine-amalie-oldenburg",
+     "title": "Babyfit 4–8 Monate, Di 09:00 (Kleine Amalie, ab 24.08.2027)",
+     "summary": "Babykurs mit wechselnden Spielinseln, Bewegungs- und Wahrnehmungsanregungen und Austausch unter Eltern. Zwei bis drei kreative Stunden im Kurs.",
+     "category": "babykurse",
+     "topics": [
+      "eltern-kind-gruppe",
+      "spielgruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+     "url": "https://stephanie-wordtmann.de/babyfit/",
+     "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+     "age": {
+      "minMonths": 4,
+      "maxMonths": 8
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung online über „Jetzt buchen“"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "09:00",
+      "end": "10:00",
+      "from": "2027-08-24",
+      "count": 10
+     }
+    },
+    {
+     "providerId": "stephanie-wordtmann-babyfit",
+     "venueId": "stephanie-wordtmann-babyfit-kleine-amalie-oldenburg",
+     "title": "Babyfit 8–18 Monate, Di 10:30 (Kleine Amalie, ab 24.08.2027)",
+     "summary": "Babykurs mit wechselnden Spielinseln, Bewegungs- und Wahrnehmungsanregungen und Austausch unter Eltern. Zwei bis drei kreative Stunden im Kurs.",
+     "category": "babykurse",
+     "topics": [
+      "eltern-kind-gruppe",
+      "spielgruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+     "url": "https://stephanie-wordtmann.de/babyfit/",
+     "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+     "age": {
+      "minMonths": 8,
+      "maxMonths": 18
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung online über „Jetzt buchen“"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "10:30",
+      "end": "11:30",
+      "from": "2027-08-24",
+      "count": 10
+     }
+    },
+    {
+     "providerId": "stephanie-wordtmann-babyfit",
+     "venueId": "stephanie-wordtmann-babyfit-hebammenpraxis-he-y-oldenburg",
+     "title": "Babyfit 4–8 Monate, Fr 09:00 (HE:Y Nadorst, ab 27.08.2027)",
+     "summary": "Babykurs mit wechselnden Spielinseln, Bewegungs- und Wahrnehmungsanregungen und Austausch unter Eltern. Zwei bis drei kreative Stunden im Kurs.",
+     "category": "babykurse",
+     "topics": [
+      "eltern-kind-gruppe",
+      "spielgruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+     "url": "https://stephanie-wordtmann.de/babyfit/",
+     "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+     "age": {
+      "minMonths": 4,
+      "maxMonths": 8
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung online über „Jetzt buchen“"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "09:00",
+      "end": "10:00",
+      "from": "2027-08-27",
+      "count": 10
+     }
+    },
+    {
+     "providerId": "stephanie-wordtmann-babyfit",
+     "venueId": "stephanie-wordtmann-babyfit-hebammenpraxis-he-y-oldenburg",
+     "title": "Babyfit 8–18 Monate, Fr 10:30 (HE:Y Nadorst, ab 27.08.2027)",
+     "summary": "Babykurs mit wechselnden Spielinseln, Bewegungs- und Wahrnehmungsanregungen und Austausch unter Eltern. Zwei bis drei kreative Stunden im Kurs.",
+     "category": "babykurse",
+     "topics": [
+      "eltern-kind-gruppe",
+      "spielgruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+     "url": "https://stephanie-wordtmann.de/babyfit/",
+     "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+     "age": {
+      "minMonths": 8,
+      "maxMonths": 18
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung online über „Jetzt buchen“"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "10:30",
+      "end": "11:30",
+      "from": "2027-08-27",
+      "count": 10
+     }
+    },
+    {
+     "providerId": "stephanie-wordtmann-babyfit",
+     "venueId": "stephanie-wordtmann-babyfit",
+     "title": "Babyfit 4–8 Monate, Di 09:00 (Bloherfelde, ab 14.09.2027)",
+     "summary": "Babykurs mit wechselnden Spielinseln, Bewegungs- und Wahrnehmungsanregungen und Austausch unter Eltern. Zwei bis drei kreative Stunden im Kurs.",
+     "category": "babykurse",
+     "topics": [
+      "eltern-kind-gruppe",
+      "spielgruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+     "url": "https://stephanie-wordtmann.de/babyfit/",
+     "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+     "age": {
+      "minMonths": 4,
+      "maxMonths": 8
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung online über „Jetzt buchen“"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "09:00",
+      "end": "10:00",
+      "from": "2027-09-14",
+      "count": 10
+     }
+    },
+    {
+     "providerId": "stephanie-wordtmann-babyfit",
+     "venueId": "stephanie-wordtmann-babyfit",
+     "title": "Babyfit 8–18 Monate, Di 10:30 (Bloherfelde, ab 14.09.2027)",
+     "summary": "Babykurs mit wechselnden Spielinseln, Bewegungs- und Wahrnehmungsanregungen und Austausch unter Eltern. Zwei bis drei kreative Stunden im Kurs.",
+     "category": "babykurse",
+     "topics": [
+      "eltern-kind-gruppe",
+      "spielgruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+     "url": "https://stephanie-wordtmann.de/babyfit/",
+     "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+     "age": {
+      "minMonths": 8,
+      "maxMonths": 18
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung online über „Jetzt buchen“"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "10:30",
+      "end": "11:30",
+      "from": "2027-09-14",
+      "count": 10
+     }
+    },
+    {
+     "providerId": "stephanie-wordtmann-babyfit",
+     "venueId": "stephanie-wordtmann-babyfit",
+     "title": "Babyfit 4–8 Monate, Mo 09:00 (Bloherfelde, ab 04.10.2027)",
+     "summary": "Babykurs mit wechselnden Spielinseln, Bewegungs- und Wahrnehmungsanregungen und Austausch unter Eltern. Zwei bis drei kreative Stunden im Kurs.",
+     "category": "babykurse",
+     "topics": [
+      "eltern-kind-gruppe",
+      "spielgruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+     "url": "https://stephanie-wordtmann.de/babyfit/",
+     "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+     "age": {
+      "minMonths": 4,
+      "maxMonths": 8
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung online über „Jetzt buchen“"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "09:00",
+      "end": "10:00",
+      "from": "2027-10-04",
+      "count": 10
+     }
+    },
+    {
+     "providerId": "stephanie-wordtmann-babyfit",
+     "venueId": "stephanie-wordtmann-babyfit",
+     "title": "Babyfit 8–18 Monate, Mo 10:30 (Bloherfelde, ab 04.10.2027)",
+     "summary": "Babykurs mit wechselnden Spielinseln, Bewegungs- und Wahrnehmungsanregungen und Austausch unter Eltern. Zwei bis drei kreative Stunden im Kurs.",
+     "category": "babykurse",
+     "topics": [
+      "eltern-kind-gruppe",
+      "spielgruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "195 € (10 Termine); Epassi-Mitglieder 70 €",
+     "url": "https://stephanie-wordtmann.de/babyfit/",
+     "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+     "age": {
+      "minMonths": 8,
+      "maxMonths": 18
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung online über „Jetzt buchen“"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "10:30",
+      "end": "11:30",
+      "from": "2027-10-04",
+      "count": 10
+     }
+    },
+    {
+     "providerId": "stephanie-wordtmann-babyfit",
+     "venueId": "stephanie-wordtmann-babyfit-2",
+     "title": "Babyfit 4–8 Monate, Mi 9:00 (Tweelbäke)",
+     "summary": "Babykurs mit wöchentlich wechselnden Spielinseln, Sinnes- und Bewegungsanregungen sowie Austausch zwischen den Eltern. Versäumte Einheiten werden nicht nachgeholt.",
+     "category": "babykurse",
+     "topics": [
+      "spielgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "195 € (10 Termine), Epassi-Mitglieder 70 €",
+     "url": "https://stephanie-wordtmann.de/babyfit/",
+     "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+     "age": {
+      "minMonths": 4,
+      "maxMonths": 8
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung über „Jetzt buchen“, Platzangabe fehlt"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "09:00",
+      "end": "10:00",
+      "from": "2027-10-27",
+      "count": 10
+     }
+    },
+    {
+     "providerId": "stephanie-wordtmann-babyfit",
+     "venueId": "stephanie-wordtmann-babyfit-2",
+     "title": "Babyfit 8–18 Monate, Mi 10:30 (Tweelbäke)",
+     "summary": "Babykurs mit wöchentlich wechselnden Spielinseln, Sinnes- und Bewegungsanregungen sowie Austausch zwischen den Eltern. Versäumte Einheiten werden nicht nachgeholt.",
+     "category": "babykurse",
+     "topics": [
+      "spielgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "195 € (10 Termine), Epassi-Mitglieder 70 €",
+     "url": "https://stephanie-wordtmann.de/babyfit/",
+     "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+     "age": {
+      "minMonths": 8,
+      "maxMonths": 18
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung über „Jetzt buchen“, Platzangabe fehlt"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "10:30",
+      "end": "11:30",
+      "from": "2027-10-27",
+      "count": 10
+     }
+    },
+    {
+     "providerId": "stephanie-wordtmann-babyfit",
+     "venueId": "stephanie-wordtmann-babyfit-kleine-amalie-oldenburg",
+     "title": "Babyfit 4–8 Monate, Di 9:00 (Kleine Amalie)",
+     "summary": "Babykurs mit wöchentlich wechselnden Spielinseln, Sinnes- und Bewegungsanregungen sowie Austausch zwischen den Eltern. Versäumte Einheiten werden nicht nachgeholt.",
+     "category": "babykurse",
+     "topics": [
+      "spielgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "195 € (10 Termine), Epassi-Mitglieder 70 €",
+     "url": "https://stephanie-wordtmann.de/babyfit/",
+     "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+     "age": {
+      "minMonths": 4,
+      "maxMonths": 8
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung über „Jetzt buchen“, Platzangabe fehlt"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "09:00",
+      "end": "10:00",
+      "from": "2027-11-09",
+      "count": 10
+     }
+    },
+    {
+     "providerId": "stephanie-wordtmann-babyfit",
+     "venueId": "stephanie-wordtmann-babyfit-kleine-amalie-oldenburg",
+     "title": "Babyfit 8–18 Monate, Di 10:30 (Kleine Amalie)",
+     "summary": "Babykurs mit wöchentlich wechselnden Spielinseln, Sinnes- und Bewegungsanregungen sowie Austausch zwischen den Eltern. Versäumte Einheiten werden nicht nachgeholt.",
+     "category": "babykurse",
+     "topics": [
+      "spielgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "195 € (10 Termine), Epassi-Mitglieder 70 €",
+     "url": "https://stephanie-wordtmann.de/babyfit/",
+     "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+     "age": {
+      "minMonths": 8,
+      "maxMonths": 18
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung über „Jetzt buchen“, Platzangabe fehlt"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "10:30",
+      "end": "11:30",
+      "from": "2027-11-09",
+      "count": 10
+     }
+    },
+    {
+     "providerId": "stephanie-wordtmann-babyfit",
+     "venueId": "stephanie-wordtmann-babyfit-hebammenpraxis-he-y-oldenburg",
+     "title": "Babyfit 4–8 Monate, Fr 9:00 (HE:Y)",
+     "summary": "Babykurs mit wöchentlich wechselnden Spielinseln, Sinnes- und Bewegungsanregungen sowie Austausch zwischen den Eltern. Versäumte Einheiten werden nicht nachgeholt.",
+     "category": "babykurse",
+     "topics": [
+      "spielgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "195 € (10 Termine), Epassi-Mitglieder 70 €",
+     "url": "https://stephanie-wordtmann.de/babyfit/",
+     "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+     "age": {
+      "minMonths": 4,
+      "maxMonths": 8
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung über „Jetzt buchen“, Platzangabe fehlt"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "09:00",
+      "end": "10:00",
+      "from": "2027-11-12",
+      "count": 10
+     }
+    },
+    {
+     "providerId": "stephanie-wordtmann-babyfit",
+     "venueId": "stephanie-wordtmann-babyfit-hebammenpraxis-he-y-oldenburg",
+     "title": "Babyfit 8–18 Monate, Fr 10:30 (HE:Y)",
+     "summary": "Babykurs mit wöchentlich wechselnden Spielinseln, Sinnes- und Bewegungsanregungen sowie Austausch zwischen den Eltern. Versäumte Einheiten werden nicht nachgeholt.",
+     "category": "babykurse",
+     "topics": [
+      "spielgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "195 € (10 Termine), Epassi-Mitglieder 70 €",
+     "url": "https://stephanie-wordtmann.de/babyfit/",
+     "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+     "age": {
+      "minMonths": 8,
+      "maxMonths": 18
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung über „Jetzt buchen“, Platzangabe fehlt"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "10:30",
+      "end": "11:30",
+      "from": "2027-11-12",
+      "count": 10
+     }
+    },
+    {
+     "providerId": "stephanie-wordtmann-babyfit",
+     "venueId": "stephanie-wordtmann-babyfit",
+     "title": "Babyfit 4–8 Monate, Di 9:00 (Bloherfelde)",
+     "summary": "Babykurs mit wöchentlich wechselnden Spielinseln, Sinnes- und Bewegungsanregungen sowie Austausch zwischen den Eltern. Versäumte Einheiten werden nicht nachgeholt.",
+     "category": "babykurse",
+     "topics": [
+      "spielgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "195 € (10 Termine), Epassi-Mitglieder 70 €",
+     "url": "https://stephanie-wordtmann.de/babyfit/",
+     "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+     "age": {
+      "minMonths": 4,
+      "maxMonths": 8
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung über „Jetzt buchen“, Platzangabe fehlt"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "09:00",
+      "end": "10:00",
+      "from": "2027-11-30",
+      "count": 10
+     }
+    },
+    {
+     "providerId": "stephanie-wordtmann-babyfit",
+     "venueId": "stephanie-wordtmann-babyfit",
+     "title": "Babyfit 8–18 Monate, Di 10:30 (Bloherfelde)",
+     "summary": "Babykurs mit wöchentlich wechselnden Spielinseln, Sinnes- und Bewegungsanregungen sowie Austausch zwischen den Eltern. Versäumte Einheiten werden nicht nachgeholt.",
+     "category": "babykurse",
+     "topics": [
+      "spielgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "195 € (10 Termine), Epassi-Mitglieder 70 €",
+     "url": "https://stephanie-wordtmann.de/babyfit/",
+     "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+     "age": {
+      "minMonths": 8,
+      "maxMonths": 18
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung über „Jetzt buchen“, Platzangabe fehlt"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "10:30",
+      "end": "11:30",
+      "from": "2027-11-30",
+      "count": 10
+     }
     }
    ],
-   "inputHash": "710fa1e1e85566582e895465046a7181295650aef2494ad81931eadcb831aa62",
+   "inputHash": "0fb6513afebbfd4739e5a71233ac7190c174248aecc0e6673680e25a83fa4202",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:28:59+01:00",
-   "changedAt": "2026-12-29T21:25:58+01:00",
+   "checkedAt": "2027-01-01T03:01:51+01:00",
+   "changedAt": "2027-01-01T03:01:51+01:00",
    "read": {
     "whole": "2026-12-30T07:59:40+01:00",
+    "until": "2028-01-01",
     "excerpt": "d9f084c9ded23e67",
-    "lines": "IaDS2VwB7KFTpfwy98AmBKBWmyyY1TAiP9SD8y7JprLlhgSAR_aHkxIwwQJxkGkbwXFtUf87me6iLhV_NePlTBO-xBoDk3cH0wAjpB1qy8zalbx6tZN9tj7FcBJS6qaedZLQP5PLFKk7VKeJeMnBzC6OTU2Mw-8gm47t3oHxt9PXvnWkLZjiy5pn-F98PNgg-n4UfXOwImr75eaC1CUYrBlRdpvh2uS-5F6tGLT7mmgTOgR35GzGg0dR6t3IlfghsP582m649vk-OzWaqLt9a4g_5tlnt-HbqN3u6f_LcfycvWCf_eyKJCQsrzZRSET0nHa_15e7HDWkKA6X-RMaPRvWCf_eu1S4fYfE1VPqsYV_LkeDKWM2Bd9SwNo1krtgykba4a7PNMyJ-CaOPLtrMP3V6Ev5FuwO_l9GTTUfhBROwg2ZE55D2EsMxrUoWoRXpIuAm46YwO_l9GTTUfhBROwg2Zvuel33sMxrUoWoRXpI6Ev5FulJIVtwlJIVtw683Y54gvQmdbsMxrUo7a4K8puAm46YlJIVtwlJIVtw683Y5423uWstsMxrUo7a4K8p6Ev5FuwO_l9GTTUfhBAEsolaLfoLQ1sMxrUoWoRXpIuAm46YwO_l9GTTUfhBAEsolasPVcOIsMxrUoWoRXpI6Ev5FuwiY1wwhWpiUhd_lOwvWgrh3dsMxrUoWoRXpIuAm46YwiY1wwhWpiUhd_lOwvRf2OPLsMxrUoWoRXpI6Ev5Fu66xO_T66xO_TVEsB72CPEazXsMxrUoWoRXpIuAm46Y66xO_T66xO_TVEsB72o46tSBsMxrUoWoRXpI6Ev5FuRBn7olyGg2rug0Fnv3gvQmdbsMxrUoWoRXpIuAm46YRBn7olyGg2rug0Fnv323uWstsMxrUoWoRXpI6Ev5FuwO_l9GTTUfhB86XD6D2uv3ArsMxrUoWoRXpIuAm46YwO_l9GTTUfhB86XD6DvIzEwrsMxrUoWoRXpI6Ev5FulJIVtwlJIVtwLLJJHejC1Bg3sMxrUoWoRXpIuAm46YlJIVtwlJIVtwLLJJHeztgBrssMxrUoWoRXpI6Ev5FuwO_l9GTTUfhB9xTAhFaqphyisMxrUoWoRXpIuAm46YwO_l9GTTUfhB9xTAhFtbXV1vsMxrUoWoRXpI6Ev5FuwiY1wwhWpiUh5RfI5PtG7Sw1sMxrUoWoRXpIuAm46YwiY1wwhWpiUh5RfI5PV3FwRNsMxrUoWoRXpIDzcba_2r06_3a4ayc_1HNeOiTgdAhWYrZ-H2Q_w1q5uNnsZ338Hm0WxNwSJCivAfgXulKlrakXRrLG1Ta-j3xEY4FWfEkNEBpCkx51r8wZCJnKknuyRY6tNp8y7JprPklZTzPJGObJfEkNEBt977-cLo-7ZomMo6IrGmexP8jGvAmV-------------Qn9I1------vVhyz8LHNjrJoSNe-8zbTuKuN3YnNo9XUKXXgK-bZ59rL_Of------------------BbuWF-oSNe-8uKYFGS3513sNHXW85wYjPc8YaVkjqtMi3g5NUfONG8kGavol948ryc1f4p_daVkjqtMi3g5NUfONG8kGavol1B9bSX1f4p_daVkjqtMi3g5NUfONG8kGavolutV-941f4p_daVkjqtMi3g5NUfONG8kGavolS2irOE1f4p_daVkjqtMi3g5NUfONG8",
+    "lines": "IaDS2VwB7KFTpfwy98AmBKBWmyyY1TAiP9SD8y7JprLlhgSAR_aHkxIwwQJxkGkbwXFtUf87me6iLhV_NePlTBO-xBoDk3cH0wAjpB1qy8zalbx6tZN9tj7FcBJS6qaedZLQP5PLFKk7VKeJeMnBzC6OTU2Mw-8gm47t3oHxt9PXvnWkLZjiy5pn-F98PNgg-n4UfXOwImr75eaC1CUYrBlRdpvh2uS-5F6tGLT7mmgTOgR35GzGg0dR6t3IlfghsP582m649vk-OzWaqLt9a4g_5tlnt-HbqN3u6f_LcfycvWCf_eyKJCQsrzZRSET0nHa_15e7HDWkKA6X-RMaPRvWCf_eu1S4fYfE1VPqsYV_LkeDKWM2Bd9SwNo1krtgykba4a7PNMyJ-CaOPLtrMP3V6Ev5FuwO_l9GTTUfhBROwg2ZE55D2EsMxrUoWoRXpIuAm46YwO_l9GTTUfhBROwg2Zvuel33sMxrUoWoRXpI6Ev5FulJIVtwlJIVtw683Y54gvQmdbsMxrUo7a4K8puAm46YlJIVtwlJIVtw683Y5423uWstsMxrUo7a4K8p6Ev5FuwO_l9GTTUfhBAEsolaLfoLQ1sMxrUoWoRXpIuAm46YwO_l9GTTUfhBAEsolasPVcOIsMxrUoWoRXpI6Ev5FuwiY1wwhWpiUhd_lOwvWgrh3dsMxrUoWoRXpIuAm46YwiY1wwhWpiUhd_lOwvRf2OPLsMxrUoWoRXpI6Ev5Fu66xO_T66xO_TVEsB72CPEazXsMxrUoWoRXpIuAm46Y66xO_T66xO_TVEsB72o46tSBsMxrUoWoRXpI6Ev5FuRBn7olyGg2rug0Fnv3gvQmdbsMxrUoWoRXpIuAm46YRBn7olyGg2rug0Fnv323uWstsMxrUoWoRXpI6Ev5FuwO_l9GTTUfhB86XD6D2uv3ArsMxrUoWoRXpIuAm46YwO_l9GTTUfhB86XD6DvIzEwrsMxrUoWoRXpI6Ev5FulJIVtwlJIVtwLLJJHejC1Bg3sMxrUoWoRXpIuAm46YlJIVtwlJIVtwLLJJHeztgBrssMxrUoWoRXpI6Ev5FuwO_l9GTTUfhB9xTAhFaqphyisMxrUoWoRXpIuAm46YwO_l9GTTUfhB9xTAhFtbXV1vsMxrUoWoRXpI6Ev5FuwiY1wwhWpiUh5RfI5PtG7Sw1sMxrUoWoRXpIuAm46YwiY1wwhWpiUh5RfI5PV3FwRNsMxrUoWoRXpIDzcba_2r06_3a4ayc_1HNeOiTgdAhWYrZ-H2Q_w1q5uNnsZ338Hm0WxNwSJCivAfgXulKlrakXRrLG1Ta-j3xEY4FWfEkNEBpCkx51r8wZCJnKknuyRY6tNp8y7JprPklZTzPJGObJfEkNEBt977-cLo-7ZomMo6IrGmexP8jGvAmV-------------Qn9I1------vVhyz8LHNjrJoSNe-8zbTuKuN3YnNo9XUKXXgK-bZ59rL_Of------------------BbuWF-oSNe-8uKYFGS3513sNHXW85wYjPc8YaVkjqtMi3g5NUfONG8kGavol948ryc1f4p_daVkjqtMi3g5NUfONG8kGavol1B9bSX1f4p_daVkjqtMi3g5NUfONG8kGavolutV-941f4p_daVkjqtMi3g5NUfONG8kGavolS2irOE1f4p_daVkjqtMi3g5NUfONG8JHoWFpwB7KFTpfwy98AmBKBWmyyY1TAiP9SD8y7JprLlhgSAR_aHkxIwwQJxkGkbwXFtUf87me6iLhV_NePlTBO-xBoDk3cH0wAjpB1qy8zalbx6tZN9tj7FcBJS6qaedZLQP5PLFKk7VKeJeMnBzC6OTU2Mw-8gm47t3oHxt9PXvnWkLZjiy5pn-F98PNgg-n4UfXOwImr75eaC1CUYrBlRdpvh2uS-5F6tGLT7mmgTOgR35GzGg0dR6t3IlfghsP582m649vk-OzWaqLt9a4g_5tlnt-HbqN3u6f_LcfycvWCf_eyKJCQsrzZRSET0nHa_15e7HDWkKA6X-RMaPRvWCf_eu1S4fYfE1VPqsYV_LkeDKWM2Bd9SwNo1krtgykba4a7PNMyJ-CaOPLtrMP3V6Ev5Fu66xO_T66xO_Tg4QPAWUQUvQ7sMxrUoWoRXpIuAm46Y66xO_T66xO_Tg4QPAWtFe31AsMxrUoWoRXpI6Ev5FuRBn7olyGg2ru9HitvKjC1Bg3sMxrUoWoRXpIuAm46YRBn7olyGg2ru9HitvKztgBrssMxrUoWoRXpI6Ev5FuwO_l9GTTUfhBfkuxYcWz7s9-sMxrUoWoRXpIuAm46YwO_l9GTTUfhBfkuxYcHU7Of2sMxrUoWoRXpI6Ev5FulJIVtwlJIVtwEDs_0N--WTgWsMxrUoWoRXpIuAm46YlJIVtwlJIVtwEDs_0NJf4mJqsMxrUoWoRXpI6Ev5FuwO_l9GTTUfhBc_p5069_YjsRsMxrUoWoRXpIuAm46YwO_l9GTTUfhBc_p506CpOUOXsMxrUoWoRXpI6Ev5FuwiY1wwhWpiUhjkIuM0aY54wCsMxrUoWoRXpIuAm46YwiY1wwhWpiUhjkIuM0JAmIU9sMxrUoWoRXpI6Ev5Fu66xO_T66xO_TBmr6MAz9AKEasMxrUoWoRXpIuAm46Y66xO_T66xO_TBmr6MASZqveAsMxrUoWoRXpI6Ev5FuRBn7olyGg2ruD28Qab--WTgWsMxrUoWoRXpIuAm46YRBn7olyGg2ruD28QabJf4mJqsMxrUoWoRXpI6Ev5FuwO_l9GTTUfhBL6RXNxFfpmIUsMxrUoWoRXpIuAm46YwO_l9GTTUfhBL6RXNx3cFTngsMxrUoWoRXpI6Ev5FuwO_l9GTTUfhB0EChpp5joFavsMxrUoWoRXpIuAm46YwO_l9GTTUfhB0EChppo96YHzsMxrUoWoRXpIMWgSNk2r06_3a4ayc_1HNeOiTgdAhWYrZ-H2Q_w1q5uNnsZ338Hm0WxNwSJCivAfgXulKlrakXRrLG1Ta-j3xEY4FWfEkNEBpCkx51r8wZCJnKknuyRY6tNp8y7JprPklZTzPJGObJfEkNEBt977-cLo-7ZomMo6IrGmexP8jGvAmV-------------Qn9I1------vVhyz8LHNjrJoSNe-8zbTuKuN3YnNo9XUKXXgK-bZ59rL_Of------------------BbuWF-oSNe-8uKYFGS3513sNHXW85wYjPc8YaVkjqtMi3g5NUfONG8kGavol948ryc1f4p_daVkjqtMi3g5NUfONG8kGavol1B9bSX1f4p_daVkjqtMi3g5NUfONG8kGavolutV-941f4p_daVkjqtMi3g5NUfONG8kGavolS2irOE1f4p_daVkjqtMi3g5NUfONG8hPzELTwB7KFTpfwy98AmBKBWmyyY1TAiP9SD8y7JprLlhgSAR_aHkxIwwQJxkGkbwXFtUf87me6iLhV_NePlTBO-xBoDk3cH0wAjpB1qy8zalbx6tZN9tj7FcBJS6qaedZLQP5PLFKk7VKeJeMnBzC6OTU2Mw-8gm47t3oHxt9PXvnWkLZjiy5pn-F98PNgg-n4UfXOwImr75eaC1CUYrBlRdpvh2uS-5F6tGLT7mmgTOgR35GzGg0dR6t3IlfghsP582m649vk-OzWaqLt9a4g_5tlnt-HbqN3u6f_LcfycvWCf_eyKJCQsrzZRSET0nHa_15e7HDWkKA6X-RMaPRvWCf_eu1S4fYfE1VPqsYV_LkeDKWM2Bd9SwNo1krtgykba4a7PNMyJ-CaOPLtrMP3V6Ev5FuwiY1wwhWpiUhqKKyB_auDbPksMxrUoWoRXpIuAm46YwiY1wwhWpiUhqKKyB_m9zSJAsMxrUoWoRXpI6Ev5Fu66xO_T66xO_TFaXQseh6QtptsMxrUoWoRXpIuAm46Y66xO_T66xO_TFaXQse-B2DeXsMxrUoWoRXpI6Ev5FuRBn7olyGg2ruWhXE_uSk0iWlsMxrUoWoRXpIuAm46YRBn7olyGg2ruWhXE_uqKNltDsMxrUoWoRXpI6Ev5FuwO_l9GTTUfhBiGDx81fOCawHsMxrUoWoRXpIuAm46YwO_l9GTTUfhBiGDx81Pc0NAusMxrUoWoRXpISVGQmI2r06_3a4ayc_1HNeOiTgdAhWYrZ-H2Q_w1q5uNnsZ338Hm0WxNwSJCivAfgXulKlrakXRrLG1Ta-j3xEY4FWfEkNEBpCkx51r8wZCJnKknuyRY6tNp8y7JprPklZTzPJGObJfEkNEBt977-cLo-7ZomMo6IrGmexP8jGvAmV-------------Qn9I1------vVhyz8LHNjrJoSNe-8zbTuKuN3YnNo9XUKXXgK-bZ59rL_Of------------------BbuWF-oSNe-8uKYFGS3513sNHXW85wYjPc8YaVkjqtMi3g5NUfONG8kGavol948ryc1f4p_daVkjqtMi3g5NUfONG8kGavol1B9bSX1f4p_daVkjqtMi3g5NUfONG8kGavolutV-941f4p_daVkjqtMi3g5NUfONG8kGavolS2irOE1f4p_daVkjqtMi3g5NUfONG8",
     "at": [
      "50-51,69-75",
      "50-51,76-82",
@@ -589,13 +1500,42 @@
      "50-51,181-187",
      "50-51,188-194",
      "50-51,195-201",
-     "50-51,202-208"
+     "50-51,202-208",
+     "335-338,354-360",
+     "335-338,361-367",
+     "335-338,368-374",
+     "335-338,375-381",
+     "335-338,382-388",
+     "335-338,389-395",
+     "335-338,410-416",
+     "335-338,417-423",
+     "335-338,424-430",
+     "335-338,431-437",
+     "335-338,438-444",
+     "335-338,445-451",
+     "335-338,452-458",
+     "335-338,459-465",
+     "335-338,466-472",
+     "335-338,473-479",
+     "335-338,480-486",
+     "335-338,487-493",
+     "579,620-621,623,639-645",
+     "579,620-621,623,646-652",
+     "579,620-621,623,653-659",
+     "579,620-621,623,660-666",
+     "579,620-621,623,667-673",
+     "579,620-621,623,674-680",
+     "579,620-621,623,681-687",
+     "579,620-621,623,688-694"
     ],
     "other": {
-     "fremd": "83-96,167-180"
+     "fremd": "83-96,167-180,396-409"
     }
    },
-   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "list": {
+    "pages": 3
+   }
   },
   "seite:https://stephanie-wordtmann.de/kinderfit/": {
    "events": [
@@ -778,7 +1718,7 @@
    "inputHash": "661a66b7c28cb4444e5cd8dfffc2913dbc85eb9e198163e0d6066fd7a8fb2350",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:28:59+01:00",
+   "checkedAt": "2027-01-01T03:01:51+01:00",
    "changedAt": "2026-12-29T21:25:58+01:00",
    "read": {
     "whole": "2026-12-30T07:59:40+01:00",
@@ -868,7 +1808,7 @@
    "inputHash": "f05cce088882cdfa747212e19149c2e5631fddc165e5c3d27b245f28e5b2e260",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:28:59+01:00",
+   "checkedAt": "2027-01-01T03:01:51+01:00",
    "changedAt": "2026-12-30T07:59:40+01:00",
    "read": {
     "whole": "2026-12-30T07:59:40+01:00",
@@ -920,6 +1860,166 @@
     "on": "2026-12-31",
     "text": "VadHVmzrKyW1"
    }
+  },
+  "etdfs3j6": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "j89_fDAYB1wc"
+   }
+  },
+  "swoeal41": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "j89_fDAYB1wc"
+   }
+  },
+  "hzs2ecsz": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "j89_fDAYB1wc"
+   }
+  },
+  "leo8zj9o": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "j89_fDAYB1wc"
+   }
+  },
+  "36qdu5pk": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "j89_fDAYB1wc"
+   }
+  },
+  "7c1pfebw": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "j89_fDAYB1wc"
+   }
+  },
+  "pglig6gm": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "j89_fDAYB1wc"
+   }
+  },
+  "wy4eagec": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "j89_fDAYB1wc"
+   }
+  },
+  "w1xhasoz": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "j89_fDAYB1wc"
+   }
+  },
+  "o0si9bgb": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "j89_fDAYB1wc"
+   }
+  },
+  "q8wskyep": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "j89_fDAYB1wc"
+   }
+  },
+  "e0ppjxvd": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "j89_fDAYB1wc"
+   }
+  },
+  "nmyt4m4r": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "j89_fDAYB1wc"
+   }
+  },
+  "jlef2koh": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "j89_fDAYB1wc"
+   }
+  },
+  "xtmyewqh": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "j89_fDAYB1wc"
+   }
+  },
+  "jcf0fo2q": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "j89_fDAYB1wc"
+   }
+  },
+  "4up9138b": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "j89_fDAYB1wc"
+   }
+  },
+  "ssvsy80z": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "j89_fDAYB1wc"
+   }
+  },
+  "zd0kloxw": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "j89_fDAYB1wc"
+   }
+  },
+  "8dp8mr3t": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "j89_fDAYB1wc"
+   }
+  },
+  "l1y4e3j3": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "j89_fDAYB1wc"
+   }
+  },
+  "q2gjrbh2": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "j89_fDAYB1wc"
+   }
+  },
+  "at3k1r55": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "j89_fDAYB1wc"
+   }
+  },
+  "xsejza9t": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "j89_fDAYB1wc"
+   }
+  },
+  "g7xnhlm9": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "j89_fDAYB1wc"
+   }
+  },
+  "sg4qnm3c": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "j89_fDAYB1wc"
+   }
   }
+ },
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "nirgends"
  }
 }
