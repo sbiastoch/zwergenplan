@@ -6,7 +6,7 @@
    "inputHash": "2bf2e3ba41825b625eeb7e6ee8b08411f4a2184fc96c55880ee5c65a383ebfab",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:19:14+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
@@ -25,7 +25,7 @@
    "inputHash": "fff24bc072dba66bf95d7cb53ae952da0ecb78f4ef2b57aab452e6ae26c4fabf",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:19:14+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
@@ -47,7 +47,7 @@
    "inputHash": "ff4866e02d9922db461aa9397ed5f39c65d5013ef6a4420b3fdc9be66b4d43f0",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:19:14+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
@@ -66,7 +66,7 @@
    "inputHash": "734946d0924259a0efdf18fc9851fe99de8a2a8add8b8014239ca2ec3b8f5370",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:19:14+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
@@ -85,7 +85,7 @@
    "inputHash": "7bf31b11d48db8e90174bd68642747b528bcfa52de5ea2169e972f71c84f5ece",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:19:14+01:00",
    "changedAt": "2026-12-28T10:23:17+01:00",
    "emptySince": "2026-12-28T10:23:17+01:00",
    "read": {
@@ -105,7 +105,7 @@
    "inputHash": "e60fa19f4705b584ccc653b512c23f6ebb0b7d7ef59bef8bc24901b5ffa03c67",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:19:14+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
@@ -124,7 +124,7 @@
    "inputHash": "6d102e54e84f2cee6784da56cbffccf07adb6674f66f71f8bc92101671915744",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:19:14+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
@@ -155,7 +155,7 @@
      "registration": "mit-anmeldung",
      "cost": "kostenlos",
      "url": "https://www.nuernberg.de/internet/kuf_kultur/kinder_familie_kurse.html",
-     "sourceUrl": "https://www.nuernberg.de/cgi-bin/ajax_vk.pl?SUCHTEXT=Krabbel&AUSGABEFELDER=TITEL,UNTERTITEL,BESCHREIBUNG,DATUM,ORT&MAX_LIMIT=100&ALLETERMINE=1&ORDER=DATUM&START_DATUM=2026-12-01&USERNAME=KundF",
+     "sourceUrl": "https://www.nuernberg.de/cgi-bin/ajax_vk.pl?SUCHTEXT=Krabbel&AUSGABEFELDER=TITEL,UNTERTITEL,BESCHREIBUNG,DATUM,ORT&MAX_LIMIT=100&ALLETERMINE=1&ORDER=DATUM&START_DATUM=2027-01-01&USERNAME=KundF",
      "age": {
       "minMonths": 0,
       "maxMonths": 11
@@ -235,25 +235,25 @@
      }
     }
    ],
-   "inputHash": "0d9e11f2145c72a5eb99feded6609f44fa0684db845d5ccd1127ced4a681e428",
+   "inputHash": "8c283ed033d5b5342ddaefa4531a635ef7d8bef5335b343e7003d5c86e4648eb",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
-   "changedAt": "2026-12-31T09:33:27+01:00",
+   "checkedAt": "2027-01-01T04:19:14+01:00",
+   "changedAt": "2027-01-01T04:19:14+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
-    "until": "2027-12-31",
+    "until": "2028-01-01",
     "excerpt": "543403ab4d48902c",
-    "lines": "mMms61Ah-1ltmVlJhURypmjEWZBn7uUCPvryGSrnaBAh-1ltjr8zuHnFHgxwFDyj48Yi1Fp2Ah-1ltaFbIxwulwZ5vTFFIH_0Qs2qn5SoYE8Ah-1ltDZWemIcs2-VOAvv75nlr4JNPbTKMVCea3yiC9O2MZXUKpeG3GjwWgVspImm-CSTVk-5SoYE8T1PNoYOdS1TgT-0AvY9Yy66xa1pM18wMJbjJ5SoYE8B2HQnRDyZiml45ruC65SoYE8xmvcBZmnBNuockz_e75SoYE8VHHiWuiHkGXeQtSqiF0Qs2qn5SoYE8rGxdkwTOBYwYS32yzHBXVKZlELASIwEgPSsHtLGnkVBEts9ErjbMIKvEyPcwAY_Mp3KlHBLmbYNdTOCYkfenBK04b0zprw9cKIO852tLG19tkZgR9BBY-cKqX18oxKlerMql0Qs2qn5SoYE8Ah-1ltyd3sTOnFHgxwFDyj48Yi1Fp2Ah-1lt0n0xB6jbvwish48x-s0Qs2qn5SoYE8Ah-1ltDZWemIcs2-VOAvv75nlr4JNPbTKMVCea3yiC9O2MZXUKpeG3GjwWgVspImm-Q1JwYe5SoYE8T1PNoYOdS1TgT-0AvY0n0xB6jbvwish48x-s5SoYE8dP4J2PnIu1jyY-qiOQ5SoYE8L8BSxdRkB1mdrh_Wmz5SoYE8--6IVaPeiOuwZlxrTu5SoYE86UVFP_dSCpbURO00WD5SoYE8liu-ibqEJ_BgS0EwWi5SoYE8DMwbAEY9eckTJeQDbm5SoYE8pNTI5RmmvCWv5k_xwe5SoYE8OnJhORcFCdTQCm_CSd5SoYE8T5E__O2t7mObAUeRYk5SoYE86Gh270k8EqlReqKloK5SoYE8NwBVAj-ggcisLuwS_J5SoYE85EFrbLUnscXSL-D5Sj5SoYE8e6tWuKDbo6ZHKRC9aW5SoYE8ISr1Q1cKv5xNyVt71v5SoYE8gc2J1TQnmqmlesbF6i0Qs2qn5SoYE8rGxdkwTOBYwYS32yzHBXVKZlELASIwEgPSsHtLGnkVBEts9ErjbMIKvEyPcwAY_Mp3KlHBLmbYNdTOCYkfenBK04b0zprw9cKIO852tLG19tkZgR9BBY-cKqX18oxKlerMql0Qs2qn0Qs2qnz64NQk0Qs2qn",
+    "lines": "iAfORRAh-1lterT3U5e_zqAysqfxBfUCPvryGSrnaBAh-1ltyd3sTOnFHgxwFDyj48Yi1Fp2Ah-1lt0n0xB6jbvwish48x-s0Qs2qn5SoYE8Ah-1ltDZWemIcs2-VOAvv75nlr4JNPbTKMVCea3yiC9O2MZXUKpeG3GjwWgVspImm-Q1JwYe5SoYE8T1PNoYOdS1TgT-0AvY0n0xB6jbvwish48x-s5SoYE8dP4J2PnIu1jyY-qiOQ5SoYE8L8BSxdRkB1mdrh_Wmz5SoYE8--6IVaPeiOuwZlxrTu5SoYE86UVFP_dSCpbURO00WD5SoYE8liu-ibqEJ_BgS0EwWi5SoYE8DMwbAEY9eckTJeQDbm5SoYE8pNTI5RmmvCWv5k_xwe5SoYE8OnJhORcFCdTQCm_CSd5SoYE8T5E__O2t7mObAUeRYk5SoYE86Gh270k8EqlReqKloK5SoYE8NwBVAj-ggcisLuwS_J5SoYE85EFrbLUnscXSL-D5Sj5SoYE8e6tWuKDbo6ZHKRC9aW5SoYE8ISr1Q1cKv5xNyVt71v5SoYE8gc2J1TQnmqmlesbF6i0Qs2qn5SoYE8rGxdkwTOBYwYS32yzHBXVKZlELASIwEgPSsHtLGnkVBEts9ErjbMIKvEyPcwAY_Mp3KlHBLmbYNdTOCYkfenBK04b0zprw9cKIO852tLG19tkZgR9BBY-cKqX18oxKlerMql0Qs2qn0Qs2qnz64NQk0Qs2qn",
     "at": [
-     "76-191"
+     "8-123"
     ],
     "other": {
-     "vorbei": "5-75"
+     "vorbei": "2,6-7,125"
     },
-    "doubts": 1
+    "doubts": 2
    },
-   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
   },
   "seite:https://www.nuernberg.de/cgi-bin/ajax_vk.pl?SUCHTEXT=Musikgarten&AUSGABEFELDER=TITEL,UNTERTITEL,BESCHREIBUNG,DATUM,ORT&MAX_LIMIT=100&ALLETERMINE=1&ORDER=DATUM&START_DATUM={von}&USERNAME=KundF": {
    "events": [
@@ -271,7 +271,7 @@
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
      "url": "https://www.nuernberg.de/internet/kuf_kultur/kinder_familie_kurse.html",
-     "sourceUrl": "https://www.nuernberg.de/cgi-bin/ajax_vk.pl?SUCHTEXT=Musikgarten&AUSGABEFELDER=TITEL,UNTERTITEL,BESCHREIBUNG,DATUM,ORT&MAX_LIMIT=100&ALLETERMINE=1&ORDER=DATUM&START_DATUM=2026-12-01&USERNAME=KundF",
+     "sourceUrl": "https://www.nuernberg.de/cgi-bin/ajax_vk.pl?SUCHTEXT=Musikgarten&AUSGABEFELDER=TITEL,UNTERTITEL,BESCHREIBUNG,DATUM,ORT&MAX_LIMIT=100&ALLETERMINE=1&ORDER=DATUM&START_DATUM=2027-01-01&USERNAME=KundF",
      "availability": {
       "status": "unbekannt",
       "note": "Anmeldung telefonisch oder per Kontaktformular beim Kulturladen"
@@ -348,7 +348,7 @@
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
      "url": "https://www.nuernberg.de/internet/kuf_kultur/kinder_familie_kurse.html",
-     "sourceUrl": "https://www.nuernberg.de/cgi-bin/ajax_vk.pl?SUCHTEXT=Musikgarten&AUSGABEFELDER=TITEL,UNTERTITEL,BESCHREIBUNG,DATUM,ORT&MAX_LIMIT=100&ALLETERMINE=1&ORDER=DATUM&START_DATUM=2026-12-01&USERNAME=KundF",
+     "sourceUrl": "https://www.nuernberg.de/cgi-bin/ajax_vk.pl?SUCHTEXT=Musikgarten&AUSGABEFELDER=TITEL,UNTERTITEL,BESCHREIBUNG,DATUM,ORT&MAX_LIMIT=100&ALLETERMINE=1&ORDER=DATUM&START_DATUM=2027-01-01&USERNAME=KundF",
      "availability": {
       "status": "unbekannt",
       "note": "Anmeldung telefonisch oder per Kontaktformular beim Kulturladen"
@@ -425,7 +425,7 @@
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
      "url": "https://www.nuernberg.de/internet/kuf_kultur/kinder_familie_kurse.html",
-     "sourceUrl": "https://www.nuernberg.de/cgi-bin/ajax_vk.pl?SUCHTEXT=Musikgarten&AUSGABEFELDER=TITEL,UNTERTITEL,BESCHREIBUNG,DATUM,ORT&MAX_LIMIT=100&ALLETERMINE=1&ORDER=DATUM&START_DATUM=2026-12-01&USERNAME=KundF",
+     "sourceUrl": "https://www.nuernberg.de/cgi-bin/ajax_vk.pl?SUCHTEXT=Musikgarten&AUSGABEFELDER=TITEL,UNTERTITEL,BESCHREIBUNG,DATUM,ORT&MAX_LIMIT=100&ALLETERMINE=1&ORDER=DATUM&START_DATUM=2027-01-01&USERNAME=KundF",
      "availability": {
       "status": "unbekannt",
       "note": "Anmeldung telefonisch oder per Kontaktformular beim Kulturladen"
@@ -489,27 +489,27 @@
      }
     }
    ],
-   "inputHash": "afe6e6a5b22e080a0915428d782e99b9b64c8708c165d733295e4725ea9d8c68",
+   "inputHash": "622aaa92fae68be85ccb7b8ddf67c0c774558a649d6f36b1128aacdb74190200",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
-   "changedAt": "2026-12-31T09:33:27+01:00",
+   "checkedAt": "2027-01-01T04:19:14+01:00",
+   "changedAt": "2027-01-01T04:19:14+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
-    "until": "2027-12-31",
+    "until": "2028-01-01",
     "excerpt": "f9667d2080b1ef86",
-    "lines": "0Bj7_AAh-1ltCRwYLs6GfVge2JyFFB-65-S_GSrnaBAh-1lt08NiURckB3kI6J9buvYi1Fp2Ah-1lt5-ZzlSgSGeF2fW9sGM5SoYE8sIt1TcSrSIL3izxO085SoYE8FolxTglmwUtsxs9fJJ5SoYE8wX2JWbKdlUmCMzkVt35SoYE86emgkIqxd98aSiP6MR5SoYE8CxWDbDT5b0S9yhlG4A5SoYE8n08Akk-ItRGa65p3oc5SoYE8Vux8GxPAgjGPFkmtgA5SoYE88HFhgClFj_kjbPbNeF5SoYE8hx1fGBvKmuDzGoY8dZ5SoYE80WAZVnQ1EiqQRKAXeP5SoYE8W57TR_L8lFUvUppgK95SoYE8DY9NVmOSwXefd12VZZ5SoYE8F0OLFeybqWXuFjU-Wi0Qs2qn5SoYE8jmt6p8T1PNoYOdS1TgT-0AvYW57TR_L8lFUvUppgK95SoYE8DY9NVmOSwXefd12VZZ5SoYE8F0OLFeybqWXuFjU-Wi0Qs2qn5SoYE83A1bShcIyUnwf4rTnwCQuz-BELASIwKE6Xnk9GgOHP5oeYALrjbMIKppO6q1YsXRbOadtfJ8fJmiihr5c83xWvsBU31WnbsG_xF7iFtLG19tEprA-F4Xu1hCDUl0Y8lerMql0Qs2qn5SoYE8Ah-1ltZYvqKickB3kIKJ91IdYi1Fp2Ah-1lthpItFb1BJQftj8q0gP5SoYE8N1UxL2jR5Ew4FRVldf5SoYE8GVm7sOvko3BlOKsqjE5SoYE8uzedHL4VofXOqu2Jsk5SoYE8D0gtmU1pPMP2A67ux25SoYE8hVAR24p6v3rD-WhD3J5SoYE8wKKL8pp0XeziDaz4CU5SoYE8Fn4ZZF_Bbpke7YSpKe5SoYE8Xmwb_3VFbiAfFKRQvy5SoYE8IdHo7S43W-x1CXYFWg5SoYE8SuR1Pnqehz3ziNlSbc5SoYE8XmbmUS75U91zcMWO-i5SoYE8uzKkmY9Zo8Xknzkxq65SoYE8gRo95pCuts45_OavOC5SoYE8Vs8hVMnX6hdmgG2JWr5SoYE85W2QlkeL3ditJsW3Kf5SoYE8x5bublLkQBgtolL2B35SoYE8LXI2hfw_D39tHlkXTt5SoYE8yP3QOUNM4N-KihfWXa5SoYE8zxL-tOsx2jCsRdme5X5SoYE8_eAfnx5zop2Kog1sJN5SoYE8K5MdZa1TuWskOj9KU45SoYE8zK68ZevL-G3L3KmsHq5SoYE8NP_-w5CxPyfktwFYn-5SoYE8FpiWkomf1n1e7gHV-u5SoYE8QHloO183hnlCuLiHEU0Qs2qn5SoYE8jmt6p8T1PNoYOdS1TgT-0AvYhpItFb1BJQftj8q0gP5SoYE8N1UxL2jR5Ew4FRVldf5SoYE8GVm7sOvko3BlOKsqjE5SoYE8uzedHL4VofXOqu2Jsk5SoYE8D0gtmU1pPMP2A67ux25SoYE8hVAR24p6v3rD-WhD3J5SoYE8wKKL8pp0XeziDaz4CU5SoYE8Fn4ZZF_Bbpke7YSpKe5SoYE8Xmwb_3VFbiAfFKRQvy5SoYE8IdHo7S43W-x1CXYFWg5SoYE8SuR1Pnqehz3ziNlSbc5SoYE8XmbmUS75U91zcMWO-i5SoYE8uzKkmY9Zo8Xknzkxq65SoYE8gRo95pCuts45_OavOC5SoYE8Vs8hVMnX6hdmgG2JWr5SoYE85W2QlkeL3ditJsW3Kf5SoYE8x5bublLkQBgtolL2B35SoYE8LXI2hfw_D39tHlkXTt5SoYE8yP3QOUNM4N-KihfWXa5SoYE8zxL-tOsx2jCsRdme5X5SoYE8_eAfnx5zop2Kog1sJN5SoYE8K5MdZa1TuWskOj9KU45SoYE8zK68ZevL-G3L3KmsHq5SoYE8NP_-w5CxPyfktwFYn-5SoYE8FpiWkomf1n1e7gHV-u5SoYE8QHloO183hnlCuLiHEU0Qs2qn5SoYE8f3Dle5sHDySrC-BlEfpSqsneELASIwOafV5shZX1JEO7FjV1rjbMIKw8lVMoSmMp4nA6dA9FcsiErVKbpFxSVzsYk3m-jo91KIO852tLG19tvHfKyYRRh_kHDUl0Y8lerMql0Qs2qn5SoYE8Ah-1ltkUgkoMckB3kI6J9buvYi1Fp2Ah-1lt58FyHhKDmjO1d_AP1s5SoYE8kt8ygiSJlQ2OSZtdHi5SoYE8pj8S5UH5uW2YJf_3o85SoYE8gC8E3G7JvHJVHsmq9a5SoYE8NwLumVSpiqxLoymaWe5SoYE8PuccaGCancwVEFjBZ45SoYE8QYpf4TIY5JzpCn32Gq5SoYE8bmEa8ezRF-yedqtJO95SoYE88T4zUSnh1z8ZU29fhP5SoYE8xlyFH0cu4AzRttG8cX5SoYE8b7o0lCxT6P-ledUim55SoYE8STg435VUu7JEG6ZDux5SoYE8GacTsvNhAGenxSbjYz0Qs2qn5SoYE8jmt6p8T1PNoYOdS1TgT-0AvY58FyHhKDmjO1d_AP1s5SoYE8kt8ygiSJlQ2OSZtdHi5SoYE8pj8S5UH5uW2YJf_3o85SoYE8gC8E3G7JvHJVHsmq9a5SoYE8NwLumVSpiqxLoymaWe5SoYE8PuccaGCancwVEFjBZ45SoYE8QYpf4TIY5JzpCn32Gq5SoYE8bmEa8ezRF-yedqtJO95SoYE88T4zUSnh1z8ZU29fhP5SoYE8xlyFH0cu4AzRttG8cX5SoYE8b7o0lCxT6P-ledUim55SoYE8STg435VUu7JEG6ZDux5SoYE8GacTsvNhAGenxSbjYz0Qs2qn5SoYE83A1bShVy8i5sf4rTnwCQuz-BELASIwKE6Xnk9GgOHP5oeYALrjbMIKppO6q1YsXRbOadtfJ8fJmiihr5c83xWvsBU31WnbsG_xF7iFtLG19tEprA-F4Xu1hCDUl0Y8lerMql0Qs2qn0Qs2qnz64NQk0Qs2qn",
+    "lines": "-MaFWSAh-1ltmVlJhURypmjErqcJyc-65-S_GSrnaBAh-1ltZYvqKickB3kIKJ91IdYi1Fp2Ah-1lthpItFb1BJQftj8q0gP5SoYE8N1UxL2jR5Ew4FRVldf5SoYE8GVm7sOvko3BlOKsqjE5SoYE8uzedHL4VofXOqu2Jsk5SoYE8D0gtmU1pPMP2A67ux25SoYE8hVAR24p6v3rD-WhD3J5SoYE8wKKL8pp0XeziDaz4CU5SoYE8Fn4ZZF_Bbpke7YSpKe5SoYE8Xmwb_3VFbiAfFKRQvy5SoYE8IdHo7S43W-x1CXYFWg5SoYE8SuR1Pnqehz3ziNlSbc5SoYE8XmbmUS75U91zcMWO-i5SoYE8uzKkmY9Zo8Xknzkxq65SoYE8gRo95pCuts45_OavOC5SoYE8Vs8hVMnX6hdmgG2JWr5SoYE85W2QlkeL3ditJsW3Kf5SoYE8x5bublLkQBgtolL2B35SoYE8LXI2hfw_D39tHlkXTt5SoYE8yP3QOUNM4N-KihfWXa5SoYE8zxL-tOsx2jCsRdme5X5SoYE8_eAfnx5zop2Kog1sJN5SoYE8K5MdZa1TuWskOj9KU45SoYE8zK68ZevL-G3L3KmsHq5SoYE8NP_-w5CxPyfktwFYn-5SoYE8FpiWkomf1n1e7gHV-u5SoYE8QHloO183hnlCuLiHEU0Qs2qn5SoYE8jmt6p8T1PNoYOdS1TgT-0AvYhpItFb1BJQftj8q0gP5SoYE8N1UxL2jR5Ew4FRVldf5SoYE8GVm7sOvko3BlOKsqjE5SoYE8uzedHL4VofXOqu2Jsk5SoYE8D0gtmU1pPMP2A67ux25SoYE8hVAR24p6v3rD-WhD3J5SoYE8wKKL8pp0XeziDaz4CU5SoYE8Fn4ZZF_Bbpke7YSpKe5SoYE8Xmwb_3VFbiAfFKRQvy5SoYE8IdHo7S43W-x1CXYFWg5SoYE8SuR1Pnqehz3ziNlSbc5SoYE8XmbmUS75U91zcMWO-i5SoYE8uzKkmY9Zo8Xknzkxq65SoYE8gRo95pCuts45_OavOC5SoYE8Vs8hVMnX6hdmgG2JWr5SoYE85W2QlkeL3ditJsW3Kf5SoYE8x5bublLkQBgtolL2B35SoYE8LXI2hfw_D39tHlkXTt5SoYE8yP3QOUNM4N-KihfWXa5SoYE8zxL-tOsx2jCsRdme5X5SoYE8_eAfnx5zop2Kog1sJN5SoYE8K5MdZa1TuWskOj9KU45SoYE8zK68ZevL-G3L3KmsHq5SoYE8NP_-w5CxPyfktwFYn-5SoYE8FpiWkomf1n1e7gHV-u5SoYE8QHloO183hnlCuLiHEU0Qs2qn5SoYE8f3Dle5sHDySrC-BlEfpSqsneELASIwOafV5shZX1JEO7FjV1rjbMIKw8lVMoSmMp4nA6dA9FcsiErVKbpFxSVzsYk3m-jo91KIO852tLG19tvHfKyYRRh_kHDUl0Y8lerMql0Qs2qn5SoYE8Ah-1ltkUgkoMckB3kI6J9buvYi1Fp2Ah-1lt58FyHhKDmjO1d_AP1s5SoYE8kt8ygiSJlQ2OSZtdHi5SoYE8pj8S5UH5uW2YJf_3o85SoYE8gC8E3G7JvHJVHsmq9a5SoYE8NwLumVSpiqxLoymaWe5SoYE8PuccaGCancwVEFjBZ45SoYE8QYpf4TIY5JzpCn32Gq5SoYE8bmEa8ezRF-yedqtJO95SoYE88T4zUSnh1z8ZU29fhP5SoYE8xlyFH0cu4AzRttG8cX5SoYE8b7o0lCxT6P-ledUim55SoYE8STg435VUu7JEG6ZDux5SoYE8GacTsvNhAGenxSbjYz0Qs2qn5SoYE8jmt6p8T1PNoYOdS1TgT-0AvY58FyHhKDmjO1d_AP1s5SoYE8kt8ygiSJlQ2OSZtdHi5SoYE8pj8S5UH5uW2YJf_3o85SoYE8gC8E3G7JvHJVHsmq9a5SoYE8NwLumVSpiqxLoymaWe5SoYE8PuccaGCancwVEFjBZ45SoYE8QYpf4TIY5JzpCn32Gq5SoYE8bmEa8ezRF-yedqtJO95SoYE88T4zUSnh1z8ZU29fhP5SoYE8xlyFH0cu4AzRttG8cX5SoYE8b7o0lCxT6P-ledUim55SoYE8STg435VUu7JEG6ZDux5SoYE8GacTsvNhAGenxSbjYz0Qs2qn5SoYE83A1bShVy8i5sf4rTnwCQuz-BELASIwKE6Xnk9GgOHP5oeYALrjbMIKppO6q1YsXRbOadtfJ8fJmiihr5c83xWvsBU31WnbsG_xF7iFtLG19tEprA-F4Xu1hCDUl0Y8lerMql0Qs2qn0Qs2qnz64NQk0Qs2qn",
     "at": [
-     "112-355",
-     "112-355",
-     "356-495"
+     "8-251",
+     "8-251",
+     "252-391"
     ],
     "other": {
-     "vorbei": "5-111"
+     "vorbei": "2,6-7,393"
     },
-    "doubts": 1
+    "doubts": 2
    },
-   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
   },
   "seite:https://www.nuernberg.de/cgi-bin/ajax_vk.pl?SUCHTEXT=Kleinkinder&AUSGABEFELDER=TITEL,UNTERTITEL,BESCHREIBUNG,DATUM,ORT&MAX_LIMIT=100&ALLETERMINE=1&ORDER=DATUM&START_DATUM={von}&USERNAME=KundF": {
    "events": [
@@ -528,7 +528,7 @@
      "registration": "ohne-anmeldung",
      "cost": "kostenlos",
      "url": "https://www.nuernberg.de/internet/kuf_kultur/kinder_familie_kurse.html",
-     "sourceUrl": "https://www.nuernberg.de/cgi-bin/ajax_vk.pl?SUCHTEXT=Kleinkinder&AUSGABEFELDER=TITEL,UNTERTITEL,BESCHREIBUNG,DATUM,ORT&MAX_LIMIT=100&ALLETERMINE=1&ORDER=DATUM&START_DATUM=2026-12-01&USERNAME=KundF",
+     "sourceUrl": "https://www.nuernberg.de/cgi-bin/ajax_vk.pl?SUCHTEXT=Kleinkinder&AUSGABEFELDER=TITEL,UNTERTITEL,BESCHREIBUNG,DATUM,ORT&MAX_LIMIT=100&ALLETERMINE=1&ORDER=DATUM&START_DATUM=2027-01-01&USERNAME=KundF",
      "age": {
       "minMonths": 24,
       "maxMonths": 36
@@ -608,7 +608,7 @@
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
      "url": "https://www.nuernberg.de/internet/kuf_kultur/kinder_familie_kurse.html",
-     "sourceUrl": "https://www.nuernberg.de/cgi-bin/ajax_vk.pl?SUCHTEXT=Kleinkinder&AUSGABEFELDER=TITEL,UNTERTITEL,BESCHREIBUNG,DATUM,ORT&MAX_LIMIT=100&ALLETERMINE=1&ORDER=DATUM&START_DATUM=2026-12-01&USERNAME=KundF",
+     "sourceUrl": "https://www.nuernberg.de/cgi-bin/ajax_vk.pl?SUCHTEXT=Kleinkinder&AUSGABEFELDER=TITEL,UNTERTITEL,BESCHREIBUNG,DATUM,ORT&MAX_LIMIT=100&ALLETERMINE=1&ORDER=DATUM&START_DATUM=2027-01-01&USERNAME=KundF",
      "availability": {
       "status": "unbekannt",
       "note": "Anmeldung beim Kulturladen Röthenbach"
@@ -672,26 +672,26 @@
      }
     }
    ],
-   "inputHash": "541aae86c782e2b90d8c523756d4f2da2abcd4328afbd72306bbe62d4f3d2f73",
+   "inputHash": "2ac4ab4fb828413eafd097a869033883bca56ca3999bc4bf0846a9bcbf956971",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
-   "changedAt": "2026-12-31T09:33:27+01:00",
+   "checkedAt": "2027-01-01T04:19:14+01:00",
+   "changedAt": "2027-01-01T04:19:14+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
-    "until": "2027-12-31",
+    "until": "2028-01-01",
     "excerpt": "d2099b10e4fe19c0",
-    "lines": "8O5r0JAh-1ltuEI5ZvJSqh0ww4etgg-65-S_GSrnaBAh-1lt467JFZcEbtk_zPJtRKYi1Fp2Ah-1ltGQEdOXs1bm2V5SoYE8sekRv9GI8xqo5SoYE8oHQTUoUdacTe5SoYE8dmlHDFONPD-Y5SoYE8fr25CEp2SYW55SoYE8Hr39A-ljsxyC5SoYE8zAsNLXBj8_yV5SoYE8CkGgFhGTpSBP5SoYE8eJcmb7mj28z55SoYE85GFKMHLkzgxq5SoYE8nttZylgUs4zv5SoYE8mEtlfhaVJJ2J5SoYE87tZSK6TXEGU30Qs2qn5SoYE8Ah-1ltpZtkYN5SoYE8T1PNoYOdS1TgT-0AvY5GFKMHLkzgxq5SoYE8nttZylgUs4zv5SoYE8mEtlfhaVJJ2J5SoYE87tZSK6TXEGU30Qs2qn5SoYE8ySkLZS1eu-GBeMH5RdksVjVaELASIw34IxVj-MZHF3IEK3ZOrjbMIKDTXICl91kzip61x-7pG_vcrNG4ti0hoWbK24gX0pCnEXEgMvtLG19thS60kGwdwAVXDUl0Y8znxywY0Qs2qn5SoYE8Ah-1lt08NiURckB3kI6J9buvYi1Fp2Ah-1lt5-ZzlSgSGeF2fW9sGM5SoYE8sIt1TcSrSIL3izxO085SoYE8FolxTglmwUtsxs9fJJ5SoYE8wX2JWbKdlUmCMzkVt35SoYE86emgkIqxd98aSiP6MR5SoYE8CxWDbDT5b0S9yhlG4A5SoYE8n08Akk-ItRGa65p3oc5SoYE8Vux8GxPAgjGPFkmtgA5SoYE88HFhgClFj_kjbPbNeF5SoYE8hx1fGBvKmuDzGoY8dZ5SoYE80WAZVnQ1EiqQRKAXeP5SoYE8W57TR_L8lFUvUppgK95SoYE8DY9NVmOSwXefd12VZZ5SoYE8F0OLFeybqWXuFjU-Wi0Qs2qn5SoYE8jmt6p8T1PNoYOdS1TgT-0AvYW57TR_L8lFUvUppgK95SoYE8DY9NVmOSwXefd12VZZ5SoYE8F0OLFeybqWXuFjU-Wi0Qs2qn5SoYE83A1bShcIyUnwf4rTnwCQuz-BELASIwKE6Xnk9GgOHP5oeYALrjbMIKppO6q1YsXRbOadtfJ8fJmiihr5c83xWvsBU31WnbsG_xF7iFtLG19tEprA-F4Xu1hCDUl0Y8lerMql0Qs2qn5SoYE8Ah-1ltbwwHhEyWRupoM9N9RpYi1Fp2Ah-1lttWjaU6Hky0mX5SoYE8Z5MO3k6pksY35SoYE876ADSmYPe__l5SoYE8lCr54ubCSKFn5SoYE8lRvReoG7GRfY5SoYE8OnovFJurwFsT5SoYE8aLQD9oRXGNPO5SoYE8lPCrLvuthHBN5SoYE87WDldFK_BfhZ5SoYE8mKiEIhzhvlSA5SoYE8ZPnFib2ReiR25SoYE8UvXMO-mPI82k5SoYE8qPauX0RokIhy0Qs2qn5SoYE8Ah-1ltpZtkYN5SoYE8T1PNoYOdS1TgT-0AvYtWjaU6Hky0mX5SoYE8Z5MO3k6pksY35SoYE876ADSmYPe__l5SoYE8lCr54ubCSKFn5SoYE8lRvReoG7GRfY5SoYE8OnovFJurwFsT5SoYE8aLQD9oRXGNPO5SoYE8lPCrLvuthHBN5SoYE87WDldFK_BfhZ5SoYE8mKiEIhzhvlSA5SoYE8ZPnFib2ReiR25SoYE8UvXMO-mPI82k5SoYE8qPauX0RokIhy0Qs2qn5SoYE8ySkLZSN3fHTWeMH5RdksVjVaELASIw34IxVj-MZHF3IEK3ZOrjbMIKDTXICl91kzip61x-7pG_vcrNG4ti0hoWbK24gX0pCnEXEgMvtLG19thS60kGwdwAVXDUl0Y8znxywY0Qs2qn5SoYE8Ah-1ltkUgkoMckB3kI6J9buvYi1Fp2Ah-1lt58FyHhKDmjO1d_AP1s5SoYE8kt8ygiSJlQ2OSZtdHi5SoYE8pj8S5UH5uW2YJf_3o85SoYE8gC8E3G7JvHJVHsmq9a5SoYE8NwLumVSpiqxLoymaWe5SoYE8PuccaGCancwVEFjBZ45SoYE8QYpf4TIY5JzpCn32Gq5SoYE8bmEa8ezRF-yedqtJO95SoYE88T4zUSnh1z8ZU29fhP5SoYE8xlyFH0cu4AzRttG8cX5SoYE8b7o0lCxT6P-ledUim55SoYE8STg435VUu7JEG6ZDux5SoYE8GacTsvNhAGenxSbjYz0Qs2qn5SoYE8jmt6p8T1PNoYOdS1TgT-0AvY58FyHhKDmjO1d_AP1s5SoYE8kt8ygiSJlQ2OSZtdHi5SoYE8pj8S5UH5uW2YJf_3o85SoYE8gC8E3G7JvHJVHsmq9a5SoYE8NwLumVSpiqxLoymaWe5SoYE8PuccaGCancwVEFjBZ45SoYE8QYpf4TIY5JzpCn32Gq5SoYE8bmEa8ezRF-yedqtJO95SoYE88T4zUSnh1z8ZU29fhP5SoYE8xlyFH0cu4AzRttG8cX5SoYE8b7o0lCxT6P-ledUim55SoYE8STg435VUu7JEG6ZDux5SoYE8GacTsvNhAGenxSbjYz0Qs2qn5SoYE83A1bShVy8i5sf4rTnwCQuz-BELASIwKE6Xnk9GgOHP5oeYALrjbMIKppO6q1YsXRbOadtfJ8fJmiihr5c83xWvsBU31WnbsG_xF7iFtLG19tEprA-F4Xu1hCDUl0Y8lerMql0Qs2qn0Qs2qnz64NQk0Qs2qn",
+    "lines": "i6gtz2Ah-1ltmVlJhURypmjEeyI9IS-65-S_GSrnaBAh-1ltbwwHhEyWRupoM9N9RpYi1Fp2Ah-1lttWjaU6Hky0mX5SoYE8Z5MO3k6pksY35SoYE876ADSmYPe__l5SoYE8lCr54ubCSKFn5SoYE8lRvReoG7GRfY5SoYE8OnovFJurwFsT5SoYE8aLQD9oRXGNPO5SoYE8lPCrLvuthHBN5SoYE87WDldFK_BfhZ5SoYE8mKiEIhzhvlSA5SoYE8ZPnFib2ReiR25SoYE8UvXMO-mPI82k5SoYE8qPauX0RokIhy0Qs2qn5SoYE8Ah-1ltpZtkYN5SoYE8T1PNoYOdS1TgT-0AvYtWjaU6Hky0mX5SoYE8Z5MO3k6pksY35SoYE876ADSmYPe__l5SoYE8lCr54ubCSKFn5SoYE8lRvReoG7GRfY5SoYE8OnovFJurwFsT5SoYE8aLQD9oRXGNPO5SoYE8lPCrLvuthHBN5SoYE87WDldFK_BfhZ5SoYE8mKiEIhzhvlSA5SoYE8ZPnFib2ReiR25SoYE8UvXMO-mPI82k5SoYE8qPauX0RokIhy0Qs2qn5SoYE8ySkLZSN3fHTWeMH5RdksVjVaELASIw34IxVj-MZHF3IEK3ZOrjbMIKDTXICl91kzip61x-7pG_vcrNG4ti0hoWbK24gX0pCnEXEgMvtLG19thS60kGwdwAVXDUl0Y8znxywY0Qs2qn5SoYE8Ah-1ltkUgkoMckB3kI6J9buvYi1Fp2Ah-1lt58FyHhKDmjO1d_AP1s5SoYE8kt8ygiSJlQ2OSZtdHi5SoYE8pj8S5UH5uW2YJf_3o85SoYE8gC8E3G7JvHJVHsmq9a5SoYE8NwLumVSpiqxLoymaWe5SoYE8PuccaGCancwVEFjBZ45SoYE8QYpf4TIY5JzpCn32Gq5SoYE8bmEa8ezRF-yedqtJO95SoYE88T4zUSnh1z8ZU29fhP5SoYE8xlyFH0cu4AzRttG8cX5SoYE8b7o0lCxT6P-ledUim55SoYE8STg435VUu7JEG6ZDux5SoYE8GacTsvNhAGenxSbjYz0Qs2qn5SoYE8jmt6p8T1PNoYOdS1TgT-0AvY58FyHhKDmjO1d_AP1s5SoYE8kt8ygiSJlQ2OSZtdHi5SoYE8pj8S5UH5uW2YJf_3o85SoYE8gC8E3G7JvHJVHsmq9a5SoYE8NwLumVSpiqxLoymaWe5SoYE8PuccaGCancwVEFjBZ45SoYE8QYpf4TIY5JzpCn32Gq5SoYE8bmEa8ezRF-yedqtJO95SoYE88T4zUSnh1z8ZU29fhP5SoYE8xlyFH0cu4AzRttG8cX5SoYE8b7o0lCxT6P-ledUim55SoYE8STg435VUu7JEG6ZDux5SoYE8GacTsvNhAGenxSbjYz0Qs2qn5SoYE83A1bShVy8i5sf4rTnwCQuz-BELASIwKE6Xnk9GgOHP5oeYALrjbMIKppO6q1YsXRbOadtfJ8fJmiihr5c83xWvsBU31WnbsG_xF7iFtLG19tEprA-F4Xu1hCDUl0Y8lerMql0Qs2qn0Qs2qnz64NQk0Qs2qn",
     "at": [
-     "203-294",
-     "319-434"
+     "10-101",
+     "126-241"
     ],
     "other": {
-     "vorbei": "9-96,98-200",
-     "kein-kinderangebot": "5-6,309,449"
+     "vorbei": "2,8,102-124,242-263,265",
+     "kein-kinderangebot": "3-6"
     }
    },
-   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
   },
   "seite:https://www.nuernberg.de/cgi-bin/ajax_vk.pl?SUCHTEXT=Baby&AUSGABEFELDER=TITEL,UNTERTITEL,BESCHREIBUNG,DATUM,ORT&MAX_LIMIT=100&ALLETERMINE=1&ORDER=DATUM&START_DATUM={von}&USERNAME=KundF": {
    "events": [
@@ -708,7 +708,7 @@
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
      "url": "https://www.nuernberg.de/internet/kuf_kultur/kinder_familie_kurse.html",
-     "sourceUrl": "https://www.nuernberg.de/cgi-bin/ajax_vk.pl?SUCHTEXT=Baby&AUSGABEFELDER=TITEL,UNTERTITEL,BESCHREIBUNG,DATUM,ORT&MAX_LIMIT=100&ALLETERMINE=1&ORDER=DATUM&START_DATUM=2026-12-01&USERNAME=KundF",
+     "sourceUrl": "https://www.nuernberg.de/cgi-bin/ajax_vk.pl?SUCHTEXT=Baby&AUSGABEFELDER=TITEL,UNTERTITEL,BESCHREIBUNG,DATUM,ORT&MAX_LIMIT=100&ALLETERMINE=1&ORDER=DATUM&START_DATUM=2027-01-01&USERNAME=KundF",
      "availability": {
       "status": "unbekannt",
       "note": "Reservierung per Telefon oder Kontaktformular beim Kulturladen Röthenbach"
@@ -772,27 +772,27 @@
      }
     }
    ],
-   "inputHash": "ab05c75de207c858391e79af113f06dd1699194c0411d7b02615a98c1bb3dc59",
+   "inputHash": "d5a5e4dc9df73062d1a489e1eee53e0b6a7c4217c07fcf01ff197cc372c97575",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
-   "changedAt": "2026-12-31T09:33:27+01:00",
+   "checkedAt": "2027-01-01T04:19:14+01:00",
+   "changedAt": "2027-01-01T04:19:14+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
-    "until": "2027-12-31",
+    "until": "2028-01-01",
     "excerpt": "e3a23afdc68eceb2",
-    "lines": "gdq8PuAh-1ltDX3CkgvfjyxZk-HWO_gKAc7BGSrnaBAh-1ltmxGgYic1fKUXKJ91IdYi1Fp2Ah-1ltWVqiz6NuNDcXtDDr5X5SoYE8vNfzammyS0E3REpRsy5SoYE8SCOuq_zhy9nViV7nyv0Qs2qn5SoYE8jmt6p8T1PNoYOdS1TgT-0AvYvNfzammyS0E3REpRsy5SoYE8SCOuq_zhy9nViV7nyv0Qs2qn5SoYE83A1bShlfVeK2f4rTnwCQuz-BELASIwKE6Xnk9GgOHP5oeYALrjbMIKppO6q1YsXRbOadtfJ8fJmiihr5c83xWvsBU31WnbsG_xF7iFtLG19tEprA-F4Xu1hCDUl0Y8lerMql0Qs2qn5SoYE8Ah-1lt467JFZcEbtk_zPJtRKYi1Fp2Ah-1ltGQEdOXs1bm2V5SoYE8sekRv9GI8xqo5SoYE8oHQTUoUdacTe5SoYE8dmlHDFONPD-Y5SoYE8fr25CEp2SYW55SoYE8Hr39A-ljsxyC5SoYE8zAsNLXBj8_yV5SoYE8CkGgFhGTpSBP5SoYE8eJcmb7mj28z55SoYE85GFKMHLkzgxq5SoYE8nttZylgUs4zv5SoYE8mEtlfhaVJJ2J5SoYE87tZSK6TXEGU30Qs2qn5SoYE8Ah-1ltpZtkYN5SoYE8T1PNoYOdS1TgT-0AvY5GFKMHLkzgxq5SoYE8nttZylgUs4zv5SoYE8mEtlfhaVJJ2J5SoYE87tZSK6TXEGU30Qs2qn5SoYE8ySkLZS1eu-GBeMH5RdksVjVaELASIw34IxVj-MZHF3IEK3ZOrjbMIKDTXICl91kzip61x-7pG_vcrNG4ti0hoWbK24gX0pCnEXEgMvtLG19thS60kGwdwAVXDUl0Y8znxywY0Qs2qn5SoYE8Ah-1ltkqd71NnC6scbKJ91IdYi1Fp2Ah-1ltOW4AZAvP0HcOCWldmH5SoYE84QcSq5vgRIGqpluPE65SoYE8L5hQ6Bbv21HsYmIaCQ5SoYE8ihOjQGvYl57dlLStdT5SoYE8lv8bK7D8ZAnRfRVSg35SoYE82JLzC01of7pojG7iDy5SoYE8F4_hyeNWD5A4LLmzYq5SoYE8LvlgTPt6QPm1ZSbURY5SoYE8h6cXpu0p3PUL6YaM_O5SoYE8bDpmZbIOYAa5Vnny635SoYE8OfE3RK9PXBbpGNrllX5SoYE87WWVhfd-dzDWKzo7i05SoYE8gWMsvZTyZ2e_aVidsy5SoYE8MUBxO_AVxTwjGy5JAF5SoYE8ay5F6zzYc3St7TNx5h5SoYE87pfhNQQlc_C2Thooh_5SoYE8tr7KXcMz9WV1dmOuqD5SoYE85aQqphEKfeY_a8xexi5SoYE81uEmbT3JeByaqstFgr5SoYE8WEVc01c-beB7tIwpu90Qs2qn5SoYE8jmt6p8T1PNoYOdS1TgT-0AvY7pfhNQQlc_C2Thooh_5SoYE8tr7KXcMz9WV1dmOuqD5SoYE85aQqphEKfeY_a8xexi5SoYE81uEmbT3JeByaqstFgr5SoYE8WEVc01c-beB7tIwpu90Qs2qn5SoYE83A1bSh_proEgf4rTnwCQuz-BELASIwKE6Xnk9GgOHP5oeYALrjbMIKppO6q1YsXRbOadtfJ8fJmiihr5c83xWvsBU31WnbsG_xF7iFtLG19tEprA-F4Xu1hCDUl0Y8lerMql0Qs2qn5SoYE8Ah-1lt08NiURckB3kI6J9buvYi1Fp2Ah-1lt5-ZzlSgSGeF2fW9sGM5SoYE8sIt1TcSrSIL3izxO085SoYE8FolxTglmwUtsxs9fJJ5SoYE8wX2JWbKdlUmCMzkVt35SoYE86emgkIqxd98aSiP6MR5SoYE8CxWDbDT5b0S9yhlG4A5SoYE8n08Akk-ItRGa65p3oc5SoYE8Vux8GxPAgjGPFkmtgA5SoYE88HFhgClFj_kjbPbNeF5SoYE8hx1fGBvKmuDzGoY8dZ5SoYE80WAZVnQ1EiqQRKAXeP5SoYE8W57TR_L8lFUvUppgK95SoYE8DY9NVmOSwXefd12VZZ5SoYE8F0OLFeybqWXuFjU-Wi0Qs2qn5SoYE8jmt6p8T1PNoYOdS1TgT-0AvYW57TR_L8lFUvUppgK95SoYE8DY9NVmOSwXefd12VZZ5SoYE8F0OLFeybqWXuFjU-Wi0Qs2qn5SoYE83A1bShcIyUnwf4rTnwCQuz-BELASIwKE6Xnk9GgOHP5oeYALrjbMIKppO6q1YsXRbOadtfJ8fJmiihr5c83xWvsBU31WnbsG_xF7iFtLG19tEprA-F4Xu1hCDUl0Y8lerMql0Qs2qn5SoYE8Ah-1lt6tg2k9Rc1RYdzPJtRKYi1Fp2Ah-1ltHMGwfOLSVfgt5SoYE8ev0WLkm0X86X5SoYE8q2l6Z4qjwiZh5SoYE8YJNyh4d-NGFZ5SoYE8eJBUvV-JHPgm5SoYE8o_bQmoOA1J7Z5SoYE8yXcp0dCKqaaQ5SoYE8RHoaBtc7pPcF5SoYE8QWrP9h-6buaU5SoYE8mE3F_VqBihjc5SoYE8iIdF5-o_SAUM5SoYE8qrDlV_4ieGYH5SoYE87NejfHrAYq5Y0Qs2qn5SoYE8Ah-1ltpZtkYN5SoYE8T1PNoYOdS1TgT-0AvYHMGwfOLSVfgt5SoYE8ev0WLkm0X86X5SoYE8q2l6Z4qjwiZh5SoYE8YJNyh4d-NGFZ5SoYE8eJBUvV-JHPgm5SoYE8o_bQmoOA1J7Z5SoYE8yXcp0dCKqaaQ5SoYE8RHoaBtc7pPcF5SoYE8QWrP9h-6buaU5SoYE8mE3F_VqBihjc5SoYE8iIdF5-o_SAUM5SoYE8qrDlV_4ieGYH5SoYE87NejfHrAYq5Y0Qs2qn5SoYE8ySkLZS_7K9RBeMH5RdksVjVaELASIw34IxVj-MZHF3IEK3ZOrjbMIKDTXICl91kzip61x-7pG_vcrNG4ti0hoWbK24gX0pCnEXEgMvtLG19thS60kGwdwAVXDUl0Y8znxywY0Qs2qn5SoYE8Ah-1ltXjHg-wnC6scbKJ91IdYi1Fp2Ah-1lt1Lx_tg64c4nvBKbuQC5SoYE8C33OgzgckZh4IQK73o5SoYE8Ch_3Zr-t1EMfbb7Ei85SoYE8xe_K9cPVxEttB16v4u5SoYE8bLKBt-AFR3H2YPYzJ45SoYE838xQZ6WqIT8qy6PyAN5SoYE8XTx01oODI2iTz8BtUW5SoYE8OX_IiSSG8GClh6vOG55SoYE82kMY7YJy8CydVbKgRX5SoYE83SI9skDNK3VTx1esGy5SoYE8S_4lYYqWghuw7jJqvD5SoYE8uG7ibdxeDcq2DwvMV55SoYE8h30tWoGybS4lc9-Hhv5SoYE8Qjxk8IV477jqZDHdvb5SoYE8KCUr1akW9WVSNFqgG-5SoYE8Mejc_GUCOy086w5O1C0Qs2qn5SoYE8jmt6p8T1PNoYOdS1TgT-0AvY1Lx_tg64c4nvBKbuQC5SoYE8C33OgzgckZh4IQK73o5SoYE8Ch_3Zr-t1EMfbb7Ei85SoYE8xe_K9cPVxEttB16v4u5SoYE8bLKBt-AFR3H2YPYzJ45SoYE838xQZ6WqIT8qy6PyAN5SoYE8XTx01oODI2iTz8BtUW5SoYE8OX_IiSSG8GClh6vOG55SoYE82kMY7YJy8CydVbKgRX5SoYE83SI9skDNK3VTx1esGy5SoYE8S_4lYYqWghuw7jJqvD5SoYE8uG7ibdxeDcq2DwvMV55SoYE8h30tWoGybS4lc9-Hhv5SoYE8Qjxk8IV477jqZDHdvb5SoYE8KCUr1akW9WVSNFqgG-5SoYE8Mejc_GUCOy086w5O1C0Qs2qn5SoYE83A1bSh_proEgf4rTnwCQuz-BELASIwKE6Xnk9GgOHP5oeYALrjbMIKppO6q1YsXRbOadtfJ8fJmiihr5c83xWvsBU31WnbsG_xF7iFtLG19tEprA-F4Xu1hCDUl0Y8lerMql0Qs2qn5SoYE8Ah-1ltkUgkoMckB3kI6J9buvYi1Fp2Ah-1lt58FyHhKDmjO1d_AP1s5SoYE8kt8ygiSJlQ2OSZtdHi5SoYE8pj8S5UH5uW2YJf_3o85SoYE8gC8E3G7JvHJVHsmq9a5SoYE8NwLumVSpiqxLoymaWe5SoYE8PuccaGCancwVEFjBZ45SoYE8QYpf4TIY5JzpCn32Gq5SoYE8bmEa8ezRF-yedqtJO95SoYE88T4zUSnh1z8ZU29fhP5SoYE8xlyFH0cu4AzRttG8cX5SoYE8b7o0lCxT6P-ledUim55SoYE8STg435VUu7JEG6ZDux5SoYE8GacTsvNhAGenxSbjYz0Qs2qn5SoYE8jmt6p8T1PNoYOdS1TgT-0AvY58FyHhKDmjO1d_AP1s5SoYE8kt8ygiSJlQ2OSZtdHi5SoYE8pj8S5UH5uW2YJf_3o85SoYE8gC8E3G7JvHJVHsmq9a5SoYE8NwLumVSpiqxLoymaWe5SoYE8PuccaGCancwVEFjBZ45SoYE8QYpf4TIY5JzpCn32Gq5SoYE8bmEa8ezRF-yedqtJO95SoYE88T4zUSnh1z8ZU29fhP5SoYE8xlyFH0cu4AzRttG8cX5SoYE8b7o0lCxT6P-ledUim55SoYE8STg435VUu7JEG6ZDux5SoYE8GacTsvNhAGenxSbjYz0Qs2qn5SoYE83A1bShVy8i5sf4rTnwCQuz-BELASIwKE6Xnk9GgOHP5oeYALrjbMIKppO6q1YsXRbOadtfJ8fJmiihr5c83xWvsBU31WnbsG_xF7iFtLG19tEprA-F4Xu1hCDUl0Y8lerMql0Qs2qn5SoYE8Ah-1ltLYdyAoc1fKUXKJ91IdYi1Fp2Ah-1ltwzbmE5y7xKLoPOCXQ65SoYE8PGEUg6QTv8c4d2cPvG5SoYE8c_-VRsaylm73uXDQ8b0Qs2qn5SoYE8jmt6p8T1PNoYOdS1TgT-0AvYwzbmE5y7xKLoPOCXQ65SoYE8PGEUg6QTv8c4d2cPvG5SoYE8c_-VRsaylm73uXDQ8b0Qs2qn5SoYE83A1bShlfVeK2f4rTnwCQuz-BELASIwKE6Xnk9GgOHP5oeYALrjbMIKppO6q1YsXRbOadtfJ8fJmiihr5c83xWvsBU31WnbsG_xF7iFtLG19tEprA-F4Xu1hCDUl0Y8lerMql0Qs2qn5SoYE8Ah-1ltgab5kXEh5ZVLLhnHeQYi1Fp2Ah-1ltGBo9gSyOODliskQSDB0Qs2qn5SoYE8jmt6p8T1PNoYOdS1TgT-0AvYGBo9gSyOODliskQSDB0Qs2qn5SoYE8sHUIcu7sVyxC1PWTne0u0nPrtvUEIqdosZz7FPQnCZv_rkTErjbMIKOd4WIiGRf6klEnEDjfNJ-4Kit1xuHUVFeROezprw9cKIO852tLG19tYCdRG8Z6ec-8X18oxKlerMql0Qs2qn5SoYE8Ah-1lto1BPZpc1fKUXKJ91IdYi1Fp2Ah-1lt6W5tss7tw-UKGk0NLM5SoYE89ULKgH_CxWrGoj1TVl5SoYE8nY79hXlfZVqg31iKHp0Qs2qn5SoYE8jmt6p8T1PNoYOdS1TgT-0AvY6W5tss7tw-UKGk0NLM5SoYE89ULKgH_CxWrGoj1TVl5SoYE8nY79hXlfZVqg31iKHp0Qs2qn5SoYE83A1bShlfVeK2f4rTnwCQuz-BELASIwKE6Xnk9GgOHP5oeYALrjbMIKppO6q1YsXRbOadtfJ8fJmiihr5c83xWvsBU31WnbsG_xF7iFtLG19tEprA-F4Xu1hCDUl0Y8lerMql0Qs2qn0Qs2qnz64NQk0Qs2qn",
+    "lines": "R0qn4hAh-1ltCsqB7gGAyBVB49i8txgKAc7BGSrnaBAh-1lt6tg2k9Rc1RYdzPJtRKYi1Fp2Ah-1ltHMGwfOLSVfgt5SoYE8ev0WLkm0X86X5SoYE8q2l6Z4qjwiZh5SoYE8YJNyh4d-NGFZ5SoYE8eJBUvV-JHPgm5SoYE8o_bQmoOA1J7Z5SoYE8yXcp0dCKqaaQ5SoYE8RHoaBtc7pPcF5SoYE8QWrP9h-6buaU5SoYE8mE3F_VqBihjc5SoYE8iIdF5-o_SAUM5SoYE8qrDlV_4ieGYH5SoYE87NejfHrAYq5Y0Qs2qn5SoYE8Ah-1ltpZtkYN5SoYE8T1PNoYOdS1TgT-0AvYHMGwfOLSVfgt5SoYE8ev0WLkm0X86X5SoYE8q2l6Z4qjwiZh5SoYE8YJNyh4d-NGFZ5SoYE8eJBUvV-JHPgm5SoYE8o_bQmoOA1J7Z5SoYE8yXcp0dCKqaaQ5SoYE8RHoaBtc7pPcF5SoYE8QWrP9h-6buaU5SoYE8mE3F_VqBihjc5SoYE8iIdF5-o_SAUM5SoYE8qrDlV_4ieGYH5SoYE87NejfHrAYq5Y0Qs2qn5SoYE8ySkLZS_7K9RBeMH5RdksVjVaELASIw34IxVj-MZHF3IEK3ZOrjbMIKDTXICl91kzip61x-7pG_vcrNG4ti0hoWbK24gX0pCnEXEgMvtLG19thS60kGwdwAVXDUl0Y8znxywY0Qs2qn5SoYE8Ah-1ltXjHg-wnC6scbKJ91IdYi1Fp2Ah-1lt1Lx_tg64c4nvBKbuQC5SoYE8C33OgzgckZh4IQK73o5SoYE8Ch_3Zr-t1EMfbb7Ei85SoYE8xe_K9cPVxEttB16v4u5SoYE8bLKBt-AFR3H2YPYzJ45SoYE838xQZ6WqIT8qy6PyAN5SoYE8XTx01oODI2iTz8BtUW5SoYE8OX_IiSSG8GClh6vOG55SoYE82kMY7YJy8CydVbKgRX5SoYE83SI9skDNK3VTx1esGy5SoYE8S_4lYYqWghuw7jJqvD5SoYE8uG7ibdxeDcq2DwvMV55SoYE8h30tWoGybS4lc9-Hhv5SoYE8Qjxk8IV477jqZDHdvb5SoYE8KCUr1akW9WVSNFqgG-5SoYE8Mejc_GUCOy086w5O1C0Qs2qn5SoYE8jmt6p8T1PNoYOdS1TgT-0AvY1Lx_tg64c4nvBKbuQC5SoYE8C33OgzgckZh4IQK73o5SoYE8Ch_3Zr-t1EMfbb7Ei85SoYE8xe_K9cPVxEttB16v4u5SoYE8bLKBt-AFR3H2YPYzJ45SoYE838xQZ6WqIT8qy6PyAN5SoYE8XTx01oODI2iTz8BtUW5SoYE8OX_IiSSG8GClh6vOG55SoYE82kMY7YJy8CydVbKgRX5SoYE83SI9skDNK3VTx1esGy5SoYE8S_4lYYqWghuw7jJqvD5SoYE8uG7ibdxeDcq2DwvMV55SoYE8h30tWoGybS4lc9-Hhv5SoYE8Qjxk8IV477jqZDHdvb5SoYE8KCUr1akW9WVSNFqgG-5SoYE8Mejc_GUCOy086w5O1C0Qs2qn5SoYE83A1bSh_proEgf4rTnwCQuz-BELASIwKE6Xnk9GgOHP5oeYALrjbMIKppO6q1YsXRbOadtfJ8fJmiihr5c83xWvsBU31WnbsG_xF7iFtLG19tEprA-F4Xu1hCDUl0Y8lerMql0Qs2qn5SoYE8Ah-1ltkUgkoMckB3kI6J9buvYi1Fp2Ah-1lt58FyHhKDmjO1d_AP1s5SoYE8kt8ygiSJlQ2OSZtdHi5SoYE8pj8S5UH5uW2YJf_3o85SoYE8gC8E3G7JvHJVHsmq9a5SoYE8NwLumVSpiqxLoymaWe5SoYE8PuccaGCancwVEFjBZ45SoYE8QYpf4TIY5JzpCn32Gq5SoYE8bmEa8ezRF-yedqtJO95SoYE88T4zUSnh1z8ZU29fhP5SoYE8xlyFH0cu4AzRttG8cX5SoYE8b7o0lCxT6P-ledUim55SoYE8STg435VUu7JEG6ZDux5SoYE8GacTsvNhAGenxSbjYz0Qs2qn5SoYE8jmt6p8T1PNoYOdS1TgT-0AvY58FyHhKDmjO1d_AP1s5SoYE8kt8ygiSJlQ2OSZtdHi5SoYE8pj8S5UH5uW2YJf_3o85SoYE8gC8E3G7JvHJVHsmq9a5SoYE8NwLumVSpiqxLoymaWe5SoYE8PuccaGCancwVEFjBZ45SoYE8QYpf4TIY5JzpCn32Gq5SoYE8bmEa8ezRF-yedqtJO95SoYE88T4zUSnh1z8ZU29fhP5SoYE8xlyFH0cu4AzRttG8cX5SoYE8b7o0lCxT6P-ledUim55SoYE8STg435VUu7JEG6ZDux5SoYE8GacTsvNhAGenxSbjYz0Qs2qn5SoYE83A1bShVy8i5sf4rTnwCQuz-BELASIwKE6Xnk9GgOHP5oeYALrjbMIKppO6q1YsXRbOadtfJ8fJmiihr5c83xWvsBU31WnbsG_xF7iFtLG19tEprA-F4Xu1hCDUl0Y8lerMql0Qs2qn5SoYE8Ah-1ltLYdyAoc1fKUXKJ91IdYi1Fp2Ah-1ltwzbmE5y7xKLoPOCXQ65SoYE8PGEUg6QTv8c4d2cPvG5SoYE8c_-VRsaylm73uXDQ8b0Qs2qn5SoYE8jmt6p8T1PNoYOdS1TgT-0AvYwzbmE5y7xKLoPOCXQ65SoYE8PGEUg6QTv8c4d2cPvG5SoYE8c_-VRsaylm73uXDQ8b0Qs2qn5SoYE83A1bShlfVeK2f4rTnwCQuz-BELASIwKE6Xnk9GgOHP5oeYALrjbMIKppO6q1YsXRbOadtfJ8fJmiihr5c83xWvsBU31WnbsG_xF7iFtLG19tEprA-F4Xu1hCDUl0Y8lerMql0Qs2qn5SoYE8Ah-1ltgab5kXEh5ZVLLhnHeQYi1Fp2Ah-1ltGBo9gSyOODliskQSDB0Qs2qn5SoYE8jmt6p8T1PNoYOdS1TgT-0AvYGBo9gSyOODliskQSDB0Qs2qn5SoYE8sHUIcu7sVyxC1PWTne0u0nPrtvUEIqdosZz7FPQnCZv_rkTErjbMIKOd4WIiGRf6klEnEDjfNJ-4Kit1xuHUVFeROezprw9cKIO852tLG19tYCdRG8Z6ec-8X18oxKlerMql0Qs2qn5SoYE8Ah-1lto1BPZpc1fKUXKJ91IdYi1Fp2Ah-1lt6W5tss7tw-UKGk0NLM5SoYE89ULKgH_CxWrGoj1TVl5SoYE8nY79hXlfZVqg31iKHp0Qs2qn5SoYE8jmt6p8T1PNoYOdS1TgT-0AvY6W5tss7tw-UKGk0NLM5SoYE89ULKgH_CxWrGoj1TVl5SoYE8nY79hXlfZVqg31iKHp0Qs2qn5SoYE83A1bShlfVeK2f4rTnwCQuz-BELASIwKE6Xnk9GgOHP5oeYALrjbMIKppO6q1YsXRbOadtfJ8fJmiihr5c83xWvsBU31WnbsG_xF7iFtLG19tEprA-F4Xu1hCDUl0Y8lerMql0Qs2qn0Qs2qnz64NQk0Qs2qn",
     "at": [
-     "673-812"
+     "288-427"
     ],
     "other": {
-     "ab-3": "393-508",
-     "ohne-kind": "8-63,153-288,509-672,813-976",
-     "vorbei": "64-152,289-392",
-     "kein-kinderangebot": "5-6"
+     "ab-3": "2-36,38-39,41-42,44-45,47-48,50-51,60-61,63-64,66-67,69-70,72-73,75-76,78-79,81-82,84-85,87-88,90-91,93-94,96-97,101,493,507,531-532,536-537,541,545,549-550,552-554,558,562,566-567,576,585,590",
+     "ohne-kind": "52,57-59,95,98-99,104,108,117,120,122-123,125-127,129-192,194-195,199-229,231-233,235-237,239-241,243-245,247-249,251-253,255-257,259-261,264-267,269-271,273-280,282-283,285,428-432,434-436,438-440,442-445,447-453,455-457,459-462,464-486,489-491,494-496,503-505,508-515,517-524,526-528,533-535,538-540,542-544,546-548,551,555-557,559-561,563-565,569,589,591,593",
+     "vorbei": "37,40,43,46,49,53-56,62,65,68,71,74,77,80,83,86,89,92,100,102-103,105-107,109-115,118-119,121,124,128,193,196-198,230,234,238,242,246,250,254,258,262-263,268,272,281,284,286-287,433,437,441,446,454,458,463,487-488,492,497-502,506,516,525,529-530,568,570-575,577-584,586-588",
+     "kein-kinderangebot": "116"
     }
    },
-   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
   },
   "kandidaten": {
    "events": [
@@ -809,8 +809,8 @@
      "format": "regelmaessig",
      "registration": "mit-anmeldung",
      "cost": "kostenlos",
-     "url": "https://www.frankenkids.de/veranstaltungen/krabbeltreff-fuer-eltern-mit-kindern-im-1-lj/2026-12-02/",
-     "sourceUrl": "https://www.frankenkids.de/veranstaltungen/krabbeltreff-fuer-eltern-mit-kindern-im-1-lj/2026-12-02/",
+     "url": "https://www.frankenkids.de/veranstaltungen/krabbeltreff-fuer-eltern-mit-kindern-im-1-lj/2027-01-13/",
+     "sourceUrl": "https://www.frankenkids.de/veranstaltungen/krabbeltreff-fuer-eltern-mit-kindern-im-1-lj/2027-01-13/",
      "age": {
       "minMonths": 0,
       "maxMonths": 11
@@ -878,7 +878,7 @@
    "inputHash": "b4b5ddd62597d37d0e7d28e3185321b56db6cd95f3c677c9c8ed55aa73b69526",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:19:14+01:00",
    "changedAt": "2026-12-31T09:33:27+01:00",
    "sources": [
     "frankenkids",
@@ -898,6 +898,56 @@
     }
    },
    "partsHash": "ef5383899b89bd4b8fe6efe675ef5f179da0013be4d5f7930160f0dc86fd59eb"
+  }
+ },
+ "asked": {
+  "m94a6yuz": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "2Hv0uQQVg-7v"
+   }
+  },
+  "4q8viia4": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "MNpkosOJdx-w"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "MNpkosOJdx-w"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "MNpkosOJdx-w"
+   }
+  },
+  "q2oa99gf": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "MNpkosOJdx-w"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "MNpkosOJdx-w"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "MNpkosOJdx-w"
+   }
+  },
+  "3jtfdtrg": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "MNpkosOJdx-w"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "MNpkosOJdx-w"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "MNpkosOJdx-w"
+   }
   }
  }
 }

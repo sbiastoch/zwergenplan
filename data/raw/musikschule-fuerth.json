@@ -263,7 +263,7 @@
    "inputHash": "b63ed7eb7633b2359e327899ca193062f02f3e84f0f620cf712f845ce057f25c",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:19:14+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -284,6 +284,202 @@
     }
    },
    "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+  }
+ },
+ "added": {
+  "2yx7bxuq": {
+   "age": {
+    "value": {
+     "minMonths": 24,
+     "maxMonths": 36
+    },
+    "url": "https://www.musikschule-fuerth.de/unterricht/eltern-kind-kurse/",
+    "keys": [
+     "0fFy6_",
+     "7BxgNd",
+     "dr9eInvDL98N"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T04:41:21+01:00"
+   }
+  },
+  "hmzehecc": {
+   "age": {
+    "value": {
+     "minMonths": 24,
+     "maxMonths": 36
+    },
+    "url": "https://www.musikschule-fuerth.de/unterricht/eltern-kind-kurse/",
+    "keys": [
+     "0fFy6_",
+     "7BxgNd",
+     "Pm2BT9knznf7"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T04:41:21+01:00"
+   }
+  },
+  "u66b8xxf": {
+   "age": {
+    "value": {
+     "minMonths": 24,
+     "maxMonths": 36
+    },
+    "url": "https://www.musikschule-fuerth.de/unterricht/eltern-kind-kurse/",
+    "keys": [
+     "0fFy6_",
+     "7BxgNd",
+     "pik_Lsknznf7"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T04:41:21+01:00"
+   }
+  },
+  "isbdqxio": {
+   "age": {
+    "value": {
+     "minMonths": 24,
+     "maxMonths": 36
+    },
+    "url": "https://www.musikschule-fuerth.de/unterricht/eltern-kind-kurse/",
+    "keys": [
+     "fXEHPP",
+     "ATcZTb",
+     "C4Y8jj7u0csk"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T04:41:21+01:00"
+   }
+  },
+  "ubzpmhu2": {
+   "age": {
+    "value": {
+     "minMonths": 24,
+     "maxMonths": 36
+    },
+    "url": "https://www.musikschule-fuerth.de/unterricht/eltern-kind-kurse/",
+    "keys": [
+     "fXEHPP",
+     "ATcZTb",
+     "dr9eIn7u0csk"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T04:41:21+01:00"
+   }
+  },
+  "4fwlssor": {
+   "age": {
+    "value": {
+     "minMonths": 24,
+     "maxMonths": 36
+    },
+    "url": "https://www.musikschule-fuerth.de/unterricht/eltern-kind-kurse/",
+    "keys": [
+     "fXEHPP",
+     "ATcZTb",
+     "Pm2BT9m9wH_4"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T04:41:21+01:00"
+   }
+  },
+  "08vvi5x2": {
+   "age": {
+    "value": {
+     "minMonths": 24,
+     "maxMonths": 36
+    },
+    "url": "https://www.musikschule-fuerth.de/unterricht/eltern-kind-kurse/",
+    "keys": [
+     "fXEHPP",
+     "ATcZTb",
+     "pik_Lsm9wH_4"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T04:41:21+01:00"
+   }
+  }
+ },
+ "asked": {
+  "r3vburkt": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "vQH-9_zWpLfL"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "vQH-9_zWpLfL"
+   }
+  },
+  "2yx7bxuq": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "vQH-9_zWpLfL"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "vQH-9_zWpLfL"
+   }
+  },
+  "hmzehecc": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "vQH-9_zWpLfL"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "vQH-9_zWpLfL"
+   }
+  },
+  "u66b8xxf": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "vQH-9_zWpLfL"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "vQH-9_zWpLfL"
+   }
+  },
+  "isbdqxio": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "vQH-9_zWpLfL"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "vQH-9_zWpLfL"
+   }
+  },
+  "ubzpmhu2": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "vQH-9_zWpLfL"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "vQH-9_zWpLfL"
+   }
+  },
+  "4fwlssor": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "vQH-9_zWpLfL"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "vQH-9_zWpLfL"
+   }
+  },
+  "08vvi5x2": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "vQH-9_zWpLfL"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "vQH-9_zWpLfL"
+   }
   }
  }
 }

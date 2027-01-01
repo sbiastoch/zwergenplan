@@ -37,6 +37,8 @@ describe("isRelevant (Plan 0097, E8)", () => {
     "Kinder unter 3 Jahren",
     "Puppentheater, ab 2,5 Jahren",
     "Tanzen ab 1,5 J.",
+    "Winterspielplatz in der Kirche",
+    "Indoor-Spielplatz am Sonntag",
   ])("„%s“ kann ein Angebot unter 3 sein", (text) => expect(isRelevant(text)).toBe(true));
   it.each([
     "für Kindergartenkinder ab 4 -6 Jahren",

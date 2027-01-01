@@ -387,34 +387,576 @@
      }
     }
    ],
-   "inputHash": "292624697b109ec7036e5010d9ebcf6f4b73ea7d74910550cb46b294add74f5f",
+   "inputHash": "37f2b5b8d8692cbe9628b728f44b811e5107a6baf6aa076da0184f4a0d20a1b9",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:09:29+01:00",
-   "changedAt": "2026-12-29T00:27:45+01:00",
+   "checkedAt": "2027-01-01T06:20:12+01:00",
+   "changedAt": "2027-01-01T03:02:19+01:00",
    "read": {
     "whole": "2026-12-29T00:27:45+01:00",
+    "until": "2028-01-01",
     "excerpt": "39124ef50ebcff75",
-    "lines": "nwN9NIwB7KFTPvs7dLGcSN3BYWtTpUeq_FST-44g_CMvD2FgBRXxdF091jfP_W_ukPY2DRgHrh0uP1g5WvGPqkhO1AvjP0fCrZ_V-zqkhO1AvjP0fCShH3J_wqUguE0qqriWiMa4MLYWtTpUJKayEa-44g_CMvD2FgBRXxdF091jfP_W_ukPY2DRgH96bLjoIIR3nLq8S6jKvjP0fCE-p5OOwqUguE0qqriWiMa4MLYWtTpUyYNxiRYdtQF_BRXxdF091jfP_W_ukPY2DRgH5Dyr-0r4wWrtx99SiPvjP0fC4Yk11ywqUguEiMa4MLYWtTpUEXkiGj-44g_CMvD2FgBRXxdF091jfP_W_ukPY2DRgHVTBQtyqkvNmNvjP0fCYyebfpLDeiKfvjP0fCxuT-zig5WvGPwqUguE0qqriWiMa4MLYWtTpUh7W1Nn-44g_CMvD2FgBRXxdF091jfP_W_ukPY2DRgHJQZTylXRuCt4vjP0fChgcpN0wqUguE0qqriWiMa4MLIWZv7SYWtTpU4Yg0RW-44g_CMvD2FgBRXxdF091jfP_W_ukPY2DRgH8XwQO8r4wWrtqkhO1AvjP0fCwE6g6zr4wWrtx99SiPvjP0fC2QmBZvLDeiKfvjP0fCtzrKzQiMa4MLYWtTpUi__Uq3-44g_CMvD2FgBRXxdF091jfP_W_ukPY2DRgHv3AtI6IIR3nLqkhO1AvjP0fCcBRTfDr4wWrtEMnzWbvjP0fCuZfs-CwqUguE0qqriWiMa4MLYWtTpUipIDgFYdtQF_BRXxdF091jfP_W_ukPY2DRgHOc9z8gr4wWrtqkhO1AvjP0fCHKE15Er4wWrtq8S6jKvjP0fCxleM7Lr4wWrtEMnzWbvjP0fCtzrKzQiMa4MLx7kD2P-GgrcqBRXxdF091jfP_W_ukPY2DRgHcm2ICTg5WvGPwqUguE0qqriWiMa4ML-DV2HfoQDzu4npweEfBRXxdF091jfP_W_ukPus7ViBYWtTpUuVMFsQ-44g_CMvD2FgBRXxdF091jfP_W_ukPY2DRgHGpaalMY_5Riq_6zMVyaqJQA_wqUguE-YEkMKiMa4MLtSKVonx7kD2Pa3rIrdBRXxdF091jfP_W_ukPY2DRgH-JuoU3wqUguEPvif1aiMa4MLx7kD2P-44g_CVGYJ4gBRXxdF091jfP_W_ukPY2DRgH5yNORVg5WvGPwqUguEiMa4MLrS4x7zoQDzu4wf_orpBRXxdF091jfP_W_ukPAQW5mKx7kD2P-44g_CgZXBHxBRXxdF091jfP_W_ukPY2DRgHl34sOcwqUguExZCbFOx5P-NdiMa4MLp3Q1__oQDzu4LE2pEGBRXxdF091jfP_W_ukPoQDzu4LE2pEGBRXxdF091jfP_W_ukPoQDzu4LE2pEGBRXxdF091jfP_W_ukPoQDzu4LE2pEGBRXxdF091jfP_W_ukPoQDzu4a3rIrdBRXxdF091jfP_W_ukPnlx99AoQDzu4wf_orpBRXxdF091jfP_W_ukPoQDzu4hXgZ90BRXxdF091jfP_W_ukPx7kD2P-44g_Cwf_orpBRXxdF091jfP_W_ukPY2DRgHvofnZKwqUguEiMa4MLyIfhwn",
+    "lines": "nwN9NIwB7KFTPvs7dLGcSN3BYWtTpUeq_FST-44g_CMvD2FgBRXxdF091jfP_W_ukPY2DRgHrh0uP1g5WvGPjfMqBQvjP0fCrZ_V-zjfMqBQvjP0fCShH3J_wqUguE0qqriWiMa4MLYWtTpUJKayEa-44g_CMvD2FgBRXxdF091jfP_W_ukPY2DRgH96bLjoIIR3nL_3oUeGvjP0fCE-p5OOwqUguE0qqriWiMa4MLYWtTpUyYNxiRYdtQF_BRXxdF091jfP_W_ukPY2DRgH5Dyr-0r4wWrtwH_p_YvjP0fC4Yk11ywqUguEiMa4MLYWtTpUEXkiGj-44g_CMvD2FgBRXxdF091jfP_W_ukPY2DRgHVTBQtyugQCsevjP0fCYyebfpL-jslEvjP0fCxuT-zig5WvGPwqUguE0qqriWiMa4MLYWtTpUh7W1Nn-44g_CMvD2FgBRXxdF091jfP_W_ukPY2DRgHJQZTylVMPjqhvjP0fChgcpN0wqUguE0qqriWiMa4MLIWZv7SYWtTpU4Yg0RW-44g_CMvD2FgBRXxdF091jfP_W_ukPY2DRgH8XwQO8r4wWrtjfMqBQvjP0fCwE6g6zr4wWrtwH_p_YvjP0fC2QmBZvL-jslEvjP0fCtzrKzQiMa4MLYWtTpUi__Uq3-44g_CMvD2FgBRXxdF091jfP_W_ukPY2DRgHv3AtI6IIR3nLjfMqBQvjP0fCcBRTfDr4wWrtbAwDclvjP0fCuZfs-CwqUguE0qqriWiMa4MLYWtTpUipIDgFYdtQF_BRXxdF091jfP_W_ukPY2DRgHOc9z8gr4wWrtjfMqBQvjP0fCHKE15Er4wWrt_3oUeGvjP0fCxleM7Lr4wWrtbAwDclvjP0fCtzrKzQiMa4MLx7kD2P-GgrcqBRXxdF091jfP_W_ukPY2DRgHcm2ICTg5WvGPwqUguE0qqriWiMa4ML-DV2HfoQDzu4npweEfBRXxdF091jfP_W_ukPus7ViBYWtTpUuVMFsQ-44g_CMvD2FgBRXxdF091jfP_W_ukPY2DRgHGpaalMW3ZVaE_6zMVyaqJQA_wqUguE-YEkMKiMa4MLtSKVonx7kD2Pa3rIrdBRXxdF091jfP_W_ukPY2DRgH-JuoU3wqUguEPvif1aiMa4MLx7kD2P-44g_CVGYJ4gBRXxdF091jfP_W_ukPY2DRgH5yNORVg5WvGPwqUguEiMa4MLrS4x7zoQDzu4wf_orpBRXxdF091jfP_W_ukPAQW5mKx7kD2P-44g_CgZXBHxBRXxdF091jfP_W_ukPY2DRgHl34sOcwqUguExZCbFOx5P-NdiMa4MLp3Q1__oQDzu4LE2pEGBRXxdF091jfP_W_ukPoQDzu4LE2pEGBRXxdF091jfP_W_ukPoQDzu4LE2pEGBRXxdF091jfP_W_ukPoQDzu4LE2pEGBRXxdF091jfP_W_ukPoQDzu4a3rIrdBRXxdF091jfP_W_ukPnlx99AoQDzu4wf_orpBRXxdF091jfP_W_ukPoQDzu4hXgZ90BRXxdF091jfP_W_ukPx7kD2P-44g_Cwf_orpBRXxdF091jfP_W_ukPY2DRgHvofnZKwqUguEiMa4MLyIfhwn",
     "at": [
      "4-16",
      "4-12,17-19",
      "88-100",
      "88-96,101-104",
      "88-96,105-107",
-     "110-121,126",
-     "110-117,122-126",
-     "88,130-140",
-     "88,130-136,141-144",
-     "88,130-136,145-148"
+     "110-121",
+     "110-117,122-125",
+     "130-140",
+     "130-136,141-144",
+     "130-136,145-148"
     ],
     "other": {
-     "ab-3": "162-183",
-     "kein-kinderangebot": "185-194,262-271",
-     "ohne-termin": "24-87,151-161,195-261"
+     "ab-3": "109,127,162-183",
+     "kein-kinderangebot": "129,159,185-186,191,193,204,243-245,262,264,269",
+     "ohne-termin": "21-87,150-158,161,187-189,192,195,197-200,202,206-213,215-242,246-247,251-253,257-258"
     }
    },
-   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  },
+  "seite:https://kikudoo.com/mama-macht-1/courses/EaygpE": {
+   "events": [
+    {
+     "providerId": "mama-macht",
+     "venueId": "mama-macht",
+     "title": "Kinderturnen Minis (10–24 Monate) – Do. 9:15 Uhr",
+     "summary": "Turnen für Kleinkinder ab etwa 10 Monaten in einer Bewegungslandschaft mit Sprossenwand, Matten und Balanciersteinen. Ein Kind (oder Zwillinge) mit einer Begleitperson je Buchung. Buchung bis 7. Feb. nur mit Passwort.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "119,00 €",
+     "url": "https://kikudoo.com/mama-macht-1/courses/EaygpE",
+     "sourceUrl": "https://kikudoo.com/mama-macht-1/courses/EaygpE",
+     "age": {
+      "minMonths": 10,
+      "maxMonths": 24
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "2 von 7 Terminen ausgebucht; Buchung online über Kikudoo"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-11T09:15",
+        "end": "2027-03-11T10:15"
+       },
+       {
+        "start": "2027-03-18T09:15",
+        "end": "2027-03-18T10:15"
+       },
+       {
+        "start": "2027-04-08T09:15",
+        "end": "2027-04-08T10:15"
+       },
+       {
+        "start": "2027-04-15T09:15",
+        "end": "2027-04-15T10:15"
+       },
+       {
+        "start": "2027-04-22T09:15",
+        "end": "2027-04-22T10:15"
+       },
+       {
+        "start": "2027-04-29T09:15",
+        "end": "2027-04-29T10:15"
+       },
+       {
+        "start": "2027-05-13T09:15",
+        "end": "2027-05-13T10:15"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "leh8wyd4"
+     }
+    },
+    {
+     "providerId": "mama-macht",
+     "venueId": "mama-macht",
+     "title": "Kinderturnen Minis (10–24 Monate) – Do. 10:30 Uhr",
+     "summary": "Turnen für Kleinkinder ab etwa 10 Monaten in einer Bewegungslandschaft mit Sprossenwand, Matten und Balanciersteinen. Ein Kind (oder Zwillinge) mit einer Begleitperson je Buchung. Buchung bis 7. Feb. nur mit Passwort.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "119,00 €",
+     "url": "https://kikudoo.com/mama-macht-1/courses/EaygpE",
+     "sourceUrl": "https://kikudoo.com/mama-macht-1/courses/EaygpE",
+     "age": {
+      "minMonths": 10,
+      "maxMonths": 24
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "2 von 7 Terminen ausgebucht; Buchung online über Kikudoo"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-11T10:30",
+        "end": "2027-03-11T11:30"
+       },
+       {
+        "start": "2027-03-18T10:30",
+        "end": "2027-03-18T11:30"
+       },
+       {
+        "start": "2027-04-08T10:30",
+        "end": "2027-04-08T11:30"
+       },
+       {
+        "start": "2027-04-15T10:30",
+        "end": "2027-04-15T11:30"
+       },
+       {
+        "start": "2027-04-22T10:30",
+        "end": "2027-04-22T11:30"
+       },
+       {
+        "start": "2027-04-29T10:30",
+        "end": "2027-04-29T11:30"
+       },
+       {
+        "start": "2027-05-13T10:30",
+        "end": "2027-05-13T11:30"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "mama-macht",
+     "venueId": "mama-macht",
+     "title": "Kinderturnen Minis (10–24 Monate) – Fr. 9:30 Uhr",
+     "summary": "Turnen für Kleinkinder ab etwa 10 Monaten in einer Bewegungslandschaft mit Sprossenwand, Matten und Balanciersteinen. Ein Kind (oder Zwillinge) mit einer Begleitperson je Buchung. Buchung bis 7. Feb. nur mit Passwort.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "119,00 €",
+     "url": "https://kikudoo.com/mama-macht-1/courses/EaygpE",
+     "sourceUrl": "https://kikudoo.com/mama-macht-1/courses/EaygpE",
+     "age": {
+      "minMonths": 10,
+      "maxMonths": 24
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "2 von 7 Terminen ausgebucht; Buchung online über Kikudoo"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-12T09:30",
+        "end": "2027-03-12T10:30"
+       },
+       {
+        "start": "2027-03-19T09:30",
+        "end": "2027-03-19T10:30"
+       },
+       {
+        "start": "2027-04-09T09:30",
+        "end": "2027-04-09T10:30"
+       },
+       {
+        "start": "2027-04-16T09:30",
+        "end": "2027-04-16T10:30"
+       },
+       {
+        "start": "2027-04-23T09:30",
+        "end": "2027-04-23T10:30"
+       },
+       {
+        "start": "2027-04-30T09:30",
+        "end": "2027-04-30T10:30"
+       },
+       {
+        "start": "2027-05-14T09:30",
+        "end": "2027-05-14T10:30"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "mama-macht",
+     "venueId": "mama-macht",
+     "title": "Kinderturnen Minis (10–24 Monate) – Fr. 10:45 Uhr",
+     "summary": "Turnen für Kleinkinder ab etwa 10 Monaten in einer Bewegungslandschaft mit Sprossenwand, Matten und Balanciersteinen. Ein Kind (oder Zwillinge) mit einer Begleitperson je Buchung. Buchung bis 7. Feb. nur mit Passwort.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "119,00 €",
+     "url": "https://kikudoo.com/mama-macht-1/courses/EaygpE",
+     "sourceUrl": "https://kikudoo.com/mama-macht-1/courses/EaygpE",
+     "age": {
+      "minMonths": 10,
+      "maxMonths": 24
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "2 von 7 Terminen ausgebucht; Buchung online über Kikudoo"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-12T10:45",
+        "end": "2027-03-12T11:45"
+       },
+       {
+        "start": "2027-03-19T10:45",
+        "end": "2027-03-19T11:45"
+       },
+       {
+        "start": "2027-04-09T10:45",
+        "end": "2027-04-09T11:45"
+       },
+       {
+        "start": "2027-04-16T10:45",
+        "end": "2027-04-16T11:45"
+       },
+       {
+        "start": "2027-04-23T10:45",
+        "end": "2027-04-23T11:45"
+       },
+       {
+        "start": "2027-04-30T10:45",
+        "end": "2027-04-30T11:45"
+       },
+       {
+        "start": "2027-05-14T10:45",
+        "end": "2027-05-14T11:45"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    }
+   ],
+   "inputHash": "a19c0a822e9b8d59158133b6679d7250b91d31c49856a78a4c13ab928d59eb57",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T06:20:12+01:00",
+   "changedAt": "2027-01-01T06:20:12+01:00",
+   "read": {
+    "whole": "2027-01-01T06:20:12+01:00",
+    "until": "2028-01-01",
+    "excerpt": "33a1a1afbb6c0d49",
+    "lines": "vAKItXwB7KFTau-t6_icimm-5oNQhiw13P0STYSwWocBl_Q8qesx5mUMFS4vrVL4wB3QrF0mh24Tc2tht86K7sAbJcazfFWWNCdysAblTxB62UugWXnXHOBJ-hspCZ-T1C4kX8pOpB2mFqvzsGxQEZGiOE3yXy7qJmRDO_IHKFExKX7bjB2wqmBZ_uc--WJRsAFk1aK-LGzTrfYIL4TlMyu2mr4vmgfAOYB4gGVmyHTLOt9HXuhxI4gGVmyHXrhvam7j1N4AqW7EcWa1IbLRK3npvqFub0QcyzCDtlRxkeFyZ72js-6qGuv9NdMn1a2LjXQUTQAsi_lqvJ4jBIP1DigihTA2MqtDd8jCrjJ0IfG9UbwIsWP_yU2ctbeELqNj51bkZUSEpPdtFNfmo4hkVUsJgs76go6vLuENEw6h92ptBTfFzbTuKut4POTfbFvLdOFm7APY9bxEIQElfNCTPnM9uenBo5Zo7e70Y9Z5IbCUxxWk5jXNfkhKzbTuKuv4CBXDRwFRdUZIUr_SzbTuKuhtuqbtdiZlnRjfh5u0mIMpHm-44g_CMvD2FgSCuY4Wjmi4LJquuIrPMl7s-dHe1mKmTB50U09J-ve3sIiHQmEdTytYsEdlnHoWHJmm2QmBZvjb0r3W3Nvg4e0DUCxD5KIE27OXPgIueZlC3WBq0VYe0DUCxD5KIE27OXPgIueZlC3WQXwL-d0DUCxD5KIE27OXPgIueZlC3W16re090DUCxD5KIE27OXPgIueZlC3WBLiOK-0DUCxD5KIE27OXPgIueZlC3WR3VAXd0DUCxD5KIE27OXPgIueZlC3WU6gb1t0DUCxD5KIE27OXPgIueZlC3Wdm789CWO5lNmr63VSKYdtQF_UFjXeY-snWnkjb0r3W3Nvg4e0DUCxDuQ46PeOXPgIuCS3bMTBq0VYe0DUCxDuQ46PeOXPgIuCS3bMTQXwL-d0DUCxDuQ46PeOXPgIuCS3bMT16re090DUCxDuQ46PeOXPgIuCS3bMTBLiOK-0DUCxDuQ46PeOXPgIuCS3bMTR3VAXd0DUCxDuQ46PeOXPgIuCS3bMTU6gb1t0DUCxDuQ46PeOXPgIuCS3bMTdm789CWO5lNmr63VSKYdtQF_UFjXeYtjpZlyjb0r3Wqzbd3I0DUCxDbIXyt_OXPgIuuQ46PeyADWng0DUCxDbIXyt_OXPgIuuQ46PePBFwzf0DUCxDbIXyt_OXPgIuuQ46PedA_qDi0DUCxDbIXyt_OXPgIuuQ46PeFSrtQ10DUCxDbIXyt_OXPgIuuQ46PeIvdZXi0DUCxDbIXyt_OXPgIuuQ46Pe3gBYvr0DUCxDbIXyt_OXPgIuuQ46Pedm789CWO5lNmr63VSKYdtQF_UFjXeYwE6g6zjb0r3Wqzbd3I0DUCxDL88397OXPgIuzeQKKiyADWng0DUCxDL88397OXPgIuzeQKKiPBFwzf0DUCxDL88397OXPgIuzeQKKidA_qDi0DUCxDL88397OXPgIuzeQKKiFSrtQ10DUCxDL88397OXPgIuzeQKKiIvdZXi0DUCxDL88397OXPgIuzeQKKi3gBYvr0DUCxDL88397OXPgIuzeQKKidm789CWO5lNmr63VSKYdtQF_UFjXeYPRpnAEMXMXntNqrXLJMvD2FgUFjXeYGNAiW6AuuRGgsEdlnHoWHJmm2QmBZvjb0r3W3Nvg4e0DUCxD5KIE27OXPgIueZlC3WBq0VYe0DUCxD5KIE27OXPgIueZlC3WQXwL-d0DUCxD5KIE27OXPgIueZlC3W16re090DUCxD5KIE27OXPgIueZlC3WBLiOK-0DUCxD5KIE27OXPgIueZlC3WR3VAXd0DUCxD5KIE27OXPgIueZlC3WU6gb1t0DUCxD5KIE27OXPgIueZlC3Wdm789CWO5lNmr63VSKYdtQF_UFjXeY-snWnkjb0r3W3Nvg4e0DUCxDuQ46PeOXPgIuCS3bMTBq0VYe0DUCxDuQ46PeOXPgIuCS3bMTQXwL-d0DUCxDuQ46PeOXPgIuCS3bMT16re090DUCxDuQ46PeOXPgIuCS3bMTBLiOK-0DUCxDuQ46PeOXPgIuCS3bMTR3VAXd0DUCxDuQ46PeOXPgIuCS3bMTU6gb1t0DUCxDuQ46PeOXPgIuCS3bMTdm789CWO5lNmr63VSKYdtQF_UFjXeYtjpZlyjb0r3Wqzbd3I0DUCxDbIXyt_OXPgIuuQ46PeyADWng0DUCxDbIXyt_OXPgIuuQ46PePBFwzf0DUCxDbIXyt_OXPgIuuQ46PedA_qDi0DUCxDbIXyt_OXPgIuuQ46PeFSrtQ10DUCxDbIXyt_OXPgIuuQ46PeIvdZXi0DUCxDbIXyt_OXPgIuuQ46Pe3gBYvr0DUCxDbIXyt_OXPgIuuQ46Pedm789CWO5lNmr63VSKYdtQF_UFjXeYwE6g6zjb0r3Wqzbd3I0DUCxDL88397OXPgIuzeQKKiyADWng0DUCxDL88397OXPgIuzeQKKiPBFwzf0DUCxDL88397OXPgIuzeQKKidA_qDi0DUCxDL88397OXPgIuzeQKKiFSrtQ10DUCxDL88397OXPgIuzeQKKiIvdZXi0DUCxDL88397OXPgIuzeQKKi3gBYvr0DUCxDL88397OXPgIuzeQKKidm789CWO5lNmr63VSKYdtQF_UFjXeYPRpnAEMXMXntNqrXLJMvD2FgUFjXeYGNAiW6Z0p1hHaEXbI3w13P0STYSwWoqGwmH2Hkewi8UMFS4vHOGgM54l8cvah24Tc2tht86K7sAbJcazfFWWwAKddEoMeOeT2UugWX6J_mLsIfTRvx-T1C4kX8pOpBX8pOpB8nXiLJGiOE3yXJ69rzDjmoQ_aEXbI3FBOV6ztHvcHoaVkjqtluljEa------",
+    "at": [
+     "3,48-63,107-148,280,284-325,457",
+     "3,48-63,149-190,280,326-367,457",
+     "3,48-63,191-232,280,368-409,457",
+     "3,48-63,233-274,280,410-451,457"
+    ],
+    "other": {
+     "ohne-termin": "5-47,64-92,275-279,452-456,458-482"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
+  },
+  "seite:https://kikudoo.com/mama-macht-1/courses/Qo83oW": {
+   "events": [
+    {
+     "providerId": "mama-macht",
+     "venueId": "mama-macht",
+     "title": "Eltern-Kind-Kurs Sommerkinder 2026, Mittwoch 9:30 Uhr",
+     "summary": "Spiel- und Bewegungsanregungen, Lieder und Austausch für Eltern mit Babys, die im Juni bis August 2026 geboren sind. 7 Termine.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "krabbelgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "119,00 €",
+     "url": "https://kikudoo.com/mama-macht-1/courses/Qo83oW",
+     "sourceUrl": "https://kikudoo.com/mama-macht-1/courses/Qo83oW",
+     "age": {
+      "minMonths": 6,
+      "maxMonths": 9
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "Keine Platzangabe, nur Interessentenliste; Buchung mit Passwort bis 7. Feb."
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-03T09:30",
+        "end": "2027-03-03T10:30"
+       },
+       {
+        "start": "2027-03-10T09:30",
+        "end": "2027-03-10T10:30"
+       },
+       {
+        "start": "2027-03-17T09:30",
+        "end": "2027-03-17T10:30"
+       },
+       {
+        "start": "2027-04-07T09:30",
+        "end": "2027-04-07T10:30"
+       },
+       {
+        "start": "2027-04-14T09:30",
+        "end": "2027-04-14T10:30"
+       },
+       {
+        "start": "2027-04-21T09:30",
+        "end": "2027-04-21T10:30"
+       },
+       {
+        "start": "2027-04-28T09:30",
+        "end": "2027-04-28T10:30"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "mama-macht",
+     "venueId": "mama-macht",
+     "title": "Eltern-Kind-Kurs Sommerkinder 2026, Donnerstag 11:45 Uhr",
+     "summary": "Spiel- und Bewegungsanregungen, Lieder und Austausch für Eltern mit Babys, die im Juni bis August 2026 geboren sind. 7 Termine.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "krabbelgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "119,00 €",
+     "url": "https://kikudoo.com/mama-macht-1/courses/Qo83oW",
+     "sourceUrl": "https://kikudoo.com/mama-macht-1/courses/Qo83oW",
+     "age": {
+      "minMonths": 6,
+      "maxMonths": 9
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "Keine Platzangabe, nur Interessentenliste; Buchung mit Passwort bis 7. Feb."
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-11T11:45",
+        "end": "2027-03-11T12:45"
+       },
+       {
+        "start": "2027-03-18T11:45",
+        "end": "2027-03-18T12:45"
+       },
+       {
+        "start": "2027-04-08T11:45",
+        "end": "2027-04-08T12:45"
+       },
+       {
+        "start": "2027-04-15T11:45",
+        "end": "2027-04-15T12:45"
+       },
+       {
+        "start": "2027-04-22T11:45",
+        "end": "2027-04-22T12:45"
+       },
+       {
+        "start": "2027-04-29T11:45",
+        "end": "2027-04-29T12:45"
+       },
+       {
+        "start": "2027-05-13T11:45",
+        "end": "2027-05-13T12:45"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    }
+   ],
+   "inputHash": "951feb3bdac56efda0f00a14d3dd99fbbabb466de4be1d324d8719a67a9d2b4e",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T06:20:12+01:00",
+   "changedAt": "2027-01-01T06:20:12+01:00",
+   "read": {
+    "whole": "2027-01-01T06:20:12+01:00",
+    "until": "2028-01-01",
+    "excerpt": "0a1570205a553d6b",
+    "lines": "eRapdAwB7KFTIey0dDicimm-zkdAv6v5x4RI7v-k5KzeUcLglhYQQ_nXHOBJicI5gOayFNt8fvP0ZhQAFDl4Qi8t2Y6oh98dve82pzslaVb_tljTqXnPQtM2aa5QWmWuha94Kg9Vj-qifFJwrFZ7q3EtJdJMTlMyu2hyU1zxGK8kHU4_oW7fBiAzDuDuwf1WUMd4WthADOvMlCRl8aZ72js-hkVUsJuce8NeFFOT5mGVS8pnWOBV23cwBnxxgihTA2ayq1Uzwu3y8u3sCNFX2GWdtKcnHtV470F3rBvZyXJRw5GY-8JHA3bQl--ngyXtOatZvtzhzVfi5llgmIMpHm-44g_CMvD2FgSCuY4WKf8FSmquuIrPMl7s-dHe1mKmTB50U09J-ve3sIiHQmEdTytYsEdlnHVTBQtyqvCy8p83WNoa0DUCxDbIXyt_OXPgIuuQ46Perwxj6D0DUCxDbIXyt_OXPgIuuQ46PeYIydMT0DUCxDbIXyt_OXPgIuuQ46Pe4_1uEP0DUCxDbIXyt_OXPgIuuQ46PeynVOJs0DUCxDbIXyt_OXPgIuuQ46Peiivuqv0DUCxDbIXyt_OXPgIuuQ46Pes6Ch4F0DUCxDbIXyt_OXPgIuuQ46Pedm789CWO5lNmr63VSKYdtQF_UFjXeYYyebfpqvCy8p3Nvg4e0DUCxDzeQKKiOXPgIuGrN2bFBq0VYe0DUCxDzeQKKiOXPgIuGrN2bFQXwL-d0DUCxDzeQKKiOXPgIuGrN2bF16re090DUCxDzeQKKiOXPgIuGrN2bFBLiOK-0DUCxDzeQKKiOXPgIuGrN2bFR3VAXd0DUCxDzeQKKiOXPgIuGrN2bFU6gb1t0DUCxDzeQKKiOXPgIuGrN2bFdm789CWO5lNmr63VSKYdtQF_UFjXeYxuT-zibjz7BFNqrXLJMvD2FgUFjXeYAuuRGgsEdlnHVTBQtyqvCy8p83WNoa0DUCxDbIXyt_OXPgIuuQ46Perwxj6D0DUCxDbIXyt_OXPgIuuQ46PeYIydMT0DUCxDbIXyt_OXPgIuuQ46Pe4_1uEP0DUCxDbIXyt_OXPgIuuQ46PeynVOJs0DUCxDbIXyt_OXPgIuuQ46Peiivuqv0DUCxDbIXyt_OXPgIuuQ46Pes6Ch4F0DUCxDbIXyt_OXPgIuuQ46Pedm789CWO5lNmr63VSKYdtQF_UFjXeYYyebfpqvCy8p3Nvg4e0DUCxDzeQKKiOXPgIuGrN2bFBq0VYe0DUCxDzeQKKiOXPgIuGrN2bFQXwL-d0DUCxDzeQKKiOXPgIuGrN2bF16re090DUCxDzeQKKiOXPgIuGrN2bFBLiOK-0DUCxDzeQKKiOXPgIuGrN2bFR3VAXd0DUCxDzeQKKiOXPgIuGrN2bFU6gb1t0DUCxDzeQKKiOXPgIuGrN2bFdm789CWO5lNmr63VSKYdtQF_UFjXeYxuT-zibjz7BFNqrXLJMvD2FgUFjXeYZ0p1hHaEXbI3v5x4RITYyo5Z3L2VoulhYQQ_6J_mLs20Cz-YayFNt81ktBDbTdSJhYQi8t2YZ9Xg7RyDr17BslaVb_tljTqXnPQtM20llJ751FGi24Kg9Vj--qDKjNGK_4m2aEXbI3FBOV6ztHvcHoaVkjqtluljEa------",
+    "at": [
+     "32-39,70-111,161-202",
+     "32-39,112-153,203-244"
+    ],
+    "other": {
+     "vorbei": "8-31,252-271",
+     "ohne-termin": "154-158,245-249"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
+  },
+  "seite:https://kikudoo.com/mama-macht-1/courses/QXyVbW": {
+   "events": [
+    {
+     "providerId": "mama-macht",
+     "venueId": "mama-macht",
+     "title": "Eltern-Kind-Kurs Herbstkinder 2026 (Sep.–Nov. geboren)",
+     "summary": "Spiel-, Bewegungs- und Austauschgruppe für Eltern mit Babys, die im Herbst 2026 geboren sind, mit Liedern, Fingerspielen und Babymassage. Der Kurs ist derzeit ausgebucht; eine Interessentenliste ist möglich.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "krabbelgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "0,00 €",
+     "url": "https://kikudoo.com/mama-macht-1/courses/QXyVbW",
+     "sourceUrl": "https://kikudoo.com/mama-macht-1/courses/QXyVbW",
+     "age": {
+      "minMonths": 1,
+      "maxMonths": 4
+     },
+     "availability": {
+      "status": "ausgebucht",
+      "note": "Ausgebucht, Interessentenliste möglich"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-15T12:00",
+        "end": "2027-01-15T13:00"
+       },
+       {
+        "start": "2027-01-22T12:00",
+        "end": "2027-01-22T13:00"
+       },
+       {
+        "start": "2027-01-29T12:00",
+        "end": "2027-01-29T13:00"
+       },
+       {
+        "start": "2027-02-12T12:00",
+        "end": "2027-02-12T13:00"
+       },
+       {
+        "start": "2027-02-19T12:00",
+        "end": "2027-02-19T13:00"
+       },
+       {
+        "start": "2027-02-26T12:00",
+        "end": "2027-02-26T13:00"
+       },
+       {
+        "start": "2027-03-05T12:00",
+        "end": "2027-03-05T13:00"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    }
+   ],
+   "inputHash": "11961397eca0efa2f090127159b3d8cee856e650a3351b017907734cdf271cbc",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T06:20:12+01:00",
+   "changedAt": "2027-01-01T06:20:12+01:00",
+   "read": {
+    "whole": "2027-01-01T06:20:12+01:00",
+    "until": "2028-01-01",
+    "excerpt": "aa482533592c7c00",
+    "lines": "mWwPqpwB7KFTNkEAakicimm-zLyT6fww12HElUJ0ErUbFYGX-W1ef3UM3MB350O-tkZtTctME5MT0tUbFYGX0kTqL2N7qBdPFW-EqmVoGje4zp7x-3TSLBx-qWBg-6JLVUzZoTc3QOPmWbG6kb2z16qesx5m55SdtwUMd4WthADOvMlCRl8aZ72js-hkVUsJuce8NeFFOT5mGVS8pnWOBV23cwBnxxgihTA2ayq1Uzwu3y8u3sCNFX2GWdtKcnHtV470F3rBvZyXJRw5GY-8XtOatZvtzhzVJHA3bQl--ngyfi5llgmIMpHmLIX6z6SCuY4WKf8FSmquuIrPMl7s-dHe1mKmTB50U09J-ve3sIiHQmEdTytYsEdlnH5Dyr-0r9D437XXXNSP0DUCxDlhZnLgOXPgIui243UUhTWre60DUCxDlhZnLgOXPgIui243UUUxZBUE0DUCxDlhZnLgOXPgIui243UU9VWLVb0DUCxDlhZnLgOXPgIui243UUigiERI0DUCxDlhZnLgOXPgIui243UU7HYRr_0DUCxDlhZnLgOXPgIui243UUybiom60DUCxDlhZnLgOXPgIui243UUoHTDDI4Yk11ymQa1hPNqrXLJMvD2FgUFjXeYAuuRGgsEdlnH5Dyr-0r9D437XXXNSP0DUCxDlhZnLgOXPgIui243UUhTWre60DUCxDlhZnLgOXPgIui243UUUxZBUE0DUCxDlhZnLgOXPgIui243UU9VWLVb0DUCxDlhZnLgOXPgIui243UUigiERI0DUCxDlhZnLgOXPgIui243UU7HYRr_0DUCxDlhZnLgOXPgIui243UUybiom60DUCxDlhZnLgOXPgIui243UUoHTDDI4Yk11ymQa1hPNqrXLJMvD2FgUFjXeYZ0p1hHww12HEtrajPI-WRpUl-W1ef3UM3MB350O-tkZtTctM8Lhknb-WRpUl0kTqL2gYtcxf65gjdQVoGje4foxynkmsl6jwqWBg-6LKdMh9yiYkYJPmWbG6JTOH6GX8CQEiFBOV6ztHvcHoaVkjqtluljEa------",
+    "at": [
+     "27-28,34,53,63-151"
+    ],
+    "other": {
+     "vorbei": "5-26,152-173"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
+  }
+ },
+ "asked": {
+  "f5x3132l": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "XHJG1bkrjkLC"
+   }
+  },
+  "wy457fqw": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "XHJG1bkrjkLC"
+   }
+  },
+  "b30oexw2": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "XHJG1bkrjkLC"
+   }
   }
  }
 }

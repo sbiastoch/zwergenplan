@@ -77,7 +77,7 @@ export function removeProgrammePages(text: string, removals: ReadonlyArray<{ anb
     if (!isSeq(programme)) throw new Error(`${anbieter}: nicht im Katalog oder ohne programme`);
     const index = programme.items.findIndex((g) => {
       const u = isMap(g) ? g.get("url", true) : undefined;
-      return isScalar(u) && String(u.value) === url;
+      return isMap(g) && g.get("use") !== "info" && isScalar(u) && String(u.value) === url;
     });
     if (index < 0) throw new Error(`${anbieter}: keine Programmseite ${url}`);
     programme.items.splice(index, 1);

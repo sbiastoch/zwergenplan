@@ -573,7 +573,7 @@
    "inputHash": "4699cb921d97939073d71b7dd0587272deab79f1b637458f68b6510dd3f0cd03",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:09:29+01:00",
+   "checkedAt": "2027-01-01T03:02:19+01:00",
    "changedAt": "2026-12-31T09:55:34+01:00",
    "read": {
     "whole": "2026-12-28T23:04:11+01:00",
@@ -608,6 +608,50 @@
     "doubts": 5
    },
    "partsHash": "ef5383899b89bd4b8fe6efe675ef5f179da0013be4d5f7930160f0dc86fd59eb"
+  }
+ },
+ "asked": {
+  "2w5vy2xy": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "nmyObOTDwAYC"
+   }
+  },
+  "zvjb0tgw": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "nmyObOTDwAYC"
+   }
+  },
+  "3x0ahkhu": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "nmyObOTDwAYC"
+   }
+  },
+  "9ntiqlae": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "nmyObOTDwAYC"
+   }
+  },
+  "ubxio38s": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "nmyObOTDwAYC"
+   }
+  },
+  "dxxum12b": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "nmyObOTDwAYC"
+   }
+  },
+  "q5qldmkh": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "nmyObOTDwAYC"
+   }
   }
  }
 }

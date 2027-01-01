@@ -159,7 +159,7 @@
    "inputHash": "94b4443498f9f998b10bcfaf3f8561a76da71fbf5b5d6372bcf8f5252a5898c7",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:19:14+01:00",
    "changedAt": "2026-12-25T09:06:56+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -231,7 +231,7 @@
    "inputHash": "9bae7a1a41feef88ba2f483e9ac2855c8d82b72002b44fe246ee79b699aa2335",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:19:14+01:00",
    "changedAt": "2026-12-28T14:14:22+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -292,7 +292,7 @@
    "inputHash": "86b3748b28b1ecd4b4dfeb9fcc0ed477432f6107f47253d426d882eec6eefac2",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:19:14+01:00",
    "changedAt": "2026-12-21T08:52:02+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -310,7 +310,7 @@
    "inputHash": "5f2f973b074c67fa34b4b27b998693abb8cd1458ec83501346bb4865e94ff7d3",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:19:14+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "sources": [
     "frankenkids"
@@ -325,6 +325,62 @@
     }
    },
    "partsHash": "ed811b1c929faa0e636e5db9d52179a71fa3c0e0fbee87b0a6fb17548f8af0d3"
+  }
+ },
+ "asked": {
+  "2wmpdxqv": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "DwxiUBg9YvNf"
+   }
+  },
+  "r06s7n0b": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "DwxiUBg9YvNf"
+   }
+  },
+  "ethg4nc1": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "DwxiUBg9YvNf"
+   }
+  },
+  "ufklgg05": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "DwxiUBg9YvNf"
+   }
+  },
+  "tkn1lns8": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "DwxiUBg9YvNf"
+   }
+  },
+  "6z0oceg2": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "DwxiUBg9YvNf"
+   }
+  },
+  "4t7qdg9q": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "DwxiUBg9YvNf"
+   }
+  },
+  "ngvn2w0i": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "DwxiUBg9YvNf"
+   }
+  },
+  "wm4xntsy": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "DwxiUBg9YvNf"
+   }
   }
  }
 }

@@ -67,26 +67,367 @@
      }
     }
    ],
-   "inputHash": "6cf7b878486d5d7db06f4843331becf12ef54d626678a026c7b6b6c3f436bb6d",
+   "inputHash": "b4097bd47216ec93b4d6b04e54248001ad0ddc9562406554d8d808e466040ba7",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:09:29+01:00",
+   "checkedAt": "2027-01-01T06:20:12+01:00",
    "changedAt": "2026-12-28T23:04:11+01:00",
    "read": {
     "whole": "2026-12-28T23:04:11+01:00",
-    "until": "2027-12-31",
+    "until": "2028-01-01",
     "excerpt": "c887216cfdda2752",
-    "lines": "3gS5tjwB7KFTsVV-iK_JDkU6sFfrjbFDvaetC6i9oOpio_9fw-_YIzJ1tN3EXWE9MDUh1ar5nO-o6uyKu9uteBmOer_kp1eLqFPxT7TOceO-W99oee--MQdGNJeffPuN8ljuNexhlZgR7fZTU5tPn1R8ijCIXKHeWDNJeffPuN8lju2IDjAl1MbOk58GpoTF1nEq_cI5Qce-CYIG5vKc8xtpMD0k9UCYIG5vKc8xtpuVjSytO2OmwG09yaEj77sUxVKc8xtpMD0k9UO2OmwG09yaEj77sUxVKc8xtpuVjSyt4pzEz9dwzHAexYa_u4m8H2sQJ_7AXmQOm4swO2OmwGCV9i-U77sUxVWIArG5p5c3Psl5DXp0NhAiKwxYa_u4WIArG5PcrTi4xYa_u4WIArG5OeUV8UHmLl06WIArG5EVuR63hkU3O8WIArG5PcrTi4hkU3O8WIArG5OeUV8UVqxLLECYIG5vWIArG5DqLpAkrXjQbXWIArG5v7jL8kNZnxENWIArG5r17dNMNZnxENWIArG5w9ycmXB88hAUxYa_u4WIArG56WfUSwxYa_u4WIArG5hkU9TLl523MzIlp07wprGbFdzQi_QVM561uUQPyKjNMUKRAkkCTBl9CUT69bLrEzVMy3tFjOsS0mqxPxlnY0PxlnY0OnhpU4t0lesuC5RCLeWYUDnxWYUDnxMja5b7_EIKus_EIKus_kp1eLM3UJEVLOHSOrsJD9JIlEoniJfQf2DKRqIY7449nZN4zIMkJ-zIMkJ-pVu84FUQ_jcyV0eP-t6Y2zQtmbHTDImbHTDI8Kw_kO2PbApq2PbApq5NSx4RlEoniJ8gRAIh8gRAIhlEoniJppOkNbppOkNb_kp1eLM3UJEVlEoniJtNB2jytNB2jygTmkLJJcuZhFJcuZhFfdzRLzIh_abS0t-iIyhc0dGhdmEcSIt9KtydZSKICZa7YYDgNzKms5nYZoeSV5clyrE-xyJsE-xyJsewNsDDiPztY7-hBB1XV5clyrwgrke6wgrke6LY7Iarid60TVZQhUSmV5clyrFTVL2cFTVL2cZQhUSm6TpcYGTKJ04vV5clyr5BaqbvM561uUMTmbDQ9hda779hda775NzsLLySnJftZltsBzHpbqp6Hpbqp6NJeffPboIiKBNJeffPMfRquMNJeffPxA58fL40Gms240Gms2I0IRmI0psdAT5-avUmOJBBpUOJBBpUNJeffPXtJ9qRNJeffPpqNJBRNJeffPYTUGXONJeffPY5usH1NJeffPqPMMv3NJeffPTYX1mJNJeffPBCCIq0NJeffP47Og6BNJeffPpmk6gkNJeffPn1ukrbNJeffPALGizUNJeffPToLNAsNJeffPADhd2DNJeffP7RGnmHNJeffPOwuKBWNJeffPZeKU8CqfWYs7qfWYs7NJeffP0VGeUp6b6cec6b6cecq26l25",
+    "lines": "3gS5tjwB7KFTsVV-iK_JDkU6sFfrjbFDvaetC6i9oOpio_9fw-_YIzJ1tN3EXWE9MDUh1ar53PZXbJJ2-IbMeBmOer_kp1eL3PZXbJ-eIObCeBmOer_kp1eLdi-oeOTOceO-W99oee--MQdGNJeffPuN8ljuNexhlZgR7fZTU5tPn1R8ijCIXKHeWDNJeffPuN8lju2IDjAl1MbOk58GpoTF1nEq_cI5Qce-CYIG5vKc8xtpMD0k9UCYIG5vKc8xtpuVjSytO2OmwG09yaEj77sUxVKc8xtpMD0k9UO2OmwG09yaEj77sUxVKc8xtpuVjSyt4pzEz9dwzHAexYa_u4m8H2sQJ_7AXmQOm4swO2OmwGCV9i-U77sUxVWIArG5p5c3Psl5DXp0NhAiKwxYa_u4WIArG5PcrTi4xYa_u4WIArG5OeUV8UHmLl06WIArG5EVuR63hkU3O8WIArG5PcrTi4hkU3O8WIArG5OeUV8UVqxLLECYIG5vWIArG5DqLpAkrXjQbXWIArG5v7jL8kNZnxENWIArG5r17dNMNZnxENWIArG5w9ycmXB88hAUxYa_u4WIArG56WfUSwxYa_u4WIArG5hkU9TLl523MzIlp07wprGbFdzQi_QVM561uUQPyKjNMUKRAkkCTBl9CUT69bLrEzVMHtnUlbsS0mqxPxlnY0PxlnY0OnhpU4t0lesuC5RCLeWYUDnxWYUDnxMja5b7_EIKus_EIKus_kp1eLM3UJEVLOHSOrsJD9JIlEoniJfQf2DKRqIY7449nZN4zIMkJ-zIMkJ-pVu84FUQ_jcyV0eP-t6Y2zQtmbHTDImbHTDI8Kw_kO2PbApq2PbApq5NSx4RlEoniJ8gRAIh8gRAIhlEoniJppOkNbppOkNb_kp1eLM3UJEVlEoniJtNB2jytNB2jygTmkLJJcuZhFJcuZhFfdzRLzIh_abS0t-iIyhc0dGhdmEcSIt9KtydZSKICZa7YYDgNzKms5nYZoeSV5clyrE-xyJsE-xyJsewNsDDiPztY7-hBB1XV5clyrwgrke6wgrke6LY7Iarid60TVZQhUSmV5clyrFTVL2cFTVL2cZQhUSm6TpcYGTKJ04vV5clyr5BaqbvM561uUMTmbDQ9hda779hda775NzsLLySnJftZltsBzHpbqp6Hpbqp6NJeffPboIiKBNJeffPMfRquMNJeffPxA58fL40Gms240Gms2I0IRmI0psdAT5-avUmOJBBpUOJBBpUNJeffPXtJ9qRNJeffPpqNJBRNJeffPYTUGXONJeffPY5usH1NJeffPqPMMv3NJeffPTYX1mJNJeffPBCCIq0NJeffP47Og6BNJeffPpmk6gkNJeffPn1ukrbNJeffPALGizUNJeffPToLNAsNJeffPADhd2DNJeffP7RGnmHNJeffPOwuKBWNJeffPZeKU8CqfWYs7qfWYs7NJeffP0VGeUp6b6cec6b6cecq26l25",
     "at": [
-     "51-55",
-     "51,56-61"
+     "55-59",
+     "55,60-65"
     ],
     "other": {
-     "ohne-kind": "12-17,33-50,62-98,121-122,148",
-     "kein-kinderangebot": "18-32,194,196,198,207-230,232,234,236,238"
+     "ohne-kind": "12-21,37-54,66-102,126,152",
+     "kein-kinderangebot": "22-36,198,200,202,211-234,236,238,240,242"
     }
    },
-   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "rereadFor": {
+    "against": "xxdyhd2b",
+    "on": "2027-01-01"
+   }
+  },
+  "seite:http://www.yogakitchen-duesseldorf.de/sandra-hecklinger.php": {
+   "events": [
+    {
+     "providerId": "yogakitchen-duesseldorf",
+     "venueId": "yogakitchen-duesseldorf",
+     "title": "Babymassage-Kurs, dienstags 9:30 Uhr",
+     "summary": "Massage- und Berührungsübungen für Babys zusammen mit einem Elternteil, als Kursserie mit Voranmeldung.",
+     "category": "babykurse",
+     "topics": [
+      "babymassage"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "http://www.yogakitchen-duesseldorf.de/sandra-hecklinger.php",
+     "sourceUrl": "http://www.yogakitchen-duesseldorf.de/sandra-hecklinger.php",
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung über das Anmeldeformular"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "09:30",
+      "end": "10:15",
+      "from": "2027-01-05",
+      "count": 8
+     },
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "ikhsnwda"
+     }
+    },
+    {
+     "providerId": "yogakitchen-duesseldorf",
+     "venueId": "yogakitchen-duesseldorf",
+     "title": "Babygymnastik I (3 bis ca. 6 Monate), montags 11:15 Uhr",
+     "summary": "Bewegungsangebot für Babys zusammen mit einem Elternteil, als Kursserie mit Voranmeldung.",
+     "category": "babykurse",
+     "topics": [
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "http://www.yogakitchen-duesseldorf.de/sandra-hecklinger.php",
+     "sourceUrl": "http://www.yogakitchen-duesseldorf.de/sandra-hecklinger.php",
+     "age": {
+      "minMonths": 3,
+      "maxMonths": 6
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung über das Anmeldeformular"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-04T11:15",
+        "end": "2027-01-04T12:15"
+       },
+       {
+        "start": "2027-01-11T11:15",
+        "end": "2027-01-11T12:15"
+       },
+       {
+        "start": "2027-01-18T11:15",
+        "end": "2027-01-18T12:15"
+       },
+       {
+        "start": "2027-01-25T11:15",
+        "end": "2027-01-25T12:15"
+       },
+       {
+        "start": "2027-02-01T11:15",
+        "end": "2027-02-01T12:15"
+       },
+       {
+        "start": "2027-02-15T11:15",
+        "end": "2027-02-15T12:15"
+       },
+       {
+        "start": "2027-02-22T11:15",
+        "end": "2027-02-22T12:15"
+       },
+       {
+        "start": "2027-03-01T11:15",
+        "end": "2027-03-01T12:15"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "yogakitchen-duesseldorf",
+     "venueId": "yogakitchen-duesseldorf",
+     "title": "Babygymnastik II (ab ca. 6 Monate), montags 12:45 Uhr",
+     "summary": "Bewegungsangebot für ältere Babys zusammen mit einem Elternteil, als Kursserie mit Voranmeldung.",
+     "category": "babykurse",
+     "topics": [
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "http://www.yogakitchen-duesseldorf.de/sandra-hecklinger.php",
+     "sourceUrl": "http://www.yogakitchen-duesseldorf.de/sandra-hecklinger.php",
+     "age": {
+      "minMonths": 6,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung über das Anmeldeformular"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-04T12:45",
+        "end": "2027-01-04T14:00"
+       },
+       {
+        "start": "2027-01-11T12:45",
+        "end": "2027-01-11T14:00"
+       },
+       {
+        "start": "2027-01-18T12:45",
+        "end": "2027-01-18T14:00"
+       },
+       {
+        "start": "2027-01-25T12:45",
+        "end": "2027-01-25T14:00"
+       },
+       {
+        "start": "2027-02-01T12:45",
+        "end": "2027-02-01T14:00"
+       },
+       {
+        "start": "2027-02-15T12:45",
+        "end": "2027-02-15T14:00"
+       },
+       {
+        "start": "2027-02-22T12:45",
+        "end": "2027-02-22T14:00"
+       },
+       {
+        "start": "2027-03-01T12:45",
+        "end": "2027-03-01T14:00"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "widerspruch",
+      "on": "2027-01-01",
+      "against": "xxdyhd2b"
+     }
+    },
+    {
+     "providerId": "yogakitchen-duesseldorf",
+     "venueId": "yogakitchen-duesseldorf",
+     "title": "Babygymnastik (ab ca. 6 Monate), donnerstags 11:00 Uhr",
+     "summary": "Bewegungsangebot für Babys ab etwa sechs Monaten zusammen mit einem Elternteil, als Kursserie mit Voranmeldung.",
+     "category": "babykurse",
+     "topics": [
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "http://www.yogakitchen-duesseldorf.de/sandra-hecklinger.php",
+     "sourceUrl": "http://www.yogakitchen-duesseldorf.de/sandra-hecklinger.php",
+     "age": {
+      "minMonths": 6,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "Warteliste laut Seite"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "11:00",
+      "end": "12:15",
+      "from": "2027-01-07",
+      "count": 8
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    }
+   ],
+   "inputHash": "4cc0b227e80f50b4e34b40731e34858696890dac352e88c1ca00443fa63c946f",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T06:20:12+01:00",
+   "changedAt": "2027-01-01T06:20:12+01:00",
+   "read": {
+    "whole": "2027-01-01T06:20:12+01:00",
+    "until": "2028-01-01",
+    "excerpt": "dda0671c93eba5a6",
+    "lines": "pFoOrOwB7KFTsgAUfcXv88AtlEoniJzsjaiFNQEvdMWTVwwJ05kPpsUiEqwOIqWfoSlpfjJwY4KdCVuYaS2wRr6gIU_X4y4-juxuNO8iO6otAUQsjTcDVfwLInoRi8ZJQokRInoRi8NONgFdA0pzooAMUYAKekzoPVbDEvxtPZmQQ8I5Qce-PZmQQ8WhVP2lF2gLbkI5Qce-F2gLbkWhVP2ljcxprjYkU5-OvVBDwepGIGiRvVBDweHxP8lO0uDxntpGIGiR0uDxntGnrbAg1HwHlQcGbUZ61HwHlQ7Xjxd0bhVpq_cGbUZ6bhVpq_7Xjxd06TigAFxYa_u4WIArG56WfUSwenOa5qxYa_u4WIArG5hkU9TLenOa5q9v4-KQCYIG5vWIArG5DqLpAkM62A_7UGRsMFxYa_u4WIArG5PcrTi4enOa5qxYa_u4WIArG5OeUV8UenOa5qHmLl06WIArG5EVuR63MSXgr0hkU3O8WIArG5PcrTi4b0uPx5hkU3O8WIArG5OeUV8Ub0uPx5PGjHlvWIArG5EVuR63xPxdtntVeCIRCYIG5vKc8xtpMD0k9UM62A_7CYIG5vKc8xtpuVjSytM62A_7O2OmwG09yaEj77sUxVKc8xtpMD0k9UM62A_7O2OmwG09yaEj77sUxVKc8xtpuVjSytM62A_7GGR7uAxYa_u4m8H2sQJ_7AXmenOa5qlz8ZW-O2OmwGKBgbSW77sUxV3qdXxlkEJWwmM62A_7O2OmwGCV9i-U77sUxVWIArG5p5c3PsM62A_7Jwx0H6CV9i-UnDGL57osnqMDWIArG5eTZYEaMSXgr0Mf3z8wYXX3r4D5-afgXKxPr1cXj60TUh1ar53PZXbJJ2-IbMeBmOer_kp1eL3PZXbJ-eIObCeBmOer_kp1eLdi-oeOTOceO-W99oee--MQdGNJeffPuN8ljuNexhlZgR7fZTU5tPn1R8ijCIXKHeWDNJeffPuN8lju2IDjAl1MbOk58GpoTF1nEq_cI5Qce-CYIG5vKc8xtpMD0k9UCYIG5vKc8xtpuVjSytO2OmwG09yaEj77sUxVKc8xtpMD0k9UO2OmwG09yaEj77sUxVKc8xtpuVjSyt4pzEz9dwzHAexYa_u4m8H2sQJ_7AXmQOm4swO2OmwGCV9i-U77sUxVWIArG5p5c3Psl5DXp0NhAiKwxYa_u4WIArG5PcrTi4xYa_u4WIArG5OeUV8UHmLl06WIArG5EVuR63hkU3O8WIArG5PcrTi4hkU3O8WIArG5OeUV8UVqxLLECYIG5vWIArG5DqLpAkrXjQbXWIArG5v7jL8kNZnxENWIArG5r17dNMNZnxENWIArG5w9ycmXB88hAUxYa_u4WIArG56WfUSwxYa_u4WIArG5hkU9TLl523MzIlp07wprGbFdzQi_QVM561uUQPyKjNMUKRAkkCTBl9CUT69bLrEzVMHtnUlbsS0mqxPxlnY0PxlnY0OnhpU4t0lesuC5RCLeWYUDnxWYUDnxMja5b7_EIKus_EIKus_kp1eLM3UJEVLOHSOrsJD9JIlEoniJfQf2DKRqIY7449nZN4zIMkJ-zIMkJ-pVu84FUQ_jcyV0eP-t6Y2zQtmbHTDImbHTDI8Kw_kO2PbApq2PbApq5NSx4RlEoniJ8gRAIh8gRAIhlEoniJppOkNbppOkNb_kp1eLM3UJEVlEoniJtNB2jytNB2jygTmkLJJcuZhFJcuZhFfdzRLzIh_abS0t-iIyhc0dGhdmEcSIt9KtydZSKICZa7YYDgNzKms5nYZoeSV5clyrE-xyJsE-xyJsewNsDDiPztY7-hBB1XV5clyrwgrke6wgrke6LY7Iarid60TVZQhUSmV5clyrFTVL2cFTVL2cZQhUSm6TpcYGTKJ04vV5clyr5BaqbvM561uUMTmbDQ9hda779hda775NzsLLySnJftZltsBzHpbqp6Hpbqp6NJeffPboIiKBNJeffPMfRquMNJeffPxA58fL40Gms240Gms2I0IRmI0psdAT5-avUmOJBBpUOJBBpUNJeffPXtJ9qRNJeffPpqNJBRNJeffPYTUGXONJeffPY5usH1NJeffPqPMMv3NJeffPTYX1mJNJeffPBCCIq0NJeffP47Og6BNJeffPpmk6gkNJeffPn1ukrbNJeffPALGizUNJeffPToLNAsNJeffPADhd2DNJeffP7RGnmHNJeffPOwuKBWNJeffPZeKU8CqfWYs7qfWYs7NJeffP0VGeUp6b6cec6b6cecq26l25",
+    "at": [
+     "37-38,115-119,189-192,305,308",
+     "25-26,120-126,306,308",
+     "27-28,127-132,193-198,307-308",
+     "133-139"
+    ],
+    "other": {
+     "ohne-kind": "21-24,29-36,39-114,145-154,170-187,199-235",
+     "kein-kinderangebot": "155-169,342-375"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
   }
+ },
+ "added": {
+  "fo6d0qyj": {
+   "price": {
+    "value": {
+     "price": "136,00 € für Babygymnastikkurs II (8 x 75 Min.)"
+    },
+    "url": "http://www.yogakitchen-duesseldorf.de/baby-gymnastik-kurse.php",
+    "keys": [
+     "WIArG5eTZYEa",
+     "KKbBW1"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T06:25:27+01:00"
+   }
+  },
+  "nzs8fg95": {
+   "price": {
+    "value": {
+     "price": "120,00 € für Babygymnastikkurs I (8 x 60 Min.)"
+    },
+    "url": "http://www.yogakitchen-duesseldorf.de/baby-gymnastik-kurse.php",
+    "keys": [
+     "3qdXxlkEJWwm",
+     "KKbBW1"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T06:25:27+01:00"
+   }
+  },
+  "xxdyhd2b": {
+   "price": {
+    "value": {
+     "price": "136,00 € für Babygymnastikkurs II (8 x 75 Min.)"
+    },
+    "url": "http://www.yogakitchen-duesseldorf.de/baby-gymnastik-kurse.php",
+    "keys": [
+     "WIArG5p5c3Ps",
+     "KKbBW1"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T06:25:27+01:00"
+   }
+  },
+  "ikhsnwda": {
+   "price": {
+    "value": {
+     "price": "79,00 € (8 x 45 Min.); 59 € nur in Kombination mit Rückbildungsgymnastik"
+    },
+    "url": "http://www.yogakitchen-duesseldorf.de/baby-massage-kurse.php",
+    "keys": [
+     "J_7AXm",
+     "DHNh0Bl1DqH0"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T06:25:27+01:00"
+   }
+  }
+ },
+ "asked": {
+  "xxdyhd2b": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "jIOJzp7D3jiq"
+   }
+  },
+  "ikhsnwda": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "jIOJzp7D3jiq"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "jIOJzp7D3jiq"
+   }
+  },
+  "fo6d0qyj": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "o_Df7vtsREx2"
+   }
+  },
+  "nzs8fg95": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "o_Df7vtsREx2"
+   }
+  }
+ },
+ "factPages": [
+  {
+   "url": "http://www.yogakitchen-duesseldorf.de/baby-gymnastik-kurse.php",
+   "kind": "html",
+   "since": "2027-01-01",
+   "used": "2027-01-01"
+  },
+  {
+   "url": "http://www.yogakitchen-duesseldorf.de/baby-massage-kurse.php",
+   "kind": "html",
+   "since": "2027-01-01",
+   "used": "2027-01-01"
+  }
+ ],
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "gefunden"
  }
 }

@@ -107,7 +107,7 @@
    "inputHash": "eecf1deca96a2c445a4d64f3936883c7e9a55c70cb30e74cdfe54c0ece758720",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:38:11+01:00",
+   "checkedAt": "2027-01-01T03:01:09+01:00",
    "changedAt": "2026-12-30T12:05:18+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",
@@ -262,7 +262,7 @@
    "inputHash": "e8d943f3eb1ded33c16a5d23ebcc21ddfae9fcb6a486888b55d2bb1b58eef529",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:38:11+01:00",
+   "checkedAt": "2027-01-01T03:01:09+01:00",
    "changedAt": "2026-12-30T12:05:18+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",
@@ -280,6 +280,64 @@
     }
    },
    "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
+  }
+ },
+ "added": {
+  "fn6h22wo": {
+   "price": {
+    "value": {
+     "price": "147,50 € / 1 Kind + 1 Begleitperson"
+    },
+    "url": "https://www.turnflummis-potsdam.de/preise",
+    "keys": [
+     "2jQmxKW6gB6P",
+     "ZfEKq4"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T03:06:09+01:00"
+   }
+  },
+  "mpatap8q": {
+   "price": {
+    "value": {
+     "price": "147,50 € / 1 Kind + 1 Begleitperson"
+    },
+    "url": "https://www.turnflummis-potsdam.de/preise",
+    "keys": [
+     "plSU0pwuNERp",
+     "ZfEKq4"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T03:06:09+01:00"
+   }
+  },
+  "g9str29c": {
+   "price": {
+    "value": {
+     "price": "147,50 € / 1 Kind + 1 Begleitperson"
+    },
+    "url": "https://www.turnflummis-potsdam.de/preise",
+    "keys": [
+     "2jQmxKW6gB6P",
+     "ZfEKq4"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T03:06:09+01:00"
+   }
+  },
+  "wense64q": {
+   "price": {
+    "value": {
+     "price": "147,50 € / 1 Kind + 1 Begleitperson"
+    },
+    "url": "https://www.turnflummis-potsdam.de/preise",
+    "keys": [
+     "plSU0pwuNERp",
+     "ZfEKq4"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T03:06:09+01:00"
+   }
   }
  },
  "asked": {
@@ -323,5 +381,17 @@
     "text": "yb-A-neawZ-K"
    }
   }
+ },
+ "factPages": [
+  {
+   "url": "https://www.turnflummis-potsdam.de/preise",
+   "kind": "html",
+   "since": "2027-01-01",
+   "used": "2027-01-01"
+  }
+ ],
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "gefunden"
  }
 }

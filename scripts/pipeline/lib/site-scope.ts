@@ -62,7 +62,7 @@ export interface CrawlScope {
   starts: string[];
   /** Seiten, die den Bereich festlegen (Startseiten und gesperrte Seiten), je mit „geteilt“ */
   anchors: ReadonlyArray<{ url: string; shared: boolean }>;
-  /** normalisierte URLs, die der Katalog schon nennt (alle Einträge) */
+  /** normalisierte URLs, die der Katalog schon nennt, ohne die eigenen Info-Seiten */
   known: ReadonlySet<string>;
   /** URL-Präfixe der Programmseiten von Sammelkalendern (`role: aggregator`), normalisiert */
   aggregatorPrefixes: readonly string[];
@@ -116,12 +116,13 @@ export function crawlScope(
     }),
   );
   // die eigene `url` ist keine Programmseite: Nach einem Relaunch steht dort oft das Programm (S1, Messung Ziel 1);
-  // `url` anderer Anbieter bleibt bekannt, deren Angebote gehören dorthin
+  // `url` anderer Anbieter bleibt bekannt, deren Angebote gehören dorthin. Auch eine eigene Info-Seite bleibt offen:
+  // Der Nachtlauf liest sie nicht, und am 1.1.2027 zeigten 20 von 82 Termine mit Kleinkindbezug
+  const read = (p: Pick<Provider, "programme">) => p.programme.filter((g) => g.use !== "info" || g.blocked);
   const known = new Set(
-    [
-      ...catalog.flatMap((p) => (p.id === provider.id ? p.programme.map((g) => g.url) : urlsOf(p))),
-      ...readPages,
-    ].flatMap((u) => normalizeUrl(u) ?? []),
+    [...catalog.flatMap((p) => (p.id === provider.id ? read(p).map((g) => g.url) : urlsOf(p))), ...readPages].flatMap(
+      (u) => normalizeUrl(u) ?? [],
+    ),
   );
   const aggregatorPrefixes = catalog
     .filter((p) => p.role === "aggregator")

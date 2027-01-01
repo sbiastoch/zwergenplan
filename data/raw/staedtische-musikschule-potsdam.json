@@ -449,7 +449,7 @@
    "inputHash": "a0987bbcdcf5c75b4c569c62ef16bc27c3b32fdc690da22bbf05f985fb8955fe",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:38:11+01:00",
+   "checkedAt": "2027-01-01T03:01:09+01:00",
    "changedAt": "2026-12-30T21:29:07+01:00",
    "read": {
     "whole": "2026-12-30T21:29:07+01:00",
@@ -560,8 +560,8 @@
   }
  },
  "pageSearch": {
-  "on": "2026-12-31",
+  "on": "2027-01-01",
   "result": "fehler",
-  "fails": 1
+  "fails": 2
  }
 }

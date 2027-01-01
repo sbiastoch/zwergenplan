@@ -126,6 +126,16 @@ describe("Ausschlüsse", () => {
     expect(neverCandidate("https://www.nuernberg.de/internet/c/kurse", scope)).toBe(false);
   });
 
+  it("eigene Info-Seite bleibt Kandidat, bis sie Terminseite ist; die eines anderen Anbieters nie", () => {
+    const info = { url: "https://www.fz-sued.de/offene-treffs/", use: "info" as const };
+    const shown = anbieter("fz-sued", "https://www.fz-sued.de/familie/", [info]);
+    const read = anbieter("fz-sued", "https://www.fz-sued.de/familie/", [info, { url: info.url }]);
+    const other = anbieter("fz-nord", "https://www.fz-nord.de/", []);
+    expect(neverCandidate(info.url, crawlScope(shown, [shown, other]))).toBe(false);
+    expect(neverCandidate(info.url, crawlScope(read, [read, other]))).toBe(true);
+    expect(neverCandidate(info.url, crawlScope(other, [shown, other]))).toBe(true);
+  });
+
   it("nie Kandidat: Gottesdienst-, Kontakt- und Anfahrtsseiten (Stichprobe S0); Krabbelgottesdienst und Download schon", () => {
     expect(neverCandidate("https://www.fz-sued.de/gottesdienste/gottesdienste-im-norden", scope)).toBe(true);
     expect(neverCandidate("https://www.fz-sued.de/kontakt/", scope)).toBe(true);

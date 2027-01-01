@@ -26,18 +26,34 @@ async function liveCommit(): Promise<{ commit?: string; reason?: string }> {
 }
 
 export async function liveStatus(now: Date = new Date()): Promise<LiveStatus> {
-  const live = await liveCommit();
+  return compareWithMain(await liveCommit(), now);
+}
+
+/**
+ * Der live ausgelieferte Commit gegen den heutigen Stand von `main`, nicht gegen den vom Start des Laufs: Die Netze
+ * laufen nebeneinander (Plan 0104, E6), und eines kann inzwischen veröffentlicht haben.
+ */
+export function compareWithMain(
+  live: { commit?: string; reason?: string },
+  now: Date,
+  run: (args: string[]) => string = git,
+): LiveStatus {
+  try {
+    run(["fetch", "-q", "origin", "main"]);
+  } catch {
+    // ohne Netz bleibt es beim Stand des Checkouts
+  }
   let head: string;
   try {
-    head = git(["rev-parse", MAIN]);
+    head = run(["rev-parse", MAIN]);
   } catch {
     return { kind: "unbekannt", reason: `${MAIN} fehlt im Checkout` };
   }
   if (!live.commit) return liveLag({ liveCommit: undefined, head, missing: [], now, reason: live.reason ?? "" });
   let missing: Array<{ sha: string; at: string; docOnly: boolean }> | undefined;
   try {
-    git(["merge-base", "--is-ancestor", live.commit, MAIN]);
-    const log = git(["log", "--format=%x00%H%x09%cI", "--name-only", `${live.commit}..${MAIN}`]);
+    run(["merge-base", "--is-ancestor", live.commit, MAIN]);
+    const log = run(["log", "--format=%x00%H%x09%cI", "--name-only", `${live.commit}..${MAIN}`]);
     missing = parseCommitLog(log).map((c) => ({ sha: c.sha, at: c.at, docOnly: c.files.every(isDocPath) }));
   } catch {
     missing = undefined; // Live-Commit nicht in main (oder flacher Checkout)

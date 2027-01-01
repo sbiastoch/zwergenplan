@@ -3,46 +3,48 @@
  "units": {
   "seite:https://api.production.bsport.io/book/v1/offer/?company=2795&activity=1115067&min_date={von}&max_date={bis}&page_size=200": {
    "events": [],
-   "inputHash": "2bab27c33a01d421c81601af994c60136374567a9b700a7414dec0f8dae417fd",
+   "inputHash": "78e3aeebf365427e43ea00bb88f6b5176e1683ed0832199c465d7095c890f9e3",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:28:24+01:00",
    "changedAt": "2026-12-30T09:35:57+01:00",
    "read": {
     "whole": "2026-12-30T09:35:57+01:00",
+    "until": "2028-01-01",
     "excerpt": "90db20495a7565bd",
-    "lines": "nJVvfvAh-1ltMmebZKXW5uDP14WsjI5SoYE8Xz6PdHLKft9QmB0-p7YyFiRJAh-1ltuDlQbfIdQHD7uHFMWwgkjf-wPPVHHRhY7WAJgcwaOxkWiOhGw4xXj-BdU7dtfju6pPJAp0MhkQIc-pR2BVzxuw2mnBeGBwJix9K7gi8x_3DO9UABKwI2_q8BqYK868vufmkn3wKl8vlwfgi31XDfhM7xc_R72xhbDTj7ZNfFft1-icOdS1TgWqnGYjmNO36AAbVt4ZwrRRaeA_WfQv7fuFABJ4IjIVfoMaeAmt5aJf2z4nSELYsF-O84pSDlne9HW6_le6AFyiDdrJrTJC64CnMYae-qFR7fb0IBku3lq267xT1js1ty17ByuEqhU9OrLCPsjYIunk_Q-0aEAh-1ltyyIczFqnGUk7aHloH13S4NwIaKVaXFy9Ouz9-Sw3sC5SoYE8Ah-1ltYE44LPPwqTUGaHloH13S4NwIaKVaXFy9Ouz9-Sw3sC0Qs2qnz64NQk5SoYE8Ah-1ltuDlQbfIdQHD7uHFMWwgkjf-wPPVHHRhY7WAJXuEGQTkWiOhGw4xXj-BdU7dtfju6pPJAp0MhkQIc-pR2BVzxuw2mnB0qJ0shx9K7gi8x_3DO9UABKwniG5Z_36vpe3vufmkn3wKl8vlwfgi3v-QbAHzKHoofP2Dzq8hOluKKnzWryMOdS1TgWqnGYjmNO36AAbVt4ZwrRRaeA_WfQv7fuFABJ4IjIVfoMaeAmt5aJf2z4nSELYsF-O84pSDlne9HW6_le6AFyiDdrJrTJC64CnMYae-qFR7fb0IBku3lq267xT1js1ty17ByuEqhU9OrLCPsjYIunk_Q-0aEAh-1ltyyIczFqnGUk7aHloH13S4NwIaKVaXFy9Ouz9-Sw3sC5SoYE8Ah-1ltYE44LPPwqTUGaHloH13S4NwIaKVaXFy9Ouz9-Sw3sC0Qs2qnz64NQk0Qs2qnz64NQk0Qs2qn",
+    "lines": "G1yszEAh-1ltMmebZKXW5uDP14WsjI5SoYE8Xz6PdHLKft9QWbzlNvvSJCSx0Qs2qn",
     "at": [],
     "other": {
-     "vorbei": "11-164"
+     "vorbei": "2,6,11"
     }
    },
-   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
   },
   "seite:https://api.production.bsport.io/book/v1/offer/?company=2795&activity=1125443&min_date={von}&max_date={bis}&page_size=200": {
    "events": [],
-   "inputHash": "f6b86dd85e6b756220d010ce2098d874b0b3394274fbfd91cde6380b97b7f6ac",
+   "inputHash": "12ba18482a5bb5ebc91573e980e07cefb458e0be8dc686c22ebdb61d23f600cb",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:28:24+01:00",
    "changedAt": "2026-12-30T09:35:57+01:00",
    "read": {
     "whole": "2026-12-30T09:35:57+01:00",
+    "until": "2028-01-01",
     "excerpt": "61b938fcabbb8764",
-    "lines": "Kw1Z9lAh-1ltMmebZKXW5uDP14WsjI5SoYE8Xz6PdHLKft9QW9Q1FkYyFiRJAh-1ltuDlQbfsj-cnDLvmVrDgkjf-wPPVHHRNhzupWXuEGQTkWiOhGw4xXj-BdU7dtfju6pPUnKYftElDDiKPecdqyDhs03FJlwOMnRG6G5HddVi6H9UABKwnx_2WPAhmKW2vufmkn3wKl8vRbN7IuWqnGYjRPEEKJH-nlufctP0_gA_WfQv7fuFABJ4IjIVfoMaeAmt5aJf2z4nSELYsF-O84pSDlne9HW6_le6AFyiDdrJrTJC64CnMYae-qFR7fb0IBku3lq267xT1js1ty17ByuEqhU9OrLCPsjYIunk_Q-0aEAh-1ltyyIczFqnGUk70W-3Xb3S4NwIaKVaXFy9Ouz9-Sw3sC5SoYE8Ah-1ltYE44LPPwqTUG0W-3Xb3S4NwIaKVaXFy9Ouz9-Sw3sC0Qs2qnz64NQk0Qs2qnz64NQk0Qs2qn",
+    "lines": "WVe_aKAh-1ltMmebZKXW5uDP14WsjI5SoYE8Xz6PdHLKft9QWbzlNvvSJCSx0Qs2qn",
     "at": [],
     "other": {
-     "vorbei": "11-81"
+     "vorbei": "2,6,11"
     }
    },
-   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
   },
   "kandidaten": {
    "events": [],
    "inputHash": "9c67100541a76815d923a1b7a115d27a72d2989a4c46978d8dcd6727aafa40bb",
    "model": "ohne-eingabe",
    "status": "keine-termine",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:28:24+01:00",
    "changedAt": "2026-11-22T09:38:14+01:00",
    "emptySince": "2026-11-22T09:38:14+01:00",
    "sources": [],

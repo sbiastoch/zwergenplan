@@ -16,9 +16,10 @@
  * - alles andere (neuer Branch, pull_request, workflow_dispatch auf einem Branch, Tag) und jede Unsicherheit oder
  *   Ausnahme: `full=true`, `data=false`. Ein Fehler hier führt nie zu Rot, nur zu mehr Prüfung (Review 2, Minor 2).
  *
- * Höchstens zwei API-Abfragen je Lauf (E13): auf `main` Deployments und die Statuses des neuesten, auf Branches
- * die Läufe von `before`. Deshalb zählt auf `main` nur das neueste Deployment: Ist sein letzter Status nicht
- * `success` (Deploy läuft, gescheitert oder abgelöst), gilt `full=true`, statt ältere Deployments abzufragen.
+ * In der Regel höchstens zwei API-Abfragen je Lauf (E13): auf `main` Deployments und die Statuses des neuesten, auf
+ * Branches die Läufe von `before`. Deshalb zählt auf `main` nur das neueste Deployment: Ist sein letzter Status nicht
+ * `success` (Deploy läuft, gescheitert oder abgelöst), gilt `full=true`, statt ältere Deployments abzufragen. Einzige
+ * Ausnahme ist `waiting`: Das war nie live, es zählt das davor, mit einer Abfrage mehr (ADR 0069).
  */
 import { classify, isDataPath, isDocPath } from "./change-class.ts";
 import type { Selection } from "./e2e-select.ts";
@@ -99,14 +100,17 @@ async function decide({ event, ref, sha, before }: ScopeEvent, io: ScopeIo): Pro
 /** Voller SHA des live ausgelieferten Commits oder der Grund, warum er nicht sicher feststeht. */
 async function liveCommit(io: ScopeIo): Promise<string | Scope> {
   const list = parseJson(await io.api("deployments?environment=github-pages&per_page=10"), "Deployments");
-  const newest = latest(Array.isArray(list) ? list : []);
-  if (newest === undefined) return full("kein Deployment in github-pages");
-  const sha = newest["sha"];
-  if (typeof sha !== "string" || !FULL_SHA.test(sha)) return full(`Live-SHA ungültig: ${String(sha)}`);
-  const statuses = parseJson(await io.api(`deployments/${newest["id"]}/statuses?per_page=100`), "Statuses");
-  const state = latest(Array.isArray(statuses) ? statuses : [])?.["state"];
-  if (state !== "success") return full(`neuestes Deployment ${newest["id"]} hat Status ${String(state)}`);
-  return sha;
+  for (const deployment of newestFirst(Array.isArray(list) ? list : [])) {
+    const sha = deployment["sha"];
+    if (typeof sha !== "string" || !FULL_SHA.test(sha)) return full(`Live-SHA ungültig: ${String(sha)}`);
+    const statuses = parseJson(await io.api(`deployments/${deployment["id"]}/statuses?per_page=100`), "Statuses");
+    const state = newestFirst(Array.isArray(statuses) ? statuses : [])[0]?.["state"];
+    // wartet noch auf seinen Start, war also nie live; GitHub lässt so einen Job manchmal hängen (ADR 0069)
+    if (state === "waiting") continue;
+    if (state !== "success") return full(`neuestes Deployment ${deployment["id"]} hat Status ${String(state)}`);
+    return sha;
+  }
+  return full("kein Deployment in github-pages");
 }
 
 /** Gibt es für `before` einen grünen Lauf von ci.yml, ausgelöst per Push auf genau diesen Branch? */
@@ -136,16 +140,13 @@ function scopeSince(from: string, to: string, label: string, io: ScopeIo): Scope
     : full(`${code} geändert seit ${label}`);
 }
 
-/** Eintrag mit der höchsten numerischen `id`, unabhängig von der Sortierung der Antwort. */
-function latest(list: readonly unknown[]): Record<string, unknown> | undefined {
-  let best: Record<string, unknown> | undefined;
-  let bestId = Number.NEGATIVE_INFINITY;
-  for (const item of list) {
-    if (!isRecord(item) || typeof item["id"] !== "number" || item["id"] <= bestId) continue;
-    best = item;
-    bestId = item["id"];
-  }
-  return best;
+/** Einträge nach absteigender `id`, unabhängig von der Sortierung der Antwort; ohne numerische `id` zählt keiner. */
+function newestFirst(list: readonly unknown[]): Array<Record<string, unknown>> {
+  const idOf = (item: Record<string, unknown>) => (typeof item["id"] === "number" ? item["id"] : Number.NaN);
+  return list
+    .filter(isRecord)
+    .filter((item) => !Number.isNaN(idOf(item)))
+    .sort((a, b) => idOf(b) - idOf(a));
 }
 
 function parseJson(text: string, what: string): unknown {

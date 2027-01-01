@@ -1,6 +1,6 @@
 # ADR 0021 – Verifikation nach Risiko
 
-Status: **angenommen** (2026-10-08). Teil A ist umgesetzt mit Plan 0027, Etappen 1 bis 5, Teil B mit Etappe 7 (Job `scope`, `scripts/ci-scope.ts`). Der Nutzer hat Teil B am 2026-10-08 zugestimmt. Dieses ADR ergänzt ADR 0004 (Backpressure). Teil B ändert für Doku-Commits ADR 0002 („check → E2E → Deploy“). Nr. 8 und 10 geändert durch ADR 0045 (Nachtrag 2026-12-26).
+Status: **angenommen** (2026-10-08). Teil A ist umgesetzt mit Plan 0027, Etappen 1 bis 5, Teil B mit Etappe 7 (Job `scope`, `scripts/ci-scope.ts`). Der Nutzer hat Teil B am 2026-10-08 zugestimmt. Dieses ADR ergänzt ADR 0004 (Backpressure). Teil B ändert für Doku-Commits ADR 0002 („check → E2E → Deploy“). Nr. 8 und 10 geändert durch ADR 0045 (Nachtrag 2026-12-26), Nr. 8 und 9 ergänzt durch ADR 0069 (Nachtrag 2027-01-01).
 
 ## Kontext
 
@@ -83,3 +83,8 @@ ADR 0004 legt fest: `check:fast` läuft im Stop-Hook, im pre-commit-Hook und in 
 
 - **Nr. 8:** Der Job `scope` gibt zusätzlich `data` aus. `data=true` heißt: Der Stand auf `main` unterscheidet sich vom Live-Stand nur in Daten und Doku. Bei `workflow_dispatch` auf `main` fragt `scope` dafür jetzt ebenfalls nach dem Live-Commit. Ohne Änderung an den Daten fährt ein von Hand gestarteter Lauf weiter alles und bleibt der Weg, denselben Stand noch einmal auszuliefern.
 - **Nr. 10**, erster Punkt: Aus „jeder ausgelieferte Stand ist voll grün geprüft“ wird „jeder ausgelieferte **Code** ist voll grün geprüft“. Der zweite Punkt gilt sinngemäß: Der ausgelieferte Stand unterscheidet sich von einem voll geprüften nur in Daten und Doku.
+
+## Nachtrag (2027-01-01): ADR 0069
+
+- **Nr. 8:** Deployments mit letztem Status `waiting` waren nie live. `scope` überspringt sie und fragt das nächstältere ab, mit einer Abfrage mehr je wartendem Deployment.
+- **Nr. 9:** `deploy` läuft nicht, wenn `gates` meldet, dass der Commit schon in einem neueren Live-Stand enthalten ist (`veraltet`).

@@ -551,7 +551,7 @@
    "inputHash": "5ee0ecd58b892560590098cef2613373f82b2535e85b8b707fae63375e82d247",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:09:29+01:00",
+   "checkedAt": "2027-01-01T03:02:19+01:00",
    "changedAt": "2026-12-28T23:04:11+01:00",
    "read": {
     "whole": "2026-12-30T07:53:51+01:00",
@@ -583,6 +583,110 @@
     }
    },
    "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
+  }
+ },
+ "asked": {
+  "yb2jtjfc": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "mgmB07Hp18fo"
+   }
+  },
+  "g01l8t7f": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "mgmB07Hp18fo"
+   }
+  },
+  "g54nrn4g": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "mgmB07Hp18fo"
+   }
+  },
+  "v7rr838c": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "mgmB07Hp18fo"
+   }
+  },
+  "lmlfugh7": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "mgmB07Hp18fo"
+   }
+  },
+  "qitbbzty": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "mgmB07Hp18fo"
+   }
+  },
+  "7814n17v": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "mgmB07Hp18fo"
+   }
+  },
+  "300wb25d": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "mgmB07Hp18fo"
+   }
+  },
+  "4xjfbs0v": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "mgmB07Hp18fo"
+   }
+  },
+  "nbbj7xtc": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "mgmB07Hp18fo"
+   }
+  },
+  "d0ti68nj": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "mgmB07Hp18fo"
+   }
+  },
+  "wncgee4b": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "mgmB07Hp18fo"
+   }
+  },
+  "ay0to5nb": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "mgmB07Hp18fo"
+   }
+  },
+  "jc3nqh9u": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "mgmB07Hp18fo"
+   }
+  },
+  "if43zuqa": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "mgmB07Hp18fo"
+   }
+  },
+  "lu9qs108": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "mgmB07Hp18fo"
+   }
+  },
+  "4vo8zlzm": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "mgmB07Hp18fo"
+   }
   }
  }
 }

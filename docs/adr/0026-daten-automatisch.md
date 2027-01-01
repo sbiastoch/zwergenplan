@@ -85,3 +85,7 @@ Punkt 5 (Rechte) bleibt, wie er ist, und die übrigen Artefakte des Laufs ebenso
 ## Nachtrag (2026-12-31, Plan 0100, ADR 0065): Seiten mit fehlenden Angaben
 
 **Zu Punkt 2 („Links werden nie verfolgt“):** Fehlen Preis, Alter oder Platzstand, sucht der Nachtlauf bei höchstens fünf Anbietern je Nacht auf ihrer Website nach Seiten, die sie nennen. Er folgt dafür wenigen Links, die ein Modell auswählt, zwei Klicks tief. Was etwas belegt, holt er danach jede Nacht. Termine liest er dort nicht. Auch diese Seiten liegen 90 Tage im verschlüsselten Archiv.
+
+## Nachtrag (2027-01-01, Plan 0105, ADR 0069): Start der CI
+
+**Zu Punkt 5:** Nach dem Push startet `.github/start-ci.sh` die CI statt des Befehls dort. Hängt auf `main` ein Lauf, weicht es in eine eigene Spur aus.

@@ -767,7 +767,7 @@
    "inputHash": "a76d1ae83bbee1eb1b2109342f6ae6a84f8bedb3cc3a1367fa3067996bffb91e",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:19:14+01:00",
    "changedAt": "2026-12-31T22:56:38+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -791,6 +791,68 @@
     }
    },
    "partsHash": "ef5383899b89bd4b8fe6efe675ef5f179da0013be4d5f7930160f0dc86fd59eb"
+  }
+ },
+ "asked": {
+  "vlin3et5": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "7SOHxdWEPRIs"
+   }
+  },
+  "cru700rl": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "7SOHxdWEPRIs"
+   }
+  },
+  "3vk6bn7h": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "7SOHxdWEPRIs"
+   }
+  },
+  "lxi8ihi5": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "7SOHxdWEPRIs"
+   }
+  },
+  "fiwgs2ca": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "7SOHxdWEPRIs"
+   }
+  },
+  "xrbk8s4v": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "7SOHxdWEPRIs"
+   }
+  },
+  "h5mwpkco": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "7SOHxdWEPRIs"
+   }
+  },
+  "jgozxo14": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "7SOHxdWEPRIs"
+   }
+  },
+  "vhwhoups": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "7SOHxdWEPRIs"
+   }
+  },
+  "pksbzcev": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "7SOHxdWEPRIs"
+   }
   }
  }
 }

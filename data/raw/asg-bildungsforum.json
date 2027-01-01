@@ -3367,7 +3367,7 @@
    "inputHash": "960ed36ddda896fe4647150b15da7ed1a4a0cccfb8b21fedb64487ade9e485b1",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:09:29+01:00",
+   "checkedAt": "2027-01-01T03:02:19+01:00",
    "changedAt": "2026-12-30T23:13:37+01:00",
    "read": {
     "whole": "2026-12-30T23:13:37+01:00",
@@ -4620,7 +4620,7 @@
    "inputHash": "4d7f7565dd592c06b6a09f43cbbf6bd306e5ade67d7a4ac04f16338b832b548c",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:09:29+01:00",
+   "checkedAt": "2027-01-01T03:02:19+01:00",
    "changedAt": "2026-12-30T23:13:37+01:00",
    "read": {
     "whole": "2026-12-30T23:13:37+01:00",
@@ -6355,7 +6355,7 @@
    "inputHash": "b960aff4afe0b4b3c095ded843758a88441d53e0166e499bd489dae976898c00",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:09:29+01:00",
+   "checkedAt": "2027-01-01T03:02:19+01:00",
    "changedAt": "2026-12-30T23:13:37+01:00",
    "read": {
     "whole": "2026-12-30T23:13:37+01:00",
@@ -7113,7 +7113,7 @@
    "inputHash": "696e51f92210ce64820ceafe4ed5692954f4f1abbea4420aba37eeef7a22b3dc",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:09:29+01:00",
+   "checkedAt": "2027-01-01T03:02:19+01:00",
    "changedAt": "2026-12-31T09:55:34+01:00",
    "read": {
     "whole": "2026-12-30T23:13:37+01:00",
@@ -8197,18 +8197,52 @@
        }
       ]
      }
+    },
+    {
+     "providerId": "asg-bildungsforum",
+     "venueId": "asg-bildungsforum-rath",
+     "title": "Babycafé für junge Mütter mit Babys (Rath, Mi 15:00)",
+     "summary": "Offener Treff für junge Mütter mit ihren Babys, mit Beratung zu Stillen, Schlafen und Rhythmus. Austausch untereinander ist ausdrücklich erwünscht.",
+     "category": "treffs-cafes",
+     "topics": [
+      "elterncafe",
+      "muetter"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "0,00 €",
+     "url": "https://www.asg-bildungsforum.de/kurse/familie/elterncafes-offene-treffs/kurs/Babycaf-Offener-Treff-fuer-junge-Muetter-mit-ihren-Babys/2702613005",
+     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/elterncafes-offene-treffs",
+     "availability": {
+      "status": "frei",
+      "note": "Freie Plätze verfügbar"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "15:00",
+      "end": "16:30",
+      "from": "2027-09-01",
+      "until": "2027-12-15",
+      "count": 16,
+      "skipHolidays": false
+     }
     }
    ],
-   "inputHash": "d438fced43156d139310c962c676d37f5c8f667b54e73316d5d64bd99da15649",
+   "inputHash": "ecc9bcbf4dc6e43d34a7385398f5f1c68f051863ed7f7534adc1b2a972d77349",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:09:29+01:00",
-   "changedAt": "2026-12-30T23:13:37+01:00",
+   "checkedAt": "2027-01-01T03:02:19+01:00",
+   "changedAt": "2027-01-01T03:02:19+01:00",
    "read": {
     "whole": "2026-12-30T23:13:37+01:00",
+    "until": "2028-01-01",
     "excerpt": "b16a66cd85ba12dd",
-    "lines": "eOQ4yHwB7KFTUOBeO6dM3b7v4E0kxSnKknuyRzJP4SFyIbmEFyIbmEmdMokrRzJP4SFyIbmEyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGthaBXp8KWpRMjBJLc_TbPMoAw6FUCTGjo37TzU69jWTxYmOCrvt2oGth-yf53hWpRMjBJLc_Tb1R1-n4GA3HoFNkH7WWcsrCmaYmOCrvt2oGth-yf53hWpRMjBJLc_TbD49jeaGA3HoFNkH7WWtRZIXWYmOCrvt2oGthZsGcrKPSqbxptGKjsko5UNjxKYtt7FTf4-Jkz8ivJGYmOCrvt2oGthad3qJV9tMBMpAjHyEob95VUpk2WZEqpY2xIsFuZhHldJ8DN6wJkfblMMBnC39tMBMpAjHyEoq3ugtNVuCj0Jn4pmNYfbkKCKcfZF1HYmOCrvt2oGthEYJHFg9tMBMpAjHyEoWXeR8G7K8G-6LwzWToFZ1GI8SAqgYJexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnJHoWFpwB7KFTUOBeO6dM3b7v4E0kxSnKknuyRzJP4SFyIbmERzJP4SFyIbmEFyIbmEmdMokrRzJP4SFyIbmEyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGthMMBnC3WZQzAiDTBkKBPMoAw6VuCj0JvUMQtlLxK0c7cfZF1HYmOCrvt2oGth3zOV-YWZQzAiDTBkKBtjEBuVrd4SUSFRQGI74wnzL_cfZF1HYmOCrvt2oGthDtqZU0PSqbxpIl6V2jHnnLsUUOrxE3sBK3Bgx9fFhAYmOCrvt2oGthzp90p3WZQzAivkdNisWXeR8Grd4SUSoQQ2C7JMhQIgcfZF1HYmOCrvt2oGthGZH0WBWpRMjBgzsgyEAKeyRXn3tv3Aqk3AsnnR8DFpYmOCrvt2oGthZsGcrKPSqbxpgCq8Qeo5UNjxSpvAueTf4-Jk3b9S8RYmOCrvt2oGthMMBnC39tMBMprKRcJcq3ugtNSpvAuen4pmNYxloIoxcfZF1Hj3Q7WiexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnhPzELTwB7KFTUOBeO6dM3b7v4E0kxSnKknuyRzJP4SFyIbmERzJP4SFyIbmEFyIbmEmdMokrRzJP4SFyIbmEyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGthDtqZU0PSqbxp1txjdL1R1-n4UOrxE3BGM49Z5HmA6nYmOCrvt2oGthDtqZU0PSqbxpS_6QzR1R1-n4UOrxE3o6EXJ1Gm7gufYmOCrvt2oGthMMBnC39tMBMpTPZXzgq3ugtNFUCTGjn4pmNYLvP_sXcfZF1HYmOCrvt2oGthMMBnC3WZQzAiLnbKkKPMoAw6FUCTGjvUMQtlqqTpsecfZF1HCKgb5-exGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
-    "days": "24,33,42,51,60,69,79,125,135,145,154,164,173,182,229,238,247,257",
+    "lines": "eOQ4yHwB7KFTUOBeO6dM3b7v4E0kxSnKknuyRzJP4SFyIbmEFyIbmEmdMokrRzJP4SFyIbmEyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGthaBXp8KWpRMjBJLc_TbPMoAw6FUCTGjo37TzU69jWTxYmOCrvt2oGth-yf53hWpRMjBJLc_Tb1R1-n4GA3HoFNkH7WWcsrCmaYmOCrvt2oGth-yf53hWpRMjBJLc_TbD49jeaGA3HoFNkH7WWtRZIXWYmOCrvt2oGthZsGcrKPSqbxptGKjsko5UNjxKYtt7FTf4-Jkz8ivJGYmOCrvt2oGthad3qJV9tMBMpAjHyEob95VUpk2WZEqpY2xIsFuZhHldJ8DN6wJkfblMMBnC39tMBMpAjHyEoq3ugtNVuCj0Jn4pmNYfbkKCKcfZF1HYmOCrvt2oGthEYJHFg9tMBMpAjHyEoWXeR8G7K8G-6LwzWToFZ1GI8SAqgYJexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnJHoWFpwB7KFTUOBeO6dM3b7v4E0kxSnKknuyRzJP4SFyIbmERzJP4SFyIbmEFyIbmEmdMokrRzJP4SFyIbmEyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGthMMBnC3WZQzAiDTBkKBPMoAw6VuCj0JvUMQtlLxK0c7cfZF1HYmOCrvt2oGth3zOV-YWZQzAiDTBkKBtjEBuVrd4SUSFRQGI74wnzL_cfZF1HYmOCrvt2oGthDtqZU0PSqbxpIl6V2jHnnLsUUOrxE3sBK3Bgx9fFhAYmOCrvt2oGthzp90p3WZQzAivkdNisWXeR8Grd4SUSoQQ2C7JMhQIgcfZF1HYmOCrvt2oGthGZH0WBWpRMjBgzsgyEAKeyRXn3tv3Aqk3AsnnR8DFpYmOCrvt2oGthZsGcrKPSqbxpgCq8Qeo5UNjxSpvAueTf4-Jk3b9S8RYmOCrvt2oGthMMBnC39tMBMprKRcJcq3ugtNSpvAuen4pmNYxloIoxcfZF1Hj3Q7WiexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnhPzELTwB7KFTUOBeO6dM3b7v4E0kxSnKknuyRzJP4SFyIbmERzJP4SFyIbmEFyIbmEmdMokrRzJP4SFyIbmEyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGthDtqZU0PSqbxp1txjdL1R1-n4UOrxE3BGM49Z5HmA6nYmOCrvt2oGthDtqZU0PSqbxpS_6QzR1R1-n4UOrxE3o6EXJ1Gm7gufYmOCrvt2oGth7ao3Fn9tMBMpobwIWBHnnLsUQFwyzeLwzWToXXV1HOcfZF1HYmOCrvt2oGthMMBnC39tMBMpTPZXzgq3ugtNFUCTGjn4pmNYLvP_sXcfZF1HYmOCrvt2oGthMMBnC3WZQzAiLnbKkKPMoAw6FUCTGjvUMQtlqqTpsecfZF1HCKgb5-exGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
+    "days": "24,33,42,51,60,69,79,125,135,145,154,164,173,182,229,238,247,257,267",
     "at": [
      "30-38",
      "39-47",
@@ -8220,9 +8254,10 @@
      "161-169",
      "170-178",
      "179-188",
-     "244-253",
-     "254-263",
-     "21-29"
+     "255-263",
+     "264-273",
+     "21-29",
+     "245-254"
     ],
     "other": {
      "ab-3": "142-150,226-243",
@@ -8246,11 +8281,12 @@
      "https://www.asg-bildungsforum.de/kurse/familie/elterncafes-offene-treffs/kurs/Elternstart-NRW-Offener-Spieltreff-fuer-Eltern-und-Babys-im-1-Lebensjahr/2702622220": "LYH-b_yZ",
      "https://www.asg-bildungsforum.de/kurse/familie/elterncafes-offene-treffs/kurs/Fuer-Eltern-Lesefreude-von-Anfang-an-Wahrnehmung-und-Motorik-als-Grundlage/2702612002": "2YHQ8juj",
      "https://www.asg-bildungsforum.de/kurse/familie/elterncafes-offene-treffs/kurs/Fuer-Eltern-Lesefreude-von-Anfang-an-Wahrnehmung-und-Motorik-als-Grundlage/2702611015": "QocbwcN4",
+     "https://www.asg-bildungsforum.de/kurse/familie/elterncafes-offene-treffs/kurs/Babycaf-Offener-Treff-fuer-junge-Muetter-mit-ihren-Babys/2702613005": "tSvPhtsM",
      "https://www.asg-bildungsforum.de/kurse/familie/elterncafes-offene-treffs/kurs/Elternstart-NRW-Offener-Spieltreff-fuer-Eltern-und-Babys-im-1-Lebensjahr/2702623220": "us_RYjTF",
      "https://www.asg-bildungsforum.de/kurse/familie/elterncafes-offene-treffs/kurs/Elternstart-NRW-Offener-Spieltreff-fuer-Eltern-und-Babys-im-1-Lebensjahr/2702623224": "afm6jeLP"
     }
    },
-   "partsHash": "896d9f027dc96aff2fa416bad1ed416f9d0959627be7c2399f6b144e4bca3434",
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
    "list": {
     "pages": 3
    }
@@ -8353,5 +8389,457 @@
    "since": "2026-12-29",
    "foundOn": "2026-12-29"
   }
- ]
+ ],
+ "added": {
+  "bipmyrfp": {
+   "age": {
+    "value": {
+     "minMonths": 3,
+     "maxMonths": 12
+    },
+    "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/Elternstart-NRW-Offener-Spieltreff-fuer-Eltern-und-Babys-im-1-Lebensjahr/2702622220",
+    "keys": [
+     "KkYhaG",
+     "c_6cTg"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T03:20:08+01:00"
+   }
+  },
+  "9fxcju9x": {
+   "places": {
+    "value": "frei",
+    "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
+    "keys": [
+     "YmOCrvt2oGthZsGcrKPSqbxpgCq8Qe"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T03:20:08+01:00"
+   }
+  },
+  "lh0fuz84": {
+   "price": {
+    "value": {
+     "price": "5,00 € (Geschwistergebühr 5,00 €)"
+    },
+    "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Familienaktion-Im-Dschungel-ist-was-los-von-2-bis-3-Jahren/2702622328",
+    "keys": [
+     "Wu5Ayh",
+     "CFblvo"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T03:20:08+01:00"
+   },
+   "age": {
+    "value": {
+     "minMonths": 24,
+     "maxMonths": 36
+    },
+    "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Familienaktion-Im-Dschungel-ist-was-los-von-2-bis-3-Jahren/2702622328",
+    "keys": [
+     "vDEBWG"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T03:20:08+01:00"
+   }
+  },
+  "m66tx4xd": {
+   "price": {
+    "value": {
+     "price": "5,00 € (Geschwistergebühr 5,00 €)"
+    },
+    "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Familienaktion-Fuego-sucht-sein-Feuer-Fuer-Eltern-und-Kinder-von-25-4-Jahren/2702622327",
+    "keys": [
+     "PzEgKfoRBMbL",
+     "CFblvoDzN5c8"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T03:20:08+01:00"
+   }
+  },
+  "frz2z87s": {
+   "age": {
+    "value": {
+     "minMonths": 24,
+     "maxMonths": 36
+    },
+    "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Bewegung-und-Spiel-Fuer-Eltern-und-Kinder-von-2-bis-4-Jahren/2702621001",
+    "keys": [
+     "u5HUhZ",
+     "Qf1GjE",
+     "55JwR9GJyiBScxYQQv"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T03:20:08+01:00"
+   }
+  },
+  "1vn5xic2": {
+   "price": {
+    "value": {
+     "price": "120,00 € (Geschwistergebühr 60,00 €)"
+    },
+    "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-fuer-Eltern-und-Kinder-von-15-bis-25-Jahren/2702622020",
+    "keys": [
+     "j9uAETM7ndGv",
+     "QTw7VBZBA0gu"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T03:20:08+01:00"
+   },
+   "age": {
+    "value": {
+     "minMonths": 18,
+     "maxMonths": 30
+    },
+    "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-fuer-Eltern-und-Kinder-von-15-bis-25-Jahren/2702622020",
+    "keys": [
+     "8ENy2c",
+     "j9uAETM7ndGv"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T03:20:08+01:00"
+   }
+  },
+  "3w9ju56w": {
+   "price": {
+    "value": {
+     "price": "112,00 € (Geschwisterkind 56,00 €)"
+    },
+    "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Turnwichtel-von-1-bis-3-Jahren/2702622018",
+    "keys": [
+     "34aXqEdojcr0",
+     "nUkYyd4FrENJ"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T03:20:08+01:00"
+   }
+  },
+  "0lc3l9xm": {
+   "age": {
+    "value": {
+     "minMonths": 12,
+     "maxMonths": 36
+    },
+    "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Turnwichtel-von-1-bis-3-Jahren/2702621018",
+    "keys": [
+     "Wsf6e0",
+     "_--fKo",
+     "55JwR9GJyiBSdojcr0"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T03:20:08+01:00"
+   }
+  },
+  "dz547nap": {
+   "age": {
+    "value": {
+     "minMonths": 12,
+     "maxMonths": 36
+    },
+    "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Turnwichtel-von-1-bis-3-Jahren/2702621019",
+    "keys": [
+     "Wsf6e0",
+     "_--fKo",
+     "55JwR9GJyiBSrWs-Tl"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T03:20:08+01:00"
+   }
+  },
+  "5zsws60n": {
+   "price": {
+    "value": {
+     "price": "10,00 €"
+    },
+    "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Bewegungsworkshop-Freddy-das-Feuerwehrauto/2702621307",
+    "keys": [
+     "eu6vkKBTwu41",
+     "wf_orp"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T03:20:08+01:00"
+   },
+   "age": {
+    "value": {
+     "minMonths": 24,
+     "maxMonths": 36
+    },
+    "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Bewegungsworkshop-Freddy-das-Feuerwehrauto/2702621307",
+    "keys": [
+     "vDEBWG",
+     "eu6vkKBTwu41"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T03:20:08+01:00"
+   }
+  },
+  "xodbyjd1": {
+   "price": {
+    "value": {
+     "price": "100,00 € (Geschwisterkind 50,00 €)"
+    },
+    "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-von-15-bis-25-Jahren/2702622016",
+    "keys": [
+     "rM_tvScxYQQv",
+     "zJM9vmZTGp_1"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T03:20:08+01:00"
+   },
+   "age": {
+    "value": {
+     "minMonths": 18,
+     "maxMonths": 30
+    },
+    "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-von-15-bis-25-Jahren/2702622016",
+    "keys": [
+     "8ENy2c",
+     "rM_tvScxYQQv"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T03:20:08+01:00"
+   }
+  },
+  "gz8yatey": {
+   "price": {
+    "value": {
+     "price": "100,00 € (Geschwisterkind 50,00 €)"
+    },
+    "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-von-15-bis-25-Jahren/2702622017",
+    "keys": [
+     "rM_tvSM7ndGv",
+     "zJM9vmZTGp_1"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T03:20:08+01:00"
+   },
+   "age": {
+    "value": {
+     "minMonths": 18,
+     "maxMonths": 30
+    },
+    "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/Eltern-Kind-Kurs-Tanzen-fuer-Minis-von-15-bis-25-Jahren/2702622017",
+    "keys": [
+     "8ENy2c",
+     "rM_tvSM7ndGv"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T03:20:08+01:00"
+   }
+  }
+ },
+ "asked": {
+  "lsjtqe9w": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "V4sPAye8cM_K"
+   }
+  },
+  "vlkrymfs": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "UcwcCkA_iY-E"
+   }
+  },
+  "bipmyrfp": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "UcwcCkA_iY-E"
+   }
+  },
+  "9fxcju9x": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "UcwcCkA_iY-E"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "UcwcCkA_iY-E"
+   }
+  },
+  "n72jnnnr": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "UcwcCkA_iY-E"
+   }
+  },
+  "lh0fuz84": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "ECg0VtunZ88A"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "ECg0VtunZ88A"
+   }
+  },
+  "m66tx4xd": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "ECg0VtunZ88A"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "ECg0VtunZ88A"
+   }
+  },
+  "frz2z87s": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "ECg0VtunZ88A"
+   }
+  },
+  "1vn5xic2": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "ECg0VtunZ88A"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "ECg0VtunZ88A"
+   }
+  },
+  "3w9ju56w": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "ECg0VtunZ88A"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "ECg0VtunZ88A"
+   }
+  },
+  "0lc3l9xm": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "ECg0VtunZ88A"
+   }
+  },
+  "j7ipfs0k": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "ECg0VtunZ88A"
+   }
+  },
+  "dz547nap": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "ECg0VtunZ88A"
+   }
+  },
+  "5zsws60n": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "ECg0VtunZ88A"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "ECg0VtunZ88A"
+   }
+  },
+  "pyfkwonf": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "ECg0VtunZ88A"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "ECg0VtunZ88A"
+   }
+  },
+  "sy6g3koi": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "ECg0VtunZ88A"
+   }
+  },
+  "h3z18ajb": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "ECg0VtunZ88A"
+   }
+  },
+  "lz89dlrz": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "ECg0VtunZ88A"
+   }
+  },
+  "76pvyugi": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "ECg0VtunZ88A"
+   }
+  },
+  "cgrz11tc": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "ECg0VtunZ88A"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "ECg0VtunZ88A"
+   }
+  },
+  "u6paowxj": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "ECg0VtunZ88A"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "ECg0VtunZ88A"
+   }
+  },
+  "q9cj2qyl": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "ECg0VtunZ88A"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "ECg0VtunZ88A"
+   }
+  },
+  "8w6d800t": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "ECg0VtunZ88A"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "ECg0VtunZ88A"
+   }
+  },
+  "1qdkonsi": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "ECg0VtunZ88A"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "ECg0VtunZ88A"
+   }
+  },
+  "xodbyjd1": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "ECg0VtunZ88A"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "ECg0VtunZ88A"
+   }
+  },
+  "gz8yatey": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "ECg0VtunZ88A"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "ECg0VtunZ88A"
+   }
+  }
+ }
 }

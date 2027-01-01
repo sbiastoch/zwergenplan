@@ -38,29 +38,364 @@
        }
       ]
      }
+    },
+    {
+     "providerId": "schauspielhaus-junges-schauspiel",
+     "venueId": "schauspielhaus-junges-schauspiel",
+     "title": "ZUSAMMEN.BAUEN – Theaterstück ab 2 Jahren",
+     "summary": "Theaterstück für Kinder ab 2 Jahren im Central 2 des Schauspielhauses. Vor der Premiere gibt es eine Voraufführung.",
+     "category": "buehne",
+     "topics": [
+      "theater"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.dhaus.de/programm/spielplan/junges-schauspiel/",
+     "sourceUrl": "https://www.dhaus.de/programm/spielplan/junges-schauspiel/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Premiere 28.02. ausverkauft; Karten für 27.02. im Ticketshop"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-27T16:00"
+       },
+       {
+        "start": "2027-02-28T16:00"
+       }
+      ]
+     }
     }
    ],
-   "inputHash": "7191d7e7b08690fae4e69d8ddf2bdeb394e96d1ff8aa096276dc767448b231ae",
+   "inputHash": "517e3f6607dfe8983c10af19f0d7daf9e5c62925f5ec0cc53c68515563c132e6",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:09:29+01:00",
-   "changedAt": "2026-12-29T04:50:57+01:00",
+   "checkedAt": "2027-01-01T06:20:12+01:00",
+   "changedAt": "2027-01-01T03:02:19+01:00",
    "read": {
     "whole": "2026-12-29T04:50:57+01:00",
-    "until": "2027-12-31",
+    "until": "2028-01-01",
     "excerpt": "0ba26b1465f9a27b",
-    "lines": "ZZFXYkwB7KFT02hBfENkE_57Y44kn0MPslkSzCwSreUhD6Xm5Z6Z2TcWpEHV6pHilUpqr4AsEZsrtyuUpJ3TbVf1WeAgDw0HBhNhscZPzOOozCwSreqkwGzwZPzOOooGrOldAz8NC01r0h7NFkdr7wK4GbrG0rlo9pDk0sljcmLST6pmINKihPQfNLc4_ERmIn8dIUAGDnrdzCwSreJk69BRqRvrKR0vpOOSGRlHI2fkqF36kTWILTS9fdF14-FEp1dC0lfXhqxNZ2Sv5uoV13tr0ICPJxiHPznVw0CPJxiHPznVw09nqxCtjeCzxHjeCzxHYktgxYk424yfqVPwmhC476WjbNW25RyXVQzoqs2DS1GbEAq3MjeDvpNRSs9hSkTcFTT8grJqa1HUMdP9ujXwhSeoke5in6ZZsX720ZRSNUDxTslZn8lADxsh9co490b0tmEheF8-x-U1-jDXwjVgaet6Voc8X5xKsIZwZxzZWeGXBtNRNaqmYktgxY6x4z6Kk424yfqVPwmhC476WjCPJxiHPznVw0CPJxiHPznVw09nqxCtjeCzxHjeCzxHWeGXBtNRNaqmYktgxY6x4z6Kk424yfqVPwmhC476WjbNW25RyXVQzoqs2DS1GbEAq3MjeDvpNRSs9hSkTcFTT8grJqa1HUMdP9ujXwhSeoke5in6ZZsX720ZRSNUDxTslZn8lADxsh9co490b0tmEheF8-x-U1-jDXwjVgaet6Voc8X5xKsIZwZxzZWeGXBtNRNaqmYktgxY6x4z6KCPJxiHPznVw0CPJxiHPznVw09nqxCtjeCzxHjeCzxHk424yfqVPwmhC476WjbNW25RyXVQzoqs2DS1GbEAq3MjeDvpNRSs9hSkTcFTT8grJqa1HUMdP9ujXwhSeoke5in6ZZsX720ZRSNUDxTslZn8lADxsh9co490b0tmEheF8-x-U1-jDXwjVgaet6Voc8X5xKsIZwZxzZWeGXBtCPJxiHPznVw0CPJxiHPznVw09nqxCtjeCzxHjeCzxHk424yfqVPwmhC476WjbNW25RyXVQzoqs2DS1GbEAq3MjeDvpNRSs9hSkTcFTT8grJqa1HUMdP9ujXwhSeoke5in6ZZsX720ZRSNUDxTslZn8lADxsh9co490b0tmEheF8-x-U1-jDXwjVgaet6Voc8X5xKsIZwZxzZWeGXBtNRNaqmYktgxY6x4z6Kk424yfqVPwmhC476WjbNW25RCPJxiHPznVw0CPJxiHPznVw09nqxCtjeCzxHjeCzxHNRNaqmYktgxY6x4z6Kk424yfqVPwmhC476WjbNW25RyXVQzoqs2DS1GbEAq3MjeDvpNRSs9hSkTcFTT8grJqa1HUMdP9ujXwhSeoke5in6ZZsX720ZRSNUDxTslZn8lADxsh9co490b0tmEheF8-x-U1-jDXwjVgaet6Voc8X5xKsIZwZxzZWeGXBtNRNaqmYktgxYk424yfqVPwmhCPJxiHPznVw0CPJxiHPznVw09nqxCtjeCzxHjeCzxHX5xKsIZwZxzZWeGXBtNRNaqmYktgxYk424yfqVPwmhC476WjbNW25RyXVQzoqs2DS1GbEAq3MjeDvpNRSs9hSkTcFTT8grJqa1HUMdP9ujXwhSeoke5in6ZZsX720ZRSNUDxTslZn8lADxsh9co490b0tmEheF8-x-U1-jDXwjVgaet6Voc8X5xKsIZwZxzZWeGXBtNRNaqmYktgxY6x4z6Kk424yfqVPwmhC476WjbNW25RyXVQzoqs2DS1PE_kKiwGcmtg8mX6hM4oEruVMAlOC-TQslrIJYC4nnqcvtgKc5ISpQQ85gIryKqCyBDpoa6j3hl6heC_-PBQHZ8JgYqkwGzwZPzOOo5czJrRkgPeHVp9KJ3dwGcmtg8mX6hM4oEruVMAlOC-TQslrIjAQYFZqcvtgKc5ISpQQ85gIryKqCyBDpoa6j3hl6heC_-PBQHZ8JgYqkwGzwZPzOOowltfCR5czJrRkgPeHVqdQnlim2SlO-wGcmtg8mX6hM4oEruVqVHvx5dhkU6Y5vvR0nqcvtgKc5ISpQQ85gIryKqCyBDpoa6j3hl6heC_-PBQHZ8JgYqkwGzwZPzOOojgg_05u3Y1JJ5czJrRkgPeHVp9KJ3dwGcmtg8mX6hM4oEruV-x3xok8rSx6L8ckUDIZcFROBbUbAAT6Y20NygwI7YTQ85gIr_dJfOChWzJnYZm8O3ii7Fubkr3peeTZPzOOojgg_05Wrt4udJk69BRkgPeHVqdQnliwGcmtg8mX6hM4oEruV2PM6E62k67fwJ3iN-t-wrFoFaMjW7ZQ85gIrLe9T6ihWzJnY2OErB0C_-PBQblAjPVZPzOOojgg_05mkj0iUkgPeHVqdQnliwGcmtg8mX6hM4oEruV2PM6E62k67fwkzfaNlZHsu15SsEv7oWLsVToZPzOOokgPeHVOwnu0ewGcmtg8mX6hM4oEruV7tj5AW5uy4lvHIElpl-wrFoFaMjW7ZQ85gIrLe9T6ihWzJnY2OErB0C_-PBQblAjPVZPzOOomkj0iUkgPeHVmNfKPuwGcmtg8mX6hM4oEruVqVHvx5MqR96kJYC4nnZcFROBDOn-KhQ85gIrDd1zvKhWzJnYAbPFsQC_-PBQVSR1FlZPzOOojgg_05VERzmOweP0c9kgPeHVqdQnliwGcmtg8mX6hM4oEruV-x3xokC8MAr17SBcg1qcvtgKc5ISpQQ85gIryKqCyBDpoa6j3hl6heC_-PBQHZ8JgYqkwGzwZPzOOojgg_055czJrRkgPeHVp9KJ3dwGcmtg8mX6hM4oEruV-x3xokC8MAr1wr4lDKqcvtgKc5ISpQQ85gIryKqCyBDpoa6j3hl6heC_-PBQHZ8JgYqkwGzwZPzOOojgg_055czJrRkgPeHVp9KJ3dwGcmtg8mX6hM4oEruV0j6Gfj1fRl9iR6CX9MqcvtgKc5ISpQQ85gIryKqCyBDpoa6j3hl6heC_-PBQHZ8JgYqkwGzwZPzOOo5czJrRkgPeHVqdQnliwGcmtg8mX6hM4oEruV0j6Gfj1fRl9iiaRypRqcvtgKc5ISpQQ85gIryKqCyBDpoa6j3hl6heC_-PBQHZ8JgYqkwGzwZPzOOo5czJrRkgPeHVqdQnliwGcmtg8mX6hM4oEruVFqtyh02OqImjBXcbUeZcFROBDOn-KhQ85gIrDd1zvKhWzJnYAbPFsQC_-PBQVSR1FlZPzOOoVERzmOweP0c9kgPeHVmNfKPuwGcmtg8mX6hM4oEruVFqtyh02OqImjJ7Ryhe-wrFoFaMjW7ZQ85gIrLe9T6ihWzJnY2OErB0C_-PBQblAjPVZPzOOomkj0iUkgPeHVmNfKPuwGcmtg8mX6hM4oEruV2PM6E628IPhwkzfaNlZHsu15SsEv7oWLsVToZPzOOokgPeHVOwnu0ewGcmtg8mX6hM4oEruV2PM6E628IPhwk_qlRvZcFROBLeOAe1LDDGQ1C85rIShTzXBZQ85gIr5ngxekhWzJnYRpY_y6C_-PBQhLpRMaZPzOOo9SUPNT23v030kgPeHVmNfKPuwGcmtg8mX6hM4oEruVMAlOC-IcfHR-G6Gg4HZcFROBLeOAe1LDDGQ1C85rIShTzXBZQ85gIr5ngxekhWzJnYRpY_y6C_-PBQhLpRMaZPzOOo9SUPNTkgPeHVp9KJ3dwGcmtg8mX6hM4oEruVMAlOC-IcfHR-p1WI1V-wrFoFqO3p2vQ85gIrrscPxF6Y20NyzmRJk7C_-PBQQOm4GbZPzOOoHo4KZSkgPeHVmNfKPuwGcmtg8mX6hM4oEruV7tj5AWs4iA0wp1WI1V-wrFoFqO3p2vQ85gIrrscPxF6Y20NyzmRJk7C_-PBQQOm4GbZPzOOoHo4KZSkgPeHVqdQnliwGcmtg8mX6hM4oEruV-x3xok2iy2zBJiIuoB-wrFoFqO3p2vQ85gIrrscPxF6Y20NyzmRJk7C_-PBQQOm4GbZPzOOoHo4KZSkgPeHVqdQnliwGcmtg8mX6hM4oEruV0j6GfjBIaG6dIQ83k3ZcFROBbUbAAT6Y20NygwI7YTQ85gIr_dJfOChWzJnYZm8O3ii7Fubkr3peeTZPzOOoASNe-OWrt4udJk69BRkgPeHVmNfKPuwGcmtg8mX6hM4oEruV2PM6E6bzK088NsSo97Ja6tsP1ov9Il-wrFoF6oWK-_G32xnaQ85gIrM4os4fC_-PBQEirmzyZPzOOoLxLe_1njRy5FU30lI7LYhJZXJzSgmHCDzdNSweP0c9kgPeHVqdQnliwGcmtg8mX6hM4oEruV2PM6E6bzK088kzfaNlZHsu15SsEv7oWLsVToZPzOOokgPeHVOwnu0ewGcmtg8mX6hM4oEruVMAlOC-1Orfd_NsSo97Ja6tsP1ov9Il-wrFoF6oWK-_G32xnaQ85gIrM4os4fC_-PBQEirmzyZPzOOoLxLe_1njRy5FU30lI7LYhJZXJzSgmHASNe-OCDzdNSweP0c9kgPeHVp9KJ3dwGcmtg8mX6hM4oEruVMAlOC-1Orfd_k_qlRv-wrFoFqD05z51RAj6cZPzOOokgPeHVOwnu0ewGcmtg8mX6hM4oEruV-x3xokQOm-VyJ3iN-t-wrFoFaMjW7ZQ85gIrLe9T6ihWzJnY2OErB0C_-PBQblAjPVZPzOOojgg_05mkj0iUkgPeHVp9KJ3dwGcmtg8mX6hM4oEruV0j6GfjIh5IzVHIElpl-wrFoFaMjW7ZQ85gIrLe9T6ihWzJnY2OErB0C_-PBQblAjPVZPzOOomkj0iUkgPeHVmNfKPuwGcmtg8mX6hM4oEruVFqtyh0J_kD-PHIElplZcFROBi2owYmQ85gIrqAeSrBhWzJnYmUPDOgC_-PBQqAeSrBZPzOOoKQUXX5kgPeHVmNfKPuwGcmtg8mX6hM4oEruV2PM6E6TjptgWkzfaNlZHsu15SsEv7oWLsVToZPzOOokgPeHVaCvvVNwGcmtg8mX6hM4oEruV2PM6E6TjptgWqGyb55-wrFoFPUqP7IQ85gIrqhsrwMiAYIVeETr5eUuIMsfDQ85gIr2Hg_hDC_-PBQ0hsa2DZPzOOoHo4KZSkgPeHVmNfKPuwGcmtg8mX6hM4oEruVMAlOC-Ay8ohCHIElplZcFROBi2owYmQ85gIrqAeSrBhWzJnYmUPDOgC_-PBQqAeSrBZPzOOoASNe-OKQUXX5kgPeHVmNfKPuwGcmtg8mX6hM4oEruVMAlOC-Ay8ohCp1WI1V-wrFoFPUqP7IQ85gIrqhsrwMiAYIVeETr5eUuIMsfDQ85gIr2Hg_hDC_-PBQ0hsa2DZPzOOoHo4KZS23v030kgPeHVqdQnliwGcmtg8mX6hM4oEruVqVHvx5NG4119qGyb55-wrFoFrK_H5NQ85gIr2w9iWh2UGjbbaEF2tYC_-PBQ2w9iWhZPzOOo9SUPNTkgPeHVmNfKPuwGcmtg8mX6hM4oEruV-x3xokvZgN147SBcg1qcvtgKc5ISpQQ85gIryKqCyBDpoa6j3hl6heC_-PBQHZ8JgYqkwGzwZPzOOojgg_055czJrRkgPeHVp9KJ3dwGcmtg8mX6hM4oEruV-x3xokvZgN14wr4lDKqcvtgKc5ISpQQ85gIryKqCyBDpoa6j3hl6heC_-PBQHZ8JgYqkwGzwZPzOOo3HNiDPwe5_64jgg_055czJrRkgPeHVp9KJ3dwGcmtg8mX6hM4oEruV-x3xokvZgN14X7eoqf5bXsHp09RY4yXUu86OZPzOOokgPeHVmNfKPuSUx7d7",
-    "days": "304,323,344,365,387,406,418,436,456,476,496,515,534,553,571,583,605,626,644,662,680,702,727,739,765,777,796,814,832,844,865,884,906,924,944,966",
+    "lines": "ZZFXYkwB7KFT02hBfENkE_57Y44kn0MPslkSzCwSreUhD6Xm5Z6Z2TcWpEHV6pHilUpqr4AsEZsrtyuUpJ3TbVf1WeAgDw0HBhNhscZPzOOozCwSreqkwGzwZPzOOooGrOldAz8NC01r0h7NFkdr7wK4GbrG0rlo9pDk0sljcmLST6pmINKihPQfNLc4_ERmIn8dIUAGDnrdzCwSreJk69BRqRvrKR0vpOOSGRlHI2fkqF36kTWILT4-FEp1dC0lfXhqxNZ2Sv5uoV13tr0ICPJxiHPznVw0CPJxiHPznVw09nqxCtjeCzxHjeCzxHWeGXBtNRNaqmYktgxY6x4z6Kk424yfqVPwmhC476WjbNW25RyXVQzoqs2DS1GbEAq3MjeDvpNRSs9hSkTcFTT8grJqa1HUMdP9ujXwhSeoke5in6ZZsX720ZRSNUDxTslZn8lADxsh9co490b0tmEheF8-x-U1-jDXwjVgaet6Voc8X5xKsIZwZxzZWeGXBtNRNaqmYktgxY6x4z6KCPJxiHPznVw0CPJxiHPznVw09nqxCtjeCzxHjeCzxHk424yfqVPwmhC476WjbNW25RyXVQzoqs2DS1GbEAq3MjeDvpNRSs9hSkTcFTT8grJqa1HUMdP9ujXwhSeoke5in6ZZsX720ZRSNUDxTslZn8lADxsh9co490b0tmEheF8-x-U1-jDXwjVgaet6Voc8X5xKsIZwZxzZWeGXBtCPJxiHPznVw0CPJxiHPznVw09nqxCtjeCzxHjeCzxHk424yfqVPwmhC476WjbNW25RyXVQzoqs2DS1GbEAq3MjeDvpNRSs9hSkTcFTT8grJqa1HUMdP9ujXwhSeoke5in6ZZsX720ZRSNUDxTslZn8lADxsh9co490b0tmEheF8-x-U1-jDXwjVgaet6Voc8X5xKsIZwZxzZWeGXBtNRNaqmYktgxY6x4z6Kk424yfqVPwmhC476WjbNW25RCPJxiHPznVw0CPJxiHPznVw09nqxCtjeCzxHjeCzxHNRNaqmYktgxY6x4z6Kk424yfqVPwmhC476WjbNW25RyXVQzoqs2DS1GbEAq3MjeDvpNRSs9hSkTcFTT8grJqa1HUMdP9ujXwhSeoke5in6ZZsX720ZRSNUDxTslZn8lADxsh9co490b0tmEheF8-x-U1-jDXwjVgaet6Voc8X5xKsIZwZxzZWeGXBtNRNaqmYktgxYk424yfqVPwmhCPJxiHPznVw0CPJxiHPznVw09nqxCtjeCzxHjeCzxHX5xKsIZwZxzZWeGXBtNRNaqmYktgxYk424yfqVPwmhC476WjbNW25RyXVQzoqs2DS1GbEAq3MjeDvpNRSs9hSkTcFTT8grJqa1HUMdP9ujXwhSeoke5in6ZZsX720ZRSNUDxTslZn8lADxsh9co490b0tmEheF8-x-U1-jDXwjVgaet6Voc8X5xKsIZwZxzZWeGXBtNRNaqmYktgxY6x4z6Kk424yfqVPwmhC476WjbNW25RyXVQzoqs2DS1m2SlO-wGcmtg8mX6hM4oEruVqVHvx5dhkU6Y5vvR0nqcvtgKc5ISpQQ85gIryKqCyBDpoa6j3hl6heC_-PBQHZ8JgYqkwGzwZPzOOojgg_05u3Y1JJ5czJrRkgPeHVqdQnliwGcmtg8mX6hM4oEruV-x3xok8rSx6L8ckUDIZcFROBbUbAAT6Y20NygwI7YTQ85gIr_dJfOChWzJnYZm8O3ii7Fubkr3peeTZPzOOojgg_05Wrt4udJk69BRkgPeHVqdQnliwGcmtg8mX6hM4oEruV2PM6E62k67fwJ3iN-t-wrFoFaMjW7ZQ85gIrLe9T6ihWzJnY2OErB0C_-PBQblAjPVZPzOOojgg_05mkj0iUkgPeHVqdQnliwGcmtg8mX6hM4oEruV2PM6E62k67fwkzfaNlZHsu15SsEv7oWLsVToZPzOOokgPeHVOwnu0ewGcmtg8mX6hM4oEruV7tj5AW5uy4lvHIElpl-wrFoFaMjW7ZQ85gIrLe9T6ihWzJnY2OErB0C_-PBQblAjPVZPzOOomkj0iUkgPeHVmNfKPuwGcmtg8mX6hM4oEruVqVHvx5MqR96kJYC4nnZcFROBDOn-KhQ85gIrDd1zvKhWzJnYAbPFsQC_-PBQVSR1FlZPzOOojgg_05VERzmOweP0c9kgPeHVqdQnliwGcmtg8mX6hM4oEruV-x3xokC8MAr17SBcg1qcvtgKc5ISpQQ85gIryKqCyBDpoa6j3hl6heC_-PBQHZ8JgYqkwGzwZPzOOojgg_055czJrRkgPeHVp9KJ3dwGcmtg8mX6hM4oEruV-x3xokC8MAr1wr4lDKqcvtgKc5ISpQQ85gIryKqCyBDpoa6j3hl6heC_-PBQHZ8JgYqkwGzwZPzOOojgg_055czJrRkgPeHVp9KJ3dwGcmtg8mX6hM4oEruV0j6Gfj1fRl9iR6CX9MqcvtgKc5ISpQQ85gIryKqCyBDpoa6j3hl6heC_-PBQHZ8JgYqkwGzwZPzOOo5czJrRkgPeHVqdQnliwGcmtg8mX6hM4oEruV0j6Gfj1fRl9iiaRypRqcvtgKc5ISpQQ85gIryKqCyBDpoa6j3hl6heC_-PBQHZ8JgYqkwGzwZPzOOo5czJrRkgPeHVqdQnliwGcmtg8mX6hM4oEruVFqtyh02OqImjBXcbUeZcFROBDOn-KhQ85gIrDd1zvKhWzJnYAbPFsQC_-PBQVSR1FlZPzOOoVERzmOweP0c9kgPeHVmNfKPuwGcmtg8mX6hM4oEruVFqtyh02OqImjJ7Ryhe-wrFoFaMjW7ZQ85gIrLe9T6ihWzJnY2OErB0C_-PBQblAjPVZPzOOomkj0iUkgPeHVmNfKPuwGcmtg8mX6hM4oEruV2PM6E628IPhwkzfaNlZHsu15SsEv7oWLsVToZPzOOokgPeHVOwnu0ewGcmtg8mX6hM4oEruV2PM6E628IPhwk_qlRvZcFROBLeOAe1LDDGQ1C85rIShTzXBZQ85gIr5ngxekhWzJnYRpY_y6C_-PBQhLpRMaZPzOOo9SUPNT23v030kgPeHVmNfKPuwGcmtg8mX6hM4oEruVMAlOC-IcfHR-G6Gg4HZcFROBLeOAe1LDDGQ1C85rIShTzXBZQ85gIr5ngxekhWzJnYRpY_y6C_-PBQhLpRMaZPzOOo9SUPNTkgPeHVp9KJ3dwGcmtg8mX6hM4oEruVMAlOC-IcfHR-p1WI1V-wrFoFqO3p2vQ85gIrrscPxF6Y20NyzmRJk7C_-PBQQOm4GbZPzOOoHo4KZSkgPeHVmNfKPuwGcmtg8mX6hM4oEruV7tj5AWs4iA0wp1WI1V-wrFoFqO3p2vQ85gIrrscPxF6Y20NyzmRJk7C_-PBQQOm4GbZPzOOoHo4KZSkgPeHVqdQnliwGcmtg8mX6hM4oEruV-x3xok2iy2zBJiIuoB-wrFoFqO3p2vQ85gIrrscPxF6Y20NyzmRJk7C_-PBQQOm4GbZPzOOoHo4KZSkgPeHVqdQnliwGcmtg8mX6hM4oEruV0j6GfjBIaG6dIQ83k3ZcFROBbUbAAT6Y20NygwI7YTQ85gIr_dJfOChWzJnYZm8O3ii7Fubkr3peeTZPzOOoASNe-OWrt4udJk69BRkgPeHVmNfKPuwGcmtg8mX6hM4oEruV2PM6E6bzK088NsSo97Ja6tsP1ov9Il-wrFoF6oWK-_G32xnaQ85gIrM4os4fC_-PBQEirmzyZPzOOoLxLe_1njRy5FU30lI7LYhJZXJzSgmHCDzdNSweP0c9kgPeHVqdQnliwGcmtg8mX6hM4oEruV2PM6E6bzK088kzfaNlZHsu15SsEv7oWLsVToZPzOOokgPeHVOwnu0ewGcmtg8mX6hM4oEruVMAlOC-1Orfd_NsSo97Ja6tsP1ov9Il-wrFoF6oWK-_G32xnaQ85gIrM4os4fC_-PBQEirmzyZPzOOoLxLe_1njRy5FU30lI7LYhJZXJzSgmHASNe-OCDzdNSweP0c9kgPeHVp9KJ3dwGcmtg8mX6hM4oEruVMAlOC-1Orfd_k_qlRv-wrFoFqD05z51RAj6cZPzOOokgPeHVOwnu0ewGcmtg8mX6hM4oEruV-x3xokQOm-VyJ3iN-t-wrFoFaMjW7ZQ85gIrLe9T6ihWzJnY2OErB0C_-PBQblAjPVZPzOOojgg_05mkj0iUkgPeHVp9KJ3dwGcmtg8mX6hM4oEruV0j6GfjIh5IzVHIElpl-wrFoFaMjW7ZQ85gIrLe9T6ihWzJnY2OErB0C_-PBQblAjPVZPzOOomkj0iUkgPeHVmNfKPuwGcmtg8mX6hM4oEruVFqtyh0J_kD-PHIElplZcFROBi2owYmQ85gIrqAeSrBhWzJnYmUPDOgC_-PBQqAeSrBZPzOOoKQUXX5kgPeHVmNfKPuwGcmtg8mX6hM4oEruV2PM6E6TjptgWkzfaNlZHsu15SsEv7oWLsVToZPzOOokgPeHVaCvvVNwGcmtg8mX6hM4oEruV2PM6E6TjptgWqGyb55-wrFoFPUqP7IQ85gIrqhsrwMiAYIVeETr5eUuIMsfDQ85gIr2Hg_hDC_-PBQ0hsa2DZPzOOoHo4KZSkgPeHVmNfKPuwGcmtg8mX6hM4oEruVMAlOC-Ay8ohCHIElplZcFROBi2owYmQ85gIrqAeSrBhWzJnYmUPDOgC_-PBQqAeSrBZPzOOoASNe-OKQUXX5kgPeHVmNfKPuwGcmtg8mX6hM4oEruVMAlOC-Ay8ohCp1WI1V-wrFoFPUqP7IQ85gIrqhsrwMiAYIVeETr5eUuIMsfDQ85gIr2Hg_hDC_-PBQ0hsa2DZPzOOoHo4KZS23v030kgPeHVqdQnliwGcmtg8mX6hM4oEruVqVHvx5NG4119qGyb55-wrFoFrK_H5NQ85gIr2w9iWh2UGjbbaEF2tYC_-PBQ2w9iWhZPzOOo9SUPNTkgPeHVmNfKPuwGcmtg8mX6hM4oEruV-x3xokvZgN147SBcg1qcvtgKc5ISpQQ85gIryKqCyBDpoa6j3hl6heC_-PBQHZ8JgYqkwGzwZPzOOojgg_055czJrRkgPeHVp9KJ3dwGcmtg8mX6hM4oEruV-x3xokvZgN14wr4lDKqcvtgKc5ISpQQ85gIryKqCyBDpoa6j3hl6heC_-PBQHZ8JgYqkwGzwZPzOOo3HNiDPwe5_64jgg_055czJrRkgPeHVp9KJ3dwGcmtg8mX6hM4oEruV-x3xokvZgN14X7eoqf5bXsHp09RY4yXUu86OZPzOOokgPeHVmNfKPu8RJDUQwGcmtg8mX6hM4oEruV0j6GfjeXOCq6R6CX9MqcvtgKc5ISpQQ85gIryKqCyBDpoa6j3hl6heC_-PBQHZ8JgYqkwGzwZPzOOo5czJrRkgPeHVp9KJ3dwGcmtg8mX6hM4oEruV0j6GfjeXOCq6p1WI1V-wrFoFrK_H5NQ85gIr2w9iWh2UGjbbaEF2tYC_-PBQ2w9iWhZPzOOo9SUPNTkgPeHVmNfKPuwGcmtg8mX6hM4oEruV0j6GfjeXOCq6iaRypRqcvtgKc5ISpQQ85gIryKqCyBDpoa6j3hl6heC_-PBQHZ8JgYqkwGzwZPzOOo5czJrRkgPeHVqdQnliwGcmtg8mX6hM4oEruVFqtyh0ljS4jWR6CX9MqcvtgKc5ISpQQ85gIryKqCyBDpoa6j3hl6heC_-PBQHZ8JgYqkwGzwZPzOOo5czJrRkgPeHVqdQnliwGcmtg8mX6hM4oEruVFqtyh0ljS4jWp1WI1V-wrFoFrK_H5NQ85gIr2w9iWh2UGjbbaEF2tYC_-PBQ2w9iWhZPzOOo9SUPNTkgPeHVmNfKPuwGcmtg8mX6hM4oEruV2PM6E6ss6fGwkzfaNlZHsu15SsEv7oWLsVToZPzOOokgPeHVoD1OVUwGcmtg8mX6hM4oEruVMAlOC-_gxJi3p1WI1V-wrFoFqO3p2vQ85gIrrscPxF6Y20NyzmRJk7C_-PBQQOm4GbZPzOOoHo4KZSkgPeHVqdQnliwGcmtg8mX6hM4oEruV7tj5AWKdHruOp1WI1V-wrFoFqO3p2vQ85gIrrscPxF6Y20NyzmRJk7C_-PBQQOm4GbZPzOOose_v48Ho4KZSkgPeHVmNfKPuwGcmtg8mX6hM4oEruVqVHvx5rUa6yemP6M4a-wrFoF-8Jk6m-BR5HiZPzOOop1gMyWkgPeHVoD1OVUmNfKPuwGcmtg8mX6hM4oEruV-x3xokHM0j5jJYC4nnZcFROBDOn-KhQ85gIrDd1zvKhWzJnYAbPFsQC_-PBQVSR1FlZPzOOojgg_05VERzmOweP0c9kgPeHVqdQnliwGcmtg8mX6hM4oEruV0j6GfjtWObhjBXcbUeZcFROBDOn-KhQ85gIrDd1zvKhWzJnYAbPFsQC_-PBQVSR1FlZPzOOoVERzmOweP0c9kgPeHVmNfKPuwGcmtg8mX6hM4oEruV2PM6E6SzjCFpHIElpl-wrFoFaMjW7ZQ85gIrLe9T6ihWzJnY2OErB0C_-PBQblAjPVZPzOOomkj0iUkgPeHVqdQnliwGcmtg8mX6hM4oEruV2PM6E6SzjCFpkzfaNlZHsu15SsEv7oWLsVToZPzOOokgPeHVOwnu0ewGcmtg8mX6hM4oEruVMAlOC-keouphHIElpl-wrFoFaMjW7ZQ85gIrLe9T6ihWzJnY2OErB0C_-PBQblAjPVZPzOOomkj0iUkgPeHVmNfKPuwGcmtg8mX6hM4oEruV-x3xok-5jpm7J3iN-t-wrFoFaMjW7ZQ85gIrLe9T6ihWzJnY2OErB0C_-PBQblAjPVZPzOOojgg_05mkj0iUkgPeHVmNfKPuwGcmtg8mX6hM4oEruV0j6GfjB0NtilHIElpl-wrFoFaMjW7ZQ85gIrLe9T6ihWzJnY2OErB0C_-PBQblAjPVZPzOOomkj0iUkgPeHVmNfKPuwGcmtg8mX6hM4oEruVFqtyh0EUeeNsHIElpl-wrFoFaMjW7ZQ85gIrLe9T6ihWzJnY2OErB0C_-PBQblAjPVZPzOOomkj0iUkgPeHVqdQnliwGcmtg8mX6hM4oEruVFqtyh0EUeeNsF-pHJIZcFROBeZMFxy0VKOqQZPzOOofcR9JukgPeHVOwnu0emNfKPuwGcmtg8mX6hM4oEruV2PM6E6agvg4AkzfaNlZHsu15SsEv7oWLsVToZPzOOokgPeHVoD1OVUwGcmtg8mX6hM4oEruVMAlOC-GfUjw7K-enahZHsu15o16dOZZPzOOoxA0bQIJzSgmHkgPeHVoD1OVUwGcmtg8mX6hM4oEruV7tj5AWahfv72kOEGLxZcFROBxv95u9Q85gIrhvIjxYC_-PBQRuGCPdZPzOOowTSTc2JzSgmHDe9szWWrt4udkgPeHVwGcmtg8mX6hM4oEruVqVHvx5pAJcBjXStha4ZcFROBxv95u9Q85gIrhvIjxYC_-PBQRuGCPdZPzOOo8yk5v3Wrt4udkgPeHVmNfKPuwGcmtg8mX6hM4oEruVqVHvx5pAJcBj3AC5RSZHsu15Xu_uvyZPzOOooGrOldhPQfNLkgPeHVmNfKPuwGcmtg8mX6hM4oEruV-x3xokRlSeG4XStha4ZcFROBxv95u9Q85gIrhvIjxYC_-PBQRuGCPdZPzOOolbodrpWrt4udkgPeHVp9KJ3dSUx7d7",
+    "days": "261,282,304,323,335,353,373,393,413,432,451,470,488,500,522,543,561,579,597,619,644,656,682,694,713,731,749,761,782,801,823,841,861,883,896,915,933,952,971,989,1001,1019,1038,1052,1072,1091,1109,1121,1139,1158,1176,1194,1208,1220,1233,1251,1268,1281",
     "at": [
-     "362-383,677-698"
+     "279-300,594-615",
+     "1251-1267,1281-1294"
     ],
     "other": {
-     "ab-3": "20-21,304-317,319-361,384-386,388-397,399-406,412-413,418-430,432-563,565-570,577-578,584-599,601-676,699-713,715-727,733-734,739-750,752-759,761-764,771-772,777-790,792-824,826-831,838-839,845-859,861-974",
-     "ohne-kind": "18,301-303,318,387,398,407-411,414-417,431,564,571-576,579-583,600,714,728-732,735-738,760,773,825,832-837,840-844,860",
-     "kein-kinderangebot": "751,765-770,774-776,791"
+     "ab-3": "20-21,257,261-276,278,301-303,305-323,329-330,332-345,347-369,373-387,389-487,494-495,497-499,501-513,515-539,543-555,557-593,616-644,650-651,653-667,669-682,688-689,694-704,706-707,709-727,731-743,745-748,755-756,758-760,762-774,776-797,802-817,819-988,1001-1037,1052-1108,1121-1193",
+     "ohne-kind": "18,258-260,277,304,324-328,331,346,370-372,388,488-493,496,500,514,540-542,556,645-649,652,668,690-693,708,749-754,757,761,775,798-800,818,1233-1250",
+     "kein-kinderangebot": "683-687,705,728-730,744,801,989-1000,1038-1051,1109-1120,1194-1232,1268-1280"
+    },
+    "doubts": 1
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  },
+  "seite:https://www.dhaus.de/programm/spielplan/2027-03/": {
+   "events": [
+    {
+     "providerId": "schauspielhaus-junges-schauspiel",
+     "venueId": "schauspielhaus-junges-schauspiel",
+     "title": "ZUSAMMEN.BAUEN (Junges Schauspiel, ab 2 Jahren)",
+     "summary": "Theaterstück des Jungen Schauspiels für Kinder ab 2 Jahren im Central 2 des Schauspielhauses. Karten gibt es je Vorstellung im Ticketshop.",
+     "category": "buehne",
+     "topics": [
+      "theater"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.dhaus.de/programm/spielplan/2027-03/",
+     "sourceUrl": "https://www.dhaus.de/programm/spielplan/2027-03/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Karten je Vorstellung im Ticketshop, Platzangabe nicht sichtbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-02T10:00"
+       },
+       {
+        "start": "2027-03-03T10:00"
+       },
+       {
+        "start": "2027-03-09T10:00"
+       },
+       {
+        "start": "2027-03-10T10:00"
+       },
+       {
+        "start": "2027-03-30T10:00"
+       },
+       {
+        "start": "2027-03-31T10:00"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    }
+   ],
+   "inputHash": "3d3cd4160ac2108ee1b632b6b39ede0bee08122a42212dd4d3186d416ccc34f5",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T06:20:12+01:00",
+   "changedAt": "2027-01-01T06:20:12+01:00",
+   "read": {
+    "whole": "2027-01-01T06:20:12+01:00",
+    "until": "2028-01-01",
+    "excerpt": "9d9115ffb78c4ae7",
+    "lines": "52IHsSwB7KFT02hBfENkE_57Y44kn0MPslkSzCwSreUhD6Xm5Z6Z2TcWpEHV6pHilUpqr4AsEZsrtyuUpJ3TbVf1WeAgDw0HBhNhscUvKoekzCwSreqkwGzwZPzOOooGrOldAz8NC01r0h7NFkdr7wK4GbrG0rlo9pDk0sljcmLST6pmINKihPQfNLc4_ERmIn8dIUAGDnrdzCwSreJk69BRqRvrKR0vpOOSGRlHI2fkqF36kTWILT4-FEp1dC0lfXhqxNZ2Sv5uoV13tr0ICPJxiHPznVw0CPJxiHPznVw09nqxCtjeCzxHjeCzxHWeGXBtNRNaqmYktgxY6x4z6Kk424yfqVPwmhC476WjbNW25RyXVQzoqs2DS1GbEAq3MjeDvpNRSs9hSkTcFTT8grJqa1HUMdP9ujXwhSeoke5in6ZZsX720ZRSNUDxTslZn8lADxsh9co490b0tmEheF8-x-U1-jDXwjVgaet6Voc8X5xKsIZwZxzZWeGXBtNRNaqmYktgxY6x4z6KCPJxiHPznVw0CPJxiHPznVw09nqxCtjeCzxHjeCzxHk424yfqVPwmhC476WjbNW25RyXVQzoqs2DS1GbEAq3MjeDvpNRSs9hSkTcFTT8grJqa1HUMdP9ujXwhSeoke5in6ZZsX720ZRSNUDxTslZn8lADxsh9co490b0tmEheF8-x-U1-jDXwjVgaet6Voc8X5xKsIZwZxzZWeGXBtCPJxiHPznVw0CPJxiHPznVw09nqxCtjeCzxHjeCzxHk424yfqVPwmhC476WjbNW25RyXVQzoqs2DS1GbEAq3MjeDvpNRSs9hSkTcFTT8grJqa1HUMdP9ujXwhSeoke5in6ZZsX720ZRSNUDxTslZn8lADxsh9co490b0tmEheF8-x-U1-jDXwjVgaet6Voc8X5xKsIZwZxzZWeGXBtNRNaqmYktgxY6x4z6Kk424yfqVPwmhC476WjbNW25RCPJxiHPznVw0CPJxiHPznVw09nqxCtjeCzxHjeCzxHNRNaqmYktgxY6x4z6Kk424yfqVPwmhC476WjbNW25RyXVQzoqs2DS1GbEAq3MjeDvpNRSs9hSkTcFTT8grJqa1HUMdP9ujXwhSeoke5in6ZZsX720ZRSNUDxTslZn8lADxsh9co490b0tmEheF8-x-U1-jDXwjVgaet6Voc8X5xKsIZwZxzZWeGXBtNRNaqmYktgxYk424yfqVPwmhCPJxiHPznVw0CPJxiHPznVw09nqxCtjeCzxHjeCzxHX5xKsIZwZxzZWeGXBtNRNaqmYktgxYk424yfqVPwmhC476WjbNW25RyXVQzoqs2DS1GbEAq3MjeDvpNRSs9hSkTcFTT8grJqa1HUMdP9ujXwhSeoke5in6ZZsX720ZRSNUDxTslZn8lADxsh9co490b0tmEheF8-x-U1-jDXwjVgaet6Voc8X5xKsIZwZxzZWeGXBtNRNaqmYktgxY6x4z6Kk424yfqVPwmhC476WjbNW25RyXVQzoqs2DS1hLEyV3S7ZdVn14r87YYH-VxNyztbP0-Eyi53_DwGmQwGcmtg8mX6hM4oEruVFqtyh0PTGHZTkOEGLxZcFROBxv95u9Q85gIrhvIjxYC_-PBQRuGCPdZPzOOoWrt4udkgPeHVmNfKPuwGcmtg8mX6hM4oEruV2PM6E61hhj1ekOEGLxZcFROBxv95u9Q85gIrhvIjxYC_-PBQRuGCPdZPzOOoWrt4udkgPeHVmNfKPuwGcmtg8mX6hM4oEruV2PM6E61hhj1eNvYDAD8gQ929_JEr1gQ85gIrGKjTboC_-PBQKJhP2XqkwGzwkgPeHVmNfKPuwGcmtg8mX6hM4oEruVMAlOC-Xhj7yZ3AC5RSqcvtgK9K0o2ODpoa6j_mj9bDC_-PBQG14EUHqkwGzwi3XLbnkgPeHVmNfKPuwGcmtg8mX6hM4oEruVMAlOC-Xhj7yZRqqh5eZcFROBlCMPg-Q85gIrqjyKttC_-PBQ7fAcFIoGrOldkgPeHVmNfKPuwGcmtg8mX6hM4oEruVMAlOC-Xhj7yZ4Pqx6d8gQ929-m9gZ32UGjbbhnvWYQRkok3unjxVG3qkwGzwkgPeHVmNfKPuwGcmtg8mX6hM4oEruV7tj5AW-nLvoWNS4Y2zqcvtgKy2q7f_Q85gIr8V8rZS2nT2qWH6EcgcGYLUMpNXhuB5hWzJnYVilTHsCBRQYKFR04MtC_-PBQVuo-HmqkwGzwkgPeHVmNfKPuwGcmtg8mX6hM4oEruV7tj5AW-nLvoWAb9c6w8gQ929by5ZJx2UGjbberU8TDkH7OWV92TBsYhWzJnYmUPDOgC_-PBQRLDH2IoGrOldkgPeHVmNfKPuwGcmtg8mX6hM4oEruVqVHvx5qaEJGdLeqwfMqcvtgKg4Xo1zQ85gIrgPkFrJC_-PBQuFAi4-qkwGzwkgPeHVmNfKPuwGcmtg8mX6hM4oEruVqVHvx5qaEJGdmP6M4aZcFROB53qUSP6OGIR4oGrOldkgPeHVmNfKPuwGcmtg8mX6hM4oEruV-x3xokEjGq7H7SBcg1qcvtgKc5ISpQQ85gIryKqCyBDpoa6j3hl6heC_-PBQHZ8JgYqkwGzwZPzOOojgg_055czJrRkgPeHVp9KJ3dwGcmtg8mX6hM4oEruV-x3xokEjGq7HIlT8QO8gQ929L2Nq9AQ85gIr1b69dTC_-PBQDgR1O5qkwGzwkgPeHVmNfKPuwGcmtg8mX6hM4oEruV-x3xokEjGq7Hwr4lDKqcvtgKc5ISpQQ85gIryKqCyBDpoa6j3hl6heC_-PBQHZ8JgYqkwGzwZPzOOojgg_055czJrRkgPeHVp9KJ3dwGcmtg8mX6hM4oEruV0j6GfjmxebopR6CX9MqcvtgKc5ISpQQ85gIryKqCyBDpoa6j3hl6heC_-PBQHZ8JgYqkwGzwZPzOOo5czJrRkgPeHVp9KJ3dwGcmtg8mX6hM4oEruVFqtyh0aBJ81ykOEGLxZcFROBxv95u9Q85gIrhvIjxYC_-PBQRuGCPdZPzOOoWrt4udkgPeHVmNfKPuwGcmtg8mX6hM4oEruVFqtyh0aBJ81y3AC5RS8gQ929WZogsbel1mi0Q85gIr3qAaa5hWzJnYQrJcuqC_-PBQkqjY3GqkwGzw8yk5v3kgPeHVmNfKPuwGcmtg8mX6hM4oEruV2PM6E6oUsQ46kOEGLxZcFROBxv95u9Q85gIrhvIjxYC_-PBQRuGCPdZPzOOoWrt4udkgPeHVmNfKPuwGcmtg8mX6hM4oEruV2PM6E6oUsQ46HsWpXC8gQ929rJSEVAtyKewqkUv2W5qkwGzwkgPeHVmNfKPuwGcmtg8mX6hM4oEruVMAlOC-UT9-zdG6Gg4HZcFROBLeOAe1LDDGQ1C85rIShTzXBZQ85gIr5ngxekhWzJnYRpY_y6C_-PBQhLpRMaZPzOOo9SUPNTkgPeHVqdQnliwGcmtg8mX6hM4oEruVMAlOC-UT9-zdHsWpXC8gQ929rJSEVAtyKewqkUv2W5qkwGzwkgPeHVmNfKPuwGcmtg8mX6hM4oEruV7tj5AW8LML75z10RJP-wrFoFQMJtLLobFerDQ85gIrmEizvxC_-PBQTi-wYsZPzOOolbodrpmkj0iUkgPeHVqdQnliwGcmtg8mX6hM4oEruV7tj5AW8LML75HsWpXC8gQ929WZogsbel1mi0Q85gIr3qAaa5hWzJnYQrJcuqC_-PBQkqjY3GqkwGzw7cmgEIkgPeHVqdQnliwGcmtg8mX6hM4oEruVqVHvx5aeZHwnl4LSDbZcFROBLeOAe1LDDGQ1C85rIShTzXBZQ85gIr5ngxekhWzJnYRpY_y6C_-PBQhLpRMaZPzOOo9SUPNTkgPeHVmNfKPuwGcmtg8mX6hM4oEruVqVHvx5aeZHwnmP6M4aqcvtgKHYxAz9Q85gIrkZDo2ahWzJnYYUHGcIMfto029Mdy2if-iNX7kZDo2aqkwGzwlbodrpkgPeHVmNfKPuwGcmtg8mX6hM4oEruV-x3xokbiwEpNXStha4-wrFoFQMJtLLobFerDQ85gIrmEizvxC_-PBQTi-wYsZPzOOomkj0iUkgPeHVmNfKPuwGcmtg8mX6hM4oEruV0j6GfjZ7lrxrkOEGLx-wrFoFQMJtLLobFerDQ85gIrmEizvxC_-PBQTi-wYsZPzOOomkj0iUkgPeHVmNfKPuwGcmtg8mX6hM4oEruV0j6GfjZ7lrxrmP6M4aqcvtgKN4Ccb1cbw8iwQ85gIr5QIlwoC_-PBQabaA16qkwGzwbbLB4xkgPeHVmNfKPuwGcmtg8mX6hM4oEruVFqtyh0pmQId-bIXyt_qcvtgKN4Ccb1cbw8iwQ85gIr5QIlwoC_-PBQabaA16qkwGzwbbLB4xkgPeHVmNfKPuwGcmtg8mX6hM4oEruVFqtyh0pmQId-kOEGLx-wrFoFQMJtLLobFerDQ85gIrmEizvxC_-PBQTi-wYsZPzOOomkj0iUkgPeHVmNfKPuwGcmtg8mX6hM4oEruVMAlOC-5BC_Cbp1WI1V-wrFoFCxPpX7Q85gIrqhsrwMiAYIVeETr5eUuIMsfDQ85gIr2Hg_hDC_-PBQ0hsa2DZPzOOoHo4KZSkgPeHVmNfKPuwGcmtg8mX6hM4oEruV7tj5AWl-xxlmbcY3Yy-wrFoFCxPpX7Q85gIrqhsrwMiAYIVeETr5eUuIMsfDQ85gIr2Hg_hDC_-PBQ0hsa2DZPzOOoDw3qktHo4KZSJeQBaikgPeHVmNfKPuwGcmtg8mX6hM4oEruV7tj5AWl-xxlmmP6M4aZcFROBsHI1nASGCKlooGrOldkgPeHVmNfKPuwGcmtg8mX6hM4oEruVqVHvx5-zJXTHqGyb55-wrFoFCxPpX7Q85gIrqhsrwMiAYIVeETr5eUuIMsfDQ85gIr2Hg_hDC_-PBQ0hsa2DZPzOOoHo4KZSkgPeHVmNfKPuwGcmtg8mX6hM4oEruVqVHvx5-zJXTHmP6M4aZcFROBsHI1nASGCKlooGrOldkgPeHVmNfKPuwGcmtg8mX6hM4oEruV-x3xokAGqvrBz10RJPZcFROBsHI1nASGCKlooGrOldkgPeHVmNfKPuwGcmtg8mX6hM4oEruV2PM6E6VzikZLkOEGLx-wrFoFQMJtLLobFerDQ85gIrmEizvxC_-PBQTi-wYsZPzOOomkj0iUkgPeHVmNfKPuwGcmtg8mX6hM4oEruVMAlOC-R2oeOGkOEGLx-wrFoFQMJtLLobFerDQ85gIrmEizvxC_-PBQTi-wYsZPzOOomkj0iUkgPeHVmNfKPuwGcmtg8mX6hM4oEruV-x3xokTLFCEpXStha4-wrFoFQMJtLLobFerDQ85gIrmEizvxC_-PBQTi-wYsZPzOOojgg_05mkj0iUkgPeHVmNfKPuwGcmtg8mX6hM4oEruV0j6Gfjp3ceJRXStha4ZcFROBJmR27Oxv95u9Q85gIrhvIjxYC_-PBQRuGCPdZPzOOojgg_05JmR27OnjRy5FJmR27OskFdliWrt4udkgPeHVwGcmtg8mX6hM4oEruV0j6Gfjp3ceJRwr4lDKqcvtgKc5ISpQQ85gIryKqCyBDpoa6j3hl6heC_-PBQHZ8JgYqkwGzwZPzOOojgg_055czJrRkgPeHVp9KJ3dwGcmtg8mX6hM4oEruVFqtyh0Pg7225kOEGLxZcFROBxv95u9Q85gIrhvIjxYC_-PBQRuGCPdZPzOOoWrt4udkgPeHVmNfKPuwGcmtg8mX6hM4oEruV2PM6E6et4S7KkOEGLxZcFROBxv95u9Q85gIrhvIjxYC_-PBQRuGCPdZPzOOoWrt4udkgPeHVmNfKPuwGcmtg8mX6hM4oEruV2PM6E6et4S7Kz10RJP8gQ929clstRy2UGjbb06hGpgZZ6fqHfpAPYwhWzJnYP0fyO8C_-PBQfpAPYwoGrOld8yk5v3kgPeHVmNfKPuSUx7d7",
+    "days": "267,283,299,314,330,345,360,383,402,417,429,449,464,484,503,519,538,554,567,588,601,619,638,659,679,696,713,730,747,764,785,808,820,841,853,865,882,899,917,938,958,974,990",
+    "at": [
+     "267-279,283-295,503-515,538-550,958-970,974-986"
+    ],
+    "other": {
+     "ab-3": "299-499,519-535,554-913,938-954,990-1006",
+     "abgesagt": "917-934",
+     "kein-kinderangebot": "258-261"
     }
    },
-   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
   }
+ },
+ "added": {
+  "g6prwkl4": {
+   "price": {
+    "value": {
+     "price": "Kinder/Jugendliche 7 €, Erwachsene 13 € (Junges Schauspiel im Central)"
+    },
+    "url": "https://www.dhaus.de/besuch/karten/",
+    "keys": [
+     "AgDw0HZPzOOo",
+     "SEkCf2s1NqXozvgIZLarRpVO"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T06:25:27+01:00"
+   }
+  },
+  "bvg3s7mw": {
+   "price": {
+    "value": {
+     "price": "Kinder/Jugendliche 7 €, Erwachsene 13 € (Junges Schauspiel im Central)"
+    },
+    "url": "https://www.dhaus.de/besuch/karten/",
+    "keys": [
+     "AgDw0HZPzOOo",
+     "SEkCf2s1NqXozvgIZLarRpVO"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T06:25:27+01:00"
+   }
+  },
+  "twkh4uoe": {
+   "price": {
+    "value": {
+     "price": "Kinder/Jugendliche 7 €, Erwachsene 13 € (Junges Schauspiel im Central)"
+    },
+    "url": "https://www.dhaus.de/besuch/karten/",
+    "keys": [
+     "AgDw0HZPzOOo",
+     "SEkCf2s1NqXozvgIZLarRpVO"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T06:25:27+01:00"
+   }
+  },
+  "jt5ztj0z": {
+   "price": {
+    "value": {
+     "price": "Kinder/Jugendliche 7 €, Erwachsene 13 € (Junges Schauspiel im Central)"
+    },
+    "url": "https://www.dhaus.de/besuch/karten/",
+    "keys": [
+     "AgDw0HZPzOOo",
+     "SEkCf2s1NqXozvgIZLarRpVO"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T06:25:27+01:00"
+   }
+  },
+  "cscc28z0": {
+   "price": {
+    "value": {
+     "price": "Kinder/Jugendliche 7 €, Erwachsene 13 € (Junges Schauspiel im Central)"
+    },
+    "url": "https://www.dhaus.de/besuch/karten/",
+    "keys": [
+     "AgDw0HZPzOOo",
+     "SEkCf2s1NqXozvgIZLarRpVO"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T06:25:27+01:00"
+   }
+  },
+  "ywh8l7kk": {
+   "price": {
+    "value": {
+     "price": "Kinder/Jugendliche 7 €, Erwachsene 13 € (Junges Schauspiel im Central)"
+    },
+    "url": "https://www.dhaus.de/besuch/karten/",
+    "keys": [
+     "AgDw0HZPzOOo",
+     "SEkCf2s1NqXozvgIZLarRpVO"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T06:25:27+01:00"
+   }
+  },
+  "th6kh5i0": {
+   "price": {
+    "value": {
+     "price": "Kinder/Jugendliche 7 €, Erwachsene 13 € (Junges Schauspiel im Central)"
+    },
+    "url": "https://www.dhaus.de/besuch/karten/",
+    "keys": [
+     "AgDw0HZPzOOo",
+     "SEkCf2s1NqXozvgIZLarRpVO"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T06:25:27+01:00"
+   }
+  },
+  "7xiet6qd": {
+   "price": {
+    "value": {
+     "price": "Kinder/Jugendliche 7 €, Erwachsene 13 € (Junges Schauspiel im Central)"
+    },
+    "url": "https://www.dhaus.de/besuch/karten/",
+    "keys": [
+     "AgDw0HZPzOOo",
+     "SEkCf2s1NqXozvgIZLarRpVO"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T06:25:27+01:00"
+   }
+  }
+ },
+ "asked": {
+  "g6prwkl4": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "OMTqsyQ_420q"
+   }
+  },
+  "bvg3s7mw": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "OMTqsyQ_420q"
+   }
+  },
+  "zol7bkyh": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "OMTqsyQ_420q"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "OMTqsyQ_420q"
+   }
+  },
+  "0rlhukay": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "OMTqsyQ_420q"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "OMTqsyQ_420q"
+   }
+  },
+  "twkh4uoe": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "0gsER3T4Uve1"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "0gsER3T4Uve1"
+   }
+  },
+  "jt5ztj0z": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "0gsER3T4Uve1"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "0gsER3T4Uve1"
+   }
+  },
+  "cscc28z0": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "0gsER3T4Uve1"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "0gsER3T4Uve1"
+   }
+  },
+  "ywh8l7kk": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "0gsER3T4Uve1"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "0gsER3T4Uve1"
+   }
+  },
+  "th6kh5i0": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "0gsER3T4Uve1"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "0gsER3T4Uve1"
+   }
+  },
+  "7xiet6qd": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "0gsER3T4Uve1"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "0gsER3T4Uve1"
+   }
+  }
+ },
+ "factPages": [
+  {
+   "url": "https://www.dhaus.de/besuch/karten/",
+   "kind": "html",
+   "since": "2027-01-01",
+   "used": "2027-01-01"
+  }
+ ],
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "gefunden"
  }
 }

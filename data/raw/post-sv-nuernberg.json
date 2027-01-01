@@ -89,7 +89,7 @@
    "inputHash": "07d337bf55614b630e6b5100142ad6d1992bad9ae986cea9023dfa9008d0292b",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:19:14+01:00",
    "changedAt": "2026-12-31T09:33:27+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
@@ -196,7 +196,7 @@
    "inputHash": "c556536fcdde18abdd4b9d93deb98cc244a188bb6d8503035dbb0559d5888c6c",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:19:14+01:00",
    "changedAt": "2026-12-31T09:33:27+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
@@ -224,7 +224,7 @@
    "inputHash": "c1465d0fbbd12c0f7404e6a8f5c63f363eb7d33714f5f5ab1905901a0b7346f3",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:19:14+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
@@ -513,7 +513,7 @@
    "inputHash": "ad390e79b06d06dcd72cbca2576cb16ddeb170a8e8c2db75f7445515447b794d",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:19:14+01:00",
    "changedAt": "2026-12-28T14:14:22+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
@@ -578,7 +578,7 @@
    "inputHash": "e47cb9638040c0cf85d0f1e2f034c79e9c746ad340132421020a0f790f93e458",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:19:14+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
@@ -768,7 +768,7 @@
    "inputHash": "d38431c89d7ed8cd76c93f17ed082cb5d0a678a3e46ba151628166b39759bd12",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:19:14+01:00",
    "changedAt": "2026-12-31T09:33:27+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
@@ -1070,7 +1070,7 @@
    "inputHash": "bb94d85943c178cab7c06135c66112ee02acd10c58faba234eae17f78e458451",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:19:14+01:00",
    "changedAt": "2026-12-31T22:56:38+01:00",
    "read": {
     "whole": "2026-12-31T22:56:38+01:00",
@@ -1112,5 +1112,319 @@
    "since": "2026-12-31",
    "foundOn": "2026-12-31"
   }
- ]
+ ],
+ "added": {
+  "iog4ctfv": {
+   "price": {
+    "value": {
+     "price": "15 € im Monat (Zusatzbeitrag zum Grundbeitrag)",
+     "membershipFee": true
+    },
+    "url": "https://post-sv.de/verein/mitgliedschaft-beitraege/",
+    "keys": [
+     "0DKdPrLLJs6g"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T04:41:21+01:00"
+   }
+  },
+  "v26iw1qh": {
+   "price": {
+    "value": {
+     "price": "15 € im Monat (Zusatzbeitrag zum Grundbeitrag)",
+     "membershipFee": true
+    },
+    "url": "https://post-sv.de/verein/mitgliedschaft-beitraege/",
+    "keys": [
+     "0DKdPrLLJs6g"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T04:41:21+01:00"
+   }
+  },
+  "j14abcf8": {
+   "price": {
+    "value": {
+     "price": "15 € im Monat (Zusatzbeitrag zum Grundbeitrag)",
+     "membershipFee": true
+    },
+    "url": "https://post-sv.de/verein/mitgliedschaft-beitraege/",
+    "keys": [
+     "0DKdPrLLJs6g"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T04:41:21+01:00"
+   }
+  },
+  "pqvjhufo": {
+   "price": {
+    "value": {
+     "price": "15 € im Monat (Zusatzbeitrag zum Grundbeitrag)",
+     "membershipFee": true
+    },
+    "url": "https://post-sv.de/verein/mitgliedschaft-beitraege/",
+    "keys": [
+     "0DKdPrLLJs6g"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T04:41:21+01:00"
+   }
+  },
+  "r4ddent9": {
+   "price": {
+    "value": {
+     "price": "15 € im Monat (Zusatzbeitrag zum Grundbeitrag)",
+     "membershipFee": true
+    },
+    "url": "https://post-sv.de/verein/mitgliedschaft-beitraege/",
+    "keys": [
+     "0DKdPrLLJs6g"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T04:41:21+01:00"
+   }
+  },
+  "qqg80t4f": {
+   "price": {
+    "value": {
+     "price": "15 € im Monat (Zusatzbeitrag zum Grundbeitrag)",
+     "membershipFee": true
+    },
+    "url": "https://post-sv.de/verein/mitgliedschaft-beitraege/",
+    "keys": [
+     "xgwkZyLLJs6g"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T04:41:21+01:00"
+   }
+  },
+  "7cj48m2e": {
+   "price": {
+    "value": {
+     "price": "15 € im Monat (Zusatzbeitrag zum Grundbeitrag)",
+     "membershipFee": true
+    },
+    "url": "https://post-sv.de/verein/mitgliedschaft-beitraege/",
+    "keys": [
+     "xgwkZyLLJs6g"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T04:41:21+01:00"
+   }
+  },
+  "en6ml7sn": {
+   "price": {
+    "value": {
+     "price": "15 € im Monat (Zusatzbeitrag zum Grundbeitrag)",
+     "membershipFee": true
+    },
+    "url": "https://post-sv.de/verein/mitgliedschaft-beitraege/",
+    "keys": [
+     "xgwkZyLLJs6g"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T04:41:21+01:00"
+   }
+  },
+  "pof9rwsx": {
+   "price": {
+    "value": {
+     "price": "15 € im Monat (Zusatzbeitrag zum Grundbeitrag)",
+     "membershipFee": true
+    },
+    "url": "https://post-sv.de/verein/mitgliedschaft-beitraege/",
+    "keys": [
+     "xgwkZyLLJs6g"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T04:41:21+01:00"
+   }
+  },
+  "m9pi5sna": {
+   "price": {
+    "value": {
+     "price": "15 € im Monat (Zusatzbeitrag zum Grundbeitrag)",
+     "membershipFee": true
+    },
+    "url": "https://post-sv.de/verein/mitgliedschaft-beitraege/",
+    "keys": [
+     "xgwkZyLLJs6g"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T04:41:21+01:00"
+   }
+  },
+  "dj0pq37w": {
+   "price": {
+    "value": {
+     "price": "15 € im Monat (Zusatzbeitrag zum Grundbeitrag)",
+     "membershipFee": true
+    },
+    "url": "https://post-sv.de/verein/mitgliedschaft-beitraege/",
+    "keys": [
+     "xgwkZyLLJs6g"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T04:41:21+01:00"
+   }
+  },
+  "w2c2nguk": {
+   "price": {
+    "value": {
+     "price": "20 € im Monat (Zusatzbeitrag zum Grundbeitrag)",
+     "membershipFee": true
+    },
+    "url": "https://post-sv.de/verein/mitgliedschaft-beitraege/",
+    "keys": [
+     "KD3D-LTys2is"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T04:41:21+01:00"
+   }
+  }
+ },
+ "asked": {
+  "75gngqn9": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "5ELnOppl2jDC"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "5ELnOppl2jDC"
+   }
+  },
+  "iog4ctfv": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "5OwwyVstj24u"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "5OwwyVstj24u"
+   }
+  },
+  "v26iw1qh": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "5OwwyVstj24u"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "5OwwyVstj24u"
+   }
+  },
+  "j14abcf8": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "5OwwyVstj24u"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "5OwwyVstj24u"
+   }
+  },
+  "pqvjhufo": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "5OwwyVstj24u"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "5OwwyVstj24u"
+   }
+  },
+  "r4ddent9": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "5OwwyVstj24u"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "5OwwyVstj24u"
+   }
+  },
+  "qqg80t4f": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "sDTQ9T_0raFY"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "sDTQ9T_0raFY"
+   }
+  },
+  "7cj48m2e": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "sDTQ9T_0raFY"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "sDTQ9T_0raFY"
+   }
+  },
+  "en6ml7sn": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "sDTQ9T_0raFY"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "sDTQ9T_0raFY"
+   }
+  },
+  "pof9rwsx": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "sDTQ9T_0raFY"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "sDTQ9T_0raFY"
+   }
+  },
+  "m9pi5sna": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "sDTQ9T_0raFY"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "sDTQ9T_0raFY"
+   }
+  },
+  "dj0pq37w": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "sDTQ9T_0raFY"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "sDTQ9T_0raFY"
+   }
+  },
+  "w2c2nguk": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "sDTQ9T_0raFY"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "sDTQ9T_0raFY"
+   }
+  }
+ },
+ "factPages": [
+  {
+   "url": "https://post-sv.de/verein/mitgliedschaft-beitraege/",
+   "kind": "html",
+   "since": "2027-01-01",
+   "used": "2027-01-01"
+  }
+ ],
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "gefunden"
+ }
 }

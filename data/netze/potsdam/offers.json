@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-31T23:39:15+01:00",
+  "generatedAt": "2027-01-01T06:32:29+01:00",
   "horizon": {
-    "from": "2026-12-31",
-    "to": "2027-12-31"
+    "from": "2027-01-01",
+    "to": "2028-01-01"
   },
   "offers": [
     {
@@ -21,7 +21,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung telefonisch bei der Ansprechperson",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
       "sourceUrl": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
@@ -266,7 +266,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung erforderlich",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
       "sourceUrl": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
@@ -296,16 +296,11 @@
       "availability": {
         "status": "unbekannt",
         "note": "Voranmeldung telefonisch oder per E-Mail",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
       "sourceUrl": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
       "sessions": [
-        {
-          "start": "2026-12-31T08:30:00+01:00",
-          "end": "2026-12-31T14:30:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
         {
           "start": "2027-01-01T08:30:00+01:00",
           "end": "2027-01-01T14:30:00+01:00",
@@ -1444,7 +1439,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Offener Treff, ohne Anmeldung",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
       "sourceUrl": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
@@ -2137,7 +2132,7 @@
       "cost": "kostenlos",
       "availability": {
         "status": "ohne-anmeldung",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
       "sourceUrl": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
@@ -2390,7 +2385,7 @@
       "cost": "kostenlos",
       "availability": {
         "status": "ohne-anmeldung",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
       "sourceUrl": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
@@ -2635,7 +2630,7 @@
       "cost": "kostenlos",
       "availability": {
         "status": "ohne-anmeldung",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
       "sourceUrl": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
@@ -2881,7 +2876,7 @@
       "cost": "kostenlos",
       "availability": {
         "status": "ohne-anmeldung",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
       "sourceUrl": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
@@ -3129,7 +3124,7 @@
       "cost": "kostenlos",
       "availability": {
         "status": "ohne-anmeldung",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
       "sourceUrl": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
@@ -3375,7 +3370,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung per E-Mail",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://awo-potsdam.de/de/standort/familientreff-krabbelkaefer-babelsberg/",
       "sourceUrl": "https://awo-potsdam.de/de/standort/familientreff-krabbelkaefer-babelsberg/",
@@ -3845,7 +3840,7 @@
       "availability": {
         "status": "wenige",
         "note": "1 freie Plätze laut Kursshop; Buchung im Kursshop",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://blp-potsdam.ewv-shop.de/babyschwimmen-3-7-monate",
       "sourceUrl": "https://blp-potsdam.ewv-shop.de/baby-und-kleinkindschwimmkurs",
@@ -3915,7 +3910,7 @@
       "availability": {
         "status": "frei",
         "note": "4 freie Plätze laut Kursshop; Buchung im Kursshop",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://blp-potsdam.ewv-shop.de/babyschwimmen-8-12-monate",
       "sourceUrl": "https://blp-potsdam.ewv-shop.de/baby-und-kleinkindschwimmkurs",
@@ -3985,7 +3980,7 @@
       "availability": {
         "status": "wenige",
         "note": "2 freie Plätze",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://blp-potsdam.ewv-shop.de/baby-und-kleinkinderkurse",
       "sourceUrl": "https://blp-potsdam.ewv-shop.de/baby-und-kleinkinderkurse",
@@ -4056,16 +4051,11 @@
       "availability": {
         "status": "frei",
         "note": "Freie Plätze laut Kursplan; Probestunde vorab vereinbaren",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://www.bornimer-sc.de/eltern-kind-sport/",
       "sourceUrl": "https://www.bornimer-sc.de/eltern-kind-sport/",
       "sessions": [
-        {
-          "start": "2026-12-31T16:00:00+01:00",
-          "end": "2026-12-31T17:00:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
         {
           "start": "2027-01-07T16:00:00+01:00",
           "end": "2027-01-07T17:00:00+01:00"
@@ -4286,6 +4276,7 @@
         }
       ],
       "listedAt": "2026-12-30T12:17:19+01:00",
+      "price": "Schnupperkurs 5 Wochen 40 € einmalig (25.01.–27.02.2027)",
       "age": {
         "minMonths": 18,
         "maxMonths": 36
@@ -4308,7 +4299,7 @@
       "availability": {
         "status": "frei",
         "note": "Freie Plätze laut Kursplan; Probestunde vorab vereinbaren",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://www.bornimer-sc.de/eltern-kind-sport/",
       "sourceUrl": "https://www.bornimer-sc.de/eltern-kind-sport/",
@@ -4530,6 +4521,7 @@
         }
       ],
       "listedAt": "2026-12-30T12:17:19+01:00",
+      "price": "Schnupperkurs 5 Wochen 40 € einmalig (25.01.–27.02.2027)",
       "age": {
         "minMonths": 18,
         "maxMonths": 36
@@ -4552,7 +4544,7 @@
       "availability": {
         "status": "frei",
         "note": "Freie Plätze laut Kursplan; Probestunde vorab vereinbaren",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://www.bornimer-sc.de/eltern-kind-sport/",
       "sourceUrl": "https://www.bornimer-sc.de/eltern-kind-sport/",
@@ -4775,6 +4767,7 @@
         }
       ],
       "listedAt": "2026-12-30T12:17:19+01:00",
+      "price": "Schnupperkurs 5 Wochen 40 € einmalig (25.01.–27.02.2027)",
       "age": {
         "minMonths": 18,
         "maxMonths": 36
@@ -4797,7 +4790,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Warteliste; Anfragen möglich",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://www.bornimer-sc.de/eltern-kind-sport/",
       "sourceUrl": "https://www.bornimer-sc.de/eltern-kind-sport/",
@@ -5047,7 +5040,7 @@
       "availability": {
         "status": "frei",
         "note": "Freie Plätze laut Kursplan; Probestunde vorab vereinbaren",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://www.bornimer-sc.de/eltern-kind-sport/",
       "sourceUrl": "https://www.bornimer-sc.de/eltern-kind-sport/",
@@ -5269,9 +5262,15 @@
           "start": "2027-12-25T09:30:00+01:00",
           "end": "2027-12-25T10:30:00+01:00",
           "maybeOff": "1. Weihnachtsfeiertag"
+        },
+        {
+          "start": "2028-01-01T09:30:00+01:00",
+          "end": "2028-01-01T10:30:00+01:00",
+          "maybeOff": "Neujahr"
         }
       ],
       "listedAt": "2026-12-30T12:17:19+01:00",
+      "price": "Schnupperkurs 5 Wochen 40 € einmalig (25.01.–27.02.2027)",
       "age": {
         "minMonths": 18,
         "maxMonths": 36
@@ -5293,7 +5292,7 @@
       "cost": "kostenlos",
       "availability": {
         "status": "ohne-anmeldung",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://xn--brgerhaus-bornim-jzb.de/events/krabbelgruppe/",
       "sourceUrl": "https://xn--brgerhaus-bornim-jzb.de/events/krabbelgruppe/",
@@ -5542,7 +5541,7 @@
       "cost": "kostenlos",
       "availability": {
         "status": "ohne-anmeldung",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://www.evangelisch-in-potsdam.de/gemeinden/babelsberg/gemeindeleben/kinder-und-jugendliche",
       "sourceUrl": "https://www.evangelisch-in-potsdam.de/gemeinden/babelsberg/gemeindeleben/kinder-und-jugendliche",
@@ -5799,7 +5798,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "Warteliste per E-Mail möglich",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://fabrikpotsdam.de/course/55",
       "sourceUrl": "https://fabrikpotsdam.de/course/55",
@@ -5869,7 +5868,7 @@
       "availability": {
         "status": "wenige",
         "note": "Noch wenige Plätze",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -5919,7 +5918,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze vorhanden",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -5952,7 +5951,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze vorhanden",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -5985,7 +5984,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Warteliste offen",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -6014,7 +6013,7 @@
       "availability": {
         "status": "wenige",
         "note": "Noch wenige Plätze",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -6076,7 +6075,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze vorhanden",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -6139,7 +6138,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Warteliste offen",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -6202,7 +6201,7 @@
       "availability": {
         "status": "wenige",
         "note": "Noch wenige Plätze",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -6256,7 +6255,7 @@
       "availability": {
         "status": "wenige",
         "note": "Noch wenige Plätze",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -6310,7 +6309,7 @@
       "availability": {
         "status": "wenige",
         "note": "Noch wenige Plätze, 1 freier Platz",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -6372,7 +6371,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Warteliste offen",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -6434,7 +6433,7 @@
       "availability": {
         "status": "wenige",
         "note": "Noch wenige Plätze, 1 freier Platz",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -6496,7 +6495,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Warteliste offen",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -6562,7 +6561,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Warteliste offen",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -6628,7 +6627,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze vorhanden",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -6694,7 +6693,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Warteliste offen",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -6760,7 +6759,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Warteliste offen",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -6826,7 +6825,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Warteliste offen",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -6892,7 +6891,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze vorhanden",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -6958,7 +6957,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "Ausgebucht",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -7024,7 +7023,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze vorhanden",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -7091,7 +7090,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Warteliste offen",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -7157,7 +7156,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze vorhanden",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -7223,7 +7222,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Warteliste offen",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -7289,7 +7288,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze vorhanden",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -7355,7 +7354,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Warteliste offen",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -7421,7 +7420,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze vorhanden",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -7487,7 +7486,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze vorhanden",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -7521,7 +7520,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Warteliste offen",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -7580,7 +7579,7 @@
       "availability": {
         "status": "wenige",
         "note": "Noch wenige Plätze",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -7639,7 +7638,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Keine Anmeldung nötig",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://www.geburtshaus-apfelbaum.de/eltern-kind-kurse/",
       "sourceUrl": "https://www.geburtshaus-apfelbaum.de/eltern-kind-kurse/",
@@ -7889,7 +7888,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Keine Anmeldung nötig",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://www.geburtshaus-apfelbaum.de/eltern-kind-kurse/",
       "sourceUrl": "https://www.geburtshaus-apfelbaum.de/eltern-kind-kurse/",
@@ -8139,16 +8138,11 @@
       "availability": {
         "status": "unbekannt",
         "note": "Erstanmeldung per Textnachricht",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://www.geburtshaus-apfelbaum.de/eltern-kind-kurse/",
       "sourceUrl": "https://www.geburtshaus-apfelbaum.de/eltern-kind-kurse/",
       "sessions": [
-        {
-          "start": "2026-12-31T10:00:00+01:00",
-          "end": "2026-12-31T11:00:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
         {
           "start": "2027-01-07T10:00:00+01:00",
           "end": "2027-01-07T11:00:00+01:00"
@@ -8397,7 +8391,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Keine Anmeldung nötig",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://www.geburtshaus-apfelbaum.de/eltern-kind-kurse/",
       "sourceUrl": "https://www.geburtshaus-apfelbaum.de/eltern-kind-kurse/",
@@ -8646,7 +8640,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze vorhanden",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -8679,7 +8673,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze vorhanden",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -8712,7 +8706,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze vorhanden",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -8745,7 +8739,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze vorhanden",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -8778,7 +8772,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze vorhanden",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -8811,7 +8805,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze vorhanden",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -8844,7 +8838,7 @@
       "availability": {
         "status": "frei",
         "note": "Plätze vorhanden",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -8873,7 +8867,7 @@
       "availability": {
         "status": "wenige",
         "note": "Noch wenige Plätze",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://apfelbaum.hebamio.de/kursliste/10",
       "sourceUrl": "https://apfelbaum.hebamio.de/kursliste/10",
@@ -8902,7 +8896,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Anmeldeformular der Seite",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T04:41:56+01:00"
       },
       "url": "https://www.hebamme-potsdam.de/kurs/pekip/",
       "sourceUrl": "https://www.hebamme-potsdam.de/kurs/pekip/",
@@ -9152,7 +9146,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Anmeldeformular der Seite",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T04:41:56+01:00"
       },
       "url": "https://www.hebamme-potsdam.de/kurs/pekip/",
       "sourceUrl": "https://www.hebamme-potsdam.de/kurs/pekip/",
@@ -9402,16 +9396,11 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Anmeldeformular der Seite",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T04:41:56+01:00"
       },
       "url": "https://www.hebamme-potsdam.de/kurs/pekip/",
       "sourceUrl": "https://www.hebamme-potsdam.de/kurs/pekip/",
       "sessions": [
-        {
-          "start": "2026-12-31T09:30:00+01:00",
-          "end": "2026-12-31T10:30:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
         {
           "start": "2027-01-07T09:30:00+01:00",
           "end": "2027-01-07T10:30:00+01:00"
@@ -9659,7 +9648,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Anmeldeformular der Seite",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T04:41:56+01:00"
       },
       "url": "https://www.hebamme-potsdam.de/kurs/pekip/",
       "sourceUrl": "https://www.hebamme-potsdam.de/kurs/pekip/",
@@ -9908,7 +9897,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Anmeldeformular der Seite",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T04:41:56+01:00"
       },
       "url": "https://www.hebamme-potsdam.de/kurs/pekip/",
       "sourceUrl": "https://www.hebamme-potsdam.de/kurs/pekip/",
@@ -10157,7 +10146,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Anmeldeformular der Seite",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T04:41:56+01:00"
       },
       "url": "https://www.hebamme-potsdam.de/kurs/pekip/",
       "sourceUrl": "https://www.hebamme-potsdam.de/kurs/pekip/",
@@ -10406,7 +10395,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Anmeldeformular der Seite",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T04:41:56+01:00"
       },
       "url": "https://www.hebamme-potsdam.de/kurs/pekip/",
       "sourceUrl": "https://www.hebamme-potsdam.de/kurs/pekip/",
@@ -10656,7 +10645,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Anmeldeformular der Seite",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T04:41:56+01:00"
       },
       "url": "https://www.hebamme-potsdam.de/kurs/pekip/",
       "sourceUrl": "https://www.hebamme-potsdam.de/kurs/pekip/",
@@ -10906,7 +10895,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Anmeldeformular der Seite",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T04:41:56+01:00"
       },
       "url": "https://www.hebamme-potsdam.de/kurs/pekip/",
       "sourceUrl": "https://www.hebamme-potsdam.de/kurs/pekip/",
@@ -11141,6 +11130,507 @@
       }
     },
     {
+      "id": "o4b0eh4l",
+      "providerId": "hebamme-potsdam",
+      "venueId": "hebamme-potsdam",
+      "title": "Rückbildung & Beckenbodentraining Level 1 (donnerstags 12:15)",
+      "summary": "Modernes Beckenbodentraining nach der Geburt mit Kräftigung von Beckenboden und tiefer Bauchmuskulatur, 8 Einheiten à 60 Minuten. Das Baby darf mitkommen. Kostenerstattung durch die Krankenkasse ist möglich.",
+      "category": "bewegung",
+      "topics": [
+        "rueckbildung"
+      ],
+      "format": "regelmaessig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Anmeldung über das Anmeldeformular auf der Seite",
+        "checkedAt": "2027-01-01T04:41:56+01:00"
+      },
+      "url": "https://www.hebamme-potsdam.de/kurs/rueckbildungsgymnastik/",
+      "sourceUrl": "https://www.hebamme-potsdam.de/kurs/rueckbildungsgymnastik/",
+      "sessions": [
+        {
+          "start": "2027-01-07T12:15:00+01:00",
+          "end": "2027-01-07T13:15:00+01:00"
+        },
+        {
+          "start": "2027-01-14T12:15:00+01:00",
+          "end": "2027-01-14T13:15:00+01:00"
+        },
+        {
+          "start": "2027-01-21T12:15:00+01:00",
+          "end": "2027-01-21T13:15:00+01:00"
+        },
+        {
+          "start": "2027-01-28T12:15:00+01:00",
+          "end": "2027-01-28T13:15:00+01:00"
+        },
+        {
+          "start": "2027-02-04T12:15:00+01:00",
+          "end": "2027-02-04T13:15:00+01:00",
+          "maybeOff": "Winterferien"
+        },
+        {
+          "start": "2027-02-11T12:15:00+01:00",
+          "end": "2027-02-11T13:15:00+01:00"
+        },
+        {
+          "start": "2027-02-18T12:15:00+01:00",
+          "end": "2027-02-18T13:15:00+01:00"
+        },
+        {
+          "start": "2027-02-25T12:15:00+01:00",
+          "end": "2027-02-25T13:15:00+01:00"
+        },
+        {
+          "start": "2027-03-04T12:15:00+01:00",
+          "end": "2027-03-04T13:15:00+01:00"
+        },
+        {
+          "start": "2027-03-11T12:15:00+01:00",
+          "end": "2027-03-11T13:15:00+01:00"
+        },
+        {
+          "start": "2027-03-18T12:15:00+01:00",
+          "end": "2027-03-18T13:15:00+01:00"
+        },
+        {
+          "start": "2027-03-25T12:15:00+01:00",
+          "end": "2027-03-25T13:15:00+01:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-04-01T12:15:00+02:00",
+          "end": "2027-04-01T13:15:00+02:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-04-08T12:15:00+02:00",
+          "end": "2027-04-08T13:15:00+02:00"
+        },
+        {
+          "start": "2027-04-15T12:15:00+02:00",
+          "end": "2027-04-15T13:15:00+02:00"
+        },
+        {
+          "start": "2027-04-22T12:15:00+02:00",
+          "end": "2027-04-22T13:15:00+02:00"
+        },
+        {
+          "start": "2027-04-29T12:15:00+02:00",
+          "end": "2027-04-29T13:15:00+02:00"
+        },
+        {
+          "start": "2027-05-06T12:15:00+02:00",
+          "end": "2027-05-06T13:15:00+02:00",
+          "maybeOff": "Christi Himmelfahrt"
+        },
+        {
+          "start": "2027-05-13T12:15:00+02:00",
+          "end": "2027-05-13T13:15:00+02:00"
+        },
+        {
+          "start": "2027-05-20T12:15:00+02:00",
+          "end": "2027-05-20T13:15:00+02:00"
+        },
+        {
+          "start": "2027-05-27T12:15:00+02:00",
+          "end": "2027-05-27T13:15:00+02:00"
+        },
+        {
+          "start": "2027-06-03T12:15:00+02:00",
+          "end": "2027-06-03T13:15:00+02:00"
+        },
+        {
+          "start": "2027-06-10T12:15:00+02:00",
+          "end": "2027-06-10T13:15:00+02:00"
+        },
+        {
+          "start": "2027-06-17T12:15:00+02:00",
+          "end": "2027-06-17T13:15:00+02:00"
+        },
+        {
+          "start": "2027-06-24T12:15:00+02:00",
+          "end": "2027-06-24T13:15:00+02:00"
+        },
+        {
+          "start": "2027-07-01T12:15:00+02:00",
+          "end": "2027-07-01T13:15:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-08T12:15:00+02:00",
+          "end": "2027-07-08T13:15:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-15T12:15:00+02:00",
+          "end": "2027-07-15T13:15:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-22T12:15:00+02:00",
+          "end": "2027-07-22T13:15:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-29T12:15:00+02:00",
+          "end": "2027-07-29T13:15:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-05T12:15:00+02:00",
+          "end": "2027-08-05T13:15:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-12T12:15:00+02:00",
+          "end": "2027-08-12T13:15:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-19T12:15:00+02:00",
+          "end": "2027-08-19T13:15:00+02:00"
+        },
+        {
+          "start": "2027-08-26T12:15:00+02:00",
+          "end": "2027-08-26T13:15:00+02:00"
+        },
+        {
+          "start": "2027-09-02T12:15:00+02:00",
+          "end": "2027-09-02T13:15:00+02:00"
+        },
+        {
+          "start": "2027-09-09T12:15:00+02:00",
+          "end": "2027-09-09T13:15:00+02:00"
+        },
+        {
+          "start": "2027-09-16T12:15:00+02:00",
+          "end": "2027-09-16T13:15:00+02:00"
+        },
+        {
+          "start": "2027-09-23T12:15:00+02:00",
+          "end": "2027-09-23T13:15:00+02:00"
+        },
+        {
+          "start": "2027-09-30T12:15:00+02:00",
+          "end": "2027-09-30T13:15:00+02:00"
+        },
+        {
+          "start": "2027-10-07T12:15:00+02:00",
+          "end": "2027-10-07T13:15:00+02:00"
+        },
+        {
+          "start": "2027-10-14T12:15:00+02:00",
+          "end": "2027-10-14T13:15:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-10-21T12:15:00+02:00",
+          "end": "2027-10-21T13:15:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-10-28T12:15:00+02:00",
+          "end": "2027-10-28T13:15:00+02:00"
+        },
+        {
+          "start": "2027-11-04T12:15:00+01:00",
+          "end": "2027-11-04T13:15:00+01:00"
+        },
+        {
+          "start": "2027-11-11T12:15:00+01:00",
+          "end": "2027-11-11T13:15:00+01:00"
+        },
+        {
+          "start": "2027-11-18T12:15:00+01:00",
+          "end": "2027-11-18T13:15:00+01:00"
+        },
+        {
+          "start": "2027-11-25T12:15:00+01:00",
+          "end": "2027-11-25T13:15:00+01:00"
+        },
+        {
+          "start": "2027-12-02T12:15:00+01:00",
+          "end": "2027-12-02T13:15:00+01:00"
+        },
+        {
+          "start": "2027-12-09T12:15:00+01:00",
+          "end": "2027-12-09T13:15:00+01:00"
+        },
+        {
+          "start": "2027-12-16T12:15:00+01:00",
+          "end": "2027-12-16T13:15:00+01:00"
+        },
+        {
+          "start": "2027-12-23T12:15:00+01:00",
+          "end": "2027-12-23T13:15:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2027-12-30T12:15:00+01:00",
+          "end": "2027-12-30T13:15:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        }
+      ],
+      "listedAt": "2027-01-01T04:45:35+01:00",
+      "price": "125 €"
+    },
+    {
+      "id": "m133z598",
+      "providerId": "hebamme-potsdam",
+      "venueId": "hebamme-potsdam",
+      "title": "Rückbildung & Beckenbodentraining Level 1 (freitags 11:45)",
+      "summary": "Modernes Beckenbodentraining nach der Geburt mit Kräftigung von Beckenboden und tiefer Bauchmuskulatur, 8 Einheiten à 60 Minuten. Das Baby darf mitkommen. Kostenerstattung durch die Krankenkasse ist möglich.",
+      "category": "bewegung",
+      "topics": [
+        "rueckbildung"
+      ],
+      "format": "regelmaessig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Anmeldung über das Anmeldeformular auf der Seite",
+        "checkedAt": "2027-01-01T04:41:56+01:00"
+      },
+      "url": "https://www.hebamme-potsdam.de/kurs/rueckbildungsgymnastik/",
+      "sourceUrl": "https://www.hebamme-potsdam.de/kurs/rueckbildungsgymnastik/",
+      "sessions": [
+        {
+          "start": "2027-01-01T11:45:00+01:00",
+          "end": "2027-01-01T12:45:00+01:00",
+          "maybeOff": "Neujahr"
+        },
+        {
+          "start": "2027-01-08T11:45:00+01:00",
+          "end": "2027-01-08T12:45:00+01:00"
+        },
+        {
+          "start": "2027-01-15T11:45:00+01:00",
+          "end": "2027-01-15T12:45:00+01:00"
+        },
+        {
+          "start": "2027-01-22T11:45:00+01:00",
+          "end": "2027-01-22T12:45:00+01:00"
+        },
+        {
+          "start": "2027-01-29T11:45:00+01:00",
+          "end": "2027-01-29T12:45:00+01:00"
+        },
+        {
+          "start": "2027-02-05T11:45:00+01:00",
+          "end": "2027-02-05T12:45:00+01:00",
+          "maybeOff": "Winterferien"
+        },
+        {
+          "start": "2027-02-12T11:45:00+01:00",
+          "end": "2027-02-12T12:45:00+01:00"
+        },
+        {
+          "start": "2027-02-19T11:45:00+01:00",
+          "end": "2027-02-19T12:45:00+01:00"
+        },
+        {
+          "start": "2027-02-26T11:45:00+01:00",
+          "end": "2027-02-26T12:45:00+01:00"
+        },
+        {
+          "start": "2027-03-05T11:45:00+01:00",
+          "end": "2027-03-05T12:45:00+01:00"
+        },
+        {
+          "start": "2027-03-12T11:45:00+01:00",
+          "end": "2027-03-12T12:45:00+01:00"
+        },
+        {
+          "start": "2027-03-19T11:45:00+01:00",
+          "end": "2027-03-19T12:45:00+01:00"
+        },
+        {
+          "start": "2027-03-26T11:45:00+01:00",
+          "end": "2027-03-26T12:45:00+01:00",
+          "maybeOff": "Karfreitag"
+        },
+        {
+          "start": "2027-04-02T11:45:00+02:00",
+          "end": "2027-04-02T12:45:00+02:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-04-09T11:45:00+02:00",
+          "end": "2027-04-09T12:45:00+02:00"
+        },
+        {
+          "start": "2027-04-16T11:45:00+02:00",
+          "end": "2027-04-16T12:45:00+02:00"
+        },
+        {
+          "start": "2027-04-23T11:45:00+02:00",
+          "end": "2027-04-23T12:45:00+02:00"
+        },
+        {
+          "start": "2027-04-30T11:45:00+02:00",
+          "end": "2027-04-30T12:45:00+02:00"
+        },
+        {
+          "start": "2027-05-07T11:45:00+02:00",
+          "end": "2027-05-07T12:45:00+02:00",
+          "maybeOff": "Variabler Ferientag"
+        },
+        {
+          "start": "2027-05-14T11:45:00+02:00",
+          "end": "2027-05-14T12:45:00+02:00"
+        },
+        {
+          "start": "2027-05-21T11:45:00+02:00",
+          "end": "2027-05-21T12:45:00+02:00"
+        },
+        {
+          "start": "2027-05-28T11:45:00+02:00",
+          "end": "2027-05-28T12:45:00+02:00"
+        },
+        {
+          "start": "2027-06-04T11:45:00+02:00",
+          "end": "2027-06-04T12:45:00+02:00"
+        },
+        {
+          "start": "2027-06-11T11:45:00+02:00",
+          "end": "2027-06-11T12:45:00+02:00"
+        },
+        {
+          "start": "2027-06-18T11:45:00+02:00",
+          "end": "2027-06-18T12:45:00+02:00"
+        },
+        {
+          "start": "2027-06-25T11:45:00+02:00",
+          "end": "2027-06-25T12:45:00+02:00"
+        },
+        {
+          "start": "2027-07-02T11:45:00+02:00",
+          "end": "2027-07-02T12:45:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-09T11:45:00+02:00",
+          "end": "2027-07-09T12:45:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-16T11:45:00+02:00",
+          "end": "2027-07-16T12:45:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-23T11:45:00+02:00",
+          "end": "2027-07-23T12:45:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-30T11:45:00+02:00",
+          "end": "2027-07-30T12:45:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-06T11:45:00+02:00",
+          "end": "2027-08-06T12:45:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-13T11:45:00+02:00",
+          "end": "2027-08-13T12:45:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-20T11:45:00+02:00",
+          "end": "2027-08-20T12:45:00+02:00"
+        },
+        {
+          "start": "2027-08-27T11:45:00+02:00",
+          "end": "2027-08-27T12:45:00+02:00"
+        },
+        {
+          "start": "2027-09-03T11:45:00+02:00",
+          "end": "2027-09-03T12:45:00+02:00"
+        },
+        {
+          "start": "2027-09-10T11:45:00+02:00",
+          "end": "2027-09-10T12:45:00+02:00"
+        },
+        {
+          "start": "2027-09-17T11:45:00+02:00",
+          "end": "2027-09-17T12:45:00+02:00"
+        },
+        {
+          "start": "2027-09-24T11:45:00+02:00",
+          "end": "2027-09-24T12:45:00+02:00"
+        },
+        {
+          "start": "2027-10-01T11:45:00+02:00",
+          "end": "2027-10-01T12:45:00+02:00"
+        },
+        {
+          "start": "2027-10-08T11:45:00+02:00",
+          "end": "2027-10-08T12:45:00+02:00"
+        },
+        {
+          "start": "2027-10-15T11:45:00+02:00",
+          "end": "2027-10-15T12:45:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-10-22T11:45:00+02:00",
+          "end": "2027-10-22T12:45:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-10-29T11:45:00+02:00",
+          "end": "2027-10-29T12:45:00+02:00"
+        },
+        {
+          "start": "2027-11-05T11:45:00+01:00",
+          "end": "2027-11-05T12:45:00+01:00"
+        },
+        {
+          "start": "2027-11-12T11:45:00+01:00",
+          "end": "2027-11-12T12:45:00+01:00"
+        },
+        {
+          "start": "2027-11-19T11:45:00+01:00",
+          "end": "2027-11-19T12:45:00+01:00"
+        },
+        {
+          "start": "2027-11-26T11:45:00+01:00",
+          "end": "2027-11-26T12:45:00+01:00"
+        },
+        {
+          "start": "2027-12-03T11:45:00+01:00",
+          "end": "2027-12-03T12:45:00+01:00"
+        },
+        {
+          "start": "2027-12-10T11:45:00+01:00",
+          "end": "2027-12-10T12:45:00+01:00"
+        },
+        {
+          "start": "2027-12-17T11:45:00+01:00",
+          "end": "2027-12-17T12:45:00+01:00"
+        },
+        {
+          "start": "2027-12-24T11:45:00+01:00",
+          "end": "2027-12-24T12:45:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2027-12-31T11:45:00+01:00",
+          "end": "2027-12-31T12:45:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        }
+      ],
+      "listedAt": "2027-01-01T04:45:35+01:00",
+      "price": "125 €"
+    },
+    {
       "id": "sca23sri",
       "providerId": "pinguin-schwimmschule-sc-potsdam",
       "venueId": "pinguin-schwimmschule-sc-potsdam",
@@ -11156,16 +11646,11 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anfrage per Telefon oder E-Mail bei der Schwimmschule",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T06:19:52+01:00"
       },
       "url": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/babyschwimmen/",
       "sourceUrl": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/babyschwimmen/",
       "sessions": [
-        {
-          "start": "2026-12-31T09:00:00+01:00",
-          "end": "2026-12-31T13:30:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
         {
           "start": "2027-01-05T09:00:00+01:00",
           "end": "2027-01-05T13:30:00+01:00"
@@ -11855,7 +12340,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anfrage per Telefon oder E-Mail bei der Schwimmschule",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T06:19:52+01:00"
       },
       "url": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/babyschwimmen/",
       "sourceUrl": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/babyschwimmen/",
@@ -12113,7 +12598,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anfrage per Telefon oder E-Mail bei der Schwimmschule",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T06:19:52+01:00"
       },
       "url": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/babyschwimmen/",
       "sourceUrl": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/babyschwimmen/",
@@ -12349,6 +12834,2192 @@
       }
     },
     {
+      "id": "s0bmsdq2",
+      "providerId": "pinguin-schwimmschule-sc-potsdam",
+      "venueId": "pinguin-schwimmschule-sc-potsdam-stephensonstrasse-1",
+      "title": "Eltern-Kind-Sport Babelsberg (Mi 15:30)",
+      "summary": "Gemeinsame Bewegungsstunde für Eltern und Kind, angeleitet von einem Übungsleiter. Wöchentlich, ohne festes Ende.",
+      "category": "bewegung",
+      "topics": [
+        "eltern-kind-turnen",
+        "bewegung"
+      ],
+      "format": "regelmaessig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Keine Platzangabe auf der Seite; Anfrage beim Veranstalter",
+        "checkedAt": "2027-01-01T06:19:52+01:00"
+      },
+      "url": "https://www.sc-potsdam.de/kindersport/session/eltern-kind-sport/",
+      "sourceUrl": "https://www.sc-potsdam.de/kindersport/session/eltern-kind-sport/",
+      "sessions": [
+        {
+          "start": "2027-01-06T15:30:00+01:00",
+          "end": "2027-01-06T16:15:00+01:00"
+        },
+        {
+          "start": "2027-01-13T15:30:00+01:00",
+          "end": "2027-01-13T16:15:00+01:00"
+        },
+        {
+          "start": "2027-01-20T15:30:00+01:00",
+          "end": "2027-01-20T16:15:00+01:00"
+        },
+        {
+          "start": "2027-01-27T15:30:00+01:00",
+          "end": "2027-01-27T16:15:00+01:00"
+        },
+        {
+          "start": "2027-02-03T15:30:00+01:00",
+          "end": "2027-02-03T16:15:00+01:00",
+          "maybeOff": "Winterferien"
+        },
+        {
+          "start": "2027-02-10T15:30:00+01:00",
+          "end": "2027-02-10T16:15:00+01:00"
+        },
+        {
+          "start": "2027-02-17T15:30:00+01:00",
+          "end": "2027-02-17T16:15:00+01:00"
+        },
+        {
+          "start": "2027-02-24T15:30:00+01:00",
+          "end": "2027-02-24T16:15:00+01:00"
+        },
+        {
+          "start": "2027-03-03T15:30:00+01:00",
+          "end": "2027-03-03T16:15:00+01:00"
+        },
+        {
+          "start": "2027-03-10T15:30:00+01:00",
+          "end": "2027-03-10T16:15:00+01:00"
+        },
+        {
+          "start": "2027-03-17T15:30:00+01:00",
+          "end": "2027-03-17T16:15:00+01:00"
+        },
+        {
+          "start": "2027-03-24T15:30:00+01:00",
+          "end": "2027-03-24T16:15:00+01:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-03-31T15:30:00+02:00",
+          "end": "2027-03-31T16:15:00+02:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-04-07T15:30:00+02:00",
+          "end": "2027-04-07T16:15:00+02:00"
+        },
+        {
+          "start": "2027-04-14T15:30:00+02:00",
+          "end": "2027-04-14T16:15:00+02:00"
+        },
+        {
+          "start": "2027-04-21T15:30:00+02:00",
+          "end": "2027-04-21T16:15:00+02:00"
+        },
+        {
+          "start": "2027-04-28T15:30:00+02:00",
+          "end": "2027-04-28T16:15:00+02:00"
+        },
+        {
+          "start": "2027-05-05T15:30:00+02:00",
+          "end": "2027-05-05T16:15:00+02:00"
+        },
+        {
+          "start": "2027-05-12T15:30:00+02:00",
+          "end": "2027-05-12T16:15:00+02:00"
+        },
+        {
+          "start": "2027-05-19T15:30:00+02:00",
+          "end": "2027-05-19T16:15:00+02:00"
+        },
+        {
+          "start": "2027-05-26T15:30:00+02:00",
+          "end": "2027-05-26T16:15:00+02:00"
+        },
+        {
+          "start": "2027-06-02T15:30:00+02:00",
+          "end": "2027-06-02T16:15:00+02:00"
+        },
+        {
+          "start": "2027-06-09T15:30:00+02:00",
+          "end": "2027-06-09T16:15:00+02:00"
+        },
+        {
+          "start": "2027-06-16T15:30:00+02:00",
+          "end": "2027-06-16T16:15:00+02:00"
+        },
+        {
+          "start": "2027-06-23T15:30:00+02:00",
+          "end": "2027-06-23T16:15:00+02:00"
+        },
+        {
+          "start": "2027-06-30T15:30:00+02:00",
+          "end": "2027-06-30T16:15:00+02:00"
+        },
+        {
+          "start": "2027-07-07T15:30:00+02:00",
+          "end": "2027-07-07T16:15:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-14T15:30:00+02:00",
+          "end": "2027-07-14T16:15:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-21T15:30:00+02:00",
+          "end": "2027-07-21T16:15:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-28T15:30:00+02:00",
+          "end": "2027-07-28T16:15:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-04T15:30:00+02:00",
+          "end": "2027-08-04T16:15:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-11T15:30:00+02:00",
+          "end": "2027-08-11T16:15:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-18T15:30:00+02:00",
+          "end": "2027-08-18T16:15:00+02:00"
+        },
+        {
+          "start": "2027-08-25T15:30:00+02:00",
+          "end": "2027-08-25T16:15:00+02:00"
+        },
+        {
+          "start": "2027-09-01T15:30:00+02:00",
+          "end": "2027-09-01T16:15:00+02:00"
+        },
+        {
+          "start": "2027-09-08T15:30:00+02:00",
+          "end": "2027-09-08T16:15:00+02:00"
+        },
+        {
+          "start": "2027-09-15T15:30:00+02:00",
+          "end": "2027-09-15T16:15:00+02:00"
+        },
+        {
+          "start": "2027-09-22T15:30:00+02:00",
+          "end": "2027-09-22T16:15:00+02:00"
+        },
+        {
+          "start": "2027-09-29T15:30:00+02:00",
+          "end": "2027-09-29T16:15:00+02:00"
+        },
+        {
+          "start": "2027-10-06T15:30:00+02:00",
+          "end": "2027-10-06T16:15:00+02:00"
+        },
+        {
+          "start": "2027-10-13T15:30:00+02:00",
+          "end": "2027-10-13T16:15:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-10-20T15:30:00+02:00",
+          "end": "2027-10-20T16:15:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-10-27T15:30:00+02:00",
+          "end": "2027-10-27T16:15:00+02:00"
+        },
+        {
+          "start": "2027-11-03T15:30:00+01:00",
+          "end": "2027-11-03T16:15:00+01:00"
+        },
+        {
+          "start": "2027-11-10T15:30:00+01:00",
+          "end": "2027-11-10T16:15:00+01:00"
+        },
+        {
+          "start": "2027-11-17T15:30:00+01:00",
+          "end": "2027-11-17T16:15:00+01:00"
+        },
+        {
+          "start": "2027-11-24T15:30:00+01:00",
+          "end": "2027-11-24T16:15:00+01:00"
+        },
+        {
+          "start": "2027-12-01T15:30:00+01:00",
+          "end": "2027-12-01T16:15:00+01:00"
+        },
+        {
+          "start": "2027-12-08T15:30:00+01:00",
+          "end": "2027-12-08T16:15:00+01:00"
+        },
+        {
+          "start": "2027-12-15T15:30:00+01:00",
+          "end": "2027-12-15T16:15:00+01:00"
+        },
+        {
+          "start": "2027-12-22T15:30:00+01:00",
+          "end": "2027-12-22T16:15:00+01:00"
+        },
+        {
+          "start": "2027-12-29T15:30:00+01:00",
+          "end": "2027-12-29T16:15:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        }
+      ],
+      "listedAt": "2027-01-01T06:32:29+01:00"
+    },
+    {
+      "id": "u8x9tt2b",
+      "providerId": "pinguin-schwimmschule-sc-potsdam",
+      "venueId": "pinguin-schwimmschule-sc-potsdam-esplanade-3",
+      "title": "Eltern-Kind-Sport Bornstedt (Mo 16:45)",
+      "summary": "Gemeinsame Bewegungsstunde für Eltern und Kind, angeleitet von einem Übungsleiter. Wöchentlich, ohne festes Ende.",
+      "category": "bewegung",
+      "topics": [
+        "eltern-kind-turnen",
+        "bewegung"
+      ],
+      "format": "regelmaessig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Keine Platzangabe auf der Seite; Anfrage beim Veranstalter",
+        "checkedAt": "2027-01-01T06:19:52+01:00"
+      },
+      "url": "https://www.sc-potsdam.de/kindersport/session/eltern-kind-sport/",
+      "sourceUrl": "https://www.sc-potsdam.de/kindersport/session/eltern-kind-sport/",
+      "sessions": [
+        {
+          "start": "2027-01-04T16:45:00+01:00",
+          "end": "2027-01-04T17:30:00+01:00"
+        },
+        {
+          "start": "2027-01-11T16:45:00+01:00",
+          "end": "2027-01-11T17:30:00+01:00"
+        },
+        {
+          "start": "2027-01-18T16:45:00+01:00",
+          "end": "2027-01-18T17:30:00+01:00"
+        },
+        {
+          "start": "2027-01-25T16:45:00+01:00",
+          "end": "2027-01-25T17:30:00+01:00"
+        },
+        {
+          "start": "2027-02-01T16:45:00+01:00",
+          "end": "2027-02-01T17:30:00+01:00",
+          "maybeOff": "Winterferien"
+        },
+        {
+          "start": "2027-02-08T16:45:00+01:00",
+          "end": "2027-02-08T17:30:00+01:00"
+        },
+        {
+          "start": "2027-02-15T16:45:00+01:00",
+          "end": "2027-02-15T17:30:00+01:00"
+        },
+        {
+          "start": "2027-02-22T16:45:00+01:00",
+          "end": "2027-02-22T17:30:00+01:00"
+        },
+        {
+          "start": "2027-03-01T16:45:00+01:00",
+          "end": "2027-03-01T17:30:00+01:00"
+        },
+        {
+          "start": "2027-03-08T16:45:00+01:00",
+          "end": "2027-03-08T17:30:00+01:00"
+        },
+        {
+          "start": "2027-03-15T16:45:00+01:00",
+          "end": "2027-03-15T17:30:00+01:00"
+        },
+        {
+          "start": "2027-03-22T16:45:00+01:00",
+          "end": "2027-03-22T17:30:00+01:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-03-29T16:45:00+02:00",
+          "end": "2027-03-29T17:30:00+02:00",
+          "maybeOff": "Ostermontag"
+        },
+        {
+          "start": "2027-04-05T16:45:00+02:00",
+          "end": "2027-04-05T17:30:00+02:00"
+        },
+        {
+          "start": "2027-04-12T16:45:00+02:00",
+          "end": "2027-04-12T17:30:00+02:00"
+        },
+        {
+          "start": "2027-04-19T16:45:00+02:00",
+          "end": "2027-04-19T17:30:00+02:00"
+        },
+        {
+          "start": "2027-04-26T16:45:00+02:00",
+          "end": "2027-04-26T17:30:00+02:00"
+        },
+        {
+          "start": "2027-05-03T16:45:00+02:00",
+          "end": "2027-05-03T17:30:00+02:00"
+        },
+        {
+          "start": "2027-05-10T16:45:00+02:00",
+          "end": "2027-05-10T17:30:00+02:00"
+        },
+        {
+          "start": "2027-05-17T16:45:00+02:00",
+          "end": "2027-05-17T17:30:00+02:00",
+          "maybeOff": "Pfingstmontag"
+        },
+        {
+          "start": "2027-05-24T16:45:00+02:00",
+          "end": "2027-05-24T17:30:00+02:00"
+        },
+        {
+          "start": "2027-05-31T16:45:00+02:00",
+          "end": "2027-05-31T17:30:00+02:00"
+        },
+        {
+          "start": "2027-06-07T16:45:00+02:00",
+          "end": "2027-06-07T17:30:00+02:00"
+        },
+        {
+          "start": "2027-06-14T16:45:00+02:00",
+          "end": "2027-06-14T17:30:00+02:00"
+        },
+        {
+          "start": "2027-06-21T16:45:00+02:00",
+          "end": "2027-06-21T17:30:00+02:00"
+        },
+        {
+          "start": "2027-06-28T16:45:00+02:00",
+          "end": "2027-06-28T17:30:00+02:00"
+        },
+        {
+          "start": "2027-07-05T16:45:00+02:00",
+          "end": "2027-07-05T17:30:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-12T16:45:00+02:00",
+          "end": "2027-07-12T17:30:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-19T16:45:00+02:00",
+          "end": "2027-07-19T17:30:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-26T16:45:00+02:00",
+          "end": "2027-07-26T17:30:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-02T16:45:00+02:00",
+          "end": "2027-08-02T17:30:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-09T16:45:00+02:00",
+          "end": "2027-08-09T17:30:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-16T16:45:00+02:00",
+          "end": "2027-08-16T17:30:00+02:00"
+        },
+        {
+          "start": "2027-08-23T16:45:00+02:00",
+          "end": "2027-08-23T17:30:00+02:00"
+        },
+        {
+          "start": "2027-08-30T16:45:00+02:00",
+          "end": "2027-08-30T17:30:00+02:00"
+        },
+        {
+          "start": "2027-09-06T16:45:00+02:00",
+          "end": "2027-09-06T17:30:00+02:00"
+        },
+        {
+          "start": "2027-09-13T16:45:00+02:00",
+          "end": "2027-09-13T17:30:00+02:00"
+        },
+        {
+          "start": "2027-09-20T16:45:00+02:00",
+          "end": "2027-09-20T17:30:00+02:00"
+        },
+        {
+          "start": "2027-09-27T16:45:00+02:00",
+          "end": "2027-09-27T17:30:00+02:00"
+        },
+        {
+          "start": "2027-10-04T16:45:00+02:00",
+          "end": "2027-10-04T17:30:00+02:00"
+        },
+        {
+          "start": "2027-10-11T16:45:00+02:00",
+          "end": "2027-10-11T17:30:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-10-18T16:45:00+02:00",
+          "end": "2027-10-18T17:30:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-10-25T16:45:00+02:00",
+          "end": "2027-10-25T17:30:00+02:00"
+        },
+        {
+          "start": "2027-11-01T16:45:00+01:00",
+          "end": "2027-11-01T17:30:00+01:00"
+        },
+        {
+          "start": "2027-11-08T16:45:00+01:00",
+          "end": "2027-11-08T17:30:00+01:00"
+        },
+        {
+          "start": "2027-11-15T16:45:00+01:00",
+          "end": "2027-11-15T17:30:00+01:00"
+        },
+        {
+          "start": "2027-11-22T16:45:00+01:00",
+          "end": "2027-11-22T17:30:00+01:00"
+        },
+        {
+          "start": "2027-11-29T16:45:00+01:00",
+          "end": "2027-11-29T17:30:00+01:00"
+        },
+        {
+          "start": "2027-12-06T16:45:00+01:00",
+          "end": "2027-12-06T17:30:00+01:00"
+        },
+        {
+          "start": "2027-12-13T16:45:00+01:00",
+          "end": "2027-12-13T17:30:00+01:00"
+        },
+        {
+          "start": "2027-12-20T16:45:00+01:00",
+          "end": "2027-12-20T17:30:00+01:00"
+        },
+        {
+          "start": "2027-12-27T16:45:00+01:00",
+          "end": "2027-12-27T17:30:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        }
+      ],
+      "listedAt": "2027-01-01T06:32:29+01:00"
+    },
+    {
+      "id": "uk9bp8sj",
+      "providerId": "pinguin-schwimmschule-sc-potsdam",
+      "venueId": "pinguin-schwimmschule-sc-potsdam-gutenbergstrasse-50",
+      "title": "Eltern-Kind-Sport Innenstadt (Mi 16:30)",
+      "summary": "Gemeinsame Bewegungsstunde für Eltern und Kind, angeleitet von einem Übungsleiter. Wöchentlich, ohne festes Ende.",
+      "category": "bewegung",
+      "topics": [
+        "eltern-kind-turnen",
+        "bewegung"
+      ],
+      "format": "regelmaessig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Keine Platzangabe auf der Seite; Anfrage beim Veranstalter",
+        "checkedAt": "2027-01-01T06:19:52+01:00"
+      },
+      "url": "https://www.sc-potsdam.de/kindersport/session/eltern-kind-sport/",
+      "sourceUrl": "https://www.sc-potsdam.de/kindersport/session/eltern-kind-sport/",
+      "sessions": [
+        {
+          "start": "2027-01-06T16:30:00+01:00",
+          "end": "2027-01-06T17:15:00+01:00"
+        },
+        {
+          "start": "2027-01-13T16:30:00+01:00",
+          "end": "2027-01-13T17:15:00+01:00"
+        },
+        {
+          "start": "2027-01-20T16:30:00+01:00",
+          "end": "2027-01-20T17:15:00+01:00"
+        },
+        {
+          "start": "2027-01-27T16:30:00+01:00",
+          "end": "2027-01-27T17:15:00+01:00"
+        },
+        {
+          "start": "2027-02-03T16:30:00+01:00",
+          "end": "2027-02-03T17:15:00+01:00",
+          "maybeOff": "Winterferien"
+        },
+        {
+          "start": "2027-02-10T16:30:00+01:00",
+          "end": "2027-02-10T17:15:00+01:00"
+        },
+        {
+          "start": "2027-02-17T16:30:00+01:00",
+          "end": "2027-02-17T17:15:00+01:00"
+        },
+        {
+          "start": "2027-02-24T16:30:00+01:00",
+          "end": "2027-02-24T17:15:00+01:00"
+        },
+        {
+          "start": "2027-03-03T16:30:00+01:00",
+          "end": "2027-03-03T17:15:00+01:00"
+        },
+        {
+          "start": "2027-03-10T16:30:00+01:00",
+          "end": "2027-03-10T17:15:00+01:00"
+        },
+        {
+          "start": "2027-03-17T16:30:00+01:00",
+          "end": "2027-03-17T17:15:00+01:00"
+        },
+        {
+          "start": "2027-03-24T16:30:00+01:00",
+          "end": "2027-03-24T17:15:00+01:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-03-31T16:30:00+02:00",
+          "end": "2027-03-31T17:15:00+02:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-04-07T16:30:00+02:00",
+          "end": "2027-04-07T17:15:00+02:00"
+        },
+        {
+          "start": "2027-04-14T16:30:00+02:00",
+          "end": "2027-04-14T17:15:00+02:00"
+        },
+        {
+          "start": "2027-04-21T16:30:00+02:00",
+          "end": "2027-04-21T17:15:00+02:00"
+        },
+        {
+          "start": "2027-04-28T16:30:00+02:00",
+          "end": "2027-04-28T17:15:00+02:00"
+        },
+        {
+          "start": "2027-05-05T16:30:00+02:00",
+          "end": "2027-05-05T17:15:00+02:00"
+        },
+        {
+          "start": "2027-05-12T16:30:00+02:00",
+          "end": "2027-05-12T17:15:00+02:00"
+        },
+        {
+          "start": "2027-05-19T16:30:00+02:00",
+          "end": "2027-05-19T17:15:00+02:00"
+        },
+        {
+          "start": "2027-05-26T16:30:00+02:00",
+          "end": "2027-05-26T17:15:00+02:00"
+        },
+        {
+          "start": "2027-06-02T16:30:00+02:00",
+          "end": "2027-06-02T17:15:00+02:00"
+        },
+        {
+          "start": "2027-06-09T16:30:00+02:00",
+          "end": "2027-06-09T17:15:00+02:00"
+        },
+        {
+          "start": "2027-06-16T16:30:00+02:00",
+          "end": "2027-06-16T17:15:00+02:00"
+        },
+        {
+          "start": "2027-06-23T16:30:00+02:00",
+          "end": "2027-06-23T17:15:00+02:00"
+        },
+        {
+          "start": "2027-06-30T16:30:00+02:00",
+          "end": "2027-06-30T17:15:00+02:00"
+        },
+        {
+          "start": "2027-07-07T16:30:00+02:00",
+          "end": "2027-07-07T17:15:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-14T16:30:00+02:00",
+          "end": "2027-07-14T17:15:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-21T16:30:00+02:00",
+          "end": "2027-07-21T17:15:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-28T16:30:00+02:00",
+          "end": "2027-07-28T17:15:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-04T16:30:00+02:00",
+          "end": "2027-08-04T17:15:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-11T16:30:00+02:00",
+          "end": "2027-08-11T17:15:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-18T16:30:00+02:00",
+          "end": "2027-08-18T17:15:00+02:00"
+        },
+        {
+          "start": "2027-08-25T16:30:00+02:00",
+          "end": "2027-08-25T17:15:00+02:00"
+        },
+        {
+          "start": "2027-09-01T16:30:00+02:00",
+          "end": "2027-09-01T17:15:00+02:00"
+        },
+        {
+          "start": "2027-09-08T16:30:00+02:00",
+          "end": "2027-09-08T17:15:00+02:00"
+        },
+        {
+          "start": "2027-09-15T16:30:00+02:00",
+          "end": "2027-09-15T17:15:00+02:00"
+        },
+        {
+          "start": "2027-09-22T16:30:00+02:00",
+          "end": "2027-09-22T17:15:00+02:00"
+        },
+        {
+          "start": "2027-09-29T16:30:00+02:00",
+          "end": "2027-09-29T17:15:00+02:00"
+        },
+        {
+          "start": "2027-10-06T16:30:00+02:00",
+          "end": "2027-10-06T17:15:00+02:00"
+        },
+        {
+          "start": "2027-10-13T16:30:00+02:00",
+          "end": "2027-10-13T17:15:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-10-20T16:30:00+02:00",
+          "end": "2027-10-20T17:15:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-10-27T16:30:00+02:00",
+          "end": "2027-10-27T17:15:00+02:00"
+        },
+        {
+          "start": "2027-11-03T16:30:00+01:00",
+          "end": "2027-11-03T17:15:00+01:00"
+        },
+        {
+          "start": "2027-11-10T16:30:00+01:00",
+          "end": "2027-11-10T17:15:00+01:00"
+        },
+        {
+          "start": "2027-11-17T16:30:00+01:00",
+          "end": "2027-11-17T17:15:00+01:00"
+        },
+        {
+          "start": "2027-11-24T16:30:00+01:00",
+          "end": "2027-11-24T17:15:00+01:00"
+        },
+        {
+          "start": "2027-12-01T16:30:00+01:00",
+          "end": "2027-12-01T17:15:00+01:00"
+        },
+        {
+          "start": "2027-12-08T16:30:00+01:00",
+          "end": "2027-12-08T17:15:00+01:00"
+        },
+        {
+          "start": "2027-12-15T16:30:00+01:00",
+          "end": "2027-12-15T17:15:00+01:00"
+        },
+        {
+          "start": "2027-12-22T16:30:00+01:00",
+          "end": "2027-12-22T17:15:00+01:00"
+        },
+        {
+          "start": "2027-12-29T16:30:00+01:00",
+          "end": "2027-12-29T17:15:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        }
+      ],
+      "listedAt": "2027-01-01T06:32:29+01:00"
+    },
+    {
+      "id": "swhu4trb",
+      "providerId": "pinguin-schwimmschule-sc-potsdam",
+      "venueId": "pinguin-schwimmschule-sc-potsdam-burgstrasse-23a",
+      "title": "Eltern-Kind-Sport Innenstadt II (Di 16:00)",
+      "summary": "Gemeinsame Bewegungsstunde für Eltern und Kind, angeleitet von einem Übungsleiter. Wöchentlich, ohne festes Ende.",
+      "category": "bewegung",
+      "topics": [
+        "eltern-kind-turnen",
+        "bewegung"
+      ],
+      "format": "regelmaessig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Keine Platzangabe auf der Seite; Anfrage beim Veranstalter",
+        "checkedAt": "2027-01-01T06:19:52+01:00"
+      },
+      "url": "https://www.sc-potsdam.de/kindersport/session/eltern-kind-sport/",
+      "sourceUrl": "https://www.sc-potsdam.de/kindersport/session/eltern-kind-sport/",
+      "sessions": [
+        {
+          "start": "2027-01-05T16:00:00+01:00",
+          "end": "2027-01-05T16:45:00+01:00"
+        },
+        {
+          "start": "2027-01-12T16:00:00+01:00",
+          "end": "2027-01-12T16:45:00+01:00"
+        },
+        {
+          "start": "2027-01-19T16:00:00+01:00",
+          "end": "2027-01-19T16:45:00+01:00"
+        },
+        {
+          "start": "2027-01-26T16:00:00+01:00",
+          "end": "2027-01-26T16:45:00+01:00"
+        },
+        {
+          "start": "2027-02-02T16:00:00+01:00",
+          "end": "2027-02-02T16:45:00+01:00",
+          "maybeOff": "Winterferien"
+        },
+        {
+          "start": "2027-02-09T16:00:00+01:00",
+          "end": "2027-02-09T16:45:00+01:00"
+        },
+        {
+          "start": "2027-02-16T16:00:00+01:00",
+          "end": "2027-02-16T16:45:00+01:00"
+        },
+        {
+          "start": "2027-02-23T16:00:00+01:00",
+          "end": "2027-02-23T16:45:00+01:00"
+        },
+        {
+          "start": "2027-03-02T16:00:00+01:00",
+          "end": "2027-03-02T16:45:00+01:00"
+        },
+        {
+          "start": "2027-03-09T16:00:00+01:00",
+          "end": "2027-03-09T16:45:00+01:00"
+        },
+        {
+          "start": "2027-03-16T16:00:00+01:00",
+          "end": "2027-03-16T16:45:00+01:00"
+        },
+        {
+          "start": "2027-03-23T16:00:00+01:00",
+          "end": "2027-03-23T16:45:00+01:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-03-30T16:00:00+02:00",
+          "end": "2027-03-30T16:45:00+02:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-04-06T16:00:00+02:00",
+          "end": "2027-04-06T16:45:00+02:00"
+        },
+        {
+          "start": "2027-04-13T16:00:00+02:00",
+          "end": "2027-04-13T16:45:00+02:00"
+        },
+        {
+          "start": "2027-04-20T16:00:00+02:00",
+          "end": "2027-04-20T16:45:00+02:00"
+        },
+        {
+          "start": "2027-04-27T16:00:00+02:00",
+          "end": "2027-04-27T16:45:00+02:00"
+        },
+        {
+          "start": "2027-05-04T16:00:00+02:00",
+          "end": "2027-05-04T16:45:00+02:00"
+        },
+        {
+          "start": "2027-05-11T16:00:00+02:00",
+          "end": "2027-05-11T16:45:00+02:00"
+        },
+        {
+          "start": "2027-05-18T16:00:00+02:00",
+          "end": "2027-05-18T16:45:00+02:00",
+          "maybeOff": "Pfingstferien"
+        },
+        {
+          "start": "2027-05-25T16:00:00+02:00",
+          "end": "2027-05-25T16:45:00+02:00"
+        },
+        {
+          "start": "2027-06-01T16:00:00+02:00",
+          "end": "2027-06-01T16:45:00+02:00"
+        },
+        {
+          "start": "2027-06-08T16:00:00+02:00",
+          "end": "2027-06-08T16:45:00+02:00"
+        },
+        {
+          "start": "2027-06-15T16:00:00+02:00",
+          "end": "2027-06-15T16:45:00+02:00"
+        },
+        {
+          "start": "2027-06-22T16:00:00+02:00",
+          "end": "2027-06-22T16:45:00+02:00"
+        },
+        {
+          "start": "2027-06-29T16:00:00+02:00",
+          "end": "2027-06-29T16:45:00+02:00"
+        },
+        {
+          "start": "2027-07-06T16:00:00+02:00",
+          "end": "2027-07-06T16:45:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-13T16:00:00+02:00",
+          "end": "2027-07-13T16:45:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-20T16:00:00+02:00",
+          "end": "2027-07-20T16:45:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-27T16:00:00+02:00",
+          "end": "2027-07-27T16:45:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-03T16:00:00+02:00",
+          "end": "2027-08-03T16:45:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-10T16:00:00+02:00",
+          "end": "2027-08-10T16:45:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-17T16:00:00+02:00",
+          "end": "2027-08-17T16:45:00+02:00"
+        },
+        {
+          "start": "2027-08-24T16:00:00+02:00",
+          "end": "2027-08-24T16:45:00+02:00"
+        },
+        {
+          "start": "2027-08-31T16:00:00+02:00",
+          "end": "2027-08-31T16:45:00+02:00"
+        },
+        {
+          "start": "2027-09-07T16:00:00+02:00",
+          "end": "2027-09-07T16:45:00+02:00"
+        },
+        {
+          "start": "2027-09-14T16:00:00+02:00",
+          "end": "2027-09-14T16:45:00+02:00"
+        },
+        {
+          "start": "2027-09-21T16:00:00+02:00",
+          "end": "2027-09-21T16:45:00+02:00"
+        },
+        {
+          "start": "2027-09-28T16:00:00+02:00",
+          "end": "2027-09-28T16:45:00+02:00"
+        },
+        {
+          "start": "2027-10-05T16:00:00+02:00",
+          "end": "2027-10-05T16:45:00+02:00"
+        },
+        {
+          "start": "2027-10-12T16:00:00+02:00",
+          "end": "2027-10-12T16:45:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-10-19T16:00:00+02:00",
+          "end": "2027-10-19T16:45:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-10-26T16:00:00+02:00",
+          "end": "2027-10-26T16:45:00+02:00"
+        },
+        {
+          "start": "2027-11-02T16:00:00+01:00",
+          "end": "2027-11-02T16:45:00+01:00"
+        },
+        {
+          "start": "2027-11-09T16:00:00+01:00",
+          "end": "2027-11-09T16:45:00+01:00"
+        },
+        {
+          "start": "2027-11-16T16:00:00+01:00",
+          "end": "2027-11-16T16:45:00+01:00"
+        },
+        {
+          "start": "2027-11-23T16:00:00+01:00",
+          "end": "2027-11-23T16:45:00+01:00"
+        },
+        {
+          "start": "2027-11-30T16:00:00+01:00",
+          "end": "2027-11-30T16:45:00+01:00"
+        },
+        {
+          "start": "2027-12-07T16:00:00+01:00",
+          "end": "2027-12-07T16:45:00+01:00"
+        },
+        {
+          "start": "2027-12-14T16:00:00+01:00",
+          "end": "2027-12-14T16:45:00+01:00"
+        },
+        {
+          "start": "2027-12-21T16:00:00+01:00",
+          "end": "2027-12-21T16:45:00+01:00"
+        },
+        {
+          "start": "2027-12-28T16:00:00+01:00",
+          "end": "2027-12-28T16:45:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        }
+      ],
+      "listedAt": "2027-01-01T06:32:29+01:00"
+    },
+    {
+      "id": "n8jiqgim",
+      "providerId": "pinguin-schwimmschule-sc-potsdam",
+      "venueId": "pinguin-schwimmschule-sc-potsdam-fritz-von-der-lacken-strasse-2",
+      "title": "Eltern-Kind-Sport Jungfernsee (Di 16:15)",
+      "summary": "Gemeinsame Bewegungsstunde für Eltern und Kind, angeleitet von einem Übungsleiter. Wöchentlich, ohne festes Ende.",
+      "category": "bewegung",
+      "topics": [
+        "eltern-kind-turnen",
+        "bewegung"
+      ],
+      "format": "regelmaessig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Keine Platzangabe auf der Seite; Anfrage beim Veranstalter",
+        "checkedAt": "2027-01-01T06:19:52+01:00"
+      },
+      "url": "https://www.sc-potsdam.de/kindersport/session/eltern-kind-sport/",
+      "sourceUrl": "https://www.sc-potsdam.de/kindersport/session/eltern-kind-sport/",
+      "sessions": [
+        {
+          "start": "2027-01-05T16:15:00+01:00",
+          "end": "2027-01-05T17:00:00+01:00"
+        },
+        {
+          "start": "2027-01-12T16:15:00+01:00",
+          "end": "2027-01-12T17:00:00+01:00"
+        },
+        {
+          "start": "2027-01-19T16:15:00+01:00",
+          "end": "2027-01-19T17:00:00+01:00"
+        },
+        {
+          "start": "2027-01-26T16:15:00+01:00",
+          "end": "2027-01-26T17:00:00+01:00"
+        },
+        {
+          "start": "2027-02-02T16:15:00+01:00",
+          "end": "2027-02-02T17:00:00+01:00",
+          "maybeOff": "Winterferien"
+        },
+        {
+          "start": "2027-02-09T16:15:00+01:00",
+          "end": "2027-02-09T17:00:00+01:00"
+        },
+        {
+          "start": "2027-02-16T16:15:00+01:00",
+          "end": "2027-02-16T17:00:00+01:00"
+        },
+        {
+          "start": "2027-02-23T16:15:00+01:00",
+          "end": "2027-02-23T17:00:00+01:00"
+        },
+        {
+          "start": "2027-03-02T16:15:00+01:00",
+          "end": "2027-03-02T17:00:00+01:00"
+        },
+        {
+          "start": "2027-03-09T16:15:00+01:00",
+          "end": "2027-03-09T17:00:00+01:00"
+        },
+        {
+          "start": "2027-03-16T16:15:00+01:00",
+          "end": "2027-03-16T17:00:00+01:00"
+        },
+        {
+          "start": "2027-03-23T16:15:00+01:00",
+          "end": "2027-03-23T17:00:00+01:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-03-30T16:15:00+02:00",
+          "end": "2027-03-30T17:00:00+02:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-04-06T16:15:00+02:00",
+          "end": "2027-04-06T17:00:00+02:00"
+        },
+        {
+          "start": "2027-04-13T16:15:00+02:00",
+          "end": "2027-04-13T17:00:00+02:00"
+        },
+        {
+          "start": "2027-04-20T16:15:00+02:00",
+          "end": "2027-04-20T17:00:00+02:00"
+        },
+        {
+          "start": "2027-04-27T16:15:00+02:00",
+          "end": "2027-04-27T17:00:00+02:00"
+        },
+        {
+          "start": "2027-05-04T16:15:00+02:00",
+          "end": "2027-05-04T17:00:00+02:00"
+        },
+        {
+          "start": "2027-05-11T16:15:00+02:00",
+          "end": "2027-05-11T17:00:00+02:00"
+        },
+        {
+          "start": "2027-05-18T16:15:00+02:00",
+          "end": "2027-05-18T17:00:00+02:00",
+          "maybeOff": "Pfingstferien"
+        },
+        {
+          "start": "2027-05-25T16:15:00+02:00",
+          "end": "2027-05-25T17:00:00+02:00"
+        },
+        {
+          "start": "2027-06-01T16:15:00+02:00",
+          "end": "2027-06-01T17:00:00+02:00"
+        },
+        {
+          "start": "2027-06-08T16:15:00+02:00",
+          "end": "2027-06-08T17:00:00+02:00"
+        },
+        {
+          "start": "2027-06-15T16:15:00+02:00",
+          "end": "2027-06-15T17:00:00+02:00"
+        },
+        {
+          "start": "2027-06-22T16:15:00+02:00",
+          "end": "2027-06-22T17:00:00+02:00"
+        },
+        {
+          "start": "2027-06-29T16:15:00+02:00",
+          "end": "2027-06-29T17:00:00+02:00"
+        },
+        {
+          "start": "2027-07-06T16:15:00+02:00",
+          "end": "2027-07-06T17:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-13T16:15:00+02:00",
+          "end": "2027-07-13T17:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-20T16:15:00+02:00",
+          "end": "2027-07-20T17:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-27T16:15:00+02:00",
+          "end": "2027-07-27T17:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-03T16:15:00+02:00",
+          "end": "2027-08-03T17:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-10T16:15:00+02:00",
+          "end": "2027-08-10T17:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-17T16:15:00+02:00",
+          "end": "2027-08-17T17:00:00+02:00"
+        },
+        {
+          "start": "2027-08-24T16:15:00+02:00",
+          "end": "2027-08-24T17:00:00+02:00"
+        },
+        {
+          "start": "2027-08-31T16:15:00+02:00",
+          "end": "2027-08-31T17:00:00+02:00"
+        },
+        {
+          "start": "2027-09-07T16:15:00+02:00",
+          "end": "2027-09-07T17:00:00+02:00"
+        },
+        {
+          "start": "2027-09-14T16:15:00+02:00",
+          "end": "2027-09-14T17:00:00+02:00"
+        },
+        {
+          "start": "2027-09-21T16:15:00+02:00",
+          "end": "2027-09-21T17:00:00+02:00"
+        },
+        {
+          "start": "2027-09-28T16:15:00+02:00",
+          "end": "2027-09-28T17:00:00+02:00"
+        },
+        {
+          "start": "2027-10-05T16:15:00+02:00",
+          "end": "2027-10-05T17:00:00+02:00"
+        },
+        {
+          "start": "2027-10-12T16:15:00+02:00",
+          "end": "2027-10-12T17:00:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-10-19T16:15:00+02:00",
+          "end": "2027-10-19T17:00:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-10-26T16:15:00+02:00",
+          "end": "2027-10-26T17:00:00+02:00"
+        },
+        {
+          "start": "2027-11-02T16:15:00+01:00",
+          "end": "2027-11-02T17:00:00+01:00"
+        },
+        {
+          "start": "2027-11-09T16:15:00+01:00",
+          "end": "2027-11-09T17:00:00+01:00"
+        },
+        {
+          "start": "2027-11-16T16:15:00+01:00",
+          "end": "2027-11-16T17:00:00+01:00"
+        },
+        {
+          "start": "2027-11-23T16:15:00+01:00",
+          "end": "2027-11-23T17:00:00+01:00"
+        },
+        {
+          "start": "2027-11-30T16:15:00+01:00",
+          "end": "2027-11-30T17:00:00+01:00"
+        },
+        {
+          "start": "2027-12-07T16:15:00+01:00",
+          "end": "2027-12-07T17:00:00+01:00"
+        },
+        {
+          "start": "2027-12-14T16:15:00+01:00",
+          "end": "2027-12-14T17:00:00+01:00"
+        },
+        {
+          "start": "2027-12-21T16:15:00+01:00",
+          "end": "2027-12-21T17:00:00+01:00"
+        },
+        {
+          "start": "2027-12-28T16:15:00+01:00",
+          "end": "2027-12-28T17:00:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        }
+      ],
+      "listedAt": "2027-01-01T06:32:29+01:00"
+    },
+    {
+      "id": "vda9kymo",
+      "providerId": "pinguin-schwimmschule-sc-potsdam",
+      "venueId": "pinguin-schwimmschule-sc-potsdam-fritz-von-der-lacken-strasse-2",
+      "title": "Eltern-Kind-Sport Jungfernsee (Di 17:00)",
+      "summary": "Gemeinsame Bewegungsstunde für Eltern und Kind, angeleitet von einem Übungsleiter. Wöchentlich, ohne festes Ende.",
+      "category": "bewegung",
+      "topics": [
+        "eltern-kind-turnen",
+        "bewegung"
+      ],
+      "format": "regelmaessig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Keine Platzangabe auf der Seite; Anfrage beim Veranstalter",
+        "checkedAt": "2027-01-01T06:19:52+01:00"
+      },
+      "url": "https://www.sc-potsdam.de/kindersport/session/eltern-kind-sport/",
+      "sourceUrl": "https://www.sc-potsdam.de/kindersport/session/eltern-kind-sport/",
+      "sessions": [
+        {
+          "start": "2027-01-05T17:00:00+01:00",
+          "end": "2027-01-05T17:45:00+01:00"
+        },
+        {
+          "start": "2027-01-12T17:00:00+01:00",
+          "end": "2027-01-12T17:45:00+01:00"
+        },
+        {
+          "start": "2027-01-19T17:00:00+01:00",
+          "end": "2027-01-19T17:45:00+01:00"
+        },
+        {
+          "start": "2027-01-26T17:00:00+01:00",
+          "end": "2027-01-26T17:45:00+01:00"
+        },
+        {
+          "start": "2027-02-02T17:00:00+01:00",
+          "end": "2027-02-02T17:45:00+01:00",
+          "maybeOff": "Winterferien"
+        },
+        {
+          "start": "2027-02-09T17:00:00+01:00",
+          "end": "2027-02-09T17:45:00+01:00"
+        },
+        {
+          "start": "2027-02-16T17:00:00+01:00",
+          "end": "2027-02-16T17:45:00+01:00"
+        },
+        {
+          "start": "2027-02-23T17:00:00+01:00",
+          "end": "2027-02-23T17:45:00+01:00"
+        },
+        {
+          "start": "2027-03-02T17:00:00+01:00",
+          "end": "2027-03-02T17:45:00+01:00"
+        },
+        {
+          "start": "2027-03-09T17:00:00+01:00",
+          "end": "2027-03-09T17:45:00+01:00"
+        },
+        {
+          "start": "2027-03-16T17:00:00+01:00",
+          "end": "2027-03-16T17:45:00+01:00"
+        },
+        {
+          "start": "2027-03-23T17:00:00+01:00",
+          "end": "2027-03-23T17:45:00+01:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-03-30T17:00:00+02:00",
+          "end": "2027-03-30T17:45:00+02:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-04-06T17:00:00+02:00",
+          "end": "2027-04-06T17:45:00+02:00"
+        },
+        {
+          "start": "2027-04-13T17:00:00+02:00",
+          "end": "2027-04-13T17:45:00+02:00"
+        },
+        {
+          "start": "2027-04-20T17:00:00+02:00",
+          "end": "2027-04-20T17:45:00+02:00"
+        },
+        {
+          "start": "2027-04-27T17:00:00+02:00",
+          "end": "2027-04-27T17:45:00+02:00"
+        },
+        {
+          "start": "2027-05-04T17:00:00+02:00",
+          "end": "2027-05-04T17:45:00+02:00"
+        },
+        {
+          "start": "2027-05-11T17:00:00+02:00",
+          "end": "2027-05-11T17:45:00+02:00"
+        },
+        {
+          "start": "2027-05-18T17:00:00+02:00",
+          "end": "2027-05-18T17:45:00+02:00",
+          "maybeOff": "Pfingstferien"
+        },
+        {
+          "start": "2027-05-25T17:00:00+02:00",
+          "end": "2027-05-25T17:45:00+02:00"
+        },
+        {
+          "start": "2027-06-01T17:00:00+02:00",
+          "end": "2027-06-01T17:45:00+02:00"
+        },
+        {
+          "start": "2027-06-08T17:00:00+02:00",
+          "end": "2027-06-08T17:45:00+02:00"
+        },
+        {
+          "start": "2027-06-15T17:00:00+02:00",
+          "end": "2027-06-15T17:45:00+02:00"
+        },
+        {
+          "start": "2027-06-22T17:00:00+02:00",
+          "end": "2027-06-22T17:45:00+02:00"
+        },
+        {
+          "start": "2027-06-29T17:00:00+02:00",
+          "end": "2027-06-29T17:45:00+02:00"
+        },
+        {
+          "start": "2027-07-06T17:00:00+02:00",
+          "end": "2027-07-06T17:45:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-13T17:00:00+02:00",
+          "end": "2027-07-13T17:45:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-20T17:00:00+02:00",
+          "end": "2027-07-20T17:45:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-27T17:00:00+02:00",
+          "end": "2027-07-27T17:45:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-03T17:00:00+02:00",
+          "end": "2027-08-03T17:45:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-10T17:00:00+02:00",
+          "end": "2027-08-10T17:45:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-17T17:00:00+02:00",
+          "end": "2027-08-17T17:45:00+02:00"
+        },
+        {
+          "start": "2027-08-24T17:00:00+02:00",
+          "end": "2027-08-24T17:45:00+02:00"
+        },
+        {
+          "start": "2027-08-31T17:00:00+02:00",
+          "end": "2027-08-31T17:45:00+02:00"
+        },
+        {
+          "start": "2027-09-07T17:00:00+02:00",
+          "end": "2027-09-07T17:45:00+02:00"
+        },
+        {
+          "start": "2027-09-14T17:00:00+02:00",
+          "end": "2027-09-14T17:45:00+02:00"
+        },
+        {
+          "start": "2027-09-21T17:00:00+02:00",
+          "end": "2027-09-21T17:45:00+02:00"
+        },
+        {
+          "start": "2027-09-28T17:00:00+02:00",
+          "end": "2027-09-28T17:45:00+02:00"
+        },
+        {
+          "start": "2027-10-05T17:00:00+02:00",
+          "end": "2027-10-05T17:45:00+02:00"
+        },
+        {
+          "start": "2027-10-12T17:00:00+02:00",
+          "end": "2027-10-12T17:45:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-10-19T17:00:00+02:00",
+          "end": "2027-10-19T17:45:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-10-26T17:00:00+02:00",
+          "end": "2027-10-26T17:45:00+02:00"
+        },
+        {
+          "start": "2027-11-02T17:00:00+01:00",
+          "end": "2027-11-02T17:45:00+01:00"
+        },
+        {
+          "start": "2027-11-09T17:00:00+01:00",
+          "end": "2027-11-09T17:45:00+01:00"
+        },
+        {
+          "start": "2027-11-16T17:00:00+01:00",
+          "end": "2027-11-16T17:45:00+01:00"
+        },
+        {
+          "start": "2027-11-23T17:00:00+01:00",
+          "end": "2027-11-23T17:45:00+01:00"
+        },
+        {
+          "start": "2027-11-30T17:00:00+01:00",
+          "end": "2027-11-30T17:45:00+01:00"
+        },
+        {
+          "start": "2027-12-07T17:00:00+01:00",
+          "end": "2027-12-07T17:45:00+01:00"
+        },
+        {
+          "start": "2027-12-14T17:00:00+01:00",
+          "end": "2027-12-14T17:45:00+01:00"
+        },
+        {
+          "start": "2027-12-21T17:00:00+01:00",
+          "end": "2027-12-21T17:45:00+01:00"
+        },
+        {
+          "start": "2027-12-28T17:00:00+01:00",
+          "end": "2027-12-28T17:45:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        }
+      ],
+      "listedAt": "2027-01-01T06:32:29+01:00"
+    },
+    {
+      "id": "ft3k9fm9",
+      "providerId": "pinguin-schwimmschule-sc-potsdam",
+      "venueId": "pinguin-schwimmschule-sc-potsdam-maimi-von-mirbach-strasse-11-13",
+      "title": "Eltern-Kind-Sport Kirchsteigfeld (Di 16:00)",
+      "summary": "Gemeinsame Bewegungsstunde für Eltern und Kind, angeleitet von einem Übungsleiter. Wöchentlich, ohne festes Ende.",
+      "category": "bewegung",
+      "topics": [
+        "eltern-kind-turnen",
+        "bewegung"
+      ],
+      "format": "regelmaessig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Keine Platzangabe auf der Seite; Anfrage beim Veranstalter",
+        "checkedAt": "2027-01-01T06:19:52+01:00"
+      },
+      "url": "https://www.sc-potsdam.de/kindersport/session/eltern-kind-sport/",
+      "sourceUrl": "https://www.sc-potsdam.de/kindersport/session/eltern-kind-sport/",
+      "sessions": [
+        {
+          "start": "2027-01-05T16:00:00+01:00",
+          "end": "2027-01-05T16:45:00+01:00"
+        },
+        {
+          "start": "2027-01-12T16:00:00+01:00",
+          "end": "2027-01-12T16:45:00+01:00"
+        },
+        {
+          "start": "2027-01-19T16:00:00+01:00",
+          "end": "2027-01-19T16:45:00+01:00"
+        },
+        {
+          "start": "2027-01-26T16:00:00+01:00",
+          "end": "2027-01-26T16:45:00+01:00"
+        },
+        {
+          "start": "2027-02-02T16:00:00+01:00",
+          "end": "2027-02-02T16:45:00+01:00",
+          "maybeOff": "Winterferien"
+        },
+        {
+          "start": "2027-02-09T16:00:00+01:00",
+          "end": "2027-02-09T16:45:00+01:00"
+        },
+        {
+          "start": "2027-02-16T16:00:00+01:00",
+          "end": "2027-02-16T16:45:00+01:00"
+        },
+        {
+          "start": "2027-02-23T16:00:00+01:00",
+          "end": "2027-02-23T16:45:00+01:00"
+        },
+        {
+          "start": "2027-03-02T16:00:00+01:00",
+          "end": "2027-03-02T16:45:00+01:00"
+        },
+        {
+          "start": "2027-03-09T16:00:00+01:00",
+          "end": "2027-03-09T16:45:00+01:00"
+        },
+        {
+          "start": "2027-03-16T16:00:00+01:00",
+          "end": "2027-03-16T16:45:00+01:00"
+        },
+        {
+          "start": "2027-03-23T16:00:00+01:00",
+          "end": "2027-03-23T16:45:00+01:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-03-30T16:00:00+02:00",
+          "end": "2027-03-30T16:45:00+02:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-04-06T16:00:00+02:00",
+          "end": "2027-04-06T16:45:00+02:00"
+        },
+        {
+          "start": "2027-04-13T16:00:00+02:00",
+          "end": "2027-04-13T16:45:00+02:00"
+        },
+        {
+          "start": "2027-04-20T16:00:00+02:00",
+          "end": "2027-04-20T16:45:00+02:00"
+        },
+        {
+          "start": "2027-04-27T16:00:00+02:00",
+          "end": "2027-04-27T16:45:00+02:00"
+        },
+        {
+          "start": "2027-05-04T16:00:00+02:00",
+          "end": "2027-05-04T16:45:00+02:00"
+        },
+        {
+          "start": "2027-05-11T16:00:00+02:00",
+          "end": "2027-05-11T16:45:00+02:00"
+        },
+        {
+          "start": "2027-05-18T16:00:00+02:00",
+          "end": "2027-05-18T16:45:00+02:00",
+          "maybeOff": "Pfingstferien"
+        },
+        {
+          "start": "2027-05-25T16:00:00+02:00",
+          "end": "2027-05-25T16:45:00+02:00"
+        },
+        {
+          "start": "2027-06-01T16:00:00+02:00",
+          "end": "2027-06-01T16:45:00+02:00"
+        },
+        {
+          "start": "2027-06-08T16:00:00+02:00",
+          "end": "2027-06-08T16:45:00+02:00"
+        },
+        {
+          "start": "2027-06-15T16:00:00+02:00",
+          "end": "2027-06-15T16:45:00+02:00"
+        },
+        {
+          "start": "2027-06-22T16:00:00+02:00",
+          "end": "2027-06-22T16:45:00+02:00"
+        },
+        {
+          "start": "2027-06-29T16:00:00+02:00",
+          "end": "2027-06-29T16:45:00+02:00"
+        },
+        {
+          "start": "2027-07-06T16:00:00+02:00",
+          "end": "2027-07-06T16:45:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-13T16:00:00+02:00",
+          "end": "2027-07-13T16:45:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-20T16:00:00+02:00",
+          "end": "2027-07-20T16:45:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-27T16:00:00+02:00",
+          "end": "2027-07-27T16:45:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-03T16:00:00+02:00",
+          "end": "2027-08-03T16:45:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-10T16:00:00+02:00",
+          "end": "2027-08-10T16:45:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-17T16:00:00+02:00",
+          "end": "2027-08-17T16:45:00+02:00"
+        },
+        {
+          "start": "2027-08-24T16:00:00+02:00",
+          "end": "2027-08-24T16:45:00+02:00"
+        },
+        {
+          "start": "2027-08-31T16:00:00+02:00",
+          "end": "2027-08-31T16:45:00+02:00"
+        },
+        {
+          "start": "2027-09-07T16:00:00+02:00",
+          "end": "2027-09-07T16:45:00+02:00"
+        },
+        {
+          "start": "2027-09-14T16:00:00+02:00",
+          "end": "2027-09-14T16:45:00+02:00"
+        },
+        {
+          "start": "2027-09-21T16:00:00+02:00",
+          "end": "2027-09-21T16:45:00+02:00"
+        },
+        {
+          "start": "2027-09-28T16:00:00+02:00",
+          "end": "2027-09-28T16:45:00+02:00"
+        },
+        {
+          "start": "2027-10-05T16:00:00+02:00",
+          "end": "2027-10-05T16:45:00+02:00"
+        },
+        {
+          "start": "2027-10-12T16:00:00+02:00",
+          "end": "2027-10-12T16:45:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-10-19T16:00:00+02:00",
+          "end": "2027-10-19T16:45:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-10-26T16:00:00+02:00",
+          "end": "2027-10-26T16:45:00+02:00"
+        },
+        {
+          "start": "2027-11-02T16:00:00+01:00",
+          "end": "2027-11-02T16:45:00+01:00"
+        },
+        {
+          "start": "2027-11-09T16:00:00+01:00",
+          "end": "2027-11-09T16:45:00+01:00"
+        },
+        {
+          "start": "2027-11-16T16:00:00+01:00",
+          "end": "2027-11-16T16:45:00+01:00"
+        },
+        {
+          "start": "2027-11-23T16:00:00+01:00",
+          "end": "2027-11-23T16:45:00+01:00"
+        },
+        {
+          "start": "2027-11-30T16:00:00+01:00",
+          "end": "2027-11-30T16:45:00+01:00"
+        },
+        {
+          "start": "2027-12-07T16:00:00+01:00",
+          "end": "2027-12-07T16:45:00+01:00"
+        },
+        {
+          "start": "2027-12-14T16:00:00+01:00",
+          "end": "2027-12-14T16:45:00+01:00"
+        },
+        {
+          "start": "2027-12-21T16:00:00+01:00",
+          "end": "2027-12-21T16:45:00+01:00"
+        },
+        {
+          "start": "2027-12-28T16:00:00+01:00",
+          "end": "2027-12-28T16:45:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        }
+      ],
+      "listedAt": "2027-01-01T06:32:29+01:00"
+    },
+    {
+      "id": "b7ltrgw6",
+      "providerId": "pinguin-schwimmschule-sc-potsdam",
+      "venueId": "pinguin-schwimmschule-sc-potsdam-clara-zetkin-strasse-14",
+      "title": "Eltern-Kind-Sport Potsdam West (Mo/Mi 16:00)",
+      "summary": "Gemeinsame Bewegungsstunde für Eltern und Kind, angeleitet von einem Übungsleiter. Wöchentlich, ohne festes Ende.",
+      "category": "bewegung",
+      "topics": [
+        "eltern-kind-turnen",
+        "bewegung"
+      ],
+      "format": "regelmaessig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Keine Platzangabe auf der Seite; Anfrage beim Veranstalter",
+        "checkedAt": "2027-01-01T06:19:52+01:00"
+      },
+      "url": "https://www.sc-potsdam.de/kindersport/session/eltern-kind-sport/",
+      "sourceUrl": "https://www.sc-potsdam.de/kindersport/session/eltern-kind-sport/",
+      "sessions": [
+        {
+          "start": "2027-01-04T16:00:00+01:00",
+          "end": "2027-01-04T16:45:00+01:00"
+        },
+        {
+          "start": "2027-01-06T16:00:00+01:00",
+          "end": "2027-01-06T16:45:00+01:00"
+        },
+        {
+          "start": "2027-01-11T16:00:00+01:00",
+          "end": "2027-01-11T16:45:00+01:00"
+        },
+        {
+          "start": "2027-01-13T16:00:00+01:00",
+          "end": "2027-01-13T16:45:00+01:00"
+        },
+        {
+          "start": "2027-01-18T16:00:00+01:00",
+          "end": "2027-01-18T16:45:00+01:00"
+        },
+        {
+          "start": "2027-01-20T16:00:00+01:00",
+          "end": "2027-01-20T16:45:00+01:00"
+        },
+        {
+          "start": "2027-01-25T16:00:00+01:00",
+          "end": "2027-01-25T16:45:00+01:00"
+        },
+        {
+          "start": "2027-01-27T16:00:00+01:00",
+          "end": "2027-01-27T16:45:00+01:00"
+        },
+        {
+          "start": "2027-02-01T16:00:00+01:00",
+          "end": "2027-02-01T16:45:00+01:00",
+          "maybeOff": "Winterferien"
+        },
+        {
+          "start": "2027-02-03T16:00:00+01:00",
+          "end": "2027-02-03T16:45:00+01:00",
+          "maybeOff": "Winterferien"
+        },
+        {
+          "start": "2027-02-08T16:00:00+01:00",
+          "end": "2027-02-08T16:45:00+01:00"
+        },
+        {
+          "start": "2027-02-10T16:00:00+01:00",
+          "end": "2027-02-10T16:45:00+01:00"
+        },
+        {
+          "start": "2027-02-15T16:00:00+01:00",
+          "end": "2027-02-15T16:45:00+01:00"
+        },
+        {
+          "start": "2027-02-17T16:00:00+01:00",
+          "end": "2027-02-17T16:45:00+01:00"
+        },
+        {
+          "start": "2027-02-22T16:00:00+01:00",
+          "end": "2027-02-22T16:45:00+01:00"
+        },
+        {
+          "start": "2027-02-24T16:00:00+01:00",
+          "end": "2027-02-24T16:45:00+01:00"
+        },
+        {
+          "start": "2027-03-01T16:00:00+01:00",
+          "end": "2027-03-01T16:45:00+01:00"
+        },
+        {
+          "start": "2027-03-03T16:00:00+01:00",
+          "end": "2027-03-03T16:45:00+01:00"
+        },
+        {
+          "start": "2027-03-08T16:00:00+01:00",
+          "end": "2027-03-08T16:45:00+01:00"
+        },
+        {
+          "start": "2027-03-10T16:00:00+01:00",
+          "end": "2027-03-10T16:45:00+01:00"
+        },
+        {
+          "start": "2027-03-15T16:00:00+01:00",
+          "end": "2027-03-15T16:45:00+01:00"
+        },
+        {
+          "start": "2027-03-17T16:00:00+01:00",
+          "end": "2027-03-17T16:45:00+01:00"
+        },
+        {
+          "start": "2027-03-22T16:00:00+01:00",
+          "end": "2027-03-22T16:45:00+01:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-03-24T16:00:00+01:00",
+          "end": "2027-03-24T16:45:00+01:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-03-29T16:00:00+02:00",
+          "end": "2027-03-29T16:45:00+02:00",
+          "maybeOff": "Ostermontag"
+        },
+        {
+          "start": "2027-03-31T16:00:00+02:00",
+          "end": "2027-03-31T16:45:00+02:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-04-05T16:00:00+02:00",
+          "end": "2027-04-05T16:45:00+02:00"
+        },
+        {
+          "start": "2027-04-07T16:00:00+02:00",
+          "end": "2027-04-07T16:45:00+02:00"
+        },
+        {
+          "start": "2027-04-12T16:00:00+02:00",
+          "end": "2027-04-12T16:45:00+02:00"
+        },
+        {
+          "start": "2027-04-14T16:00:00+02:00",
+          "end": "2027-04-14T16:45:00+02:00"
+        },
+        {
+          "start": "2027-04-19T16:00:00+02:00",
+          "end": "2027-04-19T16:45:00+02:00"
+        },
+        {
+          "start": "2027-04-21T16:00:00+02:00",
+          "end": "2027-04-21T16:45:00+02:00"
+        },
+        {
+          "start": "2027-04-26T16:00:00+02:00",
+          "end": "2027-04-26T16:45:00+02:00"
+        },
+        {
+          "start": "2027-04-28T16:00:00+02:00",
+          "end": "2027-04-28T16:45:00+02:00"
+        },
+        {
+          "start": "2027-05-03T16:00:00+02:00",
+          "end": "2027-05-03T16:45:00+02:00"
+        },
+        {
+          "start": "2027-05-05T16:00:00+02:00",
+          "end": "2027-05-05T16:45:00+02:00"
+        },
+        {
+          "start": "2027-05-10T16:00:00+02:00",
+          "end": "2027-05-10T16:45:00+02:00"
+        },
+        {
+          "start": "2027-05-12T16:00:00+02:00",
+          "end": "2027-05-12T16:45:00+02:00"
+        },
+        {
+          "start": "2027-05-17T16:00:00+02:00",
+          "end": "2027-05-17T16:45:00+02:00",
+          "maybeOff": "Pfingstmontag"
+        },
+        {
+          "start": "2027-05-19T16:00:00+02:00",
+          "end": "2027-05-19T16:45:00+02:00"
+        },
+        {
+          "start": "2027-05-24T16:00:00+02:00",
+          "end": "2027-05-24T16:45:00+02:00"
+        },
+        {
+          "start": "2027-05-26T16:00:00+02:00",
+          "end": "2027-05-26T16:45:00+02:00"
+        },
+        {
+          "start": "2027-05-31T16:00:00+02:00",
+          "end": "2027-05-31T16:45:00+02:00"
+        },
+        {
+          "start": "2027-06-02T16:00:00+02:00",
+          "end": "2027-06-02T16:45:00+02:00"
+        },
+        {
+          "start": "2027-06-07T16:00:00+02:00",
+          "end": "2027-06-07T16:45:00+02:00"
+        },
+        {
+          "start": "2027-06-09T16:00:00+02:00",
+          "end": "2027-06-09T16:45:00+02:00"
+        },
+        {
+          "start": "2027-06-14T16:00:00+02:00",
+          "end": "2027-06-14T16:45:00+02:00"
+        },
+        {
+          "start": "2027-06-16T16:00:00+02:00",
+          "end": "2027-06-16T16:45:00+02:00"
+        },
+        {
+          "start": "2027-06-21T16:00:00+02:00",
+          "end": "2027-06-21T16:45:00+02:00"
+        },
+        {
+          "start": "2027-06-23T16:00:00+02:00",
+          "end": "2027-06-23T16:45:00+02:00"
+        },
+        {
+          "start": "2027-06-28T16:00:00+02:00",
+          "end": "2027-06-28T16:45:00+02:00"
+        },
+        {
+          "start": "2027-06-30T16:00:00+02:00",
+          "end": "2027-06-30T16:45:00+02:00"
+        },
+        {
+          "start": "2027-07-05T16:00:00+02:00",
+          "end": "2027-07-05T16:45:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-07T16:00:00+02:00",
+          "end": "2027-07-07T16:45:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-12T16:00:00+02:00",
+          "end": "2027-07-12T16:45:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-14T16:00:00+02:00",
+          "end": "2027-07-14T16:45:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-19T16:00:00+02:00",
+          "end": "2027-07-19T16:45:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-21T16:00:00+02:00",
+          "end": "2027-07-21T16:45:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-26T16:00:00+02:00",
+          "end": "2027-07-26T16:45:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-28T16:00:00+02:00",
+          "end": "2027-07-28T16:45:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-02T16:00:00+02:00",
+          "end": "2027-08-02T16:45:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-04T16:00:00+02:00",
+          "end": "2027-08-04T16:45:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-09T16:00:00+02:00",
+          "end": "2027-08-09T16:45:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-11T16:00:00+02:00",
+          "end": "2027-08-11T16:45:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-16T16:00:00+02:00",
+          "end": "2027-08-16T16:45:00+02:00"
+        },
+        {
+          "start": "2027-08-18T16:00:00+02:00",
+          "end": "2027-08-18T16:45:00+02:00"
+        },
+        {
+          "start": "2027-08-23T16:00:00+02:00",
+          "end": "2027-08-23T16:45:00+02:00"
+        },
+        {
+          "start": "2027-08-25T16:00:00+02:00",
+          "end": "2027-08-25T16:45:00+02:00"
+        },
+        {
+          "start": "2027-08-30T16:00:00+02:00",
+          "end": "2027-08-30T16:45:00+02:00"
+        },
+        {
+          "start": "2027-09-01T16:00:00+02:00",
+          "end": "2027-09-01T16:45:00+02:00"
+        },
+        {
+          "start": "2027-09-06T16:00:00+02:00",
+          "end": "2027-09-06T16:45:00+02:00"
+        },
+        {
+          "start": "2027-09-08T16:00:00+02:00",
+          "end": "2027-09-08T16:45:00+02:00"
+        },
+        {
+          "start": "2027-09-13T16:00:00+02:00",
+          "end": "2027-09-13T16:45:00+02:00"
+        },
+        {
+          "start": "2027-09-15T16:00:00+02:00",
+          "end": "2027-09-15T16:45:00+02:00"
+        },
+        {
+          "start": "2027-09-20T16:00:00+02:00",
+          "end": "2027-09-20T16:45:00+02:00"
+        },
+        {
+          "start": "2027-09-22T16:00:00+02:00",
+          "end": "2027-09-22T16:45:00+02:00"
+        },
+        {
+          "start": "2027-09-27T16:00:00+02:00",
+          "end": "2027-09-27T16:45:00+02:00"
+        },
+        {
+          "start": "2027-09-29T16:00:00+02:00",
+          "end": "2027-09-29T16:45:00+02:00"
+        },
+        {
+          "start": "2027-10-04T16:00:00+02:00",
+          "end": "2027-10-04T16:45:00+02:00"
+        },
+        {
+          "start": "2027-10-06T16:00:00+02:00",
+          "end": "2027-10-06T16:45:00+02:00"
+        },
+        {
+          "start": "2027-10-11T16:00:00+02:00",
+          "end": "2027-10-11T16:45:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-10-13T16:00:00+02:00",
+          "end": "2027-10-13T16:45:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-10-18T16:00:00+02:00",
+          "end": "2027-10-18T16:45:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-10-20T16:00:00+02:00",
+          "end": "2027-10-20T16:45:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-10-25T16:00:00+02:00",
+          "end": "2027-10-25T16:45:00+02:00"
+        },
+        {
+          "start": "2027-10-27T16:00:00+02:00",
+          "end": "2027-10-27T16:45:00+02:00"
+        },
+        {
+          "start": "2027-11-01T16:00:00+01:00",
+          "end": "2027-11-01T16:45:00+01:00"
+        },
+        {
+          "start": "2027-11-03T16:00:00+01:00",
+          "end": "2027-11-03T16:45:00+01:00"
+        },
+        {
+          "start": "2027-11-08T16:00:00+01:00",
+          "end": "2027-11-08T16:45:00+01:00"
+        },
+        {
+          "start": "2027-11-10T16:00:00+01:00",
+          "end": "2027-11-10T16:45:00+01:00"
+        },
+        {
+          "start": "2027-11-15T16:00:00+01:00",
+          "end": "2027-11-15T16:45:00+01:00"
+        },
+        {
+          "start": "2027-11-17T16:00:00+01:00",
+          "end": "2027-11-17T16:45:00+01:00"
+        },
+        {
+          "start": "2027-11-22T16:00:00+01:00",
+          "end": "2027-11-22T16:45:00+01:00"
+        },
+        {
+          "start": "2027-11-24T16:00:00+01:00",
+          "end": "2027-11-24T16:45:00+01:00"
+        },
+        {
+          "start": "2027-11-29T16:00:00+01:00",
+          "end": "2027-11-29T16:45:00+01:00"
+        },
+        {
+          "start": "2027-12-01T16:00:00+01:00",
+          "end": "2027-12-01T16:45:00+01:00"
+        },
+        {
+          "start": "2027-12-06T16:00:00+01:00",
+          "end": "2027-12-06T16:45:00+01:00"
+        },
+        {
+          "start": "2027-12-08T16:00:00+01:00",
+          "end": "2027-12-08T16:45:00+01:00"
+        },
+        {
+          "start": "2027-12-13T16:00:00+01:00",
+          "end": "2027-12-13T16:45:00+01:00"
+        },
+        {
+          "start": "2027-12-15T16:00:00+01:00",
+          "end": "2027-12-15T16:45:00+01:00"
+        },
+        {
+          "start": "2027-12-20T16:00:00+01:00",
+          "end": "2027-12-20T16:45:00+01:00"
+        },
+        {
+          "start": "2027-12-22T16:00:00+01:00",
+          "end": "2027-12-22T16:45:00+01:00"
+        },
+        {
+          "start": "2027-12-27T16:00:00+01:00",
+          "end": "2027-12-27T16:45:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2027-12-29T16:00:00+01:00",
+          "end": "2027-12-29T16:45:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        }
+      ],
+      "listedAt": "2027-01-01T06:32:29+01:00"
+    },
+    {
       "id": "l5yrrtvi",
       "providerId": "pinguin-schwimmschule-sc-potsdam",
       "venueId": "pinguin-schwimmschule-sc-potsdam",
@@ -12364,7 +15035,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anfrage per Kontakt oder Voranmeldung online",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T06:19:52+01:00"
       },
       "url": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/kleinkinderschwimmen/",
       "sourceUrl": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/kleinkinderschwimmen/",
@@ -12615,7 +15286,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anfrage per Kontakt oder Voranmeldung online",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T06:19:52+01:00"
       },
       "url": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/kleinkinderschwimmen/",
       "sourceUrl": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/kleinkinderschwimmen/",
@@ -12865,7 +15536,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anfrage per Kontakt oder Voranmeldung online",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T06:19:52+01:00"
       },
       "url": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/kleinkinderschwimmen/",
       "sourceUrl": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/kleinkinderschwimmen/",
@@ -13116,7 +15787,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anfrage per Kontakt oder Voranmeldung online",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T06:19:52+01:00"
       },
       "url": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/kleinkinderschwimmen/",
       "sourceUrl": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/kleinkinderschwimmen/",
@@ -13343,6 +16014,11 @@
           "start": "2027-12-25T09:00:00+01:00",
           "end": "2027-12-25T12:45:00+01:00",
           "maybeOff": "1. Weihnachtsfeiertag"
+        },
+        {
+          "start": "2028-01-01T09:00:00+01:00",
+          "end": "2028-01-01T12:45:00+01:00",
+          "maybeOff": "Neujahr"
         }
       ],
       "listedAt": "2026-12-30T12:17:19+01:00",
@@ -13370,7 +16046,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Alle Gruppen belegt; Platz auf der Warteliste sichern",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://potsdam-bewegt.de/eltern-kind-turnen/",
       "sourceUrl": "https://potsdam-bewegt.de/eltern-kind-turnen/",
@@ -13548,7 +16224,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Alle Gruppen belegt; Platz auf der Warteliste sichern",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://potsdam-bewegt.de/eltern-kind-turnen/",
       "sourceUrl": "https://potsdam-bewegt.de/eltern-kind-turnen/",
@@ -13726,7 +16402,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Alle Gruppen belegt; Platz auf der Warteliste sichern",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://potsdam-bewegt.de/eltern-kind-turnen/",
       "sourceUrl": "https://potsdam-bewegt.de/eltern-kind-turnen/",
@@ -13904,7 +16580,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Alle Gruppen belegt; Platz auf der Warteliste sichern",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://potsdam-bewegt.de/eltern-kind-turnen/",
       "sourceUrl": "https://potsdam-bewegt.de/eltern-kind-turnen/",
@@ -14082,7 +16758,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Alle Gruppen belegt; Platz auf der Warteliste sichern",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://potsdam-bewegt.de/eltern-kind-turnen/",
       "sourceUrl": "https://potsdam-bewegt.de/eltern-kind-turnen/",
@@ -14268,7 +16944,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Alle Gruppen belegt; Platz auf der Warteliste sichern",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://potsdam-bewegt.de/eltern-kind-turnen/",
       "sourceUrl": "https://potsdam-bewegt.de/eltern-kind-turnen/",
@@ -14453,7 +17129,7 @@
       "availability": {
         "status": "frei",
         "note": "3 Plätze frei",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://rochenkinder.de/schwimmkurs/",
       "sourceUrl": "https://rochenkinder.de/schwimmkurs/",
@@ -14541,7 +17217,7 @@
       "availability": {
         "status": "frei",
         "note": "4 Plätze frei",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://rochenkinder.de/schwimmkurs/",
       "sourceUrl": "https://rochenkinder.de/schwimmkurs/",
@@ -14628,7 +17304,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Online-Formular, Plätze nicht angegeben",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://www.schwimmschule-kugelfisch.de/wasserkurse/eltern-kind-turnen/",
       "sourceUrl": "https://www.schwimmschule-kugelfisch.de/wasserkurse/eltern-kind-turnen/",
@@ -14818,7 +17494,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Online-Formular, Plätze nicht angegeben",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://www.schwimmschule-kugelfisch.de/wasserkurse/eltern-kind-turnen/",
       "sourceUrl": "https://www.schwimmschule-kugelfisch.de/wasserkurse/eltern-kind-turnen/",
@@ -15008,7 +17684,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Online-Formular, Plätze nicht angegeben",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://www.schwimmschule-kugelfisch.de/wasserkurse/eltern-kind-turnen/",
       "sourceUrl": "https://www.schwimmschule-kugelfisch.de/wasserkurse/eltern-kind-turnen/",
@@ -15194,7 +17870,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Online-Formular, Plätze nicht angegeben",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://www.schwimmschule-kugelfisch.de/wasserkurse/eltern-kind-turnen/",
       "sourceUrl": "https://www.schwimmschule-kugelfisch.de/wasserkurse/eltern-kind-turnen/",
@@ -15380,7 +18056,7 @@
       "availability": {
         "status": "frei",
         "note": "Anmeldung über den Button „Anmelden“ auf der Seite",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://song-potsdam.de/kinderwagenchor",
       "sourceUrl": "https://song-potsdam.de/kinderwagenchor",
@@ -15438,16 +18114,11 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Online-Anmeldung; freie Plätze nicht angegeben",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://www.potsdam.de/de/online-anmeldung",
       "sourceUrl": "https://www.potsdam.de/de/online-anmeldung",
       "sessions": [
-        {
-          "start": "2026-12-31T15:50:00+01:00",
-          "end": "2026-12-31T16:20:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
         {
           "start": "2027-01-07T15:50:00+01:00",
           "end": "2027-01-07T16:20:00+01:00"
@@ -15576,7 +18247,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Online-Anmeldung; freie Plätze nicht angegeben",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://www.potsdam.de/de/online-anmeldung",
       "sourceUrl": "https://www.potsdam.de/de/online-anmeldung",
@@ -15713,7 +18384,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Online-Anmeldung; freie Plätze nicht angegeben",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://www.potsdam.de/de/online-anmeldung",
       "sourceUrl": "https://www.potsdam.de/de/online-anmeldung",
@@ -15850,7 +18521,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Online-Anmeldung; freie Plätze nicht angegeben",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://www.potsdam.de/de/online-anmeldung",
       "sourceUrl": "https://www.potsdam.de/de/online-anmeldung",
@@ -15987,16 +18658,11 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Online-Anmeldung; freie Plätze nicht angegeben",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://www.potsdam.de/de/online-anmeldung",
       "sourceUrl": "https://www.potsdam.de/de/online-anmeldung",
       "sessions": [
-        {
-          "start": "2026-12-31T16:30:00+01:00",
-          "end": "2026-12-31T17:00:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
         {
           "start": "2027-01-07T16:30:00+01:00",
           "end": "2027-01-07T17:00:00+01:00"
@@ -16125,7 +18791,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Online-Anmeldung; freie Plätze nicht angegeben",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://www.potsdam.de/de/online-anmeldung",
       "sourceUrl": "https://www.potsdam.de/de/online-anmeldung",
@@ -16261,7 +18927,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Online-Anmeldung; freie Plätze nicht angegeben",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://www.potsdam.de/de/online-anmeldung",
       "sourceUrl": "https://www.potsdam.de/de/online-anmeldung",
@@ -16398,7 +19064,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Online-Anmeldung; freie Plätze nicht angegeben",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://www.potsdam.de/de/online-anmeldung",
       "sourceUrl": "https://www.potsdam.de/de/online-anmeldung",
@@ -16535,7 +19201,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Online-Anmeldung; freie Plätze nicht angegeben",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://www.potsdam.de/de/online-anmeldung",
       "sourceUrl": "https://www.potsdam.de/de/online-anmeldung",
@@ -16672,16 +19338,11 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Online-Anmeldung; freie Plätze nicht angegeben",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://www.potsdam.de/de/online-anmeldung",
       "sourceUrl": "https://www.potsdam.de/de/online-anmeldung",
       "sessions": [
-        {
-          "start": "2026-12-31T17:10:00+01:00",
-          "end": "2026-12-31T17:55:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
         {
           "start": "2027-01-07T17:10:00+01:00",
           "end": "2027-01-07T17:55:00+01:00"
@@ -16810,7 +19471,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Online-Anmeldung; freie Plätze nicht angegeben",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://www.potsdam.de/de/online-anmeldung",
       "sourceUrl": "https://www.potsdam.de/de/online-anmeldung",
@@ -16946,7 +19607,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Online-Anmeldung; freie Plätze nicht angegeben",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://www.potsdam.de/de/online-anmeldung",
       "sourceUrl": "https://www.potsdam.de/de/online-anmeldung",
@@ -17082,7 +19743,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Online-Anmeldung; freie Plätze nicht angegeben",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://www.potsdam.de/de/online-anmeldung",
       "sourceUrl": "https://www.potsdam.de/de/online-anmeldung",
@@ -17220,16 +19881,11 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "offene Gruppe, keine Anmeldung nötig",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T04:41:56+01:00"
       },
       "url": "https://www.treffpunktfreizeit.de/angebote/eltern-kind-gruppe-wonneproppen/",
       "sourceUrl": "https://www.treffpunktfreizeit.de/kurse/eltern-kind-angebote/",
       "sessions": [
-        {
-          "start": "2026-12-31T09:30:00+01:00",
-          "end": "2026-12-31T11:00:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
         {
           "start": "2027-01-07T09:30:00+01:00",
           "end": "2027-01-07T11:00:00+01:00"
@@ -17478,7 +20134,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über turnflummis-potsdam.de",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T04:41:56+01:00"
       },
       "url": "https://www.treffpunktfreizeit.de/angebote/geschwistersport/",
       "sourceUrl": "https://www.treffpunktfreizeit.de/kurse/eltern-kind-angebote/",
@@ -17513,7 +20169,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über Onlineformular",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T04:41:56+01:00"
       },
       "url": "https://www.treffpunktfreizeit.de/angebote/kaenguru-tanzen-fuer-erwachsene-mit-baby/",
       "sourceUrl": "https://www.treffpunktfreizeit.de/kurse/eltern-kind-angebote/",
@@ -17547,7 +20203,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über fitmitmaria.de",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T04:41:56+01:00"
       },
       "url": "https://www.treffpunktfreizeit.de/angebote/mama-workout-2/",
       "sourceUrl": "https://www.treffpunktfreizeit.de/kurse/eltern-kind-angebote/",
@@ -17612,7 +20268,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Nur mit Anmeldung per E-Mail",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T04:41:56+01:00"
       },
       "url": "https://www.treffpunktfreizeit.de/angebote/pekip-bindung-staerken-gemeinsam-wachsen/",
       "sourceUrl": "https://www.treffpunktfreizeit.de/kurse/eltern-kind-angebote/",
@@ -17674,7 +20330,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Nur mit Anmeldung per E-Mail",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T04:41:56+01:00"
       },
       "url": "https://www.treffpunktfreizeit.de/angebote/pekip-bindung-staerken-gemeinsam-wachsen/",
       "sourceUrl": "https://www.treffpunktfreizeit.de/kurse/eltern-kind-angebote/",
@@ -17737,7 +20393,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anfrage beim Kursleiter",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T04:41:56+01:00"
       },
       "url": "https://www.treffpunktfreizeit.de/angebote/tanzparcours-fuer-kinder-iii/",
       "sourceUrl": "https://www.treffpunktfreizeit.de/angebote/tanzparcours-fuer-kinder-iii/",
@@ -17971,6 +20627,61 @@
       }
     },
     {
+      "id": "6a0sevrl",
+      "providerId": "treffpunkt-freizeit",
+      "venueId": "treffpunkt-freizeit",
+      "title": "Winterspielplätze 2027",
+      "summary": "Spielerische und kreative Angebote für Kinder und Familien in der kalten Jahreszeit, zum Vorbeikommen. Jeden Sonntag im Januar und Februar.",
+      "category": "bewegung",
+      "topics": [
+        "spielplatz-indoor"
+      ],
+      "format": "regelmaessig",
+      "registration": "ohne-anmeldung",
+      "cost": "kostenlos",
+      "availability": {
+        "status": "ohne-anmeldung",
+        "checkedAt": "2027-01-01T04:41:56+01:00"
+      },
+      "url": "https://www.treffpunktfreizeit.de/kalender/30-tage-vorschau/",
+      "sourceUrl": "https://www.treffpunktfreizeit.de/kalender/30-tage-vorschau/",
+      "sessions": [
+        {
+          "start": "2027-01-10T14:00:00+01:00",
+          "end": "2027-01-10T17:00:00+01:00"
+        },
+        {
+          "start": "2027-01-17T14:00:00+01:00",
+          "end": "2027-01-17T17:00:00+01:00"
+        },
+        {
+          "start": "2027-01-24T14:00:00+01:00",
+          "end": "2027-01-24T17:00:00+01:00"
+        },
+        {
+          "start": "2027-01-31T14:00:00+01:00",
+          "end": "2027-01-31T17:00:00+01:00"
+        },
+        {
+          "start": "2027-02-07T14:00:00+01:00",
+          "end": "2027-02-07T17:00:00+01:00"
+        },
+        {
+          "start": "2027-02-14T14:00:00+01:00",
+          "end": "2027-02-14T17:00:00+01:00"
+        },
+        {
+          "start": "2027-02-21T14:00:00+01:00",
+          "end": "2027-02-21T17:00:00+01:00"
+        },
+        {
+          "start": "2027-02-28T14:00:00+01:00",
+          "end": "2027-02-28T17:00:00+01:00"
+        }
+      ],
+      "listedAt": "2027-01-01T04:45:35+01:00"
+    },
+    {
       "id": "fn6h22wo",
       "providerId": "turnflummis-potsdam",
       "venueId": "turnflummis-potsdam",
@@ -17987,7 +20698,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung ab 24.01.2027 über die Website",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://www.turnflummis-potsdam.de/",
       "sourceUrl": "https://www.turnflummis-potsdam.de/",
@@ -18041,6 +20752,7 @@
       ],
       "endKnown": true,
       "listedAt": "2026-12-30T12:17:19+01:00",
+      "price": "147,50 € / 1 Kind + 1 Begleitperson",
       "age": {
         "minMonths": 24,
         "maxMonths": 36
@@ -18063,7 +20775,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung ab 24.01.2027 über die Website",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://www.turnflummis-potsdam.de/",
       "sourceUrl": "https://www.turnflummis-potsdam.de/",
@@ -18117,6 +20829,7 @@
       ],
       "endKnown": true,
       "listedAt": "2026-12-30T12:17:19+01:00",
+      "price": "147,50 € / 1 Kind + 1 Begleitperson",
       "age": {
         "minMonths": 24,
         "maxMonths": 36
@@ -18139,7 +20852,7 @@
       "availability": {
         "status": "frei",
         "note": "Freie Plätze laut Seite; Anmeldung über die Seite, Platzvergabe nach Eingang (first-come-first-served)",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://www.turnflummis-potsdam.de/eltern-kind-sport-w26-27",
       "sourceUrl": "https://www.turnflummis-potsdam.de/eltern-kind-sport-w26-27",
@@ -18190,7 +20903,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung ab 24.01.2027 über die Website",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://www.turnflummis-potsdam.de/",
       "sourceUrl": "https://www.turnflummis-potsdam.de/",
@@ -18244,6 +20957,7 @@
       ],
       "endKnown": true,
       "listedAt": "2026-12-30T12:17:19+01:00",
+      "price": "147,50 € / 1 Kind + 1 Begleitperson",
       "age": {
         "minMonths": 12,
         "maxMonths": 35
@@ -18266,7 +20980,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung ab 24.01.2027 über die Website",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://www.turnflummis-potsdam.de/",
       "sourceUrl": "https://www.turnflummis-potsdam.de/",
@@ -18320,6 +21034,7 @@
       ],
       "endKnown": true,
       "listedAt": "2026-12-30T12:17:19+01:00",
+      "price": "147,50 € / 1 Kind + 1 Begleitperson",
       "age": {
         "minMonths": 12,
         "maxMonths": 35
@@ -18342,7 +21057,7 @@
       "availability": {
         "status": "frei",
         "note": "Freie Plätze laut Seite; Anmeldung über die Seite, Platzvergabe nach Eingang (first-come-first-served)",
-        "checkedAt": "2026-12-31T23:38:11+01:00"
+        "checkedAt": "2027-01-01T03:01:09+01:00"
       },
       "url": "https://www.turnflummis-potsdam.de/eltern-kind-sport-w26-27",
       "sourceUrl": "https://www.turnflummis-potsdam.de/eltern-kind-sport-w26-27",
@@ -18376,5 +21091,69 @@
         "maxMonths": 30
       }
     }
-  ]
+  ],
+  "venues": {
+    "pinguin-schwimmschule-sc-potsdam": [
+      {
+        "id": "pinguin-schwimmschule-sc-potsdam-burgstrasse-23a",
+        "name": "Burgstraße 23A",
+        "district": "Historische Innenstadt",
+        "address": "Burgstraße 23A, 14467 Potsdam",
+        "geo": {
+          "lat": 52.3976391,
+          "lon": 13.0669581
+        }
+      },
+      {
+        "id": "pinguin-schwimmschule-sc-potsdam-clara-zetkin-strasse-14",
+        "name": "Clara-Zetkin-Str. 14",
+        "district": "Auf dem Kiewitt",
+        "address": "Clara-Zetkin-Straße 14, 14471 Potsdam",
+        "geo": {
+          "lat": 52.39598,
+          "lon": 13.03781
+        }
+      },
+      {
+        "id": "pinguin-schwimmschule-sc-potsdam-stephensonstrasse-1",
+        "name": "Stephensonstraße 1",
+        "district": "Babelsberg Süd",
+        "address": "Stephensonstraße 1, 14482 Potsdam",
+        "geo": {
+          "lat": 52.3901725,
+          "lon": 13.0993613
+        }
+      },
+      {
+        "id": "pinguin-schwimmschule-sc-potsdam-gutenbergstrasse-50",
+        "name": "Gutenbergstr. 50",
+        "address": "Gutenbergstraße 50, 14467 Potsdam"
+      },
+      {
+        "id": "pinguin-schwimmschule-sc-potsdam-fritz-von-der-lacken-strasse-2",
+        "name": "Fritz-von-der-Lacken-Str. 2",
+        "address": "Fritz-von-der-Lacken-Straße 2, 14469 Potsdam"
+      },
+      {
+        "id": "pinguin-schwimmschule-sc-potsdam-esplanade-3",
+        "name": "Esplanade 3",
+        "district": "Bornstedter Feld",
+        "address": "Esplanade 3, 14469 Potsdam",
+        "geo": {
+          "lat": 52.4201766,
+          "lon": 13.0527007
+        }
+      },
+      {
+        "id": "pinguin-schwimmschule-sc-potsdam-maimi-von-mirbach-strasse-11-13",
+        "name": "Maimi-von-Mirbach-Str. 11/13",
+        "district": "Kirchsteigfeld",
+        "address": "Maimi-von-Mirbach-Straße 11/13, 14480 Potsdam",
+        "geo": {
+          "lat": 52.363535,
+          "lon": 13.1393675
+        }
+      }
+    ]
+  }
 }

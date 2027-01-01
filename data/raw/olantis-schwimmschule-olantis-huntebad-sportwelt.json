@@ -76,7 +76,7 @@
    "inputHash": "3f2fb09993f61aeed5c8ebd178bae48eadfeaa00d36aa7b7919f6957a75e15cb",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:28:59+01:00",
+   "checkedAt": "2027-01-01T03:01:51+01:00",
    "changedAt": "2026-12-29T22:56:06+01:00",
    "read": {
     "whole": "2026-12-29T22:49:09+01:00",
@@ -174,7 +174,7 @@
    "inputHash": "96981b67327cda139bf05055c4589945b67bc011ecf8844820f0ea7985e34342",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:28:59+01:00",
+   "checkedAt": "2027-01-01T03:01:51+01:00",
    "changedAt": "2026-12-29T22:56:06+01:00",
    "read": {
     "whole": "2026-12-29T22:49:09+01:00",
@@ -198,11 +198,11 @@
  "beilagen": {
   "seite:https://buchung.olantis.com/de/bookings/single_bookings/19/": {
    "status": "ok",
-   "checkedAt": "2026-12-31T23:28:59+01:00"
+   "checkedAt": "2027-01-01T03:01:51+01:00"
   },
   "seite:https://buchung.olantis.com/de/bookings/single_bookings/28/": {
    "status": "ok",
-   "checkedAt": "2026-12-31T23:28:59+01:00"
+   "checkedAt": "2027-01-01T03:01:51+01:00"
   }
  }
 }

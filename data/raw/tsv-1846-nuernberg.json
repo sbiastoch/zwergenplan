@@ -39,7 +39,7 @@
    "inputHash": "a7524e8c43304182ab4f1321200484e727e7cc58ebebcd31c80481225e3da022",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:19:14+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -55,6 +55,14 @@
     }
    },
    "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+  }
+ },
+ "asked": {
+  "t09scrrd": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "LptSzliDmDDq"
+   }
   }
  }
 }

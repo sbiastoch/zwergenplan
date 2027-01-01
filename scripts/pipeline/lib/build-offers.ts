@@ -317,10 +317,10 @@ export function buildFromState(o: {
     ([id, venues]) => [id, venues.filter((v) => !outside.has(v.id))] as const,
   );
   const providers = withFoundVenues(o.catalog, venuesFrom(o.raws), Object.fromEntries(shown));
-  // steht eine abgelehnte Seite wieder im Katalog, gilt der Katalog
+  // steht eine abgelehnte Seite wieder im Katalog, gilt der Katalog; als Info-Seite liest sie niemand
   const rejected = (o.rejected ?? []).filter((r) => {
     const p = o.catalog.find((x) => x.id === r.anbieter);
-    return !(p?.role === "anbieter" && p.programme.some((g) => samePage(g.url, r.url)));
+    return !(p?.role === "anbieter" && p.programme.some((g) => g.use !== "info" && samePage(g.url, r.url)));
   });
   // vor `buildOffers`: Abgleich und Vereinigung der Einheiten brauchen die freien Tage (Plan 0048, E6)
   const added = addedIn(o.raws);

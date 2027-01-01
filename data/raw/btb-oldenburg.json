@@ -143,7 +143,7 @@
    "inputHash": "72bbae023d6bc43f2bc6e93148b22ad3c27649769fa759f87f9ae7881f5799a3",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:28:59+01:00",
+   "checkedAt": "2027-01-01T04:42:10+01:00",
    "changedAt": "2026-12-29T21:25:58+01:00",
    "read": {
     "whole": "2026-12-29T21:25:58+01:00",
@@ -505,7 +505,7 @@
    "inputHash": "f9b2da3d41caa66ce9711b9d86c7d96d623c1e4f27ca24941998d877031f8209",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:28:59+01:00",
+   "checkedAt": "2027-01-01T04:42:10+01:00",
    "changedAt": "2026-12-29T22:23:22+01:00",
    "read": {
     "whole": "2026-12-31T23:28:59+01:00",
@@ -548,6 +548,87 @@
     }
    },
    "partsHash": "ef5383899b89bd4b8fe6efe675ef5f179da0013be4d5f7930160f0dc86fd59eb"
+  },
+  "seite:https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=2038&date=190176": {
+   "events": [
+    {
+     "providerId": "btb-oldenburg",
+     "venueId": "btb-oldenburg",
+     "title": "Mama moves – Tanz-Workout mit Baby",
+     "summary": "Tanz-Workout zu Pop, Dance, Hip-Hop und lateinamerikanischer Musik, das Baby wird im Tuch oder in der Tragehilfe getragen. Eigene Tragehilfe mitbringen, nur wenige stehen zum Verleih. Nicht im Wochenbett (8 Wochen nach der Geburt).",
+     "category": "bewegung",
+     "topics": [
+      "tanz",
+      "fitness-mit-baby"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "48,00 € (Nichtmitglieder), 12,00 € (Vereinsmitglieder)",
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=2038&date=190176",
+     "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=2038&date=190176",
+     "availability": {
+      "status": "frei",
+      "note": "0 von 10 Plätzen belegt, Anmeldung online"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-15T10:00",
+        "end": "2027-01-15T11:00"
+       },
+       {
+        "start": "2027-01-22T10:00",
+        "end": "2027-01-22T11:00"
+       },
+       {
+        "start": "2027-02-05T10:00",
+        "end": "2027-02-05T11:00"
+       },
+       {
+        "start": "2027-02-12T10:00",
+        "end": "2027-02-12T11:00"
+       },
+       {
+        "start": "2027-02-26T10:00",
+        "end": "2027-02-26T11:00"
+       },
+       {
+        "start": "2027-03-05T10:00",
+        "end": "2027-03-05T11:00"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    }
+   ],
+   "inputHash": "0b813dfff25ba2c53586a3977595b79ae1eb9d8b5fd00f33947c9ae5229f4641",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T04:42:10+01:00",
+   "changedAt": "2027-01-01T04:42:10+01:00",
+   "read": {
+    "whole": "2027-01-01T04:42:10+01:00",
+    "until": "2028-01-01",
+    "excerpt": "c6c9f3db134f0c1d",
+    "lines": "pCD3KcwB7KFTQ3oSUPupYloWhxm63YuHKAgPQ3oSUPESm8ySeVGDQv1cThEHYshKMKL96OwpR4FAK9sEdlnHPomxSag0Fnv3CmhpZ35_bAEXWBXd8fkOEGLxOXPgIuF-pHJIQiG5uAiLzSTTj8vA1eMt32rgQNXTaxmxoU_mmQPAxvhJBLFlpRWoSkybOmraY4xjP-jqz0eSUDGyNz5t39seSUbQ7kiTdIVc1zp3ySSUbQ7kI4C3Qc1zp3ySSUbQ7k67_NaK1zp3ySSUbQ7kFSCBas1zp3ySSUbQ7kl18oKL1zp3ySa4ayc_1HNeOig4Y7Pz1zp3ySQpnC93ZpUNzDr25WqsT4mkjN",
+    "days": "19",
+    "at": [
+     "3,7-51,54-57"
+    ],
+    "other": {
+     "kein-kinderangebot": "5"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
   }
  },
  "asked": {
@@ -610,11 +691,17 @@
     "on": "2026-12-31",
     "text": "0QDiuuHczKA7"
    }
+  },
+  "s086yl9k": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "iXrbIRyZIWik"
+   }
   }
  },
  "pageSearch": {
-  "on": "2026-12-31",
+  "on": "2027-01-01",
   "result": "fehler",
-  "fails": 1
+  "fails": 2
  }
 }

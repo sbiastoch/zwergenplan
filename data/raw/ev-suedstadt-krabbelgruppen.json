@@ -73,7 +73,7 @@
    "inputHash": "cf25d8fec6b821fb75fb8e4bccaec08e56a346644f9d3d3c0bfd33e4b4edde27",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:28:24+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -91,7 +91,7 @@
    "inputHash": "0f89623d855f77ba64533b2301c696c15f19b947e290097beea3f408d6d8513d",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:28:24+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -105,12 +105,149 @@
    },
    "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
+  "seite:https://www.evangelischimsueden-nuernberg.de/system/files/dateien/2026_evis_aug-sept_web.pdf": {
+   "events": [
+    {
+     "providerId": "ev-suedstadt-krabbelgruppen",
+     "venueId": "ev-suedstadt-krabbelgruppen",
+     "title": "Mutter/Vater-Kind-Gruppe freitags, Lichtenhof",
+     "summary": "Wöchentlicher Treff für Mütter und Väter mit ihren kleinen Kindern in der Gemeinde Lichtenhof.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelischimsueden-nuernberg.de/krabbelgruppen",
+     "sourceUrl": "https://www.evangelischimsueden-nuernberg.de/system/files/dateien/2026_evis_aug-sept_web.pdf",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Kontakt über das Pfarramt Lichtenhof"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "10:00",
+      "end": "12:00",
+      "from": "2027-01-01"
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "ev-suedstadt-krabbelgruppen",
+     "venueId": "ev-suedstadt-krabbelgruppen",
+     "title": "Familien-Mutter/Vater-Kind-Gruppe dienstags (nicht in den Ferien)",
+     "summary": "Wöchentlicher Treff für Familien mit Kleinkindern; Tagesmütter mit ihren Kindern sind ausdrücklich willkommen.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelischimsueden-nuernberg.de/krabbelgruppen",
+     "sourceUrl": "https://www.evangelischimsueden-nuernberg.de/system/files/dateien/2026_evis_aug-sept_web.pdf",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Kontakt über das Pfarramt"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "09:00",
+      "end": "11:00",
+      "from": "2027-01-05",
+      "skipHolidays": true
+     },
+     "verdict": {
+      "kind": "falsch",
+      "on": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "ev-suedstadt-krabbelgruppen",
+     "venueId": "ev-suedstadt-krabbelgruppen",
+     "title": "Mal- und Zeichentreff donnerstags, 13 Uhr, Lichtenhof",
+     "summary": "Wöchentlicher Mal- und Zeichentreff in den Mutter-Kind-Räumen der Gemeinde, ein kreatives Angebot für Kinder mit Begleitung.",
+     "category": "buehne",
+     "topics": [
+      "kreativ"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelischimsueden-nuernberg.de/system/files/dateien/2026_evis_aug-sept_web.pdf",
+     "sourceUrl": "https://www.evangelischimsueden-nuernberg.de/system/files/dateien/2026_evis_aug-sept_web.pdf",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Kontakt über die im Programm genannte Ansprechperson"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "13:00",
+      "from": "2027-01-07"
+     },
+     "verdict": {
+      "kind": "unpassend",
+      "on": "2027-01-01"
+     }
+    }
+   ],
+   "inputHash": "35a70fd1b7a6a54dc66ea41b27834f7de6befc5bd5bad2539e682230bf5e822d",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T04:28:24+01:00",
+   "changedAt": "2027-01-01T04:28:24+01:00",
+   "read": {
+    "whole": "2027-01-01T04:28:24+01:00",
+    "until": "2028-01-01",
+    "excerpt": "f6c89685d1ad3b11",
+    "lines": "0IY3dYjiBBOwOHHvmmBMgqkZ1jjGnETFTHaQ76f5XGLa7NYuvY69Wbz6mHFO9fhGmB6_SBK-O1FCYW8on6axmpM0uJ1I3yr3NLjr2BPMRlWSptRAF-eum-MKQIBmH3q4ApYyeBkTz9CyMue-tSmRXnhenjubqHm02e_zfMOr8on6ax83Zlf0WEOS8TPYOrKy4hnOlLXGK7E0H4xmiWi_Ot56vc0NZN9YUtuHJAF_NBLslNbgitLQUDBF5EBVU2igKv8_3ClLcc4bmgi2i333iY4qT6oXSclhz6mHFOK3rKloj9toS9mpM0uJdz4MBIUuXGQZbCvvJ8-9Oofki1Aw4r01PKYkRfcgeOm7hJrUtEUvWMBxeUMFCHjjH4_a8zNjrBl3Z51VHTE_I1ndK4H_uGnFzP-NdwJ54ScVHhEHuuXVOGjEobe5X3AWwW1IboCZv0TbKhTVBYH6YJPmfgILvrTBPqoZ3rCoogq5Hj1GuCDrNuxsPzVkaIIt2wGfGjX9OC4meH631l1HNeOiApz_K8Tw3_iNwfIgauglzE8sUr9OJbfqOREnpO4FJDl4HcTYppx_PhLDMJixtMEwVDTL77geYadD38lOZrE4Z3uNsOId5ZD_Ex9YtXsX6zA6-BTdi7ST1cyF0MMdWIazf49LF1jELiztzFQ2ScX4kqpzBogXLafCE73FX69BnaHAjd0dkWaL7jXWKvPh1yLX-SjR9q2YARcnBOOWxjLByYRjxd2O_TgUVjeYFHRu4XiwxdRqDNKKprJ1lYV1PFAEGTtWrYltt9TMFp-tIOuLTgdAhWkeHz_2SNqs9pZ-QlipLLGo_6Jx3qQOO_o7QXZU8VrlzouruVfHO75oT4lpQG1xcNOBIwf5NhkOwdWHQWDNIEUA_2FV9_aBC6DVP5IpnFPf-xXct9HSUgbg13JPwC1GoyJ7SzN2XOZsngmsShRYqA1L9FoL38FheFm2e7_ysgSyJ3d9udC2zKvKSKRHDWhsX3lvv464FKTT64qIM1HX1YzAVrt-8Fy3Qhclz7V7Et0yz7xBjPRJbmD0EJZtZkEsnjn3l90SneCc_yWLhvRQmSy2Z-IbjueGtJfBshbOiN0p9Co2RHiezP-Ndw5rcqkfnemNF1Fqtez44WDgd67y0SfeqHm02ePorvLwh4-LDEqbYctDD8AGJaDqgKskpPMupRLZya03VlYaUKwK8-AfmqKNs3CtOt-dV5kmvssEx7n2H0p1dknXdJuB59NoZMipqUxvju29kBVlbkBUzQNFDPSR5xxTpXjirkkei7cZRm5EdbfOcLbo0z3jgm9qldkPotaXCE6M4TGIXLf0GoeK9IAnSmq5zzOysue4se1afDy9126WQsDqxgudvWfTFXkqYrchIo9ivXOsJsuCXFJFlBH_BwdaR6CBSFLmjH8OS1IIiUcIluEmI-XK6-yLr2o9BtqsuqDRNPZgioJrf-R1pARuebD0OrRuIu869ges5_bAEXsH161KA8cesRC-aKeJLQAxy2WNpiw2unHIF68n79btc71zdQkP1OhQLQII0z0mvPFAIEvy7vXYmwKrFgTZLMHA5DBkOedXlBeaF2taxHGnEh8svvYcGbsweNdC6AJDtQ-Bg4lXiUChDoWCtQVtBlXCk074Kh1lgF8QwZhVmnSqe8njD88-Th6Nz1pfxJc7b60UB1ZyAskH2dT7NCFsh59mlQ8p0wixTmMTg7EkgRMNHUXsoWgX_t0wkzhbv5BqJGiU5WysI5HfytKCzyVWXwsnL-54aLxO_VA37rJPebvR7ZeQJpm-sEdlnHl7iOevcaLm5IbQnQCGRCuVYILkc50e0Yl7Iqk_wx5TUAr5c2UmCBf3dPBBJhAHWreELN2FZvrIOFyTTohzK0tX_CYc3ptR0zv45Sui_OBnW45h1qcHAua52x7vgP_fBlaFkrWCSiV_qMX4DHxehAHTV5eaars-vR-pg0TNPjFENQriI9S52E2djHKmICAOzmIr9t3lcW7yJDadKXm1EtknrYEVHLd2DpFQxhLHYmJXwrENkyLS5KcNLGJCMsoOy7EhlkhopLumK-VjSVxgH4tr951zvBRHuYNqpix1RtcWCIJ3KBhLP5vnOrnrkGckLugqQauRD9WBvR41oweA5Gnbb2Ioj8nFi6la67YiTcAXOFTlUXNHvfvTpLWYpBuSQxkIt1ghC5bessPzKP20IvghkOJkfKQQqEum6mzs0COv2qAnuGbrB1pWy5B1SNzLAeyG5aNlEMtCzdwzIHkFslaGUasVUe1XWxfKxITGHeRr97GVgeJ98on6axghYOCx1Hky-sgwirpacK9GnaHKHLGxtYo3BF4FTsEIfyvWpfr0jTn_h1pl7AOTEDk4vGy8W1uK6PPeci5MYsEPTJABrRTq80aBLdzQr2foDpn0Ff4EfWeLtIEOgb07GFCjs6KlcP3Ncj-P8ZcjQeGf5FxsK9ja0nyJ08pNIta33c3vTDDM-0aV4J3lvt1NewDmG96KGJktjsN6G8NOEiV4PVdC82BASt7qhUGZfWjPz1rx2LJXqmm63y5AJ4BYxD8rmT3sCOd79AR3EPCaZcqKvLn89fO7Ii4uT5rmlVJ3Rdpuphla7i-AJ1PefUQCVXmMeZCWp_QCQqfXIBDrtbOGmuq0T-hAuhDyYMnIs1kuLdh3LatxWHbeoSugjjOdCP6szRlCSephNZSkTcFTUUGJfJb7-rwCFN2Q107QZFShmKusYdBKkAVdUN5SY6q6Ml9ZolWZupKgfO8VO7SU-NJu-VotfCnA_5gA-Tx7ghcL3pIExUyN6YzH93s7GAPu6o2uOqWY8-M587iXbtV-g2yQrQ5UldTtaZw_MA8_RSKROgSqrLFX6L6G7gKL54LuTddVUc92HOHzP37h2axjatIuBtbRwZQkPME5IDK0Irwa6Ym6Fu7FUKZVlxzt0fVc1c9JAj7d0WmGhbnVd5t-gAkLuK6h8eR_s0fVYtNeE8ys-NpOK0EMifRm-vzu-Oz5dzjpdzIJs2MZkYodHVE98XSqQ4FLEtGFFTZkUwsWbhmv6XwhNTR_xoJatfIPsZcVAjQD6ryKT8grJq83Zlf0Xnsg6YkOEGLx_MxXMrtpZfqcbIXyt_F-pHJIF-pHJIjreJhehFTH_DXlxfbEjHiVCKzrn_e43AC5RSbIXyt_F-pHJIAqijpg1rGUXOpBzVpsiqcYKIbIXyt_F-pHJIF-pHJIEiTxvuxJHvbEMOtJuKuXTtZfbIXyt_bIXyt_EiTxvul4uoCUF-pHJIbIXyt_F-pHJIz10RJP3AC5RSbIXyt_F-pHJIxJHvbEoiX6e14N1qQDC_yYnp6aaDX7Fbl2POG-iiy8TCUtxuqiIZNfsoi79BbIXyt_F-pHJIF-pHJI3Pjpg_XlBlU6vJ8VRxNlfNS6-0UGIQ2jtjq39esR9-vk8a0X_MnYj3soi79BcF2idzsoi79BRbEQj0soi79BYUJDTHsoi79B7tMU67bd818Lsoi79BC5Tp4yKcki0ZC8n1Afsoi79BFSgPj9soi79BFO89yXFCBXmCOEzQzCsA2P1z1unLnhbIXyt_F-pHJIF-pHJIz10RJPWKH-CIGXDup8S_qgJyJOdJr1JwwVj1L4vLxpygPVCma1HUMdVeCT58G_16VbOhPiCPqpj1tWkPqKIcJHHHhE-ECM8XHqGXVVJPqwnQ_cbb5XS-7FTyn4xzSP2ZSIMgLPrNOhoI4o5aNXaPRUkPqKIcCLrMVp0iD4ELxNChJhJPqwnQzePaULHqGXVV98HOw4SeC6d4DrPZGdLPrNOhI3hGTeb_kia-NFJAI1JPqwnQWEOS8TuVeAK_kw-w9Ynij2TYE3UcBAXzpIRMxsCftEmVWLiceEdjmDeTQ9HQMY3cqcbUNteluHIw_ubsIMKg7_5TIGtxwqG_PqBUqZ6ThrUhGBGT-Upl1GgHVs2m4i6MkzAoEUNjOkk-AcExP9ujXwPYOrKypvFFFf7BaMVatXDOZszIztDZDOuQWoLC9w_8LoDHKBm24m8Ohdu7T5cj3KPmsgzXBDsmcB7eh8klzwsgzXBDd8Jrwb9BeDZZzXhvjSDA9Ac_yQY5wuu8aCZF_DZo5GKbGG-nRzJP4S-C2By8F3ZN_kqSgks3-9IjDgIkhtdLZJxVIERar7OhsqOk9FoP6YK23lRlmh5PUbhyXnDxDIsVqELN8e_hool_aLu7y3T83u93kXZXYyKuWKvTD_yLKoUwY90tdaWvkge11CI8tDFrbbXo4AkNiflxVlsoCV-bD0gadY8j7b0xDIFGBhxnb2hecHdhvVKWgqTBhBszWBDmct3UjUEVl1EblCcocneBLdN5hQKfzuHjiBHI76zomQ8E48gDrddkS0BYUc9-KdTQr03noFXGpvfV3UdsOlsjLLrwSLjiUFbeNJzrLIxIemgkpypbGNuCB_bIEgIcHhUtTkTEycIhfEzB5xRF_07abjt5eDDYAck8jHWJfOIJvPn4qtiMvWXQ6jAoMFjjYwbmcWM_F5VRSWMwqUlBs1hnotFhO8wQas0riGQVTmhSeoke4hnOlLZqkqdvKtn4ImCJu8ZfnIrDNl1QJndGBMtOG0LI7_uiuS4TIZsNCWJeF-A4klPWeU86BCUf1Asa9PYySGr9KyCG7NGs83e-JHwVts-NMGW-ag55xj1htkLjlfOnYZmDbByrw17u_T10iQanwL7xqT4qH4i8dUJiMXzhMw__C9l4PcKLCqkACqGmP-iITHLC8CAyTLloRZKI34cdaBJaIToAyE8DU46A5in6ZZXGK7E0NoscFAH8tZKDbocmhN1EXo3e94tSdEm4zWuy_wDiH5wsMxEfcuW0BZeRxJaOhUPCnc1miUz1jegVr_cQicfXijyPj7ExBdaczB9z0928gHJyXd5cpgI7T-uVIotCJ5moxhZCBODv_U5rkdasZtmnrIi0g0Uk39kC2DWij54bV8xzrq4GHSgpE8BNlHxMlzlIZocJTWUmO2mxMl7s-diTcruhZ36jw-38klCdaytuSwqHThbRQdjAeVsX720ZpXFv48H4xmiWCxjz9Htl8Co1LkOisy_qoRWEzB0VfbXJRpEG7nGZvId-mdQwGJm1hy4_ko08oAoZrUB50OssWyOYz8EhzawG0Eq1dGv9B2tpwSULwuvsmn0DKkA3fJJDmfXrXvI431Tk-_KabyEEAxfUQQWKaJrFuhOq99qDIeBZs9dpHGNRyFz0IJxUHWOyrXz9Ie0D0GPSWC5L9UZ8SW_B-OQ6HmdBRJf4foC8cV5c1aikqmmhFpsx0FZ8af08cXLe5tJE06WHX5ZmYJ28g7o7Y6E5n6x9B0BFa7eCx44aWH63-ixC92xGBHXGQ3RJAdbHbxStX8WZq1F6zrLIxI2_bEFcPNitoAuVLtEsfDR6hSRbpO15dPLtWBzLrFcW-l5pt3XonVSyXeZYtSolbFfGkXnKQFZZw129AzMuL10SDs30UQVzn4nxdX0VHgLlkgKGQeriC6LY_CouJWFIT6ezwu6D_k4teSbiUqRSNUDxi_Ot56xKPQG7F7Ja2U5gVOQioRScGgilnUGidCz0EtXvdw8JiawLZ9C6RZzm-R6QIVK42yGo4KGswt34v-_zPbr_O_hlm_6jsN6brj8Qgm4fsUJSTzkFBQ5Mc8bzEAKIDbyygJdPpRjvgOPLnqXWLOT5xI4JrYSMF22ZzCA0AypLP8K9xDy5BaG8cqVJR58fbCwemTnAE22E5VSTFauGDMeHTslZn8ROZnGOFt-cmz8e3s7uuFnEofXEnW-pdmxuPoFCwYqxOOEUiX0_yj1lJL3hElSz382FVhwZHKSpnHaKl_7HC47yNFBAXNFpNV3cVAaqQEHMI-jPF2DRaYUkbP_6Tn80wxIYIC9IdVRwCS6QSt4PHDoKF4B8gpJW7DQuCtdDwflchWKP41E3oxg9I4705DPeF3F27XcRbEku_EwCwR2Y5XNYoxzUrrzJkyGIuwwhrcqB4OpJEtV6d7u2q3sWOg0E7pGgjkjE9jTU5pMkhoXBWo29Lhh7MiaLjHdqAmi8U8OeenTcu7nBFarttPlADxshzF3ME3YSj3fhaUXFE3lYOdIY0Lck8kOPjNJlixIqOA-r5XEuMXOtYUCjH3JxGeMJBGWP32jFM-CnYkCouz9Ror0I1YS8--Pq4RS6XNLRQpL7pm6zLYLokwGD9co490J0oiL-2t15VDwbkQGSTrcHlIbp8kr1IFAzgNtsRmzBKDqfe_rLHpCoCjGgLueP9juusOT5u32ZUz7VVvn5cEOE3l8n6FqnQCwQJt2kXD2aSro6p4JxEAjP0dZuXi2UsXGi5GvQqnfdy7g2H67atFCrZlFi-MbWP9ddfm2JeMQUOvnPE2lJsfYLtJD9LXKGCqZCQtbahxywdqGV-kEfi4NEmoy0x5OXC8cAt6NeFveofcVe_RiLjHomeqybwCpl5fwQMDec83kJxC9rGKxFusvqEqixWSyKoU9kcLKq8p-vtHUPGPwZ5oE0EJ45RhS1dFBJUcUTftKozd0NUrLQ6QAgAbu-v2DynC2_HxcmE722AS3VhWHXtIu3IIvJUefB1B-2_OZZb0tmEhvc0NZN235yiXAhnPhSHoxZKbEk9NSdFhTh1-LA-msAeiVlTA8fZspSjV41wh0eSY1OvEjGjeUWfQQZfrw_jcDmNqQBOFKsC7Fw-ybfhVZPxZiMQ1b-kYodHVqrF1immV1Pvo4hnOlLR9vyH8MTT6MGGcj3xqdjve9lIDeZW_4BSGi02fvfzDJU56plADBxoCrrc71yCVgqubvgdlU5QWXuXYZmqHeCjLVJnsjWTEdOqo8yDofmfOG7r8mj1wFI2v2HZ36jw-RLCHC-W-JKG3dNaDsZJU56plb2Ioj8oQNTUCFE5GSqwrC2kxcGZrV4H7ru2yDB0itheF8-x-AYH-HlIX5d7uLDQ7EyyeFjw5gyD8JUTmftp3XOSmUtgP_O1QDoiT3c6oG-vG2hLDU1ZKasWq3RaXoE0pmKW3adC4EbOtbJo50UQMKUu1NabaA0IHE4qdPiE3mACC4IEVhy27879KyUahbrtLO1LzfmZKasWqXNFpNVnCZj66gDp0j0DHBoVp0YMiZD776UYnhQ9TTky5tORSArXzCQNQCGAYRXUL9b3-HOvmuLUVThEVhy27gmyz-N9Y1OHG2ZSIMg9FON2MhxgwFv_UnDp1rwSLji9Y1OHGXNFpNVjO8cCpQ5hsTjcX1WksikETBL28VjDiUPGPwZexGmbXAtsBJhUWeH1Sqo-e6uhxgwFv6mnqR14cga8kIHkFslnjJtHFXchfxa9IzDq5PHVPPEDQ-1xq1m4BjOJPpsuOIcWimVqzEBgF15s4cZ4cga8k81P1V5pC5eGeTwmc8gIHkFslOFpv55OABm443fDVA6qAlqtdu6SSkWCR-DB581P1V5_ZRNvrMQSgVMqzEBgFIHkFslOFpv55Kw5Lus5lV1y5_UnDp1u6SSkW81P1V5_ZRNvrrjHhqU7AhqVM71kdn1arsbBVqec5PaYgrWcmOLIXUl-VufASNIM5Q0lKS1jNg2dtfnnCY07jcunDmBXNFpNVjeepAb2I4bbyVBrt5uXt-FiPG0p6EG9VdEjVrX663Gu8khAXrNsFwMjFM1A0IDeZW_mn-Q78CyxB88S9BHgCIDeZW_cNXFbtXcDewbBwVZM9nCY07jcunDmB5U2bWRk3c9I7sqOk9FVeJbAXBgZFx7et_kMUYKkASEDoDD95gsew6nkHOejNk8YGPxXw_SWeU1-jDXESQoYBcJOJuWimZ2MOyShrzM",
+    "days": "1135,1152",
+    "at": [
+     "689-691",
+     "692-696",
+     "744-746"
+    ],
+    "other": {
+     "ab-3": "677-682",
+     "ohne-kind": "606-607",
+     "vorbei": "193-246,250-294,298-299,301-342,344-359,362-383,440,500-501,516-605,762-779,925-946",
+     "kein-kinderangebot": "6,19-48,65-67,85-86,139-144,295-297,608-639,668-676,683-687,697-743,747-759,801-838,1135,1152,1179-1181,1192-1199,1225-1227,1250,1293-1295",
+     "ohne-termin": "247-248"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
+  },
   "kandidaten": {
    "events": [],
    "inputHash": "de7cebe9797de7da26fc1abf7d495326efcb229572fe8fc122c9eb94f9b82156",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:28:24+01:00",
    "changedAt": "2026-12-16T13:55:34+01:00",
    "emptySince": "2026-12-16T13:55:34+01:00",
    "sources": [],
@@ -121,6 +258,20 @@
     "at": []
    },
    "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+  }
+ },
+ "asked": {
+  "qez45y1h": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "PZ5Jka9_7wpH"
+   }
+  },
+  "vfm2pm7z": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "PZ5Jka9_7wpH"
+   }
   }
  }
 }

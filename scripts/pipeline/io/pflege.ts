@@ -71,7 +71,7 @@ import {
 import { type CrawlScope, crawlScope, startsOf, umbrellaHosts } from "../lib/site-scope.ts";
 import { slots } from "../lib/slots.ts";
 import { PART_MAX_CHARS, splitInput } from "../lib/split.ts";
-import { adoptedOn, unitIdOf } from "../lib/units.ts";
+import { adoptedOn, pageOfUnit, unitIdOf } from "../lib/units.ts";
 import { canonicalUrl, hostOf, normalizeUrl } from "../lib/url.ts";
 import { dueEvents, isAppendPaused } from "../lib/verdicts.ts";
 import type { Admit, Appeal } from "./admission.ts";
@@ -844,7 +844,7 @@ function appendPages(
 ): void {
   const pages = mine.map(({ proof }) => proof.page);
   const hintOf = (url: string) =>
-    provider?.role === "anbieter" ? provider.programme.find((g) => unitIdOf(g) === `seite:${url}`)?.hint : undefined;
+    provider?.role === "anbieter" ? pageOfUnit(provider.programme, `seite:${url}`)?.hint : undefined;
   const message = programmeCommitMessage({
     id: v.id,
     pages: mine.map(({ proof, cand }) => ({
@@ -958,7 +958,7 @@ async function prove(
   const text = pageText(cand.kind, fetched);
   const unitId = unitIdOf(page);
   // dieselbe Einheit zweimal hieße: der Katalog nennt die Seite schon (Arch-Review S1, M1)
-  if (provider.programme.some((g) => unitIdOf(g) === unitId)) return done("fehler", "Seite steht schon im Katalog");
+  if (pageOfUnit(provider.programme, unitId)) return done("fehler", "Seite steht schon im Katalog");
   const entry = withCandidate(provider, page);
   const outcome: PageOutcome = {
     url,

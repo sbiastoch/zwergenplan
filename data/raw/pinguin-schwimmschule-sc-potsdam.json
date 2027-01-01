@@ -105,7 +105,7 @@
    "inputHash": "4b92f7752338f6a24e0c84cc8abc6227fba32e642ae09d8a618b31161f0cfd21",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:38:11+01:00",
+   "checkedAt": "2027-01-01T06:19:52+01:00",
    "changedAt": "2026-12-30T12:05:18+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",
@@ -253,7 +253,7 @@
    "inputHash": "473b6699c6ed80ba624b7cf006251c994fe29ce58a045b2ca0da0908abd769c2",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:38:11+01:00",
+   "checkedAt": "2027-01-01T06:19:52+01:00",
    "changedAt": "2026-12-30T12:05:18+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",
@@ -267,8 +267,389 @@
     ]
    },
    "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
+  },
+  "seite:https://www.sc-potsdam.de/kindersport/session/eltern-kind-sport/": {
+   "events": [
+    {
+     "providerId": "pinguin-schwimmschule-sc-potsdam",
+     "venueId": "pinguin-schwimmschule-sc-potsdam-burgstrasse-23a",
+     "title": "Eltern-Kind-Sport Innenstadt II (Di 16:00)",
+     "summary": "Gemeinsame Bewegungsstunde für Eltern und Kind, angeleitet von einem Übungsleiter. Wöchentlich, ohne festes Ende.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.sc-potsdam.de/kindersport/session/eltern-kind-sport/",
+     "sourceUrl": "https://www.sc-potsdam.de/kindersport/session/eltern-kind-sport/",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzangabe auf der Seite; Anfrage beim Veranstalter"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "16:00",
+      "end": "16:45",
+      "from": "2027-01-05"
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "pinguin-schwimmschule-sc-potsdam",
+     "venueId": "pinguin-schwimmschule-sc-potsdam-clara-zetkin-strasse-14",
+     "title": "Eltern-Kind-Sport Potsdam West (Mo/Mi 16:00)",
+     "summary": "Gemeinsame Bewegungsstunde für Eltern und Kind, angeleitet von einem Übungsleiter. Wöchentlich, ohne festes Ende.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.sc-potsdam.de/kindersport/session/eltern-kind-sport/",
+     "sourceUrl": "https://www.sc-potsdam.de/kindersport/session/eltern-kind-sport/",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzangabe auf der Seite; Anfrage beim Veranstalter"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO",
+       "WE"
+      ],
+      "start": "16:00",
+      "end": "16:45",
+      "from": "2027-01-04"
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "pinguin-schwimmschule-sc-potsdam",
+     "venueId": "pinguin-schwimmschule-sc-potsdam-stephensonstrasse-1",
+     "title": "Eltern-Kind-Sport Babelsberg (Mi 15:30)",
+     "summary": "Gemeinsame Bewegungsstunde für Eltern und Kind, angeleitet von einem Übungsleiter. Wöchentlich, ohne festes Ende.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.sc-potsdam.de/kindersport/session/eltern-kind-sport/",
+     "sourceUrl": "https://www.sc-potsdam.de/kindersport/session/eltern-kind-sport/",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzangabe auf der Seite; Anfrage beim Veranstalter"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "15:30",
+      "end": "16:15",
+      "from": "2027-01-06"
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "pinguin-schwimmschule-sc-potsdam",
+     "venueId": "pinguin-schwimmschule-sc-potsdam-gutenbergstrasse-50",
+     "title": "Eltern-Kind-Sport Innenstadt (Mi 16:30)",
+     "summary": "Gemeinsame Bewegungsstunde für Eltern und Kind, angeleitet von einem Übungsleiter. Wöchentlich, ohne festes Ende.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.sc-potsdam.de/kindersport/session/eltern-kind-sport/",
+     "sourceUrl": "https://www.sc-potsdam.de/kindersport/session/eltern-kind-sport/",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzangabe auf der Seite; Anfrage beim Veranstalter"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "16:30",
+      "end": "17:15",
+      "from": "2027-01-06"
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "pinguin-schwimmschule-sc-potsdam",
+     "venueId": "pinguin-schwimmschule-sc-potsdam-fritz-von-der-lacken-strasse-2",
+     "title": "Eltern-Kind-Sport Jungfernsee (Di 16:15)",
+     "summary": "Gemeinsame Bewegungsstunde für Eltern und Kind, angeleitet von einem Übungsleiter. Wöchentlich, ohne festes Ende.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.sc-potsdam.de/kindersport/session/eltern-kind-sport/",
+     "sourceUrl": "https://www.sc-potsdam.de/kindersport/session/eltern-kind-sport/",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzangabe auf der Seite; Anfrage beim Veranstalter"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "16:15",
+      "end": "17:00",
+      "from": "2027-01-05"
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "pinguin-schwimmschule-sc-potsdam",
+     "venueId": "pinguin-schwimmschule-sc-potsdam-fritz-von-der-lacken-strasse-2",
+     "title": "Eltern-Kind-Sport Jungfernsee (Di 17:00)",
+     "summary": "Gemeinsame Bewegungsstunde für Eltern und Kind, angeleitet von einem Übungsleiter. Wöchentlich, ohne festes Ende.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.sc-potsdam.de/kindersport/session/eltern-kind-sport/",
+     "sourceUrl": "https://www.sc-potsdam.de/kindersport/session/eltern-kind-sport/",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzangabe auf der Seite; Anfrage beim Veranstalter"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "17:00",
+      "end": "17:45",
+      "from": "2027-01-05"
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "pinguin-schwimmschule-sc-potsdam",
+     "venueId": "pinguin-schwimmschule-sc-potsdam-esplanade-3",
+     "title": "Eltern-Kind-Sport Bornstedt (Mo 16:45)",
+     "summary": "Gemeinsame Bewegungsstunde für Eltern und Kind, angeleitet von einem Übungsleiter. Wöchentlich, ohne festes Ende.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.sc-potsdam.de/kindersport/session/eltern-kind-sport/",
+     "sourceUrl": "https://www.sc-potsdam.de/kindersport/session/eltern-kind-sport/",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzangabe auf der Seite; Anfrage beim Veranstalter"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "16:45",
+      "end": "17:30",
+      "from": "2027-01-04"
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "pinguin-schwimmschule-sc-potsdam",
+     "venueId": "pinguin-schwimmschule-sc-potsdam-maimi-von-mirbach-strasse-11-13",
+     "title": "Eltern-Kind-Sport Kirchsteigfeld (Di 16:00)",
+     "summary": "Gemeinsame Bewegungsstunde für Eltern und Kind, angeleitet von einem Übungsleiter. Wöchentlich, ohne festes Ende.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.sc-potsdam.de/kindersport/session/eltern-kind-sport/",
+     "sourceUrl": "https://www.sc-potsdam.de/kindersport/session/eltern-kind-sport/",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzangabe auf der Seite; Anfrage beim Veranstalter"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "16:00",
+      "end": "16:45",
+      "from": "2027-01-05"
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    }
+   ],
+   "inputHash": "69d0ea0d87cdf84f90c14b36691da55bc03949d3fef4983a25f8c7ef58046060",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T06:19:52+01:00",
+   "changedAt": "2027-01-01T06:19:52+01:00",
+   "read": {
+    "whole": "2027-01-01T06:19:52+01:00",
+    "until": "2028-01-01",
+    "excerpt": "4e9ae3363bb1f60b",
+    "lines": "R9pO2JwB7KFTF2OoLTrFdqZtO-1YLHoQjhe4wuECyhoJsi2qaS7HCQTr38lvwTkWCSKjTeMXtwP8auyBX17kdsk60VyBX17k4O8pfuA-7aYUwTkWCSN-283Jdsk60V6LtGvmM1siZwKXGtgewTkWCS65qcixdsk60V9Hch9DXH1fDTbDntedwTkWCSiGfuA5wuECyh0osDO3Qv0P8D0iIXhG_MVAX7wTkWCSZp8SrutwP8auMIDY8GAEF_rNHbrDIhwTkWCS8vlZNzwuECyhyBX17kitcI810hnaWowTkWCS4E0kxSSKASwg4LWI4RO-TgR6Y2gejdvqDzclmGFBvipG5gh4xgDkRVirvfAEgI52FQwZf5SPJ4DurUA5d-Qmm3Dv39gI52FQRFYeqPJ4DurU_qKtNMkGavolHXW85w1f4p_daVkjqtMi3g5NUfONG83513sNYqSsijYjPc8YaVkjqtMi3g5NUfONG83513sNHXW85wYjPc8YaVkjqtMi3g5NUfONG8kGavol948ryc1f4p_daVkjqtMi3g5NUfONG8",
+    "days": "7,13,15,21,27,33,40,46",
+    "at": [
+     "6-11",
+     "12-19",
+     "20-25",
+     "26-31",
+     "32-34,36-38",
+     "32-33,35-38",
+     "39-44",
+     "45-50"
+    ]
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
   }
  },
+ "places": [
+  {
+   "id": "pinguin-schwimmschule-sc-potsdam-burgstrasse-23a",
+   "name": "Burgstraße 23A",
+   "address": "Burgstraße 23A, 14467 Potsdam",
+   "district": "Historische Innenstadt",
+   "geo": {
+    "lat": 52.3976391,
+    "lon": 13.0669581
+   },
+   "since": "2027-01-01",
+   "foundOn": "2027-01-01"
+  },
+  {
+   "id": "pinguin-schwimmschule-sc-potsdam-clara-zetkin-strasse-14",
+   "name": "Clara-Zetkin-Str. 14",
+   "address": "Clara-Zetkin-Straße 14, 14471 Potsdam",
+   "district": "Auf dem Kiewitt",
+   "geo": {
+    "lat": 52.39598,
+    "lon": 13.03781
+   },
+   "since": "2027-01-01",
+   "foundOn": "2027-01-01"
+  },
+  {
+   "id": "pinguin-schwimmschule-sc-potsdam-stephensonstrasse-1",
+   "name": "Stephensonstraße 1",
+   "address": "Stephensonstraße 1, 14482 Potsdam",
+   "district": "Babelsberg Süd",
+   "geo": {
+    "lat": 52.3901725,
+    "lon": 13.0993613
+   },
+   "since": "2027-01-01",
+   "foundOn": "2027-01-01"
+  },
+  {
+   "id": "pinguin-schwimmschule-sc-potsdam-gutenbergstrasse-50",
+   "name": "Gutenbergstr. 50",
+   "address": "Gutenbergstraße 50, 14467 Potsdam",
+   "since": "2027-01-01",
+   "reason": "kein-treffer",
+   "lastTry": "2027-01-01"
+  },
+  {
+   "id": "pinguin-schwimmschule-sc-potsdam-fritz-von-der-lacken-strasse-2",
+   "name": "Fritz-von-der-Lacken-Str. 2",
+   "address": "Fritz-von-der-Lacken-Straße 2, 14469 Potsdam",
+   "since": "2027-01-01",
+   "reason": "kein-treffer",
+   "lastTry": "2027-01-01"
+  },
+  {
+   "id": "pinguin-schwimmschule-sc-potsdam-esplanade-3",
+   "name": "Esplanade 3",
+   "address": "Esplanade 3, 14469 Potsdam",
+   "district": "Bornstedter Feld",
+   "geo": {
+    "lat": 52.4201766,
+    "lon": 13.0527007
+   },
+   "since": "2027-01-01",
+   "foundOn": "2027-01-01"
+  },
+  {
+   "id": "pinguin-schwimmschule-sc-potsdam-maimi-von-mirbach-strasse-11-13",
+   "name": "Maimi-von-Mirbach-Str. 11/13",
+   "address": "Maimi-von-Mirbach-Straße 11/13, 14480 Potsdam",
+   "district": "Kirchsteigfeld",
+   "geo": {
+    "lat": 52.363535,
+    "lon": 13.1393675
+   },
+   "since": "2027-01-01",
+   "foundOn": "2027-01-01"
+  }
+ ],
  "added": {
   "sca23sri": {
    "price": {
@@ -453,6 +834,118 @@
     "on": "2026-12-31",
     "text": "49ocI7dA0MGu"
    }
+  },
+  "s0bmsdq2": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "b95N9WtpQTvs"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "b95N9WtpQTvs"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "b95N9WtpQTvs"
+   }
+  },
+  "u8x9tt2b": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "b95N9WtpQTvs"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "b95N9WtpQTvs"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "b95N9WtpQTvs"
+   }
+  },
+  "uk9bp8sj": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "b95N9WtpQTvs"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "b95N9WtpQTvs"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "b95N9WtpQTvs"
+   }
+  },
+  "swhu4trb": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "b95N9WtpQTvs"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "b95N9WtpQTvs"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "b95N9WtpQTvs"
+   }
+  },
+  "n8jiqgim": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "b95N9WtpQTvs"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "b95N9WtpQTvs"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "b95N9WtpQTvs"
+   }
+  },
+  "vda9kymo": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "b95N9WtpQTvs"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "b95N9WtpQTvs"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "b95N9WtpQTvs"
+   }
+  },
+  "ft3k9fm9": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "b95N9WtpQTvs"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "b95N9WtpQTvs"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "b95N9WtpQTvs"
+   }
+  },
+  "b7ltrgw6": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "b95N9WtpQTvs"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "b95N9WtpQTvs"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "b95N9WtpQTvs"
+   }
   }
  },
  "factPages": [
@@ -460,7 +953,7 @@
    "url": "https://www.sc-potsdam.de/wp-content/uploads/2025/08/Pinguin-Beitragsordnung-August-2025.pdf",
    "kind": "pdf",
    "since": "2026-12-31",
-   "used": "2026-12-31"
+   "used": "2027-01-01"
   }
  ],
  "pageSearch": {

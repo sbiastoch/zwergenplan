@@ -22,6 +22,11 @@ const workflow: {
 const gates = workflow.jobs["gates"];
 const check = gates?.steps.find((s) => s.name?.startsWith("Datenweg"));
 
+/** Schritte eines Workflows, soweit der Test zu install-browsers.sh sie liest */
+type Installing = {
+  jobs: Record<string, { steps?: Array<{ run?: string; "timeout-minutes"?: number }> }>;
+};
+
 /** getrackte Dateien des Projekts, nur lesend und ohne geerbte GIT_*-Variablen */
 const tracked = () =>
   execFileSync("git", ["ls-files", "-z"], { encoding: "utf8", env: withoutGitEnv() })
@@ -29,23 +34,41 @@ const tracked = () =>
     .filter((f) => f !== "");
 
 describe("ci.yml: Shards der E2E-Suite (Plan 0104, E5)", () => {
-  it("sechs für Chromium, drei für WebKit; jeder Teil läuft genau einmal, sonst fehlten Tests", () => {
+  it("acht für Chromium, vier für WebKit; jeder Teil läuft genau einmal, sonst fehlten Tests", () => {
     const { include } = workflow.jobs["e2e"]?.strategy?.matrix ?? { include: [] };
     const parts = (engine: string, total: number) =>
       Array.from({ length: total }, (_, i) => ({ engine, shard: i + 1, total }));
-    expect(include).toEqual([...parts("chromium", 6), ...parts("webkit", 3)]);
+    expect(include).toEqual([...parts("chromium", 8), ...parts("webkit", 4)]);
+  });
+});
+
+describe("install-browsers.sh (Plan 0104, E5)", () => {
+  it("alle Versuche zusammen passen in das Zeitlimit jedes Schritts, der nur installiert", () => {
+    const script = readFileSync(".github/install-browsers.sh", "utf8");
+    const limits = [...script.matchAll(/first=(\d+)/g)].map((m) => Number(m[1]));
+    const rest = Number(/\? first : (\d+)\)/.exec(script)?.[1]);
+    const grace = Number(/timeout -k (\d+) /.exec(script)?.[1]);
+    expect(limits).toHaveLength(2);
+    const worstSec = Math.max(...limits) + 2 * rest + 3 * grace;
+    const steps = tracked()
+      .filter((f) => f.startsWith(".github/workflows/"))
+      // Cast: nur die zwei Felder, die der Test liest
+      .flatMap((f) => Object.values((parse(readFileSync(f, "utf8")) as Installing).jobs))
+      .flatMap((job) => job.steps ?? [])
+      .filter((s) => s.run?.trim().startsWith(".github/install-browsers.sh"));
+    expect(steps.length).toBeGreaterThan(5);
+    for (const s of steps) expect((s["timeout-minutes"] ?? 0) * 60).toBeGreaterThan(worstSec);
   });
 });
 
 describe("ci.yml: gates prüft den Datenweg ein zweites Mal (Plan 0067, E4)", () => {
-  it("nur im Datenweg, nach den Ergebnissen, mit Leserechten; das Token bekommt nur dieser Schritt", () => {
-    expect(check?.if).toBe("needs.scope.outputs.data == 'true'");
+  it("nach den Ergebnissen, mit Leserechten; das Token bekommen nur er und „Schon überholt?“ (ADR 0069)", () => {
     expect(gates?.steps.indexOf(check ?? {})).toBeGreaterThan(
       gates?.steps.findIndex((s) => s.name === "Ergebnisse prüfen") ?? Number.POSITIVE_INFINITY,
     );
     expect(gates?.permissions).toEqual({ contents: "read", deployments: "read" });
     const withToken = gates?.steps.filter((s) => JSON.stringify(s).includes("github.token"));
-    expect(withToken).toEqual([check]);
+    expect(withToken).toEqual([gates?.steps.find((s) => s.name === "Schon überholt?"), check]);
   });
 
   // Das Muster steht mit Absicht ein zweites Mal im Workflow. Hier zeigt sich, wenn eine der beiden Listen wandert.
@@ -95,7 +118,7 @@ describe("ci.yml: der Schritt Datenweg in gates", () => {
 echo "gh $*" >> "$SIM/gh.log"
 [[ "$1" == api && "$3" == --jq ]] || { echo "unerwarteter Aufruf" >&2; exit 3; }
 case "$2" in
-  *statuses*) datei="$SIM/statuses.json" ;;
+  *statuses*) datei="$SIM/statuses.json"; [[ "$2" == *deployments/8/* && -f "$SIM/davor.json" ]] && datei="$SIM/davor.json" ;;
   *deployments\\?*) datei="$SIM/deployments.json" ;;
   *) exit 3 ;;
 esac
@@ -227,11 +250,28 @@ jq -r "$4" "$datei"
     expect(r.out).toContain(message);
   });
 
+  it("das neueste Deployment wartet noch auf seinen Start, war also nie live: Es gilt das davor (ADR 0069)", () => {
+    const { live, commit, put, run } = setup();
+    commit({ "data/offers.json": "[]\n" });
+    put("deployments.json", [
+      { id: 8, sha: live },
+      { id: 9, sha: "0".repeat(40) },
+    ]);
+    put("statuses.json", [{ id: 100, state: "waiting" }]);
+    put("davor.json", [
+      { id: 90, state: "waiting" },
+      { id: 91, state: "success" },
+    ]);
+    expect(run().out).toContain(`Seit ${live} nur Daten und Doku (1 Dateien)`);
+    put("davor.json", [{ id: 90, state: "waiting" }]);
+    expect(run().out).toContain(" ist waiting");
+  });
+
   it("API nicht erreichbar, kein Deployment oder unbekannter Commit → rot", () => {
     const { sim, commit, deployed, put, run } = setup();
     commit({ "data/offers.json": "[]\n" });
     put("deployments.json", []);
-    expect(run().out).toContain("kein gültiges Deployment: null null");
+    expect(run().out).toContain("kein gültiges Deployment");
     deployed("f".repeat(40), "success");
     expect(run().ok).toBe(false);
     execFileSync("rm", [join(sim.dir, "statuses.json")]);

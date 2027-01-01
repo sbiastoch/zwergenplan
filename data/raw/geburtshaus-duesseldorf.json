@@ -3035,7 +3035,7 @@
    "inputHash": "fc6e55d2a08e8d44c52b58b8efc94886137c222e676104a3fcac163b4a6df293",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:09:29+01:00",
+   "checkedAt": "2027-01-01T03:02:19+01:00",
    "changedAt": "2026-12-29T00:27:45+01:00",
    "read": {
     "whole": "2026-12-29T00:27:45+01:00",
@@ -6242,7 +6242,7 @@
    "inputHash": "9434b1565093bee76522b497130e4a8957bd0d70977958e61392554d5537b8e0",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:09:29+01:00",
+   "checkedAt": "2027-01-01T03:02:19+01:00",
    "changedAt": "2026-12-29T00:27:45+01:00",
    "read": {
     "whole": "2026-12-29T00:27:45+01:00",
@@ -9458,7 +9458,7 @@
    "inputHash": "3a475ec08503cc88de0dc25db67e629e2ac88986a86915c26175db348160b48d",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:09:29+01:00",
+   "checkedAt": "2027-01-01T03:02:19+01:00",
    "changedAt": "2026-12-29T00:27:45+01:00",
    "read": {
     "whole": "2026-12-29T00:27:45+01:00",
@@ -12643,7 +12643,7 @@
    "inputHash": "9b370c2c28a50bedc6caf9b134ceaf4910cf4c0836f710dd1cc70e6bba966e76",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:09:29+01:00",
+   "checkedAt": "2027-01-01T03:02:19+01:00",
    "changedAt": "2026-12-29T00:27:45+01:00",
    "read": {
     "whole": "2026-12-29T00:27:45+01:00",
@@ -15740,7 +15740,7 @@
    "inputHash": "5397402db99b6df6e46d7c093f3aee8a822a3722b9ac3ef0ffc4315dcacdb0f0",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:09:29+01:00",
+   "checkedAt": "2027-01-01T03:02:19+01:00",
    "changedAt": "2026-12-29T10:04:26+01:00",
    "read": {
     "whole": "2026-12-29T10:04:26+01:00",
@@ -18803,7 +18803,7 @@
    "inputHash": "2fa98e172a118156534df1d2d24fa5659f5ce9ecff936b179d5facad0b438911",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:09:29+01:00",
+   "checkedAt": "2027-01-01T03:02:19+01:00",
    "changedAt": "2026-12-29T10:04:26+01:00",
    "read": {
     "whole": "2026-12-29T10:04:26+01:00",
@@ -21827,7 +21827,7 @@
    "inputHash": "3751750d520f18b552bed98ae39364671a7a396d5188d71d6709e7c3c77d3dda",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:09:29+01:00",
+   "checkedAt": "2027-01-01T03:02:19+01:00",
    "changedAt": "2026-12-29T10:04:26+01:00",
    "read": {
     "whole": "2026-12-29T10:04:26+01:00",
@@ -21903,5 +21903,269 @@
    },
    "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   }
+ },
+ "added": {
+  "ck9uviij": {
+   "age": {
+    "value": {
+     "minMonths": 1,
+     "maxMonths": 7
+    },
+    "url": "https://ghd.hebamio.de/kursliste/17",
+    "keys": [
+     "meZbOp",
+     "2IEwm4"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T03:20:08+01:00"
+   }
+  },
+  "54j8w567": {
+   "age": {
+    "value": {
+     "minMonths": 0,
+     "maxMonths": 12
+    },
+    "url": "https://ghd.hebamio.de/kursliste/17",
+    "keys": [
+     "-q0P9v",
+     "tjUGALu4jX7E"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T03:20:08+01:00"
+   }
+  }
+ },
+ "asked": {
+  "rf4wx2db": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "37W2PAF2svHm"
+   }
+  },
+  "eh5007lv": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "37W2PAF2svHm"
+   }
+  },
+  "ako0cdxk": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "37W2PAF2svHm"
+   }
+  },
+  "edbfsae4": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "37W2PAF2svHm"
+   }
+  },
+  "2f9oba62": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "37W2PAF2svHm"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "37W2PAF2svHm"
+   }
+  },
+  "0alf4x2b": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "sRTchYjLRlZz"
+   }
+  },
+  "ws5mbm9t": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "9msCjCm41mgS"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "9msCjCm41mgS"
+   }
+  },
+  "t0bktsl4": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "qGk02oFP4PEM"
+   }
+  },
+  "qtjr2gmb": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "KVAagRAn6sC2"
+   }
+  },
+  "fgd9m3xi": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "KVAagRAn6sC2"
+   }
+  },
+  "eaymlef6": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "KVAagRAn6sC2"
+   }
+  },
+  "ck9uviij": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "KVAagRAn6sC2"
+   }
+  },
+  "1cwdq8va": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "KVAagRAn6sC2"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "KVAagRAn6sC2"
+   }
+  },
+  "vxnluafe": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "KVAagRAn6sC2"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "KVAagRAn6sC2"
+   }
+  },
+  "iy4gjhzf": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "KVAagRAn6sC2"
+   }
+  },
+  "vr6mfavh": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "KVAagRAn6sC2"
+   }
+  },
+  "ng9lsy2f": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "KVAagRAn6sC2"
+   }
+  },
+  "8ogzpz1o": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "KVAagRAn6sC2"
+   }
+  },
+  "3k7pgyyo": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "KVAagRAn6sC2"
+   }
+  },
+  "13z8it8c": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "KVAagRAn6sC2"
+   }
+  },
+  "aeq89mnf": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "KVAagRAn6sC2"
+   }
+  },
+  "lbdlap0q": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "KVAagRAn6sC2"
+   }
+  },
+  "955327x2": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "KVAagRAn6sC2"
+   }
+  },
+  "xmedlf8b": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "KVAagRAn6sC2"
+   }
+  },
+  "hllufv9u": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "KVAagRAn6sC2"
+   }
+  },
+  "y2cr45a7": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "KVAagRAn6sC2"
+   }
+  },
+  "ksa2i6ls": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "KVAagRAn6sC2"
+   }
+  },
+  "uo958w6x": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "KVAagRAn6sC2"
+   }
+  },
+  "zrbpx8yw": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "KVAagRAn6sC2"
+   }
+  },
+  "lor51nwu": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "KVAagRAn6sC2"
+   }
+  },
+  "x4b0g3ue": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "KVAagRAn6sC2"
+   }
+  },
+  "jpitmojk": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "KVAagRAn6sC2"
+   }
+  },
+  "oye8dlvq": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "KVAagRAn6sC2"
+   }
+  },
+  "pwf0rgsc": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "KVAagRAn6sC2"
+   }
+  },
+  "54j8w567": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "KVAagRAn6sC2"
+   }
+  }
+ },
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "nirgends"
  }
 }

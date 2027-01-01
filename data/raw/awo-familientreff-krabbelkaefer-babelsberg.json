@@ -39,15 +39,16 @@
      }
     }
    ],
-   "inputHash": "acc828e7b30ca7fcadd8fa3a5dc565d20b41cd9928f5b446e20818f9e1feab40",
+   "inputHash": "73d58a6ea88da59d41f17327c0b246d3bb1c510e9ae1b771d86fbb39d1481cd8",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:38:11+01:00",
+   "checkedAt": "2027-01-01T03:01:09+01:00",
    "changedAt": "2026-12-30T12:05:18+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",
+    "until": "2028-01-01",
     "excerpt": "9596cce720a478fe",
-    "lines": "jijxjxwB7KFTxnj74NMW0EBcIUv8CaUORGpPvzcJ88MVdAjPyN_LlxzMfkehvzcJ88g4dO7QiP_X7eMl7s-dXmXfBAJr98QSqgg1YxLHhkfpy5tORSZbGO1ONIPIp5MgWUSrpFk9J78_l8WSExbUD7I11SC08Ui4rJ8cmMy5LQog2mzWJ_S8StWxT0vzcJ884XX3g9eyIUeDpwH7dG4JwSUBJd1bvTYLmHrlyPy3X6gUnEVo2yfdPXiGYaFxKVApIB4qQR76g2YDR2c3Rzq1SLK5PBJr98QSR4GdzlpOsBwk6go20a_kdNYVT0rx8Gqgg1YxKfEF36byFJl06go20a_kdNYVT0rx8Gqgg1YxKfEF365dXRh7g2YDR2c3Rzq1SLK5PBJr98QSR4GdzlpOsBwkNN3lZXyys0_57FTSRymvrF2KLHhkfpxb6hURPpCNPmtSEsgYyys0_57FTSRymvrF2KLHhkfpjs-X64PpCNPmtSEsgYHtFpO5jXPBWbQ3U9uJMWHJn1xh1KxRsXyyq3L7PhmsqzYA1BHH6hiQyN_LlxF4U94wVIYRzljPlvn_LMTtpvkHyGvIGWExOPn0kWuuOE5aivTZEntzvzpT6IXmaKffiqlh1luKYFGSy-XP339iT88Ny-XP33kRgw42hEt0XoISmAnQQG-pLZOtcqkGg2YDR2c3Rzq1SLK5PB4Lnwg_6go20a_kdNYVT0rx8G4Lnwg_",
+    "lines": "jijxjxwB7KFTxnj74NMW0EBcIUv8CaUORGpPvzcJ88MVdAjPyN_LlxzMfkehvzcJ88g4dO7QiP_X7eMl7s-dXmXfBAJr98QSqgg1YxLHhkfpy5tORSZbGO1ONIPIp5MgWUSrpFk9J78_l8WSExbUD7I11SC08Ui4rJ8cmMy5LQog2mzWJ_S8StWxT0vzcJ884XX3g9eyIUeDpwH7dG4JwSUBJd1bvTYLmHrlyPy3X6gUnEVo2yfdPXiGYaFxKVApIB4qQR76g2YDR2c3Rzq1SLK5PBJr98QSR4GdzlpOsBwk6go20a_kdNYVT0rx8Gqgg1YxKfEF36byFJl06go20a_kdNYVT0rx8Gqgg1YxKfEF365dXRh7g2YDR2c3Rzq1SLK5PBJr98QSR4GdzlpOsBwkNN3lZXyys0_57FTSRymvrF2KLHhkfpxb6hURPpCNPmtSEsgYyys0_57FTSRymvrF2KLHhkfpjs-X64PpCNPmtSEsgYHtFpO5jXPBWbQ3U9uJMWHJn1xh1KxRsXyyq3L7PhmsqzYA1BHH6hiQyN_LlxF4U94wVIYRzljPlvn_LMTtpvkHyGvIGWExOPn0kWuuOE5aivTZEntzvzpT6IXmaKffaSYlo5uKYFGSy-XP339iT88Ny-XP33kRgw42hEt0XoISmAnQQG-pLZOtcqkGg2YDR2c3Rzq1SLK5PB4Lnwg_6go20a_kdNYVT0rx8G4Lnwg_",
     "days": "20",
     "at": [
      "22,70-83"
@@ -56,7 +57,7 @@
      "kein-kinderangebot": "19-21"
     }
    },
-   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
   }
  },
  "asked": {
@@ -66,5 +67,9 @@
     "text": "Lyq-zun5lrlO"
    }
   }
+ },
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "nirgends"
  }
 }

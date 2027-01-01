@@ -521,6 +521,10 @@
     - url: https://dance-maxx.de/kursplan/fit-dank-baby-maxi/
       kind: html
       use: termine
+    - url: https://www.dance-maxx.de/tanzschule-altdorf/
+      kind: html
+      use: termine
+      auto: 2026-12-31
   availability:
     shown: nein
     how: Anmeldung über Nimbuscloud-Login (dancemaxx.nimbuscloud.at) bzw. Kontakt; keine öffentliche Platzanzeige, nur Calendly-Probestunden-Slots
@@ -1124,6 +1128,14 @@
     - url: https://www.atv1873frankonia.de/de/sportangebot/sportangebote-und-abteilungen/individualsport/turnen-und-gymnastik/kinderturnen/
       kind: html
       use: termine
+    - url: https://www.atv1873frankonia.de/de/sportangebot/deinen-sport-finden/sportsuche/?Special_Club_SearchList108_page=12&search108=
+      kind: html
+      use: termine
+      auto: 2026-12-31
+    - url: https://www.atv1873frankonia.de/de/sportangebot/deinen-sport-finden/sportsuche/?Special_Club_SearchList108_page=13&search108=
+      kind: html
+      use: termine
+      auto: 2026-12-31
   availability:
     shown: teilweise
     how: Pauschaler Hinweis 'Unsere Kurse sind aktuell ausgebucht … Warteliste'
@@ -1402,10 +1414,15 @@
     - url: https://pfar-rer.de/
       kind: html
       use: info
+    - url: https://pfar-rer.de/wp-content/uploads/sites/19/2026/11/Pfarreibrief-Dezember26-Januar27.pdf
+      kind: pdf
+      use: termine
+      hint: Die Räume von Nikodemus sind in der Nikodemuskirche; Café Niko weglassen (eigener Anbieter ev-nikodemus-roethenbach)
+      auto: 2026-12-31
   availability:
     shown: nein
     system: evangelische-termine.de
-  verified: 2026-10-04
+  verified: 2027-01-01
   notes:
     - Zusätzlich 'Familienarbeit Eibach' (Motterstraße 1) als städtischer Familientreffpunkt gelistet.
     - "Koordinate: Faberpark (Treffpunkt laut Beschreibung)"
@@ -1418,6 +1435,11 @@
       address: Gemeindehaus Eibach, Eibacher Hauptstraße 61, 90451 Nürnberg
       district: Eibach
       geo: { lat: 49.402702, lon: 11.035894 }
+    - id: ev-eibach-nikodemus
+      name: Nikodemuskirche, Gemeindesaal
+      address: Stuttgarter Straße 33, 90449 Nürnberg
+      district: Röthenbach bei Schweinau
+      geo: { lat: 49.416888, lon: 11.0310907 }
     - id: ev-eibach-waldkrabbelgruppe-bogen-an-der
       name: "Waldkrabbelgruppe: Bogen an der Weiherbrücke im Faberpark/-wald"
       address: Faberpark, Rednitzstraße/Castellstraße, 90451 Nürnberg
@@ -1478,6 +1500,10 @@
       kind: html
       render: browser
       use: info
+    - url: https://www.melanchthonkirche-ziegelstein.de/wp-content/uploads/2026/12/dez-2026-feb-2027.pdf
+      kind: pdf
+      use: termine
+      auto: 2026-12-31
   availability:
     shown: nein
     system: evangelische-termine.de
@@ -1808,6 +1834,10 @@
     - url: https://www.evangelische-termine.de/ical?vid=590
       kind: ical
       use: termine
+    - url: https://www.evangelischimsueden-nuernberg.de/system/files/dateien/2026_evis_aug-sept_web.pdf
+      kind: pdf
+      use: termine
+      auto: 2026-12-31
   availability:
     shown: nein
     how: nur Wochentag/Uhrzeit + Kontakt
@@ -2816,6 +2846,18 @@
     - url: https://studioherzschlag.de/angebot/eltern-kind-turnen/
       kind: html
       use: termine
+    - url: https://studioherzschlag.de/kurse-ab-november-%e2%9d%84%ef%b8%8f/
+      kind: html
+      use: termine
+      auto: 2026-12-31
+    - url: https://studioherzschlag.de/angebot/carry-dance-tanzen-mit-baby-in-der-trage/
+      kind: html
+      use: termine
+      auto: 2026-12-31
+    - url: https://studioherzschlag.de/angebot/eltern-kind-tanz-mit-bianca/
+      kind: html
+      use: termine
+      auto: 2026-12-31
   availability:
     shown: teilweise
     how: "Eigene Kurse: Eversports mit Platzanzeige (JS); externe Partnerkurse (mit * markiert): Terminliste ohne Platzanzeige, Buchung per Formular/Warteliste"
@@ -3417,10 +3459,10 @@
     - url: https://www.muetterzentrum-fuerth.de/offene-treffs-kopie.html
       kind: html
       render: browser
-      use: info
+      use: termine
   availability:
     shown: unbekannt
-  verified: 2026-10-12
+  verified: 2027-01-01
   notes:
     - "Entdeckt 2026-10-12 über suche:Krabbelgruppe: http://www.muetterzentrum-fuerth.de/index.php/mehrgenerationenhaus_muetterzentrum_fuerth_fabel.html – Mütterzentrum Fürth bietet selbst eine offene Krabbelgruppe für Kinder mit ihren Eltern, Spielgruppen und Familiencafés sowie Beikost-Kurse für Mütter mit Babys ab etwa 4 Monaten, mit veröffentlichten Terminen am Standort Rosenstraße 16-20 in Fürth."
   venues:
@@ -3829,6 +3871,11 @@
       kind: html
       use: termine
       hint: Babygruppen ab 12. Lebenswoche; Kursstart und Wochentag je Kurs, 3 Kurseinheiten
+    - url: https://www.die-agb.de/event_listing_category/aktiv-60-plus/
+      kind: html
+      render: browser
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: nein
     how: Anmeldung über Formular; keine Platzangabe
@@ -4009,6 +4056,10 @@
     - url: https://www.yogakitchen-duesseldorf.de/mutter-und-kind-yoga-kurse.php
       kind: html
       use: info
+    - url: http://www.yogakitchen-duesseldorf.de/sandra-hecklinger.php
+      kind: html
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: teilweise
     how: Auf der Anmeldeseite steht bei ausgebuchten Kursen 'Warteliste'; ohne Zusatz buchbar
@@ -4268,6 +4319,21 @@
     - url: https://www.mamamacht.de/kurse-f%C3%BCr-kinder/krabbelgruppe/
       kind: html
       use: info
+    - url: https://kikudoo.com/mama-macht-1/courses/EaygpE
+      kind: html
+      render: browser
+      use: termine
+      auto: 2027-01-01
+    - url: https://kikudoo.com/mama-macht-1/courses/Qo83oW
+      kind: html
+      render: browser
+      use: termine
+      auto: 2027-01-01
+    - url: https://kikudoo.com/mama-macht-1/courses/QXyVbW
+      kind: html
+      render: browser
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: ja
     how: Kikudoo zeigt 'Place Left' bzw. 'Places Left' je Kurs; Kurse ohne Zusatz und 'Flex'-Einträge sind Interessentenlisten
@@ -4301,6 +4367,11 @@
     - url: https://www.herzundsinn.de/kursuebersicht
       kind: html
       use: info
+    - url: https://widgets.yolawo.de/w/63a53281103b064ebbca8930
+      kind: html
+      render: browser
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: ja
     how: Yolawo-Buchungssystem mit Plätzen und Warteliste je Kurs (nur im Browser lesbar)
@@ -4393,6 +4464,10 @@
       kind: html
       use: termine
       hint: Wochenplan je Bad, Offener Kurs ohne Voranmeldung. Wochenregel ausrollen; entfällt an Feiertagen, im Düsselstrand auch in den Ferien.
+    - url: https://www.baeder-duesseldorf.de/
+      kind: html
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: nein
     how: Offener Kurs, Anmeldung nur vor Kursbeginn an der Schwimmbadkasse; keine Onlineanmeldung
@@ -4496,6 +4571,10 @@
       render: browser
       use: termine
       hint: BABY III (17–23 Monate); Einzeltermine buchbar
+    - url: https://aquagym-duesseldorf.de/Bambini-Kurse/
+      kind: html
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: unbekannt
     how: Buchung über fitogram-Widget bzw. Eversports (Cloudflare 403 für Skripte)
@@ -4957,6 +5036,10 @@
       kind: html
       use: termine
       hint: Krabbel- und Lauflerngruppe 1–2 Jahre, Eltern-Kind-Turnen 2–4 Jahre. Wochenregel ausrollen. Kinderturnen ab 4 Jahren weglassen.
+    - url: https://ksv-duesseldorf.de/de/pages/sportprogramm-neu
+      kind: html
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: nein
     how: Anmeldung über Kursanmeldung auf der Website, große Nachfrage mit Regeln für das Kinderprogramm
@@ -5207,6 +5290,10 @@
       kind: html
       use: termine
       hint: Nur Stücke mit "ab 2 Jahren" (derzeit "Bin gleich fertig!"); alle mit höherer Altersangabe und Studiotermine weglassen
+    - url: https://www.dhaus.de/programm/spielplan/2027-03/
+      kind: html
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: unbekannt
     how: Link "Karten" je Vorstellung, Platzangabe im Spielplan nicht sichtbar
@@ -5917,10 +6004,10 @@
       use: info
     - url: https://kreuzkirche-oldenburg.de/dabeisein-mitmachen/winterspielplatz
       kind: html
-      use: info
+      use: termine
   availability:
     shown: unbekannt
-  verified: 2026-12-29
+  verified: 2027-01-01
   notes:
     - "Entdeckt 2026-12-29 über suche:Krabbelgruppe: https://kreuzkirche-oldenburg.de/dabeisein-mitmachen/krabbelgruppe – Die Kreuzkirche Oldenburg veranstaltet selbst eine Krabbelgruppe, in der sich Eltern mit ihren Kindern jeden Mittwoch von 16.00 bis 17.30 Uhr in der Stadt Oldenburg treffen."
   venues:
@@ -5945,6 +6032,10 @@
       use: termine
       detail: https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/
       hint: Alter aus dem Gruppennamen („ab 9 Monate“, „1,5-3 Jahre“), Krabbelgruppe 9–15 Monate; das Feld „Alter“ ist nur gerundet. Nur Gruppen unter 3. „Winterpause“ gilt nur für die gezeigte Woche.
+    - url: https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=2038&date=190176
+      kind: html
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: ja
   verified: 2026-12-29
@@ -6205,10 +6296,10 @@
       hint: Termine in der Pfadfinderbildungsstätte Sager Schweiz weglassen (Großenkneten, außerhalb der Region)
     - url: https://www.efb-oldenburg.de/fazo/offene-angebote
       kind: html
-      use: info
+      use: termine
   availability:
     shown: ja
-  verified: 2026-12-29
+  verified: 2027-01-01
   notes:
     - "Entdeckt 2026-12-29 über suche:Krabbelgruppe: https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12 – Die EFB führt in Oldenburg selbst Eltern-Kind-Kurse durch, etwa DELFI, Babymassage, einen Krabbel- und Spieltreff ab 9 Monaten und Eltern-Kind-Tanzen ab 1,5 Jahren, jeweils mit Terminen und Buchungsstatus."
   age:
@@ -6387,6 +6478,10 @@
     - url: https://www.sc-potsdam.de/schwimmschule/2026/08/10/jetzt-neu-voranmeldung-schwimmkurs-online/
       kind: html
       use: info
+    - url: https://www.sc-potsdam.de/kindersport/session/eltern-kind-sport/
+      kind: html
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: unbekannt
   verified: 2026-12-30
@@ -6416,6 +6511,10 @@
     - url: https://www.treffpunktfreizeit.de/angebote/tanzparcours-fuer-kinder-iii/
       kind: html
       use: termine
+    - url: https://www.treffpunktfreizeit.de/kalender/30-tage-vorschau/
+      kind: html
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: unbekannt
   verified: 2026-12-30
@@ -6586,19 +6685,24 @@
     - url: https://www.evangelisch-in-potsdam.de/gemeinden/babelsberg/gemeindeleben/kinder-und-jugendliche
       kind: html
       use: termine
-      hint: Das Baby-Kirchenliedersingen ist für Eltern mit Babys bis 18 Monate
+      hint: Das Baby-Kirchenliedersingen ist für Eltern mit Babys bis 18 Monate und findet im Bethlehemsaal statt, auch wenn die Seite noch die Friedrichskirche nennt
   availability:
     shown: unbekannt
-  verified: 2026-12-30
+  verified: 2027-01-01
   notes:
     - "Entdeckt 2026-12-30 über suche:Eltern-Kind-Gruppe Pfarrei: https://www.evangelisch-in-potsdam.de/fileadmin/sites/kirchenkreis-potsdam.de/Gemeinden/Babelsberg/PDF/Babelsberg_Feb_2026-web.pdf – Laut Gemeindeblatt lädt die Gemeinde freitags um 9:30 Uhr zum Singen für Eltern mit Babys bis 18 Monaten im Bethlehemsaal bzw. in der Friedrichskirche in Potsdam-Babelsberg ein, dazu kommt ein Eltern-Kind-Kreis."
-    - "Der Gemeindebrief hat jeden Monat eine neue Adresse; die Seite Kinder und Jugendliche nennt das Baby-Kirchenliedersingen dauerhaft (freitags 9:30 Uhr, Friedrichskirche)."
+    - "Der Gemeindebrief hat jeden Monat eine neue Adresse; die Seite Kinder und Jugendliche nennt das Baby-Kirchenliedersingen dauerhaft (freitags 9:30 Uhr, Friedrichskirche). Ab 08.01.2027 ist es laut Gemeindeblatt Dezember 2026/Januar 2027 im Bethlehemsaal."
   venues:
     - id: evangelische-kirchengemeinde-babelsberg
       name: Friedrichskirche
       address: Weberplatz, 14482 Potsdam
       district: Babelsberg Nord
       geo: { lat: 52.3941265, lon: 13.0955921 }
+    - id: evangelische-kirchengemeinde-babelsberg-bethlehemsaal
+      name: Bethlehemsaal, Gemeindehaus
+      address: Schulstraße 8c, 14482 Potsdam
+      district: Babelsberg Süd
+      geo: { lat: 52.3904552, lon: 13.0914082 }
 - id: buergerhaus-bornim
   publicId: 536azl8f
   role: anbieter
@@ -6680,6 +6784,10 @@
     - url: https://www.hebamme-potsdam.de/kurs/pekip/
       kind: html
       use: termine
+    - url: https://www.hebamme-potsdam.de/kurs/rueckbildungsgymnastik/
+      kind: html
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: unbekannt
   verified: 2026-12-30

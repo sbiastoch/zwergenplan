@@ -34,7 +34,7 @@
       ],
       "start": "09:30",
       "end": "11:00",
-      "from": "2026-12-31"
+      "from": "2027-01-07"
      }
     },
     {
@@ -220,32 +220,30 @@
      }
     }
    ],
-   "inputHash": "757337c1f62d0ab10ab381d7a449cbfb953ea3b42ccabaa7bf1d254279301ba6",
+   "inputHash": "d3b65cb27b789a94e8a9bcae9054b4eaac82f21edcc88475017d7a3dcb2d31f0",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:38:11+01:00",
-   "changedAt": "2026-12-30T12:05:18+01:00",
+   "checkedAt": "2027-01-01T04:41:56+01:00",
+   "changedAt": "2027-01-01T03:01:09+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",
-    "until": "2027-12-31",
+    "until": "2028-01-01",
     "excerpt": "daeb9f678153638b",
-    "lines": "pdQhqtwB7KFT_-DfO0EaX8w-nKknuyvxms3_7l0FUAy-XP33FGH80hP9TJO0hEFhAPvxms3_bFq3bGhxTKWIy-XP334nd6y6zVcLd5hEFhAPbFq3bGpJSwk_oEElEJy-XP33qLEgdPPaQI_ShEFhAPpJSwk_5pebMARq1_Aoy-XP335JSY9DFu_OIlhEFhAP5pebMAQHeH9Pxs-1Qty-XP336qGuv9rvLKtkhEFhAPQHeH9PkldvWXDzb2bYy-XP336qGuv9iR3unzhEFhAPkldvWXxbRUUmX1KkLky-XP33KdNRyND6pCm4hEFhAPxbRUUmcqfJv76flmUNy-XP334nd6y6E56CZohEFhAPcqfJv7rucQ_w_AzL7oy-XP336qGuv9pqtpAChEFhAPrucQ_wpker9zAgum_By-XP336qGuv9pqtpAChEFhAPpker9zD2YcfD7ktVLcy-XP33KdNRyNLp17SZDDv1MRhEFhAPD2YcfD38SBW-90vgEXy-XP33KdNRyNwpYDu9D0z4nphEFhAP38SBW-WKkWwCHfrqIjy-XP33KdNRyNL-xfpmlTWeXkhEFhAPWKkWwC",
+    "lines": "pdQhqtwB7KFT_-DfO0EaX8w-nKknuypJSwk_oEElEJy-XP33qLEgdPPaQI_ShEFhAPpJSwk_5pebMARq1_Aoy-XP335JSY9DFu_OIlhEFhAP5pebMAQHeH9Pxs-1Qty-XP336qGuv9rvLKtkhEFhAPQHeH9PkldvWXDzb2bYy-XP336qGuv9iR3unzhEFhAPkldvWXxbRUUmX1KkLky-XP33KdNRyND6pCm4hEFhAPxbRUUmcqfJv76flmUNy-XP334nd6y6E56CZohEFhAPcqfJv7rucQ_w_AzL7oy-XP336qGuv9pqtpAChEFhAPrucQ_wpker9zAgum_By-XP336qGuv9pqtpAChEFhAPpker9zvxms3_lOTGOdy-XP33FGH80hP9TJO0hEFhAPvxms3_bFq3bGFu4sVJy-XP334nd6y6zVcLd5hEFhAPbFq3bGD2YcfD7ktVLcy-XP33KdNRyNLp17SZDDv1MRhEFhAPD2YcfD38SBW-90vgEXy-XP33KdNRyNwpYDu9D0z4nphEFhAP38SBW-WKkWwCHfrqIjy-XP33KdNRyNL-xfpmlTWeXkhEFhAPWKkWwC",
     "at": [
+     "62-68",
      "6-11",
      "20-25",
-     "34-39",
+     "27-32",
      "41-46",
-     "55-60",
-     "55-60"
+     "41-46"
     ],
     "other": {
-     "ab-3": "13-14,16-17",
-     "ohne-kind": "48-54,76-99",
-     "fremd": "15,18,27-32,62-75"
+     "ab-3": "69-75",
+     "ohne-kind": "34-40,76-99",
+     "fremd": "13-18,48-61"
     },
     "details": {
-     "https://www.treffpunktfreizeit.de/angebote/eltern-kind-gruppe-wonneproppen/": "lNyUzPxA",
-     "https://www.treffpunktfreizeit.de/angebote/gefuehlskruemel-eine-gruppe-fuer-kinder-und-jugendliche/": "KKaK_QrN",
      "https://www.treffpunktfreizeit.de/angebote/mama-workout-2/": "Iqmfl5TY",
      "https://www.treffpunktfreizeit.de/angebote/minisport/": "62RoKmAm",
      "https://www.treffpunktfreizeit.de/angebote/geschwistersport/": "meJJ6Bs7",
@@ -254,13 +252,15 @@
      "https://www.treffpunktfreizeit.de/angebote/pekip-bindung-staerken-gemeinsam-wachsen/": "n1DiLrTs",
      "https://www.treffpunktfreizeit.de/angebote/kindersport/": "1iYZU4vy",
      "https://www.treffpunktfreizeit.de/angebote/kindersport-ii/": "TQGnFZU-",
+     "https://www.treffpunktfreizeit.de/angebote/eltern-kind-gruppe-wonneproppen/": "lNyUzPxA",
+     "https://www.treffpunktfreizeit.de/angebote/gefuehlskruemel-eine-gruppe-fuer-kinder-und-jugendliche/": "KKaK_QrN",
      "https://www.treffpunktfreizeit.de/angebote/schulvermeidung-schuldistanz-ihr-seid-damit-nicht-allein/": "GeyVYYeB",
      "https://www.treffpunktfreizeit.de/angebote/elternforum-stark-hart-dominant-wie-social-media-das-maennerbild-von-jungen-praegt/": "ei1JASxm",
      "https://www.treffpunktfreizeit.de/angebote/elternforum-zwischen-neugier-und-risiko-cannabis-vapes-co-im-jugendalter/": "JHjt08Sw"
     },
-    "doubts": 1
+    "doubts": 2
    },
-   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3",
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
    "detailsFailing": {
     "reason": "Kurs ohne Ende trotz Detailseiten: „GESCHWISTERsport (Kinder 1–2 Jahre + Geschwisterkind)“ – und 1 weitere",
     "since": "2026-12-30T12:05:18+01:00"
@@ -306,7 +306,7 @@
    "inputHash": "a9bc47432c5be2abd339c354fa67c2f82ee58b3dec14e3f870f3f62f763aaed3",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T23:38:11+01:00",
+   "checkedAt": "2027-01-01T04:41:56+01:00",
    "changedAt": "2026-12-30T12:05:18+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",
@@ -317,6 +317,374 @@
     ]
    },
    "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
+  },
+  "seite:https://www.treffpunktfreizeit.de/kalender/30-tage-vorschau/": {
+   "events": [
+    {
+     "providerId": "treffpunkt-freizeit",
+     "venueId": "treffpunkt-freizeit",
+     "title": "Känguru-Tanzen für Erwachsene mit Baby",
+     "summary": "Tanzen für Eltern, bei dem das Baby im Tragetuch oder Babycarrier mitkommt. Musik und Choreografien für gute Laune und Fitness.",
+     "category": "bewegung",
+     "topics": [
+      "tanz",
+      "fitness-mit-baby"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.treffpunktfreizeit.de/kalender/30-tage-vorschau/",
+     "sourceUrl": "https://www.treffpunktfreizeit.de/kalender/30-tage-vorschau/",
+     "availability": {
+      "status": "unbekannt"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-04T12:30",
+        "end": "2027-01-04T13:00"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "62kfd4w3"
+     }
+    },
+    {
+     "providerId": "treffpunkt-freizeit",
+     "venueId": "treffpunkt-freizeit",
+     "title": "MAMA Workout – Fitness für Mütter mit Baby",
+     "summary": "Anschlusskurs nach der Rückbildung mit Bauch- und Beckenbodentraining. Das Baby darf mitkommen.",
+     "category": "bewegung",
+     "topics": [
+      "rueckbildung",
+      "fitness-mit-baby"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.treffpunktfreizeit.de/kalender/30-tage-vorschau/",
+     "sourceUrl": "https://www.treffpunktfreizeit.de/kalender/30-tage-vorschau/",
+     "availability": {
+      "status": "unbekannt"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-01T10:40",
+        "end": "2027-01-01T11:30"
+       }
+      ]
+     },
+     "openEnd": true,
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "0ifwagqk"
+     }
+    },
+    {
+     "providerId": "treffpunkt-freizeit",
+     "venueId": "treffpunkt-freizeit",
+     "title": "PEKiP – Bindung stärken, gemeinsam wachsen",
+     "summary": "Bewegungs- und Spielanregungen für Babys in geschütztem Rahmen, dazu Austausch und Orientierung für Eltern.",
+     "category": "babykurse",
+     "topics": [
+      "pekip"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.treffpunktfreizeit.de/kalender/30-tage-vorschau/",
+     "sourceUrl": "https://www.treffpunktfreizeit.de/kalender/30-tage-vorschau/",
+     "availability": {
+      "status": "unbekannt"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-05T10:00",
+        "end": "2027-01-05T11:00"
+       }
+      ]
+     },
+     "openEnd": true,
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "t5vjjv2i"
+     }
+    },
+    {
+     "providerId": "treffpunkt-freizeit",
+     "venueId": "treffpunkt-freizeit",
+     "title": "TURNFLUMMIS MINIsport",
+     "summary": "Freies Spielen auf einem Mini-Parcours in der Sporthalle zur Schulung von Grob- und Feinmotorik, mit Begrüßungs- und Abschiedskreis.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.treffpunktfreizeit.de/kalender/30-tage-vorschau/",
+     "sourceUrl": "https://www.treffpunktfreizeit.de/kalender/30-tage-vorschau/",
+     "availability": {
+      "status": "unbekannt"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-02T10:10",
+        "end": "2027-01-02T10:55"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "unpassend",
+      "on": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "treffpunkt-freizeit",
+     "venueId": "treffpunkt-freizeit",
+     "title": "GESCHWISTERsport für Geschwisterpaar mit Bezugsperson",
+     "summary": "Bewegungskurs für ein Geschwisterpaar mit einer Bezugsperson: freies Bewegen auf dem Parcours und gemeinsame Aufgaben für ältere und jüngere Kinder.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.treffpunktfreizeit.de/kalender/30-tage-vorschau/",
+     "sourceUrl": "https://www.treffpunktfreizeit.de/kalender/30-tage-vorschau/",
+     "availability": {
+      "status": "unbekannt"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-02T11:00",
+        "end": "2027-01-02T11:45"
+       }
+      ]
+     },
+     "openEnd": true,
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "tdodiol5"
+     }
+    },
+    {
+     "providerId": "treffpunkt-freizeit",
+     "venueId": "treffpunkt-freizeit",
+     "title": "TURNFLUMMIS KINDERsport I",
+     "summary": "Freies Bewegen auf dem Parcours mit kleinen angeleiteten Bewegungsaufgaben. Bezugspersonen machen mit.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.treffpunktfreizeit.de/kalender/30-tage-vorschau/",
+     "sourceUrl": "https://www.treffpunktfreizeit.de/kalender/30-tage-vorschau/",
+     "availability": {
+      "status": "unbekannt"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-06T15:20",
+        "end": "2027-01-06T16:05"
+       }
+      ]
+     },
+     "openEnd": true,
+     "verdict": {
+      "kind": "unpassend",
+      "on": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "treffpunkt-freizeit",
+     "venueId": "treffpunkt-freizeit",
+     "title": "TURNFLUMMIS KINDERsport II",
+     "summary": "Freies Bewegen auf dem Parcours mit kleinen angeleiteten Bewegungsaufgaben. Bezugspersonen machen mit.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.treffpunktfreizeit.de/kalender/30-tage-vorschau/",
+     "sourceUrl": "https://www.treffpunktfreizeit.de/kalender/30-tage-vorschau/",
+     "availability": {
+      "status": "unbekannt"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-06T16:10",
+        "end": "2027-01-06T16:55"
+       }
+      ]
+     },
+     "openEnd": true,
+     "verdict": {
+      "kind": "unpassend",
+      "on": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "treffpunkt-freizeit",
+     "venueId": "treffpunkt-freizeit",
+     "title": "Tanzparcours für Eltern und Kinder III",
+     "summary": "Gemeinsamer Tanzkurs für Eltern und Kinder mit Grundelementen des modernen Tanzes. Koordination, Kraft und Beweglichkeit werden spielerisch geübt.",
+     "category": "bewegung",
+     "topics": [
+      "tanz",
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.treffpunktfreizeit.de/angebote/tanzparcours-fuer-kinder-iii/",
+     "sourceUrl": "https://www.treffpunktfreizeit.de/kalender/30-tage-vorschau/",
+     "availability": {
+      "status": "unbekannt"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-06T17:15",
+        "end": "2027-01-06T18:15"
+       }
+      ]
+     },
+     "openEnd": true,
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "91xgo96w"
+     }
+    },
+    {
+     "providerId": "treffpunkt-freizeit",
+     "venueId": "treffpunkt-freizeit",
+     "title": "Eltern-Kind-Gruppe: Krabbel-Treff",
+     "summary": "Offene Spiel- und Singgruppe für die Kleinen, während Eltern sich austauschen und das Spiel beobachten.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "krabbelgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.treffpunktfreizeit.de/kalender/30-tage-vorschau/",
+     "sourceUrl": "https://www.treffpunktfreizeit.de/kalender/30-tage-vorschau/",
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-07T09:30",
+        "end": "2027-01-07T11:00"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "u42re4i4"
+     }
+    },
+    {
+     "providerId": "treffpunkt-freizeit",
+     "venueId": "treffpunkt-freizeit",
+     "title": "Winterspielplätze 2027",
+     "summary": "Spielerische und kreative Angebote für Kinder und Familien in der kalten Jahreszeit, zum Vorbeikommen. Jeden Sonntag im Januar und Februar.",
+     "category": "bewegung",
+     "topics": [
+      "spielplatz-indoor"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.treffpunktfreizeit.de/kalender/30-tage-vorschau/",
+     "sourceUrl": "https://www.treffpunktfreizeit.de/kalender/30-tage-vorschau/",
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "SU"
+      ],
+      "start": "14:00",
+      "end": "17:00",
+      "from": "2027-01-10",
+      "until": "2027-02-28"
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    }
+   ],
+   "inputHash": "33e2450b2e008649f885d2368eb0baf3959dc4989188e2f4699eeb02bded56ca",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T04:41:56+01:00",
+   "changedAt": "2027-01-01T04:41:56+01:00",
+   "read": {
+    "whole": "2027-01-01T04:41:56+01:00",
+    "until": "2028-01-01",
+    "excerpt": "ea70928ba20d614e",
+    "lines": "uiVBbxwB7KFTXa5Rs3OcjdTiNvFQT1ysnCCg3zCbjby-XP33KdNRyNKRD7KvhEFhAPysnCCgnK5vQPD2GgKLy-XP33D-FcOLPRh6xHhEFhAPnK5vQP8O03K6_9ewI9y-XP335YQHy7hEFhAP8O03K6pJSwk_oEElEJy-XP33qLEgdPPaQI_ShEFhAPpJSwk_eXva2hzjLaSLy-XP33_7aKIrIAny8BhEFhAPeXva2hWwBl9-A1DCGuy-XP336qGuv9ovbnr1hEFhAPWwBl9-scMjDXAyk-aoy-XP336qGuv9VPPAb0hEFhAPscMjDXra7FB_zRWl3Ly-XP33_7aKIrJs9eBrhEFhAPra7FB_LPerek0LVhVQy-XP336qGuv9cZu5VbhEFhAPLPerekhq7kEOMOcWwuy-XP333C6pCDpLIytuhEFhAPhq7kEO_qxyaG9oDLJNy-XP33zvgIZLI2lIizhEFhAP_qxyaGB6EnL6krI2l9y-XP33xj9FrzgqENNkhEFhAPB6EnL6WWFKMh3c83Zdy-XP33_7aKIr6hQj_vhEFhAPWWFKMh5pebMARq1_Aoy-XP335JSY9DFu_OIlhEFhAP5pebMAQHeH9Pxs-1Qty-XP336qGuv9rvLKtkhEFhAPQHeH9Pn42ofHtFN0dXy-XP33w7j4J4u3rSuWhEFhAPn42ofHHxmPXu6zBVUmy-XP336qGuv90zEWADhEFhAPHxmPXu7xjIXJKzuV_My-XP33BswH8qhEFhAP7xjIXJkldvWXDzb2bYy-XP336qGuv9iR3unzhEFhAPkldvWXqXq0_NZPEUhTy-XP33uuCql1tW6oi3hEFhAPqXq0_N7Dz1YwPrtct2y-XP334nd6y6r_CqlchEFhAP7Dz1YwBoWzB4KiWLoQy-XP336qGuv93VXntuhEFhAPBoWzB47y-T9tEDildKy-XP336qGuv9tfjHH9hEFhAP7y-T9tPOYcJBpRaeeny-XP336qGuv9G5nxGZyqpPueplgRzhhEFhAPPOYcJBz1cLpvCOjlKIy-XP33_7aKIr1XuOvohEFhAPz1cLpvR77-pXsiHEh2y-XP33_7aKIrIJBEGmhEFhAPR77-pX0RmxpSBx62jYy-XP336qGuv9srPl79hEFhAP0RmxpSI_AcX0Bx62jYy-XP333C6pCDGMoDp1hEFhAPI_AcX03rd3f6Bx62jYy-XP336qGuv9r5h2AfhEFhAP3rd3f6pmKAV-YfOB5sy-XP333C6pCDZXvkC5hEFhAPpmKAV-OJ15H7YfOB5sy-XP33_7aKIrr5h2AfhEFhAPOJ15H7UTpLymYfOB5sy-XP333C6pCDRii6WZhEFhAPUTpLymfcwsfxX1KkLky-XP33CE233mUQWUxUhEFhAPfcwsfxxbRUUmX1KkLky-XP33KdNRyND6pCm4hEFhAPxbRUUmflbN043_6dO_y-XP333C6pCDGMoDp1hEFhAPflbN041elZ4ExH4jf0y-XP33zvgIZLLT9xk5hEFhAP1elZ4EX9YvCcA0xPedy-XP33zvgIZLhvTEx6hEFhAPX9YvCcLPXKYEqpNmbCy-XP33zvgIZL0z2IlRhEFhAPLPXKYEyQ5D4ZhSVJW_y-XP33D-FcOLulORSNhEFhAPyQ5D4ZdAplqY01-pVFy-XP33zvgIZLxZpHXfhEFhAPdAplqYnZOmPEB2X2zky-XP33D-FcOLhjOEsYhEFhAPnZOmPE-5QPXj9bcnbLy-XP33zvgIZLAoXdtDhEFhAP-5QPXjcqfJv76flmUNy-XP334nd6y6E56CZohEFhAPcqfJv7unz9v9rcvB24y-XP336qGuv91jszk_hEFhAPunz9v96Wj6JeTvQ0qsy-XP33wogTg2RnL82EhEFhAP6Wj6JedLBdLSFStjRLy-XP33_7aKIrTfLudnhEFhAPdLBdLS46UIG0eC2ZuRy-XP336qGuv9xHI8FuhEFhAP46UIG0DnZVq7eC2ZuRy-XP336qGuv9m9kfZehEFhAPDnZVq7vZ8txO8gsKKDy-XP336qGuv9mR63wFhEFhAPvZ8txO7WJEYQ0CFnA9y-XP33_7aKIrchJB8ohEFhAP7WJEYQWAYuKpRzrn9Ay-XP336qGuv9jURPg4hEFhAPWAYuKpe2URI9psXbNhy-XP33_7aKIr6Vn-07hEFhAPe2URI9JhMKO8Rzrn9Ay-XP336qGuv9m9kfZehEFhAPJhMKO8ROShzypsXbNhy-XP33wogTg2FJRIXShEFhAPROShzyndcnE12OcF7gy-XP33_7aKIrBbj4gdhEFhAPndcnE1lAnkuCvkOYDly-XP33xj9FrznA6A2QhEFhAPlAnkuCPPn560kSAMy6y-XP33zvgIZLmsS3OyhEFhAPPPn560FoIZAO7wJnWdy-XP33zvgIZLsxjMozhEFhAPFoIZAO508tx721bgUTy-XP33zvgIZLyEyjUAhEFhAP508tx7_Jft7TAcDuVVy-XP33zvgIZLtmXobYhEFhAP_Jft7TmStk-KZKgkxTy-XP33zvgIZLul9h69hEFhAPmStk-K86Lh4Q1fa5xzy-XP33zvgIZLmdbxKchEFhAP86Lh4QDrzq4a9mbkWay-XP33w7j4J4mcug7_hEFhAPDrzq4asoS-ltRw5F2ry-XP33zvgIZLS0nM7EhEFhAPsoS-ltrucQ_w_AzL7oy-XP336qGuv9pqtpAChEFhAPrucQ_wiKBmIkOixbMay-XP336qGuv9gGC4pqhEFhAPiKBmIkWLXT-UnEkwwPy-XP33CE233m0aqBQRhEFhAPWLXT-Upker9zAgum_By-XP336qGuv9pqtpAChEFhAPpker9zzT0DM4vnbCz5y-XP33_7aKIrqpTa0rhEFhAPzT0DM4t-aGCaQNS4Nhy-XP336qGuv9gTE3y1hEFhAPt-aGCaR0xxrHB_oXIQy-XP33zvgIZLPkKPbEhEFhAPR0xxrHEa10lcB_oXIQy-XP333C6pCDXEac9chEFhAPEa10lcVrzqeBhtf4bpy-XP336qGuv93DIEtkhEFhAPVrzqeBp_D2acGAMecay-XP33w7j4J4Gb2TcXhEFhAPp_D2acVWPrwfGAMecay-XP33zvgIZLOlAXhNhEFhAPVWPrwfz0M-lQBfQFM0y-XP33xj9FrzNPjTWahEFhAPz0M-lQBoMBlngNRSuay-XP33zvgIZLm40IflhEFhAPBoMBlnXH3inY2kjupFy-XP33zvgIZLaWk4gphEFhAPXH3inYqmOy4a0CmDXWy-XP33zvgIZL80zthvhEFhAPqmOy4ahn021hc-C-CBy-XP33_usVUvhEFhAPhn021hRVASlY-TdFTby-XP331vUgcRhEFhAPRVASlYvxms3_lOTGOdy-XP33FGH80hP9TJO0hEFhAPvxms3_JNthtvYGPfAjy-XP33D-FcOLyQq07vhEFhAPJNthtvbzAqmx5_2Nsey-XP336qGuv9RD7mfbhEFhAPbzAqmxB7smuTbVOAf8y-XP336qGuv9RD7mfbhEFhAPB7smuTbFq3bGFu4sVJy-XP334nd6y6zVcLd5hEFhAPbFq3bGF5guzrT_mbHYy-XP33wogTg20sE3SthEFhAPF5guzrvBa3ojCST4w4y-XP336qGuv9hUhFl5hEFhAPvBa3ojopu0sOcR3PoDy-XP336qGuv9RD7mfbhEFhAPopu0sOmb11XJfQ-xEVy-XP333C6pCDhUhFl5hEFhAPmb11XJtJ1-jefQ-xEVy-XP33zvgIZLKuk2oxhEFhAPtJ1-jeZR8ROwYRrza2y-XP333C6pCDZd45VxhEFhAPZR8ROw8fK_AaYRrza2y-XP33zvgIZL2_uPzShEFhAP8fK_AaOceOEv8W2DXYy-XP33zvgIZLmmFnTThEFhAPOceOEv1lCpDMGY5vvOy-XP333C6pCDoM2QUkhEFhAP1lCpDMiqFnQFh7qFE0y-XP33zvgIZLUZBVU5hEFhAPiqFnQFAjYCBQ8sPLiOy-XP335JSY9DPCupLhhEFhAPAjYCBQXdZhzF8KfgVwy-XP33wogTg2OA9PmahEFhAPXdZhzF-rbifEq2xEPay-XP33N6Yii2yOkgK_hEFhAP-rbifEypTtIYSOceZGy-XP33lGmbb0--Py6EP-JbAIhEFhAPypTtIYzaTuHgv5LsJRy-XP33D-FcOLZ0ay35hEFhAPzaTuHggEJsSARahzrny-XP33D-FcOLV_Z8s8hEFhAPgEJsSAD2YcfD7ktVLcy-XP33KdNRyNLp17SZDDv1MRhEFhAPD2YcfDnDcvzZT3M8s1y-XP336qGuv9qt6ZzqhEFhAPnDcvzZqA6JUmfpUXY0y-XP33FGH80hlZwDf0hEFhAPqA6JUm",
+    "at": [
+     "130-135",
+     "26-31",
+     "300-305",
+     "96-101",
+     "103-108",
+     "454-459",
+     "475-480",
+     "510-515",
+     "571-576",
+     "676-681"
+    ],
+    "other": {
+     "ab-3": "33-38,40-45,47-52,54-59,61-66,82-87,89-94,137-142,144-149,151-156,158-163,165-172,174-179,181-186,188-193,202-207,216-221,307-312,321-326,328-333,335-340,342-347,349-354,356-361,363-368,370-375,384-389,391-396,461-466,482-487,489-494,606-612,683-704,734-740",
+     "ohne-kind": "6-11,20-24,68-73,75-80,110-115,117-122,124-128,195-200,209-214,223-228,230-235,237-242,244-249,251-256,258-263,265-270,279-284,293-298,412-417,419-424,426-431,559-570,585-605,613-626,634-640,719-733",
+     "kein-kinderangebot": "13-18,272-277,286-291,314-319,377-382,398-403,405-410,433-438,440-445,447-452,468-473,496-501,503-508,517-558,578-584,627-633,641-675,705-718"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
   }
  },
  "asked": {
@@ -355,6 +723,16 @@
     "on": "2026-12-31",
     "text": "4zfEEN_iVEJ1"
    }
+  },
+  "6a0sevrl": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "ANIagOiJjtf9"
+   }
   }
+ },
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "nirgends"
  }
 }
