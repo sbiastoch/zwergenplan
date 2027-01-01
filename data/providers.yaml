@@ -5989,6 +5989,10 @@
       use: termine
       detail: https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/
       hint: Alter aus dem Gruppennamen („ab 9 Monate“, „1,5-3 Jahre“), Krabbelgruppe 9–15 Monate; das Feld „Alter“ ist nur gerundet. Nur Gruppen unter 3. „Winterpause“ gilt nur für die gezeigte Woche.
+    - url: https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=2038&date=190176
+      kind: html
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: ja
   verified: 2026-12-29
