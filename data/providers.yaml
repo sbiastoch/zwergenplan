@@ -6814,6 +6814,10 @@
       use: termine
       detail: https://www.asg-bildungsforum.de/kurse/familie/angebote-im-familientreff/familientreff-flingern/kurs/
       hint: "Nur Kurse für Kinder bis 3 Jahre; Treffs für Tagespflegepersonen und Kurse ab 3 Jahren weglassen"
+    - url: https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-kreativangebote/kategorie/1382?knr=2702621322&browse=backward
+      kind: html
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: ja
     how: Ampel je Kurs in der Liste (grün frei, gelb wenige, rot Warteliste); die Liste nennt nur Kursbeginn, Uhrzeit und Zahl der Termine, jeden Termin nennt die Kursseite
