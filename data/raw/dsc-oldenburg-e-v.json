@@ -73,7 +73,7 @@
    "inputHash": "c57f11a660bd1396b79171780b5e07389441e42390a6b593fe4d92a9bbc1a5e2",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T03:01:51+01:00",
+   "checkedAt": "2027-01-01T07:54:01+01:00",
    "changedAt": "2026-12-29T22:23:22+01:00",
    "read": {
     "whole": "2026-12-29T22:23:22+01:00",
@@ -91,6 +91,72 @@
     }
    },
    "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  },
+  "seite:https://www.dsc-ol.de/?view=article&id=101:trainingszeit-kindersport&catid=83": {
+   "events": [
+    {
+     "providerId": "dsc-oldenburg-e-v",
+     "venueId": "dsc-oldenburg-e-v",
+     "title": "Eltern-Kind-Turnen 0–3 Jahre (Montag)",
+     "summary": "Gemeinsames Turnen für Eltern und Kleinkinder bis 3 Jahre in der Sporthalle der Grundschule Bümmerstede.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.dsc-ol.de/?view=article&id=101:trainingszeit-kindersport&catid=83",
+     "sourceUrl": "https://www.dsc-ol.de/?view=article&id=101:trainingszeit-kindersport&catid=83",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzangabe auf der Seite"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "17:00",
+      "end": "18:00",
+      "from": "2027-01-04"
+     },
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "76lkznh1"
+     }
+    }
+   ],
+   "inputHash": "8cadc728e88898e1ebe0538119514b5efccbf6b4357251827c7a8475cc3a6516",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T07:54:01+01:00",
+   "changedAt": "2027-01-01T07:54:01+01:00",
+   "read": {
+    "whole": "2027-01-01T07:54:01+01:00",
+    "until": "2028-01-01",
+    "excerpt": "d019957ce828560a",
+    "lines": "1gKpE8wB7KFTACDTiQVCPJsZxWucXz-GRkpE7xSGBhA7FdgWt_gK7c8pQ67eBf5VFq1rd4lgQ8YU3v3RAgl47m5AyKlonbK9933BrJpUdcxXJz3cemVy7yGe75B68QZKU9yIMQ5xXp3RAgl4wgVclrq78pqd-et075T5VlOVn7emHJ4oIL93Io7pQxoof5fD8eNEQ5hkpmF8OnhpU4Ml7s-duKYFGS9iT88N55Q0HsOnhpU4wjeYthm3DYNim3DYNim3DYNiMbm7yOqM2u0Yt4POTfNQvjZDNQvjZDnSdZ_Sgncln3N4QBubNOplKqJyB0OZJyB0OZy7zgGdKbLE6-XXKt14XXKt14hh1y1XK513PeSax7au",
+    "at": [
+     "11,19"
+    ],
+    "other": {
+     "ab-3": "12,15-18,20-22,25,32-33",
+     "ohne-kind": "27-29",
+     "ohne-termin": "26,30-31"
+    },
+    "doubts": 1
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
   }
  },
  "asked": {

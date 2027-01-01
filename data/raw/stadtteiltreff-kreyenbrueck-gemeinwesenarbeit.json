@@ -38,7 +38,7 @@
    "inputHash": "569dd5ac554ff8faf222cfdecb658e245f2f1c080b07eaaddf857d0696543e46",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T03:01:51+01:00",
+   "checkedAt": "2027-01-01T07:54:01+01:00",
    "changedAt": "2026-12-29T21:25:58+01:00",
    "read": {
     "whole": "2026-12-30T07:59:40+01:00",
@@ -95,7 +95,7 @@
    "inputHash": "82a476626de71322680d575c6879568cf4134983cd4c248212011d82e9df3bec",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T03:01:51+01:00",
+   "checkedAt": "2027-01-01T07:54:01+01:00",
    "changedAt": "2026-12-29T21:25:58+01:00",
    "read": {
     "whole": "2026-12-30T07:59:40+01:00",
@@ -112,7 +112,757 @@
      "kein-kinderangebot": "11,23,43,49-53,56-70,76,78,89-100,102-108,138-141,143-148,150,154,160-161,167-171,174-183,185-194,196-216,222-228,231-256,270-271,280"
     }
    },
-   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "rereadFor": {
+    "against": "ncgkkml0",
+    "on": "2027-01-01"
+   }
+  },
+  "seite:https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/51_Amt_fuer_Jugend_und_Familie/512_Jugend_Gemeinwesenarbeit/Gemeinwesenarbeit/Kreyenbrueck/Aktuell_November_2026_Barrierefrei.pdf": {
+   "events": [
+    {
+     "providerId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit",
+     "venueId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit",
+     "title": "Griffbereit: Spielen, Lernen, Sprechen (Kinder bis 3 Jahre)",
+     "summary": "Treff für zugewanderte und deutsche Mütter und Väter mit ihren Kindern bis drei Jahre. Sprache wird spielerisch geübt.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "eltern-kind-gruppe",
+      "spielgruppe",
+      "mehrsprachig",
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/51_Amt_fuer_Jugend_und_Familie/512_Jugend_Gemeinwesenarbeit/Gemeinwesenarbeit/Kreyenbrueck/Aktuell_November_2026_Barrierefrei.pdf",
+     "sourceUrl": "https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/51_Amt_fuer_Jugend_und_Familie/512_Jugend_Gemeinwesenarbeit/Gemeinwesenarbeit/Kreyenbrueck/Aktuell_November_2026_Barrierefrei.pdf",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Bei Interesse vorher telefonisch melden"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "10:30",
+      "end": "12:00",
+      "from": "2027-01-06"
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit",
+     "venueId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit",
+     "title": "Spiel, Spaß und Bewegung (Kinder 1–4 Jahre)",
+     "summary": "Gemeinsames Spielen und Bewegen für Kinder von einem bis vier Jahren zusammen mit ihren Müttern.",
+     "category": "bewegung",
+     "topics": [
+      "bewegung",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/51_Amt_fuer_Jugend_und_Familie/512_Jugend_Gemeinwesenarbeit/Gemeinwesenarbeit/Kreyenbrueck/Aktuell_November_2026_Barrierefrei.pdf",
+     "sourceUrl": "https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/51_Amt_fuer_Jugend_und_Familie/512_Jugend_Gemeinwesenarbeit/Gemeinwesenarbeit/Kreyenbrueck/Aktuell_November_2026_Barrierefrei.pdf",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "14:30",
+      "end": "16:00",
+      "from": "2027-01-06"
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit",
+     "venueId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit",
+     "title": "Café mit Kinderwagen (Babys bis 12 Monate)",
+     "summary": "Offener Treff für Mütter mit Babys bis zu zwölf Monaten, begleitet von einer Familienhebamme.",
+     "category": "treffs-cafes",
+     "topics": [
+      "elterncafe",
+      "hebamme"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/51_Amt_fuer_Jugend_und_Familie/512_Jugend_Gemeinwesenarbeit/Gemeinwesenarbeit/Kreyenbrueck/Aktuell_November_2026_Barrierefrei.pdf",
+     "sourceUrl": "https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/51_Amt_fuer_Jugend_und_Familie/512_Jugend_Gemeinwesenarbeit/Gemeinwesenarbeit/Kreyenbrueck/Aktuell_November_2026_Barrierefrei.pdf",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "10:00",
+      "end": "11:30",
+      "from": "2027-01-01"
+     },
+     "verdict": {
+      "kind": "widerspruch",
+      "on": "2027-01-01",
+      "against": "ncgkkml0"
+     }
+    },
+    {
+     "providerId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit",
+     "venueId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit",
+     "title": "Stillcafé (in Kooperation mit dem Klinikum)",
+     "summary": "Offener Treff für stillende Mütter mit ihren Babys, in Kooperation mit dem Klinikum. Einfach vorbeikommen.",
+     "category": "treffs-cafes",
+     "topics": [
+      "stillcafe",
+      "elterncafe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/51_Amt_fuer_Jugend_und_Familie/512_Jugend_Gemeinwesenarbeit/Gemeinwesenarbeit/Kreyenbrueck/Aktuell_November_2026_Barrierefrei.pdf",
+     "sourceUrl": "https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/51_Amt_fuer_Jugend_und_Familie/512_Jugend_Gemeinwesenarbeit/Gemeinwesenarbeit/Kreyenbrueck/Aktuell_November_2026_Barrierefrei.pdf",
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-04T09:00",
+        "end": "2027-01-04T11:00"
+       },
+       {
+        "start": "2027-01-18T09:00",
+        "end": "2027-01-18T11:00"
+       },
+       {
+        "start": "2027-02-01T09:00",
+        "end": "2027-02-01T11:00"
+       },
+       {
+        "start": "2027-02-15T09:00",
+        "end": "2027-02-15T11:00"
+       },
+       {
+        "start": "2027-03-01T09:00",
+        "end": "2027-03-01T11:00"
+       },
+       {
+        "start": "2027-03-15T09:00",
+        "end": "2027-03-15T11:00"
+       },
+       {
+        "start": "2027-04-05T09:00",
+        "end": "2027-04-05T11:00"
+       },
+       {
+        "start": "2027-04-19T09:00",
+        "end": "2027-04-19T11:00"
+       },
+       {
+        "start": "2027-05-03T09:00",
+        "end": "2027-05-03T11:00"
+       },
+       {
+        "start": "2027-05-17T09:00",
+        "end": "2027-05-17T11:00"
+       },
+       {
+        "start": "2027-06-07T09:00",
+        "end": "2027-06-07T11:00"
+       },
+       {
+        "start": "2027-06-21T09:00",
+        "end": "2027-06-21T11:00"
+       },
+       {
+        "start": "2027-07-05T09:00",
+        "end": "2027-07-05T11:00"
+       },
+       {
+        "start": "2027-07-19T09:00",
+        "end": "2027-07-19T11:00"
+       },
+       {
+        "start": "2027-08-02T09:00",
+        "end": "2027-08-02T11:00"
+       },
+       {
+        "start": "2027-08-16T09:00",
+        "end": "2027-08-16T11:00"
+       },
+       {
+        "start": "2027-09-06T09:00",
+        "end": "2027-09-06T11:00"
+       },
+       {
+        "start": "2027-09-20T09:00",
+        "end": "2027-09-20T11:00"
+       },
+       {
+        "start": "2027-10-04T09:00",
+        "end": "2027-10-04T11:00"
+       },
+       {
+        "start": "2027-10-18T09:00",
+        "end": "2027-10-18T11:00"
+       },
+       {
+        "start": "2027-11-01T09:00",
+        "end": "2027-11-01T11:00"
+       },
+       {
+        "start": "2027-11-15T09:00",
+        "end": "2027-11-15T11:00"
+       },
+       {
+        "start": "2027-12-06T09:00",
+        "end": "2027-12-06T11:00"
+       },
+       {
+        "start": "2027-12-20T09:00",
+        "end": "2027-12-20T11:00"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    }
+   ],
+   "inputHash": "7f62217cf6d352cfbd24e67fe2ffbca85f69b04e688922b62f88dad2e91ea179",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T07:54:01+01:00",
+   "changedAt": "2027-01-01T07:54:01+01:00",
+   "read": {
+    "whole": "2027-01-01T07:54:01+01:00",
+    "until": "2028-01-01",
+    "excerpt": "1e1d10d1f14042de",
+    "lines": "VsRRbdtjXWMltvyDicFkGSVxh0MhH_PerNxI92Qnujsvf4XAP3m7e0C_6TXnb87I53l4MIXlVzDzQOjYLUFfa3gpSZtMMylXlyc9_ZzPJj0I54iT5b9RIPyEWClnU0eYyQJA1vN_qVV_6pg6h4Tu7Vn-EO3O7J183IdkfywQEgeOqywNTaUOiD6jQ3_bPggAnqgDKQ2Guy0oI5GrBPCebUzqOqOnxAwieNGfigIdZxdBDx0fWVWLoP40p0LTKbwYXBXUA-p4y3jzfYYNwDMulNFHbF3wFRTIb8E6HDXps4Vygun1DJ3wsqgjIhnNCJKfiQj825pZ4bYPnxLv4JVVaZ_LqoJwX6AbEZwLpM4FVLOrXFH2GG6hC82gSmLU4r7CF_HqC4Z-1rW9iEdMX5NGtLX6WvcsYrXvlnshTtXPgq-bHt63vIHah7g3r8J7IRHn_zVXa8lYtMavVop_xq3-CGP36FQcVFjIJ9FBNWH0_xbF8_1PHHFxsdMdM1FeE8GyNsT7aLqRmDeKFIfYAEfkk-p4GZvg2XjLDE1d_Hqgr3OOLFsNf6yCxSpIs9rsq_FTtv-iIx-8phNcgRSDfW3wsqgjjvfoj7rbGPzR3wsqgjLCtjtiZVQEXkC96-7KPhE8hmbKuP4ey2EUFv2DivQYez6wHSyhKknmI_pfrgUWyF9A1MlaAE91Ip2dpH3lEF6pzJ1a4vQPXBmvX3Z3Tm7DJKuqW02NWUKHPQXxSTr-MIEJ1qHsVhK9s4hVuup5mAl_mxnOdKS_Y-8xioU33x4KVQeay3jzfY0VmeYCIxoEwDzFBSc5p5mAl_NisUj-fs2nls54f9p-HpryntxYXNE_MAaqRB9Xj-8djsXaaF_wklNAAz8NC0qoLJrxnyasdf3wsqgj18G9o64E370DLslH88vBWYqqaM8We1m_7QJr3wsqgj1aC-H35i91wUImvjv2gAtJmtyFgsXeNHxzRozV_DPfNTIopb",
+    "days": "121,132,136",
+    "at": [
+     "26-30",
+     "31-33",
+     "41-42",
+     "43-45"
+    ],
+    "other": {
+     "ab-3": "38-40,49-52",
+     "ohne-kind": "46-48,54-77,80-91,95-103,106-122,139-141",
+     "vorbei": "92-94,104-105,124-128,148-157",
+     "kein-kinderangebot": "129-138,143-146",
+     "ohne-termin": "34-37,78-79"
+    },
+    "doubts": 1
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
+  },
+  "seite:https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/angebote-der-fruehen-hilfen.html": {
+   "events": [
+    {
+     "providerId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit",
+     "venueId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit",
+     "title": "Griffbereit, Mi 10:30–12, Stadtteiltreff Kreyenbrück",
+     "summary": "Spiel- und Singgruppe für Eltern mit Kindern von 1 bis 3 Jahren, mit Anregungen zum Spielen und Sprechen für zu Hause. Offen für Familien mit und ohne Zuwanderungsgeschichte.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenfrei",
+     "url": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/angebote-der-fruehen-hilfen.html",
+     "sourceUrl": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/angebote-der-fruehen-hilfen.html",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "10:30",
+      "end": "12:00",
+      "from": "2027-01-06"
+     },
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "jtkyqbt4"
+     }
+    },
+    {
+     "providerId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit",
+     "venueId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit-pfarrgemeindehaus-st-josef",
+     "title": "Griffbereit, Di 10–11:30, Pfarrgemeindehaus St. Josef",
+     "summary": "Spiel- und Singgruppe für Eltern mit Kindern von 1 bis 3 Jahren, mit Anregungen zum Spielen und Sprechen für zu Hause. Offen für Familien mit und ohne Zuwanderungsgeschichte.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenfrei",
+     "url": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/angebote-der-fruehen-hilfen.html",
+     "sourceUrl": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/angebote-der-fruehen-hilfen.html",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "10:00",
+      "end": "11:30",
+      "from": "2027-01-05"
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit",
+     "venueId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit-kurlandallee-4",
+     "title": "Griffbereit, Mi 10–11:30, Kulturzentrum Rennplatz",
+     "summary": "Spiel- und Singgruppe für Eltern mit Kindern von 1 bis 3 Jahren, mit Anregungen zum Spielen und Sprechen für zu Hause. Offen für Familien mit und ohne Zuwanderungsgeschichte.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenfrei",
+     "url": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/angebote-der-fruehen-hilfen.html",
+     "sourceUrl": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/angebote-der-fruehen-hilfen.html",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "10:00",
+      "end": "11:30",
+      "from": "2027-01-06"
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit",
+     "venueId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit-bloherfelder-strasse-173",
+     "title": "Griffbereit, Fr 10–11:30, Gemeinwesenarbeit Bloherfelde",
+     "summary": "Spiel- und Singgruppe für Eltern mit Kindern von 1 bis 3 Jahren, mit Anregungen zum Spielen und Sprechen für zu Hause. Offen für Familien mit und ohne Zuwanderungsgeschichte.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenfrei",
+     "url": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/angebote-der-fruehen-hilfen.html",
+     "sourceUrl": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/angebote-der-fruehen-hilfen.html",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "10:00",
+      "end": "11:30",
+      "from": "2027-01-01"
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit",
+     "venueId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit-dwaschweg-281",
+     "title": "Griffbereit, Fr 10–11:30, AWO-Begegnungsstätte Frisbee",
+     "summary": "Spiel- und Singgruppe für Eltern mit Kindern von 1 bis 3 Jahren, mit Anregungen zum Spielen und Sprechen für zu Hause. Offen für Familien mit und ohne Zuwanderungsgeschichte.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenfrei",
+     "url": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/angebote-der-fruehen-hilfen.html",
+     "sourceUrl": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/angebote-der-fruehen-hilfen.html",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "10:00",
+      "end": "11:30",
+      "from": "2027-01-01"
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    }
+   ],
+   "inputHash": "cc0a338469c1020807842e77ddc1bb623f97f381004d0c5ede48619441e58868",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T07:54:01+01:00",
+   "changedAt": "2027-01-01T07:54:01+01:00",
+   "read": {
+    "whole": "2027-01-01T07:54:01+01:00",
+    "until": "2028-01-01",
+    "excerpt": "9dc899fbc62a5fd0",
+    "lines": "h7JGMYwB7KFTTmNAtcaBTvRvB5fyfJgBz-D6aBTvRvgBz-D6aTdLCbuhGL9_UBwmsl5JXVO5TgsQhw4O2NwrpPKSLiaBTvRvB5fyfJgBz-D6aBTvRvgBz-D6aTdLCbuhGL9_UBwmsl5JXVO5G4AKU47LHRRaKzNQZU7LHRRa5W40rXh1QRs4-BhYYBfytfAbx1yGPiv_BzFsrIPxzjORm9y-lhsyc8mksJiESZRAgMHDyrjGlCWB_MlT0qc7z_1leqynBtkPoua-U5dlJ7gbKF9KrS-BhYYBRBMx9ySmhPAEv_BzFsrIPxzj7R7baIPHHVeq-BhYYBc7eMZ417BeEiv_BzFsrIPxzjkTQg8dSbAxFSiOiaTIdBkSN4p4qCS6Ml7s-dPHHVeq-BhYYBc7eMZ417BeEiv_BzFsrIPxzjAoHmVRgv6LIxCqJH1jJwmt_KarU7zKoGG2TnWb8j0JN2w9kRiHbnt4snvnpvzOLnUTvMqOx7-BhYYBdcn5AV7gkbgOJ_DQPGm7_mumad74nrzOLnUT-BhYYBY4LuY8EuiqQCiYXufCtvyDicOvDf35snvnpvzOLnUT-BhYYBBzp9XDncSt3FwniXuxK2z1NiYt7LgpzOLnUT-BhYYBu5KvpfoKwF_0ywi8x71vPyedsnvnpvzOLnUT-BhYYBNxRXXyoKwF_0Ml7s-dcTgUGa-BhYYBlT3jQ6X4r7lmv_BzFsrIPxzjPHHVeq-BhYYBc7eMZ417BeEiv_BzFsrIPxzjIyDE-pE-gGiD1B9bSXakDt8f3YRCW3L65vswanUrRCkczJbqVWl3Wj",
+    "days": "11,23",
+    "at": [
+     "36,72-77,94-101",
+     "36,72-77,79-86",
+     "36,72-77,87-93",
+     "36,72-77,102-108",
+     "36,72-77,109-115"
+    ],
+    "other": {
+     "ab-3": "53-59",
+     "kein-kinderangebot": "11,23,137",
+     "ohne-termin": "39-52,60-71"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
+  },
+  "seite:https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html": {
+   "events": [
+    {
+     "providerId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit",
+     "venueId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit",
+     "title": "Café mit Kinderwagen/Bobbycar – Stadtteiltreff Kreyenbrück",
+     "summary": "Offener Treff für Eltern mit Babys und Kleinkindern: Die Kleinen spielen und treffen andere Kinder, die Eltern plaudern bei Kaffee oder Tee. Fachkräfte begleiten und beantworten Fragen rund ums Baby. In den Schulferien gelten andere Zeiten, vorab nachfragen.",
+     "category": "treffs-cafes",
+     "topics": [
+      "elterncafe",
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenlos",
+     "url": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html",
+     "sourceUrl": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html",
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Einfach vorbeikommen"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "10:00",
+      "end": "11:30",
+      "from": "2027-01-01",
+      "skipHolidays": false
+     },
+     "verdict": {
+      "kind": "widerspruch",
+      "on": "2027-01-01",
+      "against": "ncgkkml0"
+     }
+    },
+    {
+     "providerId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit",
+     "venueId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit-kurlandallee-4",
+     "title": "Café mit Kinderwagen/Bobbycar – Kulturzentrum Rennplatz",
+     "summary": "Offener Treff für Eltern mit Babys und Kleinkindern: Die Kleinen spielen und treffen andere Kinder, die Eltern plaudern bei Kaffee oder Tee. Fachkräfte begleiten und beantworten Fragen rund ums Baby. In den Schulferien gelten andere Zeiten, vorab nachfragen.",
+     "category": "treffs-cafes",
+     "topics": [
+      "elterncafe",
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenlos",
+     "url": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html",
+     "sourceUrl": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html",
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Einfach vorbeikommen"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "10:30",
+      "end": "12:00",
+      "from": "2027-01-07",
+      "skipHolidays": false
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit",
+     "venueId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit-bloherfelder-strasse-173",
+     "title": "Café mit Kinderwagen/Bobbycar – Gemeinwesenarbeit Bloherfelde",
+     "summary": "Offener Treff für Eltern mit Babys und Kleinkindern: Die Kleinen spielen und treffen andere Kinder, die Eltern plaudern bei Kaffee oder Tee. Fachkräfte begleiten und beantworten Fragen rund ums Baby. In den Schulferien gelten andere Zeiten, vorab nachfragen.",
+     "category": "treffs-cafes",
+     "topics": [
+      "elterncafe",
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenlos",
+     "url": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html",
+     "sourceUrl": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html",
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Einfach vorbeikommen"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "10:30",
+      "end": "12:00",
+      "from": "2027-01-04",
+      "skipHolidays": false
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit",
+     "venueId": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit-dwaschweg-281",
+     "title": "Café mit Kinderwagen/Bobbycar – AWO Frisbee",
+     "summary": "Offener Treff für Eltern mit Babys und Kleinkindern: Die Kleinen spielen und treffen andere Kinder, die Eltern plaudern bei Kaffee oder Tee. Fachkräfte begleiten und beantworten Fragen rund ums Baby. In den Schulferien gelten andere Zeiten, vorab nachfragen.",
+     "category": "treffs-cafes",
+     "topics": [
+      "elterncafe",
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenlos",
+     "url": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html",
+     "sourceUrl": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html",
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Einfach vorbeikommen"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "09:30",
+      "end": "11:00",
+      "from": "2027-01-04",
+      "skipHolidays": false
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    }
+   ],
+   "inputHash": "03539e72b7717261c64744a9155c2ea2a98aa2ac07b887a8b7d7a44c6d895f11",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T07:54:01+01:00",
+   "changedAt": "2027-01-01T07:54:01+01:00",
+   "read": {
+    "whole": "2027-01-01T07:54:01+01:00",
+    "until": "2028-01-01",
+    "excerpt": "f88a9cae6ea75c96",
+    "lines": "pYVzk6wB7KFTb1BRV9aBTvRvB5fyfJgBz-D6aBTvRvgBz-D6aTdLCbuhGL9_UBwmsl5JXVO5TgsQhw4O2NwrpPKSLiaBTvRvB5fyfJgBz-D6aBTvRvgBz-D6aTdLCbuhGL9_UBwmsl5JXVO5IpNB2Qc4YS7AW3zNjNc4YS7AKCi_ChdLEf7Q-BhYYBdfCyUQahwTsp7kY2lCzbTuKutsapmT4Z8kgZ8qJJjEC2rlERc8YHSED3OXC20mApqCIpNB2QXWtbypOIF2DAkYmoH0zOLnUT-BhYYBkQAO1_tBP7qWdrOOtDA3Qg9tJAJ5kJkYmoH0zOLnUT-BhYYBUM5eI6LQLbVEJ_DQPGm7_mumad74nrzOLnUT-BhYYBY4LuY8hl_Rx8wniXuxK2z1NiYt7LgpzOLnUT-BhYYBsx6LXSWsSdJpywi8x71vPyedsnvnpvzOLnUT-BhYYBNxRXXyK88SW3iYXufCtvyDicOvDf35snvnpvzOLnUT-BhYYBBzp9XDoKwF_0c4YS7AQ71Fj_f9-m9ntvyDicBdFjddcxXGrUzOLnUT-BhYYBBmUfRBmnVM49OsUHIF-6yVLALURyuzcxXGrUzOLnUT-BhYYBkQAO1_hl_Rx84U1VWYtrBeJRvY0yfDzOLnUT-BhYYBH7m_47KO7duxTF1cYiU5Xj_ZzOLnUTgVazf6Bh-vWkscDxBJzOLnUT-BhYYBmWVPwEuB2Vk6izVdktcGppnLBBw-Dq9Zn6nR234s2OvY0yfDzOLnUT-BhYYBIjvchI56lr6t1cpD-q9Zn6nR234s2OvY0yfDzOLnUTvQCJc0Gf0wiKBBw-Dq9Zn6nR234s2OvY0yfDzOLnUT-BhYYBIjvchIQT0XLXkSjMcMInm9E0zOLnUTBBw-Dq9Zn6nR234s2OvY0yfDzOLnUT-BhYYBIjvchIQ0Pp1Eay3WZeBBw-Dq9Zn6nR234s2OvY0yfDzOLnUT-BhYYBIjvchIFcEz0cEMTKPnHJNwpNHG1NM3ZQipgQvWlIBezOLnUT-BhYYBaOMzIfE9JLy0IyDE-pE-gGiD1B9bSXakDt8f3YRCW3L65vswanUrRCkczJbqaK4HW8",
+    "days": "11,23",
+    "at": [
+     "36-40,80-87",
+     "36-40,59-65",
+     "36-40,66-72",
+     "36-40,73-79"
+    ],
+    "other": {
+     "fremd": "42-58,90-176",
+     "kein-kinderangebot": "11,23,185"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
   }
+ },
+ "places": [
+  {
+   "id": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit-pfarrgemeindehaus-st-josef",
+   "name": "Pfarrgemeindehaus St. Josef",
+   "address": "Pfarrgemeindehaus St. Josef, Westerholtsweg, 26133 Oldenburg",
+   "since": "2027-01-01",
+   "reason": "kein-treffer",
+   "lastTry": "2027-01-01"
+  },
+  {
+   "id": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit-kurlandallee-4",
+   "name": "Kulturzentrum Rennplatz",
+   "address": "Kurlandallee 4, 26125 Oldenburg",
+   "district": "Ohmstede",
+   "geo": {
+    "lat": 53.168316,
+    "lon": 8.2374191
+   },
+   "since": "2027-01-01",
+   "foundOn": "2027-01-01"
+  },
+  {
+   "id": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit-bloherfelder-strasse-173",
+   "name": "Gemeinwesenarbeit Bloherfelde",
+   "address": "Bloherfelder Straße 173, 26129 Oldenburg",
+   "district": "Bloherfelde",
+   "geo": {
+    "lat": 53.1410048,
+    "lon": 8.1642389
+   },
+   "since": "2027-01-01",
+   "foundOn": "2027-01-01"
+  },
+  {
+   "id": "stadtteiltreff-kreyenbrueck-gemeinwesenarbeit-dwaschweg-281",
+   "name": "AWO Freizeit- und Begegnungsstätte Frisbee",
+   "address": "Dwaschweg 281, 26133 Oldenburg",
+   "district": "Bümmerstede",
+   "geo": {
+    "lat": 53.0887527,
+    "lon": 8.2426703
+   },
+   "since": "2027-01-01",
+   "foundOn": "2027-01-01"
+  }
+ ],
+ "asked": {
+  "4wkyj3ad": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "ey51G_IGG5bm"
+   }
+  },
+  "a6o8v95g": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "ey51G_IGG5bm"
+   }
+  },
+  "m54dmzib": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "ey51G_IGG5bm"
+   }
+  },
+  "jtkyqbt4": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "VzEoNyeOKnH7"
+   }
+  },
+  "cflthbkz": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "VzEoNyeOKnH7"
+   }
+  }
+ },
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "nirgends"
  }
 }

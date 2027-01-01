@@ -4005,15 +4005,15 @@
      }
     }
    ],
-   "inputHash": "36a50f802e4a9fec8dfbd936b0c4ac2bcbfc44e48e3292fd23fa4c812d1e0e71",
+   "inputHash": "a177f8424767db24b1f72d80184e807736a17272353882cb1a1121790d843b65",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T03:01:51+01:00",
-   "changedAt": "2027-01-01T03:01:51+01:00",
+   "checkedAt": "2027-01-01T07:54:01+01:00",
+   "changedAt": "2027-01-01T07:54:01+01:00",
    "read": {
-    "whole": "2026-12-30T01:19:47+01:00",
+    "whole": "2027-01-01T07:54:01+01:00",
     "until": "2028-01-01",
-    "excerpt": "43312a402af5c0ea",
+    "excerpt": "6060b01fc96bb712",
     "lines": "ADbugewB7KFTI5U-aHdM3b7v4E0kxSnKknuy9QLlPb9QLlPbI5U-aH9QLlPbI5U-aHyRWR9jI5U-aH2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSAMlBq4FG87WZOXoQdsn0IoGNxbkR7qfZt0kytAKz8rPd55VIEP_G8uTXoQdsn0IoGNxsFCYQEZt0kytTXA4dKd55VIEP_G8uT_X7X810IoGNxsFCYQEek1FxkLhSXt3d55VIEP_G8uT_X7X81y10koYsFCYQEZt0kytpHTAt1MlBq4FG87WZOXoQdsnQqYIKZbkR7qfek1Fxk08iuqSd55VIEP_G8uTKAt34HQqYIKZWXeR8GZt0kytDJSf6Id55VIEP_G8uTKAt34HQqYIKZbTDqEqZt0kytTOKXIRMlBq4FG87WZOeRCM4zTkEptKWXeR8GZt0kytfWvAdOMlBq4FG87WZOvxI7KNtrR_MvbkR7qfek1FxkihpL0qd55VIEP_G8uT5jwStHtPpdCVg5--6fbkR7qfek1FxkJtKW30d55VIEP_G8uTvxI7KNg5--6fsFCYQEek1Fxk_ZXWZ0MlBq4FG87WZODo4tEQgXOQcybkR7qfek1FxkuwvsKoMlBq4FG87WZODo4tEQgXOQcysFCYQEek1Fxkz9B2K4MlBq4FG87WZO1AgRSKNpBYkjbkR7qf34hT8n6_353GMlBq4FG87WZOwuwwLkMB2cTvbkR7qf34hT8nq30omGMlBq4FG87WZOPE6S4dXnCSDZsFCYQEek1Fxk3EgQaQMlBq4FG87WZOwuwwLk0HlcLGbkR7qfek1FxkEEaRztMlBq4FG87WZOPE6S4dbw_75dbkR7qfHindbr5P80AxMlBq4FG87WZOPE6S4dbw_75dsFCYQEHindbrZQp3KzMlBq4FG87WZOUJ1RiNDai__xbkR7qfZt0kytv-OuRxMlBq4FG87WZOcToST28R8ksSbkR7qfHindbrrXrbjhMlBq4FG87WZOUJ1RiNSLtopIsFCYQE34hT8nDtCxd0MlBq4FG87WZOcToST2ARjDTJsFCYQEek1FxkKwxxupMlBq4FG87WZOyTosgYkIMIlJbkR7qf34hT8nXgVOdIMlBq4FG87WZOmVkBlpYj9qoSsFCYQEZt0kytOPlJVmSAqgYJmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnJHoWFpwB7KFTI5U-aHdM3b7v4E0kxSnKknuy9QLlPb9QLlPbI5U-aH9QLlPbI5U-aHyRWR9jI5U-aH2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSAMlBq4FG87WZOmVkBlpIJ8AomsFCYQEek1Fxk_MdJaLMlBq4FG87WZOt2ZhFa34IeTEbkR7qfek1FxkmLVUGcMlBq4FG87WZOhE9DKVbDV-nasFCYQE34hT8ncnh6rLMlBq4FG87WZOhE9DKVxGFZ2EsFCYQE34hT8n6F-xs0MlBq4FG87WZOt2ZhFaGGjw8zsFCYQEek1FxkjbhBHCMlBq4FG87WZO9LeSkAtsv8xGbkR7qf34hT8nexI3-yMlBq4FG87WZO-qb6lW2MrHXtbkR7qf34hT8n46cLrrMlBq4FG87WZO-qb6lW2MrHXtsFCYQE34hT8nvHhwDmMlBq4FG87WZO9LeSkAyqgG-lbkR7qfek1FxkL511hcMlBq4FG87WZO9y4QHjyqgG-lsFCYQEek1FxkVG1d4LMlBq4FG87WZOe5JgnqNyta50bkR7qfZt0kytIRAluvMlBq4FG87WZOP0UZHZNyta50bkR7qfek1FxkoCqHEeMlBq4FG87WZOe5JgnqNyta50sFCYQEZt0kytUkRZDPMlBq4FG87WZOP0UZHZJo6HOJbkR7qfZt0kytED0eaoMlBq4FG87WZOP0UZHZJo6HOJsFCYQEZt0kytRFph07MlBq4FG87WZO9y4QHj5cGe38bkR7qfHindbrLw_Km_MlBq4FG87WZObeGh3JrV88Wr1R1-n4Zt0kyt7FPohPMlBq4FG87WZOZDCiF_64mNW2bkR7qfek1Fxk6vn87hMlBq4FG87WZOZDCiF_64mNW2sFCYQEek1FxksVet_aMlBq4FG87WZO5jwStHtPpdCVQxY4LFbkR7qfek1FxkkPM1CFMlBq4FG87WZOYl8pzehWbWaPbkR7qf34hT8nCla9zeMlBq4FG87WZO8W9wTAP7IRpwbkR7qfHindbrB9qHyrMlBq4FG87WZO1AgRSKP7IRpwbkR7qfek1FxkwNYPwFMlBq4FG87WZO8W9wTAP7IRpwsFCYQEHindbrk2kBqdMlBq4FG87WZO8W9wTARlw6mdsFCYQEek1FxkbfnhFNj3Q7WimBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnhPzELTwB7KFTI5U-aHdM3b7v4E0kxSnKknuy9QLlPb9QLlPbI5U-aH9QLlPbI5U-aHyRWR9jI5U-aH2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSAMlBq4FG87WZOcOKHxQVcjIF6sFCYQE34hT8nk3LsdEMlBq4FG87WZOcOKHxQsSKaYUsFCYQE34hT8nwuNOr2MlBq4FG87WZOrLuGhBWycQ_OsFCYQE34hT8n_hwG-WMlBq4FG87WZOrLuGhBMmyPnhbkR7qfZt0kytFN5fhTMlBq4FG87WZOm-M--y5azq6kbkR7qf34hT8nH9uG1-MlBq4FG87WZOBdpQC05azq6kbkR7qfZt0kyt5rjiWWMlBq4FG87WZOm-M--y5azq6ksFCYQE34hT8n0kIC4VMlBq4FG87WZOBdpQC05azq6ksFCYQEZt0kytFQ0WTNMlBq4FG87WZOs1J3a3KQf9DwbkR7qfek1FxkAzvuQEMlBq4FG87WZOadyzIzKQf9DwsFCYQEek1FxkUDiRoJMlBq4FG87WZOaMSKtVrkgEATbkR7qf34hT8nWkb6bUMlBq4FG87WZOaMSKtVrkgEATbkR7qfek1FxkVJhp4_MlBq4FG87WZOagclh2D6M4eUsFCYQEek1FxkcVQO5DMlBq4FG87WZOCIFrsBMNpSFLbkR7qfek1Fxk4ft_lAMlBq4FG87WZOnkMrUtMNpSFLsFCYQEek1FxknIG4acd55VIEP_G8uTM3DmEl3j73YwsFCYQE34hT8ndkqAEwCKgb5-mBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
     "at": [
      "20-26",
@@ -4059,7 +4059,7 @@
      "339-345",
      "346-352",
      "353-359",
-     "360-366",
+     "360-367",
      "368-374",
      "375-381",
      "382-388",
@@ -4073,12 +4073,12 @@
      "465-471",
      "472-478",
      "479-485",
-     "535-541"
+     "537-542"
     ],
     "other": {
      "ab-3": "69-75",
-     "vorbei": "2-19,197-205,316-317,367,486-487,491,493,495-496,499,507-520",
-     "ohne-termin": "105-106,488-490,492,494,497-498,500-506,521-534"
+     "vorbei": "486-520",
+     "ohne-termin": "523-536"
     },
     "details": {
      "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juni-2026-geborene-Kinder-2Teil/V14005": "650xbCnE",
@@ -4147,8 +4147,7 @@
      "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Ferienkurs-fuer-August-bis-November-2026-geborene-Kinder/V14054": "F85g7VFE",
      "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Ferienkurs-fuer-Dezember-2026-bis-Maerz-2027-geborene-Kinder/V14055": "NS9-0YSi",
      "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Dezember-2025-bis-Maerz-2026-geborene-Kinder-2-Teil/U14056": "j9xRzCS6"
-    },
-    "doubts": 3
+    }
    },
    "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
    "kept": [
@@ -5746,8 +5745,7 @@
       "maxMonths": 7
      },
      "availability": {
-      "status": "frei",
-      "note": "buchbar"
+      "status": "unbekannt"
      },
      "schedule": {
       "kind": "dates",
@@ -7371,15 +7369,15 @@
      }
     }
    ],
-   "inputHash": "d6d35ab78eab86dd52d36c732c6ebf554c62b1900bcb535f45196e3afa6c7f1d",
+   "inputHash": "c7ddbcb826a52b21c53b32a233eb0d8ccc383d95c351af3462bc9d9594682ad5",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T03:01:51+01:00",
-   "changedAt": "2026-12-31T10:19:13+01:00",
+   "checkedAt": "2027-01-01T07:54:01+01:00",
+   "changedAt": "2027-01-01T07:54:01+01:00",
    "read": {
-    "whole": "2026-12-30T01:19:47+01:00",
+    "whole": "2027-01-01T07:54:01+01:00",
     "until": "2028-01-01",
-    "excerpt": "ea304517856e5ac7",
+    "excerpt": "0b973f8bdadc47e2",
     "lines": "T2dEwdwB7KFT9QLlPbdM3b7v4E0kxSnKknuy9QLlPb9QLlPbyRWR9j9QLlPbt-AYyS-ukDXGI5U-aHOESsEivurQmIQyOXIR2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSAMlBq4FG87WZO8x0_2-V8EcxIuw-vYGek1FxkJCVRJVMlBq4FG87WZOGzo_neV8EcxIpP8LT_ek1FxkZze6nfMlBq4FG87WZOXoQdsn0IoGNxbkR7qfZt0kytAKz8rPd55VIEP_G8uTXoQdsn0IoGNxsFCYQEZt0kytTXA4dKd55VIEP_G8uT_X7X810IoGNxsFCYQEek1FxkLhSXt3d55VIEP_G8uT_X7X81y10koYsFCYQEZt0kytpHTAt1d55VIEP_G8uTjnYq0nd1MJEGJBAWXVKu5yQBX6bjrCHXyKIgMlBq4FG87WZOvN0lp0lAQE7L1lK5uRtjEBuVuQ2H7Q-BTnH0MlBq4FG87WZOXoQdsnQqYIKZbkR7qfek1Fxk08iuqSd55VIEP_G8uTKAt34HQqYIKZWXeR8GZt0kytDJSf6Id55VIEP_G8uTKAt34HQqYIKZbTDqEqZt0kytTOKXIRMlBq4FG87WZOeRCM4zTkEptKWXeR8GZt0kytfWvAdOMlBq4FG87WZOZvEnS-gDuTpa6c82m0L68GqNAkazm1odZYpvMlBq4FG87WZOvxI7KNtrR_MvbkR7qfek1FxkihpL0qd55VIEP_G8uT5jwStHtPpdCVg5--6fbkR7qfek1FxkJtKW30d55VIEP_G8uTvxI7KNg5--6fsFCYQEek1Fxk_ZXWZ0MlBq4FG87WZOrr2v8v6hkJVKCCzmmjtjEBuV7k6gNmkXsCk8MlBq4FG87WZOAV8JLxos_XZY9N_IqTD49jearVdA-M9mBd2WMlBq4FG87WZOorOk73uAKidN6Kr3AZD49jeaX6bjrCnEBmC4d55VIEP_G8uTjnYq0nd1MJEGlgOISEo5UNjxX6bjrCyGd--7MlBq4FG87WZOSyZ_V2mFZZRhbTDqEqX6bjrC-0QLLDMlBq4FG87WZOorOk73uAKidN9nQ8gJD49jeaX6bjrCaLcxjcMlBq4FG87WZOeO-UHgavwyrkjWlQrzUIFh_bdt_-1uMlBq4FG87WZODo4tEQgXOQcybkR7qfek1FxkuwvsKoMlBq4FG87WZODo4tEQgXOQcysFCYQEek1Fxkz9B2K4A_ki6YmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnJHoWFpwB7KFT9QLlPbdM3b7v4E0kxSnKknuy9QLlPb9QLlPb9QLlPbyRWR9j9QLlPbt-AYyS-ukDXGI5U-aHOESsEivurQmIQyOXIR2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSAMlBq4FG87WZOzwsPLcE2ydxucbAF4Yek1FxkCZDMdzMlBq4FG87WZOS_8u7JkilJQTD49jeaZt0kyt6389KxMlBq4FG87WZOorOk73uAKidNkilJQTD49jeaX6bjrCgeavnKMlBq4FG87WZOcCiGJBlAQE7L8oBkW4tjEBuVuQ2H7QV7H5TZMlBq4FG87WZO1AgRSKNpBYkjbkR7qf34hT8n6_353GMlBq4FG87WZOPkE_MlFbBLtYPMoAw6rO7AHli-YgUzMlBq4FG87WZOwuwwLkMB2cTvbkR7qf34hT8nq30omGMlBq4FG87WZOrr2v8v6hkJVKJHvDlctjEBuV7k6gNmirJlrxMlBq4FG87WZOPE6S4dXnCSDZsFCYQEek1Fxk3EgQaQMlBq4FG87WZO8x0_2-EXm9kmuw-vYGek1FxkPktsQ6MlBq4FG87WZOwuwwLk0HlcLGbkR7qfek1FxkEEaRztMlBq4FG87WZOx0RWfbfvLCpHYwGVcGPMoAw6Ati_EM0Yd8YiMlBq4FG87WZOAvKzBTTZDNRnFtTG5MtjEBuVX6bjrCDPuZ5LMlBq4FG87WZOPE6S4dbw_75dbkR7qfHindbr5P80AxMlBq4FG87WZOPE6S4dbw_75dsFCYQEHindbrZQp3Kzd55VIEP_G8uTjnYq0nd1MJEGyhJK4GKu5yQBX6bjrClWW1DoMlBq4FG87WZOUJ1RiNDai__xbkR7qfZt0kytv-OuRxMlBq4FG87WZOrLOy0fmhOfRADai__xWXeR8GrO7AHlrJxu6aMlBq4FG87WZOyKvz2ulAQE7Lr0HAxytjEBuVuQ2H7QQIjbCFMlBq4FG87WZOcToST28R8ksSbkR7qfHindbrrXrbjhMlBq4FG87WZOUJ1RiNSLtopIsFCYQE34hT8nDtCxd0MlBq4FG87WZOcToST2ARjDTJsFCYQEek1FxkKwxxupMlBq4FG87WZORWIn-nMIW-jyZHyQrXKzCXrBbVknKKMlBq4FG87WZOSyZ_V2OKUYu4bTDqEqX6bjrCHKY8AIMlBq4FG87WZOqcUiNmOKUYu4pP8LT_uQ2H7Qteo9eEss1STrmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnhPzELTwB7KFT9QLlPbdM3b7v4E0kxSnKknuy9QLlPb9QLlPb9QLlPbyRWR9j9QLlPbt-AYyS-ukDXGI5U-aHOESsEivurQmIQyOXIR2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSAMlBq4FG87WZOmQ27Q-guwGt1YLMTrZZt0kytUHYV0WMlBq4FG87WZO5UaEIvVmOSfTqIVkaED49jeaxGzFy3bP-71MMlBq4FG87WZOZui0KPvs_SjGJDTl8fA_wOH2hU-9HDMlBq4FG87WZOjnYq0nd1MJEGXRh3TEKu5yQBX6bjrCQ4NUQPMlBq4FG87WZOrr2v8v6hkJVKjoH2POtjEBuV7k6gNm2SkqQNMlBq4FG87WZOiM1cStlAQE7LjoH2POtjEBuVuQ2H7QXsux03MlBq4FG87WZOyTosgYkIMIlJbkR7qf34hT8nXgVOdIMlBq4FG87WZO8x0_2-kIMIlJuw-vYGek1FxkVnLe_3MlBq4FG87WZOVYsMeQ-BcO6ocbAF4Yek1Fxk2l1FkrMlBq4FG87WZOmVkBlpYj9qoSsFCYQEZt0kytOPlJVmMlBq4FG87WZOmVkBlpIJ8AomsFCYQEek1Fxk_MdJaLMlBq4FG87WZOt2ZhFa34IeTEbkR7qfek1FxkmLVUGcMlBq4FG87WZOhE9DKVbDV-nasFCYQE34hT8ncnh6rLMlBq4FG87WZOhE9DKVxGFZ2EsFCYQE34hT8n6F-xs0MlBq4FG87WZOwifq83DQdUw6xGFZ2EJDTl8fKzCXrBnZIsXkMlBq4FG87WZOS_8u7J10doHuD49jeaX6bjrC6IEZC4MlBq4FG87WZOt2ZhFaGGjw8zsFCYQEek1FxkjbhBHCMlBq4FG87WZO9LeSkAtsv8xGbkR7qf34hT8nexI3-yMlBq4FG87WZOTeMymvlAQE7LjxlzQ8tjEBuVuQ2H7QzETC7aMlBq4FG87WZO8x0_2-2hE7_guw-vYGek1Fxk070xbiMlBq4FG87WZO-qb6lW2MrHXtbkR7qf34hT8n46cLrrMlBq4FG87WZO-qb6lW2MrHXtsFCYQE34hT8nvHhwDmMlBq4FG87WZOGzo_ne8hRiMlpP8LT_ek1FxkOqeGYwMlBq4FG87WZO7XGrJb6RQnOecbAF4Yek1Fxk8SfVCSMlBq4FG87WZO8x0_2-PFI_jxuw-vYGek1FxkupHFooBBG0M1mBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnGj2SvTwB7KFT9QLlPbdM3b7v4E0kxSnKknuy9QLlPb9QLlPb9QLlPbyRWR9j9QLlPbt-AYyS-ukDXGI5U-aHOESsEivurQmIQyOXIR2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSAMlBq4FG87WZO9LeSkAyqgG-lbkR7qfek1FxkL511hcMlBq4FG87WZO9y4QHjyqgG-lsFCYQEek1FxkVG1d4LMlBq4FG87WZOe5JgnqNyta50bkR7qfZt0kytIRAluvMlBq4FG87WZOP0UZHZNyta50bkR7qfek1FxkoCqHEeMlBq4FG87WZOe5JgnqNyta50sFCYQEZt0kytUkRZDPMlBq4FG87WZOmQ27Q-ut7wUYYLMTrZZt0kytipabflMlBq4FG87WZOP0UZHZJo6HOJbkR7qfZt0kytED0eaoMlBq4FG87WZOP0UZHZJo6HOJsFCYQEZt0kytRFph07MlBq4FG87WZOZui0KPzShsfvJDTl8fA_wOH2ihoJn8MlBq4FG87WZORWIn-nu3WBBPZHyQrXKzCXrB53tM9-MlBq4FG87WZOSyZ_V2ZiIPRAbTDqEqX6bjrC5ZnldbMlBq4FG87WZOAV8JLxos_XZYPeZ7uhD49jearVdA-MpPSZgoMlBq4FG87WZOjnYq0nd1MJEG_LVJUnKu5yQBX6bjrCJYZroVMlBq4FG87WZO9y4QHj5cGe38bkR7qfHindbrLw_Km_MlBq4FG87WZObeGh3JrV88Wr1R1-n4Zt0kyt7FPohPMlBq4FG87WZOp2Nv5rDbYiZ0PMoAw6X6bjrCpbrOgKMlBq4FG87WZOyiZTDhlAQE7LDbYiZ0tjEBuVuQ2H7QDyZwisMlBq4FG87WZOZDCiF_64mNW2bkR7qfek1Fxk6vn87hMlBq4FG87WZOZDCiF_64mNW2sFCYQEek1FxksVet_aMlBq4FG87WZO5jwStHtPpdCVQxY4LFbkR7qfek1FxkkPM1CFMlBq4FG87WZOYl8pzehWbWaPbkR7qf34hT8nCla9zeMlBq4FG87WZOS_8u7JoJYAO1D49jeaX6bjrC94jyx2MlBq4FG87WZO8x0_2-bxsSSeuw-vYGek1FxkxcNki2MlBq4FG87WZO8W9wTAP7IRpwbkR7qfHindbrB9qHyrMlBq4FG87WZO1AgRSKP7IRpwbkR7qfek1FxkwNYPwFGtlBBjmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn2EN0iVwB7KFT9QLlPbdM3b7v4E0kxSnKknuy9QLlPb9QLlPb9QLlPbyRWR9j9QLlPbt-AYyS-ukDXGI5U-aHOESsEivurQmIQyOXIR2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSAMlBq4FG87WZO8W9wTAP7IRpwsFCYQEHindbrk2kBqdMlBq4FG87WZOPqINH8P7IRpwcbAF4Yek1Fxkx36FWKMlBq4FG87WZOrLOy0fmhOfRA1H_duiWXeR8GrO7AHl8rWhz5MlBq4FG87WZODByaldlAQE7L1idc_wtjEBuVuQ2H7QmB73SEMlBq4FG87WZOrr2v8v6hkJVKo_xRVjtjEBuV7k6gNmVD727mMlBq4FG87WZO8W9wTARlw6mdsFCYQEek1FxkbfnhFNMlBq4FG87WZOmQ27Q-VcjIF6YLMTrZZt0kytPLcPdZMlBq4FG87WZOcOKHxQVcjIF6sFCYQE34hT8nk3LsdEMlBq4FG87WZOcOKHxQsSKaYUsFCYQE34hT8nwuNOr2MlBq4FG87WZOvrL0FalAQE7LA3r17ktjEBuVuQ2H7QgET945MlBq4FG87WZOjnYq0nd1MJEGudbfNJKu5yQBX6bjrCYzgZUXMlBq4FG87WZOrr2v8v6hkJVK6X2BhltjEBuV7k6gNm6NWLpsMlBq4FG87WZOrLuGhBWycQ_OsFCYQE34hT8n_hwG-WMlBq4FG87WZOrLuGhBMmyPnhbkR7qfZt0kytFN5fhTMlBq4FG87WZOiV0DGglAQE7LR3r7iUjWlQrzuQ2H7QrSgZs0MlBq4FG87WZOm-M--y5azq6kbkR7qf34hT8nH9uG1-MlBq4FG87WZOBdpQC05azq6kbkR7qfZt0kyt5rjiWWMlBq4FG87WZOm-M--y5azq6ksFCYQE34hT8n0kIC4VMlBq4FG87WZOBdpQC05azq6ksFCYQEZt0kytFQ0WTNMlBq4FG87WZO8x0_2-WdZzRxuw-vYGek1FxkAbKGrjMlBq4FG87WZOs1J3a3KQf9DwbkR7qfek1FxkAzvuQEMlBq4FG87WZOadyzIzKQf9DwsFCYQEek1FxkUDiRoJMlBq4FG87WZOaMSKtVrkgEATbkR7qf34hT8nWkb6bUMlBq4FG87WZOaMSKtVrkgEATbkR7qfek1FxkVJhp4_MlBq4FG87WZOagclh2D6M4eUsFCYQEek1FxkcVQO5DHpoXWvmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
     "at": [
      "39-45",
@@ -7429,7 +7427,7 @@
      "806-813",
      "814-820",
      "835-841",
-     "844-848",
+     "842-848",
      "882-888",
      "920-926",
      "927-933",
@@ -7445,20 +7443,344 @@
      "733-739"
     ],
     "other": {
-     "ab-3": "37-38,67-82,104-108,117-118,141-162,165-194,254-269,284-285,293-298,313-314,322-337,352-359,367-382,411-417,456-457,465-470,478-501,523-524,560-565,571,573-574,589-594,726-727,740-744,746-762,772-778,782,786-791,889-890,896-897,904-919,948-961,963,966-971,988-993",
-     "ohne-kind": "23-36,109-116,240-253,270-271,279-283,299-300,308-312,418-422,471-477,502-503,511-522,566-570,572,595-603,618-636,745,784-785,821-834,891,893,895,962,964-965,1024-1026,1028",
-     "vorbei": "2-22,163-164,208-216,219,894,986-987,1022-1023,1027,1029-1063",
-     "kein-kinderangebot": "728-732,770-771,779-781,783,842-843,898-903"
+     "ab-3": "67-82,104-110,141-194,256-271,293-300,322-337,352-359,375-382,411-417,465-472,480-503,560-567,589-596,740-762,770-776,784-791,896-919,948-971,986-993",
+     "ohne-kind": "25-38,111-118,242-255,279-285,308-314,418-422,473-479,511-524,568-574,597-603,618-636,726-732,777-783,821-834,889-895,1022-1028",
+     "vorbei": "1029-1063",
+     "kein-kinderangebot": "367-374"
     },
-    "doubts": 20
+    "doubts": 2
    },
    "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
    "list": {
-    "pages": 5,
-    "failing": {
-     "reason": "Liste hatte 11 Seiten, jetzt 5",
-     "since": "2027-01-01T03:01:51+01:00"
+    "pages": 5
+   }
+  },
+  "seite:https://www.efb-oldenburg.de/fazo/offene-angebote": {
+   "events": [
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "Café mit Kinderwagen (Mütter, Babys bis 1 Jahr)",
+     "summary": "Offener Treff für Mütter und Schwangere mit Babys; ältere Geschwister bis drei Jahre sind willkommen. Die Kinder spielen auf dem Boden, Stillsessel, Wickelraum und Fahrstuhl sind vorhanden. Einstieg jederzeit möglich; an gesetzlichen Feiertagen findet kein Treff statt.",
+     "category": "treffs-cafes",
+     "topics": [
+      "elterncafe",
+      "muetter"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.efb-oldenburg.de/fazo/offene-angebote",
+     "sourceUrl": "https://www.efb-oldenburg.de/fazo/offene-angebote",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "15:30",
+      "end": "17:00",
+      "from": "2027-01-06"
+     }
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "Café mit Bobbycar (Mütter, Kinder 1–3 Jahre)",
+     "summary": "Offener Treff für Mütter mit Kindern im 1. bis 3. Lebensjahr; jüngere Geschwister sind ebenfalls willkommen. Die Kinder spielen mit Bobbycars und haben viel Platz zum Toben, Eltern tauschen sich aus. Einstieg jederzeit möglich; an gesetzlichen Feiertagen findet kein Treff statt.",
+     "category": "treffs-cafes",
+     "topics": [
+      "elterncafe",
+      "muetter"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.efb-oldenburg.de/fazo/offene-angebote",
+     "sourceUrl": "https://www.efb-oldenburg.de/fazo/offene-angebote",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "15:30",
+      "end": "17:00",
+      "from": "2027-01-07"
+     }
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "PapaZeit (Väter mit Kindern unter 4 Jahren)",
+     "summary": "Offener Treff für Väter mit ihren kleinen Kindern: Kennenlernen und Austausch bei Kaffee, während die Kinder ihre Umgebung entdecken. Einfach vorbeikommen, keine Anmeldung nötig. Fällt in den Schulferien aus.",
+     "category": "treffs-cafes",
+     "topics": [
+      "vaeter",
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.efb-oldenburg.de/fazo/offene-angebote",
+     "sourceUrl": "https://www.efb-oldenburg.de/fazo/offene-angebote",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "15:30",
+      "end": "17:45",
+      "from": "2027-01-01",
+      "skipHolidays": true
+     }
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "PapaZeit unterwegs in Osternburg (Spaziergang für Väter)",
+     "summary": "Monatlicher gemeinsamer Spaziergang für Väter mit Kleinstkindern, ohne Anmeldung. Geeignet für Kinder, die noch gern geschoben oder getragen werden. Zu Beginn gibt es Heißgetränke; danach kann man das Repair Café besuchen.",
+     "category": "bewegung",
+     "topics": [
+      "bewegung",
+      "elterntreff",
+      "vaeter"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "price": "Frei – gegen kleine Spende für Getränke",
+     "url": "https://www.efb-oldenburg.de/fazo/offene-angebote",
+     "sourceUrl": "https://www.efb-oldenburg.de/fazo/offene-angebote",
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-03T13:30",
+        "end": "2027-01-03T15:00"
+       },
+       {
+        "start": "2027-02-07T13:30",
+        "end": "2027-02-07T15:00"
+       },
+       {
+        "start": "2027-03-07T13:30",
+        "end": "2027-03-07T15:00"
+       },
+       {
+        "start": "2027-04-04T13:30",
+        "end": "2027-04-04T15:00"
+       },
+       {
+        "start": "2027-05-02T13:30",
+        "end": "2027-05-02T15:00"
+       },
+       {
+        "start": "2027-06-06T13:30",
+        "end": "2027-06-06T15:00"
+       },
+       {
+        "start": "2027-07-04T13:30",
+        "end": "2027-07-04T15:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "Frühstückstreff für Alleinerziehende und EinElternFamilien",
+     "summary": "Gemeinsames Frühstück in der Küche, danach Spielen im Kinderraum. Alleinerziehende kommen allein oder mit ihren Kindern; eine Schülerin unterstützt bei der Kinderbetreuung. Eine Anmeldung vorab ist nötig.",
+     "category": "treffs-cafes",
+     "topics": [
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "3 € für das Frühstück",
+     "url": "https://www.efb-oldenburg.de/fazo/offene-angebote",
+     "sourceUrl": "https://www.efb-oldenburg.de/fazo/offene-angebote",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung bis Freitagmittag per E-Mail, Telefon oder Website"
+     },
+     "schedule": {
+      "kind": "monthly",
+      "nth": 1,
+      "weekday": "SU",
+      "start": "10:00",
+      "from": "2027-01-03"
+     }
     }
+   ],
+   "inputHash": "7e3047b5132bddd7ae77f9163a720d896da85b15005a0ab006259f91ab040041",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T07:54:01+01:00",
+   "changedAt": "2027-01-01T07:54:01+01:00",
+   "read": {
+    "whole": "2027-01-01T07:54:01+01:00",
+    "until": "2028-01-01",
+    "excerpt": "7a749114eafd370b",
+    "lines": "veYr5TwB7KFTNCQqyBdM3b7v4E0kxSkarkZRhecHdhhecHdhhecHdhSpBUL72qw2ti0mApqCsxWLMLmEY3xWDSZa9rkSt0e0L_9VwhQTCmsZeI5kB0SpBUL7_EUxwZ7mjiEdxGyNBfrsIGWoY2DRgHlgf97hDBATi4vYtSbjOXPgIu2qw2ti5lXvueekqvQ--nn4yfvJQjY6nb-JYVbrPnlqYAnSzN0mApqCRKFL2VE-sjzGxXq_fPLx94IF4jfFLRAPUGhgzNvxnQ5pSOfgPeCUrmswZgSALTUv3uF2pTSgsxWLMLbdhvHXbMyS9JRyfXWUOPwtUu-AfOK8y6rNlnT7vC1FF2pTSgmEY3xWGQ3Gt-7ZsINiio3oI9W4K8bMYaViJHthokhltzu1YkZuT2z6D4a8DypclIQlF2pTSgDSZa9rqt9QfiYKUDpoikS3jnNskH2Mn709FMFHTh5ghJYj7ny87Ui1Q2qTKdTrVKyirsY6Bc9AB60h0LXaEIgJWKqRrm9Jq79KfZwTpBLcaRl71q7qlHDGoACotHh1E8hzfwZQEM34uL7oPrkSt0e0mTM9DaSGmzFt7Fk25mIRRYDQaqCO78FyULCpI_vBw4L65vswuB2Vk6C9YPn1CvjkR9GPEVK7zbTuKuVRkc3WPxTAmgwjGpbSL_9Vwh8hpjaUw2dKD5QTCmsZRKXUzFEWz3gawJQHzpRGZV3tTXhM3QF2pTSgeI5kB0tOxuqnLXURP4bLoUKb4SC8aCDp81yYNn96JYC9YPn1tqZ2ewBFPBn-mBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
+    "at": [
+     "38-50",
+     "51-59",
+     "60-71",
+     "72-95",
+     "96-112"
+    ],
+    "other": {
+     "ohne-kind": "10-37,113-131"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  },
+  "seite:https://www.efb-oldenburg.de/kurssuche/kurs/FAZO-Caf-mit-Kinderwagen/V05201": {
+   "events": [
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "FAZO-Café mit Kinderwagen",
+     "summary": "Offenes Café für Mütter und Schwangere mit Babys bis etwa ein Jahr, Geschwisterkinder bis 3 Jahre willkommen. Die Kinder bewegen sich frei auf dem Boden, Stillmöglichkeit, Wickelraum und Fahrstuhl sind vorhanden.",
+     "category": "treffs-cafes",
+     "topics": [
+      "elterncafe",
+      "muetter"
+     ],
+     "format": "kurs",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "price": "0,00 € (1 € für Kaffee und Kuchen)",
+     "url": "https://www.efb-oldenburg.de/kurssuche/kurs/FAZO-Caf-mit-Kinderwagen/V05201",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurssuche/kurs/FAZO-Caf-mit-Kinderwagen/V05201",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Keine Anmeldung nötig; online nicht buchbar"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "15:30",
+      "end": "17:00",
+      "from": "2027-01-06",
+      "until": "2027-01-27",
+      "count": 4,
+      "skipHolidays": false
+     },
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "9ioo086r"
+     }
+    }
+   ],
+   "inputHash": "32c2966fa38c0096b63dba3042b9cb64abddcbb25f7a9eda56535a97d0b67ae7",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T07:54:01+01:00",
+   "changedAt": "2027-01-01T07:54:01+01:00",
+   "read": {
+    "whole": "2027-01-01T07:54:01+01:00",
+    "until": "2028-01-01",
+    "excerpt": "2403431df32827ff",
+    "lines": "26fv__wB7KFTGLBFE2dM3b7v4E0kxSLj8kGrXzg1GAXzg1GAGFsbDkeOEtRPRKFL2VE-sjzG_kEsbx-w8EmiW9sBl0RhARycDSLJS-TO5bKT2JWMdGE7SkDsp3pdsXuvBvFalEjwgxDZX9an-OG8PlcxYQQvLdzWBsTIURuEZoy-MWLCACjJZ1lXRa2Tyu2mYRu5KOu5tahI1RsEU_cGQDeZYF3Hn-rzCKnfzPdacbZob-s2jH1Jscnf70hSSyJ3d9t1th8elzLlEpkTWILTMPslkSa4ayc_h6MfAq2Tyu2m1HNeOiJzGfur2Tyu2mTgdAhWC7oCSw2Tyu2mSyJ3d9XwUiho2Tyu2mSQ-m_mCjF6whmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
+    "at": [
+     "9-59"
+    ]
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
+  },
+  "seite:https://www.efb-oldenburg.de/kurssuche/kurs/FAZO-Caf-Kinderwagen-unterwegs-in-Osternburg/V05215": {
+   "events": [
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "FAZO Café Kinderwagen – unterwegs in Osternburg",
+     "summary": "Gemeinsamer Spaziergang (etwa 45–60 Minuten) mit Kinderwagen, Buggy oder Trage, danach Tee und Austausch im FAZO. Ohne Anmeldung einfach vorbeikommen; für kleine Laufanfänger nicht geeignet.",
+     "category": "treffs-cafes",
+     "topics": [
+      "elterncafe",
+      "muetter"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "price": "0,00 € (1 € für Kaffee und Kuchen)",
+     "url": "https://www.efb-oldenburg.de/kurssuche/kurs/FAZO-Caf-Kinderwagen-unterwegs-in-Osternburg/V05215",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurssuche/kurs/FAZO-Caf-Kinderwagen-unterwegs-in-Osternburg/V05215",
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Ohne Anmeldung, einfach vorbeikommen"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-01T15:30",
+        "end": "2027-03-01T17:00"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    }
+   ],
+   "inputHash": "7bfb8b703c49629ed93e7698eaeb6a34957396cb483503a9a7c56c346fcdf49e",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T07:54:01+01:00",
+   "changedAt": "2027-01-01T07:54:01+01:00",
+   "read": {
+    "whole": "2027-01-01T07:54:01+01:00",
+    "until": "2028-01-01",
+    "excerpt": "8b839d0466c6c9b5",
+    "lines": "yT5h15wB7KFTGGDEWHdM3b7v4E0kxSLj8kGrXzg1GAXzg1GAgVxj3CnxIV9S7Tii503qeTvLUGUqWpigHTGplTrQFoNEF7_44S3-4tYU4fXkdYP6mHeBP0m39ERNZ-RZkm6DmRreM3yc3hSwTO5bKT2JWMdGE7SkDsp3pdsXuvBvFaoRo6ZnDZX9anXnCSDZcxYQQvZoy-MWUOrxE3Z1lXRaUC0KQlYRu5KO1RsEU_u3tDSgYF3Hn-rzCKnfzPdacbZob-s2jH1Jscnf70hSa4ayc_mUg8ArlzLlEpkTWILTMPslkSa4ayc_cobnSFUC0KQlSQ-m_mCjF6whmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
+    "at": [
+     "9-16,20-42,46-54"
+    ],
+    "other": {
+     "vorbei": "17-19"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
    }
   }
  },
@@ -7599,6 +7921,28 @@
    "age": {
     "on": "2026-12-31",
     "text": "Hh8pbS0vY4Df"
+   }
+  },
+  "5eob1wda": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "jOsIttQ8lMjW"
+   }
+  },
+  "w15bldvm": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "n4sqOI-lgYQ7"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "n4sqOI-lgYQ7"
+   }
+  },
+  "t4n8lc1n": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "n4sqOI-lgYQ7"
    }
   }
  },
