@@ -1569,7 +1569,7 @@ describe("Viele Seiten und zweite Fassung im selben Lauf (Plan 0049, E3)", () =>
         [`${k.url}/schwimmen`, course("Babyschwimmen")],
       ]),
     );
-    const both = async (live?: ReturnType<typeof liveRepo>["live"]) => {
+    const both = async (live?: ReturnType<typeof liveRepo>["live"], isSure = true) => {
       const j = judges();
       let release = () => {};
       const isFirstJudged = new Promise<void>((resolve) => {
@@ -1578,7 +1578,9 @@ describe("Viele Seiten und zweite Fassung im selben Lauf (Plan 0049, E3)", () =>
       const admit: Admit = async (input, signal) => {
         const answer = await j.admit(input, signal);
         if (input.providerId === k1.id) release();
-        return answer;
+        if (isSure || input.providerId === k1.id || answer.outcome.kind !== "ok") return answer;
+        const admissions = input.candidates.map(() => ({ kind: "unklar" as const, reason: "Test" }));
+        return { ...answer, outcome: { kind: "ok", admissions } };
       };
       return pflege({
         pages,
@@ -1603,13 +1605,51 @@ describe("Viele Seiten und zweite Fassung im selben Lauf (Plan 0049, E3)", () =>
       [k1.id, "anhaengen"],
       [k2.id, "fremder-anbieter"],
     ]);
-    const { live } = liveRepo(() => {
-      throw new Error("rot");
-    }, stringify(list));
-    expect(results(await both(live))).toEqual([
-      [k1.id, "fehler"],
-      [k2.id, "fehler"],
+    expect(results(await both(undefined, false))).toEqual([
+      [k1.id, "anhaengen"],
+      [k2.id, "unklar"],
     ]);
+    // auch ein unsicheres Urteil kam aus dem Vergleich
+    for (const isSure of [true, false]) {
+      const { live } = liveRepo(() => {
+        throw new Error("rot");
+      }, stringify(list));
+      expect(results(await both(live, isSure))).toEqual([
+        [k1.id, "fehler"],
+        [k2.id, "fehler"],
+      ]);
+    }
+  });
+
+  it("ein Kurs, den der Anbieter schon zeigt, weicht auf seiner neuen Seite keinem anderen Haus", async () => {
+    const [k1] = clones as [Anbieter];
+    const neu = `${k1.url}/schwimmen`;
+    const pages = {
+      [k1.url]: html(`<a href="${neu}">Babyschwimmen Kurs</a>`),
+      [`${k1.url}/programm`]: KRABBEL,
+      [neu]: course("Babyschwimmen"),
+    };
+    const list = [...catalog, k1];
+    // auf der bekannten Seite steht er nicht mehr
+    const treff = event({ providerId: k1.id, venueId: k1.venues[0]?.id ?? "", sourceUrl: `${k1.url}/programm` });
+    const raws = { [k1.id]: raw({ [`seite:${k1.url}/programm`]: unit([treff]) }) };
+    const both = async (previous?: OffersFile) => {
+      const { run } = await pflege({
+        pages,
+        catalog: list,
+        participants: [k1.id],
+        raws,
+        ...(previous ? { previous } : {}),
+      });
+      return { append: run.append, ergebnis: run.states.nuernberg?.seiten.map((x) => x.ergebnis) };
+    };
+    const [own] = (await both()).append[0]?.neu ?? [];
+    if (!own) throw new Error("Angebot fehlt");
+    const theirs = { ...own, id: "anderswo", providerId: P, venueId: "ohne-lage" };
+    const horizon = { from: TODAY, to: "2026-12-31" };
+    const file = (offers: OffersFile["offers"]): OffersFile => ({ generatedAt: NOW, horizon, offers });
+    expect((await both(file([theirs]))).ergebnis).toEqual(["fremder-anbieter"]);
+    expect((await both(file([theirs, own]))).ergebnis).toEqual(["anhaengen"]);
   });
 
   it("Trockenlauf wie live: angehängte Seite bei späteren Anbietern bekannt, ihre Einheit im Vergleich (Arch-Review S2, Minor 1)", async () => {

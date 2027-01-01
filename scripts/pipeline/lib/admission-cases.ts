@@ -96,7 +96,7 @@ export const caseInput = (name: string, c: AdmissionCase): AdmissionInput => ({
     return { ...shownOf(o), ...(twins.length > 0 ? { twins } : {}) };
   }),
   known: c.bestand.map(shownOf),
-  neighbors: c.nachbarn.map((n) => ({ ...shownOf(n), provider: n.anbieter })),
+  neighbors: c.nachbarn.map((n, i) => ({ ...shownOf(n), id: `nachbar-${i + 1}`, provider: n.anbieter })),
   text: c.seite.trimEnd(),
 });
 

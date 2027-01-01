@@ -34,8 +34,8 @@ export interface ShownOffer {
   place: string;
 }
 
-/** dasselbe Angebot bei einem anderen Anbieter? (`twinsOf`) */
-export type Twin = ShownOffer & { id: string; provider: string };
+/** Angebot eines anderen Anbieters */
+export type OtherOffer = ShownOffer & { id: string; provider: string };
 
 export interface AdmissionInput {
   providerId: string;
@@ -47,13 +47,19 @@ export interface AdmissionInput {
   /** `hint` der Terminseiten des Anbieters */
   hints: readonly string[];
   /** von der neuen Seite gelesen; `lines` ist die Fundstelle des Lesers */
-  candidates: ReadonlyArray<ShownOffer & { lines?: readonly number[] | undefined; twins?: readonly Twin[] }>;
+  candidates: ReadonlyArray<
+    ShownOffer & {
+      lines?: readonly number[] | undefined;
+      /** dasselbe Angebot bei anderen Anbietern? (`twinsOf`) */
+      twins?: readonly OtherOffer[];
+    }
+  >;
   /** alles, was die App von diesem Anbieter ohne die neue Seite zeigt */
   known: readonly ShownOffer[];
   /** was dieselbe Seite schon beisteuert: Es steht in der Nachricht hinter `known` */
   own?: readonly ShownOffer[] | undefined;
   /** Angebote anderer Anbieter in der Nähe */
-  neighbors: ReadonlyArray<ShownOffer & { provider: string }>;
+  neighbors: readonly OtherOffer[];
   text: string;
 }
 
@@ -73,7 +79,7 @@ export const AdmissionVerdict = z.strictObject({
   /** „A1“ */
   nr: z.string(),
   urteil: AdmissionKind,
-  /** „B3“ */
+  /** „B3“, bei `fremd` „Z1“ oder „N1“ */
   gegen: z.string().optional(),
   /** Zeilenbereiche wie „12,31-33“ */
   zeilen_tag: z.string().optional(),
@@ -177,7 +183,7 @@ const TWINS = `## Gleicher Titel und gleicher Beginn bei anderen Anbietern
 Das zeigt die App schon; \`zu\` nennt die gelesenen Angebote, denen es gleicht. Ist es dasselbe Angebot, ist das gelesene \`fremd\` mit \`gegen\` (etwa „Z1“), auch wenn die Seite keinen anderen Veranstalter nennt: Sonst stünde es doppelt in der App. Findet es an einem anderen Ort statt, ist es ein eigenes Angebot, denn viele Vereine bieten zur selben Zeit das Gleiche an. Über Angebote, die unter keinem \`zu\` stehen, sagt dieser Abschnitt nichts.`;
 
 /** jeder einmal, in der Reihenfolge der Nummern Z1, Z2 … */
-const twinsIn = (candidates: AdmissionInput["candidates"]): Twin[] => [
+const twinsIn = (candidates: AdmissionInput["candidates"]): OtherOffer[] => [
   ...new Map(candidates.flatMap((c) => (c.twins ?? []).map((t) => [t.id, t] as const))).values(),
 ];
 
@@ -188,6 +194,10 @@ function twinLines(candidates: AdmissionInput["candidates"]): string[] {
   });
 }
 
+/** in der Reihenfolge der Nummern N1, N2 … */
+const neighborsIn = ({ neighbors, candidates }: AdmissionInput): OtherOffer[] =>
+  neighbors.filter((n) => candidates.some((c) => isParallel(c, n)));
+
 export function admissionMessage(input: AdmissionInput, maxChars = MAX_TEXT): string {
   const { lines, shown } = pageOf(input, maxChars);
   const page: string[] = [];
@@ -196,14 +206,13 @@ export function admissionMessage(input: AdmissionInput, maxChars = MAX_TEXT): st
     else if (page.at(-1) !== "[…]") page.push("[…]");
   });
   const list = (items: string[]) => items.join("\n") || "(keine)";
-  const neighbors = input.neighbors.filter((n) => input.candidates.some((c) => isParallel(c, n)));
   const twins = twinLines(input.candidates);
   return [
     `Heute ist ${WEEKDAYS[isoWeekday(input.today) - 1]}, der ${formatGermanDate(input.today)}.`,
     `## Anbieter\n${jsonLine({ name: input.provider, orte: input.places, hinweise: input.hints })}`,
     `## Angebote der neuen Seite\n${list(input.candidates.map((o, i) => entryText(`A${i + 1}`, o)))}`,
     `## Bestand des Anbieters\n${list(input.known.map((o, i) => entryText(`B${i + 1}`, o)))}`,
-    `## Andere Anbieter in der Nähe, zur selben Zeit\n${list(neighbors.map((o, i) => entryText(`N${i + 1}`, o)))}`,
+    `## Andere Anbieter in der Nähe, zur selben Zeit\n${list(neighborsIn(input).map((o, i) => entryText(`N${i + 1}`, o)))}`,
     ...(twins.length > 0 ? [`${TWINS}\n${list(twins)}`] : []),
     `## Text der neuen Seite\n${page.join("\n")}`,
   ].join("\n\n");
@@ -272,21 +281,28 @@ export function readAdmissions(input: AdmissionInput, response: unknown, maxChar
   const outer = Outer.safeParse(response);
   const items = outer.success ? outer.data.urteile : [];
   const page = pageOf(input, maxChars);
-  const twins = twinsIn(input.candidates);
+  const lists: Readonly<Record<string, readonly OtherOffer[]>> = {
+    Z: twinsIn(input.candidates),
+    N: neighborsIn(input),
+  };
+  const otherAt = (nr = "") =>
+    /^[ZN][1-9]\d*$/.test(nr) ? lists[nr.slice(0, 1)]?.[Number(nr.slice(1)) - 1] : undefined;
   return input.candidates.map((offer, i): Admission => {
     const mine = items.filter((x) => numberOf(x) === `A${i + 1}`);
     if (mine.length !== 1) return unclear(mine.length === 0 ? "kein Urteil" : `${mine.length} Urteile`);
     const parsed = AdmissionVerdict.safeParse(mine[0]);
     if (!parsed.success) return unclear("Urteil ungültig");
     const v = parsed.data;
+    const twin = otherAt(v.gegen);
+    // „vorhanden“ bei einem anderen Anbieter heißt hier `fremd`
+    const isElsewhere = v.urteil === "vorhanden" && offer.twins?.some((t) => t.id === twin?.id);
+    if (twin && (v.urteil === "fremd" || isElsewhere)) return { kind: "fremd", reason: v.grund, twin: twin.id };
     if (v.urteil === "vorhanden" || v.urteil === "widerspruch") {
       const known = /^B[1-9]\d*$/.test(v.gegen ?? "") ? Number(v.gegen?.slice(1)) - 1 : -1;
       if (!input.known[known]) return unclear(`${v.urteil}: ${v.gegen ?? "nichts"} steht nicht im Bestand`);
       return { kind: v.urteil, reason: v.grund, known };
     }
-    const twin = /^Z[1-9]\d*$/.test(v.gegen ?? "") ? twins[Number(v.gegen?.slice(1)) - 1] : undefined;
-    if (v.urteil !== "neu")
-      return { kind: v.urteil, reason: v.grund, ...(v.urteil === "fremd" && twin ? { twin: twin.id } : {}) };
+    if (v.urteil !== "neu") return { kind: v.urteil, reason: v.grund };
     const from = Math.max(v.ab_monate ?? 0, offer.age?.minMonths ?? 0);
     if (from >= TOO_OLD) return { kind: "unpassend", reason: `erst ab ${from} Monaten` };
     const why = unproven(v, offer, page, input);

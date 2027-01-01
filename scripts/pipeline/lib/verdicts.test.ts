@@ -258,9 +258,12 @@ describe("settle", () => {
     expect(settle({ ...base, first, ruling: { ...first, right: "alt" } })).toMatchObject({ kind: "vorhanden" });
     expect(settle({ ...base, first, ruling: { ...first, right: "neu" } })).toMatchObject({ kind: "widerspruch" });
     expect(settle({ ...base, first: { kind: "neu", reason: "" } })).toEqual({ kind: "neu", on: TODAY, since: TODAY });
-    const o = { ...base, twin: "cccccccc" };
+    const o = { ...base, twins: ["cccccccc"] };
     expect(settle({ ...o, first: { kind: "fremd", reason: "", twin: "dddddddd" } }).against).toBe("dddddddd");
     expect(settle({ ...o, first: { kind: "fremd", reason: "" } }).against).toBe("cccccccc");
+    // welches von mehreren, sagt nur die Antwort
+    const two = { ...base, twins: ["cccccccc", "eeeeeeee"] };
+    expect(settle({ ...two, first: { kind: "fremd", reason: "" } }).against).toBeUndefined();
     expect(settle({ ...o, first: { kind: "falsch", reason: "" } }).against).toBeUndefined();
     expect(settle({ ...o, first: { kind: "neu", reason: "" } })).toEqual({ kind: "neu", on: TODAY, since: TODAY });
   });

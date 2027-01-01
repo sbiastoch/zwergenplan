@@ -326,10 +326,10 @@ Der Lauf belegt auch Abnahme 3 aus Nachtrag 1. Der zweite folgt wie geplant.
 1. **Suche:** `twinsOf` (`lib/admission-input.ts`) findet zu einem neu gelesenen Event Angebote anderer Anbieter des Netzes mit gleichem Kerntitel (`sameCoreTitle`, gegen den zuletzt gelesenen Titel) **und** einem gleichen Beginn. Ausgenommen sind nur Paare, deren Orte beide eine Lage haben und über 100 m auseinanderliegen. Gefundene Orte zählen mit ihrer Lage.
 2. **Frage:** Der Richter bekommt sie in einem eigenen Abschnitt „Gleicher Titel und gleicher Beginn bei anderen Anbietern“. Jeder Eintrag nennt in `zu` die gelesenen Angebote, denen er gleicht. Dort steht auch, was daraus folgt: Ist es dasselbe Angebot, ist das gelesene `fremd`, auch wenn die Seite keinen anderen Veranstalter nennt; an einem anderen Ort ist es ein eigenes. Beide Instanzen sehen den Abschnitt.
 3. **Ohne Gegenstück** fehlt der Abschnitt, und die Nachricht ist Zeichen für Zeichen die von heute. Die Messungen in `evals/aufnahme.md` gelten dafür weiter, `ADMISSION_EPOCH` und die Anleitungen bleiben.
-4. **Verglichen wird mit heute.** Im Nachtlauf ist das der Build des ganzen Netzes über den heutigen Stand, auch für Anbieter ohne Richterseiten, dazu alles, was der Richter in dieser Nacht schon aufnahm. Der Build kostet 2 bis 5 Sekunden und läuft nur, wenn ein Urteil fällig ist. Wartet ein Anbieter selbst noch auf ein Urteil, zählt auch sein Vorstand. In der Pflege ist es der Vorstand und alles, was der Lauf bis zum Urteil anhängte. Nicht verglichen wird mit strittigen Angeboten (ADR 0067) und mit heute zurückgenommenen, denn sie können verschwinden.
-5. **Was schon in der App steht, hat kein Gegenstück.** So verdrängt ein fremder Kurs nur Neues. Zwei gezeigte Fassungen können sich nicht gegenseitig herausnehmen, es fehlt also nie beides.
-6. **Ein `fremd` gilt nur, solange es den anderen Kurs gibt.** Das Urteil merkt sich dessen ID in `against`. Fehlt sie in einer Nacht, ist das Urteil fällig (`dueEvents`, Grund `gegenstueck`), und der Kurs kommt in die App. Ohne gemerktes Gegenstück gelten wie bisher 90 Tage.
-7. **Pflege, rotes Gate:** Scheitert der Anhang eines Anbieters an G1, gelten auch die Seiten als nicht geprüft, die seinetwegen abgelehnt wurden, gleich in welcher Gruppe. Sonst ruhten sie acht Wochen, und der Kurs stünde nirgends.
+4. **Verglichen wird mit heute.** Im Nachtlauf ist das der Build des ganzen Netzes über den heutigen Stand, auch für Anbieter ohne Richterseiten, dazu alles, was der Richter in dieser Nacht schon aufnahm. Der Build kostet 2 bis 5 Sekunden und läuft erst, wenn das erste Urteil ansteht. Wartet ein Anbieter selbst noch auf ein Urteil, zählt bis dahin auch sein Vorstand. Aus demselben Stand kommen die Nachbarn unter `N`. Haben zwei Anbieter denselben Kurs heute vor dem Richter, kommen sie nacheinander dran (`chainsOf`), sonst sähe keiner den anderen, und der Kurs stünde auf Dauer doppelt da. In der Pflege ist es der Vorstand und alles, was der Lauf bis zum Urteil anhängte. Nicht verglichen wird mit strittigen Angeboten (ADR 0067) und mit heute zurückgenommenen, denn sie können verschwinden.
+5. **Was schon in der App steht, hat kein Gegenstück.** So verdrängt ein fremder Kurs nur Neues. Das gilt auch, wenn der Kurs beim selben Anbieter auf eine andere Seite umzieht: Gezeigt ist, was ein Angebot des Vorstands trägt (`carries`), im Nachtlauf und in der Pflege. Zwei gezeigte Fassungen können sich nicht gegenseitig herausnehmen, es fehlt also nie beides.
+6. **Ein `fremd` gilt nur, solange es den anderen Kurs gibt.** Das Urteil merkt sich dessen ID in `against`, gleich ob der Richter `Z1` oder einen Nachbarn `N1` nennt. Nennt er nichts, gilt das Gegenstück, wenn es nur eines gibt. Fehlt die ID in einer Nacht, ist das Urteil fällig (`dueEvents`, Grund `gegenstueck`), und der Kurs kommt in die App. Ohne gemerktes Gegenstück gelten wie bisher 90 Tage.
+7. **Pflege, rotes Gate:** Scheitert der Anhang eines Anbieters an G1, gelten auch die Seiten als nicht geprüft, die neben seinem Kurs abgelehnt wurden oder unklar blieben, gleich in welcher Gruppe. Sonst ruhten sie acht Wochen, und der Kurs stünde nirgends.
 
 Das Urteil bleibt beim Richter, Code verwirft nichts.
 
@@ -354,7 +354,7 @@ gh workflow run discover.yml --ref <branch> -f lauf=pflege -f modus=trocken -f n
 **Nicht-Ziele.**
 
 - Keine Prüfung des Bestands auf alte Dubletten (`docs/ideas.md`).
-- Keine Änderung an `neighborIds` und der Reihenfolge der Beweise. Zwei Beweise, die im selben Augenblick geurteilt werden, können sich verpassen.
+- Keine Änderung an `neighborIds` und der Reihenfolge der Beweise. Zwei Beweise der Pflege, die im selben Augenblick geurteilt werden, können sich verpassen; der Nachtlauf danach fragt beide nacheinander.
 - Seiten ohne `auto` sieht der Richter nicht, dort fällt ein gemeinsamer Kurs weiter nicht auf.
 - Titel, in denen der Name des Hauses steht („Krabbelgruppe Kreuzkirche“), gelten nicht als gleich.
 - Lehnt die Pflege eine Seite ganz ab, ruht sie acht Wochen, auch wenn das Gegenstück vorher verschwindet.
@@ -365,7 +365,8 @@ gh workflow run discover.yml --ref <branch> -f lauf=pflege -f modus=trocken -f n
 1. Test: `twinsOf` bei gleichem und verschiedenem Ort, mit und ohne Lage; anderer Titel oder anderer Beginn zählt nicht.
 2. Test: Ohne Gegenstück ist die Nachricht unverändert; mit Gegenstück nennt `zu` das richtige Angebot.
 3. Test: Im Pflegelauf und im Nachtlauf sieht der Richter das Gegenstück zu Neuem, zu Gezeigtem nicht. Im Nachtlauf auch, wenn der andere Anbieter keine Richterseite hat und den Kurs erst heute nennt; strittige zählen nicht.
-4. Test: Verschwindet das Gegenstück, kommt der Kurs in die App. Scheitert in der Pflege der Anhang des ersten Hauses, ruht die Seite des zweiten nicht, auch in einer anderen Gruppe.
+4. Test: Verschwindet das Gegenstück, auch ein Nachbar, kommt der Kurs in die App. Scheitert in der Pflege der Anhang des ersten Hauses, ruht die Seite des zweiten nicht, auch in einer anderen Gruppe und auch nach `unklar`.
+   Test: Nehmen zwei Anbieter denselben Kurs in einer Nacht auf, steht er einmal in der App. Zieht ein gezeigter Kurs beim selben Anbieter um, behält er seine ID, auch wenn ein anderer ihn ebenfalls hat.
 5. Messung: An den drei neuen Fällen nichts falsch aufgenommen und nichts übersehen, in zwei Läufen; die übrigen Fälle wie bisher.
 6. Feldtest: Jede Seite der Diakonie, die der Lauf findet, ist bewiesen. Jeder der 13 Kurse der efa darauf ist `fremd` und nennt den Kurs der efa, „Familienzeit“ und „Elterncafé“ sind es nicht.
 7. `pnpm verify` und Branch-CI grün.
@@ -383,6 +384,19 @@ gh workflow run discover.yml --ref <branch> -f lauf=pflege -f modus=trocken -f n
 - Minor: Messbefehl, gelesener Titel, Umfang, Ort des Angehängten, Grund für die unveränderte `ADMISSION_EPOCH`, `extraktion`.
 
 **Architektur-Review – Verdict: Nacharbeit nötig,** kein Blocker. M1 und M2 wie im Plan-Review. Minor, alle übernommen: `careParticipants` zählt eine gestörte erste Nacht nicht als gelesen; `redLines` als eigene Funktion mit Test; der SIGKILL-Test in `heavy.test.ts` läuft ohne Wächter; `spike-cli.yml` prüft alle Namen vorab und sichert die Zeilen auch nach dem Zeitlimit; Doku und ADR 0062.
+
+**Architektur-Review, zweites (zur dritten Fassung) – Verdict: Nacharbeit nötig,** kein Blocker. Alles behoben, jede Regel mit Gegenprobe (ausgebaut wird ein Test rot):
+
+- M1: Zwei Anbieter, die in einer Nacht zugleich geurteilt wurden, sahen den neuen Kurs des anderen nicht. Im kurzen Nachtlauf nach der Pflege ist das der Regelfall, denn ihre Urteile kommen nicht nach `data/raw`. Jetzt `chainsOf`, und ein Anbieter gilt erst nach allen seinen Seiten als geurteilt.
+- M2: „Gezeigtes hat kein Gegenstück“ galt nur je Seite. Ein Kurs, der beim Anbieter umzog, konnte `fremd` werden und seine ID verlieren.
+- M3: Nachbarn kamen noch aus dem Vorstand, und ein `fremd` gegen `N1` merkte sich nichts. Der Kurs hätte bis zu 90 Tage in keiner Fassung in der App gestanden.
+- Minor: Rückgabe auch nach `unklar`; fällig zählt gegen die IDs der Vornacht; kein geratenes Gegenstück bei mehreren; `vorhanden` gegen `Z1` heißt `fremd`; fehlende Tests; Satz zu den 90 Tagen in ADR 0062.
+
+Die Nachricht an den Richter blieb dabei gleich, die Messung (unten) gilt weiter.
+
+### Ergebnis der Messung (2027-01-01)
+
+Lauf 53149838899, dritte Fassung, zwei Durchgänge je Satz. Nichts falsch aufgenommen: `uebung` 0 von 30, `pruefung` 0 von 73, `zweite-unklar` 0 von 103. Übersehen 0 von 20, 2 von 38 und 2 von 58, und das sind dieselben beiden wie vorher („Seesternchen“, „Seepferdchen“). Alle neuen Fälle stimmen. Für den Lese-Prompt (`extraktion`, Lauf 53148062504) steht die Zeile in `evals/results.md`, im Rahmen der früheren Läufe.
 
 ## Architektur-Review zu beiden Nachträgen (2027-01-01) – Verdict: Nacharbeit nötig, kein Blocker
 

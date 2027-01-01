@@ -79,3 +79,9 @@ Zeilen mit `497b5a597991` gehören zur ersten Fassung. Mit `363563f7396d` sieht 
 | 2027-01-01 | pruefung | `501edce38fd6` | opus (low) | 2.1.358 | 0 von 73 | 2 von 38 | 0 | bestanden | 0.73 $ | 16 s |
 | 2027-01-01 | pruefung | `501edce38fd6` | opus (low) | 2.1.358 | 0 von 73 | 2 von 38 | 0 | bestanden | 0.35 $ | 17 s |
 | 2027-01-01 | zweite-unklar | `ed9dfe96e180` | opus (high) | 2.1.358 | 0 von 103 | 2 von 58 | 0 | bestanden | 1.27 $ | 33 s |
+| 2027-01-01 | uebung | `501edce38fd6` | opus (low) | 2.1.358 | 0 von 30 | 0 von 20 | 0 | bestanden | 0.21 $ | 11 s |
+| 2027-01-01 | uebung | `501edce38fd6` | opus (low) | 2.1.358 | 0 von 30 | 0 von 20 | 0 | bestanden | 0.19 $ | 10 s |
+| 2027-01-01 | pruefung | `501edce38fd6` | opus (low) | 2.1.358 | 0 von 73 | 2 von 38 | 0 | bestanden | 0.36 $ | 18 s |
+| 2027-01-01 | pruefung | `501edce38fd6` | opus (low) | 2.1.358 | 0 von 73 | 2 von 38 | 0 | bestanden | 0.34 $ | 16 s |
+| 2027-01-01 | zweite-unklar | `ed9dfe96e180` | opus (high) | 2.1.358 | 0 von 103 | 2 von 58 | 0 | bestanden | 0.66 $ | 33 s |
+| 2027-01-01 | zweite-unklar | `ed9dfe96e180` | opus (high) | 2.1.358 | 0 von 103 | 2 von 58 | 0 | bestanden | 0.62 $ | 31 s |

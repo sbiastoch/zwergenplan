@@ -157,11 +157,17 @@ describe("Nachricht", () => {
   it("nennt Nachbarn nur zur selben Zeit", () => {
     const at = (day: string) => ({
       ...offer({ title: day, sessions: [{ start: `${day}T10:00:00+01:00` }] }),
+      id: day,
       provider: "Nachbar",
     });
-    const text = admissionMessage(input({ neighbors: [at("2027-01-13"), at("2027-01-19")] }));
+    const i = input({ neighbors: [at("2027-01-13"), at("2027-01-19")] });
+    const text = admissionMessage(i);
     expect(text).toContain("2027-01-19");
     expect(text).not.toContain("2027-01-13");
+    // gezählt wird, was die Nachricht zeigt
+    expect(judge({ urteil: "fremd", gegen: "N1" }, i)).toMatchObject({ kind: "fremd", twin: "2027-01-19" });
+    expect(judge({ urteil: "fremd", gegen: "N2" }, i)).toEqual({ kind: "fremd", reason: "fehlt" });
+    expect(judge({ urteil: "vorhanden", gegen: "N1" }, i)).toMatchObject({ kind: "unklar" });
   });
   it("nennt Zwillinge in einem eigenen Abschnitt; ohne sie bleibt die Nachricht, wie sie gemessen ist", () => {
     const twin = { ...offer(), id: "anderswo", provider: "nebenan" };
@@ -170,11 +176,13 @@ describe("Nachricht", () => {
     const two = admissionMessage(input({ candidates: [1, 2].map(() => ({ ...offer(), twins: [twin] })) }));
     expect(two).toContain('{"nr":"Z1","zu":["A1","A2"],"anbieter":"nebenan"');
     expect(two).not.toContain('"Z2"');
-    const named = (gegen: string) =>
-      readAdmissions(input({ candidates: [{ ...offer(), twins: [twin] }] }), {
-        urteile: [{ nr: "A1", urteil: "fremd", gegen, grund: "gleicher Kurs" }],
-      })[0]?.twin;
-    expect([named("Z1"), named("Z2"), named("B1")]).toEqual(["anderswo", undefined, undefined]);
+    const i = input({ candidates: [{ ...offer(), twins: [twin] }, offer()] });
+    const named = (gegen: string, urteil = "fremd", nr = "A1") =>
+      readAdmissions(i, { urteile: [{ nr, urteil, gegen, grund: "gleicher Kurs" }] })[nr === "A1" ? 0 : 1];
+    expect(["Z1", "Z2", "B1"].map((x) => named(x)?.twin)).toEqual(["anderswo", undefined, undefined]);
+    // „vorhanden“ bei seinem Gegenstück heißt dasselbe; bei einem Angebot ohne `zu` heißt es nichts
+    expect(named("Z1", "vorhanden")).toMatchObject({ kind: "fremd", twin: "anderswo" });
+    expect(named("Z1", "vorhanden", "A2")).toMatchObject({ kind: "unklar" });
     expect(admissionMessage(input({ candidates: [{ ...offer(), twins: [] }] }))).toBe(
       admissionMessage(input({ candidates: [offer()] })),
     );

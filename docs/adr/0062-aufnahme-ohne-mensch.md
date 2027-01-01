@@ -50,6 +50,7 @@ Trockenlauf der Pflege am 2026-12-31 mit den Angeboten von 138 Anbietern in vier
 
 Bisher hieß `fremd`, dass die Seite einen anderen Veranstalter nennt. Die Pflege hängte so 13 Kurse eines Trägers an, die längst bei einem anderen standen, denn keine der Seiten verriet den zweiten. Jetzt sucht Code zu jedem neuen Angebot solche anderer Anbieter mit gleichem Titel und gleichem Beginn und legt sie dem Richter vor. Ist es derselbe Kurs, lautet das Urteil `fremd`.
 
-- Das gilt nur für Neues. Punkt 4 bleibt: Was die App zeigt, fällt nicht, weil ein anderer es auch anbietet.
-- So ein `fremd` hängt am anderen Kurs, nicht an einer Frist: Hat der andere Anbieter ihn nicht mehr, wird neu gefragt.
+- Das gilt nur für Neues. Punkt 4 bleibt: Was die App zeigt, fällt nicht, weil ein anderer es auch anbietet, auch nicht, wenn es beim Anbieter auf eine andere Seite umzieht.
+- Haben zwei Anbieter denselben Kurs in derselben Nacht neu, bekommt ihn, wer zuerst dran ist. Sie kommen deshalb nacheinander vor den Richter.
+- So ein `fremd` hängt am anderen Kurs: Hat der andere Anbieter ihn nicht mehr, wird neu gefragt. Spätestens nach 90 Tagen fragt der Nachtlauf ohnehin wieder.
 - Code allein entscheidet nicht. „Eltern-Kind-Turnen“, mittwochs 16 Uhr, gibt es in mehreren Vereinen.

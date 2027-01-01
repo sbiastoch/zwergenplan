@@ -576,7 +576,10 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
     const back = new Set(pages.map((p) => p.cand));
     for (const w of visits.values())
       for (const c of w.checked) {
-        const isCompared = COMPARED.has(c.seite.ergebnis) && (groups.get(w.id) === group || c.against.includes(v.id));
+        const { ergebnis } = c.seite;
+        const isCompared =
+          (COMPARED.has(ergebnis) && groups.get(w.id) === group) ||
+          (ergebnis !== "anhaengen" && c.against.includes(v.id));
         if (!isCompared && !back.has(c.cand)) continue;
         c.seite.ergebnis = "fehler";
         c.seite.grund = grund.slice(0, 300);
@@ -1084,6 +1087,7 @@ async function prove(
       window,
     },
     shown: new Map(),
+    previous: (o.previous?.offers ?? []).filter((x) => x.providerId === provider.id),
     textOf: (x) => crawledText(c.crawl, x.sourceUrl),
     instances: {
       admit: o.deps.admit,

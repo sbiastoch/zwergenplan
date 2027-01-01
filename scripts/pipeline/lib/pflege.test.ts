@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { shortId } from "../../../src/domain/ids.ts";
 import type { Anbieter, Provider } from "../../../src/domain/schema.ts";
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
-import { neighborIds, termineHints, twinsOf } from "./admission-input.ts";
+import { chainsOf, neighborIds, termineHints, twinsOf } from "./admission-input.ts";
 import type { DiscoverState, Seite } from "./discover-state.ts";
 import { resumeOf } from "./exploration.ts";
 import {
@@ -276,6 +276,23 @@ describe("Stand, Nachbarn, Hinweise", () => {
     expect(seen({ ...course, title: "Babymassage (Kurs 2)" })).toEqual([theirs.id]);
     expect(seen({ ...course, title: "Musikgarten" })).toEqual([]);
     expect(seen({ ...event(), title: course.title })).toEqual([]);
+  });
+
+  it("chainsOf: Wer denselben Kurs vor dem Richter hat, ist über alle Ecken in einer Kette", () => {
+    const at = (title: string) => ({ ...babymassage(), title, venueId: "ohne-lage" });
+    // a–b–c, d–e und erst danach b–e; f und g sind allein
+    const asked = new Map([
+      ["b", [at("Musikgarten"), at("Babymassage"), at("Turnzwerge")]],
+      ["a", [at("Musikgarten")]],
+      ["d", [at("Singkreis")]],
+      ["e", [at("Singkreis"), at("Turnzwerge")]],
+      ["c", [at("Babymassage")]],
+      ["f", [at("Matschbande")]],
+      ["g", []],
+    ]);
+    const chains = chainsOf({ asked, venues: [], window: { from: TODAY, to: "2026-12-31", freeDays: {} } });
+    expect(new Set(["a", "b", "c", "d", "e"].map((id) => chains.get(id))).size).toBe(1);
+    expect(new Set(["a", "f", "g"].map((id) => chains.get(id))).size).toBe(3);
   });
 
   it("simulateNight mit Nachbar: Seine Angebote stehen getrennt daneben", () => {
