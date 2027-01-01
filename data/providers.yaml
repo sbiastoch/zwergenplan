@@ -6005,6 +6005,14 @@
       kind: html
       use: termine
       hint: Jede Gruppe Eltern-Kind-Turnen und Spiel und Bewegung aufnehmen, auch mehrere am selben Tag. Gruppen ab 3 Jahren weglassen. Wochenregel ausrollen
+    - url: https://www.sfd.de/fit-mit-baby/
+      kind: html
+      use: termine
+      auto: 2027-01-01
+    - url: https://www.sfd.de/vereinssport/freizeit-gesundheit/
+      kind: html
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: nein
     how: Anmeldung beim Verein, ein Elternteil muss Mitglied sein
