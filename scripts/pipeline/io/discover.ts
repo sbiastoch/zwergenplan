@@ -178,9 +178,9 @@ export interface DiscoverOptions {
   /**
    * Entdecken-Eval (Plan 0050, E6): `ids` gelten im Lauf als unbekannt; der Bericht sagt, welche wiedergefunden
    * wurden, und misst den Ertrag gegen den Ertragsbeweis ihres Handeintrags. Ohne `zurueckgestellt` und Klärfälle.
-   * Nur im Trockenlauf.
+   * Nur im Trockenlauf. `keepState` (`--ausblenden`): mit zurückgestellten und Klärfällen, also wie ein echter Lauf.
    */
-  eval?: { ids: readonly string[]; alt?: readonly string[]; urteile?: Urteile };
+  eval?: { ids: readonly string[]; alt?: readonly string[]; urteile?: Urteile; keepState?: boolean };
   /** Modell und Effort je Schritt für den Bericht */
   modelle?: string;
   /** Kandidaten gleichzeitig in Bewerten und Ertragsbeweis (Plan 0050, E4.7); Standard `DISCOVER_CONCURRENCY` */
@@ -330,10 +330,11 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
   let catalogText = readFileSync(catalogFile, "utf8");
   let hidden: Provider[] | undefined;
   if (o.eval) {
-    if (!o.dryRun) throw new Error("--eval nur im Trockenlauf (--dry-run)");
+    const option = o.eval.keepState ? "--ausblenden" : "--eval";
+    if (!o.dryRun) throw new Error(`${option} nur im Trockenlauf (--dry-run)`);
     ({ catalog, text: catalogText, hidden } = hideProviders(catalog, catalogText, o.eval.ids));
     const outside = hidden.filter((p) => !o.regions.includes(p.region)).map((p) => p.id);
-    if (outside.length > 0) throw new Error(`--eval: nicht in den Regionen des Laufs: ${outside.join(", ")}`);
+    if (outside.length > 0) throw new Error(`${option}: nicht in den Regionen des Laufs: ${outside.join(", ")}`);
   }
   /** Termine der Aufnahmen für den Ertrag gegen die Referenz (nur im Eval) */
   const adoptedTermine = new Map<string, Termin[]>();
@@ -397,7 +398,7 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
     const callsBefore = calls.length;
     let state = readDiscoverState(o.dataDir, region);
     // Eval: jeder Kandidat wird neu geprüft, offene Klärfälle sind keine Quelle (Plan 0050, E6)
-    if (o.eval) state = { ...state, zurueckgestellt: [], klaerfaelle: [] };
+    if (o.eval && !o.eval.keepState) state = { ...state, zurueckgestellt: [], klaerfaelle: [] };
     const report: RegionReport = {
       region,
       finds: 0,
@@ -926,10 +927,13 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
   // (Plan 0050, E6); eigenes Verzeichnis, damit er den Beweis der Aufnahme nicht überschreibt
   let hiddenReport: HiddenEval | undefined;
   if (hidden && o.eval) {
-    hiddenReport = hiddenEval(hidden, regions, {
-      alt: new Set(o.eval.alt ?? []),
-      ...(o.eval.urteile ? { urteile: o.eval.urteile } : {}),
-    });
+    hiddenReport = {
+      ...hiddenEval(hidden, regions, {
+        alt: new Set(o.eval.alt ?? []),
+        ...(o.eval.urteile ? { urteile: o.eval.urteile } : {}),
+      }),
+      ...(o.eval.keepState ? { keepState: true } : {}),
+    };
     const window = yieldWindow(o.today);
     const callsBefore = calls.length;
     for (const outcome of hiddenReport.outcomes) {

@@ -87,6 +87,9 @@ on:
       terms:
         description: "nur diese Suchbegriffe (Komma-Liste, Teilwörter; leer = alle)"
         default: ""
+      ausblenden:
+        description: "nur mit entdecken und trocken: diese Anbieter gelten als unbekannt (Komma-Liste von IDs)"
+        default: ""
       eval:
         description: "Entdecken-Eval (Plan 0050, E6): Nürnberg und Fürth, Stichprobe ausgeblendet, nur trocken"
         type: boolean
@@ -159,6 +162,7 @@ jobs:
           INPUT_TERMS: ${{ inputs.terms }}
           INPUT_MAX_CALLS: ${{ inputs.max_calls }}
           INPUT_MAX_TOKENS: ${{ inputs.max_tokens }}
+          INPUT_AUSBLENDEN: ${{ inputs.ausblenden }}
           INPUT_EVAL: ${{ inputs.eval }}
           INPUT_MODEL: ${{ inputs.model }}
           INPUT_EFFORT: ${{ inputs.effort }}
@@ -272,7 +276,7 @@ jobs:
           [[ "$INPUT_MEIDEN" != true || -n "$INPUT_STICHPROBE" ]] || fehler "meiden nur mit stichprobe"
           if [[ "$lauf" == pflege ]]; then
             # Suche, Region und Modell gehören zum Entdecken
-            [[ "$INPUT_EVAL" != true ]] || fehler "pflege ohne eval"
+            [[ "$INPUT_EVAL" != true && -z "$INPUT_AUSBLENDEN" ]] || fehler "pflege ohne eval und ausblenden"
             [[ -z "$INPUT_MODEL$INPUT_EFFORT$INPUT_REGION$INPUT_TERMS" ]] \
               || fehler "pflege ohne model, effort, region und terms (Modell wie der Nachtlauf, Netz per netz)"
             # Die Bremsen gelten nur fürs Entdecken: abweichend lieber ablehnen als übergehen
@@ -296,6 +300,11 @@ jobs:
           else
             [[ -z "$INPUT_ONLY$INPUT_STICHPROBE$INPUT_SEIT$INPUT_BEENDET" ]] \
               || fehler "only, stichprobe, seit und beendet nur mit lauf=pflege"
+            re_ids='^[a-z0-9-]+(,[a-z0-9-]+)*$'
+            if [[ -n "$INPUT_AUSBLENDEN" ]]; then
+              [[ "$modus" == trocken && "$INPUT_EVAL" != true ]] || fehler "ausblenden nur im Modus trocken und ohne eval"
+              [[ "$INPUT_AUSBLENDEN" =~ $re_ids ]] || fehler "ausblenden: Komma-Liste von Anbieter-IDs erwartet"
+            fi
             if [[ "$INPUT_EVAL" == true ]]; then
               [[ "$modus" == trocken ]] || fehler "eval nur im Modus trocken"
               # vor der Einrichtung ablehnen statt erst in der CLI (Arch-Review S2, m5)
@@ -396,6 +405,7 @@ jobs:
           TERMS: ${{ inputs.terms }}
           MAX_CALLS: ${{ inputs.max_calls }}
           MAX_TOKENS: ${{ inputs.max_tokens }}
+          AUSBLENDEN: ${{ inputs.ausblenden }}
           EVAL: ${{ inputs.eval }}
           MODEL: ${{ inputs.model }}
           EFFORT: ${{ inputs.effort }}
@@ -412,6 +422,7 @@ jobs:
           [[ "$MODUS" == trocken ]] && args+=(--dry-run)
           [[ -n "$REGION" ]] && args+=(--region "$REGION")
           [[ -n "$TERMS" ]] && args+=(--terms "$TERMS")
+          [[ -n "$AUSBLENDEN" ]] && args+=(--ausblenden "$AUSBLENDEN")
           # Eval: Nürnberg und Fürth, Opus high, soweit model/effort nichts anderes sagen (Plan 0050, E7)
           [[ "$EVAL" == true ]] && args+=(--eval)
           [[ -n "$MODEL" ]] && args+=(--model "$MODEL")

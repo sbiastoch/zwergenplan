@@ -250,3 +250,38 @@ Keine Blocker.
 ## Architektur-Review (2026-12-31) – Verdict: OK
 
 Keine Blocker, kein Major. Behoben: Der Zähler unklarer Orte geht auch ohne Orte in den Beweis (1), Treffer des Geocoders stehen im Zustand der Region, damit der Nachtlauf nicht noch einmal fragt (2), Test für die Orte im Messbuild (3), `docs/architecture.md` (5). Punkt 4, ein Kurs an einem unklaren Ort, der schon auf einer anderen Seite steht, liegt in `docs/ideas.md`.
+
+## Nachtrag 2: Trockenlauf des Entdeckens mit ausgeblendeten Anbietern (2027-01-01)
+
+**Anlass.** In Fürth fehlten 21 Anbieter, die von Hand recherchiert und mit `dd4e728d` aufgenommen wurden. Der Nutzer will wissen, welche davon das heutige Entdecken selbst findet, wenn sie im Katalog fehlen. Alte Trockenläufe geben einen Teil der Antwort: Acht Läufe vom 18.10. bis 12.12.2026 hätten zusammen 16 der 21 aufgenommen, nie aber `koki-landkreis-fuerth`, `tsv-sack-eltern-kind-turnen`, `bauchherzfamilie`, `ev-st-katharina-seukendorf` und `ev-st-matthaeus-vach`. Die Läufe streuen stark, `vhs-zirndorf` und `cvjm-zirndorf-eltern-kind-gruppe` kamen je nur in einem vor. Seither sind Quellen und Grenzen anders (kikudoo, Plan 0102, Wegweiser der Stadt Fürth, alle Dekanate), ein Lauf damit fehlt.
+
+Das vorhandene Entdecken-Eval (`--eval`, Plan 0050, E6) kann es nicht: Es läuft immer für Nürnberg und Fürth mit seiner festen Stichprobe. Außerdem leert es vorher `zurueckgestellt` und `klaerfaelle`. Das macht heute keinen Unterschied, weil alle 16 Zurückgestellten in Fürth wieder fällig sind, würde eine spätere Messung aber verfälschen.
+
+**Änderung.** `pipeline discover` bekommt `--ausblenden <id,id>`, der Workflow `discover.yml` die gleichnamige Eingabe.
+
+- Erlaubt nur mit `--dry-run` (Modus `trocken`), ohne `--eval` und nicht mit `lauf=pflege`. Die Werte sind eine Komma-Liste von Katalog-IDs, geprüft per Muster im Job `modus`, in der CLI gegen den Katalog.
+- Im Lauf gelten diese Anbieter als unbekannt, mit derselben Mechanik wie im Eval (`hideProviders`). Suchbegriffe, Quellen und Zustand sind die eines echten Laufs (`eval.keepState`).
+- Der Bericht ist der des Evals: je ausgeblendetem Anbieter Ausgang, Stufe und Quelle, dazu alles, was der Lauf zusätzlich aufnähme. Er heißt „Trockenlauf“ und bietet keine Zeile für `evals/results.md` an, denn die Zahlen sind nicht vergleichbar.
+- Der Lauf wartet wie jeder Lauf des Entdeckens in der Spur seines Netzes (ADR 0068) und schreibt nichts nach `data/`. Die Eval-Gruppe nutzt er nicht, denn deren Sperre wiese ihn neben einem Nachtlauf ab. Er belegt die Spur bis zu 330 Minuten, startet also erst nach dem Nachtlauf des Tages.
+
+**Start** (zweimal, weil ein Lauf allein stark streut; der erste belegt zugleich Abnahme 3 aus Nachtrag 1):
+
+```
+gh workflow run discover.yml --ref <branch> -f lauf=entdecken -f modus=trocken -f region=fuerth \
+  -f ausblenden=sofa-stein,koki-landkreis-fuerth,familienzentrum-zirndorf,vhs-zirndorf,vhs-suedlicher-landkreis-fuerth,vhs-veitsbronn,musikschule-zirndorf,bibertbad-babyschwimmen,asv-fuerth-eltern-kind-turnen,tsv-stein-1875,tsv-sack-eltern-kind-turnen,asv-veitsbronn-siegelsdorf,cvjm-zirndorf-eltern-kind-gruppe,kath-st-johannes-oberasbach,kath-christkoenig-fuerth,montessori-kita-fuerth-krabbelgruppe,diakonie-fuerth,bella-und-familie,bauchherzfamilie,ev-st-katharina-seukendorf,ev-st-matthaeus-vach
+```
+
+**Nicht-Ziele.** Keine neue Quelle, kein anderer Suchbegriff, keine Änderung am Live-Lauf. Ob daraus eine regelmäßige Messung wird, entscheidet der eigene Plan zur Vollständigkeit. Ein echter Lauf ohne `region` durchsucht auch Nürnberg; was die Nürnberger Suche in Stein oder Oberasbach fände, fehlt in diesem Trockenlauf.
+
+**Dateien.** `scripts/pipeline/cli.ts`, `scripts/pipeline/io/discover.ts`, `scripts/pipeline/lib/discover.ts`, `.github/workflows/discover.yml`, dazu Tests, `docs/architecture.md` und der Skill `babyevents-nuernberg`.
+
+**Abnahme.**
+1. Test: Mit `keepState` bleibt ein zurückgestellter Kandidat draußen und ein offener Klärfall ist Quelle, ohne wird der Zurückgestellte geprüft; der ausgeblendete Anbieter steht im Bericht, die Zeile für `evals/results.md` nicht.
+2. Test: Der Workflow weist `ausblenden` mit `live`, mit `eval`, mit `pflege` und mit ungültigen Zeichen ab.
+3. `pnpm verify` und die Branch-CI sind grün.
+4. Zwei Trockenläufe für Fürth melden „Lauf gültig: ja“, und keiner der 21 steht auf „nicht bewertet“; sonst wird der Lauf wiederholt. Jedes „nicht gefunden“ ist nach Name und Ort gegen „Verworfen“, „Klärfälle“ und „Vorfilter“ geprüft, denn der Bericht vergleicht nur Adressen (Christkönig Fürth hat drei Websites). Das Ergebnis je Anbieter, auch aus den alten Läufen, steht hier.
+
+### Review zu Nachtrag 2 (2027-01-01) – Verdict: Freigabe mit Änderungen
+
+- **Übernommen:** M1 (alte Messungen genannt, zwei Läufe), M2 (Abgleich nach Name und Ort), M3 (nur gültige Läufe zählen), M4 (Startbefehl mit IDs, Ergebnis hier), m1 (Vorsorge, Test mit Klärfall), m2 (Grenze genannt), m3 (Start nach dem Nachtlauf, ein Lauf für beide Abnahmen), m5 (Überschrift, keine Zeile für `evals/results.md`, eigene Meldungen, eigenes Laufverzeichnis), m6 (Doku).
+- **Abgelehnt:** m4 (`abgelehnt` mit `anbieter` bei Ausgeblendeten übergehen). Es betrifft nur `ev-obermichelbach` und `ev-oberasbach`, und die bleiben hier im Katalog.

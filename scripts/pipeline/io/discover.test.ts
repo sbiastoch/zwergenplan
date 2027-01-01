@@ -9,7 +9,7 @@ import { ProvidersFile } from "../../../src/domain/schema.ts";
 import { normalizeAddress } from "../lib/address.ts";
 import type { Candidate } from "../lib/candidate.ts";
 import { DISCOVER_BRAKES } from "../lib/cost.ts";
-import { type Find, postpone } from "../lib/discover.ts";
+import { type Find, postpone, renderDiscoverReport } from "../lib/discover.ts";
 import { DiscoverState, emptyState } from "../lib/discover-state.ts";
 import type { CallRecord, Extractor } from "../lib/extract.ts";
 import type { PageOutcome } from "../lib/fetch.ts";
@@ -818,6 +818,34 @@ describe("runDiscover (Plan 0032, E7)", () => {
     };
     for (const a of venues("turnverein-beispiel")) expect(seen.known?.has(a)).toBe(false);
     expect(venues("familientreff-beispiel").some((a) => seen.known?.has(a))).toBe(true);
+  });
+
+  it("keepState (--ausblenden): zurückgestellte und Klärfälle wie im echten Lauf, Anbieter unbekannt", async () => {
+    const d = tempData();
+    mkdirSync(join(d.dataDir, "discover"));
+    const held = addKlaerfall(
+      postpone(emptyState("nuernberg"), find("Krabbelzwerge Gostenhof", SITE), "kein Ertrag", TODAY),
+      find("Offener Klärfall", "https://klaer.example.net/"),
+      "Netz",
+      "kandidat",
+      TODAY,
+    );
+    writeFileSync(join(d.dataDir, "discover", "nuernberg.json"), JSON.stringify(held));
+    const fakes = {
+      search: kandidaten({ name: "Krabbelzwerge Gostenhof", url: SITE }),
+      assess: { [SITE]: assessOk("Krabbelzwerge Gostenhof") },
+    };
+    const ids = ["turnverein-beispiel"];
+    const kept = await run(d, fakes, { eval: { ids, keepState: true } });
+    expect(kept.regions[0]?.adopted).toEqual([]);
+    // zwei Funde: die Websuche und der offene Klärfall
+    expect(kept.regions[0]?.finds).toBe(2);
+    const report = renderDiscoverReport(kept);
+    expect(report).toContain("## Trockenlauf: ausgeblendete Anbieter (0 von 1 wiedergefunden");
+    expect(report).not.toContain("evals/results.md");
+    expect(kept.hidden?.outcomes.map((o) => [o.id, o.ergebnis])).toEqual([["turnverein-beispiel", "nicht gefunden"]]);
+    const fresh = await run(d, fakes, { eval: { ids } });
+    expect(fresh.regions[0]?.adopted.map((a) => a.id)).toEqual(["krabbelzwerge-gostenhof"]);
   });
 
   it("--eval nur im Trockenlauf und nur mit Anbietern der Regionen", async () => {

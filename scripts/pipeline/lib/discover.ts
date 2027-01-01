@@ -737,6 +737,8 @@ export interface HiddenEval {
   extra: Array<Adopted & { urteil?: Urteile[string] }>;
   /** zweite Aufnahme eines schon zugeordneten Anbieters: zählt als falsch (Ziel 3) */
   doppelt: Adopted[];
+  /** `--ausblenden`: eigene Auswahl, Zustand wie echt; nicht mit den Evals vergleichbar, also ohne Zeile für results.md */
+  keepState?: true;
 }
 
 /**
@@ -1044,11 +1046,10 @@ function hiddenSection(r: DiscoverReport, h: HiddenEval): string[] {
   const urteil = (u: string) => h.extra.filter((a) => a.urteil?.urteil === u);
   const falschUrteil = [...urteil("falsch"), ...urteil("dublette")];
   const unbeurteilt = h.extra.filter((a) => !a.urteil);
-  const klaer = r.regions.flatMap((x) => x.klaerfaelle);
   const quellen = quellenZahlen(h.outcomes);
   const pct = (x: number | undefined) => (x === undefined ? "–" : `${Math.round(x * 100)} %`);
   return [
-    `## Eval: ausgeblendete Anbieter (${back} von ${h.outcomes.length} wiedergefunden, ${found} gefunden)`,
+    `## ${h.keepState ? "Trockenlauf" : "Eval"}: ausgeblendete Anbieter (${back} von ${h.outcomes.length} wiedergefunden, ${found} gefunden)`,
     "",
     `Lauf gültig: ${validity(r)}${r.modelle ? `; Modelle: ${r.modelle}` : ""}`,
     "",
@@ -1079,29 +1080,31 @@ function hiddenSection(r: DiscoverReport, h: HiddenEval): string[] {
       `${falschUrteil.length} nach Urteil), ${unbeurteilt.length} unbeurteilt` +
       (unbeurteilt.length > 0 ? " – Urteil je URL in evals/discover-urteile.json" : ""),
     "",
-    "Zeile für `evals/results.md`:",
-    "",
-    "```",
-    resultsRow({
-      date: r.date,
-      modelle: r.modelle ?? "–",
-      gueltig: validity(r) === "ja",
-      kennzahlen: k,
-      quellen,
-      klaerfaelle: klaer.length,
-      dubletten: klaer.filter((x) => x.dublette).length,
-      falsch: h.doppelt.length + falschUrteil.length,
-      unbeurteilt: unbeurteilt.length,
-      neu: urteil("passend").map((a) => a.id),
-      aufrufe: r.calls.length,
-      kostenUsd: summarizeCosts(r.calls, { cached: 0 }).total.costUsd,
-      dauerMin: Math.round(r.durationMs / 60_000),
-      jeAnbieter: h.outcomes
-        .map((o) => `${o.id} ${o.ergebnis}${o.grund ? ` (${o.grund.replace(/\s+/g, " ").slice(0, 80)})` : ""}`)
-        .join("; "),
-    }),
-    "```",
+    ...(h.keepState ? [] : ["Zeile für `evals/results.md`:", "", "```", evalRow(r, h, k), "```"]),
   ];
+}
+/** Zeile für `evals/results.md` */
+function evalRow(r: DiscoverReport, h: HiddenEval, k: ReturnType<typeof kennzahlen>): string {
+  const urteil = (u: string) => h.extra.filter((a) => a.urteil?.urteil === u);
+  const klaer = r.regions.flatMap((x) => x.klaerfaelle);
+  return resultsRow({
+    date: r.date,
+    modelle: r.modelle ?? "–",
+    gueltig: validity(r) === "ja",
+    kennzahlen: k,
+    quellen: quellenZahlen(h.outcomes),
+    klaerfaelle: klaer.length,
+    dubletten: klaer.filter((x) => x.dublette).length,
+    falsch: h.doppelt.length + urteil("falsch").length + urteil("dublette").length,
+    unbeurteilt: h.extra.filter((a) => !a.urteil).length,
+    neu: urteil("passend").map((a) => a.id),
+    aufrufe: r.calls.length,
+    kostenUsd: summarizeCosts(r.calls, { cached: 0 }).total.costUsd,
+    dauerMin: Math.round(r.durationMs / 60_000),
+    jeAnbieter: h.outcomes
+      .map((o) => `${o.id} ${o.ergebnis}${o.grund ? ` (${o.grund.replace(/\s+/g, " ").slice(0, 80)})` : ""}`)
+      .join("; "),
+  });
 }
 
 const NEW_PROVIDER_SUBJECT = /^data: neuer Anbieter (\S+) \((\S+)\)$/;
