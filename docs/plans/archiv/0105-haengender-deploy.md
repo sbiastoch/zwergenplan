@@ -1,6 +1,6 @@
 # Plan 0105: Ein hängender Deploy hält nicht alles auf
 
-Status: in Umsetzung
+Status: abgeschlossen, live seit 759b3a9 (2027-01-01)
 
 ## Anlass
 
@@ -74,6 +74,7 @@ Verworfen:
 **Ergebnis 2027-01-01:**
 - Zu 1: Das Skript nannte 53083628371 als hängend und hätte mit `spur=53083628371` gestartet. „Schon überholt?“ gegen die echte API: ein Commit vor dem Live-Stand → überholt, der Live-Stand selbst und neuere → nicht.
 - Zu 2: Lauf 53090157674 fuhr in der Spur die volle Suite und lieferte um 04:57 UTC `759b3a9` aus, während der hängende weiter auf `waiting` stand. Alle vierzehn neuen Angebote stehen auf der Live-Seite.
+- Zu 3: Der Nachtlauf 53090232066 startete die CI über das Skript in derselben Spur (53092386526); `1dc6c7f` ist live, ohne Zutun und neben dem weiter hängenden Lauf.
 
 ## Risiken und Rückweg
 
