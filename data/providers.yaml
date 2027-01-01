@@ -4315,6 +4315,21 @@
     - url: https://www.mamamacht.de/kurse-f%C3%BCr-kinder/krabbelgruppe/
       kind: html
       use: info
+    - url: https://kikudoo.com/mama-macht-1/courses/EaygpE
+      kind: html
+      render: browser
+      use: termine
+      auto: 2027-01-01
+    - url: https://kikudoo.com/mama-macht-1/courses/Qo83oW
+      kind: html
+      render: browser
+      use: termine
+      auto: 2027-01-01
+    - url: https://kikudoo.com/mama-macht-1/courses/QXyVbW
+      kind: html
+      render: browser
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: ja
     how: Kikudoo zeigt 'Place Left' bzw. 'Places Left' je Kurs; Kurse ohne Zusatz und 'Flex'-Einträge sind Interessentenlisten
