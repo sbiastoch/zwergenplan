@@ -3,12 +3,12 @@ import type { MergedAnbieter } from "../../../src/domain/found-venues.ts";
 import { haversineMeters } from "../../../src/domain/geo.ts";
 import type { Anbieter, Offer, Provider } from "../../../src/domain/schema.ts";
 import { berlinIsoDate } from "../../../src/domain/time.ts";
-import type { AdmissionInput, ShownOffer } from "./admission.ts";
+import type { AdmissionInput, ShownOffer, Twin } from "./admission.ts";
 import { viewOf } from "./quality-stand.ts";
 import type { RawEvent, UnitState } from "./raw.ts";
 import { sameCoreTitle } from "./similar.ts";
 import { sessionsOf, type VerdictWindow } from "./verdicts.ts";
-import { asRead } from "./wording.ts";
+import { asRead, type ReadOffer } from "./wording.ts";
 
 type Venue = MergedAnbieter["venues"][number];
 
@@ -27,33 +27,32 @@ export function neighborIds(provider: Anbieter, catalog: readonly Provider[]): S
 }
 
 /**
- * Derselbe Kurs bei anderen Anbietern? Gleicher Kerntitel und ein gleicher Beginn, außer beide Orte haben eine Lage und
- * liegen auseinander. Bieten zwei Häuser einen Kurs gemeinsam an, stünde er sonst doppelt in der App. Ob es derselbe
- * ist, entscheidet der Richter (Plan 0101, Nachtrag 3)
+ * Derselbe Kurs bei anderen Anbietern? Gleicher gelesener Titel im Kern und ein gleicher Beginn, außer beide Orte haben
+ * eine Lage und liegen auseinander. Bieten zwei Häuser einen Kurs gemeinsam an, stünde er sonst doppelt in der App. Ob
+ * es derselbe ist, entscheidet der Richter (Plan 0101, Nachtrag 3)
  */
 export function twinsOf(o: {
   providerId: string;
-  events: readonly RawEvent[];
-  offers: readonly Offer[];
+  event: RawEvent;
+  offers: readonly ReadOffer[];
   /** samt gefundener Orte */
   venues: ReadonlyArray<Pick<Venue, "id" | "geo">>;
   window: VerdictWindow;
-}): Offer[] {
-  const geoOf = new Map(o.venues.map((v) => [v.id, v.geo]));
-  const isElsewhere = (a: string, b: string) => {
-    const [from, to] = [geoOf.get(a), geoOf.get(b)];
-    return from !== undefined && to !== undefined && haversineMeters(from, to) > NEIGHBOR_RADIUS_M;
+}): ReadOffer[] {
+  const { event } = o;
+  const geoOf = (id: string) => o.venues.find((v) => v.id === id)?.geo;
+  const here = geoOf(event.venueId);
+  const isElsewhere = (x: ReadOffer) => {
+    const there = geoOf(x.venueId);
+    return here !== undefined && there !== undefined && haversineMeters(here, there) > NEIGHBOR_RADIUS_M;
   };
-  const read = o.events.map((e) => ({ ...e, starts: new Set(sessionsOf(e, o.window).map((s) => s.start)) }));
+  const starts = new Set(sessionsOf(event, o.window).map((s) => s.start));
   return o.offers.filter(
     (x) =>
       x.providerId !== o.providerId &&
-      read.some(
-        (e) =>
-          sameCoreTitle(e.title, x.title) &&
-          x.sessions.some((s) => e.starts.has(s.start)) &&
-          !isElsewhere(e.venueId, x.venueId),
-      ),
+      x.sessions.some((s) => starts.has(s.start)) &&
+      sameCoreTitle(event.title, x.title) &&
+      !isElsewhere(x),
   );
 }
 
@@ -88,9 +87,9 @@ export function admissionInputOf(o: {
   /** Angebote der Nachbarn (`neighborIds`) */
   neighbors: readonly Offer[];
   /** was die App von den übrigen Anbietern des Netzes zeigt */
-  others?: readonly Offer[] | undefined;
+  others: readonly Offer[];
   /** Events, die schon in der App stehen: Wer zuerst da war, weicht keinem Zwilling */
-  shown?: readonly number[] | undefined;
+  shown: ReadonlySet<number>;
   /** Katalog samt gefundener Orte */
   venues: ReadonlyArray<Pick<Venue, "id" | "name" | "address" | "geo">>;
   /** Text der Seite, wie der Leser ihn sah */
@@ -113,14 +112,15 @@ export function admissionInputOf(o: {
         { title, summary, format, age, place: places.get(e.venueId) ?? e.venueId, sessions: sessionsOf(e, o.window) },
       ];
     });
-  const twins = twinsOf({
-    providerId: o.provider.id,
-    events: o.indexes.flatMap((i) => (o.shown?.includes(i) ? [] : (o.unit.events[i] ?? []))),
-    offers: o.others ?? [],
-    venues: o.venues,
-    window: o.window,
+  const ofOther = (x: Offer): Twin => ({ ...shownOffer(x, today, places), id: x.id, provider: x.providerId });
+  const others = o.others.map(asRead);
+  const search = { providerId: o.provider.id, offers: others, venues: o.venues, window: o.window };
+  const candidates = o.indexes.flatMap((i) => {
+    const event = o.unit.events[i];
+    const twins = event && !o.shown.has(i) ? twinsOf({ ...search, event }).map(ofOther) : [];
+    return eventsAt([i]).map((e) => ({ ...e, lines: view?.at[i], ...(twins.length > 0 ? { twins } : {}) }));
   });
-  const ofOther = (x: Offer) => ({ ...shownOffer(x, today, places), provider: x.providerId });
+  const isTwin = (x: Offer) => candidates.some((c) => c.twins?.some((t) => t.id === x.id));
   return {
     providerId: o.provider.id,
     unit: o.unitId,
@@ -128,10 +128,9 @@ export function admissionInputOf(o: {
     today,
     places: o.provider.venues.map(placeText),
     hints: termineHints(o.provider),
-    candidates: o.indexes.flatMap((i) => eventsAt([i]).map((e) => ({ ...e, lines: view?.at[i] }))),
+    candidates,
     known: o.offers.map(asRead).map((x) => shownOffer(x, today, places)),
-    neighbors: o.neighbors.filter((x) => !twins.some((t) => t.id === x.id)).map(ofOther),
-    twins: twins.map(ofOther),
+    neighbors: o.neighbors.filter((x) => !isTwin(x)).map(ofOther),
     own: eventsAt(o.own ?? []),
     text: [o.text, o.details].filter(Boolean).join("\n"),
   };

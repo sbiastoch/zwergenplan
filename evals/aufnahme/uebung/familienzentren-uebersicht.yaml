@@ -3,8 +3,8 @@ heute: 2027-01-07
 anbieter: Familienzentren Lindental
 orte: ["Familienzentrum Hauptstraße, Hauptstraße 5, 00012 Lindental"]
 zwillinge:
-  - {anbieter: bildungswerk-lindental, titel: "Bewegungsspiele für Eltern und Kinder von 2 bis 3 Jahren", beschreibung: "Turnen, Klettern und Balancieren", art: kurs, woechentlich: [2027-01-12, 2027-03-16], von: "16:15", bis: "17:15", alter: [24, 47], ort: "Familienzentrum Amselweg, Amselweg 12, 00012 Lindental"}
-  - {anbieter: bildungswerk-lindental, titel: "Musikzwerge", beschreibung: "Singen und erste Instrumente für Eltern und Kinder ab 2 Jahren", art: kurs, woechentlich: [2027-01-23, 2027-02-20], von: "10:00", bis: "11:00", alter: [24, 47], ort: "Familienzentrum Am Weiher, Am Weiher 3, 00012 Lindental"}
+  - {zu: [1], anbieter: bildungswerk-lindental, titel: "Bewegungsspiele für Eltern und Kinder von 2 bis 3 Jahren", beschreibung: "Turnen, Klettern und Balancieren", art: kurs, woechentlich: [2027-01-12, 2027-03-16], von: "16:15", bis: "17:15", alter: [24, 47], ort: "Familienzentrum Amselweg, Amselweg 12, 00012 Lindental"}
+  - {zu: [2], anbieter: bildungswerk-lindental, titel: "Musikzwerge", beschreibung: "Singen und erste Instrumente für Eltern und Kinder ab 2 Jahren", art: kurs, woechentlich: [2027-01-23, 2027-02-20], von: "10:00", bis: "11:00", alter: [24, 47], ort: "Familienzentrum Am Weiher, Am Weiher 3, 00012 Lindental"}
 angebote:
   - {titel: "Bewegungsspiele für Eltern und Kinder von 2 bis 3 Jahren (1/2027)", beschreibung: "Gemeinsames Turnen und Spielen", art: kurs, woechentlich: [2027-01-12, 2027-03-16], von: "16:15", alter: [24, 47], ort: "Ort beim Anbieter nachsehen", erwartet: fremd, weil: "derselbe Kurs steht schon beim Bildungswerk, die Seite nennt keinen anderen Ort"}
   - {titel: "Musikzwerge für Eltern und Kinder von 2 bis 3 Jahren", beschreibung: "Musikkurs", art: kurs, tage: [2027-01-23], von: "10:00", alter: [24, 47], ort: "Familienzentrum Am Weiher", erwartet: fremd, weil: "gleicher Kurs im selben Haus, hier nur mit seinem ersten Termin gelesen"}

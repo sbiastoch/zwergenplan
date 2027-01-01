@@ -189,7 +189,8 @@ describe("heavy.ts", () => {
 
   it("ignoriert die Gruppe SIGINT und SIGTERM: nach der Frist SIGKILL, danach ist die Gruppe leer (M2)", async () => {
     const dir = lockDir();
-    const h = holder(dir, 'trap "" INT TERM; sleep 30');
+    // ohne Wächter: Er räumte die Gruppe sonst auch dann ab, wenn `heavy.ts` selbst kein SIGKILL schickte
+    const h = holder(dir, 'trap "" INT TERM; sleep 30', { ZP_NO_WATCHDOG: "1" });
     await until(() => isHeld(dir));
     const pgid = pgidOf(dir);
     const exited = new Promise<number>((resolve) => h.on("exit", () => resolve(Date.now())));

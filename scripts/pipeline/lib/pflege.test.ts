@@ -34,6 +34,7 @@ import {
 } from "./pflege.ts";
 import { type ProviderRaw, RawEvent, type UnitState } from "./raw.ts";
 import { normalizeUrl } from "./url.ts";
+import { asRead } from "./wording.ts";
 
 const TODAY = "2026-10-06";
 const NOW = "2026-10-06T03:00:00+02:00";
@@ -258,8 +259,8 @@ describe("Stand, Nachbarn, Hinweise", () => {
     const seen = (e: RawEvent, here?: typeof far, there?: typeof far) =>
       twinsOf({
         providerId: P,
-        events: [{ ...e, venueId: "hier" }],
-        offers: [theirs, { ...theirs, id: "eigenes", providerId: P }],
+        event: { ...e, venueId: "hier" },
+        offers: [theirs, { ...theirs, id: "eigenes", providerId: P }].map(asRead),
         venues: [
           { id: "hier", ...(here ? { geo: here } : {}) },
           { id: theirs.venueId, ...(there ? { geo: there } : {}) },
@@ -337,9 +338,13 @@ describe("careParticipants (Plan 0101)", () => {
     expect(careParticipants(list, raws)).toEqual({ ids: [P], unread: [near.id] });
   });
 
-  it("eine leere oder gescheiterte Lesung zählt als gelesen, ein Zustand ohne Einheit nicht", () => {
+  it("eine leere Lesung zählt als gelesen, ein Zustand ohne Einheit und eine gestörte erste Nacht nicht", () => {
     const raws = { [P]: raw({ [A]: unit([]) }), [near.id]: raw({}) };
     expect(careParticipants(list, raws)).toEqual({ ids: [P], unread: [near.id] });
+    const { inputHash: _, ...failed } = unit([], { status: "fehler", reason: "HTTP 503" });
+    const broken = (klasse?: "dauerhaft") => ({ [P]: raw({ [A]: { ...failed, ...(klasse ? { klasse } : {}) } }) });
+    expect(careParticipants([familientreff], broken())).toEqual({ ids: [], unread: [P] });
+    expect(careParticipants([familientreff], broken("dauerhaft"))).toEqual({ ids: [P], unread: [] });
   });
 });
 

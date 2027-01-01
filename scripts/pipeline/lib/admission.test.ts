@@ -164,13 +164,20 @@ describe("Nachricht", () => {
     expect(text).not.toContain("2027-01-13");
   });
   it("nennt Zwillinge in einem eigenen Abschnitt; ohne sie bleibt die Nachricht, wie sie gemessen ist", () => {
-    const twins = [{ ...offer(), provider: "anderswo" }];
-    const text = admissionMessage(input({ twins }));
-    expect(text).toMatch(
-      /## Gleicher Titel und gleicher Beginn bei anderen Anbietern\n.*\n\{"nr":"Z1","anbieter":"anderswo"/,
+    const twin = { ...offer(), id: "anderswo", provider: "nebenan" };
+    const text = admissionMessage(input({ candidates: [offer(), { ...offer(), twins: [twin] }, offer()] }));
+    expect(text).toMatch(/## Gleicher Titel und gleicher Beginn bei anderen Anbietern\n.*\n\{"nr":"Z1","zu":\["A2"\],/);
+    const two = admissionMessage(input({ candidates: [1, 2].map(() => ({ ...offer(), twins: [twin] })) }));
+    expect(two).toContain('{"nr":"Z1","zu":["A1","A2"],"anbieter":"nebenan"');
+    expect(two).not.toContain('"Z2"');
+    const named = (gegen: string) =>
+      readAdmissions(input({ candidates: [{ ...offer(), twins: [twin] }] }), {
+        urteile: [{ nr: "A1", urteil: "fremd", gegen, grund: "gleicher Kurs" }],
+      })[0]?.twin;
+    expect([named("Z1"), named("Z2"), named("B1")]).toEqual(["anderswo", undefined, undefined]);
+    expect(admissionMessage(input({ candidates: [{ ...offer(), twins: [] }] }))).toBe(
+      admissionMessage(input({ candidates: [offer()] })),
     );
-    expect(admissionMessage(input({ twins: [] }))).toBe(admissionMessage(input()));
-    expect(admissionMessage(input())).not.toContain("Gleicher Titel");
   });
   it("kürzt sichtbar, behält Überschriften und glaubt keiner fehlenden Zeile", () => {
     const filler = Array.from({ length: 60 }, (_, i) => `Absatz ${i} ${"x".repeat(80)}`);

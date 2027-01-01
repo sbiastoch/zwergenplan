@@ -10,6 +10,7 @@ import type { Admission } from "../lib/admission.ts";
 import { admissionInputOf, neighborIds } from "../lib/admission-input.ts";
 import type { Ruling } from "../lib/appeal.ts";
 import { type BuildInput, buildFromState, nightlyWindow } from "../lib/build-offers.ts";
+import { disputedIn } from "../lib/disputed.ts";
 import type { CallRecord } from "../lib/extract.ts";
 import { type FetchedProvider, runLimited } from "../lib/fetch.ts";
 import { type ProviderRaw, type RawEvent, type UnitState, type Verdict, venuesFrom } from "../lib/raw.ts";
@@ -41,6 +42,8 @@ export interface Instances {
 export interface Decided {
   index: number;
   verdict: Verdict;
+  /** IDs gleicher Angebote bei anderen Anbietern, die der Richter dazu sah */
+  twins: readonly string[];
   first?: Admission;
   ruling?: Ruling;
 }
@@ -63,23 +66,34 @@ export async function decideUnit(o: {
 }): Promise<Decision> {
   const { instances, unit } = o;
   const inputFor = (indexes: readonly number[], admitted: readonly number[] = []) =>
-    admissionInputOf({ ...unit, indexes, shown: [...o.shown.keys()], own: [...(unit.own ?? []), ...admitted] });
+    admissionInputOf({
+      ...unit,
+      indexes,
+      shown: new Set(o.shown.keys()),
+      own: [...(unit.own ?? []), ...admitted],
+    });
   /** Endet nur die Zeit des Laufs, liegt es nicht an der Seite */
   const failure = () => (instances.signal.aborted ? "wartet" : "gescheitert");
   const firsts = new Map<number, Admission>();
+  const twins = new Map<number, string[]>();
   const fresh = o.due.filter((d) => d.why !== "nachpruefung").map((d) => d.index);
   const rechecked = o.due.filter((d) => d.why === "nachpruefung").map((d) => d.index);
   if (fresh.length > 0) {
     if (!instances.mayAdmit())
       return { kind: "fehlt", reason: "Richter nicht gelaufen (Bremse, Zeit oder Abbruch)", left: "wartet" };
     // Was nur nachgeprüft wird, gilt derweil weiter: Sonst käme eine zweite Fassung davon herein
-    const { outcome, calls } = await instances.admit(inputFor(fresh, rechecked), instances.signal);
+    const input = inputFor(fresh, rechecked);
+    const { outcome, calls } = await instances.admit(input, instances.signal);
     o.onCalls(calls);
     if (outcome.kind === "abort")
       return { kind: "fehlt", reason: `Abbruch (${outcome.abort})`, left: "wartet", abort: outcome.abort };
     if (outcome.kind !== "ok") return { kind: "fehlt", reason: outcome.reason, left: failure() };
     fresh.forEach((index, i) => {
       firsts.set(index, outcome.admissions[i] ?? { kind: "unklar", reason: "kein Urteil" });
+      twins.set(
+        index,
+        (input.candidates[i]?.twins ?? []).map((t) => t.id),
+      );
     });
   }
 
@@ -121,8 +135,15 @@ export async function decideUnit(o: {
       wasWithdrawn: isKnownWrong(index),
       today: unit.window.from,
       idOf: (known) => unit.offers[known]?.id,
+      twin: twins.get(index)?.[0],
     });
-    return { index, verdict, ...(first ? { first } : {}), ...(ruling ? { ruling } : {}) };
+    return {
+      index,
+      verdict,
+      twins: twins.get(index) ?? [],
+      ...(first ? { first } : {}),
+      ...(ruling ? { ruling } : {}),
+    };
   });
   return { kind: "ok", decided, ...(left ? { left } : {}), ...(abort ? { abort } : {}) };
 }
@@ -198,6 +219,34 @@ export interface AdmissionsResult {
 
 const CONCURRENCY = 3;
 
+/**
+ * Was die App heute Nacht vom ganzen Netz zeigt, für den Vergleich mit anderen Anbietern: der Build über den heutigen
+ * Stand und dazu, was der Richter seitdem aufnahm (`judged`). Strittige Angebote (ADR 0067) fehlen, sie können bald
+ * gehen. Steht bei einem Anbieter noch ein Urteil aus, zählt auch sein Vorstand
+ */
+function networkOf(o: AdmissionsOptions, work: ReadonlyArray<{ id: string; raw: ProviderRaw; isDue: boolean }>) {
+  const previous = o.previous?.offers ?? [];
+  const disputed = disputedIn(o.next);
+  const judged = new Map<string, readonly Offer[]>();
+  const waiting = new Set(work.flatMap((w) => (w.isDue ? [w.id] : [])));
+  const { catalog, today, freeDays, generatedAt, sources, resting } = o;
+  const raws = { ...o.next, ...Object.fromEntries(work.map((w) => [w.id, w.raw])) };
+  const build = { raws, catalog, previous: o.previous, today, freeDays, generatedAt, sources, resting };
+  // ohne fällige Urteile fragt niemand
+  const tonight = waiting.size > 0 ? buildFromState(build).file?.offers : undefined;
+  const base = tonight ? [...previous.filter((x) => waiting.has(x.providerId)), ...tonight] : previous;
+  const all = () => [...base, ...[...judged.values()].flat()];
+  return {
+    judged,
+    offers: (except: string): Offer[] => {
+      const others = all().filter((x) => x.providerId !== except && !disputed.has(x.id));
+      return [...new Map(others.map((x) => [x.id, x])).values()];
+    },
+    /** IDs der Vornacht und von heute */
+    ids: (): string[] => [...previous, ...all()].map((x) => x.id),
+  };
+}
+
 const admittedIn = (unit: UnitState | undefined) => eventsIn(unit).some(isAdmitted);
 
 export async function runAdmissions(o: AdmissionsOptions): Promise<AdmissionsResult> {
@@ -213,8 +262,6 @@ export async function runAdmissions(o: AdmissionsOptions): Promise<AdmissionsRes
     mayAppeal: () => o.mayAppeal(out.calls),
   };
   const isFuture = (x: Offer) => x.sessions.some((s) => berlinIsoDate(s.start) >= o.today);
-  /** was dieser Lauf je Anbieter neu aufnahm: Der Vorstand kennt es noch nicht */
-  const tonight = new Map<string, readonly Offer[]>();
 
   const inputFor = (provider: string, unit: string) => {
     const input = o.isCurrent(provider, unit) ? o.inputs[provider]?.units.find((u) => u.id === unit) : undefined;
@@ -271,6 +318,10 @@ export async function runAdmissions(o: AdmissionsOptions): Promise<AdmissionsRes
   };
   const order = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
   work.sort((a, b) => rank(a) - rank(b) || order(turn(a), turn(b)));
+  const network = networkOf(
+    o,
+    work.map(({ provider, raw, due }) => ({ id: provider.id, raw, isDue: due.length > 0 })),
+  );
 
   await runLimited(
     work,
@@ -318,7 +369,7 @@ export async function runAdmissions(o: AdmissionsOptions): Promise<AdmissionsRes
         const due = dueEvents({
           events: state.events,
           offers,
-          present: new Set([...old.keys(), ...stock.ids]),
+          present: new Set([...network.ids(), ...stock.ids]),
           window,
           isUnseen: (e) => o.isUnseen(id, unitId, e),
         });
@@ -393,7 +444,7 @@ export async function runAdmissions(o: AdmissionsOptions): Promise<AdmissionsRes
             unit: state,
             offers,
             neighbors: (o.previous?.offers ?? []).filter((x) => near.has(x.providerId) && isFuture(x)),
-            others: [...(o.previous?.offers ?? []), ...[...tonight.values()].flat()].filter(isFuture),
+            others: network.offers(id).filter((x) => isFuture(x) && !out.withdrawn.has(x.id)),
             venues,
             text: input.text,
             details: input.detailText,
@@ -423,10 +474,7 @@ export async function runAdmissions(o: AdmissionsOptions): Promise<AdmissionsRes
         );
         const built = build({ ...raw, units }, { [unitId]: withVerdicts(state, decision.decided) });
         const after = built.ids;
-        tonight.set(
-          id,
-          built.offers.filter((x) => !old.has(x.id)),
-        );
+        network.judged.set(id, built.offers);
         /** Bleibt ein Angebot mit seinen übrigen Wochentagen stehen, ist es nicht zurückgenommen */
         const decided = decision.decided.map((d): Decided => {
           if (!d.verdict.ids) return d;
@@ -490,6 +538,7 @@ export async function runAdmissions(o: AdmissionsOptions): Promise<AdmissionsRes
           const was = before?.units[unitId];
           if (was && admittedIn(was)) units[unitId] = was;
         }
+        network.judged.delete(id);
         const note = `Aufnahme: ${e instanceof Error ? e.message : String(e)}`;
         out.entries.push({ provider: id, unit: "", note });
       }
