@@ -7,7 +7,7 @@ on:
   workflow_call:
     inputs:
       netz: { type: string, required: true }
-      modus: { type: string, required: true } # trocken | live
+      modus: { type: string, required: true } # trocken | live | vergleich
       # beim Zeitplan leer, dann gelten die Standards der Pipeline
       max_calls: { type: string, default: "" }
       max_tokens: { type: string, default: "" }
@@ -80,7 +80,7 @@ jobs:
     name: Nachtlauf (${{ inputs.modus }})
     needs: messung
     # ein Fehler bei der Messung hält die Nacht nicht auf
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && inputs.modus != 'vergleich' }}
     runs-on: ubuntu-latest
     # beim Zeitplan sind die Eingaben leer, dann gilt 170 (Plan 0048, E7)
     timeout-minutes: ${{ fromJSON(inputs.timeout || '170') }}
@@ -341,7 +341,7 @@ jobs:
   ampel:
     name: Ampel
     needs: [nachtlauf, veroeffentlichen]
-    if: always()
+    if: always() && inputs.modus != 'vergleich'
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
@@ -357,3 +357,108 @@ jobs:
           [[ "$LAUF" != success ]] && rot=1
           [[ "$MODUS" == live && "$PUSH" != success ]] && rot=1
           exit "$rot"
+
+  # ── vergleich (Plan 0104, E11): Was liest der neue Abruf-Code anders als der von main? ─────────────────────────
+  # Der Mitschnitt gibt beiden dieselben Antworten und fragt jeden Host nur einmal. Er und beide Abrufe enthalten Seiten
+  # Dritter: Sie liegen in RUNNER_TEMP und kommen in kein Artefakt.
+  vergleich:
+    name: Abrufvergleich
+    if: inputs.modus == 'vergleich'
+    runs-on: ubuntu-latest
+    # zwei Abrufe und ein Schattenlauf; nach 360 Minuten beendet GitHub jeden Job
+    timeout-minutes: 350
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          # auch origin/main
+          fetch-depth: 0
+      # Vor dem ersten Abruf: Ohne Mitschnitt sähe main andere Antworten, und der Vergleich sagte nichts über den Code
+      - name: Kennt main den Vergleich?
+        run: |
+          git grep -qF 'mitschnitt: {' origin/main -- scripts/pipeline/cli.ts || { echo "::error::main kennt den Mitschnitt noch nicht. Der Vergleich geht erst, wenn Plan 0104, Stufe 5 auf main ist"; exit 1; }
+          git merge-base --is-ancestor origin/main HEAD || echo "::warning::Der Branch baut nicht auf dem neuesten main auf. Was main seitdem änderte, steht mit im Vergleich"
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Playwright-Chromium (render browser)
+        timeout-minutes: 9
+        run: .github/install-browsers.sh chromium
+      - name: pdftotext (poppler-utils)
+        timeout-minutes: 3
+        run: sudo apt-get install -y --no-install-recommends poppler-utils
+      - name: Abruf mit dem neuen Code
+        env:
+          NETZ: ${{ inputs.netz }}
+          ONLY: ${{ inputs.only }}
+        run: |
+          [[ "$NETZ" =~ ^[a-z]+$ ]] || { echo "::error::netz enthält unerlaubte Zeichen"; exit 1; }
+          [[ "$ONLY" =~ ^[a-z0-9,-]*$ ]] || { echo "::error::only enthält unerlaubte Zeichen"; exit 1; }
+          args=(--netz "$NETZ")
+          [[ -n "$ONLY" ]] && args+=(--only "$ONLY")
+          pnpm pipeline fetch "${args[@]}" --details --mitschnitt "$RUNNER_TEMP/mitschnitt" --out "$RUNNER_TEMP/neu"
+      # eigene Pakete und eigener Browser: Auch ein Update von beiden kann den Text ändern
+      - name: main in einem zweiten Arbeitsbaum
+        timeout-minutes: 15
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/main" origin/main
+          cd "$RUNNER_TEMP/main"
+          pnpm install --frozen-lockfile
+          .github/install-browsers.sh chromium
+      - name: Derselbe Abruf mit dem Code von main
+        env:
+          NETZ: ${{ inputs.netz }}
+          ONLY: ${{ inputs.only }}
+        run: |
+          cd "$RUNNER_TEMP/main"
+          args=(--netz "$NETZ")
+          [[ -n "$ONLY" ]] && args+=(--only "$ONLY")
+          pnpm pipeline fetch "${args[@]}" --details --mitschnitt "$RUNNER_TEMP/mitschnitt" --out "$RUNNER_TEMP/alt"
+      - name: Vergleich
+        id: vergleich
+        run: pnpm pipeline abruf-vergleich "$RUNNER_TEMP/alt" "$RUNNER_TEMP/neu" --out runs/abruf-vergleich
+      # ── Schattenlauf nur für das, was sich änderte; ist alles gleich, entfällt er ──
+      - name: claude-code CLI (gepinnt)
+        if: steps.vergleich.outputs.only != ''
+        run: npm i -g "@anthropic-ai/claude-code@${CLI_VERSION}"
+      - name: Schattenlauf der geänderten Anbieter
+        id: nightly
+        if: steps.vergleich.outputs.only != ''
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          MAX_CALLS: ${{ inputs.max_calls }}
+          MAX_TOKENS: ${{ inputs.max_tokens }}
+          RUN_BUDGET_MIN: ${{ inputs.budget_min }}
+          NETZ: ${{ inputs.netz }}
+          ONLY: ${{ steps.vergleich.outputs.only }}
+          NEU_LESEN: ${{ steps.vergleich.outputs.neu_lesen }}
+        run: |
+          args=(--only "$ONLY")
+          [[ -n "$NEU_LESEN" ]] && args+=(--neu-lesen "$NEU_LESEN")
+          pnpm pipeline nightly --netz "$NETZ" --dry-run --mitschnitt "$RUNNER_TEMP/mitschnitt" "${args[@]}"
+      - name: Bericht des Schattenlaufs
+        if: ${{ !cancelled() && steps.vergleich.outputs.only != '' }}
+        env:
+          RUN_DIR: ${{ steps.nightly.outputs.run_dir }}
+        run: pnpm pipeline status "$RUN_DIR" --report-only
+      # Nicht die Ampel: Sie wird auch rot, wenn die Website hinter main liegt
+      - name: Schattenlauf vollständig?
+        if: steps.vergleich.outputs.only != ''
+        env:
+          RUN_DIR: ${{ steps.nightly.outputs.run_dir }}
+        run: |
+          jq -e '.abort == null and .brake == null and .budgetHit == false and .build.written != null' "$RUN_DIR/nightly.json" > /dev/null \
+            || { echo "::error::Der Schattenlauf endete vorzeitig (Limit, Bremse, Zeitbudget oder Build). Über die übrigen Anbieter sagt er nichts"; exit 1; }
+      - name: Berichte sichern
+        if: always()
+        timeout-minutes: 5
+        uses: actions/upload-artifact@v4
+        with:
+          name: vergleich-${{ github.run_id }}-${{ inputs.netz }}
+          path: runs/
+          retention-days: 14

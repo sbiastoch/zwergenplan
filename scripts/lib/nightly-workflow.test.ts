@@ -514,7 +514,10 @@ describe("nightly-netz.yml: letzte Messung der CI", () => {
     // Der Job läuft für jedes Netz: Nach einem übersprungenen ließe GitHub auch `veroeffentlichen` aus
     expect(messung?.if).toBe("inputs.netz == 'vgn'");
     expect(job?.if).toBeUndefined();
-    expect(nachtlauf).toMatchObject({ needs: "messung", if: "${{ !cancelled() }}" });
+    expect(nachtlauf).toMatchObject({
+      needs: "messung",
+      if: "${{ !cancelled() && inputs.modus != 'vergleich' }}",
+    });
     expect(netz.jobs["veroeffentlichen"]?.if).toBe(
       "${{ !cancelled() && inputs.modus == 'live' && needs.nachtlauf.result == 'success' }}",
     );
@@ -624,5 +627,169 @@ jq -r "$4" "$datei"
     expect(r.output).toBe("");
     // gefragt hat der Schritt trotzdem
     expect(r.log[0]).toContain("/workflows/ci.yml/runs?");
+  });
+});
+
+describe("Modus vergleich (Plan 0104, E11)", () => {
+  const job = netz.jobs["vergleich"];
+  const steps = job?.steps ?? [];
+  const indexOf = (name: string) => steps.findIndex((s) => s.name === name);
+  const scriptOf = (name: string) => steps[indexOf(name)]?.run ?? "exit 9";
+  const dirs: string[] = [];
+  afterEach(() => {
+    for (const d of dirs.splice(0)) rmSync(d, { recursive: true, force: true });
+  });
+
+  /** Führt einen Schritt aus; `pnpm` schreibt nur mit, wo und womit es gestartet wurde */
+  function run(script: string, env: Record<string, string> = {}, cwd?: string) {
+    const dir = mkdtempSync(join(tmpdir(), "zp-vergleich-"));
+    dirs.push(dir);
+    mkdirSync(join(dir, "main"));
+    writeFileSync(join(dir, "pnpm"), '#!/usr/bin/env bash\necho "$(basename "$PWD"): $*" >> "$SIM/log"\n');
+    chmodSync(join(dir, "pnpm"), 0o755);
+    writeFileSync(join(dir, "log"), "");
+    const r = spawnSync("bash", ["-e", "-c", script], {
+      cwd: cwd ?? dir,
+      encoding: "utf8",
+      env: { ...withoutGitEnv(), PATH: `${dir}:${process.env["PATH"] ?? ""}`, SIM: dir, RUNNER_TEMP: dir, ...env },
+    });
+    const calls = readFileSync(join(dir, "log"), "utf8")
+      .replaceAll(dir, "TEMP")
+      .replaceAll(/^zp-\S+:/gm, "branch:");
+    return { ok: r.status === 0, text: r.stdout, calls: calls.trim().split("\n") };
+  }
+
+  const modus = (env: Record<string, string>) =>
+    run(workflow.jobs["modus"]?.steps.find((s) => s.id === "m")?.run ?? "exit 9", {
+      EVENT: "workflow_dispatch",
+      REF: "refs/heads/abruf",
+      INPUT_MODUS: "vergleich",
+      GITHUB_OUTPUT: "/dev/null",
+      GITHUB_STEP_SUMMARY: "/dev/null",
+      ...env,
+    });
+
+  it("geht von Hand auf jedem Branch; was neu gelesen wird, bestimmt der Vergleich", () => {
+    expect(workflow.on.workflow_dispatch.inputs["modus"]?.options).toContain("vergleich");
+    expect(workflow.jobs["netze"]?.if).toContain("needs.modus.outputs.modus == 'vergleich'");
+    expect(modus({}).ok).toBe(true);
+    expect(modus({ NETZ: "vrr" }).ok).toBe(true);
+    expect(modus({ NEU_LESEN: "alle" }).text).toContain("neu_lesen bestimmt der Vergleich selbst");
+    expect(modus({ INPUT_MODUS: "trocken", NEU_LESEN: "alle" }).ok).toBe(true);
+    expect(modus({ STAND: "5" }).text).toContain("nur im Trockenlauf");
+  });
+
+  it("läuft allein: kein Nachtlauf, kein Push, kein Wächter, keine Ampel", () => {
+    expect(job?.if).toBe("inputs.modus == 'vergleich'");
+    expect(nachtlauf?.if).toContain("inputs.modus != 'vergleich'");
+    expect(netz.jobs["ampel"]?.if).toBe("always() && inputs.modus != 'vergleich'");
+    for (const other of ["veroeffentlichen", "waechter"])
+      expect(netz.jobs[other]?.if).toContain("inputs.modus == 'live'");
+  });
+
+  it("nur Leserecht, und das Token des Modells sieht allein der Schattenlauf", () => {
+    expect(job?.permissions).toEqual({ contents: "read" });
+    const secret = steps.filter((s) => JSON.stringify(s).includes("secrets."));
+    expect(secret.map((s) => s.name)).toEqual(["Schattenlauf der geänderten Anbieter"]);
+    expect(steps[0]).toMatchObject({ with: { "persist-credentials": false, "fetch-depth": 0 } });
+  });
+
+  it("Mitschnitt und Abrufe bleiben im Runner: Ins Artefakt kommt nur runs/", () => {
+    const uploads = steps.filter((s) => /upload-artifact|cache/.test(s.uses ?? ""));
+    expect(uploads.map((s) => s.with?.["path"])).toEqual(["runs/"]);
+    const code = steps.map((s) => s.run ?? "").join("\n");
+    expect(code.match(/--mitschnitt \S+/g)).toEqual(Array(3).fill('--mitschnitt "$RUNNER_TEMP/mitschnitt"'));
+    for (const out of code.match(/--out \S+/g) ?? [])
+      expect(['--out "$RUNNER_TEMP/neu"', '--out "$RUNNER_TEMP/alt"', "--out runs/abruf-vergleich"]).toContain(out);
+  });
+
+  it("kennt main den Mitschnitt noch nicht, endet der Job mit klarer Meldung, bevor er etwas abruft", () => {
+    const script = scriptOf("Kennt main den Vergleich?");
+    expect(indexOf("Kennt main den Vergleich?")).toBe(1);
+    const cli = readFileSync(new URL("../pipeline/cli.ts", import.meta.url), "utf8");
+    const repo = tempRepo("zp-main-");
+    try {
+      mkdirSync(join(repo.dir, "scripts/pipeline"), { recursive: true });
+      const commit = (text: string) => {
+        writeFileSync(join(repo.dir, "scripts/pipeline/cli.ts"), text);
+        repo.git("add", "-A");
+        repo.git("commit", "-qm", "Stand");
+        return repo.git("rev-parse", "HEAD").trim();
+      };
+      const main = (sha: string) => repo.git("update-ref", "refs/remotes/origin/main", sha);
+      main(commit(cli.replaceAll("mitschnitt", "anders")));
+      // Der Branch kennt ihn schon, es zählt main
+      const known = commit(cli);
+      const before = run(script, {}, repo.dir);
+      expect(before).toMatchObject({ ok: false, text: expect.stringContaining("::error::main kennt") });
+      main(known);
+      expect(run(script, {}, repo.dir)).toMatchObject({ ok: true, text: "" });
+      // Der Branch liegt hinter main: Auch dessen Änderungen sähen aus wie die des Branches
+      main(commit(`${cli}\n`));
+      repo.git("checkout", "-q", known);
+      expect(run(script, {}, repo.dir)).toMatchObject({ ok: true, text: expect.stringContaining("::warning::") });
+    } finally {
+      repo.remove();
+    }
+  });
+
+  it("erst der Branch, dann main in seinem eigenen Arbeitsbaum, beide mit demselben Mitschnitt", () => {
+    const [now, tree, old, compare] = [
+      "Abruf mit dem neuen Code",
+      "main in einem zweiten Arbeitsbaum",
+      "Derselbe Abruf mit dem Code von main",
+      "Vergleich",
+    ];
+    const order = [now, tree, old, compare].map(indexOf);
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+    expect(order[0]).toBeGreaterThan(0);
+    expect(scriptOf(tree)).toContain('git worktree add --detach "$RUNNER_TEMP/main" origin/main');
+    expect(scriptOf(tree)).toContain("pnpm install --frozen-lockfile");
+    const env = { NETZ: "vrr", ONLY: "" };
+    const tape = "--details --mitschnitt TEMP/mitschnitt";
+    expect(run(scriptOf(now), env).calls).toEqual([`branch: pipeline fetch --netz vrr ${tape} --out TEMP/neu`]);
+    expect(run(scriptOf(old), { ...env, ONLY: "a,b" }).calls).toEqual([
+      `main: pipeline fetch --netz vrr --only a,b ${tape} --out TEMP/alt`,
+    ]);
+    expect(run(scriptOf(now), { NETZ: "vrr", ONLY: "a;b" }).text).toContain("only enthält unerlaubte Zeichen");
+    expect(run(scriptOf(compare)).calls).toEqual([
+      "branch: pipeline abruf-vergleich TEMP/alt TEMP/neu --out runs/abruf-vergleich",
+    ]);
+    expect(steps[indexOf(compare)]?.id).toBe("vergleich");
+  });
+
+  it("der Schattenlauf läuft nur für die geänderten Anbieter, trocken und mit demselben Mitschnitt", () => {
+    const name = "Schattenlauf der geänderten Anbieter";
+    const shadow = steps[indexOf(name)];
+    expect(shadow?.env).toMatchObject({
+      ONLY: "${{ steps.vergleich.outputs.only }}",
+      NEU_LESEN: "${{ steps.vergleich.outputs.neu_lesen }}",
+      MAX_CALLS: "${{ inputs.max_calls }}",
+      MAX_TOKENS: "${{ inputs.max_tokens }}",
+      RUN_BUDGET_MIN: "${{ inputs.budget_min }}",
+    });
+    // Ist alles gleich, braucht es weder Modell noch CLI
+    for (const s of ["claude-code CLI (gepinnt)", name, "Bericht des Schattenlaufs", "Schattenlauf vollständig?"])
+      expect(
+        steps.find((x) => x.name === s && x.if?.includes("steps.vergleich.outputs.only != ''")),
+        s,
+      ).toBeDefined();
+    const base = "branch: pipeline nightly --netz vgn --dry-run --mitschnitt TEMP/mitschnitt --only a,b";
+    expect(run(scriptOf(name), { NETZ: "vgn", ONLY: "a,b", NEU_LESEN: "b" }).calls).toEqual([`${base} --neu-lesen b`]);
+    expect(run(scriptOf(name), { NETZ: "vgn", ONLY: "a,b", NEU_LESEN: "" }).calls).toEqual([base]);
+  });
+
+  it("ein halber Schattenlauf ist rot", () => {
+    const whole = { budgetHit: false, build: { written: "runs/2027-01-04/offers.json", errors: [] } };
+    const check = (report: object | undefined) => {
+      const dir = mkdtempSync(join(tmpdir(), "zp-schatten-"));
+      dirs.push(dir);
+      if (report) writeFileSync(join(dir, "nightly.json"), JSON.stringify(report));
+      return run(scriptOf("Schattenlauf vollständig?"), { RUN_DIR: dir }).ok;
+    };
+    expect(check(whole)).toBe(true);
+    for (const over of [{ abort: "limit" }, { brake: "tokens" }, { budgetHit: true }, { build: { errors: ["x"] } }])
+      expect(check({ ...whole, ...over }), JSON.stringify(over)).toBe(false);
+    expect(check(undefined)).toBe(false);
   });
 });

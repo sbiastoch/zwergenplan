@@ -1,4 +1,4 @@
-# Nachtlauf (Plan 0032, E6). Drei Modi, Schalter für den Zeitplan ist die Repo-Variable NACHTLAUF_MODUS (leer = messen):
+# Nachtlauf (Plan 0032, E6). Vier Modi, Schalter für den Zeitplan ist die Repo-Variable NACHTLAUF_MODUS (leer = messen):
 #
 #   messen   Stufe 1 / S1.2: NUR Messung – Abruf aller Eingaben nach Katalog, normalisiert und gehasht
 #            (`pnpm pipeline fetch`), Vergleich mit der Vornacht. Kein Modell, kein Schreiben nach data/, kein Push.
@@ -7,8 +7,11 @@
 #   live     S3.4: wie trocken, danach `pipeline publish` (Commit nach main, Rebase, Konflikt → rot ohne
 #            Push) und CI per workflow_dispatch (ein Push mit GITHUB_TOKEN startet sonst keine CI). Nur auf main.
 #            Erst einschalten, wenn ADR 0026 (Abweichung von ADR 0002: Push aus Actions) mindestens vorgeschlagen ist.
+#   vergleich  Plan 0104, E11: derselbe Abruf mit dem Code des Branches und mit dem von main, ohne Modell. Nur für
+#            Anbieter, deren Seiten der neue Code anders liest, folgt ein Schattenlauf; max_calls, max_tokens und
+#            budget_min gelten ihm. Nur von Hand, kein Push.
 #
-# Alle drei heben die abgerufenen Programmseiten verschlüsselt 90 Tage auf (Artefakt rohseiten-<run_id>, je Netz mit -<netz>, Plan 0066).
+# Die ersten drei heben die abgerufenen Programmseiten verschlüsselt 90 Tage auf (Artefakt rohseiten-<run_id>, je Netz mit -<netz>, Plan 0066).
 #
 # Je Netz läuft die ganze Kette für sich (Lauf, Veröffentlichen, Wächter, Ampel; Plan 0078, E6): Sie steht in
 # nightly-netz.yml, hier ruft eine Matrix sie nebeneinander auf, jedes Netz in seiner Spur (Gruppe `daten-<netz>`, gemeinsam
@@ -28,9 +31,9 @@ on:
   workflow_dispatch:
     inputs:
       modus:
-        description: "messen | trocken | live"
+        description: "messen | trocken | live | vergleich"
         type: choice
-        options: [trocken, messen, live]
+        options: [trocken, messen, live, vergleich]
         default: trocken
       max_calls:
         description: "Bremse MAX_CALLS (E8)"
@@ -77,13 +80,14 @@ jobs:
           INPUT_MODUS: ${{ inputs.modus }}
           STAND: ${{ inputs.stand }}
           NETZ: ${{ inputs.netz }}
+          NEU_LESEN: ${{ inputs.neu_lesen }}
           REF: ${{ github.ref }}
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           RUN_ID: ${{ github.run_id }}
         run: |
           if [[ "$EVENT" == schedule ]]; then modus="${VAR_MODUS:-messen}"; else modus="${INPUT_MODUS:-trocken}"; fi
-          case "$modus" in messen|trocken|live) ;; *) echo "::error::unbekannter Modus: $modus"; exit 1 ;; esac
+          case "$modus" in messen|trocken|live|vergleich) ;; *) echo "::error::unbekannter Modus: $modus"; exit 1 ;; esac
           if [[ "$modus" == live && "$REF" != refs/heads/main ]]; then
             echo "::error::Modus live nur auf main ($REF)"; exit 1
           fi
@@ -92,6 +96,7 @@ jobs:
             [[ "$modus" == trocken ]] || { echo "::error::stand gibt es nur im Trockenlauf"; exit 1; }
           fi
           [[ "$modus" != messen || -z "$NETZ" ]] || { echo "::error::netz gibt es nicht bei messen"; exit 1; }
+          [[ "$modus" != vergleich || -z "$NEU_LESEN" ]] || { echo "::error::neu_lesen bestimmt der Vergleich selbst"; exit 1; }
           # `messen` ruft alle Netze ab und passt in keine Spur: nicht neben einem Lauf, der dieselben Websites liest. Er
           # schreibt nichts, niemand wartet auf ihn (Plan 0104, E6)
           if [[ "$modus" == messen ]]; then
@@ -205,7 +210,7 @@ jobs:
   netze:
     name: Netze
     needs: modus
-    if: needs.modus.outputs.modus == 'trocken' || needs.modus.outputs.modus == 'live'
+    if: needs.modus.outputs.modus == 'trocken' || needs.modus.outputs.modus == 'live' || needs.modus.outputs.modus == 'vergleich'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
