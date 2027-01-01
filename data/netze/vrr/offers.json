@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T06:25:27+01:00",
+  "generatedAt": "2027-01-01T09:23:26+01:00",
   "horizon": {
     "from": "2027-01-01",
     "to": "2028-01-01"
@@ -22,7 +22,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über den Buchungskalender",
-        "checkedAt": "2027-01-01T06:20:12+01:00"
+        "checkedAt": "2027-01-01T09:13:17+01:00"
       },
       "url": "https://aquagym-duesseldorf.de/Bambini-Kurse/",
       "sourceUrl": "https://aquagym-duesseldorf.de/Bambini-Kurse/",
@@ -269,7 +269,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über den Buchungskalender",
-        "checkedAt": "2027-01-01T06:20:12+01:00"
+        "checkedAt": "2027-01-01T09:13:17+01:00"
       },
       "url": "https://aquagym-duesseldorf.de/Bambini-Kurse/",
       "sourceUrl": "https://aquagym-duesseldorf.de/Bambini-Kurse/",
@@ -516,7 +516,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über den Buchungskalender",
-        "checkedAt": "2027-01-01T06:20:12+01:00"
+        "checkedAt": "2027-01-01T09:13:17+01:00"
       },
       "url": "https://aquagym-duesseldorf.de/Bambini-Kurse/",
       "sourceUrl": "https://aquagym-duesseldorf.de/Bambini-Kurse/",
@@ -762,14 +762,10 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über den Buchungskalender",
-        "checkedAt": "2027-01-01T06:20:12+01:00"
+        "checkedAt": "2027-01-01T09:13:17+01:00"
       },
       "url": "https://aquagym-duesseldorf.de/Bambini-Kurse/",
       "sourceUrl": "https://aquagym-duesseldorf.de/Bambini-Kurse/",
-      "age": {
-        "minMonths": 20,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-11T16:15:00+01:00",
@@ -989,7 +985,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2027-01-01T06:25:27+01:00"
+      "listedAt": "2027-01-01T06:25:27+01:00",
+      "age": {
+        "minMonths": 20,
+        "maxMonths": 36
+      }
     },
     {
       "id": "2r023x3c",
@@ -1007,14 +1007,10 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über den Buchungskalender",
-        "checkedAt": "2027-01-01T06:20:12+01:00"
+        "checkedAt": "2027-01-01T09:13:17+01:00"
       },
       "url": "https://aquagym-duesseldorf.de/Bambini-Kurse/",
       "sourceUrl": "https://aquagym-duesseldorf.de/Bambini-Kurse/",
-      "age": {
-        "minMonths": 20,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-11T17:00:00+01:00",
@@ -1234,7 +1230,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2027-01-01T06:25:27+01:00"
+      "listedAt": "2027-01-01T06:25:27+01:00",
+      "age": {
+        "minMonths": 20,
+        "maxMonths": 36
+      }
     },
     {
       "id": "fn9bj7g9",
@@ -1252,14 +1252,10 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über den Buchungskalender",
-        "checkedAt": "2027-01-01T06:20:12+01:00"
+        "checkedAt": "2027-01-01T09:13:17+01:00"
       },
       "url": "https://aquagym-duesseldorf.de/Bambini-Kurse/",
       "sourceUrl": "https://aquagym-duesseldorf.de/Bambini-Kurse/",
-      "age": {
-        "minMonths": 20,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-10T10:00:00+01:00",
@@ -1477,7 +1473,11 @@
           "maybeOff": "2. Weihnachtsfeiertag"
         }
       ],
-      "listedAt": "2027-01-01T06:25:27+01:00"
+      "listedAt": "2027-01-01T06:25:27+01:00",
+      "age": {
+        "minMonths": 20,
+        "maxMonths": 36
+      }
     },
     {
       "id": "fe5tbyzs",
@@ -1495,14 +1495,10 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über den Buchungskalender",
-        "checkedAt": "2027-01-01T06:20:12+01:00"
+        "checkedAt": "2027-01-01T09:13:17+01:00"
       },
       "url": "https://aquagym-duesseldorf.de/Bambini-Kurse/",
       "sourceUrl": "https://aquagym-duesseldorf.de/Bambini-Kurse/",
-      "age": {
-        "minMonths": 20,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-10T09:00:00+01:00",
@@ -1720,7 +1716,11 @@
           "maybeOff": "2. Weihnachtsfeiertag"
         }
       ],
-      "listedAt": "2027-01-01T06:25:27+01:00"
+      "listedAt": "2027-01-01T06:25:27+01:00",
+      "age": {
+        "minMonths": 20,
+        "maxMonths": 36
+      }
     },
     {
       "id": "lsjtqe9w",
@@ -16280,6 +16280,75 @@
       }
     },
     {
+      "id": "pwf9w81j",
+      "providerId": "die-agb-duesseldorf",
+      "venueId": "die-agb-duesseldorf",
+      "title": "Familienfrühstück im Bürgerhaus Salzmannbau",
+      "summary": "Gemeinsames Frühstück für Familien mit Kinder-Spielecke und Livemusik an Sonntagen. Zeit für Begegnung und Austausch.",
+      "category": "treffs-cafes",
+      "topics": [
+        "elterncafe",
+        "elterntreff"
+      ],
+      "format": "regelmaessig",
+      "registration": "ohne-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "Erwachsene 10 €, mit Düsselpass 8 €, ab 13 Jahren 6 €, Kinder unter 13 Jahren frei",
+      "availability": {
+        "status": "ohne-anmeldung",
+        "checkedAt": "2027-01-01T09:13:17+01:00"
+      },
+      "url": "https://www.die-agb.de/termine/",
+      "sourceUrl": "https://www.die-agb.de/termine/",
+      "sessions": [
+        {
+          "start": "2027-01-10T10:30:00+01:00",
+          "end": "2027-01-10T13:30:00+01:00"
+        },
+        {
+          "start": "2027-02-14T10:30:00+01:00",
+          "end": "2027-02-14T13:30:00+01:00"
+        },
+        {
+          "start": "2027-03-07T10:30:00+01:00",
+          "end": "2027-03-07T13:30:00+01:00"
+        },
+        {
+          "start": "2027-04-04T10:30:00+02:00",
+          "end": "2027-04-04T13:30:00+02:00"
+        },
+        {
+          "start": "2027-05-02T10:30:00+02:00",
+          "end": "2027-05-02T13:30:00+02:00"
+        },
+        {
+          "start": "2027-06-06T10:30:00+02:00",
+          "end": "2027-06-06T13:30:00+02:00"
+        },
+        {
+          "start": "2027-07-04T10:30:00+02:00",
+          "end": "2027-07-04T13:30:00+02:00"
+        },
+        {
+          "start": "2027-08-29T10:30:00+02:00",
+          "end": "2027-08-29T13:30:00+02:00"
+        },
+        {
+          "start": "2027-10-10T10:30:00+02:00",
+          "end": "2027-10-10T13:30:00+02:00"
+        },
+        {
+          "start": "2027-11-07T10:30:00+01:00",
+          "end": "2027-11-07T13:30:00+01:00"
+        },
+        {
+          "start": "2027-12-05T10:30:00+01:00",
+          "end": "2027-12-05T13:30:00+01:00"
+        }
+      ],
+      "listedAt": "2027-01-01T09:23:26+01:00"
+    },
+    {
       "id": "6pjpzske",
       "providerId": "die-agb-duesseldorf",
       "venueId": "die-agb-duesseldorf",
@@ -16293,13 +16362,11 @@
       "format": "regelmaessig",
       "registration": "mit-anmeldung",
       "cost": "kostenlos",
-      "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über Formular; keine Platzangabe",
-        "checkedAt": "2027-01-01T06:20:12+01:00"
+      "price": "Kostenfrei",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 12
       },
-      "url": "https://www.die-agb.de/termine/",
-      "sourceUrl": "https://www.die-agb.de/termine/",
       "sessions": [
         {
           "start": "2027-09-06T09:00:00+02:00",
@@ -16358,12 +16425,13 @@
           "end": "2027-12-20T10:30:00+01:00"
         }
       ],
-      "listedAt": "2027-01-01T03:20:08+01:00",
-      "price": "Kostenfrei",
-      "age": {
-        "minMonths": 0,
-        "maxMonths": 12
-      }
+      "availability": {
+        "status": "unbekannt",
+        "checkedAt": "2027-01-01T06:20:12+01:00"
+      },
+      "url": "https://www.die-agb.de/termine/",
+      "sourceUrl": "https://www.die-agb.de/termine/",
+      "listedAt": "2027-01-01T03:20:08+01:00"
     },
     {
       "id": "m3khukaq",
@@ -16382,11 +16450,39 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über Formular; keine Platzangabe",
-        "checkedAt": "2027-01-01T06:20:12+01:00"
+        "checkedAt": "2027-01-01T09:13:17+01:00"
       },
       "url": "https://www.die-agb.de/termine/",
       "sourceUrl": "https://www.die-agb.de/termine/",
       "sessions": [
+        {
+          "start": "2027-01-11T09:00:00+01:00",
+          "end": "2027-01-11T10:30:00+01:00"
+        },
+        {
+          "start": "2027-01-18T09:00:00+01:00",
+          "end": "2027-01-18T10:30:00+01:00"
+        },
+        {
+          "start": "2027-01-25T09:00:00+01:00",
+          "end": "2027-01-25T10:30:00+01:00"
+        },
+        {
+          "start": "2027-02-01T09:00:00+01:00",
+          "end": "2027-02-01T10:30:00+01:00"
+        },
+        {
+          "start": "2027-02-08T09:00:00+01:00",
+          "end": "2027-02-08T10:30:00+01:00"
+        },
+        {
+          "start": "2027-02-15T09:00:00+01:00",
+          "end": "2027-02-15T10:30:00+01:00"
+        },
+        {
+          "start": "2027-02-22T09:00:00+01:00",
+          "end": "2027-02-22T10:30:00+01:00"
+        },
         {
           "start": "2027-03-01T09:00:00+01:00",
           "end": "2027-03-01T10:30:00+01:00"
@@ -16454,6 +16550,62 @@
         {
           "start": "2027-07-12T09:00:00+02:00",
           "end": "2027-07-12T10:30:00+02:00"
+        },
+        {
+          "start": "2027-09-06T09:00:00+02:00",
+          "end": "2027-09-06T10:30:00+02:00"
+        },
+        {
+          "start": "2027-09-13T09:00:00+02:00",
+          "end": "2027-09-13T10:30:00+02:00"
+        },
+        {
+          "start": "2027-09-20T09:00:00+02:00",
+          "end": "2027-09-20T10:30:00+02:00"
+        },
+        {
+          "start": "2027-09-27T09:00:00+02:00",
+          "end": "2027-09-27T10:30:00+02:00"
+        },
+        {
+          "start": "2027-10-04T09:00:00+02:00",
+          "end": "2027-10-04T10:30:00+02:00"
+        },
+        {
+          "start": "2027-10-11T09:00:00+02:00",
+          "end": "2027-10-11T10:30:00+02:00"
+        },
+        {
+          "start": "2027-10-18T09:00:00+02:00",
+          "end": "2027-10-18T10:30:00+02:00"
+        },
+        {
+          "start": "2027-11-08T09:00:00+01:00",
+          "end": "2027-11-08T10:30:00+01:00"
+        },
+        {
+          "start": "2027-11-15T09:00:00+01:00",
+          "end": "2027-11-15T10:30:00+01:00"
+        },
+        {
+          "start": "2027-11-22T09:00:00+01:00",
+          "end": "2027-11-22T10:30:00+01:00"
+        },
+        {
+          "start": "2027-11-29T09:00:00+01:00",
+          "end": "2027-11-29T10:30:00+01:00"
+        },
+        {
+          "start": "2027-12-06T09:00:00+01:00",
+          "end": "2027-12-06T10:30:00+01:00"
+        },
+        {
+          "start": "2027-12-13T09:00:00+01:00",
+          "end": "2027-12-13T10:30:00+01:00"
+        },
+        {
+          "start": "2027-12-20T09:00:00+01:00",
+          "end": "2027-12-20T10:30:00+01:00"
         }
       ],
       "endKnown": true,
@@ -16463,48 +16615,6 @@
         "minMonths": 0,
         "maxMonths": 12
       }
-    },
-    {
-      "id": "l5l23u68",
-      "providerId": "die-agb-duesseldorf",
-      "venueId": "die-agb-duesseldorf",
-      "title": "griffbereitMINI Sprachbildung (Babys im ersten Lebensjahr)",
-      "summary": "Impulse zu alltagsintegrierter Sprachbildung und Mehrsprachigkeit für Familien mit Babys, mit Begleitung beim Übergang in eine Griffbereit-Gruppe.",
-      "category": "krabbel-spielgruppen",
-      "topics": [
-        "eltern-kind-gruppe",
-        "mehrsprachig"
-      ],
-      "format": "kurs",
-      "registration": "mit-anmeldung",
-      "cost": "kostenpflichtig",
-      "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über Formular",
-        "checkedAt": "2027-01-01T06:20:12+01:00"
-      },
-      "url": "https://www.die-agb.de/event_listing_category/aktiv-60-plus/",
-      "sourceUrl": "https://www.die-agb.de/event_listing_category/aktiv-60-plus/",
-      "age": {
-        "minMonths": 0,
-        "maxMonths": 12
-      },
-      "sessions": [
-        {
-          "start": "2027-01-11T09:00:00+01:00",
-          "end": "2027-01-11T10:30:00+01:00"
-        },
-        {
-          "start": "2027-01-18T09:00:00+01:00",
-          "end": "2027-01-18T10:30:00+01:00"
-        },
-        {
-          "start": "2027-01-25T09:00:00+01:00",
-          "end": "2027-01-25T10:30:00+01:00"
-        }
-      ],
-      "endKnown": true,
-      "listedAt": "2027-01-01T06:25:27+01:00"
     },
     {
       "id": "c231hjw7",
@@ -16523,7 +16633,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Formular; keine Platzangabe",
-        "checkedAt": "2027-01-01T06:20:12+01:00"
+        "checkedAt": "2027-01-01T09:13:17+01:00"
       },
       "url": "https://www.die-agb.de/spielend-zusammen-wachsen/",
       "sourceUrl": "https://www.die-agb.de/spielend-zusammen-wachsen/",
@@ -16590,7 +16700,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Formular; keine Platzangabe",
-        "checkedAt": "2027-01-01T06:20:12+01:00"
+        "checkedAt": "2027-01-01T09:13:17+01:00"
       },
       "url": "https://www.die-agb.de/spielend-zusammen-wachsen/",
       "sourceUrl": "https://www.die-agb.de/spielend-zusammen-wachsen/",
@@ -16656,7 +16766,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Formular; keine Platzangabe",
-        "checkedAt": "2027-01-01T06:20:12+01:00"
+        "checkedAt": "2027-01-01T09:13:17+01:00"
       },
       "url": "https://www.die-agb.de/spielend-zusammen-wachsen/",
       "sourceUrl": "https://www.die-agb.de/spielend-zusammen-wachsen/",
@@ -16722,7 +16832,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Formular; keine Platzangabe",
-        "checkedAt": "2027-01-01T06:20:12+01:00"
+        "checkedAt": "2027-01-01T09:13:17+01:00"
       },
       "url": "https://www.die-agb.de/spielend-zusammen-wachsen/",
       "sourceUrl": "https://www.die-agb.de/spielend-zusammen-wachsen/",
@@ -16788,7 +16898,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Formular; keine Platzangabe",
-        "checkedAt": "2027-01-01T06:20:12+01:00"
+        "checkedAt": "2027-01-01T09:13:17+01:00"
       },
       "url": "https://www.die-agb.de/spielend-zusammen-wachsen/",
       "sourceUrl": "https://www.die-agb.de/spielend-zusammen-wachsen/",
@@ -16851,7 +16961,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Formular; keine Platzangabe",
-        "checkedAt": "2027-01-01T06:20:12+01:00"
+        "checkedAt": "2027-01-01T09:13:17+01:00"
       },
       "url": "https://www.die-agb.de/spielend-zusammen-wachsen/",
       "sourceUrl": "https://www.die-agb.de/spielend-zusammen-wachsen/",
@@ -16918,7 +17028,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Formular; keine Platzangabe",
-        "checkedAt": "2027-01-01T06:20:12+01:00"
+        "checkedAt": "2027-01-01T09:13:17+01:00"
       },
       "url": "https://www.die-agb.de/spielend-zusammen-wachsen/",
       "sourceUrl": "https://www.die-agb.de/spielend-zusammen-wachsen/",
@@ -16984,7 +17094,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Formular; keine Platzangabe",
-        "checkedAt": "2027-01-01T06:20:12+01:00"
+        "checkedAt": "2027-01-01T09:13:17+01:00"
       },
       "url": "https://www.die-agb.de/spielend-zusammen-wachsen/",
       "sourceUrl": "https://www.die-agb.de/spielend-zusammen-wachsen/",
@@ -17049,7 +17159,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Formular; keine Platzangabe",
-        "checkedAt": "2027-01-01T06:20:12+01:00"
+        "checkedAt": "2027-01-01T09:13:17+01:00"
       },
       "url": "https://www.die-agb.de/spielend-zusammen-wachsen/",
       "sourceUrl": "https://www.die-agb.de/spielend-zusammen-wachsen/",
@@ -17115,7 +17225,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Formular; keine Platzangabe",
-        "checkedAt": "2027-01-01T06:20:12+01:00"
+        "checkedAt": "2027-01-01T09:13:17+01:00"
       },
       "url": "https://www.die-agb.de/spielend-zusammen-wachsen/",
       "sourceUrl": "https://www.die-agb.de/spielend-zusammen-wachsen/",
@@ -17178,7 +17288,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Formular; keine Platzangabe",
-        "checkedAt": "2027-01-01T06:20:12+01:00"
+        "checkedAt": "2027-01-01T09:13:17+01:00"
       },
       "url": "https://www.die-agb.de/spielend-zusammen-wachsen/",
       "sourceUrl": "https://www.die-agb.de/spielend-zusammen-wachsen/",
@@ -17243,7 +17353,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Formular; keine Platzangabe",
-        "checkedAt": "2027-01-01T06:20:12+01:00"
+        "checkedAt": "2027-01-01T09:13:17+01:00"
       },
       "url": "https://www.die-agb.de/spielend-zusammen-wachsen/",
       "sourceUrl": "https://www.die-agb.de/spielend-zusammen-wachsen/",
@@ -23841,6 +23951,768 @@
       ],
       "listedAt": "2026-12-29T00:04:27+01:00",
       "price": "0,00 €"
+    },
+    {
+      "id": "h8s44xsh",
+      "providerId": "dsd-duesseldorf-eltern-kind-turnen",
+      "venueId": "dsd-duesseldorf-eltern-kind-turnen-grafenberger-allee-384",
+      "title": "Eltern- und Kindturnen, Gruppe 1 (Fr 15:50–16:35 Uhr)",
+      "summary": "Bewegungsstunde für Kinder, die sicher laufen, bis etwa 4 Jahre, mit Eltern: Geräte-Parcours, erste Turnübungen und Ballspiele. Im Sommer manchmal auf der Platzanlage statt in der Halle.",
+      "category": "bewegung",
+      "topics": [
+        "eltern-kind-turnen",
+        "bewegung"
+      ],
+      "format": "regelmaessig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "availability": {
+        "status": "warteliste",
+        "note": "lange Nachrückliste, Anfrage per E-Mail an die Geschäftsstelle",
+        "checkedAt": "2027-01-01T09:13:17+01:00"
+      },
+      "url": "https://dsd-online.de/fitness/",
+      "sourceUrl": "https://dsd-online.de/fitness/",
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 36
+      },
+      "sessions": [
+        {
+          "start": "2027-01-01T15:50:00+01:00",
+          "end": "2027-01-01T16:35:00+01:00",
+          "maybeOff": "Neujahr"
+        },
+        {
+          "start": "2027-01-08T15:50:00+01:00",
+          "end": "2027-01-08T16:35:00+01:00"
+        },
+        {
+          "start": "2027-01-15T15:50:00+01:00",
+          "end": "2027-01-15T16:35:00+01:00"
+        },
+        {
+          "start": "2027-01-22T15:50:00+01:00",
+          "end": "2027-01-22T16:35:00+01:00"
+        },
+        {
+          "start": "2027-01-29T15:50:00+01:00",
+          "end": "2027-01-29T16:35:00+01:00"
+        },
+        {
+          "start": "2027-02-05T15:50:00+01:00",
+          "end": "2027-02-05T16:35:00+01:00"
+        },
+        {
+          "start": "2027-02-12T15:50:00+01:00",
+          "end": "2027-02-12T16:35:00+01:00"
+        },
+        {
+          "start": "2027-02-19T15:50:00+01:00",
+          "end": "2027-02-19T16:35:00+01:00"
+        },
+        {
+          "start": "2027-02-26T15:50:00+01:00",
+          "end": "2027-02-26T16:35:00+01:00"
+        },
+        {
+          "start": "2027-03-05T15:50:00+01:00",
+          "end": "2027-03-05T16:35:00+01:00"
+        },
+        {
+          "start": "2027-03-12T15:50:00+01:00",
+          "end": "2027-03-12T16:35:00+01:00"
+        },
+        {
+          "start": "2027-03-19T15:50:00+01:00",
+          "end": "2027-03-19T16:35:00+01:00"
+        },
+        {
+          "start": "2027-03-26T15:50:00+01:00",
+          "end": "2027-03-26T16:35:00+01:00",
+          "maybeOff": "Karfreitag"
+        },
+        {
+          "start": "2027-04-02T15:50:00+02:00",
+          "end": "2027-04-02T16:35:00+02:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-04-09T15:50:00+02:00",
+          "end": "2027-04-09T16:35:00+02:00"
+        },
+        {
+          "start": "2027-04-16T15:50:00+02:00",
+          "end": "2027-04-16T16:35:00+02:00"
+        },
+        {
+          "start": "2027-04-23T15:50:00+02:00",
+          "end": "2027-04-23T16:35:00+02:00"
+        },
+        {
+          "start": "2027-04-30T15:50:00+02:00",
+          "end": "2027-04-30T16:35:00+02:00"
+        },
+        {
+          "start": "2027-05-07T15:50:00+02:00",
+          "end": "2027-05-07T16:35:00+02:00"
+        },
+        {
+          "start": "2027-05-14T15:50:00+02:00",
+          "end": "2027-05-14T16:35:00+02:00"
+        },
+        {
+          "start": "2027-05-21T15:50:00+02:00",
+          "end": "2027-05-21T16:35:00+02:00"
+        },
+        {
+          "start": "2027-05-28T15:50:00+02:00",
+          "end": "2027-05-28T16:35:00+02:00"
+        },
+        {
+          "start": "2027-06-04T15:50:00+02:00",
+          "end": "2027-06-04T16:35:00+02:00"
+        },
+        {
+          "start": "2027-06-11T15:50:00+02:00",
+          "end": "2027-06-11T16:35:00+02:00"
+        },
+        {
+          "start": "2027-06-18T15:50:00+02:00",
+          "end": "2027-06-18T16:35:00+02:00"
+        },
+        {
+          "start": "2027-06-25T15:50:00+02:00",
+          "end": "2027-06-25T16:35:00+02:00"
+        },
+        {
+          "start": "2027-07-02T15:50:00+02:00",
+          "end": "2027-07-02T16:35:00+02:00"
+        },
+        {
+          "start": "2027-07-09T15:50:00+02:00",
+          "end": "2027-07-09T16:35:00+02:00"
+        },
+        {
+          "start": "2027-07-16T15:50:00+02:00",
+          "end": "2027-07-16T16:35:00+02:00"
+        },
+        {
+          "start": "2027-07-23T15:50:00+02:00",
+          "end": "2027-07-23T16:35:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-30T15:50:00+02:00",
+          "end": "2027-07-30T16:35:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-06T15:50:00+02:00",
+          "end": "2027-08-06T16:35:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-13T15:50:00+02:00",
+          "end": "2027-08-13T16:35:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-20T15:50:00+02:00",
+          "end": "2027-08-20T16:35:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-27T15:50:00+02:00",
+          "end": "2027-08-27T16:35:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-09-03T15:50:00+02:00",
+          "end": "2027-09-03T16:35:00+02:00"
+        },
+        {
+          "start": "2027-09-10T15:50:00+02:00",
+          "end": "2027-09-10T16:35:00+02:00"
+        },
+        {
+          "start": "2027-09-17T15:50:00+02:00",
+          "end": "2027-09-17T16:35:00+02:00"
+        },
+        {
+          "start": "2027-09-24T15:50:00+02:00",
+          "end": "2027-09-24T16:35:00+02:00"
+        },
+        {
+          "start": "2027-10-01T15:50:00+02:00",
+          "end": "2027-10-01T16:35:00+02:00"
+        },
+        {
+          "start": "2027-10-08T15:50:00+02:00",
+          "end": "2027-10-08T16:35:00+02:00"
+        },
+        {
+          "start": "2027-10-15T15:50:00+02:00",
+          "end": "2027-10-15T16:35:00+02:00"
+        },
+        {
+          "start": "2027-10-22T15:50:00+02:00",
+          "end": "2027-10-22T16:35:00+02:00"
+        },
+        {
+          "start": "2027-10-29T15:50:00+02:00",
+          "end": "2027-10-29T16:35:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-11-05T15:50:00+01:00",
+          "end": "2027-11-05T16:35:00+01:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-11-12T15:50:00+01:00",
+          "end": "2027-11-12T16:35:00+01:00"
+        },
+        {
+          "start": "2027-11-19T15:50:00+01:00",
+          "end": "2027-11-19T16:35:00+01:00"
+        },
+        {
+          "start": "2027-11-26T15:50:00+01:00",
+          "end": "2027-11-26T16:35:00+01:00"
+        },
+        {
+          "start": "2027-12-03T15:50:00+01:00",
+          "end": "2027-12-03T16:35:00+01:00"
+        },
+        {
+          "start": "2027-12-10T15:50:00+01:00",
+          "end": "2027-12-10T16:35:00+01:00"
+        },
+        {
+          "start": "2027-12-17T15:50:00+01:00",
+          "end": "2027-12-17T16:35:00+01:00"
+        },
+        {
+          "start": "2027-12-24T15:50:00+01:00",
+          "end": "2027-12-24T16:35:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2027-12-31T15:50:00+01:00",
+          "end": "2027-12-31T16:35:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        }
+      ],
+      "listedAt": "2027-01-01T09:23:26+01:00"
+    },
+    {
+      "id": "tsw1n39r",
+      "providerId": "dsd-duesseldorf-eltern-kind-turnen",
+      "venueId": "dsd-duesseldorf-eltern-kind-turnen-grafenberger-allee-384",
+      "title": "Eltern- und Kindturnen, Gruppe 2 (Fr 16:35–17:15 Uhr)",
+      "summary": "Bewegungsstunde für Kinder, die sicher laufen, bis etwa 4 Jahre, mit Eltern: Geräte-Parcours, erste Turnübungen und Ballspiele. Im Sommer manchmal auf der Platzanlage statt in der Halle.",
+      "category": "bewegung",
+      "topics": [
+        "eltern-kind-turnen",
+        "bewegung"
+      ],
+      "format": "regelmaessig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "availability": {
+        "status": "warteliste",
+        "note": "lange Nachrückliste, Anfrage per E-Mail an die Geschäftsstelle",
+        "checkedAt": "2027-01-01T09:13:17+01:00"
+      },
+      "url": "https://dsd-online.de/fitness/",
+      "sourceUrl": "https://dsd-online.de/fitness/",
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 36
+      },
+      "sessions": [
+        {
+          "start": "2027-01-01T16:35:00+01:00",
+          "end": "2027-01-01T17:15:00+01:00",
+          "maybeOff": "Neujahr"
+        },
+        {
+          "start": "2027-01-08T16:35:00+01:00",
+          "end": "2027-01-08T17:15:00+01:00"
+        },
+        {
+          "start": "2027-01-15T16:35:00+01:00",
+          "end": "2027-01-15T17:15:00+01:00"
+        },
+        {
+          "start": "2027-01-22T16:35:00+01:00",
+          "end": "2027-01-22T17:15:00+01:00"
+        },
+        {
+          "start": "2027-01-29T16:35:00+01:00",
+          "end": "2027-01-29T17:15:00+01:00"
+        },
+        {
+          "start": "2027-02-05T16:35:00+01:00",
+          "end": "2027-02-05T17:15:00+01:00"
+        },
+        {
+          "start": "2027-02-12T16:35:00+01:00",
+          "end": "2027-02-12T17:15:00+01:00"
+        },
+        {
+          "start": "2027-02-19T16:35:00+01:00",
+          "end": "2027-02-19T17:15:00+01:00"
+        },
+        {
+          "start": "2027-02-26T16:35:00+01:00",
+          "end": "2027-02-26T17:15:00+01:00"
+        },
+        {
+          "start": "2027-03-05T16:35:00+01:00",
+          "end": "2027-03-05T17:15:00+01:00"
+        },
+        {
+          "start": "2027-03-12T16:35:00+01:00",
+          "end": "2027-03-12T17:15:00+01:00"
+        },
+        {
+          "start": "2027-03-19T16:35:00+01:00",
+          "end": "2027-03-19T17:15:00+01:00"
+        },
+        {
+          "start": "2027-03-26T16:35:00+01:00",
+          "end": "2027-03-26T17:15:00+01:00",
+          "maybeOff": "Karfreitag"
+        },
+        {
+          "start": "2027-04-02T16:35:00+02:00",
+          "end": "2027-04-02T17:15:00+02:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-04-09T16:35:00+02:00",
+          "end": "2027-04-09T17:15:00+02:00"
+        },
+        {
+          "start": "2027-04-16T16:35:00+02:00",
+          "end": "2027-04-16T17:15:00+02:00"
+        },
+        {
+          "start": "2027-04-23T16:35:00+02:00",
+          "end": "2027-04-23T17:15:00+02:00"
+        },
+        {
+          "start": "2027-04-30T16:35:00+02:00",
+          "end": "2027-04-30T17:15:00+02:00"
+        },
+        {
+          "start": "2027-05-07T16:35:00+02:00",
+          "end": "2027-05-07T17:15:00+02:00"
+        },
+        {
+          "start": "2027-05-14T16:35:00+02:00",
+          "end": "2027-05-14T17:15:00+02:00"
+        },
+        {
+          "start": "2027-05-21T16:35:00+02:00",
+          "end": "2027-05-21T17:15:00+02:00"
+        },
+        {
+          "start": "2027-05-28T16:35:00+02:00",
+          "end": "2027-05-28T17:15:00+02:00"
+        },
+        {
+          "start": "2027-06-04T16:35:00+02:00",
+          "end": "2027-06-04T17:15:00+02:00"
+        },
+        {
+          "start": "2027-06-11T16:35:00+02:00",
+          "end": "2027-06-11T17:15:00+02:00"
+        },
+        {
+          "start": "2027-06-18T16:35:00+02:00",
+          "end": "2027-06-18T17:15:00+02:00"
+        },
+        {
+          "start": "2027-06-25T16:35:00+02:00",
+          "end": "2027-06-25T17:15:00+02:00"
+        },
+        {
+          "start": "2027-07-02T16:35:00+02:00",
+          "end": "2027-07-02T17:15:00+02:00"
+        },
+        {
+          "start": "2027-07-09T16:35:00+02:00",
+          "end": "2027-07-09T17:15:00+02:00"
+        },
+        {
+          "start": "2027-07-16T16:35:00+02:00",
+          "end": "2027-07-16T17:15:00+02:00"
+        },
+        {
+          "start": "2027-07-23T16:35:00+02:00",
+          "end": "2027-07-23T17:15:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-30T16:35:00+02:00",
+          "end": "2027-07-30T17:15:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-06T16:35:00+02:00",
+          "end": "2027-08-06T17:15:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-13T16:35:00+02:00",
+          "end": "2027-08-13T17:15:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-20T16:35:00+02:00",
+          "end": "2027-08-20T17:15:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-27T16:35:00+02:00",
+          "end": "2027-08-27T17:15:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-09-03T16:35:00+02:00",
+          "end": "2027-09-03T17:15:00+02:00"
+        },
+        {
+          "start": "2027-09-10T16:35:00+02:00",
+          "end": "2027-09-10T17:15:00+02:00"
+        },
+        {
+          "start": "2027-09-17T16:35:00+02:00",
+          "end": "2027-09-17T17:15:00+02:00"
+        },
+        {
+          "start": "2027-09-24T16:35:00+02:00",
+          "end": "2027-09-24T17:15:00+02:00"
+        },
+        {
+          "start": "2027-10-01T16:35:00+02:00",
+          "end": "2027-10-01T17:15:00+02:00"
+        },
+        {
+          "start": "2027-10-08T16:35:00+02:00",
+          "end": "2027-10-08T17:15:00+02:00"
+        },
+        {
+          "start": "2027-10-15T16:35:00+02:00",
+          "end": "2027-10-15T17:15:00+02:00"
+        },
+        {
+          "start": "2027-10-22T16:35:00+02:00",
+          "end": "2027-10-22T17:15:00+02:00"
+        },
+        {
+          "start": "2027-10-29T16:35:00+02:00",
+          "end": "2027-10-29T17:15:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-11-05T16:35:00+01:00",
+          "end": "2027-11-05T17:15:00+01:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-11-12T16:35:00+01:00",
+          "end": "2027-11-12T17:15:00+01:00"
+        },
+        {
+          "start": "2027-11-19T16:35:00+01:00",
+          "end": "2027-11-19T17:15:00+01:00"
+        },
+        {
+          "start": "2027-11-26T16:35:00+01:00",
+          "end": "2027-11-26T17:15:00+01:00"
+        },
+        {
+          "start": "2027-12-03T16:35:00+01:00",
+          "end": "2027-12-03T17:15:00+01:00"
+        },
+        {
+          "start": "2027-12-10T16:35:00+01:00",
+          "end": "2027-12-10T17:15:00+01:00"
+        },
+        {
+          "start": "2027-12-17T16:35:00+01:00",
+          "end": "2027-12-17T17:15:00+01:00"
+        },
+        {
+          "start": "2027-12-24T16:35:00+01:00",
+          "end": "2027-12-24T17:15:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2027-12-31T16:35:00+01:00",
+          "end": "2027-12-31T17:15:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        }
+      ],
+      "listedAt": "2027-01-01T09:23:26+01:00"
+    },
+    {
+      "id": "2lobjrcr",
+      "providerId": "dsd-duesseldorf-eltern-kind-turnen",
+      "venueId": "dsd-duesseldorf-eltern-kind-turnen-grafenberger-allee-384",
+      "title": "Eltern- und Kindturnen, Gruppe 3 (Fr 17:15–18:00 Uhr)",
+      "summary": "Bewegungsstunde für Kinder, die sicher laufen, bis etwa 4 Jahre, mit Eltern: Geräte-Parcours, erste Turnübungen und Ballspiele. Im Sommer manchmal auf der Platzanlage statt in der Halle.",
+      "category": "bewegung",
+      "topics": [
+        "eltern-kind-turnen",
+        "bewegung"
+      ],
+      "format": "regelmaessig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "availability": {
+        "status": "warteliste",
+        "note": "lange Nachrückliste, Anfrage per E-Mail an die Geschäftsstelle",
+        "checkedAt": "2027-01-01T09:13:17+01:00"
+      },
+      "url": "https://dsd-online.de/fitness/",
+      "sourceUrl": "https://dsd-online.de/fitness/",
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 36
+      },
+      "sessions": [
+        {
+          "start": "2027-01-01T17:15:00+01:00",
+          "end": "2027-01-01T18:00:00+01:00",
+          "maybeOff": "Neujahr"
+        },
+        {
+          "start": "2027-01-08T17:15:00+01:00",
+          "end": "2027-01-08T18:00:00+01:00"
+        },
+        {
+          "start": "2027-01-15T17:15:00+01:00",
+          "end": "2027-01-15T18:00:00+01:00"
+        },
+        {
+          "start": "2027-01-22T17:15:00+01:00",
+          "end": "2027-01-22T18:00:00+01:00"
+        },
+        {
+          "start": "2027-01-29T17:15:00+01:00",
+          "end": "2027-01-29T18:00:00+01:00"
+        },
+        {
+          "start": "2027-02-05T17:15:00+01:00",
+          "end": "2027-02-05T18:00:00+01:00"
+        },
+        {
+          "start": "2027-02-12T17:15:00+01:00",
+          "end": "2027-02-12T18:00:00+01:00"
+        },
+        {
+          "start": "2027-02-19T17:15:00+01:00",
+          "end": "2027-02-19T18:00:00+01:00"
+        },
+        {
+          "start": "2027-02-26T17:15:00+01:00",
+          "end": "2027-02-26T18:00:00+01:00"
+        },
+        {
+          "start": "2027-03-05T17:15:00+01:00",
+          "end": "2027-03-05T18:00:00+01:00"
+        },
+        {
+          "start": "2027-03-12T17:15:00+01:00",
+          "end": "2027-03-12T18:00:00+01:00"
+        },
+        {
+          "start": "2027-03-19T17:15:00+01:00",
+          "end": "2027-03-19T18:00:00+01:00"
+        },
+        {
+          "start": "2027-03-26T17:15:00+01:00",
+          "end": "2027-03-26T18:00:00+01:00",
+          "maybeOff": "Karfreitag"
+        },
+        {
+          "start": "2027-04-02T17:15:00+02:00",
+          "end": "2027-04-02T18:00:00+02:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-04-09T17:15:00+02:00",
+          "end": "2027-04-09T18:00:00+02:00"
+        },
+        {
+          "start": "2027-04-16T17:15:00+02:00",
+          "end": "2027-04-16T18:00:00+02:00"
+        },
+        {
+          "start": "2027-04-23T17:15:00+02:00",
+          "end": "2027-04-23T18:00:00+02:00"
+        },
+        {
+          "start": "2027-04-30T17:15:00+02:00",
+          "end": "2027-04-30T18:00:00+02:00"
+        },
+        {
+          "start": "2027-05-07T17:15:00+02:00",
+          "end": "2027-05-07T18:00:00+02:00"
+        },
+        {
+          "start": "2027-05-14T17:15:00+02:00",
+          "end": "2027-05-14T18:00:00+02:00"
+        },
+        {
+          "start": "2027-05-21T17:15:00+02:00",
+          "end": "2027-05-21T18:00:00+02:00"
+        },
+        {
+          "start": "2027-05-28T17:15:00+02:00",
+          "end": "2027-05-28T18:00:00+02:00"
+        },
+        {
+          "start": "2027-06-04T17:15:00+02:00",
+          "end": "2027-06-04T18:00:00+02:00"
+        },
+        {
+          "start": "2027-06-11T17:15:00+02:00",
+          "end": "2027-06-11T18:00:00+02:00"
+        },
+        {
+          "start": "2027-06-18T17:15:00+02:00",
+          "end": "2027-06-18T18:00:00+02:00"
+        },
+        {
+          "start": "2027-06-25T17:15:00+02:00",
+          "end": "2027-06-25T18:00:00+02:00"
+        },
+        {
+          "start": "2027-07-02T17:15:00+02:00",
+          "end": "2027-07-02T18:00:00+02:00"
+        },
+        {
+          "start": "2027-07-09T17:15:00+02:00",
+          "end": "2027-07-09T18:00:00+02:00"
+        },
+        {
+          "start": "2027-07-16T17:15:00+02:00",
+          "end": "2027-07-16T18:00:00+02:00"
+        },
+        {
+          "start": "2027-07-23T17:15:00+02:00",
+          "end": "2027-07-23T18:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-30T17:15:00+02:00",
+          "end": "2027-07-30T18:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-06T17:15:00+02:00",
+          "end": "2027-08-06T18:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-13T17:15:00+02:00",
+          "end": "2027-08-13T18:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-20T17:15:00+02:00",
+          "end": "2027-08-20T18:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-27T17:15:00+02:00",
+          "end": "2027-08-27T18:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-09-03T17:15:00+02:00",
+          "end": "2027-09-03T18:00:00+02:00"
+        },
+        {
+          "start": "2027-09-10T17:15:00+02:00",
+          "end": "2027-09-10T18:00:00+02:00"
+        },
+        {
+          "start": "2027-09-17T17:15:00+02:00",
+          "end": "2027-09-17T18:00:00+02:00"
+        },
+        {
+          "start": "2027-09-24T17:15:00+02:00",
+          "end": "2027-09-24T18:00:00+02:00"
+        },
+        {
+          "start": "2027-10-01T17:15:00+02:00",
+          "end": "2027-10-01T18:00:00+02:00"
+        },
+        {
+          "start": "2027-10-08T17:15:00+02:00",
+          "end": "2027-10-08T18:00:00+02:00"
+        },
+        {
+          "start": "2027-10-15T17:15:00+02:00",
+          "end": "2027-10-15T18:00:00+02:00"
+        },
+        {
+          "start": "2027-10-22T17:15:00+02:00",
+          "end": "2027-10-22T18:00:00+02:00"
+        },
+        {
+          "start": "2027-10-29T17:15:00+02:00",
+          "end": "2027-10-29T18:00:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-11-05T17:15:00+01:00",
+          "end": "2027-11-05T18:00:00+01:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-11-12T17:15:00+01:00",
+          "end": "2027-11-12T18:00:00+01:00"
+        },
+        {
+          "start": "2027-11-19T17:15:00+01:00",
+          "end": "2027-11-19T18:00:00+01:00"
+        },
+        {
+          "start": "2027-11-26T17:15:00+01:00",
+          "end": "2027-11-26T18:00:00+01:00"
+        },
+        {
+          "start": "2027-12-03T17:15:00+01:00",
+          "end": "2027-12-03T18:00:00+01:00"
+        },
+        {
+          "start": "2027-12-10T17:15:00+01:00",
+          "end": "2027-12-10T18:00:00+01:00"
+        },
+        {
+          "start": "2027-12-17T17:15:00+01:00",
+          "end": "2027-12-17T18:00:00+01:00"
+        },
+        {
+          "start": "2027-12-24T17:15:00+01:00",
+          "end": "2027-12-24T18:00:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2027-12-31T17:15:00+01:00",
+          "end": "2027-12-31T18:00:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        }
+      ],
+      "listedAt": "2027-01-01T09:23:26+01:00"
     },
     {
       "id": "yst73ooc",
@@ -33967,6 +34839,47 @@
       }
     },
     {
+      "id": "jstvb3n5",
+      "providerId": "ev-kg-kaiserswerth-tersteegen",
+      "venueId": "ev-kg-kaiserswerth-tersteegen",
+      "title": "MiniKirche – Gottesdienst für Familien mit Babys und kleinen Kindern",
+      "summary": "Kurzer kindgerechter Gottesdienst (ca. 30 Minuten) mit einfacher, wiederkehrender Liturgie, Liedern und Mitmach-Verkündigung. Keine Anmeldung nötig.",
+      "category": "treffs-cafes",
+      "topics": [
+        "krabbelgottesdienst"
+      ],
+      "format": "regelmaessig",
+      "registration": "ohne-anmeldung",
+      "cost": "kostenlos",
+      "price": "kostenfrei",
+      "availability": {
+        "status": "ohne-anmeldung",
+        "note": "Keine Anmeldung erforderlich",
+        "checkedAt": "2027-01-01T09:13:17+01:00"
+      },
+      "url": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-tersteegenstrasse/veranstaltungen-fz-tersteegenstrasse/ev-kirchengemeinde-kaiserswerth-tersteegen-minikirche-1",
+      "sourceUrl": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-tersteegenstrasse/veranstaltungen-fz-tersteegenstrasse/ev-kirchengemeinde-kaiserswerth-tersteegen-minikirche-1",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 36
+      },
+      "sessions": [
+        {
+          "start": "2027-01-15T16:00:00+01:00",
+          "end": "2027-01-15T16:30:00+01:00"
+        },
+        {
+          "start": "2027-02-19T16:00:00+01:00",
+          "end": "2027-02-19T16:30:00+01:00"
+        },
+        {
+          "start": "2027-03-12T16:00:00+01:00",
+          "end": "2027-03-12T16:30:00+01:00"
+        }
+      ],
+      "listedAt": "2027-01-01T09:23:26+01:00"
+    },
+    {
       "id": "sl6762mp",
       "providerId": "ev-kg-linksrheinisch",
       "venueId": "ev-kg-linksrheinisch-loerick",
@@ -37469,6 +38382,256 @@
         "minMonths": 24,
         "maxMonths": 36
       }
+    },
+    {
+      "id": "f5phkgi9",
+      "providerId": "garather-sv",
+      "venueId": "garather-sv",
+      "title": "Mutter- und Kindturnen",
+      "summary": "Gemeinsames Turnen für Mütter mit ihren Kleinkindern in der Turnhalle Stettiner Straße. Wöchentlicher Termin, Einstieg nach Rücksprache mit dem Verein.",
+      "category": "bewegung",
+      "topics": [
+        "eltern-kind-turnen",
+        "bewegung"
+      ],
+      "format": "regelmaessig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Anfrage beim Verein",
+        "checkedAt": "2027-01-01T09:13:17+01:00"
+      },
+      "url": "https://www.garathersv.de/seite/387972/kinderturnen.html",
+      "sourceUrl": "https://www.garathersv.de/seite/387972/kinderturnen.html",
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 36
+      },
+      "sessions": [
+        {
+          "start": "2027-01-07T18:00:00+01:00",
+          "end": "2027-01-07T19:00:00+01:00"
+        },
+        {
+          "start": "2027-01-14T18:00:00+01:00",
+          "end": "2027-01-14T19:00:00+01:00"
+        },
+        {
+          "start": "2027-01-21T18:00:00+01:00",
+          "end": "2027-01-21T19:00:00+01:00"
+        },
+        {
+          "start": "2027-01-28T18:00:00+01:00",
+          "end": "2027-01-28T19:00:00+01:00"
+        },
+        {
+          "start": "2027-02-04T18:00:00+01:00",
+          "end": "2027-02-04T19:00:00+01:00"
+        },
+        {
+          "start": "2027-02-11T18:00:00+01:00",
+          "end": "2027-02-11T19:00:00+01:00"
+        },
+        {
+          "start": "2027-02-18T18:00:00+01:00",
+          "end": "2027-02-18T19:00:00+01:00"
+        },
+        {
+          "start": "2027-02-25T18:00:00+01:00",
+          "end": "2027-02-25T19:00:00+01:00"
+        },
+        {
+          "start": "2027-03-04T18:00:00+01:00",
+          "end": "2027-03-04T19:00:00+01:00"
+        },
+        {
+          "start": "2027-03-11T18:00:00+01:00",
+          "end": "2027-03-11T19:00:00+01:00"
+        },
+        {
+          "start": "2027-03-18T18:00:00+01:00",
+          "end": "2027-03-18T19:00:00+01:00"
+        },
+        {
+          "start": "2027-03-25T18:00:00+01:00",
+          "end": "2027-03-25T19:00:00+01:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-04-01T18:00:00+02:00",
+          "end": "2027-04-01T19:00:00+02:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-04-08T18:00:00+02:00",
+          "end": "2027-04-08T19:00:00+02:00"
+        },
+        {
+          "start": "2027-04-15T18:00:00+02:00",
+          "end": "2027-04-15T19:00:00+02:00"
+        },
+        {
+          "start": "2027-04-22T18:00:00+02:00",
+          "end": "2027-04-22T19:00:00+02:00"
+        },
+        {
+          "start": "2027-04-29T18:00:00+02:00",
+          "end": "2027-04-29T19:00:00+02:00"
+        },
+        {
+          "start": "2027-05-06T18:00:00+02:00",
+          "end": "2027-05-06T19:00:00+02:00",
+          "maybeOff": "Christi Himmelfahrt"
+        },
+        {
+          "start": "2027-05-13T18:00:00+02:00",
+          "end": "2027-05-13T19:00:00+02:00"
+        },
+        {
+          "start": "2027-05-20T18:00:00+02:00",
+          "end": "2027-05-20T19:00:00+02:00"
+        },
+        {
+          "start": "2027-05-27T18:00:00+02:00",
+          "end": "2027-05-27T19:00:00+02:00",
+          "maybeOff": "Fronleichnam"
+        },
+        {
+          "start": "2027-06-03T18:00:00+02:00",
+          "end": "2027-06-03T19:00:00+02:00"
+        },
+        {
+          "start": "2027-06-10T18:00:00+02:00",
+          "end": "2027-06-10T19:00:00+02:00"
+        },
+        {
+          "start": "2027-06-17T18:00:00+02:00",
+          "end": "2027-06-17T19:00:00+02:00"
+        },
+        {
+          "start": "2027-06-24T18:00:00+02:00",
+          "end": "2027-06-24T19:00:00+02:00"
+        },
+        {
+          "start": "2027-07-01T18:00:00+02:00",
+          "end": "2027-07-01T19:00:00+02:00"
+        },
+        {
+          "start": "2027-07-08T18:00:00+02:00",
+          "end": "2027-07-08T19:00:00+02:00"
+        },
+        {
+          "start": "2027-07-15T18:00:00+02:00",
+          "end": "2027-07-15T19:00:00+02:00"
+        },
+        {
+          "start": "2027-07-22T18:00:00+02:00",
+          "end": "2027-07-22T19:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-29T18:00:00+02:00",
+          "end": "2027-07-29T19:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-05T18:00:00+02:00",
+          "end": "2027-08-05T19:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-12T18:00:00+02:00",
+          "end": "2027-08-12T19:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-19T18:00:00+02:00",
+          "end": "2027-08-19T19:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-26T18:00:00+02:00",
+          "end": "2027-08-26T19:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-09-02T18:00:00+02:00",
+          "end": "2027-09-02T19:00:00+02:00"
+        },
+        {
+          "start": "2027-09-09T18:00:00+02:00",
+          "end": "2027-09-09T19:00:00+02:00"
+        },
+        {
+          "start": "2027-09-16T18:00:00+02:00",
+          "end": "2027-09-16T19:00:00+02:00"
+        },
+        {
+          "start": "2027-09-23T18:00:00+02:00",
+          "end": "2027-09-23T19:00:00+02:00"
+        },
+        {
+          "start": "2027-09-30T18:00:00+02:00",
+          "end": "2027-09-30T19:00:00+02:00"
+        },
+        {
+          "start": "2027-10-07T18:00:00+02:00",
+          "end": "2027-10-07T19:00:00+02:00"
+        },
+        {
+          "start": "2027-10-14T18:00:00+02:00",
+          "end": "2027-10-14T19:00:00+02:00"
+        },
+        {
+          "start": "2027-10-21T18:00:00+02:00",
+          "end": "2027-10-21T19:00:00+02:00"
+        },
+        {
+          "start": "2027-10-28T18:00:00+02:00",
+          "end": "2027-10-28T19:00:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-11-04T18:00:00+01:00",
+          "end": "2027-11-04T19:00:00+01:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-11-11T18:00:00+01:00",
+          "end": "2027-11-11T19:00:00+01:00"
+        },
+        {
+          "start": "2027-11-18T18:00:00+01:00",
+          "end": "2027-11-18T19:00:00+01:00"
+        },
+        {
+          "start": "2027-11-25T18:00:00+01:00",
+          "end": "2027-11-25T19:00:00+01:00"
+        },
+        {
+          "start": "2027-12-02T18:00:00+01:00",
+          "end": "2027-12-02T19:00:00+01:00"
+        },
+        {
+          "start": "2027-12-09T18:00:00+01:00",
+          "end": "2027-12-09T19:00:00+01:00"
+        },
+        {
+          "start": "2027-12-16T18:00:00+01:00",
+          "end": "2027-12-16T19:00:00+01:00"
+        },
+        {
+          "start": "2027-12-23T18:00:00+01:00",
+          "end": "2027-12-23T19:00:00+01:00"
+        },
+        {
+          "start": "2027-12-30T18:00:00+01:00",
+          "end": "2027-12-30T19:00:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        }
+      ],
+      "listedAt": "2027-01-01T09:23:26+01:00"
     },
     {
       "id": "rf4wx2db",
@@ -45276,6 +46439,571 @@
       }
     },
     {
+      "id": "29mdge1q",
+      "providerId": "hellerhofer-sv",
+      "venueId": "hellerhofer-sv",
+      "title": "Eltern-Kind-Turnen (2–3 Jahre) – Dienstag 16–17 Uhr",
+      "summary": "Bewegungsspaß für Kinder von 2 bis 3 Jahren zusammen mit einem Elternteil, mit viel Körperkontakt und Bewegungsabläufen. Vorher Probetraining mit dem Trainer absprechen.",
+      "category": "bewegung",
+      "topics": [
+        "eltern-kind-turnen",
+        "bewegung"
+      ],
+      "format": "regelmaessig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Probetraining vorher mit dem Trainer absprechen",
+        "checkedAt": "2027-01-01T09:13:17+01:00"
+      },
+      "url": "https://hellerhofer-sportverein.de/fit-und-fun/kinderturnen/",
+      "sourceUrl": "https://hellerhofer-sportverein.de/fit-und-fun/kinderturnen/",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      },
+      "sessions": [
+        {
+          "start": "2027-01-12T16:00:00+01:00",
+          "end": "2027-01-12T17:00:00+01:00"
+        },
+        {
+          "start": "2027-01-19T16:00:00+01:00",
+          "end": "2027-01-19T17:00:00+01:00"
+        },
+        {
+          "start": "2027-01-26T16:00:00+01:00",
+          "end": "2027-01-26T17:00:00+01:00"
+        },
+        {
+          "start": "2027-02-02T16:00:00+01:00",
+          "end": "2027-02-02T17:00:00+01:00"
+        },
+        {
+          "start": "2027-02-09T16:00:00+01:00",
+          "end": "2027-02-09T17:00:00+01:00"
+        },
+        {
+          "start": "2027-02-16T16:00:00+01:00",
+          "end": "2027-02-16T17:00:00+01:00"
+        },
+        {
+          "start": "2027-02-23T16:00:00+01:00",
+          "end": "2027-02-23T17:00:00+01:00"
+        },
+        {
+          "start": "2027-03-02T16:00:00+01:00",
+          "end": "2027-03-02T17:00:00+01:00"
+        },
+        {
+          "start": "2027-03-09T16:00:00+01:00",
+          "end": "2027-03-09T17:00:00+01:00"
+        },
+        {
+          "start": "2027-03-16T16:00:00+01:00",
+          "end": "2027-03-16T17:00:00+01:00"
+        },
+        {
+          "start": "2027-04-06T16:00:00+02:00",
+          "end": "2027-04-06T17:00:00+02:00"
+        },
+        {
+          "start": "2027-04-13T16:00:00+02:00",
+          "end": "2027-04-13T17:00:00+02:00"
+        },
+        {
+          "start": "2027-04-20T16:00:00+02:00",
+          "end": "2027-04-20T17:00:00+02:00"
+        },
+        {
+          "start": "2027-04-27T16:00:00+02:00",
+          "end": "2027-04-27T17:00:00+02:00"
+        },
+        {
+          "start": "2027-05-04T16:00:00+02:00",
+          "end": "2027-05-04T17:00:00+02:00"
+        },
+        {
+          "start": "2027-05-11T16:00:00+02:00",
+          "end": "2027-05-11T17:00:00+02:00"
+        },
+        {
+          "start": "2027-05-25T16:00:00+02:00",
+          "end": "2027-05-25T17:00:00+02:00"
+        },
+        {
+          "start": "2027-06-01T16:00:00+02:00",
+          "end": "2027-06-01T17:00:00+02:00"
+        },
+        {
+          "start": "2027-06-08T16:00:00+02:00",
+          "end": "2027-06-08T17:00:00+02:00"
+        },
+        {
+          "start": "2027-06-15T16:00:00+02:00",
+          "end": "2027-06-15T17:00:00+02:00"
+        },
+        {
+          "start": "2027-06-22T16:00:00+02:00",
+          "end": "2027-06-22T17:00:00+02:00"
+        },
+        {
+          "start": "2027-06-29T16:00:00+02:00",
+          "end": "2027-06-29T17:00:00+02:00"
+        },
+        {
+          "start": "2027-07-06T16:00:00+02:00",
+          "end": "2027-07-06T17:00:00+02:00"
+        },
+        {
+          "start": "2027-07-13T16:00:00+02:00",
+          "end": "2027-07-13T17:00:00+02:00"
+        },
+        {
+          "start": "2027-09-07T16:00:00+02:00",
+          "end": "2027-09-07T17:00:00+02:00"
+        },
+        {
+          "start": "2027-09-14T16:00:00+02:00",
+          "end": "2027-09-14T17:00:00+02:00"
+        },
+        {
+          "start": "2027-09-21T16:00:00+02:00",
+          "end": "2027-09-21T17:00:00+02:00"
+        },
+        {
+          "start": "2027-09-28T16:00:00+02:00",
+          "end": "2027-09-28T17:00:00+02:00"
+        },
+        {
+          "start": "2027-10-05T16:00:00+02:00",
+          "end": "2027-10-05T17:00:00+02:00"
+        },
+        {
+          "start": "2027-10-12T16:00:00+02:00",
+          "end": "2027-10-12T17:00:00+02:00"
+        },
+        {
+          "start": "2027-10-19T16:00:00+02:00",
+          "end": "2027-10-19T17:00:00+02:00"
+        },
+        {
+          "start": "2027-11-09T16:00:00+01:00",
+          "end": "2027-11-09T17:00:00+01:00"
+        },
+        {
+          "start": "2027-11-16T16:00:00+01:00",
+          "end": "2027-11-16T17:00:00+01:00"
+        },
+        {
+          "start": "2027-11-23T16:00:00+01:00",
+          "end": "2027-11-23T17:00:00+01:00"
+        },
+        {
+          "start": "2027-11-30T16:00:00+01:00",
+          "end": "2027-11-30T17:00:00+01:00"
+        },
+        {
+          "start": "2027-12-07T16:00:00+01:00",
+          "end": "2027-12-07T17:00:00+01:00"
+        },
+        {
+          "start": "2027-12-14T16:00:00+01:00",
+          "end": "2027-12-14T17:00:00+01:00"
+        },
+        {
+          "start": "2027-12-21T16:00:00+01:00",
+          "end": "2027-12-21T17:00:00+01:00"
+        }
+      ],
+      "listedAt": "2027-01-01T09:23:26+01:00"
+    },
+    {
+      "id": "8s2tt3gp",
+      "providerId": "hellerhofer-sv",
+      "venueId": "hellerhofer-sv",
+      "title": "Eltern-Kind-Turnen (2–3 Jahre) – Donnerstag 16–17 Uhr",
+      "summary": "Bewegungsspaß für Kinder von 2 bis 3 Jahren zusammen mit einem Elternteil, mit viel Körperkontakt und Bewegungsabläufen. Vorher Probetraining mit dem Trainer absprechen.",
+      "category": "bewegung",
+      "topics": [
+        "eltern-kind-turnen",
+        "bewegung"
+      ],
+      "format": "regelmaessig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Probetraining vorher mit dem Trainer absprechen",
+        "checkedAt": "2027-01-01T09:13:17+01:00"
+      },
+      "url": "https://hellerhofer-sportverein.de/fit-und-fun/kinderturnen/",
+      "sourceUrl": "https://hellerhofer-sportverein.de/fit-und-fun/kinderturnen/",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      },
+      "sessions": [
+        {
+          "start": "2027-01-07T16:00:00+01:00",
+          "end": "2027-01-07T17:00:00+01:00"
+        },
+        {
+          "start": "2027-01-14T16:00:00+01:00",
+          "end": "2027-01-14T17:00:00+01:00"
+        },
+        {
+          "start": "2027-01-21T16:00:00+01:00",
+          "end": "2027-01-21T17:00:00+01:00"
+        },
+        {
+          "start": "2027-01-28T16:00:00+01:00",
+          "end": "2027-01-28T17:00:00+01:00"
+        },
+        {
+          "start": "2027-02-04T16:00:00+01:00",
+          "end": "2027-02-04T17:00:00+01:00"
+        },
+        {
+          "start": "2027-02-11T16:00:00+01:00",
+          "end": "2027-02-11T17:00:00+01:00"
+        },
+        {
+          "start": "2027-02-18T16:00:00+01:00",
+          "end": "2027-02-18T17:00:00+01:00"
+        },
+        {
+          "start": "2027-02-25T16:00:00+01:00",
+          "end": "2027-02-25T17:00:00+01:00"
+        },
+        {
+          "start": "2027-03-04T16:00:00+01:00",
+          "end": "2027-03-04T17:00:00+01:00"
+        },
+        {
+          "start": "2027-03-11T16:00:00+01:00",
+          "end": "2027-03-11T17:00:00+01:00"
+        },
+        {
+          "start": "2027-03-18T16:00:00+01:00",
+          "end": "2027-03-18T17:00:00+01:00"
+        },
+        {
+          "start": "2027-04-08T16:00:00+02:00",
+          "end": "2027-04-08T17:00:00+02:00"
+        },
+        {
+          "start": "2027-04-15T16:00:00+02:00",
+          "end": "2027-04-15T17:00:00+02:00"
+        },
+        {
+          "start": "2027-04-22T16:00:00+02:00",
+          "end": "2027-04-22T17:00:00+02:00"
+        },
+        {
+          "start": "2027-04-29T16:00:00+02:00",
+          "end": "2027-04-29T17:00:00+02:00"
+        },
+        {
+          "start": "2027-05-06T16:00:00+02:00",
+          "end": "2027-05-06T17:00:00+02:00",
+          "maybeOff": "Christi Himmelfahrt"
+        },
+        {
+          "start": "2027-05-13T16:00:00+02:00",
+          "end": "2027-05-13T17:00:00+02:00"
+        },
+        {
+          "start": "2027-05-20T16:00:00+02:00",
+          "end": "2027-05-20T17:00:00+02:00"
+        },
+        {
+          "start": "2027-05-27T16:00:00+02:00",
+          "end": "2027-05-27T17:00:00+02:00",
+          "maybeOff": "Fronleichnam"
+        },
+        {
+          "start": "2027-06-03T16:00:00+02:00",
+          "end": "2027-06-03T17:00:00+02:00"
+        },
+        {
+          "start": "2027-06-10T16:00:00+02:00",
+          "end": "2027-06-10T17:00:00+02:00"
+        },
+        {
+          "start": "2027-06-17T16:00:00+02:00",
+          "end": "2027-06-17T17:00:00+02:00"
+        },
+        {
+          "start": "2027-06-24T16:00:00+02:00",
+          "end": "2027-06-24T17:00:00+02:00"
+        },
+        {
+          "start": "2027-07-01T16:00:00+02:00",
+          "end": "2027-07-01T17:00:00+02:00"
+        },
+        {
+          "start": "2027-07-08T16:00:00+02:00",
+          "end": "2027-07-08T17:00:00+02:00"
+        },
+        {
+          "start": "2027-07-15T16:00:00+02:00",
+          "end": "2027-07-15T17:00:00+02:00"
+        },
+        {
+          "start": "2027-09-02T16:00:00+02:00",
+          "end": "2027-09-02T17:00:00+02:00"
+        },
+        {
+          "start": "2027-09-09T16:00:00+02:00",
+          "end": "2027-09-09T17:00:00+02:00"
+        },
+        {
+          "start": "2027-09-16T16:00:00+02:00",
+          "end": "2027-09-16T17:00:00+02:00"
+        },
+        {
+          "start": "2027-09-23T16:00:00+02:00",
+          "end": "2027-09-23T17:00:00+02:00"
+        },
+        {
+          "start": "2027-09-30T16:00:00+02:00",
+          "end": "2027-09-30T17:00:00+02:00"
+        },
+        {
+          "start": "2027-10-07T16:00:00+02:00",
+          "end": "2027-10-07T17:00:00+02:00"
+        },
+        {
+          "start": "2027-10-14T16:00:00+02:00",
+          "end": "2027-10-14T17:00:00+02:00"
+        },
+        {
+          "start": "2027-10-21T16:00:00+02:00",
+          "end": "2027-10-21T17:00:00+02:00"
+        },
+        {
+          "start": "2027-11-11T16:00:00+01:00",
+          "end": "2027-11-11T17:00:00+01:00"
+        },
+        {
+          "start": "2027-11-18T16:00:00+01:00",
+          "end": "2027-11-18T17:00:00+01:00"
+        },
+        {
+          "start": "2027-11-25T16:00:00+01:00",
+          "end": "2027-11-25T17:00:00+01:00"
+        },
+        {
+          "start": "2027-12-02T16:00:00+01:00",
+          "end": "2027-12-02T17:00:00+01:00"
+        },
+        {
+          "start": "2027-12-09T16:00:00+01:00",
+          "end": "2027-12-09T17:00:00+01:00"
+        },
+        {
+          "start": "2027-12-16T16:00:00+01:00",
+          "end": "2027-12-16T17:00:00+01:00"
+        },
+        {
+          "start": "2027-12-23T16:00:00+01:00",
+          "end": "2027-12-23T17:00:00+01:00"
+        }
+      ],
+      "listedAt": "2027-01-01T09:23:26+01:00"
+    },
+    {
+      "id": "q7uzt9nw",
+      "providerId": "hellerhofer-sv",
+      "venueId": "hellerhofer-sv",
+      "title": "Eltern-Kind-Turnen (2–3 Jahre) – Mittwoch 17–18 Uhr",
+      "summary": "Bewegungsspaß für Kinder von 2 bis 3 Jahren zusammen mit einem Elternteil, mit viel Körperkontakt und Bewegungsabläufen. Vorher Probetraining mit dem Trainer absprechen.",
+      "category": "bewegung",
+      "topics": [
+        "eltern-kind-turnen",
+        "bewegung"
+      ],
+      "format": "regelmaessig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Probetraining vorher mit dem Trainer absprechen",
+        "checkedAt": "2027-01-01T09:13:17+01:00"
+      },
+      "url": "https://hellerhofer-sportverein.de/fit-und-fun/kinderturnen/",
+      "sourceUrl": "https://hellerhofer-sportverein.de/fit-und-fun/kinderturnen/",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      },
+      "sessions": [
+        {
+          "start": "2027-01-13T17:00:00+01:00",
+          "end": "2027-01-13T18:00:00+01:00"
+        },
+        {
+          "start": "2027-01-20T17:00:00+01:00",
+          "end": "2027-01-20T18:00:00+01:00"
+        },
+        {
+          "start": "2027-01-27T17:00:00+01:00",
+          "end": "2027-01-27T18:00:00+01:00"
+        },
+        {
+          "start": "2027-02-03T17:00:00+01:00",
+          "end": "2027-02-03T18:00:00+01:00"
+        },
+        {
+          "start": "2027-02-10T17:00:00+01:00",
+          "end": "2027-02-10T18:00:00+01:00"
+        },
+        {
+          "start": "2027-02-17T17:00:00+01:00",
+          "end": "2027-02-17T18:00:00+01:00"
+        },
+        {
+          "start": "2027-02-24T17:00:00+01:00",
+          "end": "2027-02-24T18:00:00+01:00"
+        },
+        {
+          "start": "2027-03-03T17:00:00+01:00",
+          "end": "2027-03-03T18:00:00+01:00"
+        },
+        {
+          "start": "2027-03-10T17:00:00+01:00",
+          "end": "2027-03-10T18:00:00+01:00"
+        },
+        {
+          "start": "2027-03-17T17:00:00+01:00",
+          "end": "2027-03-17T18:00:00+01:00"
+        },
+        {
+          "start": "2027-04-07T17:00:00+02:00",
+          "end": "2027-04-07T18:00:00+02:00"
+        },
+        {
+          "start": "2027-04-14T17:00:00+02:00",
+          "end": "2027-04-14T18:00:00+02:00"
+        },
+        {
+          "start": "2027-04-21T17:00:00+02:00",
+          "end": "2027-04-21T18:00:00+02:00"
+        },
+        {
+          "start": "2027-04-28T17:00:00+02:00",
+          "end": "2027-04-28T18:00:00+02:00"
+        },
+        {
+          "start": "2027-05-05T17:00:00+02:00",
+          "end": "2027-05-05T18:00:00+02:00"
+        },
+        {
+          "start": "2027-05-12T17:00:00+02:00",
+          "end": "2027-05-12T18:00:00+02:00"
+        },
+        {
+          "start": "2027-05-19T17:00:00+02:00",
+          "end": "2027-05-19T18:00:00+02:00"
+        },
+        {
+          "start": "2027-05-26T17:00:00+02:00",
+          "end": "2027-05-26T18:00:00+02:00"
+        },
+        {
+          "start": "2027-06-02T17:00:00+02:00",
+          "end": "2027-06-02T18:00:00+02:00"
+        },
+        {
+          "start": "2027-06-09T17:00:00+02:00",
+          "end": "2027-06-09T18:00:00+02:00"
+        },
+        {
+          "start": "2027-06-16T17:00:00+02:00",
+          "end": "2027-06-16T18:00:00+02:00"
+        },
+        {
+          "start": "2027-06-23T17:00:00+02:00",
+          "end": "2027-06-23T18:00:00+02:00"
+        },
+        {
+          "start": "2027-06-30T17:00:00+02:00",
+          "end": "2027-06-30T18:00:00+02:00"
+        },
+        {
+          "start": "2027-07-07T17:00:00+02:00",
+          "end": "2027-07-07T18:00:00+02:00"
+        },
+        {
+          "start": "2027-07-14T17:00:00+02:00",
+          "end": "2027-07-14T18:00:00+02:00"
+        },
+        {
+          "start": "2027-09-01T17:00:00+02:00",
+          "end": "2027-09-01T18:00:00+02:00"
+        },
+        {
+          "start": "2027-09-08T17:00:00+02:00",
+          "end": "2027-09-08T18:00:00+02:00"
+        },
+        {
+          "start": "2027-09-15T17:00:00+02:00",
+          "end": "2027-09-15T18:00:00+02:00"
+        },
+        {
+          "start": "2027-09-22T17:00:00+02:00",
+          "end": "2027-09-22T18:00:00+02:00"
+        },
+        {
+          "start": "2027-09-29T17:00:00+02:00",
+          "end": "2027-09-29T18:00:00+02:00"
+        },
+        {
+          "start": "2027-10-06T17:00:00+02:00",
+          "end": "2027-10-06T18:00:00+02:00"
+        },
+        {
+          "start": "2027-10-13T17:00:00+02:00",
+          "end": "2027-10-13T18:00:00+02:00"
+        },
+        {
+          "start": "2027-10-20T17:00:00+02:00",
+          "end": "2027-10-20T18:00:00+02:00"
+        },
+        {
+          "start": "2027-11-10T17:00:00+01:00",
+          "end": "2027-11-10T18:00:00+01:00"
+        },
+        {
+          "start": "2027-11-17T17:00:00+01:00",
+          "end": "2027-11-17T18:00:00+01:00"
+        },
+        {
+          "start": "2027-11-24T17:00:00+01:00",
+          "end": "2027-11-24T18:00:00+01:00"
+        },
+        {
+          "start": "2027-12-01T17:00:00+01:00",
+          "end": "2027-12-01T18:00:00+01:00"
+        },
+        {
+          "start": "2027-12-08T17:00:00+01:00",
+          "end": "2027-12-08T18:00:00+01:00"
+        },
+        {
+          "start": "2027-12-15T17:00:00+01:00",
+          "end": "2027-12-15T18:00:00+01:00"
+        },
+        {
+          "start": "2027-12-22T17:00:00+01:00",
+          "end": "2027-12-22T18:00:00+01:00"
+        }
+      ],
+      "listedAt": "2027-01-01T09:23:26+01:00"
+    },
+    {
       "id": "fsox1aw3",
       "providerId": "herz-und-sinn",
       "venueId": "herz-und-sinn",
@@ -45289,7 +47017,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "140 €",
       "availability": {
         "status": "frei",
         "note": "freie Plätze",
@@ -45297,10 +47024,6 @@
       },
       "url": "https://widgets.yolawo.de/w/63a53281103b064ebbca8930",
       "sourceUrl": "https://widgets.yolawo.de/w/63a53281103b064ebbca8930",
-      "age": {
-        "minMonths": 15,
-        "maxMonths": 18
-      },
       "sessions": [
         {
           "start": "2027-01-13T15:15:00+01:00",
@@ -45336,7 +47059,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2027-01-01T06:25:27+01:00"
+      "listedAt": "2027-01-01T06:25:27+01:00",
+      "price": "140 €",
+      "age": {
+        "minMonths": 15,
+        "maxMonths": 18
+      }
     },
     {
       "id": "vcq8zhcf",
@@ -50311,267 +52039,11 @@
       }
     },
     {
-      "id": "lvv4gjdo",
-      "providerId": "ksv-kaiserswerth-eltern-kind",
-      "venueId": "ksv-kaiserswerth-eltern-kind-theodor-fliedner-gymnasium",
-      "title": "Eltern-Kind-Turnen (2–4 Jahre), Freitag 15–16 Uhr",
-      "summary": "Kinder von 2 bis 4 Jahren turnen mit ihren Eltern an Stationen mit Bällen, Klettern und Springen; die Stunde beginnt und endet gemeinsam, mit Musik- und Spielritualen. Für das Kinderprogramm gelten Vereinsregeln, die man vor einer Mitgliedschaft lesen soll.",
-      "category": "bewegung",
-      "topics": [
-        "eltern-kind-turnen",
-        "bewegung"
-      ],
-      "format": "regelmaessig",
-      "registration": "mit-anmeldung",
-      "cost": "kostenpflichtig",
-      "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über die Kursanmeldung auf der Website; Platzzahl nicht angegeben",
-        "checkedAt": "2027-01-01T06:20:12+01:00"
-      },
-      "url": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
-      "sourceUrl": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
-      "sessions": [
-        {
-          "start": "2027-01-01T15:00:00+01:00",
-          "end": "2027-01-01T16:00:00+01:00",
-          "maybeOff": "Neujahr"
-        },
-        {
-          "start": "2027-01-08T15:00:00+01:00",
-          "end": "2027-01-08T16:00:00+01:00"
-        },
-        {
-          "start": "2027-01-15T15:00:00+01:00",
-          "end": "2027-01-15T16:00:00+01:00"
-        },
-        {
-          "start": "2027-01-22T15:00:00+01:00",
-          "end": "2027-01-22T16:00:00+01:00"
-        },
-        {
-          "start": "2027-01-29T15:00:00+01:00",
-          "end": "2027-01-29T16:00:00+01:00"
-        },
-        {
-          "start": "2027-02-05T15:00:00+01:00",
-          "end": "2027-02-05T16:00:00+01:00"
-        },
-        {
-          "start": "2027-02-12T15:00:00+01:00",
-          "end": "2027-02-12T16:00:00+01:00"
-        },
-        {
-          "start": "2027-02-19T15:00:00+01:00",
-          "end": "2027-02-19T16:00:00+01:00"
-        },
-        {
-          "start": "2027-02-26T15:00:00+01:00",
-          "end": "2027-02-26T16:00:00+01:00"
-        },
-        {
-          "start": "2027-03-05T15:00:00+01:00",
-          "end": "2027-03-05T16:00:00+01:00"
-        },
-        {
-          "start": "2027-03-12T15:00:00+01:00",
-          "end": "2027-03-12T16:00:00+01:00"
-        },
-        {
-          "start": "2027-03-19T15:00:00+01:00",
-          "end": "2027-03-19T16:00:00+01:00"
-        },
-        {
-          "start": "2027-03-26T15:00:00+01:00",
-          "end": "2027-03-26T16:00:00+01:00",
-          "maybeOff": "Karfreitag"
-        },
-        {
-          "start": "2027-04-02T15:00:00+02:00",
-          "end": "2027-04-02T16:00:00+02:00",
-          "maybeOff": "Osterferien"
-        },
-        {
-          "start": "2027-04-09T15:00:00+02:00",
-          "end": "2027-04-09T16:00:00+02:00"
-        },
-        {
-          "start": "2027-04-16T15:00:00+02:00",
-          "end": "2027-04-16T16:00:00+02:00"
-        },
-        {
-          "start": "2027-04-23T15:00:00+02:00",
-          "end": "2027-04-23T16:00:00+02:00"
-        },
-        {
-          "start": "2027-04-30T15:00:00+02:00",
-          "end": "2027-04-30T16:00:00+02:00"
-        },
-        {
-          "start": "2027-05-07T15:00:00+02:00",
-          "end": "2027-05-07T16:00:00+02:00"
-        },
-        {
-          "start": "2027-05-14T15:00:00+02:00",
-          "end": "2027-05-14T16:00:00+02:00"
-        },
-        {
-          "start": "2027-05-21T15:00:00+02:00",
-          "end": "2027-05-21T16:00:00+02:00"
-        },
-        {
-          "start": "2027-05-28T15:00:00+02:00",
-          "end": "2027-05-28T16:00:00+02:00"
-        },
-        {
-          "start": "2027-06-04T15:00:00+02:00",
-          "end": "2027-06-04T16:00:00+02:00"
-        },
-        {
-          "start": "2027-06-11T15:00:00+02:00",
-          "end": "2027-06-11T16:00:00+02:00"
-        },
-        {
-          "start": "2027-06-18T15:00:00+02:00",
-          "end": "2027-06-18T16:00:00+02:00"
-        },
-        {
-          "start": "2027-06-25T15:00:00+02:00",
-          "end": "2027-06-25T16:00:00+02:00"
-        },
-        {
-          "start": "2027-07-02T15:00:00+02:00",
-          "end": "2027-07-02T16:00:00+02:00"
-        },
-        {
-          "start": "2027-07-09T15:00:00+02:00",
-          "end": "2027-07-09T16:00:00+02:00"
-        },
-        {
-          "start": "2027-07-16T15:00:00+02:00",
-          "end": "2027-07-16T16:00:00+02:00"
-        },
-        {
-          "start": "2027-07-23T15:00:00+02:00",
-          "end": "2027-07-23T16:00:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-07-30T15:00:00+02:00",
-          "end": "2027-07-30T16:00:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-06T15:00:00+02:00",
-          "end": "2027-08-06T16:00:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-13T15:00:00+02:00",
-          "end": "2027-08-13T16:00:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-20T15:00:00+02:00",
-          "end": "2027-08-20T16:00:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-27T15:00:00+02:00",
-          "end": "2027-08-27T16:00:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-09-03T15:00:00+02:00",
-          "end": "2027-09-03T16:00:00+02:00"
-        },
-        {
-          "start": "2027-09-10T15:00:00+02:00",
-          "end": "2027-09-10T16:00:00+02:00"
-        },
-        {
-          "start": "2027-09-17T15:00:00+02:00",
-          "end": "2027-09-17T16:00:00+02:00"
-        },
-        {
-          "start": "2027-09-24T15:00:00+02:00",
-          "end": "2027-09-24T16:00:00+02:00"
-        },
-        {
-          "start": "2027-10-01T15:00:00+02:00",
-          "end": "2027-10-01T16:00:00+02:00"
-        },
-        {
-          "start": "2027-10-08T15:00:00+02:00",
-          "end": "2027-10-08T16:00:00+02:00"
-        },
-        {
-          "start": "2027-10-15T15:00:00+02:00",
-          "end": "2027-10-15T16:00:00+02:00"
-        },
-        {
-          "start": "2027-10-22T15:00:00+02:00",
-          "end": "2027-10-22T16:00:00+02:00"
-        },
-        {
-          "start": "2027-10-29T15:00:00+02:00",
-          "end": "2027-10-29T16:00:00+02:00",
-          "maybeOff": "Herbstferien"
-        },
-        {
-          "start": "2027-11-05T15:00:00+01:00",
-          "end": "2027-11-05T16:00:00+01:00",
-          "maybeOff": "Herbstferien"
-        },
-        {
-          "start": "2027-11-12T15:00:00+01:00",
-          "end": "2027-11-12T16:00:00+01:00"
-        },
-        {
-          "start": "2027-11-19T15:00:00+01:00",
-          "end": "2027-11-19T16:00:00+01:00"
-        },
-        {
-          "start": "2027-11-26T15:00:00+01:00",
-          "end": "2027-11-26T16:00:00+01:00"
-        },
-        {
-          "start": "2027-12-03T15:00:00+01:00",
-          "end": "2027-12-03T16:00:00+01:00"
-        },
-        {
-          "start": "2027-12-10T15:00:00+01:00",
-          "end": "2027-12-10T16:00:00+01:00"
-        },
-        {
-          "start": "2027-12-17T15:00:00+01:00",
-          "end": "2027-12-17T16:00:00+01:00"
-        },
-        {
-          "start": "2027-12-24T15:00:00+01:00",
-          "end": "2027-12-24T16:00:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
-        {
-          "start": "2027-12-31T15:00:00+01:00",
-          "end": "2027-12-31T16:00:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        }
-      ],
-      "listedAt": "2026-12-29T00:04:27+01:00",
-      "price": "76 € pro Jahr",
-      "membershipFee": true,
-      "age": {
-        "minMonths": 24,
-        "maxMonths": 36
-      }
-    },
-    {
       "id": "0e14p69j",
       "providerId": "ksv-kaiserswerth-eltern-kind",
       "venueId": "ksv-kaiserswerth-eltern-kind",
-      "title": "Eltern-Kind-Turnen (2–4 Jahre), Freitag 16–17 Uhr",
-      "summary": "Kinder von 2 bis 4 Jahren turnen mit ihren Eltern an Stationen mit Bällen, Klettern und Springen; die Stunde beginnt und endet gemeinsam, mit Musik- und Spielritualen. Für das Kinderprogramm gelten Vereinsregeln, die man vor einer Mitgliedschaft lesen soll.",
+      "title": "Eltern-Kind-Turnen 2–3 J., Fr 16–17 Uhr, Grundschule",
+      "summary": "Gemeinsames Turnen für Kinder von zwei bis drei Jahren mit ihren Eltern, wöchentlich im Sportverein.",
       "category": "bewegung",
       "topics": [
         "eltern-kind-turnen",
@@ -50582,11 +52054,15 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "unbekannt",
-        "note": "Anmeldung über die Kursanmeldung auf der Website; Platzzahl nicht angegeben",
-        "checkedAt": "2027-01-01T06:20:12+01:00"
+        "note": "Anmeldung über die Kursanmeldung auf der Website; Plätze nicht angegeben",
+        "checkedAt": "2027-01-01T09:13:17+01:00"
       },
-      "url": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
-      "sourceUrl": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
+      "url": "https://ksv-duesseldorf.de/de/pages/sportprogramm-neu",
+      "sourceUrl": "https://ksv-duesseldorf.de/de/pages/sportprogramm-neu",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      },
       "sessions": [
         {
           "start": "2027-01-01T16:00:00+01:00",
@@ -50816,18 +52292,14 @@
       ],
       "listedAt": "2026-12-29T00:04:27+01:00",
       "price": "76 € pro Jahr",
-      "membershipFee": true,
-      "age": {
-        "minMonths": 24,
-        "maxMonths": 36
-      }
+      "membershipFee": true
     },
     {
       "id": "7w4vf3q9",
       "providerId": "ksv-kaiserswerth-eltern-kind",
       "venueId": "ksv-kaiserswerth-eltern-kind-theodor-fliedner-gymnasium",
-      "title": "Eltern-Kind-Turnen (2–4 Jahre), Freitag 16–17 Uhr, Fliedner-Gymnasium",
-      "summary": "Kinder von 2 bis 4 Jahren turnen mit ihren Eltern an Stationen mit Bällen, Klettern und Springen; die Stunde beginnt und endet gemeinsam, mit Musik- und Spielritualen. Für das Kinderprogramm gelten Vereinsregeln, die man vor einer Mitgliedschaft lesen soll.",
+      "title": "Eltern-Kind-Turnen 2–3 J., Fr 16–17 Uhr, Theodor-Fliedner-Gymnasium",
+      "summary": "Gemeinsames Turnen für Kinder von zwei bis drei Jahren mit ihren Eltern, wöchentlich im Sportverein.",
       "category": "bewegung",
       "topics": [
         "eltern-kind-turnen",
@@ -50838,11 +52310,15 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "unbekannt",
-        "note": "Anmeldung über die Kursanmeldung auf der Website; Platzzahl nicht angegeben",
-        "checkedAt": "2027-01-01T06:20:12+01:00"
+        "note": "Anmeldung über die Kursanmeldung auf der Website; Plätze nicht angegeben",
+        "checkedAt": "2027-01-01T09:13:17+01:00"
       },
-      "url": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
-      "sourceUrl": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
+      "url": "https://ksv-duesseldorf.de/de/pages/sportprogramm-neu",
+      "sourceUrl": "https://ksv-duesseldorf.de/de/pages/sportprogramm-neu",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      },
       "sessions": [
         {
           "start": "2027-01-01T16:00:00+01:00",
@@ -51072,18 +52548,14 @@
       ],
       "listedAt": "2026-12-29T00:04:27+01:00",
       "price": "76 € pro Jahr",
-      "membershipFee": true,
-      "age": {
-        "minMonths": 24,
-        "maxMonths": 36
-      }
+      "membershipFee": true
     },
     {
       "id": "2klsbg5q",
       "providerId": "ksv-kaiserswerth-eltern-kind",
       "venueId": "ksv-kaiserswerth-eltern-kind",
-      "title": "Eltern-Kind-Turnen (2–4 Jahre), Freitag 17–18 Uhr",
-      "summary": "Kinder von 2 bis 4 Jahren turnen mit ihren Eltern an Stationen mit Bällen, Klettern und Springen; die Stunde beginnt und endet gemeinsam, mit Musik- und Spielritualen. Für das Kinderprogramm gelten Vereinsregeln, die man vor einer Mitgliedschaft lesen soll.",
+      "title": "Eltern-Kind-Turnen 2–3 J., Fr 17–18 Uhr, Grundschule",
+      "summary": "Gemeinsames Turnen für Kinder von zwei bis drei Jahren mit ihren Eltern, wöchentlich im Sportverein.",
       "category": "bewegung",
       "topics": [
         "eltern-kind-turnen",
@@ -51094,11 +52566,15 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "unbekannt",
-        "note": "Anmeldung über die Kursanmeldung auf der Website; Platzzahl nicht angegeben",
-        "checkedAt": "2027-01-01T06:20:12+01:00"
+        "note": "Anmeldung über die Kursanmeldung auf der Website; Plätze nicht angegeben",
+        "checkedAt": "2027-01-01T09:13:17+01:00"
       },
-      "url": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
-      "sourceUrl": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
+      "url": "https://ksv-duesseldorf.de/de/pages/sportprogramm-neu",
+      "sourceUrl": "https://ksv-duesseldorf.de/de/pages/sportprogramm-neu",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      },
       "sessions": [
         {
           "start": "2027-01-01T17:00:00+01:00",
@@ -51328,18 +52804,14 @@
       ],
       "listedAt": "2026-12-29T00:04:27+01:00",
       "price": "76 € pro Jahr",
-      "membershipFee": true,
-      "age": {
-        "minMonths": 24,
-        "maxMonths": 36
-      }
+      "membershipFee": true
     },
     {
       "id": "pr6rdxh2",
       "providerId": "ksv-kaiserswerth-eltern-kind",
       "venueId": "ksv-kaiserswerth-eltern-kind",
-      "title": "Eltern-Kind-Turnen (2–4 Jahre), Mittwoch 16–17 Uhr",
-      "summary": "Kinder von 2 bis 4 Jahren turnen mit ihren Eltern an Stationen mit Bällen, Klettern und Springen; die Stunde beginnt und endet gemeinsam, mit Musik- und Spielritualen. Für das Kinderprogramm gelten Vereinsregeln, die man vor einer Mitgliedschaft lesen soll.",
+      "title": "Eltern-Kind-Turnen 2–3 J., Mi 16–17 Uhr, Grundschule",
+      "summary": "Gemeinsames Turnen für Kinder von zwei bis drei Jahren mit ihren Eltern, wöchentlich im Sportverein.",
       "category": "bewegung",
       "topics": [
         "eltern-kind-turnen",
@@ -51350,11 +52822,15 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "unbekannt",
-        "note": "Anmeldung über die Kursanmeldung auf der Website; Platzzahl nicht angegeben",
-        "checkedAt": "2027-01-01T06:20:12+01:00"
+        "note": "Anmeldung über die Kursanmeldung auf der Website; Plätze nicht angegeben",
+        "checkedAt": "2027-01-01T09:13:17+01:00"
       },
-      "url": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
-      "sourceUrl": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
+      "url": "https://ksv-duesseldorf.de/de/pages/sportprogramm-neu",
+      "sourceUrl": "https://ksv-duesseldorf.de/de/pages/sportprogramm-neu",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      },
       "sessions": [
         {
           "start": "2027-01-06T16:00:00+01:00",
@@ -51579,18 +53055,14 @@
       ],
       "listedAt": "2026-12-29T00:04:27+01:00",
       "price": "76 € pro Jahr",
-      "membershipFee": true,
-      "age": {
-        "minMonths": 24,
-        "maxMonths": 36
-      }
+      "membershipFee": true
     },
     {
       "id": "11tt39xr",
       "providerId": "ksv-kaiserswerth-eltern-kind",
       "venueId": "ksv-kaiserswerth-eltern-kind-lohausen",
-      "title": "Eltern-Kind-Turnen (2–4 Jahre), Mittwoch 16–17 Uhr, Lohausen",
-      "summary": "Kinder von 2 bis 4 Jahren turnen mit ihren Eltern an Stationen mit Bällen, Klettern und Springen; die Stunde beginnt und endet gemeinsam, mit Musik- und Spielritualen. Für das Kinderprogramm gelten Vereinsregeln, die man vor einer Mitgliedschaft lesen soll.",
+      "title": "Eltern-Kind-Turnen 2–3 J., Mi 16–17 Uhr, Lohausen",
+      "summary": "Gemeinsames Turnen für Kinder von zwei bis drei Jahren mit ihren Eltern, wöchentlich im Sportverein.",
       "category": "bewegung",
       "topics": [
         "eltern-kind-turnen",
@@ -51601,11 +53073,15 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "unbekannt",
-        "note": "Anmeldung über die Kursanmeldung auf der Website; Platzzahl nicht angegeben",
-        "checkedAt": "2027-01-01T06:20:12+01:00"
+        "note": "Anmeldung über die Kursanmeldung auf der Website; Plätze nicht angegeben",
+        "checkedAt": "2027-01-01T09:13:17+01:00"
       },
-      "url": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
-      "sourceUrl": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
+      "url": "https://ksv-duesseldorf.de/de/pages/sportprogramm-neu",
+      "sourceUrl": "https://ksv-duesseldorf.de/de/pages/sportprogramm-neu",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      },
       "sessions": [
         {
           "start": "2027-01-06T16:00:00+01:00",
@@ -51830,18 +53306,14 @@
       ],
       "listedAt": "2026-12-29T00:04:27+01:00",
       "price": "76 € pro Jahr",
-      "membershipFee": true,
-      "age": {
-        "minMonths": 24,
-        "maxMonths": 36
-      }
+      "membershipFee": true
     },
     {
       "id": "wks8tr6y",
       "providerId": "ksv-kaiserswerth-eltern-kind",
       "venueId": "ksv-kaiserswerth-eltern-kind",
-      "title": "Eltern-Kind-Turnen (2–4 Jahre), Mittwoch 17–18 Uhr",
-      "summary": "Kinder von 2 bis 4 Jahren turnen mit ihren Eltern an Stationen mit Bällen, Klettern und Springen; die Stunde beginnt und endet gemeinsam, mit Musik- und Spielritualen. Für das Kinderprogramm gelten Vereinsregeln, die man vor einer Mitgliedschaft lesen soll.",
+      "title": "Eltern-Kind-Turnen 2–3 J., Mi 17–18 Uhr, Grundschule",
+      "summary": "Gemeinsames Turnen für Kinder von zwei bis drei Jahren mit ihren Eltern, wöchentlich im Sportverein.",
       "category": "bewegung",
       "topics": [
         "eltern-kind-turnen",
@@ -51852,11 +53324,15 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "unbekannt",
-        "note": "Anmeldung über die Kursanmeldung auf der Website; Platzzahl nicht angegeben",
-        "checkedAt": "2027-01-01T06:20:12+01:00"
+        "note": "Anmeldung über die Kursanmeldung auf der Website; Plätze nicht angegeben",
+        "checkedAt": "2027-01-01T09:13:17+01:00"
       },
-      "url": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
-      "sourceUrl": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
+      "url": "https://ksv-duesseldorf.de/de/pages/sportprogramm-neu",
+      "sourceUrl": "https://ksv-duesseldorf.de/de/pages/sportprogramm-neu",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      },
       "sessions": [
         {
           "start": "2027-01-06T17:00:00+01:00",
@@ -52081,11 +53557,7 @@
       ],
       "listedAt": "2026-12-29T00:04:27+01:00",
       "price": "76 € pro Jahr",
-      "membershipFee": true,
-      "age": {
-        "minMonths": 24,
-        "maxMonths": 36
-      }
+      "membershipFee": true
     },
     {
       "id": "vbufux24",
@@ -52104,14 +53576,10 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Kursanmeldung auf der Website; Plätze nicht angegeben",
-        "checkedAt": "2027-01-01T06:20:12+01:00"
+        "checkedAt": "2027-01-01T09:13:17+01:00"
       },
       "url": "https://ksv-duesseldorf.de/de/pages/sportprogramm-neu",
       "sourceUrl": "https://ksv-duesseldorf.de/de/pages/sportprogramm-neu",
-      "age": {
-        "minMonths": 24,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-03T10:00:00+01:00",
@@ -52334,259 +53802,10 @@
           "maybeOff": "2. Weihnachtsfeiertag"
         }
       ],
-      "listedAt": "2027-01-01T06:25:27+01:00"
-    },
-    {
-      "id": "o3dkhzfv",
-      "providerId": "ksv-kaiserswerth-eltern-kind",
-      "venueId": "ksv-kaiserswerth-eltern-kind",
-      "title": "Krabbel- und Lauflerngruppe (1–2 Jahre), Montag 16–17 Uhr",
-      "summary": "Kinder von 1 bis 2 Jahren krabbeln und laufen im Bewegungsparcours und lernen behutsam den Umgang mit Gleichaltrigen. Vor einer Mitgliedschaft sind die Regeln des Kinderprogramms zu lesen.",
-      "category": "krabbel-spielgruppen",
-      "topics": [
-        "krabbelgruppe",
-        "eltern-kind-gruppe"
-      ],
-      "format": "regelmaessig",
-      "registration": "mit-anmeldung",
-      "cost": "kostenpflichtig",
-      "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über die Kursanmeldung auf der Website; Platzzahl nicht angegeben",
-        "checkedAt": "2027-01-01T06:20:12+01:00"
-      },
-      "url": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
-      "sourceUrl": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
-      "sessions": [
-        {
-          "start": "2027-01-04T16:00:00+01:00",
-          "end": "2027-01-04T17:00:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
-        {
-          "start": "2027-01-11T16:00:00+01:00",
-          "end": "2027-01-11T17:00:00+01:00"
-        },
-        {
-          "start": "2027-01-18T16:00:00+01:00",
-          "end": "2027-01-18T17:00:00+01:00"
-        },
-        {
-          "start": "2027-01-25T16:00:00+01:00",
-          "end": "2027-01-25T17:00:00+01:00"
-        },
-        {
-          "start": "2027-02-01T16:00:00+01:00",
-          "end": "2027-02-01T17:00:00+01:00"
-        },
-        {
-          "start": "2027-02-08T16:00:00+01:00",
-          "end": "2027-02-08T17:00:00+01:00"
-        },
-        {
-          "start": "2027-02-15T16:00:00+01:00",
-          "end": "2027-02-15T17:00:00+01:00"
-        },
-        {
-          "start": "2027-02-22T16:00:00+01:00",
-          "end": "2027-02-22T17:00:00+01:00"
-        },
-        {
-          "start": "2027-03-01T16:00:00+01:00",
-          "end": "2027-03-01T17:00:00+01:00"
-        },
-        {
-          "start": "2027-03-08T16:00:00+01:00",
-          "end": "2027-03-08T17:00:00+01:00"
-        },
-        {
-          "start": "2027-03-15T16:00:00+01:00",
-          "end": "2027-03-15T17:00:00+01:00"
-        },
-        {
-          "start": "2027-03-22T16:00:00+01:00",
-          "end": "2027-03-22T17:00:00+01:00",
-          "maybeOff": "Osterferien"
-        },
-        {
-          "start": "2027-03-29T16:00:00+02:00",
-          "end": "2027-03-29T17:00:00+02:00",
-          "maybeOff": "Ostermontag"
-        },
-        {
-          "start": "2027-04-05T16:00:00+02:00",
-          "end": "2027-04-05T17:00:00+02:00"
-        },
-        {
-          "start": "2027-04-12T16:00:00+02:00",
-          "end": "2027-04-12T17:00:00+02:00"
-        },
-        {
-          "start": "2027-04-19T16:00:00+02:00",
-          "end": "2027-04-19T17:00:00+02:00"
-        },
-        {
-          "start": "2027-04-26T16:00:00+02:00",
-          "end": "2027-04-26T17:00:00+02:00"
-        },
-        {
-          "start": "2027-05-03T16:00:00+02:00",
-          "end": "2027-05-03T17:00:00+02:00"
-        },
-        {
-          "start": "2027-05-10T16:00:00+02:00",
-          "end": "2027-05-10T17:00:00+02:00"
-        },
-        {
-          "start": "2027-05-17T16:00:00+02:00",
-          "end": "2027-05-17T17:00:00+02:00",
-          "maybeOff": "Pfingstmontag"
-        },
-        {
-          "start": "2027-05-24T16:00:00+02:00",
-          "end": "2027-05-24T17:00:00+02:00"
-        },
-        {
-          "start": "2027-05-31T16:00:00+02:00",
-          "end": "2027-05-31T17:00:00+02:00"
-        },
-        {
-          "start": "2027-06-07T16:00:00+02:00",
-          "end": "2027-06-07T17:00:00+02:00"
-        },
-        {
-          "start": "2027-06-14T16:00:00+02:00",
-          "end": "2027-06-14T17:00:00+02:00"
-        },
-        {
-          "start": "2027-06-21T16:00:00+02:00",
-          "end": "2027-06-21T17:00:00+02:00"
-        },
-        {
-          "start": "2027-06-28T16:00:00+02:00",
-          "end": "2027-06-28T17:00:00+02:00"
-        },
-        {
-          "start": "2027-07-05T16:00:00+02:00",
-          "end": "2027-07-05T17:00:00+02:00"
-        },
-        {
-          "start": "2027-07-12T16:00:00+02:00",
-          "end": "2027-07-12T17:00:00+02:00"
-        },
-        {
-          "start": "2027-07-19T16:00:00+02:00",
-          "end": "2027-07-19T17:00:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-07-26T16:00:00+02:00",
-          "end": "2027-07-26T17:00:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-02T16:00:00+02:00",
-          "end": "2027-08-02T17:00:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-09T16:00:00+02:00",
-          "end": "2027-08-09T17:00:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-16T16:00:00+02:00",
-          "end": "2027-08-16T17:00:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-23T16:00:00+02:00",
-          "end": "2027-08-23T17:00:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-30T16:00:00+02:00",
-          "end": "2027-08-30T17:00:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-09-06T16:00:00+02:00",
-          "end": "2027-09-06T17:00:00+02:00"
-        },
-        {
-          "start": "2027-09-13T16:00:00+02:00",
-          "end": "2027-09-13T17:00:00+02:00"
-        },
-        {
-          "start": "2027-09-20T16:00:00+02:00",
-          "end": "2027-09-20T17:00:00+02:00"
-        },
-        {
-          "start": "2027-09-27T16:00:00+02:00",
-          "end": "2027-09-27T17:00:00+02:00"
-        },
-        {
-          "start": "2027-10-04T16:00:00+02:00",
-          "end": "2027-10-04T17:00:00+02:00"
-        },
-        {
-          "start": "2027-10-11T16:00:00+02:00",
-          "end": "2027-10-11T17:00:00+02:00"
-        },
-        {
-          "start": "2027-10-18T16:00:00+02:00",
-          "end": "2027-10-18T17:00:00+02:00"
-        },
-        {
-          "start": "2027-10-25T16:00:00+02:00",
-          "end": "2027-10-25T17:00:00+02:00",
-          "maybeOff": "Herbstferien"
-        },
-        {
-          "start": "2027-11-01T16:00:00+01:00",
-          "end": "2027-11-01T17:00:00+01:00",
-          "maybeOff": "Allerheiligen"
-        },
-        {
-          "start": "2027-11-08T16:00:00+01:00",
-          "end": "2027-11-08T17:00:00+01:00"
-        },
-        {
-          "start": "2027-11-15T16:00:00+01:00",
-          "end": "2027-11-15T17:00:00+01:00"
-        },
-        {
-          "start": "2027-11-22T16:00:00+01:00",
-          "end": "2027-11-22T17:00:00+01:00"
-        },
-        {
-          "start": "2027-11-29T16:00:00+01:00",
-          "end": "2027-11-29T17:00:00+01:00"
-        },
-        {
-          "start": "2027-12-06T16:00:00+01:00",
-          "end": "2027-12-06T17:00:00+01:00"
-        },
-        {
-          "start": "2027-12-13T16:00:00+01:00",
-          "end": "2027-12-13T17:00:00+01:00"
-        },
-        {
-          "start": "2027-12-20T16:00:00+01:00",
-          "end": "2027-12-20T17:00:00+01:00"
-        },
-        {
-          "start": "2027-12-27T16:00:00+01:00",
-          "end": "2027-12-27T17:00:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        }
-      ],
-      "listedAt": "2026-12-29T00:04:27+01:00",
-      "price": "76 € pro Jahr",
-      "membershipFee": true,
+      "listedAt": "2027-01-01T06:25:27+01:00",
       "age": {
-        "minMonths": 12,
-        "maxMonths": 24
+        "minMonths": 24,
+        "maxMonths": 36
       }
     },
     {
@@ -52606,7 +53825,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Kursanmeldung auf der Website; Plätze nicht angegeben",
-        "checkedAt": "2027-01-01T06:20:12+01:00"
+        "checkedAt": "2027-01-01T09:13:17+01:00"
       },
       "url": "https://ksv-duesseldorf.de/de/pages/sportprogramm-neu",
       "sourceUrl": "https://ksv-duesseldorf.de/de/pages/sportprogramm-neu",
@@ -52837,7 +54056,264 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2027-01-01T06:25:27+01:00"
+      "listedAt": "2027-01-01T06:25:27+01:00",
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 24
+      }
+    },
+    {
+      "id": "o3dkhzfv",
+      "providerId": "ksv-kaiserswerth-eltern-kind",
+      "venueId": "ksv-kaiserswerth-eltern-kind",
+      "title": "Krabbelgruppe 1 J., Mo 16–17 Uhr, Grundschule",
+      "summary": "Spiel- und Bewegungsgruppe für Kinder um ein Jahr mit ihren Eltern, montags im Sportverein.",
+      "category": "krabbel-spielgruppen",
+      "topics": [
+        "krabbelgruppe",
+        "eltern-kind-gruppe"
+      ],
+      "format": "regelmaessig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Anmeldung über die Kursanmeldung auf der Website; Plätze nicht angegeben",
+        "checkedAt": "2027-01-01T09:13:17+01:00"
+      },
+      "url": "https://ksv-duesseldorf.de/de/pages/sportprogramm-neu",
+      "sourceUrl": "https://ksv-duesseldorf.de/de/pages/sportprogramm-neu",
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 24
+      },
+      "sessions": [
+        {
+          "start": "2027-01-04T16:00:00+01:00",
+          "end": "2027-01-04T17:00:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2027-01-11T16:00:00+01:00",
+          "end": "2027-01-11T17:00:00+01:00"
+        },
+        {
+          "start": "2027-01-18T16:00:00+01:00",
+          "end": "2027-01-18T17:00:00+01:00"
+        },
+        {
+          "start": "2027-01-25T16:00:00+01:00",
+          "end": "2027-01-25T17:00:00+01:00"
+        },
+        {
+          "start": "2027-02-01T16:00:00+01:00",
+          "end": "2027-02-01T17:00:00+01:00"
+        },
+        {
+          "start": "2027-02-08T16:00:00+01:00",
+          "end": "2027-02-08T17:00:00+01:00"
+        },
+        {
+          "start": "2027-02-15T16:00:00+01:00",
+          "end": "2027-02-15T17:00:00+01:00"
+        },
+        {
+          "start": "2027-02-22T16:00:00+01:00",
+          "end": "2027-02-22T17:00:00+01:00"
+        },
+        {
+          "start": "2027-03-01T16:00:00+01:00",
+          "end": "2027-03-01T17:00:00+01:00"
+        },
+        {
+          "start": "2027-03-08T16:00:00+01:00",
+          "end": "2027-03-08T17:00:00+01:00"
+        },
+        {
+          "start": "2027-03-15T16:00:00+01:00",
+          "end": "2027-03-15T17:00:00+01:00"
+        },
+        {
+          "start": "2027-03-22T16:00:00+01:00",
+          "end": "2027-03-22T17:00:00+01:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-03-29T16:00:00+02:00",
+          "end": "2027-03-29T17:00:00+02:00",
+          "maybeOff": "Ostermontag"
+        },
+        {
+          "start": "2027-04-05T16:00:00+02:00",
+          "end": "2027-04-05T17:00:00+02:00"
+        },
+        {
+          "start": "2027-04-12T16:00:00+02:00",
+          "end": "2027-04-12T17:00:00+02:00"
+        },
+        {
+          "start": "2027-04-19T16:00:00+02:00",
+          "end": "2027-04-19T17:00:00+02:00"
+        },
+        {
+          "start": "2027-04-26T16:00:00+02:00",
+          "end": "2027-04-26T17:00:00+02:00"
+        },
+        {
+          "start": "2027-05-03T16:00:00+02:00",
+          "end": "2027-05-03T17:00:00+02:00"
+        },
+        {
+          "start": "2027-05-10T16:00:00+02:00",
+          "end": "2027-05-10T17:00:00+02:00"
+        },
+        {
+          "start": "2027-05-17T16:00:00+02:00",
+          "end": "2027-05-17T17:00:00+02:00",
+          "maybeOff": "Pfingstmontag"
+        },
+        {
+          "start": "2027-05-24T16:00:00+02:00",
+          "end": "2027-05-24T17:00:00+02:00"
+        },
+        {
+          "start": "2027-05-31T16:00:00+02:00",
+          "end": "2027-05-31T17:00:00+02:00"
+        },
+        {
+          "start": "2027-06-07T16:00:00+02:00",
+          "end": "2027-06-07T17:00:00+02:00"
+        },
+        {
+          "start": "2027-06-14T16:00:00+02:00",
+          "end": "2027-06-14T17:00:00+02:00"
+        },
+        {
+          "start": "2027-06-21T16:00:00+02:00",
+          "end": "2027-06-21T17:00:00+02:00"
+        },
+        {
+          "start": "2027-06-28T16:00:00+02:00",
+          "end": "2027-06-28T17:00:00+02:00"
+        },
+        {
+          "start": "2027-07-05T16:00:00+02:00",
+          "end": "2027-07-05T17:00:00+02:00"
+        },
+        {
+          "start": "2027-07-12T16:00:00+02:00",
+          "end": "2027-07-12T17:00:00+02:00"
+        },
+        {
+          "start": "2027-07-19T16:00:00+02:00",
+          "end": "2027-07-19T17:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-26T16:00:00+02:00",
+          "end": "2027-07-26T17:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-02T16:00:00+02:00",
+          "end": "2027-08-02T17:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-09T16:00:00+02:00",
+          "end": "2027-08-09T17:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-16T16:00:00+02:00",
+          "end": "2027-08-16T17:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-23T16:00:00+02:00",
+          "end": "2027-08-23T17:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-30T16:00:00+02:00",
+          "end": "2027-08-30T17:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-09-06T16:00:00+02:00",
+          "end": "2027-09-06T17:00:00+02:00"
+        },
+        {
+          "start": "2027-09-13T16:00:00+02:00",
+          "end": "2027-09-13T17:00:00+02:00"
+        },
+        {
+          "start": "2027-09-20T16:00:00+02:00",
+          "end": "2027-09-20T17:00:00+02:00"
+        },
+        {
+          "start": "2027-09-27T16:00:00+02:00",
+          "end": "2027-09-27T17:00:00+02:00"
+        },
+        {
+          "start": "2027-10-04T16:00:00+02:00",
+          "end": "2027-10-04T17:00:00+02:00"
+        },
+        {
+          "start": "2027-10-11T16:00:00+02:00",
+          "end": "2027-10-11T17:00:00+02:00"
+        },
+        {
+          "start": "2027-10-18T16:00:00+02:00",
+          "end": "2027-10-18T17:00:00+02:00"
+        },
+        {
+          "start": "2027-10-25T16:00:00+02:00",
+          "end": "2027-10-25T17:00:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-11-01T16:00:00+01:00",
+          "end": "2027-11-01T17:00:00+01:00",
+          "maybeOff": "Allerheiligen"
+        },
+        {
+          "start": "2027-11-08T16:00:00+01:00",
+          "end": "2027-11-08T17:00:00+01:00"
+        },
+        {
+          "start": "2027-11-15T16:00:00+01:00",
+          "end": "2027-11-15T17:00:00+01:00"
+        },
+        {
+          "start": "2027-11-22T16:00:00+01:00",
+          "end": "2027-11-22T17:00:00+01:00"
+        },
+        {
+          "start": "2027-11-29T16:00:00+01:00",
+          "end": "2027-11-29T17:00:00+01:00"
+        },
+        {
+          "start": "2027-12-06T16:00:00+01:00",
+          "end": "2027-12-06T17:00:00+01:00"
+        },
+        {
+          "start": "2027-12-13T16:00:00+01:00",
+          "end": "2027-12-13T17:00:00+01:00"
+        },
+        {
+          "start": "2027-12-20T16:00:00+01:00",
+          "end": "2027-12-20T17:00:00+01:00"
+        },
+        {
+          "start": "2027-12-27T16:00:00+01:00",
+          "end": "2027-12-27T17:00:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        }
+      ],
+      "listedAt": "2026-12-29T00:04:27+01:00",
+      "price": "76 € pro Jahr",
+      "membershipFee": true
     },
     {
       "id": "3hvl0a60",
@@ -52971,7 +54447,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenlos",
-      "price": "0,00 €",
       "availability": {
         "status": "ausgebucht",
         "note": "Ausgebucht, Interessentenliste möglich",
@@ -52979,10 +54454,6 @@
       },
       "url": "https://kikudoo.com/mama-macht-1/courses/QXyVbW",
       "sourceUrl": "https://kikudoo.com/mama-macht-1/courses/QXyVbW",
-      "age": {
-        "minMonths": 1,
-        "maxMonths": 4
-      },
       "sessions": [
         {
           "start": "2027-01-15T12:00:00+01:00",
@@ -53014,7 +54485,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2027-01-01T06:25:27+01:00"
+      "listedAt": "2027-01-01T06:25:27+01:00",
+      "price": "0,00 €",
+      "age": {
+        "minMonths": 1,
+        "maxMonths": 4
+      }
     },
     {
       "id": "yigt28zs",
@@ -53030,7 +54506,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "119,00 €",
       "availability": {
         "status": "warteliste",
         "note": "Keine Platzangabe, nur Interessentenliste; Buchung mit Passwort bis 7. Feb.",
@@ -53038,10 +54513,6 @@
       },
       "url": "https://kikudoo.com/mama-macht-1/courses/Qo83oW",
       "sourceUrl": "https://kikudoo.com/mama-macht-1/courses/Qo83oW",
-      "age": {
-        "minMonths": 6,
-        "maxMonths": 9
-      },
       "sessions": [
         {
           "start": "2027-03-11T11:45:00+01:00",
@@ -53073,7 +54544,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2027-01-01T06:25:27+01:00"
+      "listedAt": "2027-01-01T06:25:27+01:00",
+      "price": "119,00 €",
+      "age": {
+        "minMonths": 6,
+        "maxMonths": 9
+      }
     },
     {
       "id": "jio1x6yc",
@@ -53089,7 +54565,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "119,00 €",
       "availability": {
         "status": "warteliste",
         "note": "Keine Platzangabe, nur Interessentenliste; Buchung mit Passwort bis 7. Feb.",
@@ -53097,10 +54572,6 @@
       },
       "url": "https://kikudoo.com/mama-macht-1/courses/Qo83oW",
       "sourceUrl": "https://kikudoo.com/mama-macht-1/courses/Qo83oW",
-      "age": {
-        "minMonths": 6,
-        "maxMonths": 9
-      },
       "sessions": [
         {
           "start": "2027-03-03T09:30:00+01:00",
@@ -53132,7 +54603,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2027-01-01T06:25:27+01:00"
+      "listedAt": "2027-01-01T06:25:27+01:00",
+      "price": "119,00 €",
+      "age": {
+        "minMonths": 6,
+        "maxMonths": 9
+      }
     },
     {
       "id": "6k1hvf4w",
@@ -53614,7 +55090,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "119,00 €",
       "availability": {
         "status": "unbekannt",
         "note": "2 von 7 Terminen ausgebucht; Buchung online über Kikudoo",
@@ -53622,10 +55097,6 @@
       },
       "url": "https://kikudoo.com/mama-macht-1/courses/EaygpE",
       "sourceUrl": "https://kikudoo.com/mama-macht-1/courses/EaygpE",
-      "age": {
-        "minMonths": 10,
-        "maxMonths": 24
-      },
       "sessions": [
         {
           "start": "2027-03-11T10:30:00+01:00",
@@ -53657,7 +55128,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2027-01-01T06:25:27+01:00"
+      "listedAt": "2027-01-01T06:25:27+01:00",
+      "price": "119,00 €",
+      "age": {
+        "minMonths": 10,
+        "maxMonths": 24
+      }
     },
     {
       "id": "wy457fqw",
@@ -53673,7 +55149,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "119,00 €",
       "availability": {
         "status": "unbekannt",
         "note": "2 von 7 Terminen ausgebucht; Buchung online über Kikudoo",
@@ -53681,10 +55156,6 @@
       },
       "url": "https://kikudoo.com/mama-macht-1/courses/EaygpE",
       "sourceUrl": "https://kikudoo.com/mama-macht-1/courses/EaygpE",
-      "age": {
-        "minMonths": 10,
-        "maxMonths": 24
-      },
       "sessions": [
         {
           "start": "2027-03-12T10:45:00+01:00",
@@ -53716,7 +55187,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2027-01-01T06:25:27+01:00"
+      "listedAt": "2027-01-01T06:25:27+01:00",
+      "price": "119,00 €",
+      "age": {
+        "minMonths": 10,
+        "maxMonths": 24
+      }
     },
     {
       "id": "b30oexw2",
@@ -53732,7 +55208,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "119,00 €",
       "availability": {
         "status": "unbekannt",
         "note": "2 von 7 Terminen ausgebucht; Buchung online über Kikudoo",
@@ -53740,10 +55215,6 @@
       },
       "url": "https://kikudoo.com/mama-macht-1/courses/EaygpE",
       "sourceUrl": "https://kikudoo.com/mama-macht-1/courses/EaygpE",
-      "age": {
-        "minMonths": 10,
-        "maxMonths": 24
-      },
       "sessions": [
         {
           "start": "2027-03-12T09:30:00+01:00",
@@ -53775,7 +55246,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2027-01-01T06:25:27+01:00"
+      "listedAt": "2027-01-01T06:25:27+01:00",
+      "price": "119,00 €",
+      "age": {
+        "minMonths": 10,
+        "maxMonths": 24
+      }
     },
     {
       "id": "t6hlfxiw",
@@ -57034,10 +58510,6 @@
       },
       "url": "https://www.dhaus.de/programm/spielplan/2027-03/",
       "sourceUrl": "https://www.dhaus.de/programm/spielplan/2027-03/",
-      "age": {
-        "minMonths": 24,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-03-02T10:00:00+01:00",
@@ -57045,7 +58517,11 @@
         }
       ],
       "listedAt": "2027-01-01T06:25:27+01:00",
-      "price": "Kinder/Jugendliche 7 €, Erwachsene 13 € (Junges Schauspiel im Central)"
+      "price": "Kinder/Jugendliche 7 €, Erwachsene 13 € (Junges Schauspiel im Central)",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      }
     },
     {
       "id": "jt5ztj0z",
@@ -57067,10 +58543,6 @@
       },
       "url": "https://www.dhaus.de/programm/spielplan/2027-03/",
       "sourceUrl": "https://www.dhaus.de/programm/spielplan/2027-03/",
-      "age": {
-        "minMonths": 24,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-03-03T10:00:00+01:00",
@@ -57078,7 +58550,11 @@
         }
       ],
       "listedAt": "2027-01-01T06:25:27+01:00",
-      "price": "Kinder/Jugendliche 7 €, Erwachsene 13 € (Junges Schauspiel im Central)"
+      "price": "Kinder/Jugendliche 7 €, Erwachsene 13 € (Junges Schauspiel im Central)",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      }
     },
     {
       "id": "cscc28z0",
@@ -57100,10 +58576,6 @@
       },
       "url": "https://www.dhaus.de/programm/spielplan/2027-03/",
       "sourceUrl": "https://www.dhaus.de/programm/spielplan/2027-03/",
-      "age": {
-        "minMonths": 24,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-03-09T10:00:00+01:00",
@@ -57111,7 +58583,11 @@
         }
       ],
       "listedAt": "2027-01-01T06:25:27+01:00",
-      "price": "Kinder/Jugendliche 7 €, Erwachsene 13 € (Junges Schauspiel im Central)"
+      "price": "Kinder/Jugendliche 7 €, Erwachsene 13 € (Junges Schauspiel im Central)",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      }
     },
     {
       "id": "ywh8l7kk",
@@ -57133,10 +58609,6 @@
       },
       "url": "https://www.dhaus.de/programm/spielplan/2027-03/",
       "sourceUrl": "https://www.dhaus.de/programm/spielplan/2027-03/",
-      "age": {
-        "minMonths": 24,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-03-10T10:00:00+01:00",
@@ -57144,7 +58616,11 @@
         }
       ],
       "listedAt": "2027-01-01T06:25:27+01:00",
-      "price": "Kinder/Jugendliche 7 €, Erwachsene 13 € (Junges Schauspiel im Central)"
+      "price": "Kinder/Jugendliche 7 €, Erwachsene 13 € (Junges Schauspiel im Central)",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      }
     },
     {
       "id": "th6kh5i0",
@@ -57166,10 +58642,6 @@
       },
       "url": "https://www.dhaus.de/programm/spielplan/2027-03/",
       "sourceUrl": "https://www.dhaus.de/programm/spielplan/2027-03/",
-      "age": {
-        "minMonths": 24,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-03-30T10:00:00+02:00",
@@ -57177,7 +58649,11 @@
         }
       ],
       "listedAt": "2027-01-01T06:25:27+01:00",
-      "price": "Kinder/Jugendliche 7 €, Erwachsene 13 € (Junges Schauspiel im Central)"
+      "price": "Kinder/Jugendliche 7 €, Erwachsene 13 € (Junges Schauspiel im Central)",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      }
     },
     {
       "id": "7xiet6qd",
@@ -57199,10 +58675,6 @@
       },
       "url": "https://www.dhaus.de/programm/spielplan/2027-03/",
       "sourceUrl": "https://www.dhaus.de/programm/spielplan/2027-03/",
-      "age": {
-        "minMonths": 24,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-03-31T10:00:00+02:00",
@@ -57210,7 +58682,765 @@
         }
       ],
       "listedAt": "2027-01-01T06:25:27+01:00",
-      "price": "Kinder/Jugendliche 7 €, Erwachsene 13 € (Junges Schauspiel im Central)"
+      "price": "Kinder/Jugendliche 7 €, Erwachsene 13 € (Junges Schauspiel im Central)",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      }
+    },
+    {
+      "id": "r0n27mkn",
+      "providerId": "sfd-75-duesseldorf-sued",
+      "venueId": "sfd-75-duesseldorf-sued",
+      "title": "Eltern-Kind-Turnen (2–4 Jahre), Dienstag 16:15",
+      "summary": "Gemeinsames Turnen für Eltern und Kinder von 2 bis 4 Jahren in der Turnhalle Itterschule, geleitet von Marion. Ein Elternteil muss Vereinsmitglied sein.",
+      "category": "bewegung",
+      "topics": [
+        "eltern-kind-turnen",
+        "bewegung"
+      ],
+      "format": "regelmaessig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "10 € pro Monat (1. Kind), 6,50 € (2. Kind), 3. Kind kostenfrei; Erwachsene 16 € pro Monat; einmalige Aufnahmegebühr 15 €",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Anmeldung beim Verein; ein Elternteil muss Mitglied sein",
+        "checkedAt": "2027-01-01T09:13:17+01:00"
+      },
+      "url": "https://www.sfd.de/vereinssport/turnen/",
+      "sourceUrl": "https://www.sfd.de/vereinssport/turnen/",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      },
+      "sessions": [
+        {
+          "start": "2027-01-05T16:15:00+01:00",
+          "end": "2027-01-05T17:15:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2027-01-12T16:15:00+01:00",
+          "end": "2027-01-12T17:15:00+01:00"
+        },
+        {
+          "start": "2027-01-19T16:15:00+01:00",
+          "end": "2027-01-19T17:15:00+01:00"
+        },
+        {
+          "start": "2027-01-26T16:15:00+01:00",
+          "end": "2027-01-26T17:15:00+01:00"
+        },
+        {
+          "start": "2027-02-02T16:15:00+01:00",
+          "end": "2027-02-02T17:15:00+01:00"
+        },
+        {
+          "start": "2027-02-09T16:15:00+01:00",
+          "end": "2027-02-09T17:15:00+01:00"
+        },
+        {
+          "start": "2027-02-16T16:15:00+01:00",
+          "end": "2027-02-16T17:15:00+01:00"
+        },
+        {
+          "start": "2027-02-23T16:15:00+01:00",
+          "end": "2027-02-23T17:15:00+01:00"
+        },
+        {
+          "start": "2027-03-02T16:15:00+01:00",
+          "end": "2027-03-02T17:15:00+01:00"
+        },
+        {
+          "start": "2027-03-09T16:15:00+01:00",
+          "end": "2027-03-09T17:15:00+01:00"
+        },
+        {
+          "start": "2027-03-16T16:15:00+01:00",
+          "end": "2027-03-16T17:15:00+01:00"
+        },
+        {
+          "start": "2027-03-23T16:15:00+01:00",
+          "end": "2027-03-23T17:15:00+01:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-03-30T16:15:00+02:00",
+          "end": "2027-03-30T17:15:00+02:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-04-06T16:15:00+02:00",
+          "end": "2027-04-06T17:15:00+02:00"
+        },
+        {
+          "start": "2027-04-13T16:15:00+02:00",
+          "end": "2027-04-13T17:15:00+02:00"
+        },
+        {
+          "start": "2027-04-20T16:15:00+02:00",
+          "end": "2027-04-20T17:15:00+02:00"
+        },
+        {
+          "start": "2027-04-27T16:15:00+02:00",
+          "end": "2027-04-27T17:15:00+02:00"
+        },
+        {
+          "start": "2027-05-04T16:15:00+02:00",
+          "end": "2027-05-04T17:15:00+02:00"
+        },
+        {
+          "start": "2027-05-11T16:15:00+02:00",
+          "end": "2027-05-11T17:15:00+02:00"
+        },
+        {
+          "start": "2027-05-18T16:15:00+02:00",
+          "end": "2027-05-18T17:15:00+02:00",
+          "maybeOff": "Pfingstferien"
+        },
+        {
+          "start": "2027-05-25T16:15:00+02:00",
+          "end": "2027-05-25T17:15:00+02:00"
+        },
+        {
+          "start": "2027-06-01T16:15:00+02:00",
+          "end": "2027-06-01T17:15:00+02:00"
+        },
+        {
+          "start": "2027-06-08T16:15:00+02:00",
+          "end": "2027-06-08T17:15:00+02:00"
+        },
+        {
+          "start": "2027-06-15T16:15:00+02:00",
+          "end": "2027-06-15T17:15:00+02:00"
+        },
+        {
+          "start": "2027-06-22T16:15:00+02:00",
+          "end": "2027-06-22T17:15:00+02:00"
+        },
+        {
+          "start": "2027-06-29T16:15:00+02:00",
+          "end": "2027-06-29T17:15:00+02:00"
+        },
+        {
+          "start": "2027-07-06T16:15:00+02:00",
+          "end": "2027-07-06T17:15:00+02:00"
+        },
+        {
+          "start": "2027-07-13T16:15:00+02:00",
+          "end": "2027-07-13T17:15:00+02:00"
+        },
+        {
+          "start": "2027-07-20T16:15:00+02:00",
+          "end": "2027-07-20T17:15:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-27T16:15:00+02:00",
+          "end": "2027-07-27T17:15:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-03T16:15:00+02:00",
+          "end": "2027-08-03T17:15:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-10T16:15:00+02:00",
+          "end": "2027-08-10T17:15:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-17T16:15:00+02:00",
+          "end": "2027-08-17T17:15:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-24T16:15:00+02:00",
+          "end": "2027-08-24T17:15:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-31T16:15:00+02:00",
+          "end": "2027-08-31T17:15:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-09-07T16:15:00+02:00",
+          "end": "2027-09-07T17:15:00+02:00"
+        },
+        {
+          "start": "2027-09-14T16:15:00+02:00",
+          "end": "2027-09-14T17:15:00+02:00"
+        },
+        {
+          "start": "2027-09-21T16:15:00+02:00",
+          "end": "2027-09-21T17:15:00+02:00"
+        },
+        {
+          "start": "2027-09-28T16:15:00+02:00",
+          "end": "2027-09-28T17:15:00+02:00"
+        },
+        {
+          "start": "2027-10-05T16:15:00+02:00",
+          "end": "2027-10-05T17:15:00+02:00"
+        },
+        {
+          "start": "2027-10-12T16:15:00+02:00",
+          "end": "2027-10-12T17:15:00+02:00"
+        },
+        {
+          "start": "2027-10-19T16:15:00+02:00",
+          "end": "2027-10-19T17:15:00+02:00"
+        },
+        {
+          "start": "2027-10-26T16:15:00+02:00",
+          "end": "2027-10-26T17:15:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-11-02T16:15:00+01:00",
+          "end": "2027-11-02T17:15:00+01:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-11-09T16:15:00+01:00",
+          "end": "2027-11-09T17:15:00+01:00"
+        },
+        {
+          "start": "2027-11-16T16:15:00+01:00",
+          "end": "2027-11-16T17:15:00+01:00"
+        },
+        {
+          "start": "2027-11-23T16:15:00+01:00",
+          "end": "2027-11-23T17:15:00+01:00"
+        },
+        {
+          "start": "2027-11-30T16:15:00+01:00",
+          "end": "2027-11-30T17:15:00+01:00"
+        },
+        {
+          "start": "2027-12-07T16:15:00+01:00",
+          "end": "2027-12-07T17:15:00+01:00"
+        },
+        {
+          "start": "2027-12-14T16:15:00+01:00",
+          "end": "2027-12-14T17:15:00+01:00"
+        },
+        {
+          "start": "2027-12-21T16:15:00+01:00",
+          "end": "2027-12-21T17:15:00+01:00"
+        },
+        {
+          "start": "2027-12-28T16:15:00+01:00",
+          "end": "2027-12-28T17:15:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        }
+      ],
+      "listedAt": "2027-01-01T09:23:26+01:00"
+    },
+    {
+      "id": "h0zbb69e",
+      "providerId": "sfd-75-duesseldorf-sued",
+      "venueId": "sfd-75-duesseldorf-sued",
+      "title": "Eltern-Kind-Turnen (2–4 Jahre), Dienstag 17:15",
+      "summary": "Gemeinsames Turnen für Eltern und Kinder von 2 bis 4 Jahren in der Turnhalle Itterschule, geleitet von Marion. Ein Elternteil muss Vereinsmitglied sein.",
+      "category": "bewegung",
+      "topics": [
+        "eltern-kind-turnen",
+        "bewegung"
+      ],
+      "format": "regelmaessig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "10 € pro Monat (1. Kind), 6,50 € (2. Kind), 3. Kind kostenfrei; Erwachsene 16 € pro Monat; einmalige Aufnahmegebühr 15 €",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Anmeldung beim Verein; ein Elternteil muss Mitglied sein",
+        "checkedAt": "2027-01-01T09:13:17+01:00"
+      },
+      "url": "https://www.sfd.de/vereinssport/turnen/",
+      "sourceUrl": "https://www.sfd.de/vereinssport/turnen/",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      },
+      "sessions": [
+        {
+          "start": "2027-01-05T17:15:00+01:00",
+          "end": "2027-01-05T18:15:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2027-01-12T17:15:00+01:00",
+          "end": "2027-01-12T18:15:00+01:00"
+        },
+        {
+          "start": "2027-01-19T17:15:00+01:00",
+          "end": "2027-01-19T18:15:00+01:00"
+        },
+        {
+          "start": "2027-01-26T17:15:00+01:00",
+          "end": "2027-01-26T18:15:00+01:00"
+        },
+        {
+          "start": "2027-02-02T17:15:00+01:00",
+          "end": "2027-02-02T18:15:00+01:00"
+        },
+        {
+          "start": "2027-02-09T17:15:00+01:00",
+          "end": "2027-02-09T18:15:00+01:00"
+        },
+        {
+          "start": "2027-02-16T17:15:00+01:00",
+          "end": "2027-02-16T18:15:00+01:00"
+        },
+        {
+          "start": "2027-02-23T17:15:00+01:00",
+          "end": "2027-02-23T18:15:00+01:00"
+        },
+        {
+          "start": "2027-03-02T17:15:00+01:00",
+          "end": "2027-03-02T18:15:00+01:00"
+        },
+        {
+          "start": "2027-03-09T17:15:00+01:00",
+          "end": "2027-03-09T18:15:00+01:00"
+        },
+        {
+          "start": "2027-03-16T17:15:00+01:00",
+          "end": "2027-03-16T18:15:00+01:00"
+        },
+        {
+          "start": "2027-03-23T17:15:00+01:00",
+          "end": "2027-03-23T18:15:00+01:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-03-30T17:15:00+02:00",
+          "end": "2027-03-30T18:15:00+02:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-04-06T17:15:00+02:00",
+          "end": "2027-04-06T18:15:00+02:00"
+        },
+        {
+          "start": "2027-04-13T17:15:00+02:00",
+          "end": "2027-04-13T18:15:00+02:00"
+        },
+        {
+          "start": "2027-04-20T17:15:00+02:00",
+          "end": "2027-04-20T18:15:00+02:00"
+        },
+        {
+          "start": "2027-04-27T17:15:00+02:00",
+          "end": "2027-04-27T18:15:00+02:00"
+        },
+        {
+          "start": "2027-05-04T17:15:00+02:00",
+          "end": "2027-05-04T18:15:00+02:00"
+        },
+        {
+          "start": "2027-05-11T17:15:00+02:00",
+          "end": "2027-05-11T18:15:00+02:00"
+        },
+        {
+          "start": "2027-05-18T17:15:00+02:00",
+          "end": "2027-05-18T18:15:00+02:00",
+          "maybeOff": "Pfingstferien"
+        },
+        {
+          "start": "2027-05-25T17:15:00+02:00",
+          "end": "2027-05-25T18:15:00+02:00"
+        },
+        {
+          "start": "2027-06-01T17:15:00+02:00",
+          "end": "2027-06-01T18:15:00+02:00"
+        },
+        {
+          "start": "2027-06-08T17:15:00+02:00",
+          "end": "2027-06-08T18:15:00+02:00"
+        },
+        {
+          "start": "2027-06-15T17:15:00+02:00",
+          "end": "2027-06-15T18:15:00+02:00"
+        },
+        {
+          "start": "2027-06-22T17:15:00+02:00",
+          "end": "2027-06-22T18:15:00+02:00"
+        },
+        {
+          "start": "2027-06-29T17:15:00+02:00",
+          "end": "2027-06-29T18:15:00+02:00"
+        },
+        {
+          "start": "2027-07-06T17:15:00+02:00",
+          "end": "2027-07-06T18:15:00+02:00"
+        },
+        {
+          "start": "2027-07-13T17:15:00+02:00",
+          "end": "2027-07-13T18:15:00+02:00"
+        },
+        {
+          "start": "2027-07-20T17:15:00+02:00",
+          "end": "2027-07-20T18:15:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-27T17:15:00+02:00",
+          "end": "2027-07-27T18:15:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-03T17:15:00+02:00",
+          "end": "2027-08-03T18:15:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-10T17:15:00+02:00",
+          "end": "2027-08-10T18:15:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-17T17:15:00+02:00",
+          "end": "2027-08-17T18:15:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-24T17:15:00+02:00",
+          "end": "2027-08-24T18:15:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-31T17:15:00+02:00",
+          "end": "2027-08-31T18:15:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-09-07T17:15:00+02:00",
+          "end": "2027-09-07T18:15:00+02:00"
+        },
+        {
+          "start": "2027-09-14T17:15:00+02:00",
+          "end": "2027-09-14T18:15:00+02:00"
+        },
+        {
+          "start": "2027-09-21T17:15:00+02:00",
+          "end": "2027-09-21T18:15:00+02:00"
+        },
+        {
+          "start": "2027-09-28T17:15:00+02:00",
+          "end": "2027-09-28T18:15:00+02:00"
+        },
+        {
+          "start": "2027-10-05T17:15:00+02:00",
+          "end": "2027-10-05T18:15:00+02:00"
+        },
+        {
+          "start": "2027-10-12T17:15:00+02:00",
+          "end": "2027-10-12T18:15:00+02:00"
+        },
+        {
+          "start": "2027-10-19T17:15:00+02:00",
+          "end": "2027-10-19T18:15:00+02:00"
+        },
+        {
+          "start": "2027-10-26T17:15:00+02:00",
+          "end": "2027-10-26T18:15:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-11-02T17:15:00+01:00",
+          "end": "2027-11-02T18:15:00+01:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-11-09T17:15:00+01:00",
+          "end": "2027-11-09T18:15:00+01:00"
+        },
+        {
+          "start": "2027-11-16T17:15:00+01:00",
+          "end": "2027-11-16T18:15:00+01:00"
+        },
+        {
+          "start": "2027-11-23T17:15:00+01:00",
+          "end": "2027-11-23T18:15:00+01:00"
+        },
+        {
+          "start": "2027-11-30T17:15:00+01:00",
+          "end": "2027-11-30T18:15:00+01:00"
+        },
+        {
+          "start": "2027-12-07T17:15:00+01:00",
+          "end": "2027-12-07T18:15:00+01:00"
+        },
+        {
+          "start": "2027-12-14T17:15:00+01:00",
+          "end": "2027-12-14T18:15:00+01:00"
+        },
+        {
+          "start": "2027-12-21T17:15:00+01:00",
+          "end": "2027-12-21T18:15:00+01:00"
+        },
+        {
+          "start": "2027-12-28T17:15:00+01:00",
+          "end": "2027-12-28T18:15:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        }
+      ],
+      "listedAt": "2027-01-01T09:23:26+01:00"
+    },
+    {
+      "id": "v6uiu7kj",
+      "providerId": "sfd-75-duesseldorf-sued",
+      "venueId": "sfd-75-duesseldorf-sued",
+      "title": "Eltern-Kind-Turnen (2–4 Jahre), Mittwoch 16:15",
+      "summary": "Gemeinsames Turnen für Eltern und Kinder von 2 bis 4 Jahren in der Turnhalle Itterschule, geleitet von Marion. Ein Elternteil muss Vereinsmitglied sein.",
+      "category": "bewegung",
+      "topics": [
+        "eltern-kind-turnen",
+        "bewegung"
+      ],
+      "format": "regelmaessig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "10 € pro Monat (1. Kind), 6,50 € (2. Kind), 3. Kind kostenfrei; Erwachsene 16 € pro Monat; einmalige Aufnahmegebühr 15 €",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Anmeldung beim Verein; ein Elternteil muss Mitglied sein",
+        "checkedAt": "2027-01-01T09:13:17+01:00"
+      },
+      "url": "https://www.sfd.de/vereinssport/turnen/",
+      "sourceUrl": "https://www.sfd.de/vereinssport/turnen/",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      },
+      "sessions": [
+        {
+          "start": "2027-01-06T16:15:00+01:00",
+          "end": "2027-01-06T17:15:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2027-01-13T16:15:00+01:00",
+          "end": "2027-01-13T17:15:00+01:00"
+        },
+        {
+          "start": "2027-01-20T16:15:00+01:00",
+          "end": "2027-01-20T17:15:00+01:00"
+        },
+        {
+          "start": "2027-01-27T16:15:00+01:00",
+          "end": "2027-01-27T17:15:00+01:00"
+        },
+        {
+          "start": "2027-02-03T16:15:00+01:00",
+          "end": "2027-02-03T17:15:00+01:00"
+        },
+        {
+          "start": "2027-02-10T16:15:00+01:00",
+          "end": "2027-02-10T17:15:00+01:00"
+        },
+        {
+          "start": "2027-02-17T16:15:00+01:00",
+          "end": "2027-02-17T17:15:00+01:00"
+        },
+        {
+          "start": "2027-02-24T16:15:00+01:00",
+          "end": "2027-02-24T17:15:00+01:00"
+        },
+        {
+          "start": "2027-03-03T16:15:00+01:00",
+          "end": "2027-03-03T17:15:00+01:00"
+        },
+        {
+          "start": "2027-03-10T16:15:00+01:00",
+          "end": "2027-03-10T17:15:00+01:00"
+        },
+        {
+          "start": "2027-03-17T16:15:00+01:00",
+          "end": "2027-03-17T17:15:00+01:00"
+        },
+        {
+          "start": "2027-03-24T16:15:00+01:00",
+          "end": "2027-03-24T17:15:00+01:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-03-31T16:15:00+02:00",
+          "end": "2027-03-31T17:15:00+02:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-04-07T16:15:00+02:00",
+          "end": "2027-04-07T17:15:00+02:00"
+        },
+        {
+          "start": "2027-04-14T16:15:00+02:00",
+          "end": "2027-04-14T17:15:00+02:00"
+        },
+        {
+          "start": "2027-04-21T16:15:00+02:00",
+          "end": "2027-04-21T17:15:00+02:00"
+        },
+        {
+          "start": "2027-04-28T16:15:00+02:00",
+          "end": "2027-04-28T17:15:00+02:00"
+        },
+        {
+          "start": "2027-05-05T16:15:00+02:00",
+          "end": "2027-05-05T17:15:00+02:00"
+        },
+        {
+          "start": "2027-05-12T16:15:00+02:00",
+          "end": "2027-05-12T17:15:00+02:00"
+        },
+        {
+          "start": "2027-05-19T16:15:00+02:00",
+          "end": "2027-05-19T17:15:00+02:00"
+        },
+        {
+          "start": "2027-05-26T16:15:00+02:00",
+          "end": "2027-05-26T17:15:00+02:00"
+        },
+        {
+          "start": "2027-06-02T16:15:00+02:00",
+          "end": "2027-06-02T17:15:00+02:00"
+        },
+        {
+          "start": "2027-06-09T16:15:00+02:00",
+          "end": "2027-06-09T17:15:00+02:00"
+        },
+        {
+          "start": "2027-06-16T16:15:00+02:00",
+          "end": "2027-06-16T17:15:00+02:00"
+        },
+        {
+          "start": "2027-06-23T16:15:00+02:00",
+          "end": "2027-06-23T17:15:00+02:00"
+        },
+        {
+          "start": "2027-06-30T16:15:00+02:00",
+          "end": "2027-06-30T17:15:00+02:00"
+        },
+        {
+          "start": "2027-07-07T16:15:00+02:00",
+          "end": "2027-07-07T17:15:00+02:00"
+        },
+        {
+          "start": "2027-07-14T16:15:00+02:00",
+          "end": "2027-07-14T17:15:00+02:00"
+        },
+        {
+          "start": "2027-07-21T16:15:00+02:00",
+          "end": "2027-07-21T17:15:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-28T16:15:00+02:00",
+          "end": "2027-07-28T17:15:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-04T16:15:00+02:00",
+          "end": "2027-08-04T17:15:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-11T16:15:00+02:00",
+          "end": "2027-08-11T17:15:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-18T16:15:00+02:00",
+          "end": "2027-08-18T17:15:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-25T16:15:00+02:00",
+          "end": "2027-08-25T17:15:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-09-01T16:15:00+02:00",
+          "end": "2027-09-01T17:15:00+02:00"
+        },
+        {
+          "start": "2027-09-08T16:15:00+02:00",
+          "end": "2027-09-08T17:15:00+02:00"
+        },
+        {
+          "start": "2027-09-15T16:15:00+02:00",
+          "end": "2027-09-15T17:15:00+02:00"
+        },
+        {
+          "start": "2027-09-22T16:15:00+02:00",
+          "end": "2027-09-22T17:15:00+02:00"
+        },
+        {
+          "start": "2027-09-29T16:15:00+02:00",
+          "end": "2027-09-29T17:15:00+02:00"
+        },
+        {
+          "start": "2027-10-06T16:15:00+02:00",
+          "end": "2027-10-06T17:15:00+02:00"
+        },
+        {
+          "start": "2027-10-13T16:15:00+02:00",
+          "end": "2027-10-13T17:15:00+02:00"
+        },
+        {
+          "start": "2027-10-20T16:15:00+02:00",
+          "end": "2027-10-20T17:15:00+02:00"
+        },
+        {
+          "start": "2027-10-27T16:15:00+02:00",
+          "end": "2027-10-27T17:15:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-11-03T16:15:00+01:00",
+          "end": "2027-11-03T17:15:00+01:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-11-10T16:15:00+01:00",
+          "end": "2027-11-10T17:15:00+01:00"
+        },
+        {
+          "start": "2027-11-17T16:15:00+01:00",
+          "end": "2027-11-17T17:15:00+01:00"
+        },
+        {
+          "start": "2027-11-24T16:15:00+01:00",
+          "end": "2027-11-24T17:15:00+01:00"
+        },
+        {
+          "start": "2027-12-01T16:15:00+01:00",
+          "end": "2027-12-01T17:15:00+01:00"
+        },
+        {
+          "start": "2027-12-08T16:15:00+01:00",
+          "end": "2027-12-08T17:15:00+01:00"
+        },
+        {
+          "start": "2027-12-15T16:15:00+01:00",
+          "end": "2027-12-15T17:15:00+01:00"
+        },
+        {
+          "start": "2027-12-22T16:15:00+01:00",
+          "end": "2027-12-22T17:15:00+01:00"
+        },
+        {
+          "start": "2027-12-29T16:15:00+01:00",
+          "end": "2027-12-29T17:15:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        }
+      ],
+      "listedAt": "2027-01-01T09:23:26+01:00"
     },
     {
       "id": "1430pcc7",
@@ -69245,6 +71475,1487 @@
       }
     },
     {
+      "id": "hocjrkhk",
+      "providerId": "tsv-urdenbach-kidsclub",
+      "venueId": "tsv-urdenbach-kidsclub",
+      "title": "Eltern-Kind-Turnen I, Kurs 1 (montags, 2–3 Jahre)",
+      "summary": "Freies Turnangebot für Kinder von 2 bis 3 Jahren mit Elternbegleitung: Die Kinder erkunden selbständig verschiedene Turnstationen. Nach zwei Schnupperterminen ist eine TSV-Mitgliedschaft nötig.",
+      "category": "bewegung",
+      "topics": [
+        "eltern-kind-turnen",
+        "bewegung"
+      ],
+      "format": "regelmaessig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "availability": {
+        "status": "unbekannt",
+        "note": "„Offen für Neu-Mitglieder“; Schnuppertraining über Clubway buchen",
+        "checkedAt": "2027-01-01T09:13:17+01:00"
+      },
+      "url": "https://tsvurdenbach.de/abteilungen/kidsclub/",
+      "sourceUrl": "https://tsvurdenbach.de/abteilungen/kidsclub/",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      },
+      "sessions": [
+        {
+          "start": "2027-01-04T15:00:00+01:00",
+          "end": "2027-01-04T16:00:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2027-01-11T15:00:00+01:00",
+          "end": "2027-01-11T16:00:00+01:00"
+        },
+        {
+          "start": "2027-01-18T15:00:00+01:00",
+          "end": "2027-01-18T16:00:00+01:00"
+        },
+        {
+          "start": "2027-01-25T15:00:00+01:00",
+          "end": "2027-01-25T16:00:00+01:00"
+        },
+        {
+          "start": "2027-02-01T15:00:00+01:00",
+          "end": "2027-02-01T16:00:00+01:00"
+        },
+        {
+          "start": "2027-02-08T15:00:00+01:00",
+          "end": "2027-02-08T16:00:00+01:00"
+        },
+        {
+          "start": "2027-02-15T15:00:00+01:00",
+          "end": "2027-02-15T16:00:00+01:00"
+        },
+        {
+          "start": "2027-02-22T15:00:00+01:00",
+          "end": "2027-02-22T16:00:00+01:00"
+        },
+        {
+          "start": "2027-03-01T15:00:00+01:00",
+          "end": "2027-03-01T16:00:00+01:00"
+        },
+        {
+          "start": "2027-03-08T15:00:00+01:00",
+          "end": "2027-03-08T16:00:00+01:00"
+        },
+        {
+          "start": "2027-03-15T15:00:00+01:00",
+          "end": "2027-03-15T16:00:00+01:00"
+        },
+        {
+          "start": "2027-03-22T15:00:00+01:00",
+          "end": "2027-03-22T16:00:00+01:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-03-29T15:00:00+02:00",
+          "end": "2027-03-29T16:00:00+02:00",
+          "maybeOff": "Ostermontag"
+        },
+        {
+          "start": "2027-04-05T15:00:00+02:00",
+          "end": "2027-04-05T16:00:00+02:00"
+        },
+        {
+          "start": "2027-04-12T15:00:00+02:00",
+          "end": "2027-04-12T16:00:00+02:00"
+        },
+        {
+          "start": "2027-04-19T15:00:00+02:00",
+          "end": "2027-04-19T16:00:00+02:00"
+        },
+        {
+          "start": "2027-04-26T15:00:00+02:00",
+          "end": "2027-04-26T16:00:00+02:00"
+        },
+        {
+          "start": "2027-05-03T15:00:00+02:00",
+          "end": "2027-05-03T16:00:00+02:00"
+        },
+        {
+          "start": "2027-05-10T15:00:00+02:00",
+          "end": "2027-05-10T16:00:00+02:00"
+        },
+        {
+          "start": "2027-05-17T15:00:00+02:00",
+          "end": "2027-05-17T16:00:00+02:00",
+          "maybeOff": "Pfingstmontag"
+        },
+        {
+          "start": "2027-05-24T15:00:00+02:00",
+          "end": "2027-05-24T16:00:00+02:00"
+        },
+        {
+          "start": "2027-05-31T15:00:00+02:00",
+          "end": "2027-05-31T16:00:00+02:00"
+        },
+        {
+          "start": "2027-06-07T15:00:00+02:00",
+          "end": "2027-06-07T16:00:00+02:00"
+        },
+        {
+          "start": "2027-06-14T15:00:00+02:00",
+          "end": "2027-06-14T16:00:00+02:00"
+        },
+        {
+          "start": "2027-06-21T15:00:00+02:00",
+          "end": "2027-06-21T16:00:00+02:00"
+        },
+        {
+          "start": "2027-06-28T15:00:00+02:00",
+          "end": "2027-06-28T16:00:00+02:00"
+        },
+        {
+          "start": "2027-07-05T15:00:00+02:00",
+          "end": "2027-07-05T16:00:00+02:00"
+        },
+        {
+          "start": "2027-07-12T15:00:00+02:00",
+          "end": "2027-07-12T16:00:00+02:00"
+        },
+        {
+          "start": "2027-07-19T15:00:00+02:00",
+          "end": "2027-07-19T16:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-26T15:00:00+02:00",
+          "end": "2027-07-26T16:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-02T15:00:00+02:00",
+          "end": "2027-08-02T16:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-09T15:00:00+02:00",
+          "end": "2027-08-09T16:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-16T15:00:00+02:00",
+          "end": "2027-08-16T16:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-23T15:00:00+02:00",
+          "end": "2027-08-23T16:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-30T15:00:00+02:00",
+          "end": "2027-08-30T16:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-09-06T15:00:00+02:00",
+          "end": "2027-09-06T16:00:00+02:00"
+        },
+        {
+          "start": "2027-09-13T15:00:00+02:00",
+          "end": "2027-09-13T16:00:00+02:00"
+        },
+        {
+          "start": "2027-09-20T15:00:00+02:00",
+          "end": "2027-09-20T16:00:00+02:00"
+        },
+        {
+          "start": "2027-09-27T15:00:00+02:00",
+          "end": "2027-09-27T16:00:00+02:00"
+        },
+        {
+          "start": "2027-10-04T15:00:00+02:00",
+          "end": "2027-10-04T16:00:00+02:00"
+        },
+        {
+          "start": "2027-10-11T15:00:00+02:00",
+          "end": "2027-10-11T16:00:00+02:00"
+        },
+        {
+          "start": "2027-10-18T15:00:00+02:00",
+          "end": "2027-10-18T16:00:00+02:00"
+        },
+        {
+          "start": "2027-10-25T15:00:00+02:00",
+          "end": "2027-10-25T16:00:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-11-01T15:00:00+01:00",
+          "end": "2027-11-01T16:00:00+01:00",
+          "maybeOff": "Allerheiligen"
+        },
+        {
+          "start": "2027-11-08T15:00:00+01:00",
+          "end": "2027-11-08T16:00:00+01:00"
+        },
+        {
+          "start": "2027-11-15T15:00:00+01:00",
+          "end": "2027-11-15T16:00:00+01:00"
+        },
+        {
+          "start": "2027-11-22T15:00:00+01:00",
+          "end": "2027-11-22T16:00:00+01:00"
+        },
+        {
+          "start": "2027-11-29T15:00:00+01:00",
+          "end": "2027-11-29T16:00:00+01:00"
+        },
+        {
+          "start": "2027-12-06T15:00:00+01:00",
+          "end": "2027-12-06T16:00:00+01:00"
+        },
+        {
+          "start": "2027-12-13T15:00:00+01:00",
+          "end": "2027-12-13T16:00:00+01:00"
+        },
+        {
+          "start": "2027-12-20T15:00:00+01:00",
+          "end": "2027-12-20T16:00:00+01:00"
+        },
+        {
+          "start": "2027-12-27T15:00:00+01:00",
+          "end": "2027-12-27T16:00:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        }
+      ],
+      "listedAt": "2027-01-01T09:23:26+01:00",
+      "price": "15,00 € pro Monat (KidsClub-Mitgliedsbeitrag)",
+      "membershipFee": true
+    },
+    {
+      "id": "fe92mkrb",
+      "providerId": "tsv-urdenbach-kidsclub",
+      "venueId": "tsv-urdenbach-kidsclub",
+      "title": "Eltern-Kind-Turnen I, Kurs 2 (freitags, 2–3 Jahre)",
+      "summary": "Freies Turnangebot für Kinder von 2 bis 3 Jahren mit Elternbegleitung: Die Kinder erkunden selbständig verschiedene Turnstationen. Nach zwei Schnupperterminen ist eine TSV-Mitgliedschaft nötig.",
+      "category": "bewegung",
+      "topics": [
+        "eltern-kind-turnen",
+        "bewegung"
+      ],
+      "format": "regelmaessig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "availability": {
+        "status": "unbekannt",
+        "note": "„Offen für Neu-Mitglieder“; Schnuppertraining über Clubway buchen",
+        "checkedAt": "2027-01-01T09:13:17+01:00"
+      },
+      "url": "https://tsvurdenbach.de/abteilungen/kidsclub/",
+      "sourceUrl": "https://tsvurdenbach.de/abteilungen/kidsclub/",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      },
+      "sessions": [
+        {
+          "start": "2027-01-01T15:00:00+01:00",
+          "end": "2027-01-01T16:00:00+01:00",
+          "maybeOff": "Neujahr"
+        },
+        {
+          "start": "2027-01-08T15:00:00+01:00",
+          "end": "2027-01-08T16:00:00+01:00"
+        },
+        {
+          "start": "2027-01-15T15:00:00+01:00",
+          "end": "2027-01-15T16:00:00+01:00"
+        },
+        {
+          "start": "2027-01-22T15:00:00+01:00",
+          "end": "2027-01-22T16:00:00+01:00"
+        },
+        {
+          "start": "2027-01-29T15:00:00+01:00",
+          "end": "2027-01-29T16:00:00+01:00"
+        },
+        {
+          "start": "2027-02-05T15:00:00+01:00",
+          "end": "2027-02-05T16:00:00+01:00"
+        },
+        {
+          "start": "2027-02-12T15:00:00+01:00",
+          "end": "2027-02-12T16:00:00+01:00"
+        },
+        {
+          "start": "2027-02-19T15:00:00+01:00",
+          "end": "2027-02-19T16:00:00+01:00"
+        },
+        {
+          "start": "2027-02-26T15:00:00+01:00",
+          "end": "2027-02-26T16:00:00+01:00"
+        },
+        {
+          "start": "2027-03-05T15:00:00+01:00",
+          "end": "2027-03-05T16:00:00+01:00"
+        },
+        {
+          "start": "2027-03-12T15:00:00+01:00",
+          "end": "2027-03-12T16:00:00+01:00"
+        },
+        {
+          "start": "2027-03-19T15:00:00+01:00",
+          "end": "2027-03-19T16:00:00+01:00"
+        },
+        {
+          "start": "2027-03-26T15:00:00+01:00",
+          "end": "2027-03-26T16:00:00+01:00",
+          "maybeOff": "Karfreitag"
+        },
+        {
+          "start": "2027-04-02T15:00:00+02:00",
+          "end": "2027-04-02T16:00:00+02:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-04-09T15:00:00+02:00",
+          "end": "2027-04-09T16:00:00+02:00"
+        },
+        {
+          "start": "2027-04-16T15:00:00+02:00",
+          "end": "2027-04-16T16:00:00+02:00"
+        },
+        {
+          "start": "2027-04-23T15:00:00+02:00",
+          "end": "2027-04-23T16:00:00+02:00"
+        },
+        {
+          "start": "2027-04-30T15:00:00+02:00",
+          "end": "2027-04-30T16:00:00+02:00"
+        },
+        {
+          "start": "2027-05-07T15:00:00+02:00",
+          "end": "2027-05-07T16:00:00+02:00"
+        },
+        {
+          "start": "2027-05-14T15:00:00+02:00",
+          "end": "2027-05-14T16:00:00+02:00"
+        },
+        {
+          "start": "2027-05-21T15:00:00+02:00",
+          "end": "2027-05-21T16:00:00+02:00"
+        },
+        {
+          "start": "2027-05-28T15:00:00+02:00",
+          "end": "2027-05-28T16:00:00+02:00"
+        },
+        {
+          "start": "2027-06-04T15:00:00+02:00",
+          "end": "2027-06-04T16:00:00+02:00"
+        },
+        {
+          "start": "2027-06-11T15:00:00+02:00",
+          "end": "2027-06-11T16:00:00+02:00"
+        },
+        {
+          "start": "2027-06-18T15:00:00+02:00",
+          "end": "2027-06-18T16:00:00+02:00"
+        },
+        {
+          "start": "2027-06-25T15:00:00+02:00",
+          "end": "2027-06-25T16:00:00+02:00"
+        },
+        {
+          "start": "2027-07-02T15:00:00+02:00",
+          "end": "2027-07-02T16:00:00+02:00"
+        },
+        {
+          "start": "2027-07-09T15:00:00+02:00",
+          "end": "2027-07-09T16:00:00+02:00"
+        },
+        {
+          "start": "2027-07-16T15:00:00+02:00",
+          "end": "2027-07-16T16:00:00+02:00"
+        },
+        {
+          "start": "2027-07-23T15:00:00+02:00",
+          "end": "2027-07-23T16:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-30T15:00:00+02:00",
+          "end": "2027-07-30T16:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-06T15:00:00+02:00",
+          "end": "2027-08-06T16:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-13T15:00:00+02:00",
+          "end": "2027-08-13T16:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-20T15:00:00+02:00",
+          "end": "2027-08-20T16:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-27T15:00:00+02:00",
+          "end": "2027-08-27T16:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-09-03T15:00:00+02:00",
+          "end": "2027-09-03T16:00:00+02:00"
+        },
+        {
+          "start": "2027-09-10T15:00:00+02:00",
+          "end": "2027-09-10T16:00:00+02:00"
+        },
+        {
+          "start": "2027-09-17T15:00:00+02:00",
+          "end": "2027-09-17T16:00:00+02:00"
+        },
+        {
+          "start": "2027-09-24T15:00:00+02:00",
+          "end": "2027-09-24T16:00:00+02:00"
+        },
+        {
+          "start": "2027-10-01T15:00:00+02:00",
+          "end": "2027-10-01T16:00:00+02:00"
+        },
+        {
+          "start": "2027-10-08T15:00:00+02:00",
+          "end": "2027-10-08T16:00:00+02:00"
+        },
+        {
+          "start": "2027-10-15T15:00:00+02:00",
+          "end": "2027-10-15T16:00:00+02:00"
+        },
+        {
+          "start": "2027-10-22T15:00:00+02:00",
+          "end": "2027-10-22T16:00:00+02:00"
+        },
+        {
+          "start": "2027-10-29T15:00:00+02:00",
+          "end": "2027-10-29T16:00:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-11-05T15:00:00+01:00",
+          "end": "2027-11-05T16:00:00+01:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-11-12T15:00:00+01:00",
+          "end": "2027-11-12T16:00:00+01:00"
+        },
+        {
+          "start": "2027-11-19T15:00:00+01:00",
+          "end": "2027-11-19T16:00:00+01:00"
+        },
+        {
+          "start": "2027-11-26T15:00:00+01:00",
+          "end": "2027-11-26T16:00:00+01:00"
+        },
+        {
+          "start": "2027-12-03T15:00:00+01:00",
+          "end": "2027-12-03T16:00:00+01:00"
+        },
+        {
+          "start": "2027-12-10T15:00:00+01:00",
+          "end": "2027-12-10T16:00:00+01:00"
+        },
+        {
+          "start": "2027-12-17T15:00:00+01:00",
+          "end": "2027-12-17T16:00:00+01:00"
+        },
+        {
+          "start": "2027-12-24T15:00:00+01:00",
+          "end": "2027-12-24T16:00:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2027-12-31T15:00:00+01:00",
+          "end": "2027-12-31T16:00:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        }
+      ],
+      "listedAt": "2027-01-01T09:23:26+01:00",
+      "price": "15,00 € pro Monat (KidsClub-Mitgliedsbeitrag)",
+      "membershipFee": true
+    },
+    {
+      "id": "2k9slj6e",
+      "providerId": "tus-derendorf",
+      "venueId": "tus-derendorf",
+      "title": "Eltern-Kind-Turnen bis 4 Jahre (Di und Do)",
+      "summary": "Bewegungsstunden für Kleinkinder bis 4 Jahre mit einem Elternteil in der Turnhalle Essener Straße. Der Verein nimmt gerade keine neuen Kinder auf; Anfragen gehen an die Ansprechpartnerin.",
+      "category": "bewegung",
+      "topics": [
+        "eltern-kind-turnen",
+        "bewegung"
+      ],
+      "format": "regelmaessig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "availability": {
+        "status": "ausgebucht",
+        "note": "Aufnahmestopp; Anfrage bei Leonie Brink (gern per WhatsApp)",
+        "checkedAt": "2027-01-01T09:13:17+01:00"
+      },
+      "url": "https://tusderendorf.de/turnen/",
+      "sourceUrl": "https://tusderendorf.de/turnen/",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 36
+      },
+      "sessions": [
+        {
+          "start": "2027-01-05T16:30:00+01:00",
+          "end": "2027-01-05T17:30:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2027-01-07T16:30:00+01:00",
+          "end": "2027-01-07T17:30:00+01:00"
+        },
+        {
+          "start": "2027-01-12T16:30:00+01:00",
+          "end": "2027-01-12T17:30:00+01:00"
+        },
+        {
+          "start": "2027-01-14T16:30:00+01:00",
+          "end": "2027-01-14T17:30:00+01:00"
+        },
+        {
+          "start": "2027-01-19T16:30:00+01:00",
+          "end": "2027-01-19T17:30:00+01:00"
+        },
+        {
+          "start": "2027-01-21T16:30:00+01:00",
+          "end": "2027-01-21T17:30:00+01:00"
+        },
+        {
+          "start": "2027-01-26T16:30:00+01:00",
+          "end": "2027-01-26T17:30:00+01:00"
+        },
+        {
+          "start": "2027-01-28T16:30:00+01:00",
+          "end": "2027-01-28T17:30:00+01:00"
+        },
+        {
+          "start": "2027-02-02T16:30:00+01:00",
+          "end": "2027-02-02T17:30:00+01:00"
+        },
+        {
+          "start": "2027-02-04T16:30:00+01:00",
+          "end": "2027-02-04T17:30:00+01:00"
+        },
+        {
+          "start": "2027-02-09T16:30:00+01:00",
+          "end": "2027-02-09T17:30:00+01:00"
+        },
+        {
+          "start": "2027-02-11T16:30:00+01:00",
+          "end": "2027-02-11T17:30:00+01:00"
+        },
+        {
+          "start": "2027-02-16T16:30:00+01:00",
+          "end": "2027-02-16T17:30:00+01:00"
+        },
+        {
+          "start": "2027-02-18T16:30:00+01:00",
+          "end": "2027-02-18T17:30:00+01:00"
+        },
+        {
+          "start": "2027-02-23T16:30:00+01:00",
+          "end": "2027-02-23T17:30:00+01:00"
+        },
+        {
+          "start": "2027-02-25T16:30:00+01:00",
+          "end": "2027-02-25T17:30:00+01:00"
+        },
+        {
+          "start": "2027-03-02T16:30:00+01:00",
+          "end": "2027-03-02T17:30:00+01:00"
+        },
+        {
+          "start": "2027-03-04T16:30:00+01:00",
+          "end": "2027-03-04T17:30:00+01:00"
+        },
+        {
+          "start": "2027-03-09T16:30:00+01:00",
+          "end": "2027-03-09T17:30:00+01:00"
+        },
+        {
+          "start": "2027-03-11T16:30:00+01:00",
+          "end": "2027-03-11T17:30:00+01:00"
+        },
+        {
+          "start": "2027-03-16T16:30:00+01:00",
+          "end": "2027-03-16T17:30:00+01:00"
+        },
+        {
+          "start": "2027-03-18T16:30:00+01:00",
+          "end": "2027-03-18T17:30:00+01:00"
+        },
+        {
+          "start": "2027-03-23T16:30:00+01:00",
+          "end": "2027-03-23T17:30:00+01:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-03-25T16:30:00+01:00",
+          "end": "2027-03-25T17:30:00+01:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-03-30T16:30:00+02:00",
+          "end": "2027-03-30T17:30:00+02:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-04-01T16:30:00+02:00",
+          "end": "2027-04-01T17:30:00+02:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-04-06T16:30:00+02:00",
+          "end": "2027-04-06T17:30:00+02:00"
+        },
+        {
+          "start": "2027-04-08T16:30:00+02:00",
+          "end": "2027-04-08T17:30:00+02:00"
+        },
+        {
+          "start": "2027-04-13T16:30:00+02:00",
+          "end": "2027-04-13T17:30:00+02:00"
+        },
+        {
+          "start": "2027-04-15T16:30:00+02:00",
+          "end": "2027-04-15T17:30:00+02:00"
+        },
+        {
+          "start": "2027-04-20T16:30:00+02:00",
+          "end": "2027-04-20T17:30:00+02:00"
+        },
+        {
+          "start": "2027-04-22T16:30:00+02:00",
+          "end": "2027-04-22T17:30:00+02:00"
+        },
+        {
+          "start": "2027-04-27T16:30:00+02:00",
+          "end": "2027-04-27T17:30:00+02:00"
+        },
+        {
+          "start": "2027-04-29T16:30:00+02:00",
+          "end": "2027-04-29T17:30:00+02:00"
+        },
+        {
+          "start": "2027-05-04T16:30:00+02:00",
+          "end": "2027-05-04T17:30:00+02:00"
+        },
+        {
+          "start": "2027-05-06T16:30:00+02:00",
+          "end": "2027-05-06T17:30:00+02:00",
+          "maybeOff": "Christi Himmelfahrt"
+        },
+        {
+          "start": "2027-05-11T16:30:00+02:00",
+          "end": "2027-05-11T17:30:00+02:00"
+        },
+        {
+          "start": "2027-05-13T16:30:00+02:00",
+          "end": "2027-05-13T17:30:00+02:00"
+        },
+        {
+          "start": "2027-05-18T16:30:00+02:00",
+          "end": "2027-05-18T17:30:00+02:00",
+          "maybeOff": "Pfingstferien"
+        },
+        {
+          "start": "2027-05-20T16:30:00+02:00",
+          "end": "2027-05-20T17:30:00+02:00"
+        },
+        {
+          "start": "2027-05-25T16:30:00+02:00",
+          "end": "2027-05-25T17:30:00+02:00"
+        },
+        {
+          "start": "2027-05-27T16:30:00+02:00",
+          "end": "2027-05-27T17:30:00+02:00",
+          "maybeOff": "Fronleichnam"
+        },
+        {
+          "start": "2027-06-01T16:30:00+02:00",
+          "end": "2027-06-01T17:30:00+02:00"
+        },
+        {
+          "start": "2027-06-03T16:30:00+02:00",
+          "end": "2027-06-03T17:30:00+02:00"
+        },
+        {
+          "start": "2027-06-08T16:30:00+02:00",
+          "end": "2027-06-08T17:30:00+02:00"
+        },
+        {
+          "start": "2027-06-10T16:30:00+02:00",
+          "end": "2027-06-10T17:30:00+02:00"
+        },
+        {
+          "start": "2027-06-15T16:30:00+02:00",
+          "end": "2027-06-15T17:30:00+02:00"
+        },
+        {
+          "start": "2027-06-17T16:30:00+02:00",
+          "end": "2027-06-17T17:30:00+02:00"
+        },
+        {
+          "start": "2027-06-22T16:30:00+02:00",
+          "end": "2027-06-22T17:30:00+02:00"
+        },
+        {
+          "start": "2027-06-24T16:30:00+02:00",
+          "end": "2027-06-24T17:30:00+02:00"
+        },
+        {
+          "start": "2027-06-29T16:30:00+02:00",
+          "end": "2027-06-29T17:30:00+02:00"
+        },
+        {
+          "start": "2027-07-01T16:30:00+02:00",
+          "end": "2027-07-01T17:30:00+02:00"
+        },
+        {
+          "start": "2027-07-06T16:30:00+02:00",
+          "end": "2027-07-06T17:30:00+02:00"
+        },
+        {
+          "start": "2027-07-08T16:30:00+02:00",
+          "end": "2027-07-08T17:30:00+02:00"
+        },
+        {
+          "start": "2027-07-13T16:30:00+02:00",
+          "end": "2027-07-13T17:30:00+02:00"
+        },
+        {
+          "start": "2027-07-15T16:30:00+02:00",
+          "end": "2027-07-15T17:30:00+02:00"
+        },
+        {
+          "start": "2027-07-20T16:30:00+02:00",
+          "end": "2027-07-20T17:30:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-22T16:30:00+02:00",
+          "end": "2027-07-22T17:30:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-27T16:30:00+02:00",
+          "end": "2027-07-27T17:30:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-29T16:30:00+02:00",
+          "end": "2027-07-29T17:30:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-03T16:30:00+02:00",
+          "end": "2027-08-03T17:30:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-05T16:30:00+02:00",
+          "end": "2027-08-05T17:30:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-10T16:30:00+02:00",
+          "end": "2027-08-10T17:30:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-12T16:30:00+02:00",
+          "end": "2027-08-12T17:30:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-17T16:30:00+02:00",
+          "end": "2027-08-17T17:30:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-19T16:30:00+02:00",
+          "end": "2027-08-19T17:30:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-24T16:30:00+02:00",
+          "end": "2027-08-24T17:30:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-26T16:30:00+02:00",
+          "end": "2027-08-26T17:30:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-31T16:30:00+02:00",
+          "end": "2027-08-31T17:30:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-09-02T16:30:00+02:00",
+          "end": "2027-09-02T17:30:00+02:00"
+        },
+        {
+          "start": "2027-09-07T16:30:00+02:00",
+          "end": "2027-09-07T17:30:00+02:00"
+        },
+        {
+          "start": "2027-09-09T16:30:00+02:00",
+          "end": "2027-09-09T17:30:00+02:00"
+        },
+        {
+          "start": "2027-09-14T16:30:00+02:00",
+          "end": "2027-09-14T17:30:00+02:00"
+        },
+        {
+          "start": "2027-09-16T16:30:00+02:00",
+          "end": "2027-09-16T17:30:00+02:00"
+        },
+        {
+          "start": "2027-09-21T16:30:00+02:00",
+          "end": "2027-09-21T17:30:00+02:00"
+        },
+        {
+          "start": "2027-09-23T16:30:00+02:00",
+          "end": "2027-09-23T17:30:00+02:00"
+        },
+        {
+          "start": "2027-09-28T16:30:00+02:00",
+          "end": "2027-09-28T17:30:00+02:00"
+        },
+        {
+          "start": "2027-09-30T16:30:00+02:00",
+          "end": "2027-09-30T17:30:00+02:00"
+        },
+        {
+          "start": "2027-10-05T16:30:00+02:00",
+          "end": "2027-10-05T17:30:00+02:00"
+        },
+        {
+          "start": "2027-10-07T16:30:00+02:00",
+          "end": "2027-10-07T17:30:00+02:00"
+        },
+        {
+          "start": "2027-10-12T16:30:00+02:00",
+          "end": "2027-10-12T17:30:00+02:00"
+        },
+        {
+          "start": "2027-10-14T16:30:00+02:00",
+          "end": "2027-10-14T17:30:00+02:00"
+        },
+        {
+          "start": "2027-10-19T16:30:00+02:00",
+          "end": "2027-10-19T17:30:00+02:00"
+        },
+        {
+          "start": "2027-10-21T16:30:00+02:00",
+          "end": "2027-10-21T17:30:00+02:00"
+        },
+        {
+          "start": "2027-10-26T16:30:00+02:00",
+          "end": "2027-10-26T17:30:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-10-28T16:30:00+02:00",
+          "end": "2027-10-28T17:30:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-11-02T16:30:00+01:00",
+          "end": "2027-11-02T17:30:00+01:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-11-04T16:30:00+01:00",
+          "end": "2027-11-04T17:30:00+01:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-11-09T16:30:00+01:00",
+          "end": "2027-11-09T17:30:00+01:00"
+        },
+        {
+          "start": "2027-11-11T16:30:00+01:00",
+          "end": "2027-11-11T17:30:00+01:00"
+        },
+        {
+          "start": "2027-11-16T16:30:00+01:00",
+          "end": "2027-11-16T17:30:00+01:00"
+        },
+        {
+          "start": "2027-11-18T16:30:00+01:00",
+          "end": "2027-11-18T17:30:00+01:00"
+        },
+        {
+          "start": "2027-11-23T16:30:00+01:00",
+          "end": "2027-11-23T17:30:00+01:00"
+        },
+        {
+          "start": "2027-11-25T16:30:00+01:00",
+          "end": "2027-11-25T17:30:00+01:00"
+        },
+        {
+          "start": "2027-11-30T16:30:00+01:00",
+          "end": "2027-11-30T17:30:00+01:00"
+        },
+        {
+          "start": "2027-12-02T16:30:00+01:00",
+          "end": "2027-12-02T17:30:00+01:00"
+        },
+        {
+          "start": "2027-12-07T16:30:00+01:00",
+          "end": "2027-12-07T17:30:00+01:00"
+        },
+        {
+          "start": "2027-12-09T16:30:00+01:00",
+          "end": "2027-12-09T17:30:00+01:00"
+        },
+        {
+          "start": "2027-12-14T16:30:00+01:00",
+          "end": "2027-12-14T17:30:00+01:00"
+        },
+        {
+          "start": "2027-12-16T16:30:00+01:00",
+          "end": "2027-12-16T17:30:00+01:00"
+        },
+        {
+          "start": "2027-12-21T16:30:00+01:00",
+          "end": "2027-12-21T17:30:00+01:00"
+        },
+        {
+          "start": "2027-12-23T16:30:00+01:00",
+          "end": "2027-12-23T17:30:00+01:00"
+        },
+        {
+          "start": "2027-12-28T16:30:00+01:00",
+          "end": "2027-12-28T17:30:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2027-12-30T16:30:00+01:00",
+          "end": "2027-12-30T17:30:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        }
+      ],
+      "listedAt": "2027-01-01T09:23:26+01:00"
+    },
+    {
+      "id": "menti54d",
+      "providerId": "tv-angermund",
+      "venueId": "tv-angermund",
+      "title": "Eltern-Kind-Turnen 1–2 Jahre (donnerstags)",
+      "summary": "Bewegung, Singen und Spielen mit einer vertrauten Person für Kinder von 1–2 Jahren, etwa Laufen, Hüpfen und Schaukeln. Anfragen bei der Turnwartin.",
+      "category": "bewegung",
+      "topics": [
+        "eltern-kind-turnen",
+        "bewegung"
+      ],
+      "format": "regelmaessig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Anfrage bei der Turnwartin",
+        "checkedAt": "2027-01-01T09:13:17+01:00"
+      },
+      "url": "https://www.tv-angermund.de/sportangebote/turnen-tanzen-fitness-yoga/eltern-kind-turnen/",
+      "sourceUrl": "https://www.tv-angermund.de/sportangebote/turnen-tanzen-fitness-yoga/eltern-kind-turnen/",
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 24
+      },
+      "sessions": [
+        {
+          "start": "2027-01-07T14:45:00+01:00",
+          "end": "2027-01-07T15:45:00+01:00"
+        },
+        {
+          "start": "2027-01-14T14:45:00+01:00",
+          "end": "2027-01-14T15:45:00+01:00"
+        },
+        {
+          "start": "2027-01-21T14:45:00+01:00",
+          "end": "2027-01-21T15:45:00+01:00"
+        },
+        {
+          "start": "2027-01-28T14:45:00+01:00",
+          "end": "2027-01-28T15:45:00+01:00"
+        },
+        {
+          "start": "2027-02-04T14:45:00+01:00",
+          "end": "2027-02-04T15:45:00+01:00"
+        },
+        {
+          "start": "2027-02-11T14:45:00+01:00",
+          "end": "2027-02-11T15:45:00+01:00"
+        },
+        {
+          "start": "2027-02-18T14:45:00+01:00",
+          "end": "2027-02-18T15:45:00+01:00"
+        },
+        {
+          "start": "2027-02-25T14:45:00+01:00",
+          "end": "2027-02-25T15:45:00+01:00"
+        },
+        {
+          "start": "2027-03-04T14:45:00+01:00",
+          "end": "2027-03-04T15:45:00+01:00"
+        },
+        {
+          "start": "2027-03-11T14:45:00+01:00",
+          "end": "2027-03-11T15:45:00+01:00"
+        },
+        {
+          "start": "2027-03-18T14:45:00+01:00",
+          "end": "2027-03-18T15:45:00+01:00"
+        },
+        {
+          "start": "2027-03-25T14:45:00+01:00",
+          "end": "2027-03-25T15:45:00+01:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-04-01T14:45:00+02:00",
+          "end": "2027-04-01T15:45:00+02:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-04-08T14:45:00+02:00",
+          "end": "2027-04-08T15:45:00+02:00"
+        },
+        {
+          "start": "2027-04-15T14:45:00+02:00",
+          "end": "2027-04-15T15:45:00+02:00"
+        },
+        {
+          "start": "2027-04-22T14:45:00+02:00",
+          "end": "2027-04-22T15:45:00+02:00"
+        },
+        {
+          "start": "2027-04-29T14:45:00+02:00",
+          "end": "2027-04-29T15:45:00+02:00"
+        },
+        {
+          "start": "2027-05-06T14:45:00+02:00",
+          "end": "2027-05-06T15:45:00+02:00",
+          "maybeOff": "Christi Himmelfahrt"
+        },
+        {
+          "start": "2027-05-13T14:45:00+02:00",
+          "end": "2027-05-13T15:45:00+02:00"
+        },
+        {
+          "start": "2027-05-20T14:45:00+02:00",
+          "end": "2027-05-20T15:45:00+02:00"
+        },
+        {
+          "start": "2027-05-27T14:45:00+02:00",
+          "end": "2027-05-27T15:45:00+02:00",
+          "maybeOff": "Fronleichnam"
+        },
+        {
+          "start": "2027-06-03T14:45:00+02:00",
+          "end": "2027-06-03T15:45:00+02:00"
+        },
+        {
+          "start": "2027-06-10T14:45:00+02:00",
+          "end": "2027-06-10T15:45:00+02:00"
+        },
+        {
+          "start": "2027-06-17T14:45:00+02:00",
+          "end": "2027-06-17T15:45:00+02:00"
+        },
+        {
+          "start": "2027-06-24T14:45:00+02:00",
+          "end": "2027-06-24T15:45:00+02:00"
+        },
+        {
+          "start": "2027-07-01T14:45:00+02:00",
+          "end": "2027-07-01T15:45:00+02:00"
+        },
+        {
+          "start": "2027-07-08T14:45:00+02:00",
+          "end": "2027-07-08T15:45:00+02:00"
+        },
+        {
+          "start": "2027-07-15T14:45:00+02:00",
+          "end": "2027-07-15T15:45:00+02:00"
+        },
+        {
+          "start": "2027-07-22T14:45:00+02:00",
+          "end": "2027-07-22T15:45:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-29T14:45:00+02:00",
+          "end": "2027-07-29T15:45:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-05T14:45:00+02:00",
+          "end": "2027-08-05T15:45:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-12T14:45:00+02:00",
+          "end": "2027-08-12T15:45:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-19T14:45:00+02:00",
+          "end": "2027-08-19T15:45:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-26T14:45:00+02:00",
+          "end": "2027-08-26T15:45:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-09-02T14:45:00+02:00",
+          "end": "2027-09-02T15:45:00+02:00"
+        },
+        {
+          "start": "2027-09-09T14:45:00+02:00",
+          "end": "2027-09-09T15:45:00+02:00"
+        },
+        {
+          "start": "2027-09-16T14:45:00+02:00",
+          "end": "2027-09-16T15:45:00+02:00"
+        },
+        {
+          "start": "2027-09-23T14:45:00+02:00",
+          "end": "2027-09-23T15:45:00+02:00"
+        },
+        {
+          "start": "2027-09-30T14:45:00+02:00",
+          "end": "2027-09-30T15:45:00+02:00"
+        },
+        {
+          "start": "2027-10-07T14:45:00+02:00",
+          "end": "2027-10-07T15:45:00+02:00"
+        },
+        {
+          "start": "2027-10-14T14:45:00+02:00",
+          "end": "2027-10-14T15:45:00+02:00"
+        },
+        {
+          "start": "2027-10-21T14:45:00+02:00",
+          "end": "2027-10-21T15:45:00+02:00"
+        },
+        {
+          "start": "2027-10-28T14:45:00+02:00",
+          "end": "2027-10-28T15:45:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-11-04T14:45:00+01:00",
+          "end": "2027-11-04T15:45:00+01:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-11-11T14:45:00+01:00",
+          "end": "2027-11-11T15:45:00+01:00"
+        },
+        {
+          "start": "2027-11-18T14:45:00+01:00",
+          "end": "2027-11-18T15:45:00+01:00"
+        },
+        {
+          "start": "2027-11-25T14:45:00+01:00",
+          "end": "2027-11-25T15:45:00+01:00"
+        },
+        {
+          "start": "2027-12-02T14:45:00+01:00",
+          "end": "2027-12-02T15:45:00+01:00"
+        },
+        {
+          "start": "2027-12-09T14:45:00+01:00",
+          "end": "2027-12-09T15:45:00+01:00"
+        },
+        {
+          "start": "2027-12-16T14:45:00+01:00",
+          "end": "2027-12-16T15:45:00+01:00"
+        },
+        {
+          "start": "2027-12-23T14:45:00+01:00",
+          "end": "2027-12-23T15:45:00+01:00"
+        },
+        {
+          "start": "2027-12-30T14:45:00+01:00",
+          "end": "2027-12-30T15:45:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        }
+      ],
+      "listedAt": "2027-01-01T09:23:26+01:00"
+    },
+    {
+      "id": "r1winfsj",
+      "providerId": "tv-angermund",
+      "venueId": "tv-angermund",
+      "title": "Krabbel- und Spielgruppe U1 (Babys im 1. Lebensjahr)",
+      "summary": "Krabbelgruppe für Babys im ersten Lebensjahr: Die Kinder knüpfen erste Kontakte, die Eltern tauschen sich aus, und es gibt erste Lieder und Reime. Einstieg auf Anfrage bei der Turnwartin.",
+      "category": "krabbel-spielgruppen",
+      "topics": [
+        "krabbelgruppe",
+        "spielgruppe"
+      ],
+      "format": "regelmaessig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Anfrage bei der Turnwartin",
+        "checkedAt": "2027-01-01T09:13:17+01:00"
+      },
+      "url": "https://www.tv-angermund.de/sportangebote/turnen-tanzen-fitness-yoga/krabbel-und-spielgruppe-u1/",
+      "sourceUrl": "https://www.tv-angermund.de/sportangebote/turnen-tanzen-fitness-yoga/krabbel-und-spielgruppe-u1/",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 12
+      },
+      "sessions": [
+        {
+          "start": "2027-01-07T11:00:00+01:00",
+          "end": "2027-01-07T12:00:00+01:00"
+        },
+        {
+          "start": "2027-01-14T11:00:00+01:00",
+          "end": "2027-01-14T12:00:00+01:00"
+        },
+        {
+          "start": "2027-01-21T11:00:00+01:00",
+          "end": "2027-01-21T12:00:00+01:00"
+        },
+        {
+          "start": "2027-01-28T11:00:00+01:00",
+          "end": "2027-01-28T12:00:00+01:00"
+        },
+        {
+          "start": "2027-02-04T11:00:00+01:00",
+          "end": "2027-02-04T12:00:00+01:00"
+        },
+        {
+          "start": "2027-02-11T11:00:00+01:00",
+          "end": "2027-02-11T12:00:00+01:00"
+        },
+        {
+          "start": "2027-02-18T11:00:00+01:00",
+          "end": "2027-02-18T12:00:00+01:00"
+        },
+        {
+          "start": "2027-02-25T11:00:00+01:00",
+          "end": "2027-02-25T12:00:00+01:00"
+        },
+        {
+          "start": "2027-03-04T11:00:00+01:00",
+          "end": "2027-03-04T12:00:00+01:00"
+        },
+        {
+          "start": "2027-03-11T11:00:00+01:00",
+          "end": "2027-03-11T12:00:00+01:00"
+        },
+        {
+          "start": "2027-03-18T11:00:00+01:00",
+          "end": "2027-03-18T12:00:00+01:00"
+        },
+        {
+          "start": "2027-03-25T11:00:00+01:00",
+          "end": "2027-03-25T12:00:00+01:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-04-01T11:00:00+02:00",
+          "end": "2027-04-01T12:00:00+02:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-04-08T11:00:00+02:00",
+          "end": "2027-04-08T12:00:00+02:00"
+        },
+        {
+          "start": "2027-04-15T11:00:00+02:00",
+          "end": "2027-04-15T12:00:00+02:00"
+        },
+        {
+          "start": "2027-04-22T11:00:00+02:00",
+          "end": "2027-04-22T12:00:00+02:00"
+        },
+        {
+          "start": "2027-04-29T11:00:00+02:00",
+          "end": "2027-04-29T12:00:00+02:00"
+        },
+        {
+          "start": "2027-05-06T11:00:00+02:00",
+          "end": "2027-05-06T12:00:00+02:00",
+          "maybeOff": "Christi Himmelfahrt"
+        },
+        {
+          "start": "2027-05-13T11:00:00+02:00",
+          "end": "2027-05-13T12:00:00+02:00"
+        },
+        {
+          "start": "2027-05-20T11:00:00+02:00",
+          "end": "2027-05-20T12:00:00+02:00"
+        },
+        {
+          "start": "2027-05-27T11:00:00+02:00",
+          "end": "2027-05-27T12:00:00+02:00",
+          "maybeOff": "Fronleichnam"
+        },
+        {
+          "start": "2027-06-03T11:00:00+02:00",
+          "end": "2027-06-03T12:00:00+02:00"
+        },
+        {
+          "start": "2027-06-10T11:00:00+02:00",
+          "end": "2027-06-10T12:00:00+02:00"
+        },
+        {
+          "start": "2027-06-17T11:00:00+02:00",
+          "end": "2027-06-17T12:00:00+02:00"
+        },
+        {
+          "start": "2027-06-24T11:00:00+02:00",
+          "end": "2027-06-24T12:00:00+02:00"
+        },
+        {
+          "start": "2027-07-01T11:00:00+02:00",
+          "end": "2027-07-01T12:00:00+02:00"
+        },
+        {
+          "start": "2027-07-08T11:00:00+02:00",
+          "end": "2027-07-08T12:00:00+02:00"
+        },
+        {
+          "start": "2027-07-15T11:00:00+02:00",
+          "end": "2027-07-15T12:00:00+02:00"
+        },
+        {
+          "start": "2027-07-22T11:00:00+02:00",
+          "end": "2027-07-22T12:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-29T11:00:00+02:00",
+          "end": "2027-07-29T12:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-05T11:00:00+02:00",
+          "end": "2027-08-05T12:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-12T11:00:00+02:00",
+          "end": "2027-08-12T12:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-19T11:00:00+02:00",
+          "end": "2027-08-19T12:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-26T11:00:00+02:00",
+          "end": "2027-08-26T12:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-09-02T11:00:00+02:00",
+          "end": "2027-09-02T12:00:00+02:00"
+        },
+        {
+          "start": "2027-09-09T11:00:00+02:00",
+          "end": "2027-09-09T12:00:00+02:00"
+        },
+        {
+          "start": "2027-09-16T11:00:00+02:00",
+          "end": "2027-09-16T12:00:00+02:00"
+        },
+        {
+          "start": "2027-09-23T11:00:00+02:00",
+          "end": "2027-09-23T12:00:00+02:00"
+        },
+        {
+          "start": "2027-09-30T11:00:00+02:00",
+          "end": "2027-09-30T12:00:00+02:00"
+        },
+        {
+          "start": "2027-10-07T11:00:00+02:00",
+          "end": "2027-10-07T12:00:00+02:00"
+        },
+        {
+          "start": "2027-10-14T11:00:00+02:00",
+          "end": "2027-10-14T12:00:00+02:00"
+        },
+        {
+          "start": "2027-10-21T11:00:00+02:00",
+          "end": "2027-10-21T12:00:00+02:00"
+        },
+        {
+          "start": "2027-10-28T11:00:00+02:00",
+          "end": "2027-10-28T12:00:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-11-04T11:00:00+01:00",
+          "end": "2027-11-04T12:00:00+01:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-11-11T11:00:00+01:00",
+          "end": "2027-11-11T12:00:00+01:00"
+        },
+        {
+          "start": "2027-11-18T11:00:00+01:00",
+          "end": "2027-11-18T12:00:00+01:00"
+        },
+        {
+          "start": "2027-11-25T11:00:00+01:00",
+          "end": "2027-11-25T12:00:00+01:00"
+        },
+        {
+          "start": "2027-12-02T11:00:00+01:00",
+          "end": "2027-12-02T12:00:00+01:00"
+        },
+        {
+          "start": "2027-12-09T11:00:00+01:00",
+          "end": "2027-12-09T12:00:00+01:00"
+        },
+        {
+          "start": "2027-12-16T11:00:00+01:00",
+          "end": "2027-12-16T12:00:00+01:00"
+        },
+        {
+          "start": "2027-12-23T11:00:00+01:00",
+          "end": "2027-12-23T12:00:00+01:00"
+        },
+        {
+          "start": "2027-12-30T11:00:00+01:00",
+          "end": "2027-12-30T12:00:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        }
+      ],
+      "listedAt": "2027-01-01T09:23:26+01:00"
+    },
+    {
       "id": "fo6d0qyj",
       "providerId": "yogakitchen-duesseldorf",
       "venueId": "yogakitchen-duesseldorf",
@@ -69264,10 +72975,6 @@
       },
       "url": "http://www.yogakitchen-duesseldorf.de/sandra-hecklinger.php",
       "sourceUrl": "http://www.yogakitchen-duesseldorf.de/sandra-hecklinger.php",
-      "age": {
-        "minMonths": 6,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-07T11:00:00+01:00",
@@ -69304,7 +73011,11 @@
       ],
       "endKnown": true,
       "listedAt": "2027-01-01T06:25:27+01:00",
-      "price": "136,00 € für Babygymnastikkurs II (8 x 75 Min.)"
+      "price": "136,00 € für Babygymnastikkurs II (8 x 75 Min.)",
+      "age": {
+        "minMonths": 6,
+        "maxMonths": 36
+      }
     },
     {
       "id": "nzs8fg95",
@@ -69326,10 +73037,6 @@
       },
       "url": "http://www.yogakitchen-duesseldorf.de/sandra-hecklinger.php",
       "sourceUrl": "http://www.yogakitchen-duesseldorf.de/sandra-hecklinger.php",
-      "age": {
-        "minMonths": 3,
-        "maxMonths": 6
-      },
       "sessions": [
         {
           "start": "2027-01-04T11:15:00+01:00",
@@ -69366,7 +73073,11 @@
       ],
       "endKnown": true,
       "listedAt": "2027-01-01T06:25:27+01:00",
-      "price": "120,00 € für Babygymnastikkurs I (8 x 60 Min.)"
+      "price": "120,00 € für Babygymnastikkurs I (8 x 60 Min.)",
+      "age": {
+        "minMonths": 3,
+        "maxMonths": 6
+      }
     },
     {
       "id": "xxdyhd2b",
@@ -70018,6 +73729,18 @@
         "geo": {
           "lat": 51.2139542,
           "lon": 6.8569827
+        }
+      }
+    ],
+    "dsd-duesseldorf-eltern-kind-turnen": [
+      {
+        "id": "dsd-duesseldorf-eltern-kind-turnen-grafenberger-allee-384",
+        "name": "Turnhalle der Gutenbergschule",
+        "district": "Grafenberg",
+        "address": "Grafenberger Allee 384, 40235 Düsseldorf",
+        "geo": {
+          "lat": 51.2407668,
+          "lon": 6.824569
         }
       }
     ],

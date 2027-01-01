@@ -1,0 +1,71 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://tusderendorf.de/turnen/": {
+   "events": [
+    {
+     "providerId": "tus-derendorf",
+     "venueId": "tus-derendorf",
+     "title": "Eltern-Kind-Turnen bis 4 Jahre (Di und Do)",
+     "summary": "Bewegungsstunden für Kleinkinder bis 4 Jahre mit einem Elternteil in der Turnhalle Essener Straße. Der Verein nimmt gerade keine neuen Kinder auf; Anfragen gehen an die Ansprechpartnerin.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://tusderendorf.de/turnen/",
+     "sourceUrl": "https://tusderendorf.de/turnen/",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ausgebucht",
+      "note": "Aufnahmestopp; Anfrage bei Leonie Brink (gern per WhatsApp)"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU",
+       "TH"
+      ],
+      "start": "16:30",
+      "end": "17:30",
+      "from": "2027-01-05"
+     }
+    }
+   ],
+   "inputHash": "84a1f567ca834110fc91a4efce61f43b05fbf46a8a62f3d33757d3fabdbb7543",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T09:13:17+01:00",
+   "changedAt": "2027-01-01T09:13:17+01:00",
+   "read": {
+    "whole": "2027-01-01T09:13:17+01:00",
+    "until": "2028-01-01",
+    "excerpt": "7dc3c20f9165afad",
+    "lines": "hYQyVxwB7KFTZ1L8J5AiP9SD2LjXQUD1Vlp8Pa2KTzgIR-AzPXDjXsOU8fiT56wHhmJAODs1onQ7kkwxPXBLgLdnXRAWAMno5EePGBvGKbRzzthq5ZcalbOUzthq5ZGloSPLzthq5ZZ2vS3tzthq5ZlMUI6jWlOvhJPLvoV0QPlA_y56wHhmmIuQTiM5wNBZXTW9BCewQJG35EePGBvGKbRznei1zVGloSPLc1aSLUlMUI6joLoptc0aG2iqsvtrTjOsNmCH56wHhmVHKeQJtzyvw4XTW9BC8ECmKPlMUI6j0-mZQhADETGyMl7s-d56wHhmTlJQK-sAz4sHcHKx1O-yFbRMcalbOUsSXfBNZ2vS3tsSXfBNZfWlVm56wHhmJAODs128x040QPlA_y56wHhmA9HN9InwX8WFAQt4PDow_H0Pq-dwWtlMUI6jo-oWLeZfWlVm56wHhmJAODs128x040OsNmCHxiWIWQmIuQTiM5wNBZXTW9BC",
+    "days": "18,20,22,24,26,36,38,40,42,50,59,61,74",
+    "at": [
+     "7-9,57-71"
+    ],
+    "other": {
+     "ab-3": "16-48,72-84",
+     "ohne-kind": "49-52"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ },
+ "asked": {
+  "2k9slj6e": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "OLn6rW_V-O2B"
+   }
+  }
+ }
+}

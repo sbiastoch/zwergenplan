@@ -1,24 +1,6 @@
 {
  "version": 2,
  "units": {
-  "seite:https://widget.fitogram.pro/aqua-gym-dusseldorf/?w=/event/3b89012c-9078-4eef-8324-052283cbcf85": {
-   "events": [],
-   "status": "fehler",
-   "reason": "https://widget.fitogram.pro/aqua-gym-dusseldorf/?w=/event/3b89012c-9078-4eef-8324-052283cbcf85: robots.txt nicht erreichbar (fetch failed (ENOTFOUND)), die Seite auch nicht (fetch failed (ENOTFOUND))",
-   "checkedAt": "2026-12-28T23:04:11+01:00",
-   "failingSince": "2026-12-28T23:04:11+01:00",
-   "klasse": "voruebergehend",
-   "klasseSince": "2026-12-28T23:04:11+01:00"
-  },
-  "seite:https://widget.fitogram.pro/aqua-gym-dusseldorf/?w=/event/5e01a2a2-cf4c-4470-932e-cf2d6bb9697f": {
-   "events": [],
-   "status": "fehler",
-   "reason": "https://widget.fitogram.pro/aqua-gym-dusseldorf/?w=/event/5e01a2a2-cf4c-4470-932e-cf2d6bb9697f: robots.txt nicht erreichbar (fetch failed (ENOTFOUND)), die Seite auch nicht (fetch failed (ENOTFOUND))",
-   "checkedAt": "2026-12-28T23:04:11+01:00",
-   "failingSince": "2026-12-28T23:04:11+01:00",
-   "klasse": "voruebergehend",
-   "klasseSince": "2026-12-28T23:04:11+01:00"
-  },
   "seite:https://aquagym-duesseldorf.de/Bambini-Kurse/": {
    "events": [
     {
@@ -265,28 +247,28 @@
      }
     }
    ],
-   "inputHash": "2118f7d75fc58e347395ef75a6f35ffcaf12acb02e0941fc356403d421d0bf03",
+   "inputHash": "a655ce1f3f6ae08aa2b00c4a0a4a99af05ac370472ded257220258738b7d684b",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T06:20:12+01:00",
-   "changedAt": "2027-01-01T06:20:12+01:00",
+   "checkedAt": "2027-01-01T09:13:17+01:00",
+   "changedAt": "2027-01-01T09:13:17+01:00",
    "read": {
-    "whole": "2027-01-01T06:20:12+01:00",
+    "whole": "2027-01-01T09:13:17+01:00",
     "until": "2028-01-01",
-    "excerpt": "ef5d413c04b8d4da",
+    "excerpt": "629f75766d971e66",
     "lines": "3nOhIlwB7KFTLKbwV1ICSNfvpzXG3jiCKzJnXU33L-G79Ft4F9ZGZvNF-DMmYyLDGwpKYbei9RL7BKpVrwgwotW9LkH5nwG54ylOl-VDljOyJUdv_VBQiaqBDMoBufU0YR4ThfrUjTWzPuZqLoWCKtjbTc0heQWWBKtwP8auSkTcFT56wHhmYktgxY1PhdNnsX720Z56wHhmYktgxYwuECyhSkTcFT56wHhmYktgxY1PhdNnsX720Z56wHhmYktgxYdsk60VSkTcFT56wHhmYktgxY1PhdNnsX720Z56wHhmYktgxYsVxNqoa1HUMd56wHhmYktgxY1PhdNnsX720Z56wHhmYktgxYWBXd8fSkTcFT56wHhmYktgxY1PhdNn5in6ZZ56wHhm8VNDkii9xlbh0Ho0rwsEdlnHTNT4caeQWWBK8EAL2YcNl6cXKHXza1yfQueKDMoBufU0YR4T-BhYYBjIGC0rF1B9z4N2InUtbppcjTuKYFGS9iT88Nhq5PHvczFJKOZdFX2mMl7s-dmFa3Qz-1gH-XJWortK------U4O958p0QjkttfcYUY------------ifGU2eo7i3m6mW2qu8E8_uY5p0QjkttfcYUYe-dc7X------9rL_OfL65vswqih9ttNqjEmUqrK4he1B9bSXutV-94",
     "days": "28,36,44,52,60",
     "at": [
-     "4-6,13-18,26",
-     "4-6,13-18,26",
-     "4-5,7-9,13-18,26",
-     "4-5,7-9,13-18,26",
-     "4,10-11,13-18,26",
-     "4,10-11,13-18,26",
-     "4,10-11,13-18,26"
+     "4-6,13-18",
+     "4-6,13-18",
+     "4-5,7-9,13-18",
+     "4-5,7-9,13-18",
+     "10-11,13-18",
+     "10-11,13-18",
+     "10-11,13-18"
     ],
     "other": {
-     "kein-kinderangebot": "25,27-74",
+     "kein-kinderangebot": "25-74",
      "ohne-termin": "19"
     }
    },
@@ -379,5 +361,9 @@
     "text": "fD-mrikWUEui"
    }
   }
+ },
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "nirgends"
  }
 }
