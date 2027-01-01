@@ -29,11 +29,11 @@ const tracked = () =>
     .filter((f) => f !== "");
 
 describe("ci.yml: Shards der E2E-Suite (Plan 0104, E5)", () => {
-  it("sechs für Chromium, drei für WebKit; jeder Teil läuft genau einmal, sonst fehlten Tests", () => {
+  it("acht für Chromium, vier für WebKit; jeder Teil läuft genau einmal, sonst fehlten Tests", () => {
     const { include } = workflow.jobs["e2e"]?.strategy?.matrix ?? { include: [] };
     const parts = (engine: string, total: number) =>
       Array.from({ length: total }, (_, i) => ({ engine, shard: i + 1, total }));
-    expect(include).toEqual([...parts("chromium", 6), ...parts("webkit", 3)]);
+    expect(include).toEqual([...parts("chromium", 8), ...parts("webkit", 4)]);
   });
 });
 

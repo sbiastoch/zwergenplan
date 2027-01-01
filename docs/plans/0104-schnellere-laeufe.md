@@ -145,7 +145,8 @@ nachtlauf:
 
 **E5 – chromium in 6 statt 4, WebKit in 3 statt 2 Shards.** Nur die Matrix in `.github/workflows/ci.yml` und ihr Test ändern sich, geprüft wird dasselbe. Ein voller Lauf belegt dann 12 statt 9 Jobs zugleich. GitHub erlaubt im Tarif Free 20 gleichzeitige Jobs, in Pro 40 (Dokumentation; welcher Tarif gilt, ist nicht geprüft). Mit sechs Daten-Jobs daneben passt das auch in Free. Die Stufe steht so früh, weil sie klein ist, an nichts hängt und jede weitere Stufe schneller live bringt.
 
-- *Verworfen: 8 und 4.* Zwei volle Läufe zugleich (Branch und `main`) bräuchten 30 Plätze und warteten aufeinander.
+- *Zuerst verworfen, seit dem 1.1.2027 gebaut: 8 und 4.* Zwei volle Läufe zugleich (Branch und `main`) brauchen dann 30 statt 24 Plätze. Mehr als die 20 im Tarif Free sind aber beide, und kürzere Blöcke geben Plätze früher frei. Die Messung zu Stufe 2 zeigte, dass 6 und 3 das Ziel auch ohne Nachbarn verfehlen.
+- *Browser-Installation:* Der erste Versuch in `.github/install-browsers.sh` endet nach 75 statt 150 s. Sie dauert sonst 14 bis 41 s; am 1.1.2027 hing sie in drei von 36 Blöcken und verlängerte den vierten Lauf um gut 2 Min.
 
 ### Stufe 3 – Eigene Spur je Netz
 
@@ -310,7 +311,8 @@ Jede Stufe geht für sich live. Es gilt `pnpm verify` und `/arch-review`; E2E lo
 
 **Stufe 2:** Matrix und Test ändern, drei Läufe auf `main` messen. Die Stufe kann auch vor oder neben Stufe 1 gehen.
 
-- *Ergebnis (1.1.2027):* 17,5, 15,8 und 21,6 Min. (Läufe 53060907871, 53064359871 und 53067249950), im Median 17,5 statt vorher 20,4. Das Ziel von 15 ist damit verfehlt. Neben allen dreien liefen die CI des Branches und mehrere Daten-Läufe. Einzelne Shards warteten deshalb bis zu 6 Min. auf einen Runner, im schnellsten der drei Läufe höchstens 17 s. Der längste Shard brauchte 14,0, 14,6 und 15,6 Min., der kürzeste mit chromium 8,8 bis 10,5: Playwright teilt nach Testzahl, nicht nach Dauer. Mehr Shards brächten also weniger als eine gleichmäßigere Aufteilung. Eine Messung ohne Nachbarn steht aus.
+- *Ergebnis mit 6 und 3 (1.1.2027):* 17,5, 15,8, 21,6 und 18,1 Min. (Läufe 53060907871, 53064359871, 53067249950 und 53072643524), im Median 17,8 statt vorher 20,4. Das Ziel von 15 ist damit verfehlt, aus drei Gründen: Die Blöcke mit chromium brauchen für die Tests allein 8 bis 14 Min. In zwei Läufen hing die Browser-Installation 2,5 Min. Und neben einer vollen CI auf dem Branch warteten einzelne Blöcke bis zu 6 Min. auf einen Runner.
+- *Danach 8 und 4 und ein kürzerer erster Versuch der Installation (E5).* Wieder drei Läufe auf `main` messen.
 
 **Stufe 3**
 
