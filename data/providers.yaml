@@ -4538,6 +4538,10 @@
       render: browser
       use: termine
       hint: BABY III (17–23 Monate); Einzeltermine buchbar
+    - url: https://aquagym-duesseldorf.de/Bambini-Kurse/
+      kind: html
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: unbekannt
     how: Buchung über fitogram-Widget bzw. Eversports (Cloudflare 403 für Skripte)
