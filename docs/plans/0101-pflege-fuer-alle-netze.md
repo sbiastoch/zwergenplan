@@ -77,6 +77,8 @@ Es gilt `pnpm verify`. E2E entfällt (Workflow, Pipeline, Doku), ebenso `/browse
 | 53127824088 (2027-01-01) | potsdam, Etappe 6 | 4 Anbieter mit offenen Websites | 0 | 85 Min., 3.245 Abrufe, 2 Websites offen |
 | 53131552959 (2027-01-01) | oldenburg, Etappe 5 | 5 Anbieter mit offenen Websites | 1 Seite | 85 Min., 1.367 Abrufe, 4 Websites offen |
 | 53114490370 (2027-01-01) | potsdam, Etappe 5 | Anbieter mit offenen Websites und drei neue | 16 Seiten, alle wieder entfernt | 90 Min. |
+| 53159058662 (2027-01-01) | potsdam, Etappe 7 | 2 Anbieter mit offenen Websites | 0 Seiten | 80 Min., 1.546 Abrufe, 2 Websites offen |
+| 53145497946 (2027-01-01) | oldenburg, Termin nach Zeitplan | 21 von 21 Anbietern | 1 Seite | 83 Min., 9.040 Abrufe, 6 Websites offen |
 
 Der Lauf brachte nichts. Eine Gemeinde verlinkt einen Download ohne Dateiendung (`?sdm_process_download=1`), dahinter liegt ein PDF mit 3,7 MB. Der Seitenfinder zerlegte es als HTML, und das hielt den ganzen Prozess an, über drei Stunden ohne eine Zeile im Log. Seit `a66a9745` erkennt er Dateien am Inhalt: Ein PDF wird gelesen, alles andere übergangen. Zur Kontrolle liefen die 13 Websites, die damals offen waren, noch einmal: gut 1.200 Seiten in 400 Sekunden, kein Stillstand.
 
@@ -146,6 +148,12 @@ Bestand danach 156 → 177, keine ID verloren.
 Dabei fiel auf: Für nappydancers las der Lauf 486 Seiten **fremder** Anbieter auf kikudoo.com, und 1.209 Adressen waren noch offen. Liegt ein Profil direkt unter der Wurzel einer Buchungsplattform, hielt `inScope` (`lib/site-scope.ts`) die ganze Plattform für seine Website. Seit `35627d25` zählt dort nur das Profil und was darunter liegt. Das gilt auch im Entdecken (`findScope`). Ob es bauchherzfamilie in Fürth traf, wie der Commit-Text behauptet, ist nicht belegt: Welche 41 Adressen dort offen blieben, hält der Bericht nicht fest, und gescheitert ist sie an Seiten, die nur den Cookie-Hinweis zeigten (Plan 0106).
 
 Der erste Stand warf beim Fortsetzen zu viel weg, darunter das eigene Profil von mama-macht und 26 Seiten der Potsdamer Dachseite. Seit dem Folge-Commit entfällt nur, was auf einer Plattform neben dem Profil liegt: 1.197 Adressen bei nappydancers, sonst keine. Mit dem ersten Stand lief keine Pflege.
+
+**Pflege `potsdam`, Etappe 7:** Wieder nichts Neues. 113 von 120 Kandidaten waren deckungsgleich, fast alle Einzeltermine derselben Gruppen in Groß Glienicke. Dort sind noch 30 Adressen offen, bei der Musikschule 3.330, mehr als vorher.
+
+**Pflege `oldenburg` nach Zeitplan:** Eine Seite angehängt, das Profil von nappydancers auf kikudoo, 222 → 223 Angebote. Neu ist „nappydancers, Di und Mi 15:30“ in der Tanzschule Lenard. Die Seite nennt die Zeiten als „zurzeit“, der einzige Kurs dort heißt aber noch „Frühling 2026“. Zu Recht offen blieb „Spiel und Sport für Babys“ beim Oldenburger Turnerbund: Den Kurs nennt nur eine Meldung vom Januar 2026, Sportplan und Kursliste führen ihn nicht.
+
+Bei nappydancers blieben trotz der Regel zu den Plattformen 342 Adressen offen, alle von fremden Anbietern. Es waren Kandidaten aus früheren Etappen, die auf ihren Beweis warteten. `exploreSite` holt sie nicht mehr, also galt keiner je als geprüft, und die Website wäre nie fertig geworden. Jetzt entfallen sie (`io/pflege.ts`). Gemessen an allen gespeicherten Ständen: genau diese 342, sonst keine.
 
 **Oldenburg nach Etappe 3 und dem Nachtlauf 53111294067:** 119 weitere Seiten der EFB, des Stadtteiltreffs Kreyenbrück und von nappydancers brachten nichts Neues, 56 davon zeigten bekannte Angebote, 61 keine für kleine Kinder. Der Bestand liegt bei 221 Angeboten von 20 Anbietern. Darin stehen die acht neuen Sportvereine und der btb mit allen Gruppen und Café mit Kinderwagen oder Bobbycar an elf Orten.
 
