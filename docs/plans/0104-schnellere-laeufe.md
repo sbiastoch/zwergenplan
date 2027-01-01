@@ -342,6 +342,10 @@ Jede Stufe geht für sich live. Es gilt `pnpm verify` und `/arch-review`; E2E lo
 
 **Stufe 6:** `fetchInputs` in zwei Lieferungen, danach ein Trockenlauf aller Netze gegen den letzten Nachtlauf.
 
+- *Ergebnis (1.1.2027), Bestand:* Kein Netz verlor eine ID. `vgn` 426 → 426 (53072256283), `vrr` 818 → 823 (53067841651), `oldenburg` 129 → 155 (53067843960, 26 Kurse eines neuen Anbieters), `potsdam` 118 → 118 (53070977596).
+- *Ergebnis, Dauer:* `vgn` 25,8 statt 30,8 Min. bei 142 Aufrufen. Das sind 5 Min. statt der verlangten 8; die Abnahme ist **verfehlt**. Der Abruf endete nach 12,9 Min., das Lesen lief daneben. Die übrigen 12,9 Min. gehören dem Lücken-Schritt danach (102 Fragen, zusammen 14,3 Min. Modellzeit auf drei Plätzen) und seiner Suche nach Seiten mit Preis und Alter, auch bei `zoff-harmonie.de` mit 60 s Abstand. Wie viel davon die Suche ist, schreibt der Lauf nicht mit. E12 ändert an diesem Schritt nichts. Er wartet auf den fertigen Bestand aller Anbieter; ihn vorzuziehen ist eine eigene Änderung (`docs/ideas.md`).
+- *Dabei gefunden:* Der Bericht verglich den Live-Commit mit dem Stand von `main` beim Start des Laufs. Seit Stufe 3 kann ein anderes Netz inzwischen veröffentlicht haben; dann stand dort „liegt nicht in main“, und die Ampel war gelb. `io/live.ts` holt `main` jetzt vor dem Vergleich.
+
 **Stufe 7, nur nach Freigabe:** erst die Architekturregel, dann `scope` und `gates` mit Tests, dann das ADR.
 
 ## Tests
