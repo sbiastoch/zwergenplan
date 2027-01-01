@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T10:34:51+01:00",
+  "generatedAt": "2027-01-01T10:43:09+01:00",
   "horizon": {
     "from": "2027-01-01",
     "to": "2028-01-01"
@@ -22,14 +22,10 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige; Anmeldung telefonisch",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://bwbuemmerstede.de/turnen-gesundheit/",
       "sourceUrl": "https://bwbuemmerstede.de/turnen-gesundheit/",
-      "age": {
-        "minMonths": 12,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-07T16:15:00+01:00",
@@ -256,7 +252,11 @@
       ],
       "listedAt": "2027-01-01T10:34:51+01:00",
       "price": "Mutter-Kind-Turnen 8,50 € im Monat",
-      "membershipFee": true
+      "membershipFee": true,
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 36
+      }
     },
     {
       "id": "iefshvq5",
@@ -275,14 +275,10 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige; Anmeldung telefonisch",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://bwbuemmerstede.de/turnen-gesundheit/",
       "sourceUrl": "https://bwbuemmerstede.de/turnen-gesundheit/",
-      "age": {
-        "minMonths": 12,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-01T16:00:00+01:00",
@@ -514,7 +510,11 @@
       ],
       "listedAt": "2027-01-01T10:34:51+01:00",
       "price": "Mutter-Kind-Turnen 8,50 € im Monat",
-      "membershipFee": true
+      "membershipFee": true,
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 36
+      }
     },
     {
       "id": "mo2klhvt",
@@ -533,14 +533,10 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige; Anmeldung telefonisch",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://bwbuemmerstede.de/turnen-gesundheit/",
       "sourceUrl": "https://bwbuemmerstede.de/turnen-gesundheit/",
-      "age": {
-        "minMonths": 12,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-06T16:50:00+01:00",
@@ -765,7 +761,11 @@
       ],
       "listedAt": "2027-01-01T10:34:51+01:00",
       "price": "Mutter-Kind-Turnen 8,50 € im Monat",
-      "membershipFee": true
+      "membershipFee": true,
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 36
+      }
     },
     {
       "id": "sw4wbppn",
@@ -784,14 +784,10 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige; Anmeldung telefonisch",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://bwbuemmerstede.de/turnen-gesundheit/",
       "sourceUrl": "https://bwbuemmerstede.de/turnen-gesundheit/",
-      "age": {
-        "minMonths": 0,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-01T17:00:00+01:00",
@@ -1021,7 +1017,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2027-01-01T10:34:51+01:00"
+      "listedAt": "2027-01-01T10:34:51+01:00",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 36
+      }
     },
     {
       "id": "qmhhwoxa",
@@ -1040,7 +1040,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige; Anmeldung telefonisch",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://bwbuemmerstede.de/turnen-gesundheit/",
       "sourceUrl": "https://bwbuemmerstede.de/turnen-gesundheit/",
@@ -1285,14 +1285,10 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Offenes Angebot, keine Anmeldung genannt",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.btb-oldenburg.de/de/angebote/schwimmbad/",
       "sourceUrl": "https://www.btb-oldenburg.de/de/angebote/schwimmbad/",
-      "age": {
-        "minMonths": 3,
-        "maxMonths": 24
-      },
       "sessions": [
         {
           "start": "2027-01-02T08:30:00+01:00",
@@ -1523,7 +1519,11 @@
           "maybeOff": "Neujahr"
         }
       ],
-      "listedAt": "2027-01-01T10:34:51+01:00"
+      "listedAt": "2027-01-01T10:34:51+01:00",
+      "age": {
+        "minMonths": 3,
+        "maxMonths": 24
+      }
     },
     {
       "id": "mznufvez",
@@ -1541,7 +1541,7 @@
       "availability": {
         "status": "warteliste",
         "note": "10 / 10 Plätze belegt, Anmeldung auf der Warteliste möglich",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/course-details/?displayCourse=2013",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/",
@@ -1613,7 +1613,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "10 / 10 Plätze belegt",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/course-details/?displayCourse=2014",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/",
@@ -1685,7 +1685,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "10 / 10 Plätze belegt",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/course-details/?displayCourse=2015",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/",
@@ -1756,7 +1756,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=271&date=181648",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -2007,7 +2007,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=274&date=181573",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -2258,7 +2258,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=777&date=187943",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -2509,7 +2509,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=253&date=181993",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -2760,7 +2760,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=251&date=187891",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -3011,7 +3011,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=254&date=182195",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -3260,7 +3260,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=273&date=182121",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -3509,7 +3509,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=249&date=182382",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -3760,7 +3760,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=248&date=187956",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -4011,7 +4011,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=250&date=182409",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -4260,7 +4260,7 @@
       "availability": {
         "status": "frei",
         "note": "0 von 10 Plätzen belegt, Anmeldung online",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=2038&date=190176",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=2038&date=190176",
@@ -4310,7 +4310,7 @@
       "availability": {
         "status": "warteliste",
         "note": "8 / 8 Plätze belegt, Anmeldung auf der Warteliste möglich",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/course-details/?displayCourse=2016",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/",
@@ -4381,7 +4381,7 @@
       "availability": {
         "status": "wenige",
         "note": "Nur noch 2 Plätze frei; Anmeldung über den Buchen-Button",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.kikudoo.com/die-familienweggefahrtin/courses/QYzrXW",
       "sourceUrl": "https://www.kikudoo.com/die-familienweggefahrtin/courses/QYzrXW",
@@ -4428,7 +4428,7 @@
       "availability": {
         "status": "frei",
         "note": "Online buchbar über den Buchen-Button; keine Platzangabe",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.kikudoo.com/die-familienweggefahrtin/courses/QYzrXW",
       "sourceUrl": "https://www.kikudoo.com/die-familienweggefahrtin/courses/QYzrXW",
@@ -4475,7 +4475,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "keine Angabe auf der Seite",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.donnerschweer-tv.de/sportangebote/sportangebot-halle-ohmstede/",
       "sourceUrl": "https://www.donnerschweer-tv.de/sportangebote/sportangebot-halle-ohmstede/",
@@ -4722,7 +4722,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzangabe auf der Seite",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.donnerschweer-tv.de/sportangebote/sportangebot-halle-donnerschwee/",
       "sourceUrl": "https://www.donnerschweer-tv.de/sportangebote/sportangebot-halle-donnerschwee/",
@@ -4969,7 +4969,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Einfach vorbeikommen",
-        "checkedAt": "2027-01-01T07:54:01+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.dsc-ol.de/sportarten-breitensport/kindersport",
       "sourceUrl": "https://www.dsc-ol.de/sportarten-breitensport/kindersport",
@@ -5218,7 +5218,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Einfach vorbeikommen",
-        "checkedAt": "2027-01-01T07:54:01+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.dsc-ol.de/sportarten-breitensport/kindersport",
       "sourceUrl": "https://www.dsc-ol.de/sportarten-breitensport/kindersport",
@@ -5467,7 +5467,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Babymassage-nach-Leboyer-fuer-Babys-von-2-6-Monaten/V14100",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -5517,7 +5517,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar online",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Babymassage-nach-Leboyer-fuer-Babys-von-2-6-Monaten/V14101",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -5567,7 +5567,7 @@
       "cost": "kostenlos",
       "availability": {
         "status": "ohne-anmeldung",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/fazo/offene-angebote",
       "sourceUrl": "https://www.efb-oldenburg.de/fazo/offene-angebote",
@@ -5817,7 +5817,7 @@
       "cost": "kostenlos",
       "availability": {
         "status": "ohne-anmeldung",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/fazo/offene-angebote",
       "sourceUrl": "https://www.efb-oldenburg.de/fazo/offene-angebote",
@@ -6155,7 +6155,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-April-2027-geborene-Kinder-1Teil/V14050",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -6245,7 +6245,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-April-2027-geborene-Kinder-1Teil/V14051",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -6334,7 +6334,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-April-2027-geborene-Kinder-2Teil/V14052",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -6423,7 +6423,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-April-2027-geborene-Kinder-2Teil/V14053",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -6782,7 +6782,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2026-geborene-Kinder-2Teil/V14009",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -6871,7 +6871,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2026-geborene-Kinder-2Teil/V14010",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -6960,7 +6960,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2026-geborene-Kinder-2Teil/V14004",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -7038,7 +7038,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar online",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2027-geborene-Kinder-1Teil/V14077",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -7128,7 +7128,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar online",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2027-geborene-Kinder-1Teil/V14078",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -7218,7 +7218,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar online",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2027-geborene-Kinder-1Teil/V14079",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -7308,7 +7308,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Dezember-2025-bis-Maerz-2026-geborene-Kinder-2-Teil/U14056",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -7397,7 +7397,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Dezember-2026-geborene-Kinder-1Teil/V14027",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -7486,7 +7486,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Dezember-2026-geborene-Kinder-1Teil/V14026",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -7576,7 +7576,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Dezember-2026-geborene-Kinder-2Teil/V14031",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -7666,7 +7666,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Dezember-2026-geborene-Kinder-2Teil/V14030",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -7845,7 +7845,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Februar-2027-geborene-Kinder-1Teil/V14040",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -7935,7 +7935,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar online",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Februar-2027-geborene-Kinder-2Teil/V14041",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -8094,7 +8094,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Januar-2027-geborene-Kinder-1Teil/V14034",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -8183,7 +8183,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Januar-2027-geborene-Kinder-1Teil/V14035",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -8273,7 +8273,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar online",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Januar-2027-geborene-Kinder-2Teil/V14036",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -8363,7 +8363,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Januar-2027-geborene-Kinder-2Teil/V14037",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -8710,7 +8710,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juli-2026-geborene-Kinder-2Teil/V14007",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -8799,7 +8799,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juli-2026-geborene-Kinder-2Teil/V14008",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -8889,7 +8889,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar online",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juli-2027-geborene-Kinder-1Teil/V14075",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -8979,7 +8979,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar online",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juli-2027-geborene-Kinder-1Teil/V14076",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -9068,7 +9068,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juni-2026-geborene-Kinder-2Teil/V14005",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -9158,7 +9158,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juni-2026-geborene-Kinder-2Teil/V14006",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -9247,7 +9247,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juni-2026-geborene-Kinder-2Teil/V14003",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -9325,7 +9325,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar online",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juni-2027-geborene-Kinder-1Teil/V14065",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -9415,7 +9415,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar online",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juni-2027-geborene-Kinder-1Teil/V14066",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -9505,7 +9505,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juni-2027-geborene-Kinder-1Teil/V14064",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -9751,7 +9751,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Mai-2027-geborene-Kinder-1Teil/V14058",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -9829,7 +9829,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Mai-2027-geborene-Kinder-1Teil/V14059",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -9906,7 +9906,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Mai-2027-geborene-Kinder-2Teil/V14060",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -9983,7 +9983,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Mai-2027-geborene-Kinder-2Teil/V14061",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -10151,7 +10151,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Maerz-2027-geborene-Kinder-1Teil/V14043",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -10241,7 +10241,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Maerz-2027-geborene-Kinder-1Teil/V14044",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -10330,7 +10330,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Maerz-2027-geborene-Kinder-2Teil/V14045",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -10419,7 +10419,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Maerz-2027-geborene-Kinder-2Teil/V14046",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -10509,7 +10509,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-November-2026-geborene-Kinder-1Teil/V14019",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -10598,7 +10598,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-November-2026-geborene-Kinder-1Teil/V14020",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -10688,7 +10688,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-November-2026-geborene-Kinder-2Teil/V14021",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -10778,7 +10778,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-November-2026-geborene-Kinder-2Teil/V14022",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -10868,7 +10868,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Oktober-2026-geborene-Kinder-1Teil/V14014",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -10946,7 +10946,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Oktober-2026-geborene-Kinder-1Teil/V14015",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -11035,7 +11035,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Oktober-2026-geborene-Kinder-2Teil/V14016",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -11113,7 +11113,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Oktober-2026-geborene-Kinder-2Teil/V14017",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -11382,7 +11382,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-September-2026-geborene-Kinder-2Teil/V14011",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -11471,7 +11471,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-September-2026-geborene-Kinder-2Teil/V14013",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -11548,7 +11548,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-September-2027-geborene-Kinder-1Teil/V14080",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -11637,7 +11637,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-September-2027-geborene-Kinder-1Teil/V14081",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -11728,7 +11728,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Ohne Anmeldung, einfach vorbeikommen",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurssuche/kurs/FAZO-Caf-Kinderwagen-unterwegs-in-Osternburg/V05215",
       "sourceUrl": "https://www.efb-oldenburg.de/kurssuche/kurs/FAZO-Caf-Kinderwagen-unterwegs-in-Osternburg/V05215",
@@ -11757,7 +11757,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung bis Freitagmittag per E-Mail, Telefon oder Website",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/fazo/offene-angebote",
       "sourceUrl": "https://www.efb-oldenburg.de/fazo/offene-angebote",
@@ -11834,7 +11834,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar online",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Krabbel--und-Spieltreff-fuer-Eltern-und-Kinder-ab-9-Monaten/V14106",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -11905,7 +11905,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Krabbel--und-Spieltreff-fuer-Eltern-und-Kinder-ab-9-Monaten/V14105",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -11976,7 +11976,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/nappydancers-Eltern-Kind-Tanzen-15-bis-ca-35-Jahre/V14107",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -12039,7 +12039,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/nappydancers-Eltern-Kind-Tanzen-15-bis-ca-35-Jahre/V14108",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -12101,7 +12101,7 @@
       "cost": "kostenlos",
       "availability": {
         "status": "ohne-anmeldung",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/fazo/offene-angebote",
       "sourceUrl": "https://www.efb-oldenburg.de/fazo/offene-angebote",
@@ -12287,7 +12287,7 @@
       "cost": "kostenlos",
       "availability": {
         "status": "ohne-anmeldung",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/fazo/offene-angebote",
       "sourceUrl": "https://www.efb-oldenburg.de/fazo/offene-angebote",
@@ -12340,7 +12340,7 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -12370,7 +12370,7 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -12401,7 +12401,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -12431,7 +12431,7 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -12460,7 +12460,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -12489,7 +12489,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar online",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Wie-schoen-dass-Du-da-bist/V14110",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -12519,7 +12519,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Offener Treff, keine Anmeldung nötig",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.efg-ol.de/termine/489-krabbelgruppe",
       "sourceUrl": "https://www.efg-ol.de/termine/489-krabbelgruppe",
@@ -12764,14 +12764,10 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige; Anmeldung telefonisch",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://gvo-oldenburg.de/turnen/",
       "sourceUrl": "https://gvo-oldenburg.de/turnen/",
-      "age": {
-        "minMonths": 12,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-05T10:00:00+01:00",
@@ -12998,7 +12994,11 @@
       ],
       "listedAt": "2027-01-01T10:34:51+01:00",
       "price": "15,50 € im Monat (Kinder und Jugendliche)",
-      "membershipFee": true
+      "membershipFee": true,
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 36
+      }
     },
     {
       "id": "c0wujtut",
@@ -13016,14 +13016,10 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige; Anmeldung telefonisch",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://gvo-oldenburg.de/turnen/",
       "sourceUrl": "https://gvo-oldenburg.de/turnen/",
-      "age": {
-        "minMonths": 12,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-05T15:00:00+01:00",
@@ -13250,7 +13246,11 @@
       ],
       "listedAt": "2027-01-01T10:34:51+01:00",
       "price": "15,50 € im Monat (Kinder und Jugendliche)",
-      "membershipFee": true
+      "membershipFee": true,
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 36
+      }
     },
     {
       "id": "q4njef9i",
@@ -13268,14 +13268,10 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige; Anmeldung telefonisch",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://gvo-oldenburg.de/turnen/",
       "sourceUrl": "https://gvo-oldenburg.de/turnen/",
-      "age": {
-        "minMonths": 12,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-07T09:00:00+01:00",
@@ -13502,7 +13498,11 @@
       ],
       "listedAt": "2027-01-01T10:34:51+01:00",
       "price": "15,50 € im Monat (Kinder und Jugendliche)",
-      "membershipFee": true
+      "membershipFee": true,
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 36
+      }
     },
     {
       "id": "1nc1qd3x",
@@ -13520,14 +13520,10 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige; Anmeldung telefonisch",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://gvo-oldenburg.de/turnen/",
       "sourceUrl": "https://gvo-oldenburg.de/turnen/",
-      "age": {
-        "minMonths": 12,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-08T16:00:00+01:00",
@@ -13754,7 +13750,11 @@
       ],
       "listedAt": "2027-01-01T10:34:51+01:00",
       "price": "15,50 € im Monat (Kinder und Jugendliche)",
-      "membershipFee": true
+      "membershipFee": true,
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 36
+      }
     },
     {
       "id": "0muhjnai",
@@ -13772,14 +13772,10 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige; Anmeldung telefonisch",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://gvo-oldenburg.de/turnen/",
       "sourceUrl": "https://gvo-oldenburg.de/turnen/",
-      "age": {
-        "minMonths": 12,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-04T15:00:00+01:00",
@@ -14006,7 +14002,11 @@
       ],
       "listedAt": "2027-01-01T10:34:51+01:00",
       "price": "15,50 € im Monat (Kinder und Jugendliche)",
-      "membershipFee": true
+      "membershipFee": true,
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 36
+      }
     },
     {
       "id": "cdzln8n2",
@@ -14024,14 +14024,10 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige; Anmeldung telefonisch",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://gvo-oldenburg.de/turnen/",
       "sourceUrl": "https://gvo-oldenburg.de/turnen/",
-      "age": {
-        "minMonths": 12,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-04T16:00:00+01:00",
@@ -14258,7 +14254,11 @@
       ],
       "listedAt": "2027-01-01T10:34:51+01:00",
       "price": "15,50 € im Monat (Kinder und Jugendliche)",
-      "membershipFee": true
+      "membershipFee": true,
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 36
+      }
     },
     {
       "id": "2p8w5iv2",
@@ -14276,14 +14276,10 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige; Anmeldung telefonisch",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://gvo-oldenburg.de/turnen/",
       "sourceUrl": "https://gvo-oldenburg.de/turnen/",
-      "age": {
-        "minMonths": 0,
-        "maxMonths": 24
-      },
       "sessions": [
         {
           "start": "2027-01-06T09:00:00+01:00",
@@ -14506,7 +14502,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2027-01-01T10:34:51+01:00"
+      "listedAt": "2027-01-01T10:34:51+01:00",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 24
+      }
     },
     {
       "id": "80dwnsr6",
@@ -14524,7 +14524,7 @@
       "cost": "kostenlos",
       "availability": {
         "status": "ohne-anmeldung",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://kreuzkirche-oldenburg.de/dabeisein-mitmachen/krabbelgruppe",
       "sourceUrl": "https://kreuzkirche-oldenburg.de/dabeisein-mitmachen/krabbelgruppe",
@@ -14768,7 +14768,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über die Kursseite (Details und Buchung)",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://app.nappydancers.de/by/katharina-hammel",
       "sourceUrl": "https://app.nappydancers.de/by/katharina-hammel",
@@ -14831,7 +14831,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über die Kursseite (Details und Buchung)",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://app.nappydancers.de/by/katharina-hammel",
       "sourceUrl": "https://app.nappydancers.de/by/katharina-hammel",
@@ -14894,7 +14894,7 @@
       "availability": {
         "status": "warteliste",
         "note": "0 freie Plätze, Eintrag in die Warteliste möglich",
-        "checkedAt": "2027-01-01T07:54:01+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://buchung.olantis.com/de/course_blocks/details/6099/",
       "sourceUrl": "https://buchung.olantis.com/de/bookings/block_list/course_id/19/",
@@ -14965,7 +14965,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung online",
-        "checkedAt": "2027-01-01T07:54:01+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://olantis.com/sportwelt-schwimmen-lernen-familie/",
       "sourceUrl": "https://olantis.com/sportwelt-schwimmen-lernen-familie/",
@@ -15214,7 +15214,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung online",
-        "checkedAt": "2027-01-01T07:54:01+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://olantis.com/sportwelt-schwimmen-lernen-familie/",
       "sourceUrl": "https://olantis.com/sportwelt-schwimmen-lernen-familie/",
@@ -15463,7 +15463,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung online",
-        "checkedAt": "2027-01-01T07:54:01+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://olantis.com/sportwelt-schwimmen-lernen-familie/",
       "sourceUrl": "https://olantis.com/sportwelt-schwimmen-lernen-familie/",
@@ -15712,7 +15712,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung online",
-        "checkedAt": "2027-01-01T07:54:01+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://olantis.com/sportwelt-schwimmen-lernen-familie/",
       "sourceUrl": "https://olantis.com/sportwelt-schwimmen-lernen-familie/",
@@ -15964,7 +15964,7 @@
       "availability": {
         "status": "frei",
         "note": "15 freie Plätze; Buchung ab 07.01.2027, 10:00",
-        "checkedAt": "2027-01-01T07:54:01+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://buchung.olantis.com/de/course_blocks/details/6810/",
       "sourceUrl": "https://buchung.olantis.com/de/bookings/block_list/course_id/28/",
@@ -16034,7 +16034,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "ohne-anmeldung",
-        "checkedAt": "2027-01-01T07:54:01+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://olantis.com/wp-content/uploads/2026/08/OLantis_Imagebroschur_48S_A5_11-2025_WEB.pdf",
       "sourceUrl": "https://olantis.com/wp-content/uploads/2026/08/OLantis_Imagebroschur_48S_A5_11-2025_WEB.pdf",
@@ -16111,14 +16111,10 @@
       "availability": {
         "status": "unbekannt",
         "note": "Platzampel nur im Bild, im Text nicht lesbar; Anmeldung nötig",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://otb.sportplan-online.de/?Sportart%5B%5D=Eltern-Kind-Turnen",
       "sourceUrl": "https://otb.sportplan-online.de/?Sportart%5B%5D=Eltern-Kind-Turnen",
-      "age": {
-        "minMonths": 18,
-        "maxMonths": 30
-      },
       "sessions": [
         {
           "start": "2027-01-13T15:00:00+01:00",
@@ -16281,7 +16277,11 @@
           "end": "2027-12-22T15:45:00+01:00"
         }
       ],
-      "listedAt": "2027-01-01T10:34:51+01:00"
+      "listedAt": "2027-01-01T10:34:51+01:00",
+      "age": {
+        "minMonths": 18,
+        "maxMonths": 30
+      }
     },
     {
       "id": "9fmvcho6",
@@ -16300,14 +16300,10 @@
       "availability": {
         "status": "unbekannt",
         "note": "Platzampel nur im Bild, im Text nicht lesbar; Anmeldung nötig",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://otb.sportplan-online.de/?Sportart%5B%5D=Eltern-Kind-Turnen",
       "sourceUrl": "https://otb.sportplan-online.de/?Sportart%5B%5D=Eltern-Kind-Turnen",
-      "age": {
-        "minMonths": 18,
-        "maxMonths": 30
-      },
       "sessions": [
         {
           "start": "2027-01-11T15:15:00+01:00",
@@ -16467,7 +16463,11 @@
           "end": "2027-12-20T16:00:00+01:00"
         }
       ],
-      "listedAt": "2027-01-01T10:34:51+01:00"
+      "listedAt": "2027-01-01T10:34:51+01:00",
+      "age": {
+        "minMonths": 18,
+        "maxMonths": 30
+      }
     },
     {
       "id": "p7favfli",
@@ -16486,14 +16486,10 @@
       "availability": {
         "status": "unbekannt",
         "note": "Platzampel nur im Bild, im Text nicht lesbar; Anmeldung nötig",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://otb.sportplan-online.de/?Sportart%5B%5D=Eltern-Kind-Turnen",
       "sourceUrl": "https://otb.sportplan-online.de/?Sportart%5B%5D=Eltern-Kind-Turnen",
-      "age": {
-        "minMonths": 30,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-13T15:45:00+01:00",
@@ -16656,7 +16652,11 @@
           "end": "2027-12-22T16:30:00+01:00"
         }
       ],
-      "listedAt": "2027-01-01T10:34:51+01:00"
+      "listedAt": "2027-01-01T10:34:51+01:00",
+      "age": {
+        "minMonths": 30,
+        "maxMonths": 36
+      }
     },
     {
       "id": "b351wk6l",
@@ -16675,14 +16675,10 @@
       "availability": {
         "status": "unbekannt",
         "note": "Platzampel nur im Bild, im Text nicht lesbar; Anmeldung nötig",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://otb.sportplan-online.de/?Sportart%5B%5D=Eltern-Kind-Turnen",
       "sourceUrl": "https://otb.sportplan-online.de/?Sportart%5B%5D=Eltern-Kind-Turnen",
-      "age": {
-        "minMonths": 30,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-13T16:30:00+01:00",
@@ -16845,7 +16841,11 @@
           "end": "2027-12-22T17:15:00+01:00"
         }
       ],
-      "listedAt": "2027-01-01T10:34:51+01:00"
+      "listedAt": "2027-01-01T10:34:51+01:00",
+      "age": {
+        "minMonths": 30,
+        "maxMonths": 36
+      }
     },
     {
       "id": "f25gqe78",
@@ -16864,14 +16864,10 @@
       "availability": {
         "status": "unbekannt",
         "note": "Platzampel nur im Bild, im Text nicht lesbar; Anmeldung nötig",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://otb.sportplan-online.de/?Sportart%5B%5D=Eltern-Kind-Turnen",
       "sourceUrl": "https://otb.sportplan-online.de/?Sportart%5B%5D=Eltern-Kind-Turnen",
-      "age": {
-        "minMonths": 30,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-11T16:00:00+01:00",
@@ -17031,7 +17027,11 @@
           "end": "2027-12-20T16:45:00+01:00"
         }
       ],
-      "listedAt": "2027-01-01T10:34:51+01:00"
+      "listedAt": "2027-01-01T10:34:51+01:00",
+      "age": {
+        "minMonths": 30,
+        "maxMonths": 36
+      }
     },
     {
       "id": "zcbgbagq",
@@ -17050,14 +17050,10 @@
       "availability": {
         "status": "unbekannt",
         "note": "Ampel im Text nicht lesbar; Anmeldung unter kursangebote-Seite des OTB",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.oldenburger-turnerbund.de/de/kursangebote/",
       "sourceUrl": "https://otb.sportplan-online.de/?Sportart%5B%5D=Kinderturnen",
-      "age": {
-        "minMonths": 12,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-11T15:15:00+01:00",
@@ -17217,7 +17213,11 @@
           "end": "2027-12-20T16:00:00+01:00"
         }
       ],
-      "listedAt": "2027-01-01T10:34:51+01:00"
+      "listedAt": "2027-01-01T10:34:51+01:00",
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 36
+      }
     },
     {
       "id": "93pwktp6",
@@ -17236,14 +17236,10 @@
       "availability": {
         "status": "unbekannt",
         "note": "Ampel im Text nicht lesbar; Anmeldung unter kursangebote-Seite des OTB",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.oldenburger-turnerbund.de/de/kursangebote/",
       "sourceUrl": "https://otb.sportplan-online.de/?Sportart%5B%5D=Kinderturnen",
-      "age": {
-        "minMonths": 12,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-11T16:00:00+01:00",
@@ -17403,7 +17399,11 @@
           "end": "2027-12-20T16:45:00+01:00"
         }
       ],
-      "listedAt": "2027-01-01T10:34:51+01:00"
+      "listedAt": "2027-01-01T10:34:51+01:00",
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 36
+      }
     },
     {
       "id": "z9rbokwl",
@@ -17422,14 +17422,10 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige; Schnuppern nach Absprache mit der Übungsleitung",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.postsv-oldenburg.de/sections/12",
       "sourceUrl": "https://www.postsv-oldenburg.de/sections/12",
-      "age": {
-        "minMonths": 12,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-07T16:30:00+01:00",
@@ -17654,7 +17650,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2027-01-01T10:34:51+01:00"
+      "listedAt": "2027-01-01T10:34:51+01:00",
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 36
+      }
     },
     {
       "id": "ncgkkml0",
@@ -17673,7 +17673,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Offener Treff ohne Anmeldung",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/was-ist-los-in-oldenburg.html",
       "sourceUrl": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/was-ist-los-in-oldenburg.html",
@@ -17925,11 +17925,10 @@
       "format": "regelmaessig",
       "registration": "ohne-anmeldung",
       "cost": "kostenlos",
-      "price": "kostenlos",
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Einfach vorbeikommen",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html",
       "sourceUrl": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html",
@@ -18143,7 +18142,8 @@
           "end": "2027-12-30T12:00:00+01:00"
         }
       ],
-      "listedAt": "2027-01-01T10:34:51+01:00"
+      "listedAt": "2027-01-01T10:34:51+01:00",
+      "price": "kostenlos"
     },
     {
       "id": "1gyij3pl",
@@ -18159,11 +18159,10 @@
       "format": "regelmaessig",
       "registration": "ohne-anmeldung",
       "cost": "kostenlos",
-      "price": "kostenlos",
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Einfach vorbeikommen",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html",
       "sourceUrl": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html",
@@ -18377,7 +18376,8 @@
           "end": "2027-12-29T12:00:00+01:00"
         }
       ],
-      "listedAt": "2027-01-01T10:34:51+01:00"
+      "listedAt": "2027-01-01T10:34:51+01:00",
+      "price": "kostenlos"
     },
     {
       "id": "4wkyj3ad",
@@ -18396,7 +18396,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Einfach vorbeikommen",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html",
       "sourceUrl": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html",
@@ -18627,11 +18627,10 @@
       "format": "regelmaessig",
       "registration": "ohne-anmeldung",
       "cost": "kostenlos",
-      "price": "kostenlos",
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Einfach vorbeikommen",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html",
       "sourceUrl": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html",
@@ -18845,7 +18844,8 @@
           "end": "2027-12-30T12:00:00+01:00"
         }
       ],
-      "listedAt": "2027-01-01T10:34:51+01:00"
+      "listedAt": "2027-01-01T10:34:51+01:00",
+      "price": "kostenlos"
     },
     {
       "id": "a6o8v95g",
@@ -18864,7 +18864,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Einfach vorbeikommen",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html",
       "sourceUrl": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html",
@@ -19095,11 +19095,10 @@
       "format": "regelmaessig",
       "registration": "ohne-anmeldung",
       "cost": "kostenlos",
-      "price": "kostenlos",
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Einfach vorbeikommen",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html",
       "sourceUrl": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html",
@@ -19313,7 +19312,8 @@
           "end": "2027-12-27T11:30:00+01:00"
         }
       ],
-      "listedAt": "2027-01-01T10:34:51+01:00"
+      "listedAt": "2027-01-01T10:34:51+01:00",
+      "price": "kostenlos"
     },
     {
       "id": "3m184vze",
@@ -19329,11 +19329,10 @@
       "format": "regelmaessig",
       "registration": "ohne-anmeldung",
       "cost": "kostenlos",
-      "price": "kostenlos",
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Einfach vorbeikommen",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html",
       "sourceUrl": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html",
@@ -19547,7 +19546,8 @@
           "end": "2027-12-30T11:30:00+01:00"
         }
       ],
-      "listedAt": "2027-01-01T10:34:51+01:00"
+      "listedAt": "2027-01-01T10:34:51+01:00",
+      "price": "kostenlos"
     },
     {
       "id": "m54dmzib",
@@ -19566,7 +19566,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Einfach vorbeikommen",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html",
       "sourceUrl": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html",
@@ -19797,11 +19797,10 @@
       "format": "regelmaessig",
       "registration": "ohne-anmeldung",
       "cost": "kostenlos",
-      "price": "kostenlos",
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Einfach vorbeikommen",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html",
       "sourceUrl": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html",
@@ -20019,7 +20018,8 @@
           "end": "2027-12-31T11:00:00+01:00"
         }
       ],
-      "listedAt": "2027-01-01T10:34:51+01:00"
+      "listedAt": "2027-01-01T10:34:51+01:00",
+      "price": "kostenlos"
     },
     {
       "id": "placmrlu",
@@ -20035,11 +20035,10 @@
       "format": "regelmaessig",
       "registration": "ohne-anmeldung",
       "cost": "kostenlos",
-      "price": "kostenlos",
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Einfach vorbeikommen",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html",
       "sourceUrl": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html",
@@ -20253,7 +20252,8 @@
           "end": "2027-12-28T12:00:00+01:00"
         }
       ],
-      "listedAt": "2027-01-01T10:34:51+01:00"
+      "listedAt": "2027-01-01T10:34:51+01:00",
+      "price": "kostenlos"
     },
     {
       "id": "yp5wkrzx",
@@ -20269,11 +20269,10 @@
       "format": "regelmaessig",
       "registration": "ohne-anmeldung",
       "cost": "kostenlos",
-      "price": "kostenlos",
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Einfach vorbeikommen",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html",
       "sourceUrl": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/cafe-mit-kinderwagen-bobbycar.html",
@@ -20487,7 +20486,8 @@
           "end": "2027-12-30T12:00:00+01:00"
         }
       ],
-      "listedAt": "2027-01-01T10:34:51+01:00"
+      "listedAt": "2027-01-01T10:34:51+01:00",
+      "price": "kostenlos"
     },
     {
       "id": "lquike8r",
@@ -20504,7 +20504,7 @@
       "cost": "kostenlos",
       "availability": {
         "status": "ohne-anmeldung",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/angebote-der-fruehen-hilfen.html",
       "sourceUrl": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/angebote-der-fruehen-hilfen.html",
@@ -20754,7 +20754,7 @@
       "cost": "kostenlos",
       "availability": {
         "status": "ohne-anmeldung",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/angebote-der-fruehen-hilfen.html",
       "sourceUrl": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/angebote-der-fruehen-hilfen.html",
@@ -21009,7 +21009,7 @@
       "cost": "kostenlos",
       "availability": {
         "status": "ohne-anmeldung",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/angebote-der-fruehen-hilfen.html",
       "sourceUrl": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/angebote-der-fruehen-hilfen.html",
@@ -21264,7 +21264,7 @@
       "cost": "kostenlos",
       "availability": {
         "status": "ohne-anmeldung",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/angebote-der-fruehen-hilfen.html",
       "sourceUrl": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/angebote-der-fruehen-hilfen.html",
@@ -21516,7 +21516,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Bei Interesse vorher telefonisch melden",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/51_Amt_fuer_Jugend_und_Familie/512_Jugend_Gemeinwesenarbeit/Gemeinwesenarbeit/Kreyenbrueck/Aktuell_November_2026_Barrierefrei.pdf",
       "sourceUrl": "https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/51_Amt_fuer_Jugend_und_Familie/512_Jugend_Gemeinwesenarbeit/Gemeinwesenarbeit/Kreyenbrueck/Aktuell_November_2026_Barrierefrei.pdf",
@@ -21764,7 +21764,7 @@
       "cost": "kostenlos",
       "availability": {
         "status": "ohne-anmeldung",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/51_Amt_fuer_Jugend_und_Familie/512_Jugend_Gemeinwesenarbeit/Gemeinwesenarbeit/Kreyenbrueck/Aktuell_November_2026_Barrierefrei.pdf",
       "sourceUrl": "https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/51_Amt_fuer_Jugend_und_Familie/512_Jugend_Gemeinwesenarbeit/Gemeinwesenarbeit/Kreyenbrueck/Aktuell_November_2026_Barrierefrei.pdf",
@@ -22012,7 +22012,7 @@
       "cost": "kostenlos",
       "availability": {
         "status": "ohne-anmeldung",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/51_Amt_fuer_Jugend_und_Familie/512_Jugend_Gemeinwesenarbeit/Gemeinwesenarbeit/Kreyenbrueck/Aktuell_November_2026_Barrierefrei.pdf",
       "sourceUrl": "https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/51_Amt_fuer_Jugend_und_Familie/512_Jugend_Gemeinwesenarbeit/Gemeinwesenarbeit/Kreyenbrueck/Aktuell_November_2026_Barrierefrei.pdf",
@@ -22088,7 +22088,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -22162,7 +22162,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung online über „Jetzt buchen“",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -22239,7 +22239,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung online über „Jetzt buchen“",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -22313,7 +22313,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -22387,7 +22387,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung online über „Jetzt buchen“",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -22461,7 +22461,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -22535,7 +22535,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung online über „Jetzt buchen“",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -22609,7 +22609,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über „Jetzt buchen“, Platzangabe fehlt",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -22684,7 +22684,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über „Jetzt buchen“, Platzangabe fehlt",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -22758,7 +22758,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -22833,7 +22833,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung online über „Jetzt buchen“",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -22907,7 +22907,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung online über „Jetzt buchen“",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -22983,7 +22983,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über „Jetzt buchen“, Platzangabe fehlt",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -23058,7 +23058,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -23129,7 +23129,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung online über „Jetzt buchen“",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -23202,7 +23202,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -23275,7 +23275,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über „Jetzt buchen“, Platzangabe fehlt",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -23348,7 +23348,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung online über „Jetzt buchen“",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -23422,7 +23422,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -23495,7 +23495,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -23568,7 +23568,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung online über „Jetzt buchen“",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -23646,7 +23646,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -23720,7 +23720,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung online über „Jetzt buchen“",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -23797,7 +23797,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung online über „Jetzt buchen“",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -23871,7 +23871,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -23945,7 +23945,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über „Jetzt buchen“, Platzangabe fehlt",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -24020,7 +24020,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung online über „Jetzt buchen“",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -24094,7 +24094,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -24168,7 +24168,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung online über „Jetzt buchen“",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -24242,7 +24242,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über „Jetzt buchen“, Platzangabe fehlt",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -24316,7 +24316,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -24391,7 +24391,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung online über „Jetzt buchen“",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -24465,7 +24465,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung online über „Jetzt buchen“",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -24541,7 +24541,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über „Jetzt buchen“, Platzangabe fehlt",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -24616,7 +24616,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -24687,7 +24687,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung online über „Jetzt buchen“",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -24760,7 +24760,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -24833,7 +24833,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über „Jetzt buchen“, Platzangabe fehlt",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -24906,7 +24906,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung online über „Jetzt buchen“",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -24980,7 +24980,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -25053,7 +25053,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -25126,7 +25126,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung online über „Jetzt buchen“",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -25204,7 +25204,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Formular auf der Seite",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babymassagekurs-meets-baby-yoga/",
       "sourceUrl": "https://stephanie-wordtmann.de/babymassagekurs-meets-baby-yoga/",
@@ -25456,7 +25456,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Formular auf der Seite",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babymassagekurs-meets-baby-yoga/",
       "sourceUrl": "https://stephanie-wordtmann.de/babymassagekurs-meets-baby-yoga/",
@@ -25708,7 +25708,7 @@
       "availability": {
         "status": "frei",
         "note": "Online buchbar (Jetzt buchen)",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/kinderfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/kinderfit/",
@@ -25782,7 +25782,7 @@
       "availability": {
         "status": "frei",
         "note": "Online buchbar (Jetzt buchen)",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/kinderfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/kinderfit/",
@@ -25857,7 +25857,7 @@
       "availability": {
         "status": "frei",
         "note": "Online buchbar (Jetzt buchen)",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/kinderfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/kinderfit/",
@@ -25931,7 +25931,7 @@
       "availability": {
         "status": "frei",
         "note": "Online buchbar (Jetzt buchen)",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/kinderfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/kinderfit/",
@@ -26005,7 +26005,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Nur noch Warteliste",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://stephanie-wordtmann.de/kinderfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/kinderfit/",
@@ -26078,14 +26078,10 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige; Schnuppern nach Absprache mit der Übungsleitung",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.sv-eintracht-oldenburg.de/seite/827622/kinderturnen-yoga-reha-und-ballsport.html",
       "sourceUrl": "https://www.sv-eintracht-oldenburg.de/seite/827622/kinderturnen-yoga-reha-und-ballsport.html",
-      "age": {
-        "minMonths": 12,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-07T15:30:00+01:00",
@@ -26310,7 +26306,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2027-01-01T10:34:51+01:00"
+      "listedAt": "2027-01-01T10:34:51+01:00",
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 36
+      }
     },
     {
       "id": "mkwj4s2v",
@@ -26329,14 +26329,10 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige; Schnuppern nach Absprache mit der Übungsleitung",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.sv-eintracht-oldenburg.de/seite/827622/kinderturnen-yoga-reha-und-ballsport.html",
       "sourceUrl": "https://www.sv-eintracht-oldenburg.de/seite/827622/kinderturnen-yoga-reha-und-ballsport.html",
-      "age": {
-        "minMonths": 12,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-04T16:30:00+01:00",
@@ -26561,7 +26557,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2027-01-01T10:34:51+01:00"
+      "listedAt": "2027-01-01T10:34:51+01:00",
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 36
+      }
     },
     {
       "id": "t8zn7a6c",
@@ -26580,14 +26580,10 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige; Anmeldung vorab nötig",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://sv-ofenerdiek.de/sportangebot/eltern-kind-turnen/",
       "sourceUrl": "https://sv-ofenerdiek.de/sportangebot/eltern-kind-turnen/",
-      "age": {
-        "minMonths": 24,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-05T16:00:00+01:00",
@@ -26812,7 +26808,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2027-01-01T10:34:51+01:00"
+      "listedAt": "2027-01-01T10:34:51+01:00",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      }
     },
     {
       "id": "f1h9sxwo",
@@ -26831,14 +26831,10 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige; Anmeldung vorab nötig",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://sv-ofenerdiek.de/sportangebot/eltern-kind-turnen/",
       "sourceUrl": "https://sv-ofenerdiek.de/sportangebot/eltern-kind-turnen/",
-      "age": {
-        "minMonths": 24,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-05T16:30:00+01:00",
@@ -27063,7 +27059,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2027-01-01T10:34:51+01:00"
+      "listedAt": "2027-01-01T10:34:51+01:00",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      }
     },
     {
       "id": "n1pownmq",
@@ -27082,14 +27082,10 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige; Anmeldung vorab nötig",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://sv-ofenerdiek.de/sportangebot/eltern-kind-turnen/",
       "sourceUrl": "https://sv-ofenerdiek.de/sportangebot/eltern-kind-turnen/",
-      "age": {
-        "minMonths": 24,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-07T15:30:00+01:00",
@@ -27314,7 +27310,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2027-01-01T10:34:51+01:00"
+      "listedAt": "2027-01-01T10:34:51+01:00",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      }
     },
     {
       "id": "apudnmgt",
@@ -27333,14 +27333,10 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige; Anmeldung vorab nötig",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://sv-ofenerdiek.de/sportangebot/eltern-kind-turnen/",
       "sourceUrl": "https://sv-ofenerdiek.de/sportangebot/eltern-kind-turnen/",
-      "age": {
-        "minMonths": 24,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-01T16:30:00+01:00",
@@ -27570,7 +27566,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2027-01-01T10:34:51+01:00"
+      "listedAt": "2027-01-01T10:34:51+01:00",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      }
     },
     {
       "id": "8oqsq1st",
@@ -27589,14 +27589,10 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige; Anmeldung vorab nötig",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://sv-ofenerdiek.de/sportangebot/eltern-kind-turnen/",
       "sourceUrl": "https://sv-ofenerdiek.de/sportangebot/eltern-kind-turnen/",
-      "age": {
-        "minMonths": 24,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-06T16:30:00+01:00",
@@ -27819,7 +27815,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2027-01-01T10:34:51+01:00"
+      "listedAt": "2027-01-01T10:34:51+01:00",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      }
     },
     {
       "id": "ef6zm3qh",
@@ -27838,14 +27838,10 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige; Anmeldung vorab nötig",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://sv-ofenerdiek.de/sportangebot/eltern-kind-turnen/",
       "sourceUrl": "https://sv-ofenerdiek.de/sportangebot/eltern-kind-turnen/",
-      "age": {
-        "minMonths": 8,
-        "maxMonths": 24
-      },
       "sessions": [
         {
           "start": "2027-01-01T14:45:00+01:00",
@@ -28075,7 +28071,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2027-01-01T10:34:51+01:00"
+      "listedAt": "2027-01-01T10:34:51+01:00",
+      "age": {
+        "minMonths": 8,
+        "maxMonths": 24
+      }
     },
     {
       "id": "cnbi6v2h",
@@ -28094,14 +28094,10 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige; Anmeldung vorab nötig",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://sv-ofenerdiek.de/sportangebot/eltern-kind-turnen/",
       "sourceUrl": "https://sv-ofenerdiek.de/sportangebot/eltern-kind-turnen/",
-      "age": {
-        "minMonths": 8,
-        "maxMonths": 24
-      },
       "sessions": [
         {
           "start": "2027-01-01T15:45:00+01:00",
@@ -28331,7 +28327,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2027-01-01T10:34:51+01:00"
+      "listedAt": "2027-01-01T10:34:51+01:00",
+      "age": {
+        "minMonths": 8,
+        "maxMonths": 24
+      }
     },
     {
       "id": "5zazq1wt",
@@ -28350,14 +28350,10 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige; Anmeldung vorab nötig",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://sv-ofenerdiek.de/sportangebot/eltern-kind-turnen/",
       "sourceUrl": "https://sv-ofenerdiek.de/sportangebot/eltern-kind-turnen/",
-      "age": {
-        "minMonths": 8,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-05T09:30:00+01:00",
@@ -28582,7 +28578,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2027-01-01T10:34:51+01:00"
+      "listedAt": "2027-01-01T10:34:51+01:00",
+      "age": {
+        "minMonths": 8,
+        "maxMonths": 36
+      }
     },
     {
       "id": "zv32issf",
@@ -28601,14 +28601,10 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige; Schnuppern nach Absprache mit der Übungsleitung",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.tura76.de/kinderturnen/",
       "sourceUrl": "https://www.tura76.de/wp-content/uploads/2025/09/Plakat-Kinderturnen-09.2025.pdf",
-      "age": {
-        "minMonths": 12,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-07T14:00:00+01:00",
@@ -28833,7 +28829,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2027-01-01T10:34:51+01:00"
+      "listedAt": "2027-01-01T10:34:51+01:00",
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 36
+      }
     },
     {
       "id": "s1z8pn62",
@@ -28852,14 +28852,10 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige; Schnuppern nach Absprache mit der Übungsleitung",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.tura76.de/kinderturnen/",
       "sourceUrl": "https://www.tura76.de/wp-content/uploads/2025/09/Plakat-Kinderturnen-09.2025.pdf",
-      "age": {
-        "minMonths": 12,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-04T14:30:00+01:00",
@@ -29084,7 +29080,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2027-01-01T10:34:51+01:00"
+      "listedAt": "2027-01-01T10:34:51+01:00",
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 36
+      }
     },
     {
       "id": "5y00oh4t",
@@ -29103,14 +29103,10 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige; Schnuppern nach Absprache mit der Übungsleitung",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://www.tura76.de/kinderturnen/",
       "sourceUrl": "https://www.tura76.de/wp-content/uploads/2025/09/Plakat-Kinderturnen-09.2025.pdf",
-      "age": {
-        "minMonths": 12,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-04T15:30:00+01:00",
@@ -29335,7 +29331,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2027-01-01T10:34:51+01:00"
+      "listedAt": "2027-01-01T10:34:51+01:00",
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 36
+      }
     },
     {
       "id": "e950ybtg",
@@ -29354,14 +29354,10 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige; Anmeldung über das Anmeldeformular der Seite",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://tus-eversten.de/sportangebote/kinder-und-jugendsport/",
       "sourceUrl": "https://tus-eversten.de/sportangebote/kinder-und-jugendsport/",
-      "age": {
-        "minMonths": 12,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-06T16:00:00+01:00",
@@ -29584,7 +29580,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2027-01-01T10:34:51+01:00"
+      "listedAt": "2027-01-01T10:34:51+01:00",
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 36
+      }
     },
     {
       "id": "5d8qoh4n",
@@ -29603,14 +29603,10 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzanzeige; Anmeldung über das Anmeldeformular der Seite",
-        "checkedAt": "2027-01-01T10:22:59+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://tus-eversten.de/sportangebote/kinder-und-jugendsport/",
       "sourceUrl": "https://tus-eversten.de/sportangebote/kinder-und-jugendsport/",
-      "age": {
-        "minMonths": 12,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-06T17:00:00+01:00",
@@ -29833,7 +29829,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2027-01-01T10:34:51+01:00"
+      "listedAt": "2027-01-01T10:34:51+01:00",
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 36
+      }
     },
     {
       "id": "oegqrn48",
@@ -29852,7 +29852,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anfrage über den Kontakt auf der Seite",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://vfl-oldenburg.de/sportzwerge/",
       "sourceUrl": "https://vfl-oldenburg.de/sportzwerge/",
@@ -30103,7 +30103,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anfrage über den Kontakt auf der Seite",
-        "checkedAt": "2027-01-01T03:01:51+01:00"
+        "checkedAt": "2027-01-01T10:41:55+01:00"
       },
       "url": "https://vfl-oldenburg.de/sportzwerge/",
       "sourceUrl": "https://vfl-oldenburg.de/sportzwerge/",
