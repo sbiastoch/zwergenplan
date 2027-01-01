@@ -190,7 +190,7 @@
    "inputHash": "7fedfb98010362b521d9dd84d5e642a9cb1dc23a95ff87fd726a2b5cda508816",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:28:24+01:00",
    "changedAt": "2026-12-28T14:14:22+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -458,15 +458,16 @@
      }
     }
    ],
-   "inputHash": "5535a4a7d32f5daab6fb9f2a1aadbe9b352a0e07346f8bed98224df3c2db7e85",
+   "inputHash": "e48c5c7c6d1700591beee7916a29b9a569a15a736d7866b5cd2325243cca4cd7",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:28:24+01:00",
    "changedAt": "2026-11-06T09:24:07+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
+    "until": "2028-01-01",
     "excerpt": "91e7879e62595fa9",
-    "lines": "aYUZrJwB7KFTpe3THqpe3THq5LufHsg2N5JqpPMupRWuKwhjM4S-LQXAIVwwV5cu8oFxIhtWBFxVZPP4q4NgMl7s-d5LufHsg2N5JqpPMupRWuKwhjM4S-LQXAIVwwV5cu8oFxIhtWBFxVZPP4q4NgMl7s-dsv8l973vWv9oRGuSR-fwYjC5f-aTdf4q08r843cCUv8HSsZESCuY4WFQORaiMX8Kae5LufHsoZwHpjF29yVLF9ZGZvjU4cia55a5JsF29yVLcU1S_kjU4cia55a5JsF29yVLtN56vNjU4ciabLnn7XF29yVL6ZurZAjU4cia2zlair0TixvUb2LS5uUDGyNzdTmg_vOL1F1JNlFn5ONjN-J2OztJhH2aFDtkPi2MfWlEv_G42Ksft2nb9oa4Kd8-GGb-ZyqA5r41Qzhton5QxlGiOTb5D_iWYRO27APIfPCOQ24GixBoWoNue7N99carBv5lgeXO6cQj87g_Op37Pgr_-g01geXO6c5oaq_6FF0_4nyRPjZNgeXO6c0Ua26CrnCrglyRPjZNgeXO6cMoPucXNFO4Twr_-g01BoWoNue7N99csv8l97uKYFGSoTfxeh9iT88NoTfxeh7w_oc7------------8R_TM58R_TM5rw90EUDRbil3Gm_5yNGm_5yNLAV4LhwMIPplwMIPpliq2-MOuZ3TTn9ZBM969ZBM96r8fX5wQYgPyba1iz1HbtM_pqGNMNl5xnwEdae-dc7XutVQoFM3ly3GutVQoF143jZn143jZn143jZn------iMV4SfLXEWQr",
+    "lines": "aYUZrJwB7KFTpe3THqpe3THq5LufHsg2N5JqpPMupRWuKwhjM4S-LQXAIVwwV5cu8oFxIhtWBFxVZPP4q4NgMl7s-d5LufHsg2N5JqpPMupRWuKwhjM4S-LQXAIVwwV5cu8oFxIhtWBFxVZPP4q4NgMl7s-d44uWxX3vWv9oRGuSR-fwYjC5f-aTdf4q08r843cCUv8HSsZESCuY4WFQORaiMX8Kae5LufHsoZwHpjF29yVLF9ZGZvjU4cia55a5JsF29yVLcU1S_kjU4cia55a5JsF29yVLtN56vNjU4ciabLnn7XF29yVL6ZurZAjU4cia2zlair0TixvUb2LS5uUDGyNzdTmg_vOL1F1JNlFn5ONjN-J2OztJhH2aFDtkPi2MfWlEv_G42Ksft2nb9oa4Kd8-GGb-ZyqA5r41Qzhton5QxlGiOTb5D_iWYRO27APIfPCOQ24GixBoWoNue7N99carBv5lgeXO6cQj87g_Op37Pgr_-g01geXO6c5oaq_6FF0_4nyRPjZNgeXO6c0Ua26CrnCrglyRPjZNgeXO6cMoPucXNFO4Twr_-g01BoWoNue7N99csv8l97uKYFGSoTfxeh9iT88NoTfxeh7w_oc7------------8R_TM58R_TM5rw90EUDRbil3Gm_5yNGm_5yNLAV4LhwMIPplwMIPpliq2-MOuZ3TTn9ZBM969ZBM96r8fX5wQYgPyba1iz1HbtM_pqGNMNl5xnwEdae-dc7XutVQoFM3ly3GutVQoF143jZn143jZn143jZn------iMV4SfLXEWQr",
     "days": "40,44,48,52",
     "at": [
      "29,31-42,55-58",
@@ -475,7 +476,7 @@
      "29,31-38,51-58"
     ]
    },
-   "partsHash": "ed811b1c929faa0e636e5db9d52179a71fa3c0e0fbee87b0a6fb17548f8af0d3"
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
   },
   "seite:https://mamalea-familienbegleitung.de/sinneszauber/": {
    "events": [
@@ -554,27 +555,27 @@
      }
     }
    ],
-   "inputHash": "8494f137a8e5bd58b614d534cc72c9988b6d09c2c5dcaeb6db036c8259c23cd2",
+   "inputHash": "703501e71356482c95186a85d60ac2031d626b0a681f4bd7a0c6d49609f16f75",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:28:24+01:00",
    "changedAt": "2026-12-31T09:33:27+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
-    "until": "2027-12-31",
+    "until": "2028-01-01",
     "excerpt": "95e5c2f0ca468384",
-    "lines": "21E6mbwB7KFT2cgsrb2cgsrb------------8R_TM58R_TM5rw90EUDRbil3Gm_5yNGm_5yNLAV4LhwMIPplwMIPpliq2-MOuZ3TTn9ZBM969ZBM96r8fX5wQYgPyba1iz1HbtM_pqGNMNl5xnwEdae-dc7XutVQoFM3ly3GutVQoF------143jZnuKYFGS5LufHsg2N5JqpPMupRWuKwhjM4S-LQXAIVwwV5cu8oFxIhtWBFxVZPP4q4NgMl7s-dQg5Rjr-b9OH_ypKFSJfwYjC5E_1ebq4q08r8yu7dfHA06girpetjACSCuY4WFQORaiMX8Kae5LufHsZo0TnE0j6Gfj633-wRVkdRER55a5Js0j6GfjvlXxn1VkdRERBF2QpyX_gKP5VZYuVgbCJ8QVyu7dfHbmFIe4u0p6w7rEFl4gSCuY4WMci6eqsEdlnHn_5hDvxc6VyAK_b2FDjswTexbCJ8QVdTmg_vn7we726-DyLmskNHxQHGQCBQx9loY_UnXqDK0ef5ezaLyzDf6_MluT29C7daS-qkw9JdCgOE3pRmsxJmGk5izxHZ5NgRgXLYvoMwAhrBKqsR3HEFiaIGOAjfYRO27A0wRVpTd5idlmBoWoNue7N99cy2hth-geXO6cY5-UJIPPij4G0uUbrugeXO6cIIALlmotXCzQMAKaKpqvpv5CBoWoNue7N99csv8l97uKYFGSoTfxeh9iT88NoTfxeh7w_oc7------8EsuMu3Eyvo23UyMud4jKzgCFC0iqflaa1ihlXeDIS4xUmYlbY-HkofDr9oUAFl5i3jwh_HmLXEWQr5LufHsg2N5JqpPMupRWuKwhjM4S-LQXAIVwwV5cu8oFxIhtWBFxVZPP4q4NgMl7s-dsv8l97",
+    "lines": "21E6mbwB7KFT2cgsrb2cgsrb------------8R_TM58R_TM5rw90EUDRbil3Gm_5yNGm_5yNLAV4LhwMIPplwMIPpliq2-MOuZ3TTn9ZBM969ZBM96r8fX5wQYgPyba1iz1HbtM_pqGNMNl5xnwEdae-dc7XutVQoFM3ly3GutVQoF------143jZnuKYFGS5LufHsg2N5JqpPMupRWuKwhjM4S-LQXAIVwwV5cu8oFxIhtWBFxVZPP4q4NgMl7s-dQg5Rjr-b9OH_ypKFSJfwYjC5E_1ebq4q08r8yu7dfHA06girpetjACSCuY4WFQORaiMX8Kae5LufHsZo0TnE0j6Gfj633-wRVkdRER55a5Js0j6GfjvlXxn1VkdRERBF2QpyX_gKP5VZYuVgbCJ8QVyu7dfHbmFIe4u0p6w7rEFl4gSCuY4WMci6eqsEdlnHn_5hDvxc6VyAK_b2FDjswTexbCJ8QVdTmg_vn7we726-DyLmskNHxQHGQCBQx9loY_UnXqDK0ef5ezaLyzDf6_MluT29C7daS-qkw9JdCgOE3pRmsxJmGk5izxHZ5NgRgXLYvoMwAhrBKqsR3HEFiaIGOAjfYRO27A0wRVpTd5idlmBoWoNue7N99cy2hth-geXO6cY5-UJIPPij4G0uUbrugeXO6cIIALlmotXCzQMAKaKpqvpv5CBoWoNue7N99csv8l97uKYFGSoTfxeh9iT88NoTfxeh7w_oc7------8EsuMu3Eyvo23UyMud4jKzgCFC0iqflaa1ihlXeDIS4xUmYlbY-HkofDr9oUAFl5i3jwh_HmLXEWQr5LufHsg2N5JqpPMupRWuKwhjM4S-LQXAIVwwV5cu8oFxIhtWBFxVZPP4q4NgMl7s-d44uWxX",
     "days": "58,62",
     "at": [
      "44-60,65-68,128-130,137",
      "44-56,61-68,128-130,137"
     ],
     "other": {
-     "ohne-termin": "69-80,131-134"
+     "ohne-termin": "69-80,131-135"
     },
     "doubts": 2
    },
-   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
   },
   "seite:https://mamalea-familienbegleitung.de/babyzeichensprache-nuernberg/": {
    "events": [
@@ -640,30 +641,31 @@
      }
     }
    ],
-   "inputHash": "ae4fbb48e417cbbca2dadf07d76a218507b050e5802a51a45e07c12f1ca3ed23",
+   "inputHash": "4aebae966cf1e2f9471292f0d201512d57b22d33290ffce9e3d6b35a1255be1d",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:28:24+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
+    "until": "2028-01-01",
     "excerpt": "91e7879e62595fa9",
-    "lines": "eN-3BfwB7KFTfO6VS3fO6VS35LufHsg2N5JqpPMupRWuKwhjM4S-LQXAIVwwV5cu8oFxIhtWBFxVZPP4q4NgMl7s-d5LufHsg2N5JqpPMupRWuKwhjM4S-LQXAIVwwV5cu8oFxIhtWBFxVZPP4q4NgMl7s-dsv8l97GJ-YAQ4-hAtlfwYjC5VXBRMY4q08r8dd81ecSCuY4WMX8Kae69AvmBBdG6v2skbPif3HQGaKb4p3k8YwlyFjA06girmp-91FMv-ZZFDbC9fKEdb_-TwJ_09hGoHIUaILSPBqcXcy9zWcXMaFhP2-UGByrYWzdwhH28UDGyNzZP36T-bhr930NAk-kBMbLD6ZjPh4hPQYuO7y1-w76Rp6unHYSxG-gtzbTuKuG5B3Dk1Q2f66TOHtwNwDhr42M_VMbtTFKP_wFiP9bpTJO8rnfQTpBFibWD1v7MInyMiWHynepJfDO0dRUyBs8oI7o2wec4kCS88KCckGxfy1bmFIe4dgzRqWUoQEoh9490lIfmgWdSBoWoNue7N99cM9kAUQgeXO6cZbJzLjAHQHjHJTjxDBEEvuZxgeXO6cRYnTwRi3SSElZdsf59geXO6cgtZec5zfLDZDgndMOTgeXO6c74rIz4cGoe_n0PWDQhd7GNeUBoWoNue7N99csv8l97uKYFGSoTfxeh9iT88NoTfxeh7w_oc7------------8R_TM58R_TM5rw90EUDRbil3Gm_5yNGm_5yNLAV4LhwMIPplwMIPpliq2-MOuZ3TTn9ZBM969ZBM96r8fX5wQYgPyba1iz1HbtM_pqGNMNl5xnwEdae-dc7XutVQoFM3ly3GutVQoF143jZn143jZn143jZn------LXEWQr",
+    "lines": "eN-3BfwB7KFTfO6VS3fO6VS35LufHsg2N5JqpPMupRWuKwhjM4S-LQXAIVwwV5cu8oFxIhtWBFxVZPP4q4NgMl7s-d5LufHsg2N5JqpPMupRWuKwhjM4S-LQXAIVwwV5cu8oFxIhtWBFxVZPP4q4NgMl7s-d44uWxXGJ-YAQ4-hAtlfwYjC5VXBRMY4q08r8dd81ecSCuY4WMX8Kae69AvmBBdG6v2skbPif3HQGaKb4p3k8YwlyFjA06girmp-91FMv-ZZFDbC9fKEdb_-TwJ_09hGoHIUaILSPBqcXcy9zWcXMaFhP2-UGByrYWzdwhH28UDGyNzZP36T-bhr930NAk-kBMbLD6ZjPh4hPQYuO7y1-w76Rp6unHYSxG-gtzbTuKuG5B3Dk1Q2f66TOHtwNwDhr42M_VMbtTFKP_wFiP9bpTJO8rnfQTpBFibWD1v7MInyMiWHynepJfDO0dRUyBs8oI7o2wec4kCS88KCckGxfy1bmFIe4dgzRqWUoQEoh9490lIfmgWdSBoWoNue7N99cM9kAUQgeXO6cZbJzLjAHQHjHJTjxDBEEvuZxgeXO6cRYnTwRi3SSElZdsf59geXO6cgtZec5zfLDZDgndMOTgeXO6c74rIz4cGoe_n0PWDQhd7GNeUBoWoNue7N99csv8l97uKYFGSoTfxeh9iT88NoTfxeh7w_oc7------------8R_TM58R_TM5rw90EUDRbil3Gm_5yNGm_5yNLAV4LhwMIPplwMIPpliq2-MOuZ3TTn9ZBM969ZBM96r8fX5wQYgPyba1iz1HbtM_pqGNMNl5xnwEdae-dc7XutVQoFM3ly3GutVQoF143jZn143jZn143jZn------LXEWQr",
     "at": [
-     "28-55"
+     "28-62"
     ],
     "other": {
      "ohne-termin": "85-86"
     }
    },
-   "partsHash": "ed811b1c929faa0e636e5db9d52179a71fa3c0e0fbee87b0a6fb17548f8af0d3"
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
   },
   "seite:https://studioherzschlag.de/angebot/kursart-offener-treff/": {
    "events": [],
    "inputHash": "626540de158bf49d0f4809727f24f9edfa976796eccefa6807b2292e5877475f",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:28:24+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -1163,7 +1165,7 @@
    "inputHash": "12ec4d73acfa4449756e20e284ce421622a224d4ce65f9d9a15ff46fe8c86f9f",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:28:24+01:00",
    "changedAt": "2026-12-28T14:14:22+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -1189,7 +1191,11 @@
      "vorbei": "79-142,144-148,160-165,174-177,179-184,187-192,201-204,216-221,223-226,233-238,248-251,263-266,305-310,319-331,338-376,379-384,393-398,407-410,422-425,427-434,436-441,449-485,487-490"
     }
    },
-   "partsHash": "ed811b1c929faa0e636e5db9d52179a71fa3c0e0fbee87b0a6fb17548f8af0d3"
+   "partsHash": "ed811b1c929faa0e636e5db9d52179a71fa3c0e0fbee87b0a6fb17548f8af0d3",
+   "rereadFor": {
+    "against": "kohee8qo",
+    "on": "2027-01-01"
+   }
   },
   "seite:https://studioherzschlag.de/angebot/babymassage/": {
    "events": [
@@ -1243,7 +1249,7 @@
    "inputHash": "b0ff47c7c22c98d7f18ecd484c3699aaa7fe550b2aad83f7dce9bd0fca1c6a02",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:28:24+01:00",
    "changedAt": "2026-12-16T13:55:34+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -1451,7 +1457,7 @@
    "inputHash": "bf975c7c3d75146008c996d2ea61cdde0e81e865e80350bfa25bfb68e1ddcffe",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:28:24+01:00",
    "changedAt": "2026-12-03T00:14:21+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -1512,7 +1518,7 @@
    "inputHash": "5fb817ff830e949c8586e0c0c5549a1fa6df8989133028c2d6af6586b608cfa1",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:28:24+01:00",
    "changedAt": "2026-12-28T14:14:22+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -1536,7 +1542,7 @@
    "inputHash": "6697d3e0e97e49cea95faa32b793ddb73d6aae9dfe6b19222a79acb4a490e183",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:28:24+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -1556,7 +1562,7 @@
    "inputHash": "18ba9c7134cb0620404a990b48e845b59e927aabac0849426c12abf09a7b5c01",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:28:24+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -1640,7 +1646,7 @@
    "inputHash": "7bf5edc2fe965d6962080efe9d9c86768d36f6e8f5f802e033285cb2d6df0556",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:28:24+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -1659,7 +1665,7 @@
    "inputHash": "8d53d5f2bb83def03f949b717de957d31939144ad9321efede1ce55026dc0083",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:28:24+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -1679,7 +1685,7 @@
    "inputHash": "b140937b2c5997a0e981a0d0d0b9059e5d4758984c8c0e6be18c0f96c1aa9be6",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:28:24+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -1692,6 +1698,401 @@
     }
    },
    "partsHash": "ef5383899b89bd4b8fe6efe675ef5f179da0013be4d5f7930160f0dc86fd59eb"
+  },
+  "seite:https://studioherzschlag.de/kurse-ab-november-%e2%9d%84%ef%b8%8f/": {
+   "events": [
+    {
+     "providerId": "studio-herzschlag",
+     "venueId": "studio-herzschlag",
+     "title": "Babyturnen im BewegungsRaum (9–14 Mon.)",
+     "summary": "Gemeinsames Bewegungsangebot für Babys von 9 bis 14 Monaten im BewegungsRaum des Studios.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "96 € gesamt (6 Termine)",
+     "url": "https://studioherzschlag.de/kurse-ab-november-%e2%9d%84%ef%b8%8f/",
+     "sourceUrl": "https://studioherzschlag.de/kurse-ab-november-%e2%9d%84%ef%b8%8f/",
+     "age": {
+      "minMonths": 9,
+      "maxMonths": 14
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung direkt über Eversports (Platzanzeige dort)"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "11:30",
+      "end": "12:30",
+      "from": "2026-11-27",
+      "until": "2027-01-22",
+      "count": 6,
+      "skipHolidays": false,
+      "except": [
+       "2026-12-25",
+       "2027-01-01",
+       "2027-01-08"
+      ]
+     },
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "r1m6sfk4"
+     }
+    },
+    {
+     "providerId": "studio-herzschlag",
+     "venueId": "studio-herzschlag",
+     "title": "Kleinkindturnen und -tanz (16–30 Mon.)",
+     "summary": "Bewegung und Tanz für Kleinkinder von 16 bis 30 Monaten im Studio.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "tanz",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "96 € gesamt (6 Termine)",
+     "url": "https://studioherzschlag.de/kurse-ab-november-%e2%9d%84%ef%b8%8f/",
+     "sourceUrl": "https://studioherzschlag.de/kurse-ab-november-%e2%9d%84%ef%b8%8f/",
+     "age": {
+      "minMonths": 16,
+      "maxMonths": 30
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung direkt über Eversports (Platzanzeige dort)"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "10:15",
+      "end": "11:15",
+      "from": "2026-11-27",
+      "until": "2027-01-22",
+      "count": 6,
+      "skipHolidays": false,
+      "except": [
+       "2026-12-25",
+       "2027-01-01",
+       "2027-01-08"
+      ]
+     },
+     "verdict": {
+      "kind": "widerspruch",
+      "on": "2027-01-01",
+      "against": "kohee8qo"
+     }
+    },
+    {
+     "providerId": "studio-herzschlag",
+     "venueId": "studio-herzschlag",
+     "title": "Yoga mit Baby – mit Aerial-Einheit (Di. 10:15)",
+     "summary": "Yoga mit dem Baby, in einzelnen Einheiten mit Aerial-Elementen.",
+     "category": "bewegung",
+     "topics": [
+      "yoga-mit-baby",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "Januar-Block 51 € (3×) · Drop-in 19 €",
+     "url": "https://studioherzschlag.de/kurse-ab-november-%e2%9d%84%ef%b8%8f/",
+     "sourceUrl": "https://studioherzschlag.de/kurse-ab-november-%e2%9d%84%ef%b8%8f/",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung direkt über Eversports (Platzanzeige dort)"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "10:15",
+      "end": "11:15",
+      "from": "2027-01-12",
+      "until": "2027-01-26",
+      "count": 3,
+      "skipHolidays": false
+     },
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "aestjabe"
+     }
+    },
+    {
+     "providerId": "studio-herzschlag",
+     "venueId": "studio-herzschlag",
+     "title": "Pilates & Fitness mit Kleinkind (Do. 09:15)",
+     "summary": "Pilates und Fitness, bei denen das Kleinkind dabei ist, teils mit Aerial-Einheiten. Einstieg auch mit Drop-in möglich.",
+     "category": "bewegung",
+     "topics": [
+      "fitness-mit-baby",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "Einstiegspaket 112 € (7×) · Drop-in 19 €",
+     "url": "https://studioherzschlag.de/kurse-ab-november-%e2%9d%84%ef%b8%8f/",
+     "sourceUrl": "https://studioherzschlag.de/kurse-ab-november-%e2%9d%84%ef%b8%8f/",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung direkt über Eversports (Platzanzeige dort)"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "09:15",
+      "end": "10:15",
+      "from": "2026-11-26",
+      "until": "2027-02-04"
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "studio-herzschlag",
+     "venueId": "studio-herzschlag",
+     "title": "Pilates & Fitness mit Baby (Do. 10:30)",
+     "summary": "Pilates und Fitness, bei denen das Baby dabei ist, mit Aerial-Einheiten. Einstieg auch mit Einstiegspaket möglich.",
+     "category": "bewegung",
+     "topics": [
+      "fitness-mit-baby",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "Einstiegspaket ab 03.12.: 7× für 112 €",
+     "url": "https://studioherzschlag.de/kurse-ab-november-%e2%9d%84%ef%b8%8f/",
+     "sourceUrl": "https://studioherzschlag.de/kurse-ab-november-%e2%9d%84%ef%b8%8f/",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung direkt über Eversports (Platzanzeige dort)"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "10:30",
+      "end": "11:30",
+      "from": "2026-11-26",
+      "until": "2027-02-04"
+     },
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "cgr8vjh6"
+     }
+    }
+   ],
+   "inputHash": "43e9b2cf14b4215517bf02c0e86652cc15d6e71bdd1374dc2f510e42c37f81b4",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T04:28:24+01:00",
+   "changedAt": "2027-01-01T04:28:24+01:00",
+   "read": {
+    "whole": "2027-01-01T04:28:24+01:00",
+    "until": "2028-01-01",
+    "excerpt": "010ad292e37a0b52",
+    "lines": "rzXH54wB7KFTg1yh7JAiP9SDoxS9C1QqCllTaEiIwOV9mc44s_Z7rVdaeayxpqILFOE7TMSbjBPetgFF-yoFE7TMSbj5P92abyS-nBr4wWrtoTfxehZ2L-9ukRtUDgW4GmG7HlNdUJLWAanFeH5_Kbqez-tbx3SHtaQe9-6NeotWJYE7TMSbsh4bmMsMCffEE7TMSbtJjGDPmpsNE4g02KxkGFbDWAD5aYhGr4wWrtuLv8XUhlg617e8c2ENy3ferDtmxjSAaww6uCvtyOt8CIhnECyMYYGQn04OYy-QMMCRE7TMSbpcfUluUMY_WTE7TMSb6aTbp4f_w9Y5YEOIZwKUxZje3caqvbuXfmacbUrj6q2VVOS-BZ_fU7xd8YYkU_LuKUCBksn2775PxXE7TMSbqnjYXgZI1W-nE7TMSb9nqijU0TSfsME7TMSbyMYYGQF-GYgDZxSRTLE7TMSbRc-nroV23RG1pMOudY1AO1T4hNBI7yyMYYGQa5_Pghs9E4k59ZZ0XOnecSXz6UpeiuC7PlZdlO6r54eap7YcjGJ_D-TRtmb-E7TMSb-wDZ8ir82VDbE7TMSbw50g7eHFqAFSE7TMSbPeDJjA7kc04EE7TMSb-dRvN-RRu-OfE7TMSbMmpBCTRU23C6E7TMSbRc-nroV23RG1n2sMn-BtgTTYTioT8rWBheRCCwmAZ36Ox5iDpdWEWE6Ox5iDpbKqdEbB0fQtzbTuKu-sf3TTjhlrDI8R_TM58R_TM5rw90EUDRbil3hTYg5MhTYg5MLAV4LhwMIPplwMIPpliq2-MOuZ3TTn9ZBM969ZBM96r8fX5wQYgPyba1iz1HbtM_pqGNMNl5xnwEdae-dc7XutVQoFM3ly3GutVQoF143jZn143jZn143jZn-sf3TT",
+    "at": [
+     "28-30",
+     "48-51",
+     "65-68",
+     "69-71",
+     "72-74"
+    ],
+    "other": {
+     "ohne-kind": "9-26,75-80,82-87,90-120",
+     "vorbei": "31-33,52-54,61-63",
+     "fremd": "34-46,55-60",
+     "ohne-termin": "88-89"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
+  },
+  "seite:https://studioherzschlag.de/angebot/carry-dance-tanzen-mit-baby-in-der-trage/": {
+   "events": [
+    {
+     "providerId": "studio-herzschlag",
+     "venueId": "studio-herzschlag",
+     "title": "Carry Dance – Tanzen mit Baby in der Trage",
+     "summary": "Tanzen zur Musik mit dem Baby in der Trage, Bewegung im eigenen Tempo. Bitte eigene Babytrage und bequeme Kleidung mitbringen. Möglicher Nachholtermin am 15.03.2027.",
+     "category": "bewegung",
+     "topics": [
+      "tanz",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "96 € für 6 Einheiten; Frühbucherpreis 84 € bis 06.01.2027",
+     "url": "https://studioherzschlag.de/angebot/carry-dance-tanzen-mit-baby-in-der-trage/",
+     "sourceUrl": "https://studioherzschlag.de/angebot/carry-dance-tanzen-mit-baby-in-der-trage/",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung über Eversports; max. 12 Teilnehmende"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-01T13:00",
+        "end": "2027-02-01T14:00"
+       },
+       {
+        "start": "2027-02-08T13:00",
+        "end": "2027-02-08T14:00"
+       },
+       {
+        "start": "2027-02-15T13:00",
+        "end": "2027-02-15T14:00"
+       },
+       {
+        "start": "2027-02-22T13:00",
+        "end": "2027-02-22T14:00"
+       },
+       {
+        "start": "2027-03-01T13:00",
+        "end": "2027-03-01T14:00"
+       },
+       {
+        "start": "2027-03-08T13:00",
+        "end": "2027-03-08T14:00"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    }
+   ],
+   "inputHash": "3cc05b0fead3a9bfbba83f3a59798ed6824cd53e4bcb05ad588dec47fa13df20",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T04:28:24+01:00",
+   "changedAt": "2027-01-01T04:28:24+01:00",
+   "read": {
+    "whole": "2027-01-01T04:28:24+01:00",
+    "until": "2028-01-01",
+    "excerpt": "0dcdebbfcb2678a2",
+    "lines": "gv2BlowB7KFTinzabjAiP9SDoxS9C1s0yZJNbB0fQtQS5CsTu8hXpVu74iNVVEPnJX5N6Ay4ulZyM_G8qMrMLNZvc9Y06brICsL_NURXPF_Qyd9OI6m2wGPlXi0NxGhMwJ6kJ4mEG-XVJknj5N6Ay4yd9OI6oTAmVU9Wyg78wOq9gzqrw61o0DUCxDaUoO_T56wHhmko5NJMun3CXPXtDAHku8hXpVmpRazOu8hXpVxhrdPyko5NJMp1UmWWu8hXpVF-GYgDu8hXpVvCkYz5jzmyQQHpDursD3xeEi7Hc0bZZchTo79BKefITqrJCsGbWLFeiZvK75TkQAyWQtQIH7I-QYnenpTp3iAhyrTifeNpAxZcdbLL89WuKVzRuHlWixWXY97a4K8pAaj66wC6jzc43iu4rj14jBzjGmvXLpKZLX3w5aT-FA92yYWgOPV-VWC7i4w-jMm8av-sf3TTjhlrDI8R_TM58R_TM5rw90EUDRbil3hTYg5MhTYg5MLAV4LhwMIPplwMIPpliq2-MOuZ3TTn9ZBM969ZBM96r8fX5wQYgPyba1iz1HbtM_pqGNMNl5xnwEdae-dc7XutVQoFM3ly3GutVQoF143jZn143jZn143jZn-sf3TT",
+    "at": [
+     "10-25"
+    ]
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
+  },
+  "seite:https://studioherzschlag.de/angebot/eltern-kind-tanz-mit-bianca/": {
+   "events": [
+    {
+     "providerId": "studio-herzschlag",
+     "venueId": "studio-herzschlag",
+     "title": "Eltern-Kind-Tanz mit Bianca (18 Monate bis 3 Jahre)",
+     "summary": "Gemeinsames Tanzen, Bewegungslieder und kleine Rhythmusspiele für Kinder ab 18 Monaten mit einer erwachsenen Bezugsperson. Keine Tanzerfahrung nötig; das Kind darf auch erst zuschauen.",
+     "category": "bewegung",
+     "topics": [
+      "tanz",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "96 € für 6 Einheiten; Neujahrs-Frühbucherpreis 84 € bis 06.01.2027",
+     "url": "https://studioherzschlag.de/angebot/eltern-kind-tanz-mit-bianca/",
+     "sourceUrl": "https://studioherzschlag.de/angebot/eltern-kind-tanz-mit-bianca/",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung über Eversports; maximal 12 Eltern-Kind-Paare"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-05T09:00",
+        "end": "2027-02-05T09:45"
+       },
+       {
+        "start": "2027-02-12T09:00",
+        "end": "2027-02-12T09:45"
+       },
+       {
+        "start": "2027-02-19T09:00",
+        "end": "2027-02-19T09:45"
+       },
+       {
+        "start": "2027-02-26T09:00",
+        "end": "2027-02-26T09:45"
+       },
+       {
+        "start": "2027-03-05T09:00",
+        "end": "2027-03-05T09:45"
+       },
+       {
+        "start": "2027-03-12T09:00",
+        "end": "2027-03-12T09:45"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    }
+   ],
+   "inputHash": "548cd2687774effe43064f1da7e7bfa36f909584fc58d2ab6eb06bcdbd0ee5ae",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T04:28:24+01:00",
+   "changedAt": "2027-01-01T04:28:24+01:00",
+   "read": {
+    "whole": "2027-01-01T04:28:24+01:00",
+    "until": "2028-01-01",
+    "excerpt": "5e7b838aa1af1d80",
+    "lines": "HqAJ7LwB7KFT1nvB5fAiP9SDoxS9C1s0yZJNbB0fQtQS5CsTu8hXpVFcYRRcYNyNEx5N6Ay4VYklyHxPC1RbdTmg_vuJ7q2WMXEjwnYeTpZ8SzeLvpoq88LeSThJDFXi0NxGhMwJ6kxRQPtLGuSNKJ5N6Ay4yd9OI6oTAmVU9Wyg78wOq9gzk0eB1n0DUCxDkc5KPK56wHhmu8hXpVxhrdPyko5NJMp1UmWWu8hXpVF-GYgDu51UPmHpDursD3xeEiETRchkTtDLnN9BKefI7Hc0bZ-yfd6FTqrJCsiZvK75TkQAyWQtQIH7npTp3i32er5YIOdLQUfeNpAxZcdbLL89WuKVzRuHlWixWXY97a4K8pAaj66wC6jzc43iu4rj14jBzjGmvXLpKZLX3w5aT-FA92yYWgOPV-VWC7i4w-jMm8av-sf3TTjhlrDI8R_TM58R_TM5rw90EUDRbil3hTYg5MhTYg5MLAV4LhwMIPplwMIPpliq2-MOuZ3TTn9ZBM969ZBM96r8fX5wQYgPyba1iz1HbtM_pqGNMNl5xnwEdae-dc7XutVQoFM3ly3GutVQoF143jZn143jZn143jZn-sf3TT",
+    "at": [
+     "10-19,23-26"
+    ]
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
   },
   "kandidaten": {
    "events": [
@@ -1940,7 +2341,7 @@
    "inputHash": "effc3cae4af01d70b47f668d60d8fe87ddd208ce8b6b0e88ee95047a1c3d6090",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:28:24+01:00",
    "changedAt": "2026-12-31T09:33:27+01:00",
    "sources": [
     "frankenkids"
@@ -1966,5 +2367,360 @@
    },
    "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
   }
+ },
+ "added": {
+  "l4fhkgzx": {
+   "age": {
+    "value": {
+     "minMonths": 0,
+     "maxMonths": 12
+    },
+    "url": "kandidaten",
+    "keys": [
+     "L2BD_b"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T04:41:21+01:00"
+   }
+  }
+ },
+ "asked": {
+  "4vn5uywp": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "7BxkbYVLswct"
+   }
+  },
+  "mvljrdyk": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "5gXGBXEpMCPG"
+   }
+  },
+  "aaadplj6": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "CbYef3F17t3O"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "CbYef3F17t3O"
+   }
+  },
+  "xac7cbwe": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "vl3f-CfxkvAq"
+   }
+  },
+  "1h0ksbbs": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "vl3f-CfxkvAq"
+   }
+  },
+  "r1m6sfk4": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "vC2-AFVNTwJr"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "vC2-AFVNTwJr"
+   }
+  },
+  "x3m2gio8": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "vC2-AFVNTwJr"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "vC2-AFVNTwJr"
+   }
+  },
+  "3tg50fh1": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "vC2-AFVNTwJr"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "vC2-AFVNTwJr"
+   }
+  },
+  "kohee8qo": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "vC2-AFVNTwJr"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "vC2-AFVNTwJr"
+   }
+  },
+  "wbsnkee2": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "vC2-AFVNTwJr"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "vC2-AFVNTwJr"
+   }
+  },
+  "cdhstxi3": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "vC2-AFVNTwJr"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "vC2-AFVNTwJr"
+   }
+  },
+  "m8k4gy9a": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "vC2-AFVNTwJr"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "vC2-AFVNTwJr"
+   }
+  },
+  "znxkpobb": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "vC2-AFVNTwJr"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "vC2-AFVNTwJr"
+   }
+  },
+  "196xil5s": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "vC2-AFVNTwJr"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "vC2-AFVNTwJr"
+   }
+  },
+  "cgr8vjh6": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "vC2-AFVNTwJr"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "vC2-AFVNTwJr"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "vC2-AFVNTwJr"
+   }
+  },
+  "aestjabe": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "vC2-AFVNTwJr"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "vC2-AFVNTwJr"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "vC2-AFVNTwJr"
+   }
+  },
+  "ld9i7cma": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "3S-J4h5eFp3C"
+   }
+  },
+  "b1akh15p": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "K7Zfo2czUtRV"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "K7Zfo2czUtRV"
+   }
+  },
+  "cz4bdt0q": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "greUbt0eLJ-S"
+   }
+  },
+  "1ic0345f": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "greUbt0eLJ-S"
+   }
+  },
+  "xz5kfk5c": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "greUbt0eLJ-S"
+   }
+  },
+  "pcbfo732": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "greUbt0eLJ-S"
+   }
+  },
+  "r4keucw6": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "nElLGjlDnDDk"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "nElLGjlDnDDk"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "nElLGjlDnDDk"
+   }
+  },
+  "gp2w2u0o": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "nElLGjlDnDDk"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "nElLGjlDnDDk"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "nElLGjlDnDDk"
+   }
+  },
+  "qw97n8r0": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "MEphe_ocMyKB"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "MEphe_ocMyKB"
+   }
+  },
+  "iqgic2t2": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "Nb-cazzvRPxF"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "Nb-cazzvRPxF"
+   }
+  },
+  "l4fhkgzx": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "Nb-cazzvRPxF"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "Nb-cazzvRPxF"
+   }
+  },
+  "whc89a6j": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "Nb-cazzvRPxF"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "Nb-cazzvRPxF"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "Nb-cazzvRPxF"
+   }
+  },
+  "e820gxs6": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "Nb-cazzvRPxF"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "Nb-cazzvRPxF"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "Nb-cazzvRPxF"
+   }
+  },
+  "zrzfix45": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "Nb-cazzvRPxF"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "Nb-cazzvRPxF"
+   }
+  },
+  "g8en57bi": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "Nb-cazzvRPxF"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "Nb-cazzvRPxF"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "Nb-cazzvRPxF"
+   }
+  },
+  "h09rvrpj": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "RGKzZNunuD2z"
+   }
+  },
+  "4qznrzqz": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "RGKzZNunuD2z"
+   }
+  },
+  "17y0rlcl": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "tqrOpRU5tYQ1"
+   }
+  },
+  "vy65yjvg": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "tqrOpRU5tYQ1"
+   }
+  },
+  "ox12o8qn": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "tqrOpRU5tYQ1"
+   }
+  }
+ },
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "fehler",
+  "fails": 1
  }
 }

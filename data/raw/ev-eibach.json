@@ -95,7 +95,7 @@
    "inputHash": "a781b6ea08bf1b88eb28dd6a4a73e3dab8bd929c8b3b0e1036a7f93bea7e759d",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:28:24+01:00",
    "changedAt": "2026-12-25T09:06:56+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -112,6 +112,176 @@
     }
    },
    "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+  },
+  "seite:https://pfar-rer.de/wp-content/uploads/sites/19/2026/11/Pfarreibrief-Dezember26-Januar27.pdf": {
+   "events": [
+    {
+     "providerId": "ev-eibach",
+     "venueId": "ev-eibach-nikodemus",
+     "title": "Krabbelgruppe ab 1 Jahr (mittwochs, Nikodemus)",
+     "summary": "Krabbelgruppe unter Leitung von Kerstin Jagodi für Kinder ab etwa einem Jahr, mit Spiel und Austausch für Eltern.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "krabbelgruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://pfar-rer.de/wp-content/uploads/sites/19/2026/11/Pfarreibrief-Dezember26-Januar27.pdf",
+     "sourceUrl": "https://pfar-rer.de/wp-content/uploads/sites/19/2026/11/Pfarreibrief-Dezember26-Januar27.pdf",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "08:45",
+      "end": "10:15",
+      "from": "2027-01-06"
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "ev-eibach",
+     "venueId": "ev-eibach-ort-unklar",
+     "title": "Café Niko (Gemeindesaal Stuttgarter Straße)",
+     "summary": "Offenes Café bei Kaffee und Kuchen, mit Spielsachen für die Kinder und Zeit zum Austausch für Eltern.",
+     "category": "treffs-cafes",
+     "topics": [
+      "elterncafe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://pfar-rer.de/wp-content/uploads/sites/19/2026/11/Pfarreibrief-Dezember26-Januar27.pdf",
+     "sourceUrl": "https://pfar-rer.de/wp-content/uploads/sites/19/2026/11/Pfarreibrief-Dezember26-Januar27.pdf",
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-22T14:30",
+        "end": "2027-01-22T16:30"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "ev-eibach",
+     "venueId": "ev-eibach",
+     "title": "Café Eibach (Gemeindesaal Eibacher Hauptstraße)",
+     "summary": "Offenes Café bei Kaffee und Kuchen, mit Spielsachen für die Kinder und Zeit zum Austausch für Eltern.",
+     "category": "treffs-cafes",
+     "topics": [
+      "elterncafe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://pfar-rer.de/wp-content/uploads/sites/19/2026/11/Pfarreibrief-Dezember26-Januar27.pdf",
+     "sourceUrl": "https://pfar-rer.de/wp-content/uploads/sites/19/2026/11/Pfarreibrief-Dezember26-Januar27.pdf",
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-19T09:00",
+        "end": "2027-01-19T11:00"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "ev-eibach",
+     "venueId": "ev-eibach-philippuskirche",
+     "title": "Krabbelgottesdienst (Philippuskirche)",
+     "summary": "Kurzer Gottesdienst für Kinder von 0 bis 3 Jahren, begleitet von einem Erwachsenen.",
+     "category": "treffs-cafes",
+     "topics": [
+      "krabbelgottesdienst"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://pfar-rer.de/wp-content/uploads/sites/19/2026/11/Pfarreibrief-Dezember26-Januar27.pdf",
+     "sourceUrl": "https://pfar-rer.de/wp-content/uploads/sites/19/2026/11/Pfarreibrief-Dezember26-Januar27.pdf",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-27T09:00"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    }
+   ],
+   "inputHash": "1d1e38984111528a65d7b2d6f04b0e3bc5830a1aa3fc18dcff073dca43d9b405",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T04:28:24+01:00",
+   "changedAt": "2027-01-01T04:28:24+01:00",
+   "read": {
+    "whole": "2027-01-01T04:28:24+01:00",
+    "until": "2028-01-01",
+    "excerpt": "e32da32401a8f7e8",
+    "lines": "59jLu7FYoyOnUxPlvxS9fdF14-FEp13BYBN1WMci-J9Mhk22x08_aTrU8QuMRBuva8wCWlJ7WBU8iDq7889qFo-R9sf_fdN3zsjT6K8CfsVnrPkz75F28ZQGi9eOO6K-gy0QBpB_EGk-HahVJ-XUYEnV9hBqPuNwz3h1ZIg_su8H0z5fxeHp69AzkUno3AvROfoB-LjL0oKgC3kiI4hxtWfhisC1pGgt_LkYQjSL1QM_4y737DY6G8Cui1ITPnhkVwLyj0-Sd83xRcdhdwg0rCOU1iT83VeH99ED_e9-g-M4UBnzXOKP1o0cD3soiLbvi3mG6ImdspjaDRabhYKfFICOFHa3T4yqCEIujHG32iUxV0EeDVX74WuASFpwEv_ZKr9EkIExTRCs3FPBQ_Nkdlkck3J1w3nxuCBqRhxJVX22N0XvD7qgNnpfYcVmcx8OAgr8xkBnPSGMbHWXCWqgu-KqM50pWP9hS-PzJm-zNKYVH9n3U7Iph0G5hTo9uVvfa7MMVpE5x-_9GUUiMbgr9NhSrGTulnw7Lfi-VsZDQVqU76mB4jh9tClIGhqoXJ1L4J2Zhh4ylEEaVEbIaK9Mhk22WtakBf4KS_c3TgdAhW67kMdZoN_MNj3qmN6KhnBvFqLawnjEMwlvjOKMu77DKDEtUlT538479v3RrVacyXtHeJKtg5bTVzUaUzpkwVN1NtSuv6IDeJB3gpNEay3qktSyJ3d93vHfAjdXx1iW7cFt2w7wcRDGu2Z99UMU0rT0RWSP5fmGrzqCnZqD1U1c4wBoN-yV4avXM5jKPcY2EoHroL_FgbqTiB4UNQC1Ff6zLTaWDhTSLMdsldUH4UA4ujcs9U-JX1ouQpxqqwBeGFzNMrNquZIWkiWECho51Era59jr_XBaFK99ED_e9-g-M49Mhk229Mhk22ttOHE2oitB621CBl289gesglUqBOmi24zCHY7WkVpXCmqpZ9lYAsK8yYfSkE_7AiA2-sIe-JWSmbxvIDVA6mw2Ci27FT4-3l9-g-M47y0SfeO1Z5BZmPk7_Z9Mhk22IKVTny717d9_pUIZ6RonHNH35SCIlmEKO9gIioANLuGEufeaLgy_n_8CQZbmDPPa-Zz0ezGO5_bAEXrZqgHmYc68TiNo98hAaaB3oa-dXK8wzAcu2Gh8nXKPqUKeCigw-QytbAU8qW1diVd-RlOy9bB9HexzEmxluAl7gZJ7ZcRgoieIXpdmkxfcqb0xSoRN_wWUlk9-g-M4TGSLz9O6_FsmLDzdsJnYRGaMpJfvOE6fhJkdFsGeOsFHqXd4KGGM1CnLYDDzkqt90fag2hJ_wWtDzBMgOpEcCMB9u1qR1v43DdEWW03QCFaH5k2hHmGWvycIfF-envIRnzqplrMma-od_dK4qJkZRe2VikxXsixsUFFVzLZvNYqTeyYrtW4eQIcQ-JXGrvefQIbxEJVZq3mafHM2ekVrYchZCw6oGHsWibWw549DRPamw6CPrhSfOZ3xq-cfA1V1DW8YFo5F_XBaFK1BdY-W9Mhk222pfWjVZADCX6gBkdA6KKozXPuyzx6xeQJpm-8pBmLBLppnH_nw7lDFuFx1yozHNr1E3EAcJ5ybcCROZFQoTu_MZqWyhdUOyV5e8idYyHGimmrFxHkN5gHw7iIBB8Xiy2hWDJu5Hzb0wcnwCbLQU8w74vzseJ-6-ZtB4qQpZv9Mhk225mXhFBtV9HWF1PyIvUF_zjaeY8aiScwGf87AwCH1GRIAYJV5JYY2iThJO4f41NTdW5hyfmujgjx4IGFsV60fMyDz0KpJPHg2zkEV0lrTR3xkAmKKF8n5__J_ZrdOLEixkxH23ssKRfrs9A2pxGqW72BSDfroI-0JKbLaVsf5IDeZW_h11lnA-LgtJ_rTPO_K5d2XTDDCxceujWwGNP9Mhk22HdH-4i2EXCWjlEmUNeDsxRS6YctWXyx-GABBoPtYgSQWZxmDmBXIICCg9i8-3cXkbRKPwl0nKKIVbWIDeZW_Kaz3G7VYsjgRLGJCMs9-g-M49-g-M4GVgeJ9pQWkwDzSFu2B1kHv18MHMBnaBgw2MmNXIu8L0MRWeXwGRfl_OOkny7HPO4aU4G1VuIsd7M1EyjPwdhr3-vYH9fhCsQG8nynKSlN08l9Mhk22e2_tdFuX-k3NKr8VKKJmE0Khucr9uOL0-BwbXojfQGaxawH1G3wIMSSbiJGRSkTcFTF8zddItI5ARgn3TlZsUR-ETUN2EZSg1xrsuIpQk59CfBQMY3xA5wbJcsYzgSO-99HwLIjxC_1S8UUqaoFaZmKWCfyWgi1xc4kFBc6btTDxqmBJbhsWhn7GNxqQ9F9K2EmfizpWJ_Ie4uWfXB3B11GkzpjKczBnttTGpm70Spo6CmIDhKhZI2bcrFHuUNY97QWClnU0AOx5s_NJmInzNSnMQO05XHtgkCopDfpm70SpKvm2OV2EmfizSXzn2jiBQZ3KaPY9dT9-g-M49-g-M4A1K_DmrgFSMD2N96nfeiTruBU0ozp2o2LRS4XmfrMvhzUzrpnqK6l3JR18CSm6YmJUTSGI0oeSP2LnGrTQGc3Vke0j6_qkiA6UbbyNLlFZkiiGRs6y-Ycir-kNUlHjpW5xOk9Mhk22P-5m4gCo_l7KAOjOP7T8grJq-Vh_6leliBs2lneprBKqszLtGVMP1BKHOeJa5ckeKzkI3MLJ-MycY2TBhwaYUOwgE5TPuU9FyfnsZkFs2I_GA76vBZD4TDsdSV-2v0o3h0okftChzCwnIGAVUitWRgeqBNHKsjlFHLsaIxpg1oAnHKUxEwfTJUBp5PT3WbnlEj2Iqt9Mhk229Mhk22e9Z9UxwMmWZ5a1HUMd9-g-M49-g-M4P9ujXwpQWkwDyXBcgleHyB4RCVoXh0ulvSt8hnMfpgpG1UoSzUXNKtkkc9L6yJDcDi0SxdcDw6dl1vDUmuG7KKsu-hF35t1tzUXNKtkkc9L6CKeWRBqLkMQ1nSjW54Kw1Z0yWT_MNqM-YgIzkvwAqUluuuy2Gg7r-jFbDcnDeERZJ3qncO0U7H0R-BRL7hNUAvmdhWMXTo4322eyxjv0KoeX8hgfBmvHweUKBWivqoqMC42BEP09dHUCyYSbwY-Ro0nB_5Fli9SJXn2ZBBxvBPX7icvPqq-pk074Kh9Mhk22WOh2EnEfSDRWhSeoke9-g-M4tI_hCBJot_fa8k8YwE2wuQpwbl0WSic56bMYz4jwBiC0jVQFiEyiOzMLAk15bO7yJKWXyACddtYxYIHTvefUSiT3al3hDt8SzemV1oU9uvSoC5W6riyjWHWP9S0PXBLVLKG-imeuYW45bXfe8dNk9JJNsVlG9-g-M4RPOZI-1s25C3yjWHWPOj-5QBmYbvP8TY-zlsOF6LYHI8ZKUeRtgEbmyjWHWPHHtQDEuCZfz1UqPs3GZeDiPyyjWHWP9S0PXBbZnM-dRZaY6ttot59h9-BTx8w84PUqfD2zZmoXLkaAU1keE3qYXSFhhheAM9C5q_1QCoAI6_UqPs3GI03uN5mgNT2C5in6ZZ9Mhk22XOEfCjFsVonnsAiF_afEDARLCvi9cJg8LgZPFY301V7-B4459Mhk22U9uvSoOzdE7xn_pWsW8L7QlSyUOxczeng-7OhXhGfDds6PLqIX-burSMlN6CywYRzeEHHP3Ll-3d7bQfEtJduqgWYMsX720ZTY3kDnVLmk98Gg7r-jSsKmB4eg4468Knx7RzncuHDgfhrLWalw94tRG_9Ig2mYtUO9VXa-jOhQHTTYSHzR6nU9uvSoAtXchi4dK2KcDBm7isQez7FUbHL9uYsMEBHoBn0rpfIDtEbNDL5_JxPfDjFFaopz80hfCc3_RSAaDJ8IBZFChiobEknsGuDufhnUdQWOQZT-_Uuv5AQXiOtqAshnlmf7wyD9K7AhTocOmp8118Yv62yl_IuHOvlEqprE4k4Jh11lnAEY9v4LUe88lv6CxBzL9Mhk22vXavpwMAP7aIgNsFFaXiF2W5nn6mqzGkHSZX-glHChH96rNy9-g-M49-g-M4RSNUDxdv5FtJ9CYAtFIXuabKf9H-UBqwC4NyeLG3HJ6tJGhrHEbBLE5_jt6CU6-qbS3x-Bb0j8yDkwIq-zEOWtMs9k45uiCfMDbpv5ARJA4Df7AIKOS5oVRPLDZnJn-auX0Qp-iZOCh-bbryDCxceurDZuqjrYYcsaSNJdUBQez7FU9Mhk229Mhk22BlHBcCDucGo3wDY51z1E9RJM7PzxR7WyJyKqU9V7BqaNf9ShbZzOQoXdUlPlOhtyjdOZ7deR1ftf6a3xGpTvtxdLYOuyvhaPAUnvnHAqvpwHcNDN4wMM4M0pEMnJUknyHESqrDZuqjVLmk989-g-M49-g-M4lADxshWxmXJIHuoq9PBAUAvps7F2uHfWALTrOgwN_KKeSPpyO_XYAX2UnKUG4yt_iQP3mdZ3zQOsgrF-qtMCs2ELUyP1n6O6A1kmGlDCxceucCQu2kI_AIrQiEizFsaG5f-QTNuw0W2kSuW-2kSuW-pxlvkCV-7sgVBpKDFyfFXq8VacWpc8PKmJmjx5cuH2HoDjxozKu2eN17nmf5QwVNkoti0D_y6FuuQK7e-Mm2N4iatL9-g-M4Npb8MklEgWKCSFtev3XGQrNW_3lZ-h5h_YQdRufHDlVycUCoD1ebocutV-949co490NOCSwqPINugF_xaS4rt4POTf9Mhk229Mhk22OsDMdhkmxhBK7HFbXnj6Uwtp7VIb65Hcj7-Bz_Q2Ov14WZQgJ7nJOBuD1E3swWxbJfQpvgfRXJsZK3hHA0G7T1_UB41B9bSX9-g-M4b0tmEh83Zlf0ryEm69oCUtR1xAqT5Tz8K5dbEHmdMhUCjJsIoTZ2oFMcpW5nihcxf1KS8HPRJElsBNJu-uVOmON2j9eF8-x-FpQpZvCho51Etveacy-o2etTHLidDrCho51E0b9ecrL-jBbcCho51EaiBUS6g5Ry-yrDZuqjb2nx1wkaoamOeffv_5Vcvh1q6Y20NyO70bAJrDZuqjb2nx1wkaoamO6ioXCX0b9ecrbMAzU7633-wR0b9ecrbMAzU78rqkANWyGRU6rDZuqjaiBUS6aHS43KrDZuqjaiBUS6g5Ry-yGrkcmYaiBUS6g5Ry-yHA_pPm1kB4AXrDZuqjaiBUS6g5Ry-y49o5vuGE2dIb6Y20NyO70bAJCho51E0b9ecrj6OMAy6ioXCX0b9ecrKs6Jts3XOheI633-wR0b9ecrKs6Jts3XOheICJcE19b2qc09Cho51ESsYcK46ioXCXaiBUS6LYe-AbbMAzU7OxDmn5aiBUS6_XrwWh6zyoB9the5gx073mmMvb55DE2ygLEKrDZuqj6bvNuUbMAzU7Cho51E0b9ecrf9RwVxccv3Gj6ioXCX0b9ecraHS43KcCQu2kKmDR5iJJRoBqE55mAw9FRKbf633-wR0b9ecraHS43KCho51Eufp-Uh9jLuIRx8lga56ioXCXaiBUS6o_Qswug5Ry-y633-wR0b9ecrg5Ry-y8YzZsnAOjOP7x8lga5qQ9F9Kg5VIRix8lga58PAnC-L6cYeeaHS43K8YzZsnjg-DGjv5qii9ABD4UAZdU3-ArDZuqjg5VIRij6OMAyyIF642JX3HtaCO9Qx1g5Ry-yGbQr1NUN0rLFFd1R95mAuDCR2ygLEKO7NgeDAI0lmwj7aSRhlDk4lJg5VIRibMAzU73y4eQOsFw_FGKs6Jts3XOheICho51EaiBUS6aHS43K6ioXCX6YmEx3633-wRaiBUS6j6OMAy9-g-M4633-wRaiBUS6bMAzU7Sl1K9yVcvh1q2UGjbbb2qc09Cho51E0b9ecrf9RwVxccv3Gj6ioXCX0b9ecrj6OMAy633-wR0b9ecrj6OMAy928zdUGE2dIb2UGjbbb2qc09Cho51E0b9ecrbMAzU76ioXCX0b9ecrg5Ry-y633-wR0b9ecrg5Ry-yistX00aQziDX2UGjbbb2qc09kD2zsYAOjOP7x8lga56ioXCX0b9ecraHS43K633-wRaiBUS6aHS43KfUdw2qDzOM0T0Ebd6Bb2qc09Cho51E0b9ecrx8lga5Cho51EaiBUS6twNUKxg5Ry-yCho51EAOjOP7Oauc8iWYUDnx9-g-M4U1-jDX83Zlf0ZJ7n1MRi7hDFdlN95DtD6bTXMwLUSHSC2ngkxyR2Its_523ZOwWXnC0cDxnslq8GtudX4MWeZual7p8GVCeVdS3uRw2_MiM10_Ypekjl4HB5JHRCA8A_wHzZf1fZfrOEzhGLjGrwWYCpmjWkye9SeEh-bbrypKYaAbQygUzYLtl3ky2ind8eQaPrQPZm9NPgh11lnAh11lnA66jn9sbiafN2YQmKS_1lw-iSYBssJHwP-T6oIl7WViWClnU0NDZ3diRUNJ5CYBssJH47mKTaR1PxcopLEaIsAE2pA18ugmUw9-LbCNiAb382KwyvHsdBSxnrUjGg_jDjMlcKohdM5bZlNoTz0HWNXYYBrbW3obeE-z-mZJEa1alwSLC8fgcgq1qvd-uOOQcNwPJoYLSWC1dKJW7DQuW2K2fC9Mhk22VlIOxu2dPe3zXTluOCzKQHtZwjVgaeAPXIfU9-g-M4rrBOqY2snhUiwU1ffBUKwSug6eAp9K1jsTz2xvv4gQyIjOE3MMLcKQH4esViD8c8WJ4dYOER9-g-M4t6Voc89Mhk227vHvxXHqhSSxE-OpxHP_MIcUoa2eWmBLX00LrDZuqjH5ywDH_xi09-LyPmPpuDaLHnLoY17JCxzylU7zEsAuYWTKDeYUSQZHMI9pNwGogNsC8FqvRgtPDu5UuDGQe3li8z5n5YaLPXDU0d8vEK68murojBk-CzgbkrX5xKsIb2ydcHHpm5QbvDsMIUwwRn3hLptbB3m5RKGB1d23tW79Nmjs5oQZXZ4-eoNFwypvZb_zzTLKVDQdrv6pQxV9vWx6rcO8nE4g4iaO6CRvFf639bts96vDsMIUldhh8L9-g-M4e_p8s0ekz_-mE6lKRtXLG5wz1NlJXz0H6HHq4Zwe0I5a-sEJhUlMUq45uiCfsnvNG0FsbCmhqE7dKQlZo8qgrDZuqjk4MibQs9QRXNoQcIbxL-bLio6gi8xwBnqCBIEJGncEb29WykNIPBFAJyp2yZ10rmf4tF5r8hKpK6rIy7BHwuJSv7xyQUuuPbxs2s4c9-g-M4YEI8AjGyvHYgcmdnNMTJXdvfYBBgRedvZ4VIPeCUrmwMmWZ5VXMyBlbsOd0vx3E9n68bPAaHoNM01klSzpNr9k9q3QZwZxzZ5nIQyU5nIQyUjKHiOrZYpBTE7v5dCvkCuT-f5nIQyU9y3cekSbD5_2BKhnX63wuLpNzYgeNv-JU1Ol-Z3sEyjac92YmldbIFpBBzCIkT09e0JzSg6INYfvHcc22DjW4RvNzrlyNolfdmJgP75g2I-EbAuw-AnmIoqsnBlSpS-63OiRWeGXBtFnq7e8UWntV-9SD3JLTo2D32dDcZAv1pnm94Uk9KM6oH3TcB2YKuPEcLBeDYW0_cEMvZMLMkF5ZMrbyMWBL6qoU6L-vvjVOfzrGvtH4LzJ0lpmBZ3b5W0McOthe5gx64ln0yiIH8WR5_iA0O8lSOPmk0l9MTCsMXRxKOd9ju9-g-M4NHKjf1dNK7hmyOy-obI3QU8sCTAgy8vvDYyu5OZbFwbXSuA8fnULnJda8stJrQ8dQg-AEsDZpRXH1Hk4MibQpAWlSGJLUR3PWy9IVpcIIkfablbwU8WjtzoPYj119y16FroDe0ke_2eqBNHKwLPDrbWy9IVpg0jvUtyUYbr9tErWBmc_zMs716FroDe0ke_29-g-M4NRNaqm5nIQyUogQz8yLFtw_xmp1UxYQPlA_ywoKK9WqfbYFSZxRJh8mQ46K7-GkNAEaGsFaPoHSUNMmn5Pp9G321E6_bx2BBcUa1veb5MP7ex-Yw7Sn71woHvwd2eXgl7KNVtLxqdWcqktk4tm3RAoO3b0HKFBPy5FjlMipjzFDkPSw3F2xvxazvJ6A89wDyrIBgHDYBb3STGzlT8ci-r3nM0fjm5YMif5E79pX9OFmpwm2g44z6nJWYaGwhksYxjxXRi6K2PwtQc4YktgxY5Oo2K-OZJJzINQ-LrXiC1lfVHqhSSxzT0IU4lhZ-pvEQWLY7YrAQYj8lyVkiS2KVFi2g1JGGhhP8b1qJF0NfFPZixYcCQu2kuGv9-PVvW77rDWHWVhK8FwPGh11lnAnSP9YS7VtbbmHqhSSx-r5ydweYRQBHTJI6ZwTqUWqPL_rPdIgw4_oubci8zF9-g-M49-g-M46x4z6Kn71woH-EA3XJ1xteVYQzG7fm2uDY9a-OpOmzoKIoc662dQ_1v1UPff7v5dCvYfikaMn71woH9EcBeqQZIRgDKi8FXBnD7KjW6thdDGromlf0ksWaZThJlOCYboCtqDsnM3qRJcEfVljEXwhgg1e4fbiEtpTNF2jvboQukySyTDcl33KpJzo0a1eS5dOsNmCHDVPmhka9lUththe5gxIbhZ7EQPlA_yBDzmR0CsMXRxKOd9ju0uogDY5ggIfi3hCbMf3X_evrZW5gbSkR7d6Wz8XBPgc7p0LGOsNmCHrbXK2qJwrtqadiggwdWMGuozh11lnAjvExd8VqIp0ouzkwA_-MdwSZ_hbYHrmLLErgo6ZvKtt-j0Uhjq6i9Xbfl5W83Kq1mS4pycGA9-g-M4qx63zgv7_ncy8psa2WODplMM-o42zGm56oKm5JISBVuB2Vk6FfW_3_WkHKNrZvbEYrDAvqB-u4Ob7GkZSfF0bSl-ZCekPO-nU6-6AcOOZZbw-ywpwqaaGwEx-5RT3p5XzHpC4zJKkNLAuRRI_SDVwroeDXODHGHFGv-CVUbXI-GEiZ-hDDT3ZQbD8GPJp4zZaufqFk8FFPxcIW8fPrRL0Y17IXOYkD9-g-M4xvOsV5n71woHCwRPb1ceIQodhITKxpUCo1C8rmZff1hQRiydjUukQfT8a6Ehbfd8kDaA5GTe1Ti3ynF9A2sH0uogDYvHiPzs93AX-aRBdPNOthe5gxlI-K1l6w3t_0UwkEGvPLoaMVMtg_VaOeJMCOK8lP-eXrGM9y6NEzC7h18FcZpvOlGhRa6y0iiQXi_sE9jjkp7IxWexBmu6O2_5zIHeAAuEIrMJfeDXKwWgWjdKz6uxe_14bydyZRFGXl8snXbfyfA8LyaPa3FpfH2vh11lnA4uneMgBL0VSp_Y0Hue4uWfXBZKPbIqAOjOP7rg2MCkdkeBtA-TYPxPNBkg-94uWfXBCiD9CtAOjOP7Eix9z_AOjOP77_yeBm4uWfXBW5yqT0dkeBtA-TYPxPcFglpKu0j685SnjmhMnxqGWSQNXxibxWLabE9-g-M4ias4KJAOjOP700Q2pt4uWfXBGYKSRJ4uWfXBZOF3G3AOjOP7Om7EDXdkeBtA-TYPxPQA42evAOjOP7eqBNHKeqBNHKqisa93huUBSWiv5urqxSzZjG3n0bchhjfG0CijGOOxLn0sA6AKnkJVGKw-c0Gxax31C_6TXnqqlAJmP3m7e0Ln0sA6AKnkJVZ62PQa1srSuf08LW00UfR04GPznVw0r90kSujOhqauRUNJ5CP3m7e0RUNJ5CypeBEssEvpXpjOhqauJqdJ-LWClnU0BN9upISkTcFTpiqlYC5TYzZRXkki_aHqhSSxcYm3uK_fcLls0SoURcrCMolaWeGXBtCoHTYmSnqjBhSnqjBhNgZARzNgZARz9-g-M4nxQCWvpvOlGh7v5dCvaOFApfYY3DhaP8j5gS_z5L4jNZVNhssG1i0jpaTAFrBoInYSSP6B0ABP4Ch2e873-awuuIcsykCM52MWpDNYpQm9oaPs_vNxAs6uo5e5ZGTreqBNHKykgO7npLIozLrenVOSZIevgreHcdb09LBCh9yI-61Q64UTxS-KCic7IBy1SuipZdR-x63MFzLj4yQWnOWgdt7zTZPztn11y9YNtmkreno32TdpufnxdqUIh9uLGP2pskML7jwqxC4XTpdCEoQZzNR9bgWf2W1F2WpNNzSmqcuUIHzd4SScvDtvpp-5BNIEAkvWw-y5KhHJBAQcylNH9-g-M4llxyVpVChVUTyl5X3IxAYDWcKlgYjs9hZkxedu0S3_bflSJ_JhzAtHfsZvhk4RFThx3-WqevHb7HvX--IFbdluvI8AaEP_iLR1YwfrQQpXHZm3ENBfDZEjKzyE83616M3JezcaZk2ZokEwYhybgqm89_eDCpLsF7X8WcDonUh7UbzP76iuRkEo74yv3GO0E55M3uobQKEANWFn9UttTFGvak01OGVKkTxOge9-g-M4emG1NwpvOlGhpvOlGhfWbM8qey70EmWxmXJIfV8hmIe873-a9Mhk229Mhk227zTZPzfGxAeF1Z5W8hJ0Gf2lrqkhMs9-g-M49-g-M4C5GJQ9WxmXJIWxmXJIQzjSmRTrr-iK3d8Lf92vup15DDSQitD3hidW9M_dzyVj5crXwnLxCgYxzKAV5RsqBUEwBZdfaZRM_GJrtccXrGeIEZrGeIEZrGeIEZrGeIEZrGeIEZEuBs2Arh0I3pNUBO-iAw1Zf13nv7K3k7NgSNjegRW9OqBHiwBK8sMzrPCrpVdA9rl2i-7wUsD1ntzUXMXZw0YXkALc58LqTmYTMUNTi9pS3tG02PDU5UEVFj8UJSSK2XN0PPBuOKBkQDn1Enf6IPA5P7PiEH4TXmP4Iw1wI_zR99do1zPejsKaAqDW_iO7TK-xyTRdKSvO8tMl7s-dDBE9Rvn5VGHrin1sEmIs1-jCcL-E09XGT0RMI9CpRRiEPjq3wwndiQ9Mhk22UJcCW7IwzoVMg8tmYwPTAf0bkWCd2J3KPzKW8p-vtH1Z7O0d9-g-M4mwWkdZY1iNl19Mhk22mrNKvvhusbsePX80XN-Ib9N5yacr8M9-g-M4PZFPk0mOuqwo7zTZPzVZ-DKiPpsRSoUBLE9v2lkkbxLKEeSZmoCnJmWxmXJIGm-hCn-BhYYB6faWhBY8jtuFmOuqwo7zTZPzVZ-DKiNhkmTUUBLE9v2lkkbxHqhSSxRU8K4x0CgEmz9mOvtdAGZ0GniTm4ILelx8MCWClnU0et-IymWQahOrdMvf7M0hwZAI-858DYnZqD1UVZ-DKiJGJwzLHXanrNEZgypWX_8wxc6wkGZQPk804K0CgEmzPGURxNAGZ0GniTm4ILfTlbs7xwL_RwKvQ8VFekBid3B9lNGTq7PHNeRPiY8bx1y2auhWzJnY_2Dr7qRlLEmyaVrrC_0dpBf5o-Ml-3lUcvZQ9tZubl6xQO3gYxidXcX_8wxc6OEK2iXkki_aIVhSiA6wM9pr6g2HzrT4hlq-UlPkngSlxcgYUuGGFxPHPpXj4Lvyg9GKw-c0yjWHWPa1Eq9Z_Rw_E2-mkG12vcn8c_potBLEyQ09eFSlxcgYRV2ptiPHPpXjHqhSSx1VM5W_VZ-DKi0fVCUfQ1c_IlB9RWhKStKLbsI84WZegO2vPv4U6i_dvUyh-E3d0PjAZQs06lSJx93O9g1oiOHqhSSx9Mhk22UVrfnP0MjmVk7z3TqoHqhSSx2hpHJf88onrKeBTGNy88onrKfFjdFfvv_OudHP_xd73JQvJfTJ-uNvoa2eWmMU0rT0jKHiOrN8zl7i5TQbOUDxonrGqucaYvAtfYJL4MQTGSdnqQGfPIqju6L-jH7GcES_dEE7D3L8f7wUPA2mjK0muFjQg50irq42ePdZoLvrQO1OyQKQl_jB--IFAFFj77CGU6U2R_AM021hWrBDvjCM4Ac0dctA9-g-M4Y_QahlrG3pCA4xyVN93Ix8vs6MMT3b72U27U0j4OdOd3Kl3Qw-NVIkyeCwcHOdLn2qp-iZOCyeCwcHo9uJV3v6qtW8vYVN7sj3PfRWsaitcNorPIHgMS0V_D35lHZ5YavTDLrIM9vQxMfSdNLXHmnkwEji-0YAe9a89kX__9iEto_xqA2l9xXhLLTkazw-kLW-5Cm9xOOJwkNzz4YNP0GkXkzMeGwJ9-g-M4RMtzDE9Mhk222lkkbxHqhSSxHAreOo8_6A_OFkFViZHqhSSxHntLBgGGcgqyJZW_DuMfifRoierQGcsUkrFTOvZFWJAabfJx10ht9gUirNT6y0cY1As7J9DLe873-auR5ysJ5FsFg8MfifRoDSfDE0NESnIal_-eSVQ0Rij3nQe-mDbpIbTn9k9q3QpYC1tqyXnLQZIDeZW_MfifRoWKrkrfapfIA4raJFst10ht9g-BpMBYBxMIqjjB--IF2D8G_BtaI0Kac-9fZAoiKmPViwfjbNHahCx4Up5mVkgrKpWxpzI54dGBVNw6BQVb1-nxEMbz5wI67Jo91crpG8nynKhhcgYCM-YgIzCLgdIJPwtQc4HcdQyO2kBgnBtQPiKoGIF6yDFHsP40se23VUPNxQXwHKtuP0FvHr1l2DKXZp1MoM-L_LhItVMPQ7FP7ektGx",
+    "days": "1019,1041,1046,1052,1075,1257,1290,1510,1609,2038",
+    "at": [
+     "355-357",
+     "385-394",
+     "384,396-400,412-413",
+     "395,401-411"
+    ],
+    "other": {
+     "ab-3": "273-301,316-321,337-338,426-431,438-443,491-500,1004-1010,1028-1031,1234-1242,1463-1476",
+     "ohne-kind": "562-592,612-618,632-666,668-675,1035-1056,1194-1225,1243-1285,1300-1317,1320-1331,1350-1363,1411-1444,1495-1503,1506-1516,1518-1521,1523-1549",
+     "vorbei": "110-116,147-150,302-313,324-336,379-383,418-425,432-437,447-452,486-490,605-611,624-631,679-755,793-803,811-863,910-976,1133-1155,1293-1299,1338-1349,1370-1384,1480-1481,1646-1649",
+     "fremd": "1551-1570,1578-1590",
+     "kein-kinderangebot": "87,123-134,460-473,505-532,535-561,864-909,977-1003,1011-1027,1098-1102,1156-1176,1178-1193,1332-1337,1365-1369,1452-1462,1690-1697,1979-1982,1999-2002,2014-2017,2034-2038,2046-2048,2057-2060",
+     "ohne-termin": "345-354,359-378,1286-1292"
+    },
+    "doubts": 1
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
   },
   "kandidaten": {
    "events": [
@@ -156,7 +326,7 @@
    "inputHash": "f508c5a65487958485406111271fad6c0b18d860d3140d72694f6784345e1274",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:28:24+01:00",
    "changedAt": "2026-12-31T09:33:27+01:00",
    "sources": [
     "evtermine"
@@ -171,6 +341,56 @@
     ]
    },
    "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
+  }
+ },
+ "places": [
+  {
+   "id": "ev-eibach-nikodemus",
+   "name": "Nikodemus",
+   "address": "Nikodemus",
+   "since": "2027-01-01",
+   "reason": "kein-treffer",
+   "lastTry": "2027-01-01"
+  },
+  {
+   "id": "ev-eibach-philippuskirche",
+   "name": "Philippuskirche",
+   "address": "Beim Wahlbaum 20, 90453 Nürnberg",
+   "district": "Südwestliche Außenstadt",
+   "geo": {
+    "lat": 49.3808466,
+    "lon": 11.0322
+   },
+   "since": "2027-01-01",
+   "foundOn": "2027-01-01"
+  },
+  {
+   "id": "ev-eibach-ort-unklar",
+   "name": "Ort beim Anbieter nachsehen",
+   "since": "2027-01-01",
+   "reason": "unklar",
+   "lastTry": "2027-01-01"
+  }
+ ],
+ "unclearIssued": 1,
+ "asked": {
+  "4imf64wi": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "gw9qqKn_jfDm"
+   }
+  },
+  "t3h3vg9u": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "gw9qqKn_jfDm"
+   }
+  },
+  "vq5l6lmq": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "qMZgiQU267jC"
+   }
   }
  }
 }

@@ -767,7 +767,7 @@
    "inputHash": "fad7f476215f8c533b6601be461b03925f968001f16fca73cb127bcce9385596",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:28:24+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -814,7 +814,7 @@
    "inputHash": "cd0d27c825f874e8060094c0f91d8f6a713b43a18a2299851969ebc424737db9",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:28:24+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -832,7 +832,7 @@
    "inputHash": "9b1ab5579e8552319b96c3977c39a3596e365a855b55cc039ee8aede8d6b3207",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:28:24+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -1604,7 +1604,7 @@
    "inputHash": "95f5b70c4e8870487a5c8dbbe88aeef591d822ae46a988f47595b71da5e9a1b0",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:28:24+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -1651,7 +1651,7 @@
    "inputHash": "e30bc80683d5a2aac369aef16a6f8dd65bac2bdd4aefe7621324996e52411f53",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:28:24+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -1665,5 +1665,348 @@
    },
    "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   }
+ },
+ "added": {
+  "4ipjvk1y": {
+   "price": {
+    "value": {
+     "price": "136 € (Kursdauer 8 × 60 Min.)"
+    },
+    "url": "https://www.diefamilienbox.de/babies-0-12-monate/babygymnastik/",
+    "keys": [
+     "TouND6",
+     "z-klXJ2LsKr4"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T04:41:21+01:00"
+   }
+  },
+  "jlig0xtb": {
+   "price": {
+    "value": {
+     "price": "136 € (Kursdauer 8 × 60 Min.)"
+    },
+    "url": "https://www.diefamilienbox.de/babies-0-12-monate/babygymnastik/",
+    "keys": [
+     "TouND6",
+     "z-klXJ2LsKr4"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T04:41:21+01:00"
+   }
+  },
+  "owb1wuw2": {
+   "age": {
+    "value": {
+     "minMonths": 0,
+     "maxMonths": 12
+    },
+    "url": "https://www.diefamilienbox.de/pekip/",
+    "keys": [
+     "GFztrm",
+     "QVFj7Wo5TaWQ"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T04:41:21+01:00"
+   }
+  },
+  "nner8r35": {
+   "age": {
+    "value": {
+     "minMonths": 0,
+     "maxMonths": 12
+    },
+    "url": "https://www.diefamilienbox.de/pekip/",
+    "keys": [
+     "GFztrm",
+     "QVFj7Wo5TaWQ"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T04:41:21+01:00"
+   }
+  },
+  "ppp1l5uz": {
+   "age": {
+    "value": {
+     "minMonths": 0,
+     "maxMonths": 12
+    },
+    "url": "https://www.diefamilienbox.de/pekip/",
+    "keys": [
+     "GFztrm",
+     "QVFj7Wo5TaWQ"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T04:41:21+01:00"
+   }
+  }
+ },
+ "asked": {
+  "j9onxbbk": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   }
+  },
+  "4ipjvk1y": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   }
+  },
+  "jlig0xtb": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   }
+  },
+  "uivdyj4b": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   }
+  },
+  "yowa6a76": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   }
+  },
+  "mkgtkrw7": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   }
+  },
+  "pbd2mt1t": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   }
+  },
+  "u6msbbr7": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   }
+  },
+  "oprewsns": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   }
+  },
+  "1e7vjtwz": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   }
+  },
+  "rb6gyhs5": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   }
+  },
+  "89ctcvmc": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   }
+  },
+  "ja800eov": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   }
+  },
+  "n3i6wtqq": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   }
+  },
+  "cxiojojy": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   }
+  },
+  "7zsydjdc": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   }
+  },
+  "4lgay38d": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   }
+  },
+  "lmg8yj5q": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   }
+  },
+  "owb1wuw2": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   }
+  },
+  "nner8r35": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   }
+  },
+  "ppp1l5uz": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   }
+  },
+  "iiszjtyh": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   }
+  },
+  "8knnhep1": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   }
+  },
+  "npwglq1a": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "H9GclCLgvpXC"
+   }
+  }
+ },
+ "factPages": [
+  {
+   "url": "https://www.diefamilienbox.de/babies-0-12-monate/babygymnastik/",
+   "kind": "html",
+   "since": "2027-01-01",
+   "used": "2027-01-01"
+  },
+  {
+   "url": "https://www.diefamilienbox.de/pekip/",
+   "kind": "html",
+   "since": "2027-01-01",
+   "used": "2027-01-01"
+  }
+ ],
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "gefunden"
  }
 }

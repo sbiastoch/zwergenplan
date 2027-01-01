@@ -52,7 +52,7 @@
    "inputHash": "2bf0cdbbfeae4f0910f1705bc0111e736a7bc75e533ac13d6880e1cd85d65c58",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:19:14+01:00",
    "changedAt": "2026-12-01T19:01:09+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -72,6 +72,18 @@
    "partsHash": "ed811b1c929faa0e636e5db9d52179a71fa3c0e0fbee87b0a6fb17548f8af0d3",
    "list": {
     "pages": 2
+   }
+  }
+ },
+ "asked": {
+  "5hb2mgz6": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "8M1-0oMTvpmb"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "8M1-0oMTvpmb"
    }
   }
  }
