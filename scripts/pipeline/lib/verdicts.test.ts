@@ -49,6 +49,7 @@ const dates = (...days: string[]): RawEvent["schedule"] => ({
   kind: "dates",
   dates: days.map((day) => ({ start: `${day}T10:00`, end: `${day}T11:00` })),
 });
+const INFO = { url: PAGE, kind: "html" as const, use: "info" as const };
 const page = (auto?: string) => ({
   programme: [{ url: PAGE, kind: "html" as const, use: "termine" as const, ...(auto ? { auto } : {}) }],
 });
@@ -64,6 +65,10 @@ describe("admittedUnits", () => {
 
   it("zeigt von einer selbst angehängten Seite nur, was der Richter aufnahm", () => {
     expect(titles(page("2026-11-01"))).toEqual(["gilt"]);
+  });
+  it("auch wenn dieselbe Adresse davor als Info-Seite im Katalog steht", () => {
+    const { programme } = page("2026-11-01");
+    expect(admittedUnits({ programme: [INFO, ...programme] }, { [UNIT]: unit(events) })[UNIT]?.events).toHaveLength(1);
   });
   it("zeigt von einer Seite ohne `auto` alles", () => {
     expect(titles(page())).toHaveLength(3);

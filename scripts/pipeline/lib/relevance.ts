@@ -2,7 +2,7 @@
 
 /** Baby-/Kleinkindbezug. Bewusst großzügig: Die Relevanz entscheiden am Ende Modell und Ertragsbeweis. */
 const RELEVANT =
-  /bab(y|ies)|krabbel|kleinkind|eltern[- ]kind|kinderwagen|still(caf|treff|gruppe)|pekip|zwerge|allerkleinsten|ab\s*(0|1|2)\s*(jahr|j\.|\+)|ab\s*\d+\s*monat|0\s*[-–bis]+\s*3|u3|mutter[- ]kind|vater[- ]kind|papa[- ]kind|miniclub|musikzwerge|säugling|fenkid|babymassage|rückbildung|fingerspiel|wiegenl|mini[- ]?(club|gruppe|konzert|kirche|gottesdienst)|familiencaf|elterncaf|spielgruppe/i;
+  /bab(y|ies)|krabbel|kleinkind|eltern[- ]kind|kinderwagen|still(caf|treff|gruppe)|pekip|zwerge|allerkleinsten|ab\s*(0|1|2)\s*(jahr|j\.|\+)|ab\s*\d+\s*monat|0\s*[-–bis]+\s*3|u3|mutter[- ]kind|vater[- ]kind|papa[- ]kind|miniclub|musikzwerge|säugling|fenkid|babymassage|rückbildung|fingerspiel|wiegenl|mini[- ]?(club|gruppe|konzert|kirche|gottesdienst)|familiencaf|elterncaf|spielgruppe|(winter|indoor)[- ]?spielpl[aä]tz/i;
 
 /**
  * Alter unter 3 als Spanne oder Grenze (Plan 0097, E8): „1 - 3 Jahre“, „2,5 bis 6 Jahren“, „1- bis 3-Jährige“, „zwischen 1

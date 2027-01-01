@@ -41,6 +41,13 @@ export function duplicateUnitIds(p: Anbieter): string[] {
   return [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
 }
 
+/**
+ * Seite des Katalogs zu einer Kennung. Ein Eintrag `use: info` mit derselben Adresse zählt nicht: Hängt die Pflege eine
+ * Info-Seite als Terminseite an, bleibt er davor stehen und hätte weder `auto` noch `hint`
+ */
+export const pageOfUnit = (programme: readonly Programme[], id: string): Programme | undefined =>
+  programme.find((g) => g.use !== "info" && unitIdOf(g) === id);
+
 /** Seiten, die Abruf und Auszug kennen (wie `planFetch`): ohne `use: info` und ohne `blocked`. */
 const active = (g: Programme) => g.use !== "info" && g.blocked === undefined;
 

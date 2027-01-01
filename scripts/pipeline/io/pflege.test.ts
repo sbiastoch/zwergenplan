@@ -351,6 +351,16 @@ describe("runPflege, Trockenlauf (Plan 0049, S1)", () => {
     expect(existsSync(join(runDir, "angehaengt.json"))).toBe(false);
   });
 
+  it("Termine auf einer Info-Seite des Katalogs → Terminseite anhängen; der Info-Eintrag bleibt stehen (G2)", async () => {
+    const known = catalog.map((p) =>
+      p.id === P
+        ? { ...p, programme: [...p.programme, { url: URL_C, kind: "html" as const, use: "info" as const }] }
+        : p,
+    );
+    const { run } = await pflege({ pages: { ...PAGES, [URL_C]: MASSAGE }, catalog: known });
+    expect(run.append.map((a) => a.page)).toEqual([{ url: URL_C, kind: "html", use: "termine", auto: TODAY }]);
+  });
+
   it("lauf.json: gezählte Abrufe und Startseiten, Seiten mit Grund (Nachtrag 3); lauf.json mit score und naehe (Nachtrag 4, M1)", async () => {
     const { run, runDir } = await pflege({ pages: PAGES });
     expect(run.rows[0]).toMatchObject({ fetches: 1, startAbrufe: 2 });

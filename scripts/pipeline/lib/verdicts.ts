@@ -9,7 +9,7 @@ import { shownEvents } from "./kept.ts";
 import { expansionWindow, type ProviderRaw, type RawEvent, SAME_PAGE, type UnitState, type Verdict } from "./raw.ts";
 import { type ExpandWindow, expandSchedule } from "./schedule.ts";
 import { sameCoreTitle } from "./similar.ts";
-import { unitIdOf } from "./units.ts";
+import { pageOfUnit } from "./units.ts";
 
 type Units = Readonly<Record<string, UnitState>>;
 
@@ -23,7 +23,7 @@ export const isAdmitted = (e: RawEvent): boolean => e.verdict?.kind === "neu";
  * selbst: Sonst brächte eine gestrichene Seite alles Ausgeschlossene zurück
  */
 function isJudgedUnit({ programme }: Pick<MergedAnbieter, "programme">, id: string, unit: UnitState): boolean {
-  const page = programme.find((g) => unitIdOf(g) === id);
+  const page = pageOfUnit(programme, id);
   if (page) return page.auto !== undefined;
   return unit.auto !== undefined || eventsIn(unit).some((e) => e.verdict !== undefined);
 }

@@ -88,6 +88,14 @@ describe("removeProgrammePages (Ziel 1, Plan 0049, Nachtrag 3, Schritt C)", () =
     expect(ProvidersFile.safeParse(parse(out)).success).toBe(true);
   });
 
+  it("steht die Adresse auch als Info-Seite da, geht die Terminseite", () => {
+    const info = `    - url: "${EXTRA}"\n      kind: html\n      use: info\n`;
+    const at = `    - url: "${EXTRA}"\n`;
+    const out = removeProgrammePages(two.replace(at, info + at), [{ anbieter: "familientreff-beispiel", url: EXTRA }]);
+    expect(out).toContain(info);
+    expect(out.replace(info, "")).toBe(fixture);
+  });
+
   it("unbekannter Anbieter oder unbekannte Seite ist ein Fehler", () => {
     expect(() => removeProgrammePages(two, [{ anbieter: "gibts-nicht", url: EXTRA }])).toThrow(/gibts-nicht/);
     expect(() => removeProgrammePages(two, [{ anbieter: "familientreff-beispiel", url: `${EXTRA}x` }])).toThrow(
