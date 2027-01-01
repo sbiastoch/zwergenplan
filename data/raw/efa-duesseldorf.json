@@ -81,6 +81,7 @@
        "WE"
       ],
       "start": "11:15",
+      "end": "12:45",
       "from": "2027-01-06",
       "count": 5
      }
@@ -540,6 +541,7 @@
        "TU"
       ],
       "start": "11:00",
+      "end": "12:30",
       "from": "2027-01-12",
       "count": 10
      }
@@ -672,6 +674,7 @@
        "WE"
       ],
       "start": "16:00",
+      "end": "17:30",
       "from": "2027-01-13",
       "count": 10
      }
@@ -1540,14 +1543,15 @@
      }
     }
    ],
-   "inputHash": "f4d8565c49d5b86c8c8ced9a73bbd8701cc4170259302aa5325d921679c10c1b",
+   "inputHash": "65251de2d2f9aa2212a8787ba02ce925965423600023fdfa4bec0b6fc179155b",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T03:02:19+01:00",
-   "changedAt": "2026-12-30T23:13:37+01:00",
+   "checkedAt": "2027-01-01T09:31:03+01:00",
+   "changedAt": "2027-01-01T09:31:03+01:00",
    "read": {
-    "whole": "2026-12-30T23:13:37+01:00",
-    "excerpt": "9790ce9af9732d90",
+    "whole": "2027-01-01T09:31:03+01:00",
+    "until": "2028-01-01",
+    "excerpt": "91a97d91589fa39e",
     "lines": "UANj7rwB7KFTqFWvG4dM3b7v4E0kxSnKknuy0s0ZDAqFWvG40s0ZDAqFWvG4yRWR9j2zaJrXq8r8gtkTWILTMPslkSMYylSAsltLg-Xmvc5g-44g_C55JwR9LKRBd_SAuMFYT-VpKT-bcnadz8VcPlL8DoSeBjLfBAlfvuD7MrxEti-44g_CPSqbxpILNIh9q3ugtNaXIxUcT0XtgafWLFLezb1XIDBjLfBAlfvuD7kteYap-44g_CPSqbxpILNIh9iYa80UaXIxUcT0Xtgaz8VcPlUXsAQ4BjLfBAlfvuD7gHs5cQ-44g_CPSqbxpILNIh9tjEBuVaXIxUcT0Xtgaz8VcPlWknqxVBjLfBAsltLg-Xmvc5g-44g_C9tMBMpXtFFWziYa80UT-VpKTtDiuiTz8VcPl8XsqZ8BjLfBAWqErkalz46T1-44g_C55JwR9etdE2cq3ugtNKYtt7FT0XtgafWLFLeuq6px6BjLfBAWqErkaeJQ1Hn-44g_C55JwR9etdE2ciYa80UKYtt7FT0XtgafWLFLeAN9hNdBjLfBArFo3YwSuOSXF-44g_CPSqbxptGKjskq3ugtNaXIxUctDiuiTfWLFLeeKFfZZBjLfBASFcgIq-44g_CPSqbxptGKjskjWlQrzKYtt7Fk8m3dnz8VcPlO2F5i2BjLfBArFo3YwYzGmWz-44g_CPSqbxptGKjskiYa80UaXIxUctDiuiTz8VcPlKmH_UYBjLfBAiFyMWC-44g_C9tMBMpAjHyEojWlQrzKYtt7FE_rWRbz8VcPlaS-Di4BjLfBAQvd_M7yY7Dnd-44g_C9tMBMpAjHyEoD49jeaKYtt7FT0Xtgaz8VcPl2d5yRpBjLfBAWqErka-4b8Ra-44g_CWZQzAiDTBkKBq3ugtNaXIxUcT0Xtgaz8VcPlxx3OD0BjLfBAgL7g_HtMaNO3-44g_CWZQzAiDTBkKBjWlQrzKYtt7FTdh40IfWLFLekXpC85BjLfBAWqErkatCYPyh-44g_CWZQzAiDTBkKBiYa80UaXIxUcT0XtgafWLFLepyJZgNBjLfBAlfvuD7-44g_CWZQzAiDTBkKBiYa80UaXIxUctDiuiTz8VcPl7quMNfBjLfBAk5FMZwPqTgTS-44g_CWZQzAiDTBkKBtjEBuVKYtt7FtDiuiTfWLFLeK0A8MZBjLfBASFcgIq-44g_CWpRMjBliVoN8b95VUpKYtt7FoWIodaz8VcPlFU4AgABjLfBAlfvuD7-44g_CWpRMjBliVoN8q3ugtNaXIxUcT0Xtgaz8VcPlC_klr0BjLfBA_mDRN1JmRQ_p-44g_CWpRMjBliVoN8o5UNjxKYtt7FtDiuiTz8VcPlxUGD-WBjLfBAlfvuD7bWMQOy-44g_CWpRMjBliVoN8iYa80UaXIxUcT0XtgaiDUnVLPzZfZoBjLfBAYkU5-OWfcssD-44g_CWpRMjBliVoN8SAuMFYtb31c7oWIodaz8VcPl_7YhU3BjLfBAkcyC-kkifkoh-44g_CWpRMjBliVoN8KMJf6vKYtt7FtDiuiTz8VcPljku7XuBjLfBASHT60ixm1WXv-44g_C55JwR99gpjbBq3ugtNT-VpKTtDiuiTz8VcPldCsVFOBjLfBAd4u4vX-44g_CEphGNzSRZVIcAy4hsztb31c7N_fe2fz8VcPltsrQCiBjLfBABqPUIXmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnJHoWFpwB7KFTqFWvG4dM3b7v4E0kxSnKknuy0s0ZDAqFWvG40s0ZDAqFWvG40s0ZDAqFWvG4yRWR9j2zaJrXq8r8gtkTWILTMPslkSMYylSAWqErkaMrxEti-44g_CPSqbxptqqpltJDTl8fbf_tATT0XtgafWLFLe6hHqeRBjLfBAdhOR5O-44g_C55JwR9GdPb-5jWlQrzvjP0fCNqcaqMz8VcPl2u2lUcBjLfBAHC7yA8-44g_CPSqbxpY0469kq3ugtNT-VpKT04Siq1z8VcPld4cifgBjLfBASHT60ixm1WXv-44g_C9tMBMpGfWx-WPMoAw6T-VpKTT0Xtgaz8VcPlIqxt5vBjLfBAsltLg-Xmvc5g-44g_C9tMBMpllUwcViYa80UT-VpKT_e7JWLz8VcPl5SVTYLBjLfBAIDF89bmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
     "days": "20,31,42,53,64,75,86,97,107,118,128,139,150,161,172,182,193,203,213,224,235,246,257,268,278,317,327,337,348,359",
     "at": [
@@ -1563,11 +1567,11 @@
      "115-124",
      "201-210",
      "136-145",
-     "147-157",
-     "158-168",
+     "147-156",
+     "158-167",
      "169-179",
      "180-189",
-     "190-200",
+     "190-199",
      "211-220",
      "221-231",
      "232-242",
@@ -1575,8 +1579,8 @@
      "254-264",
      "265-275",
      "276-285",
-     "314-324",
-     "325-334",
+     "314-323",
+     "325-333",
      "345-355",
      "356-366",
      "126-134",
@@ -1615,7 +1619,7 @@
      "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen/kurs/FiW-Familie-im-Wandel-Baby/271-1504": "UVRT5qVF"
     }
    },
-   "partsHash": "896d9f027dc96aff2fa416bad1ed416f9d0959627be7c2399f6b144e4bca3434",
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
    "list": {
     "pages": 2
    }
@@ -1715,36 +1719,72 @@
       "kind": "dates",
       "dates": [
        {
+        "start": "2027-01-11T08:45",
+        "end": "2027-01-11T09:30"
+       },
+       {
         "start": "2027-01-11T09:30",
         "end": "2027-01-11T12:30"
+       },
+       {
+        "start": "2027-01-18T08:45",
+        "end": "2027-01-18T09:30"
        },
        {
         "start": "2027-01-18T09:30",
         "end": "2027-01-18T12:30"
        },
        {
+        "start": "2027-01-25T08:45",
+        "end": "2027-01-25T09:30"
+       },
+       {
         "start": "2027-01-25T09:30",
         "end": "2027-01-25T12:30"
+       },
+       {
+        "start": "2027-02-01T08:45",
+        "end": "2027-02-01T09:30"
        },
        {
         "start": "2027-02-01T09:30",
         "end": "2027-02-01T12:30"
        },
        {
+        "start": "2027-02-15T08:45",
+        "end": "2027-02-15T09:30"
+       },
+       {
         "start": "2027-02-15T09:30",
         "end": "2027-02-15T12:30"
+       },
+       {
+        "start": "2027-02-22T08:45",
+        "end": "2027-02-22T09:30"
        },
        {
         "start": "2027-02-22T09:30",
         "end": "2027-02-22T12:30"
        },
        {
+        "start": "2027-03-01T08:45",
+        "end": "2027-03-01T09:30"
+       },
+       {
         "start": "2027-03-01T09:30",
         "end": "2027-03-01T12:30"
        },
        {
+        "start": "2027-03-08T08:45",
+        "end": "2027-03-08T09:30"
+       },
+       {
         "start": "2027-03-08T09:30",
         "end": "2027-03-08T12:30"
+       },
+       {
+        "start": "2027-03-15T08:45",
+        "end": "2027-03-15T09:30"
        },
        {
         "start": "2027-03-15T09:30",
@@ -2518,35 +2558,36 @@
      }
     }
    ],
-   "inputHash": "d5a4c2252a0f1a4cbe124f40d5b835727dc468e2dded26057c8451dd1a162305",
+   "inputHash": "d55dbb8b25e6f5a1ff9dde4d8ae65c1ec11e124c18022b09781d0b84d30614eb",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T03:02:19+01:00",
-   "changedAt": "2026-12-30T23:13:37+01:00",
+   "checkedAt": "2027-01-01T09:31:03+01:00",
+   "changedAt": "2027-01-01T09:31:03+01:00",
    "read": {
-    "whole": "2026-12-30T23:13:37+01:00",
-    "excerpt": "e12c643666a50994",
+    "whole": "2027-01-01T09:31:03+01:00",
+    "until": "2028-01-01",
+    "excerpt": "608a5e2136a0cd98",
     "lines": "9pB7XSwB7KFTmAJS-RdM3b7v4E0kxSnKknuy0s0ZDAmAJS-R0s0ZDAmAJS-RyRWR9j2zaJrXq8r8gtkTWILTMPslkSMYylSAiSvc-c-44g_C55JwR9etdE2cb95VUpVuCj0Jk2I2FEz8VcPl3mYsW4BjLfBA34FFDCxm1WXv-44g_C55JwR9etdE2cq3ugtN4HQMGxL2Ijd2z8VcPlX6saD3BjLfBAVY6NOL-44g_C55JwR9etdE2cPMoAw64HQMGx_S1D8_z8VcPlOiqLhjBjLfBA09obcg-44g_C55JwR9etdE2cPMoAw6VuCj0Jk2I2FEfWLFLeqnN3QQBjLfBAiSvc-c-44g_C55JwR9etdE2cjWlQrzVuCj0Jk2I2FEfWLFLeHgD1Z1BjLfBAiSvc-c-44g_C55JwR9etdE2cVBE0P6VuCj0Jk2I2FEz8VcPlFHRbROBjLfBAaLSROc-44g_CPSqbxptGKjskuPtHUFKYtt7FL2Ijd2z8VcPlA7zuEVBjLfBA4mR5g4xm1WXv-44g_CPSqbxptGKjskPMoAw6KYtt7F_S1D8_z8VcPlWih0_DBjLfBALz6seb-44g_CPSqbxptGKjskjWlQrzKYtt7Fk2I2FEz8VcPlUlaOVyBjLfBA_nOHrq-44g_C9tMBMpAjHyEoPMoAw6n3tv3A_S1D8_z8VcPltnmwkJBjLfBAvWWaku-44g_C9tMBMpAjHyEoo5UNjxKYtt7FN_fe2ffWLFLep_X-TnBjLfBAvWWaku-44g_C9tMBMpAjHyEoSAuMFYKYtt7FN_fe2fz8VcPlERBy7kBjLfBAQvd_M7yY7Dnd-44g_C9tMBMpAjHyEoD49jeaKYtt7FT0Xtgaz8VcPl2d5yRpBjLfBA34FFDCxm1WXv-44g_CWZQzAiDTBkKBq3ugtNn3tv3AL2Ijd2z8VcPleit_xiBjLfBAPnTFYP-44g_CWpRMjBliVoN8q3ugtNKYtt7FL2Ijd2z8VcPlFQy-AgBjLfBAd4u4vX-44g_CEphGNzSRZVIcAy4hsztb31c7N_fe2fz8VcPltsrQCiBjLfBAQB-upz-44g_CWZQzAip4jOEXAy4hszvjP0fC_S1D8_z8VcPlsUZ0UIBjLfBAHC7yA8-44g_CPSqbxpY0469kq3ugtNT-VpKT04Siq1z8VcPld4cifgBjLfBAmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
     "days": "19,30,40,50,60,70,80,91,101,111,121,131,142,153,163,173,181,183,193",
     "at": [
-     "17-26",
-     "27-37",
-     "38-47",
-     "48-57",
-     "58-67",
-     "68-77",
-     "78-87",
-     "88-98",
-     "99-108",
-     "109-118",
-     "119-128",
-     "129-138",
-     "139-148",
-     "150-159",
-     "161-169",
-     "171-179",
-     "181-189",
-     "191-199"
+     "17-25",
+     "27-36",
+     "38-46",
+     "48-56",
+     "58-66",
+     "68-76",
+     "78-86",
+     "88-97",
+     "99-107",
+     "109-117",
+     "119-127",
+     "129-137",
+     "139-149",
+     "150-160",
+     "161-170",
+     "171-180",
+     "181-190",
+     "191-200"
     ],
     "details": {
      "https://www.efa-duesseldorf.de/kurse/familie-werden/treffen-fuer-muetter-und-vaeter-mit-babys/kurs/Singen-lauschen-spielenein-festes-Konzept-fuer-die-musikalische-Fruehf/271-P171": "6n7IcfQa",
@@ -2569,7 +2610,7 @@
      "https://www.efa-duesseldorf.de/kurse/familie-werden/treffen-fuer-muetter-und-vaeter-mit-babys/kurs/FiW-Vaeter-Der-Kurs-fuer-Vaeter-in-Elternzeit/271-1502": "G86Dpksm"
     }
    },
-   "partsHash": "896d9f027dc96aff2fa416bad1ed416f9d0959627be7c2399f6b144e4bca3434"
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
   },
   "seite:https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/spielgruppen": {
    "events": [
@@ -2821,8 +2862,8 @@
      "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/spielgruppen/kurs/Singen-und-Spielen-fuer-japanische-Eltern-und-Kinder-von-1-bis-15-Jahre/271-P233",
      "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/spielgruppen",
      "age": {
-      "minMonths": 12,
-      "maxMonths": 18
+      "minMonths": 11,
+      "maxMonths": 15
      },
      "availability": {
       "status": "frei",
@@ -3472,6 +3513,10 @@
         "end": "2027-03-08T11:00"
        },
        {
+        "start": "2027-03-09T06:30",
+        "end": "2027-03-09T08:45"
+       },
+       {
         "start": "2027-03-15T09:30",
         "end": "2027-03-15T11:00"
        }
@@ -3520,6 +3565,10 @@
        {
         "start": "2027-02-23T11:00",
         "end": "2027-02-23T12:30"
+       },
+       {
+        "start": "2027-03-02T06:30",
+        "end": "2027-03-02T08:45"
        },
        {
         "start": "2027-03-02T11:00",
@@ -3607,27 +3656,28 @@
      }
     }
    ],
-   "inputHash": "068dd1b2c3a1d5ef56570d2b80797f9ae4d8b05461b61605c2eb2548a60e4756",
+   "inputHash": "b34607aac9f83892a66ce7dc002d237ebb729652083a8b37042c7574ed9526d7",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T03:02:19+01:00",
-   "changedAt": "2026-12-30T23:13:37+01:00",
+   "checkedAt": "2027-01-01T09:31:03+01:00",
+   "changedAt": "2027-01-01T09:31:03+01:00",
    "read": {
-    "whole": "2026-12-30T23:13:37+01:00",
-    "excerpt": "69b3e78434d67007",
+    "whole": "2027-01-01T09:31:03+01:00",
+    "until": "2028-01-01",
+    "excerpt": "ff6b61e79628d6e1",
     "lines": "iKX6pRwB7KFTCN-wa5dM3b7v4E0kxSnKknuy4JdcupCN-wa54JdcupCN-wa5yRWR9j2zaJrXq8r8gtkTWILTMPslkSMYylSA2TqvnKVlhWP5-44g_C55JwR9etdE2cq3ugtNVuCj0Jhzg0bffWLFLeslMmlgBjLfBA6SrwkY-44g_C55JwR9etdE2cq3ugtNVuCj0JTdh40Iz8VcPlnVsZLJBjLfBA2TqvnKVlhWP5-44g_CPSqbxptGKjskb95VUpKYtt7Fk8m3dnfWLFLeZA_3d3BjLfBASFcgIq-44g_CPSqbxptGKjskjWlQrzKYtt7Fk8m3dnz8VcPlO2F5i2BjLfBALz6seb-44g_CPSqbxptGKjskjWlQrzKYtt7Fk2I2FEz8VcPlUlaOVyBjLfBAFfbWHC-44g_CPSqbxptGKjsktjEBuVKYtt7Fk2I2FEz8VcPlkP---XBjLfBA2TqvnKVlhWP5-44g_C9tMBMpAjHyEoVImOzBKYtt7FE_rWRbfWLFLepdb64jBjLfBAS7sbzy-44g_C9tMBMpAjHyEoq3ugtNKYtt7FTdh40Iz8VcPl6bsuHZBjLfBA2BaTGHVlhWP5-44g_C9tMBMpAjHyEoPMoAw6KYtt7FITD14ffWLFLegaCfDwBjLfBAvWWaku-44g_C9tMBMpAjHyEoo5UNjxKYtt7FN_fe2ffWLFLep_X-TnBjLfBAvWWaku-44g_C9tMBMpAjHyEoSAuMFYKYtt7FN_fe2fz8VcPlERBy7kBjLfBATzdqaM-44g_C9tMBMpAjHyEoD49jeaKYtt7FoWIodafWLFLeaZsxYLBjLfBATHVkPDxi1898-44g_CWZQzAiDTBkKBq3ugtNKYtt7FTdh40Iz8VcPlDguzObBjLfBA2BaTGHVlhWP5-44g_CWZQzAiDTBkKBPMoAw6aXIxUcEbyv5gz8VcPlpHlKcxBjLfBAz1gnIa-44g_CWZQzAiDTBkKBWXeR8GVuCj0JoWIodaz8VcPltmVUAkBjLfBAfnDakj-44g_CWpRMjBliVoN8q3ugtNKYtt7FTdh40IfWLFLe29JT8wBjLfBAEH2aN9-44g_CWpRMjBliVoN8WXeR8GKYtt7F_S1D8_z8VcPllv_5JrBjLfBAA2deE09S52Jc-44g_CaJkhc7ezT93Do5UNjxKYtt7FVVjvadz8VcPlnmgDqKBjLfBAsfSgT5-44g_CaJkhc7ezT93Do5UNjxKYtt7F_S1D8_z8VcPl28cHu4BjLfBAuFpwBQVlhWP5-44g_CaJkhc7ezT93DHnnLsUT-VpKTG6nWm1z8VcPlTIAbR6BjLfBAQ1RV37-44g_C9tMBMpzNGJRzq3ugtNVuCj0Jk2I2FEz8VcPlxI_yElBjLfBAuFpwBQVlhWP5-44g_CaJkhc75zQO9mHnnLsUT-VpKTG6nWm1z8VcPlCkRlW9BjLfBAd4u4vX-44g_CEphGNzSRZVIcAy4hsztb31c7N_fe2fz8VcPltsrQCiBjLfBA40VV5c-44g_CWpRMjB76B_z1PMoAw6bf_tATk2I2FEfWLFLe7y2MOTBjLfBAXJmM4o-44g_CEphGNzmvGR7nPMoAw6LCACjJ_S1D8_z8VcPlLrO5HaBjLfBABqPUIXmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnJHoWFpwB7KFTCN-wa5dM3b7v4E0kxSnKknuy4JdcupCN-wa54JdcupCN-wa54JdcupCN-wa5yRWR9j2zaJrXq8r8gtkTWILTMPslkSMYylSAdlCn8yVlhWP5-44g_C55JwR90Bx-Buq3ugtNvjP0fC_z-TSKz8VcPlIggAEkBjLfBAwWqIJcVlhWP5-44g_CPSqbxpPiAwX5jWlQrzbf_tAT_z-TSKz8VcPlfmrA1aBjLfBAIDF89bmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
     "days": "20,30,41,51,61,71,82,92,103,113,123,133,144,155,165,175,185,196,206,217,227,238,248,258,268,307,318",
     "at": [
-     "17-27",
-     "28-37",
-     "38-48",
-     "49-58",
-     "59-68",
-     "69-78",
-     "79-89",
-     "100-110",
-     "111-120",
-     "121-130",
+     "17-26",
+     "28-36",
+     "38-47",
+     "49-57",
+     "59-67",
+     "69-77",
+     "79-88",
+     "100-109",
+     "111-119",
+     "121-129",
      "141-151",
      "152-162",
      "173-182",
@@ -3641,8 +3691,8 @@
      "266-275",
      "304-313",
      "315-324",
-     "90-99",
-     "131-140"
+     "90-98",
+     "131-139"
     ],
     "other": {
      "ab-3": "163-172,183-192"
@@ -3677,7 +3727,7 @@
      "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/spielgruppen/kurs/Spielgruppe-mit-Schwerpunkt-Musik/271-2002": "BqGFnXPZ"
     }
    },
-   "partsHash": "896d9f027dc96aff2fa416bad1ed416f9d0959627be7c2399f6b144e4bca3434",
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
    "list": {
     "pages": 2
    }
@@ -4913,14 +4963,15 @@
      }
     }
    ],
-   "inputHash": "1cb365ce77d20dee72302fc28cc3f16b265462c4047920a393853931498aa6ea",
+   "inputHash": "3ceec3ff26bf30dc9c7e11f4526c5b12d852a4fb733115187e82d7aaef7fa6aa",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T03:02:19+01:00",
-   "changedAt": "2026-12-30T23:13:37+01:00",
+   "checkedAt": "2027-01-01T09:31:03+01:00",
+   "changedAt": "2027-01-01T09:31:03+01:00",
    "read": {
-    "whole": "2026-12-30T23:13:37+01:00",
-    "excerpt": "da7497d8675114aa",
+    "whole": "2027-01-01T09:31:03+01:00",
+    "until": "2028-01-01",
+    "excerpt": "30e07338a7e4e350",
     "lines": "M_3B9DwB7KFTPLR-xCdM3b7v4E0kxSnKknuy4JdcupPLR-xC4JdcupPLR-xCyRWR9j2zaJrXq8r8gtkTWILTMPslkSMYylSAiSvc-c-44g_C55JwR9etdE2cb95VUpVuCj0Jk2I2FEz8VcPl3mYsW4BjLfBA09obcg-44g_C55JwR9etdE2cPMoAw6VuCj0Jk2I2FEfWLFLeqnN3QQBjLfBAoP3dmjVlhWP5-44g_C55JwR9etdE2cjWlQrzVuCj0J59bhdDz8VcPlLHDGITBjLfBAiSvc-c-44g_C55JwR9etdE2cjWlQrzVuCj0Jk2I2FEfWLFLeHgD1Z1BjLfBAiSvc-c-44g_C55JwR9etdE2cVBE0P6VuCj0Jk2I2FEz8VcPlFHRbROBjLfBANivc-GGtW9_y-44g_C55JwR9etdE2cD49jeaVuCj0J3GkpAEz8VcPll2dhElBjLfBAoP3dmjwbJef1-44g_C55JwR9etdE2cD49jeaVuCj0Jwd_Jc4z8VcPlHl6jEXBjLfBAAzwjURO1FUaI-44g_CPSqbxptGKjskPMoAw6KYtt7F_z-TSKz8VcPl0JCCjkBjLfBALz6seb-44g_CPSqbxptGKjskjWlQrzKYtt7Fk2I2FEz8VcPlUlaOVyBjLfBAFfbWHC-44g_CPSqbxptGKjsktjEBuVKYtt7Fk2I2FEz8VcPlkP---XBjLfBAcrGspVGtW9_y-44g_CPSqbxptGKjskD49jeaKYtt7F_z-TSKz8VcPl_62152BjLfBAvWWaku-44g_C9tMBMpAjHyEoo5UNjxKYtt7FN_fe2ffWLFLep_X-TnBjLfBAvWWaku-44g_C9tMBMpAjHyEoSAuMFYKYtt7FN_fe2fz8VcPlERBy7kBjLfBAoP3dmjmj3x5K-44g_C9tMBMpAjHyEoWXeR8GKYtt7F_z-TSKfWLFLe3PqIjUBjLfBA6DhsWVqqsbRo-44g_C9tMBMpAjHyEoD49jeaKYtt7Fjw2n7Jz8VcPlqDykgNBjLfBAUmtZ6OO1FUaI-44g_CWZQzAiDTBkKBkr8MN9KYtt7Fjw2n7Jz8VcPlBnB3TyBjLfBAHUKes3eAQdCG-44g_CWZQzAiDTBkKBKu5yQBVuCj0Jk2I2FEz8VcPlvmkRXyBjLfBAoP3dmjwbJef1-44g_CWZQzAiDTBkKBKu5yQBKYtt7Fjw2n7Jz8VcPlANyiedBjLfBAVD2LHGVlhWP5-44g_CWpRMjBliVoN8q3ugtNr_vPzY_z-TSKz8VcPl1fVCJeBjLfBAtP_rzFO1FUaI-44g_CaJkhc7ezT93DAy4hszT-VpKTtDiuiTz8VcPlCS0tuXBjLfBAQ1RV37-44g_C9tMBMpzNGJRzq3ugtNVuCj0Jk2I2FEz8VcPlxI_yElBjLfBAoP3dmjeAQdCG-44g_CaJkhc75zQO9mPMoAw6T-VpKT04Siq1z8VcPlFQ3XtaBjLfBApoVzDHeAQdCG-44g_CWZQzAip4jOEXD49jeabf_tATD4A5EKz8VcPl_h-gG6BjLfBAv--idA8MhE5h-44g_CaJkhc7mMWJpcPMoAw6iibayYVOAkaOiDUnVLNSIjVgBjLfBA557-6V-44g_CaJkhc7mMWJpctjEBuViibayYN_fe2fz8VcPliwYsspBjLfBABqPUIXmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnJHoWFpwB7KFTPLR-xCdM3b7v4E0kxSnKknuy4JdcupPLR-xC4JdcupPLR-xC4JdcupPLR-xCyRWR9j2zaJrXq8r8gtkTWILTMPslkSMYylSAVFxa15cL05PX-44g_C55JwR90Bx-BuPMoAw6_6zMVyHVU-g8z8VcPlcAVDYBBjLfBAvUQfxxTFsrGd-44g_C55JwR90Bx-BujWlQrz_6zMVyHVU-g8z8VcPluH-79XBjLfBA6DhsWVqqsbRo-44g_CWpRMjBj-sQnmD49jeavjP0fC59bhdDz8VcPl3l1j3uBjLfBAoP3dmjwbJef1-44g_CWpRMjBj-sQnmbTDqEqvjP0fC3GkpAEz8VcPlxNx65qBjLfBAzlcCdPVlhWP5-44g_CaJkhc7lb2RfRPMoAw6iibayYk8m3dnz8VcPlVV_e6DBjLfBAE8_JaU-44g_CaJkhc73gEotdtjEBuViibayYN_fe2fz8VcPlxwoX7kBjLfBAIDF89bmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
     "days": "19,29,40,50,60,71,82,93,103,113,124,134,144,155,166,177,188,199,210,221,231,242,253,264,274,313,324,335,346,357,367",
     "at": [
@@ -4937,20 +4988,20 @@
      "142-150",
      "152-161",
      "174-183",
-     "185-194",
-     "196-205",
-     "207-216",
-     "218-227",
-     "229-237",
-     "239-248",
-     "250-259",
-     "310-319",
-     "321-330",
-     "343-352",
-     "354-363"
+     "185-195",
+     "196-206",
+     "207-217",
+     "218-228",
+     "229-238",
+     "239-249",
+     "250-260",
+     "310-320",
+     "321-331",
+     "343-353",
+     "354-364"
     ],
     "other": {
-     "ab-3": "68-78,121-131,163-172,261-270,272-280,332-341,365-374"
+     "ab-3": "68-78,121-131,163-173,261-281,332-342,365-374"
     },
     "details": {
      "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/musik-und-tanz-mit-kindern/kurs/Singen-lauschen-spielenein-festes-Konzept-fuer-die-musikalische-Fruehf/271-P171": "7F86YCQW",
@@ -4986,7 +5037,7 @@
      "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/musik-und-tanz-mit-kindern/kurs/Geige-entdecken-Musikalische-Frueherziehung-fuer-Eltern-und-Kinder-von-3/271-P272": "T8k2usSU"
     }
    },
-   "partsHash": "896d9f027dc96aff2fa416bad1ed416f9d0959627be7c2399f6b144e4bca3434",
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
    "list": {
     "pages": 2
    }
@@ -5079,7 +5130,8 @@
       "maxMonths": 24
      },
      "availability": {
-      "status": "warteliste"
+      "status": "ausgebucht",
+      "note": "voll, Warteliste möglich"
      },
      "schedule": {
       "kind": "dates",
@@ -5144,7 +5196,8 @@
       "maxMonths": 24
      },
      "availability": {
-      "status": "warteliste"
+      "status": "ausgebucht",
+      "note": "voll, Warteliste möglich"
      },
      "schedule": {
       "kind": "dates",
@@ -5340,7 +5393,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "warteliste"
+      "status": "ausgebucht",
+      "note": "voll, Warteliste möglich"
      },
      "schedule": {
       "kind": "dates",
@@ -5438,7 +5492,8 @@
       "maxMonths": 24
      },
      "availability": {
-      "status": "warteliste"
+      "status": "ausgebucht",
+      "note": "voll, Warteliste möglich"
      },
      "schedule": {
       "kind": "weekly",
@@ -5580,7 +5635,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "warteliste"
+      "status": "ausgebucht",
+      "note": "voll, Warteliste möglich"
      },
      "schedule": {
       "kind": "weekly",
@@ -5612,7 +5668,8 @@
       "maxMonths": 30
      },
      "availability": {
-      "status": "warteliste"
+      "status": "ausgebucht",
+      "note": "voll, Warteliste möglich"
      },
      "schedule": {
       "kind": "weekly",
@@ -5645,7 +5702,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "warteliste"
+      "status": "ausgebucht",
+      "note": "voll, Warteliste möglich"
      },
      "schedule": {
       "kind": "weekly",
@@ -6931,29 +6989,30 @@
      }
     }
    ],
-   "inputHash": "50cdbee6e353b15ac8c3b5dbdb338f102bbbcf473d804009251e48bab62a469f",
+   "inputHash": "911442f7807b83eab7610d69779998c8700d418eb4dd10817bcb346a59c1a3ed",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T03:02:19+01:00",
-   "changedAt": "2026-12-30T23:13:37+01:00",
+   "checkedAt": "2027-01-01T09:31:03+01:00",
+   "changedAt": "2027-01-01T09:31:03+01:00",
    "read": {
-    "whole": "2026-12-30T23:13:37+01:00",
-    "excerpt": "ac151f3be2dee45e",
+    "whole": "2027-01-01T09:31:03+01:00",
+    "until": "2028-01-01",
+    "excerpt": "97bdf3eca441cb34",
     "lines": "WtPlDbwB7KFTPagJmddM3b7v4E0kxSnKknuy4JdcupPagJmd4JdcupPagJmdyRWR9j2zaJrXq8r8gtkTWILTMPslkSMYylSAiSvc-c-44g_C55JwR9etdE2cb95VUpVuCj0Jk2I2FEz8VcPl3mYsW4BjLfBA09obcg-44g_C55JwR9etdE2cPMoAw6VuCj0Jk2I2FEfWLFLeqnN3QQBjLfBAiSvc-c-44g_C55JwR9etdE2cjWlQrzVuCj0Jk2I2FEfWLFLeHgD1Z1BjLfBAiSvc-c-44g_C55JwR9etdE2cVBE0P6VuCj0Jk2I2FEz8VcPlFHRbROBjLfBAaOQ8RN-44g_C55JwR9etdE2cbTDqEqVuCj0JBASRGaz8VcPlbisQI4BjLfBAGThdzF-44g_C55JwR9etdE2cbTDqEqVuCj0JoWIodafWLFLeNnjnYsBjLfBAsEKxkWwuEqVH-44g_CPSqbxptGKjskq3ugtNKYtt7FHVU-g8z8VcPlizAlhRBjLfBAsEKxkWwuEqVH-44g_CPSqbxptGKjsko5UNjxKYtt7FHVU-g8fWLFLebRBVsrBjLfBAF2PPPrVlhWP5-44g_CPSqbxptGKjsk1R1-n4n3tv3A_z-TSKz8VcPljOaBwlBjLfBAaEZDI59S52Jc-44g_CPSqbxptGKjskkr8MN9KYtt7FHVU-g8fWLFLegl0410BjLfBAA2deE0Wi5fbn-44g_CPSqbxptGKjskWXeR8GKYtt7FTdh40IfWLFLeDU2eI0BjLfBAaEZDI5e3hsMl-44g_CPSqbxptGKjskKu5yQBKYtt7FHVU-g8fWLFLe9jwvWJBjLfBAaEZDI5wbJef1-44g_CPSqbxptGKjskbTDqEqKYtt7FPJzVD6z8VcPlfAh3BYBjLfBAeNUaIF-44g_CPSqbxptGKjskbTDqEqKYtt7Fk2I2FEz8VcPl2ymyu6BjLfBAaEZDI5byq-0M-44g_C9tMBMpAjHyEoVfd4ySKYtt7FHVU-g8fWLFLea4MhLPBjLfBA-3jzOs-44g_C9tMBMpAjHyEoiYa80UKYtt7FHVU-g8fWLFLedqLSXdBjLfBAVtZioyVlhWP5-44g_C9tMBMpAjHyEoWXeR8GKYtt7FDQLyXuiDUnVLdAMswNBjLfBAaEZDI59S52Jc-44g_C9tMBMpAjHyEo7MEdFEKYtt7FHVU-g8fWLFLevdz5JgBjLfBATzdqaM-44g_C9tMBMpAjHyEoD49jeaKYtt7FoWIodafWLFLeaZsxYLBjLfBAsEKxkWVlhWP5-44g_CWZQzAiDTBkKBq3ugtNKYtt7FHVU-g8fWLFLeAI_0sABjLfBAsEKxkWwuEqVH-44g_CWZQzAiDTBkKBo5UNjxKYtt7FHVU-g8fWLFLeNpvCUOBjLfBAA2deE0Wi5fbn-44g_CWZQzAiDTBkKBWXeR8GKYtt7FTdh40IfWLFLemx4vitBjLfBAz1gnIa-44g_CWZQzAiDTBkKBWXeR8GVuCj0JoWIodaz8VcPltmVUAkBjLfBAHUKes3eAQdCG-44g_CWZQzAiDTBkKBKu5yQBVuCj0Jk2I2FEz8VcPlvmkRXyBjLfBAaEZDI5wbJef1-44g_CWZQzAiDTBkKBbTDqEqKYtt7FeNTZEaz8VcPl8jPTgLBjLfBASAqgYJmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnJHoWFpwB7KFTPagJmddM3b7v4E0kxSnKknuy4JdcupPagJmd4JdcupPagJmd4JdcupPagJmdyRWR9j2zaJrXq8r8gtkTWILTMPslkSMYylSAsEKxkWVlhWP5-44g_CWpRMjBliVoN8Ay4hszKYtt7FHVU-g8z8VcPlG-dG3wBjLfBAsEKxkWwuEqVH-44g_CWpRMjBliVoN8sFCYQEKYtt7FHVU-g8z8VcPlporvViBjLfBANivc-GQHODsC-44g_CWpRMjBliVoN81R1-n4T-VpKTjjVjImiDUnVLAUFJPtBjLfBAsEKxkWVlhWP5-44g_CWpRMjBliVoN8HnnLsUKYtt7FHVU-g8fWLFLe6eujmLBjLfBAaEZDI5eAQdCG-44g_CWpRMjBliVoN8HnnLsUKYtt7FJBWiLAz8VcPl5OgVYoBjLfBAEH2aN9-44g_CWpRMjBliVoN8WXeR8GKYtt7F_S1D8_z8VcPllv_5JrBjLfBAsEKxkWwuEqVH-44g_CWpRMjBliVoN8D49jeaKYtt7FHVU-g8fWLFLe4ono-7BjLfBAaEZDI5eAQdCG-44g_CWpRMjBliVoN8D49jeaKYtt7FJBWiLAfWLFLedvzy7dBjLfBAaEZDI5wbJef1-44g_CWpRMjBliVoN8Ku5yQBKYtt7Fwd_Jc4z8VcPl6-IRyTBjLfBAaEZDI59S52Jc-44g_CWpRMjBliVoN8JDTl8fKYtt7FHVU-g8z8VcPl-ZNGwtBjLfBAaZsPrrDOuey0-44g_CaJkhc7ezT93Dq3ugtNT-VpKTHVU-g8fWLFLeJ3UJwEBjLfBAA2deE09S52Jc-44g_CaJkhc7ezT93Dq3ugtNKYtt7FVVjvadz8VcPlBGlOkJBjLfBAaEZDI5eAQdCG-44g_CaJkhc7ezT93DPMoAw6KYtt7F5cJ86Tz8VcPlKWCoqZBjLfBAeq171WqqsbRo-44g_CaJkhc7ezT93DPMoAw6iibayYTsYzv9z8VcPlYttmzHBjLfBAsfSgT5-44g_CaJkhc7ezT93Do5UNjxKYtt7F_S1D8_z8VcPl28cHu4BjLfBAaZsPrrDOuey0-44g_CaJkhc7ezT93DsFCYQET-VpKTHVU-g8fWLFLetbTqchBjLfBAI893pF-44g_CEphGNzxjaFP1PMoAw6bf_tATHVU-g8fWLFLeT-w5NjBjLfBAsEKxkWwuEqVH-44g_C55JwR99gpjbBHnnLsUbf_tATHVU-g8z8VcPloN5MuDBjLfBAaEZDI5eAQdCG-44g_C55JwR99gpjbBD49jeabf_tATHVU-g8fWLFLewAMVevBjLfBAQ1RV37-44g_C9tMBMpzNGJRzq3ugtNVuCj0Jk2I2FEz8VcPlxI_yElBjLfBAaZsPrrDOuey0-44g_CaJkhc75zQO9mq3ugtNT-VpKTHVU-g8fWLFLe2c4KFRBjLfBAb6P69Lo_5p03-44g_CaJkhc75zQO9msFCYQET-VpKTHVU-g8fWLFLe7TJU4_BjLfBA40VV5c-44g_CWpRMjB76B_z1PMoAw6bf_tATk2I2FEfWLFLe7y2MOTBjLfBAaFvkKveAQdCG-44g_CWpRMjB76B_z11R1-n4iibayYxMjzWjz8VcPlP4LkerBjLfBAeq171WqqsbRo-44g_CaJkhc7mMWJpcPMoAw6iibayYSGR5-QfWLFLeABh1suBjLfBAj3Q7WimBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnhPzELTwB7KFTPagJmddM3b7v4E0kxSnKknuy4JdcupPagJmd4JdcupPagJmd4JdcupPagJmdyRWR9j2zaJrXq8r8gtkTWILTMPslkSMYylSAESVWcFGtW9_y-44g_CaJkhc7mMWJpcPMoAw6iibayYEbyv5gz8VcPlnRhjI5BjLfBAXJmM4o-44g_CEphGNzmvGR7nPMoAw6LCACjJ_S1D8_z8VcPlLrO5HaBjLfBAzlcCdPVlhWP5-44g_CaJkhc7lb2RfRPMoAw6iibayYk8m3dnz8VcPlVV_e6DBjLfBAaFvkKveAQdCG-44g_CWpRMjBgzsgyE1R1-n4iibayYxMjzWjz8VcPlC2FKFFBjLfBAKzahPGqqsbRo-44g_CaJkhc7wwSbxvPMoAw6iibayYhNmKDhz8VcPlAEUcSuBjLfBAaFvkKveAQdCG-44g_CWpRMjB1FZlfk1R1-n4iibayYxMjzWjz8VcPlKj1H_fBjLfBACKgb5-mBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
     "days": "19,29,39,49,59,69,80,91,102,113,124,135,146,156,167,177,188,199,209,220,231,242,252,263,274,313,324,335,346,357,367,378,389,400,411,422,433,444,455,465,476,486,497,508,518,529,537,540,550,561,572,611,621,632,643,654,665",
     "at": [
-     "17-25",
-     "27-35",
-     "37-45",
-     "47-55",
-     "57-65",
-     "67-75",
-     "77-86",
-     "88-97",
-     "99-108",
-     "110-119",
-     "121-130",
-     "132-141",
+     "17-26",
+     "27-36",
+     "37-46",
+     "47-56",
+     "57-66",
+     "67-76",
+     "77-87",
+     "88-98",
+     "99-109",
+     "110-120",
+     "121-131",
+     "132-142",
      "143-153",
      "164-174",
      "175-184",
@@ -6967,15 +7026,15 @@
      "271-281",
      "310-319",
      "321-330",
-     "332-342",
+     "332-341",
      "343-353",
      "354-364",
-     "375-385",
-     "386-396",
-     "397-407",
-     "408-418",
-     "419-429",
-     "430-440",
+     "375-384",
+     "386-395",
+     "397-406",
+     "408-417",
+     "419-428",
+     "430-439",
      "441-451",
      "463-472",
      "473-483",
@@ -6985,12 +7044,12 @@
      "526-536",
      "537-547",
      "548-557",
-     "558-568,640-650,662-672",
-     "629-639",
+     "558-568,640-649,662-671",
+     "629-638",
      "619-627"
     ],
     "other": {
-     "ab-3": "154-163,250-259,365-374,452-462,484-493,569-579,608-618,651-661"
+     "ab-3": "154-163,250-259,365-373,452-462,484-493,569-579,608-617,651-660"
     },
     "details": {
      "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse/kurs/Singen-lauschen-spielenein-festes-Konzept-fuer-die-musikalische-Fruehf/271-P171": "c7x24jTn",
@@ -7051,7 +7110,7 @@
      "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse/kurs/Turnen-Laufen-Bewegen/271-2132": "0-Qjh0hj"
     }
    },
-   "partsHash": "896d9f027dc96aff2fa416bad1ed416f9d0959627be7c2399f6b144e4bca3434",
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
    "list": {
     "pages": 3
    }
@@ -7323,14 +7382,15 @@
      }
     }
    ],
-   "inputHash": "cc3289043165244b28c6db3901de79cd4301a8e00b103e15a6e38ef968d6afcd",
+   "inputHash": "81c1d41083c67877dd7fc18218dafe1cc27b7bba12246c6b09f1151124982902",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T03:02:19+01:00",
+   "checkedAt": "2027-01-01T09:31:03+01:00",
    "changedAt": "2026-12-30T23:13:37+01:00",
    "read": {
-    "whole": "2026-12-30T23:13:37+01:00",
-    "excerpt": "157502abe36eac78",
+    "whole": "2027-01-01T09:31:03+01:00",
+    "until": "2028-01-01",
+    "excerpt": "0ac0e8d6be919e31",
     "lines": "SZxehzwB7KFTODQlbudM3b7v4E0kxSnKknuy4JdcupODQlbu4JdcupODQlbuyRWR9j2zaJrXq8r8gtkTWILTMPslkSMYylSAGsWvEQ-44g_CWZQzAiVZLRQHWXeR8GaXIxUcLaZ_P7fWLFLeMVAsL3BjLfBAMi44F_-44g_CWZQzAiVZLRQHKu5yQBaXIxUcLaZ_P7fWLFLeKF4Me9BjLfBA6aQWrl-44g_CWZQzAiVZLRQHKu5yQBaXIxUc6DZPfYfWLFLeR3rah1BjLfBAYZ3Ob0-44g_CWZQzAiVZLRQHJDTl8faXIxUc6DZPfYfWLFLe2FVAWwBjLfBA0yNtvO-44g_CWZQzAiVZLRQHcbAF4YaXIxUc6DZPfYfWLFLeAkJERbBjLfBAGyhk9H-44g_CWpRMjBJLc_TbKu5yQBaXIxUcy6rwSWfWLFLeUsTPr4BjLfBAyyrE0H-44g_CWpRMjBJLc_TbJDTl8faXIxUcy6rwSWfWLFLerfd--ABjLfBAyyrE0H-44g_CWpRMjBJLc_TbcbAF4YaXIxUcy6rwSWfWLFLevv0MbKBjLfBAGLCu9y-44g_CaJkhc7FLJMdb3mLRGAaXIxUcLaZ_P7z8VcPlanlMGBBjLfBAFAY6Tb-44g_CaJkhc7FLJMdbHnnLsUaXIxUcLaZ_P7z8VcPlI4IIV4BjLfBAGLCu9y-44g_CaJkhc7FLJMdb7MEdFEaXIxUcLaZ_P7z8VcPlVWjVKOBjLfBAGsWvEQ-44g_CaJkhc7FLJMdbbTDqEqaXIxUcLaZ_P7fWLFLeIMv1yUBjLfBA0yNtvO-44g_CaJkhc7FLJMdbiQCBxvaXIxUcLaZ_P7fWLFLeqBkUXbBjLfBAbli3mU-44g_CEphGNzZuTSd_b95VUpaXIxUc6DZPfYfWLFLeFz4oR9BjLfBAbli3mU-44g_CEphGNzZuTSd_Ay4hszaXIxUc6DZPfYfWLFLe_0lfV3BjLfBAoegC_0-44g_CEphGNzZuTSd_o5UNjxaXIxUc6DZPfYfWLFLeCtV2AsBjLfBA0yNtvO-44g_C9tMBMpAjHyEouw-vYGKYtt7F8BixvRfWLFLe5kXok0BjLfBAmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
     "days": "19,29,39,49,59,69,79,89,99,109,119,129,139,149,159,169,179",
     "at": [
@@ -7344,7 +7404,7 @@
      "117-126"
     ],
     "other": {
-     "ab-3": "17-36,57-66,127-186"
+     "ab-3": "17-36,57-66,127-155,157-165,167-175,177-186"
     },
     "details": {
      "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/wasserspass-mit-kindern/kurs/Eltern-Kind-Schwimmen-fuer-Kinder-von-3-bis-4-Jahren/271-2300": "qq3QHJ8Q",
@@ -7366,7 +7426,7 @@
      "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/wasserspass-mit-kindern/kurs/Eltern-Kind-Schwimmen-fuer-Kinder-von-4-bis-5-Jahren/271-2316": "s-uMQJIl"
     }
    },
-   "partsHash": "896d9f027dc96aff2fa416bad1ed416f9d0959627be7c2399f6b144e4bca3434"
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
   },
   "seite:https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/japanische-spanische-italienische-spielgruppen": {
    "events": [
@@ -7426,7 +7486,7 @@
      "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/japanische-spanische-italienische-spielgruppen/kurs/Singen-und-Spielen-fuer-japanische-Eltern-und-Kinder-von-1-bis-15-Jahre/271-P233",
      "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/japanische-spanische-italienische-spielgruppen",
      "age": {
-      "minMonths": 12,
+      "minMonths": 11,
       "maxMonths": 15
      },
      "availability": {
@@ -8330,19 +8390,20 @@
      }
     }
    ],
-   "inputHash": "92653ce0eb15fc32eb70712f00e3829d497496a62c1ed9af468e3ef47cacfa91",
+   "inputHash": "a6eff242d5c4f0395b747a7505203c6f902bb85f2383d4f7060321be197baf01",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T03:02:19+01:00",
-   "changedAt": "2026-12-30T23:13:37+01:00",
+   "checkedAt": "2027-01-01T09:31:03+01:00",
+   "changedAt": "2027-01-01T09:31:03+01:00",
    "read": {
-    "whole": "2026-12-30T23:13:37+01:00",
-    "excerpt": "e599808c4e7a7793",
+    "whole": "2027-01-01T09:31:03+01:00",
+    "until": "2028-01-01",
+    "excerpt": "32a977b64543b1ea",
     "lines": "w9mhEuwB7KFTt3utmSdM3b7v4E0kxSnKknuy4Jdcupt3utmS4Jdcupt3utmSyRWR9j2zaJrXq8r8gtkTWILTMPslkSMYylSALz6seb-44g_CPSqbxptGKjskjWlQrzKYtt7Fk2I2FEz8VcPlUlaOVyBjLfBAFfbWHC-44g_CPSqbxptGKjsktjEBuVKYtt7Fk2I2FEz8VcPlkP---XBjLfBATXc2_Lp58Vk_-44g_C9tMBMpAjHyEoHnnLsUKYtt7FN_fe2fz8VcPlqWBuriBjLfBANJ4DIc-44g_C9tMBMpAjHyEobTDqEqKYtt7FN_fe2fz8VcPlDmznNeBjLfBAVD2LHGVlhWP5-44g_CWZQzAiDTBkKBVImOzBr_vPzY_z-TSKz8VcPlWdJ-VABjLfBAgL7g_HtMaNO3-44g_CWZQzAiDTBkKBjWlQrzKYtt7FTdh40IfWLFLekXpC85BjLfBAk5FMZwPqTgTS-44g_CWZQzAiDTBkKBtjEBuVKYtt7FtDiuiTfWLFLeK0A8MZBjLfBAu5lORUJmRQ_p-44g_CWZQzAiDTBkKBWXeR8GKYtt7FtDiuiTfWLFLeCteyoOBjLfBAVk1wLKJmRQ_p-44g_CWpRMjBliVoN8q3ugtNKYtt7FtDiuiTz8VcPlX6qs72BjLfBAVD2LHGVlhWP5-44g_CWpRMjBliVoN8q3ugtNr_vPzY_z-TSKz8VcPl1fVCJeBjLfBA_mDRN1JmRQ_p-44g_CWpRMjBliVoN8o5UNjxKYtt7FtDiuiTz8VcPlxUGD-WBjLfBAVD2LHGwbJef1-44g_CWpRMjBliVoN8jWlQrzr_vPzY_z-TSKz8VcPlBNzRXBBjLfBAkcyC-kkifkoh-44g_CWpRMjBliVoN8KMJf6vKYtt7FtDiuiTz8VcPljku7XuBjLfBATXc2_LVlhWP5-44g_CWpRMjBliVoN8bTDqEqaXIxUc_z-TSKfWLFLe8aSldUBjLfBAo-VbBP-44g_CaJkhc7ezT93DPMoAw6KYtt7FN_fe2fz8VcPlc-IE4CBjLfBA2iO_e_ax2SbH-44g_CaJkhc7ezT93Do5UNjxaXIxUc_z-TSKz8VcPl69vMz6BjLfBA8UjwXR8uqOib-44g_CWZQzAijxquEID49jeaVuCj0JT0Xtgaz8VcPlCa1u0-BjLfBAv19JBP8uqOib-44g_CWZQzAijxquEIJDTl8fVuCj0JtDiuiTfWLFLeGuKyFuBjLfBA8UjwXRVlhWP5-44g_CWpRMjBjU8jWyjWlQrzVuCj0J59bhdDz8VcPlcgMSKRBjLfBAqffiaAhaUw_b-44g_CaJkhc7mMWJpcPMoAw6tb31c7tDiuiTfWLFLeINJ9A_BjLfBATXc2_LVlhWP5-44g_CWZQzAiqV_Y7OjWlQrzbf_tAT_z-TSKz8VcPlWfdRtaBjLfBATXc2_LVlhWP5-44g_CWpRMjBj-sQnmHnnLsUbf_tAT_z-TSKz8VcPlQhwo0XBjLfBATVtY-iVlhWP5-44g_CWpRMjBj-sQnmD49jea_6zMVytDiuiTz8VcPl5Eh-rhBjLfBAnTwI1S9aXS9q-44g_CaJkhc7lb2RfRHnnLsUJL4WNKtDiuiTz8VcPlseACT5BjLfBAadnqyL-XjnPv-44g_CWZQzAitGMJgHWXeR8GLCACjJ_z-TSKz8VcPl_9VbzrBjLfBABqPUIXmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnJHoWFpwB7KFTt3utmSdM3b7v4E0kxSnKknuy4Jdcupt3utmS4Jdcupt3utmS4Jdcupt3utmSyRWR9j2zaJrXq8r8gtkTWILTMPslkSMYylSAUAMyVl-XjnPv-44g_C55JwR9J_XR3fPMoAw6tb31c74gcRMcz8VcPlQSYFEyBjLfBAIDF89bmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
     "days": "19,29,40,50,61,72,83,94,105,116,127,138,149,160,170,181,192,203,214,222,225,236,247,258,269,280,319",
     "at": [
-     "17-26",
-     "27-36",
+     "17-25",
+     "27-35",
      "58-68",
      "69-79",
      "80-90",
@@ -8351,22 +8412,22 @@
      "113-123",
      "124-134",
      "135-145",
-     "146-156",
-     "157-167",
-     "168-177",
+     "146-155",
+     "157-166",
+     "168-176",
      "178-188",
-     "189-199",
-     "200-210",
-     "211-221",
-     "222-232",
-     "233-243",
-     "244-254",
-     "255-265",
-     "277-287",
+     "189-198",
+     "200-209",
+     "211-220",
+     "222-231",
+     "233-242",
+     "244-253",
+     "255-264",
+     "277-286",
      "316-325"
     ],
     "other": {
-     "ab-3": "37-57,266-276"
+     "ab-3": "37-57,266-275"
     },
     "details": {
      "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/japanische-spanische-italienische-spielgruppen/kurs/Singen-und-Spielen-fuer-japanische-Eltern-und-Kinder-0-bis-1-Jahr/271-P131": "Nsl8YnCy",
@@ -8397,10 +8458,1918 @@
      "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/japanische-spanische-italienische-spielgruppen/kurs/Englische-Spielgruppe-1-3-Jahre/271-2039": "3qH8WPTf"
     }
    },
-   "partsHash": "896d9f027dc96aff2fa416bad1ed416f9d0959627be7c2399f6b144e4bca3434",
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
    "list": {
     "pages": 2
    }
+  },
+  "seite:https://www.efa-duesseldorf.de/kurse/familie-werden/elternstart-nrw": {
+   "events": [
+    {
+     "providerId": "efa-duesseldorf",
+     "venueId": "efa-duesseldorf-collenbachstr",
+     "title": "Elternstart NRW – Offenes Familiencafé (Di., 10:00, Pempelfort)",
+     "summary": "Offenes Café für Mütter und Väter mit Babys im ersten Lebensjahr, begleitet von einer Hebamme. Die Babys spielen dabei, die Eltern tauschen sich aus.",
+     "category": "treffs-cafes",
+     "topics": [
+      "elterncafe",
+      "elterntreff"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "0,00 €",
+     "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/elternstart-nrw/kurs/Elternstart-NRW-Offenes-Familiencaf/271-P117",
+     "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/elternstart-nrw",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei",
+      "note": "buchbar im Warenkorb"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "10:00",
+      "end": "11:30",
+      "from": "2027-01-12",
+      "until": "2027-03-16",
+      "count": 10,
+      "skipHolidays": false
+     }
+    },
+    {
+     "providerId": "efa-duesseldorf",
+     "venueId": "efa-duesseldorf-fuerstenberger-strasse-16",
+     "title": "Elternstart NRW – Babycafé TrippTrapp (Mi., 10:00, Hassels)",
+     "summary": "Café für Mütter mit Babys im ersten Lebensjahr, geleitet von einer Pädagogin und einer Hebamme. Fragen zu Schlafen, Ernährung und Erziehung, Babys können regelmäßig gewogen werden.",
+     "category": "treffs-cafes",
+     "topics": [
+      "elterncafe",
+      "elterntreff"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "0,00 €",
+     "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/elternstart-nrw/kurs/Elternstart-NRW-im-Babycaf-TrippTrapp/271-1140",
+     "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/elternstart-nrw",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung nur im Ernst-Lange-Haus"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "10:00",
+      "end": "11:30",
+      "from": "2027-01-13",
+      "until": "2027-03-17",
+      "count": 10,
+      "skipHolidays": false
+     }
+    },
+    {
+     "providerId": "efa-duesseldorf",
+     "venueId": "efa-duesseldorf",
+     "title": "Elternstart NRW – Offenes Familiencafé im Caféquatsch (Do., 9:30)",
+     "summary": "Offenes Elterncafé für Eltern mit Babys im ersten Lebensjahr, mit Hebamme und Familienberaterin. Die Babys spielen, die Eltern kommen ins Gespräch.",
+     "category": "treffs-cafes",
+     "topics": [
+      "elterncafe",
+      "elterntreff"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "0,00 €",
+     "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/elternstart-nrw/kurs/Elternstart-NRW-Offenes-Familiencaf-im-Cafquatsch/271-1117",
+     "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/elternstart-nrw",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei",
+      "note": "buchbar im Warenkorb"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-14T08:45",
+        "end": "2027-01-14T09:30"
+       },
+       {
+        "start": "2027-01-14T09:30",
+        "end": "2027-01-14T12:30"
+       },
+       {
+        "start": "2027-01-21T08:45",
+        "end": "2027-01-21T09:30"
+       },
+       {
+        "start": "2027-01-21T09:30",
+        "end": "2027-01-21T12:30"
+       },
+       {
+        "start": "2027-01-28T08:45",
+        "end": "2027-01-28T09:30"
+       },
+       {
+        "start": "2027-01-28T09:30",
+        "end": "2027-01-28T12:30"
+       },
+       {
+        "start": "2027-02-04T08:45",
+        "end": "2027-02-04T09:30"
+       },
+       {
+        "start": "2027-02-04T09:30",
+        "end": "2027-02-04T12:30"
+       },
+       {
+        "start": "2027-02-11T08:45",
+        "end": "2027-02-11T09:30"
+       },
+       {
+        "start": "2027-02-11T09:30",
+        "end": "2027-02-11T12:30"
+       },
+       {
+        "start": "2027-02-18T08:45",
+        "end": "2027-02-18T09:30"
+       },
+       {
+        "start": "2027-02-18T09:30",
+        "end": "2027-02-18T12:30"
+       },
+       {
+        "start": "2027-02-25T08:45",
+        "end": "2027-02-25T09:30"
+       },
+       {
+        "start": "2027-02-25T09:30",
+        "end": "2027-02-25T12:30"
+       },
+       {
+        "start": "2027-03-04T08:45",
+        "end": "2027-03-04T09:30"
+       },
+       {
+        "start": "2027-03-04T09:30",
+        "end": "2027-03-04T12:30"
+       },
+       {
+        "start": "2027-03-11T08:45",
+        "end": "2027-03-11T09:30"
+       },
+       {
+        "start": "2027-03-11T09:30",
+        "end": "2027-03-11T12:30"
+       },
+       {
+        "start": "2027-03-18T08:45",
+        "end": "2027-03-18T09:30"
+       },
+       {
+        "start": "2027-03-18T09:30",
+        "end": "2027-03-18T12:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "efa-duesseldorf",
+     "venueId": "efa-duesseldorf-borsigstr",
+     "title": "Elternstart NRW – Kurs ab 14.01.2027 (Do., 11:30, Oberbilk)",
+     "summary": "Kurs für Eltern mit Babys im ersten Lebensjahr: Austausch über den Alltag mit Baby, dazu Lieder-, Finger- und Bewegungsspiele. Pro Kind einmal nutzbar.",
+     "category": "babykurse",
+     "topics": [
+      "elterntreff"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "0,00 €",
+     "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/elternstart-nrw/kurs/Elternstart-NRW-Der-Kurs/271-O131",
+     "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/elternstart-nrw",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei",
+      "note": "buchbar im Warenkorb"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "11:30",
+      "end": "13:00",
+      "from": "2027-01-14",
+      "until": "2027-02-11",
+      "count": 5,
+      "skipHolidays": false
+     }
+    },
+    {
+     "providerId": "efa-duesseldorf",
+     "venueId": "efa-duesseldorf-borsigstr",
+     "title": "Café Kinderwagen – offener Treff (Fr., 11:30, Oberbilk)",
+     "summary": "Offener Treff für Eltern mit Babys im ersten Lebensjahr mit Pädagogin und Kinderkrankenschwester; Fragen zu Gesundheit, Ernährung und Erziehung, Wiegen möglich. Einstieg jederzeit.",
+     "category": "treffs-cafes",
+     "topics": [
+      "elterncafe",
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "price": "0,00 €",
+     "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/elternstart-nrw/kurs/Caf-Kinderwagen/271-O130",
+     "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/elternstart-nrw",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Teilnahme ohne Anmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "11:30",
+      "end": "13:00",
+      "from": "2027-01-15",
+      "until": "2027-03-19",
+      "count": 10,
+      "skipHolidays": false
+     }
+    },
+    {
+     "providerId": "efa-duesseldorf",
+     "venueId": "efa-duesseldorf-borsigstr",
+     "title": "Elternstart NRW – Offener Treff „Die Auszeit“ (Fr., 11:30)",
+     "summary": "Offener Treff für Eltern mit Babys im ersten Lebensjahr als Auszeit bei Tee oder Kaffee, dazu Lieder-, Finger- und Bewegungsspiele. Einstieg jederzeit.",
+     "category": "treffs-cafes",
+     "topics": [
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "price": "0,00 €",
+     "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/elternstart-nrw/kurs/Elternstart-NRW-Offener-Treff--Die-Auszeit/271-O160",
+     "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/elternstart-nrw",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Teilnahme ohne Anmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "11:30",
+      "end": "13:45",
+      "from": "2027-01-15",
+      "until": "2027-03-19",
+      "count": 10,
+      "skipHolidays": false
+     }
+    },
+    {
+     "providerId": "efa-duesseldorf",
+     "venueId": "efa-duesseldorf",
+     "title": "Elternstart NRW – Kurs ab 18.01.2027 (Mo., 9:30, Stadtmitte)",
+     "summary": "Kurs für Eltern mit Babys im ersten Lebensjahr: Austausch über das Leben mit Baby, dazu Lieder-, Finger- und Bewegungsspiele. Pro Kind einmal nutzbar.",
+     "category": "babykurse",
+     "topics": [
+      "elterntreff"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "0,00 €",
+     "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/elternstart-nrw/kurs/Elternstart-NRW/271-1100",
+     "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/elternstart-nrw",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei",
+      "note": "buchbar im Warenkorb"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-18T09:30",
+        "end": "2027-01-18T11:00"
+       },
+       {
+        "start": "2027-01-25T09:30",
+        "end": "2027-01-25T11:00"
+       },
+       {
+        "start": "2027-02-01T09:30",
+        "end": "2027-02-01T11:00"
+       },
+       {
+        "start": "2027-02-15T09:30",
+        "end": "2027-02-15T11:00"
+       },
+       {
+        "start": "2027-02-22T09:30",
+        "end": "2027-02-22T11:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "efa-duesseldorf",
+     "venueId": "efa-duesseldorf-collenbachstr",
+     "title": "Chinesischer Kreativ- & Bewegungstreff (1–2 Jahre, So.)",
+     "summary": "Gemeinsamer Bewegungs- und Kreativtreff für Familien mit Kindern von 1 bis 2 Jahren, mit Parcours und Malen; die Kinder machen in ihrem Tempo mit. Überwiegend auf Chinesisch.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "spielgruppe",
+      "kreativ",
+      "bewegung",
+      "mehrsprachig"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "38,00 €",
+     "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/elternstart-nrw/kurs/Chinesischer-Kreativ--Bewegungstreff-1-2-Jahre/271-P128",
+     "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/elternstart-nrw",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 24
+     },
+     "availability": {
+      "status": "frei",
+      "note": "buchbar im Warenkorb"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-24T09:45",
+        "end": "2027-01-24T12:00"
+       },
+       {
+        "start": "2027-02-28T09:45",
+        "end": "2027-02-28T12:00"
+       },
+       {
+        "start": "2027-03-21T09:45",
+        "end": "2027-03-21T12:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "efa-duesseldorf",
+     "venueId": "efa-duesseldorf",
+     "title": "Elternstart NRW – Kurs ab 17.02.2027 (Mi., 10:00, Stadtmitte)",
+     "summary": "Kurs für Eltern mit Babys im ersten Lebensjahr: Austausch über das Leben mit Baby, dazu Lieder-, Finger- und Bewegungsspiele. Pro Kind einmal nutzbar.",
+     "category": "babykurse",
+     "topics": [
+      "elterntreff"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "0,00 €",
+     "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/elternstart-nrw/kurs/Elternstart-NRW/271-1101",
+     "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/elternstart-nrw",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei",
+      "note": "buchbar im Warenkorb"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "10:00",
+      "end": "11:30",
+      "from": "2027-02-17",
+      "until": "2027-03-17",
+      "count": 5,
+      "skipHolidays": false
+     }
+    },
+    {
+     "providerId": "efa-duesseldorf",
+     "venueId": "efa-duesseldorf-borsigstr",
+     "title": "Elternstart NRW – Kurs ab 18.02.2027 (Do., 11:30, Oberbilk)",
+     "summary": "Kurs für Eltern mit Babys im ersten Lebensjahr: Austausch über den Alltag mit Baby, dazu Lieder-, Finger- und Bewegungsspiele. Pro Kind einmal nutzbar.",
+     "category": "babykurse",
+     "topics": [
+      "elterntreff"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "0,00 €",
+     "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/elternstart-nrw/kurs/Elternstart-NRW-Der-Kurs/271-O132",
+     "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/elternstart-nrw",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei",
+      "note": "buchbar im Warenkorb"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "11:30",
+      "end": "13:00",
+      "from": "2027-02-18",
+      "until": "2027-03-18",
+      "count": 5,
+      "skipHolidays": false
+     }
+    }
+   ],
+   "inputHash": "9fd7add3ed6b440b5c6037fd2212afb1d4bd1e1f090210b5f7b17c12ff2cdf43",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T09:31:03+01:00",
+   "changedAt": "2027-01-01T09:31:03+01:00",
+   "read": {
+    "whole": "2027-01-01T09:31:03+01:00",
+    "until": "2028-01-01",
+    "excerpt": "87f0bded43fbbf07",
+    "lines": "1FX4IMwB7KFTSHT60idM3b7v4E0kxSnKknuy0s0ZDASHT60i0s0ZDASHT60iyRWR9j2zaJrXq8r8gtkTWILTMPslkSMYylSA4mR5g4xm1WXv-44g_CPSqbxptGKjskPMoAw6KYtt7F_S1D8_z8VcPlWih0_DBjLfBAGF9JrEr1Eza0-44g_C9tMBMpAjHyEoPMoAw6KYtt7FFysohCiDUnVLmFxy-SBjLfBA34FFDCxm1WXv-44g_CWZQzAiDTBkKBq3ugtNn3tv3AL2Ijd2z8VcPleit_xiBjLfBASHT60ixm1WXv-44g_CWZQzAiDTBkKBSAuMFYT-VpKT-bcnadz8VcPll7SE3YBjLfBAeUjfriX8Q6lT-44g_CWpRMjBliVoN8SAuMFYKYtt7FTdh40Iz8VcPli7E0bKBjLfBAH7s_tDxm1WXv-44g_CWpRMjBliVoN8SAuMFYKYtt7F-bcnadz8VcPl6DsyiLBjLfBASHT60ixm1WXv-44g_C55JwR99gpjbBq3ugtNT-VpKTtDiuiTz8VcPldCsVFOBjLfBAd4u4vX-44g_CEphGNzSRZVIcAy4hsztb31c7N_fe2fz8VcPltsrQCiBjLfBASHT60ixm1WXv-44g_C9tMBMpGfWx-WPMoAw6T-VpKTT0Xtgaz8VcPlIqxt5vBjLfBASHT60ixm1WXv-44g_CWZQzAiG9nlkjSAuMFYT-VpKT-bcnadz8VcPlZK7EHEBjLfBAmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
+    "days": "20,31,42,53,64,75,86,96,107,118",
+    "at": [
+     "17-26",
+     "28-37",
+     "39-48",
+     "50-59",
+     "61-70",
+     "72-81",
+     "83-92",
+     "94-102",
+     "104-113",
+     "115-124"
+    ],
+    "details": {
+     "https://www.efa-duesseldorf.de/kurse/familie-werden/elternstart-nrw/kurs/Elternstart-NRW-Offenes-Familiencaf/271-P117": "CPSwu6Dq",
+     "https://www.efa-duesseldorf.de/kurse/familie-werden/elternstart-nrw/kurs/Elternstart-NRW-im-Babycaf-TrippTrapp/271-1140": "2wzjxSA8",
+     "https://www.efa-duesseldorf.de/kurse/familie-werden/elternstart-nrw/kurs/Elternstart-NRW-Offenes-Familiencaf-im-Cafquatsch/271-1117": "hx0BOiNH",
+     "https://www.efa-duesseldorf.de/kurse/familie-werden/elternstart-nrw/kurs/Elternstart-NRW-Der-Kurs/271-O131": "U0Q3yQsA",
+     "https://www.efa-duesseldorf.de/kurse/familie-werden/elternstart-nrw/kurs/Caf-Kinderwagen/271-O130": "ix1GAGns",
+     "https://www.efa-duesseldorf.de/kurse/familie-werden/elternstart-nrw/kurs/Elternstart-NRW-Offener-Treff--Die-Auszeit/271-O160": "Xq6vc0fN",
+     "https://www.efa-duesseldorf.de/kurse/familie-werden/elternstart-nrw/kurs/Elternstart-NRW/271-1100": "i1YKDzJq",
+     "https://www.efa-duesseldorf.de/kurse/familie-werden/elternstart-nrw/kurs/Chinesischer-Kreativ--Bewegungstreff-1-2-Jahre/271-P128": "P3CsDdbt",
+     "https://www.efa-duesseldorf.de/kurse/familie-werden/elternstart-nrw/kurs/Elternstart-NRW/271-1101": "1pTphp39",
+     "https://www.efa-duesseldorf.de/kurse/familie-werden/elternstart-nrw/kurs/Elternstart-NRW-Der-Kurs/271-O132": "a9yCQ8Oy"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  },
+  "seite:https://www.efa-duesseldorf.de/kurse/familie-werden/schwangerschaft-geburtsvorbereitung-rueckbildung": {
+   "events": [
+    {
+     "providerId": "efa-duesseldorf",
+     "venueId": "efa-duesseldorf",
+     "title": "Rückbildungskurs mit Baby",
+     "summary": "Kurs nach der Geburt zum Aufbau von Beckenboden, Bauch und Rücken sowie alltagstauglichen Bewegungen. Babys können mitgebracht werden.",
+     "category": "bewegung",
+     "topics": [
+      "rueckbildung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "0,00 € (Abrechnung über die Krankenkasse)",
+     "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/schwangerschaft-geburtsvorbereitung-rueckbildung/kurs/Rueckbildungskurs-mit-Baby/271-1081",
+     "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/schwangerschaft-geburtsvorbereitung-rueckbildung",
+     "availability": {
+      "status": "warteliste",
+      "note": "Kurs ist ausgebucht, Warteliste möglich"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-11T11:15",
+        "end": "2027-01-11T12:45"
+       },
+       {
+        "start": "2027-01-18T11:15",
+        "end": "2027-01-18T12:45"
+       },
+       {
+        "start": "2027-01-25T11:15",
+        "end": "2027-01-25T12:45"
+       },
+       {
+        "start": "2027-02-01T11:15",
+        "end": "2027-02-01T12:45"
+       },
+       {
+        "start": "2027-02-15T11:15",
+        "end": "2027-02-15T12:45"
+       },
+       {
+        "start": "2027-02-22T11:15",
+        "end": "2027-02-22T12:45"
+       },
+       {
+        "start": "2027-03-01T11:15",
+        "end": "2027-03-01T12:15"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "efa-duesseldorf",
+     "venueId": "efa-duesseldorf-sonnenstrasse-105",
+     "title": "Mamafitness im Park für Mütter mit Babys (0–1 Jahr)",
+     "summary": "Gemeinsames Ausdauer- und Krafttraining im Sonnenpark, mit Kinderwagen oder Tragetuch. Voraussetzung sind eine unauffällige Nachuntersuchung und ein begonnener Rückbildungskurs.",
+     "category": "bewegung",
+     "topics": [
+      "fitness-mit-baby",
+      "muetter"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "63,90 €",
+     "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/schwangerschaft-geburtsvorbereitung-rueckbildung/kurs/Mamafitness-im-Park-fuer-Muetter-mit-Babys-von-0-1-Jahr/271-O109",
+     "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/schwangerschaft-geburtsvorbereitung-rueckbildung",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei",
+      "note": "buchbar über den Warenkorb"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-12T10:00",
+        "end": "2027-01-12T11:00"
+       },
+       {
+        "start": "2027-01-19T10:00",
+        "end": "2027-01-19T11:00"
+       },
+       {
+        "start": "2027-01-26T10:00",
+        "end": "2027-01-26T11:00"
+       },
+       {
+        "start": "2027-02-02T10:00",
+        "end": "2027-02-02T11:00"
+       },
+       {
+        "start": "2027-02-09T10:00",
+        "end": "2027-02-09T11:00"
+       },
+       {
+        "start": "2027-02-16T10:00",
+        "end": "2027-02-16T11:00"
+       },
+       {
+        "start": "2027-02-23T10:00",
+        "end": "2027-02-23T11:00"
+       },
+       {
+        "start": "2027-03-02T10:00",
+        "end": "2027-03-02T11:00"
+       },
+       {
+        "start": "2027-03-09T10:00",
+        "end": "2027-03-09T11:00"
+       },
+       {
+        "start": "2027-03-16T10:00",
+        "end": "2027-03-16T11:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "efa-duesseldorf",
+     "venueId": "efa-duesseldorf",
+     "title": "Hey Mama – Offener Treff für junge Schwangere und Mütter",
+     "summary": "Offener Treff für junge Schwangere und Mütter bis Anfang 20 zum Austausch, mit Fachkraft für Fragen. Eine Freundin darf beim ersten Mal mitkommen.",
+     "category": "treffs-cafes",
+     "topics": [
+      "elterntreff",
+      "muetter"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "0,00 €",
+     "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/schwangerschaft-geburtsvorbereitung-rueckbildung/kurs/Hey-Mama-Offener-Treff/271-1170",
+     "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/schwangerschaft-geburtsvorbereitung-rueckbildung",
+     "availability": {
+      "status": "frei",
+      "note": "buchbar über den Warenkorb"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-13T16:00",
+        "end": "2027-01-13T17:30"
+       },
+       {
+        "start": "2027-01-20T16:00",
+        "end": "2027-01-20T17:30"
+       },
+       {
+        "start": "2027-01-27T16:00",
+        "end": "2027-01-27T17:30"
+       },
+       {
+        "start": "2027-02-03T16:00",
+        "end": "2027-02-03T17:30"
+       },
+       {
+        "start": "2027-02-10T16:00",
+        "end": "2027-02-10T17:30"
+       },
+       {
+        "start": "2027-02-17T16:00",
+        "end": "2027-02-17T17:30"
+       },
+       {
+        "start": "2027-02-24T16:00",
+        "end": "2027-02-24T17:30"
+       },
+       {
+        "start": "2027-03-03T16:00",
+        "end": "2027-03-03T17:30"
+       },
+       {
+        "start": "2027-03-10T16:00",
+        "end": "2027-03-10T17:30"
+       },
+       {
+        "start": "2027-03-17T16:00",
+        "end": "2027-03-17T17:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "efa-duesseldorf",
+     "venueId": "efa-duesseldorf-borsigstr",
+     "title": "griffbereitMINI – Sprache entdecken für Familien mit Babys im ersten Lebensjahr",
+     "summary": "Spiel-, Sing- und Sprachgruppe für Familien mit Babys im ersten Lebensjahr, begleitet von zwei Elternbegleiterinnen in mehreren Sprachen. Einstieg auch nach Kursbeginn möglich.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "eltern-kind-gruppe",
+      "mehrsprachig"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "0,00 €",
+     "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/schwangerschaft-geburtsvorbereitung-rueckbildung/kurs/griffbereitMini-Gemeinsam-Sprache-entdecken-im-ersten-Lebensjahr/271-O107",
+     "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/schwangerschaft-geburtsvorbereitung-rueckbildung",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei",
+      "note": "buchbar über den Warenkorb"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-15T17:00",
+        "end": "2027-01-15T18:30"
+       },
+       {
+        "start": "2027-01-22T17:00",
+        "end": "2027-01-22T18:30"
+       },
+       {
+        "start": "2027-01-29T17:00",
+        "end": "2027-01-29T18:30"
+       },
+       {
+        "start": "2027-02-05T17:00",
+        "end": "2027-02-05T18:30"
+       },
+       {
+        "start": "2027-02-12T17:00",
+        "end": "2027-02-12T18:30"
+       },
+       {
+        "start": "2027-02-19T17:00",
+        "end": "2027-02-19T18:30"
+       },
+       {
+        "start": "2027-02-26T17:00",
+        "end": "2027-02-26T18:30"
+       },
+       {
+        "start": "2027-03-05T17:00",
+        "end": "2027-03-05T18:30"
+       },
+       {
+        "start": "2027-03-12T17:00",
+        "end": "2027-03-12T18:30"
+       },
+       {
+        "start": "2027-03-19T17:00",
+        "end": "2027-03-19T18:30"
+       }
+      ]
+     }
+    }
+   ],
+   "inputHash": "80911737a9b4b3493738afc5f005a6151fd9327e3ebfa56507b46af92665c771",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T09:31:03+01:00",
+   "changedAt": "2027-01-01T09:31:03+01:00",
+   "read": {
+    "whole": "2027-01-01T09:31:03+01:00",
+    "until": "2028-01-01",
+    "excerpt": "e3b2e79d3cab8179",
+    "lines": "C5j0JzwB7KFTlNWng8dM3b7v4E0kxSnKknuy0s0ZDAlNWng80s0ZDAlNWng8yRWR9j2zaJrXq8r8gtkTWILTMPslkSMYylSAleko1A-44g_C55JwR9etdE2ciYa80UvjP0fC_z-TSKfWLFLe7MqtlHBjLfBAEA6Jw9-44g_CPSqbxptGKjskPMoAw6KYtt7FsSp2R4z8VcPlkns67CBjLfBAQvd_M7yY7Dnd-44g_C9tMBMpAjHyEoD49jeaKYtt7FT0Xtgaz8VcPl2d5yRpBjLfBAu6HbhI-44g_CWpRMjBliVoN8JDTl8fKYtt7F-bcnadz8VcPlH7yBB9BjLfBAzGF_4KS8CyHF-44g_CaJkhc7mMWJpcPMoAw6JL4WNK59bhdDz8VcPl5FtKAhBjLfBAmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
+    "days": "19,29,40,50,61",
+    "at": [
+     "17-25",
+     "27-35",
+     "37-46",
+     "48-56"
+    ],
+    "other": {
+     "ohne-kind": "58-67"
+    },
+    "details": {
+     "https://www.efa-duesseldorf.de/kurse/familie-werden/schwangerschaft-geburtsvorbereitung-rueckbildung/kurs/Rueckbildungskurs-mit-Baby/271-1081": "OP6IXBWb",
+     "https://www.efa-duesseldorf.de/kurse/familie-werden/schwangerschaft-geburtsvorbereitung-rueckbildung/kurs/Mamafitness-im-Park-fuer-Muetter-mit-Babys-von-0-1-Jahr/271-O109": "iYy10Ar7",
+     "https://www.efa-duesseldorf.de/kurse/familie-werden/schwangerschaft-geburtsvorbereitung-rueckbildung/kurs/Hey-Mama-Offener-Treff/271-1170": "ONBHSLth",
+     "https://www.efa-duesseldorf.de/kurse/familie-werden/schwangerschaft-geburtsvorbereitung-rueckbildung/kurs/griffbereitMini-Gemeinsam-Sprache-entdecken-im-ersten-Lebensjahr/271-O107": "hY2WWb8n",
+     "https://www.efa-duesseldorf.de/kurse/familie-werden/schwangerschaft-geburtsvorbereitung-rueckbildung/kurs/Geburtsvorbereitung-kompakt-am-Wochenende/271-1008": "Fa-Wvzpm"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  },
+  "seite:https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern": {
+   "events": [
+    {
+     "providerId": "efa-duesseldorf",
+     "venueId": "efa-duesseldorf-borsigstr",
+     "title": "Malmax und Matschmarie (ab 2 Jahren)",
+     "summary": "Kinder erproben Farben, Pinsel, Kleister und Knete; Eltern bekommen Ideen, wie sie das Entdecken unterstützen können. Geschwisterkinder nur auf Anfrage.",
+     "category": "buehne",
+     "topics": [
+      "kreativ"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "34,50 € (4 Termine)",
+     "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/Malmax-und-Matschmarie/271-O280",
+     "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "16:15",
+      "end": "17:45",
+      "from": "2027-01-11",
+      "until": "2027-02-01",
+      "count": 4,
+      "skipHolidays": false
+     }
+    },
+    {
+     "providerId": "efa-duesseldorf",
+     "venueId": "efa-duesseldorf-collenbachstr",
+     "title": "Kleine Entdecker für 2–3-Jährige: Bewegung und Kreativität",
+     "summary": "Eltern und Kinder entdecken gemeinsam Materialien, Bewegung und Sinneserfahrungen, mit Begrüßungsrunde und Abschiedslied. Bequeme Kleidung und Wechselsachen mitbringen.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "kreativ",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "80,50 € (10 Termine)",
+     "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/Bewegung-und-Kreativitaet-Kleine-Entdecker-fuer-Kinder-im-Alter-von-2-3-Jahren/271-P224",
+     "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "Kurs voll, Warteliste möglich"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "16:00",
+      "end": "17:30",
+      "from": "2027-01-13",
+      "until": "2027-03-17",
+      "count": 10,
+      "skipHolidays": false
+     }
+    },
+    {
+     "providerId": "efa-duesseldorf",
+     "venueId": "efa-duesseldorf",
+     "title": "Malen, Basteln, Gestalten (ab 2 Jahren)",
+     "summary": "Kreatives Gestalten mit Fingerfarben, Kleister, Naturmaterialien und Knete; das Erleben zählt mehr als das Ergebnis. Eltern begleiten die Kinder beim Tun.",
+     "category": "buehne",
+     "topics": [
+      "kreativ"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "80,50 € (10 Termine), zzgl. 6,00 € Material",
+     "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/Malen-Basteln-Gestalten/271-2500",
+     "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-13T16:30",
+        "end": "2027-01-13T18:00"
+       },
+       {
+        "start": "2027-01-20T16:30",
+        "end": "2027-01-20T18:00"
+       },
+       {
+        "start": "2027-01-27T16:30",
+        "end": "2027-01-27T18:00"
+       },
+       {
+        "start": "2027-02-03T16:30",
+        "end": "2027-02-03T18:00"
+       },
+       {
+        "start": "2027-02-10T16:30",
+        "end": "2027-02-10T18:00"
+       },
+       {
+        "start": "2027-02-17T16:30",
+        "end": "2027-02-17T18:00"
+       },
+       {
+        "start": "2027-02-24T16:30",
+        "end": "2027-02-24T18:00"
+       },
+       {
+        "start": "2027-03-03T16:30",
+        "end": "2027-03-03T18:00"
+       },
+       {
+        "start": "2027-03-24T16:30",
+        "end": "2027-03-24T18:00"
+       },
+       {
+        "start": "2027-03-31T16:30",
+        "end": "2027-03-31T18:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "efa-duesseldorf",
+     "venueId": "efa-duesseldorf-collenbachstr",
+     "title": "Griechische Spielgruppe für Eltern und Kinder (1–3 Jahre)",
+     "summary": "Gemeinsames Singen, Spielen und Bewegen auf Griechisch; die Spielgruppenzeit wird ausschließlich auf Griechisch gesprochen. Gut für zwei- oder mehrsprachige Familien.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "spielgruppe",
+      "mehrsprachig"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "76,50 € (10 Termine)",
+     "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/Griechische-Spielgruppe-fuer-Eltern-und-Kinder-von-1-bis-3-Jahren/271-P207",
+     "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "SA"
+      ],
+      "start": "10:30",
+      "end": "12:00",
+      "from": "2027-01-16",
+      "until": "2027-03-20",
+      "count": 10,
+      "skipHolidays": false
+     }
+    },
+    {
+     "providerId": "efa-duesseldorf",
+     "venueId": "efa-duesseldorf",
+     "title": "Zauberwolle: Wichtel und Elfen basteln (ab 2,5 Jahren)",
+     "summary": "Eltern und Kinder basteln gemeinsam Wichtel, Elfen und Zauberer aus Märchenwolle und erzählen und spielen dabei. Ein Picknick für Eltern und Kind mitbringen.",
+     "category": "buehne",
+     "topics": [
+      "kreativ"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "18,20 € (zzgl. 5,00 € Material pro Kind)",
+     "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/Zauberwolle--wir-basteln-Wichtel-und-Elfen/271-2522",
+     "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-16T15:00",
+        "end": "2027-01-16T17:15"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "efa-duesseldorf",
+     "venueId": "efa-duesseldorf-velberter-strasse-26",
+     "title": "Zusammen kreativ sein (ab 2 Jahren)",
+     "summary": "Eltern und Kinder basteln, malen und werken gemeinsam; bei Kaffee und Keksen haben Eltern Zeit zum Austausch. Die Anmeldung läuft nur über das Familienzentrum.",
+     "category": "buehne",
+     "topics": [
+      "kreativ",
+      "elterntreff"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "0,00 €",
+     "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/Zusammen-kreativ-sein/271-2514",
+     "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung nur im Familienzentrum"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-18T15:00",
+        "end": "2027-01-18T16:30"
+       },
+       {
+        "start": "2027-02-22T15:00",
+        "end": "2027-02-22T16:30"
+       },
+       {
+        "start": "2027-03-22T15:00",
+        "end": "2027-03-22T16:30"
+       },
+       {
+        "start": "2027-04-19T15:00",
+        "end": "2027-04-19T16:30"
+       },
+       {
+        "start": "2027-05-10T15:00",
+        "end": "2027-05-10T16:30"
+       },
+       {
+        "start": "2027-06-21T15:00",
+        "end": "2027-06-21T16:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "efa-duesseldorf",
+     "venueId": "efa-duesseldorf",
+     "title": "Sing-Spiel-Kreativ-Treff (ab 1 Jahr)",
+     "summary": "Kinder spielen, singen und basteln mit Gleichaltrigen, dazu gibt es eine Vorlesezeit. Eltern tauschen sich aus, auch zur Vorbereitung auf Kita oder Tagesmutter.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "spielgruppe",
+      "singen",
+      "kreativ"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "73,10 € (9 Termine) zzgl. 5,00 € Material",
+     "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/Sing--Spiel-Kreativ-Treff/271-2504",
+     "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "09:30",
+      "end": "11:00",
+      "from": "2027-01-21",
+      "until": "2027-03-18",
+      "count": 9,
+      "skipHolidays": false
+     }
+    },
+    {
+     "providerId": "efa-duesseldorf",
+     "venueId": "efa-duesseldorf-wildenbruchstrasse-39-c",
+     "title": "Kreativzeit für Groß und Klein (ab 2 Jahren)",
+     "summary": "Eltern und Kinder basteln, malen und gestalten gemeinsam mit Fingerfarben, Naturmaterial und Knete, dazu Zeit zum Vorlesen und Austauschen für die Eltern.",
+     "category": "buehne",
+     "topics": [
+      "kreativ",
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "36,10 € (zzgl. 6,00 € Materialkosten)",
+     "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/Kreativzeit-fuer-Gross-und-Klein/271-2502",
+     "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "buchbar über Warenkorb"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-26T16:00",
+        "end": "2027-01-26T17:30"
+       },
+       {
+        "start": "2027-02-09T16:00",
+        "end": "2027-02-09T17:30"
+       },
+       {
+        "start": "2027-02-23T16:00",
+        "end": "2027-02-23T17:30"
+       },
+       {
+        "start": "2027-03-09T16:00",
+        "end": "2027-03-09T17:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "efa-duesseldorf",
+     "venueId": "efa-duesseldorf-collenbachstr",
+     "title": "Entdecken, Bewegen & Kreativsein mit Eltern und Kindern ab 1–3 Jahren",
+     "summary": "Begrüßungslieder, Bewegungsspiele und Fingerspiele, danach Malen, Basteln und Matschen gemeinsam mit den Eltern. Kleidung, die schmutzig werden darf, mitbringen.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "eltern-kind-gruppe",
+      "bewegung",
+      "kreativ"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "65,70 €",
+     "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/Entdecken-Bewegen-Kreativsein-mit-Eltern-und-Kinder-ab-1-3-Jahren/271-P228",
+     "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "Kurs voll, Warteliste möglich"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "10:00",
+      "end": "11:30",
+      "from": "2027-01-29",
+      "until": "2027-03-19",
+      "count": 8,
+      "skipHolidays": false
+     }
+    },
+    {
+     "providerId": "efa-duesseldorf",
+     "venueId": "efa-duesseldorf-dresdener-strasse-61",
+     "title": "Farbenzauber und Klangreise (ab 2 Jahren)",
+     "summary": "Einmaliger Kreativtermin: Eltern und Kinder malen frei zu verschiedenen Musikstücken, ohne Vorgabe und ohne Bewertung.",
+     "category": "buehne",
+     "topics": [
+      "kreativ"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "0,00 €",
+     "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/Farbenzauber-und-Klangreise/271-2507",
+     "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "buchbar über Warenkorb"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-13T10:00",
+        "end": "2027-02-13T12:15"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "efa-duesseldorf",
+     "venueId": "efa-duesseldorf-borsigstr",
+     "title": "Malmax und Matschmarie (ab 2 Jahren)",
+     "summary": "Kreatives Gestalten mit Pinseln, Stiften, Kleister und Knete. Eltern bekommen Anregungen, wie sie ihr Kind beim Entdecken unterstützen können. Geschwisterkinder nur auf Anfrage.",
+     "category": "buehne",
+     "topics": [
+      "kreativ"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "41,50 €",
+     "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/Malmax-und-Matschmarie/271-O282",
+     "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "buchbar über Warenkorb"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "16:15",
+      "end": "17:45",
+      "from": "2027-02-15",
+      "until": "2027-03-15",
+      "count": 5,
+      "skipHolidays": false
+     }
+    },
+    {
+     "providerId": "efa-duesseldorf",
+     "venueId": "efa-duesseldorf-am-falder-137",
+     "title": "Singen, spielen und kreativ sein",
+     "summary": "Kinder machen spielerisch erste Erfahrungen mit Musik, Rhythmus und verschiedenen Materialien, dazu gibt es Bastelangebote. Eltern bringen ein kleines Picknick mit.",
+     "category": "buehne",
+     "topics": [
+      "singen",
+      "kreativ"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "0,00 € Kursentgelt, 5 € Materialkosten pro Paar (bar)",
+     "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/Singen-spielen-und-kreativ-sein/271-2505",
+     "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern",
+     "availability": {
+      "status": "frei",
+      "note": "buchbar über den Warenkorb auf der Website"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-12T15:30",
+        "end": "2027-03-12T17:45"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "efa-duesseldorf",
+     "venueId": "efa-duesseldorf",
+     "title": "Kunst 4 Kids: Action-Painting für Eltern und Kinder ab 2 Jahren",
+     "summary": "Eltern und Kinder malen gemeinsam nach Art von Jackson Pollock, die Kinder arbeiten frei im Raum. Zum Schluss gibt es eine kleine Ausstellung, zu der Familie und Freunde kommen können. Ein Malerkittel zum Anziehen mitbringen.",
+     "category": "buehne",
+     "topics": [
+      "kreativ"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "18,20 € (plus 5 € Materialkosten)",
+     "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/Kunst-4-Kids-mit-Martina-fuer-Eltern-und-Kinder-ab-2-Jahren/271-2530",
+     "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "buchbar über den Warenkorb auf der Website"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-03T15:30",
+        "end": "2027-04-03T17:45"
+       }
+      ]
+     }
+    }
+   ],
+   "inputHash": "44e3644c0ed96730292b229223ab172325aa83d19fa46c65fbdb76177d87accc",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T09:31:03+01:00",
+   "changedAt": "2027-01-01T09:31:03+01:00",
+   "read": {
+    "whole": "2027-01-01T09:31:03+01:00",
+    "until": "2028-01-01",
+    "excerpt": "e477b283009c2476",
+    "lines": "0DJIQDwB7KFTAtqeVsdM3b7v4E0kxSnKknuy4JdcupAtqeVs4JdcupAtqeVsyRWR9j2zaJrXq8r8gtkTWILTMPslkSMYylSA-G09-ePKfVq4-44g_C55JwR9etdE2cKu5yQBLCACjJTdh40Iz8VcPla1yYhKBjLfBAEluNnIjMrA1r-44g_C9tMBMpAjHyEotjEBuViibayYyRD2LGiDUnVLHAmRizBjLfBATzdqaM-44g_C9tMBMpAjHyEoD49jeaKYtt7FoWIodafWLFLeaZsxYLBjLfBAvgpoHaPKfVq4-44g_C9tMBMpAjHyEobTDqEqKYtt7F_z-TSKz8VcPlqoyIjbBjLfBAz1gnIa-44g_CWZQzAiDTBkKBWXeR8GVuCj0JoWIodaz8VcPltmVUAkBjLfBAsfSgT5-44g_CaJkhc7ezT93Do5UNjxKYtt7F_S1D8_z8VcPl28cHu4BjLfBAVqPm8oe3hsMl-44g_CaJkhc7ezT93DHnnLsUiibayYtDiuiTz8VcPlaRP6RtBjLfBAK4SjczPKfVq4-44g_C55JwR99gpjbBHnnLsU_6zMVyUhaGEqiDUnVLVD_u_TBjLfBA9QVxMyO1FUaI-44g_CWZQzAijxquEIq3ugtNVuCj0JtDiuiTz8VcPl3kMolzBjLfBA_S1tYj8MhE5h-44g_CWpRMjBjU8jWy1R1-n4iibayYDQLyXuiDUnVLZ-jHhJBjLfBAe-3cdYGtW9_y-44g_CWpRMjBjU8jWy1R1-n4iibayYPJzVD6z8VcPlvgpRP1BjLfBA0m2f-PjMrA1r-44g_CaJkhc75zQO9mPMoAw6iibayYQBcSfyz8VcPlGXp7OqBjLfBALzr1Fr-44g_CEphGNzSRZVIcZHyQrXiibayY_S1D8_fWLFLe-TIxA3BjLfBAM7FcTcjMrA1r-44g_CPSqbxptqqpltodr1nBiibayYK8dERbiDUnVLj_FMnABjLfBAq2RkVLPKfVq4-44g_CPSqbxptqqpltD49jeaLCACjJjw2n7Jz8VcPllmf6BuBjLfBA40VV5c-44g_CWpRMjB76B_z1PMoAw6bf_tATk2I2FEfWLFLe7y2MOTBjLfBAhPdk-K8MhE5h-44g_CWZQzAivkdNisWXeR8GiibayYyc0K5yiDUnVLoM1nVNBjLfBAEluNnIWgVdz_-44g_CWpRMjBs6-L5ZHnnLsUiibayYVVjvadz8VcPlVcUc-4BjLfBAgs83hWPKfVq4-44g_CaJkhc7lb2RfRPMoAw6iibayYmOtLLCz8VcPleE3-_6BjLfBAEluNnIjMrA1r-44g_CaJkhc7lb2RfRo5UNjxiibayYrxIvEKfWLFLe90rMpFBjLfBAEluNnIaAag2u-44g_CaJkhc7lb2RfRHnnLsUiibayYDQLyXuiDUnVLqynSfcBjLfBA-G09-ePKfVq4-44g_C55JwR9GdPb-5Ku5yQBT-VpKTTdh40Iz8VcPlh7SqdkBjLfBA4dReXHjMrA1r-44g_CPSqbxpY0469kHnnLsUiibayY04Siq1z8VcPlGIuvyCBjLfBA-mZkOn8MhE5h-44g_CWpRMjBhS5tP7HnnLsUiibayYsYbG4wfWLFLe9B06O5BjLfBAhPdk-K8MhE5h-44g_CaJkhc70PI9LIPMoAw6iibayYYeHD8sfWLFLesYTNSnBjLfBABqPUIXmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnJHoWFpwB7KFTAtqeVsdM3b7v4E0kxSnKknuy4JdcupAtqeVs4JdcupAtqeVs4JdcupAtqeVsyRWR9j2zaJrXq8r8gtkTWILTMPslkSMYylSARmnEOe-44g_CWpRMjBxZg3uzWXeR8GiibayY4gcRMcz8VcPlRUAUiLBjLfBAoqnZ-MjMrA1r-44g_CWpRMjBxZg3uzD49jeaiibayYFPLjzqz8VcPl7CfrFjBjLfBA8yADNejMrA1r-44g_CaJkhc73wBbVuPMoAw6iibayYDez68Az8VcPlCWeBX6BjLfBAVFZM8LjMrA1r-44g_CaJkhc73wBbVuPMoAw6iibayYoYfgBffWLFLeVCtjauBjLfBAhPdk-K8MhE5h-44g_CPSqbxpGELohKtjEBuViibayYITD14fz8VcPlVBEbO7BjLfBAVFZM8LjMrA1r-44g_CaJkhc7tOIdhfPMoAw6iibayYk8m3dnfWLFLe1jE700BjLfBAPWOuX8GtW9_y-44g_CaJkhc7j3_BsAWXeR8GiibayY_z-TSKz8VcPl2wrtOGBjLfBAAnGDgpCHaFaw-44g_CaJkhc7JFhZvJWXeR8GiibayY_z-TSKz8VcPlvatk_yBjLfBAIDF89bmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
+    "days": "20,31,41,52,62,72,83,94,105,116,127,138,148,159,170,180,191,202,213,224,235,246,257,268,279,317,328,339,350,361,372,383,394",
+    "at": [
+     "17-26",
+     "39-47",
+     "49-58",
+     "70-79",
+     "80-90",
+     "91-101",
+     "102-112",
+     "167-177",
+     "178-187",
+     "210-220",
+     "243-253",
+     "315-323",
+     "391-400"
+    ],
+    "other": {
+     "ab-3": "28-37,60-68,113-166,188-209,221-242,254-286,325-390"
+    },
+    "details": {
+     "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/Malmax-und-Matschmarie/271-O280": "U4VPIvME",
+     "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/Holzwerken-Vogelhaus/271-2572": "CPqaRgyp",
+     "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/Bewegung-und-Kreativitaet-Kleine-Entdecker-fuer-Kinder-im-Alter-von-2-3-Jahren/271-P224": "RUGIV2Rq",
+     "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/Malen-Basteln-Gestalten/271-2500": "O-WVQAzR",
+     "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/Bewegung-und-Kreativitaet-Kleine-Entdecker-fuer-Kinder-im-Alter-von-4-6-Jahren/271-P223": "WNkyPERH",
+     "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/Griechische-Spielgruppe-fuer-Eltern-und-Kinder-von-1-bis-3-Jahren/271-P207": "slScQ0g8",
+     "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/Zauberwolle--wir-basteln-Wichtel-und-Elfen/271-2522": "eoV34Bqz",
+     "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/Zusammen-kreativ-sein/271-2514": "a3y85on7",
+     "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/Sing--Spiel-Kreativ-Treff/271-2504": "8GA-e02z",
+     "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/Naturphaenomene-erleben-und-verstehen/271-2764": "wZBVHDXV",
+     "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/Regenwurm-Aktionsnachmittag/271-2784": "wZBVHDXV",
+     "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/Kunstwerkstatt-im-Winter/271-2561": "i1OjYK_G",
+     "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/Eltern-Kind-Grundkurs-Haekeln-ab-5-Jahren/271-P252": "Xx_JZvSa",
+     "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/Kunstwerkstatt-Kunterbunt/271-2559": "uaxgDFxK",
+     "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/Kreativzeit-fuer-Gross-und-Klein/271-2502": "fAeqml4H",
+     "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/Entdecken-Bewegen-Kreativsein-mit-Eltern-und-Kinder-ab-1-3-Jahren/271-P228": "112ZwId-",
+     "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/Forscherworkshop-Weltraum/271-2545": "vp0T728b",
+     "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/Holzwerken-Vogelhaus/271-2575": "aVFph6Ko",
+     "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/Farbenzauber-und-Klangreise/271-2507": "kQW-V1B9",
+     "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/Holzwerken-Vogelhaus/271-2574": "Rwp5pCIC",
+     "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/Holzwerken-Vogelhaus/271-2570": "dzVDCLQR",
+     "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/Malmax-und-Matschmarie/271-O282": "mt2s2qJd",
+     "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/Kunstwerkstatt-im-Fruehjahr/271-2558": "Nv1NnIHL",
+     "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/Forscherworkshop-Magnetismus/271-2540": "iNPH9Fqi",
+     "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/Forscherworkshop-Weltraum/271-2548": "bO0kxs9l",
+     "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/Singen-spielen-und-kreativ-sein/271-2505": "MbvRR4Oh",
+     "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/Holzwerken-Vogelhaus/271-2576": "bVMwOk_Q",
+     "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/Kunstwerkstatt-zu-Ostern/271-2562": "_paSNL6n",
+     "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/Kreativkurs-Fruehling/271-2569": "_paSNL6n",
+     "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/Forscherworkshop-Weltraum/271-2547": "azpvvwWP",
+     "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/Kreativkurs-Fruehling/271-2568": "Wnt8eFel",
+     "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/Eltern-Kind-Toepfern-in-den-Osterferien/271-2529": "lfPvlP1o",
+     "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/matschen-werkeln-gestalten-mit-kindern/kurs/Kunst-4-Kids-mit-Martina-fuer-Eltern-und-Kinder-ab-2-Jahren/271-2530": "SRl3qVIF"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "list": {
+    "pages": 2
+   }
+  },
+  "seite:https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/gemeinsam-unterwegs-mit-kindern-natur-und-stadt-erkunden": {
+   "events": [
+    {
+     "providerId": "efa-duesseldorf",
+     "venueId": "efa-duesseldorf-hofladen-suedpark",
+     "title": "Spielgruppe im Südpark (ab 1,5 Jahren)",
+     "summary": "Erkundungstouren durch den Südpark mit Spielen und Liedern im Freien, passend zur Umgebung oder einem Thema. Der Kurs enthält einen Elternabend.",
+     "category": "bewegung",
+     "topics": [
+      "spielgruppe",
+      "tiere-natur"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "91,60 €",
+     "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/gemeinsam-unterwegs-mit-kindern-natur-und-stadt-erkunden/kurs/Spielgruppe-im-Suedpark/271-2713",
+     "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/gemeinsam-unterwegs-mit-kindern-natur-und-stadt-erkunden",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "buchbar (Warenkorb)"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-15T10:00",
+        "end": "2027-01-15T11:30"
+       },
+       {
+        "start": "2027-01-22T10:00",
+        "end": "2027-01-22T11:30"
+       },
+       {
+        "start": "2027-01-29T10:00",
+        "end": "2027-01-29T11:30"
+       },
+       {
+        "start": "2027-02-05T10:00",
+        "end": "2027-02-05T11:30"
+       },
+       {
+        "start": "2027-02-12T10:00",
+        "end": "2027-02-12T11:30"
+       },
+       {
+        "start": "2027-02-19T10:00",
+        "end": "2027-02-19T11:30"
+       },
+       {
+        "start": "2027-02-26T10:00",
+        "end": "2027-02-26T11:30"
+       },
+       {
+        "start": "2027-03-05T10:00",
+        "end": "2027-03-05T11:30"
+       },
+       {
+        "start": "2027-03-15T06:30",
+        "end": "2027-03-15T08:45"
+       },
+       {
+        "start": "2027-03-26T10:00",
+        "end": "2027-03-26T11:30"
+       },
+       {
+        "start": "2027-04-02T10:00",
+        "end": "2027-04-02T11:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "efa-duesseldorf",
+     "venueId": "efa-duesseldorf-wildpark",
+     "title": "Gummistiefelbande im Wildpark (ab Sa. 16.01., 1–3 Jahre)",
+     "summary": "Naturerkundung im Grafenberger Wildpark mit Spielen und Liedern im Freien für Eltern und Kleinkinder. Treffpunkt ist der Wildpark-Eingang beim großen Parkplatz.",
+     "category": "bewegung",
+     "topics": [
+      "spielgruppe",
+      "tiere-natur"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "43,50 €",
+     "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/gemeinsam-unterwegs-mit-kindern-natur-und-stadt-erkunden/kurs/Die-Gummistiefelbande-im-Wildpark/271-2711",
+     "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/gemeinsam-unterwegs-mit-kindern-natur-und-stadt-erkunden",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "buchbar (Warenkorb)"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-16T15:00",
+        "end": "2027-01-16T16:30"
+       },
+       {
+        "start": "2027-01-30T15:00",
+        "end": "2027-01-30T16:30"
+       },
+       {
+        "start": "2027-02-13T15:00",
+        "end": "2027-02-13T16:30"
+       },
+       {
+        "start": "2027-02-27T15:00",
+        "end": "2027-02-27T16:30"
+       },
+       {
+        "start": "2027-03-13T15:00",
+        "end": "2027-03-13T16:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "efa-duesseldorf",
+     "venueId": "efa-duesseldorf-wildpark",
+     "title": "Gummistiefelbande im Wildpark (ab Sa. 23.01., 1–3 Jahre)",
+     "summary": "Naturerkundung im Grafenberger Wildpark mit Spielen und Liedern im Freien für Eltern und Kleinkinder. Treffpunkt ist der Wildpark-Eingang beim großen Parkplatz.",
+     "category": "bewegung",
+     "topics": [
+      "spielgruppe",
+      "tiere-natur"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "43,50 €",
+     "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/gemeinsam-unterwegs-mit-kindern-natur-und-stadt-erkunden/kurs/Die-Gummistiefelbande-im-Wildpark/271-2712",
+     "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/gemeinsam-unterwegs-mit-kindern-natur-und-stadt-erkunden",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "buchbar (Warenkorb)"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-23T15:00",
+        "end": "2027-01-23T16:30"
+       },
+       {
+        "start": "2027-02-06T15:00",
+        "end": "2027-02-06T16:30"
+       },
+       {
+        "start": "2027-02-20T15:00",
+        "end": "2027-02-20T16:30"
+       },
+       {
+        "start": "2027-03-06T15:00",
+        "end": "2027-03-06T16:30"
+       },
+       {
+        "start": "2027-03-20T15:00",
+        "end": "2027-03-20T16:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "efa-duesseldorf",
+     "venueId": "efa-duesseldorf-collenbachstr",
+     "title": "Familienbrunch mit biblischer Geschichte (Krabbelkinder)",
+     "summary": "Offenes Gemeinschaftsessen mit Spielen und Basteln in den Räumen der efa, während die Kinder eine biblische Geschichte erleben. Alle bringen etwas fürs Buffet mit.",
+     "category": "treffs-cafes",
+     "topics": [
+      "elterncafe",
+      "elterntreff"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "0,00 €",
+     "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/gemeinsam-unterwegs-mit-kindern-natur-und-stadt-erkunden/kurs/Familienbrunch/271-P801",
+     "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/gemeinsam-unterwegs-mit-kindern-natur-und-stadt-erkunden",
+     "availability": {
+      "status": "warteliste",
+      "note": "Kurs voll, Warteliste möglich"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-17T10:30",
+        "end": "2027-01-17T12:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "efa-duesseldorf",
+     "venueId": "efa-duesseldorf-rathaus",
+     "title": "Mit Kinderwagen die Stadt entdecken (ab Mo. 15.02.)",
+     "summary": "Kleine Stadtspaziergänge mit Baby und Kinderwagen, jede Woche mit einem neuen Thema. Der Treffpunkt wechselt je nach Termin.",
+     "category": "bewegung",
+     "topics": [
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "39,20 €",
+     "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/gemeinsam-unterwegs-mit-kindern-natur-und-stadt-erkunden/kurs/Mit-Kinderwagen-die-Stadt-entdecken/271-1600",
+     "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/gemeinsam-unterwegs-mit-kindern-natur-und-stadt-erkunden",
+     "availability": {
+      "status": "frei",
+      "note": "buchbar (Warenkorb)"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-15T11:00",
+        "end": "2027-02-15T12:00"
+       },
+       {
+        "start": "2027-02-22T11:00",
+        "end": "2027-02-22T12:00"
+       },
+       {
+        "start": "2027-03-01T11:00",
+        "end": "2027-03-01T12:00"
+       },
+       {
+        "start": "2027-03-08T11:00",
+        "end": "2027-03-08T12:00"
+       },
+       {
+        "start": "2027-03-15T11:00",
+        "end": "2027-03-15T12:00"
+       },
+       {
+        "start": "2027-04-05T11:00",
+        "end": "2027-04-05T12:00"
+       },
+       {
+        "start": "2027-04-12T11:00",
+        "end": "2027-04-12T12:00"
+       }
+      ]
+     }
+    }
+   ],
+   "inputHash": "04eaf9c22dff754b30cfe6de16de83afb54717fa96b7e7af7fdbee24f8e8c811",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T09:31:03+01:00",
+   "changedAt": "2027-01-01T09:31:03+01:00",
+   "read": {
+    "whole": "2027-01-01T09:31:03+01:00",
+    "until": "2028-01-01",
+    "excerpt": "2e1ce55c63b102db",
+    "lines": "eC1RufwB7KFTa8zG-FdM3b7v4E0kxSnKknuy4Jdcupa8zG-F4Jdcupa8zG-FyRWR9j2zaJrXq8r8gtkTWILTMPslkSMYylSAldzo4-9S52Jc-44g_CWpRMjBliVoN8PMoAw6aXIxUca1g9kOz8VcPlLd1BvVBjLfBAuFpwBQVlhWP5-44g_CaJkhc7ezT93DHnnLsUT-VpKTG6nWm1z8VcPlTIAbR6BjLfBAQKeKBf-44g_CEphGNzxjaFP1o5UNjxiibayY_S1D8_fWLFLe7L7fh9BjLfBAuFpwBQVlhWP5-44g_CaJkhc75zQO9mHnnLsUT-VpKTG6nWm1z8VcPlCkRlW9BjLfBAdhOR5O-44g_C55JwR9GdPb-5jWlQrzvjP0fCNqcaqMz8VcPl2u2lUcBjLfBAEXg7tlGtW9_y-44g_CaJkhc73wBbVuPMoAw6iibayYK8dERbz8VcPl3f32eRBjLfBAobfNrnIU5wcu-44g_CaJkhc7tOIdhfPMoAw6iibayY_1Miu8z8VcPlvzuhTRBjLfBAmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
+    "days": "20,31,41,52,62,73,84",
+    "at": [
+     "17-27",
+     "28-38",
+     "49-59",
+     "39-48",
+     "60-69"
+    ],
+    "other": {
+     "ab-3": "70-91"
+    },
+    "details": {
+     "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/gemeinsam-unterwegs-mit-kindern-natur-und-stadt-erkunden/kurs/Spielgruppe-im-Suedpark/271-2713": "b_Gcfb_J",
+     "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/gemeinsam-unterwegs-mit-kindern-natur-und-stadt-erkunden/kurs/Die-Gummistiefelbande-im-Wildpark/271-2711": "4kpUcKM-",
+     "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/gemeinsam-unterwegs-mit-kindern-natur-und-stadt-erkunden/kurs/Familienbrunch/271-P801": "G-1QWC12",
+     "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/gemeinsam-unterwegs-mit-kindern-natur-und-stadt-erkunden/kurs/Die-Gummistiefelbande-im-Wildpark/271-2712": "YgAnLkY1",
+     "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/gemeinsam-unterwegs-mit-kindern-natur-und-stadt-erkunden/kurs/Mit-Kinderwagen-die-Stadt-entdecken/271-1600": "TjAiX92G",
+     "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/gemeinsam-unterwegs-mit-kindern-natur-und-stadt-erkunden/kurs/Natur-erleben-und-entdecken/271-2726": "_paSNL6n",
+     "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/gemeinsam-unterwegs-mit-kindern-natur-und-stadt-erkunden/kurs/Waldwunder-fuer-Gross-Eltern-und-Kinder-ab-3-Jahren/271-2778": "Wnt8eFel"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  },
+  "seite:https://www.efa-duesseldorf.de/kurse/alltag-gestalten/alleine-erziehen": {
+   "events": [
+    {
+     "providerId": "efa-duesseldorf",
+     "venueId": "efa-duesseldorf-borsigstr",
+     "title": "Generationen verbinden - Jung und Alt gemeinsam",
+     "summary": "Offener Treff im Stadtteil Oberbilk, bei dem junge Familien und ältere Menschen bei Kaffee, Gesprächen und kleinen Aktivitäten ins Gespräch kommen. Ohne Verpflichtung.",
+     "category": "treffs-cafes",
+     "topics": [
+      "elterntreff"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "0,00 €",
+     "url": "https://www.efa-duesseldorf.de/kurse/alltag-gestalten/alleine-erziehen/kurs/Generationen-verbinden-Jung-und-Alt-gemeinsam/263-O206",
+     "sourceUrl": "https://www.efa-duesseldorf.de/kurse/alltag-gestalten/alleine-erziehen",
+     "availability": {
+      "status": "frei",
+      "note": "buchbar über den Warenkorb"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-08-27T10:00",
+        "end": "2026-08-27T11:30"
+       },
+       {
+        "start": "2026-10-30T15:00",
+        "end": "2026-10-30T17:15"
+       },
+       {
+        "start": "2026-11-27T15:00",
+        "end": "2026-11-27T17:15"
+       },
+       {
+        "start": "2026-12-18T15:00",
+        "end": "2026-12-18T17:15"
+       },
+       {
+        "start": "2027-01-29T15:00",
+        "end": "2027-01-29T17:15"
+       },
+       {
+        "start": "2027-02-26T15:00",
+        "end": "2027-02-26T17:15"
+       },
+       {
+        "start": "2027-03-19T15:00",
+        "end": "2027-03-19T17:15"
+       },
+       {
+        "start": "2027-04-23T15:00",
+        "end": "2027-04-23T17:15"
+       },
+       {
+        "start": "2027-06-25T15:00",
+        "end": "2027-06-25T17:15"
+       },
+       {
+        "start": "2027-09-24T15:00",
+        "end": "2027-09-24T17:15"
+       },
+       {
+        "start": "2027-10-29T15:00",
+        "end": "2027-10-29T17:15"
+       },
+       {
+        "start": "2027-11-26T15:00",
+        "end": "2027-11-26T17:15"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "efa-duesseldorf",
+     "venueId": "efa-duesseldorf-collenbachstr",
+     "title": "Montagscafé Pempelfort für Eltern und Kinder",
+     "summary": "Wöchentliches Café in Pempelfort: Eltern tauschen sich aus, Kinder spielen auf dem Spielteppich und im Nebenraum. Ein Müsli-Buffet gehört dazu.",
+     "category": "treffs-cafes",
+     "topics": [
+      "elterncafe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "0,00 € Entgelt, Müsli-Umlage 2 €",
+     "url": "https://www.efa-duesseldorf.de/kurse/alltag-gestalten/alleine-erziehen/kurs/Montagscaf-in-Pempelfort-fuer-Eltern-und-Kinder/271-P106",
+     "sourceUrl": "https://www.efa-duesseldorf.de/kurse/alltag-gestalten/alleine-erziehen",
+     "availability": {
+      "status": "frei",
+      "note": "buchbar über den Warenkorb"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-11T10:00",
+        "end": "2027-01-11T12:00"
+       },
+       {
+        "start": "2027-01-18T10:00",
+        "end": "2027-01-18T12:00"
+       },
+       {
+        "start": "2027-01-25T10:00",
+        "end": "2027-01-25T12:00"
+       },
+       {
+        "start": "2027-02-01T10:00",
+        "end": "2027-02-01T12:00"
+       },
+       {
+        "start": "2027-02-15T10:00",
+        "end": "2027-02-15T12:00"
+       },
+       {
+        "start": "2027-02-22T10:00",
+        "end": "2027-02-22T12:00"
+       },
+       {
+        "start": "2027-03-01T10:00",
+        "end": "2027-03-01T12:00"
+       },
+       {
+        "start": "2027-03-08T10:00",
+        "end": "2027-03-08T12:00"
+       },
+       {
+        "start": "2027-03-15T10:00",
+        "end": "2027-03-15T12:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "efa-duesseldorf",
+     "venueId": "efa-duesseldorf-collenbachstr",
+     "title": "Das Frühstückscafé Pempelfort für Eltern und Kinder",
+     "summary": "Gemeinsames Frühstück in Pempelfort für Eltern mit ihren Kindern; danach spielen die Kinder im Café und im Nebenraum.",
+     "category": "treffs-cafes",
+     "topics": [
+      "elterncafe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "0,00 € Entgelt, Frühstücks-Umlage 4,50 €",
+     "url": "https://www.efa-duesseldorf.de/kurse/alltag-gestalten/alleine-erziehen/kurs/Das-Fruehstueckscaf-in-Pempelfort-fuer-Eltern-und-Kinder/271-P105",
+     "sourceUrl": "https://www.efa-duesseldorf.de/kurse/alltag-gestalten/alleine-erziehen",
+     "availability": {
+      "status": "frei",
+      "note": "buchbar über den Warenkorb"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "10:00",
+      "end": "12:00",
+      "from": "2027-01-13",
+      "until": "2027-03-17"
+     }
+    },
+    {
+     "providerId": "efa-duesseldorf",
+     "venueId": "efa-duesseldorf-collenbachstr",
+     "title": "Café-Treff am Donnerstag für Väter mit Kindern",
+     "summary": "Treff für Väter mit ihren Kindern in Pempelfort: Austausch bei Kaffee, während die Kinder im Café und im Nebenraum spielen. Eine Kursleitung steht für Fragen bereit.",
+     "category": "treffs-cafes",
+     "topics": [
+      "elterncafe",
+      "vaeter"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "0,00 €",
+     "url": "https://www.efa-duesseldorf.de/kurse/alltag-gestalten/alleine-erziehen/kurs/Caf-Treff-am-Donnerstag-fuer-Vaeter/271-P107",
+     "sourceUrl": "https://www.efa-duesseldorf.de/kurse/alltag-gestalten/alleine-erziehen",
+     "availability": {
+      "status": "frei",
+      "note": "buchbar über den Warenkorb"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "09:45",
+      "end": "12:15",
+      "from": "2027-01-28",
+      "until": "2027-03-11",
+      "count": 7,
+      "skipHolidays": false
+     }
+    }
+   ],
+   "inputHash": "798d02da2aedd5f9fc8936882338aa9ffe2f19c933b4782d71def808d726495a",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T09:31:03+01:00",
+   "changedAt": "2027-01-01T09:31:03+01:00",
+   "read": {
+    "whole": "2027-01-01T09:31:03+01:00",
+    "until": "2028-01-01",
+    "excerpt": "c3e542dac8dc1855",
+    "lines": "emxppxwB7KFT_Q9S1cdM3b7v4E0kxSnKknuy7nN1KY_Q9S1c7nN1KY_Q9S1cyRWR9j2zaJrXq8r8gtkTWILTMPslkSMYylSA9CF5WY-44g_CWpRMjB5cCF05HnnLsUFUCTGjTdh40Iz8VcPlVi2S7YBjLfBAVY6NOL-44g_C55JwR9etdE2cPMoAw64HQMGx_S1D8_z8VcPlOiqLhjBjLfBAg8Svlhd_vgGj-44g_CPSqbxptGKjskQQmvxviibayY_S1D8_z8VcPl7G77T7BjLfBA_nOHrq-44g_C9tMBMpAjHyEoPMoAw6n3tv3A_S1D8_z8VcPltnmwkJBjLfBAAROSEUOL2bcshiNa6B-44g_CEphGNzxjaFP11R1-n4bf_tATL2Ijd2z8VcPlI6mguzBjLfBAbdW3-W-BLsSl-44g_CWpRMjBjU8jWyJDTl8f_6zMVyJqn8lHfWLFLeOoVgNiBjLfBAuns0-MOL2bcs0-3LBahXQFdL-44g_CEphGNzSRZVIcPMoAw6VuCj0J_S1D8_z8VcPlfo5-lRBjLfBAQB-upz-44g_CWZQzAip4jOEXAy4hszvjP0fC_S1D8_z8VcPlsUZ0UIBjLfBAbdW3-WTU8Myx-44g_CWpRMjBmWsuf7JDTl8f_6zMVyJqn8lHz8VcPlQkvPXSBjLfBApsu9zi-44g_CPSqbxp8OpSmPbTDqEqT-VpKTL2Ijd2z8VcPlwID89VBjLfBAmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
+    "days": "19,29,40,50,62,73,83,86,94,96,107,117",
+    "at": [
+     "17-26",
+     "27-36",
+     "48-57",
+     "94-103"
+    ],
+    "other": {
+     "ab-3": "70-80,104-114",
+     "ohne-kind": "37-47,58-69,81-93,115-124"
+    },
+    "details": {
+     "https://www.efa-duesseldorf.de/kurse/alltag-gestalten/alleine-erziehen/kurs/Generationen-verbinden-Jung-und-Alt-gemeinsam/263-O206": "Rdv_BBZc",
+     "https://www.efa-duesseldorf.de/kurse/alltag-gestalten/alleine-erziehen/kurs/Montagscaf-in-Pempelfort-fuer-Eltern-und-Kinder/271-P106": "RUf-T-xp",
+     "https://www.efa-duesseldorf.de/kurse/alltag-gestalten/alleine-erziehen/kurs/Elterngespraeche-im-Stadtteil/271-P306": "ixPwZ3ni",
+     "https://www.efa-duesseldorf.de/kurse/alltag-gestalten/alleine-erziehen/kurs/Das-Fruehstueckscaf-in-Pempelfort-fuer-Eltern-und-Kinder/271-P105": "9kOJVk2m",
+     "https://www.efa-duesseldorf.de/kurse/alltag-gestalten/alleine-erziehen/kurs/Offener-Treff-fuer-alleinerziehende-Muetter-und-Vaeter/271-8805": "jhQBkBXb",
+     "https://www.efa-duesseldorf.de/kurse/alltag-gestalten/alleine-erziehen/kurs/Wochenende-auf-dem-Ponyhof-fuer-Alleinerziehende/271-8850": "eQEWxdhk",
+     "https://www.efa-duesseldorf.de/kurse/alltag-gestalten/alleine-erziehen/kurs/Offener-Treff-fuer-alleinerziehende-Muetter-und-Vaeter/271-8800": "ue7d2Y2X",
+     "https://www.efa-duesseldorf.de/kurse/alltag-gestalten/alleine-erziehen/kurs/Caf-Treff-am-Donnerstag-fuer-Vaeter/271-P107": "-8QmljBP",
+     "https://www.efa-duesseldorf.de/kurse/alltag-gestalten/alleine-erziehen/kurs/Wochenende-auf-dem-Ponyhof-fuer-Alleinerziehende/271-8851": "Frd9zVVE",
+     "https://www.efa-duesseldorf.de/kurse/alltag-gestalten/alleine-erziehen/kurs/FiW-Familie-im-Wandel-Start-in-die-Betreuung/272-4380": "7zJS6nDK"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
   }
  },
  "places": [
@@ -8511,6 +10480,58 @@
    },
    "since": "2026-12-28",
    "foundOn": "2026-12-28"
+  },
+  {
+   "id": "efa-duesseldorf-fuerstenberger-strasse-16",
+   "name": "Ernst-Lange-Haus",
+   "address": "Fürstenberger Straße 16, 40599 Düsseldorf",
+   "district": "Hassels",
+   "geo": {
+    "lat": 51.1826221,
+    "lon": 6.8636052
+   },
+   "since": "2027-01-01",
+   "foundOn": "2027-01-01"
+  },
+  {
+   "id": "efa-duesseldorf-sonnenstrasse-105",
+   "name": "Sonnenpark",
+   "address": "Sonnenstraße 105, 40227 Düsseldorf",
+   "district": "Oberbilk",
+   "geo": {
+    "lat": 51.2116683,
+    "lon": 6.8034998
+   },
+   "since": "2027-01-01",
+   "foundOn": "2027-01-01"
+  },
+  {
+   "id": "efa-duesseldorf-velberter-strasse-26",
+   "name": "Städt. Familienzentrum",
+   "address": "Velberter Straße 26, 40227 Düsseldorf",
+   "district": "Oberbilk",
+   "geo": {
+    "lat": 51.2177323,
+    "lon": 6.7989991
+   },
+   "since": "2027-01-01",
+   "foundOn": "2027-01-01"
+  },
+  {
+   "id": "efa-duesseldorf-dresdener-strasse-61",
+   "name": "Ev. Familienzentrum",
+   "address": "Dresdener Straße 61, Garath",
+   "since": "2027-01-01",
+   "reason": "kein-treffer",
+   "lastTry": "2027-01-01"
+  },
+  {
+   "id": "efa-duesseldorf-hofladen-suedpark",
+   "name": "Hofladen Südpark",
+   "address": "Hofladen Südpark",
+   "since": "2027-01-01",
+   "reason": "kein-treffer",
+   "lastTry": "2027-01-01"
   }
  ],
  "added": {
@@ -8619,6 +10640,46 @@
     "on": "2027-01-01",
     "text": "6rSGhlQrf-qB"
    }
+  },
+  "c9kxv1vo": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "144h70Sb4Skp"
+   }
+  },
+  "flyw5p0p": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "xs9MqvNrsvEe"
+   }
+  },
+  "8yajski9": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "28Lccb06qKls"
+   }
+  },
+  "ru0zy0yf": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "0_zS1JfdVBXE"
+   }
+  },
+  "yol452j9": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "0_zS1JfdVBXE"
+   }
+  },
+  "abvyjfvh": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "y_HFTO7PJM7T"
+   }
   }
+ },
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "nirgends"
  }
 }

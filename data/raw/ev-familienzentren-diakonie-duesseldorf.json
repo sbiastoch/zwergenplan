@@ -1,0 +1,260 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-holthausen/veranstaltungen-fz-holthausen": {
+   "events": [
+    {
+     "providerId": "ev-familienzentren-diakonie-duesseldorf",
+     "venueId": "ev-familienzentren-diakonie-duesseldorf",
+     "title": "Selbstorganisierte Eltern-Baby-Gruppe (Babys im 1. Lebensjahr)",
+     "summary": "Eltern treffen sich mit ihren Babys zum Spielen, Singen und Erkunden und tauschen sich über den Alltag mit Baby aus. Die Gruppe wird von den Eltern selbst organisiert.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "eltern-kind-gruppe",
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenfrei",
+     "url": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-holthausen/veranstaltungen-fz-holthausen/selbstorganisierte-eltern-baby-gruppe",
+     "sourceUrl": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-holthausen/veranstaltungen-fz-holthausen",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 11
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung telefonisch bei der Ansprechperson Eva El-Ali"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "09:30",
+      "end": "10:30",
+      "from": "2027-01-05"
+     }
+    },
+    {
+     "providerId": "ev-familienzentren-diakonie-duesseldorf",
+     "venueId": "ev-familienzentren-diakonie-duesseldorf",
+     "title": "Selbstorganisierte Eltern-Kind-Gruppe (Kinder im 2. Lebensjahr)",
+     "summary": "Eltern treffen sich mit ihren Kleinkindern zum Spielen, Singen und Erkunden und tauschen sich über Herausforderungen und Meilensteine aus. Die Gruppe wird von den Eltern selbst organisiert.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "eltern-kind-gruppe",
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenfrei",
+     "url": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-holthausen/veranstaltungen-fz-holthausen/selbstorganisierte-eltern-kind-gruppe",
+     "sourceUrl": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-holthausen/veranstaltungen-fz-holthausen",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 23
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung telefonisch bei der Ansprechperson Eva El-Ali"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "16:00",
+      "end": "17:00",
+      "from": "2027-01-07"
+     }
+    }
+   ],
+   "inputHash": "87445c7ff82c0e2a1a6dc6727ef42342c7693175167133fd67a125c1f61ab8a0",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T09:31:03+01:00",
+   "changedAt": "2027-01-01T09:31:03+01:00",
+   "read": {
+    "whole": "2027-01-01T09:31:03+01:00",
+    "until": "2028-01-01",
+    "excerpt": "c2344dd08a63d2a8",
+    "lines": "yoBH4FwB7KFToWxBrYjX8n05pPKSLiuTQ3_vjWul0N2Vnuk8PbZfjCA1IMpIsB1pgyjX5gBncfjWqxE1AiAUOc09Mm4XjrjC-OTGLeOc09MmHXoVzuVW2D3cOc09Mm40j-eDZ5PBmepLHac7Oc09MmHw43dVIStvPqgEQxveOc09MmeZ91fTUX9H2EKfZuNSOc09MmgtdgIvuucNWkOc09MmMl7s-dnGG3HdetHAiAMSwh2K",
+    "days": "31",
+    "at": [
+     "26-28",
+     "30-32"
+    ],
+    "other": {
+     "ab-3": "13-14,16-17",
+     "fremd": "19-20,22-24",
+     "ohne-termin": "34-36"
+    },
+    "details": {
+     "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-holthausen/veranstaltungen-fz-holthausen/eltern-kochen-mit-ihren-kindern-fuer-kinder-von-3-6-jahren": "0cnO9b4p",
+     "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-holthausen/veranstaltungen-fz-holthausen/forscherworkshop-weltraum-fuer-eltern-und-kinder-ab-4-jahren": "kdDoOeqU",
+     "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-holthausen/veranstaltungen-fz-holthausen/englische-spielgruppe-1-3-jahre-fuer-eltern-mit-ihren-kindern-1-2027": "qSD-ZSXu",
+     "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-holthausen/veranstaltungen-fz-holthausen/singen-spielen-kreativ-sein": "ghFk4cXN",
+     "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-holthausen/veranstaltungen-fz-holthausen/selbstorganisierte-eltern-baby-gruppe": "Xs-GxXix",
+     "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-holthausen/veranstaltungen-fz-holthausen/selbstorganisierte-eltern-kind-gruppe": "q02iJ0Hd",
+     "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-holthausen/veranstaltungen-fz-holthausen/elterncafe": "47DEQpj8"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  },
+  "seite:https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-niederrheinstrasse/veranstaltungen-fz-niederrheinstrasse": {
+   "events": [
+    {
+     "providerId": "ev-familienzentren-diakonie-duesseldorf",
+     "venueId": "ev-familienzentren-diakonie-duesseldorf-niederrheinstrasse",
+     "title": "Eltern-Kind-Turnen (1–3 Jahre)",
+     "summary": "Spielerisches Turnen an Bewegungsbaustellen, das die motorische Entwicklung unterstützt. Eltern machen gemeinsam mit ihrem Kind mit.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenfrei",
+     "url": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-niederrheinstrasse/veranstaltungen-fz-niederrheinstrasse/eltern-kind-turnen",
+     "sourceUrl": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-niederrheinstrasse/veranstaltungen-fz-niederrheinstrasse",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung nur telefonisch beim Familienzentrum"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "15:00",
+      "end": "15:45",
+      "from": "2027-01-04"
+     }
+    }
+   ],
+   "inputHash": "9674cf3f61fa16c6f4504e3efa5991108aa81f3869d5af2274c610c22d3b8e0f",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T09:31:03+01:00",
+   "changedAt": "2027-01-01T09:31:03+01:00",
+   "read": {
+    "whole": "2027-01-01T09:31:03+01:00",
+    "until": "2028-01-01",
+    "excerpt": "7aeb01726be55e7b",
+    "lines": "JdOmbPwB7KFTlTuCGajX8n05pPKSLiuTQ3_vjWul0N2Vnuk8PbZfjCA1IMpI5-RISxjX5gBnT6aH7fFBZ8nbOc09Mm4rSv1VKiuamKOc09MmzIE6-GfV56cEOc09MmMl7s-dnGG3HdetHAiAMSwh2K",
+    "at": [
+     "13-14"
+    ],
+    "other": {
+     "ab-3": "19-20",
+     "fremd": "16-17"
+    },
+    "details": {
+     "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-niederrheinstrasse/veranstaltungen-fz-niederrheinstrasse/eltern-kind-turnen": "_Qcmk19y",
+     "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-niederrheinstrasse/veranstaltungen-fz-niederrheinstrasse/holzwerken-vogel-futterhaus-fuer-gross-eltern-und-kinder-von-3-bis-6-jahren": "GomVID9n"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  },
+  "seite:https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-hellerhof/veranstaltungen-fz-hellerhof": {
+   "events": [
+    {
+     "providerId": "ev-familienzentren-diakonie-duesseldorf",
+     "venueId": "ev-familienzentren-diakonie-duesseldorf-dresdener-strasse",
+     "title": "Musikwerkstatt für Minis (1,5–3 Jahre)",
+     "summary": "Eltern und Kinder musizieren gemeinsam und entdecken mit einem Pädagogen der Musikschule Musik und Instrumente. Einmaliger Termin.",
+     "category": "musik",
+     "topics": [
+      "musik"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenfrei",
+     "url": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-hellerhof/veranstaltungen-fz-hellerhof/musikwerkstatt-fuer-minis",
+     "sourceUrl": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-hellerhof/veranstaltungen-fz-hellerhof",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung telefonisch oder per E-Mail bei der Kita-Leitung"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-25T16:00",
+        "end": "2027-01-25T17:00"
+       }
+      ]
+     }
+    }
+   ],
+   "inputHash": "60d67538d867135ad46fea5af7e1691372654e2b0421e46e542d906bdd3e8fea",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T09:31:03+01:00",
+   "changedAt": "2027-01-01T09:31:03+01:00",
+   "read": {
+    "whole": "2027-01-01T09:31:03+01:00",
+    "until": "2028-01-01",
+    "excerpt": "0dad83dfbca75b0b",
+    "lines": "PK6WRPwB7KFTocbubHjX8n05pPKSLiuTQ3_vjWul0N2Vnuk8PbZfjCA1IMpIvnj9bejX5gBnbrqTFjIsx9OoOc09MmT4uFkVsJbaDAOc09MmG28er6d6BOWwOc09MmqFgd9p8uOvY6Oc09Mm8hOTHhMnXZCmOc09Mm_De6c2ord7k8Oc09MmMl7s-dnGG3HdetHAiAMSwh2K",
+    "at": [
+     "13-15"
+    ],
+    "other": {
+     "ab-3": "16-18,22-24",
+     "fremd": "19-21",
+     "ohne-termin": "25-30"
+    },
+    "details": {
+     "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-hellerhof/veranstaltungen-fz-hellerhof/musikwerkstatt-fuer-minis": "YvsL9s8S",
+     "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-hellerhof/veranstaltungen-fz-hellerhof/musikwerkstatt-fuer-maxis": "gR6w_CF1",
+     "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-hellerhof/veranstaltungen-fz-hellerhof/farbenzauber-und-klangreise-fuer-eltern-und-kinder-ab-2-jahren": "micp5kCe",
+     "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-hellerhof/veranstaltungen-fz-hellerhof/filzen-hasen-als-eierwaermer": "r3E7V6Br",
+     "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-hellerhof/veranstaltungen-fz-hellerhof/come-together-elterncafe-und-elternfruehstueck": "47DEQpj8",
+     "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-hellerhof/veranstaltungen-fz-hellerhof/kinderbuecherei": "47DEQpj8"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ },
+ "asked": {
+  "2j5cxjnb": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "JMNlGL3fhYU3"
+   }
+  },
+  "tgk1s05s": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "va0fYqG0AYow"
+   }
+  },
+  "ywingq50": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "OwiIb_1bm4-7"
+   }
+  },
+  "2t9rh5ox": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "OwiIb_1bm4-7"
+   }
+  }
+ }
+}

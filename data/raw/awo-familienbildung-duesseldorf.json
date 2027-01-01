@@ -1181,14 +1181,15 @@
      }
     }
    ],
-   "inputHash": "52c6669ee28e677ed842d8bcc5baf5ff29f613801179d64c8b53b043de16b66b",
+   "inputHash": "8940887d06576892bb1abf942d38b50d68a2529add9195cfce56c212e224510d",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T03:02:19+01:00",
-   "changedAt": "2026-12-30T09:47:04+01:00",
+   "checkedAt": "2027-01-01T09:31:03+01:00",
+   "changedAt": "2027-01-01T09:31:03+01:00",
    "read": {
-    "whole": "2026-12-30T09:47:04+01:00",
-    "excerpt": "1cc0dc9aae41ed57",
+    "whole": "2027-01-01T09:31:03+01:00",
+    "until": "2028-01-01",
+    "excerpt": "3a2c4ddd37eb331b",
     "lines": "86HGqVwB7KFTDOk7yuGWizsly-XP33ZNQrk0y-XP331uA_GmyRWR9j5-E9cUSHT60i0nKkGrETkNUerZzdtd29dBHqi3LJ7ucHRNguvS-cozkg5BPHfOANk602a-hQ2JZPN7CjVdroRZid5JqxZIc1JgG1ztMzuivqU_oWQ72JZPN7-IWSFKRZid5JqxZIc1JgG1zt6wkRsX7yaakqTwNibwdsPeiwRZid5JqxZIc1JgG1zt02hLXYIr3eJO2JZPN7CjVdroRZid5JqxZIc1JgG1ztbgwhLAIr3eJO2JZPN7CjVdroRZid5JqxZIc1JgG1ztUyfS8MIr3eJO2JZPN7CjVdroRZid5JqxZIc1JgG1zt-enppAACFeZD2JZPN7CjVdroRZid5JqxZIc1JgG1zt4WNRCAACFeZD2JZPN7CjVdroRZid5JqxZIc1JgG1ztvpGEGvACFeZD2JZPN7-IWSFKRZid5JqxZIc1JgG1ztvpGEGvACFeZD2JZPN7-IWSFKRZid5JqxZIc1JgG1ztSF4JB_KI1Pwtd7acZF-IWSFKRZid5JCVrDAhRgPJh4KI1PwtLdh4vK-IWSFKRZid5JqxZIc1JgG1ztRgPJh4KI1PwtLdh4vKdsPeiwRZid5JqxZIc1JgG1zty63zAGKI1PwtLdh4vKdsPeiwRZid5JCVrDAhFoWcoX20feu_2JZPN7-IWSFKRZid5JqxZIc1JgG1zt6wkRsXd_lOwvLdh4vKdsPeiwRZid5JqxZIc1JgG1zt2IBwzHd_lOwvLdh4vKCjVdroRZid5JqxZIc1JgG1ztGDcO6ed_lOwvLdh4vK-IWSFKRZid5JqxZIc1JgG1ztvd8dMX-jpVFbj7_aua-IWSFKRZid5JCVrDAhHBwHW6vom0iDLdh4vKdsPeiwRZid5JqxZIc1JgG1ztMzuivqvom0iD2JZPN7-IWSFKRZid5JqxZIc1JgG1ztmxJAVxcFnTehj7_aua-IWSFKRZid5JCVrDAhMzuivq2sFRBK2JZPN7-IWSFKRZid5JqxZIc1JgG1zt8ZqCGpvkwKUdYjjrsM-IWSFKRZid5JCVrDAhMzuivqPa4vjM2JZPN7-IWSFKRZid5JqxZIc1JgG1ztKRhz4x",
     "at": [
      "20-26",
@@ -1200,9 +1201,9 @@
      "69-75",
      "76-82",
      "83-89",
-     "90-96",
-     "96-108",
-     "96-108",
+     "90-95",
+     "96-109",
+     "96-109",
      "110-115",
      "116-122",
      "123-129",
@@ -1244,7 +1245,7 @@
      "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TP-2413-03&kursname=Wald-und%20Pilzwanderung&cHash=28cc26656a5476daeaeca9de6f58b12c": "N-_KVW4A"
     }
    },
-   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
   },
   "seite:https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=27&katname=Angebote%20fuer%20Eltern%20mit%20Kleinkindern%20Vorschul-%20und%20Grundschulkinder&katvaterid=48&cHash=ef508af5b15db1beb5fc426630b7d2ac": {
    "events": [
@@ -1439,16 +1440,29 @@
       "note": "Ampel: wenig Teilnehmer; Anmeldung vor dem ersten Besuch (Warenkorb oder Direktbuchung)"
      },
      "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "TH"
-      ],
-      "start": "15:30",
-      "end": "17:45",
-      "from": "2027-01-14",
-      "until": "2027-03-18",
-      "count": 10,
-      "skipHolidays": false
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-14T15:30",
+        "end": "2027-01-14T17:45"
+       },
+       {
+        "start": "2027-01-21T15:30",
+        "end": "2027-01-21T17:45"
+       },
+       {
+        "start": "2027-01-28T15:30",
+        "end": "2027-01-28T17:45"
+       },
+       {
+        "start": "2027-02-04T15:30",
+        "end": "2027-02-04T17:45"
+       },
+       {
+        "start": "2027-02-11T15:30",
+        "end": "2027-02-11T17:45"
+       }
+      ]
      }
     },
     {
@@ -1547,7 +1561,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Ampel: wenig Teilnehmer"
+      "note": "Ampel: wenig Teilnehmer; Anmeldung nur über das Familienzentrum Sternschnuppe, nicht online"
      },
      "schedule": {
       "kind": "dates",
@@ -2038,7 +2052,7 @@
      "providerId": "awo-familienbildung-duesseldorf",
      "venueId": "awo-familienbildung-duesseldorf",
      "title": "Musikbabys (4 Mon.–2 J.), Derendorf, mittwochs 9 Uhr",
-     "summary": "Babys und Kleinkinder erleben gemeinsam mit Gleichaltrigen und Eltern Ton, Klang und Rhythmus und probieren einfache Instrumente aus. Einstieg erst nach Vorrang der Vorgängergruppe.",
+     "summary": "Babys und Kleinkinder erleben gemeinsam mit Gleichaltrigen und Eltern Ton, Klang und Rhythmus und probieren einfache Instrumente aus.",
      "category": "musik",
      "topics": [
       "musik",
@@ -2056,7 +2070,7 @@
      },
      "availability": {
       "status": "warteliste",
-      "note": "Auf Warteliste; Online-Anmeldung noch nicht freigegeben"
+      "note": "Auf Warteliste; Anmeldung über Warenkorb oder Direktbuchung"
      },
      "schedule": {
       "kind": "weekly",
@@ -2539,14 +2553,15 @@
      }
     }
    ],
-   "inputHash": "e8c966365d1fac5238a18cc7d1615f9839e923bac022c73f9f1b86e5ecce53de",
+   "inputHash": "37add994f7c447ef2cfda98fc50e298326c44b7f769d32f7a787b60b1e06c7bd",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T03:02:19+01:00",
-   "changedAt": "2026-12-30T09:47:04+01:00",
+   "checkedAt": "2027-01-01T09:31:03+01:00",
+   "changedAt": "2027-01-01T09:31:03+01:00",
    "read": {
-    "whole": "2026-12-30T09:47:04+01:00",
-    "excerpt": "815d41c6a3f2849c",
+    "whole": "2027-01-01T09:31:03+01:00",
+    "until": "2028-01-01",
+    "excerpt": "9ae3e0a27a066d46",
     "lines": "B-IAi7wB7KFTDOk7yuGWizsly-XP33ZNQrk0y-XP33SW6QgIyRWR9j5xQ9oMJqgNp0ZoMW7A26-h6t5_-egu5yaE8GzT3yZ-2LAur-0xDhS9RL2ofPRoDEJ-5ouWPCi3LJ7ucHRNguvS-cozkg5BPHSzHLqCAEsolaKqG1g2-IWSFKRZid5JCVrDAhN1Vz79AEsolaLdh4vK-IWSFKRZid5JCVrDAh2f1FPx7yaakqKqG1g2-IWSFKRZid5JCVrDAhSTNJF57yaakqTwNibw-IWSFKRZid5JqxZIc1JgG1ztM9f_HiIr3eJOLdh4vK-IWSFKRZid5JCVrDAhSt_wdxIr3eJOLdh4vKBCoM7xRZid5JCVrDAhBkS6K6Ir3eJO2JZPN7dsPeiwRZid5JqxZIc1JgG1ztaIthgsACFeZDKqG1g2-IWSFKRZid5JqxZIc1JgG1ztQARwS_ACFeZDTwNibw-IWSFKRZid5JqxZIc1JgG1ztvpGEGvACFeZD2JZPN7-IWSFKRZid5JqxZIc1JgG1ztvpGEGvACFeZD2JZPN7-IWSFKRZid5JqxZIc1JgG1ztSF4JB_KI1Pwtd7acZF-IWSFKRZid5JCVrDAhSF4JB_KI1PwtTwNibwCjVdroRZid5JqxZIc1JgG1ztRgPJh4KI1PwtLdh4vK-IWSFKRZid5JqxZIc1JgG1ztRgPJh4KI1PwtLdh4vKdsPeiwRZid5JqxZIc1JgG1zty63zAGKI1PwtLdh4vKdsPeiwRZid5JCVrDAhlaUMGTKI1PwtLdh4vKdsPeiwRZid5JqxZIc1JgG1ztbJFRs920feu_TwNibwdsPeiwRZid5JqxZIc1JgG1zt5pfqHv20feu_Ldh4vKBCoM7xRZid5JqxZIc1JgG1ztP_O_ON20feu_Ldh4vKBCoM7xRZid5JCVrDAha9nQzUd_lOwvKqG1g2-IWSFKRZid5JCVrDAh-6Dgnld_lOwvYjjrsM-IWSFKRZid5JCVrDAhlCyzYXd_lOwvYjjrsM-IWSFKRZid5JCVrDAhSF4JB_d_lOwvTwNibwBCoM7xRZid5JqxZIc1JgG1zt2IBwzHd_lOwvLdh4vKCjVdroRZid5JqxZIc1JgG1ztGDcO6ed_lOwvLdh4vK-IWSFKRZid5JqxZIc1JgG1ztwuQ2dfd_lOwvLdh4vK-IWSFKRZid5JCVrDAhgHCNeGd_lOwvLdh4vK-IWSFKRZid5JCVrDAhTModb9d_lOwvLdh4vK-IWSFKRZid5JCVrDAhTModb9d_lOwvLdh4vK-IWSFKRZid5JCVrDAhTModb9-jpVFbYjjrsM-IWSFKRZid5JCVrDAhTModb9-jpVFbYjjrsM-IWSFKRZid5JCVrDAhvd8dMX-jpVFbj7_aua-IWSFKRZid5JCVrDAhlaUMGT-jpVFbLdh4vKBCoM7xRZid5JqxZIc1JgG1ztoBwlu_-jpVFbLdh4vK-IWSFKRZid5JqxZIc1JgG1zt_OD7bA-jpVFbLdh4vKBCoM7xRZid5JqxZIc1JgG1ztclbLhI-jpVFbLdh4vKCjVdroRZid5JqxZIc1JgG1ztjJNA6Cvom0iDTwNibwCjVdroRZid5JqxZIc1JgG1ztHBwHW6vom0iDLdh4vKdsPeiwRZid5JqxZIc1JgG1ztMQadxGvom0iDLdh4vK-IWSFKRZid5JCVrDAh26pFtEPx8RIseFAR_W-IWSFKRZid5JqxZIc1JgG1ztF8bJ1x9Z7lBheFAR_WdsPeiwRZid5JqxZIc1JgG1ztmxJAVxcFnTehj7_aua-IWSFKRZid5JCVrDAhOwvX1I1Bd5EeLdh4vK-IWSFKRZid5JCVrDAhXUHrtGtYLrP-TwNibw-IWSFKRZid5JCVrDAhiDmBF2pCB61FeFAR_W-IWSFKRZid5JqxZIc1JgG1ztyIDN2d_meCiTTwNibw-IWSFKRZid5JqxZIc1JgG1ztLtyqjPCzUVchLdh4vK-IWSFKRZid5JCVrDAhb0PVS7dPBe_N0bocsv-IWSFKRZid5JCVrDAhKRhz4x",
     "at": [
      "26-31",
@@ -2557,7 +2572,7 @@
      "84-90",
      "91-97",
      "98-103",
-     "104-109",
+     "104-110",
      "111-117",
      "118-124",
      "125-130",
@@ -2565,7 +2580,7 @@
      "138-144",
      "145-151",
      "158-163",
-     "176-181",
+     "176-182",
      "183-189",
      "190-196",
      "233-238",
@@ -2581,8 +2596,7 @@
      "333-338"
     ],
     "other": {
-     "ab-3": "32-43,51-62,152-157,164-175,197-232,246-252,287-293,307-312,319-332",
-     "ohne-kind": "339-344"
+     "ab-3": "32-43,51-62,152-157,164-175,197-232,246-252,287-293,307-312,319-332,339-344"
     },
     "details": {
      "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TZ-2400-09&kursname=AWO%20Mini-Caf&cHash=06d792def15dc1d1185998c8faf948c6": "BbVppw9l",
@@ -2636,7 +2650,402 @@
      "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=VU-8736-09&kursname=Fit%20fuer%20die%20Schule%20fuer%20Kinder%20in%20Holthausen&cHash=a8e2f6ad4f9b07e50b4405ca12655137": "MkKvukgL"
     }
    },
-   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  },
+  "seite:https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=86&katname=Schwimmen&katvaterid=48&cHash=f211ca2aa68af321b84817258e759566": {
+   "events": [
+    {
+     "providerId": "awo-familienbildung-duesseldorf",
+     "venueId": "awo-familienbildung-duesseldorf-lohbachweg-16",
+     "title": "Eltern-Kind-Schwimmen, Kinder 1–2 Jahre (Gerresheim, Sa 10:30)",
+     "summary": "Wassergewöhnung für Kleinkinder ab 1 Jahr mit Eltern: gemeinsames Entdecken und Spielen im Wasser. Eltern lernen sichere Griff- und Haltetechniken.",
+     "category": "wasser",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "104,50 EUR",
+     "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=86&knr=TU-6016-07&kursname=Eltern-Kind-Schwimmen%20Kinder%20von%201-2%20Jahren&cHash=d44fb78f35c4917b9c73bb41ddbd6703",
+     "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=86&katname=Schwimmen&katvaterid=48&cHash=f211ca2aa68af321b84817258e759566",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 24
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung möglich (Warenkorb oder Direktbuchung)"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-09T10:30",
+        "end": "2027-01-09T11:15"
+       },
+       {
+        "start": "2027-01-16T10:30",
+        "end": "2027-01-16T11:15"
+       },
+       {
+        "start": "2027-01-23T10:30",
+        "end": "2027-01-23T11:15"
+       },
+       {
+        "start": "2027-01-30T10:30",
+        "end": "2027-01-30T11:15"
+       },
+       {
+        "start": "2027-02-06T10:30",
+        "end": "2027-02-06T11:15"
+       },
+       {
+        "start": "2027-02-13T10:30",
+        "end": "2027-02-13T11:15"
+       },
+       {
+        "start": "2027-02-20T10:30",
+        "end": "2027-02-20T11:15"
+       },
+       {
+        "start": "2027-02-27T10:30",
+        "end": "2027-02-27T11:15"
+       },
+       {
+        "start": "2027-03-06T10:30",
+        "end": "2027-03-06T11:15"
+       },
+       {
+        "start": "2027-03-13T10:30",
+        "end": "2027-03-13T11:15"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "awo-familienbildung-duesseldorf",
+     "venueId": "awo-familienbildung-duesseldorf-lohbachweg-16",
+     "title": "Eltern-Kind-Schwimmen, Kinder 2–3 Jahre (Gerresheim, Sa 11:15)",
+     "summary": "Spielerisches Kennenlernen des Wassers mit Eltern: Spaß im Wasser und Förderung der Bewegung, Eltern unterstützen ihr Kind aktiv.",
+     "category": "wasser",
+     "topics": [
+      "kleinkindschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "104,50 EUR",
+     "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=86&knr=TU-6017-07&kursname=Eltern-Kind-Schwimmen%20Kinder%20von%202-3%20Jahren&cHash=00a927771dbf91053a463cdfe3de435d",
+     "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=86&katname=Schwimmen&katvaterid=48&cHash=f211ca2aa68af321b84817258e759566",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "wenige",
+      "note": "fast ausgebucht; Anmeldung telefonisch"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-09T11:15",
+        "end": "2027-01-09T12:00"
+       },
+       {
+        "start": "2027-01-16T11:15",
+        "end": "2027-01-16T12:00"
+       },
+       {
+        "start": "2027-01-23T11:15",
+        "end": "2027-01-23T12:00"
+       },
+       {
+        "start": "2027-01-30T11:15",
+        "end": "2027-01-30T12:00"
+       },
+       {
+        "start": "2027-02-06T11:15",
+        "end": "2027-02-06T12:00"
+       },
+       {
+        "start": "2027-02-13T11:15",
+        "end": "2027-02-13T12:00"
+       },
+       {
+        "start": "2027-02-20T11:15",
+        "end": "2027-02-20T12:00"
+       },
+       {
+        "start": "2027-02-27T11:15",
+        "end": "2027-02-27T12:00"
+       },
+       {
+        "start": "2027-03-06T11:15",
+        "end": "2027-03-06T12:00"
+       },
+       {
+        "start": "2027-03-13T11:15",
+        "end": "2027-03-13T12:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "awo-familienbildung-duesseldorf",
+     "venueId": "awo-familienbildung-duesseldorf-gotenstrasse-20",
+     "title": "Eltern-Kind-Schwimmen, Kinder 2–3 Jahre (Bilk, Sa 09:00)",
+     "summary": "Spielerisches Kennenlernen des Wassers mit Eltern: Spaß im Wasser und Förderung der Bewegung, Eltern unterstützen ihr Kind aktiv.",
+     "category": "wasser",
+     "topics": [
+      "kleinkindschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "104,50 EUR",
+     "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=86&knr=TU-6010-03&kursname=Eltern-Kind-Schwimmen%20Kinder%20von%202-3%20Jahren&cHash=4edff975385de66e0385eb3b75b4cb5b",
+     "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=86&katname=Schwimmen&katvaterid=48&cHash=f211ca2aa68af321b84817258e759566",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "Warteliste; Anmeldung telefonisch"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-09T09:00",
+        "end": "2027-01-09T09:45"
+       },
+       {
+        "start": "2027-01-16T09:00",
+        "end": "2027-01-16T09:45"
+       },
+       {
+        "start": "2027-01-23T09:00",
+        "end": "2027-01-23T09:45"
+       },
+       {
+        "start": "2027-01-30T09:00",
+        "end": "2027-01-30T09:45"
+       },
+       {
+        "start": "2027-02-06T09:00",
+        "end": "2027-02-06T09:45"
+       },
+       {
+        "start": "2027-02-13T09:00",
+        "end": "2027-02-13T09:45"
+       },
+       {
+        "start": "2027-02-20T09:00",
+        "end": "2027-02-20T09:45"
+       },
+       {
+        "start": "2027-02-27T09:00",
+        "end": "2027-02-27T09:45"
+       },
+       {
+        "start": "2027-03-06T09:00",
+        "end": "2027-03-06T09:45"
+       },
+       {
+        "start": "2027-03-13T09:00",
+        "end": "2027-03-13T09:45"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "awo-familienbildung-duesseldorf",
+     "venueId": "awo-familienbildung-duesseldorf-gotenstrasse-20",
+     "title": "Eltern-Kind-Schwimmen, Kinder 1–2 Jahre (Bilk, Sa 10:30)",
+     "summary": "Wassergewöhnung für Kleinkinder ab 1 Jahr mit Eltern: gemeinsames Entdecken und Spielen im Wasser. Eltern lernen sichere Griff- und Haltetechniken.",
+     "category": "wasser",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "104,50 EUR",
+     "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=86&knr=TU-6012-03&kursname=Eltern-Kind-Schwimmen%20Kinder%20von%201-2%20Jahren&cHash=c43f3c755782b12994a518af36d26e51",
+     "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=86&katname=Schwimmen&katvaterid=48&cHash=f211ca2aa68af321b84817258e759566",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 24
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung möglich; Anmeldung telefonisch"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-09T10:30",
+        "end": "2027-01-09T11:15"
+       },
+       {
+        "start": "2027-01-16T10:30",
+        "end": "2027-01-16T11:15"
+       },
+       {
+        "start": "2027-01-23T10:30",
+        "end": "2027-01-23T11:15"
+       },
+       {
+        "start": "2027-01-30T10:30",
+        "end": "2027-01-30T11:15"
+       },
+       {
+        "start": "2027-02-06T10:30",
+        "end": "2027-02-06T11:15"
+       },
+       {
+        "start": "2027-02-13T10:30",
+        "end": "2027-02-13T11:15"
+       },
+       {
+        "start": "2027-02-20T10:30",
+        "end": "2027-02-20T11:15"
+       },
+       {
+        "start": "2027-02-27T10:30",
+        "end": "2027-02-27T11:15"
+       },
+       {
+        "start": "2027-03-06T10:30",
+        "end": "2027-03-06T11:15"
+       },
+       {
+        "start": "2027-03-13T10:30",
+        "end": "2027-03-13T11:15"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "awo-familienbildung-duesseldorf",
+     "venueId": "awo-familienbildung-duesseldorf-wrangelstrasse-40",
+     "title": "Mutter-Kind-Schwimmen 2–3 J. · So 16:30 · Mörsenbroich",
+     "summary": "Wassergewöhnung und erste Schwimmbewegungen für Kinder ab 2 Jahren, gemeinsam mit der Mutter im Wasser. Kleine Gruppen, der Spaß im Wasser steht im Vordergrund.",
+     "category": "wasser",
+     "topics": [
+      "kleinkindschwimmen",
+      "muetter"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "104,50 €",
+     "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=86&knr=TU-6007-06&kursname=Mutter-Kind-Schwimmen%20Kinder%20von%202-3%20Jahren&cHash=8263b12e04cba3aa7f5a1798bc7ead18",
+     "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=86&katname=Schwimmen&katvaterid=48&cHash=f211ca2aa68af321b84817258e759566",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "wenige",
+      "note": "fast ausgebucht; Anmeldung nur telefonisch bzw. über die Kursleitung"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-10T16:30",
+        "end": "2027-01-10T17:15"
+       },
+       {
+        "start": "2027-01-17T16:30",
+        "end": "2027-01-17T17:15"
+       },
+       {
+        "start": "2027-01-24T16:30",
+        "end": "2027-01-24T17:15"
+       },
+       {
+        "start": "2027-01-31T16:30",
+        "end": "2027-01-31T17:15"
+       },
+       {
+        "start": "2027-02-07T16:30",
+        "end": "2027-02-07T17:15"
+       },
+       {
+        "start": "2027-02-14T16:30",
+        "end": "2027-02-14T17:15"
+       },
+       {
+        "start": "2027-02-21T16:30",
+        "end": "2027-02-21T17:15"
+       },
+       {
+        "start": "2027-02-28T16:30",
+        "end": "2027-02-28T17:15"
+       },
+       {
+        "start": "2027-03-07T16:30",
+        "end": "2027-03-07T17:15"
+       },
+       {
+        "start": "2027-03-14T16:30",
+        "end": "2027-03-14T17:15"
+       }
+      ]
+     }
+    }
+   ],
+   "inputHash": "0117c4fbce58a27fd46c2ba08c2e42fcf5aae3bec5d85817f2670141b6158368",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T09:31:03+01:00",
+   "changedAt": "2027-01-01T09:31:03+01:00",
+   "read": {
+    "whole": "2027-01-01T09:31:03+01:00",
+    "until": "2028-01-01",
+    "excerpt": "948de335ec5de865",
+    "lines": "9qq7S7wB7KFTDOk7yuGWizsly-XP33ZNQrk0y-XP3353uf3zyRWR9jVgNrE_uhPhSpzGwxFzjcaVjNi3LJ7ucHRNguvS-cozkg5BPHbkIr1zsjSKIGQK7P1yBCoM7xRZid5JCVrDAhzGwxFz683Y547nmx2bCjVdroRZid5JCVrDAhIFnCS0683Y547nmx2bCjVdroRZid5JCVrDAhR6GOaA683Y547nmx2bBCoM7xRZid5JCVrDAhGisqmpU_oWQ7QK7P1yCjVdroRZid5JCVrDAhysHIqZU_oWQ7qZnBkqBCoM7xRZid5JCVrDAhXyCTEmU_oWQ7qZnBkqdsPeiwRZid5JqxZIc1JgG1ztgndj7xU_oWQ7qZnBkqBCoM7xRZid5JCVrDAhzGwxFzU_oWQ7qZnBkqCjVdroRZid5JCVrDAhIFnCS0U_oWQ7qZnBkqCjVdroRZid5JCVrDAhzGwxFzU_oWQ7qZnBkq-IWSFKRZid5JCVrDAhgndj7xU_oWQ72JZPN7CjVdroRZid5JCVrDAhXyCTEmU_oWQ72JZPN7dsPeiwRZid5JCVrDAhGisqmpU_oWQ72JZPN7-IWSFKRZid5JCVrDAhGisqmpU_oWQ72JZPN7BCoM7xRZid5JCVrDAhJgxkgnwQkMySQK7P1yCjVdroRZid5JCVrDAhTbFqZcwQkMySQK7P1ydsPeiwRZid5JCVrDAh-qnp8vwQkMySQK7P1yCjVdroRZid5JCVrDAhPRb7u6wQkMySQK7P1yBCoM7xRZid5JCVrDAhGisqmpAEsolaKqG1g2-IWSFKRZid5JqxZIc1JgG1ztZkP-rlZGCfJQQK7P1y-IWSFKRZid5JCVrDAhKRhz4x",
+    "at": [
+     "54-60",
+     "61-66",
+     "85-90",
+     "91-95",
+     "126-131"
+    ],
+    "other": {
+     "ab-3": "18-53,67-84,96-125,132-144"
+    },
+    "details": {
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=86&knr=TU-6059-06&kursname=Eltern-Kind-Schwimmen%20Kinder%20von%204-5%20Jahre&cHash=9a8e290da17d2f736cb542d53b1a1b56": "kTOcX96q",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=86&knr=TU-6085-10&kursname=Lehrschwimmen%20fuer%20Kinder%20ab%205%20Jahre&cHash=40b4310752e766c98546edbeb7fb2ee4": "dpBvTJUg",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=86&knr=TU-6086-10&kursname=Aufbaukurs%20I%20-%20Lehrschwimmen%20fuer%20Kinder%20ab%205%20Jahre&cHash=6e0b035f67b2b7269bd421e6b63229b8": "IJyU-K2o",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=86&knr=TU-6087-10&kursname=Aufbaukurs%20II%20-%20Lehrschwimmen%20fuer%20Kinder%20ab%205%20Jahre&cHash=d0f76c4f3dff821b6b7ff79d978d11c6": "t-NZJq0q",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=86&knr=TU-6000-06&kursname=Eltern-Kind-Schwimmen%20Kinder%20von%204-5%20Jahren&cHash=918f225f998df03e53819e2ca3c9d898": "8fUAHMcz",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=86&knr=TU-6015-07&kursname=Eltern-Kind-Schwimmen%20Kinder%20von%203-4%20Jahre&cHash=ea20e6749f042caf7435ee90a3ef5c27": "3Lv8-MvO",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=86&knr=TU-6016-07&kursname=Eltern-Kind-Schwimmen%20Kinder%20von%201-2%20Jahren&cHash=d44fb78f35c4917b9c73bb41ddbd6703": "51kbaz0-",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=86&knr=TU-6017-07&kursname=Eltern-Kind-Schwimmen%20Kinder%20von%202-3%20Jahren&cHash=00a927771dbf91053a463cdfe3de435d": "YWDmHEtC",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=86&knr=TU-6075-07&kursname=Lehrschwimmen%20fuer%20Kinder%20ab%205%20Jahre&cHash=aa9f3f9d614b918ce586a76fda9640e0": "c0TXOIBM",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=86&knr=TU-6076-07&kursname=Aufbaukurs%20I%20-%20Lehrschwimmen%20fuer%20Kinder%20ab%205%20Jahre&cHash=883b0e3b2e7208834f6ee86c5f8347a9": "gRrWvDyZ",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=86&knr=TU-6077-07&kursname=Lehrschwimmen%20fuer%20Kinder%20ab%205%20Jahre&cHash=032ac8d2c8376f605f5ae69953b9ac0a": "3h4mGNgA",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=86&knr=TU-6010-03&kursname=Eltern-Kind-Schwimmen%20Kinder%20von%202-3%20Jahren&cHash=4edff975385de66e0385eb3b75b4cb5b": "CBpNNRb3",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=86&knr=TU-6012-03&kursname=Eltern-Kind-Schwimmen%20Kinder%20von%201-2%20Jahren&cHash=c43f3c755782b12994a518af36d26e51": "xD_xsCIu",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=86&knr=TU-6013-03&kursname=Eltern-Kind-Schwimmen%20Kinder%20von%204-5%20Jahren&cHash=172009e9306df5718dade28274fbff58": "fWydhF7i",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=86&knr=TU-6014-03&kursname=Eltern-Kind-Schwimmen%20Kinder%20von%204-5%20Jahren&cHash=3baa0539bc184503d3f74feed90092f5": "31Yusj1T",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=86&knr=TU-6004-06&kursname=Eltern-Kind-Schwimmen%20Kinder%20von%204-5Jahren&cHash=cc6e8acfea692fddc052825af5444f78": "hADGawiZ",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=86&knr=TU-6005-06&kursname=Mutter-Kind-Schwimmen%20Kinder%20von%204-5%20Jahren&cHash=d328a535f9dd2b0c0bb178cf55c3effc": "quQ3NxuZ",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=86&knr=TU-6006-06&kursname=Mutter-Kind-Schwimmen%20Kinder%20von%203-4%20Jahren&cHash=cf7ccf20eebb066250541d67da731e2c": "Z8sT3xOM",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=86&knr=TU-6007-06&kursname=Mutter-Kind-Schwimmen%20Kinder%20von%202-3%20Jahren&cHash=8263b12e04cba3aa7f5a1798bc7ead18": "fdqoSOHv",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=86&knr=TU-6018-09&kursname=Eltern-Kind-Schwimmen%20Kinder%20von%204-5%20Jahren&cHash=bc12f0f5f29831c7aa965a85a8025c04": "-ol0j5ej",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=86&knr=VU-6066-06&kursname=Aufbaukurs%20I%20-%20Lehrschwimmen%20fuer%20Kinder%20ab%206%20Jahre&cHash=10ea4e22bf6fb9c8245418147d0a3128": "3E17J_b4"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
   }
  },
  "places": [
@@ -2663,8 +3072,57 @@
    },
    "since": "2026-12-30",
    "foundOn": "2026-12-30"
+  },
+  {
+   "id": "awo-familienbildung-duesseldorf-lohbachweg-16",
+   "name": "Franz-Marc-Schule",
+   "address": "Lohbachweg 16, 40625 Düsseldorf",
+   "district": "Gerresheim",
+   "geo": {
+    "lat": 51.229937,
+    "lon": 6.8422642
+   },
+   "since": "2027-01-01",
+   "foundOn": "2027-01-01"
+  },
+  {
+   "id": "awo-familienbildung-duesseldorf-gotenstrasse-20",
+   "name": "Martin-Luther-Schule",
+   "address": "Gotenstraße 20, 40225 Düsseldorf",
+   "district": "Bilk",
+   "geo": {
+    "lat": 51.196231,
+    "lon": 6.779047
+   },
+   "since": "2027-01-01",
+   "foundOn": "2027-01-01"
+  },
+  {
+   "id": "awo-familienbildung-duesseldorf-wrangelstrasse-40",
+   "name": "Janusz-Korczak-Schule",
+   "address": "Wrangelstraße 40, 40470 Düsseldorf",
+   "district": "Mörsenbroich",
+   "geo": {
+    "lat": 51.2560535,
+    "lon": 6.8095493
+   },
+   "since": "2027-01-01",
+   "foundOn": "2027-01-01"
   }
  ],
+ "added": {
+  "ypa6sw1d": {
+   "places": {
+    "value": "frei",
+    "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=44&katname=Musik%20Tanz%20und%20Kreatives&katvaterid=27&cHash=db5a9b17e39e92e4913b121940429157",
+    "keys": [
+     "y63zAGKI1PwtLdh4vKdsPeiw"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T11:11:14+01:00"
+   }
+  }
+ },
  "asked": {
   "cxkhhci3": {
    "age": {
@@ -2702,5 +3160,17 @@
     "text": "KVeKLLiKCUyS"
    }
   }
+ },
+ "factPages": [
+  {
+   "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=44&katname=Musik%20Tanz%20und%20Kreatives&katvaterid=27&cHash=db5a9b17e39e92e4913b121940429157",
+   "kind": "html",
+   "since": "2027-01-01",
+   "used": "2027-01-01"
+  }
+ ],
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "gefunden"
  }
 }
