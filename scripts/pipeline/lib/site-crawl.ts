@@ -31,6 +31,8 @@ export interface CrawlRules {
    * (Plan 0104, E10), und im Entdecken hat jede Website ihre eigene Frist
    */
   lateHosts?: Map<string, string>;
+  /** Je Host eine Adresse, die in diesem Lauf schon gelang: für die Probe, ob nur ein paar Links kaputt sind */
+  working?: ReadonlyMap<string, string>;
   /** Fortsetzung eines Laufs, dem die Zeit fehlte */
   resume?: {
     open: readonly OpenPage[];
@@ -390,7 +392,7 @@ const FAILED_SCORE = -1;
 /** Abrufe, die ein Ergebnis zählt: 0 ohne Abruf, sonst mindestens 1 (Nachtrag 4, A) */
 export const costOf = (r: CrawlFetch): number => (!r.ok && r.ohneAbruf ? 0 : Math.max(1, r.cost));
 
-interface CrawlPage {
+export interface CrawlPage {
   url: string;
   depth: number;
   result: CrawlFetch;
@@ -516,7 +518,7 @@ export async function exploreSite(
   const ended = new Map<string, string>();
   const failures = new Map<string, string[]>();
   /** je Host die zuletzt gelungene Adresse */
-  const working = new Map<string, string>();
+  const working = new Map(rules.working);
   let fetches = 0;
   let startFetches = 0;
   const isOver = () => rules.isOver?.() ?? false;

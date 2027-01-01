@@ -59,6 +59,7 @@ import { geocoderLine } from "../lib/shared-hosts.ts";
 import {
   type Candidate,
   type CrawlFetch,
+  type CrawlPage,
   type CrawlResult,
   candidatesOf,
   classifyPages,
@@ -237,7 +238,7 @@ interface Visit {
   /** bewiesene Seiten, die an den Katalog kommen */
   mine: Array<{ proof: Proof; cand: ReportCandidate }>;
   checked: Array<{ seite: Seite; cand: ReportCandidate }>;
-  /** Kandidaten mit Ergebnis, auch `fehler` */
+  /** Kandidaten mit Ergebnis, auch `fehler` (`seiteKey`) */
   proven: Set<string>;
 }
 
@@ -349,24 +350,18 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
     }
     const candidates = candidatesOf(crawl, scope, o.today, skip);
     const verdicts = classifyPages(crawl, scope, o.today, skip);
-    const found = new Set([...candidates.map((c) => c.url), ...resting].map(seiteKey));
-    const old = (resume ? waitingOf(resume) : []).filter((url) => !found.has(seiteKey(url)));
+    // was die Suche heute schon las oder dauerhaft nicht fand, ist entschieden
+    const settled = new Set(
+      crawl.pages
+        .filter((p) => p.result.ok || !isPassing(p.result))
+        .flatMap((p) => [p.url, ...(p.result.ok ? [p.result.finalUrl] : [])])
+        .map(seiteKey),
+    );
+    const old = (resume ? waitingOf(resume) : []).filter((url) => !settled.has(seiteKey(url)));
     const waiting = old.filter((url) => !skip(url));
     pagesOf.set(
       id,
-      crawl.pages.map((p, i) => ({
-        url: p.url,
-        ...(p.result.ok && p.result.finalUrl !== p.url ? { finalUrl: p.result.finalUrl } : {}),
-        tiefe: p.depth,
-        start: p.depth === 0,
-        ok: p.result.ok,
-        // ohne Abruf (robots.txt) 0, sonst wie in der Erkundung (Nachtrag 4, A)
-        kosten: costOf(p.result),
-        kandidat: verdicts[i]?.kandidat ?? false,
-        grund: verdicts[i]?.grund ?? "",
-        ...(p.score === undefined ? {} : { score: p.score }),
-        ...(p.naehe === undefined ? {} : { naehe: p.naehe }),
-      })),
+      crawl.pages.map((p, i) => pageRow(p, verdicts[i])),
     );
     // Zwölf große Websites zugleich: Den Text der übrigen Seiten braucht nach der Auswahl niemand mehr
     for (const p of crawl.pages)
@@ -410,9 +405,11 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
     };
   };
 
+  const isUnproven = (v: Visit, url: string) => !v.proven.has(seiteKey(url)) && !added.has(seiteKey(url));
+
   const proveOne = async (v: Visit, cand: Candidate, crawl: CrawlResult, n: number): Promise<void> => {
-    // inzwischen bei einem anderen Anbieter derselben Website bewiesen
-    if (isPast(1) || added.has(seiteKey(cand.url))) return;
+    // inzwischen bei einem anderen Anbieter derselben Website bewiesen, oder ein Link davor leitete schon hierher
+    if (isPast(1) || !isUnproven(v, cand.url)) return;
     // der Eintrag mit den Seiten, die dieser Lauf schon bewies: Eine zweite Fassung ist dann deckungsgleich
     const provider = catalog.find((p) => p.id === v.id);
     if (provider?.role !== "anbieter") return;
@@ -442,7 +439,7 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
     }
     // mitten im Beweis lief die Zeit ab: Der nächste Lauf beweist die Seite noch einmal
     if (proof.ergebnis === "fehler" && isPast(1)) return;
-    v.proven.add(cand.url);
+    v.proven.add(seiteKey(cand.url));
     const url = proof.page.url;
     const seite: Seite = {
       url,
@@ -502,32 +499,45 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
    */
   const proveWaiting = async (v: Visit, proveNext: (cand: Candidate, crawl: CrawlResult) => Promise<void>) => {
     const fetchOne = o.deps.crawlFetch(v.scope, endedHosts, "ende");
-    // an ihrem Text erkennt `candidatesOf` eine Kopie, auch der Seiten, die eine Etappe davor anhängte
-    const starts = v.crawl.pages.filter((p) => p.depth === 0);
-    v.late = await exploreSite(
-      { ...v.scope, starts: [] },
-      async (url) => {
-        const result = await fetchOne(url);
-        if (!result.ok) {
-          if (!(result.isTemporary || result.endsHost || isStopped())) v.fetched.set(url, undefined);
-          return result;
-        }
-        // holt `exploreSite` eine gelungene Seite zur Probe noch einmal, ist sie schon bewiesen
-        if (!v.fetched.has(url)) {
-          const crawl = { ...v.crawl, pages: [...starts, { url, depth: 1, result }] };
-          const cand = candidatesOf(crawl, v.scope, o.today, v.skip).find((c) => c.url === result.finalUrl);
-          v.fetched.set(url, cand?.url);
-          if (cand) await proveNext(cand, crawl);
-        }
-        return { ...result, html: "", page: { ...result.page, text: "", links: [] } };
-      },
-      {
+    const byKey = new Map(v.waiting.map((url) => [seiteKey(url), url] as const));
+    // am Text der Katalogseiten und dessen, was dieser Lauf anhängt, erkennt `candidatesOf` eine Kopie
+    const known = new Set(v.scope.known);
+    const base = v.crawl.pages.filter((p) => p.depth === 0);
+    const appended: CrawlPage[] = [];
+    const take = async (url: string): Promise<CrawlFetch> => {
+      const result = await fetchOne(url);
+      // die Probe, ob der Host noch antwortet, ist kein Wartender; ein schon geholter kann es sein
+      if (!byKey.has(seiteKey(url)) || v.fetched.has(url)) return result;
+      const page: CrawlPage = { url, depth: 1, result };
+      const seen = { ...v.crawl, pages: [...base, ...appended, page] };
+      const scope = { ...v.scope, known };
+      pagesOf.get(v.id)?.push(pageRow(page, classifyPages(seen, scope, o.today, v.skip).at(-1)));
+      if (!result.ok) {
+        if (!isPassing(result) && !isStopped()) v.fetched.set(url, undefined);
+        return result;
+      }
+      const cand = candidatesOf(seen, scope, o.today, v.skip).find((c) => c.url === result.finalUrl);
+      // leitet sie auf einen anderen Wartenden weiter, ist auch der geholt
+      for (const at of [url, byKey.get(seiteKey(result.finalUrl))]) if (at) v.fetched.set(at, cand?.url);
+      if (cand) await proveNext(cand, { ...v.crawl, pages: [...v.crawl.pages, ...appended, page] });
+      if (cand && added.has(seiteKey(cand.url))) {
+        appended.push(page);
+        known.add(normalizeUrl(cand.url) ?? cand.url);
+      }
+      return { ...result, html: "", page: { ...result.page, text: "", links: [] } };
+    };
+    try {
+      v.late = await exploreSite({ ...v.scope, starts: [] }, take, {
         isOver: () => isPast(1),
         endedHosts,
+        working: new Map(v.crawl.pages.flatMap((p) => (p.result.ok ? [[hostOf(p.url) ?? "", p.url] as const] : []))),
         // in der Reihenfolge, in der sie gefunden wurden
         resume: { open: v.waiting.map((url, i, { length }) => ({ url, score: length - i })), isVisited: () => true },
-      },
-    );
+      });
+    } catch (e) {
+      // die übrigen bleiben offen, der Lauf geht weiter
+      runNotes.push(`${v.id}: Ausnahme beim Holen der Kandidaten: ${e instanceof Error ? e.message : String(e)}`);
+    }
   };
   const proofs: Array<Promise<void>> = [];
   if (!(isPaused && o.live))
@@ -568,7 +578,7 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
             if (!isLate) continue;
             const key = seiteKey(c.seite.url);
             added.delete(key);
-            for (const url of w.proven) if (seiteKey(url) === key) w.proven.delete(url);
+            w.proven.delete(key);
             // als `fehler` im Zustand ruhte sie bis zum nächsten Termin
             w.checked = w.checked.filter((x) => x !== c);
           }
@@ -623,21 +633,27 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
       else isShort ||= !isPaused || !o.live;
       continue;
     }
-    const isUnproven = (url: string) => !v.proven.has(url) && !added.has(seiteKey(url));
-    const fresh = v.candidates.map((c) => c.url).filter(isUnproven);
+    const fresh = v.candidates.map((c) => c.url).filter((url) => isUnproven(v, url));
     /** geholt, aber die Zeit reichte nicht zum Beweis */
     const isCut = (url: string) => {
       const cand = v.fetched.get(url);
-      return cand !== undefined && isUnproven(cand);
+      return cand !== undefined && isUnproven(v, cand);
     };
+    const waiting = v.waiting.filter((url) => isUnproven(v, url) && (!v.fetched.has(url) || isCut(url)));
+    // was heute nicht kam, steht hinten: Sonst hielte es beim nächsten Mal wieder die übrigen auf
+    const missed = new Set(v.late?.pages.flatMap((p) => (p.result.ok ? [] : [p.url])));
+    const late = new Set(v.late?.visited);
     // wer nur vorübergehend nicht kam, bleibt offen, verlangt aber keine nächste Etappe
     isShort ||= fresh.length > 0 || v.waiting.some(isCut) || v.late?.isShort === true;
     const rest = explorationAfter({
       before: v.before,
       anbieter: id,
-      crawl: v.crawl,
+      crawl: {
+        open: v.crawl.open.filter((x) => !late.has(normalizeUrl(x.url) ?? x.url)),
+        visited: [...v.crawl.visited, ...late],
+      },
       overviews: overviewsOf(v),
-      unproven: [...fresh, ...v.waiting.filter((url) => !v.fetched.has(url) || isCut(url))],
+      unproven: [...waiting.filter((url) => !missed.has(url)), ...fresh, ...waiting.filter((url) => missed.has(url))],
       failed: [...v.parked, ...v.kandidaten.filter((k) => k.ergebnis === "fehler").map((k) => k.url)],
       today: o.today,
     });
@@ -766,9 +782,11 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
   };
   writeFileSync(join(o.runDir, "lauf.json"), `${JSON.stringify(lauf, null, 2)}\n`);
   // auch wer von der ersten Anfrage an abwehrte: Sonst fragte ihn jede Etappe wieder. Gelang auf dem Host einer anderen
-  // Website etwas, liegt es nicht an ihm
+  // Website etwas, liegt es nicht an ihm; wessen Website dort noch nicht dran war, der versucht es selbst
   const crawls = [...visits.values()].flatMap((v) => [v.crawl, ...(v.late ? [v.late] : [])]);
   const answering = new Set(crawls.flatMap((c) => c.pages.flatMap((p) => (p.result.ok ? (hostOf(p.url) ?? []) : []))));
+  const due = participants.filter((p) => !visits.get(p.id)?.crawl.pages.length).flatMap((p) => startsOf(p, umbrellas));
+  for (const url of due) answering.add(hostOf(url) ?? "");
   const silent = crawls.flatMap((c) => c.silent).filter((host) => !answering.has(host));
   const beendet = [...new Set([...endedHosts.keys(), ...silent])].filter((host) => HOST.test(host)).sort();
   return { rows, states, calls, append, gateErrors, report, weiter, beendet, ...(abort ? { abort } : {}) };
@@ -786,6 +804,27 @@ export function restateVerworfen(dataDir: string, v: Verworfen): void {
     writeJson(file, markVerworfen(state, v));
   }
 }
+
+/** Scheiterte der Abruf nur heute? Sonst fehlt die Seite oder ist gesperrt */
+const isPassing = (r: Extract<CrawlFetch, { ok: false }>) => r.isTemporary === true || r.endsHost === true;
+
+/** Seite in `lauf.json` */
+const pageRow = (
+  p: CrawlPage,
+  verdict: ReturnType<typeof classifyPages>[number] | undefined,
+): PflegeLauf["anbieter"][number]["seiten"][number] => ({
+  url: p.url,
+  ...(p.result.ok && p.result.finalUrl !== p.url ? { finalUrl: p.result.finalUrl } : {}),
+  tiefe: p.depth,
+  start: p.depth === 0,
+  ok: p.result.ok,
+  // ohne Abruf (robots.txt) 0, sonst wie in der Erkundung (Nachtrag 4, A)
+  kosten: costOf(p.result),
+  kandidat: verdict?.kandidat ?? false,
+  grund: verdict?.grund ?? "",
+  ...(p.score === undefined ? {} : { score: p.score }),
+  ...(p.naehe === undefined ? {} : { naehe: p.naehe }),
+});
 
 /** Seiten, auf denen die Kandidaten verlinkt waren, auch die ruhenden */
 function overviewsOf(v: Visit): string[] {

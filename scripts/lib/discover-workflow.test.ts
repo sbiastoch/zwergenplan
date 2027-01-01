@@ -762,7 +762,7 @@ describe("discover.yml: Etappen der Pflege (Plan 0104, E10)", () => {
       GH_TOKEN: "${{ github.token }}",
       NETZ: "${{ needs.modus.outputs.netz }}",
       ONLY: "${{ inputs.only }}",
-      SEIT: "${{ inputs.seit || needs.entdecken.outputs.seit }}",
+      SEIT: "${{ needs.entdecken.outputs.seit }}",
       BEENDET: "${{ needs.entdecken.outputs.beendet }}",
     });
     const bin = join(tmp, "bin-etappe");

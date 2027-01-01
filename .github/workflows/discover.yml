@@ -666,8 +666,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           NETZ: ${{ needs.modus.outputs.netz }}
           ONLY: ${{ inputs.only }}
-          # der Tag der ersten Etappe bleibt, wie er war; beim Zeitplan ist die Eingabe leer
-          SEIT: ${{ inputs.seit || needs.entdecken.outputs.seit }}
+          # der Tag der ersten Etappe; der Lauf reicht ihn durch, beim Zeitplan ist die Eingabe leer
+          SEIT: ${{ needs.entdecken.outputs.seit }}
           BEENDET: ${{ needs.entdecken.outputs.beendet }}
         run: |
           gh workflow run discover.yml --ref main --repo "$GITHUB_REPOSITORY" -f lauf=pflege -f modus=live \
