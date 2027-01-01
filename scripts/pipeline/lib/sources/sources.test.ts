@@ -127,11 +127,14 @@ describe("evangelische-termine (Snapshot „krabbel“)", () => {
         at("schwaig", "Schwaig bei Nürnberg", "90571"),
         at("rueckersdorf", "Rückersdorf", "90607"),
         at("ohne", "Lauf", ""),
+        at("zirndorf", "Zirndorf", ""),
       ],
       FROM,
       TO,
     );
-    expect(out.map((c) => c.title).sort()).toEqual(["Miniclub boxdorf", "Miniclub feld", "Miniclub fuerth"]);
+    expect(out.map((c) => c.title).sort()).toEqual(
+      ["boxdorf", "feld", "fuerth", "zirndorf"].map((x) => `Miniclub ${x}`),
+    );
   });
 
   it("ohne Ort am Termin zählt der Sitz der Gemeinde", () => {

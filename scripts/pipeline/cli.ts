@@ -794,12 +794,13 @@ async function discoverCmd() {
   const dryRun = values["dry-run"];
   const isEval = values.eval;
   if (isEval && !dryRun) fail("--eval nur mit --dry-run (Entdecken-Eval)");
-  // die Stichprobe enthält Fürther Anbieter: --eval läuft immer für Nürnberg und Fürth zusammen (Plan 0050, E6)
   const hide = values.ausblenden
     ?.split(",")
     .map((s) => s.trim())
     .filter(Boolean);
   if (hide && (!dryRun || isEval)) fail("--ausblenden nur mit --dry-run und ohne --eval");
+  if (hide?.length === 0) fail("--ausblenden ohne Katalog-ID");
+  // die Stichprobe enthält Fürther Anbieter: --eval läuft immer für Nürnberg und Fürth zusammen (Plan 0050, E6)
   if (isEval && values.region) fail("--eval läuft immer für Nürnberg und Fürth zusammen, ohne --region");
   if (values.effort && !EFFORTS.some((e) => e === values.effort))
     fail(`--effort ungültig: ${values.effort} (erlaubt: ${EFFORTS.join(", ")})`);

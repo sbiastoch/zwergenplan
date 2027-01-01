@@ -210,7 +210,8 @@ export function aggregatorFinds(
     const url = c.organizerUrl || (c.source === "evtermine" && c.organizerId && parishCalendar(c.organizerId));
     if (c.cancelled || !url) continue;
     const where = c.address ?? c.town;
-    const there = regionOfCode(/\b\d{5}\b/.exec(where ?? "")?.[0] ?? "");
+    // nennt die Anschrift nur die Straße, entscheidet der Sitz
+    const there = regionOfCode(/\b\d{5}\b/.exec([c.address, c.town].join(" "))?.[0] ?? "");
     if (there ? there !== region : !isHome) continue;
     const n = normalizeUrl(url);
     if (!n) continue;
@@ -239,11 +240,19 @@ export function aggregatorFinds(
 
 /**
  * Stehen alle Terminseiten eines neuen Anbieters im Kalender der Gemeinden, holt sie der Nachtlauf über dessen Adapter.
- * Ohne `coveredBy` läse er die Kalenderseite und bekäme dieselben Termine als Kandidaten noch einmal.
+ * Ohne `coveredBy` läse er die Kalenderseite und bekäme dieselben Termine als Kandidaten noch einmal. Findet einer der
+ * Termine (`candidates`) keinen Ort des Eintrags, bleibt es trotzdem dabei, denn als Kandidat fiele er weg.
  */
-export function coveredByCalendar(entry: Anbieter, catalog: readonly Provider[]): Anbieter {
+export function coveredByCalendar(
+  entry: Anbieter,
+  catalog: readonly Provider[],
+  candidates: readonly Candidate[],
+): Anbieter {
   const pages = entry.programme.filter((g) => g.use === "termine").map((g) => g.url);
-  if (vidsIn(pages).length < pages.length) return entry;
+  const vids = vidsIn(pages);
+  if (vids.length < pages.length) return entry;
+  const mine = candidates.filter((c) => c.source === "evtermine" && vids.includes(c.organizerId ?? ""));
+  if (mine.length === 0 || mine.some((c) => matchCandidate(c, [entry]).kind !== "ok")) return entry;
   const calendar = inNetwork(catalog, networkOf(entry.region)).find(
     (p) => p.role === "aggregator" && p.adapter === "evtermine",
   );
@@ -886,13 +895,13 @@ export function hiddenEval(
     if (d) return { ...base, ergebnis: "vorfilter", url: d.find.url, grund: d.grund };
     return { ...base, ergebnis: "nicht gefunden" };
   });
-  const urteile = new Map(Object.entries(o.urteile ?? {}).map(([url, u]) => [normalizeUrl(url) ?? url, u]));
+  const urteile = new Map(Object.entries(o.urteile ?? {}).map(([url, u]) => [urlIdentity(url) ?? url, u]));
   const free = adopted.filter((_, ai) => !assigned.has(ai));
   const doppelt = free.filter((a) => sorted.some((p) => matchScore(a, p) > 0));
   const extra = free
     .filter((a) => !doppelt.includes(a))
     .map((a) => {
-      const urteil = urteile.get(normalizeUrl(a.find.url) ?? a.find.url);
+      const urteil = urteile.get(urlIdentity(a.find.url) ?? a.find.url);
       return urteil ? { ...a, urteil } : a;
     });
   return { outcomes, extra, doppelt };

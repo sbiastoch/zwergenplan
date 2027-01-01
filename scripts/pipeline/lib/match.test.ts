@@ -165,4 +165,28 @@ describe("anbieterVids", () => {
     expect(anbieterVids(covered, "anderer")).toEqual([]);
     expect(anbieterVids(catalog, "et")).toEqual([]);
   });
+
+  it("auch Gemeinden mit eigener Terminseite, deren Kalender nur Info-Seite ist; sonst fehlte, was kein Stichwort trifft", () => {
+    const calendar = {
+      id: "et",
+      role: "aggregator" as const,
+      region: "nuernberg" as const,
+      name: "Kalender der Gemeinden",
+      url: "https://www.evangelische-termine.de/",
+      adapter: "evtermine" as const,
+      programme: [{ url: "https://www.evangelische-termine.de/", kind: "html" as const, use: "termine" as const }],
+      availability: { shown: "nein" as const },
+      verified: "2026-10-04",
+    };
+    const of = (region: Anbieter["region"], use: "info" | "termine"): Anbieter => {
+      const p = anbieter("gemeinde", "Gemeinde", [], ["https://www.evangelische-termine.de/ical?vid=829"]);
+      return { ...p, region, programme: p.programme.map((g) => ({ ...g, use })) };
+    };
+    const vids = (p: Anbieter, aggregator: Provider = calendar) => anbieterVids([aggregator, p], "et");
+    expect(vids(of("fuerth", "info"))).toEqual(["829"]);
+    // die Terminseite liest der Nachtlauf selbst, ein anderes Netz hat seinen eigenen Kalender
+    expect(vids(of("fuerth", "termine"))).toEqual([]);
+    expect(vids(of("duesseldorf", "info"))).toEqual([]);
+    expect(vids(of("fuerth", "info"), { ...calendar, adapter: "frankenkids" as const })).toEqual([]);
+  });
 });

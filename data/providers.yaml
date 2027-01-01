@@ -3570,7 +3570,7 @@
   role: anbieter
   region: fuerth
   name: Ev. Pfarrei Oberasbach – Krabbel- & Eltern-Kind-Gruppe
-  url: https://www.evangelische-termine.de/veranstaltungen?vid=3338
+  url: https://www.oberasbach-evangelisch.de/
   age:
     minMonths: 0
     maxMonths: 36
@@ -6024,7 +6024,7 @@
     - url: https://www.sfd.de/vereinssport/turnen/
       kind: html
       use: termine
-      hint: Vier Gruppen aufnehmen – montags Spiel und Bewegung (2,5–5 Jahre), dienstags zweimal und mittwochs einmal Eltern-Kind-Turnen (2–4 Jahre). Alle Gruppen ab 3 Jahren weglassen. Wochenregel ausrollen
+      hint: Jede Gruppe Eltern-Kind-Turnen und Spiel und Bewegung aufnehmen, auch mehrere am selben Tag. Gruppen ab 3 Jahren weglassen. Wochenregel ausrollen
   availability:
     shown: nein
     how: Anmeldung beim Verein, ein Elternteil muss Mitglied sein

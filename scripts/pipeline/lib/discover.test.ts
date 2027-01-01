@@ -216,12 +216,14 @@ describe("aggregatorFinds (E7.1)", () => {
     const all = [
       at("stadt", { address: "Irgendwo 5, 90443 Nürnberg" }),
       at("land", { town: "90579 Langenzenn" }),
+      // Straße ohne Postleitzahl: Dann entscheidet der Sitz
+      at("strasse", { address: "Hauptstraße 1", town: "90579 Langenzenn" }),
       at("ohne"),
     ];
     const names = (o: Parameters<typeof aggregatorFinds>[2]) =>
       aggregatorFinds(all, catalog, o).finds.map((f) => f.name);
     expect(names(home)).toEqual(["stadt", "ohne"]);
-    expect(names({ region: "fuerth", isHome: false })).toEqual(["land"]);
+    expect(names({ region: "fuerth", isHome: false })).toEqual(["land", "strasse"]);
   });
 
   it("Veranstalter ohne Katalog-Treffer mit eigener Website und Babybezug; die Begründung nennt Ort und Anschrift", () => {
@@ -283,16 +285,31 @@ describe("coveredByCalendar (Plan 0101, Nachtrag 1)", () => {
   });
   const own = "https://www.evangelische-termine.de/veranstaltungen?vid=821&itemsPerPage=100";
 
+  const event = candidate({ source: "evtermine", organizerId: "821", address: parish.venues[0]?.address ?? "" });
+
   it("nur im Kalender der Gemeinden: Die Termine holt der Adapter", () => {
-    expect(coveredByCalendar(pages(own), withCalendar).coveredBy).toBe(calendar.id);
+    expect(coveredByCalendar(pages(own), withCalendar, [event]).coveredBy).toBe(calendar.id);
+  });
+  it("findet ein Termin keinen Ort des Eintrags, liest der Nachtlauf die Seite selbst; sonst fiele er weg", () => {
+    const second = {
+      id: "zweites-haus",
+      name: "Zweites Haus",
+      address: "Weitweg 7, 90402 Nürnberg",
+      geo: { lat: 49.4, lon: 11 },
+    };
+    const two = { ...pages(own), venues: [...parish.venues, second] };
+    expect(coveredByCalendar(two, withCalendar, [event]).coveredBy).toBe(calendar.id);
+    const lost = { ...event, address: "Unbekannter Weg 3, 90402 Nürnberg" };
+    expect(coveredByCalendar(two, withCalendar, [event, lost])).toBe(two);
+    expect(coveredByCalendar(two, withCalendar, [])).toBe(two);
   });
   it("mit eigener Terminseite, ohne Kalender im Netz oder in einem anderen Netz: unverändert", () => {
     const both = pages(own, "https://gemeinde.example.net/gruppen");
-    expect(coveredByCalendar(both, withCalendar)).toBe(both);
+    expect(coveredByCalendar(both, withCalendar, [event])).toBe(both);
     const alone = pages(own);
-    expect(coveredByCalendar(alone, [calendar])).toBe(alone);
+    expect(coveredByCalendar(alone, [calendar], [event])).toBe(alone);
     const elsewhere = { ...alone, region: "duesseldorf" as const };
-    expect(coveredByCalendar(elsewhere, withCalendar)).toBe(elsewhere);
+    expect(coveredByCalendar(elsewhere, withCalendar, [event])).toBe(elsewhere);
   });
 });
 

@@ -4,6 +4,7 @@
  * Der Nachtlauf gibt Kandidaten so ihrem Anbieter mit; das Entdecken sieht Kandidaten ohne Treffer als neue
  * Veranstalter (Plan 0032, E7.1).
  */
+import { networkOf } from "../../../src/domain/regions.ts";
 import type { Anbieter, Provider, Venue } from "../../../src/domain/schema.ts";
 import { vidsIn } from "../../../src/domain/vid.ts";
 import type { Candidate } from "./candidate.ts";
@@ -42,9 +43,22 @@ export function addressKey(address: string | undefined): string | undefined {
 /** Veranstalter-IDs von evangelische-termine.de in den Programm-URLs eines Anbieters. */
 const vidOf = (p: Provider): string[] => vidsIn(p.programme.map((g) => g.url));
 
-/** vids der Anbieter, deren Termine über diesen Sammelkalender kommen (`coveredBy`): Der Adapter fragt sie gezielt ab. */
-export const anbieterVids = (catalog: readonly Provider[], aggregatorId: string): string[] =>
-  catalog.flatMap((p) => (p.role === "anbieter" && p.coveredBy === aggregatorId ? vidOf(p) : []));
+/**
+ * vids der Anbieter, deren Termine über diesen Sammelkalender kommen: Der Adapter fragt sie gezielt ab, denn seine
+ * Stichwörter treffen nicht jede Gruppe („Familiencafé“). Das sind die mit `coveredBy` und die mit eigener Terminseite,
+ * deren Kalender nur als Info-Seite im Katalog steht (Plan 0101, E12).
+ */
+export function anbieterVids(catalog: readonly Provider[], aggregatorId: string): string[] {
+  const calendar = catalog.find((p) => p.id === aggregatorId);
+  const network =
+    calendar?.role === "aggregator" && calendar.adapter === "evtermine" ? networkOf(calendar.region) : undefined;
+  return catalog.flatMap((p) => {
+    if (p.role !== "anbieter") return [];
+    if (p.coveredBy) return p.coveredBy === aggregatorId ? vidOf(p) : [];
+    if (networkOf(p.region) !== network) return [];
+    return vidsIn(p.programme.flatMap((g) => (g.use === "info" && !g.blocked ? [g.url] : [])));
+  });
+}
 
 function nameScore(c: Candidate, p: Provider): number {
   const a = (c.organizer ?? c.location ?? "").toLowerCase();

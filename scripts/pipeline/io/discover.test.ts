@@ -46,6 +46,7 @@ const KURSE = "https://krabbelzwerge.example.net/kurse";
 
 const dirs: string[] = [];
 afterEach(() => {
+  vi.unstubAllGlobals();
   for (const d of dirs.splice(0)) rmSync(d, { recursive: true, force: true });
 });
 
@@ -423,7 +424,6 @@ describe("runDiscover (Plan 0032, E7)", () => {
       catalog.filter((p) => p.role === "aggregator"),
       TODAY,
     );
-    vi.unstubAllGlobals();
     expect(r.candidates).toEqual([]);
     expect(r.warnings.join()).toMatch(/frankenkids.*403/);
   });

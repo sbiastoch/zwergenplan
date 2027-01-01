@@ -436,6 +436,7 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
     const inRegion = catalog.filter((p) => p.region === region);
     // offene Klärfälle zuerst: sie hängen nicht davon ab, dass die Websuche sie wieder liefert (Quelle `klaerfall`)
     const finds: Find[] = usesSource(region, "klaerfall") ? [...klaerfallFinds(state, o.today)] : [];
+    let inCalendars: readonly Candidate[] = [];
     if (usesSource(region, "sammelkalender"))
       try {
         // die des ganzen Netzes: Der Kalender der Gemeinden steht bei Nürnberg und führt auch Fürth
@@ -444,6 +445,7 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
         const fetched = fromCalendars.get(network) ?? o.deps.aggregatorCandidates(catalog, calendars, o.today);
         fromCalendars.set(network, fetched);
         const { candidates, warnings } = await fetched;
+        inCalendars = candidates;
         const fromAggregators = aggregatorFinds(candidates, catalog, {
           region,
           isHome: calendars.some((p) => p.region === region),
@@ -801,7 +803,7 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
           proof = final;
         }
         const ok = proof;
-        entry = coveredByCalendar(entry, catalog);
+        entry = coveredByCalendar(entry, catalog, inCalendars);
 
         // 8. seriell aufnehmen: Katalog, Rohdaten, im Modus live Commit (G1, G2, G4); vorher erneut Vorfilter und
         // Dublette, denn parallel geprüfte Kandidaten können inzwischen aufgenommen sein
