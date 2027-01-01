@@ -278,11 +278,14 @@ describe("renderStatus (E10)", () => {
     expect(md).toContain("# Abruf 2026-10-12");
   });
 
-  it("Archiv der Rohseiten: Zahl und Größe, sonst der Fehler in einer Zeile; ohne Archiv nichts (Plan 0066, E3)", () => {
+  it("Anfragen an den Geocoder und ihre Wartezeit (Plan 0104, E8)", () => {
     const geocoder = { requests: 12, waitMs: 11 * 60_000 };
     expect(
       renderStatus({ report: report({ geocoder }), raws: {}, live, verdict: { light: "gruen", red: [], yellow: [] } }),
     ).toContain("- Geocoder: 12 Anfragen an Nominatim, 11 Min. Wartezeit");
+  });
+
+  it("Archiv der Rohseiten: Zahl und Größe, sonst der Fehler in einer Zeile; ohne Archiv nichts (Plan 0066, E3)", () => {
     const line = (rawPages: NightlyReport["rawPages"]) => {
       const r = report({ ...(rawPages ? { rawPages } : {}) });
       return renderStatus({ report: r, verdict: assessRun(r, { live }), live, raws: {} })

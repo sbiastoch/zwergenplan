@@ -228,7 +228,7 @@ jobs:
           fetch-depth: 0
       # Stand des Laufs auf main legen, vor `pnpm install`: Die Pakete müssen zu ihm passen. Den Commit nennt der Job mit
       # dem Modell, deshalb geprüft wie in discover.yml: Sonst wählte dort ein fremdes Programm den Code, der hier mit
-      # Schreibrecht läuft. `publish` holt fremde Commits danach per `pull --rebase` nach (Konflikt → rot)
+      # Schreibrecht läuft. `publish` holt fremde Commits danach per Rebase nach (Konflikt → rot)
       - name: Stand des Laufs
         env:
           SHA: ${{ needs.nachtlauf.outputs.sha }}

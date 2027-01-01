@@ -7,7 +7,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "yaml";
 import { z } from "zod";
-import { catalogDiff } from "../lib/catalog-diff.ts";
+import { catalogDiff, isAppendable } from "../lib/catalog-diff.ts";
 import { appendProgramme } from "../lib/catalog-yaml.ts";
 import { DiscoverState } from "../lib/discover-state.ts";
 import { messageWithPages, rejectedUrls, seiteKey, stateMessageWithCount } from "../lib/pflege.ts";
@@ -26,14 +26,20 @@ type Page = NonNullable<Entries[number]["programme"]>[number];
 
 const catalogAt = (git: Git, ref: string): Entries => Entries.parse(parse(git(["show", `${ref}:${CATALOG_PATH}`])));
 const pagesOf = (catalog: Entries, id: string): Page[] => catalog.find((p) => p.id === id)?.programme ?? [];
+const keysOf = (catalog: Entries) => new Set(catalog.flatMap((p) => (p.programme ?? []).map((g) => seiteKey(g.url))));
+
+const stateFiles = (git: Git, ref: string): string[] =>
+  git(["ls-tree", "--name-only", ref, "data/discover/"])
+    .split("\n")
+    .filter((path) => path.endsWith(".json"));
+
+/** Vom Zustand auf `main` zählt nur `abgelehnt`: Ein Feld, das dieser Code noch nicht kennt, hält den Lauf nicht auf */
+const Rejections = z.looseObject({ abgelehnt: DiscoverState.shape.abgelehnt });
+const rejectionsAt = (git: Git, ref: string) =>
+  new Map(stateFiles(git, ref).map((path) => [path, Rejections.parse(JSON.parse(git(["show", `${ref}:${path}`])))]));
 
 const statesAt = (git: Git, ref: string): Map<string, DiscoverState> =>
-  new Map(
-    git(["ls-tree", "--name-only", ref, "data/discover/"])
-      .split("\n")
-      .filter((path) => path.endsWith(".json"))
-      .map((path) => [path, DiscoverState.parse(JSON.parse(git(["show", `${ref}:${path}`])))]),
-  );
+  new Map(stateFiles(git, ref).map((path) => [path, DiscoverState.parse(JSON.parse(git(["show", `${ref}:${path}`])))]));
 
 interface PflegeCommits {
   appends: Array<{ id: string; message: string; pages: Page[] }>;
@@ -72,16 +78,22 @@ function readCommits(git: Git, base: string, head: string): PflegeCommits {
 
 /**
  * Setzt den Lauf `base..head` auf `FETCH_HEAD` neu auf, wenn es sein muss; der Arbeitsbaum steht dabei auf dem Ergebnis
- * des Nachholens. Ohne Konflikt ist das nur nötig, wenn `main` eine der Seiten inzwischen ablehnt oder selbst führt.
+ * des Nachholens. Ohne Konflikt ist das nur nötig, wenn `main` eine der Seiten nicht mehr will: abgelehnt, inzwischen
+ * selbst im Katalog (bei welchem Anbieter auch immer), oder der Anbieter wird nicht mehr gecrawlt.
  */
 export function appendAgain(o: { git: Git; root: string; base: string; head: string; isConflict: boolean }): void {
   const { git, root } = o;
   const main = "FETCH_HEAD";
   const catalog = catalogAt(git, main);
-  const states = statesAt(git, main);
-  const isRejected = rejectedUrls([...states.values()]);
+  const rejections = rejectionsAt(git, main);
+  const isRejected = rejectedUrls([...rejections.values()]);
+  const before = keysOf(catalogAt(git, o.base));
+  const now = keysOf(catalog);
   const isWanted = (id: string, { url }: Page) =>
-    !isRejected(url) && !pagesOf(catalog, id).some((g) => seiteKey(g.url) === seiteKey(url));
+    !isRejected(url) &&
+    (before.has(seiteKey(url)) || !now.has(seiteKey(url))) &&
+    !pagesOf(catalog, id).some((g) => seiteKey(g.url) === seiteKey(url)) &&
+    catalog.some((p) => p.id === id && isAppendable(p));
   const run = readCommits(git, o.base, o.head);
   if (!o.isConflict && run.appends.every(({ id, pages }) => pages.every((g) => isWanted(id, g)))) return;
 
@@ -89,7 +101,7 @@ export function appendAgain(o: { git: Git; root: string; base: string; head: str
   let count = 0;
   for (const { id, message, pages } of run.appends) {
     const wanted = pages.filter((g) => isWanted(id, g));
-    if (wanted.length === 0 || !catalog.some((p) => p.id === id && p.programme)) continue;
+    if (wanted.length === 0) continue;
     const file = join(root, CATALOG_PATH);
     writeFileSync(file, appendProgramme(readFileSync(file, "utf8"), id, wanted));
     git(["add", "--", CATALOG_PATH]);
@@ -99,7 +111,7 @@ export function appendAgain(o: { git: Git; root: string; base: string; head: str
   if (!run.state) return;
   // `abgelehnt` pflegt ein Mensch: Es gilt immer der Stand von `main`, der Lauf kennt nur den von seinem Beginn
   for (const [path, state] of run.state.files)
-    writeJson(join(root, path), { ...state, abgelehnt: states.get(path)?.abgelehnt ?? state.abgelehnt });
+    writeJson(join(root, path), { ...state, abgelehnt: rejections.get(path)?.abgelehnt ?? state.abgelehnt });
   const costs = join(root, COST_PATH);
   const old = readFileSync(costs, "utf8");
   if (run.state.costs.length > 0)

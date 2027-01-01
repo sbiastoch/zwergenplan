@@ -2289,11 +2289,13 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
     const beforeA = rawUnit(dirsOf, UNIT_A);
     // Richter fällt aus → Halten wirft → Fehlerpfad hält alle → wirft wieder → revertAll (Einträge nach Einheit sortiert)
     holdHook.fail = true;
-    const j = fakeJudge(BROKEN);
+    const j = fakeJudge(() => ({ kind: "abort", abort: "limit" }));
     const { r, seen } = await gateNight(dirsOf, {
       judge: j.judge,
       events: (u) => (u === UNIT_B ? [massage] : renamed),
     });
+    // der Grund des Richters geht auch hier nicht verloren (Plan 0104, E9)
+    expect(r.stepAbort).toBe("limit");
     expect(seen).toEqual([UNIT_A, UNIT_B]);
     expect(j.seen.map((x) => x.unit)).toEqual([UNIT_A]);
     expect(r.build.errors).toEqual([]);

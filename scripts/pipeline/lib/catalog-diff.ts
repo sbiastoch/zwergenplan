@@ -30,6 +30,13 @@ function same(a: unknown, b: unknown): boolean {
   return Object.is(a, b);
 }
 
+/** Nur ein gecrawlter Anbieter bekommt Seiten angehängt */
+export const isAppendable = (entry: Record<string, unknown>): boolean =>
+  entry["role"] === "anbieter" &&
+  Array.isArray(entry["programme"]) &&
+  !("coveredBy" in entry) &&
+  !("skipCrawl" in entry);
+
 const idOf = (entry: unknown): string | undefined =>
   isRecord(entry) && typeof entry["id"] === "string" ? entry["id"] : undefined;
 
@@ -43,8 +50,7 @@ function appendedPages(before: Record<string, unknown>, after: Record<string, un
   if (!Array.isArray(old) || !Array.isArray(now) || now.length <= old.length) return undefined;
   const rest = (e: Record<string, unknown>) => Object.fromEntries(Object.entries(e).filter(([k]) => k !== "programme"));
   if (!same(rest(before), rest(after)) || !old.every((g, i) => same(g, now[i]))) return undefined;
-  if (before["role"] !== "anbieter" || "coveredBy" in before || "skipCrawl" in before)
-    return "Anhang nur an gecrawlte Anbieter (role anbieter ohne coveredBy und skipCrawl)";
+  if (!isAppendable(before)) return "Anhang nur an gecrawlte Anbieter (role anbieter ohne coveredBy und skipCrawl)";
   const urls: string[] = [];
   for (const g of now.slice(old.length)) {
     if (!isRecord(g) || typeof g["url"] !== "string" || typeof g["kind"] !== "string" || g["use"] !== "termine")

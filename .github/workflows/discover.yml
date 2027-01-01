@@ -6,7 +6,7 @@
 #            Wochen so, bevor der Nutzer den Modus live freigibt.
 #   live     wie trocken, aber je neuem Anbieter ein Commit nach G1 (data:validate, check:fast) und G2 (nur neue
 #            Katalogeinträge), am Ende ein Commit mit data/discover und data/kosten.csv. Die Commits gehen als
-#            git-Bundle an den Job `veroeffentlichen`, der allein Schreibrecht hat: `pull --rebase`, Prüfung, Push nach
+#            git-Bundle an den Job `veroeffentlichen`, der allein Schreibrecht hat: Rebase, Prüfung, Push nach
 #            main, CI per workflow_dispatch, genau ein Issue „Neue Anbieter <datum>“, wenn mindestens einer neu ist.
 #            Nur auf main.
 #
@@ -487,7 +487,7 @@ jobs:
         with:
           ref: main
           persist-credentials: false
-          # origin/main für `pull --rebase` und die Zahl eigener Commits
+          # origin/main für den Rebase und die Zahl eigener Commits
           fetch-depth: 0
       # Stand des Laufs auf main legen, vor `pnpm install`: Die Pakete müssen zu ihm passen. Den Commit nennt der Job mit
       # dem Modell, deshalb geprüft wie in nightly-netz.yml: Sonst wählte dort ein fremdes Programm den Code, der hier mit
@@ -515,7 +515,7 @@ jobs:
         with:
           name: ${{ needs.modus.outputs.lauf }}-${{ github.run_id }}
           path: runs/
-      # Commits des Laufs auf seinen Stand legen; `discover-publish` holt fremde Commits per `pull --rebase` nach. Vorher
+      # Commits des Laufs auf seinen Stand legen; `discover-publish` holt fremde Commits per Rebase nach. Vorher
       # prüfen: Das Bundle kommt aus dem Job mit dem Modell und darf nur Daten des Laufs ändern (die Pflege nie data/raw),
       # linear (G2 prüft `discover-publish`; sonst liefe fremder Code hier mit Schreib-Token; Arch-Review S4, B1).
       - name: Commits des Laufs prüfen und übernehmen

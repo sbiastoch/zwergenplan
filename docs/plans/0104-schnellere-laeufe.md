@@ -182,7 +182,8 @@ nachtlauf:
 
 - *Kein Stillstand:* Jeder Lauf nimmt erst die Spur, dann den Platz, und der kurze Nachtlauf hält keinen Platz mehr. Im Kreis warten können Läufe so nicht.
 - *Sichere Vorgabe:* Steht in `data/kosten.csv` in den letzten sieben Tagen ein Abbruch `limit`, vergibt `modus` allen Netzen Platz 1. Nach sieben Tagen ohne `limit` gilt wieder die Regel mit zwei Plätzen. Niemand muss etwas umstellen.
-- *Damit `limit` dort ankommt:* Der Nachtlauf trägt heute nur einen Abbruch beim Lesen ein. Endet der Aufnahme-Richter oder das ID-Gate am Limit, bleibt die Spalte leer. `runAdmissions` und `runIdGate` geben den Grund deshalb zurück, und `appendCostRow` (`scripts/pipeline/io/nightly.ts`) schreibt ihn mit. Trockenläufe stehen nicht in der Datei.
+- *Damit `limit` dort ankommt:* Der Nachtlauf trägt heute nur einen Abbruch beim Lesen ein. Endet der Aufnahme-Richter oder das ID-Gate am Limit, bleibt die Spalte leer. `runAdmissions` und `runIdGate` geben den Grund deshalb zurück, und `appendCostRow` (`scripts/pipeline/io/nightly.ts`) schreibt ihn mit. Dasselbe gilt für den Schritt „Lücken“ (`runGaps`, ADR 0065). Trockenläufe stehen nicht in der Datei.
+- *Pflege, Limit erst in der zweiten Instanz:* Bisher galten dann die Urteile der ersten, und der Lauf fragte weiter. Jetzt endet er, und die Seite bleibt offen und kommt im nächsten Lauf wieder. Ohne das zweite Urteil hängt er sie nicht an.
 - *Was bei `limit` geschieht, bleibt wie heute:* Der Lauf endet geordnet, Gelesenes und Bewiesenes wird gesichert, der Bestand samt IDs bleibt, der Rest steht in `erkundung` oder kommt in der nächsten Nacht dran.
 - *Verworfen: vier Plätze von Anfang an.* `vrr` ist nicht gemessen und bringt sehr viele Kandidaten mit (Messung in Plan 0102: 808 beim ASG, 572 bei der efa). Vier volle Läufe könnten den höchsten bisher beobachteten Verbrauch erreichen (Schätzung).
 

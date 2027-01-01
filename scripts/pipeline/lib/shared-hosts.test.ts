@@ -1,5 +1,6 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { NETWORK_IDS } from "../../../src/domain/regions.ts";
+import { nightlyNetworks } from "../../lib/nightly-networks.ts";
 import { readCatalog } from "../io/files.ts";
 import { networkCount, sharedHosts } from "./shared-hosts.ts";
 
@@ -46,7 +47,8 @@ describe("networkCount", () => {
     expect(networkCount([])).toBe(1);
   });
 
-  it("der Katalog deckt heute alle Netze ab", () => {
-    expect(networkCount(readCatalog())).toBe(NETWORK_IDS.length);
+  it("im Katalog zählen dieselben Netze wie im Nachtlauf", () => {
+    const text = readFileSync(new URL("../../../data/providers.yaml", import.meta.url), "utf8");
+    expect(networkCount(readCatalog())).toBe(nightlyNetworks(text, { netz: "", only: [] }).length);
   });
 });

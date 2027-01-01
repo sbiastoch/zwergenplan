@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { type TempRepo, tempRepo } from "../../lib/temp-repo.ts";
@@ -172,14 +172,34 @@ describe("appendAgain (Plan 0104, E7)", () => {
     });
   });
 
-  it("eine Seite, die das Größenbudget verwarf, kommt nicht zurück: Gelesen werden nur die Commits", () => {
+  it.each([
+    ["ohne Konflikt", {}],
+    [
+      "mit Konflikt",
+      { "data/discover/nuernberg.json": stateText({ gepflegt: [{ anbieter: "zwei", datum: "2026-10-25" }] }) },
+    ],
+  ])("wird ein Anbieter während des Laufs stillgelegt, fallen nur seine Seiten weg, %s", (_, more) => {
     const s = setup();
-    write(s.work.dir, "runs/x/angehaengt.json", JSON.stringify([{ anbieter: "zwei", url: url("zwei", "verworfen") }]));
-    write(s.work.dir, ".git/info/exclude", "runs\n");
-    s.onMain({ [STATE]: stateText({ abgelehnt: [rejected("eins", "c")] }) });
-    s.publish();
-    expect(existsSync(join(s.work.dir, "runs/x/angehaengt.json"))).toBe(true);
-    expect(s.catalog()).not.toContain("verworfen");
+    const resting = ["- id: eins", "  role: anbieter", "  skipCrawl: zieht um", ...provider("eins", ["a"]).slice(2)];
+    s.onMain({ "data/providers.yaml": yaml(resting, provider("zwei", ["a"])), ...more });
+    expect(s.publish().changed).toEqual(["zwei"]);
+    expect(s.catalog()).toBe(yaml(resting, [...provider("zwei", ["a"]), ...appendedTo("zwei", "b")]));
+    expect(s.state().gepflegt).toEqual([{ anbieter: "eins", datum: "2026-11-01" }]);
+  });
+
+  it("nahm main die Seite inzwischen bei einem anderen Anbieter auf, kommt sie nicht doppelt hinein", () => {
+    const s = setup();
+    const other = [...provider("drei", ["a"]), `    - { url: ${url("zwei", "b")}, kind: html }`];
+    s.onMain({ "data/providers.yaml": yaml(other, provider("eins", ["a"]), provider("zwei", ["a"])) });
+    expect(s.publish().changed).toEqual(["eins"]);
+    expect(s.catalog().split(url("zwei", "b"))).toHaveLength(2);
+  });
+
+  it("ein Feld im Zustand auf main, das der Code des Laufs nicht kennt, hält ihn nicht auf", () => {
+    const s = setup();
+    const { region: _, ...rest } = emptyState("fuerth");
+    s.onMain({ "data/discover/fuerth.json": JSON.stringify({ region: "fuerth", ...rest, neuesFeld: 1 }) });
+    expect(s.publish().changed).toEqual(["eins", "zwei"]);
   });
 
   it("ein Einwand, der erst vor dem zweiten Versuch kommt, zählt auch", () => {
@@ -193,7 +213,7 @@ describe("appendAgain (Plan 0104, E7)", () => {
     expect(s.catalog()).toBe(yaml(provider("eins", ["a"]), [...provider("zwei", ["a"]), ...appendedTo("zwei", "b")]));
   });
 
-  it("Prüfung nach dem Nachholen rot (etwa eine ID, die schon ein anderes Netz vergab): nichts gepusht", () => {
+  it("Prüfung nach dem Nachholen rot: nichts gepusht", () => {
     const s = setup();
     const before = s.origin.git("rev-parse", "main");
     const validate = () => {

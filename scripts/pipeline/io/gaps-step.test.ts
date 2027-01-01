@@ -403,6 +403,9 @@ describe("Schritt „Lücken“", () => {
     const dirsOf = tempData();
     const r = await night(dirsOf, 0, { askGaps: fakeGaps(ANSWERS, { abort: "limit" }).askGaps });
     expect(r.gapStep).toMatchObject({ asked: 0, waiting: 3 });
+    // das Limit steht in kosten.csv (Plan 0104, E9), der Lauf gilt nicht als abgebrochen
+    expect([r.stepAbort, r.abort]).toEqual(["limit", undefined]);
+    expect(readFileSync(join(dirsOf.dataDir, "kosten.csv"), "utf8")).toMatch(/,limit,/);
     const { asked, askGaps } = fakeGaps();
     await night(dirsOf, 1, { askGaps });
     expect(asked).toHaveLength(3);

@@ -160,8 +160,14 @@ export class RobotsError extends Error {
   }
 }
 
-/** Schlüssel des Taktgebers: der Host ohne Schema, damit auch `http:` → `https:` den Abstand hält (Review, M4) */
-const hostKey = (url: string): string => new URL(url).host;
+/**
+ * Schlüssel des Taktgebers: der Host ohne Schema, damit auch `http:` → `https:` den Abstand hält (Review, M4). Ein Host,
+ * den mehrere Netze nennen, hat mit und ohne `www.` nur einen Platz, denn so zählt ihn auch `sharedHosts`
+ */
+const hostKey = (url: string): string => {
+  const bare = hostOf(url);
+  return bare !== undefined && shared.has(bare) ? bare : new URL(url).host;
+};
 
 /** Wartet, bis `p` erledigt ist; bricht `signal` ab, endet das Warten sofort (Arch-Review Minor 5) */
 async function untilOrAborted(p: Promise<void>, signal: AbortSignal | undefined): Promise<void> {
@@ -279,7 +285,7 @@ function hostPacer(c: Clock) {
 /** Statistik des Taktgebers dieses Laufs: Hosts mit `Crawl-delay` (Plan 0063, E6) */
 export const crawlDelayStats = (): CrawlDelayStat[] =>
   pacer.stats().map((s) => {
-    const ohneRobots = robots.unreachable(`https://${s.host}`) ?? robots.unreachable(`http://${s.host}`);
+    const ohneRobots = ["https://", "http://", "https://www."].flatMap((p) => robots.unreachable(p + s.host) ?? [])[0];
     const networks = networksAt(`https://${s.host}`);
     return { ...s, ...(ohneRobots ? { ohneRobots } : {}), ...(networks > 1 ? { networks } : {}) };
   });

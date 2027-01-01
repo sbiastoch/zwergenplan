@@ -194,7 +194,7 @@ function extractor() {
 
 type Answer = AdmissionKind | "fehler" | "limit";
 /** Fake-Richter: Was der Bestand oder ein Nachbar zur selben Zeit zeigt, ist nicht neu; `answers` je Titel geht vor */
-function judges(answers: Record<string, Answer> = {}, second: Record<string, Ruling | "fehler"> = {}) {
+function judges(answers: Record<string, Answer> = {}, second: Record<string, Ruling | "fehler" | "limit"> = {}) {
   const asked: string[][] = [];
   const appealed: Array<Parameters<Appeal>[0]> = [];
   const admit: Admit = async (input) => {
@@ -216,8 +216,9 @@ function judges(answers: Record<string, Answer> = {}, second: Record<string, Rul
     appealed.push(input);
     const calls = [{ ...call, step: "appeal" as const }];
     const rulings = input.candidates.map((c) => second[c.title] ?? { kind: "unklar" as const, reason: "auch unklar" });
+    if (rulings.includes("limit")) return { outcome: { kind: "abort", abort: "limit" }, calls };
     if (rulings.includes("fehler")) return { outcome: { kind: "fehler", reason: "kaputt" }, calls };
-    return { outcome: { kind: "ok", rulings: rulings.filter((r) => r !== "fehler") }, calls };
+    return { outcome: { kind: "ok", rulings: rulings.filter((r) => typeof r !== "string") }, calls };
   };
   return { admit, appeal, asked, appealed };
 }
@@ -1217,6 +1218,15 @@ describe("Urteile im Pflegelauf (Plan 0098, P4)", () => {
     const limit = await pflege({ pages, judges: judges({ Musikgarten: "limit" }) });
     expect(limit.run.abort).toBe("limit");
     expect(limit.run.states.nuernberg?.erkundung).toMatchObject([
+      { anbieter: P, offen: [{ url: expect.stringContaining(URL_C), score: 99 }] },
+    ]);
+  });
+
+  it("auch am Limit der zweiten Instanz endet der Lauf; ohne ihr Urteil hängt er die Seite nicht an", async () => {
+    const half = judges({ [MASSAGE_TITLE]: "unklar" }, { [MASSAGE_TITLE]: "limit" });
+    const { run } = await pflege({ pages, judges: half });
+    expect([run.abort, run.append]).toEqual(["limit", []]);
+    expect(run.states.nuernberg?.erkundung).toMatchObject([
       { anbieter: P, offen: [{ url: expect.stringContaining(URL_C), score: 99 }] },
     ]);
   });

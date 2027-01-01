@@ -1,9 +1,9 @@
 /**
  * `pipeline publish RUN_DIR` nach dem Nachtlauf (Plan 0032, E6): prüft, committet den Zustand des Laufs und pusht
- * nach `main`. Vor dem Push holt es fremde Commits per Rebase nach; ein Konflikt bricht ohne Push ab (Workflow rot). Committet werden nur
- * `data/raw/`, `data/offers.json`, `data/ruhend.json` (ruhende Angebote, Plan 0061, E2), beide auch je weiterem
- * Netz unter `data/netze/` (Plan 0078, E3), und `data/kosten.csv`; jede
- * andere Änderung im Arbeitsbaum bricht ab.
+ * nach `main`. Vor dem Push holt es fremde Commits per Rebase nach; ein Konflikt bricht ohne Push ab (Workflow rot).
+ * Committet werden nur `data/raw/`, `data/offers.json`, `data/ruhend.json` (ruhende Angebote, Plan 0061, E2), beide auch
+ * je weiterem Netz unter `data/netze/` (Plan 0078, E3), und `data/kosten.csv`; jede andere Änderung im Arbeitsbaum
+ * bricht ab.
  * Das Token für den Push setzt der Workflow nur für diesen Schritt (`persist-credentials: false`).
  */
 
@@ -110,19 +110,30 @@ export function rebaseAndPush(git: Git, validate: () => void, o: PushOptions = {
       git(["push", "-q", "origin", "HEAD:main"]);
       return;
     } catch (e) {
-      if (attempt === PUSH_ATTEMPTS || !isBehind(git)) throw failure(`Push gescheitert (${attempt}. Versuch)`, e);
+      const why = afterFailedPush(git);
+      if (why === "angekommen") return;
+      if (attempt === PUSH_ATTEMPTS || why !== "ueberholt") throw failure(`Push gescheitert (${attempt}. Versuch)`, e);
       (o.wait ?? sleepSync)(backoffMs());
     }
   }
 }
 
-/** Steht auf `origin/main` etwas, das hier fehlt? Dann war nur ein anderer Lauf schneller */
-function isBehind(git: Git): boolean {
-  git(["fetch", "-q", "origin", "main"]);
+/**
+ * Was nach einem gescheiterten Push auf `origin/main` steht: genau dieser Stand (nur die Antwort ging verloren), etwas,
+ * das hier fehlt (ein anderer Lauf war schneller), oder keins von beidem
+ */
+function afterFailedPush(git: Git): "angekommen" | "ueberholt" | "anders" {
+  try {
+    git(["fetch", "-q", "origin", "main"]);
+  } catch {
+    // ohne Netz bleibt es beim Fehler des Pushs
+    return "anders";
+  }
+  if (git(["rev-parse", "FETCH_HEAD"]) === git(["rev-parse", "HEAD"])) return "angekommen";
   try {
     git(["merge-base", "--is-ancestor", "FETCH_HEAD", "HEAD"]);
-    return false;
+    return "anders";
   } catch {
-    return true;
+    return "ueberholt";
   }
 }

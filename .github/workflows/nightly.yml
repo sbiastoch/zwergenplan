@@ -4,7 +4,7 @@
 #            (`pnpm pipeline fetch`), Vergleich mit der Vornacht. Kein Modell, kein Schreiben nach data/, kein Push.
 #   trocken  S3.2: voller Lauf mit Modell (`pnpm pipeline nightly`, schreibt data/ nur im Runner), Gates, Bericht,
 #            Artefakte (runs/<datum>/ und data/ des Laufs). Kein Push.
-#   live     S3.4: wie trocken, danach `pipeline publish` (Commit nach main, `pull --rebase`, Konflikt → rot ohne
+#   live     S3.4: wie trocken, danach `pipeline publish` (Commit nach main, Rebase, Konflikt → rot ohne
 #            Push) und CI per workflow_dispatch (ein Push mit GITHUB_TOKEN startet sonst keine CI). Nur auf main.
 #            Erst einschalten, wenn ADR 0026 (Abweichung von ADR 0002: Push aus Actions) mindestens vorgeschlagen ist.
 #

@@ -214,6 +214,33 @@ describe("rebaseAndPush: ein anderer Lauf ist schneller (Plan 0104, E7)", () => 
     expect(origin.git("log", "-1", "--format=%s", "main").trim()).toBe("fremd 6");
   });
 
+  it("kam der Push an und nur die Antwort ging verloren, gilt er", () => {
+    const { origin, work, run } = setup();
+    write(work.dir, "data/kosten.csv", "kopf\n");
+    const git = (args: string[]) => {
+      const out = run(args);
+      if (args[0] === "push") throw new Error("Verbindung abgebrochen");
+      return out;
+    };
+    expect(publishNightly({ git, message: "data: Nachtlauf", validate: () => {} })).toEqual({ pushed: true });
+    expect(origin.git("log", "-1", "--format=%s", "main").trim()).toBe("data: Nachtlauf");
+  });
+
+  it("fällt nach dem Push auch das Nachsehen aus, nennt der Fehler den Push", () => {
+    const { work, run } = setup();
+    write(work.dir, "data/kosten.csv", "kopf\n");
+    let isPushed = false;
+    const git = (args: string[]) => {
+      if (args[0] === "push") {
+        isPushed = true;
+        throw new Error("Zeitüberschreitung beim Push");
+      }
+      if (args[0] === "fetch" && isPushed) throw new Error("kein Netz");
+      return run(args);
+    };
+    expect(() => publishNightly({ git, message: "x", validate: () => {} })).toThrow(/Zeitüberschreitung beim Push/);
+  });
+
   it("ein Push, der aus anderem Grund scheitert, wird nicht wiederholt", () => {
     const { work, run } = setup();
     write(work.dir, "data/kosten.csv", "kopf\n");
