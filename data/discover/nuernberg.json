@@ -38,9 +38,9 @@
    "datum": "2027-01-01"
   },
   {
-   "id": "frankenkids-eventkalender",
    "host": "frankenkids.de",
    "name": "frankenkids",
+   "id": "frankenkids-eventkalender",
    "grund": "Kalender eines Verlags, wird nicht ausgelesen (Plan 0108)",
    "datum": "2027-01-01"
   }
