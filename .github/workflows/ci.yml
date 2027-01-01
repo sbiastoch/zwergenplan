@@ -93,7 +93,7 @@ jobs:
   # chromium 4/4 mit 18,6.
   # Stand 2027-01-01 (Plan 0104, E5): 8 + 4. Mit 6 + 3 dauerten vier Läufe 15,8–21,6 Min.; die Blöcke brauchten für die
   # Tests allein bis zu 13,3 Min. Ein voller Lauf belegt 15 Jobs zugleich, 20 erlaubt GitHub im kleinsten Tarif. Laufen
-  # Branch und main zugleich, warten sie in jeder Aufteilung aufeinander; kürzere Blöcke geben Plätze früher frei.
+  # Branch und main zugleich, warten sie in jeder Aufteilung aufeinander.
   # Auswahl (Plan 0029, B5): Die Matrix bleibt statisch, Playwright shardet nach dem Spec-Filter, ein leerer Shard
   # endet grün, weil nur bei gesetzter Auswahl ${SPECS:+--pass-with-no-tests} dazukommt; die volle Suite auf main
   # bleibt ohne diese Option, ein leerer Lauf wäre dort rot (Arch-Review M1). Auf main läuft der Job bei jedem Stand mit

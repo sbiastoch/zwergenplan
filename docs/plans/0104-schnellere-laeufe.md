@@ -143,10 +143,10 @@ nachtlauf:
 
 ### Stufe 2 – Mehr Shards in der CI
 
-**E5 – chromium in 6 statt 4, WebKit in 3 statt 2 Shards.** Nur die Matrix in `.github/workflows/ci.yml` und ihr Test ändern sich, geprüft wird dasselbe. Ein voller Lauf belegt dann 12 statt 9 Jobs zugleich. GitHub erlaubt im Tarif Free 20 gleichzeitige Jobs, in Pro 40 (Dokumentation; welcher Tarif gilt, ist nicht geprüft). Mit sechs Daten-Jobs daneben passt das auch in Free. Die Stufe steht so früh, weil sie klein ist, an nichts hängt und jede weitere Stufe schneller live bringt.
+**E5 – chromium in 8 statt 4, WebKit in 4 statt 2 Shards.** Nur die Matrix in `.github/workflows/ci.yml` und ihr Test ändern sich, geprüft wird dasselbe. Ein voller Lauf belegt dann 15 statt 9 Jobs zugleich (12 Shards, `check`, `smoke`, `vitals`). GitHub erlaubt im Tarif Free 20 gleichzeitige Jobs, in Pro 40 (Dokumentation; welcher Tarif gilt, ist nicht geprüft). Neben sechs Daten-Jobs wartet in Free also kurz ein Job. Die Stufe steht so früh, weil sie klein ist, an nichts hängt und jede weitere Stufe schneller live bringt.
 
-- *Zuerst verworfen, seit dem 1.1.2027 gebaut: 8 und 4.* Zwei volle Läufe zugleich (Branch und `main`) brauchen dann 30 statt 24 Plätze. Mehr als die 20 im Tarif Free sind aber beide, und kürzere Blöcke geben Plätze früher frei. Die Messung zu Stufe 2 zeigte, dass 6 und 3 das Ziel auch ohne Nachbarn verfehlen.
-- *Browser-Installation:* Der erste Versuch in `.github/install-browsers.sh` endet nach 75 statt 150 s. Sie dauert sonst 14 bis 41 s; am 1.1.2027 hing sie in drei von 36 Blöcken und verlängerte den vierten Lauf um gut 2 Min.
+- *Zwischenstand 6 und 3:* lief zuerst, weil zwei volle Läufe zugleich (Branch und `main`) mit 8 und 4 30 statt 24 Plätze brauchen. Die Messung zeigte, dass 6 und 3 das Ziel auch ohne Nachbarn verfehlen (Schritt „Stufe 2“). Über 20 Plätze brauchen beide Aufteilungen. Ob sich zwei volle Läufe mit 8 und 4 mehr aufhalten als mit 6 und 3, ist nicht gemessen.
+- *Browser-Installation:* Am 1.1.2027 hing sie in drei von 36 Blöcken und verlängerte den vierten Lauf um gut 2 Min. Ursache war jedes Mal der Azure-Spiegel der Runner (22 MB in 150 s nicht geschafft); der zweite Versuch ohne ihn brauchte bei chromium 17 s. Der erste Versuch in `.github/install-browsers.sh` endet deshalb für chromium nach 75 s (sonst 14 bis 28 s) und für WebKit nach 120 s (sonst 22 bis 41 s, in Plan 0013 bis 60 s) statt nach 150. Mit 12 Blöcken trifft ein langsamer Spiegel wohl häufiger einen davon; er kostet dann höchstens halb so viel. Bleibt das ein Ärgernis, steht der nächste Schritt in `docs/ideas.md` („Browser-Installation in CI robuster“).
 
 ### Stufe 3 – Eigene Spur je Netz
 
@@ -285,7 +285,7 @@ Im Zweifel gilt die strengere Zeile. Die Zuordnung prüft ein Test: Jede Datei u
 | Stufe | Dateien |
 |---|---|
 | 1 | `CLAUDE.md` (Arbeitsweise, Punkt 6), Skill `babyevents-nuernberg` (Sperre, Nachtlauf), `docs/architecture.md` (Punkte „Nachtlauf“, „Entdecken“, „Pflege live“, „Fundstellen“); `scripts/pipeline/lib/refresh.ts`, `scripts/pipeline/lib/raw.ts`, Export `schema/provider-raw.schema.json`, Nachtrag zu ADR 0049, Verweis in ADR 0047; `.github/workflows/nightly.yml`, `.github/workflows/nightly-netz.yml`, `.github/workflows/discover.yml` mit `scripts/lib/nightly-workflow.test.ts` und `scripts/lib/discover-workflow.test.ts`; `scripts/pipeline/io/discover-git.ts`, `scripts/pipeline/cli.ts` |
-| 2 | `.github/workflows/ci.yml`, `scripts/lib/ci-workflow.test.ts`; `CLAUDE.md` (das Beispiel `--shard=1/2` für WebKit wird `1/3`) |
+| 2 | `.github/workflows/ci.yml`, `scripts/lib/ci-workflow.test.ts`, `.github/install-browsers.sh`; `CLAUDE.md` und `scripts/e2e-local.ts` (das Beispiel `--shard=1/2` für WebKit wird `1/4`) |
 | 3 | `nightly.yml`, `discover.yml`, `.github/workflows/fahrplan.yml` und ihre Tests (`scripts/lib/timetable-workflow.test.ts`); `scripts/pipeline/io/publish.ts`, `io/discover-git.ts`, `io/geocode.ts`, `io/http.ts`, `io/site-crawl.ts`, `io/fetch-inputs.ts`, `io/nightly.ts`, `io/admission-step.ts` und der Schritt des ID-Gates, `cli.ts`; neues Modul `shared-hosts.ts` unter `scripts/pipeline/lib/` (Faktor je Host und Zahl der Netze, rein); `docs/architecture.md` (Punkte „Nachtlauf“ und „Entdecken“), Skill (Sperre, Probeläufe); neues ADR |
 | 4 | `discover.yml` und Test; `scripts/pipeline/lib/cost.ts`, `scripts/pipeline/lib/pflege.ts`, `scripts/pipeline/io/pflege.ts`, `scripts/pipeline/cli.ts`; `docs/architecture.md` (Punkte „Pflege trocken“ und „Pflege live“: 240 Minuten), Skill; Nachtrag zu ADR 0063 |
 | 5 | `nightly.yml` und `nightly-netz.yml` mit `scripts/lib/nightly-workflow.test.ts`; `io/http.ts`, `io/browser.ts`, `io/detail-fetcher.ts`, `io/fetch-inputs.ts` (Kandidaten in der Reihenfolge des Plans), `io/page-search-step.ts`, `io/nightly.ts`, `io/refresh.ts`, `lib/refresh.ts` (Regel für Sammelkalender, gemeinsam mit dem Vergleich), `lib/fetch.ts`, `cli.ts`; neue Module `recording.ts` (Mitschnitt) und `fetch-details.ts` (Kursseiten ohne Modell) unter `scripts/pipeline/io/`, `input-diff.ts` (Vergleich, rein) und `change-checks.ts` (Tabelle aus E11, rein) unter `scripts/pipeline/lib/`; Skill, Abschnitt 5; Nachtrag zu ADR 0041, Punkt 9, erst nach der Eichung; letzter Satz des Punkts „Fundstellen“ in `docs/architecture.md` |
@@ -312,7 +312,7 @@ Jede Stufe geht für sich live. Es gilt `pnpm verify` und `/arch-review`; E2E lo
 **Stufe 2:** Matrix und Test ändern, drei Läufe auf `main` messen. Die Stufe kann auch vor oder neben Stufe 1 gehen.
 
 - *Ergebnis mit 6 und 3 (1.1.2027):* 17,5, 15,8, 21,6 und 18,1 Min. (Läufe 53060907871, 53064359871, 53067249950 und 53072643524), im Median 17,8 statt vorher 20,4. Das Ziel von 15 ist damit verfehlt, aus drei Gründen: Die Blöcke mit chromium brauchen für die Tests allein 8 bis 14 Min. In zwei Läufen hing die Browser-Installation 2,5 Min. Und neben einer vollen CI auf dem Branch warteten einzelne Blöcke bis zu 6 Min. auf einen Runner.
-- *Danach 8 und 4 und ein kürzerer erster Versuch der Installation (E5).* Wieder drei Läufe auf `main` messen.
+- *Danach 8 und 4 und ein kürzerer erster Versuch der Installation (E5).* Zu erwarten sind 10 bis 11 Min. für die Tests im längsten Block und 13 bis 14 insgesamt: Playwright teilt nach Testzahl, der längste Block schrumpft also nicht im Verhältnis. E2E lokal entfällt: Die Änderung betrifft nur die Aufteilung in Actions, die der Lauf auf dem Branch zeigt. Verfehlen auch diese Läufe das Ziel, ist die schiefe Aufteilung dran (`docs/ideas.md`, „E2E-Shards von chromium neu verteilen“).
 
 **Stufe 3**
 
@@ -389,6 +389,8 @@ Test-first, je Stufe:
 | Ein Host, der nicht im Katalog steht (Widget, Weiterleitung), wird aus zwei Spuren angefragt | jede Spur hält ihren Abstand; schlimmstenfalls doppelte Rate an wenigen Seiten | den Host im Katalog nennen |
 | Eine Daten-Änderung läuft mit Code, dessen CI auf `main` noch rot wird (E1) | `check` war auf dem Branch grün, die Gates laufen im Lauf; die Daten gehen erst live, wenn der Code grün ist | wie heute nach einem roten `main` |
 | Der Vergleich übersieht etwas, das ein voller Schattenlauf gefunden hätte | Eichung vor der Umstellung, strengere Zeile im Zweifel, ID-Gate in jeder Nacht | voller Schattenlauf bleibt als Befehl erhalten |
+| Mehr Shards warten länger auf Runner oder lassen Tests flackern | Messung mit getrennter Wartezeit | Matrix und Test zurück auf 6 und 3 |
+| Der kürzere erste Versuch bricht eine gesunde Installation ab | zwei weitere Versuche mit 150 s, zusammen unter dem Limit des Schritts (Test) | Limit wieder 150 s |
 | Der kurze Nachtlauf ist rot, weil sein einziger Anbieter stört | Veröffentlicht wird trotzdem, was gelesen ist; die nächste Nacht holt den Rest | Job entfernen |
 
 Keine Stufe verschiebt ein Gate hinter das Schreiben der Daten, und keine endet mit einer Aufgabe für einen Menschen.
@@ -400,7 +402,7 @@ Gemessen sind Nachtlauf, CI und der Abstand zum nächsten Nachtlauf. Die Dauer d
 | Stufe | Heute | Danach | Gewinn | Aufwand |
 |---|---|---|---|---|
 | 1 | Pflege startet 20 Min. nach dem Push; neue Kurse kommen mit dem nächsten Nachtlauf (31.12.: 17 bis 18 Std.) | sofort; etwa 15 Min. nach der Pflege | 20 Min. je Änderung, dazu 18 bei getrennten Pushes; **bis etwa 1.000 Min.**, bis Funde ohne Zutun in der App stehen | klein bis mittel: Einbruchschutz mit Schema, Umbau zweier Workflows |
-| 2 | volle Suite 20 Min. | etwa 14 | **6 Min.** je Lauf mit Code | sehr klein |
+| 2 | volle Suite 20 Min. | 13 bis 14 mit 8 und 4 Shards (Prognose; mit 6 und 3 waren es 17,8) | **6 bis 7 Min.** je Lauf mit Code | klein |
 | 3 | Nacht 43 bis 77 Min.; Pflege aller Netze nacheinander 12 bis 16 Std. | 17 bis 34 Min.; 6 bis 8 Std. | **25 bis 43 Min.** je Nacht, **360 bis 480 Min.** je Durchgang der Pflege | mittel bis groß: Workflows, Push, Takt, ADR |
 | 4 | erste Funde eines großen Netzes nach 4 bis 5 Std. | nach etwa 105 Min. (Etappe 80, Übergabe 5, Nachtlauf 10, CI 5, Puffer) | **135 bis 195 Min.** bis zu den ersten Funden; der ganze Lauf dauert etwa 30 Min. länger | mittel |
 | 5 | Schattenlauf über alle Netze 2 bis 3 Std. nacheinander, dazu das Nutzungsfenster | Vergleich 15 bis 20 Min., Lesen nur der geänderten Einheiten | **90 bis 150 Min.** je Änderung am Abruf; weniger, wenn `io/http.ts` oder `io/browser.ts` selbst sich ändert | mittel bis groß: zwei Module, Modus, Eichung |
@@ -414,7 +416,7 @@ Die Reihenfolge folgt dem Gewinn je Aufwand. Stufe 3 setzt `queue` und die Grupp
 ## Abnahme
 
 1. **Stufe 1:** Ein fertiger Pflegelauf mit neuen Seiten zieht ohne Zutun einen Nachtlauf nach sich, und die Angebote stehen höchstens 30 Min. nach seinem Push auf der Website. In zwei Wochen wird kein Daten-Lauf verdrängt oder abgewiesen, keiner bricht wegen eines fremden Commits ab, und kein Einbruch wird am selben Tag übernommen.
-2. **Stufe 2:** Median dreier Läufe auf `main` höchstens 15 Min., keine zusätzlichen flackernden Tests.
+2. **Stufe 2:** Die ersten drei vollen Läufe auf `main` mit 8 und 4, vom Auslösen bis zum Ende von `deploy`, im Median höchstens 15 Min. Wartezeit auf Runner und Hänger der Installation stehen getrennt daneben. Nicht mehr flackernde Tests als vorher: In den vier Läufen mit 6 und 3 war es einer.
 3. **Stufe 3:** Der Nachtlauf aller Netze dauert so lange wie sein längstes Netz plus höchstens 5 Min. Keine Angebots-ID geht verloren (`waechter` ohne Befund `ids`, der nicht auch ohne Spuren entstünde), kein Lauf scheitert am Push, höchstens vier Anfragen je Minute an Nominatim über alle Läufe.
 4. **Stufe 4:** Erste Funde eines großen Netzes nach höchstens 2 Std. in der App, und die nächste Etappe beginnt nie vor deren Nachtlauf. Alle Etappen zusammen lesen mindestens so viele Seiten wie der Lauf mit 240 Min. (Vergleich: `lauf.json` von 53000676573).
 5. **Stufe 5:** Eichung (a) bis (d) erfüllt.
@@ -459,3 +461,15 @@ Unabhängig geprüft; ein Blocker, sechs Majors, sieben Minors, dazu ein Vorschl
 
 - **M4 (E6):** Richtig beobachtet, aber mit M5 entfällt der Neustart, um den es ging. Dieselbe Falle hätte die nächste Etappe gehabt; dort gilt die Lehre jetzt (aufgelöste Werte aus `modus`, Test mit `event=schedule`).
 - **M6, zweiter Vorschlag** (für Änderungen an Anfrage oder Rendern die strengere Zeile, also ein voller Schattenlauf): abgelehnt. Holt `main` selbst, sieht der Vergleich die Änderung. Ein voller Schattenlauf fände nicht mehr, kostete aber das Nutzungsfenster.
+
+## Review zu E5, 8 und 4 Shards (2027-01-01) – Verdict: Freigabe mit Änderungen
+
+Übernommen:
+
+- **M1:** Limit je Browser statt 75 s für beide, mit getrennten Messwerten.
+- **M2:** E5 beschreibt jetzt 8 und 4; der Satz zu sechs Daten-Jobs in Free stimmt wieder.
+- **M3:** Ursache der Hänger aus den Logs, Prognose und nächster Schritt stehen im Plan.
+- **M4:** Die Abnahme nennt Auswahl, Anfang und Ende der Messung, Wartezeit und Flackern.
+- **Minor:** Beispiel in `scripts/e2e-local.ts`, betroffene Dateien, erwarteter Gewinn, Rückweg, unbelegter Satz zu Nachbarläufen, Test für die Summe der Zeitlimits, Begründung zu E2E lokal.
+
+Verschoben: Die Angabe „etwa 10 Minuten“ für die volle Suite in `CLAUDE.md` wird nach der Messung berichtigt.

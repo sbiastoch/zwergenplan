@@ -22,6 +22,11 @@ const workflow: {
 const gates = workflow.jobs["gates"];
 const check = gates?.steps.find((s) => s.name?.startsWith("Datenweg"));
 
+/** Schritte eines Workflows, soweit der Test zu install-browsers.sh sie liest */
+type Installing = {
+  jobs: Record<string, { steps?: Array<{ run?: string; "timeout-minutes"?: number }> }>;
+};
+
 /** getrackte Dateien des Projekts, nur lesend und ohne geerbte GIT_*-Variablen */
 const tracked = () =>
   execFileSync("git", ["ls-files", "-z"], { encoding: "utf8", env: withoutGitEnv() })
@@ -34,6 +39,25 @@ describe("ci.yml: Shards der E2E-Suite (Plan 0104, E5)", () => {
     const parts = (engine: string, total: number) =>
       Array.from({ length: total }, (_, i) => ({ engine, shard: i + 1, total }));
     expect(include).toEqual([...parts("chromium", 8), ...parts("webkit", 4)]);
+  });
+});
+
+describe("install-browsers.sh (Plan 0104, E5)", () => {
+  it("alle Versuche zusammen passen in das Zeitlimit jedes Schritts, der nur installiert", () => {
+    const script = readFileSync(".github/install-browsers.sh", "utf8");
+    const limits = [...script.matchAll(/first=(\d+)/g)].map((m) => Number(m[1]));
+    const rest = Number(/\? first : (\d+)\)/.exec(script)?.[1]);
+    const grace = Number(/timeout -k (\d+) /.exec(script)?.[1]);
+    expect(limits).toHaveLength(2);
+    const worstSec = Math.max(...limits) + 2 * rest + 3 * grace;
+    const steps = tracked()
+      .filter((f) => f.startsWith(".github/workflows/"))
+      // Cast: nur die zwei Felder, die der Test liest
+      .flatMap((f) => Object.values((parse(readFileSync(f, "utf8")) as Installing).jobs))
+      .flatMap((job) => job.steps ?? [])
+      .filter((s) => s.run?.trim().startsWith(".github/install-browsers.sh"));
+    expect(steps.length).toBeGreaterThan(5);
+    for (const s of steps) expect((s["timeout-minutes"] ?? 0) * 60).toBeGreaterThan(worstSec);
   });
 });
 
