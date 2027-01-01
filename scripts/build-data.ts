@@ -50,7 +50,14 @@ import { checkSharePages, imprintPage, notFoundPage, offerSharePage, providerSha
 import { type StatsInput, statsOf } from "./lib/stats.ts";
 import { accessIssues, transitGates } from "./transit/gates.ts";
 import { buildDriveTable, driveGates } from "./transit/streets.ts";
-import { buildTransitTables, bytesPerCell, cityPrefixes, maxBytesPerCell, perCellIssues } from "./transit/table.ts";
+import {
+  alignedPlaces,
+  buildTransitTables,
+  bytesPerCell,
+  cityPrefixes,
+  maxBytesPerCell,
+  perCellIssues,
+} from "./transit/table.ts";
 
 const source = dataSource();
 /** Bestand je Netz (Plan 0078, E3); `vgn` steht immer vorn */
@@ -177,7 +184,7 @@ for (const network of NETWORK_IDS) {
   }
   if (timetable.kind !== "ok") continue;
   // nur Angebote mit Lage (Plan 0086, E4)
-  const places = stocks.find((x) => x.network === network)?.site.offers.map((o) => o.venue.geo) ?? [];
+  const places = alignedPlaces(stocks.find((x) => x.network === network)?.site.offers.map((o) => o.venue.geo) ?? []);
   const started = performance.now();
   const { table, lines, stats } = buildTransitTables(timetable.timetable, places, cityPrefixes(network));
   const seconds = (performance.now() - started) / 1000;
@@ -190,7 +197,7 @@ for (const network of NETWORK_IDS) {
   if (decoded)
     reachFrom.set(network, ({ name, point }) => transitReach(decoded, { source: "stadtteil", label: name, point }));
   const took = seconds.toLocaleString("de-DE", { maximumFractionDigits: 1, minimumFractionDigits: 1 });
-  console.log(`✓ Wegzeit ${network}: ${table.lat.length} Halte × ${table.places.length} Orte in ${took} s`);
+  console.log(`✓ Wegzeit ${network}: ${table.lat.length} Halte × ${table.places.length} Spalten in ${took} s`);
   console.log(
     `✓ Linien ${network}: ${stats.lines} Linien, ${stats.combos} Folgen, ${stats.withoutLines} Zellen ohne Linien (davon ${stats.outliers} unpassend)`,
   );
@@ -236,7 +243,8 @@ for (const network of NETWORK_IDS) {
     if (!decodeDriveTable(drive.file, table)) throw new Error(`Autozeit ${network}: auto.json passt nicht zur Tabelle`);
     write(`data/${siteDataPath(network, "auto.json")}`, JSON.stringify(drive.file));
     const cells = rows.length * columns.length;
-    const gzipMinutes = source === "real" ? gzipSync(drive.file.minutes).length : 0;
+    // rohe Bytes statt Base64, das auch Zufallswerte nie über rund 1 Byte je Zelle bringt (Plan 0107)
+    const gzipMinutes = source === "real" ? gzipSync(Buffer.from(drive.file.minutes, "base64")).length : 0;
     const driveCheck = driveGates({ network, ...drive.stats, gzipMinutes, cells });
     for (const w of driveCheck.warnings) console.log(`::warning::${w}`);
     if (driveCheck.errors.length > 0) {
@@ -244,7 +252,11 @@ for (const network of NETWORK_IDS) {
       process.exit(1);
     }
     const driveTook = ((performance.now() - driveStarted) / 1000).toLocaleString("de-DE", { maximumFractionDigits: 1 });
-    console.log(`✓ Autozeit ${network}: ${streets.streets.lat.length} Kreuzungen, ${cells} Zellen in ${driveTook} s`);
+    const perCell = bytesPerCell(gzipMinutes, rows.length, columns.length);
+    console.log(
+      `✓ Autozeit ${network}: ${streets.streets.lat.length} Kreuzungen, ${cells} Zellen in ${driveTook} s, ` +
+        `${perCell.toLocaleString("de-DE", { maximumFractionDigits: 3 })} Byte je Zelle (gzip, roh)`,
+    );
   }
   // Jeder wählbare Stadtteil der Regionen des Netzes braucht einen Zugangshalt, sonst hieße es dort „außerhalb des
   // Stadtgebiets“ (Plan 0009, Schritt 5; je Netz seit Plan 0078). Nur im echten Build: Die Fixture-Netze decken

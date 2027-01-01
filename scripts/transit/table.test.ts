@@ -11,6 +11,7 @@ import {
   walkMinutes,
 } from "../../src/domain/transit.ts";
 import {
+  alignedPlaces,
   areaId,
   buildTransitTables,
   bytesPerCell,
@@ -401,6 +402,36 @@ describe("withoutAccess", () => {
       point: { lat: 49.4485, lon: 11.059 - meters / (111_195 * Math.cos((49.4485 * Math.PI) / 180)) },
     });
     expect(withoutAccess(table, [west(700), west(900)]).map((o) => o.id)).toEqual(["w900"]);
+  });
+});
+
+describe("alignedPlaces (Plan 0107)", () => {
+  it("füllt auf ein Vielfaches von 3 auf, mit Nachbarn eines echten Orts", () => {
+    for (let n = 1; n <= places.length; n++) {
+      const input = places.slice(0, n);
+      const out = alignedPlaces(input);
+      expect(out.length % 3, `${n} Orte`).toBe(0);
+      expect(out.length - n).toBeLessThan(3);
+      expect(out.slice(0, n)).toEqual(input);
+      expect(new Set(out.map(placeKey)).size).toBe(out.length);
+      for (const p of out.slice(n)) expect(haversineMeters(p, input[n - 1] as GeoPoint)).toBeLessThan(5);
+    }
+  });
+  it("zählt Doppelte einmal und erfindet ohne Orte keine", () => {
+    expect(alignedPlaces([theater, theater, bibliothek, musikschule])).toEqual([theater, bibliothek, musikschule]);
+    expect(alignedPlaces([])).toEqual([]);
+  });
+  it("lässt die Werte der echten Orte gleich", () => {
+    const plain = buildTransitTables(fixture, places, VGN).table;
+    const filled = buildTransitTables(fixture, alignedPlaces(places), VGN).table;
+    const a = decodeTransitTable(plain, new Set(plain.places));
+    const b = decodeTransitTable(filled, new Set(plain.places));
+    const column = (t: typeof a, key: string) => {
+      const col = t?.columns.get(key) ?? -1;
+      return t ? Array.from(t.lat, (_, row) => t.minutes[row * t.places.length + col]) : undefined;
+    };
+    expect(filled.places).toHaveLength(6);
+    for (const key of plain.places) expect(column(b, key)).toEqual(column(a, key));
   });
 });
 

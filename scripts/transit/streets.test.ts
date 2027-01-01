@@ -184,7 +184,8 @@ describe("driveGates (E4/E5)", () => {
     expect(warnings.join()).toMatch(/vrr.*51\.2,6\.7.*800 m/);
   });
   it("zu viele Byte je Zelle sind ein Fehler", () => {
-    expect(driveGates({ ...input, gzipMinutes: 83 }).errors.join()).toMatch(/0,83 Byte je Zelle, erlaubt 0,82/);
+    expect(driveGates({ ...input, gzipMinutes: 78 }).errors).toEqual([]);
+    expect(driveGates({ ...input, gzipMinutes: 79 }).errors.join()).toMatch(/0,79 Byte je Zelle, erlaubt 0,78/);
     expect(driveGates({ ...input, gzipMinutes: 0, cells: 0, empty: 0 }).errors).toEqual([]);
   });
   it("zu viele Zellen ohne Zeit sind ein Fehler: Der Auszug taugt nicht", () => {

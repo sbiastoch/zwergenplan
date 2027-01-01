@@ -224,4 +224,4 @@ Weitere Kandidaten außerhalb der Tabelle in E8 haben nichts gebracht: Minifier-
 
 - **Ausgangslage:** `Onboarding JS (lazy)` lag bei 7,29 von 7,3 kB. Der Schritt „Weg“ bekommt mit der Wahl des Verkehrsmittels ein zweites Bild (Auto) und zwei weitere Texte, beides Teil des vom Nutzer freigegebenen Mockups. Gemessen 7,63 kB. Der Umschalter selbst liegt im Start, weil Filter und Kind-Sheet ihn auch zeigen.
 - **Alternative:** Tram-Bild für alle. Es passt nicht zu „mit dem Auto“ und widerspräche dem Mockup.
-- **Folge:** `.size-limit.json` setzt `Onboarding JS (lazy)` auf 7,7 kB und führt `Auto-Daten` mit 80 kB. Der Chunk lädt nur beim ersten Öffnen; das Startbudget bleibt bei 150 kB (ADR 0061).
+- **Folge:** `.size-limit.json` setzt `Onboarding JS (lazy)` auf 7,7 kB und führt `Auto-Daten` mit 80 kB (seit Plan 0107: 145 kB). Der Chunk lädt nur beim ersten Öffnen; das Startbudget bleibt bei 150 kB (ADR 0061).

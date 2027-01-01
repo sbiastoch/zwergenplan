@@ -45,7 +45,7 @@ Die Wegzeit zeigt nur Minuten („ca. 25 Min. mit Bus & Bahn“). Gewünscht ist
    - es keinen Weg gibt,
    - oder die Fahrzeit der Folge nicht zur Angabe passt (Abweichung > max(3 Min., 25 %); Startwert, festgelegt nach Messung in Plan 0012).
 5. **Eigene Datei `public/data/linien.json`:**
-   - entsteht bei jedem Build, eigenes Budget 40 kB gzip (**seit Plan 0051: 72 kB**, Nachtrag unten);
+   - entsteht bei jedem Build, eigenes Budget 40 kB gzip (**seit Plan 0051: 72 kB, seit Plan 0107: 100 kB**, Nachträge unten);
    - zwei Byte-Ebenen (erste und zweite Linie);
    - über eine Inhaltskennung (`id` in `wegzeit.json`, `table` in `linien.json`, gebildet über den Inhalt beider Dateien) an die Tabelle gebunden;
    - gleiche Lizenz und Namensnennung (CC BY-SA 3.0 DE).
@@ -88,3 +88,6 @@ Die Wegzeit zeigt nur Minuten („ca. 25 Min. mit Bus & Bahn“). Gewünscht ist
 
 Nutzerentscheid vom 2026-10-27: „Wähle auch Größenbudgets, die Sinn ergeben und nicht unmotiviert eng bemessen sind“. Bei 89 Orten maß `linien.json` 40,11 kB gzip und riss das Budget von 40 kB. Neu gilt `Linien-Daten` 72 kB, passend zu 120 kB der Tabelle (ADR 0011, Nachtrag): etwa 165 Orte. `data:build` prüft mit echten Daten höchstens 0,75 Byte gzip je Zelle in `first` + `second` (gemessen 0,60).
 
+## Nachtrag (2027-01-01, Plan 0107): Budget 100 kB
+
+`Linien-Daten` bekommt 100 statt 72 kB, gerechnet für 250 Orte. Bei 146 Orten maß die Datei 68,1 kB. Seit der Build die Spalten auf ein Vielfaches von 3 auffüllt (ADR 0011, Nachtrag), sind es 45,5 kB. Die Grenze von 0,75 Byte je Zelle bleibt (gemessen 0,41).
