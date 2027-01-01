@@ -45,7 +45,7 @@
    "inputHash": "2a20def9ae46f208a0b3be14d1899feab66179833f7f3653d7dc8ce6dd6be4d2",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:19:14+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -67,7 +67,7 @@
    "inputHash": "25e949e01b8f2864596553ddb856f05104159ff2a1dbf39bdf0ffc7ef7841edd",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:19:14+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -81,6 +81,27 @@
     "doubts": 1
    },
    "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+  }
+ },
+ "added": {
+  "kxztj4y4": {
+   "places": {
+    "value": "frei",
+    "url": "https://www.sv-johannis07.de/eltern-kind-turnen",
+    "keys": [
+     "7nRLbtVQqkAU"
+    ],
+    "on": "2027-01-01",
+    "confirmedAt": "2027-01-01T04:41:21+01:00"
+   }
+  }
+ },
+ "asked": {
+  "kxztj4y4": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "mrAAJL89a2vZ"
+   }
   }
  }
 }

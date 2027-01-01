@@ -434,7 +434,7 @@
    "inputHash": "2d0803fea2acd4043f16e99fbea4d47ed4163bd0d37bc95167c40650fd189a54",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:19:14+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -463,5 +463,101 @@
    },
    "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   }
+ },
+ "asked": {
+  "zp26dp9p": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "6jKFwYm1R9ha"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "6jKFwYm1R9ha"
+   }
+  },
+  "c8rp355e": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "6jKFwYm1R9ha"
+   }
+  },
+  "bnwen2wo": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "6jKFwYm1R9ha"
+   }
+  },
+  "aewn5638": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "6jKFwYm1R9ha"
+   }
+  },
+  "4u45horx": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "6jKFwYm1R9ha"
+   }
+  },
+  "lql9emun": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "6jKFwYm1R9ha"
+   }
+  },
+  "gkjwk68p": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "6jKFwYm1R9ha"
+   }
+  },
+  "05iqdudv": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "6jKFwYm1R9ha"
+   }
+  },
+  "cqu3xvco": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "6jKFwYm1R9ha"
+   }
+  },
+  "sza9u4nn": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "6jKFwYm1R9ha"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "6jKFwYm1R9ha"
+   }
+  },
+  "t3784elr": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "6jKFwYm1R9ha"
+   }
+  },
+  "lrtipbup": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "6jKFwYm1R9ha"
+   }
+  },
+  "ppdb3xzr": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "6jKFwYm1R9ha"
+   },
+   "age": {
+    "on": "2027-01-01",
+    "text": "6jKFwYm1R9ha"
+   }
+  }
+ },
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "nirgends"
  }
 }

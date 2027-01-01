@@ -583,7 +583,7 @@
    "inputHash": "52749948e695c97cb496406c13c3cb5e18c6055c91a49c4a6322060d2d6d25e8",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:19:14+01:00",
    "changedAt": "2026-12-31T09:33:27+01:00",
    "read": {
     "whole": "2026-12-30T17:00:09+01:00",
@@ -603,6 +603,62 @@
     ]
    },
    "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
+  }
+ },
+ "asked": {
+  "8xslcpw5": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "lzy64gnbOsoj"
+   }
+  },
+  "excpu0e4": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "lzy64gnbOsoj"
+   }
+  },
+  "j2ikbu08": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "lzy64gnbOsoj"
+   }
+  },
+  "iw7fso5p": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "lzy64gnbOsoj"
+   }
+  },
+  "rdurm2c2": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "lzy64gnbOsoj"
+   }
+  },
+  "ewtbrra6": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "lzy64gnbOsoj"
+   }
+  },
+  "d1nzvp4i": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "lzy64gnbOsoj"
+   }
+  },
+  "5upo80i6": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "lzy64gnbOsoj"
+   }
+  },
+  "v45rnsx7": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "lzy64gnbOsoj"
+   }
   }
  }
 }

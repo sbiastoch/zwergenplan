@@ -321,7 +321,7 @@
    "inputHash": "3e6cbc8bed8106b2e44e307224c5bb25f04e421dcbb015a3fd8c0b056045646f",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:19:14+01:00",
    "changedAt": "2026-12-31T09:33:27+01:00",
    "sources": [
     "evtermine"
@@ -338,6 +338,34 @@
     ]
    },
    "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
+  }
+ },
+ "asked": {
+  "8f8v9oef": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "86oIvgfIPAXA"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "86oIvgfIPAXA"
+   }
+  },
+  "4en4wm2x": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "86oIvgfIPAXA"
+   }
+  },
+  "kg90oz46": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "86oIvgfIPAXA"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "86oIvgfIPAXA"
+   }
   }
  }
 }

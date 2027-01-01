@@ -3,22 +3,23 @@
  "units": {
   "seite:https://www.nuernberg.de/cgi-bin/ajax_vk.pl?ABFRAGE=%28ortID%20%3D%3D%206239%29&AUSGABEFELDER=TITEL,UNTERTITEL,BESCHREIBUNG,DATUM,AUSVERKAUFT&MAX_LIMIT=300&ALLETERMINE=1&ORDER=DATUM&START_DATUM={von}&USERNAME=KundF": {
    "events": [],
-   "inputHash": "06fe9394620537e300809a63e75ac8b02dd5ae474fb27ddbd656bea728aa75b2",
+   "inputHash": "15d4283376ea70f78bdf3fac9bcf998b2b7ca6b6d69a68f5dfb4f782244c628f",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:19:14+01:00",
    "changedAt": "2026-12-07T11:24:07+01:00",
    "emptySince": "2026-12-07T11:24:07+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
+    "until": "2028-01-01",
     "excerpt": "8a8c713fce79583e",
-    "lines": "EOWAsxAh-1lterT3U5e_zqAyQfMqW9NWno_yGSrnaBAh-1ltr4bNARl30i-76ugFqYYi1Fp2Ah-1ltlZkshfk7x1wl0Qs2qn5SoYE8Ah-1ltpZtkYN5SoYE8T1PNoYOdS1TgT-0AvYlZkshfk7x1wl0Qs2qn5SoYE8io6wLA0Qs2qnz64NQk0Qs2qn",
+    "lines": "zhmR4DAh-1ltehtQl98FC88yWwCr3uaa8bxfYI0Gz_0Qs2qn",
     "at": [],
     "other": {
-     "vorbei": "2-31"
+     "vorbei": "2,8"
     }
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
   },
   "seite:https://www.nuernberg.de/internet/kuf_kultur/kinderkulturnacht.html": {
    "events": [
@@ -64,7 +65,7 @@
    "inputHash": "0771da1a0b1dc691c5da8a2aca04a763a556d22cbd1ddcaf9544410d16b257eb",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:19:14+01:00",
    "changedAt": "2026-12-31T22:56:38+01:00",
    "read": {
     "whole": "2026-12-31T22:56:38+01:00",
@@ -90,7 +91,7 @@
    "inputHash": "059099c33e9d88965ba7b7833a8635f0223a78eb83c5f0f490eeabf7293eda37",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:19:14+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "emptySince": "2026-12-06T10:21:06+01:00",
    "sources": [],
@@ -115,5 +116,27 @@
    "since": "2026-12-31",
    "foundOn": "2026-12-31"
   }
- ]
+ ],
+ "asked": {
+  "qlzsqtgi": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "fK1EQ3S_dEB9"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "fK1EQ3S_dEB9"
+   }
+  },
+  "ke1sl4pg": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "fK1EQ3S_dEB9"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "fK1EQ3S_dEB9"
+   }
+  }
+ }
 }

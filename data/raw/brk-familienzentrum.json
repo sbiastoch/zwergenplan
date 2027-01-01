@@ -195,7 +195,7 @@
    "inputHash": "85cf40525b1711a8a1d9531567a93c0b4e8330aa3f3698d058d4544866d6417b",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:19:14+01:00",
    "changedAt": "2026-12-31T09:33:27+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
@@ -264,7 +264,7 @@
    "inputHash": "3abe5ee3251e0ed8eaa55ef88fdb265143cfbfaf53c15653520403238c001570",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:19:14+01:00",
    "changedAt": "2026-12-31T09:33:27+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
@@ -359,7 +359,7 @@
    "inputHash": "3ad14a37729f52e16751733a0f76c19f621df6b527ab7439d3a5ce1eb561ac6b",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:19:14+01:00",
    "changedAt": "2026-12-31T09:33:27+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
@@ -420,7 +420,7 @@
    "inputHash": "55c36cea62d0461cb25633f1d35d39bc53dd5635a1cca7b7215fadbfc19ab8e9",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:19:14+01:00",
    "changedAt": "2026-12-31T09:33:27+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
@@ -477,7 +477,7 @@
    "inputHash": "7a8f4520c3bf53a77a0e8d526cd731cfb6a70c474f0565ed605ff5702b807c19",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:19:14+01:00",
    "changedAt": "2026-12-31T09:33:27+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
@@ -662,7 +662,7 @@
    "inputHash": "372a0287fcbaf7667c35c43de573b02ce6019207e3e526ff63d1ea75b2d5417c",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-31T22:56:38+01:00",
+   "checkedAt": "2027-01-01T04:19:14+01:00",
    "changedAt": "2026-12-31T09:33:27+01:00",
    "sources": [
     "frankenkids"
@@ -684,6 +684,82 @@
     }
    },
    "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
+  }
+ },
+ "asked": {
+  "pw9kgva2": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "h4Aq9WwvkNKt"
+   }
+  },
+  "vyfoh7wm": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "fvFG6K7X57S2"
+   }
+  },
+  "e3y03hn5": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "fvFG6K7X57S2"
+   }
+  },
+  "z17mlt5b": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "-zGDYoM6NGIw"
+   }
+  },
+  "4hhiw0cf": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "-zGDYoM6NGIw"
+   }
+  },
+  "bwcz9s66": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "-zGDYoM6NGIw"
+   }
+  },
+  "qcekp4pk": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "-zGDYoM6NGIw"
+   }
+  },
+  "d6sho5ds": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "-zGDYoM6NGIw"
+   }
+  },
+  "t59a831l": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "kqe5rj-zRBTK"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "kqe5rj-zRBTK"
+   }
+  },
+  "hiru9uw0": {
+   "price": {
+    "on": "2027-01-01",
+    "text": "kqe5rj-zRBTK"
+   },
+   "places": {
+    "on": "2027-01-01",
+    "text": "kqe5rj-zRBTK"
+   }
+  },
+  "6iz4rlwh": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "PxgpVQ6dE2Qt"
+   }
   }
  }
 }
