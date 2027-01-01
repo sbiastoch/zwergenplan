@@ -119,6 +119,18 @@ Bestand danach 822 → 855 und 121 → 129, keine ID verloren. Die Januartermine
 
 **Dabei gefunden:** Eigene Seiten mit `use: info` galten als bekannt, obwohl der Nachtlauf sie nicht liest. Von 82 zeigten 20 Termine mit Kleinkindbezug, auf dreien fehlten Angebote in der App. Die Pflege prüft jetzt auch sie und hängt sie als Terminseite an. Der erste Stand davon (`903ba6c0`) verwarf eine solche Seite beim Push wieder, weil `appendAgain` den Info-Eintrag für dieselbe Seite hielt; das fand der Architektur-Review, bevor er live ging. Zwei Seiten, die laut Katalognotiz nur wiederholen, was anderswo steht, sind abgelehnt (Sternenhaus, Musikzwerge beim Mutherstudio). „Winterspielplatz“ und „Indoorspielplatz“ gelten jetzt als Kleinkindbezug (`relevance.ts`). Das wirkt auch im Nachtlauf: Solche Termine aus Sammelkalendern kommen nun bis zum Modell, das sie prüft. Gemessen ist diese Wirkung nicht.
 
+**Was die Pflege nicht finden kann, am 1.1.2027 von Hand geschlossen.** Die Pflege sucht nur auf Websites, die der Katalog kennt. Ein Vergleich mit Verzeichnissen zeigte drei Lücken davor:
+
+| Lücke | Gefunden über | Aufgenommen |
+|---|---|---|
+| ganze Rubriken großer Häuser fehlten | Rubrikenlisten der Kursportale | efa (5), ASG (4), AWO (Schwimmen), DRK, Kaiserswerther, dazu ein eigener Anbieter für die Familienzentren der Diakonie |
+| Sportvereine mit Eltern-Kind-Turnen | Vereinssuche des Landessportbunds NRW, Broschüre „kids aktiv“ der Stadt Nürnberg, Vereinskompass Oldenburg, Vereine in Stadt und Landkreis Fürth | 7 in Düsseldorf, 6 in Nürnberg, 5 in Fürth, 8 in Oldenburg |
+| Einträge im Familien-Navigator ohne eigene Website | Feld `AngebotUrl` | die Quelle `navigator` nutzt es seit `980babae` |
+
+Die Websuche des Entdeckens kennt den Begriff „Eltern-Kind-Turnen“ und fand diese Vereine trotzdem nicht: Ihre Trefferliste nennt vor allem Portale. Vorschlag für die Dauer: `docs/ideas.md`, „Vereinsverzeichnisse als Quelle des Entdeckens“.
+
+Nicht übernommen: Treffs, deren Zeiten nur im Familien-Navigator stehen (städtische Familienzentren in Düsseldorf). Dessen Texte und Termine nutzen wir nicht (Plan 0042, N1 und N2).
+
 ## Review (2026-12-31) – Verdict: Freigabe mit Änderungen
 
 Keine Blocker.
