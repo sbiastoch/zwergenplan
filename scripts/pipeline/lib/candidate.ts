@@ -27,6 +27,8 @@ export const Candidate = z.strictObject({
   organizerUrl: z.string().optional(),
   location: z.string().optional(),
   address: z.string().optional(),
+  /** Postleitzahl und Ort des Termins, sonst der Sitz des Veranstalters. Nur das Entdecken liest es, nicht das Modell */
+  town: z.string().optional(),
   geo: z.strictObject({ lat: z.number(), lon: z.number() }).optional(),
   cost: z.string().optional(),
   detailUrl: z.string(),

@@ -1009,7 +1009,7 @@ describe("fetchInputs: mehrere Sammelkalender", () => {
   afterEach(() => {
     vi.mocked(fetchSource).mockReset();
   });
-  const kalender = (id: string, adapter: "frankenkids" | "stadt-vk"): Provider => ({
+  const kalender = (id: string, adapter: "frankenkids" | "stadt-vk" | "evtermine"): Provider => ({
     id,
     role: "aggregator",
     region: "nuernberg",
@@ -1049,5 +1049,20 @@ describe("fetchInputs: mehrere Sammelkalender", () => {
     const order = ["Kurs aus frankenkids", "Kurs aus stadt-vk"];
     expect(await titles("frankenkids")).toEqual(order);
     expect(await titles("stadt-vk")).toEqual(order);
+  });
+
+  it("ein Termin der eigenen vid mit unbekannter Anschrift kommt trotzdem beim Anbieter an (ADR 0057)", async () => {
+    const parish: Provider = {
+      ...base,
+      coveredBy: "gemeinden",
+      programme: [{ url: "https://www.evangelische-termine.de/ical?vid=124", kind: "ical", use: "termine" }],
+      venues: base.venues.flatMap((v) => [v, { ...v, id: `${v.id}-saal`, geo: { lat: 49.5, lon: 11.1 } }]),
+    };
+    const { geo: _, ...bare } = candidate("evtermine");
+    const event = { ...bare, organizerId: "124", address: "Friedhofstr. 4, 90522 Oberasbach" };
+    vi.mocked(fetchSource).mockResolvedValue({ candidates: [event], warnings: [] });
+    const catalog = [parish, kalender("gemeinden", "evtermine")];
+    const r = await fetchInputs(planFetch(catalog, { today: "2027-01-04" }), catalog, "2027-01-04");
+    expect(r.inputs[base.id]?.units.flatMap((u) => u.candidates)).toEqual([event]);
   });
 });

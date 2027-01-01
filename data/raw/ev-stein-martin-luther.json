@@ -1,0 +1,173 @@
+{
+ "version": 2,
+ "units": {
+  "kandidaten": {
+   "events": [
+    {
+     "providerId": "ev-stein-martin-luther",
+     "venueId": "ev-stein-martin-luther",
+     "title": "Eltern-Kind-Gruppe (Krabbelgruppe, 0–3 Jahre)",
+     "summary": "Wöchentliche Krabbelgruppe für Eltern mit Kindern von 0 bis 3 Jahren im Gemeindehaus Martin-Luther. Nähere Infos und Kontakt über das Pfarramt.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "krabbelgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8308476",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8308476",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Infos und Kontakt über das Pfarramt Martin-Luther"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-15T10:00",
+        "end": "2027-01-15T12:00"
+       },
+       {
+        "start": "2027-01-22T10:00",
+        "end": "2027-01-22T12:00"
+       },
+       {
+        "start": "2027-01-29T10:00",
+        "end": "2027-01-29T12:00"
+       },
+       {
+        "start": "2027-02-05T10:00",
+        "end": "2027-02-05T12:00"
+       },
+       {
+        "start": "2027-02-12T10:00",
+        "end": "2027-02-12T12:00"
+       },
+       {
+        "start": "2027-02-19T10:00",
+        "end": "2027-02-19T12:00"
+       },
+       {
+        "start": "2027-02-26T10:00",
+        "end": "2027-02-26T12:00"
+       },
+       {
+        "start": "2027-03-05T10:00",
+        "end": "2027-03-05T12:00"
+       },
+       {
+        "start": "2027-03-12T10:00",
+        "end": "2027-03-12T12:00"
+       },
+       {
+        "start": "2027-03-19T10:00",
+        "end": "2027-03-19T12:00"
+       },
+       {
+        "start": "2027-03-26T10:00",
+        "end": "2027-03-26T12:00"
+       },
+       {
+        "start": "2027-04-02T10:00",
+        "end": "2027-04-02T12:00"
+       },
+       {
+        "start": "2027-04-09T10:00",
+        "end": "2027-04-09T12:00"
+       },
+       {
+        "start": "2027-04-16T10:00",
+        "end": "2027-04-16T12:00"
+       },
+       {
+        "start": "2027-04-23T10:00",
+        "end": "2027-04-23T12:00"
+       },
+       {
+        "start": "2027-04-30T10:00",
+        "end": "2027-04-30T12:00"
+       },
+       {
+        "start": "2027-05-07T10:00",
+        "end": "2027-05-07T12:00"
+       },
+       {
+        "start": "2027-05-14T10:00",
+        "end": "2027-05-14T12:00"
+       },
+       {
+        "start": "2027-05-21T10:00",
+        "end": "2027-05-21T12:00"
+       },
+       {
+        "start": "2027-05-28T10:00",
+        "end": "2027-05-28T12:00"
+       },
+       {
+        "start": "2027-06-04T10:00",
+        "end": "2027-06-04T12:00"
+       },
+       {
+        "start": "2027-06-11T10:00",
+        "end": "2027-06-11T12:00"
+       },
+       {
+        "start": "2027-06-18T10:00",
+        "end": "2027-06-18T12:00"
+       },
+       {
+        "start": "2027-06-25T10:00",
+        "end": "2027-06-25T12:00"
+       },
+       {
+        "start": "2027-07-02T10:00",
+        "end": "2027-07-02T12:00"
+       },
+       {
+        "start": "2027-07-09T10:00",
+        "end": "2027-07-09T12:00"
+       },
+       {
+        "start": "2027-07-16T10:00",
+        "end": "2027-07-16T12:00"
+       },
+       {
+        "start": "2027-07-23T10:00",
+        "end": "2027-07-23T12:00"
+       },
+       {
+        "start": "2027-07-30T10:00",
+        "end": "2027-07-30T12:00"
+       }
+      ]
+     },
+     "via": "evtermine"
+    }
+   ],
+   "inputHash": "d3e7ed97fbc024cb483d24f19eb5a7e026134d9fed6949124f2620f86e2c07ff",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T17:08:12+01:00",
+   "changedAt": "2027-01-01T17:08:12+01:00",
+   "sources": [
+    "evtermine"
+   ],
+   "read": {
+    "whole": "2027-01-01T17:08:12+01:00",
+    "until": "2028-01-01",
+    "excerpt": "f8d1e92d3c10489b",
+    "lines": "amNtw7M0JwsP05gKUoCEU9atGDixhy0Wn2hh4bEftiY2kYb8sh1dFvbvC1aeX9IadaezaT5rZ2r8utJv3_ZXf5_VqgN5uoNG2qJiu2yu3u1v74LCi5L83tVqXu9CUFbwtFDPcsL1wxYRAum-kw4dKAaynekqAXDTnThfQYRXXGsieTsUIR6GmBQ3P0",
+    "at": [
+     "2-31"
+    ]
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ }
+}

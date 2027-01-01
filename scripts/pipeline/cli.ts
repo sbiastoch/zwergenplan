@@ -72,7 +72,7 @@
  *                                               auf main (Plan 0067, E5), `gruen` oder die Nummer des roten Laufs;
  *                                               alles andere, auch leer oder ohne Option, meldet er als `ungemessen`.
  *   discover [--region <id>] [--monat] [--dry-run] [--terms a,b] [--eval] [--run-dir <pfad>]
- *            [--model <name>] [--effort <stufe>]
+ *            [--ausblenden a,b] [--model <name>] [--effort <stufe>]
  *                                               Entdecken neuer Anbieter (Plan 0032, E7) je Region, ohne --region die des Netzes vgn:
  *                                               Sammelkalender, Verzeichnisse, Websuche → Vorfilter → Bewerten →
  *                                               Geocodieren → Ertragsbeweis (refreshProvider) → je Anbieter ein Commit
@@ -89,6 +89,9 @@
  *                                               evals/discover-urteile.json und der Zeile für evals/results.md.
  *                                               Eigenes Laufverzeichnis (-2, -3 …) oder --run-dir. Modell: Opus high
  *                                               für alle fünf LLM_*-Variablen, soweit nicht gesetzt.
+ *                                               --ausblenden (nur mit --dry-run, ohne --eval): diese Anbieter gelten als
+ *                                               unbekannt, sonst läuft alles wie echt, auch zurückgestellte und
+ *                                               Klärfälle; der Bericht sagt, welche der Lauf wiederfand.
  *                                               --model/--effort: Suche und Bewerten (vor LLM_*_DISCOVER).
  *   pflege [--region <id> | --netz <netz>] [--only a,b] [--dry-run] [--katalog <datei>] [--run-dir <pfad>]
  *          [--seit <tag> [--beendet a.de,b.de]]
@@ -361,6 +364,7 @@ const { positionals, values } = parseArgs({
     monat: { type: "boolean", default: false },
     terms: { type: "string" },
     eval: { type: "boolean", default: false },
+    ausblenden: { type: "string" },
     "run-dir": { type: "string" },
     model: { type: "string" },
     effort: { type: "string" },
@@ -831,6 +835,12 @@ async function discoverCmd() {
   const dryRun = values["dry-run"];
   const isEval = values.eval;
   if (isEval && !dryRun) fail("--eval nur mit --dry-run (Entdecken-Eval)");
+  const hide = values.ausblenden
+    ?.split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (hide && (!dryRun || isEval)) fail("--ausblenden nur mit --dry-run und ohne --eval");
+  if (hide?.length === 0) fail("--ausblenden ohne Katalog-ID");
   // die Stichprobe enthält Fürther Anbieter: --eval läuft immer für Nürnberg und Fürth zusammen (Plan 0050, E6)
   if (isEval && values.region) fail("--eval läuft immer für Nürnberg und Fürth zusammen, ohne --region");
   if (values.effort && !EFFORTS.some((e) => e === values.effort))
@@ -846,7 +856,7 @@ async function discoverCmd() {
     }),
   );
   const base = join(ROOT, "runs", date, "discover");
-  const runDir = values["run-dir"] ? resolve(values["run-dir"]) : isEval ? freshRunDir(base, existsSync) : base;
+  const runDir = values["run-dir"] ? resolve(values["run-dir"]) : isEval || hide ? freshRunDir(base, existsSync) : base;
   actionsOutput("run_dir", runDir);
   if (values.netz) fail("discover kennt --region, nicht --netz");
   const regions: RegionId[] = isEval
@@ -913,7 +923,15 @@ async function discoverCmd() {
             urteile: UrteileSchema.parse(readJson(DISCOVER_URTEILE)).urteile,
           },
         }
-      : {}),
+      : hide
+        ? {
+            eval: {
+              ids: hide,
+              keepState: true,
+              urteile: UrteileSchema.parse(readJson(DISCOVER_URTEILE)).urteile,
+            },
+          }
+        : {}),
     brakes: brakes.brakes,
     budgetMin,
     keyParts: { ...EXTRACT_KEY_PARTS, model: modelKey(model, effort) },

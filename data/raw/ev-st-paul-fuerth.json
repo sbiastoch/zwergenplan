@@ -1,0 +1,397 @@
+{
+ "version": 2,
+ "units": {
+  "kandidaten": {
+   "events": [
+    {
+     "providerId": "ev-st-paul-fuerth",
+     "venueId": "ev-st-paul-fuerth",
+     "title": "Eltern-Kind-Gruppe (0–3 Jahre), montags 10 Uhr",
+     "summary": "Treffen für Kinder von 0 bis 3 Jahren mit ihren Geschwistern im Jugendraum des Gemeindehauses. Offene Gruppe ohne feste Anmeldung.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=7896913",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=7896913",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-25T10:00",
+        "end": "2027-01-25T11:30"
+       },
+       {
+        "start": "2027-02-01T10:00",
+        "end": "2027-02-01T11:30"
+       },
+       {
+        "start": "2027-02-08T10:00",
+        "end": "2027-02-08T11:30"
+       },
+       {
+        "start": "2027-02-15T10:00",
+        "end": "2027-02-15T11:30"
+       },
+       {
+        "start": "2027-02-22T10:00",
+        "end": "2027-02-22T11:30"
+       },
+       {
+        "start": "2027-03-01T10:00",
+        "end": "2027-03-01T11:30"
+       },
+       {
+        "start": "2027-03-08T10:00",
+        "end": "2027-03-08T11:30"
+       },
+       {
+        "start": "2027-03-15T10:00",
+        "end": "2027-03-15T11:30"
+       },
+       {
+        "start": "2027-03-22T10:00",
+        "end": "2027-03-22T11:30"
+       },
+       {
+        "start": "2027-03-29T10:00",
+        "end": "2027-03-29T11:30"
+       },
+       {
+        "start": "2027-04-05T10:00",
+        "end": "2027-04-05T11:30"
+       },
+       {
+        "start": "2027-04-12T10:00",
+        "end": "2027-04-12T11:30"
+       },
+       {
+        "start": "2027-04-19T10:00",
+        "end": "2027-04-19T11:30"
+       },
+       {
+        "start": "2027-04-26T10:00",
+        "end": "2027-04-26T11:30"
+       },
+       {
+        "start": "2027-05-03T10:00",
+        "end": "2027-05-03T11:30"
+       },
+       {
+        "start": "2027-05-10T10:00",
+        "end": "2027-05-10T11:30"
+       },
+       {
+        "start": "2027-05-17T10:00",
+        "end": "2027-05-17T11:30"
+       },
+       {
+        "start": "2027-05-24T10:00",
+        "end": "2027-05-24T11:30"
+       },
+       {
+        "start": "2027-05-31T10:00",
+        "end": "2027-05-31T11:30"
+       },
+       {
+        "start": "2027-06-07T10:00",
+        "end": "2027-06-07T11:30"
+       },
+       {
+        "start": "2027-06-14T10:00",
+        "end": "2027-06-14T11:30"
+       },
+       {
+        "start": "2027-06-21T10:00",
+        "end": "2027-06-21T11:30"
+       },
+       {
+        "start": "2027-06-28T10:00",
+        "end": "2027-06-28T11:30"
+       },
+       {
+        "start": "2027-07-05T10:00",
+        "end": "2027-07-05T11:30"
+       },
+       {
+        "start": "2027-07-12T10:00",
+        "end": "2027-07-12T11:30"
+       },
+       {
+        "start": "2027-07-19T10:00",
+        "end": "2027-07-19T11:30"
+       },
+       {
+        "start": "2027-07-26T10:00",
+        "end": "2027-07-26T11:30"
+       },
+       {
+        "start": "2027-08-02T10:00",
+        "end": "2027-08-02T11:30"
+       },
+       {
+        "start": "2027-08-09T10:00",
+        "end": "2027-08-09T11:30"
+       },
+       {
+        "start": "2027-08-16T10:00",
+        "end": "2027-08-16T11:30"
+       },
+       {
+        "start": "2027-08-23T10:00",
+        "end": "2027-08-23T11:30"
+       },
+       {
+        "start": "2027-08-30T10:00",
+        "end": "2027-08-30T11:30"
+       },
+       {
+        "start": "2027-09-06T10:00",
+        "end": "2027-09-06T11:30"
+       },
+       {
+        "start": "2027-09-13T10:00",
+        "end": "2027-09-13T11:30"
+       },
+       {
+        "start": "2027-09-20T10:00",
+        "end": "2027-09-20T11:30"
+       },
+       {
+        "start": "2027-09-27T10:00",
+        "end": "2027-09-27T11:30"
+       },
+       {
+        "start": "2027-10-04T10:00",
+        "end": "2027-10-04T11:30"
+       },
+       {
+        "start": "2027-10-11T10:00",
+        "end": "2027-10-11T11:30"
+       },
+       {
+        "start": "2027-10-18T10:00",
+        "end": "2027-10-18T11:30"
+       },
+       {
+        "start": "2027-10-25T10:00",
+        "end": "2027-10-25T11:30"
+       },
+       {
+        "start": "2027-11-01T10:00",
+        "end": "2027-11-01T11:30"
+       },
+       {
+        "start": "2027-11-08T10:00",
+        "end": "2027-11-08T11:30"
+       },
+       {
+        "start": "2027-11-15T10:00",
+        "end": "2027-11-15T11:30"
+       },
+       {
+        "start": "2027-11-22T10:00",
+        "end": "2027-11-22T11:30"
+       },
+       {
+        "start": "2027-11-29T10:00",
+        "end": "2027-11-29T11:30"
+       },
+       {
+        "start": "2027-12-06T10:00",
+        "end": "2027-12-06T11:30"
+       },
+       {
+        "start": "2027-12-13T10:00",
+        "end": "2027-12-13T11:30"
+       },
+       {
+        "start": "2027-12-20T10:00",
+        "end": "2027-12-20T11:30"
+       },
+       {
+        "start": "2027-12-27T10:00",
+        "end": "2027-12-27T11:30"
+       },
+       {
+        "start": "2028-01-03T10:00",
+        "end": "2028-01-03T11:30"
+       },
+       {
+        "start": "2028-01-10T10:00",
+        "end": "2028-01-10T11:30"
+       },
+       {
+        "start": "2028-01-17T10:00",
+        "end": "2028-01-17T11:30"
+       },
+       {
+        "start": "2028-01-24T10:00",
+        "end": "2028-01-24T11:30"
+       }
+      ]
+     },
+     "via": "evtermine"
+    },
+    {
+     "providerId": "ev-st-paul-fuerth",
+     "venueId": "ev-st-paul-fuerth",
+     "title": "Eltern-Kind-Gruppe (0–3 Jahre), donnerstags 10 Uhr",
+     "summary": "Treffen für Kinder von 0 bis 3 Jahren mit ihren Geschwistern im Jugendraum des Gemeindehauses. Im Januar 2027 finden zwei Donnerstagstermine statt.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=7896913",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=7896913",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-14T10:00",
+        "end": "2027-01-14T11:30"
+       },
+       {
+        "start": "2027-01-21T10:00",
+        "end": "2027-01-21T11:30"
+       }
+      ]
+     },
+     "via": "evtermine"
+    },
+    {
+     "providerId": "ev-st-paul-fuerth",
+     "venueId": "ev-st-paul-fuerth",
+     "title": "Entdecker-Kirche – Kirche mit Kindern (Gemeindehaus-Saal)",
+     "summary": "Gottesdienst mit Stationen zum Entdecken für Kleinkinder und Kinder; die Kinder sind selbstbestimmt unterwegs, Eltern können dabei sein. Snacks und Kaffee für Eltern.",
+     "category": "treffs-cafes",
+     "topics": [
+      "krabbelgottesdienst"
+     ],
+     "format": "einmalig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8370582",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8370582",
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-31T11:30"
+       }
+      ]
+     },
+     "via": "evtermine"
+    },
+    {
+     "providerId": "ev-st-paul-fuerth",
+     "venueId": "ev-st-paul-fuerth-amalienstrasse-64",
+     "title": "Entdecker-Kirche – Kirche mit Kindern (Kirche St. Paul)",
+     "summary": "Sonntägliche Gottesdienste mit Stationen zum Entdecken für Kleinkinder und Kinder; die Kinder sind selbstbestimmt unterwegs, Eltern können dabei sein. Einzelne Termine mit Feierabendmahl bzw. Segen. Snacks und Kaffee für Eltern.",
+     "category": "treffs-cafes",
+     "topics": [
+      "krabbelgottesdienst"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8370584",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8370584",
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-25T11:30"
+       },
+       {
+        "start": "2027-09-12T11:30"
+       },
+       {
+        "start": "2027-11-21T11:30"
+       },
+       {
+        "start": "2027-12-12T11:30"
+       }
+      ]
+     },
+     "via": "evtermine"
+    }
+   ],
+   "inputHash": "627b7500906f3a4b2fbfd3f4b4f1d2743852f8412f9163fa776f0340ce78dcdc",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T17:08:12+01:00",
+   "changedAt": "2027-01-01T17:08:12+01:00",
+   "sources": [
+    "evtermine"
+   ],
+   "read": {
+    "whole": "2027-01-01T17:08:12+01:00",
+    "until": "2028-01-01",
+    "excerpt": "63fbc236cf279de7",
+    "lines": "Ic76TLqwtr7eBOz5TZIgWbq1laT_stNmo4ObNweMzG37_u0yzkF_kmu6sucdRryDsKPtmtK2AQYXR_0XllxNzqM8wDfF2DCIVZlBtT1MdKCmmpxcX0is6zHEUeQFB_Xfwtz5xwlov4uwdgVD-99LyGLDELPb0H90WCJJg60yxChZNfmPlgMfvGTBuHYjRVSmSWD-BFzo-vrZLv2Lnp2MI3MP3donzk8PV-UOHeujhlFMqnrQd2UaDPtAFaNfGPiCtxeLmf4IkRFct0Ym_B9ETBkJARwvytH-t_z1x6UF_8FSXIQoYa9tt7JxV0dIJqEZQAQWb-fgy4D23ELpuKhMu-stkgds9Y4dCXx3XYV0hcjfzScfWAw2jDEIFNzmdblaqTyjOo",
+    "at": [
+     "2,5-57",
+     "2-4",
+     "58-59",
+     "60-65"
+    ]
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  }
+ },
+ "places": [
+  {
+   "id": "ev-st-paul-fuerth-amalienstrasse-64",
+   "name": "Kirche St. Paul",
+   "address": "Amalienstraße 64, 90763 Fürth",
+   "district": "Süd",
+   "geo": {
+    "lat": 49.466921,
+    "lon": 10.9918422
+   },
+   "since": "2027-01-01",
+   "foundOn": "2027-01-01"
+  }
+ ],
+ "asked": {
+  "1jm01mib": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "pUt831CjVhRz"
+   }
+  },
+  "aqsptd33": {
+   "age": {
+    "on": "2027-01-01",
+    "text": "pUt831CjVhRz"
+   }
+  }
+ }
+}

@@ -2,6 +2,7 @@
  * URL-Hilfen für Entdecken, Wächter, Klärfälle und Seitenfinder (Plan 0049, E1), rein. Aus `lib/discover.ts`
  * herausgezogen, damit `lib/site-crawl.ts` sie nutzt, ohne das Entdecken zu importieren.
  */
+import { vidsIn } from "../../../src/domain/vid.ts";
 import { isInternalHost } from "./redirect.ts";
 
 /** Keine IP-Literale und kein `localhost` (`isInternalHost`, gemeinsam mit dem Abruf `io/http.ts`) */
@@ -40,6 +41,15 @@ export function normalizeUrl(url: string): string | undefined {
   const path = u.pathname.replace(/\/+$/, "");
   return `${bareHost(u)}${path}${params.length > 0 ? `?${params.join("&")}` : ""}`;
 }
+
+/**
+ * Woran das Entdecken eine Adresse wiedererkennt. Im Kalender der Gemeinden zählt allein die Gemeinde: `ical?vid=566` und
+ * `veranstaltungen?vid=566` sind dieselbe, und den Host teilen sich alle
+ */
+export const urlIdentity = (url: string): string | undefined => {
+  const [vid] = vidsIn([url]);
+  return vid === undefined ? normalizeUrl(url) : `vid=${vid}`;
+};
 
 /** Sortierung einer Liste: `orderby`, `orderbyasc`, `sort`, `sort_order`, `sort_field` */
 const SORT_PARAM = /^(?:order|sort)(?:_?(?:by|asc|dir|direction|order|ierung|field|column|col|key))*$/i;

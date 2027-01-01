@@ -1,6 +1,13 @@
 {
  "region": "fuerth",
- "abgelehnt": [],
+ "abgelehnt": [
+  {
+   "url": "https://www.evangelische-termine.de/veranstaltungen?vid=802",
+   "name": "Ev. Maria-Magdalena-Kirche Fürth",
+   "grund": "Der Kalender nennt jeden Freitag eine Krabbelgruppe, auch an Neujahr; die Website der Gemeinde sagt, dass zurzeit keine stattfindet",
+   "datum": "2027-01-01"
+  }
+ ],
  "zurueckgestellt": [
   {
    "url": "https://www.vhs-fuerth.de/programm/gesellschaft-junge-vhs.html?action%5B93%5D=category&cat_ID=477-CAT-KAT83#cnt",

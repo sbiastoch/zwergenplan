@@ -16,7 +16,7 @@ import { type ProviderInput, rivalsOf } from "../lib/provider-verdict.ts";
 import { type ProviderRaw, type UnitState, venuesFrom } from "../lib/raw.ts";
 import { excerptHash } from "../lib/refresh.ts";
 import { unitExcerpt, unitIdOf, unitsOf } from "../lib/units.ts";
-import { normalizeUrl } from "../lib/url.ts";
+import { normalizeUrl, urlIdentity } from "../lib/url.ts";
 import { autoOf, dueEvents } from "../lib/verdicts.ts";
 import { asRead } from "../lib/wording.ts";
 import { decideUnit, type Instances, withVerdicts } from "./admission-step.ts";
@@ -83,8 +83,8 @@ const withAuto = (entry: Anbieter, urls: ReadonlySet<string>, today: string): An
 
 /** Anbieter in der Nähe oder mit einer gemeinsamen Seite: Dort steht dasselbe Angebot vielleicht schon */
 export function relatedIds(entry: Anbieter, catalog: readonly Provider[]): Set<string> {
-  const pages = new Set(entry.programme.map((g) => normalizeUrl(g.url)));
-  const sharing = catalog.filter((p) => p.programme.some((g) => pages.has(normalizeUrl(g.url)))).map((p) => p.id);
+  const pages = new Set(entry.programme.map((g) => urlIdentity(g.url)));
+  const sharing = catalog.filter((p) => p.programme.some((g) => pages.has(urlIdentity(g.url)))).map((p) => p.id);
   return new Set([...neighborIds(entry, catalog), ...sharing]);
 }
 

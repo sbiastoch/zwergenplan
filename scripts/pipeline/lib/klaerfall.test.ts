@@ -93,6 +93,9 @@ describe("Klärfälle im Zustand (Plan 0050, E5)", () => {
     let s = addKlaerfall(start, find, "a", "kandidat", "2026-10-01");
     s = addKlaerfall(s, { ...find, url: "https://andere.example.net/" }, "a", "kandidat", "2026-10-01");
     expect(endKlaerfall(s, find.url).klaerfaelle.map((k) => k.url)).toEqual(["https://andere.example.net/"]);
+    const parish = "https://www.evangelische-termine.de/veranstaltungen?vid=566";
+    const open = addKlaerfall(s, { ...find, url: parish }, "Seite leer", "kandidat", "2026-10-01");
+    expect(endKlaerfall(open, "https://www.evangelische-termine.de/ical?vid=566").klaerfaelle).toEqual(s.klaerfaelle);
   });
 
   it("offene Klärfälle sind Kandidaten der Quelle klaerfall, ausgesetzte nicht", () => {

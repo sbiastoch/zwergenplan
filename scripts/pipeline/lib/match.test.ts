@@ -120,15 +120,25 @@ describe("matchCandidate", () => {
     ).toMatchObject({ kind: "ok", venueId: "ev-zerzabelshof-musikzwerge" });
   });
 
-  it("vid erkannt, aber mehrere Orte und keine Ortsangabe → offen; Name aus dem Ortsfeld", () => {
+  it("vid erkannt, aber kein Ort: Der Termin gehört trotzdem dem Anbieter (ADR 0057); Name aus dem Ortsfeld", () => {
     const multi = catalog.map((p) =>
       p.id === "ev-zerzabelshof-musikzwerge" && p.role === "anbieter"
         ? { ...p, venues: [...p.venues, venue("ev-zerzabelshof-saal", "Andere Str. 1, 90480 Nürnberg", 49.44, 11.12)] }
         : p,
     );
-    expect(matchCandidate(cand({ source: "evtermine", organizerId: "124" }), multi)).toEqual({
+    const own = { source: "evtermine", organizerId: "124" } as const;
+    for (const where of [{}, { address: "Friedhofstr. 4, 90480 Nürnberg" }])
+      expect(matchCandidate(cand({ ...own, ...where }), multi)).toEqual({
+        kind: "ok",
+        providerId: "ev-zerzabelshof-musikzwerge",
+        via: "vid",
+      });
+    // führen zwei Einträge dieselbe vid, entscheidet nur der Ort
+    const shared = multi.flatMap((p) =>
+      p.id === "ev-zerzabelshof-musikzwerge" ? [p, { ...p, id: "zweiter-eintrag" }] : [p],
+    );
+    expect(matchCandidate(cand(own), shared)).toMatchObject({
       kind: "offen",
-      reason: "Anbieter per vid erkannt, Ort unbekannt",
       providerId: "ev-zerzabelshof-musikzwerge",
     });
     expect(matchCandidate(cand({ location: "HebAnne – Hebamme Anne Schulz" }), catalog)).toMatchObject({
@@ -164,5 +174,29 @@ describe("anbieterVids", () => {
     expect(anbieterVids(covered, "et")).toEqual(["124"]);
     expect(anbieterVids(covered, "anderer")).toEqual([]);
     expect(anbieterVids(catalog, "et")).toEqual([]);
+  });
+
+  it("auch Gemeinden mit eigener Terminseite, deren Kalender nur Info-Seite ist; sonst fehlte, was kein Stichwort trifft", () => {
+    const calendar = {
+      id: "et",
+      role: "aggregator" as const,
+      region: "nuernberg" as const,
+      name: "Kalender der Gemeinden",
+      url: "https://www.evangelische-termine.de/",
+      adapter: "evtermine" as const,
+      programme: [{ url: "https://www.evangelische-termine.de/", kind: "html" as const, use: "termine" as const }],
+      availability: { shown: "nein" as const },
+      verified: "2026-10-04",
+    };
+    const of = (region: Anbieter["region"], use: "info" | "termine"): Anbieter => {
+      const p = anbieter("gemeinde", "Gemeinde", [], ["https://www.evangelische-termine.de/ical?vid=829"]);
+      return { ...p, region, programme: p.programme.map((g) => ({ ...g, use })) };
+    };
+    const vids = (p: Anbieter, aggregator: Provider = calendar) => anbieterVids([aggregator, p], "et");
+    expect(vids(of("fuerth", "info"))).toEqual(["829"]);
+    // die Terminseite liest der Nachtlauf selbst, ein anderes Netz hat seinen eigenen Kalender
+    expect(vids(of("fuerth", "termine"))).toEqual([]);
+    expect(vids(of("duesseldorf", "info"))).toEqual([]);
+    expect(vids(of("fuerth", "info"), { ...calendar, adapter: "frankenkids" as const })).toEqual([]);
   });
 });

@@ -387,6 +387,10 @@ describe("statedWeekdays", () => {
     ["Mo–Mi, Sonnabend", "1236"],
     ["Montag bis Freitag", "12345"],
     ["täglich außer im August", "1234567"],
+    ["verschiedene Gruppen an allen Wochentagen", "1234567"],
+    ["an jedem Werktag", "1234567"],
+    ["Alle Tage geöffnet", "1234567"],
+    ["alle 14 Tage, jeden zweiten Tag, an allen Feiertagen", ""],
     ["Start 12.01.2027", "2"],
     // ohne Jahr: der 12. Januar 2026 und der von 2027
     ["Start 12.01.", "12"],

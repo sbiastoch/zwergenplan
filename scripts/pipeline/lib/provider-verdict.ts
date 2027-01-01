@@ -13,7 +13,7 @@ import { type CallRecord, callRecordOf, type ModelReply } from "./extract.ts";
 import { parseRanges } from "./lines.ts";
 import { OUR_TOWNS } from "./our-area.ts";
 import { MAX_LINE, shorten } from "./quality-message.ts";
-import { hostOf, normalizeUrl } from "./url.ts";
+import { hostOf, urlIdentity } from "./url.ts";
 
 const PROVIDER_KINDS = ["aufnehmen", "dublette", "vermittler", "unpassend", "unklar"] as const;
 export const ProviderKind = z.enum(PROVIDER_KINDS);
@@ -240,7 +240,7 @@ export function rivalsOf(
   catalog: readonly Provider[],
   offers: readonly Offer[],
 ): Rival[] {
-  const pages = new Set(entry.programme.flatMap((g) => normalizeUrl(g.url) ?? []));
+  const pages = new Set(entry.programme.flatMap((g) => urlIdentity(g.url) ?? []));
   const hosts = new Set([entry.url, ...entry.programme.map((g) => g.url)].flatMap((u) => hostOf(u) ?? []));
   const instants = new Set([...entry.starts].map((s) => Date.parse(s)));
   const sharedHosts = (p: Provider) =>
@@ -250,7 +250,7 @@ export function rivalsOf(
   const ranked = catalog.flatMap((p) => {
     if (p.role !== "anbieter" || p.id === entry.id) return [];
     const shared = sharedHosts(p);
-    const rank = p.programme.some((g) => pages.has(normalizeUrl(g.url) ?? ""))
+    const rank = p.programme.some((g) => pages.has(urlIdentity(g.url) ?? ""))
       ? 0
       : shared.some((h) => (perHost.get(h) ?? 0) < CROWDED_HOST)
         ? 1
