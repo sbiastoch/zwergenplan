@@ -10,19 +10,30 @@ Abbrechen geht nicht: `cancel` und `force-cancel` antworten mit 409, „Cannot c
 
 Alle Läufe auf `main` teilen sich die Gruppe `ci-refs/heads/main`. Jeder weitere Datenstand und jeder Commit stellt sich also hinter den hängenden Lauf, und die Website bleibt stehen, bis GitHub ihn freigibt oder ein Mensch eingreift. Das Projekt soll ohne regelmäßige Eingriffe laufen (`CLAUDE.md`, „Ziel“).
 
+**Was die API über den hängenden Lauf sagt** (abgefragt um 04:11 UTC, 23 Minuten nach dem Hänger): `actions/workflows/ci.yml/runs?branch=main&status=waiting` liefert genau ihn, mit `event: workflow_dispatch`, `status: waiting`, `run_started_at: 2027-01-01T03:41:05Z` und `updated_at: 2027-01-01T03:48:37Z`. `updated_at` ist also der Zeitpunkt, seit dem er hängt. Sein Deployment 8998790828 hat als einzigen Status `waiting`.
+
 ## Ziel
 
-Hängt ein Lauf, geht der nächste Datenstand trotzdem live, ohne Zutun. Ein älterer Stand ersetzt dabei nie einen neueren, der schon live ist, soweit ein Lauf das noch selbst prüfen kann.
+Hängt ein Lauf, geht der nächste Datenstand trotzdem live, ohne Zutun. Ein älterer Stand ersetzt dabei keinen neueren, der schon live ist, soweit ein Lauf das noch selbst prüfen kann.
 
 ## Entscheidungen
 
+Sie stehen zusätzlich als ADR 0069, denn sie ergänzen ADR 0021 (Nr. 8) und ADR 0045 (Nr. 2 und 4).
+
 - **E1 – Ausweichspur.** `ci.yml` bekommt bei `workflow_dispatch` die Eingabe `spur` (Standard leer). Sie wird an zwei Gruppen angehängt: an die des Workflows (`ci-<ref>`) und an `pages` am Job `deploy`. Ob ein Job in `waiting` seine eigene Gruppe schon belegt, ist nicht dokumentiert; mit beiden ist es gleichgültig. Ohne Eingabe heißen die Gruppen wie heute.
-- **E2 – Wer ausweicht.** Nach jedem Datenstand startet der veröffentlichende Job die CI selbst, an drei Stellen: `nightly-netz.yml`, `discover.yml` und `fahrplan.yml`. Alle drei rufen künftig `.github/start-ci.sh`. Das Skript fragt nach Läufen von `ci.yml` auf `main` im Status `waiting`, deren `updated_at` mindestens 10 Minuten zurückliegt. Gibt es welche, startet es die CI mit `spur=<höchste Lauf-ID davon>` und schreibt eine Warnung ins Log. Sonst startet es sie wie heute.
+- **E2 – Wer ausweicht.** Nach jedem Datenstand startet der veröffentlichende Job die CI selbst, an drei Stellen: `nightly-netz.yml`, `discover.yml` und `fahrplan.yml`. Alle drei rufen künftig `.github/start-ci.sh`.
+  - Das Skript fragt nach Läufen von `ci.yml` auf `main` im Status `waiting`, ausgelöst durch `push` oder `workflow_dispatch` (der Branch eines Forks kann auch `main` heißen). Liegt `updated_at` mindestens 2 Minuten zurück, hängt der Lauf; normal ist höchstens eine Sekunde. Gibt es nur jüngere, wartet es einmal 2 Minuten und fragt noch einmal. Die Jobs haben dafür Zeit genug (Limit 15 Minuten).
+  - Hängt einer, startet es die CI mit `spur=<höchste Lauf-ID davon>` und schreibt eine Warnung ins Log. Sonst startet es sie wie heute.
   - Dieselbe ID ergibt dieselbe Spur: Folgende Datenstände reihen sich dort hintereinander ein, wie heute in der normalen Gruppe. Hängt auch ein Lauf in der Ausweichspur, ist seine ID höher, und es gibt eine neue.
   - Scheitert die Abfrage, startet die CI ohne Spur. Ein Fehler hier darf nie verhindern, dass sie startet.
-- **E3 – Kein Rückschritt.** Gibt GitHub den hängenden Lauf später frei, rückt in der normalen Gruppe der wartende Lauf nach, und dessen Commit kann älter sein als der Live-Stand. `decideScope` ergibt dafür `full=false` („steht schon in live …“): Der Lauf prüft nur `check` und liefert nichts aus. Heute hieße derselbe Fall „kein Vorfahre“, also volle Suite und Auslieferung des älteren Stands.
-  - Nicht abgedeckt ist der hängende Job selbst: Er hat `scope` hinter sich und liefert beim Aufwachen seinen alten Stand aus. Das heilt der nächste Datenstand, spätestens in der folgenden Nacht. Eine Prüfung im Job `deploy` brauchte dort weitere Rechte neben `pages: write` und `id-token: write`; das lohnt für diesen Fall nicht.
-- **E4 – Pushes von Code.** Ein Push kennt keine Eingaben und reiht sich in die normale Gruppe ein. Hängt sie, liefert der nächste Datenstand den Code mit aus, denn er prüft und baut den ganzen Stand von `main`. Wer nicht so lange warten will, startet die CI mit `spur` von Hand; der Befehl steht in `CLAUDE.md`.
+- **E3 – Kein Rückschritt.** Gibt GitHub den hängenden Lauf später frei, rückt in der normalen Gruppe der wartende Lauf nach, und dessen Commit kann älter sein als der Live-Stand. Seit E1 kann ein neuerer Stand auch live gehen, während die volle Suite eines älteren noch läuft. Deshalb prüft `gates` auf `main` als letzter Job vor `deploy`: Ist der eigene Commit ein echter Vorfahre des Live-Commits, setzt er `veraltet=true`, und `deploy` läuft nur ohne diese Ausgabe. Der Lauf bleibt grün, denn sein Inhalt ist schon live.
+  - Kann der Schritt den Live-Commit nicht feststellen, gilt der Lauf als nicht veraltet, wie heute. Im Datenweg bleibt die schärfere Prüfung daneben bestehen.
+  - `scope` entscheidet weiter wie bisher (kein Vorfahre → volle Suite). Der Fall ist zu selten, um dort Laufzeit zu sparen.
+  - Nicht abgedeckt ist der hängende Job selbst: Er hat `gates` hinter sich und liefert beim Aufwachen seinen alten Stand aus. Das heilt der nächste Datenstand, spätestens in der folgenden Nacht.
+- **E4 – Wartende Deployments waren nie live.** `liveCommit` in `ci-scope.ts` und beide Schritte in `gates` überspringen Deployments, deren letzter Status `waiting` ist, und nehmen das nächstältere. Sonst wäre das hängende Deployment das neueste, der Live-Stand gälte als unbekannt, und jeder Datenstand führe die volle Suite, in der auch die Messungen sperren. Ist eine rot, käme nie ein neues Deployment dazu, und es bliebe dabei. Von 82 Datenständen waren bis Ende Dezember 28 auf diese Art gescheitert (ADR 0045).
+  - Für alle anderen Status bleibt es dabei: Ist der letzte nicht `success`, ist der Live-Stand unbekannt.
+  - Kosten: eine Abfrage mehr je wartendem Deployment, sonst bleibt es bei zwei.
+- **E5 – Pushes von Code.** Ein Push kennt keine Eingaben und reiht sich in die normale Gruppe ein. Hängt sie, liefert der nächste Datenstand den Code mit aus, denn seine CI prüft und baut den ganzen Stand von `main`. Wer nicht so lange warten will, startet die CI mit `spur` von Hand; der Befehl steht in `docs/architecture.md`.
 
 Verworfen:
 - *Eigene Gruppe für jeden Lauf auf `main`:* Dann liefen mehrere volle Suiten nebeneinander und warteten aufeinander um die 20 Runner, und `pages` könnte trotzdem belegt sein.
@@ -31,25 +42,45 @@ Verworfen:
 
 ## Betroffene Dateien
 
-- `.github/workflows/ci.yml`: Eingabe `spur`, zwei Gruppen.
-- `.github/start-ci.sh` (neu); `nightly-netz.yml`, `discover.yml`, `fahrplan.yml` rufen es auf. Die Jobs haben `actions: write` und ein Checkout schon.
-- `scripts/lib/ci-scope.ts`: E3.
-- `CLAUDE.md` (Schritt 6, Commit und Push), `docs/architecture.md` (Abschnitt zur CI).
+- `.github/workflows/ci.yml`: Eingabe `spur`, zwei Gruppen, Schritt „Schon überholt?“ in `gates` mit Ausgabe `veraltet`, Bedingung von `deploy`, `waiting` überspringen im Schritt „Datenweg“.
+- `.github/start-ci.sh` (neu, ausführbar); `nightly-netz.yml`, `discover.yml`, `fahrplan.yml` rufen es auf. Die Jobs haben `actions: write` und ein Checkout schon.
+- `scripts/lib/ci-scope.ts`: E4.
+- `docs/adr/0069-ausweichspur-fuer-haengende-deploys.md` (neu), Nachträge in ADR 0021 und 0045, `docs/architecture.md` (Abschnitt zur CI).
 
 ## Tests
 
-- `ci-workflow.test.ts`: Beide Gruppen tragen denselben Zusatz und heißen ohne Eingabe wie bisher. Jede der drei Dateien ruft das Skript, und keine startet `ci.yml` noch direkt. Das Skript gegen ein gestelltes `gh`: kein hängender Lauf, einer seit 5 Minuten, zwei seit über 10 Minuten (die höhere ID gewinnt), Abfrage scheitert, Antwort ist kein JSON.
-- `ci-scope.test.ts`: Eigener Commit ist Vorfahre des Live-Stands → `full=false`, bei `push` und `workflow_dispatch`. Gleicher Commit und getrennte Zweige wie bisher.
+- `ci-workflow.test.ts`
+  - Beide Gruppen tragen denselben Zusatz und heißen ohne Eingabe wie bisher.
+  - Jede der drei Dateien ruft das Skript, und keine startet `ci.yml` noch direkt.
+  - Das Skript wird direkt aufgerufen (nicht über `bash`), damit ein fehlendes Ausführbit auffällt, gegen ein gestelltes `gh`, das die echte Antwort von oben als Vorlage hat: kein wartender Lauf; einer seit 23 Minuten; zwei (die höhere ID gewinnt); einer seit Sekunden, der danach weg ist; einer seit Sekunden, der bleibt; nur ein Pull Request; Abfrage scheitert; Antwort ist kein JSON. Die Wartezeit ist im Test null.
+  - „Schon überholt?“ mit echtem git-Repo wie beim Datenweg: eigener Commit älter als live → `veraltet=true`; gleich, neuer, getrennte Zweige, Live-Stand unbekannt → keine Ausgabe, und der Schritt ist nie rot.
+  - Datenweg: neuestes Deployment `waiting`, davor `success` → grün mit dem älteren als Live-Stand; `in_progress` bleibt rot.
+  - Das Token haben in `gates` genau diese zwei Schritte.
+- `ci-scope.test.ts`: Deployment `waiting` wird übersprungen, `queued` und `in_progress` nicht; alle wartend → volle Suite; Bedingung von `deploy`.
 
-E2E lokal entfällt (`node scripts/e2e-select.ts` nennt keine Spec).
+`.github/` zählt zur vollen Auswahl (`scripts/lib/e2e-map.ts`). Lokal laufen deshalb `pnpm verify` und danach `pnpm e2e:local --affected` (`app` und `theme`), den Rest prüft die CI.
 
 ## Abnahme
 
-1. Der hängende Lauf 53083628371 steht noch: Die CI mit `spur=53083628371` auf `main` läuft daneben und liefert aus; `meta.json` zeigt ihren Commit. Hat GitHub ihn inzwischen freigegeben, genügt ein Lauf mit einer beliebigen Spur neben einem normalen.
-2. Der nächste Datenstand startet die CI über das Skript.
+1. `start-ci.sh` findet den echten hängenden Lauf 53083628371, solange er hängt: einmal mit echter Abfrage und gestelltem Start ausführen.
+2. Die CI auf `main` mit `spur=53083628371` läuft neben ihm und liefert aus; `meta.json` zeigt ihren Commit. Hat GitHub den Lauf inzwischen freigegeben, genügt ein Lauf mit einer beliebigen Spur neben einem normalen.
+3. Der nächste Datenstand startet die CI über das Skript und geht live.
 
 ## Risiken und Rückweg
 
-- Zwei Auslieferungen zugleich sind möglich, wenn der hängende Lauf genau dann aufwacht. GitHub Pages nimmt sie nacheinander an; schlimmstenfalls gewinnt die ältere, siehe E3.
-- Der alte Lauf behält sein Deployment im Status `waiting`. Solange es das neueste ist, kennt `liveCommit` keinen Live-Stand und fährt die volle Suite. Das gilt nur für den ersten Lauf in der Ausweichspur, danach ist dessen Deployment das neueste.
-- Rückweg: Commit zurücknehmen; ohne Eingabe ändert sich am Ablauf nichts.
+- **Hängt der letzte Datenstand einer Nacht oder einer, hinter dem schon andere warten,** startet sie niemand neu, bis der nächste kommt. Das ist spätestens die folgende Nacht. Eine eigene Nachkontrolle lohnt dafür nicht: Die Daten sind dann einen Tag alt, nicht falsch.
+- **Zwei Auslieferungen zugleich** sind möglich, wenn der hängende Lauf genau dann aufwacht. GitHub Pages lehnt eine davon womöglich ab, auch die neuere. Dann ist ihr Lauf rot, und der nächste Datenstand liefert neu aus.
+- Rückweg: Commit zurücknehmen; ohne Eingabe und ohne wartendes Deployment ändert sich am Ablauf nichts, außer dass ein überholter Stand nicht mehr ausgeliefert wird.
+
+## Review 1 (2027-01-01) – Verdict: Überarbeiten
+
+Übernommen:
+- **B1:** Abweichung von ADR 0021 und 0045 braucht ein ADR → ADR 0069 mit Nachträgen.
+- **M1:** Erkennung war nicht belegt → Antwort der API steht unter „Anlass“, ist Vorlage der Testdaten, und Abnahme 1 prüft sie am echten Lauf.
+- **M2:** Die Prüfung in `scope` liegt zu früh → E3 prüft in `gates`, direkt vor `deploy`; `scope` bleibt dafür unverändert.
+- **M3:** Schwelle 2 statt 10 Minuten, jüngere Treffer werden noch einmal abgefragt; was liegen bleiben kann, steht unter „Risiken“.
+- **M4:** lokale Prüfung berichtigt.
+- **M5:** wartende Deployments überspringen (E4).
+- **m1, m3, m4:** Risiko berichtigt, Ausführbit im Test, Pull Requests ausgenommen. **m2** entfällt, weil E3 nicht mehr in `scope` liegt.
+
+Abgelehnt: nichts.

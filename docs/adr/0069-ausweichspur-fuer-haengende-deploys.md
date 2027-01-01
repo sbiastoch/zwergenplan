@@ -1,0 +1,34 @@
+# ADR 0069 – Ausweichspur für hängende Deploys
+
+Status: **angenommen** (2027-01-01, mit Plan 0105)
+
+- **Ergänzt** ADR 0021 (Nr. 8 und 9) und ADR 0045 (Nr. 2 und 4): welches Deployment als Live-Stand zählt und wann `deploy` läuft.
+- **Ergänzt** ADR 0026: wie ein Daten-Lauf die CI startet.
+
+## Kontext
+
+Am 1.1.2027 blieb der Job `deploy` eines CI-Laufs auf `main` im Status `waiting` stehen, obwohl die Umgebung `github-pages` keine Schutzregel hat. GitHub lehnte jeden Abbruch ab, und das Zeitlimit des Jobs zählt erst ab seinem Start. Weil alle Läufe auf `main` in einer Gruppe nacheinander laufen, stand damit jede weitere Auslieferung still, auf unbestimmte Zeit und ohne dass ein Gate rot war.
+
+Die eine Gruppe sorgte bisher auch dafür, dass kein älterer Stand nach einem neueren live geht.
+
+## Entscheidung
+
+1. **Ausweichspur.** `ci.yml` nimmt bei `workflow_dispatch` eine `spur` an, die an die Gruppe des Workflows und an `pages` gehängt wird. Ohne sie ist alles wie bisher.
+2. **Die Daten-Läufe weichen selbst aus.** Nachtlauf, Pflege, Entdecken und Fahrplan starten die CI über `.github/start-ci.sh`. Wartet ein Lauf auf `main` seit mindestens 2 Minuten, nimmt das Skript dessen ID als Spur. Jeder Fehler dabei führt zum normalen Start.
+3. **Kein Rückschritt.** An die Stelle der einen Gruppe tritt eine Prüfung in `gates`, direkt vor `deploy`: Ist der eigene Commit ein echter Vorfahre des Live-Commits, liefert der Lauf nicht aus. Er bleibt grün, denn sein Inhalt ist schon live.
+4. **Wartende Deployments zählen nicht als Live-Stand.** Ein Deployment, dessen letzter Status `waiting` ist, war nie live. `scope` und `gates` nehmen dann das nächstältere. Für jeden anderen Status außer `success` bleibt der Live-Stand unbekannt, und die volle Suite läuft.
+
+Kein Gate wird schwächer: Was ausgeliefert wird, hat dieselben Prüfungen bestanden wie bisher. Nr. 3 kommt dazu.
+
+## Alternativen
+
+- **Jeder Lauf auf `main` in eigener Gruppe.** Verworfen: Mehrere volle Suiten liefen nebeneinander und warteten aufeinander um die Runner.
+- **Den hängenden Lauf abbrechen.** Geht nicht, GitHub antwortet mit 409.
+- **Die Umgebung weglassen.** Geht nicht, `deploy-pages` verlangt sie.
+
+## Konsequenzen
+
+- Hängt ein Lauf, ist der nächste Datenstand trotzdem live, spätestens in der folgenden Nacht. Pushes von Code warten weiter in der normalen Gruppe und gehen mit ihm live.
+- Wacht der hängende Job später auf, liefert er seinen alten Stand aus, denn `gates` hat er hinter sich. Der nächste Datenstand behebt das.
+- Zwei Auslieferungen können zusammentreffen. Lehnt GitHub Pages eine ab, ist ihr Lauf rot, und der nächste Stand liefert neu aus.
+- `scope` fragt je wartendem Deployment einmal mehr nach. Sonst bleibt es bei zwei Abfragen je Lauf (ADR 0021, Nr. 8).
