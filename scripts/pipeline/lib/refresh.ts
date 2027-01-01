@@ -738,8 +738,8 @@ export function applyOutcome(
 /**
  * Zweiter Versuch mit dem Fallback-Modell (Plan 0032, „Einbruch → ein Versuch mit dem Fallback-Modell“): nach jedem
  * Einbruch, an dem das Fallback-Modell nicht beteiligt war, auch wenn es das Hauptmodell ist (Plan 0048, E5: die
- * Streuung zwischen zwei Läufen ist groß, ein zweiter Versuch fängt einen Teil davon). Sein zweiter Blick auf eine
- * gültige Antwort (`recheck`) zählt nicht: Meist gilt danach weiter die erste, und die hätte niemand bestätigt.
+ * Streuung zwischen zwei Läufen ist groß, ein zweiter Versuch fängt einen Teil davon). Der Blick des Richters auf
+ * einzelne Zeilen (`recheck`) zählt nicht: Ob der Rest wirklich weg ist, hat er nicht beurteilt.
  */
 export function needsStrongRetry(applied: RefreshApplied, calls: readonly CallRecord[]): boolean {
   return applied.kind === "write" && applied.result === "einbruch" && !calls.some((c) => c.step === "fallback");

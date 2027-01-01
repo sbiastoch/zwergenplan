@@ -42,8 +42,8 @@ export interface ExtractInput {
 }
 
 /**
- * Schritte eines Modellaufrufs: `fallback` liest das Fallback-Modell statt des ersten, `recheck` liest es zusätzlich zu
- * einer gültigen Antwort (Plan 0101, Nachtrag 4), `search`/`assess` Websuche und Bewerten des Entdeckens (Plan 0032,
+ * Schritte eines Modellaufrufs: `fallback` liest statt des ersten Modells, bei `recheck` sieht der Richter nach, was
+ * eine gültige Antwort aussortierte (Plan 0101, Nachtrag 4), `search`/`assess` Websuche und Bewerten des Entdeckens (Plan 0032,
  * E7/E8), `judge` der Richter des ID-Gates (Plan 0049, Nachtrag 2, B3; eigene Bremse `JUDGE_BRAKES` in `lib/cost.ts`),
  * `quality` der Prüfer der Güte (Plan 0075, nie im Nachtlauf).
  */

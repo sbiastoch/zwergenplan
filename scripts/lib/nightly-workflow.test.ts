@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { parse } from "yaml";
+import { extractModelOf, recheckModelOf } from "../pipeline/io/extract.ts";
 import { DEFAULT_BUDGET_MIN } from "../pipeline/io/nightly.ts";
 import { withoutGitEnv } from "./git-env.ts";
 import { tempRepo } from "./temp-repo.ts";
@@ -47,6 +48,7 @@ interface Workflow {
 }
 const workflow = read("nightly.yml");
 const netz = read("nightly-netz.yml");
+const discover = read("discover.yml");
 const nachtlauf = netz.jobs["nachtlauf"];
 const step = nachtlauf?.steps.find((s) => s.name === "Nachtlauf");
 
@@ -167,9 +169,6 @@ describe("nightly.yml (Plan 0048, E7)", () => {
   });
 
   it("Modell und Effort: Nachtlauf Haiku high, Entdecken Opus high (Plan 0048, Nachtrag 4)", () => {
-    const discover: { env: Record<string, string> } = parse(
-      readFileSync(new URL("../../.github/workflows/discover.yml", import.meta.url), "utf8"),
-    );
     expect(netz.env).toMatchObject({
       LLM_MODEL_EXTRACT: "haiku",
       LLM_MODEL_FALLBACK: "haiku",
@@ -183,6 +182,13 @@ describe("nightly.yml (Plan 0048, E7)", () => {
       LLM_MODEL_DISCOVER: "opus",
       LLM_EFFORT_DISCOVER: "high",
     });
+  });
+
+  it("auf Aussortiertes sieht in Nachtlauf und Pflege ein anderes Modell als das lesende (Plan 0101, Nachtrag 4)", () => {
+    const care = (discover.jobs["entdecken"]?.steps ?? []).filter((s) => s.env?.["LLM_MODEL_EXTRACT"] === "haiku");
+    expect(care).toHaveLength(1);
+    for (const env of [netz.env, { ...discover.env, ...care[0]?.env }])
+      expect([extractModelOf(env).model, recheckModelOf(env)]).toEqual(["haiku", "opus"]);
   });
 
   it("Richter des ID-Gates: Opus high (ADR 0041, Punkt 4)", () => {

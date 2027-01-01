@@ -76,6 +76,7 @@ function stock() {
   const extractor = createExtractor({
     model: "haiku",
     fallbackModel: "haiku",
+    recheckModel: "haiku",
     bin: FAKE_CLI,
     env: { PATH: process.env["PATH"] ?? "", HOME: root, CLAUDE_CODE_OAUTH_TOKEN: "tok" },
     freeDays: () => async () => ({}),

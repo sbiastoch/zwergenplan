@@ -1,7 +1,7 @@
 /**
  * Einwände gegen eine Antwort, die der Form nach stimmt (Plan 0071, E7), rein: Sie vergleichen, was das Modell sagt, mit
  * den Zeilen, auf die es sich beruft. Das Modell bekommt sie einmal zurück; was dann noch offen ist, steht im Bericht.
- * Fehlt danach vielleicht ein Angebot, liest das Fallback-Modell die Seite noch einmal (`droppedLines`).
+ * Fehlt danach vielleicht ein Angebot, sieht der Richter nach (`droppedLines`).
  */
 import { daysBetween } from "../../../src/domain/time.ts";
 import type { PlaceFinding, PlacesBefore } from "./answer.ts";

@@ -55,6 +55,7 @@ async function read(
     maxChars: 25_000,
     model: "haiku",
     fallbackModel: "haiku",
+    recheckModel: "haiku",
     ...(withBook ? { places } : {}),
     call: async (_, user) => {
       users.push(user);

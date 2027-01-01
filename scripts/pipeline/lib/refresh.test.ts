@@ -701,7 +701,7 @@ describe("Einbruch: ein Versuch mit dem Fallback-Modell (Plan 0032)", () => {
     expect(needsStrongRetry(apply(none()), [call("extract", "haiku")])).toBe(true);
     expect(needsStrongRetry(apply(none()), [call("extract", "haiku"), call("fallback", "sonnet")])).toBe(false);
     // ein zweiter Blick auf eine gültige Antwort bestätigt keinen Einbruch (Plan 0101, Nachtrag 4)
-    expect(needsStrongRetry(apply(none()), [call("extract", "haiku"), call("recheck", "sonnet")])).toBe(true);
+    expect(needsStrongRetry(apply(none()), [call("extract", "haiku"), call("recheck", "opus")])).toBe(true);
     expect(needsStrongRetry(apply(full()), [call("extract", "haiku")])).toBe(false);
     expect(needsStrongRetry({ kind: "abort", abort: "limit" }, [])).toBe(false);
   });

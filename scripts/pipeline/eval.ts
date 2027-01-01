@@ -104,6 +104,8 @@ async function evaluate() {
     extractor: createExtractor({
       model,
       fallbackModel: fallback,
+      // gemessen wird, was die Zeile nennt: ohne `--fallback` das Modell allein
+      recheckModel: fallback,
       ...(effort ? { effort } : {}),
     }),
     signal: controller.signal,

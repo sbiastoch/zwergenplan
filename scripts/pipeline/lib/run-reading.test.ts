@@ -56,6 +56,7 @@ const read = (f: ReturnType<typeof fake>, over: Partial<ReadRequest> = {}) =>
     maxChars: 25_000,
     model: "haiku",
     fallbackModel: "sonnet",
+    recheckModel: "opus",
     call: f.call,
     ...over,
   });
@@ -196,79 +197,84 @@ describe("runReading: eine Antwort", () => {
     expect((await read(fake(invalid, invalid, reply({ abort: "limit" })))).outcome.kind).toBe("abort");
   });
 
-  describe("bleibt ein Kurs für unter Dreijährige aussortiert (Plan 0101, Nachtrag 4)", () => {
-    const over = {
-      reading: firstReading([...HEAD, "Turnen für Kids von 2 bis 4 Jahren", "mittwochs 10 bis 11.30 Uhr"]),
+  describe("bleibt ein Kurs für unter Dreijährige aussortiert, sieht der Richter nach (Plan 0101, Nachtrag 4)", () => {
+    const page = [...HEAD, "Turnen für Kids von 2 bis 4 Jahren", "mittwochs 10 bis 11.30 Uhr", "PEKiP freitags 9 Uhr"];
+    // wie im Nachtlauf: Haupt- und Fallback-Modell sind dasselbe
+    const over = { reading: firstReading(page.slice(0, 4)), fallbackModel: "haiku" };
+    const both = { ...over, reading: firstReading(page) };
+    const [turnen, pekip] = [newOffer("Turnen", "3-4"), newOffer("PEKiP", "5")];
+    const noKids = (lines: string, reason = "ohne-kind") => ({ lines, reason });
+    const dropped = says([], [], [noKids("3-4")]);
+    const look = async (first: ModelReply, third: ModelReply, req: Partial<ReadRequest>) => {
+      const { outcome } = await read(fake(first, first, third), req);
+      if (outcome.kind !== "ok") throw new Error("ok erwartet");
+      return { titles: outcome.events.map((e) => e.title).sort(), last: outcome.warnings?.at(-1) };
     };
-    const dropped = says([], [], [{ lines: "3-4", reason: "ohne-kind" }]);
-    const course = says([newOffer("Turnen", "3-4")]);
 
-    it("liest das Fallback-Modell die Seite; findet es ihn, zählt seine Antwort", async () => {
-      const f = fake(dropped, dropped, course);
+    it("findet er ihn, kommt der Kurs dazu", async () => {
+      const f = fake(dropped, dropped, says([turnen]));
       const r = await read(f, over);
-      expect(r.outcome).toMatchObject({ kind: "ok", events: [{ title: "Turnen" }], model: "sonnet" });
-      expect(r.outcome).not.toHaveProperty("doubts");
+      expect(r.outcome).toEqual({
+        kind: "ok",
+        events: [expect.objectContaining({ title: "Turnen" })],
+        at: ["3-4"],
+        other: {},
+        model: "haiku+opus",
+        warnings: ["Zweiter Blick (opus): Angebot gefunden"],
+      });
       expect(steps(r)).toEqual([
         ["extract", "haiku", "ok"],
         ["extract", "haiku", "ok"],
-        ["recheck", "sonnet", "ok"],
+        ["recheck", "opus", "ok"],
       ]);
       expect(f.seen[2]?.user).toBe(f.seen[0]?.user);
     });
 
-    it("sortiert es ihn nur mit einem anderen Grund aus, bleibt es bei der ersten Antwort samt Einwand", async () => {
+    it("nur auf den aussortierten Zeilen zählt, was er sagt: Nichts anderes fällt weg oder kommt dazu", async () => {
+      const found = { titles: ["PEKiP", "Turnen"], last: "Zweiter Blick (opus): Angebot gefunden" };
+      const first = says([pekip], [], [noKids("3-4")]);
+      expect(await look(first, says([turnen], [], [noKids("5")]), both)).toEqual(found);
+      const only = says([], [], [noKids("3-4"), noKids("5", "fremd")]);
+      expect(await look(only, says([turnen, pekip]), both)).toEqual({ ...found, titles: ["Turnen"] });
+    });
+
+    it("ein bekanntes, das die erste Antwort nicht mehr sah, bleibt; eines, das nur er für weg hält, auch", async () => {
+      const known = {
+        ...both,
+        reading: {
+          ...both.reading,
+          events: [rawEvent("Turnen"), rawEvent("PEKiP")],
+          asked: new Set([0, 1]),
+        },
+      };
+      const same = (key: string, lines: string) => ({ key, state: "gleich", lines });
+      const gone = (key: string) => ({ key, state: "weg" });
+      const first = says([], [gone("K1"), same("K2", "5")], [noKids("3-4")]);
+      const second = says([], [same("K1", "3-4"), gone("K2")], [noKids("5")]);
+      expect((await look(first, second, known)).titles).toEqual(["PEKiP", "Turnen"]);
+    });
+
+    it("sortiert er ihn nur mit einem anderen Grund aus, bleibt es bei der ersten Antwort samt Einwand", async () => {
       for (const reason of ["fremd", "kein-kinderangebot", "ohne-termin"]) {
-        const r = await read(fake(dropped, dropped, says([], [], [{ lines: "3-4", reason }])), over);
+        const r = await read(fake(dropped, dropped, says([], [], [noKids("3-4", reason)])), over);
         expect(r.outcome).toMatchObject({ events: [], model: "haiku", doubts: 1 });
       }
     });
 
-    it("findet es ihn, verliert aber ein bekanntes Angebot, bleibt es bei der ersten Antwort", async () => {
-      const page = [
-        ...HEAD,
-        "Turnen für Kids von 2 bis 4 Jahren",
-        "mittwochs 10 bis 11.30 Uhr",
-        "PEKiP freitags 9 Uhr",
-      ];
-      const known = { reading: { ...firstReading(page), events: [rawEvent("PEKiP")], asked: new Set([0]) } };
-      const same = { key: "K1", state: "gleich", lines: "5" };
-      const first = says([], [same], [{ lines: "3-4", reason: "ohne-kind" }]);
-      const titles = async (third: ModelReply) => {
-        const { outcome } = await read(fake(first, first, third), known);
-        return outcome.kind === "ok" ? outcome.events.map((e) => e.title).sort() : [];
-      };
-      expect(await titles(says([newOffer("Turnen", "3-4")], [{ key: "K1", state: "weg" }]))).toEqual(["PEKiP"]);
-      expect(await titles(says([newOffer("Turnen", "3-4")], [same]))).toEqual(["PEKiP", "Turnen"]);
-    });
-
-    it("findet es ihn, sortiert aber ein neues Angebot der ersten Antwort aus, bleibt es bei ihr", async () => {
-      const page = [
-        ...HEAD,
-        "Turnen für Kids von 2 bis 4 Jahren",
-        "mittwochs 10 bis 11.30 Uhr",
-        "PEKiP freitags 9 Uhr",
-      ];
-      const [turnen, pekip] = [newOffer("Turnen", "3-4"), newOffer("PEKiP", "5")];
-      const first = says([pekip], [], [{ lines: "3-4", reason: "ohne-kind" }]);
-      const look = async (third: ModelReply) => {
-        const { outcome } = await read(fake(first, first, third), { reading: firstReading(page) });
-        if (outcome.kind !== "ok") throw new Error("ok erwartet");
-        return { titles: outcome.events.map((e) => e.title).sort(), last: outcome.warnings?.at(-1) };
-      };
-      expect(await look(says([turnen], [], [{ lines: "5", reason: "ohne-kind" }]))).toEqual({
-        titles: ["PEKiP"],
-        last: "Zweiter Blick (sonnet): gefunden, aber ein anderes Angebot verloren, zählt nicht",
-      });
-      expect(await look(says([turnen, pekip]))).toEqual({
-        titles: ["PEKiP", "Turnen"],
-        last: "Zweiter Blick (sonnet): Angebot gefunden",
+    it("stimmt an seinem Fund selbst etwas nicht, zählt er nicht", async () => {
+      const times = { start: "14:00", end: "15:00", from: "2026-10-09" };
+      const friday: RawEvent["schedule"] = { kind: "weekly", weekdays: ["FR"], ...times };
+      const wrong = newOffer("Turnen", "3-4", { schedule: friday, cost: "kostenpflichtig", price: "12 €" });
+      expect(await look(dropped, says([wrong]), over)).toEqual({
+        titles: [],
+        last: "Zweiter Blick (opus): Angebot gefunden, aber es passt nicht zu seinen Zeilen oder zum Rest, zählt nicht",
       });
     });
 
-    it("bestätigt es das Urteil oder scheitert es, bleibt die Antwort, und beides steht im Bericht", async () => {
+    it("bestätigt er das Urteil oder scheitert er, bleibt die Antwort, und beides steht im Bericht", async () => {
       const failed = "ohne gültige Antwort";
       for (const [third, said] of [
-        [dropped, "bestätigt, dass die Zeile kein Angebot für uns ist"],
+        [dropped, "bestätigt, dass dort kein Angebot für uns steht"],
         [invalid, failed],
         [truncated, failed],
         [reply({ error: "Zeitüberschreitung" }), failed],
@@ -276,16 +282,18 @@ describe("runReading: eine Antwort", () => {
         const r = await read(fake(dropped, dropped, third), over);
         expect(r.outcome).toMatchObject({ kind: "ok", events: [], model: "haiku", doubts: 1 });
         expect(r.outcome).toMatchObject({
-          warnings: [expect.stringContaining("nennt ein Alter unter 3 Jahren"), `Zweiter Blick (sonnet): ${said}`],
+          warnings: [expect.stringContaining("nennt ein Alter unter 3 Jahren"), `Zweiter Blick (opus): ${said}`],
         });
       }
       const limit = await read(fake(dropped, dropped, reply({ abort: "limit" })), over);
       expect(limit.outcome).toEqual({ kind: "abort", abort: "limit" });
     });
 
-    it("lenkt schon die Nachbesserung ein oder ist nur anderes offen, fragt niemand weiter", async () => {
-      expect((await read(fake(dropped, course), over)).calls).toHaveLength(2);
+    it("lenkt schon die Nachbesserung ein, ist nur anderes offen oder las der Richter selbst, sieht niemand nach", async () => {
+      expect((await read(fake(dropped, says([turnen])), over)).calls).toHaveLength(2);
       expect((await read(fake(incomplete, incomplete))).calls).toHaveLength(2);
+      const opus = { ...over, model: "opus", fallbackModel: "opus" };
+      expect((await read(fake(dropped, dropped), opus)).calls).toHaveLength(2);
     });
   });
 

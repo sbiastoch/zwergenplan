@@ -457,19 +457,20 @@ Lauf 53149838899, dritte Fassung, zwei Durchgänge je Satz. Nichts falsch aufgen
 
 **Anlass.** „Bambinis in Action“ steht im Stundenplan der SFD ’75 dreimal mit „Für Kids von 2 bis 4 Jahren“. Der Nachtlauf sortierte alle drei Stellen als `ohne-kind` aus und blieb auch nach der Rückfrage dabei (Plan 0097, E8). Damit wäre der Kurs für immer weg gewesen: Die Seite steht im Katalog, also prüft die Pflege sie nicht mehr, und Unverändertes liest der Nachtlauf nicht neu (ADR 0049).
 
-**Regel.** Bleibt nach der Rückfrage ein `ohne-kind` oder `ab-3` stehen, obwohl die Zeile ein Alter unter 3 nennt, liest das Fallback-Modell (Sonnet) die Seite noch einmal. Seine Antwort zählt nur, wenn
+**Regel.** Bleibt nach der Rückfrage ein `ohne-kind` oder `ab-3` stehen, obwohl die Zeile ein Alter unter 3 nennt, sieht der Richter (`LLM_MODEL_JUDGE`, Opus) nach: Er liest dieselbe Nachricht, und von seiner Antwort zählt nur, was er auf genau diesen Zeilen findet, also neue Angebote dort und bekannte, die die erste Antwort für weg hielt. Alles andere bleibt, wie die erste Antwort es sagt. So kann nichts verloren gehen und nichts Fremdes dazukommen. Sein Fund zählt, wenn danach weniger Einwände offen sind als vorher. Sonst bleibt es bei der ersten Antwort samt Einwand.
 
-- eine dieser Zeilen darin zu einem Angebot gehört,
-- jedes Angebot der ersten Antwort, neu oder bekannt, weiter dasteht (mindestens eine seiner eigenen Zeilen gehört wieder zu einem Angebot), auch auf Seiten in Teilen, und
-- nicht mehr offen bleibt als vorher.
+Der Bericht nennt den Ausgang: „Zweiter Blick (opus): …“, die Kostentabelle den Schritt `recheck`. Ist das Limit erreicht oder die Anmeldung weg, endet die Lesung ohne Ergebnis wie bei jedem anderen Aufruf, und die nächste Nacht liest die Seite neu. Der Schritt ersetzt nicht den zweiten Versuch nach einem Einbruch (`needsStrongRetry`). Liest schon das Modell des Richters (Ertragsbeweis des Entdeckens), entfällt er.
 
-Sonst bleibt es bei der ersten Antwort samt Einwand. Der Bericht nennt den Ausgang: „Zweiter Blick (sonnet): …“. Ausnahme: Ist das Limit erreicht oder die Anmeldung weg, endet die Lesung ohne Ergebnis wie bei jedem anderen Aufruf, und die nächste Nacht liest die Seite neu. Der Aufruf heißt in der Kostentabelle `recheck`. Er ersetzt nicht den zweiten Versuch nach einem Einbruch (`needsStrongRetry`).
+**Warum nicht das Fallback-Modell und nicht seine ganze Antwort.** So war es zuerst gebaut, und die Messung vom 1.1.2027 zeigte zwei Fehler:
 
-**Späterer Versuch.** Bleibt der Einwand offen, weil Sonnet das Urteil bestätigte oder der Aufruf scheiterte, liest der Nachtlauf die Seite 28 Tage nach ihrer letzten ganzen Lesung wieder ganz, auch wenn sie unverändert ist (`isSecondLookDue`, `lib/refresh.ts`). Scheitert das drei Nächte lang, ruht es wieder vier Wochen, denn solange eine ganze Lesung verlangt ist, kommt auch Neues von der Seite nicht an. So kommen auch ältere Fälle nach spätestens vier Wochen an die Reihe.
+- `LLM_MODEL_FALLBACK` ist im Nachtlauf und in der Pflege Haiku, also das lesende Modell selbst (Nutzerentscheid vom 2026-10-27, Plan 0048, Nachtrag 4). Der zweite Blick fiel deshalb immer aus. Die Tests merkten es nicht, denn sie rechneten mit Sonnet. Jetzt prüft `nightly-workflow.test.ts` mit den echten Werten beider Workflows, dass ein anderes Modell nachsieht.
+- Opus und Sonnet übersehen in den Evals vom Oktober weniger, nehmen aber eher Fremdes auf (`evals/results.md`; 139 falsche Termine von Opus an einer Falle, die Haiku in allen acht Läufen mied). Ihre ganze Antwort zu übernehmen tauschte einen Fehler gegen andere. Haiku liest weiter allein.
+
+**Späterer Versuch.** Bleibt der Einwand offen, weil der Richter das Urteil bestätigte oder der Aufruf scheiterte, liest der Nachtlauf die Seite 28 Tage nach ihrer letzten ganzen Lesung wieder ganz, auch wenn sie unverändert ist (`isSecondLookDue`, `lib/refresh.ts`). Scheitert das drei Nächte lang, ruht es wieder vier Wochen, denn solange eine ganze Lesung verlangt ist, kommt auch Neues von der Seite nicht an. So kommen auch ältere Fälle nach spätestens vier Wochen an die Reihe.
 
 **Warum nur bei diesem Einwand.** In den 79 Laufberichten, die vorlagen, blieb er bei drei Anbietern offen: beim Puppentheater Helmholtzstraße und bei der SFD fehlten wirklich Angebote, beim Schauspielhaus stand das Stück schon im Bestand. Die übrigen Einwände sind fast immer falscher Alarm („Babysitter-Führerschein“, „Miniclubraum“) und lösen keinen dritten Aufruf aus. Das hält die Mehrkosten klein.
 
-**Umsetzung:** `droppedLines` (`lib/complaints.ts`), `findsDropped` und `askPart` (`lib/run-reading.ts`). Tests in `lib/run-reading.test.ts`: gefunden, bestätigt, gescheitert, Limit, nur anders aussortiert, ein bekanntes und ein neues Angebot verloren, und kein dritter Aufruf bei anderen Einwänden. In `lib/refresh.test.ts`: Der zweite Versuch nach einem Einbruch bleibt; der spätere Versuch kommt nach 28 Tagen, ruht nach drei Nächten und kommt nicht bei anderen Einwänden. `pnpm verify` grün, E2E entfällt (nur Pipeline).
+**Umsetzung:** `droppedLines` (`lib/complaints.ts`), `withFindsAt` (`lib/answer.ts`), `askPart` (`lib/run-reading.ts`), `recheckModelOf` (`io/extract.ts`). Tests in `lib/run-reading.test.ts`: gefunden, bestätigt, gescheitert, Limit, nur anders aussortiert, nichts anderes fällt weg oder kommt dazu, ein bekanntes Angebot bleibt, ein Fund mit falschem Tag zählt nicht, und kein dritter Aufruf bei anderen Einwänden. In `lib/refresh.test.ts`: Der zweite Versuch nach einem Einbruch bleibt; der spätere Versuch kommt nach 28 Tagen, ruht nach drei Nächten und kommt nicht bei anderen Einwänden. `pnpm verify` grün, E2E entfällt (nur Pipeline).
 
 **Messung vor dem Livegang:** ein Trockenlauf auf dem Branch über die drei Anbieter, bei denen der Einwand offen blieb:
 
@@ -479,9 +480,12 @@ gh workflow run nightly.yml --ref <branch> -f modus=trocken -f netz=vrr \
   -f neu_lesen=sfd-75-duesseldorf-sued,puppentheater-helmholtzstrasse,schauspielhaus-junges-schauspiel
 ```
 
-Bestanden ist sie, wenn der zweite Blick mindestens einmal lief, „Bambinis in Action“ dasteht, durch ihn kein Angebot ohne Kind entsteht und keines verloren geht. Lief er gar nicht, weil Haiku die Zeilen diesmal selbst richtig las, wird der Lauf einmal wiederholt.
+Bestanden ist sie, wenn der zweite Blick mindestens einmal lief, „Bambinis in Action“ dasteht, durch ihn kein Angebot ohne Kind entsteht und keines verloren geht.
 
-**Ergebnis der Messung:** steht noch aus.
+**Ergebnis der Messung:**
+
+- Lauf 53190031223 (Stand `0f1b0583`, noch mit dem Fallback-Modell): „Bambinis in Action“ dabei, von Haiku selbst gelesen. Beim Schauspielhaus blieb der Einwand offen, und der zweite Blick lief nicht. **Nicht bestanden;** die Ursache steht oben.
+- Lauf mit dem Richter: steht noch aus.
 
 **Abnahme:** ein Nachtlauf live für die SFD ’75 und das Puppentheater Helmholtzstraße mit `neu_lesen`. „Bambinis in Action“ steht danach in der App, beim Puppentheater fehlt kein Stück, das die Seite ab einem Alter unter 3 nennt.
 
@@ -510,15 +514,15 @@ Kein Blocker. Davor hatte das Architektur-Review zum selben Stand drei Major gef
 
 Übernommen:
 
-- **M1:** Die zweite Antwort konnte ein neues Angebot der ersten still verlieren, auf Seiten in Teilen auch ein bekanntes. Jetzt muss jedes weiter dastehen.
-- **M2:** Es gab keinen späteren Versuch. Jetzt nach 28 Tagen. Nach einem technischen Fehler schon in der nächsten Nacht neu zu lesen ist abgelehnt: Dafür bräuchte der gespeicherte Stand ein neues Feld, und der Nutzen ist klein, denn der Fall setzt voraus, dass Haiku zweimal irrt und Sonnet danach ausfällt.
+- **M1:** Die zweite Antwort konnte ein neues Angebot der ersten still verlieren, auf Seiten in Teilen auch ein bekanntes. Seit der Messung zählt von ihr nur, was auf den aussortierten Zeilen steht.
+- **M2:** Es gab keinen späteren Versuch. Jetzt nach 28 Tagen. Nach einem technischen Fehler schon in der nächsten Nacht neu zu lesen ist abgelehnt: Dafür bräuchte der gespeicherte Stand ein neues Feld, und der Nutzen ist klein, denn der Fall setzt voraus, dass Haiku zweimal irrt und der Richter danach ausfällt.
 - **M3:** Befehl, Anbieter und Maßstab der Messung stehen im Plan, und der Bericht nennt den Ausgang des zweiten Blicks.
 - **m1, m2, m3, m4, m5, m6, m7:** Abnahme auch für das Puppentheater, Verhalten am Limit, „mindestens zwei Etappen je Termin“, „nie ganz gelesen“ als Annahme, Vergleich nur nach Ungelesenem, Abnahme für Nachtrag 5, Kopf von ADR 0049.
 
 Abgelehnt:
 
 - **Gegenbeispiel in der Messung** (Kurs für Erwachsene mit Betreuung ab 1 Jahr): Ein Treffer des zweiten Blicks durchläuft dieselben Prüfungen wie jedes neue Angebot, darunter den Hinweis auf das Kind in den eigenen Zeilen. Ob dabei etwas Falsches entsteht, zeigt der Bericht je Fall.
-- **Sonnets Antwort vor dem Zählen nachbessern lassen:** ein vierter Aufruf für einen Fall, der in der Messung erst auftreten müsste. Der Bericht nennt ihn jetzt („mehr Einwände offen“), und der spätere Versuch folgt.
+- **Die zweite Antwort vor dem Zählen nachbessern lassen:** ein vierter Aufruf für einen Fall, der in der Messung erst auftreten müsste. Der Bericht nennt ihn jetzt, und der spätere Versuch folgt.
 
 ## Architektur-Review zu den Nachträgen 1 und 2 (2027-01-01) – Verdict: Nacharbeit nötig, kein Blocker
 

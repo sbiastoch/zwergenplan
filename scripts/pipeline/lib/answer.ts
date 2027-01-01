@@ -115,6 +115,26 @@ export interface ReadAnswer {
   before?: PlacesBefore;
 }
 
+/**
+ * `first`, ergänzt um das, was `second` auf den Zeilen `at` sieht (zweiter Blick, Plan 0101, Nachtrag 4): neue Angebote
+ * und bekannte, die `first` für weg hielt. Alles andere bleibt, wie `first` es sagt. `undefined`: Dort sieht es nichts
+ */
+export function withFindsAt(first: ReadAnswer, second: ReadAnswer, at: readonly number[]): ReadAnswer | undefined {
+  const isAt = ({ lines }: { lines: readonly number[] }) => lines.some((n) => at.includes(n));
+  const events = second.events.filter(isAt);
+  const known = [...second.known].flatMap(([index, r]) =>
+    r.state !== "weg" && isAt(r) && (first.known.get(index)?.state ?? "weg") === "weg" ? [[index, r] as const] : [],
+  );
+  if (events.length + known.length === 0) return undefined;
+  const owned = new Set([...events, ...known.map(([, r]) => r)].flatMap((x) => x.lines));
+  return {
+    ...first,
+    known: new Map([...first.known, ...known]),
+    events: [...first.events, ...events],
+    reasons: new Map([...first.reasons].filter(([n]) => !owned.has(n))),
+  };
+}
+
 /** So heißt ein Eintrag in den Meldungen ans Modell und im Bericht */
 export const knownLabel = (index: number, titles: readonly string[]): string =>
   `${keyOf(index)} („${titles[index] ?? "?"}“)`;

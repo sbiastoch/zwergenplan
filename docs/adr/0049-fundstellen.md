@@ -134,8 +134,8 @@ Ergänzt Punkt 1. Der Nutzer hat entschieden, den Kalender von frankenkids.de ni
 
 ## Nachtrag (2027-01-01, Plan 0101): Ein zweiter Blick, bevor ein Kurs auf Dauer fehlt
 
-Ergänzt Punkt 5. Sortiert das Modell eine Zeile als `ohne-kind` oder `ab-3` aus, obwohl sie ein Alter unter 3 nennt, und bleibt es nach der Rückfrage dabei, liest das Fallback-Modell die Seite noch einmal (`droppedLines`, Schritt `recheck`). Denn Unverändertes liest danach niemand neu (Punkt 3), und der Kurs fehlte für immer.
+Ergänzt Punkt 5. Sortiert das Modell eine Zeile als `ohne-kind` oder `ab-3` aus, obwohl sie ein Alter unter 3 nennt, und bleibt es nach der Rückfrage dabei, sieht der Richter nach (`LLM_MODEL_JUDGE`, Opus; `droppedLines`, Schritt `recheck`). Denn Unverändertes liest danach niemand neu (Punkt 3), und der Kurs fehlte für immer.
 
-- **Seine Antwort zählt nur,** wenn eine dieser Zeilen darin zu einem Angebot gehört, jedes Angebot der ersten Antwort weiter dasteht und nicht mehr offen bleibt als vorher. Sonst bleibt es bei der ersten Antwort samt Einwand. Ist das Limit erreicht, endet die Lesung ohne Ergebnis, und die nächste Nacht liest neu.
+- **Von seiner Antwort zählt nur,** was er auf diesen Zeilen findet (`withFindsAt`), und nur, wenn danach weniger Einwände offen sind. Alles andere bleibt, wie das lesende Modell es sagt: Die stärkeren Modelle übersehen weniger, nehmen aber eher Fremdes auf (`evals/results.md`, Oktober 2026). Ist das Limit erreicht, endet die Lesung ohne Ergebnis, und die nächste Nacht liest neu.
 - **Auch dieses Urteil gilt nicht für immer** (ändert Punkt 6): Bleibt der Einwand offen, liest der Lauf die Seite 28 Tage nach der letzten ganzen Lesung wieder ganz, auch unverändert (`isSecondLookDue`). Scheitert das drei Nächte lang, ruht es wieder vier Wochen.
-- **Ein Einbruch bekommt trotzdem seinen zweiten Versuch** (Plan 0032, E5): `recheck` zählt dafür nicht als Beteiligung des Fallback-Modells (`needsStrongRetry`).
+- **Ein Einbruch bekommt trotzdem seinen zweiten Versuch** (Plan 0032, E5): `recheck` zählt dafür nicht als solcher (`needsStrongRetry`).
