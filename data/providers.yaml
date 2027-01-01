@@ -7814,6 +7814,10 @@
     - url: https://www.evangelisch-in-potsdam.de/gemeinden/pfingstberg/kindergottesdienste
       kind: html
       use: termine
+    - url: https://www.evangelisch-in-potsdam.de/gemeinden/pfingstberg?tx_evangtermine_list%5Baction%5D=list&tx_evangtermine_list%5Bcontroller%5D=Eventcontainer&tx_evangtermine_list%5Bdate%5D=&tx_evangtermine_list%5Beventtype%5D=all&tx_evangtermine_list%5BhideOngoingEvents%5D=0&tx_evangtermine_list%5Bhighlight%5D=all&tx_evangtermine_list%5BitemsPerPage%5D=5&tx_evangtermine_list%5BpageID%5D=16&tx_evangtermine_list%5Bpeople%5D=0&tx_evangtermine_list%5Bplace%5D=&tx_evangtermine_list%5BpluginUid%5D=81082&tx_evangtermine_list%5Bq%5D=none&tx_evangtermine_list%5Bradius%5D=0&tx_evangtermine_list%5Bredirect%5D=1&tx_evangtermine_list%5Bregion%5D=all&tx_evangtermine_list%5Bzip%5D=&cHash=5f94a0bb3d6f2fa66a5465af038ca351
+      kind: html
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: unbekannt
   verified: 2027-01-01
