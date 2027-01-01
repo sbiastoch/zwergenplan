@@ -290,6 +290,7 @@ Jede Stufe geht für sich live. Es gilt `pnpm verify` und `/arch-review`; E2E lo
 1. Regel E1 in `CLAUDE.md` und im Skill. Das geht als Doku-Stand sofort und allein.
 2. E3, test-first, als eigener Commit live, bevor irgendetwas Läufe dichter macht.
 3. Probe auf dem Branch mit `queue: max`: drei Trockenläufe von `nightly.yml` mit `only` auf je einen kleinen Anbieter kurz nacheinander, dazu eine Pflege im Trockenlauf. Erwartet: Alle warten, keiner wird verdrängt, die Reihenfolge stimmt. Lehnt GitHub `queue` ab, bleiben Gruppe am Job, D1 und D2, und der kurze Nachtlauf läuft nur, wenn kein anderer wartet (der läse die neuen Seiten ohnehin).
+   - *Ergebnis (1.1.2027, Gruppe `daten-probe`):* wie erwartet. Die Läufe 53060567277 (Nacht `oldenburg`), 53060580566 (Nacht `potsdam`), 53060593387 (Pflege `oldenburg`) und 53060606621 (Nacht `vgn`) starteten binnen 20 s. Drei warteten zugleich, keiner wurde verdrängt. Jeder begann wenige Sekunden nach dem Ende des vorigen, in der Reihenfolge des Auslösens.
 4. E2 und E4 zusammen: Gruppe am Workflow, `main` beim Start, `only` aus `discover-publish`, Job `nachtlauf`, Job `messung`.
 5. Live: Pflege für Potsdam. Der kurze Nachtlauf muss von selbst folgen, falls sie etwas anhängt; sonst mit dem nächsten Lauf eines anderen Netzes prüfen.
 
