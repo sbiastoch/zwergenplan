@@ -12,6 +12,18 @@
    "anbieter": "hebamme-eva-kauper-wunderwerk",
    "grund": "Übersicht mit Wochentag und Uhrzeit, ohne Kursbeginn. Daraus entstanden zwei Babymassagen mit erfundenen Terminen und eine doppelte Krabbelgruppe; die richtigen stehen auf /babymassage und /krabbelgruppe.",
    "datum": "2026-12-26"
+  },
+  {
+   "url": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief2026/EiL2608f%20web%20b.pdf",
+   "anbieter": "ev-langwasser-miniclubs",
+   "grund": "Gemeindebrief August/September 2026. Die Krabbelgruppe im Eck-Café nennen die Hefte ab Oktober nicht mehr, und die Termine 2027 des Gottesdienstes für Ausgeschlafene plant die Gemeinde laut Dezemberheft erst noch.",
+   "datum": "2027-01-01"
+  },
+  {
+   "url": "https://www.emmaus-nuernberg.de/files/content/dokumente/kirchenboten/2026%20Kirchenbote/2026-06%20KiBo%20Juli-Sep.pdf",
+   "anbieter": "ev-emmaus-gartenstadt",
+   "grund": "Kirchenbote Juli bis September 2026. Den Maxi-Club nennen weder das Heft Oktober/November noch die Website.",
+   "datum": "2027-01-01"
   }
  ],
  "zurueckgestellt": [],

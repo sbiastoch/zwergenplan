@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T04:41:21+01:00",
+  "generatedAt": "2027-01-01T05:00:35+01:00",
   "horizon": {
     "from": "2027-01-01",
     "to": "2028-01-01"
@@ -23,10 +23,6 @@
       },
       "url": "https://www.atv1873frankonia.de/de/sportangebot/deinen-sport-finden/sportsuche/?Special_Club_SearchList108_page=12&search108=",
       "sourceUrl": "https://www.atv1873frankonia.de/de/sportangebot/deinen-sport-finden/sportsuche/?Special_Club_SearchList108_page=12&search108=",
-      "age": {
-        "minMonths": 24,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-06T15:15:00+01:00",
@@ -252,7 +248,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2027-01-01T04:41:21+01:00"
+      "listedAt": "2027-01-01T04:41:21+01:00",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      }
     },
     {
       "id": "4311jil6",
@@ -272,10 +272,6 @@
       },
       "url": "https://www.atv1873frankonia.de/de/sportangebot/deinen-sport-finden/sportsuche/?Special_Club_SearchList108_page=12&search108=",
       "sourceUrl": "https://www.atv1873frankonia.de/de/sportangebot/deinen-sport-finden/sportsuche/?Special_Club_SearchList108_page=12&search108=",
-      "age": {
-        "minMonths": 24,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-06T15:15:00+01:00",
@@ -501,7 +497,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2027-01-01T04:41:21+01:00"
+      "listedAt": "2027-01-01T04:41:21+01:00",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      }
     },
     {
       "id": "ugx4zv7z",
@@ -521,10 +521,6 @@
       },
       "url": "https://www.atv1873frankonia.de/de/sportangebot/deinen-sport-finden/sportsuche/?Special_Club_SearchList108_page=13&search108=",
       "sourceUrl": "https://www.atv1873frankonia.de/de/sportangebot/deinen-sport-finden/sportsuche/?Special_Club_SearchList108_page=13&search108=",
-      "age": {
-        "minMonths": 24,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-07T10:00:00+01:00",
@@ -750,7 +746,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2027-01-01T04:41:21+01:00"
+      "listedAt": "2027-01-01T04:41:21+01:00",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      }
     },
     {
       "id": "7uau28gf",
@@ -770,10 +770,6 @@
       },
       "url": "https://www.atv1873frankonia.de/de/sportangebot/deinen-sport-finden/sportsuche/?Special_Club_SearchList108_page=13&search108=",
       "sourceUrl": "https://www.atv1873frankonia.de/de/sportangebot/deinen-sport-finden/sportsuche/?Special_Club_SearchList108_page=13&search108=",
-      "age": {
-        "minMonths": 12,
-        "maxMonths": 24
-      },
       "sessions": [
         {
           "start": "2027-01-07T09:15:00+01:00",
@@ -999,7 +995,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2027-01-01T04:41:21+01:00"
+      "listedAt": "2027-01-01T04:41:21+01:00",
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 24
+      }
     },
     {
       "id": "1hikgu81",
@@ -10358,17 +10358,17 @@
       },
       "url": "https://pfar-rer.de/wp-content/uploads/sites/19/2026/11/Pfarreibrief-Dezember26-Januar27.pdf",
       "sourceUrl": "https://pfar-rer.de/wp-content/uploads/sites/19/2026/11/Pfarreibrief-Dezember26-Januar27.pdf",
-      "age": {
-        "minMonths": 0,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-27T09:00:00+01:00",
           "end": "2027-01-27T10:00:00+01:00"
         }
       ],
-      "listedAt": "2027-01-01T04:41:21+01:00"
+      "listedAt": "2027-01-01T04:41:21+01:00",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 36
+      }
     },
     {
       "id": "dqt1v9gc",
@@ -10387,10 +10387,6 @@
       },
       "url": "https://pfar-rer.de/wp-content/uploads/sites/19/2026/11/Pfarreibrief-Dezember26-Januar27.pdf",
       "sourceUrl": "https://pfar-rer.de/wp-content/uploads/sites/19/2026/11/Pfarreibrief-Dezember26-Januar27.pdf",
-      "age": {
-        "minMonths": 12,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-06T08:45:00+01:00",
@@ -10616,7 +10612,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2027-01-01T04:41:21+01:00"
+      "listedAt": "2027-01-01T04:41:21+01:00",
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 36
+      }
     },
     {
       "id": "frs2la7c",
@@ -11299,476 +11299,6 @@
       }
     },
     {
-      "id": "onnrfcci",
-      "providerId": "ev-emmaus-gartenstadt",
-      "venueId": "ev-emmaus-gartenstadt",
-      "title": "Maxi-Club (ab 2 Jahren, Montag und Dienstag)",
-      "summary": "Regelmäßige Spielgruppe für Kinder ab 2 Jahren im Gemeindezentrum, montags und dienstags vormittags. Angaben aus dem Gemeindebrief Sommer 2026; aktuelle Termine bitte erfragen.",
-      "category": "krabbel-spielgruppen",
-      "topics": ["spielgruppe"],
-      "format": "regelmaessig",
-      "registration": "ohne-anmeldung",
-      "cost": "kostenlos",
-      "availability": {
-        "status": "ohne-anmeldung",
-        "checkedAt": "2027-01-01T04:28:24+01:00"
-      },
-      "url": "https://www.emmaus-nuernberg.de/files/content/dokumente/kirchenboten/2026%20Kirchenbote/2026-06%20KiBo%20Juli-Sep.pdf",
-      "sourceUrl": "https://www.emmaus-nuernberg.de/files/content/dokumente/kirchenboten/2026%20Kirchenbote/2026-06%20KiBo%20Juli-Sep.pdf",
-      "age": {
-        "minMonths": 24,
-        "maxMonths": 36
-      },
-      "sessions": [
-        {
-          "start": "2027-01-04T09:00:00+01:00",
-          "end": "2027-01-04T11:30:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
-        {
-          "start": "2027-01-05T09:00:00+01:00",
-          "end": "2027-01-05T11:30:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
-        {
-          "start": "2027-01-11T09:00:00+01:00",
-          "end": "2027-01-11T11:30:00+01:00"
-        },
-        {
-          "start": "2027-01-12T09:00:00+01:00",
-          "end": "2027-01-12T11:30:00+01:00"
-        },
-        {
-          "start": "2027-01-18T09:00:00+01:00",
-          "end": "2027-01-18T11:30:00+01:00"
-        },
-        {
-          "start": "2027-01-19T09:00:00+01:00",
-          "end": "2027-01-19T11:30:00+01:00"
-        },
-        {
-          "start": "2027-01-25T09:00:00+01:00",
-          "end": "2027-01-25T11:30:00+01:00"
-        },
-        {
-          "start": "2027-01-26T09:00:00+01:00",
-          "end": "2027-01-26T11:30:00+01:00"
-        },
-        {
-          "start": "2027-02-01T09:00:00+01:00",
-          "end": "2027-02-01T11:30:00+01:00"
-        },
-        {
-          "start": "2027-02-02T09:00:00+01:00",
-          "end": "2027-02-02T11:30:00+01:00"
-        },
-        {
-          "start": "2027-02-08T09:00:00+01:00",
-          "end": "2027-02-08T11:30:00+01:00",
-          "maybeOff": "Frühjahrsferien"
-        },
-        {
-          "start": "2027-02-09T09:00:00+01:00",
-          "end": "2027-02-09T11:30:00+01:00",
-          "maybeOff": "Frühjahrsferien"
-        },
-        {
-          "start": "2027-02-15T09:00:00+01:00",
-          "end": "2027-02-15T11:30:00+01:00"
-        },
-        {
-          "start": "2027-02-16T09:00:00+01:00",
-          "end": "2027-02-16T11:30:00+01:00"
-        },
-        {
-          "start": "2027-02-22T09:00:00+01:00",
-          "end": "2027-02-22T11:30:00+01:00"
-        },
-        {
-          "start": "2027-02-23T09:00:00+01:00",
-          "end": "2027-02-23T11:30:00+01:00"
-        },
-        {
-          "start": "2027-03-01T09:00:00+01:00",
-          "end": "2027-03-01T11:30:00+01:00"
-        },
-        {
-          "start": "2027-03-02T09:00:00+01:00",
-          "end": "2027-03-02T11:30:00+01:00"
-        },
-        {
-          "start": "2027-03-08T09:00:00+01:00",
-          "end": "2027-03-08T11:30:00+01:00"
-        },
-        {
-          "start": "2027-03-09T09:00:00+01:00",
-          "end": "2027-03-09T11:30:00+01:00"
-        },
-        {
-          "start": "2027-03-15T09:00:00+01:00",
-          "end": "2027-03-15T11:30:00+01:00"
-        },
-        {
-          "start": "2027-03-16T09:00:00+01:00",
-          "end": "2027-03-16T11:30:00+01:00"
-        },
-        {
-          "start": "2027-03-22T09:00:00+01:00",
-          "end": "2027-03-22T11:30:00+01:00",
-          "maybeOff": "Osterferien"
-        },
-        {
-          "start": "2027-03-23T09:00:00+01:00",
-          "end": "2027-03-23T11:30:00+01:00",
-          "maybeOff": "Osterferien"
-        },
-        {
-          "start": "2027-03-29T09:00:00+02:00",
-          "end": "2027-03-29T11:30:00+02:00",
-          "maybeOff": "Ostermontag"
-        },
-        {
-          "start": "2027-03-30T09:00:00+02:00",
-          "end": "2027-03-30T11:30:00+02:00",
-          "maybeOff": "Osterferien"
-        },
-        {
-          "start": "2027-04-05T09:00:00+02:00",
-          "end": "2027-04-05T11:30:00+02:00"
-        },
-        {
-          "start": "2027-04-06T09:00:00+02:00",
-          "end": "2027-04-06T11:30:00+02:00"
-        },
-        {
-          "start": "2027-04-12T09:00:00+02:00",
-          "end": "2027-04-12T11:30:00+02:00"
-        },
-        {
-          "start": "2027-04-13T09:00:00+02:00",
-          "end": "2027-04-13T11:30:00+02:00"
-        },
-        {
-          "start": "2027-04-19T09:00:00+02:00",
-          "end": "2027-04-19T11:30:00+02:00"
-        },
-        {
-          "start": "2027-04-20T09:00:00+02:00",
-          "end": "2027-04-20T11:30:00+02:00"
-        },
-        {
-          "start": "2027-04-26T09:00:00+02:00",
-          "end": "2027-04-26T11:30:00+02:00"
-        },
-        {
-          "start": "2027-04-27T09:00:00+02:00",
-          "end": "2027-04-27T11:30:00+02:00"
-        },
-        {
-          "start": "2027-05-03T09:00:00+02:00",
-          "end": "2027-05-03T11:30:00+02:00"
-        },
-        {
-          "start": "2027-05-04T09:00:00+02:00",
-          "end": "2027-05-04T11:30:00+02:00"
-        },
-        {
-          "start": "2027-05-10T09:00:00+02:00",
-          "end": "2027-05-10T11:30:00+02:00"
-        },
-        {
-          "start": "2027-05-11T09:00:00+02:00",
-          "end": "2027-05-11T11:30:00+02:00"
-        },
-        {
-          "start": "2027-05-17T09:00:00+02:00",
-          "end": "2027-05-17T11:30:00+02:00",
-          "maybeOff": "Pfingstmontag"
-        },
-        {
-          "start": "2027-05-18T09:00:00+02:00",
-          "end": "2027-05-18T11:30:00+02:00",
-          "maybeOff": "Pfingstferien"
-        },
-        {
-          "start": "2027-05-24T09:00:00+02:00",
-          "end": "2027-05-24T11:30:00+02:00",
-          "maybeOff": "Pfingstferien"
-        },
-        {
-          "start": "2027-05-25T09:00:00+02:00",
-          "end": "2027-05-25T11:30:00+02:00",
-          "maybeOff": "Pfingstferien"
-        },
-        {
-          "start": "2027-05-31T09:00:00+02:00",
-          "end": "2027-05-31T11:30:00+02:00"
-        },
-        {
-          "start": "2027-06-01T09:00:00+02:00",
-          "end": "2027-06-01T11:30:00+02:00"
-        },
-        {
-          "start": "2027-06-07T09:00:00+02:00",
-          "end": "2027-06-07T11:30:00+02:00"
-        },
-        {
-          "start": "2027-06-08T09:00:00+02:00",
-          "end": "2027-06-08T11:30:00+02:00"
-        },
-        {
-          "start": "2027-06-14T09:00:00+02:00",
-          "end": "2027-06-14T11:30:00+02:00"
-        },
-        {
-          "start": "2027-06-15T09:00:00+02:00",
-          "end": "2027-06-15T11:30:00+02:00"
-        },
-        {
-          "start": "2027-06-21T09:00:00+02:00",
-          "end": "2027-06-21T11:30:00+02:00"
-        },
-        {
-          "start": "2027-06-22T09:00:00+02:00",
-          "end": "2027-06-22T11:30:00+02:00"
-        },
-        {
-          "start": "2027-06-28T09:00:00+02:00",
-          "end": "2027-06-28T11:30:00+02:00"
-        },
-        {
-          "start": "2027-06-29T09:00:00+02:00",
-          "end": "2027-06-29T11:30:00+02:00"
-        },
-        {
-          "start": "2027-07-05T09:00:00+02:00",
-          "end": "2027-07-05T11:30:00+02:00"
-        },
-        {
-          "start": "2027-07-06T09:00:00+02:00",
-          "end": "2027-07-06T11:30:00+02:00"
-        },
-        {
-          "start": "2027-07-12T09:00:00+02:00",
-          "end": "2027-07-12T11:30:00+02:00"
-        },
-        {
-          "start": "2027-07-13T09:00:00+02:00",
-          "end": "2027-07-13T11:30:00+02:00"
-        },
-        {
-          "start": "2027-07-19T09:00:00+02:00",
-          "end": "2027-07-19T11:30:00+02:00"
-        },
-        {
-          "start": "2027-07-20T09:00:00+02:00",
-          "end": "2027-07-20T11:30:00+02:00"
-        },
-        {
-          "start": "2027-07-26T09:00:00+02:00",
-          "end": "2027-07-26T11:30:00+02:00"
-        },
-        {
-          "start": "2027-07-27T09:00:00+02:00",
-          "end": "2027-07-27T11:30:00+02:00"
-        },
-        {
-          "start": "2027-08-02T09:00:00+02:00",
-          "end": "2027-08-02T11:30:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-03T09:00:00+02:00",
-          "end": "2027-08-03T11:30:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-09T09:00:00+02:00",
-          "end": "2027-08-09T11:30:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-10T09:00:00+02:00",
-          "end": "2027-08-10T11:30:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-16T09:00:00+02:00",
-          "end": "2027-08-16T11:30:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-17T09:00:00+02:00",
-          "end": "2027-08-17T11:30:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-23T09:00:00+02:00",
-          "end": "2027-08-23T11:30:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-24T09:00:00+02:00",
-          "end": "2027-08-24T11:30:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-30T09:00:00+02:00",
-          "end": "2027-08-30T11:30:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-31T09:00:00+02:00",
-          "end": "2027-08-31T11:30:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-09-06T09:00:00+02:00",
-          "end": "2027-09-06T11:30:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-09-07T09:00:00+02:00",
-          "end": "2027-09-07T11:30:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-09-13T09:00:00+02:00",
-          "end": "2027-09-13T11:30:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-09-14T09:00:00+02:00",
-          "end": "2027-09-14T11:30:00+02:00"
-        },
-        {
-          "start": "2027-09-20T09:00:00+02:00",
-          "end": "2027-09-20T11:30:00+02:00"
-        },
-        {
-          "start": "2027-09-21T09:00:00+02:00",
-          "end": "2027-09-21T11:30:00+02:00"
-        },
-        {
-          "start": "2027-09-27T09:00:00+02:00",
-          "end": "2027-09-27T11:30:00+02:00"
-        },
-        {
-          "start": "2027-09-28T09:00:00+02:00",
-          "end": "2027-09-28T11:30:00+02:00"
-        },
-        {
-          "start": "2027-10-04T09:00:00+02:00",
-          "end": "2027-10-04T11:30:00+02:00"
-        },
-        {
-          "start": "2027-10-05T09:00:00+02:00",
-          "end": "2027-10-05T11:30:00+02:00"
-        },
-        {
-          "start": "2027-10-11T09:00:00+02:00",
-          "end": "2027-10-11T11:30:00+02:00"
-        },
-        {
-          "start": "2027-10-12T09:00:00+02:00",
-          "end": "2027-10-12T11:30:00+02:00"
-        },
-        {
-          "start": "2027-10-18T09:00:00+02:00",
-          "end": "2027-10-18T11:30:00+02:00"
-        },
-        {
-          "start": "2027-10-19T09:00:00+02:00",
-          "end": "2027-10-19T11:30:00+02:00"
-        },
-        {
-          "start": "2027-10-25T09:00:00+02:00",
-          "end": "2027-10-25T11:30:00+02:00"
-        },
-        {
-          "start": "2027-10-26T09:00:00+02:00",
-          "end": "2027-10-26T11:30:00+02:00"
-        },
-        {
-          "start": "2027-11-01T09:00:00+01:00",
-          "end": "2027-11-01T11:30:00+01:00",
-          "maybeOff": "Allerheiligen"
-        },
-        {
-          "start": "2027-11-02T09:00:00+01:00",
-          "end": "2027-11-02T11:30:00+01:00",
-          "maybeOff": "Herbstferien"
-        },
-        {
-          "start": "2027-11-08T09:00:00+01:00",
-          "end": "2027-11-08T11:30:00+01:00"
-        },
-        {
-          "start": "2027-11-09T09:00:00+01:00",
-          "end": "2027-11-09T11:30:00+01:00"
-        },
-        {
-          "start": "2027-11-15T09:00:00+01:00",
-          "end": "2027-11-15T11:30:00+01:00"
-        },
-        {
-          "start": "2027-11-16T09:00:00+01:00",
-          "end": "2027-11-16T11:30:00+01:00"
-        },
-        {
-          "start": "2027-11-22T09:00:00+01:00",
-          "end": "2027-11-22T11:30:00+01:00"
-        },
-        {
-          "start": "2027-11-23T09:00:00+01:00",
-          "end": "2027-11-23T11:30:00+01:00"
-        },
-        {
-          "start": "2027-11-29T09:00:00+01:00",
-          "end": "2027-11-29T11:30:00+01:00"
-        },
-        {
-          "start": "2027-11-30T09:00:00+01:00",
-          "end": "2027-11-30T11:30:00+01:00"
-        },
-        {
-          "start": "2027-12-06T09:00:00+01:00",
-          "end": "2027-12-06T11:30:00+01:00"
-        },
-        {
-          "start": "2027-12-07T09:00:00+01:00",
-          "end": "2027-12-07T11:30:00+01:00"
-        },
-        {
-          "start": "2027-12-13T09:00:00+01:00",
-          "end": "2027-12-13T11:30:00+01:00"
-        },
-        {
-          "start": "2027-12-14T09:00:00+01:00",
-          "end": "2027-12-14T11:30:00+01:00"
-        },
-        {
-          "start": "2027-12-20T09:00:00+01:00",
-          "end": "2027-12-20T11:30:00+01:00"
-        },
-        {
-          "start": "2027-12-21T09:00:00+01:00",
-          "end": "2027-12-21T11:30:00+01:00"
-        },
-        {
-          "start": "2027-12-27T09:00:00+01:00",
-          "end": "2027-12-27T11:30:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
-        {
-          "start": "2027-12-28T09:00:00+01:00",
-          "end": "2027-12-28T11:30:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        }
-      ],
-      "listedAt": "2027-01-01T04:41:21+01:00"
-    },
-    {
       "id": "u3ew46zz",
       "providerId": "ev-fischbach",
       "venueId": "ev-fischbach",
@@ -12150,73 +11680,6 @@
         "minMonths": 0,
         "maxMonths": 36
       }
-    },
-    {
-      "id": "p66fd6el",
-      "providerId": "ev-langwasser-miniclubs",
-      "venueId": "ev-langwasser-miniclubs-gemeindehaus-passionskirche",
-      "title": "Gottesdienst für Ausgeschlafene (ökumenische Familienkirche)",
-      "summary": "Familiengottesdienst der ökumenischen Familienkirche, ausdrücklich auch für die Kleinsten. Im August und September ist Pause.",
-      "category": "treffs-cafes",
-      "topics": ["krabbelgottesdienst"],
-      "format": "regelmaessig",
-      "registration": "ohne-anmeldung",
-      "cost": "kostenlos",
-      "availability": {
-        "status": "ohne-anmeldung",
-        "checkedAt": "2027-01-01T04:28:24+01:00"
-      },
-      "url": "http://www.evangelisch-in-langwasser.de/passionskirche-gruppen.html",
-      "sourceUrl": "http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief2026/EiL2608f%20web%20b.pdf",
-      "age": {
-        "minMonths": 0,
-        "maxMonths": 36
-      },
-      "sessions": [
-        {
-          "start": "2027-01-03T10:30:00+01:00",
-          "end": "2027-01-03T11:30:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
-        {
-          "start": "2027-02-07T10:30:00+01:00",
-          "end": "2027-02-07T11:30:00+01:00"
-        },
-        {
-          "start": "2027-03-07T10:30:00+01:00",
-          "end": "2027-03-07T11:30:00+01:00"
-        },
-        {
-          "start": "2027-04-04T10:30:00+02:00",
-          "end": "2027-04-04T11:30:00+02:00"
-        },
-        {
-          "start": "2027-05-02T10:30:00+02:00",
-          "end": "2027-05-02T11:30:00+02:00"
-        },
-        {
-          "start": "2027-06-06T10:30:00+02:00",
-          "end": "2027-06-06T11:30:00+02:00"
-        },
-        {
-          "start": "2027-07-04T10:30:00+02:00",
-          "end": "2027-07-04T11:30:00+02:00"
-        },
-        {
-          "start": "2027-10-03T10:30:00+02:00",
-          "end": "2027-10-03T11:30:00+02:00",
-          "maybeOff": "Tag der Deutschen Einheit"
-        },
-        {
-          "start": "2027-11-07T10:30:00+01:00",
-          "end": "2027-11-07T11:30:00+01:00"
-        },
-        {
-          "start": "2027-12-05T10:30:00+01:00",
-          "end": "2027-12-05T11:30:00+01:00"
-        }
-      ],
-      "listedAt": "2027-01-01T04:41:21+01:00"
     },
     {
       "id": "nk3e706i",
@@ -13583,7 +13046,6 @@
       "format": "einmalig",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "inkl. Krapfen: Kind 4,50 € (+ 1 Punsch), Erwachsene 6 €",
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über Gästeliste per Formular; bei vollen Plätzen wird man benachrichtigt",
@@ -13591,17 +13053,18 @@
       },
       "url": "https://www.melanchthonkirche-ziegelstein.de/wp-content/uploads/2026/12/dez-2026-feb-2027.pdf",
       "sourceUrl": "https://www.melanchthonkirche-ziegelstein.de/wp-content/uploads/2026/12/dez-2026-feb-2027.pdf",
-      "age": {
-        "minMonths": 0,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-02-06T14:00:00+01:00",
           "end": "2027-02-06T17:00:00+01:00"
         }
       ],
-      "listedAt": "2027-01-01T04:41:21+01:00"
+      "listedAt": "2027-01-01T04:41:21+01:00",
+      "price": "inkl. Krapfen: Kind 4,50 € (+ 1 Punsch), Erwachsene 6 €",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 36
+      }
     },
     {
       "id": "2313y0fo",
@@ -18222,10 +17685,6 @@
       },
       "url": "https://www.evangelischimsueden-nuernberg.de/krabbelgruppen",
       "sourceUrl": "https://www.evangelischimsueden-nuernberg.de/system/files/dateien/2026_evis_aug-sept_web.pdf",
-      "age": {
-        "minMonths": 0,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-01T10:00:00+01:00",
@@ -18456,7 +17915,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2027-01-01T04:41:21+01:00"
+      "listedAt": "2027-01-01T04:41:21+01:00",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 36
+      }
     },
     {
       "id": "vfm2pm7z",
@@ -45591,7 +45054,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "96 € für 6 Einheiten; Frühbucherpreis 84 € bis 06.01.2027",
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über Eversports; max. 12 Teilnehmende",
@@ -45626,7 +45088,8 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2027-01-01T04:41:21+01:00"
+      "listedAt": "2027-01-01T04:41:21+01:00",
+      "price": "96 € für 6 Einheiten; Frühbucherpreis 84 € bis 06.01.2027"
     },
     {
       "id": "ld9i7cma",
@@ -45639,7 +45102,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "96 € für 6 Einheiten; Neujahrs-Frühbucherpreis 84 € bis 06.01.2027",
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über Eversports; maximal 12 Eltern-Kind-Paare",
@@ -45647,10 +45109,6 @@
       },
       "url": "https://studioherzschlag.de/angebot/eltern-kind-tanz-mit-bianca/",
       "sourceUrl": "https://studioherzschlag.de/angebot/eltern-kind-tanz-mit-bianca/",
-      "age": {
-        "minMonths": 18,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-02-05T09:00:00+01:00",
@@ -45678,7 +45136,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2027-01-01T04:41:21+01:00"
+      "listedAt": "2027-01-01T04:41:21+01:00",
+      "price": "96 € für 6 Einheiten; Neujahrs-Frühbucherpreis 84 € bis 06.01.2027",
+      "age": {
+        "minMonths": 18,
+        "maxMonths": 36
+      }
     },
     {
       "id": "b1akh15p",
@@ -47276,7 +46739,6 @@
       "format": "regelmaessig",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "Einstiegspaket 112 € (7×) · Drop-in 19 €",
       "availability": {
         "status": "unbekannt",
         "note": "Buchung direkt über Eversports (Platzanzeige dort)",
@@ -47307,7 +46769,8 @@
           "end": "2027-02-04T10:15:00+01:00"
         }
       ],
-      "listedAt": "2027-01-01T04:41:21+01:00"
+      "listedAt": "2027-01-01T04:41:21+01:00",
+      "price": "Einstiegspaket 112 € (7×) · Drop-in 19 €"
     },
     {
       "id": "whc89a6j",
