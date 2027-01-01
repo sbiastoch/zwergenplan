@@ -330,6 +330,43 @@ describe("refreshProvider je Einheit (Plan 0048, E1, E5, E7)", () => {
     expect(good.u(5)?.inputHash).toBeDefined();
   });
 
+  describe("geänderte URL, mehrere Läufe an einem Tag: Der Einbruch gilt erst am nächsten (Plan 0104, E3)", () => {
+    const p = { ...provider, programme: [{ url: pageUrl(5), kind: "html" as const, use: "termine" as const }] };
+    const prev: ProviderRaw = { version: 2, units: { [unitId(0)]: state(8) } };
+    const none = () => fake(ok(0, "haiku"), ok(0, "sonnet"));
+    const page = (text: string, over: Partial<FetchedUnit> = {}) => fetchedWith([unit(5, { text, ...over })]);
+    const EVENING = { today: "2026-10-12", now: "2026-10-12T20:00:00+02:00" };
+    const TOMORROW = { today: "2026-10-13", now: "2026-10-13T03:00:00+02:00" };
+
+    it("geänderte Seite: Die alte Einheit bleibt bis zum nächsten Tag", async () => {
+      const first = await run(none(), { provider: p, fetched: page("Seite A") }, prev);
+      expect(first.r).toMatchObject({ kind: "done", result: "einbruch" });
+      const second = await run(none(), { provider: p, fetched: page("Seite B"), ...EVENING }, first.raw);
+      expect(second.r).toMatchObject({ kind: "done", result: "einbruch" });
+      expect(second.u(0)).toEqual(state(8));
+      expect(second.u(5)?.pending?.since).toBe(first.u(5)?.checkedAt);
+      const next = await run(none(), { provider: p, fetched: page("Seite C"), ...TOMORROW }, second.raw);
+      expect(next.r).toMatchObject({ kind: "done", dropped: [unitId(0)] });
+    });
+
+    it("Abruf gescheitert, dann eine leere Seite: auch das ist ein Einbruch", async () => {
+      const down = unit(5, { status: "fehler", reason: "HTTP 503", klasse: "voruebergehend", pages: [], text: "" });
+      const first = await run(none(), { provider: p, fetched: fetchedWith([down]) }, prev);
+      const second = await run(none(), { provider: p, fetched: page("Seite A"), ...EVENING }, first.raw);
+      expect(second.r).toMatchObject({ kind: "done", result: "einbruch" });
+      expect(second.u(0)).toEqual(state(8));
+    });
+
+    it("gestörte Liste, gleiche Seite: Der Zustand bleibt gültig", async () => {
+      const ended = { pages: 2, end: "gestoert" as const, reason: "Seite 3: HTTP 503" };
+      const fetched = page("Seite A", { ended });
+      const first = await run(none(), { provider: p, fetched }, prev);
+      const second = await run(none(), { provider: p, fetched, ...EVENING }, first.raw);
+      expect(second.r).toMatchObject({ kind: "done", result: "einbruch" });
+      expect(second.u(5)).toEqual(first.u(5));
+    });
+  });
+
   it("gestrichene Seite ohne neue: entfällt sofort", async () => {
     const two: ProviderRaw = { version: 2, units: { [unitId(0)]: state(4), [unitId(1)]: state(2) } };
     const { u } = await run(fake(ok(4, "haiku"), ok(4, "sonnet")), {}, two);

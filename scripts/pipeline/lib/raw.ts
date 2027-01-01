@@ -258,7 +258,13 @@ const pendingFields = {
   /** was die Lesung vermisste, als Index in `events` und `kept` des Stands (Plan 0073, E4); nur bei auffälliger Liste */
   missed: z.array(z.int().nonnegative()).optional(),
 };
-const Pending = z.strictObject(pendingFields).superRefine(readRules);
+const Pending = z
+  .strictObject({
+    ...pendingFields,
+    /** Lauf, der den Einbruch zuerst zurückhielt (Plan 0104, E3); fehlt in Ständen von früher */
+    since: Instant.optional(),
+  })
+  .superRefine(readRules);
 
 /**
  * Vom ID-Gate gehaltenes Ergebnis (Plan 0049, Nachtrag 2, B4): Es hätte IDs gekostet, und der Richter lief nicht
@@ -299,7 +305,10 @@ const stateFields = {
   changedAt: Instant.optional(),
   /** erster Lauf der aktuellen Fehlerserie */
   failingSince: Instant.optional(),
-  /** zurückgehaltener Einbruch (E5): gilt, sobald die Seite wieder so aussieht oder noch einmal einbricht (ADR 0049) */
+  /**
+   * zurückgehaltener Einbruch (E5): gilt, wenn die Seite an einem späteren Tag wieder so aussieht oder noch einmal
+   * einbricht (ADR 0049)
+   */
   pending: Pending.optional(),
 };
 

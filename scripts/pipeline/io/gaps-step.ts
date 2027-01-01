@@ -293,8 +293,10 @@ export async function runGaps(o: GapsStepOptions): Promise<GapsStepResult> {
       for (const { offerId, info, finding } of answers) {
         const before = added[providerId]?.[offerId] ?? {};
         const own = asked[providerId]?.[offerId] ?? {};
+        // Zwei Läufe an einem Tag sind eine Nacht
+        const step = own[info]?.on === today && own[info]?.tries ? 0 : 1;
         const tries =
-          finding.kind === "unbelegt" && before[info] && !before[info].gone ? (own[info]?.tries ?? 0) + 1 : 0;
+          finding.kind === "unbelegt" && before[info] && !before[info].gone ? (own[info]?.tries ?? 0) + step : 0;
         // Eine misslungene Antwort widerlegt nichts: Erst nach mehreren Nächten ohne Beleg geht die Angabe
         const isKept = tries > 0 && tries < MAX_TRIES;
         const next = isKept ? before : applied(before, info, finding, at);

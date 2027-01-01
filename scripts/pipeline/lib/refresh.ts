@@ -25,7 +25,7 @@ import {
 } from "./details.ts";
 import type { CallRecord, ExtractKeyParts, ExtractOutcome } from "./extract.ts";
 import type { FetchedProvider, FetchedUnit } from "./fetch.ts";
-import { isIncomplete, listToday, settleKept, shownEvents } from "./kept.ts";
+import { isIncomplete, isLaterNight, listToday, settleKept, shownEvents } from "./kept.ts";
 import { formatRanges, isAddressList, packKeys, parseRanges, toRanges, unpackKeys } from "./lines.ts";
 import { catalogExcerpt } from "./message.ts";
 import { partsHashOf } from "./normalize.ts";
@@ -312,8 +312,21 @@ function resultOf(
   };
 }
 
+/**
+ * Bestätigt der heutige Lauf einen zurückgehaltenen Einbruch? Erst in einer späteren Nacht, denn mehrere Läufe an einem
+ * Tag sehen dieselbe Störung (Plan 0104, E3). Fehlen heute Detailseiten, kann das der Grund sein; dann zählt er nicht.
+ */
+const confirms = ({ now, details }: RefreshContext, pending: Result | undefined): boolean =>
+  pending?.since !== undefined && isLaterNight(pending.since, now) && !details?.missing.length;
+
+/** Ein Einbruch bleibt zurückgehalten; die Frist zählt ab dem ersten, sonst schöben häufige Läufe sie vor sich her */
+const heldBack = ({ prev, now }: RefreshContext, result: Result): Result => ({
+  ...result,
+  since: prev?.pending?.since ?? now,
+});
+
 /** Übernahme eines Ergebnisses: Status aus den Events, Fehlerserie, Klasse und pending enden. */
-function adopted(ctx: RefreshContext, { missed, ...result }: Result, said: Said = {}): UnitState {
+function adopted(ctx: RefreshContext, { missed, since: _s, ...result }: Result, said: Said = {}): UnitState {
   const { prev, now } = ctx;
   const { events } = result;
   const same = prev?.changedAt !== undefined && JSON.stringify(prev.events) === JSON.stringify(events);
@@ -581,13 +594,25 @@ function settled(ctx: RefreshContext, prev: UnitState, page: Page): RefreshPlan 
     const next = withKept(ctx, { ...rest, events, status: statusOf(events), checkedAt: ctx.now });
     // Die Seite kam zurück, die Angebote nicht: ein Einbruch, wie wenn sie gleich gefehlt hätten
     const [old, now] = [prev, next].map((u) => eventUnits(shownEvents(u), ctx.today));
-    if (!_p && prev.kept && prev.read && prev.inputHash && prev.model && isCollapse(old ?? 0, now ?? 0)) {
+    if (
+      !confirms(ctx, _p) &&
+      prev.kept &&
+      prev.read &&
+      prev.inputHash &&
+      prev.model &&
+      isCollapse(old ?? 0, now ?? 0)
+    ) {
       const { inputHash, model, read } = prev;
-      return keep(ctx, { ...prev, pending: { inputHash, model, read, events } }, "einbruch");
+      return keep(ctx, { ...prev, pending: heldBack(ctx, { inputHash, model, read, events }) }, "einbruch");
     }
     return keep(ctx, withFailing(ctx, next), "unveraendert");
   }
   const pendingEvents = sameAs(pending, page, ctx);
+  if (pending && pendingEvents && !confirms(ctx, pending)) {
+    // Eine neue Einheit ist noch nicht gelesen, Liste und Detailseiten gehören erst danach in ihren Zustand
+    const next = prev.inputHash === undefined ? prev : withList(ctx, withFailing(ctx, prev, pendingEvents));
+    return keep(ctx, { ...next, pending: heldBack(ctx, pending) }, "einbruch");
+  }
   if (pending && pendingEvents)
     return keep(ctx, adopted(ctx, { ...pending, events: pendingEvents }), "pending-uebernommen");
   return undefined;
@@ -707,9 +732,9 @@ const isCollapse = (old: number, fresh: number) =>
   (old >= COLLAPSE_MIN_OLD && fresh < old / 2) || (old >= 1 && fresh === 0);
 
 /**
- * Ergebnis übernehmen oder als Einbruch zurückhalten (E5). Der zweite Einbruch in Folge zählt, auch wenn die Seite
- * inzwischen anders aussieht: Manche ändert sich jede Nacht, und ihr Bestand bliebe sonst für immer stehen (Plan 0071,
- * E9). Fehlen heute Detailseiten, kann das der Grund sein; dann zählt er nicht.
+ * Ergebnis übernehmen oder als Einbruch zurückhalten (E5). Bricht die Seite in einer späteren Nacht noch einmal
+ * ein (`confirms`), zählt es, auch wenn sie inzwischen anders aussieht: Manche ändert sich jede Nacht, und ihr Bestand
+ * bliebe sonst für immer stehen (Plan 0071, E9).
  */
 function adopt(
   ctx: RefreshContext,
@@ -721,13 +746,12 @@ function adopt(
   const candidate = adopted(ctx, result, said);
   // Was nur vermisst wird, ist nicht eingebrochen
   const fresh = eventUnits(shownEvents(candidate), ctx.today);
-  const again = prev?.pending !== undefined && !ctx.details?.missing.length;
-  if (!isCollapse(old, fresh) || again) return { next: candidate, result: "extrahiert" };
+  if (!isCollapse(old, fresh) || confirms(ctx, prev?.pending)) return { next: candidate, result: "extrahiert" };
   const next: UnitState =
     prev?.inputHash !== undefined
       ? {
           ...withList(ctx, withFailing(ctx, prev, result.events)),
-          pending: { ...result, ...missedIn(prev, candidate) },
+          pending: heldBack(ctx, { ...result, ...missedIn(prev, candidate) }),
         }
       : {
           events: [],
@@ -736,7 +760,7 @@ function adopt(
           checkedAt: prev?.checkedAt ?? now,
           failingSince: prev?.failingSince ?? now,
           ...withSources(ctx),
-          pending: result,
+          pending: heldBack(ctx, result),
         };
   return { next, result: "einbruch" };
 }

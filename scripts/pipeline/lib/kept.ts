@@ -16,6 +16,14 @@ import { sameCoreTitle } from "./similar.ts";
 const KEPT_NIGHTS = 14;
 /** In der wievielten unklaren Nacht in Folge es geht */
 const UNCLEAR_NIGHTS = 2;
+/** So weit liegen zwei Nächte mindestens auseinander: Um 22:56 und 01:19 Uhr liegen zwei Läufe an zwei Tagen */
+const NIGHT_APART_MS = 6 * 60 * 60 * 1000;
+
+const isApart = (before: string, now: string) => Date.parse(now) - Date.parse(before) >= NIGHT_APART_MS;
+
+/** Ist `now` eine spätere Nacht als `before`? Mehrere Läufe an einem Tag zählen als eine (Plan 0104, E3) */
+export const isLaterNight = (before: string, now: string): boolean =>
+  berlinIsoDate(now) > berlinIsoDate(before) && isApart(before, now);
 
 type Kept = NonNullable<UnitState["kept"]>;
 type KeptState = Pick<UnitState, "kept" | "list" | "lost">;
@@ -131,11 +139,12 @@ export function settleKept(o: {
     for (const event of unmatched(old, o.events, o.window)) {
       if (found.has(event) || !isAhead(event) || !isGone(event)) continue;
       const entry = before.get(event);
-      const step = entry?.last === today ? 0 : 1;
+      const isNight = !entry || (entry.last !== today && isApart(prev.checkedAt, now));
+      const step = isNight ? 1 : 0;
       const nights = (entry?.nights ?? 0) + step;
       const unclear = night.kind === "unklar" ? (entry?.unclear ?? 0) + step : 0;
       if (nights > KEPT_NIGHTS || unclear >= UNCLEAR_NIGHTS) lost.push(event);
-      else kept.push({ event, since: entry?.since ?? now, last: today, nights, unclear });
+      else kept.push({ event, since: entry?.since ?? now, last: isNight ? today : entry.last, nights, unclear });
     }
   }
   // Bleibt eine Leiste unverständlich oder eine Seite gesperrt, ist die Liste jetzt eben kürzer

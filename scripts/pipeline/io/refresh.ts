@@ -243,12 +243,12 @@ export async function refreshProvider(o: RefreshOptions): Promise<RefreshOutcome
   );
   const defs = new Map(unitsOf(o.provider, { candidates: true, hadKandidaten: true }).map((d) => [d.id, d] as const));
   const ids = new Set(units.map((u) => u.id));
-  // Geänderte URL (E1): Die verwaisten Einheiten bleiben, bis jede Seite eine Einheit mit `inputHash` hat; die erste
-  // Extraktion einer neuen Einheit wird gegen ihre künftigen Angebote geprüft
+  // Geänderte URL (E1): Die verwaisten Einheiten bleiben, bis jede Seite eine Einheit mit `inputHash` hat; bis dahin wird
+  // jede Lesung einer neuen Einheit gegen ihre künftigen Angebote geprüft
   const orphans = Object.keys(prevUnits).filter((id) => !ids.has(id));
-  const fresh = units.filter((u) => prevUnits[u.id] === undefined);
+  const isUnread = ({ id }: { id: string }) => prevUnits[id]?.inputHash === undefined;
   const baseline =
-    fresh.length > 0 && orphans.length > 0
+    units.some(isUnread) && orphans.length > 0
       ? orphans.reduce((n, id) => n + eventUnits(shownEvents(prevUnits[id] ?? { events: [] }), o.today), 0)
       : undefined;
 
@@ -274,7 +274,7 @@ export async function refreshProvider(o: RefreshOptions): Promise<RefreshOutcome
       unit,
       fetched: o.fetched,
       prev,
-      ...(prev === undefined && baseline !== undefined ? { baseline } : {}),
+      ...(isUnread(unit) && baseline !== undefined ? { baseline } : {}),
       keyParts: o.keyParts,
       today: o.today,
       now: o.now,
