@@ -226,7 +226,7 @@ Den Adapter dafür auf mehrere Adressen zu erweitern lohnt sich für ein einzige
 
 **Umsetzung:** `scripts/pipeline/lib/sources/evtermine.ts` (`evtermineQueries`, `allPages`, `parishCalendar`), `io/sources.ts`, `lib/our-area.ts` (`regionOfCode`), `lib/units.ts` (`unitExcerpt`), `lib/url.ts` (`urlIdentity`), `lib/klaerfall.ts`, `lib/discover.ts` (`isTwin`, `aggregatorFinds`, `coveredByCalendar`, `prefilter`, `matchesProvider`), `io/discover.ts`. Tests: Blättern samt Wiederholung, Abfragen, Sitz statt Ort, Fund ohne Website, gleicher Kirchenname, gleiche `vid` mit anderem Pfad, Kalender des Netzes und nur ein Abruf, Ausfälle im Bericht, Zuteilung nach Postleitzahl, `coveredBy` bei der Aufnahme, Hinweis der Kalenderseite. Dazu die dreizehn Katalogeinträge aus der Tabelle, die Sperre für `vid` 802 und Name und Notiz des Sammelkalenders (die ID bleibt).
 
-**Gemessen** mit dem neuen Code (damals noch mit dem Dekanat 506) gegen den Dienst am 1.1.2027: 103 Sekunden für 49 Abfragen, keine Warnung, 97 Kandidaten. Alle dreizehn Gemeinden bekommen ihre Termine. Übrig bleiben neun Funde: drei für Nürnberg, sechs für Fürth, keiner doppelt. Darunter sind Häuser ohne Gruppe für Kleinkinder (Kino, Stadtakademie); die verwirft wie bisher das Bewerten. Langenzenn, Puschendorf und Roßtal liegen außerhalb der bbox, Maria Magdalena fällt über `abgelehnt` weg.
+**Gemessen** mit dem neuen Code (damals noch mit dem Dekanat 506) gegen den Dienst am 1.1.2027: 103 Sekunden für 49 Abfragen, keine Warnung, 97 Kandidaten. Alle dreizehn Gemeinden bekommen ihre Termine. Übrig bleiben neun Funde: drei für Nürnberg, sechs für Fürth, keiner doppelt. Darunter sind Häuser ohne Gruppe für Kleinkinder (Kino, Stadtakademie); die verwirft wie bisher das Bewerten. Langenzenn, Puschendorf und Roßtal liegen außerhalb der bbox, Maria Magdalena fällt als Fund des Kalenders über `abgelehnt` weg; ihre Website findet die Websuche trotzdem (Nachtrag 2).
 
 **Risiko.** Mehr Abfragen und mehr Seiten heißt: Öfter scheitert eine davon. Der Adapter gilt dann als teilweise ausgefallen, und alle Anbieter, die an ihm hängen, behalten in dieser Nacht ihren Stand (`adapterFailure`). Verloren geht nichts, nur kommen ihre neuen Termine eine Nacht später. Die nächste Nacht fragt neu.
 
@@ -241,8 +241,8 @@ Den Adapter dafür auf mehrere Adressen zu erweitern lohnt sich für ein einzige
 
 **Voller Schattenlauf (53127048142, Commit `09ab06d4`, 284 Seiten ganz gelesen, 79 Min.):** 538 → 567 Angebote, 12.526 → 13.321 Termine. Alle dreizehn Gemeinden zeigen Angebote (28 zusammen), dazu kommen ASV Veitsbronn mittwochs 15:45 Uhr und der Nachhaltigkeitstreff im Mütterzentrum Fürth. Spielgruppe der Unterkunft und Großhabersdorf fehlen wie gewollt. Eine ID fällt weg: `i937le1l`, Ostereier filzen der vhs Zirndorf, laut Kursseite für 5 bis 16 Jahre. Ursache ist der engere Hinweis im Katalog, nicht diese Änderung. Abnahme 2 ist damit erfüllt.
 
-Zwei Angebote kamen zu Unrecht dazu oder blieben, beides behoben mit einem Hinweis im Katalog:
-- Der Minigottesdienst des Kindergartens Sonnenschein (St. Michael, montags 10:30 Uhr) stand diesmal doch darin, unter einem Titel ohne den Kindergarten.
+Zwei Angebote kamen zu Unrecht dazu oder blieben. Für beide ist danach ein Hinweis im Katalog geschärft; ob er wirkt, prüft der Nachtlauf aus Abnahme 4:
+- Der Minigottesdienst des Kindergartens Sonnenschein (St. Michael, montags 10:30 Uhr) stand diesmal doch darin, unter einem Titel ohne den Kindergarten. Dass er nur für dessen Gruppen ist, sagt der Kalender nicht ausdrücklich. Im Zweifel kommt nichts Neues dazu.
 - Der Mosaikkurs der vhs Zirndorf blieb, obwohl seine Kursseite „3 bis 99 Jahre“ nennt.
 
 **Rückweg:** Code und Katalog gehen zusammen zurück. Ohne die Abfragen dieses Nachtrags bekämen die Gemeinden außerhalb des Dekanats Nürnberg keine Termine mehr, und die Hinweise aus E12 kämen nicht an. `id` und `publicId` der dreizehn Einträge kommen dann nach `abgelehnt`, damit sie nie neu vergeben werden.
@@ -326,7 +326,9 @@ gh workflow run discover.yml --ref <branch> -f lauf=entdecken -f modus=trocken -
 
 Dazu nähme der Lauf 17 weitere auf. Der Bericht meldet davon 0 als doppelt, **sechs sind es aber**, denn sie stehen unter anderem Namen im Katalog: die vhs Fürth und die Gemeinden St. Lorenz Oberasbach, Veitsbronn, St. Michael, Heilig Geist und St. Johannis Burgfarrnbach. Die übrigen elf kennt der Katalog nicht, darunter fünf Sportvereine, zwei Schwimmschulen und die Gemeinden Stadeln und Maria-Magdalena. Was daraus folgt, steht in Plan 0106, „Ergebnis des Trockenlaufs“.
 
-Der Lauf belegt auch Abnahme 3 aus Nachtrag 1. Der zweite folgt wie geplant.
+Abnahme 3 aus Nachtrag 1 ist damit **nur für den Kalender erfüllt**: Über ihn kam keine der dreizehn Gemeinden, und Maria Magdalena fiel über `abgelehnt` weg. Über andere Quellen kamen aber fünf der dreizehn unter einer anderen Adresse ihrer Website doppelt herein, dazu Maria Magdalena mit der Freitagsgruppe, die zurzeit nicht stattfindet. Denn der Vorfilter erkennt Bekannte nur an Adresse, `vid` oder gleichem Host mit ähnlichem Namen. Beides löst Plan 0106 mit dem Anbieter-Richter; bis er gemessen ist, läuft das Entdecken für Fürth nicht scharf. Die Website von Maria Magdalena kommt nicht nach `abgelehnt`: Der Eintrag gälte auf Dauer, und die Gruppe fehlte auch dann, wenn sie wieder beginnt.
+
+Der zweite Lauf folgt wie geplant.
 
 ### Review zu Nachtrag 2 (2027-01-01) – Verdict: Freigabe mit Änderungen
 

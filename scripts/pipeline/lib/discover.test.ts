@@ -249,8 +249,14 @@ describe("aggregatorFinds (E7.1)", () => {
 
   it("Gemeinde ohne eigene Website: ihre Seite im Kalender; eine bekannte gibt keinen Hinweis", () => {
     const { organizerUrl: _, ...noUrl } = candidate({ source: "evtermine", organizerId: "821" });
-    expect(aggregatorFinds([noUrl], catalog, home).finds.map((f) => f.url)).toEqual([
-      "https://www.evangelische-termine.de/veranstaltungen?vid=821&itemsPerPage=100",
+    const calendarPage = "https://www.evangelische-termine.de/veranstaltungen?vid=821&itemsPerPage=100";
+    const urls = (c: Candidate) => aggregatorFinds([c], catalog, home).finds.map((f) => f.url);
+    expect(urls(noUrl)).toEqual([calendarPage]);
+    // keine brauchbare Adresse: ohne Schema, leer oder nur in einem Netzwerk
+    for (const organizerUrl of ["www.gemeinde.example.net", "http://", "https://www.facebook.com/gemeinde"])
+      expect(urls({ ...noUrl, organizerUrl })).toEqual([calendarPage]);
+    expect(urls({ ...noUrl, organizerUrl: "https://gemeinde.example.net/" })).toEqual([
+      "https://gemeinde.example.net/",
     ]);
     const known = {
       ...noUrl,

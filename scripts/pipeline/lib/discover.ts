@@ -207,7 +207,10 @@ export function aggregatorFinds(
   const hints = new Set<string>();
   const byId = new Map(catalog.map((p) => [p.id, p] as const));
   for (const c of candidates) {
-    const url = c.organizerUrl || (c.source === "evtermine" && c.organizerId && parishCalendar(c.organizerId));
+    const site = hostOf(c.organizerUrl ?? "");
+    const calendar = c.source === "evtermine" && c.organizerId ? parishCalendar(c.organizerId) : undefined;
+    // eine Gemeinde trägt ihre Website selbst ein: auch ohne `https://` oder nur ihre Seite in einem Netzwerk
+    const url = site && !FOREIGN_HOSTS.test(site) ? c.organizerUrl : (calendar ?? c.organizerUrl);
     if (c.cancelled || !url) continue;
     // nennt die Anschrift nur die Straße, sagt der Sitz, in welchem Ort
     const where = /\b\d{5}\b/.test(c.address ?? "") ? c.address : [c.address, c.town].filter(Boolean).join(" ");
