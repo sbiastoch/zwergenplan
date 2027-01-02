@@ -87,8 +87,9 @@
  *                                               gilt als unbekannt, ohne zurückgestellte und Klärfälle; Bericht
  *                                               mit Kennzahlen je Stufe, Ertrag gegen die Referenz, Urteilen aus
  *                                               evals/discover-urteile.json und der Zeile für evals/results.md.
- *                                               Eigenes Laufverzeichnis (-2, -3 …) oder --run-dir. Modell: Opus high
- *                                               für alle fünf LLM_*-Variablen, soweit nicht gesetzt.
+ *                                               Eigenes Laufverzeichnis (-2, -3 …) oder --run-dir. Modell: Opus,
+ *                                               Suche und Bewerten high, Ertragsbeweis low, soweit
+ *                                               LLM_* nichts anderes setzt.
  *                                               --ausblenden (nur mit --dry-run, ohne --eval): diese Anbieter gelten als
  *                                               unbekannt, sonst läuft alles wie echt, auch zurückgestellte und
  *                                               Klärfälle; der Bericht sagt, welche der Lauf wiederfand.

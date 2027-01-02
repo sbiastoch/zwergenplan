@@ -1163,9 +1163,10 @@ describe("Monatslauf (Plan 0098, D4)", () => {
     );
     expect(r.abort).toBe("limit");
     expect(r.regions.map((x) => x.incomplete ?? false)).toEqual([false, true]);
-    expect(
-      DiscoverState.parse(JSON.parse(readFileSync(join(d.dataDir, "discover/fuerth.json"), "utf8"))).entdeckt,
-    ).toBe(TODAY);
+    expect(searched).toContain("nuernberg c");
+    expect(searched).not.toContain("nuernberg wartet");
+    expect(stateIn(d, "fuerth").entdeckt).toBe(TODAY);
+    expect(stateIn(d, "nuernberg").entdeckt).toBeUndefined();
     expect(readFileSync(join(d.dataDir, "kosten.csv"), "utf8")).toContain(",limit,");
   });
 

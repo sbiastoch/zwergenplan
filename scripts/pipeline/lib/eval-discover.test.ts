@@ -206,7 +206,7 @@ describe("Auswertung des Entdecken-Evals (Plan 0050, E6)", () => {
     ).toEqual({ suche: 2, verzeichnis: 1 });
   });
 
-  it("modelEnv: Eval setzt Opus high für alle fünf Variablen, Option vor Umgebung vor Eval-Standard", () => {
+  it("modelEnv: Eval setzt Opus für alle fünf Variablen, Suche und Bewerten high, Ertragsbeweis low, Option vor Umgebung vor Eval-Standard", () => {
     expect(modelEnv({}, { eval: true })).toEqual({
       LLM_MODEL_DISCOVER: "opus",
       LLM_EFFORT_DISCOVER: "high",
