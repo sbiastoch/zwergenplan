@@ -10,6 +10,7 @@ import { type TempRepo, tempRepo } from "./temp-repo.ts";
 /** `.github/workflows/ci.yml` (Plan 0067, E3 und E4). Die Bedingungen der Jobs hält ci-scope.test.ts fest. */
 const workflow: {
   permissions: Record<string, string>;
+  concurrency: { group: string; "cancel-in-progress": string };
   jobs: Record<
     string,
     {
@@ -32,6 +33,13 @@ const tracked = () =>
   execFileSync("git", ["ls-files", "-z"], { encoding: "utf8", env: withoutGitEnv() })
     .split("\0")
     .filter((f) => f !== "");
+
+describe("ci.yml: überholte Läufe", () => {
+  it("ein neuer Push bricht den Lauf davor nur neben main ab; dort wird ausgeliefert", () => {
+    expect(workflow.concurrency["cancel-in-progress"]).toBe("${{ github.ref != 'refs/heads/main' }}");
+    expect(workflow.concurrency.group).toContain("${{ github.ref }}");
+  });
+});
 
 describe("ci.yml: Shards der E2E-Suite (Plan 0104, E5)", () => {
   it("acht für Chromium, vier für WebKit; jeder Teil läuft genau einmal, sonst fehlten Tests", () => {
