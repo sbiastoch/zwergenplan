@@ -1,6 +1,6 @@
 # Plan 0109: Ein neuer Push bricht die überholte CI auf Branches ab
 
-Status: freigegeben
+Status: abgeschlossen, live seit f6a428d7 (2027-01-02)
 
 ## Anlass
 
@@ -40,6 +40,7 @@ Dazu ein Satz in `CLAUDE.md`, Arbeitsweise, Punkt 6.
 
 - `pnpm verify` grün, CI auf `main` grün.
 - Der nächste Branch mit zwei Pushes kurz nacheinander zeigt den ersten Lauf als `cancelled` und der zweite wartet nicht auf ihn. Die Lauf-IDs kommen vor dem Archivieren hierher.
+  - **Belegt (2027-01-02):** Auf dem Branch des Entdeckens folgte auf den Push `eca8cfd9` (Lauf 53279462286) nach gut zwei Minuten `20cc6ffa` (Lauf 53279706669). Der erste endete sofort als `cancelled`, der zweite lief ohne zu warten und wurde grün.
 
 ## Nicht Teil dieses Plans
 
