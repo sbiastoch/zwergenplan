@@ -4008,7 +4008,7 @@
    "inputHash": "a177f8424767db24b1f72d80184e807736a17272353882cb1a1121790d843b65",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:41:55+01:00",
+   "checkedAt": "2027-01-02T09:14:44+01:00",
    "changedAt": "2027-01-01T07:54:01+01:00",
    "read": {
     "whole": "2027-01-01T07:54:01+01:00",
@@ -4150,9 +4150,17 @@
     }
    },
    "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
-   "kept": [
-    {
-     "event": {
+   "list": {
+    "pages": 3,
+    "failing": {
+     "reason": "Liste hatte 6 Seiten, jetzt 3",
+     "since": "2027-01-01T03:01:51+01:00"
+    }
+   },
+   "lost": {
+    "day": "2027-01-02",
+    "events": [
+     {
       "providerId": "evangelische-familien-bildungsstaette-oldenburg",
       "venueId": "evangelische-familien-bildungsstaette-oldenburg",
       "title": "DELFI Jan./Feb. 2026 geb. Kinder 2. Teil (Do 09:00)",
@@ -4229,13 +4237,7 @@
        ]
       }
      },
-     "since": "2027-01-01T03:01:51+01:00",
-     "last": "2027-01-01",
-     "nights": 1,
-     "unclear": 1
-    },
-    {
-     "event": {
+     {
       "providerId": "evangelische-familien-bildungsstaette-oldenburg",
       "venueId": "evangelische-familien-bildungsstaette-oldenburg-2",
       "title": "DELFI Feb. 2026 geb. Kinder 2. Teil (Di 09:00)",
@@ -4324,13 +4326,7 @@
        ]
       }
      },
-     "since": "2027-01-01T03:01:51+01:00",
-     "last": "2027-01-01",
-     "nights": 1,
-     "unclear": 1
-    },
-    {
-     "event": {
+     {
       "providerId": "evangelische-familien-bildungsstaette-oldenburg",
       "venueId": "evangelische-familien-bildungsstaette-oldenburg",
       "title": "DELFI Juli 2026 geb. Kinder 1. Teil (Di 09:00)",
@@ -4419,13 +4415,7 @@
        ]
       }
      },
-     "since": "2027-01-01T03:01:51+01:00",
-     "last": "2027-01-01",
-     "nights": 1,
-     "unclear": 1
-    },
-    {
-     "event": {
+     {
       "providerId": "evangelische-familien-bildungsstaette-oldenburg",
       "venueId": "evangelische-familien-bildungsstaette-oldenburg",
       "title": "DELFI Juli 2026 geb. Kinder 1. Teil (Di 10:45)",
@@ -4514,13 +4504,7 @@
        ]
       }
      },
-     "since": "2027-01-01T03:01:51+01:00",
-     "last": "2027-01-01",
-     "nights": 1,
-     "unclear": 1
-    },
-    {
-     "event": {
+     {
       "providerId": "evangelische-familien-bildungsstaette-oldenburg",
       "venueId": "evangelische-familien-bildungsstaette-oldenburg",
       "title": "DELFI Jan. 2026 geb. Kinder 2. Teil (Fr 10:45)",
@@ -4589,13 +4573,7 @@
        ]
       }
      },
-     "since": "2027-01-01T03:01:51+01:00",
-     "last": "2027-01-01",
-     "nights": 1,
-     "unclear": 1
-    },
-    {
-     "event": {
+     {
       "providerId": "evangelische-familien-bildungsstaette-oldenburg",
       "venueId": "evangelische-familien-bildungsstaette-oldenburg",
       "title": "DELFI Aug. 2026 geb. Kinder 1. Teil (Mo 10:45)",
@@ -4684,13 +4662,7 @@
        ]
       }
      },
-     "since": "2027-01-01T03:01:51+01:00",
-     "last": "2027-01-01",
-     "nights": 1,
-     "unclear": 1
-    },
-    {
-     "event": {
+     {
       "providerId": "evangelische-familien-bildungsstaette-oldenburg",
       "venueId": "evangelische-familien-bildungsstaette-oldenburg-3",
       "title": "DELFI Aug. 2026 geb. Kinder 1. Teil (Mi 09:00)",
@@ -4779,13 +4751,7 @@
        ]
       }
      },
-     "since": "2027-01-01T03:01:51+01:00",
-     "last": "2027-01-01",
-     "nights": 1,
-     "unclear": 1
-    },
-    {
-     "event": {
+     {
       "providerId": "evangelische-familien-bildungsstaette-oldenburg",
       "venueId": "evangelische-familien-bildungsstaette-oldenburg-3",
       "title": "DELFI Aug. 2026 geb. Kinder 1. Teil (Mi 10:45)",
@@ -4874,13 +4840,7 @@
        ]
       }
      },
-     "since": "2027-01-01T03:01:51+01:00",
-     "last": "2027-01-01",
-     "nights": 1,
-     "unclear": 1
-    },
-    {
-     "event": {
+     {
       "providerId": "evangelische-familien-bildungsstaette-oldenburg",
       "venueId": "evangelische-familien-bildungsstaette-oldenburg",
       "title": "DELFI Sep. 2026 geb. Kinder 1. Teil (Fr 09:00)",
@@ -4969,13 +4929,7 @@
        ]
       }
      },
-     "since": "2027-01-01T03:01:51+01:00",
-     "last": "2027-01-01",
-     "nights": 1,
-     "unclear": 1
-    },
-    {
-     "event": {
+     {
       "providerId": "evangelische-familien-bildungsstaette-oldenburg",
       "venueId": "evangelische-familien-bildungsstaette-oldenburg-2",
       "title": "DELFI Mär. 2026 geb. Kinder 2. Teil (Di 10:45)",
@@ -5064,13 +5018,7 @@
        ]
       }
      },
-     "since": "2027-01-01T03:01:51+01:00",
-     "last": "2027-01-01",
-     "nights": 1,
-     "unclear": 1
-    },
-    {
-     "event": {
+     {
       "providerId": "evangelische-familien-bildungsstaette-oldenburg",
       "venueId": "evangelische-familien-bildungsstaette-oldenburg-2",
       "title": "DELFI Sep. 2026 geb. Kinder 1. Teil (Do 10:45)",
@@ -5159,13 +5107,7 @@
        ]
       }
      },
-     "since": "2027-01-01T03:01:51+01:00",
-     "last": "2027-01-01",
-     "nights": 1,
-     "unclear": 1
-    },
-    {
-     "event": {
+     {
       "providerId": "evangelische-familien-bildungsstaette-oldenburg",
       "venueId": "evangelische-familien-bildungsstaette-oldenburg",
       "title": "DELFI Mai 2026 geb. Kinder 2. Teil (Mo 09:00)",
@@ -5242,13 +5184,7 @@
        ]
       }
      },
-     "since": "2027-01-01T03:01:51+01:00",
-     "last": "2027-01-01",
-     "nights": 1,
-     "unclear": 1
-    },
-    {
-     "event": {
+     {
       "providerId": "evangelische-familien-bildungsstaette-oldenburg",
       "venueId": "evangelische-familien-bildungsstaette-oldenburg",
       "title": "DELFI Mai 2026 geb. Kinder 2. Teil (Mo 10:45)",
@@ -5325,13 +5261,7 @@
        ]
       }
      },
-     "since": "2027-01-01T03:01:51+01:00",
-     "last": "2027-01-01",
-     "nights": 1,
-     "unclear": 1
-    },
-    {
-     "event": {
+     {
       "providerId": "evangelische-familien-bildungsstaette-oldenburg",
       "venueId": "evangelische-familien-bildungsstaette-oldenburg-2",
       "title": "DELFI Apr. 2026 geb. Kinder 2. Teil (Mo 09:00)",
@@ -5419,19 +5349,9 @@
         }
        ]
       }
-     },
-     "since": "2027-01-01T03:01:51+01:00",
-     "last": "2027-01-01",
-     "nights": 1,
-     "unclear": 1
-    }
-   ],
-   "list": {
-    "pages": 6,
-    "failing": {
-     "reason": "Liste hatte 6 Seiten, jetzt 3",
-     "since": "2027-01-01T03:01:51+01:00"
-    }
+     }
+    ],
+    "reason": "Liste hatte 6 Seiten, jetzt 3"
    }
   },
   "seite:https://www.efb-oldenburg.de/kurse/leben-mit-kindern": {
@@ -7372,7 +7292,7 @@
    "inputHash": "c7ddbcb826a52b21c53b32a233eb0d8ccc383d95c351af3462bc9d9594682ad5",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:41:55+01:00",
+   "checkedAt": "2027-01-02T09:14:44+01:00",
    "changedAt": "2027-01-01T07:54:01+01:00",
    "read": {
     "whole": "2027-01-01T07:54:01+01:00",
@@ -7639,7 +7559,7 @@
    "inputHash": "7e3047b5132bddd7ae77f9163a720d896da85b15005a0ab006259f91ab040041",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:41:55+01:00",
+   "checkedAt": "2027-01-02T09:14:44+01:00",
    "changedAt": "2027-01-01T07:54:01+01:00",
    "read": {
     "whole": "2027-01-01T07:54:01+01:00",
@@ -7707,7 +7627,7 @@
    "inputHash": "32c2966fa38c0096b63dba3042b9cb64abddcbb25f7a9eda56535a97d0b67ae7",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:41:55+01:00",
+   "checkedAt": "2027-01-02T09:14:44+01:00",
    "changedAt": "2027-01-01T07:54:01+01:00",
    "read": {
     "whole": "2027-01-01T07:54:01+01:00",
@@ -7764,7 +7684,7 @@
    "inputHash": "7bfb8b703c49629ed93e7698eaeb6a34957396cb483503a9a7c56c346fcdf49e",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:41:55+01:00",
+   "checkedAt": "2027-01-02T09:14:44+01:00",
    "changedAt": "2027-01-01T07:54:01+01:00",
    "read": {
     "whole": "2027-01-01T07:54:01+01:00",
@@ -7951,31 +7871,31 @@
    "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Rueckbildungsgymnastik-mit-Baby/V13026",
    "kind": "html",
    "since": "2026-12-31",
-   "used": "2027-01-01"
+   "used": "2027-01-02"
   },
   {
    "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Rueckbildungsgymnastik-mit-Baby/V13027",
    "kind": "html",
    "since": "2026-12-31",
-   "used": "2027-01-01"
+   "used": "2027-01-02"
   },
   {
    "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Rueckbildungsgymnastik-mit-Baby/V13028",
    "kind": "html",
    "since": "2026-12-31",
-   "used": "2027-01-01"
+   "used": "2027-01-02"
   },
   {
    "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Waldentdeckertage-fuer-Familien/V17014",
    "kind": "html",
    "since": "2026-12-31",
-   "used": "2027-01-01"
+   "used": "2027-01-02"
   },
   {
    "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Waldentdeckertage-fuer-Familien/V17015",
    "kind": "html",
    "since": "2026-12-31",
-   "used": "2027-01-01"
+   "used": "2027-01-02"
   }
  ],
  "pageSearch": {

@@ -151,35 +151,6 @@
     {
      "providerId": "awo-eltern-kind-zentrum-ekiz",
      "venueId": "awo-eltern-kind-zentrum-ekiz",
-     "title": "EKiZ Küchenbande - gesund und gemeinsam kochen",
-     "summary": "Gemeinsames Kochen für Familien mit gesunden Rezepten, ohne Vorkenntnisse nötig. Eine Anmeldung ist erforderlich.",
-     "category": "buehne",
-     "topics": [
-      "kreativ"
-     ],
-     "format": "einmalig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenlos",
-     "price": "kostenlos",
-     "url": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
-     "sourceUrl": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
-     "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung erforderlich"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-01-01T14:30",
-        "end": "2027-01-01T17:00"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "awo-eltern-kind-zentrum-ekiz",
-     "venueId": "awo-eltern-kind-zentrum-ekiz",
      "title": "Eltern-Kind-Gruppe (Kinder 0–3 Jahre)",
      "summary": "Regelmäßige Gruppe für Potsdamer Kinder von 0 bis 3 Jahren mit Eltern oder Bezugspersonen: Kennenlernen, Austausch, gemeinsames Basteln, Musik, Turnen und Ausflüge. Eigene Ideen sind willkommen.",
      "category": "krabbel-spielgruppen",
@@ -273,33 +244,63 @@
       "end": "17:00",
       "from": "2026-12-30"
      }
+    },
+    {
+     "providerId": "awo-eltern-kind-zentrum-ekiz",
+     "venueId": "awo-eltern-kind-zentrum-ekiz",
+     "title": "EKiZ Küchenbande – gemeinsam und gesund kochen",
+     "summary": "Familien kochen gemeinsam gesunde Gerichte und probieren Neues aus. Vorkenntnisse sind nicht nötig.",
+     "category": "buehne",
+     "topics": [
+      "kreativ"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenlos",
+     "url": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
+     "sourceUrl": "https://awo-potsdam.de/de/standort/eltern-kind-zentrum/",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung erforderlich"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-15T14:30",
+        "end": "2027-01-15T17:00"
+       }
+      ]
+     },
+     "openEnd": true
     }
    ],
-   "inputHash": "794eef75ef1fb0f1555b46a406479e2c8d5b6e0e2500fe5b4ee4248c9603a808",
+   "inputHash": "ba31f2963fcd1aa3b178b4e60e3f467d3dc0fd80ef15f0a4c64b686ad366e5fc",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:50:48+01:00",
-   "changedAt": "2026-12-31T10:29:29+01:00",
+   "checkedAt": "2027-01-02T09:14:09+01:00",
+   "changedAt": "2027-01-02T09:14:09+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",
-    "until": "2028-01-01",
+    "until": "2028-01-02",
     "excerpt": "6be7c2dc49993260",
-    "lines": "rMG5K8wB7KFTYql5tiMW0EBcIUv8CaUORGpPQ3U9uJwyzu-uyN_LlxzMfkeh5_cSMfMWHJn1xh1KxRMl7s-dJr98QSVQbzMcLHhkfpy5tORSEOGUhsy4u1vEOZmoowdRJjgpV_IwAhcRreLxPhlui7sVxNqoVD6V4jpFk9J78_l8WSllSMUOExbUD7awqDhc406tTII11SC0ZOunZztAhAWn8cmMy5LQog2mStWxT0Q3U9uJdR59UaEZ4mTUKQ-La9bB_K8ypwH7dG-BgG6PLK54l8IjNWtqfGHsTMLe6wsmnzgAd9GOdpVTKVApIBbyFJl0g2YDR2c3Rzq1SLK5PBJr98QSR4GdzlpOsBwke5za3X9UG2U1d21ocO8VblRz6go20a_kdNYVT0rx8Gqgg1YxKfEF36A449wMg2YDR2c3Rzq1SLK5PBJr98QSR4GdzlpOsBwkSW1gNBR58XzxYqgCB6fpo9EGIZb-tt9CT0L7NN3lZXuYO65rCIVIM36dSQpVQgn4q7FEO9NHt9596-SANnQ_64A1PifYWu-3xh1KxRtSEsgYllSMUOZOunZzfEJCFNcrNcwjXCWAkOe-3N6qX4Z0EJt9596-WlY7Um2yfdPXfYWu-3xh1KxRtSEsgYrVDB8FoQqLLFuaj3BOv33GmgW3ykV9xb6hUR7V70nZ64A1PifYWu-3xh1KxRtSEsgYnt0baAoQqLLFuaj3BOv33GmgW3ykV9prAZBG7V70nZ64A1PifYWu-3xh1KxRtSEsgYYOrKOgMnhO-BQw0_d9buHA88HCyABiFPtqlwprAZBGWlY7Um2yfdPXfYWu-3xh1KxRtSEsgYxuIES2yxbfcc10_gQCchz2yJuvsxo3prAZBGcy0Fl5fYWu-3xh1KxRtSEsgYllSMUO406tTIZOunZzYOrKOgos78LdzCAlbh_4g6nFjsjEPbjs-X64WlY7Um2yfdPXfYWu-3xh1KxRtSEsgYhCFrZJsAmhAqXCWAkOe-3N6qX4Z0EJjs-X64WlY7Um2yfdPXfYWu-3xh1KxRtSEsgYP-tyfRoQqLLFuaj3BOv33GmgW3ykV9js-X64cy0Fl564A1PifYWu-3xh1KxRtSEsgY9LTqL7oQqLLFZ8Ittgv33GmgbwGag6KgXe2LEjJT5D64A1PifYWu-3xh1KxRtSEsgYVQGw-omAIL0wQw0_d9vmgmxPKgXe2LOa9Dxm2yfdPXfYWu-3xh1KxRtSEsgYdg_kB1oQqLLFuaj3BOv33GmgW3ykV9eMHqaCEjJT5D64A1PifYWu-3xh1KxRtSEsgYYOrKOgshljaXzCAlbhobOMM8jsjEPbeMHqaCWlY7Um2yfdPXfYWu-3xh1KxRtSEsgYHtFpO5pUVSyjbrFcTnrcFFXu5AH4gOWYv9ezyAh3jTyRIxyj5AH4gOG8pgYqcdyIfIcDetF3sMCdJ3hip3VUUOM2UkRxpnfDTZ-X1yjQ0eYCCRLmZyc3Ba1CUNwqml_q29vzYoUCPJ673LMXnC4ym1CANJNZVtYZLZ5NdzyiafWaNQXV2-Gw4-VQQE3tAlSjoAtEd1BqTmbPu-7H-_YxngDkxPl20ofGDp2P1kK0eD6Q5QP2JCW5klMc3uhxJ_PYwQj7xmOgH7hI4DQyhedBfaVLOVwYG2djarhT6jwvTaNWwNFgqKkQkwwsNuLt_WZxFGhXHAbC9-JU2fQemIoxvBHrKq5Xl5sUy9jiJ-e30bTKSz4VsKrNL3lrkVWIAyq_oAtEd19ddnR0_zV6lge31044wS6aLAOUNnDgrA_eRUOUNnDgDd6eZDjtI_c9ynUhL2-XjoROBCoojEVTpVbIOSmBJDITM7qNNy-dBo0HKgf5Dly1W30HKgf50bGhQhkyJxavABtQqKv0M2xmItZkRloWMroyCyN4v4gE5GGaI4_gSOU8E2Lc3vjfWwIYcTI2KCMgOJQ63v-NzCAlbhLYhn_8fo4ZnqRPca4Pypq7xQE2GxclfUNd5ufDdBjKHaJMpNSp_8o3xkY60MoemK25YADeJdVwoUTFxpNejUtKFrpZgI-SRvMGfLBMlm_vZTfLlZkylisYNU1f3Brwyis6JJbR4OjAz_cuQ7bR4OjA3lyQ3GbR4OjAqnhVCrbR4OjAyVTUfot_ytNkRtBTNXq94O2cHLC6Elb91K9ZjXPBWbvzcJ88g4dO7QiP_X7esXyyq3zXN1jOy0uHnMrNOgO_2t8YyQQJ-8rH_TkINETQpiO246nEWUJRI_dla-R6_73oefVCv1bmO_-ufCkHul7FHQTi_O3CGyPjIjcEp4rwqMtNRRFOgBnNZyXD3CkljrwD7JVq5QlnuU5QKwXvFUidPQEPKpyECNS6qjVUkPO6FwLHhkfpAWaLYV03QmsYBqPY1ejGZbTJtfzLW7LHhkfpQTFyi-oJRNCp9AB60ha0jgTIi8nTgFFIKKSHmtmqh-_0SwxYUoxDLivR92nD21Ik6wMfifRoVDK_tiORm_xlC9jfSTpb5MxVSm-dJ5nxOPeH-ufCkHvFuz6iXWTxCf41Sije4yTyQ_hsuwxEyN_LlxZLHxVPP7CkUs6MAaC__4cSeMMLKnC4PEgAfeHIFuuTiTm4ILjUdhQlQ85gIrSS5cUFQiG5uAQiujHD7OcPS7JE8OXTPEgAfeloIFZUiP_X7eL7PhmsNpipSR19fop1srwG1Nb_zUxqTE3vAT3UrQaW7fhoPusr9hcXX42PgY_0oTG9Ny-dBowS6aLALVgD_97hVOOglz1W16zbMoG-COQeof6XPQx0Hzl4p_h5wOZdRh0LYD4P7R_fLp2XlE_WbSIfaJ6TrQMt4pTKHH6hiQyN_LlxF4U94wVIYRzlBW8TKbx5pPdIjPlvn_LMTtpvkHyGvIGWExOPn0kWuuOE5aivTZEntzvzpT6IXmaKffaSYlo5uKYFGSy-XP339iT88Ny-XP33kRgw42hEt0XoISmAnQQG-pLZOtcqkGg2YDR2c3Rzq1SLK5PB4Lnwg_e5za3X9UG2U14Lnwg_6go20a_kdNYVT0rx8G4Lnwg_",
-    "days": "19,21,24,26,97,166,438",
+    "lines": "rMG5K8wB7KFTYql5tiMW0EBcIUv8CaUORGpPQ3U9uJwyzu-uyN_LlxzMfkeh5_cSMfMWHJn1xh1KxRMl7s-dJr98QSVQbzMcLHhkfpy5tORSEOGUhsy4u1vEOZmoowdRJjgpV_IwAhcRreLxPhlui7sVxNqoVD6V4jpFk9J78_l8WSllSMUOExbUD7awqDhc406tTII11SC0ZOunZztAhAWn8cmMy5LQog2mStWxT0Q3U9uJdR59UaEZ4mTUKQ-La9bB_K8ypwH7dG-BgG6PLK54l8IjNWtqfGHsTMLe6wsmnzgAd9GOdpVTKVApIBbyFJl0g2YDR2c3Rzq1SLK5PBJr98QSR4GdzlpOsBwke5za3X9UG2U1d21ocO8VblRz6go20a_kdNYVT0rx8Gqgg1YxKfEF36A449wMg2YDR2c3Rzq1SLK5PBJr98QSR4GdzlpOsBwkSW1gNBR58XzxYqgCB6fpo9EGIZb-tt9CT0L7NN3lZXrVDB8FoQqLLFuaj3BOv33GmgW3ykV9xb6hUR7V70nZ64A1PifYWu-3xh1KxRtSEsgYnt0baAoQqLLFuaj3BOv33GmgW3ykV9prAZBG7V70nZ64A1PifYWu-3xh1KxRtSEsgYYOrKOgMnhO-BQw0_d9buHA88HCyABiFPtqlwprAZBGWlY7Um2yfdPXfYWu-3xh1KxRtSEsgYxuIES2yxbfcc10_gQCchz2yJuvsxo3prAZBGcy0Fl5fYWu-3xh1KxRtSEsgYllSMUO406tTIZOunZzYOrKOgos78LdzCAlbh_4g6nFjsjEPbjs-X64WlY7Um2yfdPXfYWu-3xh1KxRtSEsgYhCFrZJsAmhAqXCWAkOe-3N6qX4Z0EJjs-X64WlY7Um2yfdPXfYWu-3xh1KxRtSEsgYP-tyfRoQqLLFuaj3BOv33GmgW3ykV9js-X64cy0Fl564A1PifYWu-3xh1KxRtSEsgY9LTqL7oQqLLFZ8Ittgv33GmgbwGag6KgXe2LEjJT5D64A1PifYWu-3xh1KxRtSEsgYVQGw-omAIL0wQw0_d9vmgmxPKgXe2LOa9Dxm2yfdPXfYWu-3xh1KxRtSEsgYdg_kB1oQqLLFuaj3BOv33GmgW3ykV9eMHqaCEjJT5D64A1PifYWu-3xh1KxRtSEsgYfEJCFNcrNcwjXCWAkOe-3N6qX4Z0EJeMHqaCWlY7Um2yfdPXfYWu-3xh1KxRtSEsgYYOrKOgshljaXzCAlbhobOMM8jsjEPbeMHqaCWlY7Um2yfdPXfYWu-3xh1KxRtSEsgYuYO65rCIVIM36dSQpVQgn4q7FEO9NHGsnHw0SANnQ_64A1PifYWu-3xh1KxRtSEsgYllSMUOZOunZzHtFpO5pUVSyjbrFcTnrcFFXu5AH4gOWYv9ezyAh3jTyRIxyj5AH4gOG8pgYqcdyIfIcDetF3sMCdJ3hip3VUUOM2UkRxpnfDTZ-X1yjQ0eYCCRLmZyc3Ba1CUNwqml_q29vzYoUCPJ673LMXnC4ym1CANJNZVtYZLZ5NdzyiafWaNQXV2-Gw4-VQQE3tAlSjoAtEd1BqTmbPu-7H-_YxngDkxPl20ofGDp2P1kK0eD6Q5QP2JCW5klMc3uhxJ_PYwQj7xmOgH7hI4DQyhedBfaVLOVwYG2djarhT6jwvTaNWwNFgqKkQkwwsNuLt_WZxFGhXHAbC9-JU2fQemIoxvBHrKq5Xl5sUy9jiJ-e30bTKSz4VsKrNL3lrkVWIAyq_oAtEd19ddnR0_zV6lge31044wS6aLAOUNnDgrA_eRUOUNnDgDd6eZDjtI_c9ynUhL2-XjoROBCoojEVTpVbIOSmBJDITM7qNNy-dBo0HKgf5Dly1W30HKgf50bGhQhkyJxavABtQqKv0M2xmItZkRloWMroyCyN4v4gE5GGaI4_gSOU8E2Lc3vjfWwIYcTI2KCMgOJQ63v-NzCAlbhLYhn_8fo4ZnqRPca4Pypq7xQE2GxclfUNd5ufDdBjKHaJMpNSp_8o3xkY60MoemK25YADeJdVwoUTFxpNejUtKFrpZgI-SRvMGfLBMlm_vZTfLlZkylisYNU1f3Brwyis6JJbR4OjAz_cuQ7bR4OjA3lyQ3GbR4OjAqnhVCrbR4OjAyVTUfot_ytNkRtBTNXq94O2cHLC6Elb91K9ZjXPBWbvzcJ88g4dO7QiP_X7esXyyq3zXN1jOy0uHnMrNOgO_2t8YyQQJ-8rH_TkINETQpiO246nEWUJRI_dla-R6_73oefVCv1bmO_-ufCkHul7FHQTi_O3CGyPjIjcEp4rwqMtNRRFOgBnNZyXD3CkljrwD7JVq5QlnuU5QKwXvFUidPQEPKpyECNS6qjVUkPO6FwLHhkfpAWaLYV03QmsYBqPY1ejGZbTJtfzLW7LHhkfpQTFyi-oJRNCp9AB60ha0jgTIi8nTgFFIKKSHmtmqh-_0SwxYUoxDLivR92nD21Ik6wMfifRoVDK_tiORm_xlC9jfSTpb5MxVSm-dJ5nxOPeH-ufCkHvFuz6iXWTxCf41Sije4yTyQ_hsuwxEyN_LlxZLHxVPP7CkUs6MAaC__4cSeMMLKnC4PEgAfeHIFuuTiTm4ILjUdhQlQ85gIrSS5cUFQiG5uAQiujHD7OcPS7JE8OXTPEgAfeloIFZUiP_X7eL7PhmsNpipSR19fop1srwG1Nb_zUxqTE3vAT3UrQaW7fhoPusr9hcXX42PgY_0oTG9Ny-dBowS6aLALVgD_97hVOOglz1W16zbMoG-COQeof6XPQx0Hzl4p_h5wOZdRh0LYD4P7R_fLp2XlE_WbSIfaJ6TrQMt4pTKHH6hiQyN_LlxF4U94wVIYRzlBW8TKbx5pPdIjPlvn_LMTtpvkHyGvIGWExOPn0kWuuOE5aivTZEntzvzpT6IXmaKffaSYlo5uKYFGSy-XP339iT88Ny-XP33kRgw42hEt0XoISmAnQQG-pLZOtcqkGg2YDR2c3Rzq1SLK5PB4Lnwg_e5za3X9UG2U14Lnwg_6go20a_kdNYVT0rx8G4Lnwg_",
+    "days": "19,21,24,26,142,196,438",
     "at": [
-     "155-165",
-     "130-141",
-     "220-230",
-     "166-176",
-     "97-107",
-     "84-94",
+     "131-141",
+     "106-117",
+     "207-217",
+     "142-152",
+     "196-206",
      "380-383,406-423",
      "373-374",
-     "386-387"
+     "386-387",
+     "218-228"
     ],
     "other": {
-     "ab-3": "128,142-147,149,151,199-208",
-     "ohne-kind": "13,108-127,129,148,150,177-198,209-219,371-372,392-395,454",
+     "ab-3": "104,118-123,125,127,175-184",
+     "ohne-kind": "13,84-103,105,124,126,153-174,185-195,371-372,392-395,454",
      "vorbei": "245-328,330-349",
      "fremd": "368,388-389,435-437,439-446",
      "kein-kinderangebot": "17-27,77-82,231-244,400-403,438",
@@ -311,16 +312,6 @@
  },
  "asked": {
   "ee6eh5em": {
-   "age": {
-    "on": "2026-12-31",
-    "text": "_g5Mhfe7fbCb"
-   },
-   "places": {
-    "on": "2026-12-31",
-    "text": "_g5Mhfe7fbCb"
-   }
-  },
-  "c2arn44i": {
    "age": {
     "on": "2026-12-31",
     "text": "_g5Mhfe7fbCb"
@@ -370,6 +361,16 @@
    "age": {
     "on": "2026-12-31",
     "text": "_g5Mhfe7fbCb"
+   }
+  },
+  "rss452tj": {
+   "age": {
+    "on": "2027-01-02",
+    "text": "f4-cQ0ZUG8vp"
+   },
+   "places": {
+    "on": "2027-01-02",
+    "text": "f4-cQ0ZUG8vp"
    }
   }
  },

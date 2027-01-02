@@ -67,7 +67,7 @@
       ],
       "start": "10:40",
       "end": "11:30",
-      "from": "2027-01-01",
+      "from": "2027-01-08",
       "count": 8
      }
     },
@@ -220,31 +220,30 @@
      }
     }
    ],
-   "inputHash": "d3b65cb27b789a94e8a9bcae9054b4eaac82f21edcc88475017d7a3dcb2d31f0",
+   "inputHash": "84bcc29931050369c6c05bcd3d21e11af13843d29cf74aec6e837f899e8699a3",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:50:48+01:00",
-   "changedAt": "2027-01-01T03:01:09+01:00",
+   "checkedAt": "2027-01-02T09:14:09+01:00",
+   "changedAt": "2027-01-02T09:14:09+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",
-    "until": "2028-01-01",
+    "until": "2028-01-02",
     "excerpt": "daeb9f678153638b",
-    "lines": "pdQhqtwB7KFT_-DfO0EaX8w-nKknuypJSwk_oEElEJy-XP33qLEgdPPaQI_ShEFhAPpJSwk_5pebMARq1_Aoy-XP335JSY9DFu_OIlhEFhAP5pebMAQHeH9Pxs-1Qty-XP336qGuv9rvLKtkhEFhAPQHeH9PkldvWXDzb2bYy-XP336qGuv9iR3unzhEFhAPkldvWXxbRUUmX1KkLky-XP33KdNRyND6pCm4hEFhAPxbRUUmcqfJv76flmUNy-XP334nd6y6E56CZohEFhAPcqfJv7rucQ_w_AzL7oy-XP336qGuv9pqtpAChEFhAPrucQ_wpker9zAgum_By-XP336qGuv9pqtpAChEFhAPpker9zvxms3_lOTGOdy-XP33FGH80hP9TJO0hEFhAPvxms3_bFq3bGFu4sVJy-XP334nd6y6zVcLd5hEFhAPbFq3bGD2YcfD7ktVLcy-XP33KdNRyNLp17SZDDv1MRhEFhAPD2YcfD38SBW-90vgEXy-XP33KdNRyNwpYDu9D0z4nphEFhAP38SBW-WKkWwCHfrqIjy-XP33KdNRyNL-xfpmlTWeXkhEFhAPWKkWwC",
+    "lines": "pdQhqtwB7KFT_-DfO0EaX8w-nKknuy5pebMARq1_Aoy-XP335JSY9DFu_OIlhEFhAP5pebMAQHeH9Pxs-1Qty-XP336qGuv9rvLKtkhEFhAPQHeH9PkldvWXDzb2bYy-XP336qGuv9iR3unzhEFhAPkldvWXxbRUUmX1KkLky-XP33KdNRyND6pCm4hEFhAPxbRUUmcqfJv76flmUNy-XP334nd6y6E56CZohEFhAPcqfJv7rucQ_w_AzL7oy-XP336qGuv9pqtpAChEFhAPrucQ_wpker9zAgum_By-XP336qGuv9pqtpAChEFhAPpker9zvxms3_lOTGOdy-XP33FGH80hP9TJO0hEFhAPvxms3_bFq3bGFu4sVJy-XP334nd6y6zVcLd5hEFhAPbFq3bGpJSwk_NjLa8Ay-XP33qLEgdPPaQI_ShEFhAPpJSwk_D2YcfD7ktVLcy-XP33KdNRyNLp17SZDDv1MRhEFhAPD2YcfD38SBW-90vgEXy-XP33KdNRyNwpYDu9D0z4nphEFhAP38SBW-WKkWwCHfrqIjy-XP33KdNRyNL-xfpmlTWeXkhEFhAPWKkWwC",
     "at": [
-     "62-68",
-     "6-11",
+     "55-61",
+     "69-75",
+     "13-18",
      "20-25",
-     "27-32",
-     "41-46",
-     "41-46"
+     "34-39",
+     "34-39"
     ],
     "other": {
-     "ab-3": "69-75",
-     "ohne-kind": "34-40,76-99",
-     "fremd": "13-18,48-61"
+     "ab-3": "62-68",
+     "ohne-kind": "27-33,76-99",
+     "fremd": "6-12,41-54"
     },
     "details": {
-     "https://www.treffpunktfreizeit.de/angebote/mama-workout-2/": "Iqmfl5TY",
      "https://www.treffpunktfreizeit.de/angebote/minisport/": "62RoKmAm",
      "https://www.treffpunktfreizeit.de/angebote/geschwistersport/": "meJJ6Bs7",
      "https://www.treffpunktfreizeit.de/angebote/kaenguru-tanzen-fuer-erwachsene-mit-baby/": "6ZX0ZBeX",
@@ -254,6 +253,7 @@
      "https://www.treffpunktfreizeit.de/angebote/kindersport-ii/": "TQGnFZU-",
      "https://www.treffpunktfreizeit.de/angebote/eltern-kind-gruppe-wonneproppen/": "lNyUzPxA",
      "https://www.treffpunktfreizeit.de/angebote/gefuehlskruemel-eine-gruppe-fuer-kinder-und-jugendliche/": "KKaK_QrN",
+     "https://www.treffpunktfreizeit.de/angebote/mama-workout-2/": "Iqmfl5TY",
      "https://www.treffpunktfreizeit.de/angebote/schulvermeidung-schuldistanz-ihr-seid-damit-nicht-allein/": "GeyVYYeB",
      "https://www.treffpunktfreizeit.de/angebote/elternforum-stark-hart-dominant-wie-social-media-das-maennerbild-von-jungen-praegt/": "ei1JASxm",
      "https://www.treffpunktfreizeit.de/angebote/elternforum-zwischen-neugier-und-risiko-cannabis-vapes-co-im-jugendalter/": "JHjt08Sw"
@@ -306,7 +306,7 @@
    "inputHash": "a9bc47432c5be2abd339c354fa67c2f82ee58b3dec14e3f870f3f62f763aaed3",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:50:48+01:00",
+   "checkedAt": "2027-01-02T09:14:09+01:00",
    "changedAt": "2026-12-30T12:05:18+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",
@@ -351,40 +351,6 @@
       "kind": "vorhanden",
       "on": "2027-01-01",
       "against": "62kfd4w3"
-     }
-    },
-    {
-     "providerId": "treffpunkt-freizeit",
-     "venueId": "treffpunkt-freizeit",
-     "title": "MAMA Workout – Fitness für Mütter mit Baby",
-     "summary": "Anschlusskurs nach der Rückbildung mit Bauch- und Beckenbodentraining. Das Baby darf mitkommen.",
-     "category": "bewegung",
-     "topics": [
-      "rueckbildung",
-      "fitness-mit-baby"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.treffpunktfreizeit.de/kalender/30-tage-vorschau/",
-     "sourceUrl": "https://www.treffpunktfreizeit.de/kalender/30-tage-vorschau/",
-     "availability": {
-      "status": "unbekannt"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-01-01T10:40",
-        "end": "2027-01-01T11:30"
-       }
-      ]
-     },
-     "openEnd": true,
-     "verdict": {
-      "kind": "vorhanden",
-      "on": "2027-01-01",
-      "against": "0ifwagqk"
      }
     },
     {
@@ -651,34 +617,69 @@
       "on": "2027-01-01",
       "since": "2027-01-01"
      }
+    },
+    {
+     "providerId": "treffpunkt-freizeit",
+     "venueId": "treffpunkt-freizeit",
+     "title": "MAMA Workout – Anschlusskurs mit Baby",
+     "summary": "Anschlusskurs nach der Rückbildung mit Fokus auf Bauch- und Beckenbodentraining. Das Baby darf mitkommen.",
+     "category": "bewegung",
+     "topics": [
+      "fitness-mit-baby",
+      "rueckbildung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.treffpunktfreizeit.de/kalender/30-tage-vorschau/",
+     "sourceUrl": "https://www.treffpunktfreizeit.de/kalender/30-tage-vorschau/",
+     "availability": {
+      "status": "unbekannt",
+      "note": "keine Angabe zu Plätzen"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-08T10:40",
+        "end": "2027-01-08T11:30"
+       }
+      ]
+     },
+     "openEnd": true,
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-02",
+      "against": "0ifwagqk"
+     }
     }
    ],
-   "inputHash": "33e2450b2e008649f885d2368eb0baf3959dc4989188e2f4699eeb02bded56ca",
+   "inputHash": "0d78c7b386a5c273e8b9e3ebe3f57fb438835df052a00978072d5b76f0db3acb",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:50:48+01:00",
-   "changedAt": "2027-01-01T04:41:56+01:00",
+   "checkedAt": "2027-01-02T09:14:09+01:00",
+   "changedAt": "2027-01-02T09:14:09+01:00",
    "read": {
     "whole": "2027-01-01T04:41:56+01:00",
-    "until": "2028-01-01",
+    "until": "2028-01-02",
     "excerpt": "ea70928ba20d614e",
-    "lines": "uiVBbxwB7KFTXa5Rs3OcjdTiNvFQT1ysnCCg3zCbjby-XP33KdNRyNKRD7KvhEFhAPysnCCgnK5vQPD2GgKLy-XP33D-FcOLPRh6xHhEFhAPnK5vQP8O03K6_9ewI9y-XP335YQHy7hEFhAP8O03K6pJSwk_oEElEJy-XP33qLEgdPPaQI_ShEFhAPpJSwk_eXva2hzjLaSLy-XP33_7aKIrIAny8BhEFhAPeXva2hWwBl9-A1DCGuy-XP336qGuv9ovbnr1hEFhAPWwBl9-scMjDXAyk-aoy-XP336qGuv9VPPAb0hEFhAPscMjDXra7FB_zRWl3Ly-XP33_7aKIrJs9eBrhEFhAPra7FB_LPerek0LVhVQy-XP336qGuv9cZu5VbhEFhAPLPerekhq7kEOMOcWwuy-XP333C6pCDpLIytuhEFhAPhq7kEO_qxyaG9oDLJNy-XP33zvgIZLI2lIizhEFhAP_qxyaGB6EnL6krI2l9y-XP33xj9FrzgqENNkhEFhAPB6EnL6WWFKMh3c83Zdy-XP33_7aKIr6hQj_vhEFhAPWWFKMh5pebMARq1_Aoy-XP335JSY9DFu_OIlhEFhAP5pebMAQHeH9Pxs-1Qty-XP336qGuv9rvLKtkhEFhAPQHeH9Pn42ofHtFN0dXy-XP33w7j4J4u3rSuWhEFhAPn42ofHHxmPXu6zBVUmy-XP336qGuv90zEWADhEFhAPHxmPXu7xjIXJKzuV_My-XP33BswH8qhEFhAP7xjIXJkldvWXDzb2bYy-XP336qGuv9iR3unzhEFhAPkldvWXqXq0_NZPEUhTy-XP33uuCql1tW6oi3hEFhAPqXq0_N7Dz1YwPrtct2y-XP334nd6y6r_CqlchEFhAP7Dz1YwBoWzB4KiWLoQy-XP336qGuv93VXntuhEFhAPBoWzB47y-T9tEDildKy-XP336qGuv9tfjHH9hEFhAP7y-T9tPOYcJBpRaeeny-XP336qGuv9G5nxGZyqpPueplgRzhhEFhAPPOYcJBz1cLpvCOjlKIy-XP33_7aKIr1XuOvohEFhAPz1cLpvR77-pXsiHEh2y-XP33_7aKIrIJBEGmhEFhAPR77-pX0RmxpSBx62jYy-XP336qGuv9srPl79hEFhAP0RmxpSI_AcX0Bx62jYy-XP333C6pCDGMoDp1hEFhAPI_AcX03rd3f6Bx62jYy-XP336qGuv9r5h2AfhEFhAP3rd3f6pmKAV-YfOB5sy-XP333C6pCDZXvkC5hEFhAPpmKAV-OJ15H7YfOB5sy-XP33_7aKIrr5h2AfhEFhAPOJ15H7UTpLymYfOB5sy-XP333C6pCDRii6WZhEFhAPUTpLymfcwsfxX1KkLky-XP33CE233mUQWUxUhEFhAPfcwsfxxbRUUmX1KkLky-XP33KdNRyND6pCm4hEFhAPxbRUUmflbN043_6dO_y-XP333C6pCDGMoDp1hEFhAPflbN041elZ4ExH4jf0y-XP33zvgIZLLT9xk5hEFhAP1elZ4EX9YvCcA0xPedy-XP33zvgIZLhvTEx6hEFhAPX9YvCcLPXKYEqpNmbCy-XP33zvgIZL0z2IlRhEFhAPLPXKYEyQ5D4ZhSVJW_y-XP33D-FcOLulORSNhEFhAPyQ5D4ZdAplqY01-pVFy-XP33zvgIZLxZpHXfhEFhAPdAplqYnZOmPEB2X2zky-XP33D-FcOLhjOEsYhEFhAPnZOmPE-5QPXj9bcnbLy-XP33zvgIZLAoXdtDhEFhAP-5QPXjcqfJv76flmUNy-XP334nd6y6E56CZohEFhAPcqfJv7unz9v9rcvB24y-XP336qGuv91jszk_hEFhAPunz9v96Wj6JeTvQ0qsy-XP33wogTg2RnL82EhEFhAP6Wj6JedLBdLSFStjRLy-XP33_7aKIrTfLudnhEFhAPdLBdLS46UIG0eC2ZuRy-XP336qGuv9xHI8FuhEFhAP46UIG0DnZVq7eC2ZuRy-XP336qGuv9m9kfZehEFhAPDnZVq7vZ8txO8gsKKDy-XP336qGuv9mR63wFhEFhAPvZ8txO7WJEYQ0CFnA9y-XP33_7aKIrchJB8ohEFhAP7WJEYQWAYuKpRzrn9Ay-XP336qGuv9jURPg4hEFhAPWAYuKpe2URI9psXbNhy-XP33_7aKIr6Vn-07hEFhAPe2URI9JhMKO8Rzrn9Ay-XP336qGuv9m9kfZehEFhAPJhMKO8ROShzypsXbNhy-XP33wogTg2FJRIXShEFhAPROShzyndcnE12OcF7gy-XP33_7aKIrBbj4gdhEFhAPndcnE1lAnkuCvkOYDly-XP33xj9FrznA6A2QhEFhAPlAnkuCPPn560kSAMy6y-XP33zvgIZLmsS3OyhEFhAPPPn560FoIZAO7wJnWdy-XP33zvgIZLsxjMozhEFhAPFoIZAO508tx721bgUTy-XP33zvgIZLyEyjUAhEFhAP508tx7_Jft7TAcDuVVy-XP33zvgIZLtmXobYhEFhAP_Jft7TmStk-KZKgkxTy-XP33zvgIZLul9h69hEFhAPmStk-K86Lh4Q1fa5xzy-XP33zvgIZLmdbxKchEFhAP86Lh4QDrzq4a9mbkWay-XP33w7j4J4mcug7_hEFhAPDrzq4asoS-ltRw5F2ry-XP33zvgIZLS0nM7EhEFhAPsoS-ltrucQ_w_AzL7oy-XP336qGuv9pqtpAChEFhAPrucQ_wiKBmIkOixbMay-XP336qGuv9gGC4pqhEFhAPiKBmIkWLXT-UnEkwwPy-XP33CE233m0aqBQRhEFhAPWLXT-Upker9zAgum_By-XP336qGuv9pqtpAChEFhAPpker9zzT0DM4vnbCz5y-XP33_7aKIrqpTa0rhEFhAPzT0DM4t-aGCaQNS4Nhy-XP336qGuv9gTE3y1hEFhAPt-aGCaR0xxrHB_oXIQy-XP33zvgIZLPkKPbEhEFhAPR0xxrHEa10lcB_oXIQy-XP333C6pCDXEac9chEFhAPEa10lcVrzqeBhtf4bpy-XP336qGuv93DIEtkhEFhAPVrzqeBp_D2acGAMecay-XP33w7j4J4Gb2TcXhEFhAPp_D2acVWPrwfGAMecay-XP33zvgIZLOlAXhNhEFhAPVWPrwfz0M-lQBfQFM0y-XP33xj9FrzNPjTWahEFhAPz0M-lQBoMBlngNRSuay-XP33zvgIZLm40IflhEFhAPBoMBlnXH3inY2kjupFy-XP33zvgIZLaWk4gphEFhAPXH3inYqmOy4a0CmDXWy-XP33zvgIZL80zthvhEFhAPqmOy4ahn021hc-C-CBy-XP33_usVUvhEFhAPhn021hRVASlY-TdFTby-XP331vUgcRhEFhAPRVASlYvxms3_lOTGOdy-XP33FGH80hP9TJO0hEFhAPvxms3_JNthtvYGPfAjy-XP33D-FcOLyQq07vhEFhAPJNthtvbzAqmx5_2Nsey-XP336qGuv9RD7mfbhEFhAPbzAqmxB7smuTbVOAf8y-XP336qGuv9RD7mfbhEFhAPB7smuTbFq3bGFu4sVJy-XP334nd6y6zVcLd5hEFhAPbFq3bGF5guzrT_mbHYy-XP33wogTg20sE3SthEFhAPF5guzrvBa3ojCST4w4y-XP336qGuv9hUhFl5hEFhAPvBa3ojopu0sOcR3PoDy-XP336qGuv9RD7mfbhEFhAPopu0sOmb11XJfQ-xEVy-XP333C6pCDhUhFl5hEFhAPmb11XJtJ1-jefQ-xEVy-XP33zvgIZLKuk2oxhEFhAPtJ1-jeZR8ROwYRrza2y-XP333C6pCDZd45VxhEFhAPZR8ROw8fK_AaYRrza2y-XP33zvgIZL2_uPzShEFhAP8fK_AaOceOEv8W2DXYy-XP33zvgIZLmmFnTThEFhAPOceOEv1lCpDMGY5vvOy-XP333C6pCDoM2QUkhEFhAP1lCpDMiqFnQFh7qFE0y-XP33zvgIZLUZBVU5hEFhAPiqFnQFAjYCBQ8sPLiOy-XP335JSY9DPCupLhhEFhAPAjYCBQXdZhzF8KfgVwy-XP33wogTg2OA9PmahEFhAPXdZhzF-rbifEq2xEPay-XP33N6Yii2yOkgK_hEFhAP-rbifEypTtIYSOceZGy-XP33lGmbb0--Py6EP-JbAIhEFhAPypTtIYzaTuHgv5LsJRy-XP33D-FcOLZ0ay35hEFhAPzaTuHggEJsSARahzrny-XP33D-FcOLV_Z8s8hEFhAPgEJsSAD2YcfD7ktVLcy-XP33KdNRyNLp17SZDDv1MRhEFhAPD2YcfDnDcvzZT3M8s1y-XP336qGuv9qt6ZzqhEFhAPnDcvzZqA6JUmfpUXY0y-XP33FGH80hlZwDf0hEFhAPqA6JUm",
+    "lines": "uiVBbxwB7KFTXa5Rs3OcjdTiNvFQT15pebMARq1_Aoy-XP335JSY9DFu_OIlhEFhAP5pebMAQHeH9Pxs-1Qty-XP336qGuv9rvLKtkhEFhAPQHeH9Pn42ofHtFN0dXy-XP33w7j4J4u3rSuWhEFhAPn42ofHHxmPXu6zBVUmy-XP336qGuv90zEWADhEFhAPHxmPXu7xjIXJKzuV_My-XP33BswH8qhEFhAP7xjIXJkldvWXDzb2bYy-XP336qGuv9iR3unzhEFhAPkldvWXqXq0_NZPEUhTy-XP33uuCql1tW6oi3hEFhAPqXq0_N7Dz1YwPrtct2y-XP334nd6y6r_CqlchEFhAP7Dz1YwBoWzB4KiWLoQy-XP336qGuv93VXntuhEFhAPBoWzB47y-T9tEDildKy-XP336qGuv9tfjHH9hEFhAP7y-T9tPOYcJBpRaeeny-XP336qGuv9G5nxGZyqpPueplgRzhhEFhAPPOYcJBz1cLpvCOjlKIy-XP33_7aKIr1XuOvohEFhAPz1cLpvR77-pXsiHEh2y-XP33_7aKIrIJBEGmhEFhAPR77-pX0RmxpSBx62jYy-XP336qGuv9srPl79hEFhAP0RmxpSI_AcX0Bx62jYy-XP333C6pCDGMoDp1hEFhAPI_AcX03rd3f6Bx62jYy-XP336qGuv9r5h2AfhEFhAP3rd3f6pmKAV-YfOB5sy-XP333C6pCDZXvkC5hEFhAPpmKAV-OJ15H7YfOB5sy-XP33_7aKIrr5h2AfhEFhAPOJ15H7UTpLymYfOB5sy-XP333C6pCDRii6WZhEFhAPUTpLymfcwsfxX1KkLky-XP33CE233mUQWUxUhEFhAPfcwsfxxbRUUmX1KkLky-XP33KdNRyND6pCm4hEFhAPxbRUUmflbN043_6dO_y-XP333C6pCDGMoDp1hEFhAPflbN041elZ4ExH4jf0y-XP33zvgIZLLT9xk5hEFhAP1elZ4EX9YvCcA0xPedy-XP33zvgIZLhvTEx6hEFhAPX9YvCcLPXKYEqpNmbCy-XP33zvgIZL0z2IlRhEFhAPLPXKYEyQ5D4ZhSVJW_y-XP33D-FcOLulORSNhEFhAPyQ5D4ZdAplqY01-pVFy-XP33zvgIZLxZpHXfhEFhAPdAplqYnZOmPEB2X2zky-XP33D-FcOLhjOEsYhEFhAPnZOmPE-5QPXj9bcnbLy-XP33zvgIZLAoXdtDhEFhAP-5QPXjcqfJv76flmUNy-XP334nd6y6E56CZohEFhAPcqfJv7unz9v9rcvB24y-XP336qGuv91jszk_hEFhAPunz9v96Wj6JeTvQ0qsy-XP33wogTg2RnL82EhEFhAP6Wj6JedLBdLSFStjRLy-XP33_7aKIrTfLudnhEFhAPdLBdLS46UIG0eC2ZuRy-XP336qGuv9xHI8FuhEFhAP46UIG0DnZVq7eC2ZuRy-XP336qGuv9m9kfZehEFhAPDnZVq7vZ8txO8gsKKDy-XP336qGuv9mR63wFhEFhAPvZ8txO7WJEYQ0CFnA9y-XP33_7aKIrchJB8ohEFhAP7WJEYQWAYuKpRzrn9Ay-XP336qGuv9jURPg4hEFhAPWAYuKpe2URI9psXbNhy-XP33_7aKIr6Vn-07hEFhAPe2URI9JhMKO8Rzrn9Ay-XP336qGuv9m9kfZehEFhAPJhMKO8ROShzypsXbNhy-XP33wogTg2FJRIXShEFhAPROShzyndcnE12OcF7gy-XP33_7aKIrBbj4gdhEFhAPndcnE1lAnkuCvkOYDly-XP33xj9FrznA6A2QhEFhAPlAnkuCPPn560kSAMy6y-XP33zvgIZLmsS3OyhEFhAPPPn560FoIZAO7wJnWdy-XP33zvgIZLsxjMozhEFhAPFoIZAO508tx721bgUTy-XP33zvgIZLyEyjUAhEFhAP508tx7_Jft7TAcDuVVy-XP33zvgIZLtmXobYhEFhAP_Jft7TmStk-KZKgkxTy-XP33zvgIZLul9h69hEFhAPmStk-K86Lh4Q1fa5xzy-XP33zvgIZLmdbxKchEFhAP86Lh4QDrzq4a9mbkWay-XP33w7j4J4mcug7_hEFhAPDrzq4asoS-ltRw5F2ry-XP33zvgIZLS0nM7EhEFhAPsoS-ltrucQ_w_AzL7oy-XP336qGuv9pqtpAChEFhAPrucQ_wiKBmIkOixbMay-XP336qGuv9gGC4pqhEFhAPiKBmIkWLXT-UnEkwwPy-XP33CE233m0aqBQRhEFhAPWLXT-Upker9zAgum_By-XP336qGuv9pqtpAChEFhAPpker9zzT0DM4vnbCz5y-XP33_7aKIrqpTa0rhEFhAPzT0DM4t-aGCaQNS4Nhy-XP336qGuv9gTE3y1hEFhAPt-aGCaR0xxrHB_oXIQy-XP33zvgIZLPkKPbEhEFhAPR0xxrHEa10lcB_oXIQy-XP333C6pCDXEac9chEFhAPEa10lcVrzqeBhtf4bpy-XP336qGuv93DIEtkhEFhAPVrzqeBp_D2acGAMecay-XP33w7j4J4Gb2TcXhEFhAPp_D2acVWPrwfGAMecay-XP33zvgIZLOlAXhNhEFhAPVWPrwfz0M-lQBfQFM0y-XP33xj9FrzNPjTWahEFhAPz0M-lQBoMBlngNRSuay-XP33zvgIZLm40IflhEFhAPBoMBlnXH3inY2kjupFy-XP33zvgIZLaWk4gphEFhAPXH3inYqmOy4a0CmDXWy-XP33zvgIZL80zthvhEFhAPqmOy4ahn021hc-C-CBy-XP33_usVUvhEFhAPhn021hRVASlY-TdFTby-XP331vUgcRhEFhAPRVASlYvxms3_lOTGOdy-XP33FGH80hP9TJO0hEFhAPvxms3_JNthtvYGPfAjy-XP33D-FcOLyQq07vhEFhAPJNthtvbzAqmx5_2Nsey-XP336qGuv9RD7mfbhEFhAPbzAqmxB7smuTbVOAf8y-XP336qGuv9RD7mfbhEFhAPB7smuTbFq3bGFu4sVJy-XP334nd6y6zVcLd5hEFhAPbFq3bGF5guzrT_mbHYy-XP33wogTg20sE3SthEFhAPF5guzrvBa3ojCST4w4y-XP336qGuv9hUhFl5hEFhAPvBa3ojopu0sOcR3PoDy-XP336qGuv9RD7mfbhEFhAPopu0sOmb11XJfQ-xEVy-XP333C6pCDhUhFl5hEFhAPmb11XJtJ1-jefQ-xEVy-XP33zvgIZLKuk2oxhEFhAPtJ1-jeZR8ROwYRrza2y-XP333C6pCDZd45VxhEFhAPZR8ROw8fK_AaYRrza2y-XP33zvgIZL2_uPzShEFhAP8fK_AaOceOEv8W2DXYy-XP33zvgIZLmmFnTThEFhAPOceOEv1lCpDMGY5vvOy-XP333C6pCDoM2QUkhEFhAP1lCpDMiqFnQFh7qFE0y-XP33zvgIZLUZBVU5hEFhAPiqFnQFysnCCg7oe22iy-XP33KdNRyNKRD7KvhEFhAPysnCCgnK5vQP1brM-ry-XP33D-FcOLPRh6xHhEFhAPnK5vQP8O03K6zL-t_dy-XP335YQHy7hEFhAP8O03K6pJSwk_NjLa8Ay-XP33qLEgdPPaQI_ShEFhAPpJSwk_eXva2hke5Zayy-XP33_7aKIrIAny8BhEFhAPeXva2hWwBl9-She0bQy-XP336qGuv9ovbnr1hEFhAPWwBl9-scMjDXXuweLZy-XP336qGuv9VPPAb0hEFhAPscMjDXra7FB_rFBtEhy-XP33_7aKIrJs9eBrhEFhAPra7FB_LPerekiMc7_ay-XP336qGuv9cZu5VbhEFhAPLPerekhq7kEOq2pse5y-XP333C6pCDpLIytuhEFhAPhq7kEO_qxyaGzQKIbqy-XP33zvgIZLI2lIizhEFhAP_qxyaGB6EnL68NfjPwy-XP33xj9FrzgqENNkhEFhAPB6EnL6WWFKMhWgXJyKy-XP33_7aKIr6hQj_vhEFhAPWWFKMhAjYCBQ8sPLiOy-XP335JSY9DPCupLhhEFhAPAjYCBQXdZhzF8KfgVwy-XP33wogTg2OA9PmahEFhAPXdZhzF-rbifEq2xEPay-XP33N6Yii2yOkgK_hEFhAP-rbifEypTtIYSOceZGy-XP33lGmbb0--Py6EP-JbAIhEFhAPypTtIYzaTuHgv5LsJRy-XP33D-FcOLZ0ay35hEFhAPzaTuHggEJsSARahzrny-XP33D-FcOLV_Z8s8hEFhAPgEJsSAD2YcfD7ktVLcy-XP33KdNRyNLp17SZDDv1MRhEFhAPD2YcfDnDcvzZT3M8s1y-XP336qGuv9qt6ZzqhEFhAPnDcvzZqA6JUmfpUXY0y-XP33FGH80hlZwDf0hEFhAPqA6JUm_DiIGGWwUeAyy-XP33_7aKIrkrSbzzgHwaqShEFhAP_DiIGG2EjWTVWwUeAyy-XP336qGuv9UxVl40hEFhAP2EjWTV1lipZVj6dZocy-XP336qGuv9SVxRY6hEFhAP1lipZVPp2zf8WwUeAyy-XP336qGuv9UGZqkXhEFhAPPp2zf8MXkjw2gA8oOsy-XP336qGuv9H21LfphEFhAPMXkjw2kF3PSf1E_aWqy-XP33_7aKIrp-dEHlhEFhAPkF3PSf",
     "at": [
-     "130-135",
-     "26-31",
-     "300-305",
-     "96-101",
-     "103-108",
-     "454-459",
-     "475-480",
-     "510-515",
-     "571-576",
-     "676-681"
+     "40-45",
+     "210-215",
+     "6-11",
+     "13-18",
+     "364-369",
+     "385-390",
+     "420-425",
+     "481-486",
+     "676-681",
+     "606-612"
     ],
     "other": {
-     "ab-3": "33-38,40-45,47-52,54-59,61-66,82-87,89-94,137-142,144-149,151-156,158-163,165-172,174-179,181-186,188-193,202-207,216-221,307-312,321-326,328-333,335-340,342-347,349-354,356-361,363-368,370-375,384-389,391-396,461-466,482-487,489-494,606-612,683-704,734-740",
-     "ohne-kind": "6-11,20-24,68-73,75-80,110-115,117-122,124-128,195-200,209-214,223-228,230-235,237-242,244-249,251-256,258-263,265-270,279-284,293-298,412-417,419-424,426-431,559-570,585-605,613-626,634-640,719-733",
-     "kein-kinderangebot": "13-18,272-277,286-291,314-319,377-382,398-403,405-410,433-438,440-445,447-452,468-473,496-501,503-508,517-558,578-584,627-633,641-675,705-718"
+     "ab-3": "30,47-52,54-59,61-66,68-73,75-77,79-82,84-85,87-88,91-92,94-95,98-103,107,110,112-113,115-116,126-127,129-130,135,138,142,145,149,152,156,159,163,166,170,173,177,180,184,187,198,201,217-222,231-232,234-235,238-239,241-242,245-246,248-249,252-253,255-256,259-260,262-263,266-267,269-270,273-274,276-277,280-281,283-284,294-295,297-298,301-306,317,320,324,327,331,334,338,341,345,348,352,355,359,362,371-376,392-397,399-404,444,471,473,490,493,497-498,500,505,516-517,519-520,522,526,613-647,662-675,683-698,700-702,704,729,732,734-735,737-738,740-783",
+     "ohne-kind": "20-25,27-28,31,34-38,78,86,89,93,96,105-106,108-109,114,117,119-124,128,131,133-134,136-137,140-141,143-144,147-148,150-151,154-155,157-158,161-162,164-165,168-169,171-172,175-176,178-179,189-194,203-208,226,229,233,236,240,243,247,250,254,257,261,264,268,271,282,285,296,299,311,322-323,326,329-330,332-333,336-337,339-340,346,416,429,432,436,439,443,446,469-470,472,474-476,478,480,495-496,499,501-503,506,508-510,512-513,515,523-524,527,529-531,533-534,536,544-545,548,550,560-561,563,567,570,581,584,586-592,600-605,648-661,714,717,719-728,730-731,733",
+     "kein-kinderangebot": "29,32,182-183,185-186,196-197,199-200,224-225,227-228,275,278,287-292,308-310,312-313,315-316,318-319,325,343-344,347,350-351,353-354,357-358,360-361,378-383,406-411,413-415,417-418,427-428,430-431,433-435,437-438,440-442,445,447-468,477,479,488-489,491-492,494,504,507,511,514,518,521,525,528,532,535,537-543,546-547,549,551-559,562,564-566,568-569,571-580,582-583,585,593-599,699,703,705-713,715-716,718"
     }
    },
    "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",

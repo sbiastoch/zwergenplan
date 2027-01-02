@@ -190,7 +190,7 @@
    "inputHash": "7fedfb98010362b521d9dd84d5e642a9cb1dc23a95ff87fd726a2b5cda508816",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2026-12-28T14:14:22+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -461,7 +461,7 @@
    "inputHash": "e48c5c7c6d1700591beee7916a29b9a569a15a736d7866b5cd2325243cca4cd7",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2026-11-06T09:24:07+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -558,7 +558,7 @@
    "inputHash": "703501e71356482c95186a85d60ac2031d626b0a681f4bd7a0c6d49609f16f75",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2026-12-31T09:33:27+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -644,7 +644,7 @@
    "inputHash": "4aebae966cf1e2f9471292f0d201512d57b22d33290ffce9e3d6b35a1255be1d",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -665,7 +665,7 @@
    "inputHash": "626540de158bf49d0f4809727f24f9edfa976796eccefa6807b2292e5877475f",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -1165,7 +1165,7 @@
    "inputHash": "12ec4d73acfa4449756e20e284ce421622a224d4ce65f9d9a15ff46fe8c86f9f",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2027-01-01T10:01:45+01:00",
    "read": {
     "whole": "2027-01-01T10:01:45+01:00",
@@ -1246,7 +1246,7 @@
    "inputHash": "b0ff47c7c22c98d7f18ecd484c3699aaa7fe550b2aad83f7dce9bd0fca1c6a02",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2026-12-16T13:55:34+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -1454,7 +1454,7 @@
    "inputHash": "bf975c7c3d75146008c996d2ea61cdde0e81e865e80350bfa25bfb68e1ddcffe",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2026-12-03T00:14:21+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -1515,7 +1515,7 @@
    "inputHash": "5fb817ff830e949c8586e0c0c5549a1fa6df8989133028c2d6af6586b608cfa1",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2026-12-28T14:14:22+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -1539,7 +1539,7 @@
    "inputHash": "6697d3e0e97e49cea95faa32b793ddb73d6aae9dfe6b19222a79acb4a490e183",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -1559,7 +1559,7 @@
    "inputHash": "18ba9c7134cb0620404a990b48e845b59e927aabac0849426c12abf09a7b5c01",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -1642,13 +1642,9 @@
    ],
    "inputHash": "7bf5edc2fe965d6962080efe9d9c86768d36f6e8f5f802e033285cb2d6df0556",
    "model": "haiku",
-   "status": "fehler",
-   "reason": "https://studioherzschlag.de/angebot/outdoor-fitness-mit-baby/: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-   "checkedAt": "2027-01-01T04:28:24+01:00",
+   "status": "ok",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
-   "failingSince": "2027-01-01T10:01:45+01:00",
-   "klasse": "voruebergehend",
-   "klasseSince": "2027-01-01T10:01:45+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
     "until": "2027-12-31",
@@ -1666,7 +1662,7 @@
    "inputHash": "8d53d5f2bb83def03f949b717de957d31939144ad9321efede1ce55026dc0083",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -1686,7 +1682,7 @@
    "inputHash": "b140937b2c5997a0e981a0d0d0b9059e5d4758984c8c0e6be18c0f96c1aa9be6",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -1911,7 +1907,7 @@
    "inputHash": "43e9b2cf14b4215517bf02c0e86652cc15d6e71bdd1374dc2f510e42c37f81b4",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2027-01-01T04:28:24+01:00",
    "read": {
     "whole": "2027-01-01T04:28:24+01:00",
@@ -1998,7 +1994,7 @@
    "inputHash": "3cc05b0fead3a9bfbba83f3a59798ed6824cd53e4bcb05ad588dec47fa13df20",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2027-01-01T04:28:24+01:00",
    "read": {
     "whole": "2027-01-01T04:28:24+01:00",
@@ -2079,7 +2075,7 @@
    "inputHash": "548cd2687774effe43064f1da7e7bfa36f909584fc58d2ab6eb06bcdbd0ee5ae",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2027-01-01T04:28:24+01:00",
    "read": {
     "whole": "2027-01-01T04:28:24+01:00",
@@ -2344,6 +2340,19 @@
    "status": "ok",
    "checkedAt": "2027-01-01T10:01:45+01:00",
    "changedAt": "2026-12-31T09:33:27+01:00",
+   "pending": {
+    "inputHash": "f2cc83fb9a0e0c2d94d440963dfbd01d9528ce79f0104f7510ddd292280f857e",
+    "read": {
+     "whole": "2026-12-28T14:14:22+01:00",
+     "until": "2028-01-02",
+     "excerpt": "91e7879e62595fa9",
+     "lines": "------",
+     "at": []
+    },
+    "model": "haiku",
+    "events": [],
+    "since": "2027-01-02T09:19:25+01:00"
+   },
    "sources": [
     "frankenkids"
    ],
@@ -2381,7 +2390,8 @@
      "L2BD_b"
     ],
     "on": "2027-01-01",
-    "confirmedAt": "2027-01-01T04:41:21+01:00"
+    "confirmedAt": "2027-01-01T04:41:21+01:00",
+    "pageMissing": "2027-01-02"
    }
   }
  },
@@ -2720,8 +2730,8 @@
   }
  },
  "pageSearch": {
-  "on": "2027-01-01",
+  "on": "2027-01-02",
   "result": "fehler",
-  "fails": 1
+  "fails": 2
  }
 }

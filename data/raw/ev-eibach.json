@@ -95,7 +95,7 @@
    "inputHash": "8eac96ffe37a5697623be7d388f29bc9057ebfc305495dd2d1ed8638d609b19a",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2026-12-25T09:06:56+01:00",
    "read": {
     "whole": "2027-01-01T05:48:13+01:00",
@@ -267,7 +267,7 @@
    "inputHash": "ce23ccee982e748ced68bc7cfeeff4b99328be62ed4a9bec2e283278e33a1ab5",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2027-01-01T09:08:02+01:00",
    "read": {
     "whole": "2027-01-01T09:08:02+01:00",
@@ -333,23 +333,82 @@
      },
      "via": "evtermine",
      "openEnd": true
+    },
+    {
+     "providerId": "ev-eibach",
+     "venueId": "ev-eibach-waldkrabbelgruppe-bogen-an-der",
+     "title": "Waldkrabbelgruppe (donnerstags 10–11 Uhr)",
+     "summary": "Donnerstags im Faberwald: Lieder, Bewegung und freies Spiel in der Natur für Kleinkinder mit Eltern, fast bei jedem Wetter. Keine Termine in den Schulferien.",
+     "category": "bewegung",
+     "topics": [
+      "waldgruppe",
+      "krabbelgruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "70 € (10 Termine)",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8333425",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8333425",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung über das Pfarramt Eibach"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-14T10:00",
+        "end": "2027-01-14T11:00"
+       },
+       {
+        "start": "2027-01-21T10:00",
+        "end": "2027-01-21T11:00"
+       },
+       {
+        "start": "2027-01-28T10:00",
+        "end": "2027-01-28T11:00"
+       },
+       {
+        "start": "2027-02-04T10:00",
+        "end": "2027-02-04T11:00"
+       },
+       {
+        "start": "2027-02-18T10:00",
+        "end": "2027-02-18T11:00"
+       },
+       {
+        "start": "2027-02-25T10:00",
+        "end": "2027-02-25T11:00"
+       },
+       {
+        "start": "2027-02-25T10:11"
+       }
+      ]
+     },
+     "via": "evtermine"
     }
    ],
-   "inputHash": "3695e45e8b10ad9aa78b44029b01a5368f051c6bf944fd4d118555f4fc4d20ca",
+   "inputHash": "2b335c9b7780dd25180f95d9a5fb3ace5c0ef898166749facaa90fe6fac03f83",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
-   "changedAt": "2026-12-31T09:33:27+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
+   "changedAt": "2027-01-02T09:19:25+01:00",
    "sources": [
     "evtermine"
    ],
    "read": {
     "whole": "2027-01-01T05:48:13+01:00",
-    "until": "2028-01-01",
+    "until": "2028-01-02",
     "excerpt": "0383375343dee086",
-    "lines": "amNtw7WXde2nWyt7V6",
+    "lines": "miyyka29TXD4nMPxtRv7YD11BpILCmRwKmxYI4WUC_nzmMSDTyn-w0WXde2nWyt7V6",
     "at": [
-     "2-3"
+     "10-11",
+     "2-9"
     ]
    },
    "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"

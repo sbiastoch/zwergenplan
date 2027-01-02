@@ -1,4 +1,6 @@
 {
-  "generatedAt": "2027-01-01T11:51:34+01:00",
-  "entries": []
+  "generatedAt": "2027-01-02T09:25:00+01:00",
+  "entries": [
+    {"id":"30oso23w","key":"nikolaisaal-potsdam-babykonzerte--kleinkindkonzert-malanka-20270412t1600--nikolaisaal-potsdam-babykonzerte","providerId":"nikolaisaal-potsdam-babykonzerte","venueId":"nikolaisaal-potsdam-babykonzerte","title":"KLEINKINDKONZERT: MALANKA","format":"einmalig","listedAt":"2027-01-01T11:42:30+01:00","restingSince":"2027-01-02T09:25:00+01:00","horizonTo":"2028-01-01","starts":["2027-04-12T16:00:00+02:00"],"url":"https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html","sourceUrl":"https://www.nikolaisaal.de/programm/gesamtprogramm/baby-kinder-jugend-4.html"}
+  ]
 }

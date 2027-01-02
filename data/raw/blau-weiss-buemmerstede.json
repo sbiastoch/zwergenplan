@@ -168,7 +168,7 @@
    "inputHash": "7f3479b0350c875cbb1ae2daacdd046d95cf53ae55b38094d364ff00b475614b",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:41:55+01:00",
+   "checkedAt": "2027-01-02T09:14:44+01:00",
    "changedAt": "2027-01-01T10:22:59+01:00",
    "read": {
     "whole": "2027-01-01T10:22:59+01:00",
@@ -298,7 +298,7 @@
    "url": "https://bwbuemmerstede.de/wp-content/uploads/2025/08/Aufnahmeantrag_BWB_08_2025.pdf",
    "kind": "pdf",
    "since": "2027-01-01",
-   "used": "2027-01-01"
+   "used": "2027-01-02"
   }
  ],
  "pageSearch": {

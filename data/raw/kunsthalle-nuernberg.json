@@ -38,7 +38,7 @@
    "inputHash": "793da16952ab016eec9c2a91b0dd434f0c77ce944caad4529410ace8bd14b3d6",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2026-12-31T09:33:27+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
@@ -97,7 +97,7 @@
    "inputHash": "b65b6c88bb49ea09dd70391b99281afdb31fa40ca00d87e334dd924bb44636c8",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2026-12-31T09:33:27+01:00",
    "sources": [
     "stadt-vk"

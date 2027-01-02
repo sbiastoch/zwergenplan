@@ -213,7 +213,7 @@
    "inputHash": "6476bca9b3471a7cc6fdd691634fdd8d9e674928442b305cb4fa98cb45821ec3",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:41:55+01:00",
+   "checkedAt": "2027-01-02T09:14:44+01:00",
    "changedAt": "2027-01-01T10:22:59+01:00",
    "read": {
     "whole": "2027-01-01T10:22:59+01:00",
@@ -574,31 +574,31 @@
      }
     }
    ],
-   "inputHash": "b54356472553fa375d19e5ad9f721d12ac044a9fb6c7da2c6476e084744b8f1e",
+   "inputHash": "c018755fb8434ef599114c1196e3d0b4574e253d33baa4baa8af0623240074c0",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:41:55+01:00",
+   "checkedAt": "2027-01-02T09:14:44+01:00",
    "changedAt": "2026-12-29T22:23:22+01:00",
    "read": {
-    "whole": "2027-01-01T10:22:59+01:00",
-    "until": "2028-01-01",
+    "whole": "2027-01-02T09:14:44+01:00",
+    "until": "2028-01-02",
     "excerpt": "e0f5e60584ba8f58",
     "lines": "_FSARswB7KFTbaJ1EMl3w_fAtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFklSUbQ7kfA6hIORl1JaPaV8SR1j8vA1eGpod6pSUbQ7kfA6hIOywENvytsEcaIj8vA1eGpod6pSUbQ7kfA6hIOIrAledaV8SR1j8vA1eGpod6pSUbQ7kiVIgyape1CF6aV8SR1j8vA1eGpod6pSUbQ7kokJ0azpe1CF6tsEcaIj8vA1eGpod6pSUbQ7kiVIgyaLdE_WHaV8SR1j8vA1eGpod6pSUbQ7kRKUzxJmWmAOotsEcaIj8vA1eGpod6pSUbQ7kNJiHb8mzCuT0tsEcaIj8vA1eGpod6pSUbQ7kwsEGbVmzCuT0aV8SR1j8vA1eGpod6pSUbQ7kRKUzxJm5oqMPaV8SR1j8vA1eGpod6pSUbQ7k0s5iFtNaFl40tsEcaIj8vA1eGpod6pSUbQ7ks3aslFE_cdNvtsEcaIj8vA1eGpod6pSUbQ7k91AI2YE_cdNvaV8SR1j8vA1eGpod6pSUbQ7ks3aslFaqIZmraV8SR1j8vA1eGpod6pSUbQ7kokJ0az1_kYCLtsEcaIj8vA1eGpod6pglZTWySUbQ7khJBLFl",
     "days": "5-11",
     "at": [
-     "4-17",
-     "4-11,18-23",
-     "4-11,24-29",
-     "4-11,30-35",
-     "4-11,36-41",
-     "4-11,42-47",
-     "4-11,78-83",
-     "4-11,84-89",
+     "13-17",
+     "19-23",
+     "25-29",
+     "31-35",
+     "37-41",
+     "43-47",
+     "79-83",
+     "85-89",
      "90-95",
      "96-101"
     ],
     "other": {
-     "ab-3": "48-77"
+     "ab-3": "49-77"
     },
     "details": {
      "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=249&date=182382": "Qc0GJ97C",
@@ -606,14 +606,14 @@
      "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=248&date=187956": "oeUOc8oD",
      "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=253&date=181993": "0uN0mWK5",
      "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=254&date=182195": "UmdOjod7",
-     "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=251&date=187891": "ob7v4SMw",
+     "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=251&date=187891": "7yMxmEUX",
      "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=256&date=181888": "YUx1VKey",
      "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=264&date=181798": "MK465PQ3",
-     "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=778&date=187827": "bD5TQuPJ",
+     "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=778&date=187827": "6tNeIH9d",
      "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=262&date=181914": "ByRrh3RU",
      "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=266&date=181736": "aDvPNSUK",
      "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=274&date=181573": "QsFIKth-",
-     "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=777&date=187943": "ZIlyT1dX",
+     "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=777&date=187943": "PT3iycP4",
      "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=271&date=181648": "wUehcxRW",
      "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=273&date=182121": "qSw2DfOl"
     }
@@ -659,7 +659,7 @@
    "inputHash": "f35fb808bbf9de1ab8d74471bd1bed6d21af17ed96a0356e7e066eb9f66bae6d",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:41:55+01:00",
+   "checkedAt": "2027-01-02T09:14:44+01:00",
    "changedAt": "2027-01-01T10:22:59+01:00",
    "read": {
     "whole": "2027-01-01T10:22:59+01:00",
@@ -695,7 +695,7 @@
      "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=2038&date=190176",
      "availability": {
       "status": "frei",
-      "note": "0 von 10 Plätzen belegt, Anmeldung online"
+      "note": "1 von 10 Plätzen belegt, Anmeldung online"
      },
      "schedule": {
       "kind": "dates",
@@ -733,27 +733,41 @@
      }
     }
    ],
-   "inputHash": "b92f619d191b81e3ba8b132cc46bf66bd42b5138e2f595b5dfabd6dad9c8ac59",
+   "inputHash": "986914cd85e3f26c8b7f6d059554d8816d6302afefff346241acb43c822edd7f",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:41:55+01:00",
-   "changedAt": "2027-01-01T10:22:59+01:00",
+   "checkedAt": "2027-01-02T09:14:44+01:00",
+   "changedAt": "2027-01-02T09:14:44+01:00",
    "read": {
     "whole": "2027-01-01T10:22:59+01:00",
-    "until": "2028-01-01",
+    "until": "2028-01-02",
     "excerpt": "9ba9a12770d5c838",
-    "lines": "pCD3KcwB7KFTQ3oSUPupYloWhxm63YuHKAgPQ3oSUPESm8ySeVGDQv1cThEHYshKMKL96OwpR4FAK9sEdlnHPomxSag0Fnv3CmhpZ35_bAEXWBXd8fkOEGLxOXPgIuF-pHJIQiG5uAiLzSTTj8vA1eMt32rgQNXTaxmxoU_mmQPAxvhJBLFlpRWoSkybOmraY4xjP-jqz0eSUDGyNz5t39seSUbQ7kiTdIVc1zp3ySSUbQ7kI4C3Qc1zp3ySSUbQ7k67_NaK1zp3ySSUbQ7kFSCBas1zp3ySSUbQ7kl18oKL1zp3ySa4ayc_1HNeOig4Y7Pz1zp3ySQpnC93ZpUNzDr25WqsT4mkjN",
+    "lines": "pCD3KcwB7KFTQ3oSUPupYloWhxm63YuHKAgPQ3oSUPESm8ySeVGDQv1cThEHYshKMKL96OwpR4FAK9sEdlnHPomxSag0Fnv3CmhpZ35_bAEXWBXd8fkOEGLxOXPgIuF-pHJIQiG5uAiLzSTTj8vA1eMt32rgQNXTaxmxoU_m5FpL2UhJBLFlpRWoSkybOmraY4xjP-jqz0eSUDGyNz5t39seSUbQ7kiTdIVc1zp3ySSUbQ7kI4C3Qc1zp3ySSUbQ7k67_NaK1zp3ySSUbQ7kFSCBas1zp3ySSUbQ7kl18oKL1zp3ySa4ayc_1HNeOig4Y7Pz1zp3ySQpnC93ZpUNzDr25WqsT4mkjN",
     "days": "19",
     "at": [
-     "3,7-57"
-    ],
-    "other": {
-     "kein-kinderangebot": "5"
-    }
+     "3-59"
+    ]
    },
    "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
    "auto": {
     "checks": []
+   }
+  }
+ },
+ "added": {
+  "5pknz43l": {
+   "price": {
+    "value": {
+     "price": "15,00 € (1 Erwachsener und Baby, Nichtmitglied)"
+    },
+    "url": "https://www.btb-oldenburg.de/de/infos/beitraege/",
+    "keys": [
+     "cuCxNTNAdSyU",
+     "0KEPui",
+     "IRffmXa-W42m"
+    ],
+    "on": "2027-01-02",
+    "confirmedAt": "2027-01-02T09:18:09+01:00"
    }
   }
  },
@@ -831,9 +845,16 @@
    }
   }
  },
+ "factPages": [
+  {
+   "url": "https://www.btb-oldenburg.de/de/infos/beitraege/",
+   "kind": "html",
+   "since": "2027-01-02",
+   "used": "2027-01-02"
+  }
+ ],
  "pageSearch": {
-  "on": "2027-01-01",
-  "result": "fehler",
-  "fails": 2
+  "on": "2027-01-02",
+  "result": "gefunden"
  }
 }

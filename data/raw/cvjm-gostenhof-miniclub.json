@@ -41,7 +41,7 @@
    "inputHash": "8a77d522114a510a6995251f74ac3a31aee82f6343296955fc3bb147170bd41c",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2026-11-27T11:02:31+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -167,7 +167,7 @@
    "inputHash": "8e55109537108766aecb553781a3825fb41e21514d76ab7e3e48384e833f93a2",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2026-12-28T10:23:17+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -300,25 +300,24 @@
      "via": "evtermine"
     }
    ],
-   "inputHash": "7040a80256cf49e29321730ad752913b4e4fda14940ead6de5c472b669aa4ba5",
+   "inputHash": "154bab8f33bd851361ba9640927f650f43b3d6c95ba2359a3b80eb1e5211da85",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2027-01-01T04:19:14+01:00",
    "sources": [
-    "evtermine",
-    "frankenkids"
+    "evtermine"
    ],
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
-    "until": "2028-01-01",
+    "until": "2028-01-02",
     "excerpt": "fa34aa1896cd7b69",
-    "lines": "Ic76TLqnhDu3lOX4F4mjwmXAAtGocoPG8NYP3DdgcrU7a9I1eEXELFTcfBXp79Z7QSkUzj4ofS-iDU6kPG03cQ7nmOcJCznko8mW-mfYVPOn_KKWOP4-5z55FNWXEWECXDk3lz1VvoYnV9kDGCAJtgyY0bJMqfL2iNs9Taeg1u-O4zUXxorb0IVmB-ZRLnKKZOj6Od2pIS3LQP6eVLDGnep1pUK-rWB46V5B2TfNpq0B_C2FJ6NgvPIkO_gFBcZRXHOaDD_plOX4F4mjwmXAAtGocoPG8NYP3DdgcrU7a9I1eEXELFTcfBXp79Z7QSwajLqAYnV9kDGCAJtgyY0bJMqfL2iNs9Taeg1u-O4zUXxorb0IVmB-ZRLnKK",
+    "lines": "miyykaqnhDu3lOX4F4mjwmXAAtGocoPG8NYP3DdgcrU7a9I1eEXELFTcfBXp79Z7QSkUzj4ofS-iDU6kPG03cQ7nmOcJCznko8mW-mfYVPOn_KKWOP4-5z55FNWXEWECXDk3lz1VvoYnV9kDGCAJtgyY0bJMqfL2iNs9Taeg1u-O4zUXxorb0IVmB-ZRLnKKZOj6Od2pIS3LQP6eVLDGnep1pUK-rWB46V5B2TfNpq0B_C2FJ6NgvPIkO_gFBcZRXH",
     "at": [
-     "23-43,54-63"
+     "23-43"
     ],
     "other": {
-     "ab-3": "2-22,44-53"
+     "ohne-kind": "2-22"
     }
    },
    "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"

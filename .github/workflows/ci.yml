@@ -15,7 +15,10 @@ permissions:
 
 concurrency:
   group: ci-${{ github.ref }}${{ inputs.spur && format('-{0}', inputs.spur) }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  # Auf main wird ausgeliefert, dort bricht nichts einen laufenden Lauf ab. Auf Branches und Pull Requests löst der neue
+  # Stand den alten ab (Plan 0109). Geprüft wird trotzdem alles: Den Doku-Pfad gibt es nur nach einem grünen Lauf
+  # (scripts/lib/ci-scope.ts), und die E2E-Auswahl sieht den ganzen Branch.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   # Doku-Pfad (Plan 0027, E10; ADR 0021, Teil B): full=false nur, wenn seit einem voll grün geprüften Stand nur Dateien

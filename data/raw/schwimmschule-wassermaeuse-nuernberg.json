@@ -379,7 +379,7 @@
      "providerId": "schwimmschule-wassermaeuse-nuernberg",
      "venueId": "schwimmschule-wassermaeuse-nuernberg",
      "title": "Babyschwimmen (3–12 Monate), Langwasser – Kurs ab 02.05.2027",
-     "summary": "Babyschwimmen für Babys von 3 bis 12 Monaten, Termine je 45 Minuten. Noch 7 Plätze frei.",
+     "summary": "Babyschwimmen für Babys von 3 bis 12 Monaten, Termine je 45 Minuten.",
      "category": "wasser",
      "topics": [
       "babyschwimmen"
@@ -395,7 +395,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "7 Plätze frei"
+      "note": "6 Plätze frei"
      },
      "schedule": {
       "kind": "dates",
@@ -580,16 +580,16 @@
      }
     }
    ],
-   "inputHash": "52749948e695c97cb496406c13c3cb5e18c6055c91a49c4a6322060d2d6d25e8",
+   "inputHash": "3e7b56de587a44e9dbcfc3018948778f7aa8796194ebe3ea9c5e9ae6739561e7",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
-   "changedAt": "2026-12-31T09:33:27+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
+   "changedAt": "2027-01-02T09:19:25+01:00",
    "read": {
     "whole": "2026-12-30T17:00:09+01:00",
-    "until": "2027-12-31",
+    "until": "2028-01-02",
     "excerpt": "51c0e584337101ac",
-    "lines": "wQJQ_zAh-1ltx-Rzy_SrBx33PNiaUphTHG_iAh-1ltWHuPUHPvYP4aef6Hnp3x_UgCAW8m_j7DGWv39d-siR5SoYE8yc1uqawOtBDA5SoYE8JxPy_XAh-1ltPvYP4a3ocrTu5SoYE8Ah-1ltPvYP4a3ocrTu5SoYE8Ah-1ltPvYP4a3ocrTu5SoYE8Ah-1ltPvYP4a3ocrTu5SoYE8Ah-1ltPvYP4a3ocrTu5SoYE8Ah-1ltPvYP4a3ocrTu5SoYE8Ah-1ltPvYP4a3ocrTu5SoYE8Ah-1ltPvYP4a3ocrTu5SoYE8Ah-1ltPvYP4a3ocrTu0Qs2qnz64NQk5SoYE8Ah-1lthg5_hWPvYP4aSkK5iD3x_UgCAW8m_j7DGWv39d-siR5SoYE8yc1uqar8fNNH5SoYE8JxPy_XAh-1ltPvYP4a3ocrTu5SoYE8Ah-1ltPvYP4a3ocrTu5SoYE8Ah-1ltPvYP4a3ocrTu5SoYE8Ah-1ltPvYP4a3ocrTu5SoYE8Ah-1ltPvYP4a3ocrTu5SoYE8Ah-1ltPvYP4a3ocrTu5SoYE8Ah-1ltPvYP4a3ocrTu0Qs2qnz64NQk5SoYE8Ah-1ltXs7t8ZXTIqZRef6Hnpyc93jhkdQgXm7DGWv3xGTW6Q5SoYE8yc1uqawOtBDA5SoYE8JxPy_XAh-1ltXTIqZRPPYi2_5SoYE8Ah-1ltzdyoRfE0PXXg5SoYE8Ah-1ltGuaVOF5kjMip5SoYE8Ah-1ltdRyP9j6bvH-N5SoYE8Ah-1ltnlaMY26VH33G5SoYE8Ah-1ltqxg7ikFAU0fH5SoYE8Ah-1lt4-LriD_OwxJr5SoYE8Ah-1ltU1sDA7mIqQb30Qs2qnz64NQk5SoYE8Ah-1ltGiB80xRZsd8zef6Hnpyc93jhE-ppUf7DGWv3xGTW6Q5SoYE8yc1uqaC_uacB5SoYE8JxPy_XAh-1ltRZsd8zlsCE7l5SoYE8Ah-1lto58PAyus_IkT5SoYE8Ah-1ltvycSekCsIsM15SoYE8Ah-1ltYmHK5Tcy7IcT5SoYE8Ah-1ltItA56sWtxJSE5SoYE8Ah-1ltEANO8vL50BWS5SoYE8Ah-1ltc9VL4AoF7Bd-5SoYE8Ah-1ltplF1DqK-Wa_k0Qs2qnz64NQk5SoYE8Ah-1lt6BWofQMv2O4lef6Hnpyc93jhE-ppUf7DGWv3xGTW6Q5SoYE8yc1uqar8fNNH5SoYE8JxPy_XAh-1ltMv2O4l01_Pl95SoYE8Ah-1ltTuesAE81xpOw5SoYE8Ah-1lt6dvX90Qrixjo5SoYE8Ah-1ltlzU0K9LTyjzj5SoYE8Ah-1ltBQL09Yfun8UL5SoYE8Ah-1ltIjPlBUV67T865SoYE8Ah-1ltvcg5QagyPXlO5SoYE8Ah-1ltmBWXPnzWjtkK0Qs2qnz64NQk5SoYE8Ah-1ltoiR4HlS5cLOXuo0kJu3x_UgCAW8m_j7DGWv39d-siR5SoYE8yc1uqaocg_eN5SoYE8JxPy_XAh-1ltS5cLOX-J2UIj5SoYE8Ah-1ltXkGCzbtyrXKh5SoYE8Ah-1ltGwYjYdzPXcbb5SoYE8Ah-1ltJkeLDgUTXAJm5SoYE8Ah-1lta-0ERvlwjbJ_5SoYE8Ah-1ltjLZXn1DR0L5T5SoYE8Ah-1ltfuobAnQxfVdi5SoYE8Ah-1lteJN1FBsO0VVX5SoYE8Ah-1ltzp03gBrCMCJt5SoYE8Ah-1ltLdIXiZjh4P7S5SoYE8Ah-1ltCQ_cu3dug5zP0Qs2qnz64NQk5SoYE8Ah-1ltHx5ug47ybZb3Vyb2NAjCC5rHAW8m_j7DGWv3xGTW6Q5SoYE8yc1uqawOtBDA5SoYE8JxPy_XAh-1lt7ybZb38SICin5SoYE8Ah-1ltREldR6Dp54Mj5SoYE8Ah-1ltwtGzUmeSIAUI5SoYE8Ah-1lt7josedRQ0Pdw5SoYE8Ah-1ltOYmDLBRRjHto5SoYE8Ah-1ltBSq72to10xTa5SoYE8Ah-1ltv789nfyBLA0o5SoYE8Ah-1lttJr3XDOeFUJx5SoYE8Ah-1ltJkREt1CIhhRR5SoYE8Ah-1ltYWD8luz30BP70Qs2qnz64NQk5SoYE8Ah-1ltjMXFmV_LOuELef6HnpjCC5rHAW8m_j7DGWv3xGTW6Q5SoYE8yc1uqar8fNNH5SoYE8JxPy_XAh-1lt_LOuELXvKbrz5SoYE8Ah-1ltkGrbeu-MHyGP5SoYE8Ah-1lt2HDLPMpQZkRl5SoYE8Ah-1ltySHzvgCcmkC55SoYE8Ah-1lt48DDocQee80D5SoYE8Ah-1ltR2G62VYfKboK5SoYE8Ah-1ltdF12Pmf1fUCD5SoYE8Ah-1lt4YHkBOtdb2Sc5SoYE8Ah-1lt_NiDJ3uuB6r25SoYE8Ah-1ltHY4caeum5_L90Qs2qnz64NQk5SoYE8Ah-1ltnVgBfsVlBZZrWVCqIK3x_UgCAW8m_j7DGWv39d-siR5SoYE8yc1uqaC_uacB5SoYE8JxPy_XAh-1ltVlBZZrNdBQWC5SoYE8Ah-1ltSkHRfCnDBs425SoYE8Ah-1ltltOPCpszDeeF5SoYE8Ah-1lth8575q7i8Bsn5SoYE8Ah-1ltcq-Uyfj87Aw95SoYE8Ah-1lt07XXAMXock1O5SoYE8Ah-1ltABVcB4k_2nOi5SoYE8Ah-1ltUSGBci-D_u1p5SoYE8Ah-1ltYSAFvtKaqcb_5SoYE8Ah-1ltpSewNDQW5IFA0Qs2qnz64NQk0Qs2qnz64NQk0Qs2qn0Qs2qn0Qs2qn",
+    "lines": "wQJQ_zAh-1ltx-Rzy_SrBx33PNiaUphTHG_iAh-1ltWHuPUHPvYP4aef6Hnp3x_UgCAW8m_j7DGWv39d-siR5SoYE8yc1uqawOtBDA5SoYE8JxPy_XAh-1ltPvYP4a3ocrTu5SoYE8Ah-1ltPvYP4a3ocrTu5SoYE8Ah-1ltPvYP4a3ocrTu5SoYE8Ah-1ltPvYP4a3ocrTu5SoYE8Ah-1ltPvYP4a3ocrTu5SoYE8Ah-1ltPvYP4a3ocrTu5SoYE8Ah-1ltPvYP4a3ocrTu5SoYE8Ah-1ltPvYP4a3ocrTu5SoYE8Ah-1ltPvYP4a3ocrTu0Qs2qnz64NQk5SoYE8Ah-1lthg5_hWPvYP4aSkK5iD3x_UgCAW8m_j7DGWv39d-siR5SoYE8yc1uqar8fNNH5SoYE8JxPy_XAh-1ltPvYP4a3ocrTu5SoYE8Ah-1ltPvYP4a3ocrTu5SoYE8Ah-1ltPvYP4a3ocrTu5SoYE8Ah-1ltPvYP4a3ocrTu5SoYE8Ah-1ltPvYP4a3ocrTu5SoYE8Ah-1ltPvYP4a3ocrTu5SoYE8Ah-1ltPvYP4a3ocrTu0Qs2qnz64NQk5SoYE8Ah-1ltXs7t8ZXTIqZRef6Hnpyc93jhkdQgXm7DGWv3xGTW6Q5SoYE8yc1uqawOtBDA5SoYE8JxPy_XAh-1ltXTIqZRPPYi2_5SoYE8Ah-1ltzdyoRfE0PXXg5SoYE8Ah-1ltGuaVOF5kjMip5SoYE8Ah-1ltdRyP9j6bvH-N5SoYE8Ah-1ltnlaMY26VH33G5SoYE8Ah-1ltqxg7ikFAU0fH5SoYE8Ah-1lt4-LriD_OwxJr5SoYE8Ah-1ltU1sDA7mIqQb30Qs2qnz64NQk5SoYE8Ah-1ltGiB80xRZsd8zef6Hnpyc93jhE-ppUf7DGWv3xGTW6Q5SoYE8yc1uqaC_uacB5SoYE8JxPy_XAh-1ltRZsd8zlsCE7l5SoYE8Ah-1lto58PAyus_IkT5SoYE8Ah-1ltvycSekCsIsM15SoYE8Ah-1ltYmHK5Tcy7IcT5SoYE8Ah-1ltItA56sWtxJSE5SoYE8Ah-1ltEANO8vL50BWS5SoYE8Ah-1ltc9VL4AoF7Bd-5SoYE8Ah-1ltplF1DqK-Wa_k0Qs2qnz64NQk5SoYE8Ah-1lt6BWofQMv2O4lef6Hnpyc93jhE-ppUf7DGWv3xGTW6Q5SoYE8yc1uqar8fNNH5SoYE8JxPy_XAh-1ltMv2O4l01_Pl95SoYE8Ah-1ltTuesAE81xpOw5SoYE8Ah-1lt6dvX90Qrixjo5SoYE8Ah-1ltlzU0K9LTyjzj5SoYE8Ah-1ltBQL09Yfun8UL5SoYE8Ah-1ltIjPlBUV67T865SoYE8Ah-1ltvcg5QagyPXlO5SoYE8Ah-1ltmBWXPnzWjtkK0Qs2qnz64NQk5SoYE8Ah-1ltoiR4HlS5cLOXuo0kJu3x_UgCAW8m_j7DGWv39d-siR5SoYE8yc1uqaocg_eN5SoYE8JxPy_XAh-1ltS5cLOX-J2UIj5SoYE8Ah-1ltXkGCzbtyrXKh5SoYE8Ah-1ltGwYjYdzPXcbb5SoYE8Ah-1ltJkeLDgUTXAJm5SoYE8Ah-1lta-0ERvlwjbJ_5SoYE8Ah-1ltjLZXn1DR0L5T5SoYE8Ah-1ltfuobAnQxfVdi5SoYE8Ah-1lteJN1FBsO0VVX5SoYE8Ah-1ltzp03gBrCMCJt5SoYE8Ah-1ltLdIXiZjh4P7S5SoYE8Ah-1ltCQ_cu3dug5zP0Qs2qnz64NQk5SoYE8Ah-1ltHx5ug47ybZb3uo0kJujCC5rHAW8m_j7DGWv3xGTW6Q5SoYE8yc1uqawOtBDA5SoYE8JxPy_XAh-1lt7ybZb38SICin5SoYE8Ah-1ltREldR6Dp54Mj5SoYE8Ah-1ltwtGzUmeSIAUI5SoYE8Ah-1lt7josedRQ0Pdw5SoYE8Ah-1ltOYmDLBRRjHto5SoYE8Ah-1ltBSq72to10xTa5SoYE8Ah-1ltv789nfyBLA0o5SoYE8Ah-1lttJr3XDOeFUJx5SoYE8Ah-1ltJkREt1CIhhRR5SoYE8Ah-1ltYWD8luz30BP70Qs2qnz64NQk5SoYE8Ah-1ltjMXFmV_LOuELef6HnpjCC5rHAW8m_j7DGWv3xGTW6Q5SoYE8yc1uqar8fNNH5SoYE8JxPy_XAh-1lt_LOuELXvKbrz5SoYE8Ah-1ltkGrbeu-MHyGP5SoYE8Ah-1lt2HDLPMpQZkRl5SoYE8Ah-1ltySHzvgCcmkC55SoYE8Ah-1lt48DDocQee80D5SoYE8Ah-1ltR2G62VYfKboK5SoYE8Ah-1ltdF12Pmf1fUCD5SoYE8Ah-1lt4YHkBOtdb2Sc5SoYE8Ah-1lt_NiDJ3uuB6r25SoYE8Ah-1ltHY4caeum5_L90Qs2qnz64NQk5SoYE8Ah-1ltnVgBfsVlBZZrWVCqIK3x_UgCAW8m_j7DGWv39d-siR5SoYE8yc1uqaC_uacB5SoYE8JxPy_XAh-1ltVlBZZrNdBQWC5SoYE8Ah-1ltSkHRfCnDBs425SoYE8Ah-1ltltOPCpszDeeF5SoYE8Ah-1lth8575q7i8Bsn5SoYE8Ah-1ltcq-Uyfj87Aw95SoYE8Ah-1lt07XXAMXock1O5SoYE8Ah-1ltABVcB4k_2nOi5SoYE8Ah-1ltUSGBci-D_u1p5SoYE8Ah-1ltYSAFvtKaqcb_5SoYE8Ah-1ltpSewNDQW5IFA0Qs2qnz64NQk0Qs2qnz64NQk0Qs2qn0Qs2qn0Qs2qn",
     "at": [
      "7-57",
      "58-100",
@@ -602,7 +602,7 @@
      "411-465"
     ]
    },
-   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
   }
  },
  "asked": {
