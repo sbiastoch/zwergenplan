@@ -672,10 +672,11 @@ Abgelehnt:
 
 ## Nachtrag 7: Lange Kurslisten nach einem neuen Hinweis (2027-01-02)
 
-**Anlass.** Der Nachtlauf 53270638787 las die Kaiserswerther Liste nach einem neuen `hint` ganz neu („je Listenzeile ein eigenes Angebot, weglassen: Beckenboden, Erste Hilfe“). Fünf Angebote kamen dazu, aber alle zwölf Einträge zu Beckenboden und Erster Hilfe blieben, und vier Kurse zeigten weiter zwei Durchgänge in einem, mit dem Link des zweiten. Zwei Fehler im Code, beide nur auf Seiten, die in Teilen gelesen werden:
+**Anlass.** Der Nachtlauf 53270638787 las die Kaiserswerther Liste nach einem neuen `hint` ganz neu („je Listenzeile ein eigenes Angebot, weglassen: Beckenboden, Erste Hilfe“). Fünf Angebote kamen dazu, aber alle zwölf Einträge zu Beckenboden und Erster Hilfe blieben, und vier Kurse zeigten weiter zwei Durchgänge in einem, mit dem Link des zweiten. Drei Fehler im Code, alle nur auf Seiten, die in Teilen gelesen werden:
 
 1. **Die Nachfrage kannte den neuen Hinweis nicht.** Ein Teil darf ein bekanntes Angebot mit `weg` aussortieren, wenn der neue Hinweis es ausschließt. Danach fragt der Lauf auf Seiten in Teilen noch einmal nach allem, was fehlt, und `askAgain` gab `isExcerptNew` nicht weiter. Das Modell las dort nur „Dass ein bekanntes Angebot dazugehört, ist schon entschieden“ und holte es zurück.
 2. **Zwei Teile, ein Kürzel.** Stehen zwei Durchgänge in verschiedenen Teilen der Liste, hält jeder Teil seinen für das eine bekannte Angebot. `datesOfParts` legte die Termine zusammen; vom ersten Durchgang blieb nur der Beginn.
+3. **Eine Leerangabe verwarf die ganze Seite.** Im ersten Trockenlauf (53291968339) nannte Teil 1 Beckenboden und Erste Hilfe mit der Zeile „0“: Der neue Hinweis schließt sie aus, in diesem Teil stehen sie aber gar nicht. Die Prüfung der Antwort wies das ab, auch in der Wiederholung, und die Seite blieb ungelesen auf dem alten Stand.
 
 **Regel zu 1:** `askAgain` (`lib/run-reading.ts`) gibt `isExcerptNew` an die Nachfrage weiter. Sie nennt dann den neuen Auszug, und ein `weg` gilt dort ohne Rückfrage, wie auf Seiten in einem Stück. Über die IDs urteilt danach das ID-Gate.
 
@@ -689,13 +690,15 @@ Abgelehnt:
 - Steht das bekannte Angebot unverändert da, bleibt es wörtlich.
 - Der Bericht nennt jede Trennung und jedes Angebot mit mehreren Kursseiten, das eines bleibt.
 
+**Regel zu 3** (`readAnswer`, `lib/answer.ts`): Nennt ein Teil zu einem bekannten Angebot keine gültige Zeile, gilt das als keine Antwort. Nötig ist dort keine, und was nach allen Teilen fehlt, klärt die Nachfrage. Wo eine Antwort nötig ist, bleibt es ein Fehler.
+
 **Regel im Build** (`withoutOtherRuns`, `lib/stable-ids.ts`): Ein laufender Kurs übernimmt vergangene Termine aus dem alten Stand nur, wenn sie heute kein anderer Durchgang desselben Kurses nennt.
 
 **Verworfen:** das bekannte Angebot auf die belegten Termine kürzen (zweite Fassung). Nannte seine Seite nur einen Zeitraum oder fehlte die eines dritten Kurses, gingen Termine verloren. Und nur den ersten Termin mit den Listenzeilen vergleichen (erste Fassung): Bestätigte ein Teil bloß den alten Stand, stand der zweite Kurs doppelt da.
 
-**Dateien:** `lib/course-runs.ts` (neu), `lib/compose.ts`, `lib/run-reading.ts`, `lib/stable-ids.ts` samt Tests, `data/providers.yaml` (ein `hint`), ADR 0048 (Nachtrag), `docs/architecture.md`, `docs/ideas.md`. Kein neues Prompt, kein Schema, `INPUT_EPOCH` bleibt: Was heute richtig dasteht, liest niemand neu.
+**Dateien:** `lib/course-runs.ts` (neu), `lib/compose.ts`, `lib/run-reading.ts`, `lib/answer.ts`, `lib/stable-ids.ts` samt Tests, `data/providers.yaml` (ein `hint`), ADR 0048 (Nachtrag), `docs/architecture.md`, `docs/ideas.md`. Kein neues Prompt, kein Schema, `INPUT_EPOCH` bleibt: Was heute richtig dasteht, liest niemand neu.
 
-**Tests:** je Regel einer in `compose.test.ts`, der Build in `stable-ids.test.ts`, die Nachfrage mit neuem Hinweis in `run-reading.test.ts`. Lokal genügt `pnpm verify`; E2E entfällt, denn die Oberfläche ändert sich nicht.
+**Tests:** je Regel einer in `compose.test.ts`, der Build in `stable-ids.test.ts`, die Nachfrage mit neuem Hinweis und die Leerangabe in `run-reading.test.ts`. Lokal genügt `pnpm verify`; E2E entfällt, denn die Oberfläche ändert sich nicht.
 
 **Wie oft?** Am 2.1.2027 nannten 13 von 686 Kursen mit Detailseiten mehrere Fundstellen, bei vier davon waren es zwei Durchgänge, alle in Kaiserswerth.
 

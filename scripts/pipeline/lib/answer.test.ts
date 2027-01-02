@@ -62,6 +62,17 @@ describe("readAnswer", () => {
     ]);
   });
 
+  it("ohne gültige Zeile ist es keine Antwort, ein Fehler nur, wo eine nötig ist", () => {
+    const known = [
+      { key: "K1", state: "gleich", lines: "1-2" },
+      { key: "K2", state: "geaendert", lines: "0", changes: { price: null } },
+    ];
+    expect([...answerOf({ ...EMPTY, known }).known.keys()]).toEqual([0]);
+    expect(errorsOf({ ...EMPTY, known }, { required: new Set([1]) })).toEqual([
+      "K2 („Krabbeltreff“).lines: 0 ist kein Zeilenbereich",
+    ]);
+  });
+
   it("eine leere Antwort ist gültig", () => {
     expect(answerOf(EMPTY)).toEqual({ known: new Map(), events: [], reasons: new Map() });
   });

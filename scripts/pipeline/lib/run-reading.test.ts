@@ -869,6 +869,13 @@ describe("runReading: große Seite in Teilen", () => {
       expect(r.outcome).toMatchObject({ kind: "ok", events: [{ title: "PEKiP" }], other: { "ohne-kind": "7-8" } });
     });
 
+    it("nennt ein Teil ein Angebot ohne Zeile, das dort nicht steht, klärt es der nächste", async () => {
+      const f = fake(says([], [same("K1", "2-5"), same("K2", "0")]), says([], [same("K2", "7-8")]));
+      const r = await read(f, known);
+      expect(r.calls.map((c) => c.result)).toEqual(["ok", "ok"]);
+      expect(r.outcome).toMatchObject({ kind: "ok", events });
+    });
+
     it("was erst zusammen auffällt, macht die Lesung ungültig", async () => {
       const renamed = (key: string, lines: string, more = {}) =>
         says([], [{ key, state: "geaendert", lines, changes: { title: "Babykurs", ...more } }]);

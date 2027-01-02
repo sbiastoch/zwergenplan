@@ -155,8 +155,9 @@ export function readAnswer(
   const parsed = Answer.safeParse(output);
   if (!parsed.success) return { ok: false, errors: parsed.error.issues.map((i) => issueLine(i, output)) };
   const errors: string[] = [];
+  const numbersOf = (text: string) => numbersIn(parseRanges(text) ?? []);
   const linesOf = (label: string, text: string): number[] => {
-    const numbers = numbersIn(parseRanges(text) ?? []);
+    const numbers = numbersOf(text);
     const missing = numbers.find((n) => !shown.numbers.has(n));
     if (numbers.length === 0) errors.push(`${label}.lines: ${text} ist kein Zeilenbereich`);
     if (missing !== undefined) errors.push(`${label}.lines: Zeile ${missing} gibt es hier nicht`);
@@ -170,6 +171,8 @@ export function readAnswer(
     if (shown.titles[index] === undefined) errors.push(`known: ${reply.key} gibt es nicht`);
     else if (known.has(index)) errors.push(`${label} steht zweimal unter known`);
     else if (reply.state === "weg") known.set(index, { state: "weg" });
+    // Ohne Zeile steht es in diesem Teil nicht. Das ist keine Antwort, und wo keine nötig ist, auch kein Fehler
+    else if (numbersOf(reply.lines).length === 0 && !shown.required.has(index)) continue;
     else {
       const changes = reply.state === "geaendert" ? reply.changes : {};
       const place = reply.state === "geaendert" ? reply.place : undefined;
