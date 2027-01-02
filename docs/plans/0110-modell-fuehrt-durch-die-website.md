@@ -281,6 +281,20 @@ Stufe 1: `git revert` des Commits. Die alte Suche und E0 gelten dann wieder, `ka
 - Lesehilfen für bestehende Seiten, auch für die 30 mit offenen Einwänden. Der Auftrag gilt neuen Anbietern; eine neue Lesung bringt dort Unruhe in die IDs. Zeigt M4, dass sie helfen, ist das ein kleiner Folgeschritt (`docs/ideas.md`).
 - Neue Quellen und Zeitpläne fürs Entdecken (Plan 0106).
 
+## Stand der Umsetzung (2027-01-02)
+
+**Stufe 0** ist auf `main` (`e0a5b9f7`, `492a446e`). **Stufe 1** ist entworfen, aber noch nicht gebaut: Code dazu gibt es auf keinem Branch. Der Entwurf nach dem Lesen aller betroffenen Module, wo er über E1 bis E4 hinausgeht:
+
+- **Aufteilung:** `exploreSite` bekommt `rules.scout.next(seiten)`. Ist die Warteschlange leer, übergibt es die neuen Seiten mit ihren vorlegbaren Links und reiht ein, was zurückkommt; nichts heißt fertig. Die Auswahl (neu, geändert, Wiederholungen aus `gelesen`) trifft `lib/site-map.ts`, Pakete und Wiederholung `lib/scout.ts`. `next` nennt jede Adresse höchstens einmal je Lauf, sonst endete die Schleife nicht. Kontaktseiten entfallen nur mit dieser Regel.
+- **Blätterlinks:** In der Blätterleiste nur Links mit Zahl, Pfeil, „Nächste“, „Erste“ oder „Letzte“, nicht jeder Link darin. `PAGER` trifft auch Namen wie `paginated-list`, und dann fehlten alle Kurse der Liste.
+- **Ansichten ab einem gelesenen Kurs** (`courseAt` = „ansicht“) werden wie Blätterlinks nicht vorgelegt.
+- **Gleicher Text** unter zwei Adressen wird einmal vorgelegt, das Urteil gilt für beide.
+- **Ganze Listen:** `fetchInputs` mit einem Eintrag, der nur diese Seite hat (sonst wirft `unitInputs`), die Links der Folgeseiten über `keep`. Scheitert der Abruf der Liste, ist der Beweis `fehler` und ruht nicht acht Wochen.
+- **Bekannte Angebote** für die Nachricht baut `buildFromState` aus dem Vergleichsstand (`comparisonRaws`), nicht `offers.json`: Dort stünden in M1 die Angebote der entfernten Seiten noch.
+- **Alte Einträge in `seiten`** haben keine Prüfsumme. Beim ersten Urteil bekommen sie die heutige, damit eine spätere Änderung auffällt.
+- **`offen`** nimmt auch Startseiten auf, über deren Links noch nicht entschieden ist. Sonst gälte ein Anbieter nach einer halben Antwort als fertig.
+- **Ausstehendes für die Etappenregel:** `offen`, `unbewiesen` ohne das, was in diesem Termin schon scheiterte, und fällige Seiten aus `gelesen`. Als „zum ersten Mal dran“ zählt nur, wer auch gepflegt gilt, sonst hielte ein ausgefallener Lotse die Kette am Laufen.
+
 ## Review, Runde 1 (2027-01-02) – Verdict: Überarbeiten
 
 Zwei Prüfungen, `/plan-review` und ein `/arch-review` desselben Entwurfs. Alle Befunde sind am Code nachgelesen und übernommen:
