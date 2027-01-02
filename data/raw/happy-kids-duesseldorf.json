@@ -92,7 +92,7 @@
      },
      "availability": {
       "status": "wenige",
-      "note": "2 Plätze frei"
+      "note": "1 Platz frei"
      },
      "schedule": {
       "kind": "weekly",
@@ -106,16 +106,16 @@
      }
     }
    ],
-   "inputHash": "05f1ef586e8a3c31ce3f408a521734967f42980aa57bf7b58702c01b7e6e3250",
+   "inputHash": "00dc9450c7bb513fc8ec7278340407db8a0370ad2ae999dcafc638d99dfa30f0",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:22:44+01:00",
-   "changedAt": "2026-12-28T23:04:11+01:00",
+   "checkedAt": "2027-01-02T09:16:52+01:00",
+   "changedAt": "2027-01-02T09:16:52+01:00",
    "read": {
     "whole": "2026-12-28T23:04:11+01:00",
-    "until": "2027-12-31",
+    "until": "2028-01-02",
     "excerpt": "1333dea824108fce",
-    "lines": "192Mg6wB7KFTFEXYbIpPMupRpPMupRkTWILTdPJJMfmIMpHm1XYcuzkg5BPHCUYRVxzHqge3J7RyheIDzF6oSkTcFTRZid5JUDGyNzOTs2upYmYGbyrTTzaIJ7RyheBAQ9MQX-zrZvRZid5J7a4K8pErvk2rMkyDSjrTTzaI-9yU7TBAQ9MQX-zrZvRZid5J7a4K8pErvk2roXU60rrTTzaIl6TIiKBAQ9MQ1HNeOiRZid5JUDGyNzpH3R9F",
+    "lines": "192Mg6wB7KFTFEXYbIpPMupRpPMupRkTWILTdPJJMfmIMpHm1XYcuzkg5BPHCUYRVxzHqge3J7RyheIDzF6oSkTcFTRZid5JUDGyNzOTs2upYmYGbyrTTzaIJ7RyheBAQ9MQX-zrZvRZid5J7a4K8pErvk2rMkyDSjrTTzaI-9yU7TBAQ9MQX-zrZvRZid5J7a4K8pErvk2roXU60rrTTzaIl6TIiKBAQ9MQa4ayc_RZid5JUDGyNzpH3R9F",
     "at": [
      "19-26",
      "27-34",
@@ -125,7 +125,7 @@
      "ab-3": "11-18"
     }
    },
-   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
   }
  }
 }

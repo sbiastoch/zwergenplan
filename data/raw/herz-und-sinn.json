@@ -405,14 +405,15 @@
      }
     }
    ],
-   "inputHash": "f9444f33008f4cfc156fdc0e7a48a6541308432096448fc7e62730abd40af7f4",
+   "inputHash": "fe037b201ba4e716abe10815e84cec04a24b72fa85439275c5245166c5a1691b",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:22:44+01:00",
-   "changedAt": "2026-12-29T00:27:45+01:00",
+   "checkedAt": "2027-01-02T09:16:52+01:00",
+   "changedAt": "2027-01-02T09:16:52+01:00",
    "read": {
-    "whole": "2026-12-29T00:27:45+01:00",
-    "excerpt": "af6a37576dce8ed4",
+    "whole": "2027-01-02T09:16:52+01:00",
+    "until": "2028-01-02",
+    "excerpt": "13090db480d37ab8",
     "lines": "235HSewB7KFTeI2irZ07hCn8VjLmRvBkwmlRaLUZDgEcrzDu324kCL2RdSnd07hCn8VjLmRv4TkpGXaLUZDg5glzjl324kCL2RdSnd07hCn8VjLmRv8HGHJBaLUZDgpU72ZK324kCL2RdSnd0y3iZZcYuHpqBdmPf2IBNw_e15gSoG324kCLiFg3kqOUt4PDcYuHpqdgV_SZIBNw_eocMq4y324kCLiFg3kq07hCn8cYuHpq0inl2iIBNw_eIyT_Xm324kCLiFg3kq07hCn85_X0xLhrgqRcnF87IwGWeSJr324kCLiFg3kq07hCn85_X0xL80sYWdnF87Iwsb96IL324kCLiFg3kq07hCn85_X0xLlyabRtnF87IwWBDsS9324kCLiFg3kq07hCn8hP2-UGo6k9uNvEBXk6u7TFgA324kCL2RdSnd07hCn8hP2-UGK6nAiCvEBXk6Fn3XKO324kCL2RdSnd07hCn8QHDtLCT5rJjSBYXelJ-2DWwf324kCL2RdSnd",
     "at": [
      "4-10",
@@ -429,7 +430,7 @@
      "81-87"
     ]
    },
-   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
   },
   "seite:https://widgets.yolawo.de/w/63a53281103b064ebbca8930": {
    "events": [
@@ -479,7 +480,7 @@
    "inputHash": "f23bf01e0f3b29f15d99b7447be9e730dea1b78d9c05ef3a9bc61180b3c5914b",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "checkedAt": "2027-01-02T09:16:52+01:00",
    "changedAt": "2027-01-01T06:20:12+01:00",
    "read": {
     "whole": "2027-01-01T06:20:12+01:00",

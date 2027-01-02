@@ -73,7 +73,7 @@
    "inputHash": "5fad02d8517588e0acc8e14ade3ed81a5cab178bb5f54df8e46115af06e0f1b4",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "checkedAt": "2027-01-02T09:16:52+01:00",
    "changedAt": "2027-01-01T09:13:17+01:00",
    "read": {
     "whole": "2027-01-01T09:13:17+01:00",
@@ -154,7 +154,7 @@
    "url": "https://tsvurdenbach.de/wp-content/uploads/2026/05/tsv1894-beitragsordnung-Stand-20.03.2026-1.pdf",
    "kind": "pdf",
    "since": "2027-01-01",
-   "used": "2027-01-01"
+   "used": "2027-01-02"
   }
  ],
  "pageSearch": {
