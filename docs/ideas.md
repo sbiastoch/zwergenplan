@@ -128,6 +128,7 @@ Bewusst zurückgestellt. Wer eine davon angeht, schreibt zuerst einen Plan (`doc
 - **Aus den Plänen 0111 und 0112 (Betrieb ohne Handarbeit), bewusst weggelassen:**
   - **Kleinere Datei zum Start:** `angebote.json` enthält alle künftigen Termine einer Stadt. Wird die Ladezeit knapp, lädt die App zuerst nur die nächsten Wochen und den Rest danach. Auslöser: LCP mit `vrr` über 2,7 s (Plan 0111, Teil E).
   - **Ortssuche im Entdecken:** Fehlt einem Kandidaten die Anschrift, wird er zum Klärfall. Die Suche aus Plan 0111, Teil A könnte sie nachschlagen. Erst, wenn die Live-Läufe zeigen, dass Kandidaten daran scheitern.
+  - **`llms.txt` vom Modell lesen lassen:** Ändert sie sich bei einer robots-Ausnahme (ADR 0054), ruht die Ausnahme. Ein Modell könnte beurteilen, ob sie etwas verbietet, und die Ausnahme weitergelten lassen. Erst, wenn der Fall einmal vorkommt.
   - **Leerer Eintrag eines aufgenommenen Anbieters:** Nimmt die Nachprüfung ihm alle Angebote, steht er ohne Angebot im Tab „Anbieter“. Ausblenden träfe auch Anbieter zwischen zwei Kursblöcken; der Website-Build kennt den Unterschied nicht.
   - **Verweis von einem verborgenen Angebot auf das bleibende:** Wer das doppelte gemerkt hatte, verliert es aus der Merkliste. Die Auslieferung kennt das andere aus ihrer Rechnung (Plan 0112, E3); sie müsste der App eine Zuordnung von ID zu ID mitgeben.
 - **Aus Plan 0050, S2c (Region nach Gemeinde):**
