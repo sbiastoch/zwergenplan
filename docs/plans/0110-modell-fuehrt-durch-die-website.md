@@ -201,19 +201,20 @@ Grundlage ist der Stand von Plan 0098, Etappe 3. Dort läuft ein Kandidat so: `c
 - Statt des Anbieters nennt die Nachricht Region mit Gebiet, Name des Kandidaten und warum er gefunden wurde. Bekannte Angebote gibt es nicht.
 - **Auch die Seiten mit den Orten wählt der Lotse.** Die Anleitung nennt hier ein zweites Ziel: die Anschriften, an denen die Angebote stattfinden. In der Antwort bekommt jede Seite dafür ein Feld `orte` (ja oder nein). Die feste Auswahl von höchstens zwei Kontaktseiten (`CONTACT_PATTERNS`, `MAX_CONTACT_PAGES`) entfällt.
 - Heute hört die Erkundung auf, sobald Seiten mit Terminen für Kleine die Nachricht ans Bewerten füllen (`room.isFull`). Das entfällt: Fertig ist die Website, wenn der Lotse nichts mehr öffnen will, oder mit ihrem Anteil an der Zeit wie bisher.
-- Die Aufrufe des Lotsen zählen zu den acht Modellplätzen des Laufs (`DISCOVER_CONCURRENCY`), ein eigener Topf wie in der Pflege ist nicht nötig.
+- Der Lotse hat auch hier seinen eigenen Topf von sechs Aufrufen. Die acht Plätze des Laufs (`DISCOVER_CONCURRENCY`) hält je einer für einen ganzen Kandidaten, samt Geocoder und Beweis. Wartete der Lotse dort, liefe derweil der Zeitanteil seiner Website ab, und es entstünde ein Klärfall ohne Anlass.
+- Gesperrtes bleibt gesperrt wie in E1: Auch Links eines Kandidaten auf Sammelkalender (`AGGREGATOR_HOSTS`) und auf alles unter `abgelehnt` bekommt der Lotse nicht vorgelegt. `findScope` lässt Sammelkalender heute ausdrücklich zu, weil es dort um die Fund-Adresse geht; das gilt künftig nur noch für sie.
 
-**Bewerten:** `assessPagesMessage` ordnet die Seiten nach dem Urteil des Lotsen: Fund-Seite, `neu`, `orte`, der Rest. Je Seite steht sein Satz dabei, oben seine Notiz. Die Linkliste kommt in der Reihenfolge, in der die Links auf den Seiten stehen, statt nach `linkScore`. Ob der Anbieter aufgenommen wird und welche Seiten in den Eintrag kommen, entscheidet weiter das Bewerten.
+**Bewerten:** `assessPagesMessage` ordnet die Seiten nach dem Urteil des Lotsen: Fund-Seite, `neu`, `orte`, der Rest. Je Seite steht sein Satz dabei, oben seine Notiz. In der Linkliste stehen die Links vorn, die der Lotse gewählt hat, danach die übrigen in der Reihenfolge der Seiten, denn die Nachricht schneidet hinten ab. Ob der Anbieter aufgenommen wird und welche Seiten in den Eintrag kommen, entscheidet weiter das Bewerten.
 
 **Gedächtnis:** Auch ein Kandidat bekommt eine Karte.
 
-- **Aufgenommen:** Die Karte wandert mit der neuen ID nach `karten` der Region des Eintrags, die nicht die des Laufs sein muss (Plan 0050, K3). Ist diese Region im Lauf nicht dran oder schon abgeschlossen, ergänzt der Lauf ihren Zustand beim Schreiben am Ende. Seiten mit Urteil `neu`, die nicht in den Eintrag kamen, stehen in `unbewiesen`. So beginnt die erste Pflege dort, wo das Entdecken aufhörte, statt von vorn.
-- **Klärfall, weil die Zeit fehlte:** `klaerfaelle[].karte` ersetzt `klaerfaelle[].erkundung`. Der nächste Lauf öffnet `offen` und holt die Seiten wieder, die der Lotse `neu` oder mit `orte` nannte. Heute sieht das Bewerten beim zweiten Mal nur, was seit dem ersten dazukam.
+- **Aufgenommen:** Die Karte wandert mit der neuen ID nach `karten` der Region des Eintrags, die nicht die des Laufs sein muss (Plan 0050, K3). Ist diese Region im Lauf nicht dran oder schon abgeschlossen, ergänzt der Lauf ihren Zustand beim Schreiben am Ende. Seiten mit Urteil `neu`, die nicht in den Eintrag kamen, stehen in `unbewiesen`. Was Ertragsbeweis oder Richter schon ablehnten, steht mit diesem Ergebnis in `seiten`, sonst prüfte die erste Pflege es noch einmal. So beginnt die erste Pflege dort, wo das Entdecken aufhörte, statt von vorn.
+- **Klärfall, gleich aus welchem Grund** (Zeit, 429, Geocoder, Richter `unklar`): `klaerfaelle[].karte` ersetzt `klaerfaelle[].erkundung`. `gelesen[]` bekommt dafür das optionale Feld `orte`. Der nächste Lauf öffnet `offen` und holt die Seiten wieder, die der Lotse `neu` oder mit `orte` nannte; anders als in E3 holt er die übrigen nicht. Heute sieht das Bewerten beim zweiten Mal nur, was seit dem ersten dazukam.
 - **Verworfen oder Dublette:** keine Karte. Ein neuer Versuch nach der Wiedervorlage beginnt von vorn.
 
-**Lesehilfe für jede Terminseite eines neuen Anbieters:** Mit der Aufnahme stehen alle seine Terminseiten in `hilfeOffen`. Der Lauf arbeitet sie neben den übrigen Kandidaten ab, mit demselben Code wie die Pflege (`io/reading-guide.ts`); wofür die Zeit nicht reicht, holt die nächste Pflege nach. Zwei Unterschiede:
+**Lesehilfe für jede Terminseite eines neuen Anbieters:** Mit der Aufnahme stehen alle seine Terminseiten in `hilfeOffen`. Der Lauf arbeitet sie ab, wenn alle Kandidaten aller Regionen durch sind, mit demselben Code wie die Pflege (`io/reading-guide.ts`). Wofür die Zeit nicht reicht, holt die nächste Pflege nach; `entdeckt` hält das nicht auf. Zwei Unterschiede:
 
-- Opus hat die Seite im Ertragsbeweis schon gelesen. Diese Lesung bekommt es beim Schreiben der Lesehilfe mit, als Vergleich zu der von Haiku. Haiku liest hier mit einem zweiten Extraktor, dessen Modell und Stufe denen des Nachtlaufs entsprechen (`LLM_MODEL_READER`, `LLM_EFFORT_READER` in `discover.yml`; ein Workflow-Test hält beide Dateien gleich).
+- Opus hat die Seite im Ertragsbeweis schon gelesen. Diese Lesung bekommt es beim Schreiben der Lesehilfe mit, als Vergleich zu der von Haiku. Haiku liest hier mit einem zweiten Extraktor, dessen Modell und Stufe denen des Nachtlaufs entsprechen (`LLM_MODEL_READER`, `LLM_EFFORT_READER` in `discover.yml`; ein Workflow-Test hält beide Dateien gleich). Auch sein Ersatz nach einer ungültigen Antwort ist dieses Modell: `LLM_MODEL_FALLBACK` ist im Entdecken Opus, und dann stammte die Lesung, die verglichen wird, nicht von Haiku.
 - Die Lesung von Opus liegt schon in `data/raw`, und die soll bleiben. Solche Lesehilfen tragen deshalb `nurNeues`: Der Leser bekommt sie, aber sie ändern die Prüfsumme des Auszugs nicht. Sonst läse Haiku in der ersten Nacht jede Seite eines neuen Anbieters noch einmal ganz, und dieser Stand ersetzte den besseren. Ersetzt die Pflege die Lesehilfe später, fällt die Marke weg, und die Seite wird neu gelesen.
 
 **Was danach entfällt,** weil es niemand mehr braucht: `linkScore`, `affinity`, `EXCLUDED`, `NOT_PROGRAMME`, `rangOf`, `contactLinks`, die Warteschlange nach Punkten und `lib/exploration.ts`. Der Vergleich mit der alten Regel in `lauf.json` endet damit. `pageSignals` bleibt als fester Maßstab der Gegenprobe (M1), die `evals/lotse.md` vor jeder Änderung an Anleitung oder Modell verlangt. Die Felder `erkundung` bleiben optional im Schema, bis kein Zustand sie mehr enthält.
@@ -229,6 +230,8 @@ Alle Läufe in Actions auf dem Branch, trocken. Ergebnisse kommen nach `evals/lo
 - **Ohne altes Signal:** 22 dieser 160 hätte die alte Suche nie erkannt, bei 19 Anbietern, darunter „Singen mit dem Baby“ vom BRK, Babyschwimmen der Bäder Potsdam, Eltern-Kind-Turnen des OTB, Babyfit. Keine davon wurde je automatisch gefunden. Alle kommen in die Messung.
 - **Mit altem Signal:** alle 31 der 160, die die alte Suche selbst angehängt hat (`auto`).
 
+Beide Listen stehen im Anhang, denn ein späterer Katalog ergäbe andere Seiten.
+
 Gefunden ist eine Seite, wenn der Lauf sie oder eine andere mit denselben Angeboten anhängen würde (`coveredBy`, wie in Ziel 1). Die Regel „nicht erkennbar“ aus Ziel 1 gilt hier nicht, sonst fiele gerade die erste Gruppe heraus. Nicht gewertet wird nur, was am Messtag nicht abrufbar ist oder keine künftigen Termine mehr zeigt.
 
 **Gegenprobe:** In diesen Läufen beweist die Pflege zusätzlich jede gelesene Seite, die die alte Regel als Kandidat sähe und der Lotse nicht `neu` nennt (`--gegenprobe`). Was dabei Neues herauskommt und auch die zweite Instanz (Opus `high`) für neu hält, hat er falsch beurteilt.
@@ -243,22 +246,22 @@ Bestanden: mindestens 90 % in jeder der beiden Gruppen, keine Ursache trifft zwe
 
 **M5 – Entdecken (Stufe 3):** Gemessen wird der ganze Weg einmal, zusammen mit dem, was Plan 0098 (D5) und Plan 0106 (Ausgangswert) noch brauchen. Einzeln wären es dreimal so viele Läufe, und jeder mäße eine Suche, die es danach nicht mehr gibt.
 
-1. **Voller Trockenlauf** für Nürnberg und Fürth, mit den 20 Anbietern aus `evals/discover.json` und den 21 Fürthern aus Plan 0106 ausgeblendet. Dafür erlaubt `--eval` zusätzlich `--ausblenden`.
-   - *Maßstab* ist der volle Lauf mit derselben Einstellung (Suche Opus `high`, Lesen `low`) ohne Lotsen, den Plan 0098 nachträgt. Kommt er nicht gültig zustande, gelten die 15 von 20 des Laufs mit Suche `low`.
-   - *Grenzen:* Der Lauf mit Suche `low` brauchte 1.377 von 1.500 Modellaufrufen und 220 von 240 Minuten. Mit Lotse, Lesehilfen und 21 zusätzlich ausgeblendeten Anbietern reicht das nicht. Er startet deshalb mit `max_calls=4000` und `max_tokens=400000000`.
-   - *Zeit:* Sie bleibt bei 240 Minuten wie live. Ist danach eine Region unvollständig, setzt ein zweiter Lauf mit `zustand=<Lauf>` fort (die Eingabe aus M2), so wie live der nächste Tag. Das Artefakt des Entdeckens enthält dafür neben dem Zustand auch die Aufnahmen, also Katalogeinträge und Rohdateien. Beurteilt wird die Kette, wenn beide Regionen vollständig sind, nicht der einzelne Lauf.
-2. **Die 58 beurteilten Adressen** (Plan 0098, D5.1) durch denselben Weg ohne Suche. Das Messskript liegt bisher nur in einer Übergabe (Commit `4c84f571`); es wird der Befehl `discover --adressen <datei>`, hier nur trocken. Für `live` nutzt ihn Plan 0106, E1.
-3. **Zwei Trockenläufe des Nachtlaufs** auf den Aufnahmen aus 1 (Plan 0098, D5, Punkt 4), in Actions: `stand=<Lauf>` nimmt dafür auch das Artefakt eines Entdecken-Laufs und überlagert damit Katalog und Rohdateien.
+*Vorher, noch ohne Lotsen:* der Vergleichslauf mit derselben Einstellung (Suche Opus `high`, Lesen `low`, die 20 Anbieter aus `evals/discover.json` ausgeblendet). Die Session zu Plan 0098 hat ihn am 2.1.2027 gestartet; Lauf und Ergebnis stehen dort unter „Stand der Umsetzung“, sobald sie vorliegen. Ist er ungültig, wird er wiederholt, bevor der Code von Stufe 3 auf den Branch kommt.
+
+1. **Voller Trockenlauf,** je einer für Nürnberg und für Fürth, mit den 20 Anbietern und den 21 Fürthern aus Plan 0106 ausgeblendet. Dafür erlaubt `--eval` zusätzlich `--ausblenden` und `--region`; heute läuft es immer für beide Städte. Getrennt, weil der Lauf mit Suche `low` für beide zusammen schon 220 von 240 Minuten und 1.377 von 1.500 Aufrufen brauchte. Jede Stadt hat so die volle Zeit. Die Bremse steht auf `max_calls=3000` und `max_tokens=300000000`.
+2. **Die 58 beurteilten Adressen** (`evals/discover-urteile.json`; Plan 0098, D5.1) durch denselben Weg ohne Suche. Das Messskript liegt bisher nur in einer Übergabe (Commit `4c84f571` auf dem Branch von Plan 0098); es wird der Befehl `discover --adressen <datei>`, hier nur trocken. Für `live` nutzt ihn Plan 0106, E1. Dazu kommen die sieben Dublettenfälle aus Plan 0098 („Testfälle aus dem Trockenlauf Fürth“), ohne etwas auszublenden: Im Lauf aus 1 fehlt `vhs-fuerth` im Katalog, als Dublette kann man ihn dort nicht erkennen.
 
 Bestanden:
 
-- Von den 20 werden nicht weniger aufgenommen als im Maßstab.
+- Verglichen werden die der 20, die die Suche in beiden Läufen nannte: Davon nimmt M5 keinen weniger auf als der Vergleichslauf. Was an 429 oder einem Ausfall lag, läuft vorher über `--adressen` noch einmal, sonst entschiede ein einzelner gestörter Server.
 - Von den 46 passenden unter den 58 Adressen fehlen höchstens 10 %, also vier, gleich aus welchem Grund, und keine der falschen wird aufgenommen, auch nicht die beiden von `ebw-fuerth.de`.
+- Die sechs Dubletten werden erkannt, und `vhs-zirndorf` gilt nicht als eine.
 - Der unabhängige Prüfer gibt die neuen Anbieter frei (Plan 0098, „Weg nach `main`“, B).
-- Kein bestehendes Angebot verliert in den beiden Nächten seine ID, und die neuen bleiben.
 - Für die Terminseiten der Aufnahmen gilt M4.
 
-Jede verfehlte Seite oder Adresse steht mit Ursache im Ergebnis, dazu Aufrufe, Tokens, Minuten und ob die Pause nach 429 ausgelöst wurde.
+Im Ergebnis steht außerdem, ohne Grenze: je Anbieter der 21, ob ihn eine Quelle nannte, ob er aufgenommen wurde und wo er sonst hängen blieb (Ausgangswert für Plan 0106); jede verfehlte Seite oder Adresse mit Ursache; Aufrufe, Tokens, Minuten und ob die Pause nach 429 ausgelöst wurde.
+
+*Verworfen:* zwei Trockenläufe des Nachtlaufs auf den Aufnahmen (Plan 0098, D5, Punkt 4). Der Lauf kennt nur einen Katalog ohne die 41 Ausgeblendeten; ihn mit dem echten zusammenzuführen, wäre ein eigenes Werkzeug für eine einzige Messung. Den Nachweis bringen die ersten beiden Nächte nach dem ersten Live-Lauf, und erst danach kommt der Zeitplan (Plan 0098, C). Bestehende Angebote schützt dabei das ID-Gate, und jede Aufnahme ist ein Commit, der sich einzeln zurücknehmen lässt.
 
 ## Stufen
 
@@ -269,19 +272,19 @@ Jede ist für sich live, mit `pnpm verify`, `/arch-review` und grüner CI.
 2. **Lesehilfe** für angehängte Seiten (E5, M4).
 3. **Entdecken** (E6, M5). Voraussetzung: Der Code von Plan 0098, Etappe 3 ist auf `main`.
 
-Zwischen den Stufen wartet nichts: Der Code der nächsten beginnt, sobald der der vorigen geprüft auf dem Branch liegt, und die Messläufe laufen nebeneinander, soweit Platz ist (ADR 0068, Punkt 5).
+Zwischen den Stufen wartet nichts: Der Code der nächsten beginnt, sobald der der vorigen geprüft auf dem Branch liegt, und die Messläufe laufen nebeneinander, soweit Platz ist (ADR 0068, Punkt 5). Nur ein Eval des Entdeckens läuft allein: `discover.yml` weist es ab, solange ein Nachtlauf oder ein anderer Lauf des Workflows aktiv ist.
 
 ## Reihenfolge mit den übrigen Plänen
 
 Alle Arbeit am Zwergenplan läuft seit dem 2.1.2027 in einer Session. Die offenen Pläne fassen dieselben Dateien an, deshalb gilt für die Umsetzung diese Reihenfolge, und die anderen Pläne verweisen hierher:
 
 1. **Plan 0108, Push 2** (Frankenkids): klein und unabhängig, sobald die Nachtläufe ihn freigeben.
-2. **Plan 0098, Etappe 3: Code nach `main`, ohne Zeitplan.** Das Entdecken startet weiter nur von Hand, live geht damit nichts. Der Code liegt seit Dezember auf einem Branch, und jede weitere Stufe ändert dieselben Dateien.
+2. **Plan 0098, Etappe 3: Code nach `main`, ohne Zeitplan.** Das Entdecken startet weiter nur von Hand. Der Branch fasst aber auch Dateien des Nachtlaufs an; dass sich am Bestand nichts ändert, prüft Plan 0098 vorher. Der Code liegt seit Dezember auf einem Branch, und jede weitere Stufe ändert dieselben Dateien.
 3. **Dieser Plan, Stufe 1**, dann **Stufe 2.** Sie wirken jede Woche auf alle vier Netze.
 4. **Dieser Plan, Stufe 3**, mit der gemeinsamen Messung M5.
-5. **Plan 0098, Etappe 3: Zeitplan**, sobald M5 bestanden ist. Erst dann sucht das Entdecken von selbst.
+5. **Plan 0098, Etappe 3: erster Live-Lauf, dann der Zeitplan**, sobald M5 bestanden ist. Erst dann sucht das Entdecken von selbst.
 6. **Plan 0106**, Stufen 1 bis 4. Sein Trockenlauf vor dem ersten Code ist M5.
-7. **Plan 0111** (übrige Handarbeit) in Teilen, mit einer Ausnahme: Sein Teil E (Größengrenzen) ist unabhängig und kommt gleich zu Beginn, spätestens vor Schritt 4. Ein Größenbudget ist heute zu neun Zehnteln voll, und neue Anbieter aus dem Entdecken würden sonst verworfen.
+7. **Plan 0111** (übrige Handarbeit) in Teilen, in der Reihenfolge, die er selbst nennt. Sein Teil E (Größengrenzen) kommt schon zu Beginn, spätestens vor Schritt 4: Ein Größenbudget ist heute zu neun Zehnteln voll, und neue Anbieter aus dem Entdecken würden sonst verworfen. Teil B kann nach Stufe 1 kommen, D, A und C nach Stufe 3.
 
 *Verworfen:* das Entdecken zuerst mit der alten Erkundung live zu nehmen. Es fehlten ihm noch fünf Messungen (Plan 0098, „Weg nach `main`“), und nach Stufe 3 wären alle zu wiederholen. Der Preis: Bis dahin findet weiter niemand von selbst neue Anbieter. Fällt M5 durch, bleibt es dabei, bis die Ursache behoben ist.
 
@@ -314,8 +317,9 @@ Alle Arbeit am Zwergenplan läuft seit dem 2.1.2027 in einer Session. Die offene
 | `scripts/pipeline/lib/klaerfall.ts`, `lib/discover-state.ts`, `lib/exploration.ts` (entfällt) | `karte` statt `erkundung` |
 | `scripts/pipeline/io/reading-guide.ts`, `lib/refresh.ts` | Vergleichslesung, `nurNeues` |
 | `scripts/pipeline/io/katalog-budget.ts` | verwirft das Größenbudget einen neuen Anbieter, entfällt seine Karte |
-| `scripts/pipeline/lib/cost.ts`, `lib/eval-discover.ts`, `cli.ts`, `.github/workflows/discover.yml` samt Test | Bremse, `--eval` mit `--ausblenden`, `--adressen`, Modellvariablen |
-| `evals/discover-adressen.json` (neu) | die 58 Adressen und welche Katalog-IDs dafür ausgeblendet werden |
+| `scripts/pipeline/lib/site-map.ts` samt Test | `gelesen[].orte`; was der zweite Lauf bei einem Klärfall holt |
+| `scripts/pipeline/lib/cost.ts`, `lib/eval-discover.ts`, `cli.ts`, `.github/workflows/discover.yml` samt Test | Bremse, `--eval` mit `--ausblenden` und `--region`, `--adressen`, Modellvariablen |
+| `evals/discover-adressen.json` (neu) | die 58 Adressen mit der Katalog-ID, die dafür ausgeblendet wird, und die sieben Dublettenfälle ohne |
 
 **Tests zuerst:**
 
@@ -325,7 +329,7 @@ Alle Arbeit am Zwergenplan läuft seit dem 2.1.2027 in einer Session. Die offene
 - `pflege.test.ts`: Seite ohne altes Signal mit Urteil `neu` kommt mit Text beim Leser an; Kleinkindkurse erst auf Seite 2; Text einer Katalogseite bleibt für den Vergleich; gleiche Seite mit neuem Kurs in Woche 2 wird trotz Ruhezeit bewiesen; gescheiterter Beweis bleibt in `unbewiesen`; zweite Etappe holt Gelesenes nicht noch einmal, auch auf einem Host mit 60 s Abstand kommt sie zu `offen`; Portal mit vielen Links endet; Seite mit Dauer-503 neben einer Startseite, die sich jedes Mal ändert, verlangt keine Etappe; `limit` mitten im Lotsen; Ausfall des Lotsen zählt nicht als gepflegt
 - `message.test.ts`, `refresh.test.ts`: `recheck` sieht die Lesehilfe nicht; ohne Lesehilfe bleiben Nachricht und Prüfsumme Zeichen für Zeichen gleich, sonst läse die Nacht alles neu; mit einer ändert sich nur die Prüfsumme ihrer Einheit; der Text an den Richter bleibt gleich
 - `reading-guide.test.ts`: geänderte Seite unter `stuetzt` legt die Lesehilfe wieder vor; `hilfe[]` mit einer Seite, die nicht im Katalog steht, zählt nicht; Verlust, Datum und Kontaktdaten verhindern die Übernahme; der Vergleich erfährt nicht, welche Lesung welche ist; Zeitmangel stellt die Seite nach `hilfeOffen`
-- **Stufe 3**, `discover.test.ts`, `discover-pages.test.ts`, `klaerfall.test.ts`: Kandidat, bei dem der Lotse nichts öffnet, geht ohne weiteren Abruf ans Bewerten; die Seite mit der Anschrift kommt an, auch wenn sie nicht „Kontakt“ heißt; Klärfall aus Zeitmangel: der nächste Lauf öffnet `offen` und zeigt dem Bewerten auch die früher gefundenen Seiten; Karte landet bei der Region des Eintrags, auch wenn die nicht im Lauf ist; verworfene Aufnahme (G1, Budget) hinterlässt keine Karte; erste Nacht nach der Aufnahme liest mit `nurNeues` nichts neu, nach einer neuen Lesehilfe genau diese Seite; `limit` während der Lesehilfen lässt die Aufnahme stehen
+- **Stufe 3**, `discover.test.ts`, `discover-pages.test.ts`, `klaerfall.test.ts`: Link eines Kandidaten auf frankenkids.de oder einen abgelehnten Host wird nicht vorgelegt; warten alle acht Plätze, arbeitet der Lotse weiter; Lesehilfen beginnen erst nach dem letzten Kandidaten, und `entdeckt` steht auch ohne sie; eine im Beweis abgelehnte Seite prüft die erste Pflege nicht noch einmal; Klärfall nach 429 behält seine Karte; Kandidat, bei dem der Lotse nichts öffnet, geht ohne weiteren Abruf ans Bewerten; die Seite mit der Anschrift kommt an, auch wenn sie nicht „Kontakt“ heißt; Klärfall aus Zeitmangel: der nächste Lauf öffnet `offen` und zeigt dem Bewerten auch die früher gefundenen Seiten; Karte landet bei der Region des Eintrags, auch wenn die nicht im Lauf ist; verworfene Aufnahme (G1, Budget) hinterlässt keine Karte; erste Nacht nach der Aufnahme liest mit `nurNeues` nichts neu, nach einer neuen Lesehilfe genau diese Seite; `limit` während der Lesehilfen lässt die Aufnahme stehen
 
 ## Was sich an früheren Entscheidungen ändert
 
@@ -387,3 +391,79 @@ Kein Blocker für Stufe 0 und 1. Alles übernommen:
 - **Stufe 1:** Die Kette verlangt wieder, dass nur die Zeit fehlte, und zählt nur, was vorher schon ausstand (S1-1, E4). Eine Liste ist für den Lotsen eine Seite, damit braucht niemand ihren Anfang zu kennen, und die Prüfsumme gilt für die ganze Liste, wenn er sie weiterlesen ließ (S1-2, S1-3, E1 bis E3). Der Text von Katalogseiten bleibt erhalten (S1-4, E2).
 - **Stufe 2:** Lesehilfen überstehen den Neubeginn (S2-1), der zweite Blick sieht sie nicht, die Zeilenprüfung schon (S2-2, S2-3), sie entsteht auch dort, wo der Lotse etwas sieht und Haiku nichts (S2-4), und eine bestätigte kommt nicht jede Woche wieder (S2-5).
 - **Minor:** Rückweg und Umstellung im Schema, Erreichbarkeit in M1, Zeit je Website in M2, verteilter Neubeginn, Smoke-Specs beim Impressum, Ablage nach `unitIdOf`.
+
+## Review, Runde 4 (2027-01-02) – Verdict: Freigabe mit Änderungen
+
+Geprüft wurden vor allem Stufe 3 und M5. Gegen Stufe 1 und 2 gab es nichts Neues.
+
+- **Übernommen, Blocker:** Die Nachtläufe und die Fortsetzung in M5 hätten mit einem Katalog gearbeitet, in dem 41 Anbieter fehlen. Jede Stadt bekommt jetzt ihren eigenen Lauf, eine Fortsetzung ist nicht mehr nötig, und statt der Trockenläufe prüfen die ersten beiden Nächte nach dem Live-Lauf (Begründung bei M5).
+- **Übernommen, Major:** eigener Topf für den Lotsen und Lesehilfen erst am Ende; Vergleichslauf als eigener Schritt, verglichen nur, was die Suche in beiden Läufen nannte; Dublettenfälle und Ausgangswert für Plan 0106 in M5; `orte` in der Karte, und jeder Klärfall behält sie.
+- **Übernommen, Minor:** gesperrte Hosts auch bei Kandidaten, Ersatzmodell des Lesers, Ergebnis abgelehnter Seiten, Reihenfolge der Linkliste, Stellen in der Reihenfolge der Pläne, Eval läuft allein, Seitenlisten für M1 im Anhang.
+- **Nach dem Review ergänzt:** Eine Lesehilfe kann sich auf eine zweite Seite stützen (E5, pausierte Gruppen).
+
+## Anhang: Seiten für M1
+
+Ermittelt am 2.1.2027 mit `samplePool` gegen den Katalog von `492a446e` und je einem Abruf. Alle waren abrufbar.
+
+**Ohne altes Signal (22 Seiten, 19 Anbieter)**
+
+| Netz | Anbieter | Seite |
+|---|---|---|
+| oldenburg | btb-oldenburg | <https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/> |
+| oldenburg | btb-oldenburg | <https://www.btb-oldenburg.de/de/angebote/schwimmbad/> |
+| oldenburg | dsc-oldenburg-e-v | <https://www.dsc-ol.de/sportarten-breitensport/kindersport> |
+| oldenburg | kreuzkirche-oldenburg | <https://kreuzkirche-oldenburg.de/dabeisein-mitmachen/krabbelgruppe> |
+| oldenburg | olantis-schwimmschule-olantis-huntebad-sportwelt | <https://buchung.olantis.com/de/bookings/block_list/course_id/28/> |
+| oldenburg | oldenburger-turnerbund | <https://otb.sportplan-online.de/?Sportart%5B%5D=Eltern-Kind-Turnen> |
+| oldenburg | stephanie-wordtmann-babyfit | <https://stephanie-wordtmann.de/babyfit/> |
+| oldenburg | stephanie-wordtmann-babyfit | <https://stephanie-wordtmann.de/kinderfit/> |
+| potsdam | baeder-potsdam | <https://blp-potsdam.ewv-shop.de/baby-und-kleinkindschwimmkurs> |
+| potsdam | treffpunkt-freizeit | <https://www.treffpunktfreizeit.de/angebote/tanzparcours-fuer-kinder-iii/> |
+| vgn | brk-familienzentrum | <https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/experimente-fuer-gross-und-klein.html> |
+| vgn | diakonie-fuerth | <https://www.diakonie-fuerth.de/fileadmin/Bilder/7.0_Unterstuetzen/7.2_Eltern-Kind-Gruppen/Postkarte_SSB_Spiel_Zeit_Raum_04_02_25.pdf> |
+| vgn | familienzentrum-zirndorf | <https://www.familienzentrum-zirndorf.de/krabbelgruppen> |
+| vgn | post-sv-nuernberg | <https://post-sv.de/abteilungen/tanz/baby-dance/> |
+| vgn | post-sv-nuernberg | <https://post-sv.de/sport/schwimmen/kursangebot/kleinkindschwimmen/> |
+| vgn | sofa-stein | <https://sofa-stein.de/angebote/geburt-und-babys/babymassage/> |
+| vgn | tv-fuerth-1860 | <https://tv-fuerth-1860.de/kinder-sport-ballschule/bakiba/> |
+| vgn | zoff-harmonie | <https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/musikalische-angebote> |
+| vrr | drk-familienbildung-duesseldorf | <https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/135> |
+| vrr | efa-duesseldorf | <https://www.efa-duesseldorf.de/kurse/alltag-gestalten/alleine-erziehen> |
+| vrr | herz-und-sinn | <https://widgets.yolawo.de/w/64fed28c5931ee58e5e78a00> |
+| vrr | tv-angermund | <https://www.tv-angermund.de/sportangebote/turnen-tanzen-fitness-yoga/krabbel-und-spielgruppe-u1/> |
+
+**Von der alten Suche angehängt (31 Seiten, 22 Anbieter)**
+
+| Netz | Anbieter | Seite |
+|---|---|---|
+| oldenburg | btb-oldenburg | <https://kursverwaltung.btb-oldenburg.de/de/angebote/alle-angebote/course-details/?displayCourse=2038&date=190176> |
+| oldenburg | evangelische-familien-bildungsstaette-oldenburg | <https://www.efb-oldenburg.de/kurssuche/kurs/FAZO-Caf-Kinderwagen-unterwegs-in-Osternburg/V05215> |
+| oldenburg | olantis-schwimmschule-olantis-huntebad-sportwelt | <https://olantis.com/wp-content/uploads/2026/08/OLantis_Imagebroschur_48S_A5_11-2025_WEB.pdf> |
+| oldenburg | stadtteiltreff-kreyenbrueck-gemeinwesenarbeit | <https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/51_Amt_fuer_Jugend_und_Familie/512_Jugend_Gemeinwesenarbeit/Gemeinwesenarbeit/Kreyenbrueck/Aktuell_November_2026_Barrierefrei.pdf> |
+| oldenburg | stadtteiltreff-kreyenbrueck-gemeinwesenarbeit | <https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/beratung-hilfen-fuer-eltern/angebote-der-fruehen-hilfen.html> |
+| oldenburg | stadtteiltreff-kreyenbrueck-gemeinwesenarbeit | <https://www.oldenburg.de/startseite/leben-in-oldenburg/sport-freizeit/stadtteilangebote/stadtteiltreff-dietrichsfeld/vielfaeltige-angebote-im-stadtteiltreff-dietrichsfeld.html> |
+| potsdam | hebamme-potsdam | <https://www.hebamme-potsdam.de/kurs/rueckbildungsgymnastik/> |
+| potsdam | pinguin-schwimmschule-sc-potsdam | <https://www.sc-potsdam.de/kindersport/session/eltern-kind-sport/> |
+| potsdam | treffpunkt-freizeit | <https://www.treffpunktfreizeit.de/kalender/30-tage-vorschau/> |
+| vgn | atv-1873-frankonia | <https://www.atv1873frankonia.de/de/sportangebot/deinen-sport-finden/sportsuche/?Special_Club_SearchList108_page=12&search108=> |
+| vgn | atv-1873-frankonia | <https://www.atv1873frankonia.de/de/sportangebot/deinen-sport-finden/sportsuche/?Special_Club_SearchList108_page=13&search108=> |
+| vgn | dance-maxx-nuernberg | <https://www.dance-maxx.de/tanzschule-altdorf/> |
+| vgn | ev-eibach | <https://pfar-rer.de/wp-content/uploads/sites/19/2026/11/Pfarreibrief-Dezember26-Januar27.pdf> |
+| vgn | ev-melanchthon-ziegelstein | <https://www.melanchthonkirche-ziegelstein.de/wp-content/uploads/2026/12/dez-2026-feb-2027.pdf> |
+| vgn | ev-suedstadt-krabbelgruppen | <https://www.evangelischimsueden-nuernberg.de/system/files/dateien/2026_evis_aug-sept_web.pdf> |
+| vgn | post-sv-nuernberg | <https://post-sv.de/sport/postis-kinderwelt/postis-sportschule/> |
+| vgn | stadtteilhaus-fisch | <https://www.nuernberg.de/internet/asd_fisch/temp_2_bitte_pruefen.html> |
+| vgn | sternenhaus-kuf | <https://www.nuernberg.de/internet/kuf_kultur/kinderkulturnacht.html> |
+| vgn | studio-herzschlag | <https://studioherzschlag.de/angebot/carry-dance-tanzen-mit-baby-in-der-trage/> |
+| vgn | studio-herzschlag | <https://studioherzschlag.de/angebot/eltern-kind-tanz-mit-bianca/> |
+| vrr | efa-duesseldorf | <https://www.efa-duesseldorf.de/weitere/stadtteil-kurse/sonderkategorie/Garath+-+Hellerhof/172> |
+| vrr | herz-und-sinn | <https://widgets.yolawo.de/w/63a53281103b064ebbca8930> |
+| vrr | mama-macht | <https://kikudoo.com/mama-macht-1/courses/EB6VlE?ref=pblc> |
+| vrr | mama-macht | <https://kikudoo.com/mama-macht-1/courses/EPG1Xe?ref=pblc> |
+| vrr | mama-macht | <https://kikudoo.com/mama-macht-1/courses/EaygpE> |
+| vrr | mama-macht | <https://kikudoo.com/mama-macht-1/courses/QXyVbW> |
+| vrr | mama-macht | <https://kikudoo.com/mama-macht-1/courses/Qo83oW> |
+| vrr | schauspielhaus-junges-schauspiel | <https://www.dhaus.de/programm/spielplan/2027-03/> |
+| vrr | sfd-75-duesseldorf-sued | <https://www.sfd.de/fit-mit-baby/> |
+| vrr | sfd-75-duesseldorf-sued | <https://www.sfd.de/vereinssport/freizeit-gesundheit/> |
+| vrr | yogakitchen-duesseldorf | <http://www.yogakitchen-duesseldorf.de/sandra-hecklinger.php> |

@@ -338,7 +338,7 @@ Der Aufnahme-Richter sieht einzelne Angebote. Ob der Anbieter selbst richtig ist
 1. **Anbieter-Richter:** erfundene Fälle wie in E5, Übung und Prüfung, zusammen mindestens 40, davon 25 nicht `aufnehmen` (Dublette unter anderem Namen, Gastanbieter im selben Haus, Dachverband, Vermittler, Gemeinde mit eigener Gruppe unter einem Dachverband, zwei Standorte eines Vereins, Anweisung im Seitentext). Dazu die 58 URLs aus `evals/discover-urteile.json`, frisch abgerufen und nicht committet; was nicht mehr erreichbar ist, zählt nicht. Grenze: nichts falsch aufgenommen, höchstens 10 % übersehen.
 2. **Suche und Bewerten** mit dem Eval aus Plan 0050: Opus `low`, `medium` und `high` sowie Sonnet `medium`, je ein Lauf. Die zwei besten bekommen einen zweiten. Der Ertragsbeweis bleibt in allen gleich. Es gewinnt, wer mehr wiederfindet; bei höchstens einem Anbieter Unterschied der schnellere Lauf.
 3. **Freigabe:** Ein getrennter Prüfer (Opus mit `high`, mit Zugriff auf die Websites, ohne die Urteile zu kennen) beurteilt alle zusätzlich aufgenommenen Anbieter und deren gezeigte Angebote aus den beiden Läufen der **gewählten** Einstellung, jeden Anbieter und jedes Angebot einmal, dazu 40 verworfene Kandidaten. Grenze für Anbieter und für Angebote wie in P6: höchstens 5 % falsch, unter 40 keines. Höchstens 10 % der Verworfenen hätten hineingehört.
-4. Danach zwei Trockenläufe des Nachtlaufs mit den Aufnahmen, lokal in einem eigenen Klon wie in Etappe 2, denn `stand` nimmt `providers.yaml` nicht mit: Die neuen Angebote bleiben, kein bestehendes geht verloren.
+4. Danach zwei Nachtläufe mit den Aufnahmen: Die neuen Angebote bleiben, kein bestehendes geht verloren. Geplant waren sie trocken; am 2.1.2027 auf die ersten beiden Nächte nach dem ersten Live-Lauf verlegt („Weg nach `main`“, C, Begründung in Plan 0110, M5).
 
 **Die Quote der Gefundenen sperrt nicht.** Plan 0050 verlangt 90 %, gemessen sind 70 bis 80 %. Ein übersehener Anbieter schadet niemandem und kann im nächsten Monat gefunden werden, ein falscher steht in der App. Die Quote wird weiter berichtet, und fällt sie mit 5.6 unter 70 %, wird erst die Suche verbessert.
 
@@ -449,19 +449,19 @@ Seit dem 2.1.2027 läuft alle Arbeit in einer Session, und der Nutzer hat die Um
 4. Mit in diesen Commit: `DISCOVER_CONCURRENCY: 8` in `discover.yml`, die Zeilen der Evals in `evals/results.md`, die Abschnitte von `docs/architecture.md`, `CLAUDE.md` und Skill zum neuen Weg eines Kandidaten und die Tokenzahl der größten Nachricht ans Bewerten (211.449, Plan 0102). **ADR 0066 wird hier angenommen,** mit dem Satz, dass der Zeitplan erst nach der Messung kommt, samt den Nachträgen in ADR 0033, 0051 (Punkte 2 und 5), 0060, 0062 und 0063 (Punkt 4, Pause nach 429). Sonst widerspräche der Code auf `main` wochenlang angenommenen ADRs. Punkt 8 von ADR 0063 bleibt Plan 0110 überlassen (ADR 0070).
 5. **Eigenes Feld statt Ableitung:** Ob das Entdecken einen Anbieter aufnahm, liest `adoptedOn` heute an `auto` seiner ersten Terminseite ab. Das ist schon einmal falsch: `aqua-gym-duesseldorf` kam von Hand in den Katalog, hatte nur eine Info-Seite, und die Pflege hängte am 1.1.2027 die erste Terminseite an. Er gälte als selbst aufgenommen und bekäme keine Termine aus Sammelkalendern mehr, und so ginge es jedem Anbieter, dem die Pflege die erste Terminseite findet. Der Eintrag bekommt deshalb ein eigenes, optionales Feld `adopted: <Datum>`, das nur das Entdecken schreibt; `catalogDiff` (G2) verlangt es bei neuen Einträgen, `adoptedOn` liest es. Auf `main` trägt es heute niemand, denn aufgenommen hat das Entdecken zuletzt am 12.10.2026, vor dieser Regel. Test: Anbieter von Hand mit `auto` an der ersten Terminseite bekommt weiter Kandidaten.
 
-**B – Messen, zusammen mit Plan 0110, Stufe 3 (dort M5).** Die Erkundung ändert sich dort grundlegend, und was D5 noch verlangt, misst genau sie. Vorher gemessen, wäre alles zu wiederholen. Ablauf, Grenzen des Laufs und die Fortsetzung eines unvollständigen Laufs stehen bei M5.
+**B – Messen, zusammen mit Plan 0110, Stufe 3 (dort M5).** Die Erkundung ändert sich dort grundlegend, und was D5 noch verlangt, misst genau sie. Vorher gemessen, wäre alles zu wiederholen. Ablauf und Grenzen stehen bei M5.
 
 | D5 | Stand | was noch kommt |
 |---|---|---|
 | 1, erfundene Fälle | bestanden | nichts; der Anbieter-Richter ändert sich nicht |
 | 1, echte Adressen | nicht bestanden, siehe unten | alle 58 noch einmal, mit dem Lotsen |
-| 2, Suche und Bewerten | entschieden: Opus `high`, Lesen `low` | ein voller Lauf |
+| 2, Suche und Bewerten | entschieden: Opus `high`, Lesen `low` | der volle Lauf ohne Lotsen läuft (Stand der Umsetzung), er ist der Maßstab für M5; dann M5 |
 | 3, Freigabe | nicht begonnen | der getrennte Prüfer, siehe unten |
-| 4, zwei Nachtläufe | nicht begonnen | mit den Aufnahmen dieses Laufs |
+| 4, zwei Nachtläufe | nicht begonnen | die ersten beiden nach dem Live-Lauf, vor dem Zeitplan (C) |
 
-*Freigabe (D5.3):* Der Prüfer beurteilt die **neuen** Anbieter, also alle Aufnahmen aus der Suche, die weder im Katalog stehen noch schon ein Urteil haben: die des Laufs aus M5 und die der beiden Evals davor (`low` und `high`, Beweis und Richter sind gleich), jeden Anbieter und jedes gezeigte Angebot einmal. Dazu 40 Verworfene. Die Grenze gilt nur für diese Gruppe: höchstens 5 % falsch, unter 40 keiner. Die 58 Adressen zählen allein für D5.1. Zusammengezählt verdeckten rund 40 schon bekannte Anbieter zwei falsche unter einem Dutzend neuen.
+*Freigabe (D5.3):* Der Prüfer beurteilt die **neuen** Anbieter, also alle Aufnahmen aus der Suche, die weder im Katalog stehen noch schon ein Urteil haben: die der beiden Läufe aus M5 und die der beiden Evals davor (`low` und `high`, Beweis und Richter sind gleich), jeden Anbieter und jedes gezeigte Angebot einmal. Dazu 40 Verworfene. Die Grenze gilt nur für diese Gruppe: höchstens 5 % falsch, unter 40 keiner. Die 58 Adressen zählen allein für D5.1. Zusammengezählt verdeckten rund 40 schon bekannte Anbieter zwei falsche unter einem Dutzend neuen.
 
-*Nur ein voller Lauf statt zwei:* D5.3 wollte zwei, damit genug zu beurteilen ist. Es gibt jetzt drei Läufe mit denselben Richtern, und bei wenigen neuen Anbietern gilt die strengere Grenze. Was ein einzelner Lauf übersieht, findet der nächste Monat.
+*Jede Stadt nur ein voller Lauf statt zwei:* D5.3 wollte zwei, damit genug zu beurteilen ist. Mit den beiden Evals davor sind es je Stadt drei Läufe mit denselben Richtern, und bei wenigen neuen Anbietern gilt die strengere Grenze. Was ein einzelner Lauf übersieht, findet der nächste Monat.
 
 *Die 58 Adressen bisher* (Suche übersprungen, Richter Opus `high`): Von 46 passenden Websites fehlten 7, etwa 15 %, erlaubt sind 10 %. Falsch aufgenommen wurde nichts, aber beide Adressen von `ebw-fuerth.de`, dem Dachverband und damit wichtigsten Fehlerfall, sind noch offen, weil der Geocoder ausfiel. Ohne sie ist D5.1 nicht bestanden.
 
@@ -478,8 +478,9 @@ Jede fehlende Website zählt, gleich aus welchem Grund. Hilft die Pause, fehlen 
 **C – Live, dann der Zeitplan.** Nach bestandener Messung:
 
 1. **Live-Lauf von Hand** für Nürnberg und Fürth, denn die Messung war trocken. Bleibt eine Region unvollständig, folgt der nächste Lauf, bis beide `entdeckt` tragen. Der getrennte Prüfer sieht die Aufnahmen an, die er aus B noch nicht kennt; über der Grenze werden die falschen zurückgenommen, und es geht nicht weiter, bis die Ursache behoben ist.
-2. **Cron** `30 8 1-7 * *` und `DISCOVER_BRAKES` auf das Doppelte des Gemessenen, mit `pnpm verify` und `pnpm e2e:local --affected`. Weil das Feld `entdeckt` da ist, sucht der Zeitplan erst im nächsten Monat. Plan 0050 geht damit in seinen Stufen S5 und S6 hier auf.
-3. **Impressum** als eigener Push (Plan 0104, E1): Dort steht „Einmal pro Woche sucht eine KI im Internet nach weiteren“ (`scripts/lib/share-pages.ts` samt Test), richtig ist „einmal im Monat“. Mit `pnpm e2e:local --affected --smoke` und `/browser-review`.
+2. **Zwei Nächte abwarten** (D5, Punkt 4): Die neuen Angebote stehen noch da, kein bestehendes hat seine ID verloren, und die erste Nacht liest keine Seite eines neuen Anbieters noch einmal ganz. Sonst werden die Aufnahmen einzeln zurückgenommen, jede ist ein eigener Commit.
+3. **Cron** `30 8 1-7 * *` und `DISCOVER_BRAKES` auf das Doppelte des Gemessenen, mit `pnpm verify` und `pnpm e2e:local --affected`. Weil das Feld `entdeckt` da ist, sucht der Zeitplan erst im nächsten Monat. Plan 0050 geht damit in seinen Stufen S5 und S6 hier auf.
+4. **Impressum** als eigener Push (Plan 0104, E1): Dort steht „Einmal pro Woche sucht eine KI im Internet nach weiteren“ (`scripts/lib/share-pages.ts` samt Test), richtig ist „einmal im Monat“. Mit `pnpm e2e:local --affected --smoke` und `/browser-review`.
 
 **Rückweg:** `ENTDECKEN_MODUS=trocken` hält den Zeitplan sofort an. Ein Revert lässt die neuen Felder (`entdeckt`, `gezaehlt`) als optional im Schema stehen, denn `DiscoverState` lehnt unbekannte Felder ab, und dann könnte auch der Nachtlauf den Zustand nicht lesen. Aufgenommene Anbieter bleiben; eine falsche Aufnahme ist ein eigener Commit und lässt sich einzeln zurücknehmen.
 
@@ -487,9 +488,9 @@ Jede fehlende Website zählt, gleich aus welchem Grund. Hilft die Pause, fehlen 
 
 ### Review „Weg nach `main`“ (2027-01-02) – Verdict: Überarbeiten, eingearbeitet
 
-- **Übernommen, Blocker:** Der Messlauf hätte die Grenzen für Zeit und Aufrufe gerissen und wäre ungültig gewesen. M5 in Plan 0110 nennt jetzt Startwerte und setzt einen unvollständigen Lauf fort.
+- **Übernommen, Blocker:** Der Messlauf hätte die Grenzen für Zeit und Aufrufe gerissen und wäre ungültig gewesen. M5 in Plan 0110 nennt jetzt Startwerte und gibt jeder Stadt einen eigenen Lauf.
 - **Übernommen, größere:** Prüfung des Bestands mit gleichen Eingaben statt gegen die letzte Nacht; Grenze der Freigabe nur auf die neuen Anbieter; die unbelegte Aussage zum zweiten Lauf; eine Zählregel für die 58 Adressen in beiden Plänen; ADR 0066 schon mit dem Code; erst Live-Lauf, dann Cron, also kein `entdeckt` von Hand; Prüfungen, Rückweg und Impressum in C; Beginn von Plan 0106.
-- **Übernommen, kleinere:** Übergabedatei benannt, Messskript gesichert, überholte Sätze in D4 und den Tests, D7 als eigener Name für die Pause nach 429, Pause im Bericht, ein Weg für die beiden Nachtläufe (M5), Verweise.
+- **Übernommen, kleinere:** Übergabedatei benannt, Messskript gesichert, überholte Sätze in D4 und den Tests, D7 als eigener Name für die Pause nach 429, Pause im Bericht, ein Weg für die beiden Nachtläufe (C), Verweise.
 - **Abgelehnt:** `modus=live` bis C im Workflow abzuweisen. Von selbst startet nichts, von Hand startet nur diese Session, und C beginnt gerade mit einem Live-Lauf.
 
 ## Etappe 4 – Übrige Handarbeit
