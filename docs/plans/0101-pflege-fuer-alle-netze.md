@@ -683,22 +683,24 @@ Abgelehnt:
 **Regel zu 2** (`separateRuns`, neues Modul `lib/course-runs.ts`, läuft vor `compose`): Betrachtet werden die Antworten verschiedener Teile zum selben bekannten Angebot.
 
 - Ein Kurs ist eine Antwort, wenn ihr Format `kurs` ist, zu ihren Zeilen genau eine eigene Detailseite gehört (`pageBeside`) und mindestens einer ihrer Termine dort oder in den Zeilen steht, einzeln oder in einem genannten Zeitraum. Eine Antwort, deren Zeilen alle auch ein anderes Angebot nennt, ist eine Verwechslung und zählt nicht.
-- Mitgezählt wird ein Angebot, das ein Teil schon selbst als neu erkannt hat, wenn Titel und Ort gleich sind, es eine andere Seite hat und seine Termine noch am bekannten hängen.
+- Mitgezählt wird ein Angebot, das ein Teil schon selbst als neu erkannt hat, wenn Ort und Titel gleich sind (ein Datum im Titel zählt nicht), es eine andere Seite hat und seine Termine noch am bekannten hängen.
 - Getrennt wird bei mindestens zwei verschiedenen Seiten, wenn einer der Kurse mehrere Termine hat oder das Ende unbekannt ist.
-- Das bekannte Angebot bleibt der Kurs mit seinem nächsten Termin ab heute, sonst der mit seinem Link, sonst der erste. Es gibt nur Tage ab, die ein anderer Kurs hat und seine eigene Seite nicht nennt. Ein dritter Kurs, dessen Seite heute fehlt, behält seine Termine dort.
-- Die übrigen werden neue Angebote mit eigenem Link, ohne ein altes `openEnd`. Bestätigt ihre Antwort nur den alten Stand, zählen die belegten Termine.
+- Das bekannte Angebot bleibt der Kurs mit seinem nächsten Termin ab heute, sonst der mit seinem Link, sonst der erste.
+- **Jeder Termin gehört genau einem Kurs,** verglichen mit Tag und Uhrzeit: dem, der ihn am deutlichsten nennt. Die eigenen Listenzeilen gehen vor der Kursseite, ein einzeln genannter Tag vor einem Zeitraum, und bei gleicher Deutlichkeit zählt, was die Antwort ausdrücklich nennt. Bei Gleichstand bleibt er am bekannten, ebenso ein Termin, den keiner belegt, etwa der eines dritten Kurses, dessen Seite heute fehlt.
+- Nennt eine Antwort nur den Beginn, bekommt der Kurs auch die bekannten Termine derselben Uhrzeit, die seine Seite einzeln nennt.
+- Die übrigen werden neue Angebote mit eigenem Link, ohne ein altes `openEnd` und ohne das ID-Erbe (`keepIds`).
 - Steht das bekannte Angebot unverändert da, bleibt es wörtlich.
 - Der Bericht nennt jede Trennung und jedes Angebot mit mehreren Kursseiten, das eines bleibt.
 
 **Regel zu 3** (`readAnswer`, `lib/answer.ts`): Nennt ein Teil zu einem bekannten Angebot keine gültige Zeile, gilt das als keine Antwort. Nötig ist dort keine, und was nach allen Teilen fehlt, klärt die Nachfrage. Wo eine Antwort nötig ist, bleibt es ein Fehler.
 
-**Regel im Build** (`withoutOtherRuns`, `lib/stable-ids.ts`): Ein laufender Kurs übernimmt vergangene Termine aus dem alten Stand nur, wenn sie heute kein anderer Durchgang desselben Kurses nennt.
+**Regel im Build** (`withoutNewRuns`, `lib/stable-ids.ts`): Ein laufender Kurs übernimmt vergangene Termine aus dem alten Stand nur, wenn sie heute kein neuer Durchgang desselben Kurses nennt, also keiner ohne Gegenstück im Vorstand, mit gleichem Ort und Titel (ohne Datum) und verträglichem Alter.
 
-**Verworfen:** das bekannte Angebot auf die belegten Termine kürzen (zweite Fassung). Nannte seine Seite nur einen Zeitraum oder fehlte die eines dritten Kurses, gingen Termine verloren. Und nur den ersten Termin mit den Listenzeilen vergleichen (erste Fassung): Bestätigte ein Teil bloß den alten Stand, stand der zweite Kurs doppelt da.
+**Verworfen:** nach Tagen statt Beginnzeiten trennen und jeden Zeitraum als Beleg nehmen (dritte Fassung). Ein Parallelkurs am selben Tag nahm dem bekannten Termine weg, und ein „Kursjahr“ auf beiden Seiten zeigte sie doppelt. Ebenso das bekannte Angebot auf die belegten Termine kürzen (zweite Fassung). Nannte seine Seite nur einen Zeitraum oder fehlte die eines dritten Kurses, gingen Termine verloren. Und nur den ersten Termin mit den Listenzeilen vergleichen (erste Fassung): Bestätigte ein Teil bloß den alten Stand, stand der zweite Kurs doppelt da.
 
-**Dateien:** `lib/course-runs.ts` (neu), `lib/compose.ts`, `lib/run-reading.ts`, `lib/answer.ts`, `lib/stable-ids.ts` samt Tests, `data/providers.yaml` (ein `hint`), ADR 0048 (Nachtrag), `docs/architecture.md`, `docs/ideas.md`. Kein neues Prompt, kein Schema, `INPUT_EPOCH` bleibt: Was heute richtig dasteht, liest niemand neu.
+**Dateien:** `lib/course-runs.ts` (neu), `lib/compose.ts`, `lib/run-reading.ts`, `lib/answer.ts`, `lib/stable-ids.ts`, `lib/similar.ts` samt Tests, `data/providers.yaml` (ein `hint`), ADR 0048 (Nachtrag), `docs/architecture.md`, `docs/ideas.md`. Kein neues Prompt, kein Schema, `INPUT_EPOCH` bleibt: Was heute richtig dasteht, liest niemand neu.
 
-**Tests:** je Regel einer in `compose.test.ts`, der Build in `stable-ids.test.ts`, die Nachfrage mit neuem Hinweis und die Leerangabe in `run-reading.test.ts`. Lokal genügt `pnpm verify`; E2E entfällt, denn die Oberfläche ändert sich nicht.
+**Tests:** je Regel einer in `compose.test.ts`; `course-runs.test.ts` spielt alle 400 Kombinationen aus dem, was zwei Kursseiten und zwei Antworten sagen können, gegen die Zusage durch, dass jeder bekannte Termin danach genau einmal dasteht; der Build in `stable-ids.test.ts`, die Nachfrage mit neuem Hinweis und die Leerangabe in `run-reading.test.ts`. Lokal genügt `pnpm verify`; E2E entfällt, denn die Oberfläche ändert sich nicht.
 
 **Wie oft?** Am 2.1.2027 nannten 13 von 686 Kursen mit Detailseiten mehrere Fundstellen, bei vier davon waren es zwei Durchgänge, alle in Kaiserswerth.
 
@@ -720,8 +722,9 @@ Abgelehnt:
 
 ### Review zu Nachtrag 7 (2027-01-02) – Verdict: Freigabe mit Änderungen
 
-Ein Plan-Review und zwei Architektur-Reviews, keiner mit Blocker. Die Änderung begann als Kleinänderung und wuchs erst durch die Befunde darüber hinaus, deshalb kam der Plan-Review nach dem ersten Code.
+Ein Plan-Review und drei Architektur-Reviews, keiner mit Blocker. Die Änderung begann als Kleinänderung und wuchs erst durch die Befunde darüber hinaus, deshalb kam der Plan-Review nach dem ersten Code.
 
-- **Übernommen, Major:** Termine gehen nicht mehr verloren oder doppelt ein (jeder gibt nur ab, was ein anderer belegt hat), unverändert Dastehendes bleibt wörtlich, ein dritter Kurs ohne Seite behält seine Termine, neu gemeldete Durchgänge zählen mit, Kurse mit nur gelesenem Beginn werden getrennt, Wochenregeln folgen ihrem ersten Tag, der Build hängt keinen vergangenen Termin des anderen Durchgangs an, die Abnahme nennt IDs und den Fall `unklar`.
+- **Übernommen, Major:** Termine gehen nicht mehr verloren oder doppelt ein (jeder Termin gehört genau einem Kurs), unverändert Dastehendes bleibt wörtlich, ein dritter Kurs ohne Seite behält seine Termine, neu gemeldete Durchgänge zählen mit, Kurse mit nur gelesenem Beginn werden getrennt, Wochenregeln folgen ihrem ersten Tag, der Build hängt keinen vergangenen Termin des anderen Durchgangs an, die Abnahme nennt IDs und den Fall `unklar`.
+- **Übernommen aus dem dritten Architektur-Review, Major:** Uhrzeit statt nur Tag, Unbelegtes bleibt am bekannten, ein Zeitraum zählt schwächer als ein genannter Tag, und bleibt von einer Antwort kein Termin, gilt der gekürzte alte Stand. Minor: der Build vergleicht nur mit neuen Durchgängen, Daten im Titel zählen nicht, das ID-Erbe bleibt am bekannten.
 - **Übernommen, Minor:** Zeile im Bericht, Zeiträume, doppelt gemeldete Durchgänge, Statuszeile und Nachtrag in ADR 0048, Rest in `docs/ideas.md`, Kommentar im Mitschnitt.
 - **Abgelehnt:** die ID auch bei gleichzeitig geändertem Titel beim Kurs mit dem nächsten Termin zu halten. Dann gilt ADR 0031: Sie folgt der Kursnummer im Link, den das Angebot bisher zeigte. Und ein Browser-Test für spätes Weiterleiten im Mitschnitt: Beide Wege verhalten sich dort gleich, der Kommentar sagt es jetzt.

@@ -266,9 +266,30 @@ describe("assignIds – Kurse", () => {
     const late = draft({ ...kurs, sessions: winter });
     const both = runs(draft({ ...kurs, sessions: autumn }), late);
     expect([both.get(false), both.get(true)]).toEqual([startsOf(autumn), startsOf(winter)]);
+    // Auch wenn die Titel nur den Beginn verschieden nennen
+    const dated = [
+      draft({ ...kurs, title: "PEKiP, ab 05.10.26", sessions: autumn }),
+      { ...late, title: "PEKiP, ab 11.01.27" },
+    ];
+    expect(runs(...dated).get(true)).toEqual(startsOf(winter));
     // Ein anderer Kurs mit gleichem Beginn ändert nichts: Der laufende behält seinen
     const other = draft({ ...kurs, title: "Babymassage", sessions: autumn });
-    expect(runs(other, late).get(true)).toEqual(startsOf(at(["2026-10-05", "2027-01-11", "2027-01-18"])));
+    const all = startsOf(at(["2026-10-05", "2027-01-11", "2027-01-18"]));
+    expect(runs(other, late).get(true)).toEqual(all);
+    // Ebenso eine Gruppe für ein anderes Alter
+    const [young, older] = [
+      { minMonths: 3, maxMonths: 6 },
+      { minMonths: 6, maxMonths: 12 },
+    ];
+    expect(runs(draft({ ...kurs, age: older, sessions: autumn }), { ...late, age: young }).get(true)).toEqual(all);
+  });
+
+  it("ein Kurs, der schon im Vorstand stand, ist kein neuer Durchgang: Der laufende behält seine Termine", () => {
+    const [mine, twin] = [at(["2026-10-05", "2026-10-19"]), at(["2026-10-05", "2026-10-26"])];
+    const previous = prev([old("aaaaaaaa", { ...kurs, sessions: mine }), old("bbbbbbbb", { ...kurs, sessions: twin })]);
+    const drafts = [draft({ ...kurs, sessions: mine.slice(1) }), draft({ ...kurs, sessions: twin })];
+    const sessions = run(drafts, previous, from).offers.find((o) => o.id === "aaaaaaaa")?.sessions;
+    expect(sessions).toEqual(mine);
   });
 
   it("rücken durch eine Pause alle übrigen Termine nach, bleibt es derselbe Kurs (Plan 0072, E4)", () => {

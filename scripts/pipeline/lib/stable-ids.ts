@@ -17,7 +17,7 @@ import type { MergedProvider } from "../../../src/domain/found-venues.ts";
 import { offerKey, shortId } from "../../../src/domain/ids.ts";
 import type { Offer, OffersFile, Session } from "../../../src/domain/schema.ts";
 import { berlinDate, berlinKey } from "../../../src/domain/time.ts";
-import { compatibleAge, conflictingLabels, ratio, sameCoreTitle, similarTitle } from "./similar.ts";
+import { compatibleAge, conflictingLabels, ratio, sameCoreTitle, sameCourseTitle, similarTitle } from "./similar.ts";
 import { differentCourses, type Linked, sameCourse } from "./url.ts";
 import type { ReadOffer } from "./wording.ts";
 
@@ -232,11 +232,15 @@ export function withPastSessions(
   return merged.length > next.sessions.length ? merged : next.sessions;
 }
 
-/** Der alte Stand ohne Termine, die heute ein anderer Durchgang desselben Kurses nennt: Er stand mit ihm in einem Angebot */
-function withoutOtherRuns<T extends Comparable>(old: T, next: Draft, drafts: readonly Draft[]): T {
+/** Der alte Stand ohne Termine, die heute ein neuer Durchgang desselben Kurses nennt: Er stand mit ihm in einem Angebot */
+function withoutNewRuns<T extends Comparable>(old: T, next: Draft, unmatched: readonly Draft[]): T {
   const isRun = (d: Draft) =>
-    d !== next && d.providerId === next.providerId && d.venueId === next.venueId && sameCoreTitle(d.title, next.title);
-  const starts = new Set(drafts.filter(isRun).flatMap((d) => d.sessions.map(minuteOf)));
+    d.format === "kurs" &&
+    d.providerId === next.providerId &&
+    d.venueId === next.venueId &&
+    compatibleAge(d.age, next.age) &&
+    sameCourseTitle(d.title, next.title);
+  const starts = new Set(unmatched.filter(isRun).flatMap((d) => d.sessions.map(minuteOf)));
   return starts.size > 0 ? { ...old, sessions: old.sessions.filter((s) => !starts.has(minuteOf(s))) } : old;
 }
 
@@ -787,6 +791,7 @@ export function assignIds(input: {
   const sources: number[] = [];
   const counts = [0, 0, 0, 0, 0, 0];
   const fresh: number[] = [];
+  const unmatched = D.flatMap(({ offer }, di) => (partnerOfDraft.has(di) || partnerOfDraftR.has(di) ? [] : [offer]));
   D.forEach(({ offer: d }, di) => {
     const ri = partnerOfDraftR.get(di);
     if (ri !== undefined) {
@@ -807,7 +812,7 @@ export function assignIds(input: {
     const p = at(P, pi);
     const stage = stageOf.get(di) ?? 0;
     counts[stage] = (counts[stage] ?? 0) + 1;
-    const sessions = withPastSessions(withoutOtherRuns(p.offer, d, input.drafts), d, from, drafts[di]?.except);
+    const sessions = withPastSessions(withoutNewRuns(p.offer, d, unmatched), d, from, drafts[di]?.except);
     if (sessions.length > d.sessions.length)
       notes.push(`${p.id}: Kurs fortgeschrieben (${sessions.length - d.sessions.length} vergangene Termine)`);
     if (stage === 3)

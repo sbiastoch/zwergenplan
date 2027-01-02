@@ -195,6 +195,12 @@ export function sameCoreTitle(a: string, b: string): boolean {
   return !conflictingLabels(a, b);
 }
 
+/** Durchgänge eines Kurses? Ihre Titel nennen oft nur den Beginn verschieden („…, ab 14.01.27“ und „…, ab 04.03.27“) */
+export function sameCourseTitle(a: string, b: string): boolean {
+  const undated = (t: string) => t.replace(/(?<![\d.])\d{1,2}\.\d{1,2}\.(?:\d{4}|\d{2})?(?!\d)/g, " ");
+  return sameCoreTitle(undated(a), undated(b));
+}
+
 /**
  * Verträgliches Alter: eine Seite ohne Angabe, oder ein Bereich liegt ganz im anderen (`0–12` / `7–10`). Überlappen
  * reicht nicht: `9–15` / `12–36` sind Parallelgruppen (Plan 0038, Review M2).
