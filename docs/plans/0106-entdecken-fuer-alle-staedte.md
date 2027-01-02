@@ -2,7 +2,7 @@
 
 Status: freigegeben
 
-Freigabe durch den Nutzer am 2027-01-01, mit allen vier Stufen. Umsetzen soll ihn auf seinen Wunsch (2027-01-02) eine eigene Session, auf dem Branch `claude/plan-0106-entdecken`. Nur sie bearbeitet seither diesen Plan.
+Freigabe durch den Nutzer am 2027-01-01, mit allen vier Stufen. Am 2027-01-02 sollte ihn zunächst eine eigene Session umsetzen. Am selben Tag hat der Nutzer entschieden, dass alle Arbeit an der Datenpipeline in der anderen Session zusammenläuft. Die eigene Session hat nur den Plan mit dem Code abgeglichen (Branch `claude/plan-0106-entdecken`); Code gibt es noch nicht, und der zweite Trockenlauf für Fürth ist nicht gestartet.
 
 Code und Läufe für `vgn` beginnen, sobald Plan 0098, Etappe 3 auf `main` ist, seine Messungen durch sind und die Pflege für `vgn` aus Plan 0101 und 0104 fertig ist. Zuerst kommt dann der zweite Trockenlauf für Fürth (Plan 0101, Nachtrag 2), noch ohne Code aus diesem Plan. Was der Abgleich mit dem Code ergab, steht unter „Abgleich mit dem Code“ und geht dem Text davor vor.
 
@@ -212,7 +212,7 @@ Die letzte Fassung hatte nach drei Reviews niemand mehr unabhängig gelesen. Ver
 - **A9, Import:** Als passend beurteilt und mit ihrem Host nicht im Katalog sind heute 23 Adressen in `evals/discover-urteile.json`. Einige gehören zu Anbietern, die unter einem anderen Host schon drinstehen. Das sortieren Vorfilter und Anbieter-Richter aus. „Der erste scharfe Lauf“ braucht kein Merkmal: Wer entschieden ist, steht danach im Katalog, unter `zurueckgestellt` oder `klaerfaelle`.
 - **A10, `entdeckt` für `vgn`:** Den Cron für `vgn` schaltet Plan 0098 ein und trägt den Tag dieses Commits ein. Geschieht das im Januar, sucht der erste Monatslauf dort erst im Februar. Stufe 2 trägt deshalb nur bei `vrr`, `oldenburg` und `potsdam` den Vormonat ein. Ob `vgn` vorher einen scharfen Start von Hand bekommt, richtet sich nach dem Ergebnis von D5.
 - **A11, Dateien:** In Stufe 1 fehlen `lib/klaerfall.ts`, `lib/discover-month.ts` und `scripts/lib/discover-workflow.test.ts`.
-- **A12, Plan 0110 kommt dazwischen (Nachricht seiner Session, 2027-01-02, Plan noch in Prüfung):** Ein Modell soll künftig wählen, welche Links einer Website gelesen werden. Seine Stufe 3 baut dafür im Entdecken die Erkundung (`exploreSite`) und die Reihenfolge fürs Bewerten um. Was hier dieselben Stellen ändert, folgt erst danach: „Seite ohne Inhalt“ und die Suche nach der Anschrift aus E2 sowie in E3 der Weg der Träger durch die Prüfung. Die Quellen aus E1 (`wiedervorlage`, Import) und der Zeitplan liegen davor und ändern in `io/discover.ts` nur das Sammeln der Kandidaten. Ob sie vorgezogen werden, ist mit der Session zu Plan 0110 abzustimmen. Der zweite Trockenlauf für Fürth läuft vor beiden Plänen.
+- **A12, Plan 0110 kommt dazwischen (Nachricht seiner Session, 2027-01-02, Plan noch in Prüfung):** Ein Modell soll künftig wählen, welche Links einer Website gelesen werden. Seine Stufe 3 baut dafür im Entdecken die Erkundung (`exploreSite`) und die Reihenfolge fürs Bewerten um. Was hier dieselben Stellen ändert, folgt erst danach: „Seite ohne Inhalt“ und die Suche nach der Anschrift aus E2 sowie in E3 der Weg der Träger durch die Prüfung. Die Quellen aus E1 (`wiedervorlage`, Import) und der Zeitplan liegen davor und ändern in `io/discover.ts` nur das Sammeln der Kandidaten. Vorschlag: sie vorziehen, damit die übrigen Städte nicht auf Plan 0110 warten. Entschieden ist das nicht. Der zweite Trockenlauf für Fürth läuft vor beiden Plänen.
 
 **Bestätigt:**
 
