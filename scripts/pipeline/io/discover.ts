@@ -359,11 +359,18 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
    * Bremse, Zeitbudget, Anteil der Region, Abbruch: vor jedem Modellschritt geprüft (E8); `own` sind Aufrufe eines
    * laufenden Beweises
    */
+  /** endet mit der Region oder dem Lauf: Danach lohnt keine Pause nach HTTP 429 mehr */
+  let pausing = new AbortController();
   const halted = (own: readonly CallRecord[] = []): boolean => {
-    if (abort || broken) return true;
+    if (abort || broken) {
+      pausing.abort();
+      return true;
+    }
     brake ??= totalBrakeHit([...calls, ...own], o.brakes);
     if (!brake && elapsedMin() >= o.budgetMin) budgetHit = true;
-    return brake !== undefined || budgetHit || elapsedMin() >= regionEnd;
+    const isOver = brake !== undefined || budgetHit || elapsedMin() >= regionEnd;
+    if (isOver) pausing.abort();
+    return isOver;
   };
   const stop = (a: "auth" | "limit") => {
     abort ??= a;
@@ -458,6 +465,7 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
     regionEnd = elapsedMin() + (o.budgetMin - elapsedMin()) / (order.length - i);
     // Auch die Abrufe: Ein Host mit großem `Crawl-delay` wartete sonst in die Zeit der nächsten Region hinein (ADR 0063)
     setHttpDeadline(httpTimeIn((regionEnd - elapsedMin()) * 60_000));
+    pausing = new AbortController();
     const regionName = REGIONS[region].name;
     const callsBefore = calls.length;
     let state = readDiscoverState(o.dataDir, region);
@@ -787,7 +795,15 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
       const wait = pauses.ahead(find.url, (Math.min(regionEnd, o.budgetMin) - elapsedMin()) * 60_000);
       if (!wait) return modelSlot(() => judge(find, pages));
       log(`  … ${find.name} (${find.url}): HTTP 429, wartet vor dem Beweis`);
-      paused.add(guarded(find, () => wait(controller.signal).then(() => modelSlot(() => judge(find, pages)))));
+      const { signal } = pausing;
+      paused.add(
+        guarded(find, async () => {
+          await wait(AbortSignal.any([controller.signal, signal])).catch((e: unknown) => {
+            if (!signal.aborted) throw e;
+          });
+          await modelSlot(() => judge(find, pages));
+        }),
+      );
     };
     /** Ein Fehler beendet nur diesen Kandidaten (Plan 0098, D1); nach einem Abbruch sagt er nichts über ihn */
     const guarded = (find: Find, work: () => Promise<void>): Promise<void> =>
@@ -972,6 +988,8 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
         if (!read) throw new Error(`Rohdatei des Beweises fehlt: ${entry.id}`);
         const now = o.now?.() ?? toBerlinIso(new Date());
         const proven = entry;
+        // Eine Seite blieb ungelesen: Lag es am zweiten 429, zählt es nicht gegen den Anbieter
+        const openCause = (cause: KlaerfallArt) => (cause === "lauf" ? cause : proofCause(proven));
         /** Urteile gegen den Katalog von jetzt; ohne Ergebnis ist der Kandidat schon erledigt */
         const judgeNow = async () => {
           const judged = await judgeEntry({
@@ -991,14 +1009,14 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
           if (judged.kind === "abort") return stop(judged.abort);
           if (controller.signal.aborted) return;
           if (judged.kind === "nein") {
-            if (judged.klaer) klaer(find, judged.grund, judged.klaer, "beweis", orte);
+            if (judged.klaer) klaer(find, judged.grund, openCause(judged.klaer), "beweis", orte);
             else reject(find, judged.grund, "beweis", orte);
             return;
           }
           const shown = proveYield(judged.offers, proven.id, fetched.text, now);
           if (shown.ok) return { ...judged, shown };
           // Eine gestörte oder wartende Seite könnte den Ertrag noch bringen
-          if (judged.open) klaer(find, shown.grund, judged.open, "beweis", orte);
+          if (judged.open) klaer(find, shown.grund, openCause(judged.open), "beweis", orte);
           else reject(find, shown.grund, "beweis", orte);
           return;
         };
@@ -1124,7 +1142,11 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
       }
       const find = waiting[next++];
       if (!find) break;
-      const p: Promise<void> = guarded(find, () => check(find)).finally(() => running.delete(p));
+      const p: Promise<void> = guarded(find, () => check(find)).finally(() => {
+        running.delete(p);
+        // Riss gerade eine Bremse, endet damit auch jede Pause
+        halted();
+      });
       running.add(p);
     }
     await Promise.all(running);

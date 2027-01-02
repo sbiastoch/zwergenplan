@@ -404,9 +404,10 @@ Neues ADR (Aufnahme von Anbietern ohne Mensch; ändert ADR 0033 und ADR 0051, Pu
 **Regel.** 429 heißt „zu viele Anfragen in kurzer Zeit“ (RFC 6585), `Retry-After` sagt, wann es weitergeht. Das Entdecken wartet deshalb einmal und holt danach nur, was der Beweis braucht.
 
 - **Erkennen:** `fetchBytes` reicht bei 429 `Retry-After` durch (Sekunden oder Datum; Unlesbares zählt nicht). `CrawlFetch` trägt dafür ein eigenes Feld, auch bei 429 im Browser, dort ohne Wert. 429 auf die robots.txt und fünf Fehler hintereinander lösen keine Pause aus (ADR 0060, Punkt 4).
-- **Warten:** Die Erkundung endet sofort wie bisher. Ist die Fund-Seite gelesen, wartet der Kandidat vor dem Bewerten bis 15 Minuten nach dem 429, oder länger, wenn `Retry-After` das sagt. Er gibt seinen Platz unter den Erkundungen frei. Verlangt der Server mehr als 30 Minuten oder blieben danach keine 15 Minuten der Region, wartet niemand, und es gilt der bisherige Weg (Klärfall am Lauf samt Lesefortschritt). Ein Abbruch des Laufs beendet das Warten.
+- **Warten:** Die Erkundung endet sofort wie bisher. Ist die Fund-Seite gelesen, wartet der Kandidat vor dem Bewerten bis 15 Minuten nach dem 429, oder länger, wenn `Retry-After` das sagt. Er gibt seinen Platz unter den Erkundungen frei. Verlangt der Server mehr als 30 Minuten oder blieben danach keine 15 Minuten der Region, wartet niemand, und es gilt der bisherige Weg (Klärfall am Lauf). Ein Abbruch des Laufs beendet das Warten.
 - **Freigeben:** nur für den Beweis. Für Erkundungen bleibt der Host bis zum Ende des Laufs beendet, sonst löste der nächste Kandidat derselben Website das zweite 429 aus. Zwischen zwei Anfragen liegen dann mindestens 10 s, auch wenn die robots.txt weniger verlangt, mit und ohne `www.` zusammen gezählt.
 - **Ein zweites 429 schließt den Host endgültig,** auch für weitere Terminseiten, Folge- und Kursseiten. Der Kandidat wird ein Klärfall am Lauf und zählt nicht gegen den Anbieter. Warten zwei Kandidaten, öffnet der zweite ihn nicht wieder.
+- **Grenze:** Gewartet wird nur auf den Host der Fund-Adresse. Wehrt sich eine Buchungsplattform mit den Terminseiten, gilt der bisherige Weg.
 - Die Pflege ändert sich nicht; ihre Anbieter stehen schon im Katalog.
 
 **Nicht hier:** `vhs-sl-fuerth.de` scheitert an der Notiz über weggelassene Orte (länger als 200 Zeichen). Das löst Plan 0106, E2, samt der Frage, welche Orte „außerhalb“ sind.
@@ -418,6 +419,8 @@ Neues ADR (Aufnahme von Anbietern ohne Mensch; ändert ADR 0033 und ADR 0051, Pu
 **Messung:** die vier Websites mit ausgeblendeten Katalogeinträgen (`NUR=… urls-messung.ts`, das nicht committete Skript aus D5.1). Scheitert eine nach der Pause wieder an 429, zählt sie als übersehen. Dann `pnpm verify` und `/arch-review`.
 
 **Review (2027-01-02, plan-reviewer):** ein Blocker, sechs größere, sechs kleinere Punkte. Der Blocker betraf eine kürzere Notiz zu weggelassenen Orten, die Kurse im Gebiet verschluckt hätte; der Teil ist gestrichen. Alle übrigen sind oben eingearbeitet.
+
+**Architektur-Review:** kein Blocker, drei größere und fünf kleinere Punkte, alle eingearbeitet. Ein 429 zählt jetzt auch dann nicht gegen den Anbieter, wenn nur eine von mehreren Terminseiten scheitert, und es schließt den Host auch beim Blättern per Knopf.
 
 ### Review Etappe 3 (2026-12-31) – Verdict: Überarbeiten, eingearbeitet
 

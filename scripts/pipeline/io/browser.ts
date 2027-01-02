@@ -73,6 +73,8 @@ export interface BrowserSession {
 /** Ersetzbar nur für Tests (Plan 0063, Test 21; Plan 0103, E9): Einen lokalen Server lehnt `http.ts` ab */
 interface BrowserDeps {
   launch: () => Promise<Pick<Browser, "newContext" | "close">>;
+  /** Startoptionen von Chromium, wenn `launch` fehlt */
+  args: string[];
   /** Platz beim Taktgeber */
   slot: typeof withHostSlot;
   /** Adresse nach allen Weiterleitungen, jede Station geprüft */
@@ -138,6 +140,7 @@ async function watchRequests(
   // Was vor dem Beobachten begann, gehört zum Laden der Seite und zu keinem Klick
   context.on("requestfinished", async (r) => {
     const status = (await r.response().catch(() => null))?.status() ?? 0;
+    noteStatus(r.url(), status);
     const entry = byRequest.get(r);
     if (!entry) return;
     if (status < 400) end(entry, "beantwortet");
@@ -235,7 +238,7 @@ function livePage(page: Page, requests: readonly SeenRequest[]): LivePage {
 const visibleText = (page: Page) => page.evaluate(() => document.body?.innerText ?? "");
 
 export function browserSession(deps: Partial<BrowserDeps> = {}): BrowserSession {
-  const launch = deps.launch ?? (() => chromium.launch());
+  const launch = deps.launch ?? (() => chromium.launch({ args: deps.args ?? [] }));
   const slot = deps.slot ?? withHostSlot;
   const resolve = deps.resolve ?? resolveFirst;
   const check = deps.check ?? checkPageUrl;

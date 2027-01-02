@@ -9,7 +9,7 @@ import { programmeText } from "../lib/fetch.ts";
 import { planFetch } from "../lib/select.ts";
 import { browserSession } from "./browser.ts";
 import { fetchInputs } from "./fetch-inputs.ts";
-import { RobotsError } from "./http.ts";
+import { isHostShut, RobotsError, resumeHost } from "./http.ts";
 import { startRecording, stopRecording } from "./recording.ts";
 
 /**
@@ -108,6 +108,10 @@ const SITE: Record<string, string> = {
   "/fehler-sofort": page(
     LIST + PAGER,
     `$("#vor").onclick = () => get("/api/kurse?seite=500").catch(() => (list.innerHTML = "<li>Fehler beim Laden</li>"));`,
+  ),
+  "/zu-viele": page(
+    LIST + PAGER,
+    `$("#vor").onclick = () => get("/api/zu-viele").catch(() => (list.innerHTML = "<li>Fehler beim Laden</li>"));`,
   ),
   "/sperrseite": page(
     LIST + PAGER,
@@ -237,6 +241,7 @@ const answer = (req: IncomingMessage): { status?: number; body: string; delayMs?
     };
   if (url.pathname === "/api/skript")
     return { type: "text/javascript", body: `zeige(${JSON.stringify(course(n))})`, delayMs: 3000 };
+  if (url.pathname === "/api/zu-viele") return { status: 429, body: "Zu viele Anfragen" };
   if (url.pathname === "/api/langsam") return { body: course(n || 1), delayMs: n ? 4000 : 700 };
   if (url.search === "?page=3" && url.pathname === "/fehlerseite")
     return { status: 404, body: page("<p>Nicht gefunden</p>", `get("/api/zaehler");`) };
@@ -252,7 +257,10 @@ const server = createServer((req, res) => {
   }, delayMs);
 });
 const slots: string[] = [];
+/** zeigt im Browser auf den Server: Interne Adressen gelten nie als Website (`isInternalHost`) */
+const SITE_HOST = "verein.example.org";
 const session = browserSession({
+  args: [`--host-resolver-rules=MAP ${SITE_HOST} 127.0.0.1`],
   resolve: async (url) => url,
   check: async (url) => {
     if (new URL(url).pathname.startsWith("/verboten")) throw new RobotsError("robots.txt sperrt /verboten", "gesperrt");
@@ -272,8 +280,8 @@ afterAll(async () => {
   await new Promise((done) => server.close(done));
 });
 
-const read = async (path: string) => {
-  const url = `${base}${path}`;
+const read = async (path: string, origin = base) => {
+  const url = `${origin}${path}`;
   const owner: Anbieter = {
     id: "verein",
     publicId: "vere1n00",
@@ -385,9 +393,16 @@ describe.concurrent("Listen hinter einem Knopf, mit Chromium (Plan 0103, E9)", (
     expect(banned.ended).toEqual([2, "gesperrt", "Seite 3 der Liste: robots.txt sperrt /verboten"]);
   });
 
+  it("429 auf einen Klick schließt den Host nach einer Pause (Plan 0098, D5.4)", async () => {
+    const site = base.replace("127.0.0.1", SITE_HOST);
+    resumeHost(site, 0);
+    expect((await read("/zu-viele", site)).ended).toEqual([1, "ohne-weg", "HTTP 429"]);
+    expect(isHostShut(site)).toBe(true);
+  });
+
   it("davor heißt jeder Fehler `ohne-weg`, auch bei einer Seite, die nicht mehr antwortet", async () => {
     const paths = ["/fehler-sofort", "/haengt", "/haengt-beim-laden"];
-    const [failed, stuck, loading] = await Promise.all(paths.map(read));
+    const [failed, stuck, loading] = await Promise.all(paths.map((path) => read(path)));
     expect(failed?.ended).toEqual([1, "ohne-weg", "HTTP 500"]);
     expect(stuck?.ended).toEqual([1, "ohne-weg", "Die Seite antwortet nicht mehr"]);
     expect(loading?.ended).toEqual([1, "ohne-weg", "Die Seite antwortet nicht mehr"]);

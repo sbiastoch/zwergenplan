@@ -42,7 +42,7 @@ import type { GeoOutcome, GeoResult } from "./geocode.ts";
 import { PAUSE_MS } from "./host-pause.ts";
 import { hostQueue } from "./host-queue.ts";
 import { resetHttp } from "./http.ts";
-import { crawlFetcher } from "./site-crawl.ts";
+import { crawlFetcher, PARALLEL_SITES } from "./site-crawl.ts";
 
 const fixtureCatalog: Provider[] = ProvidersFile.parse(
   parse(readFileSync(new URL("../../../tests/fixtures/providers.yaml", import.meta.url), "utf8")),
@@ -131,18 +131,19 @@ const assessOk = (name: string, address = "Kernstraße 3, 90429 Nürnberg") => (
   },
 });
 
-/** Abruf des Ertragsbeweises ohne Netz: jede Programmseite liefert einen Text mit Babybezug oder scheitert an `failure` */
+/** Abruf des Ertragsbeweises ohne Netz: jede Programmseite liefert einen Text mit Babybezug oder scheitert an `failure`, mit `failing` nur diese */
 const fakeFetchInputs = async (
   plan: FetchPlan,
   catalog: readonly Provider[],
   failure?: string,
+  failing?: string,
 ): Promise<FetchResult> => {
   const out: FetchResult = { providers: {}, texts: {}, adapters: {}, inputs: {} };
   for (const p of plan.providers) {
     const owner = catalog.find((c) => c.id === p.id);
     if (owner?.role !== "anbieter") continue;
     const outcomes: PageOutcome[] = p.pages.map((t) =>
-      failure === undefined
+      failure === undefined || (failing !== undefined && t.url !== failing)
         ? { url: t.url, art: "html", ok: true, text: "Krabbelgruppe mittwochs für Babys", ms: 1 }
         : { url: t.url, art: "html", ok: false, reason: failure, klasse: "voruebergehend", ms: 1 },
     );
@@ -2380,7 +2381,7 @@ describe("Tiefe: Seitenfinder, Ertrag je Seite, zweite Runde, Parallelität (Pla
 
     describe("Pause nach HTTP 429 (Plan 0098, D5.4)", () => {
       const OTHER = "https://maeusetreff.example.net/";
-      /** Die Website antwortet nach der Fund-Seite mit 429; `proof` ist die Antwort auf den Beweis */
+      /** Die Website antwortet nach der Fund-Seite mit 429 */
       function throttledSite(more: { retryAfterMs?: number; isRobots?: boolean } = {}) {
         const log: string[] = [];
         let now = 0;
@@ -2468,6 +2469,122 @@ describe("Tiefe: Seitenfinder, Ertrag je Seite, zweite Runde, Parallelität (Pla
         s.wake();
         await going;
         expect(stateOf(d).klaerfaelle).toMatchObject([{ anzahl: 0, grund: expect.stringContaining("HTTP 429") }]);
+      });
+
+      it("eine von zwei Terminseiten scheitert am zweiten 429, die andere bringt nichts Neues: Klärfall am Lauf", async () => {
+        const s = throttledSite();
+        const d = tempData();
+        const a = assessOk("Krabbelzwerge");
+        const programme = [SITE, KURSE].map((url) => ({ url, kind: "html", use: "termine" }));
+        const f: Fakes = {
+          ...one,
+          assess: { [SITE]: { ...a, eintrag: { ...a.eintrag, programme } } },
+          admit: () => ({ kind: "fremd", reason: "anderer Träger" }),
+          appeal: () => ({ kind: "fremd", reason: "anderer Träger" }),
+        };
+        const going = run(d, f, {
+          dryRun: false,
+          deps: {
+            ...deps(f),
+            ...s,
+            fetchInputs: (plan, catalog) => {
+              s.shut();
+              return fakeFetchInputs(plan, catalog, "HTTP 429", KURSE);
+            },
+          },
+        });
+        await until(() => s.log.length > 1);
+        s.wake();
+        await going;
+        expect(stateOf(d).klaerfaelle).toMatchObject([{ url: SITE, anzahl: 0 }]);
+      });
+
+      it("mehr Wartende als Plätze: Der nächste Kandidat kommt trotzdem dran", async () => {
+        const s = throttledSite();
+        const slow = Array.from({ length: PARALLEL_SITES + 1 }, (_, i) => `https://langsam${i}.example.net/`);
+        const f: Fakes = {
+          search: kandidaten(...slow.map((url, i) => ({ name: `Gruppe ${i}`, url })), {
+            name: "Mäusetreff",
+            url: OTHER,
+          }),
+        };
+        const assessed: string[] = [];
+        const going = run(tempData(), f, {
+          deps: {
+            ...deps(f),
+            ...s,
+            crawlFetch: (scope, o) => {
+              const first = crawlVia(async (url) => page(url, linking(`${new URL(url).origin}/kurse`)))(scope, o);
+              return async (url) =>
+                url.includes("langsam") && url.endsWith("/kurse")
+                  ? { ok: false, url, reason: "HTTP 429", endsHost: true, cost: 1, throttled: {} }
+                  : first(url);
+            },
+            assess: (find, ...rest) => {
+              assessed.push(find.url);
+              return deps(f).assess(find, ...rest);
+            },
+          },
+        });
+        await until(() => assessed.length > 0);
+        expect(assessed).toEqual([OTHER]);
+        expect(s.log.filter((l) => l.startsWith("wartet"))).toHaveLength(slow.length);
+        s.wake();
+        await going;
+        expect(assessed).toHaveLength(slow.length + 1);
+      });
+
+      it("nach der Pause erkundet kein späterer Kandidat den Host", async () => {
+        const s = throttledSite();
+        const second = `${SITE}verein`;
+        const f: Fakes = {
+          ...one,
+          search: kandidaten({ name: "Krabbelzwerge", url: SITE }, { name: "Verein", url: second }),
+        };
+        const ended: Array<string | undefined> = [];
+        const going = run(tempData(), f, {
+          concurrency: 1,
+          deps: {
+            ...deps(f),
+            ...s,
+            crawlFetch: (scope, o) => {
+              const fetchOne = s.crawlFetch(scope, o);
+              return async (url) => {
+                // Der zweite beginnt erst, wenn der erste fertig gewartet hat
+                if (url === second) await until(() => s.log.some((l) => l.startsWith("weiter")));
+                ended.push(url === second ? o.endedHosts.get("krabbelzwerge.example.net") : undefined);
+                return fetchOne(url);
+              };
+            },
+          },
+        });
+        await until(() => s.log.some((l) => l.startsWith("wartet")));
+        s.wake();
+        await going;
+        expect(s.log.filter((l) => l.startsWith("wartet"))).toHaveLength(1);
+        for (const why of ended.slice(-1)) expect(why ?? "HTTP 429").toBe("HTTP 429");
+      });
+
+      it("ist die Zeit der Region um, endet das Warten", async () => {
+        const w = watch();
+        const s = throttledSite();
+        const f: Fakes = {
+          search: kandidaten({ name: "Krabbelzwerge", url: SITE }, { name: "Mäusetreff", url: OTHER }),
+        };
+        const r = await run(tempData(), f, {
+          clock: w.clock,
+          deps: {
+            ...deps(f),
+            ...s,
+            assess: async (find) => {
+              await until(() => s.log.length > 1);
+              w.pass(100);
+              return { output: null, call: call("assess", find.url, "error"), abort: null };
+            },
+          },
+        });
+        expect(s.log).toEqual([`erkundet ${KURSE}`, "wartet 15"]);
+        expect(r.regions[0]?.unassessed?.map((x) => x.url)).toContain(SITE);
       });
 
       it.each([

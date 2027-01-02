@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { browserSession, checkLanding } from "./browser.ts";
-import { resetHttp, setCatalogHosts } from "./http.ts";
+import { isHostShut, resetHttp, resumeHost, setCatalogHosts } from "./http.ts";
 import { drive, manualClock } from "./manual-clock.ts";
 
 describe("checkLanding (Plan 0048, E8; Abweichung in S3)", () => {
@@ -49,6 +49,27 @@ describe("browserSession: Laden im Platz des Taktgebers (Plan 0063, E2, Test 21)
       session.render(url).catch((e: unknown) => e),
     );
     expect(r).toMatchObject({ message: "robots.txt nicht erreichbar (HTTP 503), die Seite auch nicht (HTTP 503)" });
+  });
+
+  it("429 im Browser schließt den Host nach der Pause (Plan 0098, D5.4)", async () => {
+    const url = "https://c.example/kurse";
+    vi.stubGlobal("fetch", async (u: string) => new Response("", { status: u.endsWith("/robots.txt") ? 404 : 200 }));
+    const page = {
+      goto: async () => ({ status: () => 429, headerValue: async () => "text/html" }),
+      url: () => url,
+      waitForLoadState: async () => undefined,
+      waitForTimeout: async () => undefined,
+      evaluate: async () => "Kurse",
+      content: async () => "",
+    };
+    const context = { newPage: async () => page, close: async () => undefined };
+    const session = browserSession({
+      // Cast: wie unten
+      launch: async () => ({ newContext: async () => context, close: async () => undefined }) as never,
+    });
+    resumeHost(url, 0);
+    await session.render(url);
+    expect(isHostShut(url)).toBe(true);
   });
 
   it("goto und content laufen innerhalb von slot, für das Ziel; der Kontext schließt danach", async () => {
