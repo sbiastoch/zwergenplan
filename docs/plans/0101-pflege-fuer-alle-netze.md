@@ -718,6 +718,12 @@ Abgelehnt:
 - Beckenboden (27-8801 bis 27-8805) und Erste Hilfe (27-1601 bis 27-1607) hat das Modell aussortiert, der Eltern-Kind-Treff und jede Beratung stehen einmal da. Hält das ID-Gate eines davon mit `unklar` fest, gilt das als bestanden: Dann geht es nach ADR 0067 von selbst.
 - Live holt es der nächste Nachtlauf nach, denn der geänderte `hint` lässt die Seite ganz neu lesen.
 
+**Ergebnis im Trockenlauf 53300034245** (2027-01-02, Stand `df979ad7`): 72 → 63 Angebote des Anbieters, Ampel grün.
+
+- Erfüllt: Alle vier Kurse sind getrennt und behalten die genannten IDs, und jeder zeigt jetzt seine sechs oder sieben Termine; vom Durchgang ab Mai stand bisher nur der Beginn da. Neu sind 27-2504 (`31k8bs1o`), 27-2205 (`2skjefyo`) und 27-2214 (`qnca3qle`). Den Durchgang 27-3305 bekam `s3lbjvjo`, das ihn schon mit einem einzelnen Termin führte. Alle zwölf Einträge zu Beckenboden und Erster Hilfe sind weg, sonst verlor kein Angebot seine ID, und kein Termin fehlt.
+- **Nicht ganz erfüllt:** Der Eltern-Kind-Treff steht als Reihe mit allen fünf Terminen da (`60twm4nd`), daneben aber noch drei alte Einzeltermine. `lnddmixz` und `qmt77154` hält das ID-Gate mit `unklar` (ADR 0067). `jc628rht` (27.1.) hat das Modell bestätigt, obwohl die Reihe den Termin auch nennt. So war es schon vorher, es fehlt nichts, und mit ihrem Tag verschwinden die Einträge. Deshalb bleibt es dabei.
+- Offen: dasselbe live, nach dem Nachtlauf am 3.1.2027.
+
 **Übrige Befunde der Nacht 53270638787** (alle vier Netze grün): „Kirche Kunterbunt“ in Großgründlach (`vatm54fv`) und der ökumenische Kindergottesdienst in Thon (`hlm26m9h`, `992o8bi4`) sind da, ebenso bei GVO Oldenburg zwei Kurse, die gesperrt gewesen waren (`vxyejfvs`, `qrku8twe`). Ein zweiter Blick des Richters (Nachtrag 4) war in keinem Netz nötig.
 
 ### Review zu Nachtrag 7 (2027-01-02) – Verdict: Freigabe mit Änderungen
