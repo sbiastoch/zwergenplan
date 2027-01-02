@@ -105,7 +105,7 @@
    "inputHash": "4b92f7752338f6a24e0c84cc8abc6227fba32e642ae09d8a618b31161f0cfd21",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:50:48+01:00",
+   "checkedAt": "2027-01-02T09:14:09+01:00",
    "changedAt": "2026-12-30T12:05:18+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",
@@ -253,7 +253,7 @@
    "inputHash": "473b6699c6ed80ba624b7cf006251c994fe29ce58a045b2ca0da0908abd769c2",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:50:48+01:00",
+   "checkedAt": "2027-01-02T09:14:09+01:00",
    "changedAt": "2026-12-30T12:05:18+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",
@@ -547,7 +547,7 @@
    "inputHash": "69d0ea0d87cdf84f90c14b36691da55bc03949d3fef4983a25f8c7ef58046060",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:50:48+01:00",
+   "checkedAt": "2027-01-02T09:14:09+01:00",
    "changedAt": "2027-01-01T06:19:52+01:00",
    "read": {
     "whole": "2027-01-01T06:19:52+01:00",
@@ -953,7 +953,7 @@
    "url": "https://www.sc-potsdam.de/wp-content/uploads/2025/08/Pinguin-Beitragsordnung-August-2025.pdf",
    "kind": "pdf",
    "since": "2026-12-31",
-   "used": "2027-01-01"
+   "used": "2027-01-02"
   }
  ],
  "pageSearch": {

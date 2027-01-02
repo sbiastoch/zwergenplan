@@ -171,7 +171,7 @@
    "inputHash": "830ebc1793ee24b729669d49d60badfafcb00b4db9a61a26f153c779520dffd5",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:50:48+01:00",
+   "checkedAt": "2027-01-02T09:14:09+01:00",
    "changedAt": "2027-01-01T03:01:09+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",
@@ -366,7 +366,7 @@
    "inputHash": "1bc7627a542153094b60692850a3216b161733b04a462648c2a3e25531d0d8d0",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:50:48+01:00",
+   "checkedAt": "2027-01-02T09:14:09+01:00",
    "changedAt": "2027-01-01T03:01:09+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",
@@ -443,7 +443,7 @@
    "url": "https://www.bornimer-sc.de/beitraege/",
    "kind": "html",
    "since": "2027-01-01",
-   "used": "2027-01-01"
+   "used": "2027-01-02"
   }
  ],
  "pageSearch": {
