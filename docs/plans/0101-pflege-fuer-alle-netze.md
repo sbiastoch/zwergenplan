@@ -676,7 +676,7 @@ Abgelehnt:
 
 1. **Die Nachfrage kannte den neuen Hinweis nicht.** Ein Teil darf ein bekanntes Angebot mit `weg` aussortieren, wenn der neue Hinweis es ausschließt. Danach fragt der Lauf auf Seiten in Teilen noch einmal nach allem, was fehlt, und `askAgain` gab `isExcerptNew` nicht weiter. Das Modell las dort nur „Dass ein bekanntes Angebot dazugehört, ist schon entschieden“ und holte es zurück.
 2. **Zwei Teile, ein Kürzel.** Stehen zwei Durchgänge in verschiedenen Teilen der Liste, hält jeder Teil seinen für das eine bekannte Angebot. `datesOfParts` legte die Termine zusammen; vom ersten Durchgang blieb nur der Beginn.
-3. **Eine Leerangabe verwarf die ganze Seite.** Im ersten Trockenlauf (53291968339) nannte Teil 1 Beckenboden und Erste Hilfe mit der Zeile „0“: Der neue Hinweis schließt sie aus, in diesem Teil stehen sie aber gar nicht. Die Prüfung der Antwort wies das ab, auch in der Wiederholung, und die Seite blieb ungelesen auf dem alten Stand.
+3. **Eine Leerangabe verwarf die ganze Seite.** Auch die Nachfrage geht bei einer so langen Liste in Teile, und jeder muss zu jedem offenen Angebot antworten, mit `weg`, wenn es dort nicht steht. Das Modell nannte für den Eltern-Kind-Treff und eine Stillberatung stattdessen die Zeile „0“, auch in der Wiederholung. Damit war die Antwort ungültig, und die Seite blieb ungelesen auf dem alten Stand (Trockenläufe 53291968339 und 53295976684). Der erste Versuch einer Korrektur (`63f16264`) hielt den Fehler für einen der ersten Lesung, wo keine Antwort nötig ist, und half deshalb nicht.
 
 **Regel zu 1:** `askAgain` (`lib/run-reading.ts`) gibt `isExcerptNew` an die Nachfrage weiter. Sie nennt dann den neuen Auszug, und ein `weg` gilt dort ohne Rückfrage, wie auf Seiten in einem Stück. Über die IDs urteilt danach das ID-Gate.
 
@@ -692,7 +692,7 @@ Abgelehnt:
 - Steht das bekannte Angebot unverändert da, bleibt es wörtlich.
 - Der Bericht nennt jede Trennung und jedes Angebot mit mehreren Kursseiten, das eines bleibt.
 
-**Regel zu 3** (`readAnswer`, `lib/answer.ts`): Nennt ein Teil zu einem bekannten Angebot keine gültige Zeile, gilt das als keine Antwort. Nötig ist dort keine, und was nach allen Teilen fehlt, klärt die Nachfrage. Wo eine Antwort nötig ist, bleibt es ein Fehler.
+**Regel zu 3** (`readAnswer`, `lib/answer.ts`): Sieht der Aufruf nur einen Teil der Seite, heißt „keine gültige Zeile“: Hier steht es nicht. In der Nachfrage zählt das als `weg` für diesen Teil, sonst als keine Antwort, und ein Eintrag unter `other` ohne Zeile entfällt. Findet kein Teil das Angebot, ist es weg, und über seine ID urteilt das ID-Gate. Auf einer Seite in einem Stück und bei einem neuen Angebot bleibt es ein Fehler.
 
 **Regel im Build** (`withoutNewRuns`, `lib/stable-ids.ts`): Ein laufender Kurs übernimmt vergangene Termine aus dem alten Stand nur, wenn sie heute kein neuer Durchgang desselben Kurses nennt, also keiner ohne Gegenstück im Vorstand, mit gleichem Ort und Titel (ohne Datum) und verträglichem Alter.
 

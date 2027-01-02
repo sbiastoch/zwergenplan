@@ -62,15 +62,27 @@ describe("readAnswer", () => {
     ]);
   });
 
-  it("ohne gültige Zeile ist es keine Antwort, ein Fehler nur, wo eine nötig ist", () => {
+  it("in einem Teil heißt „keine Zeile“: Hier steht es nicht", () => {
     const known = [
       { key: "K1", state: "gleich", lines: "1-2" },
       { key: "K2", state: "geaendert", lines: "0", changes: { price: null } },
     ];
-    expect([...answerOf({ ...EMPTY, known }).known.keys()]).toEqual([0]);
-    expect(errorsOf({ ...EMPTY, known }, { required: new Set([1]) })).toEqual([
+    const output = { ...EMPTY, known, other: [{ lines: "0", reason: "fremd" }] };
+    const required = new Set([1]);
+    expect([...answerOf(output, { isPart: true }).known.keys()]).toEqual([0]);
+    expect(answerOf(output, { isPart: true, required })).toMatchObject({
+      known: new Map([
+        [0, { state: "gleich" }],
+        [1, { state: "weg" }],
+      ]),
+      reasons: new Map(),
+    });
+    expect(errorsOf(output, { required })).toEqual([
       "K2 („Krabbeltreff“).lines: 0 ist kein Zeilenbereich",
+      "other.0.lines: 0 ist kein Zeilenbereich",
     ]);
+    // Ein neues Angebot steht immer irgendwo
+    expect(errorsOf({ ...EMPTY, events: [newOffer("PEKiP", "0")] }, { isPart: true })).toHaveLength(1);
   });
 
   it("eine leere Antwort ist gültig", () => {

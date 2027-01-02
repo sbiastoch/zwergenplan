@@ -876,6 +876,24 @@ describe("runReading: große Seite in Teilen", () => {
       expect(r.outcome).toMatchObject({ kind: "ok", events });
     });
 
+    it("geht auch die Nachfrage in Teile, darf jeder sagen, dass es bei ihm nicht steht, auch mit Zeile 0", async () => {
+      const third = rawEvent("Krabbeltreff");
+      const r3 = { ...known.reading, events: [...events, third], asked: new Set([0, 1, 2]) };
+      const silent = says([]);
+      const f = fake(
+        ...[silent, silent, silent, silent],
+        says([], [same("K1", "2-3"), same("K2", "0"), same("K3", "0")], [{ lines: "0", reason: "fremd" }]),
+        says([], [same("K1", "0"), same("K2", "7-8"), { key: "K3", state: "weg" }]),
+      );
+      const r = await read(f, { ...known, reading: r3 });
+      expect(f.seen.at(-1)?.user).toContain("Steht es nicht in diesem Teil, ist es hier `weg`");
+      expect(r.calls.slice(-2).map((c) => [c.part, c.result])).toEqual([
+        ["1/2", "ok"],
+        ["2/2", "ok"],
+      ]);
+      expect(r.outcome).toMatchObject({ kind: "ok", events, at: ["2-3", "7-8"] });
+    });
+
     it("was erst zusammen auffällt, macht die Lesung ungültig", async () => {
       const renamed = (key: string, lines: string, more = {}) =>
         says([], [{ key, state: "geaendert", lines, changes: { title: "Babykurs", ...more } }]);

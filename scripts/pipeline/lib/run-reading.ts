@@ -146,8 +146,13 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
     required: ReadonlySet<number>,
     before: PlacesBefore | undefined,
   ): Promise<Judged> => {
-    const { reading, rows } = question;
-    const shown = { numbers: new Set(rows.map((r) => r.n)), titles: reading.events.map((e) => e.title), required };
+    const { reading, rows, part } = question;
+    const shown = {
+      numbers: new Set(rows.map((r) => r.n)),
+      titles: reading.events.map((e) => e.title),
+      required,
+      isPart: part !== undefined,
+    };
     const read = readAnswer(output, shown);
     if (!read.ok) return { errors: read.errors, complaints: [], places: [], notes: [], dropped: [] };
     const answer = await settlePlaces(read.answer, reading, p.details ?? "", p.places);

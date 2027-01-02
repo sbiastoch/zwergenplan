@@ -88,6 +88,8 @@ export interface Shown {
   titles: readonly string[];
   /** Angebote, zu denen eine Antwort kommen muss (Index) */
   required: ReadonlySet<number>;
+  /** Der Aufruf zeigt nur einen Teil der Seite */
+  isPart?: boolean;
 }
 
 export type KnownReply =
@@ -156,6 +158,8 @@ export function readAnswer(
   if (!parsed.success) return { ok: false, errors: parsed.error.issues.map((i) => issueLine(i, output)) };
   const errors: string[] = [];
   const numbersOf = (text: string) => numbersIn(parseRanges(text) ?? []);
+  /** Oft nennt das Modell dafür die Zeile „0“ statt zu schweigen oder `weg` zu sagen */
+  const isElsewhere = (text: string) => shown.isPart === true && numbersOf(text).length === 0;
   const linesOf = (label: string, text: string): number[] => {
     const numbers = numbersOf(text);
     const missing = numbers.find((n) => !shown.numbers.has(n));
@@ -171,9 +175,9 @@ export function readAnswer(
     if (shown.titles[index] === undefined) errors.push(`known: ${reply.key} gibt es nicht`);
     else if (known.has(index)) errors.push(`${label} steht zweimal unter known`);
     else if (reply.state === "weg") known.set(index, { state: "weg" });
-    // Ohne Zeile steht es in diesem Teil nicht. Das ist keine Antwort, und wo keine nötig ist, auch kein Fehler
-    else if (numbersOf(reply.lines).length === 0 && !shown.required.has(index)) continue;
-    else {
+    else if (isElsewhere(reply.lines)) {
+      if (shown.required.has(index)) known.set(index, { state: "weg" });
+    } else {
       const changes = reply.state === "geaendert" ? reply.changes : {};
       const place = reply.state === "geaendert" ? reply.place : undefined;
       known.set(index, {
@@ -193,7 +197,9 @@ export function readAnswer(
     lines: linesOf(newLabel(i, fields.title), lines),
   }));
   const reasons = new Map(
-    parsed.data.other.flatMap(({ lines, reason }, i) => linesOf(`other.${i}`, lines).map((n) => [n, reason] as const)),
+    parsed.data.other.flatMap(({ lines, reason }, i) =>
+      isElsewhere(lines) ? [] : linesOf(`other.${i}`, lines).map((n) => [n, reason] as const),
+    ),
   );
   return errors.length > 0 ? { ok: false, errors } : { ok: true, answer: { known, events, reasons } };
 }
