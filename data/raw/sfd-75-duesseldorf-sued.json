@@ -104,35 +104,217 @@
       "end": "17:15",
       "from": "2027-01-06"
      }
+    },
+    {
+     "providerId": "sfd-75-duesseldorf-sued",
+     "venueId": "sfd-75-duesseldorf-sued",
+     "title": "Spiel und Bewegung (2,5–5 Jahre), Montag 16:00",
+     "summary": "Spiel- und Bewegungsgruppe für Kinder von 2,5 bis 5 Jahren in der Turnhalle Itterschule, geleitet von Paulina.",
+     "category": "bewegung",
+     "topics": [
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "10 € pro Monat (1. Kind), 6,50 € (2. Kind), 3. Kind kostenfrei",
+     "url": "https://www.sfd.de/vereinssport/turnen/",
+     "sourceUrl": "https://www.sfd.de/vereinssport/turnen/",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung beim Verein"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "16:00",
+      "end": "17:00",
+      "from": "2027-01-04"
+     }
     }
    ],
-   "inputHash": "868c720a0e2b81c154ec0b13acab8ba41912dcff8253e1b4533a50a55ba86a66",
+   "inputHash": "f0a1283e8bcb5b42a83b3b615325357b597ab6367081078b7ea30f06892e9b4e",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:22:44+01:00",
-   "changedAt": "2027-01-01T09:13:17+01:00",
+   "checkedAt": "2027-01-01T22:00:07+01:00",
+   "changedAt": "2027-01-01T19:47:27+01:00",
    "read": {
-    "whole": "2027-01-01T09:13:17+01:00",
+    "whole": "2027-01-01T22:00:07+01:00",
     "until": "2028-01-01",
-    "excerpt": "0f5efe7299586ae0",
+    "excerpt": "54b5db74e33ee458",
     "lines": "_Y6nIOwB7KFTgXMx9oAiP9SD2LjXQU8yLCxD1aUpRnuWNnRJaaso8wCBdEZJtbfkqs1TafKViH_8TiVtaghKGP8q-Uow_H0PhZbsrKip6UfHow_H0PtwP8auCP59n6x7B6yhPhlgM5Eo35htkt8S4xv1-OSimBSQrds7Iw6YPhlgM5wuECyhvhp0zlDNnRpvPhlgM513BXJdDNnRpvPhlgM5dsk60Vvhp0zlDNnRpvPhlgM5iWP4lR8Wo9C7PhlgM5MXLDI_ScETHNB02OrybhkDkHggr2IMB02OrysVxNqoUxMwbIXC4rtiB02OryntXILzPd9RT2B02OryWBXd8fCP59n6t4s8_LPhlgM5mBSQrdDIg6vkPhlgM5OdiTDmarOCV9PhlgM5hZbsrKwuECyhjkNbBdOW7ZK2B02OryYhWdWRB-ZocSbwI9MgsVxNqoPqGmR-OPp4Y-B02Ory8sOnpGB-ZocSbwI9MgWBXd8fW9j5WZ9zmKrLB02Oryip6UfHtwP8au33rSTdT4XMIFPhlgM5Rt0Q9fff36vQPhlgM5wuECyhp5hsKUrurI-uB02OryHTU25yrurI-uB02OryIK2kwbc9rxnArYmibzuT9Hv4o2uKn4PhlgM5r2Ds0JwLylI1PhlgM5dsk60V7dBEoODHUTujB02OryLMQ-DUDHUTujB02OryDZMbeNiC_vioPhlgM5sVxNqogxxNCBeGTwvsPhlgM5uT9Hv4iV5GKoPhlgM5WBXd8f1lp2Kej9olxpPhlgM5mTnKOTgp0YRd5_ELr3UY3a_bT9_esTAGBO_rp-2oDeJF_sPrDLigIWpPSX8XnSoq0WF1uNzp8yLCxD1aUpRn8yLCxD1aUpRnAJAK5vy-XP33aqKAguSi2JaC4cqKt68yLCxD1aUpRn8yLCxD1aUpRnVVlYkqy-XP33aqKAguXO8dFzNFUXuk8yLCxD1aUpRn8yLCxD1aUpRnRntWJiy-XP33aqKAguKD2yE23juxx17u7NtG50mYM-36XPWO7RZSer",
     "days": "20,30,37,50,57,68,75,82,87,94,110,120,127",
     "at": [
-     "30-33,132-139",
-     "30,34-36,132-139",
-     "37-40,132-139"
+     "30-33,132-135,138-139",
+     "30,34-36,132-135,138-139",
+     "37-40,132-135,138-139",
+     "20-23,132-135"
     ],
     "other": {
      "ab-3": "24-29,41-85",
-     "ohne-kind": "20-23,86-130",
-     "vorbei": "151-159",
-     "kein-kinderangebot": "7,142-150,160-168"
-    },
-    "doubts": 1
+     "ohne-kind": "86-130",
+     "kein-kinderangebot": "7,144-168"
+    }
    },
    "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  },
+  "seite:https://www.sfd.de/fit-mit-baby/": {
+   "events": [
+    {
+     "providerId": "sfd-75-duesseldorf-sued",
+     "venueId": "sfd-75-duesseldorf-sued-fitnesshalle-des-sfd-75-im-sportpark-niederheid",
+     "title": "Fit mit Baby (Mütter, Babys 8 Wochen bis 1 Jahr)",
+     "summary": "Bewegungs- und Fitnessprogramm für Mütter mit Babys, mit Beckenbodentraining und Übungen zur Rückbildung. Bei gutem Wetter draußen im Sportpark, sonst in der Halle. Einstieg jederzeit möglich.",
+     "category": "bewegung",
+     "topics": [
+      "fitness-mit-baby",
+      "rueckbildung",
+      "muetter"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "84 € pro Trimester; Nichtmitglieder zahlen zusätzlich 35 € Bearbeitungsgebühr je Trimester",
+     "url": "https://www.sfd.de/fit-mit-baby/",
+     "sourceUrl": "https://www.sfd.de/fit-mit-baby/",
+     "age": {
+      "minMonths": 1,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung schriftlich oder per E-Mail, Kursnummer 401 angeben"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "09:30",
+      "end": "11:00",
+      "from": "2027-01-07"
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    }
+   ],
+   "inputHash": "70914c24b63959bd37453c14f61f7fe2d31ed80080ebd6420a086c448356e0ac",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T22:00:07+01:00",
+   "changedAt": "2027-01-01T22:00:07+01:00",
+   "read": {
+    "whole": "2027-01-01T22:00:07+01:00",
+    "until": "2028-01-01",
+    "excerpt": "b074f77b94c163f5",
+    "lines": "6-FhA4wB7KFTFP_bbpAiP9SD964QD_8yLCxD1aUpRnXW3eEX1tI4ZWXW3eEXTktrZ6ttByF2tmL7Sz2qtKRkJyk9zGUoH5qVtSYpHqYpoGcgSU47eG0OikJDtfaQO84QqO57PnvxrQLwRF46xOq0LhjjJrhMhPlxAL88XAmodPv58iHv5FDkdKJmiiM_rXyKYhWbpG3OjYHelKwoww36XPWO7RZSer",
+    "at": [
+     "8-28,35"
+    ],
+    "other": {
+     "kein-kinderangebot": "7,29-34"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
+  },
+  "seite:https://www.sfd.de/vereinssport/freizeit-gesundheit/": {
+   "events": [
+    {
+     "providerId": "sfd-75-duesseldorf-sued",
+     "venueId": "sfd-75-duesseldorf-sued-th-niederheid",
+     "title": "Bambinis in Action (2–4 Jahre, mittwochs)",
+     "summary": "Bewegungsstunde für Kinder von 2 bis 4 Jahren in der Turnhalle Niederheid, Teil des Eltern-Kind-Turnens des Vereins SFD '75.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "1. Kind 30 €, 2. Kind 25 € (Nichtmitglieder: 35 € / 28 €)",
+     "url": "https://www.sfd.de/vereinssport/freizeit-gesundheit/",
+     "sourceUrl": "https://www.sfd.de/vereinssport/freizeit-gesundheit/",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 48
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung beim Verein, ein Elternteil muss Mitglied sein"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "16:00",
+      "end": "17:00",
+      "from": "2027-01-06"
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-01",
+      "since": "2027-01-01"
+     }
+    }
+   ],
+   "inputHash": "01d9b41291f4773b72eeb3351631c936cb176887c80d52f3a30348815fee39b0",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T22:00:07+01:00",
+   "changedAt": "2027-01-01T22:00:07+01:00",
+   "read": {
+    "whole": "2027-01-01T22:00:07+01:00",
+    "until": "2028-01-01",
+    "excerpt": "053f28e946bbfe0a",
+    "lines": "ufc_CwwB7KFT_WJ46OAiP9SDc8E7Bd8yLCxD1aUpRnZR6gAMPyiArE3cfRHGjIC0asDJuf_niH_8Ti-8lCkhbnJJmqXGUxv6BWp2R3TM3y_Nn6jWBIkZtmW19crnERsUvUcJqIgCxUnJT1R-MdnOe_OvPKepeO6_vGI5Qce-n4cfJRhamRVkP8fIZSlWXuuiwVltCLW-y-f6B6gN64uWyZQ2mm_Smhu_3rXyv_5eRKNNjqroCYB_p2kZtmW1e7u1irS3fA_SPnGbGtRB4ayRQyjs1s1usPWztwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CExORA6n6jWBIExORA6OXPgIus-mvW8LkbcLrn6jWBIzmmUq0OXPgIu_pz1dYLkbcLrK-enahXGUxv6K-enahOXPgIuuQ46PeLkbcLrgYPWaDzjieqynJT1R-K-enahOXPgIuuQ46PeLkbcLrryUc--zjieqy_pz1dYn6jWBI_pz1dYOXPgIueZlC3WLkbcLrMdnOe_zom5F0OXPgIuCLt-FoLkbcLri8wL4Azjieqyn6jWBIzom5F0OXPgIuuQ46PeLkbcLrS3fA_Szom5F0OXPgIuCLt-FoLkbcLrIImorSzjieqykOEGLxBWp2R3kOEGLxOXPgIuF-pHJILkbcLrFbsQJsak81E5uQ46PeMdnOe_L88397OXPgIuFdd_ZkLkbcLrM57wp5zjieqyOvPKepL88397OXPgIuzeQKKiLkbcLrEApd2iak81E5sUvUcJL88397OXPgIuzeQKKiLkbcLrPnGbGtuQ46PeOXPgIuCLt-FoLkbcLrZllKT9ak81E51usPWzuQ46PeOXPgIuCS3bMTLkbcLrb6etzpx7DZyw61YdIPF-pHJITM3y_NCLt-FoOXPgIuFdd_ZkLkbcLrJAbxy-ak81E5CS3bMTRB4ayRCS3bMTOXPgIu0ITo3hLkbcLrw1wY-Xak81E5lhZnLg0ITo3hn6jWBI0ITo3hOXPgIuuqCJPfLkbcLri243UUW-y-f6uqCJPfOXPgIuUsl3WULkbcLr8GfVQr-0UGIQS1Kn1jW-y-f6S1Kn1jOXPgIuyONWnuLkbcLrX2YlnsyONWnuW-y-f6evO5_POXPgIu93cyrmLkbcLrXStha4B6gN64XStha4OXPgIuX7eoqfhAtuWeJPiNXfwBaUy6u_UoOkLF6vHTeO6_vGLF6vHTOXPgIuwmDteSLkbcLrJMrOVokHvK8NX7eoqfkZtmW1X7eoqfOXPgIuKS1KtJLkbcLrcCp9-UzjieqyI5Qce-X7eoqfOXPgIuz10RJPLkbcLrpJINoMak81E5W-y-f6X7eoqfOXPgIuz10RJPLkbcLruWyZQ2X7eoqfOXPgIuz10RJPELmLwCJPiNXfwBaUy6u_UoOkkZtmW1X7eoqfOXPgIuKS1KtJLkbcLrbD-oSczjieqyQyjs1sX7eoqfOXPgIuKS1KtJLkbcLrNBiE9pzjieqywmDteSmm_SmhwmDteSOXPgIu3AC5RSDaBc0lNoVo2zRH8mqawiW4f9RNoQqxz10RJP9crnERz10RJPOXPgIu3AC5RSLkbcLrzyoQBwak81E5n4cfJRz10RJPOXPgIu3AC5RSLkbcLrUepeldak81E5qIgCxUz10RJPOXPgIuKS1KtJLkbcLru_3rXyz10RJPOXPgIu3AC5RSkD8LkIJPiNXfwBaUy6ZwHGKfKS1KtJsUvUcJh7CcYuOXPgIumP6M4aLkbcLrhamRVkh7CcYuOXPgIuHsWpXCLkbcLr1dyAK6lQAEGtv_5eRKKS1KtJOXPgIumP6M4aLkbcLrCVINO0ak81E5e7u1irKS1KtJOXPgIuHsWpXCe7u1irLkbcLroFc75uzjieqy3AC5RSP8fIZS3AC5RSOXPgIuHsWpXCLkbcLrL6TKDqak81E5lWXuui3AC5RSOXPgIuHsWpXCLkbcLrZlACJ4NNjqro3AC5RSOXPgIu5TdcptYzoe-W8ewYupzjieqyI5Qce-3AC5RSOXPgIuHsWpXCLkbcLr6NVqlRak81E5mP6M4aqIgCxU9yyrNzOXPgIu3uNc59CYB_p2mP6M4aOXPgIuEEBqJ0LkbcLrEcSI2XKVXKG5dfKKT7HsWpXCwVltCLHsWpXCOXPgIuGaoUbjLkbcLrbnGufXzjieqy5Tdcpth8tvJ0twP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CK-enahXGUxv6K-enahOXPgIuuQ46PeLkbcLrgYPWaDzjieqy_pz1dYkOEGLxtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CkOEGLxBWp2R3kOEGLxOXPgIuF-pHJILkbcLrFbsQJsak81E5uQ46PetwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CF-pHJITM3y_NCLt-FoOXPgIuFdd_ZkLkbcLrJAbxy-ak81E5CS3bMTlhZnLgtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CExORA6n6jWBIExORA6OXPgIus-mvW8LkbcLrn6jWBIzmmUq0OXPgIu_pz1dYLkbcLrK-enah_pz1dYn6jWBI_pz1dYOXPgIueZlC3WLkbcLrn6jWBIzom5F0OXPgIuuQ46PeLkbcLrkOEGLx0ITo3hn6jWBI0ITo3hOXPgIuuqCJPfLkbcLri243UUtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CX7eoqfkZtmW1X7eoqfOXPgIuKS1KtJLkbcLrcCp9-UzjieqywmDteSz10RJPtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2Cz10RJP9crnERz10RJPOXPgIu3AC5RSLkbcLrzyoQBwak81E5KS1KtJtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CuQ46PesUvUcJL88397OXPgIuzeQKKiLkbcLrF-pHJICS3bMTKS1KtJsUvUcJh7CcYuOXPgIumP6M4aLkbcLr3AC5RStwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2Cz10RJPqIgCxUz10RJPOXPgIuKS1KtJLkbcLrmP6M4aqIgCxU9yyrNzOXPgIu3uNc59HsWpXCtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CK-enahnJT1R-K-enahOXPgIuuQ46PeLkbcLrryUc--zjieqy_pz1dYkOEGLxtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2C_pz1dYMdnOe_zom5F0OXPgIuCLt-FoLkbcLri8wL4AzjieqykOEGLxuQ46PeMdnOe_L88397OXPgIuFdd_ZkLkbcLrM57wp5zjieqyF-pHJICS3bMTlhZnLgtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CuQ46PeOvPKepL88397OXPgIuzeQKKiLkbcLrEApd2iak81E5F-pHJICS3bMTtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CLF6vHTeO6_vGLF6vHTOXPgIuwmDteSLkbcLrJMrOVokHvK8NX7eoqftwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CX7eoqfI5Qce-X7eoqfOXPgIuz10RJPLkbcLrpJINoMak81E5wmDteS3AC5RSI5Qce-3AC5RSOXPgIuHsWpXCLkbcLr6NVqlRak81E5mP6M4atwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2Cz10RJPn4cfJRz10RJPOXPgIu3AC5RSLkbcLrUepeldak81E5KS1KtJtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CKS1KtJhamRVkh7CcYuOXPgIuHsWpXCLkbcLr1dyAK6lQAEGt3AC5RSmP6M4atwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2C3AC5RSP8fIZS3AC5RSOXPgIuHsWpXCLkbcLrL6TKDqak81E5mP6M4atwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2C3AC5RSlWXuui3AC5RSOXPgIuHsWpXCLkbcLrZlACJ4mP6M4atwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CHsWpXCwVltCLHsWpXCOXPgIuGaoUbjLkbcLrbnGufXzjieqy5Tdcpth8tvJ0twP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2Ci243UUW-y-f6uqCJPfOXPgIuUsl3WULkbcLr8GfVQr-0UGIQS1Kn1jW-y-f6S1Kn1jOXPgIuyONWnuLkbcLrX2YlnsyONWnuW-y-f6evO5_POXPgIu93cyrmLkbcLrXStha4LF6vHTX7eoqfW-y-f6X7eoqfOXPgIuz10RJPLkbcLrwmDteStwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CXStha4B6gN64XStha4OXPgIuX7eoqfhAtuWeJPiNXfwBaUy6u_UoOkLF6vHTtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CX7eoqfuWyZQ2X7eoqfOXPgIuz10RJPELmLwCJPiNXfwBaUy6u_UoOkwmDteStwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CwmDteSmm_SmhwmDteSOXPgIu3AC5RSDaBc0lNoVo2zRH8mqawiW4f9RNoQqxz10RJPKS1KtJtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2Cz10RJPu_3rXyz10RJPOXPgIu3AC5RSkD8LkIJPiNXfwBaUy6ZwHGKfKS1KtJtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CKS1KtJv_5eRKKS1KtJOXPgIumP6M4aLkbcLrCVINO0ak81E53AC5RStwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2C3AC5RSNNjqro3AC5RSOXPgIu5TdcptYzoe-W8ewYupzjieqymP6M4aHsWpXCtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CmP6M4aCYB_p2mP6M4aOXPgIuEEBqJ0LkbcLrEcSI2XKVXKG5dfKKT7HsWpXC5TdcpttwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CX7eoqfkZtmW1X7eoqfOXPgIuKS1KtJLkbcLrbD-oSczjieqywmDteSz10RJPtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CKS1KtJe7u1irKS1KtJOXPgIuHsWpXCe7u1irLkbcLroFc75uzjieqy3AC5RSmP6M4atwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2C_pz1dYS3fA_Szom5F0OXPgIuCLt-FoLkbcLrIImorSzjieqykOEGLxuQ46PeF-pHJItwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CuQ46PePnGbGtuQ46PeOXPgIuCLt-FoLkbcLrZllKT9ak81E5F-pHJItwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CCS3bMTRB4ayRCS3bMTOXPgIu0ITo3hLkbcLrw1wY-Xak81E5lhZnLgtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CX7eoqfQyjs1sX7eoqfOXPgIuKS1KtJLkbcLrNBiE9pzjieqywmDteSz10RJPtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CuQ46Pe1usPWzuQ46PeOXPgIuCS3bMTLkbcLrb6etzpx7DZyw61YdIPF-pHJItwP8auXGUxv6K-enahOXPgIuuQ46PeLkbcLrgYPWaDzjieqyBWp2R3kOEGLxOXPgIuF-pHJILkbcLrFbsQJsak81E5TM3y_NCLt-FoOXPgIuFdd_ZkLkbcLrJAbxy-ak81E5n6jWBI0ITo3hOXPgIuuqCJPfLkbcLrkZtmW1X7eoqfOXPgIuKS1KtJLkbcLrcCp9-Uzjieqy9crnERz10RJPOXPgIu3AC5RSLkbcLrzyoQBwak81E5sUvUcJh7CcYuOXPgIumP6M4aLkbcLrqIgCxU9yyrNzOXPgIu3uNc59wuECyhn6jWBIExORA6OXPgIus-mvW8LkbcLrnJT1R-K-enahOXPgIuuQ46PeLkbcLrryUc--zjieqyn6jWBI_pz1dYOXPgIueZlC3WLkbcLrMdnOe_L88397OXPgIuFdd_ZkLkbcLrM57wp5zjieqyOvPKepL88397OXPgIuzeQKKiLkbcLrEApd2iak81E5sUvUcJL88397OXPgIuzeQKKiLkbcLreO6_vGLF6vHTOXPgIuwmDteSLkbcLrJMrOVokHvK8NI5Qce-X7eoqfOXPgIuz10RJPLkbcLrpJINoMak81E5n4cfJRz10RJPOXPgIu3AC5RSLkbcLrUepeldak81E5hamRVkh7CcYuOXPgIuHsWpXCLkbcLr1dyAK6lQAEGtP8fIZS3AC5RSOXPgIuHsWpXCLkbcLrL6TKDqak81E5lWXuui3AC5RSOXPgIuHsWpXCLkbcLrZlACJ4wVltCLHsWpXCOXPgIuGaoUbjLkbcLrbnGufXzjieqydsk60VW-y-f6uqCJPfOXPgIuUsl3WULkbcLrW-y-f6S1Kn1jOXPgIuyONWnuLkbcLrW-y-f6evO5_POXPgIu93cyrmLkbcLrB6gN64XStha4OXPgIuX7eoqfhAtuWeJPiNXfwBaUy6u_UoOkW-y-f6X7eoqfOXPgIuz10RJPLkbcLruWyZQ2X7eoqfOXPgIuz10RJPELmLwCJPiNXfwBaUy6u_UoOkmm_SmhwmDteSOXPgIu3AC5RSDaBc0lNoVo2zRH8mqawiW4f9RNoQqxqIgCxUz10RJPOXPgIuKS1KtJLkbcLru_3rXyz10RJPOXPgIu3AC5RSkD8LkIJPiNXfwBaUy6ZwHGKfv_5eRKKS1KtJOXPgIumP6M4aLkbcLrCVINO0ak81E5NNjqro3AC5RSOXPgIu5TdcptYzoe-W8ewYupzjieqyCYB_p2mP6M4aOXPgIuEEBqJ0LkbcLrEcSI2XKVXKG5dfKKT7sVxNqoMdnOe_zom5F0OXPgIuCLt-FoLkbcLri8wL4AzjieqykZtmW1X7eoqfOXPgIuKS1KtJLkbcLrbD-oSczjieqye7u1irKS1KtJOXPgIuHsWpXCe7u1irLkbcLroFc75uzjieqyI5Qce-3AC5RSOXPgIuHsWpXCLkbcLr6NVqlRak81E5WBXd8fn6jWBIzmmUq0OXPgIu_pz1dYLkbcLrn6jWBIzom5F0OXPgIuuQ46PeLkbcLrS3fA_Szom5F0OXPgIuCLt-FoLkbcLrIImorSzjieqyPnGbGtuQ46PeOXPgIuCLt-FoLkbcLrZllKT9ak81E5RB4ayRCS3bMTOXPgIu0ITo3hLkbcLrw1wY-Xak81E5Qyjs1sX7eoqfOXPgIuKS1KtJLkbcLrNBiE9pzjieqyfCKq2C1usPWzuQ46PeOXPgIuCS3bMTLkbcLrb6etzpx7DZyw61YdIPgnSrowxdO7wYzYNpk_BJrk55dA8p6mJNKuVcDuXgZE49XyykYXoH438yLCxD1aUpRnrRc2wq8yLCxD1aUpRnF1uNzp8yLCxD1aUpRn7u7NtG50mYM-36XPWO7RZSer",
+    "days": "49-54,369-374,385-390,400-405,416-421,453-458,469-474,484-489,505-510,523-528,539-544,565-570,581-586,596-601,620-625,635-640,651-656,666-671,680-685,696-701,732-737,748-753,764-769,782-787,798-803,813-818,829-834,846-851,862-867,879-884,896-901,911-916,926-931,942-947,958,1008,1093,1174,1204,1243",
+    "at": [
+     "194-201,738-746,1093,1109-1116"
+    ],
+    "other": {
+     "ab-3": "202-209,230-237,252-261,282-289,587-595,754-762,770-779,788-796,1045-1051,1122-1138,1144-1151",
+     "ohne-kind": "49-193,210-229,238-251,262-281,290-586,596-737,747-753,763-769,780-787,797-1044,1052-1092,1094-1108,1117-1121,1139-1143,1152-1251",
+     "kein-kinderangebot": "7,1262-1268"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
   }
  },
+ "places": [
+  {
+   "id": "sfd-75-duesseldorf-sued-fitnesshalle-des-sfd-75-im-sportpark-niederheid",
+   "name": "Fitnesshalle des SFD ’75 im Sportpark Niederheid",
+   "address": "Fitnesshalle des SFD ’75 im Sportpark Niederheid",
+   "since": "2027-01-01",
+   "reason": "kein-treffer",
+   "lastTry": "2027-01-01"
+  },
+  {
+   "id": "sfd-75-duesseldorf-sued-th-niederheid",
+   "name": "TH Niederheid",
+   "address": "TH Niederheid",
+   "since": "2027-01-01",
+   "reason": "kein-treffer",
+   "lastTry": "2027-01-01"
+  }
+ ],
  "asked": {
   "r0n27mkn": {
    "places": {
@@ -151,6 +333,28 @@
     "on": "2027-01-01",
     "text": "oizd8691P6WN"
    }
+  },
+  "n966top8": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "oizd8691P6WN"
+   }
+  },
+  "14r9i5kk": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "7iaW409KMDgf"
+   }
+  },
+  "e7z68fsv": {
+   "places": {
+    "on": "2027-01-01",
+    "text": "pJS5U9wCEsgS"
+   }
   }
+ },
+ "pageSearch": {
+  "on": "2027-01-01",
+  "result": "nirgends"
  }
 }

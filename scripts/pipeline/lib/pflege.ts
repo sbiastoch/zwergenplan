@@ -8,16 +8,19 @@
 import { createHash } from "node:crypto";
 import { z } from "zod";
 import { type Anbieter, Offer, type OffersFile, type Provider } from "../../../src/domain/schema.ts";
-import { addDays, berlinIsoDate, daysBetween, formatGermanDate } from "../../../src/domain/time.ts";
+import { addDays, berlinIsoDate, daysBetween, formatGermanDate, isoWeekday } from "../../../src/domain/time.ts";
 import { buildFromState } from "./build-offers.ts";
+import { readDetails } from "./details.ts";
 import type { DiscoverState, Erkundung, PflegeErgebnis, Seite } from "./discover-state.ts";
 import { visitedAfter } from "./exploration.ts";
 import { fitIssueList } from "./github-text.ts";
 import { mergeProofUnit } from "./katalog-budget.ts";
 import { type ProviderRaw, rawExtracted, type UnitState, type Verdict } from "./raw.ts";
 import type { CrawlResult } from "./site-crawl.ts";
-import { unitsOf } from "./units.ts";
-import { canonicalUrl, normalizeUrl, withoutSort } from "./url.ts";
+import { groupBy } from "./stable-ids.ts";
+import { unitIdOf, unitsOf } from "./units.ts";
+import { canonicalUrl, courseKey, normalizeUrl, seriesOf, withoutSort } from "./url.ts";
+import { admittedUnits, eventsIn } from "./verdicts.ts";
 import { asRead } from "./wording.ts";
 
 /** Eine Einheit fällt aus dem Vergleichsstand, wenn sie seit so vielen Kalendertagen `dauerhaft` scheitert (E2, Ziel 3) */
@@ -286,6 +289,10 @@ export const unreadOf = (e: Erkundung): Erkundung => ({
   offen: e.offen.filter((x) => x.score !== CANDIDATE_SCORE && x.score !== READ_OVERVIEW_SCORE),
 });
 
+/** Ist nach der Etappe weniger ungelesen als davor? Gelesene Übersichten und Kandidaten zählen nicht mit */
+export const hasLessUnread = (before: Erkundung, after: Erkundung | undefined): boolean =>
+  (after ? unreadOf(after).offen.length : 0) < unreadOf(before).offen.length;
+
 const pageKey = (url: string) => normalizeUrl(url) ?? url;
 
 /** Kandidaten, deren Beweis fehlt, jede Liste einmal (`withoutSort`) */
@@ -365,13 +372,104 @@ const keyOf = (url: string) => normalizeUrl(withoutSort(canonicalUrl(url) ?? url
 /** Vergleichsschlüssel einer Kandidaten-URL im Zustand */
 export const seiteKey = keyOf;
 
+/** Mehrere Seiten, die dasselbe Angebot zeigen, haben denselben Schlüssel, jede andere Seite hat keinen */
+export interface SharedOffer {
+  /** „vorbei“: die vergangenen Termine einer Reihe */
+  kind: "kurs" | "reihe" | "vorbei";
+  key: string;
+  /** Tag des Termins, fehlt bei einem Kurs */
+  date?: string;
+}
+
+/**
+ * Derselbe Kurs unter anderer Adresse oder ein Termin derselben Reihe (Plan 0101, Nachtrag 6). Ein anderer Wochentag ist
+ * eine andere Gruppe. Vergangene Termine sind eine für sich: Was sie nicht mehr zeigen, sagt nichts über die künftigen
+ */
+export function sharedOffer(url: string, today: string): SharedOffer | undefined {
+  const course = courseKey(url);
+  if (course !== undefined) return { kind: "kurs", key: course };
+  const series = seriesOf(withoutSort(canonicalUrl(url) ?? url), today);
+  if (!series) return undefined;
+  const kind = series.date < today ? "vorbei" : "reihe";
+  return { kind, key: `${kind} ${isoWeekday(series.date)} ${series.key}`, date: series.date };
+}
+
+const KNOWN_OFFER: ReadonlySet<PflegeErgebnis> = new Set(["deckungsgleich", "fremder-anbieter"]);
+/** „budget“ war „anhaengen“, bis das Größenbudget riss */
+const NEW_OFFER: ReadonlySet<PflegeErgebnis> = new Set(["anhaengen", "budget"]);
+const MISSED: ReadonlySet<PflegeErgebnis> = new Set(["ohne-ertrag", "unklar"]);
+/** So viele Seiten ohne Fund gelten auch für die übrigen: Eine allein kann falsch gelesen sein oder ausfallen */
+const MISSES = 2;
+
+/**
+ * Die geprüfte Seite, die auch über die übrigen zum selben Angebot entscheidet: eine, deren Angebot bekannt ist, sonst
+ * die zweite ohne Fund. Ein neuer Kurs ist damit auch erledigt. Der neue Termin einer Reihe nicht: Zeigt seine Seite nur
+ * ihn, fehlen die übrigen Tage noch. Ein gescheiterter Beweis sagt nie etwas
+ */
+export function decidingPage<T extends { ergebnis: PflegeErgebnis }>(
+  kind: SharedOffer["kind"],
+  pages: readonly T[],
+): T | undefined {
+  const missed = pages.filter((p) => MISSED.has(p.ergebnis));
+  return (
+    pages.findLast((p) => KNOWN_OFFER.has(p.ergebnis) || (kind === "kurs" && NEW_OFFER.has(p.ergebnis))) ??
+    (missed.length >= MISSES ? missed.at(-1) : undefined)
+  );
+}
+
+/**
+ * Je Reihe der nächste Termin zuerst, dann der letzte, denn zwei Wochen hintereinander können Ferien sein. Die
+ * vergangenen stehen am Ende, der jüngste zuerst. Sonst bleibt die Reihenfolge
+ */
+export function nextDateFirst<T>(items: readonly T[], of: (item: T) => SharedOffer | undefined): T[] {
+  const rows = items.map((item) => ({ item, ...of(item) }));
+  const byDate = (a: { date?: string }, b: { date?: string }) => (a.date ?? "").localeCompare(b.date ?? "");
+  const series = groupBy(
+    rows.filter((r) => r.kind === "reihe"),
+    (r) => r.key,
+  );
+  for (const group of series.values()) {
+    group.sort(byDate);
+    group.splice(1, 0, ...group.splice(-1));
+  }
+  return [
+    ...rows.flatMap((r) => (r.kind === "vorbei" ? [] : (series.get(r.key)?.shift() ?? r))),
+    ...rows.filter((r) => r.kind === "vorbei").sort((a, b) => byDate(b, a)),
+  ].map((r) => r.item);
+}
+
+/**
+ * Kurse, deren Seite der Nachtlauf liest, und ob die App ein Angebot dazu zeigt (`CrawlScope.courses`). Was der
+ * Aufnahme-Richter zurückhielt, zeigt sie nicht. Was auf einer Programmseite steht, die dauerhaft scheitert (`broken`)
+ * oder gesperrt ist, zählt nicht: Seine Kurse sucht die Pflege gerade unter neuer Adresse
+ */
+export function readCourses(
+  provider: Pick<Anbieter, "programme">,
+  raw: Pick<ProviderRaw, "units"> | undefined,
+  broken: readonly string[] = [],
+): Map<string, boolean> {
+  const shown = admittedUnits(provider, raw?.units ?? {});
+  const pages = provider.programme
+    .filter((g) => g.use !== "info" && !g.blocked && !broken.includes(unitIdOf(g)))
+    .map((g) => ({ url: g.url, unit: shown[unitIdOf(g)] }));
+  const keysOf = (urls: readonly string[]) => urls.flatMap((url) => courseKey(url) ?? []);
+  const read = keysOf(pages.flatMap(({ url, unit }) => [url, ...readDetails(unit?.read?.details ?? {})]));
+  const offers = new Set(
+    keysOf(pages.flatMap(({ unit }) => eventsIn(unit).flatMap((e) => [...(e.url ? [e.url] : []), e.sourceUrl]))),
+  );
+  return new Map(read.map((key) => [key, offers.has(key)]));
+}
+
 /**
  * Abgelehnte URLs (E4) über die Zustände aller Regionen: eine abgelehnte Seite oder ein abgelehnter Anbieter mit URL.
+ * Ein Kurs bleibt es auch unter anderer Adresse.
  * Hosts sperren nur im Entdecken (Vermittler), eine Programmseite auf einem solchen Host gehört schon einem Anbieter.
  */
 export function rejectedUrls(states: ReadonlyArray<Pick<DiscoverState, "abgelehnt">>): (url: string) => boolean {
-  const set = new Set(states.flatMap((s) => s.abgelehnt.flatMap((a) => (a.url ? [keyOf(a.url)] : []))));
-  return (url) => set.has(keyOf(url));
+  const urls = states.flatMap((s) => s.abgelehnt.flatMap((a) => a.url ?? []));
+  const set = new Set(urls.map(keyOf));
+  const courses = new Set(urls.flatMap((url) => courseKey(url) ?? []));
+  return (url) => set.has(keyOf(url)) || courses.has(courseKey(url) ?? "");
 }
 
 /**
@@ -433,6 +531,15 @@ export interface ReportCandidate {
   urteile?: readonly Judged[];
 }
 
+/** Adresse, die niemand prüfte, weil ihr Angebot schon bekannt oder entschieden ist (`sharedOffer`, `courseAt`) */
+export interface SettledElsewhere {
+  url: string;
+  /** „nachtlauf“: Er hat den Kurs unter anderer Adresse. „ruhe“: In einem früheren Lauf geprüft. „geprueft“: In diesem */
+  grund: "nachtlauf" | "ruhe" | "geprueft";
+  /** die Seite, die entschied (`decidingPage`); fehlt beim Nachtlauf */
+  durch?: string;
+}
+
 export interface ReportRow {
   id: string;
   /** Abrufe der Erkundung ohne die Startseiten */
@@ -444,6 +551,7 @@ export interface ReportRow {
   offen?: number;
   /** Hosts, die in diesem Lauf keine Anfrage mehr bekamen, „<Host>: <Grund>“ */
   beendet?: readonly string[];
+  mitEntschieden?: readonly SettledElsewhere[];
   kandidaten: readonly ReportCandidate[];
   /** Seiten, die seit zwei Tagen dauerhaft scheitern (Ersatz gesucht) */
   ersatzFuer?: readonly string[];
@@ -520,6 +628,10 @@ export function pflegeReport(r: {
     for (const u of row.gesperrt) lines.push(`- robots.txt gesperrt: ${u}`);
     for (const h of row.beendet ?? []) lines.push(`- keine weiteren Anfragen an ${clean(h, 300)}`);
     if (row.offen) lines.push(`- noch ${row.offen} Adressen offen, der nächste Lauf macht dort weiter`);
+    if (row.mitEntschieden?.length)
+      lines.push(
+        `- ${row.mitEntschieden.length} weitere Adressen zeigen nur, was schon geprüft ist oder der Nachtlauf schon liest`,
+      );
     for (const k of row.kandidaten) {
       const notes = [...(k.grund ? [clean(k.grund)] : []), ...k.hinweise].join("; ");
       lines.push(
@@ -537,13 +649,17 @@ const CHAIN_DAYS = 7;
 
 /**
  * Folgt auf diesen Pflegelauf gleich eine Etappe (Plan 0104, E10)? Ja, solange nur die Zeit fehlte und er vorankam. Eine
- * Höchstzahl gibt es nicht: Jede Etappe liest Neues oder beweist etwas, und jede Seite ist je Lauf einmal dran.
+ * Höchstzahl gibt es nicht: Was als Fortschritt zählt, sagt `isAhead`, und jede Seite ist je Lauf einmal dran.
+ * Wird die Liste nur länger, macht der nächste Termin weiter (Plan 0101, Nachtrag 5).
  */
 export function hasNextStage(o: {
   abort: string | undefined;
   /** Jemand kam nicht dran, oder auf einer Website blieb aus Zeitmangel etwas offen */
   isShort: boolean;
-  /** eine neue Seite gelesen oder einen Kandidaten geprüft */
+  /**
+   * einen Kandidaten gefunden oder geprüft, eine Website von vorn begonnen, irgendwo ist weniger ungelesen als davor, oder
+   * jemand kam nicht dran
+   */
   isAhead: boolean;
   /** Tag der ersten Etappe */
   since: string;
@@ -610,6 +726,9 @@ export const PflegeLauf = z.object({
       /** optional: `pflege-ziel1` liest auch ältere Läufe */
       offen: z.number().int().optional(),
       beendet: z.array(z.string()).optional(),
+      mitEntschieden: z
+        .array(z.object({ url: z.string(), grund: z.string(), durch: z.string().optional() }))
+        .optional(),
       fehler: z.string().optional(),
       kandidaten: z.array(
         z.object({

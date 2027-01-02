@@ -3367,7 +3367,7 @@
    "inputHash": "aa0f2ff31116a1d97041ba8a5107ca8eeb04f044989efda13892f2113d04078c",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "checkedAt": "2027-01-01T19:47:27+01:00",
    "changedAt": "2027-01-01T09:31:03+01:00",
    "read": {
     "whole": "2027-01-01T09:31:03+01:00",
@@ -3837,8 +3837,8 @@
       "maxMonths": 6
      },
      "availability": {
-      "status": "frei",
-      "note": "Anmeldung über den Warenkorb möglich"
+      "status": "wenige",
+      "note": "Nur noch wenige freie Plätze"
      },
      "schedule": {
       "kind": "weekly",
@@ -4618,16 +4618,16 @@
      }
     }
    ],
-   "inputHash": "ca134d53411b7eb991f03ebe29013ee655aa87e2e16af92f2d6ddbfcc1d82a9c",
+   "inputHash": "e907492b18b0a39dfd4982ed6511196c5cc929ccd4cce40dc029b4f52d68e501",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:22:44+01:00",
-   "changedAt": "2027-01-01T09:31:03+01:00",
+   "checkedAt": "2027-01-01T19:47:27+01:00",
+   "changedAt": "2027-01-01T19:47:27+01:00",
    "read": {
     "whole": "2027-01-01T09:31:03+01:00",
     "until": "2028-01-01",
     "excerpt": "ee10a3b47c6bb783",
-    "lines": "1JyH6zwB7KFTtWY-Q3dM3b7v4E0kxSnKknuyRzJP4Sgb50RRSHT60iRzJP4Sgb50RRSHT60iSHT60iRzJP4Sgb50RRSHT60iyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNndJ8DN6wJkfbl3AtLTu55JwR9etdE2cq3ugtNT-VpKTLwzWTol2EJY1cfZF1HdJ8DN6wJkfblMMBnC39tMBMpAjHyEoq3ugtNVuCj0Jn4pmNYfbkKCKcfZF1HYmOCrvt2oGthMMBnC3WZQzAiDTBkKBPMoAw6VuCj0JvUMQtlLxK0c7cfZF1HOKqdIWQ6edm0gROGvaWZQzAiDTBkKBtjEBuV_6zMVyn4pmNYwsY95TdJ8DN6wJkfbl3AtLTuWpRMjBliVoN8VBE0P6T-VpKTpY2xIs_EO_tOcfZF1HdJ8DN6wJkfblgROGvaWpRMjBjU8jWyZHyQrX_6zMVyNkH7WWKGZpu7cfZF1HYmOCrvt2oGthaUdhPJPSqbxptqqpltuw-vYGaXIxUcseJopPpPUVQCcfZF1HFeH6p5exGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnJHoWFpwB7KFTtWY-Q3dM3b7v4E0kxSnKknuyRzJP4Sgb50RRSHT60iRzJP4Sgb50RRSHT60iSHT60iRzJP4Sgb50RRSHT60iyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGthzp90p3WZQzAivkdNisWXeR8Grd4SUSoQQ2C7JMhQIgcfZF1HYmOCrvt2oGth3AtLTuWpRMjBgzsgyEVBE0P6T-VpKTpY2xIswSyvlncfZF1HdJ8DN6wJkfbl3AtLTu55JwR9r1n_tOq3ugtNT-VpKTLwzWTojvyLgLcfZF1HdJ8DN6wJkfblgROGvaWZQzAivV7ltxtjEBuV_6zMVyn4pmNYtUVJJlcfZF1HYmOCrvt2oGthMMBnC39tMBMprKRcJcq3ugtNSpvAuen4pmNYxloIoxcfZF1HYmOCrvt2oGthgROGvaWpRMjBGzE5IOZHyQrX_6zMVyNkH7WW9qEZcFcfZF1HYmOCrvt2oGth3AtLTuWpRMjBAeE6e6VBE0P6T-VpKTpY2xIswWztiDcfZF1H6ugiiMexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnhPzELTwB7KFTtWY-Q3dM3b7v4E0kxSnKknuyRzJP4Sgb50RRSHT60iRzJP4Sgb50RRSHT60iSHT60iRzJP4Sgb50RRSHT60iyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGth3AtLTu55JwR9psMes-q3ugtNT-VpKTLwzWTo5GyIXocfZF1HYmOCrvt2oGthgROGvaWZQzAipcuqFhtjEBuV_6zMVyn4pmNYXgRe_hcfZF1HYmOCrvt2oGth3AtLTuWpRMjBOTb49RVBE0P6T-VpKTpY2xIsUaiKugcfZF1HYmOCrvt2oGth3AtLTu55JwR9679zoxq3ugtNT-VpKTLwzWToQsuVFRcfZF1HYmOCrvt2oGthgROGvaWpRMjBECac4hZHyQrX_6zMVyNkH7WWMyL961cfZF1HYmOCrvt2oGthMMBnC39tMBMpTPZXzgq3ugtNFUCTGjn4pmNYLvP_sXcfZF1HYmOCrvt2oGthMMBnC3WZQzAiLnbKkKPMoAw6FUCTGjvUMQtlqqTpsecfZF1HRq4hW3exGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnGj2SvTwB7KFTtWY-Q3dM3b7v4E0kxSnKknuyRzJP4Sgb50RRSHT60iRzJP4Sgb50RRSHT60iSHT60iRzJP4Sgb50RRSHT60iyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGthgROGvaWZQzAiLnbKkKtjEBuV_6zMVyn4pmNYsd4RBEcfZF1HYmOCrvt2oGthgROGvaWpRMjBV4MxUyZHyQrX_6zMVyNkH7WWiPJGdmcfZF1HYmOCrvt2oGth3AtLTuWpRMjBAtahQqVBE0P6T-VpKTpY2xIsAayU9lcfZF1HYmOCrvt2oGthgROGvaWpRMjBgNtPc1ZHyQrX_6zMVyNkH7WWF9Uv0dcfZF1HYmOCrvt2oGthgROGvaWZQzAi1Mo658tjEBuV_6zMVyn4pmNYwStyTzcfZF1HYmOCrvt2oGth3AtLTuWpRMjBswQdLQVBE0P6T-VpKTpY2xIs7NZvpwcfZF1HVIcZUsexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
+    "lines": "1JyH6zwB7KFTtWY-Q3dM3b7v4E0kxSnKknuyRzJP4Sgb50RRSHT60iRzJP4Sgb50RRSHT60iSHT60iRzJP4Sgb50RRSHT60iyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNndJ8DN6wJkfbl3AtLTu55JwR9etdE2cq3ugtNT-VpKTLwzWTol2EJY1cfZF1HdJ8DN6wJkfblMMBnC39tMBMpAjHyEoq3ugtNVuCj0Jn4pmNYfbkKCKcfZF1HYmOCrvt2oGthMMBnC3WZQzAiDTBkKBPMoAw6VuCj0JvUMQtlLxK0c7cfZF1HOKqdIWQ6edm0gROGvaWZQzAiDTBkKBtjEBuV_6zMVyn4pmNYwsY95TdJ8DN6wJkfbl3AtLTuWpRMjBliVoN8VBE0P6T-VpKTpY2xIs_EO_tOcfZF1HdJ8DN6wJkfblgROGvaWpRMjBjU8jWyZHyQrX_6zMVyNkH7WWKGZpu7cfZF1HYmOCrvt2oGthaUdhPJPSqbxptqqpltuw-vYGaXIxUcseJopPpPUVQCcfZF1HFeH6p5exGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnJHoWFpwB7KFTtWY-Q3dM3b7v4E0kxSnKknuyRzJP4Sgb50RRSHT60iRzJP4Sgb50RRSHT60iSHT60iRzJP4Sgb50RRSHT60iyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGthzp90p3WZQzAivkdNisWXeR8Grd4SUSoQQ2C7JMhQIgcfZF1HOKqdIWQ6edm03AtLTuWpRMjBgzsgyEVBE0P6T-VpKTpY2xIswSyvlncfZF1HdJ8DN6wJkfbl3AtLTu55JwR9r1n_tOq3ugtNT-VpKTLwzWTojvyLgLcfZF1HdJ8DN6wJkfblgROGvaWZQzAivV7ltxtjEBuV_6zMVyn4pmNYtUVJJlcfZF1HYmOCrvt2oGthMMBnC39tMBMprKRcJcq3ugtNSpvAuen4pmNYxloIoxcfZF1HYmOCrvt2oGthgROGvaWpRMjBGzE5IOZHyQrX_6zMVyNkH7WW9qEZcFcfZF1HYmOCrvt2oGth3AtLTuWpRMjBAeE6e6VBE0P6T-VpKTpY2xIswWztiDcfZF1H6ugiiMexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnhPzELTwB7KFTtWY-Q3dM3b7v4E0kxSnKknuyRzJP4Sgb50RRSHT60iRzJP4Sgb50RRSHT60iSHT60iRzJP4Sgb50RRSHT60iyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGth3AtLTu55JwR9psMes-q3ugtNT-VpKTLwzWTo5GyIXocfZF1HYmOCrvt2oGthgROGvaWZQzAipcuqFhtjEBuV_6zMVyn4pmNYXgRe_hcfZF1HYmOCrvt2oGth3AtLTuWpRMjBOTb49RVBE0P6T-VpKTpY2xIsUaiKugcfZF1HYmOCrvt2oGth3AtLTu55JwR9679zoxq3ugtNT-VpKTLwzWToQsuVFRcfZF1HYmOCrvt2oGthgROGvaWpRMjBECac4hZHyQrX_6zMVyNkH7WWMyL961cfZF1HYmOCrvt2oGthMMBnC39tMBMpTPZXzgq3ugtNFUCTGjn4pmNYLvP_sXcfZF1HYmOCrvt2oGthMMBnC3WZQzAiLnbKkKPMoAw6FUCTGjvUMQtlqqTpsecfZF1HRq4hW3exGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnGj2SvTwB7KFTtWY-Q3dM3b7v4E0kxSnKknuyRzJP4Sgb50RRSHT60iRzJP4Sgb50RRSHT60iSHT60iRzJP4Sgb50RRSHT60iyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGthgROGvaWZQzAiLnbKkKtjEBuV_6zMVyn4pmNYsd4RBEcfZF1HYmOCrvt2oGthgROGvaWpRMjBV4MxUyZHyQrX_6zMVyNkH7WWiPJGdmcfZF1HYmOCrvt2oGth3AtLTuWpRMjBAtahQqVBE0P6T-VpKTpY2xIsAayU9lcfZF1HYmOCrvt2oGthgROGvaWpRMjBgNtPc1ZHyQrX_6zMVyNkH7WWF9Uv0dcfZF1HYmOCrvt2oGthgROGvaWZQzAi1Mo658tjEBuV_6zMVyn4pmNYwStyTzcfZF1HYmOCrvt2oGth3AtLTuWpRMjBswQdLQVBE0P6T-VpKTpY2xIs7NZvpwcfZF1HVIcZUsexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
     "days": "28,38,48,58,67,77,87,136,146,156,166,176,186,196,245,255,265,275,285,295,305,354,364,374,384,394,404",
     "at": [
      "25-34",
@@ -4637,7 +4637,7 @@
      "64-73",
      "74-83",
      "133-141",
-     "142-151",
+     "1,142-151",
      "152-161",
      "162-171",
      "172-181",
@@ -4669,7 +4669,7 @@
      "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/elternstart-nrw/kurs/Elternstart-NRW-mit-Elementen-aus-Babymassage-und-Baby-Yoga/2702651001": "9IVRfB6P",
      "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/elternstart-nrw/kurs/Eltern-online-Babysprechstunde-Jeden-letzten-Dienstag-im-Monat/2702611016": "piJttLRt",
      "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/elternstart-nrw/kurs/Elternstart-NRW-Offener-Spielplatztreff-fuer-Eltern-und-Babys-im-1-Lebensjahr/2702622229": "7CQW3pUi",
-     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/elternstart-nrw/kurs/Elternstart-NRW-mit-Elementen-aus-Babymassage-und-Rueckbildung/2702651003": "zMRmVmhn",
+     "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/elternstart-nrw/kurs/Elternstart-NRW-mit-Elementen-aus-Babymassage-und-Rueckbildung/2702651003": "S2Oq2tVD",
      "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/elternstart-nrw/kurs/Elternstart-NRW-mit-Elementen-aus-Babymassage-und-Rueckbildung/2702651006": "nKZEeCod",
      "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/elternstart-nrw/kurs/Elternstart-NRW-mit-Elementen-aus-Babymassage-und-Baby-Yoga/2702652002": "P3XsREsD",
      "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/elternstart-nrw/kurs/Elternstart-NRW-Offener-Spieltreff-fuer-Eltern-und-Babys-im-1-Lebensjahr/2702622220": "ectUAjTz",
@@ -6563,7 +6563,7 @@
    "inputHash": "2ab9f6a148bfcac44345a0bd8addf1e4ba8cc7acb5cfc4271f9a65240d4a1c7e",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "checkedAt": "2027-01-01T19:47:27+01:00",
    "changedAt": "2027-01-01T11:22:44+01:00",
    "read": {
     "whole": "2027-01-01T11:22:44+01:00",
@@ -7321,7 +7321,7 @@
    "inputHash": "a33d15cc6d397ef56b785547e750f6fa9a087fe45d94e951f3d9e1d80b50af2f",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "checkedAt": "2027-01-01T19:47:27+01:00",
    "changedAt": "2026-12-31T09:55:34+01:00",
    "read": {
     "whole": "2027-01-01T09:31:03+01:00",
@@ -8444,7 +8444,7 @@
    "inputHash": "d4545d1802c439c341d41487be7e5408cb3fba4c384a4140cd9380e415f607bd",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "checkedAt": "2027-01-01T19:47:27+01:00",
    "changedAt": "2027-01-01T09:31:03+01:00",
    "read": {
     "whole": "2027-01-01T09:31:03+01:00",
@@ -9001,7 +9001,7 @@
    "inputHash": "4b65e174642fd158cefeb5a098e2e0728a0fa0bc5981dda215b52c5e9935309c",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "checkedAt": "2027-01-01T19:47:27+01:00",
    "changedAt": "2027-01-01T09:31:03+01:00",
    "read": {
     "whole": "2027-01-01T09:31:03+01:00",
@@ -9167,7 +9167,7 @@
    "inputHash": "7d90431f37f1dbe0233ae22f209d422664215bcfee11391e658a807178e3fea9",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "checkedAt": "2027-01-01T19:47:27+01:00",
    "changedAt": "2027-01-01T09:31:03+01:00",
    "read": {
     "whole": "2027-01-01T09:31:03+01:00",
@@ -9588,8 +9588,8 @@
       "maxMonths": 6
      },
      "availability": {
-      "status": "frei",
-      "note": "Freie Plätze verfügbar"
+      "status": "wenige",
+      "note": "Nur noch wenige freie Plätze verfügbar"
      },
      "schedule": {
       "kind": "dates",
@@ -10420,16 +10420,16 @@
      }
     }
    ],
-   "inputHash": "a34c3ad985b5a30cbf48bfec9cfd0298ba53feda2f115425d0f39f7259551db2",
+   "inputHash": "93e2812c9fe70c5df18fa1b68ff53e3f694cc849ca51f43441ebe6631deae6d8",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:22:44+01:00",
-   "changedAt": "2027-01-01T09:31:03+01:00",
+   "checkedAt": "2027-01-01T19:47:27+01:00",
+   "changedAt": "2027-01-01T19:47:27+01:00",
    "read": {
     "whole": "2027-01-01T09:31:03+01:00",
     "until": "2028-01-01",
     "excerpt": "0e666824cd1bb3c6",
-    "lines": "w_trQnwB7KFT67tDZQdM3b7v4E0kxSnKknuyRzJP4SUVzKQGUVzKQGidZ7LR_NS81-RzJP4SUVzKQGyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGth-yf53hWpRMjBJLc_Tb1R1-n4GA3HoFNkH7WWcsrCmaYmOCrvt2oGth-yf53hWpRMjBJLc_TbD49jeaGA3HoFNkH7WWtRZIXWdJ8DN6wJkfbl3AtLTu55JwR9etdE2cq3ugtNT-VpKTLwzWTol2EJY1cfZF1HYmOCrvt2oGthVtu1Un9tMBMpAjHyEoL68GqNT-VpKTLwzWTofrUORwcfZF1HdJ8DN6wJkfbl5AHroEWZQzAiDTBkKBUkkc2Y_6zMVyn4pmNYumyk2icfZF1HOKqdIWQ6edm0gROGvaWZQzAiDTBkKBtjEBuV_6zMVyn4pmNYwsY95TdJ8DN6wJkfbl3AtLTuWpRMjBliVoN8VBE0P6T-VpKTpY2xIs_EO_tOcfZF1HA_ki6YexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnJHoWFpwB7KFT67tDZQdM3b7v4E0kxSnKknuyRzJP4SUVzKQGRzJP4SUVzKQGUVzKQGidZ7LR_NS81-RzJP4SUVzKQGyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNndJ8DN6wJkfblgROGvaWpRMjBjU8jWyZHyQrX_6zMVyNkH7WWKGZpu7cfZF1HYmOCrvt2oGthaUdhPJPSqbxptqqpltuw-vYGaXIxUcseJopPpPUVQCcfZF1HYmOCrvt2oGthImcvEwaJkhc7mMWJpcPMoAw6UOrxE36h1G5WJCsBDqYmOCrvt2oGth3AtLTuWpRMjBgzsgyEVBE0P6T-VpKTpY2xIswSyvlncfZF1HdJ8DN6wJkfbl3AtLTu55JwR9r1n_tOq3ugtNT-VpKTLwzWTojvyLgLcfZF1HYmOCrvt2oGthVtu1Un9tMBMpllUwcVL68GqNT-VpKTLwzWToVc2KzhcfZF1HYmOCrvt2oGthssWiCI9tMBMpEda95opP8LT_UOrxE3seJopPlb4ahUcfZF1Hss1STrexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnhPzELTwB7KFT67tDZQdM3b7v4E0kxSnKknuyRzJP4SUVzKQGRzJP4SUVzKQGUVzKQGidZ7LR_NS81-RzJP4SUVzKQGyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGthImcvEwaJkhc70PI9LIPMoAw6UOrxE36h1G5WPa-F8hYmOCrvt2oGth5AHroEWZQzAivV7ltxUkkc2Y_6zMVyn4pmNYIAvmdxcfZF1HdJ8DN6wJkfblgROGvaWZQzAivV7ltxtjEBuV_6zMVyn4pmNYtUVJJlcfZF1HYmOCrvt2oGthVtu1Un9tMBMprKRcJcL68GqNT-VpKTLwzWToKe0o9ncfZF1HYmOCrvt2oGthgROGvaWpRMjBGzE5IOZHyQrX_6zMVyNkH7WW9qEZcFcfZF1HYmOCrvt2oGth3AtLTuWpRMjBAeE6e6VBE0P6T-VpKTpY2xIswWztiDcfZF1HYmOCrvt2oGth3AtLTu55JwR9psMes-q3ugtNT-VpKTLwzWTo5GyIXocfZF1HBBG0M1exGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnGj2SvTwB7KFT67tDZQdM3b7v4E0kxSnKknuyRzJP4SUVzKQGRzJP4SUVzKQGUVzKQGidZ7LR_NS81-RzJP4SUVzKQGyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGth5AHroEWZQzAipcuqFhUkkc2Y_6zMVyn4pmNYmg_RA-cfZF1HYmOCrvt2oGthgROGvaWZQzAipcuqFhtjEBuV_6zMVyn4pmNYXgRe_hcfZF1HYmOCrvt2oGthVtu1Un9tMBMp6DlVnyL68GqNT-VpKTLwzWToFkAIufcfZF1HYmOCrvt2oGthssWiCI9tMBMp6DlVnypP8LT_UOrxE3seJopPPjGO6tcfZF1HYmOCrvt2oGth3AtLTuWpRMjBOTb49RVBE0P6T-VpKTpY2xIsUaiKugcfZF1HYmOCrvt2oGthImcvEwaJkhc7i4fokJPMoAw6UOrxE36h1G5WBhWC4tYmOCrvt2oGth3AtLTu55JwR9679zoxq3ugtNT-VpKTLwzWToQsuVFRcfZF1HGtlBBjexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn2EN0iVwB7KFT67tDZQdM3b7v4E0kxSnKknuyRzJP4SUVzKQGRzJP4SUVzKQGUVzKQGidZ7LR_NS81-RzJP4SUVzKQGyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGthgROGvaWpRMjBECac4hZHyQrX_6zMVyNkH7WWMyL961cfZF1HYmOCrvt2oGthVtu1Un9tMBMpN6zXo2L68GqNT-VpKTLwzWTotzMeITcfZF1HYmOCrvt2oGthVtu1Un9tMBMpBIXm8PL68GqNT-VpKTLwzWTo1oz-7ecfZF1HYmOCrvt2oGth7ao3Fn9tMBMpobwIWBHnnLsUQFwyzeLwzWToXXV1HOcfZF1HYmOCrvt2oGthgROGvaWZQzAiLnbKkKtjEBuV_6zMVyn4pmNYsd4RBEcfZF1HYmOCrvt2oGthgROGvaWpRMjBV4MxUyZHyQrX_6zMVyNkH7WWiPJGdmcfZF1HYmOCrvt2oGthImcvEwaJkhc7x8gGtMPMoAw6UOrxE36h1G5Wiiw-sVHpoXWvexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn754H3GwB7KFT67tDZQdM3b7v4E0kxSnKknuyRzJP4SUVzKQGRzJP4SUVzKQGUVzKQGidZ7LR_NS81-RzJP4SUVzKQGyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGth3AtLTuWpRMjBAtahQqVBE0P6T-VpKTpY2xIsAayU9lcfZF1HYmOCrvt2oGthVtu1Un9tMBMp-wBZNIL68GqNT-VpKTLwzWTo28lyU1cfZF1HYmOCrvt2oGthgROGvaWpRMjBgNtPc1ZHyQrX_6zMVyNkH7WWF9Uv0dcfZF1HYmOCrvt2oGthgROGvaWZQzAi1Mo658tjEBuV_6zMVyn4pmNYwStyTzcfZF1HYmOCrvt2oGth3AtLTuWpRMjBswQdLQVBE0P6T-VpKTpY2xIs7NZvpwcfZF1HYmOCrvt2oGthImcvEwaJkhc70GOPCePMoAw6UOrxE36h1G5WHgNHDPYmOCrvt2oGthVtu1Un9tMBMpi5g2uzL68GqNLCACjJLwzWTo1SOEczcfZF1HDYZCTcexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
+    "lines": "w_trQnwB7KFT67tDZQdM3b7v4E0kxSnKknuyRzJP4SUVzKQGUVzKQGidZ7LR_NS81-RzJP4SUVzKQGyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGth-yf53hWpRMjBJLc_Tb1R1-n4GA3HoFNkH7WWcsrCmaYmOCrvt2oGth-yf53hWpRMjBJLc_TbD49jeaGA3HoFNkH7WWtRZIXWdJ8DN6wJkfbl3AtLTu55JwR9etdE2cq3ugtNT-VpKTLwzWTol2EJY1cfZF1HYmOCrvt2oGthVtu1Un9tMBMpAjHyEoL68GqNT-VpKTLwzWTofrUORwcfZF1HdJ8DN6wJkfbl5AHroEWZQzAiDTBkKBUkkc2Y_6zMVyn4pmNYumyk2icfZF1HOKqdIWQ6edm0gROGvaWZQzAiDTBkKBtjEBuV_6zMVyn4pmNYwsY95TdJ8DN6wJkfbl3AtLTuWpRMjBliVoN8VBE0P6T-VpKTpY2xIs_EO_tOcfZF1HA_ki6YexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnJHoWFpwB7KFT67tDZQdM3b7v4E0kxSnKknuyRzJP4SUVzKQGRzJP4SUVzKQGUVzKQGidZ7LR_NS81-RzJP4SUVzKQGyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNndJ8DN6wJkfblgROGvaWpRMjBjU8jWyZHyQrX_6zMVyNkH7WWKGZpu7cfZF1HYmOCrvt2oGthaUdhPJPSqbxptqqpltuw-vYGaXIxUcseJopPpPUVQCcfZF1HYmOCrvt2oGthImcvEwaJkhc7mMWJpcPMoAw6UOrxE36h1G5WJCsBDqOKqdIWQ6edm03AtLTuWpRMjBgzsgyEVBE0P6T-VpKTpY2xIswSyvlncfZF1HdJ8DN6wJkfbl3AtLTu55JwR9r1n_tOq3ugtNT-VpKTLwzWTojvyLgLcfZF1HYmOCrvt2oGthVtu1Un9tMBMpllUwcVL68GqNT-VpKTLwzWToVc2KzhcfZF1HYmOCrvt2oGthssWiCI9tMBMpEda95opP8LT_UOrxE3seJopPlb4ahUcfZF1Hss1STrexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnhPzELTwB7KFT67tDZQdM3b7v4E0kxSnKknuyRzJP4SUVzKQGRzJP4SUVzKQGUVzKQGidZ7LR_NS81-RzJP4SUVzKQGyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGthImcvEwaJkhc70PI9LIPMoAw6UOrxE36h1G5WPa-F8hYmOCrvt2oGth5AHroEWZQzAivV7ltxUkkc2Y_6zMVyn4pmNYIAvmdxcfZF1HdJ8DN6wJkfblgROGvaWZQzAivV7ltxtjEBuV_6zMVyn4pmNYtUVJJlcfZF1HYmOCrvt2oGthVtu1Un9tMBMprKRcJcL68GqNT-VpKTLwzWToKe0o9ncfZF1HYmOCrvt2oGthgROGvaWpRMjBGzE5IOZHyQrX_6zMVyNkH7WW9qEZcFcfZF1HYmOCrvt2oGth3AtLTuWpRMjBAeE6e6VBE0P6T-VpKTpY2xIswWztiDcfZF1HYmOCrvt2oGth3AtLTu55JwR9psMes-q3ugtNT-VpKTLwzWTo5GyIXocfZF1HBBG0M1exGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnGj2SvTwB7KFT67tDZQdM3b7v4E0kxSnKknuyRzJP4SUVzKQGRzJP4SUVzKQGUVzKQGidZ7LR_NS81-RzJP4SUVzKQGyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGth5AHroEWZQzAipcuqFhUkkc2Y_6zMVyn4pmNYmg_RA-cfZF1HYmOCrvt2oGthgROGvaWZQzAipcuqFhtjEBuV_6zMVyn4pmNYXgRe_hcfZF1HYmOCrvt2oGthVtu1Un9tMBMp6DlVnyL68GqNT-VpKTLwzWToFkAIufcfZF1HYmOCrvt2oGthssWiCI9tMBMp6DlVnypP8LT_UOrxE3seJopPPjGO6tcfZF1HYmOCrvt2oGth3AtLTuWpRMjBOTb49RVBE0P6T-VpKTpY2xIsUaiKugcfZF1HYmOCrvt2oGthImcvEwaJkhc7i4fokJPMoAw6UOrxE36h1G5WBhWC4tYmOCrvt2oGth3AtLTu55JwR9679zoxq3ugtNT-VpKTLwzWToQsuVFRcfZF1HGtlBBjexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn2EN0iVwB7KFT67tDZQdM3b7v4E0kxSnKknuyRzJP4SUVzKQGRzJP4SUVzKQGUVzKQGidZ7LR_NS81-RzJP4SUVzKQGyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGthgROGvaWpRMjBECac4hZHyQrX_6zMVyNkH7WWMyL961cfZF1HYmOCrvt2oGthVtu1Un9tMBMpN6zXo2L68GqNT-VpKTLwzWTotzMeITcfZF1HYmOCrvt2oGthVtu1Un9tMBMpBIXm8PL68GqNT-VpKTLwzWTo1oz-7ecfZF1HYmOCrvt2oGth7ao3Fn9tMBMpobwIWBHnnLsUQFwyzeLwzWToXXV1HOcfZF1HYmOCrvt2oGthgROGvaWZQzAiLnbKkKtjEBuV_6zMVyn4pmNYsd4RBEcfZF1HYmOCrvt2oGthgROGvaWpRMjBV4MxUyZHyQrX_6zMVyNkH7WWiPJGdmcfZF1HYmOCrvt2oGthImcvEwaJkhc7x8gGtMPMoAw6UOrxE36h1G5Wiiw-sVHpoXWvexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn754H3GwB7KFT67tDZQdM3b7v4E0kxSnKknuyRzJP4SUVzKQGRzJP4SUVzKQGUVzKQGidZ7LR_NS81-RzJP4SUVzKQGyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGth3AtLTuWpRMjBAtahQqVBE0P6T-VpKTpY2xIsAayU9lcfZF1HYmOCrvt2oGthVtu1Un9tMBMp-wBZNIL68GqNT-VpKTLwzWTo28lyU1cfZF1HYmOCrvt2oGthgROGvaWpRMjBgNtPc1ZHyQrX_6zMVyNkH7WWF9Uv0dcfZF1HYmOCrvt2oGthgROGvaWZQzAi1Mo658tjEBuV_6zMVyn4pmNYwStyTzcfZF1HYmOCrvt2oGth3AtLTuWpRMjBswQdLQVBE0P6T-VpKTpY2xIs7NZvpwcfZF1HYmOCrvt2oGthImcvEwaJkhc70GOPCePMoAw6UOrxE36h1G5WHgNHDPYmOCrvt2oGthVtu1Un9tMBMpi5g2uzL68GqNLCACjJLwzWTo1SOEczcfZF1HDYZCTcexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
     "days": "25,34,43,53,63,73,82,130,140,150,159,169,179,189,237,246,256,266,276,286,296,344,354,364,374,384,394,403,451,461,471,481,491,501,511,558,568,578,588,598,608,617",
     "at": [
      "22-30",
@@ -10461,7 +10461,7 @@
      "594-603"
     ],
     "other": {
-     "ohne-kind": "49-58,146-155,175-194,234-242,262-271,361-369,371-379,391-399,457-476,507-516,564-573,604-622"
+     "ohne-kind": "49-58,88,146-155,175-195,234-242,262-271,302,350,360-369,371-379,391-399,458-466,468-476,508-516,564-573,605-622"
     },
     "details": {
      "https://www.asg-bildungsforum.de/kurse/familie/schwangerschaft-baby/kurs/Milchbarcaf-Offener-Treff-fuer-Schwangere-Eltern-und-Babys/2702611050": "H1CRRnkk",
@@ -10474,7 +10474,7 @@
      "https://www.asg-bildungsforum.de/kurse/familie/schwangerschaft-baby/kurs/Elternstart-NRW-mit-Elementen-aus-Babymassage-und-Baby-Yoga/2702651001": "QS55wbCJ",
      "https://www.asg-bildungsforum.de/kurse/familie/schwangerschaft-baby/kurs/Eltern-online-Babysprechstunde-Jeden-letzten-Dienstag-im-Monat/2702611016": "8a2PjrXT",
      "https://www.asg-bildungsforum.de/kurse/familie/schwangerschaft-baby/kurs/Geburtsvorbereitung-mit-einer-Hebamme-Intensivkurs-fuer-Paare/2702651022": "xi4uuu0z",
-     "https://www.asg-bildungsforum.de/kurse/familie/schwangerschaft-baby/kurs/Elternstart-NRW-mit-Elementen-aus-Babymassage-und-Rueckbildung/2702651003": "gcd808tv",
+     "https://www.asg-bildungsforum.de/kurse/familie/schwangerschaft-baby/kurs/Elternstart-NRW-mit-Elementen-aus-Babymassage-und-Rueckbildung/2702651003": "nLmJkLZ9",
      "https://www.asg-bildungsforum.de/kurse/familie/schwangerschaft-baby/kurs/Elternstart-NRW-mit-Elementen-aus-Babymassage-und-Rueckbildung/2702651006": "eJuyKtEp",
      "https://www.asg-bildungsforum.de/kurse/familie/schwangerschaft-baby/kurs/MamaZeit-dein-Rueckbildungsworkout/2702651008": "bvyrd1NH",
      "https://www.asg-bildungsforum.de/kurse/familie/schwangerschaft-baby/kurs/Eltern-online-Entspannt-in-die-Stillzeit-Vorbereitung-fuer-werdende-Eltern/2702611033": "jnomlKdS",
@@ -10745,8 +10745,8 @@
       "maxMonths": 6
      },
      "availability": {
-      "status": "frei",
-      "note": "Freie Plätze verfügbar"
+      "status": "wenige",
+      "note": "Nur noch wenige freie Plätze verfügbar"
      },
      "schedule": {
       "kind": "weekly",
@@ -11094,16 +11094,16 @@
      }
     }
    ],
-   "inputHash": "e674e8ad6815c365c42fba04c78b603bff1e97cc23dfadc7e4a6a3a4cd66511b",
+   "inputHash": "e78656ae8f5527f6e02df13e95eb011a760f98284b72860172d2388487bb71e2",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:22:44+01:00",
-   "changedAt": "2027-01-01T09:31:03+01:00",
+   "checkedAt": "2027-01-01T19:47:27+01:00",
+   "changedAt": "2027-01-01T19:47:27+01:00",
    "read": {
     "whole": "2027-01-01T09:31:03+01:00",
     "until": "2028-01-01",
     "excerpt": "03553abe4e56478f",
-    "lines": "cUjQYrwB7KFT-QS7ZQdM3b7v4E0kxSnKknuyRzJP4SfF9cYDlcu7Mulcu7Mu-1_V0_RzJP4SfF9cYDlcu7MuyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGthelcY5sWZQzAiVZLRQHHnnLsU7K8G-6pY2xIsDGITrCYmOCrvt2oGthelcY5s55JwR9etdE2cou5qjzrd4SUSpY2xIsmulDEoYmOCrvt2oGthKEZoQ755JwR9etdE2cHnnLsUrd4SUSpY2xIsLsOs8NYmOCrvt2oGthad3qJV9tMBMpAjHyEob95VUpk2WZEqpY2xIsFuZhHlYmOCrvt2oGthe5ESx19tMBMpAjHyEoHnnLsUk2WZEqpY2xIsbpieS8dJ8DN6wJkfbl3AtLTuWpRMjBliVoN8VBE0P6T-VpKTpY2xIs_EO_tOcfZF1HYmOCrvt2oGthABdw1FaJkhc7ezT93DPMoAw6T-VpKTpY2xIs0bhLGOcfZF1HFeH6p5exGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnJHoWFpwB7KFT-QS7ZQdM3b7v4E0kxSnKknuyRzJP4SfF9cYDlcu7MuRzJP4SfF9cYDlcu7Mulcu7Mu-1_V0_RzJP4SfF9cYDlcu7MuyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNndJ8DN6wJkfblABdw1FaJkhc7ezT93DjWlQrzT-VpKTpY2xIs0DetCpcfZF1HOKqdIWQ6edm0LC22sK9tMBMp6sIBuGWXeR8Gbf_tATpY2xIsOe-Hd2YmOCrvt2oGth3AtLTuWpRMjBgzsgyEVBE0P6T-VpKTpY2xIswSyvlncfZF1HdJ8DN6wJkfblRB0WQeaJkhc7wwSbxvVfd4yST-VpKTpY2xIsLlSWdocfZF1HYmOCrvt2oGthRB0WQeaJkhc7wwSbxvKMJf6vT-VpKTpY2xIsp-uQcUcfZF1HYmOCrvt2oGth-B9EzY55JwR9uUZENJHnnLsUUOrxE3pY2xIsON0vOvcfZF1HYmOCrvt2oGth-B9EzYPSqbxp_t-JoEHnnLsUUOrxE3pY2xIsTPhdcScfZF1H6ugiiMexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnhPzELTwB7KFT-QS7ZQdM3b7v4E0kxSnKknuyRzJP4SfF9cYDlcu7MuRzJP4SfF9cYDlcu7Mulcu7Mu-1_V0_RzJP4SfF9cYDlcu7MuyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGth-B9EzY9tMBMpsseZ1JHnnLsUUOrxE3pY2xIs8zbkmbcfZF1HYmOCrvt2oGth-B9EzYWZQzAiOxv5cTHnnLsUUOrxE3pY2xIsjL2RJRcfZF1HYmOCrvt2oGth3AtLTuWpRMjBAeE6e6VBE0P6T-VpKTpY2xIswWztiDcfZF1HYmOCrvt2oGthABdw1FaJkhc7jBrr9fPMoAw6_6zMVypY2xIsBoh211cfZF1HYmOCrvt2oGthABdw1FaJkhc7jBrr9fjWlQrz_6zMVypY2xIsgli-AXcfZF1HYmOCrvt2oGth3AtLTuWpRMjBOTb49RVBE0P6T-VpKTpY2xIsUaiKugcfZF1HYmOCrvt2oGth3AtLTuWpRMjBAtahQqVBE0P6T-VpKTpY2xIsAayU9lcfZF1HRq4hW3exGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnGj2SvTwB7KFT-QS7ZQdM3b7v4E0kxSnKknuyRzJP4SfF9cYDlcu7MuRzJP4SfF9cYDlcu7Mulcu7Mu-1_V0_RzJP4SfF9cYDlcu7MuyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGth3AtLTuWpRMjBswQdLQVBE0P6T-VpKTpY2xIs7NZvpwcfZF1HVIcZUsexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
+    "lines": "cUjQYrwB7KFT-QS7ZQdM3b7v4E0kxSnKknuyRzJP4SfF9cYDlcu7Mulcu7Mu-1_V0_RzJP4SfF9cYDlcu7MuyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGthelcY5sWZQzAiVZLRQHHnnLsU7K8G-6pY2xIsDGITrCYmOCrvt2oGthelcY5s55JwR9etdE2cou5qjzrd4SUSpY2xIsmulDEoYmOCrvt2oGthKEZoQ755JwR9etdE2cHnnLsUrd4SUSpY2xIsLsOs8NYmOCrvt2oGthad3qJV9tMBMpAjHyEob95VUpk2WZEqpY2xIsFuZhHlYmOCrvt2oGthe5ESx19tMBMpAjHyEoHnnLsUk2WZEqpY2xIsbpieS8dJ8DN6wJkfbl3AtLTuWpRMjBliVoN8VBE0P6T-VpKTpY2xIs_EO_tOcfZF1HYmOCrvt2oGthABdw1FaJkhc7ezT93DPMoAw6T-VpKTpY2xIs0bhLGOcfZF1HFeH6p5exGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnJHoWFpwB7KFT-QS7ZQdM3b7v4E0kxSnKknuyRzJP4SfF9cYDlcu7MuRzJP4SfF9cYDlcu7Mulcu7Mu-1_V0_RzJP4SfF9cYDlcu7MuyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNndJ8DN6wJkfblABdw1FaJkhc7ezT93DjWlQrzT-VpKTpY2xIs0DetCpcfZF1HOKqdIWQ6edm0LC22sK9tMBMp6sIBuGWXeR8Gbf_tATpY2xIsOe-Hd2OKqdIWQ6edm03AtLTuWpRMjBgzsgyEVBE0P6T-VpKTpY2xIswSyvlncfZF1HdJ8DN6wJkfblRB0WQeaJkhc7wwSbxvVfd4yST-VpKTpY2xIsLlSWdocfZF1HYmOCrvt2oGthRB0WQeaJkhc7wwSbxvKMJf6vT-VpKTpY2xIsp-uQcUcfZF1HYmOCrvt2oGth-B9EzY55JwR9uUZENJHnnLsUUOrxE3pY2xIsON0vOvcfZF1HYmOCrvt2oGth-B9EzYPSqbxp_t-JoEHnnLsUUOrxE3pY2xIsTPhdcScfZF1H6ugiiMexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnhPzELTwB7KFT-QS7ZQdM3b7v4E0kxSnKknuyRzJP4SfF9cYDlcu7MuRzJP4SfF9cYDlcu7Mulcu7Mu-1_V0_RzJP4SfF9cYDlcu7MuyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGth-B9EzY9tMBMpsseZ1JHnnLsUUOrxE3pY2xIs8zbkmbcfZF1HYmOCrvt2oGth-B9EzYWZQzAiOxv5cTHnnLsUUOrxE3pY2xIsjL2RJRcfZF1HYmOCrvt2oGth3AtLTuWpRMjBAeE6e6VBE0P6T-VpKTpY2xIswWztiDcfZF1HYmOCrvt2oGthABdw1FaJkhc7jBrr9fPMoAw6_6zMVypY2xIsBoh211cfZF1HYmOCrvt2oGthABdw1FaJkhc7jBrr9fjWlQrz_6zMVypY2xIsgli-AXcfZF1HYmOCrvt2oGth3AtLTuWpRMjBOTb49RVBE0P6T-VpKTpY2xIsUaiKugcfZF1HYmOCrvt2oGth3AtLTuWpRMjBAtahQqVBE0P6T-VpKTpY2xIsAayU9lcfZF1HRq4hW3exGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnGj2SvTwB7KFT-QS7ZQdM3b7v4E0kxSnKknuyRzJP4SfF9cYDlcu7MuRzJP4SfF9cYDlcu7Mulcu7Mu-1_V0_RzJP4SfF9cYDlcu7MuyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGth3AtLTuWpRMjBswQdLQVBE0P6T-VpKTpY2xIs7NZvpwcfZF1HVIcZUsexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
     "days": "26,35,44,53,62,71,81,131,141,150,160,170,180,190,240,250,260,270,280,290,300,350",
     "at": [
      "41-49",
@@ -11120,7 +11120,7 @@
      "347-355"
     ],
     "other": {
-     "ab-3": "59-67,77-86,128-136,156-175,267-275,277-285",
+     "ab-3": "59-67,77-87,128-136,157-165,167-172,174-175,267-286",
      "ohne-kind": "23-40",
      "kein-kinderangebot": "50-58"
     },
@@ -11134,7 +11134,7 @@
      "https://www.asg-bildungsforum.de/kurse/familie/angebote-im-familientreff/familientreff-flingern/kurs/Eltern-Kind-Kurs-Musik-erleben-mit-allen-Sinnen/2702621039": "6aTR1IBR",
      "https://www.asg-bildungsforum.de/kurse/familie/angebote-im-familientreff/familientreff-flingern/kurs/Eltern-Kind-Kurs-Musik-erleben-mit-allen-Sinnen/2702621040": "GP0OPSEw",
      "https://www.asg-bildungsforum.de/kurse/familie/angebote-im-familientreff/familientreff-flingern/kurs/Eltern-Kind-Kurs-Spiel-und-Bewegung-in-Orientierung-an-Emmi-Pikler/2702621211": "XIhueqca",
-     "https://www.asg-bildungsforum.de/kurse/familie/angebote-im-familientreff/familientreff-flingern/kurs/Elternstart-NRW-mit-Elementen-aus-Babymassage-und-Rueckbildung/2702651003": "xH5qGN1u",
+     "https://www.asg-bildungsforum.de/kurse/familie/angebote-im-familientreff/familientreff-flingern/kurs/Elternstart-NRW-mit-Elementen-aus-Babymassage-und-Rueckbildung/2702651003": "Am_wuNQf",
      "https://www.asg-bildungsforum.de/kurse/familie/angebote-im-familientreff/familientreff-flingern/kurs/Brasilianische-Spielgruppe-Fuer-Eltern-und-Kinder-von-3-bis-6-Jahren/2702621207": "RtFCeiLh",
      "https://www.asg-bildungsforum.de/kurse/familie/angebote-im-familientreff/familientreff-flingern/kurs/Brasilianische-Spielgruppe-Fuer-Eltern-und-Kinder-von-3-bis-6-Jahren/2702621208": "4riWA372",
      "https://www.asg-bildungsforum.de/kurse/familie/angebote-im-familientreff/familientreff-flingern/kurs/Sandkueche-Fuer-Eltern-und-Kinder-ab-ca-15-bis-ca-10-Jahren/2702622337": "t-O7c8Mn",
@@ -11152,6 +11152,288 @@
    "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
    "list": {
     "pages": 4
+   }
+  },
+  "seite:https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-kreativangebote/kategorie/1382?knr=2702621322&browse=backward": {
+   "events": [
+    {
+     "providerId": "asg-bildungsforum",
+     "venueId": "asg-bildungsforum-rath",
+     "title": "Eltern-Kind-Kurs: Bastelspaß, Mo. ab 11.01.",
+     "summary": "Eltern basteln gemeinsam mit ihrem Kind in einer festen Kursreihe.",
+     "category": "buehne",
+     "topics": [
+      "kreativ"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-kreativangebote/kategorie/1382?knr=2702621322&browse=backward",
+     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-kreativangebote/kategorie/1382?knr=2702621322&browse=backward",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "wenige",
+      "note": "Nur noch wenige freie Plätze"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "15:30",
+      "from": "2027-01-11",
+      "count": 9
+     },
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "giakv2s6"
+     }
+    },
+    {
+     "providerId": "asg-bildungsforum",
+     "venueId": "asg-bildungsforum-rath",
+     "title": "Eltern-Kind-Kurs: Bastelspaß, Di. ab 12.01.",
+     "summary": "Eltern basteln gemeinsam mit ihrem Kind in einer festen Kursreihe.",
+     "category": "buehne",
+     "topics": [
+      "kreativ"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-kreativangebote/kategorie/1382?knr=2702621322&browse=backward",
+     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-kreativangebote/kategorie/1382?knr=2702621322&browse=backward",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "Alle freien Plätze belegt, Warteliste"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "15:30",
+      "from": "2027-01-12",
+      "count": 10
+     },
+     "verdict": {
+      "kind": "unklar",
+      "on": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "asg-bildungsforum",
+     "venueId": "asg-bildungsforum-oberkassel",
+     "title": "Natürlich bunt! Malen & Matschen, Mi. ab 13.01.",
+     "summary": "Eltern und Kind malen und matschen gemeinsam mit essbaren Farben in einer festen Kursreihe.",
+     "category": "buehne",
+     "topics": [
+      "kreativ"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-kreativangebote/kategorie/1382?knr=2702621322&browse=backward",
+     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-kreativangebote/kategorie/1382?knr=2702621322&browse=backward",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "Alle freien Plätze belegt, Warteliste"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "16:45",
+      "from": "2027-01-13",
+      "count": 5
+     },
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "89nz63oc"
+     }
+    },
+    {
+     "providerId": "asg-bildungsforum",
+     "venueId": "asg-bildungsforum-achenbachstrasse-144",
+     "title": "Kleine Architekten – Ich baue meine Stadt (Eltern-Kind)",
+     "summary": "Eltern und Kind bauen gemeinsam an einer eigenen kleinen Stadt in einem einmaligen Workshop.",
+     "category": "buehne",
+     "topics": [
+      "kreativ"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-kreativangebote/kategorie/1382?knr=2702621322&browse=backward",
+     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-kreativangebote/kategorie/1382?knr=2702621322&browse=backward",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "Alle freien Plätze belegt, Warteliste"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-27T10:00"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "unklar",
+      "on": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "asg-bildungsforum",
+     "venueId": "asg-bildungsforum-maikammer-18",
+     "title": "Nistkästenbau für kleine Naturfreunde (Eltern-Kind)",
+     "summary": "Eltern und Kind bauen gemeinsam einen Nistkasten für Vögel in einem einmaligen Workshop.",
+     "category": "buehne",
+     "topics": [
+      "kreativ",
+      "tiere-natur"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-kreativangebote/kategorie/1382?knr=2702621322&browse=backward",
+     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-kreativangebote/kategorie/1382?knr=2702621322&browse=backward",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "Alle freien Plätze belegt, Warteliste"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-27T10:00"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "unklar",
+      "on": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "asg-bildungsforum",
+     "venueId": "asg-bildungsforum-oberkassel",
+     "title": "Natürlich bunt! Malen & Matschen, Mi. ab 03.03.",
+     "summary": "Eltern und Kind malen und matschen gemeinsam mit essbaren Farben in einer festen Kursreihe.",
+     "category": "buehne",
+     "topics": [
+      "kreativ"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-kreativangebote/kategorie/1382?knr=2702621322&browse=backward",
+     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-kreativangebote/kategorie/1382?knr=2702621322&browse=backward",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung möglich"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "16:45",
+      "from": "2027-03-03",
+      "count": 5
+     },
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "3uoyjf5p"
+     }
+    },
+    {
+     "providerId": "asg-bildungsforum",
+     "venueId": "asg-bildungsforum-am-scheitenweg-4",
+     "title": "Eltern-Kind-Workshop: Kreativ auf Keramik – Teller liebevoll gestalten",
+     "summary": "Eltern und Kind gestalten gemeinsam einen Teller aus Keramik in einem einmaligen Workshop.",
+     "category": "buehne",
+     "topics": [
+      "kreativ"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-kreativangebote/kategorie/1382?knr=2702621322&browse=backward",
+     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-kreativangebote/kategorie/1382?knr=2702621322&browse=backward",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "Alle freien Plätze belegt, Warteliste"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-06T10:00"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "unklar",
+      "on": "2027-01-01"
+     }
+    }
+   ],
+   "inputHash": "fcb8dd2b843e4e7ca4dbb13b1d2176cd5285a7ce735cb65576fed54d1dc726fc",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T19:47:27+01:00",
+   "changedAt": "2027-01-01T19:47:27+01:00",
+   "read": {
+    "whole": "2027-01-01T19:47:27+01:00",
+    "until": "2028-01-01",
+    "excerpt": "8164b5bd31328fa1",
+    "lines": "Kb66YqwB7KFTdhQo_VdM3b7v4E0kxSnKknuyRzJP4Sgb50RRAUQxj8RzJP4Sgb50RRAUQxj8AUQxj8RzJP4Sgb50RRAUQxj8yRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnOKqdIWQ6edm0ajtDQV55JwR9etdE2cWXeR8GVuCj0JLwzWToKwXir9cfZF1HdJ8DN6wJkfblajtDQVPSqbxptGKjskWXeR8GKYtt7FLwzWTokbNo4qcfZF1HdJ8DN6wJkfblpzJfzR9tMBMpAjHyEoq4hoRoT-VpKTn4pmNY6CnYZncfZF1HdJ8DN6wJkfblzDYaf-aJkhc7wwSbxvPMoAw6UOrxE3VhUOlcdfqmrMcfZF1HdJ8DN6wJkfblqjptzJaJkhc7wwSbxvPMoAw6UOrxE3GVwHRj-bPZddcfZF1HYmOCrvt2oGthpzJfzR9tMBMpEda95oq4hoRoT-VpKTn4pmNYSMxvyocfZF1HdJ8DN6wJkfblTOF6yfaJkhc70PI9LIPMoAw6UOrxE3Ifo65uV71PBucfZF1HA_ki6YexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
+    "days": "28,38,48,58,68,78,88",
+    "at": [
+     "25-34",
+     "35-44",
+     "45-54",
+     "55-64",
+     "65-74",
+     "75-84",
+     "85-94"
+    ]
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
    }
   }
  },
@@ -11267,6 +11549,30 @@
    "since": "2027-01-01",
    "reason": "kein-treffer",
    "lastTry": "2027-01-01"
+  },
+  {
+   "id": "asg-bildungsforum-achenbachstrasse-144",
+   "name": "Familienzentrum St. Paulus",
+   "address": "Achenbachstraße 144, 40237 Düsseldorf",
+   "district": "Düsseltal",
+   "geo": {
+    "lat": 51.2367323,
+    "lon": 6.7996105
+   },
+   "since": "2027-01-01",
+   "foundOn": "2027-01-01"
+  },
+  {
+   "id": "asg-bildungsforum-maikammer-18",
+   "name": "Familienzentrum St. Nikolaus",
+   "address": "Maikammer 18, 40589 Düsseldorf",
+   "district": "Himmelgeist",
+   "geo": {
+    "lat": 51.1691507,
+    "lon": 6.8055523
+   },
+   "since": "2027-01-01",
+   "foundOn": "2027-01-01"
   }
  ],
  "added": {
@@ -11293,7 +11599,7 @@
      "YmOCrvt2oGthZsGcrKPSqbxpgCq8Qe"
     ],
     "on": "2027-01-01",
-    "confirmedAt": "2027-01-01T12:03:48+01:00"
+    "confirmedAt": "2027-01-01T20:00:34+01:00"
    }
   },
   "5zsws60n": {

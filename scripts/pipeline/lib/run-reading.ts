@@ -4,9 +4,17 @@
  * fragt ein zweiter Durchgang gezielt nach ihnen. Den Modellaufruf liefert der Aufrufer (`io/extract.ts`).
  */
 import type { Provider } from "../../../src/domain/schema.ts";
-import { knownLabel, type PlaceFinding, type PlacesBefore, type ReadAnswer, readAnswer } from "./answer.ts";
+import {
+  knownLabel,
+  newLabel,
+  type PlaceFinding,
+  type PlacesBefore,
+  type ReadAnswer,
+  readAnswer,
+  withFindsAt,
+} from "./answer.ts";
 import { checkOffers } from "./check-offers.ts";
-import { complaintsOf, placeFinding } from "./complaints.ts";
+import { complaintsOf, droppedLines, placeFinding } from "./complaints.ts";
 import { type ComposeContext, type Composed, compose, type Placed } from "./compose.ts";
 import { detailsAt, placeDetails, shownIn, withDetailSize } from "./details.ts";
 import { type CallRecord, callRecordOf, type ExtractOutcome, type ExtractResult, type ModelReply } from "./extract.ts";
@@ -34,6 +42,8 @@ export interface ReadRequest extends Pick<ComposeContext, "horizon" | "freeDays"
   maxChars: number;
   model: string;
   fallbackModel: string;
+  /** sieht nach, wenn ein Kurs für unter Dreijährige aussortiert bleibt (`droppedLines`); ist es das lesende, niemand */
+  recheckModel: string;
   call: (model: string, user: string) => Promise<ModelReply>;
   /** Ortsbuch des Anbieters (Plan 0077, E2); ohne gilt `venueId`, auch wenn die Antwort einen anderen Ort nennt */
   places?: PlaceBook | undefined;
@@ -50,6 +60,8 @@ interface Judged {
   /** Was am Ort auffällt: Einwände, die auch unter `complaints` stehen, und Fragen */
   places: PlaceFinding[];
   notes: string[];
+  /** `droppedLines` */
+  dropped: number[];
   answer?: ReadAnswer;
 }
 
@@ -59,6 +71,9 @@ const leavesMore = (a: Judged, b: Judged) =>
   a.complaints.length === b.complaints.length
     ? questionsOf(a).length > questionsOf(b).length
     : a.complaints.length > b.complaints.length;
+
+/** Einwände außer denen zu aussortierten Zeilen, davon gibt es je Zeile einen (`droppedLines`) */
+const otherComplaints = ({ complaints, dropped }: Judged) => complaints.length - dropped.length;
 
 const TOO_LARGE: Stop = { kind: "fehler", reason: "Ein Eintrag ist mit seinen Detailseiten zu groß" };
 /** Eine Detailseite, deren Kurs auf der Liste niemand erkennt, geht mit jedem Teil mit; da hilft kein Aufteilen */
@@ -125,24 +140,35 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
 
   const judge = async (
     output: unknown,
-    { reading, rows, part }: Question,
+    question: Question,
     required: ReadonlySet<number>,
     before: PlacesBefore | undefined,
   ): Promise<Judged> => {
+    const { reading, rows } = question;
     const shown = { numbers: new Set(rows.map((r) => r.n)), titles: reading.events.map((e) => e.title), required };
     const read = readAnswer(output, shown);
-    if (!read.ok) return { errors: read.errors, complaints: [], places: [], notes: [] };
-    const known = before ? { before } : {};
-    const placed = await settlePlaces(read.answer, reading, p.details ?? "", p.places);
-    const answer = { ...placed.answer, ...known };
+    if (!read.ok) return { errors: read.errors, complaints: [], places: [], notes: [], dropped: [] };
+    const answer = await settlePlaces(read.answer, reading, p.details ?? "", p.places);
+    return assess({ ...answer, ...(before ? { before } : {}) }, question, required);
+  };
+
+  /** Was gegen eine Antwort spricht, deren Orte feststehen */
+  const assess = (answer: ReadAnswer, { reading, rows, part }: Question, required: ReadonlySet<number>): Judged => {
+    const titles = reading.events.map((e) => e.title);
     const ctx = context();
     const state = compose([answer], reading, { ...ctx, isPart: part !== undefined });
     // Nur wonach dieser Aufruf fragte; auf einer Seite in Teilen steht ein bekanntes Angebot meist in einem anderen
     const gone = state.missing.flatMap((i) => {
       const event = required.has(i) ? reading.events[i] : undefined;
-      return event ? [{ event, label: knownLabel(i, shown.titles) }] : [];
+      return event ? [{ event, label: knownLabel(i, titles) }] : [];
     });
     const { isExcerptNew, lines: page } = reading;
+    const unstated = [
+      ...answer.events.flatMap((e, i) => (e.placeDoubt ? [`${newLabel(i, e.fields.title)}: ${e.placeDoubt}`] : [])),
+      ...[...answer.known].flatMap(([i, r]) =>
+        "placeDoubt" in r && r.placeDoubt ? [`${knownLabel(i, titles)}: ${r.placeDoubt}`] : [],
+      ),
+    ];
     const answered = {
       ...ctx,
       ...state,
@@ -151,8 +177,8 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
       page,
       hints: p.provider.programme.flatMap((g) => g.hint ?? []),
       isExcerptNew,
-      ...known,
-      unplaced: p.places ? [...placed.complaints, ...state.unplaced] : [],
+      ...(answer.before ? { before: answer.before } : {}),
+      unplaced: p.places ? [...unstated, ...state.unplaced] : [],
     };
     return {
       answer,
@@ -160,17 +186,26 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
       complaints: complaintsOf(answered),
       places: state.offers.flatMap((o) => placeFinding(o, answered) ?? []),
       notes: state.notes,
+      dropped: droppedLines(answered),
     };
   };
 
-  /** Ein Teil: eine Antwort, höchstens eine Nachbesserung, dann das Fallback-Modell */
+  /**
+   * Ein Teil: eine Antwort, höchstens eine Nachbesserung, dann das Fallback-Modell. Sortiert eine gültige Antwort ein
+   * Angebot für unter Dreijährige aus, sieht der Richter nach (Plan 0101, Nachtrag 4).
+   */
   const askPart = async (
     question: Question,
     user: string,
     required: ReadonlySet<number>,
   ): Promise<ReadAnswer | Stop> => {
     const part = question.part && `${question.part.index}/${question.part.count}`;
-    const attempt = async (step: "extract" | "fallback", model: string, message: string, before?: PlacesBefore) => {
+    const attempt = async (
+      step: "extract" | "fallback" | "recheck",
+      model: string,
+      message: string,
+      before?: PlacesBefore,
+    ) => {
       const reply = await p.call(model, message);
       const judged =
         reply.abort || reply.truncated || reply.output == null
@@ -226,10 +261,37 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
     }
     if (best?.judged?.answer) {
       models.add(best.model);
-      doubts += best.judged.complaints.length;
-      const open = [...best.judged.complaints, ...questionsOf(best.judged)];
+      let result = { ...best.judged, answer: best.judged.answer };
+      const said: string[] = [];
+      if (result.dropped.length > 0 && p.recheckModel !== best.model) {
+        const { reply, judged, valid } = await attempt("recheck", p.recheckModel, user);
+        if (reply.abort) return { kind: "abort", abort: reply.abort };
+        const second = valid ? judged?.answer : undefined;
+        const answer = second && withFindsAt(result.answer, second, result.dropped);
+        const both = answer && assess(answer, question, required);
+        // Ein Kurs, an dem dafür etwas anderes nicht stimmt, ist kein Gewinn
+        const isBetter =
+          both &&
+          both.errors.length === 0 &&
+          both.dropped.length < result.dropped.length &&
+          otherComplaints(both) <= otherComplaints(result);
+        if (isBetter) {
+          models.add(p.recheckModel);
+          result = { ...both, answer };
+        }
+        const outcome = !second
+          ? "ohne gültige Antwort"
+          : !answer
+            ? "sieht dort kein weiteres Angebot für uns"
+            : isBetter
+              ? "Angebot gefunden"
+              : "Angebot gefunden, aber es passt nicht zu seinen Zeilen, zählt nicht";
+        said.push(`Zweiter Blick (${p.recheckModel}): ${outcome}`);
+      }
+      doubts += result.complaints.length;
+      const open = [...result.complaints, ...questionsOf(result), ...said];
       notes.push(...open.map((c) => (part ? `Teil ${part}: ${c}` : c)));
-      return best.judged.answer;
+      return result.answer;
     }
     const reason = last.judged
       ? `ungültig nach Wiederholung: ${last.judged.errors.slice(0, 3).join("; ")}`

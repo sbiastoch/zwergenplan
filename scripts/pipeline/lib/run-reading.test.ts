@@ -56,6 +56,7 @@ const read = (f: ReturnType<typeof fake>, over: Partial<ReadRequest> = {}) =>
     maxChars: 25_000,
     model: "haiku",
     fallbackModel: "sonnet",
+    recheckModel: "opus",
     call: f.call,
     ...over,
   });
@@ -194,6 +195,129 @@ describe("runReading: eine Antwort", () => {
       abort: "limit",
     });
     expect((await read(fake(invalid, invalid, reply({ abort: "limit" })))).outcome.kind).toBe("abort");
+  });
+
+  describe("bleibt ein Kurs für unter Dreijährige aussortiert, sieht der Richter nach (Plan 0101, Nachtrag 4)", () => {
+    const page = [...HEAD, "Turnen für Kids von 2 bis 4 Jahren", "mittwochs 10 bis 11.30 Uhr", "PEKiP freitags 9 Uhr"];
+    // wie im Nachtlauf: Haupt- und Fallback-Modell sind dasselbe
+    const over = { reading: firstReading(page.slice(0, 4)), fallbackModel: "haiku" };
+    const both = { ...over, reading: firstReading(page) };
+    const [turnen, pekip] = [newOffer("Turnen", "3-4"), newOffer("PEKiP", "5")];
+    const noKids = (lines: string, reason = "ohne-kind") => ({ lines, reason });
+    const dropped = says([], [], [noKids("3-4")]);
+    const look = async (first: ModelReply, third: ModelReply, req: Partial<ReadRequest>) => {
+      const { outcome } = await read(fake(first, first, third), req);
+      if (outcome.kind !== "ok") throw new Error("ok erwartet");
+      return { titles: outcome.events.map((e) => e.title).sort(), last: outcome.warnings?.at(-1) };
+    };
+
+    it("findet er ihn, kommt der Kurs dazu", async () => {
+      const f = fake(dropped, dropped, says([turnen]));
+      const r = await read(f, over);
+      expect(r.outcome).toEqual({
+        kind: "ok",
+        events: [expect.objectContaining({ title: "Turnen" })],
+        at: ["3-4"],
+        other: {},
+        model: "haiku+opus",
+        warnings: ["Zweiter Blick (opus): Angebot gefunden"],
+      });
+      expect(steps(r)).toEqual([
+        ["extract", "haiku", "ok"],
+        ["extract", "haiku", "ok"],
+        ["recheck", "opus", "ok"],
+      ]);
+      expect(f.seen[2]?.user).toBe(f.seen[0]?.user);
+    });
+
+    it("nur auf den aussortierten Zeilen zählt, was er sagt: Nichts anderes fällt weg oder kommt dazu", async () => {
+      const found = { titles: ["PEKiP", "Turnen"], last: "Zweiter Blick (opus): Angebot gefunden" };
+      const first = says([pekip], [], [noKids("3-4")]);
+      expect(await look(first, says([turnen], [], [noKids("5")]), both)).toEqual(found);
+      const only = says([], [], [noKids("3-4"), noKids("5", "fremd")]);
+      expect(await look(only, says([turnen, pekip]), both)).toEqual({ ...found, titles: ["Turnen"] });
+    });
+
+    it("ein bekanntes, das die erste Antwort nicht mehr sah, bleibt; eines, das nur er für weg hält, auch", async () => {
+      const known = {
+        ...both,
+        reading: {
+          ...both.reading,
+          events: [rawEvent("Turnen"), rawEvent("PEKiP")],
+          asked: new Set([0, 1]),
+        },
+      };
+      const same = (key: string, lines: string) => ({ key, state: "gleich", lines });
+      const gone = (key: string) => ({ key, state: "weg" });
+      const first = says([], [gone("K1"), same("K2", "5")], [noKids("3-4")]);
+      const second = says([], [same("K1", "3-4"), gone("K2")], [noKids("5")]);
+      expect((await look(first, second, known)).titles).toEqual(["PEKiP", "Turnen"]);
+    });
+
+    it("sortiert er ihn nur mit einem anderen Grund aus, bleibt es bei der ersten Antwort samt Einwand", async () => {
+      for (const reason of ["fremd", "kein-kinderangebot", "ohne-termin"]) {
+        const r = await read(fake(dropped, dropped, says([], [], [noKids("3-4", reason)])), over);
+        expect(r.outcome).toMatchObject({ events: [], model: "haiku", doubts: 1 });
+      }
+    });
+
+    it("ist die Zeile nur die Überschrift eines Angebots, das schon dasteht, kommt es nicht doppelt", async () => {
+      const list = [...HEAD, "Kurse für Kinder von 1 bis 3 Jahren", "PEKiP", "mittwochs 10 bis 11.30 Uhr"];
+      const first = says([newOffer("PEKiP", "4-5")], [], [noKids("3")]);
+      const second = says([newOffer("PEKiP für Kinder von 1 bis 3 Jahren", "3-5")]);
+      expect(await look(first, second, { ...over, reading: firstReading(list) })).toEqual({
+        titles: ["PEKiP"],
+        last: "Zweiter Blick (opus): sieht dort kein weiteres Angebot für uns",
+      });
+    });
+
+    it("stimmt an seinem Fund selbst etwas nicht, zählt er nicht", async () => {
+      const times = { start: "14:00", end: "15:00", from: "2026-10-09" };
+      const friday: RawEvent["schedule"] = { kind: "weekly", weekdays: ["FR"], ...times };
+      const wrong = (lines: string) =>
+        says([newOffer("Turnen", lines, { schedule: friday, cost: "kostenpflichtig", price: "12 €" })]);
+      const not = {
+        titles: [],
+        last: "Zweiter Blick (opus): Angebot gefunden, aber es passt nicht zu seinen Zeilen, zählt nicht",
+      };
+      expect(await look(dropped, wrong("3-4"), over)).toEqual(not);
+      // auch nicht, wenn es drei Einwände gegen einen tauscht
+      const [line = "", time = ""] = page.slice(2);
+      const thrice = { ...over, reading: firstReading([...HEAD, line, time, line, time, line, time]) };
+      expect(await look(says([], [], [noKids("3-8")]), wrong("3-8"), thrice)).toEqual(not);
+    });
+
+    it("findet er nur einen von zwei Kursen, zählt der", async () => {
+      const two = [...page.slice(0, 4), "Tanzen ab 1 Jahr", "montags 9 Uhr"];
+      const req = { ...over, reading: firstReading(two) };
+      const first = says([], [], [noKids("3-6")]);
+      expect((await look(first, says([turnen], [], [noKids("5-6")]), req)).titles).toEqual(["Turnen"]);
+    });
+
+    it("bestätigt er das Urteil oder scheitert er, bleibt die Antwort, und beides steht im Bericht", async () => {
+      const failed = "ohne gültige Antwort";
+      for (const [third, said] of [
+        [dropped, "sieht dort kein weiteres Angebot für uns"],
+        [invalid, failed],
+        [truncated, failed],
+        [reply({ error: "Zeitüberschreitung" }), failed],
+      ] as const) {
+        const r = await read(fake(dropped, dropped, third), over);
+        expect(r.outcome).toMatchObject({ kind: "ok", events: [], model: "haiku", doubts: 1 });
+        expect(r.outcome).toMatchObject({
+          warnings: [expect.stringContaining("nennt ein Alter unter 3 Jahren"), `Zweiter Blick (opus): ${said}`],
+        });
+      }
+      const limit = await read(fake(dropped, dropped, reply({ abort: "limit" })), over);
+      expect(limit.outcome).toEqual({ kind: "abort", abort: "limit" });
+    });
+
+    it("lenkt schon die Nachbesserung ein, ist nur anderes offen oder las der Richter selbst, sieht niemand nach", async () => {
+      expect((await read(fake(dropped, says([turnen])), over)).calls).toHaveLength(2);
+      expect((await read(fake(incomplete, incomplete))).calls).toHaveLength(2);
+      const opus = { ...over, model: "opus", fallbackModel: "opus" };
+      expect((await read(fake(dropped, dropped), opus)).calls).toHaveLength(2);
+    });
   });
 
   it("ist das Fallback-Modell dasselbe, gibt es keinen dritten Aufruf", async () => {
@@ -585,6 +709,23 @@ describe("runReading: große Seite in Teilen", () => {
         { title: "PEKiP", sourceUrl: TEST_PAGE },
         { title: "Babymassage", sourceUrl: SECOND },
       ],
+    });
+  });
+
+  it("der Richter sieht nur in dem Teil nach, der etwas aussortiert (Plan 0101, Nachtrag 4)", async () => {
+    const kids = lines.map((l) => (l === "Babymassage" ? "Turnen für Kids von 2 bis 4 Jahren" : l));
+    const dropped = says([], [], [{ lines: "7-8", reason: "ohne-kind" }]);
+    const f = fake(first, dropped, dropped, says([newOffer("Turnen", "7-8", friday)]));
+    const r = await read(f, { ...parts, reading: { ...reading(), lines: firstReading(kids).lines } });
+    expect(r.calls.map((c) => [c.step, c.part])).toEqual([
+      ["extract", "1/2"],
+      ["extract", "2/2"],
+      ["extract", "2/2"],
+      ["recheck", "2/2"],
+    ]);
+    expect(r.outcome).toMatchObject({
+      events: [{ title: "PEKiP" }, { title: "Turnen" }],
+      warnings: ["Teil 2/2: Zweiter Blick (opus): Angebot gefunden"],
     });
   });
 

@@ -96,6 +96,7 @@ function site() {
         maxChars: o.maxChars ?? 25_000,
         model: "haiku",
         fallbackModel: "haiku",
+        recheckModel: "haiku",
         call: async (_, user) => {
           messages.push(user);
           const output = replies.length > 1 ? replies.shift() : replies[0];

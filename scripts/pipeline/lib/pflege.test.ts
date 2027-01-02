@@ -3,19 +3,22 @@ import { shortId } from "../../../src/domain/ids.ts";
 import type { Anbieter, Provider } from "../../../src/domain/schema.ts";
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
 import { chainsOf, neighborIds, termineHints, twinsOf } from "./admission-input.ts";
-import type { DiscoverState, Seite } from "./discover-state.ts";
+import type { DiscoverState, PflegeErgebnis, Seite } from "./discover-state.ts";
 import { resumeOf } from "./exploration.ts";
 import {
   careOrder,
   careParticipants,
   comparisonRaws,
+  decidingPage,
   durableUnitIds,
   explorationAfter,
+  hasLessUnread,
   hasNextStage,
   inRest,
   type Judged,
   listPages,
   markVerworfen,
+  nextDateFirst,
   nextState,
   openExploration,
   outcomeOf,
@@ -24,8 +27,10 @@ import {
   pflegeReport,
   pflegeStateMessage,
   programmeCommitMessage,
+  readCourses,
   rejectedUrls,
   seiteKey,
+  sharedOffer,
   simulateNight,
   standOf,
   unreadOf,
@@ -511,6 +516,7 @@ describe("pflegeReport (E5)", () => {
           startAbrufe: 1,
           gesperrt: ["https://example.org/x"],
           offen: 12,
+          mitEntschieden: [{ url: "https://example.org/b/kurs/x/271-2518", grund: "nachtlauf" }],
           beendet: ["langsam.example.org: HTTP 429"],
           kandidaten: [],
         },
@@ -527,6 +533,7 @@ describe("pflegeReport (E5)", () => {
     expect(md).toContain("robots.txt gesperrt: https://example.org/x");
     expect(md).toContain("- keine weiteren Anfragen an langsam.example.org: HTTP 429");
     expect(md).toContain("- noch 12 Adressen offen");
+    expect(md).toContain("- 1 weitere Adressen zeigen nur, was schon geprüft ist oder der Nachtlauf schon liest");
   });
 });
 
@@ -643,11 +650,108 @@ describe("Angefangene Erkundung (Plan 0102, E3)", () => {
     ]);
   });
 
+  it("je Reihe der nächste Termin zuerst, dann der letzte, vergangene am Ende, alles andere an seinem Platz (Nachtrag 6)", () => {
+    const urls = [
+      "treff-2026-09-04",
+      "kurs/271-2518",
+      "treff-2026-11-13",
+      "treff-2026-11-20",
+      "tanz-2026-12-04",
+      "treff-2026-10-02",
+      "liste",
+      "treff-2026-11-06",
+      "tanz-2026-11-27",
+    ].map((path) => `https://example.org/${path}`);
+    const sorted = nextDateFirst(urls, (url) => sharedOffer(url, TODAY));
+    expect(sorted.map((url) => url.replace("https://example.org/", ""))).toEqual([
+      "kurs/271-2518",
+      "treff-2026-11-06",
+      "treff-2026-11-20",
+      "tanz-2026-11-27",
+      "liste",
+      "treff-2026-11-13",
+      "tanz-2026-12-04",
+      "treff-2026-10-02",
+      "treff-2026-09-04",
+    ]);
+  });
+
+  it("welche Seite über die übrigen zum selben Angebot entscheidet (Nachtrag 6)", () => {
+    for (const kind of ["kurs", "reihe", "vorbei"] as const) {
+      const by = (...results: PflegeErgebnis[]) =>
+        decidingPage(
+          kind,
+          results.map((ergebnis, i) => ({ ergebnis, i })),
+        )?.i;
+      expect(by("deckungsgleich")).toBe(0);
+      expect(by("ohne-ertrag")).toBeUndefined();
+      expect(by("fehler", "fehler", "ohne-ertrag")).toBeUndefined();
+      expect(by("unklar", "fehler", "ohne-ertrag")).toBe(2);
+      // nicht die zuletzt geprüfte, sondern die mit dem bekannten Angebot
+      expect(by("deckungsgleich", "fehler")).toBe(0);
+      expect(by("deckungsgleich", "ohne-ertrag")).toBe(0);
+      // ein neuer Termin sagt noch nichts über die übrigen Tage
+      expect(by("anhaengen")).toBe(kind === "kurs" ? 0 : undefined);
+      expect(by("budget")).toBe(kind === "kurs" ? 0 : undefined);
+    }
+  });
+
+  describe("welche Kurse der Nachtlauf liest, und zu welchen die App ein Angebot zeigt (Nachtrag 6)", () => {
+    const list = "https://example.org/liste";
+    const at = (nr: string) => `https://example.org/a/kurs/x/${nr}`;
+    const page = (url: string, over: object = {}) => ({ url, kind: "html" as const, use: "termine" as const, ...over });
+    const read = (...nrs: string[]) => ({
+      read: { whole: "", excerpt: "", lines: "", at: [], details: Object.fromEntries(nrs.map((nr) => [at(nr), "a"])) },
+    });
+    const ofCourse = (nr: string, over: Partial<RawEvent> = {}) => event({ url: at(nr), sourceUrl: list, ...over });
+    const coursesOf = (programme: Anbieter["programme"], units: Record<string, UnitState>, broken: string[] = []) =>
+      Object.fromEntries([...readCourses({ programme }, { units }, broken)].map(([k, v]) => [k.split(" ")[1], v]));
+
+    it("von Liste, Kursseite und eigener Programmseite; eine dauerhaft gescheiterte und eine Info-Seite zählen nicht", () => {
+      const units = {
+        [`seite:${list}`]: unit([ofCourse("271-1001")], read("271-1001", "271-1002")),
+        [`seite:${at("271-1003")}`]: unit([event({ sourceUrl: at("271-1003") })]),
+      };
+      const own = [page(list), page(at("271-1003")), page(at("271-1004")), page(at("271-1005"), { use: "info" })];
+      expect(coursesOf(own, units)).toEqual({
+        "271-1001": true,
+        "271-1002": false,
+        "271-1003": true,
+        "271-1004": false,
+      });
+      expect(coursesOf(own, units, [`seite:${list}`])).toEqual({ "271-1003": true, "271-1004": false });
+    });
+
+    it("was der Aufnahme-Richter zurückhielt, zeigt die App nicht", () => {
+      const kinds = ["neu", "vorhanden", "unklar", "falsch", "unpassend", "widerspruch"] as const;
+      const nrs = kinds.map((_, i) => `271-100${i}`);
+      const events = kinds.map((kind, i) => ofCourse(nrs[i] ?? "", { verdict: { kind, on: TODAY } }));
+      const units = { [`seite:${list}`]: unit(events, read(...nrs)) };
+      const shown = Object.entries(coursesOf([page(list, { auto: TODAY })], units)).filter(([, isShown]) => isShown);
+      expect(shown.map(([nr]) => nr)).toEqual(["271-1000"]);
+    });
+
+    it("ein vermisstes Angebot steht weiter in der App; ein Kurs, den die Liste nur verlinkt, ist nicht gelesen", () => {
+      const kept = [{ event: ofCourse("271-1001"), since: NOW, last: TODAY, nights: 1, unclear: 0 }];
+      const units = { [`seite:${list}`]: unit([ofCourse("271-1002")], { ...read("271-1001"), kept }) };
+      expect(coursesOf([page(list)], units)).toEqual({ "271-1001": true });
+    });
+  });
+
+  it("ein anderer Wochentag ist eine andere Gruppe (Nachtrag 6)", () => {
+    const key = (day: string) => sharedOffer(`https://example.org/krabbelgruppe-${day}`, TODAY)?.key;
+    expect(key("2026-11-05")).toBe(key("2026-11-12"));
+    expect(key("2026-11-05")).not.toBe(key("2026-11-10"));
+  });
+
   it("eine Ruhe oder Ablehnung unter der sortierten Adresse gilt für die Liste", () => {
     const sorted = "https://example.org/kurse?kat=40&sort_field=ort&sort_order=asc";
     expect(seiteKey(sorted)).toBe(seiteKey("https://example.org/kurse?kat=40"));
     const grund = { grund: "Dublette", datum: TODAY };
     expect(rejectedUrls([{ abgelehnt: [{ url: sorted, ...grund }] }])("https://example.org/kurse?kat=40")).toBe(true);
+    const course = rejectedUrls([{ abgelehnt: [{ url: "https://example.org/baby/kurs/x/271-P1250", ...grund }] }]);
+    expect(course("https://example.org/suche/kurs/x/271-P1250")).toBe(true);
+    expect(course("https://example.org/suche/kurs/x/271-P1251")).toBe(false);
   });
 
   it("gelesene Übersichten holt erst der nächste Termin wieder, ungelesene schon die nächste Etappe (Plan 0104, E10)", () => {
@@ -668,6 +772,9 @@ describe("Angefangene Erkundung (Plan 0102, E3)", () => {
       return unreadOf(x).offen.map((y) => y.url);
     };
     expect([open(true), open(false)]).toEqual([[unread], [unread, read]]);
+    // gelesene Übersichten und Kandidaten halten eine Etappe nicht für erfolglos, aus der weniger Ungelesenes blieb
+    expect(e.offen).toHaveLength(before.offen.length + 1);
+    expect([hasLessUnread(before, e), hasLessUnread(e, e), hasLessUnread(e, undefined)]).toEqual([true, false, true]);
     // auch die Etappe danach weiß noch, welche schon gelesen ist
     const later = leftOver({ before: e, crawl: { open: [{ url: URL_B, score: 3 }], visited: [] }, overviews: [] });
     expect(later?.offen.map((x) => [x.url, x.score])).toEqual([

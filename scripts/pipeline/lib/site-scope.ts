@@ -64,6 +64,8 @@ export interface CrawlScope {
   anchors: ReadonlyArray<{ url: string; shared: boolean }>;
   /** normalisierte URLs, die der Katalog schon nennt, ohne die eigenen Info-Seiten */
   known: ReadonlySet<string>;
+  /** Kurse, deren Seite der Nachtlauf liest (`courseKey`), und ob die App ein Angebot dazu zeigt; nur die Pflege füllt es */
+  courses: ReadonlyMap<string, boolean>;
   /** URL-Präfixe der Programmseiten von Sammelkalendern (`role: aggregator`), normalisiert */
   aggregatorPrefixes: readonly string[];
   /** Hosts, für die der Katalog schon `render: browser` nutzt */
@@ -106,7 +108,8 @@ export function crawlScope(
   catalog: Catalog,
   umbrellas = umbrellaHosts(catalog),
   /** Kursseiten, die der Nachtlauf über `detail` schon liest: bekannt wie eine Katalogseite (Plan 0102, E2) */
-  readPages: Iterable<string> = [],
+  readPages: readonly string[] = [],
+  courses: CrawlScope["courses"] = new Map(),
 ): CrawlScope {
   const starts = startsOf(provider, umbrellas);
   const anchors = [...starts, ...provider.programme.filter((g) => g.blocked || g.despiteRobots).map((g) => g.url)].map(
@@ -130,7 +133,7 @@ export function crawlScope(
   const browserHosts = new Set(
     catalog.flatMap((p) => p.programme.flatMap((g) => (g.render === "browser" ? (hostOf(g.url) ?? []) : []))),
   );
-  return { providerId: provider.id, starts, anchors, known, aggregatorPrefixes, browserHosts, umbrellas };
+  return { providerId: provider.id, starts, anchors, known, courses, aggregatorPrefixes, browserHosts, umbrellas };
 }
 
 /**

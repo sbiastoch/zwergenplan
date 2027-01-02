@@ -75,7 +75,7 @@
    "inputHash": "0a2266ac263b5676e5e4ce00662695870ca6fc17a9277d6a92c4d3f018238760",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T14:32:53+01:00",
+   "checkedAt": "2027-01-02T00:36:24+01:00",
    "changedAt": "2027-01-01T09:31:03+01:00",
    "read": {
     "whole": "2027-01-01T14:32:53+01:00",
@@ -144,7 +144,7 @@
    "inputHash": "275d38b2ff1ca88c972963e0bc186eefcd5f7b0950f367d425a143b3b8b14d3e",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T14:32:53+01:00",
+   "checkedAt": "2027-01-02T00:36:24+01:00",
    "changedAt": "2027-01-01T09:31:03+01:00",
    "read": {
     "whole": "2027-01-01T14:32:53+01:00",
@@ -204,7 +204,7 @@
    "inputHash": "0badaf55c123d0bf4b502b2ced5e607b2d01ae3099a9aeb1f5dbc52a1895d6dd",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T14:32:53+01:00",
+   "checkedAt": "2027-01-02T00:36:24+01:00",
    "changedAt": "2027-01-01T09:31:03+01:00",
    "read": {
     "whole": "2027-01-01T14:32:53+01:00",
@@ -234,61 +234,23 @@
    "events": [
     {
      "providerId": "ev-familienzentren-diakonie-duesseldorf",
-     "venueId": "ev-familienzentren-diakonie-duesseldorf-ort-unklar",
-     "title": "Miteinander erleben – Bewegungs- und Kreativzeit (1–3 Jahre)",
-     "summary": "Gemeinsames Bewegen und Gestalten für Eltern mit Kindern von 1 bis 3 Jahren im Familienzentrum Benrath.",
-     "category": "krabbel-spielgruppen",
-     "topics": [
-      "eltern-kind-gruppe",
-      "bewegung",
-      "kreativ"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-benrath/veranstaltungen-fz-benrath",
-     "sourceUrl": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-benrath/veranstaltungen-fz-benrath",
-     "age": {
-      "minMonths": 12,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung telefonisch oder per E-Mail beim Familienzentrum"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "MO"
-      ],
-      "start": "16:30",
-      "end": "18:00",
-      "from": "2027-01-11",
-      "count": 9
-     },
-     "verdict": {
-      "kind": "neu",
-      "on": "2027-01-01",
-      "since": "2027-01-01"
-     }
-    },
-    {
-     "providerId": "ev-familienzentren-diakonie-duesseldorf",
-     "venueId": "ev-familienzentren-diakonie-duesseldorf-ort-unklar-2",
+     "venueId": "ev-familienzentren-diakonie-duesseldorf-familienzentrum-benrath",
      "title": "Familienzeit Trödeln-Spielen-Begegnen",
-     "summary": "Zwangloses Beisammensein für Familien zum Trödeln, Spielen und Begegnen im Familienzentrum Benrath.",
+     "summary": "Kinderflohmarkt in Tischform: Familien verkaufen gut erhaltene Kinderkleidung und Spielsachen oder stöbern nach Schnäppchen.",
      "category": "krabbel-spielgruppen",
      "topics": [
       "spielgruppe",
       "elterntreff"
      ],
      "format": "einmalig",
-     "registration": "ohne-anmeldung",
-     "cost": "kostenlos",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "5 € pro Tisch",
      "url": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-benrath/veranstaltungen-fz-benrath",
      "sourceUrl": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-benrath/veranstaltungen-fz-benrath",
      "availability": {
-      "status": "ohne-anmeldung"
+      "status": "unbekannt",
+      "note": "Tischreservierung telefonisch oder per E-Mail beim Familienzentrum"
      },
      "schedule": {
       "kind": "dates",
@@ -298,153 +260,94 @@
         "end": "2027-04-16T17:00"
        }
       ]
-     },
-     "verdict": {
-      "kind": "unklar",
-      "on": "2027-01-01"
-     }
-    },
-    {
-     "providerId": "ev-familienzentren-diakonie-duesseldorf",
-     "venueId": "ev-familienzentren-diakonie-duesseldorf-ort-unklar-3",
-     "title": "Elterncafé",
-     "summary": "Regelmäßiger zwangloser Austausch für Eltern bei Kaffee im Familienzentrum Benrath.",
-     "category": "treffs-cafes",
-     "topics": [
-      "elterncafe",
-      "elterntreff"
-     ],
-     "format": "regelmaessig",
-     "registration": "ohne-anmeldung",
-     "cost": "kostenlos",
-     "url": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-benrath/veranstaltungen-fz-benrath",
-     "sourceUrl": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-benrath/veranstaltungen-fz-benrath",
-     "availability": {
-      "status": "ohne-anmeldung"
-     },
-     "schedule": {
-      "kind": "monthly",
-      "nth": 3,
-      "weekday": "WE",
-      "start": "15:00",
-      "from": "2027-01-20"
-     },
-     "verdict": {
-      "kind": "unpassend",
-      "on": "2027-01-01"
      }
     }
    ],
-   "inputHash": "9a7689a72d7e8e9fa4bd064183ebe568ea6fdf06704b2b079962348d52fba483",
+   "inputHash": "feda3954daccdacacb024d2b6168be5cdf9c52dd15d51238c79cf23da16ae935",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T14:06:43+01:00",
-   "changedAt": "2027-01-01T14:06:43+01:00",
-   "pending": {
-    "inputHash": "feda3954daccdacacb024d2b6168be5cdf9c52dd15d51238c79cf23da16ae935",
-    "read": {
-     "whole": "2027-01-01T14:32:53+01:00",
-     "until": "2028-01-01",
-     "excerpt": "5c52e95ebaafcbb4",
-     "lines": "euG-8QwB7KFTwJ3jZBjX8n05pPKSLiuTQ3_vjWul0N2Vnuk8PbZfjCA1IMpIL5f_GfjX5gBnNZXMG_nJRCM7VuCj0JOc09Mm2e-fzF_4reO9UwTZnLOc09MmhqgeiyIO1R8WOc09MmvYK9Qo5ZMD9IOc09MmoIi2oYUAuIgXOc09Mm0z6jEObgdtfcOc09Mms6I9npMg9HiBOc09MmUJiLGc76WL9f9LdUgbOc09Mmr2_MkUFmksOvOc09MmgtdgIvMyWWuwOc09MmCAgF3JNiC7oqOc09MmMl7s-dnGG3HdetHAiAMSwh2K",
-     "at": [
-      "36-39"
-     ],
-     "other": {
-      "ab-3": "17-20,27-29,33-35,40-42,46-48",
-      "ohne-kind": "21-26,43-45",
-      "fremd": "13-16,30-32"
-     },
-     "details": {
-      "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-benrath/veranstaltungen-fz-benrath/miteinander-erleben-bewegungs-und-kreativzeit-fuer-eltern-und-kinder-im-alter-von-1-3-jahren-1-2027": "gankU5Rg",
-      "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-benrath/veranstaltungen-fz-benrath/pyjamaandacht": "XEIynqck",
-      "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-benrath/veranstaltungen-fz-benrath/faq-nachmittag": "ewNRR67D",
-      "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-benrath/veranstaltungen-fz-benrath/ich-kann-das-gelassen-durch-die-autonomiephase-der-kinder-1-2027": "rLRJcUlJ",
-      "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-benrath/veranstaltungen-fz-benrath/tauferinnerungsgottesdienst": "n8WRHh5P",
-      "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-benrath/veranstaltungen-fz-benrath/kuschelmonster-selber-machen": "cx8ICfQS",
-      "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-benrath/veranstaltungen-fz-benrath/osterbacken-fuer-eltern-und-kinder-ab-4-jahren": "0moTIBWl",
-      "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-benrath/veranstaltungen-fz-benrath/familienzeit-troedeln-spielen-begegnen": "000jxk4D",
-      "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-benrath/veranstaltungen-fz-benrath/sommerfest": "nj6tmr5Z",
-      "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-benrath/veranstaltungen-fz-benrath/elterncafe": "XApLxviC",
-      "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-benrath/veranstaltungen-fz-benrath/andacht-kindgerecht": "ej7h5p4s"
-     }
-    },
-    "model": "haiku",
-    "events": [
-     {
-      "providerId": "ev-familienzentren-diakonie-duesseldorf",
-      "venueId": "ev-familienzentren-diakonie-duesseldorf-familienzentrum-benrath",
-      "title": "Familienzeit Trödeln-Spielen-Begegnen",
-      "summary": "Kinderflohmarkt in Tischform: Familien verkaufen gut erhaltene Kinderkleidung und Spielsachen oder stöbern nach Schnäppchen.",
-      "category": "krabbel-spielgruppen",
-      "topics": [
-       "spielgruppe",
-       "elterntreff"
-      ],
-      "format": "einmalig",
-      "registration": "mit-anmeldung",
-      "cost": "kostenpflichtig",
-      "price": "5 € pro Tisch",
-      "url": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-benrath/veranstaltungen-fz-benrath",
-      "sourceUrl": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-benrath/veranstaltungen-fz-benrath",
-      "availability": {
-       "status": "unbekannt",
-       "note": "Tischreservierung telefonisch oder per E-Mail beim Familienzentrum"
-      },
-      "schedule": {
-       "kind": "dates",
-       "dates": [
-        {
-         "start": "2027-04-16T15:00",
-         "end": "2027-04-16T17:00"
-        }
-       ]
-      }
-     }
-    ],
-    "since": "2027-01-01T14:32:53+01:00"
-   },
+   "checkedAt": "2027-01-02T00:36:24+01:00",
+   "changedAt": "2027-01-02T00:36:24+01:00",
    "read": {
-    "whole": "2027-01-01T14:06:43+01:00",
+    "whole": "2027-01-01T14:32:53+01:00",
     "until": "2028-01-01",
-    "excerpt": "3b6e8f912112c7ec",
-    "lines": "jeHJ4FwB7KFTwJ3jZBjX8n05pPKSLiuTQ3_vjWul0N2Vnuk8PbZfjCA1IMpIL5f_GfjX5gBnNZXMG_nJRCM7VuCj0JOc09Mm2e-fzF_4reO9UwTZnLOc09MmhqgeiyIO1R8WOc09MmvYK9Qo5ZMD9IOc09MmoIi2oYUAuIgXOc09Mm0z6jEObgdtfcOc09Mms6I9npMg9HiBOc09MmUJiLGc76WL9f9LdUgbOc09Mmr2_MkUFmksOvOc09MmgtdgIvMyWWuwOc09MmCAgF3JNiC7oqOc09MmMl7s-dnGG3HdetHAiAMSwh2K",
+    "excerpt": "5c52e95ebaafcbb4",
+    "lines": "euG-8QwB7KFTwJ3jZBjX8n05pPKSLiuTQ3_vjWul0N2Vnuk8PbZfjCA1IMpIL5f_GfjX5gBnNZXMG_nJRCM7VuCj0JOc09Mm2e-fzF_4reO9UwTZnLOc09MmhqgeiyIO1R8WOc09MmvYK9Qo5ZMD9IOc09MmoIi2oYUAuIgXOc09Mm0z6jEObgdtfcOc09Mms6I9npMg9HiBOc09MmUJiLGc76WL9f9LdUgbOc09Mmr2_MkUFmksOvOc09MmgtdgIvMyWWuwOc09MmCAgF3JNiC7oqOc09MmMl7s-dnGG3HdetHAiAMSwh2K",
     "at": [
-     "11,13-16",
-     "11,36-39",
-     "11,43-45"
+     "36-39"
     ],
     "other": {
      "ab-3": "17-20,27-29,33-35,40-42,46-48",
-     "ohne-kind": "21-26,30-32"
+     "ohne-kind": "21-26,43-45",
+     "fremd": "13-16,30-32"
     },
-    "doubts": 3
+    "details": {
+     "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-benrath/veranstaltungen-fz-benrath/miteinander-erleben-bewegungs-und-kreativzeit-fuer-eltern-und-kinder-im-alter-von-1-3-jahren-1-2027": "gankU5Rg",
+     "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-benrath/veranstaltungen-fz-benrath/pyjamaandacht": "XEIynqck",
+     "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-benrath/veranstaltungen-fz-benrath/faq-nachmittag": "ewNRR67D",
+     "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-benrath/veranstaltungen-fz-benrath/ich-kann-das-gelassen-durch-die-autonomiephase-der-kinder-1-2027": "rLRJcUlJ",
+     "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-benrath/veranstaltungen-fz-benrath/tauferinnerungsgottesdienst": "n8WRHh5P",
+     "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-benrath/veranstaltungen-fz-benrath/kuschelmonster-selber-machen": "cx8ICfQS",
+     "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-benrath/veranstaltungen-fz-benrath/osterbacken-fuer-eltern-und-kinder-ab-4-jahren": "0moTIBWl",
+     "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-benrath/veranstaltungen-fz-benrath/familienzeit-troedeln-spielen-begegnen": "000jxk4D",
+     "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-benrath/veranstaltungen-fz-benrath/sommerfest": "nj6tmr5Z",
+     "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-benrath/veranstaltungen-fz-benrath/elterncafe": "XApLxviC",
+     "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-benrath/veranstaltungen-fz-benrath/andacht-kindgerecht": "ej7h5p4s"
+    }
    },
-   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
-   "auto": {
-    "checks": []
-   }
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
   },
   "seite:https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-oberkassel/veranstaltungen-fz-oberkassel": {
+   "events": [],
+   "inputHash": "08a4f51928ed33c07a694e01e3706cf627f6406ff180ca8094e924739c46fa05",
+   "model": "haiku",
+   "status": "keine-termine",
+   "checkedAt": "2027-01-02T00:36:24+01:00",
+   "changedAt": "2027-01-02T00:36:24+01:00",
+   "emptySince": "2027-01-02T00:36:24+01:00",
+   "read": {
+    "whole": "2027-01-01T14:32:53+01:00",
+    "until": "2028-01-01",
+    "excerpt": "a253c2faade11066",
+    "lines": "FTtpzcwB7KFTyBD0YSjX8n05pPKSLiuTQ3_vjWul0N2Vnuk8PbZfjCA1IMpI99Ch0tjX5gBnb_LaKnKsdRU8Oc09MmIt1lvMGCtivhOc09MmdTh0KZgS2v7hOc09MmNY7xsyhKtQtPOc09MmrSp0j4Ge9CvmOc09Mm_LnMGHpsZm_ROc09Mme1dH7PVlvAl7Oc09MmcvC5t4XL9wf0Oc09MmMl7s-dnGG3HdetHAiAMSwh2K",
+    "at": [],
+    "other": {
+     "ab-3": "13-14",
+     "ohne-kind": "16-24,31-36",
+     "fremd": "25-30"
+    },
+    "details": {
+     "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-oberkassel/veranstaltungen-fz-oberkassel/musikpaedagogische-grundausbildung-auf-japanisch-fuer-eltern-und-kinder-von-4-bis-6-jahren": "7rwzT3c8",
+     "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-oberkassel/veranstaltungen-fz-oberkassel/singen-level-up-entdecke-deine-stimmliche-magie-im-mini-chor-ensemble-1-2027": "CdvB-yeT",
+     "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-oberkassel/veranstaltungen-fz-oberkassel/yoga-kleingruppe-1-2027": "yJmLpCzN",
+     "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-oberkassel/veranstaltungen-fz-oberkassel/all-ways-sing-gesangsgruppe-1-2027": "yNZKqW-2",
+     "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-oberkassel/veranstaltungen-fz-oberkassel/musik-maeuse-1-2027": "hgFGXr0h",
+     "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-oberkassel/veranstaltungen-fz-oberkassel/fiw-familie-im-wandel-baby-fuer-eltern-mit-babys-im-ersten-lebensjahr-1-2027": "IxNdxcJi",
+     "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-oberkassel/veranstaltungen-fz-oberkassel/erste-hilfe-bei-saeuglingen-und-kindern": "N5H9CKtg",
+     "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-oberkassel/veranstaltungen-fz-oberkassel/gelassen-grenzen-setzen-wie-sie-ihr-kind-mit-ruhe-und-klarheit-begleiten": "6EeUmiwe"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  },
+  "seite:https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-unterrath-lichtenbroich/veranstaltungen-fz-unterrath-lichtenbroich": {
    "events": [
     {
      "providerId": "ev-familienzentren-diakonie-duesseldorf",
-     "venueId": "ev-familienzentren-diakonie-duesseldorf-ort-unklar-4",
-     "title": "Musik-Mäuse für Eltern und Kinder ab 1 Jahr (1-2027)",
-     "summary": "Gemeinsames Singen und Musizieren für Eltern mit Kindern ab einem Jahr, als feste Reihe angelegt.",
-     "category": "musik",
+     "venueId": "ev-familienzentren-diakonie-duesseldorf-evangelisches-familienzentrum-nrw-un",
+     "title": "Bewegungsspiele für Eltern und Kinder (2–4 Jahre)",
+     "summary": "Gemeinsame Bewegungsspiele für Eltern und Kinder im Alter von 2 bis 4 Jahren.",
+     "category": "bewegung",
      "topics": [
-      "musik",
-      "singen",
+      "bewegung",
       "eltern-kind-gruppe"
      ],
-     "format": "kurs",
+     "format": "regelmaessig",
      "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-oberkassel/veranstaltungen-fz-oberkassel",
-     "sourceUrl": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-oberkassel/veranstaltungen-fz-oberkassel",
+     "cost": "kostenlos",
+     "url": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-unterrath-lichtenbroich/veranstaltungen-fz-unterrath-lichtenbroich",
+     "sourceUrl": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-unterrath-lichtenbroich/veranstaltungen-fz-unterrath-lichtenbroich",
      "age": {
-      "minMonths": 12,
+      "minMonths": 24,
       "maxMonths": 36
      },
      "availability": {
@@ -456,34 +359,61 @@
       "weekdays": [
        "TH"
       ],
-      "start": "15:15",
-      "end": "16:15",
-      "from": "2027-01-14",
-      "count": 10
+      "start": "16:30",
+      "end": "18:00",
+      "from": "2027-01-14"
      },
      "verdict": {
-      "kind": "neu",
+      "kind": "fremd",
       "on": "2027-01-01",
-      "since": "2027-01-01"
+      "against": "zsvcm5mq"
      }
-    },
+    }
+   ],
+   "inputHash": "635d991998506a751a754630136cf4cafb8c7625f89553a13eb54585cb3ef676",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-02T00:36:24+01:00",
+   "changedAt": "2027-01-01T19:47:27+01:00",
+   "read": {
+    "whole": "2027-01-01T19:47:27+01:00",
+    "until": "2028-01-01",
+    "excerpt": "aa6eb172a1a4a2af",
+    "lines": "eOI26kwB7KFTDH3Pg7jX8n05pPKSLiuTQ3_vjWul0N2Vnuk8PbZfjCA1IMpI0VZWNHjX5gBn7P5Yl8PU1SDrOc09MmkA88TjLbtYLiOc09MmRj_CCOcedKGTOc09MmzqPFN1HofuICOc09Mm4DMlWUniTBtPOc09Mm-UDRqqy8esPQc334VPOc09Mm7zCOwZPkjeUPOc09Mm9_YKxguDxPD4Oc09MmMl7s-dnGG3HdetHAiAMSwh2K",
+    "at": [
+     "22-24"
+    ],
+    "other": {
+     "ab-3": "25-27",
+     "ohne-kind": "16-21,28-37",
+     "ohne-termin": "13-15"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
+  },
+  "seite:https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-urdenbach": {
+   "events": [
     {
      "providerId": "ev-familienzentren-diakonie-duesseldorf",
-     "venueId": "ev-familienzentren-diakonie-duesseldorf-ort-unklar-5",
-     "title": "FiW - Familie im Wandel - Baby (1/2027)",
-     "summary": "Begleitung für Eltern mit Babys im ersten Lebensjahr, mit Austausch und Themen rund um das Familienleben mit dem neuen Kind. Feste Reihe.",
-     "category": "babykurse",
+     "venueId": "ev-familienzentren-diakonie-duesseldorf-evangelisches-familienzentrum-nrw-ur",
+     "title": "Kletterfrösche und Grashüpfer (1/2027), Sa 9.30–10.30 Uhr",
+     "summary": "Gemeinsames Klettern und Bewegen für Eltern und Kinder ab anderthalb Jahren im Familienzentrum Urdenbach. Anmeldung erforderlich.",
+     "category": "bewegung",
      "topics": [
-      "elterntreff"
+      "eltern-kind-turnen",
+      "bewegung"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "url": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-oberkassel/veranstaltungen-fz-oberkassel",
-     "sourceUrl": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-oberkassel/veranstaltungen-fz-oberkassel",
+     "url": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-urdenbach",
+     "sourceUrl": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-urdenbach",
      "age": {
-      "minMonths": 0,
-      "maxMonths": 12
+      "minMonths": 18,
+      "maxMonths": 36
      },
      "availability": {
       "status": "unbekannt",
@@ -492,68 +422,77 @@
      "schedule": {
       "kind": "weekly",
       "weekdays": [
-       "WE"
+       "SA"
       ],
-      "start": "11:15",
-      "end": "12:45",
-      "from": "2027-02-24",
-      "count": 5
+      "start": "09:30",
+      "end": "10:30",
+      "from": "2027-01-16",
+      "count": 10
      },
      "verdict": {
-      "kind": "neu",
-      "on": "2027-01-01",
-      "since": "2027-01-01"
+      "kind": "fremd",
+      "on": "2027-01-02",
+      "against": "6r98uzid"
+     }
+    },
+    {
+     "providerId": "ev-familienzentren-diakonie-duesseldorf",
+     "venueId": "ev-familienzentren-diakonie-duesseldorf-evangelisches-familienzentrum-nrw-ur",
+     "title": "Kletterfrösche und Grashüpfer (2/2027), Sa 10.45–11.45 Uhr",
+     "summary": "Gemeinsames Klettern und Bewegen für Eltern und Kinder ab anderthalb Jahren im Familienzentrum Urdenbach. Anmeldung erforderlich.",
+     "category": "bewegung",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-urdenbach",
+     "sourceUrl": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-urdenbach",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung telefonisch oder per E-Mail beim Familienzentrum"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "SA"
+      ],
+      "start": "10:45",
+      "end": "11:45",
+      "from": "2027-01-16",
+      "count": 10
+     },
+     "verdict": {
+      "kind": "fremd",
+      "on": "2027-01-02"
      }
     }
    ],
-   "inputHash": "66a1c353c565597f2b788fd4e3ba2de6379184bcf90929f57bc1ba09c2961622",
+   "inputHash": "c52dd5524a1b9b6f897e4f20c1a21bb26c2266f133e88f1d29663931e2ad80bc",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T14:06:43+01:00",
-   "changedAt": "2027-01-01T14:06:43+01:00",
-   "pending": {
-    "inputHash": "08a4f51928ed33c07a694e01e3706cf627f6406ff180ca8094e924739c46fa05",
-    "read": {
-     "whole": "2027-01-01T14:32:53+01:00",
-     "until": "2028-01-01",
-     "excerpt": "a253c2faade11066",
-     "lines": "FTtpzcwB7KFTyBD0YSjX8n05pPKSLiuTQ3_vjWul0N2Vnuk8PbZfjCA1IMpI99Ch0tjX5gBnb_LaKnKsdRU8Oc09MmIt1lvMGCtivhOc09MmdTh0KZgS2v7hOc09MmNY7xsyhKtQtPOc09MmrSp0j4Ge9CvmOc09Mm_LnMGHpsZm_ROc09Mme1dH7PVlvAl7Oc09MmcvC5t4XL9wf0Oc09MmMl7s-dnGG3HdetHAiAMSwh2K",
-     "at": [],
-     "other": {
-      "ab-3": "13-14",
-      "ohne-kind": "16-24,31-36",
-      "fremd": "25-30"
-     },
-     "details": {
-      "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-oberkassel/veranstaltungen-fz-oberkassel/musikpaedagogische-grundausbildung-auf-japanisch-fuer-eltern-und-kinder-von-4-bis-6-jahren": "7rwzT3c8",
-      "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-oberkassel/veranstaltungen-fz-oberkassel/singen-level-up-entdecke-deine-stimmliche-magie-im-mini-chor-ensemble-1-2027": "CdvB-yeT",
-      "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-oberkassel/veranstaltungen-fz-oberkassel/yoga-kleingruppe-1-2027": "yJmLpCzN",
-      "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-oberkassel/veranstaltungen-fz-oberkassel/all-ways-sing-gesangsgruppe-1-2027": "yNZKqW-2",
-      "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-oberkassel/veranstaltungen-fz-oberkassel/musik-maeuse-1-2027": "hgFGXr0h",
-      "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-oberkassel/veranstaltungen-fz-oberkassel/fiw-familie-im-wandel-baby-fuer-eltern-mit-babys-im-ersten-lebensjahr-1-2027": "IxNdxcJi",
-      "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-oberkassel/veranstaltungen-fz-oberkassel/erste-hilfe-bei-saeuglingen-und-kindern": "N5H9CKtg",
-      "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-oberkassel/veranstaltungen-fz-oberkassel/gelassen-grenzen-setzen-wie-sie-ihr-kind-mit-ruhe-und-klarheit-begleiten": "6EeUmiwe"
-     }
-    },
-    "model": "haiku",
-    "events": [],
-    "since": "2027-01-01T14:32:53+01:00"
-   },
+   "checkedAt": "2027-01-02T00:36:24+01:00",
+   "changedAt": "2027-01-02T00:36:24+01:00",
    "read": {
-    "whole": "2027-01-01T14:06:43+01:00",
-    "until": "2028-01-01",
-    "excerpt": "17a33aed7c385d1c",
-    "lines": "ez2CeZwB7KFTyBD0YSjX8n05pPKSLiuTQ3_vjWul0N2Vnuk8PbZfjCA1IMpI99Ch0tjX5gBnb_LaKnKsdRU8Oc09MmIt1lvMGCtivhOc09MmdTh0KZgS2v7hOc09MmNY7xsyhKtQtPOc09MmrSp0j4Ge9CvmOc09Mm_LnMGHpsZm_ROc09Mme1dH7PVlvAl7Oc09MmcvC5t4XL9wf0Oc09MmMl7s-dnGG3HdetHAiAMSwh2K",
+    "whole": "2027-01-02T00:36:24+01:00",
+    "until": "2028-01-02",
+    "excerpt": "613b232bcb417379",
+    "lines": "NFRCltwB7KFTSeKm5NjX8n05pPKSLiuTQ3_vjWul0N2Vnuk8PbZfjCA1IMpIy63Xdj3wy1ALpXsIpIH_V6KdvE_K5P9wkhnwxPDQhvlI2WmasFGQI8yuufgifNEftR60oIvIRDPhAgDkKdaPRC4us_5cP5ADfNEftRJXLzj0FPjcSUDkKdaPyjbuBSWNgrIcfNEftRfFI0X9lh54cRMl7s-diC04BBiLzSTTOrmqhqXHberYfNEftRQrZ84pMl7s-dKdoEqRiLzSTTRNasUA5cP5ADfNEftRQrZ84pMl7s-dWaYngUOUdaqVOzcKYjQrZ84pkCTBl9UPxI3_uhnHdvjX5gBnNf2MNlZvWGew_BL89iOc09MmVFL-S-Bv9cCKKYtt7FOc09MmTB7Gq7KzcOUxOVJJ-uOc09MmgapVuk0ToKKlOc09MmgtdgIv4LbrJVceV47WOc09Mm7V9c0nKji0zsG6l2w2Oc09MmmSf1abFWGb8zOc09Mm5gGExe6BlUYyOc09Mm5lrkNT5gGExesjgX5PDkKdaPBRb0BU1D6VUMuyw7AjJ_CIXBSRgAKKZUdI0vU4goluMl7s-dnGG3HdetHAiAMSwh2K",
     "at": [
-     "11,25-27",
-     "11,28-30"
+     "18,59-62",
+     "18,63-66"
     ],
     "other": {
-     "ab-3": "13-15",
-     "ohne-kind": "16-21,31-36",
-     "vorbei": "22-24"
-    },
-    "doubts": 2
+     "ab-3": "71-73",
+     "ohne-kind": "67-70",
+     "ohne-termin": "74-77"
+    }
    },
    "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
    "auto": {
@@ -652,6 +591,18 @@
    "since": "2027-01-01",
    "reason": "kein-treffer",
    "lastTry": "2027-01-01"
+  },
+  {
+   "id": "ev-familienzentren-diakonie-duesseldorf-evangelisches-familienzentrum-nrw-ur",
+   "name": "Evangelisches Familienzentrum NRW Urdenbach",
+   "address": "Südallee 98, 40593 Düsseldorf",
+   "district": "Urdenbach",
+   "geo": {
+    "lat": 51.1537758,
+    "lon": 6.8819328
+   },
+   "since": "2027-01-02",
+   "foundOn": "2027-01-02"
   }
  ],
  "unclearIssued": 5,
@@ -829,6 +780,16 @@
     "on": "2027-01-01",
     "text": "17UW3ebfekCR"
    }
+  },
+  "mglqoacz": {
+   "age": {
+    "on": "2027-01-02",
+    "text": "xPUW9M_D6Pia"
+   },
+   "places": {
+    "on": "2027-01-02",
+    "text": "xPUW9M_D6Pia"
+   }
   }
  },
  "factPages": [
@@ -836,7 +797,7 @@
    "url": "https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-benrath/veranstaltungen-fz-benrath/miteinander-erleben-bewegungs-und-kreativzeit-fuer-eltern-und-kinder-im-alter-von-1-3-jahren-1-2027",
    "kind": "html",
    "since": "2027-01-01",
-   "used": "2027-01-01"
+   "used": "2027-01-02"
   }
  ],
  "pageSearch": {

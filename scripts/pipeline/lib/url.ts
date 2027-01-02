@@ -78,6 +78,59 @@ export const samePage = (a: string, b: string): boolean => (normalizeUrl(a) ?? a
  */
 const COURSE_NUMBER = /^(?!20\d\d-\d\d(?:-\d\d)?$)(?=(?:.*\d){5})\p{L}{0,3}\d[\p{L}\d]*(?:[-.]\p{L}{0,3}\d+)*$/u;
 
+/** Kursnummer am Ende des Pfads */
+function courseNumber(url: string): string | undefined {
+  const last = parseUrl(url)?.pathname.split("/").findLast(Boolean);
+  return last !== undefined && COURSE_NUMBER.test(last) ? last.toLowerCase() : undefined;
+}
+
+/**
+ * Tag, Woche oder Monat in jeder Schreibweise, auch mit Uhrzeit: `12-01-27`, `7.1.2027`, `12-01-2027-1000`, `2027-1-12`,
+ * `2027-kw02`, `kw02-2027`, `01-2027`, `20270112`
+ */
+const DATE_LIKE =
+  /^(?:20\d\d(?:[-.]|kw).*|kw.*|\d{1,2}[-.]\d{1,2}[-.](?:20)?\d\d(?:[-.].*)?|(?:0?[1-9]|1[0-2])[-.]20\d\d|20\d\d(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])t?\d*)$/;
+
+/**
+ * Website und Kursnummer, wenn die Adresse die Seite eines Kurses ist: Buchungssysteme führen ihn in jeder Rubrik und
+ * in der Suche unter eigener Adresse (Plan 0101, Nachtrag 6). Kurze reine Zahlen zählen nicht, denn Redaktionssysteme
+ * vergeben sie je Inhaltsart (`/node/12345`, `/media/12345`) und auch an Listen. Strenger als `courseNumber`, denn
+ * wer hier zusammenfällt, wird gar nicht erst gelesen
+ */
+export function courseKey(url: string): string | undefined {
+  const number = courseNumber(url);
+  if (number === undefined || /^\d{1,7}$/.test(number) || DATE_LIKE.test(number)) return undefined;
+  return `${hostOf(url)} ${number}`;
+}
+
+/** `krabbelgruppe-am-dienstag-01-12-26`, `offener-treff-2027-12-30`: ein Titel, dahinter der Tag */
+const DATED_TITLE = /^(.*\p{L}.*?)-(?:(20\d\d)-(\d\d)-(\d\d)|(\d\d)-(\d\d)-((?:20)?\d\d))$/u;
+/** Hier ist der Tag der Beginn eines Durchgangs, oder jede Ausgabe nennt anderes */
+const NO_SERIES =
+  /kurs|programm|plan|termine|woche|kalender|veranstaltungen|brief|newsletter|(?:^|-)(?:ab|vom|seit|start\w*|beginn\w*)(?:-|$)/i;
+
+/**
+ * Reihe und Tag, wenn die Seite einen von mehreren Terminen zeigt: dieselbe Adresse ohne den Tag hinter dem Titel. Eine
+ * Tagesansicht (`/kalender/2027-01-12/`) gehört zu keiner, denn an jedem Tag steht dort anderes. Weiter als zwei Jahre
+ * weg ist es kein Tag, sondern etwa eine Uhrzeit (`turnen-10-15-11-45`)
+ */
+export function seriesOf(url: string, today: string): { key: string; date: string } | undefined {
+  const own = normalizeUrl(url);
+  if (own === undefined || own.includes("?")) return undefined;
+  const parts = own.split("/");
+  for (const [i, part] of parts.entries()) {
+    const m = DATED_TITLE.exec(part);
+    const title = m?.[1];
+    if (!m || title === undefined || NO_SERIES.test(title)) continue;
+    const year = m[2] ?? `20${m[7]?.slice(-2)}`;
+    const date = `${year}-${m[3] ?? m[6]}-${m[4] ?? m[5]}`;
+    const isDay = new Date(`${date}T12:00:00Z`).toJSON()?.startsWith(date);
+    if (!isDay || Math.abs(Number(year) - Number(today.slice(0, 4))) > 2) continue;
+    return { key: parts.with(i, title).join("/"), date };
+  }
+  return undefined;
+}
+
 /** Was zeigt, zu welchem Kurs ein Angebot gehört */
 export interface Linked {
   format: string;
@@ -88,10 +141,8 @@ export interface Linked {
 /** Website und Nummer, wenn die Adresse zur eigenen Seite des Angebots führt und nicht zur Liste, auf der es steht */
 function courseOf(o: Linked): { host: string | undefined; number: string } | undefined {
   if (o.url === undefined || o.sourceUrl === undefined || samePage(o.url, o.sourceUrl)) return undefined;
-  const last = parseUrl(o.url)?.pathname.split("/").findLast(Boolean);
-  return last !== undefined && COURSE_NUMBER.test(last)
-    ? { host: hostOf(o.url), number: last.toLowerCase() }
-    : undefined;
+  const number = courseNumber(o.url);
+  return number === undefined ? undefined : { host: hostOf(o.url), number };
 }
 
 /**

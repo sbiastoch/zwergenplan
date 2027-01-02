@@ -79,6 +79,15 @@ Es gilt `pnpm verify`. E2E entfällt (Workflow, Pipeline, Doku), ebenso `/browse
 | 53114490370 (2027-01-01) | potsdam, Etappe 5 | Anbieter mit offenen Websites und drei neue | 16 Seiten, alle wieder entfernt | 90 Min. |
 | 53159058662 (2027-01-01) | potsdam, Etappe 7 | 2 Anbieter mit offenen Websites | 0 Seiten | 80 Min., 1.546 Abrufe, 2 Websites offen |
 | 53145497946 (2027-01-01) | oldenburg, Termin nach Zeitplan | 21 von 21 Anbietern | 1 Seite | 83 Min., 9.040 Abrufe, 6 Websites offen |
+| 53159044168 (2027-01-01) | vrr, Etappe 3 | 50 Anbieter | 4 Seiten | 87 Min., 14.008 Abrufe, 19 Websites offen |
+| 53169360458 (2027-01-01) | potsdam, Etappe 8 | 2 Anbieter mit offenen Websites | 0 Seiten | 61 Min., 31 Kandidaten, 1 Website offen (Musikschule) |
+| 53177357445 (2027-01-01) | potsdam, Etappe 9 | nur noch die Musikschule | 0 Seiten | 60 Min., 631 Abrufe, kein Kandidat; Anlass für Nachtrag 5 |
+| 53185373913 (2027-01-01) | potsdam, Etappe 10 | nur noch die Musikschule | – | von Hand abgebrochen, sie hätte nur weitergelesen |
+| 53195981330 (2027-01-01) | oldenburg, nächste Etappe nach 53171692005 | 3 Anbieter mit offenen Websites | 0 Seiten | 81 Min., 1.670 Abrufe, 74 Kandidaten: 41 deckungsgleich, 32 ohne Ertrag, 1 ruht; 2 Websites offen |
+| 53206199651 (2027-01-01) | oldenburg, Folgeetappe | – | – | von Hand abgebrochen: Jeder offene Kurs des BTB ist unter anderer Adresse schon gelesen, sonst sind Haushaltspläne und Statistikdaten offen (`docs/ideas.md`) |
+| 53198807760 (2027-01-01) | vrr, Etappe 4 | 19 Anbieter mit offenen Websites | 4 Seiten | 86 Min., 6.258 Abrufe, 250 Kandidaten; neu in der App drei Angebote, vier Dubletten der Diakonie weg; 14 Websites offen |
+| 53218308279 (2027-01-02) | vrr, Etappe 5 | 14 Anbieter mit offenen Websites | 0 Seiten | 82 Min., 6.043 Abrufe, 247 Kandidaten: 118 deckungsgleich, 117 ohne Ertrag, 7 unklar, 5 ruhen; 12 Websites offen |
+| 53227918551 (2027-01-02) | vrr, Etappe 6 | – | – | nach drei Minuten von Hand abgebrochen: Der Abgleich der Kursnummern (AWO, DRK, efa, Kaiserswerth, ASG) ergab unter den offenen Adressen nur einen Kurs, den der Nachtlauf nicht schon liest (efa 271-2518, nur über die Kurssuche erreichbar) |
 
 Der Lauf brachte nichts. Eine Gemeinde verlinkt einen Download ohne Dateiendung (`?sdm_process_download=1`), dahinter liegt ein PDF mit 3,7 MB. Der Seitenfinder zerlegte es als HTML, und das hielt den ganzen Prozess an, über drei Stunden ohne eine Zeile im Log. Seit `a66a9745` erkennt er Dateien am Inhalt: Ein PDF wird gelesen, alles andere übergangen. Zur Kontrolle liefen die 13 Websites, die damals offen waren, noch einmal: gut 1.200 Seiten in 400 Sekunden, kein Stillstand.
 
@@ -155,6 +164,8 @@ Der erste Stand warf beim Fortsetzen zu viel weg, darunter das eigene Profil von
 
 Bei nappydancers blieben trotz der Regel zu den Plattformen 342 Adressen offen, alle von fremden Anbietern. Es waren Kandidaten aus früheren Etappen, die auf ihren Beweis warteten. `exploreSite` holt sie nicht mehr, also galt keiner je als geprüft, und die Website wäre nie fertig geworden. Jetzt entfallen sie (`io/pflege.ts`). Gemessen an allen gespeicherten Ständen: genau diese 342, sonst keine.
 
+**Oldenburg, Etappe 4 (53171692005, 2027-01-01): belegt.** Für nappydancers brauchte die Pflege noch 3 Abrufe, und nichts ist mehr offen. Angehängt hat sie eine Seite des Olantis mit einem neuen Kurs: Babyschwimmen für 4 bis 12 Monate, zehn Freitage ab 19. März (`2kpo10rl`), 223 → 224 Angebote. Offen sind noch der btb (103 Adressen), der DSC (13) und die Website der Stadt (574, davon 510 auf `opendata.oldenburg.de`, das nicht antwortete). Die nächste Etappe folgte von selbst.
+
 **Oldenburg nach Etappe 3 und dem Nachtlauf 53111294067:** 119 weitere Seiten der EFB, des Stadtteiltreffs Kreyenbrück und von nappydancers brachten nichts Neues, 56 davon zeigten bekannte Angebote, 61 keine für kleine Kinder. Der Bestand liegt bei 221 Angeboten von 20 Anbietern. Darin stehen die acht neuen Sportvereine und der btb mit allen Gruppen und Café mit Kinderwagen oder Bobbycar an elf Orten.
 
 **Dabei gefunden:** Eigene Seiten mit `use: info` galten als bekannt, obwohl der Nachtlauf sie nicht liest. Von 82 zeigten 20 Termine mit Kleinkindbezug, auf dreien fehlten Angebote in der App. Die Pflege prüft jetzt auch sie und hängt sie als Terminseite an. Der erste Stand davon (`903ba6c0`) verwarf eine solche Seite beim Push wieder, weil `appendAgain` den Info-Eintrag für dieselbe Seite hielt; das fand der Architektur-Review, bevor er live ging. Zwei Seiten, die laut Katalognotiz nur wiederholen, was anderswo steht, sind abgelehnt (Sternenhaus, Musikzwerge beim Mutherstudio). „Winterspielplatz“ und „Indoorspielplatz“ gelten jetzt als Kleinkindbezug (`relevance.ts`). Das wirkt auch im Nachtlauf: Solche Termine aus Sammelkalendern kommen nun bis zum Modell, das sie prüft. Gemessen ist diese Wirkung nicht.
@@ -162,6 +173,19 @@ Bei nappydancers blieben trotz der Regel zu den Plattformen 342 Adressen offen, 
 **Pflege `vrr` vom 1.1.2027** (53125470167): 51 Anbieter, acht Seiten angehängt, alle bei den Familienzentren der Diakonie, 934 → 947 Angebote. **Alle 13 neuen waren Dubletten** von Kursen der efa. Sechs Übersichtsseiten nennen die efa nicht als Veranstalterin und stehen jetzt unter `abgelehnt`, Benrath und Oberkassel lesen ihre Kursseiten mit dem Hinweis auf die efa. Nach dem kurzen Nachtlauf (53145455680) sind zehn der 13 weg. Die letzten drei hält der Einbruchschutz eine Nacht zurück, danach fallen sie von selbst weg. Derselbe Nachtlauf brachte sechs Kurse mit Baby bei YogaKitchen, 945 Angebote. Ursache und Abhilfe: Nachtrag 3.
 
 Drei weitere Anhänge lehnte G1 ab, obwohl sie in Ordnung waren: Ein Unit-Test (`heavy.test.ts`) fiel auf dem ausgelasteten Runner um. Betroffen waren zwei Seiten der SFD ’75 („Fit mit Baby“, „Bambinis in Action“) und eine des ASG-Bildungsforums („Saturday Family Time“). Der Test ist seit `9b7b17f8` ohne Wettlauf. Die nächste Etappe prüft die Seiten erneut.
+
+**Pflege `vrr`, Etappe 3** (53159044168): vier Seiten angehängt, 945 → 947 Angebote.
+
+| Angebot | Stand |
+|---|---|
+| „Fit mit Baby“, SFD ’75 | neu in der App, stimmt mit der Website überein |
+| „Spiel und Bewegung (2,5–5 Jahre)“, SFD ’75 | neu, kam beim erneuten Lesen der bekannten Turnseite dazu |
+| „Bambinis in Action (2–4 Jahre)“, SFD ’75 | Seite angehängt, der Nachtlauf las den Kurs aber als `ohne-kind`: Nachtrag 4 |
+| „Bastelspaß“ dienstags, ASG | Die Pflege hielt ihn für neu, der Nachtlauf ließ ihn als `unklar` weg. Der Nachtlauf hatte recht: Die Kursseite nennt 3–4 Jahre |
+| „Saturday Family Time“ 11:45 Uhr, ASG | `unklar`, fehlt zu Recht: Die Kursseite nennt 3–5 Jahre. Der Kurs um 10 Uhr (1–2 Jahre) steht in der App |
+| „Krabbelgruppe (verschiedene Gruppen)“, Familienzentrum Unterrath | Seite angehängt, aber kein Angebot daraus. Die fünf Gruppen stehen schon bei der Kirchengemeinde |
+
+Bei der AWO brachten sieben Kategorien nichts. Abgeglichen über die Kursnummern von sechs davon: Alle Kurse für Kinder unter 3 stehen in der App, der Rest ist für Ältere oder ohne Kind. Offen ist nur der „Sonntagstreff für Alleinerziehende“ mit Kinderprogramm, dessen Kursseite kein Alter nennt (`docs/ideas.md`, „Angaben nur auf der Detailseite“).
 
 **Was die Pflege nicht finden kann, am 1.1.2027 von Hand geschlossen.** Die Pflege sucht nur auf Websites, die der Katalog kennt. Ein Vergleich mit Verzeichnissen zeigte drei Lücken davor:
 
@@ -437,7 +461,94 @@ Die Nachricht an den Richter blieb dabei gleich, die Messung (unten) gilt weiter
 
 Lauf 53149838899, dritte Fassung, zwei Durchgänge je Satz. Nichts falsch aufgenommen: `uebung` 0 von 30, `pruefung` 0 von 73, `zweite-unklar` 0 von 103. Übersehen 0 von 20, 2 von 38 und 2 von 58, und das sind dieselben beiden wie vorher („Seesternchen“, „Seepferdchen“). Alle neuen Fälle stimmen. Für den Lese-Prompt (`extraktion`, Lauf 53148062504) steht die Zeile in `evals/results.md`, im Rahmen der früheren Läufe.
 
-## Architektur-Review zu beiden Nachträgen (2027-01-01) – Verdict: Nacharbeit nötig, kein Blocker
+## Nachtrag 4: Aussortiert trotz Alter unter 3 (2027-01-01)
+
+**Anlass.** „Bambinis in Action“ steht im Stundenplan der SFD ’75 dreimal mit „Für Kids von 2 bis 4 Jahren“. Der Nachtlauf sortierte alle drei Stellen als `ohne-kind` aus und blieb auch nach der Rückfrage dabei (Plan 0097, E8). Damit wäre der Kurs für immer weg gewesen: Die Seite steht im Katalog, also prüft die Pflege sie nicht mehr, und Unverändertes liest der Nachtlauf nicht neu (ADR 0049).
+
+**Regel.** Bleibt nach der Rückfrage ein `ohne-kind` oder `ab-3` stehen, obwohl die Zeile ein Alter unter 3 nennt, sieht der Richter (`LLM_MODEL_JUDGE`, Opus) nach: Er liest dieselbe Nachricht, und von seiner Antwort zählt nur, was er auf genau diesen Zeilen findet, also neue Angebote dort und bekannte, die die erste Antwort für weg hielt. Alles andere bleibt, wie die erste Antwort es sagt. So kann nichts verloren gehen und anderswo nichts Fremdes dazukommen. Ist die Zeile nur die Überschrift eines Angebots, das schon dasteht, zählt sein Fund nicht, sonst stünde es doppelt da. Er zählt auch nicht, wenn an ihm selbst etwas auszusetzen ist, etwa ein falscher Tag oder ein unbelegter Ort: Es müssen weniger Zeilen aussortiert sein und nicht mehr andere Einwände offen als vorher. Sonst bleibt es bei der ersten Antwort samt Einwand.
+
+Der Bericht nennt den Ausgang: „Zweiter Blick (opus): …“, die Kostentabelle den Schritt `recheck`. Ist das Limit erreicht oder die Anmeldung weg, endet die Lesung ohne Ergebnis wie bei jedem anderen Aufruf, und die nächste Nacht liest die Seite neu. Der Schritt ersetzt nicht den zweiten Versuch nach einem Einbruch (`needsStrongRetry`). Liest schon das Modell des Richters (Ertragsbeweis des Entdeckens), entfällt er.
+
+**Warum nicht das Fallback-Modell und nicht seine ganze Antwort.** So war es zuerst gebaut, und die Messung vom 1.1.2027 zeigte zwei Fehler:
+
+- `LLM_MODEL_FALLBACK` ist im Nachtlauf und in der Pflege Haiku, also das lesende Modell selbst (Nutzerentscheid vom 2026-10-27, Plan 0048, Nachtrag 4). Der zweite Blick fiel deshalb immer aus. Die Tests merkten es nicht, denn sie rechneten mit Sonnet. Jetzt prüft `nightly-workflow.test.ts` mit den echten Werten beider Workflows, dass ein anderes Modell nachsieht.
+- Opus und Sonnet übersehen in den Evals vom Oktober weniger, nehmen aber eher Fremdes auf (`evals/results.md`; 139 falsche Termine von Opus an einer Falle, die Haiku in allen acht Läufen mied). Ihre ganze Antwort zu übernehmen tauschte einen Fehler gegen andere. Haiku liest weiter allein.
+
+**Späterer Versuch.** Bleibt der Einwand offen, weil der Richter das Urteil bestätigte oder der Aufruf scheiterte, liest der Nachtlauf die Seite 28 Tage nach ihrer letzten ganzen Lesung wieder ganz, auch wenn sie unverändert ist (`isSecondLookDue`, `lib/refresh.ts`). Scheitert das drei Nächte lang, ruht es wieder vier Wochen, denn solange eine ganze Lesung verlangt ist, kommt auch Neues von der Seite nicht an. So kommen auch ältere Fälle nach spätestens vier Wochen an die Reihe.
+
+**Warum nur bei diesem Einwand.** In den 79 Laufberichten, die vorlagen, blieb er bei drei Düsseldorfer Anbietern offen. Bei der SFD fehlten wirklich Angebote. Beim Schauspielhaus war das Urteil richtig („Kitavoraufführung“, eine geschlossene Vorstellung), beim Puppentheater Helmholtzstraße ebenso: Die fraglichen Stücke sind ab 3 Jahren, und das Alter unter 3 steht nur im Satz „Kinder unter 3 Jahren … haben noch keinen Einlass“. Die übrigen Einwände sind fast immer falscher Alarm („Babysitter-Führerschein“, „Miniclubraum“) und lösen keinen dritten Aufruf aus. Das hält die Mehrkosten klein.
+
+**Umsetzung:** `droppedLines` (`lib/complaints.ts`), `withFindsAt` (`lib/answer.ts`), `askPart` (`lib/run-reading.ts`), `recheckModelOf` (`io/extract.ts`). Tests in `lib/run-reading.test.ts`: gefunden, bestätigt, gescheitert, Limit, nur anders aussortiert, nichts anderes fällt weg oder kommt dazu, ein bekanntes Angebot bleibt, ein Fund mit falschem Tag zählt nicht, auch nicht statt dreier Einwände, eine Überschrift bringt nichts doppelt, Seite in Teilen, und kein dritter Aufruf bei anderen Einwänden. Mit unbelegtem Ort: `lib/run-reading-places.test.ts`. In `lib/refresh.test.ts`: Der zweite Versuch nach einem Einbruch bleibt; der spätere Versuch kommt nach 28 Tagen, ruht nach drei Nächten und kommt nicht bei anderen Einwänden. `pnpm verify` grün, E2E entfällt (nur Pipeline).
+
+**Messung vor dem Livegang:** ein Trockenlauf auf dem Branch über die drei Anbieter, bei denen der Einwand offen blieb:
+
+```
+gh workflow run nightly.yml --ref <branch> -f modus=trocken -f netz=vrr \
+  -f only=sfd-75-duesseldorf-sued,puppentheater-helmholtzstrasse,schauspielhaus-junges-schauspiel \
+  -f neu_lesen=sfd-75-duesseldorf-sued,puppentheater-helmholtzstrasse,schauspielhaus-junges-schauspiel
+```
+
+Bestanden ist sie, wenn der zweite Blick mindestens einmal lief, „Bambinis in Action“ dasteht, durch ihn kein Angebot ohne Kind entsteht und keines verloren geht.
+
+**Ergebnis der Messung:**
+
+- Lauf 53190031223 (Stand `0f1b0583`, noch mit dem Fallback-Modell): „Bambinis in Action“ dabei, von Haiku selbst gelesen. Beim Schauspielhaus blieb der Einwand offen, und der zweite Blick lief nicht. **Nicht bestanden;** die Ursache steht oben.
+- Lauf 53192277767 (Stand `50495c7c`, mit dem Richter): „Bambinis in Action“ wieder dabei (`e7z68fsv`), sonst am Bestand nichts verändert, 947 zu 948 Angebote. Der zweite Blick lief nicht, denn diesmal nannte Haiku auch beim Schauspielhaus einen unstrittigen Grund. **Ohne Aussage über den zweiten Blick.**
+- Wie selten der Fall ist, zeigt der volle Schattenlauf über alle 196 Seiten von Nürnberg und Fürth (53127048142): Er trat einmal auf, bei der Emmausgemeinde („ab 1 Jahr – Pachelbelstraße 15“). Ein Lauf über drei Anbieter trifft ihn nur mit Glück. Der dritte Lauf nahm deshalb sechs weitere dazu, deren Seiten offene Einwände haben.
+- Lauf 53193847954 (Stand `2b9d14a0`, nach dem Architektur-Review, neun Anbieter, 15 Seiten ganz gelesen): **bestanden.** Der zweite Blick lief einmal, mit Opus, beim Schauspielhaus: Zeile 1246 „👀 ab 2 Jahren“, Ausgang „sieht dort kein weiteres Angebot für uns“. Das stimmt, es ist die Kitavoraufführung von „ZUSAMMEN.BAUEN“ am 26. Februar. „Bambinis in Action“ steht da, kein Angebot ging verloren, und keines kam zu Unrecht dazu (947 zu 948). Dass Opus einen Kurs findet, den Haiku aussortiert, zeigte noch kein echter Lauf, nur die Tests.
+- Wie gut Opus liest, ist unabhängig davon gemessen (`evals/results.md`, 2026-10-27, Effort high): Es fand 98 bis 100 % der erwarteten Termine.
+
+**Abnahme:** ein Nachtlauf live für die SFD ’75 und das Puppentheater Helmholtzstraße mit `neu_lesen`. „Bambinis in Action“ steht danach in der App, beim Puppentheater fehlt kein Stück, das die Seite ab einem Alter unter 3 nennt.
+
+**Erfüllt am 2027-01-01** (Nachtlauf 53198752772, Commit `04088f6d`): 947 → 948 Angebote, neu ist „Bambinis in Action“ (`e7z68fsv`, mittwochs 16 Uhr in der TH Niederheid). Das Puppentheater zeigt alle 25 Termine seiner drei Stücke ab 2,5 Jahren. Die übrigen fünf Stücke sind laut ihren Seiten ab 3 Jahren oder vorbei.
+
+## Nachtrag 5: Gleich weiter nur, wenn die Etappe etwas brachte (2027-01-01)
+
+**Anlass.** Die Musikschule Potsdam hat keine eigene Website, ihre zwei Seiten stehen auf `potsdam.de`. Die Pflege liest deshalb das ganze Portal der Stadt, mit Amtsblättern und einem Kalender von 269 Seiten. Jede Seite führt zu neuen: Offen waren nach den Etappen 7 bis 9 erst 3.330, dann 3.466, dann 3.630 Adressen, obwohl jede rund 600 las. Als Fortschritt galt schon eine neu gelesene Seite (Plan 0104, E10). Die Kette wäre sieben Tage lang gelaufen und hätte einen der zwei Plätze belegt, auf die auch die anderen Netze warten.
+
+**Regel.** Gleich weiter geht es, wenn die Etappe bei mindestens einem Anbieter etwas brachte:
+
+- sie fand, holte oder prüfte einen Kandidaten,
+- sie begann eine Website von vorn,
+- danach ist weniger ungelesen als davor (`hasLessUnread`; gelesene Übersichten und Kandidaten zählen nicht), oder
+- jemand kam noch gar nicht dran.
+
+Sonst macht der nächste Termin des Netzes an derselben Stelle weiter. Eine feste Grenze gibt es nicht. Der Preis: Ein Portal, dessen Liste nur wächst, bekommt je Termin mindestens zwei Etappen (die erste beginnt fertige Websites von vorn und bringt damit immer etwas) und mehr nur, solange andere Anbieter vorankommen. Nach acht Wochen beginnt es von vorn (`openExploration`). Wahrscheinlich wird es so nie ganz gelesen; ob die alte Kette es in sieben Tagen geschafft hätte, ist nicht gemessen. Die drei Messpunkte oben sprechen dagegen. Was nach Kursen klingt, liest jede Etappe zuerst (ADR 0063, Nachtrag). Von den Etappen, deren Berichte vorlagen, hätte nur Potsdam 9 die Kette beendet.
+
+**Verworfen: auf Stadtportalen nur die Ecke des Anbieters lesen.** Gebaut und an den gespeicherten Ständen gemessen: In Potsdam entfielen 3.628 von 3.630 offenen Adressen, in Oldenburg 577 von 582. Es kostet aber echte Angebote. „Offenes Café für Groß und Klein“ im Stadtteiltreff Dietrichsfeld hat die Pflege am 1.1.2027 in einer anderen Rubrik von `oldenburg.de` gefunden, und die hätte sie dann nicht gelesen. Auch nur Links zu folgen, die nach Kindern oder Kursen klingen, hätte nicht gereicht: Die Übersicht dieses Treffs hat Rang 0.
+
+**Umsetzung:** `isAhead` in `runPflege` (`io/pflege.ts`), `hasNextStage` (`lib/pflege.ts`). Tests in `io/pflege.test.ts`, je einer für jede der vier Bedingungen und für das Ende.
+
+**Abnahme:** In der nächsten Pflege für Potsdam folgt auf eine Etappe ohne Kandidaten und mit längerer Liste keine weitere, und die Erkundung der Musikschule bleibt in `data/discover/potsdam.json` erhalten. `pnpm verify` grün, E2E entfällt.
+
+## Review zu den Nachträgen 4 und 5 (2027-01-01) – Verdict: Freigabe mit Änderungen
+
+Kein Blocker. Davor hatte das Architektur-Review zum selben Stand drei Major gefunden: Der dritte Aufruf schaltete den zweiten Versuch nach einem Einbruch ab, eine nur anders begründete Absage zählte als Antwort, und ADR 0063 fehlte der Nachtrag. Alle drei sind behoben.
+
+Übernommen:
+
+- **M1:** Die zweite Antwort konnte ein neues Angebot der ersten still verlieren, auf Seiten in Teilen auch ein bekanntes. Seit der Messung zählt von ihr nur, was auf den aussortierten Zeilen steht.
+- **M2:** Es gab keinen späteren Versuch. Jetzt nach 28 Tagen. Nach einem technischen Fehler schon in der nächsten Nacht neu zu lesen ist abgelehnt: Dafür bräuchte der gespeicherte Stand ein neues Feld, und der Nutzen ist klein, denn der Fall setzt voraus, dass Haiku zweimal irrt und der Richter danach ausfällt.
+- **M3:** Befehl, Anbieter und Maßstab der Messung stehen im Plan, und der Bericht nennt den Ausgang des zweiten Blicks.
+- **m1, m2, m3, m4, m5, m6, m7:** Abnahme auch für das Puppentheater, Verhalten am Limit, „mindestens zwei Etappen je Termin“, „nie ganz gelesen“ als Annahme, Vergleich nur nach Ungelesenem, Abnahme für Nachtrag 5, Kopf von ADR 0049.
+
+Abgelehnt:
+
+- **Gegenbeispiel in der Messung** (Kurs für Erwachsene mit Betreuung ab 1 Jahr): Ein Treffer des zweiten Blicks durchläuft dieselben Prüfungen wie jedes neue Angebot, darunter den Hinweis auf das Kind in den eigenen Zeilen. Ob dabei etwas Falsches entsteht, zeigt der Bericht je Fall.
+- **Die zweite Antwort vor dem Zählen nachbessern lassen:** ein vierter Aufruf für einen Fall, der in der Messung erst auftreten müsste. Der Bericht nennt ihn jetzt, und der spätere Versuch folgt.
+
+### Architektur-Review zum umgebauten Nachtrag 4 (2027-01-01) – Verdict: Nacharbeit nötig, kein Blocker
+
+Behoben, jeweils mit einem Test, der vorher rot war:
+
+- **M1:** Ein Einwand zum Ort des Funds ging beim Zusammenlegen verloren, und der Kurs erschien ohne Ort. Er steht jetzt am Angebot selbst (`placeDoubt`).
+- **M2:** Verglichen wurde nur die Summe der Einwände. Bei drei aussortierten Zeilen, wie bei „Bambinis in Action“, zählte so auch ein Fund mit falschem Tag.
+- **Verdacht bestätigt:** Stand ein Alter nur in einer Überschrift, kamen die Kurse darunter doppelt.
+- **m1 bis m5:** zwei veraltete Sätze, die Aufzählung in `docs/architecture.md`, zwei Kommentare, ein Test für Seiten in Teilen.
+
+Nicht geändert, **M3:** Gibt es in einem Netz mehr als zwölf Websites, deren Listen nur wachsen, kommt in jeder Etappe jemand nicht dran, und die Kette läuft doch bis zu sieben Tage. Heute ist es eine. Nur die zu zählen, die in der Kette noch nie dran waren, beendete sie dagegen auch dann, wenn die Wartenden noch etwas brächten, und Vollständigkeit geht vor. Steht in `docs/ideas.md`.
+
+## Architektur-Review zu den Nachträgen 1 und 2 (2027-01-01) – Verdict: Nacharbeit nötig, kein Blocker
 
 - **M1, behoben:** Gemeinden, deren Kalender nur Info-Seite ist, fragte der Nachtlauf nicht ganz ab. Gruppen ohne eines der 13 Stichwörter hätten still gefehlt (`anbieterVids`).
 - **Minor, behoben:** Ein Termin mit Straße ohne Postleitzahl geht an die Region des Sitzes. `coveredBy` bekommt ein neuer Anbieter nur, wenn jeder seiner Kalendertermine zu ihm findet. Urteile der Evals werden mit derselben Regel für die `vid` zugeordnet. `--ausblenden` ohne ID bricht ab. Oberasbach hat die Website der Pfarrei als Adresse, damit die Pflege dort neue Gemeindebriefe findet. Der Hinweis zu SFD ’75 nennt keine Wochentage mehr. Die wirkungslosen Sperren für `vid` 829 und 3338 sind weg, ebenso die Regel dazu. Zwei Tests ergänzt.
@@ -447,3 +558,115 @@ Lauf 53149838899, dritte Fassung, zwei Durchgänge je Satz. Nichts falsch aufgen
 
 - **M1, behoben:** Ein Termin, dessen Gemeinde die `vid` verrät, fiel still weg, wenn seine Anschrift zu keinem Ort im Katalog passte. Jetzt kommt er beim Anbieter an (`matchCandidate`). Gemessen am echten Kalender betraf es einen von 96 Kandidaten, die Waldkrabbelgruppe Eibach („Treffpunkt s. Beschreibung“). Sie steht über den Pfarrbrief schon in der App, gefehlt hat also nichts. Oberasbach war nicht betroffen, dort passen die Koordinaten. Abnahme 4 prüft jetzt auch vom Kalender zur App.
 - **Minor, behoben:** Nachträge in ADR 0025 und ADR 0033 samt Architektur, Hinweis für Obermichelbach, Ort auch bei Straßen ohne Postleitzahl in der Begründung, `town` zählt im Abrufvergleich nicht mehr mit.
+
+## Nachtrag 6: Jedes Angebot nur einmal prüfen (2027-01-02)
+
+**Anlass.** In Düsseldorf warteten nach der fünften Etappe 5.290 Kandidaten auf ihre Prüfung durch das Modell, und eine Etappe schafft rund 250. Die Etappe davor hatte 247 geprüft und nichts Neues gefunden. Zwei Gründe: Buchungssysteme führen jeden Kurs in jeder Rubrik, in der Suche und je Blätterseite unter eigener Adresse. Und der Kinderschutzbund hat für jeden Termin eines wöchentlichen Treffs eine eigene Seite (1.614 Kandidaten). Die Pflege hält jede Adresse für etwas Neues. Der eine Kurs, der wirklich fehlt („Familiencafé im caféquatsch“ der efa, 271-2518, ab 12.1.2027), steht in derselben Schlange.
+
+**Zwei Arten von Seiten zum selben Angebot** (`sharedOffer`, `lib/pflege.ts`):
+
+- **Kurs:** Die Adressen enden auf derselben Website mit derselben Kursnummer (`courseKey`, `lib/url.ts`). Die Form der Nummer stammt aus Plan 0099. Dort entscheidet sie, ob zwei gelesene Angebote derselbe Kurs sind, hier, ob eine Seite überhaupt gelesen wird. Deshalb ist sie hier strenger: Reine Zahlen zählen erst ab acht Stellen, denn Redaktionssysteme vergeben kürzere je Inhaltsart und an Listen, und was wie ein Tag, eine Woche oder ein Monat aussieht, zählt nie.
+- **Reihe:** Die Adressen unterscheiden sich nur im Tag hinter einem Titel, und er fällt auf denselben Wochentag (`krabbelgruppe-am-dienstag-01-12-26`, `offener-treff-0-3-jahre-10-2027-12-30`; `seriesOf`, `lib/url.ts`). Eine Nummer davor trennt weiter Gruppen gleichen Titels. **Keine** Reihe sind:
+  - Tagesansichten (`/kalender/2027-01-12/`), denn dort steht an jedem Tag anderes,
+  - Titel mit „Kurs“ oder mit „ab“, „vom“, „seit“, „Start…“, „Beginn…“ vor dem Tag: Er ist dort der Beginn, und zwei Durchgänge sind zwei Angebote,
+  - Programme, Pläne, Terminlisten, Kalender, Wochen, Gemeindebriefe und Newsletter, denn jede Ausgabe nennt anderes.
+
+  Die Wörter erkennen nicht jeden Kurs (`babymassage-12-01-2027`). Deshalb entscheidet zusätzlich das Modell: Liest es auf der Seite einen Kurs (`format: kurs`), gilt ihr Ergebnis nur für sie selbst.
+
+Was nicht sicher dasselbe zeigt, prüft das Modell weiter einzeln.
+
+**Regeln:**
+
+1. **Schon gelesen:** Liest der Nachtlauf die Seite eines Kurses und zeigt die App ein Angebot mit dieser Nummer, wird er unter anderer Adresse weder geholt noch geprüft. Zeigt sie keines, weil das Modell nichts fand oder der Aufnahme-Richter es zurückhielt, bleibt der Kurs unter anderer Adresse Kandidat: Sonst wäre ein Lesefehler endgültig. Hat er nur die eine gelesene Adresse, ändert sich nichts, sie war auch bisher nie Kandidat. Unter der gelesenen Adresse besucht die Suche ihn weiter, denn seine Links zählen. Die Kurse von Programmseiten, die dauerhaft scheitern oder gesperrt sind, gelten nicht als gelesen: Für sie sucht die Pflege gerade Ersatz, und unter neuer Adresse sind sie Kandidat. Die Liste ab einem gelesenen Kurs, mit oder ohne Angebot (`…/kategorie/495?knr=271-1142&browse=forward`) wird weiter besucht, aber nicht geprüft. In den Buchungssystemen, die solche Adressen bilden, hat jeder Kurs eine eigene Seite, und ein unbekannter wird dort geprüft.
+2. **Einer für alle:** Das Modell prüft eine Seite. Ist ihr Angebot bekannt (`deckungsgleich`, `fremder-anbieter`), sind die übrigen erledigt. Findet es nichts (`ohne-ertrag`, `unklar`), prüft es eine zweite; erst zwei solche Ergebnisse erledigen die übrigen. Bei einer Reihe ist die zweite der letzte Termin, denn zwei Wochen hintereinander können Ferien sein. Kommt ein Kurs neu in den Katalog (`anhaengen`, auch wenn das Größenbudget ihn dann verwirft), sind seine übrigen Adressen erledigt. Bei einer Reihe ist danach der nächste Termin dran: Nennt jede Seite nur ihren eigenen Tag, kommt so jeder in den Katalog; nennt die erste alle, ist der zweite `deckungsgleich`.
+3. **Ruhe:** Die Adressen eines Kurses ruhen gemeinsam (ADR 0063: je Ergebnis unterschiedlich lange), und was eine frühere Etappe prüfte, zählt für Regel 2 mit. Von einer Reihe kommt der nächste künftige Termin zuerst dran, und ihre Termine ruhen nicht gemeinsam: In der nächsten Etappe, die die Reihe findet, ist ein anderer Tag dran. Steht auf der Seite eines Termins ein Kurs, gilt ihr Ergebnis nur für sie, auch wenn er schon begann.
+4. **Vergangene Termine** sind eine Gruppe für sich und stehen hinten, der jüngste zuerst. Ihr Ergebnis sagt nichts über die künftigen.
+5. **Ein gescheiterter Beweis** (`fehler`, auch G1 rot) erledigt nur die eigene Seite. Die übrigen bleiben offen, verlangen aber keine sofortige Etappe, sonst liefe die Kette an derselben Störung weiter.
+6. **Nichts geht still verloren:** Reicht die Zeit nicht, bleiben alle offen. Der Bericht nennt je Anbieter, wie viele Adressen niemand prüfte, und `lauf.json` jede einzelne mit Grund (`nachtlauf`, `ruhe`, `geprueft`) und der Seite, die entschied. Die Seite, auf der die Suche einen bekannten oder ruhenden Kurs zuerst verlinkt fand, bleibt Übersicht und wird jedes Mal wieder gelesen, genau wie bei jedem anderen Kandidaten.
+7. **`abgelehnt`** gilt für einen Kurs unter jeder Adresse.
+
+**Gemessen** am Stand vom 2.1.2027 (`data/discover/`, mit dem Code dieses Nachtrags):
+
+| wartende Kandidaten | vorher | ohne Kurse, zu denen es ein Angebot gibt | je Angebot einer |
+|---|---|---|---|
+| alle Netze | 6.616 | 4.385 | 2.297 |
+| Düsseldorf | 5.290 | 3.060 | 1.201 |
+| Nürnberg | 1.279 | 1.279 | 1.050 |
+| Oldenburg | 46 | 46 | 46 |
+
+In 210 davon stecken mehrere Seiten; nur dort kann eine zweite Prüfung dazukommen, bei einer neuen Reihe auch mehr. 271-2518 bleibt Kandidat.
+
+**Kein Kurs verloren.** In der Warteschlange vom 2.1.2027 stehen 464 verschiedene Kurse, deren Seite der Nachtlauf schon liest (ASG, DRK, efa, Kaiserswerth, vhs Fürth). 384 davon streicht Regel 1. Sie stehen alle in der App, 381 unter derselben Nummer, 3 mit Link auf die Liste. Die übrigen 80 prüft die Pflege noch einmal. Nach Titel, Bestand und in Zweifelsfällen auf der Website nachgesehen:
+
+- fast alle sind ab 3 Jahren oder ohne Kind (Rückbildung ohne Baby, Geburtsvorbereitung, Babysitter-Schein),
+- 1 steht in der App, ohne dass seine Nummer es verrät (Elterncafé Lörick),
+- bei Kaiserswerth hatte das Modell Durchgänge zusammengezogen; das behebt der Hinweis im Katalog vom 2.1.2027,
+- 2 offene Treffs für Alleinerziehende (efa 271-8800, 271-8805) und ein Elternkurs (272-4380) nennen kein Alter. Sie fehlen schon heute nach dem Urteil des Nachtlaufs.
+
+Gegenprobe an schon geprüften Seiten: 31 Kurse mit zusammen 64 Adressen und 2 Reihen mit zusammen 7, alle 7 vom Kinderschutzbund. In jeder Gruppe fiel das Urteil gleich aus, ein neues Angebot war aber in keiner. Das belegt nicht, dass das Modell nie irrt. Deshalb die zweite Prüfung in Regel 2.
+
+**Zeigen die Termine einer Reihe wirklich dasselbe?** Am 2.1.2027 je Reihe mit mindestens drei wartenden Terminen der nächste, ein mittlerer und der letzte abgerufen: 22 Reihen, 66 Seiten (18 vom Kinderschutzbund, 4 von St. Matthäus). In allen 22 sind Titel und Uhrzeit gleich. In 19 ist auch der ganze Text bis auf das Datum gleich, in den 3 übrigen wechselt nur der Hinweis auf die nächste Veranstaltung am Seitenrand.
+
+Von den 43 angehängten Seiten im Katalog hätte Regel 1 eine verhindert, eine Liste der ASG ab Kurs 2702621322; sie liefert heute kein Angebot.
+
+**Risiko.** Zeigt ein Termin einer Reihe ausnahmsweise ein anderes Angebot als die übrigen am selben Wochentag, sieht die Pflege es erst, wenn dieser Tag an der Reihe ist. Ist die Website noch nicht zu Ende gelesen, kommen die erledigten Seiten erst beim Neubeginn der Erkundung wieder, nach höchstens acht Wochen. So lange fehlt ein Angebot auch, wenn das Modell zwei Seiten hintereinander falsch liest. Liest es einen Durchgang mit Starttag im Titel nicht als Kurs, gilt der nächste Durchgang bis dahin als erledigt. Ein einzelnes falsches `deckungsgleich` erledigt alle Adressen eines Kurses für acht Wochen; vor der Regel hätte eine andere Adresse es vielleicht berichtigt. Ist der nächste Termin einer Reihe von Einzelterminen schon bekannt und ein späterer nicht, kommt der spätere erst dran, wenn er der nächste ungeprüfte ist.
+
+**Verworfen:**
+
+- **Kursnummern auch in Parametern** (AWO `knr=TU-2703-03`, btb `displayCourse=2013`): In der Adresse stehen mehrere Nummern (Rubrik, Prüfwert), und welche den Kurs meint, müsste man raten oder je Website eintragen. Es ginge um 64 Kandidaten.
+- **Kurse, auf deren Seite ein Angebot verlinkt:** Gemessen kein einziger Kandidat weniger, denn diese Seiten liest der Nachtlauf ohnehin.
+- **Kein Kandidat mehr, was nur Bekanntes verlinkt:** Außerhalb von Buchungssystemen nennen Listen auch Kurse ohne eigene Seite.
+- **Kalenderansichten** (509 der Kandidaten von St. Matthäus sind Tage, Wochen und Monate desselben Kalenders, viele zusätzlich als iCal-Ausgabe): Sie zeigen nicht dasselbe Angebot, sondern dieselben Angebote anders geschnitten. Steht in `docs/ideas.md`.
+
+**Umsetzung:** `courseKey` und `seriesOf` (`lib/url.ts`), `courses` (`lib/site-scope.ts`), `courseAt`, `neverCandidate`, `isSettled`, `aliases` und `hasKnownCourse` (`lib/site-crawl.ts`), `readCourses`, `sharedOffer`, `decidingPage`, `nextDateFirst` und `mitEntschieden` (`lib/pflege.ts`), `causeOf` (`lib/pflege-stichprobe.ts`), `runPflege` (`io/pflege.ts`). Je Regel Tests in `url.test.ts`, `site-crawl.test.ts`, `lib/pflege.test.ts` und `io/pflege.test.ts`. Der Nachtlauf und das Entdecken ändern sich nicht.
+
+**Abnahme:**
+
+- **Der fehlende Kurs kommt an:** Nach der Pflege für Düsseldorf ab Do 7.1.2027 steht 271-2518 in `data/netze/vrr/offers.json`, oder der Bericht nennt ein Urteil, das am Text der Kursseite nachvollziehbar ist. Sonst ist die Abnahme nicht bestanden.
+- **Nichts doppelt:** Über alle Etappen des Termins hat kein Kurs (Website und Kursnummer) mehr als zwei Ergebnisse außer `fehler`, und nach `deckungsgleich`, `fremder-anbieter`, `anhaengen` oder `budget` keines mehr.
+- **Reihen:** Je Reihe des Kinderschutzbunds hat eine Etappe höchstens zwei Ergebnisse ohne Fund und höchstens ein `deckungsgleich`. Mehr ist nur in Ordnung, wenn auf den Seiten ein Kurs steht.
+- **Kein Kurs verloren:** Aus `mitEntschieden` in `lauf.json` werden 50 Adressen mit Grund `geprueft` oder `ruhe` gezogen, höchstens drei je Angebot, und ihr Text mit dem der Seite verglichen, die entschied (`durch`). Titel, Uhrzeit und Ort stimmen bei allen überein, bei einer Reihe bis auf den Tag. Das geht mit `pnpm pipeline fetch-page`, ohne Modell und ohne eigenen Lauf.
+- `pnpm verify` grün, E2E entfällt.
+
+### Reviews (2027-01-02) – Verdict: Überarbeiten, eingearbeitet
+
+Drei Plan-Reviews und drei Architektur-Reviews. Das dritte Plan-Review: „Freigabe mit Änderungen“, kein Blocker. Das dritte Architektur-Review: kein Blocker, ein Major, behoben. Die erste Fassung ließ das Ergebnis einer Seite für alle Seiten zum selben Angebot gelten und alle gemeinsam ruhen.
+
+Erste Runde, übernommen:
+
+- **Blocker: Ein abgelaufener oder falsch gelesener Termin legte die ganze Reihe acht Wochen still.** Jetzt Regeln 2 bis 4. Auch ein gescheiterter Beweis erledigte alle Adressen, jetzt Regel 5.
+- **Zwei Durchgänge eines Kurses galten als eine Reihe** (`…-kursstart-28-01-2027`): Solche Titel sind keine Reihe mehr.
+- **Übersichten gingen verloren,** wenn sie nur auf ruhende oder gelesene Kurse verlinkten: Regel 6.
+- **Widerspruch zu ADR 0063:** Der Nachtrag dort nennt jetzt beide Stellen, die er ändert.
+- Eigene Programmseiten zählen als gelesen, `abgelehnt` gilt je Kurs, die Abnahme ist messbar, `offerKey` heißt nicht mehr wie die Funktion in `src/domain/ids.ts`.
+
+Zweite Runde, übernommen:
+
+- **Blocker: Gruppen mit gleichem Titel an verschiedenen Wochentagen galten als eine Reihe,** und weil immer derselbe Tag der nächste ist, wäre die zweite nie drangekommen. Der Wochentag gehört jetzt zur Reihe.
+- **Blocker: Dauerhaft gescheiterte Programmseiten galten doch als gelesen,** ihr Kurs unter neuer Adresse wäre nicht gefunden worden. Jetzt Regel 1, mit Test.
+- **Durchgänge ohne das Wort „Kurs“** (`pekip-12-01-27`): Das Format, das das Modell liest, entscheidet mit.
+- **Ein einziges Ergebnis ohne Fund erledigte einen Kurs unter allen Adressen:** jetzt erst das zweite (Regel 2).
+- **Die Abnahme maß das oberste Ziel nicht:** 271-2518 muss ankommen, und die 83 gelesenen Kurse, deren Nummer in der App fehlt, sind nachgesehen.
+- Jede Datums- und Wochenform ist keine Kursnummer, und zwar nur hier. Die Regel aus Plan 0099, nach der der Nachtlauf Kurse zusammenlegt, bleibt unverändert. Fehlte nur die Zeit, verlangt eine Seite weiter eine Etappe. Der Bericht zählt auch die Adressen aus Regel 1.
+
+Dritte Runde, übernommen:
+
+- **Ein laufender Kurs mit vergangenem Starttag** (`babymassage-01-12-26`) galt durch einen anderen als erledigt und ruhte mit ihm. Jetzt zählt auch dort das Format, und die Termine einer Reihe ruhen nie gemeinsam.
+- **Einzeltermine gleichen Titels:** Ein neuer Termin erledigte alle übrigen, obwohl seine Seite nur ihn zeigt. Jetzt ist danach der nächste dran (Regel 2).
+- **Regel 1 machte einen Lesefehler des Nachtlaufs endgültig:** Als gelesen zählt ein Kurs nur noch, wenn es ein Angebot dazu gibt. Das kostet rund 80 Prüfungen in acht Wochen. Listen ab einem gelesenen Kurs bleiben außen vor, sonst wären es 187 mehr.
+- **Zwei Etappen zusammen prüften einen Kurs dreimal:** Was eine frühere prüfte, zählt jetzt mit.
+- **Die Abnahme „Kein Kurs verloren“ konnte nicht scheitern:** `lauf.json` nennt jetzt jede übergangene Adresse mit Grund, und die Abnahme zieht daraus eine Stichprobe. Sie vergleicht Seitentexte; das Modell noch einmal zu fragen, hätte einen eigenen Lauf gekostet.
+- Zweite Probe einer Reihe am letzten Termin, weitere Beginn-Wörter, Monat und Tag mit Uhrzeit sind keine Kursnummer, Risiken ergänzt.
+
+Drittes Architektur-Review, übernommen:
+
+- **Was der Aufnahme-Richter zurückhielt, galt als bekannter Kurs,** obwohl die App es nicht zeigt. Jetzt zählt nur, was sie zeigt (`admittedUnits`), und nur Kurse, deren Seite der Nachtlauf liest.
+- `durch` nennt die Seite, die entschied, nicht die zuletzt geprüfte. Auch wer auf einen entschiedenen Kurs weiterleitet, steht mit Grund in `lauf.json`.
+- Ist das Gate beim ersten Termin einer Reihe rot und fehlte den übrigen nur die Zeit, folgt eine Etappe. Sind beim Ende der Zeit nur erledigte Seiten übrig, folgt keine.
+- Weitere Wörter und Datumsformen, `courseAt` liegt jetzt beim Seitenfinder, den nur die Pflege und das Entdecken nutzen.
+
+Abgelehnt:
+
+- **Bei reinen Zahlen das Pfadsegment davor in den Schlüssel nehmen:** Die Kursnummern der ASG haben zehn Stellen, und ihre Adressen unterscheiden sich gerade im Pfad davor. Die Grenze von acht Stellen löst denselben Fall.
+- **Den nächsten ungeprüften Termin einer erledigten Reihe offen halten:** Dann prüfte jede Etappe jede Reihe erneut, und jede Prüfung zählt für die Etappenkette als Fortschritt. Sie liefe, bis alle Termine durch sind, also genau so weiter wie heute.
+- **Vergangene Termine erst nach den neuen Funden dieses Laufs prüfen:** Was nicht mehr drankommt, bleibt offen und kommt in der nächsten Etappe. Es ginge nur um die Reihenfolge bei höchstens 45 Gruppen.

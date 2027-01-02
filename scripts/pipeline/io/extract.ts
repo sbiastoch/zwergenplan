@@ -42,9 +42,11 @@ const MAX_TURNS = 3;
 
 export interface ExtractorOptions {
   model?: string;
-  /** gilt für Haupt- und Fallback-Modell, Standard `LLM_EFFORT_EXTRACT` (Plan 0048, Nachtrag 2) */
+  /** gilt für alle Modelle einer Lesung, auch den zweiten Blick; Standard `LLM_EFFORT_EXTRACT` (Plan 0048, Nachtrag 2) */
   effort?: Effort;
   fallbackModel?: string;
+  /** Standard `recheckModelOf` */
+  recheckModel?: string;
   /** Schwelle für das Aufteilen der Eingabe (`splitRows`), Standard `PART_MAX_CHARS` */
   partMaxChars?: number;
   /** für Tests: Fake-CLI und ihre Umgebung (`callLlm`), Ferien ohne Netz */
@@ -56,6 +58,12 @@ export interface ExtractorOptions {
 
 /** Fallback-Modell der Extraktion (E4): `LLM_MODEL_FALLBACK`, sonst Sonnet. */
 const fallbackModelOf = (env: NodeJS.ProcessEnv): string => env["LLM_MODEL_FALLBACK"] ?? "sonnet";
+
+/**
+ * Wer nachsieht, wenn das lesende Modell einen Kurs für unter Dreijährige aussortiert (Plan 0101, Nachtrag 4): der
+ * Richter. Nicht das Fallback-Modell, denn im Nachtlauf ist das dasselbe wie das lesende
+ */
+export const recheckModelOf = (env: NodeJS.ProcessEnv): string => env["LLM_MODEL_JUDGE"] ?? "opus";
 
 /**
  * Effort eines Schritts aus der Umgebung: Extraktion `LLM_EFFORT_EXTRACT`, Entdecken `LLM_EFFORT_DISCOVER`, Richter
@@ -98,6 +106,7 @@ export function createExtractor(opts: ExtractorOptions = {}): Extractor {
   const model = opts.model ?? fromEnv.model;
   const effort = opts.effort ?? fromEnv.effort;
   const fallbackModel = opts.fallbackModel ?? fallbackModelOf(process.env);
+  const recheckModel = opts.recheckModel ?? recheckModelOf(process.env);
   const partMaxChars = opts.partMaxChars ?? PART_MAX_CHARS;
   const llmOpts: LlmOptions = { ...(opts.bin ? { bin: opts.bin } : {}), ...(opts.env ? { env: opts.env } : {}) };
   // Ferien je Stichtag einmal laden; weit genug für laufende Kurse mit vergangenen Terminen (wie der Build des Nachtlaufs)
@@ -130,6 +139,7 @@ export function createExtractor(opts: ExtractorOptions = {}): Extractor {
       maxChars: partMaxChars,
       model: input.strong ? fallbackModel : model,
       fallbackModel,
+      recheckModel,
       signal,
       call: (m, user) =>
         callLlm(
@@ -146,6 +156,8 @@ export function createExtractor(opts: ExtractorOptions = {}): Extractor {
           llmOpts,
         ),
     });
-    return input.strong ? { ...r, calls: r.calls.map((c) => ({ ...c, step: "fallback" as const })) } : r;
+    return input.strong
+      ? { ...r, calls: r.calls.map((c) => (c.step === "extract" ? { ...c, step: "fallback" as const } : c)) }
+      : r;
   };
 }

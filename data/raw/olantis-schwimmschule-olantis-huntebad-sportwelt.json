@@ -71,30 +71,400 @@
        }
       ]
      }
+    },
+    {
+     "providerId": "olantis-schwimmschule-olantis-huntebad-sportwelt",
+     "venueId": "olantis-schwimmschule-olantis-huntebad-sportwelt",
+     "title": "Babyschwimmen Mi 09:15 (4–12 Monate)",
+     "summary": "Wassergewöhnung für Babys von 4 bis 12 Monaten zusammen mit einem Elternteil im extra erwärmten Becken. Die Einheiten dauern 45 Minuten.",
+     "category": "wasser",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "116,00 € (inkl. Eintrittspreis)",
+     "url": "https://buchung.olantis.com/de/course_blocks/details/6327/",
+     "sourceUrl": "https://buchung.olantis.com/de/bookings/block_list/course_id/19/",
+     "age": {
+      "minMonths": 4,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei",
+      "note": "15 freie Plätze"
+     },
+     "registrationWindow": {
+      "opens": "2027-01-06T10:00"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-03T09:15",
+        "end": "2027-03-03T10:00"
+       },
+       {
+        "start": "2027-03-10T09:15",
+        "end": "2027-03-10T10:00"
+       },
+       {
+        "start": "2027-03-17T09:15",
+        "end": "2027-03-17T10:00"
+       },
+       {
+        "start": "2027-03-24T09:15",
+        "end": "2027-03-24T10:00"
+       },
+       {
+        "start": "2027-03-31T09:15",
+        "end": "2027-03-31T10:00"
+       },
+       {
+        "start": "2027-04-07T09:15",
+        "end": "2027-04-07T10:00"
+       },
+       {
+        "start": "2027-04-14T09:15",
+        "end": "2027-04-14T10:00"
+       },
+       {
+        "start": "2027-04-21T09:15",
+        "end": "2027-04-21T10:00"
+       },
+       {
+        "start": "2027-04-28T09:15",
+        "end": "2027-04-28T10:00"
+       },
+       {
+        "start": "2027-05-05T09:15",
+        "end": "2027-05-05T10:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "olantis-schwimmschule-olantis-huntebad-sportwelt",
+     "venueId": "olantis-schwimmschule-olantis-huntebad-sportwelt",
+     "title": "Babyschwimmen Mi 11:00 (4–12 Monate)",
+     "summary": "Wassergewöhnung für Babys von 4 bis 12 Monaten zusammen mit einem Elternteil im extra erwärmten Becken. Die Einheiten dauern 45 Minuten.",
+     "category": "wasser",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "116,00 € (inkl. Eintrittspreis)",
+     "url": "https://buchung.olantis.com/de/course_blocks/details/6798/",
+     "sourceUrl": "https://buchung.olantis.com/de/bookings/block_list/course_id/19/",
+     "age": {
+      "minMonths": 4,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei",
+      "note": "15 freie Plätze"
+     },
+     "registrationWindow": {
+      "opens": "2027-01-06T10:00"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-03T11:00",
+        "end": "2027-03-03T11:45"
+       },
+       {
+        "start": "2027-03-10T11:00",
+        "end": "2027-03-10T11:45"
+       },
+       {
+        "start": "2027-03-17T11:00",
+        "end": "2027-03-17T11:45"
+       },
+       {
+        "start": "2027-03-24T11:00",
+        "end": "2027-03-24T11:45"
+       },
+       {
+        "start": "2027-03-31T11:00",
+        "end": "2027-03-31T11:45"
+       },
+       {
+        "start": "2027-04-07T11:00",
+        "end": "2027-04-07T11:45"
+       },
+       {
+        "start": "2027-04-14T11:00",
+        "end": "2027-04-14T11:45"
+       },
+       {
+        "start": "2027-04-21T11:00",
+        "end": "2027-04-21T11:45"
+       },
+       {
+        "start": "2027-04-28T11:00",
+        "end": "2027-04-28T11:45"
+       },
+       {
+        "start": "2027-05-05T11:00",
+        "end": "2027-05-05T11:45"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "olantis-schwimmschule-olantis-huntebad-sportwelt",
+     "venueId": "olantis-schwimmschule-olantis-huntebad-sportwelt",
+     "title": "Babyschwimmen Mi 15:15 (4–12 Monate)",
+     "summary": "Wassergewöhnung für Babys von 4 bis 12 Monaten zusammen mit einem Elternteil im extra erwärmten Becken. Die Einheiten dauern 45 Minuten.",
+     "category": "wasser",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "116,00 € (inkl. Eintrittspreis)",
+     "url": "https://buchung.olantis.com/de/course_blocks/details/6786/",
+     "sourceUrl": "https://buchung.olantis.com/de/bookings/block_list/course_id/19/",
+     "age": {
+      "minMonths": 4,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei",
+      "note": "15 freie Plätze"
+     },
+     "registrationWindow": {
+      "opens": "2027-01-06T10:00"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-03T15:15",
+        "end": "2027-03-03T16:00"
+       },
+       {
+        "start": "2027-03-10T15:15",
+        "end": "2027-03-10T16:00"
+       },
+       {
+        "start": "2027-03-17T15:15",
+        "end": "2027-03-17T16:00"
+       },
+       {
+        "start": "2027-03-24T15:15",
+        "end": "2027-03-24T16:00"
+       },
+       {
+        "start": "2027-03-31T15:15",
+        "end": "2027-03-31T16:00"
+       },
+       {
+        "start": "2027-04-07T15:15",
+        "end": "2027-04-07T16:00"
+       },
+       {
+        "start": "2027-04-14T15:15",
+        "end": "2027-04-14T16:00"
+       },
+       {
+        "start": "2027-04-21T15:15",
+        "end": "2027-04-21T16:00"
+       },
+       {
+        "start": "2027-04-28T15:15",
+        "end": "2027-04-28T16:00"
+       },
+       {
+        "start": "2027-05-05T15:15",
+        "end": "2027-05-05T16:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "olantis-schwimmschule-olantis-huntebad-sportwelt",
+     "venueId": "olantis-schwimmschule-olantis-huntebad-sportwelt",
+     "title": "Babyschwimmen Mi 16:00 (4–12 Monate)",
+     "summary": "Wassergewöhnung für Babys von 4 bis 12 Monaten zusammen mit einem Elternteil im extra erwärmten Becken. Die Einheiten dauern 45 Minuten.",
+     "category": "wasser",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "116,00 € (inkl. Eintrittspreis)",
+     "url": "https://buchung.olantis.com/de/course_blocks/details/6774/",
+     "sourceUrl": "https://buchung.olantis.com/de/bookings/block_list/course_id/19/",
+     "age": {
+      "minMonths": 4,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei",
+      "note": "15 freie Plätze"
+     },
+     "registrationWindow": {
+      "opens": "2027-01-06T10:00"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-03T16:00",
+        "end": "2027-03-03T16:45"
+       },
+       {
+        "start": "2027-03-10T16:00",
+        "end": "2027-03-10T16:45"
+       },
+       {
+        "start": "2027-03-17T16:00",
+        "end": "2027-03-17T16:45"
+       },
+       {
+        "start": "2027-03-24T16:00",
+        "end": "2027-03-24T16:45"
+       },
+       {
+        "start": "2027-03-31T16:00",
+        "end": "2027-03-31T16:45"
+       },
+       {
+        "start": "2027-04-07T16:00",
+        "end": "2027-04-07T16:45"
+       },
+       {
+        "start": "2027-04-14T16:00",
+        "end": "2027-04-14T16:45"
+       },
+       {
+        "start": "2027-04-21T16:00",
+        "end": "2027-04-21T16:45"
+       },
+       {
+        "start": "2027-04-28T16:00",
+        "end": "2027-04-28T16:45"
+       },
+       {
+        "start": "2027-05-05T16:00",
+        "end": "2027-05-05T16:45"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "olantis-schwimmschule-olantis-huntebad-sportwelt",
+     "venueId": "olantis-schwimmschule-olantis-huntebad-sportwelt",
+     "title": "Babyschwimmen Fr 11:00, Start 19.03. (4–12 Monate)",
+     "summary": "Wassergewöhnung für Babys von 4 bis 12 Monaten zusammen mit einem Elternteil im extra erwärmten Becken. Die Einheiten dauern 45 Minuten.",
+     "category": "wasser",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "116,00 € (inkl. Eintrittspreis)",
+     "url": "https://buchung.olantis.com/de/course_blocks/details/6456/",
+     "sourceUrl": "https://buchung.olantis.com/de/bookings/block_list/course_id/19/",
+     "age": {
+      "minMonths": 4,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei",
+      "note": "15 freie Plätze"
+     },
+     "registrationWindow": {
+      "opens": "2027-01-22T10:00"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-19T11:00",
+        "end": "2027-03-19T11:45"
+       },
+       {
+        "start": "2027-04-02T11:00",
+        "end": "2027-04-02T11:45"
+       },
+       {
+        "start": "2027-04-09T11:00",
+        "end": "2027-04-09T11:45"
+       },
+       {
+        "start": "2027-04-16T11:00",
+        "end": "2027-04-16T11:45"
+       },
+       {
+        "start": "2027-04-23T11:00",
+        "end": "2027-04-23T11:45"
+       },
+       {
+        "start": "2027-04-30T11:00",
+        "end": "2027-04-30T11:45"
+       },
+       {
+        "start": "2027-05-07T11:00",
+        "end": "2027-05-07T11:45"
+       },
+       {
+        "start": "2027-05-14T11:00",
+        "end": "2027-05-14T11:45"
+       },
+       {
+        "start": "2027-05-21T11:00",
+        "end": "2027-05-21T11:45"
+       },
+       {
+        "start": "2027-05-28T11:00",
+        "end": "2027-05-28T11:45"
+       }
+      ]
+     }
     }
    ],
-   "inputHash": "3f2fb09993f61aeed5c8ebd178bae48eadfeaa00d36aa7b7919f6957a75e15cb",
+   "inputHash": "55160aa529ad61d6319361938bfa6d62bc9ff4b42de3c677f517aa818b682e1b",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:41:55+01:00",
-   "changedAt": "2026-12-29T22:56:06+01:00",
+   "checkedAt": "2027-01-01T21:28:38+01:00",
+   "changedAt": "2027-01-01T21:28:38+01:00",
    "read": {
     "whole": "2026-12-29T22:49:09+01:00",
-    "until": "2027-12-31",
+    "until": "2028-01-01",
     "excerpt": "57171ef75c3352fc",
-    "lines": "6DwZaHwB7KFTEgc5l8DX6fqg4S0eTJnKknuyTSuzaPEycSyyYdOEkKAz8NC0LvthO31t424cnWMiwfUFjXeYQ2GweAxeKTWc-44g_CR8V7oqoIiztQKYtt7FerZ5h-zbwqmyQ2GweAWBXd8fy-XP33RaU9EuA06girQ2GweAMX8KaeWBXd8fF-pHJIqw8v1bRaU9EuEMUxzvEWc7O4OEOXHcQK6mB_1XYcuzX-zrZv7PNMyJPGbCg5mIMpHmcCgRLmoIiztQ-XeLU4zbwqmyRZid5J4KWck8a4ayc_B93ua3a4ayc_F5ChBS9co4901Z7O0dOfqewZSESaFKrVc2aG1QWMLAuKYFGSXDL2mv7w_oc7gWvxWC9EHQ5wPGbCg5Hqm5KLoYaHL6jf28Lv1B9bSXutV-94E3PDOF75IL2_wB7KFT3dnCopDX6fqg4S0eTJnKknuyTSuzaPEycSyyYdOEkKAz8NC0LvthO31t424cnWMiwf9fC2exQ2GweAxeKTWc-44g_CR8V7oqoIiztQKYtt7FerZ5h-zbwqmya4ayc_B93ua3X-zrZvF5ChBS9co4901Z7O0dOfqewZSESaFKrVc2aG1QWMLAuKYFGSXDL2mv7w_oc7gWvxWC9EHQ5wPGbCg5Hqm5KLoYaHL6jf28Lv1B9bSXutV-94E3PDOFJruPmCwB7KFT3dnCopDX6fqg4S0eTJnKknuyTSuzaPEycSyyYdOEkKAz8NC0LvthO31t424cnWMiwf9fC2exuhPhSpTd4PPDixCNqJR8V7oqoIiztQKYtt7FI6zVRatA7cSua4ayc_B93ua3X-zrZvF5ChBS9co4901Z7O0dOfqewZSESaFKrVc2aG1QWMLAuKYFGSXDL2mv7w_oc7gWvxWC9EHQ5wPGbCg5Hqm5KLoYaHL6jf28Lv1B9bSXutV-94E3PDOF",
-    "days": "24,30",
+    "lines": "6DwZaHwB7KFTEgc5l8DX6fqg4S0eTJnKknuyTSuzaPEycSyyYdOEkKAz8NC0LvthO31t424cnWMiwfUFjXeYQ2GweAxeKTWc-44g_CR8V7oqoIiztQKYtt7FerZ5h-zbwqmyQ2GweAWBXd8fy-XP33RaU9EuA06girQ2GweAMX8KaeWBXd8fF-pHJIqw8v1bRaU9EuEMUxzvEWc7O4OEOXHcQK6mB_1XYcuzX-zrZv7PNMyJPGbCg5mIMpHmcCgRLmoIiztQ-XeLU4zbwqmyRZid5J4KWck8Q2GweAdsk60Vy-XP33QCzH5GA06girQ2GweAMX8Kaedsk60V5KIE27qw8v1bQCzH5GEMUxzvEWc7O4OEOXHcwtsmxR1XYcuz5in6ZZ7PNMyJPGbCg5mIMpHmR8V7oqoIiztQ-XeLU4zbwqmyRZid5JQ2GweAdsk60Vy-XP33QCzH5GA06girQ2GweAMX8Kaedsk60VF-pHJIqw8v1bQCzH5GEMUxzvEWc7O4OEOXHcbGSmey1XYcuz5in6ZZ7PNMyJPGbCg5mIMpHmR8V7oqoIiztQ-XeLU4zbwqmyRZid5JQ2GweAdsk60Vy-XP33QCzH5GA06girQ2GweAMX8Kaedsk60VbJ9N9_qw8v1bQCzH5GEMUxzvEWc7O4OEOXHc5tRFr_1XYcuz5in6ZZ7PNMyJPGbCg5mIMpHmR8V7oqoIiztQ-XeLU4zbwqmyRZid5JQ2GweAdsk60Vy-XP33QCzH5GA06girQ2GweAMX8Kaedsk60VXStha4qw8v1bQCzH5GEMUxzvEWc7O4OEOXHc8JNqTJ1XYcuz5in6ZZ7PNMyJPGbCg5mIMpHmR8V7oqoIiztQ-XeLU4zbwqmyRZid5JQ2GweAWBXd8fy-XP335IsrMyA06girQ2GweAMX8KaeWBXd8fF-pHJIqw8v1b5IsrMyEMUxzvEWc7O4OEOXHcuLqnl71XYcuz5in6ZZ7PNMyJPGbCg5mIMpHmR8V7oqoIiztQ-XeLU4zbwqmyRZid5Ja4ayc_B93ua35_bAEXF5ChBS9co4901Z7O0dOfqewZSESaFKrVc2aG1QWMLAuKYFGSXDL2mv7w_oc7gWvxWC9EHQ5wPGbCg5Hqm5KLoYaHL6jf28Lv1B9bSXutV-94E3PDOF75IL2_wB7KFT3dnCopDX6fqg4S0eTJnKknuyTSuzaPEycSyyYdOEkKAz8NC0LvthO31t424cnWMiwf9fC2exQ2GweAxeKTWc-44g_CR8V7oqoIiztQKYtt7FerZ5h-zbwqmya4ayc_B93ua3X-zrZvF5ChBS9co4901Z7O0dOfqewZSESaFKrVc2aG1QWMLAuKYFGSXDL2mv7w_oc7gWvxWC9EHQ5wPGbCg5Hqm5KLoYaHL6jf28Lv1B9bSXutV-94E3PDOFJruPmCwB7KFT3dnCopDX6fqg4S0eTJnKknuyTSuzaPEycSyyYdOEkKAz8NC0LvthO31t424cnWMiwf9fC2exuhPhSpTd4PPDixCNqJR8V7oqoIiztQKYtt7FI6zVRatA7cSua4ayc_B93ua3X-zrZvF5ChBS9co4901Z7O0dOfqewZSESaFKrVc2aG1QWMLAuKYFGSXDL2mv7w_oc7gWvxWC9EHQ5wPGbCg5Hqm5KLoYaHL6jf28Lv1B9bSXutV-94E3PDOF",
+    "days": "24,30,50,56,75,81,100,106,125,131,150,156",
     "at": [
-     "15-48,85-92"
+     "15-48",
+     "49-73",
+     "74-98",
+     "99-123",
+     "124-148",
+     "149-173"
     ],
     "other": {
-     "ohne-termin": "129-136"
+     "ohne-termin": "210-217,254-261"
     },
     "details": {
-     "https://buchung.olantis.com/de/course_blocks/details/6099/": "l3xqp3Oo"
+     "https://buchung.olantis.com/de/course_blocks/details/6099/": "l3xqp3Oo",
+     "https://buchung.olantis.com/de/course_blocks/details/6327/": "0mN8m0Lr",
+     "https://buchung.olantis.com/de/course_blocks/details/6798/": "-UMoufw3",
+     "https://buchung.olantis.com/de/course_blocks/details/6786/": "oC48YG1f",
+     "https://buchung.olantis.com/de/course_blocks/details/6774/": "-hyVzN2f",
+     "https://buchung.olantis.com/de/course_blocks/details/6456/": "irclmWwM"
     }
    },
-   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
   },
   "seite:https://buchung.olantis.com/de/bookings/block_list/course_id/28/": {
    "events": [
@@ -174,7 +544,7 @@
    "inputHash": "96981b67327cda139bf05055c4589945b67bc011ecf8844820f0ea7985e34342",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:41:55+01:00",
+   "checkedAt": "2027-01-01T21:28:38+01:00",
    "changedAt": "2026-12-29T22:56:06+01:00",
    "read": {
     "whole": "2026-12-29T22:49:09+01:00",
@@ -425,16 +795,16 @@
      }
     }
    ],
-   "inputHash": "1260aa9970dbdf86f161e093f1111f71b471e46ac07799dac76f654d1e090fc6",
+   "inputHash": "5035c003a1d0038c42ec275a0b6871ed7d0479e02e59f7cf300db67b4a2f1d4b",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:41:55+01:00",
+   "checkedAt": "2027-01-01T21:28:38+01:00",
    "changedAt": "2027-01-01T07:54:01+01:00",
    "read": {
     "whole": "2027-01-01T07:54:01+01:00",
     "until": "2028-01-01",
     "excerpt": "5a7eff6794431b8c",
-    "lines": "jHA7ipwB7KFTCbDUftW4MiQX5BAdhsPLqD5_yDIKo_pkhMCO0GdNRl-wzvmnWFHPqJqF4Y0Ugb50RRmHQT85qF4Y0UieckShATYPHRqF4Y0U3H3Q9qKrbmTe-wzvmnK2XHXwsS9p-9dJiudOkce4qzRZid5JgZ9fhN9J9UsHXzg1GA5IBQUaDOr2eP3ReZ2gyjHIZ5DSG9UgMPslkSPGbCg5nTQzbBv6psZ4L65vswsEdlnHtwP8aux2eE0qhvhWgzwT336J1gJGZG-bqiBVlC8fyzlO6T5snnFTMrN9p2xAQ6i04-j1IkCltmkPRxRZid5JgZ9fhN9J9UsHXzg1GA5IBQUaDOr2eP3ReZ2gyjHIZ5DSG9UgMPslkSPGbCg5nTQzbBv6psZ4L65vswsEdlnHtwP8auKARjXFwuECyhKARjXFWBXd8f6ZurZAhvhWgzwT336JbPXXQ1n5jxfV-bqiBVcjBZfslO6T5srt78K8N9p2xAQ6i04-1caZKmAY8Q95RZid5JgZ9fhNOyHQRuXzg1GAnytbkDDOr2eP3ReZ2gyjHIZ5DSG9UgMPslkSPGbCg5nTQzbBv6psZ4L65vswsEdlnHk_qRqeCSzzWVk_qRqeO7NgeDdkXD4rCSzzWVdkXD4rAmrej4dkXD4r2Gv0aHhvhWgzwT336JbPXXQ1n5jxfV-bqiBVvAA3LnD-1_o6Idr87lrt78K8B-NF6pkVDFn1qA9MMfAJzJmKwMEoJxxXJi3KQ6i04-2cWcgiAY8Q95RZid5JgZ9fhNOyHQRuXzg1GACPXUCkDOr2eP3ReZ2gyjHIZ5DSG9UgMPslkSbbhp5TnTQzbBv6psZ4L65vswsEdlnHwuECyhUwwOdPsVxNqotN56vNfCKq2C633-wRfCKq2CTP-HGlpZhFklzk-Hr_hvhWgzwT336JbPXXQ1-bqiBVvAA3LnD-1_o6Idr87lrt78K8B-NF6pkVDFn1qA9MMfAJzJmKwMEoJxxXJi3KQ6i04-Yz3HvERiWU3VRZid5JgZ9fhN9J9UsHXzg1GAx0YmcnDOr2eP3ReZ2gyjHIZ5DSG9UgMPslkSPGbCg5nTQzbBv6psZ4L65vswsEdlnHwuECyhtN56vNsVxNqotN56vNhvhWgzwT336JbPXXQ1n5jxfV-bqiBVvT3pG_ZOTeXGB-NF6pkVDFn1Q6i04-zPhB_sdiVFRoRZid5JgZ9fhNOyHQRuXzg1GACPXUCkDOr2eP3ReZ2gyjHIZ5DSG9UgMPslkSbbhp5TnTQzbBv6psZ4L65vswsEdlnHsVxNqoqQ9F9KhvhWgzwT336JbPXXQ1n5jxfV-bqiBVvT3pG_mFxsHTB-NF6pkVDFn1Q6i04-c8345Dqiz_gPRZid5JgZ9fhNOyHQRuXzg1GAx0YmcnDOr2eP_MhwJ0yjHIZ5DSG9UgMPslkSPGbCg5nTQzbBv6psZ4L65vswsEdlnHwuECyhtN56vNsVxNqotN56vNhvhWgzwT336JbPXXQ1n5jxfV-bqiBVvT3pG_NMO_Z-KgqWNhB-NF6pkVDFn1Q6i04-4ozlJRDYiqHGRZid5JgZ9fhN9J9UsHXzg1GA8tZoGbDOr2ePcZvrolyjHIZ5v6psZ4L65vsw-bqiBVEvnXHGD-1_o624iXyHQWF-sLB-NF6pkVDFn1rsP4q0HfTNaS9vlLkg-Gkce6UmC_KxRZid5JyjHIZ5Ah4nkunTQzbBv6psZ4L65vswWiqZoT3UfztmLA5Kweq34Q6dee-MoTRZid5JgZ9fhNOyHQRuXzg1GAx0YmcnDOr2ePR8V7oqyjHIZ5ZSFghoMPslkSPGbCg5nTQzbBv6psZ4L65vswsEdlnHtwP8aueALVTkwuECyh9G18rnsVxNqofXJwqNhvhWgzwT336J-bqiBVs9qkrs3f0JG6htzESw7kEEHjgb50RRFVJa5Agb50RR__kq0wQ2GweAUvDBpXRZid5JgZ9fhNOyHQRuXzg1GA5IBQUaDOr2ePR8V7oqyjHIZ5DSG9UgMPslkSPGbCg5nTQzbBv6psZ4L65vswsEdlnHdsk60VIeOMLFWBXd8fAoRS5CQ6i04-uhPhSpixCNqJRZid5JgZ9fhN9J9UsHXzg1GA5IBQUaDOr2ePR8V7oqyjHIZ5DSG9UgMPslkSPGbCg5nTQzbBv6psZ4L65vswsEdlnHsVxNqo6ZurZAQ6i04-01_14W21F8hzieckSh-6Iz_bg5JU4WZUCQ3-RZid5JgZ9fhNcSmkKuXzg1GAj1s8N-nTQzbBv6psZ4L65vswsEdlnHsVxNqoYGbWSBWBXd8flIDZ3thvhWgzDn8qbeHFzGbZV2n9pn0KFsJCRZid5JgZ9fhNDZxrftXzg1GAj1s8N-DOr2ePKMe1uBnTQzbBv6psZ4L65vswuZ4ISS-GKVxcsEdlnHwuECyhRYMbLPsVxNqo9R-QbkhvhWgzDn8qbeHFzGbZmt1EIHibGtXCRZid5JgZ9fhNOyHQRuXzg1GA5IBQUaDOr2ePR8V7oqyjHIZ5DSG9UgXzg1GAj1s8N-MPslkSPGbCg5nTQzbBv6psZ4L65vswsEdlnHwuECyh8r9fmIhvhWgzDn8qbeQ6i04-FE6DVxjbce0ok4Ttrc95bx6kWdNu7_cojcxR0XwNEhVDGzka2hiDdpiMa4rO4zkBG5hiCnhrjFIAazr16LuZHavMa-q5cerK4zkBG5L31czatrMP3VhcxNUBs1BLZRmghd2F4zkBG5pPMupRoi6f6YAY1JvP4zkBG5OeZ5Hgqm379jj6qf61Pk2kyepUnRTzs1BLZR1psLGja5XdUHsbmd-uzwiU1s63YqfcdJ6iM_QCV1lp036AeIB0nl6QUlrC9u9EeW68nP5tnettnBkeueFIHUVJAW91wCdcnaUvIapswCdcnan1VSWWwCdcnapCCIoGwCdcnawvRvLUB0nl6QUlrC9u9EeW68jWWM-H9KuVuqttnBke6CZ-HDVJAW916CZ-HDUvIaps6CZ-HDn1VSWW6CZ-HDpCCIoG6CZ-HDtCkoS_DPwP7IlODBfHl5jV9jB0N3VpTN5-eVizWD5FvGaJY-B0nl6QUlrC9u9EeW686d3T3n9KuVuqttnBkela9hUEVJAW91la9hUEUvIapsla9hUEn1VSWWla9hUEpCCIoGla9hUEXCez6JgU8q_MigaBLDB0nl6QUlrC9u9EeW686qge04ttnBke6qge04VJAW915u6wT2UvIaps5u6wT2n1VSWW5u6wT2pCCIoG5u6wT284ED76B0nl6QUlrC9u9EeW68slLKoattnBkeslLKoaVJAW914iiyz0UvIaps4iiyz0n1VSWWLBhn4hfT5zlqpCCIoGJLffsb-nlhKHgqQucjB0nl6QUlrC9u9EeW68UlrC9uttnBkeUlrC9uVJAW91UlrC9uUvIapsUlrC9un1VSWWUlrC9upCCIoGUlrC9uljbTmlDwf1qUsbmd-uzwiU1s036AeIN-ZGGZF_ivl6zvgIZL1HNeOiNkSlBPXF9ag6-WOf1PCFblvoXF9ag6oaOXEyw5eLz_t_6fpEReX2dGj9EA92wWn1hoiCy7P_ULyhUPj9EA92n20bxwysvSyvFNyalEltj7mG1cqI6ehiE1WxckuPkNb4UhukWNFFLGGSM40RD1mRk7nMoyCXLnFgGNPL7jsEnqv7Q80pWPPCLnFgGNPL7jsEa3rIrda4ayc_-Gg8mX1HNeOiT6Ls4Vqx_i0kDRhY5glDbEgJQ-wzDWN-ZGGZF_ivl6zvgIZL1HNeOinMoyCXoNeKTty2YSibwf_orpb3nzf_FNyalEwf_orpJGVfHEhiE1WxJDnF0Qqfrumeh3VefhJDnF0Q0pWPPCFNyalEjqz0eSa3rIrdhiE1Wx-GgrcqH4st6HNkSlBPWNFFLGGSM40ROn5446LnFgGNPL7jsEIQxsz8a4ayc_-Gg8mX1HNeOiT6Ls4V9vogAY9SKKS1y4uFg9DRhY5gN-ZGGZF_ivl6zvgIZL1HNeOiNkSlBPhiE1WxNBg62c-WOf1PzzX5vyTgdAhWIk4WUDXp7kUsYBD6_sTgdAhWJT9NYCvj754eAfPo1UTgdAhWBb0Zzy9JoFLWbiXs56tVBZbUJDnF0Qa4ayc_-Gg8mX1HNeOiT6Ls4VTgdAhW8YKvNOqx_i0k0Aqua3qokM_eOTWww7mghd2FgFnbHwAY1JvPvWYUW0jRT25yRDA8C2Lxeg-NW9tLRVakeOK1FwMioygN1sx2kGavolYqSsij1f4p_daVkjqtMi3g5NUfONG83513sNHXW85wYjPc8YaVkjqtMi3g5NUfONG8kGavol948ryc1f4p_daVkjqtMi3g5NUfONG83513sNHXW85wYjPc8YaVkjqtMi3g5NUfONG8kGavolKSN0D-1f4p_daVkjqtMi3g5NUfONG8kGavolKSN0D-1f4p_daVkjqtMi3g5NUfONG875IL2_wB7KFT3dnCopDX6fqg4S0eTJnKknuyTSuzaPEycSyyYdOEkKAz8NC0LvthO31t424cnWMiwf9fC2exQ2GweAxeKTWc-44g_CR8V7oqoIiztQKYtt7FerZ5h-zbwqmya4ayc_B93ua3X-zrZvF5ChBS9co4901Z7O0dOfqewZSESaFKrVc2aG1QWMLAuKYFGSXDL2mv7w_oc7gWvxWC9EHQ5wPGbCg5Hqm5KLoYaHL6jf28Lv1B9bSXutV-94E3PDOFJruPmCwB7KFT3dnCopDX6fqg4S0eTJnKknuyTSuzaPEycSyyYdOEkKAz8NC0LvthO31t424cnWMiwf9fC2exuhPhSpTd4PPDixCNqJR8V7oqoIiztQKYtt7FI6zVRatA7cSua4ayc_B93ua3X-zrZvF5ChBS9co4901Z7O0dOfqewZSESaFKrVc2aG1QWMLAuKYFGSXDL2mv7w_oc7gWvxWC9EHQ5wPGbCg5Hqm5KLoYaHL6jf28Lv1B9bSXutV-94E3PDOF",
+    "lines": "jHA7ipwB7KFTCbDUftW4MiQX5BAdhsPLqD5_yDIKo_pkhMCO0GdNRl-wzvmnWFHPqJqF4Y0Ugb50RRmHQT85qF4Y0UieckShATYPHRqF4Y0U3H3Q9qKrbmTe-wzvmnK2XHXwsS9p-9dJiudOkce4qzRZid5JgZ9fhN9J9UsHXzg1GA5IBQUaDOr2eP3ReZ2gyjHIZ5DSG9UgMPslkSPGbCg5nTQzbBv6psZ4L65vswsEdlnHtwP8aux2eE0qhvhWgzwT336J1gJGZG-bqiBVlC8fyzlO6T5snnFTMrN9p2xAQ6i04-j1IkCltmkPRxRZid5JgZ9fhN9J9UsHXzg1GA5IBQUaDOr2eP3ReZ2gyjHIZ5DSG9UgMPslkSPGbCg5nTQzbBv6psZ4L65vswsEdlnHtwP8auKARjXFwuECyhKARjXFWBXd8f6ZurZAhvhWgzwT336JbPXXQ1n5jxfV-bqiBVcjBZfslO6T5srt78K8N9p2xAQ6i04-1caZKmAY8Q95RZid5JgZ9fhNOyHQRuXzg1GAnytbkDDOr2eP3ReZ2gyjHIZ5DSG9UgMPslkSPGbCg5nTQzbBv6psZ4L65vswsEdlnHk_qRqeCSzzWVk_qRqeO7NgeDdkXD4rCSzzWVdkXD4rAmrej4dkXD4r2Gv0aHhvhWgzwT336JbPXXQ1n5jxfV-bqiBVvAA3LnD-1_o6Idr87lrt78K8B-NF6pkVDFn1qA9MMfAJzJmKwMEoJxxXJi3KQ6i04-2cWcgiAY8Q95RZid5JgZ9fhNOyHQRuXzg1GACPXUCkDOr2eP3ReZ2gyjHIZ5DSG9UgMPslkSbbhp5TnTQzbBv6psZ4L65vswsEdlnHwuECyhUwwOdPsVxNqotN56vNfCKq2C633-wRfCKq2CTP-HGlpZhFklzk-Hr_hvhWgzwT336JbPXXQ1-bqiBVvAA3LnD-1_o6Idr87lrt78K8B-NF6pkVDFn1qA9MMfAJzJmKwMEoJxxXJi3KQ6i04-Yz3HvERiWU3VRZid5JgZ9fhN9J9UsHXzg1GAx0YmcnDOr2eP3ReZ2gyjHIZ5DSG9UgMPslkSPGbCg5nTQzbBv6psZ4L65vswsEdlnHwuECyhtN56vNsVxNqotN56vNhvhWgzwT336JbPXXQ1n5jxfV-bqiBVvT3pG_ZOTeXGB-NF6pkVDFn1Q6i04-zPhB_sdiVFRoRZid5JgZ9fhNOyHQRuXzg1GACPXUCkDOr2eP3ReZ2gyjHIZ5DSG9UgMPslkSbbhp5TnTQzbBv6psZ4L65vswsEdlnHsVxNqoqQ9F9KhvhWgzwT336JbPXXQ1n5jxfV-bqiBVvT3pG_mFxsHTB-NF6pkVDFn1Q6i04-c8345Dqiz_gPRZid5JgZ9fhNOyHQRuXzg1GAx0YmcnDOr2eP_MhwJ0yjHIZ5DSG9UgMPslkSPGbCg5nTQzbBv6psZ4L65vswsEdlnHwuECyhtN56vNsVxNqotN56vNhvhWgzwT336JbPXXQ1n5jxfV-bqiBVvT3pG_NMO_Z-KgqWNhB-NF6pkVDFn1Q6i04-4ozlJRDYiqHGRZid5JgZ9fhN9J9UsHXzg1GA8tZoGbDOr2ePcZvrolyjHIZ5v6psZ4L65vsw-bqiBVEvnXHGD-1_o624iXyHQWF-sLB-NF6pkVDFn1rsP4q0HfTNaS9vlLkg-Gkce6UmC_KxRZid5JyjHIZ5Ah4nkunTQzbBv6psZ4L65vswWiqZoT3UfztmLA5Kweq34Q6dee-MoTRZid5JgZ9fhNOyHQRuXzg1GAx0YmcnDOr2ePR8V7oqyjHIZ5ZSFghoMPslkSPGbCg5nTQzbBv6psZ4L65vswsEdlnHtwP8aueALVTkwuECyh9G18rnsVxNqofXJwqNhvhWgzwT336J-bqiBVs9qkrs3f0JG6htzESw7kEEHjgb50RRFVJa5Agb50RR__kq0wQ2GweAUvDBpXRZid5JgZ9fhNOyHQRuXzg1GA5IBQUaDOr2ePR8V7oqyjHIZ5DSG9UgMPslkSPGbCg5nTQzbBv6psZ4L65vswsEdlnHdsk60VIeOMLFWBXd8fAoRS5CQ6i04-uhPhSpixCNqJRZid5JgZ9fhN9J9UsHXzg1GA5IBQUaDOr2ePR8V7oqyjHIZ5DSG9UgMPslkSPGbCg5nTQzbBv6psZ4L65vswsEdlnHsVxNqo6ZurZAQ6i04-01_14W21F8hzieckSh-6Iz_bg5JU4WZUCQ3-RZid5JgZ9fhNcSmkKuXzg1GAj1s8N-nTQzbBv6psZ4L65vswsEdlnHsVxNqoYGbWSBWBXd8flIDZ3thvhWgzDn8qbeHFzGbZV2n9pn0KFsJCRZid5JgZ9fhNDZxrftXzg1GAj1s8N-DOr2ePKMe1uBnTQzbBv6psZ4L65vswuZ4ISS-GKVxcsEdlnHwuECyhRYMbLPsVxNqo9R-QbkhvhWgzDn8qbeHFzGbZmt1EIHibGtXCRZid5JgZ9fhNOyHQRuXzg1GA5IBQUaDOr2ePR8V7oqyjHIZ5DSG9UgXzg1GAj1s8N-MPslkSPGbCg5nTQzbBv6psZ4L65vswsEdlnHwuECyh8r9fmIhvhWgzDn8qbeQ6i04-FE6DVxjbce0ok4Ttrc95bx6kWdNu7_cojcxR0XwNEhVDGzka2hiDdpiMa4rO4zkBG5hiCnhrjFIAazr16LuZ1BqpZcq5cerK4zkBG5L31czatrMP3VhcxNUBl6LBDTmghd2F4zkBG5pPMupRoi6f6YAY1JvP4zkBG5OeZ5Hgqm379jVc8202Pk2kyepUnRTzl6LBDT1psLGja5XdUHsbmd-uzwiU1s63YqfcdJ6iM_QCV1lp036AeIB0nl6QUlrC9u9EeW68nP5tnettnBkeueFIHUVJAW91wCdcnaUvIapswCdcnan1VSWWwCdcnapCCIoGwCdcnarhz7KBB0nl6QUlrC9u9EeW68jWWM-H9KuVuqttnBke6CZ-HDVJAW916CZ-HDUvIaps6CZ-HDn1VSWW6CZ-HDpCCIoG6CZ-HDtCkoS_DPwP7IlODBfHl5jV9jB0N3VpTN5-eVizWD5FBY3-l7B0nl6QUlrC9u9EeW686d3T3n9KuVuqttnBkela9hUEVJAW91la9hUEUvIapsla9hUEn1VSWWla9hUEpCCIoGla9hUEXCez6JgU8q_MZfF9_yB0nl6QUlrC9u9EeW686qge04ttnBke6qge04VJAW915u6wT2UvIaps5u6wT2n1VSWW5u6wT2pCCIoG5u6wT2uCQ9rRB0nl6QUlrC9u9EeW68slLKoattnBkeslLKoaVJAW914iiyz0UvIaps4iiyz0n1VSWWLBhn4hfT5zlqpCCIoGJLffsb-nlhKHKJ14fXB0nl6QUlrC9u9EeW68UlrC9uttnBkeUlrC9uVJAW91UlrC9uUvIapsUlrC9un1VSWWUlrC9upCCIoGUlrC9uljbTmlDwf1qUsbmd-uzwiU1s036AeIN-ZGGZF_ivl6zvgIZL1HNeOiNkSlBPXF9ag6-WOf1PCFblvoXF9ag6oaOXEyw5eLz_t_6fpEReX2dGj9EA92wWn1hoiCy7P_ULyhUPj9EA92n20bxwysvSyvFNyalEltj7mG1cqI6ehiE1WxckuPkNb4UhukWNFFLGGSM40RD1mRk7nMoyCXLnFgGNPL7jsEnqv7Q80pWPPCLnFgGNPL7jsEa3rIrda4ayc_-Gg8mX1HNeOiT6Ls4Vqx_i0kDRhY5glDbEgJQ-wzDWN-ZGGZF_ivl6zvgIZL1HNeOinMoyCXoNeKTty2YSibwf_orpb3nzf_FNyalEwf_orpJGVfHEhiE1WxJDnF0Qqfrumeh3VefhJDnF0Q0pWPPCFNyalEjqz0eSa3rIrdhiE1Wx-GgrcqH4st6HNkSlBPWNFFLGGSM40ROn5446LnFgGNPL7jsEIQxsz8a4ayc_-Gg8mX1HNeOiT6Ls4V9vogAY9SKKS1y4uFg9DRhY5gN-ZGGZF_ivl6zvgIZL1HNeOiNkSlBPhiE1WxNBg62c-WOf1PzzX5vyTgdAhWIk4WUDXp7kUsYBD6_sTgdAhWJT9NYCvj754eAfPo1UTgdAhWBb0Zzy9JoFLWbiXs56tVBZbUJDnF0Qa4ayc_-Gg8mX1HNeOiT6Ls4VTgdAhW8YKvNOqx_i0k0Aqua3qokM_eOTWww7mghd2FgFnbHwAY1JvPvWYUW0jRT25yRDA8C2Lxeg-NW9tLRVakeOK1FwMioygN1sx2kGavolYqSsij1f4p_daVkjqtMi3g5NUfONG83513sNHXW85wYjPc8YaVkjqtMi3g5NUfONG8kGavol948ryc1f4p_daVkjqtMi3g5NUfONG83513sNHXW85wYjPc8YaVkjqtMi3g5NUfONG8kGavolKSN0D-1f4p_daVkjqtMi3g5NUfONG8kGavolKSN0D-1f4p_daVkjqtMi3g5NUfONG875IL2_wB7KFT3dnCopDX6fqg4S0eTJnKknuyTSuzaPEycSyyYdOEkKAz8NC0LvthO31t424cnWMiwf9fC2exQ2GweAxeKTWc-44g_CR8V7oqoIiztQKYtt7FerZ5h-zbwqmya4ayc_B93ua3X-zrZvF5ChBS9co4901Z7O0dOfqewZSESaFKrVc2aG1QWMLAuKYFGSXDL2mv7w_oc7gWvxWC9EHQ5wPGbCg5Hqm5KLoYaHL6jf28Lv1B9bSXutV-94E3PDOFJruPmCwB7KFT3dnCopDX6fqg4S0eTJnKknuyTSuzaPEycSyyYdOEkKAz8NC0LvthO31t424cnWMiwf9fC2exuhPhSpTd4PPDixCNqJR8V7oqoIiztQKYtt7FI6zVRatA7cSua4ayc_B93ua3X-zrZvF5ChBS9co4901Z7O0dOfqewZSESaFKrVc2aG1QWMLAuKYFGSXDL2mv7w_oc7gWvxWC9EHQ5wPGbCg5Hqm5KLoYaHL6jf28Lv1B9bSXutV-94E3PDOF",
     "days": "41,69,71,73,102,104,106,108,110,145,147,149,151,153,187,189,218,247,249,312,314,316,346,348,368,386,388,408,410,434,513,591,616,636,656,667,675",
     "at": [
      "329-350",
@@ -445,10 +815,10 @@
      "351-370"
     ],
     "other": {
-     "ab-3": "24-280",
-     "ohne-kind": "16,292-324,371-372,374-432",
-     "kein-kinderangebot": "433-700",
-     "ohne-termin": "281-291,765-773,809-817"
+     "ab-3": "24-40,42-43,45-68,70,72,74-75,77-101,103,105,107,109,111-112,114-144,146,148,150,152,154-155,157-186,188,190-191,193-217,219-220,222-246,248,250-251,253-280",
+     "ohne-kind": "16,292-311,313,315,317-318,320-324,371-372,374-432",
+     "kein-kinderangebot": "41,44,69,71,73,76,102,104,106,108,110,113,145,147,149,151,153,156,187,189,192,218,221,247,249,252,282,312,314,316,319,433-700",
+     "ohne-termin": "281,283-291,765-773,809-817"
     }
    },
    "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
@@ -494,7 +864,7 @@
    "inputHash": "09d887719903ee0a3ecba33c6767f55e8fb72ac06ff1e9c06491ecde5c0f0833",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:41:55+01:00",
+   "checkedAt": "2027-01-01T21:28:38+01:00",
    "changedAt": "2027-01-01T07:54:01+01:00",
    "read": {
     "whole": "2027-01-01T07:54:01+01:00",
@@ -516,16 +886,119 @@
    "auto": {
     "checks": []
    }
+  },
+  "seite:https://buchung.olantis.com/de/course_blocks/details/6456/": {
+   "events": [
+    {
+     "providerId": "olantis-schwimmschule-olantis-huntebad-sportwelt",
+     "venueId": "olantis-schwimmschule-olantis-huntebad-sportwelt",
+     "title": "Babyschwimmen (4 Mon. bis 1 J.), Freitag 11:00",
+     "summary": "Wassergewöhnung für Babys mit einem Elternteil im auf 31–32 °C erwärmten Becken, spielerisch Bewegung im Wasser. Der Kurs richtet sich an Babys ab 4 Monaten.",
+     "category": "wasser",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "116,00 € (inkl. Eintrittspreis)",
+     "url": "https://buchung.olantis.com/de/course_blocks/details/6456/",
+     "sourceUrl": "https://buchung.olantis.com/de/course_blocks/details/6456/",
+     "age": {
+      "minMonths": 4,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei",
+      "note": "15 Plätze frei"
+     },
+     "registrationWindow": {
+      "opens": "2027-01-22T10:00"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-19T11:00",
+        "end": "2027-03-19T11:45"
+       },
+       {
+        "start": "2027-04-02T11:00",
+        "end": "2027-04-02T11:45"
+       },
+       {
+        "start": "2027-04-09T11:00",
+        "end": "2027-04-09T11:45"
+       },
+       {
+        "start": "2027-04-16T11:00",
+        "end": "2027-04-16T11:45"
+       },
+       {
+        "start": "2027-04-23T11:00",
+        "end": "2027-04-23T11:45"
+       },
+       {
+        "start": "2027-04-30T11:00",
+        "end": "2027-04-30T11:45"
+       },
+       {
+        "start": "2027-05-07T11:00",
+        "end": "2027-05-07T11:45"
+       },
+       {
+        "start": "2027-05-14T11:00",
+        "end": "2027-05-14T11:45"
+       },
+       {
+        "start": "2027-05-21T11:00",
+        "end": "2027-05-21T11:45"
+       },
+       {
+        "start": "2027-05-28T11:00",
+        "end": "2027-05-28T11:45"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "vorhanden",
+      "on": "2027-01-01",
+      "against": "2kpo10rl"
+     }
+    }
+   ],
+   "inputHash": "df995638f4ec8fa6f8f07d9c66539b53c2e0c654fffa7c7e5bc4a6c22bd8592b",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-01T21:28:38+01:00",
+   "changedAt": "2027-01-01T21:28:38+01:00",
+   "read": {
+    "whole": "2027-01-01T21:28:38+01:00",
+    "until": "2028-01-01",
+    "excerpt": "4fc152608ce270dd",
+    "lines": "EcCVbMwB7KFTiXrJORDX6fqg4S0eTJnKknuyTSuzaPEycSyyYdOEkKAz8NC0LvthO31t424cnWMiwfQ2GweAxy7X4DxeKTWcOEOXHcuLqnl7qw8v1b5IsrMyMX8Kae0K5dQQZoy-MWS6RhrIEMUxzvEWc7O4-XeLU4zbwqmy7PNMyJPGbCg51XYcuz5in6ZZFwMioyoIiztQR8V7oqvNTm8wnf70hSKAhWd1g_B9xukTWILTMX8Kae5fNfVMa4ayc_2ROSyhY4AxudWpRMjB1HNeOiLLJJHeKnWhahY4AxudWpRMjBTgdAhWcrgWIwY4AxudWpRMjBSyJ3d9s5CSqSY4AxudWpRMjB7y0SfemO7AZPY4AxudWpRMjB5_bAEX44jtxwY4AxudWpRMjBeQJpm-4DK88fKnWhahY4AxudWpRMjBLGJCMsWyieOqY4AxudWpRMjBGVgeJ937LtqAY4AxudWpRMjBSkTcFT9HitvKY4AxudWpRMjBg_B9xu5fNfVMMX8KaehnP22OYKG9EauhPhSp1QWMLAuKYFGSXDL2mv7w_oc7gWvxWC9EHQ5wPGbCg5Hqm5KLoYaHL6jf28Lv1B9bSXutV-94E3PDOF75IL2_wB7KFT3dnCopDX6fqg4S0eTJnKknuyTSuzaPEycSyyYdOEkKAz8NC0LvthO31t424cnWMiwf9fC2exQ2GweAxeKTWc-44g_CR8V7oqoIiztQKYtt7FerZ5h-zbwqmya4ayc_B93ua3X-zrZvF5ChBS9co4901Z7O0dOfqewZSESaFKrVc2aG1QWMLAuKYFGSXDL2mv7w_oc7gWvxWC9EHQ5wPGbCg5Hqm5KLoYaHL6jf28Lv1B9bSXutV-94E3PDOFJruPmCwB7KFT3dnCopDX6fqg4S0eTJnKknuyTSuzaPEycSyyYdOEkKAz8NC0LvthO31t424cnWMiwf9fC2exuhPhSpTd4PPDixCNqJR8V7oqoIiztQKYtt7FI6zVRatA7cSua4ayc_B93ua3X-zrZvF5ChBS9co4901Z7O0dOfqewZSESaFKrVc2aG1QWMLAuKYFGSXDL2mv7w_oc7gWvxWC9EHQ5wPGbCg5Hqm5KLoYaHL6jf28Lv1B9bSXutV-94E3PDOF",
+    "days": "46,51,55,59,63,67,72,76,80,84",
+    "at": [
+     "14-88,118-125"
+    ],
+    "other": {
+     "ohne-termin": "162-169"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
   }
  },
  "beilagen": {
   "seite:https://buchung.olantis.com/de/bookings/single_bookings/19/": {
    "status": "ok",
-   "checkedAt": "2027-01-01T10:41:55+01:00"
+   "checkedAt": "2027-01-01T21:28:38+01:00"
   },
   "seite:https://buchung.olantis.com/de/bookings/single_bookings/28/": {
    "status": "ok",
-   "checkedAt": "2027-01-01T10:41:55+01:00"
+   "checkedAt": "2027-01-01T21:28:38+01:00"
   }
  },
  "added": {

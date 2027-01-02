@@ -500,6 +500,34 @@ describe("applyOutcome: Lesung wird Zustand", () => {
   });
 });
 
+describe("Aussortiert trotz Alter unter 3: späterer Versuch (Plan 0101, Nachtrag 4)", () => {
+  const kids = fetched([...linesFor(["Treff 1"]), "Turnen für Kids von 2 bis 4 Jahren"]);
+  const lastWeek = (over: Partial<Ok>) => {
+    const at = { today: "2026-10-05", now: LAST_WEEK };
+    return nextOf(run(ctx({ prev: undefined, fetched: kids, ...at }), ok(kids, events(["Treff 1"]), over)));
+  };
+  const night = (prev: UnitState, today: string) =>
+    planRefresh(ctx({ prev, fetched: kids, today, now: `${today}T03:00:00+02:00` }));
+  const open = lastWeek({ other: { "ohne-kind": "6" }, doubts: 1 });
+
+  it("nach vier Wochen liest der Lauf die unveränderte Seite ganz neu", () => {
+    expect(night(open, "2026-11-01").kind).toBe("keep");
+    const due = night(open, "2026-11-02");
+    expect(due).toMatchObject({ kind: "extract", known: { isReread: true } });
+    expect(due).not.toHaveProperty("known.since");
+  });
+
+  it("scheitert das drei Nächte lang, erst vier Wochen danach wieder: Sonst käme nie mehr etwas Neues an", () => {
+    const kinds = ["2026-11-04", "2026-11-05", "2026-11-30"].map((day) => night(open, day).kind);
+    expect(kinds).toEqual(["extract", "keep", "extract"]);
+  });
+
+  it("nicht bei anderen offenen Einwänden und nicht, wenn keiner offen blieb", () => {
+    expect(night(lastWeek({ other: { fremd: "6" }, doubts: 1 }), "2026-11-02").kind).toBe("keep");
+    expect(night(lastWeek({ other: { "ohne-kind": "6" } }), "2026-11-02").kind).toBe("keep");
+  });
+});
+
 describe("Offene Einwände (Plan 0071, E7)", () => {
   const more = page([...names(4), "Treff 5"]);
   const five = events([...names(4), "Treff 5"]);
@@ -672,6 +700,8 @@ describe("Einbruch: ein Versuch mit dem Fallback-Modell (Plan 0032)", () => {
   it("nur bei Einbruch und nur, wenn das Fallback-Modell nicht beteiligt war", () => {
     expect(needsStrongRetry(apply(none()), [call("extract", "haiku")])).toBe(true);
     expect(needsStrongRetry(apply(none()), [call("extract", "haiku"), call("fallback", "sonnet")])).toBe(false);
+    // ein zweiter Blick auf eine gültige Antwort bestätigt keinen Einbruch (Plan 0101, Nachtrag 4)
+    expect(needsStrongRetry(apply(none()), [call("extract", "haiku"), call("recheck", "opus")])).toBe(true);
     expect(needsStrongRetry(apply(full()), [call("extract", "haiku")])).toBe(false);
     expect(needsStrongRetry({ kind: "abort", abort: "limit" }, [])).toBe(false);
   });

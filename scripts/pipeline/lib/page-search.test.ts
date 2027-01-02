@@ -11,6 +11,7 @@ const scope: CrawlScope = {
   starts: [ROOT],
   anchors: [{ url: ROOT, shared: false }],
   known: new Set(),
+  courses: new Map(),
   aggregatorPrefixes: [],
   browserHosts: new Set(),
   umbrellas: new Set(["stadt.example"]),

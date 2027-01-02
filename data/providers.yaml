@@ -4330,7 +4330,7 @@
       kind: html
       use: termine
       detail: https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/
-      hint: "Liste nennt je Kurs nur den ersten Termin: nur diesen übernehmen, keine Reihe ableiten. Nur Kurse mit Kind bis 3 J.; Rückbildung ohne Baby, Beckenboden, Erste Hilfe, Babysitter weglassen"
+      hint: "Jede Listenzeile ist ein eigener Kurs: je Zeile ein Angebot, auch bei gleichem Titel, nur mit diesem Termin. Weglassen: Beckenboden, Erste Hilfe, Babysitter, Rückbildung ohne Baby, Kinder ab 3"
     - url: https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154
       kind: html
       use: termine
@@ -4344,7 +4344,7 @@
     shown: ja
     how: Ampel je Kurs in der Liste; "Anmeldung auf Warteliste" heißt ausgebucht, "fast ausgebucht" wenige Plätze
     system: Kufer (KuferWeb)
-  verified: 2027-01-01
+  verified: 2027-01-02
   notes:
     - Kategorie 10 "Das Baby ist da!" enthält die Teilkategorien Eltern-Kind-Angebote (130), Sport mit Baby (148), Elternstart NRW (149) und Junge Eltern (131) sowie Rückbildung (52). Kat. 10 gewählt, weil sie zusätzlich die Beratungen mit Baby (Baby satt und zufrieden, Trageberatung, Schlaf gut Baby) abdeckt, die in 130/148/149 fehlen; 4 Seiten, 24 640 Zeichen.
     - Die Liste nennt nur den Kursbeginn. Kurse haben laut Detailseite 1 bis 6 Termine, meist wöchentlich (PEKiP 6 Termine mit Lücke in den Herbstferien, Klangentdecker 5, Mama Yoga 6, Trageberatung 1).
@@ -5008,6 +5008,16 @@
       use: termine
       auto: 2027-01-01
     - url: https://kikudoo.com/mama-macht-1/courses/QXyVbW
+      kind: html
+      render: browser
+      use: termine
+      auto: 2027-01-01
+    - url: https://kikudoo.com/mama-macht-1/courses/EPG1Xe?ref=pblc
+      kind: html
+      render: browser
+      use: termine
+      auto: 2027-01-01
+    - url: https://kikudoo.com/mama-macht-1/courses/EB6VlE?ref=pblc
       kind: html
       render: browser
       use: termine
@@ -6005,6 +6015,14 @@
       kind: html
       use: termine
       hint: Jede Gruppe Eltern-Kind-Turnen und Spiel und Bewegung aufnehmen, auch mehrere am selben Tag. Gruppen ab 3 Jahren weglassen. Wochenregel ausrollen
+    - url: https://www.sfd.de/fit-mit-baby/
+      kind: html
+      use: termine
+      auto: 2027-01-01
+    - url: https://www.sfd.de/vereinssport/freizeit-gesundheit/
+      kind: html
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: nein
     how: Anmeldung beim Verein, ein Elternteil muss Mitglied sein
@@ -6400,6 +6418,15 @@
       kind: html
       use: info
       hint: Kurse mit Anmeldung bei der efa Düsseldorf weglassen (eigener Anbieter), ebenso ab 3 Jahren und Elterncafés ohne Kind
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-unterrath-lichtenbroich/veranstaltungen-fz-unterrath-lichtenbroich
+      kind: html
+      render: browser
+      use: termine
+      auto: 2027-01-01
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-urdenbach
+      kind: html
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: nein
     how: Anmeldung telefonisch oder per E-Mail beim Familienzentrum
@@ -6539,6 +6566,10 @@
       use: termine
       detail: https://www.efa-duesseldorf.de/kurse/alltag-gestalten/alleine-erziehen/kurs/
       hint: "Nur Treffs, zu denen Kinder unter 3 Jahren mitkommen; Ponyhof und Wochenendfahrten weglassen"
+    - url: https://www.efa-duesseldorf.de/weitere/stadtteil-kurse/sonderkategorie/Garath+-+Hellerhof/172
+      kind: html
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: ja
     how: "Ampel je Kurs in der Liste: grün = frei, gelb = wenige Plätze, rot = ausgebucht (Warteliste möglich); Anmeldung im Warenkorb auf der Website"
@@ -6814,6 +6845,10 @@
       use: termine
       detail: https://www.asg-bildungsforum.de/kurse/familie/angebote-im-familientreff/familientreff-flingern/kurs/
       hint: "Nur Kurse für Kinder bis 3 Jahre; Treffs für Tagespflegepersonen und Kurse ab 3 Jahren weglassen"
+    - url: https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-kreativangebote/kategorie/1382?knr=2702621322&browse=backward
+      kind: html
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: ja
     how: Ampel je Kurs in der Liste (grün frei, gelb wenige, rot Warteliste); die Liste nennt nur Kursbeginn, Uhrzeit und Zahl der Termine, jeden Termin nennt die Kursseite
@@ -7401,6 +7436,10 @@
       auto: 2027-01-01
     - url: https://olantis.com/wp-content/uploads/2026/08/OLantis_Imagebroschur_48S_A5_11-2025_WEB.pdf
       kind: pdf
+      use: termine
+      auto: 2027-01-01
+    - url: https://buchung.olantis.com/de/course_blocks/details/6456/
+      kind: html
       use: termine
       auto: 2027-01-01
   availability:

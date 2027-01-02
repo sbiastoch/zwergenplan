@@ -40,6 +40,8 @@ interface AtPlace {
   place?: StatedPlace | undefined;
   /** Er liegt sicher außerhalb des Gebiets */
   isOutside?: true;
+  /** Was gegen die Angabe spricht, als Einwand ans Modell */
+  placeDoubt?: string;
 }
 
 /**
@@ -113,6 +115,31 @@ export interface ReadAnswer {
   /** Zeilen, die zu keinem Angebot gehören */
   reasons: ReadonlyMap<number, OtherReason>;
   before?: PlacesBefore;
+}
+
+/**
+ * `first`, ergänzt um das, was `second` auf den Zeilen `at` sieht (zweiter Blick, Plan 0101, Nachtrag 4): neue Angebote
+ * und bekannte, die `first` für weg hielt. Alles andere bleibt, wie `first` es sagt. `undefined`: Dort sieht es nichts,
+ * was `first` nicht schon hat. Das hat es, wenn es mehr als die Hälfte der Zeilen eines seiner Angebote wieder nennt;
+ * dann ist die aussortierte Zeile nur dessen Überschrift
+ */
+export function withFindsAt(first: ReadAnswer, second: ReadAnswer, at: readonly number[]): ReadAnswer | undefined {
+  type At = { lines: readonly number[] };
+  const own = [...first.events, ...first.known.values()].flatMap((x) => ("lines" in x ? [x.lines] : []));
+  const isOwn = ({ lines }: At) => own.some((o) => 2 * o.filter((n) => lines.includes(n)).length > o.length);
+  const isAt = (x: At) => x.lines.some((n) => at.includes(n)) && !isOwn(x);
+  const events = second.events.filter(isAt);
+  const known = [...second.known].flatMap(([index, r]) =>
+    r.state !== "weg" && isAt(r) && (first.known.get(index)?.state ?? "weg") === "weg" ? [[index, r] as const] : [],
+  );
+  if (events.length + known.length === 0) return undefined;
+  const owned = new Set([...events, ...known.map(([, r]) => r)].flatMap((x) => x.lines));
+  return {
+    ...first,
+    known: new Map([...first.known, ...known]),
+    events: [...first.events, ...events],
+    reasons: new Map([...first.reasons].filter(([n]) => !owned.has(n))),
+  };
 }
 
 /** So heißt ein Eintrag in den Meldungen ans Modell und im Bericht */

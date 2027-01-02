@@ -33,7 +33,7 @@ Der volle Pflegelauf für Nürnberg und Fürth endete am 31.12. bei 62 von 74 An
 
 - **Höhere Zahlen.** Verworfen: Auch 100 oder 500 sind willkürlich, und niemand merkt, wann sie zu klein werden.
 - **Je Anbieter eine eigene Zahl im Katalog.** Verworfen: Das pflegt niemand.
-- **Reihen gleich gebauter Kursseiten nur stichprobenweise prüfen.** Verworfen: Genau dort fehlte dann ein Kurs.
+- **Reihen gleich gebauter Kursseiten nur stichprobenweise prüfen.** Verworfen: Genau dort fehlte dann ein Kurs. (Für die Termine einer und derselben Gruppe seit 2027-01-02 anders, siehe Nachtrag.)
 
 ## Konsequenzen
 
@@ -49,3 +49,25 @@ Zu Punkt 3: In der Pflege ist der nächste Lauf nicht mehr der der nächsten Woc
 ## Nachtrag 2027-01-01: Eine Liste, egal wie sortiert (Plan 0102)
 
 Ein Buchungssystem verlinkt dieselbe Liste nach jeder Spalte auf- und absteigend sortiert. Der Seitenfinder (Pflege und Entdecken) hielt jede Fassung für eine eigene Seite. Adressen, die sich nur in Parametern der Sortierung unterscheiden, sind jetzt eine (`withoutSort` in `scripts/pipeline/lib/url.ts`). Übersichten holt weiter jeder Termin wieder, jede einmal.
+
+## Nachtrag 2027-01-01: Eine Etappe muss etwas bringen (Plan 0101, Nachtrag 5)
+
+Ändert den Nachtrag zu den Etappen. Als Fortschritt galt dort schon eine neu gelesene Seite. Auf dem Portal einer Stadt führt aber jede Seite zu neuen, und die Kette wäre jedes Mal sieben Tage lang gelaufen. Jetzt folgt gleich eine Etappe, wenn die letzte einen Kandidaten fand oder prüfte, eine Website von vorn begann, danach weniger ungelesen ist oder jemand noch nicht dran war. Sonst macht der nächste Termin weiter.
+
+**Folge:** Eine Website, deren Liste immer länger wird und auf der sich nichts findet, bekommt je Termin nur noch zwei Etappen und mehr nur, solange andere Anbieter des Netzes vorankommen. Nach acht Wochen beginnt sie von vorn. Wahrscheinlich wird sie so nie ganz gelesen. Dass es in sieben Tagen gelungen wäre, ist nicht gemessen und unwahrscheinlich: Auf `potsdam.de` wuchs die Liste bei rund 600 gelesenen Seiten je Etappe von 3.330 über 3.466 auf 3.630. Zuerst kommt immer, was nach Kursen klingt (`linkScore`), und jeder Termin liest Startseiten und Übersichten neu. „Nach Tagen ganz gelesen“ gilt für Websites, auf denen die Etappen etwas bringen. Betroffen war am 1.1.2027 eine einzige.
+
+## Nachtrag 2027-01-02: Jedes Angebot nur einmal prüfen (Plan 0101, Nachtrag 6)
+
+Buchungssysteme führen einen Kurs in jeder Rubrik unter eigener Adresse, und manche Kalender geben jedem Termin einer Reihe eine Seite. Die Pflege prüfte jede davon mit dem Modell; in Düsseldorf warteten so 5.290 Kandidaten, und der eine fehlende Kurs stand dazwischen. Jetzt gilt:
+
+- **Ein Kurs** ist auf einer Website an seiner Nummer zu erkennen. Das Modell prüft eine Adresse; findet es dort nichts, eine zweite. Die übrigen ruhen mit ihnen. Liest der Nachtlauf seine Seite und zeigt die App ein Angebot dazu, ist er unter keiner Adresse mehr Kandidat. Zeigt sie keines, prüft ihn die Pflege unter einer anderen Adresse, falls er eine hat.
+- **Von einer Reihe**, deren Seiten sich nur im Tag hinter dem Titel unterscheiden und die auf denselben Wochentag fallen, prüft die Pflege den nächsten Termin, den sie noch nicht geprüft hat, in jeder Etappe, in der die Suche die Reihe findet. Findet das Modell dort nichts, prüft sie einen zweiten; ist er neu, auch den danach, bis einer bekannt ist. Liest es dort einen Kurs, gilt das Ergebnis nur für diese Seite, denn zwei Durchgänge sind zwei Angebote.
+
+**Das ändert zwei Stellen oben:**
+
+- **„Reihen gleich gebauter Kursseiten nur stichprobenweise prüfen“ bleibt verworfen,** denn dort trägt jede Seite einen anderen Kurs. Für die Termine ein und derselben Gruppe gilt es nicht mehr. Titel mit „Kurs“ oder einem Beginn („ab“, „Start“) sind deshalb ausgenommen und werden einzeln geprüft.
+- **Punkt 3, „angehängt, beurteilt oder offen“:** Beurteilt ist eine Seite auch, wenn das Modell eine andere mit demselben Angebot beurteilt hat. Der Bericht nennt die Zahl je Anbieter und `lauf.json` jede Adresse mit Grund, auch die, die der Nachtlauf so schon liest. Ein gescheiterter Beweis zählt nur für seine eigene Seite.
+
+Eine Höchstzahl gibt es weiter nicht.
+
+**Folge:** Steht hinter einem Termin einer Reihe ausnahmsweise ein anderes Angebot, sieht die Pflege es erst, wenn dieser Tag an der Reihe ist, bei einer noch nicht zu Ende gelesenen Website spätestens nach acht Wochen.
