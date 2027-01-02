@@ -897,7 +897,8 @@ describe("Etappen (Plan 0104, E10)", () => {
       pages[top] = html(`<p>Thema ${i}</p>${links.map((u) => `<a href="${u}">Seite</a>`).join(" ")}`);
       for (const [n, u] of links.entries()) pages[u] = html(`<p>Seite ${n} zu Thema ${i}</p>`);
     }
-    for (const [i, text] of offers.entries()) pages[`${HOME}/thema-${i}/seite-7`] = text;
+    // über die Website verteilt: Nur eine Etappe, die etwas anhängt, hat eine nächste
+    for (const [i, text] of offers.entries()) pages[`${HOME}/thema-${[0, 1, 2, 3, 6][i]}/seite-7`] = text;
     // Kopie der ersten, in einer späteren Etappe erreicht: Sie gilt auch dann als doppelt
     pages[`${HOME}/thema-7/seite-7`] = offers[0] ?? "";
     // Worte statt Zahlen: Gleiche Texte hielte der Seitenfinder für Kopien und folgte ihnen nicht
@@ -1345,7 +1346,7 @@ describe("Etappen (Plan 0104, E10)", () => {
       expect(settledIn(r)).toEqual([{ url: old, grund: "geprueft", durch: first }]);
     });
 
-    it("scheitert das Anhängen des ersten Termins und fehlte den übrigen nur die Zeit, folgt eine Etappe", async () => {
+    it("scheitert das Anhängen des ersten Termins und fehlte den übrigen nur die Zeit, bleiben sie offen", async () => {
       const own = dates.map((url, i) => [url, `${course("Musikgarten")}<p>nur am 2026-11-${["06", 13, 20][i]}</p>`]);
       const gate = () => {
         throw new GateError("G1 rot: Seite passt nicht");
@@ -1353,7 +1354,7 @@ describe("Etappen (Plan 0104, E10)", () => {
       const links = dates.map((url) => `<a href="${url}">Musikgarten</a>`).join("");
       const pages = { [HOME]: html(links), ...Object.fromEntries(own) };
       const r = await waiters({ waiting: [], pages, gate, budgetMin: 10, proofMin: 6 });
-      expect([results(r), r.offen.toSorted(), r.run.weiter]).toEqual([["fehler"], dates.slice(1), true]);
+      expect([results(r), r.offen.toSorted(), r.run.weiter]).toEqual([["fehler"], dates.slice(1), false]);
     });
 
     it("reicht die Zeit nicht, bleiben alle offen", async () => {
@@ -1562,7 +1563,7 @@ describe("Etappen (Plan 0104, E10)", () => {
     expect(run.states.nuernberg?.gepflegt).toEqual([]);
   });
 
-  describe("gleich weiter geht es nur, wenn die Etappe etwas brachte (Plan 0101, Nachtrag 5)", () => {
+  describe("gleich weiter geht es nur, wenn die Etappe etwas anhängte (Plan 0110, E0)", () => {
     const word = (n: number) => String(n).replace(/\d/g, (d) => "abcdefghij"[Number(d)] ?? "");
     const node = (n: number) => `${HOME}/${word(n)}`;
     const links = (ns: number[]) => ns.map((n) => `<a href="${node(n)}">x</a>`).join(" ");
@@ -1601,20 +1602,23 @@ describe("Etappen (Plan 0104, E10)", () => {
       return out;
     };
 
-    it("nach dem ersten Blick ja; verlängert die nächste nur die Liste, macht der nächste Termin weiter", async () => {
-      const [first, second] = await stages(portal);
-      expect([first?.weiter, second?.weiter]).toEqual([true, false]);
-      expect(second?.offen).toBeGreaterThan(first?.offen ?? 0);
+    it("auf einem Portal ohne Fund nicht, den Rest liest der nächste Termin", async () => {
+      const [first] = await stages(portal);
+      expect(first?.weiter).toBe(false);
+      expect(first?.offen).toBeGreaterThan(0);
     });
-    it("wenn weniger offen ist als davor", async () => {
-      const r = await stages(siteOf(numbers.slice(0, 200), () => []));
-      expect(r.slice(0, 2).map((x) => x.weiter)).toEqual([true, true]);
+    it("nach einem Fund ja, nach der nächsten Etappe ohne Fund nicht mehr", async () => {
+      const r = await stages({ ...portal, [node(20)]: `${MASSAGE}${links([40, 41])}` });
+      expect(r.slice(0, 2)).toMatchObject([
+        { weiter: true, bewiesen: 1 },
+        { weiter: false, bewiesen: 0 },
+      ]);
     });
-    it("wenn sie einen Kandidaten fand oder wieder holte, auch ohne Zeit für den Beweis", async () => {
-      const [, found, fetched] = await stages({ ...portal, [node(80)]: MASSAGE }, node(80));
-      expect(found).toMatchObject({ weiter: true, bewiesen: 0 });
-      expect(fetched).toMatchObject({ weiter: true, bewiesen: 0 });
-      expect(fetched?.offen).toBeGreaterThan(found?.offen ?? 0);
+    it("nicht, wenn nur weniger offen ist oder ein Kandidat noch auf seinen Beweis wartet", async () => {
+      const [less] = await stages(siteOf(numbers.slice(0, 200), () => []));
+      expect(less?.weiter).toBe(false);
+      const [found] = await stages({ ...portal, [node(20)]: MASSAGE }, node(20));
+      expect(found).toMatchObject({ weiter: false, bewiesen: 0 });
     });
   });
 

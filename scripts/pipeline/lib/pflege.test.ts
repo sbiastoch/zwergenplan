@@ -12,7 +12,6 @@ import {
   decidingPage,
   durableUnitIds,
   explorationAfter,
-  hasLessUnread,
   hasNextStage,
   inRest,
   type Judged,
@@ -772,9 +771,6 @@ describe("Angefangene Erkundung (Plan 0102, E3)", () => {
       return unreadOf(x).offen.map((y) => y.url);
     };
     expect([open(true), open(false)]).toEqual([[unread], [unread, read]]);
-    // gelesene Übersichten und Kandidaten halten eine Etappe nicht für erfolglos, aus der weniger Ungelesenes blieb
-    expect(e.offen).toHaveLength(before.offen.length + 1);
-    expect([hasLessUnread(before, e), hasLessUnread(e, e), hasLessUnread(e, undefined)]).toEqual([true, false, true]);
     // auch die Etappe danach weiß noch, welche schon gelesen ist
     const later = leftOver({ before: e, crawl: { open: [{ url: URL_B, score: 3 }], visited: [] }, overviews: [] });
     expect(later?.offen.map((x) => [x.url, x.score])).toEqual([

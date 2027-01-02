@@ -289,10 +289,6 @@ export const unreadOf = (e: Erkundung): Erkundung => ({
   offen: e.offen.filter((x) => x.score !== CANDIDATE_SCORE && x.score !== READ_OVERVIEW_SCORE),
 });
 
-/** Ist nach der Etappe weniger ungelesen als davor? Gelesene Übersichten und Kandidaten zählen nicht mit */
-export const hasLessUnread = (before: Erkundung, after: Erkundung | undefined): boolean =>
-  (after ? unreadOf(after).offen.length : 0) < unreadOf(before).offen.length;
-
 const pageKey = (url: string) => normalizeUrl(url) ?? url;
 
 /** Kandidaten, deren Beweis fehlt, jede Liste einmal (`withoutSort`) */
@@ -648,18 +644,15 @@ export function pflegeReport(r: {
 const CHAIN_DAYS = 7;
 
 /**
- * Folgt auf diesen Pflegelauf gleich eine Etappe (Plan 0104, E10)? Ja, solange nur die Zeit fehlte und er vorankam. Eine
- * Höchstzahl gibt es nicht: Was als Fortschritt zählt, sagt `isAhead`, und jede Seite ist je Lauf einmal dran.
- * Wird die Liste nur länger, macht der nächste Termin weiter (Plan 0101, Nachtrag 5).
+ * Folgt auf diesen Pflegelauf gleich eine Etappe (Plan 0104, E10)? Ja, solange nur die Zeit fehlte und er etwas
+ * brachte. Gelesene oder geprüfte Seiten allein genügen nicht: Auf einem Portal gibt es davon immer mehr, und die Kette
+ * liefe tagelang ohne Fund (Plan 0110, E0). Den Rest liest der nächste Termin.
  */
 export function hasNextStage(o: {
   abort: string | undefined;
   /** Jemand kam nicht dran, oder auf einer Website blieb aus Zeitmangel etwas offen */
   isShort: boolean;
-  /**
-   * einen Kandidaten gefunden oder geprüft, eine Website von vorn begonnen, irgendwo ist weniger ungelesen als davor, oder
-   * jemand kam nicht dran
-   */
+  /** Die Etappe hängte etwas an, oder jemand kam noch nicht dran */
   isAhead: boolean;
   /** Tag der ersten Etappe */
   since: string;

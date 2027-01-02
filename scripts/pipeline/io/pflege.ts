@@ -33,7 +33,6 @@ import {
   decidingPage,
   durableUnitIds,
   explorationAfter,
-  hasLessUnread,
   hasNextStage,
   inRest,
   type Judged,
@@ -703,7 +702,7 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
   const rows: ReportRow[] = [];
   const unfinished: Erkundung[] = [];
   let isShort = false;
-  let isAhead = false;
+  let isWaiting = false;
   for (const id of order) {
     const v = visits.get(id);
     if (!v) {
@@ -712,7 +711,7 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
       else if (!isPaused || !o.live) {
         isShort = true;
         // wer in dieser Kette noch nicht dran war, kommt in der nächsten Etappe zuerst (`careOrder`)
-        isAhead ||= [...visits.values()].some((w) => w.crawl.pages.length > 0);
+        isWaiting ||= [...visits.values()].some((w) => w.crawl.pages.length > 0);
       }
       continue;
     }
@@ -742,12 +741,6 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
       today: o.today,
     });
     if (rest) unfinished.push(rest);
-    // `besucht` ist leer, wenn die Website in diesem Termin von vorn beginnt: Dann wird die Liste erst einmal länger
-    isAhead ||=
-      (v.before?.besucht ? hasLessUnread(v.before, rest) : v.crawl.visited.length > 0) ||
-      cut.length > 0 ||
-      v.checked.some((c) => c.seite.ergebnis !== "fehler") ||
-      [...v.fetched.values()].some((cand) => cand === undefined);
     const ended = [...new Set([...v.crawl.ended, ...(v.late?.ended ?? [])])];
     // ein Wartender kann auf eine Seite weiterleiten, über die eine andere schon entschied
     const targetOf = (url: string) => v.fetched.get(url) ?? url;
@@ -781,7 +774,7 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
     hasNextStage({
       abort,
       isShort: isShort || [...visits.values()].some((v) => v.crawl.isShort),
-      isAhead,
+      isAhead: isWaiting || append.length > 0,
       since: o.stage?.since ?? o.today,
       today: o.today,
     });

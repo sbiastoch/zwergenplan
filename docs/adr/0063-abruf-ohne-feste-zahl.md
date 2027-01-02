@@ -71,3 +71,9 @@ Buchungssysteme führen einen Kurs in jeder Rubrik unter eigener Adresse, und ma
 Eine Höchstzahl gibt es weiter nicht.
 
 **Folge:** Steht hinter einem Termin einer Reihe ausnahmsweise ein anderes Angebot, sieht die Pflege es erst, wenn dieser Tag an der Reihe ist, bei einer noch nicht zu Ende gelesenen Website spätestens nach acht Wochen.
+
+## Nachtrag 2027-01-02: Nur ein Fund zählt (Plan 0110, E0)
+
+Ersetzt die Regel aus „Eine Etappe muss etwas bringen“. Ein geprüfter Kandidat galt dort noch als Fortschritt. Das Portal von Potsdam lieferte aber in jeder Etappe einige, lauter alte PDFs der Stadt, und die Kette lief fünf Etappen ohne einen Fund, bis sie abgebrochen wurde. Jetzt folgt gleich eine Etappe nur, wenn die letzte etwas anhängte oder jemand noch nicht dran war. Alles andere bleibt offen, auch Kandidaten, zu deren Beweis die Zeit fehlte, und kommt beim nächsten Termin.
+
+**Folge:** Große Websites ohne Funde brauchen wieder Wochen. Das gilt bis zu Stufe 1 von Plan 0110, mit der ein Modell auswählt, was gelesen wird.
