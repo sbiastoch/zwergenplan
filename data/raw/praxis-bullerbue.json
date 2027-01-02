@@ -3,22 +3,23 @@
  "units": {
   "seite:https://praxisbullerbue.com/kindertanz/": {
    "events": [],
-   "inputHash": "592b9e217c7c6938049445d9166d0bfc5085ab327578dd95aadd383dee00f9c0",
+   "inputHash": "462af5a3173d990d07750b56f5aea16803fa81e89527ca928d62f36d181290ba",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "checkedAt": "2027-01-02T09:16:52+01:00",
    "changedAt": "2026-12-28T23:04:11+01:00",
    "read": {
     "whole": "2026-12-30T07:53:51+01:00",
+    "until": "2028-01-02",
     "excerpt": "265e5f4cc0df3ae2",
-    "lines": "BM98i0wB7KFT5p1IaC8FvIQqjZ_N8IqCys4G3Rd6CF0QrxBcl_bLt9TUO3OA_F7nRxP2L7RV0yWAKOg3Ij0CgM3nmMeMn8hfUnc5ywFin38LnQANNUeCAJEburQtheFJI8zoZJ_U4gtN56vN6ZurZApgsFdLQFpRVObNxleMX1-6ddQ6i1zG1af3Wb4E0kxS4tn49fow_H0PpmTSwPXnX6ISCT6UWlCQbn9lKgZLJF",
-    "days": "21",
+    "lines": "BM98i0wB7KFTdVAMQ48FvIQqjZ_N8IqCys4G3Rd6CF0QrxBcl_bLt9TUO3OA_F7nRxP2L7RV0yWAKOg3Ij0CgM3nmMeMn8hfUnc5ywFin38LnQANNUZ1lXRapgsFdLQFpRVObNxleMX1-6dd-IeSjz1af3Wb4E0kxSEycSyy4_6_Noow_H0PpmTSwPXW0RBgKgZLJF",
     "at": [],
     "other": {
-     "fremd": "21-27"
+     "fremd": "20-22",
+     "ohne-termin": "3-19,23-26"
     }
    },
-   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
   }
  }
 }

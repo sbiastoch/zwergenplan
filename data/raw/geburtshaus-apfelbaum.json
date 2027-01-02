@@ -139,7 +139,7 @@
    "inputHash": "08d40e9093eb0167f4469f0915608a443da3eddd9bf184f907a50aa8557de724",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:50:48+01:00",
+   "checkedAt": "2027-01-02T09:14:09+01:00",
    "changedAt": "2026-12-30T12:05:18+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",
@@ -2205,7 +2205,7 @@
    "inputHash": "d2fd79efbb01865d79d66372b78efb6c149d1a0b581b3b8357a1927ffbf5be11",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:50:48+01:00",
+   "checkedAt": "2027-01-02T09:14:09+01:00",
    "changedAt": "2026-12-30T12:05:18+01:00",
    "read": {
     "whole": "2026-12-30T12:05:18+01:00",
@@ -2403,7 +2403,7 @@
    "url": "https://www.geburtshaus-apfelbaum.de/nach-geburt/",
    "kind": "html",
    "since": "2026-12-31",
-   "used": "2027-01-01"
+   "used": "2027-01-02"
   }
  ],
  "pageSearch": {

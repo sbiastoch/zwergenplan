@@ -219,8 +219,8 @@
      "url": "https://www.sharky-duesseldorf.de/baby-schwimmen/show/16884/",
      "sourceUrl": "https://www.sharky-duesseldorf.de/baby-schwimmen/show/16884/",
      "availability": {
-      "status": "frei",
-      "note": "Buchung im Kundenkonto"
+      "status": "ausgebucht",
+      "note": "Kurs ausgebucht (Buchung im Kundenkonto)"
      },
      "schedule": {
       "kind": "weekly",
@@ -233,16 +233,16 @@
      }
     }
    ],
-   "inputHash": "daee338115ddce811c5349b96a2763693035d3e141580d5f5327834bc497c000",
+   "inputHash": "2fbfa350994103c1054752099adb4e9518f436fffd53acb420f1542050e4b333",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:22:44+01:00",
-   "changedAt": "2026-12-28T23:04:11+01:00",
+   "checkedAt": "2027-01-02T09:16:52+01:00",
+   "changedAt": "2027-01-02T09:16:52+01:00",
    "read": {
     "whole": "2026-12-28T23:04:11+01:00",
-    "until": "2028-01-01",
+    "until": "2028-01-02",
     "excerpt": "a2fd64f24dd77c9d",
-    "lines": "M2_iaH2_-xm2JFhDq-Ah-1ltvLfas_vFJwC_5Ws5eLNPRLuDrPDgHydDAgrtrwccZC5SoYE8Ah-1ltDSyE8tvFJwC_5Ws5eLNPRLuDrPDgHydDAgrtrwccZC5SoYE8Ah-1lt1R5gd4qWPIQ45Ws5eLNPRLuDrPDgHydDAgrtrwccZC5SoYE8Ah-1ltzs2RE1Fs1eFy5Ws5eLNPRLuDrPDgHydDAgrtA-ggUd5SoYE8Ah-1ltU6TGkKFs1eFy5Ws5eLNPRLuDrPDgHyjXzKCCA-ggUd5SoYE8Ah-1lt1AOMR3Fs1eFy5Ws5eLNPRLuDrPDgHyjXzKCCA-ggUd5SoYE8Ah-1ltTTJsYe7htKOq5Ws5eLNPRLuDrPDgHyjXzKCCA-ggUd5SoYE8Ah-1ltiFGQea7htKOq5Ws5eLNPRLuDrPDgHydDAgrtA-ggUd0Qs2qnz64NQkwB7KFT0eusLuXrwdQjQ83KnuoymjImpKu2nZVm_i0EaI2yWtQ2GweAc4PFMF1d-VJIxBzlvu6qGuv9HCdh_SiVZjCIdXaxD2GRN6L8otsoRdMY4kjt4c_6VHbDlFycqZ5JyGsc7Oa4vuZoeduh2kYvirblTUzvgIZLFKwov4c0c9zBt977-c_uRDDNUKqGokKQNeeELxeg-NMl7s-d0Aqua328RooU4E0kxSaI2yWtQ2GweAQ2GweAQ2GweAVhpkCA804s6qnf70hS9l6Jqnca-WlA4c5qd4Y44kn0s0yZJNeQceddp-ZC8b7PNMyJl9HmhSca-WlAZ3DDGfqw8v1bsEdlnHmIMpHmsEdlnHX4KX_F_0dhZuLuacD_ca52betwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFklaEiIwOCOvoVVB6KrzTTBd115poHehncTwM2vO_3RM7poHehncTwM2vLuacD_tAVyGJca52be5flhXM_0dhZutAVyGJ_L-ALgQgc2ZCELN3axdQl21nwBpho3LpmKUs9-0ePHUPXI7sjx09Q5O4B0nVWHhHO1xec6t1-BhYYBnfKIisA-D-HEy5tORS3H3Q9qtwP8au56wHhmLf6up9L4HinvojlpN3-T5QIvTP6WkjpZhFklt71SnUFn1lHN56wHhmERhpY_ANFDYfQXvwbQt1wXpVxPcp_SiJo-E4aXG4fRiy6xF9IJXDnAZ3AMJ4CFJqkPYuCjlRuKYFGSy-XP339iT88Ny-XP33aSjeiby-XP33mGZk-jy-XP33NKu_1JZwJiQDIfFxo7KsGQXMaBZOXazbTuKu",
+    "lines": "M2_iaH2_-xm2JFhDq-Ah-1ltvLfas_vFJwC_5Ws5eLNPRLuDrPDgHydDAgrtrwccZC5SoYE8Ah-1ltDSyE8tvFJwC_5Ws5eLNPRLuDrPDgHydDAgrtrwccZC5SoYE8Ah-1lt1R5gd4qWPIQ45Ws5eLNPRLuDrPDgHydDAgrtrwccZC5SoYE8Ah-1ltzs2RE1Fs1eFy5Ws5eLNPRLuDrPDgHydDAgrtA-ggUd5SoYE8Ah-1ltU6TGkKFs1eFy5Ws5eLNPRLuDrPDgHyjXzKCCA-ggUd5SoYE8Ah-1lt1AOMR3Fs1eFy5Ws5eLNPRLuDrPDgHyjXzKCCA-ggUd5SoYE8Ah-1ltTTJsYe7htKOq5Ws5eLNPRLuDrPDgHyjXzKCCA-ggUd5SoYE8Ah-1ltiFGQea7htKOq5Ws5eLNPRLuDrPDgHyjXzKCCA-ggUd0Qs2qnz64NQkwB7KFT0eusLuXrwdQjQ83KnuoymjImpKu2nZVm_i0EaI2yWtQ2GweAc4PFMF1d-VJIxBzlvu6qGuv9HCdh_SiVZjCIdXaxD2GRN6L8otsoRdMY4kjt4c_6VHbDlFycqZ5JyGsc7Oa4vuZoeduh2kYvirblTUzvgIZLFKwov4c0c9zBt977-c_uRDDNUKqGokKQNeeELxeg-NMl7s-d0Aqua328RooU4E0kxSaI2yWtQ2GweAQ2GweAQ2GweAVhpkCA804s6qnf70hS9l6Jqnca-WlA4c5qd4Y44kn0s0yZJNeQceddp-ZC8b7PNMyJl9HmhSca-WlAZ3DDGfqw8v1bsEdlnHmIMpHmsEdlnHX4KX_F_0dhZuLuacD_ca52betwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFklaEiIwOCOvoVVB6KrzTTBd115poHehncTwM2vO_3RM7poHehncTwM2vLuacD_tAVyGJca52be5flhXM_0dhZutAVyGJ_L-ALgQgc2ZCELN3axdQl21nwBpho3LpmKUs9-0ePHUPXI7sjx09Q5O4B0nVWHhHO1xec6t1-BhYYBnfKIisA-D-HEy5tORS3H3Q9qtwP8au56wHhmLf6up9L4HinvojlpN3-T5QIvTP6WkjpZhFklt71SnUFn1lHN56wHhmERhpY_ANFDYfQXvwbQt1wXpVxPcp_SiJo-E4aXG4fRiy6xF9IJXDnAZ3AMJ4CFJqkPYuCjlRuKYFGSy-XP339iT88Ny-XP33aSjeiby-XP33mGZk-jy-XP33NKu_1JZwJiQDIfFxo7KsGQXMaBZOXazbTuKu",
     "days": "141-147,180,183,185,187",
     "at": [
      "4-12,119-120",
@@ -252,7 +252,7 @@
      "40-48,119-120",
      "49-57,119-120",
      "58-66,119-120",
-     "67-75,119-120"
+     "67-75"
     ],
     "other": {
      "kein-kinderangebot": "97,141-147,177-191"
@@ -538,7 +538,7 @@
    "inputHash": "c34f5e2f9a71f8c1f8539fde8ff351e222176d5ce45ac3ac78f1db4ec02eef68",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "checkedAt": "2027-01-02T09:16:52+01:00",
    "changedAt": "2026-12-28T23:04:11+01:00",
    "read": {
     "whole": "2026-12-28T23:04:11+01:00",
@@ -799,7 +799,7 @@
    "inputHash": "36186746ab1e862a678c98ef548cf04381cbf0a40f57bfbd385a352b6bddd42c",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "checkedAt": "2027-01-02T09:16:52+01:00",
    "changedAt": "2026-12-29T00:27:45+01:00",
    "read": {
     "whole": "2026-12-28T23:04:11+01:00",
@@ -872,5 +872,9 @@
     "text": "W99KsODtn9k-"
    }
   }
+ },
+ "pageSearch": {
+  "on": "2027-01-02",
+  "result": "nirgends"
  }
 }

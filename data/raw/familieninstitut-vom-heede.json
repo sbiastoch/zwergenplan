@@ -551,7 +551,7 @@
    "inputHash": "5ee0ecd58b892560590098cef2613373f82b2535e85b8b707fae63375e82d247",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "checkedAt": "2027-01-02T09:16:52+01:00",
    "changedAt": "2026-12-28T23:04:11+01:00",
    "read": {
     "whole": "2026-12-30T07:53:51+01:00",
@@ -920,19 +920,19 @@
    "url": "https://familieninstitut-duesseldorf.de/kurse/babygymnastik",
    "kind": "html",
    "since": "2027-01-01",
-   "used": "2027-01-01"
+   "used": "2027-01-02"
   },
   {
    "url": "https://familieninstitut-duesseldorf.de/kurse/babymassage",
    "kind": "html",
    "since": "2027-01-01",
-   "used": "2027-01-01"
+   "used": "2027-01-02"
   },
   {
    "url": "https://familieninstitut-duesseldorf.de/kurse/krabbelgruppe",
    "kind": "html",
    "since": "2027-01-01",
-   "used": "2027-01-01"
+   "used": "2027-01-02"
   }
  ],
  "pageSearch": {

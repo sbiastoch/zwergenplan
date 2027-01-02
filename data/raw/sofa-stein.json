@@ -235,7 +235,7 @@
    "inputHash": "255dc856e9869cc30d8c701bac5c4dbece28703c5cd70f4a16a52303cb4dfd46",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2027-01-01T10:01:45+01:00",
    "read": {
     "whole": "2027-01-01T10:01:45+01:00",
@@ -299,7 +299,7 @@
    "inputHash": "9a5a4546bf0c7937d120464df634f7933ddf7d25ccdd2814d3dc808538cb5a92",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2027-01-01T10:01:45+01:00",
    "read": {
     "whole": "2027-01-01T10:01:45+01:00",
@@ -318,7 +318,7 @@
    "inputHash": "4def6b85794d1040331faeeb9dfe554479c9d8a3ff7f5fb8294256c5959c2b46",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2027-01-01T10:01:45+01:00",
    "read": {
     "whole": "2027-01-01T10:01:45+01:00",
@@ -374,7 +374,7 @@
    "inputHash": "3016f30ef5a6b33f86123a67efa43682c37f2d95e6392f6991372b31bc25e7dc",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2027-01-01T10:01:45+01:00",
    "read": {
     "whole": "2027-01-01T10:01:45+01:00",
@@ -544,7 +544,7 @@
    "inputHash": "f990bc3101c596bdabba3d776197586588e2a798c3aa6c2bb4f2a29f6e0f146a",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2027-01-01T10:01:45+01:00",
    "read": {
     "whole": "2027-01-01T10:01:45+01:00",
@@ -566,7 +566,7 @@
    "inputHash": "95319db209897b924c7b007a09ba09d0e171d17ba306edc9dadd6a7d2fecec7c",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2027-01-01T10:01:45+01:00",
    "read": {
     "whole": "2027-01-01T10:01:45+01:00",
@@ -585,7 +585,7 @@
    "inputHash": "bdcdb30fc976264459ee692dc6234c1520a62adc232f70b1204c8cc2d19fc876",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2027-01-01T10:01:45+01:00",
    "read": {
     "whole": "2027-01-01T10:01:45+01:00",
@@ -624,7 +624,7 @@
      "V8ih5P"
     ],
     "on": "2027-01-01",
-    "confirmedAt": "2027-01-01T10:21:00+01:00"
+    "confirmedAt": "2027-01-02T09:28:07+01:00"
    }
   },
   "8a25ah12": {
@@ -783,25 +783,25 @@
    "url": "https://sofa-stein.de/angebote/alle-angebote/m-event/Babymassage-2027.01.21/?instancedate=1800518400000",
    "kind": "html",
    "since": "2027-01-01",
-   "used": "2027-01-01"
+   "used": "2027-01-02"
   },
   {
    "url": "https://sofa-stein.de/angebote/alle-angebote/m-event/Kinderturnen-Aeffchenbande-I-2027.01.07/?instancedate=1799328600000",
    "kind": "html",
    "since": "2027-01-01",
-   "used": "2027-01-01"
+   "used": "2027-01-02"
   },
   {
    "url": "https://sofa-stein.de/angebote/alle-angebote/m-event/MamaBabyFit-2027.01.21/?instancedate=1800524700000",
    "kind": "html",
    "since": "2027-01-01",
-   "used": "2027-01-01"
+   "used": "2027-01-02"
   },
   {
    "url": "https://sofa-stein.de/angebote/alle-angebote/m-event/PEKiP-92-2027.01.19/?instancedate=1800345600000",
    "kind": "html",
    "since": "2027-01-01",
-   "used": "2027-01-01"
+   "used": "2027-01-02"
   }
  ],
  "pageSearch": {

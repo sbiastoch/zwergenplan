@@ -271,7 +271,7 @@
    "inputHash": "8ef6e54b3f2b5154d6a55f97cac2ec7da7e62376b2957fc871ab6b8a362ad2e9",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "checkedAt": "2027-01-02T09:16:52+01:00",
    "changedAt": "2026-12-31T09:55:34+01:00",
    "read": {
     "whole": "2026-12-31T09:55:34+01:00",
@@ -308,6 +308,106 @@
   }
  ],
  "unclearIssued": 1,
+ "added": {
+  "sueazjak": {
+   "price": {
+    "value": {
+     "price": "16,00 € Mitgliedsbeitrag im Monat",
+     "membershipFee": true
+    },
+    "url": "https://www.sportgeister.de/vereinsservice",
+    "keys": [
+     "7R9CB_Y0Sf0g"
+    ],
+    "on": "2027-01-02",
+    "confirmedAt": "2027-01-02T09:56:26+01:00"
+   }
+  },
+  "nnea24ev": {
+   "price": {
+    "value": {
+     "price": "16,00 € Mitgliedsbeitrag im Monat",
+     "membershipFee": true
+    },
+    "url": "https://www.sportgeister.de/vereinsservice",
+    "keys": [
+     "7R9CB_Y0Sf0g"
+    ],
+    "on": "2027-01-02",
+    "confirmedAt": "2027-01-02T09:56:26+01:00"
+   }
+  },
+  "vmac2ov3": {
+   "price": {
+    "value": {
+     "price": "16,00 € Mitgliedsbeitrag im Monat",
+     "membershipFee": true
+    },
+    "url": "https://www.sportgeister.de/vereinsservice",
+    "keys": [
+     "7R9CB_Y0Sf0g"
+    ],
+    "on": "2027-01-02",
+    "confirmedAt": "2027-01-02T09:56:26+01:00"
+   }
+  },
+  "0q90dqqz": {
+   "price": {
+    "value": {
+     "price": "16,00 € Mitgliedsbeitrag im Monat",
+     "membershipFee": true
+    },
+    "url": "https://www.sportgeister.de/vereinsservice",
+    "keys": [
+     "7R9CB_Y0Sf0g"
+    ],
+    "on": "2027-01-02",
+    "confirmedAt": "2027-01-02T09:56:26+01:00"
+   }
+  },
+  "otqws3pi": {
+   "price": {
+    "value": {
+     "price": "16,00 € Mitgliedsbeitrag im Monat",
+     "membershipFee": true
+    },
+    "url": "https://www.sportgeister.de/vereinsservice",
+    "keys": [
+     "7R9CB_Y0Sf0g"
+    ],
+    "on": "2027-01-02",
+    "confirmedAt": "2027-01-02T09:56:26+01:00"
+   }
+  },
+  "ognjkuna": {
+   "price": {
+    "value": {
+     "price": "16,00 € Mitgliedsbeitrag im Monat",
+     "membershipFee": true
+    },
+    "url": "https://www.sportgeister.de/vereinsservice",
+    "keys": [
+     "7R9CB_Y0Sf0g"
+    ],
+    "on": "2027-01-02",
+    "confirmedAt": "2027-01-02T09:56:26+01:00"
+   }
+  },
+  "4o6a3asc": {
+   "price": {
+    "value": {
+     "price": "16,00 € Mitgliedsbeitrag im Monat",
+     "membershipFee": true
+    },
+    "url": "https://www.sportgeister.de/vereinsservice",
+    "keys": [
+     "7R9CB_Y0Sf0g"
+    ],
+    "on": "2027-01-02",
+    "confirmedAt": "2027-01-02T09:56:26+01:00"
+   }
+  }
+ },
  "asked": {
   "sueazjak": {
    "price": {
@@ -357,5 +457,17 @@
     "text": "UPEcxSg3B7Jp"
    }
   }
+ },
+ "factPages": [
+  {
+   "url": "https://www.sportgeister.de/vereinsservice",
+   "kind": "html",
+   "since": "2027-01-02",
+   "used": "2027-01-02"
+  }
+ ],
+ "pageSearch": {
+  "on": "2027-01-02",
+  "result": "gefunden"
  }
 }

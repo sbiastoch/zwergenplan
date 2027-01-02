@@ -767,7 +767,7 @@
    "inputHash": "a76d1ae83bbee1eb1b2109342f6ae6a84f8bedb3cc3a1367fa3067996bffb91e",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2026-12-31T22:56:38+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -854,5 +854,9 @@
     "text": "7SOHxdWEPRIs"
    }
   }
+ },
+ "pageSearch": {
+  "on": "2027-01-02",
+  "result": "nirgends"
  }
 }

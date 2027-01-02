@@ -228,28 +228,108 @@
      }
     }
    ],
-   "inputHash": "3847e70591f9263fc356244a20f984a77f391c5ecf4228b5eb1d13677d0c8f8f",
+   "inputHash": "c55cef3f499a95a73eaf9fb7c3f22149d3d84e4ced6e39d4b12ef736992a060c",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:41:55+01:00",
+   "checkedAt": "2027-01-02T09:14:44+01:00",
    "changedAt": "2027-01-01T10:22:59+01:00",
    "read": {
-    "whole": "2027-01-01T10:22:59+01:00",
-    "until": "2028-01-01",
-    "excerpt": "f52b48a3def323e1",
+    "whole": "2027-01-02T09:14:44+01:00",
+    "until": "2028-01-02",
+    "excerpt": "f51f59d094b7ecf8",
     "lines": "FdVSPkwB7KFTOkTo9dfZ63rLnWMiwfiwcgHPOsUgGsPPVk3IT6nMJeHtFpO53wWb6kn42ofHLnnP7t2kbvH0BUXOgdfv9QYeTZ0xsAg6qL9eEjlbrRdw77eRI5Qce-q-2o96rqaqDm5w9Gl-MTBXt9FQX-6BF5PCFFvT3ZjB_bM3gxq0O9Baow_H0PJVeppjwnifVc2THsY_8zWsGJ2lRTiSWQCDlpzROHxNQVqzy_WQCDlpy12DRRWQCDlpRnvuniWQCDlpU1SEnNsFsGgRWQCDlpboW396CnuKJvWQCDlpD6IYj0WQCDlp3Q4q6KWQCDlpKn2H9hyFaGEVWQCDlpHlFHQa_98N1aWCv-Sh6UZSd_yF4CybIE4pRoQBBaL0h7Od0TcM3rwrqcGWdOiSCJFarnnNxc1L3kM_fO8qwp",
     "at": [
-     "31-33,62",
-     "34-35,37",
-     "34,36-37",
-     "34,38,40",
-     "34,39-40",
-     "34,41-42",
-     "34,43-44"
+     "32-33,62",
+     "35,37,62",
+     "36-37,62",
+     "38,40,62",
+     "39-40,62",
+     "41-42,62",
+     "43-44,62"
     ],
     "other": {
-     "ab-3": "45-47,55-61,63-66",
-     "ohne-kind": "12-30,48-54"
+     "ab-3": "45-47,53-61,63-66",
+     "ohne-kind": "12-30,48-52"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
+  },
+  "seite:https://gvo-oldenburg.de/fitness/": {
+   "events": [
+    {
+     "providerId": "gvo-oldenburg",
+     "venueId": "gvo-oldenburg",
+     "title": "Mama + Baby Workout (Mittwoch)",
+     "summary": "Fitness nach der Rückbildung mit Schwerpunkt auf Bauch- und Beckenbodentraining. Das Baby kann dabei sein.",
+     "category": "bewegung",
+     "topics": [
+      "fitness-mit-baby",
+      "rueckbildung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://gvo-oldenburg.de/fitness/",
+     "sourceUrl": "https://gvo-oldenburg.de/fitness/",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Anmeldung telefonisch"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "10:00",
+      "end": "11:00",
+      "from": "2027-01-06"
+     }
+    },
+    {
+     "providerId": "gvo-oldenburg",
+     "venueId": "gvo-oldenburg",
+     "title": "H.I.T. Hochintensivtraining mit Kind (Freitag)",
+     "summary": "Intensives Training von Kraft und Ausdauer mit Eigenkörpergewicht und Geräten. Kinder dürfen mitgebracht werden.",
+     "category": "bewegung",
+     "topics": [
+      "fitness-mit-baby"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://gvo-oldenburg.de/fitness/",
+     "sourceUrl": "https://gvo-oldenburg.de/fitness/",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige; Anmeldung telefonisch"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "09:00",
+      "end": "10:15",
+      "from": "2027-01-08"
+     }
+    }
+   ],
+   "inputHash": "31cc98a56020c0e9fbdea7fdd92e274f4241d7bd4beaf8ea859513545f882f51",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-02T09:14:44+01:00",
+   "changedAt": "2027-01-02T09:14:44+01:00",
+   "read": {
+    "whole": "2027-01-02T09:14:44+01:00",
+    "until": "2028-01-02",
+    "excerpt": "2b481220584fb1b2",
+    "lines": "3_1wURwB7KFTinM9EwfZ63rLnWMiwfiwcgHPOsUgGsPPVk3IT6nMJer9gMWhzvevDMgwguSqX-zrZvX-zrZvHtFpO53wWb6k4Xgt0tre5j5pyF0acBXXIAE5vR97IK6hJN0RTnMqy98jkHYhZ50qpb7i_19rg8Ly6JKUmoXCErUfy4L_u7Sok5VJKCVdnVayVdnVayfMpxHbRkYU3J7c1Fllr1v6aJwpH1glHx7XSYLkBx3vQc--KNUlty08ryGAYi7oBUKoABy8JuDmBtoRnfT_NGfWPGe7283uhNd5yTK7rs8iL5iAIlxf43Ea7pfO8qwp",
+    "at": [
+     "47-48",
+     "25-26,28"
+    ],
+    "other": {
+     "ohne-kind": "17-24,27,29-46,49-53"
     }
    },
    "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
@@ -423,6 +503,34 @@
     "on": "2027-01-01",
     "text": "5armUD_aiJo2"
    }
+  },
+  "qrku8twe": {
+   "price": {
+    "on": "2027-01-02",
+    "text": "VtyLmxV5t3GR"
+   },
+   "age": {
+    "on": "2027-01-02",
+    "text": "VtyLmxV5t3GR"
+   },
+   "places": {
+    "on": "2027-01-02",
+    "text": "VtyLmxV5t3GR"
+   }
+  },
+  "vxyejfvs": {
+   "price": {
+    "on": "2027-01-02",
+    "text": "VtyLmxV5t3GR"
+   },
+   "age": {
+    "on": "2027-01-02",
+    "text": "VtyLmxV5t3GR"
+   },
+   "places": {
+    "on": "2027-01-02",
+    "text": "VtyLmxV5t3GR"
+   }
   }
  },
  "factPages": [
@@ -430,7 +538,7 @@
    "url": "https://gvo-oldenburg.de/beitraege/",
    "kind": "html",
    "since": "2027-01-01",
-   "used": "2027-01-01"
+   "used": "2027-01-02"
   }
  ],
  "pageSearch": {

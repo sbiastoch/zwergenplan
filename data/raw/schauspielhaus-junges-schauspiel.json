@@ -77,7 +77,7 @@
    "inputHash": "372cf40608a82da96edef014d1e0374bdeb8d927c028cf16efee050e68a90235",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "checkedAt": "2027-01-02T09:16:52+01:00",
    "changedAt": "2027-01-01T03:02:19+01:00",
    "read": {
     "whole": "2026-12-29T04:50:57+01:00",
@@ -155,7 +155,7 @@
    "inputHash": "3d3cd4160ac2108ee1b632b6b39ede0bee08122a42212dd4d3186d416ccc34f5",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "checkedAt": "2027-01-02T09:16:52+01:00",
    "changedAt": "2027-01-01T06:20:12+01:00",
    "read": {
     "whole": "2027-01-01T06:20:12+01:00",
@@ -391,7 +391,7 @@
    "url": "https://www.dhaus.de/besuch/karten/",
    "kind": "html",
    "since": "2027-01-01",
-   "used": "2027-01-01"
+   "used": "2027-01-02"
   }
  ],
  "pageSearch": {
