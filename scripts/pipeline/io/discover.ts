@@ -588,26 +588,29 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
       if (r.abort) stop(r.abort);
       return { r, found: r.call.result === "ok" ? findsFromSearch(r.output, term) : { ok: false as const } };
     };
-    for (const term of o.terms) {
-      if (halted()) {
-        isSearched = false;
-        break;
-      }
+    const searchTerm = async (term: string): Promise<{ finds: Find[]; failed?: string } | undefined> => {
+      if (halted()) return undefined;
       let { r, found } = await searchOnce(term);
       if (!found.ok && !halted()) {
         if (r.call.result === "ok") r.call.result = "invalid";
         ({ r, found } = await searchOnce(term));
       }
-      if (abort) {
+      if (abort) return undefined;
+      if (found.ok) return { finds: found.finds };
+      if (r.call.result === "ok") r.call.result = "invalid";
+      return { finds: [], failed: r.call.result };
+    };
+    // Parallel gesucht, in der Reihenfolge der Begriffe übernommen: Der Vorfilter behält von Gleichen den ersten Fund
+    const answers = await Promise.all(o.terms.map((term) => judging(() => searchTerm(term))));
+    for (const [n, answer] of answers.entries()) {
+      if (!answer) {
         isSearched = false;
-        break;
+        continue;
       }
-      if (found.ok) finds.push(...found.finds);
-      else {
-        if (r.call.result === "ok") r.call.result = "invalid";
-        failedTerms++;
-        report.hints.push(`Suche „${term}“ ohne gültige Antwort (${r.call.result})`);
-      }
+      finds.push(...answer.finds);
+      if (answer.failed === undefined) continue;
+      failedTerms++;
+      report.hints.push(`Suche „${o.terms[n]}“ ohne gültige Antwort (${answer.failed})`);
     }
     // Ein Ausfall der Websuche, kein einzelner Begriff: Der nächste Lauf sucht noch einmal
     if (failedTerms > 0 && failedTerms * 2 >= o.terms.length) isSearched = false;

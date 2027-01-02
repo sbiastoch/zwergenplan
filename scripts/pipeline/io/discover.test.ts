@@ -749,7 +749,7 @@ describe("runDiscover (Plan 0032, E7)", () => {
     const r = await run(
       d,
       {},
-      { terms: ["Krabbelgruppe", "PEKiP", "Babymassage"], brakes: { maxCalls: 2, maxTokens: 1e9 } },
+      { terms: ["Krabbelgruppe", "PEKiP", "Babymassage"], brakes: { maxCalls: 2, maxTokens: 1e9 }, concurrency: 1 },
     );
     expect(r.calls).toHaveLength(2);
     expect(r.brake).toBe("aufrufe");
@@ -758,7 +758,7 @@ describe("runDiscover (Plan 0032, E7)", () => {
 
   it("Auth-Fehler der Websuche beendet den Lauf", async () => {
     const d = tempData();
-    const r = await run(d, { searchAbort: "auth" }, { terms: ["Krabbelgruppe", "PEKiP"] });
+    const r = await run(d, { searchAbort: "auth" }, { terms: ["Krabbelgruppe", "PEKiP"], concurrency: 1 });
     expect(r.abort).toBe("auth");
     expect(r.calls).toHaveLength(1);
   });
@@ -1031,6 +1031,7 @@ describe("Monatslauf (Plan 0098, D4)", () => {
     const r = await run(d, two, {
       regions: ["fuerth", "nuernberg"],
       terms: ["Krabbelgruppe", "PEKiP"],
+      concurrency: 1,
       budgetMin: 0.3 / 60,
       deps: {
         ...base,
@@ -1096,8 +1097,44 @@ describe("Monatslauf (Plan 0098, D4)", () => {
       },
     );
     expect(calls).toBe(2);
-    expect(r.calls.map((c) => c.result).slice(0, 2)).toEqual(["invalid", "invalid"]);
+    expect(r.calls.map((c) => c.result).filter((x) => x === "invalid")).toHaveLength(2);
     expect(stateIn(d).entdeckt).toBe(TODAY);
+  });
+
+  it("sucht gleichzeitig, höchstens so viele Begriffe wie erlaubt, und übernimmt in ihrer Reihenfolge", async () => {
+    const base = deps({});
+    let running = 0;
+    let most = 0;
+    const terms = ["langsam", "b", "c", "d", "e"];
+    const r = await run(
+      tempData(),
+      {},
+      {
+        terms,
+        concurrency: 2,
+        deps: {
+          ...base,
+          assess: async (find) => ({
+            output: null,
+            call: call("assess", find.name, "error"),
+            abort: null,
+          }),
+          search: async (term) => {
+            most = Math.max(most, ++running);
+            await new Promise((done) => setTimeout(done, term === "langsam" ? 40 : 5));
+            running--;
+            const kandidat = { name: `Gruppe ${term}`, url: "https://doppelt.example.org/", warum: "0–3" };
+            return { output: { kandidaten: [kandidat] }, call: call("search", `suche:${term}`), abort: null };
+          },
+        },
+      },
+    );
+    expect(most).toBe(2);
+    expect(r.calls.filter((c) => c.step === "search")).toHaveLength(5);
+    const region = r.regions[0];
+    expect(region?.finds).toBe(5);
+    // Der erste Begriff antwortet zuletzt, sein Fund bleibt trotzdem der maßgebliche
+    expect(region?.klaerfaelle.map((k) => k.find.quelle)).toEqual(["suche:langsam"]);
   });
 
   it("Notbremse: live endet der Lauf vor der Suche, der Zustand bleibt", async () => {
