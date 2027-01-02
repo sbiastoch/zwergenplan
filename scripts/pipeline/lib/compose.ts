@@ -5,6 +5,7 @@
  */
 import { slug } from "../../../src/domain/ids.ts";
 import { type SaidChanges as Changes, knownLabel, newLabel, type ReadAnswer } from "./answer.ts";
+import { separateRuns } from "./course-runs.ts";
 import { type AbsentDetails, detailOf, detailsWhere, pageBeside, placeDetails } from "./details.ts";
 import { describesCourse, namesSlot, slotsOf } from "./evidence.ts";
 import { ADDRESS, isAddressList } from "./lines.ts";
@@ -97,8 +98,6 @@ export interface UnclearPlaces {
 }
 
 type Fields = Omit<RawEvent, "providerId" | "sourceUrl">;
-/** Ein Angebot nach einer Antwort und die Zeilen, auf die sie sich beruft */
-type Found = Pick<ReadAnswer["events"][number], "fields" | "lines">;
 /** Was `settled` von einem Angebot liest */
 type Timed = Pick<RawEvent, "format" | "schedule" | "url">;
 
@@ -213,15 +212,12 @@ export function isSameOffer(
 /**
  * Steht die Adresse eines bekannten Angebots nicht mehr im Seitenverzeichnis, sucht jeder Teil einer langen Seite nach
  * ihm, und mehrere finden dasselbe Stück an je einem anderen Tag. Es ist das mit seinem Termin, sonst das erste, und die
- * übrigen sind neue Angebote. Nennt deren Seite den Termin der Antwort nicht, bleibt der Widerspruch stehen und fällt auf.
- *
- * Auf jeder anderen Seite gehören Fundstellen mehrerer Teile zusammen, außer es sind zwei Kurse (`areApart`)
+ * übrigen sind neue Angebote. Nennt deren Seite den Termin der Antwort nicht, bleibt der Widerspruch stehen und fällt auf
  */
 function oneRowEach(
   answers: readonly ReadAnswer[],
   { events, lines }: Reading,
   pageOf: (rows: readonly number[]) => string,
-  areApart: (a: Found, b: Found) => boolean,
 ): readonly ReadAnswer[] {
   const states = ({ schedule: s }: Pick<RawEvent, "schedule">, text: string) => {
     const clocks = statedClocks(text);
@@ -236,13 +232,10 @@ function oneRowEach(
       return reply && reply.state !== "weg" ? [{ part, reply, text: pageOf(reply.lines) }] : [];
     });
     const own = found.find(({ text }) => states(event, text)) ?? found[0];
-    const fieldsOf = (r: (typeof found)[number]) => Object.assign({}, event, { keepIds: undefined }, r.reply.changes);
-    for (const other of found) {
-      const { part, reply, text } = other;
-      const { lines: rows, changes: _c, state: _s, ...at } = reply;
-      const fields = fieldsOf(other);
-      if (!own || reply === own.reply || rows.join() === own.reply.lines.join() || !states(fields, text)) continue;
-      if (!areApart({ fields: fieldsOf(own), lines: own.reply.lines }, { fields, lines: rows })) continue;
+    for (const { part, reply, text } of found) {
+      const { lines: rows, changes, state: _, ...at } = reply;
+      const fields = Object.assign({}, event, changes.schedule && { openEnd: undefined }, changes);
+      if (reply === own?.reply || rows.join() === own?.reply.lines.join() || !states(fields, text)) continue;
       part.known.delete(index);
       part.events.push({ ...at, fields, lines: rows });
     }
@@ -250,7 +243,9 @@ function oneRowEach(
   return out;
 }
 
-export function compose(given: readonly ReadAnswer[], reading: Reading, ctx: ComposeContext): Composed {
+export function compose(answered: readonly ReadAnswer[], stand: Reading, ctx: ComposeContext): Composed {
+  const separated = separateRuns(answered, stand, { details: ctx.details, today: ctx.horizon.from });
+  const { answers: given, reading } = separated;
   const { since } = reading;
   const text = [...reading.lines.map((l) => l.text), ctx.details].join("\n");
   const { from: today, to } = ctx.horizon;
@@ -276,17 +271,7 @@ export function compose(given: readonly ReadAnswer[], reading: Reading, ctx: Com
   ];
   /** Was die Terminseite selbst dazu sagt; im Seitenverzeichnis steht es auf der Seite hinter der Adresse */
   const listedText = (lines: readonly number[]) => (isListed ? ownTexts(lines, "").join("\n") : passageOf(lines));
-  // Ohne bekannte Links: Ein falscher bestätigte sich sonst selbst
-  const pagesAt = placeDetails(ctx.details, { lines: reading.lines, events: [], asked: new Set() });
-  /** Zwei Durchgänge eines Kurses: Jeder hat seine eigene Seite und mehrere Termine, sonst sind es Termine einer Reihe */
-  const areTwoCourses = (...both: [Found, Found]) => {
-    const [a, b] = both.map(({ lines }) => pageBeside(pagesAt, lines, () => true));
-    const isCourse = ({ fields: { format, schedule: s } }: Found) =>
-      format === "kurs" && (s.kind !== "dates" || s.dates.length > 1);
-    return a !== undefined && b !== undefined && a !== b && both.every(isCourse);
-  };
-  const answers =
-    given.length > 1 ? oneRowEach(given, reading, listedText, isListed ? () => true : areTwoCourses) : given;
+  const answers = isListed && given.length > 1 ? oneRowEach(given, reading, listedText) : given;
   const reasons = new Map([...(since?.reasons ?? []), ...answers.flatMap((a) => [...a.reasons])]);
   /** Die Zeilen, wegen denen sein Ort ans Modell zurückging */
   const placeAsked = (label: string) =>
@@ -382,7 +367,7 @@ export function compose(given: readonly ReadAnswer[], reading: Reading, ctx: Com
   const missing: number[] = [];
   const errors: string[] = [];
   const unplaced: string[] = [];
-  const notes: string[] = [];
+  const notes = separated.notes;
 
   for (const [index, reply] of answers.flatMap((a) => [...a.known])) {
     const own = rowsOf(reading.events[index]?.url ?? "");
@@ -403,6 +388,8 @@ export function compose(given: readonly ReadAnswer[], reading: Reading, ctx: Com
     if (s.kind === "dates" || known.kind === "dates" || s.until !== undefined) return false;
     return describesCourse({ schedule: { ...s, from: known.from, until: known.until } }, text, today);
   };
+  // Ohne bekannte Links: Ein falscher bestätigte sich sonst selbst
+  const pagesAt = placeDetails(ctx.details, { lines: reading.lines, events: [], asked: new Set() });
   /** Nennt der Text den ersten oder letzten Tag des Kurses? Läuft er schon, streicht manche Seite den ersten */
   const namesStart = ({ schedule: s }: Pick<Timed, "schedule">, { schedule: known }: Fields, text: string) => {
     const days = [s, known].flatMap((x) => {

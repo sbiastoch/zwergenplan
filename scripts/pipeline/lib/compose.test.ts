@@ -1742,11 +1742,12 @@ describe("compose: Seitenverzeichnis, jede Zeile ist die Adresse einer Detailsei
         const parts = [changed("3", on(10)), changed("4", on(9))].map((r) => answer({ known: { 0: r } }));
         const r = compose(
           parts,
-          knowing(OLD),
+          { ...knowing(OLD), events: [rawEvent("Der Bär", { url: OLD, openEnd: true, ...on(9) })] },
           context({}, [at(ONE, 10), at(TWO, 9)].join("\n\n").replaceAll(", 10 Uhr", `,${gap} 10 Uhr`)),
         );
         expect(r.errors).toEqual([]);
         expect(r.found).toEqual([0]);
+        expect(r.offers[1]?.event).not.toHaveProperty("openEnd");
         expect(r.offers.map((o) => [o.answer, o.event.url, o.event.schedule])).toEqual([
           ["bekannt", TWO, on(9).schedule],
           ["neu", ONE, on(10).schedule],
@@ -1875,49 +1876,186 @@ describe("compose: neue Angebote", () => {
   });
 
   describe("halten zwei Teile je einen Kurs für dasselbe bekannte Angebot", () => {
-    const page = [
-      ...HEAD,
-      "Yoga mit Baby",
-      "ab 14.10.2026, 10 Uhr",
-      "Nr. 21",
-      "Yoga mit Baby",
-      "ab 13.1.2027, 10 Uhr",
-      "Nr. 22",
-    ];
+    const entry = (day: string, nr: number) => ["Yoga mit Baby", `ab ${day}`, `Nr. ${nr}`];
+    const page = [...HEAD, ...entry("14.10.2026", 21), ...entry("13.1.2027", 22)];
     const dates = (...days: string[]): RawEvent["schedule"] => ({
       kind: "dates",
       dates: days.map((d) => ({ start: `${d}T10:00` })),
     });
-    const [autumn, winter] = [dates("2026-10-14", "2026-10-21"), dates("2027-01-13", "2027-01-20")];
+    const [start, second, third, last] = ["2026-10-14", "2026-10-21", "2027-01-13", "2027-01-20"] as const;
+    const [autumn, winter] = [dates(start, second), dates(third, last)];
     const course = (nr: number, ...days: string[]) =>
       `## Seite ${nr}: ${TEST_PAGE}?kurs=${nr} (html)\nYoga mit Baby\nNr. ${nr}\n${days.join(", ")}, je 10 Uhr`;
     const details = [course(21, "14.10.2026", "21.10.2026"), course(22, "13.1.2027", "20.1.2027")].join("\n\n");
     const both = rawEvent("Yoga mit Baby", {
       format: "kurs",
       url: `${TEST_PAGE}?kurs=22`,
-      schedule: dates("2026-10-14", "2027-01-13", "2027-01-20"),
-      keepIds: { "2027-01-13T10:00:00+01:00": "abcdefgh" },
+      schedule: dates(start, third, last),
     });
-    const split = (first: KnownReply, second: KnownReply, over: Partial<RawEvent> = {}, text = details) =>
+    const split = (
+      replies: readonly KnownReply[],
+      { event = {}, text = details, today = ctx.horizon.from, absent = ctx.absent, more = {} as Partial<Reading> } = {},
+    ) =>
       compose(
-        [first, second].map((reply) => answer({ known: { 0: reply } })),
-        { ...firstReading(page), events: [{ ...both, ...over }], asked: new Set([0]) },
-        { ...ctx, details: text },
-      ).offers.map(({ answer: a, event: e }) => [a, e.url.slice(-2), e.schedule, e.keepIds !== undefined]);
+        replies.map((reply) => answer({ known: { 0: reply } })),
+        { ...firstReading(page), events: [{ ...both, ...event }], asked: new Set([0]), ...more },
+        { ...ctx, details: text, absent, horizon: { ...ctx.horizon, from: today } },
+      );
+    const shown = (r: ReturnType<typeof compose>) =>
+      r.offers.map(({ answer: a, event: e }) => [a, e.url.slice(-2), e.schedule]);
+    const startOf = ({ schedule: s }: RawEvent) => (s.kind === "dates" ? s.dates[0]?.start.slice(0, 10) : s.from);
+    const first = changed("3-5", { schedule: autumn });
+    const other = changed("6-8", { schedule: winter });
 
-    it("und hat jeder seine eigene Seite mit mehreren Terminen, sind es zwei", () => {
-      expect(split(changed("3-5", { schedule: autumn }), changed("6-8", { schedule: winter }))).toEqual([
-        ["bekannt", "21", autumn, true],
-        ["neu", "22", winter, false],
+    it("und hat jeder seine eigene Seite, sind es zwei, auch wenn nur die Seite die Uhrzeit nennt", () => {
+      expect(shown(split([first, other]))).toEqual([
+        ["bekannt", "21", autumn],
+        ["neu", "22", winter],
       ]);
     });
 
-    it.each<[string, KnownReply, Partial<RawEvent>, string]>([
-      ["ohne eigene Seiten", changed("6-8", { schedule: winter }), {}, ""],
-      ["als Gruppe", changed("6-8", { schedule: winter }), { format: "regelmaessig" }, details],
-      ["mit je einem Termin", changed("6-8", { schedule: dates("2027-01-13") }), {}, details],
-    ])("%s bleibt es eines", (_name, second, over, text) => {
-      expect(split(changed("3-5", { schedule: autumn }), second, over, text)).toHaveLength(1);
+    it("bestätigt ein Teil nur den alten Stand, zählen davon die Termine seines Kurses", () => {
+      expect(shown(split([same("3-5"), other]))).toEqual([
+        ["bekannt", "21", dates(start)],
+        ["neu", "22", winter],
+      ]);
+      expect(shown(split([first, same("6-8")]))).toEqual([
+        ["bekannt", "21", autumn],
+        ["neu", "22", winter],
+      ]);
+    });
+
+    it("bekannt ist der mit dem nächsten Termin, wie im Build", () => {
+      const running = [changed("3-5", { schedule: autumn }), other];
+      expect(shown(split(running, { today: "2026-10-16" }))).toEqual([
+        ["bekannt", "22", winter],
+        ["neu", "21", autumn],
+      ]);
+    });
+
+    it("keiner behält ein altes „Ende unbekannt“", () => {
+      const r = split([first, other], { event: { openEnd: true, schedule: dates(start) } });
+      expect(r.offers.map((o) => o.event.openEnd)).toEqual([undefined, undefined]);
+    });
+
+    it("fehlt heute die Seite eines anderen Kurses, behält jeder seine", () => {
+      const absent = { unknown: [`${TEST_PAGE}?kurs=23`], gone: [] };
+      expect(shown(split([first, other], { absent })).map(([, url]) => url)).toEqual(["21", "22"]);
+    });
+
+    it("meint eine Antwort nur die Zeilen eines anderen, ist es kein zweiter Kurs", () => {
+      const outdoor = { ...both, title: "Fitness im Park", schedule: winter };
+      const events = [{ ...both, schedule: autumn }, outdoor];
+      const r = compose(
+        [answer({ known: { 0: first } }), answer({ known: { 0: other, 1: same("6-8") } })],
+        { ...firstReading(page), events, asked: new Set([0, 1]) },
+        { ...ctx, details },
+      );
+      expect(placed(r)).toEqual([
+        ["Yoga mit Baby", "3,4,5"],
+        ["Fitness im Park", "6,7,8"],
+      ]);
+    });
+
+    it("ohne eigene Seiten und als Gruppe bleibt es eines, mit den Terminen beider", () => {
+      expect(shown(split([first, other], { text: "" })).map(([a]) => a)).toEqual(["bekannt"]);
+      const group = split([first, other], { event: { format: "regelmaessig" } });
+      expect(shown(group)).toEqual([["bekannt", "22", dates(start, third, last)]]);
+    });
+
+    it("nennt eine Antwort auch die Termine des anderen Kurses, bekommt sie keiner doppelt", () => {
+      const all = { schedule: dates(start, second, third, last) };
+      const apart = [
+        ["bekannt", "21", autumn],
+        ["neu", "22", winter],
+      ];
+      expect(shown(split([changed("3-5", all), other]))).toEqual(apart);
+      expect(shown(split([first, changed("6-8", all)]))).toEqual(apart);
+    });
+
+    it("hat ein Teil den zweiten Kurs selbst als neu erkannt, gibt das bekannte dessen Termine ab", () => {
+      const found = newOffer("Yoga mit Baby", "6-8", { format: "kurs", venueId: both.venueId, schedule: winter });
+      const reading = { ...firstReading(page), events: [both], asked: new Set([0]) };
+      const r = compose([answer({ known: { 0: same("3-5") } }), answer({ events: [found] })], reading, {
+        ...ctx,
+        details,
+      });
+      expect(shown(r)).toEqual([
+        ["bekannt", "21", dates(start)],
+        ["neu", "22", winter],
+      ]);
+    });
+
+    it("fehlt die Seite eines dritten, bleibt sein Termin am bekannten", () => {
+      const event = { schedule: dates(start, third, last, "2027-03-10") };
+      const three = { ...firstReading([...page, ...entry("10.3.2027", 23)]), events: [{ ...both, ...event }] };
+      const r = split([first, other, same("9-11")], { event, more: three });
+      expect(shown(r)).toEqual([
+        ["bekannt", "21", dates(start, second, "2027-03-10")],
+        ["neu", "22", winter],
+      ]);
+    });
+
+    it("nennt seine Seite nur den Zeitraum, behält jeder alle Termine darin", () => {
+      const weeks = [start, second, "2026-10-28", "2026-11-04"];
+      const text = [course(21, "14.10.2026 bis 11.11.2026"), course(22, "13.1.2027 bis 10.2.2027")].join("\n\n");
+      const event = { schedule: dates(...weeks, third, last, "2027-01-27") };
+      expect(shown(split([same("3-5"), same("6-8")], { event, text }))).toEqual([
+        ["bekannt", "21", dates(...weeks)],
+        ["neu", "22", dates(third, last, "2027-01-27")],
+      ]);
+    });
+
+    it("nennen zwei Teile denselben neuen Kurs, steht er einmal da, mit den Terminen beider", () => {
+      const begin = changed("6-8", { schedule: dates(third) });
+      expect(shown(split([first, same("6-8"), begin]))).toEqual([
+        ["bekannt", "21", autumn],
+        ["neu", "22", winter],
+      ]);
+    });
+
+    it("gelesen ist von jedem nur der Beginn: Ohne bekanntes Ende sind es trotzdem zwei", () => {
+      const event: Partial<RawEvent> = { openEnd: true, schedule: dates(start, third) };
+      expect(shown(split([same("3-5"), same("6-8")], { event })).map(([a, url]) => [a, url])).toEqual([
+        ["bekannt", "21"],
+        ["neu", "22"],
+      ]);
+    });
+
+    it("eine Wochenregel gehört zu dem Kurs, der an ihrem ersten Tag beginnt", () => {
+      const weekly = (from: string, until: string): RawEvent["schedule"] => ({
+        kind: "weekly",
+        weekdays: ["WE"],
+        start: "10:00",
+        from,
+        until,
+      });
+      const [a, b] = [weekly(start, second), weekly(third, last)];
+      const r = split([same("3-5"), changed("6-8", { schedule: b })], { event: { schedule: a } });
+      expect(r.offers.map((o) => [o.answer, o.event.url.slice(-2), startOf(o.event)])).toEqual([
+        ["bekannt", "21", start],
+        ["neu", "22", third],
+      ]);
+    });
+
+    it("steht es unverändert da, bleibt es wörtlich", () => {
+      const reading = followUp(page, page, [{ event: both, at: [[3, 8]] }]);
+      const r = compose([answer({ known: { 0: same("3-5") } }), answer({ known: { 0: same("6-8") } })], reading, {
+        ...ctx,
+        details,
+      });
+      expect(r.offers.map((o) => o.event)).toEqual([both]);
+    });
+
+    it("der Bericht nennt die Trennung, und auch, wenn sie unterbleibt", () => {
+      expect(split([first, other]).notes.join()).toMatch(/Durchgänge getrennt, bleibt .*kurs=21, .*kurs=22/);
+      const once = [changed("3-5", { schedule: dates(start) }), changed("6-8", { schedule: dates(third) })];
+      expect(split(once).notes.join()).toContain("mit je einem Termin, bleibt ein Angebot");
+    });
+
+    it("mit je einem Termin sind es Termine einer Reihe", () => {
+      const once = [changed("3-5", { schedule: dates(start) }), changed("6-8", { schedule: dates(third) })];
+      expect(split(once).offers).toHaveLength(1);
     });
   });
 

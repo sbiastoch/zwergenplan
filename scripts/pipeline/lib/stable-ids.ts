@@ -232,6 +232,14 @@ export function withPastSessions(
   return merged.length > next.sessions.length ? merged : next.sessions;
 }
 
+/** Der alte Stand ohne Termine, die heute ein anderer Durchgang desselben Kurses nennt: Er stand mit ihm in einem Angebot */
+function withoutOtherRuns<T extends Comparable>(old: T, next: Draft, drafts: readonly Draft[]): T {
+  const isRun = (d: Draft) =>
+    d !== next && d.providerId === next.providerId && d.venueId === next.venueId && sameCoreTitle(d.title, next.title);
+  const starts = new Set(drafts.filter(isRun).flatMap((d) => d.sessions.map(minuteOf)));
+  return starts.size > 0 ? { ...old, sessions: old.sessions.filter((s) => !starts.has(minuteOf(s))) } : old;
+}
+
 interface Side<T extends Comparable = Draft> {
   offer: T;
   /** Beginn auf die Minute, nur Termine im Vergleichsfenster */
@@ -799,7 +807,7 @@ export function assignIds(input: {
     const p = at(P, pi);
     const stage = stageOf.get(di) ?? 0;
     counts[stage] = (counts[stage] ?? 0) + 1;
-    const sessions = withPastSessions(p.offer, d, from, drafts[di]?.except);
+    const sessions = withPastSessions(withoutOtherRuns(p.offer, d, input.drafts), d, from, drafts[di]?.except);
     if (sessions.length > d.sessions.length)
       notes.push(`${p.id}: Kurs fortgeschrieben (${sessions.length - d.sessions.length} vergangene Termine)`);
     if (stage === 3)

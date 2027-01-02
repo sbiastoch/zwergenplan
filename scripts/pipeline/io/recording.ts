@@ -185,14 +185,14 @@ function isSettledPage({ status, finalUrl, body }: FetchedPage): boolean {
 }
 
 /**
- * Wo der Browser landete. Nur dafür gilt robots.txt: Was ein Skript danach in die Adresszeile schreibt (`finalUrl`), hat
- * niemand abgerufen
+ * Wo der Browser landete. Nur dafür gilt robots.txt, wie beim Abruf selbst: Was ein Skript danach in die Adresszeile
+ * schreibt (`finalUrl`), prüft auch er nicht
  */
-const landed = z.string();
+const Landed = z.string();
 
 /** Eine Seite aus dem Browser; `question`: alles, was `io/browser.ts` ihm vorgibt */
 export function recordedPage(question: { target: string; userAgent: string; timeoutMs: number; retries: number }) {
-  const slot = slotFor("seite", z.object({ page: Page, landed }), question);
+  const slot = slotFor("seite", z.object({ page: Page, landed: Landed }), question);
   return (
     slot && {
       answer: slot.answer,
@@ -205,7 +205,7 @@ export function recordedPage(question: { target: string; userAgent: string; time
 
 const List = z.object({
   page: Page,
-  landed,
+  landed: Landed,
   /** jeder Klick in seiner Reihenfolge, und was er tat */
   turns: z.array(
     z.object({

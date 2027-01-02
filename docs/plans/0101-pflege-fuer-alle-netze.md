@@ -677,14 +677,48 @@ Abgelehnt:
 1. **Die Nachfrage kannte den neuen Hinweis nicht.** Ein Teil darf ein bekanntes Angebot mit `weg` aussortieren, wenn der neue Hinweis es ausschließt. Danach fragt der Lauf auf Seiten in Teilen noch einmal nach allem, was fehlt, und `askAgain` gab `isExcerptNew` nicht weiter. Das Modell las dort nur „Dass ein bekanntes Angebot dazugehört, ist schon entschieden“ und holte es zurück.
 2. **Zwei Teile, ein Kürzel.** Stehen zwei Durchgänge in verschiedenen Teilen der Liste, hält jeder Teil seinen für das eine bekannte Angebot. `datesOfParts` legte die Termine zusammen; vom ersten Durchgang blieb nur der Beginn.
 
-**Regel zu 2** (`areTwoCourses`, `lib/compose.ts`): Gehört zu den Zeilen beider Antworten je eine andere eigene Detailseite (`pageBeside`) und hat jede Antwort mehrere Termine eines Kurses, sind es zwei Angebote. Das bekannte behält den Durchgang, dessen ersten Termin es schon nennt, der andere kommt als neu dazu, ohne alte IDs. Gruppen, Listen ohne Detailseiten und Kurse mit je einem Termin („Turnen, Laufen, Bewegen“ der efa: drei Seiten, je ein Nachmittag) bleiben ein Angebot.
+**Regel zu 1:** `askAgain` (`lib/run-reading.ts`) gibt `isExcerptNew` an die Nachfrage weiter. Sie nennt dann den neuen Auszug, und ein `weg` gilt dort ohne Rückfrage, wie auf Seiten in einem Stück. Über die IDs urteilt danach das ID-Gate.
+
+**Regel zu 2** (`separateRuns`, neues Modul `lib/course-runs.ts`, läuft vor `compose`): Betrachtet werden die Antworten verschiedener Teile zum selben bekannten Angebot.
+
+- Ein Kurs ist eine Antwort, wenn ihr Format `kurs` ist, zu ihren Zeilen genau eine eigene Detailseite gehört (`pageBeside`) und mindestens einer ihrer Termine dort oder in den Zeilen steht, einzeln oder in einem genannten Zeitraum. Eine Antwort, deren Zeilen alle auch ein anderes Angebot nennt, ist eine Verwechslung und zählt nicht.
+- Mitgezählt wird ein Angebot, das ein Teil schon selbst als neu erkannt hat, wenn Titel und Ort gleich sind, es eine andere Seite hat und seine Termine noch am bekannten hängen.
+- Getrennt wird bei mindestens zwei verschiedenen Seiten, wenn einer der Kurse mehrere Termine hat oder das Ende unbekannt ist.
+- Das bekannte Angebot bleibt der Kurs mit seinem nächsten Termin ab heute, sonst der mit seinem Link, sonst der erste. Es gibt nur Tage ab, die ein anderer Kurs hat und seine eigene Seite nicht nennt. Ein dritter Kurs, dessen Seite heute fehlt, behält seine Termine dort.
+- Die übrigen werden neue Angebote mit eigenem Link, ohne ein altes `openEnd`. Bestätigt ihre Antwort nur den alten Stand, zählen die belegten Termine.
+- Steht das bekannte Angebot unverändert da, bleibt es wörtlich.
+- Der Bericht nennt jede Trennung und jedes Angebot mit mehreren Kursseiten, das eines bleibt.
+
+**Regel im Build** (`withoutOtherRuns`, `lib/stable-ids.ts`): Ein laufender Kurs übernimmt vergangene Termine aus dem alten Stand nur, wenn sie heute kein anderer Durchgang desselben Kurses nennt.
+
+**Verworfen:** das bekannte Angebot auf die belegten Termine kürzen (zweite Fassung). Nannte seine Seite nur einen Zeitraum oder fehlte die eines dritten Kurses, gingen Termine verloren. Und nur den ersten Termin mit den Listenzeilen vergleichen (erste Fassung): Bestätigte ein Teil bloß den alten Stand, stand der zweite Kurs doppelt da.
+
+**Dateien:** `lib/course-runs.ts` (neu), `lib/compose.ts`, `lib/run-reading.ts`, `lib/stable-ids.ts` samt Tests, `data/providers.yaml` (ein `hint`), ADR 0048 (Nachtrag), `docs/architecture.md`, `docs/ideas.md`. Kein neues Prompt, kein Schema, `INPUT_EPOCH` bleibt: Was heute richtig dasteht, liest niemand neu.
+
+**Tests:** je Regel einer in `compose.test.ts`, der Build in `stable-ids.test.ts`, die Nachfrage mit neuem Hinweis in `run-reading.test.ts`. Lokal genügt `pnpm verify`; E2E entfällt, denn die Oberfläche ändert sich nicht.
 
 **Wie oft?** Am 2.1.2027 nannten 13 von 686 Kursen mit Detailseiten mehrere Fundstellen, bei vier davon waren es zwei Durchgänge, alle in Kaiserswerth.
 
-**Gegenprobe ohne Modell:** An den Seiten vom 2.1.2027 finden 72 von 74 Fundstellen der Liste ihre Kursseite, die zwei übrigen sind nur eine Überschrift. Mit zwei Antworten zum selben Kürzel werden aus den vier Kursen acht, jeder mit allen Terminen seiner Seite und dem richtigen Link.
+**Gegenprobe ohne Modell:** An den Seiten vom 2.1.2027 finden 72 von 74 Fundstellen der Liste ihre Kursseite, die zwei übrigen sind nur eine Überschrift. Für die vier Kurse wurden je fünf Antwortpaare durchgespielt (beide geändert, einer oder beide nur bestätigt, der zweite als neu erkannt). Immer kommen zwei Angebote mit dem richtigen Link heraus, der zweite mit allen sechs oder sieben Terminen. Der erste zeigt alle, wenn die Antwort sie nennt, sonst den einen, den der alte Stand von ihm hat.
 
 **Der Hinweis** nennt jetzt auch, was zusammengehört: „Offener Treff, Beratungen: je Titel eines mit allen Terminen“. Der erste hatte aus dem Eltern-Kind-Treff vier Einträge gemacht.
 
-**Abnahme:** Ein Trockenlauf auf dem Branch, nur für diesen Anbieter. Danach zeigt jeder der vier Kurse nur seinen Durchgang, die Durchgänge 27-2203, 27-2213, 27-2503 und 27-3303 sind eigene Angebote, Beckenboden und Erste Hilfe sind weg, und der Eltern-Kind-Treff steht einmal da. Live holt es der nächste Nachtlauf nach, denn der geänderte `hint` lässt die Seite ganz neu lesen.
+**Abnahme:** ein Trockenlauf auf dem Branch (`nightly.yml`, `modus=trocken`, `netz=vrr`, `only=kaiserswerther-familienakademie`).
+
+| ID | Kurs | behält | eigenes Angebot |
+|---|---|---|---|
+| `23avj9jj`, `39k1jzda`, `yo2mevw8`, `4mvwvxzs` (je Kurs eine) | Mama Yoga mit Baby, Rückbildung dienstags und donnerstags, Spiel & Bewegung | Durchgang ab Mai (27-2503, 27-2203, 27-2213, 27-3303) | Durchgang ab Herbst (27-2504, 27-2205, 27-2214, 27-3305) |
+
+- Kein Angebot zeigt Termine zweier Kursseiten, und von den übrigen Angeboten verliert keines seine ID.
+- Beckenboden (27-8801 bis 27-8805) und Erste Hilfe (27-1601 bis 27-1607) hat das Modell aussortiert, der Eltern-Kind-Treff und jede Beratung stehen einmal da. Hält das ID-Gate eines davon mit `unklar` fest, gilt das als bestanden: Dann geht es nach ADR 0067 von selbst.
+- Live holt es der nächste Nachtlauf nach, denn der geänderte `hint` lässt die Seite ganz neu lesen.
 
 **Übrige Befunde der Nacht 53270638787** (alle vier Netze grün): „Kirche Kunterbunt“ in Großgründlach (`vatm54fv`) und der ökumenische Kindergottesdienst in Thon (`hlm26m9h`, `992o8bi4`) sind da, ebenso bei GVO Oldenburg zwei Kurse, die gesperrt gewesen waren (`vxyejfvs`, `qrku8twe`). Ein zweiter Blick des Richters (Nachtrag 4) war in keinem Netz nötig.
+
+### Review zu Nachtrag 7 (2027-01-02) – Verdict: Freigabe mit Änderungen
+
+Ein Plan-Review und zwei Architektur-Reviews, keiner mit Blocker. Die Änderung begann als Kleinänderung und wuchs erst durch die Befunde darüber hinaus, deshalb kam der Plan-Review nach dem ersten Code.
+
+- **Übernommen, Major:** Termine gehen nicht mehr verloren oder doppelt ein (jeder gibt nur ab, was ein anderer belegt hat), unverändert Dastehendes bleibt wörtlich, ein dritter Kurs ohne Seite behält seine Termine, neu gemeldete Durchgänge zählen mit, Kurse mit nur gelesenem Beginn werden getrennt, Wochenregeln folgen ihrem ersten Tag, der Build hängt keinen vergangenen Termin des anderen Durchgangs an, die Abnahme nennt IDs und den Fall `unklar`.
+- **Übernommen, Minor:** Zeile im Bericht, Zeiträume, doppelt gemeldete Durchgänge, Statuszeile und Nachtrag in ADR 0048, Rest in `docs/ideas.md`, Kommentar im Mitschnitt.
+- **Abgelehnt:** die ID auch bei gleichzeitig geändertem Titel beim Kurs mit dem nächsten Termin zu halten. Dann gilt ADR 0031: Sie folgt der Kursnummer im Link, den das Angebot bisher zeigte. Und ein Browser-Test für spätes Weiterleiten im Mitschnitt: Beide Wege verhalten sich dort gleich, der Kommentar sagt es jetzt.

@@ -257,6 +257,20 @@ describe("assignIds – Kurse", () => {
     expect(r.notes.join("\n")).toContain("aaaaaaaa: Kurs fortgeschrieben (2 vergangene Termine)");
   });
 
+  it("ein vergangener Termin bleibt bei dem Durchgang, der ihn selbst nennt (ADR 0048, Nachtrag 2027-01-02)", () => {
+    const [autumn, winter] = [at(["2026-10-05", "2026-10-19"]), at(["2027-01-11", "2027-01-18"])];
+    const previous = prev([old("aaaaaaaa", { ...kurs, sessions: at(["2026-10-05", "2027-01-11", "2027-01-18"]) })]);
+    const runs = (...drafts: Draft[]) =>
+      new Map(run(drafts, previous, from).offers.map((o) => [o.id === "aaaaaaaa", o.sessions.map((s) => s.start)]));
+    const startsOf = (sessions: Draft["sessions"]) => sessions.map((s) => s.start);
+    const late = draft({ ...kurs, sessions: winter });
+    const both = runs(draft({ ...kurs, sessions: autumn }), late);
+    expect([both.get(false), both.get(true)]).toEqual([startsOf(autumn), startsOf(winter)]);
+    // Ein anderer Kurs mit gleichem Beginn ändert nichts: Der laufende behält seinen
+    const other = draft({ ...kurs, title: "Babymassage", sessions: autumn });
+    expect(runs(other, late).get(true)).toEqual(startsOf(at(["2026-10-05", "2027-01-11", "2027-01-18"])));
+  });
+
   it("rücken durch eine Pause alle übrigen Termine nach, bleibt es derselbe Kurs (Plan 0072, E4)", () => {
     // 14 Dienstage ab 6.10.; am 28.12. steht eine Pause da, aus dem 29.12. und 5.1. werden 12.1. und 19.1.
     const days = weekly("2026-10-06", 16);
