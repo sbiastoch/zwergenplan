@@ -184,14 +184,20 @@ function isSettledPage({ status, finalUrl, body }: FetchedPage): boolean {
   return isSettled(status) && !isWall(body, finalUrl);
 }
 
+/**
+ * Wo der Browser landete. Nur dafür gilt robots.txt: Was ein Skript danach in die Adresszeile schreibt (`finalUrl`), hat
+ * niemand abgerufen
+ */
+const landed = z.string();
+
 /** Eine Seite aus dem Browser; `question`: alles, was `io/browser.ts` ihm vorgibt */
 export function recordedPage(question: { target: string; userAgent: string; timeoutMs: number; retries: number }) {
-  const slot = slotFor("seite", Page, question);
+  const slot = slotFor("seite", z.object({ page: Page, landed }), question);
   return (
     slot && {
       answer: slot.answer,
-      keep: (page: FetchedPage): void => {
-        if (isSettledPage(page)) slot.keep(page);
+      keep: (answer: { page: FetchedPage; landed: string }): void => {
+        if (isSettledPage(answer.page)) slot.keep(answer);
       },
     }
   );
@@ -199,6 +205,7 @@ export function recordedPage(question: { target: string; userAgent: string; time
 
 const List = z.object({
   page: Page,
+  landed,
   /** jeder Klick in seiner Reihenfolge, und was er tat */
   turns: z.array(
     z.object({
@@ -229,8 +236,8 @@ export function recordedList(question: { target: string; number: number; first: 
   if (!slot) return undefined;
   const { answer } = slot;
   return {
-    answer: answer && replayed(answer),
-    record(list: Opened): Opened {
+    answer: answer && { list: replayed(answer), landed: answer.landed },
+    record(list: Opened, landed: string): Opened {
       const turns: z.infer<typeof List>["turns"] = [];
       let isWhole = isSettledPage(list.page);
       return {
@@ -248,7 +255,7 @@ export function recordedList(question: { target: string; number: number; first: 
         },
         close: async () => {
           await list.close();
-          if (isWhole) slot.keep({ page: list.page, turns });
+          if (isWhole) slot.keep({ page: list.page, landed, turns });
         },
       };
     },

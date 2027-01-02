@@ -51,16 +51,23 @@ const page = (over: Partial<FetchedPage> = {}): FetchedPage => ({
   body: "<p>Kurse</p>",
   ...over,
 });
-/** Zählt die geladenen Seiten */
-function session(answer: FetchedPage, check: (url: string) => Promise<unknown> = async () => undefined) {
+/** Zählt die geladenen Seiten; `landed`: wo der Browser landet, ehe ein Skript die Adresse ändert */
+function session(
+  answer: FetchedPage,
+  check: (url: string) => Promise<unknown> = async () => undefined,
+  landed = answer.finalUrl,
+) {
   const loaded: string[] = [];
+  let at = landed;
   const live = {
     goto: async (url: string) => {
       loaded.push(url);
       return { status: () => answer.status, headerValue: async () => answer.contentType };
     },
-    url: () => answer.finalUrl,
-    waitForLoadState: async () => undefined,
+    url: () => at,
+    waitForLoadState: async () => {
+      at = answer.finalUrl;
+    },
     waitForTimeout: async () => undefined,
     evaluate: async () => "Kurse",
     content: async () => answer.body,
@@ -323,6 +330,17 @@ describe("Mitschnitt im Browser (Plan 0104, E11)", () => {
     await expect(s.render(A)).rejects.toThrow(`gesperrt: ${elsewhere}`);
   });
 
+  it("schreibt erst ein Skript eine gesperrte Adresse in die Adresszeile, lesen beide Fassungen dasselbe", async () => {
+    const check = async (url: string) => {
+      if (url.includes("?")) throw new Error(`gesperrt: ${url}`);
+    };
+    const answer = page({ finalUrl: `${A}?month=2027-02` });
+    expect(await session(answer, check, A).render(A)).toEqual(answer);
+    const s = session(page(), check);
+    expect(await s.render(A)).toEqual(answer);
+    expect(s.loaded).toEqual([]);
+  });
+
   const place = { target: A, number: 1, first: A };
   const turns: Turned[] = [
     { kind: "seite", page: page({ body: "<p>Seite 2</p>" }) },
@@ -349,17 +367,17 @@ describe("Mitschnitt im Browser (Plan 0104, E11)", () => {
   it("eine Liste hinter Knöpfen: derselbe Anfang, dieselben Klicks", async () => {
     const bars = [false, false, true];
     expect(recordedList(place)?.answer).toBeUndefined();
-    await turned(recordedList(place)?.record(opened([...turns])), bars);
-    const again = recordedList(place)?.answer;
-    expect(again?.page).toEqual(page());
+    await turned(recordedList(place)?.record(opened([...turns]), A), bars);
+    const { list: again, landed } = recordedList(place)?.answer ?? {};
+    expect([again?.page, landed]).toEqual([page(), A]);
     expect(await turned(again, bars)).toEqual(turns);
     expect(recordedList({ ...place, number: 2 })?.answer).toBeUndefined();
   });
 
   it("andere oder mehr Klicks als damals: Fehler, damit die Liste als gestört gilt", async () => {
-    await turned(recordedList(place)?.record(opened([...turns])), [false, false, true]);
-    expect((await turned(recordedList(place)?.answer, [true]))[0]).toBeInstanceOf(Error);
-    expect((await turned(recordedList(place)?.answer, [false, false, true, false])).at(-1)).toBeInstanceOf(Error);
+    await turned(recordedList(place)?.record(opened([...turns]), A), [false, false, true]);
+    expect((await turned(recordedList(place)?.answer?.list, [true]))[0]).toBeInstanceOf(Error);
+    expect((await turned(recordedList(place)?.answer?.list, [false, false, true, false])).at(-1)).toBeInstanceOf(Error);
   });
 
   it.each([
@@ -367,7 +385,7 @@ describe("Mitschnitt im Browser (Plan 0104, E11)", () => {
     { kind: "seite", page: page({ body: WALL }) } as const,
     new Error("Die Seite antwortet nicht mehr"),
   ])("scheiterte ein Klick, steht die Liste nicht im Mitschnitt: %o", async (bad) => {
-    await turned(recordedList(place)?.record(opened([...turns.slice(0, 1), bad])), [false, false]);
+    await turned(recordedList(place)?.record(opened([...turns.slice(0, 1), bad]), A), [false, false]);
     expect(recordedList(place)?.answer).toBeUndefined();
   });
 

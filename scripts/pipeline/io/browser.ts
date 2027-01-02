@@ -251,16 +251,16 @@ export function browserSession(deps: Partial<BrowserDeps> = {}): BrowserSession 
     const target = await resolve(url, until);
     const tape = recordedPage({ target, userAgent: BOT_UA, ...limits });
     if (tape?.answer) {
-      await checkLanding(target, tape.answer.finalUrl, check);
-      return tape.answer;
+      await checkLanding(target, tape.answer.landed, check);
+      return tape.answer.page;
     }
     const context = await contextOf();
     // Laden bis Inhalt im Platz des Taktgebers: das Dokument ist eine Anfrage an den Host (Plan 0063, E2)
     try {
-      const page = await slot(target, async () => load(await context.newPage(), target, limits.timeoutMs), until);
-      refuseServerError(target, page.status);
-      tape?.keep(page);
-      return page;
+      const loaded = await slot(target, async () => load(await context.newPage(), target, limits.timeoutMs), until);
+      refuseServerError(target, loaded.page.status);
+      tape?.keep(loaded);
+      return loaded.page;
     } finally {
       await context.close();
     }
@@ -269,8 +269,8 @@ export function browserSession(deps: Partial<BrowserDeps> = {}): BrowserSession 
     const target = await resolve(url, until);
     const tape = recordedList({ target, ...place });
     if (tape?.answer) {
-      await checkLanding(target, tape.answer.page.finalUrl, check);
-      return tape.answer;
+      await checkLanding(target, tape.answer.landed, check);
+      return tape.answer.list;
     }
     // Ein Service Worker beantwortete Anfragen an `route` vorbei
     const context = await contextOf({ serviceWorkers: "block" });
@@ -280,13 +280,13 @@ export function browserSession(deps: Partial<BrowserDeps> = {}): BrowserSession 
         target,
         async () => {
           const page = await context.newPage();
-          const loaded = await load(page, target, PAGE_LIMITS.timeoutMs);
+          const { page: loaded, landed } = await load(page, target, PAGE_LIMITS.timeoutMs);
           refuseServerError(target, loaded.status);
           const live = livePage(page, await watchRequests(context, page, check));
           const html = await live.marked();
           const turn = turner({ live, html, ...place, slot: (at, fn) => slot(at, fn, until), check });
           const list = { page: { ...loaded, finalUrl: live.url(), body: withoutMarks(html) }, turn, close };
-          return tape?.record(list) ?? list;
+          return tape?.record(list, landed) ?? list;
         },
         until,
       );
@@ -295,12 +295,13 @@ export function browserSession(deps: Partial<BrowserDeps> = {}): BrowserSession 
       throw e;
     }
   };
-  const load = async (page: Page, target: string, timeout: number): Promise<FetchedPage> => {
+  const load = async (page: Page, target: string, timeout: number): Promise<{ page: FetchedPage; landed: string }> => {
     const res = await page.goto(target, { waitUntil: "domcontentloaded", timeout });
     // Landet der Browser woanders (Weiterleitung per Skript, Cookie), gilt robots.txt auch dort. Abweichung vom
     // Plan: nicht jede Abweichung ist ein Fehler, nur eine gesperrte. Geprüft wird nur das Dokument oben, nicht
     // Iframes und XHR der Seite (Umfang in Plan 0048, S3; Arch-Review S3, m7)
-    await checkLanding(target, page.url(), check);
+    const landed = page.url();
+    await checkLanding(target, landed, check);
     // Widgets (kurabu, eversports, Calendly) laden ihre Termine nach `networkidle` nach (kurabu: „LOADING“ bei 1,1 s,
     // Termine ab 2,1 s, gemessen 2026-10-11): warten, bis die Textlänge zwei Takte gleich bleibt
     const deadline = Date.now() + SETTLE_TIMEOUT_MS;
@@ -312,12 +313,13 @@ export function browserSession(deps: Partial<BrowserDeps> = {}): BrowserSession 
       stable = length === last ? stable + 1 : 0;
       last = length;
     }
-    return {
+    const loaded = {
       status: res?.status() ?? 0,
       finalUrl: page.url(),
       contentType: (await res?.headerValue("content-type")) ?? "text/html",
       body: await within(page, page.content()),
     };
+    return { page: loaded, landed };
   };
   const retried = async <T>(retries: number, { signal }: Until, fn: () => Promise<T>): Promise<T> => {
     for (let attempt = 0; ; attempt++) {
