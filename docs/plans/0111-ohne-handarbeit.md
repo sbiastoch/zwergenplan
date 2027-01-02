@@ -164,7 +164,7 @@ Pfade ohne Ordner davor liegen unter `scripts/pipeline/`. `src/domain/schema.ts`
 
 **Doku je Teil:** `architecture.md` und Nachträge in diesen ADRs:
 
-- **A:** 0026 (Websuche bisher nur beim Entdecken), 0052, 0057
+- **A:** 0026 (Websuche bisher nur beim Entdecken), 0033 (neuer Schreiber von `data/raw`), 0052, 0057
 - **B:** 0033, Punkt 3 (Frist auch ohne 404), 0054 und 0060 (bisher wartete eine gesperrte Seite auf einen Menschen)
 - **D:** 0049, Nachtrag vom 1.1.2027 („Alles andere bleibt, wie das lesende Modell es sagt“). Der damalige Grund, dass starke Modelle eher Fremdes aufnehmen, trifft das Ersetzen nicht: Es kommt kein Angebot dazu, und das neue muss zu denselben Zeilen passen. 0046 (ein Sprung wird nicht mehr nur gemeldet)
 - **E:** 0011, 0012, 0045, 0058, 0061
