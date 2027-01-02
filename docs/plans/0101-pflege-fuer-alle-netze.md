@@ -520,6 +520,8 @@ Sonst macht der nächste Termin des Netzes an derselben Stelle weiter. Eine fest
 
 **Abnahme:** In der nächsten Pflege für Potsdam folgt auf eine Etappe ohne Kandidaten und mit längerer Liste keine weitere, und die Erkundung der Musikschule bleibt in `data/discover/potsdam.json` erhalten. `pnpm verify` grün, E2E entfällt.
 
+**Stand nach drei Etappen für Potsdam** (2027-01-02, Läufe 53295078628, 53302499177, 53310048766): **noch nicht abgenommen.** Die Erkundung der Musikschule blieb erhalten, angehängt wurde nichts. Geendet hat die Kette nicht: In der dritten Etappe wuchs die Liste von 3.329 auf 3.992 Adressen, aber fünf Kandidaten wurden geprüft, und das gilt als Fortschritt. Alle fünf waren PDFs der Stadt ohne Angebot, darunter ein Hitzeschutzkonzept von 2019 und ein Beschluss von 1988. Solange das Portal solche Dateien liefert, greift die Regel nicht. Über den Selbststart der Etappen spricht der Nutzer mit der Session zu Plan 0098, deshalb ändert sich hier vorerst nichts.
+
 ## Review zu den Nachträgen 4 und 5 (2027-01-01) – Verdict: Freigabe mit Änderungen
 
 Kein Blocker. Davor hatte das Architektur-Review zum selben Stand drei Major gefunden: Der dritte Aufruf schaltete den zweiten Versuch nach einem Einbruch ab, eine nur anders begründete Absage zählte als Antwort, und ADR 0063 fehlte der Nachtrag. Alle drei sind behoben.
