@@ -265,13 +265,13 @@ Der Richter des ID-Gates bekommt eine geänderte Anleitung und wird deshalb eige
    - die 58 beurteilten Adressen (`evals/discover-urteile.json`; Plan 0098, D5.1)
    - die sieben Dublettenfälle aus Plan 0098 („Testfälle aus dem Trockenlauf Fürth“), ohne etwas auszublenden: Im Lauf aus 1 fehlt `vhs-fuerth` im Katalog, als Dublette kann man ihn dort nicht erkennen
    - die elf Anbieter ohne Urteil aus dem letzten Lauf von Plan 0098, für die Freigabe
-   - BauchHerzFamilie, Musikgarten Fürth und `hebammen-fuerth.de`, die in bisherigen Läufen an der Technik scheiterten
+   - BauchHerzFamilie, Musikgarten Fürth und `hebammen-fuerth.de`, die in bisherigen Läufen an der Technik scheiterten, und `musikschule-fuerth`, die der Anbieter-Richter wegen eines zu kleinen Gebiets ablehnte
 
    Ausgeblendet ist je Adresse nur der Anbieter, zu dem sie gehört. Was ein Lauf aus 1 schon fertig geprüft hat, zählt von dort und fällt hier weg. **Verteilt wird auf Dateien zu je höchstens 20 Adressen,** eine je Lauf: Allein die 58 brauchten zuletzt 300 und 149 Minuten, fast alles Warten auf den Geocoder, und ein Lauf hat 240. Was wegen Zeit, 429 oder eines Ausfalls offen blieb, kommt in einen gemeinsamen Nachholer; erst danach wird gezählt. Solche Läufe schreiben nichts und laufen in der Gruppe des Evals, sonst stünde der Nachtlauf von Nürnberg und Fürth dahinter an.
 
 Bestanden:
 
-- Verglichen werden die der 20, die die Suche in M5 und im früheren Lauf mit `high` nannte und die dieser fertig prüfte: Davon nimmt M5 keinen weniger auf als er. Was an 429 oder einem Ausfall lag, steht vorher im Nachholer, sonst entschiede ein einzelner gestörter Server. `musikschule-fuerth` muss darunter sein oder in einer der Adresslisten bestehen; er war der eine, den der Anbieter-Richter zu Unrecht ablehnte.
+- Verglichen werden die der 20, die die Suche in M5 und im früheren Lauf mit `high` nannte und die dieser fertig prüfte: Davon nimmt M5 keinen weniger auf als er. Was an 429 oder einem Ausfall lag, steht vorher im Nachholer, sonst entschiede ein einzelner gestörter Server. `musikschule-fuerth` wird aufgenommen.
 - Von den 46 passenden unter den 58 Adressen fehlen höchstens 10 %, also vier, gleich aus welchem Grund, und keine der falschen wird aufgenommen, auch nicht die beiden von `ebw-fuerth.de`.
 - Die sechs Dubletten werden erkannt, und `vhs-zirndorf` gilt nicht als eine.
 - Der unabhängige Prüfer gibt die neuen Anbieter frei (Plan 0098, „Weg nach `main`“, B).
