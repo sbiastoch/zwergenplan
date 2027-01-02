@@ -406,6 +406,8 @@ export type CrawlFetch =
       endsHost?: true;
       /** Der Grund war die Frist, nicht der Server */
       isLate?: true;
+      /** HTTP 429 der Seite selbst, nicht der robots.txt: Nach einer Pause geht es vielleicht weiter (Plan 0098, D5.4) */
+      throttled?: { retryAfterMs?: number | undefined };
     };
 
 /**

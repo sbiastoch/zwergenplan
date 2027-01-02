@@ -71,3 +71,11 @@ Buchungssysteme führen einen Kurs in jeder Rubrik unter eigener Adresse, und ma
 Eine Höchstzahl gibt es weiter nicht.
 
 **Folge:** Steht hinter einem Termin einer Reihe ausnahmsweise ein anderes Angebot, sieht die Pflege es erst, wenn dieser Tag an der Reihe ist, bei einer noch nicht zu Ende gelesenen Website spätestens nach acht Wochen.
+
+## Nachtrag 2027-01-02: Nach HTTP 429 eine Pause, dann nur der Beweis (Plan 0098, D5.4)
+
+Ändert Punkt 4 für das Entdecken. Manche Server antworten mitten in der Erkundung mit 429, obwohl wir nur eine Anfrage je Sekunde stellen und die robots.txt nichts anderes verlangt. Der Host war dann für den Lauf zu, auch für die wenigen Terminseiten, die der Ertragsbeweis braucht, und im nächsten Lauf geschah dasselbe. Solche Anbieter kamen nie hinein.
+
+429 heißt „zu viele Anfragen in kurzer Zeit“. Die Erkundung endet deshalb weiter sofort und wird in diesem Lauf nicht fortgesetzt. Der Beweis wartet einmal, mindestens 15 Minuten oder so lange, wie `Retry-After` es sagt, und fragt danach höchstens alle 10 Sekunden. Kommt noch ein 429, ist der Host für den Rest des Laufs zu. Verlangt der Server mehr als 30 Minuten, versucht es erst der nächste Lauf.
+
+Antwortet schon die robots.txt mit 429, gilt weiter ADR 0060, Punkt 4: in diesem Lauf nicht. Für die Pflege ändert sich nichts.

@@ -40,6 +40,37 @@ export function resetHttp(c: Clock = realClock): void {
   untilMs = Number.POSITIVE_INFINITY;
   llmsByOrigin.clear();
   exceptionStats.clear();
+  resumed.clear();
+}
+
+/** Hosts, die nach einem HTTP 429 und einer Pause wieder Anfragen bekommen; `isShut` nach dem zweiten (Plan 0098, D5.4) */
+const resumed = new Map<string, { gapMs: number; isShut: boolean }>();
+const resumedAt = (url: string) => resumed.get(hostOf(url) ?? "");
+/** Ab jetzt mindestens `gapMs` zwischen zwei Anfragen an den Host, mit und ohne `www.` zusammen; einmal je Lauf */
+export function resumeHost(url: string, gapMs: number): void {
+  const host = hostOf(url);
+  if (host !== undefined && !resumed.has(host)) resumed.set(host, { gapMs, isShut: false });
+}
+export const isHostShut = (url: string): boolean => resumedAt(url)?.isShut ?? false;
+/** Antwort einer Seite, auch aus dem Browser: Das zweite 429 schließt den Host für den Rest des Laufs */
+export function noteStatus(url: string, status: number): void {
+  const host = resumedAt(url);
+  if (host && status === 429) host.isShut = true;
+}
+function refuseShut(url: string, host: string): void {
+  if (isHostShut(url))
+    throw new RobotsError("HTTP 429, auch nach einer Pause", "voruebergehend", { throttledHost: host });
+}
+
+/**
+ * `Retry-After` in Millisekunden ab `nowMs`: Sekunden oder ein Datum (RFC 9110, 10.2.3); Unlesbares zählt nicht
+ */
+export function retryAfterMs(value: string | null, nowMs: number): number | undefined {
+  const text = value?.trim();
+  if (!text) return undefined;
+  if (/^\d+$/.test(text)) return Number(text) * 1000;
+  const at = /[a-z]{3}/i.test(text) ? Date.parse(text) : Number.NaN;
+  return Number.isNaN(at) ? undefined : Math.max(0, at - nowMs);
 }
 
 /** Zeitpunkt `ms` ab jetzt, auf der Uhr der Abrufe */
@@ -166,11 +197,12 @@ export class RobotsError extends Error {
 
 /**
  * Schlüssel des Taktgebers: der Host ohne Schema, damit auch `http:` → `https:` den Abstand hält (Review, M4). Ein Host,
- * den mehrere Netze nennen, hat mit und ohne `www.` nur einen Platz, denn so zählt ihn auch `sharedHosts`
+ * den mehrere Netze nennen, hat mit und ohne `www.` nur einen Platz, denn so zählt ihn auch `sharedHosts`; ebenso einer
+ * nach einer Pause (`resumeHost`)
  */
 const hostKey = (url: string): string => {
   const bare = hostOf(url);
-  return bare !== undefined && shared.has(bare) ? bare : new URL(url).host;
+  return bare !== undefined && (shared.has(bare) || resumed.has(bare)) ? bare : new URL(url).host;
 };
 
 /** Wartet, bis `p` erledigt ist; bricht `signal` ab, endet das Warten sofort (Arch-Review Minor 5) */
@@ -234,8 +266,11 @@ function hostPacer(c: Clock) {
         throw new RobotsError("HTTP 429 in einem früheren Lauf mit diesem Mitschnitt", "voruebergehend", {
           throttledHost: host,
         });
+      refuseShut(url, host);
       if (own) known.set(host, Math.max(known.get(host) ?? 0, own));
-      const delayMs = own ?? known.get(host);
+      const asked = own ?? known.get(host);
+      const afterPause = resumedAt(url)?.gapMs;
+      const delayMs = afterPause === undefined ? asked : Math.max(afterPause, asked ?? 0);
       if (inSlot.getStore() === host) return timed(host, fn);
       const decide = () =>
         paceDecision({
@@ -264,6 +299,7 @@ function hostPacer(c: Clock) {
         // inzwischen kann eine andere Seite des Hosts gescheitert sein: ohne Warten, ohne Anfrage (ADR 0060, Punkt 3)
         const gone = robots.dead(origin);
         if (gone) throw new RobotsError(gone, "voruebergehend");
+        refuseShut(url, host);
         const st = statOf(host, delayMs);
         const d = decide();
         if ("refuse" in d) {
@@ -503,6 +539,7 @@ async function fetchFollowing(
           ...(sent.method === "POST" ? { method: sent.method, body: sent.body ?? "" } : {}),
         });
         const hop = hopOf(res);
+        noteStatus(at, res.status);
         if (hop.kind === "fertig" && readBody) return { res, hop, bytes: await readBodyOf(res, signal) };
         await res.body?.cancel().catch(() => undefined);
         return { res, hop, bytes: undefined };
@@ -565,7 +602,7 @@ export function refuseServerError(url: string, status: number): void {
 export async function fetchBytes(
   url: string,
   opts: RequestOptions = {},
-): Promise<Omit<FetchedPage, "body"> & { bytes: Uint8Array; redirects: number }> {
+): Promise<Omit<FetchedPage, "body"> & { bytes: Uint8Array; redirects: number; retryAfterMs?: number | undefined }> {
   const retries = opts.retries ?? 2;
   for (let attempt = 0; ; attempt++) {
     try {
@@ -575,7 +612,9 @@ export async function fetchBytes(
         continue;
       }
       if (opts.robots !== false) refuseServerError(finalUrl, status);
-      return { status, finalUrl, contentType: headers.get("content-type") ?? "", redirects, bytes, answerMs };
+      const contentType = headers.get("content-type") ?? "";
+      const pause = status === 429 ? retryAfterMs(headers.get("retry-after"), Date.now()) : undefined;
+      return { status, finalUrl, contentType, redirects, bytes, answerMs, ...(pause ? { retryAfterMs: pause } : {}) };
     } catch (e) {
       const isFinal = e instanceof RedirectError || e instanceof RobotsError || e instanceof LateError;
       if (isFinal || opts.signal?.aborted || attempt >= retries) throw e;
@@ -589,7 +628,7 @@ export const decodeBody = (bytes: Uint8Array, contentType: string): string =>
   decode(bytes, charsetOf(contentType, bytes));
 
 export async function fetchPage(url: string, opts: RequestOptions = {}): Promise<FetchedPage> {
-  const { bytes, redirects: _, ...res } = await fetchBytes(url, opts);
+  const { bytes, redirects: _, retryAfterMs: __, ...res } = await fetchBytes(url, opts);
   return { ...res, body: decode(bytes, opts.charset ?? charsetOf(res.contentType, bytes)) };
 }
 

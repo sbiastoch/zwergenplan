@@ -7,11 +7,14 @@ import {
   fetchJson,
   fetchPage,
   httpTimeIn,
+  isHostShut,
   ROBOTS_EXEMPT_HOSTS,
   RobotsError,
   refuseServerError,
   resetHttp,
   resolvePageUrl,
+  resumeHost,
+  retryAfterMs,
   robotsBlockedKnown,
   robotsCached,
   robotsExceptionStats,
@@ -517,6 +520,43 @@ describe("Crawl-delay: Abstand je Host (Plan 0063, E2, E3)", () => {
     expect(crawlDelayStats()).toEqual([
       { host: "a.example.net", delayS: 60, requests: 3, waitedMs: 120_000, refused: [] },
     ]);
+  });
+
+  it("nach der Pause: 10 s Abstand trotz Crawl-delay 1, mit und ohne www; das zweite 429 schließt (Plan 0098, D5.4)", async () => {
+    const m = manualClock();
+    resetHttp(m.clock);
+    const robots = robotsTxt("User-agent: *\nCrawl-delay: 1\n");
+    const f = timedFetch(m, {
+      "https://a.example.net/robots.txt": robots,
+      "https://www.a.example.net/robots.txt": robots,
+      "https://a.example.net/eins": ok("1"),
+      "https://www.a.example.net/zwei": () => new Response("", { status: 429 }),
+    });
+    const get = (url: string) => drive(m, fetchPage(url, { fetchImpl: f.impl }));
+    resumeHost("https://a.example.net/", 10_000);
+    await get("https://a.example.net/eins");
+    expect(isHostShut("https://a.example.net/")).toBe(false);
+    expect((await get("https://www.a.example.net/zwei")).status).toBe(429);
+    const [one = 0] = f.at("https://a.example.net/eins");
+    expect((f.at("https://www.a.example.net/zwei")[0] ?? 0) - one).toBeGreaterThanOrEqual(10_000);
+    expect(isHostShut("https://a.example.net/")).toBe(true);
+    resumeHost("https://a.example.net/", 10_000);
+    const asked = f.log.length;
+    await expect(get("https://a.example.net/eins")).rejects.toThrow("HTTP 429, auch nach einer Pause");
+    expect(f.log).toHaveLength(asked);
+  });
+
+  it.each([
+    ["120", 120_000],
+    [" 0 ", 0],
+    ["Sat, 02 Jan 2027 12:01:00 GMT", 60_000],
+    ["Sat, 02 Jan 2027 11:00:00 GMT", 0],
+    ["bald", undefined],
+    ["-5", undefined],
+    ["", undefined],
+    [null, undefined],
+  ])("Retry-After %s: %s ms", (value, ms) => {
+    expect(retryAfterMs(value, Date.parse("2027-01-02T12:00:00Z"))).toBe(ms);
   });
 
   it("ein Host, den zwei Netze nennen: doppelter Abstand, auch ohne Crawl-delay; ein anderer bleibt (Plan 0104, E8)", async () => {

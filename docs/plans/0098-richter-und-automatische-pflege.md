@@ -397,6 +397,28 @@ Neues ADR (Aufnahme von Anbietern ohne Mensch; ändert ADR 0033 und ADR 0051, Pu
 
 **Derselbe Kurs bei einem anderen Anbieter (2027-01-01, Plan 0101, Nachtrag 3):** Das Entdecken legt dem Aufnahme-Richter jetzt wie Pflege und Nachtlauf auch Angebote anderer Anbieter mit gleichem Titel und gleichem Beginn vor, selbst wenn deren Ort keine Lage hat. Kam ein solches erst während des Laufs dazu, urteilt er vor der Aufnahme noch einmal (`isAffectedBy`). Ein neuer Anbieter zeigt in der App noch nichts, `previous` und `shown` sind deshalb leer.
 
+### D5.4 – Nach 429 eine Pause (Nachbesserung, 2027-01-02)
+
+**Anlass.** In der Messung an den 58 Adressen kam keine als falsch beurteilte herein. Von den passenden fehlen aber `diakonie-fuerth.de`, `tv-fuerth-1860.de` und `st-karl-nuernberg.de`, im Eval auch `musikschule-fuerth.de`: Sie antworten mitten in der Erkundung mit HTTP 429, obwohl sie keinen Abstand verlangen und wir höchstens eine Anfrage je Sekunde stellen. Der Host gilt dann bis zum Ende des Laufs als beendet (ADR 0063, Punkt 4), und der Beweis holt seine wenigen Terminseiten nicht mehr. Die drei aus Fürth stehen inzwischen im Katalog, aber jeder neue Anbieter mit so einem Server bliebe draußen, denn im nächsten Lauf geschieht dasselbe.
+
+**Regel.** 429 heißt „zu viele Anfragen in kurzer Zeit“ (RFC 6585), `Retry-After` sagt, wann es weitergeht. Das Entdecken wartet deshalb einmal und holt danach nur, was der Beweis braucht.
+
+- **Erkennen:** `fetchBytes` reicht bei 429 `Retry-After` durch (Sekunden oder Datum; Unlesbares zählt nicht). `CrawlFetch` trägt dafür ein eigenes Feld, auch bei 429 im Browser, dort ohne Wert. 429 auf die robots.txt und fünf Fehler hintereinander lösen keine Pause aus (ADR 0060, Punkt 4).
+- **Warten:** Die Erkundung endet sofort wie bisher. Ist die Fund-Seite gelesen, wartet der Kandidat vor dem Bewerten bis 15 Minuten nach dem 429, oder länger, wenn `Retry-After` das sagt. Er gibt seinen Platz unter den Erkundungen frei. Verlangt der Server mehr als 30 Minuten oder blieben danach keine 15 Minuten der Region, wartet niemand, und es gilt der bisherige Weg (Klärfall am Lauf samt Lesefortschritt). Ein Abbruch des Laufs beendet das Warten.
+- **Freigeben:** nur für den Beweis. Für Erkundungen bleibt der Host bis zum Ende des Laufs beendet, sonst löste der nächste Kandidat derselben Website das zweite 429 aus. Zwischen zwei Anfragen liegen dann mindestens 10 s, auch wenn die robots.txt weniger verlangt, mit und ohne `www.` zusammen gezählt.
+- **Ein zweites 429 schließt den Host endgültig,** auch für weitere Terminseiten, Folge- und Kursseiten. Der Kandidat wird ein Klärfall am Lauf und zählt nicht gegen den Anbieter. Warten zwei Kandidaten, öffnet der zweite ihn nicht wieder.
+- Die Pflege ändert sich nicht; ihre Anbieter stehen schon im Katalog.
+
+**Nicht hier:** `vhs-sl-fuerth.de` scheitert an der Notiz über weggelassene Orte (länger als 200 Zeichen). Das löst Plan 0106, E2, samt der Frage, welche Orte „außerhalb“ sind.
+
+**ADR:** Nachtrag zu ADR 0063, Punkt 4: Im Entdecken darf der Beweis nach einer Pause wieder fragen. ADR 0060, Punkt 4 gilt weiter für die robots.txt.
+
+**Tests:** `Retry-After` als Zahl, Datum, Unsinn; 429 in der Erkundung, nach der Pause bewiesen und aufgenommen; andere Kandidaten laufen währenddessen, auch wenn mehr warten, als es Plätze gibt; ein späterer Kandidat des Hosts erkundet ihn nicht; zweites 429 im Beweis: keine weitere Anfrage, `anzahl` 0; Pause zu lang oder zu knapp vor dem Ende der Region; Abbruch; 429 der robots.txt; Abstand mit `Crawl-delay: 1` und mit `www.`.
+
+**Messung:** die vier Websites mit ausgeblendeten Katalogeinträgen (`NUR=… urls-messung.ts`, das nicht committete Skript aus D5.1). Scheitert eine nach der Pause wieder an 429, zählt sie als übersehen. Dann `pnpm verify` und `/arch-review`.
+
+**Review (2027-01-02, plan-reviewer):** ein Blocker, sechs größere, sechs kleinere Punkte. Der Blocker betraf eine kürzere Notiz zu weggelassenen Orten, die Kurse im Gebiet verschluckt hätte; der Teil ist gestrichen. Alle übrigen sind oben eingearbeitet.
+
 ### Review Etappe 3 (2026-12-31) – Verdict: Überarbeiten, eingearbeitet
 
 Übernommen: B1 (Auszug und Reihenfolge um `auto`), M1 bis M9 und alle zehn kleineren Punkte. Abgelehnt: den besseren Namen auf später zu verschieben. Der Richter liest dafür nichts zusätzlich, und ein falscher Name fiele sonst niemandem auf.

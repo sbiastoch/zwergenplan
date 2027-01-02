@@ -26,6 +26,7 @@ import type { FetchPlan } from "../lib/select.ts";
 import type { CrawlFetch } from "../lib/site-crawl.ts";
 import { okOutcome } from "../lib/test-events.ts";
 import { unitExcerpt, unitsOf } from "../lib/units.ts";
+import { realClock } from "./clock.ts";
 import {
   createDiscoverModel,
   type DiscoverDeps,
@@ -38,6 +39,7 @@ import { CatalogError, GateError } from "./discover-git.ts";
 import { type FetchResult, unitInputs } from "./fetch-inputs.ts";
 import { readCatalog, readRaw } from "./files.ts";
 import type { GeoOutcome, GeoResult } from "./geocode.ts";
+import { PAUSE_MS } from "./host-pause.ts";
 import { hostQueue } from "./host-queue.ts";
 import { resetHttp } from "./http.ts";
 import { crawlFetcher } from "./site-crawl.ts";
@@ -129,19 +131,21 @@ const assessOk = (name: string, address = "Kernstraße 3, 90429 Nürnberg") => (
   },
 });
 
-/** Abruf des Ertragsbeweises ohne Netz: jede Programmseite liefert einen Text mit Babybezug */
-const fakeFetchInputs = async (plan: FetchPlan, catalog: readonly Provider[]): Promise<FetchResult> => {
+/** Abruf des Ertragsbeweises ohne Netz: jede Programmseite liefert einen Text mit Babybezug oder scheitert an `failure` */
+const fakeFetchInputs = async (
+  plan: FetchPlan,
+  catalog: readonly Provider[],
+  failure?: string,
+): Promise<FetchResult> => {
   const out: FetchResult = { providers: {}, texts: {}, adapters: {}, inputs: {} };
   for (const p of plan.providers) {
     const owner = catalog.find((c) => c.id === p.id);
     if (owner?.role !== "anbieter") continue;
-    const outcomes: PageOutcome[] = p.pages.map((t) => ({
-      url: t.url,
-      art: "html",
-      ok: true,
-      text: "Krabbelgruppe mittwochs für Babys",
-      ms: 1,
-    }));
+    const outcomes: PageOutcome[] = p.pages.map((t) =>
+      failure === undefined
+        ? { url: t.url, art: "html", ok: true, text: "Krabbelgruppe mittwochs für Babys", ms: 1 }
+        : { url: t.url, art: "html", ok: false, reason: failure, klasse: "voruebergehend", ms: 1 },
+    );
     const pages = outcomes.flatMap((o) => (o.ok ? [{ url: o.url, text: o.text }] : []));
     out.inputs[p.id] = {
       via: p.via,
@@ -250,7 +254,7 @@ function deps(f: Fakes): DiscoverDeps {
     robotsUnreachable: () => undefined,
     geocoder: fakeGeocoder(f.geocode),
     extractor: fakeExtractor(f.empty),
-    fetchInputs: fakeFetchInputs,
+    fetchInputs: (plan, catalog) => fakeFetchInputs(plan, catalog),
     aggregatorCandidates: async () => ({ candidates: [], warnings: [] }),
     sourceFinds: f.sources ?? (async () => ({ finds: [], treffer: 0, hints: [] })),
     freeDays: async () => ({}),
@@ -272,6 +276,7 @@ function deps(f: Fakes): DiscoverDeps {
       outcome: { kind: "ok", verdict: f.judge?.(input) ?? { kind: "aufnehmen", reason: "eigene Gruppe" } },
       calls: [call("provider", input.id)],
     }),
+    pause: { clock: realClock, resume: () => {}, isShut: () => false },
   };
 }
 
@@ -2371,6 +2376,132 @@ describe("Tiefe: Seitenfinder, Ertrag je Seite, zweite Runde, Parallelität (Pla
       });
       expect(proofs).toBe(0);
       expect(stateOf(d).klaerfaelle).toMatchObject([{ anzahl: 0, grund: expect.stringContaining("HTTP 429") }]);
+    });
+
+    describe("Pause nach HTTP 429 (Plan 0098, D5.4)", () => {
+      const OTHER = "https://maeusetreff.example.net/";
+      /** Die Website antwortet nach der Fund-Seite mit 429; `proof` ist die Antwort auf den Beweis */
+      function throttledSite(more: { retryAfterMs?: number; isRobots?: boolean } = {}) {
+        const log: string[] = [];
+        let now = 0;
+        let isShut = false;
+        const wakers: Array<() => void> = [];
+        const pause: DiscoverDeps["pause"] = {
+          clock: {
+            now: () => now,
+            sleep: (ms, signal) =>
+              new Promise((resolve, reject) => {
+                log.push(`wartet ${ms / 60_000}`);
+                signal?.addEventListener("abort", () => reject(signal.reason), { once: true });
+                wakers.push(() => {
+                  now += ms;
+                  resolve();
+                });
+              }),
+          },
+          resume: (url, gapMs) => log.push(`weiter ${url} ${gapMs / 1000}`),
+          isShut: () => isShut,
+        };
+        const crawlFetch: DiscoverDeps["crawlFetch"] = (scope, o) => {
+          const first = crawlVia(async (url) => page(url, linking(`${new URL(url).origin}/kurse`)))(scope, o);
+          return async (url) => {
+            if (url === SITE || !url.startsWith(SITE)) return first(url);
+            log.push(`erkundet ${url}`);
+            const throttled = more.isRobots ? {} : { throttled: { retryAfterMs: more.retryAfterMs } };
+            return { ok: false, url, reason: "HTTP 429", endsHost: true, cost: 1, ...throttled };
+          };
+        };
+        const wake = () => {
+          for (const w of wakers.splice(0)) w();
+        };
+        return { log, pause, crawlFetch, wake, shut: () => (isShut = true) };
+      }
+      const one: Fakes = {
+        search: kandidaten({ name: "Krabbelzwerge", url: SITE }),
+        assess: { [SITE]: assessOk("Krabbelzwerge") },
+      };
+      const until = (test: () => boolean) => vi.waitFor(() => expect(test()).toBe(true));
+
+      it("wartet, holt dann nur den Beweis und nimmt auf; andere Kandidaten laufen währenddessen", async () => {
+        const s = throttledSite();
+        const other = assessOk("Mäusetreff", "Weg 7, 90429 Nürnberg");
+        const programme = [{ url: `${OTHER}kurse`, kind: "html", use: "termine" }];
+        const f: Fakes = {
+          search: kandidaten({ name: "Krabbelzwerge", url: SITE }, { name: "Mäusetreff", url: OTHER }),
+          assess: { ...one.assess, [OTHER]: { ...other, eintrag: { ...other.eintrag, url: OTHER, programme } } },
+        };
+        const proofs: string[] = [];
+        const going = run(tempData(), f, {
+          deps: {
+            ...deps(f),
+            ...s,
+            fetchInputs: async (plan, catalog) => {
+              proofs.push(...plan.providers.map((p) => p.id));
+              return fakeFetchInputs(plan, catalog);
+            },
+          },
+        });
+        await until(() => proofs.length > 0 && s.log.includes(`wartet ${PAUSE_MS / 60_000}`));
+        expect(proofs).not.toContain("krabbelzwerge");
+        s.wake();
+        const r = await going;
+        expect(r.regions[0]?.adopted.map((a) => a.find.url)).toContain(SITE);
+        expect(proofs.at(-1)).toBe("krabbelzwerge");
+        expect(s.log).toEqual([`erkundet ${KURSE}`, "wartet 15", `weiter ${SITE} 10`]);
+      });
+
+      it("ein zweites 429 im Beweis: Klärfall am Lauf, zählt nicht gegen den Anbieter", async () => {
+        const s = throttledSite();
+        const d = tempData();
+        const going = run(d, one, {
+          dryRun: false,
+          deps: {
+            ...deps(one),
+            ...s,
+            fetchInputs: async (plan, catalog) => {
+              s.shut();
+              return fakeFetchInputs(plan, catalog, "HTTP 429");
+            },
+          },
+        });
+        await until(() => s.log.length > 1);
+        s.wake();
+        await going;
+        expect(stateOf(d).klaerfaelle).toMatchObject([{ anzahl: 0, grund: expect.stringContaining("HTTP 429") }]);
+      });
+
+      it.each([
+        ["Retry-After über 30 Minuten", { retryAfterMs: 31 * 60_000 }, 90],
+        ["zu wenig Zeit nach der Pause", {}, 29],
+        ["429 der robots.txt", { isRobots: true }, 90],
+      ])("%s: wartet nicht, Klärfall am Lauf", async (_, more, budgetMin) => {
+        const s = throttledSite(more);
+        const d = tempData();
+        await run(d, one, { dryRun: false, budgetMin, deps: { ...deps(one), ...s } });
+        expect(s.log).toEqual([`erkundet ${KURSE}`]);
+        expect(stateOf(d).klaerfaelle).toMatchObject([
+          { anzahl: 0, grund: "Beweis ohne Abruf: krabbelzwerge.example.net: HTTP 429" },
+        ]);
+      });
+
+      it("bricht der Lauf ab, endet das Warten", async () => {
+        const s = throttledSite();
+        const f: Fakes = {
+          search: kandidaten({ name: "Krabbelzwerge", url: SITE }, { name: "Mäusetreff", url: OTHER }),
+        };
+        const r = await run(tempData(), f, {
+          deps: {
+            ...deps(f),
+            ...s,
+            assess: async (find) => {
+              await until(() => s.log.length > 1);
+              return { output: null, call: call("assess", find.url, "abort"), abort: "limit" };
+            },
+          },
+        });
+        expect(r.abort).toBe("limit");
+        expect(s.log).toEqual([`erkundet ${KURSE}`, "wartet 15"]);
+      });
     });
 
     it("viele Orte beim Geocoder nehmen der nächsten Region keine Zeit und zählen nicht gegen den Kandidaten", async () => {

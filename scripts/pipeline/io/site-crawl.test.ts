@@ -393,14 +393,15 @@ describe("crawlFetcher: Crawl-delay (Plan 0063, E4)", () => {
 
   it.each([
     [403, { isTemporary: true }],
-    [429, { isTemporary: true, endsHost: true }],
+    [429, { isTemporary: true, endsHost: true, throttled: { retryAfterMs: 90_000 } }],
     [503, { isTemporary: true }],
     [404, {}],
   ])("HTTP %i: %o (Plan 0102, E3)", async (status, more) => {
     resetHttp();
     const f = fakeFetch({
       "https://s.de/robots.txt": robots(""),
-      "https://s.de/x": () => new Response("nein", { status, headers: { "content-type": "text/html" } }),
+      "https://s.de/x": () =>
+        new Response("nein", { status, headers: { "content-type": "text/html", "retry-after": "90" } }),
     });
     const p = provider("s", "https://s.de/");
     const deps = { queue: hostQueue(fakeClock()), browser, fetchImpl: f.impl, retries: 0 };
@@ -429,7 +430,8 @@ describe("crawlFetcher: Crawl-delay (Plan 0063, E4)", () => {
     });
     const failed = { ok: false, reason: "HTTP 429", isTemporary: true };
     expect(await one("https://s.de/fremd")).toEqual({ ...failed, url: "https://s.de/fremd", cost: 2 });
-    expect(await one("https://s.de/www")).toEqual({ ...failed, url: "https://s.de/www", cost: 2, endsHost: true });
+    const ended = { ...failed, endsHost: true, throttled: {} };
+    expect(await one("https://s.de/www")).toEqual({ ...ended, url: "https://s.de/www", cost: 2 });
   });
 
   it("HTTP 429 schon auf die robots.txt beendet den Host, am Ziel einer fremden Weiterleitung nur die Seite", async () => {

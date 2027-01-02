@@ -16,6 +16,7 @@ import { realClock } from "./clock.ts";
 import {
   BOT_UA,
   checkPageUrl,
+  noteStatus,
   RobotsError,
   refuseServerError,
   resolvePageUrl,
@@ -258,6 +259,7 @@ export function browserSession(deps: Partial<BrowserDeps> = {}): BrowserSession 
     // Laden bis Inhalt im Platz des Taktgebers: das Dokument ist eine Anfrage an den Host (Plan 0063, E2)
     try {
       const page = await slot(target, async () => load(await context.newPage(), target, limits.timeoutMs), until);
+      noteStatus(target, page.status);
       refuseServerError(target, page.status);
       tape?.keep(page);
       return page;
@@ -281,6 +283,7 @@ export function browserSession(deps: Partial<BrowserDeps> = {}): BrowserSession 
         async () => {
           const page = await context.newPage();
           const loaded = await load(page, target, PAGE_LIMITS.timeoutMs);
+          noteStatus(target, loaded.status);
           refuseServerError(target, loaded.status);
           const live = livePage(page, await watchRequests(context, page, check));
           const html = await live.marked();

@@ -94,13 +94,20 @@ export function crawlFetcher(scope: CrawlScope, deps: CrawlDeps): (url: string) 
       if (why !== undefined) throw new EndedError(why, host);
       return fn();
     });
-  const http = (url: string, finalUrl: string, status: number, cost: number, where = ""): CrawlFetch => ({
+  const http = (
+    url: string,
+    finalUrl: string,
+    status: number,
+    cost: number,
+    { where = "", retryAfterMs }: { where?: string; retryAfterMs?: number | undefined } = {},
+  ): CrawlFetch => ({
     ok: false,
     url,
     reason: `${where}HTTP ${status}`,
     cost,
     ...(status === 403 || status === 429 || status >= 500 ? { isTemporary: true } : {}),
     ...(status === 429 ? endOf(url, finalUrl) : {}),
+    ...(status === 429 && hostOf(url) === hostOf(finalUrl) ? { throttled: { retryAfterMs } } : {}),
   });
   /** Vorprüfung der Adresse (Nachtrag 4, A); ein anderer Fehler (ungültige Adresse) bleibt beim Abruf */
   const precheck = async (url: string): Promise<CrawlFetch | undefined> => {
@@ -143,7 +150,7 @@ export function crawlFetcher(scope: CrawlScope, deps: CrawlDeps): (url: string) 
       const isPdf = decodeBody(res.bytes.subarray(0, 5), "") === "%PDF-";
       const contentType = isPdf ? "application/pdf" : res.contentType;
       const kind = kindOf(contentType, res.finalUrl);
-      if (res.status >= 400 && kind !== "html") return http(url, res.finalUrl, res.status, cost);
+      if (res.status >= 400 && kind !== "html") return http(url, res.finalUrl, res.status, cost, res);
       if (kind === "pdf" || kind === "ical") {
         const text = kind === "pdf" ? await pdfText(res.bytes) : decodeBody(res.bytes, res.contentType);
         return {
@@ -167,7 +174,7 @@ export function crawlFetcher(scope: CrawlScope, deps: CrawlDeps): (url: string) 
         const r: FetchedPage = await queued(res.finalUrl, () =>
           deps.browser.render(res.finalUrl, undefined, deps.untilMs === undefined ? {} : { untilMs: deps.untilMs }),
         );
-        if (r.status >= 400) return http(url, res.finalUrl, r.status, cost, "Browser: ");
+        if (r.status >= 400) return http(url, res.finalUrl, r.status, cost, { where: "Browser: " });
         return {
           ok: true,
           url,
@@ -181,7 +188,7 @@ export function crawlFetcher(scope: CrawlScope, deps: CrawlDeps): (url: string) 
           cost,
         };
       }
-      if (res.status >= 400) return http(url, res.finalUrl, res.status, cost);
+      if (res.status >= 400) return http(url, res.finalUrl, res.status, cost, res);
       if (wall) return { ok: false, url, reason: "Bot-Schutz", cost, isTemporary: true };
       return {
         ok: true,

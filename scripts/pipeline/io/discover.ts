@@ -122,6 +122,7 @@ import {
 } from "./files.ts";
 import { type Geocoder, type GeoResult, knownPlaces, lookUpIn } from "./geocode.ts";
 import type { FreeDaysLoader } from "./holidays.ts";
+import { hostPauses, type PauseDeps } from "./host-pause.ts";
 import { httpTimeIn, setHttpDeadline } from "./http.ts";
 import { callLlm, type Effort, type LlmCall, type LlmOptions } from "./llm.ts";
 import type { JudgeProvider } from "./provider-verdict.ts";
@@ -184,6 +185,8 @@ export interface DiscoverDeps {
   admit: Admit;
   appeal: Appeal;
   judgeProvider: JudgeProvider;
+  /** Warten nach HTTP 429 (Plan 0098, D5.4) */
+  pause: PauseDeps;
 }
 
 export interface DiscoverOptions {
@@ -439,6 +442,7 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
   const modelSlot = slots(Math.max(1, o.concurrency ?? DISCOVER_CONCURRENCY));
   /** beendete Hosts, für alle Kandidaten des Laufs (ADR 0063, Punkt 4) */
   const endedHosts = new Map<string, string>();
+  const pauses = hostPauses(o.deps.pause);
   const regions: RegionReport[] = [];
   const states: DiscoverState[] = [];
   const csvRows: Array<{ region: RegionId; calls: CallRecord[]; adopted: number }> = [];
@@ -696,13 +700,18 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
     };
     const { order: waiting, early: first } = checkOrder(keep);
     for (const f of first) early.add(f);
-    /** Der Host einer Terminseite nimmt in diesem Lauf keine Anfrage mehr an (ADR 0063, Punkt 4) */
+    /** Der Host einer Terminseite nimmt in diesem Lauf keine Anfrage mehr an (ADR 0063, Punkt 4), auch nicht nach einer Pause */
     const endedHostOf = (entry: Anbieter): string | undefined =>
       entry.programme.flatMap((g) => {
         const host = g.use === "termine" ? hostOf(g.url) : undefined;
-        const why = host === undefined ? undefined : endedHosts.get(host);
+        const why = host === undefined || pauses.isOpen(g.url) ? undefined : endedHosts.get(host);
         return why === undefined ? [] : [`${host}: ${why}`];
       })[0];
+    /** Ursache eines gescheiterten Beweises: Wehrte sich der Server auch nach der Pause, liegt es nicht am Kandidaten */
+    const proofCause = (entry: Anbieter): KlaerfallArt =>
+      entry.programme.some((g) => pauses.isShut(g.url)) ? "lauf" : "kandidat";
+    /** erkundet, warten vor dem Bewerten eine Pause ab; belegen keinen Platz unter den Erkundungen */
+    const paused = new Set<Promise<void>>();
     /** nächster Kandidat aus `waiting`; was dahinter liegt, wartet noch auf seine Erkundung */
     let next = 0;
     const check = async (find: Find): Promise<void> => {
@@ -723,9 +732,18 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
       const room = pageRoom();
       const texts = new Set<string>();
       const before = progressOf(state, find.url);
+      const fetchOne = o.deps.crawlFetch(scope, {
+        signal: controller.signal,
+        endedHosts,
+        leftMs: halfMin * 60_000,
+      });
       const crawl = await exploreSite(
         scope,
-        o.deps.crawlFetch(scope, { signal: controller.signal, endedHosts, leftMs: halfMin * 60_000 }),
+        async (url) => {
+          const r = await fetchOne(url);
+          pauses.note(r);
+          return r;
+        },
         {
           isOver: () => room.isFull() || isOver(),
           endedHosts,
@@ -766,8 +784,16 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
       // Vielleicht fehlt gerade die Seite mit den Kursen: Der nächste Lauf liest von hier an weiter
       if (count > 0) unread.set(find, { offen: crawl.open, besucht: visitedAfter(before, crawl.visited) });
       leaveWork(find);
-      await modelSlot(() => judge(find, pages));
+      const wait = pauses.ahead(find.url, (Math.min(regionEnd, o.budgetMin) - elapsedMin()) * 60_000);
+      if (!wait) return modelSlot(() => judge(find, pages));
+      log(`  … ${find.name} (${find.url}): HTTP 429, wartet vor dem Beweis`);
+      paused.add(guarded(find, () => wait(controller.signal).then(() => modelSlot(() => judge(find, pages)))));
     };
+    /** Ein Fehler beendet nur diesen Kandidaten (Plan 0098, D1); nach einem Abbruch sagt er nichts über ihn */
+    const guarded = (find: Find, work: () => Promise<void>): Promise<void> =>
+      work().catch((e: unknown) => {
+        if (!controller.signal.aborted) klaer(find, `Fehler: ${reasonOf(e)}`, "kandidat", "aufnehmen");
+      });
 
     /** 4.–9. für einen erkundeten Kandidaten */
     const judge = async (find: Find, pages: readonly FindPage[]): Promise<void> => {
@@ -895,13 +921,13 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
           calls.push(...proof.calls);
           if (halt(proof)) return;
           if (proof.kind === "nein") {
-            if (proof.technisch) klaer(find, proof.grund, "kandidat", "orte", orte);
+            if (proof.technisch) klaer(find, proof.grund, proofCause(entry), "orte", orte);
             else reject(find, `kein Ertrag nach der zweiten Runde: ${proof.grund}`, "orte", orte);
             return;
           }
         }
         if (proof.kind === "nein") {
-          if (proof.technisch) klaer(find, proof.grund, "kandidat", "orte", orte);
+          if (proof.technisch) klaer(find, proof.grund, proofCause(entry), "orte", orte);
           else reject(find, proof.grund, "orte", orte);
           return;
         }
@@ -1098,15 +1124,11 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
       }
       const find = waiting[next++];
       if (!find) break;
-      const p: Promise<void> = check(find)
-        .catch((e: unknown) => {
-          // Ein Fehler beendet nur diesen Kandidaten (Plan 0098, D1); nach einem Abbruch sagt er nichts über ihn
-          if (!controller.signal.aborted) klaer(find, `Fehler: ${reasonOf(e)}`, "kandidat", "aufnehmen");
-        })
-        .finally(() => running.delete(p));
+      const p: Promise<void> = guarded(find, () => check(find)).finally(() => running.delete(p));
       running.add(p);
     }
     await Promise.all(running);
+    await Promise.all(paused);
     if (fatal) throw fatal.error;
     // nach dem Vorfilter übrig, aber nicht bewertet (Bremse, Zeitbudget, Abbruch): für das Entdecken-Eval
     const handled = new Set(

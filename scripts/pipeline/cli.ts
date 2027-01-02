@@ -249,6 +249,7 @@ import { checkFaelle, createGeocoder, GeocodeFaelle, knownPlaces, recordingKey }
 import { readCurrentTimetable, writeTimetable } from "./io/gtfs.ts";
 import { nightCommits, offersAt, readNights } from "./io/history.ts";
 import { freeDaysIn } from "./io/holidays.ts";
+import { pauseDeps } from "./io/host-pause.ts";
 import { hostQueue } from "./io/host-queue.ts";
 import {
   crawlDelayStats,
@@ -958,6 +959,7 @@ async function discoverCmd() {
       admit: createAdmission(),
       appeal: createAppeal(),
       judgeProvider: createProviderJudge(),
+      pause: pauseDeps,
       // dieselbe Warteschlange je Host wie der Seitenfinder (ADR 0033, Punkt 1; Arch-Review S3, Minor 2)
       fetchInputs: (plan, catalog, day, opts) => fetchInputs(plan, catalog, day, { ...opts, queue }),
       aggregatorCandidates: fetchAggregatorCandidates,
