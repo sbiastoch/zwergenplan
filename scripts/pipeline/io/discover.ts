@@ -128,7 +128,7 @@ import type { JudgeProvider } from "./provider-verdict.ts";
 import { PARALLEL_SITES } from "./site-crawl.ts";
 import { fetchSource } from "./sources.ts";
 
-/** Kandidaten gleichzeitig in Bewerten und Ertragsbeweis (Plan 0050, E4.7), Umgebung `DISCOVER_CONCURRENCY` */
+/** Suchbegriffe gleichzeitig, danach Kandidaten in Bewerten und Ertragsbeweis (Plan 0050, E4.7), Umgebung `DISCOVER_CONCURRENCY` */
 export const DISCOVER_CONCURRENCY = 4;
 
 /** Ergebnis eines Modellschritts des Entdeckens */
@@ -224,7 +224,7 @@ export interface DiscoverOptions {
   eval?: { ids: readonly string[]; alt?: readonly string[]; urteile?: Urteile; keepState?: boolean };
   /** Modell und Effort je Schritt für den Bericht */
   modelle?: string;
-  /** Kandidaten gleichzeitig in Bewerten und Ertragsbeweis (Plan 0050, E4.7); Standard `DISCOVER_CONCURRENCY` */
+  /** Suchbegriffe gleichzeitig, danach Kandidaten in Bewerten und Ertragsbeweis (Plan 0050, E4.7); Standard `DISCOVER_CONCURRENCY` */
   concurrency?: number;
 }
 
@@ -436,7 +436,7 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
     mayAdmit: () => !halted(),
     mayAppeal: () => !halted(),
   };
-  const judging = slots(Math.max(1, o.concurrency ?? DISCOVER_CONCURRENCY));
+  const modelSlot = slots(Math.max(1, o.concurrency ?? DISCOVER_CONCURRENCY));
   /** beendete Hosts, für alle Kandidaten des Laufs (ADR 0063, Punkt 4) */
   const endedHosts = new Map<string, string>();
   const regions: RegionReport[] = [];
@@ -601,7 +601,17 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
       return { finds: [], failed: r.call.result };
     };
     // Parallel gesucht, in der Reihenfolge der Begriffe übernommen: Der Vorfilter behält von Gleichen den ersten Fund
-    const answers = await Promise.all(o.terms.map((term) => judging(() => searchTerm(term))));
+    const answers = await Promise.all(
+      o.terms.map((term) =>
+        modelSlot(() => searchTerm(term)).catch((e: unknown) => {
+          // Auth oder Limit in einer Suche bricht die übrigen ab: nicht gesucht, der Lauf endet geordnet
+          if (controller.signal.aborted) return undefined;
+          // sonst liefen die übrigen weiter, während der Lauf schon gescheitert ist
+          controller.abort();
+          throw e;
+        }),
+      ),
+    );
     for (const [n, answer] of answers.entries()) {
       if (!answer) {
         isSearched = false;
@@ -631,7 +641,7 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
       `${regionName}: ${finds.length} Kandidaten, ${keep.length} nach dem Vorfilter, ${calls.length} Modellaufrufe bisher`,
     );
 
-    // 4.–8. je Kandidat (Plan 0050, E4.7): parallel Erkundung (`PARALLEL_SITES`), Bewerten und Ertragsbeweis (`judging`);
+    // 4.–8. je Kandidat (Plan 0050, E4.7): parallel Erkundung (`PARALLEL_SITES`), Bewerten und Ertragsbeweis (`modelSlot`);
     // seriell (`serial`) Eintrag samt reservierten IDs und Aufnahme. Der Geocoder hat seine eigene Warteschlange (15 s).
     /** IDs der Kandidaten zwischen Eintrag und Aufnahme (E4.3): belegt für alle anderen, frei nach dem Ausgang */
     const pending = new Map<Find, Anbieter>();
@@ -756,7 +766,7 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
       // Vielleicht fehlt gerade die Seite mit den Kursen: Der nächste Lauf liest von hier an weiter
       if (count > 0) unread.set(find, { offen: crawl.open, besucht: visitedAfter(before, crawl.visited) });
       leaveWork(find);
-      await judging(() => judge(find, pages));
+      await modelSlot(() => judge(find, pages));
     };
 
     /** 4.–9. für einen erkundeten Kandidaten */

@@ -1137,6 +1137,44 @@ describe("Monatslauf (Plan 0098, D4)", () => {
     expect(region?.klaerfaelle.map((k) => k.find.quelle)).toEqual(["suche:langsam"]);
   });
 
+  it("Limit mitten in der parallelen Suche: Der Lauf endet geordnet, der Zustand der ersten Region bleibt", async () => {
+    const d = tempData();
+    const base = deps({});
+    const searched: string[] = [];
+    const search: DiscoverDeps["search"] = async (term, region, signal) => {
+      searched.push(`${region} ${term}`);
+      if (region === "fuerth") return base.search(term, region, signal);
+      if (term === "a") return { output: null, call: call("search", `suche:${term}`, "abort"), abort: "limit" };
+      // wie `callLlm`: Ein vom Lauf abgebrochener Aufruf wirft
+      return new Promise((_, fail) => {
+        signal.addEventListener("abort", () => fail(new DOMException("abgebrochen", "AbortError")));
+      });
+    };
+    const r = await run(
+      d,
+      {},
+      {
+        ...live,
+        regions: ["fuerth", "nuernberg"],
+        terms: ["b", "a", "c", "wartet"],
+        concurrency: 3,
+        deps: { ...base, search },
+      },
+    );
+    expect(r.abort).toBe("limit");
+    expect(r.regions.map((x) => x.incomplete ?? false)).toEqual([false, true]);
+    expect(
+      DiscoverState.parse(JSON.parse(readFileSync(join(d.dataDir, "discover/fuerth.json"), "utf8"))).entdeckt,
+    ).toBe(TODAY);
+    expect(readFileSync(join(d.dataDir, "kosten.csv"), "utf8")).toContain(",limit,");
+  });
+
+  it("ein anderer Fehler der Suche wird nicht verschluckt", async () => {
+    const base = deps({});
+    const search = async () => Promise.reject(new Error("kaputt"));
+    await expect(run(tempData(), {}, { terms: ["a", "b"], deps: { ...base, search } })).rejects.toThrow("kaputt");
+  });
+
   it("Notbremse: live endet der Lauf vor der Suche, der Zustand bleibt", async () => {
     const d = tempData();
     const bad = { on: "2026-10-01", ok: false };

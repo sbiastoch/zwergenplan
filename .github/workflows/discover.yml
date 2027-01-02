@@ -468,7 +468,7 @@ jobs:
           [[ -n "$REGION" ]] && args+=(--region "$REGION")
           [[ -n "$TERMS" ]] && args+=(--terms "$TERMS")
           [[ -n "$AUSBLENDEN" ]] && args+=(--ausblenden "$AUSBLENDEN")
-          # Eval: Nürnberg und Fürth, Opus high, soweit model/effort nichts anderes sagen (Plan 0050, E7)
+          # Eval: Nürnberg und Fürth, Opus (Suche und Bewerten high, Ertragsbeweis low), soweit model/effort nichts anderes sagen (Plan 0050, E7)
           [[ "$EVAL" == true ]] && args+=(--eval)
           [[ -n "$MODEL" ]] && args+=(--model "$MODEL")
           [[ -n "$EFFORT" ]] && args+=(--effort "$EFFORT")
