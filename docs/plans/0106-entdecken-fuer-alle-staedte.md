@@ -2,7 +2,9 @@
 
 Status: freigegeben
 
-Freigabe durch den Nutzer am 2027-01-01, mit allen vier Stufen. Beginn, sobald die laufenden Arbeiten aus Plan 0101 und 0104 abgeschlossen sind und Plan 0098, Etappe 3 auf `main` ist.
+Freigabe durch den Nutzer am 2027-01-01, mit allen vier Stufen. Umsetzen soll ihn auf seinen Wunsch (2027-01-02) eine eigene Session, auf dem Branch `claude/plan-0106-entdecken`. Nur sie bearbeitet seither diesen Plan.
+
+Code und Läufe für `vgn` beginnen, sobald Plan 0098, Etappe 3 auf `main` ist, seine Messungen durch sind und die Pflege für `vgn` aus Plan 0101 und 0104 fertig ist. Zuerst kommt dann der zweite Trockenlauf für Fürth (Plan 0101, Nachtrag 2), noch ohne Code aus diesem Plan. Was der Abgleich mit dem Code ergab, steht unter „Abgleich mit dem Code“ und geht dem Text davor vor.
 
 ## Auftrag
 
@@ -184,6 +186,39 @@ Welche der 21 das heutige System ohne diesen Plan findet, steht in Plan 0101, Na
 - **Neu, falsche Dublette:** `vhs-zirndorf` galt als Dublette von `ev-zirndorf-st-rochus`. `similarName` vergleicht Buchstaben, und in „vhs Zirndorf“ und „Ev. St. Rochus Zirndorf“ stellt der Ortsname die meisten.
 
 Das vierte Problem zeigen die Aufnahmen: **Sechs der 17 zusätzlichen stehen schon im Katalog,** nur unter anderem Namen (vhs Fürth, St. Lorenz Oberasbach, Veitsbronn, St. Michael, Heilig Geist, St. Johannis Burgfarrnbach). Bei vieren ist sogar der Host derselbe. Scharf gestellt stünden ihre Kurse doppelt in der App. Beides entscheidet künftig der Anbieter-Richter (Plan 0098, D2): Er bekommt Anbieter mit gleichem Host oder einem Ort in der Nähe vorgelegt, und der Code verwirft nach dem Namen allein nichts mehr. Die sieben Fälle gehören in seine Messung und in den Nachweis von Stufe 1. Solange er fehlt, läuft das Entdecken für Fürth nicht scharf.
+
+## Abgleich mit dem Code (2027-01-02)
+
+Die letzte Fassung hatte nach drei Reviews niemand mehr unabhängig gelesen. Verglichen ist sie mit `main` (`2dc4499f`) und dem Branch von Plan 0098, Etappe 3 (`44e9386d`), der noch nicht auf `main` ist. Nach dessen Merge wird der Abschnitt noch einmal geprüft. Befund und Ziele bleiben.
+
+**Schon gelöst durch Plan 0098:**
+
+- **Falsche Dublette:** Nach dem Namen allein verwirft der Code nichts mehr. Die sieben Fälle aus Fürth gehören zur Messung D5.
+- **Ausgangswert:** Der zweite Trockenlauf läuft mit beiden Richtern, mit paralleler Suche und ohne Frankenkids (Plan 0108). Er ist deshalb der Ausgangswert für diesen Plan, aber kein Wiederholungslauf des ersten.
+
+**Muss vor Stufe 3 gelöst sein:**
+
+- **A1, ein Trockenlauf setzt nichts fort.** Mit `--dry-run` landet kein Zustand in `data/`, der nächste beginnt also von vorn. „Ein Testlauf der Liste prüft sie ganz“ setzt voraus, dass alle Träger in einen Lauf passen. Das ist unwahrscheinlich: Der erste Trockenlauf brauchte für 119 Kandidaten in Fürth 208 Minuten, das Zeitbudget sind 240. *Vorschlag:* `lauf=traeger` nimmt im Modus `trocken` eine Eingabe `stand=<Lauf-ID>` und liest `traeger` aus dem Artefakt dieses Laufs, nach dem Muster von `nightly.yml`. Ein Testlauf ist dann eine Kette, bis nichts mehr `offen` ist.
+- **A2, der Geocoder ist der Engpass.** Seit ADR 0068 liegen bei vier Netzen 60 statt 15 Sekunden zwischen zwei Anfragen. Im ersten Trockenlauf summierte sich das bei 164 Anfragen auf 154 Minuten Wartezeit. Die Messung in Stufe 3 nennt deshalb neben Minuten und Modellaufrufen auch die Anfragen an den Geocoder. Ob Koordinaten aus OSM Anfragen sparen können, entscheidet sich dort. Der Sitz bleibt als Ersatz für den Veranstaltungsort verboten (E2).
+- **A3, Dauer:** Die Zahlen unter „Risiken“ (47, 67, 109 Minuten) stammen aus der Zeit vor Plan 0102. Seither liest der Lauf ganze Websites. Zuletzt waren es 208 Minuten für Fürth allein und 220 für Nürnberg mit Fürth.
+- **A4, Größenbudget:** Reißt es, macht `withoutAdopted` (`lib/discover-month.ts`) aus den verworfenen Aufnahmen Klärfälle und gibt frei, was ihretwegen als Dublette ruhte. Beides muss bei Trägern `offen` im Feld `traeger` ergeben.
+
+**Ergänzungen zu Stufe 1 und 2:**
+
+- **A5, Name des Laufs:** `run-name` erkennt den Monatslauf nur am Cron von `vgn`. Jeder weitere Cron hieße „Pflege (Zeitplan)“, und die Sperre des Evals hielte ihn für die Pflege. Die neuen Zeilen gehören dort und im Test dazu.
+- **A6, `netz` und `region`:** `netz` hat die Vorgabe `vgn`. Fällt die heutige Abweisung weg, widerspräche sie jeder Region eines anderen Netzes. Ist `region` gesetzt, bestimmt sie das Netz; ein anderes ausdrücklich gewähltes `netz` wird abgewiesen.
+- **A7, Reihenfolge:** `checkOrder` (`lib/klaerfall.ts`) stellt höchstens 20 Klärfälle vor die neuen Funde. `wiedervorlage` und Import kommen gleich danach, vor den Funden der Suche. Ihre Kandidaten zählen nicht als Klärfälle.
+- **A8, Hinweis zu Orten:** Er nennt außer den Orten des Eintrags auch Städte, die `missingTowns` nur im Text der Seite fand. Für sie gibt es keinen Treffer des Geocoders, `territoryStatus` allein genügt also nicht. Ob sie zum Gebiet gehören, sagt `lib/our-area.ts`, das auch Roßtal kennt.
+- **A9, Import:** Als passend beurteilt und mit ihrem Host nicht im Katalog sind heute 23 Adressen in `evals/discover-urteile.json`. Einige gehören zu Anbietern, die unter einem anderen Host schon drinstehen. Das sortieren Vorfilter und Anbieter-Richter aus. „Der erste scharfe Lauf“ braucht kein Merkmal: Wer entschieden ist, steht danach im Katalog, unter `zurueckgestellt` oder `klaerfaelle`.
+- **A10, `entdeckt` für `vgn`:** Den Cron für `vgn` schaltet Plan 0098 ein und trägt den Tag dieses Commits ein. Geschieht das im Januar, sucht der erste Monatslauf dort erst im Februar. Stufe 2 trägt deshalb nur bei `vrr`, `oldenburg` und `potsdam` den Vormonat ein. Ob `vgn` vorher einen scharfen Start von Hand bekommt, richtet sich nach dem Ergebnis von D5.
+- **A11, Dateien:** In Stufe 1 fehlen `lib/klaerfall.ts`, `lib/discover-month.ts` und `scripts/lib/discover-workflow.test.ts`.
+
+**Bestätigt:**
+
+- Die Lücke „Seite ohne Inhalt“ (E2) besteht weiter. Im ersten Trockenlauf wurde deshalb `hebammen-fuerth.de` verworfen: Die Kursseiten zeigten nur ihr Menü.
+- Gleichnamige Träger sind ein echtes Risiko: Als „TV Fürth“ kam der Verein aus Fürth im Odenwald. Name allein genügt also nicht, Gemeinde oder Stadtteil in E3 muss auch zur Postleitzahl passen.
+
+Vor Stufe 3 liest ein unabhängiger Reviewer diesen Abschnitt und E3 noch einmal.
 
 ## Review, Runde 1 (2027-01-01) – Verdict: Überarbeiten
 
