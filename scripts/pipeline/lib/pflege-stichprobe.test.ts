@@ -415,6 +415,7 @@ describe("scoreZiel1: wiedergefunden oder Ursache", () => {
         gezogen("abruf", "https://abruf.example/kurse"),
         gezogen("ohne-beweis", "https://ob.example/kurse"),
         gezogen("kaputt", "https://kaputt.example/kurse"),
+        gezogen("reihe", "https://reihe.example/treff-2026-11-13/"),
       ],
     };
     const redirected = { ...seite(zu, true, "5 künftige Daten"), finalUrl: ziel };
@@ -434,6 +435,18 @@ describe("scoreZiel1: wiedergefunden oder Ursache", () => {
           // Kandidat, aber kein Beweis (Zeitbudget davor)
           row("ohne-beweis", { seiten: [seite("https://ob.example/kurse", true, "3 künftige Daten")] }),
           row("kaputt", { fetches: 0, startAbrufe: 0, fehler: "DNS-Fehler" }),
+          // ein anderer Termin derselben Reihe entschied (Plan 0101, Nachtrag 6)
+          row("reihe", {
+            seiten: [seite("https://reihe.example/treff-2026-11-13/", true, "3 künftige Daten")],
+            kandidaten: [{ url: "https://reihe.example/treff-2026-11-06/", ergebnis: "deckungsgleich" }],
+            mitEntschieden: [
+              {
+                url: "https://reihe.example/treff-2026-11-13/",
+                grund: "geprueft",
+                durch: "https://reihe.example/treff-2026-11-06/",
+              },
+            ],
+          }),
         ],
       },
       [],
@@ -445,6 +458,7 @@ describe("scoreZiel1: wiedergefunden oder Ursache", () => {
       abruf: "Abruf: HTTP 404",
       "ohne-beweis": "Beweis nicht gelaufen",
       kaputt: "Erkundung: DNS-Fehler",
+      reihe: "Beweis: deckungsgleich (über https://reihe.example/treff-2026-11-06/)",
     });
   });
 

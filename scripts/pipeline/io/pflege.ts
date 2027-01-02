@@ -30,6 +30,7 @@ import {
   type AnhaengenFile,
   careOrder,
   comparisonRaws,
+  decidingPage,
   durableUnitIds,
   explorationAfter,
   hasLessUnread,
@@ -38,6 +39,7 @@ import {
   type Judged,
   listPages,
   markVerworfen,
+  nextDateFirst,
   nextState,
   openExploration,
   outcomeOf,
@@ -46,8 +48,12 @@ import {
   programmeCommitMessage,
   type ReportCandidate,
   type ReportRow,
+  readCourses,
   rejectedUrls,
+  type SettledElsewhere,
+  type SharedOffer,
   seiteKey,
+  sharedOffer,
   simulateNight,
   standOf,
   unreadOf,
@@ -66,13 +72,16 @@ import {
   candidatesOf,
   classifyPages,
   costOf,
+  courseAt,
   exploreSite,
   kindOf,
+  neverCandidate,
   pageSignals,
 } from "../lib/site-crawl.ts";
 import { type CrawlScope, crawlScope, isBesideProfile, startsOf, umbrellaHosts } from "../lib/site-scope.ts";
 import { slots } from "../lib/slots.ts";
 import { PART_MAX_CHARS, splitInput } from "../lib/split.ts";
+import { groupBy } from "../lib/stable-ids.ts";
 import { pageOfUnit, unitIdOf } from "../lib/units.ts";
 import { canonicalUrl, hostOf, normalizeUrl } from "../lib/url.ts";
 import { dueEvents, isAppendPaused } from "../lib/verdicts.ts";
@@ -235,15 +244,23 @@ interface Visit {
   parked: readonly string[];
   skip: (url: string) => boolean;
   resting: ReadonlySet<string>;
+  /** ruhen, weil eine andere Seite mit demselben Kurs geprüft ist */
+  related: ReadonlySet<string>;
+  /** die geprüften Seiten eines Kurses, die noch ruhen */
+  restingWith: (offer: SharedOffer) => readonly Seite[];
+  /** Adressen zu Kursen, die der Nachtlauf schon unter einer anderen liest (`courseAt`) */
+  readElsewhere: readonly string[];
   stand: string;
   beilagen: () => Promise<Map<number, PageOutcome>>;
   ersatzFuer: string[];
   kandidaten: ReportCandidate[];
   /** bewiesene Seiten, die an den Katalog kommen */
   mine: Array<{ proof: Proof; cand: ReportCandidate }>;
-  checked: Array<{ seite: Seite; cand: ReportCandidate; against: readonly string[] }>;
+  checked: Array<{ seite: Seite; cand: ReportCandidate; against: readonly string[]; offer: SharedOffer | undefined }>;
   /** Kandidaten mit Ergebnis, auch `fehler` (`seiteKey`) */
   proven: Set<string>;
+  /** Angebote (`sharedOffer`), deren Seite erst beim Anhängen scheiterte: Die übrigen Seiten sind wieder offen */
+  reopened: Set<string>;
 }
 
 /**
@@ -315,23 +332,37 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
       `Notbremse: Zu viele angehängte Angebote wurden zurückgenommen, ${o.live ? "dieser Lauf hängt nichts an" : "live hinge dieser Lauf nichts an"}`,
     );
 
+  const offerOf = (url: string) => sharedOffer(url, o.today);
+
   const explore = async (provider: Anbieter): Promise<Visit | undefined> => {
     const { id } = provider;
     const stand = standOf(provider, o.raws[id], o.today);
     const isDurable = (durable.get(id)?.length ?? 0) > 0;
-    const prior = new Map(
-      (o.states[provider.region]?.seiten ?? []).filter((s) => s.anbieter === id).map((s) => [seiteKey(s.url), s]),
-    );
+    const checked = (o.states[provider.region]?.seiten ?? []).filter((s) => s.anbieter === id);
+    const prior = new Map(checked.map((s) => [seiteKey(s.url), s]));
+    const byOffer = groupBy(checked, (s) => offerOf(s.url)?.key);
     const resting = new Set<string>();
+    const related = new Set<string>();
+    const rest = { stand, durable: isDurable, today: o.today, since: o.stage?.since };
+    // die Termine einer Reihe nicht: Davon prüft jeder Termin der Pflege einen anderen Tag, und ein vergangener kann der
+    // Beginn eines laufenden Kurses sein
+    const restingWith = (offer: SharedOffer) =>
+      offer.kind !== "kurs" || o.ignoreRest ? [] : (byOffer.get(offer.key) ?? []).filter((s) => inRest(s, rest));
     const skip = (url: string) => {
       if (rejected(url)) return true;
-      const rest = { stand, durable: isDurable, today: o.today, since: o.stage?.since };
-      if (o.ignoreRest || !inRest(prior.get(seiteKey(url)), rest)) return false;
-      resting.add(url);
+      if (o.ignoreRest) return false;
+      if (inRest(prior.get(seiteKey(url)), rest)) {
+        resting.add(url);
+        return true;
+      }
+      const offer = offerOf(url);
+      if (!offer || !decidingPage(offer.kind, restingWith(offer))) return false;
+      related.add(url);
       return true;
     };
     const readPages = Object.values(o.raws[id]?.units ?? {}).flatMap((u) => readDetails(u.read?.details ?? {}));
-    const scope = crawlScope(provider, catalog, umbrellas, readPages);
+    const courses = readCourses(provider, o.raws[id], durable.get(id));
+    const scope = crawlScope(provider, catalog, umbrellas, readPages, courses);
     const resume = before.get(id);
     /** Seiten, die ein Beweis noch braucht: Kandidaten und bekannte Seiten, gegen die er vergleicht */
     const kept = new Set<string>();
@@ -363,11 +394,16 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
         .flatMap((p) => [p.url, ...(p.result.ok ? [p.result.finalUrl] : [])])
         .map(seiteKey),
     );
-    // neben dem Profil auf einer Plattform holt `exploreSite` nichts; ohne den Filter blieben sie für immer offen
-    const old = (resume ? waitingOf(resume) : []).filter(
-      (url) => !settled.has(seiteKey(url)) && !isBesideProfile(url, scope),
+    // neben dem Profil auf einer Plattform holt `exploreSite` nichts; ohne den Filter blieben sie für immer offen. Auch
+    // was seither im Katalog steht oder der Nachtlauf als Kurs liest, ist entschieden
+    const pending = resume ? waitingOf(resume) : [];
+    const old = pending.filter(
+      (url) => !settled.has(seiteKey(url)) && !isBesideProfile(url, scope) && !neverCandidate(url, scope),
     );
-    const waiting = old.filter((url) => !skip(url));
+    const waiting = nextDateFirst(
+      old.filter((url) => !skip(url)),
+      offerOf,
+    );
     pagesOf.set(
       id,
       crawl.pages.map((p, i) => pageRow(p, verdicts[i])),
@@ -386,12 +422,15 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
       scope,
       crawl,
       before: resume,
-      candidates,
+      candidates: nextDateFirst(candidates, (c) => offerOf(c.url)),
       waiting,
       fetched: new Map(),
       parked: old.filter((url) => resting.has(url) && prior.get(seiteKey(url))?.ergebnis === "fehler"),
       skip,
       resting,
+      related,
+      restingWith,
+      readElsewhere: [...crawl.aliases, ...pending.filter((url) => courseAt(url, scope))],
       stand,
       beilagen: beilagenOf(o, provider),
       ersatzFuer: (durable.get(id) ?? []).map((u) => u.replace(/^seite:/, "")),
@@ -411,10 +450,23 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
       mine: [],
       checked: [],
       proven: new Set(),
+      reopened: new Set(),
     };
   };
 
-  const isUnproven = (v: Visit, url: string) => !v.proven.has(seiteKey(url)) && !added.has(seiteKey(url));
+  /** Welche andere Seite mit demselben Angebot entschied schon? Eine frühere Etappe zählt mit */
+  const deciderOf = (v: Visit, url: string) => {
+    const offer = offerOf(url);
+    return (
+      offer &&
+      decidingPage(offer.kind, [
+        ...v.restingWith(offer),
+        ...v.checked.flatMap((c) => (c.offer?.key === offer.key ? [c.seite] : [])),
+      ])
+    );
+  };
+  const isProven = (v: Visit, url: string) => v.proven.has(seiteKey(url)) || added.has(seiteKey(url));
+  const isUnproven = (v: Visit, url: string) => !isProven(v, url) && !deciderOf(v, url);
 
   const proveOne = async (v: Visit, cand: Candidate, crawl: CrawlResult, n: number): Promise<void> => {
     // inzwischen bei einem anderen Anbieter derselben Website bewiesen, oder ein Link davor leitete schon hierher
@@ -474,7 +526,14 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
       ...(proof.urteile ? { urteile: proof.urteile } : {}),
     };
     v.kandidaten.push(reported);
-    v.checked.push({ seite, cand: reported, against: proof.against ?? [] });
+    const offer = offerOf(cand.url);
+    v.checked.push({
+      seite,
+      cand: reported,
+      against: proof.against ?? [],
+      // zwei Durchgänge eines Kurses sind zwei Angebote
+      offer: offer?.kind !== "kurs" && proof.isCourse ? undefined : offer,
+    });
     if (proof.ergebnis === "anhaengen" && proof.raw) {
       v.mine.push({ proof, cand: reported });
       catalog = catalog.map((p) => (p.id === v.id ? withCandidate(provider, proof.page) : p));
@@ -540,6 +599,7 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
     try {
       v.late = await exploreSite({ ...v.scope, starts: [] }, take, {
         isOver: () => isPast(1),
+        isSettled: (url) => !isUnproven(v, url),
         endedHosts,
         working: new Map(v.crawl.pages.flatMap((p) => (p.result.ok ? [[hostOf(p.url) ?? "", p.url] as const] : []))),
         // in der Reihenfolge, in der sie gefunden wurden
@@ -585,11 +645,15 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
           (COMPARED.has(ergebnis) && groups.get(w.id) === group) ||
           (ergebnis !== "anhaengen" && c.against.includes(v.id));
         if (!isCompared && !back.has(c.cand)) continue;
+        const isDecider = c.offer && decidingPage(c.offer.kind, [c.seite]);
         c.seite.ergebnis = "fehler";
         c.seite.grund = grund.slice(0, 300);
         c.cand.ergebnis = "fehler";
         c.cand.grund = grund;
-        if (!isLate) continue;
+        if (!isLate) {
+          if (c.offer && isDecider) w.reopened.add(c.offer.key);
+          continue;
+        }
         const key = seiteKey(c.seite.url);
         added.delete(key);
         w.proven.delete(key);
@@ -662,8 +726,9 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
     // was heute nicht kam, steht hinten: Sonst hielte es beim nächsten Mal wieder die übrigen auf
     const missed = new Set(v.late?.pages.flatMap((p) => (p.result.ok ? [] : [p.url])));
     const late = new Set(v.late?.visited);
-    // wer nur vorübergehend nicht kam, bleibt offen, verlangt aber keine nächste Etappe
-    isShort ||= fresh.length > 0 || v.waiting.some(isCut) || v.late?.isShort === true;
+    const cut = [...fresh, ...v.waiting.filter(isCut)].filter((url) => !v.reopened.has(offerOf(url)?.key ?? ""));
+    // wer nur vorübergehend nicht kam, bleibt offen, verlangt aber keine nächste Etappe, ebenso wenig die wieder offenen
+    isShort ||= cut.length > 0 || v.late?.isShort === true;
     const rest = explorationAfter({
       before: v.before,
       anbieter: id,
@@ -680,11 +745,24 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
     // `besucht` ist leer, wenn die Website in diesem Termin von vorn beginnt: Dann wird die Liste erst einmal länger
     isAhead ||=
       (v.before?.besucht ? hasLessUnread(v.before, rest) : v.crawl.visited.length > 0) ||
-      fresh.length > 0 ||
-      v.waiting.some(isCut) ||
+      cut.length > 0 ||
       v.checked.some((c) => c.seite.ergebnis !== "fehler") ||
       [...v.fetched.values()].some((cand) => cand === undefined);
     const ended = [...new Set([...v.crawl.ended, ...(v.late?.ended ?? [])])];
+    // ein Wartender kann auf eine Seite weiterleiten, über die eine andere schon entschied
+    const targetOf = (url: string) => v.fetched.get(url) ?? url;
+    const decided = [...v.waiting, ...v.candidates.map((c) => c.url)].filter(
+      (url) => !isProven(v, targetOf(url)) && deciderOf(v, targetOf(url)),
+    );
+    const settledBy = (url: string, grund: SettledElsewhere["grund"]): [string, SettledElsewhere] => {
+      const durch = deciderOf(v, targetOf(url))?.url;
+      return [seiteKey(url), { url, grund, ...(durch ? { durch } : {}) }];
+    };
+    const settled = new Map<string, SettledElsewhere>([
+      ...v.readElsewhere.map((url) => [seiteKey(url), { url, grund: "nachtlauf" }] as const),
+      ...[...v.related].map((url) => settledBy(url, "ruhe")),
+      ...decided.map((url) => settledBy(url, "geprueft")),
+    ]);
     rows.push({
       id,
       fetches: v.crawl.fetches + (v.late?.fetches ?? 0),
@@ -692,6 +770,7 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
       gesperrt: [...v.crawl.gesperrt, ...(v.late?.gesperrt ?? [])],
       ...(rest ? { offen: rest.offen.length } : {}),
       ...(ended.length > 0 ? { beendet: ended } : {}),
+      ...(settled.size > 0 ? { mitEntschieden: [...settled.values()] } : {}),
       kandidaten: v.kandidaten,
       ...(v.ersatzFuer.length > 0 ? { ersatzFuer: v.ersatzFuer } : {}),
     });
@@ -787,6 +866,7 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
       gesperrt: [...row.gesperrt],
       ...(row.offen ? { offen: row.offen } : {}),
       ...(row.beendet ? { beendet: [...row.beendet] } : {}),
+      ...(row.mitEntschieden ? { mitEntschieden: [...row.mitEntschieden] } : {}),
       ...(row.fehler ? { fehler: row.fehler } : {}),
       kandidaten: row.kandidaten.map((k) => ({
         url: k.url,
@@ -843,11 +923,20 @@ const pageRow = (
   ...(p.naehe === undefined ? {} : { naehe: p.naehe }),
 });
 
-/** Seiten, auf denen die Kandidaten verlinkt waren, auch die ruhenden */
+/** Seiten, auf denen die Kandidaten verlinkt waren, auch die ruhenden und schon gelesene Kurse */
 function overviewsOf(v: Visit): string[] {
-  const urls = new Set([...v.candidates.map((c) => c.url), ...v.resting]);
+  const urls = new Set([...v.candidates.map((c) => c.url), ...v.resting, ...v.related]);
   return [
-    ...new Set(v.crawl.pages.flatMap((p) => (p.result.ok && p.from && urls.has(p.result.finalUrl) ? [p.from] : []))),
+    ...new Set(
+      v.crawl.pages.flatMap((p) =>
+        p.result.ok
+          ? [
+              ...(p.from && urls.has(p.result.finalUrl) ? [p.from] : []),
+              ...(p.hasKnownCourse ? [p.result.finalUrl] : []),
+            ]
+          : [],
+      ),
+    ),
   ];
 }
 
@@ -929,6 +1018,8 @@ interface Proof {
   urteile?: Judged[];
   /** Anbieter, deren Anhang aus diesem Lauf der Richter als gleichen Kurs sah */
   against?: string[];
+  /** Auf der Seite steht ein Kurs: Ihr Tag ist dann der Beginn eines Durchgangs und kein Termin einer Reihe */
+  isCourse?: boolean;
 }
 
 /**
@@ -966,9 +1057,11 @@ async function prove(
     use: "termine",
     auto: o.today,
   };
+  let isCourse = false;
   const done = (ergebnis: PflegeErgebnis, grund?: string, more: Partial<Proof> = {}): Proof => ({
     page,
     ergebnis,
+    isCourse,
     ...(grund ? { grund } : {}),
     neu: [],
     hinweise: [],
@@ -1040,6 +1133,7 @@ async function prove(
       calls: r.calls,
       hinweise,
     });
+  isCourse = state.events.some((e) => e.format === "kurs");
   const neighbors = neighborIds(provider, c.catalog);
   /** Der Bestand mit dieser Einheit, wie ihn die nächste Nacht baut; ohne `auto` zeigt er alles Gelesene */
   const nightWith = (candidate: Anbieter["programme"][number], unitState: UnitState) =>

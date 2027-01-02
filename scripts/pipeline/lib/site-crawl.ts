@@ -19,7 +19,7 @@ import {
   umbrellaHosts,
 } from "./site-scope.ts";
 import { textDates } from "./text-dates.ts";
-import { hostOf, normalizeUrl, parseUrl, sameSite, withoutSort } from "./url.ts";
+import { courseKey, hostOf, normalizeUrl, parseUrl, sameSite, withoutSort } from "./url.ts";
 
 /** Adresse, die noch offen ist, mit ihrem Rang in der Warteschlange */
 interface OpenPage {
@@ -31,6 +31,8 @@ interface OpenPage {
 export interface CrawlRules {
   /** Zeit vorbei: Was noch in der Warteschlange steht, kommt nach `open` (Plan 0102, E3) */
   isOver?: () => boolean;
+  /** Ist die Seite inzwischen erledigt? Dann wird sie weder geholt noch bleibt sie offen; gilt nicht für Startseiten */
+  isSettled?: (url: string) => boolean;
   /** Was von einer Seite nach dem Lesen bleibt; sonst wüchse der Speicher mit der Website. Standard alles */
   keeps?: (result: Extract<CrawlFetch, { ok: true }>) => { html: boolean; links: boolean };
   /** Hosts, die keine Anfrage mehr bekommen, mit Grund; je Lauf eine Liste, denn mehrere Anbieter teilen sich Hosts */
@@ -107,14 +109,30 @@ export function neverVisit(url: string, label = ""): boolean {
  */
 const NOT_PROGRAMME = /(^|[_\-.])(gottesdienste?|kontakt|anfahrt)([_\-.]|$)/i;
 
-/** Nie Kandidat (E1): Sammelkalender, Seiten des Katalogs (`known`), Einzeltermin-`.ics`, Gottesdienst/Kontakt/Anfahrt */
+/**
+ * Buchungssysteme führen einen Kurs in jeder Rubrik, in der Suche und je Blätterseite unter eigener Adresse (Plan 0101,
+ * Nachtrag 6). „kurs“: die Seite eines Kurses, den der Nachtlauf unter anderer Adresse liest und die App zeigt. Zeigt sie
+ * ihn nicht, prüft ihn die Pflege, sonst wäre ein Lesefehler endgültig. „ansicht“: die Liste ab einem gelesenen Kurs
+ * (`…/kategorie/495?knr=271-1142&browse=forward`); ein neuer Kurs darauf hat seine eigene Seite
+ */
+export function courseAt(url: string, { courses, known }: CrawlScope): "kurs" | "ansicht" | undefined {
+  if (courses.size === 0 || known.has(normalizeUrl(url) ?? url)) return undefined;
+  if (courses.get(courseKey(url) ?? "")) return "kurs";
+  const numbers = [...(parseUrl(url)?.searchParams.values() ?? [])];
+  return numbers.some((n) => courses.has(`${hostOf(url)} ${n.toLowerCase()}`)) ? "ansicht" : undefined;
+}
+
+/**
+ * Nie Kandidat (E1): Sammelkalender, Seiten des Katalogs (`known`), ein schon gelesener Kurs unter anderer Adresse
+ * (`courseAt`), Einzeltermin-`.ics`, Gottesdienst/Kontakt/Anfahrt
+ */
 export function neverCandidate(url: string, scope: CrawlScope): boolean {
   const n = normalizeUrl(url);
   const h = hostOf(url);
   if (!n || !h) return true;
   if (AGGREGATOR_HOSTS.some((a) => h === a || h.endsWith(`.${a}`))) return true;
   if (scope.aggregatorPrefixes.some((p) => n.startsWith(p))) return true;
-  if (scope.known.has(n)) return true;
+  if (scope.known.has(n) || courseAt(url, scope)) return true;
   const path = parseUrl(url)?.pathname ?? "";
   if (NOT_PROGRAMME.test(path.split("/").filter(Boolean).at(-1) ?? "")) return true;
   return /\.ics$/i.test(path) && SINGLE_ICS.test(`${path}${parseUrl(url)?.search ?? ""}`);
@@ -412,6 +430,8 @@ export interface CrawlPage {
   /** Score in der Warteschlange und der Anteil der Nähe daran (Nachtrag 4, `lauf.json`); fehlt bei Start- und Kontaktseiten */
   score?: number;
   naehe?: number;
+  /** verlinkt einen schon gelesenen Kurs unter anderer Adresse (`courseAt`): eine Übersicht, obwohl ihm niemand folgt */
+  hasKnownCourse?: true;
 }
 
 export interface CrawlResult {
@@ -432,6 +452,8 @@ export interface CrawlResult {
   silent: string[];
   /** normalisierte URLs aller besuchten Seiten */
   visited: string[];
+  /** Adressen, die zu einem schon gelesenen Kurs führen (`courseAt`) und deshalb nicht geholt wurden */
+  aliases: string[];
 }
 
 interface Queued {
@@ -515,6 +537,8 @@ export async function exploreSite(
   const see = siteMemory();
   const visited = new Set<string>();
   const queue = new Map<string, Queued>();
+  /** schon gelesene Kurse unter anderer Adresse: nur wer sie zuerst verlinkt, zählt als Übersicht (wie `from`) */
+  const aliases = new Map<string, string>();
   const pages: CrawlPage[] = [];
   const gesperrt: string[] = [];
   /** ohne Versuch geblieben oder am Ende ihres Hosts gescheitert */
@@ -536,7 +560,8 @@ export async function exploreSite(
     return lateHosts.has(host) || !(endedHosts.has(host) || endedHere.has(host));
   };
   const done = (more: readonly string[] = []): CrawlResult => {
-    const open = openOf([...more.map((url) => ({ url, score: 0 })), ...queue.values(), ...left]);
+    const unread = [...queue.values()].filter((q) => !rules.isSettled?.(q.url));
+    const open = openOf([...more.map((url) => ({ url, score: 0 })), ...unread, ...left]);
     return {
       pages,
       fetches,
@@ -547,6 +572,7 @@ export async function exploreSite(
       ended: [...ended].map(([host, why]) => `${host}: ${why}`),
       silent: [...endedHere.keys()],
       visited: [...visited],
+      aliases: [...aliases.values()],
     };
   };
   /** Links einer Seite in die Warteschlange; über mehrere Links zählt der beste Eintrag */
@@ -559,7 +585,7 @@ export async function exploreSite(
     else if (old.score === FAILED_SCORE) queue.set(key, { ...q, score: FAILED_SCORE });
     else queue.set(key, { ...(byBest(q, old) < 0 ? q : old), isStale: q.isStale && old.isStale });
   };
-  const follow = (result: Extract<CrawlFetch, { ok: true }>, depth: number, isStale: boolean) => {
+  const follow = (page: CrawlPage, result: Extract<CrawlFetch, { ok: true }>, isStale: boolean) => {
     const links = [
       ...result.page.links,
       // verlinkte iCal-Feeds sind selbst Kandidat (E1); RSS nicht (Nachtrag 4, A)
@@ -572,10 +598,15 @@ export async function exploreSite(
       const url = withoutSort(l.url);
       const key = normalizeUrl(url);
       if (!key || resume?.isVisited(key) || neverVisit(url, l.label)) continue;
+      if (courseAt(url, scope) === "kurs") {
+        if (!aliases.has(key)) page.hasKnownCourse = true;
+        aliases.set(key, url);
+        continue;
+      }
       const own = inScope(url, scope);
       // ein Sprung auf eine Plattform nur von der eigenen Website
       const leaf = !own && isPlatform(url) && inScope(result.finalUrl, scope);
-      if (own || leaf) enqueue({ ...rated(url, l.label), depth: depth + 1, leaf, from: result.finalUrl, isStale });
+      if (own || leaf) enqueue({ ...rated(url, l.label), depth: page.depth + 1, leaf, from: result.finalUrl, isStale });
     }
   };
   const rated = (url: string, label: string) => {
@@ -646,7 +677,7 @@ export async function exploreSite(
     if (target) visited.add(target);
     const { isCopy, isNew } = see(result.page.text);
     const isDeadEnd = !isStart && (isCopy || (q.isStale && !isNew));
-    if (!q.leaf && !isDeadEnd) follow(result, q.depth, !isNew);
+    if (!q.leaf && !isDeadEnd) follow(page, result, !isNew);
     const kept = isStart ? undefined : rules.keeps?.(result);
     if (kept && !(kept.html && kept.links))
       page.result = {
@@ -662,6 +693,11 @@ export async function exploreSite(
     if (url !== was && resume?.isVisited(normalizeUrl(url) ?? url)) continue;
     // offen aus der Zeit, als die ganze Plattform zum Bereich zählte
     if (isBesideProfile(url, scope)) continue;
+    // seither kann der Nachtlauf den Kurs unter anderer Adresse gelesen haben
+    if (courseAt(url, scope) === "kurs") {
+      aliases.set(normalizeUrl(url) ?? url, url);
+      continue;
+    }
     enqueue({ url, score, depth: 1, leaf: !inScope(url, scope), isStale: false });
   }
   for (const [i, url] of scope.starts.entries()) {
@@ -690,7 +726,7 @@ export async function exploreSite(
     for (const entry of queue) if (!next || byBest(entry[1], next[1]) < 0) next = entry;
     if (!next) break;
     queue.delete(next[0]);
-    await visit(next[1]);
+    if (!rules.isSettled?.(next[1].url)) await visit(next[1]);
   }
   return done();
 }
@@ -875,6 +911,7 @@ export function findScope(url: string, catalog: Catalog, umbrellas = umbrellaHos
     starts,
     anchors: starts.map((u) => ({ url: u, shared })),
     known: new Set(),
+    courses: new Map(),
     aggregatorPrefixes: [],
     browserHosts,
     umbrellas,

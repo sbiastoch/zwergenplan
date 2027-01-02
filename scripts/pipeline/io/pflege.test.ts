@@ -167,6 +167,7 @@ function extractor() {
     const p = input.provider;
     const own = { providerId: p.id, venueId: p.role === "anbieter" ? (p.venues[0]?.id ?? VENUE) : VENUE };
     const events = input.text.includes("Babymassage") ? [massage(src, own)] : [];
+    const only = /nur am (\S+)/.exec(input.text)?.[1];
     for (const [name, day] of Object.entries(COURSES))
       if (input.text.includes(name))
         events.push(
@@ -175,6 +176,7 @@ function extractor() {
             title: name,
             category: "krabbel-spielgruppen",
             topics: ["krabbelgruppe"],
+            format: input.text.includes("Kurs mit 6 Terminen") ? "kurs" : "regelmaessig",
             url: src,
             sourceUrl: src,
             schedule: {
@@ -186,6 +188,12 @@ function extractor() {
               until: "2026-11-27",
               skipHolidays: false,
             },
+            ...(only
+              ? {
+                  format: "einmalig" as const,
+                  schedule: { kind: "dates" as const, dates: [{ start: `${only}T10:00`, end: `${only}T11:00` }] },
+                }
+              : {}),
           }),
         );
     return { outcome: okOutcome(events), calls: [call] };
@@ -1115,15 +1123,23 @@ describe("Etappen (Plan 0104, E10)", () => {
     special?: Record<string, () => Partial<Extract<CrawlFetch, { ok: false }>> | string>;
     budgetMin?: number;
     proofMin?: number;
+    seiten?: DiscoverState["seiten"];
+    raws?: Record<string, ProviderRaw>;
+    /** So oft scheitert der Richter zuerst */
+    failFirst?: number;
+    gate?: () => void;
+    catalog?: Provider[];
   }) {
-    const { live } = liveRepo();
+    const { live } = liveRepo(o.gate);
     const pages = { [HOME]: html("<p>Nichts</p>"), [URL_A]: KRABBEL, ...o.pages };
     const state = {
       ...emptyState("nuernberg"),
+      seiten: o.seiten ?? [],
       erkundung: [going({ seit: TODAY, offen: o.waiting.map((url) => ({ url, score: 99 })) })],
     };
     const asked: string[] = [];
     let min = 0;
+    let failures = 0;
     const given = judges();
     const crawlFetch =
       () =>
@@ -1141,10 +1157,13 @@ describe("Etappen (Plan 0104, E10)", () => {
       crawlFetch,
       clock: () => min * MIN,
       ...(o.budgetMin ? { budgetMin: o.budgetMin } : {}),
+      ...(o.raws ? { raws: o.raws } : {}),
+      ...(o.catalog ? { catalog: o.catalog } : {}),
       judges: {
         ...given,
         admit: async (input, signal) => {
           min += o.proofMin ?? 0;
+          if (failures++ < (o.failFirst ?? 0)) return { outcome: { kind: "fehler", reason: "kaputt" }, calls: [] };
           return given.admit(input, signal);
         },
       },
@@ -1209,6 +1228,235 @@ describe("Etappen (Plan 0104, E10)", () => {
     expect([r.offen, r.run.weiter]).toEqual([[], false]);
     // auch wenn dort kein Kurs mehr steht
     expect((await at(html("<p>Zurzeit kein Kurs</p>"))).offen).toEqual([]);
+  });
+
+  describe("mehrere Seiten zum selben Angebot (Plan 0101, Nachtrag 6)", () => {
+    const day = (d: string) => `${HOME}/events/krabbelturnen-2-${d}/`;
+    const dates = ["2026-11-06", "2026-11-13", "2026-11-20"].map(day);
+    const twice = [`${HOME}/baby/kurs/Turnen/271-2518`, `${HOME}/suche/kurs/Turnen/271-2518`];
+    /** jede Seite mit eigener Zeile, sonst gälte die zweite schon als Kopie */
+    const pagesOf = (urls: string[], text: string = course("Krabbelturnen")) =>
+      Object.fromEntries(urls.map((url, i) => [url, `${text}<p>Seite ${i}</p>`]));
+    /** Termine, aber kein Angebot, das der Extraktor kennt */
+    const NOTHING = html("<p>Basar für Babys: 06.11., 13.11. und 20.11.</p>");
+    type Ran = Pick<Awaited<ReturnType<typeof waiters>>, "run" | "asked" | "offen">;
+    const results = (r: Ran) => r.run.rows.flatMap((row) => row.kandidaten.map((k) => k.ergebnis));
+    const fetched = (r: Ran, urls: string[]) => r.asked.filter((url) => urls.includes(url));
+    /** Adressen, die niemand prüfte, laut `lauf.json` */
+    const settledIn = (r: { runDir: string }) =>
+      PflegeLauf.parse(JSON.parse(readFileSync(join(r.runDir, "lauf.json"), "utf8"))).anbieter.flatMap(
+        (a) => a.mitEntschieden ?? [],
+      );
+    /** was eine Woche davor geprüft war */
+    const checkedBefore = async (urls: string[], pages: Record<string, string>, geprueft = LAST_WEEK) =>
+      ((await waiters({ waiting: urls, pages })).run.states.nuernberg?.seiten ?? []).map((s) => ({ ...s, geprueft }));
+
+    it.each([
+      ["Termine einer Reihe", dates],
+      ["ein Kurs in zwei Rubriken", twice],
+    ])("%s: Einer wird geholt und bewiesen, die übrigen sind damit erledigt", async (_name, urls) => {
+      const r = await waiters({ waiting: urls, pages: pagesOf(urls) });
+      expect([fetched(r, urls), results(r), r.offen]).toEqual([[urls[0]], ["deckungsgleich"], []]);
+      const others = urls.slice(1).map((url) => ({ url, grund: "geprueft", durch: urls[0] }));
+      expect(settledIn(r).toSorted((a, b) => a.url.localeCompare(b.url))).toEqual(
+        others.toSorted((a, b) => a.url.localeCompare(b.url)),
+      );
+    });
+
+    it("auch unter den Funden dieses Laufs wird einer bewiesen", async () => {
+      const links = dates.map((url) => `<a href="${url}">Krabbelturnen</a>`).join("");
+      const r = await waiters({ waiting: [], pages: { [HOME]: html(links), ...pagesOf(dates) } });
+      expect([results(r), r.offen]).toEqual([["deckungsgleich"], []]);
+    });
+
+    it("der nächste Termin kommt zuerst; vergangene stehen hinten und sagen nichts über die künftigen", async () => {
+      const past = [day("2025-10-03"), day("2026-06-05"), day("2026-09-04")];
+      const waiting = [...past, ...dates.toReversed()];
+      const pages = { ...pagesOf(past, NOTHING), ...pagesOf(dates) };
+      const r = await waiters({ waiting, pages });
+      expect([fetched(r, waiting), results(r), r.offen]).toEqual([
+        [dates[0], past[2], past[1]],
+        ["deckungsgleich", "ohne-ertrag", "ohne-ertrag"],
+        [],
+      ]);
+    });
+
+    it("bringt eine Seite nichts, entscheidet erst die zweite", async () => {
+      for (const urls of [dates, [...twice, `${HOME}/a-z/kurs/Turnen/271-2518`]]) {
+        const none = await waiters({ waiting: urls, pages: pagesOf(urls, NOTHING) });
+        expect([results(none), none.offen]).toEqual([["ohne-ertrag", "ohne-ertrag"], []]);
+      }
+      const second = await waiters({ waiting: dates, pages: { ...pagesOf(dates), [dates[0] ?? ""]: NOTHING } });
+      expect(results(second)).toEqual(["ohne-ertrag", "deckungsgleich"]);
+    });
+
+    it("zeigt jede Seite nur ihren Tag, kommt jeder in den Katalog; zeigt die erste alle, genügt sie", async () => {
+      const own = dates.map((url, i) => [url, `${course("Musikgarten")}<p>nur am 2026-11-${["06", 13, 20][i]}</p>`]);
+      const each = await waiters({ waiting: dates, pages: Object.fromEntries(own) });
+      expect(each.run.append.map((a) => a.page.url).toSorted()).toEqual(dates);
+      const all = await waiters({ waiting: dates, pages: pagesOf(dates, course("Musikgarten")) });
+      expect([results(all), all.offen]).toEqual([["anhaengen", "deckungsgleich"], []]);
+    });
+
+    it("steht auf der Seite ein Kurs, ist der Tag der Beginn eines Durchgangs: Jeder wird geprüft", async () => {
+      // auch wenn er schon begann: Der Kurs kann noch laufen
+      for (const urls of [dates, ["2026-10-02", "2026-09-25", "2026-09-18"].map(day)]) {
+        const pages = pagesOf(urls, `${course("Krabbelturnen")}<p>Kurs mit 6 Terminen</p>`);
+        const r = await waiters({ waiting: urls, pages });
+        expect([results(r).length, r.offen]).toEqual([3, []]);
+      }
+    });
+
+    it("eine frühere Prüfung des Kurses zählt mit: Zusammen entscheiden zwei ohne Fund", async () => {
+      const urls = [...twice, `${HOME}/a-z/kurs/Turnen/271-2518`];
+      const pages = pagesOf(urls, NOTHING);
+      const seiten = await checkedBefore(urls.slice(0, 1), pages);
+      const r = await waiters({ waiting: urls, pages, seiten });
+      expect([fetched(r, urls), r.offen]).toEqual([[urls[1]], []]);
+      expect(settledIn(r)).toEqual([{ url: urls[2], grund: "geprueft", durch: urls[1] }]);
+    });
+
+    it("scheitert ein Beweis, ist die nächste Adresse dran", async () => {
+      for (const urls of [dates, twice]) {
+        const r = await waiters({ waiting: urls, pages: pagesOf(urls), failFirst: 1 });
+        expect([results(r), r.offen]).toEqual([["fehler", "deckungsgleich"], []]);
+      }
+    });
+
+    it("scheitert erst das Anhängen, sind die übrigen wieder offen, ohne dass gleich eine Etappe folgt", async () => {
+      const pages = pagesOf(twice, course("Musikgarten"));
+      const gate = () => {
+        throw new GateError("G1 rot: Seite passt nicht");
+      };
+      const r = await waiters({ waiting: twice, pages, gate });
+      expect([results(r), r.offen, r.run.weiter]).toEqual([["fehler"], [twice[1]], false]);
+      const links = twice.map((url) => `<a href="${url}">Babyturnen</a>`).join("");
+      const found = await waiters({ waiting: [], pages: { [HOME]: html(links), ...pages }, gate });
+      expect([results(found), found.offen, found.run.weiter]).toEqual([["fehler"], [twice[1]], false]);
+      expect((await waiters({ waiting: twice, pages })).run.append.map((a) => a.page.url)).toEqual([twice[0]]);
+    });
+
+    it("leitet ein Wartender auf einen entschiedenen Kurs weiter, steht auch er mit Grund in `lauf.json`", async () => {
+      const [first = "", second = ""] = twice;
+      const old = `${HOME}/alt`;
+      const pages = pagesOf(twice);
+      const r = await waiters({ waiting: [first, old], pages, special: { [old]: () => second } });
+      expect([results(r), r.offen]).toEqual([["deckungsgleich"], []]);
+      expect(settledIn(r)).toEqual([{ url: old, grund: "geprueft", durch: first }]);
+    });
+
+    it("scheitert das Anhängen des ersten Termins und fehlte den übrigen nur die Zeit, folgt eine Etappe", async () => {
+      const own = dates.map((url, i) => [url, `${course("Musikgarten")}<p>nur am 2026-11-${["06", 13, 20][i]}</p>`]);
+      const gate = () => {
+        throw new GateError("G1 rot: Seite passt nicht");
+      };
+      const links = dates.map((url) => `<a href="${url}">Musikgarten</a>`).join("");
+      const pages = { [HOME]: html(links), ...Object.fromEntries(own) };
+      const r = await waiters({ waiting: [], pages, gate, budgetMin: 10, proofMin: 6 });
+      expect([results(r), r.offen.toSorted(), r.run.weiter]).toEqual([["fehler"], dates.slice(1), true]);
+    });
+
+    it("reicht die Zeit nicht, bleiben alle offen", async () => {
+      const r = await waiters({ waiting: dates, pages: pagesOf(dates), budgetMin: 2 });
+      expect(r.offen.toSorted()).toEqual(dates);
+    });
+
+    it("ein geprüfter Kurs ruht unter jeder Adresse, von einer Reihe ist in der nächsten Woche ein anderer Tag dran", async () => {
+      const later = async (urls: string[], geprueft = LAST_WEEK) => {
+        const seiten = await checkedBefore(urls.slice(0, 1), pagesOf(urls), geprueft);
+        const r = await waiters({ waiting: urls, pages: pagesOf(urls), seiten });
+        return [fetched(r, urls), settledIn(r)];
+      };
+      expect(await later(twice)).toEqual([[], [{ url: twice[1], grund: "ruhe", durch: twice[0] }]]);
+      expect((await later(twice, "2026-07-01"))[0]).toEqual([twice[0]]);
+      expect((await later(dates))[0]).toEqual([dates[1]]);
+      const past = ["2026-09-11", "2026-09-04"].map(day);
+      expect((await later(past))[0]).toEqual([past[1]]);
+    });
+
+    it("liest der Nachtlauf den Kurs schon, wartet er auch unter anderer Adresse nicht mehr", async () => {
+      const [read = "", other = ""] = twice;
+      const known = {
+        ...unit([event({ url: read })]),
+        read: { whole: "", excerpt: "", lines: "", at: [], details: { [read]: "a" } },
+      };
+      const r = await waiters({ waiting: [other], pages: pagesOf(twice), raws: { [P]: raw({ [A]: known }) } });
+      expect([fetched(r, twice), results(r), r.offen]).toEqual([[], [], []]);
+      expect(settledIn(r)).toEqual([{ url: other, grund: "nachtlauf" }]);
+      // fand er auf der Seite nichts, prüft die Pflege den Kurs: Der Nachtlauf kann sich verlesen haben
+      const unseen = { [P]: raw({ [A]: { ...known, events: [event()] } }) };
+      expect(fetched(await waiters({ waiting: [other], pages: pagesOf(twice), raws: unseen }), twice)).toEqual([other]);
+      // scheitert die Liste dauerhaft, liest ihn niemand mehr
+      const gone = { ...known, status: "fehler", reason: "HTTP 404", klasse: "dauerhaft" } as const;
+      const since = { klasseSince: "2026-10-01T03:00:00+02:00", failingSince: "2026-10-01T03:00:00+02:00" };
+      const again = await waiters({
+        waiting: [other],
+        pages: pagesOf(twice),
+        raws: { [P]: raw({ [A]: { ...gone, ...since } }) },
+      });
+      expect(fetched(again, twice)).toEqual([other]);
+      // unter der alten Adresse bleibt er bekannt, sonst käme jeder Kurs der Liste einzeln in den Katalog
+      expect(results(again)).toEqual(["anhaengen"]);
+      const old = await waiters({
+        waiting: [read],
+        pages: pagesOf(twice),
+        raws: { [P]: raw({ [A]: { ...gone, ...since } }) },
+      });
+      expect([fetched(old, twice), old.offen]).toEqual([[], []]);
+    });
+
+    it("die eigene Programmseite eines Kurses zählt als gelesen, eine dauerhaft gescheiterte nicht", async () => {
+      const [read = "", other = ""] = twice;
+      const own = catalog.map((p) =>
+        p.id === P && p.role === "anbieter"
+          ? { ...p, programme: [{ url: read, kind: "html" as const, use: "termine" as const }] }
+          : p,
+      );
+      const gone = {
+        status: "fehler",
+        reason: "HTTP 404",
+        klasse: "dauerhaft",
+        klasseSince: "2026-10-01T03:00:00+02:00",
+        failingSince: "2026-10-01T03:00:00+02:00",
+      } as const;
+      const ran = async (state: UnitState) =>
+        fetched(
+          await waiters({
+            waiting: [other],
+            pages: pagesOf(twice),
+            catalog: own,
+            raws: { [P]: raw({ [`seite:${read}`]: state }) },
+          }),
+          [other],
+        );
+      const shown = [event({ sourceUrl: read })];
+      expect(await ran(unit(shown))).toEqual([]);
+      expect(await ran(unit(shown, gone))).toEqual([other]);
+    });
+
+    it("die Rubrik mit einem ruhenden oder schon gelesenen Kurs bleibt Übersicht", async () => {
+      const [read = "", other = ""] = twice;
+      const rubrik = `${HOME}/rubrik`;
+      const rest = Array.from({ length: 20 }, (_, i) => `<a href="/a/b/c/seite-${i}">x</a>`).join("");
+      const pages = {
+        [HOME]: html(`<a href="${rubrik}">Babykurse</a>${rest}`),
+        [rubrik]: html(`<p>Rubrik</p><a href="${other}">Babyturnen</a>`),
+        ...pagesOf(twice),
+      };
+      const known = {
+        ...unit([event({ url: read })]),
+        read: { whole: "", excerpt: "", lines: "", at: [], details: { [read]: "a" } },
+      };
+      const seiten = await checkedBefore([read], pages);
+      // die Zeit reicht nicht für die ganze Website
+      const ranks = async (more: Partial<Parameters<typeof waiters>[0]>) =>
+        (await waiters({ waiting: [], pages, budgetMin: 10, ...more })).run.states.nuernberg?.erkundung
+          .flatMap((e) => e.offen)
+          .filter((x) => x.url === rubrik);
+      const overview = [{ url: rubrik, score: 97 }];
+      expect(await ranks({ seiten })).toEqual(overview);
+      expect(await ranks({ raws: { [P]: raw({ [A]: known }) } })).toEqual(overview);
+    });
   });
 
   it("ein Wartender neben dem Profil auf einer Plattform entfällt, der eigene Kurs darunter nicht", async () => {

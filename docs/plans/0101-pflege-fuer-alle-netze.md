@@ -557,3 +557,115 @@ Nicht geändert, **M3:** Gibt es in einem Netz mehr als zwölf Websites, deren L
 
 - **M1, behoben:** Ein Termin, dessen Gemeinde die `vid` verrät, fiel still weg, wenn seine Anschrift zu keinem Ort im Katalog passte. Jetzt kommt er beim Anbieter an (`matchCandidate`). Gemessen am echten Kalender betraf es einen von 96 Kandidaten, die Waldkrabbelgruppe Eibach („Treffpunkt s. Beschreibung“). Sie steht über den Pfarrbrief schon in der App, gefehlt hat also nichts. Oberasbach war nicht betroffen, dort passen die Koordinaten. Abnahme 4 prüft jetzt auch vom Kalender zur App.
 - **Minor, behoben:** Nachträge in ADR 0025 und ADR 0033 samt Architektur, Hinweis für Obermichelbach, Ort auch bei Straßen ohne Postleitzahl in der Begründung, `town` zählt im Abrufvergleich nicht mehr mit.
+
+## Nachtrag 6: Jedes Angebot nur einmal prüfen (2027-01-02)
+
+**Anlass.** In Düsseldorf warteten nach der fünften Etappe 5.290 Kandidaten auf ihre Prüfung durch das Modell, und eine Etappe schafft rund 250. Die Etappe davor hatte 247 geprüft und nichts Neues gefunden. Zwei Gründe: Buchungssysteme führen jeden Kurs in jeder Rubrik, in der Suche und je Blätterseite unter eigener Adresse. Und der Kinderschutzbund hat für jeden Termin eines wöchentlichen Treffs eine eigene Seite (1.614 Kandidaten). Die Pflege hält jede Adresse für etwas Neues. Der eine Kurs, der wirklich fehlt („Familiencafé im caféquatsch“ der efa, 271-2518, ab 12.1.2027), steht in derselben Schlange.
+
+**Zwei Arten von Seiten zum selben Angebot** (`sharedOffer`, `lib/pflege.ts`):
+
+- **Kurs:** Die Adressen enden auf derselben Website mit derselben Kursnummer (`courseKey`, `lib/url.ts`). Die Form der Nummer stammt aus Plan 0099. Dort entscheidet sie, ob zwei gelesene Angebote derselbe Kurs sind, hier, ob eine Seite überhaupt gelesen wird. Deshalb ist sie hier strenger: Reine Zahlen zählen erst ab acht Stellen, denn Redaktionssysteme vergeben kürzere je Inhaltsart und an Listen, und was wie ein Tag, eine Woche oder ein Monat aussieht, zählt nie.
+- **Reihe:** Die Adressen unterscheiden sich nur im Tag hinter einem Titel, und er fällt auf denselben Wochentag (`krabbelgruppe-am-dienstag-01-12-26`, `offener-treff-0-3-jahre-10-2027-12-30`; `seriesOf`, `lib/url.ts`). Eine Nummer davor trennt weiter Gruppen gleichen Titels. **Keine** Reihe sind:
+  - Tagesansichten (`/kalender/2027-01-12/`), denn dort steht an jedem Tag anderes,
+  - Titel mit „Kurs“ oder mit „ab“, „vom“, „seit“, „Start…“, „Beginn…“ vor dem Tag: Er ist dort der Beginn, und zwei Durchgänge sind zwei Angebote,
+  - Programme, Pläne, Terminlisten, Kalender, Wochen, Gemeindebriefe und Newsletter, denn jede Ausgabe nennt anderes.
+
+  Die Wörter erkennen nicht jeden Kurs (`babymassage-12-01-2027`). Deshalb entscheidet zusätzlich das Modell: Liest es auf der Seite einen Kurs (`format: kurs`), gilt ihr Ergebnis nur für sie selbst.
+
+Was nicht sicher dasselbe zeigt, prüft das Modell weiter einzeln.
+
+**Regeln:**
+
+1. **Schon gelesen:** Liest der Nachtlauf die Seite eines Kurses und zeigt die App ein Angebot mit dieser Nummer, wird er unter anderer Adresse weder geholt noch geprüft. Zeigt sie keines, weil das Modell nichts fand oder der Aufnahme-Richter es zurückhielt, bleibt der Kurs unter anderer Adresse Kandidat: Sonst wäre ein Lesefehler endgültig. Hat er nur die eine gelesene Adresse, ändert sich nichts, sie war auch bisher nie Kandidat. Unter der gelesenen Adresse besucht die Suche ihn weiter, denn seine Links zählen. Die Kurse von Programmseiten, die dauerhaft scheitern oder gesperrt sind, gelten nicht als gelesen: Für sie sucht die Pflege gerade Ersatz, und unter neuer Adresse sind sie Kandidat. Die Liste ab einem gelesenen Kurs, mit oder ohne Angebot (`…/kategorie/495?knr=271-1142&browse=forward`) wird weiter besucht, aber nicht geprüft. In den Buchungssystemen, die solche Adressen bilden, hat jeder Kurs eine eigene Seite, und ein unbekannter wird dort geprüft.
+2. **Einer für alle:** Das Modell prüft eine Seite. Ist ihr Angebot bekannt (`deckungsgleich`, `fremder-anbieter`), sind die übrigen erledigt. Findet es nichts (`ohne-ertrag`, `unklar`), prüft es eine zweite; erst zwei solche Ergebnisse erledigen die übrigen. Bei einer Reihe ist die zweite der letzte Termin, denn zwei Wochen hintereinander können Ferien sein. Kommt ein Kurs neu in den Katalog (`anhaengen`, auch wenn das Größenbudget ihn dann verwirft), sind seine übrigen Adressen erledigt. Bei einer Reihe ist danach der nächste Termin dran: Nennt jede Seite nur ihren eigenen Tag, kommt so jeder in den Katalog; nennt die erste alle, ist der zweite `deckungsgleich`.
+3. **Ruhe:** Die Adressen eines Kurses ruhen gemeinsam (ADR 0063: je Ergebnis unterschiedlich lange), und was eine frühere Etappe prüfte, zählt für Regel 2 mit. Von einer Reihe kommt der nächste künftige Termin zuerst dran, und ihre Termine ruhen nicht gemeinsam: In der nächsten Etappe, die die Reihe findet, ist ein anderer Tag dran. Steht auf der Seite eines Termins ein Kurs, gilt ihr Ergebnis nur für sie, auch wenn er schon begann.
+4. **Vergangene Termine** sind eine Gruppe für sich und stehen hinten, der jüngste zuerst. Ihr Ergebnis sagt nichts über die künftigen.
+5. **Ein gescheiterter Beweis** (`fehler`, auch G1 rot) erledigt nur die eigene Seite. Die übrigen bleiben offen, verlangen aber keine sofortige Etappe, sonst liefe die Kette an derselben Störung weiter.
+6. **Nichts geht still verloren:** Reicht die Zeit nicht, bleiben alle offen. Der Bericht nennt je Anbieter, wie viele Adressen niemand prüfte, und `lauf.json` jede einzelne mit Grund (`nachtlauf`, `ruhe`, `geprueft`) und der Seite, die entschied. Die Seite, auf der die Suche einen bekannten oder ruhenden Kurs zuerst verlinkt fand, bleibt Übersicht und wird jedes Mal wieder gelesen, genau wie bei jedem anderen Kandidaten.
+7. **`abgelehnt`** gilt für einen Kurs unter jeder Adresse.
+
+**Gemessen** am Stand vom 2.1.2027 (`data/discover/`, mit dem Code dieses Nachtrags):
+
+| wartende Kandidaten | vorher | ohne Kurse, zu denen es ein Angebot gibt | je Angebot einer |
+|---|---|---|---|
+| alle Netze | 6.616 | 4.385 | 2.297 |
+| Düsseldorf | 5.290 | 3.060 | 1.201 |
+| Nürnberg | 1.279 | 1.279 | 1.050 |
+| Oldenburg | 46 | 46 | 46 |
+
+In 210 davon stecken mehrere Seiten; nur dort kann eine zweite Prüfung dazukommen, bei einer neuen Reihe auch mehr. 271-2518 bleibt Kandidat.
+
+**Kein Kurs verloren.** In der Warteschlange vom 2.1.2027 stehen 464 verschiedene Kurse, deren Seite der Nachtlauf schon liest (ASG, DRK, efa, Kaiserswerth, vhs Fürth). 384 davon streicht Regel 1. Sie stehen alle in der App, 381 unter derselben Nummer, 3 mit Link auf die Liste. Die übrigen 80 prüft die Pflege noch einmal. Nach Titel, Bestand und in Zweifelsfällen auf der Website nachgesehen:
+
+- fast alle sind ab 3 Jahren oder ohne Kind (Rückbildung ohne Baby, Geburtsvorbereitung, Babysitter-Schein),
+- 1 steht in der App, ohne dass seine Nummer es verrät (Elterncafé Lörick),
+- bei Kaiserswerth hatte das Modell Durchgänge zusammengezogen; das behebt der Hinweis im Katalog vom 2.1.2027,
+- 2 offene Treffs für Alleinerziehende (efa 271-8800, 271-8805) und ein Elternkurs (272-4380) nennen kein Alter. Sie fehlen schon heute nach dem Urteil des Nachtlaufs.
+
+Gegenprobe an schon geprüften Seiten: 31 Kurse mit zusammen 64 Adressen und 2 Reihen mit zusammen 7, alle 7 vom Kinderschutzbund. In jeder Gruppe fiel das Urteil gleich aus, ein neues Angebot war aber in keiner. Das belegt nicht, dass das Modell nie irrt. Deshalb die zweite Prüfung in Regel 2.
+
+**Zeigen die Termine einer Reihe wirklich dasselbe?** Am 2.1.2027 je Reihe mit mindestens drei wartenden Terminen der nächste, ein mittlerer und der letzte abgerufen: 22 Reihen, 66 Seiten (18 vom Kinderschutzbund, 4 von St. Matthäus). In allen 22 sind Titel und Uhrzeit gleich. In 19 ist auch der ganze Text bis auf das Datum gleich, in den 3 übrigen wechselt nur der Hinweis auf die nächste Veranstaltung am Seitenrand.
+
+Von den 43 angehängten Seiten im Katalog hätte Regel 1 eine verhindert, eine Liste der ASG ab Kurs 2702621322; sie liefert heute kein Angebot.
+
+**Risiko.** Zeigt ein Termin einer Reihe ausnahmsweise ein anderes Angebot als die übrigen am selben Wochentag, sieht die Pflege es erst, wenn dieser Tag an der Reihe ist. Ist die Website noch nicht zu Ende gelesen, kommen die erledigten Seiten erst beim Neubeginn der Erkundung wieder, nach höchstens acht Wochen. So lange fehlt ein Angebot auch, wenn das Modell zwei Seiten hintereinander falsch liest. Liest es einen Durchgang mit Starttag im Titel nicht als Kurs, gilt der nächste Durchgang bis dahin als erledigt. Ein einzelnes falsches `deckungsgleich` erledigt alle Adressen eines Kurses für acht Wochen; vor der Regel hätte eine andere Adresse es vielleicht berichtigt. Ist der nächste Termin einer Reihe von Einzelterminen schon bekannt und ein späterer nicht, kommt der spätere erst dran, wenn er der nächste ungeprüfte ist.
+
+**Verworfen:**
+
+- **Kursnummern auch in Parametern** (AWO `knr=TU-2703-03`, btb `displayCourse=2013`): In der Adresse stehen mehrere Nummern (Rubrik, Prüfwert), und welche den Kurs meint, müsste man raten oder je Website eintragen. Es ginge um 64 Kandidaten.
+- **Kurse, auf deren Seite ein Angebot verlinkt:** Gemessen kein einziger Kandidat weniger, denn diese Seiten liest der Nachtlauf ohnehin.
+- **Kein Kandidat mehr, was nur Bekanntes verlinkt:** Außerhalb von Buchungssystemen nennen Listen auch Kurse ohne eigene Seite.
+- **Kalenderansichten** (509 der Kandidaten von St. Matthäus sind Tage, Wochen und Monate desselben Kalenders, viele zusätzlich als iCal-Ausgabe): Sie zeigen nicht dasselbe Angebot, sondern dieselben Angebote anders geschnitten. Steht in `docs/ideas.md`.
+
+**Umsetzung:** `courseKey` und `seriesOf` (`lib/url.ts`), `courses` (`lib/site-scope.ts`), `courseAt`, `neverCandidate`, `isSettled`, `aliases` und `hasKnownCourse` (`lib/site-crawl.ts`), `readCourses`, `sharedOffer`, `decidingPage`, `nextDateFirst` und `mitEntschieden` (`lib/pflege.ts`), `causeOf` (`lib/pflege-stichprobe.ts`), `runPflege` (`io/pflege.ts`). Je Regel Tests in `url.test.ts`, `site-crawl.test.ts`, `lib/pflege.test.ts` und `io/pflege.test.ts`. Der Nachtlauf und das Entdecken ändern sich nicht.
+
+**Abnahme:**
+
+- **Der fehlende Kurs kommt an:** Nach der Pflege für Düsseldorf ab Do 7.1.2027 steht 271-2518 in `data/netze/vrr/offers.json`, oder der Bericht nennt ein Urteil, das am Text der Kursseite nachvollziehbar ist. Sonst ist die Abnahme nicht bestanden.
+- **Nichts doppelt:** Über alle Etappen des Termins hat kein Kurs (Website und Kursnummer) mehr als zwei Ergebnisse außer `fehler`, und nach `deckungsgleich`, `fremder-anbieter`, `anhaengen` oder `budget` keines mehr.
+- **Reihen:** Je Reihe des Kinderschutzbunds hat eine Etappe höchstens zwei Ergebnisse ohne Fund und höchstens ein `deckungsgleich`. Mehr ist nur in Ordnung, wenn auf den Seiten ein Kurs steht.
+- **Kein Kurs verloren:** Aus `mitEntschieden` in `lauf.json` werden 50 Adressen mit Grund `geprueft` oder `ruhe` gezogen, höchstens drei je Angebot, und ihr Text mit dem der Seite verglichen, die entschied (`durch`). Titel, Uhrzeit und Ort stimmen bei allen überein, bei einer Reihe bis auf den Tag. Das geht mit `pnpm pipeline fetch-page`, ohne Modell und ohne eigenen Lauf.
+- `pnpm verify` grün, E2E entfällt.
+
+### Reviews (2027-01-02) – Verdict: Überarbeiten, eingearbeitet
+
+Drei Plan-Reviews und drei Architektur-Reviews. Das dritte Plan-Review: „Freigabe mit Änderungen“, kein Blocker. Das dritte Architektur-Review: kein Blocker, ein Major, behoben. Die erste Fassung ließ das Ergebnis einer Seite für alle Seiten zum selben Angebot gelten und alle gemeinsam ruhen.
+
+Erste Runde, übernommen:
+
+- **Blocker: Ein abgelaufener oder falsch gelesener Termin legte die ganze Reihe acht Wochen still.** Jetzt Regeln 2 bis 4. Auch ein gescheiterter Beweis erledigte alle Adressen, jetzt Regel 5.
+- **Zwei Durchgänge eines Kurses galten als eine Reihe** (`…-kursstart-28-01-2027`): Solche Titel sind keine Reihe mehr.
+- **Übersichten gingen verloren,** wenn sie nur auf ruhende oder gelesene Kurse verlinkten: Regel 6.
+- **Widerspruch zu ADR 0063:** Der Nachtrag dort nennt jetzt beide Stellen, die er ändert.
+- Eigene Programmseiten zählen als gelesen, `abgelehnt` gilt je Kurs, die Abnahme ist messbar, `offerKey` heißt nicht mehr wie die Funktion in `src/domain/ids.ts`.
+
+Zweite Runde, übernommen:
+
+- **Blocker: Gruppen mit gleichem Titel an verschiedenen Wochentagen galten als eine Reihe,** und weil immer derselbe Tag der nächste ist, wäre die zweite nie drangekommen. Der Wochentag gehört jetzt zur Reihe.
+- **Blocker: Dauerhaft gescheiterte Programmseiten galten doch als gelesen,** ihr Kurs unter neuer Adresse wäre nicht gefunden worden. Jetzt Regel 1, mit Test.
+- **Durchgänge ohne das Wort „Kurs“** (`pekip-12-01-27`): Das Format, das das Modell liest, entscheidet mit.
+- **Ein einziges Ergebnis ohne Fund erledigte einen Kurs unter allen Adressen:** jetzt erst das zweite (Regel 2).
+- **Die Abnahme maß das oberste Ziel nicht:** 271-2518 muss ankommen, und die 83 gelesenen Kurse, deren Nummer in der App fehlt, sind nachgesehen.
+- Jede Datums- und Wochenform ist keine Kursnummer, und zwar nur hier. Die Regel aus Plan 0099, nach der der Nachtlauf Kurse zusammenlegt, bleibt unverändert. Fehlte nur die Zeit, verlangt eine Seite weiter eine Etappe. Der Bericht zählt auch die Adressen aus Regel 1.
+
+Dritte Runde, übernommen:
+
+- **Ein laufender Kurs mit vergangenem Starttag** (`babymassage-01-12-26`) galt durch einen anderen als erledigt und ruhte mit ihm. Jetzt zählt auch dort das Format, und die Termine einer Reihe ruhen nie gemeinsam.
+- **Einzeltermine gleichen Titels:** Ein neuer Termin erledigte alle übrigen, obwohl seine Seite nur ihn zeigt. Jetzt ist danach der nächste dran (Regel 2).
+- **Regel 1 machte einen Lesefehler des Nachtlaufs endgültig:** Als gelesen zählt ein Kurs nur noch, wenn es ein Angebot dazu gibt. Das kostet rund 80 Prüfungen in acht Wochen. Listen ab einem gelesenen Kurs bleiben außen vor, sonst wären es 187 mehr.
+- **Zwei Etappen zusammen prüften einen Kurs dreimal:** Was eine frühere prüfte, zählt jetzt mit.
+- **Die Abnahme „Kein Kurs verloren“ konnte nicht scheitern:** `lauf.json` nennt jetzt jede übergangene Adresse mit Grund, und die Abnahme zieht daraus eine Stichprobe. Sie vergleicht Seitentexte; das Modell noch einmal zu fragen, hätte einen eigenen Lauf gekostet.
+- Zweite Probe einer Reihe am letzten Termin, weitere Beginn-Wörter, Monat und Tag mit Uhrzeit sind keine Kursnummer, Risiken ergänzt.
+
+Drittes Architektur-Review, übernommen:
+
+- **Was der Aufnahme-Richter zurückhielt, galt als bekannter Kurs,** obwohl die App es nicht zeigt. Jetzt zählt nur, was sie zeigt (`admittedUnits`), und nur Kurse, deren Seite der Nachtlauf liest.
+- `durch` nennt die Seite, die entschied, nicht die zuletzt geprüfte. Auch wer auf einen entschiedenen Kurs weiterleitet, steht mit Grund in `lauf.json`.
+- Ist das Gate beim ersten Termin einer Reihe rot und fehlte den übrigen nur die Zeit, folgt eine Etappe. Sind beim Ende der Zeit nur erledigte Seiten übrig, folgt keine.
+- Weitere Wörter und Datumsformen, `courseAt` liegt jetzt beim Seitenfinder, den nur die Pflege und das Entdecken nutzen.
+
+Abgelehnt:
+
+- **Bei reinen Zahlen das Pfadsegment davor in den Schlüssel nehmen:** Die Kursnummern der ASG haben zehn Stellen, und ihre Adressen unterscheiden sich gerade im Pfad davor. Die Grenze von acht Stellen löst denselben Fall.
+- **Den nächsten ungeprüften Termin einer erledigten Reihe offen halten:** Dann prüfte jede Etappe jede Reihe erneut, und jede Prüfung zählt für die Etappenkette als Fortschritt. Sie liefe, bis alle Termine durch sind, also genau so weiter wie heute.
+- **Vergangene Termine erst nach den neuen Funden dieses Laufs prüfen:** Was nicht mehr drankommt, bleibt offen und kommt in der nächsten Etappe. Es ginge nur um die Reihenfolge bei höchstens 45 Gruppen.

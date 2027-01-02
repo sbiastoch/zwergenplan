@@ -21,6 +21,7 @@ import {
   wantsBrowser,
 } from "./site-crawl.ts";
 import { crawlScope, inScope, isShared, umbrellaHosts } from "./site-scope.ts";
+import { courseKey } from "./url.ts";
 
 const today = "2026-10-30";
 
@@ -503,6 +504,94 @@ describe("Woran die Erkundung endet (Plan 0102, E2)", () => {
     const crawl = await exploreSite(read, s.fetchOne);
     expect(crawl.pages).toHaveLength(3);
     expect(candidatesOf(crawl, read, today).map((c) => c.url)).toEqual(["https://s.de/kurs/2"]);
+  });
+
+  describe("ein schon gelesener Kurs unter anderer Adresse (Plan 0101, Nachtrag 6)", () => {
+    const kurs = (name: string) => html(`<p>${name} für Babys: 04.11., 11.11. und 18.11.</p>`);
+    const scopeOf = (read: string, hasOffer = true) =>
+      crawlScope(p, [p], undefined, [read], new Map([[courseKey(read) ?? "", hasOffer]]));
+
+    it("wird nicht noch einmal abgerufen, ein fremder Kurs daneben schon", async () => {
+      const s = site({
+        "https://s.de/": html(
+          '<a href="/suche/kurs/Massage/271-2040">Kurs</a><a href="/suche/kurs/Singen/271-2518">Kurs</a>',
+        ),
+        "https://s.de/suche/kurs/Massage/271-2040": kurs("Massage"),
+        "https://s.de/suche/kurs/Singen/271-2518": kurs("Singen"),
+      });
+      const read = scopeOf("https://s.de/rubrik/kurs/Massage/271-2040");
+      const crawl = await exploreSite(read, s.fetchOne);
+      expect(crawl.pages.map((x) => x.url)).toEqual(["https://s.de/", "https://s.de/suche/kurs/Singen/271-2518"]);
+      expect(crawl.aliases).toEqual(["https://s.de/suche/kurs/Massage/271-2040"]);
+      expect(candidatesOf(crawl, read, today).map((c) => c.url)).toEqual(["https://s.de/suche/kurs/Singen/271-2518"]);
+    });
+
+    it("fand der Nachtlauf kein Angebot, ist der Kurs Kandidat, die Liste ab ihm nicht", async () => {
+      const list = "https://s.de/liste/12?knr=271-2040&browse=forward";
+      const s = site({
+        "https://s.de/": html(`<a href="/suche/kurs/Massage/271-2040">Kurs</a><a href="${list}">Liste</a>`),
+        "https://s.de/suche/kurs/Massage/271-2040": kurs("Massage"),
+        [list]: kurs("Singen"),
+      });
+      const read = scopeOf("https://s.de/rubrik/kurs/Massage/271-2040", false);
+      const crawl = await exploreSite(read, s.fetchOne);
+      expect(crawl.aliases).toEqual([]);
+      expect(candidatesOf(crawl, read, today).map((c) => c.url)).toEqual(["https://s.de/suche/kurs/Massage/271-2040"]);
+    });
+
+    it("entfällt auch aus der Warteschlange des letzten Laufs", async () => {
+      const s = site({ "https://s.de/": html("x"), "https://s.de/b/kurs/Massage/271-2040": kurs("Massage") });
+      const open = [{ url: "https://s.de/b/kurs/Massage/271-2040", score: 99 }];
+      const crawl = await exploreSite(scopeOf("https://s.de/a/kurs/Massage/271-2040"), s.fetchOne, {
+        resume: { open, isVisited: () => false },
+      });
+      expect(crawl.pages.map((x) => x.url)).toEqual(["https://s.de/"]);
+      expect(crawl.open).toEqual([]);
+    });
+
+    it("unter der gelesenen Adresse wird er besucht, denn seine Links zählen", async () => {
+      const s = site({
+        "https://s.de/": html('<a href="/a/kurs/Massage/271-2040">Kurs</a>'),
+        "https://s.de/a/kurs/Massage/271-2040": html('<a href="/a/kurs/Singen/271-2518">Singen</a>'),
+        "https://s.de/a/kurs/Singen/271-2518": kurs("Singen"),
+      });
+      const crawl = await exploreSite(scopeOf("https://s.de/a/kurs/Massage/271-2040"), s.fetchOne);
+      expect(crawl.pages).toHaveLength(3);
+    });
+
+    it("die Liste ab diesem Kurs ist nie Kandidat, ein neuer Kurs darauf schon", async () => {
+      const ab = (nr: string) => `https://s.de/liste/12?knr=${nr}&browse=forward`;
+      const s = site({
+        "https://s.de/": html(`<a href="${ab("271-2040")}">Liste</a><a href="${ab("271-9999")}">Liste</a>`),
+        [ab("271-2040")]: html(
+          '<p>Massage für Babys: 04.11., 11.11. und 18.11.</p><a href="/kurs/Singen/271-2518">Singen</a>',
+        ),
+        [ab("271-9999")]: kurs("Turnen"),
+        "https://s.de/kurs/Singen/271-2518": kurs("Singen"),
+      });
+      const read = scopeOf("https://s.de/kurs/Massage/271-2040");
+      const crawl = await exploreSite(read, s.fetchOne);
+      expect(crawl.pages).toHaveLength(4);
+      expect(
+        candidatesOf(crawl, read, today)
+          .map((c) => c.url)
+          .sort(),
+      ).toEqual(["https://s.de/kurs/Singen/271-2518", ab("271-9999")]);
+    });
+  });
+
+  it("was der Aufrufer für erledigt erklärt, wird nicht geholt und bleibt nicht offen", async () => {
+    const s = site({ "https://s.de/": html('<a href="/a">x</a><a href="/b">x</a>'), "https://s.de/b": html("y") });
+    const crawl = await exploreSite(scope, s.fetchOne, { isSettled: (url) => url.endsWith("/a") });
+    expect(crawl.pages.map((x) => x.url)).toEqual(["https://s.de/", "https://s.de/b"]);
+    expect(crawl.open).toEqual([]);
+    // auch wenn die Zeit um ist, bevor es an der Reihe war
+    let fetches = 0;
+    const late = await exploreSite(scope, (url) => s.fetchOne(url).finally(() => fetches++), {
+      isSettled: () => true,
+      isOver: () => fetches > 0,
+    });
+    expect([late.open, late.isShort]).toEqual([[], false]);
   });
 
   it("HTML und Links behält nur, was noch gebraucht wird; der Text bleibt für den Vergleich", async () => {
@@ -1243,6 +1332,7 @@ describe("Nachtrag 5: gleicher Text (K), regelmäßige Zeile (H2), Blätter- und
     ended: [],
     silent: [],
     visited: [],
+    aliases: [],
     gesperrt: [],
   });
   const verdicts = (

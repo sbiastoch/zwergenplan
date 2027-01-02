@@ -379,6 +379,10 @@ function causeOf(url: string, row: PflegeLauf["anbieter"][number] | undefined): 
   if (kandidat) return `Beweis: ${kandidat.ergebnis}`;
   if (row.gesperrt.some((u) => same(u, url) || same(u, target))) return "robots.txt";
   if (seite && !seite.ok) return `Abruf: ${seite.grund}`;
+  const settled = row.mitEntschieden?.find((m) => same(m.url, url) || same(m.url, target));
+  const by = row.kandidaten.find((k) => settled?.durch && same(k.url, settled.durch));
+  if (by) return `Beweis: ${by.ergebnis} (über ${by.url})`;
+  if (settled) return `mitentschieden: ${settled.grund}`;
   // Kandidat ohne Beweis: Bremse, Zeitbudget oder Abbruch kam davor
   if (seite?.kandidat) return "Beweis nicht gelaufen";
   // der Ausschluss aus Nachtrag 5 ist kein Signal (Arch-Review N5-1, Minor 3)
