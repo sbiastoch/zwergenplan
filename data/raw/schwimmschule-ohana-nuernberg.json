@@ -169,15 +169,16 @@
      }
     }
    ],
-   "inputHash": "7c9cb3d412c9fc4742163ce66ff9a8c5cbf6014fdd8144ee185e2c5f98980ed5",
+   "inputHash": "27a8f87fdf4cfe6a86fb13414b017ba6a9a968e88b4a02c96825898f4d52db3d",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-30T07:46:24+01:00",
+    "until": "2028-01-02",
     "excerpt": "7543ba71f8953bd4",
-    "lines": "h4RtAL2_-xm2JFhDq-Ah-1ltYWkpMroD9PESvjufVfTIX-KHNPJ-q-jXzKCCiZyULf5SoYE8Ah-1ltLGCMvg8pm2HUZZo0nhUy7nl5B7WM4JjXzKCCFqJdFN5SoYE8Ah-1ltT0_oge8pm2HUZZo0nhUy7nl5B7WM4JjXzKCCFqJdFN5SoYE8Ah-1lthFvLTG6OoN97TJ7U0HtbEwklprPrnGdDAgrtFqJdFN5SoYE8Ah-1ltpjXlleR_pU31boEUhJaUhCtuSHXn2VdDAgrtFqJdFN5SoYE8Ah-1ltI-rEO-R_pU31boEUhJaUhCtuSHXn2VdDAgrtFqJdFN5SoYE8Ah-1lt9jdfyFR_pU31boEUhJtdJV69G34lGMdDAgrtFqJdFN5SoYE8Ah-1ltFHy4DlS3dn10lcuSM0TIX-KHNPJ-q-dDAgrtItoUvZ5SoYE8Ah-1ltLCybPCeg3KholcuSM0Uy7nl5B7WM4JdDAgrtsIHZ-c5SoYE8Ah-1ltNf3gkkreSPBrVz22SVaUhCtuSHXn2VdDAgrtsIHZ-c5SoYE8Ah-1ltQApN26reSPBrVz22SVaUhCtuSHXn2VdDAgrtsIHZ-c5SoYE8Ah-1ltigi7bYreSPBrVz22SVtdJV69G34lGMdDAgrtsIHZ-c0Qs2qnz64NQkwB7KFTOqXRYlY44kn0ltsA8jN7KYAmda_BCmkTV1vlU4k0ZMGSNpWns0yZJNeQceddp-ZC8b7PNMyJZ3DDGfqw8v1bsEdlnHmIMpHmsEdlnHX4KX_FtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFklaEiIwOCOvoVVB6KrzTTBd115",
+    "lines": "h4RtAL2_-xm2JFhDq-Ah-1ltYWkpMroD9PESvjufVfTIX-KHNPJ-q-jXzKCCiZyULf5SoYE8Ah-1ltLGCMvg8pm2HUZZo0nhUy7nl5B7WM4JjXzKCCFqJdFN5SoYE8Ah-1ltT0_oge8pm2HUZZo0nhUy7nl5B7WM4JjXzKCCFqJdFN5SoYE8Ah-1lthFvLTG6OoN97TJ7U0HtbEwklprPrnGdDAgrtFqJdFN5SoYE8Ah-1ltpjXlleR_pU31boEUhJaUhCtuSHXn2VjXzKCCFqJdFN5SoYE8Ah-1ltI-rEO-R_pU31boEUhJaUhCtuSHXn2VdDAgrtFqJdFN5SoYE8Ah-1lt9jdfyFR_pU31boEUhJtdJV69G34lGMdDAgrtFqJdFN5SoYE8Ah-1ltFHy4DlS3dn10lcuSM0TIX-KHNPJ-q-dDAgrtItoUvZ5SoYE8Ah-1ltLCybPCeg3KholcuSM0Uy7nl5B7WM4JdDAgrtsIHZ-c5SoYE8Ah-1ltNf3gkkreSPBrVz22SVaUhCtuSHXn2VdDAgrtsIHZ-c5SoYE8Ah-1ltQApN26reSPBrVz22SVaUhCtuSHXn2VdDAgrtsIHZ-c5SoYE8Ah-1ltigi7bYreSPBrVz22SVtdJV69G34lGMdDAgrtsIHZ-c0Qs2qnz64NQkwB7KFTOqXRYlY44kn0ltsA8jN7KYAmda_BCmkTV1vlU4k0ZMGSNpWns0yZJNeQceddp-ZC8b7PNMyJZ3DDGfqw8v1bsEdlnHmIMpHmsEdlnHX4KX_FtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFklaEiIwOCOvoVVB6KrzTTBd115",
     "days": "132-138",
     "at": [
      "13-21",
@@ -188,10 +189,10 @@
     ],
     "other": {
      "fremd": "31-66,85-111",
-     "kein-kinderangebot": "132-138"
+     "kein-kinderangebot": "113-142"
     }
    },
-   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
   },
   "seite:https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20291": {
    "events": [
@@ -298,7 +299,7 @@
    "inputHash": "0c3d4ff74a749e17403dceda0cd6b7025369dbb37e15b71d1c95dd0639cc60a1",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-30T07:46:24+01:00",
@@ -455,7 +456,7 @@
    "inputHash": "fa2ddebdb9cf75be203b06e9e4eb3d4dc9d5dca11f53125ec060ad440d2070a4",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-30T07:46:24+01:00",

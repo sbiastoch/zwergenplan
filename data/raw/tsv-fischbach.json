@@ -37,21 +37,21 @@
      }
     }
    ],
-   "inputHash": "2762a7372d7de41f6f3723d4dca57a2fdfeda732fff57f1bf92a1db7602cb5bc",
+   "inputHash": "eaf9c7e5e95ce422d7ede010ee7270af359c87c7a2de7bcfaa955df79c859015",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2027-01-01T09:08:02+01:00",
    "read": {
     "whole": "2027-01-01T09:08:02+01:00",
-    "until": "2028-01-01",
+    "until": "2028-01-02",
     "excerpt": "12e60c46726fbfe4",
-    "lines": "KBeiqcwB7KFT9UJ8oaAiP9SDQ85gIr8ucCWZyec2Bs5zaEWrkcX_2YWFBDumbLDJPZfx2CBXQ85gIrMICbjO3Ih-TnX-zrZvST5ILqz9X_gaU6vrmZQ85gIr8ucCWZWbk4GVX-zrZvlHy7bqRpAJdefwrcymQ85gIr8ucCWZoxS0z6X-zrZvUzYg_aA54MEDzmAmXQQ85gIr8ucCWZfbGIGQX-zrZvZFZ4u8",
+    "lines": "KBeiqcwB7KFT9UJ8oaAiP9SDQ85gIr8ucCWZyec2Bs5zaEWrkcX_2YWFBDumbLDJPZfx2CBXQ85gIrMICbjO3Ih-TnX-zrZvST5ILqz9X_gaU6vrmZQ85gIr8ucCWZWbk4GVX-zrZvlHy7bqRpAJdefwrcymQ85gIr8ucCWZoxS0z6X-zrZvUzYg_aZFZ4u8zmAmXQQ85gIr8ucCWZfbGIGQX-zrZvZFZ4u8",
     "at": [
      "3,7-11"
     ],
     "other": {
-     "kein-kinderangebot": "12-38"
+     "kein-kinderangebot": "5-6,12-38"
     }
    },
    "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"

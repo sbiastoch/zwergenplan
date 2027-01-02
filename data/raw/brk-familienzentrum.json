@@ -195,7 +195,7 @@
    "inputHash": "85cf40525b1711a8a1d9531567a93c0b4e8330aa3f3698d058d4544866d6417b",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2026-12-31T09:33:27+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
@@ -264,7 +264,7 @@
    "inputHash": "3abe5ee3251e0ed8eaa55ef88fdb265143cfbfaf53c15653520403238c001570",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2026-12-31T09:33:27+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
@@ -359,7 +359,7 @@
    "inputHash": "3ad14a37729f52e16751733a0f76c19f621df6b527ab7439d3a5ce1eb561ac6b",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2026-12-31T09:33:27+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
@@ -420,7 +420,7 @@
    "inputHash": "55c36cea62d0461cb25633f1d35d39bc53dd5635a1cca7b7215fadbfc19ab8e9",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2026-12-31T09:33:27+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
@@ -477,7 +477,7 @@
    "inputHash": "7a8f4520c3bf53a77a0e8d526cd731cfb6a70c474f0565ed605ff5702b807c19",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2026-12-31T09:33:27+01:00",
    "read": {
     "whole": "2026-12-31T09:33:27+01:00",
@@ -664,6 +664,19 @@
    "status": "ok",
    "checkedAt": "2027-01-01T10:01:45+01:00",
    "changedAt": "2026-12-31T09:33:27+01:00",
+   "pending": {
+    "inputHash": "29d6f9e873cea9b2380783be1962bf81d70310d604c451dd3e25511751210004",
+    "read": {
+     "whole": "2026-12-31T09:33:27+01:00",
+     "until": "2028-01-02",
+     "excerpt": "9e9b07a4bd41e629",
+     "lines": "------",
+     "at": []
+    },
+    "model": "haiku",
+    "events": [],
+    "since": "2027-01-02T09:19:25+01:00"
+   },
    "sources": [
     "frankenkids"
    ],

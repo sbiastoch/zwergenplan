@@ -112,7 +112,7 @@
    "inputHash": "2fb4403b8ec3bf827dc6356490e31bae5ae5a58d409a89cb259a7a6377d6458a",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2026-12-14T17:20:02+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -135,7 +135,7 @@
    "inputHash": "64945d2a90e083b3be6297a237dbf9f681a47d71550d6e8c713db4491dfb5da1",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2026-11-14T08:57:02+01:00",
    "emptySince": "2026-10-29T08:35:39+01:00",
    "read": {
@@ -154,7 +154,7 @@
    "inputHash": "b6544a5138ad7ca972c2c3e2947b3f2f9f02b8438a2d1cfe907cdd243b1a113d",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -335,6 +335,19 @@
    "status": "ok",
    "checkedAt": "2027-01-01T10:01:45+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
+   "pending": {
+    "inputHash": "6adc1064fb1f287efe3a9d84d132a78653e3f1df5e12b13a91e8e099cf95bd35",
+    "read": {
+     "whole": "2026-12-28T09:08:48+01:00",
+     "until": "2028-01-02",
+     "excerpt": "5c77a23fd1808f0b",
+     "lines": "------",
+     "at": []
+    },
+    "model": "haiku",
+    "events": [],
+    "since": "2027-01-02T09:19:25+01:00"
+   },
    "sources": [
     "frankenkids"
    ],

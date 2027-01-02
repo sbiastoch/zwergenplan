@@ -136,7 +136,7 @@
    "inputHash": "6607ac28c4fe11c5d23974e1bc3c69f6e1fd7f95d1040fa3b56aefcc0561caf6",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -266,7 +266,7 @@
    "inputHash": "e60d5fa1f59731076c88cdb32f86967a73a461259bfe64ad4ecb418c0f9f1c37",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2027-01-01T04:28:24+01:00",
    "read": {
     "whole": "2027-01-01T04:28:24+01:00",
@@ -403,30 +403,42 @@
        {
         "start": "2027-07-06T09:30",
         "end": "2027-07-06T11:00"
+       },
+       {
+        "start": "2027-07-13T09:30",
+        "end": "2027-07-13T11:00"
+       },
+       {
+        "start": "2027-07-20T09:30",
+        "end": "2027-07-20T11:00"
+       },
+       {
+        "start": "2027-07-27T09:30",
+        "end": "2027-07-27T11:00"
        }
       ]
      },
      "via": "evtermine"
     }
    ],
-   "inputHash": "9f126de5adae0e4b034caea41f37f1e8f49cad9642392d984c7384c32b94d96b",
+   "inputHash": "c7044e7d3c75570d9fa96027ca146365ebd51ddce529821b5683b322affd9fea",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T10:01:45+01:00",
-   "changedAt": "2026-12-31T09:33:27+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
+   "changedAt": "2027-01-02T09:19:25+01:00",
    "sources": [
     "evtermine"
    ],
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
-    "until": "2027-12-31",
+    "until": "2028-01-02",
     "excerpt": "08660499d7ecc31c",
-    "lines": "amNtw7u270S54UeXSfr-RVYQ5DFULlZUJlwDXXrGRhd89wVIaIxbXj8uxhUhUcnnW68AFGYyQzFRIJcyvgJ5al3IFyk9IMztJeGHp50VfJVMMka_GNzbXEUPINafwxAGqmB7FNSLLT",
+    "lines": "amNtw7u270S54UeXSfr-RVYQ5DFULlZUJlwDXXrGRhd89wVIaIxbXj8uxhUhUcnnW68AFGYyQzFRIJcyvgJ5al3IFyk9IMztJeGHp50VfJVMMka_GNzbXEUPINafwxAGqmB7FNSLLT-1Hxu83Wprx3hs1C4d",
     "at": [
-     "2-23"
+     "2-26"
     ]
    },
-   "partsHash": "f8c5a627f26541bec5dafbbb53e0ffd587484b576bb9e72fbe74a5840dfb42e3"
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
   }
  },
  "asked": {

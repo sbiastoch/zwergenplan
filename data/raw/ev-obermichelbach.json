@@ -71,7 +71,7 @@
    "inputHash": "2c956482533a47d96b3b56f5744e6b02eb3aa17a9bb657830debce2c6a7ad3b7",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T17:08:12+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2027-01-01T17:08:12+01:00",
    "read": {
     "whole": "2027-01-01T17:08:12+01:00",
@@ -127,7 +127,7 @@
    "inputHash": "5e41298161849ba2255283641346c1c14b7bf617b9c4aded37a0b4171ad0ac13",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T17:08:12+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
    "changedAt": "2027-01-01T17:08:12+01:00",
    "sources": [
     "evtermine"

@@ -357,24 +357,69 @@
       ]
      },
      "via": "evtermine"
+    },
+    {
+     "providerId": "ev-grossgruendlach",
+     "venueId": "ev-grossgruendlach",
+     "title": "Kirche Kunterbunt (Kinder 0–12 mit Begleitung)",
+     "summary": "Familiengottesdienst mit Mitmach-Stationen, gemeinsamer Feierzeit und Essen an einem Tisch, für Kinder bis 12 Jahre mit ihren Begleitpersonen. Findet viermal im Jahr sonntags statt; Einstieg ohne Vorkenntnisse.",
+     "category": "treffs-cafes",
+     "topics": [
+      "krabbelgottesdienst"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://grossgruendlach-evangelisch.de",
+     "sourceUrl": "https://grossgruendlach-evangelisch.de",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-07T10:00",
+        "end": "2027-02-07T13:00"
+       },
+       {
+        "start": "2027-05-09T10:00",
+        "end": "2027-05-09T13:00"
+       },
+       {
+        "start": "2027-06-13T10:00",
+        "end": "2027-06-13T13:00"
+       },
+       {
+        "start": "2027-12-05T10:00",
+        "end": "2027-12-05T13:00"
+       }
+      ]
+     },
+     "via": "evtermine"
     }
    ],
-   "inputHash": "33c26ff3c3aeaca76cbfd21866248b10082550a5b8997daecbfbf4f50b0a2188",
+   "inputHash": "d80a4235ddd1dad67576769eb386c3ef03a4e18d5cc83bb514d444f554285574",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T17:08:12+01:00",
-   "changedAt": "2027-01-01T17:08:12+01:00",
+   "checkedAt": "2027-01-02T09:19:25+01:00",
+   "changedAt": "2027-01-02T09:19:25+01:00",
    "sources": [
     "evtermine"
    ],
    "read": {
     "whole": "2027-01-01T17:08:12+01:00",
-    "until": "2028-01-01",
+    "until": "2028-01-02",
     "excerpt": "0f1bf095e08e427b",
-    "lines": "miyykamEazPMNsa15w4irphtc3SNTbzfPv_ATto1H3RrUBGjI6dNTjzhyn-PE8Rs9jnOiHUj7jgqKpB5Es4cgCMofRDEI1RmApeG1aT1VyIxFB0gQk4t5-JVCsbuQySaoTGdXjRffRJ5kiLW-ipvXbI2cnGaPRzxsBsrrykyZmD_gaGGc8WgjQClFSAUTEdVBd97Wwbc_NOnjJfh_g3vIUb0UyfbGWPaAJh6miErhvHzpEaAoCqDTTwjeNE_NehIzP7CS3-KI19X3g4vzSk6IyHkQToBZBTb0Guhr9sPFBzgUKvGe2nFbKuGsf7pENBtmUkLKbOgK7-EFXXpiHofzzqurVrxS9wWhmiFyXOYrpI-c9SmsaJxHElKXpLgGdAR5q8BRXzV9UiWvdqjjG6nUGARdPMX-ogvwZX4A4CHDi215KxCxzW32bOpYiBI2CqCm_xPjebKMRs0VWqdxjAs",
+    "lines": "UPJZ2YmEazPMNsa15w4irphtc3SNTbzfPv_ATto1H3RrUBGjI6dNTjzhyn-PE8Rs9jnOiHUj7jgqKpB5Es4cgCMofRDEI1RmApeG1aT1VyIxFB0gQk4t5-JVCsbuQySaoTGdXjRffRJ5kiLW-ipvXbI2cnGaPRzxsBsrrykyZmD_gaGGc8WgjQClFSAUTEdVBd97Wwbc_NOnjJfh_g3vIUb0UyfbGWPaAJh6miErhvHzpEaAoCqDTTwjeNE_NehIzP7CS3-KI19X3g4vzSk6IyHkQToBZBTb0Guhr9sPFBzgUKvGe2nFbKuGsf7pENBtmUkLKbOgK7-EFXXpiHofzzqurVrxS9wWhmiFyXOYrpI-c9SmsaJxHElKXpLgGdAR5q8BRXzV9UiWvdqjjG6nUGARdPMX-ogvwZX4A4CHDi215KxCxzW32bOpYiBI2CqCm_xPjebKMRs0VWqdxjAsTO7cdOzTJcNvLAdo6lCVKMRDsIgj8f",
     "at": [
      "2-39",
-     "40-78"
+     "40-78",
+     "79-83"
     ]
    },
    "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014"
