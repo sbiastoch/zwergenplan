@@ -97,6 +97,13 @@ Die Umsetzung prüft das nach jedem Nachtlauf selbst. Ist nach vier Nächten noc
 - **Push 1:** ein Trockenlauf `vgn` auf dem Branch. Er zeigt die erste Nacht. Die zweite decken die Tests aus Punkt 3 und 4 ab, denn sie braucht einen späteren Tag.
 - **Push 2:** `pnpm pipeline nachspielen` über den Standardzeitraum, vor und nach der Änderung mit gleichen Messgrößen (braucht `git fetch --unshallow`), dazu ein Trockenlauf `vgn` auf dem Branch ohne unerwartete ganze Lesungen.
 
+## Stand der Umsetzung (2027-01-02)
+
+- **Push 1 ist live** (`3d70c7c`, 2027-01-01). Seither ruft kein Lauf mehr frankenkids.de ab.
+- **Erster Nachtlauf danach** (Lauf 53270638787, Commit `21d84d8`): fünf Einbrüche wie erwartet, `brk-familienzentrum`, `cvjm-nuernberg-wuselwelt`, `kindertheaterreihe-kuf`, `studio-herzschlag` und `zentrum-kobergerstrasse`. Die neun Angebote stehen noch da (`t59a831l`, `hiru9uw0`, `u4j15qo4`, `iqgic2t2`, `l4fhkgzx`, `whc89a6j`, `e820gxs6`, `zrzfix45`, `g8en57bi`), zurückgehalten seit dem 2.1.2027, 09:19 Uhr. Das ist die Frist von zwei Nächten.
+- **Push 2 steht aus.** Frei ist er frühestens nach dem Nachtlauf vom 3.1.2027, wenn der Befehl aus „Zwischen den Pushes“ nichts mehr ausgibt. Erwartet ist, dass die Angebote als „entfallen“ mit dem Grund „Sammelkalender nicht mehr im Katalog: frankenkids“ im Bericht stehen und `kindertheaterreihe-kuf` nur noch `stadt-vk` als Quelle hat.
+- **Freigabe:** Der Nutzer hat am 2.1.2027 alle Umsetzung angehalten, bis die Pläne geschrieben und geprüft sind. Push 2 beginnt erst nach seiner Freigabe. Seine Stelle in der Reihenfolge nennt Plan 0110, „Reihenfolge mit den übrigen Plänen“.
+
 ## Nicht-Ziele
 
 - `stadt-vk` (Kalender der Stadt Nürnberg) und `evtermine` (evangelische-termine.de) bleiben. Eine allgemeine Regel für Kalender anderer Betreiber ist eine eigene Entscheidung.

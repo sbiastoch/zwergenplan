@@ -2,7 +2,9 @@
 
 Status: freigegeben
 
-Freigabe durch den Nutzer am 2027-01-01, mit allen vier Stufen. Beginn, sobald die laufenden Arbeiten aus Plan 0101 und 0104 abgeschlossen sind und Plan 0098, Etappe 3 auf `main` ist.
+Der Nutzer hat den Plan am 2027-01-01 mit allen vier Stufen freigegeben. Am 2027-01-02 hat er die Umsetzung aller Pläne angehalten, bis sie geschrieben und geprüft sind. Diese Fassung arbeitet den Abgleich mit dem Code und Plan 0110 ein; Code gibt es noch nicht.
+
+Er kommt nach Plan 0110, Stufe 3 und nach dem Zeitplan aus Plan 0098, Etappe 3 dran. Die Reihenfolge aller Pläne steht in Plan 0110, „Reihenfolge mit den übrigen Plänen“.
 
 ## Auftrag
 
@@ -56,46 +58,52 @@ Der fehlende Zeitplan trifft alle Städte, die fehlenden Quellen ebenfalls. „N
 1. Jede Stadt wird einmal im Monat von selbst durchsucht. Kein passender Fund geht verloren.
 2. Träger, die auf keiner Suchseite stehen, kommen über eine Liste ihrer Namen ins Entdecken, in jeder Stadt auf demselben Weg.
 3. Nach jedem Lauf steht je Stadt da, wie viele Träger geprüft sind, wie viele Anbieter vermutlich noch fehlen und welchen Anteil der bekannten die Suche selbst fand.
-4. Testfall: Sind die 21 Fürther ausgeblendet, nennt das System mindestens 19 selbst und nimmt mindestens 17 auf, gezählt über zwei Läufe und ohne Hilfe alter Urteile.
+4. Testfall: Sind die 21 Fürther ausgeblendet, nennt das System mindestens 19 selbst und nimmt mindestens 17 auf, aus Suche und Trägerliste zusammen und ohne Hilfe alter Urteile.
 
-## Abgrenzung zu Plan 0098
+## Worauf er aufsetzt
 
-Mit der Session zu Plan 0098 am 2027-01-01 abgestimmt. Dort entstehen für `vgn` der Anbieter-Richter (D2), der Aufnahme-Richter (D1), das Ende der Klärfälle (D3) und der Monatslauf (D4) mit `entdeckt` je Region. Dieser Plan baut nichts davon nach und beginnt, wenn Etappe 3 von Plan 0098 auf `main` ist. Er übernimmt weitere Netze, neue Quellen und die Messung je Stadt. Änderungen an `lib/discover-sources.ts` und `prompt/discover-search.md` verschieben die Messung D5 und gehen erst danach auf `main`.
+- **Plan 0098, Etappe 3:** Aufnahme-Richter (D1), Anbieter-Richter (D2), Ende der Klärfälle (D3), Monatslauf mit `entdeckt` je Region (D4), heute nur für `vgn`. Nach dem Namen allein verwirft der Code dort nichts mehr; damit ist die falsche Dublette `vhs-zirndorf` erledigt.
+- **Plan 0110, Stufe 3:** Ein Modell, der Lotse, wählt auf jeder Website, was gelesen wird, auch die Seite mit der Anschrift. Jeder neue Anbieter bekommt Lesehilfen, jeder unfertige Kandidat eine Karte mit dem Lesefortschritt.
+- **Plan 0110, Messung M5:** ein voller Trockenlauf für Nürnberg und Fürth, bei dem auch die 21 Fürther ausgeblendet sind. Er ersetzt den zweiten Trockenlauf aus Plan 0101, Nachtrag 2 und ist der Ausgangswert für Ziel 4.
+
+Dieser Plan baut nichts davon nach. Er bringt weitere Netze, neue Quellen und die Messung je Stadt.
 
 ## Umsetzung
 
 ### E1 – Zeitplan für alle Netze, nichts geht verloren
 
-- **Zeitplan:** `discover.yml` bekommt je Netz eine Zeile nach dem Muster von D4: `vgn` vom 1. bis 7. (Plan 0098), `vrr` vom 8. bis 14., `oldenburg` vom 15. bis 21., `potsdam` vom 22. bis 28. Die Tage liegen getrennt, weil alle Läufe dasselbe Nutzungsfenster teilen.
-- **Was ein Tag tut:** Solange einer Region des Netzes die Suche dieses Monats fehlt (`entdeckt`), sucht der Lauf. Danach arbeiten die übrigen Tage des Fensters die Trägerliste ab (E3). Ist auch dort nichts fällig, endet der Job `modus` sofort. Das liest er im Zustand der Region: Tag der letzten Liste, Zahl der offenen Träger, nächste Fälligkeit (E3). Beide nehmen sich so keine Zeit weg.
-- **Dafür fallen weg:** in `discover.yml` die Vorgabe `REGIONEN="fuerth nuernberg"` und die Abweisung „netz gilt nur für die Pflege“, in `discoverCmd` (`cli.ts`) die Vorgabe `regionsOf("vgn")` und die Sperre von `--netz`. `concurrency` wählt die Spur nach Cron, `region` oder `netz` für beide Arten von Läufen; heute zählt `netz` nur bei der Pflege, und ein Start mit `netz=vrr` liefe in der Spur von `vgn`.
-- **Quelle `wiedervorlage`:** Zurückgestellte mit abgelaufener Frist werden Kandidaten. Heute sperrt die Frist nur, und die zweite Prüfung hängt am Zufall, dass die Suche die Adresse wieder nennt. Damit sich nichts anstaut, wachsen die Fristen: 8, 26, 52 Wochen, gezählt in einem neuen Feld am Eintrag. Danach kommt ein Kandidat nur wieder, wenn ihn eine Quelle neu nennt. Wo Plan 0098 (D2, D3) eine längere Frist je Grund setzt, gilt die längere.
-- **Einmaliger Import:** Die rund 20 in Evals bestätigten Funde, die nie übernommen wurden, stehen mit Region, Name und Adresse in `evals/offene-funde.json`. Der erste scharfe Lauf jeder Region prüft sie wie andere Kandidaten. Nach Stufe 2 fällt die Datei samt Code weg, denn mit monatlichen scharfen Läufen verliert kein Probelauf mehr etwas.
-- **In Messungen aus:** Mit `--eval` und `--ausblenden` liest der Lauf weder Import noch `wiedervorlage`, und die Trägerliste vergisst ausgeblendete Anbieter. Sonst prüfte der Testfall seine eigene Lösung.
+- **Zeitplan:** `discover.yml` bekommt je Netz eine Zeile nach dem Muster von D4: `vgn` vom 1. bis 7. (Plan 0098), `vrr` vom 8. bis 14., `oldenburg` vom 15. bis 21., `potsdam` vom 22. bis 28. Die Tage liegen getrennt, weil alle Läufe dasselbe Nutzungsfenster teilen. Jede neue Zeile steht auch in `run-name`, sonst hieße der Lauf „Pflege (Zeitplan)“, und die Sperre des Evals hielte ihn für die Pflege.
+- **Was ein Tag tut:** Solange einer Region des Netzes die Suche dieses Monats fehlt (`entdeckt`), sucht der Lauf. Danach arbeiten die übrigen Tage des Fensters die Trägerliste ab (E3). Ist auch dort nichts fällig, endet der Job `modus` sofort. Das liest er im Zustand der Region: Tag der letzten Liste, Zahl der offenen Träger, nächste Fälligkeit.
+- **Ein Start von Hand** geht für jedes Netz. In `discover.yml` entfallen die Vorgabe `REGIONEN="fuerth nuernberg"` und die Abweisung „netz gilt nur für die Pflege“, in `discoverCmd` (`cli.ts`) die Vorgabe `regionsOf("vgn")` und die Sperre von `--netz`. Ist `region` gesetzt, bestimmt sie das Netz; ein anderes, ausdrücklich gewähltes `netz` wird abgewiesen. `concurrency` wählt die Spur nach Cron, `region` oder `netz`, für beide Arten von Läufen gleich.
+- **Quelle `wiedervorlage`:** Zurückgestellte mit abgelaufener Frist werden Kandidaten. Heute sperrt die Frist nur, und die zweite Prüfung hängt am Zufall, dass die Suche die Adresse wieder nennt. Damit sich nichts anstaut, wachsen die Fristen: 8, 26, 52 Wochen, gezählt in einem neuen Feld am Eintrag. Danach kommt ein Kandidat nur wieder, wenn ihn eine Quelle neu nennt. Wo Plan 0098 (D2, D3) eine längere Frist je Grund setzt, gilt die längere. In der Reihenfolge (`checkOrder`, `lib/klaerfall.ts`) stehen sie nach den bis zu 20 vorgezogenen Klärfällen und vor den Funden der Suche.
+- **Die bestätigten Funde aus den Evals** (23 Adressen in `evals/discover-urteile.json`, als passend beurteilt und mit ihrem Host nicht im Katalog) gehen einmal durch `discover --adressen <datei>`. Den Befehl bringt Plan 0110 für M5, dort nur trocken; hier bekommt er den Modus `live`. Einige gehören zu Anbietern, die unter einem anderen Host schon drinstehen; das sortieren Vorfilter und Anbieter-Richter aus. Eine dauerhafte Quelle braucht es nicht, denn mit monatlichen Live-Läufen verliert kein Probelauf mehr etwas.
+- **In Messungen aus:** Mit `--eval` und `--ausblenden` liest der Lauf keine `wiedervorlage`, und die Trägerliste vergisst ausgeblendete Anbieter. Sonst prüfte der Testfall seine eigene Lösung.
 
 ### E2 – Technische Hindernisse sind kein Nein
 
-Kandidaten mit Netzfehler, Bot-Schutz oder Ort ohne Treffer sind seit Plan 0050 Klärfälle und kommen wieder. Drei Lücken sind übrig:
+Kandidaten mit Netzfehler, Bot-Schutz oder Ort ohne Treffer sind seit Plan 0050 Klärfälle und kommen wieder. Zwei Lücken sind übrig:
 
-- **Seite ohne Inhalt:** Ganz leere Seiten sind schon Klärfälle. Zeigt eine nur Cookie-Hinweis oder Menü, sagt das Modell das in seiner Antwort (neues Feld), und der Code liest sie einmal im Browser. Steht dort etwas, setzt er `render: browser` im Eintrag wie die Pflege, damit auch Ertragsbeweis und Nachtlauf so lesen. Sonst ist es ein Klärfall. Daran scheiterten BauchHerzFamilie dreimal und der Musikgarten Fürth.
-- **Hinweis zu weggelassenen Orten:** Heute zählt der Code jeden Ort ohne Eintrag auf („Termine an … weglassen“), auch solche im Gebiet, die nur der Geocoder nicht kennt oder die außerhalb der bbox liegen. Das kostet deren Termine und widerspricht ADR 0057. Künftig heißt „außerhalb“: in keinem Gebiet des Netzes (`territoryStatus`). Wird die Aufzählung länger als 200 Zeichen, nennt der Hinweis die Gebiete des Netzes („Termine außerhalb von Nürnberg, Fürth und dem Landkreis Fürth weglassen“). Fall: vhs im südlichen Landkreis, mit Kursen in Roßtal.
-- **Einziger Ort ohne Treffer:** Findet der Geocoder den Veranstaltungsort nicht, sucht der Lauf dessen Anschrift auf Anfahrts- und Kontaktseite derselben Website; die Seite muss sie diesem Ort zuordnen. Sonst bleibt es ein Klärfall. Der Sitz des Vereins ist kein Ersatz: Er stünde als Ort auf der Karte, und Familien führen an eine Adresse, an der nichts stattfindet (ADR 0057, Punkt 2). Fälle: TSV Fischbach, SV Seukendorf, St. Michael.
+- **Seite ohne Inhalt:** Ganz leere Seiten sind schon Klärfälle. Zeigt eine nur Cookie-Hinweis oder Menü, sagt das der Lotse (neues Urteil `ohne Inhalt` je Seite), und der Code liest sie einmal im Browser und legt sie ihm wieder vor. Steht dort etwas, setzt er `render: browser` im Eintrag, wie die Pflege, damit auch Ertragsbeweis und Nachtlauf so lesen. Sonst ist es ein Klärfall. Daran scheiterten BauchHerzFamilie dreimal, der Musikgarten Fürth und im Trockenlauf vom 1.1. `hebammen-fuerth.de`. Das Urteil gilt auch in der Pflege, denn es ist derselbe Lotse.
+- **Hinweis zu weggelassenen Orten:** Heute zählt der Code jeden Ort ohne Eintrag auf („Termine an … weglassen“), auch solche im Gebiet, die nur der Geocoder nicht kennt oder die außerhalb der bbox liegen. Das kostet deren Termine und widerspricht ADR 0057. Künftig nennt er nur, was in keinem Gebiet des Netzes liegt: bei einem Treffer des Geocoders nach `territoryStatus`, bei einer Stadt, die `missingTowns` nur im Text der Seite fand, nach `lib/our-area.ts` (das auch Roßtal kennt). Wird die Aufzählung länger als 200 Zeichen, nennt der Hinweis die Gebiete des Netzes („Termine außerhalb von Nürnberg, Fürth und dem Landkreis Fürth weglassen“). Fall: vhs im südlichen Landkreis, mit Kursen in Roßtal.
+
+**Einziger Ort ohne Treffer** bleibt ein Klärfall. Die Seite mit der Anschrift liest schon der Lotse (Plan 0110, E6), und wo auch die nicht hilft, sucht Plan 0111, Teil A sie im Netz und prüft den Beleg. Ist Teil A live, nutzt das Entdecken dieselbe Suche, bevor es aufgibt. Der Sitz des Vereins ist kein Ersatz: Er stünde als Ort auf der Karte, und Familien führen an eine Adresse, an der nichts stattfindet (ADR 0057, Punkt 2).
 
 Bot-Schutz und robots.txt werden nicht umgangen: St. Matthäus Vach und GVO Oldenburg bleiben „nicht lesbar“.
 
 ### E3 – Trägerliste aus OpenStreetMap
 
 1. **Liste:** eine Overpass-Abfrage je Region über die Fläche ihrer Gemeinden und Kreise (`territory`), geschnitten mit der bbox. Gesucht sind Einrichtungen, die Gruppen für kleine Kinder haben können: Kirchen und Gemeindehäuser, Sportvereine, Familien-, Nachbarschafts- und Bürgerhäuser, Musik- und Tanzschulen, Schwimmbäder, Büchereien, Volkshochschulen, Rathäuser und Landratsämter. Die Merkmale stehen an einer Stelle im Code. Hebammen gehören nicht dazu, der Eintrag nennt oft eine Person. Kirche und Gemeindehaus derselben Gemeinde sind ein Träger: zusammengefasst wird nach Website, sonst nach Name und Ort. Scheitert die Abfrage, fällt der Tag aus, und der nächste versucht es neu, denn Namen speichert der Zustand nicht (Punkt 4). Ist die Liste einer Region älter als 70 Tage, wird die Ampel rot, wie bei `entdeckt`.
-2. **Website**, in dieser Reihenfolge: die aus OSM, dann Domains aus Name und Ort, dann die Websuche nach Name und Ort, dort auch die Domain einer genannten E-Mail-Adresse. Bei geratenen Domains fragt der Code zuerst nur das DNS; abgerufen wird die Startseite derer, die es gibt, und nur, wenn ihre robots.txt lesbar ist und es erlaubt. Eine Website zählt erst, wenn Name und Gemeinde oder Stadtteil darauf stehen.
-3. **Prüfung:** Der Seitenfinder liest die Website. Nennt keine Seite etwas für kleine Kinder (`isRelevant`), ist der Träger ohne Modellaufruf erledigt. Alle übrigen gehen den Weg jedes Kandidaten: Bewerten, Ertragsbeweis, beide Richter.
-4. **Gedächtnis:** ein eigenes Feld `traeger` im Zustand der Region, je Träger nur seine OSM-Kennungen, Art, Ergebnis und Tag, keine Namen und keine Adressen. Trägerergebnisse kommen nie nach `zurueckgestellt` oder `klaerfaelle`. Ohne Angebot ist ein Träger nach 26 Wochen wieder fällig, ohne Website oder bei einer Störung nach 13. Das Ergebnis `offen` ist im nächsten Lauf fällig. Es gilt, wenn die Website erst halb gelesen ist (der Fortschritt steht als `erkundung` dabei, wie am Klärfall), wenn ein Richter `unklar` sagt und wenn `katalog-budget` die Aufnahme verwirft.
+2. **Website**, in dieser Reihenfolge: die aus OSM, dann Domains aus Name und Ort, dann die Websuche nach Name und Ort, dort auch die Domain einer genannten E-Mail-Adresse. Bei geratenen Domains fragt der Code zuerst nur das DNS; abgerufen wird die Startseite derer, die es gibt, und nur, wenn ihre robots.txt lesbar ist und es erlaubt. Eine Website zählt erst, wenn der Name darauf steht und dazu eine Postleitzahl oder Gemeinde aus dem Gebiet der Region. Der Name allein genügt nicht: Als „TV Fürth“ kam im Trockenlauf der Verein aus Fürth im Odenwald.
+3. **Prüfung:** Der Lotse bekommt die Startseite wie bei jedem Kandidaten und wählt, was zu lesen ist. Öffnet er nichts und nennt keine Seite `neu`, ist der Träger erledigt, ohne Bewerten und Richter. Alle übrigen gehen den Weg jedes Kandidaten. Ein Wortfilter vorab (`isRelevant`) spart zwar den einen Aufruf je Träger, übersähe aber genau die Seiten, für die es den Lotsen gibt.
+4. **Gedächtnis:** ein eigenes Feld `traeger` im Zustand der Region, je Träger nur seine OSM-Kennungen, Art, Ergebnis und Tag, keine Namen und keine Adressen. Trägerergebnisse kommen nie nach `zurueckgestellt` oder `klaerfaelle`. Ohne Angebot ist ein Träger nach 26 Wochen wieder fällig, ohne Website oder bei einer Störung nach 13. Das Ergebnis `offen` ist im nächsten Lauf fällig. Es gilt, wenn die Website erst halb gelesen ist (dann steht ihre `karte` dabei, wie am Klärfall), wenn ein Richter `unklar` sagt und wenn die Aufnahme nach dem Lauf verworfen wird (`withoutAdopted`, `lib/discover-month.ts`; es gibt auch frei, was ihretwegen als Dublette ruhte).
+5. **Ein Trockenlauf setzt fort, was der vorige anfing.** Trocken landet kein Zustand in `data/`, und alle Träger einer Region passen kaum in einen Lauf. `lauf=traeger` nimmt deshalb im Modus `trocken` eine Eingabe `stand=<Lauf-ID>` und liest `traeger` aus dem Artefakt dieses Laufs, nach dem Muster von `nightly.yml`.
 
-**Zuerst messen.** `lauf=traeger` mit `modus=trocken` schreibt einen Bericht: Träger je Region und Art und Websites je Weg. Dazu geht aus Nürnberg und Fürth eine Stichprobe von zehn Trägern je Art durch die ganze Prüfung, und der Bericht nennt Minuten und Modellaufrufe. Weitergebaut wird unter zwei Bedingungen:
+**Zuerst messen.** `lauf=traeger` mit `modus=trocken` schreibt einen Bericht: Träger je Region und Art und Websites je Weg. Dazu geht aus Nürnberg und Fürth eine Stichprobe von zehn Trägern je Art durch die ganze Prüfung, und der Bericht nennt Minuten, Modellaufrufe und Anfragen an den Geocoder. Der ist der Engpass: Seit ADR 0068 liegen zwischen zwei Anfragen 60 Sekunden, und im Trockenlauf vom 1.1. wurden daraus bei 164 Anfragen 154 Minuten. Weitergebaut wird unter zwei Bedingungen:
 
 - Zu mindestens 14 der 19 Träger aus Nürnberg und Fürth (11 Vereine der Vergleichsgruppe, dazu 4 Vereine und 4 Gemeinden unter den 21) kommt die richtige Website heraus.
-- Nach Minuten und Aufrufen der Stichprobe ist der erste Durchgang jeder Region in höchstens drei Monatsfenstern fertig, ohne dem Nachtlauf das Nutzungsfenster zu nehmen. Zum Größenmaß: Plan 0045 zählte in Nürnberg 99 Kirchen mit Website.
+- Nach den Zahlen der Stichprobe ist der erste Durchgang jeder Region in höchstens drei Monatsfenstern fertig, ohne dem Nachtlauf das Nutzungsfenster zu nehmen. Zum Größenmaß: Plan 0045 zählte in Nürnberg 99 Kirchen mit Website.
 
-Sonst wird der Weg verbessert, nicht die Grenze.
+Sonst wird der Weg verbessert, nicht die Grenze. Ansatz beim Geocoder: Nennt die Website als Ort genau die Anschrift des OSM-Objekts, gilt dessen Lage, denn Nominatim antwortet aus denselben Daten.
 
 ### E4 – Messung: Was fehlt noch?
 
@@ -127,34 +135,38 @@ Jede Stufe lässt sich einzeln zurücknehmen. Neue Felder im Zustand sind option
 Jede Stufe geht mit grünem `pnpm verify`, `/arch-review` und grüner CI auf `main` live, bei Änderungen unter `.github/` nach `pnpm e2e:local --affected`, beim Impressum nach `pnpm e2e:local --affected --smoke` und `/browser-review`. Pipeline und Impressum gehen in zwei Pushes (Plan 0104, E1).
 
 **Stufe 1 – E1 ohne Cron, E2.**
-- Dateien: `discover.yml`, `cli.ts`, `io/discover.ts`, `lib/{discover,discover-sources,discover-state}.ts`, `prompt/discover-assess.md`, `evals/offene-funde.json`.
-- Tests: Spur je Eingabe im Workflow-Test; `wiedervorlage` vor und nach der Frist, die drei Fristen und ihr Ende; Import und `wiedervorlage` leer bei `--eval` und `--ausblenden`; Cookie-Seite wird im Browser gelesen und bringt auch im Ertragsbeweis Angebote, sonst Klärfall; Hinweis nur für Orte außerhalb aller Gebiete, nie über 200 Zeichen, mit den Fällen Roßtal und einem Eintrag in zwei Regionen; ohne Anschrift des Veranstaltungsorts kommt kein Sitz in den Katalog.
-- Fertig, wenn je Netz ein Trockenlauf gültig ist und der getrennte Prüfer aus Plan 0098 (D5, Punkt 3) die Aufnahmen gutheißt: höchstens 5 % falsch, unter 40 keine. Er kennt die Urteile der Richter nicht.
+- Dateien: `discover.yml`, `scripts/lib/discover-workflow.test.ts`, `cli.ts`, `io/discover.ts`, `lib/{discover,discover-sources,discover-state,discover-month,klaerfall,scout,site-crawl}.ts`, `prompt/scout.md`.
+- Tests: Spur, Name und Abweisung je Kombination aus `netz` und `region`; `wiedervorlage` vor und nach der Frist, die drei Fristen und ihr Ende, Reihenfolge hinter den Klärfällen; keine `wiedervorlage` bei `--eval` und `--ausblenden`; Cookie-Seite wird im Browser gelesen und bringt auch im Ertragsbeweis Angebote, sonst Klärfall; Hinweis nur für Orte außerhalb aller Gebiete, nie über 200 Zeichen, mit den Fällen Roßtal und einem Eintrag in zwei Regionen.
+- Die geänderte Anleitung des Lotsen braucht die Gegenprobe aus Plan 0110, M1, wie jede Änderung daran.
+- Fertig, wenn ein Trockenlauf für `vrr` gültig ist und der getrennte Prüfer aus Plan 0098 (D5, Punkt 3) die Aufnahmen gutheißt: höchstens 5 % falsch, unter 40 keine. Er kennt die Urteile der Richter nicht. Für `vgn` hat das M5 schon gezeigt. Oldenburg und Potsdam brauchen keinen eigenen Trockenlauf: Es ist derselbe Code, und ihre Kataloge stammen schon aus dem Entdecken, erwartet werden also wenige Funde.
 
-**Stufe 2 – Zeitplan, erster scharfer Lauf je Netz.**
-- Dateien: `discover.yml`, `data/discover/<region>.json` (nur `entdeckt`), Impressum, Skill, `docs/architecture.md`.
-- Der Commit, der den Cron einschaltet, trägt als `entdeckt` den letzten Tag des Vormonats ein. Mit seinem eigenen Tag gälte der laufende Monat als erledigt, und der erste scharfe Lauf fiele aus.
-- Tests: Cron, Netz und Spur passen zusammen; der Job `modus` endet, wenn der Monat erledigt ist, und startet am Tag nach dem Einschalten.
-- Fertig, wenn jede der fünf Regionen einen vollständigen scharfen Lauf hatte (Lauf-ID und Datum im Plan, nicht der vom Cron-Commit gesetzte Tag) und die 16 Überfälligen und der Import entschieden sind.
+**Stufe 2 – erster Live-Lauf je Netz, dann der Zeitplan.**
+- Dateien: `discover.yml`, Impressum, Skill, `docs/architecture.md`.
+- Erst laufen `vrr`, `oldenburg` und `potsdam` einmal von Hand im Modus `live`, in `vgn` die 23 Adressen. Die Läufe tragen `entdeckt` selbst ein. Danach kommen die drei Cron-Zeilen; fehlt einer Region das Feld, gilt sie als überfällig, und die Ampel wird rot.
+- Der Prüfer beurteilt die Aufnahmen jedes dieser Läufe, bevor die Cron-Zeilen dazukommen. Liegt ein Netz über der Grenze, bleibt seine Zeile weg, bis die Ursache behoben ist, und die falschen Aufnahmen werden zurückgenommen.
+- Tests: Cron, Netz, Name und Spur passen zusammen; der Job `modus` endet, wenn der Monat erledigt ist.
+- Fertig, wenn jede der fünf Regionen einen vollständigen Live-Lauf hatte (Lauf-ID und Datum im Plan) und die 16 Überfälligen und die 23 Adressen entschieden sind.
 
 **Stufe 3 – Wiederfindquote, Trägerliste nur messen.**
 - Dateien: `lib/traeger.ts`, `lib/messung.ts`, `io/overpass.ts` (aus `io/streets.ts` herausgelöst), `cli.ts`, `discover.yml` (Jobs `modus`, `veroeffentlichen` und `ampel`), `discover-publish`, `io/discover.ts`, `discover-state.ts`, das neue ADR.
-- Tests: Zusammenfassen von Kirche und Gemeindehaus; Domains aus Name und Ort, geprüft an erfundenen Namen in den gemessenen Schreibweisen; Name ohne Gemeinde auf der Seite zählt nicht; kein Abruf ohne lesbare robots.txt; Abgleich mit dem Katalog nach Host und nach Name mit Ort; Quote zählt Bekannte mit und den Sammelkalender nicht.
+- Tests: Zusammenfassen von Kirche und Gemeindehaus; Domains aus Name und Ort, geprüft an erfundenen Namen in den gemessenen Schreibweisen; Name ohne Gemeinde oder mit fremder Postleitzahl zählt nicht; kein Abruf ohne lesbare robots.txt; Abgleich mit dem Katalog nach Host und nach Name mit Ort; Quote zählt Bekannte mit und den Sammelkalender nicht; `stand` setzt einen Trockenlauf fort.
 - Fertig, wenn die Quote im Bericht jeder Region steht und die beiden Bedingungen aus E3 erfüllt sind.
 
 **Stufe 4 – Trägerliste prüfen, Schätzung.**
 - Dateien: `lib/traeger.ts`, `lib/messung.ts`, `io/discover.ts`, `discover.yml`, Impressum, ADR 0063.
-- Tests: Trägerergebnisse nur in `traeger`; eine halb gelesene Website liest der zweite Lauf weiter; die Fristen 13 und 26 Wochen; `modus` erkennt am Zustand, ob etwas fällig ist; kein Modellaufruf ohne Kleinkindbezug; Rechnung der Schätzung samt „zu wenig geprüft“; die übrigen Tage des Fensters arbeiten Träger ab.
-- Fertig, wenn der Testfall bestanden ist und die Schätzung stimmt. Dafür liegt auf einem Branch der Katalog von `f00305be`, dem Stand vor den Nachträgen vom 1.1.2027. Ein Trockenlauf für Fürth prüft die Träger in der Reihenfolge eines Hashes ihrer OSM-Kennung: erst die eine Hälfte, daraus folgt die Schätzung für die andere, dann diese. Sie darf höchstens um den Faktor 2 danebenliegen. Insgesamt müssen mindestens 15 der 22 gefunden werden, die nachweislich fehlten: 4 Vereine und 4 Gemeinden aus den 21, 10 weitere Kirchengemeinden und 4 Vereine aus den offenen Funden.
+- Tests: Trägerergebnisse nur in `traeger`; eine halb gelesene Website liest der zweite Lauf mit ihrer Karte weiter; die Fristen 13 und 26 Wochen; `modus` erkennt am Zustand, ob etwas fällig ist; Träger, bei dem der Lotse nichts öffnet, kostet genau einen Modellaufruf; Rechnung der Schätzung samt „zu wenig geprüft“; verworfene Aufnahme ergibt `offen`; die übrigen Tage des Fensters arbeiten Träger ab.
+- Fertig, wenn der Testfall bestanden ist und die Schätzung stimmt. Beides zeigt ein Durchgang der Trägerliste für Fürth auf einem Branch mit dem Katalog von `f00305be`, dem Stand vor den Nachträgen vom 1.1.2027. Er prüft die Träger in der Reihenfolge eines Hashes ihrer OSM-Kennung: erst die eine Hälfte, daraus folgt die Schätzung für die andere, dann diese. Sie darf höchstens um den Faktor 2 danebenliegen. Insgesamt müssen mindestens 15 der 22 gefunden werden, die nachweislich fehlten: 4 Vereine und 4 Gemeinden aus den 21, 10 weitere Kirchengemeinden und 4 Vereine aus den offenen Funden.
 - Wird etwas davon verfehlt, bleibt die Trägerliste im Zeitplan aus, und der Testfall läuft nach der Verbesserung neu.
 
-**Testfall** (Eingabe `ausblenden`, Plan 0101, Nachtrag 2), je zwei Durchgänge aus Suche und Trägerliste. Ein Testlauf der Liste prüft sie ganz. „Genannt“ heißt: Eine Quelle nennt den Anbieter mit seiner richtigen Website.
+**Testfall.** „Genannt“ heißt: Eine Quelle nennt den Anbieter mit seiner richtigen Website.
 
-- **Fürth, zum Entwickeln:** Von den 21 werden 19 genannt und 17 aufgenommen.
-- **Oldenburg und Düsseldorf, zur Kontrolle:** Ihre 15 Sportvereine werden erst am Ende ausgeblendet und dürfen vorher zu nichts dienen, auch nicht zur Messung in Stufe 3. Mindestens 11 werden genannt, 9 aufgenommen. Ganz unbekannt sind sie nicht, denn die Oldenburger stehen in der Ursachentabelle; gemessen wurde an ihnen nichts.
+- **Fürth, zum Entwickeln:** Von den 21 werden 19 genannt und 17 aufgenommen, gezählt aus M5 (Suche) und dem Durchgang der Trägerliste aus Stufe 4.
+- **Oldenburg und Düsseldorf, zur Kontrolle:** Ihre 15 Sportvereine werden erst am Ende ausgeblendet und dürfen vorher zu nichts dienen, auch nicht zur Messung in Stufe 3. Ein Durchgang der Trägerliste je Stadt nennt mindestens 11 und nimmt 9 auf. Ganz unbekannt sind sie nicht, denn die Oldenburger stehen in der Ursachentabelle; gemessen wurde an ihnen nichts.
 - **Falsche Aufnahmen:** dieselbe Grenze und derselbe getrennte Prüfer wie in Stufe 1.
 
 Je verfehltem Anbieter nennt der Bericht die Stelle, an der er hängen blieb.
+
+**Läufe insgesamt:** 1 trocken (`vrr`), 3 live von Hand (`vrr`, `oldenburg`, `potsdam`), 1 mit den 23 Adressen, 1 Stichprobe der Trägerliste, 3 Durchgänge der Trägerliste (Fürth, Oldenburg, Düsseldorf). Läufe verschiedener Netze laufen nebeneinander (ADR 0068).
 
 ## Folgepläne
 
@@ -165,25 +177,25 @@ Je verfehltem Anbieter nennt der Bericht die Stelle, an der er hängen blieb.
 
 - Kein Code für eine einzelne Website, keine von Hand gepflegte Liste von Trägern.
 - Keine Anzeige der Vollständigkeit in der App. Das wäre eine eigene Ansicht mit Mockup.
-- Keine Änderung an der Pflege bekannter Anbieter und an den Richtern.
+- Keine Änderung an den Richtern. Die Pflege ändert sich nur, weil sie denselben Lotsen nutzt (E2).
 
 ## Risiken
 
-- **Zeit:** Eine Suche dauerte zuletzt 47 Minuten (Potsdam), 67 (Oldenburg) und 109 (Nürnberg mit Fürth). Ein Lauf endet spätestens nach 330 Minuten. Er hält die Spur seines Netzes, auch während er auf einen Platz wartet (ADR 0068), und kann dessen Nachtlauf so um Stunden verschieben. In den ersten Monaten füllt die Trägerliste das Fenster, danach sind nur wenige Träger fällig.
+- **Zeit:** Seit das Entdecken ganze Websites liest, dauert ein Lauf 208 Minuten für Fürth allein und 220 für Nürnberg mit Fürth, bei einem Zeitbudget von 240. Er hält die Spur seines Netzes, auch während er auf einen Platz wartet (ADR 0068), und kann dessen Nachtlauf so um Stunden verschieben. In den ersten Monaten füllt die Trägerliste das Fenster, danach sind nur wenige Träger fällig.
 - **Falsche Website bei gleichem Namen:** Name und Gemeinde müssen auf der Seite stehen, und der Anbieter-Richter sieht beides.
 - **Geratene Domains** treffen auch Unbeteiligte. Es bleibt bei einem Abruf der Startseite; ohne Name und Ort darauf folgt kein zweiter.
 - **Dubletten** zwischen Träger und Gemeinde: Der Anbieter-Richter kennt den Fall „Dublette unter anderem Namen“ (Plan 0098, D2).
 - **OSM ist lückenhaft:** Deshalb wird vor dem Bau gemessen, und die Messung weist aus, wie viele bekannte Anbieter die Liste nicht kennt.
 
-## Ergebnis des Trockenlaufs
+## Ergebnis des Trockenlaufs vom 1.1.2027
 
-Welche der 21 das heutige System ohne diesen Plan findet, steht in Plan 0101, Nachtrag 2. Der erste Lauf nahm 12 auf, ließ 5 als Klärfall liegen und nannte 4 nicht. Der Testfall verlangt 17 und 19. Die fehlenden sieben verteilen sich so:
+Lauf 53119715387, Einzelheiten in Plan 0101, Nachtrag 2. Er nahm 12 der 21 auf, ließ 5 als Klärfall liegen und nannte 4 nicht. Der Testfall verlangt 17 und 19. Die fehlenden sieben verteilen sich so:
 
 - **E3:** `asv-fuerth`, `cvjm-zirndorf`, `koki-landkreis-fuerth` und `tsv-sack` nannte keine Quelle.
 - **E2:** `vhs-suedlicher-landkreis-fuerth` (Hinweis über 200 Zeichen) und `bauchherzfamilie`.
-- **Neu, falsche Dublette:** `vhs-zirndorf` galt als Dublette von `ev-zirndorf-st-rochus`. `similarName` vergleicht Buchstaben, und in „vhs Zirndorf“ und „Ev. St. Rochus Zirndorf“ stellt der Ortsname die meisten.
+- **Falsche Dublette:** `vhs-zirndorf` galt als Dublette von `ev-zirndorf-st-rochus`, weil `similarName` Buchstaben vergleicht und der Ortsname die meisten stellt. Behoben mit Plan 0098.
 
-Das vierte Problem zeigen die Aufnahmen: **Sechs der 17 zusätzlichen stehen schon im Katalog,** nur unter anderem Namen (vhs Fürth, St. Lorenz Oberasbach, Veitsbronn, St. Michael, Heilig Geist, St. Johannis Burgfarrnbach). Bei vieren ist sogar der Host derselbe. Scharf gestellt stünden ihre Kurse doppelt in der App. Beides entscheidet künftig der Anbieter-Richter (Plan 0098, D2): Er bekommt Anbieter mit gleichem Host oder einem Ort in der Nähe vorgelegt, und der Code verwirft nach dem Namen allein nichts mehr. Die sieben Fälle gehören in seine Messung und in den Nachweis von Stufe 1. Solange er fehlt, läuft das Entdecken für Fürth nicht scharf.
+Außerdem standen sechs der 17 zusätzlichen Aufnahmen unter anderem Namen schon im Katalog (vhs Fürth, St. Lorenz Oberasbach, Veitsbronn, St. Michael, Heilig Geist, St. Johannis Burgfarrnbach), bei vieren mit demselben Host. Das entscheidet künftig der Anbieter-Richter (Plan 0098, D2), der solche Anbieter vorgelegt bekommt. Alle sieben Fälle gehören zu M5.
 
 ## Review, Runde 1 (2027-01-01) – Verdict: Überarbeiten
 
