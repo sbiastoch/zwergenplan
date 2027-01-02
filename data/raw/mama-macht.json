@@ -390,7 +390,7 @@
    "inputHash": "37f2b5b8d8692cbe9628b728f44b811e5107a6baf6aa076da0184f4a0d20a1b9",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "checkedAt": "2027-01-02T00:36:24+01:00",
    "changedAt": "2027-01-01T03:02:19+01:00",
    "read": {
     "whole": "2026-12-29T00:27:45+01:00",
@@ -675,7 +675,7 @@
    "inputHash": "a19c0a822e9b8d59158133b6679d7250b91d31c49856a78a4c13ab928d59eb57",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "checkedAt": "2027-01-02T00:36:24+01:00",
    "changedAt": "2027-01-01T06:20:12+01:00",
    "read": {
     "whole": "2027-01-01T06:20:12+01:00",
@@ -829,7 +829,7 @@
    "inputHash": "951feb3bdac56efda0f00a14d3dd99fbbabb466de4be1d324d8719a67a9d2b4e",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "checkedAt": "2027-01-02T00:36:24+01:00",
    "changedAt": "2027-01-01T06:20:12+01:00",
    "read": {
     "whole": "2027-01-01T06:20:12+01:00",
@@ -919,7 +919,7 @@
    "inputHash": "11961397eca0efa2f090127159b3d8cee856e650a3351b017907734cdf271cbc",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2027-01-01T11:22:44+01:00",
+   "checkedAt": "2027-01-02T00:36:24+01:00",
    "changedAt": "2027-01-01T06:20:12+01:00",
    "read": {
     "whole": "2027-01-01T06:20:12+01:00",
@@ -931,6 +931,185 @@
     ],
     "other": {
      "vorbei": "5-26,152-173"
+    }
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
+  },
+  "seite:https://kikudoo.com/mama-macht-1/courses/EPG1Xe?ref=pblc": {
+   "events": [
+    {
+     "providerId": "mama-macht",
+     "venueId": "mama-macht",
+     "title": "Eltern-Kind-Kurs Winterkinder 2026/2027 (Dez.–Feb. geborene Babys)",
+     "summary": "Spiel- und Krabbelgruppe für Babys der Winter-Jahrgänge, jeweils mit einer erwachsenen Begleitperson. Es gibt Bewegungs- und Spielanregungen, Lieder und Austausch unter Eltern.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "krabbelgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "119,00 € (1 Kind oder Zwillinge mit einer Begleitperson)",
+     "url": "https://kikudoo.com/mama-macht-1/courses/EPG1Xe?ref=pblc",
+     "sourceUrl": "https://kikudoo.com/mama-macht-1/courses/EPG1Xe?ref=pblc",
+     "age": {
+      "minMonths": 1,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzangabe (kein „Place Left“) angezeigt; Buchung über Kikudoo"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-06T09:15",
+        "end": "2027-04-06T10:15"
+       },
+       {
+        "start": "2027-04-13T09:15",
+        "end": "2027-04-13T10:15"
+       },
+       {
+        "start": "2027-04-20T09:15",
+        "end": "2027-04-20T10:15"
+       },
+       {
+        "start": "2027-04-27T09:15",
+        "end": "2027-04-27T10:15"
+       },
+       {
+        "start": "2027-05-04T09:15",
+        "end": "2027-05-04T10:15"
+       },
+       {
+        "start": "2027-05-11T09:15",
+        "end": "2027-05-11T10:15"
+       },
+       {
+        "start": "2027-05-18T09:15",
+        "end": "2027-05-18T10:15"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-02",
+      "since": "2027-01-02"
+     }
+    }
+   ],
+   "inputHash": "457ff76f16434476609b2af4abe66d68c78cfa761edbb5bb0989372d42f75d49",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-02T00:36:24+01:00",
+   "changedAt": "2027-01-02T00:36:24+01:00",
+   "read": {
+    "whole": "2027-01-02T00:36:24+01:00",
+    "until": "2028-01-02",
+    "excerpt": "d362bd55599aaaee",
+    "lines": "v5yRMJwB7KFTucdQGKicimm-m8CiTGINpKsEI7mcxW7zJShOO3_DTe4V2JGXqIsvezTLOt9HJjlSKpUMd4WthADOvMlCRl8aZ72js-hkVUsJuce8NeFFOT5mGVS8pnWOBV23cwBnxxgihTA2ayq1Uzwu3y8u3sCNFX2GWdtKcnHtV470F3rBvZyXJRw5GY-8XtOatZvtzhzVfi5llgmIMpHm-44g_CMvD2FgSCuY4WphZ9MAquuIrPMl7s-dHe1mKmTB50U09J-ve3sIiHQmEdTytYsEdlnHJQZTylFI1cSIXWeIJb0DUCxD5KIE27OXPgIueZlC3WJmfPzA0DUCxD5KIE27OXPgIueZlC3WldLnBb0DUCxD5KIE27OXPgIueZlC3WUIRhv40DUCxD5KIE27OXPgIueZlC3WWeFuTK0DUCxD5KIE27OXPgIueZlC3Wk2kHaT0DUCxD5KIE27OXPgIueZlC3WRLelLJ0DUCxD5KIE27OXPgIueZlC3Wr63VSKYdtQF_UFjXeYhgcpN0bjz7BFNqrXLJMvD2FgUFjXeYAuuRGgsEdlnHJQZTylFI1cSIXWeIJb0DUCxD5KIE27OXPgIueZlC3WJmfPzA0DUCxD5KIE27OXPgIueZlC3WldLnBb0DUCxD5KIE27OXPgIueZlC3WUIRhv40DUCxD5KIE27OXPgIueZlC3WWeFuTK0DUCxD5KIE27OXPgIueZlC3Wk2kHaT0DUCxD5KIE27OXPgIueZlC3WRLelLJ0DUCxD5KIE27OXPgIueZlC3Wr63VSKYdtQF_UFjXeYhgcpN0bjz7BFNqrXLJMvD2FgUFjXeYZ0p1hHINpKsEMh4tMbSeZcP-O3_DTe4V2JGXmiCH8N5_9qcvFBOV6ztHvcHoaVkjqtluljEa------",
+    "at": [
+     "39-40,49-88,96-135"
+    ],
+    "other": {
+     "kein-kinderangebot": "5-12,141-148",
+     "ohne-termin": "89-93,136-140"
+    },
+    "doubts": 2
+   },
+   "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
+   "auto": {
+    "checks": []
+   }
+  },
+  "seite:https://kikudoo.com/mama-macht-1/courses/EB6VlE?ref=pblc": {
+   "events": [
+    {
+     "providerId": "mama-macht",
+     "venueId": "mama-macht",
+     "title": "Frühlingskinder 2026 (Babys geb. März–Mai 2026)",
+     "summary": "Spiel- und Krabbelgruppe für Babys im ersten Lebensjahr mit Bewegungs- und Spielanregungen, Liedern, Fingerspielen und Babymassage. Eltern tauschen sich untereinander aus.",
+     "category": "krabbel-spielgruppen",
+     "topics": [
+      "krabbelgruppe",
+      "spielgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "119,00 €",
+     "url": "https://kikudoo.com/mama-macht-1/courses/EB6VlE?ref=pblc",
+     "sourceUrl": "https://kikudoo.com/mama-macht-1/courses/EB6VlE?ref=pblc",
+     "age": {
+      "minMonths": 7,
+      "maxMonths": 10
+     },
+     "availability": {
+      "status": "wenige",
+      "note": "Nur noch ein Platz frei; Anmeldung über Buchen"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-13T10:45",
+        "end": "2027-01-13T11:45"
+       },
+       {
+        "start": "2027-01-20T10:45",
+        "end": "2027-01-20T11:45"
+       },
+       {
+        "start": "2027-01-27T10:45",
+        "end": "2027-01-27T11:45"
+       },
+       {
+        "start": "2027-02-03T10:45",
+        "end": "2027-02-03T11:45"
+       },
+       {
+        "start": "2027-02-10T10:45",
+        "end": "2027-02-10T11:45"
+       },
+       {
+        "start": "2027-02-17T10:45",
+        "end": "2027-02-17T11:45"
+       },
+       {
+        "start": "2027-02-24T10:45",
+        "end": "2027-02-24T11:45"
+       }
+      ]
+     },
+     "verdict": {
+      "kind": "neu",
+      "on": "2027-01-02",
+      "since": "2027-01-02"
+     }
+    }
+   ],
+   "inputHash": "bdc40413b290f8de12f597c5c6b94fa72c0cf9f55608fbb4fcf44d5ea3ade279",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2027-01-02T00:36:24+01:00",
+   "changedAt": "2027-01-02T00:36:24+01:00",
+   "read": {
+    "whole": "2027-01-02T00:36:24+01:00",
+    "until": "2028-01-02",
+    "excerpt": "987aef1091d3020d",
+    "lines": "XQTNjzwB7KFTYwxB4Vicimm-v6pmCf96bLjoUMd4WthADOvMlCRl8aZ72js-hkVUsJuce8NeFFOT5mGVS8pnWOBV23cwBnxxgihTA2ayq1Uzwu3y8u3sCNFX2GWdtKcnHtV470F3rBvZyXJRw5GY-8JHA3bQl--ngyXtOatZvtzhzVfi5llgmIMpHm-44g_CMvD2FgSCuY4WKf8FSmquuIrPMl7s-dHe1mKmTB50U09J-ve3sIiHQmEdTytYsEdlnH96bLjoOvHcvWHJH7O50DUCxDL88397OXPgIuzeQKKiIYa_0F0DUCxDL88397OXPgIuzeQKKij4bp-40DUCxDL88397OXPgIuzeQKKix2a2vP0DUCxDL88397OXPgIuzeQKKiCJhdEB0DUCxDL88397OXPgIuzeQKKiB8mbBp0DUCxDL88397OXPgIuzeQKKi1ZbM4y0DUCxDL88397OXPgIuzeQKKihd7PZ2r63VSKYdtQF_UFjXeYE-p5OObjz7BFNqrXLJMvD2FgUFjXeYAuuRGgsEdlnH96bLjoOvHcvWHJH7O50DUCxDL88397OXPgIuzeQKKiIYa_0F0DUCxDL88397OXPgIuzeQKKij4bp-40DUCxDL88397OXPgIuzeQKKix2a2vP0DUCxDL88397OXPgIuzeQKKiCJhdEB0DUCxDL88397OXPgIuzeQKKiB8mbBp0DUCxDL88397OXPgIuzeQKKi1ZbM4y0DUCxDL88397OXPgIuzeQKKihd7PZ2r63VSKYdtQF_UFjXeYE-p5OObjz7BFNqrXLJMvD2FgUFjXeYFBOV6ztHvcHoaVkjqtluljEa------",
+    "at": [
+     "44-84,91-132"
+    ],
+    "other": {
+     "ohne-termin": "85-89,133-137"
     }
    },
    "partsHash": "65aa77f7898d3183a2b4b90264bfee58c784c57751f28f797c19afcd4d24b014",
@@ -957,6 +1136,16 @@
     "on": "2027-01-01",
     "text": "XHJG1bkrjkLC"
    }
+  },
+  "t8e8yksk": {
+   "places": {
+    "on": "2027-01-02",
+    "text": "bwE3Cx6wU65z"
+   }
   }
+ },
+ "pageSearch": {
+  "on": "2027-01-02",
+  "result": "nirgends"
  }
 }

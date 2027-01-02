@@ -5012,6 +5012,16 @@
       render: browser
       use: termine
       auto: 2027-01-01
+    - url: https://kikudoo.com/mama-macht-1/courses/EPG1Xe?ref=pblc
+      kind: html
+      render: browser
+      use: termine
+      auto: 2027-01-01
+    - url: https://kikudoo.com/mama-macht-1/courses/EB6VlE?ref=pblc
+      kind: html
+      render: browser
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: ja
     how: Kikudoo zeigt 'Place Left' bzw. 'Places Left' je Kurs; Kurse ohne Zusatz und 'Flex'-Einträge sind Interessentenlisten
@@ -6413,6 +6423,10 @@
       render: browser
       use: termine
       auto: 2027-01-01
+    - url: https://www.diakonie-duesseldorf.de/jugend-familie/kitas-tagespflege/ev-familienzentren/familienzentrum-urdenbach
+      kind: html
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: nein
     how: Anmeldung telefonisch oder per E-Mail beim Familienzentrum
@@ -6552,6 +6566,10 @@
       use: termine
       detail: https://www.efa-duesseldorf.de/kurse/alltag-gestalten/alleine-erziehen/kurs/
       hint: "Nur Treffs, zu denen Kinder unter 3 Jahren mitkommen; Ponyhof und Wochenendfahrten weglassen"
+    - url: https://www.efa-duesseldorf.de/weitere/stadtteil-kurse/sonderkategorie/Garath+-+Hellerhof/172
+      kind: html
+      use: termine
+      auto: 2027-01-01
   availability:
     shown: ja
     how: "Ampel je Kurs in der Liste: grün = frei, gelb = wenige Plätze, rot = ausgebucht (Warteliste möglich); Anmeldung im Warenkorb auf der Website"
