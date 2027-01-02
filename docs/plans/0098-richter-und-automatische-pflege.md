@@ -372,7 +372,7 @@ Neues ADR (Aufnahme von Anbietern ohne Mensch; ändert ADR 0033 und ADR 0051, Pu
 
 ### Stand der Umsetzung
 
-**Übergabe (2027-01-02):** Messwerte, offene Punkte und Prüflisten stehen in `docs/uebergabe-0098.md`. D5.1 ist noch nicht bestanden, D5.3 und die Nachtlauf-Proben stehen aus.
+**Übergabe (2027-01-02):** Messwerte, offene Punkte und Prüflisten stehen in `docs/uebergabe-0098.md`. D5.1 ist noch nicht bestanden, D5.3 und die Nachtlauf-Proben stehen aus. Der volle Lauf mit `high` endete nach 1.503 Aufrufen an der Bremse, Nürnberg blieb unvollständig.
 
 - **D2, Messung (2026-12-31):** 44 erfundene Fälle (`evals/anbieter/`), davon 30 von einem Agenten geschrieben, der die Anleitung nicht kannte. Opus mit `low`, `medium` und `high` und Sonnet mit `medium` nahmen in je zwei Läufen 0 von 19 falsch auf und übersahen 0 von 11 (`evals/aufnahme.md`). Die Fälle trennen die Einstellungen also nicht; es bleibt bei Opus `high`. Offen sind die 58 echten URLs aus D5.1.
 - **D5, Lesen (2026-12-31):** Auf Wunsch des Nutzers niedriger eingestellt. Vergleich an den 20 Lesefällen, je ein Lauf: Opus `low` 100 % der Termine gefunden und 91 % richtig, Sonnet `medium` 100 und 87 %, Sonnet `high` 100 und 85 %, bei fast gleicher Zeit (Opus `high` lief nicht mit). Das Entdecken liest deshalb mit Opus `low`. Der erste Entdecken-Eval (Suche `low`, Lesen `high`) brach nach zwei Stunden am Zeitlimit der Arbeitsumgebung ab und zählt nicht; alle weiteren lesen mit `low` und prüfen acht statt vier Anbieter gleichzeitig (`DISCOVER_CONCURRENCY=8`).

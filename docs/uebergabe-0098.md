@@ -17,8 +17,13 @@ Stand 2027-01-02, Branch `claude/optimistic-thompson-2wij23`. Alle Arbeit am Zwe
    - `vhs-sl-fuerth.de`: Die Notiz über weggelassene Orte hat mehr als 200 Zeichen; das löst Plan 0106, E2.
    - **Falsch aufgenommen:** nichts, aber von den drei als falsch beurteilten Adressen ist erst `vhs-erlangen.de` gemessen. Beide von `ebw-fuerth.de` (Dachverband, der wichtigste Fehlerfall) sind offen, weil der Geocoder mit HTTP 629 antwortete; später antwortete er wieder. D5.1 ist erst bestanden, wenn auch sie draußen bleiben.
    - Die Nachmessung (diese vier Hosts und `musikschule-fuerth.de`, das im Eval an 429 scheiterte) war eingereiht und ist auf Wunsch der übernehmenden Session abgesagt. Skript unten.
-2. **Der volle Lauf mit der gewählten Einstellung** (Suche `high`, Lesen `low`): Stand siehe unten unter „Läufe“. Steht dort „Kein Bericht vorhanden“, lief er beim Schreiben noch oder brach ab und muss vor der Freigabe wiederholt werden (Befehl ganz unten).
-3. **Freigabe durch den Prüfer (D5.3)** ist nicht begonnen. Er beurteilt die zusätzlichen Aufnahmen beider Eval-Läufe, den Zweifelsfall „Frauenfrühstück“ des Caritasverbands und 40 Verworfene. Die Listen stehen unten, für jeden Lauf mit Bericht. Die Gründe der Verwerfungen stehen nicht dabei, der Prüfer soll sie ohnehin nicht kennen. In `opus-low` noch ohne Urteil: MAWIBA Fürth, TV Vach 1903, Hebammenpraxis Venusweg, Caritasverband Nürnberg, Pfarrverband Nürnberg-Südwest/Stein.
+2. **Der volle Lauf mit der gewählten Einstellung** (Suche `high`, Lesen `low`) ist gelaufen, aber **unvollständig**. Nach 220 Minuten und 1.503 Modellaufrufen griff die Bremse für Aufrufe (`brake: aufrufe`, `DISCOVER_BRAKES`), nicht das Zeitbudget. In Nürnberg blieben drei Kandidaten unbewertet, darunter Post SV Nürnberg aus der Stichprobe. Im Betrieb gälte Nürnberg damit nicht als fertig.
+   - 18 von 20 der Stichprobe gefunden, 15 wiedergefunden (`low`: 16 und 15). 33 Aufnahmen, davon 18 zusätzlich: 7 als passend beurteilt, 11 ohne Urteil. Falsch nach vorhandenem Urteil: keine. Der Ertrag wurde nicht gemessen.
+   - Nicht wiedergefunden: `kath-st-martin-nordstadt` und `staatstheater-nuernberg-familie` (nicht gefunden), `post-sv-nuernberg` (Bremse), `schwimmschule-baer-ritterbad` (Veranstalter nicht belegt), `musikschule-fuerth`.
+   - **Zu klären, `musikschule-fuerth`:** Trotz 429 in der Erkundung kam der Beweis bis zum Richter. Der urteilte `unpassend`, weil die Kurse in Fürth und nicht in Nürnberg stattfinden, obwohl der Kandidat in der Region Fürth geprüft wurde. Ob ihm das falsche Gebiet vorgelegt wurde, ist nicht untersucht.
+   - **Vor dem nächsten vollen Lauf die Bremse anheben.** D4 sieht das Doppelte des Gemessenen vor; gemessen sind mindestens 1.503 Aufrufe.
+   - HTTP 629 des Geocoders trat in den Meldungen dieses Laufs nicht auf.
+3. **Freigabe durch den Prüfer (D5.3)** ist nicht begonnen. Er beurteilt die zusätzlichen Aufnahmen beider Eval-Läufe, den Zweifelsfall „Frauenfrühstück“ des Caritasverbands und 40 Verworfene. Die Listen stehen unten, für jeden Lauf mit Bericht. Die Gründe der Verwerfungen stehen nicht dabei, der Prüfer soll sie ohnehin nicht kennen. Ohne Urteil aus beiden Läufen: TV Vach 1903, Hebammenpraxis Venusweg, Caritasverband Nürnberg, Pfarrverband Nürnberg-Südwest/Stein, Sabrinas Entdeckerwelt, SB Bayern 07, TV Nürnberg-Reichelsdorf, Seelsorgebereich Nürnberg Südstadt-West (die Fund-Adresse ist ein Programmheft mit „2025“ im Namen, das Modell las das 1. Halbjahr 2027), Musikgarten Silvia Cuesta, Tuspo Nürnberg, Pfarrei Heilige Edith Stein. MAWIBA Fürth gilt unter der Adresse des zweiten Laufs als passend, unter der des ersten steht das Urteil aus.
 4. **Zwei Trockenläufe des Nachtlaufs mit den Aufnahmen (D5, Punkt 4)** sind nicht begonnen.
 5. **`main` übernehmen.** Ein Probelauf gegen `492a446e` ergab Konflikte in `docs/adr/0063-abruf-ohne-feste-zahl.md`, `docs/architecture.md` und `scripts/pipeline/io/browser.ts`.
 6. **Rest von D6:** ADR 0066 annehmen und in ADR 0033 und 0051 (Punkte 2 und 5) darauf verweisen; Nachträge in ADR 0062, 0060 und 0063 (Punkt 8), `CLAUDE.md`, Skill, `architecture.md` und Plan 0050 (S5 und S6 gehen in 0098 auf); die Zeilen der Evals in `evals/results.md`; die Tokenzahl der größten Nachricht ans Bewerten in Plan 0102; `DISCOVER_CONCURRENCY: 8` in `discover.yml`, denn so liefen die Messungen.
@@ -169,9 +174,123 @@ Verworfen (Adresse):
 - https://www.fbs-nuernberg.de/die-fbs/konzept/
 - https://fischbach-evangelisch.de/unsere-gemeinde/gruppen-kreise/
 
-### Eval: Suche Opus `high`, Lesen Opus `low`
+### Eval: Suche Opus `high`, Lesen Opus `low` (unvollständig, Bremse für Aufrufe; 15 von 20 wiedergefunden, 18 zusätzlich)
 
-Kein Bericht vorhanden.
+- Dauer 220 Min.
+- Geocoder: 96 Anfragen an Nominatim, 84 Min. Wartezeit
+- Region Fürth: 9 würden aufgenommen, 44 verworfen, 38 Klärfälle, 55 im Vorfilter (von 228 Kandidaten)
+- Region Nürnberg: 24 würden aufgenommen, 27 verworfen, 37 Klärfälle, 49 im Vorfilter (von 200 Kandidaten)
+- Eingabe-Tokens des größten Aufrufs je Schritt (bei der Suche über alle Runden summiert): search 601164 (20 Aufrufe), assess 215434 (172 Aufrufe), extract 40189 (1004 Aufrufe), admission 104255 (210 Aufrufe), appeal 103417 (45 Aufrufe), provider 97813 (52 Aufrufe)
+
+Aufgenommen (ID, Fund-Adresse, erstes Angebot):
+
+- `volkshochschule-fuerth-ggmbh`: https://www.vhs-fuerth.de/programm/gesellschaft-junge-vhs.html?action%5B93%5D=category&cat_ID=477-CAT-KAT83#cnt – Eltern-Kind-Turnen (1½ bis 2½ Jahre), mittwochs, 13.01.2027
+- `sabrinas-entdeckerwelt`: https://sabrinasentdeckerwelt.com/ – Abenteuerland 11–36 Monate (Donnerstag), 21.01.2027
+- `schwimmschule-swimmerfirst`: https://www.swimmerfirst.de/ – Babyschwimmen Freitag 9 Uhr (Block Januar–Februar 2027), 15.01.2027
+- `musikfuechse-monja-fuchs`: https://musikfuechse.com/musikgarten-musikkurse-und-musikgruppen-fuer-babys-und-kleinkinder/ – Musikfüchse Baby II – Mo 9:30 Kraftshof, ab November, 11.01.2027
+- `schwimmschule-barbara-nestler`: https://www.schwimmschule-barbara-nestler.de/anmeldung-fuer-babyschwimmen/ – Babyschwimmen ab 5 Monaten (Mittwoch, Start 20.01.2027), 20.01.2027
+- `mawiba-fuerth-tanzen-mit-baby-kathrin-corominas`: https://tanzenmitbaby-fuerth.de/tanzen-sport-mit-baby/ – MAWIBA Special: Tanz & Yoga (mit oder ohne Baby), 07.01.2027
+- `turnverein-vach-1903-e-v`: https://www.tv-vach.de/eltern-kind-turnen – Eltern-Kind-Turnen Gruppe 1 (Dienstag, 15:00 Uhr), 05.01.2027
+- `hebammenpraxis-wunderwerk-cadolzburg`: https://www.hebammen-wunderwerk.de/kurse – Rückbildungsgymnastik mit oder ohne Kind (Dienstag), 05.01.2027
+- `hebammenpraxis-venusweg`: https://www.hebammenpraxis-venusweg.de/ – Rückbildung mit Baby, dienstags ab Februar (Karin Gröpel), 02.02.2027
+- `cvjm-nuernberg-gostenhof-e-v`: https://www.evangelische-termine.de/veranstaltungen?vid=1496&itemsPerPage=10000 – Mini-Club für Kinder von 1 bis 3 Jahren (dienstags), 12.01.2027
+- `caritasverband-nuernberg-e-v`: https://www.caritas-nuernberg.de/ – Frauenfrühstück mit wechselnden Themen, 05.01.2027
+- `evang-luth-kirchengemeinde-st-johannis-nuernberg`: http://www.st-johannis-nuernberg.de – Krabbelgruppe am Montagvormittag (Familienzentrum Julienstraße), 04.01.2027
+- `evang-luth-pfarrei-nuernberg-suedstadt-evangelisch`: https://www.evangelischimsueden-nuernberg.de/krabbelgruppen – Mutter/Vater-Kind-Gruppe Steinbühl (Christuskirche), 05.01.2027
+- `brk-familienzentrum-kreisverband-nuernberg-stadt`: https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder.html – Singen mit dem Baby (4–18 Monate), 13.01.2027
+- `frankenracker`: https://www.frankenracker.de/babymassage – Kunterbunt bewegte Waldspielgruppe 1–3 Jahre, Winterkurs (Dienstag), 26.01.2027
+- `zoff-harmonie`: https://zoff-harmonie.de/ – PEKiP (Babys geb. April–Juni 2026), 19.01.2027
+- `pfarrverband-nuernberg-suedwest-stein`: https://www.pvnsws.de/aktiv-sein/kinder-familien/ – Eltern-Kind-Gruppe Stein (montags), 04.01.2027
+- `hebamme-elena-paulus`: https://www.elena-paulus.de/kurse – Babymassage (4 Wochen bis 6 Monate), 06.04.2027
+- `die-familienbox`: https://www.diefamilienbox.de/pekip/ – Bauch-Beine-Beckenboden nach der Rückbildung (mit/ohne Baby), 04.01.2027
+- `elterninitiative-babyschwimmen-e-v-sibeliusbad`: http://www.sibeliusbad.de/wg/bschw.php – AquaBaby Basis am Montag (Babys geb. Aug.–Okt. 2026), 04.01.2027
+- `sb-bayern-07-e-v`: https://bayern07.de/schwimmen/baby-und-kleine-kinder-kurs-wasser-gewoehnung – Babyschwimmen mit Eltern (Freitag, Langwasserbad), 08.01.2027
+- `mutherstudio`: https://mutherstudio.com/mamababyyoga – Mama, Mini & Mental Health – Mutter-Kind-Kurs (ca. 0–18 Monate), 13.01.2027
+- `tv-nuernberg-reichelsdorf-e-v-1928`: https://www.tv-nbg-reichelsdorf.de/sportangebot/turnen-und-tanzen/ – Eltern-Kind-Turnen Gruppe II (Mittwoch), 06.01.2027
+- `sportfreunde-grossgruendlach-e-v`: https://sfg-sport.de/fit-for-kids/eltern-kind-turnen – Eltern-Kind-Turnen am Mittwoch (1½–4 Jahre), 06.01.2027
+- `tsv-katzwang-05-e-v`: https://home.tsv-katzwang.de/pages/abteilungen/turnen.php – Eltern-Kind-Turnen #1 (Dienstag, frühe Gruppe), 05.01.2027
+- `djk-nuernberg-eibach-e-v`: https://www.djk-eibach.de/abteilungen/turnen/ – Eltern-Kind-Turnen (1–2,5 Jahre), 06.01.2027
+- `tsv-1846-nuernberg-e-v`: https://www.tsv1846nuernberg.de/turnen/ – Eltern-und-Kind-Turnen (1,5–3 Jahre), 04.01.2027
+- `zentrum-kobergerstrasse-e-v`: https://www.zentrum-koberger.de/koberger-minis-midis-maxis/ – Koberger Midis – offenes Café für Eltern mit Babys (6–12 Monate), 12.01.2027
+- `seelsorgebereich-nuernberg-suedstadt-west`: https://ssb-nsw.org/wp-content/uploads/go-x/u/f4b7afdb-9cb9-40ea-84b3-f8b729153734/NHK_Programm-2025-HJ2_1.pdf – Krabbelgruppe (montags, 0–3 Jahre), 04.01.2027
+- `musikgarten-silvia-cuesta`: https://musikgarten-cuesta.beeaware.de/kurse – Musikgarten Babys II (12.–20. Lebensmonat), 14.04.2027
+- `melanchthonkirche-nuernberg-ziegelstein`: https://www.melanchthonkirche-ziegelstein.de/angebote/kinder-und-familie/ – Miniclub am Mittwochnachmittag, 06.01.2027
+- `tuspo-nuernberg`: https://tuspo-nuernberg.de/freizeitangebote/tag-des-kinderturnens/ – Mini-KiSS ab 2 Jahren – Montag, Tuspo Halle, 04.01.2027
+- `pfarrei-heilige-edith-stein-nuernberg-langwasser`: https://www.katholisch-in-langwasser.de/angebote/familien/ – Kinderkirche Öki am Sonntag, 03.01.2027
+
+Verworfen (Adresse):
+
+- https://www.evangelische-termine.de/veranstaltungen?vid=836&itemsPerPage=10000
+- https://www.evangelische-termine.de/veranstaltungen?vid=821&itemsPerPage=10000
+- https://www.evangelische-termine.de/veranstaltungen?vid=825&itemsPerPage=10000
+- https://www.stadtteilnetzwerke-fuerth.de/
+- http://www.muetterzentrum-fuerth.de/index.php/kurse-kopie.html
+- http://www.kurz.de/de/
+- http://www.muetterzentrum-fuerth.de/index.php/mehrgenerationenhaus_muetterzentrum_fuerth_fabel.html
+- https://www.fuerth.de/desktopdefault.aspx/tabid-39/287_read-4091/
+- https://www.ebw-fuerth.de/veranstaltungen-in-den-mitgliedseinrichtungen/
+- http://www.sportbootausbildungszentrum.de/
+- https://www.hebammen-fuerth.de/
+- http://www.hebammen-fuerth.de/Team/Rose-Bradfield
+- http://www.muetterzentrum-fuerth.de/index.php/fuer-erwachsene.html
+- https://freiraum-fuerth.de/Kurse-Gruppen-A-Z/
+- https://www.maria-magdalena-fuerth.de/gemeindegruppen/krabbelgruppe
+- https://www.kikudoo.com/mawiba-mit-kathrin-furth
+- https://www.kikudoo.com/ninas_mawiba
+- https://www.kinderhaus-cadolzburg.de/Unser-Kursangebot/
+- https://www.familienzentrum-stein.de/pekip/
+- https://fuerth-stjohannis.de/veranstaltungen-und-gottesdienste
+- http://hebammenhaus.de/?page_id=10105
+- https://www.numina.me/deine-begleitung
+- https://tv-fuerth.de/turnen/eltern-kind-turnen/
+- https://www.cbreuer-eeh.de/
+- https://www.lionspa.de/
+- https://hebamme-christine-bleisteiner.de/babymassage/
+- https://mtvstadeln-turnen.de/eltern_kind_turnen.htm
+- https://www.kilili.de/musikgarten
+- https://sbfuerthwest.kirche-bamberg.de/menu-2-christkoenig-fierth/06-gruppen-und-kreise-christkoenig/krabbelgruppe
+- https://www.kinderhaus-cadolzburg.de/Unser-Verein/
+- https://freiraum-fuerth.de/Wochenplan/
+- http://www.familienzentrum-stein.de/krabbelgruppe/
+- https://www.veitsbronn-evangelisch.de/?page=1
+- https://www.herzenskinder-fuerth.de/babykurse
+- http://hebammenhaus.de/?page_id=10126
+- https://www.vhs-landkreis-fuerth.de/angebote/?ku_kategorie_id=71
+- https://www.lorenz-oberasbach.de/da-ist-was-los/familien/eltern-kind-treff
+- http://cvjm-fuerth.de/angebote/kindergruppen/krabbelgruppe.html
+- https://www.cvjm-fuerth.de/krabbelgruppe
+- https://www.herzenskinder-fuerth.de/babykurse/kurstermine-f%C3%BCrth/
+- https://www.veitsbronn-evangelisch.de/termine/gruppen
+- https://www.lorenz-oberasbach.de/da-ist-was-los/familien
+- https://www.veitsbronn-evangelisch.de/termine
+- https://christkoenig-fuerth.de/menu-2-christkoenig-fierth/06-gruppen-und-kreise-christkoenig/krabbelgruppe
+- https://www.evangelische-termine.de/veranstaltungen?vid=1535&itemsPerPage=10000
+- http://www.keb-nuernberg.de/
+- http://www.kircheneintrittsstelle-nuernberg.de/
+- http://www.stmartha.de
+- https://www.evangelische-stadtakademie-nuernberg.de
+- https://kirchemitzukunft.de/index.html
+- https://katholisch.de/dossier/122-kirchenjahr
+- https://www.evangelisch-in-langwasser.de/pgk-aktuelles.html
+- https://www.diefamilienbande.de/adresse/
+- https://www.nooris.studio/event/krabbelgruppe
+- https://www.kilili.de/kurse
+- https://www.st-lukas-nuernberg.de/category/gruppenkreise/kinder/
+- https://www.kikudoo.com/sissioettl
+- https://wasserperle.info/kursuebersicht-nuernberg-sebastianspital
+- https://tsvaltenfurt.meinbahnwerk.de/
+- https://www.diefamilienbande.de/hebammenleistungen/
+- https://www.nestherz.de/kurse-vor-ort/
+- https://evang-familienzentrum-julienstr.de/angebote/
+- https://ekk-gemeinde.kirche-kraftshof.de/kinder-jugendliche/kinder-und-jugendgruppen/miniclub/
+- https://www.hebamme-elef.de/index.php/kurse-und-termine
+- http://www.st-andreas-nuernberg.de/miniclubs/
+- https://eibach-evangelisch.de/unsere-gemeinde/
+- https://www.nuernberg.de/internet/kuf_kultur/kulturladen_gartenstadt.html
+- https://st-matthaeus-n.de/veranstaltungsort/gemeindehaus-st-matthaeus-miniclub-raum/
+- https://www.nikodemuskirche-nbg.de/veranstaltungen
+- https://www.emmaus-nuernberg.de/files/content/dokumente/kirchenboten/2025/2025-12%20KiBo%20Dez-Feb.pdf
+- https://st-karl-nuernberg.de/gemeindeleben/miniclub-1
 
 ### Die 58 Adressen mit Opus `high`, Hauptlauf (am Ende durch Wartezeit auf den Geocoder abgeschnitten)
 
@@ -390,3 +509,10 @@ process.exit(0);
 ```
 
 Das Eval lief mit `DISCOVER_CONCURRENCY=8 LLM_MODEL_EXTRACT=opus LLM_MODEL_FALLBACK=opus LLM_EFFORT_EXTRACT=low node scripts/pipeline/cli.ts discover --dry-run --eval --model opus --effort high --run-dir <Ausgabeordner>`.
+
+## Zeilen für `evals/results.md`
+
+```
+| 2027-01-02 | Suche/Bewerten opus/low, Beweis opus/low (Fallback opus), Richter opus/low, opus/high, Anbieter opus/high | nein | 20 (10/10) | 16 (10/6) | 4 | 16 (10/6) | 16 (10/6) | 16 (10/6) | 16 (10/6) | 15 (10/5) | 88 % (13) | sammelkalender 2, suche 15, verzeichnis 4 | 61 | 12 | 0 (5 unbeurteilt) | 7 (schwimmschule-swimmerfirst, kerstin-fuchs-die-frau-fuchs, schwimmschule-barbara-nestler, tsv-1895-burgfarrnbach-e-v, frankenracker, tsv-katzwang-05-e-v, intercultura-deutsch-spanischer-verein-fuer) | 1377 | $214.09 | 240 Min. | brk-familienzentrum aufgenommen; cvjm-gostenhof-miniclub aufgenommen; die-familienbox aufgenommen; djk-eibach aufgenommen; ev-melanchthon-ziegelstein nicht gefunden; ev-st-johannis aufgenommen; ev-suedstadt-krabbelgruppen aufgenommen; hebamme-elena-paulus aufgenommen; hebammen-wunderwerk aufgenommen; kath-st-martin-nordstadt aufgenommen; musikfuechse aufgenommen; musikschule-fuerth klärfall (Beweis ohne Abruf: musikschule-fuerth.de: HTTP 429); mutherstudio nicht gefunden; post-sv-nuernberg aufgenommen; schwimmschule-baer-ritterbad aufgenommen; staatstheater-nuernberg-familie nicht gefunden; tsv-1846-nuernberg aufgenommen; vhs-fuerth aufgenommen; zentrum-kobergerstrasse nicht gefunden; zoff-harmonie aufgenommen |
+| 2027-01-02 | Suche/Bewerten opus/high, Beweis opus/low (Fallback opus), Richter opus/low, opus/high, Anbieter opus/high | nein | 20 (10/10) | 18 (10/8) | 2 | 18 (10/8) | 17 (9/8) | 17 (9/8) | 17 (9/8) | 15 (8/7) | – | sammelkalender 2, suche 16, verzeichnis 4 | 75 | 16 | 0 (11 unbeurteilt) | 7 (schwimmschule-swimmerfirst, schwimmschule-barbara-nestler, mawiba-fuerth-tanzen-mit-baby-kathrin-corominas, frankenracker, elterninitiative-babyschwimmen-e-v-sibeliusbad, sportfreunde-grossgruendlach-e-v, tsv-katzwang-05-e-v) | 1503 | $263.91 | 220 Min. | brk-familienzentrum aufgenommen; cvjm-gostenhof-miniclub aufgenommen; die-familienbox aufgenommen; djk-eibach aufgenommen; ev-melanchthon-ziegelstein aufgenommen; ev-st-johannis aufgenommen; ev-suedstadt-krabbelgruppen aufgenommen; hebamme-elena-paulus aufgenommen; hebammen-wunderwerk aufgenommen; kath-st-martin-nordstadt nicht gefunden; musikfuechse aufgenommen; musikschule-fuerth klärfall (unpassend: Alle Eltern-Kind-Kurse finden in Fürth (Südstadtpark 1) statt, nicht ); mutherstudio aufgenommen; post-sv-nuernberg nicht bewertet (Lauf vor dem Bewerten beendet (Bremse, Zeit)); schwimmschule-baer-ritterbad klärfall (Anbieter unklar: aufnehmen ohne Beleg: keine gültigen Zeilen für den Veranstalte); staatstheater-nuernberg-familie nicht gefunden; tsv-1846-nuernberg aufgenommen; vhs-fuerth aufgenommen; zentrum-kobergerstrasse aufgenommen; zoff-harmonie aufgenommen |
+```
