@@ -67,7 +67,7 @@ Ein neuer Schritt `scout` („Lotse“) ersetzt in `exploreSite` die Warteschlan
 
 **Aufteilung im Code:**
 
-- **`lib/site-crawl.ts` holt.** `CrawlRules` bekommt `scout: { next(seiten) }`. Ist die Regel gesetzt, sammelt `follow` Links, statt sie einzureihen. Ist die Warteschlange leer, übergibt `exploreSite` die neu gelesenen Seiten mit ihren vorlegbaren Links und reiht ein, was zurückkommt; kommt nichts, ist die Website fertig. Jede Adresse holt ein Lauf höchstens einmal, auch wenn `next` sie noch einmal nennt, sonst endete die Schleife nicht. Alles andere bleibt: Ende eines Hosts, Fehlerzähler, robots.txt, Abstände, Weiterleitungen und die Regel gegen endlose Kalender (`siteMemory`: Links einer Kopie oder der zweiten Seite hintereinander ohne neue Zeile werden nicht vorgelegt). Ohne `scout` verhält sich `exploreSite` wie heute; das Entdecken nutzt das bis Stufe 3.
+- **`lib/site-crawl.ts` holt.** `CrawlRules` bekommt `scout: { next(seiten) }`. Ist die Regel gesetzt, sammelt `follow` Links, statt sie einzureihen. Ist die Warteschlange leer, übergibt `exploreSite` die neu gelesenen Seiten mit ihren vorlegbaren Links und reiht ein, was zurückkommt; kommt nichts, ist die Website fertig. Jede Adresse holt ein Lauf höchstens einmal, auch wenn `next` sie noch einmal nennt, sonst endete die Schleife nicht; die eine Ausnahme ist der zweite Abruf mit Browser nach `ohne Inhalt`. Alles andere bleibt: Ende eines Hosts, Fehlerzähler, robots.txt, Abstände, Weiterleitungen und die Regel gegen endlose Kalender (`siteMemory`: Links einer Kopie oder der zweiten Seite hintereinander ohne neue Zeile werden nicht vorgelegt). Ohne `scout` verhält sich `exploreSite` wie heute; das Entdecken nutzt das bis Stufe 3.
 - **`lib/site-map.ts` wählt aus, was vorgelegt wird** (neue, geänderte und fällige Seiten, E3), und schreibt das Gedächtnis fort.
 - **`lib/scout.ts` fragt:** Nachricht, Pakete, Prüfung der Antwort, eine Wiederholung. Vorbild ist `runParts` in `lib/admission.ts`. Die Pakete einer Website laufen nacheinander, jedes sieht die Urteile der vorigen.
 
@@ -90,14 +90,16 @@ Ein neuer Schritt `scout` („Lotse“) ersetzt in `exploreSite` die Warteschlan
 - die neuen und veränderten Seiten mit Nummer und ganzem Text, wie ihn der Leser bekäme; geht eine Liste weiter (`nextPage`, `hasPager`), steht das dabei. Haben zwei Adressen denselben Text, kommt er einmal, und das Urteil gilt für beide
 - die neuen Links mit Nummer: Linktext, Adresse, Seite, auf der er steht, „fremde Website“
 
-Ein Paket fasst 100.000 Zeichen Seitentext und Links (rund 30.000 Tokens; der feste Teil zählt nicht mit). Was nicht hineinpasst, folgt in der nächsten Nachricht, gekürzt wird nichts. Eine Seite, die allein größer ist, wird geteilt, und es gilt das beste Urteil ihrer Teile (`neu` vor `bekannt` vor `keine`).
+Ein Paket fasst 100.000 Zeichen Seitentext und Links (rund 30.000 Tokens; der feste Teil zählt nicht mit). Was nicht hineinpasst, folgt in der nächsten Nachricht, gekürzt wird nichts. Eine Seite, die allein größer ist, wird geteilt, und es gilt das beste Urteil ihrer Teile (`neu` vor `bekannt` vor `keine` vor `ohne Inhalt`).
 
 **Die Antwort** (strenges Schema):
 
-- `seiten[]`: `nr`, `angebote` (`neu`, `bekannt`, `keine`), `was` (ein Satz)
+- `seiten[]`: `nr`, `angebote` (`neu`, `bekannt`, `keine`, `ohne Inhalt`), `was` (ein Satz)
 - `weiterlesen[]`: Nummern der Seiten, deren Liste der Code bis zum Ende holen soll; sie kommen mit dem ganzen Text und den Links aller Folgeseiten noch einmal
 - `oeffnen[]`: Nummern der Links, das Wichtigste zuerst
 - `notiz`: wie die Website aufgebaut ist und was man beim nächsten Mal wissen muss
+
+**`ohne Inhalt`** heißt: Auf der Seite steht nur ein Gerüst, etwa Menü und Cookie-Hinweis, weil der Browser sie erst zusammenbaut. Der Code holt sie dann im selben Lauf einmal mit Browser und legt sie wieder vor. In der Karte steht danach `browser: true`, und jeder spätere Lauf holt sie gleich so, sonst wiche ihre Prüfsumme jede Woche vom ersten Text ab. Bringt auch der Browser nichts, gilt `keine`. Heute entscheidet darüber eine feste Liste im Code (`looksEmpty`); sie ließ die Seite von BauchHerzFamilie in Fürth dreimal als fertig durchgehen (Plan 0106).
 
 Nummern, die nicht in der Nachricht standen, gelten nicht. Eine unlesbare Antwort und eine, in der eine Seite fehlt, wird einmal wiederholt. Dann bleibt offen, worüber sie entscheiden sollte (E3). Wahllos gelesen wird nie.
 
@@ -134,12 +136,12 @@ Sonst bleibt alles: Haiku liest, der Aufnahme-Richter (Opus) entscheidet, was an
 
 - `neuAb`: Tag, ab dem alles von vorn beginnt
 - `notiz`: vom Lotsen
-- `gelesen[]`: jede beurteilte Seite außer denen im Katalog: Adresse, Urteil, Satz, Prüfsumme des ganzen Textes (Zahlen und Daten eingeschlossen), Tag des letzten Abrufs und `ganz`, wenn der Lotse die Liste weiterlesen ließ. Dann holt sie auch jeder spätere Lauf ganz, und die Prüfsumme gilt für alle ihre Seiten; sonst nur für die erste
+- `gelesen[]`: jede beurteilte Seite außer denen im Katalog: Adresse, Urteil, Satz, Prüfsumme des ganzen Textes (Zahlen und Daten eingeschlossen), Tag des letzten Abrufs, `browser` (E1) und `ganz`, wenn der Lotse die Liste weiterlesen ließ. Dann holt sie auch jeder spätere Lauf ganz, und die Prüfsumme gilt für alle ihre Seiten; sonst nur für die erste
 - `gesehen`: Prüfsummen der Links, über die er entschieden hat, aus Adresse **und** Linktext, gepackt wie heute `besucht`. Ein neuer Titel unter einer nie geöffneten Adresse wird also wieder vorgelegt
 - `offen[]`: gewählt, aber noch nicht gelesen, oder gelesen, aber noch nicht beurteilt; auch eine Startseite, über deren Links noch nicht entschieden ist, sonst gälte ein Anbieter nach einer halben Antwort als fertig
 - `unbewiesen[]`: Urteil `neu`, aber der Beweis fehlt oder scheiterte
 
-**Erledigt ist eine Seite erst,** wenn der Lotse sie beurteilt und über alle ihre Links entschieden hat. Bis dahin steht sie in `offen`; `gesehen` nimmt nur Links auf, zu denen eine gültige Antwort vorliegt. Was gar nicht vorgelegt wird (Blätterlinks, Links einer Kopie), hält keine Seite offen. Eine gewählte Seite, die es nicht gibt oder die gesperrt ist, verlässt `offen`; eine, die nur gestört war (`isPassing`), bleibt. Verwirft das Größenbudget einen Anhang, ruht die Seite wie heute (`budget`); scheitert das Anhängen, steht sie in `unbewiesen`.
+**Erledigt ist eine Seite erst,** wenn der Lotse sie beurteilt und über alle ihre Links entschieden hat. Bis dahin steht sie in `offen`; `gesehen` nimmt nur Links auf, zu denen eine gültige Antwort vorliegt. Was gar nicht vorgelegt wird (Blätterlinks, Links einer Kopie), hält keine Seite offen. Eine gewählte Seite, die es nicht gibt oder die gesperrt ist, verlässt `offen`; eine, die nur gestört war (`isPassing`), bleibt. Verwirft `katalog-budget` einen Anhang, weil der Build damit scheitert, ruht die Seite wie heute acht Wochen; scheitert das Anhängen, steht sie in `unbewiesen`.
 
 **Was ein Lauf holt,** in dieser Reihenfolge:
 
@@ -173,7 +175,7 @@ Ein Text des starken Modells an den Leser einer bestimmten Terminseite: wo das P
 
 **Wo sie steht:** in `karten[].lesehilfen[]` (Seite, Text, Prüfsumme der Seite, für die sie geschrieben wurde, im Entdecken dazu `nurNeues`, E6), nicht im Katalog. Der Nachtlauf liest `data/discover/` schon heute. So bleibt `data/providers.yaml`, was Menschen pflegen, G2 und das Datenschema ändern sich nicht, und `hint` bleibt für das, was ein Mensch weiß.
 
-**Nur der Leser sieht sie.** `refreshProvider` bekommt die Lesehilfen des Anbieters je Einheit (`unitIdOf`, denn manche Seiten unterscheiden sich nur in der Abfrage). Den Zustand liest der Nachtlauf dafür auch ohne Geocoder. `readMessage` hängt die der eigenen Seite an deren `hint` an, von Hand Geschriebenes zuerst; Prompt und Antwortschema bleiben gleich. In die Prüfsumme des Auszugs (`excerptHash`) geht sie nur ein, wenn es eine gibt. Eine neue, geänderte oder entfernte Lesehilfe lässt also genau ihre Seite neu lesen und keine andere. Alle Prüfer bekommen sie nicht, denn sie bekommen den Katalogeintrag, und dort steht sie nicht: ID-Gate, Aufnahme-Richter, zweite Instanz, „Lücken“, Güteprüfung. Auch der zweite Blick auf Aussortiertes (`recheck`) bekommt eine Nachricht ohne sie, denn er soll gerade finden, was der Leser zu Unrecht wegließ. Ausnahme ist die Zeilenprüfung, wo sie heute `hint` liest: Erklärt die Lesehilfe „Käfer = ab 10 Monate“, wäre der Einwand „kein Alter in den Zeilen“ sonst falsch und drängte den Leser, das Angebot wegzulassen. Lässt der Leser wegen einer falschen Lesehilfe ein Angebot weg, sieht der Richter des ID-Gates es noch auf der Seite stehen, und es bleibt (ADR 0067).
+**Nur der Leser sieht sie.** `refreshProvider` bekommt die Lesehilfen des Anbieters je Einheit (`unitIdOf`, denn manche Seiten unterscheiden sich nur in der Abfrage). Den Zustand liest der Nachtlauf dafür auch ohne Geocoder. `readMessage` hängt die der eigenen Seite an deren `hint` an, von Hand Geschriebenes zuerst; Prompt und Antwortschema bleiben gleich. In die Prüfsumme des Auszugs (`excerptHash`) geht sie nur ein, wenn es eine gibt. Eine neue, geänderte oder entfernte Lesehilfe lässt also genau ihre Seite neu lesen und keine andere. Alle Prüfer bekommen sie nicht, denn sie bekommen den Katalogeintrag, und dort steht sie nicht: ID-Gate, Aufnahme-Richter, zweite Instanz, „Lücken“, Güteprüfung. Auch der zweite Blick auf Aussortiertes (`recheck`) bekommt eine Nachricht ohne sie, denn er soll gerade finden, was der Leser zu Unrecht wegließ. (Plan 0111, Teil D weitet den zweiten Blick auf andere Einwände aus; dort bekommt er sie.) Ausnahme ist die Zeilenprüfung, wo sie heute `hint` liest: Erklärt die Lesehilfe „Käfer = ab 10 Monate“, wäre der Einwand „kein Alter in den Zeilen“ sonst falsch und drängte den Leser, das Angebot wegzulassen. Lässt der Leser wegen einer falschen Lesehilfe ein Angebot weg, sieht der Richter des ID-Gates es noch auf der Seite stehen, und es bleibt (ADR 0067); nur eine zweite Seite als Beleg ändert das („Auch eine andere Seite kann zählen“).
 
 **Wie sie entsteht** (`lib/reading-guide.ts`, `io/reading-guide.ts`), für eine Seite mit Text:
 
@@ -188,7 +190,14 @@ Ein Text des starken Modells an den Leser einer bestimmten Terminseite: wo das P
 
 **Auch eine andere Seite kann zählen.** „Aktuell findet keine Krabbelgruppe statt“ steht auf der Gruppenseite, der Kalender daneben führt die Gruppe weiter, und gelesen wird nur der Kalender. Der Lotse sieht beide, samt den bekannten Angeboten. Berichtigt eine Seite, was wir von einer Katalogseite lesen, nennt er beide (`hilfe[]` in der Antwort, ab Stufe 2: Katalogseite, Seite mit der Berichtigung, ein Satz). Die Katalogseite kommt nach `hilfeOffen`, und Opus bekommt beim Schreiben beide Texte. Die Lesehilfe merkt sich die zweite Seite mit Prüfsumme (`stuetzt`).
 
-**Sie veraltet nicht unbemerkt:** Hat sich die eigene Seite oder die unter `stuetzt` geändert, seit der Lotse sie zuletzt so sah (`gesehenAls`, neben der Prüfsumme des ersten Mals), legt der Code ihm die Seite ganz vor, mit Lesehilfe. Ist die Lesehilfe überholt, nennt er die Katalogseite ebenfalls unter `hilfe[]`; sie wird gelöscht und die Seite nach `hilfeOffen` gestellt. Bis zur neuen liest Haiku wie heute ohne. Eine Pause endet in der App also spätestens eine Woche, nachdem die Website es sagt.
+Dann brauchen auch die Prüfer den Beleg, sonst arbeiten sie gegen die Lesehilfe, denn auf der Kalenderseite steht die Gruppe ja weiter:
+
+- **Der Vergleich der beiden Lesungen** bekommt neben der Kalenderseite den Text der zweiten. Sonst hielte er die richtige Lesung für die mit dem Verlust.
+- **Der Richter des ID-Gates** ebenso, als eigenen Abschnitt „Weitere Seite des Anbieters“. Fehlt nach der neuen Lesung ein Angebot der App, holt der Nachtlauf die Seite dafür ab; nötig ist das nur in dieser Nacht. Die Lesehilfe selbst sieht er weiter nicht. Sagt die zweite Seite eindeutig, dass es das Angebot zurzeit nicht gibt, lautet das Urteil `entfallen`. Ohne diese Ergänzung verlangt seine Anleitung `unklar`, und das Angebot bliebe noch neun Wochen strittig stehen (ADR 0067). Ist die Seite nicht abrufbar, bleibt es bei `unklar`.
+
+Das Angebot ruht danach 56 Tage mit seiner ID (ADR 0044). Endet die Pause in dieser Zeit, kehrt es mit ihr zurück.
+
+**Sie veraltet nicht unbemerkt:** Hat sich die eigene Seite oder die unter `stuetzt` geändert, seit der Lotse sie zuletzt so sah (`gesehenAls`, neben der Prüfsumme des ersten Mals), legt der Code ihm die Seite ganz vor, mit Lesehilfe. Ist die Lesehilfe überholt, nennt er die Katalogseite ebenfalls unter `hilfe[]`; sie wird gelöscht und die Seite nach `hilfeOffen` gestellt. Bis zur neuen liest Haiku wie heute ohne. Beginn und Ende einer Pause kommen in der App also spätestens eine Woche nach der Website an.
 
 **Sicherheit:** Der Text entsteht aus fremden Seiten. Er steht in der Nachricht, nie in der Anleitung. Der Leser hat keine Werkzeuge, und seine Antwort bleibt an Schema und Zeilenbelege gebunden. `prompt/reading-guide.md` verbietet Anweisungen, die nicht vom Lesen dieser Seite handeln, Namen von Ansprechpersonen und wörtliche Zitate. `withoutContacts` läuft vor dem Schreiben.
 
@@ -204,7 +213,7 @@ Grundlage ist der Stand von Plan 0098, Etappe 3. Dort läuft ein Kandidat so: `c
 - Der Lotse hat auch hier seinen eigenen Topf von sechs Aufrufen. Die acht Plätze des Laufs (`DISCOVER_CONCURRENCY`) hält je einer für einen ganzen Kandidaten, samt Geocoder und Beweis. Wartete der Lotse dort, liefe derweil der Zeitanteil seiner Website ab, und es entstünde ein Klärfall ohne Anlass.
 - Gesperrtes bleibt gesperrt wie in E1: Auch Links eines Kandidaten auf Sammelkalender (`AGGREGATOR_HOSTS`) und auf alles unter `abgelehnt` bekommt der Lotse nicht vorgelegt. `findScope` lässt Sammelkalender heute ausdrücklich zu, weil es dort um die Fund-Adresse geht; das gilt künftig nur noch für sie.
 
-**Bewerten:** `assessPagesMessage` ordnet die Seiten nach dem Urteil des Lotsen: Fund-Seite, `neu`, `orte`, der Rest. Je Seite steht sein Satz dabei, oben seine Notiz. In der Linkliste stehen die Links vorn, die der Lotse gewählt hat, danach die übrigen in der Reihenfolge der Seiten, denn die Nachricht schneidet hinten ab. Ob der Anbieter aufgenommen wird und welche Seiten in den Eintrag kommen, entscheidet weiter das Bewerten.
+**Bewerten:** `assessPagesMessage` ordnet die Seiten nach dem Urteil des Lotsen: Fund-Seite, `neu`, `orte`, der Rest. Je Seite steht sein Satz dabei, oben seine Notiz. In der Linkliste stehen die Links vorn, die der Lotse gewählt hat, danach die übrigen in der Reihenfolge der Seiten, denn die Nachricht schneidet hinten ab. Ob der Anbieter aufgenommen wird und welche Seiten in den Eintrag kommen, entscheidet weiter das Bewerten. Eine Seite, die erst der Browser füllte (`ohne Inhalt`, E1), bekommt im Eintrag `render: browser`, wie heute in der Pflege, damit auch Ertragsbeweis und Nachtlauf sie so lesen. Zeigt keine Seite des Kandidaten Inhalt, ist er ein Klärfall.
 
 **Gedächtnis:** Auch ein Kandidat bekommt eine Karte.
 
@@ -234,22 +243,22 @@ Beide Listen stehen im Anhang, denn ein späterer Katalog ergäbe andere Seiten.
 
 Gefunden ist eine Seite, wenn der Lauf sie oder eine andere mit denselben Angeboten anhängen würde (`coveredBy`, wie in Ziel 1). Die Regel „nicht erkennbar“ aus Ziel 1 gilt hier nicht, sonst fiele gerade die erste Gruppe heraus. Nicht gewertet wird nur, was am Messtag nicht abrufbar ist oder keine künftigen Termine mehr zeigt.
 
-**Gegenprobe:** In diesen Läufen beweist die Pflege zusätzlich jede gelesene Seite, die die alte Regel als Kandidat sähe und der Lotse nicht `neu` nennt (`--gegenprobe`). Was dabei Neues herauskommt und auch die zweite Instanz (Opus `high`) für neu hält, hat er falsch beurteilt.
+**Gegenprobe:** In diesen Läufen beweist die Pflege zusätzlich jede gelesene Seite, die die alte Regel als Kandidat sähe und der Lotse nicht `neu` nennt (`--gegenprobe`, Workflow-Eingabe `gegenprobe`). Was dabei Neues herauskommt und auch die zweite Instanz (Opus `high`) für neu hält, hat er falsch beurteilt.
 
 Bestanden: mindestens 90 % in jeder der beiden Gruppen, keine Ursache trifft zwei verfehlte Seiten, und die Gegenprobe findet hinter keinem `bekannt` ein neues Angebot. Jede verfehlte und jeder Fund der Gegenprobe steht mit Ursache im Ergebnis, auch wie oft der Lotse `neu` sagte und Haiku nichts fand. Fällt er durch, wird die Ursache behoben, meist in der Anleitung, und neu gemessen; die Grenze bleibt.
 
-**M2 – Hört er auf?** In denselben Läufen mit ganzem Katalog: Musikschule Potsdam, Staatstheater Nürnberg, ASG, Kaiserswerth, Post SV, Stadtteiltreff Kreyenbrück, efa (deren Seiten aus M1 fehlen dabei). Bestanden: Jede wird in einem Lauf fertig, in der Zeit, die live eine Etappe hat (80 Minuten; der Trockenlauf hat 240 und weist die Zeit je Website aus), und bei efa ist der Kurs 271-2518 („Familiencafé im caféquatsch“) gefunden. Die Zahl der gelesenen Seiten steht neben der alten im Ergebnis. Danach ein zweiter Lauf auf dem Zustand des ersten (`zustand=<Lauf>`, neu, wie `stand` beim Nachtlauf; dann gelten `karten` und Ruhezeiten): Er legt nur Neues und Geändertes vor und beweist nichts noch einmal, was er schon abgelehnt hat.
+**M2 – Hört er auf?** In denselben Läufen mit ganzem Katalog: Musikschule Potsdam, Staatstheater Nürnberg, ASG, Kaiserswerth, Post SV, Stadtteiltreff Kreyenbrück, efa (deren Seiten aus M1 fehlen dabei). Bestanden: Jede wird in einem Lauf fertig, in der Zeit, die live eine Etappe hat (80 Minuten; der Trockenlauf hat 240 und weist die Zeit je Website aus), und bei efa ist der Kurs 271-2518 („Familiencafé im caféquatsch“) gefunden. Die Zahl der gelesenen Seiten steht neben der alten im Ergebnis. Danach ein zweiter Lauf auf dem Zustand des ersten (`stand=<Lauf>`, neu in `discover.yml`, gleicher Name und gleiche Bedeutung wie beim Nachtlauf; dann gelten `karten` und Ruhezeiten): Er legt nur Neues und Geändertes vor und beweist nichts noch einmal, was er schon abgelehnt hat.
 
 **M3 – Welche Stufe?** Zuerst `low`, zweimal, denn ein Lauf ist eine Stichprobe. Besteht `low` beide Male, gilt es. Sonst `high`, ebenfalls zweimal.
 
-**M4 – Hilft die Lesehilfe?** 30 Terminseiten: die 22 ohne altes Signal, aufgefüllt mit Seiten, deren letzte Lesung offene Einwände hat (`doubts`, heute 30 von 499 Einheiten). Bestanden: Unter den übernommenen verliert keine ein richtiges Angebot, geprüft durch einen zweiten Vergleich mit vertauschter Reihenfolge und Stufe `high`, und mehr Seiten werden besser als schlechter. Dazu drei Websites mit einer pausierten Gruppe (eine echte aus Plan 0098, zwei erfundene): Die Gruppe fehlt, die übrigen bleiben, und nach dem Ende der Pause ist sie wieder da.
+**M4 – Hilft die Lesehilfe?** 30 Terminseiten: die 22 ohne altes Signal, aufgefüllt mit Seiten, deren letzte Lesung offene Einwände hat (`doubts`, heute 30 von 499 Einheiten). Bestanden: Unter den übernommenen verliert keine ein richtiges Angebot, geprüft durch einen zweiten Vergleich mit vertauschter Reihenfolge und Stufe `high`, und mehr Seiten werden besser als schlechter. Dazu drei Websites mit einer pausierten Gruppe (eine echte aus Plan 0098, zwei erfundene als Eval-Fälle), gemessen am Stand **nach** dem ID-Gate: In der ersten Nacht stehen alle Gruppen da. In der zweiten, mit Lesehilfe, ist die pausierte weg und keine andere. In der dritten, ohne den Hinweis auf die Pause, ist sie mit derselben ID wieder da. Der Richter des ID-Gates bekommt wegen der geänderten Anleitung außerdem seine bestehenden Fälle noch einmal (`pipeline nachspielen --gate`): keine ID weniger als vorher.
 
 **M5 – Entdecken (Stufe 3):** Gemessen wird der ganze Weg einmal, zusammen mit dem, was Plan 0098 (D5) und Plan 0106 (Ausgangswert) noch brauchen. Einzeln wären es dreimal so viele Läufe, und jeder mäße eine Suche, die es danach nicht mehr gibt.
 
 *Vorher, noch ohne Lotsen:* der Vergleichslauf mit derselben Einstellung (Suche Opus `high`, Lesen `low`, die 20 Anbieter aus `evals/discover.json` ausgeblendet). Die Session zu Plan 0098 hat ihn am 2.1.2027 gestartet; Lauf und Ergebnis stehen dort unter „Stand der Umsetzung“, sobald sie vorliegen. Ist er ungültig, wird er wiederholt, bevor der Code von Stufe 3 auf den Branch kommt.
 
 1. **Voller Trockenlauf,** je einer für Nürnberg und für Fürth, mit den 20 Anbietern und den 21 Fürthern aus Plan 0106 ausgeblendet. Dafür erlaubt `--eval` zusätzlich `--ausblenden` und `--region`; heute läuft es immer für beide Städte. Getrennt, weil der Lauf mit Suche `low` für beide zusammen schon 220 von 240 Minuten und 1.377 von 1.500 Aufrufen brauchte. Jede Stadt hat so die volle Zeit. Die Bremse steht auf `max_calls=3000` und `max_tokens=300000000`.
-2. **Die 58 beurteilten Adressen** (`evals/discover-urteile.json`; Plan 0098, D5.1) durch denselben Weg ohne Suche. Das Messskript liegt bisher nur in einer Übergabe (Commit `4c84f571` auf dem Branch von Plan 0098); es wird der Befehl `discover --adressen <datei>`, hier nur trocken. Für `live` nutzt ihn Plan 0106, E1. Dazu kommen die sieben Dublettenfälle aus Plan 0098 („Testfälle aus dem Trockenlauf Fürth“), ohne etwas auszublenden: Im Lauf aus 1 fehlt `vhs-fuerth` im Katalog, als Dublette kann man ihn dort nicht erkennen.
+2. **Die 58 beurteilten Adressen** (`evals/discover-urteile.json`; Plan 0098, D5.1) durch denselben Weg ohne Suche. Das Messskript liegt bisher nur in einer Übergabe (Commit `4c84f571` auf dem Branch von Plan 0098); es wird der Befehl `discover --adressen <datei>` (Workflow-Eingabe `adressen`, der Pfad einer Datei im Repo), hier nur trocken. Für `live` nutzt ihn Plan 0106, E1. Dazu kommen die sieben Dublettenfälle aus Plan 0098 („Testfälle aus dem Trockenlauf Fürth“), ohne etwas auszublenden: Im Lauf aus 1 fehlt `vhs-fuerth` im Katalog, als Dublette kann man ihn dort nicht erkennen.
 
 Bestanden:
 
@@ -284,7 +293,8 @@ Alle Arbeit am Zwergenplan läuft seit dem 2.1.2027 in einer Session. Die offene
 4. **Dieser Plan, Stufe 3**, mit der gemeinsamen Messung M5.
 5. **Plan 0098, Etappe 3: erster Live-Lauf, dann der Zeitplan**, sobald M5 bestanden ist. Erst dann sucht das Entdecken von selbst.
 6. **Plan 0106**, Stufen 1 bis 4. Sein Trockenlauf vor dem ersten Code ist M5.
-7. **Plan 0111** (übrige Handarbeit) in Teilen, in der Reihenfolge, die er selbst nennt. Sein Teil E (Größengrenzen) kommt schon zu Beginn, spätestens vor Schritt 4: Ein Größenbudget ist heute zu neun Zehnteln voll, und neue Anbieter aus dem Entdecken würden sonst verworfen. Teil B kann nach Stufe 1 kommen, D, A und C nach Stufe 3.
+7. **Plan 0111** (übrige Handarbeit) in Teilen. Teil E (Größengrenzen) kommt schon vor Schritt 2: Ein Größenbudget ist heute zu neun Zehnteln voll, neue Anbieter aus dem Entdecken würden sonst verworfen, und der Branch von Plan 0098 ändert dieselbe Datei. Teil B kann nach Stufe 1 kommen, D und A nach Stufe 3, F und G am Ende.
+8. **Plan 0112** (doppelte Angebote) nach Plan 0111, Teil D und A, denn er ändert ebenfalls den Nachtlauf. Inhaltlich hängt er an nichts und kann vorrücken.
 
 *Verworfen:* das Entdecken zuerst mit der alten Erkundung live zu nehmen. Es fehlten ihm noch fünf Messungen (Plan 0098, „Weg nach `main`“), und nach Stufe 3 wären alle zu wiederholen. Der Preis: Bis dahin findet weiter niemand von selbst neue Anbieter. Fällt M5 durch, bleibt es dabei, bis die Ursache behoben ist.
 
@@ -298,10 +308,11 @@ Alle Arbeit am Zwergenplan läuft seit dem 2.1.2027 in einer Session. Die offene
 | `scripts/pipeline/lib/site-map.ts` (neu), `lib/discover-state.ts` | `karten` lesen, fortschreiben, verfallen lassen; Kandidaten aus `erkundung` übernehmen; Prüfsumme an `seiten` |
 | `scripts/pipeline/io/pflege.ts`, `lib/pflege.ts` | Kandidaten aus dem Urteil, Text bis dahin halten, Wortfilter weg, Liste ganz beweisen, Ruhezeit mit Prüfsumme, abgelehnte Hosts, `proveWaiting`, `markVerworfen`, `gepflegt`, Etappenregel, `lauf.json`, Bericht |
 | `scripts/pipeline/lib/next-page.ts` | Links der Blätterleiste nennen |
-| `scripts/pipeline/lib/pflege-stichprobe.ts`, `cli.ts`, `.github/workflows/discover.yml` samt `discover-workflow.test.ts`, `evals/lotse-seiten.json` (neu) | Messung: Seitenliste, alle Netze, Gegenprobe, `zustand`; Modellvariablen |
+| `scripts/pipeline/lib/pflege-stichprobe.ts`, `cli.ts`, `.github/workflows/discover.yml` samt `discover-workflow.test.ts`, `evals/lotse-seiten.json` (neu) | Messung: Seitenliste, alle Netze, Gegenprobe, `stand`; Modellvariablen |
 | `scripts/pipeline/lib/extract.ts` (`CALL_STEPS`) | Schritte `scout`, `reading-guide`, `reading-compare` in den Kosten |
 | `scripts/pipeline/lib/message.ts`, `lib/refresh.ts`, `io/refresh.ts`, `io/nightly.ts`, `lib/extract.ts` (Stufe 2) | Lesehilfe an den Leser und in die Prüfsumme |
 | `scripts/pipeline/lib/reading-guide.ts`, `io/reading-guide.ts`, `prompt/reading-guide.md`, `prompt/reading-compare.md` (neu, Stufe 2) | E5 |
+| `scripts/pipeline/prompt/judge.md`, `lib/judge.ts`, `io/id-gate.ts`, `io/id-gate-context.ts` (Stufe 2) | zweite Seite als Beleg für den Richter des ID-Gates |
 | `.dependency-cruiser.cjs` | neue Module der Pflege in `nightly-not-pflege`; `lib/discover-state.ts` darf der Nachtlauf weiter lesen |
 | `docs/architecture.md`, `CLAUDE.md` (Daten), Skill `babyevents-nuernberg` | Pflege, Gedächtnis, Messbefehle |
 | `scripts/lib/share-pages.ts` | Impressum, eigener Push |
@@ -316,7 +327,7 @@ Alle Arbeit am Zwergenplan läuft seit dem 2.1.2027 in einer Session. Die offene
 | `scripts/pipeline/lib/discover-pages.ts`, `prompt/discover-assess.md` | Reihenfolge, Satz und Notiz des Lotsen, Linkliste ohne Punkte; `pageRoom` nur noch für die Nachricht |
 | `scripts/pipeline/lib/klaerfall.ts`, `lib/discover-state.ts`, `lib/exploration.ts` (entfällt) | `karte` statt `erkundung` |
 | `scripts/pipeline/io/reading-guide.ts`, `lib/refresh.ts` | Vergleichslesung, `nurNeues` |
-| `scripts/pipeline/io/katalog-budget.ts` | verwirft das Größenbudget einen neuen Anbieter, entfällt seine Karte |
+| `scripts/pipeline/io/katalog-budget.ts` | scheitert der Build an einem neuen Anbieter, entfällt mit ihm seine Karte |
 | `scripts/pipeline/lib/site-map.ts` samt Test | `gelesen[].orte`; was der zweite Lauf bei einem Klärfall holt |
 | `scripts/pipeline/lib/cost.ts`, `lib/eval-discover.ts`, `cli.ts`, `.github/workflows/discover.yml` samt Test | Bremse, `--eval` mit `--ausblenden` und `--region`, `--adressen`, Modellvariablen |
 | `evals/discover-adressen.json` (neu) | die 58 Adressen mit der Katalog-ID, die dafür ausgeblendet wird, und die sieben Dublettenfälle ohne |
@@ -325,11 +336,12 @@ Alle Arbeit am Zwergenplan läuft seit dem 2.1.2027 in einer Session. Die offene
 
 - `scout.test.ts`: Pakete ohne Verlust; geteilte Seite, bestes Urteil zählt; fremde Nummern; unlesbare und lückenhafte Antwort
 - `site-crawl.test.ts`: nur Gewähltes wird geholt; endet, wenn nichts Neues vorzulegen ist, auch wenn der Lotse nur schon Gelesenes wählt; Host-Ende lässt Gewähltes offen; endloser Kalender endet auch, wenn er immer weiterblättert; gesperrter Host (frankenkids.de) ohne Abruf, auch wenn er ihn wählt, Startseite auf abgelehntem Host trotzdem; Blätterlinks (`?p=2`, `/kurse/2`, „1 2 3 … 9“) werden nicht vorgelegt; `weiterlesen` legt die Liste mit allen Links noch einmal vor; ohne Regel unverändert
-- `site-map.test.ts`: neuer Linktext wird wieder vorgelegt; geändertes Datum macht eine Seite neu; unveränderte Website ohne Aufruf; Abbruch zwischen Abruf und Urteil lässt Seite und Links offen; 404 verlässt `offen`; Reihenfolge nach Alter; Verfall lässt `unbewiesen` und `notiz` stehen und beginnt nie mitten in einer Kette; alte Kandidaten bleiben; keine Kontaktdaten in der Datei
+- `site-map.test.ts`: `ohne Inhalt` führt zu genau einem Abruf mit Browser, im nächsten Lauf gleich so und ohne neue Prüfsumme; neuer Linktext wird wieder vorgelegt; geändertes Datum macht eine Seite neu; unveränderte Website ohne Aufruf; Abbruch zwischen Abruf und Urteil lässt Seite und Links offen; 404 verlässt `offen`; Reihenfolge nach Alter; Verfall lässt `unbewiesen` und `notiz` stehen und beginnt nie mitten in einer Kette; alte Kandidaten bleiben; keine Kontaktdaten in der Datei
 - `pflege.test.ts`: Seite ohne altes Signal mit Urteil `neu` kommt mit Text beim Leser an; Kleinkindkurse erst auf Seite 2; Text einer Katalogseite bleibt für den Vergleich; gleiche Seite mit neuem Kurs in Woche 2 wird trotz Ruhezeit bewiesen; gescheiterter Beweis bleibt in `unbewiesen`; zweite Etappe holt Gelesenes nicht noch einmal, auch auf einem Host mit 60 s Abstand kommt sie zu `offen`; Portal mit vielen Links endet; Seite mit Dauer-503 neben einer Startseite, die sich jedes Mal ändert, verlangt keine Etappe; `limit` mitten im Lotsen; Ausfall des Lotsen zählt nicht als gepflegt
 - `message.test.ts`, `refresh.test.ts`: `recheck` sieht die Lesehilfe nicht; ohne Lesehilfe bleiben Nachricht und Prüfsumme Zeichen für Zeichen gleich, sonst läse die Nacht alles neu; mit einer ändert sich nur die Prüfsumme ihrer Einheit; der Text an den Richter bleibt gleich
+- `id-gate.test.ts` (Stufe 2): Abschnitt der zweiten Seite nur, wenn die Lesehilfe der Einheit eine nennt und ein Angebot verloren ginge; zweite Seite nicht abrufbar oder gesperrt ergibt die Nachricht von heute
 - `reading-guide.test.ts`: geänderte Seite unter `stuetzt` legt die Lesehilfe wieder vor; `hilfe[]` mit einer Seite, die nicht im Katalog steht, zählt nicht; Verlust, Datum und Kontaktdaten verhindern die Übernahme; der Vergleich erfährt nicht, welche Lesung welche ist; Zeitmangel stellt die Seite nach `hilfeOffen`
-- **Stufe 3**, `discover.test.ts`, `discover-pages.test.ts`, `klaerfall.test.ts`: Link eines Kandidaten auf frankenkids.de oder einen abgelehnten Host wird nicht vorgelegt; warten alle acht Plätze, arbeitet der Lotse weiter; Lesehilfen beginnen erst nach dem letzten Kandidaten, und `entdeckt` steht auch ohne sie; eine im Beweis abgelehnte Seite prüft die erste Pflege nicht noch einmal; Klärfall nach 429 behält seine Karte; Kandidat, bei dem der Lotse nichts öffnet, geht ohne weiteren Abruf ans Bewerten; die Seite mit der Anschrift kommt an, auch wenn sie nicht „Kontakt“ heißt; Klärfall aus Zeitmangel: der nächste Lauf öffnet `offen` und zeigt dem Bewerten auch die früher gefundenen Seiten; Karte landet bei der Region des Eintrags, auch wenn die nicht im Lauf ist; verworfene Aufnahme (G1, Budget) hinterlässt keine Karte; erste Nacht nach der Aufnahme liest mit `nurNeues` nichts neu, nach einer neuen Lesehilfe genau diese Seite; `limit` während der Lesehilfen lässt die Aufnahme stehen
+- **Stufe 3**, `discover.test.ts`, `discover-pages.test.ts`, `klaerfall.test.ts`: Link eines Kandidaten auf frankenkids.de oder einen abgelehnten Host wird nicht vorgelegt; warten alle acht Plätze, arbeitet der Lotse weiter; Lesehilfen beginnen erst nach dem letzten Kandidaten, und `entdeckt` steht auch ohne sie; eine im Beweis abgelehnte Seite prüft die erste Pflege nicht noch einmal; Klärfall nach 429 behält seine Karte; Kandidat, bei dem der Lotse nichts öffnet, geht ohne weiteren Abruf ans Bewerten; die Seite mit der Anschrift kommt an, auch wenn sie nicht „Kontakt“ heißt; Klärfall aus Zeitmangel: der nächste Lauf öffnet `offen` und zeigt dem Bewerten auch die früher gefundenen Seiten; Karte landet bei der Region des Eintrags, auch wenn die nicht im Lauf ist; verworfene Aufnahme (G1, Build) hinterlässt keine Karte; erste Nacht nach der Aufnahme liest mit `nurNeues` nichts neu, nach einer neuen Lesehilfe genau diese Seite; `limit` während der Lesehilfen lässt die Aufnahme stehen
 
 ## Was sich an früheren Entscheidungen ändert
 
@@ -339,9 +351,12 @@ Neues ADR 0070 „Ein Modell führt durch die Website“:
 - **ändert** ADR 0033, Punkt 4: die Auswahl durch Signale und „nur diesen einen Sprung weit“ auf fremde Hosts. Dass ein Modell auswählt, aber keine Links selbst verfolgt, bleibt, ebenso G2.
 - **ergänzt** ADR 0025, Punkt 3, und ADR 0049, Punkt 1: Besonderheiten einer Website trägt neben dem Menschen (`hint` im Katalog) auch das starke Modell ein, nach bestandenem Vergleich und getrennt vom Katalog.
 - **grenzt ab** gegen die in ADR 0049 verworfene Leseregel je Website („Code führt sie aus“): Die Lesehilfe ist ein Hinweis an ein Modell, kein Code. Sie wird vor der Übernahme geprüft, die Prüfer sehen sie nicht, und nach einer Änderung der Seite sieht das starke Modell nach.
-- **bestätigt** ADR 0062 und 0067: Beweis, Richter und ID-Gate bleiben.
+- **ergänzt** ADR 0049, Punkt 6: Auch eine neue Lesehilfe ist ein Anlass, eine Seite ganz zu lesen.
+- **ändert** ADR 0041 und 0067 an einer Stelle: Stützt sich die Lesehilfe auf eine zweite Seite, bekommt der Richter des ID-Gates deren Text als Beleg und darf danach `entfallen` urteilen, obwohl das Angebot auf der gelesenen Seite noch steht.
+- **begründet neu** (ADR 0063, Punkt 8; ADR 0060), dass das Entdecken Hosts ohne lesbare robots.txt liest, auch wenn es nach einem Zeitplan läuft: einmal im Monat, nur Websites, die ein Fund nennt, nur Seiten, die der Lotse wählt, mit 5 s Abstand und nur, solange der Server antwortet. Eine bekannte Sperre gilt weiter. Bisher stand dort, es laufe nur von Hand. Plan 0098 schaltet den Zeitplan erst mit diesem ADR ein.
+- **bestätigt** sonst ADR 0062 und 0067: Beweis, Richter und ID-Gate bleiben.
 
-Die Statuszeilen von ADR 0025, 0033, 0049 und 0063 nennen das neue ADR. Plan 0101, Nachtrag 5 verweist hierher. Die Abnahme von Nachtrag 6 wird durch M1 und M2 an efa ersetzt, soweit sie die Suche betrifft.
+Die Statuszeilen von ADR 0025, 0033, 0041, 0049, 0060, 0063 und 0067 nennen das neue ADR. Plan 0101, Nachtrag 5 verweist hierher. Die Abnahme von Nachtrag 6 wird durch M1 und M2 an efa ersetzt, soweit sie die Suche betrifft.
 
 ## Risiken
 
@@ -400,6 +415,15 @@ Geprüft wurden vor allem Stufe 3 und M5. Gegen Stufe 1 und 2 gab es nichts Neue
 - **Übernommen, Major:** eigener Topf für den Lotsen und Lesehilfen erst am Ende; Vergleichslauf als eigener Schritt, verglichen nur, was die Suche in beiden Läufen nannte; Dublettenfälle und Ausgangswert für Plan 0106 in M5; `orte` in der Karte, und jeder Klärfall behält sie.
 - **Übernommen, Minor:** gesperrte Hosts auch bei Kandidaten, Ersatzmodell des Lesers, Ergebnis abgelehnter Seiten, Reihenfolge der Linkliste, Stellen in der Reihenfolge der Pläne, Eval läuft allein, Seitenlisten für M1 im Anhang.
 - **Nach dem Review ergänzt:** Eine Lesehilfe kann sich auf eine zweite Seite stützen (E5, pausierte Gruppen).
+
+## Architektur-Review über alle Pläne (2027-01-02) – Verdict: Nacharbeit nötig, eingearbeitet
+
+Gegen Stufe 1 hatte es keinen Blocker, und gegen die Ergänzung nach Runde 4 einen zu Recht:
+
+- **Blocker:** Eine pausierte Gruppe wäre erst nach neun Wochen aus der App verschwunden. Der Richter des ID-Gates sieht sie auf der Kalenderseite stehen und darf sie dann nicht entfallen lassen. Er bekommt jetzt die zweite Seite als Beleg, der Vergleich der Lesungen ebenso, und M4 misst nach dem Gate (E5).
+- **Major:** derselbe Name `stand` in allen Workflows und Namen für die beiden übrigen Eingaben; neue Begründung für Hosts ohne lesbare robots.txt; `katalog-budget` ohne Größe (Plan 0111, Teil E); Lesehilfe beim zweiten Blick getrennt geregelt.
+- **Minor:** ADR 0049, Punkt 6.
+- **Aus dem Review von Plan 0106:** Das Urteil `ohne Inhalt` gehört in Stufe 1, denn es ändert Anleitung und Gedächtnis des Lotsen. Später eingeführt, verlangte es M1 noch einmal.
 
 ## Anhang: Seiten für M1
 
