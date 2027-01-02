@@ -85,6 +85,9 @@ Es gilt `pnpm verify`. E2E entfällt (Workflow, Pipeline, Doku), ebenso `/browse
 | 53185373913 (2027-01-01) | potsdam, Etappe 10 | nur noch die Musikschule | – | von Hand abgebrochen, sie hätte nur weitergelesen |
 | 53195981330 (2027-01-01) | oldenburg, nächste Etappe nach 53171692005 | 3 Anbieter mit offenen Websites | 0 Seiten | 81 Min., 1.670 Abrufe, 74 Kandidaten: 41 deckungsgleich, 32 ohne Ertrag, 1 ruht; 2 Websites offen |
 | 53206199651 (2027-01-01) | oldenburg, Folgeetappe | – | – | von Hand abgebrochen: Jeder offene Kurs des BTB ist unter anderer Adresse schon gelesen, sonst sind Haushaltspläne und Statistikdaten offen (`docs/ideas.md`) |
+| 53198807760 (2027-01-01) | vrr, Etappe 4 | 19 Anbieter mit offenen Websites | 4 Seiten | 86 Min., 6.258 Abrufe, 250 Kandidaten; neu in der App drei Angebote, vier Dubletten der Diakonie weg; 14 Websites offen |
+| 53218308279 (2027-01-02) | vrr, Etappe 5 | 14 Anbieter mit offenen Websites | 0 Seiten | 82 Min., 6.043 Abrufe, 247 Kandidaten: 118 deckungsgleich, 117 ohne Ertrag, 7 unklar, 5 ruhen; 12 Websites offen |
+| 53227918551 (2027-01-02) | vrr, Etappe 6 | – | – | nach drei Minuten von Hand abgebrochen: Der Abgleich der Kursnummern (AWO, DRK, efa, Kaiserswerth, ASG) ergab unter den offenen Adressen nur einen Kurs, den der Nachtlauf nicht schon liest (efa 271-2518, nur über die Kurssuche erreichbar) |
 
 Der Lauf brachte nichts. Eine Gemeinde verlinkt einen Download ohne Dateiendung (`?sdm_process_download=1`), dahinter liegt ein PDF mit 3,7 MB. Der Seitenfinder zerlegte es als HTML, und das hielt den ganzen Prozess an, über drei Stunden ohne eine Zeile im Log. Seit `a66a9745` erkennt er Dateien am Inhalt: Ein PDF wird gelesen, alles andere übergangen. Zur Kontrolle liefen die 13 Websites, die damals offen waren, noch einmal: gut 1.200 Seiten in 400 Sekunden, kein Stillstand.
 

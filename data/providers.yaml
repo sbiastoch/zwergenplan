@@ -4330,7 +4330,7 @@
       kind: html
       use: termine
       detail: https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/
-      hint: "Liste nennt je Kurs nur den ersten Termin: nur diesen übernehmen, keine Reihe ableiten. Nur Kurse mit Kind bis 3 J.; Rückbildung ohne Baby, Beckenboden, Erste Hilfe, Babysitter weglassen"
+      hint: "Jede Listenzeile ist ein eigener Kurs: je Zeile ein Angebot, auch bei gleichem Titel, nur mit diesem Termin. Weglassen: Beckenboden, Erste Hilfe, Babysitter, Rückbildung ohne Baby, Kinder ab 3"
     - url: https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154
       kind: html
       use: termine
@@ -4344,7 +4344,7 @@
     shown: ja
     how: Ampel je Kurs in der Liste; "Anmeldung auf Warteliste" heißt ausgebucht, "fast ausgebucht" wenige Plätze
     system: Kufer (KuferWeb)
-  verified: 2027-01-01
+  verified: 2027-01-02
   notes:
     - Kategorie 10 "Das Baby ist da!" enthält die Teilkategorien Eltern-Kind-Angebote (130), Sport mit Baby (148), Elternstart NRW (149) und Junge Eltern (131) sowie Rückbildung (52). Kat. 10 gewählt, weil sie zusätzlich die Beratungen mit Baby (Baby satt und zufrieden, Trageberatung, Schlaf gut Baby) abdeckt, die in 130/148/149 fehlen; 4 Seiten, 24 640 Zeichen.
     - Die Liste nennt nur den Kursbeginn. Kurse haben laut Detailseite 1 bis 6 Termine, meist wöchentlich (PEKiP 6 Termine mit Lücke in den Herbstferien, Klangentdecker 5, Mama Yoga 6, Trageberatung 1).
