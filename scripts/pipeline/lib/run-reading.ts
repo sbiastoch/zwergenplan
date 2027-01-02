@@ -87,7 +87,7 @@ const FOLLOW_UP_CONTEXT = 3;
  * `undefined`, wenn jede Zeile schon zu einem Angebot gehört; dann stehen die gesuchten nicht mehr da.
  */
 function askAgain(
-  { lines, layout, events, missed, isReread, vacant }: Reading,
+  { lines, layout, events, missed, isExcerptNew, isReread, vacant }: Reading,
   { offers, reasons, missing }: Composed,
 ): (Reading & { origins: number[]; readCount: number }) | undefined {
   const owned = new Set(offers.flatMap((o) => o.lines));
@@ -105,6 +105,8 @@ function askAgain(
     layout,
     events: [...offers.map((o) => o.event), ...asked],
     asked: new Set(asked.map((_, i) => offers.length + i)),
+    // Sonst holte die Nachfrage zurück, was die Teile wegen eines neuen Hinweises aussortiert haben
+    ...(isExcerptNew ? { isExcerptNew } : {}),
     ...(isReread ? { isReread } : {}),
     ...(vacant ? { vacant } : {}),
     origins: missing.filter((i) => !missed?.has(i)),

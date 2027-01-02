@@ -1874,6 +1874,53 @@ describe("compose: neue Angebote", () => {
     expect(schedule(changed("3", { schedule: dates(oct) }), changed("5-6", { schedule: weekly }))).toEqual(dates(oct));
   });
 
+  describe("halten zwei Teile je einen Kurs für dasselbe bekannte Angebot", () => {
+    const page = [
+      ...HEAD,
+      "Yoga mit Baby",
+      "ab 14.10.2026, 10 Uhr",
+      "Nr. 21",
+      "Yoga mit Baby",
+      "ab 13.1.2027, 10 Uhr",
+      "Nr. 22",
+    ];
+    const dates = (...days: string[]): RawEvent["schedule"] => ({
+      kind: "dates",
+      dates: days.map((d) => ({ start: `${d}T10:00` })),
+    });
+    const [autumn, winter] = [dates("2026-10-14", "2026-10-21"), dates("2027-01-13", "2027-01-20")];
+    const course = (nr: number, ...days: string[]) =>
+      `## Seite ${nr}: ${TEST_PAGE}?kurs=${nr} (html)\nYoga mit Baby\nNr. ${nr}\n${days.join(", ")}, je 10 Uhr`;
+    const details = [course(21, "14.10.2026", "21.10.2026"), course(22, "13.1.2027", "20.1.2027")].join("\n\n");
+    const both = rawEvent("Yoga mit Baby", {
+      format: "kurs",
+      url: `${TEST_PAGE}?kurs=22`,
+      schedule: dates("2026-10-14", "2027-01-13", "2027-01-20"),
+      keepIds: { "2027-01-13T10:00:00+01:00": "abcdefgh" },
+    });
+    const split = (first: KnownReply, second: KnownReply, over: Partial<RawEvent> = {}, text = details) =>
+      compose(
+        [first, second].map((reply) => answer({ known: { 0: reply } })),
+        { ...firstReading(page), events: [{ ...both, ...over }], asked: new Set([0]) },
+        { ...ctx, details: text },
+      ).offers.map(({ answer: a, event: e }) => [a, e.url.slice(-2), e.schedule, e.keepIds !== undefined]);
+
+    it("und hat jeder seine eigene Seite mit mehreren Terminen, sind es zwei", () => {
+      expect(split(changed("3-5", { schedule: autumn }), changed("6-8", { schedule: winter }))).toEqual([
+        ["bekannt", "21", autumn, true],
+        ["neu", "22", winter, false],
+      ]);
+    });
+
+    it.each<[string, KnownReply, Partial<RawEvent>, string]>([
+      ["ohne eigene Seiten", changed("6-8", { schedule: winter }), {}, ""],
+      ["als Gruppe", changed("6-8", { schedule: winter }), { format: "regelmaessig" }, details],
+      ["mit je einem Termin", changed("6-8", { schedule: dates("2027-01-13") }), {}, details],
+    ])("%s bleibt es eines", (_name, second, over, text) => {
+      expect(split(changed("3-5", { schedule: autumn }), second, over, text)).toHaveLength(1);
+    });
+  });
+
   it("eine Zeile gehört zu einem Angebot oder hat einen Grund, nie beides", () => {
     const r = run(
       firstReading(BEFORE),

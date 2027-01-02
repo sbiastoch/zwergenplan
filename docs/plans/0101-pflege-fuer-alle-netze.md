@@ -599,7 +599,7 @@ In 210 davon stecken mehrere Seiten; nur dort kann eine zweite Prüfung dazukomm
 
 - fast alle sind ab 3 Jahren oder ohne Kind (Rückbildung ohne Baby, Geburtsvorbereitung, Babysitter-Schein),
 - 1 steht in der App, ohne dass seine Nummer es verrät (Elterncafé Lörick),
-- bei Kaiserswerth hatte das Modell Durchgänge zusammengezogen; das behebt der Hinweis im Katalog vom 2.1.2027,
+- bei Kaiserswerth hatte das Modell Durchgänge zusammengezogen; der Hinweis im Katalog vom 2.1.2027 genügte nicht, siehe Nachtrag 7,
 - 2 offene Treffs für Alleinerziehende (efa 271-8800, 271-8805) und ein Elternkurs (272-4380) nennen kein Alter. Sie fehlen schon heute nach dem Urteil des Nachtlaufs.
 
 Gegenprobe an schon geprüften Seiten: 31 Kurse mit zusammen 64 Adressen und 2 Reihen mit zusammen 7, alle 7 vom Kinderschutzbund. In jeder Gruppe fiel das Urteil gleich aus, ein neues Angebot war aber in keiner. Das belegt nicht, dass das Modell nie irrt. Deshalb die zweite Prüfung in Regel 2.
@@ -669,3 +669,22 @@ Abgelehnt:
 - **Bei reinen Zahlen das Pfadsegment davor in den Schlüssel nehmen:** Die Kursnummern der ASG haben zehn Stellen, und ihre Adressen unterscheiden sich gerade im Pfad davor. Die Grenze von acht Stellen löst denselben Fall.
 - **Den nächsten ungeprüften Termin einer erledigten Reihe offen halten:** Dann prüfte jede Etappe jede Reihe erneut, und jede Prüfung zählt für die Etappenkette als Fortschritt. Sie liefe, bis alle Termine durch sind, also genau so weiter wie heute.
 - **Vergangene Termine erst nach den neuen Funden dieses Laufs prüfen:** Was nicht mehr drankommt, bleibt offen und kommt in der nächsten Etappe. Es ginge nur um die Reihenfolge bei höchstens 45 Gruppen.
+
+## Nachtrag 7: Lange Kurslisten nach einem neuen Hinweis (2027-01-02)
+
+**Anlass.** Der Nachtlauf 53270638787 las die Kaiserswerther Liste nach einem neuen `hint` ganz neu („je Listenzeile ein eigenes Angebot, weglassen: Beckenboden, Erste Hilfe“). Fünf Angebote kamen dazu, aber alle zwölf Einträge zu Beckenboden und Erster Hilfe blieben, und vier Kurse zeigten weiter zwei Durchgänge in einem, mit dem Link des zweiten. Zwei Fehler im Code, beide nur auf Seiten, die in Teilen gelesen werden:
+
+1. **Die Nachfrage kannte den neuen Hinweis nicht.** Ein Teil darf ein bekanntes Angebot mit `weg` aussortieren, wenn der neue Hinweis es ausschließt. Danach fragt der Lauf auf Seiten in Teilen noch einmal nach allem, was fehlt, und `askAgain` gab `isExcerptNew` nicht weiter. Das Modell las dort nur „Dass ein bekanntes Angebot dazugehört, ist schon entschieden“ und holte es zurück.
+2. **Zwei Teile, ein Kürzel.** Stehen zwei Durchgänge in verschiedenen Teilen der Liste, hält jeder Teil seinen für das eine bekannte Angebot. `datesOfParts` legte die Termine zusammen; vom ersten Durchgang blieb nur der Beginn.
+
+**Regel zu 2** (`areTwoCourses`, `lib/compose.ts`): Gehört zu den Zeilen beider Antworten je eine andere eigene Detailseite (`pageBeside`) und hat jede Antwort mehrere Termine eines Kurses, sind es zwei Angebote. Das bekannte behält den Durchgang, dessen ersten Termin es schon nennt, der andere kommt als neu dazu, ohne alte IDs. Gruppen, Listen ohne Detailseiten und Kurse mit je einem Termin („Turnen, Laufen, Bewegen“ der efa: drei Seiten, je ein Nachmittag) bleiben ein Angebot.
+
+**Wie oft?** Am 2.1.2027 nannten 13 von 686 Kursen mit Detailseiten mehrere Fundstellen, bei vier davon waren es zwei Durchgänge, alle in Kaiserswerth.
+
+**Gegenprobe ohne Modell:** An den Seiten vom 2.1.2027 finden 72 von 74 Fundstellen der Liste ihre Kursseite, die zwei übrigen sind nur eine Überschrift. Mit zwei Antworten zum selben Kürzel werden aus den vier Kursen acht, jeder mit allen Terminen seiner Seite und dem richtigen Link.
+
+**Der Hinweis** nennt jetzt auch, was zusammengehört: „Offener Treff, Beratungen: je Titel eines mit allen Terminen“. Der erste hatte aus dem Eltern-Kind-Treff vier Einträge gemacht.
+
+**Abnahme:** Ein Trockenlauf auf dem Branch, nur für diesen Anbieter. Danach zeigt jeder der vier Kurse nur seinen Durchgang, die Durchgänge 27-2203, 27-2213, 27-2503 und 27-3303 sind eigene Angebote, Beckenboden und Erste Hilfe sind weg, und der Eltern-Kind-Treff steht einmal da. Live holt es der nächste Nachtlauf nach, denn der geänderte `hint` lässt die Seite ganz neu lesen.
+
+**Übrige Befunde der Nacht 53270638787** (alle vier Netze grün): „Kirche Kunterbunt“ in Großgründlach (`vatm54fv`) und der ökumenische Kindergottesdienst in Thon (`hlm26m9h`, `992o8bi4`) sind da, ebenso bei GVO Oldenburg zwei Kurse, die gesperrt gewesen waren (`vxyejfvs`, `qrku8twe`). Ein zweiter Blick des Richters (Nachtrag 4) war in keinem Netz nötig.

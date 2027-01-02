@@ -859,6 +859,16 @@ describe("runReading: große Seite in Teilen", () => {
       });
     });
 
+    it("schließt ein neuer Hinweis im Katalog es aus, weiß das auch die Nachfrage, und ihr weg gilt", async () => {
+      const out = says([], [{ key: "K2", state: "weg" }], [{ lines: "7-8", reason: "ohne-kind" }]);
+      const f = fake(says([], [same("K1", "2-5")]), out, out);
+      const r = await read(f, { ...known, reading: { ...known.reading, isExcerptNew: true } });
+      expect(f.seen).toHaveLength(3);
+      expect(f.seen[2]?.user).toContain("Lesung: Nachfrage");
+      expect(f.seen[2]?.user).toContain("Der Katalogauszug ist neu");
+      expect(r.outcome).toMatchObject({ kind: "ok", events: [{ title: "PEKiP" }], other: { "ohne-kind": "7-8" } });
+    });
+
     it("was erst zusammen auffällt, macht die Lesung ungültig", async () => {
       const renamed = (key: string, lines: string, more = {}) =>
         says([], [{ key, state: "geaendert", lines, changes: { title: "Babykurs", ...more } }]);

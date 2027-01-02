@@ -4330,7 +4330,7 @@
       kind: html
       use: termine
       detail: https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/
-      hint: "Jede Listenzeile ist ein eigener Kurs: je Zeile ein Angebot, auch bei gleichem Titel, nur mit diesem Termin. Weglassen: Beckenboden, Erste Hilfe, Babysitter, Rückbildung ohne Baby, Kinder ab 3"
+      hint: "Kurse: je Listenzeile ein eigenes Angebot, auch bei gleichem Titel. Offener Treff, Beratungen: je Titel eines mit allen Terminen. Weglassen: Beckenboden, Erste Hilfe, Babysitter, Rückbildung ohne Baby"
     - url: https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/familienleben/kategorie/Eltern-Kind-Angebote/154
       kind: html
       use: termine
