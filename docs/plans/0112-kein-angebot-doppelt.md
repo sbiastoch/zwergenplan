@@ -1,6 +1,6 @@
 # Plan 0112 – Kein Angebot steht zweimal in der App
 
-Status: Entwurf
+Status: Review eingearbeitet
 Datum: 2027-01-02
 
 ## Anlass
@@ -27,46 +27,57 @@ Ein fester Vergleich von Titel, Zeit und Ort kann das nicht trennen. Ein Mensch 
 
 ## Lösung
 
-### E1 – Verborgen wird beim Ausliefern, nicht beim Lesen
+### E1 – Gespeichert werden Urteile, verborgen wird beim Ausliefern
 
-Ein doppeltes Angebot bleibt in `data/offers.json` und bekommt dort `doubleOf: <ID des anderen>` (optionales Feld in `src/domain/schema.ts`). Ausgeliefert wird es nicht: `loadDataset` (`scripts/lib/load-data.ts`) lässt es weg, und darüber laufen App-Daten, Kalenderdateien, Vorschauseiten, Zahlen und Push.
+Der Nachtlauf fragt ein Modell, ob zwei Angebote dasselbe beschreiben, und legt das Urteil in `data/doppelt.json` ab (weitere Netze: `data/netze/<netz>/doppelt.json`). An `data/offers.json` ändert sich nichts, kein Feld kommt dazu.
 
-So sieht die übrige Pipeline das Angebot weiter wie jedes andere. IDs, ruhende und strittige Angebote, laufende Kurse und das ID-Gate ändern sich nicht, und fällt der Grund weg, ist es am nächsten Morgen mit seiner ID wieder da.
+Was verborgen ist, steht nirgends. Eine reine Funktion (`shownOffers` in `src/domain/doubles.ts`) rechnet es bei jeder Auslieferung aus Bestand und Urteilen neu aus. Sie läuft in einer neuen `loadShown` in `scripts/lib/load-data.ts`, die auch die Zahlen für `meta.json` aus den sichtbaren Angeboten bildet. Alle, die ausliefern, nehmen sie statt `loadDataset`: App-Daten, Kalenderdateien, Vorschauseiten und die Wochen-Nachricht.
 
-`pnpm data:validate` prüft: `doubleOf` zeigt auf ein Angebot desselben Netzes, das selbst kein `doubleOf` trägt.
+So sieht die Pipeline jedes Angebot weiter wie bisher. IDs, ruhende und strittige Angebote, laufende Kurse, ID-Gate, `pnpm data:validate` und die Güteprüfung arbeiten mit dem vollen Bestand. Fällt der Grund weg, ist das Angebot beim nächsten Deploy mit seiner ID wieder da. Fehlt die Datei oder ist sie ungültig, steht alles da wie heute; `data:validate` meldet die ungültige.
 
 ### E2 – Paare bildet der Code, das Urteil fällt ein starkes Modell
 
-- **Reihe:** Angebote desselben Anbieters mit gleichem Titel, Ort, Wochentag und gleicher Uhrzeit sind eine Reihe. Einzeltermine sind in den Daten je Termin ein eigenes Angebot; gefragt wird einmal für alle.
-- **Paar:** zwei Reihen eines Netzes mit einem gemeinsamen künftigen Beginn, deren Orte nicht nachweislich verschieden sind (beide Lagen bekannt und mehr als 100 m auseinander). Beim selben Anbieter oder ohne Lage muss zusätzlich die Hälfte der Titelwörter übereinstimmen.
+- **Seite eines Paars:** ein Angebot, benannt mit seiner ID. Nur Einzeltermine, die in den Daten je Termin ein eigenes Angebot sind, zählen zusammen: gleicher Anbieter, gleicher Titel, gleicher Ort. Sonst fragte der Lauf für jeden Freitag neu.
+- **Paar:** zwei Seiten eines Netzes mit mindestens einem gemeinsamen künftigen Beginn, deren Orte nicht nachweislich verschieden sind (beide Lagen bekannt und mehr als 100 m auseinander). Beim selben Anbieter oder ohne Lage muss zusätzlich die Hälfte der Titelwörter des kürzeren Titels im anderen stehen (Wörter ab drei Buchstaben, ohne Altersangaben). Kein Paar sind zwei Kurse mit verschiedenen Kursnummern (`differentCourses`, Plan 0099) und ein strittiges Angebot (ADR 0067); dort läuft die Klärung schon.
 - **Frage:** Beschreiben beide dasselbe Angebot? Antwort `dasselbe`, `verschieden` oder `unklar`, ein Satz Grund und bei `dasselbe`, wer veranstaltet. Das Modell sieht beide Angebote mit allen Feldern, die Zeilen ihrer Seiten und beide Anbieter. Anleitung: zwei Räume, zwei Altersgruppen, zwei Kursnummern sind verschieden; im Zweifel `unklar`.
-- **Modell:** wie die zweite Instanz (Opus `high`), mit deren Plätzen und Bremsen.
+- **Zweimal gefragt** wird bei `dasselbe`, beim zweiten Mal mit vertauschter Reihenfolge und ohne das erste Ergebnis. Nur wenn beide Antworten `dasselbe` lauten, gilt es, sonst `unklar`. Hier verschwindet etwas, was schon in der App steht; die übrigen Urteile ändern nichts und brauchen das nicht.
+- **Modell:** Opus `high`, wie die zweite Instanz.
 
-### E3 – Was bleibt, ist vollständig
+### E3 – Was bleibt, nennt jeden Termin des Verborgenen
 
-Aus allen Urteilen `dasselbe` entstehen Gruppen (A = B und B = C heißt: alle drei). Je Gruppe bleibt eine Reihe sichtbar: die des Veranstalters, sonst die ältere (`listedAt`). Ein Angebot einer anderen Reihe bekommt `doubleOf` nur, wenn die bleibende Reihe **jeden** seiner künftigen Termine ebenfalls nennt. Hat es einen Termin mehr, bleiben beide stehen.
+Ein Angebot X wird nur hinter einer Seite Y verborgen, wenn **alles** davon gilt:
 
-Weil immer genau eine Reihe je Gruppe bleibt, können nie alle verschwinden. Entfällt die bleibende, wird in derselben Nacht neu gewählt.
+1. Zwischen X und Y selbst steht `dasselbe`. Über Dritte wird nicht geschlossen: Ein allgemein gehaltener Eintrag kann zu Raum A und zu Raum C passen, und A und C sind trotzdem zwei Gruppen.
+2. Y ist selbst sichtbar.
+3. Y nennt jeden künftigen Termin von X, verglichen nach Beginn.
+4. Y steht nicht schlechter da: Es wird noch auf einer Seite geführt (kein `unlistedSince`), hat eine Lage, wenn X eine hat, und ist nicht als Einziges ein Kurs mit Anmeldung. Der fiele ab seinem ersten Termin aus „Entdecken“, und X wäre auch nicht mehr da.
+
+Gewählt wird zuerst der Eintrag des Veranstalters, beim selben Anbieter der ältere (`listedAt`). Erfüllt er 3 oder 4 nicht, bleibt der andere, wenn er sie erfüllt. Erfüllt es keiner, stehen beide da. Die Funktion geht die Urteile in fester Reihenfolge durch und verbirgt nie das letzte sichtbare Angebot einer Gruppe; dass Ziel 2 gilt, folgt aus der Rechnung und hängt an keinem gespeicherten Feld.
 
 ### E4 – Gedächtnis
 
-`data/doppelt.json` je Netz (`data/netze/<netz>/doppelt.json`) hält jedes Urteil: beide Reihen (Anbieter, Titel, Ort, Wochentag und Uhrzeit), Urteil, Veranstalter, Grund, Tag. Ändert sich eine dieser Angaben, ist es ein neues Paar und wird neu gefragt. Wachsende Terminlisten lösen nichts aus. `unklar` wird nach 30 Tagen noch einmal gefragt, `dasselbe` nach 90 nachgeprüft. Paare, deren Reihen es 56 Tage nicht mehr gibt, entfallen.
+Ein Eintrag in `doppelt.json` hält beide Seiten, Urteil, Veranstalter, Grund, Tag und eine Prüfsumme über das, was das Modell sah (Titel, Ort, Wochentage und Uhrzeiten, Alter, Kursnummer). Ändert sie sich, wird neu gefragt; **bis dahin gilt das alte Urteil**, sonst stünden bei jedem neuen Titel für eine Nacht beide da. Wachsende Terminlisten ändern sie nicht. `unklar` wird nach 30 Tagen noch einmal gefragt, `dasselbe` nach 90 nachgeprüft, damit ein falsches Urteil nicht für immer gilt. Paare, von denen es 56 Tage lang eine Seite nicht mehr gibt, entfallen.
+
+Wird der Eintrag des Veranstalters strittig, vermerkt der Nachtlauf das im Urteil, und die Auslieferung zieht den anderen vor. Sie selbst kann es nicht sehen, denn das steht nur in `data/raw/`.
 
 Die Datei schreibt nur der Nachtlauf. Sie enthält nichts, was nicht schon in `data/offers.json` steht, außer dem Satz; der läuft durch `withoutContacts`.
 
 ### E5 – Ablauf
 
-Im Nachtlauf als letzter Schritt vor dem Schreiben, nach ID-Gate, Lücken und endgültigem Build, denn erst dann stehen Angebote und IDs fest: Paare bilden, neue fragen, `doubleOf` setzen, schreiben. Reicht die Zeit nicht, bleiben beide sichtbar, und die nächste Nacht fragt weiter. `--build-only` setzt `doubleOf` aus den gespeicherten Urteilen, ohne Modell. Der Bericht nennt jede neue Verbergung mit Grund. `crossProviderDuplicates` und sein Hinweis entfallen.
+Letzter Schritt im Nachtlauf, nach ID-Gate, Lücken und endgültigem Build, wenn `data/offers.json` schon geschrieben ist: Paare bilden, Fällige fragen, `doppelt.json` schreiben. Dafür gelten dieselben Regeln wie für die Nachfrage zu Lücken (Plan 0100): eigene Bremse neben der des Nachtlaufs (in `LIMITED`), eigene Frist ab Laufstart, und ein Fehler oder ein erreichtes Nutzungslimit kostet nie die Nacht. Was nicht drankam, fragt die nächste.
 
-Die erste Nacht hat rund 105 Fragen, danach kommen wenige dazu.
+Der Bericht nennt je Nacht, was neu verborgen ist, hinter wem und warum, und was wieder dasteht. `crossProviderDuplicates` und sein Hinweis entfallen.
+
+Die erste Nacht hat rund 105 Paare und damit etwa 130 Aufrufe, verteilt auf vier Netze. Danach kommen wenige dazu.
 
 ## Messung
 
-Trockenlauf des Nachtlaufs in allen vier Netzen auf dem Branch. Ein getrennter Prüfer (Opus `high`, mit Zugriff auf die Websites, ohne die Urteile zu kennen) beurteilt dieselben Paare. Bestanden:
+Trockenlauf des Nachtlaufs in allen vier Netzen auf dem Branch, danach die Auslieferung daraus. Gemessen wird an dem, was die App zeigt, nicht an den Urteilen. Ein getrennter Prüfer (Opus `high`, mit Zugriff auf die Websites, ohne die Urteile zu kennen) beurteilt alle Paare und dazu 40 mit gemeinsamem Beginn, die schon der Code aussortiert hat. Bestanden:
 
-- Kein Paar gilt fälschlich als `dasselbe`. Hier verschwindet ein Kurs, der schon in der App steht, deshalb ohne Spielraum.
-- Von den wirklich doppelten sind höchstens ein Fünftel übersehen.
-- Kein Angebot verliert seine ID, und bis auf die verborgenen ist der Bestand derselbe wie ohne diesen Plan.
+- Nichts ist verborgen, was ein eigenes Angebot ist. Ohne Spielraum.
+- Von den wirklich doppelten stehen höchstens ein Fünftel noch zweimal da. Je Fall nennt das Ergebnis den Grund: Urteil oder fehlender Termin (E3).
+- Unter den 40 Aussortierten sind höchstens zwei doppelte.
+- `data/offers.json` ist Byte für Byte dieselbe wie ohne diesen Plan.
 
 Verfehlt: Ursache beheben, meist in der Anleitung, und neu messen. Das Ergebnis kommt nach `evals/doppelt.md`.
 
@@ -74,32 +85,40 @@ Verfehlt: Ursache beheben, meist in der Anleitung, und neu messen. Das Ergebnis 
 
 | Datei | Änderung |
 |---|---|
-| `src/domain/schema.ts`, `schema/` (nur per `pnpm schema:export`) | `doubleOf` am Angebot |
-| `src/domain/dataset.ts` | Prüfung des Felds |
-| `src/domain/data-path.ts`, `scripts/lib/change-class.ts`, `.github/workflows/ci.yml` (`ERLAUBT`) | `doppelt.json` als Datei je Netz und als Datenweg |
-| `scripts/lib/load-data.ts` | verborgene weglassen |
-| `scripts/pipeline/lib/doubles.ts` (neu, rein) | Reihen, Paare, Fälligkeit, Gruppen, `doubleOf` |
-| `scripts/pipeline/io/doubles.ts`, `prompt/double.md` (neu) | Aufruf |
-| `scripts/pipeline/io/nightly.ts`, `lib/build-offers.ts`, `lib/report.ts`, `CALL_STEPS` | Ablauf, Bericht, alter Hinweis entfällt |
-| `scripts/validate-data.ts` | `doppelt.json` gegen sein Schema |
+| `src/domain/doubles.ts` (neu, rein) | Schema der Datei, `shownOffers` (E3) |
+| `scripts/lib/load-data.ts` | `loadShown`: Bestand, Urteile, Zahlen der sichtbaren |
+| `scripts/build-data.ts`, `scripts/push-weekly.ts` | nehmen `loadShown` |
+| `scripts/validate-data.ts` | voller Bestand für IDs und Regeln, `doppelt.json` gegen sein Schema, Vergleich mit dem Live-Stand an den sichtbaren |
+| `src/domain/data-path.ts`, `scripts/lib/change-class.ts`, `.github/workflows/ci.yml` (`ERLAUBT`) | `doppelt.json` je Netz und als Datenweg |
+| `.github/workflows/nightly-netz.yml`, `scripts/pipeline/io/publish.ts` | Datei ins Artefakt, in die Liste dessen, was der Nachtlauf committen darf, und in die Übernahme mit `stand`; Schalter `DOPPELTE` |
+| `scripts/pipeline/lib/doubles.ts` (neu, rein) | Seiten, Paare, Fälligkeit, Prüfsumme |
+| `scripts/pipeline/io/doubles.ts`, `prompt/double.md` (neu) | Aufruf, Lesen und Schreiben der Datei |
+| `scripts/pipeline/io/nightly.ts`, `cli.ts`, `lib/build-offers.ts`, `lib/cost.ts`, `lib/report.ts` | Ablauf, Bremse, Bericht, alter Hinweis entfällt |
+| `tests/fixtures/` | zwei doppelte Angebote samt `doppelt.json` |
 | `docs/architecture.md`, neues ADR „Doppelte Angebote“, `CLAUDE.md` (Daten) | Regel aus E1 und E3, `doppelt.json` als Zustand, den nur der Nachtlauf schreibt |
 
 ## Tests
 
-- Reihe aus Einzelterminen: ein Urteil, jedes Angebot einzeln geprüft; ein Termin, den nur das Verborgene hätte, lässt es stehen.
-- Drei gleiche: eines bleibt. Veranstalter wechselt. Bleibende Reihe entfällt: Das andere ist in derselben Nacht wieder da, mit seiner ID.
-- Zwei Räume zur selben Zeit, `verschieden`: beide bleiben, in der nächsten Nacht kein Aufruf. Der Horizont wächst um einen Tag: kein Aufruf. Titel geändert: ein Aufruf.
-- Laufender Kurs, strittiges und ruhendes Angebot mit `doubleOf`: wie ohne.
-- Ausgeliefert wird es nirgends: App-Daten, ICS, Vorschauseite, Zahlen, Push.
-- Ungültige Antwort, Zeitende, `--build-only`. Anweisung im Seitentext bleibt Material.
+- **Auslieferung:** jede der vier Bedingungen aus E3 einzeln verletzt, und beide stehen da. Veranstalter nennt weniger Termine: Der andere bleibt. A = B, B = C, A/C `verschieden`: A und C bleiben. Drei gleiche: eines bleibt. Bleibender Eintrag entfällt: Der andere ist da, mit seiner ID. Zufällige Urteile über einen erfundenen Bestand: Jeder künftige Termin eines verborgenen Angebots steht an einem sichtbaren.
+- **Ohne Datei, leere und ungültige Datei:** alles sichtbar.
+- **Nirgends ausgeliefert:** Das verborgene Fixture-Angebot fehlt in App-Daten, ICS, Vorschauseite, Zahlen und Wochen-Nachricht (Unit-Test über den Build, Smoke-Spec für die Seite).
+- **Paare:** Einzeltermine zählen zusammen; zwei Kursnummern, verschiedene Orte und strittige Angebote sind kein Paar.
+- **Fälligkeit:** Horizont wächst um einen Tag: kein Aufruf. Titel geändert: Aufruf, bis dahin gilt das alte Urteil. Zweite Antwort weicht ab: `unklar`.
+- **Nachtlauf:** Ausnahme, Limit, Frist und Schalter lassen die Datei, wie sie war, und die Nacht endet normal; `publish` nimmt die Datei an.
+- Anweisung im Seitentext bleibt Material.
 
-**Prüfung:** `pnpm verify`, `/arch-review`, `pnpm e2e:local --affected --smoke`. Schema und Auslieferung zuerst (ohne ein einziges `doubleOf` ändert sich nichts), der Nachtlauf als zweiter Push (Plan 0104, E1).
+**Prüfung:** `pnpm verify`, `/arch-review`, `pnpm e2e:local --affected --smoke`. Zwei Pushes: zuerst die Auslieferung samt Datenweg, denn ohne Datei ändert sie nichts, danach der Nachtlauf. Plan 0104 (E1) verlangt es umgekehrt, damit neue Felder erst in den Daten stehen und dann in der Oberfläche. Hier ist es andersherum richtig: Die Datei darf erst entstehen, wenn CI und Auslieferung sie kennen.
 
 ## Was sich an früheren Entscheidungen ändert
 
-Das neue ADR (Nummer bei der Umsetzung) ändert **ADR 0062, Punkt 4 und Nachtrag**: „Was die App zeigt, fällt nicht, weil ein anderer es auch anbietet.“ Der Satz schützte vor einem Urteil, das ein Angebot aus dem Bestand löscht, während das andere später selbst verschwindet. Hier wird nichts gelöscht: Verborgen ist es nur, solange das andere dasteht und alle seine Termine nennt. Für das Anhängen neuer Seiten bleibt das Urteil `fremd`, wie es ist.
+Das neue ADR (Nummer bei der Umsetzung)
 
-Unverändert bleiben ADR 0044 (Ruhe), 0046 (laufende Kurse) und 0067 (strittige Angebote), weil das verborgene Angebot für sie ein gewöhnliches ist. ADR 0026 auch: `doubleOf` steht im Vertrag der Website, `doppelt.json` nicht.
+- **ändert ADR 0062, Punkt 4 und Nachtrag:** „Was die App zeigt, fällt nicht, weil ein anderer es auch anbietet.“ Der Satz schützte vor einem Urteil, das ein Angebot aus dem Bestand löscht, während das andere später selbst verschwindet. Hier wird nichts gelöscht: Verborgen ist es nur, solange das andere dasteht und alle seine Termine nennt. Für das Anhängen neuer Seiten bleibt das Urteil `fremd`, wie es ist.
+- **ergänzt ADR 0026 und 0045:** `doppelt.json` ist ein weiterer Zustand des Nachtlaufs und Teil des Datenwegs. Anders als die übrigen Zustände liest ihn auch die Auslieferung.
+- **grenzt ab** gegen ADR 0049, Punkt 9 und `docs/architecture.md` („zeigt der Bestand beide, bleiben beide“): Das gilt weiter für den Bestand. Was davon in der App erscheint, entscheidet die Auslieferung.
+- **folgt** der Regel aus `docs/architecture.md`, abgeleitete Werte zu berechnen und nicht zu speichern. Ein Feld `doubleOf` am Angebot stand im ersten Entwurf und ist daran gescheitert (Review).
+
+ADR 0067 verwarf, das *strittige* Angebot auszublenden. Dabei bleibt es, denn strittige bilden keine Paare. ADR 0044 (Ruhe) und 0046 (laufende Kurse) gelten unverändert.
 
 ## Reihenfolge
 
@@ -107,15 +126,27 @@ Unabhängig von den Plänen 0098, 0106 und 0110 im Inhalt, aber sie ändern `io/
 
 ## Risiken
 
-- **Wer das Verborgene gemerkt hatte, verliert es** aus der Merkliste, denn die App kennt die ID nicht mehr. Es trifft nur Paare zwischen zwei Anbietern, bei denen der jüngere Eintrag der des Veranstalters ist, und die rund 20 vom ersten Tag. Ein Verweis auf das bleibende wäre eine Änderung an der App und steht in `docs/ideas.md`.
+- **Wer das Verborgene gemerkt oder verschickt hat, findet es nicht mehr:** Merkliste, Link und Kalenderdatei (`ics`) hängen an der alten ID. Das trifft die rund 20 vom ersten Tag, später Paare, die erst nach einigen Tagen auffallen, und Fälle, in denen der bleibende Eintrag wechselt, weil einer Termine dazubekommt oder verliert. Ein Verweis auf das bleibende wäre eine Änderung an der App und steht in `docs/ideas.md`.
 - **Der Veranstalter nennt weniger Einzelheiten** als der andere Eintrag (Preis, Anmeldung). Hingenommen: Seine Angaben gelten.
+- **Ein Anbieter, dessen Angebote alle verborgen sind,** steht ohne Angebote in der Übersicht, wie heute jeder ohne künftige Termine.
+- **Zwei Quellen nennen verschiedene Uhrzeiten** für dieselbe Gruppe: Beide bleiben stehen, denn welche stimmt, sagt dieser Vergleich nicht.
 
 ## Zurück
 
-Revert des Nachtlauf-Teils und `doubleOf` aus den Daten: Die nächste Nacht schreibt `data/offers.json` ohne das Feld, und alle Angebote sind wieder da. Im Schema bleibt es optional stehen.
+- **Keine neuen Urteile:** Repo-Variable `DOPPELTE=aus`. Die alten gelten weiter.
+- **Alles wieder zeigen:** Revert des ersten Pushs. Schon der nächste Deploy zeigt jedes Angebot, ohne Nachtlauf und ohne Eingriff in die Daten. Die Datei bleibt dann ungenutzt liegen.
 
 ## Nicht-Ziele
 
 - Keine Zusammenführung der Angaben aus beiden Einträgen.
 - Keine Doppelten über Netze hinweg.
 - Keine neue Oberfläche.
+
+## Review (2027-01-02) – Verdict: Überarbeiten, eingearbeitet
+
+Alle 16 Befunde sind übernommen. Die drei Blocker hatten dieselbe Wurzel, das gespeicherte Feld `doubleOf`, und sind mit ihm verschwunden:
+
+- **Blocker:** Ein altes `doubleOf` wäre mit übernommenen Angeboten mitgewandert und hätte den Build jede Nacht scheitern lassen können. Der bleibende Eintrag konnte der schlechtere sein (strittig, nicht mehr geführt, begonnener Kurs). Und die Datei mit den Urteilen stand in keiner Liste des Veröffentlichens, der Nachtlauf hätte sie nie gespeichert oder wäre daran gescheitert.
+- **Major:** kein Schluss über Dritte; Reihen nur aus Einzelterminen; Abdeckung aus der Rechnung statt ungeprüft; `data:validate` mit vollem Bestand; Messung an der Wirkung, samt Stichprobe aus dem Aussortierten; eigene Bremse, Frist und Fehlerfall; Rückweg ohne Handarbeit an den Daten; altes Urteil gilt bis zum neuen.
+- **Minor:** ADR-Liste, Begründung der Reihenfolge der Pushes, Risiken zu Merkliste und Übersicht, Testort der Auslieferung, Leser des Bestands.
+- **Anders gelöst:** statt einer Obergrenze je Nacht eine zweite, unabhängige Antwort vor jedem Verbergen. Eine Zahl träfe die erste Nacht und hülfe danach nicht.

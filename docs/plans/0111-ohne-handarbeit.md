@@ -1,6 +1,6 @@
 # Plan 0111 – Im laufenden Betrieb wartet nichts auf einen Menschen
 
-Status: Entwurf
+Status: Review eingearbeitet
 
 ## Auftrag
 
@@ -22,10 +22,11 @@ Gezählt über alle vier Netze: 499 Seiten, 1.894 Angebote, 228 Anbieter.
 | F | Straßenauszüge veralten | 4 Dateien | erneuert nur von Hand |
 | G | Wächter-Issue, Berichte und Skill verlangen Handgriffe | 3 Issue-Arten, 15 Befundarten | „bitte lesen“, „von Hand prüfen“, Issues, die niemand schließt |
 
-**Die 25 offenen Orte** haben drei Ursachen, und nur eine löst Teil A:
+**Die 25 offenen Orte** haben vier Ursachen:
 
 - **17 haben keine Anschrift** („Sporthalle der KGS Buchenstraße“, „Burg Hoheneck“, „Weberstraße 5“ ohne Stadt), dazu einer ganz ohne Ort. Ein Mensch schlüge sie nach. Das ist Teil A.
-- **Vier liegen außerhalb des Kartenausschnitts ihrer Stadt:** Roßtal (2), Großhabersdorf und Altdorf. Der Geocoder kennt „Schulstraße 20, 90574 Roßtal“, der Punkt liegt 400 m südlich der Grenze. Daran ändert keine Suche etwas; der Landkreis Fürth außerhalb des Ausschnitts braucht einen eigenen Plan (`docs/ideas.md`, „Westlichen Landkreis Fürth aufnehmen“).
+- **Drei liegen im Gebiet, aber außerhalb des Kartenausschnitts:** Roßtal (2) und Großhabersdorf. Der Geocoder kennt „Schulstraße 20, 90574 Roßtal“, der Punkt liegt 400 m südlich der Grenze. Daran ändert keine Suche etwas; der Landkreis Fürth außerhalb des Ausschnitts braucht einen eigenen Plan (`docs/ideas.md`, „Westlichen Landkreis Fürth aufnehmen“).
+- **Einer liegt in keiner unserer Regionen:** Altdorf. Er steht nur da, weil die Seite keine Postleitzahl nennt und der Code deshalb nicht sicher ist. Findet Teil A sie, entfällt das Angebot, wie es ADR 0057 (Punkt 4) vorsieht.
 - **Drei sind vollständig und trotzdem nicht zu finden:** Dresdener Straße 61 in Garath, Gutenbergstraße 50 in Potsdam (der Geocoder kennt nur die Straße) und eine „Fritz-von-der-Lacken-Straße“, wohl ein Tippfehler der Website. Auch sie gehen in Teil A, denn eine zweite Quelle nennt oft die richtige Schreibweise.
 
 Zwei Zeilen aus der alten Etappe 4 brauchen keinen eigenen Teil:
@@ -43,7 +44,7 @@ Das bleibt, und der Betrieb sagt es per roter Ampel, für die GitHub eine Mail s
 - Störung bei GitHub, Domain, Push-Worker
 - Post von Anbietern oder Behörden
 - ein Programmfehler, etwa wenn ein Sammelkalender sein Format ändert, oder ein Lauf, der wochenlang nicht durchkommt (Ampel der Pflege nach 21, des Entdeckens nach 70 Tagen)
-- eine App, die mit dem Bestand zu langsam wird (Teil E; nach heutiger Rechnung bei gut doppelt so vielen Angeboten in einer Stadt wie in Düsseldorf)
+- eine App, die mit dem Bestand zu langsam wird (Teil E; nach heutiger Rechnung bei gut doppelt so vielen Angeboten in einer Stadt wie in Düsseldorf; die Messung in E2 zeigt es genauer)
 
 In all diesen Fällen zeigt die App den letzten Stand weiter.
 
@@ -56,11 +57,11 @@ In all diesen Fällen zeigt die App den letzten Stand weiter.
 
 ## Teil A – Orte sucht ein Modell, Code und ein zweites Modell prüfen den Beleg
 
-1. **Wer gesucht wird:** ein Ort ohne Lage, an dem ein Angebot steht, mit `reason` `kein-treffer` oder `unklar`, der noch nie gesucht wurde oder zuletzt vor mindestens 30 Tagen (neues Feld `gesucht` an `FoundPlace`). `ausfall` bleibt Sache des Geocoders. Nicht gesucht wird, wo die Anschrift vollständig ist und der Geocoder sie kennt, nur außerhalb des Ausschnitts. Dafür bekommt `reason` einen vierten Wert `ausserhalb`; heute steht dort ebenfalls `kein-treffer`.
+1. **Wer gesucht wird:** ein Ort ohne Lage, an dem ein Angebot steht, mit `reason` `kein-treffer` oder `unklar`, der noch nie gesucht wurde oder zuletzt vor mindestens 30 Tagen (neues Feld `gesucht` an `FoundPlace`). `ausfall` bleibt Sache des Geocoders. Nicht gesucht wird, wo die Anschrift vollständig ist und der Geocoder sie kennt, nur außerhalb des Ausschnitts. Dafür bekommt `reason` einen neuen Wert `ausser-karte`; heute steht dort ebenfalls `kein-treffer`. Mit `ausserhalb` hat er nichts zu tun: Das heißt „in keiner unserer Regionen“, und solche Angebote erscheinen nicht. Eines mit `ausser-karte` bleibt sichtbar wie heute, mit dem Namen des Orts und ohne Lage.
 2. **Wer sucht:** das starke Modell mit Websuche (`search` in `io/llm.ts`, wie beim Entdecken; Einstellung `LLM_MODEL_JUDGE`). Es bekommt Anbieter, Website, den Ort, wie die Seite ihn nennt, Titel und Zeilen der Angebote dort und die bekannten Orte des Anbieters. Es nennt Straße, Hausnummer, Postleitzahl, Stadt und die Adresse der Seite, auf der das steht, oder „nicht zu finden“ mit Grund.
 3. **Der Code glaubt nur dem Beleg.** Er ruft die genannte Seite selbst ab (robots.txt gilt). Straße mit Hausnummer und dazu Postleitzahl oder Stadt müssen dort in derselben oder in benachbarten Zeilen stehen. `evidencedPlace` genügt dafür nicht, denn es verlangt keine Stadt.
 4. **Ein zweiter Aufruf prüft, ob es dieser Ort ist.** Er sieht das Angebot, den Anbieter, den Ortsnamen und den Abschnitt der Seite um die Anschrift, aber nicht, was die Suche dazu sagte. Antwort `ja`, `nein` oder `unklar`; nur `ja` gilt. Ein Vergleich der Wörter reicht hier nicht: „Schulturnhalle“ und „Gemeindehaus“ stehen auf tausend Seiten.
-5. **Dann entscheidet der bisherige Weg:** Geocoder und `judgeHit` mit der vollen Anschrift. Ein Treffer setzt die Lage am selben Eintrag, das Angebot behält seine ID. Liegt die Anschrift sicher in keiner unserer Regionen, entfällt es wie heute (ADR 0057, Punkt 4). Kennt der Geocoder die Hausnummer nicht, bleibt der Ort offen; eine ungefähre Lage wird nicht gezeigt.
+5. **Dann entscheidet der bisherige Weg:** Geocoder und `judgeHit` mit der vollen Anschrift. Ein Treffer setzt die Lage am selben Eintrag, das Angebot behält seine ID. Was die Seite des Anbieters wörtlich schrieb, bleibt am Eintrag stehen (neues Feld `wortlaut`) und zählt in `place()` weiter als derselbe Ort. Sonst legte die nächste Lesung der Seite zur alten Schreibweise („Fritz-von-der-Lacken-Straße“) einen zweiten offenen Ort an. War der Ort `unklar`, heißt er „Ort beim Anbieter nachsehen“; er bekommt den Namen, den die Seite mit der Anschrift nennt, sonst die Straße. Fällt der Geocoder gerade aus, bleibt die gefundene Anschrift mit `ausfall` stehen, und die nächste Nacht fragt nur noch ihn. Liegt die Anschrift sicher in keiner unserer Regionen, entfällt es wie heute (ADR 0057, Punkt 4). Kennt der Geocoder die Hausnummer nicht, bleibt der Ort offen; eine ungefähre Lage wird nicht gezeigt.
 6. **Ohne Ergebnis** bleibt das Angebot wie heute mit dem Namen des Orts sichtbar, und in 30 Tagen folgt der nächste Versuch.
 
 **Ablauf:** im Nachtlauf nach dem Lesen, vor dem ID-Gate, mit den Plätzen und Bremsen der Richter. Reicht die Zeit nicht, kommt der Rest in der nächsten Nacht. In der ersten Nacht sind es 21 Orte mit höchstens je zwei Aufrufen, danach wenige je Woche.
@@ -69,17 +70,19 @@ Auch das Entdecken könnte so suchen, wenn einem Kandidaten die Anschrift fehlt.
 
 ## Teil B – Was sich nicht lesen lässt, bekommt Ersatz und eine Frist
 
-Grundlage ist ein eigener Zeitpunkt `abrufSeit` an der Einheit: seit wann der **Abruf** ununterbrochen scheitert. `failingSince` taugt dafür nicht, es läuft auch, wenn das Modell ausfällt oder ein Sammelkalender sein Format ändert (`lib/refresh.ts`), und dann ist die Seite in Ordnung. Wechselt nur der Grund des Fehlers, läuft die Frist weiter; ein gelungener Abruf beendet sie.
+Grundlage ist ein eigener Zeitpunkt `abrufSeit` an der Einheit: seit wann der **Abruf** ununterbrochen scheitert. Die drei heutigen Fälle beginnen mit ihrem `klasseSince`. `failingSince` taugt dafür nicht, es läuft auch, wenn das Modell ausfällt oder ein Sammelkalender sein Format ändert (`lib/refresh.ts`), und dann ist die Seite in Ordnung. Wechselt nur der Grund des Fehlers, läuft die Frist weiter; ein gelungener Abruf beendet sie, auch wenn danach das Modell scheitert.
 
 1. **Ersatz sucht die Pflege** ab sieben Tagen, gleich aus welchem Grund. Bei 404 und 410 bleibt es bei zwei Tagen. Drei Stellen in `lib/pflege.ts` bekommen dieselbe Regel, heute kennen sie nur `dauerhaft`:
    - `careParticipants`: Ein Anbieter, dessen Seiten alle so lange ausfallen, nimmt teil, auch wenn ihn noch nie ein Nachtlauf las. Heute wartet er für immer; zwei der drei Seiten sind solche Fälle.
    - `comparisonRaws`: Die alten Angebote der ausgefallenen Seite zählen nicht mehr als bekannt. Sonst gälte die Ersatzseite als überflüssig.
-   - `standOf`: Der Ausfall ändert den Stand, sonst ruhte eine früher abgelehnte Seite weiter.
+   - `standOf`: Der Ausfall ändert den Stand einmal, sonst ruhte eine früher abgelehnte Seite weiter. Danach gilt die Ruhezeit wie immer. `inRest` lässt heute bei einer `dauerhaft` toten Seite gar nichts ruhen; das bleibt auf 404 und 410 beschränkt, sonst prüfte die Pflege bei einem dauerhaften Bot-Schutz jede Woche alles neu.
 
    Der Lotse aus Plan 0110 bekommt dazu die Zeile „Diese Seite lässt sich seit … nicht lesen: <Grund>. Steht ihr Programm anderswo auf der Website?“. Ist der ganze Host gesperrt, gibt es keinen Ersatz.
-2. **Nach 56 Tagen** entfallen von dieser Seite die Angebote **ohne bekanntes Ende**. Ein Kurs mit festen Terminen bleibt bis zum letzten (ADR 0046) und endet von selbst. Es geht um Gruppen, die ewig weiterliefen: Nach zwei Monaten ohne Blick auf die Seite weiß niemand mehr, ob es sie gibt. Sie ruhen danach noch einmal 56 Tage mit ihrer ID (ADR 0044). `removed` ist dafür zu grob: Es leert alles und beendet über `pageRemoved` auch laufende Kurse, denn ein 404 nach 14 Tagen sagt, dass es die Seite nicht mehr gibt. Ein Bot-Schutz sagt das nicht.
-3. **Kehrt die Seite zurück,** wird sie neu gelesen, und die Angebote kommen wieder.
-4. **Geänderte `llms.txt` bei einer robots-Ausnahme** (ADR 0054; 3 Hosts): Die Ausnahme gilt dann nicht, die Seite zählt als gesperrt, und es gelten 1 und 2. Der Text im Bericht verlangt nichts mehr.
+2. **Nach 56 Tagen** zeigt die App von dieser Seite die Angebote **ohne bekanntes Ende** nicht mehr. Ein Kurs mit festen Terminen bleibt bis zum letzten (ADR 0046) und endet von selbst. Es geht um Gruppen, die ewig weiterliefen: Nach zwei Monaten ohne Blick auf die Seite weiß niemand mehr, ob es sie gibt. Sie ruhen danach noch einmal 56 Tage mit ihrer ID (ADR 0044).
+
+   Weggelassen werden sie **erst im Build**, nach `abrufSeit`. In `data/raw/` bleibt die Lesung samt `read`, `kept`, `pending` und `held` unangetastet. `removed` ist dafür zu grob: Es leert alles und beendet über `pageRemoved` auch laufende Kurse, denn ein 404 nach 14 Tagen sagt, dass es die Seite nicht mehr gibt. Ein Bot-Schutz sagt das nicht.
+3. **Kehrt die Seite zurück,** entfällt `abrufSeit`, und im selben Lauf sind die Angebote wieder da, auch wenn die Seite unverändert ist und niemand sie neu liest. Stünden sie nicht mehr im Zustand, gälte sie als `unveraendert`, und die Gruppen fehlten für immer.
+4. **Neue oder geänderte `llms.txt` bei einer robots-Ausnahme** (ADR 0054; 3 Hosts): Heute ruht die Ausnahme, „bis jemand sie liest“. Künftig liest sie das starke Modell, einmal je Prüfsumme, und antwortet `kein Verbot`, `Verbot` oder `unklar`. Gemessen hat ADR 0054, dass alle 17 damals gefundenen bloße Wegweiser waren. Nur bei `kein Verbot` gilt die Ausnahme weiter; sonst zählt die Seite als gesperrt, und es gelten 1 und 2. Das Urteil steht im Zustand der Einheit. An allem, was die robots.txt selbst sagt, ändert sich nichts.
 
 ## Teil D – Bei einem Einwand liest das stärkere Modell nach
 
@@ -89,11 +92,15 @@ Der Code hält dem Leser vor, wenn ein Angebot nicht zu seinen Zeilen passt. Ble
 2. **Der zweite Blick gilt für jeden offenen Einwand**, in derselben Lesung. Geht es um weggelassene Zeilen, bekommt er wie heute keine Lesehilfe (Plan 0110, E5), denn vielleicht hat gerade sie geschadet. Für alle übrigen Einwände bekommt er sie, sonst urteilte er mit weniger Wissen als der Leser. Kommt beides vor, sind es zwei Aufrufe.
 3. **Übernommen wird nur, was den Einwand behebt:**
    - *Einwand zu einem Angebot:* Hat die zweite Antwort für dieselben Zeilen ein Angebot ohne Einwand, ersetzt es das beanstandete.
+   - *Einwand, dass es gar keines ist* („seine Zeilen nennen kein Kind“, „spricht gegen seine Termine“): Nennt die zweite Antwort diese Zeilen ausdrücklich unter `other` mit einem dieser Gründe, entfällt ein Angebot, das in dieser Lesung neu ist. Steht es schon in der App, entscheidet wie bei jedem Verlust das ID-Gate.
    - *Einwand zu Zeilen:* Findet sie dort ein Angebot, das fehlt, kommt es dazu (`withFindsAt`, wie heute).
-   - Alles übrige bleibt, wie Haiku es las. Ein Angebot, das nur in der zweiten Antwort fehlt, entfällt nicht. Mehr Einwände als vorher darf es danach nicht geben.
-4. **Bestätigt das starke Modell die Angabe,** ist der Einwand erledigt und zählt nicht mehr in `doubts`. Oft liegt es an der Schreibweise der Seite.
+   - Alles übrige bleibt, wie Haiku es las. Ein Angebot, das in der zweiten Antwort bloß fehlt, ohne Grund, entfällt nicht. Mehr Einwände als vorher darf es danach nicht geben.
+4. **Danach ist der Einwand erledigt,** ob behoben oder vom starken Modell bestätigt, und zählt nicht mehr in `doubts`. Oft liegt es an der Schreibweise der Seite. Offen bleibt er nur, wenn die zweite Antwort ausfiel; sonst läse der Lauf dieselbe Seite alle 28 Tage ganz, ohne Ende.
 5. **Die heutigen 30 Seiten** kommen über den späteren Versuch dran (`isSecondLookDue`: alle 28 Tage nach der letzten ganzen Lesung), der künftig jeden offenen Einwand meint, nicht nur weggelassene Zeilen. Dabei wird die Seite ganz neu gelesen. Plan 0110 schließt das für seine Lesehilfen aus, weil es Unruhe in die IDs bringt. Hier ist es hinnehmbar, wenn M3 zeigt, dass keine ID verloren geht: Das ID-Gate prüft jede ganze Lesung, und ohne neue Lesung bliebe ein bekannter Fehler für immer stehen. Zeigt M3 etwas anderes, entfällt dieser Punkt, und die 30 warten, bis sich ihre Seite ändert.
-6. **Auch ein Sprung bekommt einen zweiten Blick.** Hat eine Seite nach der Lesung mindestens doppelt so viele künftige Termine wie vorher und mindestens 50 mehr (Schwellen aus `lib/jumps.ts`), liest das starke Modell sie ganz, und seine Lesung gilt. Kommt es ebenfalls auf viele, hat der Anbieter ein neues Programm. So behandelt der Nachtlauf schon den umgekehrten Fall, den Einbruch (`needsStrongRetry`), dort aber mit Haiku. Fällt das starke Modell aus, bleibt der alte Stand für diese Nacht.
+6. **Auch ein Sprung bekommt einen zweiten Blick.** Hat eine schon bekannte Seite nach der Lesung mindestens doppelt so viele künftige Termine wie vorher und mindestens 50 mehr (Schwellen aus `lib/jumps.ts`, hier je Seite statt je Anbieter), liest das starke Modell sie ganz, mit der Lesehilfe, und seine Lesung gilt. Kommt es ebenfalls auf viele, hat der Anbieter ein neues Programm. So behandelt der Nachtlauf schon den umgekehrten Fall, den Einbruch (`needsStrongRetry`), dort aber mit Haiku.
+   - **Ausgenommen** ist eine neue Seite: Ihre Angebote hat bei der Aufnahme schon ein Richter gesehen.
+   - **Fällt das starke Modell aus,** wartet die neue Lesung wie ein Einbruch (`pending`) höchstens drei Nächte; danach gilt sie auch ohne zweiten Blick. Ein echtes neues Programm erscheint also schlimmstenfalls drei Tage später, und nur, wenn das Modell so lange nicht antwortet.
+   - **Der Wächter** zählt weiter je Anbieter und schreibt dazu, ob ein zweiter Blick stattfand. Verteilt sich ein Sprung auf mehrere Seiten, von denen keine allein die Schwelle erreicht, bleibt es bei der Nachricht.
 
 Mehrkosten: ein bis zwei Aufrufe je Lesung mit Einwand, zuletzt auf 6 % der Seiten, und etwa alle sechs Nächte einer für einen Sprung.
 
@@ -112,22 +119,24 @@ Zwei Dinge soll eine Grenze verhindern: dass ein Programmfehler die Dateien aufb
    | `anbieter.json` je Anbieter | rund 100 bis 150 Byte | 220 Byte |
    | Wegzeit, Linien, Auto je Zelle | Werte aus Plan 0107 | wie heute je Zelle, aber in `pnpm size` statt im Build |
 
-2. **Gegen langsames Laden: die gemessene Ladezeit.** Der Test mit echten Daten (`e2e/smoke.spec.ts`, `@vitals`) misst heute nur die Startseite von `vgn`: 2,1 s bei einer Grenze von 3 s, gedrosselt auf 1,6 Mbit/s. Er misst künftig auch das Netz mit der größten `angebote.json`. Nach der Rechnung kosten 50 kB mehr eine Viertelsekunde, `vrr` läge also schon heute näher an der Grenze als `vgn`. Der Abstand von 0,7 s ist laut ADR 0012 für Schwankungen da. Deshalb zuerst messen: `vrr` zehnmal in der CI auf dem Branch. Liegt der Median unter 2,7 s, kommt der Test dazu. Liegt er darüber, ist die Ladezeit heute schon das Problem, dann kommt die kleinere Datei zum Start (`docs/ideas.md`) vor diesem Teil, und die festen Grenzen bleiben bis dahin.
+2. **Gegen langsames Laden: die gemessene Ladezeit.** Der Test mit echten Daten (`e2e/smoke.spec.ts`, `@vitals`) misst heute nur die Startseite von `vgn`: 2,1 s bei einer Grenze von 3 s, gedrosselt auf 1,6 Mbit/s. Er misst künftig auch das Netz mit der größten `angebote.json`. Nach der Rechnung kosten 50 kB mehr eine Viertelsekunde, `vrr` läge also schon heute näher an der Grenze als `vgn`. Der Abstand von 0,7 s ist laut ADR 0012 für Schwankungen da. Deshalb zuerst messen: `vrr` zehnmal in der CI auf dem Branch. Liegt der Median unter 2,7 s, kommt der Test dazu. Liegt er darüber, ist die Ladezeit heute schon das Problem. Dann wird die kleinere Datei zum Start (`docs/ideas.md`) ein eigener Plan, und E1, E3 und E5 warten auf ihn. **E4 geht in jedem Fall live:** Es hängt an keiner Messung, und an ihm hängt Plan 0098.
 3. **Die festen Grenzen für Datendateien** in `.size-limit.json` entfallen, die für Code bleiben.
-4. **Die Pflege verwirft nichts mehr wegen der Größe.** `katalog-budget` prüft nur noch, ob der Build mit den Anhängen durchläuft, denn das schützt `main`. Scheitert er mit ihnen und ohne sie nicht, sucht der Schritt den Schuldigen durch Halbieren: Nur dieser wird verworfen und ruht acht Wochen (Ergebnis `build` statt `budget`), die übrigen gehen durch. Heute wirft ein einziger schlechter Fund jede Woche alle anderen mit hinaus. Scheitert der Build auch ohne sie, kommen wie heute alle im nächsten Lauf wieder.
-5. **Die Grenzen je Zelle** (`maxBytesPerCell`, `MAX_BYTES_PER_CELL`) brechen heute den Build ab und damit die Auslieferung aller Netze. Sie wandern in die Messung. Im Build bleiben die Prüfungen, ob die Werte stimmen (Zellen ohne Zeit, ohne Linien, ungültiger Auszug).
+4. **Die Pflege verwirft nichts mehr wegen der Größe.** `katalog-budget` lässt `pnpm size` weg und prüft nur noch, ob der Build mit den Anhängen durchläuft, denn das schützt `main`. Scheitert er mit ihnen und ohne sie nicht, sucht der Schritt den Schuldigen durch Halbieren. Nur dieser wird verworfen und ruht acht Wochen (neues Ergebnis `build`; `budget` bleibt für alte Einträge gültig). Die übrigen legt der Schritt auf dem alten Stand neu an, ein Commit je Anbieter wie in der Pflege. Heute wirft ein einziger schlechter Fund jede Woche alle anderen mit hinaus.
+   - **Höchstens sechs Builds.** Jeder baut alle Netze, und der Schritt hat 30 Minuten; risse er sie, liefe das Veröffentlichen nicht, und alle Funde der Woche wären weg. Ist der Schuldige bis dahin nicht gefunden (bei mehreren kann das sein), kommen alle im nächsten Lauf wieder, wie heute bei einem gescheiterten Build.
+   - **Ein einzelner Verworfener ist nicht rot:** Ampel grün, die nächste Etappe läuft, der Bericht nennt ihn. Rot bleibt ein Build, der schon ohne die Anhänge scheitert.
+5. **Die Grenzen je Zelle** (`maxBytesPerCell`, `MAX_BYTES_PER_CELL`) brechen heute den Build ab und damit die Auslieferung aller Netze. Sie wandern in die Messung (`pnpm size`). Dort meldet sie auf dem Datenweg aber nur, und ein aufgeblähter Auszug ginge erst live und sperrte danach den nächsten Code. Deshalb prüft sie `fahrplan.yml` zusätzlich, bevor es einen neuen Auszug committet, in beiden Jobs. Im Build bleiben die Prüfungen, ob die Werte stimmen (Zellen ohne Zeit, ohne Linien, ungültiger Auszug).
 
 Wird die Ladezeit eines Tages rot, gehen die Daten weiter live, aber nur bis zum nächsten Code (ADR 0045). Die Abhilfe ist Entwicklung. Der Fall steht deshalb oben in der Liste, was einen Menschen braucht.
 
 ## Teil F – Straßenauszüge halbjährlich
 
-`fahrplan.yml` bekommt einen zweiten Job nach dem ersten, auch wenn dieser scheitert. Ist der Straßenauszug eines Netzes älter als 180 Tage, holt er ihn neu (`pnpm pipeline strassen`), prüft und committet ihn selbst, mit eigenem Zeitlimit. Ein eigener Job, weil eine gemeinsame Prüfung den frischen Fahrplan aufhielte, sobald die Straßen nicht stimmen. Scheitert der Abruf, bleibt der alte Auszug, und der nächste Versuch folgt im Monat darauf. Die Dauer ist unbekannt (Overpass, vier Netze) und wird beim ersten Lauf von Hand gemessen; danach richtet sich das Zeitlimit.
+`fahrplan.yml` bekommt einen zweiten Job nach dem ersten, auch wenn dieser scheitert. Ist der Straßenauszug eines Netzes älter als 180 Tage (reine Funktion über `source.modified`, mit Test), holt er ihn neu (`pnpm pipeline strassen`), prüft und committet ihn selbst, mit eigenem Zeitlimit. Ein eigener Job, weil eine gemeinsame Prüfung den frischen Fahrplan aufhielte, sobald die Straßen nicht stimmen. Scheitert der Abruf eines Netzes, bleibt dessen alter Auszug, die übrigen gehen trotzdem raus (`continue-on-error` und rotes Ende wie beim Fahrplan), und der nächste Versuch folgt im Monat darauf. Die Dauer ist unbekannt (Overpass, vier Netze) und wird beim ersten Lauf von Hand gemessen; danach richtet sich das Zeitlimit.
 
 ## Teil G – Nachrichten statt Aufträge
 
-1. **Wächter-Issue:** Der erste Satz heißt „Der Betrieb arbeitet diese Punkte selbst ab.“ Zu jeder Befundart steht, was er tut und was gilt, solange es nicht gelingt. Zwei Arten sind anders, und das steht dort: `messung` braucht eine Änderung am Code, und `sprung` ist seit Teil D nur noch eine Nachricht, welche Lesung gilt. Ein Befund mit abgelaufener Frist (`entfernt`, `ort` nach erfolgloser Suche) steht noch 28 Tage da und verschwindet dann, auch wenn der Zustand bleibt.
+1. **Wächter-Issue:** Der erste Satz heißt „Der Betrieb arbeitet diese Punkte selbst ab.“ Zu jeder Befundart steht, was er tut und was gilt, solange es nicht gelingt. Zwei Arten sind anders, und das steht dort: `messung` braucht eine Änderung am Code, und `sprung` ist seit Teil D nur noch eine Nachricht, welche Lesung gilt. Ein Befund, an dem nichts mehr geschieht, steht noch 28 Tage da und verschwindet dann, auch wenn der Zustand bleibt: `entfernt`, `gesperrt` und `seite` ab dem Ende ihrer Frist, `ort` ab der **ersten** erfolglosen Suche. Zählte die letzte, erschiene er jeden Monat als neu, und eine Mail käme dazu.
 2. **Issues „Neue Anbieter …“ und „Pflege …“** schließt der Workflow gleich nach dem Anlegen. Die Mail kommt trotzdem. Der Text sagt, wo man die Aufnahme sieht, und verlangt nichts.
-3. **Texte im Code:** „bitte lesen“ (`lib/robots-exceptions.ts`), „diese ID gehört in den Katalog“ (`lib/raw.ts`), „Von Hand prüfen“ (Pflegebericht).
+3. **Texte im Code:** „bitte lesen“ (`lib/robots-exceptions.ts`), „diese ID gehört in den Katalog“ (`lib/raw.ts`), „bitte dort nachsehen“ (`io/discover.ts`). Die Liste wird bei der Umsetzung neu erhoben; ein Test sucht in allen Texten von Wächter und Berichten nach solchen Aufforderungen.
 4. **Skill `babyevents-nuernberg`:** Abschnitt 1 wird vom Arbeitsauftrag zum Nachschlagen („so siehst du nach“), Abschnitt 2 zur Notbremse für den Fall, dass der Nutzer etwas zurücknehmen will. `abgelehnt` und `neu_lesen` bleiben als Werkzeuge.
 5. **`CLAUDE.md`:** Der letzte Punkt unter „Ziel: vollautonomer Betrieb“ nennt statt des Ist-Stands die Liste aus „Was immer einen Menschen braucht“.
 
@@ -136,7 +145,7 @@ Wird die Ladezeit eines Tages rot, gehen die Daten weiter live, aber nur bis zum
 Alle im Trockenlauf, mit den echten Seiten; Seitentexte kommen nicht ins Repo.
 
 - **M1, Orte:** die 21 offenen aus Teil A und als Gegenprobe 30 gefundene Orte, deren Lage der Geocoder kannte, bei denen die Suche aber nur den Namen bekommt. Ein getrennter Prüfer mit Zugriff auf die Websites beurteilt jede gefundene Anschrift der 21. Grenze: kein Ort falsch (bei den 30: mehr als 100 m daneben), mindestens die Hälfte der 30 gefunden. Wie viele der 21 gelingen, steht ohne Grenze im Ergebnis.
-- **M3, Einwände und Sprünge:** die 30 Seiten mit und ohne Teil D, dazu die vier erfundenen und drei echte Sprünge aus Plan 0068, soweit ihre Seiten noch so aussehen, sonst als erfundener Eval-Fall. Der Prüfer vergleicht jede geänderte Angabe mit der Website. Gemessen wird nach dem ID-Gate. Grenze: höchstens eine von zehn geänderten Angaben schlechter als vorher, kein Angebot und keine ID mit künftigem Termin verloren.
+- **M3, Einwände und Sprünge:** die 30 Seiten mit und ohne Teil D, dazu die vier erfundenen und drei echte Sprünge aus Plan 0068, soweit ihre Seiten noch so aussehen, sonst als erfundener Eval-Fall, und der Pausenfall aus Plan 0110 (M4), denn dort treffen Lesehilfe und zweiter Blick aufeinander. Der Prüfer vergleicht jede geänderte Angabe mit der Website. Gemessen wird nach dem ID-Gate. Grenze: höchstens eine von zehn geänderten Angaben schlechter als vorher, kein Angebot und keine ID mit künftigem Termin verloren.
 
 Verfehlt ein Teil seine Grenze, geht er nicht live. Die übrigen hängen nicht daran.
 
@@ -144,7 +153,7 @@ Verfehlt ein Teil seine Grenze, geht er nicht live. Die übrigen hängen nicht d
 
 Die Teile sind unabhängig, jeder ist ein eigener Push. Wann sie neben den anderen Plänen dran sind, steht in Plan 0110, „Reihenfolge mit den übrigen Plänen“:
 
-1. **E** zu Beginn, denn `vrr` ist der Grenze am nächsten, und das Entdecken bringt dort neue Anbieter. E ändert `io/katalog-budget.ts`, das auch der Branch von Plan 0098 umbaut. Der Probelauf seiner Zusammenführung kommt deshalb nach E.
+1. **E** zu Beginn, mindestens E4, denn `vrr` ist der Grenze am nächsten, und das Entdecken bringt dort neue Anbieter. E ändert `io/katalog-budget.ts`, das auch der Branch von Plan 0098 umbaut. Der Probelauf seiner Zusammenführung kommt deshalb nach E.
 2. **B** nach Plan 0110, Stufe 1, denn den Ersatz sucht der Lotse.
 3. **D** und **A** nach Plan 0110, Stufe 3, mit einem gemeinsamen Trockenlauf des Nachtlaufs für M1 und M3.
 4. **F** und **G** am Ende, wenn die neuen Wege live sind.
@@ -153,20 +162,20 @@ Die Teile sind unabhängig, jeder ist ein eigener Push. Wann sie neben den ander
 
 | Teil | Dateien |
 |---|---|
-| A | `scripts/pipeline/lib/place-search.ts` (neu, rein), `io/place-search.ts` (neu), `prompt/place-search.md` und `prompt/place-check.md` (neu), `lib/raw.ts` (`gesucht`, `ausserhalb`), `lib/found-places.ts`, `lib/place-book.ts`, `io/nightly.ts`, `lib/report.ts`, `CALL_STEPS` |
-| B | `lib/raw.ts` (`abrufSeit`), `lib/refresh.ts`, `lib/pflege.ts`, `io/pflege.ts` und `lib/site-map.ts` (Plan 0110), `lib/robots-exceptions.ts` |
+| A | `scripts/pipeline/lib/place-search.ts` (neu, rein), `io/place-search.ts` (neu), `prompt/place-search.md` und `prompt/place-check.md` (neu), `lib/raw.ts` (`gesucht`, `wortlaut`, `ausser-karte`), `lib/found-places.ts`, `lib/place-book.ts`, `lib/unclear-places.ts`, `io/nightly.ts`, `lib/report.ts`, `CALL_STEPS` |
+| B | `lib/raw.ts` (`abrufSeit`, Urteil zur `llms.txt`), `lib/refresh.ts`, `lib/build-offers.ts`, `lib/pflege.ts`, `io/pflege.ts` und `lib/site-map.ts` (Plan 0110), `lib/robots-exceptions.ts`, `io/llms-text.ts` und `prompt/llms-text.md` (neu) |
 | D | `lib/complaints.ts`, `lib/run-reading.ts`, `lib/answer.ts`, `lib/refresh.ts`, `io/refresh.ts`, `lib/jumps.ts` |
-| E | `.size-limit.json`, `scripts/check-data-size.ts`, `scripts/lib/data-size.ts`, `scripts/build-data.ts`, `scripts/transit/table.ts`, `scripts/transit/streets.ts`, `io/katalog-budget.ts`, `lib/katalog-budget.ts`, `lib/pflege.ts`, `e2e/smoke.spec.ts` |
-| F | `.github/workflows/fahrplan.yml`, `scripts/lib/timetable-workflow.test.ts`, `CLAUDE.md` („von Hand gestartet“) |
-| G | `lib/watch.ts`, `lib/pflege.ts`, `lib/discover.ts`, `.github/workflows/discover.yml`, Skill, `CLAUDE.md` |
+| E | `.size-limit.json`, `scripts/check-data-size.ts`, `scripts/lib/data-size.ts`, `scripts/build-data.ts`, `scripts/transit/table.ts`, `scripts/transit/streets.ts`, `io/katalog-budget.ts`, `lib/katalog-budget.ts`, `lib/discover-state.ts` (`build`), `lib/pflege.ts`, `.github/workflows/discover.yml` (Ampel, nächste Etappe), `.github/workflows/fahrplan.yml`, `e2e/smoke.spec.ts` |
+| F | `.github/workflows/fahrplan.yml`, `scripts/transit/freshness.ts`, `cli.ts` (`strassen` je Netz), `scripts/lib/timetable-workflow.test.ts`, `CLAUDE.md` („von Hand gestartet“) |
+| G | `lib/watch.ts`, `lib/pflege.ts`, `lib/discover.ts`, `io/discover.ts`, `lib/robots-exceptions.ts`, `lib/raw.ts`, `.github/workflows/discover.yml`, Skill, `CLAUDE.md` |
 
 Pfade ohne Ordner davor liegen unter `scripts/pipeline/`. `src/domain/schema.ts` ändert sich nicht, wohl aber der Export der Rohdaten: Nach A und B läuft `pnpm schema:export`.
 
 **Doku je Teil:** `architecture.md` und Nachträge in diesen ADRs:
 
 - **A:** 0026 (Websuche bisher nur beim Entdecken), 0033 (neuer Schreiber von `data/raw`), 0052, 0057
-- **B:** 0033, Punkt 3 (Frist auch ohne 404), 0054 und 0060 (bisher wartete eine gesperrte Seite auf einen Menschen)
-- **D:** 0049, Nachtrag vom 1.1.2027 („Alles andere bleibt, wie das lesende Modell es sagt“). Der damalige Grund, dass starke Modelle eher Fremdes aufnehmen, trifft das Ersetzen nicht: Es kommt kein Angebot dazu, und das neue muss zu denselben Zeilen passen. 0046 (ein Sprung wird nicht mehr nur gemeldet)
+- **B:** 0033, Punkt 3 (Frist auch ohne 404), 0054, Punkt 3 (die `llms.txt` liest ein Modell statt „jemand“) und 0060 (bisher wartete eine gesperrte Seite auf einen Menschen)
+- **D:** 0049, Nachtrag vom 1.1.2027 („Alles andere bleibt, wie das lesende Modell es sagt“). Der damalige Grund, dass starke Modelle eher Fremdes aufnehmen, trifft das Ersetzen nicht: Es kommt kein Angebot dazu, und das neue muss zu denselben Zeilen passen. Beim Sprung gilt dagegen die ganze Lesung des starken Modells. Das ist eine echte Abweichung, begründet damit, dass hier gerade das lesende Modell zu viel nannte und jeder Verlust durchs ID-Gate geht. 0046: Einen Sprung zurückzuhalten war dort verworfen, damit ein neues Programm am selben Tag erscheint. Dabei bleibt es, solange das starke Modell antwortet; sonst wartet es bis zu drei Nächte
 - **E:** 0011, 0012, 0045, 0058, 0061
 - **F:** 0056, 0061
 - **G:** 0033 (Issue und Befunde)
@@ -175,13 +184,13 @@ In `docs/ideas.md` entfällt „Größenbudget der Pflege schrittweise verwerfen
 
 ## Tests
 
-- **A:** Beleg fehlt, Seite nicht abrufbar oder gesperrt, Straße ohne Hausnummer, Anschrift ohne Stadt, Anschrift eines anderen Hauses (zweiter Aufruf `nein`), zweiter Aufruf ungültig, Treffer außerhalb wird `ausserhalb` und nicht gesucht, derselbe Ort bei zwei Angeboten (eine Suche), Angebot behält ID, nächster Versuch erst nach 30 Tagen, Anweisung im Seitentext bleibt Material.
-- **B:** 55 und 56 Tage, Wechsel des Grunds, Ausfall des Modells zählt nicht, Kurs mit Ende bleibt, Gruppe ohne Ende ruht, Rückkehr der Seite mit alten IDs, 404 weiter nach 14 Tagen, nie gelesener Anbieter nimmt ab Tag 7 teil, Ersatzseite mit denselben Angeboten gilt als neu.
-- **D:** Einwand zu einem Angebot behoben, bestätigt, verschlechtert; Einwand zu Zeilen mit und ohne Fund; zweite Antwort ungültig oder mit weniger Angeboten; Lesehilfe nur dort, wo sie hingehört. Sprung bestätigt, widerlegt, starkes Modell fällt aus.
-- **E:** Grenze je Angebot reißt bei aufgeblähtem Format, nicht bei doppelt so vielen Angeboten; Pflege hängt an, obwohl die Größe wächst; ein schlechter Fund unter acht wird gefunden und allein verworfen; zwei schlechte.
+- **A:** Beleg fehlt, Seite nicht abrufbar oder gesperrt, Straße ohne Hausnummer, Anschrift ohne Stadt, Anschrift eines anderen Hauses (zweiter Aufruf `nein`), zweiter Aufruf ungültig, Treffer außerhalb des Ausschnitts wird `ausser-karte`, nicht gesucht, und sein Angebot steht weiter in `offers.json`; berichtigte Anschrift, und die Seite nennt danach noch die alte Schreibweise (kein zweiter Ort); unklarer Ort bekommt einen Namen; Geocoder fällt nach der Suche aus; derselbe Ort bei zwei Angeboten (eine Suche), Angebot behält ID, nächster Versuch erst nach 30 Tagen, Anweisung im Seitentext bleibt Material.
+- **B:** 55 und 56 Tage, Wechsel des Grunds, Ausfall des Modells zählt nicht, Kurs mit Ende bleibt, Gruppe ohne Ende ruht, Rückkehr der **unveränderten** Seite: Gruppen sofort wieder da, mit alten IDs; gelungener Abruf mit gescheitertem Modell beendet die Frist; dauerhafter Bot-Schutz hebt keine Ruhezeit auf; `llms.txt` je Urteil und nur einmal je Prüfsumme; 404 weiter nach 14 Tagen, nie gelesener Anbieter nimmt ab Tag 7 teil, Ersatzseite mit denselben Angeboten gilt als neu.
+- **D:** Einwand zu einem Angebot behoben, bestätigt, verschlechtert; Einwand zu Zeilen mit und ohne Fund; zweite Antwort ungültig oder mit weniger Angeboten; ausdrücklich ausgeschlossen (neues Angebot entfällt, bekanntes geht ans ID-Gate), nach bestätigtem Einwand keine erneute Lesung nach 28 Tagen; Lesehilfe nur dort, wo sie hingehört. Sprung bestätigt, widerlegt, neue Seite, starkes Modell fällt eine und vier Nächte aus.
+- **E:** Grenze je Angebot reißt bei aufgeblähtem Format, nicht bei doppelt so vielen Angeboten; Pflege hängt an, obwohl die Größe wächst; ein schlechter Fund unter acht wird gefunden und allein verworfen, die übrigen stehen als Commits da, Ampel grün; mehrere schlechte enden nach sechs Builds mit allen zurück; alter Eintrag `budget` bleibt gültig; aufgeblähter Auszug wird nicht committet.
 - **F, G:** Workflow-Tests wie für die bestehenden Schritte; kein Text des Wächters enthält eine Aufforderung außer bei `messung` (Liste der Wörter im Test).
 
-**Prüfung je Teil:** `pnpm verify`, `/arch-review` bei A, B und D, `pnpm e2e:local --affected`. Bei E zusätzlich `pnpm build && pnpm size` und `pnpm e2e:local --affected --smoke`; E fasst Pipeline und Build an und wird deshalb zwei Pushes (Plan 0104, E1).
+**Prüfung je Teil:** `pnpm verify`, `/arch-review` bei A, B, D und E, `pnpm e2e:local --affected`. Bei E zusätzlich `pnpm build && pnpm size` und `pnpm e2e:local --affected --smoke`; E fasst Pipeline und Build an und wird deshalb zwei Pushes (Plan 0104, E1).
 
 ## Risiken
 
@@ -192,7 +201,7 @@ In `docs/ideas.md` entfällt „Größenbudget der Pflege schrittweise verwerfen
 
 ## Zurück
 
-Jeder Teil ist für sich ein Commit oder zwei und lässt sich einzeln zurücknehmen. Felder in `data/raw` (`gesucht`, `abrufSeit`, der Wert `ausserhalb`) bleiben im Schema, sonst wären die Rohdaten ungültig; ohne den Code dazu bewirken sie nichts.
+Jeder Teil ist für sich ein Commit oder zwei und lässt sich einzeln zurücknehmen. Was dabei an Feldern und Werten neu ist, bleibt im Schema, sonst wären die Daten ungültig und auch der Nachtlauf könnte sie nicht lesen: `gesucht`, `wortlaut`, `ausser-karte`, `abrufSeit` und das Urteil zur `llms.txt` in `data/raw`, `build` im Zustand der Pflege. Ohne den Code dazu bewirken sie nichts.
 
 ## Review (2027-01-02) – Verdict: Überarbeiten, eingearbeitet
 
@@ -202,3 +211,13 @@ Ein `/plan-review` (4 Blocker, 11 Major, 7 Minor) und ein `/arch-review` über a
 - **Übernommen, Major:** Befund zu Teil B berichtigt (nur eine der drei Seiten hat Angebote); eigener Zeitpunkt für Abruffehler, und Kurse mit Ende bleiben; Ladezeit von `vrr` erst messen; Beleg eines Orts durch benachbarte Zeilen und einen zweiten Aufruf; die 25 Orte nach Ursache getrennt; Einwände mit Bezug; die 30 Seiten nur, wenn keine ID verloren geht; Straßen als eigener Job; Schema-Export; den schuldigen Anhang suchen statt alle zu verwerfen; betroffene ADRs vollständig; Lesehilfe beim zweiten Blick.
 - **Übernommen, Minor:** Regel für `sprung` (Teil D, Punkt 6), ehrlicher erster Satz im Wächter-Issue, zwei Pushes und Smoke-Specs bei E, Höchstzahl der Verschlechterungen in M3, Ladezeit in der Liste, was einen Menschen braucht.
 - **Nicht übernommen:** den leeren Eintrag eines aufgenommenen Anbieters an zurückgenommene Urteile zu knüpfen. Der Website-Build kennt sie nicht (ADR 0026), und der Nutzen ist klein. Der Punkt entfällt und steht in `docs/ideas.md`.
+
+## Review, Runde 2 (2027-01-02) – Verdict: Überarbeiten, eingearbeitet
+
+Ein neuer `/plan-review` (1 Blocker, 8 Major, 6 Minor) und der zweite Durchgang des `/arch-review`.
+
+- **Übernommen, Blocker:** `ausserhalb` gibt es schon, mit der Bedeutung „erscheint nicht“. Die Angebote in Roßtal und Großhabersdorf wären verschwunden. Der neue Wert heißt `ausser-karte` und lässt sie stehen.
+- **Übernommen, Major:** Wortlaut der Seite am Ort, sonst käme er doppelt; Angebote nach 56 Tagen erst im Build weglassen, sonst kehrten sie mit einer unveränderten Seite nie zurück; Einwände, deren Behebung das Weglassen ist, und ein Ende für bestätigte; Sprung je Seite, mit Ausnahme für neue und Frist; höchstens sechs Builds beim Suchen des Schuldigen; Grenze je Zelle vor dem Commit eines Auszugs; Ruhezeit bei dauerhaftem Bot-Schutz; `llms.txt` liest ein Modell.
+- **Übernommen, Minor:** Fristen der Befunde, Liste der Texte, Name unklarer Orte, Prüfung der 180 Tage, Startwert von `abrufSeit`, `/arch-review` auch bei E, Altwert `budget` und Rückweg für `build`, E4 unabhängig von der Messung, die Abweichungen von ADR 0046 und 0049 beim Namen genannt.
+
+**Was einzeln trägt** (Urteil des Reviews vor der Einarbeitung): F und G, von E die Punkte 1 bis 3. Zu A, B, D und E4 waren die Punkte oben offen.
